@@ -7,7 +7,7 @@ FLOW=[('index','Home',''),('dart','The dart','160 mm long, 255 g, and it has to 
 ('why','Who needs it','The problem, the people who have it, and who came close before.'),('build','Build it','The print files in order, the price of the parts, the safety limits.'),('next','What comes next','Six tests, a next version that may not throw at all, and the points where we would stop.'),('try','Try the numbers','Pick springs, soil, weight and slope. The project\'s own formulas answer.')]
 have=lambda f: os.path.exists(S+f)
 FACT=dict(re.findall(r'^(\w+) = (.*?)\s*$',open(f'{W}/facts.txt').read(),re.M))
-FILMS=['cut15','a_draw','b_shot','c_flight','d_righting','e_drills','f_pull','g_home']                # what the page Films can show
+FILMS=['cut15','a_draw','b_shot','c_flight','d_righting','e_drills','f_pull','g_home','h_build_dart','i_build_launcher']                # what the page Films can show
 film_there=lambda n: have(f'media/films/{n}.mp4')
 # Places that stay hidden until a file is there. Drop media/films/NAME.mp4 and NAME.jpg in and run this program again.
 #   <!--film NAME|what it shows|how fast it runs-->     a player; nothing is loaded before it is on the screen
@@ -57,7 +57,7 @@ def page(name):
 <link rel="stylesheet" href="css/site.css">
 {meta.get('head','')}
 </head>
-<body class="p-{name}" data-kg="{FACT['launcher_kg']}">
+<body class="p-{name}" data-kg="{FACT['launcher_kg']}" data-ready="{FACT['launcher_ready_kg']}">
 <a class="skip" href="#main">Skip to the text</a>
 <header class="bar">
   <a class="name" href="index.html"{cur('index')}>GrappStar</a>

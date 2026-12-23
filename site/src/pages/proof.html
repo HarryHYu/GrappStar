@@ -17,7 +17,7 @@
       <thead><tr><th scope="col">Test</th><th scope="col">How often</th><th scope="col">The model says</th><th scope="col">Measured</th></tr></thead>
       <tbody>
         <tr><th scope="row">Mass of the dart, ready to fly</th><td data-l="Tries:">3</td><td data-l="Model:">255 g</td><td class="e"><span class="vh">not yet</span></td></tr>
-        <tr><th scope="row">Mass of the launcher with motor, battery and dart</th><td data-l="Tries:">3</td><td data-l="Model:">{{=launcher_weight}}</td><td class="e"><span class="vh">not yet</span></td></tr>
+        <tr><th scope="row">Mass of the launcher with battery and dart</th><td data-l="Tries:">3</td><td data-l="Model:">{{=launcher_ready}}</td><td class="e"><span class="vh">not yet</span></td></tr>
         <tr><th scope="row">Speed with one, two and three springs</th><td data-l="Tries:">10 each</td><td data-l="Model:">{{=speed1}}, {{=speed2}} and {{=speed3}} m/s</td><td class="e"><span class="vh">not yet</span></td></tr>
         <tr><th scope="row">Distance with one, two and three springs</th><td data-l="Tries:">10 each</td><td data-l="Model:">{{=dist1}}, {{=dist2}} and {{=dist3}} m</td><td class="e"><span class="vh">not yet</span></td></tr>
         <tr><th scope="row">Stands up after a real landing</th><td data-l="Tries:">30 on loam, 30 on sand</td><td data-l="Model:">all of 125 different landings</td><td class="e"><span class="vh">not yet</span></td></tr>
@@ -38,8 +38,8 @@
       <p class="lead">The real programs ran against pretend machines: motor, springs, rope, contacts and dart, with friction and with faults on purpose.</p></div>
     <div class="figs">
       <div><div class="num calc"><span data-roll>{{=missions}}</span></div><p>whole missions in one run on {{=missions_on}}, all three programs working together. The launcher's was version {{=missions_program}}. The list is below.</p></div>
-      <div><div class="num calc"><span data-roll>7,600</span></div><p>shots in 497 simulated hours, with random orders, broken contacts and power cuts. One of them left 15 mm of loose rope where 11.5 were allowed. That was the one miss of this search. It did not find everything, see below.</p></div>
-      <div><div class="num calc"><span data-roll>{{=launcher_positions}}</span></div><p>positions of the launcher's {{=launcher_parts}} parts, looking for parts that touch. It found one: a lever cut 0.8 mm into the rail. It is shorter now.</p></div>
+      <div><div class="num calc"><span data-roll>7,600</span></div><p>shots in 497 simulated hours, with random orders, broken contacts and power cuts. That was the launcher's older program, {{=fuzz_program}}. One of them left 15 mm of loose rope where 11.5 were allowed. That was the one miss of this search. It did not find everything, see below.</p></div>
+      <div><div class="num calc"><span data-roll>{{=launcher_positions}}</span></div><p>positions of the launcher's {{=launcher_parts}} parts in the run of {{=launcher_positions_on}}, looking for parts that touch. None do, after two repairs: a lever cut into the rail, and a wire loop of the dart rubbed on the sled. Some shapes changed after that run, so it has to be done again.</p></div>
     </div>
     <h3 style="margin-top:64px">The 23 missions</h3>
     <ol class="missions">
@@ -49,7 +49,7 @@
       <li>Landed in water: fetch it and throw again</li><li>WiFi drops right after landing</li><li>Dart falls silent while drilling</li><li>Battery sags during the tow</li><li>Motor runs on after every stop</li>
     </ol>
     <h3 style="margin-top:clamp(56px,7vw,100px)">Then a second look found {{=weak_places}} weak places</h3>
-    <p class="m">After those missions the launcher's program was reviewed once more, against a second model of the machine, written from nothing. The worst find: the contact that feels the sled at the front sticks and lets go too late. The program then counts wrong and draws too far.</p>
+    <p class="m">The launcher's program was reviewed once more, against a second model of the machine, written from nothing. The worst find: the contact that feels the sled at the front sticks and lets go too late. The program then counts wrong and draws too far.</p>
     <div class="figs two before">
       <div><div class="num calc">{{=weak_before}}<small>of {{=weak_before_of}}</small></div><p><b>Before.</b> Simulated draws with that fault that ended in a shot nobody had ordered.</p></div>
       <div><div class="num calc">{{=weak_after}}<small>of {{=weak_after_of}}</small></div><p><b>After the repair.</b> The same fault, more draws.</p></div>
@@ -67,7 +67,7 @@
     <ul class="rows solid">
       <li><b>22,000 orders, no errors.</b> The launcher's board and the rover's computer talked for ten minutes. Half of the answers came within 1.8 thousandths of a second. Bare board, older program.</li>
       <li><b>127 answers over WiFi, no errors.</b> The dart's board on the table, 40 seconds, older program.</li>
-      <li><b>Five motors on a breadboard.</b> All ran, and their currents were read. A stalled worm motor takes about 180 thousandths of an ampere, a pair of drill motors about 700.</li>
+      <li><b>Five motors of an earlier dart</b> on a breadboard. All ran, and their currents were read. A stalled worm motor takes about 180 thousandths of an ampere, a pair of drill motors about 700.</li>
       <li><b>A wiper motor taken apart</b> and wired again, running on its driver.</li>
       <li><b>The rover's camera</b> measured with a test pattern: 0.32 pixels off.</li>
       <li><b>One full size dart</b>, version 36, printed in plain plastic and put together. More about it below.</li>
@@ -82,6 +82,7 @@
       <p class="lead">The old darts, all to the same scale, drills down as if at work. Each one had a reason to go.</p></div>
     <div class="strip" id="old" tabindex="0" role="group" aria-label="Old versions of the dart, side by side"></div>
     <div class="arrows" data-for="old"><button class="btn" type="button" data-d="back">Back</button><button class="btn" type="button" data-d="on">Next</button></div>
+    <p class="m lead" style="margin-top:clamp(36px,4vw,60px)"><b>The present dart has one too, found on 23 December.</b> A check that also turned the drills showed that the thread of a drill can catch the rear corner of the body when the arms swing out, in 9 of 18 positions. The earlier check had only moved the arms. On the plastic dart that corner gets filed, and the next drawing has a slope there.</p>
   </div>
 </section>
 
@@ -94,7 +95,7 @@
     <ul class="rows back">
       <li><b>The springs were too strong.</b> A second, independent calculation found that two of our own spring numbers did not fit each other. The longest throw went down from 5.8 m to 4.8 m, before the launcher was built.</li>
       <li><b>The rope can tip the rover.</b> It leaves the launcher about 55 cm above the ground and pulls a light rover on to its nose. By our sums that happens at about 27 N with a rover of 5 kg, before the soil gives way, and the program does not notice. So there is no winch pull before the tipping point is measured with a luggage scale.</li>
-      <li><b>170 landings were 125.</b> The simulated runs on sand had come out exactly like runs on loam, so they had been counted twice.</li>
+      <li><b>170 landings were 125.</b> Twenty runs on sand had only repeated runs on loam, and thirty others were five positions run several times. All had been counted as new.</li>
     </ul>
   </div>
 </section>

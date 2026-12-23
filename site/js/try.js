@@ -1,6 +1,6 @@
 // The toy: one throw and one pull, both from physics.js, both drawn to scale.
 import { $, $$, calm, clamp, dartSVG } from './site.js';
-import { shoot, pullNeeded, heaviest, tipsAt, SOILS, PULL_STOP } from './physics.js';
+import { shoot, pullNeeded, heaviest, tipsAt, programPull, PULL_STOP, SOILS } from './physics.js';
 import { machine } from './rover.js';
 
 const cap = t => t[0].toUpperCase() + t.slice(1), gauge = $('#gauge');
@@ -27,6 +27,8 @@ const draw = () => {
   const [col] = ground[soil], fs = slim ? 14 : 16;
   const p = shot.path.map(q => X(q.x).toFixed(1) + ' ' + Z(q.z).toFixed(1)).join('L');
   const range = shot.landed ? shot.range : 0;
+  // three limits: what the program gives with these springs at this distance, two thirds of the tipping pull, four fifths of what the ground holds
+  const prog = programPull({ springs, dist: range }), pn = Math.floor(prog), safe = Math.min(tips * 2 / 3, hold * .8);
 
   // the slope drawing, in its own units: the rover is drawn at half a metre long whatever it weighs
   const ox = slim ? 0 : wa, oy = slim ? ha + 40 : 0, a = slope * Math.PI / 180, kr = wb / 1900, gx0 = ox, run = wb, rise = Math.tan(a) * run;
@@ -56,14 +58,15 @@ const draw = () => {
   else if (!tips) say.push('<b>No, it falls over backward.</b> With the launcher on top, a rover this light cannot even stand on this slope.');
   else if (need <= 0) say.push('<b>It does not need us.</b> The wheels manage this slope alone.');
   else if (need > tips && tips < G.hi) say.push(`<b>No, it falls on its nose.</b> It would take ${n1} N. The rope leaves the launcher 55 cm above the ground, so this rover tips over at about ${tn} N, whatever the soil holds.`);
+  else if (need > prog && need <= G.hi) say.push(`<b>No, not with ${springs === 1 ? 'one spring' : springs === 2 ? 'two springs' : 'this launcher'}.</b> It would take ${n1} N. ${prog < PULL_STOP ? `With the dart ${range.toFixed(1)} m away the program pulls with ${pn} N at most, or the steep rope would push the sled off its stop.` : `The program pulls with ${PULL_STOP} N, and with 50 at most if somebody asks for it.`}${springs < 3 ? ' A real rescue needs three.' : ''}`);
+  else if (need > tips * 2 / 3 && need <= G.hi) say.push(`<b>Not by our own rules.</b> It would take ${n1} N, and at about ${tn} N this rover falls on its nose. We allow two thirds of that, ${Math.floor(tips * 2 / 3)} N.`);
   else if (need <= G.lo) say.push(`<b>Yes, by the calculation.</b> The rope has to pull with ${n1} N, and ${G.short} should hold at least ${G.lo}.`);
-  else if (need > PULL_STOP && need <= G.hi) say.push(`<b>Just not.</b> It would take ${n1} N. The ground might hold that, but the rover stops at 40 N to be safe.`);
+  else if (need > safe && need <= hold) say.push(`<b>Just not, by our own rules.</b> It would take ${n1} N. ${cap(G.short)} might hold that, but we stop at four fifths of what the dart holds, here about ${Math.floor(hold * .8)} N.`);
   else if (need <= hold) say.push(`<b>Probably.</b> The rope has to pull with ${n1} N. ${cap(G.short)} should hold about ${hold}, but it could be as little as ${G.lo}.`);
   else if (need <= G.hi) say.push(`<b>Probably not.</b> It would take ${n1} N. Our best guess for ${G.short} is ${hold}, with luck up to ${G.hi}.`);
   else say.push(`<b>No.</b> It would take ${n1} N, and ${G.short} should hold ${G.hi} at the very most. The dart would plow through the ground.`);
-  if (hold && tips && need > 0 && need <= tips && need > tips * 2 / 3 && need <= G.hi) say.push(`Careful: at about ${tn} N this rover would tip on to its nose.`);
-  const top = hold && tips ? heaviest({ pull: Math.min(hold, PULL_STOP), slope, wheelsAlone: alone }) : 0;
-  if (hold && tips && need > hold && need <= tips) say.push(top < 6 ? `At this slope our best guess would not even move the launcher, which weighs ${document.body.dataset.kg} kg itself.` : `At this slope our best guess gets out about ${Math.round(top)} kg, launcher included.`);
+  const top = hold && tips ? heaviest({ pull: Math.min(hold, prog), slope, wheelsAlone: alone }) : 0;
+  if (hold && tips && need > hold && need <= tips) say.push(top < +document.body.dataset.ready ? `At this slope our best guess would not even move the launcher, which weighs about ${document.body.dataset.ready} kg with battery and dart.` : `At this slope our best guess gets out about ${Math.round(top)} kg, launcher included.`);
   verdict.innerHTML = say.join(' ');
 
   // the same as a scale: what is needed against what the ground should hold

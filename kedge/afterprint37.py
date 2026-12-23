@@ -34,8 +34,13 @@ ins = tri(rod(23, 0, -19.4, -13.0, 1.95))
 lipb = [tri(free(box(21.5, 146.0, *sorted((s * 9.4, s * 11.6)), -16.9, -15.75))) for s in (1, -1)]
 lipt = [tri(free(box(69.5, 150.0, *sorted((s * 9.3, s * 11.1)), 13.3, 14.55))) for s in (1, -1)]
 tail = [tri(free(box(148.5, 156.0, *sorted((s * 0.7, s * 7.5)), -16.2, -4.5))) for s in (1, -1)]
+def corner(s, d=3.0, L=7.0, x0=146.0):
+    """What the file takes off one rear corner of the body: d at its front edge, nothing L further back. Without it the drill's thread catches there in 9 of 18 turns (drillturn37.py)."""
+    p = [[x0 - 6, 21.0 - d], [x0, 21.0 - d], [x0 + L, 21.0], [x0 + L, 24], [x0 - 6, 24]]
+    return FR ^ m3.Manifold.extrude(m3.CrossSection([p if s > 0 else [[a, -b] for a, b in p][::-1]]), 13).translate((0, 0, -4))
 def pics():
     P = {}
+    P["corner"] = pic("corner", G((frame, GREY), (mv(tri(corner(1)), (-0.15, 0.25, 0.15)), OR)), (138, 12, 1), 95, 112, 26, [("file this corner to a slope", (640, 60), (146.5, 20.8, 4.0))], h=700)
     P["belly"] = pic("belly", G((fl(frame), GREY), *[(fl(q), OR) for q in [well, ins] + lipb]), (78, 0, 0), 330, 238, 42,
                      [("deep square hole", (330, 60), (33, 0, 14)), ("small round hole", (130, 640), (23, 0, 19)), ("two long lips", (760, 90), (95, -10.5, 16.5))])
     P["top"] = pic("top", G((frame, GREY), *[(q, OR) for q in lipt]), (95, 0, 6), 330, 58, 40, [("underneath the two long lips", (330, 60), (105, -10.4, 14.5))])
@@ -71,6 +76,9 @@ if __name__ == "__main__":
      ("p", "**Both drills:** pull the small sticks out of the open thick end. Some stand in the groove where the paperclip runs, one goes 27 mm deep, up to a flat ring. The ring must be clean. "
            "**Both arms:** scrape the flat side with support marks inside the round tube. Clean the outside of the tube and its groove."),
      ("imgs", [(P["drill"], "a drill, seen into its thick end"), (P["arm"], "an arm, seen into its tube")], 174),
+     ("p", "**File the two rear corners of the big body.** This is new, found on 23 December: when an arm swings out, the thread of its drill can catch there. With a flat file make a slope: 3 mm off at the corner's front edge, "
+           "nothing any more 7 mm further back. Do both sides. The check comes with the arms on: turn the drill a little, swing the arm out, turn again, swing again, once all the way round. It must never catch."),
+     ("img", P["corner"], 110, "The tail of the big body, right way up. Orange is what the file takes off. The other side is the same."),
      ("h", "3  Measure five things"),
      ("t", [["What", "Should be (mm)", "Yours"], ["Tiny six-sided pin, flat to flat", "5.50", ""], ["Thick round shaft, across the round part", "9.00", ""], ["Cover with the groove for the leg, width at the end that stood on the bed", "26.20", ""],
             ["Wider tray, width", "22.00", ""], ["Big body, between the two long walls", "22.30", ""]], [110, 34, 30]),

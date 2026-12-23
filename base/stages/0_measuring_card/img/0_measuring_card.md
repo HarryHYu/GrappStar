@@ -40,6 +40,8 @@ The pictures above are drawn by a computer to show the idea. Your motor will loo
 2. Hold the motor down, keep fingers, hair and sleeves away from the wheel, and connect it to the 12 V battery (through the fuse). Count how often the dot comes round in 30 seconds.
 3. Swap the two wires and do it again.
 
+**Which two wires?** The red and the black one. Tape off any green one. Before the battery, the meter on ohms: between the two wires a few ohms or less, from each wire to the bare metal of the motor nothing (`OL`). Anything else: stop and ask.
+
 ## Send back
 
 - The photos (as they come from the phone, not screenshots) and the two counts from the small test.

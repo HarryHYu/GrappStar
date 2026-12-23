@@ -45,7 +45,7 @@ It lowers the drills. Straight down into its pocket, box end up. Do not cut its 
 
 ![](../../out37/review/build/5.jpg "118 mm")
 
-In the test build the bare batteries go in too, only to see that they fit. Battery 1 (front): flat end to the spring. Battery 2: button to the rear plate. Then the two soft clamps: down between battery and wall, then outward into their seat. The batteries must not rattle. The thin battery board stands on edge on the left.
+In the test build the bare batteries go in too, only to see that they fit. Battery 1 (front): flat end to the spring. Battery 2: button to the rear plate. Then the two soft clamps: hold each one 1 mm toward the battery, push it down between battery and wall, then outward under the lip into its seat. The batteries must not rattle. Real build: the thin battery board goes in BEFORE the batteries, on edge on the left: down a little further in, then 3 mm out to the wall.
 
 ## 7  Sockets and capacitor (real only)
 
@@ -80,6 +80,8 @@ They are the same part. Push them onto the motor's shaft from both sides at the 
 ![](../../out37/review/build/15b.jpg "112 mm")
 
 The arm onto the round shaft, then its cap (the long finger goes into the empty groove) and one screw. Real build: the two wires first go in from outside through the narrow upright slot, one above the other. From inside pull each one until its pen mark sits at the slot. Then lay the spare loop, solder them on the upper tray's rear small board and test that both drills turn the right way.
+
+**Now the corner test (test build, first round):** turn the drill a little, swing the arm out by hand, back, turn a little more, swing again, once all the way round. If the thread catches at the body's rear corner, file that corner to a slope, as the cleaning sheet shows. In about half of all positions it does catch when the corner is not filed.
 
 ## 16  Lid (test and real)
 

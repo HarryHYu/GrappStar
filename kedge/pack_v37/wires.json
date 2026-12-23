@@ -7,7 +7,7 @@
    "col": "black",
    "g": "22 AWG",
    "len": 35,
-   "note": "solder to the spring tab before the cells go in; out the front bulkhead's left window to the BMS's front end",
+   "note": "solder to the spring tab before the spring goes into the frame; out the front bulkhead's left window to the BMS's front end",
    "route": [
     "sprg",
     "win_fL",
@@ -35,7 +35,7 @@
    "col": "white",
    "g": "26 AWG",
    "len": 40,
-   "note": "solder before the cells go in; the tab sits 0.4 under the cell tops",
+   "note": "solder it to the tab in your hand; no cell is in yet; the tab sits 0.4 under the cell tops",
    "route": [
     "mid",
     "mid_s",
@@ -54,7 +54,7 @@
      -6.5
     ]
    ],
-   "path_mm": 10.2
+   "path_mm": 10.0
   },
   {
    "n": 3,
@@ -62,7 +62,7 @@
    "to": "BMS B+",
    "col": "red",
    "g": "22 AWG",
-   "len": 75,
+   "len": 70,
    "note": "out the rear bulkhead's left window, forward beside cell 2",
    "route": [
     "plate",
@@ -82,7 +82,7 @@
      -4.0
     ]
    ],
-   "path_mm": 41.0
+   "path_mm": 37.9
   },
   {
    "n": 4,
@@ -93,7 +93,7 @@
    "len": 140,
    "note": "balance charge; behind the rear bulkhead to the right header",
    "route": [
-    "bms_r",
+    "bms_f",
     "win_rL",
     "sockR"
    ],
@@ -110,7 +110,7 @@
      -14.75
     ]
    ],
-   "path_mm": 101.9
+   "path_mm": 101.6
   },
   {
    "n": 5,
@@ -138,7 +138,7 @@
      -12.25
     ]
    ],
-   "path_mm": 57.3
+   "path_mm": 56.7
   },
   {
    "n": 6,
@@ -146,7 +146,7 @@
    "to": "Charge socket pin 3 (JST-XH 3-pin, right, tail face)",
    "col": "red",
    "g": "26 AWG",
-   "len": 85,
+   "len": 90,
    "note": "",
    "route": [
     "bms_r",
@@ -166,7 +166,7 @@
      -9.75
     ]
    ],
-   "path_mm": 52.9
+   "path_mm": 57.9
   },
   {
    "n": 7,
@@ -194,7 +194,7 @@
      -14.75
     ]
    ],
-   "path_mm": 43.9
+   "path_mm": 42.9
   },
   {
    "n": 8,
@@ -202,8 +202,8 @@
    "to": "MP1584 IN+",
    "col": "red",
    "g": "22 AWG",
-   "len": 175,
-   "note": "round behind the rear bulkhead to the right, forward beside the cells, up over the front bulkhead",
+   "len": 180,
+   "note": "round behind the rear bulkhead to the right, forward on the RIGHT beside the cells, up over the front bulkhead (never over the cells: they go in later)",
    "route": [
     "sockL",
     "corR_r",
@@ -219,12 +219,17 @@
      -12.25
     ],
     [
+     100.0,
+     -10.3,
+     -5.0
+    ],
+    [
      60.6,
      -6.1,
      10.6
     ]
    ],
-   "path_mm": 121.5
+   "path_mm": 128.1
   },
   {
    "n": 9,
@@ -252,7 +257,7 @@
      3.6
     ]
    ],
-   "path_mm": 57.8
+   "path_mm": 59.5
   },
   {
    "n": 10,
@@ -260,8 +265,8 @@
    "to": "DRV#1 VM (marked VIN)",
    "col": "red",
    "g": "26 AWG",
-   "len": 55,
-   "note": "motor rail 6.0 to 8.4 V",
+   "len": 60,
+   "note": "motor supply, 6.8 to 8.4 V; up the long LEFT window, straight across the top of DRV#1 to its right row",
    "route": [
     "ina",
     "win_dL",
@@ -275,12 +280,17 @@
      3.6
     ],
     [
+     97.6,
+     8.1,
+     8.6
+    ],
+    [
      99.64,
      -5.1,
      11.2
     ]
    ],
-   "path_mm": 26.2
+   "path_mm": 31.3
   },
   {
    "n": 11,
@@ -307,7 +317,7 @@
      11.2
     ]
    ],
-   "path_mm": 22.6
+   "path_mm": 22.5
   },
   {
    "n": 12,
@@ -315,7 +325,7 @@
    "to": "MP1584 IN-",
    "col": "black",
    "g": "22 AWG",
-   "len": 75,
+   "len": 70,
    "note": "main ground",
    "route": [
     "bms_f",
@@ -336,7 +346,7 @@
      10.6
     ]
    ],
-   "path_mm": 29.3
+   "path_mm": 25.8
   },
   {
    "n": 13,
@@ -363,7 +373,7 @@
      11.2
     ]
    ],
-   "path_mm": 21.7
+   "path_mm": 22.7
   },
   {
    "n": 14,
@@ -371,7 +381,7 @@
    "to": "DRV#2 GND",
    "col": "black",
    "g": "26 AWG",
-   "len": 55,
+   "len": 50,
    "note": "",
    "route": [
     "drv1",
@@ -390,7 +400,7 @@
      11.2
     ]
    ],
-   "path_mm": 23.1
+   "path_mm": 22.4
   },
   {
    "n": 15,
@@ -417,7 +427,7 @@
      10.6
     ]
    ],
-   "path_mm": 70.8
+   "path_mm": 71.1
   },
   {
    "n": 16,
@@ -458,7 +468,7 @@
      10.6
     ]
    ],
-   "path_mm": 74.2
+   "path_mm": 75.8
   },
   {
    "n": 18,
@@ -466,7 +476,7 @@
    "to": "VTX 5V in",
    "col": "orange",
    "g": "26 AWG",
-   "len": 85,
+   "len": 90,
    "note": "down through deck 2's left window",
    "route": [
     "mp",
@@ -486,7 +496,7 @@
      4.8
     ]
    ],
-   "path_mm": 41.8
+   "path_mm": 41.9
   },
   {
    "n": 19,
@@ -514,7 +524,7 @@
      4.8
     ]
    ],
-   "path_mm": 31.7
+   "path_mm": 32.2
   },
   {
    "n": 20,
@@ -523,10 +533,10 @@
    "col": "orange",
    "g": "28 AWG",
    "len": 115,
-   "note": "optional for the MVP: fit the camera, do not wire it yet; forward through the front bulkhead's right window, beside the carrier, through the camera hole",
+   "note": "these three may stay out on the first build (18 and 19 go in): fit the camera, do not wire it yet; over the front bulkhead on the right, beside the carrier, through the camera hole",
    "route": [
     "vtx",
-    "win_fR",
+    "over_bh_R",
     "side_fb_R",
     "cam"
    ],
@@ -543,7 +553,7 @@
      -2.4
     ]
    ],
-   "path_mm": 79.4
+   "path_mm": 79.1
   },
   {
    "n": 21,
@@ -555,7 +565,7 @@
    "note": "",
    "route": [
     "vtx",
-    "win_fR",
+    "over_bh_R",
     "side_fb_R",
     "cam"
    ],
@@ -572,7 +582,7 @@
      -2.4
     ]
    ],
-   "path_mm": 86.8
+   "path_mm": 89.3
   },
   {
    "n": 22,
@@ -580,11 +590,11 @@
    "to": "VTX video in",
    "col": "yellow",
    "g": "28 AWG",
-   "len": 135,
+   "len": 130,
    "note": "",
    "route": [
     "vtx",
-    "win_fR",
+    "over_bh_R",
     "side_fb_R",
     "cam"
    ],
@@ -601,7 +611,7 @@
      -2.4
     ]
    ],
-   "path_mm": 97.2
+   "path_mm": 95.3
   },
   {
    "n": 23,
@@ -610,7 +620,7 @@
    "col": "red/white",
    "g": "28 AWG",
    "len": 100,
-   "note": "wakes the driver; meter check first (WIRING.md step B6)",
+   "note": "wakes the driver; first the meter in ohms: SLP to VIN 10 kilohm or more, or OL (WIRING.md step B6)",
    "route": [
     "xiao",
     "drv1"
@@ -628,7 +638,7 @@
      11.2
     ]
    ],
-   "path_mm": 68.0
+   "path_mm": 64.7
   },
   {
    "n": 24,
@@ -636,7 +646,7 @@
    "to": "DRV#2 SLP",
    "col": "red/white",
    "g": "28 AWG",
-   "len": 85,
+   "len": 55,
    "note": "",
    "route": [
     "drv1",
@@ -655,7 +665,7 @@
      11.2
     ]
    ],
-   "path_mm": 53.6
+   "path_mm": 22.9
   },
   {
    "n": 25,
@@ -664,7 +674,7 @@
    "col": "red/white",
    "g": "28 AWG",
    "len": 70,
-   "note": "",
+   "note": "down the short RIGHT window",
    "route": [
     "xiao",
     "d2r_R",
@@ -678,12 +688,17 @@
      10.6
     ],
     [
+     129.0,
+     -8.1,
+     9.0
+    ],
+    [
      121.5,
      8.9,
      3.6
     ]
    ],
-   "path_mm": 38.9
+   "path_mm": 40.5
   },
   {
    "n": 26,
@@ -719,7 +734,7 @@
    "col": "black",
    "g": "28 AWG",
    "len": 75,
-   "note": "",
+   "note": "down the short RIGHT window",
    "route": [
     "xiao",
     "d2r_R",
@@ -733,12 +748,17 @@
      10.6
     ],
     [
+     129.0,
+     -8.1,
+     9.0
+    ],
+    [
      118.96,
      8.9,
      3.6
     ]
    ],
-   "path_mm": 41.9
+   "path_mm": 43.9
   },
   {
    "n": 28,
@@ -773,8 +793,8 @@
    "to": "INA219 SDA",
    "col": "blue",
    "g": "28 AWG",
-   "len": 65,
-   "note": "I2C SDA",
+   "len": 60,
+   "note": "I2C SDA; down the short LEFT window",
    "route": [
     "xiao",
     "d2r_L",
@@ -793,7 +813,7 @@
      3.6
     ]
    ],
-   "path_mm": 33.7
+   "path_mm": 29.0
   },
   {
    "n": 30,
@@ -820,7 +840,7 @@
      3.6
     ]
    ],
-   "path_mm": 24.9
+   "path_mm": 23.6
   },
   {
    "n": 31,
@@ -828,8 +848,8 @@
    "to": "INA219 SCL",
    "col": "green",
    "g": "28 AWG",
-   "len": 80,
-   "note": "I2C SCL",
+   "len": 55,
+   "note": "I2C SCL; down the short LEFT window",
    "route": [
     "xiao",
     "d2r_L",
@@ -843,12 +863,17 @@
      10.6
     ],
     [
+     129.0,
+     8.1,
+     9.0
+    ],
+    [
      116.42,
      8.9,
      3.6
     ]
    ],
-   "path_mm": 47.8
+   "path_mm": 23.5
   },
   {
    "n": 32,
@@ -875,7 +900,7 @@
      3.6
     ]
    ],
-   "path_mm": 25.2
+   "path_mm": 24.9
   },
   {
    "n": 33,
@@ -883,7 +908,7 @@
    "to": "DRV#1 AIN1",
    "col": "purple",
    "g": "28 AWG",
-   "len": 100,
+   "len": 95,
    "note": "deploy (along deck 2's left edge)",
    "route": [
     "xiao",
@@ -902,7 +927,7 @@
      11.2
     ]
    ],
-   "path_mm": 66.4
+   "path_mm": 62.7
   },
   {
    "n": 34,
@@ -910,7 +935,7 @@
    "to": "DRV#1 AIN2",
    "col": "grey",
    "g": "28 AWG",
-   "len": 95,
+   "len": 90,
    "note": "deploy (along deck 2's left edge)",
    "route": [
     "xiao",
@@ -929,7 +954,7 @@
      11.2
     ]
    ],
-   "path_mm": 62.7
+   "path_mm": 57.8
   },
   {
    "n": 35,
@@ -937,7 +962,7 @@
    "to": "DRV#1 BIN1",
    "col": "purple",
    "g": "28 AWG",
-   "len": 95,
+   "len": 90,
    "note": "righting leg (along deck 2's left edge)",
    "route": [
     "xiao",
@@ -956,7 +981,7 @@
      11.2
     ]
    ],
-   "path_mm": 60.0
+   "path_mm": 55.0
   },
   {
    "n": 36,
@@ -964,7 +989,7 @@
    "to": "DRV#1 BIN2",
    "col": "grey",
    "g": "28 AWG",
-   "len": 105,
+   "len": 85,
    "note": "righting leg (along deck 2's left edge)",
    "route": [
     "xiao",
@@ -983,7 +1008,7 @@
      11.2
     ]
    ],
-   "path_mm": 71.9
+   "path_mm": 50.3
   },
   {
    "n": 37,
@@ -1010,7 +1035,7 @@
      11.2
     ]
    ],
-   "path_mm": 35.2
+   "path_mm": 33.0
   },
   {
    "n": 38,
@@ -1037,7 +1062,7 @@
      11.2
     ]
    ],
-   "path_mm": 32.7
+   "path_mm": 33.6
   },
   {
    "n": 39,
@@ -1101,7 +1126,7 @@
      -18.7
     ]
    ],
-   "path_mm": 87.8
+   "path_mm": 87.9
   },
   {
    "n": 41,
@@ -1113,7 +1138,7 @@
    "note": "v37: down the right channel, across and down the lead passage, in at the back of the holder's slot to the end-cap tabs (solder before the holder goes in; 40 mm slack). On deck 2: cross to the LEFT in front of the deck, back along the MP1584's left edge, across between the two boards to DRV#1 (six wires do not fit on the right)",
    "route": [
     "drv1",
-    "edge_fR",
+    "edge_fL",
     "over_bh_R",
     "chan_R",
     "pass_x",
@@ -1133,7 +1158,7 @@
      -15.4
     ]
    ],
-   "path_mm": 103.6
+   "path_mm": 103.2
   },
   {
    "n": 42,
@@ -1145,7 +1170,7 @@
    "note": "",
    "route": [
     "drv1",
-    "edge_fR",
+    "edge_fL",
     "over_bh_R",
     "chan_R",
     "pass_x",
@@ -1165,7 +1190,7 @@
      -15.4
     ]
    ],
-   "path_mm": 112.1
+   "path_mm": 113.3
   },
   {
    "n": 43,
@@ -1257,7 +1282,7 @@
    "to": "Drill motor LEFT - (black)  SWAPPED",
    "col": "black",
    "g": "28 AWG",
-   "len": 165,
+   "len": 170,
    "note": "reversed on purpose: the pair counter-rotates (left pod = left-hand auger, as v35)",
    "route": [
     "drv2",
@@ -1291,7 +1316,7 @@
      14.1
     ]
    ],
-   "path_mm": 104.5
+   "path_mm": 104.6
   },
   {
    "n": 46,
@@ -1333,7 +1358,7 @@
      15.3
     ]
    ],
-   "path_mm": 111.9
+   "path_mm": 111.6
   },
   {
    "n": 47,
@@ -1362,7 +1387,7 @@
      10.6
     ]
    ],
-   "path_mm": 33.0
+   "path_mm": 33.2
   },
   {
    "n": 48,

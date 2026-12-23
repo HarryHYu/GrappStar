@@ -76,9 +76,28 @@ def test_order_follows_the_electronics_guide(D):
     for pid, _, d, _, order in g.PARTS: by.setdefault(d, set()).update(order)
     for d, s in by.items(): assert s == set(g.heading(D["eb"], d)), d
 def test_stop_pages(data):
-    P = data["pages"]; at = {p["id"]: i for i, p in enumerate(P)}; stops = [p for p in P if p["kind"] == "stop"]; assert [p["id"] for p in stops] == ["cells", "table", "meter", "drilltest", "cam1"]
+    P = data["pages"]; at = {p["id"]: i for i, p in enumerate(P)}; stops = [p for p in P if p["kind"] == "stop"]; assert [p["id"] for p in stops] == ["table", "cells", "meter", "drilltest", "cam1"]
     for p in stops: t = [x.get("t", "") for x in p["s"][0]["i"]]; assert "big battery" in t[0] and "loop plug" in t[1] and "USB" in t[2], p["id"]
-    assert at["w12"] < at["cells"] < at["w25"] and at["w16"] < at["table"] < at["w8b"] and at["w48b"] < at["meter"] < at["plug"] and at["w46b"] < at["drilltest"] and at["loose"] < at["five"] < at["w18"]
+    assert at["w12"] < at["places"] < at["w25"] and at["w16"] < at["table"] < at["cells"] < at["slide"] < at["w8b"] and at["w48b"] < at["meter"] < at["plug"] and at["w46b"] < at["drilltest"] and at["loose"] < at["five"] < at["w18"]
+def test_the_cells_go_in_late(data):
+    """no page before the stop page says that the cells are in, every page after it does; the last eight joints say what is live and which pads may be touched"""
+    P = data["pages"]; k = [p["id"] for p in P].index("cells")
+    for i, p in enumerate(P):
+        if p.get("st"): assert p["st"][3][0] == ("No cells" if i < k else "Cells go in here" if i == k else "Cells in: battery board LIVE" if p.get("part") == "last" or p["id"] in ("slide", "meter") else "Cells in"), p["id"]
+    last = [p for p in P if p.get("part") == "last" and p["kind"] == "wire"]; assert [p["n"] for p in last] == [8, 12, 39, 40, 41, 42, 47, 48]
+    for p in last:
+        w = p["s"][0]; assert w["k"] == "warn" and "battery board</b> and the <b>3-pin socket</b> are <b>live" in w["i"][0] and "Touch only" in w["i"][0]
+        for e in p["ends"]:
+            if e["role"] in ("now", "wait"): assert f"<b>{pad(e['pid'])[1].strip()}</b>" in w["i"][0], (p["id"], w["i"][0])
+def test_wires_over_the_cells(D):
+    """the wires that lie over the place of the cells are the ones the papers tell to push aside"""
+    ns = g.over_cells(D); t = g.flat(D["eb"]); assert ns == [3, 4, 6, 8] and t.count("3, 4, 6 and 8") == 3, ns
+def test_the_papers_use_the_same_numbers():
+    """one program version, one SLP test, one window for the pack, and no wire but the camera's that may stay out"""
+    B = os.path.join(g.ROOT, "firmware/dart/BENCH_TEST.md"); T_ = {f: g.flat(g.read(f)) for f in (g.WIRING, B, g.EBUILD)}
+    for f, t in T_.items():
+        assert not re.search(r"50 ohms|tens of kilohm|may also be left out|\(SLP\) may be left out|7 to 8\.4 V|6(?:\.0)? to 8\.4 V|firmware v4\.[0-6], dart|KEDGE v4\.[0-6]\b", t), f
+        assert "6.8 to 8.4 V" in t and "7.4 V: charge first" in t and re.search(r"10 kilohm or more", t), f
 def test_no_beep_test_on_the_battery_board_once_the_cells_are_in(data):
     P = data["pages"]; k = [p["id"] for p in P].index("cells")
     for p in P[k + 1:]:

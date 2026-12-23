@@ -58,7 +58,7 @@ This replaces FILMING_PLAN.md. State of 24 December 2026: the plastic dart is pr
 - **Proves:** "It got up by itself this many times out of this many, on this ground."
 - **Failure:** it lies there after 60 seconds, or the drills stop early. Do not help it. Keep it: a count without the bad tries is worth nothing.
 
-**5. The launcher draws, by hand, without springs. After about 76 hours of printing. The launcher files are being repaired, so probably only after 8 January.** Building sheet stage 4, test 1.
+**5. The launcher draws, by hand, without springs. After about 76 hours of printing. The repaired launcher files are there since 24 December, but probably only after 8 January.** Building sheet stage 4, test 1.
 
 - **Picture:** a finger holds the sliding part at the front. The crank turns, the gear takes it, it goes back, stops half way and stays, then comes free. Then the red bar goes in.
 - **Phone:** 1 m to the left side, as high as the rail. 40 seconds, 3 times.

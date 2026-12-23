@@ -29,7 +29,7 @@ The launcher changed a little while the pictures were being made. Only i_build_l
 |---|---|---|
 | a_draw.mp4 | The motor draws the three springs | much faster: 5 seconds in the film, about 60 seconds in the newest calculation |
 | b_shot.mp4 | The catch lets go, the dart leaves at about 7.2 m/s (three springs) | about 35 times slower |
-| c_flight.mp4 | The flight with three springs: 0.9 seconds, 4.8 m far, 1.3 m high at the highest point | about 6 times slower |
+| c_flight.mp4 | The flight with three springs: 0.9 seconds, 4.8 m far, about 1.25 m high at the highest point | about 6 times slower |
 | d_righting.mp4 | The dart lands on its back and the leg turns it over | landing slowed down, turning shown a little faster |
 | e_drills.mp4 | The drills swing down and drill in. In reality they turn about 60 times a minute and need 9 to 15 seconds | about 1.5 to 2.5 times faster |
 | f_pull.mp4 | The line goes tight and the launcher pulls itself towards the dart. The far part of the line is drawn thicker | first slow motion, then faster |

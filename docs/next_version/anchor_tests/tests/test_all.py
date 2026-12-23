@@ -47,6 +47,12 @@ def test_ratio_against_scipy():
     ci = stats.ttest_1samp(d, 0).confidence_interval(.95); assert c["low"] == pytest.approx(math.exp(ci.low), rel=1e-3) and c["high"] == pytest.approx(math.exp(ci.high), rel=1e-3)
 def test_limits_are_left_out_and_said(): x = pulls([3.] * 5, piece="long screw") + pulls([2., 2.1, 2.2, 1.9], piece="wide screw"); x[0]["end"] = "limit"; c = A.compare(x, "long screw", "wide screw"); assert c == dict(rounds=3, lost=1)
 
+def test_drill_and_thin_stick_stop_at_the_same_weight():
+    x = pulls([3.] * 6, piece="dart's drill") + pulls([3.] * 5 + [6.5], piece="thin stick"); c = A.compare(x, "dart's drill", "thin stick"); assert c["rounds"] == 5 and c["lost"] == 1 and c["ratio"] == pytest.approx(1)
+def test_empty_table_has_the_rounds_of_the_guide():
+    import csv; R = {}
+    for r in csv.DictReader(open(K + "/empty_table.csv")): R.setdefault(int(r["round"]), []).append(r["piece"])
+    assert all(sorted(R[i]) == ["long screw", "thick stick"] for i in range(1, 13)); assert not {13, 14, 15} & set(R); assert all(sorted(R[i]) == ["dart's drill", "long screw", "thin stick", "wide screw"] for i in range(16, 26))
 def test_prediction_is_complete_and_in_order():
     for n in A.PIECES.values():
         for s in A.SOILS.values(): q = P["pieces"][n][s]; assert q["low"] <= q["best"] <= q["high"], (n, s)

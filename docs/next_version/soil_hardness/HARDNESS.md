@@ -5,9 +5,11 @@
 ## 1. The answer first
 
 - **Real garden soil is about 2 to 5 times harder than I guessed.** The best source measured 170 garden plots in one city: vegetable beds 0.98 MPa, under grass 1.70 MPa. I had used 0.1 to 0.3 for a dug bed and 0.3 to 1.0 for settled loam.
-- **Today's dart is hit hardest.** By this sum its drills stop after about 4 mm in settled loam or lawn. In a dug bed they mostly stop at about 10 mm and go in at best in one try of three, with 300 g on the rope. One drill needs about 2 to 11 N of push in a bed and 5 to 30 N in settled loam. It has 0.2 N with a slack rope and 1.6 N at 300 g. **The 38 N in loam are only true if the drills get in. I now think they mostly do not.**
+- **Today's dart is hit hardest.** By this sum its drills stop after about 4 mm in settled loam or lawn. In a dug bed they mostly stop at about 10 mm and go in at best in one try of three, with 300 g on the rope. One drill needs about 2 to 11 N of push in a bed and 5 to 30 N in settled loam. It has 0.2 N with a slack rope and 1.6 N at 300 g. **The 38 N in loam are only true if the drills get in. That is open.**
 - **The fork still wins in the garden, but by less, and only with its hammer.** Fully in: dug bed 37 to 73 %, settled loam 5 to 52 %. Mostly it stops part way. In dry sand it no longer wins: 6 N, like today's dart.
 - **This is a sum, not a test.** Test T1 part A (one drill, your hand, a kitchen scale) can prove it wrong in 45 minutes. Do that before you change anything.
+
+**Correction, later the same day.** A second team checked this page. It agrees on the push a drill has, but finds my zeros too strict, because turning helps more than I assumed when the drill moves slowly. Both numbers for one of today's drills passing 20 mm with about 150 g of push (rope pulled gently): dug bed 0 to 38 % (mine), 75 to 98 % (their sum); settled loam 0 % (mine), 41 to 62 % (theirs). I accept the reason, but the only test behind it is in sand. **So read table 2 as the low case. The first 2 cm are an open question, not a no.** Details: `../drill_bite/DRILL_BITE.md`, section 5.
 
 ## 2. What others measured (table 1)
 

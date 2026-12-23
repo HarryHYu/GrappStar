@@ -7,6 +7,7 @@ Run with a Python that has trimesh, manifold3d, shapely, matplotlib. Each progra
 | fat_fit.py, fat_fit_fine.py, gear_play.py | 5 |
 | rules_count.py | 7 |
 | unmeasured.py, motor_room.py (run from base/ with manifold3d 3.5.4) | UNMEASURED.md |
+| book1_order.py, book1_balance.py, book1_time.py | ATTACK_BOOK_1.md |
 | **Second report** | |
 | jam/build.py, jam/jam.cpp: `python3 jam/build.py folder`, then `folder/jam`, `folder/jam ways`, `stops`, `swapped` | part 1, 2, 3 (wires). Uses copies, changes nothing in firmware/ |
 | hand_shot_ways.py | part 2 |

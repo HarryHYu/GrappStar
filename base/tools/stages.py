@@ -813,8 +813,9 @@ def stage5():
         ("n", [f"4 inserts into the deck: 2 for the gear stand, 2 for the foot of the motor plate (the four {fits.M3_INSERT_D:g} mm holes on the right half; the others are 3.4).",
                "Gear stand (1) into its place between the low ridges on the deck, 2 screws.",
                "Winch gear from stage 3 onto the six sided end of the winch's shaft, a bit of filament with two heads through the small hole in both (as in stage 4: 40 mm long, cut off 5 mm outside, both ends melted to a thick head).",
-               "A little vaseline on the three round posts. One gear (2) onto each post, teeth between teeth; the three are the same. Then the long bar (3) over the ends of all three posts, right up to the step, and a bit of filament with "
-               "two heads through the end of the first and the last post. Turn one gear by hand: all three turn, and the winch gear with them."]),
+               "Plenty of vaseline on the three round posts and in the three gears: dry, they eat nearly half of the motor's force. One gear (2) onto each post, teeth between teeth; the three are the same. Then the long bar (3) over the ends of all three posts, right up to the step, and a bit of filament with "
+               "two heads through the end of the first and the last post. Turn one gear by hand: all three turn, and the winch gear with them.",
+               "Feel every pair of gears: hold one, the other must rattle a tiny bit. No rattle or it runs stiffly: loosen the 2 screws, push the stand away from the winch, tighten again. Still tight: file the teeth lightly. Do not go on with tight gears."]),
         ("h", "The contact levers"),
         ("img", img("lever.jpg"), 104, "The left lever. The right one is the same, on the other wall."),
         ("n", ["Take the bare end of a thin wire (about 40 cm long), wind it once round screw A and turn the screw right down into the step on the wall. The wire must be caught under the head.",
@@ -827,7 +828,7 @@ def stage5():
                "Small gear onto the shaft. The two bits of filament do NOT go in yet: the small gear must slip on the shaft for test 1.",
                "Vaseline on the thick round stub of the motor plate. Main gear (6) onto it, the big ring of teeth towards the plate. Main shaft (7) into its six sided hole, thin end out.",
                "Stand the unit on the deck on the right of the launcher and slide it to the left between the two ridges. The main shaft goes into the cup of the launch sleeve, the teeth go between each other. If it stops, "
-               "turn the three gears a little. Never push hard. 2 screws through the foot.",
+               "turn the three gears a little. Never push hard. 2 screws through the foot. The main gear and the first of the three must rattle a tiny bit too; if not, loosen, push the motor unit forward, tighten.",
                "Third lever (5): put its two wires and screws A and B in first. Push it in from the front, low over the place of the Jetson, then up under the main gear and onto its lug, screw C from the motor's side. It stands slanted, its point against the main gear from below."]),
         ("h", "Test 1: by hand, no battery, no springs"),
         ("img", img("left.jpg"), 112, "From the left rear: the crank with its extension goes on the six sided end."),
@@ -845,7 +846,7 @@ def stage5():
         ("img", img("box.jpg"), 112, "The box from above, lid off, no wires drawn."),
         ("n", ["Fill the box on the table. Computer board into its place, plugs to the outside, the small bar (8) over its end: one end in the slot, 1 screw at the other. Motor driver on its two pins, 2 screws in the other two corners. "
                "Small hole board down into its two grooves. Fuse with a cable tie.",
-               "Box onto the deck from behind and push it forward: its two tongues go under the two bridges. 1 screw through the tab on its left.",
+               "Box onto the deck from the LEFT, about 1 cm behind its place (the winch hangs in the way from behind). Then push it forward: its two tongues go under the two bridges. 1 screw through the tab on its left.",
                "Wires as in firmware/base/WIRING.md, with its meter checks. The contacts: right lever to pin 21, left lever to pin 41, lever for the bumps to pin 40; the second wire of each to GND.",
                "Lid in from the left in its two grooves, 1 screw.", "The Jetson into its rim on the front of the deck, a strap through the two slots. It is not needed for the tests below."]),
         ("h", "Tests 2 to 6: with the motor"),

@@ -1,6 +1,6 @@
 # Base station wiring
 
-For firmware `base-3.0.2`. Board: ESP32-S3 DevKitC (any variant), the black board with two USB sockets side by side. Motor driver:
+For firmware `base-3.0.3`. Board: ESP32-S3 DevKitC (any variant), the black board with two USB sockets side by side. Motor driver:
 BTS7960, the board with a big black finned heat sink and four big screw terminals. The pin numbers are the ones in
 `grappstar_base/pins.h`. This wiring has not been tested on a real base yet: check every step with the multimeter.
 

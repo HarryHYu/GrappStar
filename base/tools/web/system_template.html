@@ -11,11 +11,12 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:13px/1
 #info{left:var(--gl);top:12px;width:340px;max-width:calc(100vw - var(--gl) - var(--gr));max-height:calc(100vh - 190px);overflow:auto}
 #info h1{font-size:15px;margin:0 0 2px}
 .sub{color:var(--mute);font-size:12px}
-#ptitle{font-weight:bold;font-size:14px;color:var(--acc);margin-top:8px}
-#ptext{margin:2px 0 6px}
+#ptitle{font-weight:bold;font-size:17px;color:var(--acc);margin-top:8px}
+#ptext{margin:2px 0 6px;font-size:14px}
 #ro{font:12px/1.5 Menlo,Consolas,monospace;border-top:1px solid var(--line);padding-top:6px;display:grid;grid-template-columns:auto 1fr;column-gap:10px}
+details{margin-top:8px}summary{cursor:pointer;color:var(--mute)}#pdeep{margin-top:6px}
 #ro span:nth-child(odd){color:var(--mute)}
-#tools{right:var(--gr);top:12px;width:290px;max-height:calc(100vh - 190px);overflow:auto}
+#tools{display:none;right:var(--gr);top:48px;width:290px;max-height:calc(100vh - 190px);overflow:auto}
 #tools h2{font-size:11px;margin:10px 0 4px;color:var(--mute);text-transform:uppercase;letter-spacing:.05em}
 #tools h2:first-child{margin-top:0}
 .row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
@@ -35,13 +36,13 @@ label{cursor:pointer}
 .pi .sw{width:10px;height:10px;border-radius:2px;margin-top:3px;flex:none;border:1px solid #0003}
 .pi .n{font-weight:bold;word-break:break-all}.pi .d{color:var(--mute);font-size:11px;max-height:3.1em;overflow:hidden}.pi.off{opacity:.4}
 #tip{position:fixed;pointer-events:none;background:var(--panel);border:1px solid var(--line);padding:6px 8px;border-radius:5px;max-width:300px;display:none;font-size:12px;z-index:5}
-#toggles{position:fixed;right:var(--gr);bottom:128px;display:none;gap:6px}
+#tools.open{display:block}
+#toggles{position:fixed;right:var(--gr);top:12px;display:flex;gap:6px}
 #legend{margin-top:6px;font-size:11px;color:var(--mute)}
 #legend b{color:var(--ink)}
 @media (max-width:760px){
-  #info{width:auto;right:var(--gr);padding:8px 10px;max-height:40vh}#info .sub,#ro,#legend{display:none}#info.more #ro{display:grid}#info.more #legend{display:block}
-  #tools{display:none;left:var(--gl);right:var(--gr);width:auto;top:auto;bottom:160px;max-height:45vh}#tools.open{display:block}
-  #toggles{display:flex;bottom:160px}#toggles.up{bottom:calc(45vh + 170px)}
+  #info{width:auto;right:var(--gr);padding:8px 10px;max-height:40vh}#info #sub,#info details:not([open]),#legend{display:none}
+  #tools{left:var(--gl);right:var(--gr);width:auto;top:auto;bottom:160px;max-height:45vh}#toggles{top:auto;bottom:170px}#toggles.up{bottom:calc(45vh + 170px)}
   #phases{max-height:56px;overflow:auto}
 }
 </style></head><body>
@@ -50,29 +51,29 @@ label{cursor:pointer}
   <h1 id="ttl"></h1>
   <div class="sub" id="sub"></div>
   <div id="ptitle"></div><div id="ptext"></div>
-  <div id="ro"></div>
+  <details><summary>numbers</summary><div id="ro"></div><div id="pdeep" class="sub"></div></details>
   <div id="legend"></div>
 </div>
 <div class="panel" id="tools">
   <h2>Camera</h2>
-  <div class="row"><button data-c="overview">overview</button><button data-c="base">base close</button><button data-c="dart">dart close</button><button data-c="follow">follow dart</button></div>
-  <div class="row" style="margin-top:6px"><button data-c="rail">rail and reel</button><button data-c="seat">line on the rail</button><button data-c="muzzle">lip roller</button><button data-c="side">side</button><button data-c="top">top</button><button id="theme">theme</button></div>
+  <div class="row"><button data-c="film">film</button><button data-c="overview">whole path</button><button data-c="base">launcher</button><button data-c="dart">dart</button><button data-c="follow">stay with the dart</button></div>
+  <div class="row" style="margin-top:6px"><button data-c="rail">sled and winch</button><button data-c="seat">rope</button><button data-c="muzzle">front of the sled</button><button data-c="side">side</button><button data-c="top">top</button><button id="theme">theme</button></div>
   <h2>Show</h2>
-  <div class="row"><label><input type="checkbox" id="sBase" checked> base</label><label><input type="checkbox" id="sDart" checked> dart</label>
-    <label><input type="checkbox" id="sLine" checked> line</label><label><input type="checkbox" id="sSoil" checked> soil see-through</label></div>
-  <div class="row" style="margin-top:6px">explode <input type="range" id="explode" min="0" max="100" value="0"></div>
-  <h2>Section cut</h2>
+  <div class="row"><label><input type="checkbox" id="sBase" checked> launcher</label><label><input type="checkbox" id="sDart" checked> dart</label>
+    <label><input type="checkbox" id="sLine" checked> rope</label><label><input type="checkbox" id="sSoil" checked> soil see-through</label></div>
+  <div class="row" style="margin-top:6px">pull apart <input type="range" id="explode" min="0" max="100" value="0"></div>
+  <details><summary>Cut it open</summary>
   <div class="row"><select id="cax"><option value="none">no cut</option><option value="x">x (along)</option><option value="y">y (across)</option><option value="z">z (level)</option></select>
   <label><input type="checkbox" id="cflip"> flip</label><span id="cval" class="sub"></span></div>
   <div class="row"><input type="range" id="cut" min="0" max="1000" value="500"></div>
-  <div class="sub">The cut spans the parts in view when you pick the axis.</div>
-  <h2>Parts <span class="sub" style="text-transform:none;letter-spacing:0">(hover to highlight, click to hide)</span></h2>
-  <div id="plist"></div>
+  </details>
+  <details><summary>All parts (tap one to hide it)</summary><div id="plist"></div></details>
 </div>
-<div id="toggles"><button id="tInfo">info</button><button id="tTools">tools</button></div>
+<div id="toggles"><button id="tTools">cameras and more</button></div>
 <div class="panel" id="bottom">
   <div class="row"><button id="play">pause</button>
-    <select id="speed"><option value="0.1">0.1x</option><option value="0.25">0.25x</option><option value="0.5">0.5x</option><option value="1" selected>1x real time</option><option value="2">2x</option><option value="4">4x</option><option value="8">8x</option></select>
+    <button id="camback" hidden>film camera again</button>
+    <select id="speed"><option value="0" selected>film speed</option><option value="0.1">0.1x</option><option value="0.25">0.25x</option><option value="0.5">0.5x</option><option value="1">1x real time</option><option value="2">2x</option><option value="4">4x</option><option value="8">8x</option></select>
     <label><input type="checkbox" id="loop" checked> loop</label>
     <span id="time"></span></div>
   <div id="bar"></div>

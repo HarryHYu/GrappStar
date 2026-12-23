@@ -423,7 +423,7 @@ import os as _os
 BUILD = _os.environ.get("GRAPPSTAR_BUILD", "D50").upper()
 
 D51 = dict(
-    version="1.9.0",
+    version="1.9.1",
     # ---- firmware keys (fw-base reads exactly these names; the CAD values below are the truth)
     rail_deg=34.0,                       # fixed rail angle (physics: base/out/d51/physics)
     shot=dict(cycle_deg=553.8, home_open_deg=9.0, cock_stop_deg=411.0, release_deg=432.7, full_draw_deg=424.8,
@@ -461,12 +461,12 @@ D51 = dict(
                    "frees it on FORWARD; a light rubbing finger on the drum's flange. rotor_ratio = drum turns per main shaft turn "
                    "(wiper_deg in this file always means the MAIN SHAFT; the white wheel turns MOTOR ratio 2.75 times as far, "
                    "the other way round)"),
-    tension=dict(k_n_per_a=18.9, offset_n=-1.5, takeup_n=5.0, approach_n=20.0, tow_limit_n=40.0, tow_limit_max_n=50.0,
+    tension=dict(k_n_per_a=15.4, offset_n=-1.5, takeup_n=5.0, approach_n=20.0, tow_limit_n=40.0, tow_limit_max_n=50.0,
                  tow_cap_m=dict(n40=2.0, n50=3.6, note="the carriage stays on its front stop only above these dart distances at 40 / 50 N: "
                                                        "the line's turn over the sled's nose pushes it. D54: worked out with TWO springs "
                                                        "(preload 19.9 N, 0.9 margin), so it holds with three too; d51_physics.json tow_push"),
                  note="T_dart = k_n_per_a x (spool_r_full / r_pack) x (I - I_free) + offset_n; k at the FULL drum (r 29): "
-                      "D54: main shaft 1.13 N m/A (the guessed motor through 2.75:1), winch drive 0.79, drum 1.5, line over the "
+                      "D54: main shaft 1.13 N m/A (the guessed motor through 2.75:1), winch drive 0.65 (D58: three greased gears on their posts), drum 1.5, line over the "
                       "sled's smooth nose 1.09 (no roller); the two rubbing fingers are inside I_free; base/physics/d51.py. The "
                       "motor numbers are guesses: calibrate with the luggage scale (MEASURE G9). takeup_n 5 N is only about "
                       "0.3 A above free running: with a weak motor raise it, not lower it"),
@@ -552,7 +552,7 @@ if _os.path.exists(_mj):
 D51["angles"] = dict(release=D51["shot"]["release_deg"], rest=D51["shot"]["cycle_deg"], cock_stop=D51["shot"]["cock_stop_deg"])
 
 if BUILD == "D51":
-    VERSION = "1.9.0-D51"
+    VERSION = "1.9.1-D51"
     _R = D51["reel"]
     LAYOUT = dict(LAYOUT)
     LAYOUT["footprint"] = dict(x=D51["footprint"]["x"], y=D51["footprint"]["y"],

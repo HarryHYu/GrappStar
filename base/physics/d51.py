@@ -85,8 +85,11 @@ R_HUB = 0.01325           # drum hub on the d26 journal
 LINE_M, LINE_A = 12.0, 1.15e-6      # line on the drum, packed area per m of line (m2)
 I_DRUM, M_DRUM = CAD["drum_i"], CAD["drum_kg"]
 MU_PAD, MU_HUB = 0.60, 0.25         # TPU finger on PPA-CF, PPA-CF on PPA-CF
-# drive: four spur meshes 0.97 each, three gears on their posts 0.97 each, the winch shaft bearings 0.98
-ETA_MESH = 0.97 ** 4 * 0.97 ** 3 * 0.98
+# drive: four spur meshes 0.97 each, the winch shaft bearings 0.98, three gears on their greased d20 posts: in a straight row the two tooth
+# forces on a gear point the same way, so its post carries twice the tooth force and each gear loses 2 x mu x post radius / pitch radius
+MU_POST = 0.15                      # printed gear on a printed post with vaseline (motor_chain's greased bearings); dry about 0.25
+ETA_POST = 1.0 - 2.0 * MU_POST * 10.0 / 32.5            # D58: 0.91 a gear (D57 said 0.97, the old big wheel's number)
+ETA_MESH = 0.97 ** 4 * ETA_POST ** 3 * 0.98
 MU_NOSE = 0.10                      # Dyneema on the sled's printed round nose
 GAIN_ROLLER = math.exp(MU_NOSE * math.radians(50.0))   # the line bends about 50 deg over the nose in a tow: about 1.09
 GAIN_HUB = 1.0 + MU_HUB * R_HUB / R_FULL     # the free drum's hub friction grows with the line pull

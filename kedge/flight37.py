@@ -11,7 +11,7 @@ import numpy as np
 import flight35 as F
 import mass34
 HERE = os.path.dirname(os.path.abspath(__file__))
-SEP = json.load(open(os.path.join(os.environ.get("GRAPPSTAR_BASE_DIR") or os.path.join(HERE, "..", "base"), "out", "system", "system.json")))["checks"]["separation"]
+SEP = dict(v0=9.422, tipoff_deg=11.9)                                             # the worst case of all launchers so far (D51, three springs), kept on purpose: base's own sim now shoots softer
 PT = json.load(open(os.path.join(HERE, "out37", "parts.json")))["P"]
 V0 = float(SEP["v0"]); TIP = float(SEP["tipoff_deg"]); WT = math.radians(TIP) / 0.15
 SPEEDS = (4.24, 6.83, 8.16, V0)                                                    # m/s: 1, 2, 3 springs on D55, and the old launcher's

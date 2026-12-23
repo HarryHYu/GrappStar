@@ -4,7 +4,7 @@ One guide from parts to first mission: print, wire, flash, calibrate, test. Ever
 wiring step starts with the battery unplugged.
 
 
-Built 2026-12-23 10:34 Sydney time from commit `5492156`.
+Built 2026-12-23 11:36 Sydney time from commit `2788d94`.
 
 
 How to use it: read section 1 and 2 first, then work through the "Order of work" list in section 1. Where a section
@@ -18,7 +18,7 @@ guide after any change, from the repo folder: `kedge/.venv/bin/python docs/build
 ## Start here
 
 State of 23 December 2026. The dart is finished and ready for its test prints. The base is split into six small stages (0 to 5), each with its own
-files and its own sheet with pictures. Nothing has to be bought. What every dart file looks like: `KEDGE_v37_what_is_in_each_file.pdf`.
+files and its own sheet with pictures. Nothing has to be bought. What every print file looks like: `KEDGE_v37_what_is_in_each_file.pdf` for the dart, `base/stages/WHAT_IS_IN_EACH_FILE.pdf` for the launcher.
 
 ### 1. Print these now, in this order
 
@@ -72,7 +72,7 @@ tube and the groove round it (the paperclip runs there). Trim the brim of both c
 - **The dart you printed in PLA could not have held its two right-angle motors.** They were drawn turned by a quarter turn, with the shaft 2 mm off. I found
   it by measuring your photos again, and the makers' drawings of this motor say the same. The new frame is built round their true shape, and letter L of the fit test proves it before the long print.
 - The drills are held on by a bent paperclip, the rope runs round a printed post in the frame, the nose clicks on, there is no glue. Five screws in the whole dart.
-- The launcher's giant gear wheel is gone. Three small gears, held on both sides, carry the turn from the motor to the winch. If you kept older launcher files, throw them away.
+- The launcher's giant gear wheel is gone. Three small gears, held on both sides, carry the turn from the motor to the winch. They turn on three plain posts, so these need vaseline. If you kept older launcher files, throw them away.
 - The order of building the dart is new: you switch it on and test the motors while everything is still open. The lid, the covers and the tail go on after that.
 - The drills cannot be pushed into the ground by the dart itself, it is too light. A gentle pull on the rope (200 to 300 g) makes the tips dig in, so the
   base winds in slowly while the dart drills.
@@ -103,9 +103,11 @@ All the base's guesses: `base/spec/ASSUMPTIONS.md`. All the dart's: the end of `
 | What | Where |
 |---|---|
 | Dart: print files, fit test sheet, building steps in pictures, run sheet (the same steps with all the details) | `kedge/pack_v37` |
-| Base: print files and sheets, one folder for each stage | `base/stages` |
+| Base: print files and sheets, one folder for each stage; a picture of every file: `WHAT_IS_IN_EACH_FILE.pdf` | `base/stages` |
 | Wiring, with every wire's length and a picture of the pads | `docs/build/ELECTRONICS_BUILD.pdf` |
 | Dart in 3D: turn it, take it apart, cut it open | https://claude.ai/artifact/Sqt8tF67veTYfxQjUFTZ5f |
+| The whole mission as a film: load, fire, land, dig in, pull, come home | https://claude.ai/artifact/1ViGrPqAX8p8bqLS6EPbs1 |
+| How the launcher works, seven small moving models | https://claude.ai/artifact/4FS4cuki8LGmEv3vkZhPgt |
 | Garden and pull tests of the dart | `kedge/DART_PULLTEST.md` |
 | First power, bench tests | `firmware/dart/BENCH_TEST.md`, `firmware/base/BENCH_TEST.md` |
 
@@ -305,7 +307,7 @@ sets that are tried before the PPA-CF ones). They are in section 4.
 | launch_winch_key_l | launch | PLA | 1 | 1.9 | 1.9 | Loose square block, half in the rail's rear end, half in the winch frame: it takes the sideways load off the screws |
 | launch_winch_key_r | launch | PLA | 1 | 1.9 | 1.9 | Loose square block, half in the rail's rear end, half in the winch frame: it takes the sideways load off the screws |
 | motor_plate | motor | PLA | 1 | 224.3 | 224.3 | Motor plate with its deck foot, ribs and the main gear's d26 stub, one print on its back face, no support |
-| winch_bracket | winch | PLA | 1 | 259.4 | 259.4 | Gear stand: three posts for the three equal gears, the tower for the index contact lever, 2 x M3 x 8 into the deck; prints lying on its front face, no support |
+| winch_bracket | winch | PLA | 1 | 285.9 | 285.9 | Gear stand: three posts for the three equal gears, the tower for the index contact lever, 2 x M3 x 8 into the deck; prints lying on its front face, no support |
 | winch_frame | winch | PLA | 1 | 129.6 | 129.6 | Winch frame: three walls on a floor. Bolts to the rear end of the rail (2 x M3 x 8 and two loose square blocks), stands on a table on its floor; prints standing on its bolting face, no support |
 | winch_idler_1 | winch | PLA | 1 | 43.6 | 43.6 | One of three equal gears, 26 teeth, in a row between the main gear and the winch gear |
 | winch_idler_2 | winch | PLA | 1 | 43.6 | 43.6 | One of three equal gears, 26 teeth, in a row between the main gear and the winch gear |
@@ -342,7 +344,7 @@ sets that are tried before the PPA-CF ones). They are in section 4.
 
 | material | parts | mass g | filament m (1.75 mm) |
 |---|---|---|---|
-| PLA | 24 | 2929 | 982.1 |
+| PLA | 24 | 2956 | 991.0 |
 | PPA-CF | 21 | 859 | 285.8 |
 | TPU | 4 | 52 | 17.9 |
 
@@ -477,13 +479,13 @@ Each stage has its own folder in `base/stages` with its 3MF files and its sheet.
 | 4 launcher | `4f_moving_try.3mf` | PLA, brim 5 mm | 15 h 45 | 459 g | for the tests up to one spring |
 | 4 launcher | `4g_bumpers.3mf` | TPU | 3 h 50 | 49 g |  |
 | 4 launcher | `4h_moving_final.3mf` | PPA-CF, brim 5 mm | 19 h 15 | 444 g | before the second spring |
-| 5 all together | `5a_gear_stand.3mf` | PLA | 5 h 45 | 261 g |  |
+| 5 all together | `5a_gear_stand.3mf` | PLA | 6 h 30 | 288 g |  |
 | 5 all together | `5b_three_gears.3mf` | PLA | 5 h | 174 g |  |
 | 5 all together | `5c_main_gear_lid.3mf` | PLA | 7 h 15 | 291 g |  |
 | 5 all together | `5d_box.3mf` | PLA | 5 h 30 | 173 g |  |
 | 5 all together | `5e_main_shaft.3mf` | PPA-CF, brim 5 mm | 1 h 35 | 42 g |  |
 
-All stages together: PLA 4.3 kg in 114 h, PPA-CF 885 g in 36 h, TPU 54 g in 4 h.
+All stages together: PLA 4.4 kg in 115 h, PPA-CF 885 g in 36 h, TPU 54 g in 4 h.
 
 To save plastic: the deck, the rails and the side plates of stage 4 may be printed with 30 % infill and more walls. That saves 0.7 kg and 11 hours. The table with the settings is on page 2 of the sheet of stage 4. Everything else stays at 100 %.
 
@@ -979,7 +981,7 @@ Everything comes together. The motor now does what your hand did in stages 3 and
 
 | File | Material | What is on it | Settings | Time, weight |
 |---|---|---|---|---|
-| 5a_gear_stand.3mf | PLA | A = the gear stand | 0.2 mm, 100 % infill, no support | 5 h 45 min, 261 g |
+| 5a_gear_stand.3mf | PLA | A = the gear stand | 0.2 mm, 100 % infill, no support | 6 h 30 min, 288 g |
 | 5b_three_gears.3mf | PLA | A = the small bar for the computer board; B = the contact levers (print them in green if you can) (x3); C = the three equal gears (x3); D = the long bar with three holes | 0.2 mm, 100 % infill, no support | 5 h, 174 g |
 | 5c_main_gear_lid.3mf | PLA | A = the main gear (two rings of teeth); B = the lid of the electronics box | 0.2 mm, 100 % infill, no support | 7 h 15 min, 291 g |
 | 5d_box.3mf | PLA | A = the electronics box | 0.2 mm, 100 % infill, no support | 5 h 30 min, 173 g |
@@ -998,7 +1000,8 @@ All of this stays at 100 % infill: the gear stand, the gears and the shaft carry
 1. 4 inserts into the deck: 2 for the gear stand, 2 for the foot of the motor plate (the four 4 mm holes on the right half; the others are 3.4).
 2. Gear stand (1) into its place between the low ridges on the deck, 2 screws.
 3. Winch gear from stage 3 onto the six sided end of the winch's shaft, a bit of filament with two heads through the small hole in both (as in stage 4: 40 mm long, cut off 5 mm outside, both ends melted to a thick head).
-4. A little vaseline on the three round posts. One gear (2) onto each post, teeth between teeth; the three are the same. Then the long bar (3) over the ends of all three posts, right up to the step, and a bit of filament with two heads through the end of the first and the last post. Turn one gear by hand: all three turn, and the winch gear with them.
+4. Plenty of vaseline on the three round posts and in the three gears: dry, they eat nearly half of the motor's force. One gear (2) onto each post, teeth between teeth; the three are the same. Then the long bar (3) over the ends of all three posts, right up to the step, and a bit of filament with two heads through the end of the first and the last post. Turn one gear by hand: all three turn, and the winch gear with them.
+5. Feel every pair of gears: hold one, the other must rattle a tiny bit. No rattle or it runs stiffly: loosen the 2 screws, push the stand away from the winch, tighten again. Still tight: file the teeth lightly. Do not go on with tight gears.
 
 ### The contact levers
 
@@ -1016,7 +1019,7 @@ All of this stays at 100 % infill: the gear stand, the gears and the shaft carry
 1. Motor with its cover against the back of the motor plate, 3 screws (as in stage 2).
 2. Small gear onto the shaft. The two bits of filament do NOT go in yet: the small gear must slip on the shaft for test 1.
 3. Vaseline on the thick round stub of the motor plate. Main gear (6) onto it, the big ring of teeth towards the plate. Main shaft (7) into its six sided hole, thin end out.
-4. Stand the unit on the deck on the right of the launcher and slide it to the left between the two ridges. The main shaft goes into the cup of the launch sleeve, the teeth go between each other. If it stops, turn the three gears a little. Never push hard. 2 screws through the foot.
+4. Stand the unit on the deck on the right of the launcher and slide it to the left between the two ridges. The main shaft goes into the cup of the launch sleeve, the teeth go between each other. If it stops, turn the three gears a little. Never push hard. 2 screws through the foot. The main gear and the first of the three must rattle a tiny bit too; if not, loosen, push the motor unit forward, tighten.
 5. Third lever (5): put its two wires and screws A and B in first. Push it in from the front, low over the place of the Jetson, then up under the main gear and onto its lug, screw C from the motor's side. It stands slanted, its point against the main gear from below.
 
 ### Test 1: by hand, no battery, no springs
@@ -1038,7 +1041,7 @@ The small gear and the motor's shaft have three pairs of small holes. Turn the g
 ![The box from above, lid off, no wires drawn.](../../base/stages/5_all_together/img/box.jpg "112 mm")
 
 1. Fill the box on the table. Computer board into its place, plugs to the outside, the small bar (8) over its end: one end in the slot, 1 screw at the other. Motor driver on its two pins, 2 screws in the other two corners. Small hole board down into its two grooves. Fuse with a cable tie.
-2. Box onto the deck from behind and push it forward: its two tongues go under the two bridges. 1 screw through the tab on its left.
+2. Box onto the deck from the LEFT, about 1 cm behind its place (the winch hangs in the way from behind). Then push it forward: its two tongues go under the two bridges. 1 screw through the tab on its left.
 3. Wires as in firmware/base/WIRING.md, with its meter checks. The contacts: right lever to pin 21, left lever to pin 41, lever for the bumps to pin 40; the second wire of each to GND.
 4. Lid in from the left in its two grooves, 1 screw.
 5. The Jetson into its rim on the front of the deck, a strap through the two slots. It is not needed for the tests below.
@@ -1506,7 +1509,7 @@ Write down: **left pod ok / slipped at ____ kg, right pod ok / slipped at ____ k
 
 - It holds: good.
 - It slips with less: stop here and send a photo of both couplers. They are the two round shafts (`coupler_L` and
-  `coupler_R`) in `4_dart_real_small_parts_PPA-CF`, about 1 g each to print again.
+  `coupler_R`) in `4_dart_real_small_parts_PPA-CF`, 1.5 g each to print again.
 - Afterwards hold `!` until the pods stop by themselves.
 
 **What a slip looks like later, after a hard landing:** the pods hang a little down (up to 3 cm at the tips) although they
@@ -1696,7 +1699,7 @@ always come from WIRING.md.
 Diagram: `system_electrical.svg` / `system_electrical.png` (source `system_electrical.dot`). The ESP32 pin
 table is owned by `firmware/base/WIRING.md` and `firmware/base/grappstar_base/pins.h`; this page shows how the
 whole rover is powered and connected. If this page and WIRING.md ever disagree on a pin, WIRING.md wins. The base has
-one wiper motor on one BTS7960 motor driver and three printed contacts (firmware `base-3.0.2`).
+one wiper motor on one BTS7960 motor driver and three printed contacts (firmware `base-3.0.3`).
 
 #### 1. What is on the rover
 
@@ -1822,7 +1825,7 @@ unplug the battery.
 
 ### Base station wiring
 
-For firmware `base-3.0.2`. Board: ESP32-S3 DevKitC (any variant), the black board with two USB sockets side by side. Motor driver:
+For firmware `base-3.0.3`. Board: ESP32-S3 DevKitC (any variant), the black board with two USB sockets side by side. Motor driver:
 BTS7960, the board with a big black finned heat sink and four big screw terminals. The pin numbers are the ones in
 `grappstar_base/pins.h`. This wiring has not been tested on a real base yet: check every step with the multimeter.
 
@@ -1967,7 +1970,7 @@ cable. Flash the dart XIAO before it is soldered in.
 
 *From `firmware/base/README.md`:*
 
-### GrappStar base station firmware (base-3.0.2)
+### GrappStar base station firmware (base-3.0.3)
 
 This is the program for the computer board in the base (ESP32-S3 DevKitC: a black board as long as a finger, with two USB
 sockets side by side). It runs the one wiper motor that draws the launcher, fires it and winds the line in, and it reads the
@@ -1999,8 +2002,8 @@ parts D54). It has passed its tests on a computer; it has not run a real base ye
 
 | Do | You should see | If not |
 |---|---|---|
-| Tools > Serial Monitor, line ending "Newline", tap RST | a line with `"evt":"BOOT"`, `"fw":"base-3.0.2"`, `"phase":"REST"`, then lines starting `{"tel":` running by ten times a second | nothing at all: wrong socket, or "USB CDC On Boot" was not Enabled. `"phase":"COCKED"`: the wire on pin 21 is off; the base takes that for a drawn launcher, on purpose |
-| type `{"id":1,"cmd":"ping"}`, Enter | `{"id":1,"ok":true,"fw":"base-3.0.2",...}` between the other lines (untick Autoscroll to read) | line ending is not "Newline". `BAD_JSON`: a typing mistake, use straight quotes |
+| Tools > Serial Monitor, line ending "Newline", tap RST | a line with `"evt":"BOOT"`, `"fw":"base-3.0.3"`, `"phase":"REST"`, then lines starting `{"tel":` running by ten times a second | nothing at all: wrong socket, or "USB CDC On Boot" was not Enabled. `"phase":"COCKED"`: the wire on pin 21 is off; the base takes that for a drawn launcher, on purpose |
+| type `{"id":1,"cmd":"ping"}`, Enter | `{"id":1,"ok":true,"fw":"base-3.0.3",...}` between the other lines (untick Autoscroll to read) | line ending is not "Newline". `BAD_JSON`: a typing mistake, use straight quotes |
 | look at `"sw"` | `{"H":1,"S":1}`: both contacts closed | |
 | pull the wire off pin 21, put it back | `H` goes away and comes back | wrong pin: count again from the print on the board |
 | the same with pin 41 | `S` goes and comes back | the same |
@@ -3088,7 +3091,7 @@ from the physics model and the operator page refuses to tow.
 
 ## Base station calibration
 
-Firmware `base-3.0.2`. Teach the base its real motor and springs. Do BENCH_TEST.md part 1 first. Sections 1 to 3 are done with the bare
+Firmware `base-3.0.3`. Teach the base its real motor and springs. Do BENCH_TEST.md part 1 first. Sections 1 to 3 are done with the bare
 motor, the rest in the assembled base. In this order, because each one uses the ones before.
 
 - Commands go into the Arduino Serial Monitor (line ending "Newline"), or on the Jetson into `python3 -m grappstar base console`
@@ -3162,7 +3165,7 @@ goes tight with a jerk, and the numbers come out wrong.
 4. Now the pull that counts. `stop`, free the drum, pull the line 30 cm loose again (hold it: it lets go with a jerk), set `line_m` again, then
    `{"id":7,"cmd":"tow","max_n":25}`. At `LIMIT` write down its `tension_n` and what the scale shows. The gearbox holds the line, so there is time.
 5. Step 4 three times, always from a loose line. Each time work out: scale in kg x 9.81 / `tension_n`. Take the middle one of the three.
-6. New value = old value x that number. Example: the scale shows 2.31 kg, `tension_n` 25.4: 2.31 x 9.81 / 25.4 = 0.89, and 18.9 x 0.89 = 16.8. `stop`, then
+6. New value = old value x that number. Example: the scale shows 2.31 kg, `tension_n` 25.4: 2.31 x 9.81 / 25.4 = 0.89, and 15.4 x 0.89 = 13.7. `stop`, then
    `{"id":8,"cmd":"set","key":"k_n_per_a","val":16.8}`.
 7. Check, again from a loose line: `{"id":9,"cmd":"tow","max_n":20}`. The scale should show 1.6 to 2.4 kg. If not: steps 4 to 6 once more.
 8. `stop`, free the drum, untie the scale, `set require_seated true`.
@@ -3207,7 +3210,7 @@ Never move the USB plug with the battery in.
 
 ### Base station bench test
 
-Firmware `base-3.0.2`. First do the page "First flash and first look" in README.md, then wire the box (WIRING.md, with its meter
+Firmware `base-3.0.3`. First do the page "First flash and first look" in README.md, then wire the box (WIRING.md, with its meter
 checks). This page is in two parts: **Part 1** the electronics with the bare motor, before the launcher is built; **Part 2** the
 assembled base, from rubber bands to three springs. The geometry and the safety distances for Part 2 are in
 `docs/build/TEST_PLAN.md`.
@@ -3475,8 +3478,8 @@ Cocking 2 springs: 3.07 N m at the main shaft, 1.55 N m at the motor's white whe
 Stopping the carriage, 2 springs: 3.82 J into the two TPU bumpers: 23.1 mm and 331 N if the TPU is soft, 16.4 mm and 467 N if hard (40 mm is all there is).
 The dart is pushed with up to 25.4 g (50.2 ms stroke). The line is taut at the shot and pulls the drum round with at most 7.7 N.
 
-Winch: line 5.1 to 7.5 cm/s at free speed. A 50 N tow needs 0.67 N m at the white wheel (2.68 A) with a full drum. The most the drive can pull before the pins break or the motor stops: 170 N (full drum) to 246 N (empty).
-Tension law for the firmware: T_dart = 18.9 x (29 / r_pack) x (I - I_free) - 1.5 N (from the motor guess: calibrate with the luggage scale).
+Winch: line 5.1 to 7.5 cm/s at free speed. A 50 N tow needs 0.82 N m at the white wheel (2.94 A) with a full drum. The most the drive can pull before the pins break or the motor stops: 139 N (full drum) to 202 N (empty).
+Tension law for the firmware: T_dart = 15.4 x (29 / r_pack) x (I - I_free) - 1.5 N (from the motor guess: calibrate with the luggage scale).
 A strong pull with the dart close and low pushes the carriage back off its place: keep it under 40 N inside 2.0 m and under 50 N inside 3.6 m (two springs).
 
 Strength of the winch (allowed: PPA-CF 80 MPa along the layers, 30 across, gear teeth 25; PLA 40 and 15, gear teeth 15, once 40):

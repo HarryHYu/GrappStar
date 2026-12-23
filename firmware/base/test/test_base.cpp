@@ -175,7 +175,7 @@ static void testPersist() {
 static void testProtocolBasics() {
   T("protocol: one reply per command, errors, removed D50 commands");
   Rig R;
-  CHECK(R.cmd("{\"id\":17,\"cmd\":\"ping\"}").find("{\"id\":17,\"ok\":true,\"fw\":\"base-3.0.2\"") == 0, "ping reply: id, ok, fw base-3.0.2");
+  CHECK(R.cmd("{\"id\":17,\"cmd\":\"ping\"}").find("{\"id\":17,\"ok\":true,\"fw\":\"base-3.0.3\"") == 0, "ping reply: id, ok, fw base-3.0.3");
   CHECK(R.cmd("garbage") == "{\"id\":null,\"ok\":false,\"err\":\"BAD_JSON\"}", "bad json");
   std::string longl = "{\"id\":1,\"cmd\":\"ping\",\"x\":\"" + std::string(260, 'a') + "\"}";
   CHECK(R.err(longl) == "TOO_LONG", "line over 256 bytes");

@@ -17,7 +17,7 @@ def test_base_via_pty(capsys):
         assert cli.main(["base", "ping", "--port", mb.pty_path]) == 0
         assert '"ok": true' in capsys.readouterr().out
         assert cli.main(["base", "cmd", '{"cmd": "get", "key": "fw"}', "--port", mb.pty_path]) == 0
-        assert "base-3.0.2" in capsys.readouterr().out
+        assert "base-3.0.3" in capsys.readouterr().out
     finally:
         mb.stop()
 
@@ -169,7 +169,7 @@ def test_base_console_one_connection_shows_tel_and_sends_commands():
         time.sleep(1.5)
         text = out.getvalue()
         assert "TEL state=" in text and "REPLY" in text and "ERROR" in text
-        assert '"val": "base-3.0.2"' in text
+        assert '"val": "base-3.0.3"' in text
         assert "EVENT" in text or '"ok": true' in text
         assert text.count("REPLY") == 3                # "stop" after quit is never sent
     finally:

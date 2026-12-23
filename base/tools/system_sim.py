@@ -1,4 +1,4 @@
-"""GrappStar SYSTEM SIM: the D51 base station and the KEDGE v35 dart together through the whole mission, in real time.
+"""GrappStar SYSTEM SIM: the D51 base station and the KEDGE v37 dart together through the whole mission, in real time.
 
     python -m tools.system_sim [OUT] [--rebuild] [--shots] [--dt 0.05]
 
@@ -14,8 +14,8 @@ Sources (nothing hard coded that the APIs give):
   out after 29.3 forward deg; the fire in three stages). The tether: winch.line_head at the drum top, then straight
   along the line axis to the pusher hole, over the muzzle lip roller when the dart is ahead and below (launch line
   rules), and render/motion/rope.py for the free line (the drag pad's payout drag).
-- Dart: kedge/out35 parts.json and meshes (joints "leg" and "deploy", world = T(pos) RotY(sgn deg) local).
-- Dart motion: render/motion (motion.json flight from the rail with tip-off, then the v35 sim trace
+- Dart: kedge/out37 parts.json and meshes (joints "leg" and "deploy", world = T(pos) RotY(sgn deg) local).
+- Dart motion: render/motion (motion.json flight from the rail with tip-off, then the landing sim trace
   sim/sim_pick_out35.json: impact, bounce, righting by the leg, pod deploy, drills, the tow pitching the nose up).
   Their base was D50: the dart is posed on the D51 carriage up to the end of the stroke and its flight blended from
   the D51 seat into the physics path before the impact, so the landing and everything after it are the physics'.
@@ -51,11 +51,11 @@ from tools.assembly import Assembly  # noqa: E402
 from tools import timeline as TL  # noqa: E402
 from tools.render import encode_mesh, run_shots, WEB  # noqa: E402
 
-os.environ.setdefault("KEDGE_OUT", os.path.join(ROOT, "kedge", "out35"))
+os.environ.setdefault("KEDGE_OUT", os.path.join(ROOT, "kedge", "out37"))
 import dart_motion as DM  # noqa: E402
 from rope import Rope  # noqa: E402
 
-DART_OUT = os.path.join(ROOT, "kedge", "out35")
+DART_OUT = os.path.join(ROOT, "kedge", "out37")
 DROP = ("launch_dart", "launch_line_a*", "launch_line_p")      # the base's folded dart solid and tether stand-ins
 GROUND_BASE_Z = -173.0             # deck underside (deck top -165, 8 thick) = the ground the motion world puts at z 0
 
@@ -314,7 +314,7 @@ class Base:
 
 # ============================================================================================== dart
 class Dart:
-    """KEDGE v35 from kedge/out35: parts, meshes and the joint groups the page poses (dart frame mm: nose tip origin,
+    """KEDGE v37 from kedge/out37: parts, meshes and the joint groups the page poses (dart frame mm: nose tip origin,
     +x to the tail, +z up)."""
 
     def __init__(self):
@@ -583,7 +583,7 @@ class Mission:
         self.hold(t)
         self.phase("load", 0.0, t, tl_text.get("load", ""))
         cs = B.cock_stop
-        self.L0 = float(np.linalg.norm(B.pusher(0.0) - B.eye())) / 1000.0 + float(np.linalg.norm(self.D.knot - np.array([152.0, *self.D.knot[1:]]))) / 1000.0
+        self.L0 = float(np.linalg.norm(B.pusher(0.0) - B.eye())) / 1000.0 + float(np.linalg.norm(self.D.knot - np.array([float(self.D.P["L"]), *self.D.knot[1:]]))) / 1000.0
         ev["cock0"] = t
         t, info = self.cock_cycle(t, ("unclutch", "cock", "clutch_in", "take_up"))
         ev["cocked"], ev["takeup1"] = info["last_fwd_end"], t
@@ -638,19 +638,19 @@ class Mission:
                    f"({li['q0']:+.2f} rad/s, {li['dth']:+.1f} deg) and {li['wind_y']:+.2f} m/s cross-wind (render/motion Flight3D: "
                    "kedge/flight34 strip aero in 3D); the free winch drum pays out against its drag pad (about 0.5 N) and the line runs "
                    "over the lip roller once the dart is below the axis.")
-        self.phase("landing", ev["impact"], ev["righting0"], "Impact nose first, bounce and roll (v35 sim, loam, started from the "
+        self.phase("landing", ev["impact"], ev["righting0"], "Impact nose first, bounce and roll (landing sim, loam, started from the "
                    "flight's end state). The drag pad stops the drum within about 0.2 s; it throws about 0.6 m of loose line in "
                    "front of the rail (base/physics d51).")
         mv = self.sim.summary["moves"]
         if mv and mv[0]["move"].startswith("leg"):
-            rtxt = "The dart lies inverted; the righting leg swings over the nose and flips it belly down, then folds back (v35 sim)."
+            rtxt = "The dart lies inverted; the righting leg swings over the nose and flips it belly down, then folds back (landing sim)."
         elif mv:
             side = {"L": "left", "R": "right"}.get(mv[0]["move"].split(":")[-1], "")
             rtxt = (f"The dart settles on its flank (tilt {mv[0]['tilt']:.0f} deg); the firmware rolls it upright with the {side} pod "
-                    f"({mv[0]['move']}), the righting leg stays folded (v35 sim). At the D51 launch the dart never landed inverted "
+                    f"({mv[0]['move']}), the righting leg stays folded (landing sim). At the D51 launch the dart never landed inverted "
                     f"in the search batch (NOTES.md), so the leg is not needed here.")
         else:
-            rtxt = "The dart comes to rest belly down; nothing to right (v35 sim)."
+            rtxt = "The dart comes to rest belly down; nothing to right (landing sim)."
         self.phase("righting", ev["righting0"], ev["deploy0"], rtxt)
         self.phase("anchor", ev["deploy0"], ev["anchored"], "Pods swing down on the flanks (one deploy worm), the drills spin "
                    "in counter-rotating (left-hand left, right-hand right) until both anchors are set about 41 and 44 mm deep.")
@@ -853,7 +853,7 @@ def build(out, rebuild=False, dt=0.05, say=print):
     ev["tow1"] = t
     M.phase("tow", t_tow0, t, f"Wiper BACKWARD (pin out): the line comes off the ground and goes taut ({slack0 * 1000:.0f} mm of slack, "
             f"{t_take:.1f} s), the tension builds to the {B.tow_limit:.0f} N tow limit in {ramp_t[-1] - ramp_t[0]:.2f} s (line stretch + "
-            f"the dart pitching nose up about its tail edge: v35 sim), then the rover winches itself toward the anchor at "
+            f"the dart pitching nose up about its tail edge: landing sim), then the rover winches itself toward the anchor at "
             f"{v40:.3f} m/s until the dart is {B.tow_cap_m:.1f} m off the lip roller (tow cap at 40 N), and holds (the worm).")
 
     # ---------------- release, reel in, approach, re-cock (kinematic dart)
@@ -1153,7 +1153,7 @@ class DartBack:
         # 3. over the roller: the body stays tangent to the rho circle, tangent point beta from -pitch (hanging) to 90
         # (on top): body direction (tail -> nose) beta - 90 in the rail plane, i.e. world pitch = pitch + beta - 90; the
         # tail slides behind the tangent point by s = 0 .. (tail to CG) so the CG ends over the roller
-        cg_tail = 152.0 - float(M.sim.cgX * 1000.0)
+        cg_tail = float(D.P["L"]) - float(M.sim.cgX * 1000.0)
         for u in np.linspace(0, 1, 60)[1:]:
             beta = a_h + (90.0 - a_h) * u
             tpr = np.array([cr[0] + rho * math.cos(math.radians(beta)), cr[2] + rho * math.sin(math.radians(beta))])
@@ -1162,7 +1162,7 @@ class DartBack:
             pts.append(B.rail(kr[0], yk, kr[1]) + off)
             oris.append(("rail", B.pitch + beta - 90.0, psi_t * (1.0 - smooth(u / 0.4))))
         # 4. tipped into the cradle (belly on the cradle rings, axis 85) and slid tail first to the pusher
-        seat = B.rail(B.n["u_tail_home"] + 152.0 - D.knot[0], -D.knot[1], B.n["w_dart"] - 0.4 + D.knot[2]) + off
+        seat = B.rail(B.n["u_tail_home"] + float(D.P["L"]) - D.knot[0], -D.knot[1], B.n["w_dart"] - 0.4 + D.knot[2]) + off
         k3 = pts[-1]
         n_w = B.W[:3, 2]                                     # rail w (normal to the cradle) in the base frame
         for u in np.linspace(0, 1, 60)[1:]:
@@ -1455,7 +1455,7 @@ def encode(M, B, D, line, ts, gear_travel, base_S, say=print):
     for nm, pp in D.PP.items():
         grp, place = D.assign[nm]
         parts.append(dict(name="dart_" + nm, color=pp.get("color") or "#c8ccd2", material="PLA" if pp.get("printable") else "bought",
-                          notes=pp.get("note", ""), subsystem="dart " + (pp.get("group") or ""), joint=grp, bought_ref="" if pp.get("printable") else "KEDGE v35",
+                          notes=pp.get("note", ""), subsystem="dart " + (pp.get("group") or ""), joint=grp, bought_ref="" if pp.get("printable") else "KEDGE v37",
                           printed=bool(pp.get("printable")), qty=1, mass_g=pp.get("mass_g"), group=idx[grp] + 1,
                           place=np.round(place, 9).reshape(-1).tolist(), side="dart"))
     meshes.update(dm)
@@ -1548,7 +1548,7 @@ def checks(M, B, D, enc, ts, say=print):
                             off_axis_mm=round(float(np.linalg.norm(np.cross(a, b)) / np.linalg.norm(b)), 3),
                             knot_rail=np.round(B.to_rail(kn), 2).tolist(), eye_rail=np.round(B.to_rail(eye), 2).tolist())
     out["base_knot_rail_mm"] = [round(float(c), 2) for c in B.LN.tie(B.n)["knot"]]
-    out["v35_knot_dart_mm"] = D.knot.tolist()
+    out["knot_dart_mm"] = D.knot.tolist()
     # landing and rest (distance from the ground point under the rail pivot = base x 0)
     imp = M.dart_state(ev["impact"])
     rest = M.dart_state(ev["anchored"] - 0.01)
@@ -1759,7 +1759,7 @@ def write_notes(out, M, B, D, chk, fx, src):
     A("Page: `base/out/system/sim.html`, built by `python -m tools.system_sim --shots` (from `base/`; the D51 build is forced). "
       f"Built {src['built']} from base/cad/parts and spec/params.py at {src['head']}"
       + (f" with uncommitted changes in {', '.join(src['dirty'])} (the base was being made more compact while this ran)" if src["dirty"] else "")
-      + ", kedge/out35 and the D51 landing pick in base/out/system/landing (tools/system_landing.py; render/motion/motion.json only "
+      + ", kedge/out37 and the D51 landing pick in base/out/system/landing (tools/system_landing.py; render/motion/motion.json only "
       "for the carriage stroke shape). Rerun `python -m tools.system_landing --node-path <rapier dir>` when the launch or the dart "
       "changes, then `python -m tools.system_sim --shots`: every number below is recomputed.")
     A("")
@@ -1769,10 +1769,10 @@ def write_notes(out, M, B, D, chk, fx, src):
       "state keys from the D51 TIMELINE, driven at real-time motor speeds (wiper 45 rpm no load, 15 N m stall; the D52 winch "
       "drum 1.5 x wiper, the collar in or out in 29.3 wiper deg, the sleeve's 36 deg of play; line counted on the drum pack "
       "radius). The rover is not modelled: during the tow the whole base slides along x.")
-    A("- Dart: kedge/out35 parts and meshes; leg, pods, deploy axle and augers posed with the parts.json joints (world = T(pos) "
+    A("- Dart: kedge/out37 parts and meshes; leg, pods, deploy axle and augers posed with the parts.json joints (world = T(pos) "
       "RotY(sgn deg) local).")
     A("- Dart motion: the shot on the D51 carriage (stroke time from base/physics d51, the D50 carriage trace shape), the slide out "
-      "of the cradle, then the D51 flight and the v35 righting / anchoring / tow sim of the representative run from "
+      "of the cradle, then the D51 flight and the v37 righting / anchoring / tow sim of the representative run from "
       "tools/system_landing.py (base/out/system/landing: the flight rows and the per-step sim trace, committed so the page "
       "rebuilds without node). Release, reel-in and the approach into the carriage are kinematic (no sim).")
     A("- Line: winch.line_head at the top of the drum, straight along the line axis to the pusher hole, over the lip "
@@ -1787,7 +1787,7 @@ def write_notes(out, M, B, D, chk, fx, src):
     pin = db["inputs"]
     A(f"1. **Range.** The page now flies the real D51 launch: {pin['v0']} m/s (params LAUNCH.flight {c['d51_muzzle_mps']:.2f}), 34 deg, "
       f"{B.peel} N drum drag as the payout drag, from the D51 seat (tools/system_landing.py: render/motion's Flight3D, then the "
-      f"kedge v35 righting sim from the flight's end state). Nose impact **{c['impact']['nose_x_m']:.2f} m** from the ground point "
+      f"kedge v37 righting sim from the flight's end state). Nose impact **{c['impact']['nose_x_m']:.2f} m** from the ground point "
       f"under the rail pivot, rest and anchor at **{c['rest']['nose_x_m']:.2f} m** (tail knot {c['rest']['knot_x_m']:.2f} m); over the "
       f"nominal batch the rest point spans {nomb['rest_x_m'][0]:.2f} to {nomb['rest_x_m'][2]:.2f} m (median {nomb['rest_x_m'][1]:.2f}). The base's "
       f"point-mass physics says **{c['d51_range_m']:.2f} m**: the dart model lands {f1['impact_nose_m']:.2f} m without tip-off and wind "
@@ -1866,8 +1866,8 @@ def write_notes(out, M, B, D, chk, fx, src):
     A(f"11. **The dart rests off the line axis** by {abs(c['rest']['off_line_axis_mm']):.0f} mm to the "
       f"{'left' if c['rest']['off_line_axis_mm'] > 0 else 'right'} (cross-wind {pin['wind_y']:+.2f} m/s); the base assumes "
       "the dart on the axis. Harmless for the line over the lip roller groove.")
-    A("12. **Agree:** the tail knot (v35 parts.json (154.2, 3.5, -2.4) and the base's tie() both put it at rail (76.4, -3.5, 82.2): "
-      f"eye, pusher hole and knot collinear within {c['line_load']['off_axis_mm']:.1f} mm), dart mass 249.6 g, folded envelope, the tail tie, "
+    A(f"12. **Agree:** the tail knot (parts.json {tuple(c['knot_dart_mm'])}): eye, pusher hole and knot collinear within "
+      f"{c['line_load']['off_axis_mm']:.1f} mm; dart mass and CG (the landing sim's job is written from the final CAD), folded envelope, the tail tie, "
       "the launch speed and stroke (item 2).")
     A("13. **Sim contact.** The sim's soft contact lets the dart dip "
       f"{-c['dart_lowest_above_ground_mm']['min']:.1f} mm into the ground in the bounce and about 0.2 mm at rest (render/motion README).")
@@ -1900,7 +1900,46 @@ def write_notes(out, M, B, D, chk, fx, src):
 
 
 # ============================================================================================== page
+DROP_DART = ("dart_tow_line", "dart_ballast")                    # the rope is drawn by the page; the putty is not used
+
+
+def plain(data):
+    """what the page shows: a plain title and one plain sentence for every part (dart: the names of kedge/viewer.html, base:
+    the part's own note), the first righting move for the film's words, and the viewer's lighter mesh for the heavy dart parts"""
+    import re
+    src = open(os.path.join(ROOT, "kedge", "viewer.html")).read()
+    names = json.loads(re.search(r"const PLAIN=(\{.*?\});\n", src).group(1))
+    light = json.load(open(os.path.join(DART_OUT, "meshes.json")))
+    out = dict(data, meshes=dict(data["meshes"]), parts=[])
+    for p in data["parts"]:
+        if p["name"] in DROP_DART:
+            out["meshes"].pop(p["name"], None)
+            continue
+        p = dict(p)
+        if p["side"] == "dart":
+            n = p["name"][5:]
+            p["title"], p["say"] = names.get(n, [n.replace("_", " "), ""])
+            m = re.search(r"\((PPA-CF|TPU|PETG)|^(TPU|PETG)\b", p.get("notes") or "")
+            if m and p["printed"]:
+                p["material"] = m.group(1) or m.group(2)
+            if data["meshes"][p["name"]].get("nf", 0) > 60000 and n in light:
+                out["meshes"][p["name"]] = encode_mesh(np.asarray(light[n]["v"], float).reshape(-1, 3), np.asarray(light[n]["f"], np.int64).reshape(-1, 3))
+        else:
+            t = (p.get("notes") or "").split(":")[0].split(",")[0].split(". ")[0].strip()
+            p["title"] = t[0].upper() + t[1:] if 3 < len(t) <= 46 else p["name"].split("_", 1)[-1].replace("_", " ").capitalize()
+            p["say"] = p.get("notes") or ""
+        out["parts"].append(p)
+    out["title"] = "GrappStar, one whole mission"
+    try:
+        pk = json.load(open(os.path.join(BASE, "out", "system", "landing", os.environ.get("SYSTEM_PICK", "pick_d51.json"))))
+        out["moves"] = [m["move"] for m in json.load(open(os.path.join(ROOT, pk["sim"])))["summary"]["moves"]]
+    except Exception:
+        out["moves"] = []
+    return out
+
+
 def write_page(out, data):
+    data = plain(data)
     with open(os.path.join(WEB, "system_template.html")) as fh:
         t = fh.read()
     chunks = [open(os.path.join(WEB, "vendor", "three.min.js")).read(), open(os.path.join(WEB, "vendor", "OrbitControls.js")).read(),
@@ -2008,7 +2047,7 @@ def main(argv=None):
     M.phases[-1]["t1"] = round(float(ts[-1]), 4)
     marks = dict(range_m=chk["d51_range_m"], impact_m=chk["impact"]["nose_x_m"], rest_m=chk["rest"]["nose_x_m"],
                  rail_y=B.n["Y0"] + B.g["y_line"], ground_z=GROUND_BASE_Z)
-    data = dict(title="GrappStar system sim: D51 base + KEDGE v35 dart", parts=enc["parts"], meshes=enc["meshes"],
+    data = dict(title="GrappStar system sim: base + KEDGE dart", parts=enc["parts"], meshes=enc["meshes"],
                 tracks=enc["tracks"], phases=M.phases, states=enc["states"], dart_track=enc["dart_track"],
                 box_track=box_track(enc, B), ground_z=GROUND_BASE_Z, marks=marks,
                 events={k: round(float(v), 4) for k, v in M.events.items()})

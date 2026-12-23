@@ -1,9 +1,9 @@
-# Base firmware report (base-3.0.2, params 1.9.0-D51, 22 Dec 2026)
+# Base firmware report (base-3.0.3, params 1.9.1-D51, 23 Dec 2026)
 
 How it was tested, what was decided, what is still a guess. The documents to work with are README.md (first flash), WIRING.md,
 BENCH_TEST.md, CALIBRATION.md and PROTOCOL.md. Older reports (D50, base-2.0.0) are in git history.
 
-On real hardware so far: base-2.0.0 ran on the bare ESP32-S3 board on 12 Dec 2026 (USB link, commands, telemetry). base-3.0.2
+On real hardware so far: base-2.0.0 ran on the bare ESP32-S3 board on 12 Dec 2026 (USB link, commands, telemetry). base-3.0.3
 has never run on a board, and no version has ever driven the motor.
 
 ## Tests (on a PC)
@@ -28,7 +28,7 @@ Random mechanisms, 1000 builds per line, with friction in the assembled base. "T
 | 0 (rubber bands), taught | 0 to 1.2 N m | 1000 | 1000 | 37 s, 110 s |
 | 0 (rubber bands), not taught | 0 to 1.2 N m | 1000 | 996, four gave up after 120 s | 49 s, 114 s |
 
-(Made with `base-3.0.1`. In 1000 other builds each with 3 and with 2 springs, where the current reading was wrong as well, `base-3.0.1` and `base-3.0.2`
+(Made with `base-3.0.1`. In 1000 other builds each with 3 and with 2 springs, where the current reading was wrong as well, `base-3.0.1` and `base-3.0.3`
 did exactly the same: 978 and 965 shots, the rest stopped with a fault, and one launcher with 2 springs let go during the draw.)
 
 In the table no launcher let go during the draw. At most 17 mm of loose line in the draw and 12 mm at the shot. With the wrong number of springs set (one
@@ -67,7 +67,7 @@ time, with one spring in most: BENCH_TEST.md part 2 says what to do when it does
 ## Numbers that are guesses
 
 CALIBRATION.md says how each is measured. All motor numbers (`P_MAIN_...`: 16.4 turns a minute, 11.9 N m and 12 A stalled, 1.5 A
-turning free), `amps_per_volt` 12.5, `k_n_per_a` 17 and its offset, the current trips (`cock_trip_a` 8 A), and in `config.h`
+turning free), `amps_per_volt` 12.5, `k_n_per_a` 15.4 and its offset, the current trips (`cock_trip_a` 8 A), and in `config.h`
 the angles and times around the draw (`kSpeed0`, `slowDps`, `spinMs`, `aheadDeg`, `weakAheadDeg`, `feltLateDeg`, `loadOnA`,
 `dropA`, `dropFrac`, `freeUpA`, `lostMaxMm`, `weakStopSteps`, `resetLoadA`, `dogExtraDeg`, `seatLeadDeg`, `towFullSpeedN`, `towFullSpeedM`) and all numbers of `creep`.
 

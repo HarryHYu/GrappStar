@@ -17,7 +17,7 @@ import { createRequire } from 'module';
 
 const ROOT = process.env.GS_ROOT || path.resolve(path.dirname(new URL(import.meta.url).pathname), '..', '..');
 const HTML = path.join(ROOT, 'kedge/sim_righting/index.html');
-const RUN34 = path.join(ROOT, 'kedge/sim_righting/v34_check/run34_shared.mjs');
+let RUN34 = path.join(ROOT, 'kedge/sim_righting/v34_check/run34_shared.mjs');      // job.run: another build's file (v37: its hull shape)
 const require = createRequire(path.join(process.cwd(), 'x.js'));
 const RAPIER = (await import(require.resolve('@dimforge/rapier3d-compat'))).default;
 
@@ -29,6 +29,7 @@ const core = simCore(RAPIER);
 const { Sim, D, DEG, MM, DT, V, add, sub, scl, dot, cross, len, norm, qrot, qmul, qconj, qaxis, lx } = core;
 
 const JOB = JSON.parse(process.argv[2]);
+if (JOB.run) RUN34 = path.join(ROOT, JOB.run);
 const CFG = Object.assign({ axle: 'rigid', kC: 100, blA: 0, eyeX: 3.9, eyeY: -6.8, eyeLat: 31.65, legLen: 78, origRope: false, tie: false, tieX: 152.0, tieY: -2.7, tieLat: 2.2 }, JOB.cfg || {});
 for (const k of Object.keys(JOB.D || {})) Object.assign(core.D[k], JOB.D[k]);
 for (const k of Object.keys(JOB.LAYOUTS || {})) Object.assign(core.LAYOUTS[k], JOB.LAYOUTS[k]);

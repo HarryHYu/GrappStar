@@ -819,8 +819,8 @@
  "5": {
   "5a_gear_stand": {
    "material": "PLA",
-   "time_h": 5.75,
-   "grams": 261.0,
+   "time_h": 6.46,
+   "grams": 288.2,
    "infill": "100 %",
    "layer": "0.2 mm",
    "brim": false,
@@ -829,7 +829,7 @@
     {
      "name": "winch_bracket",
      "qty": 1,
-     "volume_mm3": 209187.4,
+     "volume_mm3": 230558.2,
      "model": [
       "winch_bracket"
      ]

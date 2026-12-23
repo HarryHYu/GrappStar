@@ -1,7 +1,7 @@
 # Start here
 
 State of 23 December 2026. The dart is finished and ready for its test prints. The base is split into six small stages (0 to 5), each with its own
-files and its own sheet with pictures. Nothing has to be bought. What every dart file looks like: `KEDGE_v37_what_is_in_each_file.pdf`.
+files and its own sheet with pictures. Nothing has to be bought. What every print file looks like: `KEDGE_v37_what_is_in_each_file.pdf` for the dart, `base/stages/WHAT_IS_IN_EACH_FILE.pdf` for the launcher.
 
 ## 1. Print these now, in this order
 
@@ -55,7 +55,7 @@ tube and the groove round it (the paperclip runs there). Trim the brim of both c
 - **The dart you printed in PLA could not have held its two right-angle motors.** They were drawn turned by a quarter turn, with the shaft 2 mm off. I found
   it by measuring your photos again, and the makers' drawings of this motor say the same. The new frame is built round their true shape, and letter L of the fit test proves it before the long print.
 - The drills are held on by a bent paperclip, the rope runs round a printed post in the frame, the nose clicks on, there is no glue. Five screws in the whole dart.
-- The launcher's giant gear wheel is gone. Three small gears, held on both sides, carry the turn from the motor to the winch. If you kept older launcher files, throw them away.
+- The launcher's giant gear wheel is gone. Three small gears, held on both sides, carry the turn from the motor to the winch. They turn on three plain posts, so these need vaseline. If you kept older launcher files, throw them away.
 - The order of building the dart is new: you switch it on and test the motors while everything is still open. The lid, the covers and the tail go on after that.
 - The drills cannot be pushed into the ground by the dart itself, it is too light. A gentle pull on the rope (200 to 300 g) makes the tips dig in, so the
   base winds in slowly while the dart drills.
@@ -86,8 +86,10 @@ All the base's guesses: `base/spec/ASSUMPTIONS.md`. All the dart's: the end of `
 | What | Where |
 |---|---|
 | Dart: print files, fit test sheet, building steps in pictures, run sheet (the same steps with all the details) | `kedge/pack_v37` |
-| Base: print files and sheets, one folder for each stage | `base/stages` |
+| Base: print files and sheets, one folder for each stage; a picture of every file: `WHAT_IS_IN_EACH_FILE.pdf` | `base/stages` |
 | Wiring, with every wire's length and a picture of the pads | `docs/build/ELECTRONICS_BUILD.pdf` |
 | Dart in 3D: turn it, take it apart, cut it open | https://claude.ai/artifact/Sqt8tF67veTYfxQjUFTZ5f |
+| The whole mission as a film: load, fire, land, dig in, pull, come home | https://claude.ai/artifact/1ViGrPqAX8p8bqLS6EPbs1 |
+| How the launcher works, seven small moving models | https://claude.ai/artifact/4FS4cuki8LGmEv3vkZhPgt |
 | Garden and pull tests of the dart | `kedge/DART_PULLTEST.md` |
 | First power, bench tests | `firmware/dart/BENCH_TEST.md`, `firmware/base/BENCH_TEST.md` |

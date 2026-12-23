@@ -445,6 +445,7 @@ BR_FOOT_X = (-160.0, -47.0)   # deck foot, clear of the bay (y 60) and of the Je
 BR_FOOT_Y0 = 38.0             # the foot reaches back to here (the motor plate's foot ends at y 37)
 BR_EAR = (-160.0, -116.5, 20.0)   # and to y 20 beside the motor plate's foot (x0, x1, y0)
 BR_FOOT_T = 8.0
+BR_RIB_W, BR_RIB_Y0, BR_RIB_FREE = 8.0, 38.0, 42.0   # ribs on the motor side: width, how far back, how far below the middle post they start
 IDX_FREE = 26.7               # the SW_INDEX lever's nub (free) stands this far from the main axis: 0.7 off the cam's valleys, 1.8 pressed on its bumps
 IDX_Y = 23.7                  # front face of the tower the lever is screwed to
 
@@ -490,7 +491,7 @@ def bracket_geom(P):
     xr = IDX_FREE + D54.SW_H
     tower = Polygon(_idx([(xr - 8.0, -54.0), (xr + 13.4, -54.0), (xr + 13.4, -1.5), (xr + 2.4, -1.5), (xr + 2.4, -20.0), (xr - 8.0, -33.0)]))
     beam = LineString([row[0], row[-1]]).buffer(20.0, 32)                                          # along the three posts
-    legs = Polygon([(f0, dz), (f1, dz), (f1, dz + 26.0), (row[0][0] + 14.0, row[0][1] - 4.0), (row[2][0] + 6.0, row[2][1] - 12.0), (f0 + 8.0, dz + 78.0), (f0, dz + 26.0)])
+    legs = Polygon([(f0, dz), (f1, dz), (f1, dz + 26.0), (row[0][0] + 14.0, row[0][1] - 4.0), (row[2][0] + 6.0, row[2][1] - 12.0), (f0 + 12.0, dz + 81.0), (f0, dz + 26.0)])   # rear edge 3 mm off the winch frame's front wall
     tx, tz = tower.centroid.x, tower.centroid.y
     arm = unary_union([tower.buffer(4.0), LineString([row[0], (tx, tz)]).buffer(11.0), LineString([(f1 - 11.0, dz + 20.0), (tx, tz)]).buffer(11.0)])
     plate = unary_union([legs, beam, arm]).difference(Point(0.0, 0.0).buffer(24.0, 128))
@@ -500,7 +501,16 @@ def bracket_geom(P):
                         LineString([row[1], (f1 - 14.0, dz + 20.0)]).buffer(7.0), LineString([row[1], (f0 + 12.0, dz + 20.0)]).buffer(7.0)])
     win = plate.buffer(-12.0, 16).difference(keep).buffer(-6.0, 16).buffer(6.0, 16)
     win = unary_union([q for q in getattr(win, "geoms", [win]) if q.area > 400.0])
-    return dict(plate=plate.union(tower), win=win, tower=tower)
+    # ribs behind the gears (D58): the teeth push 10 mm in front of the 8 mm plate, without ribs all three posts leaned 1.3 mm at a
+    # 50 N pull. Along the two struts and the rear edge, from the foot up to just below the gears' tips (r 35)
+    ends = [np.array([f1 - 14.0, dz + 20.0]), np.array([f0 + 12.0, dz + 20.0])]                        # the lower ends of the two struts
+    under = [row[1] + BR_RIB_FREE * (q - row[1]) / np.linalg.norm(q - row[1]) for q in ends]
+    ribs = [LineString(q).buffer(BR_RIB_W / 2, 8) for q in (
+        [under[0], ends[0], (f1 - 14.0, dz + 4.0)], [under[1], ends[1], (f0 + 12.0, dz + 4.0)],
+        [(-162.5, -64.7), (f0 + 17.4, dz + 80.5), (f0 + 5.5, dz + 25.0), (f0 + 5.5, dz + 4.0)])]
+    tips = unary_union([Point(*q).buffer(35.0 + 2.0, 64) for q in row])
+    ribs = unary_union(ribs).difference(tips).intersection(plate.union(tower))
+    return dict(plate=plate.union(tower), win=win.difference(ribs), tower=tower, ribs=ribs)
 
 
 def bracket_solid(P):
@@ -518,6 +528,7 @@ def bracket_solid(P):
     f0, f1 = BR_FOOT_X
     s = [ext_y(G_["plate"].difference(G_["win"]), b0, b1), ext_y(G_["tower"], IDX_Y, b1),
          box(f0, f1, BR_FOOT_Y0, b1, dz, dz + BR_FOOT_T), box(BR_EAR[0], BR_EAR[1], BR_EAR[2], b1, dz, dz + BR_FOOT_T)]
+    s += [ext_y(q, BR_RIB_Y0, b0 + 0.5) for q in getattr(G_["ribs"], "geoms", [G_["ribs"]])]
     for x, z in n["row"]:
         s += [cylY(POST_R, BAR_Y[1], b0 + 0.5, x=x, z=z), cylY(POST_NECK, POST_Y, BAR_Y[1] + 0.5, x=x, z=z), cylY(POST_R + 5.0, b0 - 0.3, b0 + 0.5, x=x, z=z)]
     for x, ye in ((f0 + 3.0, BR_EAR[2]), (BR_EAR[1] - 3.0, BR_EAR[2]), (f1 - 3.0, BR_FOOT_Y0), (-76.0, BR_FOOT_Y0)):                         # ribs from the foot up the plate
@@ -751,6 +762,8 @@ def clearances(P):
     return [Clearance("winch_collar", "winch_frame", 0.2, "collar 0.3 off the middle wall at its out position"),
             Clearance("drum_coupler", "winch_bracket", 0.4, "main gear 0.5 behind the gear stand"),
             Clearance("winch_idler_[123]", "winch_bracket", 0.2, "gears of the row on their posts"),
+            Clearance("winch_bracket", "winch_frame", 1.5, "gear stand in front of the winch frame: they stand on different parts"),
+            Clearance("winch_bracket", "motor_*", 0.5, "ribs of the gear stand behind the motor unit"),
             Clearance("winch_idler_[123]", "winch_idler_bar", 0.3, "gears of the row behind the bar"),
             Clearance("winch_drum", "winch_frame", 0.4, "drum between the walls, 0.5 off the guide rib"),
             Clearance("winch_shaft", "winch_drum", 0.2, "drum runs on the shaft"),

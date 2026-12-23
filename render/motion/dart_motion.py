@@ -131,7 +131,10 @@ def _flight_inputs():
     """flight34 module, the v34 mass case 'putty, bought x1.0' (mass34) and the out34 strip arrays, loaded once"""
     if not _FI:
         import mass34
-        import flight34 as F
+        if json.load(open(os.path.join(OUT, "parts.json")))["P"].get("LAYOUT") == "frame_v36":
+            import flight35 as F                                      # v36 / v37 (kedge/flight37.py flies the same model)
+        else:
+            import flight34 as F
         rows = mass34.load(OUT)[0]
         _FI["v"] = (F, mass34.cases(rows)["putty, bought x1.0"], F.Air(OUT))
     return _FI["v"]
@@ -151,7 +154,8 @@ class Flight:
         self.c = c
         self.air = air
         self.body = F.Body(self.air, self.mass, c["cg_mm"], I[1, 1], "pitch")
-        self.tow = dict(kind="point", x=152.0, z=0.0)
+        P = dart_parts()["P"]
+        self.tow = dict(kind="point", x=float(P["L"]), z=float(P["TIE"]["line_z"])) if P.get("LAYOUT") == "frame_v36" else dict(kind="point", x=152.0, z=0.0)
         self.v0, self.T, self.w0, self.dth = v0, T, w0, dth
 
     def run(self, p0, elev_deg, z_stop, dt=2e-4, tmax=2.0):
@@ -252,7 +256,8 @@ def dart_cloud(J=None, step=6):
     PP = {p["name"]: p for p in J["parts"]}
     pts = []
     for n in ("hull_top", "hull_bottom", "nose", "drill_leg_L", "drill_leg_R", "drill_leg_L_auger", "drill_leg_R_auger",
-              "righting_leg", "coupler_L", "coupler_R", "pod_cap_L", "pod_cap_R"):
+              "righting_leg", "coupler_L", "coupler_R", "pod_cap_L", "pod_cap_R",
+              "frame", "cover_top", "cover_belly", "hatch", "tail_plate", "cap_L", "cap_R"):
         if n not in PP:
             continue
         v = np.asarray(np.load(os.path.join(OUT, n + ".npz"))["v"], float)[::step] / 1000.0
@@ -344,6 +349,12 @@ def sim_job(out=None):
         J = json.load(open(vj))
         return {"cfg": J["cfg"], "D": J["D"], "LAYOUTS": J["LAYOUTS"], "cgUp": J["cgUp"], "soil": "loam",
                 "layout": J.get("layout", "front"), "source": "kedge/sim_righting/v35_check/F_rigid_tie.job"}
+    vj = os.path.join(KEDGE, "sim_righting", "v37_check", "F37_rigid_tie.job")
+    if name == "out37" and os.path.exists(vj):                      # the dart team's v37 job (its hull shape and mass from the final CAD)
+        J = json.load(open(vj))
+        return {"cfg": J["cfg"], "D": J["D"], "LAYOUTS": J["LAYOUTS"], "cgUp": J["cgUp"], "soil": "loam",
+                "layout": J.get("layout", "front"), "run": "kedge/sim_righting/v37_check/run37_shared.mjs",
+                "source": "kedge/sim_righting/v37_check/F37_rigid_tie.job"}
     import mass34
     J = json.load(open(os.path.join(out, "parts.json")))
     P, PP = J["P"], {p["name"]: p for p in J["parts"]}

@@ -113,6 +113,7 @@ def rows(P, stop_n=560.0, pins_main_nm=10.16, tow_n=75.0):
     crs = lambda r, f: r[0] * f[1] - r[1] * f[0]
     ta = math.tan(math.radians(20.0))
     T_tow = tow_n * W.R_FULL * W.Z_BUS / W.Z_DRUM                                         # N mm at the main shaft
+    T_50 = 50.0 * W.R_FULL * W.Z_BUS / W.Z_DRUM
     for case, T in (("75 N tow", T_tow), ("fuse pins break", pins_main_nm * 1000.0)):
         Ft = T / (W.M_G * W.Z_BUS / 2)
         # backward: the main gear turns x to z (seen from the right counter-clockwise), its teeth at the first gear move down
@@ -133,6 +134,8 @@ def rows(P, stop_n=560.0, pins_main_nm=10.16, tow_n=75.0):
                 if mom > 0:
                     arm = [abs(x - piv) for x in scr]
                     worst = max(worst, mom * max(arm) / sum(q * q for q in arm))
+            if nm == "gear stand":                                                          # D58: it also leans towards the motor, physics.stand_lean has the whole load
+                worst = max([worst] + [max(q["screw_n"]) * T / (T_50 if k_.startswith("50") else pins_main_nm * 1000.0) for k_, q in _stand().items() if ("75" in case) == k_.startswith("50")])
             add(case, f"{nm}: pull on the hardest loaded deck screw", f"tooth force {Ft:.0f} N", newton=worst, holds=INSERT_N, plate="4a", share=INSERT_LOW_N / INSERT_N)
         Fp = max(float(np.linalg.norm(f)) for _, f in posts)
         add(case, "one post of the gear stand, without the bar (across the layers)", f"{Fp:.0f} N", 32 * Fp * 9.0 / (math.pi * 20.0 ** 3), PLA_Z)
@@ -148,6 +151,11 @@ def rows(P, stop_n=560.0, pins_main_nm=10.16, tow_n=75.0):
     M = F_back * (c * (at[1] - dz) + s * (at[0] - D.FOOT_X[0]))
     add("shot's kick backwards", "launcher's front screws", f"{F_back:.0f} N", newton=M / (D.FOOT_SCREWS_X[0] - D.FOOT_X[0]) / 2.0, holds=INSERT_N, plate="4a/4c", share=INSERT_LOW_N / INSERT_N)
     return out
+
+
+def _stand():
+    fn = os.path.join(BASE, "out", "d51", "physics", "stand_lean.json")
+    return json.load(open(fn))["cases"] if os.path.exists(fn) else {}
 
 
 def inputs():

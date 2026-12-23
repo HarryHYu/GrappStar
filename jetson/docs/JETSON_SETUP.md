@@ -12,7 +12,7 @@ How to read this guide:
 - `jetson/docs/CODE_GUIDE.md` explains how the code works inside.
 - Commands in boxes run in a terminal on the Jetson unless the line says "on the Mac".
 
-It fits base firmware `base-3.0.2` and dart firmware `kedge-dart-v4.6`. If `base status` or the dart's page shows another version, flash the
+It fits base firmware `base-3.0.3` and dart firmware `kedge-dart-v4.6`. If `base status` or the dart's page shows another version, flash the
 boards first (firmware/base/README.md, firmware/dart/README.md): Jetson code and firmware of the same commit belong together.
 
 ## Contents

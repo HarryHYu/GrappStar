@@ -122,6 +122,7 @@ if [ "$MODE" = d51 ]; then
   step "dart on its seat" 0 "$PY" -m tools.dart_seat "$OUT"
   # D55: every assembly move played backwards and a driver on every screw; what holds the machine down (few screws)
   step "build order" 0 "$PY" -m tools.build_order "$OUT"
+  step "gear stand under load" 0 "$PY" -m physics.stand_lean
   step "what holds it together" 0 "$PY" -m physics.holds
   step "does it stand still on the floor" 0 "$PY" -m physics.kick
   step "assumptions page up to date" 0 "$PY" -m tools.assumptions --check

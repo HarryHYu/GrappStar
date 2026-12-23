@@ -133,7 +133,7 @@ def build_steps(P, play=36.0, clutch=29.3, ratio=1.5):
         dict(stage=160, title="Electronics box and wires",
              text="Battery unplugged. Fill the box on the table: computer board (ESP32-S3) in its place, the small bar over it (one end in the slot, 1 x "
                   "M3 x 8 at the other); motor driver (BTS7960) on its two pins, 2 x M3 x 8 in the other two corners; the small hole board with the "
-                  "resistors down into its two grooves; the fuse with a cable tie. Put the box on the deck behind the gear stand and push it "
+                  "resistors down into its two grooves; the fuse with a cable tie. Put the box on the deck from the LEFT, about 1 cm behind its place, and push it "
                   "forward: its two tongues go under the bridges. 1 x M3 x 8 through the tab on its left. Contacts: one wire of each to its pin "
                   "(carriage home 21, dart seated 41, main gear bumps 40), the other to GND. Motor: two wires to M+ and M-; if FORWARD turns "
                   "the main gear the wrong way, swap these two. The wiper's third wire (park switch) stays unused. Slide the lid in from the "

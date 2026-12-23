@@ -1,6 +1,6 @@
 # GrappStar base station protocol (contract C1)
 
-Firmware `base-3.0.2` (`firmware/base/grappstar_base`), written for the one-motor base (`base/spec/D51.md`, winch D52,
+Firmware `base-3.0.3` (`firmware/base/grappstar_base`), written for the one-motor base (`base/spec/D51.md`, winch D52,
 motor drive D53, launcher D54). This file is the contract the Jetson program is written against. Section 10 lists what
 changed from `base-2.0.0`.
 
@@ -287,7 +287,7 @@ with `BUSY` while the motor runs or a tow holds. An unknown key gives `BAD_KEY`,
 | key | default | range | meaning |
 |---|---|---|---|
 | `springs` | 3 | 0, 1, 2, 3 | how many launch springs are fitted (0 = rubber bands). With 1 or more no shot goes without a dart. Only at rest (`NOT_AT_REST`). Set it before the first cock and after every change |
-| `k_n_per_a` | 18.9 (params) | 0.1 to 200 | newtons per amp at the full drum. Setting it or the offset marks the pull as calibrated (`tension_cal`) |
+| `k_n_per_a` | 15.4 (params) | 0.1 to 200 | newtons per amp at the full drum. Setting it or the offset marks the pull as calibrated (`tension_cal`) |
 | `tension_offset_n` | -1.5 (params) | -50 to 50 | offset of that law |
 | `free_a` | 1.5 (params) | 0 to 10 | current of the motor running free, in the assembled base. Counts at once, no restart |
 | `amps_per_volt` | 12.5 | 1 to 200 | scale of the driver board's current output |
@@ -348,6 +348,8 @@ In the last case the only way out is a shot: `cock` (winds the line in), look at
 area with the line tied on, `arm`, `fire`. It may take up to two minutes until the shot.
 
 ## 10. Changes
+
+`base-3.0.3`: same program, new number for the pull: `k_n_per_a` 15.4 (was 18.9, which counted too little friction in the three gears).
 
 `base-3.0.2`: with `springs` 1 or more a shot always needs a dart, also with `require_seated` off (new refusal `SPRINGS_NEED_DART`). A `SW_SEATED`
 that is still closed at the end of the draw is stuck and no longer counts as a dart. `seated` in `status` is the reading of the draw while drawn.

@@ -1,9 +1,16 @@
-# Base (D53 to D56): state and handover, 22 December 2026
+# Base (D53 to D58): state and handover, 23 December 2026
 
 The job was: make the base ready for testing, connected to the real wiper motor through its white wheel, matched to dart v37, printable, easy to build and to
 test in stages. It is done on the computer. Nothing of it has been printed yet.
 
-- How it works: `D51.md`. Why it is so: `DECISIONS.md` D53 to D56g. What was guessed: `ASSUMPTIONS.md`. What to print and do: `base/stages`, 0 to 5.
+- How it works: `D51.md`. Why it is so: `DECISIONS.md` D53 to D58. What was guessed: `ASSUMPTIONS.md`. What to print and do: `base/stages`, 0 to 5; a picture of every print file: `base/stages/WHAT_IS_IN_EACH_FILE.pdf` (`python -m tools.stage_index`, after every `tools.stages`).
+
+## Since D56
+
+- D57 (Harry: "why do we have massive gears"): the 20 cm wheel to the winch is gone, three equal 7 cm gears in a row on three posts instead. Winch gear 20 teeth, screw's lead 45 mm.
+- D58 (an independent review of D57): ribs on the gear stand (it leaned 1.3 mm at a hard pull, now 0.5), 3.4 mm of room to the winch frame (was 0.04), honest friction of the row
+  (15.4 N per ampere, not 18.9; so NOT more pull than with the big wheel, about 9 % less), the electronics box goes in from the left, the sheet says what to do with tight gears.
+- The mission page (`out/system/sim.html`, `python -m tools.system_sim`, page only: `--page-only`) shows the present base and dart v37 as a film with plain words.
 
 ## What comes next
 
@@ -43,5 +50,4 @@ main shaft, 2.3 to 2.8 N m at the white wheel of the motor's guessed 6. The fila
 
 - `kedge/launcher_fit.py` writes into the dart's folder. To run it while the dart is being rebuilt: copy the `.npz` files and `parts.json` of `kedge/out37` somewhere and give it that folder.
 - The stage sheets exist twice from one source: as PDF to print and as Markdown (`stages/<n>/img/<n>.md`) for the build guide.
-- `out/system` (the big page with rover, base and dart together) still shows the base of 11 December and dart v35.
 - Not proved by any calculation: that the dart, wound home tail first, slides over the sled's nose into the half pipe. Stage 5 and the first field tests show it.

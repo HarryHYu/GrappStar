@@ -1,4 +1,5 @@
-// base/tools/web/system_app.js: GrappStar system sim (D51 base + KEDGE v35 dart), data from tools/system_sim.py.
+// base/tools/web/system_app.js: GrappStar system sim (the base + the KEDGE dart), data from tools/system_sim.py.
+// It plays as a film: FILM below holds each part's plain words, camera and speed; dragging the view hands the camera over.
 // Uses viewer_core.js unchanged: the base joints ride a "rover" slide joint, the dart hangs on a free joint
 // (dart_root) whose transform this app sets from CAD_DATA.dart_track before every pose; leg, pods, axle and augers are
 // ordinary rev joints under it. Soil, ground grid and distance marks are drawn here.
@@ -15,7 +16,7 @@ CADV.boot(function () {
   const V3 = THREE.Vector3;
   $('#ttl').textContent = D.title;
   const nBase = V.list.filter(r => r.p.side === 'base').length, nDart = V.list.length - nBase;
-  $('#sub').textContent = `${nBase} base parts (D51 assembly kinematics) and ${nDart} dart parts (kedge/out35), ${N} samples over ${(T_END - T0).toFixed(1)} s of real time.`;
+  $('#sub').textContent = 'Every part is drawn from the real part files. How it flies and lands is calculated: a good guess, not a proof.';
   document.title = 'GrappStar System Sim';
 
   // ------------------------------------------------------------------ the dart's free joint
@@ -86,21 +87,18 @@ CADV.boot(function () {
     gridGroup.add(lineSet(major, dk ? 0xd8c8a8 : 0x3a3020, dk ? 0.7 : 0.65));
     gridGroup.add(lineSet(ticks, dk ? 0xffffff : 0x111111, 0.85));
     for (let m = 0; m * 1000 <= x1g; m++) {
-      const s = label(m === 0 ? '0 (rail pivot)' : `${m} m`, dk ? '#111' : '#222', 0.011);
+      const s = label(m === 0 ? 'start' : `${m} m`, dk ? '#111' : '#222', 0.011);
       s.center.set(0, 0.5); s.position.set(m * 1000 + 30, yc - 420, z + 5); gridGroup.add(s);
     }
     const mk = (x, col, text, yoff) => {
       const l = lineSet([x, yc - 700, z + 0.5, x, yc + 700, z + 0.5], col, 1.0); gridGroup.add(l);
       const s = label(text, '#' + col.toString(16).padStart(6, '0'), 0.011); s.position.set(x, yc + yoff, z + 5); gridGroup.add(s);
     };
-    if (MK.range_m) mk(MK.range_m * 1000, 0xc46d00, `D51 base physics range ${MK.range_m.toFixed(2)} m`, 1250);
-    if (MK.impact_m) mk(MK.impact_m * 1000, 0x1f6fb2, `dart physics impact ${MK.impact_m.toFixed(2)} m`, 820);
-    if (MK.rest_m) mk(MK.rest_m * 1000, 0x1f6fb2, `anchored ${MK.rest_m.toFixed(2)} m`, -780);
+    if (MK.impact_m) mk(MK.impact_m * 1000, 0x1f6fb2, `lands ${MK.impact_m.toFixed(1)} m`, 820);
+    if (MK.rest_m) mk(MK.rest_m * 1000, 0x1f6fb2, `digs in ${MK.rest_m.toFixed(1)} m`, -780);
   }
   buildGrid();
-  $('#legend').innerHTML = 'Ground grid 0.1 m (bold every 1 m), ticks every 0.5 m, distances from the ground point under the rail pivot ' +
-    '(the base starts there). <b style="color:#c46d00">Orange</b>: the D51 base physics range. <b style="color:var(--dart)">Blue</b>: ' +
-    'where the dart physics lands and anchors. The orange line is the tether.';
+  $('#legend').textContent = 'Small squares on the ground are 10 cm, bold lines every metre. The orange line is the rope.';
 
   // key light that follows the camera target (shadows sized to the view)
   const key = V.scene.children.find(o => o.isDirectionalLight && o.castShadow);
@@ -121,7 +119,32 @@ CADV.boot(function () {
     let lo = 0, hi = N - 1; while (hi - lo > 1) { const m = (lo + hi) >> 1; if (T[m] <= t) lo = m; else hi = m; }
     return lo + (t - T[lo]) / Math.max(1e-9, T[hi] - T[lo]);
   }
-  let t = T0, playing = !window.CAD_SHOT, speed = 1, last = performance.now();
+  let t = T0, playing = !window.CAD_SHOT, speed = window.CAD_SHOT ? 1 : 0, last = performance.now();      // speed 0 = the film's own speed
+
+  // ------------------------------------------------------------------ the film: plain words, camera and speed of every part
+  const EV = D.events || {}, mv = (D.moves || [])[0] || '';
+  const flips = /^leg/.test(mv) ? 'It lies on its back. The leg swings over the nose and turns it the right way up.'
+    : mv ? 'It lies on its side, so it pushes one drill arm down and rolls upright. If it lands on its back, the long leg does this job.'
+         : 'It already lies the right way up, nothing to do.';
+  const FILM = {
+    load: ['Ready', 'The dart lies on the sled. The rope runs from its tail straight back to the winch.', { az: -128, el: 22, m: 1.15, on: 'base' }, 1],
+    cock_take_up: ['Pulling the springs back', 'The motor pulls the sled back in 24 short pulls. After each pull it runs backward for a moment, so the winch takes in the loose rope. One-way bearings hold the sled in between.',
+      { az: -118, el: 26, m: 1.15, on: 'base' }, s => (s < 5 ? 1 : 10)],
+    fire: ['Fire', 'A last bit forward and the big gear runs out of teeth. Nothing holds the sled any more, and the springs throw it and the dart forward.',
+      { az: -78, el: 9, m: 1.3, on: 'base' }, () => (t > (EV.release || 1e9) - 0.03 ? 0.08 : 1)],
+    flight: ['Flight', `It flies about ${MK.impact_m ? MK.impact_m.toFixed(0) : 'a few'} metres. The winch drum turns freely and lets the rope run out.`, { az: -78, el: 7, m: 4.5, on: 'dart', follow: true }, 0.25],
+    landing: ['Landing', 'It hits the ground with its soft nose first, bounces and rolls.', { az: -62, el: 14, m: 3.2, on: 'dart', follow: true }, 0.35],
+    righting: ['Getting the right way up', flips, { az: -50, el: 20, m: 2.8, on: 'dart', follow: true }, 1],
+    anchor: ['Digging in', 'Both drill arms swing down while the drills turn, and the drills screw themselves into the soil. The soil is see-through here.', { az: -28, el: 8, m: 2.1, on: 'dart', follow: true }, 3],
+    tow: ['Pulling', 'The winch winds the rope in. The drills hold, so the base pulls itself toward the dart. This is how a stuck rover gets out.', { az: -72, el: 13, m: 0.92, on: 'both' }, 4],
+    release: ['Letting go', 'The drills turn the other way and screw themselves out, then the arms fold back.', { az: -35, el: 10, m: 2.3, on: 'dart', follow: true }, 4],
+    reel_in: ['Coming home', 'The winch drags the dart back along the ground, tail first.', { az: -72, el: 13, m: 0.95, on: 'both' }, 2.5],
+    approach: ['Back onto the sled', 'The rope lifts the tail over the round front of the sled and pulls the dart into its seat. This bit is only drawn, not calculated: in real life you may have to help by hand.', { az: -75, el: 8, m: 1.3, on: 'sled' }, 3],
+    re_cock: ['Loading the next shot', 'The same again: the motor pulls the springs back.', { az: -118, el: 26, m: 1.15, on: 'base' }, 16],
+  };
+  const words = p => (FILM[p.name] || [p.name.replace(/_/g, ' '), p.text || ''])[0];
+  const spoken = p => (FILM[p.name] || [p.name, p.text || ''])[1];
+  function filmSpeed(p) { const f = FILM[p.name], v = f ? f[3] : 1; return typeof v === 'function' ? v(t - p.t0) : v; }
 
   // ------------------------------------------------------------------ phase bar and list
   const bar = $('#bar'), segs = [];
@@ -135,10 +158,10 @@ CADV.boot(function () {
   PH.forEach((p, i) => {
     const s = document.createElement('div'); s.className = 'seg';
     s.style.left = (100 * (p.t0 - T0) / (T_END - T0)) + '%'; s.style.width = (100 * (p.t1 - p.t0) / (T_END - T0)) + '%';
-    s.title = `${i + 1}. ${p.name.replace(/_/g, ' ')}: ${p.text || ''}`; bar.appendChild(s); segs.push(s);
+    s.title = words(p); bar.appendChild(s); segs.push(s);
     const g = stepGroup(p.name);
     if (g && lastB && lastB.grp === g.key) { p.btn = lastB; lastB.n += g.cock; lastB.textContent = `${lastB.i0} ${g.label} (${lastB.n} steps)`; return; }
-    const b = document.createElement('button'); b.textContent = `${i + 1} ${p.name.replace(/_/g, ' ')}`; b.title = p.text || '';
+    const b = document.createElement('button'); b.textContent = words(p); b.title = spoken(p);
     b.onclick = () => { t = p.t0 + 1e-4; lastS = -1; update(); }; $('#phases').appendChild(b); p.btn = b;
     if (g) { b.grp = g.key; b.n = g.cock; b.i0 = i + 1; b.title = g.label + ': each step is ' + g.parts; } lastB = b;
   });
@@ -159,13 +182,13 @@ CADV.boot(function () {
 
   // ------------------------------------------------------------------ readout
   const cols = D.states || {};
-  const RO = [['wiper_deg', 'wiper', 'deg', 1], ['pin_out', 'collar in', '', 2], ['carriage_mm', 'carriage drawn', 'mm', 1],
-    ['line_out_m', 'line out (from load)', 'm', 3], ['tension_n', 'line tension', 'N', 1], ['rover_m', 'rover moved', 'm', 3],
-    ['dart_x_m', 'tail knot from pivot', 'm', 3], ['dart_to_roller_m', 'tail knot to lip roller', 'm', 3], ['dart_pitch_deg', 'dart nose pitch', 'deg', 1],
-    ['leg_deg', 'righting leg', 'deg', 1], ['pods_deg', 'pods', 'deg', 1], ['auger_turns', 'auger turns', '', 2]];
+  const RO = [['wiper_deg', 'motor has turned', 'deg', 0], ['carriage_mm', 'sled pulled back', 'mm', 0],
+    ['line_out_m', 'rope let out', 'm', 2], ['tension_n', 'pull on the rope', 'N', 0], ['rover_m', 'base has moved', 'm', 2],
+    ['dart_x_m', 'dart from the start', 'm', 2], ['dart_pitch_deg', 'dart nose up', 'deg', 0],
+    ['leg_deg', 'leg swung out', 'deg', 0], ['pods_deg', 'drill arms down', 'deg', 0], ['auger_turns', 'drills have turned', 'times', 1]];
   function readout(s) {
     const i = Math.round(s);
-    let h = `<span>t</span><span>${t.toFixed(2)} s</span>`;
+    let h = `<span>time</span><span>${t.toFixed(2)} s</span>`;
     for (const [k, lab, u, dg] of RO) if (cols[k]) h += `<span>${lab}</span><span>${(+cols[k][i]).toFixed(dg)}${u ? ' ' + u : ''}</span>`;
     $('#ro').innerHTML = h;
   }
@@ -173,23 +196,22 @@ CADV.boot(function () {
   // ------------------------------------------------------------------ parts list, tooltips
   const tip = $('#tip');
   function partText(p) {
-    return `<b>${p.name}</b><br>${p.subsystem ? p.subsystem + ', ' : ''}${p.material}${p.qty > 1 ? ', qty ' + p.qty : ''}` +
-      `${p.mass_g != null ? ', ' + p.mass_g + ' g' : ''}${p.bought_ref ? '<br>' + p.bought_ref : ''}${p.notes ? '<br>' + p.notes : ''}`;
+    return `<b>${p.title || p.name}</b><br>${p.say || p.notes || ''}<br>${p.material === 'bought' ? 'not printed' : 'printed in ' + p.material}`;
   }
   function addGroup(title, recs) {
     const g = document.createElement('div'); g.className = 'grp'; g.textContent = `${title} (${recs.length})`; $('#plist').appendChild(g);
     for (const r of recs) {
       const p = r.p, d = document.createElement('div'); d.className = 'pi';
-      d.innerHTML = `<span class="sw" style="background:${p.color}"></span><div><div class="n">${p.name}</div>` +
-        `<div class="d">${p.material}${p.bought_ref ? ', ' + p.bought_ref : ''}${p.notes ? ': ' + p.notes : ''}</div></div>`;
-      d.title = `${p.name}\n${p.material}${p.bought_ref ? ', ' + p.bought_ref : ''}${p.mass_g != null ? ', ' + p.mass_g + ' g' : ''}\n${p.notes || ''}`;
+      d.innerHTML = `<span class="sw" style="background:${p.color}"></span><div><div class="n">${p.title || p.name}</div>` +
+        `<div class="d">${p.say || p.notes || ''}</div></div>`;
+      d.title = p.name;
       d.onmouseenter = () => V.highlight([p.name]); d.onmouseleave = () => V.highlight([]);
       d.onclick = () => { r.hidden = !r.hidden; d.classList.toggle('off', r.hidden); applyShow(); };
       $('#plist').appendChild(d);
     }
   }
-  addGroup('D51 base station', baseRecs);
-  addGroup('KEDGE v35 dart', dartRecs);
+  addGroup('Launcher and winch', baseRecs);
+  addGroup('Dart', dartRecs);
   const cv = V.renderer.domElement;
   cv.addEventListener('pointermove', e => {
     if (e.buttons) { tip.style.display = 'none'; return; }
@@ -219,28 +241,50 @@ CADV.boot(function () {
   $('#sSoil').onchange = applySoil;
 
   // ------------------------------------------------------------------ cameras
-  let follow = false, followC = null;
+  let follow = false, followC = null, film = false, shot = null, from = null, tBlend = 0;
+  const angle = (a, b, k) => { let d = ((b - a + Math.PI) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI) - Math.PI; return a + d * k; };
+  const dartC = () => V.bbox(dartNames).getCenter(new V3());
+  function filmShot(p, cut) {                                     // where the film's camera goes for this part of the mission
+    const f = FILM[p.name], c = f ? f[2] : { az: -55, el: 24, m: 1, on: 'base' }, keep = V.camGet();
+    let box = V.bbox(c.on === 'dart' ? dartNames : c.on === 'sled' ? baseNames.filter(n => /^launch_carriage/.test(n)) : baseNames);
+    if (c.on === 'both' || c.on === 'sled') box = box.union(V.bbox(dartNames));
+    V.view(c.az, c.el, c.m * (innerWidth < 760 ? (c.on === 'both' ? 1.3 : c.on === 'sled' ? 1.75 : 1) : 1), box);
+    const g = V.camGet(); V.cam(keep.t, keep.r, keep.az, keep.el);
+    const small = innerWidth < 760, sx = small ? 0 : 0.055 * g.r;            // room for the words at the left and the bar at the bottom
+    g.t[2] -= (small ? 0.02 : 0.05) * g.r; g.t[0] += Math.sin(g.az) * sx; g.t[1] -= Math.cos(g.az) * sx;
+    shot = { t: g.t, r: g.r, az: g.az, el: g.el, off: c.follow ? new V3(...g.t).sub(dartC()) : null };
+    from = cut ? { t: g.t, r: g.r, az: g.az, el: g.el } : keep; tBlend = performance.now();
+  }
+  function filmCam(now) {
+    if (!film || !shot) return;
+    let k = Math.min(1, (now - tBlend) / 900); k = k * k * (3 - 2 * k);
+    if (k >= 1 && !shot.off && shot.done) return; shot.done = k >= 1;
+    const g = shot.off ? dartC().add(shot.off).toArray() : shot.t;
+    V.cam(from.t.map((a, i) => a + (g[i] - a) * k), from.r * Math.pow(shot.r / from.r, k), angle(from.az, shot.az, k), from.el + (shot.el - from.el) * k);
+    updateLight();
+  }
   function overviewBox() {
     const xr = Math.max(BX[1][0] + 100, (MK.range_m || 0) * 1000 + 300);        // the base's range mark in view too
     const b = new THREE.Box3(new V3(Math.max(BX[0][0], -500), yc - 500, GZ), new V3(xr, yc + 500, Math.min(BX[1][2], 1200)));
     return b;
   }
   function setCam(name) {
-    follow = false; followC = null;
+    follow = false; followC = null; film = name === 'film'; shot = null;
+    if (film) { lastPhase = -1; lastS = -1; document.querySelectorAll('[data-c]').forEach(b => b.classList.toggle('on', b.dataset.c === name)); return; }
     const db = V.bbox(dartNames);
     if (name === 'overview') V.view(-62, 20, 0.85, overviewBox());
     else if (name === 'side') V.view(-90, 4, 0.9);
     else if (name === 'top') V.view(-90, 89, 0.85, overviewBox());
     else if (name === 'base') V.view(-55, 24, 0.95, V.bbox(baseNames));
     else if (name === 'rail') {
-      const nm = baseNames.filter(n => /^(launch_|spincast_)/.test(n));
+      const nm = baseNames.filter(n => /^(launch_|winch_)/.test(n));
       V.view(118, 16, 0.85, V.bbox(nm));
     } else if (name === 'seat') {
-      const nm = baseNames.filter(n => /^(spincast_cover|launch_carriage$|launch_muzzle_roller$)/.test(n));
+      const nm = baseNames.filter(n => /^(winch_drum|launch_carriage)$/.test(n));
       const b = V.bbox(nm), near = b.distanceToPoint(db.getCenter(new V3())) < 600;
       V.view(90, 3, 0.9, near ? b.union(db) : b);
     } else if (name === 'muzzle') {
-      const b = V.bbox(baseNames.filter(n => /^launch_muzzle_roller$/.test(n))), c = b.getCenter(new V3());
+      const b = V.bbox(baseNames.filter(n => /^launch_carriage$/.test(n))), c = b.getCenter(new V3());
       const near = b.distanceToPoint(db.getCenter(new V3())) < 900;
       const bx = new THREE.Box3(c.clone().add(new V3(-260, -60, -300)), c.clone().add(new V3(160, 60, 80)));
       if (near) bx.union(db);
@@ -278,33 +322,38 @@ CADV.boot(function () {
   };
   function applyTheme() { V.setTheme(isDark(), css()); V.setGround(false); buildGrid(); V.render(); }
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change', applyTheme);
-  $('#tInfo').onclick = () => $('#info').classList.toggle('more');
-  $('#tTools').onclick = () => { $('#tools').classList.toggle('open'); $('#toggles').classList.toggle('up'); };
+  const mine = () => { if (film) { film = false; document.querySelectorAll('[data-c]').forEach(b => b.classList.remove('on')); $('#camback').hidden = false; } };
+  V.renderer.domElement.addEventListener('pointerdown', mine); V.renderer.domElement.addEventListener('wheel', mine, { passive: true });
+  $('#camback').onclick = () => { $('#camback').hidden = true; setCam('film'); update(); };
+  $('#tTools').onclick = () => { const o = $('#tools').classList.toggle('open'); $('#toggles').classList.toggle('up', o); $('#tTools').textContent = o ? 'close' : 'cameras and more'; };
 
   // ------------------------------------------------------------------ frame loop
-  let lastPhase = -1, lastS = -1;
+  let lastPhase = -1, lastS = -1, prevT = -1e9;
   function update() {
     const s = sampleOf(t); if (s === lastS) return; pose(s); lastS = s; followCam();
     let pi = -1; for (let k = 0; k < PH.length; k++) if (t >= PH[k].t0 - 1e-9) pi = k; if (pi < 0) pi = 0;
     if (pi !== lastPhase) {
       lastPhase = pi; const p = PH[pi];
-      $('#ptitle').textContent = `${pi + 1}. ${p.name.replace(/_/g, ' ')}`; $('#ptext').textContent = p.text || '';
+      $('#ptitle').textContent = words(p); $('#ptext').textContent = spoken(p); $('#pdeep').textContent = p.text || '';
+      if (film) filmShot(p, Math.abs(t - prevT) > 1.5 || !shot);
       segs.forEach((g, j) => g.classList.toggle('on', j === pi)); PH.forEach(q => q.btn.classList.remove('on')); PH[pi].btn.classList.add('on');
     }
     readout(s);
     cur.style.left = (100 * (t - T0) / (T_END - T0)) + '%';
-    $('#time').textContent = `${t.toFixed(2)} / ${T_END.toFixed(1)} s`;
+    const v = speed || filmSpeed(PH[pi]); prevT = t;
+    $('#time').textContent = v > 1.01 ? `shown ${v} times faster` : v < 0.99 ? `shown ${Math.round(1 / v)} times slower` : 'real speed';
   }
   function frame(now) {
     const dt = Math.min(0.25, (now - last) / 1000); last = now;
     if (playing && !dragging) {
-      t += dt * speed;
+      const p = PH[Math.max(0, lastPhase)], v = speed || filmSpeed(p);
+      t += dt * v; if (!speed && lastPhase >= 0 && t > p.t1 && lastPhase + 1 < PH.length) t = Math.min(t, p.t1 + 1e-4);      // never jump past a part's start
       if (t > T_END) { if ($('#loop').checked) t = T0; else { t = T_END; playing = false; $('#play').textContent = 'play'; } }
     }
-    if (!V.frozen()) update();
+    if (!V.frozen()) { update(); filmCam(now); }
     V.renderIfNeeded(); requestAnimationFrame(frame);
   }
-  update(); setCam('overview'); applySoil();
+  update(); setCam(window.CAD_SHOT ? 'overview' : 'film'); applySoil(); update();
   window.SIM = {
     seek: x => { t = Math.max(T0, Math.min(T_END, +x)); lastS = -1; update(); V.render(); },
     pause: () => { playing = false; $('#play').textContent = 'play'; },

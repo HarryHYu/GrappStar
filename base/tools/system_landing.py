@@ -1,6 +1,6 @@
-"""D51 landing search for the system sim: the KEDGE v35 dart launched from the REAL D51 carriage (34 deg fixed, the
+"""D51 landing search for the system sim: the KEDGE v37 dart launched from the REAL D51 carriage (34 deg fixed, the
 params muzzle speed, the 0.8 N spincast peel as the flight's payout drag), flown with render/motion's Flight3D
-(kedge/flight34 strip aero in 3D, tip-off, cross-wind), then the kedge/sim_righting v35 job (sim_dump.mjs: landing,
+(kedge/flight34 strip aero in 3D, tip-off, cross-wind), then the kedge/sim_righting v37 job (sim_dump.mjs: landing,
 bounce, righting, pods, drills, tow) started from the flight's end state with the line pulled from the D51 lip roller.
 
     python -m tools.system_landing [--n 48] [--seed 1] --node-path <dir with @dimforge/rapier3d-compat 0.14.0>
@@ -33,14 +33,14 @@ MOTION = os.path.join(ROOT, "render", "motion")
 for p in (BASE, os.path.join(BASE, "cad", "parts"), MOTION):
     if p not in sys.path:
         sys.path.insert(0, p)
-os.environ.setdefault("KEDGE_OUT", os.path.join(ROOT, "kedge", "out35"))
+os.environ.setdefault("KEDGE_OUT", os.path.join(ROOT, "kedge", "out37"))
 
 import dart_motion as DM  # noqa: E402
 
 B2W_SHIFT = np.array([0.0705, -0.0485, 0.173])      # base mm -> world m (render/motion BASE_TO_WORLD: deck underside on z 0)
 HANDOVER_Z = 0.02                                   # m: lowest point of the folded dart above the ground at the handover
 LEG_MOVES = ("legFlip", "legRock", "podsThenFlip")
-HELD_MIN = 40.0                                     # N: the v35 sim holds 40-45 N in loam; the D51 tow limit is 40 N
+HELD_MIN = 40.0                                     # N: the landing sim holds 40-45 N in loam; the D51 tow limit is 40 N
 
 
 def b2w(p_mm):
@@ -60,7 +60,7 @@ class Geom:
         self.Wh = W
         self.pitch = B.pitch
         n = B.n
-        u_cg_home = n["u_tail_home"] + 152.0 - cgx_m * 1000.0
+        u_cg_home = n["u_tail_home"] + float(DM.dart_parts()["P"]["L"]) - cgx_m * 1000.0
         self.slide = (B.ur - u_cg_home) / 1000.0              # m along the rail: CG from HOME to the lip roller
         r = B.roller_c(0.0)
         self.reel = b2w(B.rail(r[0], r[1], r[2] + B.rp))       # the line leaves over the lip roller top

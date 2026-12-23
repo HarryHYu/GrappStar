@@ -300,4 +300,87 @@ Words like `slid` have to be typed as they stand here.
 | `asked` | What the page had asked for (spot, load, line), the page writes this by itself |  | leave empty |
 | `changed` | What was put right later, with the old value, the page writes this by itself |  | leave empty |
 
+## S1 Kitchen table test: which small anchor digs in?: `S1_table_test.csv`
+
+| Column | What | Unit | Allowed |
+|---|---|---|---|
+| `date` * | Date |  | 2026-12-28 |
+| `place` | Place |  | words |
+| `material` * | What is in the tin? |  | `salt` table salt, `sand` dry sand, `sugar`, `rice` |
+| `tin_l` * | Tin inside, length | cm | 5 to 300 |
+| `tin_w` * | Tin inside, width | cm | 5 to 200 |
+| `tin_d` * | Grains, how deep | cm | 1 to 50 |
+| `friction_g` | Thread friction: the other cup when it sank, with 50 g in the first | g | 50 to 1000 |
+| `shape` * | Which piece |  | `scoop`, `plough`, `plate`, `block` block with 50 g of coins, `small` small scoop, `flat` flat scoop |
+| `extra` * | Weight on the line end |  | `none` nothing, `screw` small screw, 0.6 g |
+| `nr` * | Number of this try |  | 1 to 999 |
+| `guess` * | Your own guess | g | 0 to 5000 |
+| `cup_g` * | The full cup, cup included | g | 0 to 5000 |
+| `how` | What did it do? |  | `dug` it dug in, `slid` it slid on top |
+| `film` | Name of the film or photo, only the name |  | words |
+| `note` | Note |  | words |
+| `left_out` | Leave this try out of the sums? |  | `no`, `yes` |
+| `why_left_out` | Why left out |  | words |
+| `odd_ok` | Strange number, looked at twice, the page writes this by itself |  | leave empty |
+| `row_id` | the page writes this by itself |  | leave empty |
+| `who` | Initials of who typed it in |  | words |
+| `entered` | Day and time of typing in, the page writes this by itself |  | leave empty |
+| `asked` | What the page had asked for (spot, load, line), the page writes this by itself |  | leave empty |
+| `changed` | What was put right later, with the old value, the page writes this by itself |  | leave empty |
+
+## S2 Does one drill pull itself into the ground? By hand: `S2_drill_by_hand.csv`
+
+| Column | What | Unit | Allowed |
+|---|---|---|---|
+| `part` | Which part of the test | | `first` the first three tries, `repeat` ten more, only behind door yes |
+| `date` * | Date |  | 2026-12-28 |
+| `place` | Place |  | words |
+| `wet` | The ground today |  | `dry`, `moist`, `soaked` soaking wet |
+| `dents` * | Dents on the thick end |  | `two` two: turn right, `one` one: turn left |
+| `ground` * | Which ground |  | `bed` bed, just dug, `ordinary` ordinary ground: not dug, no thick grass |
+| `push_g` * | Push of your hand | g | 0 to 3000 |
+| `lean_deg` * | Drill against the ground, 0 is flat | deg | 0 to 90 |
+| `nr` * | Number of this try |  | 1 to 999 |
+| `guess` * | Your own guess, how many go in | tries | 0 to 10 |
+| `mm10` * | Depth after 10 turns | mm | 0 to 150 |
+| `mm20` | Depth after 20 turns | mm | 0 to 150 |
+| `mm40` | Depth after 40 turns | mm | 0 to 150 |
+| `going` | Was it still going deeper? |  | `yes` yes, or it is all the way in, `no` no, it stopped or only digs a hole |
+| `film` | Name of the film or photo, only the name |  | words |
+| `note` | Note |  | words |
+| `left_out` | Leave this try out of the sums? |  | `no`, `yes` |
+| `why_left_out` | Why left out |  | words |
+| `odd_ok` | Strange number, looked at twice, the page writes this by itself |  | leave empty |
+| `row_id` | the page writes this by itself |  | leave empty |
+| `who` | Initials of who typed it in |  | words |
+| `entered` | Day and time of typing in, the page writes this by itself |  | leave empty |
+| `asked` | What the page had asked for (spot, load, line), the page writes this by itself |  | leave empty |
+| `changed` | What was put right later, with the old value, the page writes this by itself |  | leave empty |
+
+## S3 The small screw by hand: does it hold 2.5 kg?: `S3_small_screw.csv`
+
+| Column | What | Unit | Allowed |
+|---|---|---|---|
+| `date` * | Date |  | 2026-12-28 |
+| `place` | Place |  | words |
+| `soil_no` * | Soil number, the same number as in T7 |  | 1 to 99 |
+| `soil_kind` * | Which soil |  | `bed_dug` dug bed: loose, dug not long ago, `loam_settled` settled soil: moist, not dug for months, `sand_dry` dry sand: runs through the fingers, `sand_damp` damp sand: a ball of it holds, `lawn_hard` hard lawn: firm, full of roots, `ground_dry` dry hard ground or gravel, `other` other, see note |
+| `tip` * | Which point |  | `short` short point, `long` long point |
+| `nr` * | Number of this try |  | 1 to 999 |
+| `guess` * | Your own guess | kg | 0 to 50 |
+| `depth_cm` * | How deep it is: 10 cm minus the gap under the rim | cm | 0 to 15 |
+| `stopped` * | Why it stopped |  | `in` all the way in, `stood` it did not go deeper, `hole` it only dug a hole |
+| `peak_kg` * | Highest pull | kg | 0 to 20 |
+| `ended` * | What ended the pull |  | `moved` it came out or moved, `limit` it held to the limit, I stopped, `snapped` the screw snapped |
+| `film` | Name of the film or photo, only the name |  | words |
+| `note` | Note |  | words |
+| `left_out` | Leave this try out of the sums? |  | `no`, `yes` |
+| `why_left_out` | Why left out |  | words |
+| `odd_ok` | Strange number, looked at twice, the page writes this by itself |  | leave empty |
+| `row_id` | the page writes this by itself |  | leave empty |
+| `who` | Initials of who typed it in |  | words |
+| `entered` | Day and time of typing in, the page writes this by itself |  | leave empty |
+| `asked` | What the page had asked for (spot, load, line), the page writes this by itself |  | leave empty |
+| `changed` | What was put right later, with the old value, the page writes this by itself |  | leave empty |
+
 A star means: this cell has to be filled.

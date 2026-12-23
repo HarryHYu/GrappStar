@@ -2,6 +2,8 @@
 
 24 December 2026, third version. **Simulated and calculated. Nothing here was printed, thrown or pulled.** Every number is MEASURED (by others), CALCULATED or GUESSED. The first version had a mistake: its simulation began with the nose already 6 cm in the ground, and it left out how hard the soil is. In this third version the blade is flatter (25 degrees instead of 30), see section 5.
 
+**Read this first: a newer scoop made together with team A is in `../one_scoop`. Print that one first.** Two things changed after this page was written. (1) Real garden soil is 2 to 5 times harder than the guess used below (`../soil_hardness`). With the measured values the large scoop digs in 69 % in damp sand, 86 % in a dug bed, 12 % in settled loam. The middle one: 46, 62 and 0 %. So the percentages below are too kind. (2) In team A's simulation a 25 degree blade hardly holds in dry sand. Only a pull can decide. (3) **Stop at 5 kg, not 10, and keep the cord straight.** With the cord 15 degrees to the side the thin arm of the middle size sees 37 MPa at 5 kg and 73 at 10 kg. PLA breaks near 50.
+
 ## 1. The answer first
 
 ![The two parts and how it lands](img/parts.png)
@@ -106,6 +108,7 @@ How far can the real angle be from the drawn one? Middle size, CALCULATED:
 - **A landing nose first would change the zeros** (`landing.py`, CALCULATED with the guessed hardness). 121 g at 7 m/s carry 3 J. With half of that going into the soil, the nose starts 3.6 cm deep in settled loam and 2.5 cm on a lawn. Then it bites in 100 % and 90 % of the random soils instead of 48 % and 0 %. **In soil twice as hard it is still only 25 % and 0 %.** The catch: nothing makes it fly nose first yet, I assumed that it falls forward without prying itself out, and a sharp nose that flies first is more dangerous. Cheap check without any throw: push the nose 3 cm into settled soil by hand, lay the arm down, pull. If it skates even then, the idea is dead.
 - **Slim for the throw: not solved.** 25 x 17 x 21 cm is bulky.
 - **Letting go.** In dry sand 16 N straight up. In soil that sticks it can get stuck: 106 N in a dug bed after 60 cm. **So stop the winch as soon as the force is enough.** Stopped at 50 N it comes up with 14 N. Reserve: a second line at the horn root, pulled back and up.
+- **Before any throw:** three rules, see `../one_scoop/ONE_SCOOP.md`, section 5. At 7 m/s the nose carries about 150 J/cm2, far over what goes through skin.
 - **Shear pin that can be set again:** tie the main line to the horn root and hold it at the arm end with a thin string. A hard pull from above breaks the string, and it comes out backwards.
 - **Near the rover** the line gets steep. From 51 N in sand, 45 are left at 15 degrees, 32 at 30, 21 at 45. With the line 12 cm above the ground that is 0.8 m, 0.4 m and 0.2 m away. **Stop winding 1 m before the anchor and throw at least 2.5 m.** A launcher that lets the line out 55 cm high is wrong for it. If the force falls while winding, stop: it can jump at the rover.
 - **Strength at 150 N, large** (beam sums): arm 23 MPa, hook 22, blade 16 to 20, middle size 31. A stone can double that. Printed PLA breaks at roughly 50 MPa (GUESSED).

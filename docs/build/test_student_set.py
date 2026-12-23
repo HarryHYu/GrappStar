@@ -9,6 +9,7 @@ import functools
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 
@@ -63,7 +64,7 @@ NAME = re.compile(rf"(?<![\w/.-])((?:[\w.-]+/)*[\w-]+\.{EXT})\b(?!/)")
 FOLDER = re.compile(r"(?<![\w/.-])((?:docs|base|kedge|testkit|firmware|jetson)/[\w./-]*[\w])(?!\.\w)")
 CAPS = re.compile(r"\b((?:HOW_TO|BOOK|AFTER|TEST_DAY|EMERGENCY|BATTERY|KEDGE|START|TODAY|MOUNTING|WIRING|BENCH)_[A-Za-z0-9_]+)\b(?!\.)")
 PRINTS = re.compile(r"\b([1-6]_(?:launcher|motor|dart)_[A-Za-z0-9_]+)\b(?!\.)")
-LATER = {"my_pulls.csv", "testkit/results/RESULTS.md", "results/RESULTS.md", "kedge/.venv/bin/python"}      # they come into being when somebody runs a program
+LATER = {"my_pulls.csv", "sand_day.csv", "testkit/results/RESULTS.md", "results/RESULTS.md", "kedge/.venv/bin/python"}      # they come into being when somebody runs a program
 
 
 def wrong_names(t):
@@ -153,7 +154,7 @@ SAME = [
     ("line on the drum", r"(\d+) m (?:of the dart's line|\(not more: it would climb)", 2),
     ("longest time it may stay drawn", r"(?:drawn for more|never longer|drawn longer) than (\d+) minutes", 3),
     ("the brake test", r"(?:launcher, for|Brake test,|The) (\d+)[ -]minutes?(?: brake)?(?: test)?\b", 2),
-    ("pull limit of the plastic dart", r"(?:no more than|with|up to|never over|at) (\d) kg(?: at most|\.? \(?(?:on|Enough))", 2),
+    ("pull limit of the plastic dart", r"(?:no more than|with|up to|never over|at) (\d) kg(?: at most|\.? \(?(?:on(?! ordinary)|Enough))", 2),
     ("scale for three springs", r"(\d\.\d) kg (?:or more|on the scale: two)", 2),
     ("stick, how deep", r"(\d{3}) mm deep", 1),
     ("stick, how thick", r"round (?:wooden )?stick,? (?:best )?(\d\d) mm thick", 2),
@@ -271,6 +272,40 @@ def test_today_asks_for_the_same_drill_test():
         assert w in a and w in b, w
 
 
+def test_the_help_page_still_says_what_the_sheets_say():
+    """docs/build/fix_it: every answer names the words of the sheet it stands on. Sheets that are not here (part of the repository only) are left out."""
+    if not shutil.which("pdftotext"):
+        pytest.skip("pdftotext is not here")
+    d = os.path.join(ROOT, "docs", "build", "fix_it")
+    code = ("import os, sys, build as b, tree_b as t\n"
+            "here = {k for k, f in b.F.items() if os.path.exists(os.path.join(b.R, f))}\n"
+            "bad = [(i, b.F[k], q) for i, n in t.N.items() for k, q in n.get('src', []) if k in here and not b.find(k, q)]\n"
+            "print(len(here)); sys.exit(str(bad) if bad else 0)")
+    r = subprocess.run([sys.executable, "-c", code], cwd=d, capture_output=True, text=True)
+    assert r.returncode == 0, r.stderr[-1500:]
+    assert int(r.stdout) > 10
+
+
+def test_sheet_numbers_on_today_and_the_covers():
+    files = {s["folder"][0]: [f[0] for f in s["files"]] for s in MS.SETS}
+    t = text("docs/build/TODAY.pdf")
+    n = lambda w: files["1"].index(w) + 1
+    assert f"garden test, sheet {n('Garden_test')} in" in t and f"small dart plate, sheet {n('Small_dart_plate_only_if_the_printer_is_free')}" in t
+    assert f"sheets {n('For_a_parent')} and {n('For_an_adult_letter_to_the_police')}." in t
+    c = open(R("docs/build/make_student_set.py"), encoding="utf-8").read()
+    assert f"sheet {files['6'].index('If_you_can_get_to_dry_sand') + 1} of envelope 6" in c
+
+
+def test_the_page_for_a_parent_says_what_the_papers_say():
+    t, risk, zone = text("docs/safety/FOR_A_PARENT.pdf"), text("docs/safety/RISK_ASSESSMENT.md"), text("docs/safety/HAZARD_ANALYSIS.md")
+    for w in ("up to 8.5 joules", "over 100 times", "20 m long and 10 m wide", "Nothing has been fired", "No battery is in the dart", "call 000"):
+        assert w in t, w
+    assert "Up to 8.5 J: over 100 times" in risk and "20 m long and 10 m wide" in zone
+    ready = json.load(open(R("base/print_sets/ready/ready.json"), encoding="utf-8"))
+    h = sum(q["time_h"] for f, q in ready.items() if f.startswith("1_launcher_by_hand") or f.startswith("2_launcher_soft"))
+    assert f"{h:.0f} hours of printing" in t, h
+
+
 def test_no_old_words():
     for f in SHEETS:
         t = text(f)
@@ -288,14 +323,17 @@ def test_the_folder_is_up_to_date():
             files += MS.WAITING
         elif i == 0:
             extra = [os.path.join(MS.WAIT, MS.name(j, f)) for j, f in enumerate(MS.WAITING, 1)]
-        want = [("", None)] + [(MS.name(j, f), f) for j, f in enumerate(files, 1)] + [(e, MS.WAITING[j]) for j, e in enumerate(extra)]
+        want = [("", None)] + [(MS.name(j, f, len(files)), f) for j, f in enumerate(files, 1)] + [(e, MS.WAITING[j]) for j, e in enumerate(extra)]
         have = {os.path.relpath(os.path.join(a, q), d) for a, _, c in os.walk(d) for q in c}
-        assert have == {"0_OPEN_THIS_FIRST.pdf" if i == 0 else "0_OPEN_THIS_WHEN.pdf"} | {w for w, f in want if f}, say + s["folder"]
+        assert have == {MS.first(i, len(files))} | {w for w, f in want if f}, say + s["folder"]
         for w, f in want:
             if not f or f[1].endswith(".md"):
                 continue
             if len(f) > 2 and f[2]:
                 a = [t for t in pages(f[1]) if not any(h in t[:300] for h in f[2])]
                 assert a == pages(os.path.relpath(os.path.join(d, w), ROOT)), say + w
+            elif len(f) > 3:
+                t = pages(os.path.relpath(os.path.join(d, w), ROOT))[0]
+                assert f[3] in t and pages(f[1])[0][:200] in t, say + w
             else:
                 assert open(os.path.join(d, w), "rb").read() == open(R(f[1]), "rb").read(), say + w

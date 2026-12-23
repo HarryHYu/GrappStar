@@ -17,15 +17,15 @@ from numba import njit
 # how fast the soil pressure builds up when a face starts to press (level or up), same for down
 PAR = (0.6, 5.0, 1.25, 0.06, 0.42)
 
-def soil(phi, gam, c=0.0, delta_ratio=0.7, adh=0.5, qc=0.0):
-    """qc = hardness against a cutting edge in Pa (0 = leave it out)"""
+def soil(phi, gam, c=0.0, delta_ratio=0.7, adh=0.5, qc=0.0, top=1.0):
+    """qc = hardness against a cutting edge in Pa (0 = leave it out); top = share of it at the surface, full from 5 cm on (sticky soil)"""
     p = np.radians(phi); d = delta_ratio*p
     # Coulomb passive, wall friction limited to phi/2 because the plane wedge overshoots above that
     dd = min(d, p/2)
     kp = np.cos(p)**2/(np.cos(dd)*(1-np.sqrt(np.sin(p+dd)*np.sin(p)/np.cos(dd)))**2)
     nq = np.exp(np.pi*np.tan(p))*np.tan(np.pi/4+p/2)**2
     k0 = 1-np.sin(p)
-    return np.array([gam, c, np.tan(d), kp, nq, k0, adh, qc])
+    return np.array([gam, c, np.tan(d), kp, nq, k0, adh, qc, top])
 
 class Anchor:
     """parts are added as lists of faces; body 0 = shank, 1 = fluke (local axis a points to eye / tip)"""
@@ -65,7 +65,7 @@ class Anchor:
 @njit(cache=True)
 def forces(q, v, E, S, P, out):
     # q = hinge x,z, shank angle, fluke angle
-    gam,c,tand,kp,nq,k0,adh,qc = S; k3,cap,capd,sm,smd=P
+    gam,c,tand,kp,nq,k0,adh,qc,top = S; k3,cap,capd,sm,smd=P
     out[:]=0.
     ca=(np.cos(q[2]),np.cos(q[3])); sa=(np.sin(q[2]),np.sin(q[3]))
     lkp,lnq=np.log(kp),np.log(nq)
@@ -91,7 +91,7 @@ def forces(q, v, E, S, P, out):
             if g>=0: p=gam*z*(k0+(K-k0)*g)+cc*kc*g
             else:    p=gam*z*k0*(1+g)
             if E[i,7]==2 and g>0:      # cutting edge: at least the hardness. Sand reaches it 10 cm deep, sticky soil at once
-                p=max(p,qc*g*min(1.,z/(0.1 if c<400 else 0.008)))
+                p=max(p,qc*g*min(1.,z/(0.1 if c<400 else 0.008))*(1. if c<400 else top+(1-top)*min(1.,z/0.05)))
             tx=vx-(vx*nx+vz*nz)*nx; tz=vz-(vx*nx+vz*nz)*nz
             tt=np.sqrt(tx*tx+tz*tz+1e-6)
             fr=p*tand+adh*cc*(1. if g>=0 else 1+g)

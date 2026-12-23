@@ -4,7 +4,7 @@ Everything in this folder is a **computer picture of the design, not a photo**. 
 
 What we chose ourselves: the colours, how shiny the plastic is, the soil, the grass, the trees and the light. The motor and the small parts on the circuit boards are simple shapes in the right place and size. The dark block under the launcher only stands for "something that carries it". So does the plain dark rover in the second versions (names with a 2): it is a stand-in, not a design of ours, and has the size of the rover in the moving model of our website.
 
-The launcher changed a little while the pictures were being made. i_build_launcher and j_gears show earlier shapes than m_glass_launcher. In all other pictures and films the corner of the side plates, the two bridges on the deck, the sled's cross piece and the floor of the winch still have their earlier shape; the differences are a few millimetres.
+The launcher changed a little while the pictures were being made. i_build_launcher, j_gears and m_glass_launcher show its last shapes. In the older pictures and films the corner of the side plates, the two bridges on the deck, the sled's cross piece and the floor of the winch still have their earlier shape; the differences are a few millimetres.
 
 ## Pictures
 

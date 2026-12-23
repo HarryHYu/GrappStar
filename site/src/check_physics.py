@@ -111,9 +111,9 @@ NEXT = [
     ('0.3 times its weight', SYS, '0.3 times the weight'), ('0 to 0.8', SYS, r'judgement \(0 to 0\.8\)'),
     ('a 10 cm screw', SET, '11.5 x 100 mm'), ('0.45 kg', SYS, r'0\.45 kg \(GUESSED\)'), ('about 21 N, or 31 at 12 volts', SYS, 'The winch then gives 31 instead of 21 N'),
     ('a robot of 2 or 3 kg', SYS, 'For 2 and 3 kg'), ('only about 4 N', SYS, 'Screw in dry sand, 4 N'), ('one printed piece of 119 g, about 140 with coins', ONE, '119 g by the slicer, about 140 g with coins'),
-    ('55 N, somewhere between 30 and 90', ONE, 'best guess 55 N, range 30 to 90 N'), ('any rover in the table on level sand', SYS, r'Scoop, dry sand,\*\* 55 N \(30 to 90\), pulled tight first \| turning \| yes: all'), ('60 to 120 cm before it holds', ONE, 'between 60 and 120 cm'),
-    ('held 75 N, measured', ONE, r'Rival, measured: 75 N'), ('half a metre has to stay at the end', SYS, r'\+ 0\.5 m rest at the end'), ('0.6 to climb out of its own hole', SYS, r'Only out of its own hole \(0\.6 m\)'),
-    ('A second team found mistakes in this drawing, in the hooks', 'review/attack_light/ATTACK.md', 'the hooks still do not work as drawn'), ('in the way the line is laid', 'review/attack_light/ATTACK.md', r'The line "past the right side of the red bar" lies on nothing there'),
+    ('55 N, somewhere between 30 and 90', ONE, 'best guess 55 N, range 30 to 90 N'), ('any rover in the table on level sand', SYS, r'Scoop, dry sand,\*\* 55 N \(30 to 90\), pulled tight first \| turning \| yes: all'), ('60 to 120 cm to reach its highest pull', ONE, 'between 60 and 120 cm'),
+    ('held 75 N, measured', ONE, r'Rival, measured: 75 N'), ('It needs 0.5 to 0.6 m to climb out', LL, r'Needed: about 0\.5'), ('0.5 to 0.6 m to climb out of its own hole', SYS, r'Only out of its own hole \(0\.6 m\)'), ('In 10 to 20 of 100 simulated sands', LL, 'never holds in about 10 to 20 of 100 simulated sands'),
+    ('A second team found mistakes in this drawing', LL, r'An attack by another team.* found real faults'), ('The hooks are mended on paper', LL, 'Hooks did not snap in, they stopped the sled'), ('the way the line is laid is being changed', 'review/attack_light/ATTACK.md', r'The line "past the right side of the red bar" lies on nothing there'),
     ('A cart of 5 kg', CART, 'stuck 5 kg cart'), ('Five times with the wheels tied', CART, 'Five rounds'), ('5.7 kg tied', CART, r'\*\*5\.7 \(4 to 11\.5\)\*\*'), ('2.5 kg free', CART, r'\*\*2\.5 \(1 to 5\)\*\*'), ('more than 0.8 times the weight', SYS, 'more than 0.8 times the weight, stop both ways for sand'),
     ('1.5 kg of push', SHEET, 'press with 1.5 kg'), ('by hand, take 30 minutes', SHEET, 'Part 1, by hand, 30 minutes'), ('1.2 hours of printing', SHEET, r'1_by_hand_PLA\.3mf` \(1\.2 hours'), ('8 of 10 hold 2.5 kg', SHEET, '8 of 10 hold 2.5 kg'), ('half of them hold under 1 kg', SHEET, 'half of them hold under 1 kg'),
     ('about 65 percent sure', SYS, '65 % sure'), ('Dragged 120 cm', CART, 'Pull 120 cm'), ('holds 50 N in 8 of 10 pulls', SYS, 'holds 50 N in 8 of 10 pulls'), ('under 4.3 kg', ONE, 'under 4.3 kg in dry sand'), ('a set of about 2 kg', SYS, r'goal is 2 kg and 150 N'),
@@ -130,10 +130,10 @@ if f'{need[0]} to {need[1]} N' not in page: wrong.append(f'big robot: {need}')
 def cell(head, n=0): return nums(row(read(LL), head, LL)[n])
 hand, motor, (far, near, wide), deck = cell('On the rover, by hand')[-1], cell('Motor (maker), driver')[0], cell('Lands, line on')[:3], cell('Deck must be')[0]
 battery = float(re.search(r'battery (0\.\d+)', read(SUMS))[1])
-drag = nums(re.search(r'highest pull between (\d+ and \d+) cm', read(ONE))[1])
-left = [far - d / 100 - .5 for d in reversed(drag)]                        # throw, less the drag of the scoop, less the rest at the end
+way, short = cell('Way for the rover')[0], cell('Way for the rover', 1)[0]
+dig, stop = (cell(h)[-1] for h in ('Scoop digs in', 'Stop 80 cm before it'))
 for words in (f'{hand / 1000:.2f} kg as drawn', f'about {far:g} m far, somewhere between {near:g} and {wide:g}', f'The deck must be {deck:g} cm long', f'about {(hand + motor) / 1000 + battery:.2f} kg, just over the goal',
-              f'drags {drag[0]:g} to {drag[1]:g} cm before it holds', f'leaves the rover {left[0]:.1f} to {left[1]:.1f} m'):
+              f'needs about {100 * dig:.0f} cm to dig in', f'must stop {100 * stop:.0f} cm before it', f'leaves the rover {way:g} m if all goes well, and {short:g} m after a short throw'):
     if words not in page: wrong.append(f'the light launcher changed in {LL}. The page should now say: "{words}"')
 deep, _, holds = row(read(SHEET), 'Settled soil,** motor, short point'.replace('*', ''), SHEET)[:3]
 for words in (deep.replace(' of 10', ' times out of 10'), holds):
@@ -147,7 +147,7 @@ now_need = [int(n) for n in re.findall(r'\d+ kg \w+ \((\d+) N', next(l for l in 
 drills = max(nums(re.search(r'How hard in dry sand\? \| about 6 N, (3 to 14) N', read('report/GrappStar_Report.md'))[1]))
 for got, right in zip(cells, (['no' if n > drills else 'open' for n in now_need], verdicts('today:', ' 0 deg turning'), verdicts('light launcher 0.51', ' 0 deg turning'), verdicts('light launcher 0.51', '15 deg turning')), strict=True):
     if got != right: wrong.append(f'table: page {got}, report {right}')
-print(f'What comes next: {len(NEXT)} sentences, 16 cells of the table and 9 other numbers compared with the reports, {len(wrong)} different', *wrong, sep='\n  ')
+print(f'What comes next: {len(NEXT)} sentences, 16 cells of the table and 10 other numbers compared with the reports, {len(wrong)} different', *wrong, sep='\n  ')
 ok = ok and not wrong
 print('all agree' if ok else 'DIFFERENT')
 sys.exit(not ok)

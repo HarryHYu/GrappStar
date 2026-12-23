@@ -298,6 +298,7 @@ jobs:
             /base/spec/
             /base/tools/
             /docs/next_version/soil_hardness/
+            /docs/next_version/system_sum/
             /docs/review/attack_dart/evidence/
             *.md
           sparse-checkout-cone-mode: false

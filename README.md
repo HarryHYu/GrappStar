@@ -35,7 +35,7 @@ None of these was measured on the present machine.
 | Launcher with motor and electronics | about 6 kg, with battery and dart about 6.6 kg, on a plate of 24 x 28 cm | calculated, the motor's weight is a guess |
 | Throw with 1, 2 or 3 springs, launcher on the rover | about 1.7, 3.5 or 4.8 m | calculated, the springs were never measured |
 | Energy with 3 springs | about 14.8 J in the springs, 6.7 J in the dart at 7.2 m/s | calculated |
-| Turns itself upright | in all of 125 different landings, on flat ground | simulated |
+| Turns itself upright | on smooth ground, level or sloping by up to 15 degrees: after 1409 of 1410 landings. On 20 degrees: 207 of 240. On clods, in furrows and against walls it fails more often | simulated with dart program 4.8, not tested with a real dart yet |
 | Time to drill in | 9 to 15 seconds | calculated |
 | Hold in settled, moist garden soil | about 38 N (4 kg on a luggage scale), likely 20 to 60 N | calculated, only if the drills get in (open question) |
 | Hold in a freshly dug garden bed | about 17 N, likely 10 to 28 N | calculated, only if the drills get in (open question) |

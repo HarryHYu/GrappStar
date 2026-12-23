@@ -21,7 +21,9 @@ States: *idea* = text and sums. *Drawn* = the shape exists. *Printable* = a prin
 | Question | The paper that counts | State | What the student does |
 |---|---|---|---|
 | Which light anchor for dry sand? | [ONE_SCOOP](one_scoop/ONE_SCOOP.md), sheet [TEST_SHEET](one_scoop/TEST_SHEET.pdf) | printable, 1.4 h small, 4.4 h big | print and test only with dry sand in reach (envelope 2) |
+| Does a small scoop dig in at all? | [TABLE_TEST in table_test](table_test/TABLE_TEST.md), one page: [TABLE_TEST_SHEET](table_test/TABLE_TEST_SHEET.pdf). Indoors, in a tin of salt | printable, 1.4 h | nothing yet. If somebody does it: **before** the big scoop is printed, because its result can say "do not print the big one" |
 | How much pull does a stuck cart need, and does the scoop beat it? | [SAND_DAY](which_ground/SAND_DAY.md), page 1 | printable (the same scoop) | test only with dry sand in reach (envelope 2) |
+| No toy cart at home for the sand test? | [BUILD_SHEET](test_cart/BUILD_SHEET.md), numbers in its [README](test_cart/README.md) | printable, 8 h | print only if the sand day is fixed and no cart is there |
 | Where do rovers get stuck, how much pull? | [WHICH_GROUND](which_ground/WHICH_GROUND.md), checked in [PULL_SECOND_OPINION](which_ground/PULL_SECOND_OPINION.md) | sums and sources | nothing |
 | Smaller scoops, scoops that may land? | [SMALLEST](one_scoop/SMALLEST.md), [NOSE](one_scoop/NOSE.md) | printable | nothing yet |
 | A screw that the rover sets before it drives in? | [KIT](set_before/KIT.md), sheet [TEST_SHEET](set_before/TEST_SHEET.md) | printable, 1.2 h | nothing yet. Next in line after the sand test |
@@ -40,7 +42,17 @@ States: *idea* = text and sums. *Drawn* = the shape exists. *Printable* = a prin
 | Print today's launcher faster? | [FASTER](faster_print/FASTER.md): choose "Bambu PLA Basic" if the roll says so. The plates and their order stay as in [START_HERE](../build/START_HERE.md) | printable | nothing (it is in the sheets) |
 | The first black print | [BLACK_PLASTIC](faster_print/BLACK_PLASTIC.md) | printable, 44 min | later (envelope 5) |
 | Moon and Mars? | [MOON_MARS](moon_mars/MOON_MARS.md), one page: [JUDGE_SUMMARY](moon_mars/JUDGE_SUMMARY.md) | idea | nothing |
-| A small Moon model on the table? | [TABLE_TEST](moon_mars/table_test/TABLE_TEST.md) | printable, 5.2 h | nothing yet |
+| A small Moon model on the table? (Not the salt test above, it only has the same name) | [TABLE_TEST in moon_mars](moon_mars/table_test/TABLE_TEST.md) | printable, 5.2 h | nothing yet |
+
+## Films and papers in `docs/report`
+
+| Question | The paper that counts | State | What the student does |
+|---|---|---|---|
+| What do I film, on which day? | [FILMING_PLAN_2](../report/FILMING_PLAN_2.md) (days, safety, how) | ready | read before the first film |
+| Which shot is still missing in the two films? | [SHOT_LIST](../report/rough_cut/SHOT_LIST.pdf), on the phone: `docs/report/rough_cut/shots.html`. Its letters A to N belong to the rough cuts, the numbers in the filming plan are other ones | ready | tick what is filmed |
+| Who did what, and when? | [LOGBOOK](../report/logbook/LOGBOOK.md), a draft | ten open questions | answer [QUESTIONS](../report/logbook/QUESTIONS.md), 20 minutes, no hurry |
+| The report | [GrappStar_Report](../report/GrappStar_Report.md) | draft | later: say it in your own words |
+| A paper for scientists | [paper](../report/paper/README.md) | draft | nothing |
 
 ## Older papers, kept as history
 
@@ -50,6 +62,7 @@ States: *idea* = text and sums. *Drawn* = the shape exists. *Printable* = a prin
 | [ANCHOR_A](anchor_a/ANCHOR_A.md), section 6 (the test) | [ONE_SCOOP](one_scoop/ONE_SCOOP.md) | the wide head, for a comparison later; sums in [APPENDIX](anchor_a/APPENDIX.md) |
 | [LIGHT_SET](anchor_a/LIGHT_SET.md), steps 1 to 4 | [one_scoop/TEST_SHEET](one_scoop/TEST_SHEET.pdf), [SAND_DAY](which_ground/SAND_DAY.md) | the table of what is owned |
 | [WEEKEND_TEST](tests/WEEKEND_TEST.md) | envelope 1, and the order in [NEXT_VERSION](NEXT_VERSION.md), section 7 | the big screw, for a 17 kg robot |
+| [FILMING_PLAN](../report/FILMING_PLAN.md) | [FILMING_PLAN_2](../report/FILMING_PLAN_2.md) | nothing for now |
 | [PLAN_B](light_launcher/PLAN_B.md) (steel springs instead of rubber) | [ROUND2](light_launcher/round2/ROUND2.md), it uses one steel spring | the comparison of the springs |
 
 ## Four rules when two papers differ

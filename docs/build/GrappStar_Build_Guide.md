@@ -4,7 +4,7 @@ One guide from parts to first mission: print, wire, flash, calibrate, test. Ever
 wiring step starts with the battery unplugged.
 
 
-Built 2026-12-24 10:14 Sydney time from commit `93c86be5`.
+Built 2026-12-24 10:24 Sydney time from commit `60192cdd`.
 
 
 How to use it: read section 1 and 2 first, then work through the "Order of work" list in section 1. Where a section
@@ -33,7 +33,7 @@ guide after any change, from the repo folder: `kedge/.venv/bin/python docs/build
 | black file 5 | after BOOK_1 is finished, and after the fit test. It goes in before the first spring |
 | after motor photos, black file 6 | wait for the photos of the motor |
 
-[`TODAY_2.pdf`](TODAY_2.pdf) starts the launcher: first the key test, then the first big plate. **Files of the launcher from before 24 December 2026 (evening) do not fit the steel bearings: throw them away.** What you do before 8 January stands in your plan after the drill test (envelope 6 for HALF and NO).
+[`TODAY_2.pdf`](TODAY_2.pdf) starts the launcher: first the key test, then the first big plate. **Files of the launcher from before 24 December 2026 (evening) do not fit the steel bearings: throw them away.** What you do before 8 January stands in your plan after the drill test (envelope 2).
 
 State of 24 December 2026. The big plate of the dart is printed. No machine part has to be bought. The short version of this page, with ticks and pictures for the phone: [GrappStar today](https://claude.ai/artifact/S2bbqVftDPjXAJat3d7cAq).
 
@@ -3837,7 +3837,7 @@ Send them, or ask a Claude Code session in the repository to enter them. By hand
 ## Numbers still assumed in params.py right now
 
 
-params.py version: `1.12.0-D51`.
+params.py version: `1.5.0`.
 
 | params.py name | State | Who fixes it |
 |---|---|---|

@@ -2,7 +2,7 @@
 
 **First: one printed drill in the garden, 20 minutes, by hand. Then start a print.**
 
-No battery, no springs, no soldering. **The launcher starts on another night: sheet 11.**
+No battery, no springs, no soldering. **The launcher waits: envelope 3.**
 
 ### 1. Now: does one drill bite?
 
@@ -53,8 +53,8 @@ File: `base/stages/0_measuring_card/measuring_card.3mf`. White PLA, 0.2 mm, no s
 
 **Send the film and all photos in the chat. Then stop.** Job 4 can wait until tomorrow.
 
-Next dry afternoon: the garden test, sheet 5 in this folder. To an adult today: sheets 1 and 10.
+Next dry afternoon: the garden test, sheet 5 in this folder. To an adult today: sheets 1 and 8.
 
-Printer free? The small dart plate, sheet 7: only pieces 3 and 4, no battery.
+Drill test done? Envelope 2 says how it goes on.
 
 Printing times are calculated. The pictures are drawn by a computer.

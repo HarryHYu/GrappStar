@@ -16,7 +16,7 @@
 | black file 5 | after BOOK_1 is finished, and after the fit test. It goes in before the first spring |
 | after motor photos, black file 6 | wait for the photos of the motor |
 
-[`TODAY_2.pdf`](TODAY_2.pdf) starts the launcher: first the key test, then the first big plate. **Files of the launcher from before 24 December 2026 (evening) do not fit the steel bearings: throw them away.** What you do before 8 January stands in your plan after the drill test (envelope 6 for HALF and NO).
+[`TODAY_2.pdf`](TODAY_2.pdf) starts the launcher: first the key test, then the first big plate. **Files of the launcher from before 24 December 2026 (evening) do not fit the steel bearings: throw them away.** What you do before 8 January stands in your plan after the drill test (envelope 2).
 
 State of 24 December 2026. The big plate of the dart is printed. No machine part has to be bought. The short version of this page, with ticks and pictures for the phone: [GrappStar today](https://claude.ai/artifact/S2bbqVftDPjXAJat3d7cAq).
 

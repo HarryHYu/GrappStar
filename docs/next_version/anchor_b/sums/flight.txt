@@ -1,0 +1,13 @@
+{'m': 0.1325000587933063, 'I': 0.0007232541133697184, 'xcg': 0.17749491923570404, 'hammer': 0.0594819639266096, 'rows': [['rod_right', 21.2], ['thread_right', 5.3], ['gear_cam_right', 3.7], ['coupler_right', 1.4], ['motor_right', 10.0], ['rod_left', 21.2], ['thread_left', 5.3], ['gear_cam_left', 3.7], ['coupler_left', 1.4], ['motor_left', 10.0], ['cross_plate', 4.8], ['body', 12.0], ['tail_ring', 6.0], ['battery', 9.0], ['boards', 7.5], ['wires, solder, switch', 4.0], ['2 springs, line knot, tape, glue, 4 collars and pins', 5.0], ['4 small screws', 1.2]]}
+7 m/s, thrown at 45: 5.0 m, top 1.6 m, 1.08 s, hits 7.0 m/s, path 52, dart axis 61 deg below level (with a bad start 59 to 64)
+7 m/s, thrown at 60: 4.2 m, top 2.2 m, 1.29 s, hits 7.1 m/s, path 66, dart axis 87 deg below level (with a bad start 84 to 90)
+7 m/s, thrown at 68: 3.4 m, top 2.4 m, 1.37 s, hits 7.1 m/s, path 72, dart axis 106 deg below level (with a bad start 103 to 109)
+7 m/s, thrown at 74: 2.6 m, top 2.6 m, 1.42 s, hits 7.2 m/s, path 76, dart axis 119 deg below level (with a bad start 115 to 123)
+8 m/s, thrown at 45: 6.3 m, top 2.0 m, 1.21 s, hits 7.8 m/s, path 51, dart axis 52 deg below level (with a bad start 47 to 57)
+8 m/s, thrown at 60: 5.3 m, top 2.7 m, 1.45 s, hits 7.9 m/s, path 66, dart axis 71 deg below level (with a bad start 67 to 76)
+8 m/s, thrown at 68: 4.2 m, top 3.0 m, 1.54 s, hits 7.9 m/s, path 73, dart axis 88 deg below level (with a bad start 83 to 94)
+8 m/s, thrown at 74: 3.3 m, top 3.2 m, 1.59 s, hits 8.0 m/s, path 78, dart axis 109 deg below level (with a bad start 101 to 116)
+9 m/s, thrown at 45: 7.8 m, top 2.3 m, 1.33 s, hits 8.5 m/s, path 51, dart axis 52 deg below level (with a bad start 47 to 57)
+9 m/s, thrown at 60: 6.5 m, top 3.3 m, 1.60 s, hits 8.6 m/s, path 65, dart axis 62 deg below level (with a bad start 58 to 66)
+9 m/s, thrown at 68: 5.2 m, top 3.7 m, 1.71 s, hits 8.7 m/s, path 73, dart axis 68 deg below level (with a bad start 65 to 72)
+9 m/s, thrown at 74: 4.0 m, top 3.9 m, 1.77 s, hits 8.7 m/s, path 79, dart axis 81 deg below level (with a bad start 77 to 84)

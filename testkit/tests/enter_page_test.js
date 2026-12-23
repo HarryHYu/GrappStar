@@ -77,7 +77,7 @@ const csvRows = f => { const [h, ...l] = fs.readFileSync(f, "utf8").trim().split
   await p.fill("#f_peak5_kg", "1.8"); await p.fill("#f_peak_kg", "1.7"); await p.selectOption("#f_stopped_by", "slid"); await p.tap("#save"); assert.match(await txt("#box_peak_kg"), /never smaller/); await p.tap("#save"); assert.strictEqual((await saved("T2")).length, 1);
   await p.fill("#f_peak5_kg", "1.5"); await p.fill("#f_slide_mm", "30"); await p.tap("#save"); assert.match(await txt("#box_peak5_kg"), /have to be the same/); assert.strictEqual((await saved("T2")).length, 1);
   await p.fill("#f_slide_mm", "120"); await okay(); r = await saved("T2"); assert.strictEqual(r.length, 2); assert.strictEqual(r[1].nr, "2");
-  await press("anchor", "the printed plough, same mass"); await p.fill("#f_peak5_kg", "0.6"); await p.fill("#f_peak_kg", "2.0"); await p.selectOption("#f_stopped_by", "moved_60"); await p.fill("#f_slide_mm", "600"); await okay(); r = await saved("T2"); assert.strictEqual(r[2].leg, "none"); assert.strictEqual(r[2].nr, "1");
+  await press("anchor", "the printed plough, same mass"); await p.fill("#f_peak5_kg", "0.6"); await p.fill("#f_peak_kg", "2.0"); await p.selectOption("#f_stopped_by", "moved_120"); await p.fill("#f_slide_mm", "1200"); await okay(); r = await saved("T2"); assert.strictEqual(r[2].leg, "none"); assert.strictEqual(r[2].nr, "1");
   await press("anchor", "the dart, drilled in"); await press("leg", "on, folded on its back"); await p.fill("#f_peak_kg", "1.2"); await p.selectOption("#f_stopped_by", "arms_short"); await p.tap("#save"); assert.match(await txt("#box_peak_kg"), /small gear/); await p.fill("#f_peak_kg", ""); await okay(); r = await saved("T2"); assert.strictEqual(r.length, 4);
   /* nothing can be deleted; a change keeps the old number; spoiled and back again leaves its trace */
   await p.tap("#back"); await p.tap("#list li button"); assert.strictEqual(await p.locator("button", { hasText: /delete/i }).count(), 0); await p.tap("#fix"); await p.fill("#f_peak_kg", "0.3"); await okay(); r = await saved("T2"); assert.strictEqual(r[3].changed, "", "an empty field that gets filled is no change");
@@ -115,7 +115,7 @@ const csvRows = f => { const [h, ...l] = fs.readFileSync(f, "utf8").trim().split
   await p.tap("#nav_copy"); await p.selectOption("#whatsel", "text"); const words = await p.inputValue("#out"); assert(!/undefined|NaN|\[object|null/.test(words)); if (SHOTS) fs.writeFileSync(path.join(SHOTS, "logbook_all.txt"), words); await ctx.close();
 
   /* 5. a browser that keeps nothing still works and says so */
-  [ctx, p] = await phone(); await p.addInitScript(() => Object.defineProperty(window, "localStorage", { get() { throw new Error("no"); } }));
+  [ctx, p] = await phone(); await p.addInitScript(() => ["localStorage", "indexedDB"].forEach(k => Object.defineProperty(window, k, { get() { throw new Error("no"); } })));
   await p.goto(PAGE); assert.match(await txt("#notkept"), /cannot keep anything here/); await fits("no storage"); await shot("no_storage");
   assert.deepStrictEqual(errs, []);
   await b.close(); fs.rmSync(TMP, { recursive: true, force: true }); console.log("enter.html, all tests on a narrow phone: all good.");

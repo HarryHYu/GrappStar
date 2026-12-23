@@ -254,7 +254,7 @@ def drum_solid(P):
     zb = c0 + (R_FL - 2.9 - ri)
     d = d - prim.revolve_pts([(ri, zr - 1.0), (ro, zr - 1.0), (ro, c0 - 1.1), (ri, zb)])
     d = d - cylX(1.0, HUB_RI - 1.0, R0 + 1.0, y=0.0, z=y["groove"][0] + 2.0)      # the line goes in here ...
-    d = d - prim.cylX(2.2, HUB_RI - 1.0, HUB_RI + 3.2, y=0.0, z=y["groove"][0] + 2.0)   # ... its stopper knot sits in this pocket
+    d = d - prim.cylX(2.8, HUB_RI - 1.0, HUB_RI + 4.2, y=0.0, z=y["groove"][0] + 2.0)   # ... its stopper knot sits in this pocket (D69: was 4.4 wide, 3.2 deep)
     return prim.tidy(d)
 
 
@@ -402,7 +402,7 @@ def frame_solid(P):
     c.append(_ext_w([(ua, ym), (ua - (ym - yn), yn), (ua + (ym - yn), yn)], FR_W0 - 1, FR_FLOOR + 1))
     for (yy_, ww) in D54.WINCH_SCREWS:
         t_ = FR_LUG if yy_ > 0 else FR_FRONT
-        c.append(prim.place(FF.m3_counterbore(t_ + 1.0, head_depth=t_ - 3.0), tf.mul(tf.T(uf - t_, yy_, ww), tf.Ry(-90))))
+        c.append(prim.place(FF.m3_counterbore(t_ + 1.0, head_depth=t_ - 3.0, head_d=fits.M3_HEAD_WIDE_D), tf.mul(tf.T(uf - t_, yy_, ww), tf.Ry(-90))))
     for (yy_, ww) in D54.WINCH_KEYS:
         c.append(D54.key_pocket(uf, yy_, ww, -1))
     f = prim.diff(f, c)
@@ -576,6 +576,7 @@ JET_Y = (-55.0, 48.0)         # on the motor side of the deck front, under the m
 
 
 JET_RIM = 2.4                 # the rim round it, printed on the deck
+JET_GAP = (0.4, 0.8)          # room between Jetson and rim at the back (x) and on each side (y): the rim was exactly as wide as the Jetson (D69)
 
 
 def jetson_rim(P):
@@ -584,7 +585,7 @@ def jetson_rim(P):
     cable tie over the Jetson."""
     dz = N(P)["deck_z"]
     r = JET_RIM
-    (x0, x1), (y0, y1) = JET_X, JET_Y
+    (x0, x1), (y0, y1) = (JET_X[0] - JET_GAP[0], JET_X[1]), (JET_Y[0] - JET_GAP[1], JET_Y[1] + JET_GAP[1])
     t = box(x0 - r, x1 - 0.3, y0 - r, y1 + r, dz - 0.01, dz + 10.0) - box(x0, x1 + 1.0, y0, y1, dz - 1, dz + 11.0)
     t = t + box(x1 + 0.4, x1 + 0.4 + r, y0 - r, y0 + 5.0, dz - 0.01, dz + 3.0) + box(x1 + 0.4, x1 + 0.4 + r, y1 - 5.0, y1 + r, dz - 0.01, dz + 3.0) \
         + box(x1 - 2.0, x1 + 1.0, y0 - r, y0 - 0.2, dz - 0.01, dz + 3.0) + box(x1 - 2.0, x1 + 1.0, y1 + 0.2, y1 + r, dz - 0.01, dz + 3.0)

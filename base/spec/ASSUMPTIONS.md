@@ -59,7 +59,8 @@ If the old screws of the motor's cover are gone, three more M3 x 8 hold it: 60 s
 | Number of M3 x 8 screws you have | enough | guess | the places marked "no load" work with a cable tie or a drop of glue for the start | count, stage 1 asks for it |
 | Hole for the brass inserts ("M3 x 4 x 5" can mean two kinds) | 4.0 mm wide, for an insert up to 5 mm long | guess | the insert drops in, or splits the plastic: the hole becomes 4.3 or 4.6 mm, in the dart too | stage 1, test 6: three holes, and measure one insert |
 | M3 screws hold straight in printed plastic, in a 2.6 mm hole | 300 N each, about 30 kg | fair | the hole becomes 2.5 or 2.7 mm | stage 1, test 7 |
-| The one-way bearings: 47 mm outside, 20 mm hole, 14 mm wide, a slot 6 mm wide outside (1.5 deep) and inside (2.8 deep) | as said | fair, from the data sheet of the type with two slots | the bearing does not go in | stage 1, tests 4 and 5 |
+| The one-way bearings: 47 mm outside, 20 mm hole, 14 mm wide | as said | sure, the name of the type | the bearing does not go in | stage 1, tests 4 and 5 |
+| Their slots: outside 3 or 6 mm wide and 1.5 deep, inside 6 mm wide and 1.6 deep or more | both kinds fit (D69), nothing to measure | good: the maker's sheet says 3 x 1.5 and DIN 6885 sheet 3, another brand may have 6 | a slot between 3 and 6 mm: the narrow nose goes in with more play; a slot less deep: the key or the rib has to be scraped | stage 1, tests 4 and 5 |
 | What a one-way bearing carries | far more than here (4.6 of about 80 N m) | sure | | |
 
 ## 4. The dart and its line
@@ -112,29 +113,15 @@ Everything is printed with 100 % infill. The times come from a slicer with caref
 <!-- plates:begin -->
 | Stage | PLA | PPA-CF | TPU | Time on the printer |
 |---|---|---|---|---|
-| 1 fit test | 122 g | 45 g |  | 6 h, 2 plates |
+| 1 fit test | 124 g | 47 g |  | 6 h, 2 plates |
 | 2 motor | 494 g | 180 g |  | 19 h, 5 plates |
 | 3 winch by hand | 346 g | 179 g | 5 g | 17 h, 4 plates |
-| 4 launcher | 2537 g | 446 g | 46 g | 87 h, 8 plates |
+| 4 launcher | 2538 g | 447 g | 46 g | 88 h, 8 plates |
 | 5 all together | 945 g | 42 g |  | 26 h, 5 plates |
-| **Everything** | **4.4 kg** | **892 g** | **51 g** | **156 h** |
+| **Everything** | **4.4 kg** | **895 g** | **51 g** | **157 h** |
 <!-- plates:end -->
 
-If you want to save plastic, these plates may be lighter. They carry little for their size, and the slicer still puts solid walls round every hole.
-
-<!-- light:begin -->
-| Plate | 100 % infill | 30 % infill, pattern "cubic" | Weakest place at 30 % |
-|---|---|---|---|
-| 4a_deck_big | 564 g, 10 h 15 min | 6 walls: 300 g, 6 h 55 min | holds 1.9 times the load |
-| 4b_rails | 559 g, 18 h 05 min | 6 walls: 451 g, 15 h 00 min | holds 3.7 times the load |
-| 4c_deck_small_and_tools (only the small deck tile is lighter) | 500 g, 10 h 55 min | 6 walls: 439 g, 10 h 05 min | holds 2.3 times the load |
-
-Either works; the lower one saves 0.4 kg and 7 hours.
-<!-- light:end -->
-
-Everything else stays at 100 %: all PPA-CF and TPU parts, the gears, the sled, the yoke, axles, sleeve and pins, the motor plate, the gear stand (its post carries both gears when the filament fuse breaks), the winch
-frame, the red bar, the crank and the dummy (its weight counts). The electronics box and its lid have such thin walls that 30 % would save only 26 g. Not the pattern "gyroid": it saves the same plastic but prints longer
-than 100 %.
+Everything is printed with 100 % infill. The older table with 30 % for the deck tiles and rails is gone (D69b): a finite element sum gave a light deck tile only a factor of 1.3 at the bridge and 1.1 when the fuse breaks, our limit is 1.5.
 
 ## 9. Numbers worked out from these guesses
 

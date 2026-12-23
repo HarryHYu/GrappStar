@@ -66,6 +66,8 @@ class V4L2Source:
             self.fourcc = "MJPG"
         self._idx = 0
         target = resolve_device(dev)
+        if isinstance(target, str) and target.startswith("/dev/") and not os.path.exists(target):
+            raise RuntimeError("not plugged in (no %s)" % dev)     # OpenCV would print a warning at every retry
         self.cap = cv2.VideoCapture(target, cv2.CAP_V4L2)
         if not self.cap.isOpened():
             raise RuntimeError("cannot open V4L2 device %r (resolved to %r)" % (dev, target))

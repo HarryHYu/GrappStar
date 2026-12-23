@@ -693,7 +693,7 @@ GUESSES in v37 (nothing here was measured on the real part; each is checked by t
 - wires: silicone Ø1.1 (28 AWG), Ø1.3 (26), Ø1.6 (24), Ø1.7 (22): fit test K for the drill leads.
 - part weights of the bought parts from data sheets: put the finished dart on a kitchen scale (254.7 g expected; 10 g more = 2 % less distance).
 - PPA-CF as printed: 60 / 30 MPa along / across the layers for one strong pull; a line pull test at 150 N proves the post and the frame.
-- soil: the drill tip bites at 150 g; about 49 N holding in loam, 17 N in dry sand (simulation): DART_PULLTEST.md tests 1 and 2.
+- soil: the drill tip bites at 150 g; holding is not measured. The old 49 N in loam and 17 N in dry sand were numbers put INTO the simulation. By a separate sum (soil/SOIL_CHECK.md): settled garden soil 38 N (20 to 60), dug bed 17 N (10 to 28), dry sand 6 N (3 to 14). DART_PULLTEST.md tests 1 and 2 decide.
 - tip-off at launch (11.9 deg a second plus) from the launcher's simulation, not filmed yet.
 
 HARD LANDING, the pods' drive (22 Dec, by hand; was not written down before): nose down at 36 deg and 8.2 m/s the nose impact leaves the
@@ -755,3 +755,6 @@ Results of round 9 (out37, final): check37 CLEAN at 1 deg with every slide; thre
 nose 0, frame 59.5 mm3 as round 8; edges: frame 93.4 mm (was 95.2), caps 0 (was 2.1 / 1.4), nose 37.8 (was 35.2, TPU), left leg coupler 0.9 (behind the cap's finger); calc37 as round 8; launcher_fit only the wanted
 touch (3.3 mm3 on the seated lever's nub); flight nose first at the 34 deg rail at every speed; righting / tow 170/170, deploy worm 0.00 N m; hardware unchanged (5 M3 x 8, 7 inserts, 2 nuts, 4 paperclips).
 check37.py --jobs N: the angles and slides shared out over N processes; compared on the first round 9 build: every section of the report the same as with one process.
+
+23 December 2026: Harry skips the fit test and prints the big PLA plate (3_dart_test_build_PLA) straight away. So the gaps on it are the middle sizes, not proven on his printer: what is too tight or too loose comes
+from that build (the motor pockets in the frame first). The soft parts come later. Do not ask him for fit test results.

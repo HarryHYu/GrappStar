@@ -363,7 +363,7 @@ centreline). Folded 64.7 wide, 160 long, z -21.0 to 21.9. Mass 242.9 g (printed 
 folded x 83.5, z +1.1. Flight (flight36.py, D51 launch 9.42 m/s, tip-off 11.9 deg, rails 10..47 deg): nose first in every case at 1.5 N and
 at 0.25 N line drag, no putty (worst AoA 17.8 / 28.6 deg). Righting / tow (sim_righting/v36_check, v36 collision model: slim waist, pods at
 |y| 23): righted loam 80/80, sand 20/20, named poses 30/30 (incl. upside down and on either side), fixed paths 40/40; tow: deploy worm
-0.00 N m, the stops take it (4.6 N m both pods); slides at about 49 N in loam (the sim's soil cap), 17 N in sand. Belly strip: no
+0.00 N m, the stops take it (4.6 N m both pods); slides at about 49 N in loam, 17 N in sand (these are only the sim's soil caps, an input: see soil/SOIL_CHECK.md for the real estimate, 38 and 6 N). Belly strip: no
 forward-facing step (steps36.py). Walls (walls36.py) 1.2 and up except the keel centre line 1.0 and the carrier front wall 1.0.
 Pack: pack_v36 (5 plates by material, 109.8 g, about 10 h), KEDGE_v36_run_sheet.pdf, wire_cut_list.csv; dist_v36; viewer data pub36.
 Firmware: no change (v4.4: pin map, deploy sign as v35). Tools: kedge_v36.py, check36.py, calc36.py, mass36.py, flight36.py, steps36.py,

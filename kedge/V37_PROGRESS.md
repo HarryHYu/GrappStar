@@ -693,7 +693,7 @@ GUESSES in v37 (nothing here was measured on the real part; each is checked by t
 - wires: silicone Ø1.1 (28 AWG), Ø1.3 (26), Ø1.6 (24), Ø1.7 (22): fit test K for the drill leads.
 - part weights of the bought parts from data sheets: put the finished dart on a kitchen scale (254.7 g expected; 10 g more = 2 % less distance).
 - PPA-CF as printed: 60 / 30 MPa along / across the layers for one strong pull; a line pull test at 150 N proves the post and the frame.
-- soil: the drill tip bites at 150 g; about 49 N holding in loam, 17 N in dry sand (simulation): DART_PULLTEST.md tests 1 and 2.
+- soil: the drill tip bites at 150 g; holding is not measured. The old 49 N in loam and 17 N in dry sand were numbers put INTO the simulation. By a separate sum (soil/SOIL_CHECK.md): settled garden soil 38 N (20 to 60), dug bed 17 N (10 to 28), dry sand 6 N (3 to 14). DART_PULLTEST.md tests 1 and 2 decide.
 - tip-off at launch (11.9 deg a second plus) from the launcher's simulation, not filmed yet.
 
 HARD LANDING, the pods' drive (22 Dec, by hand; was not written down before): nose down at 36 deg and 8.2 m/s the nose impact leaves the

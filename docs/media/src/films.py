@@ -218,7 +218,8 @@ def grow_at(pl, what, t): return next((ease((t - a) / b) for w, a, b in pl.grow 
 class Movers:
     """puts every piece where the plan has it at the time t; what moves is blurred"""
     def __init__(s, pl, objs): s.pl, s.ob = pl, objs; s.base = {k: [(o, o.matrix_basis.copy()) for o in v] for k, v in objs.items()}; s.mid = pl.B["mid"]
-    def m(s, k, base, o, a, ax):
+    def m(s, k, base, o, a, ax, n=None):
+        if n: c = Vector([q * 0.001 for q in n[1]]); base = Matrix.Translation(c) @ Matrix.Rotation(math.radians(n[0]), 4, Vector(n[2])) @ Matrix.Translation(-c) @ base
         X = Matrix.Translation(Vector(o * 0.001)) @ base
         if a and ax is not None:
             if k in s.mid: c = Vector([q * 0.001 for q in s.mid[k]]); X = X @ Matrix.Translation(c) @ Matrix.Rotation(math.radians(a), 4, Vector(ax)) @ Matrix.Translation(-c)
@@ -227,13 +228,14 @@ class Movers:
     def set(s, t, f, shutter=0.5):
         for k, L in s.base.items():
             on, o, a, ax = s.pl.place(k, t); _, o0, a0, _ = s.pl.place(k, max(0.0, t - shutter / 2 / FPS)); on1, o1, a1, _ = s.pl.place(k, t + shutter / 2 / FPS)
+            h = shutter / 2 / FPS; n, n0, n1 = s.pl.tilt(k, t), s.pl.tilt(k, max(0.0, t - h)), s.pl.tilt(k, t + h)
             for ob, base in L:
                 ob.hide_render = not on
                 if not on: continue
-                if np.abs(o1 - o0).max() > 0.02: S.keyed(ob, f, s.m(k, base, o0, a0, ax), s.m(k, base, o1, a1, ax))
+                if np.abs(o1 - o0).max() > 0.02 or n0 != n1: S.keyed(ob, f, s.m(k, base, o0, a0, ax, n0), s.m(k, base, o1, a1, ax, n1))
                 else:
                     if ob.animation_data: ob.animation_data_clear()
-                    ob.rotation_mode = "XYZ"; ob.matrix_basis = s.m(k, base, o, a, ax)
+                    ob.rotation_mode = "XYZ"; ob.matrix_basis = s.m(k, base, o, a, ax, n)
 
 
 @film(10.0, blur=True)

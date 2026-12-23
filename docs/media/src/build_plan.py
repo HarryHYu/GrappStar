@@ -26,7 +26,7 @@ class Event:
 
 class Plan:
     def __init__(s, far, scale=1.0):
-        s.B = json.load(open(os.path.join(DATA, "build.json"))); s.ev, s.grow, s.start, s.far, s.k = [], [], [], far, scale
+        s.B = json.load(open(os.path.join(DATA, "build.json"))); s.ev, s.grow, s.start, s.far, s.k, s.nod = [], [], [], far, scale, None
 
     def way(s, iid, ch=None, nth=0):
         """the way of the group with this part on the building page"""
@@ -51,6 +51,14 @@ class Plan:
             for i in e.ids: s.by.setdefault(i, []).append(e)
         for v in s.by.values(): v.sort(key=lambda e: e.t0)
         return s
+
+    def tilt(s, iid, t):
+        """a small turn of a whole group round one line (nose up, nose down): (degrees, point, direction) or None. It comes before the offset."""
+        if not s.nod or iid not in s.nod[0]: return None
+        _, point, axis, keys = s.nod
+        for (a, x), (b, y) in zip(keys, keys[1:]):
+            if a <= t <= b: v = x + (y - x) * smooth((t - a) / (b - a)); return None if abs(v) < 1e-6 else (v, point, axis)
+        return None
 
     def place(s, iid, t):
         """(there already?, offset in mm, turn in degrees, direction of the turn)"""
@@ -104,7 +112,9 @@ def launcher_plan():
     r = np.array(s.way("launch_carriage", "launcher")[0]); r = -r / np.linalg.norm(r); along = lambda d: tuple(r * d); LIFT = 230.0                                    # r: up along the rail
     grp = lambda label: next(g for g in G if g["l"] == label); one = lambda i: next(g["i"] for g in G if i in g["i"] and g["l"] != "launcher"); L = lambda ids, t, d, c="launcher", **kw: s.add(ids, t, d, ch=c, **kw)
     body = grp("launcher"); s.start = ["launch_side_r"]
-    w = [list(p) for p in body["p"]]; w[0][2] = LIFT; s.add(body["i"], 6.75, 1.10, w, far=0)                    # everything up to the winch is put together above the deck and then set down on it
+    w = [(22.2, 0, LIFT), (22.2, 0, 0.65), (0.2, 0, 0.05), (0, 0, 0)]; s.add(body["i"], 6.75, 1.25, w, far=0); e = s.ev[-1]; q = [e.t0 + e.dur * c for c in e.c]
+    s.nod = [set(body["i"]), (-37.0, 0.0, -165.0), (0, -1, 0), [(e.t0, 0.0), (e.t0 + 0.7 * (q[1] - e.t0), 2.45), (q[2], 2.45), (q[3], 0.0)]]         # nose up, back under the bridges, nose down: the numbers of build_order.py
+                       # everything up to the winch is put together above the deck and then set down on it
     side = lambda y: sorted(i for i in B if i.startswith("s:rail screw") and i.endswith(f"side {y}")); rear, front = one("launch_rail_rear"), one("launch_rail_front")
     ins = [i for i in rear + front if i.startswith("i:rail ")]; far_ = [i for i in ins if float(i[7:]) > 40]                                                             # the inserts at 62 and 90 sit in the front rail
     s.add([i for i in rear if i not in far_], 0.15, 0.85, s.way("launch_rail_rear", "launcher")); s.add(["launch_rail_front"] + far_, 0.35, 0.85, s.way("launch_rail_front", "launcher"))
@@ -119,22 +129,23 @@ def launcher_plan():
     for i in k_("s:bumper"): L(i, 5.45, 0.6, turns=3)
     L(["launch_winch_key_l", "launch_winch_key_r"], 5.65, 0.65); L(one("winch_frame"), 5.80, 0.85); L(k_("s:winch frame"), 6.40, 0.55, turns=3)
     s.add(["frame_deck_1"] + k_("i:foot", "i:stand", "i:motor"), 5.00, 0.95, [(0, -1.0, 0), (0, 0, 0)]); s.add("frame_deck_2", 5.40, 0.95, side=(0, 900, 0), ch="launcher")
-    L(k_("s:launcher foot"), 7.80, 0.65, side=(900, 0, 0), turns=3)
+    L(k_("s:launcher foot"), 7.95, 0.65, side=(900, 0, 0), turns=3)
     m = "motorside"; L("winch_bracket", 7.65, 0.95, m); L(k_("s:gear stand"), 8.40, 0.6, m, side=(0, -700, 0), turns=3)
     d = lambda az, el, n=60.0: tuple(n * np.array([math.cos(math.radians(az)) * math.cos(math.radians(el)), math.sin(math.radians(az)) * math.cos(math.radians(el)), math.sin(math.radians(el))]))
-    # three ways that are not the page's: its straight ones touch the gear stand, the rail and the ears (found free with check_build.py)
-    s.add(one("winch_sw_index"), 8.55, 0.85, [d(330, 30), (0, 0, 0)]); s.add(one("launch_sw_seated"), 8.20, 0.8, [d(150, 15), (0, 0, 0)]); s.add(one("launch_sw_home"), 8.30, 0.8, [d(210, 15), (0, 0, 0)])
+    # two ways that are not the page's: its straight ones touch the rail and the ears (found free with check_build.py)
+    s.add(one("launch_sw_seated"), 8.20, 0.8, [d(150, 15), (0, 0, 0)]); s.add(one("launch_sw_home"), 8.30, 0.8, [d(210, 15), (0, 0, 0)])
     L("winch_gear", 8.60, 0.7, m); L("s:winch gear hub", 9.05, 0.55, m, far=260.0, turns=3)
     for n in (1, 2, 3): L(f"winch_idler_{n}", 8.80 + 0.1 * n, 0.7, m)
     L("winch_idler_bar", 9.35, 0.7, m); L(k_("s:gear bar"), 9.80, 0.55, m, turns=3)
     unit = sorted({i for g in ch("motor") for i in g["i"]} | set(grp("motor unit")["i"]) | {"motor_disc_screws"}); gears = ("motor_pinion", "drum_coupler", "drum_shaft"); s.add(unit, 10.05, 0.85, [(0, -1.0, 0), (0, 0, 0)])      # the motor unit gets its gears beside the machine, then slides in
     s.ev[-1].ids = [i for i in unit if i not in gears]
     for i, t in zip(gears, (10.45, 10.55, 10.75)): s.add(i, t, 0.65, s.way(i, m), side=(0, 0, 900))
-    s.add(unit, 11.40, 0.9, [(0, -330, 0), (0, 0, 0)], far=0); [L(i, 12.15, 0.6, m, side=(x, 0, 0), turns=3) for i, x in (("s:motor foot x -97", -800), ("s:motor foot x -63", 800))]; L("motor_shear_pins", 12.25, 0.6, m)
+    s.add(unit, 11.40, 0.9, [(0, -330, 0), (0, 0, 0)], far=0); L(k_("s:motor foot"), 12.05, 0.6, m, side=(773, 207, 0), turns=3); L("motor_shear_pins", 12.25, 0.6, m)
+    s.add("winch_sw_index", 12.30, 0.95, [(109.2, -1.3, -64), (9.2, -1.3, -64), (-20.8, -1.3, -12), (0, -1.3, 0), (0, 0, 0)], far=500.0); L(k_("s:third lever"), 13.25, 0.5, m, side=(900, 0, 0), turns=3)      # the way of build_order.py: from the front, low, back, up
     box = grp("electronics box")["i"]; s.add([i for i in box if i == "frame_ebay"], 10.35, 0.8, [(0, 1.0, 0), (0, 0, 0)])
-    for i, t in (("frame_pcb_esp32", 10.70), ("frame_ebay_esp_clamp", 10.85), ("frame_pcb_bts7960", 11.05), ("frame_perfboard", 11.10), ("frame_fuse_20a", 11.15)): s.add(i, t, 0.6, [(0, -40, 60), (0, -40, 0), (0, 0, 0)] if i == "frame_ebay_esp_clamp" else s.way(i, m))
+    for i, t in (("frame_pcb_esp32", 10.70), ("frame_ebay_esp_clamp", 10.85), ("frame_pcb_bts7960", 11.05), ("frame_perfboard", 11.10), ("frame_fuse_20a", 11.15)): s.add(i, t, 0.6, [(0, -40, 60), (0, -40, 0), (0, 0, 0)] if i == "frame_ebay_esp_clamp" else [(4, 0, 45), (4, 0, 14), (0, 0, 11), (0, 0, 0)] if i == "frame_pcb_esp32" else s.way(i, m))
     s.add(box, 11.75, 0.85, s.way("frame_ebay", m), far=0); L("s:box tab", 12.40, 0.55, m, turns=3); L("frame_ebay_lid", 12.80, 0.75, m); L("s:box lid", 13.40, 0.5, m, turns=3)
-    L("base_jetson", 12.35, 0.95, m)
+    L("base_jetson", 13.65, 0.95, m)
     for q, y, t in (("r", 195, 12.85), ("l", 165, 12.95), ("m", 195, 13.15)): s.add(grp({"r": "spring", "l": "second spring", "m": "third spring"}[q])["i"] + [f"coil_{q}"], t, 0.8, [d(y, 45), (0, 0, 0)])
     L(["launch_pin_gate_r", "launch_pin_yoke_r"], 13.75, 0.6); L(["launch_pin_gate_l", "launch_pin_yoke_l"], 13.65, 0.6)
     for q in ("-1", "+1"): L([i for i in k_("s:spring pin") if i.endswith(q)], 14.15, 0.5, turns=3)
@@ -145,6 +156,7 @@ def _compress(s, sec):
     k = sec / s.length
     for e in s.ev: e.t0 *= k; e.dur *= k
     s.grow = [(w, a * k, b * k) for w, a, b in s.grow]; s.length = sec
+    if s.nod: s.nod[3] = [(a * k, x) for a, x in s.nod[3]]
     if hasattr(s, "down"): s.down = tuple(x * k for x in s.down)
 Plan.compress = _compress
 

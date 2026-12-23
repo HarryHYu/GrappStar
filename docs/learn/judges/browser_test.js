@@ -69,8 +69,8 @@ const look = () => {
     await ctx.close(); console.log(`${name}: ${n} checks, ${bad} failed`);
   }
   { // a browser that keeps nothing, and broken old data
-    const c1 = await browser.newContext({ viewport: { width: 390, height: 844 } }); await c1.addInitScript(() => Object.defineProperty(window, 'localStorage', { get() { throw new Error('blocked'); } }));
-    const p = await c1.newPage(); p.on('pageerror', e => ok(false, 'blocked: ' + e.message)); await p.goto(url); ok(/does not let the page save/.test(await p.locator('.foot').textContent()), 'says that nothing is kept'); await p.click('#quick'); await p.click('#start'); await p.waitForTimeout(500); await p.click('#done'); await p.click('[data-m=had]'); ok(await p.locator('#start').count(), 'works without storage'); await c1.close();
+    const c1 = await browser.newContext({ viewport: { width: 390, height: 844 } }); await c1.addInitScript(() => ['localStorage', 'indexedDB'].forEach(k => Object.defineProperty(window, k, { get() { throw new Error('blocked'); } })));
+    const p = await c1.newPage(); p.on('pageerror', e => ok(false, 'blocked: ' + e.message)); await p.goto(url); await p.waitForTimeout(200); ok(/does not let the page save/.test(await p.locator('.foot').textContent()), 'says that nothing is kept'); await p.click('#quick'); await p.click('#start'); await p.waitForTimeout(500); await p.click('#done'); await p.click('[data-m=had]'); ok(await p.locator('#start').count(), 'works without storage'); await c1.close();
     const c2 = await browser.newContext(); await c2.addInitScript(k => { try { localStorage.setItem(k, '{"n":"x","q":{"e-49":{"m":"no"},"gone":{},"e-far":null,"e-how":{"m":"half"}},"own":[1],"pitch":{}}'); } catch (e) { /* */ } }, KEY);
     const q = await c2.newPage(); q.on('pageerror', e => ok(false, 'broken data: ' + e.message)); await q.goto(url); ok(/^1 half/.test(await q.locator('#weak small').textContent()), 'takes the good part of broken data'); await c2.close();
   }

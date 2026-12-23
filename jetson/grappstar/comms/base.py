@@ -14,7 +14,7 @@ All public methods are thread safe.
   b = BaseClient("/dev/grappstar-base"); b.start()
   b.cock(); b.wait_event("READY", timeout=130)
 
-The contract is firmware/base/PROTOCOL.md (fw "base-3.0.4", base/spec/D51.md v3: one wiper motor, FORWARD cocks and
+The contract is firmware/base/PROTOCOL.md (fw "base-3.0.8", base/spec/D51.md v3: one wiper motor, FORWARD cocks and
 fires, BACKWARD winds the line on the winch drum; fixed rail). A shot is: cock (about a minute of small steps, each
 followed by a take-up of the loose line; then COCKED and READY), arm (token), fire (a few more small steps, FIRED at
 the release, then RESET). While the dart drills: creep (a gentle wind-in). After that: tow (LIMIT, holding), stop, the
@@ -23,6 +23,9 @@ dart releases, retrieve (SEATED). In wait_event a FAULT, an ABORTED, an awaited 
 
 keepalive_s: with it, the client sets the base's host_timeout_s at every (re)connect and sends a line at least every
 0.4 s, so a stalled program, a pulled cable or a stopped Jetson stops the motor by itself within that time.
+
+A stop the base did not confirm (link down, no answer, BAD_JSON) stays owed (stop_owed): it is sent again until the base
+says ok, first thing when the link is back. Until then no motion command goes out and the base's watchdog is not fed.
 """
 from __future__ import annotations
 
@@ -30,6 +33,7 @@ import collections
 import json
 import logging
 import os
+import re
 import threading
 import time
 from typing import Any, Callable, Deque, Dict, List, Optional
@@ -38,6 +42,7 @@ log = logging.getLogger("grappstar.base")
 
 MAX_LINE = 256          # C1: at most 256 bytes per line
 DEFAULT_TIMEOUT = 1.0   # seconds to wait for a reply
+TEL_OLD_S = 3.0         # nothing at all from the base for this long: the link counts as down on the page
 
 # telemetry "state": IDLE shows READY when the launcher is cocked and the loose line is wound in
 STATES = ("IDLE", "READY", "COCK", "FIRE", "REEL", "TOW", "RETRIEVE", "CREEP", "HOLD", "JOG", "FAULT")
@@ -52,6 +57,7 @@ ERRORS = ("TOO_LONG", "BAD_JSON", "NO_CMD", "UNKNOWN_CMD", "BAD_ARG", "BAD_KEY",
           "BUSY", "BOOTING", "NO_POWER", "CURRENT_SENSOR", "HOLDING", "SWITCH_DISAGREE", "NO_SENSOR", "NOT_SEATED",
           "SPRINGS_NEED_DART", "NOT_COCKED", "NOT_READY", "NOT_TAUT", "NOT_ARMED", "TOKEN_EXPIRED", "BAD_TOKEN", "NOT_AT_REST",
           "WOULD_FIRE", "DART_SEATED", "OUT_OF_RANGE", "NOT_RUNNING", "STILL_PRESENT")
+MOTIONS = ("cock", "arm", "fire", "reel", "tow", "retrieve", "creep", "jog")      # refused while a stop is owed
 TOW_LIMIT_MAX_N = 50.0  # most a tow may pull at the dart (the firmware caps it lower with the dart close)
 # telemetry "sw": closed contacts only (absent = open), one-letter keys (PROTOCOL.md section 3)
 SW_KEYS = {"H": "SW_HOME", "S": "SW_SEATED", "I": "SW_INDEX"}
@@ -72,6 +78,31 @@ def tel_seated(tel: Optional[dict]) -> bool:
 def tel_carriage_home(tel: Optional[dict]) -> bool:
     """Launch carriage fully forward (SW_HOME closed): at rest, or released."""
     return tel_contact(tel, "SW_HOME")
+
+# the programs of the two boards that this code was tested with, the oldest one that fits first
+BASE_FW = ("base-3.0.7", "base-3.0.8")
+DART_FW = ("kedge-dart-v4.7", "kedge-dart-v4.8")   # 4.8 rights itself on slopes, the interface is the same
+
+
+def fw_age(fw: Any, tested: tuple = BASE_FW) -> str:
+    """"" for a tested program (or none known), "old" for one before them or of another kind, "new" for one after them."""
+    def num(x: Any) -> Optional[tuple]:
+        m = re.match(tested[0].rstrip("0123456789.").replace(".", r"\.") + r"(\d+(?:\.\d+)*)", str(x))
+        return tuple(int(n) for n in m.group(1).split(".")) if m else None
+    if not fw:
+        return ""
+    v = num(fw)
+    if v is None or v < num(tested[0]):
+        return "old"
+    return "new" if v > num(tested[-1]) else ""
+
+
+def base_fw_text(fw: Any) -> str:
+    """What to tell the operator about the program on the launcher's board, "" when it fits."""
+    return {"old": f"The launcher's board has an old program ({fw}): its pull limits and stops do not fit. Load {BASE_FW[-1]} "
+                   f"({BASE_FW[0]} fits too), see firmware/base/README.md.",
+            "new": f"The launcher's board has a newer program ({fw}) than this code was tested with ({BASE_FW[-1]}).",
+            "": ""}[fw_age(fw)]
 
 
 class BaseError(Exception):
@@ -251,6 +282,8 @@ class BaseClient:
         self._hellos = 0                # restarts of the base seen on this link
         self._ka_for = -1               # session + _hellos the watchdog was last set for
         self._ka_thread: Optional[threading.Thread] = None
+        self.stop_owed = ""             # "stop" or "estop": sent, but the base has not said ok to it yet
+        self._owed_thread: Optional[threading.Thread] = None
         self._stop = threading.Event()
         self._thread: Optional[threading.Thread] = None
 
@@ -273,7 +306,7 @@ class BaseClient:
             nxt = max(nxt + 0.4, time.monotonic())
             if self._stop.wait(max(0.0, nxt - time.monotonic())):
                 return
-            if not self.connected:
+            if not self.connected or self.stop_owed:       # an owed stop is sent by _pay_stop; no ping in between
                 continue
             try:
                 n = self.session + self._hellos
@@ -285,6 +318,8 @@ class BaseClient:
                     self.status(timeout=0.35)
             except (BaseError, BaseTimeout, BaseDisconnected):
                 pass
+            except Exception:           # this thread must never end: without it every motion stops after 2.5 s
+                log.exception("keep-alive")
 
     def close(self) -> None:
         self._stop.set()
@@ -364,6 +399,8 @@ class BaseClient:
         if not self.connected:
             self._set_connected(True)
             log.info("base link up on %s", self.port_name)
+            if self.stop_owed:
+                self._pay_stop()        # STOP was pressed while the link was down: before anything else
         if len(raw) > MAX_LINE:
             log.debug("base line over %d bytes (%d)", MAX_LINE, len(raw))
         if self.on_line:
@@ -430,6 +467,8 @@ class BaseClient:
         """
         timeout = self.timeout if timeout is None else timeout
         with self._cv:
+            if self.stop_owed and name in MOTIONS:
+                raise BaseDisconnected(f"{name} not sent: the last STOP is not confirmed by the base yet")
             if not self.connected:
                 raise BaseDisconnected(f"base not connected ({self.last_error or 'no link yet'})")
             i = self._next_id
@@ -474,8 +513,58 @@ class BaseClient:
         self.springs = r.get("springs", self.springs)
         return r
 
-    def stop(self, **kw) -> dict: return self.cmd("stop", **kw)
-    def estop(self, **kw) -> dict: return self.cmd("estop", **kw)
+    def stop(self, **kw) -> dict: return self._halt("stop", **kw)
+    def estop(self, **kw) -> dict: return self._halt("estop", **kw)
+
+    def _halt(self, name: str, owe: str = "", **kw) -> dict:
+        """stop or estop. Owed (as owe, default name) from the first try until the base answers ok: true. An owed estop
+        never becomes a mere stop."""
+        with self._cv:
+            self.stop_owed = "estop" if "estop" in (self.stop_owed, owe or name) else "stop"
+        try:
+            r = self.cmd(name, **kw)
+            if r.get("ok"):
+                self._halted(name)
+            return r
+        finally:
+            if self.stop_owed:
+                self._pay_stop()
+
+    def _halted(self, name: str) -> None:
+        """The base confirmed name: nothing is owed any more, unless ESTOP was pressed and this was only a stop."""
+        with self._cv:
+            if name == "estop" or self.stop_owed != "estop":
+                self.stop_owed = ""
+
+    def _pay_stop(self) -> None:
+        """Send the owed stop again and again, in its own thread, while the link is up. When the link is down the
+        next connect calls this again (and the base's own watchdog stops the motor meanwhile)."""
+        with self._cv:
+            if self._owed_thread is not None and self._owed_thread.is_alive():
+                return
+            self._owed_thread = threading.Thread(target=self._pay_loop, name="base-stop-owed", daemon=True)
+            self._owed_thread.start()
+
+    def _pay_loop(self) -> None:
+        while self.stop_owed and not self._stop.is_set():
+            if not self.connected and not self._cv_wait_connected(0.5):
+                continue
+            try:
+                name = self.stop_owed or "stop"
+                if self.cmd(name, timeout=0.4, check=False).get("ok"):
+                    log.warning("owed %s confirmed by the base", name)
+                    self._halted(name)
+                    continue
+            except (BaseTimeout, BaseError, BaseDisconnected):
+                pass
+            except Exception:
+                log.exception("owed stop")
+            self._stop.wait(0.1)
+
+    def _cv_wait_connected(self, timeout: float) -> bool:
+        with self._cv:
+            return self._cv.wait_for(lambda: self.connected or self._stop.is_set(), timeout) and self.connected
+
     def clear(self, **kw) -> dict: return self.cmd("clear", **kw)
     def cock(self, **kw) -> dict:
         """Draw the launch spring to the cock stop in about 24 small steps, each followed by a take-up of the line the
@@ -486,7 +575,7 @@ class BaseClient:
         return self.cmd("cock", **kw)
 
     def arm(self, **kw) -> Any:
-        """Returns the fire token (a six digit int, valid_ms 3000). Needs READY (cocked and taken up) and the dart
+        """Returns the fire token (a six digit int, valid_ms 3000, from base-3.0.8 on 10000). Needs READY (cocked and taken up) and the dart
         seated when the cock started (NOT_SEATED); with the bench option require_taut also a take-up that felt
         the line (NOT_TAUT)."""
         r = self.cmd("arm", **kw)
@@ -561,11 +650,12 @@ class BaseClient:
     def get(self, key: str, **kw) -> dict: return self.cmd("get", key=key, **kw)
 
     def safe_stop(self) -> bool:
-        """Best-effort stop that never raises (for abort paths). Returns True if the base acknowledged."""
+        """Best-effort stop that never raises (for abort paths). True only when the base said ok: true. Otherwise the
+        stop stays owed and is sent again until the base confirms it (stop_owed)."""
         for c in ("stop", "estop"):
             try:
-                self.cmd(c, timeout=0.5, check=False)
-                return True
+                if self._halt(c, owe="stop", timeout=0.5, check=False).get("ok"):      # (estop latches: only a second try)
+                    return True
             except Exception:
                 continue
         return False
@@ -642,8 +732,10 @@ class BaseClient:
     def link(self) -> dict:
         """Link summary for the operator page."""
         now = time.time()
-        return {"connected": self.connected, "port": self.port_name,
-                "tel_age_s": round(now - self.tel_t, 2) if self.tel_t else None,
+        age = round(now - self.tel_t, 2) if self.tel_t else None
+        silent = self.connected and max(self.rx_t, self.tel_t) > 0 and now - max(self.rx_t, self.tel_t) > TEL_OLD_S
+        return {"connected": self.connected and not silent, "port": self.port_name, "tel_age_s": age,
+                "stop_owed": self.stop_owed, "silent": silent,
                 "errors": self.errors, "reconnects": self.reconnects, "last_error": self.last_error}
 
 

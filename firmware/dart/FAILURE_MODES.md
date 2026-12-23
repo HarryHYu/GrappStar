@@ -1,4 +1,4 @@
-# KEDGE dart: what can go wrong (firmware v4.7, dart v37)
+# KEDGE dart: what can go wrong (firmware v4.8, dart v37)
 
 What can break, what the dart notices, what it does by itself, and what you or the Jetson should do. Limits are from
 `kedge_dart/kedge_logic.h` (`struct Tuning`, `struct Flight`); currents are at 8.0 V. "Tested" says where:
@@ -22,8 +22,11 @@ A fault stays on (phase `FAULT`, everything off, disarmed) until `/stop`, `/auto
 | Drills stuck while unscrewing | stall | rocks them in and out up to 5 times, then fault `DRILL_JAM` | one more `/release`, then dig it out | logic, sim |
 | Pods held in the soil on the way up | stall before 60 % of the way back | pushes in pulses, 5 s without progress: fault `PODS_JAM` | if they are in fact folded: STOP, hold `!` until they stop by themselves | logic, fuzz |
 | Leg jammed | stall before 60 % of the way back | fault `KICK_JAM` | free it, then `@` until it stops | logic, sim |
-| Belly up with a low battery | the leg lifts slower (about 8 s at 8 V, 16 s at 6.6 V, calculated) | waits up to 20 s | charge soon | logic |
+| Belly up with a low battery or a weak leg motor | the leg lifts slower (about 8 s at 8 V, 16 s at 6.6 V, calculated) or stands still for a moment | waits up to 20 s, and up to 3 s at a stall (v4.8, was 1.5) | charge soon | logic |
 | Leg slips and never arrives | 15 s | fault `KICK_TIMEOUT` | as above | logic |
+| Lies on a slope | the tilt is never small, although the belly is down | v4.8: after a pod roll the turn of the dart counts, not only the tilt: upright up to 30 deg when it turned by 35 deg or more | above about 20 deg it may slide or roll away: aim at flatter ground | logic (ground simulation) |
+| On a slope over 5 deg, after a pod roll | it does not know the slope | drills run the full 25 s, warning `tail_up` even when the tail is down | look at the video | code |
+| Held up by a wall or a stone | it turned less than 35 deg | keeps trying, then `NOT_UPRIGHT`. A dart that rests at under 20 deg against something is still taken for upright | reel in, fire again | logic (ground simulation) |
 | Cannot be righted | tilt 20 deg or more after 6 moves | fault `NOT_UPRIGHT`, leg and pods folded | reel in, fire again | logic, fuzz |
 | All motors shorted or stalled at once | over 2000 mA for 10 ms | fault `OVERCURRENT` | plug out, look for a short | logic |
 | A driver chip gets too hot | only a missing current (no wire from its fault pin) | `NO_CURRENT`, or a step that ends early | wait, then try again | no |

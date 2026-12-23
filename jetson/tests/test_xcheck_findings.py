@@ -1,4 +1,4 @@
-"""Cross-check for the base (base-3.0.4): the mock follows the real firmware logic (refusal probes against basesim), the
+"""Cross-check for the base (base-3.0.8): the mock follows the real firmware logic (refusal probes against basesim), the
 seated latch, and the mission helpers that read the contacts and limits."""
 import os
 import threading
@@ -6,7 +6,7 @@ import time
 
 import pytest
 
-from grappstar.comms.base import BaseError, TOW_LIMIT_MAX_N
+from grappstar.comms.base import BASE_FW, BaseError, TOW_LIMIT_MAX_N
 from grappstar.comms.dart import Dart
 from grappstar.comms.mock_base import (COCK_STOP_DEG, FACTORY, FW, LIMIT_MAX_N, LIMIT_N, PARAMS_VERSION, RELEASE_DEG,
                                        connected_pair)
@@ -41,10 +41,10 @@ def pair():
     mb.stop()
 
 
-# ------------------------------------------------------------------ the mock follows base-3.0.4
+# ------------------------------------------------------------------ the mock follows base-3.0.8
 def test_mock_version_params_and_d51_settings(pair):
     mb, c = pair
-    assert FW == "base-3.0.4" and c.get("fw")["val"] == FW
+    assert FW in BASE_FW and c.get("fw")["val"] == FW
     assert c.get("params")["val"] == PARAMS_VERSION and "D51" in PARAMS_VERSION
     # the mock's spec numbers come from params_gen.h (the firmware build), which the generator writes from params.py
     from grappstar.campose import load_params

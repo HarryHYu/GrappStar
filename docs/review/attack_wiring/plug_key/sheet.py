@@ -2,6 +2,8 @@
 import os, numpy as np, key as k, trimesh, matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt; from mpl_toolkits.mplot3d.art3d import Poly3DCollection
 from matplotlib.patches import Polygon as MP
+from reportlab import rl_config as _rl
+_rl.invariant = 1    # no build time in the PDF: the same text makes the same file, so two branches do not clash
 from reportlab.pdfgen import canvas; from reportlab.lib.units import mm; from reportlab.lib.utils import simpleSplit; from reportlab.pdfbase import pdfmetrics; from reportlab.pdfbase.ttfonts import TTFont
 H = os.path.dirname(os.path.abspath(__file__)); plt.rcParams.update({"font.family": "Liberation Sans", "font.size": 11})
 F = next(p for p in ("/usr/share/fonts/truetype/liberation", "/usr/share/fonts/truetype/liberation2", "/Library/Fonts") if os.path.exists(p))

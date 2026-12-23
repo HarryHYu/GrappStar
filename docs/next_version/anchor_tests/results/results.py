@@ -1,31 +1,33 @@
 """Your pulls as one picture and three sentences, the same as on the phone page.
    python3 results.py my_pulls.csv [--up my_pulls_up.csv] [--pair "long screw/thick stick"] [--soil "settled soil"]
 Writes beside the table: my_pulls_slide.png, my_pulls_A4.png, my_pulls_phone.png and my_pulls_sentences.txt. Needs matplotlib.
-Reading, sums and rules come from ../analyse.py, unchanged. The prediction comes from ../prediction.json, made before any pull."""
+Reading, sums and rules come from ../analyse.py, unchanged. The predictions come from the prediction files beside it, made before any pull."""
 import argparse, json, os, statistics as st, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.dirname(HERE))
-from analyse import G, PIECES, SOILS, PAIRS, MAIN, ENOUGH, compare, read, report
-P = json.load(open(os.path.join(HERE, "..", "prediction.json"))); ASK_FIRST = (1, 0, 2, 3); f2 = lambda x: f"{x:.2f}"
+from analyse import ALL, G, PIECES, SOILS, PAIRS, MAIN, SCOOPS, ENOUGH, compare, prediction, read, report
+P = prediction(); ASK_FIRST = (1, 0, 2, 3); f2 = lambda x: f"{x:.2f}"
 good = lambda p: p["end"] in ("out", "limit")
 
 
 def model(pulls, invented, soil, pair=None):
     here = [p for p in pulls if p["soil"] == soil]; order = [PAIRS[i] for i in ASK_FIRST]
     a, b = pair or next((x for x in order if "ratio" in compare(here, *x)), order[0]); c = compare(here, a, b); q = P["ratios"][f"{PIECES[a]}/{PIECES[b]}"][SOILS[soil]]; rows = []
-    for n in PIECES:
-        g = sorted((p for p in here if p["piece"] == n and good(p)), key=lambda p: p["round"]); r = P["pieces"][PIECES[n]][SOILS[soil]]
+    for n in ALL:
+        g = sorted((p for p in here if p["piece"] == n and good(p)), key=lambda p: p["round"]); r = P["pieces"][ALL[n]][SOILS[soil]]
         if not g: continue
         mid = f2(st.median(p["kg"] for p in g)) if len(g) >= ENOUGH else None
         rows.append(dict(piece=n, dots=[[f2(p["kg"]), p["end"]] for p in g], pulls=len(g), middle=mid, label=f"middle {mid} kg" if mid else "too few for a middle", band=[f2(r["low"] / G), f2(r["high"] / G)], best=f2(r["best"] / G)))
-    done = "ratio" in c; mid = {r["piece"]: r["middle"] for r in rows}
+    done = "ratio" in c; alone = not pair and not c["rounds"] and not c["lost"]; mid = {r["piece"]: r["middle"] for r in rows}
     if done:
         clear = c["low"] > 1 or c["high"] < 1
         S = [f"In {soil}, pulled level, the {a} held {f2(c['ratio'])} times as much as the {b} ({c['rounds']} rounds, middle pulls {mid[a]} and {mid[b]} kg).",
              f"The true value probably lies between {f2(c['low'])} and {f2(c['high'])} (95 % range): {'a clear difference' if clear else 'no clear difference, and that is no proof that they are equal'}. Predicted before the test: {f2(q['best'])} ({f2(q['low'])} to {f2(q['high'])})." + (f" {c['lost']} more rounds ended at a stop number and are not in this ratio." if c["lost"] else "")]
+    elif alone:                                              # nothing was pulled as a pair: say the middles, compare nothing
+        m = [x for x in rows if x["middle"]]; S = [f"In {soil}, pulled level, the middle pulls were: " + ", ".join(f"{x['piece']} {x['middle']} kg ({x['pulls']} pulls)" for x in m) + "." if m else f"In {soil} no piece has {ENOUGH} pulls yet.", "None of the four planned pairs was pulled, so there is no verdict on which one holds more." + (" A scoop digs in or skates: look at the dots, not only at the middle." if any(x["piece"] in SCOOPS for x in m) else "")]
     else:
         S = [f"In {soil} there are {c['rounds']} complete rounds of {a} and {b} so far" + (f", and {c['lost']} that ended at a stop number" if c["lost"] else "") + ".", f"That is too few to say which one holds more: under {ENOUGH} rounds there is no verdict."]
     S.append("It does not show what happens in another garden, on another day or with another size, and it is no number for the whole dart.")
-    line = f"{a} / {b}: {f2(c['ratio'])} times (95 % range {f2(c['low'])} to {f2(c['high'])}, {c['rounds']} rounds)" if done else f"{a} / {b}: {c['rounds']} complete rounds, no verdict under {ENOUGH}"
+    line = f"{a} / {b}: {f2(c['ratio'])} times (95 % range {f2(c['low'])} to {f2(c['high'])}, {c['rounds']} rounds)" if done else "None of the four planned pairs was pulled: no verdict" if alone else f"{a} / {b}: {c['rounds']} complete rounds, no verdict under {ENOUGH}"
     return dict(invented=invented, soil=soil, pair=[a, b], rows=rows, ratio=[f2(c[k]) for k in ("ratio", "low", "high")] if done else None, rounds=c["rounds"], line=line, sentences=S)
 
 
@@ -58,7 +60,7 @@ def picture(M, size, fn):
         n = f"{r['pulls']} pull{'' if r['pulls'] == 1 else 's'}"
         if narrow: T(X0, c - b * .5 - F * .75, r["piece"], w="bold"); T(X1, c - b * .5 - F * .75, f"{r['label']}, {n}", "right", F * .85, SOFT)
         else: T(X0 - F * .7, c + F * .35, r["piece"], "right", w="bold"); T(X1 + F * .5, c - F * .1, r["label"], fs=F * .85); T(X1 + F * .5, c + F * .95, n, fs=F * .75, c=SOFT)
-    T((X0 + X1) / 2, y1 + 2.5 * F, "kg in the first 5 cm, ploughs after 60 cm of dragging" if any(MAIN[r["piece"]] == "late" for r in M["rows"]) else "highest pull in the first 5 cm, kg", "center", F * .85, SOFT); T(40, H - 1.1 * F, M["line"], fs=F * .84 if narrow else F, w="bold")
+    T((X0 + X1) / 2, y1 + 2.5 * F, f"kg in the first 5 cm, ploughs{' and scoop' if any(r['piece'] in SCOOPS for r in M['rows']) else ''} after 60 cm of dragging" if any(MAIN[r["piece"]] == "late" for r in M["rows"]) else "highest pull in the first 5 cm, kg", "center", F * .85, SOFT); T(40, H - 1.1 * F, M["line"], fs=F * .84 if narrow else F, w="bold")
     if M["invented"]: T(W / 2, (y0 + y1) / 2, "INVENTED", "center", F * 3.4, "#b3261e", "bold", alpha=.2, rotation=18, zorder=9)
     f.savefig(fn, dpi=100, facecolor="white"); plt.close(f)
 

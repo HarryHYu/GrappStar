@@ -1,0 +1,2408 @@
+{
+ "summary": {
+  "gardens": 100,
+  "with a good spot somewhere": 69,
+  "present way, straight ahead 3.5 m": {
+   "good": 28,
+   "bad": 72
+  },
+  "grass only": {
+   "suggested": 32,
+   "good": 30,
+   "bad": [
+    [
+     95021,
+     "grass",
+     12.0,
+     [
+      "stone or root"
+     ]
+    ],
+    [
+     95095,
+     "grass",
+     0.0,
+     [
+      "stone or root"
+     ]
+    ]
+   ],
+   "refused": 68,
+   "refused although a good spot was there": 37,
+   "why refused": {
+    "I could not measure the slope": 4,
+    "I am not sure of the slope ": 4,
+    "it may be bare soil, but by colour I cannot tell soil from s": 27,
+    "the ground at the spot is hidden or too plain to measure its": 13,
+    "no clear patch of soil or grass, I see mostly stone or pavin": 12,
+    "the slope is about 12 degrees, over 5": 1,
+    "the slope is about 11 degrees, over 5": 1,
+    "no clear patch of soil or grass, I see mostly sand": 4,
+    "no clear patch of soil or grass, I see mostly something else": 2
+   }
+  },
+  "with stick test": {
+   "suggested": 51,
+   "good": 49,
+   "bad": [
+    [
+     95021,
+     "grass",
+     12.0,
+     [
+      "stone or root"
+     ]
+    ],
+    [
+     95095,
+     "grass",
+     0.0,
+     [
+      "stone or root"
+     ]
+    ]
+   ],
+   "refused": 49,
+   "refused although a good spot was there": 18,
+   "why refused": {
+    "I could not measure the slope": 6,
+    "the stick does not go in": 3,
+    "the ground at the spot is hidden or too plain to measure its": 11,
+    "no clear patch of soil or grass, I see mostly stone or pavin": 12,
+    "I am not sure of the slope ": 6,
+    "the slope is about 12 degrees, over 5": 1,
+    "the slope is about 11 degrees, over 5": 1,
+    "no clear patch of soil or grass, I see mostly sand": 4,
+    "the slope is about 10 degrees, over 5": 1,
+    "the slope is about 8 degrees, over 5": 1,
+    "the slope is about 9 degrees, over 5": 1,
+    "no clear patch of soil or grass, I see mostly something else": 2
+   }
+  }
+ },
+ "rows": [
+  {
+   "seed": 95000,
+   "ground": "sand",
+   "slope": 0.0,
+   "present": [
+    "wrong ground"
+   ],
+   "grass only": {
+    "spot": null,
+    "bad": [],
+    "why": "I could not measure the slope: too few points on the ground in front of the rover. Lay a phone on the spot",
+    "sure": 0.0
+   },
+   "with stick test": {
+    "spot": null,
+    "bad": [],
+    "why": "I could not measure the slope: too few points on the ground in front of the rover. Lay a phone on the spot",
+    "sure": 0.0
+   },
+   "exists": true
+  },
+  {
+   "seed": 95001,
+   "ground": "grass",
+   "slope": 0.0,
+   "present": [],
+   "grass only": {
+    "spot": null,
+    "bad": [],
+    "why": "I am not sure of the slope (about 2, plus or minus 8 degrees)",
+    "sure": 0.0
+   },
+   "with stick test": {
+    "spot": [
+     -0.2,
+     1.74
+    ],
+    "bad": [],
+    "why": "",
+    "sure": 0.94
+   },
+   "exists": true
+  },
+  {
+   "seed": 95002,
+   "ground": "grass",
+   "slope": 0.0,
+   "present": [
+    "stone or root"
+   ],
+   "grass only": {
+    "spot": [
+     -0.19,
+     2.87
+    ],
+    "bad": [],
+    "why": "",
+    "sure": 0.82
+   },
+   "with stick test": {
+    "spot": [
+     -0.19,
+     2.87
+    ],
+    "bad": [],
+    "why": "",
+    "sure": 0.82
+   },
+   "exists": true
+  },
+  {
+   "seed": 95003,
+   "ground": "hard",
+   "slope": 0.0,
+   "present": [
+    "wrong ground",
+    "stone or root"
+   ],
+   "grass only": {
+    "spot": null,
+    "bad": [],
+    "why": "it may be bare soil, but by colour I cannot tell soil from sand, gravel or hard earth. Push a stick in and tell me",
+    "sure": 0.0
+   },
+   "with stick test": {
+    "spot": null,
+    "bad": [],
+    "why": "the stick does not go in",
+    "sure": 0.94
+   },
+   "exists": false
+  },
+  {
+   "seed": 95004,
+   "ground": "grass",
+   "slope": 8.0,
+   "present": [
+    "too steep"
+   ],
+   "grass only": {
+    "spot": null,
+    "bad": [],
+    "why": "the ground at the spot is hidden or too plain to measure its slope",
+    "sure": 0.0
+   },
+   "with stick test": {
+    "spot": null,
+    "bad": [],
+    "why": "the ground at the spot is hidden or too plain to measure its slope",
+    "sure": 0.0
+   },
+   "exists": true
+  },
+  {
+   "seed": 95005,
+   "ground": "soil",
+   "slope": 0.0,
+   "present": [],
+   "grass only": {
+    "spot": null,
+    "bad": [],
+    "why": "it may be bare soil, but by colour I cannot tell soil from sand, gravel or hard earth. Push a stick in and tell me",
+    "sure": 0.0
+   },
+   "with stick test": {
+    "spot": [
+     -0.2,
+     1.55
+    ],
+    "bad": [],
+    "why": "",
+    "sure": 0.95
+   },
+   "exists": true
+  },
+  {
+   "seed": 95006,
+   "ground": "grass",
+   "slope": 0.0,
+   "present": [
+    "stone or root"
+   ],
+   "grass only": {
+    "spot": [
+     0.2,
+     3.34
+    ],
+    "bad": [],
+    "why": "",
+    "sure": 0.7
+   },
+   "with stick test": {
+    "spot": [
+     -0.2,
+     1.55
+    ],
+    "bad": [],
+    "why": "",
+    "sure": 0.79
+   },
+   "exists": true
+  },
+  {
+   "seed": 95007,
+   "ground": "grass",
+   "slope": 0.0,
+   "present": [],
+   "grass only": {
+    "spot": [
+     -0.21,
+     3.53
+    ],
+    "bad": [],
+    "why": "",
+    "sure": 0.82
+   },
+   "with stick test": {
+    "spot": [
+     -0.21,
+     3.53
+    ],
+    "bad": [],
+    "why": "",
+    "sure": 0.82
+   },
+   "exists": true
+  },
+  {
+   "seed": 95008,
+   "ground": "grass",
+   "slope": 0.0,
+   "present": [],
+   "grass only": {
+    "spot": [
+     0.05,
+     1.54
+    ],
+    "bad": [],
+    "why": "",
+    "sure": 0.95
+   },
+   "with stick test": {
+    "spot": [
+     -0.4,
+     3.31
+    ],
+    "bad": [],
+    "why": "",
+    "sure": 0.82
+   },
+   "exists": true
+  },
+  {
+   "seed": 95009,
+   "ground": "paving",
+   "slope": 0.0,
+   "present": [
+    "wrong ground",
+    "stone or root"
+   ],
+   "grass only": {
+    "spot": null,
+    "bad": [],
+    "why": "no clear patch of soil or grass, I see mostly stone or paving",
+    "sure": 0.0
+   },
+   "with stick test": {
+    "spot": null,
+    "bad": [],
+    "why": "no clear patch of soil or grass, I see mostly stone or paving",
+    "sure": 0.0
+   },
+   "exists": false
+  },
+  {
+   "seed": 95010,
+   "ground": "paving",
+   "slope": 0.0,
+   "present": [
+    "wrong ground"
+   ],
+   "grass only": {
+    "spot": null,
+    "bad": [],
+    "why": "no clear patch of soil or grass, I see mostly stone or paving",
+    "sure": 0.0
+   },
+   "with stick test": {
+    "spot": null,
+    "bad": [],
+    "why": "no clear patch of soil or grass, I see mostly stone or paving",
+    "sure": 0.0
+   },
+   "exists": false
+  },
+  {
+   "seed": 95011,
+   "ground": "grass",
+   "slope": 0.0,
+   "present": [],
+   "grass only": {
+    "spot": [
+     0.05,
+     3.42
+    ],
+    "bad": [],
+    "why": "",
+    "sure": 0.88
+   },
+   "with stick test": {
+    "spot": [
+     0.05,
+     3.42
+    ],
+    "bad": [],
+    "why": "",
+    "sure": 0.88
+   },
+   "exists": true
+  },
+  {
+   "seed": 95012,
+   "ground": "grass",
+   "slope": 12.0,
+   "present": [
+    "too steep"
+   ],
+   "grass only": {
+    "spot": null,
+    "bad": [],
+    "why": "the ground at the spot is hidden or too plain to measure its slope",
+    "sure": 0.0
+   },
+   "with stick test": {
+    "spot": null,
+    "bad": [],
+    "why": "the ground at the spot is hidden or too plain to measure its slope",
+    "sure": 0.0
+   },
+   "exists": false
+  },
+  {
+   "seed": 95013,
+   "ground": "sand",
+   "slope": 0.0,
+   "present": [
+    "wrong ground"
+   ],
+   "grass only": {
+    "spot": null,
+    "bad": [],
+    "why": "it may be bare soil, but by colour I cannot tell soil from sand, gravel or hard earth. Push a stick in and tell me",
+    "sure": 0.0
+   },
+   "with stick test": {
+    "spot": null,
+    "bad": [],
+    "why": "I could not measure the slope: too few points on the ground in front of the rover. Lay a phone on the spot",
+    "sure": 0.0
+   },
+   "exists": true
+  },
+  {
+   "seed": 95014,
+   "ground": "paving",
+   "slope": 3.0,
+   "present": [
+    "wrong ground"
+   ],
+   "grass only": {
+    "spot": null,
+    "bad": [],
+    "why": "no clear patch of soil or grass, I see mostly stone or paving",
+    "sure": 0.0
+   },
+   "with stick test": {
+    "spot": null,
+    "bad": [],
+    "why": "no clear patch of soil or grass, I see mostly stone or paving",
+    "sure": 0.0
+   },
+   "exists": false
+  },
+  {
+   "seed": 95015,
+   "ground": "soil",
+   "slope": 0.0,
+   "present": [
+    "wrong ground"
+   ],
+   "grass only": {
+    "spot": null,
+    "bad": [],
+    "why": "it may be bare soil, but by colour I cannot tell soil from sand, gravel or hard earth. Push a stick in and tell me",
+    "sure": 0.0
+   },
+   "with stick test": {
+    "spot": [
+     -0.2,
+     1.56
+    ],
+    "bad": [],
+    "why": "",
+    "sure": 0.94
+   },
+   "exists": true
+  },
+  {
+   "seed": 95016,
+   "ground": "grass",
+   "slope": 3.0,
+   "present": [
+    "wrong ground"
+   ],
+   "grass only": {
+    "spot": [
+     0.0,
+     1.56
+    ],
+    "bad": [],
+    "why": "",
+    "sure": 0.64
+   },
+   "with stick test": {
+    "spot": [
+     0.0,
+     1.56
+    ],
+    "bad": [],
+    "why": "",
+    "sure": 0.64
+   },
+   "exists": true
+  },
+  {
+   "seed": 95017,
+   "ground": "soil",
+   "slope": 0.0,
+   "present": [],
+   "grass only": {
+    "spot": null,
+    "bad": [],
+    "why": "it may be bare soil, but by colour I cannot tell soil from sand, gravel or hard earth. Push a stick in and tell me",
+    "sure": 0.0
+   },
+   "with stick test": {
+    "spot": [
+     -0.2,
+     1.53
+    ],
+    "bad": [],
+    "why": "",
+    "sure": 0.95
+   },
+   "exists": true
+  },
+  {
+   "seed": 95018,
+   "ground": "grass",
+   "slope": 0.0,
+   "present": [],
+   "grass only": {
+    "spot": [
+     -0.26,
+     3.54
+    ],
+    "bad": [],
+    "why": "",
+    "sure": 0.82
+   },
+   "with stick test": {
+    "spot": [
+     -0.26,
+     3.54
+    ],
+    "bad": [],
+    "why": "",
+    "sure": 0.82
+   },
+   "exists": true
+  },
+  {
+   "seed": 95019,
+   "ground": "soil",
+   "slope": 3.0,
+   "present": [],
+   "grass only": {
+    "spot": null,
+    "bad": [],
+    "why": "it may be bare soil, but by colour I cannot tell soil from sand, gravel or hard earth. Push a stick in and tell me",
+    "sure": 0.0
+   },
+   "with stick test": {
+    "spot": [
+     -0.2,
+     1.58
+    ],
+    "bad": [],
+    "why": "",
+    "sure": 0.94
+   },
+   "exists": true
+  },
+  {
+   "seed": 95020,
+   "ground": "grass",
+   "slope": 0.0,
+   "present": [
+    "wrong ground"
+   ],
+   "grass only": {
+    "spot": [
+     -0.2,
+     1.75
+    ],
+    "bad": [],
+    "why": "",
+    "sure": 0.94
+   },
+   "with stick test": {
+    "spot": [
+     -0.2,
+     1.75
+    ],
+    "bad": [],
+    "why": "",
+    "sure": 0.94
+   },
+   "exists": true
+  },
+  {
+   "seed": 95021,
+   "ground": "grass",
+   "slope": 12.0,
+   "present": [
+    "too steep"
+   ],
+   "grass only": {
+    "spot": [
+     -0.1,
+     1.48
+    ],
+    "bad": [
+     "stone or root"
+    ],
+    "why": "",
+    "sure": 0.85
+   },
+   "with stick test": {
+    "spot": [
+     -0.1,
+     1.48
+    ],
+    "bad": [
+     "stone or root"
+    ],
+    "why": "",
+    "sure": 0.93
+   },
+   "exists": true
+  },
+  {
+   "seed": 95022,
+   "ground": "soil",
+   "slope": 8.0,
+   "present": [
+    "too steep"
+   ],
+   "grass only": {
+    "spot": null,
+    "bad": [],
+    "why": "it may be bare soil, but by colour I cannot tell soil from sand, gravel or hard earth. Push a stick in and tell me",
+    "sure": 0.0
+   },
+   "with stick test": {
+    "spot": [
+     -0.2,
+     1.56
+    ],
+    "bad": [],
+    "why": "",
+    "sure": 0.94
+   },
+   "exists": true
+  },
+  {
+   "seed": 95023,
+   "ground": "grass",
+   "slope": 3.0,
+   "present": [
+    "stone or root"
+   ],
+   "grass only": {
+    "spot": null,
+    "bad": [],
+    "why": "the ground at the spot is hidden or too plain to measure its slope",
+    "sure": 0.0
+   },
+   "with stick test": {
+    "spot": null,
+    "bad": [],
+    "why": "the ground at the spot is hidden or too plain to measure its slope",
+    "sure": 0.0
+   },
+   "exists": true
+  },
+  {
+   "seed": 95024,
+   "ground": "soil",
+   "slope": 3.0,
+   "present": [],
+   "grass only": {
+    "spot": null,
+    "bad": [],
+    "why": "it may be bare soil, but by colour I cannot tell soil from sand, gravel or hard earth. Push a stick in and tell me",
+    "sure": 0.0
+   },
+   "with stick test": {
+    "spot": [
+     -0.15,
+     1.58
+    ],
+    "bad": [],
+    "why": "",
+    "sure": 0.75
+   },
+   "exists": true
+  },
+  {
+   "seed": 95025,
+   "ground": "paving",
+   "slope": 0.0,
+   "present": [
+    "wrong ground"
+   ],
+   "grass only": {
+    "spot": null,
+    "bad": [],
+    "why": "no clear patch of soil or grass, I see mostly stone or paving",
+    "sure": 0.0
+   },
+   "with stick test": {
+    "spot": null,
+    "bad": [],
+    "why": "no clear patch of soil or grass, I see mostly stone or paving",
+    "sure": 0.0
+   },
+   "exists": false
+  },
+  {
+   "seed": 95026,
+   "ground": "hard",
+   "slope": 0.0,
+   "present": [
+    "wrong ground"
+   ],
+   "grass only": {
+    "spot": null,
+    "bad": [],
+    "why": "it may be bare soil, but by colour I cannot tell soil from sand, gravel or hard earth. Push a stick in and tell me",
+    "sure": 0.0
+   },
+   "with stick test": {
+    "spot": null,
+    "bad": [],
+    "why": "I am not sure of the slope (about 0, plus or minus 8 degrees)",
+    "sure": 0.0
+   },
+   "exists": false
+  },
+  {
+   "seed": 95027,
+   "ground": "grass",
+   "slope": 12.0,
+   "present": [
+    "too steep"
+   ],
+   "grass only": {
+    "spot": null,
+    "bad": [],
+    "why": "the slope is about 12 degrees, over 5",
+    "sure": 0.0
+   },
+   "with stick test": {
+    "spot": null,
+    "bad": [],
+    "why": "the slope is about 12 degrees, over 5",
+    "sure": 0.0
+   },
+   "exists": true
+  },
+  {
+   "seed": 95028,
+   "ground": "soil",
+   "slope": 12.0,
+   "present": [
+    "too steep"
+   ],
+   "grass only": {
+    "spot": null,
+    "bad": [],
+    "why": "it may be bare soil, but by colour I cannot tell soil from sand, gravel or hard earth. Push a stick in and tell me",
+    "sure": 0.0
+   },
+   "with stick test": {
+    "spot": [
+     -0.3,
+     1.54
+    ],
+    "bad": [],
+    "why": "",
+    "sure": 0.94
+   },
+   "exists": true
+  },
+  {
+   "seed": 95029,
+   "ground": "grass",
+   "slope": 0.0,
+   "present": [],
+   "grass only": {
+    "spot": [
+     -0.31,
+     3.45
+    ],
+    "bad": [],
+    "why": "",
+    "sure": 0.82
+   },
+   "with stick test": {
+    "spot": [
+     -0.31,
+     3.45
+    ],
+    "bad": [],
+    "why": "",
+    "sure": 0.82
+   },
+   "exists": true
+  },
+  {
+   "seed": 95030,
+   "ground": "paving",
+   "slope": 3.0,
+   "present": [],
+   "grass only": {
+    "spot": null,
+    "bad": [],
+    "why": "it may be bare soil, but by colour I cannot tell soil from sand, gravel or hard earth. Push a stick in and tell me",
+    "sure": 0.0
+   },
+   "with stick test": {
+    "spot": null,
+    "bad": [],
+    "why": "the ground at the spot is hidden or too plain to measure its slope",
+    "sure": 0.0
+   },
+   "exists": true
+  },
+  {
+   "seed": 95031,
+   "ground": "grass",
+   "slope": 12.0,
+   "present": [
+    "too steep"
+   ],
+   "grass only": {
+    "spot": null,
+    "bad": [],
+    "why": "the slope is about 11 degrees, over 5",
+    "sure": 0.0
+   },
+   "with stick test": {
+    "spot": null,
+    "bad": [],
+    "why": "the slope is about 11 degrees, over 5",
+    "sure": 0.0
+   },
+   "exists": false
+  },
+  {
+   "seed": 95032,
+   "ground": "hard",
+   "slope": 0.0,
+   "present": [],
+   "grass only": {
+    "spot": null,
+    "bad": [],
+    "why": "it may be bare soil, but by colour I cannot tell soil from sand, gravel or hard earth. Push a stick in and tell me",
+    "sure": 0.0
+   },
+   "with stick test": {
+    "spot": [
+     -0.2,
+     3.39
+    ],
+    "bad": [],
+    "why": "",
+    "sure": 0.82
+   },
+   "exists": true
+  },
+  {
+   "seed": 95033,
+   "ground": "sand",
+   "slope": 3.0,
+   "present": [
+    "wrong ground"
+   ],
+   "grass only": {
+    "spot": null,
+    "bad": [],
+    "why": "no clear patch of soil or grass, I see mostly stone or paving",
+    "sure": 0.0
+   },
+   "with stick test": {
+    "spot": null,
+    "bad": [],
+    "why": "no clear patch of soil or grass, I see mostly stone or paving",
+    "sure": 0.0
+   },
+   "exists": false
+  },
+  {
+   "seed": 95034,
+   "ground": "hard",
+   "slope": 8.0,
+   "present": [
+    "wrong ground",
+    "too steep"
+   ],
+   "grass only": {
+    "spot": null,
+    "bad": [],
+    "why": "the ground at the spot is hidden or too plain to measure its slope",
+    "sure": 0.0
+   },
+   "with stick test": {
+    "spot": null,
+    "bad": [],
+    "why": "the stick does not go in",
+    "sure": 0.9
+   },
+   "exists": false
+  },
+  {
+   "seed": 95035,
+   "ground": "paving",
+   "slope": 3.0,
+   "present": [
+    "wrong ground"
+   ],
+   "grass only": {
+    "spot": null,
+    "bad": [],
+    "why": "no clear patch of soil or grass, I see mostly stone or paving",
+    "sure": 0.0
+   },
+   "with stick test": {
+    "spot": null,
+    "bad": [],
+    "why": "no clear patch of soil or grass, I see mostly stone or paving",
+    "sure": 0.0
+   },
+   "exists": false
+  },
+  {
+   "seed": 95036,
+   "ground": "soil",
+   "slope": 0.0,
+   "present": [],
+   "grass only": {
+    "spot": null,
+    "bad": [],
+    "why": "it may be bare soil, but by colour I cannot tell soil from sand, gravel or hard earth. Push a stick in and tell me",
+    "sure": 0.0
+   },
+   "with stick test": {
+    "spot": [
+     -0.19,
+     1.5
+    ],
+    "bad": [],
+    "why": "",
+    "sure": 0.95
+   },
+   "exists": true
+  },
+  {
+   "seed": 95037,
+   "ground": "grass",
+   "slope": 0.0,
+   "present": [
+    "wrong ground"
+   ],
+   "grass only": {
+    "spot": [
+     -1.17,
+     3.13
+    ],
+    "bad": [],
+    "why": "",
+    "sure": 0.82
+   },
+   "with stick test": {
+    "spot": [
+     -1.17,
+     3.13
+    ],
+    "bad": [],
+    "why": "",
+    "sure": 0.82
+   },
+   "exists": true
+  },
+  {
+   "seed": 95038,
+   "ground": "sand",
+   "slope": 3.0,
+   "present": [
+    "wrong ground"
+   ],
+   "grass only": {
+    "spot": null,
+    "bad": [],
+    "why": "no clear patch of soil or grass, I see mostly sand",
+    "sure": 0.0
+   },
+   "with stick test": {
+    "spot": null,
+    "bad": [],
+    "why": "no clear patch of soil or grass, I see mostly sand",
+    "sure": 0.0
+   },
+   "exists": false
+  },
+  {
+   "seed": 95039,
+   "ground": "grass",
+   "slope": 0.0,
+   "present": [],
+   "grass only": {
+    "spot": [
+     -0.15,
+     1.65
+    ],
+    "bad": [],
+    "why": "",
+    "sure": 0.94
+   },
+   "with stick test": {
+    "spot": [
+     -0.15,
+     1.65
+    ],
+    "bad": [],
+    "why": "",
+    "sure": 0.94
+   },
+   "exists": true
+  },
+  {
+   "seed": 95040,
+   "ground": "paving",
+   "slope": 3.0,
+   "present": [
+    "stone or root"
+   ],
+   "grass only": {
+    "spot": null,
+    "bad": [],
+    "why": "it may be bare soil, but by colour I cannot tell soil from sand, gravel or hard earth. Push a stick in and tell me",
+    "sure": 0.0
+   },
+   "with stick test": {
+    "spot": [
+     0.24,
+     2.53
+    ],
+    "bad": [],
+    "why": "",
+    "sure": 0.82
+   },
+   "exists": true
+  },
+  {
+   "seed": 95041,
+   "ground": "grass",
+   "slope": 8.0,
+   "present": [
+    "too steep"
+   ],
+   "grass only": {
+    "spot": null,
+    "bad": [],
+    "why": "the ground at the spot is hidden or too plain to measure its slope",
+    "sure": 0.0
+   },
+   "with stick test": {
+    "spot": null,
+    "bad": [],
+    "why": "the ground at the spot is hidden or too plain to measure its slope",
+    "sure": 0.0
+   },
+   "exists": true
+  },
+  {
+   "seed": 95042,
+   "ground": "grass",
+   "slope": 0.0,
+   "present": [],
+   "grass only": {
+    "spot": [
+     0.31,
+     3.38
+    ],
+    "bad": [],
+    "why": "",
+    "sure": 0.7
+   },
+   "with stick test": {
+    "spot": [
+     -0.45,
+     3.38
+    ],
+    "bad": [],
+    "why": "",
+    "sure": 0.88
+   },
+   "exists": true
+  },
+  {
+   "seed": 95043,
+   "ground": "sand",
+   "slope": 0.0,
+   "present": [
+    "wrong ground",
+    "stone or root"
+   ],
+   "grass only": {
+    "spot": null,
+    "bad": [],
+    "why": "it may be bare soil, but by colour I cannot tell soil from sand, gravel or hard earth. Push a stick in and tell me",
+    "sure": 0.0
+   },
+   "with stick test": {
+    "spot": null,
+    "bad": [],
+    "why": "I could not measure the slope: too few points on the ground in front of the rover. Lay a phone on the spot",
+    "sure": 0.0
+   },
+   "exists": false
+  },
+  {
+   "seed": 95044,
+   "ground": "grass",
+   "slope": 8.0,
+   "present": [
+    "stone or root",
+    "too steep"
+   ],
+   "grass only": {
+    "spot": [
+     -0.05,
+     1.59
+    ],
+    "bad": [],
+    "why": "",
+    "sure": 0.81
+   },
+   "with stick test": {
+    "spot": [
+     -0.05,
+     1.59
+    ],
+    "bad": [],
+    "why": "",
+    "sure": 0.81
+   },
+   "exists": true
+  },
+  {
+   "seed": 95045,
+   "ground": "sand",
+   "slope": 0.0,
+   "present": [
+    "wrong ground",
+    "stone or root"
+   ],
+   "grass only": {
+    "spot": null,
+    "bad": [],
+    "why": "no clear patch of soil or grass, I see mostly sand",
+    "sure": 0.0
+   },
+   "with stick test": {
+    "spot": null,
+    "bad": [],
+    "why": "no clear patch of soil or grass, I see mostly sand",
+    "sure": 0.0
+   },
+   "exists": false
+  },
+  {
+   "seed": 95046,
+   "ground": "paving",
+   "slope": 0.0,
+   "present": [
+    "wrong ground"
+   ],
+   "grass only": {
+    "spot": null,
+    "bad": [],
+    "why": "no clear patch of soil or grass, I see mostly stone or paving",
+    "sure": 0.0
+   },
+   "with stick test": {
+    "spot": null,
+    "bad": [],
+    "why": "no clear patch of soil or grass, I see mostly stone or paving",
+    "sure": 0.0
+   },
+   "exists": false
+  },
+  {
+   "seed": 95047,
+   "ground": "paving",
+   "slope": 0.0,
+   "present": [
+    "wrong ground"
+   ],
+   "grass only": {
+    "spot": null,
+    "bad": [],
+    "why": "no clear patch of soil or grass, I see mostly stone or paving",
+    "sure": 0.0
+   },
+   "with stick test": {
+    "spot": null,
+    "bad": [],
+    "why": "no clear patch of soil or grass, I see mostly stone or paving",
+    "sure": 0.0
+   },
+   "exists": false
+  },
+  {
+   "seed": 95048,
+   "ground": "paving",
+   "slope": 8.0,
+   "present": [
+    "wrong ground",
+    "stone or root",
+    "too steep"
+   ],
+   "grass only": {
+    "spot": null,
+    "bad": [],
+    "why": "no clear patch of soil or grass, I see mostly stone or paving",
+    "sure": 0.0
+   },
+   "with stick test": {
+    "spot": null,
+    "bad": [],
+    "why": "no clear patch of soil or grass, I see mostly stone or paving",
+    "sure": 0.0
+   },
+   "exists": false
+  },
+  {
+   "seed": 95049,
+   "ground": "grass",
+   "slope": 12.0,
+   "present": [
+    "stone or root",
+    "too steep"
+   ],
+   "grass only": {
+    "spot": null,
+    "bad": [],
+    "why": "the ground at the spot is hidden or too plain to measure its slope",
+    "sure": 0.0
+   },
+   "with stick test": {
+    "spot": null,
+    "bad": [],
+    "why": "the ground at the spot is hidden or too plain to measure its slope",
+    "sure": 0.0
+   },
+   "exists": false
+  },
+  {
+   "seed": 95050,
+   "ground": "soil",
+   "slope": 0.0,
+   "present": [
+    "stone or root"
+   ],
+   "grass only": {
+    "spot": null,
+    "bad": [],
+    "why": "it may be bare soil, but by colour I cannot tell soil from sand, gravel or hard earth. Push a stick in and tell me",
+    "sure": 0.0
+   },
+   "with stick test": {
+    "spot": [
+     -0.29,
+     1.52
+    ],
+    "bad": [],
+    "why": "",
+    "sure": 0.95
+   },
+   "exists": true
+  },
+  {
+   "seed": 95051,
+   "ground": "grass",
+   "slope": 12.0,
+   "present": [
+    "stone or root",
+    "too steep"
+   ],
+   "grass only": {
+    "spot": null,
+    "bad": [],
+    "why": "the ground at the spot is hidden or too plain to measure its slope",
+    "sure": 0.0
+   },
+   "with stick test": {
+    "spot": null,
+    "bad": [],
+    "why": "the ground at the spot is hidden or too plain to measure its slope",
+    "sure": 0.0
+   },
+   "exists": true
+  },
+  {
+   "seed": 95052,
+   "ground": "soil",
+   "slope": 12.0,
+   "present": [
+    "too steep"
+   ],
+   "grass only": {
+    "spot": null,
+    "bad": [],
+    "why": "it may be bare soil, but by colour I cannot tell soil from sand, gravel or hard earth. Push a stick in and tell me",
+    "sure": 0.0
+   },
+   "with stick test": {
+    "spot": null,
+    "bad": [],
+    "why": "I am not sure of the slope (about 5, plus or minus 2 degrees)",
+    "sure": 0.0
+   },
+   "exists": true
+  },
+  {
+   "seed": 95053,
+   "ground": "soil",
+   "slope": 12.0,
+   "present": [
+    "too steep"
+   ],
+   "grass only": {
+    "spot": null,
+    "bad": [],
+    "why": "the ground at the spot is hidden or too plain to measure its slope",
+    "sure": 0.0
+   },
+   "with stick test": {
+    "spot": null,
+    "bad": [],
+    "why": "the ground at the spot is hidden or too plain to measure its slope",
+    "sure": 0.0
+   },
+   "exists": false
+  },
+  {
+   "seed": 95054,
+   "ground": "grass",
+   "slope": 0.0,
+   "present": [],
+   "grass only": {
+    "spot": [
+     0.05,
+     1.6
+    ],
+    "bad": [],
+    "why": "",
+    "sure": 0.95
+   },
+   "with stick test": {
+    "spot": [
+     0.05,
+     1.6
+    ],
+    "bad": [],
+    "why": "",
+    "sure": 0.95
+   },
+   "exists": true
+  },
+  {
+   "seed": 95055,
+   "ground": "sand",
+   "slope": 0.0,
+   "present": [
+    "wrong ground"
+   ],
+   "grass only": {
+    "spot": null,
+    "bad": [],
+    "why": "I could not measure the slope: too few points on the ground in front of the rover. Lay a phone on the spot",
+    "sure": 0.0
+   },
+   "with stick test": {
+    "spot": null,
+    "bad": [],
+    "why": "I could not measure the slope: too few points on the ground in front of the rover. Lay a phone on the spot",
+    "sure": 0.0
+   },
+   "exists": true
+  },
+  {
+   "seed": 95056,
+   "ground": "soil",
+   "slope": 8.0,
+   "present": [
+    "too steep"
+   ],
+   "grass only": {
+    "spot": null,
+    "bad": [],
+    "why": "the ground at the spot is hidden or too plain to measure its slope",
+    "sure": 0.0
+   },
+   "with stick test": {
+    "spot": [
+     -0.1,
+     1.59
+    ],
+    "bad": [],
+    "why": "",
+    "sure": 0.95
+   },
+   "exists": true
+  },
+  {
+   "seed": 95057,
+   "ground": "grass",
+   "slope": 12.0,
+   "present": [
+    "too steep"
+   ],
+   "grass only": {
+    "spot": [
+     0.15,
+     1.56
+    ],
+    "bad": [],
+    "why": "",
+    "sure": 0.88
+   },
+   "with stick test": {
+    "spot": [
+     0.15,
+     1.56
+    ],
+    "bad": [],
+    "why": "",
+    "sure": 0.88
+   },
+   "exists": true
+  },
+  {
+   "seed": 95058,
+   "ground": "grass",
+   "slope": 0.0,
+   "present": [],
+   "grass only": {
+    "spot": [
+     -0.36,
+     3.41
+    ],
+    "bad": [],
+    "why": "",
+    "sure": 0.82
+   },
+   "with stick test": {
+    "spot": [
+     -0.36,
+     3.41
+    ],
+    "bad": [],
+    "why": "",
+    "sure": 0.82
+   },
+   "exists": true
+  },
+  {
+   "seed": 95059,
+   "ground": "sand",
+   "slope": 12.0,
+   "present": [
+    "wrong ground",
+    "stone or root",
+    "too steep"
+   ],
+   "grass only": {
+    "spot": null,
+    "bad": [],
+    "why": "no clear patch of soil or grass, I see mostly sand",
+    "sure": 0.0
+   },
+   "with stick test": {
+    "spot": null,
+    "bad": [],
+    "why": "no clear patch of soil or grass, I see mostly sand",
+    "sure": 0.0
+   },
+   "exists": false
+  },
+  {
+   "seed": 95060,
+   "ground": "grass",
+   "slope": 0.0,
+   "present": [],
+   "grass only": {
+    "spot": [
+     -0.41,
+     3.41
+    ],
+    "bad": [],
+    "why": "",
+    "sure": 0.82
+   },
+   "with stick test": {
+    "spot": [
+     -0.41,
+     3.41
+    ],
+    "bad": [],
+    "why": "",
+    "sure": 0.82
+   },
+   "exists": true
+  },
+  {
+   "seed": 95061,
+   "ground": "soil",
+   "slope": 8.0,
+   "present": [
+    "stone or root",
+    "too steep"
+   ],
+   "grass only": {
+    "spot": null,
+    "bad": [],
+    "why": "it may be bare soil, but by colour I cannot tell soil from sand, gravel or hard earth. Push a stick in and tell me",
+    "sure": 0.0
+   },
+   "with stick test": {
+    "spot": [
+     -0.19,
+     1.5
+    ],
+    "bad": [],
+    "why": "",
+    "sure": 0.95
+   },
+   "exists": true
+  },
+  {
+   "seed": 95062,
+   "ground": "paving",
+   "slope": 8.0,
+   "present": [
+    "too steep"
+   ],
+   "grass only": {
+    "spot": null,
+    "bad": [],
+    "why": "it may be bare soil, but by colour I cannot tell soil from sand, gravel or hard earth. Push a stick in and tell me",
+    "sure": 0.0
+   },
+   "with stick test": {
+    "spot": null,
+    "bad": [],
+    "why": "the slope is about 10 degrees, over 5",
+    "sure": 0.0
+   },
+   "exists": false
+  },
+  {
+   "seed": 95063,
+   "ground": "grass",
+   "slope": 0.0,
+   "present": [],
+   "grass only": {
+    "spot": [
+     -0.05,
+     3.01
+    ],
+    "bad": [],
+    "why": "",
+    "sure": 0.88
+   },
+   "with stick test": {
+    "spot": [
+     -0.05,
+     3.01
+    ],
+    "bad": [],
+    "why": "",
+    "sure": 0.88
+   },
+   "exists": true
+  },
+  {
+   "seed": 95064,
+   "ground": "paving",
+   "slope": 12.0,
+   "present": [
+    "wrong ground",
+    "stone or root",
+    "too steep"
+   ],
+   "grass only": {
+    "spot": null,
+    "bad": [],
+    "why": "no clear patch of soil or grass, I see mostly stone or paving",
+    "sure": 0.0
+   },
+   "with stick test": {
+    "spot": null,
+    "bad": [],
+    "why": "no clear patch of soil or grass, I see mostly stone or paving",
+    "sure": 0.0
+   },
+   "exists": false
+  },
+  {
+   "seed": 95065,
+   "ground": "grass",
+   "slope": 12.0,
+   "present": [
+    "too steep"
+   ],
+   "grass only": {
+    "spot": null,
+    "bad": [],
+    "why": "the ground at the spot is hidden or too plain to measure its slope",
+    "sure": 0.0
+   },
+   "with stick test": {
+    "spot": null,
+    "bad": [],
+    "why": "the ground at the spot is hidden or too plain to measure its slope",
+    "sure": 0.0
+   },
+   "exists": false
+  },
+  {
+   "seed": 95066,
+   "ground": "soil",
+   "slope": 0.0,
+   "present": [
+    "stone or root"
+   ],
+   "grass only": {
+    "spot": null,
+    "bad": [],
+    "why": "it may be bare soil, but by colour I cannot tell soil from sand, gravel or hard earth. Push a stick in and tell me",
+    "sure": 0.0
+   },
+   "with stick test": {
+    "spot": [
+     -0.3,
+     1.56
+    ],
+    "bad": [],
+    "why": "",
+    "sure": 0.91
+   },
+   "exists": true
+  },
+  {
+   "seed": 95067,
+   "ground": "paving",
+   "slope": 3.0,
+   "present": [],
+   "grass only": {
+    "spot": null,
+    "bad": [],
+    "why": "I am not sure of the slope (about 3, plus or minus 8 degrees)",
+    "sure": 0.0
+   },
+   "with stick test": {
+    "spot": null,
+    "bad": [],
+    "why": "I am not sure of the slope (about 3, plus or minus 8 degrees)",
+    "sure": 0.0
+   },
+   "exists": true
+  },
+  {
+   "seed": 95068,
+   "ground": "sand",
+   "slope": 0.0,
+   "present": [
+    "wrong ground",
+    "stone or root"
+   ],
+   "grass only": {
+    "spot": null,
+    "bad": [],
+    "why": "I could not measure the slope: too few points on the ground in front of the rover. Lay a phone on the spot",
+    "sure": 0.0
+   },
+   "with stick test": {
+    "spot": null,
+    "bad": [],
+    "why": "I could not measure the slope: too few points on the ground in front of the rover. Lay a phone on the spot",
+    "sure": 0.0
+   },
+   "exists": true
+  },
+  {
+   "seed": 95069,
+   "ground": "grass",
+   "slope": 12.0,
+   "present": [
+    "too steep"
+   ],
+   "grass only": {
+    "spot": null,
+    "bad": [],
+    "why": "the ground at the spot is hidden or too plain to measure its slope",
+    "sure": 0.0
+   },
+   "with stick test": {
+    "spot": null,
+    "bad": [],
+    "why": "the ground at the spot is hidden or too plain to measure its slope",
+    "sure": 0.0
+   },
+   "exists": true
+  },
+  {
+   "seed": 95070,
+   "ground": "soil",
+   "slope": 0.0,
+   "present": [
+    "wrong ground"
+   ],
+   "grass only": {
+    "spot": null,
+    "bad": [],
+    "why": "it may be bare soil, but by colour I cannot tell soil from sand, gravel or hard earth. Push a stick in and tell me",
+    "sure": 0.0
+   },
+   "with stick test": {
+    "spot": [
+     -0.3,
+     1.54
+    ],
+    "bad": [],
+    "why": "",
+    "sure": 0.94
+   },
+   "exists": true
+  },
+  {
+   "seed": 95071,
+   "ground": "paving",
+   "slope": 0.0,
+   "present": [
+    "wrong ground",
+    "stone or root"
+   ],
+   "grass only": {
+    "spot": null,
+    "bad": [],
+    "why": "no clear patch of soil or grass, I see mostly stone or paving",
+    "sure": 0.0
+   },
+   "with stick test": {
+    "spot": null,
+    "bad": [],
+    "why": "no clear patch of soil or grass, I see mostly stone or paving",
+    "sure": 0.0
+   },
+   "exists": false
+  },
+  {
+   "seed": 95072,
+   "ground": "grass",
+   "slope": 0.0,
+   "present": [
+    "stone or root"
+   ],
+   "grass only": {
+    "spot": [
+     -0.83,
+     3.28
+    ],
+    "bad": [],
+    "why": "",
+    "sure": 0.78
+   },
+   "with stick test": {
+    "spot": [
+     -0.15,
+     1.53
+    ],
+    "bad": [],
+    "why": "",
+    "sure": 0.94
+   },
+   "exists": true
+  },
+  {
+   "seed": 95073,
+   "ground": "sand",
+   "slope": 0.0,
+   "present": [
+    "wrong ground"
+   ],
+   "grass only": {
+    "spot": null,
+    "bad": [],
+    "why": "I could not measure the slope: too few points on the ground in front of the rover. Lay a phone on the spot",
+    "sure": 0.0
+   },
+   "with stick test": {
+    "spot": null,
+    "bad": [],
+    "why": "I could not measure the slope: too few points on the ground in front of the rover. Lay a phone on the spot",
+    "sure": 0.0
+   },
+   "exists": true
+  },
+  {
+   "seed": 95074,
+   "ground": "hard",
+   "slope": 12.0,
+   "present": [
+    "wrong ground",
+    "too steep"
+   ],
+   "grass only": {
+    "spot": null,
+    "bad": [],
+    "why": "the ground at the spot is hidden or too plain to measure its slope",
+    "sure": 0.0
+   },
+   "with stick test": {
+    "spot": null,
+    "bad": [],
+    "why": "the ground at the spot is hidden or too plain to measure its slope",
+    "sure": 0.0
+   },
+   "exists": false
+  },
+  {
+   "seed": 95075,
+   "ground": "grass",
+   "slope": 0.0,
+   "present": [
+    "wrong ground"
+   ],
+   "grass only": {
+    "spot": [
+     -0.45,
+     3.28
+    ],
+    "bad": [],
+    "why": "",
+    "sure": 0.68
+   },
+   "with stick test": {
+    "spot": [
+     -0.45,
+     3.28
+    ],
+    "bad": [],
+    "why": "",
+    "sure": 0.68
+   },
+   "exists": true
+  },
+  {
+   "seed": 95076,
+   "ground": "grass",
+   "slope": 8.0,
+   "present": [
+    "wrong ground",
+    "stone or root",
+    "too steep"
+   ],
+   "grass only": {
+    "spot": [
+     -0.2,
+     1.59
+    ],
+    "bad": [],
+    "why": "",
+    "sure": 0.88
+   },
+   "with stick test": {
+    "spot": [
+     -0.2,
+     1.59
+    ],
+    "bad": [],
+    "why": "",
+    "sure": 0.88
+   },
+   "exists": true
+  },
+  {
+   "seed": 95077,
+   "ground": "hard",
+   "slope": 0.0,
+   "present": [
+    "wrong ground"
+   ],
+   "grass only": {
+    "spot": null,
+    "bad": [],
+    "why": "no clear patch of soil or grass, I see mostly sand",
+    "sure": 0.0
+   },
+   "with stick test": {
+    "spot": null,
+    "bad": [],
+    "why": "no clear patch of soil or grass, I see mostly sand",
+    "sure": 0.0
+   },
+   "exists": false
+  },
+  {
+   "seed": 95078,
+   "ground": "grass",
+   "slope": 0.0,
+   "present": [
+    "stone or root"
+   ],
+   "grass only": {
+    "spot": [
+     0.46,
+     3.39
+    ],
+    "bad": [],
+    "why": "",
+    "sure": 0.75
+   },
+   "with stick test": {
+    "spot": [
+     0.46,
+     3.39
+    ],
+    "bad": [],
+    "why": "",
+    "sure": 0.75
+   },
+   "exists": true
+  },
+  {
+   "seed": 95079,
+   "ground": "grass",
+   "slope": 8.0,
+   "present": [
+    "too steep"
+   ],
+   "grass only": {
+    "spot": null,
+    "bad": [],
+    "why": "the ground at the spot is hidden or too plain to measure its slope",
+    "sure": 0.0
+   },
+   "with stick test": {
+    "spot": null,
+    "bad": [],
+    "why": "the slope is about 8 degrees, over 5",
+    "sure": 0.0
+   },
+   "exists": false
+  },
+  {
+   "seed": 95080,
+   "ground": "grass",
+   "slope": 8.0,
+   "present": [
+    "stone or root",
+    "too steep"
+   ],
+   "grass only": {
+    "spot": [
+     -0.05,
+     1.63
+    ],
+    "bad": [],
+    "why": "",
+    "sure": 0.95
+   },
+   "with stick test": {
+    "spot": [
+     -0.05,
+     1.63
+    ],
+    "bad": [],
+    "why": "",
+    "sure": 0.95
+   },
+   "exists": true
+  },
+  {
+   "seed": 95081,
+   "ground": "grass",
+   "slope": 0.0,
+   "present": [
+    "stone or root"
+   ],
+   "grass only": {
+    "spot": [
+     -0.93,
+     3.26
+    ],
+    "bad": [],
+    "why": "",
+    "sure": 0.82
+   },
+   "with stick test": {
+    "spot": [
+     -0.1,
+     1.53
+    ],
+    "bad": [],
+    "why": "",
+    "sure": 0.94
+   },
+   "exists": true
+  },
+  {
+   "seed": 95082,
+   "ground": "paving",
+   "slope": 12.0,
+   "present": [
+    "stone or root",
+    "too steep"
+   ],
+   "grass only": {
+    "spot": null,
+    "bad": [],
+    "why": "it may be bare soil, but by colour I cannot tell soil from sand, gravel or hard earth. Push a stick in and tell me",
+    "sure": 0.0
+   },
+   "with stick test": {
+    "spot": null,
+    "bad": [],
+    "why": "the slope is about 9 degrees, over 5",
+    "sure": 0.0
+   },
+   "exists": false
+  },
+  {
+   "seed": 95083,
+   "ground": "soil",
+   "slope": 0.0,
+   "present": [
+    "stone or root"
+   ],
+   "grass only": {
+    "spot": null,
+    "bad": [],
+    "why": "it may be bare soil, but by colour I cannot tell soil from sand, gravel or hard earth. Push a stick in and tell me",
+    "sure": 0.0
+   },
+   "with stick test": {
+    "spot": null,
+    "bad": [],
+    "why": "I am not sure of the slope (about 2, plus or minus 5 degrees)",
+    "sure": 0.0
+   },
+   "exists": true
+  },
+  {
+   "seed": 95084,
+   "ground": "soil",
+   "slope": 0.0,
+   "present": [],
+   "grass only": {
+    "spot": [
+     -0.25,
+     3.4
+    ],
+    "bad": [],
+    "why": "",
+    "sure": 0.78
+   },
+   "with stick test": {
+    "spot": [
+     -0.2,
+     1.55
+    ],
+    "bad": [],
+    "why": "",
+    "sure": 0.94
+   },
+   "exists": true
+  },
+  {
+   "seed": 95085,
+   "ground": "soil",
+   "slope": 0.0,
+   "present": [],
+   "grass only": {
+    "spot": null,
+    "bad": [],
+    "why": "it may be bare soil, but by colour I cannot tell soil from sand, gravel or hard earth. Push a stick in and tell me",
+    "sure": 0.0
+   },
+   "with stick test": {
+    "spot": [
+     -0.21,
+     3.44
+    ],
+    "bad": [],
+    "why": "",
+    "sure": 0.82
+   },
+   "exists": true
+  },
+  {
+   "seed": 95086,
+   "ground": "paving",
+   "slope": 3.0,
+   "present": [
+    "wrong ground"
+   ],
+   "grass only": {
+    "spot": null,
+    "bad": [],
+    "why": "no clear patch of soil or grass, I see mostly stone or paving",
+    "sure": 0.0
+   },
+   "with stick test": {
+    "spot": null,
+    "bad": [],
+    "why": "no clear patch of soil or grass, I see mostly stone or paving",
+    "sure": 0.0
+   },
+   "exists": false
+  },
+  {
+   "seed": 95087,
+   "ground": "grass",
+   "slope": 3.0,
+   "present": [],
+   "grass only": {
+    "spot": [
+     -0.2,
+     1.58
+    ],
+    "bad": [],
+    "why": "",
+    "sure": 0.95
+   },
+   "with stick test": {
+    "spot": [
+     -0.2,
+     1.58
+    ],
+    "bad": [],
+    "why": "",
+    "sure": 0.95
+   },
+   "exists": true
+  },
+  {
+   "seed": 95088,
+   "ground": "hard",
+   "slope": 3.0,
+   "present": [
+    "wrong ground"
+   ],
+   "grass only": {
+    "spot": null,
+    "bad": [],
+    "why": "no clear patch of soil or grass, I see mostly something else",
+    "sure": 0.0
+   },
+   "with stick test": {
+    "spot": null,
+    "bad": [],
+    "why": "no clear patch of soil or grass, I see mostly something else",
+    "sure": 0.0
+   },
+   "exists": false
+  },
+  {
+   "seed": 95089,
+   "ground": "grass",
+   "slope": 0.0,
+   "present": [
+    "stone or root"
+   ],
+   "grass only": {
+    "spot": [
+     -0.19,
+     1.49
+    ],
+    "bad": [],
+    "why": "",
+    "sure": 0.95
+   },
+   "with stick test": {
+    "spot": [
+     -0.19,
+     1.49
+    ],
+    "bad": [],
+    "why": "",
+    "sure": 0.95
+   },
+   "exists": true
+  },
+  {
+   "seed": 95090,
+   "ground": "grass",
+   "slope": 0.0,
+   "present": [],
+   "grass only": {
+    "spot": [
+     -0.1,
+     1.63
+    ],
+    "bad": [],
+    "why": "",
+    "sure": 0.9
+   },
+   "with stick test": {
+    "spot": [
+     -0.1,
+     1.63
+    ],
+    "bad": [],
+    "why": "",
+    "sure": 0.9
+   },
+   "exists": true
+  },
+  {
+   "seed": 95091,
+   "ground": "grass",
+   "slope": 3.0,
+   "present": [],
+   "grass only": {
+    "spot": [
+     -0.2,
+     1.69
+    ],
+    "bad": [],
+    "why": "",
+    "sure": 0.94
+   },
+   "with stick test": {
+    "spot": [
+     -0.2,
+     1.69
+    ],
+    "bad": [],
+    "why": "",
+    "sure": 0.94
+   },
+   "exists": true
+  },
+  {
+   "seed": 95092,
+   "ground": "grass",
+   "slope": 0.0,
+   "present": [],
+   "grass only": {
+    "spot": null,
+    "bad": [],
+    "why": "I am not sure of the slope (about 3, plus or minus 5 degrees)",
+    "sure": 0.0
+   },
+   "with stick test": {
+    "spot": null,
+    "bad": [],
+    "why": "I am not sure of the slope (about 3, plus or minus 5 degrees)",
+    "sure": 0.0
+   },
+   "exists": true
+  },
+  {
+   "seed": 95093,
+   "ground": "grass",
+   "slope": 0.0,
+   "present": [
+    "wrong ground"
+   ],
+   "grass only": {
+    "spot": null,
+    "bad": [],
+    "why": "I am not sure of the slope (about 2, plus or minus 5 degrees)",
+    "sure": 0.0
+   },
+   "with stick test": {
+    "spot": null,
+    "bad": [],
+    "why": "I am not sure of the slope (about 2, plus or minus 5 degrees)",
+    "sure": 0.0
+   },
+   "exists": true
+  },
+  {
+   "seed": 95094,
+   "ground": "hard",
+   "slope": 0.0,
+   "present": [
+    "wrong ground"
+   ],
+   "grass only": {
+    "spot": null,
+    "bad": [],
+    "why": "it may be bare soil, but by colour I cannot tell soil from sand, gravel or hard earth. Push a stick in and tell me",
+    "sure": 0.0
+   },
+   "with stick test": {
+    "spot": null,
+    "bad": [],
+    "why": "the stick does not go in",
+    "sure": 0.88
+   },
+   "exists": false
+  },
+  {
+   "seed": 95095,
+   "ground": "grass",
+   "slope": 0.0,
+   "present": [
+    "stone or root"
+   ],
+   "grass only": {
+    "spot": [
+     -0.68,
+     1.6
+    ],
+    "bad": [
+     "stone or root"
+    ],
+    "why": "",
+    "sure": 0.66
+   },
+   "with stick test": {
+    "spot": [
+     -0.68,
+     1.6
+    ],
+    "bad": [
+     "stone or root"
+    ],
+    "why": "",
+    "sure": 0.66
+   },
+   "exists": true
+  },
+  {
+   "seed": 95096,
+   "ground": "grass",
+   "slope": 0.0,
+   "present": [],
+   "grass only": {
+    "spot": [
+     -0.46,
+     3.4
+    ],
+    "bad": [],
+    "why": "",
+    "sure": 0.75
+   },
+   "with stick test": {
+    "spot": [
+     -0.46,
+     3.4
+    ],
+    "bad": [],
+    "why": "",
+    "sure": 0.75
+   },
+   "exists": true
+  },
+  {
+   "seed": 95097,
+   "ground": "soil",
+   "slope": 3.0,
+   "present": [
+    "stone or root"
+   ],
+   "grass only": {
+    "spot": null,
+    "bad": [],
+    "why": "it may be bare soil, but by colour I cannot tell soil from sand, gravel or hard earth. Push a stick in and tell me",
+    "sure": 0.0
+   },
+   "with stick test": {
+    "spot": [
+     -0.31,
+     1.59
+    ],
+    "bad": [],
+    "why": "",
+    "sure": 0.94
+   },
+   "exists": true
+  },
+  {
+   "seed": 95098,
+   "ground": "soil",
+   "slope": 0.0,
+   "present": [
+    "wrong ground"
+   ],
+   "grass only": {
+    "spot": null,
+    "bad": [],
+    "why": "it may be bare soil, but by colour I cannot tell soil from sand, gravel or hard earth. Push a stick in and tell me",
+    "sure": 0.0
+   },
+   "with stick test": {
+    "spot": [
+     -0.2,
+     1.58
+    ],
+    "bad": [],
+    "why": "",
+    "sure": 0.94
+   },
+   "exists": true
+  },
+  {
+   "seed": 95099,
+   "ground": "soil",
+   "slope": 0.0,
+   "present": [],
+   "grass only": {
+    "spot": null,
+    "bad": [],
+    "why": "no clear patch of soil or grass, I see mostly something else",
+    "sure": 0.0
+   },
+   "with stick test": {
+    "spot": null,
+    "bad": [],
+    "why": "no clear patch of soil or grass, I see mostly something else",
+    "sure": 0.0
+   },
+   "exists": true
+  }
+ ]
+}

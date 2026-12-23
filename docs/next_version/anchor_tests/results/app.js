@@ -1,8 +1,25 @@
-const $ = id => document.getElementById(id), KEY = "garden_pulls_v1", names = Object.keys(PIECES);
-let S = {rows: [], soil: "settled soil", set: ["thick stick", "long screw"], way: "level"}, real = null, end = "out", editing = null, sure = "", canStore = true;
-try { const t = localStorage.getItem(KEY); if (t) S = Object.assign(S, JSON.parse(t)); localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { canStore = false; }
-const keep = () => { if (real) return; try { localStorage.setItem(KEY, JSON.stringify(S)); canStore = true; } catch (e) { canStore = false; } store(); };
-const store = () => { $("store").textContent = real ? "Practice numbers are not kept." : canStore ? "Everything you save stays in this browser, also without internet." : "THIS BROWSER CANNOT KEEP YOUR NUMBERS. Save the table before you close the page."; };
+const $ = id => document.getElementById(id), KEY = "garden_pulls_v1", names = Object.keys(ALL);
+let S = {n: 0, rows: [], soil: "settled soil", set: ["thick stick", "long screw"], way: "level"}, real = null, end = "out", editing = null, sure = "", kept = "wait";
+// The pulls are kept twice, in localStorage and in IndexedDB. Reason: after some reloads of a file on the phone localStorage says "empty" for the whole visit,
+// although the numbers are there (seen in 1 of 5 to 1 of 10 fast reloads, browser_test.js). So: read both, take the newer one (n counts the saves), and NEVER write at the start.
+const openDb = () => new Promise((y, n) => { const q = indexedDB.open(KEY, 1); q.onupgradeneeded = () => q.result.createObjectStore("s"); q.onsuccess = () => y(q.result); q.onerror = q.onblocked = () => n(q.error); });
+const inDb = async f => { const d = await openDb(); try { return await new Promise((y, n) => { const t = d.transaction("s", "readwrite"); let r; f(t.objectStore("s"), v => r = v); t.oncomplete = () => y(r); t.onerror = t.onabort = () => n(t.error); }); } finally { d.close(); } };
+const soon = (p, ms = 3000) => Promise.race([p, new Promise((_, n) => setTimeout(() => n(new Error("slow")), ms))]);
+async function fetchKept() {
+  let a = null, b = null; try { a = JSON.parse(localStorage.getItem(KEY)); } catch (e) { } try { b = await soon(inDb((s, back) => { const q = s.get("a"); q.onsuccess = () => back(q.result && JSON.parse(q.result)); })); } catch (e) { }
+  return [a, b].filter(x => x && Array.isArray(x.rows)).sort((x, y) => (y.n || 0) - (x.n || 0))[0] || null;
+}
+let line = Promise.resolve();                                     // one save after the other
+function keep() {
+  if (real) return; const was = S.n || 0; S.n = was + 1; const t = JSON.stringify(S); kept = "wait"; store();
+  line = line.then(async () => {
+    let ok = false, twice = false;
+    try { twice = await soon(inDb((s, back) => { const q = s.get("a"); q.onsuccess = () => { const o = q.result ? JSON.parse(q.result).n || 0 : 0; if (o > was) back(true); else { s.put(t, "a"); back(false); } }; })); ok = !twice; } catch (e) { }
+    if (!twice) try { localStorage.setItem(KEY, t); ok = ok || localStorage.getItem(KEY) === t; } catch (e) { }
+    kept = twice ? "twice" : ok ? "yes" : "no"; store();
+  });
+}
+const store = () => { const n = S.rows.length; $("store").textContent = real ? "Practice numbers are not kept." : kept === "twice" ? "THIS PAGE IS OPEN TWICE. Your last change is NOT kept. Close the other one, load this page again and type it again." : kept === "no" ? "THIS BROWSER CANNOT KEEP YOUR NUMBERS. Save the table before you close the page." : kept === "wait" ? "Saving ..." : n ? `${n} pulls are kept in this browser, also without internet.` : "No pulls here yet. What you save stays in this browser, also without internet."; $("store").style.fontWeight = kept === "no" || kept === "twice" ? 700 : 400; };
 const part = way => S.rows.filter(r => r.way === way);
 function parsed(way, but) { const o = []; for (const r of part(way)) { if (r === but) continue; const q = {...r}; if (!wrong(q, o)) o.push(q.ok); } return o; }
 const say = (t, bad) => { $("msg").hidden = !t; $("msg").textContent = t || ""; $("msg").className = "msg" + (bad ? " bad" : ""); };
@@ -22,7 +39,7 @@ function form() {
   $("next").textContent = (editing ? "Change: " : "Next: ") + `round ${$("round").value}, ${p}` + (S.way === "up" ? ", straight up" : ""); $("lateBox").hidden = !late(p) || S.way === "up"; $("kgl").textContent = (S.way === "up" ? "Highest kg" : "Highest kg in the first 5 cm") + (bad ? " (may stay empty)" : `. Stop at ${STOP[p]} kg`); $("save").textContent = editing ? "Save the change" : "Save this pull";
 }
 function doubt(r) {                                               // allowed, but it looks like a slip of the finger: ask once
-  if (!good(r) || r.way === "up") return ""; const v = late(r.piece) && r.ok.kg ? r.ok.kg : r.ok.first, stop = STOP[r.piece], o = parsed("level", editing).filter(p => p.soil === r.soil && p.piece === r.piece && good(p)).map(p => p.kg), q = P.pieces[PIECES[r.piece]][SOILS[r.soil]];
+  if (!good(r) || r.way === "up") return ""; const v = late(r.piece) && r.ok.kg ? r.ok.kg : r.ok.first, stop = STOP[r.piece], o = parsed("level", editing).filter(p => p.soil === r.soil && p.piece === r.piece && good(p)).map(p => p.kg), q = P.pieces[ALL[r.piece]][SOILS[r.soil]];
   if (r.end === "out" && v > stop * 1.05) return `${v} kg is over the stop number ${stop} of this piece.`;
   if (r.end === "limit" && v < stop * .9) return `"limit" means you stopped at ${stop} kg, but you typed ${v}.`;
   if (o.length >= 2) { const m = median(o); if (m > 0 && v > 0 && (v > 2.5 * m || v < m / 2.5)) return `${v} kg is far from your other pulls of the ${r.piece} (middle ${f2(m)} kg).`; }
@@ -30,7 +47,7 @@ function doubt(r) {                                               // allowed, bu
   return "";
 }
 $("f").onsubmit = e => {
-  e.preventDefault(); const t = id => $(id).value.trim(), piece = $("piece").value, r = {way: S.way, soil: editing ? editing.soil : S.soil, round: t("round"), piece, kg_first_5cm: t("kg").replace(",", "."), kg_60_to_120cm: late(piece) && S.way === "level" ? t("late").replace(",", ".") : end === "out" && t("kg") ? "0" : "", end, note: t("note")}; if (real) r.note = "INVENTED " + r.note.replace(/^INVENTED ?/, "");
+  e.preventDefault(); if (!document.body.dataset.ready) return; const t = id => $(id).value.trim(), piece = $("piece").value, r = {way: S.way, soil: editing ? editing.soil : S.soil, round: t("round"), piece, kg_first_5cm: t("kg").replace(",", "."), kg_60_to_120cm: late(piece) && S.way === "level" ? t("late").replace(",", ".") : end === "out" && t("kg") ? "0" : "", end, note: t("note")}; if (real) r.note = "INVENTED " + r.note.replace(/^INVENTED ?/, "");
   const w = wrong(r, parsed(S.way, editing)); if (w) { say(w[0].toUpperCase() + w.slice(1) + ".", true); return; }
   const d = doubt(r), k = JSON.stringify([r.round, r.piece, r.kg_first_5cm, r.kg_60_to_120cm, r.end]); if (d && sure !== k) { sure = k; say(d + " A typing mistake? Correct it. Is it right? Press save again."); return; }
   delete r.ok; if (editing) S.rows[S.rows.indexOf(editing)] = r; else S.rows.push(r); keep(); fresh(); say(""); $("kg").focus({preventScroll: true});
@@ -67,4 +84,9 @@ $("practice").onclick = () => {
   for (let i = 1; i <= 12; i++) { const g = bell() * .2; for (const [n, m] of [["thick stick", 5], ["long screw", 4.8]]) S.rows.push({way: "level", soil: S.soil, round: String(i), piece: n, kg_first_5cm: f2(m * Math.exp(g + bell() * .3)), kg_60_to_120cm: "0", end: "out", note: "INVENTED"}); }
   $("inv").hidden = false; $("practice").textContent = "End the practice, back to my own numbers"; fresh(); scrollTo(0, 0);
 };
-$("piece").replaceChildren(...names.map(n => new Option(n, n))); fresh();
+$("piece").replaceChildren(...names.map(n => new Option(n, n)));
+(async () => {
+  const o = await fetchKept(); if (o) S = Object.assign(S, o); kept = "yes";
+  if (!o) { let can = false; try { await soon(inDb(s => s.put("1", "try"))); can = true; } catch (e) { } try { localStorage.setItem(KEY + "_try", "1"); can = can || localStorage.getItem(KEY + "_try") === "1"; } catch (e) { } if (!can) kept = "no"; }
+  document.body.dataset.ready = "1"; fresh();
+})();

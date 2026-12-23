@@ -345,7 +345,7 @@ The most important number, and the least certain. The simple school picture: a d
 | freshly dug garden bed | 2 kPa, 12.5 kN/m³, 28° | 19 N | **17 N** | 10 to 28 N |
 | dry sand | 0 kPa, 16 kN/m³, 32° | 8 N | **6 N** | 3 to 14 N |
 
-**The better sum** does two things more. It looks at the whole wedge of soil that the leaning drill has to push up and out. And it balances the whole dart. The line pulls 18 mm above the ground, the drills hold about 25 mm below it: 38 N x 0.043 m = 1.6 N m tip the **nose up**. When the nose rises, the drills come out a little and hold less. In this sum that ends the hold in every soil, not a broken part. A second sum says that the soil gives way first. The last column comes from 200 made up soils of each kind, and is a little wider still, because the formulas are not exact.
+**True only if the drills get in.** Two sums give 0 to 50 % for ordinary garden soil with a gentle pull; a ten minute test by hand decides. **The better sum** does two things more. It looks at the whole wedge of soil that the leaning drill has to push up and out. And it balances the whole dart. The line pulls 18 mm above the ground, the drills hold about 25 mm below it: 38 N x 0.043 m = 1.6 N m tip the **nose up**. When the nose rises, the drills come out a little and hold less. In this sum that ends the hold in every soil, not a broken part. A second sum says that the soil gives way first. The last column comes from 200 made up soils of each kind, and is a little wider still, because the formulas are not exact.
 
 **The simulation is no help here, and this is the best lesson of the project.** Older papers say 49 N in loam and 17 N in dry sand "from the simulation". But the simulation had been **told** that one drill holds 25 N in loam and 7 N in sand. Two drills and a rubbing belly, and out come 49 and 17. Nobody found a source for the 25 and the 7. A simulation gives back what you put in. Only a pull test with a luggage scale can settle this number.
 
@@ -393,9 +393,9 @@ Early experiments with ropes and small reels by hand. Small prints of dart and l
 
 ### A simulation gives back what you put in
 
-![How the old 49 N came about. Nothing about the soil was found out here.](fig/echo.png "140 mm")
+![How the old 49 N came about. Nothing about the soil was found out here.](fig/echo.png "118 mm")
 
-The 49 N stood in the project's papers like a result. It was a guess that had gone round in a circle. A new sum that did not use the simulation gave 38 N, and 17 N for a freshly dug bed. So ask of every number: **was this put in, or did it come out?** The simulation of the tow did show something: the dart does not roll over and its arm motor carries nothing. It showed nothing about the strength of soil.
+The 49 N stood in the project's papers like a result. It was a guess that had gone round in a circle. A new sum that did not use the simulation gave 38 N, and 17 N for a dug bed (if the drills get in). So ask of every number: **was this put in, or did it come out?** The simulation of the tow did show something: the dart does not roll over and its arm motor carries nothing. It showed nothing about the strength of soil.
 
 ### What is weak
 
@@ -412,18 +412,16 @@ What helps, by the same sums: turn the wheels slowly while winching (how much it
 
 ### Others were there before
 
-In 2025 a university team working with NASA showed a small rover with a spring launcher, a plough anchor of 250 g on a line and a winch. It pulls itself up and can throw again. They **measured** 75 N on average in dry beach sand (five pulls, 58 to 90 N, the highest force of each, after 60 cm of dragging). We only calculate 3 to 14 N there. In dry sand theirs is far better, and their launcher weighs 0.543 kg. An older project in the US had an anchor that is thrown, stands up and drills itself in. NASA has also studied thrown anchors for the Moon. So never say "first" or "nobody has done this". Name the 2025 work before a judge does.
+In 2025 a university team working with NASA showed a small rover with a spring launcher, a plough anchor of 250 g on a line and a winch. It pulls itself up and can throw again. They **measured** 75 N on average in dry beach sand (five pulls, 58 to 90 N, the highest force of each, after 60 cm of dragging). We only calculate 3 to 14 N there. In dry sand theirs is far better, and their launcher weighs 0.543 kg. An older project in the US had an anchor that is thrown, stands up and drills itself in. A patent of 1974 has a rocket thrown anchor that rights itself, for armoured vehicles. So never say "first" or "nobody has done this". Name the 2025 work before a judge does.
 
-What a web search did not show in one machine: an anchor that screws itself in, is checked with a test pull, screws itself out and is wound home, with one motor for drawing, shooting and winding. A search is not a proof.
-
-**Read before a judge asks:** [AGAINST.md](AGAINST.md), the strongest argument against this machine.
+What a web search did not show in one machine: an anchor that screws itself in, is checked with a test pull, screws itself out and is wound home, with one motor for drawing, shooting and winding. A search is not a proof. **Read before a judge asks:** [AGAINST.md](AGAINST.md), the strongest argument against this machine.
 
 ### How to talk about it
 
 - Say **"in our model"** or **"designed for"**. Do not say "it holds" or "it flies".
 - Give the number, then the doubt, then the test that will settle it.
 - When you do not know: say so, and say how you would find out.
-- An old paper of the project promised 1000 N, more than 20 times too much. If a judge has seen it, say what you learned.
+- An old paper of the project promised 1000 N, over 20 times too much. Say what you learned.
 - When asked about the AI: tell what it did, what you decided against it, and what you found with your own hands. Have one example ready with a date.
 
 
@@ -553,8 +551,8 @@ Short on purpose. Yours should be longer and in your own words.
 **Level 3**
 
 39. From the motor's current: about 15 N for each ampere above 1.5 A. It has to be set with a luggage scale first.
-40. It was put in: 25 N for each drill, two drills, a bit of rubbing. The simulation gave it back. A sum about the soil itself gives 38 N, likely 20 to 60 N.
-41. Not very, a factor of 1.5 up or down. Our sums disagree about what gives way first: in one the nose tips up, in another the soil breaks. A film of the pull decides.
+40. It was put in: 25 N for each drill, two drills, a bit of rubbing. The simulation gave it back. A sum about the soil itself gives 38 N, likely 20 to 60 N, if the drills get in at all.
+41. Not very. The drills may not even get in. If they do: a factor of 1.5 up or down. Our sums disagree about what gives way first: in one the nose tips up, in another the soil breaks. A film of the pull decides.
 42. It needs about 40 N only for itself, more than we expect to hold. It must get lighter, or the wheels must help.
 43. Theirs is measured, lighter and far better in dry sand. Ours screws itself in and out, needs one motor for all, and is meant for soil that sticks together.
 44. About 330 N. No, that is more than six times what the program allows.

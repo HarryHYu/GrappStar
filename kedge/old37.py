@@ -7,7 +7,7 @@ from reportlab.pdfgen import canvas
 HERE = os.path.dirname(os.path.abspath(__file__)); PK = f"{HERE}/pack_v37"
 # sheet -> (the line, words that a page must have to get it (the first page always does), mm from the left, mm from the top)
 PDFS = {"KEDGE_v37_run_sheet.pdf": ("OLD. For wires and battery cells use KEDGE_round10_run_sheet.pdf (folder pack_v38).", "", 18, 8),
-        "KEDGE_v37_build_in_pictures.pdf": ("First and second build: this sheet. Third build (wires, battery): KEDGE_round10_build_in_pictures.pdf.", "Sockets and capacitor (|Battery cells and their soft", 18, 8),
+        "KEDGE_v37_build_in_pictures.pdf": ("The right sheet for the first and second build. Steps 1 and 5 may be missing: they are for the third build.", "Sockets and capacitor (|Battery cells and their soft", 18, 8),
         "KEDGE_v37_wire_cutting_sheet.pdf": ("OLD. Use KEDGE_round10_wire_cutting_sheet.pdf (folder pack_v38).", "", 118, 13)}
 BAR = '<p style="margin:0;padding:10px 16px;background:#ffbf00;color:#000;font-weight:700">This page is old. <a style="color:#000" href="../pack_v38/wire_guide.html">Use the new one.</a></p>'
 def stamp(fn, line, only, x, y):

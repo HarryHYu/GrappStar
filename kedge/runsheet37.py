@@ -1,6 +1,8 @@
 """KEDGE v37 build-day run sheet PDF (plain black, Arial-metric font, for a first build).  python3 runsheet37.py out37 pack_v37
 The fit test and the printing (sections 0, 0a and 1) stand at the end: whoever holds the printed plate starts at section 2."""
 import json, sys, os, math
+from reportlab import rl_config as _rl
+_rl.invariant = 1    # no build time in the PDF: the same text makes the same file, so two branches do not clash
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.units import mm
 from reportlab.lib.styles import ParagraphStyle

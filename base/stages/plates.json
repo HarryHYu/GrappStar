@@ -458,15 +458,15 @@
  "4": {
   "4a_deck_big": {
    "material": "PLA",
-   "time_h": 10.05,
-   "grams": 558.2,
+   "time_h": 10.2,
+   "grams": 564.5,
    "infill": "100 %",
    "layer": "0.2 mm",
    "brim": false,
    "supports": false,
    "low": {
-    "time_h": 6.78,
-    "grams": 296.6,
+    "time_h": 6.88,
+    "grams": 300.1,
     "walls": 6,
     "infill": "30 %",
     "pattern": "cubic",
@@ -477,7 +477,7 @@
     {
      "name": "frame_deck_1",
      "qty": 1,
-     "volume_mm3": 449601.5,
+     "volume_mm3": 454643.1,
      "model": [
       "frame_deck_1"
      ]
@@ -493,13 +493,13 @@
    "brim": true,
    "supports": false,
    "low": {
-    "time_h": 13.53,
-    "grams": 374.1,
-    "walls": 4,
+    "time_h": 14.97,
+    "grams": 451.4,
+    "walls": 6,
     "infill": "30 %",
     "pattern": "cubic",
     "only": null,
-    "sf": 2.6
+    "sf": 3.7
    },
    "items": [
     {
@@ -522,28 +522,28 @@
   },
   "4c_deck_small_and_tools": {
    "material": "PLA",
-   "time_h": 10.74,
-   "grams": 493.4,
+   "time_h": 10.89,
+   "grams": 499.7,
    "infill": "100 %",
    "layer": "0.2 mm",
    "brim": false,
    "supports": false,
    "low": {
-    "time_h": 9.99,
-    "grams": 435.4,
+    "time_h": 10.08,
+    "grams": 438.8,
     "walls": 6,
     "infill": "30 %",
     "pattern": "cubic",
     "only": [
      "frame_deck_2"
     ],
-    "sf": 2.1
+    "sf": 2.3
    },
    "items": [
     {
      "name": "frame_deck_2",
      "qty": 1,
-     "volume_mm3": 111713.6,
+     "volume_mm3": 116745.9,
      "model": [
       "frame_deck_2"
      ]
@@ -601,26 +601,17 @@
   },
   "4d_side_left": {
    "material": "PLA",
-   "time_h": 4.85,
-   "grams": 217.8,
+   "time_h": 5.1,
+   "grams": 234.0,
    "infill": "100 %",
    "layer": "0.2 mm",
    "brim": false,
    "supports": false,
-   "low": {
-    "time_h": 3.48,
-    "grams": 127.1,
-    "walls": 4,
-    "infill": "30 %",
-    "pattern": "cubic",
-    "only": null,
-    "sf": 2.8
-   },
    "items": [
     {
      "name": "launch_side_l",
      "qty": 1,
-     "volume_mm3": 174196.0,
+     "volume_mm3": 187324.7,
      "model": [
       "launch_side_l"
      ]
@@ -629,26 +620,17 @@
   },
   "4e_side_right": {
    "material": "PLA",
-   "time_h": 4.63,
-   "grams": 203.6,
+   "time_h": 4.88,
+   "grams": 219.8,
    "infill": "100 %",
    "layer": "0.2 mm",
    "brim": false,
    "supports": false,
-   "low": {
-    "time_h": 3.35,
-    "grams": 120.4,
-    "walls": 4,
-    "infill": "30 %",
-    "pattern": "cubic",
-    "only": null,
-    "sf": 2.8
-   },
    "items": [
     {
      "name": "launch_side_r",
      "qty": 1,
-     "volume_mm3": 162779.9,
+     "volume_mm3": 175908.3,
      "model": [
       "launch_side_r"
      ]
@@ -657,8 +639,8 @@
   },
   "4f_moving_try": {
    "material": "PLA",
-   "time_h": 15.58,
-   "grams": 455.8,
+   "time_h": 15.55,
+   "grams": 460.5,
    "infill": "100 %",
    "layer": "0.2 mm",
    "brim": true,
@@ -667,7 +649,7 @@
     {
      "name": "launch_carriage",
      "qty": 1,
-     "volume_mm3": 52274.0,
+     "volume_mm3": 52266.9,
      "model": [
       "launch_carriage"
      ]
@@ -675,7 +657,7 @@
     {
      "name": "launch_carriage_yoke",
      "qty": 1,
-     "volume_mm3": 61473.3,
+     "volume_mm3": 65368.6,
      "model": [
       "launch_carriage_yoke"
      ]
@@ -727,8 +709,8 @@
   },
   "4g_bumpers": {
    "material": "TPU",
-   "time_h": 3.91,
-   "grams": 49.7,
+   "time_h": 3.62,
+   "grams": 45.5,
    "infill": "100 %",
    "layer": "0.2 mm",
    "brim": false,
@@ -737,7 +719,7 @@
     {
      "name": "bumper",
      "qty": 2,
-     "volume_mm3": 19809.8,
+     "volume_mm3": 18454.2,
      "model": [
       "launch_bumper_l",
       "launch_bumper_r"
@@ -747,8 +729,8 @@
   },
   "4h_moving_final": {
    "material": "PPA-CF",
-   "time_h": 19.0,
-   "grams": 441.1,
+   "time_h": 19.05,
+   "grams": 445.6,
    "infill": "100 %",
    "layer": "0.2 mm",
    "brim": true,
@@ -757,7 +739,7 @@
     {
      "name": "launch_carriage",
      "qty": 1,
-     "volume_mm3": 52274.0,
+     "volume_mm3": 52266.9,
      "model": [
       "launch_carriage"
      ]
@@ -765,7 +747,7 @@
     {
      "name": "launch_carriage_yoke",
      "qty": 1,
-     "volume_mm3": 61473.3,
+     "volume_mm3": 65368.6,
      "model": [
       "launch_carriage_yoke"
      ]

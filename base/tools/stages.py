@@ -108,7 +108,7 @@ BRIDGES = {      # parts with short bridges the slicer remarks on, looked at lay
     "frame_deck_2": "the same tunnel as on the big tile",
 }
 SHORT = ("Floating bridge anchors", "Long bridging extrusions")
-OTHER = {}
+OTHER = {("frame_deck_2", "Collapsing overhang"): "the tunnel for the foot again, same shape as on the big tile (layer check 24 Dec: only its ceiling and the 3 mm relief in front, a bridge held on both walls)"}
 
 
 def _build(d, plates, prefix=""):
@@ -124,7 +124,7 @@ def _build(d, plates, prefix=""):
         sl = K.slice_3mf(fn, pl.material, pl.infill, supports=sup, brim=brim)
         assert sl["ok"] and not sl["warnings"], (pl.name, sl)
         for nm, rs in sl["remarks"].items():                # the slicer's remarks: each kind is only accepted with a reason
-            nm = pl.items[0].name if nm == pl.name and len(pl.items) == 1 else nm       # one part alone: the slicer uses the file's name
+            nm = pl.items[0].name if len(pl.items) == 1 and pl.items[0].qty == 1 else nm  # one part alone: the slicer uses the file's name (from the slice cache, maybe another file's)
             for r in rs:
                 ok = (r in ("Low bed adhesion", "Thin fragile part") and brim) or (r in SHORT and nm in BRIDGES) or (nm, r) in OTHER
                 print(f"    slicer about {nm}: {r}" + (" (accepted: " + (BRIDGES[nm] if r in SHORT else OTHER.get((nm, r), "brim")) + ")" if ok else ""))

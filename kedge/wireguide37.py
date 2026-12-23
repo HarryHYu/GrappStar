@@ -145,7 +145,13 @@ def wiring_facts(text=None):
     F[int(m[3])] = {("bms", m[1]), ("mp", m[2])}; F[int(m[5])] = {("mp", m[4]), ("drv1", "GND")}; F[int(m[6])] = {("drv1", "GND"), ("drv2", "GND")}; F[int(m[7])] = {("mp", m[4]), ("xiao", "GND")}; F[int(m[8])] = {("mp", m[4]), ("vtx", "GND")}
     m = need(r"Its (OUT\+) goes through the Schottky diode \(stripe toward the XIAO\) to the XIAO (5V) pad \((\d+), (\d+)\)"); F[int(m[3])] = {("mp", m[1]), ("diode", "plain end")}; F[int(m[4])] = {("diode", "stripe"), ("xiao", m[2])}
     m = need(r"The capacitor .{5,40} sits on the XIAO's side of the diode, XIAO (5V) to GND \((\d+), (\d+); the striped leg is minus\)"); F[int(m[2])] = {("cap", "+"), ("xiao", m[1])}; F[int(m[3])] = {("cap", "-"), ("xiao", "GND")}
+    other = re.findall(r"^\| (\d+) \| (.+?) \| (.+?) \|$", text or read(WIRING), re.M)                 # its table "The other wires, from pad to pad"
+    for n, a, b in other: F[int(n)] = {end_of(a), end_of(b)}
+    assert len(other) == 13, other
     return F, N
+def run_steps():
+    """the step numbers of the run sheet (and of the building pictures, which use the same ones): {name: '4.7'}"""
+    m = re.search(r"^ST = \{k: i \+ 1 for i, k in enumerate\((\[.*?\])\)\}", read(os.path.join(HERE, "runsheet37.py")), re.M | re.S); return {k: f"4.{i + 1}" for i, k in enumerate(ast.literal_eval(m[1]))}
 def dot_facts():
     F = {}
     for a, pa, b, pb, n in re.findall(r"^\s*(\w+):(\w+)(?::\w)?\s*--\s*(\w+):(\w+)(?::\w)?\s*\[.*?label=\"(\d+)\"", read(DOT), re.M):
@@ -194,6 +200,10 @@ def draw_path(D, w):
     if n == 15: P = [p for p in P if p[0] < D["diode"][0] - 6.0] + [[D["diode"][0] - 4.0, D["diode"][1], q5[2]]]
     if w["b"][0] in ("drR", "drL"): s = w["b"][0][-1]; P += [X["slot_" + s], X["armx_" + s], X["term_" + s]]
     return P
+def over_cells(D):
+    """the frame's wires that lie over the place of the cells for more than 5 mm: they must be pushed aside when the cells go in from above"""
+    lay = lambda P: sum(math.dist(a, b) for a, b in zip(P, P[1:]) if 62.2 < a[0] < 136.2 and 62.2 < b[0] < 136.2 and abs(a[1]) < 9.0 and -9 < a[2] < 1.5)
+    return [n for n, w in D["wires"].items() if w["way"] in ("low", "front") and n != 2 and lay(w["path"]) > 5]          # (2 hangs on the thin strip between the cells)
 def compare(D):
     """every place where the papers and programs disagree. (level, text)"""
     out = []; W = D["wires"]; add = lambda lv, t: out.append((lv, t)); F, N = wiring_facts(); G = dot_facts(); eb = D["eb"]
@@ -235,7 +245,13 @@ def compare(D):
         if w["len"] < L + 8: add("MUST", f"wire {n}: cut {w['len']} mm, but its way is {L:.0f} mm and the two ends need 8")
         if w["way"] == "front" and "edge_fR" in w["route"] and "edgeL" in D["way_eb"].get(n, ()): add("NICE", f"wire {n}: the route column says deck 2's RIGHT edge (edge_fR), its note, WIRING.md and the threaded way say the LEFT edge")
         if n == 4 and w["route"][0] == "bms_r" and D["pads"][w["a"]][0] < 80: add("NICE", "wire 4: the route column starts at the battery board's rear end, the pad B- is at its front end (x %.1f)" % D["pads"][w["a"]][0])
-    if D["json"][16].get("pads") is None: add("SHOULD", f"wire 16: the cut list has {W[16]['len']} mm of {W[16]['col']} wire, wires37.py calls it the diode's own lead and gives it no pads. So the list has {len(W)} wires and other papers count {len(W) - 1}")
+    for f in (WIRING, EBUILD):                                                                         # number 16 is the diode's own lead: 48 wires in the list, 47 threaded through the dart
+        if not re.search(rf"{len(W)} wires[.,:] {len(W) - 1} of them", flat(read(f))): add("SHOULD", f"{os.path.relpath(f, ROOT)} does not say that the list has {len(W)} wires and {len(W) - 1} of them run through the dart (16 is the diode's own lead)")
+    ST = run_steps(); tab = dict(re.findall(r"^\| (D\d+(?:(?:,| to) D\d+)?) \| steps? (4\..*?) \(", eb, re.M)); order = list(ST)
+    for d, ks in (("D6", ("contacts", "legn20", "deployn20", "jst")), ("D12", ("cells", "clamps")), ("D13", ("slidein", "joints")), ("D14, D15", ("power",)), ("D7 to D11", ("module",))):
+        say = {f"4.{q}" for a, b in re.findall(r"4\.(\d+)(?: to 4\.(\d+))?", tab.get(d, "")) for q in range(int(a), int(b or a) + 1)}
+        if say != {ST[k] for k in ks}: add("SHOULD", f"ELECTRONICS_BUILD 4.6 sends {d} to the run sheet's {tab.get(d)}; the run sheet has {', '.join(k + ' ' + ST[k] for k in ks)}")
+    if order.index("cells") < order.index("module"): add("SHOULD", "the run sheet still puts the cells in before the two trays are wired and tested; ELECTRONICS_BUILD and this guide put them in after")
     return out
 
 # ------------------------------------------------------------------ 3. the order of work
@@ -247,18 +263,18 @@ PARTS = [
     ("lower", "Lower tray", "D7", LOWER, [25, 26, 27, 28, 29, 30, 31, 32, 9, 10, 18, 19]),
     ("upper", "Upper tray, thin wires", "D8", ("xiao", "drv1", "drv2"), [25, 23, 24, 27, 17, 29, 31, 33, 34, 35, 36, 37, 38]),
     ("power", "Upper tray, power wires", "D9", UPPER, [9, 10, 11, 19, 17, 13, 14, 18, 15, 16]),
-    ("last", "Trays into the frame", "D12", UPPER, [8, 12, 39, 40, 41, 42, 47, 48]),
-    ("drills", "The two drills", "D15", ("drR", "drL"), [43, 44, 45, 46]),
-    ("drills2", "The two drills", "D15", ("drv2",), [43, 45, 44, 46]),
+    ("last", "Trays into the frame", "D13", UPPER, [8, 12, 39, 40, 41, 42, 47, 48]),
+    ("drills", "The two drills", "D16", ("drR", "drL"), [43, 44, 45, 46]),
+    ("drills2", "The two drills", "D16", ("drv2",), [43, 45, 44, 46]),
     ("camera", "Later: the camera", "D7", ("cam", "vtx"), [20, 21, 22]),
 ]
-CELLS_IN = ("lower", "upper", "power", "last", "drills", "drills2", "camera")                          # the cells go in at the end of the frame part (run sheet 4.5)
+CELLS_IN = ("last", "drills", "drills2", "camera")                                                     # the cells go in as late as the parts allow: after the first power on the table (ELECTRONICS_BUILD D12)
 def heading(eb, d):
     """the wire numbers in the heading of step Dn of the electronics guide (D5 has them in its text)"""
     t = re.search(rf"^\*\*{d}\. (.*?)\*\*(.*?)(?=^\*\*D\d+\.|^### )", eb, re.M | re.S); m = re.search(r"\((?:wires )?(\d[\d, to]*)\)", t[1])
     return nums(m[1]) if m else sorted({int(a) for a in re.findall(r"(\d+) (?:red|black)", t[2])})
 THICK = {22: ("thickest", 4), 24: ("medium", 4), 26: ("thin", 3), 28: ("thinnest", 3)}                 # word, mm to strip (ELECTRONICS_BUILD 3.1: 3 for 28 AWG to 4 for 22 AWG)
-SHRINK = ("chg", "loop", "cap", "diode", "drR", "drL")                                                 # joints that get heat shrink (ELECTRONICS_BUILD 3.1, D6, D9, D15)
+SHRINK = ("chg", "loop", "cap", "diode", "drR", "drL")                                                 # joints that get heat shrink (ELECTRONICS_BUILD 3.1)
 FLATPAD = ("xiao", "mp", "bms", "vtx")
 ON = lambda e: e[1].strip()
 def pn(e, short=False):
@@ -316,12 +332,12 @@ def rule(quote, plain):
 def rules():
     q = {}
     q["tug"] = rule("After each solder joint, tug the wire gently. It must not move.", "Pull the wire gently. It must not move.")
-    q["shrink"] = rule("Heat shrink on before you solder, not after.", "Slide a piece of heat shrink on the wire <b>first</b>.")
+    q["shrink"] = rule("Heat shrink on before you solder, not after: on the pins of the two white sockets, the capacitor's legs, the diode and the drill motors' tabs.", "Slide a piece of heat shrink on the wire <b>first</b>.")
     q["pla"] = rule("Keep the iron off the PLA.", "Keep the iron away from printed parts. They melt.")
     q["off"] = rule("Pull the power loop plug (the ON switch in the tail) before you touch any wire, and leave it out until the step says so.", "Loop plug out before you touch any wire. It stays out until a page says so.")
     q["died"] = rule("The first XIAO died from wiring with the battery live.", "The first small computer died because it was wired with the battery on.")
     q["usb"] = rule("USB unplugged while you solder. Never have USB and the power loop plug in at the same time.", "No USB while you solder. Never USB and loop plug at the same time.")
-    q["slp"] = rule("Under 50 ohms means it is tied to the motor supply on this board: do not connect 3V3 to it.", "Only on <b>SLP</b>. Never on VIN: that is the motor supply. First do the SLP test (page &quot;Test the loose boards&quot;). Under 50 ohms: do not solder this wire.")
+    q["slp"] = rule("It must read 10 kilohm or more, or `OL`. Less means it is tied to the motor supply on this board: do not connect 3V3 to it.", "Only on <b>SLP</b>. Never on VIN: that is the motor supply. First do the SLP test (page &quot;Test the loose boards&quot;). Under 10 000 ohms: do not solder this wire.")
     q["vin"] = rule("VIN is the motor supply", "<b>VIN</b> here is the motor supply. Only red wires go to it. Never a wire from the small computer.")
     q["ina"] = rule("the INA219 VIN+ pad (wires 8, 9), INA219 VIN- to DRV#1 VM (10)", "9 on VIN<b>+</b>, 10 on VIN<b>-</b>. Never swapped.")
     q["r100"] = rule("The large resistor must read R100", "The large resistor on this board must say <b>R100</b>. If not: do not use the board.")
@@ -335,7 +351,9 @@ def rules():
     q["cells"] = rule("3-pin charge socket at the tail face, right: bench only, its pins are the bare cells.", "The three pins of the charging socket are joined straight to the cells. When the cells are in, never touch these pins with metal.")
     q["edgeR"] = rule("the deploy motor's wires 39, 40 lie on the RIGHT of the MP1584 (with wire 9)", "Wires 39 and 40 lie on the <b>right</b> of the voltage converter.")
     q["edgeL"] = rule("the leg motor's 41, 42 cross over in front of the deck and lie on its LEFT.", "Wires 41 and 42 cross in front of the upper tray and lie on the <b>left</b> of the voltage converter. Six wires do not fit on one side.")
-    q["probes"] = rule("keep the meter's probes off the BMS and off the 3-pin charge socket", "The cells are in. Keep the probes and the iron away from the battery board and from the 3-pin socket.")
+    q["probes"] = rule("By then the cells are in and the BMS is live: keep the meter's probes off the BMS and off the 3-pin charge socket.", "The cells are in. The <b>battery board</b> and the <b>3-pin socket</b> are <b>live</b>, also with the loop plug out. Keep the probes and the iron away from them.")
+    q["live"] = rule("the BMS and the 3-pin charge socket are live, also with the power loop plug out: tape over both, and touch only the pads you are told to.", "The cells are in: the <b>battery board</b> and the <b>3-pin socket</b> are <b>live</b>, also with the loop plug out. Tape is over both.")
+    q["late"] = rule("The cells go in late: after both decks are wired, metered and powered once on the bench supply.", "The battery cells go in late: only when both trays are wired, tested and were switched on once.")
     q["ant"] = rule("Antenna on the VTX (it can burn out without one).", "Click the small antenna onto the video sender <b>now</b>. Without it, it can burn out.")
     q["d10"] = rule("nothing else; leave it empty on the first build", "D10, D6 and D7 stay empty."); rule("| D6 / D7 | nothing |", "")
     q["empty"] = rule("FLT (or ULT) and VMM stay empty.", "FLT and VMM stay empty.")
@@ -374,11 +392,11 @@ def pathwords(D, w, first):
             L = lambda s_: sum(math.dist(a, b) for a, b in zip(P, P[1:]) if a[1] * s_ > 6.4 and b[1] * s_ > 6.4); t = length(P); tray = "upper" if z[0] else "lower"
             out.append(f"The way: on the {tray} tray" + (", along the <b>left</b> edge." if L(1) > 0.45 * t and tray == "upper" else ", along the <b>right</b> edge." if L(-1) > 0.45 * t and tray == "upper" else ", straight to the next board."))
         if n == 9: out.append("Then across between the voltage converter and the front motor driver, and forward along the <b>right</b> edge of the converter.")
-        if n == 10: out.append("Then across behind the front motor driver to its right row.")
+        if n == 10: out.append("Then straight across the top of the front motor driver to its right row.")
         if n == 18: out.append("Then across between the converter and the front motor driver.")
     elif w["way"] == "low":
         if w["b"][0] in ("chg", "loop"): out.append(f"The way: through the window in the rear wall, then out through the <b>{'right' if w['b'][0] == 'chg' else 'left'}</b> square hole at the tail. Solder the socket on out there. Let it hang.")
-        elif n == 3: out.append("The way: out through the left window in the rear wall, forward to the battery board on the left.")
+        elif n == 3: out.append("The way: out through the left window in the rear wall, forward to the battery board on the left. Later it lies on top of the cells.")
         elif n == 1: out.append("The way: out through the left window in the front wall, to the battery board on the left.")
         else: out.append("The way: to the battery board on the left.")
     elif n == 8: out.append("The way: behind the rear wall to the <b>right</b>, forward beside the cells, up over the front wall. The free end waits there." if first else "It waits at the front wall. Lay it to the front end of the voltage converter.")
@@ -442,11 +460,11 @@ def step_texts(D, S):
         if n in (47, 48) and part == "frame": before.append("The capacitor is still in your hand, not in its cup.")
         if part == "upper" and n == 25: before.append("Both trays sit in the two racks.")
         if part == "power" and n == 9: before.append("The USB test found both sensors.")
-        if part == "last": before.append("Both trays are in the frame. Loop plug is out.")
+        if part == "last": before.append("Both trays are in the frame. Loop plug is out. Tape is over the 3-pin socket and over the battery board's pads.")
         if n == 13: before.append("IN- beeped to OUT- when the converter was still loose.")
         if part == "frame" and n in (1, 2, 3): before.append(f"{DEV[w['a'][0]]['the'].capitalize()} is still in your hand.")
-        if part == "frame" and n in (4, 5, 6, 7, 8): before.append("The battery board is still loose. No cell is in.")
-        if part == "frame" and n == 12: before.append("No cell is in.")
+        if part == "frame" and n in (4, 5, 6, 7, 8): before.append("The battery board is still loose. No cell is in the frame.")
+        if part == "frame" and n == 12: before.append("No cell is in the frame.")
         if part == "drills": before.append("The two tabs are cut to 2 mm and folded flat. Both wires of this motor are pushed down through the round hole on top of the arm.")
         if part == "drills2": before.append(f"The arm sits on its round shaft. Pull the wire in until its pen mark is at the outer edge of the slot.")
         if part == "camera": before.append("Everything else works. Loop plug is out.")
@@ -471,7 +489,8 @@ def step_texts(D, S):
         if n in (39, 40) and part == "last": wn("edgeR")
         if n in (41, 42) and part == "last": wn("edgeL")
         if n == 38: wn("d10")
-        if part == "last": wn("probes")
+        if part == "last": warn.insert(0, Q["live"] + " Touch only " + " and ".join(pn(x["e"]) for x in s["ends"] if x["role"] in ("now", "wait")) + ".")
+        if part == "drills2": wn("probes")
         if any(e["e"][0] == "mp" and e["role"] != "later" for e in s["ends"]): warn.append("Read the word on the board. The drawing may show + and - on the wrong side.")
         if part == "frame" and any(e["e"][0] == "bms" for e in s["ends"]): warn.append("Read the words on the battery board. Its pads in the drawing are taken from the seller's picture, not measured.")
         # solder events: which pads are finished on this page, with which wires
@@ -730,12 +749,13 @@ def stop_pages(D):
     Q = rules(); fw = re.search(r'FW_VERSION = "kedge-dart-v([\d.]+)"', read(LOGIC)).group(1); n_ = len(D["wires"]); T = {}
     pin = lambda k, s: f"pin <b>{k}</b> {s}".strip()
     asleep = "0 volts: the battery board sleeps. Tap &quot;What if&quot; below."
+    OC = ", ".join(map(str, over_cells(D)[:-1])) + f" and {over_cells(D)[-1]}"; ST = run_steps(); c = "of the charging socket"; l = "of the loop socket"
     T["loose"] = dict(title="Test the loose boards", kind="check", s=[
         sec("", "p", ["Do this before you solder anything. A bad board is easy to change now."]),
         sec("Look and measure", "ticks", [
             m_("LOOK", "", "", "The large resistor on the current sensor says <b>R100</b>.", rule("The large resistor must read R100", "Another number: do not use this board.")),
             m_("BEEP", "<b>VIN+</b> on the current sensor", "<b>VIN-</b> on the current sensor", "beep", "That is the large resistor. These two must beep."),
-            m_("OHM", "<b>SLP</b> on motor driver one", "<b>VIN</b> on motor driver one", "10 000 ohms or more, or OL.", rule("Under 50 ohms means it is tied to the motor supply on this board: do not connect 3V3 to it.", "Under 50 ohms: STOP. Then 3.3 volts must never go to this pad. Use another board.")),
+            m_("OHM", "<b>SLP</b> on motor driver one", "<b>VIN</b> on motor driver one", "10 000 ohms or more, or OL.", rule("It must read 10 kilohm or more, or `OL`. Less means it is tied to the motor supply on this board: do not connect 3V3 to it.", "Less: STOP. Then 3.3 volts must never go to this pad. Use another board.")),
             m_("OHM", "<b>SLP</b> on motor driver two", "<b>VIN</b> on motor driver two", "10 000 ohms or more, or OL.", "Do not use beep here. Beep only finds a very low number."),
             m_("BEEP", "<b>VIN</b> on each motor driver", "<b>GND</b> on the same board", "silent", "A short chirp is fine."),
             m_("BEEP", "<b>IN+</b> on the voltage converter", "<b>IN-</b>", "silent", "A short chirp is fine."), m_("BEEP", "<b>OUT+</b> on the voltage converter", "<b>OUT-</b>", "silent", "A short chirp is fine."),
@@ -756,17 +776,21 @@ def stop_pages(D):
     T["spin"] = dict(title="Do the four motors turn?", kind="check", bat="IN for one second", s=[
         sec("Do", "steps", ["Use the helper converter (8.0 volts). Big battery out.", "Clip its OUT+ and OUT- to the two wires of one motor. The drill motors: clip on their two metal tabs.", "Battery in for <b>one second</b>. The motor turns. Battery out.", "The same with the next motor."]),
         sec("Look and measure", "ticks", ["The two small motors with the shaft across turn smoothly.", "The two long drill motors turn smoothly.", m_("OHM", "one tab of a drill motor", "its other tab", "10 to 40 ohms. Never 0.0, never OL.", "Both drill motors."), "Nothing stands more than <b>1.5 mm</b> above the back of the two small motors.", "The big battery is unplugged."])])
-    c = "of the charging socket"; l = "of the loop socket"
-    T["cells"] = dict(title="Before the battery cells go in", kind="stop", s=[
-        off_order(0),
+    T["places"] = dict(title="Sockets, motors and capacitor into their places", kind="check", s=[
+        sec("", "p", [f"No battery cell yet. {Q['late']}"]),
+        sec("Do", "steps", [f"The building pictures show this, steps {ST['legn20']}, {ST['deployn20']} and {ST['jst']}.", "Battery board into its place on the left, standing on its long edge.", "The two small motors into the frame. Their wires go up behind the leg motor's holder and come out on the right. They wait at the front with wires 8 and 12.",
+            "Both white sockets into their square holes, from the tail: pins first, the side with the two slots toward the middle. Push until 1 mm still stands out.", "Capacitor into its round cup. Its two wires go out to the <b>right</b>, past the block with the two round holes, and hang out of the tail.", f"Keep the long place for the cells free. Wires {OC} will lie on top of the cells: for now push them out to the walls."]),
         sec("Measure the frame, no cell is in", "ticks", [m_("BEEP", "the front spring", "<b>B-</b> on the battery board, then " + pin(1, c), "beep"), m_("BEEP", "the thin metal strip", "<b>BM</b> on the battery board, then " + pin(2, c), "beep"), m_("BEEP", "the rear plate", "<b>B+</b> on the battery board, then " + pin(3, c), "beep"),
             m_("BEEP", pin(1, c), pin(2, "") + ", then " + pin(3, ""), "silent"), m_("BEEP", pin(2, c), pin(3, c), "silent"), m_("BEEP", "<b>P+</b> on the battery board", pin(1, l), "beep"), m_("BEEP", pin(2, l), "the free end of wire <b>8</b>", "beep"), m_("BEEP", "<b>P-</b> on the battery board", "the free end of wire <b>12</b>", "beep"),
-            m_("BEEP", pin(1, l), pin(2, l), "silent", "Loop plug out. Now push the plug in: it beeps. Take the plug <b>out</b> again.")]),
-        sec("", "ticks", ["Tape is on the free ends of wire 8 and wire 12.", "The loop plug is <b>out</b> and stays out."]),
-        sec("Now the cells", "steps", ["Battery board into its place on the left. The motors, the cells and the soft clamps: do as the building pictures show, steps 4.3 to 4.7.", "Cell 1: <b>flat end against the spring</b> at the front.", "Then the thin metal strip behind its button. Its tab points up and to the left.", "Cell 2: its button against the rear plate."]),
-        sec("", "warn", [Q["cells"], rule("In the run sheet's order the cells are already in the dart now: keep the meter's probes off the BMS and off the 3-pin charge socket.", "From now on the battery board is always live, also with the loop plug out. No beep test there any more. Only volts, as below.")]),
-        sec("Measure volts, one probe after the other, carefully", "ticks", [m_("VOLT", pin(3, c), pin(1, c), "6.8 to 8.4 volts, no minus sign.", "Under 7.4 volts: charge the cells first.", 1), m_("VOLT", pin(2, c), pin(1, c), "3.4 to 4.2 volts", "", 1), m_("VOLT", pin(3, c), pin(2, c), "3.4 to 4.2 volts", "", 1),
-            m_("VOLT", pin(1, l), "the free end of wire <b>12</b>", "the same as the first number", asleep, 1), m_("VOLT", pin(2, l), "the free end of wire <b>12</b>", "0 volts", "", 1), "Tape is over the opening of the charging socket."])])
+            m_("BEEP", pin(1, l), pin(2, l), "silent", "Loop plug out. Now push the plug in: it beeps. Take the plug <b>out</b> again."), "Tape is on every free wire end: 8, 12, 39 to 42, 47, 48."])])
+    T["cells"] = dict(title="Before the battery cells go in", kind="stop", s=[
+        off_order(0),
+        sec("", "ticks", ["Both trays are wired and tested. They were switched on once, on the table, and all was good.", "The two cells are charged.", "Tape is on the free ends of wire 8 and wire 12.", "The loop plug is <b>out</b> and stays out."]),
+        sec("Once more, no cell is in", "ticks", [m_("BEEP", "the front spring", pin(1, c), "beep"), m_("BEEP", "the thin metal strip", pin(2, c), "beep"), m_("BEEP", "the rear plate", pin(3, c), "beep"), m_("BEEP", pin(1, c), pin(2, "") + ", then " + pin(3, ""), "silent"), m_("BEEP", pin(2, c), pin(3, c), "silent")]),
+        sec("Now the cells", "steps", [f"The building pictures show this, steps {ST['cells']} and {ST['clamps']}.", f"Put tape over the opening of the 3-pin socket. Push wires {OC} out to the walls.", "Cell 1 from above: <b>flat end against the spring</b> at the front.", "Then the thin metal strip behind its button. Its tab points up and to the left.", "Cell 2 from above: its button against the rear plate.", f"The two soft clamps, one on each side. Then lay wires {OC} back on top of the cells, flat, along the walls.", "Tape over the pads of the battery board."]),
+        sec("", "warn", [Q["cells"], rule("From then on the BMS and the 3-pin charge socket are live, also with the power loop plug out", "From now on the battery board is <b>always live</b>, also with the loop plug out. No beep test there any more. Only volts, as below.")]),
+        sec("Measure volts, one probe after the other, carefully", "ticks", [m_("VOLT", pin(3, c), pin(1, c), "6.8 to 8.4 volts, no minus sign.", rule("The pack must read 6.8 to 8.4 V (3.4 to 4.2 V a cell). Under 7.4 V: charge first.", "Take the tape off for this. Under 7.4 volts: charge the cells first."), 1), m_("VOLT", pin(2, c), pin(1, c), "3.4 to 4.2 volts", "", 1), m_("VOLT", pin(3, c), pin(2, c), "3.4 to 4.2 volts", "", 1),
+            m_("VOLT", pin(1, l), "the free end of wire <b>12</b>", "the same as the first number", asleep, 1), m_("VOLT", pin(2, l), "the free end of wire <b>12</b>", "0 volts", "", 1), "Tape is back over the opening of the 3-pin socket.", "Tape is over the pads of the battery board."])])
     T["usb"] = dict(title="USB test: does it find both sensors?", kind="check", usb="IN", s=[
         sec("", "p", ["Only the USB cable gives power here. Nothing else is connected."]),
         sec("Before", "ticks", ["The big battery is unplugged. The trays are not joined to the frame.", m_("BEEP", "<b>3V3</b> on the small computer", "<b>GND</b> on the small computer", "silent", "A short chirp is fine. A steady beep: do not plug USB in."), m_("BEEP", "<b>5V</b> on the small computer", "<b>GND</b> on the small computer", "silent", "A short chirp is fine.")]),
@@ -787,8 +811,8 @@ def stop_pages(D):
         sec("Then", "ticks", ["The big battery is unplugged.", "All clips are off the trays."])])
     T["slide"] = dict(title="Trays into the frame", kind="check", s=[
         off_order(1),
-        sec("Do", "steps", ["Pull the two racks off at the nose end.", "Lay the frame's own wires forward, out of the way: 8, 12 and the four motor wires. The two capacitor wires hang out of the tail on the right.", "Push both trays in from the tail, together. The building pictures show it, step 4.9.", "No wire is pinched under a tray."]),
-        sec("", "warn", [Q["probes"], "Tape stays over the opening of the charging socket."]), sec("", "ticks", ["Both trays are in. No wire is pinched."])])
+        sec("Do", "steps", ["Pull the two racks off at the nose end.", "Lay the frame's own wires forward, out of the way: 8, 12 and the four motor wires. The two capacitor wires hang out of the tail on the right.", f"Push both trays in from the tail, together. The building pictures show it, step {ST['slidein']}.", "No wire is pinched under a tray."]),
+        sec("", "warn", [Q["probes"], "Tape stays over the opening of the 3-pin socket and over the battery board's pads."]), sec("", "ticks", ["Both trays are in. No wire is pinched."])])
     T["meter"] = dict(title="Before the loop plug goes in for the first time", kind="stop", s=[
         off_order(1),
         sec("", "warn", [Q["probes"]]),
@@ -803,12 +827,12 @@ def stop_pages(D):
         sec("", "p", ["Go on only when every tick on the page before is set."]),
         sec("USB test first, loop plug out", "ticks", [rule("USB only, power loop plug out: the cable goes straight into the XIAO.", "USB cable in. Type <b>z</b>: it writes <b>0x40</b> and <b>0x4a</b> (or 0x4b)."), "USB cable <b>out</b>."]),
         sec("Do", "steps", [rule("Insert the power loop plug, a finger on the white socket (the tail cover holds it later, not yet; the same when you pull the plug).", "Hold the white loop socket with two fingers. Push the loop plug in."), rule("Nothing moves, nothing gets warm.", "Wait 30 seconds. Nothing moves. Nothing gets warm. If something does: loop plug out."), "Phone: join the WiFi <b>KEDGE</b>, open <b>http://192.168.4.1</b>."]),
-        sec("Look", "ticks", [rule("The status must show `IDLE`, `INA219 ok`, `BNO085 ok`, rail about 7 to 8.4 V, and `battery ok`", "The page shows <b>IDLE</b>, <b>INA219 ok</b>, <b>BNO085 ok</b>, <b>battery ok</b>, and a rail of about 7 to 8.4 volts.")]),
+        sec("Look", "ticks", [rule("The status must show `IDLE`, `INA219 ok`, `BNO085 ok`, rail 6.8 to 8.4 V, and `battery ok` (under 7.4 V", "The page shows <b>IDLE</b>, <b>INA219 ok</b>, <b>BNO085 ok</b>, <b>battery ok</b>, and a rail of 6.8 to 8.4 volts. Under 7.4 volts: charge first.")]),
         sec("Which way do the two small motors turn?", "steps", ["Keep a finger on top of the lowering motor while it runs. It must stay down in its pocket.", "Put a pen dot on each shaft end. Look at them from the dart's <b>left</b> side."]),
         sec("", "ticks", [rule("key `1` turns the deploy stub **anticlockwise** (the drills swing down)", "Hold key <b>1</b> for one second: the shaft of the lowering motor turns <b>anticlockwise</b>."), rule("key `2` turns the leg stub **clockwise** (the leg lifts off the tail and goes over the nose).", "Hold key <b>2</b> for one second: the shaft of the leg motor turns <b>clockwise</b>."), "Loop plug <b>out</b>, with two fingers on the white socket."]),
         sec("", "warn", [rule("Wrong way round: battery unplugged, swap that motor's two wires at its driver (39 / 40, or 41 / 42).", "Wrong way round? Loop plug out. Swap that motor's two wires at the front motor driver: 39 with 40, or 41 with 42. Then test again.")])])
     T["shafts"] = dict(title="Get ready for the drills", kind="check", plug="IN, then OUT", s=[
-        sec("Do", "steps", ["The building pictures show this, steps 4.12 to 4.15.", "Loop plug in. Tap key <b>1</b> until the flat sides of the lowering motor's shaft ends look straight up. Tap key <b>2</b> until the leg motor's flat sides look about up.", "Loop plug <b>out</b>. Then the two round shafts.", "On both drill motors: put a pen dot on the tab of the <b>old red wire</b>. Melt the old wires off. Cut both tabs to 2 mm and fold them flat.", "Push the two new wires of each motor down through the round hole on top of the arm <b>before</b> you solder them."]),
+        sec("Do", "steps", [f"The building pictures show this, steps {ST['flats']} to {ST['pods']}.", "Loop plug in. Tap key <b>1</b> until the flat sides of the lowering motor's shaft ends look straight up. Tap key <b>2</b> until the leg motor's flat sides look about up.", "Loop plug <b>out</b>. Then the two round shafts.", "On both drill motors: put a pen dot on the tab of the <b>old red wire</b>. Melt the old wires off. Cut both tabs to 2 mm and fold them flat.", "Push the two new wires of each motor down through the round hole on top of the arm <b>before</b> you solder them."]),
         sec("", "ticks", ["The loop plug is <b>out</b>.", "I know which arm is left and which is right (the left one has <b>one</b> small dimple, the right one <b>two</b>)."])])
     T["drilltest"] = dict(title="Before the drills run for the first time", kind="stop", s=[
         off_order(1),
@@ -817,7 +841,7 @@ def stop_pages(D):
         sec("Look", "ticks", [rule("the **LEFT screw turns anticlockwise, the RIGHT screw clockwise**.", "The <b>left</b> drill turns <b>anticlockwise</b>, the <b>right</b> drill <b>clockwise</b>."), "Loop plug <b>out</b>."]),
         sec("", "warn", [rule("Both wrong: battery unplugged, swap the two thin wires at DRV#2 AIN1 and AIN2 (37, 38).", "Both wrong: loop plug out, swap wires 37 and 38 at the rear motor driver."), rule("Only one wrong: battery unplugged, swap that drill's own two wires at AOUT1 / AOUT2.", "Only one wrong: loop plug out, swap the two wires of that drill at AOUT1 and AOUT2.")])])
     T["end"] = dict(title="The wiring is done", kind="check", s=[
-        sec("", "p", [f"All wires but the three of the camera are in ({n_ - 3} of {n_}).", "Go on with the building pictures, step 4.16: lid, covers, line, tail cover, leg, nose."]),
+        sec("", "p", [f"All wires but the three of the camera are in ({n_ - 3} of {n_}).", f"Go on with the building pictures, step {ST['lid']}: lid, covers, line, tail cover, leg, nose."]),
         sec("Before the covers go on", "ticks", ["The loop plug is out. USB is out.", "No wire lies where a cover slides.", "The two capacitor wires do not lie under the edge of the tail cover.", "Tape is over the opening of the charging socket."])])
     T["cam0"] = dict(title="Later: the camera", kind="check", s=[
         sec("", "p", ["Leave the three camera wires out on the first build. Do them when everything else works. For this the trays must come out of the frame again."]),
@@ -828,15 +852,15 @@ def stop_pages(D):
     return T
 INTRO = {   # what a part of the work is about, before its first wire
     "motors": ("The two small motors with the shaft across get their wires while they lie on the table.", ["Put a pen dot on the tab of the <b>old red wire</b>. Then melt the old wires off.", "Cut both tabs to about 2 mm. Bend them flat on the motor's back, pointing <b>outward</b>, away from the little round bump.", "Stick tape on each motor: one is the <b>lowering motor</b>, the other the <b>leg motor</b>."]),
-    "frame": ("Battery board, sockets, metal contacts and capacitor. No battery cell is in. Some parts are soldered in your hand, before they go into the frame.", ["No cell is in the frame.", "The battery board lies loose on the left side.", "The three metal contacts are still in your hand."]),
+    "frame": ("Battery board, sockets, metal contacts and capacitor. The battery cells stay out: nothing here is live. Some parts are soldered in your hand, before they go into the frame.", ["No cell is in the frame.", "The battery board lies loose on the left side.", "The three metal contacts are still in your hand."]),
     "lower": ("The three boards of the lower tray. Work on the table, not in the frame.", ["The current sensor's green screw block is off.", "Each board lies between its four corner marks on the lower tray, with a small loop of thin tape under it. Nothing sticks out over the long edges.", "The antenna is clicked onto the video sender."]),
     "upper": ("Now the thin wires between the two trays. The trays stand in the two racks, one over the other.", ["Both trays sit in the racks. The voltage converter is in front, the small computer at the tail with its USB socket pointing out.", "The free wire ends come up through the windows of the upper tray."]),
     "power": ("The thicker wires of the upper tray: motor supply, ground and 5 volts.", ["The USB cable is out.", "The voltage converter is marked 5.04."]),
-    "last": ("The last joints, with both trays in the frame. The battery cells are in, so take care.", ["The loop plug is out.", "Tape is over the opening of the charging socket."]),
+    "last": ("The last eight joints, with both trays in the frame. <b>The battery cells are in. The battery board and the 3-pin socket are live</b>, also with the loop plug out. With the iron and with the probes touch only the pads that the page names.", ["The loop plug is out.", "Tape is over the opening of the 3-pin socket.", "Tape is over the pads of the battery board."]),
     "drills": ("The two long drill motors. First the motor end of each wire, on the table. Then the other end in the dart.", ["The loop plug is out."]),
 }
-FLOW = ["home", "need", "joint", "boards", "loose", "five", "prog", ("motors",), "spin", ("frame",), "cells", ("lower",), ("upper",), "usb", ("power",), "table", "slide", ("last",), "meter", "plug", "shafts", ("drills",), ("drills2",), "drilltest", "end", "cam0", ("camera",), "cam1"]
-GROUPS = [("Start", "home need joint boards"), ("Prepare", "loose five prog"), ("Small motors", "motors spin"), ("The frame", "frame cells"), ("Lower tray", "lower"), ("Upper tray, thin wires", "upper usb"), ("Upper tray, power", "power table"), ("Into the frame", "slide last meter plug"), ("The drills", "shafts drills drills2 drilltest end"), ("Later: camera", "cam0 camera cam1")]
+FLOW = ["home", "need", "joint", "boards", "loose", "five", "prog", ("motors",), "spin", ("frame",), "places", ("lower",), ("upper",), "usb", ("power",), "table", "cells", "slide", ("last",), "meter", "plug", "shafts", ("drills",), ("drills2",), "drilltest", "end", "cam0", ("camera",), "cam1"]
+GROUPS = [("Start", "home need joint boards"), ("Prepare", "loose five prog"), ("Small motors", "motors spin"), ("The frame", "frame places"), ("Lower tray", "lower"), ("Upper tray, thin wires", "upper usb"), ("Upper tray, power", "power table"), ("Cells, and into the frame", "cells slide last meter plug"), ("The drills", "shafts drills drills2 drilltest end"), ("Later: camera", "cam0 camera cam1")]
 
 def pads_of(D, m):
     """the pads a test touches, read from its own words: each bold word belongs to the part that is named after it, else to the last one named"""
@@ -892,15 +916,16 @@ HELP = [
 ]
 
 # ------------------------------------------------------------------ 7. the page
+# the page itself. docs/build/wire_guide_launcher.py fills the same page with the launcher's wires: what differs comes in the data (key, panels, first, h1, smp, facts, rt)
 PAGE = r"""<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="color-scheme" content="light"><title>Solder the dart, one wire at a time</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="color-scheme" content="light"><title>@@TITLE@@</title><meta name="claude:search" content="@@SEARCH@@">
 <style>
 :root{--a:#ffbf00;--al:#fff4cf;--g:#6a6a6a;--l:#d6d6d6}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
 body{margin:0;background:#fff;color:#000;font:17px/1.42 Arial,"Liberation Sans",Helvetica,sans-serif}
 button{font:inherit;color:#000;background:#fff;border:2px solid #000;border-radius:8px;cursor:pointer;touch-action:manipulation}button:disabled{color:#999;border-color:#bbb;cursor:default}
 button:focus-visible,label:focus-within,[tabindex]:focus-visible{outline:3px solid var(--a);outline-offset:2px}h1,h2,h3,p,ul,ol{margin:0;padding:0}
-header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid #000}.hd{display:flex;align-items:center;gap:10px;padding:7px 12px;max-width:1400px;margin:auto}.hd button{padding:6px 12px;min-height:42px;font-weight:bold}.hd .t{flex:1;min-width:0;font-size:15px;line-height:1.25}.hd .t b{display:block;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid #000;padding-top:env(safe-area-inset-top)}.hd{display:flex;align-items:center;gap:10px;padding:7px 12px;max-width:1400px;margin:auto}.hd button{padding:6px 12px;min-height:42px;font-weight:bold}.hd .t{flex:1;min-width:0;font-size:15px;line-height:1.25}.hd .t b{display:block;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bar{height:7px;background:#e6e6e6}.bar i{display:block;height:100%;background:#000;width:0}
 footer{position:fixed;left:0;right:0;bottom:0;z-index:20;background:#fff;border-top:1px solid #000;padding:8px 10px calc(8px + env(safe-area-inset-bottom))}footer div{display:flex;gap:8px;max-width:1400px;margin:auto}footer button{min-height:54px;font-weight:bold;font-size:18px}#back{flex:0 0 25%}#what{flex:1;font-size:15px;line-height:1.15;border-width:1px;font-weight:normal}#next{flex:0 0 32%;background:#000;color:#fff}#next:disabled{background:#eee;color:#888;border-color:#bbb}
 main{max-width:1400px;margin:auto;padding:10px 12px 104px;display:flex;flex-direction:column;gap:14px}
@@ -922,7 +947,7 @@ ul.pl{list-style:none}ul.pl li{padding:3px 0 3px 18px;position:relative}ul.pl li
 .wl{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:4px 14px}.wl div{display:flex;align-items:center;gap:8px;white-space:nowrap}.wl svg{width:44px;height:14px;flex:none}
 #menu,#help{position:fixed;inset:0;z-index:50;background:#fff;overflow:auto;padding:12px 14px 40px;display:none}#menu.o,#help.o{display:block}.ov{max-width:900px;margin:auto}.ov .c{position:sticky;top:0;background:#fff;display:flex;justify-content:space-between;align-items:center;padding:6px 0 10px;z-index:2}.ov .c button{padding:10px 18px;font-weight:bold}#menu h2{margin:16px 0 6px}.ml{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}.ml button{border-width:1px;padding:8px 10px;text-align:left;min-height:46px;font-size:15px;line-height:1.2;display:flex;gap:8px;align-items:center}.ml button.cur{border-width:3px}.ml button.stp{background:var(--a);font-weight:bold}.ml i{flex:none;width:18px;height:18px;border:2px solid #000;border-radius:4px;background:#fff}.ml .ok i{background:#000}.ml .half i{background:linear-gradient(135deg,#000 50%,#fff 50%)}
 details{border:1px solid #000;border-radius:8px;margin-top:8px}summary{padding:12px;font-weight:bold;cursor:pointer}details ol{padding:0 12px 12px}
-.lnk{border:0;text-decoration:underline;padding:4px 6px;min-height:44px}
+code{font:15px/1.35 Menlo,Consolas,"Liberation Mono",monospace;overflow-wrap:anywhere;background:#f1f1f1;padding:1px 4px;border-radius:4px}.lnk{border:0;text-decoration:underline;padding:4px 6px;min-height:44px}
 /* drawings */
 svg text{font-family:Arial,"Liberation Sans",Helvetica,sans-serif}.pcb{fill:#f4f4f4;stroke:#222;stroke-width:.2}.metal,.plug{fill:#dcdcdc;stroke:#222;stroke-width:.15}.metal2{fill:#e9e9e9;stroke:#777;stroke-width:.1}.chip,.chipc{fill:#4a4a4a}.onchip{fill:#fff;font-size:1.8px}.hole,.win{fill:#fff;stroke:#222;stroke-width:.12}.pad{fill:#cfcfcf;stroke:#222;stroke-width:.14}.tray{fill:#fbfbfb;stroke:#000;stroke-width:.25}.fr{fill:#ececec;stroke:#aaa;stroke-width:.12}.cell rect{fill:#fff;stroke:#777;stroke-width:.2}#map.nc .cell rect{fill:none;stroke-dasharray:.9 .9;stroke:#aaa}#map.nc .cell .bn{fill:#999;font-weight:normal}.ld{stroke:#b5b5b5;stroke-width:.1;fill:none}.ln{fill:none;stroke:#222;stroke-width:.2}.band,.stripe{fill:#cfcfcf}.lead{stroke:#666;stroke-width:.5;fill:none}
 .lb{font-size:2.050px}.free{fill:#9a9a9a}.lbl text{font-size:1.8px}#map.far .lbl text,#map.far .ld{display:none}.bn{font-size:max(1.5px,calc(var(--u)*12.5px));font-weight:bold;paint-order:stroke;stroke:#fff;stroke-width:calc(var(--u)*3px);stroke-linejoin:round}.pt{font-size:calc(var(--u)*17px);font-weight:bold}.cp{font-size:calc(var(--u)*12.5px);fill:#444}
@@ -937,7 +962,7 @@ svg text{font-family:Arial,"Liberation Sans",Helvetica,sans-serif}.pcb{fill:#f4f
 <noscript><p style="padding:20px">This page needs JavaScript. Open it in Safari or Chrome.</p></noscript>
 <header><div class="hd"><button id="bm">All steps</button><div class="t"><b id="t1"></b><span id="t2"></span></div></div><div class="bar" role="progressbar" aria-label="progress"><i id="bar"></i></div></header>
 <main id="main"><div class="st" id="st"></div><div class="wh" id="head"></div><div id="ends"></div>
-<div id="mapc"><div class="cap" id="cap"></div><svg id="map" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Drawing of the trays, seen from above"><g id="art">@@MAP@@</g><g id="ovl"></g></svg><div class="bt"><button id="zo" aria-label="smaller">-</button><button id="zi" aria-label="bigger">+</button><button id="zf" class="wt">Fit</button><button id="zb" class="wt">Full screen</button></div></div>
+<div id="mapc"><div class="cap" id="cap"></div><svg id="map" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Drawing, seen from above"><g id="art">@@MAP@@</g><g id="ovl"></g></svg><div class="bt"><button id="zo" aria-label="smaller">-</button><button id="zi" aria-label="bigger">+</button><button id="zf" class="wt">Fit</button><button id="zb" class="wt">Full screen</button></div></div>
 <div id="body"></div></main>
 <footer><div><button id="back">Back</button><button id="what">What if it does not beep?</button><button id="next">Next</button></div></footer>
 <div id="menu" role="dialog" aria-label="All steps"></div><div id="help" role="dialog" aria-label="What if it does not beep"></div>
@@ -945,7 +970,7 @@ svg text{font-family:Arial,"Liberation Sans",Helvetica,sans-serif}.pcb{fill:#f4f
 <script type="application/json" id="data">@@DATA@@</script>
 <script>
 "use strict";(function(){
-var D=JSON.parse(document.getElementById("data").textContent),P=D.pages,$=function(i){return document.getElementById(i)},KEY="wire-guide-v37",mem={t:{},p:null},cur=0,NS="http://www.w3.org/2000/svg";
+var D=JSON.parse(document.getElementById("data").textContent),P=D.pages,$=function(i){return document.getElementById(i)},KEY=D.key,mem={t:{},p:null},cur=0,NS="http://www.w3.org/2000/svg";
 try{var q=JSON.parse(localStorage.getItem(KEY));if(q&&q.t)mem=q}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(mem))}catch(e){}}
 function ids(p){var o=[];p.s.forEach(function(s){if(s.k=="ticks")s.i.forEach(function(x){o.push(x.id)})});return o}
@@ -962,14 +987,14 @@ function sect(s){var h="<section>"+(s.h?"<h2>"+s.h+"</h2>":"");
  if(s.k=="p")h+=s.i.map(function(t){return "<p>"+t+"</p>"}).join("");else if(s.k=="list")h+='<ul class="pl">'+s.i.map(function(t){return "<li>"+t+"</li>"}).join("")+"</ul>";else if(s.k=="steps")h+='<ol class="do">'+s.i.map(function(t){return "<li>"+t+"</li>"}).join("")+"</ol>";
  else if(s.k=="warn")h='<section class="warn">'+s.i.map(function(t){return "<div>"+t+"</div>"}).join("");else if(s.k=="html")h+=s.i.join("");
  else if(s.k=="ticks")h+=s.i.map(function(x){var on=mem.t[x.id];return '<label class="tk'+(on?" ok":"")+'"><input type="checkbox" data-t="'+x.id+'"'+(on?" checked":"")+"><div>"+(x.mode?meas(x):x.t)+"</div></label>"}).join("");return h+"</section>"}
-function sample(p){var c=D.col[p.col],y=22;return '<svg class="smp" viewBox="0 0 340 46" preserveAspectRatio="xMinYMid meet" aria-hidden="true"><path d="M4 '+y+'H336" stroke="#c08a50" stroke-width="5"/><path d="M22 '+y+'H318" stroke="#111" stroke-width="15"/><path d="M23.5 '+y+'H316.5" stroke="'+c+'" stroke-width="12"/>'+(p.col=="red/white"?'<path d="M23.5 '+y+'H316.5" stroke="#fff" stroke-width="12" stroke-dasharray="14 14"/>':"")+[60,280].map(function(x){return '<rect x="'+(x-17)+'" y="8" width="34" height="28" rx="2" fill="#fff" stroke="#111" stroke-width="2"/><text x="'+x+'" y="28" text-anchor="middle" font-size="19" font-weight="bold">'+p.n+"</text>"}).join("")+"</svg>"}
+function sample(p){var c=D.col[p.col],y=22;return '<svg class="smp" viewBox="0 0 340 46" preserveAspectRatio="xMinYMid meet" aria-hidden="true"><path d="M4 '+y+'H336" stroke="#c08a50" stroke-width="5"/><path d="M22 '+y+'H318" stroke="#111" stroke-width="15"/><path d="M23.5 '+y+'H316.5" stroke="'+c+'" stroke-width="12"/>'+(p.col=="red/white"?'<path d="M23.5 '+y+'H316.5" stroke="#fff" stroke-width="12" stroke-dasharray="14 14"/>':"")+[60,280].map(function(x){var h=String(p.n).length>4?25:17;return '<rect x="'+(x-h)+'" y="8" width="'+2*h+'" height="28" rx="2" fill="#fff" stroke="#111" stroke-width="2"/><text x="'+x+'" y="28" text-anchor="middle" font-size="'+(String(p.n).length>2?12:19)+'" font-weight="bold">'+p.n+"</text>"}).join("")+"</svg>"}
 var ROLE={now:"Solder here now",wait:"Only hold ready here",later:"Free end, for later",done:"Done already"};
 function stub(q,n,ang,op,big,z){var u=q[1],v=q[2],a=Math.atan2(q[3][1],q[3][0])+ang,L=5.6*z,x=u+L*Math.cos(a),y=v+L*Math.sin(a),c=D.col[D.w[n]],d='d="M'+u+" "+v+"L"+x+" "+y+'"',w=(big?1.5:1)*z;
- return '<g opacity="'+op+'">'+(big?"<path "+d+' stroke="#ffbf00" stroke-width="'+2.9*z+'" stroke-linecap="round"/>':"")+"<path "+d+' stroke="#000" stroke-width="'+(w+.5*z)+'" stroke-linecap="round"/><path '+d+' stroke="'+c+'" stroke-width="'+w+'" stroke-linecap="round"/>'+(D.w[n]=="red/white"?"<path "+d+' stroke="#fff" stroke-width="'+w+'" stroke-dasharray="'+z+" "+z+'"/>':"")+'<circle cx="'+x+'" cy="'+y+'" r="'+1.9*z+'" fill="#fff" stroke="#000" stroke-width="'+.3*z+'"/><text x="'+x+'" y="'+(y+.8*z)+'" text-anchor="middle" font-size="'+2.3*z+'" font-weight="bold">'+n+"</text></g>"}
+ return '<g opacity="'+op+'">'+(big?"<path "+d+' stroke="#ffbf00" stroke-width="'+2.9*z+'" stroke-linecap="round"/>':"")+"<path "+d+' stroke="#000" stroke-width="'+(w+.5*z)+'" stroke-linecap="round"/><path '+d+' stroke="'+c+'" stroke-width="'+w+'" stroke-linecap="round"/>'+(D.w[n]=="red/white"?"<path "+d+' stroke="#fff" stroke-width="'+w+'" stroke-dasharray="'+z+" "+z+'"/>':"")+'<rect x="'+(x-Math.max(1.9,.72*String(n).length+.5)*z)+'" y="'+(y-1.9*z)+'" width="'+2*Math.max(1.9,.72*String(n).length+.5)*z+'" height="'+3.8*z+'" rx="'+1.9*z+'" fill="#fff" stroke="#000" stroke-width="'+.3*z+'"/><text x="'+x+'" y="'+(y+.8*z)+'" text-anchor="middle" font-size="'+2.3*z+'" font-weight="bold">'+n+"</text></g>"}
 function endc(e,p){var q=D.pads[e.pid],vb=D.views[q[0]],o="",g=e.group.concat(e.has).filter(function(n){return n!=p.n}),k=0,z=Math.max(.62,Math.min(1.05,vb[2]/35)),c='<circle cx="'+q[1]+'" cy="'+q[2]+'" r="'+1.6*z+'" fill="none" stroke="';
  g.forEach(function(n){k++;o+=stub(q,n,(k%2?1:-1)*(.85+.1*k),.55,0,z)});o+=stub(q,p.n,0,1,1,z)+c+'#000" stroke-width="'+1.1*z+'"/>'+c+'#ffbf00" stroke-width="'+.7*z+'"/>';
  o+=big(q,vb,z);
- return '<div class="end '+e.role+'" role="button" tabindex="0"><div class="r">'+ROLE[e.role]+'</div><svg viewBox="'+vb.join(" ")+'" data-end="'+e.pid+'"><use href="#v-'+q[0]+'"/>'+o+'</svg><div class="x"><b>'+e.name+"</b>"+(e.mark?"<i>Also called: "+e.mark+"</i>":"")+e.where+"</div></div>"}
+ return '<div class="end '+e.role+'" role="button" tabindex="0"><div class="r">'+(e.rt||ROLE[e.role])+'</div><svg viewBox="'+vb.join(" ")+'" data-end="'+e.pid+'"><use href="#v-'+q[0]+'"/>'+o+'</svg><div class="x"><b>'+e.name+"</b>"+(e.mark?"<i>Also called: "+e.mark+"</i>":"")+e.where+"</div></div>"}
 /* the drawing: pan and zoom */
 var map=$("map"),vb=[0,0,100,100],fit=[0,0,100,100],rs=document.documentElement;
 function setvb(b){vb=b;var r=map.getBoundingClientRect(),s=Math.min(r.width/b[2],r.height/b[3])||4;map.setAttribute("viewBox",b.map(function(t){return t.toFixed(2)}).join(" "));map.style.setProperty("--u",(1/s).toFixed(5));map.classList.toggle("far",s<4.6)}
@@ -988,16 +1013,16 @@ window.addEventListener("resize",refit);
 function drawmap(p,i){var on={},was={},j,dr=/^drill|^shafts/.test(p.part||p.id);(p.show||[]).forEach(function(k){on[k]=1});for(j=0;j<i;j++)(P[j].show||[]).forEach(function(k){was[k]=1});if(p.all)for(j=0;j<P.length;j++)if(P[j].part!="camera")(P[j].show||[]).forEach(function(k){was[k]=0});
  map.querySelectorAll(".w").forEach(function(g){var k=g.id.slice(1);g.setAttribute("class","w"+(p.pans&&p.pans.indexOf(g.dataset.p)<0||dr&&g.dataset.b?"":on[k]?" n":was[k]?" f":""))});var art=$("art");(p.show||[]).forEach(function(k){art.appendChild($("g"+k))});
  var t={};(p.ends||[]).forEach(function(e){t[e.pid]=e.role});map.querySelectorAll(".lbl").forEach(function(l){var r=t[l.dataset.of];l.classList.toggle("on",!!r&&r!="later")});
- ["lower","upper","frame"].forEach(function(k){$("pl-"+k).style.display=!p.pans||p.pans.indexOf(k)>=0?"":"none"});map.classList.toggle("dr",dr);map.classList.toggle("nc",i<D.ci);map.classList.toggle("nd",i<D.di&&!p.all);map.classList.toggle("ca",p.part=="camera"||/^cam/.test(p.id)||!!p.all);
+ D.panels.forEach(function(k){$("pl-"+k).style.display=!p.pans||p.pans.indexOf(k)>=0?"":"none"});map.classList.toggle("dr",dr);map.classList.toggle("nc",i<D.ci);map.classList.toggle("nd",i<D.di&&!p.all);map.classList.toggle("ca",p.part=="camera"||/^cam/.test(p.id)||!!p.all);
  var o="",R=p.rings||[],a;for(a=0;a+1<R.length;a+=2)if(R[a][2])o+='<path class="lnkl" d="M'+R[a][0]+" "+R[a][1]+"L"+R[a+1][0]+" "+R[a+1][1]+'"/>';R.forEach(function(r){o+='<circle class="tagc" cx="'+r[0]+'" cy="'+r[1]+'" style="r:calc(var(--u)*5px)" r="1"/>'});
  (p.ends||[]).forEach(function(e){if(e.role!="later"||e.vis)o+='<circle class="'+(e.role=="done"||e.vis?"tagc":"tgt")+'" cx="'+e.x+'" cy="'+e.y+'" r="1.2" style="r:max(1.1px,calc(var(--u)*7px))"/>'});
  map.querySelectorAll("#art .lbl.on").forEach(function(l){o+='<g class="lbl on" transform="'+l.parentNode.getAttribute("transform")+'">'+l.querySelector("text").outerHTML+"</g>"});
- if(p.kind=="wire"&&p.tag)o+='<circle class="tagc" cx="'+p.tag[0]+'" cy="'+p.tag[1]+'" r="2" style="r:calc(var(--u)*12px)"/><text class="tagt" x="'+p.tag[0]+'" y="'+p.tag[1]+'" text-anchor="middle" dy=".36em">'+p.n+"</text>";
+ if(p.kind=="wire"&&p.tag)o+='<circle class="tagc" cx="'+p.tag[0]+'" cy="'+p.tag[1]+'" r="2" style="r:calc(var(--u)*'+(String(p.n).length>4?24:String(p.n).length>2?17:12)+'px)"/><text class="tagt" x="'+p.tag[0]+'" y="'+p.tag[1]+'" text-anchor="middle" dy=".36em">'+p.n+"</text>";
  $("ovl").innerHTML=o;fit=p.box;$("cap").innerHTML=p.cap;refit()}
 function show(i,keep){cur=Math.max(0,Math.min(P.length-1,i));var p=P[cur];mem.p=p.id;mem.v=mem.v||{};mem.v[p.id]=1;save();if(location.hash!="#"+p.id)try{history.replaceState(null,"","#"+p.id)}catch(e){location.hash=p.id}
  $("mapc").classList.remove("full");$("zb").textContent="Full screen";$("t1").textContent=p.g;$("t2").textContent="Step "+(cur+1)+" of "+P.length;$("bar").style.width=(100*cur/(P.length-1)).toFixed(1)+"%";
  $("st").innerHTML=p.st.map(function(s){return '<span class="'+(s[1]?"on":"")+'">'+s[0]+"</span>"}).join("");$("st").style.display=p.st.length?"":"none";
- var h="";if(p.kind=="wire")h="<h1>Wire "+p.n+(p.second?" <small>its second end</small>":"")+"</h1>"+sample(p)+'<div class="facts"><span><b>'+p.col+"</b></span><span><b>"+p.len+" mm</b></span><span><b>"+p.thick+"</b> ("+p.gauge+" AWG)</span></div>";else if(p.kind=="stop")h='<div class="stop"><div class="s">STOP</div><h1>'+p.title+"</h1></div>";else h="<h1>"+p.title+"</h1>";
+ var h="";if(p.kind=="wire")h="<h1>"+(p.h1||"Wire "+p.n)+(p.second?" <small>its second end</small>":"")+"</h1>"+(p.smp||sample(p))+'<div class="facts">'+(p.facts||["<b>"+p.col+"</b>","<b>"+p.len+" mm</b>","<b>"+p.thick+"</b> ("+p.gauge+" AWG)"]).map(function(t){return "<span>"+t+"</span>"}).join("")+"</div>";else if(p.kind=="stop")h='<div class="stop"><div class="s">STOP</div><h1>'+p.title+"</h1></div>";else h="<h1>"+p.title+"</h1>";
  $("head").innerHTML=h;$("ends").innerHTML=(p.ends||[]).map(function(e){return endc(e,p)}).join("");$("ends").style.display=p.ends?"":"none";$("mapc").style.display=p.box?"":"none";$("main").className=(p.box?"":"nomap")+(p.wide?" wide":"")+(p.kind=="stop"||p.kind=="check"?" late":"");
  var b=p.s.map(sect).join("");if(p.kind=="stop")b='<div id="miss"></div>'+b;$("body").innerHTML=b;if(p.box)drawmap(p,cur);foot();if(!keep)window.scrollTo(0,0)}
 function foot(){var p=P[cur],st=state(p);$("back").disabled=cur==0;var blk=p.kind=="stop"&&st!=2;$("next").disabled=cur==P.length-1||blk;$("next").textContent=blk?"Tick all":"Next";$("what").textContent=p.kind=="stop"||p.kind=="check"?"What if a test fails?":"What if it does not beep?";
@@ -1010,7 +1035,7 @@ $("next").onclick=function(){show(cur+1)};$("back").onclick=function(){show(cur-
 $("bm").onclick=function(){var h='<div class="ov"><div class="c"><h1>All steps</h1><button data-x="1">Close</button></div>',g="";P.forEach(function(p,j){if(p.g!=g){h+=(g?"</div>":"")+"<h2>"+p.g+'</h2><div class="ml">';g=p.g}var s=state(p);h+='<button data-go="'+j+'" class="'+(s==2?"ok":s==1?"half":"")+(j==cur?" cur":"")+(p.kind=="stop"?" stp":"")+'"><i></i>'+p.m+"</button>"});$("menu").innerHTML=h+'</div><p style="margin-top:22px"><button class="lnk" id="clr">Clear all ticks and start again</button></p></div>';$("menu").classList.add("o");$("menu").scrollTop=0;var c=$("menu").querySelector(".cur");if(c&&c.scrollIntoView)c.scrollIntoView({block:"center"})};
 $("menu").addEventListener("click",function(e){if(e.target.dataset.x)close();if(e.target.id=="clr"){if(e.target.dataset.s){mem={t:{},p:null};save();close();show(0)}else{e.target.dataset.s=1;e.target.textContent="Really clear all ticks? Tap again."}}});
 $("what").onclick=function(){var p=P[cur],w={};p.s.forEach(function(s){if(s.k=="ticks")s.i.forEach(function(x){if(x.mode)w[x.mode=="BEEP"&&x.must!="beep"?"SILENT":x.mode]=1})});var a=D.help.slice().sort(function(x,y){return (w[y[0]]?1:0)-(w[x[0]]?1:0)}),f=1;
- $("help").innerHTML='<div class="ov"><div class="c"><h1>What if?</h1><button data-x="1">Close</button></div><section class="warn"><div><b>First:</b> big battery out, loop plug out, USB out. Then look for the mistake. Do not go on before the test is right.</div></section>'+a.map(function(x){var o=f||w[x[0]]&&0;f=0;return "<details"+(o?" open":"")+"><summary>"+x[1]+'</summary><ol class="do">'+x[2].map(function(t){return "<li>"+t+"</li>"}).join("")+"</ol></details>"}).join("")+"</div>";$("help").classList.add("o");$("help").scrollTop=0};
+ $("help").innerHTML='<div class="ov"><div class="c"><h1>What if?</h1><button data-x="1">Close</button></div><section class="warn"><div><b>First:</b> '+D.first+' Then look for the mistake. Do not go on before the test is right.</div></section>'+a.map(function(x){var o=f||w[x[0]]&&0;f=0;return "<details"+(o?" open":"")+"><summary>"+x[1]+'</summary><ol class="do">'+x[2].map(function(t){return "<li>"+t+"</li>"}).join("")+"</ol></details>"}).join("")+"</div>";$("help").classList.add("o");$("help").scrollTop=0};
 $("help").addEventListener("click",function(e){if(e.target.dataset.x)close()});
 function idx(h){for(var j=0;j<P.length;j++)if(P[j].id==h)return j;return -1}
 window.addEventListener("hashchange",function(){var j=idx(location.hash.slice(1));if(j>=0&&j!=cur)show(j)});
@@ -1026,7 +1051,7 @@ def assemble(D):
     PB = {"trays": [round(CX["lower"] - 25, 1), K - 168, CX["upper"] - CX["lower"] + 50, 126], "frame": [CX["frame"] - 37, 1, 73, 190], "upper": [CX["upper"] - 25, K - 166, 50, 116]}; CAP = {"trays": "Left: the lower tray. Right: the upper tray. Seen from above, the tail is up.", "frame": "The frame, seen from above. The tail is up. Battery board and sockets are drawn beside it.", "upper": "The upper tray, seen from above. The tail is up."}
     G = {}; [G.update({k: g for k in ids.split()}) for g, ids in GROUPS]; out = []; cells = False
     def st(p, bat="OUT", plug="OUT", usb="OUT", c=None):
-        return [["Battery " + bat, bat != "OUT"], ["Loop plug " + plug, plug != "OUT"], ["USB " + usb, usb != "OUT"], ["Cells in" if (cells if c is None else c) else "No cells", False]]
+        return [["Battery " + bat, bat != "OUT"], ["Loop plug " + plug, plug != "OUT"], ["USB " + usb, usb != "OUT"], ["Cells in: battery board LIVE", True] if p in ("slide", "last", "meter") else ["Cells in" if (cells if c is None else c) else "No cells", False]]
     for f in FLOW:
         if isinstance(f, tuple):
             pt = f[0]; mine = [(s, w) for s, w in zip(S, W) if s["part"] == pt]
@@ -1035,7 +1060,6 @@ def assemble(D):
                 li = lambda ws: '<div class="wl">' + "".join(f'<div><svg viewBox="0 0 44 14"><path d="M1 7H43" stroke="#111" stroke-width="9"/><path d="M2 7H42" stroke="{COL[w["col"]]}" stroke-width="7"/>' + ('<path d="M2 7H42" stroke="#fff" stroke-width="7" stroke-dasharray="6 6"/>' if w["col"] == "red/white" else "") + f'</svg><span><b>{w["n"]}</b> {w["col"]}, {w["len"]} mm</span></div>' for w in ws) + "</div>"
                 if new: s_.append(sec(f"Cut these {len(new)} wires", "html", [li(new), '<p class="nt">Use the cutting sheet on paper: lay the wire on the strip and cut.</p>']))
                 if again: s_.append(sec("These wires are already there. Now their second end", "html", [li(again)]))
-                if pt in CELLS_IN and pt != "drills": pass
                 k = {"motors": "frame", "frame": "frame", "lower": "trays", "upper": "trays", "power": "trays", "last": "trays", "drills": "frame"}[pt]; b, c = PB[k], CAP[k]
                 if pt == "lower": b = [CX["lower"] - 25, K - 168, 50, 126]; c = "The lower tray, seen from above. The tail is up."
                 out.append(dict(id="p-" + pt, kind="intro", part=pt, title=part_title[pt], m="Overview", g=G[pt], s=s_, st=st(pt), box=b, cap=c, pans=["lower"] if pt == "lower" else {"trays": ["lower", "upper"]}.get(k, [k])))
@@ -1073,11 +1097,11 @@ def assemble(D):
         elif f == "boards": p = dict(title="Know the boards", kind="text", all=1, s=[sec("", "p", ["This is the dart from above, with its nose pointing at you. Two trays lie one over the other. Here they lie side by side."]), sec("", "list", ["<b>Lower tray:</b> video sender, current sensor, motion sensor.", "<b>Upper tray:</b> voltage converter, front motor driver, rear motor driver, small computer.", "The USB socket of the small computer points to the tail.", "Every pad has a word printed beside it. The page always names this word.", "Zoom with two fingers. Tap &quot;Full screen&quot; for more room."]), sec("Read the word on the board", "warn", ["The printed word is right, not the place in the drawing. This is most important on the voltage converter, the battery board and the video sender: their pads are not measured.", rules()["empty"], "The motor drivers may be purple. Then other words are printed: " + ", ".join(f"<b>{b}</b> is {a}" for a, b in sorted(alt_names().items(), key=lambda t: t[1])) + "."])], box=[1, K - 171, 104, 124], cap=CAP["trays"], pans=["lower", "upper"])
         else:
             t = T[f]; p = dict(title=t["title"], kind=t["kind"], s=t["s"]); cells = cells or f == "cells"
-            bx = {"cells": "frame", "table": "trays", "meter": "upper", "usb": "trays", "slide": None, "plug": "upper", "drilltest": "upper"}.get(f)
+            bx = {"places": "frame", "cells": "frame", "table": "trays", "meter": "upper", "usb": "trays", "slide": None, "plug": "upper", "drilltest": "upper"}.get(f)
             if bx: p["box"], p["cap"], p["pans"] = PB[bx], CAP[bx], {"trays": ["lower", "upper"]}.get(bx, [bx])
             p["st"] = st(f) if t["kind"] == "stop" else st(f, t.get("bat", "OUT"), t.get("plug", "OUT"), t.get("usb", "OUT"))
             if f == "cells": p["st"][3] = ["Cells go in here", True]
-        p.setdefault("st", []); short = {"home": "Start", "need": "What you need", "joint": "One good joint", "boards": "Know the boards", "loose": "Test loose boards", "five": "Set 5.04 volts", "prog": "Program", "spin": "Motor test", "cells": "STOP: cells", "usb": "USB test", "table": "STOP: first power", "slide": "Slide trays in", "meter": "STOP: loop plug", "plug": "First time on", "shafts": "Get ready", "drilltest": "STOP: drill test", "end": "Wiring done", "cam0": "Before", "cam1": "STOP: picture test"}
+        p.setdefault("st", []); short = {"home": "Start", "need": "What you need", "joint": "One good joint", "boards": "Know the boards", "loose": "Test loose boards", "five": "Set 5.04 volts", "prog": "Program", "spin": "Motor test", "places": "Into their places", "cells": "STOP: cells", "usb": "USB test", "table": "STOP: first power", "slide": "Slide trays in", "meter": "STOP: loop plug", "plug": "First time on", "shafts": "Get ready", "drilltest": "STOP: drill test", "end": "Wiring done", "cam0": "Before", "cam1": "STOP: picture test"}
         out.append(dict(id=f, m=short[f], g=G[f], **p))
     for p in out:                                                                                      # the ticks' names hang on their words: when a test changes, its old tick is gone
         for s in p["s"]:
@@ -1091,8 +1115,8 @@ def assemble(D):
     ids_ = [x["id"] for p in out for s in p["s"] if s["k"] == "ticks" for x in s["i"]]; assert len(ids_) == len(set(ids_)), "two ticks with the same words on one page"
     return out, O, R, X, V, Q
 def page(D):
-    pages, O, R, X, V, Q = assemble(D); data = dict(ci=[p["id"] for p in pages].index("cells"), di=[p["id"] for p in pages].index("w15"), pages=pages, pads=Q, views={k: v[0] for k, v in V.items()}, col=COL, w={n: w["col"] for n, w in D["wires"].items()}, mode=MODE, help=HELP)
-    t = PAGE.replace("@@MAP@@", the_map(D, O, R, X)).replace("@@SYM@@", "".join(f'<g id="v-{k}">{v[1]}</g>' for k, v in V.items())).replace("@@DATA@@", json.dumps(data, separators=(",", ":"), ensure_ascii=True).replace("</", "<\\/")); return t, pages
+    pages, O, R, X, V, Q = assemble(D); data = dict(key="wire-guide-v37", panels=["lower", "upper", "frame"], first="big battery out, loop plug out, USB out.", ci=[p["id"] for p in pages].index("cells"), di=[p["id"] for p in pages].index("w15"), pages=pages, pads=Q, views={k: v[0] for k, v in V.items()}, col=COL, w={n: w["col"] for n, w in D["wires"].items()}, mode=MODE, help=HELP)
+    t = PAGE.replace("@@TITLE@@", "Solder the dart, one wire at a time").replace("@@SEARCH@@", "Step by step soldering guide for the anchor dart: one wire per page, both pads marked in a drawing, cut length and colour, the meter test after every joint, and stop pages before power goes on. Works on a phone, keeps your ticks. Also called wiring guide or wire by wire.").replace("@@MAP@@", the_map(D, O, R, X)).replace("@@SYM@@", "".join(f'<g id="v-{k}">{v[1]}</g>' for k, v in V.items())).replace("@@DATA@@", json.dumps(data, separators=(",", ":"), ensure_ascii=True).replace("</", "<\\/")); return t, pages
 
 # ------------------------------------------------------------------ 8. the cutting sheet, 1:1
 FONT = "/usr/share/fonts/truetype/liberation/LiberationSans-%s.ttf"
@@ -1148,7 +1172,7 @@ def cutting_sheet(D, path):
 
 def main():
     a = [os.path.abspath(x) if os.path.isabs(x) else os.path.join(HERE, x) for x in sys.argv[1:3]]; D = load(*(a or [None, None])); html_, pages = page(D); out = f"{D['PK']}/wire_guide.html"; open(out, "w", encoding="utf-8").write(html_)
-    pdf = f"{D['PK']}/KEDGE_v37_wire_cutting_sheet.pdf"; done = cutting_sheet(D, pdf); assert sorted(n for n, _, _ in done) == sorted(D["wires"]), "cutting sheet: a wire is missing"
+    import round37; pdf = round37.pdf(D["PK"], "wire_cutting_sheet"); done = cutting_sheet(D, pdf); assert sorted(n for n, _, _ in done) == sorted(D["wires"]), "cutting sheet: a wire is missing"
     print(f"wrote {out}: {len(D['wires'])} wires, {sum(p['kind'] == 'wire' for p in pages)} wire pages of {len(pages)}, {len(html_) // 1024} kB"); print(f"wrote {pdf}: {len(done)} strips on {max(p for _, p, _ in done)} pages")
     L = compare(D); print(f"the sources disagree in {len(L)} places:"); [print(f"  {lv:6s} {t}") for lv, t in sorted(L, key=lambda x: ("MUST", "SHOULD", "NICE").index(x[0]))]
     return 1 if any(lv == "MUST" for lv, _ in L) else 0

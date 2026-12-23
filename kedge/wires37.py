@@ -1,4 +1,5 @@
-"""KEDGE v37 harness: firmware v4 pin map (firmware/dart/WIRING.md), 48 wires on the v37 routes, cut list CSV + JSON.
+"""KEDGE v37 harness: firmware v4 pin map (firmware/dart/WIRING.md), 48 wires on the v37 routes, cut list CSV + JSON (47 of them are threaded
+through the dart by wirepath37.py; number 16 is the diode's own lead at the XIAO's 5V pad).
   python3 wires37.py OUT PACK
 Passages (frame build): deck 2's edges (|y| 6.4..8.0 beside the drivers and the XIAO, z 8.9..13) for the logic harness; three wire
 windows in deck 2 (|y| 8.7, inside the ledges) and three slot pairs in deck 1 to go between the decks; the RIGHT corridor beside the
@@ -53,12 +54,14 @@ PAD = dict(
     slot_R=(60.95, -10.6, 14.1), slot_L=(60.95, 10.6, 14.1), slot_R2=(60.95, -10.6, 15.3), slot_L2=(60.95, 10.6, 15.3),
     lpf_R=(105.0, -8.6, 10.7), lpf_L=(105.0, 8.6, 10.7), lpr_R=(127.0, -9.2, 10.7), lpr_L=(127.0, 9.2, 10.7),
     lpf_R2=(105.0, -8.6, 12.2), lpf_L2=(105.0, 8.6, 12.2), lpr_R2=(127.0, -9.2, 12.2), lpr_L2=(127.0, 9.2, 12.2),   # the drill leads' service loop, beside DRV#2
-    cap_p=(144.7, 0.0, -1.7), cap_m=(142.3, 0.0, -1.7))
+    cap_p=(144.7, 0.0, -1.7), cap_m=(142.3, 0.0, -1.7),
+    # 24 Dec: places five wires must pass, so that the threaded way (and with it the cut length) is the way the papers tell the builder to lay them
+    via_corR=(100.0, -10.3, -5.0), via_winL=(97.6, 8.1, 8.6), via_d2R=(129.0, -8.1, 9.0), via_d2L=(129.0, 8.1, 9.0))
 # wire number -> its pads (and via points: the service loops)
-ENDS = {1: "spr bms_b_", 2: "mid bms_bm", 3: "plate bms_bp", 4: "bms_b_ chg1", 5: "bms_bm chg2", 6: "bms_bp chg3", 7: "bms_pp loop1", 8: "loop2 mp_inp", 9: "mp_inp ina_vinp",
-        10: "ina_vinm drv1_vm", 11: "drv1_vm drv2_vm", 12: "bms_p_ mp_inm", 13: "mp_outm drv1_gnd", 14: "drv1_gnd2 drv2_gnd2", 15: "mp_outp x_5v", 17: "mp_outm x_gnd", 18: "mp_outp vtx_5v",
-        19: "mp_outm vtx_gnd", 20: "vtx_5v cam_p", 21: "vtx_gnd cam_m", 22: "vtx_vid cam_v", 23: "x_3v3 drv1_slp", 24: "drv1_slp drv2_slp", 25: "x_3v3 ina_vcc", 26: "ina_vcc bno_vin",
-        27: "x_gnd ina_gnd", 28: "ina_gnd bno_gnd", 29: "x_d4 ina_sda", 30: "ina_sda bno_sda", 31: "x_d5 ina_scl", 32: "ina_scl bno_scl", 33: "x_d0 drv1_ai1", 34: "x_d1 drv1_ai2",
+ENDS = {1: "spr bms_b_", 2: "mid bms_bm", 3: "plate bms_bp", 4: "bms_b_ chg1", 5: "bms_bm chg2", 6: "bms_bp chg3", 7: "bms_pp loop1", 8: "loop2 via_corR mp_inp", 9: "mp_inp ina_vinp",
+        10: "ina_vinm via_winL drv1_vm", 11: "drv1_vm drv2_vm", 12: "bms_p_ mp_inm", 13: "mp_outm drv1_gnd", 14: "drv1_gnd2 drv2_gnd2", 15: "mp_outp x_5v", 17: "mp_outm x_gnd", 18: "mp_outp vtx_5v",
+        19: "mp_outm vtx_gnd", 20: "vtx_5v cam_p", 21: "vtx_gnd cam_m", 22: "vtx_vid cam_v", 23: "x_3v3 drv1_slp", 24: "drv1_slp drv2_slp", 25: "x_3v3 via_d2R ina_vcc", 26: "ina_vcc bno_vin",
+        27: "x_gnd via_d2R ina_gnd", 28: "ina_gnd bno_gnd", 29: "x_d4 ina_sda", 30: "ina_sda bno_sda", 31: "x_d5 via_d2L ina_scl", 32: "ina_scl bno_scl", 33: "x_d0 drv1_ai1", 34: "x_d1 drv1_ai2",
         35: "x_d2 drv1_bi1", 36: "x_d3 drv1_bi2", 37: "x_d8 drv2_ai1", 38: "x_d9 drv2_ai2", 39: "drv1_a1 dep_p", 40: "drv1_a2 dep_m", 41: "drv1_b1 leg_p", 42: "drv1_b2 leg_m",
         43: "drv2_a1 lpf_R lpr_R slot_R", 44: "drv2_a2 lpf_R2 lpr_R2 slot_R2", 45: "drv2_a1 lpf_L lpr_L slot_L", 46: "drv2_a2 lpf_L2 lpr_L2 slot_L2", 47: "cap_p x_5v", 48: "cap_m x_gnd"}
 # round 7 (review: wirepath37 found ways a hand cannot lay, e.g. frame wires between the decks, which slide in already wired): each wire's
@@ -71,20 +74,20 @@ def L(names, extra=0):
     return int(math.ceil((d * 1.15 + 30 + extra) / 5.0) * 5)
 W = []
 def w(fr, to, col, g, names, note="", extra=0):
-    n = len(W) + 1; e = ENDS.get(n)                         # (16, the Schottky's own lead, has no path)
+    n = len(W) + 1; e = ENDS.get(n)                         # (16, the Schottky's own lead at the XIAO's 5V pad, has no path: 48 wires, 47 threaded)
     W.append(dict(n=n, fr=fr, to=to, col=col, g=g, len=L(names, extra), note=note, route=list(names)))
     W[-1]["way"] = WAY.get(n, "bench")
     if e: W[-1]["pads"] = [list(PAD[k]) for k in e.split()]
-LOG_F = ["edge_fR", "over_bh_R"]                    # deck 2's right edge forward, over the front bulkhead
-w("Front spring (B-, cell 1 base)", "BMS B-", "black", "22 AWG", ["sprg", "win_fL", "bms_f"], "solder to the spring tab before the cells go in; out the front bulkhead's left window to the BMS's front end")
-w("BM strip tab (between the cells)", "BMS BM", "white", "26 AWG", ["mid", "mid_s", "bms_r"], "solder before the cells go in; the tab sits 0.4 under the cell tops")
+LOG_F = ["edge_fR", "over_bh_R"]; LOG_L = ["edge_fL", "over_bh_R"]      # deck 2's right (39, 40) or left (41, 42) edge forward, over the front bulkhead on the right
+w("Front spring (B-, cell 1 base)", "BMS B-", "black", "22 AWG", ["sprg", "win_fL", "bms_f"], "solder to the spring tab before the spring goes into the frame; out the front bulkhead's left window to the BMS's front end")
+w("BM strip tab (between the cells)", "BMS BM", "white", "26 AWG", ["mid", "mid_s", "bms_r"], "solder it to the tab in your hand; no cell is in yet; the tab sits 0.4 under the cell tops")
 w("Rear plate (B+, cell 2 button)", "BMS B+", "red", "22 AWG", ["plate", "win_rL", "bms_r"], "out the rear bulkhead's left window, forward beside cell 2")
 for i, (pin, col) in enumerate((("B-", "black"), ("BM", "white"), ("B+", "red"))):
-    w("BMS " + pin, "Charge socket pin %d (JST-XH 3-pin, right, tail face)" % (i + 1), col, "26 AWG", ["bms_r", "win_rL", "sockR"], "balance charge; behind the rear bulkhead to the right header" if i == 0 else "")
+    w("BMS " + pin, "Charge socket pin %d (JST-XH 3-pin, right, tail face)" % (i + 1), col, "26 AWG", ["bms_f" if i == 0 else "bms_r", "win_rL", "sockR"], "balance charge; behind the rear bulkhead to the right header" if i == 0 else "")
 w("BMS P+", "Power loop socket pin 1 (JST-XH 2-pin, left, tail face)", "red", "22 AWG", ["bms_r", "win_rL", "sockL"], "the shorting plug is the ON switch")
-w("Power loop socket pin 2", "MP1584 IN+", "red", "22 AWG", ["sockL", "corR_r", "corR_f", "over_bh_R", "mp"], "round behind the rear bulkhead to the right, forward beside the cells, up over the front bulkhead")
+w("Power loop socket pin 2", "MP1584 IN+", "red", "22 AWG", ["sockL", "corR_r", "corR_f", "over_bh_R", "mp"], "round behind the rear bulkhead to the right, forward on the RIGHT beside the cells, up over the front bulkhead (never over the cells: they go in later)")
 w("MP1584 IN+ (same pad)", "INA219 VIN+", "red", "26 AWG", ["mp", "win_dL", "ina"], "the buck taps before the shunt; back along the MP1584's right edge, across between the two boards to the LEFT and down the long window (round 7: 26 AWG, all the motors together take under 2 A)")
-w("INA219 VIN-", "DRV#1 VM (marked VIN)", "red", "26 AWG", ["ina", "win_dL", "drv1"], "motor rail 6.0 to 8.4 V")
+w("INA219 VIN-", "DRV#1 VM (marked VIN)", "red", "26 AWG", ["ina", "win_dL", "drv1"], "motor supply, 6.8 to 8.4 V; up the long LEFT window, straight across the top of DRV#1 to its right row")
 w("DRV#1 VM (marked VIN)", "DRV#2 VM (marked VIN)", "red", "26 AWG", ["drv1", "drv2"], "deck 2 neighbours")
 w("BMS P-", "MP1584 IN-", "black", "22 AWG", ["bms_f", "win_fL", "over_bh_L", "mp"], "main ground")
 w("MP1584 OUT-", "DRV#1 GND", "black", "26 AWG", ["mp", "drv1"], "the MP1584's two minus pads are joined on the board (check: meter beeps IN- to OUT-)")
@@ -95,16 +98,16 @@ w("MP1584 OUT-", "XIAO GND", "black", "24 AWG", ["mp", "xiao_5v"], "")
 w("MP1584 OUT+", "VTX 5V in", "orange", "26 AWG", ["mp", "win_dL", "vtx"], "down through deck 2's left window")
 w("MP1584 OUT-", "VTX GND", "black", "26 AWG", ["mp", "win_dL", "vtx"], "")
 for nm, col, fr in (("Camera + (red)", "orange", "VTX 5V in (same pad)"), ("Camera - (black)", "black", "VTX GND (same pad)"), ("VTX video in", "yellow", "Camera video (yellow)")):
-    w(fr, nm, col, "28 AWG", ["vtx", "win_fR", "side_fb_R", "cam"], "optional for the MVP: fit the camera, do not wire it yet; forward through the front bulkhead's right window, beside the carrier, through the camera hole" if col == "orange" else "")
-w("XIAO 3V3", "DRV#1 SLP / nSLEEP / EEP pad (NOT VCC or VIN)", "red/white", "28 AWG", ["xiao", "drv1"], "wakes the driver; meter check first (WIRING.md step B6)")
+    w(fr, nm, col, "28 AWG", ["vtx", "over_bh_R", "side_fb_R", "cam"], "these three may stay out on the first build (18 and 19 go in): fit the camera, do not wire it yet; over the front bulkhead on the right, beside the carrier, through the camera hole" if col == "orange" else "")
+w("XIAO 3V3", "DRV#1 SLP / nSLEEP / EEP pad (NOT VCC or VIN)", "red/white", "28 AWG", ["xiao", "drv1"], "wakes the driver; first the meter in ohms: SLP to VIN 10 kilohm or more, or OL (WIRING.md step B6)")
 w("DRV#1 SLP", "DRV#2 SLP", "red/white", "28 AWG", ["drv1", "drv2"], "")
-w("XIAO 3V3", "INA219 VCC", "red/white", "28 AWG", ["xiao", "d2r_R", "ina"], "")
+w("XIAO 3V3", "INA219 VCC", "red/white", "28 AWG", ["xiao", "d2r_R", "ina"], "down the short RIGHT window")
 w("INA219 VCC", "BNO085 VIN", "red/white", "28 AWG", ["ina", "bno"], "deck 1 neighbours")
-w("XIAO GND", "INA219 GND", "black", "28 AWG", ["xiao", "d2r_R", "ina"], "")
+w("XIAO GND", "INA219 GND", "black", "28 AWG", ["xiao", "d2r_R", "ina"], "down the short RIGHT window")
 w("INA219 GND", "BNO085 GND", "black", "28 AWG", ["ina", "bno"], "")
-w("XIAO D4", "INA219 SDA", "blue", "28 AWG", ["xiao", "d2r_L", "ina"], "I2C SDA")
+w("XIAO D4", "INA219 SDA", "blue", "28 AWG", ["xiao", "d2r_L", "ina"], "I2C SDA; down the short LEFT window")
 w("INA219 SDA", "BNO085 SDA", "blue", "28 AWG", ["ina", "bno"], "")
-w("XIAO D5", "INA219 SCL", "green", "28 AWG", ["xiao", "d2r_L", "ina"], "I2C SCL")
+w("XIAO D5", "INA219 SCL", "green", "28 AWG", ["xiao", "d2r_L", "ina"], "I2C SCL; down the short LEFT window")
 w("INA219 SCL", "BNO085 SCL", "green", "28 AWG", ["ina", "bno"], "")
 for pin, to, col, what in (("D0", "DRV#1 AIN1", "purple", "deploy"), ("D1", "DRV#1 AIN2", "grey", "deploy"), ("D2", "DRV#1 BIN1", "purple", "righting leg"), ("D3", "DRV#1 BIN2", "grey", "righting leg")):
     w("XIAO " + pin, to, col, "28 AWG", ["xiao", "drv1"], what + " (along deck 2's left edge)")
@@ -112,8 +115,8 @@ for pin, to, col in (("D8", "DRV#2 AIN1 (only AIN1: NO bridge to BIN1)", "purple
     w("XIAO " + pin, to, col, "28 AWG", ["xiao", "drv2"], "drills")
 w("DRV#1 AOUT1", "Deploy N20 + (red)", "red", "28 AWG", ["drv1"] + LOG_F + ["chan_R", "pass_x", "pass_dn", "deploy_tabs"], "v37: over the front bulkhead, down the right channel, across and down the lead passage behind the holder, forward under the cradle's front wall to the end-cap tabs (never across the belly hooks)")
 w("DRV#1 AOUT2", "Deploy N20 - (black)", "black", "28 AWG", ["drv1"] + LOG_F + ["chan_R", "pass_x", "pass_dn", "deploy_tabs"], "")
-w("DRV#1 BOUT1", "Leg N20 + (red)", "red", "28 AWG", ["drv1"] + LOG_F + ["chan_R", "pass_x", "carrier_slot", "leg_tabs"], "v37: down the right channel, across and down the lead passage, in at the back of the holder's slot to the end-cap tabs (solder before the holder goes in; 40 mm slack). On deck 2: cross to the LEFT in front of the deck, back along the MP1584's left edge, across between the two boards to DRV#1 (six wires do not fit on the right)", extra=40)
-w("DRV#1 BOUT2", "Leg N20 - (black)", "black", "28 AWG", ["drv1"] + LOG_F + ["chan_R", "pass_x", "carrier_slot", "leg_tabs"], "", extra=40)
+w("DRV#1 BOUT1", "Leg N20 + (red)", "red", "28 AWG", ["drv1"] + LOG_L + ["chan_R", "pass_x", "carrier_slot", "leg_tabs"], "v37: down the right channel, across and down the lead passage, in at the back of the holder's slot to the end-cap tabs (solder before the holder goes in; 40 mm slack). On deck 2: cross to the LEFT in front of the deck, back along the MP1584's left edge, across between the two boards to DRV#1 (six wires do not fit on the right)", extra=40)
+w("DRV#1 BOUT2", "Leg N20 - (black)", "black", "28 AWG", ["drv1"] + LOG_L + ["chan_R", "pass_x", "carrier_slot", "leg_tabs"], "", extra=40)
 pod = 30                                    # round 3: the service loop is in the route (run_ -> loopa_ -> loopb_); round 8: soldered to the motor first, to DRV#2 LAST (30 to hold and cut)
 w("DRV#2 AOUT1", "Drill motor RIGHT + (red)", "red", "28 AWG", ["drv2", "run_R", "loopa_R", "loopb_R", "slot_R", "armx_R", "term_R"], "deck 2's right edge forward, a service loop aft beside the boards (35 mm), out of the right rail's lead slot (x 60.5 to 61.5, z 13.5 to 15.9), into the arm's lead hole on the shoulder's top (silicone wire)", extra=pod)
 w("DRV#2 AOUT2", "Drill motor RIGHT - (black)", "black", "28 AWG", ["drv2", "run_R", "loopa_R", "loopb_R", "slot_R", "armx_R", "term_R"], "", extra=pod)

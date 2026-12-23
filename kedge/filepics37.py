@@ -6,7 +6,8 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.jo
 from tools import stage_kit as K
 from PIL import Image, ImageDraw, ImageFont
 from platenames37 import FILES, path
-OUT, PK = sys.argv[1], sys.argv[2]
+import round37 as R
+OUT, PK = sys.argv[1], sys.argv[2]; TEN = R.ten(PK)
 D = f"{PK}/pictures"; os.makedirs(D, exist_ok=True)
 SL = json.load(open(f"{PK}/slices.json"))
 WORD = dict(frame="the frame (main body)", tail_plate="tail cover", deck="lower tray", deck2="upper tray", leg_carrier="holder of the leg motor", cap_L="left hinge cap", cap_R="right hinge cap",
@@ -27,7 +28,14 @@ ABOUT = {      # what it is | settings (tree supports: "build plate only" everyw
     "C_PETG_case": ("The real dart, the see-through covers.", "tree supports, build plate only, Don't support bridges on, 8 mm brim on both covers"),
 }
 hm = lambda h: "%d h %02d" % (int(h + 1 / 120), round((h + 1 / 120) % 1 * 60 // 5 * 5)) if h >= 1 else "%d min" % max(5, round(h * 12) * 5)
-bl = [("p", "One picture for each print file of the dart, seen from the front of the printer. The number in front of the name is the order. Everything at 0.2 mm layers and 100 % infill.")]
+if TEN:
+    ABOUT["0_PLA_fit_coupon"] = ("The fit test, the same as in the last round. Printed already? Then do not print it again.", ABOUT["0_PLA_fit_coupon"][1])
+    ABOUT["E_PLA_augers"] = ("The two new drills, only for the new body.", ABOUT["E_PLA_augers"][1])
+    ABOUT["T_PLA_test_build"] = ("The whole dart with the new body and the new drills in cheap PLA. You do not have to print it: it is there if you want to try the new shapes in plastic first. The orange parts need a brim.", ABOUT["T_PLA_test_build"][1])
+    ABOUT["D_TPU_nose_clamps"] = ("The soft parts, the same as in the last round.", ABOUT["D_TPU_nose_clamps"][1])
+    ABOUT["A_PPA-CF_real"] = ("The strong black parts, all on one plate. Only after the five measurements are in.", ABOUT["A_PPA-CF_real"][1])
+    ABOUT["C_PETG_case"] = ("The see-through covers. Only after the five measurements are in.", ABOUT["C_PETG_case"][1])
+bl = ([("box", R.WARN_DRILLS + " " + R.WARN_WAIT), ("p", "**These three files are new in round 10, in the folder print_now:** " + ", ".join(R.PRINT_NOW.values()) + ". The other files are only here to have the set complete.")] if TEN else []) + [("p", "One picture for each print file of the dart, seen from the front of the printer. The number in front of the name is the order. Everything at 0.2 mm layers and 100 % infill.")]
 BIG = ("T_PLA_test_build", "A_PPA-CF_real"); BRIMMED = "#e58a2e"; ONLY = sys.argv[3] if len(sys.argv) > 3 else None                    # ONLY: just this picture, no PDF
 
 
@@ -90,8 +98,8 @@ for key, stem in sorted(FILES.items(), key=lambda t: t[1]):
     K.trim(fn)
     mat = "TPU" if "TPU" in key else "PPA-CF" if "PPA" in key else "PETG" if "PETG" in key else "PLA"; q = SL[key]
     wd, ht = Image.open(fn).size; wmm = min(150 if key[0] in "TUABE" else 120, 95 * wd / ht if key[0] in "TUAB" else (88 if key[0] in "EC" else 62) * wd / ht)
-    bl += [("h", stem.replace("_", " ")), ("img", fn, wmm, f"{ABOUT[key][0]} **{mat}**, {ABOUT[key][1]}, {hm(q['time_h'])}, {q['grams']:.0f} g.")]
+    bl += [("h", (R.PRINT_NOW.get(key, stem) if TEN else stem).replace("_", " ")), ("img", fn, wmm, f"{ABOUT[key][0]} **{mat}**, {ABOUT[key][1]}, {hm(q['time_h'])}, {q['grams']:.0f} g.")]
     print(stem, flush=True)
 if ONLY: sys.exit(0)
-K.sheet(f"{PK}/KEDGE_v37_what_is_in_each_file.pdf", "The dart's print files", bl)
-print("wrote", f"{PK}/KEDGE_v37_what_is_in_each_file.pdf")
+K.sheet(R.pdf(PK, "what_is_in_each_file"), "The dart's print files, round 10" if TEN else "The dart's print files", bl)
+print("wrote", R.pdf(PK, "what_is_in_each_file"))

@@ -16,6 +16,8 @@ PICTURES = {
 # film : its pictures at 24 a second (docs/media/src/farm.sh list)
 FILMS = {'cut15': 360, 'turn_dart': 168, 'turn_launcher': 168, 'a_draw': 156, 'b_shot': 144, 'c_flight': 120, 'd_righting': 192, 'e_drills': 168, 'f_pull': 168, 'g_home': 180, 'h_build_dart': 240,
          'i_build_launcher': 288, 'j_gears': 168, 'k_glass': 192}
+# second versions (the launcher on a stand-in rover, finer ground): as soon as docs/media/film/NAME2.mp4 is there it takes the place of NAME
+SECOND = {n: n + '2' for n in ('b_shot', 'c_flight', 'f_pull', 'g_home', 'h_build_dart', 'i_build_launcher') if os.path.exists(f'{IN}/film/{n}2.mp4')}
 SHOWN = [n for n in FILMS if n not in ('turn_dart',)]       # turn_dart is only used as a head
 POSTER = {'d_righting': 120, 'g_home': 60, 'h_build_dart': 239, 'i_build_launcher': 287, 'j_gears': 96, 'k_glass': 70}     # which picture stands there before the film runs
 LIMIT = 2_000_000                                     # bytes for one film
@@ -44,6 +46,8 @@ for name, (to, width, q) in PICTURES.items():
 
 def source(name):
     """The finished film, or its pieces if they are all there and newer: [files], or []."""
+    if name in SECOND:
+        return [f'{IN}/film/{SECOND[name]}.mp4']
     whole, at, out = f'{IN}/film/{name}.mp4', 0, []
     parts = {}
     for f in os.listdir(f'{IN}/film/parts') if os.path.isdir(f'{IN}/film/parts') else []:
@@ -80,7 +84,7 @@ for name in FILMS:
     src, b = source(name), f'{OUT}/films/{name}.mp4'
     if src and any(newer(f, b) for f in src) and name in SHOWN:
         h264(src, "scale=1280:-2", b, LIMIT, sound=True)
-        j, k = f'{IN}/film/{name}.jpg', f'{OUT}/films/{name}.jpg'
+        j, k = f'{IN}/film/{SECOND.get(name, name)}.jpg', f'{OUT}/films/{name}.jpg'
         at = POSTER.get(name, 0)
         if os.path.exists(j):
             im = Image.open(j).convert('RGB')

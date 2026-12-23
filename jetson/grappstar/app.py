@@ -15,10 +15,10 @@ from dataclasses import asdict, dataclass, field
 from typing import Any, Dict, Optional
 
 from .ballistics import Ballistics
-from .comms.base import BaseClient, BaseDisconnected, BaseError, BaseTimeout
+from .comms.base import BaseClient, BaseDisconnected, BaseError, BaseTimeout, base_fw_text, fw_age
 from .comms.dart import Dart, DartError, DartPoller
 from .jlog import JLog
-from .mission import STEPS, Mission, MissionConfig, dart_seated, placement
+from .mission import STEPS, Mission, MissionConfig, arms_down, dart_seated, fold_unsure, folded, placement, look_first, base_err_text, tip_cap_n
 from .rover import OperatorRover, RoverDrive
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -53,6 +53,7 @@ class AppConfig:
     dart_hfov_deg: Optional[float] = None  # without a calibration: the Caddx Ant guess (vision.lens.DEFAULT_HFOV_DEG)
     dart_aspect: str = "4:3"
     dart_video_latency_s: float = 0.06    # capture delay of the dart video (MEASURE: learn latency)
+    notes: list = field(default_factory=list)   # what is wrong with settings.json, for the page (cli.site_settings)
     mission: MissionConfig = field(default_factory=MissionConfig)
 
 
@@ -73,7 +74,7 @@ class App:
         self.cfg = cfg or AppConfig()
         self.ui_token = self.cfg.ui_token
         self.rover = rover or OperatorRover()
-        self.lock = threading.RLock()
+        self.lock = threading.RLock()       # one start or manual move at a time (two pages, one phone pressed twice)
         os.makedirs(self.cfg.runs_dir, exist_ok=True)
         self.syslog = JLog(os.path.join(self.cfg.runs_dir, "system.jsonl"), echo=print)
         self.mlog: Optional[JLog] = None
@@ -221,7 +222,8 @@ class App:
 
     def launcher_state(self, tel: dict, phase) -> str:
         """LOADED (the spring is drawn, or may be: from the first move of a cock until the shot), REST, NOT_KNOWN_SAFE
-        (no base data and no reading that says it is at rest) or UNKNOWN (never any data). The carriage contact H open
+        (no base data and no reading that says it is at rest; and after FIRED until RESET: only that proves it empty) or
+        UNKNOWN (never any data). The carriage contact H open
         counts as LOADED whatever the phase says. A reading older than 3 s says nothing about now: a base that was at
         rest stays REST only while it answers."""
         if not tel and phase is None:
@@ -234,7 +236,28 @@ class App:
         if phase is None:
             return "UNKNOWN"
         stale = self.base.tel_t > 0 and time.time() - self.base.tel_t > 3.0
-        return "NOT_KNOWN_SAFE" if stale or not self.base.connected else "REST"
+        return "NOT_KNOWN_SAFE" if stale or phase == "RESETTING" or not self.base.connected else "REST"
+
+    def _look(self) -> tuple:
+        """(kind, plain words) while the base does not know whether the launcher is drawn: somebody has to look."""
+        tel = self.base.tel or {}
+        return look_first(getattr(self, "base_status", {}) if tel.get("fault") else {}, tel)
+
+    def warning(self) -> str:
+        """What the operator must know at any moment, "" when all is well: a STOP that is not confirmed, a log that is not
+        written, settings that were not used."""
+        out = []
+        if getattr(self.base, "stop_owed", ""):
+            out.append("STOP IS NOT CONFIRMED BY THE LAUNCHER: sending it again. Stay away. To be sure, pull the yellow plug by its string.")
+        if getattr(self.dart, "stop_owed", False) and self.dart.last:       # (a dart that was never on air has no drills to stop)
+            out.append("The dart has not answered the STOP: sending it again. Its drills may still turn.")
+        fw = getattr(self, "base_status", {}).get("fw")
+        if fw_age(fw) == "old":
+            out.append(base_fw_text(fw))
+        lg = self.mlog or self.syslog
+        if lg.error_text:
+            out.append(lg.error_text[:1].upper() + lg.error_text[1:] + ".")
+        return " ".join(out + list(self.cfg.notes))
 
     def _base_line(self, direction: str, obj: dict) -> None:
         lg = self.mlog
@@ -247,13 +270,14 @@ class App:
         ds = self.dart.last or {}
         m = self.mission.status() if self.mission else {"state": "IDLE", "step": "", "steps": STEPS, "history": [],
                                                        "prompt": None, "error": "", "run_dir": None}
+        look = self._look()
         log_tail = (self.mlog.tail if self.mlog else self.syslog.tail)[-12:]
         return {
             "t": time.time(),
             "sim": bool(self.sim),
             "base": dict(tel, link=self.base.link(),
                          seated=dart_seated(tel) if tel else None,   # sw S, read only with the carriage home (H)
-                         phase=getattr(self, "base_status", {}).get("phase"),
+                         phase=getattr(self, "base_status", {}).get("phase"), flew=look[0] == "flew", look=look[1],
                          launcher=self.launcher_state(tel, getattr(self, "base_status", {}).get("phase"))),
             "dart": dict(ds, link=self.dart.link()),
             "mission": m,
@@ -262,8 +286,11 @@ class App:
                         "mosaic": _brief(self.results.get("mosaic")), "errors": self.results.get("errors"),
                         "files": sorted(self.files)},
             "target": self.target,
+            "warn": self.warning(),
             "log": log_tail,
             "config": {"tow_limit_n": self.cfg.mission.tow_limit_n, "range_m": self.cfg.mission.range_m,
+                       "tip_pull_n": self.cfg.mission.tip_pull_n,
+                       "pull_max_n": min(self.cfg.mission.tow_limit_n, tip_cap_n(self.cfg.mission)),
                        "expected_m": round(self._expected_m(), 2), "springs": self.bal.springs, "drag_in": bool(self.cfg.mission.drag_in),
                        "cam_uncalibrated": bool(getattr(self.cam_model, "uncalibrated", True))},
         }
@@ -289,7 +316,7 @@ class App:
         except (TypeError, ValueError) as e:
             return {"ok": False, "msg": f"bad arguments for {name}: {e}"}
         except BaseError as e:
-            return {"ok": False, "msg": f"base refused: {e.err}"}
+            return {"ok": False, "msg": base_err_text(e) or f"base refused: {e.err}"}
         except (BaseTimeout, BaseDisconnected, DartError) as e:
             return {"ok": False, "msg": str(e)}
 
@@ -298,8 +325,14 @@ class App:
         return bool(self.mission and self.mission.running())
 
     def _new_run(self) -> str:
-        d = os.path.join(self.cfg.runs_dir, time.strftime("%Y%m%d-%H%M%S"))
-        os.makedirs(d, exist_ok=True)
+        # without a network the Jetson can start every day at the same old time: never write into an old folder
+        d0 = d = os.path.join(self.cfg.runs_dir, time.strftime("%Y%m%d-%H%M%S"))
+        for i in range(2, 1000):
+            try:
+                os.makedirs(d)
+                break
+            except FileExistsError:
+                d = f"{d0}-{i}"
         self.run_dir = d
         self.mlog = JLog(os.path.join(d, "mission.jsonl"), echo=print)
         self.dart.on_line = self.mlog.dart_line
@@ -318,25 +351,29 @@ class App:
         def analyse(frames, fl, outdir, **kw):
             from .analysis import run_post_flight
             return run_post_flight(frames, fl, outdir, terrain_model=tm, **kw)
-        return Mission(self.base, self.dart, self.cams, self.bal0, self.mlog, cfg=self.cfg.mission, rover=self.rover,
-                       get_target=lambda: self.target, run_dir=d, analyse=analyse, on_results=self._on_results)
+        m = Mission(self.base, self.dart, self.cams, self.bal0, self.mlog, cfg=self.cfg.mission, rover=self.rover,
+                    get_target=lambda: self.target, run_dir=d, analyse=analyse, on_results=self._on_results)
+        m.remember(self.mission)            # a dart that restarted does not know that it is anchored
+        return m
 
     def act_start(self) -> dict:
-        if self._busy():
-            return {"ok": False, "msg": "mission already running"}
-        if self.sim and not self.sim.wait_ready(0):
-            return {"ok": False, "msg": "simulator still rendering the flight, try again in a few seconds"}
-        self.mission = self._make_mission()
-        self.mission.start()
+        with self.lock:
+            if self._busy():
+                return {"ok": False, "msg": "mission already running"}
+            if self.sim and not self.sim.wait_ready(0):
+                return {"ok": False, "msg": "simulator still rendering the flight, try again in a few seconds"}
+            self.mission = self._make_mission()
+            self.mission.start()
         return {"ok": True, "msg": "mission started", "run_dir": self.run_dir}
 
     def act_recover(self) -> dict:
         """Bring the dart home after an aborted mission (review r2_H #4): release if anchored, fire a drawn launcher
         into a clear area, retrieve into the carriage. Same prompts and fault handling as a mission."""
-        if self._busy():
-            return {"ok": False, "msg": "mission running"}
-        self.mission = self._make_mission()
-        self.mission.start(recover=True)
+        with self.lock:
+            if self._busy():
+                return {"ok": False, "msg": "mission running"}
+            self.mission = self._make_mission()
+            self.mission.start(recover=True)
         return {"ok": True, "msg": "recovery started", "run_dir": self.run_dir}
 
     def act_preflight(self) -> dict:
@@ -365,7 +402,9 @@ class App:
         ok_d = self.dart.safe_stop(fast=True)
         log = self.mlog or self.syslog
         log.warn(f"STOP: base {'ok' if ok_b else 'NO REPLY'}, dart {'ok' if ok_d else 'NO REPLY'}")
-        return {"ok": ok_b, "msg": f"STOP sent: base {'ok' if ok_b else 'NO REPLY'}, dart {'ok' if ok_d else 'NO REPLY'}"}
+        msg = "Launcher stopped" if ok_b else "STOP NOT CONFIRMED by the launcher (NO REPLY): sending it again. Pull the yellow plug by its string"
+        msg += ", dart stopped." if ok_d else ". Dart: NO REPLY, sending it again."
+        return {"ok": ok_b, "base": ok_b, "dart": ok_d, "msg": msg}
 
     def act_estop(self) -> dict:
         if self.mission:
@@ -382,6 +421,8 @@ class App:
         return self.act_stop()
 
     def act_clear(self) -> dict:
+        if self._look()[1]:
+            return {"ok": False, "msg": self._look()[1] + " Go and look, then press Recover dart: it asks what you saw"}
         self.base.clear()
         return {"ok": True, "msg": "fault cleared"}
 
@@ -396,8 +437,24 @@ class App:
         """Reel the dart home into the carriage (base retrieve; needs the launcher at rest)."""
         if self._busy():
             return {"ok": False, "msg": "mission running"}
-        self.base.retrieve(duty=self.cfg.mission.approach_duty, max_n=self.cfg.mission.retrieve_limit_n)
+        c = self.cfg.mission
+        max_n = min(c.retrieve_limit_n, tip_cap_n(c))
+        if self._arms_maybe_out():
+            max_n = min(max_n, c.gentle_pull_n)
+            self.base.retrieve(duty=c.approach_duty, max_n=max_n)
+            return {"ok": True, "msg": f"retrieving with {max_n:g} N at most: the dart's arms may still be out "
+                                       "(Recover dart folds them first)"}
+        self.base.retrieve(duty=c.approach_duty, max_n=max_n)
         return {"ok": True, "msg": "retrieving: full speed to 1.5 m, then slowly into the carriage (SEATED)"}
+
+    def _arms_maybe_out(self) -> bool:
+        """Nobody promises that the arms are folded (the dart, or the last mission's memory): no hard pull by hand either."""
+        d, m = self.dart.last or {}, self.mission
+        if self.dart.link()["connected"] and folded(d):
+            return False
+        never = bool(m and m.knows_dart and not m.dart_anchored and not m.shot.get("arms_out"))     # flew, never anchored
+        return not (self.dart.link()["connected"] and never and d.get("phase") in ("IDLE", "LANDED", "ARMED")
+                    and d.get("arms_on_stops") is False and not fold_unsure(d))
 
     def act_jog(self, dir: int, ms: int = 300, motor: str = "wiper") -> dict:
         """Motor jog (deadman). -1 reels in; 1 turns forward only until the carriage leaves its stop (then cock)."""
@@ -405,6 +462,11 @@ class App:
             return {"ok": False, "msg": "mission running"}
         if motor not in ("wiper", None):
             return {"ok": False, "msg": "there is only the wiper motor"}
+        d, m = self.dart.last or {}, self.mission
+        out = (d.get("phase") in ("ANCHORING", "ANCHORED", "RELEASING") or fold_unsure(d)
+               or bool(m and (m.dart_anchored or m.shot.get("arms_out"))))
+        if int(dir) < 0 and out and not folded(d) and not arms_down(d):         # a jog pulls with up to 10 N
+            return {"ok": False, "msg": "the dart's arms may stand half way: a pull could break their motor. Use Recover dart"}
         self.base.jog(int(dir), min(int(ms), 1500))
         return {"ok": True, "msg": "jog"}
 
@@ -420,17 +482,20 @@ class App:
 
     def act_set(self, key: str, val: Any) -> dict:
         """Mission settings from the page only (review r2_H #1): tow_limit_n (max 50 N at the dart; the firmware refuses
-        more), check_n, retrieve_limit_n, range_m (how far out the dart lands, measured; 0 = computed) and the drag_in
-        switch. Base tuning and calibration stay on the CLI (python3 -m grappstar base cmd ...)."""
-        limits = {"tow_limit_n": (1, 50), "check_n": (1, 50), "retrieve_limit_n": (1, 50), "range_m": (0, 12)}
+        more), tip_pull_n (tipping test by hand, 0 = not done), check_n, retrieve_limit_n, range_m (how far out the dart
+        lands, measured; 0 = computed) and the drag_in switch. Base tuning and calibration stay on the CLI (python3 -m grappstar base cmd ...)."""
+        limits = {"tow_limit_n": (1, 50), "check_n": (1, 50), "retrieve_limit_n": (1, 50), "range_m": (0, 12),
+                  "tip_pull_n": (0, 200)}
         if key == "drag_in":                # allowed at any time: switching it off ends a running wind-in
             self.cfg.mission.drag_in = val in (True, 1, "1", "true", "on")
             return {"ok": True, "msg": f"gentle wind-in while drilling: {'on' if self.cfg.mission.drag_in else 'off'}"}
         if key not in limits:
             return {"ok": False, "msg": f"unknown setting {key} (base settings: use the CLI)"}
-        if self._busy() and key != "tow_limit_n":
+        if self._busy() and key not in ("tow_limit_n", "tip_pull_n"):
             return {"ok": False, "msg": "mission running"}
         v = float(val)
+        if key == "tip_pull_n" and not (v == 0 or 5 <= v <= 200):
+            return {"ok": False, "msg": "the tipping pull must be 5 to 200 N (scale in kg: times 10), or 0 = not tested"}
         if not (limits[key][0] <= v <= limits[key][1]) or (key == "range_m" and 0 < v < 1):
             return {"ok": False, "msg": "range_m must be 0 (computed) or 1 to 12 m" if key == "range_m" else
                     f"{key} must be {limits[key][0]} to {limits[key][1]} N"}
@@ -447,6 +512,13 @@ class App:
             return {"ok": True, "msg": f"recording to {d}"}
         paths = [cam.stop_recording() for cam in self.cams.values()]
         return {"ok": True, "msg": "recording stopped", "files": [p for p in paths if p]}
+
+    def _old_picture(self, cam: str) -> str:
+        """The page keeps the last picture of a camera that died. It says nothing about where things are now."""
+        st = self.cams[cam].status() if cam in self.cams and hasattr(self.cams[cam], "status") else {}
+        if st.get("connected") is False and st.get("age_s") is not None:
+            return f"the {cam} picture is old ({st['age_s']:.0f} s): check the camera cable"
+        return ""
 
     def _image_size(self, cam: str):
         c = self.cams.get(cam)
@@ -486,6 +558,8 @@ class App:
     def act_target_click(self, u: float, v: float, cam: str = "rover") -> dict:
         if cam != "rover":
             return {"ok": False, "msg": "targets are picked on the rover view"}
+        if self._old_picture("rover"):
+            return {"ok": False, "msg": self._old_picture("rover")}
         size = self._image_size("rover") or tuple(self.cfg.rover_size)
         t = self._set_target(float(u) * size[0], float(v) * size[1], size, "click")
         return {"ok": bool(t.get("ok")), "msg": t.get("msg", ""), "target": t}
@@ -496,6 +570,8 @@ class App:
         f = c.latest() if c else None
         if f is None:
             return {"ok": False, "msg": "no rover video"}
+        if self._old_picture("rover"):
+            return {"ok": False, "msg": self._old_picture("rover")}
         d = detect_orange(f.img)
         if d is None:
             return {"ok": False, "msg": "no orange marker found"}

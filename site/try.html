@@ -18,29 +18,31 @@
 <header class="bar">
   <a class="name" href="index.html">GrappStar</a>
   <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
-  <nav id="nav" aria-label="Pages"><ul><li><a href="dart.html">Dart</a></li><li><a href="launcher.html">Launcher</a></li><li><a href="proof.html">Proof</a></li><li><a href="why.html">Why</a></li><li><a href="build.html">Build</a></li><li><a href="next.html">Next</a></li><li><a href="try.html" aria-current="page">Try it</a></li></ul></nav>
+  <nav id="nav" aria-label="Pages"><ul><li><a href="dart.html">Dart</a></li><li><a href="launcher.html">Launcher</a></li><li><a href="films.html">Films</a></li><li><a href="proof.html">Proof</a></li><li><a href="why.html">Why</a></li><li><a href="build.html">Build</a></li><li><a href="next.html">Next</a></li><li><a href="try.html" aria-current="page">Try it</a></li></ul></nav>
   <div class="tow" aria-hidden="true"></div>
 </header>
 <main id="main">
 <section class="band sky toy" id="toy">
   <div class="in">
-    <div class="head" style="margin-bottom:20px"><h1>Would it get out?</h1>
-      <p class="lead">These are the project's own formulas, the same ones the drawings rest on. Everything here is calculated. No throw and no pull has been tested.</p></div>
+    <div class="head" style="margin-bottom:26px"><h1>Would it get out?</h1>
+      <p class="lead">Set it up, then throw. These are the project's own formulas, the same ones the drawings rest on. Everything here is calculated. No throw and no pull has been tested.</p></div>
   </div>
-  <svg class="draw scene" role="img" aria-label="Side view of the throw and of the rover on the slope"></svg>
+  <div class="field">
+    <svg class="draw scene" role="img" aria-label="Side view: on the left the throw on flat ground, on the right the rover on its slope with the rope to the dart"></svg>
+    <div class="ctl"><button class="btn hot throw" type="button">Throw</button><p class="verdict" aria-live="polite">Pick springs, ground and slope. Then press Throw.</p></div>
+  </div>
   <div class="in">
-    <p class="verdict" aria-live="polite"></p>
-    <div class="holds" id="gauge"></div>
     <div class="knobs">
       <fieldset class="seg"><legend>Springs</legend><div>
         <label><input type="radio" name="springs" id="s1" value="1"><span>1</span></label><label><input type="radio" name="springs" id="s2" value="2"><span>2</span></label><label><input type="radio" name="springs" id="s3" value="3" checked><span>3</span></label></div></fieldset>
-      <fieldset class="seg"><legend>Ground</legend><div>
+      <fieldset class="seg wide2"><legend>Ground</legend><div>
         <label><input type="radio" name="soil" id="g-loam" value="loam" checked><span>Settled garden soil</span></label><label><input type="radio" name="soil" id="g-bed" value="bed"><span>Freshly dug</span></label><label><input type="radio" name="soil" id="g-damp" value="damp"><span>Damp sand</span></label><label><input type="radio" name="soil" id="g-sand" value="sand"><span>Dry sand</span></label><label><input type="radio" name="soil" id="g-hard" value="hard"><span>Hard and dry</span></label></div></fieldset>
-      <label class="c" for="k-mass"><span>Rover and launcher weigh <output class="v" for="k-mass"></output></span><input id="k-mass" type="range" min="7" max="66" step="1" value="20"></label>
       <label class="c" for="k-slope"><span>Slope <output class="v" for="k-slope"></output></span><input id="k-slope" type="range" min="0" max="40" step="1" value="15"></label>
+      <label class="c" for="k-mass"><span>Rover and launcher weigh <output class="v" for="k-mass"></output></span><input id="k-mass" type="range" min="7" max="66" step="1" value="20"></label>
       <label class="c" for="k-wheels"><span>Its wheels alone still manage <output class="v" for="k-wheels"></output></span><input id="k-wheels" type="range" min="-1" max="30" step="1" value="10"></label>
       <label class="c" for="k-pitch"><span>Rail points up by <output class="v" for="k-pitch"></output></span><input id="k-pitch" type="range" min="20" max="55" step="1" value="34"></label>
     </div>
+    <div class="holds" id="gauge"></div>
   </div>
 </section>
 
@@ -66,7 +68,7 @@
   <div class="hole" aria-hidden="true"></div>
   <div class="cols">
     <div class="small dim m"><p>State of 23 December 2026. No complete machine exists yet, nothing of this version has been fired, and no drill of it has been in soil. Hollow figures on this site are calculated, solid ones are real.</p><p>Pictures are rendered from the drawings. Built with the help of AI.</p></div>
-    <ul class="small"><li><a href="dart.html">Dart</a></li><li><a href="launcher.html">Launcher</a></li><li><a href="proof.html">Proof</a></li></ul>
+    <ul class="small"><li><a href="dart.html">Dart</a></li><li><a href="launcher.html">Launcher</a></li><li><a href="films.html">Films</a></li><li><a href="proof.html">Proof</a></li></ul>
     <ul class="small"><li><a href="why.html">Why</a></li><li><a href="build.html">Build</a></li><li><a href="next.html">Next</a></li><li><a href="try.html">Try it</a></li><li><a href="proof.html#made">How it was made</a></li></ul>
   </div>
 </footer>

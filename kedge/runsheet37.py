@@ -56,8 +56,9 @@ E += [p("KEDGE dart v37: build day run sheet", H1),
       p("<b>LEFT and RIGHT in this sheet: put the dart on its belly with the NOSE POINTING AT YOU. Its left is on your left, its right on your right.</b> (Seen from behind it is the other way round.)"),
       p("Rules for the whole day: the power loop plug stays OUT while you solder, move a wire or plug in USB. Never let the two cells touch metal "
         "together. One step at a time; each step says what you should see before you move on. Detailed wiring help: firmware/dart/WIRING.md and BENCH_TEST.md.")]
-E += [p("0. Fit test FIRST (one PLA print, then a small one in TPU)", H2),
-      p("Your printer decides the fits, so test them before the long prints. Print 1_dart_fit_test_PLA and 1_dart_fit_test_soft_pieces_TPU (rings and plugs). Each test has three "
+E += [p("0. Fit test (you may skip it)", H2),
+      p("<b>Skipped it and printed the big test plate straight away? Fine:</b> that plate shows the same things, only later. Do the sheet \"The big dart plate is done. Now what?\" and go on with section 1. "
+        "Otherwise: your printer decides the fits, so test them before the long prints. Print 1_dart_fit_test_PLA and 1_dart_fit_test_soft_pieces_TPU (rings and plugs). Each test has three "
         "versions marked with 1, 2 or 3 notches (1 = tightest). Every feature lies on the bed the way it does in the real part (the frame's holes are horizontal, the arm's can tube lies down). "
         "For each row write down the notch count that works best, then send the list to Claude: "
         "the generator has ONE fit table and every joint of the dart takes its clearance from it, so the big parts come out right for your printer. "
@@ -65,7 +66,7 @@ E += [p("0. Fit test FIRST (one PLA print, then a small one in TPU)", H2),
 cr = [["Row", "What to try", "Versions (1 / 2 / 3)", "Good fit", "Now set"],
       ["A run", "Ø9 D pin through the three horizontal Ø9 holes (the pod axle's journal), the six-sided Ø6 pin through the three horizontal teardrop Ø6 holes (the leg coupler's bore)", "+0.3 / +0.4 / +0.5", "turns freely, no wobble you can feel", "+%.2f" % FIT.get("run", 0.4)],
       ["B key", "the Ø9 D pin in the vertical D holes (the arm head)", "+0.1 / +0.2 / +0.3", "slides on by hand, no turning play", "+%.2f" % FIT.get("key", 0.2)],
-      ["C insert", "FIRST hold an insert to a ruler and write down how WIDE and how LONG it is (4 wide and 5 long is assumed). Then heat-set one in each hole: three horizontal (as the caps' and the tail cover's), three vertical (the holder's); iron 290 to 300 °C for PPA-CF, ~220 °C for this PLA", "Ø3.8 / 4.0 / 4.5", "goes in straight, does not turn when an M3 screw is tightened", "Ø%.1f" % P.get("INS_D", 4.0)],
+      ["C insert", "FIRST hold an insert to a ruler and write down how WIDE and how LONG it is (4 wide and 5 long is assumed). Then heat-set one in each hole: three horizontal (as the caps' and the tail cover's), three vertical (the holder's); iron 280 °C for PPA-CF, ~220 °C for this PLA", "Ø3.8 / 4.0 / 4.5", "goes in straight, does not turn when an M3 screw is tightened", "Ø%.1f" % P.get("INS_D", 4.0)],
       ["D pocket", "12 x 10 plug in the three pockets (the deploy motor's pocket); a drill motor in the three D tubes lying down (as the arm prints: the top bridged)", "+0.2 / +0.3 / +0.4 a side; tubes +0.10 / 0.15 / 0.25", "plug drops in with no rattle; motor slides in by hand, no play", "+%.2f" % FIT.get("pocket", 0.3)],
       ["L motor gauge", "the small open tower: FIRST cut and fold the motor's two metal tabs (step 4.%d). Then drop it in from above, round end down, box end up, until the two round collars of its shaft lie in the two notches. DO THIS ONE FIRST: it proves the big frame will take your motors" % ST["tabs"], "one", "the motor drops in by hand and hangs on its shaft's collars, a strip of paper passes under its round end, its top is just under the rim (0.25)", "+%.2f" % FIT.get("pocket", 0.3)],
       ["E slide", "the 1.2 strip in the three tray channels; the hook under the three lips (the covers)", "gap 1.4 / 1.6 / 1.8; hook +0.2 / 0.3 / 0.4", "slides the full length with a light push, no rattle", "+%.2f" % FIT.get("slide", 0.3)],
@@ -152,7 +153,7 @@ sc = [["Where", "Insert", "Screw", "Reach it", "Holds"],
       ["Drills (2, no screw)", "none: the insert is screwed onto the shaft against the nut, cold", "", "", "the nut on the shaft (a jam nut)"]]
 E += [tbl(sc, [27, 48, 36, 24, 34], 7.2)]
 E += [p("3. Heat-set inserts (before anything else goes into the frame)", H2)]
-E += steps(["The holes are Ø4.0 (or what row C picked); the insert is 5 long, the rest is melt room. Iron with an insert tip at 290 to 300 °C for PPA-CF. Practise on the fit test pieces first.",
+E += steps(["The holes are Ø4.0 (or what row C picked); the insert is 5 long, the rest is melt room. Iron with an insert tip at about 280 °C for PPA-CF. Practise on the fit test pieces first.",
             "Two inserts go into the lobes (one each side, from the side the pod caps sit on). Two go into the tail blocks from the tail end (beside the tail opening, high up). One goes up into the front block from below, above the holder's foot pocket. That is all five (the drills' two inserts are not heated: step 4.%d)." % ST["drills"],
             "Stand the insert on the hole, put the iron in it, let it sink with light pressure, straight. Stop when it is flush. Hold a flat steel part on it for 10 s while it cools.",
             "Check: an M3 screw goes in by hand, straight, and the insert does not turn."])

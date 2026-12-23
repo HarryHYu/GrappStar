@@ -7,19 +7,25 @@ Every building step as a picture. Orange and yellow is what goes in now, the red
 | The files 3_dart_test_build (everything hard, one plate) and 3_dart_soft_parts. No wires, no electronics. It shows whether everything slides together and swings. | The files 4 and 5 (real parts), with the drills and the soft parts you already have. After the test build is good. All steps, with the wiring. |
 | Do the steps marked test, twice: first without the two right-angle motors, so the drills and the leg swing by hand, then with all four motors (no wires). | Do every step. 8, 10, 11 and 12 have no picture: they are soldering and switching on. |
 
-Printing: the test build takes 9 h 40 min, the soft parts 35 min. You need 5 screws M3 x 8, 7 brass inserts, 2 M3 nuts, 3 paperclips and the small tools (they are on the test build's plate, and on the fit test's). No glue.
+Printing: the test build takes 9 h 40 min, the soft parts 35 min. You need 5 screws M3 x 8, 7 brass inserts, 2 M3 nuts, 3 paperclips and the small tools (they are on the test build's plate). From the drawer: a soldering iron, pliers, side cutters, tweezers, a sharp knife, a fine flat file, a small hacksaw, the 2.5 mm key for the screws, a caliper, one charged battery with two loose wires, a bit of card. No glue.
 
-**Before you start:** all supports out of the frame (also under the two long lips inside, scrape them smooth: the trays slide there), the brim of both covers cut flush, the groove round each drill arm's tube clean.
+**Before you start:** do the sheet "The big dart plate is done. Now what?" first (KEDGE_v37_after_the_print): cleaning, five measurements, trying every joint dry.
 
 ## 0  Brass inserts first (test and real)
 
-Melt five inserts into the frame: one on each side where the caps go, two at the tail beside the opening, one from below in the front block. Soldering iron at 220 C for PLA, 290 to 300 C for the black PPA-CF. Slowly, until level. The other two inserts stay cold, they belong to the drills (step 14).
+Melt five inserts into the frame: one on each side where the caps go, two at the tail beside the opening, one from below in the front block. Soldering iron at 220 C for PLA, 280 C for the black PPA-CF. Slowly, until level. The other two inserts stay cold, they belong to the drills (step 14).
 
 ## 1  Battery contacts (real only)
 
 ![](../../out37/review/build/1.jpg "118 mm")
 
 Solder their wires first. The spring goes to the front, the flat plate to the back. Each drops into its rim from above.
+
+## 2  The two right-angle motors: tabs and flat sides (test and real)
+
+Cut the two metal tabs on the back of both motors to about 2 mm and bend them flat, pointing outward, away from the little round bump in the middle. Uncut they stand in the way and the motor does not go into its pocket. Real build: solder a thin wire on each tab first, the wire leaving toward the bump.
+
+**Then turn the flat side of both shafts up, now, while the motors are still outside.** You cannot turn these shafts by hand (never try with pliers, it breaks the gears). Hold two wires from one battery to the two tabs for a moment, again and again, until the flat side looks up when the motor stands with its box end up.
 
 ## 3  Leg motor (test and real)
 
@@ -49,7 +55,7 @@ Solder the capacitor's two wires on first and let them hang out of the tail on t
 
 ![](../../out37/review/build/9.jpg "140 mm")
 
-Real build: wire them on the table first, held apart by the two racks (tool 6). Then push both in from the tail together, until the upper one sits firm.
+Real build: wire them on the table first, held apart by the two open frames (tray racks). Then push both in from the tail together, until the upper one sits firm.
 
 **11 and 12 (real only): switch on now**, while everything is open. Test which way each motor turns, then turn both motor shafts until their flat sides look up.
 
@@ -57,13 +63,13 @@ Real build: wire them on the table first, held apart by the two racks (tool 6). 
 
 ![](../../out37/review/build/13.jpg "112 mm")
 
-They are the same part. Push them onto the motor's shaft from both sides at the same time, flat side up.
+They are the same part. Push them onto the motor's shaft from both sides at the same time, flat side up. **In the first round there is no motor between them:** put a strip of card, 11 mm wide and rolled up, in the middle, so that they cannot slide inward.
 
 ## 14  The two drills, on the table (test and real)
 
 ![](../../out37/review/build/14.jpg "140 mm")
 
-**One small dimple on the drill's thick end is the LEFT drill, two dimples the RIGHT one.** Real build: cut and fold the motor's two metal tabs, push the wires down through the hole in the arm and solder them on, then mark them with a pen (the run sheet has the lengths). Left drill: nut first, then the insert screwed tight against it. Right drill: insert first, then the nut (the gauges, tools 1 and 2, set how far). Motor into the arm, back end first. Drill over it. The bent paperclip goes in through the small hole near the drill's thick end and round inside: now the drill turns but cannot come off.
+**One small dimple on the drill's thick end is the LEFT drill, two dimples the RIGHT one.** **Which arm is left?** Hold the arm with its long flat finger down and the tube pointing away from you: the tube to the left of the round head is the LEFT arm. The two hinge caps are mirror images as well: only the right one lets its long finger go into the groove. Test and real: cut and fold the motor's two metal tabs. Real build: push the wires down through the hole in the arm and solder them on, then mark them with a pen (the run sheet has the lengths). Left drill: nut first, then the insert screwed tight against it. Right drill: insert first, then the nut (the two nut gauges set how far: one notch for left, two notches for right; the block with the slit turns the insert). Motor into the arm, back end first. Drill over it. The bent paperclip goes in through the small hole near the drill's thick end and round inside: now the drill turns but cannot come off.
 
 ## 15  Drills onto the dart (test and real)
 
@@ -89,7 +95,7 @@ Both slide on from the tail along the rails, the belly cover first.
 
 ![](../../out37/review/build/18.jpg "100 mm")
 
-Seen from above, cut open. The rope goes in at one hole, round the thick post that is part of the frame, and out at the other hole. Pull it through with a half ring bent from a paperclip (tool 4).
+Seen from above, cut open. The rope goes in at one hole, round the thick post that is part of the frame, and out at the other hole. Pull it through with a half ring: bend a paperclip round the small round post.
 
 ## 19  Tail cover (test and real)
 

@@ -16,7 +16,7 @@ One picture for each print file of the dart, seen from the front of the printer.
 
 ## 2 dart drills PLA
 
-![The two drills, for the garden test and for the real dart. **PLA**, tree supports, build plate only, 5 mm brim, 1 h 15, 19 g.](../pictures/2_dart_drills_PLA.jpg "61 mm")
+![The two drills, for the garden test and for the real dart. **PLA**, tree supports, build plate only, Don't support bridges on, 5 mm brim, 1 h 15, 19 g.](../pictures/2_dart_drills_PLA.jpg "61 mm")
 
 ## 3 dart soft parts TPU
 
@@ -28,8 +28,8 @@ One picture for each print file of the dart, seen from the front of the printer.
 
 ## 4 dart real black parts PPA-CF
 
-![The real dart: all the strong black parts on one plate. Only after the test build is good. **PPA-CF**, tree supports, build plate only, 8 mm brim on the two orange parts, dry filament, 6 h 35, 100 g.](../pictures/4_dart_real_black_parts_PPA-CF.jpg "103 mm")
+![The real dart: all the strong black parts on one plate. Only after the test build is good. **PPA-CF**, tree supports, build plate only, Don't support bridges on, 8 mm brim on the two orange parts, dry filament, 6 h 35, 100 g.](../pictures/4_dart_real_black_parts_PPA-CF.jpg "103 mm")
 
 ## 5 dart real covers PETG
 
-![The real dart, the see-through covers. **PETG**, tree supports, build plate only, 8 mm brim on both covers, 1 h 35, 16 g.](../pictures/5_dart_real_covers_PETG.jpg "66 mm")
+![The real dart, the see-through covers. **PETG**, tree supports, build plate only, Don't support bridges on, 8 mm brim on both covers, 1 h 35, 16 g.](../pictures/5_dart_real_covers_PETG.jpg "66 mm")

@@ -9,8 +9,8 @@ from platenames37 import FILES, path
 OUT, PK = sys.argv[1], sys.argv[2]
 D = f"{PK}/pictures"; os.makedirs(D, exist_ok=True)
 SL = json.load(open(f"{PK}/slices.json"))
-WORD = dict(frame="the frame (main body)", tail_plate="tail cover", deck="lower tray", deck2="upper tray", leg_carrier="holder of the leg motor", cap_L="hinge cap", cap_R="hinge cap",
-            cover_top="top cover", cover_belly="belly cover", hatch="lid", drill_leg_L="drill arm", drill_leg_R="drill arm", drill_leg_L_auger="left drill (1 dimple)",
+WORD = dict(frame="the frame (main body)", tail_plate="tail cover", deck="lower tray", deck2="upper tray", leg_carrier="holder of the leg motor", cap_L="left hinge cap", cap_R="right hinge cap",
+            cover_top="top cover", cover_belly="belly cover", hatch="lid", drill_leg_L="left drill arm", drill_leg_R="right drill arm", drill_leg_L_auger="left drill (1 dimple)",
             drill_leg_R_auger="right drill (2 dimples)", coupler_L="round shaft", coupler_R="round shaft", righting_leg="righting leg", leg_coupler_L="six-sided piece (2 are spares)",
             leg_coupler_R="six-sided piece (2 are spares)", leg_coupler_spare_1="six-sided piece (2 are spares)", leg_coupler_spare_2="six-sided piece (2 are spares)", nose="nose", cell_pad_1="battery clamp", cell_pad_2="battery clamp",
             nut_gauge_L="nut gauges", nut_gauge_R="nut gauges", insert_wrench="insert wrench",
@@ -20,11 +20,11 @@ ABOUT = {      # what it is | settings (tree supports: "build plate only" everyw
     "0_PLA_fit_coupon": ("The fit test. Small pieces with three sizes each: it shows which gaps your printer needs. Print this first.", "tree supports, build plate only"),
     "0b_TPU_fit_coupon_rings": ("The rubbery half of the fit test.", "no supports, slow"),
     "0c_PLA_socket_test": ("One tiny block of the fit test. Only if you printed the fit test before 23 December: its square holes were too small then.", "no supports"),
-    "E_PLA_augers": ("The two drills, for the garden test and for the real dart.", "tree supports, build plate only, 5 mm brim"),
+    "E_PLA_augers": ("The two drills, for the garden test and for the real dart.", "tree supports, build plate only, Don't support bridges on, 5 mm brim"),
     "T_PLA_test_build": ("The whole test dart on one plate, in cheap PLA: every hard part and the small tools you need to put it together. The orange parts need a brim.", "tree supports, build plate only, 8 mm brim on the six orange parts"),
     "D_TPU_nose_clamps": ("The soft parts, for the test build and the real dart.", "no supports, slow"),
-    "A_PPA-CF_real": ("The real dart: all the strong black parts on one plate. Only after the test build is good.", "tree supports, build plate only, 8 mm brim on the two orange parts, dry filament"),
-    "C_PETG_case": ("The real dart, the see-through covers.", "tree supports, build plate only, 8 mm brim on both covers"),
+    "A_PPA-CF_real": ("The real dart: all the strong black parts on one plate. Only after the test build is good.", "tree supports, build plate only, Don't support bridges on, 8 mm brim on the two orange parts, dry filament"),
+    "C_PETG_case": ("The real dart, the see-through covers.", "tree supports, build plate only, Don't support bridges on, 8 mm brim on both covers"),
 }
 hm = lambda h: "%d h %02d" % (int(h + 1 / 120), round((h + 1 / 120) % 1 * 60 // 5 * 5)) if h >= 1 else "%d min" % max(5, round(h * 12) * 5)
 bl = [("p", "One picture for each print file of the dart, seen from the front of the printer. The number in front of the name is the order. Everything at 0.2 mm layers and 100 % infill.")]

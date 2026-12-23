@@ -1,37 +1,37 @@
 # Anchor C: a light scoop that the winch pulls into the ground
 
-24 December 2026, second version. **Simulated and calculated. Nothing here was printed, thrown or pulled.** Every number is MEASURED (by others), CALCULATED or GUESSED. The first version had a mistake: its simulation began with the nose already 6 cm in the ground, and it left out how hard the soil is. That made garden soil look far too good.
+24 December 2026, third version. **Simulated and calculated. Nothing here was printed, thrown or pulled.** Every number is MEASURED (by others), CALCULATED or GUESSED. The first version had a mistake: its simulation began with the nose already 6 cm in the ground, and it left out how hard the soil is. In this third version the blade is flatter (25 degrees instead of 30), see section 5.
 
 ## 1. The answer first
 
 ![The two parts and how it lands](img/parts.png)
 
 - **What it is:** a flat pointed blade, 17 x 17 cm, with a thin arm. The line pulls at the end of the arm, the nose goes down, the blade digs in. No motor, no battery, no screws. A horn stops it from lying on its back.
-- **Weight of the large size: 120 g** (65 g blade, 34 g arm, 20 g of coins on the nose). The rival plough weighs 250 g.
-- **Dry sand, highest pull between 60 and 120 cm: best guess 95 N, range 60 to 150 N.** The rival, measured the same way: 75 N (58 to 90). So on paper **about the same force or a little more with half the weight.** After 60 cm: 75 N (45 to 130).
-- **It needs way. In the first 5 cm it holds almost nothing (about 2 N).** It slips about 22 cm before it holds 38 N.
-- **Garden soil: probably not.** With the soil hardness that team B guessed, it skates on settled loam and lawn every time. It is too light to push its nose in. In a loose dug bed it should work.
-- **150 N in dry sand at 120 g: no.** That needs about 180 g (peak 117 to 236 N, simulated).
+- **Weight of the large size: 121 g** (65 g blade, 36 g arm, 20 g of coins on the nose). The rival plough weighs 250 g.
+- **Dry sand, highest pull between 60 and 120 cm: best guess 70 N, range 40 to 125 N.** The rival, measured the same way: 75 N (58 to 90). So on paper **about the same force with half the weight. It is lighter, not stronger.**
+- **It needs way. In the first 5 cm it holds almost nothing (about 2 N).** It slips about 30 cm before it holds 38 N.
+- **Loose garden soil: probably yes. Settled soil: a coin toss. Lawn: no,** it skates. This hangs on the soil hardness, and that is only guessed.
+- **150 N in dry sand at 120 g: no.** That needs about 220 g (100 to 190 N, simulated).
 
 ## 2. Side by side with the other anchors
 
 Same five soils, same soil ranges and **the same guessed hardness as team B**. Middle of 100 random soils, in brackets 10 to 90 %, model error included. The simulated winch stops at 160 N.
 
-| Large, 120 g, simulated | Dry sand | Damp sand | Dug bed | Settled loam | Firm lawn |
+| Large, 121 g, simulated | Dry sand | Damp sand | Dug bed | Settled loam | Firm lawn |
 |---|---|---|---|---|---|
-| First 5 cm, N | 2 (1 to 4) | 6 (4 to 17) | 19 (11 to 28) | 6 (4 to 9) | 7 (5 to 10) |
-| **After 60 cm, N** | **97 (61 to 140)** | **6 (3 to over 150)** | **over 150 (96 up)** | **4 (3 to 6)** | **5 (3 to 7)** |
-| Highest, 60 to 120 cm, N | 140 (82 up) | 6 (3 to over 150) | over 150 | 4 (3 to 6) | 5 (4 to 8) |
-| Slips before it holds 38 N | 22 cm (14 to 32) | 8 cm or never | 8 cm (6 to 11) | never | never |
-| Line at 30 degrees after 60 cm, N | 67 (37 to 101) | 6 (3 to 122) | 138 (91 up) | 4 | 4 |
-| **Bites in** | **100 %** | **35 %** | **98 %** | **0 %** | **0 %** |
-| Bites, soil twice as hard | 98 % | 0 % | 0 % | 0 % | 0 % |
+| First 5 cm, N | 2 (1 to 3) | 13 (7 to 21) | 15 (9 to 22) | 11 (6 to 40) | 10 (6 to 14) |
+| **After 60 cm, N** | **71 (46 to 108)** | **151 (88 up)** | **137 (78 up)** | **10 (5 to over 150)** | **8 (5 to 11)** |
+| Highest, 60 to 120 cm, N | 99 (62 to 146) | over 150 (115 up) | over 150 (93 up) | 10 (5 to over 150) | 8 (5 to 11) |
+| Slips before it holds 38 N | 29 cm (17 to 46) | 10 cm (7 to 15) | 9 cm (7 to 12) | often never | never |
+| Line at 30 degrees after 60 cm, N | 52 (30 to 78) | 118 (71 up) | 135 (79 up) | 9 (4 to over 150) | 4 |
+| **Bites in** | **100 %** | **94 %** | **100 %** | **47 %** | **1 %** |
+| Bites, soil twice as hard | 99 % | 13 % | 62 % | 0 % | 0 % |
 | Team B, 133 g screw fork | 17 (13 to 25) | 27 (4 to 45) | 28 (18 to 51) | 56 (34 to 106) | 48 (26 to 80) |
 | Rival, 250 g, measured | 75 (58 to 90); 25 at 30 degrees | nobody knows | nobody knows | nobody knows | nobody knows |
 
-- **It either bites or it does not.** There is little in between. If the nose gets in, sticky soil holds far over 100 N, but those high numbers were never checked against a test.
-- **For dry sand I trust 75 N after 60 cm and 95 N at the highest, not 97 and 140.** The same simulation puts the rival at about 96 N, and it had 75. The area rule in section 3 gives 60 to 100 N.
-- **Team B and this one fit together:** the fork is for soil that sticks, the scoop is for sand.
+- **It either bites or it does not.** There is little in between. The high numbers in moist soil were never checked against a test.
+- **For dry sand I trust 55 N after 60 cm and 70 N at the highest, not 71 and 99.** The same simulation puts the rival at about 96 N in these soils, and it had 75.
+- **Team B and this one fit together:** the fork is for firm soil, the scoop is for sand and loose ground.
 
 ## 3. What the papers teach, and how good the simulation is
 
@@ -53,7 +53,7 @@ Same five soils, same soil ranges and **the same guessed hardness as team B**. M
 - Some widths and weights of the big models are guessed.
 - **Hardness was not checked at all.** All nine tests were in dry sand.
 
-**Second way, without simulation:** the models of [3] held 2.2 to 3.7 x soil weight x area^1.5. For our blade that is **60 to 100 N** after 60 cm.
+**Second way, without simulation:** the models of [3] held 2.2 to 3.7 x soil weight x area^1.5. For our blade that is **60 to 100 N** after 60 cm; the simulation says 38 to 54, so it is on the careful side here.
 
 ## 4. What the search showed
 
@@ -65,57 +65,74 @@ About 3000 stiff and 300 hinged shapes were tried.
 
 | Front edge | Dry sand | Damp sand | Dug bed | Settled loam | Firm lawn |
 |---|---|---|---|---|---|
-| 1.5 mm, blunt nose 19 mm wide | 67 % | 0 | 0 | 0 | 0 |
-| Worn to 1 mm | 96 % | 0 | 0 | 0 | 0 |
-| **As drawn: 0.5 mm, nose 4 mm** | **100 %** | **38 %** | **100 %** | **0** | **0** |
-| 60 g of coins instead of 20 | 100 % | 75 % | 100 % | 4 % | 0 |
-| 0.2 mm, like a knife | 100 % | 100 % | 100 % | 100 % | 29 % |
+| 1.5 mm, blunt nose 19 mm wide | 96 % | 0 | 0 | 0 | 0 |
+| Worn to 1 mm | 100 % | 21 % | 71 % | 0 | 0 |
+| **As drawn: 0.5 mm, nose 4 mm** | **100 %** | **88 %** | **100 %** | **50 %** | **0** |
+| 60 g of coins instead of 20 | 100 % | 100 % | 100 % | 79 % | 4 % |
+| 0.2 mm, like a knife | 100 % | 100 % | 100 % | 100 % | 100 % |
 
-- So a thin **steel edge** (a strip cut from a tin) is the next idea. It is sharp, so it is a safety question for a thrown thing.
-- **Blade to arm 30 degrees.** 36 degrees holds a quarter more in dry sand but hardly bites in a dug bed.
+- So a thin **steel edge** is the next idea. It is sharp, so it is a safety question for a thrown thing.
 - **Arm 22 cm.** With 15 cm the first shapes skated.
-- **A hinged type like a Danforth** works on both sides and folds flat, but small changes made it skate, and sand can jam the hinge. I tried it only with the old start, so it is not judged yet.
+- **A hinged type like a Danforth** works on both sides and folds flat, but small changes made it skate. I tried it only with the old, wrong start, so it is not judged yet.
 
-## 5. The problems
+## 5. The angle: best in the worst case
 
-- **Landing** (CALCULATED, flat hard ground): flat 34 %, on the left or right side 28 % each, on its tail 11 %. Only on its tail is the nose in the air; a level pull should tip it over. **On its side the nose must dig in and turn it upright. My side view cannot show that.**
-- **Slim for the throw: not solved.** 24 x 17 x 18 cm is bulky.
-- **Letting go.** In dry sand 20 N straight up. In soil that sticks it can get stuck: 130 N in a dug bed after 60 cm. **So stop the winch as soon as the force is enough.** Stopped at 50 N it comes up with 14 N. Reserve: a second line at the horn root, pulled back and up.
+How far can the real angle be from the drawn one? Middle size, CALCULATED:
+
+| Cause | Moves the angle by |
+|---|---|
+| Play in the hook, 0.35 mm | up to 0.5 degrees steeper |
+| Print error 0.2 mm at both contacts | 0.6 either way |
+| Arm bends (PLA) | 2.2 steeper at 50 N, 4.5 at 100 N |
+| Blade bends | 1.0 steeper at 50 N, 2.0 at 100 N |
+
+- **The load always makes it steeper, toward the cliff.** But while the nose bites, the pull is only a few N, so there the arm hardly bends: from the drawn angle the real one is then 0.6 flatter to 1.6 steeper. Later, when it is buried, a steeper blade only holds more.
+- So what counts is the bite, at the drawn angle plus 1.6. Middle size, bites in 16 random soils of each kind:
+
+| True angle | Weakest dry sand | Damp sand | Dug bed | Dug bed, edge worn to 0.8 mm |
+|---|---|---|---|---|
+| 24 | 22 N | 75 % | 100 % | 75 % |
+| 26 | 25 N | 62 % | 100 % | 50 % |
+| 28 | 28 N | 31 % | 81 % | 6 % |
+| 30 | 31 N | 12 % | 75 % | 0 |
+| 32 | 34 N | 0 | 44 % | 0 |
+
+- **Drawn: 25 degrees.** At worst it is 26.6 while it bites, and it still gets in. Drawn at 30, the worst case is 31.6 and it fails in half the dug beds. The price: about a quarter less hold in dry sand.
+- In dry sand the cliff is gone with the sharp edge. It comes back at 32 degrees when the edge is worn.
+
+## 6. The problems
+
+- **Landing** (CALCULATED, flat hard ground): flat 34 %, on the left or right side 27 % each, on its tail 13 %. Only on its tail is the nose in the air; a level pull should tip it over. **On its side the nose must dig in and turn it upright. My side view cannot show that.**
+- **Slim for the throw: not solved.** 25 x 17 x 21 cm is bulky.
+- **Letting go.** In dry sand 16 N straight up. In soil that sticks it can get stuck: 106 N in a dug bed after 60 cm. **So stop the winch as soon as the force is enough.** Stopped at 50 N it comes up with 14 N. Reserve: a second line at the horn root, pulled back and up.
 - **Shear pin that can be set again:** tie the main line to the horn root and hold it at the arm end with a thin string. A hard pull from above breaks the string, and it comes out backwards.
-- **Near the rover** the line gets steep. From 70 N in sand, 65 are left at 15 degrees, 44 at 30, 27 at 45. With the line 12 cm above the ground that is 0.8 m, 0.4 m and 0.2 m away. **Stop winding 1 m before the anchor and throw at least 2.5 m.** A launcher that lets the line out 55 cm high is wrong for it. If the force falls while winding, stop: it can jump at the rover.
+- **Near the rover** the line gets steep. From 51 N in sand, 45 are left at 15 degrees, 32 at 30, 21 at 45. With the line 12 cm above the ground that is 0.8 m, 0.4 m and 0.2 m away. **Stop winding 1 m before the anchor and throw at least 2.5 m.** A launcher that lets the line out 55 cm high is wrong for it. If the force falls while winding, stop: it can jump at the rover.
 - **Strength at 150 N, large** (beam sums): arm 23 MPa, hook 22, blade 16 to 20, middle size 31. A stone can double that. Printed PLA breaks at roughly 50 MPa (GUESSED).
 
-## 6. Test today: one hour
+## 7. Test today
 
-**Print** `stl/middle_one_plate.stl`: PLA, 0.2 mm layers, 4 walls, 100 % infill, no supports, 58 g. The small and large ones are there too.
+**Everything is on one page: TEST_SHEET.pdf.** Print `middle_plate_PLA.3mf`: 1.7 hours, 59 g, solid PLA, brim 5 mm, no supports. The real Bambu Studio 2.9.2 opened and sliced all three plates without a warning. The middle one keeps 26 mm free to the edge of the bed, the large one only 5 mm.
 
-**Put together:** hold the arm steeper than it will sit, line end up. Push its hook down through the slot and backwards under the blade, swing the arm down until its toe lies on the blade. Tie the toe through the small holes. Tape 11 g of coins near the nose (small 5, large 20). **File the front edges thin.**
-
-**Safety:** glasses on. Nobody in line with the rope. Rope low, 2 m or longer, face away from it. Stop at 10 kg, in garden soil at 5 kg. Ask about cables and pipes.
-
-1. Dry sand, nose towards you. Pull slowly and level for 1.2 m. Film the scale and a ruler. Read the force at 5, 20, 60 cm and the highest between 60 and 120 cm. 5 pulls lying flat, 5 on its side, fresh ground each time. Does it turn upright?
-2. Pull it straight up. Note the kg.
-3. Dug bed, 5 pulls. Lawn, 5 pulls. I predict: bites in most pulls in the bed, skates on the lawn.
-4. If there is time: small and large, 3 pulls each.
-
-| Dry sand, highest between 60 and 120 cm | Small | Middle | Large |
+| Highest pull, 60 to 120 cm, dry sand | Small | Middle | Large |
 |---|---|---|---|
-| Our guess | 1.6 kg (1 to 3) | **5 kg (2.5 to 8)** | 9.5 kg (6 to 15) |
+| Our guess | 1.2 kg (0.6 to 2) | **3.4 kg (2 to 6.5)** | 7 kg (4 to 13) |
 | As good as the rival per gram | 1.1 kg | **2.1 kg** | 3.7 kg |
 
-**The idea is dead if** the middle one averages under 2.1 kg in dry sand, **or** if from its side it fails to turn upright in 3 of 5 pulls and heavier coins do not help. **It is only for sand if** it skates in the dug bed in 3 of 5.
+**The idea is dead if** the middle one averages under 2.1 kg in dry sand, **or** if it stays on its side in 3 of 5 pulls and twice the coins do not help. **It is only for sand if** it skates in the dug bed in 3 of 5.
 
-## 7. Why it will probably fail, if it fails
+**Where to get the sand: not at home.** The nose goes 11 cm deep and needs 1.2 m of way. That takes a lane 1.6 m long, 35 cm wide and 18 cm deep: about 160 kg of dry sand. With 60 kg (90 x 30 x 15 cm) you can pull 60 cm. That shows only whether it digs in and turns upright. So start in a dug bed, which needs no sand, and do the sand test where somebody already has a big dry sand pit and says yes.
 
-1. **It does not bite.** Too light for hard ground, crust or grass. A PLA edge wears, and at 1 mm it is already useless in a garden. My sums know no roots and no stones.
+## 8. Why it will probably fail, if it fails
+
+1. **It does not bite.** Too light for hard ground, crust or grass. A PLA edge wears, and at 1 mm it often fails in a garden. My sums know no roots and no stones.
 2. **It does not turn upright from its side.** That is more than half of all landings.
-3. **It needs too much way.** It slips 20 to 30 cm before it holds, and up to 1.2 m for the full force. On a slope the rover may slide back in that time.
+3. **It needs too much way.** It slips about 30 cm before it holds 38 N, and up to 1.2 m for the full force. On a slope the rover may slide back in that time.
 
 **Not known:** landing at 7 m/s, slopes, repeated use, moisture in PPA-CF.
 
 ## Files and sources
 
-`compare.py` (section 2), `bite.py` (edges), `validate.py`, `check_on_the_way.py`, `design.py`, `cad.py`, `plates.py`, `hook_check.py`, `shake.py`, `pictures.py`, `stl/`. Install `requirements.txt`. Each runs in about a minute or less, `compare.py` in about two.
+`compare.py` (section 2), `bite.py` (edges), `validate.py`, `check_on_the_way.py`, `design.py`, `cad.py`, `plates.py`, `hook_check.py`, `shake.py`, `tolerance.py` (angle), `sandbox.py`, `prediction_scoop.json`, `slicer.json`, `make_sheet.py`, `pictures.py`. Print files: `small_`, `middle_` and `large_plate_PLA.3mf`; the same shapes are in `stl/`. Install `requirements.txt`. Each runs in about a minute or less, `compare.py` in about two.
 
 Opened: [1] [sand test 1990](https://www.ussailing.org/wp-content/uploads/2018/03/Sand_Anchor_Test_1990.pdf). [2] [two 4.5 kg models](https://www.issmge.org/uploads/publications/132/133/ISFOG2025-118.pdf). [3] [one plate or two](https://www.issmge.org/uploads/publications/132/133/ISFOG2025-394.pdf). [4] [ship anchor model](https://ora.ox.ac.uk/objects/uuid:13903c6f-a7af-4752-ad0c-89a6278d114f/files/snp193c81n). [5] [anchor angles](https://www.practical-sailor.com/sails-rigging-deckgear/an-inquiry-into-anchor-angles). [6] [SEPLA](https://www.issmge.org/uploads/publications/89/78/10ANZ_078.pdf). [Rival plough](https://aschepelmann.github.io/papers/ICRA2025.pdf).
 Not opened: the original papers of Neubecker and Randolph (only abstracts seen), the Vryhof manual, papers on VLA anchors.

@@ -593,7 +593,7 @@ def deck_extra(P):
             tri = [(yy - 0.1 * d * sg, zz + 0.1), (yy + (BRG_CH + 0.1) * d * sg, zz + 0.1), (yy - 0.1 * d * sg, zz - BRG_CH - 0.1)]
             M = np.array([[0, 0, 1, -51.0], [1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 0, 1]], float)
             b = b + prim.place(prim.extrude(_cs(tri), BRG_X[1] + 51.0), M)
-        r0, r1 = y(ya + BRG_CH, yb - BRG_CH)
+        r0, r1 = y(ya + BRG_CH - 0.05, yb - BRG_CH + 0.05)       # 0.05 into the 45 deg corners: an edge that only touches is not a clean mesh
         b = b - prim.box(BRG_X[1] - BRG_REL[0], BRG_X[1] + 1, r0, r1, dz + TAB_H, dz + TAB_H + BRG_GAP + BRG_REL[1])
         for w in ((ya - BRG_WALL[0], ya), (yb, yb + BRG_WALL[1])):  # 45 deg feet in front of both walls
             w0, w1 = y(*w)

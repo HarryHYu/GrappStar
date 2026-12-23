@@ -3,16 +3,13 @@
  "stuck": 205,
  "moving": 195,
  "smart": {
-  "found": 180,
-  "found, camera working": "180 of 182",
-  "median seconds": 3.6,
+  "found": 182,
+  "found, camera working": "182 of 182",
+  "median seconds": 3.7,
   "slowest 10 % over": 6.0,
   "moving trials with a false alarm": 0,
   "early alarms before it got stuck": 0,
-  "missed": [
-   "dug in, rocking / no wheel sensor",
-   "dug in, rocking / wheel sensor dead"
-  ],
+  "missed": [],
   "false alarm in": []
  },
  "simple rule": {
@@ -41,13 +38,13 @@
  "is the chance honest": [
   {
    "it says": "0.00 to 0.05",
-   "looks": 2880,
+   "looks": 2868,
    "really stuck": 0.01
   },
   {
    "it says": "0.05 to 0.20",
-   "looks": 74,
-   "really stuck": 0.8
+   "looks": 64,
+   "really stuck": 0.72
   },
   {
    "it says": "0.20 to 0.50",
@@ -56,17 +53,17 @@
   },
   {
    "it says": "0.50 to 0.80",
-   "looks": 16,
+   "looks": 13,
    "really stuck": 1.0
   },
   {
    "it says": "0.80 to 0.95",
-   "looks": 52,
+   "looks": 48,
    "really stuck": 1.0
   },
   {
    "it says": "0.95 to 1.01",
-   "looks": 2683,
+   "looks": 2712,
    "really stuck": 1.0
   }
  ]

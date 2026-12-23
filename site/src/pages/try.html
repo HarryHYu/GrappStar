@@ -9,15 +9,16 @@
   <div class="tell"><svg class="draw" id="r-pic" viewBox="0 0 720 270" role="img" aria-label="Your robot"></svg><p id="r-say" aria-live="polite"></p></div>
   <div class="in">
     <div class="knobs">
-      <fieldset class="seg"><legend>Is it stuck already?</legend><div><label><input type="radio" name="r-state" id="r-state-stuck" value="stuck" checked><span>Stuck now</span></label><label><input type="radio" name="r-state" id="r-state-ahead" value="ahead"><span>Not yet</span></label></div></fieldset>
+      <fieldset class="seg"><legend>Is it stuck already?</legend><div><label><input type="radio" name="r-state" id="r-state-stuck" value="stuck" checked><span>Stuck now</span></label><label><input type="radio" name="r-state" id="r-state-slip" value="slip"><span>Starts to slip</span></label><label><input type="radio" name="r-state" id="r-state-ahead" value="ahead"><span>Not yet</span></label></div></fieldset>
       <fieldset class="seg wide2"><legend id="r-where">What ground is it stuck in?</legend><div><label><input type="radio" name="r-ground" id="r-ground-sand" value="sand" checked><span>Dry sand</span></label><label><input type="radio" name="r-ground" id="r-ground-damp" value="damp"><span>Damp sand</span></label><label><input type="radio" name="r-ground" id="r-ground-bed" value="bed"><span>Freshly dug</span></label><label><input type="radio" name="r-ground" id="r-ground-loam" value="loam"><span>Settled soil</span></label><label><input type="radio" name="r-ground" id="r-ground-lawn" value="lawn"><span>Lawn</span></label><label><input type="radio" name="r-ground" id="r-ground-hard" value="hard"><span>Hard ground</span></label></div></fieldset>
       <label class="c" for="r-mass"><span>My robot weighs <output class="v" for="r-mass"></output></span><input id="r-mass" type="range" min="1" max="20" step="1" value="3"></label>
       <label class="c" for="r-slope"><span>Uphill by <output class="v" for="r-slope"></output></span><input id="r-slope" type="range" min="0" max="15" step="1" value="0"></label>
       <fieldset class="seg wide2"><legend>Its wheels, while the winch pulls</legend><div><label><input type="radio" name="r-wheels" id="r-wheels-turn" value="turn" checked><span>Turn slowly</span></label><label><input type="radio" name="r-wheels" id="r-wheels-locked" value="locked"><span>Are locked</span></label></div></fieldset>
+      <div><label class="c" for="r-share"><span>Pull to move it, as a share of its weight <output class="v" for="r-share"></output></span><input id="r-share" type="range" min="0" max="3" step="0.05" value="0.3"></label><button class="btn line" id="r-again" type="button" hidden>Back to our guess</button></div>
     </div>
     <div class="because"><div><h2>Pull against hold, calculated</h2><div class="holds" id="r-bars"></div><p id="r-why"></p></div>
       <div><h2 id="r-head2">What decides it</h2><div id="r-more"></div></div></div>
-    <p class="small dim" style="margin-top:26px;max-width:52em">"On paper, yes" means that the anchor holds half as much again as is needed, with a chance of at least 80 percent by our own ranges, and that the rover does not tip. Our sums end at 15 degrees. "Not yet" means loose dry sand ahead, and the anchor sits in the ground behind the robot.</p>
+    <p class="small dim" style="margin-top:26px;max-width:52em">"On paper, yes" means that the anchor, the winch and the tipping leave half as much again in reserve. It is not a chance of anything real. The pull is the number that decides, and nobody has measured it: hang a scale on your stuck robot, pull level, and divide by its weight. Our sums end at 15 degrees. "Not yet" means loose dry sand ahead, and the anchor sits in the ground behind the robot.</p>
   </div>
 </section>
 

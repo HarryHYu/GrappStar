@@ -58,12 +58,14 @@ def frames(a):
         for i, f in enumerate(sorted(glob.glob(os.path.join(a.pictures, "*.jpg")))):
             yield cv2.imread(f), i / a.fps
         return
-    cap = cv2.VideoCapture(int(a.camera) if a.camera.isdigit() else a.camera)
-    cap.set(cv2.CAP_PROP_FOURCC, cv2.VideoWriter_fourcc(*"MJPG"))
-    cap.set(cv2.CAP_PROP_FRAME_WIDTH, 1280)
-    cap.set(cv2.CAP_PROP_FRAME_HEIGHT, 720)
-    if not cap.isOpened():
-        raise SystemExit(f"camera {a.camera} does not open. Is another program using it?")
+    from .demo import number, open_one, why_none
+    n = number(a.camera)
+    cap, _ = open_one(a.camera if n is None else n)
+    if cap is None:
+        if n is None:
+            raise SystemExit(f"I can't open {a.camera}. Look at its name.")
+        word, lines = why_none(a.camera)
+        raise SystemExit(f"{word}: camera {n} gives no picture. " + lines[0] + " " + lines[1])
     t0, bad = time.time(), 0
     while bad < 50:
         ok, img = cap.read()
@@ -73,7 +75,7 @@ def frames(a):
         else:
             bad += 1
             time.sleep(.05)
-    raise SystemExit("the camera went away")
+    raise SystemExit("The camera went away. Is the USB plug still in? Then start me again.")
 
 
 def main(argv=None):

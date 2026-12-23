@@ -261,7 +261,7 @@ This is the largest doubt in the dart. The arms swing round a hinge, so the arm 
 
 So the winch pulls gently while the dart drills. The dart should creep back by about 11 cm while the arms finish their swing [S5]. Whether 1 to 2 N are enough to start a printed drill in real soil is unknown. A test with one drill in the hand can answer this in ten minutes, so it comes first.
 
-**Calculated, never tested. The hold counts only if the drills get into the ground, and the first 2 cm are the open question: two independent sums give anything from 0 to 50 % for ordinary garden soil with a gentle pull, more in a freshly dug bed or damp sand. A ten minute test by hand decides it.** The two sums [S32] [S33], with 300 g on the line:
+**Calculated, never tested. The hold counts only if the drills get into the ground, and the first 2 cm are the open question: two independent sums give anything from 0 to 50 % for ordinary garden soil with a gentle pull, more in a freshly dug bed or damp sand. A twenty minute test by hand decides it.** The two sums [S32] [S33], with 300 g on the line:
 
 | Ground | First sum: both drills get in | Second sum: one drill gets past the first 20 mm |
 |---|---|---|

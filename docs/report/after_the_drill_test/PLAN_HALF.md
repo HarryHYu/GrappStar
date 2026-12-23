@@ -24,8 +24,8 @@
 | 27 Dec | the lowest push that said yes, 10 times; rod test in both grounds (NAIL_TEST): the "why" | 2 | three drill ends, 1.4 h |
 | 28 Dec | three ends, 150 g in ordinary ground, 5 tries each, depth after 10, 20, 40 turns. Time left: 300 g | 2 | |
 | 29 Dec | **write:** Conrad, how it works, 1.25 h. Type the numbers in, 0.5 h | 1.75 | road B: scoop, 4.4 h |
-| 30 Dec | garden pull test, 30 pulls (shot 1) | 2 | |
-| 31 Dec | **write:** how it works, again, 1 h. 15 more pulls, 1 h | 2 | soft parts, 40 min |
+| 30 Dec | garden pull test, rounds 1 to 12: 24 pulls (shot 1) | 2 | |
+| 31 Dec | **write:** how it works, again, 1 h. rounds 16 to 20: 20 pulls, 1 h | 2 | soft parts, 40 min |
 | 1 Jan | free | 0 | |
 | 2 Jan | **write:** tests and progress, 2 h. Dart dry, leg by hand (shot 3), 2 h | 4 | |
 | 3 to 4 Jan | **A:** wire the dart, bench test. **B:** no wiring: the best end with a motor (shot 2), then, with dry sand in reach, the sand test. 3 h a day are enough for B | 4 | |

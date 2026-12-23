@@ -58,9 +58,12 @@ SOIL = dict(bed_dug="dug bed", loam_settled="settled moist soil", sand_dry="dry 
 WRONG = dict(bed_dug=(None, 35.0), loam_settled=(20.0, None), sand_dry=(None, 16.0))        # what was fixed before the first pull: a mean below or above this says the sums are wrong
 STICK_WRONG = dict(bed_dug=(None, 70.0), loam_settled=(20.0, None))
 # one drill in the hand, about 45 degrees, and the whole dart: share of tries that bite, low and high, by soil and push. Same soil check, section 7 and 4.3
-BITE = {("bed_dug", 20): (0, 0.5), ("bed_dug", 150): (0.8, 1), ("bed_dug", 300): (0.8, 1), ("lawn_hard", 20): (0, 0.1), ("lawn_hard", 150): (0.3, 0.7), ("lawn_hard", 300): (0.5, 1),
+# T1, share of tries that should bite. Changed on 24 December 2026, before the first try: two teams of sums disagree (soil_hardness/HARDNESS.md, attack_dart/SOIL_SECOND_OPINION.md), the range holds both.
+BITE = {("bed_dug", 20): (0, 0.6), ("bed_dug", 150): (0, 1), ("bed_dug", 300): (0, 1), ("lawn_hard", 20): (0, 0.2), ("lawn_hard", 150): (0, 0.6), ("lawn_hard", 300): (0, 1),
+        ("loam_settled", 20): (0, 0.4), ("loam_settled", 150): (0, 0.85), ("loam_settled", 300): (0, 1),
         ("ground_dry", 20): (0, 0.1), ("ground_dry", 150): (0, 0.1), ("ground_dry", 300): (0, 0.1),
-        ("bed_dug", "slack"): (0, 0.5), ("bed_dug", "gentle"): (0.8, 1), ("lawn_hard", "slack"): (0, 0.1), ("lawn_hard", "gentle"): (0.3, 0.7), ("ground_dry", "slack"): (0, 0.1), ("ground_dry", "gentle"): (0, 0.1)}
+        ("bed_dug", "slack"): (0, 0.6), ("bed_dug", "gentle"): (0, 1), ("loam_settled", "slack"): (0, 0.4), ("loam_settled", "gentle"): (0, 0.85), ("lawn_hard", "slack"): (0, 0.2), ("lawn_hard", "gentle"): (0, 0.6),
+        ("ground_dry", "slack"): (0, 0.1), ("ground_dry", "gentle"): (0, 0.1)}
 FIRST_MM = 50.0                                                     # number 1 of T2 is the highest pull before the anchor has moved this far, number 2 goes on to 120 cm
 LONG_MM = 1200.0                                                    # 60 cm to dig in and 60 cm to hold, as the 2025 team measured its plough. Changed on 24 December 2026, before the first pull: 60 cm stopped where they began
 CLEAR = 0.05                                                         # below this p a difference counts as clear

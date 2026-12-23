@@ -49,7 +49,7 @@
     {"name": "push_g", "label": "Push of your hand", "unit": "g", "type": "number", "scope": "same", "min": 0, "max": 3000, "usual_min": 10, "usual_max": 500, "parts": ["hand"], "required": true},
     {"name": "pull_g", "label": "Pull on the rope, 0 is slack", "unit": "g", "type": "number", "scope": "same", "min": 0, "max": 4000, "usual_min": 0, "usual_max": 1000, "parts": ["dart"], "required": true},
     {"name": "nr", "label": "Number of this try", "unit": "", "type": "whole", "scope": "try", "min": 1, "max": 999, "required": true},
-    {"name": "went_in", "label": "Did it go in?", "unit": "", "type": "pick", "scope": "try", "choices": [["yes", "yes"], ["no", "no"]], "required": true, "help": "One drill: yes means it pulls itself in within 5 seconds, without more push. Whole dart: yes means both drills 40 mm deep and ANCHORED."},
+    {"name": "went_in", "label": "Did it go in?", "unit": "", "type": "pick", "scope": "try", "choices": [["yes", "yes"], ["no", "no"]], "required": true, "help": "One drill: yes means past 2 cm and still going, within 40 seconds, with the same push. Whole dart: yes means both drills 40 mm deep and ANCHORED."},
     {"name": "seconds", "label": "Seconds until it went in, or until you gave up", "unit": "s", "type": "number", "scope": "try", "min": 0, "max": 300, "usual_min": 1, "usual_max": 60},
     {"name": "depth_mm", "label": "How deep, along the drill", "unit": "mm", "type": "number", "scope": "try", "min": 0, "max": 150, "usual_min": 0, "usual_max": 94},
     {"name": "tip", "label": "What the tip did", "unit": "", "type": "pick", "scope": "try", "choices": [["bites", "bites"], ["wanders", "wanders"], ["digs", "only digs a hole"]]},

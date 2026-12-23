@@ -92,7 +92,7 @@ C = from the drawing, G = guessed. Saved against today: two motors, two big cell
 
 1. **Does it feed?** Push one screw 30 mm into settled soil. Let go, so that only about 65 g rests on it. Turn it 10 turns by hand without pushing. Then again from 60, 90 and 120 mm. I predict: no at 30, yes from somewhere near 90.
 2. **Does tapping help?** Same at 30 mm, but drop the 60 g weight on it from 7 cm, three times a turn. I predict: in after 25 to 60 taps.
-3. **Does it hold?** Both screws fully in, 30 mm apart, leaning 20 degrees toward you. Tie the line round both at the ground and pull level. **Stop at 4 kg, plastic breaks.**
+3. **Does it hold?** Both screws fully in, 30 mm apart, leaning 20 degrees toward you. Tie the line round both at the ground and pull level. **Stop at 1.5 kg, plastic breaks at about 2** (corrected before any pull, it was 4 kg). Only with a 4 mm steel rod inside each screw: 4 kg. Use the redrawn screws and page 4 of [the garden test](../anchor_tests/GARDEN_PULL_TEST.md).
 
 The test screw has a thicker core than the real one (8 mm, not 6), so it feeds worse. A yes counts. After a no, repeat with `thread_right.stl` on a 4 mm steel rod.
 

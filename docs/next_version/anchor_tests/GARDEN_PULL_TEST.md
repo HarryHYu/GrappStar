@@ -63,7 +63,7 @@ Luggage scale with a hold function, phone, 3 m of strong cord that does not stre
 - **One round = every piece of that list once**, all in the same corner of the garden. Write the names on slips and draw the order from the cup, new for every round. So drying soil or tired arms do not help one piece. Always **fresh ground**, 40 cm from any hole and footprint.
 - **Morning, rounds 1 to 12: only thick stick and long screw.** 24 pulls. Question: does the thread help? The sums say no. These pulls also count for the small paper (`docs/report/paper/ONE_MORNING.md`).
 - Rounds 13 to 15, if you want them: the same two **straight up**, cord through the hole in the head. The screw must win here. Write them in a **separate table**, never in the one for level pulls.
-- **Afternoon, rounds 16 to 25: long screw, wide screw, thin stick, dart's drill.** 40 pulls. Question: does the long screw hold more than the wide one? Same front, but 8 cm deep against 5.5. **Stop thin stick and drill both at 5 kg**, else the drill can only lose.
+- **Afternoon, rounds 16 to 25: long screw, wide screw, thin stick, dart's drill.** 40 pulls. Question: does the long screw hold more than the wide one? Same front, but 8 cm deep against 5.5. **Stop thin stick and drill both at 5 kg**, else the drill can only lose. Only two hours left? Rounds 16 to 20, 20 pulls. Decide that before you start.
 - **Another day, rounds 26 to 30 or more:** plate and ploughs, best in sand. At a guess 3 minutes a pull.
 - Stone or broken piece: do the **whole round** again in new ground, with a new round number.
 

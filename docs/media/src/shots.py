@@ -10,7 +10,7 @@ from mission import DATA
 NEAR = 1105.0                                                   # mm: the launcher stands this much nearer than in the mission data (range 4.83 m with the newest springs, base/out/d51/physics)
 GZ = -173.0                                                     # the ground in the base's frame (mm)
 SHOTS = {}
-EV = dict(hero=0.9, hero_tall=0.9, drills=0.9, launcher=0.5, launcher_motor=0.5, winch=0.5, flight=0.6)      # exposure in stops
+EV = dict(hero=0.9, hero_tall=0.9, drills=0.9, launcher=0.5, launcher_motor=0.5, winch=0.5, flight=0.6, dart_exploded=0.3, dart_cut=0.35, dart_cutout=0.2, launcher_cutout=0.1)      # exposure in stops
 OPT = {}
 
 
@@ -151,7 +151,7 @@ def dart_exploded():
     for n, q in X.items():
         if n in d.O: ob = d.O[n]; ob.matrix_basis = Matrix.Translation(Vector([v * 0.001 for v in q])) @ ob.matrix_basis
     split_small(d)
-    E.studio(-0.04, 1.75, centre=(0, 0, 0.08), key=o("key", 1.0), rim=o("rim", 1.0)); E.camera(o("cam", (-0.52, -0.66, 0.40)), o("tgt", (0.01, 0.0, 0.085)), o("lens", 72.0), o("f", 22.0), focus=(-0.02, -0.03, 0.08))
+    E.studio(-0.04, 1.75, centre=(0, 0, 0.08), key=o("key", 2.2), rim=o("rim", 1.8), glow=0); E.camera(o("cam", (-0.52, -0.66, 0.40)), o("tgt", (0.012, 0.0, 0.092)), o("lens", 80.0), o("f", 22.0), focus=(-0.02, -0.03, 0.08))
 
 
 EXPL = dict(cover_top=(0, 0, 62), hatch=(-6, 0, 74), righting_leg=(0, 0, 98), leg_coupler_L=(0, 22, 98), leg_coupler_R=(0, -22, 98), leg_shaft=(0, 0, 0), deck2=(0, 0, 44), mp1584=(0, 0, 47), drv8833_1=(0, 0, 47), drv8833_2=(0, 0, 47), xiao=(0, 0, 47), xiao_antenna=(0, 0, 47), antenna=(0, 0, 47),

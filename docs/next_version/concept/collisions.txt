@@ -1,0 +1,7 @@
+1 all parts at rest, every pair: 820 checks, 0 pairs overlap by more than 3.0 mm3
+2 carriage + screw down to the ground, 4 mm steps: 49 checks, 0 pairs overlap by more than 3.0 mm3
+2 carriage + screw down to the ground, 4 mm steps: 48 checks, 0 pairs overlap by more than 3.0 mm3
+3 side slide +-42 mm, three heights: 51 checks, 0 pairs overlap by more than 3.0 mm3
+4 lift off the screw, drive away: 127 checks, 0 pairs overlap by more than 3.0 mm3
+5 cup, gears and drum turn: 124 checks, 0 pairs overlap by more than 3.0 mm3
+PAIRS: 0 9 s

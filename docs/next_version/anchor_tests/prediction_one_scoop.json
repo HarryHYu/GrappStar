@@ -8,29 +8,29 @@
  "made": "before any pull, simulated with the measured garden hardness (one_scoop/predict.py)",
  "first_5cm": {
   "dry sand": [
-   0.3,
-   0.1,
-   0.7
+   0.4,
+   0.2,
+   0.9
   ],
   "damp sand": [
-   1.1,
-   0.4,
-   2.3
-  ],
-  "dug bed": [
-   1.9,
-   1.0,
-   3.1
-  ],
-  "settled soil": [
-   0.7,
-   0.4,
+   1.6,
+   0.8,
    2.9
   ],
+  "dug bed": [
+   2.4,
+   1.5,
+   4.1
+  ],
+  "settled soil": [
+   2.9,
+   0.8,
+   6.1
+  ],
   "firm lawn": [
-   1.0,
-   0.6,
-   7.0
+   5.1,
+   1.1,
+   8.0
   ]
  },
  "from_60_to_120cm": {
@@ -41,22 +41,22 @@
   ],
   "damp sand": [
    8.0,
-   0.3,
+   0.7,
    8.0
   ],
   "dug bed": [
    8.0,
-   1.1,
+   8.0,
    8.0
   ],
   "settled soil": [
-   0.5,
-   0.3,
+   8.0,
+   0.6,
    8.0
   ],
   "firm lawn": [
-   0.7,
-   0.4,
+   8.0,
+   0.9,
    8.0
   ]
  },

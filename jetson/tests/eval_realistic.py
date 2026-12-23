@@ -1,7 +1,7 @@
 """Whole post-flight analysis on REALISTIC synthetic dart flights (the numbers behind the thresholds).
 
-Each case renders a flight with sim.flight_video.render_flight(profile="caddx"): the real launcher (table speed, 8.2 m/s,
-with a 3 percent spread, 3.4 to 7.1 m), the Caddx Ant fisheye with an unknown true field of view
+Each case renders a flight with sim.flight_video.render_flight(profile="caddx"): the real launcher (table speed, 7.2 m/s,
+with a 3 percent spread, 2.9 to 5.6 m), the Caddx Ant fisheye with an unknown true field of view
 (125 to 150 deg), a 4:3 picture in 720x480 (non-square pixels), auto exposure lag, motion blur, sensor and FM link
 noise, sparkles, line jitter, interlaced fields, YUYV capture, 60 ms capture delay, repeated frames, dropouts,
 torn and snow frames, and daylight, overcast, low light or a weak link. Then analysis.run_post_flight runs exactly

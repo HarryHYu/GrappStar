@@ -319,6 +319,26 @@ FIRST = dict(hand=("winch_frame", "winch_drum", "winch_collar", "winch_shaft", "
 # on the first plate: the whole winch and the first bearing seat. It can be built and tried while the rest prints, and it shows whether the gaps are right
 
 
+def push_together(pls, k):
+    """The packer does not know that the brim needs room at the edge too. places_<set>.json (made by tools.tighten_plate from the packed plate) moves the parts so
+    that the whole brim ends MARGIN before the edge of the bed. Stops when the packed plate is no longer the one it was made for."""
+    fn = os.path.join(OUT, f"places_{k}.json")
+    if os.path.exists(fn):
+        P = json.load(open(fn))
+        assert len(pls) == 1 and sorted(P) == sorted(n for n, *_ in pls[0].placed), f"{fn} does not belong to these parts: run tools.tighten_plate again"
+        new = []
+        for n, it, s in pls[0].placed:
+            a, dx, dy, cx, cy = P[n]
+            lo, hi = prim.bbox(s)
+            assert lo[0] - 1 < cx < hi[0] + 1 and lo[1] - 1 < cy < hi[1] + 1, (n, "was packed at another place: run tools.tighten_plate again")
+            new.append((n, it, s.translate((-cx, -cy, 0)).rotate((0, 0, float(a))).translate((cx + dx, cy + dy, 0))))
+        pls[0].placed = new
+        lo, hi = np.min([prim.bbox(s)[0] for *_, s in new], axis=0)[:2], np.max([prim.bbox(s)[1] for *_, s in new], axis=0)[:2]
+        edge = MARGIN + (BRIM if pls[0].with_brim else 0)
+        assert lo.min() >= edge - 0.01 and hi.max() <= K.BED - edge + 0.01, (lo, hi)
+    return pls
+
+
 def plan(only=None, tries=None):
     out = {}
     for k, its in groups().items():
@@ -328,7 +348,7 @@ def plan(only=None, tries=None):
         f = [i for i in its if i.name in FIRST.get(k, ())]
         a = pack(f, brim, 12, nm, mat) if f else []
         b = pack([i for i in its if i not in f], brim, tries or TRIES[k], nm, mat)
-        out[k] = a + b
+        out[k] = push_together(a + b, k)
         if a:
             for i, p in enumerate(out[k]):
                 p.name = f"{nm}_{i + 1}_of_{len(out[k])}" + ("_with_brim" if p.with_brim else "")

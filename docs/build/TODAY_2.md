@@ -24,7 +24,7 @@ Each one joins a steel bearing to its gear. Without it the gear does not turn al
 
 File: `base/print_sets/ready/1_launcher_by_hand_PLA_1_of_7_with_brim.3mf`. Drag it into Bambu Studio, **Open as project**, change nothing, slice.
 
-PLA. It must say about **10 h 45 and 366 g**. (Roll says Bambu PLA Basic? Choose that: about 8 h 55.) Another number: do not print, send a photo. Is there 100 g more than that on the roll? Print.
+PLA. It must say about **10 h 45 and 366 g**. (Roll says Bambu PLA Basic? Choose that: about 8 h 55.) **Stop only when it is more than a quarter off,** then send a photo. Is there 100 g more than that on the roll? Print.
 
 ### 4. The day after: the winch in your hand
 

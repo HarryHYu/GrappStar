@@ -198,7 +198,7 @@ Part: `safety_bar`. It is a plain bar that sits in the window by its own weight.
 - One spring stores 6.0 J, three store 18.1 J (hand calc, agrees with the model). The dart leaves with about 8.5 J at 8.2 m/s. That can put out an eye.
 - The sled hits the bumpers at 8 m/s with about 560 N. A finger there breaks.
 - **Treat the third spring as optional.** Two springs already give about 7 m/s. Start with one. Go to two after 20 good shots. Use three only in the black parts and only if the range is needed.
-- PLA parts: one spring at most. The new print sets say so too. Keep that sentence.
+- PLA parts: one spring at most. The new print sets say so too. Keep that sentence. (Since 24 December stricter: no spring at all, D64.)
 - Before 169 mm of draw the red bar fits in no window. In that part only the one-way bearing holds. Keep the crank in the hand until the bar is in.
 - If the brake slips in stage 4 the crank kicks back. Hold it with the thumb on the same side as the fingers.
 - Test the brake once without the dart: one spring, bar in, crank off, 10 minutes. The sled must not creep more than 1 mm.

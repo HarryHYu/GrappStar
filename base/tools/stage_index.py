@@ -23,7 +23,7 @@ STAGES = [   # folder, heading, why it is there
     ("5_all_together", "5  All together", "The gears between motor and winch, and the box for the electronics."),
 ]
 LATER = {"2d_cover_and_disc": "Only after the photos of the motor.", "2e_final_set": "The strong set. Only after the PLA one is good.", "3d_winch_final": "The strong set. Only after the PLA one is good.",
-         "4h_moving_final": "The strong set. Only after the PLA one is good.", "4f_moving_try": "The try-out in cheap PLA. Never more than ONE spring with these."}
+         "4h_moving_final": "The strong set. After the PLA one turns well, and before the first spring.", "4f_moving_try": "The try-out in cheap PLA. Never a spring on these."}
 
 
 def rows(folder):

@@ -11,7 +11,7 @@ import os
 import numpy as np
 
 from export import oct16, unb64
-from looks import BASE, DART, MAT, owner
+from looks import BASE, DART, MAT, load, owner
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 
@@ -73,7 +73,7 @@ def main():
             S[name].append(B.add(name + ".f", z["f"].reshape(-1, 4), delta=True))
             head["blocks"][name]["field"] = dict(lo=z["lo"].tolist(), h=float(z["h"]), n=[int(x) for x in z["f"].shape[2::-1]])
     # the course of everything over the mission: samples where it moves fast, few where it creeps
-    D = json.load(open(a.data))
+    D = load(a.data)
     T = np.array(D["tracks"]["t"], float)
     ev = D["events"]
     want = []

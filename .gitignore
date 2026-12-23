@@ -30,3 +30,5 @@ render/out/*.zip
 
 # arduino-cli output
 firmware/*/*/build/
+docs/media/film/parts/
+docs/media/film/sound/

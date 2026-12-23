@@ -4,19 +4,22 @@ Everything in this folder is a **computer picture of the design, not a photo**. 
 
 What we chose ourselves: the colours, how shiny the plastic is, the soil, the grass, the trees and the light. The motor and the small parts on the circuit boards are simple shapes in the right place and size. The dark block under the launcher only stands for "something that carries it".
 
+The launcher changed a little while the pictures were being made. Only i_build_launcher shows its last shapes. In all other pictures and films the corner of the side plates, the two bridges on the deck, the sled's cross piece and the floor of the winch still have their earlier shape; the differences are a few millimetres.
+
 ## Pictures
 
 | File | What it shows |
 |---|---|
 | hero.jpg | The dart holding in the soil, both drills in, the line tight. The launcher stands a few metres away, out of focus. The far part of the line is drawn thicker so that you can still see it. |
+| hero_tall.jpg | The same scene as a tall picture, for phones. Here too the far part of the line is drawn thicker. |
 | launcher.jpg | The launcher drawn and ready to fire, with the dart in its half pipe. |
 | launcher_motor.jpg | The launcher from the motor side, with its gears. |
 | winch.jpg | The winch with the line on its drum, close up. |
-| flight.jpg | The dart in the air, the line behind it. The camera flies along, so the field is blurred. |
+| flight.jpg | The dart in the air, seen from the front, the line behind it and the launcher on the ground below. The camera flies along, so the field is blurred. The far part of the line is drawn thicker so that you can still see it. |
 | drills.jpg | The dart in the soil from the side, with its leg swung over. |
 | dart_studio.jpg | The dart alone, folded the way it flies. |
 | dart_exploded.jpg | The dart taken apart. The wires are left out. |
-| dart_cut.jpg | The dart cut open along the middle. The orange faces are where the shell is cut; the parts inside are whole. The drill on the near side is left out. |
+| dart_cut.jpg | The dart cut open along the middle. The orange faces are where the shell is cut; the parts inside are whole. The drill on the near side is left out. The wires follow the paths worked out in the drawing: 47 of the 48; one very short one is missing. |
 | launcher_studio.jpg | The launcher alone. |
 | dart_cutout.png, launcher_cutout.png | The dart and the launcher with no background, to put on a page or a poster. |
 
@@ -24,16 +27,42 @@ What we chose ourselves: the colours, how shiny the plastic is, the soil, the gr
 
 | File | What it shows | Speed |
 |---|---|---|
-| a_draw.mp4 | The motor draws the three springs | about 8 times faster than calculated |
-| b_shot.mp4 | The catch lets go, the dart leaves at about 7.3 m/s (three springs) | about 35 times slower |
-| c_flight.mp4 | The flight with three springs: 0.9 seconds, 4.8 m far, 1.3 m high at the highest point | about 6 times slower |
+| a_draw.mp4 | The motor draws the three springs | much faster: 5 seconds in the film, about 60 seconds in the newest calculation |
+| b_shot.mp4 | The catch lets go, the dart leaves at about 7.2 m/s (three springs) | about 35 times slower |
+| c_flight.mp4 | The flight with three springs: 0.9 seconds, 4.8 m far, about 1.25 m high at the highest point | about 6 times slower |
 | d_righting.mp4 | The dart lands on its back and the leg turns it over | landing slowed down, turning shown a little faster |
 | e_drills.mp4 | The drills swing down and drill in. In reality they turn about 60 times a minute and need 9 to 15 seconds | about 1.5 to 2.5 times faster |
-| f_pull.mp4 | The line goes tight and the launcher pulls itself towards the dart | first slow motion, then faster |
+| f_pull.mp4 | The line goes tight and the launcher pulls itself towards the dart. The far part of the line is drawn thicker | first slow motion, then faster |
 | g_home.mp4 | The drills turn back, the dart lets go and is wound home | faster |
+| h_build_dart.mp4 | The dart goes together: 10 seconds. It ends in the first picture of turn_dart | |
+| i_build_launcher.mp4 | The launcher goes together: 12 seconds | |
+| cut60.mp4 | About one minute out of all films, with short lines of text and a card at the end that says what is calculated and not tested | as in each film |
+| cut15.mp4 | 15 seconds out of the films above, with the words "Designed and simulated. Nothing has been fired yet." at the end | as in each film |
+| loop_dart.mp4, loop_dart_small.mp4 | One full turn of the dart, made small for the top of a web page (1920 and 1080 wide). The end leads into the start | |
+| loop_shot.mp4, loop_shot_small.mp4 | The shot and the flight as a loop; the end fades into the start. Only there if it was made | as in b_shot and c_flight |
 | turn_dart.mp4, turn_launcher.mp4 | One full turn, for a loop | |
 
 d_righting shows one calculated landing. In that calculation the dart afterwards tips to one side again and one drill arm has to push it flat; that last bit is not in the film. In the landing used for the other films the dart does not need the leg. Both landings were calculated with a slightly faster shot than our newest numbers.
+
+h_build_dart and i_build_launcher follow the steps of the building page (`base/tools/build3d_steps.py`): every part comes in the way a hand would put it, in the order of the page. `src/check_build.py` measures whether a part goes through another one on its way. What is different from real building: many parts move at the same time; wires grow into place instead of being soldered; each drill's cap goes on once (in reality it comes off again for the leg); the launcher's springs go on at the end, when the motor side is there; some small things are left out, for example glue, grease and cable ties.
+
+## Sound
+
+The farm makes the films without sound. `src/sound.py` computes the sound and puts it into a finished film:
+
+    kedge/.venv/bin/python docs/media/src/sound.py add b_shot      one film (add all: every film that is there)
+    kedge/.venv/bin/python docs/media/src/sound.py check           measures all tracks
+    kedge/.venv/bin/python docs/media/src/sound.py look b_shot     draws the sound over the picture numbers
+
+**The sound is computed, like the pictures. It is not a recording.** Nothing was downloaded; there are no samples. The program is in `src/sounds`:
+
+* The moments come from the same data as the pictures: every tooth, the catch letting go, the rubber stop, every blow of the ground, every part that clicks in. If a film changes, its sound changes with it.
+* The sounds are built from the real parts: length, width, thickness and material give the notes of a knock, the numbers of teeth and the speeds give the notes of the gears, the springs' force and weight give their ring, the pull in the line gives its note.
+* Films that run faster or slower than reality do not get the full change in pitch. The shot is shown about 35 times slower, but its sounds are only 2.6 times slower, otherwise there would be nothing but a low hum. The motor in the draw, shown about 8 times faster, sounds about 3 times higher.
+* Guessed, not measured: 50 teeth on the worm wheel of the wiper motor, the gear ratio of the drill motors, how the soil sounds. Nobody has compared the sound with the real machine.
+* cut15 and cut60 also have a little music, made by the same program for these two cuts. turn_dart and turn_launcher only have a very quiet room, so they can run in a circle.
+
+The picture is copied, not made again; the program checks that it is the same bit by bit, and it changes nothing if something does not fit. If a film is made again, start `sound.py add` again. On a page the films should start without sound and get a button for it; every film can be understood without sound. The tracks alone (`sound.py wav all`) and the drawings go to `film/sound`, which is not in the repository.
 
 ## Make them again
 
@@ -41,6 +70,9 @@ d_righting shows one calculated landing. In that calculation the dart afterwards
 
     docs/media/src/farm.sh still hero        one picture
     docs/media/src/farm.sh turn_dart all     one film
+    docs/media/src/farm.sh cut15             the 15 second film, out of the finished ones
+    docs/media/src/farm.sh cut60             the one minute film, out of the finished ones
+    docs/media/src/farm.sh loop              the loop of the dart (loop shot: the other one)
     docs/media/src/farm.sh list              names and lengths of the films
 
-The program is Blender (as the Python module bpy 5.3.1, renderer Cycles). All surfaces, the soil and the sky are made by the scripts; no picture files from elsewhere are used. `src/data` holds the launcher's shapes and the movements; `export_base.py` and `export_mission.py` make those again after a change of the design.
+The program is Blender (as the Python module bpy 5.3.1, renderer Cycles). All surfaces, the soil and the sky are made by the scripts; no picture files from elsewhere are used. `src/data` holds the launcher's shapes and the movements (`src/data/final`: the last shapes, only for i_build_launcher); `export_base.py`, `export_mission.py` and `export_build.py` make those again after a change of the design.

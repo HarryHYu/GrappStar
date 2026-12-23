@@ -13,6 +13,26 @@ export function whenNear(el, fn, margin = '60%') {
   const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); fn(); } }, { rootMargin: `${margin} 0px` });
   io.observe(el);
 }
+// films in the text play while they are on the screen, silently, unless less motion is wanted
+// (and unless data are to be saved). Before that not even their picture is loaded.
+const still = calm || navigator.connection?.saveData;
+document.querySelectorAll('video[data-play]').forEach(v => {
+  new IntersectionObserver((es, io) => { if (es.some(e => e.isIntersecting)) { if (v.dataset.poster) v.poster = v.dataset.poster; io.disconnect(); } }, { rootMargin: '400px' }).observe(v);
+  if (!still) new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? v.ended || v.play().catch(() => {}) : v.pause()), { threshold: .4 }).observe(v);
+});
+// the loop behind a page's head lies over the picture and shows itself once it runs
+if (!still) document.querySelectorAll('video[data-src]').forEach(v => {
+  const hush = v.parentElement.querySelector('.hush');
+  let held = false;
+  v.addEventListener('playing', () => { v.classList.add('on'); hush.hidden = false; }, { once: true });
+  hush.addEventListener('click', () => { held = !held; hush.textContent = held ? 'Play' : 'Pause'; held ? v.pause() : v.play(); });
+  new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return v.pause();
+    if (!v.src) v.src = v.dataset.small && innerWidth * devicePixelRatio < 1300 ? v.dataset.small : v.dataset.src;
+    if (!held) v.play().catch(() => {});
+  })).observe(v);
+});
+
 export function whileSeen(el, on, off) {
   const io = new IntersectionObserver(es => { for (const e of es) (e.isIntersecting ? on : off)(); });
   io.observe(el);
@@ -88,7 +108,7 @@ export function dartSVG({ arm = 49.75, leg = 0, body = 'currentColor', skin = bo
       hole.innerHTML = `<svg width="${w}" height="${h}" aria-hidden="true">
         <path d="M${w + 5} ${gy - (narrow ? 60 : 88) * k}L${tx} ${ty + 2 * k}" stroke="var(--rope)" stroke-width="${Math.max(2.5, 1.3 * k)}"/>
         <path d="M0 ${h}V${gy}L${top}V${h}Z" fill="var(--loam)"/>
-        <g transform="translate(${gx} ${ty}) scale(${k})">${dartSVG({ body: '#141210', skin: '#2d2824', drill: '#c9b69c', nose: '#4a4038', legc: '#38302a', armc: '#57493d' })}</g>
+        <g transform="translate(${gx} ${ty}) scale(${k})">${dartSVG({ body: 'var(--machine)', skin: 'color-mix(in srgb,var(--machine) 86%,#6b5b4c)', drill: '#c9b69c', nose: 'color-mix(in srgb,var(--machine) 62%,#7a6a5b)', legc: 'color-mix(in srgb,var(--machine) 74%,#7a6a5b)', armc: 'color-mix(in srgb,var(--machine) 50%,#8a7868)' })}</g>
         <path d="M0 ${h}V${h - 9 * k}Q${w * .25} ${h - 17 * k} ${w * .5} ${h - 8 * k}T${w} ${h - 11 * k}V${h}Z" fill="var(--top)"/></svg>`;
     };
     new ResizeObserver(put).observe(hole);

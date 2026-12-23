@@ -3,6 +3,7 @@ and motors, at the wire's own outside diameter, all of them together. wireroom37
 compares areas at x stations: it could not see that deck 1's slots sat under the boards or that a drawn route ran through a cell.
   python3 wirepath37.py OUT PACK [--only 8,12]   -> OUT/wirepath.json, exit 1 if a wire does not get through
 The wires are laid one after the other along the walls, each past the ones already there; a wire that finds no way left is laid first the next time.
+When all are through, up to 7 more rounds (env MORE) put the wire with the longest way round first; the shortest whole harness is kept.
 How: all parts (dart folded) go into a 0.25 mm grid (parity fill along x), the distance to the nearest part is taken at every point, and a
 shortest path search (it likes room) runs from pad to pad through points where the wire fits (its insulation may squash 0.1 a side).
 Wire outside diameters are silicone wire's (the thick case): 22 AWG 1.7, 24 AWG 1.6, 26 AWG 1.3, 28 AWG 1.2.
@@ -173,6 +174,7 @@ if __name__ == "__main__":
             g_ = np.stack(np.meshgrid(*[np.arange(a, b) for a, b in zip(lo_, hi_)], indexing="ij"), -1).reshape(-1, 3); r_ = np.linalg.norm(ORG + H * g_ - np.array(e_), axis=1); i_ = np.ravel_multi_index(g_.T, tuple(NG))
             padc[i_[r_ < 1.8]] = 3.0; X_.setdefault(w["n"], []).append(i_[r_ < 2.4])
     que = [n for n in (39, 40, 41, 42, 8, 43, 44, 45, 46, 12, 20, 21, 22, 9) if n in byn] + [w["n"] for w in go if w["n"] not in (39, 40, 41, 42, 8, 43, 44, 45, 46, 12, 20, 21, 22, 9)]
+    tried = []; MORE = int(os.environ.get("MORE", "7"))
     for it in range(int(os.environ.get("PASSES", "60"))):
         full = [np.zeros(N, bool) for _ in CLS]; PI = {}; NR = {}; bad = []
         for n in que:
@@ -187,9 +189,12 @@ if __name__ == "__main__":
             best = (key, [dict(n=n, ok=True, length=round(smooth_len(xyz(PI[n])), 1), alone=round(alone[n], 1), cut=byn[n]["len"], slack=round(byn[n]["len"] - 20 - smooth_len(xyz(PI[n])), 1),
                                near=[round(k, 1) for k in NR[n]], path=[[round(float(t), 1) for t in q] for q in xyz(PI[n])[::4]]) for n in PI]
                     + [dict(n=n, ok=False, near=[]) for n in dead + bad], sorted(bad + dead))
-        print("round %d: %d of %d laid, no way left for %s" % (it + 1, len(PI), len(W), bad), flush=True)
-        if not bad: break
-        que = bad + [n for n in que if n not in bad]
+        print("round %d: %d of %d laid, %.0f mm together, no way left for %s" % (it + 1, len(PI), len(W), key[1], bad), flush=True)
+        if bad: que = bad + [n for n in que if n not in bad]; continue
+        # 24 Dec: all through; now a few more rounds: the wire with the longest way round (against its way alone) goes first; the shortest whole harness counts
+        ex = {n: smooth_len(xyz(PI[n])) - alone[n] for n in PI if n not in tried}; far = max(ex, key=ex.get, default=None)
+        if far is None or ex[far] < 6.0 or len(tried) >= MORE: break
+        tried.append(far); que = [far] + [n for n in que if n != far]
     _, rows, bad = best; inf = {w["n"]: w for w in W}
     for r in sorted(rows, key=lambda r: r["n"]):
         w = inf[r["n"]]; print("wire %2d %-40s %-34s " % (w["n"], w["fr"][:40], w["to"][:34]) + ("%4.0f mm (alone %4.0f), cut %3d, ends %s" % (r["length"], r["alone"], r["cut"], r["near"]) if r["ok"] else "NO ROOM %s" % r["near"]))

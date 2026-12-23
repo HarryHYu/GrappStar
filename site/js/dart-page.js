@@ -23,7 +23,7 @@ bench($('.bench'), 'dart');
     const H = DART.hist.v34, look = { body: '#e9dcc6', skin: '#4a4038', drill: '#cdbfa8', nose: '#6b5e52', legc: '#8d7f70' };
     const body = old ? `<path d="${H.body}" fill="${look.skin}"/><path d="${H.leg}" fill="${look.legc}"/><path d="${H.drills}" fill="${look.drill}"/><path d="${H.arms}" fill="${look.body}"/>` : dartSVG(look);
     const [sx, sy] = stop, [ax, ay] = old ? [131, -11] : AXLE, [tx, ty] = old ? [84, 40] : mid, rx = old ? 150 : POST[0];
-    svg.innerHTML = `<path d="M-600 21H900V400H-600Z" fill="var(--top)" opacity=".72"/><path d="M-400 21H700" stroke="#0006" stroke-width="1.5"/><defs><marker id="ah" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 8 4 0 8z" fill="context-stroke"/></marker>
+    svg.innerHTML = `<path d="M-600 21H900V2000H-600Z" fill="var(--top)" opacity=".72"/><path d="M-400 21H700" stroke="#0006" stroke-width="1.5"/><defs><marker id="ah" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 8 4 0 8z" fill="context-stroke"/></marker>
         </defs>
       
       ${body}
@@ -43,8 +43,8 @@ bench($('.bench'), 'dart');
       : F <= 14 ? 'In dry sand the dart lets go somewhere here, at 3 to 14 N. Best guess 6.'
       : F < 20 ? 'Dry sand has let go. Settled garden soil should hold.'
       : F <= 40 ? 'Settled, moist garden soil lets go somewhere between 20 and 60 N. Best guess 38, the weight of about 4 kg.'
-      : F <= 60 ? 'The rover stops pulling at 40 N and never goes past 50. A good soil might still hold here.'
-      : F < 75 ? 'The soil has let go in every sum we made. The dart plows through it and stays whole.'
+      : F <= 60 ? 'The program aims at 40 N, and at 50 N at most. A short, stiff rope can overshoot by 10 to 18 N. A good soil might still hold here.'
+      : F < 75 ? 'Settled garden soil and sand have let go in every one of our sums, and the dart plows through. Only firm lawn should hold 59 to 115 N, if the drills get all the way in.'
       : 'The frame is designed for this pull. The soil gives way long before the plastic does, by the calculation.';
   };
   slider.addEventListener('input', draw);
@@ -54,12 +54,13 @@ bench($('.bench'), 'dart');
 
 // ---------- how it stands up: 80 simulated landings, each at the angle it came to rest, further out = slower
 {
+  const small = matchMedia('(max-width:640px)').matches ? 13 : 8.5;
   const svg = $('.stand svg'), tip = $('.stand .say'), R = t => 26 + t * 7.2, idle = tip.textContent;
   const at = (roll, t) => { const a = (roll + 90) * Math.PI / 180; return [Math.cos(a) * R(t), Math.sin(a) * R(t)]; };
-  svg.innerHTML = [5, 10, 15].map(t => `<circle r="${R(t)}" fill="none" stroke="currentColor" stroke-opacity=".35"/><text x="${R(t) * .7071 + 3}" y="${-R(t) * .7071 - 3}" font-size="7.5">${t} s</text>`).join('')
+  svg.innerHTML = [5, 10, 15].map(t => `<circle r="${R(t)}" fill="none" stroke="currentColor" stroke-opacity=".35"/><text x="${R(t) * .7071 + 3}" y="${-R(t) * .7071 - 3}" font-size="${small - 1}">${t} s</text>`).join('')
     + `<g><rect x="-13" y="-8.600" width="26" height="17.200" rx="3" fill="currentColor"/><rect x="-9" y="-10.500" width="18" height="3" rx="1.500" fill="var(--mark)"/><path d="M-16-4h3v7h-3zM13-4h3v7h-3z" fill="currentColor"/></g>`
     + LANDINGS.map(([roll, t], i) => { const [x, y] = at(roll, t); return `<circle data-i="${i}" cx="${x}" cy="${y}" r="2.900" fill="none" stroke="currentColor" stroke-width="1.500"/>`; }).join('')
-    + `<text y="168" font-size="8.500" text-anchor="middle">landed on its belly</text><text y="-162" font-size="8.500" text-anchor="middle">landed on its back</text>`;
+    + `<text y="${163 + small * .6}" font-size="${small}" text-anchor="middle">landed on its belly</text><text y="${small > 9 ? -164 : -162}" font-size="${small}" text-anchor="middle">landed on its back</text>`;
   svg.addEventListener('pointermove', e => {
     const p = svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY;
     const q = p.matrixTransform(svg.getScreenCTM().inverse());

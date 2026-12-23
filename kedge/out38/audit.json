@@ -1,0 +1,124 @@
+{
+ "clean": true,
+ "collisions": {},
+ "kick_range": [
+  0,
+  178.0
+ ],
+ "deploy_range": [
+  0,
+  49.75
+ ],
+ "kick_steps": 180,
+ "deploy_steps": 51,
+ "auger_depth_mm": {
+  "drill_leg_L_auger": 49.6,
+  "drill_leg_R_auger": 49.6
+ },
+ "pod_clear_mm": {
+  "drill_leg_L": 6.89,
+  "drill_leg_R": 6.89
+ },
+ "motor_end_above_ground_mm": 1.05,
+ "foot_housing_clear_mm": null,
+ "folded_bbox": [
+  -0.0,
+  -32.4,
+  -21.0,
+  165.5,
+  32.4,
+  22.0
+ ],
+ "printed_cm3": 97.24,
+ "printed_g_solid_PLA": 117.7,
+ "printed_g_by_material": {
+  "PPA-CF": 81.0,
+  "PETG": 15.5,
+  "TPU": 6.9,
+  "PLA": 14.3
+ },
+ "hard_stops_mm3": {
+  "deploy_at": 0.0,
+  "deploy_+1": 10.7,
+  "deploy_+2.5": 37.99,
+  "fold_at_0": 0.0,
+  "fold_-1": 0.0,
+  "fold_-3": 9.15,
+  "leg_rest_-0.5": 0.0,
+  "leg_rest_+2": 93.51,
+  "leg_fold_0": 0.0,
+  "leg_fold_-2": 588.19
+ },
+ "insertion_slides": {
+  "cover_top": {},
+  "deck": {},
+  "cell_pad_1_up": {},
+  "n20_deploy": {},
+  "coupler_L": {},
+  "leg_coupler_R_out": {},
+  "cap_R": {},
+  "jst_charge": {},
+  "leg_handle_L_cap": {},
+  "leg_handle_L_countersunk": {},
+  "leg_handle_R_cap": {},
+  "leg_handle_R_countersunk": {},
+  "hatch": {},
+  "deck2": {},
+  "cell_pad_2_out": {},
+  "leg_n20_down": {},
+  "coupler_R": {},
+  "leg_coupler_R_up": {},
+  "drill_leg_R": {},
+  "hatch_fwd": {},
+  "tail_plate": {},
+  "cell_pad_2_up": {},
+  "leg_up": {},
+  "leg_coupler_L_out": {},
+  "cap_L": {},
+  "jst_plug": {},
+  "cover_belly": {},
+  "cell_pad_1_out": {},
+  "leg_carrier": {},
+  "cover_top_leg_at_90": {},
+  "leg_coupler_L_up": {},
+  "drill_leg_L": {},
+  "jst_loop": {}
+ },
+ "launcher_zones": {
+  "folded_bbox": [
+   -0.0,
+   -32.4,
+   -21.0,
+   165.5,
+   32.4,
+   22.0
+  ],
+  "stop_spring_zone_|y|>25_z<-0.6": {},
+  "cradle_belly_rule": {},
+  "deck1_pushed_up_overlaps": {},
+  "deck1_rides_over_clamps_mm3": {
+   "cell_pad_1": 17.48,
+   "cell_pad_2": 17.48
+  },
+  "cell_clamp_interference_mm3": {
+   "cell_pad_1": 16.26,
+   "cell_pad_2": 16.26
+  },
+  "line_tie": {
+   "line_min_clear_to_frame": 0.05,
+   "line_min_clear_to_tail_plate": 1.112,
+   "line_min_clear_to_deck": 2.8,
+   "strands_r_max_at_face": 4.48,
+   "window_r_max_at_face": 6.81,
+   "pusher_hole_r": 7.0,
+   "ok": true
+  }
+ },
+ "mass_g": 251.7,
+ "cg_folded_mm": [
+  81.93,
+  0.09,
+  1.24
+ ],
+ "note": "v37: check37.py (exact meshes: static, pods and leg at 1 deg, hard stops, insertion slides, launcher zones); printed_g_solid_PLA holds the printed mass (PPA-CF / PETG / TPU solid, PLA too: everything at 100 % infill)"
+}

@@ -1,0 +1,39 @@
+# The dart's print files, round 10
+
+> The new drills only fit the new body. Do not put them on the first plastic body. Do not print the black parts and the covers before the five measurements are in.
+
+**These three files are new in round 10, in the folder print_now:** round10_strong_black_parts_PPA-CF, round10_covers_PETG, round10_drills_PLA. The other files are only here to have the set complete.
+
+One picture for each print file of the dart, seen from the front of the printer. The number in front of the name is the order. Everything at 0.2 mm layers and 100 % infill.
+
+## 1 dart fit test PLA
+
+![The fit test, the same as in the last round. Printed already? Then do not print it again. **PLA**, tree supports, build plate only, 3 h 30, 68 g.](../pictures/1_dart_fit_test_PLA.jpg "106 mm")
+
+## 1 dart fit test socket piece only PLA
+
+![One tiny block of the fit test. Only if you printed the fit test before 23 December: its square holes were too small then. **PLA**, no supports, 5 min, 1 g.](../pictures/1_dart_fit_test_socket_piece_only_PLA.jpg "120 mm")
+
+## 1 dart fit test soft pieces TPU
+
+![The rubbery half of the fit test. **TPU**, no supports, slow, 15 min, 3 g.](../pictures/1_dart_fit_test_soft_pieces_TPU.jpg "120 mm")
+
+## round10 drills PLA
+
+![The two new drills, only for the new body. **PLA**, tree supports, build plate only, Don't support bridges on, 5 mm brim, 1 h 00, 14 g.](../pictures/2_dart_drills_PLA.jpg "60 mm")
+
+## 3 dart soft parts TPU
+
+![The soft parts, the same as in the last round. **TPU**, no supports, slow, 35 min, 7 g.](../pictures/3_dart_soft_parts_TPU.jpg "108 mm")
+
+## 3 dart test build PLA
+
+![The whole dart with the new body and the new drills in cheap PLA. You do not have to print it: it is there if you want to try the new shapes in plastic first. The orange parts need a brim. **PLA**, tree supports, build plate only, 8 mm brim on the six orange parts, 9 h 20, 145 g.](../pictures/3_dart_test_build_PLA.jpg "105 mm")
+
+## round10 strong black parts PPA-CF
+
+![The strong black parts, all on one plate. Only after the five measurements are in. **PPA-CF**, tree supports, build plate only, Don't support bridges on, 8 mm brim on the two orange parts, dry filament, 6 h 35, 98 g.](../pictures/4_dart_real_black_parts_PPA-CF.jpg "103 mm")
+
+## round10 covers PETG
+
+![The see-through covers. Only after the five measurements are in. **PETG**, tree supports, build plate only, Don't support bridges on, 8 mm brim on both covers, 1 h 35, 16 g.](../pictures/5_dart_real_covers_PETG.jpg "66 mm")

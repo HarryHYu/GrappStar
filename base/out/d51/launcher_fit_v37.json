@@ -1,9 +1,9 @@
 {
  "out": "../kedge/out37",
  "ref": "base/cad/parts/launch_dart_v30_solid.npz",
- "states": 765,
+ "states": 767,
  "build": "D51",
- "params_version": "1.10.0-D51",
+ "params_version": "1.12.0-D51",
  "overlaps_new": {
   "launch_sw_seated": [
    0.407,
@@ -145,7 +145,7 @@
  },
  "rest": {
   "dart_vs_carriage_mm3": 0.0,
-  "dart_down_0p5_vs_carriage_mm3": 1058.182
+  "dart_down_0p5_vs_carriage_mm3": 1060.191
  },
- "seconds": 450
+ "seconds": 459
 }

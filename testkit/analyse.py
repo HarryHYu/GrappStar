@@ -5,7 +5,7 @@
     python3 testkit/analyse.py --data A --out B     other folders
     kedge/.venv/bin/python testkit/analyse.py       the same, with figures (needs matplotlib)
 
-Reads every CSV whose name contains T0 to T9 or S1 to S3 (made from templates/ or saved by enter.html) and every JSON file of enter.html,
+Reads every CSV whose name contains T0 to T9 or S1 to S4 (made from templates/ or saved by enter.html) and every JSON file of enter.html,
 also when its text was pasted from a chat into a .txt file.
 Point or comma, comma or semicolon: all work. Nothing is ever changed in the data folder.
 
@@ -73,7 +73,10 @@ SMALL = dict(cup=dict(scoop=(160, 90, 220), plough=(155, 80, 210), plate=(240, 1
              g_per_kg=30.0, few=3, plough_over=1.3, cubed=(1.9, 2.0, 3.2), cup_stop_g=1000,
              bite={"bed|150|45": (0, 3), "bed|300|45": (0, 3), "bed|1000|45": (1, 3), "bed|150|20": (0, 3), "ordinary|150|45": (0, 2), "ordinary|300|45": (0, 3), "ordinary|1000|45": (0, 3), "ordinary|150|20": (0, 2)},
              bite_yes_mm=20, bite_no_mm=10, bite_share=0.66, again_n=10, again_share=0.5,
-             screw=dict(short=(1, 10), long=None), screw_hold_kg=2.5, screw_stop_kg=dict(short=5, long=3), screw_depth_cm=(4, 10))
+             screw=dict(short=(1, 10), long=None), screw_hold_kg=2.5, screw_stop_kg=dict(short=5, long=3), screw_depth_cm=(4, 10),
+             # the hand winch and the stuck cart, highest pull in kg: best, low, high (docs/next_version/winch_rescue/WINCH_RESCUE.pdf). floor: a guess
+             winch=dict(tied=None, floor=(0.5, 0, 0.5), free=(1.5, 0.6, 3), locked=(3.5, 2.4, 7), other=(1.5, 0.6, 3)), winch_out_cm=40, winch_slip_cm=10, winch_tied_cm=1, winch_n=5, winch_yes=0.8, winch_no=0.4,
+             winch_stop_kg=dict(tied=2.5, floor=5.5, free=5.5, locked=5.5, other=5.5))
 CLEAR = 0.05                                                         # below this p a difference counts as clear
 # The main questions, both about number 2, the highest pull of the whole film. The first: settled moist soil, dart against plough.
 # The second was added on 24 December 2026, before the first pull: loose dry sand, because that is where the rovers in our cases from space and dunes sat (docs/next_version/which_ground).
@@ -550,6 +553,21 @@ def do_s3(rows, t0):
                                   verdict="few" if len(x) < S["few"] else "passed" if k / len(x) >= S["bite_share"] else "failed", guess=next((q["guess"] for q in h if "guess" in q), None)))
         v = {a["tip"]: a["verdict"] for a in o["tips"]}
         o["next"] = "slide" if v.get("short") == "passed" else "slide_long" if v.get("long") == "passed" else "stop" if v.get("short") == v.get("long") == "failed" else "long" if v.get("short") == "failed" else "few"
+        out.append(o)
+    return out
+
+
+def do_s4(rows, t0):
+    """The hand winch and the stuck cart. Only the pulls with free wheels and the stick get a verdict. They wait while the hand pushes the cart (kind tied, the last one counts)."""
+    S, out = SMALL, []
+    for (no, kind), g in groups(use(rows), "soil_no", "soil_kind").items():
+        o = dict(soil_no=no, soil=kind, date=dates(g), kinds=[])
+        for (k,), h in groups(g, "kind").items():
+            good = sum(q["cart_cm"] >= S["winch_out_cm"] and q["slip_cm"] < S["winch_slip_cm"] for q in h)
+            o["kinds"].append(dict(kind=k, x=[right_kg(t0, q["peak_kg"]) for q in h], size=size([right_kg(t0, q["peak_kg"]) for q in h]), good=count(good, len(h)), want=S["winch"][k], guess=next((q["guess"] for q in h if "guess" in q), None)))
+        tied, free = [q for q in g if q["kind"] == "tied"], next((a["good"] for a in o["kinds"] if a["kind"] == "free"), None)
+        o["hand"] = "" if not tied else "pushes" if tied[-1]["cart_cm"] > S["winch_tied_cm"] else "still"
+        o["verdict"] = "cure" if o["hand"] == "pushes" else "few" if not free or free["n"] < S["winch_n"] else "works" if free["k"] / free["n"] >= S["winch_yes"] else "fails" if free["k"] / free["n"] <= S["winch_no"] else "open"
         out.append(o)
     return out
 
@@ -1072,6 +1090,16 @@ def small_report(R):
     return o
 
 
+def winch_report(R):
+    o = []
+    for a in R["S4"]:
+        o += [f"### S4 The hand winch and the stuck cart, soil {a['soil_no']:.0f}, {SOIL[a['soil']]}", ""]
+        o += table(["Pull", "Tries", "Highest pull (kg)", "Came out, anchor slipped under 10 cm", "Own guess (kg)", "Predicted (kg)"],
+                   [[q["kind"], q["size"]["n"], f"{q['size']['min']:.1f} to {q['size']['max']:.1f}", "" if q["kind"] in ("tied", "floor") else f"{q['good']['k']} of {q['good']['n']}", "" if q["guess"] is None else f"{q['guess']:g}", f"{q['want'][0]:g} ({q['want'][1]:g} to {q['want'][2]:g})" if q["want"] else ""] for q in a["kinds"]])
+        o += ["- " + dict(cure="The hand pushes the cart. The other pulls do not count until that is cured.", few="Too few pulls with free wheels and the stick yet.", works="It works.", fails="It does not work.", open="Open: five more pulls with free wheels and the stick.")[a["verdict"]] + ("" if a["hand"] else " The line was not yet tied to the cart itself, so nobody knows whether the hand pushes it."), ""]
+    return o
+
+
 def report(R, rows, notes, made_up, figs):
     o = ["# Results of the garden tests", ""]
     if made_up:
@@ -1245,7 +1273,7 @@ def report(R, rows, notes, made_up, figs):
             if g["damage"]["k"]:
                 o.append(f"- **{g['springs']} spring{'s' if g['springs'] > 1 else ''}: something cracked or came loose in {cnt(g['damage'])} shots.**")
         o.append("")
-    o += small_report(R)
+    o += small_report(R) + winch_report(R)
     if figs:
         o += ["## 5. Figures", ""] + [f"![{n}]({n})" for n in figs] + [""]
     o += ["## 6. What this does not show", "", "- Other soils, other weather, slopes, roots and stones.", "- Anything in table 11.4 that is still empty.",
@@ -1414,7 +1442,7 @@ def analyse(folder):
     t0 = do_t0(rows["T0"])
     t5, t9 = do_t5(rows["T5"], t0), do_t9(rows["T9"], t0)
     R = dict(T0=t0, T1=do_t1(rows["T1"]), T2=do_t2(rows["T2"], t0, t9), T3=do_t3(rows["T3"]), T4=do_t4(rows["T4"], t5), T5=t5, T6=do_t6(rows["T6"], t0), T7=do_t7(rows["T7"]), T8=do_t8(rows["T8"]), T9=t9,
-             S1=do_s1(rows["S1"]), S2=do_s2(rows["S2"]), S3=do_s3(rows["S3"], t0))
+             S1=do_s1(rows["S1"]), S2=do_s2(rows["S2"]), S3=do_s3(rows["S3"], t0), S4=do_s4(rows["S4"], t0))
     return R, rows, notes, made_up
 
 

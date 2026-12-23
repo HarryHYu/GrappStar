@@ -1,0 +1,23 @@
+turns until backing out needs more than LIMIT x weight. Sum 2, best guess (stiff sand / soft sand); 99 = never within 30 turns
+  smooth cart 95 x 14   motor pushes 0.2: sum 2 0.28 (0.00 to 1.57); sum 1 0.00
+  smooth cart 95 x 14   motor pushes 0.3: sum 2 1.34 (0.13 to 5.55); sum 1 0.02
+  smooth cart 95 x 14   motor pushes 0.4: sum 2 3.72 (0.60 to 13.85); sum 1 0.06
+  smooth cart 95 x 14   motor pushes 0.5: sum 2 8.04 (1.62 to 28.01); sum 1 0.11
+  smooth wide 100 x 50  motor pushes 0.2: sum 2 0.22 (0.00 to 1.23); sum 1 0.00
+  smooth wide 100 x 50  motor pushes 0.3: sum 2 1.02 (0.10 to 4.21); sum 1 0.01
+  smooth wide 100 x 50  motor pushes 0.4: sum 2 2.68 (0.46 to 9.85); sum 1 0.06
+  smooth wide 100 x 50  motor pushes 0.5: sum 2 5.42 (1.16 to 18.54); sum 1 0.15
+  ribbed cart 95 x 14   motor pushes 0.2: sum 2 0.04 (0.00 to 0.24); sum 1 0.00
+  ribbed cart 95 x 14   motor pushes 0.3: sum 2 0.18 (0.02 to 0.83); sum 1 0.00
+  ribbed cart 95 x 14   motor pushes 0.4: sum 2 0.50 (0.09 to 2.08); sum 1 0.01
+  ribbed cart 95 x 14   motor pushes 0.5: sum 2 1.07 (0.25 to 4.20); sum 1 0.02
+  ribbed wide 100 x 50  motor pushes 0.2: sum 2 0.03 (0.00 to 0.18); sum 1 0.00
+  ribbed wide 100 x 50  motor pushes 0.3: sum 2 0.14 (0.02 to 0.63); sum 1 0.00
+  ribbed wide 100 x 50  motor pushes 0.4: sum 2 0.36 (0.07 to 1.48); sum 1 0.01
+  ribbed wide 100 x 50  motor pushes 0.5: sum 2 0.72 (0.18 to 2.78); sum 1 0.02
+how much of the 0.3 is used up before the first turn: rolling guess 0.05 / 0.1 / 0.2; best guess of turns with each, smooth cart wheel
+  rolling 0.05 -> 2.32 turns
+  rolling 0.1 -> 1.34 turns
+  rolling 0.15 -> 0.68 turns
+  rolling 0.2 -> 0.28 turns
+the thrown layer, smooth 0.3 / 0.8 / 2 mm: [3.57, 1.34, 0.54] turns

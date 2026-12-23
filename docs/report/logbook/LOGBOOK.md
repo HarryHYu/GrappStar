@@ -57,7 +57,7 @@ Read in December 2026. The rules for 2027 may differ.
 
 | No. | Date | We tried | What went wrong or was found | What changed | Who | How we know, proof |
 |---|---|---|---|---|---|---|
-| 19 | 8 Dec | Launcher of 197 printed parts. | Too much to build. | Only two jobs left: throw it and wind it in. Fixed angle, one motor, its direction picks the job. 55 printed parts. The rope must run straight, without a bend. | **Both.** Student decided. AI tool drew. | Choice. base/spec/DECISIONS.md D51, D51g |
+| 19 | 8 Dec | Launcher of 197 different printed parts (202 pieces). | Too much to build. | Only two jobs left: throw it and wind it in. Fixed angle, one motor, its direction picks the job. 55 printed parts. The rope must run straight, without a bend. | **Both.** Student decided. AI tool drew. | Choice. base/spec/DECISIONS.md D51, D51g |
 | 20 | 10 to 11 Dec | A reel like a fishing reel behind the rail. | 19 more parts than a plain drum, and the line does not leave it as straight. | A plain winch drum, held by a clutch that screws itself in and out. | **Both.** The drum with its own clutch is the student's idea, says the file. AI tool worked it out and drew. | Choice. D52; 39f84b35 |
 | 21 | 11 to 13 Dec | First programs on the real boards: rover computer, launcher board, dart board, video receiver. No motors connected. | Launcher board: about 22,000 orders in 10 minutes, 0 errors. Dart board: 127 answers, 0 errors, but very hot after about 40 minutes. A page with buttons did nothing. The home network kept dropping. | Page and network repaired. **Why the board got hot is still unknown.** | **Both.** Student connected and watched the boards. AI tool wrote and repaired the programs. | Real measurement. docs/LOG.md, 11 to 13 Dec |
 | 22 | 16 to 17 Dec | Dart as a shell of two halves that carries the pull. | Student wanted one strong frame that carries every load, with covers that only cover. | New dart: one frame, clear covers slide on, slimmer. | **Both.** Student gave the idea and chose length and covers. AI tool drew. | Drawing. kedge/V36_PROGRESS.md |
@@ -89,7 +89,7 @@ Found or decided by the student, not by a program.
 | A rope needs no screw. Print it in strong plastic, smooth | 21 Dec | No steel part for the rope |
 | Nothing that must stay may be held only by a tight fit | 23 Dec | Rule for the dart and for the launcher |
 | The 20 cm gear is too big and will wobble | 22 Dec | Three gears of 7 cm |
-| Too many parts. It only has to throw and wind in | 8 Dec | 197 printed parts became 55 |
+| Too many parts. It only has to throw and wind in | 8 Dec | 197 different printed parts became 55 |
 | One strong frame carries everything, covers only cover | 16 Dec | The present build of the dart |
 | The motors go inside the drills, and the drills are tapered | 7 Nov | The present drills |
 | The line comes off the spool far too hard | by 2 Nov | The reel was thought through again. Today: a light drum that runs free at the throw |

@@ -41,17 +41,17 @@ You buy nothing. There is one screw (M3 x 8) and one insert (M3, brass, melted i
 |---|---|---|
 | 1 fit test | 0 | 1 |
 | 2 motor | 7 | 3 |
-| 3 winch by hand | 1 | 0 |
-| 4 launcher | 14 | 8 |
-| 5 all together | 18 | 4 |
-| **The whole base** | **40** | **16** |
+| 3 winch by hand | 3 | 0 |
+| 4 launcher | 26 | 12 |
+| 5 all together | 21 | 4 |
+| **The whole base** | **57** | **20** |
 | The dart | 5 | 7 |
 | The dart's own fit test | 0 | 6 |
 | You have | not counted yet | 40 |
 
-Two parts are printed twice, first in PLA to try, then in PPA-CF to stay: the motor's cover (3 inserts) and the yoke (4). The table counts their inserts once: pull them out of the PLA part with the hot iron and use them again. With new ones the base needs 23. So 11 inserts are left over, or 4 with new ones. The base may never use more than 27: the build stops with an error if it does.
+Two parts are printed twice, first in PLA to try, then in PPA-CF to stay: the motor's cover (3 inserts) and the yoke (4). The table counts their inserts once: pull them out of the PLA part with the hot iron and use them again. With new ones the base needs 27. So 7 inserts are left over, or 0 with new ones. The base may never use more than 27: the build stops with an error if it does.
 
-If the old screws of the motor's cover are gone, three more M3 x 8 hold it: 43 screws.
+If the old screws of the motor's cover are gone, three more M3 x 8 hold it: 60 screws.
 <!-- hardware:end -->
 
 | What it is | Guess | How sure | If it is wrong | Check |
@@ -112,12 +112,12 @@ Everything is printed with 100 % infill. The times come from a slicer with caref
 <!-- plates:begin -->
 | Stage | PLA | PPA-CF | TPU | Time on the printer |
 |---|---|---|---|---|
-| 1 fit test | 123 g | 46 g |  | 6 h, 2 plates |
+| 1 fit test | 122 g | 45 g |  | 6 h, 2 plates |
 | 2 motor | 494 g | 180 g |  | 19 h, 5 plates |
-| 3 winch by hand | 349 g | 173 g | 5 g | 17 h, 4 plates |
-| 4 launcher | 2484 g | 444 g | 49 g | 87 h, 8 plates |
-| 5 all together | 926 g | 42 g |  | 26 h, 5 plates |
-| **Everything** | **4.4 kg** | **885 g** | **54 g** | **155 h** |
+| 3 winch by hand | 350 g | 179 g | 5 g | 17 h, 4 plates |
+| 4 launcher | 2488 g | 441 g | 50 g | 87 h, 8 plates |
+| 5 all together | 945 g | 42 g |  | 26 h, 5 plates |
+| **Everything** | **4.4 kg** | **887 g** | **55 g** | **156 h** |
 <!-- plates:end -->
 
 If you want to save plastic, these plates may be lighter. They carry little for their size, and the slicer still puts solid walls round every hole.
@@ -125,11 +125,11 @@ If you want to save plastic, these plates may be lighter. They carry little for 
 <!-- light:begin -->
 | Plate | 100 % infill | 30 % infill, pattern "cubic" | Weakest place at 30 % |
 |---|---|---|---|
-| 4a_deck_big | 558 g, 10 h 05 min | 6 walls: 297 g, 6 h 50 min | holds 2.0 times the load |
-| 4b_rails | 557 g, 18 h 05 min | 4 walls: 372 g, 13 h 35 min | holds 2.6 times the load |
-| 4c_deck_small_and_tools (only the small deck tile is lighter) | 498 g, 10 h 50 min | 6 walls: 440 g, 10 h 05 min | holds 2.1 times the load |
-| 4d_side_left | 213 g, 4 h 45 min | 4 walls: 124 g, 3 h 25 min | holds 2.8 times the load |
-| 4e_side_right | 199 g, 4 h 30 min | 4 walls: 117 g, 3 h 15 min | holds 2.8 times the load |
+| 4a_deck_big | 558 g, 10 h 05 min | 6 walls: 297 g, 6 h 50 min | holds 1.9 times the load |
+| 4b_rails | 559 g, 18 h 05 min | 4 walls: 374 g, 13 h 35 min | holds 2.6 times the load |
+| 4c_deck_small_and_tools (only the small deck tile is lighter) | 493 g, 10 h 45 min | 6 walls: 435 g, 10 h 00 min | holds 2.1 times the load |
+| 4d_side_left | 218 g, 4 h 55 min | 4 walls: 127 g, 3 h 30 min | holds 2.8 times the load |
+| 4e_side_right | 204 g, 4 h 40 min | 4 walls: 120 g, 3 h 25 min | holds 2.8 times the load |
 
 Either works; the lower one saves 0.7 kg and 11 hours.
 <!-- light:end -->

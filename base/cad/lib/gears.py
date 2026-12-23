@@ -347,13 +347,16 @@ def _finish(body, ra, face, chamfer, hub, bore, bore_kind, bore_opts):
 
 # ---------------------------------------------------------------- solids
 
-def bed_relief(solid, cs, z, up=1.0, size=fits.GEAR_BED_RELIEF, layer=0.1):
+def bed_relief(solid, cs, z, up=1.0, size=fits.GEAR_BED_RELIEF, layer=0.25):
     """Takes a 45 deg edge (size) off the tooth outline cs (2D, the same frame as the solid) at the face z that lies on the
-    print bed; up = +1 when the gear grows towards +z from there. The first layers squash outwards and would eat the backlash."""
+    print bed; up = +1 when the gear grows towards +z from there. The first layers squash outwards and would eat the backlash.
+    In steps of one print layer or so, and with few points: finer ones made every check of a gear pair ten times slower."""
+    from manifold3d import JoinType
     n = max(1, int(round(size / layer)))
+    lean = cs.simplify(0.01)
     cut = []
     for k in range(n):
-        ring = cs.offset(3.0) - cs.offset(-(size - k * layer))
+        ring = lean.offset(3.0, JoinType.Square) - lean.offset(-(size - k * layer), JoinType.Miter).simplify(0.02)
         a, b = z + up * k * layer, z + up * (k + 1) * layer
         cut.append(prim.extrude(ring, abs(b - a) + (1.0 if k == 0 else 0.001), z=min(a, b) - (1.0 if k == 0 and up > 0 else 0.0)))
     return solid - prim.union(cut)

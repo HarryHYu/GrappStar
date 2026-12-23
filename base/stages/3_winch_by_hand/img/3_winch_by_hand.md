@@ -8,10 +8,10 @@ The winch pulls the line in and also has to let it go in an instant when the dar
 
 | File | Material | What is on it | Settings | Time, weight |
 |---|---|---|---|---|
-| 3a_frame_and_crank.3mf | PLA | A = the hand crank; B = the frame with three walls | 0.2 mm, 100 % infill, no support | 6 h, 201 g |
-| 3b_winch_try.3mf | PLA | A = the round bearing plate; B = the collar with six teeth; C = the drum; D = the shaft with the coarse screw | 0.2 mm, 100 % infill, no support, brim 5 mm | 4 h 10 min, 148 g |
+| 3a_frame_and_crank.3mf | PLA | A = the hand crank; B = the frame with three walls | 0.2 mm, 100 % infill, no support | 6 h, 200 g |
+| 3b_winch_try.3mf | PLA | A = the round bearing plate; B = the collar with six teeth; C = the drum; D = the shaft with the coarse screw | 0.2 mm, 100 % infill, no support, brim 5 mm | 4 h 15 min, 151 g |
 | 3c_soft_fingers.3mf | TPU | A = the soft rubbing fingers (x2) | 0.2 mm, 100 % infill, no support | 30 min, 5 g |
-| 3d_winch_final.3mf | PPA-CF | A = the round bearing plate; B = the collar with six teeth; C = the drum; D = the winch gear (for stage 5); E = the shaft with the coarse screw | 0.2 mm, 100 % infill, no support, brim 5 mm | 6 h 40 min, 173 g |
+| 3d_winch_final.3mf | PPA-CF | A = the round bearing plate; B = the collar with six teeth; C = the drum; D = the winch gear (for stage 5); E = the shaft with the coarse screw | 0.2 mm, 100 % infill, no support, brim 5 mm | 6 h 55 min, 179 g |
 
 Print 3a, 3b and 3c first and do all the tests with them. 3a and 3c are final parts. When everything works, print 3d (the same parts in PPA-CF, dry the filament first) and do tests 1 and 2 once more with them: these are the ones that stay in the machine.
 
@@ -21,7 +21,7 @@ Print 3a, 3b and 3c first and do all the tests with them. 3a and 3c are final pa
 
 ## You need as well
 
-- 1 screw M3 x 8. No brass insert.
+- 3 screws M3 x 8. No brass insert.
 - The line of the dart (braided, about 1 mm thick), 6 m or more.
 - A piece of board about 18 mm thick, 30 cm or longer, and 2 wood screws 3 mm thick and 20 to 30 mm long (or strong string through the two holes, tied round the board).
 - A kitchen scale and two small bags with rice or coins, one weighing 30 g and one 120 g.
@@ -29,7 +29,7 @@ Print 3a, 3b and 3c first and do all the tests with them. 3a and 3c are final pa
 
 ## Put it together
 
-1. Push the two soft fingers (1) onto their pegs inside the frame (2), right down to the wall. They look the same and are the same.
+1. The two soft fingers (1) onto the front wall inside the frame (2), 1 screw through the foot of each, straight into the plastic. They look the same and are the same.
 2. Push the end of the line from the groove of the drum (3) through the small hole into its big hole. Tie a thick knot (a figure of eight, twice) and pull it back until it sits in its pocket. Nothing may stick into the big hole.
 3. A thin film of vaseline on the screw and on the round parts of the shaft. None on the soft fingers and where they rub: they need the friction.
 4. Hold the drum in the wide space of the frame, its six teeth towards the narrow space, and the collar (4) in the narrow space, teeth to teeth.

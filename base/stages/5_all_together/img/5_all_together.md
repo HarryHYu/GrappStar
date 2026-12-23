@@ -13,7 +13,7 @@ Everything comes together. The motor now does what your hand did in stages 3 and
 
 ## You need as well
 
-- 18 screws M3 x 8 and 4 brass inserts M3.
+- 21 screws M3 x 8 and 4 brass inserts M3.
 - The motor with its printed cover and shaft, the motor plate and the small gear from stage 2.
 - Pieces of 1.75 mm filament, two cable ties, wire, vaseline. The computer board, the motor driver, the small hole board with the resistors, the fuse: how they are wired is in firmware/base/WIRING.md.
 - Two strong rubber bands, the springs, the dummy dart and the box with the blanket from stage 4. For the pulling test a luggage scale, a tree or a post, and a bungee cord or more rubber bands.
@@ -23,9 +23,9 @@ Everything comes together. The motor now does what your hand did in stages 3 and
 
 | File | Material | What is on it | Settings | Time, weight |
 |---|---|---|---|---|
-| 5a_gear_stand.3mf | PLA | A = the gear stand | 0.2 mm, 100 % infill, no support | 6 h 30 min, 288 g |
-| 5b_three_gears.3mf | PLA | A = the small bar for the computer board; B = the contact levers (print them in green if you can) (x3); C = the three equal gears (x3); D = the long bar with three holes | 0.2 mm, 100 % infill, no support | 5 h, 174 g |
-| 5c_main_gear_lid.3mf | PLA | A = the main gear (two rings of teeth); B = the lid of the electronics box | 0.2 mm, 100 % infill, no support | 7 h 15 min, 291 g |
+| 5a_gear_stand.3mf | PLA | A = the gear stand | 0.2 mm, 100 % infill, no support | 6 h 20 min, 284 g |
+| 5b_three_gears.3mf | PLA | A = the small bar for the computer board; B = the contact levers (print them in green if you can) (x3); C = the three equal gears (x3); D = the long bar with a big ring at one end | 0.2 mm, 100 % infill, no support | 5 h 30 min, 197 g |
+| 5c_main_gear_lid.3mf | PLA | A = the main gear (two rings of teeth); B = the lid of the electronics box | 0.2 mm, 100 % infill, no support | 7 h 10 min, 290 g |
 | 5d_box.3mf | PLA | A = the electronics box | 0.2 mm, 100 % infill, no support | 5 h 30 min, 173 g |
 | 5e_main_shaft.3mf | PPA-CF | A = the main shaft (six sided) | 0.2 mm, 100 % infill, no support, brim 5 mm | 1 h 35 min, 42 g |
 
@@ -41,9 +41,9 @@ All of this stays at 100 % infill: the gear stand, the gears and the shaft carry
 
 1. 4 inserts into the deck: 2 for the gear stand, 2 for the foot of the motor plate (the four 4 mm holes on the right half; the others are 3.4).
 2. Gear stand (1) into its place between the low ridges on the deck, 2 screws.
-3. Winch gear from stage 3 onto the six sided end of the winch's shaft, a bit of filament with two heads through the small hole in both (as in stage 4: 40 mm long, cut off 5 mm outside, both ends melted to a thick head).
-4. Plenty of vaseline on the three round posts and in the three gears: dry, they eat nearly half of the motor's force. One gear (2) onto each post, teeth between teeth; the three are the same. Then the long bar (3) over the ends of all three posts, right up to the step, and a bit of filament with two heads through the end of the first and the last post. Turn one gear by hand: all three turn, and the winch gear with them.
-5. Feel every pair of gears: hold one, the other must rattle a tiny bit. No rattle or it runs stiffly: loosen the 2 screws, push the stand away from the winch, tighten again. Still tight: file the teeth lightly. Do not go on with tight gears.
+3. Winch gear from stage 3 onto the six sided end of the winch's shaft, 1 screw from the side through its hub into the shaft.
+4. Plenty of vaseline on the three round posts and in the three gears: dry, they eat nearly half of the motor's force. One gear (2) onto each post, teeth between teeth; the three are the same. Then the long bar (3) over the ends of all three posts and round the hub of the winch gear, and 2 screws into the first and the last post. The bar sets the distance to the winch gear: loosen the 2 screws of the stand for a moment, let it find its place, tighten them again. Turn one gear by hand: all three turn, and the winch gear with them.
+5. Feel every pair of gears: hold one, the other must rattle a tiny bit. No rattle or it runs stiffly: file the teeth lightly where they shine. Do not go on with tight gears.
 
 ## The contact levers
 
@@ -71,12 +71,12 @@ All of this stays at 100 % infill: the gear stand, the gears and the shaft carry
 1. Crank with the extension on. Counter-clockwise, seen from the left: the sled goes back as in stage 4, but now all gears turn along, and the drum stands still and free. Nothing may scrape. The third lever clicks 6 times in one turn of the main gear.
 2. Turn on until the sled comes free, push it to the front.
 3. Clockwise: after a fifth to a quarter of a turn (first the play of the crank, then the collar) the drum begins to turn, and the big gear under the rail stands still.
-4. Wind the line onto the drum this way, 8 m, held lightly tight with a glove, the turns side by side. Stick its end to the drum with a bit of tape. (Test 2 needs 2 m of it for a moment; then tape it back.)
+4. Wind the line onto the drum this way, 9 m (not more: it would climb over the rim), held lightly tight with a glove, the turns side by side. Stick its end to the drum with a bit of tape. (Test 2 needs 2 m of it for a moment; then tape it back.)
 5. Turn counter-clockwise by about a fifth of a turn: the drum is free again.
 
 ## The two bits of filament
 
-The small gear and the motor's shaft have three pairs of small holes. Turn the gear until you can look through all of them. Use the two pairs nearest the teeth: a 40 mm piece of 1.75 filament straight through each, one end melted to a head, the other end left as it is. Do NOT cut them shorter: about 4 mm must stand out, so that you can get them out if the motor ever dies while the launcher is drawn. They are the fuse of the whole machine: if anything jams, they break first. **Always plain PLA filament, never a screw or a nail.** With three springs a draw takes up to 80 percent of what they hold, so then put two new ones in every 10 shots. Now the crank only moves by about a tenth of a turn: the motor holds everything. Crank and extension off: they stay off when the motor runs.
+The small gear and the motor's shaft have three pairs of small holes. Turn the gear until you can look through all of them. Use the two pairs nearest the teeth: a 40 mm piece of 1.75 filament straight through each, one end melted to a head, the other end left as it is, then one turn of tape round the hub over their ends, so that they cannot shake out. Do NOT cut them shorter: about 4 mm must stand out, so that you can get them out if the motor ever dies while the launcher is drawn. They are the fuse of the whole machine: if anything jams, they break first. **Always plain PLA filament, never a screw or a nail.** With three springs a draw takes up to 80 percent of what they hold, so then put two new ones in every 10 shots. Now the crank only moves by about a tenth of a turn: the motor holds everything. Crank and extension off: they stay off when the motor runs.
 
 ## Electronics
 
@@ -104,7 +104,7 @@ The commands and what the screen must show are in firmware/base/BENCH_TEST.md. D
 
 **Before test 4:** same place, same free space (15 m) and same box with the blanket as in stage 4. Take the tape off the line, lead its end forward through the hole in the yoke and tie it to the dummy: through the hole in the flat end, a thick knot in the window; pull hard at it once. Before every shot the line must lie straight from the drum to the dummy, no loops. (The line keeps the dart straight in the air, so the real dart never flies without it.)
 
-**A look before every shot:** the spring pins, flat plate tight and both heads on every bit of filament. The LEFT contact lever stands free as long as the half pipe is empty (stuck closed, the base believes a dart is there and shoots empty). **And before you wind in:** no loop of line hangs over the rim of the drum. If one does, fuse plug out, lay it back by hand.
+**A look before every shot:** the spring pins, flat plate tight and every screw in. The LEFT contact lever stands free as long as the half pipe is empty (stuck closed, the base believes a dart is there and shoots empty). **And before you wind in:** no loop of line hangs over the rim of the drum. If one does, fuse plug out, lay it back by hand.
 
 Stop and send a photo when: the two bits of filament break (they should not, but see the 10 shots above), the current goes over 7 A, the motor gets too hot to touch, a gear jumps a tooth, or anything turns white or cracks. When the dummy flies well every time, use the real dart, first with one spring.
 
@@ -115,7 +115,7 @@ It happens: empty battery, broken wire, a fault. The sled stays where it is, the
 1. Glasses on, red safety bar in, battery unplugged.
 2. The bar goes into the window just in front of the yoke, from the left. If the sled stopped so early that no window is free in front of the yoke, keep your hands off the rail and the springs and do the steps without the bar.
 3. Try to find the fault. If the motor runs again: bar out, everybody away, shoot as usual.
-4. If not: take the two bits of filament out of the small gear: push the plain end in with the pliers, the head comes out on the other side, grip it there and pull. No room on that side: cut the head off and pull the plain end. It may click once.
+4. If not: take the tape off and the two bits of filament out of the small gear: push the plain end in with the pliers, the head comes out on the other side, grip it there and pull. No room on that side: cut the head off and pull the plain end. It may click once.
 5. Extension and crank onto the six sided end on the left. Something must lie in the half pipe: dart or dummy.
 6. Everybody behind the launcher. Bar out. Handle to the front, push it down to its lowest point, bring it up at the front, push again, as in stage 4: it shoots.
 

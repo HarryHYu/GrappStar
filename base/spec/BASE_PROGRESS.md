@@ -1,9 +1,9 @@
-# Base (D53 to D58): state and handover, 23 December 2026
+# Base (D53 to D59): state and handover, 23 December 2026
 
 The job was: make the base ready for testing, connected to the real wiper motor through its white wheel, matched to dart v37, printable, easy to build and to
 test in stages. It is done on the computer. Nothing of it has been printed yet.
 
-- How it works: `D51.md`. Why it is so: `DECISIONS.md` D53 to D58. What was guessed: `ASSUMPTIONS.md`. What to print and do: `base/stages`, 0 to 5; a picture of every print file: `base/stages/WHAT_IS_IN_EACH_FILE.pdf` (`python -m tools.stage_index`, after every `tools.stages`).
+- How it works: `D51.md`. Why it is so: `DECISIONS.md` D53 to D59. What was guessed: `ASSUMPTIONS.md`. What to print and do: `base/stages`, 0 to 5; a picture of every print file: `base/stages/WHAT_IS_IN_EACH_FILE.pdf` (`python -m tools.stage_index`, after every `tools.stages`).
 
 ## Since D56
 
@@ -12,17 +12,21 @@ test in stages. It is done on the computer. Nothing of it has been printed yet.
   (15.4 N per ampere, not 18.9; so NOT more pull than with the big wheel, about 9 % less), the electronics box goes in from the left, the sheet says what to do with tight gears.
 - The mission page (`out/system/sim.html`, `python -m tools.system_sim`, page only: `--page-only`) shows the present base and dart v37 as a film with plain words.
 
+- D59 (a second independent review, `REVIEW_D58.md`): screws instead of bits of filament everywhere but in the fuse (57 screws, 20 inserts), more play in every gear, bumpers 3 mm longer so that the first
+  tooth always finds its gap, rail on wider feet, a ramp for the dart that comes home, 9 m of line. Firmware base-3.0.4.
+- Print files for Harry: `base/print_sets` (`python -m tools.print_sets`): five sets on as few plates as possible, a picture with names for every plate. The stages stay the way to test.
+
 ## What comes next
 
 1. The photos of stage 0. `tools/measure_photo.py solve ... --write` (needs a Python with OpenCV: `python3`, not the one of the CAD) writes `spec/motor_measured.json`. Look at its
    "sure to" column: nothing is written while a size is missing or not sure enough. The answers about the old cover screws go into `points.json` (`ears_fixed`). Then stage 2 again
    (`cd base; GRAPPSTAR_BUILD=D51 ../kedge/.venv/bin/python -m tools.stages 2`): cover, disc and check sheet follow the motor.
-2. The answers of stage 1: gaps, the filament hole (`FIL_D`) and the insert hole (`M3_INSERT_D`) are changed in `cad/lib/fits.py`, then all stages and the pipeline again. The dart uses
+2. The answers of stage 1: gaps, the filament hole (`FIL_D`, only the fuse uses it) and the insert hole (`M3_INSERT_D`) are changed in `cad/lib/fits.py`, then all stages and the pipeline again. The dart uses
    4.0 mm insert holes too: tell it the answer.
 3. Springs (how many, how strong), motor strength, free place on the rover: `spec/params.py`.
 4. After every change of `params.py`: `bash base/run_all.sh d51`, then `python3 firmware/base/tools/gen_params.py`.
 
-## Checks (23 December 2026, params 1.9.1, D58)
+## Checks (23 December 2026, params 1.10.0, D59)
 
 `JOBS=1 STEP_ARGS=--no-assembly bash base/run_all.sh d51`: every step passed (about 50 minutes with one worker; the assembly STEP needs about 8 GB: leave it out).
 
@@ -40,7 +44,7 @@ test in stages. It is done on the computer. Nothing of it has been printed yet.
 | Dart on its seat (`tools/dart_seat.py`) | touches the yoke behind and below within 0.1 mm, 0.4 mm play at most to the sides, free upward |
 | STEP files | 93 of 94 valid; the invalid one is `launch_dart`, the picture of the dart in the launcher model (the dart's own STEP files are valid) |
 | The gear stand under load (`physics/stand_lean.py`) | leans 0.5 mm at a 50 N pull (limit 0.8), 2.3 mm when the fuse breaks (limit 3.5) |
-| Firmware (`firmware/base/test/run_tests.sh`) | 595 of 595, fuzz run without a finding |
+| Firmware (`firmware/base/test/run_tests.sh`) | 596 of 596, fuzz run without a finding |
 | Tool tests (`tools/tests`, without `GRAPPSTAR_BUILD`) | 149 passed, among them the way from drawn photos to the finished cover and disc |
 | Drill guide on the disc, test arm on the shaft at every angle, red bar in both windows at every place where the base may stop a draw (`tools/tests/test_stage_parts.py`) | no contact |
 | Fuse pins with 40 mm (3.2 mm out on both sides), motor turning | 3.5 mm from the main gear, nothing else near; pliers reach every end at every angle, along the pin or from the side |

@@ -664,6 +664,7 @@ def stage4():
         ("p", f"**What the bar cannot do.** It goes in only for the last part of the draw: into the front window from {n['u_c_home'] - D.SAFE_U2[0]:.0f} mm on, into the rear one from {n['u_c_home'] - D.bar_marks(P)[0]:.0f} mm on, and at {n['stroke']:.0f} mm the sled flies. "
               "One push of the crank moves the yoke 50 mm. Before that nothing but the gears holds the springs: hands on the crank only. The bar stops the sled, not the dart. And it is made to hold the sled, not to catch a shot: if the sled ever hit it, look for cracks."),
         ("h", "The first spring"),
+        ("p", "**Not yet?** In New South Wales nobody has checked yet whether this launcher needs a licence or a permit. An adult asks the police Firearms Registry in writing and waits for the answer. Everything up to here works without springs."),
         ("n", ["Safety glasses on. Springs go on and come off only with the sled at the FRONT. Without a spring the sled slides back by itself: a second person holds the yoke against the bumpers, or a strip of strong tape does.",
                "The first spring goes on the RIGHT, away from the person at the crank. Its loop into the slot at the very front of the rail, the slot nearer to the rail. Push a pin (17) through from outside until its flat plate touches.",
                "Now lock the pin: 1 screw from above, right behind the pin's flat plate, down into the pin.",
@@ -892,8 +893,8 @@ def _stage5_pictures(P, img):
     vw = K.view(img("unit.jpg"), (-30, 45, -50), 1050, 128, 20, w=1700, h=900, fov=24)
     K.shots([(k, F[k].translate(o), col[k]) for k, o in off.items()], [vw])
     c = lambda k, f=(0.5, 0.5, 0.5): crop(k, f, off[k])
-    K.label_view(vw, [("motor with cover and shaft (stage 2)", (1440, 60), c("motor_cover", (0.2, 0.9, 0.7))), ("motor plate (stage 2)", (1450, 820), c("motor_plate", (0.2, 0.5, 0.25))),
-                      ("small gear (stage 2)", (760, 850), c("motor_pinion", (0.1, 0.8, 0.4))), ("two bits of filament, LATER", (900, 60), c("motor_shear_pins")),
+    K.label_view(vw, [("motor with cover and shaft", (1440, 60), c("motor_cover", (0.2, 0.9, 0.7))), ("motor plate", (1450, 820), c("motor_plate", (0.2, 0.5, 0.25))),
+                      ("small gear", (760, 850), c("motor_pinion", (0.1, 0.8, 0.4))), ("two bits of filament, LATER", (900, 60), c("motor_shear_pins")),
                       ("6  main gear", (560, 60), c("drum_coupler", (0.5, 0.9, 0.95))), ("7  main shaft", (250, 700), c("drum_shaft"))], size=26)
     # 2 the gear stand side
     g = {k: v for k, v in M.items() if not k.startswith(("motor", "drum_", "frame_ebay", "frame_pcb", "frame_perf", "frame_fuse", "base_jetson"))}
@@ -902,7 +903,7 @@ def _stage5_pictures(P, img):
     K.shots([(k, v.translate(o2.get(k, (0, 0, 0))), col[k]) for k, v in g.items()], [vg])
     c = lambda k, f=(0.5, 0.5, 0.5): crop(k, f, o2.get(k, (0, 0, 0)))
     K.label_view(vg, [("1  gear stand", (650, 60), [q + d for q, d in zip(crop("winch_idler_2", (0.5, 0.0, 0.5)), (0, -11, 0))]), ("2  three equal gears", (1250, 120), c("winch_idler_1", (0.7, 0.0, 0.9))), ("3  long bar", (1250, 640), c("winch_idler_bar", (0.9, 0.0, 0.6))),
-                      ("winch gear (stage 3)", (190, 800), c("winch_gear", (0.5, 0, 0.5)))], size=26)
+                      ("winch gear", (190, 800), c("winch_gear", (0.5, 0, 0.5)))], size=26)
     # 3 everything in its place, from the right and from the left
     va = K.view(img("right.jpg"), (-50, 70, -50), 1150, -62, 24, w=1500, h=950, fov=25)
     vl = K.view(img("left.jpg"), (-80, 130, -60), 1100, 140, 34, w=1500, h=950, fov=25)

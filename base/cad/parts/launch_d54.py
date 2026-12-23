@@ -30,6 +30,7 @@ if _HERE not in sys.path:
 
 from cad.lib import Part, Joint, Allow, Clearance, prim, tf, fits, fasteners   # noqa: E402
 import launch_gears as G                                                        # noqa: E402
+from cad.lib import gears as GL                                                 # noqa: E402
 
 FF = fasteners
 
@@ -352,6 +353,7 @@ SW_H = 30.8                      # nub tip above the root screw's axis (lever at
 SW_GAP, SW_OVER = 0.8, 0.5       # contact gap at the screws, extra push after it closes (at the nub)
 SW_PRESS = SW_GAP * SW_X / SW_XC + SW_OVER
 SW_B = 8.0                       # lever width
+SW_TAIL = 4.5                    # how far the nub's foot goes on behind the nub (6 cut into the gusset of the right ear once the home place had moved)
 SW_KEY = (12.0, 11.0, 1.5)       # recess round the root screw (both faces, so left and right are the same print)
 SW_U = dict(seated=144.5, home=181.5)            # nub place along the rail (D59: both moved back with the place where the sled rests now)
 
@@ -372,9 +374,9 @@ def lever_solid(P=None):
     wire sits under its head."""
     t, z0 = 1.6, 3.9
     pf = [(-8.0, -7.0), (8.0, -7.0), (8.0, 7.0), (-8.0, 7.0)]
-    s = [prim.poly_cs(pf), prim.poly_cs([(6.0, z0), (SW_X + 6.0, z0), (SW_X + 6.0, z0 + t), (6.0, z0 + t)]),
+    s = [prim.poly_cs(pf), prim.poly_cs([(6.0, z0), (SW_X + SW_TAIL, z0), (SW_X + SW_TAIL, z0 + t), (6.0, z0 + t)]),
          prim.poly_cs([(SW_XC - 5.0, z0), (SW_XC + 5.0, z0), (SW_XC + 5.0, z0 + 5.5), (SW_XC - 5.0, z0 + 5.5)]),
-         prim.poly_cs([(SW_X - 3.0, z0), (SW_X + 6.0, z0), (SW_X + 6.0, z0 + 3.5), (SW_X + 4.0, SW_H - 4.0), (SW_X + 1.6, SW_H - 0.4),
+         prim.poly_cs([(SW_X - 3.0, z0), (SW_X + SW_TAIL, z0), (SW_X + SW_TAIL, z0 + 3.5), (SW_X + 3.6, SW_H - 4.0), (SW_X + 1.6, SW_H - 0.4),
                        (SW_X + 0.6, SW_H), (SW_X - 0.6, SW_H), (SW_X - 1.6, SW_H - 0.4), (SW_X - 3.0, SW_H - 4.0)])]
     cs = s[0]
     for q in s[1:]:
@@ -617,7 +619,7 @@ def big_gear_solid(P):
     g = g - prim.cyl(SEAT_R, 40.0, z=SPR2_Y[1] - 40.0) + _outer_rib(*SPR2_Y)
     g = g - prim.chamfer_ring(SEAT_R, 1.0, 0.0) if False else g
     g = g - prim.cyl(19.0, 0.8, z=SPR2_Y[1] - 0.01) - prim.cyl(SLEEVE_R0 - fits.STEEL + fits.RUN, 60.0, z=0.0)
-    return prim.tidy(g)
+    return prim.tidy(GL.bed_relief(g, G.spur_2d(m, n["z_big"]), yf1, -1.0))
 
 
 def drive_gear_solid(P):
@@ -626,7 +628,7 @@ def drive_gear_solid(P):
     yf0, yf1 = n["y_full"]
     g = G.spur(n["m"], n["z_drive"], yf1 - yf0).translate((0, 0, yf0)) + prim.cyl(28.0, yf1 - SPR1_Y[0] + 0.5, z=SPR1_Y[0] - 0.5)
     g = g - prim.cyl(SEAT_R, 40.0, z=SPR1_Y[1] - 40.0) + _outer_rib(*SPR1_Y)
-    return prim.tidy(g - prim.cyl(19.0, 10.0, z=SPR1_Y[1] - 0.01))
+    return prim.tidy(GL.bed_relief(g - prim.cyl(19.0, 10.0, z=SPR1_Y[1] - 0.01), G.spur_2d(n["m"], n["z_drive"]), yf1, -1.0))
 
 
 def sprag_solid(P):

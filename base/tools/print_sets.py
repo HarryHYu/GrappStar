@@ -1,0 +1,405 @@
+"""The whole launcher on as few plates as possible (24 Dec 2026, Harry: "i think we can fit everything onto one plate").
+
+The stages (tools/stages.py) stay the way to TEST the machine step by step. This makes the same parts in the fewest files:
+
+  hand     the launcher and its winch in PLA, drawn with the hand crank: no motor needed (one spring at most)
+  soft     the bumpers and rubbing fingers in TPU
+  drive    motor stand, gears, electronics box
+  motor    cover, disc, ring, check sheet: drawn from guesses, only after the photos of the motor
+  strong   the loaded parts again in PPA-CF
+
+    GRAPPSTAR_BUILD=D51 ../kedge/.venv/bin/python -m tools.print_sets plan hand     only the packing of these sets
+    GRAPPSTAR_BUILD=D51 ../kedge/.venv/bin/python -m tools.print_sets hand soft     packs, writes, checks, slices, draws (no name: all)
+    GRAPPSTAR_BUILD=D51 ../kedge/.venv/bin/python -m tools.print_sets howto         the two building sheets (after tools.stages)
+
+Packing: outlines on a 2 mm grid, 24 directions, biggest first, many shuffled tries at once (one process per core).
+"""
+from __future__ import annotations
+
+import json
+import math
+import os
+import random
+import sys
+from concurrent.futures import ProcessPoolExecutor
+
+import numpy as np
+
+BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if BASE not in sys.path:
+    sys.path.insert(0, BASE)
+
+from cad.lib import prim, tf                       # noqa: E402
+from tools import stage_kit as K                   # noqa: E402
+
+OUT = os.path.join(BASE, "print_sets")
+CELL = 2.0
+DIRS = tuple(range(0, 360, 15))
+MARGIN, GAP, BRIM = 3.0, 5.0, 8.0            # a wide brim: many parts stand tall. Nothing, brim included, nearer than 3 mm to the edge of the bed
+MOTOR = ("motor_cover", "motor_disc")               # follow the measured motor
+APART = ("launch_rail_front", "launch_rail_rear", "launch_carriage")      # tall or thin and long: one that falls over must not take the others along
+STAY_PLA = ("launch_big_gear", "launch_drive_gear", "launch_spacer_drive", "launch_spacer_big", "winch_drum", "winch_bushing")      # PLA is strong enough for good (review D58)
+FLAT = ("frame_deck_1", "launch_side_l", "launch_side_r")                 # nearly as big as the bed and flat: on plates without a brim
+EITHER = ("frame_deck_2", "hand_crank", "safety_bar", "spring_pin", "square_block", "launch_drive_gear", "launch_big_gear", "launch_spacer_big", "launch_spacer_drive",
+          "winch_bushing", "winch_collar", "winch_drum")                   # low and wide: these stick without a brim too
+NEED_BRIM = ("launch_carriage", "launch_rail_front", "launch_rail_rear", "winch_shaft", "drum_shaft")
+WORDS = dict(frame_ebay="the electronics box", frame_ebay_lid="the lid of the box", frame_ebay_esp_clamp="the small bar for the computer board",
+             frame_deck_1="the big floor tile", frame_deck_2="the small floor tile", motor_cover="the motor's new cover", motor_disc="the disc on the white wheel",
+             motor_puck="the loose ring", motor_shaft="the motor shaft", motor_pinion="the small gear", motor_plate="the motor's stand",
+             drum_coupler="the main gear", drum_shaft="the main shaft", launch_side_l="the left side plate", launch_side_r="the right side plate",
+             launch_rail_rear="the rear rail", launch_rail_front="the front rail", launch_carriage="the sled", launch_carriage_yoke="the yoke (pushes the dart)",
+             launch_big_gear="the big gear", launch_drive_gear="the drive gear", launch_sleeve="the launch sleeve", launch_gear_stub="the gear axle",
+             launch_spacer_drive="the ring with a nose", launch_spacer_big="the plain ring", square_block="square blocks", spring_pin="spring pins",
+             lever="contact levers", bumper="the soft bumpers", soft_finger="the soft fingers", winch_shaft="the winch shaft", winch_gear="the winch gear",
+             winch_collar="the collar with teeth", winch_drum="the line drum", winch_idler="the three equal gears", winch_idler_bar="the long bar with a ring",
+             winch_bushing="the bearing plate", winch_frame="the winch frame", winch_bracket="the gear stand", hand_crank="the hand crank",
+             crank_extension="the crank extension", safety_bar="the safety bar", dummy_dart="the dummy dart", check_sheet="the check sheet")
+SAME = dict(square_block=("launch_winch_key_l", "launch_winch_key_r"), lever=("launch_sw_home", "launch_sw_seated", "winch_sw_index"),
+            spring_pin=("launch_pin_yoke_l", "launch_pin_yoke_r", "launch_pin_gate_l", "launch_pin_gate_r"), bumper=("launch_bumper_l", "launch_bumper_r"),
+            soft_finger=("winch_finger_drum", "winch_finger_collar"), winch_idler=("winch_idler_1", "winch_idler_2", "winch_idler_3"))
+
+
+def _stamp():
+    import glob
+    import hashlib
+    h = hashlib.sha256()
+    for f in sorted(glob.glob(os.path.join(BASE, "cad", "**", "*.py"), recursive=True) + glob.glob(os.path.join(BASE, "spec", "*.py")) + glob.glob(os.path.join(BASE, "spec", "*.json"))):
+        h.update(open(f, "rb").read())
+    return h.hexdigest()[:16]
+
+
+def items():
+    """The parts, remembered between runs (building them takes over a minute) as long as cad/ and spec/ stay the same."""
+    import pickle
+    import tempfile
+    import manifold3d as m3
+    fn = os.path.join(tempfile.gettempdir(), f"grappstar_items_{_stamp()}.pkl")
+    if os.path.exists(fn):
+        with open(fn, "rb") as fh:
+            raw = pickle.load(fh)
+        return {k: [K.Item(n, m3.Manifold(m3.Mesh64(vert_properties=v, tri_verts=t)), R, q, brim=b, model=mo) for n, v, t, R, q, b, mo in its] for k, its in raw.items()}
+    I = _items()
+    raw = {}
+    for k, its in I.items():
+        raw[k] = []
+        for i in its:
+            me = i.solid.to_mesh64()
+            raw[k].append((i.name, np.array(me.vert_properties)[:, :3], np.array(me.tri_verts), np.array(i.print_tf), i.qty, i.brim, i.model))
+    with open(fn, "wb") as fh:
+        pickle.dump(raw, fh)
+    return I
+
+
+def _items():
+    """{set: [Item]}. Every printed part of the model is in 'test' or 'motor'; the loaded ones again in 'strong'."""
+    from tools import stages as S
+    from cad.parts import rig as RG
+    P = S._P()
+    parts, X = S.asm(P).parts, S._tools(P)
+    twin = {n: k for k, v in SAME.items() for n in v}
+    out = dict(test=[], strong=[], soft=[], motor=[])
+    done = set()
+    for n, p in parts.items():
+        if not p.printed:
+            continue
+        k = twin.get(n, n)
+        if k in done:
+            continue
+        done.add(k)
+        q = len(SAME.get(k, (n,)))
+        it = lambda: K.Item(k, p.solid, p.print_tf, q, brim=k in NEED_BRIM, model=SAME.get(k, (n,)))
+        if p.material == "TPU":
+            out["soft"].append(it())
+        elif k in MOTOR:
+            out["motor"].append(it())
+            out["strong"].append(it())
+        else:
+            out["test"].append(it())
+            if p.material == "PPA-CF" and k not in STAY_PLA:
+                out["strong"].append(it())
+    out["test"] += [K.Item(n, *X[n]) for n in ("hand_crank", "crank_extension", "safety_bar", "dummy_dart")]
+    out["motor"].append(K.Item("check_sheet", RG.check_sheet(P), tf.I4))
+    return out
+
+
+def mask(s, grow):
+    """The part's outline seen from above on the grid, grown by 'grow' mm. Origin at the corner of the grown box."""
+    from PIL import Image, ImageDraw
+    from scipy.ndimage import distance_transform_edt
+    k = 4                                            # 0.5 mm pixels
+    pad = int(math.ceil(grow / CELL)) + 1
+    lo, hi = prim.bbox(s)
+    w, h = int(math.ceil((hi[0] - lo[0]) / CELL)) + 2 * pad, int(math.ceil((hi[1] - lo[1]) / CELL)) + 2 * pad
+    im = Image.new("L", (w * k, h * k), 0)
+    d = ImageDraw.Draw(im)
+    polys = [np.asarray(p, float) for p in s.project().to_polygons()]
+    area = lambda p: 0.5 * float(np.sum(p[:, 0] * np.roll(p[:, 1], -1) - np.roll(p[:, 0], -1) * p[:, 1]))
+    off = np.array([lo[0] - pad * CELL, lo[1] - pad * CELL])
+    for p in sorted(polys, key=lambda q: -abs(area(q))):
+        d.polygon([tuple((q - off) / CELL * k) for q in p], fill=255 if area(p) > 0 else 0)
+    a = np.asarray(im) > 0
+    r = int(round(grow / CELL * k))
+    if r:
+        a = distance_transform_edt(~a) <= r
+    a = a.reshape(h, k, w, k).max(axis=(1, 3))
+    ys, xs = np.where(a.any(axis=1))[0], np.where(a.any(axis=0))[0]
+    return a[ys[0]:ys[-1] + 1, xs[0]:xs[-1] + 1], (off[0] + xs[0] * CELL, off[1] + ys[0] * CELL)
+
+
+def shapes(its, brim):
+    """[(name, copies, {brim or not: {direction: (mask with half the gap round it, offset)}}, area, volume cm3)]"""
+    out = []
+    for it in its:
+        s, d = K.posed(it), {}
+        for b in ((False,) if not brim or it.name in FLAT else (True, False) if it.name in EITHER else (True,)):
+            d[b] = {a: mask(s.rotate((0, 0, float(a))), GAP / 2 + (BRIM / 2 + 0.5 if b else 0.0)) for a in DIRS}
+        out += [(it.name, c, d, float(next(iter(d.values()))[0][0].sum()) * CELL ** 2, it.solid.volume() / 1000) for c in range(it.qty)]
+    return out
+
+
+def one_try(arg):
+    """Pack in the given order, each part on the first plate that has room; a plate is with or without brim, as its first part needs it.
+    Every second try fills up the plates first that were opened and are the lightest: no plate much longer than the others.
+    Returns (plates, volume on the heaviest one, places, brim of every plate)."""
+    from scipy.signal import fftconvolve
+    sh, seed, maxh = arg
+    rnd = random.Random(seed)
+    n = int((K.BED - 2 * MARGIN + GAP) // CELL)          # half a gap may hang over the edge
+    order = sorted(sh, key=lambda q: (True in q[2], -q[3] * (1.0 if seed == 0 else rnd.uniform(0.55, 1.6))))
+    plates, res, kind, vol = [], [], [], []
+    for name, c, both, area, v in order:
+        spot = None
+        go = list(range(len(plates)))
+        if seed % 2:
+            go.sort(key=lambda q: vol[q])
+        for i in go + [len(plates)]:
+            busy = plates[i] if i < len(plates) else None
+            if busy is None:
+                busy = np.zeros((n, n), np.float32)
+                kind = kind[:i] + [True in both]
+            if kind[i] not in both:
+                continue
+            d = both[kind[i]]
+            if i < len(plates) and (busy < 0.5).sum() * CELL ** 2 < area * 0.98:
+                continue
+            if name in APART and any(q[0] in APART and q[2] == i for q in res):
+                continue
+            for a, (m, off) in d.items():
+                if m.shape[0] > n or m.shape[1] > n:
+                    continue
+                hit = fftconvolve(busy, m[::-1, ::-1].astype(np.float32), mode="valid") > 0.5
+                fr = np.argwhere(~hit)
+                if len(fr):
+                    j = int(np.argmin(np.maximum(fr[:, 0] + m.shape[0], fr[:, 1] + m.shape[1]) * 1000 + fr.sum(axis=1)))
+                    y, x = fr[j]
+                    cost = (max(y + m.shape[0], x + m.shape[1]), y + x)
+                    if spot is None or cost < spot[0]:
+                        spot = (cost, i, a, m, off, x, y)
+            if spot:
+                break
+        if spot is None:
+            raise ValueError(f"{name} does not fit on an empty bed")
+        _, i, a, m, off, x, y = spot
+        kind = kind[:max(len(plates), i + 1)]
+        if i == len(plates):
+            plates.append(np.zeros((n, n), np.float32))
+            vol.append(0.0)
+        vol[i] += v
+        plates[i][y:y + m.shape[0], x:x + m.shape[1]] += m
+        res.append((name, c, i, a, x * CELL - off[0], y * CELL - off[1]))
+    return len(plates), max(vol), res, kind
+
+
+def pack(its, brim, tries=48, name="set", material="PLA"):
+    import time
+    t = time.time()
+    sh = shapes(its, brim)
+    print(f"{name}: outlines {time.time() - t:.0f} s", flush=True)
+    with ProcessPoolExecutor(max_workers=os.cpu_count()) as ex:
+        best = min(ex.map(one_try, [(sh, s, 0) for s in range(tries)]), key=lambda r: r[:2])
+    by = {it.name: it for it in its}
+    out = []
+    for i in range(best[0]):
+        pl = K.Plate(f"{name}_{i + 1}_of_{best[0]}" if best[0] > 1 else name, material, [])
+        pl.with_brim = best[3][i]
+        pl.name += "_with_brim" if best[3][i] else ""
+        placed = []
+        for nm, c, k, a, dx, dy in best[2]:
+            if k != i:
+                continue
+            s = K.posed(by[nm]).rotate((0, 0, float(a))).translate((dx, dy, 0))
+            placed.append((nm if by[nm].qty == 1 else f"{nm}_{c + 1}", by[nm], s))
+            if by[nm] not in pl.items:
+                pl.items.append(by[nm])
+        lo = np.min([prim.bbox(s)[0] for *_, s in placed], axis=0)
+        hi = np.max([prim.bbox(s)[1] for *_, s in placed], axis=0)
+        mv = (K.BED - (hi - lo)) / 2 - lo
+        assert (hi - lo)[:2].max() <= K.BED - 2 * MARGIN + 1e-6, (pl.name, hi - lo)
+        pl.placed = sorted([(n, it, s.translate((mv[0], mv[1], 0))) for n, it, s in placed], key=lambda t: t[0])
+        out.append(pl)
+    return out
+
+
+AFTER = ("motor_cover", "motor_disc", "motor_puck", "check_sheet")      # follow the photos of the motor
+DRIVE = ("motor_plate", "drum_coupler", "drum_shaft", "motor_shaft", "motor_pinion", "winch_bracket", "winch_idler", "winch_idler_bar", "winch_gear", "lever",
+         "frame_ebay", "frame_ebay_lid", "frame_ebay_esp_clamp")             # not needed while the launcher is drawn by hand
+# set: (file name, material, brim, words about it)
+SETS = dict(hand=("1_launcher_by_hand_PLA", "PLA", True, "The launcher and its winch, drawn with the hand crank. No motor, no wires. ONE spring at most in this plastic."),
+            soft=("2_launcher_soft_parts_TPU", "TPU", False, "The rubber parts. They stay for good."),
+            drive=("3_launcher_motor_side_PLA", "PLA", True, "Motor stand, gears and electronics box. Goes on when the launcher works by hand. The box can wait until last."),
+            motor=("4_launcher_after_motor_photos_PLA", "PLA", False, "These four touch your own motor. Wait for the photos of the motor, then you get this file again."),
+            strong=("5_launcher_strong_parts_PPACF", "PPA-CF", True, "Only the parts that carry the force, once more in the strong black plastic. After the PLA ones fit. Two and three springs need these."))
+TRIES = dict(hand=32, soft=4, drive=60, motor=4, strong=48)
+
+
+def groups():
+    I = items()
+    t = [i for i in I["test"] if i.name not in AFTER]
+    return dict(hand=[i for i in t if i.name not in DRIVE], soft=I["soft"], drive=[i for i in t if i.name in DRIVE],
+                motor=I["motor"] + [i for i in I["test"] if i.name in AFTER], strong=I["strong"])
+
+
+def picture(pl, fn, w=1500):
+    """The plate from above with the real name of every part on it."""
+    from PIL import Image, ImageDraw, ImageFont
+    col = {"PLA": "#5f8fc4", "PPA-CF": "#5d646c", "TPU": "#d79a2b"}[pl.material]
+    k = w / K.BED
+    ms = [("bed", prim.box(0, K.BED, 0, K.BED, -1.2, -0.05), "#d9d3c2", dict(edges=False))] + [(n, s, col) for n, _, s in pl.placed]
+    v = K.view(fn, (K.BED / 2, K.BED / 2, 0), 900, -90, 90, w=w, h=w, shadow=200, ortho=K.BED, light=[-200, 0, 700])
+    v["up"] = [0, 1, 0]
+    K.shots(ms, [v])
+    im = Image.open(fn).convert("RGB")
+    d = ImageDraw.Draw(im)
+    f = ImageFont.truetype("/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf", 27)
+    done = []
+    for n, it, s in sorted(pl.placed, key=lambda t: -np.prod(prim.bbox(t[2])[1][:2] - np.array(prim.bbox(t[2])[0][:2]))):
+        t = WORDS[it.name]
+        if it.qty > 1 and t.endswith("s") and it.name != "lever":
+            t = {"spring_pin": "spring pin", "square_block": "square block", "bumper": "soft bumper", "soft_finger": "soft finger", "winch_idler": "equal gear"}[it.name]
+        t = "contact lever" if it.name == "lever" else "equal gear" if it.name == "winch_idler" else t.replace("the ", "", 1)
+        cs = max(s.project().decompose(), key=lambda c: c.area())      # the label sits on material, not in a hole
+        me = np.concatenate([np.asarray(q, float) for q in cs.to_polygons()])
+        x, y = (me[:, 0].min() + me[:, 0].max()) / 2 * k, (K.BED - (me[:, 1].min() + me[:, 1].max()) / 2) * k
+        b = d.textbbox((0, 0), t, font=f, anchor="mm")
+        hw = (b[2] - b[0]) / 2 + 7
+        x = min(max(x, hw + 4), w - hw - 4)
+        y0, j = y, 0
+        while any(abs(x - x2) < hw + h2 + 3 and abs(y - y2) < 36 for x2, y2, h2 in done):
+            j += 1
+            y = y0 + (18 * ((j + 1) // 2)) * (1 if j % 2 else -1)
+        done.append((x, y, hw))
+        d.rectangle((x - hw, y - 17, x + hw, y + 17), fill="white", outline="black")
+        d.text((x, y), t, font=f, fill="black", anchor="mm")
+    im.save(fn, quality=90)
+
+
+def plan(only=None, tries=None):
+    out = {}
+    for k, its in groups().items():
+        if only and k not in only:
+            continue
+        nm, mat, brim, _ = SETS[k]
+        out[k] = pack(its, brim, tries or TRIES[k], nm, mat)
+        for p in out[k]:
+            g = sum(it.solid.volume() for _, it, _ in p.placed) * {"PLA": 1.24, "PPA-CF": 1.2, "TPU": 1.22}[p.material] / 1000
+            print(f"{p.name:44s} {g:5.0f} g  {len(p.placed):2d} parts, {'brim' if p.with_brim else 'no brim'}: " + ", ".join(n for n, *_ in p.placed), flush=True)
+    return out
+
+
+def make(only=None):
+    """Pack, write, check that nothing touches and nothing is missing, slice for real, draw."""
+    os.makedirs(os.path.join(OUT, "pictures"), exist_ok=True)
+    fn = os.path.join(OUT, "sets.json")
+    res = json.load(open(fn)) if os.path.exists(fn) else {}
+    for k, pls in plan(only).items():
+        want = sorted(f"{i.name}_{c + 1}" if i.qty > 1 else i.name for i in groups()[k] for c in range(i.qty))
+        have = sorted(n for p in pls for n, *_ in p.placed)
+        assert want == have, (k, set(want) ^ set(have))
+        res[k] = []
+        for p in pls:
+            for a in range(len(p.placed)):
+                for b in range(a):
+                    g = p.placed[a][2].min_gap(p.placed[b][2], 12.0)
+                    assert g > GAP + (2 * BRIM if p.with_brim else 0) - 10.5, (p.name, p.placed[a][0], p.placed[b][0], g)
+            f = K.write_plate(p, OUT)
+            sl = K.slice_3mf(f, p.material, "100 %", brim=BRIM if p.with_brim else False)
+            assert sl["ok"] and not sl["warnings"], (p.name, sl)
+            picture(p, os.path.join(OUT, "pictures", p.name + ".jpg"))
+            res[k].append(dict(file=p.name + ".3mf", material=p.material, brim=p.with_brim, time_h=sl["time_h"], grams=sl["grams"], parts=[n for n, *_ in p.placed]))
+            print(f"  {p.name}: {sl['time_h']:.1f} h, {sl['grams']:.0f} g", flush=True)
+    with open(fn, "w") as fh:
+        json.dump(res, fh, indent=1)
+
+
+# ------------------------------------------------------------------------------------------------ one sheet per set, without the plate codes of the stages
+PLAIN = [("The numbers are used in the steps; the letters below only show where each part lies on its plate.", "The numbers are used in the steps."),
+         ("| 1 (right) | PLA (4f) |", "| 1 (right) | plain plastic (PLA) |"), ("| 2 | PPA-CF (4h) |", "| 2 | the strong black parts |"),
+         ("| 3, if you have a third one | PPA-CF (4h) |", "| 3, if you have a third one | the strong black parts |"),
+         ("Stages 1 to 4 are passed, and the final parts are in the machine: 2e, 3d and 4h, all in PPA-CF.", "The launcher works by hand, the motor has passed its own test, and the strong black parts are in."),
+         ("The winch and the hand crank from stage 3.", "The winch and the hand crank from part A."), ("the winch from stage 3", "the winch from part A"),
+         ("Iron at about 220 C for PLA, 280 C for PPA-CF", "Iron at about 220 C for PLA, 280 C for the black parts"),
+         ("the small gear from stage 2", "the small gear from part A"), ("(as in stage 2)", "(as in part A)"), ("from stage 4", "from the first sheet"), ("Winch gear from stage 3", "Winch gear"),
+         ("as in stage 4", "as in the first sheet"),
+         ("did in stages 3 and 4", "did on the first sheet")]
+
+
+def _stage_md(name, title):
+    """A stage's sheet without its print tables, its pictures with full paths, its heading replaced."""
+    import re
+    d = os.path.join(BASE, "stages", name, "img")
+    s = open(os.path.join(d, name + ".md")).read()
+    sec = re.split(r"(?m)^(?=## )", s)
+    s = "".join(x for x in sec if not x.startswith(("## Print", "## Save plastic")))
+    s = re.sub(r"(?m)^# .*$", "# " + title, s, count=1)
+    s = re.sub(r"\]\((?!/|http)([^ )]+)", lambda m: "](" + os.path.join(d, m.group(1)), s)
+    for a, b in PLAIN:
+        s = s.replace(a, b)
+    left = re.findall(r"\b[1-5][a-h](?:_\w+)?\b(?!\s*[|)]?\s*section)", re.sub(r"\]\([^)]*\)|CALIBRATION\.md, \w+", "", s))
+    assert not left, (name, "plate codes left in the text", left)
+    assert not re.findall(r"[Ss]tages? \d", s), (name, re.findall(r".{30}[Ss]tages? \d.{20}", s))
+    return s
+
+
+GUIDES = [dict(out="HOW_TO_BUILD_1_by_hand.pdf", title="The launcher by hand crank: print it, build it, try it", foot="The launcher by hand crank", sets=("hand", "soft"),
+               about="This gets the launcher and its winch working with your hand on a crank: no motor, no wires. Every part is called by its name; the pictures show which is which.",
+               stages=((3, "3_winch_by_hand", "Part A: the winch"), (4, "4_launcher", "Part B: the launcher"))),
+          dict(out="HOW_TO_BUILD_2_motor_side.pdf", title="The motor side: print it, build it, try it", foot="The motor side", sets=("drive", "motor"),
+               about="Do this when the launcher works by hand. **The file with \"after motor photos\" in its name waits for the photos of your motor:** its four parts are still drawn from guesses. The rest can be printed at any time.",
+               stages=((2, "2_motor", "Part A: the motor on the table"), (5, "5_all_together", "Part B: everything together")))]
+
+
+def howto():
+    """Two building sheets for the sets: which files, then the steps of the stages, all with names instead of plate codes."""
+    sys.path.insert(0, os.path.join(os.path.dirname(BASE), "docs", "build"))
+    import make_guide as MG
+    from cad.parts import hardware as HW
+    from spec import params as P
+    res = json.load(open(os.path.join(OUT, "sets.json")))
+    by, tot = HW.by_stage(P), HW.totals(P)
+    pic = lambda f: os.path.join(OUT, "pictures", f.replace(".3mf", ".jpg"))
+    for g in GUIDES:
+        n = [r for k in g["sets"] for r in res[k]]
+        md = [f"# {g['title']}", "", g["about"], "", "| File | Plastic | Settings | Time | Weight |", "|---|---|---|---|---|"]
+        for r in n:
+            md.append(f"| {r['file'].replace('.3mf', '')} | {r['material']} | 0.2 mm layers, 100 % infill, no supports{', brim 8 mm' if r['brim'] else ''} | {r['time_h']:.0f} h | {r['grams']:.0f} g |")
+        ns, ni = (sum(by[k][w] for k, *_ in g["stages"]) for w in ("screws", "inserts"))
+        md += ["", f"Count first: **{ns} screws M3 x 8 and {ni} brass inserts** for this sheet. (The whole launcher with its motor side: {tot['screws']} screws, {tot['inserts']} inserts.)", "",
+               "Do not scale or turn anything. If one part comes out bad, print only that one again: delete the others in the slicer.", ""]
+        w = 74 if len(n) % 4 == 3 else 80                    # seven pictures: two on the first page, five on the second
+        for i in range(0, len(n), 2):
+            two = n[i:i + 2]
+            md += ["| " + " | ".join(f"![]({pic(r['file'])} \"{w} mm\")" for r in two) + " |", "|" + "---|" * len(two), "| " + " | ".join(r["file"].replace(".3mf", "") for r in two) + " |", ""]
+        for _, name, title in g["stages"]:
+            md += [_stage_md(name, title), ""]                    # its heading starts a new page
+        MG.build_pdf("\n".join(md), os.path.join(OUT, g["out"]), g["foot"])
+        print("written:", g["out"], ns, "screws", ni, "inserts")
+
+
+if __name__ == "__main__":
+    a = sys.argv[1:]
+    if a[:1] == ["plan"]:
+        plan(a[1:] or None)
+    elif a[:1] == ["howto"]:
+        howto()
+    else:
+        make(a or None)

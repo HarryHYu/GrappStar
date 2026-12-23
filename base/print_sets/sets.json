@@ -1,0 +1,209 @@
+{
+ "hand": [
+  {
+   "file": "1_launcher_by_hand_PLA_1_of_6.3mf",
+   "material": "PLA",
+   "brim": false,
+   "time_h": 10.05,
+   "grams": 558.2,
+   "parts": [
+    "frame_deck_1"
+   ]
+  },
+  {
+   "file": "1_launcher_by_hand_PLA_2_of_6.3mf",
+   "material": "PLA",
+   "brim": false,
+   "time_h": 6.62,
+   "grams": 286.3,
+   "parts": [
+    "launch_side_l",
+    "safety_bar",
+    "winch_collar"
+   ]
+  },
+  {
+   "file": "1_launcher_by_hand_PLA_3_of_6.3mf",
+   "material": "PLA",
+   "brim": false,
+   "time_h": 6.92,
+   "grams": 267.5,
+   "parts": [
+    "launch_drive_gear",
+    "launch_side_r",
+    "launch_spacer_drive",
+    "spring_pin_1",
+    "spring_pin_2",
+    "spring_pin_3",
+    "spring_pin_4",
+    "square_block_1",
+    "square_block_2",
+    "winch_bushing"
+   ]
+  },
+  {
+   "file": "1_launcher_by_hand_PLA_4_of_6_with_brim.3mf",
+   "material": "PLA",
+   "brim": true,
+   "time_h": 14.71,
+   "grams": 567.8,
+   "parts": [
+    "crank_extension",
+    "frame_deck_2",
+    "launch_rail_front",
+    "launch_sleeve"
+   ]
+  },
+  {
+   "file": "1_launcher_by_hand_PLA_5_of_6_with_brim.3mf",
+   "material": "PLA",
+   "brim": true,
+   "time_h": 20.15,
+   "grams": 590.1,
+   "parts": [
+    "launch_big_gear",
+    "launch_carriage_yoke",
+    "launch_rail_rear",
+    "winch_frame"
+   ]
+  },
+  {
+   "file": "1_launcher_by_hand_PLA_6_of_6_with_brim.3mf",
+   "material": "PLA",
+   "brim": true,
+   "time_h": 15.14,
+   "grams": 575.6,
+   "parts": [
+    "dummy_dart",
+    "hand_crank",
+    "launch_carriage",
+    "launch_gear_stub",
+    "launch_spacer_big",
+    "winch_drum",
+    "winch_shaft"
+   ]
+  }
+ ],
+ "soft": [
+  {
+   "file": "2_launcher_soft_parts_TPU.3mf",
+   "material": "TPU",
+   "brim": false,
+   "time_h": 4.4,
+   "grams": 55.1,
+   "parts": [
+    "bumper_1",
+    "bumper_2",
+    "soft_finger_1",
+    "soft_finger_2"
+   ]
+  }
+ ],
+ "drive": [
+  {
+   "file": "3_launcher_motor_side_PLA_1_of_4_with_brim.3mf",
+   "material": "PLA",
+   "brim": true,
+   "time_h": 7.63,
+   "grams": 328.0,
+   "parts": [
+    "frame_ebay_lid",
+    "motor_plate",
+    "winch_idler_2"
+   ]
+  },
+  {
+   "file": "3_launcher_motor_side_PLA_2_of_4_with_brim.3mf",
+   "material": "PLA",
+   "brim": true,
+   "time_h": 7.5,
+   "grams": 322.0,
+   "parts": [
+    "lever_3",
+    "motor_shaft",
+    "winch_bracket"
+   ]
+  },
+  {
+   "file": "3_launcher_motor_side_PLA_3_of_4_with_brim.3mf",
+   "material": "PLA",
+   "brim": true,
+   "time_h": 8.61,
+   "grams": 323.0,
+   "parts": [
+    "drum_coupler",
+    "lever_1",
+    "lever_2",
+    "motor_pinion",
+    "winch_idler_bar"
+   ]
+  },
+  {
+   "file": "3_launcher_motor_side_PLA_4_of_4_with_brim.3mf",
+   "material": "PLA",
+   "brim": true,
+   "time_h": 10.46,
+   "grams": 341.9,
+   "parts": [
+    "drum_shaft",
+    "frame_ebay",
+    "frame_ebay_esp_clamp",
+    "winch_gear",
+    "winch_idler_1",
+    "winch_idler_3"
+   ]
+  }
+ ],
+ "motor": [
+  {
+   "file": "4_launcher_after_motor_photos_PLA.3mf",
+   "material": "PLA",
+   "brim": false,
+   "time_h": 3.63,
+   "grams": 135.7,
+   "parts": [
+    "check_sheet",
+    "motor_cover",
+    "motor_disc",
+    "motor_puck"
+   ]
+  }
+ ],
+ "strong": [
+  {
+   "file": "5_launcher_strong_parts_PPACF_1_of_2_with_brim.3mf",
+   "material": "PPA-CF",
+   "brim": true,
+   "time_h": 14.13,
+   "grams": 310.2,
+   "parts": [
+    "launch_carriage",
+    "launch_carriage_yoke",
+    "motor_cover",
+    "motor_disc",
+    "motor_puck",
+    "spring_pin_2",
+    "spring_pin_3",
+    "spring_pin_4",
+    "winch_gear"
+   ]
+  },
+  {
+   "file": "5_launcher_strong_parts_PPACF_2_of_2_with_brim.3mf",
+   "material": "PPA-CF",
+   "brim": true,
+   "time_h": 11.71,
+   "grams": 310.2,
+   "parts": [
+    "drum_shaft",
+    "launch_gear_stub",
+    "launch_sleeve",
+    "motor_pinion",
+    "motor_shaft",
+    "spring_pin_1",
+    "winch_collar",
+    "winch_shaft"
+   ]
+  }
+ ]
+}

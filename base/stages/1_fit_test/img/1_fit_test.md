@@ -6,8 +6,8 @@ This small print shows how exact your printer really prints, before the big part
 
 | File | Material | What is on it | Settings | Time, weight |
 |---|---|---|---|---|
-| 1a_fit_test_PLA.3mf | PLA | A = the block with a square lug; B = the bar with round and six sided holes; C = the small bar with three wide holes; D = the plug with a six sided end; E = a short piece of the sled with teeth; F = the three thin rings; G = the strap with a square hole; H = the short plug with a rib; I = a short piece of the rail | 0.2 mm, 100 % infill, no support, brim 5 mm | 4 h 15 min, 123 g |
-| 1b_fit_test_PPACF.3mf | PPA-CF | A = the plug with a six sided end; B = a short piece of the sled with teeth; C = the three thin rings; D = the short plug with a rib | 0.2 mm, 100 % infill, no support, brim 5 mm | 2 h 5 min, 46 g |
+| 1a_fit_test_PLA.3mf | PLA | A = the block with a square lug; B = the bar with round and six sided holes; C = the small bar with three wide holes; D = the plug with a six sided end; E = a short piece of the sled with teeth; F = the three thin rings; G = the strap with a square hole; H = the short plug with a rib; I = a short piece of the rail | 0.2 mm, 100 % infill, no support, brim 5 mm | 4 h 10 min, 122 g |
+| 1b_fit_test_PPACF.3mf | PPA-CF | A = the plug with a six sided end; B = a short piece of the sled with teeth; C = the three thin rings; D = the short plug with a rib | 0.2 mm, 100 % infill, no support, brim 5 mm | 2 h, 45 g |
 
 Print 1a now, with the PLA profile you want to use for the big parts. 1b is the same test for the black PPA-CF: print it before the first real PPA-CF part (dry the filament first: 70 C for 8 hours, or what the bag says; hardened nozzle). The parts of 1a and 1b can be mixed: the machine has PPA-CF shafts in PLA holes.
 
@@ -35,7 +35,7 @@ Print 1a now, with the PLA profile you want to use for the big parts. 1b is the 
 6. **Brass insert.** First measure one: how thick outside, how long. Then stand it, cold, on the three holes of the small bar. The right hole is the widest one it does NOT drop into. Melt it into that hole (soldering iron 220 C, slowly, straight, level with the surface), let it cool and turn a screw in: the insert must not turn along or come up.
 7. **Screws in plastic.** The two holes of the block are narrow on purpose: the screw cuts its own thread, like at most places of the base. Put the strap on, the square lug in the square hole, and drive in 2 screws M3 x 8, slowly, only until the head touches. The heads must disappear in the strap and the strap must sit tight. Take one screw out and put it in again three times: it must still hold.
 8. **Rail and sled.** Push the piece with the teeth through the piece of rail, teeth down. It must fall through by its own weight.
-9. **Count your M3 x 8 screws and your inserts.** The base needs 40 screws (3 more if the old screws of the motor's cover are gone), the dart 5. Inserts: the base 23, or only 16 when you pull 7 of them out of the PLA test parts and use them again; the dart 7, and 6 for its fit test.
+9. **Count your M3 x 8 screws and your inserts.** The base needs 57 screws (3 more if the old screws of the motor's cover are gone), the dart 5. Inserts: the base 27, or only 20 when you pull 7 of them out of the PLA test parts and use them again; the dart 7, and 6 for its fit test.
 
 ## Write down and send
 

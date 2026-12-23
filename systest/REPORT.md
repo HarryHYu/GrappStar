@@ -5,8 +5,8 @@ real kind of link; only the machines around them are models. Older reports (D50 
 
 | Part | What runs | Link |
 |---|---|---|
-| Base | the firmware logic that is compiled into the board (`firmware/base/grappstar_base/base_logic.h`, base-3.0.4) with a model of motor, springs, line and contacts (`firmware/base/test/sim.h`) | a serial line, like the USB cable |
-| Dart | the unchanged dart firmware (`firmware/dart/kedge_dart`, v4.6) with a model of its motors, battery and motion sensor | HTTP, like over WiFi |
+| Base | the firmware logic that is compiled into the board (`firmware/base/grappstar_base/base_logic.h`, base-3.0.8) with a model of motor, springs, line and contacts (`firmware/base/test/sim.h`) | a serial line, like the USB cable |
+| Dart | the unchanged dart firmware (`firmware/dart/kedge_dart`, v4.7) with a model of its motors, battery and motion sensor | HTTP, like over WiFi |
 | Jetson | the real mission program (`jetson/grappstar`), the camera pictures and the flight video are drawn by the computer | |
 
 `harness.py` plays the outside world: the flight, the ground, the rover that drives toward the dart, a person who answers
@@ -17,7 +17,7 @@ did (for example the pull on the line, the state of the launcher, whether anythi
 
 ```bash
 cd grappstar
-sh systest/batch.sh 2                                  # everything, two at a time, about 40 minutes
+sh systest/batch.sh 2                                  # everything, two at a time, 40 to 50 minutes
 python3 systest/harness.py --scenario nominal          # one scenario
 python3 systest/harness.py --list                      # their names
 sh systest/stop_all.sh                                 # stop a running batch
@@ -28,8 +28,15 @@ the logs of the three programs).
 
 ## Results
 
-**23 of 23 passed** (23 Dec 2026, base-3.0.4 and dart v4.6, all in one run on a quiet computer). In every one with a power cut, a drawn launcher starts again as drawn, never moves by
+**23 of 23 passed** on the first run (23 Dec 2026, 16:26 to 17:12 UTC, base-3.0.8 and dart v4.7, all in one run, two at a time, on a
+4-core computer with no other heavy work). Each mission was judged by the harness. Nothing in the harness or in the programs was
+changed for this run, and no mission had to be run again. Python 3.13 with numpy 2.5 (the Jetson itself keeps numpy below 2, so
+that combination was not what ran here). In every one with a power cut, a drawn launcher starts again as drawn, never moves by
 itself, and a person confirms by eye that the dart is seated.
+
+The base firmware's own tests (`sh firmware/base/test/run_tests.sh`), run afterwards on their own, also passed: parameter generator
+21 of 21, logic checks 616 of 616 with each of the three motor shafts, and the four random-input (fuzz) runs found no rule broken by
+the firmware itself. The fuzz runs also list hazard cases (dry fire, loose line) for information, which they do not count as failures.
 
 | Scenario | What happens | Result |
 |---|---|---|
@@ -57,7 +64,9 @@ itself, and a person confirms by eye that the dart is seated.
 | `brownout_tow` | battery sags under 9.9 V while towing: BROWNOUT, the worm holds the line, battery back, Retry | passed |
 | `coast_40ms` | the motor coasts 40 ms after every stop (inertia): the count still holds | passed |
 
-## What it found in this round
+## What earlier rounds found
+
+The run of 23 Dec with base-3.0.8 found nothing new in the missions. From earlier rounds:
 
 - After a tow the mission sends stop and the next tow in one moment. The base then said "holding at 40 N" from the memory of the
   last pull, without turning the motor, although the rover had driven closer and the line was loose. Fixed in the firmware.

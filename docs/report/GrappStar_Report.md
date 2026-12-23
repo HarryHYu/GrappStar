@@ -2,7 +2,7 @@
 
 Engineering report. A design study of a small rover recovery system, before field tests.
 
-**State: 23 December 2026. Dart v37 (version 37, round 9) and launcher D59 (named after the last design decision).**
+**State: 23 December 2026. Dart v37 (version 37, round 9) and launcher D65 (named after the last design decision that changed a shape).**
 
 > **Read this first.** No complete system has been built. No shot has been fired with the present design. No drill of the dart has been in soil. So every number for distance, turning upright and holding force in this report comes from a calculation or a simulation. Section 10 lists the few things that were built and measured. Where a value is not known, the report says "unknown" or leaves the table cell empty.
 
@@ -143,7 +143,7 @@ The motor that swings the arms has a worm gear and can drive about 0.21 N m. In 
 
 ## 5. The launcher
 
-![Figure 5. The launcher D59 with the dart in place, from its CAD model. Green are the two side plates. The rail stands at 34 degrees, always.](fig/fig02_launcher.jpg "112 mm")
+![Figure 5. The launcher with the dart in place, from its CAD model. Green are the two side plates. The rail stands at 34 degrees, always.](fig/fig02_launcher.jpg "112 mm")
 
 ### 5.1 One motor, and its direction picks the job
 
@@ -187,17 +187,17 @@ Two flat side plates carry the rail and the axles. The rail's square lugs sit in
 
 All values that still change are in this one table. Both columns are the versions of 23 December.
 
-| Item | Dart v37 | Launcher D59 | Source |
+| Item | Dart v37 | Launcher D65 | Source |
 |---|---|---|---|
 | Size | 160 mm long, 64.7 mm wide, 43 mm high when folded | floor plate 239 x 279 mm | [S3] [S11] |
-| Mass, from the drawing | 255 g: 121 g printed, 134 g bought parts and wires | about 6 kg with the motor, without a battery (calculated, 5.5 to 6.4 kg); moving sled 146 g, drum 41 g | [S2] [S11] [S31] |
+| Mass, from the drawing | 255 g: 121 g printed, 134 g bought parts and wires | about 6 kg with the motor, without a battery (calculated, 5.5 to 6.4 kg); moving sled 152 g, drum 41 g | [S2] [S11] [S31] |
 | Mass, weighed | | | none yet |
 | Balance point, folded | 82 mm behind the nose tip, 1.4 mm above the axis | | [S2] |
 | Screws M3 x 8 | 5 | 57 (60 if the motor's old cover screws are gone) | [S10] [S11] |
 | Brass inserts M3 | 7 | 20 (27 if those of the trial parts are not used again) | [S10] [S11] |
 | Other small parts | 2 nuts M3, 4 paperclips | 2 bits of 1.75 mm filament (the fuse), 2 one-way bearings, 1 to 3 springs | [S10] [S11] |
-| Print time | 10.2 h for the real dart; 9.7 h for the plastic test build | 156 h in 24 small files, trial parts included; the clean set of 14 plates takes 142 h | [S10] [S15] |
-| Plastic | 141 g for the real dart: 100 g PPA-CF, 19 g PLA, 16 g PETG, 7 g TPU, with supports | 4.4 kg PLA, 0.89 kg PPA-CF, 0.05 kg TPU | [S10] [S15] |
+| Print time | 10.2 h for the real dart; 9.7 h for the plastic test build | 156 h in 24 small files, trial parts included; the clean set of 15 plates takes 143 h | [S10] [S15] |
+| Plastic | 141 g for the real dart: 100 g PPA-CF, 19 g PLA, 16 g PETG, 7 g TPU, with supports | 4.4 kg PLA, 0.62 kg PPA-CF, 0.05 kg TPU | [S10] [S15] |
 | Shop price of the parts | together about A$956 used, A$1,211 to buy in whole packs | | no labour, no postage [S29] |
 
 ## 7. The models, and what they cannot tell
@@ -223,13 +223,13 @@ Each spring is stretched from 24 to 265 mm. A spring follows F = 4.0 N + 0.114 N
 (6.7 + 34.2) / 2 x 0.241 m = 4.9 J per spring
 ```
 
-Three springs store 14.8 J, and about 2.1 J go into friction. The rest moves 487 g: dart, sled, a part of the springs and the turning drum. The speed is then the square root of 2 x 12.64 / 0.487, which is 7.21 m/s. The full model gives 7.28 m/s [S12]. They agree because they use the same inputs. This checks the sums, not the springs.
+Three springs store 14.8 J, and about 2.1 J go into friction. The rest moves 492 g: dart, sled, a part of the springs and the turning drum. The speed is then the square root of 2 x 12.64 / 0.492, which is 7.17 m/s. The full model gives 7.24 m/s [S12]. They agree because they use the same inputs. This checks the sums, not the springs.
 
 | Springs | Energy | Speed | Distance with line | Time in the air | Highest point | Highest push on the dart |
 |---|---|---|---|---|---|---|
-| 1 | 4.9 J | 3.9 m/s | 1.7 m | 0.58 s | 0.69 m | 6 g |
-| 2 | 9.9 J | 6.1 m/s | 3.5 m | 0.77 s | 1.02 m | 15 g |
-| 3 | 14.8 J | 7.3 m/s | 4.8 m | 0.89 s | 1.26 m | 21 g |
+| 1 | 4.9 J | 3.8 m/s | 1.7 m | 0.57 s | 0.69 m | 6 g |
+| 2 | 9.9 J | 6.0 m/s | 3.5 m | 0.77 s | 1.01 m | 15 g |
+| 3 | 14.8 J | 7.2 m/s | 4.8 m | 0.88 s | 1.25 m | 21 g |
 
 All values are from [S12], for a launcher on the rover and level ground. From the floor they are about 10 cm shorter. The springs were never weighed: other values that still fit the maker's limit give 4.4 to 5.2 m with three springs.
 
@@ -370,7 +370,8 @@ The new line tie took three tries. The line could not be threaded round the firs
 | D53 to D55 | driven from the white wheel; two flat side plates; one kind of screw | 85 screws of six lengths became 40 equal ones |
 | D56, D57 | second window for the safety bar; three equal gears instead of one large wheel | gear stand leaned, and nearly touched the winch |
 | D58 | stiffer gear stand; friction counted honestly | important parts hung on bits of filament; gears with too little play |
-| D59, now | a screw on every part that must stay, more play in the gears, better rest for the sled | not printed yet |
+| D59 | a screw on every part that must stay, more play in the gears, better rest for the sled | not printed |
+| D65, now | after stress sums with finite elements and a check with an L key: stronger side plates, bridges and yoke, room to turn every screw | not printed yet |
 
 The big step was D51. The student asked for fewer parts and only two jobs: fire it and reel it in [S14]. This threw away most of D50.
 
@@ -395,7 +396,7 @@ There are no photographs of the printed parts in the repository. So this section
 | Full size test print of dart v36 in PLA | put together, faults listed in section 9.1 | [S21] |
 | Test print of dart v37 in PLA | started on 23 December, without the small fit test before it | [S3] |
 
-One warning came out of the link tests: the dart board was reported very hot after about 40 minutes. The cause is unknown [S22]. Nothing of the launcher D59 is printed yet [S28].
+One warning came out of the link tests: the dart board was reported very hot after about 40 minutes. The cause is unknown [S22]. Nothing of the launcher is printed yet [S28].
 
 ## 11. Test plan
 
@@ -429,9 +430,9 @@ So ten good tries out of ten do not mean "it always works". The true rate can st
 |---|---|---|---|---|
 | 0 | Mass of the dart as flown | kitchen scale | 3 | 255 g |
 | 1a | Spring force against stretch | hang known weights, 6 points | 3 springs, 3 runs each | 9.9 J for 2 springs |
-| 1b | Speed, 1 spring | phone at 240 pictures a second, ruler in the picture | 10 | 3.9 m/s |
-| 1c | Speed, 2 springs | same | 10 | 6.1 m/s |
-| 1d | Speed, 3 springs | same | 10 | 7.3 m/s |
+| 1b | Speed, 1 spring | phone at 240 pictures a second, ruler in the picture | 10 | 3.8 m/s |
+| 1c | Speed, 2 springs | same | 10 | 6.0 m/s |
+| 1d | Speed, 3 springs | same | 10 | 7.2 m/s |
 | 1e | Distance, 1 spring | tape, to the landing point, line on | 10 | 1.6 to 1.7 m |
 | 1f | Distance, 2 springs | same | 10 | 3.4 to 3.5 m |
 | 1g | Distance, 3 springs | same | 10 | 4.7 to 4.8 m |
@@ -537,7 +538,7 @@ All of this is a calculation or a drawing. "No collision" does not mean "ready t
 
 ## 13. Safety
 
-Three drawn springs hold 15 J, and the dart flies with about 6.8 J at 7.3 m/s [S12] (own sum). That can take out an eye. The sled hits its bumpers with about 400 N, perhaps 510 [S11]. That can break a finger.
+Three drawn springs hold 15 J, and the dart flies with about 6.7 J at 7.2 m/s [S12] (own sum). That can take out an eye. The sled hits its bumpers with about 400 N, perhaps 510 [S11]. That can break a finger.
 
 1. The launcher counts as loaded from the moment the draw begins. It stays drawn for at most 10 minutes, and not in the sun [S14].
 2. Nobody stands in front, ever, also not when the red bar is in. The free zone is 15 m long and 10 m wide, and 20 m long on a hard floor with three springs. Only the person at the crank is beside the launcher, with a board between them and the springs [S14].

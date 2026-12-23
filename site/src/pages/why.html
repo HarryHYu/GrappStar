@@ -1,7 +1,7 @@
 @title Why
 @desc Why a small rover needs an anchor it can throw: the problem, the teams who have it, what they do today, and who came close before.
 @search A page about the need behind GrappStar: rovers that got stuck on Mars and at student contests, what help costs a team, how many teams there are, prices of today's ways out, earlier inventions named fairly, and what speaks against the idea. It could also be found as a market overview, a competitor comparison or a pitch. Clay and sky colours with large figures.
-@script <script type="module" src="js/why-page.js"></script>
+@run js/why-page.js
 <section class="shot fly" style="--at:82%">
   <img src="media/photo-flight.webp" alt="The dart flies over a meadow towards you, its two orange drills folded along its sides. The rope behind it runs back to the small blue launcher" width="1920" height="1080" fetchpriority="high">
   <div class="in"><h1>A driver can walk out with an anchor. A robot has nobody.</h1>
@@ -24,7 +24,7 @@
 <section class="band topsoil ground g2">
   <div class="in">
     <div class="head"><h2>For student teams, being stuck has a price in points</h2>
-      <p class="lead">From the published rules for 2027. These teams could be the first to test it: they drive on loose ground on purpose, somebody always stands next to the rover, and they like open designs. Their rovers weigh 27 to 60 kg, far too much for today's dart alone.</p></div>
+      <p class="lead">From the published rules for 2027. These teams could be the first to test it: they drive on loose ground on purpose, and somebody always stands next to the rover. At the Australian contest of 2025 the rovers weighed 27 to 60 kg, far too much for today's dart alone.</p></div>
     <div class="figs">
       <div><div class="num"><span data-roll>10</span><small>%</small></div><p>off the task each time somebody steps in. <b>Australian Rover Challenge</b></p></div>
       <div><div class="num"><span data-roll>40</span><small>%</small></div><p>off everything after the rover was carried to a new spot. <b>The same contest</b></p></div>
@@ -59,7 +59,7 @@
         <tr><th scope="row">A second rover</th><td>another build. The average rover of 2025 cost this much</td><td class="r" data-l="A$">21,100</td></tr>
         <tr class="us"><th scope="row">GrappStar, parts only</th><td>nobody at the rover. Not built yet, holds little, see below</td><td class="r" data-l="A$">956 to 1,211</td></tr>
       </tbody></table>
-    <p class="capn">Shop prices read in December 2026. The car winches and car anchors are rated for hundreds of times more pull than ours. </p>
+    <p class="capn">Shop prices of December 2026, the boat anchor and the boards seen only in a search. The car winches and car anchors are rated for hundreds of times more pull than ours. </p>
   </div>
 </section>
 
@@ -77,16 +77,16 @@
         <tr><th scope="row">Motors on the rover</th><td>two</td><td>one</td></tr>
         <tr><th scope="row">Inside the anchor</th><td>nothing, it is passive</td><td>4 small motors, battery, electronics</td></tr>
         <tr><th scope="row">Hold in dry sand</th><td><span class="big">75 N</span><br>at best, after it was dragged 60 cm to dig itself in</td><td class="big calc">3 to 14 N</td></tr>
-        <tr><th scope="row">Launcher with its winch</th><td>0.54 kg</td><td>{{=launcher_weight}}, with motor and battery, not weighed yet</td></tr>
+        <tr><th scope="row">Launcher with its winch</th><td>0.54 kg</td><td>{{=launcher_weight}} empty, not weighed yet</td></tr>
         <tr><th scope="row">Tested in soil</th><td><b>yes</b>, and its rover climbed 17 degrees with it, 15 without</td><td><b>no</b></td></tr>
       </tbody></table></div>
     <ul class="rows" style="margin-top:44px">
-      <li><b>Remote Anchoring Module</b>, Tethers Unlimited, patent application of 2017. A mortar throws a big anchor across a river. It stands up, drills in and reports by radio. It was not made to come back, and we found no published test results.</li>
+      <li><b>Remote Anchoring Module</b>, Tethers Unlimited, patent application published in 2017. A mortar throws a big anchor across a river. It stands up, drills in and signals over the rope that it is ready. It was not made to come back, and we found no published test results.</li>
       <li><b>Anchors thrown over a crater rim</b>, a study at NASA's JPL for a telescope on the Moon. The team looked at screw anchors and chose a plough.</li>
       <li><b>An anchor that grows like a root</b>, 2025. It weighs 300 g and holds 120 N, measured. It is put down by hand, not thrown.</li>
     </ul>
     <p class="lead m" style="margin-top:40px">What we add: a small, printed system whose anchor screws itself in, screws itself out again, and is wound home for the next throw. To our knowledge this combination has not been published. It is a claim about a design, not yet about a machine that works.</p>
-    <p class="small dim" style="margin-top:18px">Read more: <a href="https://doi.org/10.1109/ICRA55743.2025.11128100">the 2025 launcher</a>, <a href="https://patents.google.com/patent/US20170121927A1/en">the Remote Anchoring Module</a>, <a href="https://arxiv.org/abs/2612.11828">the Moon telescope study</a>, <a href="https://arxiv.org/abs/2511.10901">the root anchor</a>. This rests on our own search in English, not on a professional patent search.</p>
+    <p class="small dim" style="margin-top:18px">Read more: <a href="https://doi.org/10.1109/ICRA55743.2025.11128100" rel="noopener">the 2025 launcher</a>, <a href="https://patents.google.com/patent/US20170121927A1/en" rel="noopener">the Remote Anchoring Module</a>, <a href="https://arxiv.org/abs/2612.11828" rel="noopener">the Moon telescope study</a>, <a href="https://arxiv.org/abs/2511.10901" rel="noopener">the root anchor</a>. This rests on our own search in English, not on a professional patent search.</p>
   </div>
 </section>
 
@@ -111,7 +111,7 @@
     <div class="head"><h2>What speaks against us</h2>
       <p class="lead">Better that we say it than somebody else.</p></div>
     <ul class="against">
-      <li><b>It is weak for its weight.</b> About 4 kg of pull, from a launcher that weighs {{=launcher_weight}} itself. On a 30 degree slope with dead wheels it could not even pull itself up.</li>
+      <li><b>It is weak for its weight.</b> About 4 kg of pull, from a launcher that weighs {{=launcher_weight}} empty. On a 30 degree slope with dead wheels it could not even pull itself up.</li>
       <li><b>It can tip a light rover.</b> The rope pulls about 55 cm above the ground. A rover of 5 kg would fall on its nose at about 27 N, by our sums.</li>
       <li><b>So today it is a measuring tool, not a rescue product.</b> It can only help a rover whose own wheels still do most of the work. Turning them slowly while the winch pulls helps. How much, we will measure.</li>
       <li><b>Loose, dry ground is where rovers get stuck, and where our dart holds least.</b> About half a kilogram in dry sand, calculated. A plough is far better there.</li>

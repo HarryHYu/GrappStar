@@ -1,0 +1,866 @@
+[
+[
+"screw 13 x 100 mm in settled garden soil",
+0,
+"turning",
+2,
+"green",
+7,
+1.0
+],
+[
+"screw 13 x 100 mm in settled garden soil",
+0,
+"turning",
+3,
+"green",
+10,
+1.0
+],
+[
+"screw 13 x 100 mm in settled garden soil",
+0,
+"turning",
+5,
+"green",
+16,
+0.99
+],
+[
+"screw 13 x 100 mm in settled garden soil",
+0,
+"turning",
+10,
+"green",
+31,
+0.88
+],
+[
+"screw 13 x 100 mm in settled garden soil",
+0,
+"dead",
+2,
+"green",
+37,
+0.87
+],
+[
+"screw 13 x 100 mm in settled garden soil",
+0,
+"dead",
+3,
+"open",
+48,
+0.73
+],
+[
+"screw 13 x 100 mm in settled garden soil",
+0,
+"dead",
+5,
+"open",
+69,
+0.42
+],
+[
+"screw 13 x 100 mm in settled garden soil",
+0,
+"dead",
+10,
+"NO",
+122,
+0.02
+],
+[
+"screw 13 x 100 mm in settled garden soil",
+-15,
+"turning",
+2,
+"green",
+1,
+1.0
+],
+[
+"screw 13 x 100 mm in settled garden soil",
+-15,
+"turning",
+3,
+"green",
+1,
+1.0
+],
+[
+"screw 13 x 100 mm in settled garden soil",
+-15,
+"turning",
+5,
+"green",
+2,
+1.0
+],
+[
+"screw 13 x 100 mm in settled garden soil",
+-15,
+"turning",
+10,
+"green",
+4,
+0.98
+],
+[
+"screw 13 x 100 mm in settled garden soil",
+-15,
+"dead",
+2,
+"green",
+31,
+0.91
+],
+[
+"screw 13 x 100 mm in settled garden soil",
+-15,
+"dead",
+3,
+"green",
+40,
+0.82
+],
+[
+"screw 13 x 100 mm in settled garden soil",
+-15,
+"dead",
+5,
+"open",
+56,
+0.58
+],
+[
+"screw 13 x 100 mm in settled garden soil",
+-15,
+"dead",
+10,
+"NO",
+98,
+0.12
+],
+[
+"screw 13 x 100 mm in settled garden soil",
+15,
+"turning",
+2,
+"green",
+13,
+1.0
+],
+[
+"screw 13 x 100 mm in settled garden soil",
+15,
+"turning",
+3,
+"green",
+19,
+0.99
+],
+[
+"screw 13 x 100 mm in settled garden soil",
+15,
+"turning",
+5,
+"green",
+30,
+0.93
+],
+[
+"screw 13 x 100 mm in settled garden soil",
+15,
+"turning",
+10,
+"open",
+57,
+0.6
+],
+[
+"screw 13 x 100 mm in settled garden soil",
+15,
+"dead",
+2,
+"green",
+42,
+0.81
+],
+[
+"screw 13 x 100 mm in settled garden soil",
+15,
+"dead",
+3,
+"open",
+56,
+0.63
+],
+[
+"screw 13 x 100 mm in settled garden soil",
+15,
+"dead",
+5,
+"open",
+81,
+0.27
+],
+[
+"screw 13 x 100 mm in settled garden soil",
+15,
+"dead",
+10,
+"NO",
+146,
+0.0
+],
+[
+"the same screw in damp sand",
+0,
+"turning",
+2,
+"green",
+7,
+0.98
+],
+[
+"the same screw in damp sand",
+0,
+"turning",
+3,
+"green",
+10,
+0.92
+],
+[
+"the same screw in damp sand",
+0,
+"turning",
+5,
+"open",
+16,
+0.74
+],
+[
+"the same screw in damp sand",
+0,
+"turning",
+10,
+"open",
+31,
+0.32
+],
+[
+"the same screw in damp sand",
+0,
+"dead",
+2,
+"NO",
+37,
+0.14
+],
+[
+"the same screw in damp sand",
+0,
+"dead",
+3,
+"NO",
+48,
+0.03
+],
+[
+"the same screw in damp sand",
+0,
+"dead",
+5,
+"NO",
+69,
+0.0
+],
+[
+"the same screw in damp sand",
+0,
+"dead",
+10,
+"NO",
+122,
+0.0
+],
+[
+"the same screw in damp sand",
+-15,
+"turning",
+2,
+"green",
+1,
+1.0
+],
+[
+"the same screw in damp sand",
+-15,
+"turning",
+3,
+"green",
+1,
+0.99
+],
+[
+"the same screw in damp sand",
+-15,
+"turning",
+5,
+"green",
+2,
+0.96
+],
+[
+"the same screw in damp sand",
+-15,
+"turning",
+10,
+"open",
+4,
+0.8
+],
+[
+"the same screw in damp sand",
+-15,
+"dead",
+2,
+"open",
+31,
+0.26
+],
+[
+"the same screw in damp sand",
+-15,
+"dead",
+3,
+"NO",
+40,
+0.1
+],
+[
+"the same screw in damp sand",
+-15,
+"dead",
+5,
+"NO",
+56,
+0.01
+],
+[
+"the same screw in damp sand",
+-15,
+"dead",
+10,
+"NO",
+98,
+0.0
+],
+[
+"the same screw in damp sand",
+15,
+"turning",
+2,
+"green",
+13,
+0.9
+],
+[
+"the same screw in damp sand",
+15,
+"turning",
+3,
+"open",
+19,
+0.72
+],
+[
+"the same screw in damp sand",
+15,
+"turning",
+5,
+"open",
+30,
+0.34
+],
+[
+"the same screw in damp sand",
+15,
+"turning",
+10,
+"NO",
+57,
+0.02
+],
+[
+"the same screw in damp sand",
+15,
+"dead",
+2,
+"NO",
+42,
+0.06
+],
+[
+"the same screw in damp sand",
+15,
+"dead",
+3,
+"NO",
+56,
+0.01
+],
+[
+"the same screw in damp sand",
+15,
+"dead",
+5,
+"NO",
+81,
+0.0
+],
+[
+"the same screw in damp sand",
+15,
+"dead",
+10,
+"NO",
+146,
+0.0
+],
+[
+"scoop in dry sand (set and pulled tight first)",
+0,
+"turning",
+2,
+"green",
+7,
+1.0
+],
+[
+"scoop in dry sand (set and pulled tight first)",
+0,
+"turning",
+3,
+"green",
+10,
+1.0
+],
+[
+"scoop in dry sand (set and pulled tight first)",
+0,
+"turning",
+5,
+"green",
+16,
+1.0
+],
+[
+"scoop in dry sand (set and pulled tight first)",
+0,
+"turning",
+10,
+"green",
+31,
+0.83
+],
+[
+"scoop in dry sand (set and pulled tight first)",
+0,
+"dead",
+2,
+"open",
+37,
+0.84
+],
+[
+"scoop in dry sand (set and pulled tight first)",
+0,
+"dead",
+3,
+"open",
+48,
+0.58
+],
+[
+"scoop in dry sand (set and pulled tight first)",
+0,
+"dead",
+5,
+"NO",
+69,
+0.18
+],
+[
+"scoop in dry sand (set and pulled tight first)",
+0,
+"dead",
+10,
+"NO",
+122,
+0.0
+],
+[
+"scoop in dry sand (set and pulled tight first)",
+-15,
+"turning",
+2,
+"green",
+1,
+1.0
+],
+[
+"scoop in dry sand (set and pulled tight first)",
+-15,
+"turning",
+3,
+"green",
+1,
+1.0
+],
+[
+"scoop in dry sand (set and pulled tight first)",
+-15,
+"turning",
+5,
+"green",
+2,
+1.0
+],
+[
+"scoop in dry sand (set and pulled tight first)",
+-15,
+"turning",
+10,
+"green",
+4,
+0.99
+],
+[
+"scoop in dry sand (set and pulled tight first)",
+-15,
+"dead",
+2,
+"green",
+31,
+0.91
+],
+[
+"scoop in dry sand (set and pulled tight first)",
+-15,
+"dead",
+3,
+"open",
+40,
+0.74
+],
+[
+"scoop in dry sand (set and pulled tight first)",
+-15,
+"dead",
+5,
+"open",
+56,
+0.38
+],
+[
+"scoop in dry sand (set and pulled tight first)",
+-15,
+"dead",
+10,
+"NO",
+98,
+0.02
+],
+[
+"scoop in dry sand (set and pulled tight first)",
+15,
+"turning",
+2,
+"green",
+13,
+1.0
+],
+[
+"scoop in dry sand (set and pulled tight first)",
+15,
+"turning",
+3,
+"green",
+19,
+1.0
+],
+[
+"scoop in dry sand (set and pulled tight first)",
+15,
+"turning",
+5,
+"green",
+30,
+0.95
+],
+[
+"scoop in dry sand (set and pulled tight first)",
+15,
+"turning",
+10,
+"open",
+57,
+0.4
+],
+[
+"scoop in dry sand (set and pulled tight first)",
+15,
+"dead",
+2,
+"open",
+42,
+0.74
+],
+[
+"scoop in dry sand (set and pulled tight first)",
+15,
+"dead",
+3,
+"open",
+56,
+0.41
+],
+[
+"scoop in dry sand (set and pulled tight first)",
+15,
+"dead",
+5,
+"NO",
+81,
+0.06
+],
+[
+"scoop in dry sand (set and pulled tight first)",
+15,
+"dead",
+10,
+"NO",
+146,
+0.0
+],
+[
+"the same screw in dry sand",
+0,
+"turning",
+2,
+"open",
+7,
+0.34
+],
+[
+"the same screw in dry sand",
+0,
+"turning",
+3,
+"NO",
+10,
+0.18
+],
+[
+"the same screw in dry sand",
+0,
+"turning",
+5,
+"NO",
+16,
+0.07
+],
+[
+"the same screw in dry sand",
+0,
+"turning",
+10,
+"NO",
+31,
+0.02
+],
+[
+"the same screw in dry sand",
+0,
+"dead",
+2,
+"NO",
+37,
+0.0
+],
+[
+"the same screw in dry sand",
+0,
+"dead",
+3,
+"NO",
+48,
+0.0
+],
+[
+"the same screw in dry sand",
+0,
+"dead",
+5,
+"NO",
+69,
+0.0
+],
+[
+"the same screw in dry sand",
+0,
+"dead",
+10,
+"NO",
+122,
+0.0
+],
+[
+"the same screw in dry sand",
+-15,
+"turning",
+2,
+"green",
+1,
+0.81
+],
+[
+"the same screw in dry sand",
+-15,
+"turning",
+3,
+"open",
+1,
+0.69
+],
+[
+"the same screw in dry sand",
+-15,
+"turning",
+5,
+"open",
+2,
+0.56
+],
+[
+"the same screw in dry sand",
+-15,
+"turning",
+10,
+"open",
+4,
+0.44
+],
+[
+"the same screw in dry sand",
+-15,
+"dead",
+2,
+"NO",
+31,
+0.0
+],
+[
+"the same screw in dry sand",
+-15,
+"dead",
+3,
+"NO",
+40,
+0.0
+],
+[
+"the same screw in dry sand",
+-15,
+"dead",
+5,
+"NO",
+56,
+0.0
+],
+[
+"the same screw in dry sand",
+-15,
+"dead",
+10,
+"NO",
+98,
+0.0
+],
+[
+"the same screw in dry sand",
+15,
+"turning",
+2,
+"NO",
+13,
+0.03
+],
+[
+"the same screw in dry sand",
+15,
+"turning",
+3,
+"NO",
+19,
+0.0
+],
+[
+"the same screw in dry sand",
+15,
+"turning",
+5,
+"NO",
+30,
+0.0
+],
+[
+"the same screw in dry sand",
+15,
+"turning",
+10,
+"NO",
+57,
+0.0
+],
+[
+"the same screw in dry sand",
+15,
+"dead",
+2,
+"NO",
+42,
+0.0
+],
+[
+"the same screw in dry sand",
+15,
+"dead",
+3,
+"NO",
+56,
+0.0
+],
+[
+"the same screw in dry sand",
+15,
+"dead",
+5,
+"NO",
+81,
+0.0
+],
+[
+"the same screw in dry sand",
+15,
+"dead",
+10,
+"NO",
+146,
+0.0
+]
+]

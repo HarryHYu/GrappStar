@@ -11,7 +11,7 @@ SHORT = f"""<style>.b td{{height:33px;font-size:10pt}}.s{{font-size:10.2pt;line-
 <h2>Five rounds of three pulls. Draw the order from a cup. Fresh, loosened sand for every pull</h2>
 <ol><li><b>Cart, wheels LOCKED</b> (tied): wiggle it in to the axles, or dig slots and push the sand back. Pull level, 1 cm a second, <b>at least 40 cm</b>. Write the <b>highest</b> kg and the kg <b>at the end</b>, while it still moves. <b>Stop at 15 kg.</b></li>
 <li><b>Cart, wheels FREE:</b> untie them, shake the sand out, dig in just as deep. The same two numbers.</li>
-<li><b>Scoop:</b> lay it down, nose toward you, cord low, <b>never from the side.</b> Pull 120 cm, 1 cm a second. Write the highest kg between 60 and 120 cm. It only slides on top: write 0. <b>Stop at {Q["scoop stop"]} kg.</b></li>
+<li><b>Scoop:</b> set it on its nose and line end, nose toward you, cord low and level, <b>never from the side.</b> Pull 120 cm, 1 cm a second. Write the highest kg between 60 and 120 cm. It only slides on top: write 0. <b>Stop at {Q["scoop stop"]} kg.</b></li>
 <li><b>After round 5 stop, good or bad.</b> Something broke or a stone: the whole round again. Fill the holes, take everything home.</li></ol>
 <p style="margin-top:5px">Date ______________ Place ____________________________ My wheels are ______ cm high</p>
 <table><tr><th>kg</th>{R}<th>our guess</th></tr>{big("Locked", "highest", rng(Q["cart locked 10 cm"]))}{big("Locked", "at the end", rng(Q["end locked"]))}{big("Free", "highest", rng(Q["cart free"]))}{big("Free", "at the end", rng(Q["end free"]))}{big("Scoop", "60 to 120 cm", rng(SC))}</table>

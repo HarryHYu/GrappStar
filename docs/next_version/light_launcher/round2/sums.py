@@ -38,3 +38,4 @@ for hd in (8, 12, 16):
     print(f"deck top {hd} cm above the sand, line at {hd+3.7:.0f} cm. Tips at:")
     for m in (3., 5.):
         print(f"  {m:.0f} kg:", ", ".join(f"line {d} deg down {m*9.81*.15/((hd+3.7)/100*math.cos(math.radians(d))+.17*math.sin(math.radians(d))):.0f} N" for d in (0, 10, 20, 30)))
+cord = .7e-3*3*9.81; print(f"hook, unloaded: own weight closes it with 0.34 N mm (attack team), 3 m of cord opens it with {cord*33.5:.1f} N mm, a rubber band of only 0.5 N closes it with {.5*18:.0f} N mm, one of 2 N with {2*18}")

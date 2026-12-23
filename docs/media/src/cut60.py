@@ -6,15 +6,15 @@ from PIL import Image, ImageDraw, ImageFont, ImageFilter
 HERE = os.path.dirname(os.path.abspath(__file__)); MEDIA = sys.argv[1] if len(sys.argv) > 1 else os.path.abspath(os.path.join(HERE, "..")); OUT = sys.argv[2] if len(sys.argv) > 2 else os.path.join(MEDIA, "film", "cut60.mp4"); FPS = 24
 # source: film or picture, first frame, frames, slower/faster (1 = as it is), lines of text
 CUTS = [("hero.jpg", 0, 120, 1, ("A robot on soft ground", "has nothing to hold on to.")),
-        ("h_build_dart", 30, 208, 1, ("So we designed a dart that can hold on.", "All plastic parts are made for one hobby printer.")),
-        ("i_build_launcher", 60, 226, 1, ("And a launcher that shoots it", "and pulls on its line.")),
+        ("h_build_dart2", 30, 208, 1, ("So we designed a dart that can hold on.", "All plastic parts are made for one hobby printer.")),
+        ("i_build_launcher2", 60, 226, 1, ("And a launcher that shoots it", "and pulls on its line.")),
         ("a_draw", 6, 122, 1, ("The motor draws the springs.", "About 60 seconds, shown much faster.")),
-        ("b_shot", 24, 116, 1, ("It shoots the dart on its line.", "Calculated 7.2 m/s, shown in slow motion.")),
-        ("c_flight", 4, 106, 1, ("The dart flies 4.8 m.", "0.9 seconds, shown in slow motion.")),
+        ("b_shot2", 24, 116, 1, ("It shoots the dart on its line.", "Calculated 7.2 m/s, shown in slow motion.")),
+        ("c_flight2", 2, 112, 1, ("The dart flies 4.8 m.", "0.9 seconds, shown in slow motion.")),
         ("d_righting", 8, 184, 1, ("If it lands on its back,", "a leg turns it over.")),
         ("e_drills", 6, 160, 1, ("Two drills swing down and dig in.", "9 to 15 seconds, shown faster.")),
-        ("f_pull", 0, 168, 1, ("It holds about 38 N in settled, moist garden soil.", "Calculated (20 to 60 N). Never tested yet.")),
-        ("g_home", 0, 172, 1, ("The drills turn back, the dart lets go,", "and the line pulls it home."))]
+        ("f_pull2", 4, 138, 1, ("It holds about 38 N in settled, moist garden soil.", "Calculated (20 to 60 N). Never tested yet. The rover is a stand-in.")),
+        ("g_home3", 16, 176, 1, ("The drills turn back and the line pulls it home.", "About 40 seconds, shown faster."))]
 END, FADE, TOTAL = 112, 9, 1584; END_TEXT = ("GrappStar", "Computer pictures. Calculated, not yet tested in soil.")
 font = lambda s: ImageFont.load_default(size=s)
 

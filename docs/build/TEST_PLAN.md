@@ -6,7 +6,7 @@ Every single part has its own test sheet: the base stages in `base/stages` (0 to
 Do them in order. When one fails, stop there, write down what happened, send a photo or a film, and do not try the next one.
 
 **For every test:** battery unplugged before you touch a wire or a gear. From the first spring on: safety glasses for everybody, nobody in front, nobody
-within 5 m beside the flight path, an adult with you, the two cards `docs/safety/TEST_DAY_CARD.pdf` and `EMERGENCY_CARD.pdf` printed. The real dart is never shot without
+within 5 m beside the flight path, an adult with you, the two cards `docs/safety/TEST_DAY_CARD_HAND.pdf` (or `TEST_DAY_CARD_MOTOR.pdf`) and `EMERGENCY_CARD.pdf` printed. The real dart is never shot without
 the rope tied on; only the dummy shots with the hand crank (A6) fly without it.
 
 ## A. Each machine alone
@@ -28,7 +28,7 @@ A1, A5 and part B belong to the dart, the others to the base. Neither waits for 
 
 | Step | What | Sheet | Go on when |
 |---|---|---|---|
-| B1 | One drill in your hand | `kedge/DART_PULLTEST.md` 1a | it pulls itself in within about 5 s at 150 g in soft soil |
+| B1 | One drill in your hand | `testkit/protocols/T1_drill_bite.pdf`, part A | it pulls itself in within about 5 s at 150 g in soft soil |
 | B2 | It turns itself upright and drills in | `BENCH_TEST.md` step 9 | upright from its back and both sides, `ANCHORED`, comes out again after `RELEASE` |
 | B3 | How hard can you pull | `kedge/DART_PULLTEST.md` test 2 | you know the lowest pull that moved it, for each soil |
 
@@ -37,7 +37,7 @@ Write the lowest number of B3 here: ____ N. The base's limit is 80 % of it, neve
 ## C. Both together, on the ground
 
 The base on its board on the grass with a heavy crate on it, not on the rover yet. Dart batteries charged. **Every time you change the springs, tell
-the base how many are in** (`set springs` 1, 2 or 3): with the wrong number it can stop half way, or let go by itself.
+the base how many are in** (`set springs 1`, 2 or 3): with the wrong number it can stop half way, or let go by itself.
 
 Every shot the same way: dart in, tied to the rope (never an empty launcher with springs on, the bumpers would break); draw; look
 from 2 m away that the rope lies straight (closer only with the **red safety bar in**, in the window just in front of the sled's cross piece); **red safety bar out**; everybody

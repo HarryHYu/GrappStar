@@ -16,7 +16,7 @@ A study guide for the student who builds GrappStar. When you have worked through
 | Word | Meaning | Example |
 |---|---|---|
 | measured | somebody held a tool to a real thing and wrote it down | the drill motors take about 700 mA when they are held still |
-| calculated | worked out by hand or by a simulation from other numbers | the throw of 6 m |
+| calculated | worked out by hand or by a simulation from other numbers | the throw of 4.8 m |
 | guessed | nobody knows yet; a sensible number was put in so that the sums can go on | the strength of the wiper motor, 6 N m |
 
 **Nothing has been shot and no drill has been in soil yet.** So nearly every number here is calculated, and some of them stand on guesses. Say that before anybody asks.
@@ -45,7 +45,7 @@ If you know this table by heart, you can answer most questions. Each step has to
 |---|---|---|---|
 | 1 Point | the rail cannot turn, so the whole rover is pointed at the target | the rover's camera | rail always at 34 degrees |
 | 2 Draw | the motor turns forward in 24 small steps; after each one it turns back a little and winds up loose line | it counts bumps on a gear and watches the current | 9.7 mm a step, about 60 s in all |
-| 3 Clear | everybody steps back; the red bar is out only now | people look | 5 m to the side, nobody in front |
+| 3 Clear | everybody steps back; the red bar is out only now | people look | 20 m in front and 5 m to each side are empty |
 | 4 Fire | a person confirms twice; the line is pulled tight; the big gear turns on to its gap | the contact "sled is home" closes | the push lasts 50 ms |
 | 5 Fly | the drum is free, the line runs out behind the dart | video, tilt sensor in the dart | about 1 s |
 | 6 Look | the rover computer judges the ground from the dart's video; a person decides | a score from 0 to 100 | GO from 60 on |
@@ -91,7 +91,7 @@ Glasses for everybody, an adult there, nobody in front, nobody within 5 m to the
 
 **Why this way.** The pull tries to open the arms even further. There each arm meets a hard step in the frame, and this step carries the load. At 75 N each step takes about 197 N, because the finger on the arm sits only 14.7 mm from the axle: 197 N x 0.0147 m = 2.9 N m on each side. The small motor that swings the arms then carries nothing.
 
-**What was tried and dropped.** First the drills swept sideways through the soil: that needed about 2.8 N m in loam, and the motor can give 0.21. Then thick drills with the motors inside: they might not have come out again. Then slim ones with the tips pointing **forward**: the pull went into the arm motor, 0.9 N m, four times too much. Now the arms are turned round and the load sits on solid plastic.
+**What was tried and dropped.** First the drills swept sideways through the soil: that needed about 3.8 N m in moist loam, and the motor can give 0.21. Then thick drills with the motors inside: they might not have come out again. Then slim ones with the tips pointing **forward**: the pull went into the arm motor, 0.9 N m, four times too much. Now the arms are turned round and the load sits on solid plastic.
 
 **What could go wrong.** Only the weight of the dart and a gentle pull of the line press the tips down, 1 to 2 N for each drill. On a dry crust the tips will just scratch. Harder soil is not simply better: the drills may stop half way. Then the arms do not reach their steps, and the pull lands on the small motor after all. In that case let go and throw again. A drill that jams on a stone can even look like a drill that is fully in. Only the test pull shows the truth.
 
@@ -155,7 +155,7 @@ A one-way bearing turns freely one way and locks the other way, like the back wh
 
 **Why this way.** Early plans had a reel like a fishing reel, then a drum that a second motor had to shift. The student wanted a plain drum and a line that leaves it straight, without a pulley. The collar needs no motor and no wire. It moves in or out within 29 degrees, and the sled only starts to move after 36 degrees. So the drum is always free before the shot can happen.
 
-**What could go wrong.** If the finger is too weak, the collar does not walk. If the line is loose at the shot, the drum is jerked: 28 N on the line in place of 8 N. That is why the machine winds after each small step and once more just before it fires. A loose loop can climb over the rim, so only 9 m of line go on.
+**What could go wrong.** If the finger is too weak, the collar does not walk. If the line is loose at the shot, the drum is jerked: 27 N on the line in place of 7 N. That is why the machine winds after each small step and once more just before it fires. A loose loop can climb over the rim, so only 9 m of line go on.
 
 ### The red safety bar
 
@@ -292,14 +292,14 @@ The springs do not push the dart alone. They also move the sled, the drum and pa
 
 ### 4. Force on a slope
 
-Weight pulls straight down. Split it: **m g sin** pulls down the slope, **m g cos** presses into it. Dead wheels that only roll along eat about 0.2 of the pressing force. Take the launcher alone, 6 kg, on 30 degrees:
+Weight pulls straight down. Split it: **m g sin** pulls down the slope, **m g cos** presses into it. Wheels that roll freely eat about 0.2 of the pressing force. (Locked wheels eat 0.84 to 0.97 of it in dry sand, measured by others.) Take the launcher alone, 6 kg, on 30 degrees:
 
 1. Weight: 6 x 9.81 = 58.9 N.
 2. Down the slope: 58.9 x sin 30° = 29.4 N. Into the slope: 58.9 x cos 30° = 51.0 N.
 3. Rolling: 0.2 x 51.0 = 10.2 N.
 4. The line must pull 29.4 + 10.2 = **39.6 N**. Short form: 0.673 x weight.
 
-Turn it round: the 38 N of sum 7 move 38 / (0.673 x 9.81) = 5.8 kg. That is rover **and** launcher together, and the launcher alone weighs about that much. A 50 kg rover needs 330 N. So today the machine can only help a rover whose own wheels still push. How much slowly turning wheels help is not known. (An army rule says 40 % less pull, but only for vehicles on tracks.) That is a good thing to measure: the same slope, wheels off, then on.
+Turn it round: the 38 N of sum 7 move 38 / (0.673 x 9.81) = 5.8 kg. That is rover **and** launcher together, and the launcher alone weighs about that much. A 50 kg rover needs 330 N. So today the machine can only help a rover whose own wheels still push. How much slowly turning wheels help is not known. (An army rule says 40 % less pull, but only for vehicles on tracks.) That is a good thing to measure: the same slope, wheels rolling freely, then turning slowly.
 
 ### 5. Torque of the motor in the draw
 
@@ -345,7 +345,7 @@ The most important number, and the least certain. The simple school picture: a d
 | freshly dug garden bed | 2 kPa, 12.5 kN/m³, 28° | 19 N | **17 N** | 10 to 28 N |
 | dry sand | 0 kPa, 16 kN/m³, 32° | 8 N | **6 N** | 3 to 14 N |
 
-**The better sum** does two things more. It looks at the whole wedge of soil that the leaning drill has to push up and out. And it balances the whole dart. The line pulls 18 mm above the ground, the drills hold about 25 mm below it: 38 N x 0.043 m = 1.6 N m tip the **nose up**. When the nose rises, the drills come out a little and hold less. In the sum this ends the hold in every soil, not a broken part. The last column comes from 200 made up soils of each kind, and is a little wider still, because the formulas are not exact.
+**True only if the drills get in.** Two sums give 0 to 50 % for ordinary garden soil with a gentle pull; a ten minute test by hand decides. **The better sum** does two things more. It looks at the whole wedge of soil that the leaning drill has to push up and out. And it balances the whole dart. The line pulls 18 mm above the ground, the drills hold about 25 mm below it: 38 N x 0.043 m = 1.6 N m tip the **nose up**. When the nose rises, the drills come out a little and hold less. In this sum that ends the hold in every soil, not a broken part. A second sum says that the soil gives way first. The last column comes from 200 made up soils of each kind, and is a little wider still, because the formulas are not exact.
 
 **The simulation is no help here, and this is the best lesson of the project.** Older papers say 49 N in loam and 17 N in dry sand "from the simulation". But the simulation had been **told** that one drill holds 25 N in loam and 7 N in sand. Two drills and a rubbing belly, and out come 49 and 17. Nobody found a source for the 25 and the 7. A simulation gives back what you put in. Only a pull test with a luggage scale can settle this number.
 
@@ -357,7 +357,7 @@ The most important number, and the least certain. The simple school picture: a d
 2. The cells give about 7.4 V: 2.5 / 7.4 = 0.34 A.
 3. Use 90 % of 0.7 Ah: 0.63 Ah. Time: 0.63 / 0.34 = 1.85, **a bit under 2 hours**.
 
-**Rover.** 11.1 V x 5.2 Ah = 58 Wh, of which you should use 80 %: 46 Wh. The rover computer may take up to about 25 W: 46 / 25 = 1.84, also a bit under 2 hours. One draw takes 0.9 Wh at the very most. So the computer empties the battery, not the shots. Nothing of this is measured.
+**Rover.** 11.1 V x 5.2 Ah = 58 Wh, of which you should use 80 %: 46 Wh. The rover computer may take up to about 25 W: 46 / 25 = 1.84, also a bit under 2 hours. On average it takes about 19 W: 2.4 hours. One draw takes 0.9 Wh at the very most. So the computer empties the battery, not the shots. Nothing of this is measured.
 
 ### 9. Current of the motor
 
@@ -372,7 +372,7 @@ The current of such a motor grows evenly with the torque. We guess 1.5 A when it
 ### 10. Mass
 
 1. Dart: printed 81.7 + 15.5 + 6.9 + 17.0 = 121 g. Motors, boards, cells, screws, wires 134 g. Together **255 g**.
-2. Launcher: printed 3.0 + 0.86 + 0.05 = 3.9 kg. Motor 1.1 kg (guess), bearings 0.26 kg, springs, dart, boards and battery about 0.9 kg. Together 6.2 kg, so we say **about 6 kg**.
+2. Launcher: printed 3.0 + 0.86 + 0.05 = 3.9 kg. Motor 1.28 kg (not weighed), bearings 0.24 kg, small parts 0.6 kg: **about 6 kg**. With battery (0.34 kg) and dart **about 6.6 kg**.
 
 This comes from the drawing (volume x density), not from a scale. A university launcher of 2025 weighs 0.543 kg; ours is about 11 times heavier. And look at sum 4: on 30 degrees it needs 40 N for itself, more than the 38 N we expect in good garden soil. So the next version must get lighter (goal 2 kg) and hold better.
 
@@ -393,9 +393,9 @@ Early experiments with ropes and small reels by hand. Small prints of dart and l
 
 ### A simulation gives back what you put in
 
-![How the old 49 N came about. Nothing about the soil was found out here.](fig/echo.png "140 mm")
+![How the old 49 N came about. Nothing about the soil was found out here.](fig/echo.png "118 mm")
 
-The 49 N stood in the project's papers like a result. It was a guess that had gone round in a circle. A new sum that did not use the simulation gave 38 N, and 17 N for a freshly dug bed. So ask of every number: **was this put in, or did it come out?** The simulation of the tow did show something: the dart does not roll over and its arm motor carries nothing. It showed nothing about the strength of soil.
+The 49 N stood in the project's papers like a result. It was a guess that had gone round in a circle. A new sum that did not use the simulation gave 38 N, and 17 N for a dug bed (if the drills get in). So ask of every number: **was this put in, or did it come out?** The simulation of the tow did show something: the dart does not roll over and its arm motor carries nothing. It showed nothing about the strength of soil.
 
 ### What is weak
 
@@ -412,16 +412,16 @@ What helps, by the same sums: turn the wheels slowly while winching (how much it
 
 ### Others were there before
 
-In 2025 a university team working with NASA showed a small rover with a spring launcher, a plough anchor of 250 g on a line and a winch. It pulls itself up and can throw again. They **measured** about 75 N in dry beach sand. We only calculate 3 to 14 N there. In dry sand theirs is far better, and their launcher weighs 0.543 kg. An older project in the US had an anchor that is thrown, stands up and drills itself in. NASA has also studied thrown anchors for the Moon. So never say "first" or "nobody has done this". Name the 2025 work before a judge does.
+In 2025 a university team working with NASA showed a small rover with a spring launcher, a plough anchor of 250 g on a line and a winch. It pulls itself up and can throw again. They **measured** 75 N on average in dry beach sand (five pulls, 58 to 90 N, the highest force of each, after 60 cm of dragging). We only calculate 3 to 14 N there. In dry sand theirs is far better, and their launcher weighs 0.543 kg. An older project in the US had an anchor that is thrown, stands up and drills itself in. A patent of 1974 has a rocket thrown anchor that rights itself, for armoured vehicles. So never say "first" or "nobody has done this". Name the 2025 work before a judge does.
 
-What a web search did not show in one machine: an anchor that screws itself in, is checked with a test pull, screws itself out and is wound home, with one motor for drawing, shooting and winding. A search is not a proof.
+What a web search did not show in one machine: an anchor that screws itself in, is checked with a test pull, screws itself out and is wound home, with one motor for drawing, shooting and winding. A search is not a proof. **Read before a judge asks:** [AGAINST.md](AGAINST.md), the strongest argument against this machine.
 
 ### How to talk about it
 
 - Say **"in our model"** or **"designed for"**. Do not say "it holds" or "it flies".
 - Give the number, then the doubt, then the test that will settle it.
 - When you do not know: say so, and say how you would find out.
-- An old paper of the project promised 1000 N, more than 20 times too much. If a judge has seen it, say what you learned.
+- An old paper of the project promised 1000 N, over 20 times too much. Say what you learned.
 - When asked about the AI: tell what it did, what you decided against it, and what you found with your own hands. Have one example ready with a date.
 
 
@@ -532,7 +532,7 @@ Short on purpose. Yours should be longer and in your own words.
 21. The pull then presses each arm onto a hard step, and the soil pushes the drill down, not out.
 22. Their twists cancel, so the dart does not roll.
 23. A soft finger holds it back while the threaded shaft turns in it.
-24. A loose line would jerk the drum: about 28 N in place of 8 N.
+24. A loose line would jerk the drum: about 27 N in place of 7 N.
 25. Fewer parts. The best angle would only win less than 10 cm.
 26. The motor's worm gear cannot be driven from behind, and a one-way bearing locks the big gear.
 27. The springs would turn the big gear back while the motor winds.
@@ -551,15 +551,15 @@ Short on purpose. Yours should be longer and in your own words.
 **Level 3**
 
 39. From the motor's current: about 15 N for each ampere above 1.5 A. It has to be set with a luggage scale first.
-40. It was put in: 25 N for each drill, two drills, a bit of rubbing. The simulation gave it back. A sum about the soil itself gives 38 N, likely 20 to 60 N.
-41. Not very, a factor of 1.5 up or down. In the sum the nose tips up and the drills come out a little. A pull test decides.
+40. It was put in: 25 N for each drill, two drills, a bit of rubbing. The simulation gave it back. A sum about the soil itself gives 38 N, likely 20 to 60 N, if the drills get in at all.
+41. Not very. The drills may not even get in. If they do: a factor of 1.5 up or down. Our sums disagree about what gives way first: in one the nose tips up, in another the soil breaks. A film of the pull decides.
 42. It needs about 40 N only for itself, more than we expect to hold. It must get lighter, or the wheels must help.
 43. Theirs is measured, lighter and far better in dry sand. Ours screws itself in and out, needs one motor for all, and is meant for soil that sticks together.
 44. About 330 N. No, that is more than six times what the program allows.
 45. It learned from pictures made by a computer, and it was tested on the same kind.
 46. The springs stay drawn. The program remembers it, moves nothing, and a person looks first. Only a shot empties it.
 47. An arm on the shaft and a bottle of water. Then two springs, or other gears.
-48. No. The version before passed its checks too, and a review still found two ways to an unwanted shot. Checks only find what somebody thought of.
+48. No. The version before passed its checks too, and a review still found several ways to an unwanted shot. Checks only find what somebody thought of.
 49. Yours. A good one: pull a stick, then a drill, out of real soil with a luggage scale. Write your guess down before you pull.
 50. Yours. Be exact, use dates, do not make either part bigger.
 

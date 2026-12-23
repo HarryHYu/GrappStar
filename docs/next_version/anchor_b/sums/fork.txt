@@ -1,0 +1,21 @@
+dry sand      lands 131 mm deep; the motor could turn it to 170; hold if in there: best 18 (13 to 25), A 18 B 17;  torque skin 0.02 energy 0.06 N m
+     plain   fully in 67 %  depth 170  hold 16 (8 to 20)  blows 0  {'all the way in': 40, 'does not feed': 20}
+     hammer  fully in 97 %  depth 170  hold 17 (13 to 25)  blows 0  {'all the way in': 58, 'recoil lifts it': 2}
+damp sand     lands 56 mm deep; the motor could turn it to 170; hold if in there: best 29 (21 to 50), A 34 B 25;  torque skin 0.06 energy 0.12 N m
+     plain   fully in 7 %  depth 56  hold 6 (4 to 10)  blows 0  {'all the way in': 4, 'does not feed': 56}
+     hammer  fully in 72 %  depth 170  hold 27 (4 to 45)  blows 1  {'all the way in': 43, 'recoil lifts it': 17}
+dug bed       lands 66 mm deep; the motor could turn it to 170; hold if in there: best 28 (18 to 51), A 34 B 23;  torque skin 0.07 energy 0.09 N m
+     plain   fully in 52 %  depth 170  hold 20 (6 to 42)  blows 0  {'all the way in': 31, 'does not feed': 29}
+     hammer  fully in 100 %  depth 170  hold 28 (18 to 51)  blows 0  {'all the way in': 60}
+settled loam  lands 32 mm deep; the motor could turn it to 170; hold if in there: best 61 (39 to 115), A 78 B 47;  torque skin 0.16 energy 0.21 N m
+     plain   fully in 0 %  depth 32  hold 10 (6 to 15)  blows 0  {'does not feed': 60}
+     hammer  fully in 70 %  depth 170  hold 56 (34 to 106)  blows 24  {'all the way in': 35, 'turning force': 19, 'out of blows': 5, 'recoil lifts it': 1}
+firm lawn     lands 23 mm deep; the motor could turn it to 78; hold if in there: best 67 (44 to 123), A 87 B 52;  torque skin 0.33 energy 0.47 N m
+     plain   fully in 0 %  depth 23  hold 15 (9 to 22)  blows 0  {'does not feed': 60}
+     hammer  fully in 0 %  depth 59  hold 48 (26 to 80)  blows 60  {'turning force': 29, 'out of blows': 31}
+fully in, % plain / with hammer, if the soil is k times as hard and a blow gives the share eff
+   k 0.5 eff 0.5: dry sand 100/100, damp sand 87/100, dug bed 100/100, settled loam 42/80, firm lawn 0/2
+   k 1 eff 0.5: dry sand 67/97, damp sand 7/72, dug bed 52/100, settled loam 0/70, firm lawn 0/0
+   k 2 eff 0.5: dry sand 2/33, damp sand 0/3, dug bed 0/57, settled loam 0/5, firm lawn 0/0
+   k 1 eff 0.25: dry sand 67/97, damp sand 7/70, dug bed 52/100, settled loam 0/52, firm lawn 0/0
+   k 2 eff 0.25: dry sand 2/33, damp sand 0/2, dug bed 0/43, settled loam 0/0, firm lawn 0/0

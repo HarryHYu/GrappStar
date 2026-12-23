@@ -41,9 +41,7 @@ def plug_solid():
 
 def stub_solid():
     """Handle and the seat of the one-way bearing's inner ring with its rib, exactly as on the launch sleeve."""
-    r = 10.0 - fits.STEEL
-    w = BR.CSK20_IKEY_W / 2 - fits.KEY
-    s = cyl(15.0, 5.0) + cyl(r, 17.0, z=4.99) + box(5.0, 12.6, -w, w, 4.99, 18.0)
+    s = cyl(15.0, 5.0) + cyl(10.0 - fits.STEEL, 17.0, z=4.99) + BR.csk20_inner_rib(4.99, 18.6, 5.0)
     return prim.tidy(s - prim.chamfer_ring(15.0, 5.0, 0.8, z=0.0, top=False))
 
 
@@ -68,22 +66,37 @@ def _rr(w, h, r):
 
 
 def seats_solid():
-    """Three thin rings in a row: the seat of the one-way bearing with its rib, in three sizes."""
+    """Three thin rings in a row: the seat of the one-way bearing with the pocket for the loose key (D69), in three sizes."""
     p, h, wall = 52.0, 6.0, 2.4
     s, c = [], []
     for i in range(3):
         R = 23.5 + SEATS[i]
         x = (i - 1) * p
-        s.append(cyl(R + wall, h, x=x))
-        c.append(cyl(R, h + 2, x=x, z=-1) - _rib(R).translate((x, 0, 0)))
-        s.append(box(x - 9.0, x + 9.0, -R - wall - 8.0, -R - 0.8, 0, h))
+        s += [cyl(R + wall, h, x=x), box(x - 9.0, x + 9.0, -R - wall - 8.0, -R - 0.8, 0, h), box(x - 8.0, x + 8.0, 20.0, BR.KEY_POCKET_R + 2.0, 0, h)]
+        c += [cyl(R, h + 2, x=x, z=-1), prim.place(BR.csk20_pocket(-1.0, 40.0), tf.mul(tf.T(x, 0, 0), tf.Rz(90)))]
         c.append(_dots(i + 1, x, -R - wall - 3.6, h))
     return prim.tidy(prim.diff(prim.union(s), c))
 
 
-def _rib(R):
-    w = BR.CSK20_OKEY_W / 2 - fits.KEY
-    return box(BR.CSK20_OD / 2 - (BR.CSK20_OKEY_D - 0.2), R + 0.3, -w, w, -2.0, 12.0)
+def key_solid():
+    """The real loose key."""
+    return BR.csk20_key()
+
+
+def key_try_ring(P):
+    """The bearing's seat with its pocket and its lip, cut out of the real drive gear (the big gear's seat is the same shape), thin outside."""
+    import launch_d54 as D
+    ym = D.SPR1_Y[0] - 0.5 - D.MOUTH
+    keep = cyl(26.2, 40.0, z=ym - 1.0) + (cyl(D.KEY_BOSS_R_DRIVE + 1.6, 40.0, z=ym - 1.0) ^ box(15.0, 40.0, -8.0, 8.0, ym - 1.0, 40.0))
+    return prim.tidy(D.drive_gear_solid(P) ^ keep)
+
+
+def key_try_plug(P):
+    """The seat for the bearing's inner ring with its rib, cut out of the real gear axle (the launch sleeve has the same rib), on a small handle. Hollow."""
+    import launch_d54 as D
+    y0, y1 = D.SPR2_Y
+    s = D.gear_stub_solid(P) ^ box(-13.1, 13.1, -13.1, 13.1, y0 - 3.2, y1 + 2.0)
+    return prim.tidy((s + cyl(15.0, 3.0, z=y0 - 6.0)) - cyl(6.0, 40.0, z=y0 - 20.0))
 
 
 def screw_block_solid():
@@ -112,7 +125,7 @@ def screw_strap_solid():
     """Strap with two countersunk screw places (8 thick, head 5 deep) and the square hole for the lug."""
     b = prim.extrude(_rr(56.0, 18.0, 3.0), T)
     for x in (-20.0, 20.0):
-        b = b - FF.m3_counterbore(T + 1.0, head_depth=5.0).translate((x, 0, T))
+        b = b - FF.m3_counterbore(T + 1.0, head_depth=5.0, head_d=fits.M3_HEAD_WIDE_D).translate((x, 0, T))
     return prim.tidy(b - _diamond(12.0 + 2 * fits.SLIDE, T + 2).translate((0, 0, -1)))
 
 
@@ -130,10 +143,10 @@ def track_solid(P):
 
 
 def runner_solid(P):
-    """43 mm of the real sled with its teeth. Prints on its long edge, like the sled (cut between two teeth: a sliver of a tooth would start in the air)."""
+    """43 mm of the real sled with its teeth. Prints on its long edge, like the sled (cut where no tooth and no bar of the lattice starts in the air: 46 to 48 is clean in Bambu Studio too, 40 was not)."""
     import launch_d54 as D
-    s = D.sled_solid(P) ^ box(40.0, 83.0, -60, 60, 0, 90)
-    return prim.tidy(s.translate((-40.0, 0, 0)))
+    s = D.sled_solid(P) ^ box(47.0, 90.0, -60, 60, 0, 90)
+    return prim.tidy(s.translate((-47.0, 0, 0)))
 
 
 R_TRACK, R_RUNNER = tf.Ry(-90), tf.mul(tf.Rz(0), tf.Rx(90))

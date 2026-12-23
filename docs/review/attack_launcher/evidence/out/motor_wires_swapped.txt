@@ -1,0 +1,36 @@
+1 spring(s), at rest, "cock"                             shots in 0 of 20, sled at most   0 mm back   accepted, then: wiper over 8.0 A
+1 spring(s), at rest, "jog","dir":1,"ms":1500            shots in 0 of 20, sled at most   0 mm back   accepted
+1 spring(s), at rest, "jog","dir":-1,"ms":1500           shots in 0 of 20, sled at most  89 mm back   accepted, then: SW_HOME opened while winding: motor wires?
+1 spring(s), at rest, "reel","duty":0.5                  shots in 0 of 20, sled at most   8 mm back   accepted
+1 spring(s), at rest, "tow","max_n":10                   shots in 0 of 20, sled at most   7 mm back   accepted
+1 spring(s), at rest, "creep","slack_m":0.5              shots in 0 of 20, sled at most   0 mm back   err":"DART_SEATED"}
+1 spring(s), DRAWN  , "cock"                             shots in 0 of 20, sled at most 182 mm back   accepted
+1 spring(s), DRAWN  , "jog","dir":1,"ms":1500            shots in 0 of 20, sled at most 182 mm back   err":"WOULD_FIRE"}
+1 spring(s), DRAWN  , "jog","dir":-1,"ms":1500           shots in 0 of 20, sled at most 192 mm back   accepted
+1 spring(s), DRAWN  , "reel","duty":0.5                  shots in 0 of 20, sled at most 182 mm back   err":"NOT_AT_REST"}
+1 spring(s), DRAWN  , "tow","max_n":10                   shots in 0 of 20, sled at most 182 mm back   err":"NOT_AT_REST"}
+1 spring(s), DRAWN  , "creep","slack_m":0.5              shots in 0 of 20, sled at most 182 mm back   err":"NOT_AT_REST"}
+2 spring(s), at rest, "cock"                             shots in 0 of 20, sled at most   0 mm back   accepted, then: wiper over 8.0 A
+2 spring(s), at rest, "jog","dir":1,"ms":1500            shots in 0 of 20, sled at most   0 mm back   accepted
+2 spring(s), at rest, "jog","dir":-1,"ms":1500           shots in 0 of 20, sled at most  36 mm back   accepted, then: SW_HOME opened while winding: motor wires?
+2 spring(s), at rest, "reel","duty":0.5                  shots in 0 of 20, sled at most   8 mm back   accepted
+2 spring(s), at rest, "tow","max_n":10                   shots in 0 of 20, sled at most   7 mm back   accepted
+2 spring(s), at rest, "creep","slack_m":0.5              shots in 0 of 20, sled at most   0 mm back   err":"DART_SEATED"}
+2 spring(s), DRAWN  , "cock"                             shots in 0 of 20, sled at most 220 mm back   accepted
+2 spring(s), DRAWN  , "jog","dir":1,"ms":1500            shots in 0 of 20, sled at most 220 mm back   err":"WOULD_FIRE"}
+2 spring(s), DRAWN  , "jog","dir":-1,"ms":1500           shots in 0 of 20, sled at most 223 mm back   accepted
+2 spring(s), DRAWN  , "reel","duty":0.5                  shots in 0 of 20, sled at most 220 mm back   err":"NOT_AT_REST"}
+2 spring(s), DRAWN  , "tow","max_n":10                   shots in 0 of 20, sled at most 220 mm back   err":"NOT_AT_REST"}
+2 spring(s), DRAWN  , "creep","slack_m":0.5              shots in 0 of 20, sled at most 220 mm back   err":"NOT_AT_REST"}
+3 spring(s), at rest, "cock"                             shots in 0 of 20, sled at most   0 mm back   accepted, then: wiper over 8.0 A
+3 spring(s), at rest, "jog","dir":1,"ms":1500            shots in 0 of 20, sled at most   0 mm back   accepted
+3 spring(s), at rest, "jog","dir":-1,"ms":1500           shots in 0 of 20, sled at most  17 mm back   accepted
+3 spring(s), at rest, "reel","duty":0.5                  shots in 0 of 20, sled at most   8 mm back   accepted
+3 spring(s), at rest, "tow","max_n":10                   shots in 0 of 20, sled at most   7 mm back   accepted
+3 spring(s), at rest, "creep","slack_m":0.5              shots in 0 of 20, sled at most   0 mm back   err":"DART_SEATED"}
+3 spring(s), DRAWN  , "cock"                             shots in 0 of 20, sled at most 223 mm back   accepted
+3 spring(s), DRAWN  , "jog","dir":1,"ms":1500            shots in 0 of 20, sled at most 223 mm back   err":"WOULD_FIRE"}
+3 spring(s), DRAWN  , "jog","dir":-1,"ms":1500           shots in 0 of 20, sled at most 225 mm back   accepted
+3 spring(s), DRAWN  , "reel","duty":0.5                  shots in 0 of 20, sled at most 223 mm back   err":"NOT_AT_REST"}
+3 spring(s), DRAWN  , "tow","max_n":10                   shots in 0 of 20, sled at most 223 mm back   err":"NOT_AT_REST"}
+3 spring(s), DRAWN  , "creep","slack_m":0.5              shots in 0 of 20, sled at most 223 mm back   err":"NOT_AT_REST"}

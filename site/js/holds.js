@@ -11,3 +11,10 @@ export function holds(root, { max = 78.48, rival = false, keys = ['loam', 'bed',
     + (rival ? `<div class="hrow rival"><b>A thrown plough of the same mass in dry beach sand, after 60 cm of dragging</b><div class="lane"><i class="dot" style="left:${pc(75)}"></i><span class="say2 left" style="right:calc(${(100 - 75 / max * 100).toFixed(2)}% + 24px)">up to 7.6 kg, measured</span></div></div>` : '')
     + `<div class="hrow axis" aria-hidden="true"><b></b><div class="lane">${[0, 2, 4, 6, 8].filter(k => k * 9.81 <= max + 1).map(k => `<span style="left:${pc(k * 9.81)}">${k}${k === 8 ? ' kg' : ''}</span>`).join('')}</div></div>`;
 }
+
+// The same picture for any other list: [name, lowest, best guess, highest] in newtons, all calculated.
+export function bars(root, list, { max, ticks }) {
+  const pc = n => (n / max * 100).toFixed(2) + '%';
+  root.innerHTML = list.map(([name, lo, best, hi]) => `<div class="hrow"><b>${name}</b><div class="lane"><i class="range" style="left:${pc(lo)};width:${pc(hi - lo)}"></i><i class="tick" style="left:${pc(best)}"></i></div><span class="n">about ${best} N, likely ${lo} to ${hi}</span></div>`).join('')
+    + `<div class="hrow axis" aria-hidden="true"><b></b><div class="lane">${ticks.map((k, i) => `<span style="left:${pc(k)}">${k}${i === ticks.length - 1 ? ' N' : ''}</span>`).join('')}</div></div>`;
+}

@@ -1,0 +1,17 @@
+--- a/firmware/base/grappstar_base/base_logic.h
++++ b/firmware/base/grappstar_base/base_logic.h
+@@ -565,3 +565,3 @@
+     if (weak()) cockKnown = false;                            // full draw cannot be felt: step by step until the carriage flies
+-    phase = PH_FIRING; homeReopenT = 0; steps = 0; resetEnd = false; lostT = 0;
++    phase = PH_FIRING; homeReopenT = 0; steps = noLoadN = 0; resetEnd = false; lostT = 0;
+     plateau = cockKnown && m.cock >= c.fireStopDeg - 1; plateauFelt = false;
+@@ -1046,2 +1046,3 @@
+   // than one cock step of loose line, and each is wound in, until SW_HOME says the carriage flew
++  int noLoadN = 0;                                           // fire: steps in a row without the spring
+   bool resetEnd = false, plateauFelt = false; uint32_t lostT = 0, loadT = 0;
+@@ -1058,3 +1059,4 @@
+       // a whole step past full draw without feeling the spring: it has let go. SW_HOME should say so any moment
+-      if (step && isnan(feltAt) && (plateauFelt || (cockKnown && m.cock > c.releaseDeg))) { w.halt(now, io.wiper); if (!lostT) lostT = now; return; }
++      if (!isnan(feltAt)) noLoadN = 0; else if (step && !weak()) noLoadN++;
++      if (step && isnan(feltAt) && (noLoadN >= 4 || plateauFelt || (cockKnown && m.cock > c.releaseDeg))) { w.halt(now, io.wiper); if (!lostT) lostT = now; return; }
+       if (loadDrop) { plateau = plateauFelt = true; w.halt(now, io.wiper); m.setCock(c.fireStopDeg); cockKnown = true; }   // full draw, felt

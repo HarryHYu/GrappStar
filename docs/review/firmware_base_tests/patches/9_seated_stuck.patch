@@ -1,0 +1,24 @@
+--- a/firmware/base/grappstar_base/base_logic.h
++++ b/firmware/base/grappstar_base/base_logic.h
+@@ -59,2 +59,3 @@
+   bool takenUp = false, taut = false;             // READY: the slack is wound in (taut: the take-up felt the line)
++  bool seatFree = true;                            // SW_SEATED was open since the last shot
+   bool seatedAtCock = false;                       // SW_SEATED was closed when this cock started (it only reads at HOME)
+@@ -467,2 +468,3 @@
+     } else lowRun = false;
++    if (!closed(SW_SEATED)) seatFree = true;
+     if (tokenLive && now - tokenT > c.armMs) { tokenLive = false; tokenExpired = true; }
+@@ -512,3 +514,3 @@
+       if (!home) return "SWITCH_DISAGREE";                    // at rest the carriage is home
+-      if (!closed(SW_SEATED)) if (const char* e = noDart()) return e;
++      if (!closed(SW_SEATED) || !seatFree) if (const char* e = noDart()) return e;   // (closed ever since the shot: the lever is stuck)
+       seatedAtCock = closed(SW_SEATED); m.setSlack(0); lostMm = 0; if (weak()) applySprings();
+@@ -589,2 +591,3 @@
+       if (!closed(SW_HOME)) return "NOT_AT_REST";             // the dart seats into the carriage at HOME only
++      if (closed(SW_SEATED) && lineKnown && lineM > c.seatSlowM) return "SWITCH_DISAGREE";   // the line is out: a stuck lever (or set line_m 0)
+       if (closed(SW_SEATED)) { if (state == S_HOLD) state = S_IDLE; evSeated(); return nullptr; }
+@@ -1084,3 +1087,3 @@
+     float since = m.dir == c.cockDir ? sinceEdge(SW_HOME, c.cockDir) : 0, at = m.cock - since; bool known = cockKnown;
+-    releaseT = now; phase = PH_RESETTING; lineKnown = false; takenUp = false; taut = false; seatedAtCock = false;
++    seatFree = false; releaseT = now; phase = PH_RESETTING; lineKnown = false; takenUp = false; taut = false; seatedAtCock = false;
+     m.setCock(c.releaseDeg + since); m.setSlack(0); cockKnown = true; zeroFresh = true;

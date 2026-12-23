@@ -11,7 +11,9 @@ export async function bench(root, mode) {
   const labelsOn = nameTags(labels, canvas, l => held ? held === l.id : +slider.value > .35);
   const fail = () => {
     root.classList.add('off');
+    const img = $('.poster', root); if (img.dataset.still) img.src = img.dataset.still;            // a finer picture than the one that fits the 3D view
     $('.controls', root).hidden = true;
+    told.textContent = 'A picture instead of the 3D model: this browser cannot show it.';
   };
 
   stage = await startStage(canvas, { fail, onLabel: labelsOn, theme: 'studio', onProgress() {} });
@@ -19,9 +21,10 @@ export async function bench(root, mode) {
   const coarse = matchMedia('(pointer:coarse)').matches;
   stage.mode(mode);
   stage.orbit(!coarse);
-  stage.explode(+slider.value);
+  const open = () => { stage.explode(+slider.value); root.classList.toggle('apart', slider.value / slider.max > .25); };
+  open();
   root.classList.add('on');
-  slider.addEventListener('input', () => stage.explode(+slider.value));
+  slider.addEventListener('input', open);
 
   const parts = stage.parts();
   pick.innerHTML = parts.map(p => `<button type="button" data-id="${p.id}" aria-pressed="false">${p.name}</button>`).join('');

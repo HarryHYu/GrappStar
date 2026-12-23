@@ -1,4 +1,4 @@
-# KEDGE DART: CLAUDE CODE HANDOVER (state at 2 Nov 2026 23:30 Sydney; geometry sections 5 and 7 updated 22 Dec 2026, current design = v37 round 9)
+# KEDGE DART: CLAUDE CODE HANDOVER (state at 2 Nov 2026 23:30 Sydney; geometry sections 5 and 7 updated 22 Dec 2026, current design = print round 11, 24 Dec 2026)
 
 Read this whole file first. It is everything known about the project from the cloud session (1-2 Nov 2026).
 Older full handover (v26, bench history, v26 source) is in `HANDOVER_v26_original.md`. Original caliper PDF with
@@ -161,6 +161,17 @@ Jetson /dev/video0. Control: 2.4 GHz WiFi, XIAO softAP.
 ---------------------------------------------------------------------------------------------------
 
 ## 5. GEOMETRY v37 (generator `kedge_v37.py`, its defaults ARE v37; v36 = `kedge_v36.py` right after the v37 block; v35 = `kedge_v35.py` right after the v36 block; v34 = `kedge_v34.py` right after the v35 block; v33 = `kedge_v33.py` and v32c = `kedge_v32.py` after that; v31 = `kedge_v27.py`)
+
+PRINT ROUND 11 (24 Dec 2026, out39 / pack_v39, chain `round11/run_all39.sh`, report docs/test_runs/2026-12-24_dart_round11.md). The CAD file is still kedge_v37.py. New shapes live in `round11/shapes.py` (one source for the dart and
+for the small test plate). Black parts still wait for the five sizes (`round10/checks/fits_from_test.py`, then `round11/run_all39.sh`).
+- CELLS: they sit against a HARD SEAT at the nose end (x 61.0, the wall is 4.7 thick there, the battery spring in a pocket 3.5 deep); at the tail end a TPU BRIDGE (`contact_bridge`, squeezed 1.0, 8.5 N, 3 to 16 N for 10 to 50 MPa plastic) pushes
+  the rear plate after them. Of six ways only this one never opened in 162 calculated landings and at launch; it needs at least 0.3 of the 1.0 left (at 0.1 it flickers): then a slip of card under its legs. No U rims any more. The cells are 1.2 further forward; saddles, BMS and clamps stay.
+- CLAMP STOPS now start at |y| 9.5 (8.8 before: a cell going in from above hit them by 0.5; check37 now checks the way in of spring, bridge, both cells, plug with key, dummy).
+- SOFT RINGS (`cell_ring_1/2`, TPU 0.4) round both buttons, hole 8.0, a corner up and to the left between the solder joint and the cell.
+- KEY of the ON plug (`on_key`, PLA, never carbon filled): the plug's loop runs round its crossbar (no glue); a finger 9.1 long needs the slot that only the ON side of the tail cover has; a block covers the charge socket.
+- DRILLS: lock wire ring 0.15 further in (LW_RB fixed at 7.3, so the drill's file does not depend on FIT run), 0.75 of hub over it (0.6), 0.35 x 0.7 bevel inside the mouth. One file for PPA-CF (real pulls) and PLA (dry tries, up to 40 N). Thicker walls help little (0.6 to 0.9: 8 %): the plastic is the repair.
+- CAMERA DUMMY (TPU) for the first throws. Lens 3 mm back: NOT done, the camera would run into the leg motor holder's insert (x 21 to 25, top z -8.1, camera's underside z -9.7).
+- LAUNCHER CHECK at the true place: DART_DX=0 since round 11 (base D54). -8 left 8 mm of air at the pusher.
 
 v37 (20 Dec 2026, dart-v1) = v36 rebuilt from Harry's PLA fit test (findings 1 to 13 in V36_TEST_NOTES.md, each with a "-> v37" line).
 Running handover and every decision: kedge/V37_PROGRESS.md; base side: kedge/V37_LAUNCH_INTERFACE.md. Layout unchanged (front-hinged

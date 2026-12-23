@@ -6,7 +6,7 @@
 // Frame: y at right angles to the mean ground, x where the nose points at the start, z to the right. A slope is gravity leaning over:
 // phi = the way the nose points at the start, 0 uphill, 90 across, 180 downhill.
 import fs from 'fs';
-import RAPIER from '../v37_check/node_modules/@dimforge/rapier3d-compat/rapier.es.js';
+import RAPIER from '@dimforge/rapier3d-compat';
 await RAPIER.init();
 const here = f => new URL(f, import.meta.url);
 const GEO = JSON.parse(fs.readFileSync(here('geometry.json')));

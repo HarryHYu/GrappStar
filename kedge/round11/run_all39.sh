@@ -20,7 +20,7 @@ if on 3; then say "3 parts against each other, launcher, flight, righting (side 
   grep -q "CHECK CLEAN" $O.check.log || die "check37"; grep -q "^FITS" $O.fit.log || die launcher; fi
 if on 4; then say "4 strength, walls, edges, STEP"
   timeout 7200 $PY legfe37.py $O $H > $H/legfe37.log 2>&1 & a=$!; timeout 6000 $PY edges37.py $O > $O.edges.log 2>&1 & b=$!; [ -n "$NOSTEP" ] || timeout 3600 $PY stepcheck37.py $O > $O.step.log 2>&1 & c=$!; wait $a || die legfe; wait $b; wait $c; [ -n "$NOSTEP" ] || tail -1 $O.step.log
-  timeout 7200 $PY walls37.py $O 0.08 > $O.walls.log 2>&1 || die walls; CALC_OUT=$O timeout 5400 $PY calc37.py "$PWD/$H" > $O.calc.log 2>&1 || die calc; fi
+  WALL_JOBS=3 timeout 7200 $PY walls37.py $O 0.08 > $O.walls.log 2>&1 || die walls; CALC_OUT=$O timeout 5400 $PY calc37.py "$PWD/$H" > $O.calc.log 2>&1 || die calc; fi
 if on 5; then say "5 wires"; rm -f $O/wirepath.json; $PY wires37.py $O $K | tail -1; $PY wirepath37.py $O $K > $O/wirepath.log 2>&1 || { tail -3 $O/wirepath.log; die wires; }; tail -1 $O/wirepath.log | cut -c1-200
   $PY wires37.py $O $K > /dev/null; $PY boards37.py $O $K; $PY wireroom37.py $O $K | tail -1; fi
 if on 6; then say "6 print files and sheets"; rm -rf $K/*.stl $K/*.3mf $K/coupon $K/WAIT_for_the_five_sizes; $PY coupon37.py $O $K/coupon && $PY pack37.py $O $K > $O.pack.log && $PY pack37_one.py $K || die pack

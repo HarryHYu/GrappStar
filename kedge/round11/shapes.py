@@ -8,11 +8,11 @@ def cx(d, x0, x1, y=0, z=0): return Pos((x0 + x1) / 2, y, z) * Cylinder(d / 2, x
 def pyz(pts, x0, x1): return Pos(x0, 0, 0) * extrude(Plane.YZ * Polygon(*pts, align=None), amount=x1 - x0, dir=(1, 0, 0))
 def pxz(pts, y0, y1): return Pos(0, y0, 0) * extrude(Plane.XZ * Polygon(*pts, align=None), amount=y1 - y0, dir=(0, 1, 0))
 def pxy(pts, z0, z1): return Pos(0, 0, z0) * extrude(Plane.XY * Polygon(*pts, align=None), amount=z1 - z0, dir=(0, 0, 1))
-def cham(s, f, d):
+def cham(s, f, d, tag=""):
     e = [q for q in s.edges() if f(q)]
     try:
         o = chamfer(e, d); return o if o.is_valid else s
-    except Exception: print("   round 11: chamfer left out"); return s
+    except Exception: print("   round 11: chamfer left out", tag); return s
 def rnd(s, f, d):
     e = [q for q in s.edges() if f(q)]
     try:
@@ -26,8 +26,8 @@ REAR_ROOM = 3.0                                      # from the last button to t
 PLATE_T, STRIP_T, SQ = .5, .3, 1.0                   # thin plate (AA holder, 0.3 to 0.8), strip, how far the bridge is squeezed
 def seat_fill(xw, xs, ztop):
     """the hard seat at the nose end: the wall is filled up to the cell's flat end (xs), so a landing presses the cell on a wide thick ring, not on the spring"""
-    s = bx(xw - .01, xs, -8.7, 8.7, -19.6, ztop)
-    return cham(s, lambda e: abs(e.center().X - xs) < 1e-3 and abs(e.center().Z - ztop) < 1e-3, .8)
+    s = bx(xw - .01, xs, -8.0, 8.0, -19.6, ZC + 5.5)                       # 8.0 wide and no higher than 5.5 over the cells' axis: over and beside it the wires climb over the front wall (wirepath37: higher, they did not all get through)
+    return cham(s, lambda e: abs(e.center().X - xs) < 1e-3 and abs(e.center().Z - ZC - 5.5) < 1e-3, .8)
 def seat_cuts(xw, xs, ztop, mirror=False):
     """the spring's round pocket (its floor SPRING_ROOM behind the seat), open upward so that the spring goes in from above, and its wire's way out to the left"""
     f = xs - SPRING_ROOM; o = cx(9.8, f, xs + 1, z=ZC) + bx(xw, xs + 1, -4.9, 8.9, ZC, ztop + 1) + bx(f, xw + .1, 0.0, 8.9, -7.0, -2.0)
@@ -72,7 +72,7 @@ def key():
     k = block + right + left + bar + fing
     k = cham(k, lambda e: abs(e.center().X - FINGER_X) < 1e-3, .4)
     k = cham(k, lambda e: abs(e.center().X - 159.6) < 1e-3 and e.center().Z > -13.7 and e.center().Y < 0, .5)          # the block's back, where the finger pulls
-    k = cham(k, lambda e: abs(e.center().Z + 12.95) < 1e-3 and e.center().X > 159.4 and e.center().Y > 5.5, .4)
+    k = cham(k, lambda e: abs(e.center().Z + 12.95) < 1e-3 and e.center().X > 161 and e.center().Y > 7, .4)
     k = cham(k, lambda e: abs(e.center().Y + 6.6) < 1e-3 and abs(e.center().Z + 13.75) < 1e-3, .4)
     k = cham(k, lambda e: abs(e.center().X - 165.0) < 1e-3 and e.center().Y < 2.0 and e.center().Z > KZ0 + .1, .5)
     return k

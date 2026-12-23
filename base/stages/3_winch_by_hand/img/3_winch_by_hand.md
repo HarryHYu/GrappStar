@@ -8,7 +8,7 @@ The winch pulls the line in and also has to let it go in an instant when the dar
 
 | File | Material | What is on it | Settings | Time, weight |
 |---|---|---|---|---|
-| 3a_frame_and_crank.3mf | PLA | A = the hand crank; B = the frame with three walls | 0.2 mm, 100 % infill, no support | 6 h, 200 g |
+| 3a_frame_and_crank.3mf | PLA | A = the hand crank; B = the frame with three walls | 0.2 mm, 100 % infill, no support | 5 h 55 min, 196 g |
 | 3b_winch_try.3mf | PLA | A = the round bearing plate; B = the collar with six teeth; C = the drum; D = the shaft with the coarse screw | 0.2 mm, 100 % infill, no support, brim 5 mm | 4 h 15 min, 151 g |
 | 3c_soft_fingers.3mf | TPU | A = the soft rubbing fingers (x2) | 0.2 mm, 100 % infill, no support | 30 min, 5 g |
 | 3d_winch_final.3mf | PPA-CF | A = the round bearing plate; B = the collar with six teeth; C = the drum; D = the winch gear (for stage 5); E = the shaft with the coarse screw | 0.2 mm, 100 % infill, no support, brim 5 mm | 6 h 55 min, 179 g |

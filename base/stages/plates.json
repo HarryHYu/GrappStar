@@ -315,8 +315,8 @@
  "3": {
   "3a_frame_and_crank": {
    "material": "PLA",
-   "time_h": 5.92,
-   "grams": 199.7,
+   "time_h": 5.85,
+   "grams": 196.2,
    "infill": "100 %",
    "layer": "0.2 mm",
    "brim": false,
@@ -325,7 +325,7 @@
     {
      "name": "winch_frame",
      "qty": 1,
-     "volume_mm3": 103828.0,
+     "volume_mm3": 101007.9,
      "model": [
       "winch_frame"
      ]

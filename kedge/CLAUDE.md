@@ -299,7 +299,7 @@ only touch is the wanted one, the left pod on the seated lever's nub (3.3 of 6.0
 FLIGHT (flight37 now flies the present base's 4.24 / 6.83 / 8.16 m/s with 1 / 2 / 3 springs and the old 9.42, tip-off up to 11.9 deg and 2 rad/s): at the base's 34 deg rail
 nose first in every case at every speed; worst angle to the path 44 deg (1 spring, 0.25 N line drag), 31 deg (3 springs). Only with ONE spring on a rover tilted
 13 deg nose up (rail 47 deg) it can come down sideways (2 m shot). Righting / tow sim: loam 80/80, sand 20/20, poses 30/30, paths 40/40, deploy worm 0.00 N m, slides at
-43 to 52 N in loam, 17 N in sand. Hardware 5 M3 x 8, 7 inserts, 2 nuts, 4 paperclips. Slices: 0 3 h 35, 0b 0.3 h, A 4.7, B 1.75, C 1.7, D 0.65, E 1.3, T 6.7, U 2.45 h.
+43 to 52 N in loam, 17 N in sand (OLD: the sim's input, not a result; best sums now 38 N settled loam, 17 N dug bed, 6 N dry sand, `kedge/soil/SOIL_CHECK.md`). Hardware 5 M3 x 8, 7 inserts, 2 nuts, 4 paperclips. Slices: 0 3 h 35, 0b 0.3 h, A 4.7, B 1.75, C 1.7, D 0.65, E 1.3, T 6.7, U 2.45 h.
 cleanmesh.py: every plate 3MF holds one closed mesh a part (before, five parts gave a non-manifold warning in the slicer); the pipeline stops if the slicer counts an open edge.
 NEW buildsheet37.py: KEDGE_v37_build_in_pictures.pdf, every building step as a picture (same step numbers as the run sheet), marked test / real.
 Round 8 (out37, 23 Dec Sydney, final; in full in V37_PROGRESS.md; where a number above differs, these win): a second independent review's findings. Plug sockets (JST-XH) at their

@@ -4,6 +4,9 @@
 #   farm.sh NAME all            the whole film                -> docs/media/film/NAME.mp4 and NAME.jpg (first picture shown on a page)
 #   farm.sh join NAME           the parts of all machines     -> docs/media/film/NAME.mp4 and NAME.jpg
 #   farm.sh still NAME [W H SAMPLES]                          -> docs/media/NAME.jpg (the two cut-outs: NAME.png)
+#   farm.sh cut15               15 seconds out of the six finished films a to f and hero.jpg -> docs/media/film/cut15.mp4
+#   farm.sh cut60               66 seconds with short lines of text, out of all finished films, launcher.jpg and hero.jpg -> docs/media/film/cut60.mp4
+#   farm.sh loop [dart|shot]    a film that runs in a circle for the top of a page, out of the finished films -> docs/media/film/loop_*.mp4 and jpg
 #   farm.sh list                names, number of frames
 # Work folder (Python, frames): GS_WORK, else ~/gs_render. Frames that are there already are not rendered again, so it can be started again after a stop.
 set -euo pipefail
@@ -33,7 +36,10 @@ case "${1:-}" in
   still) setup; N="$2"; shift 2; DW=2880; DH=1620; [ "$N" = hero_tall ] && { DW=1620; DH=2880; }; case "$N" in *cutout) py "$HERE/shots.py" "$N" "$MEDIA/$N.png" ${1:-2400} ${2:-1800} ${3:-128} threads="$TH" cut=1 ;;
          *) mkdir -p "$W/still"; py "$HERE/shots.py" "$N" "$W/still/$N.png" ${1:-$DW} ${2:-$DH} ${3:-128} threads="$TH"; $FF -i "$W/still/$N.png" -pix_fmt yuvj444p -q:v 2 "$MEDIA/$N.jpg"; ls -la "$MEDIA/$N.jpg" ;; esac ;;
   join) setup; N="$2"; L="$W/join_$N.txt"; ls "$FILM/parts/$N"_[0-9]*.mp4 | sort | sed "s/^/file '/; s/$/'/" > "$L"; cat "$L"; py "$HERE/films.py" checkparts "$N" "$FILM/parts"; final "-f concat -safe 0 -i $L" "$N" ;;
-  "") sed -n 2,9p "$0" ;;
+  cut15) setup; py "$HERE/cut15.py"; ls -la "$FILM/cut15.mp4" ;;
+  cut60) setup; py "$HERE/cut60.py" ;;
+  loop) setup; py "$HERE/loop.py" "${2:-dart}" ;;
+  "") sed -n 2,12p "$0" ;;
   *) setup; N="$1"; LAST=$(( $(py "$HERE/films.py" count "$N") - 1 ))
      if [ "$2" = all ]; then frames "$N" 0 $LAST; final "-framerate 24 -i $GS_FRAMES/$N/%04d.png" "$N"
      else A=$2; B=$(( $3 > LAST ? LAST : $3 )); frames "$N" "$A" "$B"; O="$FILM/parts/$(printf '%s_%04d_%04d.mp4' "$N" "$A" "$B")"

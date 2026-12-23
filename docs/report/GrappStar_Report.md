@@ -300,15 +300,18 @@ The programs were tested against simulated machines: another program plays the m
 
 | Test | Result | Source |
 |---|---|---|
-| Launcher program 3.0.6, logic checks | 612 of 612 passed | [S17] |
-| Launcher program 3.0.3 (older than the present 3.0.6), random orders, broken contacts and power cuts: 497 simulated hours, 7,600 shots | one shot with 15 mm of loose line, where the test allows 11.5 mm; nothing else | [S17] |
+| Launcher program 3.0.8 (the present one), logic checks | 616 of 616 passed, also with a lighter and a heavier motor in the model | [S17] |
+| The same program against a second model of the machine, written by an independent reviewer: sticking contacts, power cuts, swapped wires | shots that nobody ordered: 112 in 610 draws with version 3.0.6, none in 2,440 with 3.0.8 | [S17] |
+| Launcher program 3.0.3 (an older one), random orders, broken contacts and power cuts: 497 simulated hours, 7,600 shots | one shot with 15 mm of loose line, where the test allows 11.5 mm; nothing else | [S17] |
 | Dart program 4.6, four test sets | 364 of 364, 16 of 16, 10 of 10, 12 of 12 | [S18] |
 | Program on the Jetson | 467 of 467 fast tests, 19 of 19 slow tests | [S19] |
-| Whole missions with all three programs (launcher program 3.0.4, not yet repeated with 3.0.6) | 23 of 23, in one run | [S20] |
+| Whole missions with all three programs (with launcher program 3.0.6, 23 December) | 23 of 23, in one run | [S20] |
 | Launcher drawings: do moving parts touch? | none in 38,456 positions of 94 parts, after two repairs (a contact lever cut into the rail, a wire loop of the dart rubbed on the sled) | [S28] [S14] |
 | Dart drawings: do moving parts touch? | none, in steps of 1 degree, and every part can be slid into place | [S3] |
 
 The 23 missions include power cuts, a jammed drill, a lost WiFi link, a line that catches, and a dart that drags at 20 N. They found real faults that were then repaired. One example: with a very short line, a test pull of 15 N peaked near 40 N, because the line went tight at full speed. One weakness stays: on a line shorter than about 3 m the real pull can be up to 18 N above the limit [S20].
+
+The independent review of the launcher's program found eleven weak places. The worst: a front contact that sticks for some seconds could lead to a shot in the middle of a draw. All eleven are closed in version 3.0.8. Such a review was done once, by the same kind of tool, so more faults may be left.
 
 One finding is a warning. When the program was told the wrong number of springs, 145 of 300 simulated launchers stopped with a fault, and 2 let go during the draw [S17]. So nobody may stand in front, whatever the program says.
 
@@ -343,7 +346,7 @@ The turn from v34 to v35 was the most important step. The simulated hold went do
 | Hard to take apart | no glue, five screws, all from outside |
 | The line pulled on a back plate that was only a cap | the line goes round a post in the frame |
 | Nothing held the nose | a bead snaps into a groove |
-| No room for the wires | channels for them; all 47 wires were checked together in the drawing |
+| No room for the wires | channels for them; all 47 wires that run through the dart were checked together in the drawing (number 48 is the diode's own leg) |
 | Small tabs broke when the supports came off | no thin tabs on parts that are handled |
 | Drill tips blunt, thread started too high | sharp tip, thread down to 1.2 mm from the point |
 
@@ -534,16 +537,16 @@ All of this is a calculation or a drawing. "No collision" does not mean "ready t
 
 ## 13. Safety
 
-Three drawn springs hold 15 J, and the dart flies with about 6.8 J at 7.3 m/s [S12] (own sum). That can take out an eye. The sled hits its bumpers with about 500 N, perhaps 640 [S11]. That can break a finger.
+Three drawn springs hold 15 J, and the dart flies with about 6.8 J at 7.3 m/s [S12] (own sum). That can take out an eye. The sled hits its bumpers with about 400 N, perhaps 510 [S11]. That can break a finger.
 
 1. The launcher counts as loaded from the moment the draw begins. It stays drawn for at most 10 minutes, and not in the sun [S14].
 2. Nobody stands in front, ever, also not when the red bar is in. The free zone is 15 m long and 10 m wide, and 20 m long on a hard floor with three springs. Only the person at the crank is beside the launcher, with a board between them and the springs [S14].
 3. Safety glasses for everybody from the first spring on. An adult is there.
-4. The first shots use one spring and a dummy, turned by hand, with no motor and no electronics.
+4. The first shots use one spring and a dummy, turned by hand, with no motor and no electronics, and only once the loaded parts are the strong PPA-CF ones.
 5. The red bar fits only in the last part of the draw, from 169 mm on. Before that nobody reaches in.
 6. The line stays tied on for every shot.
 7. Without power: bar in, battery off, take out the two filament pins, then empty the launcher forward with the crank [S11].
-8. The 20 A fuse in the battery wire is the emergency switch: it is pulled out by a string 3 m long [S14]. It does not blow when the motor is stuck [S31].
+8. The yellow plug in the motor's battery wire, outside the box, is the emergency switch: it is pulled out by a string 3 m long [S14]. The 20 A fuse in the same wire does not blow when the motor is stuck [S31].
 9. Hands stay clear of the drills and of a line under tension.
 10. Lithium cells are charged on something that cannot burn, with somebody in the room.
 
@@ -569,7 +572,7 @@ This has to be said plainly. **Most of the drawings, the programs, the simulatio
 What this means for the reader:
 
 - Reviews by the same kind of tool share the same blind spots. The two motors drawn turned by 90 degrees passed several checks. Only photographs of the real motors showed the fault.
-- A result such as "612 of 612" shows that the program does what its tests ask. The same tool wrote both.
+- A result such as "616 of 616" shows that the program does what its tests ask. The same tool wrote both.
 - An AI tool can state a wrong number with great confidence. So every number here has a source, and real tests count more than any table in this report.
 
 **[GAP: in the student's own words. Which ideas were mine? Which decisions did I make, and why? What did I build with my own hands, and what went wrong? What can I explain without help? Where did I disagree with the tool, and who was right?]**

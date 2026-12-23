@@ -131,7 +131,7 @@ A small computer board with WiFi, two motor drivers (each can run two motors bot
 
 **Why this way.** Springs can be tried one at a time: one for the first shots, three for the full throw. The rail stands at 34 degrees and cannot move. An older launcher could aim up and down, and needed a second motor, 202 printed pieces and about 213 hours of printing. The student threw that out. The price of the fixed angle is small: the best angle would throw less than 10 cm further.
 
-**What could go wrong.** The strength of the springs is a guess until they are weighed. The rubber rings get about 500 N in one hit, perhaps 640. And there is **no gentle way back**: once the springs are drawn, only a shot empties the launcher, with the motor or with the hand crank.
+**What could go wrong.** The strength of the springs is a guess until they are weighed. The rubber rings get about 400 N in one hit, perhaps 510. And there is **no gentle way back**: once the springs are drawn, only a shot empties the launcher, with the motor or with the hand crank.
 
 ### The big gear with the missing teeth
 

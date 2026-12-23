@@ -615,8 +615,8 @@ def stage4():
                "A big cardboard box with a blanket in it, a tape measure, sticky tape (red if you have it: once round the handle of the red bar), safety glasses for everybody."]),
         ("h", "Print"),
         ("t", _plate_rows(res, words, {"4h_moving_final": "the same parts as on 4f, with the same letters"}), [43, 18, 55, 32, 26]),
-        ("p", "Order: 4a to 4g first. With the PLA parts of 4f do everything up to and including the shots with ONE spring. Then print 4h (the same parts in PPA-CF, dry the filament first), "
-              f"swap them in (take the launcher apart in the reverse order of the steps) and go on with two springs. Do not use the PLA parts with two or three springs. The new yoke needs {HW.TRY_INSERTS[4]} brass inserts: pull them "
+        ("p", "Order: 4a to 4g first. With the PLA parts of 4f do every test WITHOUT springs. Then print 4h (the same parts in PPA-CF, dry the filament first), "
+              f"swap them in (take the launcher apart in the reverse order of the steps) and only then hang in the first spring. **No spring on the PLA parts of 4f**: the plain yoke could crack when the bumpers stop it. The new yoke needs {HW.TRY_INSERTS[4]} brass inserts: pull them "
               "out of the PLA yoke (a screw half way in, the hot iron on the brass, pull the screw with pliers) or take new ones."),
         ("h", "Save plastic, if you like"),
         ("t", [["Plate", "100 % infill", "30 % infill, pattern \"cubic\"", "Weakest place, 30 %"]] +
@@ -666,15 +666,22 @@ def stage4():
         ("img", img("bar.jpg"), 66, "There the red bar goes through both walls of the rail, in front of the yoke. The front window is the free one."),
         ("p", f"**What the bar cannot do.** It goes in only for the last part of the draw: into the front window from {n['u_c_home'] - D.SAFE_U2[0]:.0f} mm on, into the rear one from {n['u_c_home'] - D.bar_marks(P)[0]:.0f} mm on, and at {n['stroke']:.0f} mm the sled flies. "
               "One push of the crank moves the yoke 50 mm. Before that nothing but the gears holds the springs: hands on the crank only. The bar stops the sled, not the dart. And it is made to hold the sled, not to catch a shot: if the sled ever hit it, look for cracks."),
+        ("h", "Changing to the strong black parts"),
+        ("p", f"When: the tests without springs are passed, and **before the first spring goes on**. A calculation of the shot says why: when the bumpers stop the sled, the plain yoke is loaded up to its limit in the corner beside its middle block, already with one spring. The black one holds that more than twice over. Print the parts for the launcher in the strong black plastic (PPA-CF; dry the filament first). They are: the sled, the yoke, the four spring pins, the gear axle, the launch sleeve, "
+              "and the winch's shaft and collar (the shafts and gears of the motor side are on the same plates: keep those for later). The two big gears, the two rings and the drum stay as they are."),
+        ("n", ["Springs off (sled at the front), crank off. Take the launcher off the deck, then apart in the reverse order of the steps.",
+               f"The new yoke needs {HW.TRY_INSERTS[4]} brass inserts: take new ones, or pull the old ones out of the plain yoke (a screw half way in, the hot iron on the brass, pull the screw with pliers). Iron at about 280 C for the black plastic.",
+               "Put everything together again with the black parts, fresh vaseline where it was before.",
+               "Do tests 1 and 2 of the winch and test 1 of the launcher once more. Then the first spring, see below."]),
         ("h", "The first spring"),
-        ("box", "**Plain plastic: ONE spring, never more.** The sled, the yoke, the gear axle and the launch sleeve in plain PLA are for the hand tests and for shots with one spring. The second and the third spring "
+        ("box", "**No spring on the plain plastic parts.** The sled, the yoke, the gear axle and the launch sleeve in plain PLA are only for the tests without springs. The first spring too "
                 "go on only when the strong black parts are in (see **Changing to the strong black parts** below)."),
         ("p", "**Not yet?** In New South Wales nobody has checked yet whether this launcher needs a licence or a permit. An adult asks the police Firearms Registry in writing and waits for the answer. Everything up to here works without springs."),
         ("n", ["Safety glasses on. Springs go on and come off only with the sled at the FRONT. Without a spring the sled slides back by itself: a second person holds the yoke against the bumpers, or a strip of strong tape does.",
                "The first spring goes on the RIGHT, away from the person at the crank. Its loop into the slot at the very front of the rail, the slot nearer to the rail. Push a pin (17) through from outside until its flat plate touches.",
                "Now lock the pin: 1 screw from above, right behind the pin's flat plate, down into the pin.",
                "Glove on. Pull the other loop back to the fork of the yoke with pliers (about 1 kg). Pin and screw the same way. Then thread a loop of the thin line (about 60 cm, a thick knot) through the whole spring and round both pins, loose: if the steel ever breaks, the line catches the pieces.",
-               "**Stop here with the plain plastic parts and go on to \"A shot\".** Only with the strong black parts: the second spring goes on the left side in the same way. A third one goes on the right again, outside the first one and on the same two pins: take the pins out, hang both loops into their slots, and push each pin through both."]),
+               "**Stop here and go on to \"A shot\".** When five shots with one spring are good: the second spring goes on the left side in the same way. A third one goes on the right again, outside the first one and on the same two pins: take the pins out, hang both loops into their slots, and push each pin through both."]),
         ("img", img("spring.jpg"), 68, "One spring on the right side: a pin at each end, a screw from above right behind each flat plate."),
         ("h", "The 10 minute test, once, before the first shot"),
         ("p", "By hand only one thing holds the drawn spring: the one-way bearing in the big gear. So let it show that it holds, with nobody near."),
@@ -695,18 +702,11 @@ def stage4():
                "Red bar out. Call \"Shot\". Push on: it flies before this push is over. Your hand is low and far from the springs.",
                "Bar in, or sled at the front, before anybody goes near. Then measure from the front edge of the deck to where it first touched the ground."]),
         ("t", [["Springs", "Moving parts", "Should fly", "Good if between", "Shots"],
-               ["1 (right)", "PLA (4f)", f"{a[1][1]:.1f} m", "1.3 and 2.6 m", "5"],
+               ["1 (right)", "PPA-CF (4h)", f"{a[1][1]:.1f} m", "1.3 and 2.6 m", "5"],
                ["2", "PPA-CF (4h)", f"{a[2][1]:.1f} m", "3.0 and 5.2 m", "5"],
                ["3, if you have a third one", "PPA-CF (4h)", f"{a[3][1]:.1f} m", "4.2 and 7.0 m", "5"]], [46, 32, 34, 38, 24]),
         ("p", "After every shot look at: the yoke's fork and lugs, the two ears of the front rail, the bumpers, the bridges on the deck, the screws, and the teeth of the sled. White lines, cracks or a gap that was not there before: stop and send "
               "a photo. A film from the side in slow motion with a ruler in the picture shows the speed (" + "about 4, 6 and 7 m a second for 1, 2 and 3 springs)."),
-        ("h", "Changing to the strong black parts"),
-        ("p", f"When: all five shots with one spring are good and nothing has cracked. Print the parts for the launcher in the strong black plastic (PPA-CF; dry the filament first). They are: the sled, the yoke, the four spring pins, the gear axle, the launch sleeve, "
-              "and the winch's shaft and collar (the shafts and gears of the motor side are on the same plates: keep those for later). The two big gears, the two rings and the drum stay as they are."),
-        ("n", ["Springs off (sled at the front), crank off. Take the launcher off the deck, then apart in the reverse order of the steps.",
-               f"The new yoke needs {HW.TRY_INSERTS[4]} brass inserts: take new ones, or pull the old ones out of the plain yoke (a screw half way in, the hot iron on the brass, pull the screw with pliers). Iron at about 280 C for the black plastic.",
-               "Put everything together again with the black parts, fresh vaseline where it was before.",
-               "Do tests 1 and 2 of the winch and test 1 of the launcher once more. Then one spring, two shots; then the second spring."]),
         ("h", "Send back"),
         ("t", [["Test", "Result"], ["1  sled slides by its own weight", "everywhere / tight at"], ["1  ten turns without springs", "all / what happened"], ["1  backstop holds", "always / slipped"],
                ["1  red bar goes in and holds", "yes / no"], ["Number of springs you have", ""], ["Distances, 5 shots each: with 1 spring", ""], ["with 2 springs", ""], ["with 3 springs", ""], ["Cracks, loose screws, worn places", ""]], [80, 94]),

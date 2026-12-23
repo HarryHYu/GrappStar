@@ -27,7 +27,7 @@ Pull needed in N, for the robot plus a 2 kg set:
 
 **Fact 1: depth pays.** Tent pegs, levered out by others: 15 cm long held 83 N, 23 cm long held 243 N in the same loamy ground (**measured**, by a hiking magazine [1]). One and a half times as long, three times as strong. Our drills reach 4.6 cm.
 
-**Fact 2: a thrown thing can only push with its own weight.** The dart weighs 2.5 N, a 0.5 kg anchor 4.9 N. To press a 10 mm rod into a lawn takes about 39 to 118 N. A 17 kg robot can press with about 70 N at its rear end before its front wheels lift.
+**Fact 2: a thrown thing can only push with its own weight.** The dart weighs 2.5 N, a 0.5 kg anchor 4.9 N. To press a 10 mm rod into a lawn takes about 39 to 118 N. A 17 kg robot can press with about 70 N at its rear end before its rear wheels lift.
 
 <img src="img/height.png" width="330" align="right" alt="Why the line must leave low">
 

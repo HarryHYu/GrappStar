@@ -84,10 +84,10 @@ def a_draw():
     return fr
 
 
-@film(6.0, still=(1.0, 1.06, 0.6, 0.4))
+@film(6.0, still=(1.0, 1.05, 0.6, 0.4))
 def b_shot():
-    w = S.World(); e = w.m.ev; t0 = e["fire3"]; w, L, d, f = S.launcher_field(t0); S.meadow(f, clear=0.60, dense=1.7, film=True); E.sun_sky(300.0, 15.0, 4.0, 1.0); E.camera((0.62, -1.25, 0.42), (0.13, 0, 0.27), 46, 8.0, focus=(0.05, -0.06, 0.28))
-    r = e["release"]; tm = tmap([(0, r - 0.35), (1.2, r - 0.004), (3.8, e["sep"]), (6.0, e["sep"] + 0.06)]); rp = Rope((2000, 300))
+    w = S.World(); e = w.m.ev; t0 = e["fire3"]; w, L, d, f = S.launcher_field(t0); S.meadow(f, clear=0.60, dense=1.7, film=True); E.sun_sky(300.0, 15.0, 4.0, 1.0); E.camera((0.62, -1.25, 0.42), (0.17, 0, 0.315), 40, 5.6, focus=(0.08, -0.03, 0.3))
+    r = e["release"]; tm = tmap([(0, r - 0.35), (1.2, r - 0.004), (3.8, e["sep"]), (6.0, e["sep"] + 0.048)]); rp = Rope((2000, 300))
     def fr(i): t = tm(i / FPS); J = w.m.joints(t); J.pop("rover"); L.set(J, off=w.p((0, 0, 0))); j = w.m.joints(t); d.pose(augL=j["dart_auger_L"], augR=j["dart_auger_R"], root=w.M(w.m.dart(t))); rp.set(clean_rope(w.p(w.m.rope(t))))
     return fr
 

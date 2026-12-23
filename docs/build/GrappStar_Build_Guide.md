@@ -4,7 +4,7 @@ One guide from parts to first mission: print, wire, flash, calibrate, test. Ever
 wiring step starts with the battery unplugged.
 
 
-Built 2026-12-24 08:53 Sydney time from commit `69fb9a9`.
+Built 2026-12-24 09:02 Sydney time from commit `cc15e7a`.
 
 
 How to use it: read section 1 and 2 first, then work through the "Order of work" list in section 1. Where a section
@@ -210,6 +210,8 @@ Read this before any hands-on step.
   the tail balance socket with the loop plug out: on the B6 choose Li-ion (LiIo) 2S balance, 1.0 A or less (not the
   LiPo 3S program). Check each cell's direction against the marks in the cell bay and meter the pack (7.2 to 8.4 V)
   before the loop plug goes in. Look the cells over after a hard landing; a dented cell is scrapped.
+- The dart's loop plug (2 pins) never goes into the charge socket (3 pins): that shorts a bare cell, and no fuse is in that path. Use it only in its
+  printed key. With the key out, a cap sits on the charge socket.
 - Setting a buck on the live LiPo (dart step 3, base WIRING Part A): use clip leads or insulate every free lead end
   first, so nothing loose can touch.
 - The dart's DRV8833 motor supply (VM) never goes to the rover LiPo.

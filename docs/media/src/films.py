@@ -46,10 +46,10 @@ class Landing:
 
 class Rope:
     """a line whose points change from frame to frame"""
-    def __init__(s, near): s.near, s.o = near, None
+    def __init__(s, near, grow=0.0): s.near, s.o, s.grow = near, None, grow
     def set(s, p, name="rope"):
         for o in [o for o in bpy.data.objects if o.name.startswith(name)]: me = o.data; bpy.data.objects.remove(o); bpy.data.meshes.remove(me)
-        if p is not None and len(p) > 2: s.o = D.line_obj(name, p, "LINE", 1.0, near=s.near)
+        if p is not None and len(p) > 2: s.o = D.line_obj(name, p, "LINE", 1.0, near=s.near, grow=s.grow)
 
 
 def clean_rope(q, tol=0.05): return np.array([p for i, p in enumerate(q) if i == 0 or np.linalg.norm(p - q[i - 1]) > tol])
@@ -149,7 +149,7 @@ def e_drills():
 
 @film(7.0, still=(1.0, 1.05, 0.6, 0.6))
 def f_pull():
-    m = Mission(near=S.NEAR); e = m.ev; w, d, f, en = _anchor_scene(e["tension40"]); E.sun_sky(232.0, 15.0, 4.2, 1.0); t0 = e["tow0"]; L = S.launcher_at(w, t0); bl = bpy.data.objects["block"]; b0 = bl.matrix_basis.copy(); r0 = m.joints(t0)["rover"]; cam = E.camera((0.59, -0.19, 0.088), (0.0, -0.096, 0.056), 60, 16.0, focus=(0.03, -0.018, 0.045)); tm = tmap([(0, t0 - 0.1), (0.4, t0), (1.0, e["taut"]), (2.2, e["tension40"]), (6.8, e["rover1"]), (7.0, e["rover1"])]); rp = Rope((0, 700))
+    m = Mission(near=S.NEAR); e = m.ev; w, d, f, en = _anchor_scene(e["tension40"]); E.sun_sky(232.0, 15.0, 4.2, 1.0); t0 = e["tow0"]; L = S.launcher_at(w, t0); bl = bpy.data.objects["block"]; b0 = bl.matrix_basis.copy(); r0 = m.joints(t0)["rover"]; cam = E.camera((0.59, -0.19, 0.088), (0.0, -0.096, 0.056), 60, 16.0, focus=(0.03, -0.018, 0.045)); tm = tmap([(0, t0 - 0.1), (0.4, t0), (1.0, e["taut"]), (2.2, e["tension40"]), (7.0, e["rover0"] + 0.72 * (e["rover1"] - e["rover0"]))]); rp = Rope((0, 700), 0.55)
     d.set_dirt(0.14, 0.0, {k: 0.75 for k in ("drill_leg_L_auger", "drill_leg_R_auger")})
     def fr(i):
         t = tm(i / FPS); S.dart_at(w, d, t); J = m.joints(t); rv = J.pop("rover"); L.set(J, off=w.p((rv, 0, 0))); bl.matrix_basis = Matrix.Translation(((rv - r0) / 1000, 0, 0)) @ b0; rp.set(clean_rope(w.p(m.rope(t)))[-40:])
@@ -158,7 +158,7 @@ def f_pull():
 
 @film(7.5, still=(1.0, 1.04, 0.5, 0.5))
 def g_home():
-    m = Mission(near=S.NEAR); e = m.ev; w, d, f, en = _anchor_scene(e["tension40"]); E.sun_sky(232.0, 15.0, 4.2, 1.0); t0 = e["release0"]; L = S.launcher_at(w, t0); H = Heaps(f); d.set_dirt(0.14, 0.0, {k: 0.75 for k in ("drill_leg_L_auger", "drill_leg_R_auger")}); cam = E.camera((0.52, -0.30, 0.13), (-0.12, 0.0, 0.05), 40, 11.0, focus=(0.0, -0.018, 0.04)); tm = tmap([(0, t0 - 0.2), (0.3, t0), (4.4, e["release1"]), (4.8, e["reel0"]), (7.5, e["reel1"])]); rp = Rope((0, 700))
+    m = Mission(near=S.NEAR); e = m.ev; w, d, f, en = _anchor_scene(e["tension40"]); E.sun_sky(232.0, 15.0, 4.2, 1.0); t0 = e["release0"]; L = S.launcher_at(w, t0); H = Heaps(f); d.set_dirt(0.14, 0.0, {k: 0.75 for k in ("drill_leg_L_auger", "drill_leg_R_auger")}); cam = E.camera((0.52, -0.30, 0.13), (-0.12, 0.0, 0.05), 40, 11.0, focus=(0.0, -0.018, 0.04)); tm = tmap([(0, t0 - 0.2), (0.3, t0), (4.4, e["release1"]), (4.8, e["reel0"]), (7.5, e["reel1"])]); rp = Rope((0, 700), 0.55)
     def fr(i): t = tm(i / FPS); S.dart_at(w, d, t); J = m.joints(t); rv = J.pop("rover"); L.set(J, off=w.p((rv, 0, 0))); rp.set(clean_rope(w.p(m.rope(t))))
     return fr
 

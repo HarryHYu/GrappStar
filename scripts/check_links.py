@@ -69,9 +69,12 @@ HISTORY = [
 
 # Files that a program makes on the user's own computer, and file names given as an example. Not trouble. (pattern, why)
 MADE_LATER = [
+    ("*shot_not_seen.json", "made on the Jetson after a shot nobody saw"),
     ("*.venv*", "Python environment, made by kedge/setup_mac.sh"),
     ("*spec/motor_measured.json", "made by base/tools/measure_photo.py from the photos"),
     ("*points.json", "filled in by hand for base/tools/measure_photo.py"),
+    ("*my_pulls*.csv", "saved by the student from the page ENTER_PULLS or written by hand"),
+    ("*sand_*.csv", "typed in by the student after the morning on sand"),
     ("*settings.json", "made on the Jetson, not for git"),
     ("*calib/*", "made by the calibration on the Jetson"),
     ("*runs/*", "made by each mission on the Jetson"),
@@ -80,7 +83,7 @@ MADE_LATER = [
     ("*pattern.png", "made by the camera calibration"), ("*snap_*.png", "made by the camera calibration"),
     ("out.pdf", "a name in an example command"), ("parts.npz", "made by docs/rover/sums/a_export.py"),
     ("*my_readings.csv", "the student's own numbers of the nail test"), ("morning_level.csv", "the numbers of the one morning test"), ("morning_up.csv", "the numbers of the one morning test"),
-    ("*my_pulls.csv", "the student's own numbers of the garden test"), ("*my_day.csv", "the student's own numbers of the test sled"),
+    ("*my_pulls.csv", "the student's own numbers of the garden test"), ("*my_day.csv", "the student's own numbers of the test sled"), ("sand_short.csv", "the numbers of the short morning on sand"), ("sand_day.csv", "the student's own numbers of the morning on sand"), ("newest.jpg", "made by the smart rover's desk test"), ("desk.txt", "made by the smart rover's desk test"),
     ("plan.csv", "made by docs/report/paper/experiment/draw.py"), ("reader.csv", "made by docs/report/paper/experiment/draw.py"), ("*experiment/results*", "made by docs/report/paper/experiment/analyse.py"),
     ("*testkit/results/*", "made by testkit/analyse.py from the measured numbers"),
     ("*test/out/*", "made by the tests of the dart's program"),

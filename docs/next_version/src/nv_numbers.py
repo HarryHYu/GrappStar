@@ -27,13 +27,13 @@ def r2(x):                                                       # round like a 
     if x >= 10: return int(round(x))
     return int(round(x)) if x >= 3 else round(x, 1)
 print("\n== 1. what the robot needs")
-def need(m, slope, f): return m * g * (math.sin(R(slope)) + f * math.cos(R(slope)))       # dead wheels: they roll and give no push
+def need(m, slope, f): return m * g * (math.sin(R(slope)) + f * math.cos(R(slope)))       # freely rolling wheels: they roll and give no push
 NET = dict(sand=(0., .15, -.25), dug=(-.4, -.25, -.5))         # net push of slowly turning wheels as a part of their load: middle, best, worst. docs/rover/ROVER_FIT.md part 5.3b, an estimate, to be measured
 def turn(m, slope, k): return [max(0., need(m, slope, -n)) for n in NET[k]]
 KIT = 2.0
 for m in (17, 20):
     for nm, s, f in (("slope30", 30, .2), ("sand_level", 0, .3), ("half_level", 0, .6), ("hub_level", 0, 1.0), ("sand15", 15, .3), ("sand30", 30, .3)):
-        say(f"need_{m}_{nm}", need(m + KIT, s, f), "N, dead wheels, robot + 2 kg set")
+        say(f"need_{m}_{nm}", need(m + KIT, s, f), "N, freely rolling wheels, robot + 2 kg set")
 for m in (17, 20):
     for nm, s, k in (("sand_level", 0, "sand"), ("sand15", 15, "sand"), ("sand30", 30, "sand"), ("half_level", 0, "dug")): say(f"turn_{m}_{nm}", turn(m + KIT, s, k), "N with slowly turning wheels: middle, best, worst")
 def tw(m, nm): a, b, c = OUT[f"turn_{m}_{nm}"]; return f"{a:.0f} ({b:.0f} to {c:.0f})"
@@ -210,7 +210,7 @@ RANKG = {}
 for GOAL in (75, 100, 150, 200): RANKG[GOAL] = rank(W); say(f"rank_goal_{GOAL}", RANKG[GOAL], "order of the ideas if the pull to aim for is another one (wheels that help more or less)")
 GOAL = 150
 PARTS = dict(now=("52 + dart", 5), c1=(45, 6), c2=(18, 3), c3=(22, 3), c4=(28, 4), c5=(24, 4), c6=(16, 3), c7=(26, 4), c8=(40, 7))      # printed parts (guess, but 52 counted by the business case) and motors, small servos included
-say("total_on_slope_38N", 38 / need(1, 30, .2), "kg, everything together, that 38 N moves up 30 degrees with dead wheels"); say("two_motors_kg", 2 * MOT["g"] / 1e3, "kg")
+say("total_on_slope_38N", 38 / need(1, 30, .2), "kg, everything together, that 38 N moves up 30 degrees with freely rolling wheels"); say("two_motors_kg", 2 * MOT["g"] / 1e3, "kg")
 say("pla16_pull", 25 * math.pi * 16 ** 3 / 32 / 1e3 / .08, "N that bend a printed 16 mm core to 25 MPa across the layers")
 print("\n== 12. checks a second way")
 for a in ((.1, .05, 90, 30, 0, 1e4, 15e3), (.3, .03, 75, 34, 10, 0, 16e3)): say("wedge_fast_vs_soil.py", [fast_wedge(*a), wedge(*a)[0]], "N")

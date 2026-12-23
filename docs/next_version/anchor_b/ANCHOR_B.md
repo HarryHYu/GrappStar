@@ -7,6 +7,7 @@
 - **The dart loses its arms, its leg, two motors and its camera.** What is left is a stiff fork: two long screws side by side, turning against each other, with a small body on top. **133 g instead of 252 g** (goal was 130).
 - **It holds more, if it gets all the way in:** about 56 N in settled loam (today 38), 28 N in a dug bed (17), 27 N in damp sand (14), 17 N in dry sand (6). That is 1.5 to 3 times today, at half the weight.
 - **Getting in is the problem, not holding.** A light dart cannot push. The throw drives the points about 30 mm into settled loam, but the threads pull themselves in only from about 85 mm on (60 to 150). A small hammer must close this gap. If the soil is twice as hard as I guess, the fork goes fully in only 5 times in 100 in settled loam.
+- **Newer than this page:** measured garden soil is harder than I guessed here, so fewer forks get in: about 5 to 52 % in settled loam (`../soil_hardness/HARDNESS.md`, a careful low case).
 - **In dry sand a plough is still far better:** 75 N, measured by a university team in 2025.
 - **My advice: do not build it yet.** Do the one hour test in section 6 first. It can kill the idea for the price of two printed screws.
 
@@ -83,7 +84,7 @@ C = from the drawing, G = guessed. Saved against today: two motors, two big cell
 - **Collisions:** all 15 bodies tested against each other in 20 positions of a hammer stroke: none touch.
 - **Not drawn:** springs, collars, wires, the split of the body for assembly, the tail hook that lets the line go.
 
-**Launcher.** 4.2 J in the dart, about 7.9 J in the springs (today 14.8): two of today's springs. With a small winch motor (105 g), drum and line (130), electronics (110), rails (92), sled (45), springs (95), ends and trigger (130) and tilt hinge (120) it weighs **about 0.83 kg, or 0.99 kg with a 20 % reserve. With the dart 1.0 to 1.1 kg.** Mostly guessed. The 2025 plough set weighs 0.79 kg. On a 30 degree slope with dead wheels 56 N moves about 8 kg, launcher included. The barrel must be new: the tail ring is 88 mm wide.
+**Launcher.** 4.2 J in the dart, about 7.9 J in the springs (today 14.8): two of today's springs. With a small winch motor (105 g), drum and line (130), electronics (110), rails (92), sled (45), springs (95), ends and trigger (130) and tilt hinge (120) it weighs **about 0.83 kg, or 0.99 kg with a 20 % reserve. With the dart 1.0 to 1.1 kg.** Mostly guessed. The 2025 plough set weighs 0.79 kg. On a 30 degree slope with freely rolling wheels 56 N moves about 8 kg, launcher included. The barrel must be new: the tail ring is 88 mm wide.
 
 ## 6. The one hour test
 
@@ -101,7 +102,13 @@ The test screw has a thicker core than the real one (8 mm, not 6), so it feeds w
 
 1. **It does not get in.** Stones, roots, a dry crust, or simply harder soil than I guessed. A Mars probe's hammering mole is known for the same trouble: too little grip against its own recoil (from memory). My sum stops for this reason in 28 of 100 damp sands.
 2. **It falls over before it holds.** In settled loam it stands only 1.6 times as firmly as it must, in the worst tenth 1.1 times. **More than about 0.6 N on the line throws it over.** Wind, a bumpy landing or a dragging line can be enough.
-3. **It is a thrown spike.** Two steel points with 4.2 J are more dangerous than today's soft nose. The USA [banned lawn darts](https://www.law.cornell.edu/cfr/text/16/1306.4) because they can go through a child's skull. A new safety zone, a new risk form and a new question to the police come before any throw. An adult may well say no, and then the idea is over.
+3. **It is a thrown spike.** The US [ban on lawn darts](https://www.govinfo.gov/content/pkg/CFR-2022-title16-vol2/pdf/CFR-2022-title16-vol2-part1306.pdf) (they can go through a child's skull) describes a metal shaft about 6 mm thick in front, about 30 cm long, 113 to 227 g, made to land point first. The fork is 27 cm, 133 g, two 4 mm points: nearly the same thing. An adult must ask the authority before any throw. They may say no, and then the idea is over. This is no legal advice.
+
+**Three rules for this fork** (reasons in `docs/safety/THROWN_POINTS.md`):
+
+- **No bare points in flight, except in a throw that tests digging.** All other throws wear a soft cap of at least 40 mm. The fork cannot hide its points, that is its weak side. A cap does not make it safe for people: only an empty zone does.
+- **The least energy that does the job: start with one spring.** That gives about 2.9 J, 6.6 m/s and 3.8 m, and the points land 27 mm deep in settled loam instead of 32. The loss is small.
+- **Point first or not at all:** 10 of 10 good throws with a capped or blunt dummy of the same weight, before the first bare point.
 
 Also open: the ramps and sliding couplers in dirt, and whether the turning screw loosens the soil more than I assumed.
 

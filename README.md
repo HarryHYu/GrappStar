@@ -37,15 +37,17 @@ None of these was measured on the present machine.
 | Energy with 3 springs | about 14.8 J in the springs, 6.7 J in the dart at 7.2 m/s | calculated |
 | Turns itself upright | in all of 125 different landings, on flat ground | simulated |
 | Time to drill in | 9 to 15 seconds | calculated |
-| Hold in settled, moist garden soil | about 38 N (4 kg on a luggage scale), likely 20 to 60 N | calculated |
-| Hold in a freshly dug garden bed | about 17 N, likely 10 to 28 N | calculated |
-| Hold in damp sand | about 14 N, likely 8 to 25 N | calculated |
-| Hold in dry sand | about 6 N, likely 3 to 14 N | calculated |
+| Hold in settled, moist garden soil | about 38 N (4 kg on a luggage scale), likely 20 to 60 N | calculated, only if the drills get in (open question) |
+| Hold in a freshly dug garden bed | about 17 N, likely 10 to 28 N | calculated, only if the drills get in (open question) |
+| Hold in damp sand | about 14 N, likely 8 to 25 N | calculated, only if the drills get in (open question) |
+| Hold in dry sand | about 6 N, likely 3 to 14 N | calculated, only if the drills get in (open question) |
 | Hard dry ground, gravel | unknown, the drills may not go in | |
 | Pull limit in the program | 40 N normally, 50 N at most | set by us |
 | Pull that tips a 5 kg rover with a wheel base of 30 cm onto its nose | about 27 N | calculated |
 
-**What that means.** On a 30 degree slope with wheels that do not help at all, 38 N moves about 5 to 6 kg, rover and launcher together. The launcher alone weighs about that much.
+**First the drills must get in.** Calculated, never tested. The hold counts only if the drills get into the ground, and the first 2 cm are the open question: two independent sums give anything from 0 to 50 % for ordinary garden soil with a gentle pull, more in a freshly dug bed or damp sand. A ten minute test by hand decides it.
+
+**What the hold would mean.** On a 30 degree slope with wheels that roll freely but do not push, 38 N moves about 5 to 6 kg, rover and launcher together. The launcher alone weighs about that much.
 The line also pulls high up, 55 cm above the ground, so a light rover can fall onto its nose before the anchor lets go, and the program does not notice it
 ([launcher and rover as one machine](docs/rover/ROVER_FIT.md)). So today this is a demonstrator and a measuring tool, not a rescue product. It can help a rover whose own wheels still do
 most of the work. The next version needs less weight and a stronger hold: [study of the next version](docs/next_version/NEXT_VERSION.md).
@@ -56,9 +58,12 @@ The sums and their weak points are in the [report](docs/report/GrappStar_Report.
 
 - **Resettable Land Anchor Launcher (2025),** a university team working with NASA ([paper](https://doi.org/10.1109/ICRA55743.2025.11128100)). A spring launcher on a small rover
   throws a 250 g plough on a line, and the rover winches itself along. They built it and **measured** 75 N on average (five level pulls, 58 to 90 N; each is the highest force during up to 60 cm of pulling, after a first 60 cm of dragging to bury it), in dry unprepared beach sand. In dry sand that is far better than our calculated 6 N.
-- **Remote Anchoring Module, Tethers Unlimited** ([US patent application 2017/0121927](https://patents.google.com/patent/US20170121927A1/en)). A launched anchor on a line that turns upright and drills itself in.
+- **Remote Anchoring Module, Tethers Unlimited** ([US patent application 2017/0121927](https://patents.google.com/patent/US20170121927A1/en)). A launched anchor on a line that turns upright and drills itself in. The application was abandoned.
+- **Rocket thrown ground anchor for armoured vehicles** ([US patent 3,828,497, 1974](https://patents.google.com/patent/US3828497A/en), expired). It rights itself when the line is pulled and digs in, and the vehicle winches itself out.
 
-This project puts the two ideas together in a small printed machine whose anchor screws itself out again and is wound home. More relatives, also ways out of the sand that need no anchor, are in section 2 of the
+So the basic idea is not new, and we do not claim it.
+
+This project puts known ideas together in a small printed machine whose anchor screws itself out again and is wound home. More relatives, also ways out of the sand that need no anchor, are in section 2 of the
 [report](docs/report/GrappStar_Report.md). We searched the web, not a patent office, so there may be others.
 
 ## Safety

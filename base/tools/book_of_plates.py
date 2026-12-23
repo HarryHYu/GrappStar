@@ -34,36 +34,36 @@ NIGHT = dict(p1="night 1", soft="day 1", p6="night 2", p4="day 2", p3="night 3",
 # For every plate: title, clean, check [(do, must, if not)], screws and inserts that go in for good, build, test, picture(s) of the test, what comes again in black.
 T = dict(
     p1=dict(title="The winch", screws=1, inserts=0,
-            clean=["Skirt off all seven parts, also between the gear teeth.", "Knife once round every red edge."],
-            check=[("All seven parts on the kitchen scale.", "About {grams} g.", "Under {less} g: not printed full. Stop."),
+            clean=["Skirt off all nine parts, also between the gear teeth and off the two tiny keys. Do not lose the keys.", "Knife once round every red edge."],
+            check=[("All nine parts on the kitchen scale.", "About {grams} g.", "Under {less} g: not printed full. Stop."),
                    ("Drum over the upright shaft, then the round bearing plate.", "The drum slides down by itself. The plate turns freely.", "Scrape the red edges again. Still stuck: stop."),
                    ("Collar onto the coarse screw of the shaft.", "Runs with one finger, rattles a little.", "Cut off strings."),
                    ("Round bearing plate into the frame, 1 screw in and out, three times.", "The screw bites every time.", "It slips, or the plastic splits: stop."),
-                   ("One steel bearing into the drive gear with your thumbs, slot over the rib.", "In without a hammer. The inner ring turns one way only.", "Scrape the seat, never the teeth."),
+                   ("Small key: the nose that just fits the slot outside on the steel bearing goes to the middle (try the wide one first). Key into the pocket in the drive gear, from inside. Bearing in with your thumbs, slot over the nose.", "In without a hammer, the last bit a little harder. The inner ring turns one way only.", "Scrape the seat, never the teeth."),
                    ("Crank onto the six sided end.", "On and off by hand.", "Clean the corners of the hole.")],
             build=["Vaseline, very thin: on the coarse screw, **on the ring at its end**, on the round parts of the shaft.",
                    "Drum and collar into the WIDE space of the frame, teeth to teeth. The drum beside the big round opening.",
                    "Shaft through the big opening, six sided end first: through the drum, turn it into the collar, out on the other side.",
                    "Round bearing plate over the thick end, peg into the small hole, **1 screw**.", "Crank on."],
             test=["Lay one finger lightly on the collar. Look at the crank from its side.", "**Counter-clockwise:** the collar walks into the drum, the drum turns along.", "**Clockwise:** it walks out, the drum is free.", "30 times. It must work every time."],
-            black="winch shaft and collar"),
+            black="winch shaft, collar and the two keys"),
     soft=dict(title="The soft parts: the winch is complete", screws=2, inserts=0,
               clean=["No skirt on this plate. Pull off thin strings.", "The long flat side of the two soft fingers must be smooth."],
               check=[("Squeeze a bumper flat, let go.", "Round again at once.", "It cracks or stays flat: dry the roll, print again."),
                      ("Bend a soft finger by 5 mm, ten times.", "It comes back every time.", "The same."),
                      ("A small screw through the hole in each foot.", "Goes through by hand.", "Turn it through once.")],
-              build=["Take the shaft out again.", "The two soft fingers onto the front wall inside the frame, **1 screw each**. They are the same. Stick the screw on the key with a dab of vaseline.",
-                     "End of the line from the drum's groove through the small hole into the big hole. **One** figure of eight, pull it tight, then back into its pocket. The shaft must turn freely past it.",
+              build=["Take the round plate, the shaft, **the drum and the collar** out again. The frame is empty.", "The two soft fingers onto the front wall inside the frame, **1 screw each**. They are the same. Stick the screw on the key with a dab of vaseline.",
+                     "End of the line from the drum's groove through the small hole into the big hole. **One** figure of eight, pull it tight, cut the end short, back into its pocket. The shaft must turn freely past it: the pocket is only 4 mm wide.",
                      "Put the winch together as before. **No vaseline where the soft fingers rub.**"],
               test=["Free drum: 1 m of line on it, frame held up with the two-hole wall down. 120 g pulls the line off, 30 g does not.",
                     "Wind on 5 m, glove on, turn beside turn.",
-                    "Screw the frame to a board as in the picture, crank past the edge. Lift a full 2 litre bottle 20 cm, three times. **Feet away. Never let go of the crank.**",
+                    "Screw the frame to a board, 12 cm wide or wider, crank past the edge. **Heavy books on the board.** The line leaves the TOP of the drum and runs over the board. Lift a full 2 litre bottle 20 cm, three times. **Feet away. Never let go of the crank.**",
                     "**Ten times:** bottle down, crank clockwise a seventh of a turn, spin the drum. It must be free. If not: more vaseline on the ring at the end of the screw."],
               pics=["bench"], black=""),
     p6=dict(title="Big gear, sled and the brake", screws=0, inserts=0,
             clean=["Skirt off, also between the teeth.", "The sled stood on one long edge: cut there along the whole length until your nail feels no step.", "Knife round the red edges."],
             check=[("Sled on a flat table, on the edge it was printed on. Try a bank card under it.", "The card does not go under.", "Do not bend it. Wash the plate, print only the sled again."),
-                   ("Second steel bearing into the back of the big gear. Gear axle through both.", "In by hand. The gear turns one way only.", "Scrape, look at the rib. Not solved: stop. **This is the brake that holds the springs later.**"),
+                   ("Second key and second steel bearing into the back of the big gear, the same way. Gear axle through both.", "In by hand. The gear turns one way only.", "Scrape, look at the rib. Not solved: stop. **This is the brake that holds the springs later.**"),
                    ("Extension onto the launch sleeve, crank onto the extension.", "On and off by hand.", "Clean the corners."),
                    ("Both gears flat on the table, teeth in teeth, once round.", "They rattle a tiny bit, nothing sticks.", "Look for skirt between the teeth.")],
             build=["Look at the open side with the bearing, hold the gear still, turn the inner ring.", "**Drive gear: it grips clockwise.**", "**Big gear: it grips counter-clockwise.**", "Wrong way round? Bearing out, turn it over, in again.",
@@ -97,7 +97,7 @@ T = dict(
                    ("Square lugs of the rail into both side plates.", "In until the plate lies flat.", "Scrape the square holes."),
                    ("Red bar from the left through both windows.", "It goes through, slides back 3 mm and hooks itself.", "Cut off strings.")],
             build=["**4 inserts** into the rail: 2 in the rear end, 2 in the LEFT side. Iron at 220 C, slowly, straight, level.",
-                   "Right side plate upright between two equal piles of books.",
+                   "Right side plate upright between two equal piles of books. **From here on somebody holds both gears against it until the left plate is on.** This is the hardest evening: take your time.",
                    "Rail against its flat side, lugs in the holes, **2 screws** from outside.",
                    "Big gear up into its slot, bearing towards the right plate. Axle in from outside, **2 screws: never leave these out.**",
                    "Drive gear up a little further back, bearing towards the right plate, then forward into the teeth. Sleeve in from outside. Turn the big gear: its long gap without teeth looks up.",
@@ -111,12 +111,13 @@ T = dict(
                    ("Bumpers onto the square pegs of the two ears.", "On with a firm push.", "Clean the pegs."),
                    ("A pin through the slots at the front of the rail, then through the fork of the yoke.", "In and out by hand. Put the pins away.", "Cut off strings."),
                    ("Dummy dart into the half pipe.", "Lies flat, comes out when you lift it.", "Cut off strings.")],
-            build=["**6 inserts:** 2 in the LEFT side of the front rail, 4 under the yoke.", "Left plate off. Front rail into the right plate, **2 screws**. Left plate on again, now also **2 screws** into the front rail.",
+            build=["**6 inserts:** 2 in the LEFT side of the front rail, 4 under the yoke.", "Right plate between the two piles of books again, **one more pile under the front** until the winch is on. Left plate off, somebody holds both gears.",
+                   "**Turn the gap of the big gear up.** Hold the front rail 1 cm to the left of the right plate, lower it **from above** over the big gear, push it to the right until its lugs are in, **2 screws**. Left plate on, now also **2 screws** into the front rail.",
                    "Bumpers onto the ears, **1 screw each**. Yoke onto the sled, **4 screws** from below. Thin vaseline under the sled.",
                    "Gap of the big gear up. Sled in from the REAR, round nose first, teeth down, to the front. Tape it there.",
                    "Tape the line to the drum. Square blocks with vaseline into the WINCH. Winch onto the rear end, six sided end to the RIGHT, **2 screws**. Tape off.",
                    "Extension and crank on, **1 screw each**. Keep a hand on the launcher, it has no deck yet."],
-            test=["The sled slides down by its own weight. Tight at the joint: loosen all 8 side screws, move it, tighten evenly.", "Crank counter-clockwise: the sled goes back. Let go half way: **nothing moves.**", "Turn on: the sled comes free. Ten times.",
+            test=["The sled slides down by its own weight. Tight at the joint: loosen all 8 side screws, move it, tighten evenly.", "Crank counter-clockwise: the sled goes back. Let go half way: **nothing moves.**", "Turn on: the sled comes free and stays at the rear. **Push it to the front with your hand**, then again. Ten times.",
                   "Yoke between the two lines: red bar into the window **just in front of the yoke**. No free window: no hand goes near."],
             pics=["mark"], black="the yoke"),
     p2=dict(title="The big deck tile", screws=2, inserts=2,
@@ -158,7 +159,7 @@ CSS = """@page{size:A4;margin:0}*{box-sizing:border-box}body{font:12pt/1.32 "Lib
 .l{padding-right:16mm}.r{padding-left:16mm}h1{font-size:22pt;line-height:1.12;margin:0 0 1.5mm}h2{font-size:14.5pt;margin:3.5mm 0 1mm;border-top:1.5pt solid #000;padding-top:2mm}p{margin:0 0 1.6mm}
 .f{font-weight:bold;overflow-wrap:anywhere}.n{position:absolute;bottom:6mm;left:14mm;right:14mm;font-size:9pt;display:flex;justify-content:space-between}
 ol,ul{margin:0;padding-left:6.5mm}li{margin:0 0 1.3mm}.two{display:grid;grid-template-columns:1fr 1fr;gap:5mm;align-items:end}.two img{width:100%;max-height:84mm;object-fit:contain}.two p{font-size:10pt;text-align:center;margin:1mm 0 0}
-.big{display:block;margin:0 auto;max-width:100%;max-height:106mm;object-fit:contain}.t2{display:grid;grid-template-columns:1fr 84mm;gap:5mm;align-items:start}.t2 img{width:100%;max-height:70mm;object-fit:contain}
+.big{display:block;margin:0 auto;max-width:100%;max-height:106mm;object-fit:contain}.small{max-height:76mm}.t2{display:grid;grid-template-columns:1fr 84mm;gap:5mm;align-items:start}.t2 img{width:100%;max-height:70mm;object-fit:contain}
 table{border-collapse:collapse;width:100%}td,th{border:.8pt solid #000;padding:1.3mm 1.8mm;vertical-align:top;text-align:left}.c{font-size:11pt;line-height:1.25}.c td:first-child{width:7mm;padding:1.6mm}
 .k{display:inline-block;width:4mm;height:4mm;border:1.3pt solid #000}.w{border:2pt solid #000;padding:2.4mm 3mm;margin:2.5mm 0}.s{display:flex;gap:3mm}.s div{flex:1;text-align:center;font-size:10pt}.s img{width:100%;height:32mm;object-fit:contain}
 .first{display:flex;gap:6mm;font-size:12pt;margin:0 0 2mm}.first b{white-space:nowrap}"""
@@ -212,6 +213,7 @@ def plates():
               "<p class=w><b>No spring goes on in this book. No motor, no battery.</b></p>"
               f"<table><tr><th></th><th>No.</th><th>File, in the folder ready</th><th>Time</th><th>Weight</th><th>Page</th></tr>{row}</table>"
               f"<p style='margin-top:2.5mm'><b>Print in this order, not by the numbers in the names.</b> {hours:.0f} hours in all. How to open a file: HOW_TO_OPEN_AND_PRINT.</p>"
+              "<p><b>Before each plate:</b> is there more plastic on the roll than the weight in the table, plus 100 g? No: take a full roll. Look at the print after one hour.</p>"
               "<div class=s style='margin:3mm 0'>" + "".join(f"<div>{img(P('n', k))}after plate {i}</div>" for k, i in small) + "</div>"
               "<h2>Three rules</h2><ol><li>The next plate starts only when all boxes of the last one are ticked.</li><li><b>Stop</b> means: do not print on. Photo of the two parts with a ruler beside them, into the chat.</li>"
               "<li>Left, right, front, rear: as you see it standing behind the launcher, looking the way the dart flies. The crank is on the left.</li></ol>")]
@@ -242,7 +244,7 @@ def plates():
         top = STAGE("3_winch_by_hand", "explode.jpg") if k == "soft" else P("b", k)
         extra = [dict(bench=STAGE("3_winch_by_hand", "bench.jpg"), mark=STAGE("4_launcher", "mark.jpg"), feet=STAGE("4_launcher", "feet.jpg"))[q] for q in t.get("pics", [])]
         tests = "<ol>" + "".join(f"<li>{x(fill(q))}</li>" for q in t["test"]) + "</ol>"
-        pages.append(("r", f"<h1>{i}. Build and test</h1>{img(top, 'big')}<h2>Build{': ' + ', '.join(need) if need else ''}</h2><ol>" + "".join(f"<li>{x(fill(q))}</li>" for q in t["build"]) + "</ol>"
+        pages.append(("r", f"<h1>{i}. Build and test</h1>{img(top, 'big small' if k == 'p5' else 'big')}<h2>Build{': ' + ', '.join(need) if need else ''}</h2><ol>" + "".join(f"<li>{x(fill(q))}</li>" for q in t["build"]) + "</ol>"
                       f"<h2>Test</h2>" + (f"<div class=t2><div>{tests}</div>{img(extra[0])}</div>" if extra else tests)
                       + (f"<p style='margin-top:2mm;font-size:10.5pt'>Comes again in strong black plastic before the first spring: {t['black']}.</p>" if t["black"] else "")))
     assert not re.search("[\u2013\u2014]", "".join(b for _, b in pages)), "no long dashes"

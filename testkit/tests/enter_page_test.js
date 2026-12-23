@@ -115,7 +115,7 @@ const csvRows = f => { const [h, ...l] = fs.readFileSync(f, "utf8").trim().split
   await p.tap("#nav_copy"); await p.selectOption("#whatsel", "text"); const words = await p.inputValue("#out"); assert(!/undefined|NaN|\[object|null/.test(words)); if (SHOTS) fs.writeFileSync(path.join(SHOTS, "logbook_all.txt"), words); await ctx.close();
 
   /* 5. a browser that keeps nothing still works and says so */
-  [ctx, p] = await phone(); await p.addInitScript(() => Object.defineProperty(window, "localStorage", { get() { throw new Error("no"); } }));
+  [ctx, p] = await phone(); await p.addInitScript(() => ["localStorage", "indexedDB"].forEach(k => Object.defineProperty(window, k, { get() { throw new Error("no"); } })));
   await p.goto(PAGE); assert.match(await txt("#notkept"), /cannot keep anything here/); await fits("no storage"); await shot("no_storage");
   assert.deepStrictEqual(errs, []);
   await b.close(); fs.rmSync(TMP, { recursive: true, force: true }); console.log("enter.html, all tests on a narrow phone: all good.");

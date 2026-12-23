@@ -1,4 +1,4 @@
-"""The exact replacement sentences. python replace_texts.py -> checks that every OLD stands exactly once in its file, writes REPLACE_TEXTS.md.
+"""HISTORY: done on 23 Dec, do not run again (see the status line in REPLACE_TEXTS.md). The exact replacement sentences. python replace_texts.py -> checks that every OLD stands exactly once in its file, writes REPLACE_TEXTS.md.
 python replace_texts.py --apply -> puts them in (for whoever owns those files; run once)."""
 import os, sys
 H = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(H + "/../../..")

@@ -223,6 +223,8 @@ jobs:
             docs/learn
             docs/next_version/anchor_tests
             docs/next_version/drill_bite
+            docs/next_version/one_scoop
+            docs/next_version/which_ground
             docs/report
             docs/rover
             docs/safety
@@ -230,6 +232,7 @@ jobs:
             firmware
             kedge/pack_v37
             kedge/pack_v38
+            kedge/pack_v39
             kedge/phys37
             testkit
           persist-credentials: false
@@ -245,6 +248,7 @@ jobs:
       - run: pip install -q pypdf==7.4.2      # reads the student's sheets, test_student_set.py
       - run: python3 -m pytest -q docs/build --deselect=docs/build/test_wire_guide_launcher.py::test_the_file_is_up_to_date
       - run: node testkit/tests/enter_sums_test.js
+      - run: node docs/build/fix_it/test_tree.js
       - run: node docs/learn/practice/test.js
 
   browser:
@@ -290,6 +294,8 @@ jobs:
             /base/physics/
             /base/spec/
             /base/tools/
+            /docs/next_version/soil_hardness/
+            /docs/review/attack_dart/evidence/
             *.md
           sparse-checkout-cone-mode: false
           persist-credentials: false

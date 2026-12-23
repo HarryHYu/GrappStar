@@ -1,4 +1,4 @@
-# KEDGE dart wiring (firmware v4.7, dart v37)
+# KEDGE dart wiring (firmware v4.8, dart v37)
 
 This sheet is the pin map and the checks. The soldering itself, joint by joint with a picture of every pad, is in
 `docs/build/ELECTRONICS_BUILD.md` section 4. The wire list is `kedge/pack_v38/wire_cut_list.csv`: 48 wires, 47 of them laid
@@ -21,7 +21,7 @@ camera's three (20 to 22) may stay out.
 
 ## Pins
 
-Pin map (firmware v4.7, dart v37):
+Pin map (firmware v4.8, dart v37):
 
 | XIAO pin | Goes to | What it drives |
 |---|---|---|

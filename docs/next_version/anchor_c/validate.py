@@ -52,10 +52,10 @@ def fit(seconds=45,seed=1):
     from multiprocessing import Pool
     import time
     rng=np.random.default_rng(seed); N=len(cases()); t0=time.time()
-    lo=np.log([.2,1.5,1,.05,.2]);hi=np.log([1.5,6,2,.4,1.5]); best=[]; P=[np.log(PAR)]+[rng.uniform(lo,hi) for _ in range(79)]; w=.3; n=0
+    lo=np.log([.2,1.5,1,.05,.2]);hi=np.log([1.5,6,2,.4,1.5]); best=[]; P=[np.log(PAR[:5])]+[rng.uniform(lo,hi) for _ in range(79)]; w=.3; n=0
     with Pool(4) as p:
         while time.time()-t0<seconds:
-            R=p.map(one,[(j,tuple(np.exp(q))) for q in P for j in range(N)],chunksize=3); n+=len(P)
+            R=p.map(one,[(j,(*np.exp(q),PAR[5])) for q in P for j in range(N)],chunksize=3); n+=len(P)
             best+=[(score(R[i*N:(i+1)*N]),i+n,P[i],R[i*N:(i+1)*N]) for i in range(len(P))]
             best=sorted(best,key=lambda b:b[:2])[:8]
             P=[np.clip(best[rng.integers(len(best))][2]+rng.normal(size=5)*w*(hi-lo),lo,hi) for _ in range(40)]; w=max(w*.8,.02)

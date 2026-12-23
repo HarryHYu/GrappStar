@@ -1,4 +1,4 @@
-"""Anchor C as drawn (middle and large) with the hardness from the books.  python old_c.py"""
+"""Anchor C as drawn (middle and large) with the published hardness of garden soils.  python old_c.py"""
 from shape import *
 def q(x): w,nm,i=x; a=design.ours(cad.SIZES[w]); r=design.pull(a,soilC(nm,i),1.2,stop=150.); return min(r['T'][r['pull']>=.6].max(),150)
 if __name__=='__main__':

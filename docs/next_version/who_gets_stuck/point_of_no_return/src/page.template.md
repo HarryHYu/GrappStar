@@ -4,7 +4,7 @@
 
 ## 1. The answer in short
 
-- **We do not know the number yet, but it is about one turn, not ten.** For a motor that can push 0.3 times the weight:
+- **We do not know the number yet, but by our sums it is about one turn or less, not ten.** For a motor that can push 0.3 times the weight:
 
 | Wheel | Point of no return, best guess of sum 2 | Range of sum 2 | Sum 1 |
 |---|---|---|---|

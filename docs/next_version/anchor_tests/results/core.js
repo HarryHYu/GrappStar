@@ -2,14 +2,16 @@
 // Changed a rule in analyse.py? Change it here too: the test finds every difference.
 const G = 9.81, ENOUGH = 5;
 const PIECES = {"thick stick": "thick_stick", "long screw": "long_screw", "wide screw": "wide_screw", "thin stick": "thin_stick", "dart's drill": "dart_drill", "plate": "plate", "flat plough": "flat_plough", "folded plough": "folded_plough"};
-const ALL = {...PIECES, "light scoop": "light_scoop"};      // a ninth piece of another team, judged like a plough
+// more pieces of other teams (scoops: they dig in or skate) and their stop numbers come from ../analyse.py and its prediction files, through build.py
+const SET = typeof PAGE_SET !== "undefined" ? PAGE_SET : JSON.parse(require("fs").readFileSync(__dirname + "/pieces.json"));
+const ALL = SET.all, scoop = n => n in SET.scoops;
 const SOILS = {"dry sand": "sand_dry", "damp sand": "sand_damp", "dug bed": "bed_dug", "settled soil": "loam_settled", "firm lawn": "lawn_hard"};
 const ENDS = ["out", "limit", "broke", "stone"], COLUMNS = ["soil", "round", "piece", "kg_first_5cm", "kg_60_to_120cm", "end", "note"];
 const PAIRS = [["long screw", "wide screw"], ["long screw", "thick stick"], ["dart's drill", "thin stick"], ["thick stick", "thin stick"]];
 const ASK_FIRST = [1, 0, 2, 3];                      // which pair the picture and the sentences speak of, if you choose none
-const STOP = {"thick stick": 15, "long screw": 15, "wide screw": 15, "thin stick": 5, "dart's drill": 5, "plate": 15, "flat plough": 15, "folded plough": 15, "light scoop": 10};
+const STOP = {"thick stick": 15, "long screw": 15, "wide screw": 15, "thin stick": 5, "dart's drill": 5, "plate": 15, "flat plough": 15, "folded plough": 15, ...SET.scoops};
 const SAME_STOP = {"dart's drill/thin stick": 5};
-const late = n => n.includes("plough") || n === "light scoop";
+const late = n => SET.late.includes(n);
 const T975 = [0, 12.71, 4.303, 3.182, 2.776, 2.571, 2.447, 2.365, 2.306, 2.262, 2.228, 2.201, 2.179, 2.160, 2.145, 2.131, 2.120, 2.110, 2.101, 2.093, 2.086, 2.080, 2.074, 2.069, 2.064, 2.060, 2.056, 2.052, 2.048, 2.045, 2.042];
 const good = p => p.end === "out" || p.end === "limit";
 // two places like Python: an exact half goes to the even digit
@@ -72,7 +74,8 @@ function report(pulls, P, invented) {
     for (const n in ALL) { const mine = here.filter(p => p.piece === n), g = mine.filter(good); if (!mine.length) continue;
       const q = P.pieces[ALL[n]][SOILS[s]], lim = g.filter(p => p.end === "limit").length, left = mine.length - g.length, k = g.map(p => p.kg);
       const val = k.length ? `middle ${f2(median(k))} kg (${f2(Math.min(...k))} to ${f2(Math.max(...k))}), ${k.length} pulls${late(n) ? " after 60 cm of dragging" : ""}` : "no good pull";
-      o.push(`  ${n}: ${val}${lim ? `, ${lim} ended at the limit` : ""}${left ? `, ${left} left out (broke or stone)` : ""}. Predicted ${f2(q.best / G)} (${f2(q.low / G)} to ${f2(q.high / G)}). ${verdict(g, q)}.`); }
+      o.push(`  ${n}: ${val}${lim ? `, ${lim} ended at the limit` : ""}${left ? `, ${left} left out (broke or stone)` : ""}. Predicted ${f2(q.best / G)} (${f2(q.low / G)} to ${f2(q.high / G)}). ${verdict(g, q)}.`);
+      if (scoop(n) && g.length) o.push(`    ${n}, every pull in kg: ${k.sort((x, y) => x - y).map(f2).join(", ")}. It digs in or it skates: if these fall into two groups, the middle one says little.`); }
     for (const a of ["flat plough", "folded plough"]) for (const b of ["long screw", "plate"]) { const X = [a, b].map(n => here.filter(p => p.piece === n && good(p))); if (Math.min(X[0].length, X[1].length) < ENOUGH) continue; const m = (x, k) => f2(median(x.map(p => p[k] || 0)));
       o.push(`  ${a} against ${b}, both numbers: first 5 cm ${m(X[0], "first")} against ${m(X[1], "first")} kg, after 60 cm ${m(X[0], "late")} against ${m(X[1], "late")} kg (0 = it had come out). Say both, never only one.`); }
     for (const [a, b] of PAIRS) { const c = compare(here, a, b); if (!("ratio" in c)) continue; const q = P.ratios[`${PIECES[a]}/${PIECES[b]}`][SOILS[s]];
@@ -94,7 +97,7 @@ function model(pulls, P, invented, soil, pair) {
   } else if (!pair && !c.rounds && !c.lost) {                      // nothing was pulled as a pair: say the middles, compare nothing
     const m = rows.filter(r => r.middle);
     S.push(m.length ? `In ${soil}, pulled level, the middle pulls were: ${m.map(r => `${r.piece} ${r.middle} kg (${r.pulls} pulls)`).join(", ")}.` : `In ${soil} no piece has ${ENOUGH} pulls yet.`);
-    S.push("None of the four planned pairs was pulled, so there is no verdict on which one holds more.");
+    S.push("None of the four planned pairs was pulled, so there is no verdict on which one holds more." + (m.some(r => scoop(r.piece)) ? " A scoop digs in or skates: look at the dots, not only at the middle." : ""));
   } else {
     S.push(`In ${soil} there are ${c.rounds} complete rounds of ${a} and ${b} so far${c.lost ? `, and ${c.lost} that ended at a stop number` : ""}.`);
     S.push(`That is too few to say which one holds more: under ${ENOUGH} rounds there is no verdict.`);
@@ -124,7 +127,7 @@ function svg(M, size) {
     r.dots.forEach((d, k) => { const x = X(+d[0]), yy = c + b * .27 * ((k % 3) - 1), s = F * .26; o.push(d[1] === "limit" ? `<path d="M${(x - s * .8).toFixed(1)} ${(yy - s).toFixed(1)}l${s * 1.8} ${s}l${-s * 1.8} ${s}z" fill="#ffffff" stroke="${BLUE}" stroke-width="3"/>` : `<circle cx="${x.toFixed(1)}" cy="${yy.toFixed(1)}" r="${s}" fill="${BLUE}" stroke="#ffffff" stroke-width="2.5"/>`); });
     if (r.middle) o.push(`<path d="M${X(+r.middle).toFixed(1)} ${(c - b * .78).toFixed(1)}v${(b * 1.56).toFixed(1)}" stroke="${INK}" stroke-width="${F * .16}"/>`);
     const n = `${r.pulls} pull${r.pulls === 1 ? "" : "s"}`; if (narrow) { T(x0, c - b * .5 - F * .75, r.piece, "start", F, INK, 700); T(x1, c - b * .5 - F * .75, `${r.label}, ${n}`, "end", F * .85, SOFT); } else { T(x0 - F * .7, c + F * .35, r.piece, "end", F, INK, 700); T(x1 + F * .5, c - F * .1, r.label, "start", F * .85); T(x1 + F * .5, c + F * .95, n, "start", F * .75, SOFT); } });
-  T((x0 + x1) / 2, y1 + 2.5 * F, M.rows.some(r => late(r.piece)) ? (M.rows.some(r => r.piece === "light scoop") ? "kg in the first 5 cm, ploughs and scoop after 60 cm of dragging" : "kg in the first 5 cm, ploughs after 60 cm of dragging") : "highest pull in the first 5 cm, kg", "middle", F * .85, SOFT);
+  T((x0 + x1) / 2, y1 + 2.5 * F, M.rows.some(r => late(r.piece)) ? (M.rows.some(r => scoop(r.piece)) ? "kg in the first 5 cm, ploughs and scoop after 60 cm of dragging" : "kg in the first 5 cm, ploughs after 60 cm of dragging") : "highest pull in the first 5 cm, kg", "middle", F * .85, SOFT);
   T(40, H - 1.1 * F, M.line, "start", narrow ? F * .84 : F, INK, 700);
   if (M.invented) o.push(`<text x="${W / 2}" y="${(y0 + y1) / 2}" font-size="${F * 3.4}" fill="#b3261e" fill-opacity=".2" font-weight="700" text-anchor="middle" transform="rotate(-18 ${W / 2} ${(y0 + y1) / 2})">INVENTED</text>`);
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" font-family="Arial, Liberation Sans, sans-serif" role="img" aria-label="${esc(M.line)}">${o.join("")}</svg>`;

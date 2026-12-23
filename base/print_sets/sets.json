@@ -20,8 +20,8 @@
    "file": "1_launcher_by_hand_PLA_2_of_7.3mf",
    "material": "PLA",
    "brim": false,
-   "time_h": 10.2,
-   "grams": 564.5,
+   "time_h": 10.19,
+   "grams": 564.1,
    "parts": [
     "frame_deck_1"
    ]
@@ -58,8 +58,8 @@
    "file": "1_launcher_by_hand_PLA_5_of_7_with_brim.3mf",
    "material": "PLA",
    "brim": true,
-   "time_h": 15.51,
-   "grams": 567.2,
+   "time_h": 15.5,
+   "grams": 566.8,
    "parts": [
     "frame_deck_2",
     "launch_carriage_yoke",

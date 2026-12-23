@@ -16,7 +16,7 @@ const FADE = .05;
 
 const film = $('.film'), canvas = $('canvas', film), chaps = $$('.chaps>li', film), caps = chaps.map(c => $('.cap', c)), last = chaps.length - 1;
 const gauge = $('.gauge', film), end = $('.end', film);
-let stage = null, whole = false, spots = [], vh = 1, now = -1, place = 0;
+let stage = null, whole = false, spots = [], vh = 1, now = -1, place = 0, names = null;
 const upright = matchMedia('(max-aspect-ratio:10/11)');
 
 const flat = () => {
@@ -113,6 +113,7 @@ const update = () => {
     });
   }
   if (!whole) live();
+  names?.();                 // the words have moved: which names of parts may stand beside them now
 };
 const ask = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
 
@@ -168,7 +169,8 @@ else {
   const say = $('.wait', film);
   const begin = async () => {
     film.classList.add('loading');
-    stage = await startStage(canvas, { fail: flat, early: true, onFrame: frame, onLabel: nameTags($('.labels', film), canvas, free),
+    names = nameTags($('.labels', film), canvas, free);
+    stage = await startStage(canvas, { fail: flat, early: true, onFrame: frame, onLabel: names,
       onProgress: p => { film.style.setProperty('--l', p); say.textContent = `The 3D film is loading: ${Math.round(p * 100)} %`; } });
     if (!stage) return;
     measure();

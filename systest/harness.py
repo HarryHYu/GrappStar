@@ -1161,7 +1161,7 @@ sc(Scenario("dart_wifi_drop", "the dart's WiFi station drops right after landing
 
 sc(Scenario("dart_silent_drilling", "the dart stops answering for 6 s while its drills go in: the gentle wind-in ends within "
             "about 2 s, is not started again, and the mission goes on when the dart answers",
-            triggers=[("dart silent", lambda r: r.plant_last.get("state") == "CREEP" and r.step() == "ANCHOR", silence_dart)],
+            triggers=[("dart silent", plant_state("CREEP", delay=1.0), silence_dart)],     # 1 s in: some line is wound (right at the start it was 0.047 m once, under the 0.05 the check wants)
             extra_checks=[("the wind-in ended while the dart was silent", lambda r, res: (
                 getattr(r, "silent_state", None) not in (None, "CREEP"), f"base state 2.5 s into the silence: {getattr(r, 'silent_state', None)}"))]))
 

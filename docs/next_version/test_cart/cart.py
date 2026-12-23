@@ -24,6 +24,7 @@ def deck():
         p = p.difference(Point(*a).buffer(AX/2+.15, 48)).difference(affinity.translate(ear_hole(sx), *q))
         for sy in (-1, 1): o.append(up_y(p, *sorted((sy*HALF, sy*(HALF-EAR)))))
     o += [up_y(unary_union([Point(*TIE).buffer(10), rect(TIE[0]-10, TIE[1], LONG/2, TOP-1), Polygon([(TIE[0]-9, TIE[1]-4), (TIE[0], TIE[1]), (LONG/2-1, TOP-1), (62, TOP-1), (66, BELLY)])]), -5, 5), box(0, LONG/2-1, -2, 2, BELLY, TOP-1)]      # eye for the cord on a spine that runs back to the middle rib
+    o.append(up_y(unary_union([Point(LONG/2-4, 51).buffer(4, 24), rect(LONG/2-8, 51, LONG/2, TOP-1)]), 4, 20))      # round lip for the line of the hand winch, lowest point 47 mm above the ground
     h = []
     for sx in (-1, 1): h += [up_y(affinity.translate(Point(0, 0).buffer(AX/2+.15, 48), sx*XA, R), *y) for y in ((74, 99), (-99, -74))]+[ up_y(affinity.translate(ear_hole(sx), sx*(XA-PR), R), 74, 99), up_y(affinity.translate(ear_hole(sx), sx*(XA-PR), R), -99, -74)]
     c = h+[hole(4, (TIE[0], -20, TIE[1]), (TIE[0], 20, TIE[1]))]
@@ -32,7 +33,6 @@ def deck():
             for s in (-1, 1): c += [box(x0, x1, *sorted((s*6, s*36)), TOP-T-1, TOP+1), box(x0, x1, *sorted((s*52, s*77)), TOP-T-1, TOP+1)]
     for sx in (-1, 1):
         for sy in (-1, 1): x, y = sx*XA, sy*(HALF-EAR/2); c += [cyl(1.7, R-14, R-3, x, y), cyl(3.2, R-14, R-11+1.6, x, y)]
-    c += [cyl(1.3, TOP-T-1, TOP+1, x, y) for x in (XA+6, XA-10) for y in (-44, 44)]                                   # holes for a guide of the winch's line
     W_ = [(-63, y) for y in (-40, -20, 20, 40)]                                                                        # four screws of the winch's foot, 6 mm of plastic
     return cut(add(cut(add(*o), *c), box(-69, -57, -40, 40, TOP-T, TOP), *[cyl(5, TOP-7, TOP, x, y) for x, y in W_]), *[cyl(1.3, TOP-9, TOP+1, x, y) for x, y in W_])
 def wheel():
@@ -88,4 +88,4 @@ def check():
 if __name__ == "__main__":
     P = printed(); g = {k: m.volume*RHO for k, m in P.items()}; tot = sum(g[k]*COUNT[k] for k in g)
     for k, m in P.items(): m.export(f"{HERE}/stl/{k}.stl"); print(f"{k:6} x{COUNT[k]} {g[k]:6.1f} g {np.round(m.extents,1)} closed {m.is_watertight} pieces {len(m.split(only_watertight=False))}")
-    b, n = check(); print(f"all {tot:.0f} g. pairs {n}, overlaps {b}. belly {BELLY:.1f} mm, deck top {TOP:.0f}, axle {R:.1f}, long {BASE+D:.0f}, wide {2*(HALF+.8+HUBH+4.9):.0f}"); json.dump(dict(grams=round(tot, 1), each={k: round(float(v), 1) for k, v in g.items()}, overlaps=b, pairs=n), open(HERE+"/cart.json", "w"), indent=1)
+    b, n = check(); print(f"all {tot:.0f} g. pairs {n}, overlaps {b}. belly {BELLY:.1f} mm, deck top {TOP:.0f}, axle {R:.1f}, long {BASE+D:.0f}, wide {2*(HALF+.8+HUBH+4.9):.0f}"); json.dump(dict(wheel_cm=D/10, wheel_width_cm=WW/10, grams=round(tot, 1), each={k: round(float(v), 1) for k, v in g.items()}, overlaps=b, pairs=n), open(HERE+"/cart.json", "w"), indent=1)

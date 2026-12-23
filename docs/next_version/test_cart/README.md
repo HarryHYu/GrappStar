@@ -23,9 +23,9 @@ Bambu Studio 2.9.2.65, PLA, layers 0.28 mm, 4 walls, 100 % full, no supports, no
 
 | File | Time | Plastic |
 |---|---|---|
-| `cart_1_deck_PLA.3mf` | 3.61 h | 135 g |
+| `cart_1_deck_PLA.3mf` | 3.63 h | 136 g |
 | `cart_2_wheels_PLA.3mf` | 4.35 h | 165 g |
-| **Together** | **7.96 h** | **301 g** |
+| **Together** | **7.98 h** | **302 g** |
 
 ![Parts](img/parts.png)
 
@@ -38,14 +38,14 @@ PLA is taken as 50 MPa along its layers and 25 across them. Both are guesses on 
 | Axle, 5 kg with a jerk of 3, only two wheels carry | 4.9 MPa | 10 |
 | Spoke, the same | 1.8 MPa | 28 |
 | **Wheel rim between two spokes, the same** | 29 MPa | **1.7** |
-| Deck, 5 kg with a jerk of 3, along the layers / across | 30 / 15 MPa | 1.7 / 1.7 |
+| Deck, 5 kg with a jerk of 3, along the layers / across | 34 / 15 MPa | **1.5** / 1.7 |
 | Locking pin, pull of 70 N held by **one** wheel | 8.1 MPa | 6 |
 | Spoke that carries the pin, the same | 8.3 MPa | 6 |
-| Eye for the cord, 15 kg on the scale, along the layers / across | 13 / 10 MPa | 3.8 / 2.5 |
+| Eye for the cord, 15 kg on the scale, along the layers / across | 13 / 9 MPa | 3.8 / 2.8 |
 
-The deck and the eye come from `deck_fe.py`, the rest from hand sums in `strength.py`. The rim is the weakest part. It is fine for the test, not for dropping the loaded cart.
+The deck and the eye come from `deck_fe.py`, the rest from hand sums in `strength.py`. The deck and the rim are the weakest parts. They are fine for the test, not for dropping the loaded cart.
 
-**Does it tip over?** With a level pull at the eye on hard ground the rear wheels lift at 3.9 kg on the scale (cart of 2 kg), 5.9 kg (3 kg) and 9.8 kg (5 kg). The pull of 70 N, 7.1 kg, is held by the 5 kg cart and **not** by the lighter ones. On hard ground locked wheels should slide before that, at about the weight of the cart. Dug in to the axles, the 5 kg cart should lift only at about 180 N, more than the 15 kg stop. That number rests on a guess of where the sand pushes. A 2 kg cart could lift at about 7 kg. Sideways the 5 kg cart falls on a slope of about 38 degrees.
+**Does it tip over?** With a level pull at the eye on hard ground the rear wheels lift at 3.9 kg on the scale (cart of 2 kg), 5.9 kg (3 kg) and 9.8 kg (5 kg). The pull of 70 N, 7.1 kg, is held by the 5 kg cart and **not** by the lighter ones. On hard ground locked wheels should slide before that, at about the weight of the cart. Dug in to the axles, the 5 kg cart should lift only at about 180 N, more than the 15 kg stop. That number rests on a guess of where the sand pushes. A 2 kg cart could lift at about 7 kg. **So stop earlier: 3.5, 5.5 and 9 kg on hard ground (2, 3, 5 kg cart), 6 kg for the 2 kg cart in sand.** Sideways the 5 kg cart falls on a slope of about 38 degrees.
 
 ## What is weak
 
@@ -56,7 +56,7 @@ The deck and the eye come from `deck_fe.py`, the rest from hand sums in `strengt
 
 ## With the hand winch
 
-Four holes for M3 x 8 screws are ready in the deck, 63 mm behind the middle, 20 and 40 mm to each side, with 6 mm of plastic under them. Four more holes near the front edge (88 and 104 mm ahead of the middle, 44 mm to each side) can carry a guide for the line, but the deck is only 2 mm thick there. With the crank on the left, leave out the left front pin: its lever stands in the way of the crank. The winch and the bottles do not fit on the deck together.
+Four holes for M3 x 8 screws are ready in the deck, 63 mm behind the middle, 20 and 40 mm to each side, with 6 mm of plastic under them. The line goes down through the left front window and out under the front edge, over a round lip (4 mm radius, 47 mm above the ground). With the winch 12 mm left of the middle its crank passes all locking pins, checked by the winch's own program. The winch and the bottles do not fit on the deck together: sand bags give about 3 to 3.5 kg, 5 kg with the winch is not solved.
 
 ## Files
 

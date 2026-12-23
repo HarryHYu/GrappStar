@@ -87,12 +87,12 @@ EB = `docs/build/ELECTRONICS_BUILD.md`, SY = `docs/build/SYSTEM_ELECTRICAL.md`. 
 | ON plug in the charge socket | **burns** | finding 1, sheet step 2 |
 | One cell reversed | pack reads about 0 V | cell voltages, step 5 |
 | Both cells reversed | minus sign; kills the 5 V board if the plug goes in | same, before the plug |
-| Launcher battery reversed | driver burns before the fuse blows | volts at the loose lead, step 7 |
+| Launcher battery reversed | driver burns before the fuse blows | volts at the loose lead, step 10 |
 | 5 V board not set, or in and out swapped | small computer dies | set it alone, step 3 |
 | Diode reversed | dead on battery, fine on USB | diode test, step 3 |
-| Capacitor reversed | can burst | black wire on the striped leg, beep to GND, step 2 |
+| Capacitor reversed | can burst | black wire on the striped leg, step 2; beep to GND, step 6 |
 | Driver board turned round | battery on logic pads | the two square pads point to the tail; beep test, step 4 |
-| Mirror image on the launcher driver's underside | short piece of wire joins the wrong pins | GND joint beeps to B-; step 6 |
+| Mirror image on the launcher driver's underside | short piece of wire joins the wrong pins | GND joint beeps to B-, R_EN not to L_EN; step 7 |
 | LEFT and RIGHT drill | one screws in, one out | eyes, first slow run |
 | Current sensor's plus and minus | program says `MISSING` | first power |
 | Motor colours | turns the wrong way | key test; the meter cannot find this |

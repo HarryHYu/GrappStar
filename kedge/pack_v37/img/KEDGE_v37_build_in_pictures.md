@@ -81,6 +81,8 @@ They are the same part. Push them onto the motor's shaft from both sides at the 
 
 The arm onto the round shaft, then its cap (the long finger goes into the empty groove) and one screw. Real build: the two wires first go in from outside through the narrow upright slot, one above the other. From inside pull each one until its pen mark sits at the slot. Then lay the spare loop, solder them on the upper tray's rear small board and test that both drills turn the right way.
 
+**Now the corner test (test build, first round):** turn the drill a little, swing the arm out by hand, back, turn a little more, swing again, once all the way round. If the thread catches at the body's rear corner, file that corner to a slope, as the cleaning sheet shows. In about half of all positions it does catch when the corner is not filed.
+
 ## 16  Lid (test and real)
 
 ![](../../out37/review/build/16.jpg "112 mm")

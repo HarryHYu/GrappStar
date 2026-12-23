@@ -15,3 +15,5 @@ Run with a Python that has trimesh, manifold3d, shapely, matplotlib. Each progra
 | out/build_check_rerun.txt | the team's own `tools.build_check`, run again |
 
 `fat_fit.py` uses coarse layers for tall parts: its small overlaps for the lugs, the shaft in the walls and the round plate at d = 0.05 and 0.10 are false touches from the steps. `fat_fit_fine.py` repeats those with 0.2 mm layers and counts. There "round plate in the outer wall" still includes 8.6 mm3 per 0.05 of plain face contact under its flange, which is not a fit; the lugs' 2.7 mm3 at 0.10 is the point where the gap is exactly used up.
+
+**ATTACK_FIX.md:** `fix/export_shapes.py` and `fix/strength_at_three_errors.py` run in `base/` of helper/launcher-fix; then `fix/blow.py shapes.pkl` and `fix/key_fit.py shapes.pkl`.

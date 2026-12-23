@@ -11,12 +11,14 @@ PAIRS = (("long screw", "wide screw"), ("long screw", "thick stick"), ("dart's d
 # Two numbers for every pull: "first" = highest pull in the first 5 cm, "late" = highest pull between 60 and 120 cm of way (0 = it came out before that).
 # A plough must dig in first: the makers of the 2025 plough dragged it 60 cm before they measured. So ploughs are judged by "late", all others by "first".
 MAIN = {n: "late" if "plough" in n else "first" for n in PIECES}
-# A ninth piece from another team (docs/next_version/anchor_c, its own plate and sheet, stop at 10 kg): judged like a plough. Its prediction stands in prediction_scoop.json.
-ALL = dict(PIECES, **{"light scoop": "light_scoop"}); MAIN["light scoop"] = "late"
+# Two more pieces from another team (docs/next_version/anchor_c, own plates and sheets), judged like a plough. Their predictions stand in their own files, made before any pull.
+SCOOPS = {"light scoop": "prediction_scoop.json", "one scoop": "prediction_one_scoop.json"}      # stop at 10 and 8 kg
+ALL = dict(PIECES, **{n: n.replace(" ", "_") for n in SCOOPS}); MAIN.update({n: "late" for n in SCOOPS})
 def prediction():
-    """both prediction files in one, in newtons"""
-    P = json.load(open(HERE + "/prediction.json")); q = json.load(open(HERE + "/prediction_scoop.json"))["from_60_to_120cm"]
-    P["pieces"]["light_scoop"] = {SOILS[s]: dict(zip(("best", "low", "high"), (x * G for x in v))) for s, v in q.items()}; return P
+    """all prediction files in one, in newtons"""
+    P = json.load(open(HERE + "/prediction.json"))
+    for n, f in SCOOPS.items(): P["pieces"][ALL[n]] = {SOILS[s]: dict(zip(("best", "low", "high"), (x * G for x in v))) for s, v in json.load(open(f"{HERE}/{f}"))["from_60_to_120cm"].items()}
+    return P
 T975 = [0, 12.71, 4.303, 3.182, 2.776, 2.571, 2.447, 2.365, 2.306, 2.262, 2.228, 2.201, 2.179, 2.160, 2.145, 2.131, 2.120, 2.110, 2.101, 2.093, 2.086, 2.080, 2.074, 2.069, 2.064, 2.060, 2.056, 2.052, 2.048, 2.045, 2.042]
 SAME_STOP = {("dart's drill", "thin stick"): 5.0}          # both stop here: with 8 and 5 kg the drill could only lose
 ENOUGH = 5                                                  # fewer pulls than this: no verdict
@@ -81,6 +83,7 @@ def report(pulls, P, invented):
             q = P["pieces"][ALL[n]][SOILS[s]]; lim = sum(p["end"] == "limit" for p in good); left = len(mine) - len(good)
             k = [p["kg"] for p in good]; val = f"middle {st.median(k):.2f} kg ({min(k):.2f} to {max(k):.2f}), {len(k)} pulls{' after 60 cm of dragging' if MAIN[n] == 'late' else ''}" if k else "no good pull"
             o.append(f"  {n}: {val}{f', {lim} ended at the limit' if lim else ''}{f', {left} left out (broke or stone)' if left else ''}. Predicted {q['best'] / G:.2f} ({q['low'] / G:.2f} to {q['high'] / G:.2f}). {verdict(good, q)}.")
+            if n in SCOOPS and good: o.append(f"    {n}, every pull in kg: {', '.join(f'{k:.2f}' for k in sorted(p['kg'] for p in good))}. It digs in or it skates: if these fall into two groups, the middle one says little.")
         for a in ("flat plough", "folded plough"):              # the fair table: both numbers for both
             for b in PLOUGH_AGAINST:
                 X = [[p for p in here if p["piece"] == n and p["end"] in ("out", "limit")] for n in (a, b)]

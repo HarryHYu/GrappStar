@@ -10,7 +10,7 @@
 
 File: `base/print_sets/ready/1_launcher_by_hand_PLA_1_of_7_with_brim.3mf`
 
-Drag it into Bambu Studio. Choose **Open as project**. Change nothing. Slice. It must say about **10 h 40 and 364 g**. Print.
+Drag it into Bambu Studio. Choose **Open as project**. Change nothing. Slice. It must say about **10 h 40 and 364 g**. Is there 100 g more than that on the roll? Print.
 
 Another number: do not print, send a photo of the screen.
 

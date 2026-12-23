@@ -9,6 +9,7 @@ import functools
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 
@@ -153,7 +154,7 @@ SAME = [
     ("line on the drum", r"(\d+) m (?:of the dart's line|\(not more: it would climb)", 2),
     ("longest time it may stay drawn", r"(?:drawn for more|never longer|drawn longer) than (\d+) minutes", 3),
     ("the brake test", r"(?:launcher, for|Brake test,|The) (\d+)[ -]minutes?(?: brake)?(?: test)?\b", 2),
-    ("pull limit of the plastic dart", r"(?:no more than|with|up to|never over|at) (\d) kg(?: at most|\.? \(?(?:on|Enough))", 2),
+    ("pull limit of the plastic dart", r"(?:no more than|with|up to|never over|at) (\d) kg(?: at most|\.? \(?(?:on(?! ordinary)|Enough))", 2),
     ("scale for three springs", r"(\d\.\d) kg (?:or more|on the scale: two)", 2),
     ("stick, how deep", r"(\d{3}) mm deep", 1),
     ("stick, how thick", r"round (?:wooden )?stick,? (?:best )?(\d\d) mm thick", 2),
@@ -249,6 +250,40 @@ def test_the_free_zone_is_the_same_everywhere(f):
     t = text(f)
     assert re.search(r"20 x 10 m|20 by 10|20 m long|20 m free", t), f
     assert not re.search(r"15 x 10|15 by 10|15 m long|15 m free|on a hard floor with three springs", t), f
+
+
+def test_the_front_rail_goes_in_from_above():
+    """Measured in the print meshes: straight from the left it hits the big gear. 1 cm to the left and then down is free only while the gap of the gear looks up."""
+    t = " ".join(text("base/print_sets/BOOK_1_launcher_by_hand.pdf").split())
+    step = t[t.index("Turn the gap of the big gear up"):][:260]
+    assert "1 cm to the left" in step and "from above" in step, step
+    assert "more plastic on the roll" in t and "Push it to the front with your hand" in t
+
+
+def test_as_many_motor_photos_on_both_sheets():
+    for f in ("docs/build/TODAY.pdf", "base/stages/0_measuring_card/0_measuring_card.pdf"):
+        t = " ".join(text(f).split())
+        assert re.search(r"four (motor )?photos", t) and "lifts out easily, a fifth" in t, f
+
+
+def test_today_asks_for_the_same_drill_test():
+    a, b = (" ".join(text(f).split()) for f in ("docs/build/TODAY.pdf", "docs/next_version/drill_bite/BITE_TEST.pdf"))
+    for w in ("40 turns", "ast 2 cm and still going", "150 g", "20 minutes", "ever push harder than 1 kg"):
+        assert w in a and w in b, w
+
+
+def test_the_help_page_still_says_what_the_sheets_say():
+    """docs/build/fix_it: every answer names the words of the sheet it stands on. Sheets that are not here (part of the repository only) are left out."""
+    if not shutil.which("pdftotext"):
+        pytest.skip("pdftotext is not here")
+    d = os.path.join(ROOT, "docs", "build", "fix_it")
+    code = ("import os, sys, build as b, tree_b as t\n"
+            "here = {k for k, f in b.F.items() if os.path.exists(os.path.join(b.R, f))}\n"
+            "bad = [(i, b.F[k], q) for i, n in t.N.items() for k, q in n.get('src', []) if k in here and not b.find(k, q)]\n"
+            "print(len(here)); sys.exit(str(bad) if bad else 0)")
+    r = subprocess.run([sys.executable, "-c", code], cwd=d, capture_output=True, text=True)
+    assert r.returncode == 0, r.stderr[-1500:]
+    assert int(r.stdout) > 10
 
 
 def test_no_old_words():

@@ -4,7 +4,7 @@
 
 ## 1. The short answer
 
-- **Our newer ideas look like the banned lawn dart.** The US rule describes it as: a long thin tip, made to hit the ground tip first, about 113 to 227 g, front shaft about 6 mm thick [1]. The scoop (121 g), the fork (133 g, two 4 mm rods) and a dart with a spike in front (255 g) are close to that or heavier.
+- **Our newer ideas look like the banned lawn dart.** The US rule describes it as: a long thin tip, made to hit the ground tip first, about 30 cm long, 113 to 227 g, front shaft about 6 mm thick [1]. The scoop (121 g), the fork (133 g, 27 cm, two 4 mm rods) and a dart with a spike in front (255 g) are close to that or heavier.
 - **Today's dart is less like it:** soft nose first, drill points folded back. But if it tumbles, a drill point can hit first.
 - **No soft cap makes 6.6 J harmless.** That is 255 g falling on a head from 2.65 m. Only one thing protects people: **nobody is there.**
 
@@ -39,7 +39,7 @@ We build no toy and sell nothing, so the product rules may not apply. They still
 ## 4. Three rules for the design
 
 1. **No bare point in front in flight.** Points stay folded back or behind a soft, wide nose. If a point must lead (fork, scoop, spike), it wears a soft cap of at least 40 mm for every throw that does not test digging. A cap that the ground pushes back would also be pushed back by a body, so it is no protection for people.
-2. **The least energy that does the job.** Start with one spring. Lighter before faster. No throw with more than 6.8 J without a new risk form.
+2. **The least energy that does the job.** Start with one spring. Example, calculated by the fork's team: one spring instead of two gives 2.9 J instead of 4.3 J, and it still lands 27 mm deep in settled loam instead of 32. Lighter before faster. No throw with more than 6.8 J without a new risk form.
 3. **It must fly nose first or not at all.** Show it with a capped or blunt dummy of the same weight, 10 throws of 10, before the first throw with a bare point.
 
 ## 5. Three rules for the test day, besides the 20 x 10 m zone

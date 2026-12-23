@@ -18,13 +18,13 @@ This replaces FILMING_PLAN.md. State of 24 December 2026: the plastic dart is pr
 
 ## The shots, in the order in which they become possible
 
-**0. The very first shot: one printed drill, turned into the soil by hand. Today.** Sheet: BITE_TEST. No motor, no battery. What comes after it: the folder after_the_drill_test, one page for yes, half and no.
+**0. The very first shot: one printed drill, turned into the soil by hand. Today.** Sheet: BITE_TEST. No motor, no battery. What comes after it: the folder after_the_drill_test, start with THREE_DOORS.
 
-- **Picture:** the plain plastic drill between two fingers, held at its thick end, leaning at 45 degrees on garden soil. Turn it the way it screws in, with a gentle push: 150 g, then 300 g, then 1 kg. Learn each push on the kitchen scale first. 10 slow turns, then 3 more without pushing.
-- **Phone:** on a stand, 40 cm to the side, close to the ground. 15 seconds a try, 3 tries for each push, fresh soil each time.
+- **Picture:** the plain plastic drill between two fingers, held at its thick end, leaning at 45 degrees on garden soil. Turn it the way it screws in, with a gentle push: 150 g, then 300 g, then 1 kg. Learn each push on the kitchen scale first. Up to 40 slow turns, then the same held flat (20 degrees).
+- **Phone:** on a stand, 40 cm to the side, close to the ground. About a minute a try, 3 tries for each push, fresh soil each time.
 - **Readable:** ruler upright beside the drill, push and soil on the card.
 - **Proves:** "In this soil, with this push, it goes in this deep." By hand only: the motor is shot 2.
-- **Failure:** it scratches, stops after a few millimetres, or falls over. **We expect that in normal garden soil.** Our newest sum says none of the tries at 150 g and hardly any at 300 g in settled soil, 0 to 35 % at 150 g in a dug bed. Keep it: **this shot decides the story of the film**, see "Two stories".
+- **Failure:** it scratches, stops after a few millimetres, or falls over. At 150 g in settled soil one of our sums says never, the other says every second try. Nobody has tried it. Keep it: **this shot decides the story of the film**, see "Two stories".
 
 **1. Garden pull test. From about 27 December: one plate, 3.7 hours.** Sheet: GARDEN_PULL_TEST.
 
@@ -40,7 +40,7 @@ This replaces FILMING_PLAN.md. State of 24 December 2026: the plastic dart is pr
 - **Phone:** 40 cm to the side, close to the ground. The helper may hold it, no gloves, hair back. 15 seconds a try, 5 tries for each push.
 - **Readable:** ruler, the push you learned on the kitchen scale (on the card), seconds.
 - **Proves:** "This drill pulls itself into this soil when we push this hard."
-- **Failure:** it scratches and does not bite. Keep it: we expect it in settled soil, and it is the largest doubt in the dart.
+- **Failure:** it scratches and does not bite. Keep it: it is the largest doubt in the dart.
 
 **3. The plastic dart stands up, moved by hand. After the dry build, no battery.**
 
@@ -120,7 +120,7 @@ Computer picture: 18 of 255 seconds.
 
 | Story | For Conrad, 1:37 to 2:02 | For Diamond, 0:35 to 0:47 |
 |---|---|---|
-| A: it goes in | "We pressed with only __ grams. It went in __ of 5 times, __ millimetres deep. Our sum said it would mostly not. So the sum was too strict for this soil." | "We were not sure that the drill goes in. In our soil it did, __ of 5 times." |
+| A: it goes in | "We pressed with only __ grams. It went in __ of 5 times, __ millimetres deep. Two sums had disagreed, one was too strict." | "We were not sure that the drill goes in. In our soil it did, __ of 5 times." |
 | B: it does not go in | "It did not go in, __ of 5 times. Garden soil is harder than we had guessed. Then we found out why: __. And we changed it: __." | "Our drill did not go in. Then we found out why: the soil was harder than we guessed. So we changed __." |
 
 Say "found out why" only with a measured number behind it, and "changed it" only when it is changed. Not yet? Then say: "We think it is because of __. Next we try __." Some tries go in and some do not? Tell B, with the count.

@@ -611,12 +611,12 @@ TEXT = dict(
     p5=dict(
         title="front rail and yoke: the whole launcher",
         clean="Brim off, also inside the channel of the front rail and in the slots of the yoke. Red edges: the inside of the channel, the tongue of the yoke, and the whole edge with the three wedges on the small deck tile.",
-        checks=[("Sled through both rails", "Take the left side plate off the gearbox and hang the lugs of the front rail into the right one, in front of the rear rail. Turn the gap in the big gear up and push the sled through both.", "It passes the joint without a jerk.", "Scrape both ends of the channel at the joint."),
+        checks=[("Sled through both rails", "Take the left side plate off the gearbox and turn the gap in the big gear up. Hold the front rail 1 cm to the left of the right plate, lower it from above over the big gear, then push its lugs into the right plate. Push the sled through both rails.", "It passes the joint without a jerk.", "Scrape both ends of the channel at the joint."),
                 ("Yoke", "Push the tongue of the yoke into the slot of the sled.", "In by hand ({yoke tongue in sled}), and the four screw holes are in line.", "Scrape the tongue."),
                 ("Bumpers", "Push the soft bumpers onto the square pegs of the two ears.", "They go on with a firm push.", "Clean the last bits of brim off the pegs."),
                 ("Pins", "Push a pin through the slots at the front of the rail and through the fork of the yoke.", "In and out by hand ({pin in fork}). Then put the pins away, no spring goes on.", "Look for strings in the holes."),
                 ("Dummy dart", "Lay it into the half pipe of the yoke.", "It lies flat and comes out when you lift it.", "Cut off strings.")],
-        build="**The whole launcher, by hand, without springs.** Melt in 2 inserts at the front rail and 4 at the yoke (sheet 1, part B, step 1). Front rail into the right side plate with 2 screws (step 3), left plate back on (step 6), then sled, winch and crank (steps 7, 8 and 10). "
+        build="**The whole launcher, by hand, without springs.** Melt in 2 inserts at the front rail and 4 at the yoke (sheet 1, part B, step 1). Front rail from above over the big gear, gap up, then into the right side plate with 2 screws, left plate back on (step 6), then sled, winch and crank (steps 7, 8 and 10). "
               "The deck is still missing: stand the launcher on the table on its own two feet and keep a hand on it. Now **Test 1 of part B, all six points**: ten times the crank draws the sled back and lets it go, it never slips back, and the red bar holds it.",
         strong="yoke", stay="Front rail and small deck tile stay."),
     p2=dict(

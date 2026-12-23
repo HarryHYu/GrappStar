@@ -125,7 +125,7 @@ A 1 kg car with four wheels leaves the robot and drags the line 5 m away. It is 
 
 ## 4. The numbers side by side
 
-**Hold in N: best estimate, in brackets the likely range. True only if the anchor gets into the ground: our newest sums doubt that for the drills of today in ordinary garden soil.** Two textbook formulas, 80 random soils for each kind of ground. For deep screws the two formulas differ by up to 3 times, so the ranges are wide.
+**Hold in N: best estimate, in brackets the likely range. They count only if the anchor gets into the ground. For the drills of today that is an open question.** Two textbook formulas, 80 random soils for each kind of ground. For deep screws the two formulas differ by up to 3 times, so the ranges are wide.
 
 | | Dry sand | Damp sand | Dug bed | Settled loam |
 |---|---|---|---|---|

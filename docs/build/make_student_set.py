@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The student's folder: docs/student, five envelopes with every sheet in the order of use. It is thrown away and made again from the sheets of the project.
+"""The student's folder: docs/student, six envelopes with every sheet in the order of use. It is thrown away and made again from the sheets of the project.
 
     kedge/.venv/bin/python docs/build/make_student_set.py
 
@@ -22,11 +22,14 @@ WAIT = "WAIT_until_the_new_launcher_files_are_there"
 
 PS, K37, K38, SAFE, TK = "base/print_sets/", "kedge/pack_v37/", "kedge/pack_v38/", "docs/safety/", "testkit/protocols/"
 WAITING = [("Start_the_first_big_plate", "docs/build/TODAY_2.pdf"), ("How_to_open_a_print_file", PS + "ready/HOW_TO_OPEN_AND_PRINT.pdf"), ("BOOK_1_launcher_by_hand", PS + "BOOK_1_launcher_by_hand.pdf")]
+GARDEN = ("Garden_test", "docs/next_version/anchor_tests/GARDEN_PULL_TEST.pdf", ["9. One more hour"])
+FORM = ("Garden_test_form", "docs/next_version/anchor_tests/PULL_FORM.pdf")
+AFTER = "docs/report/after_the_drill_test/"
 SETS = [
     dict(folder="1_NOW_first_builds", title="Envelope 1: now", when=["today"], pic="docs/build/today/garden_pieces.png",
-         goal="At the end the plastic dart swings by hand, the launcher works with a hand crank, and you have the first numbers from the garden.",
+         goal="At the end the plastic dart swings by hand" + (", the launcher works with a hand crank," if LAUNCHER_FILES_READY else "") + " and you have the first numbers from the garden." + ("" if LAUNCHER_FILES_READY else " The launcher comes next."),
          not_yet="No battery, no springs, no motor.",
-         files=[("TODAY", "docs/build/TODAY.pdf"), ("Does_one_drill_bite", "docs/next_version/drill_bite/BITE_TEST.pdf"), ("Photos_of_the_wiper_motor", "base/stages/0_measuring_card/0_measuring_card.pdf"), ("Garden_test", "docs/next_version/anchor_tests/GARDEN_PULL_TEST.pdf", ["9. One more hour"]), ("Garden_test_form", "docs/next_version/anchor_tests/PULL_FORM.pdf"),
+         files=[("TODAY", "docs/build/TODAY.pdf"), ("Does_one_drill_bite", "docs/next_version/drill_bite/BITE_TEST.pdf"), ("Photos_of_the_wiper_motor", "base/stages/0_measuring_card/0_measuring_card.pdf"), GARDEN, FORM,
                 ("Dart_clean_and_try", K37 + "KEDGE_v37_after_the_print.pdf"), ("Dart_build_the_first_time", K37 + "KEDGE_v37_build_in_pictures.pdf", ["1 Battery contacts", "5 Sockets and capacitor"]),
                 ("For_an_adult_letter_to_the_police", SAFE + "LETTER_FIREARMS_REGISTRY.md")]),
     dict(folder="2_LATER_motor_side", title="Envelope 2: the motor", when=["BOOK_1 is finished: every box is ticked", "the photos of the motor are sent, and the new motor parts are back"], pic="base/stages/2_motor/img/test.jpg",
@@ -42,6 +45,11 @@ SETS = [
     dict(folder="5_LATER_garden_and_rover", title="Envelope 5: garden and rover", when=["the dart drills itself in", "the winch pulls with the motor (envelope 2 is finished)"], pic="docs/media/launcher.jpg",
          goal="At the end you know how hard you can pull, and the launcher sits on the rover.", not_yet="No pull on the rover before the tipping test.",
          files=[("Pull_the_dart_out", TK + "T2_pull_out.pdf"), ("Launcher_on_the_rover", "docs/rover/MOUNTING_SHEET.pdf"), ("Emergency_card", SAFE + "EMERGENCY_CARD.pdf")]),
+    dict(folder="6_IF_THE_DRILL_DID_NOT_BITE", title="Envelope 6: the drill did not bite", any=True, when=["it went in only sometimes: only with 300 g or 1 kg, or only in the dug bed. Read sheet 2", "it did not go in, not even with 1 kg, not even in the dug bed. Read sheet 3"],
+         pic="docs/next_version/drill_bite/plate/ends.png", goal="Good to know before the big prints. At the end you know which drill end bites best, or which other shape holds.",
+         not_yet="Print no strong black dart parts and no launcher plates before the chat says so.",
+         files=[("Three_doors", AFTER + "THREE_DOORS.pdf"), ("Plan_if_it_went_in_only_sometimes", AFTER + "PLAN_HALF.pdf"), ("Plan_if_it_did_not_go_in", AFTER + "PLAN_NO.pdf"), ("Four_new_drill_ends", "docs/next_version/drill_bite/plate/DRILL_ENDS_TEST.pdf"), GARDEN, FORM, ("The_light_scoop", "docs/next_version/anchor_c/TEST_SHEET.pdf")],
+         more="To print: DRILL_ENDS_1_with_knob_PLA (sheet 4), middle_plate_PLA (sheet 7). A plan says three drill ends? Print these four instead."),
 ]
 
 CSS = """@page{size:A4;margin:15mm 16mm}body{font:14pt/1.4 "Liberation Sans",Arial,sans-serif;color:#000;margin:0}h1{font-size:28pt;margin:0 0 4mm}h2{font-size:17pt;margin:6mm 0 2mm;border-top:1.5pt solid #000;padding-top:3mm}
@@ -81,10 +89,18 @@ def copy(f, dst):
     return len(PdfReader(dst).pages)
 
 
+def no_time(f):
+    """Take the build time out of a PDF from the browser: the same text then makes the same file, and two branches do not clash. Same length, so nothing moves."""
+    with open(f, "rb") as h:
+        t = h.read()
+    with open(f, "wb") as h:
+        h.write(re.sub(rb"(/(?:CreationDate|ModDate) \(D:)\d{14}", rb"\g<1>20260101000000", t))
+
+
 def cover(b, s, rows, dst):
     x = html.escape
     h = f"<!DOCTYPE html><html lang=en><meta charset=utf-8><title>{x(s['title'])}</title><style>{CSS}</style><h1>{x(s['title'])}</h1>"
-    h += "<p><b>Open it today.</b></p>" if s["when"] == ["today"] else "<p><b>Open this when:</b></p>" + "".join(f"<p><i class=k></i>{x(w)}</p>" for w in s["when"])
+    h += "<p><b>Open it today.</b></p>" if s["when"] == ["today"] else f"<p><b>Open this when{' one of these is true' * bool(s.get('any'))}:</b></p>" + "".join(f"<p><i class=k></i>{x(w)}</p>" for w in s["when"])
     h += f"<img src='file://{os.path.join(ROOT, s['pic'])}'><p>{x(s['goal'])}</p><p class=w><b>{x(s['not_yet'])}</b></p><h2>Inside, in this order</h2><ol>"
     h += "".join(f"<li>{x(n)}, {p}</li>" for n, p in rows) + "</ol>" + (f"<p style='margin-top:3mm'>{x(s['more'])}</p>" if s.get("more") else "")
     tmp = os.path.join(HERE, ".cover.html")
@@ -93,6 +109,7 @@ def cover(b, s, rows, dst):
     q = b.new_page()
     q.goto("file://" + tmp)
     q.pdf(path=dst, prefer_css_page_size=True, print_background=True)
+    no_time(dst)
     q.close()
     os.remove(tmp)
     from pypdf import PdfReader
@@ -117,7 +134,7 @@ def main():
             if i == 0 and LAUNCHER_FILES_READY:
                 s["files"] += WAITING
             elif i == 0:
-                s["more"] = "The folder that starts with WAIT holds the launcher. Open it when somebody writes in the chat: the new files are there."
+                s["more"] = "The folder that starts with WAIT holds the launcher. Open it when somebody writes in the chat: the new files are there. The drill did not bite? Then open envelope 6."
                 os.makedirs(os.path.join(d, WAIT))
                 for j, f in enumerate(WAITING, 1):
                     copy(f, os.path.join(d, WAIT, name(j, f)))
@@ -129,7 +146,7 @@ def main():
             cover(b, s, rows, os.path.join(d, "0_OPEN_THIS_FIRST.pdf" if i == 0 else "0_OPEN_THIS_WHEN.pdf"))
         b.close()
     lines = ["# The student's folder", "", "**Open folder 1. Leave the others closed until their first page says so.**", ""]
-    lines += [f"- `{s['folder']}`: " + ("open it today" if i == 0 else "open it when " + ", and ".join(s["when"])) for i, s in enumerate(SETS)]
+    lines += [f"- `{s['folder']}`: " + ("open it today" if i == 0 else "open it when " + (". Or when " if s.get("any") else ", and ").join(s["when"])) for i, s in enumerate(SETS)]
     lines += ["", "Made by `docs/build/make_student_set.py`. Change nothing here by hand.", ""]
     with open(os.path.join(OUT, "README.md"), "w", encoding="utf-8") as f:
         f.write("\n".join(lines))

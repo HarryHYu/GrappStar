@@ -24,11 +24,13 @@ class Anchor:
     edge: float = 0.35                              # sharpened front edge: part of the thickness that bears
     hp: float = 0.0; wp: float = 0.0                # heel plate at the hinge, square to the fluke: half height, width
     mt: float = 0.0                                 # extra weight at the fluke tips (kg), on top of m
+    q: float = 0.0; te: float = 4e-4; tn: float = 4e-4; nw: float = .017; w0: float = .03; w1: float = .2   # ground hardness (Pa, from 50 mm down; half at the surface),
+    # thickness that must push soil aside: blade edge, steel nose; widths: nose, blade tip, blade root
 
 def pack(an, so):
     ln = lambda v: math.log(max(v, 1e-9))
     return np.array([an.Lf, an.wf, an.tf, an.Ls, an.hs, an.ts, an.m, an.xg, an.aft, an.taper, an.edge,
-        so.g, so.c, math.tan(math.radians(so.delta)), ln(so.Nu), ln(so.Nh), ln(so.Nb), ln(so.Mu), ln(so.Mh), ln(so.Mb), an.mt, an.hp, an.wp])
+        so.g, so.c, math.tan(math.radians(so.delta)), ln(so.Nu), ln(so.Nh), ln(so.Nb), ln(so.Mu), ln(so.Mh), ln(so.Mb), an.mt, an.hp, an.wp, an.q, an.te, an.tn, an.nw, an.w0, an.w1])
 
 @njit(cache=True)
 def curve(lo, mid, hi, s): return math.exp(mid + (hi - lo) / 2 * s + ((hi + lo) / 2 - mid) * s * s)
@@ -39,7 +41,8 @@ def strip(k, z, vx, vz, nx, nz, A, eps):
     vn = (vx * nx + vz * nz) / sp; vt = (vx * nz - vz * nx) / sp; d = -z
     if d <= 0: return 0.0, 0.0
     s = nz * math.tanh(vn / eps); p = curve(k[16], k[15], k[14], s) * k[11] * d
-    if k[12] > 0: p += curve(k[19], k[18], k[17], s) * k[12] * min(1.0, d / .002)
+    if k[12] > 0:                                     # a thin skin of soil cannot press a flat blade down: full lid only from 50 mm of cover
+        p += curve(k[19], k[18], k[17] + math.log(max(.02, min(1.0, d / .05))), s) * k[12] * min(1.0, d / .002)
     a = math.tanh(vn / eps); f = p * A * abs(a) * k[13] * math.tanh(vt / eps)
     return -p * A * a * nx - f * nz, -p * A * a * nz + f * nx
 
@@ -59,6 +62,12 @@ def forces(k, Px, Pz, psi, b, vx, vz, om, bd, eps):
             q = (1 - aft) * Lf; w = edge * tf * wf * 2 * (1 + tap) / 2 / (1 + tap); nx, nz = ex, ez
         x, z = Hx + q * ex, Hz + q * ez
         f, g = strip(k, z, vHx - of * (z - Hz), vHz + of * (x - Hx), nx, nz, w, eps)
+        if i == n and k[23] > 0 and z < 0:            # hard ground: every edge that is in the soil needs q x area to go forward
+            s = min((1 - aft) * Lf, -z / max(-ez, .05)); wn = min(k[26], .0016 + s * (k[26] - .0016) / .018)
+            wb = min(k[28], k[27] + (k[28] - k[27]) * (s - .010) / (.7 * Lf)) if s > .010 else 0.0
+            tx, tz = vHx - of * (z - Hz), vHz + of * (x - Hx); va = (tx * ex + tz * ez) / (math.sqrt(tx * tx + tz * tz) + 1e-6)
+            p = k[23] * (.5 + .5 * min(1.0, -z / .05)) * (wn * k[25] + max(0.0, wb - wn) * k[24]) * max(0.0, math.tanh(va / eps))
+            if p > math.sqrt(f * f + g * g): f = -p * ex; g = -p * ez
         if i == n: g -= k[20] * 9.81
         Fx += f; Fz += g; M += (x - Px) * g - (z - Pz) * f; Mh += (x - Hx) * g - (z - Hz) * f
     if k[21] > 0:                                     # heel plate, 8 strips from -hp to +hp

@@ -21,10 +21,12 @@ Try **Practise with invented numbers** first. Your own numbers are not touched.
 - The ratio is worked out round by round. So it is not exactly one middle divided by the other.
 - A round in which one piece reached its stop number is not in the ratio. The page says how many there were. Look at them by hand.
 
+The **two scoops** have their own plates and sheets. Like a plough each needs two numbers: the first 5 cm, and 60 to 120 cm. Stop the light scoop at 10 kg, the one scoop at 8 kg. A scoop digs in or it skates over the ground. If the dots fall into two groups, say both and do not use the middle.
+
 ## On a laptop
 
 `python3 results.py my_pulls.csv --up my_pulls_up.csv` makes the same picture in three sizes (slide, A4, phone) and the same sentences. Another pair: `--pair "long screw/wide screw"`. The full report: `python3 ../analyse.py my_pulls.csv`.
 
 ## For whoever changes it
 
-`page.html`, `app.js` (screens) and `core.js` (sums, words, picture) become one file with `python3 build.py`. `results.py` uses `../analyse.py` unchanged. After any change there or here: `python3 build.py`, then `python3 test_results.py`. It compares page and python on 411 invented tables, word for word, and plays the student on a phone.
+`page.html`, `app.js` (screens) and `core.js` (sums, words, picture) become one file with `python3 build.py`. `results.py` uses `../analyse.py` unchanged. The list of pieces and all predictions are copied from there. After any change there or here: `python3 build.py`, then `python3 test_results.py`. It compares page and python on 411 invented tables, word for word, and plays the student on a phone.

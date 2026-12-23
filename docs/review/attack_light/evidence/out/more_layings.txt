@@ -1,0 +1,4 @@
+draw 163
+  over the top, then right of the bar    hangs in  0 of  15, on [], most stretched 1.06
+  over the top                           hangs in  0 of  14, on [], most stretched 1.04
+  slipped off beside the bar             hangs in  5 of  14, on ['leg'], most stretched 1.09

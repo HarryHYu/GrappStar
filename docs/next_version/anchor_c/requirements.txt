@@ -1,0 +1,10 @@
+numpy
+scipy
+numba
+matplotlib
+trimesh
+manifold3d
+shapely
+networkx
+rtree
+mapbox_earcut

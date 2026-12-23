@@ -1,0 +1,7 @@
+rack force 103 N, brake torque 5.1 N m (one spring 1.7)
+  outer rib in the PLA gear, as drawn 5.6 wide push  224 N: side pressure  14.3 MPa, shear at the root  2.9, bending   1.8
+  outer rib, 2.6 wide for a 3 mm slot          push  224 N: side pressure  14.3 MPa, shear at the root  6.3, bending   8.4
+  inner rib on the black axle, as drawn 2.6 tall push  450 N: side pressure  13.5 MPa, shear at the root  5.9, bending   7.7
+  inner rib, 1.4 tall for a 1.6 slot           push  475 N: side pressure  27.9 MPa, shear at the root  6.2, bending   4.2
+allowed: PLA about 35 short, 15 for many times or for minutes; PPA-CF side pressure about 60 short, 30 for minutes
+drive gear and sleeve carry 3.7 N m, 72% of that

@@ -450,3 +450,14 @@ def test_real_dart_program_after_a_brownout(fold_first, arms):
     finally:
         p.terminate()
         p.wait(5)
+
+
+def test_a_tail_in_the_air_is_not_called_holding(make):
+    """Hard ground: arms half way AND tail_up. The question must not tell the student that the dart holds."""
+    r = make()
+    r.md.warn_anchor, r.md.arms_end = ["depth_limited", "tail_up"], False
+    r.policy["may not hold"] = GENTLY
+    m = r.run(120)
+    assert m.state == "DONE", m.error
+    assert not asked(r, QUESTION) and "probably not in the ground" in asked(r, "may not hold")[0][0]
+    assert max(n for s, n in pulls(r)) <= 5.0

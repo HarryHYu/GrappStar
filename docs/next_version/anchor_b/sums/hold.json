@@ -1,0 +1,446 @@
+{
+ "one screw, 60 mm, tied at the top": {
+  "dry sand": {
+   "A": 1.5,
+   "B": 1.4,
+   "best": 1.5,
+   "low": 0.7,
+   "high": 3.2
+  },
+  "damp sand": {
+   "A": 7.4,
+   "B": 3.5,
+   "best": 5.1,
+   "low": 2.5,
+   "high": 11.8
+  },
+  "dug bed": {
+   "A": 9.1,
+   "B": 4.1,
+   "best": 6.1,
+   "low": 2.7,
+   "high": 13.1
+  },
+  "settled loam": {
+   "A": 24.9,
+   "B": 10.0,
+   "best": 15.7,
+   "low": 6.7,
+   "high": 36.0
+  },
+  "firm lawn": {
+   "A": 57.1,
+   "B": 21.7,
+   "best": 35.2,
+   "low": 15.4,
+   "high": 86.7
+  }
+ },
+ "one screw, 130 mm, tied at the top": {
+  "dry sand": {
+   "A": 6.9,
+   "B": 6.5,
+   "best": 6.7,
+   "low": 3.7,
+   "high": 14.2
+  },
+  "damp sand": {
+   "A": 23.4,
+   "B": 11.8,
+   "best": 16.6,
+   "low": 9.6,
+   "high": 38.3
+  },
+  "dug bed": {
+   "A": 25.9,
+   "B": 12.1,
+   "best": 17.7,
+   "low": 8.5,
+   "high": 39.9
+  },
+  "settled loam": {
+   "A": 65.6,
+   "B": 28.1,
+   "best": 42.9,
+   "low": 19.4,
+   "high": 106.7
+  },
+  "firm lawn": {
+   "A": 155.0,
+   "B": 58.9,
+   "best": 95.5,
+   "low": 42.1,
+   "high": 247.8
+  }
+ },
+ "  same, leans to the rover 30 deg": {
+  "dry sand": {
+   "A": 4.3,
+   "B": 5.8,
+   "best": 5.0,
+   "low": 2.6,
+   "high": 7.9
+  },
+  "damp sand": {
+   "A": 12.6,
+   "B": 11.4,
+   "best": 12.0,
+   "low": 9.0,
+   "high": 17.1
+  },
+  "dug bed": {
+   "A": 15.2,
+   "B": 11.9,
+   "best": 13.4,
+   "low": 8.0,
+   "high": 19.9
+  },
+  "settled loam": {
+   "A": 37.7,
+   "B": 28.0,
+   "best": 32.5,
+   "low": 18.7,
+   "high": 50.8
+  },
+  "firm lawn": {
+   "A": 83.7,
+   "B": 59.2,
+   "best": 70.4,
+   "low": 41.3,
+   "high": 112.1
+  }
+ },
+ "  same, leans away 30 deg": {
+  "dry sand": {
+   "A": 7.5,
+   "B": 6.9,
+   "best": 7.2,
+   "low": 3.6,
+   "high": 13.0
+  },
+  "damp sand": {
+   "A": 25.4,
+   "B": 13.1,
+   "best": 18.3,
+   "low": 10.5,
+   "high": 35.7
+  },
+  "dug bed": {
+   "A": 25.1,
+   "B": 13.6,
+   "best": 18.5,
+   "low": 9.8,
+   "high": 37.4
+  },
+  "settled loam": {
+   "A": 68.0,
+   "B": 32.0,
+   "best": 46.6,
+   "low": 22.8,
+   "high": 102.0
+  },
+  "firm lawn": {
+   "A": 157.9,
+   "B": 67.9,
+   "best": 103.5,
+   "low": 50.1,
+   "high": 236.1
+  }
+ },
+ "two screws 130 mm, each alone": {
+  "dry sand": {
+   "A": 13.8,
+   "B": 12.9,
+   "best": 13.3,
+   "low": 7.4,
+   "high": 28.3
+  },
+  "damp sand": {
+   "A": 46.8,
+   "B": 23.6,
+   "best": 33.2,
+   "low": 19.1,
+   "high": 76.6
+  },
+  "dug bed": {
+   "A": 51.7,
+   "B": 24.2,
+   "best": 35.4,
+   "low": 17.0,
+   "high": 79.8
+  },
+  "settled loam": {
+   "A": 131.2,
+   "B": 56.2,
+   "best": 85.8,
+   "low": 38.8,
+   "high": 213.3
+  },
+  "firm lawn": {
+   "A": 310.1,
+   "B": 117.7,
+   "best": 191.1,
+   "low": 84.2,
+   "high": 495.6
+  }
+ },
+ "wide 32 mm plate near the tip, 7 mm rod": {
+  "dry sand": {
+   "A": 5.0,
+   "B": 3.1,
+   "best": 3.9,
+   "low": 2.3,
+   "high": 10.4
+  },
+  "damp sand": {
+   "A": 17.8,
+   "B": 6.4,
+   "best": 10.6,
+   "low": 4.9,
+   "high": 28.8
+  },
+  "dug bed": {
+   "A": 18.3,
+   "B": 6.8,
+   "best": 11.1,
+   "low": 4.7,
+   "high": 26.5
+  },
+  "settled loam": {
+   "A": 47.3,
+   "B": 16.2,
+   "best": 27.7,
+   "low": 11.0,
+   "high": 76.4
+  },
+  "firm lawn": {
+   "A": 108.9,
+   "B": 34.4,
+   "best": 61.2,
+   "low": 24.6,
+   "high": 175.2
+  }
+ },
+ "  same, tied at half depth": {
+  "dry sand": {
+   "A": 4.3,
+   "B": 7.5,
+   "best": 5.7,
+   "low": 3.2,
+   "high": 10.0
+  },
+  "damp sand": {
+   "A": 9.0,
+   "B": 14.1,
+   "best": 11.2,
+   "low": 7.6,
+   "high": 16.5
+  },
+  "dug bed": {
+   "A": 10.4,
+   "B": 14.6,
+   "best": 12.3,
+   "low": 7.9,
+   "high": 17.1
+  },
+  "settled loam": {
+   "A": 24.3,
+   "B": 33.5,
+   "best": 28.5,
+   "low": 17.7,
+   "high": 40.5
+  },
+  "firm lawn": {
+   "A": 51.6,
+   "B": 71.3,
+   "best": 60.7,
+   "low": 39.1,
+   "high": 86.0
+  }
+ },
+ "one screw, 130 mm, tied at 0.20 of its depth": {
+  "dry sand": {
+   "A": 7.1,
+   "B": 8.8,
+   "best": 7.9,
+   "low": 4.3,
+   "high": 13.6
+  },
+  "damp sand": {
+   "A": 19.1,
+   "B": 17.0,
+   "best": 18.0,
+   "low": 13.4,
+   "high": 28.0
+  },
+  "dug bed": {
+   "A": 20.4,
+   "B": 17.4,
+   "best": 18.8,
+   "low": 12.1,
+   "high": 29.8
+  },
+  "settled loam": {
+   "A": 49.2,
+   "B": 41.0,
+   "best": 44.9,
+   "low": 27.9,
+   "high": 72.2
+  },
+  "firm lawn": {
+   "A": 105.3,
+   "B": 87.3,
+   "best": 95.9,
+   "low": 61.7,
+   "high": 155.3
+  }
+ },
+ "one screw, 130 mm, tied at 0.35 of its depth": {
+  "dry sand": {
+   "A": 6.6,
+   "B": 11.9,
+   "best": 8.9,
+   "low": 4.6,
+   "high": 16.2
+  },
+  "damp sand": {
+   "A": 15.7,
+   "B": 22.1,
+   "best": 18.6,
+   "low": 12.9,
+   "high": 25.9
+  },
+  "dug bed": {
+   "A": 18.3,
+   "B": 22.3,
+   "best": 20.2,
+   "low": 14.7,
+   "high": 26.4
+  },
+  "settled loam": {
+   "A": 43.8,
+   "B": 52.4,
+   "best": 47.9,
+   "low": 34.5,
+   "high": 63.1
+  },
+  "firm lawn": {
+   "A": 94.5,
+   "B": 111.4,
+   "best": 102.6,
+   "low": 75.0,
+   "high": 133.1
+  }
+ },
+ "one screw, 130 mm, tied at 0.50 of its depth": {
+  "dry sand": {
+   "A": 5.8,
+   "B": 16.4,
+   "best": 9.8,
+   "low": 4.1,
+   "high": 22.3
+  },
+  "damp sand": {
+   "A": 13.7,
+   "B": 28.5,
+   "best": 19.8,
+   "low": 11.3,
+   "high": 33.2
+  },
+  "dug bed": {
+   "A": 16.9,
+   "B": 28.2,
+   "best": 21.8,
+   "low": 12.8,
+   "high": 33.4
+  },
+  "settled loam": {
+   "A": 40.3,
+   "B": 64.7,
+   "best": 51.1,
+   "low": 30.3,
+   "high": 78.6
+  },
+  "firm lawn": {
+   "A": 87.1,
+   "B": 136.8,
+   "best": 109.2,
+   "low": 68.3,
+   "high": 164.9
+  }
+ },
+ "one screw, 130 mm, tied at 0.65 of its depth": {
+  "dry sand": {
+   "A": 5.2,
+   "B": 22.2,
+   "best": 10.8,
+   "low": 3.8,
+   "high": 27.7
+  },
+  "damp sand": {
+   "A": 12.8,
+   "B": 32.7,
+   "best": 20.5,
+   "low": 9.8,
+   "high": 38.1
+  },
+  "dug bed": {
+   "A": 15.8,
+   "B": 29.3,
+   "best": 21.5,
+   "low": 11.5,
+   "high": 33.8
+  },
+  "settled loam": {
+   "A": 37.7,
+   "B": 63.0,
+   "best": 48.7,
+   "low": 27.4,
+   "high": 76.6
+  },
+  "firm lawn": {
+   "A": 81.2,
+   "B": 130.1,
+   "best": 102.8,
+   "low": 61.7,
+   "high": 157.3
+  }
+ },
+ "one screw, 130 mm, tied at 0.80 of its depth": {
+  "dry sand": {
+   "A": 5.1,
+   "B": 11.2,
+   "best": 7.5,
+   "low": 3.6,
+   "high": 12.5
+  },
+  "damp sand": {
+   "A": 12.5,
+   "B": 21.4,
+   "best": 16.4,
+   "low": 9.1,
+   "high": 24.5
+  },
+  "dug bed": {
+   "A": 15.2,
+   "B": 22.3,
+   "best": 18.5,
+   "low": 10.8,
+   "high": 25.9
+  },
+  "settled loam": {
+   "A": 36.7,
+   "B": 49.8,
+   "best": 42.7,
+   "low": 26.1,
+   "high": 60.0
+  },
+  "firm lawn": {
+   "A": 79.7,
+   "B": 104.9,
+   "best": 91.5,
+   "low": 59.3,
+   "high": 126.1
+  }
+ }
+}

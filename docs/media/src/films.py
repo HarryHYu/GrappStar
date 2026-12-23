@@ -71,7 +71,7 @@ def turn_launcher():
     w = S.World(); t = w.m.ev["fire0"] - 0.05; w = S.World(-66.0, 125.0, S.GZ); L = D.Launcher(S.DATA); J = w.m.joints(t); J.pop("rover"); L.set(J, off=w.p((0, 0, 0))); d = D.Dart(); j = w.m.joints(t); d.pose(augL=j["dart_auger_L"], augR=j["dart_auger_R"], root=w.M(w.m.dart(t))); piv = bpy.data.objects.new("turn", None); bpy.context.scene.collection.objects.link(piv); L.root.parent = piv; d.root.parent = piv
     q = clean_rope(w.p(w.m.rope(t))); o = D.line_obj("rope", q, "LINE", 1.0) if len(q) > 2 else None
     if o: o.parent = piv
-    E.studio(0.0, 3.4, centre=(0, 0, 0.12), key=1.15, rim=1.1, glow=0); E.camera((0.0, -1.42, 0.60), (0, 0, 0.175), 50, 16.0, focus=(0.0, -0.15, 0.2)); n = FILMS["turn_launcher"][1]
+    E.studio(0.0, 3.4, centre=(0, 0, 0.12), key=1.3, rim=1.25, glow=0); E.camera((0.0, -1.42, 0.60), (0, 0, 0.18), 55, 16.0, focus=(0.0, -0.15, 0.2)); n = FILMS["turn_launcher"][1]
     def fr(i): piv.rotation_euler = (0, 0, 2 * math.pi * i / n)
     return fr
 
@@ -104,9 +104,9 @@ def c_flight():
 
 
 # ---------------------------------------------------------------- d landing on the back and righting by the leg
-@film(8.0, blur=True, still=(1.0, 1.07, 0.5, 0.6))
+@film(8.0, blur=True, still=(1.0, 1.06, 0.5, 0.55))
 def d_righting():
-    L = Landing(); X, *_ = L.at(1.0); c = (X @ [75, 0, 0, 1])[:3]; f = E.Field(13, near=(0.5, 0.42), flat=[(-0.10, 0.10, -0.05, 0.05, -0.0004, 0.05)]); f.build(); f.crumbs(60000, R=0.6, clear=[(-0.11, 0.11, -0.07, 0.10)], seed=14, stones=500); S.meadow(f, clear=0.38, film=True); E.sun_sky(236.0, 17.0, 4.2, 1.0); d = D.Dart(dirt=0.08); E.camera((0.16, -0.50, 0.17), (-0.01, 0.015, 0.045), 48, 11.0, focus=(0, 0, 0.03)); S0 = T((-c[0], -c[1], 0)); rp = Rope((400, 0)); lip = np.array([413.0 + S.NEAR - c[0], 91.5 - c[1], 271.0])
+    L = Landing(); X, *_ = L.at(1.0); c = (X @ [75, 0, 0, 1])[:3]; f = E.Field(13, near=(0.5, 0.42), flat=[(-0.10, 0.10, -0.05, 0.05, -0.0004, 0.05)]); f.build(); f.crumbs(60000, R=0.6, clear=[(-0.11, 0.11, -0.07, 0.10)], seed=14, stones=500); S.meadow(f, clear=0.38, film=True); E.sun_sky(236.0, 17.0, 4.2, 1.0); d = D.Dart(dirt=0.08); E.camera((0.16, -0.52, 0.18), (-0.01, 0.0, 0.036), 43, 11.0, focus=(0, -0.01, 0.03)); S0 = T((-c[0], -c[1], 0)); rp = Rope((400, 0)); lip = np.array([413.0 + S.NEAR - c[0], 91.5 - c[1], 271.0])
     tm = tmap([(0, 0.0), (1.5, 0.42), (2.0, 1.25), (5.4, 5.3), (7.0, 7.0), (7.6, 8.4), (8.0, 8.7)])
     def fr(i):
         s = i / FPS; X, lg, pl, pr = L.at(tm(s)); d.pose(leg=max(lg, 0), podL=max(pl, 0), podR=max(pr, 0)); bpy.context.scene.frame_set(i + 10); q = [D.mat(S0 @ L.at(tm(max(0, s + k / FPS)))[0]) for k in (-0.5, 0.5)]; S.keyed(d.root, i + 10, *q); bpy.context.view_layer.update(); a = (S0 @ X @ [173.0, 3.6, -1.1, 1])[:3]; u = np.linspace(0, 1, 60)[:, None]; p = a * (1 - u) + lip * u; p[:, 2] -= 170 * 4 * u[:, 0] * (1 - u[:, 0]); p[:, 2] = np.maximum(p[:, 2], np.minimum(a[2], 5.0)); rp.set(p)
@@ -237,7 +237,8 @@ def main():
             for o in mv: o.hide_render = False
         if "heaps" in globals() and heaps: extra = np.array([(x + i * 1.6 * q, y + j * 1.6 * q, k * hh * 1.4) for x, y, q, hh in heaps for i in (-1, 1) for j in (-1, 1) for k in (0, 1)])
     if "dry" in OPT:                                                                              # only says how much of the picture has to be rendered
-        for i in todo: fr(i); q = rect(W, H, extra); print(i, q, f"{(q[2] - q[0]) * (q[3] - q[1]) / W / H:.2f}")
+        for i in todo:
+            fr(i); q = rect(W, H, extra); p = project(bpy.context.scene.camera, np.vstack([points(o_) for o_ in moving() if o_.name.startswith("dart")]), W, H); print("dart x %.2f..%.2f y %.2f..%.2f" % (p[:, 0].min() / W, p[:, 0].max() / W, p[:, 1].min() / H, p[:, 1].max() / H), end="  "); print(i, q, f"{(q[2] - q[0]) * (q[3] - q[1]) / W / H:.2f}")
         return
     for i in todo:
         o = f"{out}/{i:04d}.png"

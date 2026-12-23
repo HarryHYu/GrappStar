@@ -466,7 +466,7 @@ def sheet(fn, title, blocks):
     cap = ParagraphStyle("cap", fontName=reg, fontSize=9.5, leading=12.5, spaceAfter=6)
 
     def esc(t):
-        t = pack.clean(t).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+        t = pack.clean(t).replace("`", "").replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
         return re.sub(r"\*\*(.+?)\*\*", rf'<font name="{bold}">\1</font>', t)
     el = [Paragraph(esc(title), st["H1"])]
     hold = []
@@ -491,7 +491,8 @@ def sheet(fn, title, blocks):
             x = [Table([[pack.pdf_image(q[0], w) for q in b[1]], [Paragraph(esc(q[1]), cap) for q in b[1]]], colWidths=[(w + 2) * mm] * n,
                        style=TableStyle([("LEFTPADDING", (0, 0), (-1, -1), 1), ("RIGHTPADDING", (0, 0), (-1, -1), 3), ("VALIGN", (0, 0), (-1, -1), "TOP"), ("NOSPLIT", (0, 0), (-1, -1))]))]
         elif k == "t":
-            x = [tbl(b[1], b[2], 9.5), Spacer(1, 7)]
+            rows = [[c.replace("**", "").replace("`", "") if isinstance(c, str) else c for c in row] for row in b[1]]     # no marks in cells
+            x = [tbl(rows, b[2], 9.5), Spacer(1, 7)]
         elif k == "box":
             x = [Table([[Paragraph(esc(b[1]), st["B"])]], colWidths=[174 * mm], style=TableStyle([("BOX", (0, 0), (-1, -1), 1.2, colors.black),
                  ("LEFTPADDING", (0, 0), (-1, -1), 6), ("BOTTOMPADDING", (0, 0), (-1, -1), 5)])), Spacer(1, 7)]

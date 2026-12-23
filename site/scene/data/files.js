@@ -1,1 +1,1 @@
-export default [{"name": "scene.json", "size": 86106}, {"name": "scene.bin", "size": 3620979}];
+export default [{"name": "scene.json", "size": 84030}, {"name": "scene.bin", "size": 3614842}];

@@ -62,6 +62,8 @@ export function mechanism(root) {
     rest: 'The big gear turns on until its first tooth stands ready for the next draw.',
     bplay: 'Backward. The first one-way bearing slips, a second one keeps the big gear from following. The collar screws itself into the drum.',
     wind: 'The collar is in, the drum turns with the motor and winds the rope. With an anchored dart the rover moves. With a free one the dart comes home.',
+    held: 'Nothing to wind in. A second one-way bearing keeps the big gear still, so the springs stay drawn. Only a shot empties them.',
+    idle: 'The dart already sits in the launcher, so there is nothing to wind in.',
     home: 'The dart is back in the launcher. One motor has done both jobs, and nothing had to be switched.',
   };
   let told = '';
@@ -101,7 +103,7 @@ export function mechanism(root) {
         tell('wind');
         s.far = false; s.out -= d * 1.5 * DEG * RD;
         if (s.out <= 0) { s.out = null; setMode('stop'); tell('home'); }
-      } else { setMode('stop'); }
+      } else { setMode('stop'); tell(s.sled > 1 ? 'held' : 'idle'); }
     }
   };
 
@@ -111,7 +113,7 @@ export function mechanism(root) {
     if (m === 'fwd') {
       if (s.sled < 1 && !s.far) { s.drive = DRAW; s.sled = 241; tell('draw'); }
       else if (!s.far) { s.drive = TURN; s.sled = 0; s.far = true; s.out = 620; tell('gap'); }
-    } else if (m === 'back') { s.far = false; s.out = null; tell(s.sled > 1 ? 'bplay' : 'home'); }
+    } else if (m === 'back') { const was = s.far; s.far = false; s.out = null; tell(was ? 'home' : s.sled > 1 ? 'held' : 'idle'); }
     draw();
   };
 

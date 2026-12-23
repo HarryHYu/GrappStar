@@ -38,7 +38,7 @@ vec3 agx(vec3 c){ c = mat3(.842479062253094,.0423282422610123,.0423756549057051,
  float l = dot(c, vec3(.2126,.7152,.0722)); c = max(c, 0.); c = pow(c, vec3(1.24))*1.04; c = mix(vec3(dot(c, vec3(.2126,.7152,.0722))), c, uSat);
  return mat3(1.19687900512017,-.0528968517574562,-.0529716355144438,-.0980208811401368,1.15190312990417,-.0980434501171241,-.0990297440797205,-.0989611768448433,1.15107367264116)*c; }
 float h(vec2 p){ vec3 q = fract(vec3(p.xyx)*.1031); q += dot(q, q.yzx+33.33); return fract((q.x+q.y)*q.z); }
-void main(){ vec3 c = texture(tC, vU).rgb; if (uDof > .5) { vec4 d = texture(tDof, vU); c = mix(c, d.rgb, d.a); }
+void main(){ vec3 c = texture(tC, vU).rgb; if (uDof > .5) { vec2 e = uT*1.5; vec4 d = (texture(tDof, vU+e)+texture(tDof, vU-e)+texture(tDof, vU+vec2(e.x,-e.y))+texture(tDof, vU+vec2(-e.x,e.y)))*.25; c = mix(c, d.rgb, d.a); }
  c += texture(tB, vU).rgb*uBloom; vec2 q = (vU-.5)*vec2(1.12, 1.); float r2 = dot(q,q); c *= mix(1., 1./(1.+r2*1.6)/(1.+r2*1.6)*1.0, uVig);
  c = agx(c*uExp*uTint); float l = dot(c, vec3(.2126,.7152,.0722)); c = mix(c, c*vec3(.985,1.0,1.02), 1.-smoothstep(0., .45, l));
  float g = h(gl_FragCoord.xy+fract(uTime)*vec2(97.,61.))+h(gl_FragCoord.xy*1.7+fract(uTime*1.3)*vec2(37.,17.))-1.; c += g*uGrain*(1.-.6*l); o = vec4(clamp(c*uFade, 0., 1.), 1.); }`,

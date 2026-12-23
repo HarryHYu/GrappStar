@@ -9,10 +9,11 @@
 <meta name="theme-color" content="#141210">
 <link rel="icon" href="media/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/edges.css">
 <link rel="stylesheet" href="css/site.css">
 
 </head>
-<body class="p-launcher">
+<body class="p-launcher" data-kg="6" data-ready="6.6">
 <a class="skip" href="#main">Skip to the text</a>
 <header class="bar">
   <a class="name" href="index.html">GrappStar</a>
@@ -21,13 +22,19 @@
   <div class="tow" aria-hidden="true"></div>
 </header>
 <main id="main">
+<section class="shot right">
+  <img src="media/photo-launcher.webp" alt="The launcher in a field, springs drawn, the dart in its half pipe, blue gears and a silver motor on the right, the drum with its yellow rope in front" width="1920" height="1080" fetchpriority="high">
+  <div class="in"><h1>One motor, two jobs</h1>
+    <p class="lead">A motor that once moved a car's wipers draws the springs, throws the dart and winds the rope back in. The way it turns decides what it does.</p></div>
+  <p class="made">Rendered from the drawings, not a photograph</p>
+</section>
+
 <section class="bench plastic" aria-label="The launcher, close up">
   <div class="view">
-    <img class="poster" src="media/launcher.webp" alt="The launcher with the dart on its rail" width="1600" height="900">
+    <img class="poster" src="media/launcher.webp" data-still="media/photo-launcher-studio.webp" alt="The launcher with the dart on its rail" width="1600" height="900" loading="lazy">
     <canvas class="gl" aria-hidden="true"></canvas>
     <div class="labels" aria-hidden="true"></div>
-    <div class="title"><h1>One motor, two jobs</h1>
-      <p class="lead">A motor that once moved a car's wipers draws the springs, throws the dart and winds the rope back in. The way it turns decides what it does.</p></div>
+    <div class="title"><h2>Walk round it</h2></div>
   </div>
   <div class="tools">
     <div class="controls">
@@ -51,7 +58,7 @@
         <button type="button" data-m="back" aria-pressed="false">Backward: wind in</button>
       </div>
       <p class="say told" aria-live="polite"></p>
-      <p class="small dim">About ten times faster than the real draw, which takes about a minute and stops after each of its 24 steps to wind up loose rope.</p>
+      <p class="small dim">About 12 to 15 times faster than the real draw, which takes about a minute and stops after each of its 24 steps to wind up loose rope.</p>
     </div>
   </div>
 </section>
@@ -61,20 +68,22 @@
     <div class="head stick-side" style="margin:0"><h2>The trigger is a gap</h2>
       <p class="lead">The big gear has room for 40 teeth. In the layer that touches the sled, 13 are missing. When the gap comes round, nothing holds the sled any more.</p></div>
     <div>
-      <p class="lead">So there is no hook that can slip and no second motor that lets go. The machine waits just short of the gap until a person orders the shot.</p>
+      <p class="lead">So there is no hook that can slip and no second motor that lets go. The machine waits just short of the gap until a person orders the shot. A broken part could still let it go off by itself, so nobody ever stands in front.</p>
       <ul class="screws" style="margin-top:30px">
-        <li><b>Springs.</b> One, two or three of them, stretched to 265 mm more than their rest length. Three hold 18 joules and pull with 120 N.</li>
-        <li><b>A fuse made of printer filament.</b> Two bits of 1.75 mm filament hold the smallest gear on its shaft. If something jams, they should break first, at about twice what the draw needs.</li>
-        <li><b>No way back.</b> Once the springs are drawn, only a shot empties the launcher. A red bar through both walls of the rail holds the sled until everybody stands behind.</li>
+        <li><b>Springs.</b> One, two or three of them, stretched to 265 mm more than their rest length. Three hold about 15 joules and pull with 100 N. They go on only once the strong black parts are in.</li>
+        <li><b>A fuse made of printer filament.</b> Two bits of 1.75 mm filament hold the smallest gear on its shaft. If something jams, they should break first, at about two and a half times what the draw needs.</li>
+        <li><b>No way back.</b> Once the springs are drawn, only a shot empties the launcher. A bar through both walls of the rail holds the sled until everybody stands behind.</li>
       </ul>
     </div>
   </div>
+  
 </section>
 
 <section class="band sand ground g2">
   <div class="in">
-    <div class="head"><h2>The drum clutches itself</h2>
-      <p class="lead">Inside the drum sits a collar on a coarse screw thread. A soft finger rubs on it, so it lags behind a little when the shaft starts to turn, and the thread moves it sideways.</p></div>
+    <div class="two clutch"><div class="head"><h2>The drum clutches itself</h2>
+      <p class="lead">Beside the drum, on the same shaft, sits a collar on a coarse screw thread. A soft finger rubs on it, so it lags behind a little when the shaft starts to turn, and the thread moves it sideways. Its teeth grip the drum, or let it go.</p></div>
+      <figure class="late"><img src="media/photo-winch.webp" alt="The winch close up: a black drum with yellow rope on it, a thick black ring beside it, and a black gear at the end of the shaft" loading="lazy" decoding="async"><figcaption>The collar is the thick ring to the right of the drum. Rendered from the drawings, not a photograph.</figcaption></figure></div>
     <table class="stack">
       <thead><tr><th scope="col">Motor</th><th scope="col">At the springs</th><th scope="col">At the winch</th><th scope="col">What happens</th></tr></thead>
       <tbody>
@@ -88,39 +97,44 @@
 
 <section class="band loam ground g3">
   <div class="in">
+    
     <div class="head"><h2>What one, two and three springs do</h2>
       <p class="lead">From the project's own model: springs, friction, sled, drum, rope and air. The springs were never weighed, so take these as good guesses.</p></div>
     <table class="stack">
       <thead><tr><th scope="col">Springs</th><th scope="col">Energy</th><th scope="col">Speed</th><th scope="col">Distance</th><th scope="col">In the air</th><th scope="col">Highest point</th><th scope="col">Push on the dart</th></tr></thead>
       <tbody>
-        <tr><th scope="row">One</th><td>6.0 J</td><td>4.2 m/s</td><td>2.0 m</td><td data-l="In the air:">0.61 s</td><td data-l="Highest point:">0.74 m</td><td data-l="Push:">7 g</td></tr>
-        <tr><th scope="row">Two</th><td>12.1 J</td><td>6.8 m/s</td><td>4.3 m</td><td data-l="In the air:">0.84 s</td><td data-l="Highest point:">1.16 m</td><td data-l="Push:">18 g</td></tr>
-        <tr><th scope="row">Three</th><td>18 J</td><td>8.1 m/s</td><td>5.8 m</td><td data-l="In the air:">0.97 s</td><td data-l="Highest point:">1.45 m</td><td data-l="Push:">25 g</td></tr>
+        <tr><th scope="row">One</th><td>4.9 J</td><td>3.8 m/s</td><td>1.7 m</td><td data-l="In the air:">0.57 s</td><td data-l="Highest point:">0.69 m</td><td data-l="Push:">6 g</td></tr>
+        <tr><th scope="row">Two</th><td>9.9 J</td><td>6.0 m/s</td><td>3.5 m</td><td data-l="In the air:">0.77 s</td><td data-l="Highest point:">1.01 m</td><td data-l="Push:">15 g</td></tr>
+        <tr><th scope="row">Three</th><td>14.8 J</td><td>7.2 m/s</td><td>4.8 m</td><td data-l="In the air:">0.88 s</td><td data-l="Highest point:">1.25 m</td><td data-l="Push:">21 g</td></tr>
       </tbody></table>
-    <p style="margin-top:30px"><a class="go" href="try.html">Change springs, angle and brake yourself</a></p>
+    <p style="margin-top:30px"><a class="go" href="try.html">Change springs, angle and ground yourself</a></p>
   </div>
 </section>
 
 <section class="band topsoil ground">
+  <div class="in">
+    <figure class="late"><img src="media/photo-motor.webp" alt="The launcher from the motor side in a field: a silver wiper motor, a row of blue gears, a long spring along the slanted rail" loading="lazy" decoding="async"><figcaption>The motor side. The silver motor turns the blue gears. The long coil beside the rail is one of the springs. Rendered from the drawings, not a photograph.</figcaption></figure>
+  </div>
   <div class="in two">
     <div class="head" style="margin:0"><h2>How it fits together</h2>
       <p class="lead">Two flat side plates carry the rail and the axles. Square lugs sit in square holes, so the shape takes the load and the screws only keep things in place.</p>
-      <p class="dim">Three springs could still beat the motor. Its strength is a guess, 6 N m, until somebody hangs a scale on it. If it is weaker than that, two springs do.</p>
+      <p class="dim">Nobody has measured the motor. Three springs ask it for about 2 newton metres. We guess that it can give 6, until somebody hangs a scale on it. If it turns out weak, two springs do.</p>
       <p><b>The rope pulls too high up.</b> It leaves the launcher about 55 cm above the ground, so a light rover tips on to its nose before the full pull. That was found in December, after the parts were drawn.</p>
-      <p><b>It is too heavy.</b> A launcher of about 6 kg can only sit on a rover that is much heavier than our dart can pull. Making it lighter is the first goal of the next version.</p></div>
+      <p><b>It is too heavy.</b> It weighs about 6 kg empty, about 6.6 kg with battery and dart. That can only sit on a rover that is much heavier than our dart can pull. Making it lighter is the first goal of the next version.</p></div>
     <table>
       <caption>By the drawing, 23 December 2026</caption>
       <tbody>
-        <tr><th scope="row">Weight, ready to work</th><td class="r">about 6 kg, not weighed yet</td></tr>
+        <tr><th scope="row">Weight, empty</th><td class="r">about 6 kg</td></tr>
+        <tr><th scope="row">With battery and dart</th><td class="r">about 6.6 kg, not weighed yet</td></tr>
         <tr><th scope="row">Floor plate</th><td class="r">239 x 279 mm</td></tr>
         <tr><th scope="row">Rail</th><td class="r">fixed at 34 degrees</td></tr>
         <tr><th scope="row">Rope</th><td class="r">9 m, 1 mm thick, straight from drum to dart</td></tr>
-        <tr><th scope="row">Pull</th><td class="r">stops at 40 N, never over 50 N</td></tr>
+        <tr><th scope="row">Pull</th><td class="r">40, 27 or 14 N with three, two or one spring, dart 2 m away</td></tr>
         <tr><th scope="row">Winding</th><td class="r">5 to 7 cm a second</td></tr>
         <tr><th scope="row">Screws</th><td class="r">57, all the same size</td></tr>
-        <tr><th scope="row">Plastic</th><td class="r">3.0 kg PLA, 0.86 kg nylon with carbon fibre</td></tr>
-        <tr><th scope="row">Print time</th><td class="r">142 hours in 14 plates</td></tr>
-        <tr><th scope="row">Turned through in the computer</th><td class="r">38,456 positions, no part hits another</td></tr>
+        <tr><th scope="row">Plastic</th><td class="r">3.0 kg plain, 0.86 kg nylon with carbon fibre</td></tr>
+        <tr><th scope="row">Print time</th><td class="r">143 hours in 15 plates</td></tr>
+        <tr><th scope="row">Turned through in the computer</th><td class="r">38,456 positions in the run of 23 December, no part hits another</td></tr>
       </tbody></table>
   </div>
 </section>
@@ -129,12 +143,12 @@
   <a class="nextup" href="proof.html"><span class="dim">What was checked, what broke, and what nobody has tested yet.</span><b>What is proven</b></a>
   <div class="hole" aria-hidden="true"></div>
   <div class="cols">
-    <p class="small dim m">State of 23 December 2026. No complete machine exists yet, nothing of this version has been fired, and no drill of it has been in soil. Hollow figures on this site are calculated, solid ones are real.</p>
-    <ul class="small"><li><a href="dart.html">Dart</a></li><li><a href="launcher.html">Launcher</a></li><li><a href="proof.html">Proof</a></li><li><a href="why.html">Why</a></li></ul>
-    <ul class="small"><li><a href="build.html">Build</a></li><li><a href="next.html">Next</a></li><li><a href="try.html">Try it</a></li><li><a href="proof.html#made">How it was made</a></li></ul>
+    <div class="small dim m"><p>State of 23 December 2026. No complete machine exists yet, nothing of this version has been fired, and no drill of it has been in soil. Hollow figures on this site are calculated, solid ones are real.</p><p>Pictures are rendered from the drawings. Built with the help of AI.</p></div>
+    <ul class="small"><li><a href="dart.html">Dart</a></li><li><a href="launcher.html">Launcher</a></li><li><a href="proof.html">Proof</a></li></ul>
+    <ul class="small"><li><a href="why.html">Why</a></li><li><a href="build.html">Build</a></li><li><a href="next.html">Next</a></li><li><a href="try.html">Try it</a></li><li><a href="proof.html#made">How it was made</a></li></ul>
   </div>
 </footer>
-<script type="module" src="js/site.js"></script>
-<script type="module" src="js/launcher-page.js"></script>
+<script src="app/site.js" data-run="js/launcher-page.js" defer></script>
+
 </body>
 </html>

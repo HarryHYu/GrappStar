@@ -1,0 +1,151 @@
+@title Proof
+@desc What of GrappStar was calculated, simulated and really tried, what broke on the way, and the empty table that waits for the field.
+@search An honest status page of the GrappStar project: what is measured, what is only calculated, a test table that is empty on purpose, 23 simulated missions, old versions of the dart that failed, and how AI was used. It could also be found as a validation report, a test plan or lessons learned. Layers of soil, hollow and solid figures.
+@run js/proof-page.js
+<section class="shot">
+  <img src="media/head-proof.webp" alt="The dart lies on bare soil, its two drills in the ground, the rope running off to the left" width="1920" height="1080" fetchpriority="high">
+  <div class="in"><h1>What is proven, and what is not</h1>
+    <p class="lead">Short version: a lot was calculated and simulated, a few things were measured on the bench, one full size dart was printed and put together. Nothing of the present version has been fired, and no drill has been in soil.</p>
+    <p class="key" style="margin-top:10px"><span><b class="calc">38</b>calculated or simulated</span><span><b>75</b>real</span></p></div>
+</section>
+
+<section class="band topsoil ground">
+  <div class="in">
+    <div class="head"><h2>This table is empty on purpose</h2>
+      <p class="lead">The guesses were written down first, so nobody can bend them later. The right column fills up when the tests are done, with the failures too.</p></div>
+    <table class="stack wait">
+      <thead><tr><th scope="col">Test</th><th scope="col">How often</th><th scope="col">The model says</th><th scope="col">Measured</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Mass of the dart, ready to fly</th><td data-l="Tries:">3</td><td data-l="Model:">255 g</td><td class="e"><span class="vh">not yet</span></td></tr>
+        <tr><th scope="row">Mass of the launcher with battery and dart</th><td data-l="Tries:">3</td><td data-l="Model:">{{=launcher_ready}}</td><td class="e"><span class="vh">not yet</span></td></tr>
+        <tr><th scope="row">Speed with one, two and three springs</th><td data-l="Tries:">10 each</td><td data-l="Model:">{{=speed1}}, {{=speed2}} and {{=speed3}} m/s</td><td class="e"><span class="vh">not yet</span></td></tr>
+        <tr><th scope="row">Distance with one, two and three springs</th><td data-l="Tries:">10 each</td><td data-l="Model:">{{=dist1}}, {{=dist2}} and {{=dist3}} m</td><td class="e"><span class="vh">not yet</span></td></tr>
+        <tr><th scope="row">Stands up after a real landing</th><td data-l="Tries:">30 on loam, 30 on sand</td><td data-l="Model:">all of 125 different landings</td><td class="e"><span class="vh">not yet</span></td></tr>
+        <tr><th scope="row">Drills go in while the rope pulls gently</th><td data-l="Tries:">10 for each soil</td><td data-l="Model:">should bite in loam, unknown in sand</td><td class="e"><span class="vh">not yet</span></td></tr>
+        <tr><th scope="row">Highest pull before it has moved 5 cm, settled garden soil</th><td data-l="Tries:">10 fresh spots</td><td data-l="Model:">20 to 60 N, best guess 38</td><td class="e"><span class="vh">not yet</span></td></tr>
+        <tr><th scope="row">The same in dry sand</th><td data-l="Tries:">10 fresh spots</td><td data-l="Model:">3 to 14 N, best guess 6</td><td class="e"><span class="vh">not yet</span></td></tr>
+        <tr><th scope="row">A printed plough of the same mass, before 5 cm and up to 60 cm</th><td data-l="Tries:">10 for each soil</td><td data-l="Model:">75 N in dry sand after 60 cm, others measured that</td><td class="e"><span class="vh">not yet</span></td></tr>
+        <tr><th scope="row">Pull that lifts the rover's rear wheels</th><td data-l="Tries:">3, before any winch pull</td><td data-l="Model:">27 N for 5 kg, 40 N for 10 kg</td><td class="e"><span class="vh">not yet</span></td></tr>
+        <tr><th scope="row">Whole cycles without a hand on it</th><td data-l="Tries:">20 in a row</td><td data-l="Model:">23 of 23 in software</td><td class="e"><span class="vh">not yet</span></td></tr>
+      </tbody></table>
+    <p class="m dim" style="margin-top:28px">Ten good tries out of ten do not mean "it always works". The true rate can still be anything from 69 to 100 percent. That is why the numbers of tries are fixed before the first one.</p>
+  </div>
+</section>
+
+<section class="band loam ground g2">
+  <div class="in">
+    <div class="head"><h2>What the computer has checked</h2>
+      <p class="lead">The real programs ran against pretend machines: motor, springs, rope, contacts and dart, with friction and with faults on purpose.</p></div>
+    <div class="figs">
+      <div><div class="num calc"><span data-roll>{{=missions}}</span></div><p>whole missions in one run on {{=missions_on}}, all three programs working together. The launcher's was version {{=missions_program}}. The list is below.</p></div>
+      <div><div class="num calc"><span data-roll>7,600</span></div><p>shots in 497 simulated hours, with random orders, broken contacts and power cuts. That was the launcher's older program, {{=fuzz_program}}. One of them left 15 mm of loose rope where 11.5 were allowed. That was the one miss of this search. It did not find everything, see below.</p></div>
+      <div><div class="num calc"><span data-roll>{{=launcher_positions}}</span></div><p>positions of the launcher's {{=launcher_parts}} parts in the run of {{=launcher_positions_on}}, looking for parts that touch. None do, after two repairs: a lever cut into the rail, and a wire loop of the dart rubbed on the sled. Some shapes changed after that run, so it has to be done again.</p></div>
+    </div>
+    <h3 style="margin-top:64px">The 23 missions</h3>
+    <ol class="missions">
+      <li>All goes well</li><li>All goes well, without the gentle pull while drilling</li><li>Pull never calibrated: the rover must refuse to tow</li><li>Very short, stiff rope</li><li>Motor jams while drawing</li>
+      <li class="p">Power cut early in the draw</li><li class="p">Power cut late in the draw</li><li class="p">Power cut between the order and the shot</li><li class="p">Power cut during the gentle pull</li><li class="p">Power cut during the test pull</li><li class="p">Power cut while the rope holds the rover</li><li class="p">Power cut while winding in</li>
+      <li>Drills jammed: the test pull must catch it</li><li>Dart drags at 20 N: the rover must notice</li><li>Rope catches on something on the way home</li><li>Cable pulled out during the tow</li><li>Cable drops out for a moment</li><li>Rubbish on the line between the computers</li>
+      <li>Landed in water: fetch it and throw again</li><li>WiFi drops right after landing</li><li>Dart falls silent while drilling</li><li>Battery sags during the tow</li><li>Motor runs on after every stop</li>
+    </ol>
+    <h3 style="margin-top:clamp(56px,7vw,100px)">Then a second look found {{=weak_places}} weak places</h3>
+    <p class="m">The launcher's program was reviewed once more, against a second model of the machine, written from nothing. The worst find: the contact that feels the sled at the front sticks and lets go too late. The program then counts wrong and draws too far.</p>
+    <div class="figs two before">
+      <div><div class="num calc">{{=weak_before}}<small>of {{=weak_before_of}}</small></div><p><b>Before.</b> Simulated draws with that fault that ended in a shot nobody had ordered.</p></div>
+      <div><div class="num calc">{{=weak_after}}<small>of {{=weak_after_of}}</small></div><p><b>After the repair.</b> The same fault, more draws.</p></div>
+    </div>
+    <p class="m">All {{=weak_places}} were closed on 23 December. The new version, {{=program}}, passes {{=checks}} checks and compiles for the launcher's board. It has not run on the board yet, and the 23 missions above were not repeated with it so far.</p>
+    <p class="m"><b>What no program can stop</b> is a broken motor driver. For that there is a yellow plug in the motor's battery wire with a string of 3 metres on it.</p>
+    <p class="m"><b>One finding is a warning.</b> When the program was told the wrong number of springs, 145 of 300 simulated launchers stopped with a fault, and 2 let go during the draw. So nobody may stand in front, whatever the program says.</p>
+  </div>
+</section>
+
+<section class="band plastic">
+  <div class="in two">
+    <div class="stick-side head" style="margin:0"><h2>What is real</h2>
+      <p class="lead">Not much yet, but each of these happened on a table and not in a program.</p></div>
+    <ul class="rows solid">
+      <li><b>22,000 orders, no errors.</b> The launcher's board and the rover's computer talked for ten minutes. Half of the answers came within 1.8 thousandths of a second. Bare board, older program.</li>
+      <li><b>127 answers over WiFi, no errors.</b> The dart's board on the table, 40 seconds, older program.</li>
+      <li><b>Five motors of an earlier dart</b> on a breadboard. All ran, and their currents were read. A stalled worm motor takes about 180 thousandths of an ampere, a pair of drill motors about 700.</li>
+      <li><b>A wiper motor taken apart</b> and wired again, running on its driver.</li>
+      <li><b>The rover's camera</b> measured with a test pattern: 0.32 pixels off.</li>
+      <li><b>One full size dart</b>, version 36, printed in plain plastic and put together. More about it below.</li>
+      <li><b>The next plastic dart</b> has been printing since 23 December 2026. The launcher is not printed yet.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="band sand ground g3">
+  <div class="in">
+    <div class="head"><h2>What did not work</h2>
+      <p class="lead">The old darts, all to the same scale, drills down as if at work. Each one had a reason to go.</p></div>
+    <div class="strip" id="old" tabindex="0" role="group" aria-label="Old versions of the dart, side by side"></div>
+    <div class="arrows" data-for="old"><button class="btn" type="button" data-d="back">Back</button><button class="btn" type="button" data-d="on">Next</button></div>
+    <p class="m lead" style="margin-top:clamp(36px,4vw,60px)"><b>The present dart has one too, found on 23 December.</b> A check that also turned the drills showed that the thread of a drill can catch the rear corner of the body when the arms swing out, in 9 of 18 positions. The earlier check had only moved the arms. On the plastic dart that corner gets filed, and the next drawing has a slope there.</p>
+  </div>
+</section>
+
+<section class="band plastic">
+  <div class="in">
+    <div class="head"><h2>Numbers we had to take back</h2>
+      <p class="lead">For weeks this project said the dart holds 49 N in garden soil and 17 N in dry sand. Both came out of a simulation, and both had been typed into it: 25 and 7 N for each drill. The program only gave them back.</p>
+      <p class="m">Real soil sums replaced them on 23 December 2026. The new numbers are lower and wider, and they have their own doubts: a factor of one and a half in garden soil, a factor of two in sand.</p></div>
+    <div class="holds" id="holds"></div>
+    <ul class="rows back">
+      <li><b>The springs were too strong.</b> A second, independent calculation found that two of our own spring numbers did not fit each other. The longest throw went down from 5.8 m to 4.8 m, before the launcher was built.</li>
+      <li><b>The rope can tip the rover.</b> It leaves the launcher about 55 cm above the ground and pulls a light rover on to its nose. By our sums that happens at about 27 N with a rover of 5 kg, before the soil gives way, and the program does not notice. So there is no winch pull before the tipping point is measured with a luggage scale.</li>
+      <li><b>170 landings were 125.</b> Twenty runs on sand had only repeated runs on loam, and thirty others were five positions run several times. All had been counted as new.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="band clay ground">
+  <div class="in">
+    <div class="head"><h2>One plastic dart taught more than the simulations</h2>
+      <p class="lead">Version 36 was printed at full size and put together by hand. This is what felt wrong, and what the present dart does about it.</p></div>
+    <table class="stack">
+      <thead><tr><th scope="col">What was wrong</th><th scope="col">What changed</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">The leg motor's holder was loose and nearly fell out</th><td>the space round it is filled, and a screw holds it</td></tr>
+        <tr><th scope="row">The trays for the boards were shaky</th><td>they slide under lips into a wedge, and the tail cover locks them</td></tr>
+        <tr><th scope="row">Joints too tight for a real printer</th><td>one table of gaps for all joints, and a small fit test</td></tr>
+        <tr><th scope="row">Hard to take apart</th><td>no glue, five screws, all from outside</td></tr>
+        <tr><th scope="row">The rope pulled on a plate that was only a cap</th><td>the rope goes round a post in the frame</td></tr>
+        <tr><th scope="row">Nothing held the nose</th><td>a bead snaps into a groove</td></tr>
+        <tr><th scope="row">No room for the wires</th><td>channels for them, all 47 wires checked together in the drawing</td></tr>
+        <tr><th scope="row">Small tabs broke with the supports</th><td>no thin tabs on parts that are handled</td></tr>
+        <tr><th scope="row">Drill tips blunt</th><td>sharp point, thread down to 1.2 mm from it</td></tr>
+      </tbody></table>
+    <p class="m lead" style="margin-top:36px">A tenth fault came out later, on photographs of the real motors. Two of them had been drawn turned by a quarter turn and would never have fitted. Several computer checks had passed them.</p>
+  </div>
+</section>
+
+<section class="band loam ground g2">
+  <div class="in">
+    <div class="head"><h2>The launcher had old lives too</h2></div>
+    <div class="olds">
+      <figure><img src="media/old-station.jpg" alt="The first launcher station, a computer picture from November" loading="lazy" width="900" height="675"><figcaption class="capn"><b>3 November.</b> One motor and a reel like on a fishing rod. It could not aim and needed bought parts.</figcaption></figure>
+      <figure><img src="media/old-d50.jpg" alt="The second launcher, a computer picture" loading="lazy" width="900" height="675"><figcaption class="capn"><b>Early November.</b> Aims up and down, two motors, 202 printed pieces, about 213 hours of printing. Too much. It was cut down to two jobs: throw, and wind in.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band topsoil ground g3" id="made">
+  <div class="in two">
+    <div class="head stick-side" style="margin:0"><h2>How it was made</h2>
+      <p class="lead">Most of the drawings, programs, simulations, checks and much of the text, this website included, were made with an AI tool, Claude, under the direction of the student.</p></div>
+    <div>
+      <ul class="rows">
+        <li><b>The student</b> set the goals and the rules, chose between designs, and did the printing, wiring, building and measuring by hand. The faults of the printed dart were found by hand too.</li>
+        <li><b>The AI tool</b> wrote the drawings as program code, the programs, the simulations and most of the checks.</li>
+      </ul>
+      <p style="margin-top:24px">What that means for a reader:</p>
+      <ul class="screws" style="margin-top:14px">
+        <li>A tool that checks its own work shares its own blind spots. The two motors drawn the wrong way round passed several checks.</li>
+        <li>"All tests passed" says that a program does what its tests ask. The same tool wrote both.</li>
+        <li>So real tests count more than any table on this site.</li>
+      </ul>
+    </div>
+  </div>
+</section>

@@ -36,8 +36,10 @@ def studio(floor_z=0.0, scale=1.0, dark=True, floor=True, centre=(0, 0, 0), key=
     if floor:
         n = N("floor"); p = n.obj(); g = n.noise(p, 60.0 / k, 4.0, 0.6); b = n.noise(p, 3.0 / k, 3.0, 0.6)
         r = n.add(0.36, n.add(n.mul(n.sub(g, 0.5), 0.20), n.mul(n.sub(b, 0.5), 0.10))); m = n.finish(n.bsdf(base=(0.012, 0.0125, 0.014, 1) if dark else (0.7, 0.7, 0.7, 1), rough=r, spec=0.32, normal=n.bump(g, 0.00002 * k, 1.0)))
-        # floor with a wide sweep up behind
-        s = 14.0 * k; me = mesh("floor", [(-s, -s, 0), (s, -s, 0), (s, s, 0), (-s, s, 0)], np.array([[0, 1, 2, 3]]), m, smooth=0); obj("floor", me, "ENV").location = (c.x, c.y, floor_z)
+        # a round table top that sweeps up into a wall far behind, so that there is no edge
+        r = [0.0, 0.4, 0.9, 1.6, 2.4] + [2.4 + 1.6 * math.sin(a) for a in np.linspace(0.1, math.pi / 2, 14)] + [4.0, 4.0]; z = [0.0] * 5 + [1.6 - 1.6 * math.cos(a) for a in np.linspace(0.1, math.pi / 2, 14)] + [3.0, 6.0]; m_ = 96; a_ = np.linspace(0, 2 * math.pi, m_, endpoint=False)
+        V = [(q * k * math.cos(t), q * k * math.sin(t), h * k) for q, h in zip(r[1:], z[1:]) for t in a_] + [(0, 0, 0)]; F = [[j * m_ + i, j * m_ + (i + 1) % m_, (j + 1) * m_ + (i + 1) % m_, (j + 1) * m_ + i] for j in range(len(r) - 2) for i in range(m_)] + [[len(V) - 1, i, (i + 1) % m_] for i in range(m_)]
+        me = mesh("floor", V, F, m, smooth=60); obj("floor", me, "ENV").location = (c.x, c.y, floor_z)
     A = lambda nm, l, sz, pw, cl, sp=180: area(nm, c + Vector(l) * k, c, (sz[0] * k, sz[1] * k), pw * k * k, cl, sp)
     A("key", (0.16, -0.34, 0.52), (0.42, 0.30), 6.0 * key, warm); A("rim_l", (0.42, 0.52, 0.22), (0.09, 0.75), 6.5 * rim, cool); A("rim_r", (-0.55, 0.38, 0.30), (0.10, 0.70), 6.0 * rim, cool); A("top", (0.0, 0.12, 0.75), (0.95, 0.10), 3.4 * rim, (1, 1, 1)); A("fill", (-0.7, -0.5, 0.18), (0.5, 0.4), 0.9 * key, cool)
     if floor:                                                                                          # the edge lights shine on the thing, only a little of them on the table

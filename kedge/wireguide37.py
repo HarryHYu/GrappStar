@@ -918,14 +918,14 @@ HELP = [
 # ------------------------------------------------------------------ 7. the page
 # the page itself. docs/build/wire_guide_launcher.py fills the same page with the launcher's wires: what differs comes in the data (key, panels, first, h1, smp, facts, rt)
 PAGE = r"""<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="color-scheme" content="light"><title>@@TITLE@@</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="color-scheme" content="light"><title>@@TITLE@@</title><meta name="claude:search" content="@@SEARCH@@">
 <style>
 :root{--a:#ffbf00;--al:#fff4cf;--g:#6a6a6a;--l:#d6d6d6}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
 body{margin:0;background:#fff;color:#000;font:17px/1.42 Arial,"Liberation Sans",Helvetica,sans-serif}
 button{font:inherit;color:#000;background:#fff;border:2px solid #000;border-radius:8px;cursor:pointer;touch-action:manipulation}button:disabled{color:#999;border-color:#bbb;cursor:default}
 button:focus-visible,label:focus-within,[tabindex]:focus-visible{outline:3px solid var(--a);outline-offset:2px}h1,h2,h3,p,ul,ol{margin:0;padding:0}
-header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid #000}.hd{display:flex;align-items:center;gap:10px;padding:7px 12px;max-width:1400px;margin:auto}.hd button{padding:6px 12px;min-height:42px;font-weight:bold}.hd .t{flex:1;min-width:0;font-size:15px;line-height:1.25}.hd .t b{display:block;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid #000;padding-top:env(safe-area-inset-top)}.hd{display:flex;align-items:center;gap:10px;padding:7px 12px;max-width:1400px;margin:auto}.hd button{padding:6px 12px;min-height:42px;font-weight:bold}.hd .t{flex:1;min-width:0;font-size:15px;line-height:1.25}.hd .t b{display:block;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bar{height:7px;background:#e6e6e6}.bar i{display:block;height:100%;background:#000;width:0}
 footer{position:fixed;left:0;right:0;bottom:0;z-index:20;background:#fff;border-top:1px solid #000;padding:8px 10px calc(8px + env(safe-area-inset-bottom))}footer div{display:flex;gap:8px;max-width:1400px;margin:auto}footer button{min-height:54px;font-weight:bold;font-size:18px}#back{flex:0 0 25%}#what{flex:1;font-size:15px;line-height:1.15;border-width:1px;font-weight:normal}#next{flex:0 0 32%;background:#000;color:#fff}#next:disabled{background:#eee;color:#888;border-color:#bbb}
 main{max-width:1400px;margin:auto;padding:10px 12px 104px;display:flex;flex-direction:column;gap:14px}
@@ -1116,7 +1116,7 @@ def assemble(D):
     return out, O, R, X, V, Q
 def page(D):
     pages, O, R, X, V, Q = assemble(D); data = dict(key="wire-guide-v37", panels=["lower", "upper", "frame"], first="big battery out, loop plug out, USB out.", ci=[p["id"] for p in pages].index("cells"), di=[p["id"] for p in pages].index("w15"), pages=pages, pads=Q, views={k: v[0] for k, v in V.items()}, col=COL, w={n: w["col"] for n, w in D["wires"].items()}, mode=MODE, help=HELP)
-    t = PAGE.replace("@@TITLE@@", "Solder the dart, one wire at a time").replace("@@MAP@@", the_map(D, O, R, X)).replace("@@SYM@@", "".join(f'<g id="v-{k}">{v[1]}</g>' for k, v in V.items())).replace("@@DATA@@", json.dumps(data, separators=(",", ":"), ensure_ascii=True).replace("</", "<\\/")); return t, pages
+    t = PAGE.replace("@@TITLE@@", "Solder the dart, one wire at a time").replace("@@SEARCH@@", "Step by step soldering guide for the anchor dart: one wire per page, both pads marked in a drawing, cut length and colour, the meter test after every joint, and stop pages before power goes on. Works on a phone, keeps your ticks. Also called wiring guide or wire by wire.").replace("@@MAP@@", the_map(D, O, R, X)).replace("@@SYM@@", "".join(f'<g id="v-{k}">{v[1]}</g>' for k, v in V.items())).replace("@@DATA@@", json.dumps(data, separators=(",", ":"), ensure_ascii=True).replace("</", "<\\/")); return t, pages
 
 # ------------------------------------------------------------------ 8. the cutting sheet, 1:1
 FONT = "/usr/share/fonts/truetype/liberation/LiberationSans-%s.ttf"

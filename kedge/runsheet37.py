@@ -268,7 +268,7 @@ E += steps(["No plug in the 2-pin socket, no USB, <b>no bench supply: the cells 
             "Done before step 4." + str(ST["module"]) + ": the MP1584 alone, on the 12 V battery with its fuse: plus to IN+, minus to IN-, meter on OUT+ and OUT-, turn its tiny screw until it shows 5.04 V (5.00 to 5.08 is fine). It takes many turns.",
             "Still no plug in the 2-pin socket. USB: the tail cover is still off, so plug straight into the XIAO (hold deck 2 with a finger while you push); flash firmware/dart (Board XIAO_ESP32S3, USB CDC On Boot Enabled). Serial Monitor 115200: you should see the KEDGE ready line.",
             "Type z: the I2C scan should list 0x40 (INA219) and 0x4A (BNO085). Type i: current near zero. Type b: attitude changes when you tilt the dart.",
-            "Unplug USB. Power loop plug in (hold the white header with a finger). The XIAO starts from the cells; the WiFi KEDGE appears; the web page at 192.168.4.1 shows the battery voltage (6.0 to 8.4 V)."])
+            "Unplug USB. Power loop plug in (hold the white header with a finger). The XIAO starts from the cells; the WiFi KEDGE appears; the web page at 192.168.4.1 shows the battery voltage (6.8 to 8.4 V; under 7.4 V: charge first)."])
 E += [p("9. Motor direction test (bare stubs first, the drills when the pods are on; then again with everything on)", H2)]
 E += steps(["Key 2 (hold): the leg N20 stubs turn the way that lifts the leg up over the nose. Key @ turns them back. If wrong, swap the leg N20's leads at DRV#1 BOUT1 / BOUT2.",
             "Key 1: the deploy stubs turn anticlockwise seen from the left (the pods will swing down). Key ! turns them back. If wrong, swap the deploy leads at DRV#1 AOUT1 / AOUT2.",

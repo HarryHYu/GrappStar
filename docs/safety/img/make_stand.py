@@ -16,10 +16,10 @@ names = {f.name for f in fm.fontManager.ttflist}
 plt.rcParams["font.family"] = "Liberation Sans" if "Liberation Sans" in names else "Arial"
 F = 9
 fig = plt.figure(figsize=(174 / 25.4, 93 / 25.4))
-ax = fig.add_axes([0, 0, 1, 1]); ax.set_xlim(-8.1, 15.4); ax.set_ylim(-7.0, 5.6); ax.set_aspect("equal"); ax.axis("off")
+ax = fig.add_axes([0, 0, 1, 1]); ax.set_xlim(-8.1, 20.4); ax.set_ylim(-7.0, 5.6); ax.set_aspect("equal"); ax.axis("off")
 T = lambda x, y, s, **k: ax.text(x, y, s, fontsize=k.pop("fs", F), ha=k.pop("ha", "center"), va=k.pop("va", "center"), **k)
 # the free zone
-ax.add_patch(Rectangle((0, -5), 15, 10, fill=False, lw=2.2, ec="k"))
+ax.add_patch(Rectangle((0, -5), 20, 10, fill=False, lw=2.2, ec="k"))
 ax.add_patch(Rectangle((-3, -5), 3, 10, fill=False, lw=1.2, ec="k", ls=(0, (5, 3))))
 T(7.5, 4.3, "NOBODY IN HERE, from the first push or click until it is empty", weight="bold", fs=10)
 # where it lands
@@ -41,9 +41,9 @@ ax.add_patch(Rectangle((3.0, -4.75), .5, .35, fc="k")); T(3.8, -4.55, "phone on 
 # measures
 def dim(x0, y0, x1, y1, s, **k):
     ax.annotate("", (x0, y0), (x1, y1), arrowprops=dict(arrowstyle="<|-|>", lw=1.1, color="k", shrinkA=0, shrinkB=0)); T((x0 + x1) / 2 + k.pop("dx", 0), (y0 + y1) / 2 + k.pop("dy", 0), s, weight="bold", backgroundcolor="w", fs=10, **k)
-dim(0, -5.7, 15, -5.7, "15 m   (20 m on a hard floor with 3 springs)")
+dim(0, -5.7, 20, -5.7, "20 m   (15 m only in front of a solid end, 2 m high)")
 dim(-3, -5.7, 0, -5.7, "3 m")
-dim(14.2, 0, 14.2, 3.9, "5 m"); dim(14.2, -5, 14.2, 0, "5 m"); ax.plot([1.5, 8.2], [0, 0], color="k", lw=.7, ls=(0, (6, 4)), zorder=0)
+dim(19.2, 0, 19.2, 3.9, "5 m"); dim(19.2, -5, 19.2, 0, "5 m"); ax.plot([1.5, 8.2], [0, 0], color="k", lw=.7, ls=(0, (6, 4)), zorder=0)
 T(6.0, -6.6, "seen from above, all distances calculated", fs=8)
 out = os.path.join(os.path.dirname(os.path.abspath(__file__)), "who_stands_where.png")
 fig.savefig(out, dpi=300); print(out)

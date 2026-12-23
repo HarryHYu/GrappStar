@@ -83,7 +83,9 @@ We use what the team of the garden pull test made: their plate, their way of pul
 
 `python3 one_morning.py draw 3 5 1 6 2 2` makes two empty tables, `morning_level.csv` and `morning_up.csv`, in the order of pulling. Fill in soil, `kg_first_5cm`, `kg_60_to_120cm` (0, it is long out by then) and `end`. Then `python3 one_morning.py sum morning_level.csv results morning_up.csv`.
 
-By hand, for all complete rounds: x = ln(screw / stick). Mean m, standard deviation s. Range: from e^(m - 2.201 s / 3.464) to e^(m + 2.201 s / 3.464) for 12 rounds. Do this once with a calculator. It is your own check of the program.
+**Quicker, on the phone:** `docs/next_version/anchor_tests/results/ENTER_PULLS.html` takes the form, makes the picture and the sentences, and saves the same table. A round in which one piece reached 15 kg is counted and named, but it is not in the ratio.
+
+By hand, for all complete rounds without a limit: x = ln(screw / stick). Mean m, standard deviation s. Range: from e^(m - 2.201 s / 3.464) to e^(m + 2.201 s / 3.464) for 12 rounds. Do this once with a calculator. It is your own check of the program.
 
 ## Before a competition
 

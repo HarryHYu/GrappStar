@@ -8,7 +8,7 @@ from reportlab.lib import colors
 from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle, PageBreak, Image, KeepTogether
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
-from platenames37 import FILES
+from platenames37 import FILES, files
 import round37 as R
 OUT, PK = sys.argv[1], sys.argv[2]; TEN = R.ten(PK); PIC = R.name(PK, "build_in_pictures")                 # TEN: the words for print round 10
 _F = [("/System/Library/Fonts/Supplemental/Arial.ttf", "/System/Library/Fonts/Supplemental/Arial Bold.ttf"),
@@ -53,11 +53,11 @@ FIT = P.get("FIT", {})
 # round 4: the assembly steps (section 4) by name, so every cross reference follows the order
 ST = {k: i + 1 for i, k in enumerate(["contacts", "tabs", "legn20", "deployn20", "jst", "module", "cells", "clamps", "slidein", "joints", "power", "flats", "dcouplers", "drills", "pods",
                                       "lid", "covers", "line", "tailcover", "leg", "nose", "motion"])}   # 23 Dec: the battery cells and their clamps go in after both decks were wired and powered on the bench; round 7: tests and deploy couplers with everything open, then the lid; round 8: the pods too (their leads are pulled in and soldered from above)
-E += [p("The dart, round 10: build day run sheet" if TEN else "KEDGE dart v37: build day run sheet", H1)] + ([box(f"<b>{R.WARN_DRILLS}</b><br/><b>{R.WARN_WAIT}</b>")] if TEN else [])
+E += [p("The dart, round %s: build day run sheet" % R.rnd(PK) if TEN else "KEDGE dart v37: build day run sheet", H1)] + ([box(f"<b>{R.WARN_DRILLS}</b><br/><b>{R.WARN_WAIT}</b>")] if TEN else [])
 E += [
       p(f"Dart: one PPA-CF frame carries every load; translucent PETG covers slide on from the tail; TPU nose. 160 long, {2 * 32.4:.1f} wide with the pods folded. "
         f"Mass about {fo['mass_g']:.0f} g with the bought parts, no putty (everything printed at 100 %). Righting leg 0 to {P['LEG_DEG']:.0f}°, drill pods hinged at x 50, 0 to {P['DEPLOY_DEG']}°. "
-        + (R.NEW + " " if TEN else "v37 was made after your first test print: more clearance everywhere, the line round a post printed in the frame (threaded from outside through a U tunnel), the motors held by screws or their shafts, "
+        + (R.new(PK) + " " if TEN else "v37 was made after your first test print: more clearance everywhere, the line round a post printed in the frame (threaded from outside through a U tunnel), the motors held by screws or their shafts, "
         "trays that seat firmly without a click, a nose that snaps on, no glue anywhere, and everything comes apart again (section 5). ") + "Every part was checked on the 3D model "
         "(nothing touches, the pods, the leg and the drill leads swing clear at 1° steps, the hard stops catch them, every slide in this sheet's order goes in and out clear). <b>Nothing of this version is tested yet: every number here is calculated.</b>"),
       box(f"<b>This sheet starts when the new black parts are printed and cleaned: then go to section 2.</b> Printing stands at the end (section 1). Build the first plastic dart before that, with its own sheets and its own drills. "
@@ -136,10 +136,10 @@ E += [p("1. Print the real parts (after the test dart fits and its answers are i
         "Every part at 100 % infill, all materials. Hours are estimates; the slicer decides. Print from the 3MF / STL files: they carry the "
         "0.6 chamfers on every outer edge; the STEP files are the CAD solids without those chamfers.")]
 rows = [["File", "Material", "Parts", "Grams", "Hours (est.)"]]
-order = ["0_PLA_fit_coupon", "0b_TPU_fit_coupon_rings", "A_PPA-CF_real", "C_PETG_case", "D_TPU_nose_clamps", "E_PLA_augers"]
+order = ["0_PLA_fit_coupon", "0b_TPU_fit_coupon_rings", "A_PPA-CF_real", "C_PETG_case", "D_TPU_nose_clamps", "E_PLA_augers"] + (["K_PLA_key"] if R.elf(PK) else [])
 for k in order:
     if k not in PR["plates"] or (TEN and k[0] == "0"): continue
-    v = PR["plates"][k]; rows.append([(R.PRINT_NOW.get(k, FILES[k] + " (same as before)") if TEN else FILES[k]).replace("_", " "), v["material"], ", ".join(dict.fromkeys(R.SAY[q] for q in v["parts"]) if TEN else v["parts"]) if not k.startswith("0") else "%d test pieces" % len(v["parts"]), "%.0f" % v["grams"], "%.1f" % v["est_hours"]])
+    v = PR["plates"][k]; rows.append([(R.files(PK).get(k, files(PK)[k] + " (same as before)") if TEN else files(PK)[k]).replace("_", " "), v["material"], ", ".join(dict.fromkeys(R.SAY[q] for q in v["parts"]) if TEN else v["parts"]) if not k.startswith("0") else "%d test pieces" % len(v["parts"]), "%.0f" % v["grams"], "%.1f" % v["est_hours"]])
 rows.append(["", "", "Total (without the fit test)", "%.0f" % PR["totals"]["grams"], "%.1f" % PR["totals"]["est_hours"]])
 E += [tbl(rows, [42, 16, 79, 13, 19])]
 E += [p("The plate of the real black parts and the test build also carry two SPARE leg couplers (all four are the same part). How each part lies on the bed (every part has a flat face on the bed; the layer directions were chosen for the loads):", B)]
@@ -248,6 +248,7 @@ BUILD = ["NO BATTERY CELL IS IN, and none goes in before step 4.%d: so nothing i
             "Camera in its pocket if fitted (the TPU nose's sleeve holds its front, the frame's tube its back), then push the TPU nose straight onto the frame's seat until its bead clicks into the groove. To take it off: pull it straight off by hand.",
             "Motion test with everything on (section 9, step 4)."]
 if TEN: BUILD = R.swap(BUILD, R.RUN)
+if R.elf(PK): BUILD = R.swap(BUILD, [q for q in R.RUN11 if not q[0].startswith(("150 N", "Then the yard"))])
 assert len(BUILD) == len(ST) == len(TITLE)
 E += steps(["<b>%s.</b> %s" % (TITLE[k], t) for k, t in zip(ST, BUILD)])
 HEAD_UP = P["LEG_STUB"] + 8.0 - math.sqrt(P["R_OUT"] ** 2 - P["LEG_Z"] ** 2)     # round 4: the M3 x 8 bottoms on the leg stub's end, its head this far out
@@ -288,10 +289,10 @@ E += steps(["Key 2 (hold): the leg N20 stubs turn the way that lifts the leg up 
             "Key 3 (after step 4.%d, the pods on, the lid still off): watch the threads. On BOTH drills the ridges must seem to crawl from the sharp tip toward the motor (that is what pulls the drill into the ground). Seen from the tail, the RIGHT drill then turns anticlockwise and the LEFT one clockwise. Key # turns them back. If one is wrong, swap that motor's two wires on DRV#2 only." % ST["pods"],
             "Then set the stub flats (step 4.%d) and go on (couplers, pods, lid, covers, line, tail cover, leg, nose). With the pods and leg fitted: run each key in short bursts. The pods stop on their deploy stops at %.2f° and on their fold stops at 0°; the leg stops on its groove floor folded and in the nose flute at the far rest; the drill leads follow the pods without pulling tight (the slot grips them: the span outside keeps its length and bows up and out when the pod folds)." % (ST["flats"], P["DEPLOY_DEG"]),
             "LEG CHECK (once, on the bench): raise the leg to about 90° with the motor, then power OFF. Stand the dart on its tail (nose up) and hold it: the leg now sticks out sideways, level. Hang 0.25 kg (a small 250 ml water bottle on a string) on the leg's pad end for 10 s; then hold the dart nose down and do it again (the weight now pulls the other way). Look at each leg cheek's slot (under the coupler, on the leg's side) with a torch: it must not open, nothing creaks and the leg comes back to where it was. Do not hang more on it: at about 0.5 kg the small leg couplers are meant to slip on the motor's shaft and save the motor. If the leg turns loosely later (after a hard landing, say), that is what happened: reprint the two leg couplers (0.1 g each; the plate with the black parts has two spares).",
-            "LINE PULL TEST (once, before the first launch): hook a luggage scale on the line about 30 cm behind the tail, hold the dart by its body and pull straight back along the dart, slowly, to 40 N (4 kg on the scale) on a PLA test frame, 150 N (15 kg) on the PPA-CF frame; hold 5 s. Nothing may creak; look at the tie block through the window. Never pull more than that.",
+            "LINE PULL TEST (once, before the first launch): hook a luggage scale on the line about 30 cm behind the tail, hold the dart by its body and pull straight back along the dart, slowly, to 40 N (4 kg on the scale) on a PLA test frame, " + R.PULL80 + " Nothing may creak; look at the tie block through the window. Never pull more than that.",
             "DRILL BITE TEST (outdoors, 5 minutes, worth doing as soon as ONE drill is printed): one drill motor with its auger in your hand, turning the way that screws in. Practise on a kitchen scale how 20 g, 150 g and 300 g feel. Then lean the drill over, about halfway between flat and 45°, tip on the soil, and press that hard: garden bed, lawn, dry dirt. It should pull itself in within about 5 s at 150 g. If it does not, send a video before printing more. A gentle pull on the line (about 200 to 300 g) helps the whole dart in the same way: its tips point back toward the rover and dig in like a ship's anchor.",
-            "Then the yard tests with the whole dart: DART_PULLTEST.md in the docs folder (test 1: do the drills go in, with the line slack and with a gentle pull; test 2: how hard can the rover pull)."])
+            (R.RUN11[-1][1].replace("</li><li>", "<br/>") if R.elf(PK) else "Then the yard tests with the whole dart: DART_PULLTEST.md") + " in the docs folder (test 1: do the drills go in, with the line slack and with a gentle pull; test 2: how hard can the rover pull)."])
 E += [p("Checks behind this sheet, all on the 3D model, none on a real dart yet: no contact at 1° steps (pods, leg and the drill leads' free spans), hard stops deploy +2.5° %.1f mm3 and fold -3° %.1f mm3 of overlap (they catch), every slide clear in and out (incl. the cell clamps, the couplers, the pod caps with their fingers, the leg N20 and holder coming out downward, the leg lifting off); deck 1 clear when the clamps push it up; walls 1.2 and up; launcher fit; STEP files reimport valid." %
         (C["stops"]["deploy_+2.5"], C["stops"]["fold_-3"]), S)]
-doc = SimpleDocTemplate(R.pdf(PK, "run_sheet"), pagesize=A4, leftMargin=14 * mm, rightMargin=14 * mm, topMargin=12 * mm, bottomMargin=12 * mm, title="The dart, round 10: run sheet" if TEN else "KEDGE v37 run sheet", author="")
+doc = SimpleDocTemplate(R.pdf(PK, "run_sheet"), pagesize=A4, leftMargin=14 * mm, rightMargin=14 * mm, topMargin=12 * mm, bottomMargin=12 * mm, title="The dart, round %s: run sheet" % R.rnd(PK) if TEN else "KEDGE v37 run sheet", author="")
 doc.build(E + [PageBreak(), box("<b>From here on: only for printing.</b> Are the new black parts, the covers and the drills printed? Then you do not need these pages." if TEN else "<b>From here on: only for printing.</b> The fit test, the test print and the real parts. Is your big plate printed? Then you do not need these pages.")] + PRINTING); print("wrote", R.pdf(PK, "run_sheet"))

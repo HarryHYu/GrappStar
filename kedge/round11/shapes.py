@@ -50,7 +50,7 @@ def bridge(xf, squeezed=0.0):
     return o
 DISC = dict(d=18.2, hole=8.0, t=.4)
 def disc(x0):
-    """SOFT WASHER (TPU, 0.4) round a cell's button, on both cells: it covers the whole rim (minus). The button (0.72) stands through its hole and holds it in place;
+    """SOFT RING (TPU, 0.4) round a cell's button, on both cells: it covers the whole rim (minus). The button (0.72) stands through its hole and holds it in place;
     the cells hold it from both sides. Its corner, up and to the left, stands between the solder joint and the cell"""
     r = DISC["d"] / 2; a = math.radians(4); ear = pyz([(0, ZC), (0, ZC + r), (8.6, ZC + r), (8.6, ZC)], x0, x0 + DISC["t"])
     ear = rnd(ear, lambda e: abs(e.center().Y - 8.6) < 1e-3 and abs(e.center().Z - ZC - r) < 1e-3, 1.5)
@@ -60,7 +60,7 @@ def disc(x0):
 KZ0 = -15.9                                          # its flat underside = the print bed
 FINGER_X = 150.5
 def key():
-    """KEY for the ON plug: the plug's own wire loop goes round its BAR (the loop is closed after that, so it can not come off). Its BLOCK covers the charge
+    """KEY for the ON plug: the plug's own wire loop goes round its CROSSBAR (the loop is closed after that, so it can not come off). Its BLOCK covers the charge
     socket. Its FINGER goes into the empty slot at the left beside the ON socket; at the charge socket there is no slot, so there the finger stops the
     plug before it reaches the socket"""
     block = bx(157.2, 159.6, -6.7, -.4, KZ0, -8.4)
@@ -71,6 +71,9 @@ def key():
     fing = bx(FINGER_X, 157.5, 8.35, 9.55, KZ0, -12.95) + pyz([(9.5, -14.25), (10.85, -12.95), (9.5, -12.95)], FINGER_X, 159.3)
     k = block + right + left + bar + fing
     k = cham(k, lambda e: abs(e.center().X - FINGER_X) < 1e-3, .4)
+    k = cham(k, lambda e: abs(e.center().X - 159.6) < 1e-3 and e.center().Z > -13.7 and e.center().Y < 0, .5)          # the block's back, where the finger pulls
+    k = cham(k, lambda e: abs(e.center().Z + 12.95) < 1e-3 and e.center().X > 159.4 and e.center().Y > 5.5, .4)
+    k = cham(k, lambda e: abs(e.center().Y + 6.6) < 1e-3 and abs(e.center().Z + 13.75) < 1e-3, .4)
     k = cham(k, lambda e: abs(e.center().X - 165.0) < 1e-3 and e.center().Y < 2.0 and e.center().Z > KZ0 + .1, .5)
     return k
 def cover_cut(x0, x1):

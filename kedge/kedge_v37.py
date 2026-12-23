@@ -22,6 +22,8 @@ from build123d import *
 import build123d as _bd
 import trimesh
 import manifold3d as m3
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from round11 import shapes as R11              # round 11: battery seat and soft bridge, soft rings, key for the ON plug, camera dummy (the same shapes as the small test plate)
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else "out36"
 os.makedirs(OUT, exist_ok=True)
@@ -67,13 +69,13 @@ P = dict(
     CAP_Y=(26.3, 29.3), INS_D=4.0, INS_L=6.0, INS_OD=4.2, INS_LEN=5.0, SCREW_CLR=3.4,   # M3 x 4 x 5 heat-set inserts as base designs them (base/cad/lib/fits.py): hole Ø4.0, 5 long + 1 melt room = 6 deep
     # power and boards (M)
     CELL_D=18.66, CELL_L=36.87, CELL_Z=-9.0,     # v37: cells and decks 0.2 up (keel 1.2 under the cells)
-    CONTACT=3.6, MIDPLATE=0.3,
+    CONTACT=2.4, MIDPLATE=0.3,
     LOCK_WIRE_D=1.0,                            # v37 round 2: the drill auger's lock wire (steel, a straightened paperclip)
     TIE_Z=-3.0, TIE_Y=0.0, TIE_R=4.4, TIE_BORE=3.0, TIE_W=8.0, TIE_MOUTH_R=1.2, TIE_WIN=(11.0, -4.6, -1.4), TIE_KNOT_Y=1.5,   # v37 round 4: the line runs round a HORIZONTAL U tunnel (centreline r 4.4, bore 3.0: room for the threader's tail and the taped line) round a printed post (Ø5.8) in the frame's tie block (|y| 8.0: 0.9 of wall outside the mouths' r 1.2 bells), its two mouths in the frame's aft face at y +-4.4; the tail cover's window (width, z0, z1) inside the pusher's Ø14 hole; the knot sits where the line pulls it (into base's yoke line bore, y about 1.5)
     CAP_D=8.0, CAP_L=12.0, BALLAST_G=14.6, BAL_RHO=9.0,
     RHO=dict(PPA=1.20, PETG=1.27, TPU=1.21, PLA=1.24),
 )
-P.update(LAYOUT="frame_v36", POD_DIR=1, VERSION="v37")
+P.update(LAYOUT="frame_v36", POD_DIR=1, VERSION="v37", ROUND=11)
 # ---- v37 FIT TABLE: every joint takes its clearance from here (Harry: "our intricate parts are barely fitting"). Values from the
 # fit coupon (fit_coupon_v37.stl): print it first, pick the clearance that slides / turns / presses right, set it here, regenerate.
 FIT = dict(
@@ -127,10 +129,12 @@ X_DPK = (DX - N20_RX - FIT["pocket"], DX + N20_RX + FIT["pocket"])            # 
 X_DCR = (X_DPK[0] - 1.2, X_DPK[1] + 1.2)                                       # its cradle: the rear wall is the front contact bulkhead
 X_FILL = 43.5                                                                  # the solid front block's aft end (v37: the old cradle's front)
 X_D1B = (56.6, 58.6)                                                           # front contact bulkhead (unchanged)
-X_C1 = (X_D1B[1] + P["CONTACT"], X_D1B[1] + P["CONTACT"] + P["CELL_L"])
+X_SEAT = X_D1B[1] + P["CONTACT"]                                               # round 11: the cells sit against a HARD SEAT at the nose end (before, only the front spring pressed them to the rear plate: every landing threw them off it)
+X_C1 = (X_SEAT, X_SEAT + P["CELL_L"])
 X_MID = (X_C1[1], X_C1[1] + P["MIDPLATE"])
 X_C2 = (X_MID[1], X_MID[1] + P["CELL_L"])
-X_D2 = (X_C2[1] + 1.0, X_C2[1] + 3.0)
+X_D2 = (137.24, 139.24)                                                        # the rear wall, where it was; round 11: 2.2 behind the last button, room for the soft bridge that pushes the rear plate after the cells
+assert abs(X_D2[0] + 0.8 - X_C2[1] - R11.REAR_ROOM) < 1e-6
 X_END = L - P["END_T"]
 DECK1, DECK2 = 1.6, 9.2                     # board deck top surfaces (v37: +0.2 with the cells; round 3: deck 2 0.1 up, so deck 1 pushed up 0.3 by
                                             # its clamps leaves the VTX 0.09 and the BNO085 0.13 under deck 2 and its 1.2 ledges: no thin relief)
@@ -542,8 +546,8 @@ assert P["JAM_BORE"] - JAM_D >= 0.6 and P["NUT_AF"] + 0.35 > JAM_D + 1.0
 # fed in through one tangential hole in the hub. The pull goes hub -> wire -> bushing -> arm, never through the motor's gearbox (an N20
 # output shaft takes only a few N along its axis), and the hub still turns freely (the wire turns with it, sliding in the bushing's groove).
 LW_D, LW_C, LW_CA = P["LOCK_WIRE_D"], FIT["wire"], 0.10            # radial play each side (FIT wire), axial play each side
-LW_RB = BUSH_D / 2 - 0.5                                    # bushing groove bottom (r 7.45: 1.25 of wall left at the can's round sides)
-LW_RH = LW_RB + LW_D + 2 * LW_C                             # hub groove top (r 8.75: 0.6 of hub wall left over it)
+LW_RB = 7.3                                                 # bushing groove bottom (round 11: 7.3, was 7.45: 1.1 of wall left at the can's round sides; a fixed number, so the drill's file does not wait for the measured shaft)
+LW_RH = LW_RB + LW_D + 2 * LW_C                             # hub groove top (r 8.6: 0.75 of hub wall over it, two clean lines; was 0.6)
 LW_RC = (LW_RB + LW_RH) / 2                                 # wire centre radius
 LW_XB = (BW1 + 0.05, BW1 + 0.05 + LW_D + 2 * LW_CA)         # bushing groove x (round the motor's terminal space)
 LW_XC = sum(LW_XB) / 2
@@ -979,10 +983,11 @@ def rail_profile(s):
     pts = [(RY, -21.0), (WY, -21.0), (WY, 21.0), (RYT, 21.0), (RYT, Z_RS), (RY, Z_RS - 0.5)]
     return [(s * y, z) for y, z in pts]
 
-BMS_DX = 3.4                                                  # v37: the BMS 3.4 mm aft (the pod sweep thins the rail's outside to 1.0 at x 63..65.6)
+BMS_DX = 4.6                                                  # v37: the BMS 3.4 mm aft (the pod sweep thins the rail's outside to 1.0 at x 63..65.6)
 RAIL_POCKETS = [(128.0, X_TP + 1.0, 0.9, 7.05, (1, -1), "BNO085 (22.77 wide, at the tail end of deck 1: it slides in from the tail)"),
                 (X_C1[0] + 0.2 + BMS_DX, X_C1[0] + 0.8 + BMS_DX + 40.8 + 0.6, -8.5, 0.5, (1,), "BMS stick on edge (left)", WY - 1.2)]   # v37: rail 1.2 here, the BMS 0.47 off cell 1
 
+SEAT_TOP = -0.4                                              # round 11: top of the hard seat (0.8 under deck 1)
 BOARD = {"xiao": (22.75, 17.74, 4.49), "drv8833_1": (20.31, 12.70, 3.5), "drv8833_2": (20.31, 12.70, 3.5),
          "ina219": (25.69, 20.32, 4.70), "bno085": (25.72, 22.77, 4.77), "mp1584": (22.26, 16.96, 3.98),
          "vtx": (42.25, 19.91, 6.01), "bms_2s": (40.8, 2.1, 8.0)}      # (x, y, z) as mounted
@@ -1147,12 +1152,9 @@ def build_frame():
     # --- contact bulkheads (springs front, plates rear) and the cell saddles
     for xa, xb in (X_D1B, X_D2):
         body = body + (bx(xa, xb, -RY - 0.3, RY + 0.3, KZ, DECK1 - 1.2) & cylx(2 * RIN, 10, xa - 1))
-    # v37 (no glue): a U rim on each contact bulkhead holds the battery contact's Ø9 plate (it drops in from above, the cell presses it)
-    for xf, d in ((X_D1B[1], 1), (X_D2[0], -1)):
-        xa, xb = sorted((xf - d * 0.01, xf + d * 1.3))
-        rim = cylx(9.0 + 0.3 + 2.4, xb - xa, xa, z=P["CELL_Z"]) - cylx(9.0 + 0.3, xb - xa + 1, xa - 0.5, z=P["CELL_Z"]) - bx(xa - 1, xb + 1, -4.65, 4.65, P["CELL_Z"], 20) \
-            - bx(xa - 1, xb + 1, -8, 8, P["CELL_Z"] + 0.01, 20)                               # (the U's arms end at the centre: no thin tips)
-        body = body + rim
+    # round 11: no U rims any more. Front: the wall is filled up to the cell's flat end, a hard ring seat with the battery spring in a round pocket in it;
+    # a landing presses the cells on the seat (up to about 25 kg for a few ms), never on the spring. Rear: a pocket for the soft bridge (cut last)
+    body = body + (R11.seat_fill(X_D1B[1], X_SEAT, SEAT_TOP) & cylx(2 * RIN, 10, X_D1B[1] - 1))
     cz = P["CELL_Z"]; sr = P["CELL_D"] / 2 + 0.27
     for i_, xs_ in enumerate(RING_XS):
         sad = (prism_yz([(-RY - 0.3, KZ), (RY + 0.3, KZ), (RY + 0.3, cz + 1.2), (-RY - 0.3, cz + 1.2)], xs_, xs_ + 2.4) & cylx(2 * RIN, 4, xs_ - 1)) - (cylx(2 * sr, 4, xs_ - 1, z=cz) & bx(0, 200, -20, 20, KZ + 0.9, 20))
@@ -1315,18 +1317,20 @@ def build_frame():
     # clamps push it up against them (the reaction stays near the rails, so the deck does not bow up under the VTX)
     for s in (1, -1):
         body = body + bx(D1_LIP[0], D1_LIP[1], s * D1_LIP[2], s * yo, DECK1 + D1_UP, DECK1 + D1_UP + 1.2)
+    y_st = 9.5                                                                             # round 11: the end stops begin here (were at 8.8: a cell going in from above, 9.33 half wide, hit them by 0.5; nobody had checked that way in)
     for xm, s in CELL_PADS:                                                                # seat for each TPU cell clamp on the rail face: two end
         zb_, zt_ = DECK1 - 1.2 - 1.8 + D1_UP, DECK1 - 1.2 - 0.1                             # stops (x) and a wall behind it (takes its outward push); 0.1 under the deck going in
         for d in (-1, 1):
             xa = xm + d * (PAD_L / 2 + 0.3); xb = xa + d * 1.6
-            body = body + bx(xa, xb, s * (PAD_Y[1] + 0.2), s * yo, zb_, zt_)
-            body = body + prism_yz([(s * (RYT + 0.01), zb_ + 0.01), (s * (PAD_Y[1] + 0.2), zb_ + 0.01), (s * (RYT + 0.01), zb_ - (RYT - PAD_Y[1] - 0.2))], *sorted((xa, xb)))   # round 3: 45 deg under
+            body = body + bx(xa, xb, s * y_st, s * yo, zb_, zt_)
+            body = body + prism_yz([(s * (RYT + 0.01), zb_ + 0.01), (s * y_st, zb_ + 0.01), (s * (RYT + 0.01), zb_ - (RYT - y_st))], *sorted((xa, xb)))   # round 3: 45 deg under
         body = body + bx(xm - PAD_L / 2 - 0.4, xm + PAD_L / 2 + 0.4, s * (PAD_Y[2] + 0.05), s * yo, zb_, zt_)
         body = body + prism_yz([(s * (RYT + 0.01), zb_ + 0.01), (s * (PAD_Y[2] + 0.05), zb_ + 0.01), (s * (RYT + 0.01), zb_ - (RYT - PAD_Y[2] - 0.05))], xm - PAD_L / 2 - 0.4, xm + PAD_L / 2 + 0.4)
     body = body + (bx(X_D1B[0], X_D1B[1], -7.0, 7.0, DECK1 - 1.2, DECK1 + 1.7))                # lip over the deck's front tongue (1.2 over the slot)
     body = safe_sub(body, bx(X_D1B[0] - 0.3, X_D1B[1] + 0.5, -5.0 - FIT["slide"], 5.0 + FIT["slide"], DECK1 - 1.2 - 0.4, DECK1 + D1_UP + 0.2), 'deck tongue slot (round 3: 0.4 under, 0.2 over the deck pushed up)')
     body = safe_sub(body, bx(X_D2[0] - 0.3, X_D2[1] + 0.3, -RY - 0.5, RY + 0.5, DECK1 - 1.35, DECK1 - 1.1), 'rear bulkhead top 0.15 under deck 1')
-    body = safe_sub(safe_sub(body, cylx(10.0, 0.8, X_D1B[1] - 0.8 + 0.01, z=P["CELL_Z"]), 'cylx(10.0, 0.8, X_D1B[1] - 0'), cylx(10.0, 0.8, X_D2[0] - 0.01, z=P["CELL_Z"]), 'cylx(10.0, 0.8, X_D2[0] - 0.')
+    body = safe_sub(body, R11.seat_cuts(X_D1B[1], X_SEAT, SEAT_TOP), 'round 11: pocket of the battery spring, its way in from above, its wire to the left')
+    body = safe_sub(body, R11.rear_cuts(X_D2[0]), 'round 11: pocket of the soft bridge')
     # v37: the holder's well, foot pocket, insert hole and the wire channel are cut last (OCC re-filled the well in a later cut)
     sl = FIT["slide"]
     # round 6: up to the can's top (z 1.0) the well takes the whole holder; above it only the holder's two side plates: between them the
@@ -1356,7 +1360,7 @@ def build_frame():
     return body
 
 # stations and small features
-RING_XS = (X_C1[0] + 7, X_C1[1] - 9, X_C2[0] + 9, X_C2[1] - 7)
+RING_XS = (69.2, 90.07, 108.37, 129.24)                      # the cells' saddles (round 11: they stay where they were, the cells are 1.2 further forward)
 CAP_HOLES = ((38.5, DZ - 1.7),)                              # one M3 x 8 per cap (it only clamps); round 6: 2.2 of wall to the leg coupler's groove, 1.2 from the peg's pocket to the stop face
 CAP_PINS = ((38.5, DZ - 1.7), (34.7, DZ - 3.4))                    # bosses on the cap's inner face in pockets in the lobe: they carry the load (round 6: both inside the lobe's face; round 8: the second Ø4.0 and lower, 1.2 under the leg coupler's groove)
 CAP_PIN_D = (5.8, 4.0)
@@ -1383,7 +1387,7 @@ D1_NOTCH = (154.0, 8.0)                                      # round 7: deck 1's
 TONGUE_2 = (DECK2_Y - 2.0, DECK2_Y)                          # deck 2's two tail tongues (|y|; round 3, review M6: 2.0 wide, v37 1.65)
 TONGUE_L = 1.5                                               # tongue length past the cover's inner face (deck 1's pockets 2.0 deep; deck 2's run through the cover)
 D1_UP = FIT["slide"]                                         # v37 round 3 (review S1): deck 1 slides in 0.3 under the rail lips; the TPU clamps then push it up 0.3 against them
-CELL_PADS = (((X_C1[0] + X_C1[1]) / 2 + 1.5, -1), ((X_C2[0] + X_C2[1]) / 2 + 1.5, 1))   # TPU cell clamps: (x centre, side): cell 1 right (the BMS is left), cell 2 left
+CELL_PADS = ((82.135, -1), (119.305, 1))   # TPU cell clamps: (x centre, side): cell 1 right (the BMS is left), cell 2 left
 PAD_L, PAD_Y, PAD_ZT = 20.0, (7.1, 8.6, 10.15), -4.6          # length; |y| blade inner, blade outer, base outer; blade foot z. Round 9 (Harry: a print is never perfect): the blade bites 0.80 into
                                                              # the cell (was 0.45) and is 1.5 thick (was 1.8): the same push (about 6 N), but it still pushes with 0.4 of print error (the old one hardly did)
 
@@ -1567,6 +1571,7 @@ def build_tail_plate():
         tp = tp - bx(X_TP - 1, L + 1, s * (TONGUE_2[0] - 0.3), s * (TONGUE_2[1] + 0.3), DECK2 - 1.2 - 0.2, DECK2 + 0.2)   # round 3 (S2): through (deck 2's seat varies)
         fc_ = face_chamfer(s * (TONGUE_2[0] + TONGUE_2[1]) / 2, DECK2 - 0.6, TONGUE_2[1] - TONGUE_2[0] + 0.6, 1.6, 0.3)
         if fc_ is not None: tp = tp - fc_
+    tp = tp - R11.cover_cut(X_TP - 1.0, L + 1.0)                                          # round 11: the opening goes 4.5 further out beside the ON socket only: the slot for the key's finger
     for c in LEGCUT[-1:]:
         tp = tp - c
     tp = tp - (cylx(2 * 23.0, 3.0, X_TP - 1.0) - Solid.make_cone(R - 0.7 - 1.0, R - 0.7 + 2.0, 3.0, Plane.YZ.offset(X_TP - 1.0)))   # leading edge 0.7
@@ -1857,6 +1862,17 @@ for i_, (xm, s) in enumerate(CELL_PADS):
     add("cell_pad_%d" % (i_ + 1), build_cell_pad(s, xm), "hull", "#2b2b2b", material="TPU", print_dir="y", explode=(0, s * 8, 14),
         orient="on its flat inner side (the base and the blade share it), TPU 95A, no supports",
         note="TPU cell clamp (v37, Harry: batteries must not rattle), cell %d, %s side: sits between two stops on the rail face under deck 1; its 1.5 blade's foot sits 0.80 into the cell's upper flank and bends out, pressing the cell down and across into its saddle (about 6 N, and still 3 N with 0.4 of print error). Boxed in: stops at both ends, the rail behind, deck 1 on top; it only stops the rattle, the cell itself cannot leave under deck 1. Fit after the cells, before deck 1" % (i_ + 1, "left" if s > 0 else "right"))
+# round 11: the soft bridge, the two soft rings, the key of the ON plug, the camera's dummy (kedge/round11/shapes.py)
+add("contact_bridge", R11.bridge(X_D2[0] + 0.8, R11.SQ), "hull", "#2b2b2b", material="TPU", print_dir="z", explode=(6, 0, 14),
+    orient="standing on its lower end, brim 3 mm, no supports, TPU 95A",
+    note="Soft bridge (round 11): two legs in a pocket in the rear wall, a leaf, a ridge the rear contact plate lies on, a collar round the plate. Squeezed %.1f (as drawn here) it pushes the plate after the cells, about 7 N; it follows them if they move, so the contact stays closed at launch and landing. Put in before the cells" % R11.SQ)
+for i_, x_ in enumerate((X_C1[1] - 0.72, X_C2[1] - 0.72)):
+    add("cell_ring_%d" % (i_ + 1), R11.disc(x_), "hull", "#2b2b2b", material="TPU", print_dir="x", explode=(0, 0, 20), orient="flat, two layers of 0.2, brim 3 mm, TPU 95A",
+        note="Soft ring (round 11) on cell %d's button: covers its whole rim (minus), so neither strip nor plate can touch it. The button stands through it and holds it, the cells hold it from both sides; its corner stands between the solder joint and the cell" % (i_ + 1))
+add("on_key", R11.key(), "hull", "#f2c200", material="PLA", print_dir="z", explode=(22, 0, 0), orient="on its flat underside, 0.2 layers, no supports, a bright colour, NOT carbon filled",
+    note="Key of the ON plug (round 11): the plug's own wire loop runs round its crossbar; the block covers the charge socket while the dart is on; the finger goes into the slot beside the ON socket. At the charge socket there is no slot: the plug stops before it goes in")
+add("camera_dummy", R11.lens_dummy(P["CAM_Z"], (P["CAM_W"], P["CAM_H"]), P["NOSE_LIP"] + P["CAM_LENS"], 19.8), "hull", "#2b2b2b", material="TPU", print_dir="x", explode=(-22, 0, 0), orient="open end down, brim 3 mm, no supports, TPU 95A",
+    note="Soft dummy (round 11) in the camera's place for the first throws: closes the nose's hole. Either the dummy or the camera, never both")
 deck2 = build_deck2()
 add("deck2", deck2, "hull", "#5f6876", material="PPA-CF", print_dir="z", explode=(0, 0, 36),
     orient="flat on the bed (layers in x-y)",
@@ -1894,7 +1910,7 @@ def taper_auger(lefthand):
     hr, rc0, rc1 = HUB_D / 2, P["D_CORE0"] / 2, P["D_CORE1"] / 2
     rd = P["D_TIP_R"]
     neck = lambda z: rc0 + (hr - rc0) * (1 + math.cos(math.pi * (z - XE0) / (XR - XE0))) / 2
-    prof = [(0.0, S0), (hr - 0.4, S0), (hr, S0 + 0.4)] + [(neck(z_), z_) for z_ in np.linspace(XE0, XR, 25)] + [(rc1, XT0), (rd, TIP), (0.0, TIP)]
+    prof = [(0.0, S0), (hr - 0.3, S0), (hr, S0 + 0.3)] + [(neck(z_), z_) for z_ in np.linspace(XE0, XR, 25)] + [(rc1, XT0), (rd, TIP), (0.0, TIP)]
     body = revolve(round_poly(prof, {len(prof) - 3: 25.0}))
     def r_body(z):
         if z <= XE0: return hr
@@ -1909,7 +1925,7 @@ def taper_auger(lefthand):
         return r_body(z) + h0 + (P["D_TIP_FLIGHT_H"] - h0) * min(1.0, (z - XC0) / (zf1 - XC0))
     z0 = XE0 + (XR - XE0) * math.acos(2 * (rf - 0.5 - rc0) / (hr - rc0) - 1) / math.pi + P["D_LAND"]
     fl = buttress_flight(z0, zf1, P["D_PITCH"], r_body, r_out, P["D_LOAD_DEG"], P["D_LEAD_DEG"], P["D_LAND"], lefthand=lefthand)
-    cav = revolve([(0.0, S0 - 1.0), (R_BORE, S0 - 1.0), (R_BORE, LW_XH[0]), (LW_RH, LW_XH[0]), (LW_RH, LW_XH[1]), (R_BORE, LW_XH[1] + LW_RH - R_BORE),   # (lock wire groove; its ceiling as printed is a 45 deg cone now: no support in it. The wire pulls on its other side)
+    cav = revolve([(0.0, S0 - 1.0), (R_BORE + 0.35, S0 - 1.0), (R_BORE + 0.35, S0), (R_BORE, S0 + 0.7), (R_BORE, LW_XH[0]), (LW_RH, LW_XH[0]), (LW_RH, LW_XH[1]), (R_BORE, LW_XH[1] + LW_RH - R_BORE),   # (lock wire groove; its ceiling as printed is a 45 deg cone now: no support in it. The wire pulls on its other side)
                    (R_BORE, X_ROOF0 - R_BORE + R_FLAT), (P["D_SPINE_BORE"] / 2, X_ROOF0 + R_FLAT - P["D_SPINE_BORE"] / 2),   # the roof over the gearbox: one 45 deg cone from the bore on (the flat ring asked for a tree of support 27 deep in the hub)
                    (P["D_SPINE_BORE"] / 2, SPINE_END), (0.0, SPINE_END + P["D_SPINE_BORE"] / 2)], 72)
     xna = X_NA if lefthand else X_NA_R                       # round 4: the right-hand auger's hex is RH_SHIFT longer (its insert sits behind the nut)
@@ -2002,7 +2018,7 @@ def drill(prefix, side, color):
         note="Drill arm (PPA-CF): round head on the Ø9 D coupler between the rail journal and the cap (no glue: the cap retains it, the D flat keys it), keel HORN on the inner %.1f mm (its leading face is the deploy stop face, radial, %.0f mm long; bears on the lobe about 11 to 18.5 from the pivot), fold lug (fold stop), thrust shoulder, bushing that holds the drill gearmotor by its can; the motor leads leave by a Ø2.8 hole from behind the can to the shoulder's top (round 3)" % (P["HORN_Y1"] - POD_FACE, P["HORN_R"]))
     want_right = side < 0
     au = taper_auger(lefthand=not want_right)
-    add(prefix + "_auger", au, "legs", "#b23a48", parent=prefix, material="PLA", print_dir="x", explode=(0, 0, 0),
+    add(prefix + "_auger", au, "legs", "#b23a48", parent=prefix, material="PPA-CF", print_dir="x", explode=(0, 0, 0),
         orient="standing on its base (point up), brim 5 mm",
         note="Tapered drill auger, %s-hand (v35 flights), SHARP point (Ø%.1f) with the thread running down the point to %.1f mm from the tip (Harry 20 Dec 2026: getting the tip into the dirt is the hard part; once the first turn bites, the screw pulls the pod in). Round 3: driven by one M3 nut (locked by a brass insert as a jam nut) in a hex pocket with %.1f of float each way, the shaft in a Ø%.1f clearance bore; lock wire hole mirrored per hand" % ("right" if want_right else "left", 2 * P["D_TIP_R"], P["D_FLIGHT_GAP"], P["NUT_FLOAT"], P["D_SPINE_BORE"]))
     can = cylx(P["MOTOR_W"], GB0 - MB, MB) & bx(MB - 1, GB0 + 1, -P["MOTOR_H"] / 2, P["MOTOR_H"] / 2, -10, 10)
@@ -2126,10 +2142,10 @@ env("camera", bx(cx0, cx0 + P["CAM_D"] - P["CAM_LENS"], -P["CAM_W"] / 2, P["CAM_
     "#1d3557", "Caddx Ant (optional for the MVP: fit, do not wire yet)")
 def hw(name, solid, color, note, parent=None, pos=(0, 0, 0), axis=None, deg=(0, 0), **kw):
     add(name, solid, "electronics", color, note=note, printable=False, parent=parent, step=False, pos=pos, axis=axis, deg=deg, **kw)
-spr = cylx(9.0, 3.0, X_C1[0] - 3.6 + 0.3, z=cz)
-hw("contacts_front_spring", spr, "#c0c0c0", "battery spring (B-) on the front contact bulkhead: its Ø9 plate drops into the bulkhead's U rim (no glue)")
+spr = cylx(9.0, R11.SPRING_ROOM - 0.02, X_SEAT - R11.SPRING_ROOM + 0.01, z=cz)
+hw("contacts_front_spring", spr, "#c0c0c0", "battery spring (B-) in its round pocket in the hard seat (3.5 deep, no glue)")
 hw("contacts_mid_strip", cylx(9.0, 0.3, X_MID[0], z=cz) + bx(X_MID[0], X_MID[1], -1.5, 1.5, cz + 4.3, cz + 8.8), "#c0c0c0", "BM tap strip between the cells (clamped between them; its tab 0.4 under the cell tops)")
-hw("contacts_rear_plate", cylx(9.0, 0.8, X_C2[1] + 0.1, z=cz), "#c0c0c0", "rigid contact plate (B+) on the rear bulkhead: drops into the bulkhead's U rim (no glue)")
+hw("contacts_rear_plate", cylx(9.0, R11.PLATE_T - 0.01, X_C2[1] + 0.005, z=cz), "#c0c0c0", "flat contact plate (B+, 0.3 to 0.8 thick) on the soft bridge, between its raised edges (no glue)")
 for nm, txt in (("jst_loop", "JST-XH 2-pin power loop socket (shorting plug = ON): 5.75 x 7.4 x 7.0, its pins forward; the side with the two slots toward the middle"),
                 ("jst_charge", "JST-XH 3-pin charge socket (bench only): 5.75 x 9.9 x 7.0, its pins forward; the side with the two slots toward the middle")):
     y0, y1, z0, z1 = JST[nm]; yp_ = math.copysign(JST_PIN_Y, y0 + y1)
@@ -2137,13 +2153,8 @@ for nm, txt in (("jst_loop", "JST-XH 2-pin power loop socket (shorting plug = ON
     for i_ in range(2 if nm == "jst_loop" else 3):
         b_ = b_ + bx(JST_X[0] - 3.4, JST_X[0] + 0.01, yp_ - 0.32, yp_ + 0.32, z0 + 2.45 + 2.5 * i_ - 0.32, z0 + 2.45 + 2.5 * i_ + 0.32)
     hw(nm, b_, "#f5f5f5", txt)
-# round 8: the shorting plug as it sits for a shot: body, flange (back at x 159.8) and its loop of wire (Ø1.5, 6 behind the tail face)
-y0, y1, z0, z1 = JST["jst_loop"]; xm_ = JST_X[1]
-plg = bx(xm_ + 0.01, xm_ + 2.8, y0 + 0.02, y0 + 5.1, z0 + 0.85, z1 - 0.85) + bx(xm_ + 2.0, xm_ + 2.8, y0 + 0.9, y1 - 0.02, z0 + 0.05, z1 - 0.05)
-for i_ in range(2):
-    plg = plg + cylx(1.5, 4.2, xm_ + 2.79, y=JST_PIN_Y, z=z0 + 2.45 + 2.5 * i_)
-plg = plg + bx(xm_ + 5.6, xm_ + 7.0 + 1.0, JST_PIN_Y - 0.75, JST_PIN_Y + 0.75, z0 + 2.45 - 0.75, z0 + 4.95 + 0.75)
-hw("jst_plug", plg, "#e9e4d4", "the ON switch: a JST-XH 2-pin plug with its two contacts joined by a short loop of wire (keep the loop under 6 behind the tail face; pull it out by the loop)", mass_g=0.4)
+# round 11: the shorting plug with its wire loop round the crossbar of the key
+hw("jst_plug", R11.plug_loop(), "#e9e4d4", "the ON switch: a JST-XH 2-pin plug, its two contacts joined by a loop of wire that runs round the crossbar of the key; pull it out by the key", mass_g=0.4)
 hw("antenna", cylx(3.0, 22, 102.0, y=-7.95, z=10.8), "#222222", "VTX u.FL 5.8 GHz antenna under the PETG top cover (keep it out of the carbon frame's shadow; optional for the MVP)")
 hw("xiao_antenna", bx(134.0, 154.0, 9.0, 9.3, 9.4, 13.0), "#c8a000", "XIAO 2.4 GHz FPC antenna standing on deck 2 beside the XIAO, under the PETG top cover (v37: the cover slides past it)")
 hw("capacitor", cylz(P["CAP_D"], P["CAP_L"], -14.0, x=CAP_X, y=0.0), "#334488",

@@ -10,7 +10,9 @@ FILES = {
     "A_PPA-CF_real": "4_dart_real_black_parts_PPA-CF",
     "C_PETG_case": "5_dart_real_covers_PETG",
 }
-SAY = {"0": "fit test", "0b": "fit test, soft pieces", "0c": "fit test, socket piece", "E": "drills", "T": "test build", "D": "soft parts",
+R11 = {"E_PLA_augers": "2_dart_drills_black_PPA-CF_or_PLA", "K_PLA_key": "3_dart_key_of_the_ON_plug_PLA"}      # print round 11 (folder pack_v39): one drill file for both plastics, and the key
+SAY = {"K": "key of the ON plug", "0": "fit test", "0b": "fit test, soft pieces", "0c": "fit test, socket piece", "E": "drills", "T": "test build", "D": "soft parts",
        "A": "real black parts", "C": "real covers"}
-def path(pk, key): return f"{pk}/{FILES[key]}.3mf"
+def files(pk): return dict(FILES, **R11) if str(pk).rstrip("/").endswith("pack_v39") else FILES
+def path(pk, key): return f"{pk}/{files(pk)[key]}.3mf"
 def say(key): return SAY[key.split("_")[0]]

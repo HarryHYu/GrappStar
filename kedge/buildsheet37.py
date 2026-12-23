@@ -57,6 +57,8 @@ E0 = ["contacts_front_spring", "contacts_mid_strip", "contacts_rear_plate"]
 SC = screws()
 def screw_near(p): return min(SC, key=lambda m: np.linalg.norm(m.centroid - np.array(p)))
 IN = ["frame"] + E0 + ["bms_2s"]
+ELF = "contact_bridge" in PJ                                          # print round 11: soft bridge, soft rings, key, camera dummy
+if ELF: IN += ["contact_bridge"]
 P = {}
 # what is what: the labelled picture of the plate (filepics37.py), and left or right
 P["names"] = f"{IMG}/names.jpg"
@@ -73,8 +75,8 @@ P["0a"] = pic("0a", ["frame"], [(q, (0, 0, 0)) for q in INS], (47, 20, 6), 112, 
 P["0b"] = pic("0b", ["frame"], [(q, (0, 0, 0)) for q in INS], (152, 0, 0), 125, 25, 22, (), [("two inserts, level", (420, 40), tuple(ins_near((153, 15, 3)).centroid + np.array([2.5, 0, 0])))], w=800, h=700, size=32)
 P["0c"] = pic("0c", [], [(flip(M("frame")), (0, 0, 0), COL["frame"])] + [(flip(q), (0, 0, 0)) for q in INS], (44, 0, 6), 175, 238, 50, (),
               [("one insert, on the floor of the hollow", (400, 40), tuple(flip(ins_near((23, 0, -12))).centroid + np.array([0, 0, 2.5]))), ("nose", (110, 420), (15, 0, 8))], w=800, h=700, size=32)
-P["1"] = pic("1", ["frame"], [("contacts_front_spring", (0, 0, 26)), ("contacts_rear_plate", (0, 0, 26)), ("bms_2s", (0, -3, 30), NEW2)], (100, 0, 6), 300, 62, 38,
-             [((61, 0, 34), (61, 0, 20)), ((138, 0, 34), (138, 0, 20))], [("plate (rear)", (260, 60), (138, 0, 22)), ("thin battery board, on edge", (600, 60), (88, 8, 27)), ("spring (front)", (960, 60), (61, 0, 22))])
+P["1"] = pic("1", ["frame"], [("contacts_front_spring", (0, 0, 26)), ("contacts_rear_plate", (0, 0, 26)), *([("contact_bridge", (0, 0, 26))] if ELF else []), ("bms_2s", (0, -3, 30), NEW2)], (100, 0, 6), 300, 62, 38,
+             [((61, 0, 34), (61, 0, 20)), ((138, 0, 34), (138, 0, 20))], [("plate on the soft bridge" if ELF else "plate (rear)", (260, 60), (138, 0, 22)), ("thin battery board, on edge", (600, 60), (88, 8, 27)), ("spring (front)", (960, 60), (61, 0, 22))])
 hold = ["leg_carrier", "n20_leg", "leg_shaft"]
 P["3"] = pic("3", IN, [("leg_carrier", (0, 0, -34)), ("n20_leg", (0, 0, -34), NEW2), ("leg_shaft", (0, 0, -34), "#8f979f"), (screw_near((23, 0, -14)), (0, 0, -52), "#8f979f")], (52, 0, -14), 270, 240, -14,
              [((45, 0, -44), (45, 0, -26))], [("holder with the motor", (260, 640), (33, 0, -40)), ("1 screw", (560, 700), (23, 0, -62)), ("nose", (160, 330), (15, 0, -5))])
@@ -89,9 +91,9 @@ P["5"] = pic("5", IN, [("jst_loop", (24, 0, 0)), ("jst_charge", (24, 0, 0)), ("c
              [((190, 14, -13), (170, 14, -13)), ((144, 12, 34), (144, 12, 16))], [("2-pin (left)", (930, 640), tuple(M("jst_loop").centroid + np.array([24, 0, 0]))), ("3-pin (right)", (330, 700), tuple(M("jst_charge").centroid + np.array([24, 0, 0]))),
                                                 ("capacitor", (300, 60), tuple(M("capacitor").centroid + np.array([0, 0, 22])))])
 IN += ["jst_loop", "jst_charge", "capacitor"]                 # (jst_plug, the ON switch, goes in for the last picture)
-P["8"] = pic("8", IN, [("cell_1", (0, 0, 30), "#7fb685"), ("cell_2", (0, 0, 30), "#7fb685"), ("cell_pad_1", (0, 1, 44)), ("cell_pad_2", (0, -1, 44))], (98, 0, 12), 300, 62, 40,
+P["8"] = pic("8", IN, [("cell_1", (0, 0, 30), "#7fb685"), ("cell_2", (0, 0, 30), "#7fb685"), ("cell_pad_1", (0, 1, 44)), ("cell_pad_2", (0, -1, 44))] + ([("cell_ring_1", (0, 0, 30)), ("cell_ring_2", (0, 0, 30))] if ELF else []), (98, 0, 12), 300, 62, 40,
              [((142, 0, 58), (142, 0, 36))], [("clamp 2: left side", (240, 60), tuple(M("cell_pad_2").centroid + np.array([0, -1, 44]))), ("clamp 1: right side", (930, 60), tuple(M("cell_pad_1").centroid + np.array([0, 1, 44])))])
-IN += ["cell_1", "cell_2", "cell_pad_1", "cell_pad_2"]      # the cells go in only now (steps 7 and 8), after the trays were tested on the bench
+IN += ["cell_1", "cell_2", "cell_pad_1", "cell_pad_2"] + (["cell_ring_1", "cell_ring_2"] if ELF else [])      # the cells go in only now (steps 7 and 8), after the trays were tested on the bench
 P["9t"] = pic("9t", ["frame"], [("deck2", (92, 0, 8), NEW2), ("deck", (92, 0, -4))], (146, 0, 2), 400, 52, 30, [((206, 0, 30), (176, 0, 30))],
                [("upper tray: 4 windows", (330, 90), (200, 0, 17)), ("lower tray: broad tongue in front", (420, 700), (215, 6, -2.4)), ("nose", (1080, 230), (20, 0, 10))], r=1.4)
 D1 = ["deck", "vtx", "ina219", "bno085"]; D2 = ["deck2", "mp1584", "drv8833_1", "drv8833_2", "xiao"]
@@ -142,8 +144,8 @@ P["20b"] = pic("20b", OFFL + ["righting_leg"], [(cp, (0, 24, 0)), (cL, (33 - 38.
 P["20c"] = pic("20c", OFFL + ["righting_leg", "leg_coupler_L", "leg_coupler_R", "leg_shaft"], [("cap_L", (0, 26, 0)), (cL, (0, 46, 0), "#8f979f")], (42, 14, 8), 190, 52, 30,
                [((66, 66, 6), (66, 48, 6))], [("cap", (930, 90), (46, 55, 13)), ("its finger goes into the groove", (260, 60), (33, 40, 15)), ("1 screw", (820, 700), tuple(cL.centroid + np.array([0, 46, 0])))])
 IN += ["righting_leg", "leg_coupler_L", "leg_coupler_R"]
-P["21"] = pic("21", IN, [("nose", (-34, 0, 0)), ("camera", (-16, 0, 0), BLUE)], (52, 0, 0), 330, 128, 20, [((-30, 0, 24), (-8, 0, 24))], [("soft nose, clicks on", (900, 80), (-26, 0, 12)), ("camera (later)", (900, 700), (0, 0, -8))], r=1.2)
-IN += ["nose", "screws", "tow_line", "jst_plug"]
+P["21"] = pic("21", IN, [("nose", (-34, 0, 0)), ("camera_dummy", (-16, 0, 0)) if ELF else ("camera", (-16, 0, 0), BLUE)], (52, 0, 0), 330, 128, 20, [((-30, 0, 24), (-8, 0, 24))], [("soft nose, clicks on", (900, 80), (-26, 0, 12)), ("soft dummy (later the camera)" if ELF else "camera (later)", (900, 700), (0, 0, -8))], r=1.2)
+IN += ["nose", "screws", "tow_line", "jst_plug"] + (["on_key", "camera_dummy"] if ELF else [])
 P["22a"] = pic("22a", IN, [], (80, 0, 2), 330, 128, 24, h=600)
 DEP = [n for n in IN if PJ[n].get("parent") not in ("drill_leg_L", "drill_leg_R", "righting_leg") and n not in ("drill_leg_L", "drill_leg_R", "righting_leg")]
 def moved(n):
@@ -159,9 +161,9 @@ def step(n, title, img, w, *txt):
     elif img: out += [("img", P[i], w_, None) for i, w_ in ([(img, w)] if isinstance(img, str) else img)]
     return out + [("p", t) for t in txt]
 bl = ([("box", R.WARN_DRILLS + " " + R.WARN_WAIT),
-       ("p", "**This sheet is for print round 10** (the new black parts, covers and drills). The three builds below are something else: the three times you build a dart. "
+       ("p", "**This sheet is for print round " + R.rnd(PK) + "** (the new black parts, covers and drills). The three builds below are something else: the three times you build a dart. "
              "The first and second build are for the first plastic dart with its own drills. The new parts are for the third build."),
-       ("p", R.NEW)] if TEN else []) + [
+       ("p", R.new(PK).replace("<b>", "**").replace("</b>", "**"))] if TEN else []) + [
  ("p", "Every building step as a picture. **Orange and yellow** is what goes in now, the **red arrow** is the way it goes. **Blue and green** are boards, wires and battery cells: they come later, do not look for them in the first build."),
  ("p", "**Left and right:** put the dart on its belly with the nose pointing at you. Its left is on your left."),
  ("p", "**First** clean the new parts and try every joint dry. The run sheet says how (its last pages). The step numbers here are the same as in section 4 of the run sheet, which has the small print." if TEN else
@@ -277,5 +279,6 @@ bl = ([("box", R.WARN_DRILLS + " " + R.WARN_WAIT),
  ("p", "**From the first build to the second build:** do all of this, only the trays may stay in. Then start the second build at step 2. The five inserts stay in. If a paperclip wire breaks, take a new one. The black body of the third build needs five new inserts."),
 ]
 if TEN: bl = R.swap(bl, R.PICTURES)
-K.sheet(R.pdf(PK, "build_in_pictures"), "The dart, round 10: how it goes together" if TEN else "The dart: how it goes together", bl)
+if R.elf(PK): bl = R.swap(bl, R.picture_words(PK))
+K.sheet(R.pdf(PK, "build_in_pictures"), "The dart, round %s: how it goes together" % R.rnd(PK) if TEN else "The dart: how it goes together", bl)
 print("wrote", R.pdf(PK, "build_in_pictures"))

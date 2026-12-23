@@ -57,6 +57,8 @@ PAD = dict(
     cap_p=(144.7, 0.0, -1.7), cap_m=(142.3, 0.0, -1.7),
     # 24 Dec: places five wires must pass, so that the threaded way (and with it the cut length) is the way the papers tell the builder to lay them
     via_corR=(100.0, -10.3, -5.0), via_winL=(97.6, 8.1, 8.6), via_d2R=(129.0, -8.1, 9.0), via_d2L=(129.0, 8.1, 9.0))
+if P.get("ROUND") == 11:                                                # round 11: spring in its pocket in the hard seat, plate on the soft bridge, strip behind the soft ring
+    PAD.update(spr=(58.3, 4.2, -5.0), plate=(136.6, 2.2, -3.8), mid=(98.05, 9.0, -2.6)); X.update(sprg=np.array([58.3, 4.0, -5.0]), plate=np.array([136.5, 3.0, -4.0]), mid=np.array([98.0, 0, -0.4]), mid_s=np.array([98.0, 9.0, -1.0]))
 # wire number -> its pads (and via points: the service loops)
 ENDS = {1: "spr bms_b_", 2: "mid bms_bm", 3: "plate bms_bp", 4: "bms_b_ chg1", 5: "bms_bm chg2", 6: "bms_bp chg3", 7: "bms_pp loop1", 8: "loop2 via_corR mp_inp", 9: "mp_inp ina_vinp",
         10: "ina_vinm via_winL drv1_vm", 11: "drv1_vm drv2_vm", 12: "bms_p_ mp_inm", 13: "mp_outm drv1_gnd", 14: "drv1_gnd2 drv2_gnd2", 15: "mp_outp x_5v", 17: "mp_outm x_gnd", 18: "mp_outp vtx_5v",

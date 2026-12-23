@@ -742,7 +742,7 @@ def settings_text():
     a, b = PROFILE["PLA"], PROFILE["PPA-CF"]
     return (f"PLA: 0.4 mm nozzle, 0.2 mm layers, {a['walls']} walls, {100 * a['infill']:.0f} % gyroid infill unless "
             f"noted, {a['top']} top and {a['bottom']} bottom layers, hole and XY compensation 0, no supports. "
-            f"PPA-CF: hardened steel nozzle (never brass), filament dried (80 C, 8 h) and fed from a dry box, 0.2 mm "
+            f"PPA-CF: hardened steel nozzle (never brass), filament dried (110 to 120 C, 12 h) and fed from a dry box, glue stick on the plate, 0.2 mm "
             f"layers, {b['walls']} walls, {100 * b['infill']:.0f} % gyroid infill, {b['top']} top and {b['bottom']} "
             f"bottom layers, hole and XY compensation 0, no supports. The 3MF files carry geometry only: set the "
             f"material and these settings in Bambu Studio.")

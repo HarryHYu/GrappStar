@@ -4,7 +4,7 @@ One guide from parts to first mission: print, wire, flash, calibrate, test. Ever
 wiring step starts with the battery unplugged.
 
 
-Built 2026-12-24 09:37 Sydney time from commit `8e410442`.
+Built 2026-12-24 09:49 Sydney time from commit `66a45a71`.
 
 
 How to use it: read section 1 and 2 first, then work through the "Order of work" list in section 1. Where a section
@@ -87,7 +87,7 @@ tube and the groove round it (the paperclip runs there). Trim the brim of both c
 
 ### 3. Not yet
 
-- No strong plastic (PPA-CF) for the big parts before the plain ones fit.
+- No strong plastic (PPA-CF) for the big parts before the plain ones fit. The first black print is one small piece of 44 minutes, after drying the roll for 12 hours: [the page about the black plastic](../next_version/faster_print/BLACK_PLASTIC.pdf). The strong black dart waits for the five measurements and for round 11.
 - The file "after motor photos" waits for the photos.
 - No springs before the launcher has passed its tests without them, and before the answer to the letter. Nothing is ever fired without the line tied on, except the dummy in BOOK_3.
 - An adult is there for the ten minute brake test and for every shot. The two test day cards (by hand, with the motor), the emergency card and the risk form in [`docs/safety`](../safety) are one page each: print them.
@@ -452,8 +452,11 @@ If the fit tests say that a gap is wrong, the number is changed in the design (o
 Material:
 
 - **PLA** for everything that is large and quiet, for the dummy parts and for every first try.
-- **PPA-CF** (black, with carbon) for what moves and carries load. Hardened steel nozzle, never a brass one. Dry the spool first, about 80 C for 8 hours, wet
-  filament prints weak. Use the Bambu PPA-CF profile for the temperatures. Fresh air in the room, a dust mask when you sand or trim it.
+- **PPA-CF** (black, with carbon) for what moves and carries load. Hardened steel nozzle, never a brass one (the X2D comes with a hardened one).
+  Main nozzle, spool outside, not through the AMS. Dry the spool first: on the printer's heatbed at 110 to 120 C for 12 hours, under its cardboard box, turned over after 6 hours
+  with gloves. Another brand: what its label says. Never in a kitchen oven. Wet filament prints weak. Wash the plate, then a thin coat of glue stick. Use the Bambu PPA-CF profile
+  only if the label says so, else Generic PPA-CF. Fresh air in the room, gloves and glasses when you take supports off, a dust mask when you sand or trim it.
+  The first black print is one small piece of 44 minutes: `docs/next_version/faster_print/BLACK_PLASTIC.md`.
 - **TPU** (soft) for the base's bumpers and fingers and for the dart's nose and clamps. Slowly, from a spool outside, not through the AMS.
 
 The order of the first prints is in "Start here" at the front of this guide.
@@ -1232,7 +1235,7 @@ Power loop plug OUT before any wire moves, before USB goes in, and whenever the 
 
 *From `firmware/dart/WIRING.md`:*
 
-### KEDGE dart wiring (firmware v4.8, dart v37)
+### KEDGE dart wiring (firmware v4.7, dart v37)
 
 This sheet is the pin map and the checks. The soldering itself, joint by joint with a picture of every pad, is in
 `docs/build/ELECTRONICS_BUILD.md` section 4. The wire list is `kedge/pack_v38/wire_cut_list.csv`: 48 wires, 47 of them laid
@@ -1255,7 +1258,7 @@ camera's three (20 to 22) may stay out.
 
 #### Pins
 
-Pin map (firmware v4.8, dart v37):
+Pin map (firmware v4.7, dart v37):
 
 | XIAO pin | Goes to | What it drives |
 |---|---|---|
@@ -1481,7 +1484,7 @@ changing a sign in the firmware.
 
 *From `firmware/dart/BENCH_TEST.md`:*
 
-### KEDGE dart bench test (firmware v4.8, dart v37)
+### KEDGE dart bench test (firmware v4.7, dart v37)
 
 Goal: every motor turns the right way and stops on its own, both sensors work, the current limits are real numbers, the
 dart rights itself from its back and its sides, and one full anchor and release runs on soil. About 1 hour.
@@ -1748,10 +1751,6 @@ armed dart can start the auto sequence by itself after a knock.
 7. Righting from each flank. Same as 6 with the dart on its left flank, then its right flank (leaning on a pod):
    one `pods roll it` move, then the anchor. If it ends `FAULT` `NOT_UPRIGHT` (`not upright after 6 righting moves`),
    write down the tilt in the event and what the dart did; `RELEASE` folds the pods.
-8. Righting on a slope (new in v4.8). The same on a board 60 cm long with a doormat on it, one end 10 cm up (about 10 deg),
-   the dart on its flank, nose downhill, line loose: one `pods roll it` move, then `upright after 1 righting move` with a
-   tilt of about 10 to 18 deg. Press STOP there: the drills cannot go into a board. If it calls itself upright while it still leans on a pod, write
-   that down: it must never do that. (testkit T3 has the full test.)
 
 #### Step 10. Write the real thresholds
 
@@ -1774,8 +1773,6 @@ The four-motor arrays are in the order {deploy, leg (the `KICK` channel), drills
 | `impactG` | under the `peak_g` of a real landing (step 8 and the first shots), over 2 g | 3.5 |
 | `kickMaxMs` | leg fold time limit: 2 x leg swing time, at least 8000 | 15000 |
 | `rightedMaxDeg`, `rightTries` | righting (from the study sim): leave unless step 9.6 / 9.7 shows otherwise | 15, 6 |
-| `slopeMaxDeg`, `rollTurnDeg`, `rollHalf` | righting on a slope (v4.8, from the ground check simulation): leave unless step 9.8 shows otherwise | 30, 35, 0.47 |
-| `legStallMs` | how long the leg may push at its stall | 3000 |
 | `drillPairStallMa` | the drill pair stall itself (step 4.2); the deploy guard is 67 % of it (`drillGuardFrac`) | 700 |
 | `imuUpAxis`, `imuNoseAxis` | from step 7 (1 = x, 2 = y, 3 = z, minus for a minus axis) | 3, 0 (0 = nose not known: tilt check only) |
 | `battLowV`, `battCritV` | leave unless the BMS cuts out earlier than 6.4 V at rest | 6.8, 6.4 |
@@ -2255,7 +2252,7 @@ scan finds nothing: 0x40 and 0x4a only appear once the two sensors are wired.
 
 *From `firmware/dart/README.md`:*
 
-### KEDGE dart firmware v4.8 (dart v37, also runs v35 and v36)
+### KEDGE dart firmware v4.7 (dart v37, also runs v35 and v36)
 
 This is the program for the small computer in the dart (a Seeed XIAO ESP32S3, the thumbnail-sized board with the USB-C
 socket). After landing it turns the dart onto its belly if needed, drills it in, holds, lets go again when asked, records
@@ -2286,7 +2283,7 @@ the flight, and takes commands over WiFi.
 
 | Do | You should see | If not |
 |---|---|---|
-| Tools > Serial Monitor, 115200 baud, "No line ending", tap R | `KEDGE v4.8 (v37) ready. 1/! pods down/up  2/@ leg out/back  3/# drills in/out` | wrong port, or not 115200 |
+| Tools > Serial Monitor, 115200 baud, "No line ending", tap R | `KEDGE v4.7 (v37) ready. 1/! pods down/up  2/@ leg out/back  3/# drills in/out` | wrong port, or not 115200 |
 | type `z`, Enter | bare board: `0 device(s). Expect ...`. Wired dart: `I2C device at 0x40` (current sensor) and `0x4a` or `0x4b` (tilt sensor) | plug and USB out, check wires 25 to 32 |
 | type `b`, Enter (wired dart) | roll, pitch and about `1.00 g` when still | as above |
 | type `4`, Enter | `refused: no foot on this dart` | |
@@ -2343,8 +2340,8 @@ arduino-cli lib install "Adafruit BNO08x"
 arduino-cli compile --fqbn esp32:esp32:XIAO_ESP32S3 --warnings all firmware/dart/kedge_dart
 ```
 
-v4.8, 23 Dec 2026: esp32 core 3.3.12, Adafruit BNO08x 1.2.7: no warnings from the sketch, 1,028,763 B flash (30 %),
-70,996 B RAM (21 %). On this board `CDCOnBoot=default` means Enabled and `CDCOnBoot=cdc` means Disabled (the sketch then
+v4.7, 23 Dec 2026: esp32 core 3.3.12, Adafruit BNO08x 1.2.7: no warnings from the sketch, 1,026,579 B flash (30 %),
+70,916 B RAM (21 %). On this board `CDCOnBoot=default` means Enabled and `CDCOnBoot=cdc` means Disabled (the sketch then
 refuses to compile, on purpose).
 
 #### Driving it
@@ -2766,7 +2763,7 @@ python3 -m grappstar dart release           # release sequence
 python3 -m grappstar dart flightlog         # download the last flight log
 ```
 
-Dart keys (firmware v4.8): `1` pods down, `!` pods up, `2` righting leg out (over the nose), `@` leg back (fold), `3` drills in,
+Dart keys (firmware v4.7): `1` pods down, `!` pods up, `2` righting leg out (over the nose), `@` leg back (fold), `3` drills in,
 `#` drills out. Quote the symbols in the shell, e.g. `dart key '!' --hold 1.0`. `4` and `$` do nothing: `no foot on this dart`.
 
 #### Tell the Jetson how the IMU sits in the dart

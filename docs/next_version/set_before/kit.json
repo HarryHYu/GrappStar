@@ -1,0 +1,79 @@
+{
+ "parts": {
+  "screw": {
+   "grams": 8.3,
+   "how_many": 1,
+   "size": [
+    126.5,
+    14.0,
+    10.7
+   ]
+  },
+  "eye": {
+   "grams": 5.9,
+   "how_many": 1,
+   "size": [
+    44.9,
+    22.0,
+    8.0
+   ]
+  },
+  "handle": {
+   "grams": 10.8,
+   "how_many": 1,
+   "size": [
+    112.8,
+    18.0,
+    14.7
+   ]
+  },
+  "coupler": {
+   "grams": 12.9,
+   "how_many": 1,
+   "size": [
+    17.2,
+    17.2,
+    69.6
+   ]
+  },
+  "rail": {
+   "grams": 18.1,
+   "how_many": 2,
+   "size": [
+    226.0,
+    7.2,
+    9.0
+   ]
+  },
+  "base": {
+   "grams": 23.4,
+   "how_many": 1,
+   "size": [
+    116.0,
+    120.0,
+    22.5
+   ]
+  },
+  "carriage": {
+   "grams": 28.1,
+   "how_many": 1,
+   "size": [
+    114.3,
+    50.0,
+    32.0
+   ]
+  },
+  "motor_floor": {
+   "grams": 2.2,
+   "how_many": 1,
+   "size": [
+    31.6,
+    15.2,
+    4.0
+   ]
+  }
+ },
+ "grams": 127.9,
+ "overlaps": [],
+ "pairs": 186
+}

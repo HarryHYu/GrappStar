@@ -818,7 +818,7 @@ function tryScreen() {
   }
   if (S.pick) {
     const k = col(t, S.pick), only = S.only && S.only(v), words = S.words ? S.words(v) : {};
-    put(el("h1", { text: S.q || k.label }), S.help ? el("p", { text: S.help }) : null, el("div", { "class": "pick low" }, (only || k.choices.map(x => x[0])).map(x => btn(words[x] || cap(say(k, x)), () => { v[S.pick] = x; if (S.pick === "stopped_by" && x === "moved_120" && !v.slide_mm) v.slide_mm = "600"; else if (S.pick === "stopped_by" && x !== "moved_120" && v.slide_mm === "600") v.slide_mm = ""; step(1); }, { "class": v[S.pick] === x ? "on" : null, "data-v": x }))));
+    put(el("h1", { text: S.q || k.label }), S.help ? el("p", { text: S.help }) : null, el("div", { "class": "pick low" }, (only || k.choices.map(x => x[0])).map(x => btn(words[x] || cap(say(k, x)), () => { v[S.pick] = x; if (S.pick === "stopped_by" && x === "moved_120" && !v.slide_mm) v.slide_mm = "1200"; else if (S.pick === "stopped_by" && x !== "moved_120" && v.slide_mm === "1200") v.slide_mm = ""; step(1); }, { "class": v[S.pick] === x ? "on" : null, "data-v": x }))));
     if (S.skip) act(btn("Skip", () => { v[S.pick] = ""; step(1); }, { "class": "main", id: "skip" }));
     return;
   }

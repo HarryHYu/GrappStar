@@ -2,7 +2,7 @@
  "piece": "one scoop",
  "file": "middle_scoop_PLA.3mf",
  "main_number": "kg_60_to_120cm",
- "stop_at_kg": 8,
+ "stop_at_kg": 7,
  "unit": "kg",
  "order": "[best, low, high]",
  "made": "before any pull, simulated (one_scoop/predict.py) with published hardness of garden soils measured by others elsewhere (soil_hardness/HARDNESS.md), not in this garden",
@@ -37,17 +37,17 @@
   "dry sand": [
    5.5,
    3.0,
-   8.0
+   7.0
   ],
   "damp sand": [
    0.9,
    0.4,
-   8.0
+   7.0
   ],
   "dug bed": [
    0.8,
    0.4,
-   8.0
+   7.0
   ],
   "settled soil": [
    0.4,
@@ -60,5 +60,5 @@
    0.7
   ]
  },
- "note": "Dry sand 60 to 120 cm: judged from the sums of teams A and C together. A value of 8 means the stop was reached. It either digs in or skates, so the middle ones are often far from single pulls. Front edge filed to about 0.3 mm."
+ "note": "Dry sand 60 to 120 cm: judged from the sums of teams A and C together. A value of 7 means the stop was reached. It either digs in or skates, so the middle ones are often far from single pulls. Front edge filed to about 0.3 mm."
 }

@@ -659,7 +659,7 @@ def sheet():
         w = [x for x in r.get("warnings", []) if not any(k in x for k, _ in SEEN)]
         rows.append([nr[n], n.replace(".3mf", "") + (" **(wait)**" if w else ""), r["plastic"], h(r["time_h"]), f"{r['grams']:.0f} g"])
         wait += [n] if w else []
-    b = [("p", "These files have everything inside: printer, layers, 100 % infill, brim, supports, plastic. You choose the roll and press print. Use the files in the folder **ready**.")]
+    b = [("p", "Use the files in the folder **ready**. All settings are inside. You choose the roll and press print.")]
     if wait:
         b.append(("box", "Do not print the files marked **(wait)** yet: a small piece of one part starts in the air. Wait for the new file."))
     b += [("n", ["**Open.** Drag the file onto the window of Bambu Studio. If it asks what to do, choose **Open as project**. Never \"Import geometry only\": that throws the settings away.",
@@ -672,8 +672,8 @@ def sheet():
           ("p", "**Print in the order of the first column**, not by the numbers in the names. **BOOK_1_launcher_by_hand** shows what to clean, check, build and test after every plate."),
           ("p", "**A yellow note that is fine:** \"launch_carriage has floating cantilever\". Any other note about a part that floats: do not print, send a photo of the screen."),
           ("b", ["**Soft TPU:** spool outside, not in the AMS. The roll must be dry.",
-                 "**Black PPA-CF:** only with a **hardened** nozzle, it grinds soft ones away. Spool outside, not in the AMS. Dry the roll first (heatbed 110 to 120 C, 12 hours, never the kitchen oven), glue stick on the plate, door and lid closed. "
-                 "Its note about brittle plastic is normal.",
+                 "**Black PPA-CF:** only with a **hardened** nozzle. Spool outside, not in the AMS. Dry the roll first (heatbed 110 to 120 C, 12 hours, never the kitchen oven), thin coat of glue stick on the plate, door and lid closed. First print the small piece of the page BLACK_PLASTIC. "
+                 "A note about brittle plastic is normal.",
                  f"Checked with Bambu Studio {next(iter(D.values())).get('program', '')}. **It says the file is from a newer version:** update it. Times are calculated, nothing is printed yet."])]
     with tempfile.TemporaryDirectory() as d:
         K.sheet(os.path.join(d, "s.pdf"), "How to open and print the ready files", b)

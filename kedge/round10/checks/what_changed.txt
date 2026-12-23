@@ -1,0 +1,10 @@
+frame                changed:    21.0 mm3 more,   439.5 less   closed True, bodies 1 (today 1)
+cover_top            changed:     1.7 mm3 more,    23.2 less   closed True, bodies 1 (today 1)
+cover_belly          changed:     2.9 mm3 more,    34.9 less   closed True, bodies 1 (today 1)
+deck                 changed:     0.0 mm3 more,    11.5 less   closed True, bodies 1 (today 1)
+righting_leg         changed:     0.0 mm3 more,     2.0 less   closed True, bodies 1 (today 1)
+drill_leg_L          changed:    -0.0 mm3 more,    83.4 less   closed True, bodies 1 (today 1)
+drill_leg_L_auger    changed:   594.6 mm3 more,  1668.5 less   closed True, bodies 1 (today 1)
+drill_leg_R          changed:     0.0 mm3 more,    83.4 less   closed True, bodies 1 (today 1)
+drill_leg_R_auger    changed:   594.6 mm3 more,  1668.5 less   closed True, bodies 1 (today 1)
+55 parts are the same as today; open meshes: []

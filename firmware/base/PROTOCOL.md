@@ -1,6 +1,6 @@
 # GrappStar base station protocol (contract C1)
 
-Firmware `base-3.0.7` (`firmware/base/grappstar_base`), written for the one-motor base (`base/spec/D51.md`, winch D52,
+Firmware `base-3.0.8` (`firmware/base/grappstar_base`), written for the one-motor base (`base/spec/D51.md`, winch D52,
 motor drive D53, launcher D54). This file is the contract the Jetson program is written against. Section 10 lists what
 changed from `base-2.0.0`.
 
@@ -61,7 +61,7 @@ Every command line gets exactly one reply line, in order:
 | `BUSY` | another action runs |
 | `BOOTING` | the first 60 ms after start-up |
 | `NO_POWER` | battery under 6 V (USB only) |
-| `CURRENT_SENSOR` | the motor stands still but the reading says it draws more than 2.5 A: the current wire is off or needs `cal current`. Without that reading nothing may run |
+| `CURRENT_SENSOR` | the motor stands still but the reading says it draws more than 0.5 A: the current wire is off, or `cal current` was never done (BENCH_TEST part 1 step 4). Without that reading nothing may run |
 | `HOLDING` | a tow holds the line (state `HOLD`): `cock`, `arm`, `fire`, `jog` and `creep` are refused; `reel`, `tow`, `retrieve` and `stop` are accepted |
 
 ### Command list
@@ -106,7 +106,7 @@ once, nothing moves. **Treat the launcher as loaded from the moment `cock` is se
 | `SWITCH_DISAGREE` | `SW_HOME` is closed although the count says drawn |
 | `NOT_READY` | drawn, but the line is not wound in (stopped or faulted): send `cock` again |
 | `NOT_TAUT` | only with `require_taut true`: the last take-up never felt the line |
-| `NOT_SEATED` | the dart was not seen when the cock started, or that was forgotten by a restart, or `SW_SEATED` is still closed at the end of the draw (a stuck lever): look at the dart (from 2 m away, or close up with the red safety bar in), then `cal seated` |
+| `NOT_SEATED` | the dart was not seen when the cock started, or that was forgotten by a restart, or a `fire` was stopped so late that it may have flown unseen, or `SW_SEATED` is still closed at the end of the draw (a stuck lever): look at the dart (from 2 m away, or close up with the red safety bar in), then `cal seated` |
 | `SPRINGS_NEED_DART` | the same with `require_seated` off, but `springs` is 1 or more: look, then `cal seated` |
 | `NOT_ARMED`, `TOKEN_EXPIRED`, `BAD_TOKEN` | only `fire`: no token, older than 3 s, or wrong |
 
@@ -212,8 +212,8 @@ too long as `state`, `phase`, `fault`, `"trunc":true`. The Jetson must accept al
 | main shaft degrees from rest | what happens |
 |---|---|
 | 0 | rest: the gap in the big gear's teeth faces the carriage, `SW_HOME` closed |
-| about 9 | the first tooth has moved the carriage 4 mm: `SW_HOME` opens and sets the count |
-| 9 to 411 | the draw: 17 degrees forward, then backward until the line is tight, again and again. The last 70 degrees slowly |
+| about 13.5 | the first tooth has moved the carriage 4 mm: `SW_HOME` opens and sets the count |
+| 13.5 to 411 | the draw: 17 degrees forward, then backward until the line is tight, again and again. The last 70 degrees slowly |
 | 411 | `COCKED`, `READY` (97 percent of the draw). With `springs` 1 or 0 one step earlier, at 394 |
 | 424.8 to 431.9 | `fire`: full draw. The carriage stands on the flat top of the last tooth, the motor current falls: that is how the firmware knows it is there. Here it winds the line tight once more |
 | 431.9 | the last tooth lets go: the shot. `SW_HOME` closes and sets the count again |
@@ -230,10 +230,15 @@ says that the carriage flew.
 ### What the firmware never does
 
 - No shot without: a dart seen at the start of the cock, `READY`, a fresh token, and `fire`. No other command can go past the
-  cock stop. A `jog` never draws the launcher.
+  cock stop. A `jog` never draws the launcher more than a little: forward jogs end in a fault when the big gear has turned 60 degrees in all
+  and `SW_HOME` has never opened (the contact may be stuck: look before you touch).
 - `SW_HOME` closed for 0.1 s while the count says drawn: fault, the count is trusted. The spring cannot let go by itself,
   so the contact is lying.
-- If the motor still pulls after the "shot", there was none (the contact lied): the launcher counts as still drawn.
+- `SW_HOME` closing in a `fire` before the count has reached full draw: fault, no `FIRED`. And if the motor still pulls after a "shot", there was none
+  (the contact lied): the launcher counts as still drawn. `FIRED` alone proves nothing: only `RESET` with `"ok":true` says that it is empty.
+- `SW_HOME` opening while the motor should only wind line in: fault "motor wires?". The two motor wires are swapped and it was drawing the launcher.
+- A line that is not perfect but has the word stop in it (`STOP`, a missing bracket, curly quotes, two lines glued together) stops all the same. The answer
+  is still an error.
 - Host watchdog: with `host_timeout_s` above 0, no line from the Jetson for that long while the motor runs means stop.
   The Jetson program always sets it to 2.5 s.
 - If the part of the program that reads the USB port hangs for 2.5 s, the motor stops. If the control loop hangs for 0.6 s
@@ -356,6 +361,13 @@ In the last case the only way out is a shot: `cock` (winds the line in), look at
 area with the line tied on, `arm`, `fire`. It may take up to two minutes until the shot.
 
 ## 10. Changes
+
+`base-3.0.8`: eleven weak places closed that an independent reviewer found with a second model of the machine (`docs/review/firmware_base.md`, tests in
+`docs/review/firmware_base_tests`). All of them need a broken contact, a loose wire, swapped motor wires or a typing mistake. A sticky or stuck `SW_HOME` no longer
+leads to a shot in a `cock` or by jogs; no `RESET ok` while the launcher is still drawn; after a `fire` that was stopped at full draw somebody must look
+(`cal seated`) before the next one; no second draw after a shot that was not seen; swapped motor wires stop the machine at once; any hurried "stop" stops;
+a wrong zero of the current reading over 0.5 A lets nothing run; `clear` really clears "SW_INDEX edge overdue"; `SW_SEATED` that never opened since the last shot
+does not count as a dart. Still open: `SW_HOME` and `SW_SEATED` plugged in the wrong way round are not noticed before the first shot, so test each lever by hand.
 
 `base-3.0.7`: the numbers of the springs corrected to the maker's (4.0 N + 0.114 N for each mm, was 7.0 and 0.125): 4.8 m instead of 5.8 m, 5.0 A at the end of a
 draw instead of 5.6 A, and a lower pull limit while the dart is close: with two springs 27 N at 2 m and 35 N at 4 m. With three springs it is now half as much

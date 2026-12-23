@@ -7,7 +7,7 @@ import { SURF, solidMaterial, solidDepth, clearMaterial } from './src/solid.js';
 import { NOISE, LIGHT, FOG } from './src/glsl.js';
 import { Rope, Spring } from './src/strand.js';
 import { Sky } from './src/sky.js';
-import { World } from './src/world.js';
+import { World, fieldHeight } from './src/world.js';
 import { Post } from './src/post.js';
 import { Film, CHAPTERS } from './src/film.js';
 import { PIECES } from './src/pieces.js';
@@ -15,6 +15,7 @@ import FILES from './data/files.js';
 
 const HERE = new URL('./data/', import.meta.url);
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const lerp = (a, b, k) => a + (b - a) * k;
 const ease = x => { x = clamp(x); return x * x * (3 - 2 * x); };
 const U = value => ({ value });
 const TIERS = [                                                          // from a slow phone to a good graphics card
@@ -53,7 +54,7 @@ class Stage {
       uShadow: U(null), uShadowM: U(new Matrix4()), uShadowP: U(new Vector4(1 / 2048, 1, .0008, 0)), uPhase: U(0), uKeyDir: U(new Vector3(0, 1, 0)), uKeyCol: U(new Vector3()), uShadowTaps: U(8),
       uCap: U(Array.from({ length: 12 }, () => new Vector3(0, -99, 0))), uCapR: U(new Vector4()), uBoxA: U(new Vector4(0, 0, .001, .001)), uBoxB: U(new Vector4(0, .2, 0, 0)),
       uFogCol: U(new Vector3(.52, .50, .54)), uFogSun: U(new Vector3(1.5, .86, .45)), uFogD: U(.0055), uClip: U(new Vector4(0, 0, 0, 1)),
-      uDust: U(0), uDustCol: U(new Vector3(.23, .150, .088)), uTime: U(0),
+      uEye: U(new Vector4()), uEyeK: U(0), uDust: U(0), uDustCol: U(new Vector3(.23, .150, .088)), uTime: U(0),
     };
     this.rig = new Rig(data);
     this.machines = {};
@@ -61,7 +62,7 @@ class Stage {
     this.springs = data.head.springs.map(s => { const sp = new Spring(S, this.machines.launcher.uRoot); sp.def = s; this.scene.add(sp.mesh); return sp; });
     this.rope = new Rope(S); this.scene.add(this.rope.mesh);
     this.sky = new Sky(renderer, S); this.scene.add(this.sky.dome);
-    this.world = new World(this, data); this.scene.add(this.world.group);
+    { const p = new Vector3(), q = new Quaternion(); this.rig.dartAt(data.head.events.deploy0, p, q); _v.set(80, 0, 0).applyQuaternion(q).add(p); this.world = new World(this, data, { x: _v.x / 1000, z: -_v.y / 1000 }); } this.scene.add(this.world.group);
     this.table = makeTable(S); this.scene.add(this.table);
     this.post = new Post(renderer);
     this.lightCam = new OrthographicCamera(-1, 1, 1, -1, .01, 6);
@@ -99,7 +100,7 @@ class Stage {
     let field = null; const f = b.field;
     if (f) { field = new Data3DTexture(new Uint8Array(data.get(name + '.f')), ...f.n); field.format = RGBAFormat; field.type = UnsignedByteType; field.minFilter = field.magFilter = LinearFilter; field.needsUpdate = true; }
     const own = { uPart: U(m.tex), uQ: U(new Vector4(...b.lo, b.s)), uRoot: U(new Matrix4()), uField: U(field), uFLo: U(new Vector3(...(f ? f.lo : [0, 0, 0])).addScalar(f ? -f.h * .5 : 0)),
-      uFSize: U(f ? new Vector3(...f.n).multiplyScalar(f.h) : new Vector3(1, 1, 1)), uFOn: U(f ? 1 : 0), uFine: U(f ? f.h * .75 : 1), uDust: U(0), uCutY: U(-1e4) };
+      uFSize: U(f ? new Vector3(...f.n).multiplyScalar(f.h) : new Vector3(1, 1, 1)), uFOn: U(f ? 1 : 0), uFine: U(f ? f.h * .75 : 1), uDust: U(0), uCutY: U(-1e4), uCutK: U(0) };
     m.uRoot = own.uRoot; m.own = own;
     m.mesh = new Mesh(g, solidMaterial(shared, own)); m.mesh.frustumCulled = false; m.mesh.userData.depth = solidDepth(own); m.mesh.userData.depthGeo = m.sha;
     this.scene.add(m.mesh); m.meshes = [m.mesh]; if (m.outer !== undefined) g.setDrawRange(0, m.outer);
@@ -140,8 +141,8 @@ class Stage {
     for (const n of ['dart', 'launcher']) {
       const m = this.machines[n]; m.update();
       const on = f.show ? f.show[n] !== false : true; m.on = on; m.meshes.forEach(x => { x.visible = on; });
-      m.fade(q => (f.gone && f.gone[q.g]) || (f.open > 90 && n === 'launcher' && /^[si]:/.test(q.id) && CUT.has(q.g) && q.lo[1] + q.hi[1] < 262 ? 1 : 0)); m.own.uDust.value = n === 'dart' ? f.dust || 0 : f.dustL || 0;
-      if (n === 'launcher') { const c = f.open; m.own.uCutY.value = c === undefined ? -1e4 : c; if (!!c !== !!m.isCut) { m.isCut = !!c; m.cut(q => c && CUT.has(q.g) && !/^[si]:/.test(q.id)); } }
+      m.fade(q => (f.gone && f.gone[q.g]) || (f.open && n === 'launcher' && /^[si]:/.test(q.id) && isCut(q) && (q.lo[1] + q.hi[1]) / 2 < CUTY + .2 && ((q.lo[0] + q.hi[0]) / 2 + 265) / 510 < f.open * 1.2 - .1 ? 1 : 0)); m.own.uDust.value = n === 'dart' ? f.dust || 0 : f.dustL || 0;
+      if (n === 'launcher') { const c = f.open; m.own.uCutY.value = c ? CUTY : -1e4; m.own.uCutK.value = c || 0; if (!!c !== !!m.isCut) { m.isCut = !!c; m.cut(q => c && isCut(q) && !/^[si]:/.test(q.id)); } }
       B2W(m.root, m.uRoot.value); if (f.lift) m.uRoot.value.elements[13] += f.lift;
       m.own.uFOn.value = (m.own.uField.value ? 1 : 0) * (1 - ease(f.explode || 0));
     }
@@ -151,7 +152,7 @@ class Stage {
       o.uA.value.set(...sp.def.a); o.uB.value.set(...sp.def.c);
       _m.multiplyMatrices(lm.rootInv, rail.world).multiply(rail.rest); o.uA.value.applyMatrix4(_m);
       _m.multiplyMatrices(lm.rootInv, sled.world).multiply(sled.rest); o.uB.value.applyMatrix4(_m);
-      o.uUp.value.set(-.56, 0, .83); sp.mesh.visible = lm.on && !(f.open > (sp.def.id === 'r' ? 85 : 68) && sp.def.id !== 'l');
+      o.uUp.value.set(-.56, 0, .83); sp.mesh.visible = lm.on && !(f.open > .56 && sp.def.id !== 'l');
       if (this.springShift) { const q = this.springShift; const k = sp.def.id === 'l' ? 1 : sp.def.id === 'r' ? -1 : -1.45; _v.set(q.x * x, q.y * x * k, q.z * x); o.uA.value.add(_v); o.uB.value.add(_v); }
     });
     S.uDust.value = f.dust || 0; this.table.visible = !!f.table;
@@ -175,22 +176,36 @@ class Stage {
     for (let k = 0; k < 6; k++) for (let i = 26; i < n - 1; i++) for (let c = 0; c < 3; c++) _r[3 * i + c] += .5 * ((_r[3 * i - 3 + c] + _r[3 * i + 3 + c]) / 2 - _r[3 * i + c]);
   }
   view(f) {
-    const c = this.cam, k = f.cam, S = this.shared, tall = this.h / this.w;
-    // an upright phone sees less to the sides: step back and open the lens a little, so that the thing stays whole
-    let fov = k.fov, back = 1; if (tall > .75) { const g = Math.min(2.2, tall / .75); fov = Math.min(62, k.fov * Math.pow(g, .55)); back = Math.pow(g, (k.phone ?? .55)); }
-    c.fov = fov; c.up.set(Math.sin(k.roll || 0), Math.cos(k.roll || 0), 0);
-    _v.copy(k.pos).sub(k.look).multiplyScalar(back).add(k.look); if (!this.free) _v.y = Math.max(_v.y, k.minY ?? .012);
-    c.position.copy(_v); c.lookAt(k.look);
-    c.near = Math.max(.006, Math.min(.05, (k.focus || 1) * .06)); c.far = 300; c.updateProjectionMatrix(); c.updateMatrixWorld();
+    const c = this.cam, k = f.cam, S = this.shared, film = this.modeName === 'mission', D = k.pos.distanceTo(k.look), T0 = Math.tan(k.fov * Math.PI / 360);
+    let back = 1, T = T0; c.up.set(Math.sin(k.roll || 0), Math.cos(k.roll || 0), 0); this.shift = [0, 0];
+    const stand = () => { _v.copy(k.pos).sub(k.look).multiplyScalar(back).add(k.look); if (film) _v.y = Math.max(_v.y, fieldHeight(_v.x, _v.z) + (back > 1.05 ? .035 : k.minY ?? .012)); c.position.copy(_v); c.lookAt(k.look); c.updateMatrixWorld(); };
+    if (film) {                                                           // what the shot is about fills the free part of the picture: the camera steps back and the lens opens, half each
+      const [x0, y0, x1, y1] = this.roomAt(f.s), most = this.h / 2 / T0 * (this.rooms ? 1.15 : 1); let q, u;
+      const size = () => { q = this.film.seen(f, c); u = ((x1 - x0) / 2 / q[2]) ** -8 + ((y1 - y0) / 2 / q[3]) ** -8 + most ** -8; u = u ** -.125; };
+      stand(); size(); back = Math.min(3, Math.max(.9, Math.sqrt(this.h / 2 / u / T0))); stand(); size(); T = Math.min(.70, this.h / 2 / u); u = this.h / 2 / T;
+      this.shift = [((x0 + x1) / 2 - q[0] * u) / this.w * 2 - 1, 1 - ((y0 + y1) / 2 + q[1] * u) / this.h * 2];
+    } else {                                                              // an upright phone sees less to the sides
+      const ta = this.w / this.h, p = clamp((1.33 - ta) / .4), need = lerp(D * T0 * ta, k.need, p); if (p > 0) { T = Math.min(.577, T0 * Math.sqrt(Math.max(1, need / (D * T0 * ta)))); back = need / (D * T * ta); } stand();
+    }
+    c.fov = Math.atan(T) * 360 / Math.PI;
+    S.uEye.value.set(c.position.x, c.position.z, lerp(k.look.x, c.position.x, .12), lerp(k.look.z, c.position.z, .12)); S.uEyeK.value = 1 - ease((c.position.y - .13) / .12);           // a low camera: the grass right before it steps aside
+    c.near = Math.max(.006, Math.min(.05, (k.focus || 1) * .06)); c.far = 300; this.lens();
     const L = this.post.lens; L.focus = (k.focusAt ? k.focusAt.distanceTo(c.position) : c.position.distanceTo(k.look)); L.aperture = this.q.bokeh || this.stilling ? (k.blur ?? .006) : 0; L.near = c.near; L.far = c.far; this.focusDist = L.focus;
     const o = this.post.mOut.uniforms; o.uExp.value = f.exposure ?? 1; this.post.mBokeh.uniforms.uMove.value.set(...(f.pan || [0, 0]));  o.uFade.value = f.fade ?? 1; o.uVig.value = f.vig ?? .8; o.uBloom.value = f.bloom ?? .055;
     this.rope.own.uPx.value = Math.tan(c.fov * Math.PI / 360) / this.ph * 1.15;
     _fr.setFromProjectionMatrix(_m.multiplyMatrices(c.projectionMatrix, c.matrixWorldInverse));                             // a machine out of the picture is not drawn
     for (const n of ['dart', 'launcher']) { const m = this.machines[n]; m.mesh.geometry = m.full; if (!m.on || f.explode || this.modeName !== 'mission') continue; _sp.center.copy(m.ball.c).applyMatrix4(m.uRoot.value); _sp.radius = m.ball.r * (n === 'launcher' ? 1 : 1.3); const v = _fr.intersectsSphere(_sp), small = f.small === n; m.meshes.forEach(x => { x.visible = v; }); m.mesh.geometry = small || c.position.distanceTo(_sp.center) * c.fov / 34 > (n === 'dart' ? .7 : .95) * (this.tier < 2 ? .7 : 1) ? m.far : m.full; if (n === 'launcher') this.springs.forEach(q => { q.mesh.visible = q.mesh.visible && v; }); }
-    const K = f.key || [-.62, .70, .45, .95]; S.uKeyDir.value.set(K[0], K[1], K[2]).applyQuaternion(c.quaternion).normalize(); S.uKeyCol.value.set(.92, .98, 1.08).multiplyScalar(K[3]);
+    const K = f.key || [-.62, .70, .45, .95]; S.uKeyDir.value.set(K[0], K[1], K[2]).applyQuaternion(c.quaternion).normalize(); S.uKeyCol.value.set(...(f.keyCol || [.92, .98, 1.08])).multiplyScalar(K[3]);
     // sun and its shadow box round what matters
     S.uSunDir.value.copy(f.sun); S.uSunCol.value.set(...(f.sunCol || [4.4, 2.95, 1.70])); S.uClip.value.copy(f.clip || _noclip);
-    const ctr = f.shadowAt || k.look, R = f.shadowR || .5; this.sunBox(ctr, R, f.sun);
+    const ctr = f.shadowAt || k.look, R = f.shadowR = (f.shadowR || .5) * clamp((T * back / T0) ** .7, 1, 1.5); this.sunBox(ctr, R, f.sun);
+  }
+  lens() {                                                                // the lens moved sideways: what stood in the middle now stands in the middle of the free part
+    const c = this.cam, e = c.projectionMatrix.elements; c.updateProjectionMatrix(); e[8] -= this.shift[0]; e[9] -= this.shift[1]; c.projectionMatrixInverse.copy(c.projectionMatrix).invert();
+  }
+  roomAt(s) {
+    const L = this.rooms, at = i => L[Math.min(i, L.length - 1)]; if (!L) return [0, 0, this.w, this.h];
+    const c = Math.floor(s), k = ease((s - c - .55) / .42), a = at(c), b = at(c + 1); return a.map((x, i) => lerp(x, b[i], k));
   }
   sunBox(ctr, R, dir) {
     const L = this.lightCam, s = this.q.shadow; L.left = L.bottom = -R; L.right = L.top = R; const D = Math.max(1.2, R * 2.5); L.near = .01; L.far = D * 2;
@@ -231,7 +246,7 @@ class Stage {
       const ex = Math.cos(a) * q * A, ey = Math.sin(a) * q * A;
       c.position.copy(pos).addScaledVector(right, ex).addScaledVector(up, ey);
       // shear the picture so that the plane in focus stays where it is, and move it by a part of a pixel
-      c.clearViewOffset(); c.updateProjectionMatrix(); const e = c.projectionMatrix.elements;
+      this.lens(); const e = c.projectionMatrix.elements;
       e[8] += -2 * (u - .5) / this.pw - ex / F * e[0]; e[9] += -2 * (v - .5) / this.ph - ey / F * e[5]; c.projectionMatrixInverse.copy(c.projectionMatrix).invert(); c.updateMatrixWorld();
       const b = 2 * Math.PI * halton(i + 1, 11), g = Math.sqrt(halton(i + 1, 13)) * .022;
       _v.crossVectors(sun, _y).normalize(); _v2.crossVectors(_v, sun); _v3.copy(sun).addScaledVector(_v, Math.cos(b) * g).addScaledVector(_v2, Math.sin(b) * g).normalize();
@@ -240,7 +255,7 @@ class Stage {
       r.setRenderTarget(post.targets.main); r.clear(true, true, false); r.render(this.scene, c); post.accAdd();
       if (this.opts.manual ? false : i % 4 === 3) { post.finish({ still: true }); await new Promise(z => requestAnimationFrame(z)); if (this.token !== token) return; }
     }
-    c.position.copy(pos); c.updateProjectionMatrix(); c.updateMatrixWorld(); this.shared.uSunDir.value.copy(sun);
+    c.position.copy(pos); this.lens(); c.updateMatrixWorld(); this.shared.uSunDir.value.copy(sun);
     post.finish({ still: true });
   }
 
@@ -321,6 +336,7 @@ class Stage {
       highlight(id) { S.highlight(id); },
       parts() { return PIECES.filter(p => S.modeName === 'mission' || p.of === S.modeName).map(({ id, name, what }) => ({ id, name, what })); },
       still(i, n) { return S.still(i, n); },
+      room(list) { S.rooms = list && list.length ? list : null; },
       resize() { S.resize(); }, dispose() { S.dispose(); },
       _stage: S,
     };
@@ -344,7 +360,8 @@ class Stage {
 }
 const _fr = new Frustum(), _sp = new Sphere();
 const CUT = new Set(['rail', 'side_r', 'sled', 'yoke', 'axle', 'bumpers', 'levers', 'pins', 'sleeve', 'drive_gear']);         // what the cut through the launcher opens
-const GZ = -173, _m = new Matrix4(), _m2 = new Matrix4(), _v = new Vector3(), _v2 = new Vector3(), _v3 = new Vector3(), _y = new Vector3(0, 1, 0), _noclip = new Vector4(0, 0, 0, 1), _r = new Float32Array(600);
+const isCut = q => CUT.has(q.g) && !/winch_sw_index|third lever/.test(q.id);                                                              // a screw goes when its axis lies on the side that is taken away
+const CUTY = 130.9, GZ = -173, _m = new Matrix4(), _m2 = new Matrix4(), _v = new Vector3(), _v2 = new Vector3(), _v3 = new Vector3(), _y = new Vector3(0, 1, 0), _noclip = new Vector4(0, 0, 0, 1), _r = new Float32Array(600);
 const TO = new Matrix4().set(.001, 0, 0, 0, 0, 0, .001, -GZ / 1000, 0, -.001, 0, 0, 0, 0, 0, 1);           // base frame (mm, z up) to the world (m, y up)
 function B2W(m, out) { return out.multiplyMatrices(TO, m); }
 function makeTable(shared) {                                                // the dark table of the two free modes

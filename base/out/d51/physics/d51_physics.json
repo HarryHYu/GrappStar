@@ -3,7 +3,7 @@
  "dart_kg": 0.2547,
  "pitch_deg": 34.0,
  "cad": {
-  "carriage_kg": 0.1473,
+  "carriage_kg": 0.1521,
   "drum_kg": 0.0408,
   "drum_i": 1.763683959572249e-05,
   "dart_kg": 0.2547
@@ -28,33 +28,33 @@
   {
    "pitch_deg": 26.0,
    "range_m": [
-    4.791,
-    4.515,
-    4.013,
-    3.569
+    4.747,
+    4.473,
+    3.975,
+    3.535
    ],
    "v_muzzle": [
-    7.327,
-    7.313,
-    7.284,
-    7.256
+    7.286,
+    7.272,
+    7.244,
+    7.216
    ],
    "t_flight_s": [
-    0.759,
-    0.744,
-    0.716,
-    0.69
+    0.756,
+    0.741,
+    0.713,
+    0.687
    ],
    "apex_m": [
-    0.965,
-    0.95,
-    0.921,
-    0.895
+    0.959,
+    0.944,
+    0.916,
+    0.89
    ],
    "overrun_m": [
-    2.25,
-    1.07,
-    0.4,
+    2.22,
+    1.06,
+    0.39,
     0.18
    ],
    "slack_max_m": [
@@ -67,32 +67,32 @@
   {
    "pitch_deg": 30.0,
    "range_m": [
-    5.038,
-    4.709,
-    4.118,
-    3.608
+    4.991,
+    4.664,
+    4.079,
+    3.573
    ],
    "v_muzzle": [
-    7.312,
-    7.298,
-    7.27,
-    7.241
+    7.271,
+    7.257,
+    7.229,
+    7.201
    ],
    "t_flight_s": [
-    0.835,
-    0.816,
-    0.78,
-    0.747
+    0.832,
+    0.813,
+    0.777,
+    0.744
    ],
    "apex_m": [
-    1.12,
-    1.098,
-    1.057,
-    1.02
+    1.113,
+    1.091,
+    1.051,
+    1.014
    ],
    "overrun_m": [
-    2.03,
-    0.94,
+    2.01,
+    0.93,
     0.33,
     0.14
    ],
@@ -106,32 +106,32 @@
   {
    "pitch_deg": 34.0,
    "range_m": [
-    5.215,
-    4.832,
-    4.159,
-    3.588
+    5.165,
+    4.786,
+    4.118,
+    3.553
    ],
    "v_muzzle": [
-    7.298,
-    7.284,
-    7.256,
-    7.228
+    7.257,
+    7.243,
+    7.215,
+    7.187
    ],
    "t_flight_s": [
-    0.91,
-    0.886,
-    0.842,
-    0.801
+    0.906,
+    0.883,
+    0.838,
+    0.797
    ],
    "apex_m": [
-    1.287,
-    1.256,
-    1.201,
-    1.151
+    1.278,
+    1.248,
+    1.193,
+    1.144
    ],
    "overrun_m": [
-    1.8,
-    0.82,
+    1.79,
+    0.81,
     0.27,
     0.1
    ],
@@ -145,32 +145,32 @@
   {
    "pitch_deg": 38.0,
    "range_m": [
-    5.315,
-    4.883,
-    4.134,
-    3.513
+    5.263,
+    4.835,
+    4.093,
+    3.478
    ],
    "v_muzzle": [
-    7.286,
-    7.272,
-    7.243,
-    7.215
+    7.245,
+    7.231,
+    7.203,
+    7.174
    ],
    "t_flight_s": [
-    0.983,
-    0.954,
-    0.899,
-    0.851
+    0.978,
+    0.949,
+    0.895,
+    0.847
    ],
    "apex_m": [
-    1.462,
-    1.422,
-    1.349,
-    1.285
+    1.451,
+    1.411,
+    1.339,
+    1.276
    ],
    "overrun_m": [
-    1.58,
-    0.7,
+    1.57,
+    0.69,
     0.21,
     0.08
    ],
@@ -184,33 +184,33 @@
   {
    "pitch_deg": 42.0,
    "range_m": [
-    5.337,
-    4.859,
-    4.046,
-    3.387
+    5.283,
+    4.81,
+    4.006,
+    3.353
    ],
    "v_muzzle": [
-    7.275,
-    7.26,
-    7.232,
-    7.204
+    7.233,
+    7.219,
+    7.191,
+    7.162
    ],
    "t_flight_s": [
-    1.053,
-    1.018,
-    0.954,
-    0.896
+    1.048,
+    1.013,
+    0.949,
+    0.892
    ],
    "apex_m": [
-    1.643,
-    1.591,
-    1.499,
-    1.419
+    1.63,
+    1.579,
+    1.487,
+    1.408
    ],
    "overrun_m": [
-    1.37,
+    1.35,
     0.58,
-    0.17,
+    0.16,
     0.05
    ],
    "slack_max_m": [
@@ -229,45 +229,45 @@
  ],
  "best": {
   "0.25": {
-   "range_m": 5.337,
+   "range_m": 5.283,
    "pitch_deg": 42.0
   },
   "0.5": {
-   "range_m": 4.883,
+   "range_m": 4.835,
    "pitch_deg": 38.0
   },
   "1.0": {
-   "range_m": 4.159,
+   "range_m": 4.118,
    "pitch_deg": 34.0
   },
   "1.5": {
-   "range_m": 3.608,
+   "range_m": 3.573,
    "pitch_deg": 30.0
   }
  },
  "at_34": {
-  "v_muzzle": 7.284,
+  "v_muzzle": 7.243,
   "energy_j": 14.78,
-  "range_m": 4.832,
-  "t_flight_s": 0.886,
-  "apex_m": 1.256,
-  "drum_rpm_max": 2575.0,
+  "range_m": 4.786,
+  "t_flight_s": 0.883,
+  "apex_m": 1.248,
+  "drum_rpm_max": 2561.0,
   "line_n_flight_max": 0.57,
-  "overrun_after_landing_m": 0.82,
-  "drum_stop_after_landing_s": 0.35,
+  "overrun_after_landing_m": 0.81,
+  "drum_stop_after_landing_s": 0.34,
   "slack_max_m": 0.0,
   "hand_check": {
    "spring_j": 14.78,
-   "lost_j": 2.14,
-   "moving_g": 487.0,
-   "v_mps": 7.21,
-   "range_no_drag_m": 5.54
+   "lost_j": 2.15,
+   "moving_g": 492.0,
+   "v_mps": 7.17,
+   "range_no_drag_m": 5.49
   },
   "range_by_pad": {
-   "0.25": 5.215,
-   "0.5": 4.832,
-   "1.0": 4.159,
-   "1.5": 3.588
+   "0.25": 5.165,
+   "0.5": 4.786,
+   "1.0": 4.118,
+   "1.5": 3.553
   }
  },
  "spin_up": {
@@ -276,36 +276,41 @@
   "mass_eff_g": 31.8,
   "drag_n": 0.46,
   "peak_line_n": 7.1,
-  "accel_peak_g": 21.361057775583646,
-  "drum_rpm_at_muzzle": 2576.0,
-  "drum_energy_j": 0.75,
-  "energy_share": 0.051,
-  "t_stroke_ms": 55.1,
+  "accel_peak_g": 21.11846362545283,
+  "drum_rpm_at_muzzle": 2562.0,
+  "drum_energy_j": 0.74,
+  "energy_share": 0.05,
+  "t_stroke_ms": 55.4,
   "note": "the drum and the line on it reflected to the line (I / r^2, x the hub friction gain), accelerated with the dart and carriage; the tension peaks at the start of the stroke and falls with the spring force"
  },
  "n_springs": 3,
  "stop": {
-  "carriage_kg": 0.1473,
-  "ke_carriage_j": 3.91,
+  "carriage_kg": 0.1521,
+  "ke_carriage_j": 3.99,
   "spring_pull_j": 0.38,
-  "demand_j": 4.29,
+  "demand_j": 4.37,
   "soft_tpu": {
-   "k_n_mm": 14.3,
-   "travel_mm": 24.5,
-   "peak_n": 357.0
+   "k_n_mm": 9.0,
+   "travel_mm": 30.5,
+   "peak_n": 333.0
   },
   "hard_tpu": {
-   "k_n_mm": 28.6,
-   "travel_mm": 17.3,
-   "peak_n": 495.0
+   "k_n_mm": 18.0,
+   "travel_mm": 22.0,
+   "peak_n": 397.0
   },
-  "peak_force_n": 495.0,
+  "peak_force_n": 397.0,
+  "stiffest_tpu": {
+   "k_n_mm": 30.0,
+   "travel_mm": 17.1,
+   "peak_n": 512.0
+  },
   "room_mm": 40.0,
   "note": "two TPU bumpers; the rings are fully closed after about 40 mm"
  },
  "launch_accel": {
-  "a_peak_g": 21.4,
-  "t_stroke_ms": 55.1,
+  "a_peak_g": 21.1,
+  "t_stroke_ms": 55.4,
   "f_carriage_full_n": 102.5,
   "note": "dart acceleration on the carriage at the start of the shot (full draw)"
  },
@@ -386,7 +391,7 @@
  },
  "snatch_avoided": {
   "slack_mm": 7.8,
-  "v_when_taut_mps": 1.69,
+  "v_when_taut_mps": 1.68,
   "peak_n": 27.0,
   "taut_peak_n": 7.1,
   "note": "if the fire skipped the last take-up, the 7.8 mm drawn from the cock stop would hang loose and the free drum would be jerked to the dart's speed (line EA 3 kN over 0.35 m)"
@@ -394,46 +399,51 @@
  "two_springs": {
   "n_springs": 2,
   "at_34": {
-   "v_muzzle": 6.069,
+   "v_muzzle": 6.034,
    "energy_j": 9.85,
-   "range_m": 3.54,
-   "t_flight_s": 0.773,
-   "apex_m": 1.018,
-   "drum_rpm_max": 2146.0,
+   "range_m": 3.505,
+   "t_flight_s": 0.77,
+   "apex_m": 1.012,
+   "drum_rpm_max": 2133.0,
    "line_n_flight_max": 0.55,
-   "overrun_after_landing_m": 0.59,
+   "overrun_after_landing_m": 0.58,
    "drum_stop_after_landing_s": 0.29,
    "slack_max_m": 0.0,
    "hand_check": {
     "spring_j": 9.85,
-    "lost_j": 1.16,
-    "moving_g": 469.0,
-    "v_mps": 6.09,
-    "range_no_drag_m": 4.11
+    "lost_j": 1.17,
+    "moving_g": 474.0,
+    "v_mps": 6.05,
+    "range_no_drag_m": 4.07
    }
   },
   "launch_accel": {
-   "a_peak_g": 14.8,
-   "t_stroke_ms": 65.3,
+   "a_peak_g": 14.6,
+   "t_stroke_ms": 65.6,
    "f_carriage_full_n": 68.4,
    "note": "dart acceleration on the carriage at the start of the shot (full draw)"
   },
   "stop": {
-   "carriage_kg": 0.1473,
-   "ke_carriage_j": 2.71,
+   "carriage_kg": 0.1521,
+   "ke_carriage_j": 2.77,
    "spring_pull_j": 0.26,
-   "demand_j": 2.97,
+   "demand_j": 3.03,
    "soft_tpu": {
-    "k_n_mm": 14.3,
-    "travel_mm": 20.4,
-    "peak_n": 291.0
+    "k_n_mm": 9.0,
+    "travel_mm": 25.9,
+    "peak_n": 249.0
    },
    "hard_tpu": {
-    "k_n_mm": 28.6,
-    "travel_mm": 14.4,
-    "peak_n": 412.0
+    "k_n_mm": 18.0,
+    "travel_mm": 18.3,
+    "peak_n": 330.0
    },
-   "peak_force_n": 412.0,
+   "peak_force_n": 330.0,
+   "stiffest_tpu": {
+    "k_n_mm": 30.0,
+    "travel_mm": 14.2,
+    "peak_n": 426.0
+   },
    "room_mm": 40.0,
    "note": "two TPU bumpers; the rings are fully closed after about 40 mm"
   },
@@ -456,37 +466,37 @@
    "note": "at the main shaft: spring force on the rack through the big gear (r 50) and 40/26, efficiency 0.85"
   },
   "preload_n": 13.4,
-  "peak_line_n": 5.1,
+  "peak_line_n": 5.0,
   "table": [
    {
     "pitch_deg": 26.0,
     "range_m": [
-     3.575,
-     3.361,
-     2.971,
-     2.626
+     3.542,
+     3.331,
+     2.944,
+     2.601
     ],
     "v_muzzle": [
-     6.12,
-     6.103,
-     6.069,
-     6.035
+     6.085,
+     6.068,
+     6.034,
+     6.0
     ],
     "t_flight_s": [
-     0.671,
-     0.658,
-     0.634,
-     0.611
+     0.668,
+     0.656,
+     0.631,
+     0.609
     ],
     "apex_m": [
-     0.813,
-     0.801,
-     0.78,
-     0.761
+     0.809,
+     0.797,
+     0.776,
+     0.757
     ],
     "overrun_m": [
-     1.61,
-     0.77,
+     1.6,
+     0.76,
      0.28,
      0.12
     ],
@@ -500,32 +510,32 @@
    {
     "pitch_deg": 30.0,
     "range_m": [
-     3.726,
-     3.475,
-     3.023,
-     2.632
+     3.691,
+     3.442,
+     2.994,
+     2.606
     ],
     "v_muzzle": [
-     6.102,
-     6.085,
-     6.051,
-     6.017
+     6.067,
+     6.05,
+     6.016,
+     5.982
     ],
     "t_flight_s": [
-     0.733,
-     0.716,
-     0.685,
-     0.657
+     0.73,
+     0.713,
+     0.683,
+     0.654
     ],
     "apex_m": [
-     0.923,
-     0.906,
-     0.876,
-     0.849
+     0.918,
+     0.901,
+     0.871,
+     0.845
     ],
     "overrun_m": [
-     1.46,
-     0.68,
+     1.44,
+     0.67,
      0.23,
      0.1
     ],
@@ -539,32 +549,32 @@
    {
     "pitch_deg": 34.0,
     "range_m": [
-     3.829,
-     3.54,
-     3.03,
-     2.598
+     3.791,
+     3.505,
+     3.0,
+     2.572
     ],
     "v_muzzle": [
-     6.086,
-     6.069,
-     6.035,
-     6.0
+     6.051,
+     6.034,
+     6.0,
+     5.965
     ],
     "t_flight_s": [
-     0.793,
-     0.773,
-     0.734,
-     0.699
+     0.79,
+     0.77,
+     0.731,
+     0.696
     ],
     "apex_m": [
-     1.041,
-     1.018,
-     0.977,
-     0.941
+     1.034,
+     1.012,
+     0.971,
+     0.935
     ],
     "overrun_m": [
-     1.3,
-     0.59,
+     1.29,
+     0.58,
      0.19,
      0.07
     ],
@@ -578,31 +588,31 @@
    {
     "pitch_deg": 38.0,
     "range_m": [
-     3.878,
-     3.555,
-     2.994,
-     2.528
+     3.84,
+     3.52,
+     2.964,
+     2.502
     ],
     "v_muzzle": [
-     6.071,
-     6.054,
-     6.019,
-     5.985
+     6.035,
+     6.018,
+     5.984,
+     5.95
     ],
     "t_flight_s": [
-     0.852,
-     0.827,
-     0.781,
-     0.739
+     0.848,
+     0.823,
+     0.777,
+     0.736
     ],
     "apex_m": [
-     1.164,
-     1.134,
-     1.081,
-     1.034
+     1.156,
+     1.126,
+     1.074,
+     1.027
     ],
     "overrun_m": [
-     1.14,
+     1.13,
      0.5,
      0.15,
      0.05
@@ -617,31 +627,31 @@
    {
     "pitch_deg": 42.0,
     "range_m": [
-     3.873,
-     3.519,
-     2.915,
-     2.424
+     3.834,
+     3.483,
+     2.885,
+     2.399
     ],
     "v_muzzle": [
-     6.057,
-     6.04,
-     6.005,
-     5.971
+     6.022,
+     6.004,
+     5.97,
+     5.936
     ],
     "t_flight_s": [
-     0.908,
-     0.879,
-     0.824,
-     0.775
+     0.904,
+     0.875,
+     0.82,
+     0.772
     ],
     "apex_m": [
-     1.29,
-     1.252,
-     1.185,
-     1.127
+     1.281,
+     1.244,
+     1.177,
+     1.12
     ],
     "overrun_m": [
-     0.99,
+     0.98,
      0.42,
      0.12,
      0.04
@@ -658,46 +668,51 @@
  "one_spring": {
   "n_springs": 1,
   "at_34": {
-   "v_muzzle": 3.847,
+   "v_muzzle": 3.821,
    "energy_j": 4.93,
-   "range_m": 1.694,
-   "t_flight_s": 0.575,
-   "apex_m": 0.691,
-   "drum_rpm_max": 1360.0,
+   "range_m": 1.676,
+   "t_flight_s": 0.573,
+   "apex_m": 0.688,
+   "drum_rpm_max": 1351.0,
    "line_n_flight_max": 0.57,
    "overrun_after_landing_m": 0.27,
-   "drum_stop_after_landing_s": 0.2,
+   "drum_stop_after_landing_s": 0.19,
    "slack_max_m": 0.0,
    "hand_check": {
     "spring_j": 4.93,
-    "lost_j": 1.62,
-    "moving_g": 452.0,
-    "v_mps": 3.82,
-    "range_no_drag_m": 1.9
+    "lost_j": 1.63,
+    "moving_g": 456.0,
+    "v_mps": 3.8,
+    "range_no_drag_m": 1.88
    }
   },
   "launch_accel": {
-   "a_peak_g": 6.1,
-   "t_stroke_ms": 100.9,
+   "a_peak_g": 6.0,
+   "t_stroke_ms": 101.5,
    "f_carriage_full_n": 34.2,
    "note": "dart acceleration on the carriage at the start of the shot (full draw)"
   },
   "stop": {
-   "carriage_kg": 0.1473,
-   "ke_carriage_j": 1.09,
+   "carriage_kg": 0.1521,
+   "ke_carriage_j": 1.11,
    "spring_pull_j": 0.13,
-   "demand_j": 1.22,
+   "demand_j": 1.24,
    "soft_tpu": {
-    "k_n_mm": 14.3,
-    "travel_mm": 13.1,
-    "peak_n": 187.0
+    "k_n_mm": 9.0,
+    "travel_mm": 16.6,
+    "peak_n": 149.0
    },
    "hard_tpu": {
-    "k_n_mm": 28.6,
-    "travel_mm": 9.2,
-    "peak_n": 264.0
+    "k_n_mm": 18.0,
+    "travel_mm": 11.7,
+    "peak_n": 211.0
    },
-   "peak_force_n": 264.0,
+   "peak_force_n": 211.0,
+   "stiffest_tpu": {
+    "k_n_mm": 30.0,
+    "travel_mm": 9.1,
+    "peak_n": 273.0
+   },
    "room_mm": 40.0,
    "note": "two TPU bumpers; the rings are fully closed after about 40 mm"
   },

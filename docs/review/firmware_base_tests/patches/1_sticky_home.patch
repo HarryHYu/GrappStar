@@ -1,0 +1,7 @@
+--- a/firmware/base/grappstar_base/base_logic.h
++++ b/firmware/base/grappstar_base/base_logic.h
+@@ -977,3 +977,3 @@
+       if (cockKnown && fabsf(at - c.homeOpenDeg) > c.homeWinDeg) { cockKnown = false; phase = PH_COCKED; raise(F_SWITCH_DISAGREE, "SW_HOME opened at the wrong angle"); return true; }
+-      m.setCock(c.homeOpenDeg + since); cockKnown = true; zeroFresh = true; phase = PH_COCKING; segCock0 = 0; dirty = true;
++      m.setCock(c.homeOpenDeg + since + (!cockKnown && weak() && at > 100 ? at : 0)); cockKnown = true; zeroFresh = true; phase = PH_COCKING; segCock0 = 0; dirty = true;
+       return true;

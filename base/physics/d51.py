@@ -358,7 +358,7 @@ def main(argv=None):
     def tow(T_dart, r):
         T_d = T_dart * GAIN_ROLLER
         tau_d = T_d * r
-        tau_w = tau_d / RATIO / ETA_MESH                 # drum torque x (20 / 30) / efficiency
+        tau_w = tau_d * RATIO / ETA_MESH                 # the drum turns RATIO times as fast as the main shaft, so the shaft gives RATIO times its torque
         return dict(T_drum_n=round(T_d, 1), drum_nm=round(tau_d, 2), wiper_nm=round(tau_w, 2), wheel_nm=round(tau_w / GAIN_MAIN, 2),
                     current_a=round(I_FREE + tau_w / KT, 2))
     k_full = KT * ETA_MESH / (RATIO * R_FULL) / GAIN_ROLLER

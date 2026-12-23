@@ -63,15 +63,18 @@ arm motor carries nothing. **That is only true when the arms are all the way dow
 
 ## The stick test first (2 minutes, no dart needed)
 
-It tells you how strong your soil is. Push a round stick, 20 mm thick, 100 mm deep into the ground, upright. Hook the scale to it
+It tells you how strong your soil is today, compared with another place or another day. Push a round stick, 20 mm thick, 100 mm deep into the ground, upright. Hook the scale to it
 right at the ground and pull sideways, slowly, until it moves. Three times in fresh spots.
 
-| Ground | The stick should give | The dart then holds about |
+| Ground | The stick should give about | It can be anything from |
 |---|---|---|
-| Freshly dug bed | 19 to 45 N (2 to 4.5 kg) | half of the stick |
-| Settled, moist soil | 64 to 130 N (6.5 to 13 kg) | 0.4 of the stick |
-| Dry sand | 3 to 14 N (0.3 to 1.4 kg) | about the same as the stick |
-| Damp sand | 22 to 48 N (2 to 5 kg) | 0.4 of the stick |
+| Freshly dug bed | 31 N (3 kg) | 9 to 55 N |
+| Settled, moist soil | 90 N (9 kg) | 21 to 165 N |
+| Dry sand | 7 N (0.7 kg) | 3 to 16 N |
+| Damp sand | 33 N (3.4 kg) | 9 to 63 N |
+
+All calculated. The stick does not tell you what the dart will hold: that could be a quarter of the stick or one and a half times as
+much. After five pulls with the stick and five with the dart in the same soil you know your own ratio.
 
 ## What you need
 
@@ -90,7 +93,8 @@ right at the ground and pull sideways, slowly, until it moves. Three times in fr
 2a. **Look at both arms from the side: are they all the way down, resting on their printed stops?** If the web page said that the
    drills stopped early, or the arms look half way, do not pull harder than 0.5 kg. Then the pull lands on the small gear of the
    arm motor and can break it, and the dart cannot let go any more. Fold it up and try a softer or wetter spot.
-3. Tie the line to the scale's hook. Stand 3 m behind the dart, in line with it (not more than about 30 degrees to the side: before the drills hold, a sideways pull of 0.3 kg can roll the dart). Hold the scale about 40 cm above the
+3. In a row: dart, line, scale, a second cord. Lead the cord round a strong stake 3 m behind the dart (not more than about 30 degrees to the side: before the drills hold, a sideways pull of 0.3 kg can roll the dart), and pull it from 3 m
+   to the side of the row. **Nobody stands in line with the dart:** when it lets go, it flies back along the line, sharp drills and all. The scale hangs between dart and stake, so rubbing at the stake does not change what it shows. Glasses and gloves on, film the scale. Hold the scale about 40 cm above the
    ground: the pull then rises a little, as in real use (the rover's rope starts about 55 cm up, that is the same slope from 4 m away).
 
 ## Pull
@@ -112,8 +116,8 @@ right at the ground and pull sideways, slowly, until it moves. Three times in fr
 
 - Take the lowest peak in a soil and set the reel's tension limit to about 80 percent of it (reel firmware: `l<N>`,
   for example `l30` for 30 N). Over the D51 base's 50 N cap there is nothing to change.
-- If the result is below the range in the table, look at the stick test first: is the soil just weak? If the stick was in its range
-  and the dart was not, check how deep the drills went (about 46 mm is all the way) and send the video.
+- If the result is below the range in the table, look at the stick test first: is the soil just weak? If the stick was near its middle value
+  and the dart was far below its own, check how deep the drills went (about 46 mm is all the way) and send the video.
 - 35 N or more in a dug bed, or 16 N or more in dry sand: the calculation is too careful. Good news, write it down.
 - If anything on the pods cracked or a cap loosened, stop and send photos before pulling again.
 

@@ -1,14 +1,14 @@
 # Base station bench test
 
-Firmware `base-3.0.6`. First do the page "First flash and first look" in README.md, then wire the box (WIRING.md, with its meter
+Firmware `base-3.0.7`. First do the page "First flash and first look" in README.md, then wire the box (WIRING.md, with its meter
 checks). This page is in two parts: **Part 1** the electronics with the bare motor, before the launcher is built; **Part 2** the
 assembled base, from rubber bands to three springs. The geometry and the safety distances for Part 2 are in
 `docs/build/TEST_PLAN.md`.
 
 **Rules for all of it**
 
-- Battery unplugged whenever a wire or plug moves. The one exception is the 20 A fuse plug in the motor's battery wire: it is
-  the emergency switch, pull it at any time.
+- Battery unplugged whenever a wire or plug moves. The one exception is the yellow plug (XT60) in the motor's battery wire, outside the box:
+  it is the emergency switch, pull it at any time (from the second part on with a string of 3 m).
 - The motor does not stop for a finger. Nothing near a turning shaft, no hand on it, sleeves and hair tied back.
 - Keep `{"id":9,"cmd":"stop"}` ready to paste.
 
@@ -45,8 +45,8 @@ measurement can be far off (its maker allows 3 to 14 thousand to one where the s
 
 ## Part 2: the assembled base
 
-Do them in this order. Before every `cock`: safety glasses on, the area in front clear, nobody within 2 m beside the launcher, and the dart
-or the dummy lies in the launcher, tied to the line. Only with the rubber bands of part B the launcher stays empty. **From the moment you
+Do them in this order. Before every `cock`: safety glasses on, the free zone clear (15 x 10 m, on a hard floor with three springs 20 m long; only the person at
+the crank beside the launcher, behind a board), and the dart or the dummy lies in the launcher, tied to the line. Only with the rubber bands of part B the launcher stays empty. **From the moment you
 send `cock` the launcher counts as loaded, and only a shot empties it.**
 
 **The red safety bar**, for every draw with springs:
@@ -91,7 +91,7 @@ Two strong rubber bands from the anchors to the carriage, just enough to pull it
    `stop` at once. The bands are too weak to press the right-hand lever, or its wire is loose, and the motor would draw again.
 5. Do it five times. Look at the gear teeth and the rack after each.
 6. Test the stop: `cock`, and in the middle `stop`. It stops; `cock` again carries on to `READY`. Then fire it empty.
-7. Test the power cut: in the middle of a `cock` pull the 20 A fuse plug AND the USB cable. Nothing may move. USB in, fuse in: `BOOT` with
+7. Test the power cut: in the middle of a `cock` pull the yellow plug AND the USB cable. Nothing may move. USB in, yellow plug in: `BOOT` with
    `"phase":"COCKED"`, `"cock_known":false`. `cock` (it now only winds line), `cal seated`, `arm`, `fire`: it takes up to two minutes
    and empties the launcher.
 8. Part B is over: `{"id":6,"cmd":"set","key":"require_seated","val":true}`. From now on nothing flies without a dart.

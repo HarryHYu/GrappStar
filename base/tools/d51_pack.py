@@ -24,7 +24,7 @@ OTHER = [
     ("One-way bearing, 20 mm hole, 47 mm outside", "2", "one in the drive gear, one in the big gear"),
     ("Car wiper motor with its white wheel and its steel pin", "1", "behind the motor plate, printed cover instead of the steel one"),
     ("Filament 1.75 mm, plain PLA", "about 1 m", "two 40 mm bits are the fuse of the drive (new ones every 10 shots with three springs); 40 mm bits with two melted heads keep pins, axle and rings on"),
-    ("Rope: Dyneema braid, 1 mm thick", "12 m", "on the drum; the other end is tied into the dart"),
+    ("Rope: Dyneema braid, 1 mm thick", "9 m", "on the drum (12 would fit, but a loose loop then climbs over the rim); the other end is tied into the dart"),
     ("Computer board ESP32-S3 DevKitC-1", "1", "electronics box"),
     ("Motor driver BTS7960 (IBT-2, the one with the big heat sink)", "1", "electronics box"),
     ("Fuse holder for a wire with a 20 A fuse", "1", "electronics box"),

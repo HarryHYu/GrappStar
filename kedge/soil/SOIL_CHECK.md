@@ -93,11 +93,12 @@ Where the soil values come from: sandy loams 1.4 to 4.8 kPa and one at 13.8 kPa,
 | Same blade at 45 degrees | 230 / 140 N | 190 N | good |
 | Rod 16 mm in glass beads at 46 mm depth ([Albert 1999 fit](https://www.barabasi.com/media/pub_imports/files/59.pdf)) | 2.1 N | 1.8 to 4.3 N | within a factor of 2 |
 | Leaning 21 mm spike in dry beach sand, 150 deep ([spike anchor, 2022](https://arxiv.org/pdf/2205.00840)) | 300 N | 50 to 200 N | **formula low, 1.5 times or more**; a second small spike helped them |
-| Tent peg 152 long, sideways, loamy ([Backpacking Light](https://backpackinglight.com/how-do-tent-stakes-interact-with-soils-to-create-holding-power/)) | 83 N | 121 N at c 5 | that soil acts like c 3 to 4 kPa |
-| Same peg, sandy | 32 N | 9 N dry, 41 N at c 1 | "sandy" there was not dry clean sand |
+| Tent peg 152 long, sideways, loamy ([Backpacking Light](https://backpackinglight.com/how-do-tent-stakes-interact-with-soils-to-create-holding-power/)) | 83 N | 77 to 104 N for a middle loam, 16 to 197 N with the full range (section 7) | fits, but thickness and soil were not stated |
+| Same peg, sandy | 32 N | 32 to 42 N in damp sand, 8 to 11 N in dry sand | "sandy" there was not dry clean sand |
+| 20 concrete posts, 5 soils, 203 to 229 thick, 1219 deep ([test report, 1997](https://vtechworks.lib.vt.edu/items/4d3d27ca-242d-4ee4-a8ca-c74bcabd1077)) | 16.5 to 20.7 kN | Hansen: measured is 0.8 to 1.4 of it, average 1.0. Broms: measured is 2.9 to 3.5 of it | **the best check for the stick**, see section 7 |
 | 102 mm beach auger, 229 deep, straight up ([US 9,366,051](https://patents.google.com/patent/US9366051B1/en)) | 173 N | 175 to 234 N without cohesion | good |
 
-The spikes are why I give dry sand up to 14 N and not 8 N. The peg width was not stated, I used 13 mm.
+The spikes are why I give dry sand up to 14 N and not 8 N. The peg thickness was not stated. One shop gives 6.4 mm for a peg of that name, so I used 6.4 and 10 mm (before 24 December: 13 mm).
 
 A useful comparison: a 250 g **plough** anchor thrown by a rover held up to about 75 N in dry beach sand, but only after it was dragged 60 cm to bury itself ([ICRA 2025](https://aschepelmann.github.io/papers/ICRA2025.pdf)). In dry sand a plough that digs deeper beats a short screw. A 300 g root type anchor held 119 N upward, with roots 45 cm deep ([2025](https://arxiv.org/pdf/2511.10901)). Depth is what pays.
 
@@ -191,17 +192,36 @@ Same random soils for every row (changes.py, combo.py). Gains in percent of toda
 
 Write the prediction down before pulling. Pull slowly, note the peak.
 
-**Test A, no dart, today: the stick.** Push a round stick, 20 mm thick, 100 mm deep, upright. Pull it sideways at ground level with the luggage scale. This measures the soil.
+**Test A, no dart, today: the stick.** Push a round stick, 20 mm thick, 100 mm deep, upright. Pull it sideways at ground level with the luggage scale. This compares soils.
 
-| Ground | Stick should give | The dart should then hold |
-|---|---|---|
-| Dry sand | 3 to 14 N (0.3 to 1.4 kg) | 0.5 to 1.3 of the stick |
-| Damp sand | 22 to 48 N | about 0.4 of the stick |
-| Dug bed | 19 to 45 N | about 0.55 of the stick |
-| Settled loam | 64 to 130 N | about 0.4 of the stick |
-| Firm lawn | 150 to 340 N | drills stop early, no prediction |
+*Changed on 24 December 2026, before any pull.* The first version gave 64 to 130 N in settled loam. The best guess stays, but that range was too narrow: it held only the doubt about the soil, not the doubt about the formula.
 
-If the dug bed gives over 70 N or the settled loam under 40 N, my soil values are wrong for this garden.
+| Ground | Stick 20 mm, 100 deep: best (range) | 200 deep | 300 deep | Stick 10 mm, 50 deep | Dart divided by the 100 deep stick |
+|---|---|---|---|---|---|
+| Dry sand | 7 N (3 to 16) | 34 (15 to 65) | 87 (38 to 150) | 0.9 (0.4 to 3) | 0.9 (0.25 to 1.5) |
+| Damp sand | 33 N (9 to 63) | 105 (29 to 195) | 210 (60 to 390) | 8 (1.6 to 15) | 0.4 (0.25 to 1.5) |
+| Dug bed | 31 N (9 to 55) | 85 (26 to 155) | 155 (50 to 280) | 7.5 (1.9 to 14) | 0.55 (0.25 to 1.5) |
+| Settled loam | 90 N (21 to 165) | 250 (57 to 460) | 450 (105 to 830) | 22 (5 to 41) | 0.4 (0.25 to 1.5) |
+| Firm lawn | 230 N (45 to 420) | 650 (115 to 1190) | 1160 (210 to 2150) | 58 (11 to 105) | drills stop early, no prediction |
+
+**One method for all upright sticks** (stick.py): a stiff free stick with the soil pressure of Brinch Hansen (1961). Best = middle soil of the class. Dry sand: 1.5 times that, because the formula is low there. High end = 1.3 times Hansen in the strong soil of the class (90 %). Low end = Broms in the middle soil.
+
+Why Hansen and not Broms:
+
+- **The 20 concrete posts in section 3.5** have the same proportions as our stick (5 to 6 times as deep as thick), stand in soils with cohesion 7 to 19 kPa and friction 30 to 40 degrees, and were pulled in under 25 minutes. My script gives the report's own Hansen sums again within 2 %. (It says 8 or 9 inches thick, not which site has which. I took what fits its sums: 9 at the last two.) Measured / Hansen: 0.82, 0.85, 1.04, 1.37, 1.00. Measured / Broms: 2.9 to 3.5. The report advises 0.85 times Hansen for safe design. For a best guess I use 1.
+- Broms does not let friction help the cohesion. That is right for soaked clay pulled fast, not for garden loam.
+- Finite elements for an upright 50 mm blade in c 10 kPa soil give 660 N ([Chi and Kushwaha 1989](https://library.csbe-scgab.ca/docs/journal/31/31_2_135_ocr.pdf)): 0.78 of Hansen, 3.1 of Broms.
+- Road posts 178 mm thick ([report 405-1](https://library.ctr.utexas.edu/hostedPDFs/tti/405-1.pdf), [343-1](https://library.ctr.utexas.edu/hostedPDFs/tti/343-1.pdf)): measured / Hansen 0.7 to 2.1 in wet clay, 1.4 to 2.2 in crushed stone. Rods in glass beads: 1.0 to 1.6. So dry ground gets the factor 1.5.
+
+The low end is unlikely. I keep it for two reasons: the top 10 cm of a garden can be dry, cracked or loose, and I found no published pulls of a 10 to 20 mm stick with the soil values beside them.
+
+**What the stick can tell:** which soil is stronger, what a day or rain changes, and which formula is right. About 90 N in settled loam speaks for Hansen, about 20 N for Broms.
+
+**What it cannot tell:** the number for the dart. The ratio depends on the formula. With the blade wedge for the dart and Hansen for the stick (ratio.py) it is 0.36 to 0.49 in loam. With Broms for both it is about 1.5. The ends 0.25 and 1.5 hold both, and posts that held 1.4 times Hansen. That is wider than the dart's own range. Only pulls with stick and dart in the same soil give a useful ratio, at least 5 of each.
+
+**The dart's own numbers in section 1 stay.** Its drills lean at about 50 degrees, so the soil breaks out as a wedge. There the two methods agree: middle loam 41 N with the wedge, 34 N with Broms. Only the upright formula of Hansen would give 97 N, and it is not made for leaning drills. If the 38 N is wrong, the tests above say it is more likely too low than too high.
+
+A dug bed over 70 N or settled loam under 20 N: my soil values are wrong for this garden.
 
 **Test B, one printed drill with its motor, in the hand.** It is test 1a of the yard test sheet. Lean it about 45 degrees.
 
@@ -229,7 +249,7 @@ The nose should rise 5 to 15 degrees before the dart lets go. If the dart slides
 |---|---|---|---|
 | firmware/dart/kedge_dart/kedge_logic.h:742, jetson/grappstar/mission.py:1130 and 142 | arms stopped early, then a 15 N check pull lands on the arm motor's gear (section 4.2) | MUST, before the first pull with the winch | at most 5 N after these warnings, advise a new shot |
 | kedge/DART_PULLTEST.md:51 and 65 | "garden bed" is used as "moist loam", 45 to 52 N. A dug bed should give 10 to 28 N | SHOULD | add the ranges of section 7 |
-| kedge/DART_PULLTEST.md:91 | says under 30 N in loam means the drills do not hold the dart down. In a dug bed that is normal | SHOULD | "do the stick test first" |
+| kedge/DART_PULLTEST.md:91 | says under 30 N in loam means the drills do not hold the dart down. In a dug bed that is normal | SHOULD | say which soil |
 | kedge/sim_righting/index.html:260 | 25 N and 7 N have no source | SHOULD | loam 10 to 30, dry sand 2 to 7, marked as input |
 | same file, 538 to 576 | force acts at the tip, same strength in every direction, no push down, no wedge | NICE | say so, do not tune it |
 | kedge/dart_model.py:323, 324 | one loam only (c 5 kPa). Real topsoil is 1 to 17 | SHOULD | three soils: 2, 5, 12 kPa |
@@ -240,4 +260,4 @@ The nose should rise 5 to 15 degrees before the dart lets go. If the dart slides
 
 Real drill torque, soil hardness of the top 5 mm, the strength of the arm motor's gear, how much the turning screw loosens the soil, stones and roots, and the launcher fit of a longer drill. Tests A, B and C settle the first two and the main number.
 
-Scripts, same folder: geom.py (drawing), soil.py (formulas), check_published.py (section 3.5), dart_hold.py (balance), ranges.py, drill_in.py, changes.py, combo.py, extra.py (4.2, tooth, stick), need.py (section 6).
+Scripts, same folder: geom.py (drawing), soil.py (formulas), check_published.py (section 3.5), dart_hold.py (balance), ranges.py, drill_in.py, changes.py, combo.py, extra.py (4.2, tooth; its stick numbers are the old ones), need.py (section 6), stick.py (test A), ratio.py (dart against stick).

@@ -4,7 +4,7 @@ from calib import fit_spring, wiper_block
 
 
 def test_fit_recovers_rate_and_f0():
-    k, f0, L0 = 0.125, 7.0, 165.1
+    k, f0, L0 = 0.125, 7.0, 165.1      # any spring: this test checks the fit, not our spring
     pairs = [(m, L0 + (m * 9.81 - f0) / k) for m in (1.0, 2.0, 3.0)]
     r = fit_spring(L0, pairs)
     assert r["rate_n_mm"] == pytest.approx(k, rel=1e-9)

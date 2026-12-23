@@ -1,4 +1,4 @@
-# KEDGE dart firmware v4.6 (dart v37, also runs v35 and v36)
+# KEDGE dart firmware v4.7 (dart v37, also runs v35 and v36)
 
 This is the program for the small computer in the dart (a Seeed XIAO ESP32S3, the thumbnail-sized board with the USB-C
 socket). After landing it turns the dart onto its belly if needed, drills it in, holds, lets go again when asked, records
@@ -29,7 +29,7 @@ the flight, and takes commands over WiFi.
 
 | Do | You should see | If not |
 |---|---|---|
-| Tools > Serial Monitor, 115200 baud, "No line ending", tap R | `KEDGE v4.6 (v37) ready. 1/! pods down/up  2/@ leg out/back  3/# drills in/out` | wrong port, or not 115200 |
+| Tools > Serial Monitor, 115200 baud, "No line ending", tap R | `KEDGE v4.7 (v37) ready. 1/! pods down/up  2/@ leg out/back  3/# drills in/out` | wrong port, or not 115200 |
 | type `z`, Enter | bare board: `0 device(s). Expect ...`. Wired dart: `I2C device at 0x40` (current sensor) and `0x4a` or `0x4b` (tilt sensor) | plug and USB out, check wires 25 to 32 |
 | type `b`, Enter (wired dart) | roll, pitch and about `1.00 g` when still | as above |
 | type `4`, Enter | `refused: no foot on this dart` | |
@@ -86,7 +86,7 @@ arduino-cli lib install "Adafruit BNO08x"
 arduino-cli compile --fqbn esp32:esp32:XIAO_ESP32S3 --warnings all firmware/dart/kedge_dart
 ```
 
-v4.6, 22 Dec 2026: esp32 core 3.3.12, Adafruit BNO08x 1.2.7: no warnings from the sketch, 1,026,579 B flash (30 %),
+v4.7, 23 Dec 2026: esp32 core 3.3.12, Adafruit BNO08x 1.2.7: no warnings from the sketch, 1,026,579 B flash (30 %),
 70,916 B RAM (21 %). On this board `CDCOnBoot=default` means Enabled and `CDCOnBoot=cdc` means Disabled (the sketch then
 refuses to compile, on purpose).
 
@@ -154,9 +154,9 @@ Needs Linux, g++, make, pthread, python3, and for the page check node 18+ with P
 (`npm i playwright && npx playwright install chromium`).
 
 ```
-cd firmware/dart/sim && make && python3 test_sim.py      # 16 HTTP tests against the real sketch
+cd firmware/dart/sim && make && python3 test_sim.py      # 19 HTTP tests against the real sketch
 python3 test_jetson_client.py                            # 10 tests: the Jetson's own dart client against the real sketch (C2)
-node test_page.js                                        # 12 checks of the web page in headless Chromium (one logged 409 is expected)
+node test_page.js                                        # 13 checks of the web page in headless Chromium (one logged 409 is expected)
 ./kedge_sim --port 8790                                  # then open http://localhost:8790 (the real web page)
 ```
 

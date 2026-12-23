@@ -38,14 +38,18 @@ In this order. The times are guesses, nobody has done the tests yet.
 
 | Ground | The dart should hold | The stick of T9 should hold |
 |---|---|---|
-| dug bed | 17 N, likely 10 to 28 N (1.7 kg) | 19 to 45 N |
-| settled moist soil | 38 N, likely 20 to 60 N (3.9 kg) | 64 to 130 N |
-| dry sand | 6 N, likely 3 to 14 N (0.6 kg) | 3 to 14 N |
-| damp sand | 14 N, likely 8 to 25 N (1.4 kg) | 22 to 48 N |
-| hard lawn | no single number, 10 to 60 N, the drills may stop half way | 150 to 340 N |
+| dug bed | 17 N, likely 10 to 28 N (1.7 kg) | 31 N, likely 9 to 55 N |
+| settled moist soil | 38 N, likely 20 to 60 N (3.9 kg) | 90 N, likely 21 to 165 N |
+| dry sand | 6 N, likely 3 to 14 N (0.6 kg) | 7 N, likely 3 to 16 N |
+| damp sand | 14 N, likely 8 to 25 N (1.4 kg) | 33 N, likely 9 to 63 N |
+| hard lawn | no single number, 10 to 60 N, the drills may stop half way | 230 N, likely 45 to 420 N (stop at 20 kg) |
 | dry hard ground, gravel | no number, the drills may not bite | no number |
 
 These results would prove the sums wrong: a dug bed over 35 N, settled soil under 20 N, dry sand 16 N or more. `analyse.py` says so by itself. A wrong prediction is a good result too. Do not change the prediction afterwards.
+
+The stick column was made wider on 24 December 2026, before anybody pulled anything. Two formulas for a stick differ by four times. Tests by others on about 20 concrete posts of the same proportions fit the higher one, but a garden is not their ground.
+
+**What the stick can tell:** which soil is stronger, how much a day or rain changes, and whether your ground is far from what we assumed. **What it cannot tell:** the number for the dart. The dart may hold a quarter of the stick or one and a half times the stick, and that is wider than the dart's own column above. After 5 or more pulls with both in the same soil you have your own ratio. Use that one.
 
 ## A weekend without the dart (possible now)
 
@@ -53,7 +57,7 @@ These results would prove the sums wrong: a dug bed over 35 N, settled soil unde
 2. **Saturday:** T9 and the rest of T7 in every soil you have. One drill and one motor ready? T1 part A beside it. Springs there? T8.
 3. **Sunday:** T9 once more in the same soils, that shows how much a day changes. Read the jars. Type in, run the program.
 
-Then you have measured soils, and a prediction for the dart made from your own ground. Put these files into the project before the first pull with the dart. The date then shows that the prediction came first.
+Then you have measured soils, and you know which one is strongest. Put these files into the project before the first pull with the dart. The date then shows that the prediction came first.
 
 ## A weekend with the dart (wired and bench tested)
 

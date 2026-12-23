@@ -1,5 +1,10 @@
 # Base station physics: how to use it
 
+> **Most of this page is about the older launcher of November 2026 (D50), which could aim and had a capstan.** The present launcher (D51 and later) has its own
+> models here: `d51.py`, `motor_chain.py`, `holds.py`, `kick.py` and `stand_lean.py`. The command stands at the top of each file, for example
+> `GRAPPSTAR_BUILD=D51 ../../kedge/.venv/bin/python d51.py` in this folder. Results: `base/spec/D51.md` and `base/out/d51/physics/RANGE_NOTE.md`. Where measured springs and
+> motor numbers go: "What comes next" in `base/spec/BASE_PROGRESS.md`.
+
 Every number for the launcher, the dart flight, the reel, the capstan and the wiper loads comes from the Python
 files in this folder. They read the shared numbers from `base/spec/params.py`. When you measure something, put
 the measured value in the spec and run everything again; the ballistics table for the Jetson and the summary PDF

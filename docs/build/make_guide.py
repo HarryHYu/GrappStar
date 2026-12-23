@@ -792,6 +792,8 @@ before anyone goes near a drawn launcher (into the window just in front of the y
 | i / b / z | current / attitude / I2C scan |
 """
     start_md = open(os.path.join(HERE, "START_HERE.md"), encoding="utf-8").read()
+    start_md = re.sub(r"\[(`[^`]+`)\]\((?!http)[^)]*\)", r"\1", start_md)          # links to files of the project: only the name on paper
+    start_md = re.sub(r"\[open it\]\((https?://[^)]+)\)", r"\1", start_md)
     for name, md, title in (("START_HERE.pdf", start_md, "GrappStar: start here"),
                             ("Wiring_Cheat_Sheet_Base.pdf", base_md, "Base ESP32-S3 wiring"),
                             ("Wiring_Cheat_Sheet_Dart.pdf", dart_md, "Dart XIAO wiring"),

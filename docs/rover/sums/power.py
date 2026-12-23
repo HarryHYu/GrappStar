@@ -14,7 +14,7 @@ def draw(M, k):
     """24 steps: forward 17.1 deg against k springs, backward about 45 deg empty, two reversals of 0.3 s each"""
     e = t = q = ipk = 0
     for s in range(24):
-        f = (s + .5) / 24; F = k * (7.0 + 0.1246 * (24 + 233 * f)); tm = F * .05 / (40 / 26) / .85
+        f = (s + .5) / 24; F = k * (4.0 + 0.1140 * (24 + 233 * f)); tm = F * .05 / (40 / 26) / .85
         i, p, n, h, _ = op(M, tm); dt = 17.1 / (6 * n); i0, p0, n0, h0, _ = op(M, .1); dt0 = 36 / (6 * n0); dtb = 45 / (6 * n0 * .6)
         e += p * dt + p0 * dt0 + .6 * p0 * dtb; q += h * dt + h0 * dt0 + h0 * .6 * dtb; t += dt + dt0 + dtb + .6; ipk = max(ipk, i)
     return t, e, q, ipk

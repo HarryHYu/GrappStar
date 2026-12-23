@@ -14,7 +14,7 @@ black look as the build guide).
 
 Inputs (repo files, read only)
     present dart v37:       kedge/out37/review/*.png, kedge/pack_v37/pictures, kedge/sim_righting/v37_check
-    present launcher D58:   base/stages/*/img, base/out/d51/physics/d51_physics.json, base/out/d51/assembly.html
+    present launcher D59:   base/stages/*/img, base/out/d51/physics/d51_physics.json, base/out/d51/assembly.html
     old versions (stamped): kedge/out29..out36, render/out/table_a.png, kedge/pack_gs/renders
 Outputs: docs/report/fig/*, docs/report/GrappStar_Report.pdf.
 A missing input skips that figure (the PDF then says the picture is missing); nothing else stops the build.
@@ -294,7 +294,7 @@ def old_pic(src, name, label, crop=None):
 
 
 def system_diagram():
-    """Block diagram of the present system: launcher D58 and dart v37 (graphviz, black on white)."""
+    """Block diagram of the present system: launcher D59 and dart v37 (graphviz, black on white)."""
     dot = r'''
 digraph G {
   graph [fontname="Liberation Sans", bgcolor="white", pad=0.08, splines=line];
@@ -334,7 +334,7 @@ digraph G {
   drum -> tail [style=dashed]; sled -> tail [style=dashed];
 
   node [shape=plaintext, fontsize=10.5, margin=0];      // words beside the arrows
-  h1 [pos="253,619", fontsize=13, label="On the rover: launcher D58"];
+  h1 [pos="253,619", fontsize=13, label="On the rover: launcher D59"];
   h2 [pos="717,619", fontsize=13, label="On the line: dart v37"];
   t1 [pos="228,532", label="USB"];
   t2 [pos="122,305", label="forward"];

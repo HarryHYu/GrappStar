@@ -1,85 +1,96 @@
 {
  "inputs": {
-  "stop_n": 559.0,
+  "stop_n": 640.0,
   "pins_main_nm": 10.16
  },
  "rows": [
   {
-   "case": "559 N stop",
+   "case": "640 N stop",
    "what": "bridge on the deck, roof (along the layers)",
-   "load": "659 N a side",
-   "value": 7.8,
+   "load": "755 N a side",
+   "value": 9.0,
    "unit": "MPa",
    "allowed": 40.0,
-   "sf": 5.1,
+   "sf": 4.5,
    "plate": "4a/4c",
-   "sf_low": 3.5
+   "sf_low": 3.1
   },
   {
-   "case": "559 N stop",
+   "case": "640 N stop",
    "what": "bridge, inner wall (across the layers)",
-   "load": "532 N",
+   "load": "609 N",
+   "value": 7.0,
+   "unit": "MPa",
+   "allowed": 15.0,
+   "sf": 2.1,
+   "plate": "4a/4c",
+   "sf_low": 1.8
+  },
+  {
+   "case": "640 N stop",
+   "what": "bridge, outer wall (across the layers)",
+   "load": "146 N",
    "value": 6.2,
    "unit": "MPa",
    "allowed": 15.0,
    "sf": 2.4,
    "plate": "4a/4c",
-   "sf_low": 2.1
+   "sf_low": 2.4
   },
   {
-   "case": "559 N stop",
-   "what": "bridge, outer wall (across the layers)",
-   "load": "127 N",
-   "value": 5.5,
-   "unit": "MPa",
-   "allowed": 15.0,
-   "sf": 2.7,
-   "plate": "4a/4c",
-   "sf_low": 2.7
-  },
-  {
-   "case": "559 N stop",
+   "case": "640 N stop",
    "what": "tab of the foot under the bridge (along the layers)",
-   "load": "659 N at 8 mm",
-   "value": 9.6,
+   "load": "755 N at 8 mm",
+   "value": 11.0,
    "unit": "MPa",
    "allowed": 40.0,
-   "sf": 4.2,
-   "plate": "4d/4e",
-   "sf_low": 2.8
-  },
-  {
-   "case": "559 N stop",
-   "what": "low step in front of the feet (shear between layers)",
-   "load": "232 N a side",
-   "value": 2.1,
-   "unit": "MPa",
-   "allowed": 7.5,
    "sf": 3.6,
-   "plate": "4a/4c",
-   "sf_low": 3.5
+   "plate": null,
+   "sf_low": null
   },
   {
-   "case": "559 N stop",
-   "what": "square lugs between rails and side plates (side pressure)",
-   "load": "140 N each",
+   "case": "640 N stop",
+   "what": "rear leg of the side plates, just above the foot (along the layers)",
+   "load": "320 N a side",
+   "value": 18.3,
+   "unit": "MPa",
+   "allowed": 40.0,
+   "sf": 2.2,
+   "plate": null,
+   "sf_low": null
+  },
+  {
+   "case": "640 N stop",
+   "what": "low step in front of the feet (shear between layers)",
+   "load": "265 N a side",
    "value": 2.4,
    "unit": "MPa",
-   "allowed": 40.0,
-   "sf": 16.8,
-   "plate": "4b",
-   "sf_low": 7.7
+   "allowed": 7.5,
+   "sf": 3.2,
+   "plate": "4a/4c",
+   "sf_low": 3.0
   },
   {
-   "case": "559 N stop",
-   "what": "ear of the front rail that catches the yoke (across the layers)",
-   "load": "280 N at 25 mm",
+   "case": "640 N stop",
+   "what": "square lugs between rails and side plates (side pressure)",
+   "load": "160 N each",
    "value": 2.7,
    "unit": "MPa",
-   "allowed": 15.0,
-   "sf": 5.5,
+   "allowed": 40.0,
+   "sf": 14.7,
    "plate": "4b",
-   "sf_low": 2.6
+   "sf_low": 8.2
+  },
+  {
+   "case": "640 N stop",
+   "what": "ear of the front rail that catches the yoke (across the layers)",
+   "load": "320 N at 25 mm",
+   "value": 3.1,
+   "unit": "MPa",
+   "allowed": 15.0,
+   "sf": 4.8,
+   "plate": "4b",
+   "sf_low": 3.0
   },
   {
    "case": "3 springs drawn",
@@ -89,8 +100,8 @@
    "unit": "MPa",
    "allowed": 40.0,
    "sf": 15.9,
-   "plate": "4e",
-   "sf_low": 6.9
+   "plate": null,
+   "sf_low": null
   },
   {
    "case": "3 springs on the red bar",
@@ -112,7 +123,7 @@
    "allowed": 7.5,
    "sf": 28.3,
    "plate": "4b",
-   "sf_low": 17.6
+   "sf_low": 23.7
   },
   {
    "case": "75 N tow",

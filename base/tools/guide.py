@@ -65,11 +65,11 @@ D51_SUMMARY = [
     "assembly and the result of the collision check. Guessed numbers: base/spec/ASSUMPTIONS.md. Full spec: base/spec/D51.md.",
 ]
 D51_SAFETY = [
-    "Springs store up to 18 J, like a hammer blow. Safety glasses for everybody from the first spring on. Nobody in front, nobody within 2 m beside it.",
+    "Springs store up to 18 J, like a hammer blow. Safety glasses for everybody from the first spring on. Nobody in front. Free zone 15 x 10 m, on a hard floor with three springs 20 m long; only the person at the crank is beside it, behind a board.",
     "Springs go on and come off only with the sled at the front.",
     "Red safety bar through both walls of the rail, in front of the drawn yoke, before a hand comes near.",
     "Drawn means loaded: only a shot empties it, with a dart or the dummy in it. Never shoot empty with springs on.",
-    "Battery unplugged whenever a hand, a wire or a tool is in the machine. The 20 A fuse plug is the emergency switch.",
+    "Battery unplugged whenever a hand, a wire or a tool is in the machine. The yellow plug in the motor's battery wire is the emergency switch.",
     "Keep hands, hair and loose cloth away from the gears and the drum while the motor can run. Never wind the line round a hand.",
     "The bits of filament in the small gear are a fuse: always plain 1.75 mm PLA, never a screw or a nail.",
     "Let hot printed parts and the nozzle cool. Print PPA-CF with the enclosure closed.",

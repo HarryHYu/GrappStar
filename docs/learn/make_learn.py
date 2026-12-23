@@ -216,14 +216,14 @@ def collar(plt):
 def energy(plt):
     fig, ax = plt.subplots(figsize=(84 * MM, 58 * MM))
     fig.subplots_adjust(.14, .17, .98, .97)
-    x1, x2, f = 24, 265, lambda x: 7 + .125 * x
+    x1, x2, f = 24, 265, lambda x: 4 + .114 * x
     ax.fill([x1, x1, x2, x2], [0, f(x1), f(x2), 0], fc="#f6d8ca", ec="none")
-    ax.plot([0, x1], [7, f(x1)], color=K, lw=1, ls="--"), ax.plot([x1, x2], [f(x1), f(x2)], color=A, lw=2)
+    ax.plot([0, x1], [4, f(x1)], color=K, lw=1, ls="--"), ax.plot([x1, x2], [f(x1), f(x2)], color=A, lw=2)
     for x in (x1, x2):
         ax.plot([x, x], [0, f(x)], color=K, lw=.8)
-    ax.text(8, 13.0, "10.0 N", fontsize=8.5), ax.text(214, 41.2, "40.1 N", fontsize=8.5)
-    ax.text(150, 10, "area = work\n= 6.0 J", ha="center", va="center", fontsize=9.5, weight="bold")
-    ax.set_xlim(0, 285), ax.set_ylim(0, 46), ax.set_xticks([0, 24, 100, 200, 265]), ax.set_xticklabels(["0", "24", "100", "200", "265"])
+    ax.text(8, 9.4, "6.7 N", fontsize=8.5), ax.text(214, 35.4, "34.2 N", fontsize=8.5)
+    ax.text(150, 10, "area = work\n= 4.9 J", ha="center", va="center", fontsize=9.5, weight="bold")
+    ax.set_xlim(0, 285), ax.set_ylim(0, 40), ax.set_xticks([0, 24, 100, 200, 265]), ax.set_xticklabels(["0", "24", "100", "200", "265"])
     ax.set_xlabel("how far one spring is stretched (mm)"), ax.set_ylabel("its force (N)")
     for s in ("top", "right"):
         ax.spines[s].set_visible(False)
@@ -287,7 +287,7 @@ def slope(plt):
 
 def torque(plt):
     fig, ax = sheet(plt, 144, 46)
-    rows = ((26, "Draw with three springs", ("springs pull\n120 N", "big gear\n6.0 N m", "main shaft\n4.6 N m", "white wheel\n2.3 N m"),
+    rows = ((26, "Draw with three springs", ("springs pull\n103 N", "big gear\n5.1 N m", "main shaft\n3.9 N m", "white wheel\n2.0 N m"),
              ("x 0.050 m", "x 26 / 40\nand friction", "x 16 / 44\nand friction")),
             (2, "Tow with 50 N", ("line pulls\n54.5 N", "drum\n1.47 N m", "main shaft\n3.4 N m", "white wheel\n1.72 N m"),
              ("x 0.027 m", "x 30 / 20\nand friction", "x 16 / 44\nand friction")))

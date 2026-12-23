@@ -396,6 +396,14 @@ async function check7(note) {
 }
 
 // v4.1: video buttons switch D10, the status line shows battery, orientation and video
+async function check9(note) {
+  sim.kill('SIGSTOP');                               // the dart is gone, the connection stays open: the worst case for a page
+  try {
+    const ms = await waitPage(async () => { const t = await statusLine(); return { ok: /^NO ANSWER for \d+ s/.test(t) && /OLD/.test(t) && /rail/.test(t), last: t }; }, 6000, 'NO ANSWER');
+    note(`said so after ${ms} ms`);
+  } finally { sim.kill('SIGCONT'); }
+  await waitPage(async () => { const t = await statusLine(); return { ok: !/NO ANSWER/.test(t) && /^IDLE/.test(t), last: t }; }, 5000, 'live status again');
+}
 async function check8(note) {
   await clickButton('video off');
   await waitPage(async () => { const v = (await simState()).video_pin; return { ok: v === 0, last: v }; }, 2000, 'video pin low after "video off"');
@@ -445,6 +453,8 @@ async function main() {
   await check('6 reload, then a held key works at once (page id resets the stop counter)', check6);
   await check('7 status line shows phase, INA219 ok, BNO085 ok', check7);
   await check('8 video off / on buttons switch D10; status line shows battery, orientation, video', check8);
+
+  await check('9 no answer for 2 s: the page says so and marks the old lines; live again when the dart answers', check9);
 
   const network = consoleMsgs.filter((m) => m.includes('Failed to load resource'));
   const other = consoleMsgs.filter((m) => !m.includes('Failed to load resource'));

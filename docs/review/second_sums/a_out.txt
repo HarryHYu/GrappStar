@@ -1,0 +1,29 @@
+rate from wire and coil N/m: low 114 mid 120 high 124; spring mass 52.4 g
+maker: rate 113.8 N/m, opening force 4.03 N, 8.64 lb = 38.4 N
+stated law at the maker's 302 mm: 44.8 N, maker's limit 38.4 N
+
+stated: rest 10.0 N, drawn 40.1 N, energy 6.04 J each
+ 1: v 4.32 m/s, friction 1.21 J, 92 ms, 7 g, line 2.4 N | stop 1.5 J 336 N 3.4 ms 10 mm | range 1.94 m (no line 2.27), 0.61 s, top 0.75, lands 4.6 m/s, line out 1.99 m
+ 2: v 6.86 m/s, friction 0.49 J, 59 ms, 16 g, line 5.2 N | stop 4.3 J 564 N 3.6 ms 16 mm | range 4.31 m (no line 4.98), 0.85 s, top 1.17, lands 6.4 m/s, line out 4.34 m
+ 3: v 8.06 m/s, friction 1.79 J, 50 ms, 22 g, line 6.9 N | stop 6.4 J 700 N 3.8 ms 20 mm | range 5.76 m (no line 6.65), 0.96 s, top 1.44, lands 7.3 m/s, line out 5.78 m
+
+maker: rest 6.8 N, drawn 34.2 N, energy 4.93 J each
+ 1: v 3.81 m/s, friction 1.04 J, 102 ms, 6 g, line 2.1 N | stop 1.2 J 294 N 3.4 ms 8 mm | range 1.58 m (no line 1.86), 0.57 s, top 0.69, lands 4.2 m/s, line out 1.64 m
+ 2: v 6.14 m/s, friction 0.44 J, 65 ms, 14 g, line 4.5 N | stop 3.4 J 501 N 3.6 ms 14 mm | range 3.55 m (no line 4.11), 0.78 s, top 1.04, lands 5.9 m/s, line out 3.58 m
+ 3: v 7.24 m/s, friction 1.51 J, 55 ms, 19 g, line 5.9 N | stop 5.2 J 621 N 3.8 ms 18 mm | range 4.75 m (no line 5.48), 0.88 s, top 1.25, lands 6.7 m/s, line out 4.77 m
+
+ranges, 10 to 90 %, spring anywhere between maker and stated; rub 0.25 to 1.0 N; sled friction 0.2 to 0.45; CdA 6 to 30 cm2
+1 E 5.0-6.0 J  v 3.7-4.3  range 1.3-1.9 m  stop 271-407 N
+2 E 9.9-12.1 J  v 6.2-6.8  range 3.2-4.2 m  stop 473-690 N
+3 E 14.8-18.1 J  v 7.2-8.0  range 4.2-5.5 m  stop 584-851 N
+
+9 m of line: when is it used up? (stated springs, 0.5 m stays on the drum and at the rail)
+8.1 0.25 range 6.30, out 6.32, end None force at end 0 N
+8.1 0.46 range 5.81, out 5.83, end None force at end 0 N
+9 0.25 range 7.64, out 7.65, end None force at end 0 N
+9 0.46 range 7.04, out 7.06, end None force at end 0 N
+10 0.25 range 8.50, out 8.50, end (8.499474522557701, 0.6337779739054458, 8.916424390089006) force at end 194 N
+10 0.46 range 8.49, out 8.50, end (8.491740214772605, 0.06738207496405157, 8.708446424624725) force at end 189 N
+11 0.25 range 8.41, out 8.50, end (8.410088501232957, 1.7134527964587052, 8.97470284698771) force at end 195 N
+11 0.46 range 8.45, out 8.50, end (8.454903068872028, 1.3514265109089718, 8.559397629090714) force at end 186 N
+if the line jams on the drum at once near landing speed 7.5 m/s: 163 N

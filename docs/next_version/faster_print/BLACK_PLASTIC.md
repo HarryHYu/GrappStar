@@ -52,11 +52,11 @@ A little time, no plastic. "Generic PPA-CF" allows 6.5 mm³ a second, the maker'
 | Motor parts, file 6 | 5.3 h | 4.6 h | 118 |
 | Dart, round 10 (only to compare) | 5.5 h | 5.2 h | about 81 |
 
-So if the label says **Bambu PPA-CF**, choose that name for the filament: 3.8 hours less. Otherwise leave it. The money goes in a failed plate: file 5 is 458 g on one plate. That is why the 10 g piece comes first.
+So if the label says **Bambu PPA-CF**, choose that name for the filament: 3.5 hours less for files 5 and 6 together. Otherwise leave it. The money goes in a failed plate: file 5 is 458 g on one plate. That is why the 10 g piece comes first.
 
 ## To correct in other files (I changed none)
 
-- "70 C for 8 hours" in `base/tools/stages.py` (sheets 1 and 2) and "80 C for 8 hours" in `docs/build/src/04_printing.md`; both come back in the build guide.
+- "70 C for 8 hours" in `base/tools/stages.py` (sheets 1 and 2) and "80 C for 8 hours" in `docs/build/src/04_printing.md`; both come back in the build guide. The problem finder `docs/build/fix_it/tree_a.py` has it too.
 - Glue stick, drying and gloves are missing on HOW_TO_OPEN_AND_PRINT.
 
 **Not checked:** a real print, your roll's brand, your nozzle, the buttons for drying on the X2D's screen. The maker's numbers are for its own roll.

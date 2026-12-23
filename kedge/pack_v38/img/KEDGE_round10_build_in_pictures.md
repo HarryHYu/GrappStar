@@ -109,7 +109,7 @@ Stand one roll in the holder. The foot with the screw hole points to the nose. P
 
 ![](../../out38/review/build/5.jpg "108 mm")
 
-Solder the capacitor's two wires on first and let them hang out of the tail on the right. The two white sockets go in from the tail, pins first, the side with the two slots toward the middle, until 1 mm still stands out.
+Solder the capacitor's two wires on first and let them hang out of the tail on the right. The two white sockets go in from the tail, pins first, the side with the two slots toward the middle, until 1 mm still stands out. **Now, with no cell in:** the loop plug must not go into the 3-pin socket. Try it as the run sheet says, then put the cap on that socket.
 
 ## 6  Wire the trays and test them on the table (round 3)
 
@@ -121,7 +121,7 @@ No picture: this is soldering, the run sheet and the wiring guide show it. The t
 
 **Why only now:** from here on the battery board and the 3-pin socket are live, even with the loop plug out, and one small computer already died because it was wired with the battery on.
 
-**7:** cell 1 (front), flat end to the spring. Then the thin metal strip. Cell 2, button to the rear plate. **8:** the two soft clamps: hold each one 1 mm toward the cell, push it down between cell and wall, then outward under the lip into its seat. **Right when** nothing rattles. Then the voltage check (run sheet).
+**7:** first a ring of Kapton tape round the button of each cell, over the whole rim: the rim is minus. Cell 1 (front), flat end to the spring. Then the thin metal strip. Cell 2, button to the rear plate. **8:** the two soft clamps: hold each one 1 mm toward the cell, push it down between cell and wall, then outward under the lip into its seat. **Right when** nothing rattles. Then the voltage check (run sheet).
 
 ## 9  The two trays (rounds 1 and 3)
 
@@ -131,7 +131,7 @@ No picture: this is soldering, the run sheet and the wiring guide show it. The t
 
 The small corner marks look up, the broad tongue of the lower tray points to the nose. Round 1: slide in the lower tray first, under the lower pair of lips, then the upper tray, under the upper pair. The upper one jams at the very end: that is right, it is a wedge. **Right when** the small tongues of both trays stand about 1.5 mm out of the tail. If not, scrape the undersides of the lips again. Do not push on the thin tongues, push beside them.
 
-Round 3: both together, wired. Tape over the 3-pin socket and the battery board's pads first.
+Round 3: both together, wired. First a layer of Kapton tape over the wires that lie on the cells. Never push hard.
 
 **10, 11 and 12 (round 3):** the last joints with the loop plug out, then switch on while everything is open. Test which way each motor turns, then turn both motor shafts until their flat sides look up.
 

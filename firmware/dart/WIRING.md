@@ -1,7 +1,7 @@
 # KEDGE dart wiring (firmware v4.7, dart v37)
 
 This sheet is the pin map and the checks. The soldering itself, joint by joint with a picture of every pad, is in
-`docs/build/ELECTRONICS_BUILD.md` section 4. The wire list is `kedge/pack_v37/wire_cut_list.csv`: 48 wires, 47 of them laid
+`docs/build/ELECTRONICS_BUILD.md` section 4. The wire list is `kedge/pack_v38/wire_cut_list.csv`: 48 wires, 47 of them laid
 through the dart, number 16 is the diode's own lead at the XIAO. The wire numbers below are its numbers. All are fitted on the first build; only the
 camera's three (20 to 22) may stay out.
 
@@ -16,7 +16,8 @@ camera's three (20 to 22) may stay out.
    Joints on a board get none. Keep the iron off the PLA.
 4. After each solder joint, tug the wire gently. It must not move.
 5. **The cells go in late**: after both decks are wired, metered and powered once on the bench supply. From then on the BMS and the 3-pin charge
-   socket are live, also with the power loop plug out: tape over both, and touch only the pads you are told to.
+   socket are live, also with the power loop plug out: tape over both, and touch only the pads you are told to. On a cell only the button is plus,
+   the rim round it is minus: a ring of Kapton lies over the rim (`docs/build/ELECTRONICS_BUILD.md`, D12).
 
 ## Pins
 
@@ -65,7 +66,7 @@ Motors to drivers:
   board, wire 13 comes from IN- instead.
 - MP1584 set to **5.04 V before anything is connected to it**. Its OUT+ goes through the Schottky diode (stripe toward
   the XIAO) to the XIAO 5V pad (15, 16).
-- **The capacitor (470 to 1000 uF) sits on the XIAO's side of the diode**, XIAO 5V to GND (47, 48; the striped leg is
+- **The capacitor (470 to 1000 uF, the largest that fits its cup) sits on the XIAO's side of the diode**, XIAO 5V to GND (47, 48; the striped leg is
   minus), not across the MP1584 output: it keeps the XIAO running through a short break in the battery contact. Its two wires (28 AWG)
   are soldered to its legs **before** it goes into its cup; they hang out of the tail at the right until both decks are in.
 - Deck 2's sides: the deploy motor's wires 39, 40 lie on the RIGHT of the MP1584 (with wire 9), the leg motor's 41, 42 cross over in front of
@@ -88,7 +89,8 @@ Motors to drivers:
 | 27 | XIAO GND | INA219 GND |
 | 28 | INA219 GND | BNO085 GND |
 
-- 3-pin charge socket at the tail face, right: bench only, its pins are the bare cells.
+- 3-pin charge socket at the tail face, right: bench only, its pins are the bare cells. A cap sits on it, except for charging and measuring. **The power loop plug never goes in
+  there: it would short a cell.** Try that once before the cells go in (ELECTRONICS_BUILD, D6).
 - **The pack must read 6.8 to 8.4 V** (3.4 to 4.2 V a cell). **Under 7.4 V: charge first.**
 - **INA219 marking.** The large resistor must read **R100** (0.1 ohm). R010 or R050 makes every current read 10 or 2
   times too low, and the motor stops would never trip: do not fit such a board.

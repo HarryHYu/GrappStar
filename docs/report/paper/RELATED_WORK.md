@@ -1,4 +1,4 @@
-# Related work: 28 sources that were opened
+# Related work: 34 sources that were opened
 
 Opened on 23 and 24 December 2026 by the AI helper. **"Text"** means: the whole text was open, and the summary and the parts used here were read. It does not mean that every page was read. **"Summary"** means: only the page with the summary was open. Before you cite one, read it yourself. Several journals demand exactly that (VENUES.md).
 
@@ -48,6 +48,21 @@ Opened on 23 and 24 December 2026 by the AI helper. **"Text"** means: the whole 
 | 21 | Kerimoglu and others 2025, [Tip-extending robotic anchors](https://arxiv.org/pdf/2511.10901) | text | A 300 g root-like device held 120 N on average from 45 cm deep in loose soil made to be like that of Mars |
 | 22 | Shaharear and others 2023, [Rotating helical penetrator](https://par.nsf.gov/servlets/purl/10468702) | text | Printed screw shaped bodies pushed into beads and sand: turning lowers the push |
 | 23 | Tucker and Sychterz 2024, [Shell-like deployable anchors](https://par.nsf.gov/servlets/purl/10582124) | text | Printed anchors with flaps that open in sand when turned: opening tests and pull tests on single flaps |
+
+## Force and own mass of anchors, for the figure
+
+These six give numbers for `anchors_table.csv` (sources 20 and 21 and the web article on tent stakes are in it too). Two are tests by a magazine, one is a test by a maker of anchors, one is a student report. None of the four was checked by a journal.
+
+| No. | Source | Read | What it gives |
+|---|---|---|---|
+| 29 | Li, Tolley, Gravish 2025, [Soft robotic anchors](https://gravishlab.ucsd.edu/PDF/RoboSoft_2025.pdf) | text | A 26.8 g robot digs 300 mm into loose grains and holds 35 N upward |
+| 30 | Student team, University of Idaho 1994, [Lunar and Martian anchor](https://ntrs.nasa.gov/api/citations/19950006277/downloads/19950006277.pdf) | text | A 213 g screw auger held about 2200 N upward from 30 cm in tamped crushed granite (read off their graph) |
+| 31 | Asfaw and others 2023, [Percussion driven earth anchors](https://www.mdpi.com/2076-3417/13/4/2132) | text | 9, 14 and 17 kN from 3 m deep in sandy lean clay. The mass, 1.1 kg, is in the [maker's catalogue](https://cdn11.bigcommerce.com/s-11cqjpjngs/content/files/DuckbillCatalog.pdf) |
+| 32 | NAV-X 1990, [Sandy bottom anchor tests](https://www.ussailing.org/wp-content/uploads/2018/03/Sand_Anchor_Test_1990.pdf) | text | Ten boat anchors, weighed, with every single pull. Run by the maker of four of them |
+| 33 | Practical Sailor 2000, [Fifteen anchors in sand](https://www.practical-sailor.com/?p=5109) | text | Averages for five boat anchors that we could use |
+| 34 | Practical Sailor 2016, [Small versus large anchors](https://www.practical-sailor.com/sails-rigging-deckgear/small-versus-large-anchors) | text | The same boat anchor in two sizes in soft mud |
+
+Looked for and not usable, because force and own mass were not in one place: snow anchors, ground anchors for vehicles, screw pegs for tents and aircraft.
 
 ## Soil
 

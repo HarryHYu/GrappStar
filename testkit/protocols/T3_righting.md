@@ -7,8 +7,9 @@
 ![Sketch](sketches/T3.svg)
 
 ## You need
-- the dart, charged, its web page open
+- the dart, charged full, its web page open, program 4.8 or newer
 - soft ground, flat, about 1 m x 1 m, and one place that slopes down gently (a hand's width on half a metre)
+- a stiff board of 60 cm, a doormat, some books
 - phone on a stand, tape measure
 
 ## Safety
@@ -23,16 +24,18 @@
 5. Let it go on and drill in. Write ANCHORED yes or no, and the seconds.
 6. RELEASE, wait, STOP, plug out. Smooth the ground or move on.
 7. If it is not upright after 60 seconds, or the page says FAULT, write "no". Do not help it.
-8. After every 6 lines, plug out, move the leg gently by hand. Loose on its motor: two new small couplers, and start at line 1 again.
+8. **Board test, before line 1.** Doormat on the board, one end 5 cm up. Dart on its side, leaning on one arm, nose downhill, line loose. AUTO, hands off. STOP when it lies upright, or the drills catch the mat. Ten tries, then ten at 10 cm. Upright at 5 cm: ____ of 10, at 10 cm: ____ of 10 (simulation: 10 and 10).
+9. After every 6 lines, plug out, move the leg gently by hand. Loose on its motor: two new small couplers, and start at line 1 again.
 
 ## How many, and why
 - 5 a position and 30 in all. 30 of 30 means the true rate is between 89 and 100 %. With 27 of 30 it is 74 to 97 %.
-- In the program it was 170 of 170, on flat clean ground. The real count will be lower.
+- In our computer simulation: 1409 of 1410 on smooth ground up to 15 degrees. Not tested with a real dart yet, the real count will be lower.
 
 ## What spoils it
 - You turn it a little while you plug in.
+- The line pulls. Lay it **loose**: with 200 g of pull it never gets up (simulated).
 - Always the same smooth spot. Move after every 6 lines.
-- An empty battery. Charge when the page shows under 7.0 V.
+- A weak battery. Start full. Charge when the page shows under 7.0 V.
 
 ## Photos and film
 - One film a try, from the side, whole dart in the picture, card with the line number.

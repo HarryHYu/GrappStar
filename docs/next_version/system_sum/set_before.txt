@@ -1,0 +1,43 @@
+PUSH the rover can give before its rear wheels lift: screw 5 cm behind the rear axle / midway between the axles
+  2 kg: 10 N (use two thirds: 6) / 24 N
+  3 kg: 14 N (use two thirds: 9) / 34 N
+  5 kg: 23 N (use two thirds: 15) / 53 N
+  10 kg: 46 N (use two thirds: 30) / 103 N
+TURNING FORCE of a screw, N m = 0.8 c x pi D^2 L / 2; spare drill motor stops at 0.087 (two thirds), stall 0.13
+  10 x 100 mm: {'dug bed': 0.025, 'settled soil': 0.069, 'lawn': 0.151}
+  13 x 60 mm: {'dug bed': 0.025, 'settled soil': 0.07, 'lawn': 0.153}
+  13 x 100 mm: {'dug bed': 0.042, 'settled soil': 0.117, 'lawn': 0.255}
+  20 x 100 mm: {'dug bed': 0.101, 'settled soil': 0.276, 'lawn': 0.603}
+screw 10 x 100 mm in settled garden soil (12, 61, 110) N
+   level                      turning 2 kg green (7 N, 1.00) | 3 kg green (10 N, 1.00) | 5 kg green (16 N, 0.97) | 10 kg green (31 N, 0.81)
+   level                      dead    2 kg open (37 N, 0.79) | 3 kg open (48 N, 0.60) | 5 kg open (69 N, 0.27) | 10 kg NO (122 N, 0.00)
+   15 deg, back is downhill   turning 2 kg green (1 N, 1.00) | 3 kg green (1 N, 1.00) | 5 kg green (2 N, 1.00) | 10 kg green (4 N, 0.97)
+   15 deg, back is downhill   dead    2 kg green (31 N, 0.85) | 3 kg open (40 N, 0.72) | 5 kg open (56 N, 0.44) | 10 kg NO (98 N, 0.05)
+   15 deg, back is uphill     turning 2 kg green (13 N, 1.00) | 3 kg green (19 N, 0.98) | 5 kg green (30 N, 0.89) | 10 kg open (57 N, 0.46)
+   15 deg, back is uphill     dead    2 kg open (42 N, 0.71) | 3 kg open (56 N, 0.48) | 5 kg NO (81 N, 0.13) | 10 kg NO (146 N, 0.00)
+the same screw in damp sand (5, 23, 45) N
+   level                      turning 2 kg green (7 N, 0.96) | 3 kg green (10 N, 0.88) | 5 kg open (16 N, 0.65) | 10 kg open (31 N, 0.26)
+   level                      dead    2 kg NO (37 N, 0.08) | 3 kg NO (48 N, 0.01) | 5 kg NO (69 N, 0.00) | 10 kg NO (122 N, 0.00)
+   15 deg, back is downhill   turning 2 kg green (1 N, 1.00) | 3 kg green (1 N, 0.98) | 5 kg green (2 N, 0.93) | 10 kg open (4 N, 0.75)
+   15 deg, back is downhill   dead    2 kg NO (31 N, 0.18) | 3 kg NO (40 N, 0.06) | 5 kg NO (56 N, 0.00) | 10 kg NO (98 N, 0.00)
+   15 deg, back is uphill     turning 2 kg green (13 N, 0.84) | 3 kg open (19 N, 0.62) | 5 kg open (30 N, 0.24) | 10 kg NO (57 N, 0.01)
+   15 deg, back is uphill     dead    2 kg NO (42 N, 0.03) | 3 kg NO (56 N, 0.00) | 5 kg NO (81 N, 0.00) | 10 kg NO (146 N, 0.00)
+scoop in dry sand (set and pulled tight first) (30, 55, 90) N
+   level                      turning 2 kg green (7 N, 1.00) | 3 kg green (10 N, 1.00) | 5 kg green (16 N, 1.00) | 10 kg green (31 N, 0.83)
+   level                      dead    2 kg open (37 N, 0.84) | 3 kg open (48 N, 0.58) | 5 kg NO (69 N, 0.18) | 10 kg NO (122 N, 0.00)
+   15 deg, back is downhill   turning 2 kg green (1 N, 1.00) | 3 kg green (1 N, 1.00) | 5 kg green (2 N, 1.00) | 10 kg green (4 N, 0.99)
+   15 deg, back is downhill   dead    2 kg green (31 N, 0.91) | 3 kg open (40 N, 0.74) | 5 kg open (56 N, 0.38) | 10 kg NO (98 N, 0.02)
+   15 deg, back is uphill     turning 2 kg green (13 N, 1.00) | 3 kg green (19 N, 1.00) | 5 kg green (30 N, 0.95) | 10 kg open (57 N, 0.40)
+   15 deg, back is uphill     dead    2 kg open (42 N, 0.74) | 3 kg open (56 N, 0.41) | 5 kg NO (81 N, 0.06) | 10 kg NO (146 N, 0.00)
+the same screw in dry sand (2, 4, 11) N
+   level                      turning 2 kg open (7 N, 0.25) | 3 kg NO (10 N, 0.13) | 5 kg NO (16 N, 0.05) | 10 kg NO (31 N, 0.01)
+   level                      dead    2 kg NO (37 N, 0.00) | 3 kg NO (48 N, 0.00) | 5 kg NO (69 N, 0.00) | 10 kg NO (122 N, 0.00)
+   15 deg, back is downhill   turning 2 kg open (1 N, 0.75) | 3 kg open (1 N, 0.65) | 5 kg open (2 N, 0.52) | 10 kg open (4 N, 0.41)
+   15 deg, back is downhill   dead    2 kg NO (31 N, 0.00) | 3 kg NO (40 N, 0.00) | 5 kg NO (56 N, 0.00) | 10 kg NO (98 N, 0.00)
+   15 deg, back is uphill     turning 2 kg NO (13 N, 0.01) | 3 kg NO (19 N, 0.00) | 5 kg NO (30 N, 0.00) | 10 kg NO (57 N, 0.00)
+   15 deg, back is uphill     dead    2 kg NO (42 N, 0.00) | 3 kg NO (56 N, 0.00) | 5 kg NO (81 N, 0.00) | 10 kg NO (146 N, 0.00)
+WINCH from one spare drill motor: 0.087 N m on a 5 mm drum = 17 N, stall 26. Line round a roller at the anchor and back to the rover: x 1.8 = 31 N
+  drum radius with 10 m of 0.5 mm line on it, 30 mm wide: 7.4 mm
+  drum radius with 20 m of 0.5 mm line on it, 30 mm wide: 9.2 mm
+BENDING of a printed 10 mm screw at 61 N, moment about 0.35 x 100 mm x pull: 22 MPa. Printed upright PLA breaks at about 15 to 30 across the layers, black nylon printed LYING takes about 80 along them
+MASS g, GUESSED: screw 20, its motor and slide 90, winch motor 25, drum and frame 80, line 10, driver and small computer 40, wires and screws 45, small battery 80 = 390 ; I use 450

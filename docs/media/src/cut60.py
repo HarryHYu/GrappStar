@@ -14,7 +14,7 @@ CUTS = [("hero.jpg", 0, 120, 1, ("A robot on soft ground", "has nothing to hold 
         ("d_righting", 8, 184, 1, ("If it lands on its back,", "a leg turns it over.")),
         ("e_drills", 6, 160, 1, ("Two drills swing down and dig in.", "9 to 15 seconds, shown faster.")),
         ("f_pull2", 4, 138, 1, ("It holds about 38 N in settled, moist garden soil.", "Calculated (20 to 60 N). Never tested yet. The rover is a stand-in.")),
-        ("g_home2", 0, 176, 1, ("The drills turn back, the dart lets go,", "and the line pulls it home."))]
+        ("g_home3", 16, 176, 1, ("The drills turn back and the line pulls it home.", "About 40 seconds, shown faster."))]
 END, FADE, TOTAL = 112, 9, 1584; END_TEXT = ("GrappStar", "Computer pictures. Calculated, not yet tested in soil.")
 font = lambda s: ImageFont.load_default(size=s)
 

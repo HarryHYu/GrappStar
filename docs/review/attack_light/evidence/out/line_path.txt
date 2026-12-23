@@ -1,0 +1,3 @@
+red bar on the rail: y [-26.0, 0.0] ; right edge of the rail's top y -26.0 -> width left for the line beside the bar: 0 mm
+scoop 0.7: highest place z 103 at x 84; line pulled straight from there to the rail's end passes the bar at z 80; bar's top 42, lifted 20.5 to come out 62; room 18 mm
+scoop 0.6: highest place z 90 at x 78; line pulled straight from there to the rail's end passes the bar at z 68; bar's top 42, lifted 20.5 to come out 62; room 6 mm

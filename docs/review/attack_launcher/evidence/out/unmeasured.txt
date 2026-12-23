@@ -1,0 +1,22 @@
+deck tile box [-185.4  -82.9 -173.    53.4  143.9 -137. ]
+Jetson rim, 0.3 above the deck: along y at x -30, 25: (np.float64(-55.0), np.float64(48.0), np.float64(103.0)) (np.float64(-55.0), np.float64(48.0), np.float64(103.0)) | along x at y -54, 0, 47: (np.float64(-43.19999694824219), np.float64(47.69999694824219), np.float64(90.9)) (np.float64(-43.19999694824219), None, None) (np.float64(-43.19999694824219), np.float64(47.69999694824219), np.float64(90.9))
+Jetson rim, 1.5 above the deck: along y at x -30, 25: (np.float64(-55.0), np.float64(48.0), np.float64(103.0)) (np.float64(-55.0), np.float64(48.0), np.float64(103.0)) | along x at y -54, 0, 47: (np.float64(-43.19999694824219), np.float64(47.69999694824219), np.float64(90.9)) (np.float64(-43.19999694824219), None, None) (np.float64(-43.19999694824219), np.float64(47.69999694824219), np.float64(90.9))
+Jetson rim, 2.5 above the deck: along y at x -30, 25: (np.float64(-55.0), np.float64(48.0), np.float64(103.0)) (np.float64(-55.0), np.float64(48.0), np.float64(103.0)) | along x at y -54, 0, 47: (np.float64(-43.19999694824219), np.float64(47.69999694824219), np.float64(90.9)) (np.float64(-43.19999694824219), None, None) (np.float64(-43.19999694824219), np.float64(47.69999694824219), np.float64(90.9))
+Jetson rim, 5.5 above the deck: along y at x -30, 25: (np.float64(-55.0), None, None) (np.float64(-55.0), np.float64(48.0), np.float64(103.0)) | along x at y -54, 0, 47: (np.float64(-43.19999694824219), None, None) (np.float64(-43.19999694824219), None, None) (np.float64(-43.19999694824219), None, None)
+Jetson rim, 8 above the deck: along y at x -30, 25: (np.float64(-55.0), None, None) (np.float64(-55.0), np.float64(48.0), np.float64(103.0)) | along x at y -54, 0, 47: (np.float64(-43.19999694824219), None, None) (np.float64(-43.19999694824219), None, None) (np.float64(-43.19999694824219), None, None)
+
+Jetson as a plain box 90.5 x 103, different heights: what does it touch?
+  20 mm high: free
+  22 mm high: free
+  24 mm high: free
+  26 mm high: free
+  28 mm high: free
+  30 mm high: free
+  35 mm high: free
+  38 mm high: free
+  motor plate inside a 35 mm high box: x, y, z above deck None
+check of the places, height above the deck of the lowest point over the Jetson's area:
+  motor_plate        59.1 mm
+  winch_bracket      76.6 mm
+  drum_coupler      107.5 mm
+  motor_pinion       95.4 mm

@@ -1,0 +1,46 @@
+# T7, part 2: how hard is the soil? A rod and a kitchen scale
+
+**Why:** the drills must push themselves in. This number says if they can. It adds to the dropped rod of T7. The stick of T9 says how much the soil holds, this one says if anything gets in. **Time:** about 30 minutes a soil (a guess).
+
+![Sketch](nail_test.png)
+
+**You need:** the 8 mm steel rod of T7 (about 20 cm long, flat or blunt end), a 4 mm rod or long nail for hard ground, a piece of board with a hole half way through that fits the rod, kitchen scale up to 5 kg, luggage scale, ruler, pen. Weigh scale and board together first: **own weight ______ g**.
+
+**Safety:** nothing under your hand but the scale. Glasses on. Stop at 4.5 kg. Never press where a cable or pipe may lie.
+
+1. Rod upright, board on it, scale on the board, set to zero. The other hand keeps the rod straight.
+2. Press slowly, 1 to 2 cm a second. Read the scale when each ring reaches the ground. It sinks by itself? Write 0.
+3. Over 4.5 kg with the 8 mm rod: take the 4 mm rod for the whole soil.
+4. At 3 of the 10 spots: hang the luggage scale on the rod and pull it straight out. Read it at 100, 60 and 30 mm. That is only the rubbing.
+5. 10 spots, 20 cm apart, where the dart will be used. A stone or root: write it down, take a new spot. Do it again after rain or after a dry week.
+
+**Reading to hardness:** kg = scale + own weight - rubbing. MPa = kg x 0.195 with an 8 mm rod, kg x 0.78 with a 4 mm rod.
+
+**What it means** (kg after that sum, middle of your 10 spots; calculated, not tested)
+
+| Garden soil, 8 mm rod | 4 mm rod | Today's dart, gentle pull of 300 g | Fork of the next version |
+|---|---|---|---|
+| under 0.5 kg | under 0.13 kg | **drills will probably go in** | goes in, even without its hammer |
+| 0.5 to 1 kg | 0.13 to 0.25 kg | may go in | goes in with the hammer, mostly without |
+| 1 to 2 kg | 0.25 to 0.5 kg | no | **only with hammering** |
+| 2 to 4 kg | 0.5 to 1 kg | no | with hammering perhaps, often part way |
+| over 6 kg | over 1.5 kg | **forget it** | **forget full depth**, sticks part way in |
+
+Between 4 and 6 kg nobody can say. In dry sand use only the reading at 100 mm: under 0.5 kg (8 mm rod) both go in, over 3 kg neither.
+
+**Date ________ Place ____________ Soil** (dry sand / damp sand / dug bed / settled loam / firm lawn) **____________ Rod ____ mm. Rain in the last 3 days: yes / no**
+
+| Spot | 30 mm (kg) | 60 mm (kg) | 100 mm (kg) | Pull out: 100 / 60 / 30 mm (kg) | Note |
+|---|---|---|---|---|---|
+| 1 | | | | ....... / ....... / ....... | |
+| 2 | | | | ....... / ....... / ....... | |
+| 3 | | | | ....... / ....... / ....... | |
+| 4 | | | | | |
+| 5 | | | | | |
+| 6 | | | | | |
+| 7 | | | | | |
+| 8 | | | | | |
+| 9 | | | | | |
+| 10 | | | | | |
+
+Type it in like `nail_readings_example.csv` (one line for each depth), then `python predict.py my_readings.csv`.

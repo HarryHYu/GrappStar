@@ -15,7 +15,9 @@ from numba import njit
 # Five numbers, the same for every anchor and soil in this folder (fitted in validate.py --fit):
 # 3D bonus per depth/width, its cap for level and upward faces, its cap for faces looking down,
 # how fast the soil pressure builds up when a face starts to press (level or up), same for down
-PAR = (0.6, 5.0, 1.25, 0.06, 0.42)
+# Sixth number, NOT fitted (all nine tests were in dry sand): cover in m at which sticky soil on top of a blade holds with full strength.
+# A lid that shears off at its edges holds about 4 x cover / width x cohesion, so 2.5 x cohesion needs about 0.6 x width: 5 to 9 cm here. Error found by team A.
+PAR = (0.6, 5.0, 1.25, 0.06, 0.42, 0.05)
 
 def soil(phi, gam, c=0.0, delta_ratio=0.7, adh=0.5, qc=0.0, top=1.0):
     """qc = hardness against a cutting edge in Pa (0 = leave it out); top = share of it at the surface, full from 5 cm on (sticky soil)"""
@@ -65,7 +67,7 @@ class Anchor:
 @njit(cache=True)
 def forces(q, v, E, S, P, out):
     # q = hinge x,z, shank angle, fluke angle
-    gam,c,tand,kp,nq,k0,adh,qc,top = S; k3,cap,capd,sm,smd=P
+    gam,c,tand,kp,nq,k0,adh,qc,top = S; k3,cap,capd,sm,smd,lid=P
     out[:]=0.
     ca=(np.cos(q[2]),np.cos(q[3])); sa=(np.sin(q[2]),np.sin(q[3]))
     lkp,lnq=np.log(kp),np.log(nq)
@@ -84,7 +86,7 @@ def forces(q, v, E, S, P, out):
             vn=(vx*nx+vz*nz)/sp
             e=np.arcsin(max(-1.,min(1.,nz)))/(np.pi/2)
             if e<0: K=np.exp(lkp-e*(lnq-lkp)); kc=5.+4.*(-e)
-            else:   K=np.exp(lkp*(1-e)+0.3*e); kc=5.-2.5*e
+            else:   K=np.exp(lkp*(1-e)+0.3*e); kc=(5.-2.5*e)*(1-nz+nz*min(1.,z/lid))
             lo=max(0.,-e)
             K*=min(cap*(1-lo)+capd*lo,1+k3*z/E[i,6])
             g=np.tanh(vn/(sm*(1-lo)+smd*lo))

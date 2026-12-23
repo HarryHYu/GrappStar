@@ -1,4 +1,4 @@
-# One scoop for loose ground
+# One scoop for dry sand
 
 24 December 2026, teams A and C together. **Everything is simulated or calculated. Nothing was printed, dropped or pulled.**
 
@@ -9,8 +9,9 @@
 - **One printed piece, no supports, nothing to buy.** 119 g by the slicer, about 140 g with coins. The rival plough weighs 250 g. The first drawing had 71 g, but its arm could break (section 4), so this one is thicker.
 - **Dry sand, highest pull between 60 and 120 cm: best guess 55 N, range 30 to 90 N.** Rival, measured: 75 N (58 to 90). For each gram that is only about 1.3 times as much, and the ranges overlap. It is not stronger.
 - **It lands with its nose down in about 70 of 100 simulated drops** from 1 m. The test stops the idea at 5 of 10 or fewer.
-- **The front edge decides the rest.** As printed, 0.5 mm thick, it digs into a dug bed in 60 % of the simulated soils and into damp sand in 42 %. Filed to 0.2 mm in 100 and 95 %. So: file it.
-- **Never on lawn or settled soil.** The sums sometimes say yes there, but they know no roots, no crust and no stones.
+- **The front edge decides the rest.** In dry sand it digs in 78 % as printed (0.5 mm) and 95 % when filed to 0.2 mm. In a dug bed: 0 % as printed, 85 % only with a fresh 0.2 mm edge, and PLA wears.
+- **So this is an anchor for dry sand.** Damp sand and a dug bed are a gamble. Never on lawn or settled soil.
+- **Corrected 23 December, late:** team A found an error in my sum. Soil that sticks pressed the blade down after only 4 mm of cover. The garden numbers fell a lot, dry sand did not change.
 
 ## 2. Both anchors in both simulations
 
@@ -38,15 +39,17 @@ Same dry sand, same start (on nose and line end), same line, no soil hardness. N
 
 - Blade 137 x 150 mm, 123 cm2, 28 degrees. Arm 215 mm, 12.5 mm thick at the root, 8 mm at the end.
 - **The weight at the line end is worth it.** On hard ground with friction 0.4 it gets onto its nose while pulled in 77 % with it and in 11 % without (120 drops each).
-- **What to expect,** highest pull between 60 and 120 cm in N (150 = or more), and how often it digs in. Sum C uses the measured garden hardness of the page soil_hardness.
+- **What to expect,** highest pull between 60 and 120 cm in N (150 = or more), and how often it digs in. Sum C uses the published hardness of garden soils (sources in `../soil_hardness/HARDNESS.md`). Nobody measured this garden.
 
 | | Dry sand | Damp sand | Dug bed |
 |---|---|---|---|
-| Sum C, edge as printed | 65, 79 % | 8, 42 % | 150, 60 % |
-| Sum C, edge filed to 0.2 mm | 56, 98 % | 150, 95 % | 150, 100 % |
+| Sum C, edge as printed | 64, 78 % | 5, 11 % | 4, 0 % |
+| Sum C, edge filed to 0.2 mm | 56, 95 % | 125, 75 % | 150, 85 % |
 | Sum A, knows no hardness | 70, 100 % | 111, 100 % | 117, 100 % |
 
-In the first 5 cm it holds 1 to 5 N in dry sand, up to about 25 N in the others. The row in section 2 is for the thinner first drawing; the thicker one holds about the same.
+How thick the soil on top must be before it holds the blade down is a guess (5 cm). With 2 cm a 0.3 mm edge digs into 83 % of the dug beds, with 5 cm into 22 %, with 10 cm into 5 %. Dry sand stays at 93 % each time.
+
+In the first 5 cm it holds 1 to 5 N in dry sand, up to about 15 N in the others. The row in section 2 is for the thinner first drawing; the thicker one holds about the same.
 
 ## 4. Does it break? And does it print?
 
@@ -78,11 +81,11 @@ It prints standing, so the layers lie across the arm. Allowed: 25 MPa across the
 
 An adult asks the authority in writing before any throw. The US ban on lawn darts describes something close to this in weight and purpose.
 
-**The older two-part scoop (anchor C, middle size)** digs in 89, 46 and 62 % in sum C, but hardly holds in dry sand in sum A. Its arm is only 4 mm thick: with the cord 15 degrees to the side it sees 37 MPa at 5 kg. So its stop is now 5 kg, not 10, and the cord must be straight.
+**The older two-part scoop (anchor C, middle size)** digs in 84 % in dry sand, 11 % in damp sand and never in a dug bed in sum C, and hardly holds in dry sand in sum A. Its arm is only 4 mm thick: with the cord 15 degrees to the side it sees 37 MPa at 5 kg. So its stop is now 5 kg, not 10, and the cord must be straight.
 
 ## 6. Why it will probably fail, if it fails
 
-1. **The edge.** PLA filed to 0.2 mm is soft and wears within a few pulls.
+1. **The edge.** PLA filed to 0.2 mm is soft and wears within a few pulls. Measure it with a caliper before and after each pull.
 2. **It stays on its side or back.** The drops were simulated on hard flat ground. Sand is softer, and the hoop may dig in and hold it there.
 3. **Flat blade, no bite.** Two honest sums differ by 3 to 13 times for flat blades. That is how little we know about the first centimetres.
 

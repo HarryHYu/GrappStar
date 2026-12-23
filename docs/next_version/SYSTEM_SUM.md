@@ -170,9 +170,9 @@ Extra weight and chances are **my guesses**, for a 5 kg rover in dry sand. They 
 
 ## Which one first?
 
-**Neither yet. First the hand test, before any machine is drawn or built.** It takes 20 minutes and one hour of printing (`set_before/`, plate 1). The sums for this screw differ between 7 and 95 N in the same soil. No more sums will settle that.
+**Neither yet. First the hand test of the small screw, before any machine is drawn or built** (and before that the sand test, see "What to do next"). It takes 20 minutes and one hour of printing (`set_before/`, plate 1). The sums for this screw differ between 7 and 95 N in the same soil. No more sums will settle that.
 
-**The hand test, with one change:** do not only write down "all the way in". Turn until it stops at 1.5 kg of push, note the depth, **and pull it at that depth.** Ten times in settled soil, five in a dug bed.
+**The hand test, with one change:** do not only write down "all the way in". Turn until it stops at 1.5 kg of push, note the depth, **and pull it at that depth.** First 3 screws by hand in settled soil, as the sheet `set_before/TEST_SHEET.pdf` says (2 of 3 hold 2.5 kg: go on). Then, with the motor, ten in settled soil and five in a dug bed.
 - **At least 2.5 kg in 8 of 10: build "set before".** With a wheel share of 0.3 that is 1.5 times the need of 5 kg on the level.
 - Under 1 kg in half of them: drop the small screw.
 - Between: long thin point and 12 V, then once more.

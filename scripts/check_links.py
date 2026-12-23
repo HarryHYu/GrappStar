@@ -25,6 +25,7 @@ from urllib.parse import unquote
 # Pages that only describe the past. (pattern, why)
 HISTORY = [
     ("*.tpl.md", "a template, not a page: its pictures are right in the finished page"),
+    ("*.template.md", "a template, not a page: its links are right in the finished page"),
     ("kedge/vendor/*", "somebody else's library (three.js)"),
     ("originals/*", "source files, untouched on purpose"),
     ("knowledge/*", "old notes and plans, November"),

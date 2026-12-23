@@ -2,9 +2,9 @@
 
 Everything in this folder is a **computer picture of the design, not a photo**. The shapes are the real CAD files of the dart and the launcher that are in this repository (the same files the parts are printed from). Nothing of this version has been fired or tested in soil yet. The movements come from calculations, not from measurements.
 
-What we chose ourselves: the colours, how shiny the plastic is, the soil, the grass, the trees and the light. The motor and the small parts on the circuit boards are simple shapes in the right place and size. The dark block under the launcher only stands for "something that carries it". So does the plain dark rover in the second versions (names with a 2): it is a stand-in, not a design of ours, and has the size of the rover in the moving model of our website.
+What we chose ourselves: the colours, how shiny the plastic is, the soil, the grass, the trees and the light. The motor and the small parts on the circuit boards are simple shapes in the right place and size. The dark block under the launcher only stands for "something that carries it". So does the plain dark rover in the second versions (names with a 2) and in g_home3: it is a stand-in, not a design of ours, and has the size of the rover in the moving model of our website.
 
-The launcher changed a little while the pictures were being made. Only i_build_launcher and j_gears show its last shapes. In all other pictures and films the corner of the side plates, the two bridges on the deck, the sled's cross piece and the floor of the winch still have their earlier shape; the differences are a few millimetres.
+The launcher changed a little while the pictures were being made. i_build_launcher, j_gears and m_glass_launcher show its last shapes. In the older pictures and films the corner of the side plates, the two bridges on the deck, the sled's cross piece and the floor of the winch still have their earlier shape; the differences are a few millimetres.
 
 ## Pictures
 
@@ -15,13 +15,14 @@ The launcher changed a little while the pictures were being made. Only i_build_l
 | launcher.jpg | The launcher drawn and ready to fire, with the dart in its half pipe. |
 | launcher_motor.jpg | The launcher from the motor side, with its gears. |
 | winch.jpg | The winch with the line on its drum, close up. |
+| next_ways.jpg | Three drawings for the page "What comes next": the garden kit for the screw, the scoop, the light launcher. Drawn by `src/ways/export.py` and `src/ways/render.js` from the teams' own drawings. Nothing of it is built. |
 | flight.jpg | The dart in the air, seen from the front, the line behind it and the launcher on the ground below. The camera flies along, so the field is blurred. The far part of the line is drawn thicker so that you can still see it. |
 | drills.jpg | The dart in the soil from the side, with its leg swung over. |
 | dart_studio.jpg | The dart alone, folded the way it flies. |
 | dart_exploded.jpg | The dart taken apart. The wires are left out. |
 | dart_cut.jpg | The dart cut open along the middle. The orange faces are where the shell is cut; the parts inside are whole. The drill on the near side is left out. The wires follow the paths worked out in the drawing: 47 of the 48; one very short one is missing. |
 | rover_hero.jpg | The loaded launcher on a stand-in rover, on a gentle slope of 8 degrees in low sun. The rover is not our design. |
-| rover_shot.jpg | The dart has just left the launcher (0.03 seconds before), the line runs out behind it. Seen from low beside the stand-in rover. The line is drawn thicker than it is. |
+| rover_shot.jpg | The dart has just left the launcher (0.03 seconds before), the line runs out behind it. Seen from low beside the stand-in rover. The line is drawn thicker than it is. A clump of leaves floating above the trees was painted out by hand. |
 | drill_macro.jpg | One drill of the dart going into loose soil, from very near. The part you see is about 7 cm wide. The crumbs on the thread are put there by us for the picture; nobody has drilled into soil with this version yet. |
 | launcher_night.jpg | The launcher alone in the dark, lit from behind. |
 | launcher_studio.jpg | The launcher alone. |
@@ -40,23 +41,26 @@ The launcher changed a little while the pictures were being made. Only i_build_l
 | f_pull.mp4 | The line goes tight and the launcher pulls itself towards the dart. The far part of the line is drawn thicker | first slow motion, then faster |
 | g_home.mp4 | The drills turn back, the dart lets go and is wound home | faster |
 | b_shot2.mp4 | Second version of b_shot: the catch lets go and the dart leaves the launcher on the stand-in rover | about 35 times slower |
-| f_pull2.mp4 | Second version of f_pull, with the launcher on a stand-in rover. The line goes tight, then the launcher winds it in and the rover rolls 42 cm towards the dart, with the calculated speed of about 11 cm a second. The ground is flat here | first slow motion, then as fast as calculated |
+| f_pull2.mp4 | Second version of f_pull, with the launcher on a stand-in rover. The line goes tight, then the launcher winds it in and the rover rolls 42 cm towards the dart, at about 11 cm a second. The winch is calculated to pull at only about 5. The ground is flat here | first slow motion, then about twice as fast as calculated |
 | g_home2.mp4 | Second version of g_home, seen from beside the rover: the drills turn back, the dart lets go and the winch pulls it home | faster |
+| g_home3.mp4 | Third version of g_home, in two parts. First near the dart: the drills turn back, crumbs of soil fly, the arms fold in, and the line drags the dart away and leaves a small furrow. Then beside the stand-in rover: the dart arrives, is lifted by its tail, hangs, goes over the roller and slides down into the rail | 8 seconds in the film, about 41 seconds in the calculation. The parts run about 3 to 6.5 times faster. Where the picture changes, about 3 seconds (60 cm of the way) are left out |
 | h_build_dart.mp4 | The dart goes together: 10 seconds. It ends in the first picture of turn_dart | |
 | i_build_launcher.mp4 | The launcher goes together: 12 seconds | |
 | h_build_dart2.mp4, i_build_launcher2.mp4 | Second versions of both building films, in the order of the newer building page. Dart: battery board, sockets and capacitor go in before the batteries. Launcher: the right side plate stands on the big deck tile and gets its rails and gears there, then the launcher is lifted off, gets the soft bumpers, the sled and the winch, and is set down on both tiles. The springs still come last here | |
 | j_gears.mp4 | The catch from close up. The near side plate, the motor and the winch are taken away and the near wall of the rail is cut open. The big gear pulls the toothed bar under the sled. One part of its front ring has no teeth: when that part comes round to the bar, nothing holds the sled any more and the springs pull it forward into the two soft bumpers | drawing about 2 times slower, without the pauses of the motor; the shot about 30 times slower |
 | k_glass.mp4 | The dart turns and its shell becomes clear like glass. Inside are the two batteries, the circuit boards with their wires and the four motors. Then the leg swings over, the arms go down and the drills make one turn. At the end the shell comes back. The first and the last picture fit together, so it can run in a circle | leg and arms faster than in reality, drills about as fast as when they drill |
-| m_glass_launcher.mp4 | The launcher turns and its plates, its rail and the gear stand become clear like glass. The motor turns the gears, the big gear pulls the sled back and lets it go, the dart flies off. Then the motor turns the other way: now the two gears of the sled stand still (a one-way bearing slips) and the winch pulls the line and the dart back in. At the end the plates come back. The first and the last picture fit together, so it can run in a circle | drawing much faster and without the pauses of the motor, the shot about 10 times slower, winding in much shorter: the drum turns about 5 times here, more often in reality |
+| m_glass_launcher.mp4 | The launcher turns and its plates, its rail and the gear stand become clear like glass. The motor turns the gears, the big gear pulls the sled back and lets it go, the dart flies off. Then the motor turns the other way: now the two gears of the sled stand still (a one-way bearing slips) and the winch pulls the line and the dart back in. At the end the plates come back. The first and the last picture nearly fit together (only the two drills jump by 20 degrees), so it can run in a circle | drawing much faster and without the pauses of the motor, the shot about 10 times slower, winding in much shorter: the drum turns about 5 times here, more often in reality; between the shot and the winding in there is a jump in time: the dart is left out for half a second and the line is only blended from flying to hanging. In about 30 pictures the line was cleaned or faded by hand, because the calculated line folded over itself and later swept past the camera. The springs, the gears and the times come from the calculation, slowed down |
 | cut60.mp4 | About one minute out of all films, with short lines of text and a card at the end that says what is calculated and not tested | as in each film |
 | cut15.mp4 | 15 seconds out of the films above, with the words "Designed and simulated. Nothing has been fired yet." at the end | as in each film |
 | loop_dart.mp4, loop_dart_small.mp4 | One full turn of the dart, made small for the top of a web page (1920 and 1080 wide). The end leads into the start | |
 | loop_shot.mp4, loop_shot_small.mp4 | The shot and the flight as a loop; the end fades into the start. Only there if it was made | as in b_shot and c_flight |
 | turn_dart.mp4, turn_launcher.mp4 | One full turn, for a loop | |
 
-The lists in `src/cut15.py`, `src/cut60.py` and `src/loop.py` are already those of the coming second cut, made of the films with a 2. The finished cut15, cut60 and loop_shot of 23 December, evening, are still the first cut, made of the films without a 2.
+The lists in `src/cut15.py`, `src/cut60.py` and `src/loop.py` are already those of the coming second cut, made of the films with a 2 and g_home3. The finished cut15, cut60 and loop_shot of 23 December, evening, are still the first cut, made of the films without a 2.
 
-In the second versions (names with a 2) the line is orange and drawn thicker than it is, so that you can see it against the sky at any distance. The real line is 1 mm thick. The trees, the soil and the wheel tracks are made up.
+In the newer versions (names with a 2 or a 3) the line is orange and drawn thicker than it is, so that you can see it against the sky at any distance. The real line is 1 mm thick. The trees, the soil and the wheel tracks are made up.
+
+In g_home3 the way of the dart comes from the calculation of the whole mission, but some things are drawn, not calculated. The last part, from the moment the tail goes up until the dart lies in the rail, is a drawn path in that calculation too: nobody has worked out how the dart swings or bumps there. The launcher stands 13.5 cm higher on the stand-in rover than in the calculation, so the dart hangs that much longer. The furrow and the flying crumbs are made up; how the real soil moves was not calculated.
 
 d_righting shows one calculated landing. In that calculation the dart afterwards tips to one side again and one drill arm has to push it flat; that last bit is not in the film. In the landing used for the other films the dart does not need the leg. Both landings were calculated with a slightly faster shot than our newest numbers.
 
@@ -83,6 +87,7 @@ The farm makes the films without sound. `src/sound.py` computes the sound and pu
 * Films that run faster or slower than reality do not get the full change in pitch. The shot is shown about 35 times slower, but its sounds are only 2.6 times slower, otherwise there would be nothing but a low hum. The motor in the draw, shown about 8 times faster, sounds about 3 times higher.
 * Guessed, not measured: 50 teeth on the worm wheel of the wiper motor, the gear ratio of the drill motors, how the soil sounds. Nobody has compared the sound with the real machine.
 * cut15 and cut60 also have a little music, made by the same program for these two cuts. turn_dart and turn_launcher only have a very quiet room, so they can run in a circle.
+* m_glass_launcher runs in a circle with all its sounds: what still rings at the end goes on at the beginning. The soft glass sound of the walls is invented, like the glass itself. The shot is about 10 times slower here, its sounds are 2 times slower.
 
 The picture is copied, not made again; the program checks that it is the same bit by bit, and it changes nothing if something does not fit. If a film is made again, start `sound.py add` again. On a page the films should start without sound and get a button for it; every film can be understood without sound. The tracks alone (`sound.py wav all`) and the drawings go to `film/sound`, which is not in the repository.
 

@@ -353,18 +353,18 @@ ok:   status JSON has video, batt, batt_V, orient, tilt_deg and stays under 1000
        4910 ms  auto: pods down, drills finishing
        9910 ms  auto: anchored, holding (worms self-lock)
       10910 ms  battery ok (7.60 V at rest)
-     pods down after 4910 ms at 1551 of 1550, tail up to 13 deg, anchored after 9910 ms, 46 mm deep, drills on 520 ms before the tips touched
+     pods down after 4910 ms at 1551 of 1550, tail up to 14 deg, anchored after 9910 ms, 49 mm deep, drills on 495 ms before the tips touched
 ok:   tail lift (112 mA) is not a stall: the pods go on to their real stop
 ok:   the drills run on until the tail is down again, then stop: anchored, no warning
 ok:   the drills turn at least 0.3 s before the tips touch the ground
-ok:   pods swing in 700 ms (measured): pods fully down, drills spinning first (300 ms), anchored without a warning
-ok:   pods swing in 1000 ms (measured): pods fully down, drills spinning first (320 ms), anchored without a warning
-ok:   pods swing in 2500 ms (measured): pods fully down, drills spinning first (1015 ms), anchored without a warning
-ok:   pods swing in 4000 ms (measured): pods fully down, drills spinning first (1715 ms), anchored without a warning
+ok:   pods swing in 700 ms (measured): pods fully down, drills spinning first (290 ms), anchored without a warning
+ok:   pods swing in 1000 ms (measured): pods fully down, drills spinning first (305 ms), anchored without a warning
+ok:   pods swing in 2500 ms (measured): pods fully down, drills spinning first (980 ms), anchored without a warning
+ok:   pods swing in 4000 ms (measured): pods fully down, drills spinning first (1655 ms), anchored without a warning
      soil stall from 950 of 1550 with the tail up: pods ended at 1551
 ok:   a soil stall at 68 % of the real swing (100 % by the clock) is milled, not taken for the end stop
 ok:   drills that bite only after 15 s (the rover's line pull arrives): still drilled in, no warning
-     auto: anchored, but the tail is up (26 deg): drills not all in
+     auto: anchored, but the tail is up (28 deg): drills not all in
 ok:   drills that never bite: they stop 25 s after the pods
 ok:   ...anchored with the warning tail_up (the screws are not in the ground)
 ok:   no attitude: the drills run the full 25 s, no tail warning
@@ -375,28 +375,28 @@ ok:   drills stopped by a stone with the tail up and the pods stuck: ends by its
 ok:   release after it: screws out, pods up, released
 
 == v4.6 (dart v37): the pods slipped on their motor at a hard landing (0, 8 or 16 deg, one side or both)
-ok:   slip 0 / 0 deg: 48 anchors and releases in 4 poses and 6 soils, pods down to at least 50 deg (second shot 50), tail 2.3
-ok:   slip 8 / 8 deg: 48 anchors and releases in 4 poses and 6 soils, pods down to at least 44 deg (second shot 36), tail 2.3
-ok:   slip 16 / 16 deg: 48 anchors and releases in 4 poses and 6 soils, pods down to at least 46 deg (second shot 36), tail 2.3
-ok:   slip 16 / 0 deg: 48 anchors and releases in 4 poses and 6 soils, pods down to at least 46 deg (second shot 46), tail 2.3
-ok:   slip 0 / 16 deg: 48 anchors and releases in 4 poses and 6 soils, pods down to at least 46 deg (second shot 46), tail 2.3
-ok:   slip 8 / 16 deg: 48 anchors and releases in 4 poses and 6 soils, pods down to at least 44 deg (second shot 36), tail 2.3
-ok:   slip 0 / 0 deg, folded by hand first: 48 anchors and releases in 4 poses and 6 soils, pods down to at least 50 deg (second shot 50), tail 2.3
-ok:   slip 8 / 8 deg, folded by hand first: 48 anchors and releases in 4 poses and 6 soils, pods down to at least 36 deg (second shot 36), tail 2.3
-ok:   slip 16 / 16 deg, folded by hand first: 48 anchors and releases in 4 poses and 6 soils, pods down to at least 36 deg (second shot 36), tail 2.3
-ok:   slip 16 / 0 deg, folded by hand first: 48 anchors and releases in 4 poses and 6 soils, pods down to at least 46 deg (second shot 46), tail 2.3
-ok:   slip 0 / 16 deg, folded by hand first: 48 anchors and releases in 4 poses and 6 soils, pods down to at least 46 deg (second shot 46), tail 2.3
-ok:   slip 8 / 16 deg, folded by hand first: 48 anchors and releases in 4 poses and 6 soils, pods down to at least 36 deg (second shot 36), tail 2.3
+ok:   slip 0 / 0 deg: 48 anchors and releases in 4 poses and 6 soils, pods down to at least 43 deg (second shot 43), tail 2.3
+ok:   slip 8 / 8 deg: 48 anchors and releases in 4 poses and 6 soils, pods down to at least 43 deg (second shot 37), tail 2.3
+ok:   slip 16 / 16 deg: 48 anchors and releases in 4 poses and 6 soils, pods down to at least 43 deg (second shot 37), tail 2.3
+ok:   slip 16 / 0 deg: 48 anchors and releases in 4 poses and 6 soils, pods down to at least 43 deg (second shot 43), tail 2.3
+ok:   slip 0 / 16 deg: 48 anchors and releases in 4 poses and 6 soils, pods down to at least 43 deg (second shot 43), tail 2.3
+ok:   slip 8 / 16 deg: 48 anchors and releases in 4 poses and 6 soils, pods down to at least 43 deg (second shot 37), tail 2.3
+ok:   slip 0 / 0 deg, folded by hand first: 48 anchors and releases in 4 poses and 6 soils, pods down to at least 43 deg (second shot 43), tail 2.3
+ok:   slip 8 / 8 deg, folded by hand first: 48 anchors and releases in 4 poses and 6 soils, pods down to at least 37 deg (second shot 37), tail 2.3
+ok:   slip 16 / 16 deg, folded by hand first: 48 anchors and releases in 4 poses and 6 soils, pods down to at least 37 deg (second shot 37), tail 2.3
+ok:   slip 16 / 0 deg, folded by hand first: 48 anchors and releases in 4 poses and 6 soils, pods down to at least 43 deg (second shot 43), tail 2.3
+ok:   slip 0 / 16 deg, folded by hand first: 48 anchors and releases in 4 poses and 6 soils, pods down to at least 43 deg (second shot 43), tail 2.3
+ok:   slip 8 / 16 deg, folded by hand first: 48 anchors and releases in 4 poses and 6 soils, pods down to at least 37 deg (second shot 37), tail 2.3
 ok:   release after a 16 deg slip: the motor stops 16 deg behind its old zero and the count says so
 ok:   ...so soil that holds the pods at 24 deg in the next shot is not taken for the down stop
 ok:   both slipped, ! held: the pods come fully up
 ok:   one slipped, ! held: the good pod stops the motor, the other one stays hanging 16 deg (new couplers)
 ok:   a pod roll that failed: folding measures the slip too
-ok:   after a pod roll from 30 deg the pods hold the tail up: not read as a slope, the drills go on until it is down (42 mm in)
-ok:   after a pod roll from 90 deg the pods hold the tail up: not read as a slope, the drills go on until it is down (42 mm in)
+ok:   after a pod roll from 30 deg the pods hold the tail up: not read as a slope, the drills go on until it is down (45 mm in)
+ok:   after a pod roll from 90 deg the pods hold the tail up: not read as a slope, the drills go on until it is down (45 mm in)
 
 == v4.3 (dart v34): righting first, then pods + drills; no foot, no kick
-ok:   fw version kedge-dart-v4.7
+ok:   fw version kedge-dart-v4.8
 ok:   righting uses the study sim's policy numbers: belly down under 15 deg, 6 moves, flip until under 60 deg + 0.6 s, pods roll to under 10 deg
 ok:   belly up: /auto starts a leg flip (seq 'righting: leg out')
        1705 ms  righting 1: leg flip (tilt 175 deg)
@@ -404,10 +404,10 @@ ok:   belly up: /auto starts a leg flip (seq 'righting: leg out')
        4810 ms  righting: leg folding
        8140 ms  righting: leg folded
        8740 ms  righting 2: pods roll it, drills off (tilt 40 deg)
-       9315 ms  righting: pods stopped, settling
-       9915 ms  auto: upright after 2 righting moves (tilt 0 deg), deploy
-      12075 ms  auto: pods down, drills finishing
-      17075 ms  auto: anchored, holding (worms self-lock)
+       9880 ms  righting: pods stopped, settling
+      10480 ms  auto: upright after 2 righting moves (tilt 0 deg), deploy
+      12640 ms  auto: pods down, drills finishing
+      17640 ms  auto: anchored, holding (worms self-lock)
 ok:   belly up: righted and anchored, no fault
 ok:   belly up: move 1 leg flip (the dart goes over onto a flank), move 2 pods roll it onto its belly
 ok:   the leg is folded (stall at the groove floor) before the pods move, and stays folded
@@ -434,6 +434,32 @@ ok:   ...and while milling in soil: the step still ends, ANCHORED, all off
 ok:   a current spike at the landing (worms hit, all motors off) is no fault: the righting starts
 ok:   /auto?force=1 on its back: no righting, anchors as it lies
 ok:   BNO085 dropping out during a flip: the move goes on, no fault
+
+== v4.8: righting on a slope, with a shaking sensor, and never a false 'upright'
+ok:   on its side on a 8 deg slope, across, back uphill: one pod roll, arms stopped at 26 deg, upright, anchored
+ok:   on its side on a 8 deg slope, across, back downhill: one pod roll, arms stopped at 26 deg, upright, anchored
+ok:   on its side on a 8 deg slope, nose downhill: one pod roll, arms stopped at 26 deg, upright, anchored
+ok:   on its side on a 15 deg slope, across, back uphill: one pod roll, arms stopped at 26 deg, upright, anchored
+ok:   on its side on a 15 deg slope, across, back downhill: one pod roll, arms stopped at 26 deg, upright, anchored
+ok:   on its side on a 15 deg slope, nose downhill: one pod roll, arms stopped at 26 deg, upright, anchored
+ok:   on its side on a 20 deg slope, across, back uphill: one pod roll, arms stopped at 26 deg, upright, anchored
+ok:   on its side on a 20 deg slope, across, back downhill: one pod roll, arms stopped at 26 deg, upright, anchored
+ok:   on its side on a 20 deg slope, nose downhill: one pod roll, arms stopped at 26 deg, upright, anchored
+ok:   the same slope, drills that never bite: the tail stays up and tail_up is said
+ok:   belly down on a 15 deg slope from the start: accepted, whatever the first tilt test says
+ok:   on its back on a 15 deg slope: leg flip, pod roll, anchored
+ok:   sensor noise 1 deg rms, 2 spikes a second, 50 to 150 ms late, flat and 15 deg slopes: 90 of 90 righted, 1.00 moves each
+ok:   sensor noise 2 deg rms, 2 spikes a second, 50 to 150 ms late, flat and 15 deg slopes: 90 of 90 righted, 1.00 moves each
+ok:   sensor noise 4 deg rms, 2 spikes a second, 50 to 150 ms late, flat and 15 deg slopes: 90 of 90 righted, 1.00 moves each
+ok:   leaning 16 to 27 deg at the start and first 10 to 40 deg worse: never called upright on the way (0), 24 of 24 righted
+ok:   leaning 16 to 19 deg, the roll makes it 12 to 25 deg worse and it stays so: false 'upright' 0 of 8
+ok:   on its side at 36 to 50 deg, a wall stops the roll at 23 to 31 deg: false 'upright' 0 of 12 (with sensor noise 0 of 12), NOT_UPRIGHT
+ok:   stuck on its side at 30, 40 and 50 deg, sensor noise 0, 2 and 4 deg: false 'upright' 0 of 9
+ok:   a weak leg motor that stands still for 2.5 s in the lift is not given up (3 s): one leg flip
+ok:   15 deg slope with pods that slipped by 0, 8 and 16 deg: righted and anchored
+ok:   15 deg nose downhill at 8.4 V: righted, arms stopped at 25 deg
+ok:   15 deg nose downhill at 7.4 V: righted, arms stopped at 25 deg
+ok:   15 deg nose downhill at 6.8 V: righted, arms stopped at 24 deg
 
 == arms_on_stops: said only when the arms are on their printed stops, and never a clean ANCHORED without it
 ok:   plain ground, 8.4 to 6.6 V, light to heavy tail: 72 of 72 anchors on the stops, said so, no warning
@@ -468,7 +494,7 @@ ok:   belly up at 6.8 V: one leg flip of 14.5 s rights it, anchored, no fault
 
 == whole mission phases
 ok:   IDLE > ARMED > FLIGHT > ANCHORING > ANCHORED > RELEASING > IDLE
-longest event: "auto: anchored, but the tail is up (26 deg): drills not all in"
+longest event: "auto: anchored, but the tail is up (28 deg): drills not all in"
 ok:   every event line fits the sketch's queue (63 characters)
 
-392 checks, ALL PASS
+416 checks, ALL PASS

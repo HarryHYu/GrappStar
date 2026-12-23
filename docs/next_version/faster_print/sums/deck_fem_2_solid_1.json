@@ -1,0 +1,22 @@
+{
+ "share_of_plastic_solid": 1.0,
+ "brick_mm": 3.0,
+ "bricks": 12885,
+ "cases": {
+  "kick back, front screw 154 N": {
+   "along": 7.1,
+   "across": 2.03,
+   "shear": 1.69,
+   "hot": [
+    236,
+    26,
+    0
+   ],
+   "move": 0.43,
+   "passes": 28,
+   "out_of_balance_N": 0.44,
+   "plate_lifts_mm2": 10980.0,
+   "factor": 4.44
+  }
+ }
+}

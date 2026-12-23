@@ -37,6 +37,7 @@ The launcher changed a little while the pictures were being made. Only i_build_l
 | h_build_dart.mp4 | The dart goes together: 10 seconds. It ends in the first picture of turn_dart | |
 | i_build_launcher.mp4 | The launcher goes together: 12 seconds | |
 | j_gears.mp4 | The catch from close up. The near side plate, the motor and the winch are taken away and the near wall of the rail is cut open. The big gear pulls the toothed bar under the sled. One part of its front ring has no teeth: when that part comes round to the bar, nothing holds the sled any more and the springs pull it forward into the two soft bumpers | drawing about 2 times slower, without the pauses of the motor; the shot about 30 times slower |
+| k_glass.mp4 | The dart turns and its shell becomes clear like glass. Inside are the two batteries, the circuit boards with their wires and the four motors. Then the leg swings over, the arms go down and the drills make one turn. At the end the shell comes back. The first and the last picture fit together, so it can run in a circle | leg and arms faster than in reality, drills about as fast as when they drill |
 | cut60.mp4 | About one minute out of all films, with short lines of text and a card at the end that says what is calculated and not tested | as in each film |
 | cut15.mp4 | 15 seconds out of the films above, with the words "Designed and simulated. Nothing has been fired yet." at the end | as in each film |
 | loop_dart.mp4, loop_dart_small.mp4 | One full turn of the dart, made small for the top of a web page (1920 and 1080 wide). The end leads into the start | |
@@ -45,9 +46,11 @@ The launcher changed a little while the pictures were being made. Only i_build_l
 
 d_righting shows one calculated landing. In that calculation the dart afterwards tips to one side again and one drill arm has to push it flat; that last bit is not in the film. In the landing used for the other films the dart does not need the leg. Both landings were calculated with a slightly faster shot than our newest numbers.
 
-h_build_dart and i_build_launcher follow the steps of the building page (`base/tools/build3d_steps.py`): every part comes in the way a hand would put it, in the order of the page. `src/check_build.py` measures whether a part goes through another one on its way. What is different from real building: many parts move at the same time; wires grow into place instead of being soldered; each drill's cap goes on once (in reality it comes off again for the leg); the launcher's springs go on at the end, when the motor side is there; some small things are left out, for example glue, grease and cable ties.
+h_build_dart and i_build_launcher follow the steps of the building page (`base/tools/build3d_steps.py`): every part comes in the way a hand would put it. The films were made with the page as it was on 23 December in the afternoon; since then the page has changed the order of a few steps (for example: the battery cells go in after the sockets, the soft bumpers go on before the sled). **For building, follow the page, not the films.** `src/check_build.py` measures whether a part goes through another one on its way. What is different from real building: many parts move at the same time; wires grow into place instead of being soldered; each drill's cap goes on once (in reality it comes off again for the leg); the launcher's springs go on at the end, when the motor side is there; some small things are left out, for example glue, grease and cable ties.
 
 In j_gears the front ring of the big gear and the toothed bar have a lamp of their own, so that the part without teeth is easy to see. In reality both rings of that gear are the same black plastic. How far the bumpers are pushed in comes from the calculation; the exact shape of a squeezed bumper is simplified.
+
+The glass in k_glass is only a way to look inside: the real shell is black plastic with clear covers, the drills and the nose are orange plastic. Every part is in its place from the CAD files, the wires as in dart_cut.jpg. The dart floats in this film; in reality it never does.
 
 ## Sound
 

@@ -85,13 +85,13 @@ if __name__ == "__main__":
     for n, (a, b) in kinds.items():
         row = {s: (a(s), b(s)) for s in SOILS}; out[n] = row
         print("%-50s" % n + "".join("%24s" % ("%.1f / %.1f" % v) for v in row.values()))
-    print("\nlevel pull a rover needs, dead wheels, N")
+    print("\nlevel pull a rover needs, freely rolling wheels, N")
     out["need"] = {}
     for w in G:
         for m in (10, 20, 185):
             r = [need(m, G[w], *q) for q in ((0, .3), (20, .3), (30, .3), (20, .6), (0, 1.))]; out["need"][f"{w} {m}"] = r
             print("  %-6s %4d kg: level loose %5.0f | 20 deg %5.0f | 30 deg %5.0f | 20 deg half dug in %5.0f | sunk to the hubs %5.0f" % (w, m, *r))
-    print("\nheaviest rover (kg) on a 20 degree soft slope with dead wheels, middle of the two methods")
+    print("\nheaviest rover (kg) on a 20 degree soft slope with freely rolling wheels, middle of the two methods")
     out["kg20"] = {}
     for n in kinds:
         q = {s: mean(*[max(v, .01) for v in out[n][s]]) / need(1, G[SOILS[s][0]], 20, .3) for s in SOILS}; out["kg20"][n] = q

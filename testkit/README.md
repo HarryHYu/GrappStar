@@ -26,7 +26,7 @@ In this order. The times are guesses, nobody has done the tests yet.
 | T9 | How strong is the soil? A stick and a scale | half an hour a soil | **yes, today** |
 | T1 part A | Does one drill bite? | 45 minutes a soil | when a drill sits on its motor and arm, and the small supply board is set to 8.0 V |
 | T1 part B | Does the whole dart drill in? | 1 hour a soil | when the plastic (PLA) dart is wired and has passed its bench test |
-| T2 | How hard can you pull? Dart against plough | 2 hours a soil, 1 hour for the films | same, and the printed plough. **PLA only up to 4 kg.** Enough for sand and a dug bed, not for settled soil |
+| T2 | How hard can you pull? Dart against plough, in dry sand also against the scoop | 2 hours a soil, 3 in dry sand, 1 hour for the films | same, and the printed plough. **PLA only up to 4 kg.** Enough for sand and a dug bed, not for settled soil |
 | T3 | Does it turn upright? | 1.5 hours | same, laid down by hand |
 | T6 part A | What does the winch lift by hand? | half an hour | when the winch of the launcher is built |
 | T6 parts B and C | How fast, and what does the current say? | 2.5 hours | motor side built and bench tested. C needs springs, so also the answer about the law |
@@ -70,8 +70,16 @@ The anchor to compare with is the printed plough in `docs/next_version/tests` (t
 - All pulls that ended at the limit share the top place. If the two limits were different, the lower one counts for both.
 - All tries without a pull (never went in, arms not down) count as 0 and share the last place.
 - A difference counts as clear when p is under 0.05. p is the chance to see a difference like this by luck alone.
-- **The one main question, chosen before the first pull: number 2 in settled moist soil, with the strong dart.** Everything else is a side result. The plastic dart stops at 4 kg, that is where the best guess lies, so it can only give a first look.
+- **Main question 1, chosen before the first pull: number 2 in settled moist soil, dart against plough, with the strong dart.** The plastic dart stops at 4 kg, that is where the best guess lies, so it can only give a first look.
+- **Main question 2, added on 24 December 2026, before the first pull: number 2 in loose dry sand** (above the tide line or in a sandpit, it runs through the fingers), **dart against plough and dart against scoop.** Same rule: the highest force over 0 to 120 cm. We say "the dart's drills hold most" only if they beat both.
+- Everything else is a side result.
 - "No clear difference" does not mean that both are equally good. And a winner in one soil says nothing about another soil.
+
+**Why a second main question.** We collected 22 cases of stuck robots and rovers (`docs/next_version/which_ground/WHICH_GROUND.md`). All 8 from space, dunes and sand tests sat in loose sand or loose Moon soil. None of the 14 others did. The machine is meant for the first kind, so it has to be tested there. Question 1 is unchanged, and **both answers are reported, whatever comes out.** So nobody can say that we moved the goal. These are cases we found, not a count of what happens.
+
+**What we expect in dry sand, written down before the first pull: the dart loses.** Our sums give it 0.6 kg (0.3 to 1.4), and only if the drills get in. They give the middle scoop 3.4 kg (2 to 6.5) between 60 and 120 cm. The published plough of 250 g held 7.6 kg there on average, measured by its makers. For our own plough there is no sum. All three stop at the same limit, 4 kg with the plastic dart. The scoop is pulled as it is, about 70 g with its coins, not filled up to the mass of the dart. So if it wins, it wins with less weight. If it loses, that is no proof against a bigger one.
+
+The sand has to be loose and dry, at least 18 cm deep, in a free lane for each pull. The program compares the dart with each of the others. It does not compare plough and scoop.
 
 Files from the old sheet have one number only. The program still reads them. That number counts as number 2, and as number 1 too if the anchor never moved more than 5 cm.
 

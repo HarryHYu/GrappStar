@@ -793,7 +793,7 @@ def sled_solid(P):
     cut.append(B(TONGUE_S[0] - f, TONGUE_S[1] + f, -TONGUE_Y - f, TONGUE_Y + f, w0 - 1, w1 + 1))
     for sc in YK_SCR_S:
         for sy in (1, -1):
-            cut.append(bolt("bore", (sc, sy * YK_SCR_Y, w0), (0, 0, -1), depth=9.0, head_depth=3.7, horizontal=True))
+            cut.append(bolt("bore", (sc, sy * YK_SCR_Y, w0), (0, 0, -1), depth=9.0, head_depth=3.7, horizontal=True, extra=3.0))          # extra: an edge of the sled stood 0.3 into the head's way
     x_ = YK_SCR_S[0] + 7.0                              # the upper strip (as printed) starts from the lattice at 45 deg
     cut.append(ext_u([(yi - 1.0, wt - 0.01), (yi + 0.01, wt - 0.01), (yi + 2.0, wt + 2.0), (yi + 2.0, w1 + 1.0), (yi - 1.0, w1 + 1.0)], x_, YK_SCR_S[1] - 6.5))
     cut.append(ext_u([(yi - 1.0, wt - 0.01), (yi + 0.01, wt - 0.01), (yi + 2.0, wt + 2.0), (yi + 2.0, w1 + 1.0), (yi - 1.0, w1 + 1.0)], YK_SCR_S[1] + 6.5, s1 - 8.0))

@@ -4,7 +4,7 @@ One guide from parts to first mission: print, wire, flash, calibrate, test. Ever
 wiring step starts with the battery unplugged.
 
 
-Built 2026-12-24 08:53 Sydney time from commit `69fb9a9`.
+Built 2026-12-24 09:11 Sydney time from commit `ced7ae6`.
 
 
 How to use it: read section 1 and 2 first, then work through the "Order of work" list in section 1. Where a section
@@ -1972,7 +1972,7 @@ Pins the firmware avoids on purpose: 0, 3, 45, 46 (boot strapping), 19 and 20 (t
 | 10 k | BTS7960 R_EN | GND (BTS7960 header) | keeps the bridge off while the ESP32 resets or is flashed | any value from 4.7 k to 47 k |
 | 10 k | BTS7960 L_EN | GND (BTS7960 header) | same | any value from 4.7 k to 47 k |
 | 1 k | R_IS + L_IS (tied) | GPIO1 | series protection for the pin | any value from 1 k to 4.7 k |
-| 680 R | GPIO1 | GND | turns the IS current into a voltage (`amps_per_volt` = 8500 / 680 = 12.5) | any value from 470 R to 680 R, then `set amps_per_volt` to 8500 / your value. If you have a 470 R, take it (`amps_per_volt` 18.1): in a fault the module sends up to 7 mA, that is 3.3 V at the pin with 470 R and 4.8 V with 680 R, a little more than the pin likes. Never more than 680 R |
+| 680 R | GPIO1 | GND | turns the IS current into a voltage (`amps_per_volt` = 8500 / 680 = 12.5) | any value from 470 R to 680 R, then set `amps_per_volt` to 8500 / your value. If you have a 470 R, take it (`amps_per_volt` 18.1): in a fault the module sends up to 7 mA, that is 3.3 V at the pin with 470 R and 4.8 V with 680 R, a little more than the pin likes. Never more than 680 R |
 | 1 uF capacitor (strongly recommended) | GPIO1 (at the ESP32 end of the IS wire) | GND | smooths the IS pulses (the sketch already averages 16 reads across the PWM period) | 1 uF to 2.2 uF, ceramic best. The pull on the line is worked out from this reading: fit it |
 | 100 k | BTS7960 B+ screw (soldered right at the screw) | the long wire to GPIO2 | battery divider top: the long wire carries only the divided voltage | leave the divider out (both resistors) and send `{"id":1,"cmd":"set","key":"vbat_wired","val":false}` after every start-up: no `vbat`, no battery checks |
 | 22 k | GPIO2 | GND | battery divider bottom (12.6 V reads 2.27 V) | as above: the firmware assumes exactly 100 k / 22 k |
@@ -3060,6 +3060,8 @@ Before the first real launch:
 | No `/dev/grappstar-base` | base serial not saved yet, rules not installed, cable in the UART port, charge-only cable, or a different USB ID | `ls /dev/ttyACM* /dev/ttyUSB*`, `lsusb` (expect 303a:1001). Use the DevKitC port marked USB and a data cable. With only the base plugged in, rerun `bash setup/install.sh --no-apt`, answer `y`, and replug (step 4). If lsusb shows another ID, edit `setup/99-grappstar.rules` |
 | Only `/dev/grappstar-base-uart` | cable in the UART/COM port | move it to the port marked USB |
 | "The dart probably flew", base fault `SWITCH_DISAGREE` after a STOP | a STOP less than about 0.2 s before the shot can come too late | go and look, from 2 m away first, and treat the launcher as loaded until you see it empty. Then **Recover dart** and answer what you saw. Is the dart still in it: the switch at the front reports wrongly, red safety bar in, repair it |
+| The console says `LOCKED` and "NO SHOT SEEN" | a `fire` was sent and the launcher never said `RESET` with ok. The sled may hang on the tight line, about 20 cm back; after `clear` and `cock` the launcher would even say READY | keep away, look from 2 m, from behind. Then type what you saw: `i looked, the sled is at the front`, or `i looked, the sled is on the gear, the line is soft`, or `the line is hard`. `stop` and `status` always work. In a terminal: `python3 -m grappstar base looked "i looked, the sled is at the front"`. The lock is the file `jetson/shot_not_seen.json`: never delete it by hand. The operator page does not know this lock yet |
+| A typed command is "not a command" or "not complete" | a typing mistake: nothing was sent | the answer shows the right spelling. `cal seated`, `set springs 1`, `get free_a`, all others `name=value`, like `jog dir=-1 ms=500` |
 | "GO AND LOOK AT THE LAUNCHER" | the launcher does not know whether its spring is drawn: a stuck contact at the front, no shot seen, or the two motor wires swapped | look from 2 m away first, treat it as loaded. Then **Recover dart** and answer what you see. **Clear fault** does not help here, on purpose |
 | "The small lever says that the dart is home, but the line counts as out" | the lever behind the dart sticks, or the dart slid home by itself and the line count is wrong | look and answer. Is the dart outside: free the lever by hand, then **Retry** |
 | "The motor stands still, but the launcher reads that it draws current" (`CURRENT_SENSOR`) | a loose wire at the current board, or its zero was never set | yellow plug out, look at the wires. Then firmware/base/BENCH_TEST.md part 1, step 4 |
@@ -3220,7 +3222,7 @@ writes every number it decides from into `runs/<date-time>/` so `python3 -m grap
 Where to type the commands: on the bench (ESP32 on the Mac's USB) in the Arduino Serial Monitor. Once the ESP32 is
 on the Jetson: `python3 -m grappstar base console` in `~/GrappStar/jetson`. It shows telemetry twice a second and
 every event, and sends what you type: a JSON line, or a word with key=value pairs (`reel duty=0.3 until=stop`,
-`set key=limit_n val=40`), or a bare `stop` / `estop` / `status`; `quit` ends. Only one program may
+`set limit_n 40`), or a bare `stop` / `estop` / `status`; `quit` ends. Only one program may
 hold the serial port: stop the operator page and the grappstar service first (`sudo systemctl stop grappstar`).
 Never move the USB plug with the battery in. On the rover, where CALIBRATION.md says "battery unplugged" only so
 you can touch a contact while reading `sw`, pull the fused motor plug instead (lead #2: motor dead, ESP32 and Jetson
@@ -3241,8 +3243,9 @@ Firmware `base-3.0.8`. Teach the base its real motor and springs. Do BENCH_TEST.
 motor, the rest in the assembled base. In this order, because each one uses the ones before.
 
 - Commands go into the Arduino Serial Monitor (line ending "Newline"), or on the Jetson into `python3 -m grappstar base console`
-  (after `sudo systemctl stop grappstar`).
-- Whatever you `set` or `cal` here stays in the board, also after a new upload (`set line_m` too, until the next shot). Read a value
+  (after `sudo systemctl stop grappstar`). Short ones like `set free_a 2.5` work only in that console; the Serial Monitor needs the long
+  line `{"id":1,"cmd":"set","key":"free_a","val":2.5}`.
+- Whatever you `set` or `cal` here stays in the board, also after a new upload (`line_m` too, until the next shot). Read a value
   with `{"id":1,"cmd":"get","key":"free_a"}`. `{"id":1,"cmd":"cal","what":"factory"}` puts all of it back.
 - After a `FAULT`: read `why`, fix the cause, `{"id":1,"cmd":"clear"}`.
 - Battery unplugged before you move any wire, plug or the meter leads.
@@ -3284,7 +3287,7 @@ wide the printed bumps really press the `SW_INDEX` lever. No springs needed. Car
    "When something binds", steps 3 and 4).
 5. Pull the line out again (BENCH_TEST.md, end of part 2) and set `line_m` back to 0.
 
-If the reel ends by itself with `LIMIT`, it rubs a lot: look for it. Nothing found: `set free_a` 2.5 and once more from step 3.
+If the reel ends by itself with `LIMIT`, it rubs a lot: look for it. Nothing found: `set free_a 2.5` and once more from step 3.
 
 All of it counts at once and stays in the board. Do it again after every change of gears, bearings or drum, and whenever a draw stops with
 "line stays loose", "SW_INDEX edge overdue" or "spring felt, SW_HOME still closed (or cal free)" although nothing is caught.
@@ -3348,7 +3351,7 @@ Part 1 runs on the table with the bare motor, as soon as the electronics are wir
 work step 7). Where to type the commands: on the bench (ESP32 on the Mac's USB) in the Arduino Serial Monitor. Once the ESP32 is
 on the Jetson: `python3 -m grappstar base console` in `~/GrappStar/jetson`. It shows telemetry twice a second and
 every event, and sends what you type: a JSON line, or a word with key=value pairs (`reel duty=0.3 until=stop`,
-`set key=limit_n val=40`), or a bare `stop` / `estop` / `status`; `quit` ends. Only one program may
+`set limit_n 40`), or a bare `stop` / `estop` / `status`; `quit` ends. Only one program may
 hold the serial port: stop the operator page and the grappstar service first (`sudo systemctl stop grappstar`).
 Never move the USB plug with the battery in.
 
@@ -3370,7 +3373,8 @@ assembled base, from rubber bands to three springs. The geometry and the safety 
 - Keep `{"id":9,"cmd":"stop"}` ready to paste. In a hurry any line with the word stop in it stops the motor, also a bare `stop`.
 
 Commands go into the Arduino Serial Monitor (line ending "Newline"), one line each. On the Jetson: `sudo systemctl stop grappstar`,
-then `python3 -m grappstar base console`, where `jog dir=-1 ms=500` or a bare `stop` is enough.
+then `python3 -m grappstar base console`, where `jog dir=-1 ms=500`, `cal seated`, `set springs 1` or a bare `stop` is enough. The Serial Monitor
+does not know these short ones: there `cal seated` is `{"id":1,"cmd":"cal","what":"seated"}`.
 
 #### Part 1: electronics and bare motor
 
@@ -3476,9 +3480,9 @@ For every shot:
 
 | Springs | draw | highest `amps` in the draw (`peak_a` in `status`) | shot after `fire` | how far |
 |---|---|---|---|---|
-| 1 | about 60 s | about 3.5 | about 20 s, up to two minutes | 2 m |
-| 2 | about 60 s | about 4.5 | about 11 s | 4.4 m |
-| 3 | about 60 s | about 6 | about 11 s | 6 m |
+| 1 | about 60 s | about 3 | about 20 s, up to two minutes | 1.7 m |
+| 2 | about 60 s | about 4 | about 11 s | 3.5 m |
+| 3 | about 60 s | about 5 | about 11 s | 4.8 m |
 
 These numbers come from the simulation with a guessed motor: write your own beside them. Stop and send them if `peak_a` is
 over 7 with three springs, if the motor gets too hot to touch, or if anything creaks. A `FAULT` `OVERCURRENT` "wiper over 8.0 A"
@@ -3564,7 +3568,7 @@ Write the lowest number of B3 here: ____ N. The base's limit is 80 % of it, neve
 ### C. Both together, on the ground
 
 The base on its board on the grass with a heavy crate on it, not on the rover yet. Dart batteries charged. **Every time you change the springs, tell
-the base how many are in** (`set springs` 1, 2 or 3): with the wrong number it can stop half way, or let go by itself.
+the base how many are in** (`set springs 1`, 2 or 3): with the wrong number it can stop half way, or let go by itself.
 
 Every shot the same way: dart in, tied to the rope (never an empty launcher with springs on, the bumpers would break); draw; look
 from 2 m away that the rope lies straight (closer only with the **red safety bar in**, in the window just in front of the sled's cross piece); **red safety bar out**; everybody
@@ -3667,14 +3671,14 @@ section 2, Stopping). Then read `fault` in telemetry and `why` in `status`. All 
 | 20 A fuse blows | stall into a hard stop, or a short in the motor wires | the launcher counts as loaded: hands off the crank. `firmware/base/BENCH_TEST.md`, "When something binds". Never fit a bigger fuse |
 | Motor runs but nothing turns, after a jam | the filament pins broke: they are the fuse of the machine | battery unplugged. Carriage not at the front: it is loaded and nothing but the one-way bearing holds it. Empty it by hand first (last page of the stage 5 sheet). Then find the jam, push the pieces out with new plain filament, 1.75 mm. Two new bits, 40 mm long, so that pliers can always pull them out again; the gear has three pairs of holes, use the two pairs nearest the teeth. Never a metal pin |
 | `STALL` or `OVERCURRENT` in a draw | something binds, or springs stronger than planned | the launcher is loaded: **hands off the hand crank**, a small turn can let it go. `firmware/base/BENCH_TEST.md`, "When something binds". Do not raise the limit |
-| "no spring felt" in a draw | `springs` not set for what is fitted (rubber bands 0, one spring 1), a broken pin, a loose wire at pin 1; or a motor that is new to the board (its speed is not known yet) | look, `set springs`, `clear`, `cock`. All in order? `clear` and `cock` again, up to three times |
+| "no spring felt" in a draw | `springs` not set for what is fitted (rubber bands 0, one spring 1), a broken pin, a loose wire at pin 1; or a motor that is new to the board (its speed is not known yet) | look, `set springs 1` (your number), `clear`, `cock`. All in order? `clear` and `cock` again, up to three times |
 | "line stays loose: cal free, or line caught" | the base winds and winds but the loose line does not get less: friction it has not been taught, or a loop caught somewhere | battery unplugged, look at the line from the drum to the dart. Free? CALIBRATION.md section 3b, `clear`, `cock` |
 | "spring felt, SW_HOME still closed (or cal free)" | the motor works hard but the right lever says the carriage has not moved: friction it has not been taught, or that contact is stuck closed | look at the carriage. It has moved: bend the lever free. It has not: CALIBRATION.md section 3b |
-| "fire cycle took too long" | with one spring or rubber bands and much friction it did not find the release within two minutes | the launcher is still drawn: stay clear. `clear`, `cock` (it only winds the line in now), `arm`, `fire` |
+| After `fire` no shot is seen: "no release seen", "fire cycle took too long", or "wiper over 5.0 A" | the shot went and the front lever did not tell it; or it is still drawn; or **the sled hangs on the tight line**, about 20 cm back, because the winch's collar is jammed | **No `clear`, no `cock`: after them the program can say READY while the sled hangs there.** Everybody back, nobody in front, yellow plug out. Look from 2 m, from behind. Is the line between drum and rail hard like a guitar string? Then no button, no filament, no crank: one adult, glasses on, behind the board, cuts the line between drum and rail from behind with side cutters. **It shoots at that moment.** Line soft and the dart still in: it is drawn, `clear`, `cock`, `cal seated`, `arm`, `fire`. Sled at the front: `cal rest`, `clear`. The console asks what you saw before it lets you go on |
 | `ANGLE_SENSOR` | the lever on the gear stand does not follow the bumps of the main gear | battery unplugged, USB in: press the lever, `I` must come and go with it, else bend or clean the contact. It does: battery in, `clear`, and step A5 of `firmware/base/BENCH_TEST.md` part 2: `I` must come and go while the winch turns |
 | `SWITCH_DISAGREE` | `SW_HOME` (right lever) does not agree with the count | look at the carriage. Really at the front: `cal rest`, `clear`. Drawn: repair the contact, `clear` |
-| `cock` refused `NOT_SEATED` | the dart does not press the left lever | push the dart right home, look for `S` in `sw`. Only with rubber bands instead of springs may the launcher stay empty: `set springs` 0 and `set require_seated false` |
-| `cock` or `arm` refused `SPRINGS_NEED_DART` | no dart in the launcher, `require_seated` switched off, but springs are set. An empty shot would break the bumpers at the front | dart or dummy in, tied to the line. Rubber bands: `set springs` 0 |
+| `cock` refused `NOT_SEATED` | the dart does not press the left lever | push the dart right home, look for `S` in `sw`. Only with rubber bands instead of springs may the launcher stay empty: `set springs 0` and `set require_seated false` |
+| `cock` or `arm` refused `SPRINGS_NEED_DART` | no dart in the launcher, `require_seated` switched off, but springs are set. An empty shot would break the bumpers at the front | dart or dummy in, tied to the line. Rubber bands: `set springs 0` |
 | `arm` refused `NOT_SEATED` | the base did not see the dart at the start of this draw (a restart, or the dart was taken out), or the left lever is stuck closed | look from 2 m away: dart in and tied on? `cal seated`, `arm`. Bend a stuck lever free after the shot |
 | `arm` refused `NOT_READY` | the draw was stopped half way | send `cock` again, it carries on |
 | `LIMIT` with "carriage pushed off its stop" in a tow | the dart is close: the line turns over the front of the launcher and pushes the carriage back | tow with a lower `max_n`, or drive the rover closer first |

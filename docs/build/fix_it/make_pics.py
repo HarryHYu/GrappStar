@@ -15,7 +15,7 @@ P = {
     "d_drills": ("docs/media/drills.jpg", (.08, .1, .98, .95)), "t_field": ("docs/media/hero.jpg", (.1, .0, 1, 1)), "t_rover": ("docs/media/rover_hero.jpg", (.0, .05, 1, 1)),
     "p_lip": ("A5", 0), "p_sled": ("A12", 0), "p_plates": ("A19", 0), "p_brim": ("A7", 0), "p_soft": ("A9", 0), "p_light": ("A20", 0), "l_pins": ("A17", (0, .5, .75, 1)),
     "w_winch": ("A8", 0), "w_brake": ("A13", 0), "w_gears": ("A16", 0), "w_bottle": ("A10", 0), "l_whole": ("A25", 0), "l_rear": ("A22", 0), "l_motor": ("A38", 0), "l_stand": ("M9", 0),
-    "l_bar": ("H14", (.3, 0, 1, 1)), "l_mark": ("H13", 0), "l_spring": ("H15", 0), "l_feet": ("H12", 0), "l_lever": ("M10", 0), "l_unit": ("M11", 0), "l_box": ("M13", 0), "l_right": ("M8", 0),
+    "l_bar": ("H14", (.3, 0, 1, 1)), "l_mark": ("H13", 0), "l_spring": ("H15", 0), "l_feet": ("H12", 0), "l_lever": ("M10", 0), "l_unit": ("M11", 0), "l_box": ("M13", 0), "l_left": ("M12", 0), "l_right": ("M8", 0),
     "l_motorparts": ("M5", 0), "l_blackset": ("base/stages/4_launcher/img/4h_moving_final.jpg", 0), "l_who": ("docs/safety/img/who_stands_where.png", 0),
 }
 def main():

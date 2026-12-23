@@ -8,7 +8,7 @@ F = dict(WI="firmware/dart/WIRING.md", BT="firmware/dart/BENCH_TEST.md", FM="fir
          BW="firmware/base/WIRING.md", BB="firmware/base/BENCH_TEST.md", BC="firmware/base/CALIBRATION.md", BP="firmware/base/PROTOCOL.md", BR="firmware/base/README.md", EB="docs/build/ELECTRONICS_BUILD.md", SH="docs/build/START_HERE.md",
          TS="docs/build/src/13_troubleshooting.md", PR="docs/build/src/04_printing.md", SF="docs/build/src/02_safety.md", CB="docs/safety/BATTERY_CARD.md", CE="docs/safety/EMERGENCY_CARD.md", TD="docs/safety/TEST_DAY_CARD.md",
          JR="jetson/README.md", DP="kedge/DART_PULLTEST.md", GC="kedge/sim_righting/ground_check/REPORT.md", T1="testkit/protocols/T1_drill_bite.md", T2="testkit/protocols/T2_pull_out.md", T3="testkit/protocols/T3_righting.md", T6="testkit/protocols/T6_winch.md",
-         P10="kedge/pack_v38/img/KEDGE_round10_build_in_pictures.md", FT="kedge/pack_v38/img/KEDGE_round10_fit_test_sheet.md", WT="kedge/pack_v37/wire_cut_list.csv", DE="base/spec/DECISIONS.md", NU="git:origin/helper/brief:NUMBERS.md",
+         P10="kedge/pack_v38/img/KEDGE_round10_build_in_pictures.md", FT="kedge/pack_v38/img/KEDGE_round10_fit_test_sheet.md", WT="kedge/pack_v38/wire_cut_list.csv", AL="git:origin/helper/attack-launcher:docs/review/attack_launcher/ATTACK_LAUNCHER_2.md", DE="base/spec/DECISIONS.md", NU="git:origin/helper/brief:NUMBERS.md",
          AP="base/print_sets/AFTER_EACH_PLATE.pdf", H1="base/print_sets/HOW_TO_BUILD_1_by_hand.pdf", H2="base/print_sets/HOW_TO_BUILD_2_motor_side.pdf", OP="base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf",
          PH="kedge/pack_v37/KEDGE_v37_after_the_print.pdf", R10="kedge/pack_v38/KEDGE_round10_run_sheet.pdf", MS="docs/rover/MOUNTING_SHEET.pdf")
 flat = lambda t: re.sub(r"\s+", "", t.replace("**", "").replace("\ufb01", "fi").replace("\ufb02", "fl").replace("\u2019", "'"))
@@ -46,19 +46,16 @@ def pic(n):
     else: m.thumbnail((760, 760), Image.LANCZOS); m.save(b, "JPEG", quality=58, optimize=True, progressive=True); t = "jpeg"
     return [f"data:image/{t};base64," + base64.b64encode(b.getvalue()).decode(), m.width, m.height]
 
+sys.path.insert(0, R + "/jetson")
+from grappstar.comms import console_words                       # the same words that the rover computer's console takes
 def send(n):
-    """the launcher's commands on this page, as the rover computer's console takes them and as the Arduino Serial Monitor takes them"""
+    """the launcher's commands on this page, as the console takes them and as the Arduino Serial Monitor takes them"""
     o = []
     for c in re.findall(r"<code>([^<]+)</code>", " ".join([n.get("q", ""), *n.get("look", []), *n.get("do", [])])):
-        w = c.split()
-        if w[0] not in "clear cock arm fire cal set jog stop status".split() or any("=" not in x for x in w[1:]): continue
-        d = {"id": 1, "cmd": w[0]}
-        for x in w[1:]:
-            k, v = x.split("=", 1)
-            try: d[k] = json.loads(v)
-            except ValueError: d[k] = v
-        if w[0] == "fire": d["token"] = 123456; c = "fire token=123456"
-        if [c, json.dumps(d, separators=(",", ":"))] not in o: o.append([c, json.dumps(d, separators=(",", ":"))])
+        if c.split()[0] not in console_words.COMMANDS or c.startswith("{"): continue
+        if c == "fire": c = "fire 123456"
+        d = json.dumps({"id": 1, **console_words.parse(c)}, separators=(",", ":"))
+        if [c, d] not in o: o.append([c, d])
     return o
 
 def main():
@@ -94,7 +91,7 @@ def main():
     cell = lambda t: re.sub(r"<[^>]+>", "", t).replace("|", "\\|")
     for i, S in src.items():
         n = N[i]
-        for j, (k, p, q) in enumerate(S): M.append(f"| {'`' + i + '`' if not j else ''} | {kind[n['k']] + ': ' + cell(n.get('q') or n['t']) if not j else ''} | {F[k].replace('git:origin/helper/brief:', 'branch helper/brief: ')}{':' + p[5:] if p.startswith('line') else ' ' + p} | {cell(q)} |")
+        for j, (k, p, q) in enumerate(S): M.append(f"| {'`' + i + '`' if not j else ''} | {kind[n['k']] + ': ' + cell(n.get('q') or n['t']) if not j else ''} | {re.sub(r'^git:origin/([^:]+):', r'branch \1: ', F[k])}{':' + p[5:] if p.startswith('line') else ' ' + p} | {cell(q)} |")
     open(H + "/SOURCES.md", "w", encoding="utf-8").write("\n".join(M) + "\n")
     print(f"{len(N)} pages, {len(FA)} faults, {len(P)} pictures, {sum(len(s) for s in src.values())} sources, {os.path.getsize(H + '/fix_it.html') / 1e6:.2f} MB")
 if __name__ == "__main__": main()

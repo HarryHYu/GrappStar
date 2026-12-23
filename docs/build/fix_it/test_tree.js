@@ -28,6 +28,10 @@ for (const r of new Set(Object.values(N).map(n => n.risk).filter(Boolean))) {
   while (q.length) { const i = q.pop(); if (seen.has(i)) continue; seen.add(i); const x = N[i]; if (x.k == 's' && x.clr == r) continue; ok(x.risk != r, `${i}: danger ${r} without a red page before it`); if (x.k == 'm') x.items.forEach(y => q.push(y.go)); else for (const a of ['yes', 'no', 'dk', 'go', 'still']) if (x[a] && !(x.clr && x.clr[a] == r)) q.push(x[a]) }
   n = Object.values(N).filter(x => x.risk == r).length; console.log(`danger ${r}: ${n} pages, all behind a red page: ${!bad.some(b => b.includes('danger ' + r))}`);
 }
+// a loaded launcher: nobody gets to a shot, by motor or by crank, before the question whether the sled hangs on the tight rope (ATTACK_LAUNCHER_2, section 1)
+{ const seen = new Set(), q = [T.start, T.danger], block = ['ld_line', 'ld_line2']; while (q.length) { const i = q.pop(); if (seen.has(i) || block.includes(i)) continue; seen.add(i); q.push(...out(N[i])) }
+  for (const i of ['ld_shoot', 'ld_hand', 'ld_hand0', 'ld_cut', 'ld_which']) ok(N[i] && !seen.has(i), `${i}: a way to the shot without looking at the rope`);
+  for (const i of block) ok(N[i].no == 'ld_cut' && N[i].dk == 'ask_s', `${i}: hard must lead to the cut, not sure to asking`) }
 for (const x of T.faults) ok(N[x.go], 'fault without a page: ' + x.t); ok(new Set(T.faults.map(x => x.t)).size >= 40, 'fewer than 40 faults');
 ok(fs.statSync(f).size < 8e6, 'over 8 MB'); const bare = H.replace(/id="(tree|pics)">[\s\S]*?<\/script>/g, ''); ok(!/<(link|iframe|img[^>]+src="http|script[^>]+src)/i.test(bare) && !/(src|href)=["']?(https?:)?\/\//i.test(H), 'outside link'); ok(!/fetch\(|XMLHttp|import\(/.test(bare), 'loads something');
 stop();

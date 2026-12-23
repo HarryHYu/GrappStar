@@ -118,6 +118,13 @@ def machine(start):
         if n.startswith(start): return s
     sys.exit(f'DIFFERENT: limits.py has no machine that begins with "{start}" any more: {list(SETS)}')
 LS, TD = machine('light, short throw'), machine('today')
+b = re.search(r'140 g scoop \((\d+) N, (\d+) to (\d+)\) is in no row', read(SM))
+if not b: sys.exit(f'DIFFERENT: {SM} does not say any more what the 140 g scoop holds')
+big = [float(b[k]) for k in (2, 1, 3)]
+WW, CA = 'next_version/who_gets_stuck/what_would_help/WHAT_WOULD_HELP.md', 'next_version/who_gets_stuck/CASES.md'
+helps = lambda head: [int(nums(c)[0]) for c in row(read(WW), head, WW)[:2]]
+slip5 = nums(row(read(WW), 'Just starting to slip, not dug in', WW)[0])       # N for 5 kg: best, low, high
+stuck25 = {k: int(nums(row(read(CA), n, CA)[0])[0]) for k, n in dict(hard='hard things', mud='mud or soft wet soil', loose='loose soil', snow='snow or ice', water='under water', sea='soft sea floor', wood='forest plants', unknown='not stated').items()}
 def screw(name):
     """docs/next_version/system_sum/reached_harsh.txt, the kit at 12 V: hold in the harsh sum, in the lower and in the higher way of getting in; chances on the level"""
     part = read(KI)[read(KI).index(name + ' | same, motor at 12 V'):].split('\n')[1:4]
@@ -130,12 +137,13 @@ HELP = dict(
     turning=list(SY.R('turning', 5)), locked=dict(m=sorted(SY.D), r=[list(SY.D[m]) for m in sorted(SY.D)]),
     firmRoll=list(wet['Firm wet grass, wheels roll, 20 deg uphill']), firmLocked=list(wet['Firm wet grass, wheels DEAD, 20 deg uphill']),
     uphill=dict(deg=15, f=LI.lim.__defaults__[-1]), reserve=LI.lim.__defaults__[1],
-scoop=list(TD[1]), thrown=list(LS[1]),
+scoop=big, thrown=list(LS[1]),
     light=dict(mass=LS[0], line=LS[2], winch=LS[3], deck=nums(row(read(LLR), 'Deck must be', LLR)[0])[0], way=[nums(row(read(LLR), 'Way for the rover', LLR)[k])[0] for k in (1, 0)], wayNeeded=one(r'Needed: about (0\.\d+)', LLR, 'how much way is needed')),
     set=dict(mass=LI.before.__defaults__[0], winch=LI.before.__defaults__[1]), pass_=one(r'\*\*(\d+) N, the pass mark of the hand test\*\*', SM, 'what the screw has to hold'),
     wiper=dict(mass=one(r'set about (\d\.\d) kg, (\d+) N\)', SM, 'what the set with the wiper motor weighs'), winch=one(r'set about (\d\.\d) kg, (\d+) N\)', SM, 'what the wiper winch pulls', 2)),
     screw=dict(loam=screw('settled loam'), bed=screw('dug bed'), damp=screw('damp sand')), lawnTurn=one(r'needs (0\.\d+) N m, twice', SM, 'what a lawn needs to turn the screw'),
-    lift=one(r'one person for every (\d+) kg', '../site/src/pages/why.html', 'how much one person lifts'), today=dict(mass=one(r'launcher_ready_kg = (\d\.\d)', '../site/src/facts.txt', 'the weight of the launcher'), line=one(r'line leaves the launcher about (\d+) cm above', 'report/GrappStar_Report.md', 'how high the line leaves today')),
+    lift=one(r'one person for every (\d+) kg', '../site/src/pages/why.html', 'how much one person lifts'), slip=[round(x / 5 / 9.81, 2) for x in (slip5[1], slip5[0], slip5[2])], drive=one(r'pushed itself with (\d+) to 27 % of its weight', WW, 'what the wheels can give') / 100, cases=dict(all=sum(stuck25.values()), early=helps('Notice slipping early'), scoop=helps('Scoop'), second=helps('Second robot')), stuck=stuck25,
+    today=dict(mass=one(r'launcher_ready_kg = (\d\.\d)', '../site/src/facts.txt', 'the weight of the launcher'), line=one(r'line leaves the launcher about (\d+) cm above', 'report/GrappStar_Report.md', 'how high the line leaves today')),
     second=[round(49 * x) for x in (.1, .2, .35)] if '= [5, 10, 17] N' in read('next_version/system_sum/compare.txt') else sys.exit('DIFFERENT: compare.txt has another second rover'))
 HELP['pass'] = HELP.pop('pass_')
 line_ = 'export const HELP = ' + json.dumps(HELP, separators=(',', ':')).replace('"', "'") + ';'
@@ -181,7 +189,7 @@ NEXT = [
     ('0.8 kg at most', SYS, r'\*\*0\.8 kg at most\*\*'), ('For rovers up to 5 kg in sand', SYS, 'For rovers up to 5 kg on level sand'), ('A line at most 12 cm', SYS, r'\*\*12 cm at most\*\* above the sand'),
     ('55 cm above the ground', ROVER, '55 cm above the ground'), ('at about 27 N, one of 3 kg at 22', ROVER, r'\| 3 kg \| 14 \| 22 \|.*\n\| 5 kg \| 17 \| 27 \|'), ('holds 50 N in dry sand', SYS, r'\*\*50 N\*\* on level dry sand'),
     ('With locked wheels every machine we have or have drawn fails', SYS, 'With dead wheels every machine we have or have drawn fails'), ('with half as much again in reserve', SYS, 'the anchor holds 1.5 times the need'),
-    ('For slowly turning wheels we guess 0.3', SYS, 'for wheels that turn slowly: 0.3 times the weight'), ('anything from 0 to 0.8', SYS, r'judgement \(0 to 0\.8\)'), ('It holds about 30 N, somewhere between 19 and 50', SYS, r'It holds about 30 N \(19 to 50\)'),
+    ('For slowly turning wheels we guess 0.3', SYS, 'for wheels that turn slowly: 0.3 times the weight'), ('anything from 0 to 0.8', SYS, r'judgement \(0 to 0\.8\)'), ('It holds about 30 N, and anything from 0 to 55 is possible', SYS, r'about 30 N\. The whole range is 0 to 55'),
     ('a 10 cm screw', SET, '11.5 x 100 mm'), ('0.45 kg', SYS, r'0\.45 kg \(GUESSED\)'), ('about 21 N, or 31 at 12 volts', SYS, 'The winch then gives 31 instead of 21 N'),
     ('a robot of 2 or 3 kg', SYS, 'For 2 and 3 kg'), ('only about 4 N', SYS, 'Screw in dry sand, 4 N'), ('one printed piece of 119 g, about 140 with coins', ONE, '119 g by the slicer, about 140 g with coins'),
     ('55 N, somewhere between 30 and 90', ONE, 'best guess 55 N, range 30 to 90 N'), ('0.87, 0.62 and 0.39 of the weight', SYS, r'now the winch is the limit \| 0\.87 / 0\.62 / 0\.39'), ('60 to 120 cm to reach its highest pull', ONE, 'between 60 and 120 cm'),
@@ -212,6 +220,16 @@ for words in (f'{hand / 1000:.2f} kg as drawn', f'about {far:g} m far, somewhere
 deep, _, holds = row(read(SHEET), 'Settled soil,** motor, short point'.replace('*', ''), SHEET)[:3]
 for words in (deep.replace(' of 10', ' times out of 10'), holds):
     if words not in page: wrong.append(f'the screw changed in {SHEET}. The page should now say: "{words}"')
+# who really gets stuck: the bars and the words
+whole = re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', open(SITE + '/next.html', encoding='utf8').read().replace('&nbsp;', ' ')))
+rows25 = {k: int(n) for n, k in re.findall(r'<li style="--n:(\d+)" data-k="(\w+)">', open(SITE + '/next.html', encoding='utf8').read())}
+if rows25 != stuck25: wrong.append(f'who gets stuck: page {rows25}, report {stuck25}')
+e, m_ = HELP['cases']['early']
+for words, there in ((f"We read {HELP['cases']['all']} public reports", r'Who has the problem\? 25 robots that got stuck'), ('None of them fits our anchor', r'None of the 25 fits our anchor'), ('40, 104 and 470 kg', r'weigh 40 kg, 104 kg and 470 kg'),
+                     ('5 machines were never recovered', r'5 of the 25 machines were lost for good'), ('Nobody in these reports asks for an anchor that is thrown', 'Nobody in these pages asks for an anchor that is thrown'), (f'would probably have helped in {e} of the 25 cases, and perhaps in {m_} more', None)):
+    if words not in whole: wrong.append('not on the page: ' + words)
+    if there and not re.search(there, read(CA)): wrong.append(f'not in {CA}: {there}')
+if HELP['cases']['scoop'] != [0, 0] or 'A scoop like ours in none.' not in whole: wrong.append(f"the scoop would have helped in {HELP['cases']['scoop']} cases")
 # the table: every box out of the system sum, and its colour
 html = open(SITE + '/next.html', encoding='utf8').read()
 cells = [re.findall(r'<td class="(\w)">([\w.]+)</td>', r) for r in re.findall(r'<tr>(.*?)</tr>', html[html.index('class="fit"'):], re.S)[1:4]]

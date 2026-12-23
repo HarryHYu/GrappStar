@@ -48,6 +48,7 @@ struct Rig {
   bool untilSeg(int n, int dir) { return until([&] { return B.steps == n && B.segDir == dir && S.wDir == dir; }, 120000); }
   // helpers to reach mission states
   bool cockReady() { if (!ok("{\"id\":1,\"cmd\":\"cock\"}")) return false; return waitRest(120000) && B.state == gb::S_IDLE && B.ready(); }
+  void looked() { if (!B.seatedAtCock) ok("{\"id\":7,\"cmd\":\"cal\",\"what\":\"seated\"}"); }   // somebody saw the dart in its place
   bool fire() {
     std::string r = cmd("{\"id\":2,\"cmd\":\"arm\"}"); size_t p = r.find("\"token\":"); if (p == std::string::npos) { printf("    (arm %s)\n", r.c_str()); return false; }
     long tok = atol(r.c_str() + p + 8);
@@ -177,7 +178,7 @@ static void testPersist() {
 static void testProtocolBasics() {
   T("protocol: one reply per command, errors, removed D50 commands");
   Rig R;
-  CHECK(R.cmd("{\"id\":17,\"cmd\":\"ping\"}").find("{\"id\":17,\"ok\":true,\"fw\":\"base-3.0.7\"") == 0, "ping reply: id, ok, fw base-3.0.7");
+  CHECK(R.cmd("{\"id\":17,\"cmd\":\"ping\"}").find("{\"id\":17,\"ok\":true,\"fw\":\"base-3.0.8\"") == 0, "ping reply: id, ok, fw base-3.0.7");
   CHECK(R.cmd("garbage") == "{\"id\":null,\"ok\":false,\"err\":\"BAD_JSON\"}", "bad json");
   std::string longl = "{\"id\":1,\"cmd\":\"ping\",\"x\":\"" + std::string(260, 'a') + "\"}";
   CHECK(R.err(longl) == "TOO_LONG", "line over 256 bytes");
@@ -521,8 +522,8 @@ static void testStoppedFire() {
     R.cmd("{\"id\":4,\"cmd\":\"stop\"}"); R.run(300);
     CHECK(R.B.state == gb::S_IDLE && R.B.phase == gb::PH_COCKED && S.shots == 0 && S.wDir == 0, "stopped: COCKED, no shot");
     CHECK(R.B.takenUp || R.err("{\"id\":5,\"cmd\":\"arm\"}") == "NOT_READY", "with loose line it is not ready");
-    if (part & 1) { R.run(500); Rig Q(false); CHECK(Q.B.phase == gb::PH_COCKED, "kept over a restart"); CHECK(Q.cockReady(), "cock: only what is missing"); CHECK(Q.fire() && S.shots == 1 && S.slackAtShot < 0.003 && !S.collarAtShot, "fire again: a clean shot"); }
-    else { CHECK(R.cockReady(), "cock: only what is missing"); CHECK(R.fire() && S.shots == 1 && S.slackAtShot < 0.003 && !S.collarAtShot, "fire again: a clean shot"); }
+    if (part & 1) { R.run(500); Rig Q(false); CHECK(Q.B.phase == gb::PH_COCKED, "kept over a restart"); CHECK(Q.cockReady(), "cock: only what is missing"); Q.looked(); CHECK(Q.fire() && S.shots == 1 && S.slackAtShot < 0.003 && !S.collarAtShot, "fire again: a clean shot"); }
+    else { CHECK(R.cockReady(), "cock: only what is missing"); R.looked(); CHECK(R.fire() && S.shots == 1 && S.slackAtShot < 0.003 && !S.collarAtShot, "fire again: a clean shot"); }
   }
 }
 
@@ -531,7 +532,7 @@ static void testStoppedFire() {
 static void testStopAtTheRelease() {
   T("stop in the last moment of a fire: drawn, or gone and noticed");
   for (double ms : {30.0, 50.0, 80.0}) {
-    int kept = 0, gone = 0, bad = 0; uint32_t tr = 0; std::string say;
+    int kept = 0, gone = 0, bad = 0, noLook = 0; uint32_t tr = 0; std::string say;
     auto go = [&](Rig& R) { std::string r = R.cmd("{\"id\":2,\"cmd\":\"arm\"}"); long tok = atol(r.c_str() + r.find("\"token\":") + 8);
       R.cmd("{\"id\":3,\"cmd\":\"fire\",\"token\":" + std::to_string(tok) + "}"); };
     { Rig R; S.inertiaMs = ms; CHECK(R.cockReady(), "ready"); uint32_t t = S.t; go(R); R.until([&] { return S.shots == 1; }, 60000); tr = S.t - t; }
@@ -539,7 +540,8 @@ static void testStopAtTheRelease() {
       Rig R; S.inertiaMs = ms; if (!R.cockReady()) { bad++; continue; }
       go(R); R.run(tr - before); if (S.shots) continue;
       R.cmd("{\"id\":4,\"cmd\":\"stop\"}"); R.run(1000);
-      if (S.shots == 0) { kept++; if (!(R.B.state == gb::S_IDLE && R.B.drawn() && R.cockReady() && R.fire() && S.shots == 1)) bad++; continue; }
+      if (S.shots == 0) { kept++; if (!(R.B.state == gb::S_IDLE && R.B.drawn() && R.cockReady())) { bad++; continue; }
+        noLook += R.err("{\"id\":5,\"cmd\":\"arm\"}") == "NOT_SEATED"; R.looked(); if (!(R.fire() && S.shots == 1)) bad++; continue; }
       gone++; bool f = R.B.fault == gb::F_SWITCH_DISAGREE; say = R.lastEvt("FAULT");
       bool blind = R.err("{\"id\":5,\"cmd\":\"clear\"}") == "STILL_PRESENT" && !R.err("{\"id\":6,\"cmd\":\"arm\"}").empty();
       bool look = R.ok("{\"id\":7,\"cmd\":\"cal\",\"what\":\"rest\"}") && R.ok("{\"id\":8,\"cmd\":\"clear\"}") && R.B.phase == gb::PH_REST;
@@ -547,6 +549,7 @@ static void testStopAtTheRelease() {
     }
     char b[160]; snprintf(b, sizeof b, "shaft %g ms: %d times still drawn, %d times gone and noticed, %d wrong", ms, kept, gone, bad);
     printf("    %s %s\n", b, say.c_str()); CHECK(kept > 0 && bad == 0, b);
+    CHECK(noLook > 0, "stopped at full draw: no second shot before somebody has looked (cal seated)");
   }
 }
 

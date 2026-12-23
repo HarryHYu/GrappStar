@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Builds everything that is made from protocols/*.md, schema.json and tools/enter_page.html:
+"""Builds everything that is made from protocols/*.md, schema.json, tools/enter_*.* and the predictions in analyse.py:
 
     protocols/T0..T9.pdf      front: what to do, back: the table to fill in with a pen
     protocols/ALL_SHEETS.pdf  the same in one file, in the order in which the tests are done
     protocols/sketches/*.svg  the sketches for the Markdown pages
     templates/*.csv           empty tables, one for each test, and COLUMNS.md that explains every column
-    enter.html                the page for the phone, with the list of columns inside
+    enter.html                the page for the phone, one file: columns, predictions, sketches and words inside
     the table at the end of every protocols/*.md (below the mark "table to fill in")
 
     kedge/.venv/bin/python testkit/tools/make_sheets.py            (needs reportlab)
@@ -13,6 +13,7 @@
 
 Edit the words in protocols/*.md, the columns in schema.json, the paper tables below. Never edit the files listed above.
 """
+import ast
 import csv
 import json
 import os
@@ -58,7 +59,7 @@ def rows(n, k, first=None, **fixed):
     return out
 
 
-ENDED = "nose up / slid flat / limit / broke / arms not down / never went in"
+ENDED = "nose up / slid out flat / 60 cm / limit / broke / arms not down / never went in"
 STICK_HEAD, TIPPED = ["No.", "Highest number (kg)", "What ended it (circle)", "Film, note"], "tipped over / limit"
 SPRING_COLS = [f"Spring {s}: {w}" for s in (1, 2, 3) for w in ("up", "down", "up")]
 SAMPLES = ["", "", "", ""]
@@ -70,7 +71,7 @@ PAPER = {
         dict(title="B. The clock of the phone", head=["Drop", "Set on the phone (pictures a second)", "Lower edge at the start (cm)", "Mark (cm)", "Pictures from the mark to the floor", "Film"],
              w=[12, 38, 36, 20, 42, 34], h=12, rows=rows(5, 6, c2="100", c3="90")),
         dict(title="C. Mass (g)", head=["What", "1st time", "2nd time", "3rd time", "Note"], w=[52, 28, 28, 28, 46], h=14,
-             rows=rows(3, 5, ["dart, ready to fly, no rope", "dummy", "plain anchor to compare"]))]),
+             rows=rows(3, 5, ["dart, ready to fly, no rope", "dummy", "plough to compare"]))]),
     "T1": dict(same=["Date", "Place", "Soil number (T7)", "Which soil", "Weather"], tables=[
         dict(title="A. One drill in your hand. Did it bite? Seconds? How deep in the end?", head=["Drill, push", "1", "2", "3", "4", "5", "What the tip did"],
              w=[34, 21, 21, 21, 21, 21, 43], h=13.5,
@@ -78,10 +79,11 @@ PAPER = {
                        **{f"c{i}": YN + "\n......... s\n......... mm" for i in range(1, 6)})),
         dict(title="B. The whole dart", head=["No.", "Pull on the rope (g, 0 = slack)", "Went in?", "Seconds", "Depth (mm)", "Crept back (mm)", "What the tips did, film, note"],
              w=[9, 32, 19, 18, 18, 20, 66], h=8.2, rows=rows(20, 7, c2=YN))]),
-    "T2": dict(same=["Date", "Place", "Soil number (T7)", "Which soil", "Anchor (dart / plain)", "Leg (on / off)", "Hook above ground (cm)", "Hook to dart (cm)", "Limit (kg)"], tables=[
-        dict(title="One line for each pull. Copy this page for the other soil and for the plain anchor.",
-             head=["No.", "Drills deep (mm)", "Highest number (kg)", "What ended it (circle)", "Moved (mm)", "Came out by itself?", "Film, note"],
-             w=[9, 19, 24, 42, 18, 22, 48], h=17.5, rows=rows(12, 7, c3=ENDED, c5=YN))]),
+    # back: sections that stand above the table, because you need them while you fill it in. wide: the safety rules take the whole width
+    "T2": dict(back=("Two numbers from every film", "How many, and why"), wide=True, same=["Date", "Place", "Soil number (T7)", "Which soil", "Anchor (dart / plough)", "Leg (on / off)", "Hook above ground (cm)", "Hook to anchor (cm)", "Limit (kg)"], tables=[
+        dict(title="One line for each pull. Copy this page for the other soil and for the plough.",
+             head=["No.", "Drills deep (mm)", "Number 1: highest before 5 cm (kg)", "Number 2: highest up to 60 cm (kg)", "What ended it (circle)", "Moved at the end (mm)", "Dart: came out by itself?", "Film, note"],
+             w=[9, 16, 24, 24, 50, 15, 19, 25], h=12.6, rows=rows(12, 8, c4=ENDED, c6=YN))]),
     "T9": dict(same=["Date", "Place", "Soil number (T7)", "Which soil", "Stick, thickness (mm)", "How deep (mm)"], tables=[
         dict(title="One line for each pull", head=STICK_HEAD, w=[9, 34, 44, 95], h=9.6, rows=rows(10, 4, c2=TIPPED)),
         dict(title="Second soil, or later the same day. Soil number: .........  Which soil: ............................", head=STICK_HEAD, w=[9, 34, 44, 95], h=9.6, rows=rows(10, 4, c2=TIPPED))]),
@@ -120,7 +122,7 @@ PAPER = {
         dict(title="Hooks and wire of each spring, before and after", head=["Spring 1", "Spring 2", "Spring 3"], w=[60.7, 60.7, 60.6], h=48, rows=[["", "", ""]])]),
 }
 # which columns of schema.json have no place of their own on the paper (they go into the note, or the page fills them)
-NOT_ON_PAPER = {"nr", "film", "note", "left_out", "why_left_out", "odd_ok", "row_id"}
+NOT_ON_PAPER = {"nr", "film", "note", "left_out", "why_left_out", "odd_ok", "row_id", "who", "entered", "asked", "changed"}
 
 
 # ------------------------------------------------------------------------------------------------ the words
@@ -178,27 +180,31 @@ def inline(s):
     return s.replace("`", "")
 
 
+def section(d, name, st):
+    from reportlab.platypus import Paragraph
+    out = [Paragraph(name, st["h"])]
+    for x in d["sections"][name]:
+        m = re.match(r"(\d+)\. (.*)", x)
+        out.append(Paragraph(inline(m.group(2)), st["num"], bulletText=m.group(1) + ".") if m else Paragraph(inline(x.lstrip("- ")), st["item"], bulletText="\u2022"))
+    return out
+
+
 def front(d, tid, st):
     from reportlab.lib import colors
     from reportlab.lib.units import mm
     from reportlab.platypus import Paragraph, Spacer, Table, TableStyle
-
-    def sect(name):
-        out = [Paragraph(name, st["h"])]
-        for x in d["sections"][name]:
-            m = re.match(r"(\d+)\. (.*)", x)
-            out.append(Paragraph(inline(m.group(2)), st["num"], bulletText=m.group(1) + ".") if m else Paragraph(inline(x.lstrip("- ")), st["item"], bulletText="\u2022"))
-        return out
+    sect = lambda name: section(d, name, st)
     flat = [("VALIGN", (0, 0), (-1, -1), "TOP"), ("LEFTPADDING", (0, 0), (-1, -1), 0), ("RIGHTPADDING", (0, 0), (-1, -1), 0),
             ("TOPPADDING", (0, 0), (-1, -1), 0), ("BOTTOMPADDING", (0, 0), (-1, -1), 0)]
     s = [Paragraph(inline(d["title"]), st["title"]), Paragraph("<b>Why:</b> " + inline(d["why"]), st["body"]), Spacer(1, 1.5 * mm)]
     now = Table([[Paragraph("<b>Can you do it now?</b> " + inline(d["now"]), st["body"])]], colWidths=[182 * mm])
     now.setStyle(TableStyle([("BOX", (0, 0), (-1, -1), 0.8, colors.black), ("TOPPADDING", (0, 0), (-1, -1), 3), ("BOTTOMPADDING", (0, 0), (-1, -1), 3)]))
-    top = Table([[sect("You need") + sect("Safety"), sketches.flowable(tid)]], colWidths=[93 * mm, 89 * mm])
+    p = PAPER[tid]
+    top = Table([[sect("You need") + ([] if "wide" in p else sect("Safety")), sketches.flowable(tid)]], colWidths=[93 * mm, 89 * mm])
     top.setStyle(TableStyle(flat + [("LEFTPADDING", (1, 0), (1, 0), 3 * mm), ("TOPPADDING", (1, 0), (1, 0), 4 * mm)]))
-    low = Table([[sect("How many, and why") + sect("Photos and film"), sect("What spoils it") + sect("Stop when")]], colWidths=[93 * mm, 89 * mm], hAlign="LEFT")
+    low = Table([[sect("What spoils it"), sect("Photos and film") + sect("Stop when")] if "back" in p else [sect("How many, and why") + sect("Photos and film"), sect("What spoils it") + sect("Stop when")]], colWidths=[93 * mm, 89 * mm], hAlign="LEFT")
     low.setStyle(TableStyle(flat + [("RIGHTPADDING", (0, 0), (0, 0), 5 * mm), ("TOPPADDING", (0, 0), (-1, -1), 7)]))
-    return s + [now, Spacer(1, 1.5 * mm), top] + sect("Do it") + [low]
+    return s + [now, Spacer(1, 1.5 * mm), top] + (sect("Safety") if "wide" in p else []) + sect("Do it") + [low]
 
 
 def back(d, tid, st):
@@ -214,6 +220,8 @@ def back(d, tid, st):
                   rowHeights=[10.5 * mm] * (len(cells) // n))
         t.setStyle(TableStyle([("GRID", (0, 0), (-1, -1), 0.5, colors.black), ("VALIGN", (0, 0), (-1, -1), "TOP"), ("TOPPADDING", (0, 0), (-1, -1), 1.5), ("LEFTPADDING", (0, 0), (-1, -1), 3)]))
         out += [t, Spacer(1, 1 * mm)]
+    for name in p.get("back", ()):
+        out += section(d, name, st)
     for t in p["tables"]:
         br = lambda c: Paragraph(inline(c).replace("\n", "<br/>"), st["cell"])
         data = [[Paragraph(inline(h), st["head"]) for h in t["head"]]] + [[br(c) for c in r] for r in t["rows"]]
@@ -266,7 +274,7 @@ def templates(sc):
             doc.append("| `part` | Which part of the test | | " + ", ".join(f"`{a}` {b.lower() if not b.startswith('A ') else b}" for a, b in t["parts"]) + " |")
         for c in t["columns"]:
             if c["type"] == "hidden":
-                what, ok = ("the page writes this by itself", "leave empty")
+                what, ok = ((c["label"] + ", the page writes this by itself") if c["label"] else "the page writes this by itself", "leave empty")
             else:
                 what = c["label"] + (f" (only for {', '.join(c['parts'])})" if c.get("parts") else "")
                 ok = ", ".join(f"`{a}`" + (f" {b}" if a != b else "") for a, b in c["choices"]) if c["type"] == "pick" else \
@@ -277,11 +285,38 @@ def templates(sc):
     open(os.path.join(d, "COLUMNS.md"), "w", encoding="utf-8").write("\n".join(doc) + "\n")
 
 
+def predictions():
+    """What the models say, read out of analyse.py without running it, so that phone and laptop can never promise different things."""
+    want = {"G", "MODEL", "R_CORE", "R_FULL", "LINE_MM2", "SOIL", "WRONG", "STICK_WRONG", "BITE", "FIRST_MM", "CLEAR"}
+    out, tree = {}, ast.parse(open(os.path.join(KIT, "analyse.py"), encoding="utf-8").read())
+    for a in (n for n in tree.body if isinstance(n, ast.Assign)):
+        names = [x.id for x in (a.targets[0].elts if isinstance(a.targets[0], ast.Tuple) else a.targets)]
+        if want & set(names):
+            v = eval(compile(ast.Expression(a.value), "analyse.py", "eval"), {"__builtins__": {}, "dict": dict})
+            out.update({k: x for k, x in zip(names, v if len(names) > 1 else [v]) if k in want})
+    assert set(out) == want, want - set(out)
+    out["BITE"] = {f"{a}|{b}": v for (a, b), v in out["BITE"].items()}
+    out["T3_ORDER"] = [p[0] for p in mixed_positions()]
+    return out
+
+
+def enter_html(sc):
+    """enter.html: one file without any request to the outside. The frame and the look stand in enter_page.html, the sums in enter_sums.js,
+    the steps and questions in enter_words.js, the screens in enter_app.js. The list of columns, the predictions, the sketches and the words of
+    the sheets come from schema.json, analyse.py, sketches.py and protocols/*.md."""
+    js = lambda v: json.dumps(v, separators=(",", ":"), ensure_ascii=True).replace("</", "<\\/")
+    src = lambda n: open(os.path.join(HERE, n), encoding="utf-8").read().rstrip("\n")
+    page = src("enter_page.html") + "\n"
+    words = {t["id"]: read_md(os.path.join(KIT, "protocols", t["file"] + ".md"))[0] for t in sc["tests"]}
+    for mark, text in (("/*SCHEMA*/null", js(sc)), ("/*PREDICTIONS*/null", js(predictions())), ("/*SKETCHES*/null", js({t["id"]: sketches.svg(t["id"]) for t in sc["tests"]})),
+                       ("/*WORDS*/null", js(words)), ("/*SUMS*/", src("enter_sums.js")), ("/*GUIDE*/", src("enter_words.js")), ("/*APP*/", src("enter_app.js"))):
+        assert page.count(mark) == 1, mark
+        page = page.replace(mark, text)
+    return page
+
+
 def enter_page(sc):
-    page = open(os.path.join(HERE, "enter_page.html"), encoding="utf-8").read()
-    js = json.dumps(sc, separators=(",", ":"), ensure_ascii=True).replace("</", "<\\/")
-    assert page.count("/*SCHEMA*/null") == 1
-    open(os.path.join(KIT, "enter.html"), "w", encoding="utf-8").write(page.replace("/*SCHEMA*/null", js))
+    open(os.path.join(KIT, "enter.html"), "w", encoding="utf-8").write(enter_html(sc))
 
 
 def main():

@@ -8,7 +8,7 @@ The winch pulls the line in and also has to let it go in an instant when the dar
 
 | File | Material | What is on it | Settings | Time, weight |
 |---|---|---|---|---|
-| 3a_frame_and_crank.3mf | PLA | A = the hand crank; B = the frame with three walls | 0.2 mm, 100 % infill, no support | 6 h, 200 g |
+| 3a_frame_and_crank.3mf | PLA | A = the hand crank; B = the frame with three walls | 0.2 mm, 100 % infill, no support | 5 h 50 min, 196 g |
 | 3b_winch_try.3mf | PLA | A = the round bearing plate; B = the collar with six teeth; C = the drum; D = the shaft with the coarse screw | 0.2 mm, 100 % infill, no support, brim 5 mm | 4 h 15 min, 151 g |
 | 3c_soft_fingers.3mf | TPU | A = the soft rubbing fingers (x2) | 0.2 mm, 100 % infill, no support | 30 min, 5 g |
 | 3d_winch_final.3mf | PPA-CF | A = the round bearing plate; B = the collar with six teeth; C = the drum; D = the winch gear (for stage 5); E = the shaft with the coarse screw | 0.2 mm, 100 % infill, no support, brim 5 mm | 6 h 55 min, 179 g |
@@ -22,18 +22,18 @@ Print 3a, 3b and 3c first and do all the tests with them. 3a and 3c are final pa
 ## You need as well
 
 - 3 screws M3 x 8. No brass insert.
-- The line of the dart (braided, about 1 mm thick), 6 m or more.
+- The line of the dart (braided, about 1 mm thick): 9 m, the length it has later in the machine (6 m do for these tests).
 - A piece of board about 18 mm thick, 30 cm or longer, and 2 wood screws 3 mm thick and 20 to 30 mm long (or strong string through the two holes, tied round the board).
 - A kitchen scale and two small bags with rice or coins, one weighing 30 g and one 120 g.
-- A full 2 litre bottle, a thick glove, vaseline. Tools: the key or screwdriver for the M3 screw, one for the wood screws, scissors.
+- A full 2 litre bottle, a thick glove, vaseline, sticky tape, some heavy books. Tools: the key or screwdriver for the M3 screw, one for the wood screws, scissors.
 
 ## Put it together
 
-1. The two soft fingers (1) onto the front wall inside the frame (2), 1 screw through the foot of each, straight into the plastic. They look the same and are the same.
+1. The two soft fingers (1) onto the front wall inside the frame (2), 1 screw through the foot of each, straight into the plastic. They look the same and are the same. One will rub on the rim of the drum, the other on the outside of the collar: they stop both from turning by themselves. A finger does not get to the screws everywhere: stick them on the key with a dab of vaseline.
 2. Push the end of the line from the groove of the drum (3) through the small hole into its big hole. Tie a thick knot (a figure of eight, twice) and pull it back until it sits in its pocket. Nothing may stick into the big hole.
-3. A thin film of vaseline on the screw and on the round parts of the shaft. None on the soft fingers and where they rub: they need the friction.
-4. Hold the drum in the wide space of the frame, its six teeth towards the narrow space, and the collar (4) in the narrow space, teeth to teeth.
-5. Push the shaft (5) in from the wide side, six sided end first: through the drum, then turn it so that the collar climbs onto the coarse screw, then through both walls until the six sided end sticks out on the other side.
+3. A thin film of vaseline on the coarse screw, on the ring at the end of that screw where the collar will stop, and on the round parts of the shaft. **That ring matters: dry, the collar can jam against it under a hard pull and the drum does not come free again.** None on the soft fingers and where they rub: they need the friction.
+4. Hold the drum and the collar (4) side by side in the WIDE space of the frame, teeth to teeth: the drum next to the wall with the big round opening, the collar on the side where the crank will be. (The narrow space between the other two walls stays empty.)
+5. Push the shaft (5) in through the big round opening, six sided end first: through the drum, then turn it so that the collar climbs onto the coarse screw, then through both walls until the six sided end sticks out on the other side.
 6. Round bearing plate (6) over the thick end of the shaft, its small peg into the hole in the wall, 1 screw M3 x 8 straight into the plastic. Stop when the head touches.
 7. Hand crank (7) onto the six sided end. Turn it slowly: nothing may scrape.
 
@@ -60,7 +60,7 @@ Wind 5 m of line on with the crank, holding the line lightly tight with the glov
 
 ![The line leaves the TOP of the drum and runs over the board.](bench.jpg "90 mm")
 
-Lay the board flat on the table and screw the frame with its front wall to the end of the board: 2 wood screws through the two holes in the front wall. The side with the crank must be level with the side of the board and of the table, so that the crank can swing past them. Weigh the board down with books. Lead the line over the far end of the board (stick a piece of tape on the edge) and tie it to the full 2 litre bottle on the floor. Lift it 20 cm with the crank and let it down again slowly, three times. No cracking, no jumping teeth, the frame does not bend. **Keep your feet away from under the bottle and never let the crank go while the bottle hangs: it spins back.** (Later the motor holds it.)
+**Keep your feet away from under the bottle and never let the crank go while the bottle hangs: it spins back.** (Later the motor holds it.) Lay the board flat on the table and screw the frame with its front wall to the end of the board: 2 wood screws through the two holes in the front wall. The side with the crank must be level with the side of the board and of the table, so that the crank can swing past them. Weigh the board down with books. Lead the line over the far end of the board (stick a piece of tape on the edge) and tie it to the full 2 litre bottle on the floor. Lift it 20 cm with the crank and let it down again slowly, three times. No cracking, no jumping teeth, the frame does not bend. **Then the most important one, ten times:** lift the bottle a little, put it down so that the line is loose, turn the crank clockwise by about a seventh of a turn, and spin the drum with a finger. It must turn freely every time. It stays locked: more vaseline on the coarse screw and on the ring at its end.
 
 ## Send back
 
@@ -72,6 +72,7 @@ Lay the board flat on the table and screw the frame with its front wall to the e
 | 2  after a jerk | tidy / loose loops |
 | 3  5 m wound on | tidy / jumps over the rim |
 | 4  2 kg up and down | yes / what happened |
+| 4  drum free again after each lift | 10 of 10 / how often not |
 | Anything too tight or too loose |  |
 
-**Passed** when all lines are good. A photo of the drum with the line on it helps. (The free drum should start to turn at about 59 g.)
+**Passed** when all lines are good. A photo of the drum with the line on it helps. (The free drum should start to turn at about 60 g.)

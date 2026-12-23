@@ -1,4 +1,4 @@
-# GrappStar base station firmware (base-3.0.7)
+# GrappStar base station firmware (base-3.0.8)
 
 This is the program for the computer board in the base (ESP32-S3 DevKitC: a black board as long as a finger, with two USB
 sockets side by side). It runs the one wiper motor that draws the launcher, fires it and winds the line in, and it reads the
@@ -30,8 +30,8 @@ parts D54). It has passed its tests on a computer; it has not run a real base ye
 
 | Do | You should see | If not |
 |---|---|---|
-| Tools > Serial Monitor, line ending "Newline", tap RST | a line with `"evt":"BOOT"`, `"fw":"base-3.0.7"`, `"phase":"REST"`, then lines starting `{"tel":` running by ten times a second | nothing at all: wrong socket, or "USB CDC On Boot" was not Enabled. `"phase":"COCKED"`: the wire on pin 21 is off; the base takes that for a drawn launcher, on purpose |
-| type `{"id":1,"cmd":"ping"}`, Enter | `{"id":1,"ok":true,"fw":"base-3.0.7",...}` between the other lines (untick Autoscroll to read) | line ending is not "Newline". `BAD_JSON`: a typing mistake, use straight quotes |
+| Tools > Serial Monitor, line ending "Newline", tap RST | a line with `"evt":"BOOT"`, `"fw":"base-3.0.8"`, `"phase":"REST"`, then lines starting `{"tel":` running by ten times a second | nothing at all: wrong socket, or "USB CDC On Boot" was not Enabled. `"phase":"COCKED"`: the wire on pin 21 is off; the base takes that for a drawn launcher, on purpose |
+| type `{"id":1,"cmd":"ping"}`, Enter | `{"id":1,"ok":true,"fw":"base-3.0.8",...}` between the other lines (untick Autoscroll to read) | line ending is not "Newline". `BAD_JSON`: a typing mistake, use straight quotes |
 | look at `"sw"` | `{"H":1,"S":1}`: both contacts closed | |
 | pull the wire off pin 21, put it back | `H` goes away and comes back | wrong pin: count again from the print on the board |
 | the same with pin 41 | `S` goes and comes back | the same |
@@ -122,6 +122,6 @@ at every point, and random commands with broken contacts and wrong gears. Look f
 - Any doubt about the launcher counts as "drawn". After a power cut nothing moves by itself.
 - The motor stops when: the current is too high, the shaft stands still, a contact does not come when it must, the battery sags,
   the Jetson has been silent for 2.5 s, or the board itself hangs.
-- The 20 A fuse plug in the motor's battery wire is the real emergency switch: pull it and the motor is dead while the computers
+- The yellow plug (XT60) in the motor's battery wire, the one with the 3 m string, is the real emergency switch: pull it and the motor is dead while the computers
   stay on. It is the only plug you may pull with the battery in.
 - The pull is limited: 50 N at most, less when the dart is close (PROTOCOL.md section 2).

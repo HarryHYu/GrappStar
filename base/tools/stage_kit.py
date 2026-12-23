@@ -179,6 +179,16 @@ def write_plate(plate, out):
 
 
 # ------------------------------------------------------------------------------------------------ checks
+def _stays(s, c, z, layer):
+    """A patch that starts in the air is real if the shape goes on above it. Wedges start with an edge as thin as a hair: the size of the first patch says
+    nothing (D67: two of them slipped under a limit of 0.15 mm2). Alone and gone after three layers: a crumb, no line of the nozzle is that small."""
+    if c.area() > 0.15:
+        return True
+    up = s.slice(z + 3 * layer)
+    near = c.offset(0.5)
+    return any(q.area() > 0.1 for q in up.decompose() if (q ^ near).area() > 0.01)
+
+
 def print_checks(it, layer=LAYER, max_step=None):
     """Layer checks in the print pose. Returns dict(islands, overhang_mm2, voids, shells, watertight, size, grams...)."""
     from tools.audit import print_check
@@ -201,11 +211,11 @@ def print_checks(it, layer=LAYER, max_step=None):
         if prev is not None and not cs.is_empty():
             over = cs - prev.offset(layer * 1.05)               # more than 45 deg beyond the layer below
             a = over.area()
-            if a > 0.05:
+            if a > 0.002:
                 worst = max(worst, a)
                 for c in cs.decompose():
-                    if c.area() > 0.15 and (c ^ prev).area() < 1e-3:
-                        isl.append((round(z, 2), round(c.area(), 1)))
+                    if c.area() > 0.003 and (c ^ prev).area() < 1e-3 and _stays(s, c, z, layer):
+                        isl.append((round(z, 2), round(c.area(), 2)))
         prev = cs
     r["islands"] = isl
     r["overhang_layer_mm2"] = round(worst, 1)
@@ -466,7 +476,7 @@ def sheet(fn, title, blocks):
     cap = ParagraphStyle("cap", fontName=reg, fontSize=9.5, leading=12.5, spaceAfter=6)
 
     def esc(t):
-        t = pack.clean(t).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+        t = pack.clean(t).replace("`", "").replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
         return re.sub(r"\*\*(.+?)\*\*", rf'<font name="{bold}">\1</font>', t)
     el = [Paragraph(esc(title), st["H1"])]
     hold = []
@@ -491,7 +501,8 @@ def sheet(fn, title, blocks):
             x = [Table([[pack.pdf_image(q[0], w) for q in b[1]], [Paragraph(esc(q[1]), cap) for q in b[1]]], colWidths=[(w + 2) * mm] * n,
                        style=TableStyle([("LEFTPADDING", (0, 0), (-1, -1), 1), ("RIGHTPADDING", (0, 0), (-1, -1), 3), ("VALIGN", (0, 0), (-1, -1), "TOP"), ("NOSPLIT", (0, 0), (-1, -1))]))]
         elif k == "t":
-            x = [tbl(b[1], b[2], 9.5), Spacer(1, 7)]
+            rows = [[c.replace("**", "").replace("`", "") if isinstance(c, str) else c for c in row] for row in b[1]]     # no marks in cells
+            x = [tbl(rows, b[2], 9.5), Spacer(1, 7)]
         elif k == "box":
             x = [Table([[Paragraph(esc(b[1]), st["B"])]], colWidths=[174 * mm], style=TableStyle([("BOX", (0, 0), (-1, -1), 1.2, colors.black),
                  ("LEFTPADDING", (0, 0), (-1, -1), 6), ("BOTTOMPADDING", (0, 0), (-1, -1), 5)])), Spacer(1, 7)]

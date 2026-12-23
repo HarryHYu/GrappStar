@@ -2,7 +2,7 @@
 
 The stages (tools/stages.py) stay the way to TEST the machine step by step. This makes the same parts in the fewest files:
 
-  hand     the launcher and its winch in PLA, drawn with the hand crank: no motor needed (one spring at most)
+  hand     the launcher and its winch in PLA, drawn with the hand crank: no motor needed (no springs on the plain moving parts: D64)
   soft     the bumpers and rubbing fingers in TPU
   drive    motor stand, gears, electronics box
   motor    cover, disc, ring, check sheet: drawn from guesses, only after the photos of the motor
@@ -248,11 +248,11 @@ AFTER = ("motor_cover", "motor_disc", "motor_puck", "check_sheet")      # follow
 DRIVE = ("motor_plate", "drum_coupler", "drum_shaft", "motor_shaft", "motor_pinion", "winch_bracket", "winch_idler", "winch_idler_bar", "winch_gear", "lever",
          "frame_ebay", "frame_ebay_lid", "frame_ebay_esp_clamp")             # not needed while the launcher is drawn by hand
 # set: (file name, material, brim, words about it)
-SETS = dict(hand=("1_launcher_by_hand_PLA", "PLA", True, "The launcher and its winch, drawn with the hand crank. No motor, no wires. ONE spring at most in this plastic."),
+SETS = dict(hand=("1_launcher_by_hand_PLA", "PLA", True, "The launcher and its winch, drawn with the hand crank. No motor, no wires. For all tests WITHOUT springs."),
             soft=("2_launcher_soft_parts_TPU", "TPU", False, "The rubber parts. They stay for good."),
             drive=("3_launcher_motor_side_PLA", "PLA", True, "Motor stand, gears and electronics box. Goes on when the launcher works by hand. The box can wait until last."),
             motor=("4_launcher_after_motor_photos_PLA", "PLA", False, "These touch your own motor, or help you to try it. Wait for the photos of the motor, then you get this file again."),
-            strong=("5_launcher_strong_parts_PPACF", "PPA-CF", True, "Only the parts that carry the force, once more in the strong black plastic. After the PLA ones fit. Two and three springs need these."),
+            strong=("5_launcher_strong_parts_PPACF", "PPA-CF", True, "Only the parts that carry the force, once more in the strong black plastic. After the PLA ones fit and turn well. They go in before the first spring."),
             motor_strong=("6_motor_strong_parts_PPACF", "PPA-CF", False, "The three parts on your motor, once more in the strong black plastic. After the photos, and after the plain ones have passed the motor test."))
 TRIES = dict(hand=32, soft=4, drive=60, motor=8, strong=48, motor_strong=4)
 
@@ -364,9 +364,9 @@ def make(only=None):
 
 # ------------------------------------------------------------------------------------------------ one sheet per set, without the plate codes of the stages
 PLAIN = [("The numbers are used in the steps; the letters below only show where each part lies on its plate.", "The numbers are used in the steps."),
-         ("| 1 (right) | PLA (4f) |", "| 1 (right) | plain plastic (PLA) |"), ("| 2 | PPA-CF (4h) |", "| 2 | the strong black parts |"),
+         ("| 1 (right) | PPA-CF (4h) |", "| 1 (right) | the strong black parts |"), ("| 2 | PPA-CF (4h) |", "| 2 | the strong black parts |"),
          ("| 3, if you have a third one | PPA-CF (4h) |", "| 3, if you have a third one | the strong black parts |"),
-         ("Stages 1 to 4 are passed, and the final parts are in the machine: 2e, 3d and 4h, all in PPA-CF.", "The launcher works by hand and the motor has passed its own test. For two or three springs the strong black parts must be in as well; for one spring the plain ones do."),
+         ("Stages 1 to 4 are passed, and the final parts are in the machine: 2e, 3d and 4h, all in PPA-CF.", "The launcher works by hand and the motor has passed its own test. The strong black parts must be in before any spring goes on."),
          ("The winch and the hand crank from stage 3.", "The winch and the hand crank from part A."), ("the winch from stage 3", "the winch from part A"),
          ("Iron at about 220 C for PLA, 280 C for PPA-CF", "Iron at about 220 C for PLA, 280 C for the black parts"),
          ("the small gear from stage 2", "the small gear from part A"), ("(as in stage 2)", "(as in part A)"), ("from stage 4", "from the first sheet"), ("Winch gear from stage 3", "Winch gear"),
@@ -407,17 +407,22 @@ def howto():
     from cad.parts import hardware as HW
     from spec import params as P
     res = json.load(open(os.path.join(OUT, "sets.json")))
+    f = os.path.join(OUT, "ready", "ready.json")
+    ready = json.load(open(f)) if os.path.exists(f) else {}
     by, tot = HW.by_stage(P), HW.totals(P)
     pic = lambda f: os.path.join(OUT, "pictures", f.replace(".3mf", ".jpg"))
     for g in GUIDES:
         n = [r for k in g["sets"] for r in res[k]]
-        md = [f"# {g['title']}", "", g["about"], "", "| File | Plastic | Settings | Time | Weight |", "|---|---|---|---|---|"]
+        md = [f"# {g['title']}", "", g["about"], "", "**Print the files in the folder \"ready\":** they open in Bambu Studio with every setting inside. The sheet HOW_TO_OPEN_AND_PRINT shows how.", "",
+              "| File | Plastic | Time | Weight |", "|---|---|---|---|"]
         for r in n:
-            md.append(f"| {r['file'].replace('.3mf', '')} | {r['material']} | 0.2 mm layers, 100 % infill, no supports{', brim 8 mm' if r['brim'] else ''} | {r['time_h']:.0f} h | {r['grams']:.0f} g |")
+            b = ready.get(r["file"], r)                       # what the real Bambu Studio says, else the old slicer
+            m = 5 * round(b["time_h"] * 12)
+            md.append(f"| {r['file'].replace('.3mf', '')} | {r['material']} | {m // 60} h {m % 60:02d} | {b['grams']:.0f} g |")
         ns, ni = (sum(by[k][w] for k, *_ in g["stages"]) for w in ("screws", "inserts"))
         md += ["", f"Count first: **{ns} screws M3 x 8 and {ni} brass inserts** for this sheet. (The whole launcher with its motor side: {tot['screws']} screws, {tot['inserts'] - HW.COUPON_INSERTS} inserts.)", "",
                "Do not scale or turn anything. If one part comes out bad, print only that one again: delete the others in the slicer.", ""]
-        w = 74 if len(n) % 4 == 3 else 80                    # seven pictures: two on the first page, five on the second
+        w = 74 if len(n) % 4 == 3 else 75                    # seven pictures: two on the first page, five on the second
         for i in range(0, len(n), 2):
             two = n[i:i + 2]
             md += ["| " + " | ".join(f"![]({pic(r['file'])} \"{w} mm\")" for r in two) + " |", "|" + "---|" * len(two), "| " + " | ".join(r["file"].replace(".3mf", "") for r in two) + " |", ""]

@@ -20,14 +20,17 @@ export class Post {
 float coc(float d){ float z = uL.z*uL.w/(uL.w-d*(uL.w-uL.z)); return clamp(uL.y*(z-uL.x)/z, -uMax, uMax); }
 void main(){ vec3 c = vec3(0.); float w = 0., k = 0., m = 0.; for (int i=0;i<4;i++){ vec2 e = (vec2(i&1, i>>1)-.5)*uT; vec3 s = min(texture(tC, vU+e).rgb, vec3(40.)); float q = coc(texture(tD, vU+e).r); float a = 1./(1.+max(s.r,max(s.g,s.b))); c += s*a; w += a; if (abs(q) > m) { m = abs(q); k = q; } }
  o = vec4(c/w, k); }`, { tC: U(null), tD: U(null), uT: U(new Vector2()), uL: U(new Vector4()), uMax: U(24) });
-    this.mBokeh = mat(`uniform sampler2D tC; uniform vec2 uT; uniform float uMax, uN; uniform vec2 uMove;
+    this.mBokeh = mat(`uniform sampler2D tC; uniform vec2 uT; uniform float uMax, uN; uniform vec2 uMove; uniform vec4 uRun, uRunR;
 float ign(vec2 p){ return fract(52.9829189*fract(dot(p, vec2(.06711056,.00583715)))); }
 void main(){ vec4 c0 = texture(tC, vU); vec3 acc = c0.rgb; float wt = 1., mine = abs(c0.a), near = 0.; float a = ign(gl_FragCoord.xy)*6.2831853;
  for (int i=0;i<64;i++){ if (float(i) >= uN) break; float r = sqrt((float(i)+.5)/uN), t = float(i)*2.39996323+a; vec2 e = vec2(cos(t), sin(t))*r*uMax; vec4 s = texture(tC, vU+e*uT); float d = r*uMax, q = abs(s.a);
   if (s.a > c0.a) q = min(q, mine*2.); float w = smoothstep(d-1.2, d+1.2, q); float hot = 1.+.35*min(6., max(0., dot(s.rgb, vec3(.33))-1.2)); acc += mix(acc/wt, s.rgb, w)*mix(1., hot, w); wt += mix(1., hot, w); if (s.a < 0.) near = max(near, w*smoothstep(1., 3., q)); }
  float al = max(smoothstep(.6, 2.2, mine), near); vec3 col = acc/wt; float far = smoothstep(1.0, 3.5, c0.a);                          // the camera swings with the dart: what is far behind runs
  if (far > 0. && dot(uMove, uMove) > 1e-8) { vec3 m = vec3(0.); float w = 0.; for (int i=0;i<14;i++){ vec4 s = texture(tC, vU+uMove*((float(i)+fract(a))/14.-.5)); float k = smoothstep(.6, 2.5, s.a)+1e-3; m += s.rgb*k; w += k; } col = mix(col, m/w, far); al = max(al, far); }
- o = vec4(col, al); }`, { tC: U(null), uT: U(new Vector2()), uMax: U(24), uN: U(36), uMove: U(new Vector2()) });
+ if (uRunR.x > 0.) { vec2 k = vec2(uRunR.y, 1.), q = (vU-uRun.xy)*k, d = uRun.zw*k; float h = clamp(dot(q, d)/max(dot(d, d), 1e-9), -1., 1.);                       // the flying dart: its light is spread along the way it goes while the shutter is open
+  if (length(q-d*h) < uRunR.x) { vec3 hit = vec3(0.), bk = vec3(0.); float n = 0.; for (int i=0;i<18;i++){ vec4 s = texture(tC, vU+uRun.zw*((float(i)+fract(a))/9.-1.)); float on = 1.-step(uRunR.w, abs(s.a-uRunR.z)); hit += s.rgb*on; bk += s.rgb*(1.-on); n += on; }
+   if (n > 0.) { vec3 b = abs(c0.a-uRunR.z) < uRunR.w ? (n < 18. ? bk/(18.-n) : hit/n) : col; col = hit/18.+b*(1.-n/18.); al = 1.; } } }
+ o = vec4(col, al); }`, { tC: U(null), uT: U(new Vector2()), uMax: U(24), uN: U(36), uMove: U(new Vector2()), uRun: U(new Vector4()), uRunR: U(new Vector4()) });
     this.mBDown = mat(`uniform sampler2D tC; uniform vec2 uT; uniform float uFirst; vec3 g(vec2 e){ vec3 c = texture(tC, vU+e*uT).rgb; if (uFirst > .5){ float l = max(c.r,max(c.g,c.b)); c *= smoothstep(.85, 2.6, l); c = min(c, vec3(14.)); } return c; }
 void main(){ vec3 s = g(vec2(0.))*.125; s += (g(vec2(-1.,-1.))+g(vec2(1.,-1.))+g(vec2(-1.,1.))+g(vec2(1.,1.)))*.125; s += (g(vec2(-2.,0.))+g(vec2(2.,0.))+g(vec2(0.,-2.))+g(vec2(0.,2.)))*.0625; s += (g(vec2(-2.,-2.))+g(vec2(2.,-2.))+g(vec2(-2.,2.))+g(vec2(2.,2.)))*.03125; o = vec4(s, 1.); }`, { tC: U(null), uT: U(new Vector2()), uFirst: U(0) });
     this.mBUp = mat(`uniform sampler2D tC, tB; uniform vec2 uT; void main(){ vec3 s = vec3(0.); for (int y=-1;y<=1;y++) for (int x=-1;x<=1;x++) s += texture(tC, vU+vec2(x,y)*uT*1.1).rgb*float((2-abs(x))*(2-abs(y)))/16.; o = vec4(texture(tB, vU).rgb+s*.86, 1.); }`, { tC: U(null), tB: U(null), uT: U(new Vector2()) });
@@ -38,7 +41,7 @@ vec3 agx(vec3 c){ c = mat3(.842479062253094,.0423282422610123,.0423756549057051,
  float l = dot(c, vec3(.2126,.7152,.0722)); c = max(c, 0.); c = pow(c, vec3(1.24))*1.04; c = mix(vec3(dot(c, vec3(.2126,.7152,.0722))), c, uSat);
  return mat3(1.19687900512017,-.0528968517574562,-.0529716355144438,-.0980208811401368,1.15190312990417,-.0980434501171241,-.0990297440797205,-.0989611768448433,1.15107367264116)*c; }
 float h(vec2 p){ vec3 q = fract(vec3(p.xyx)*.1031); q += dot(q, q.yzx+33.33); return fract((q.x+q.y)*q.z); }
-void main(){ vec3 c = texture(tC, vU).rgb; if (uDof > .5) { vec4 d = texture(tDof, vU); c = mix(c, d.rgb, d.a); }
+void main(){ vec3 c = texture(tC, vU).rgb; if (uDof > .5) { vec2 e = uT*1.5; vec4 d = (texture(tDof, vU+e)+texture(tDof, vU-e)+texture(tDof, vU+vec2(e.x,-e.y))+texture(tDof, vU+vec2(-e.x,e.y)))*.25; c = mix(c, d.rgb, d.a); }
  c += texture(tB, vU).rgb*uBloom; vec2 q = (vU-.5)*vec2(1.12, 1.); float r2 = dot(q,q); c *= mix(1., 1./(1.+r2*1.6)/(1.+r2*1.6)*1.0, uVig);
  c = agx(c*uExp*uTint); float l = dot(c, vec3(.2126,.7152,.0722)); c = mix(c, c*vec3(.985,1.0,1.02), 1.-smoothstep(0., .45, l));
  float g = h(gl_FragCoord.xy+fract(uTime)*vec2(97.,61.))+h(gl_FragCoord.xy*1.7+fract(uTime*1.3)*vec2(37.,17.))-1.; c += g*uGrain*(1.-.6*l); o = vec4(clamp(c*uFade, 0., 1.), 1.); }`,

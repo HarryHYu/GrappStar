@@ -42,25 +42,46 @@ function soilTextures(renderer, size) {
 // where the ground is trodden and bare, how high it lies: the same for grid, crumbs, grass and cut
 const FIELD = /* glsl */`
 #define LEVEL .44
-uniform sampler2D uH, uNA; uniform vec4 uMound[2]; uniform vec4 uScuff; uniform vec4 uCut; uniform float uCutOn;
+uniform sampler2D uH, uNA; uniform vec4 uMound[2]; uniform vec4 uScuff, uBed; uniform float uBedW; uniform vec4 uCut; uniform float uCutOn; uniform vec4 uRov; uniform float uHill, uLines;
 float lane(vec2 p){ float w = .42+.10*sin(p.x*1.7+.6)+.07*sin(p.x*4.3+p.y*2.)+.05*sin(p.x*9.1); float d = abs(p.y+.11)-w; d = max(d, max(-p.x-1.0, p.x-8.2)); return d; }     // below 0: bare soil
-float swell(vec2 p){ float d = clamp(lane(p)*1.6, 0., 1.); return .0022*(sin(p.x*7.+p.y*3.)+sin(p.y*11.-p.x*2.3))*(1.-d)*0. + d*(.018*sin(p.x*1.9+1.)*sin(p.y*2.3)+.03*d) + .10*sin(p.x*.23)*sin(p.y*.31+1.)*smoothstep(2., 9., abs(p.y)); }
-float mound(vec2 p){ float m = 0.; for (int i=0;i<2;i++){ vec4 q = uMound[i]; float r = length((p-q.xy)*vec2(1.,1.15))/max(q.z, 1e-4); m += q.w*exp(-r*r*1.6)*(1.-.55*exp(-r*r*14.)); } return m; }
+float swell(vec2 p){ float d = clamp(lane(p)*1.6, 0., 1.); return .0022*(sin(p.x*7.+p.y*3.)+sin(p.y*11.-p.x*2.3))*(1.-d)*0. + d*(.018*sin(p.x*1.9+1.)*sin(p.y*2.3)+.03*d) + .10*sin(p.x*.23)*sin(p.y*.31+1.)*smoothstep(2., 9., abs(p.y)) - uHill*(.55*smoothstep(1.1, 3.2, abs(p.y+.07)-.05*sin(p.x*1.3))+.10*max(abs(p.y)-3., 0.)); }                                                        // uHill: the bank of the pull shot, it falls away at both sides
+float mound(vec2 p){ float m = 0.; for (int i=0;i<2;i++){ vec4 q = uMound[i]; float r = length((p-q.xy)*vec2(1.,1.15))/max(q.z, 1e-4); m += q.w*exp(-r*r*1.6)*(1.-.55*exp(-r*r*14.)); }
+  if (uBedW > 0.) { vec2 a = uBed.zw-uBed.xy, d = p-uBed.xy; float e = length(d-a*clamp(dot(d,a)/dot(a,a), 0., 1.)); m += uBedW*(.0010+.0050*smoothstep(.005,.017,e))*(1.-smoothstep(.017,.044,e)); }          // the dart has settled a little: soil lies against its belly
+  return m; }
+// what the rover's wheels do to the ground. uRov: how far it has come (m), on, how deep it has dug itself in. Three wheels on each side; each cuts its own round hole and, when it rolls, a rut
+float track(vec2 p, out float e){ e = abs(abs(p.y+.068)-.208); float a = max(-.268-p.x, p.x-.092-uRov.x), b = 1.; if (uRov.x < .17) { a = 1.; for (int i=0;i<3;i++) { float x = -.268+.18*float(i); a = min(a, max(x-p.x, p.x-x-uRov.x)); } } a = max(a, 0.); return a < .0719 ? .072-sqrt(.005184-a*a) : 1.; }
+float dig(vec2 p){ if (uRov.y < .5 || p.x < -.80 || p.x > uRov.x+.50 || abs(p.y+.068) > .36) return 0.; float e, w = track(p, e);
+  float loose = smoothstep(-.56,-.38,p.x)*smoothstep(.34,.20,p.x)*uRov.z, b = clamp(textureLod(uH, p*1.1, 2.).r*2.2-.45, 0., 1.);
+  float h = loose*(.012*smoothstep(.13,.05,e)+.030*smoothstep(.062,.034,e)*(.55+.9*b))+(w < 1. ? .0075*(1.-smoothstep(.0,.06,w))*smoothstep(.060,.034,e)*(.5+.9*b) : 0.);        // soil thrown up beside the wheels
+  h += loose*.030*smoothstep(-.34,-.40,p.x)*smoothstep(-.60,-.43,p.x)*smoothstep(.075,.02,e)*(.6+.8*b);                                                              // and a heap behind them
+  return mix(h, min(h, w-.0015), smoothstep(.0335,.0265,e)); }
+float fresh(vec2 p){ if (uRov.y < .5 || abs(p.y+.068) > .36 || p.x < -.8 || p.x > uRov.x+.5) return 0.; float e, w = track(p, e); return clamp(smoothstep(-.60,-.42,p.x)*smoothstep(.34,.20,p.x)*uRov.z*smoothstep(.10,.04,e)+(w < 1. ? smoothstep(.05,.02,e)*(1.-smoothstep(.0,.06,w)) : 0.), 0., 1.); }
+float wheels(vec2 p){ if (uRov.y < .5) return 1.; vec2 q = vec2(p.x-uRov.x, abs(p.y+.068)-.208); q.x -= clamp(floor((q.x+.268)/.18+.5), 0., 2.)*.18-.268; return mix(.30, 1., smoothstep(.55, 1.5, length(q/vec2(.046, .034)))); }        // no sky under a wheel
 float scuff(vec2 p){ float u = clamp((p.x-uScuff.x)/max(uScuff.y-uScuff.x, 1e-4), 0., 1.); float d = length(vec2(p.x-mix(uScuff.x, uScuff.y, u), (p.y-uScuff.z-.004*sin(p.x*40.)))); return uScuff.w*smoothstep(.022, .006, d); }
+float bedded(vec2 p){ if (uBedW <= 0.) return 0.; vec2 a = uBed.zw-uBed.xy, d = p-uBed.xy; return uBedW*(1.-smoothstep(.010,.024,length(d-a*clamp(dot(d,a)/dot(a,a), 0., 1.)))); }
+float relief(vec2 p){ return swell(p)+mound(p)+dig(p); }
 float crumb(vec2 p, float lod){ return textureLod(uH, p/${TILE}, lod).r; }
-float ground(vec2 p, float lod){ float s = scuff(p); return swell(p)+(crumb(p, lod)-LEVEL)*.0125*(1.-.6*s)-.004*s+mound(p); }
+float ground(vec2 p, float lod){ float s = scuff(p); return swell(p)+(crumb(p, lod)-LEVEL)*.0125*(1.-.6*s)*(1.-.8*bedded(p))-.0012*s+mound(p)+dig(p); }
 `;
 
 const N = 64;                                                              // cells along one side of a ring (a multiple of 8, or the rings do not close)
 const CHUNK = 1;                                                           // grass and stones come in strips of 1 m, so that only those in view are drawn
 
+// the same height as in FIELD, without crumbs, for the camera
+export function fieldHeight(x, z) {
+  const S = Math.sin, w = .42 + .10 * S(x * 1.7 + .6) + .07 * S(x * 4.3 + z * 2) + .05 * S(x * 9.1), lane = Math.max(Math.abs(z + .11) - w, Math.max(-x - 1, x - 8.2)), d = Math.min(1, Math.max(0, lane * 1.6));
+  let e = Math.min(1, Math.max(0, (Math.abs(z) - 2) / 7)); e = e * e * (3 - 2 * e); return d * (.018 * S(x * 1.9 + 1) * S(z * 2.3) + .03 * d) + .10 * S(x * .23) * S(z * .31 + 1) * e;
+}
+
+let RX = 5, RZ = 0;                                                       // where the dart comes to rest
 export class World {
-  constructor(stage, data) {
+  constructor(stage, data, rest) {
+    RX = rest.x; RZ = rest.z;
     this.stage = stage; const S = this.shared = stage.shared;
     this.group = new Group();
     this.soil = soilTextures(stage.renderer, stage.phone || stage.opts.smallSoil ? 1024 : 2048);
-    const F = this.f = { uH: U(this.soil.h.texture), uNA: U(this.soil.n.texture), uMound: U([new Vector4(0, 0, .03, 0), new Vector4(0, 0, .03, 0)]), uScuff: U(new Vector4(0, 0, 0, 0)), uCut: U(new Vector4(0, 0, 0, 0)), uCutOn: U(0) };
-    this.ground(); this.section(); this.stones(); this.grass(); this.chips(); this.dust();
+    const F = this.f = { uH: U(this.soil.h.texture), uNA: U(this.soil.n.texture), uMound: U([new Vector4(0, 0, .03, 0), new Vector4(0, 0, .03, 0)]), uScuff: U(new Vector4(0, 0, 0, 0)), uCut: U(new Vector4(0, 0, 0, 0)), uCutOn: U(0), uBed: U(new Vector4(5.985, 0, 6.125, -.0075)), uBedW: U(0), uRov: U(new Vector4()), uHill: U(0), uLines: U(0) };
+    this.ground(); this.stakes(); this.section(); this.stones(); this.clods(); this.grass(); this.chips(); this.dust();
     this.density = 1;
   }
 
@@ -83,18 +104,19 @@ void main(){ vec2 p = vW.xz; if (p.x > uIn.x && p.x < uIn.z && p.y > uIn.y && p.
   if (uCutOn > .5 && dot(vW, uCut.xyz) > uCut.w) discard;
   vec3 v = cameraPosition-vW; float dist = length(v); v /= dist; float ln = lane(p), wild = smoothstep(-.05, .20, ln+.10*(vn2(p*9.)-.5));
   vec4 a = texture(uNA, p/${TILE}), b = texture(uNA, mat2(.8,.6,-.6,.8)*p/${TILE}*2.63+.37), h = texture(uH, p/${TILE});
-  float e = .004*max(1., dist*1.5); vec2 g = vec2(swell(p-vec2(e,0.))+mound(p-vec2(e,0.))-swell(p+vec2(e,0.))-mound(p+vec2(e,0.)), swell(p-vec2(0.,e))+mound(p-vec2(0.,e))-swell(p+vec2(0.,e))-mound(p+vec2(0.,e)))/(2.*e);
+  float e = .004*max(1., dist*1.5); vec2 g = vec2(relief(p-vec2(e,0.))-relief(p+vec2(e,0.)), relief(p-vec2(0.,e))-relief(p+vec2(0.,e)))/(2.*e);
   float sc = scuff(p); vec2 d1 = (a.xy*2.-1.)*(1.-.65*sc), d2 = (b.xy*2.-1.)*.8*(1.-smoothstep(1.2, 5., dist)); float near = 1.-smoothstep(1.5, 9., dist);
   float px = length(fwidth(p))*1000.; vec2 gr = vec2(vn2(p*2400.), vn2(p*2400.+31.))-.5; 
   vec3 n = normalize(vec3(d1.x*.72+d2.x*.6+g.x+gr.x*.45*(1.-smoothstep(.15,.6,px)), 1., d1.y*.72+d2.y*.6+g.y+gr.y*.45*(1.-smoothstep(.15,.6,px))));
   float ao = mix(1., a.b*a.b, .9)*mix(1., b.b, .35), macro = fbm2(p*1.7), id = h.g;
-  vec3 wet = vec3(.040,.0235,.0125), dry = vec3(.165,.108,.062); float dr = clamp(.18+.55*(h.r-.35)+.45*(macro-.45)+.35*(id-.5)+.22*(b.a-.4), 0., 1.);
+  vec3 wet = vec3(.040,.0250,.0150), dry = vec3(.172,.120,.078); float dr = clamp(.18+.55*(h.r-.35)+.45*(macro-.45)+.35*(id-.5)+.22*(b.a-.4), 0., 1.);
   vec3 alb = mix(wet, dry, dr); alb *= (.80+.40*vn2(p*900.))*(.66+.68*id)*mix(.55, 1.15, a.b*a.b); alb *= .84+.32*texture(uH, mat2(.8,.6,-.6,.8)*p/${TILE}*2.63+.37).g; alb = mix(alb, vec3(.21,.165,.115), step(.955, id)*step(.45,h.r)*.8);           // a few pale stones and dry crumbs
-  alb = mix(alb, wet*1.05, sc*.75); float mo = clamp(mound(p)*90., 0., 1.); alb = mix(alb, wet*1.35, mo*.75);
+  alb = mix(alb, wet*1.05, sc*.75); float mo = clamp(mound(p)*90., 0., 1.); alb = mix(alb, wet*1.35, max(mo*.75, fresh(p)*.55));
   float straw = vn2(vec2(dot(p,vec2(.7,.7))*60., dot(p,vec2(-.7,.7))*600.)); alb = mix(alb, vec3(.33,.25,.12), smoothstep(.90,.97,straw)*(.25+.6*wild)*(1.-smoothstep(.4,1.6,px)));
-  vec3 turf = mix(vec3(.042,.052,.013), vec3(.105,.092,.030), fbm2(p*vec2(.9,1.3)+4.)); turf *= .55+.9*fbm2(p*vec2(14.,30.)); turf *= mix(1., .7+.6*vn2(p*vec2(3.,.7)), smoothstep(3.,12.,dist));
+  vec3 turf = mix(vec3(.030,.058,.011), vec3(.082,.108,.026), fbm2(p*vec2(.9,1.3)+4.)); turf *= .55+.9*fbm2(p*vec2(14.,30.)); turf *= mix(1., .7+.6*vn2(p*vec2(3.,.7)), smoothstep(3.,12.,dist)); { float w = smoothstep(2.5, 9., dist), big = fbm2(p*vec2(.21,.34)+7.); turf = mix(turf, mix(vec3(.085,.088,.026), vec3(.030,.050,.014), smoothstep(.36,.62,big)), w*.62); turf *= mix(1., .62+.76*vn2(p*vec2(.35,2.1)+3.), w); }         // far off the field lies in patches
   alb = mix(alb, turf, wild*mix(.72, 1., smoothstep(1., 5., dist))); n = normalize(mix(n, vec3(0.,1.,0.), wild*smoothstep(1.,7.,dist)*.7));
-  vec3 ng = normalize(vec3(g.x, 1., g.y)); float body = bodyAO(vW, ng); ao *= body*mix(1., .55, wild*near);
+  if (uLines > .5) { float m = p.x-.105, k = floor(m+.5), w = max(px*.0007, .001), q = abs(m-k)+.010*(vn2(vec2(p.y*22., k))-.5); float chalk = (1.-smoothstep(.017-w, .017+w, q))*step(.5, k)*step(k, 4.5)*smoothstep(.30, .55, abs(p.y+.11))*(1.-smoothstep(7., 7.4, abs(p.y+.11))); chalk *= .55+.6*smoothstep(.25, .6, vn2(p*55.)+.4*vn2(p*13.)); alb = mix(alb, vec3(.62,.61,.56), clamp(chalk, 0., 1.)*.92); }         // a chalk line for every metre
+  vec3 ng = normalize(vec3(g.x, 1., g.y)); float body = bodyAO(vW, ng)*wheels(p); ao *= body*mix(1., .55, wild*near);
   float vis = sunVis(vW, n);
   float hs = smoothstep(-.45, .55, dot(n, uSunDir)-uSunDir.y*.4);                                                                 // crumbs throw small shadows on each other
   vec3 c = shade(vW, n, ng, v, alb, .86-.10*(1.-dr), 0., vec3(.006), ao, ng, vis*mix(1., hs*mix(.45,1.,a.b), .62), 0.);
@@ -102,6 +124,17 @@ void main(){ vec2 p = vW.xz; if (p.x > uIn.x && p.x < uIn.z && p.y > uIn.y && p.
   o = vec4(haze(c, vW), 1.); }` }));
       m.frustumCulled = false; m.userData.own = own; m.userData.ground = true; this.rings.push(m); this.group.add(m);
     }
+  }
+  // four wooden stakes beside the way, one for every metre from the launcher
+  stakes() {
+    const P = [], N = [], w = .008, box = (x, z, y0, y1) => { const c = [[-w, -w], [w, -w], [w, w], [-w, w]], n = [[0, 0, -1], [1, 0, 0], [0, 0, 1], [-1, 0, 0]];
+      for (let i = 0; i < 4; i++) { const p = c[i], q = c[(i + 1) % 4], v = [[p, y0], [q, y0], [q, y1], [p, y0], [q, y1], [p, y1]]; for (const [e, y] of v) { P.push(x + e[0], y, z + e[1]); N.push(...n[i]); } } for (const i of [0, 2, 1, 0, 3, 2]) { P.push(x + c[i][0], y1, z + c[i][1]); N.push(0, 1, 0); } };
+    this.stakeAt = [1, 2, 3, 4].map(m => new Vector3(.105 + m, .215 + fieldHeight(.105 + m, -.47), -.47)); for (const a of this.stakeAt) box(a.x, a.z, a.y - .30, a.y);
+    const g = new BufferGeometry(); g.setAttribute('position', new BufferAttribute(new Float32Array(P), 3)); g.setAttribute('normal', new BufferAttribute(new Float32Array(N), 3));
+    const vs = 'out vec3 vW, vN; void main(){ vW = position; vN = normal; gl_Position = projectionMatrix*viewMatrix*vec4(position, 1.); }';
+    const m = this.stakeMesh = new Mesh(g, new ShaderMaterial({ glslVersion: GLSL3, side: DoubleSide, uniforms: { ...this.shared }, vertexShader: vs, fragmentShader: `precision highp float; precision highp sampler2D; in vec3 vW, vN; layout(location=0) out vec4 o; ${NOISE}${LIGHT}${FOG}
+void main(){ vec3 v = normalize(cameraPosition-vW), n = normalize(vN); float g = vn2(vec2((vW.x+vW.z)*900., vW.y*24.)); vec3 alb = mix(vec3(.30,.215,.125), vec3(.46,.35,.22), g); alb = mix(alb, vec3(.80,.19,.035), step(.172, vW.y)); alb *= mix(.35, 1., smoothstep(.02,.09,vW.y));
+  o = vec4(haze(shade(vW, n, n, v, alb, .7, 0., vec3(.04), 1., n, sunVis(vW, n), 0.), vW), 1.); }` })); m.userData.depth = new ShaderMaterial({ glslVersion: GLSL3, vertexShader: vs, fragmentShader: 'precision highp float; out vec4 o; void main(){ o = vec4(1.); }' }); m.visible = false; this.group.add(m);
   }
   centre(x, z) {
     let prev = null;
@@ -125,12 +158,13 @@ void main(){ float top = ground(vW.xz, 1.); if (vW.y > top) discard; float d = t
   float near = uAugA.w*smoothstep(.034, .010, r)*step(-.01, s)*smoothstep(L+.02, L-.01, s);
   vec3 n = normalize(vec3((a.xy*2.-1.)*.85+(b.xy*2.-1.)*.35, 1.)); 
   float layer = d+.010*(vn2(vec2(q.x*22., 3.))-.5)+.02*(vn2(vec2(q.x*5., 1.))-.5);
-  vec3 topc = vec3(.052,.030,.0155), sub = vec3(.150,.088,.043), deep = vec3(.105,.068,.040); vec3 alb = mix(topc, sub, smoothstep(.050, .105, layer)); alb = mix(alb, deep, smoothstep(.16, .30, layer));
-  alb *= .65+.7*h.r*.9+.35*(h.g-.5); alb *= .7+.6*h.g;
+  float dryEdge = .0205+.0055*vn2(vec2(q.x*34., 5.))+.0028*vn2(vec2(q.x*120., 7.)), wetK = smoothstep(dryEdge-.0012, dryEdge+.0022, d);                                       // the sun has dried the first two centimetres
+  vec3 topc = mix(vec3(.215,.150,.097), vec3(.098,.058,.033), wetK), sub = vec3(.170,.102,.054), deep = vec3(.150,.098,.060); vec3 alb = mix(topc, sub, smoothstep(.060, .110, layer)); alb = mix(alb, deep, smoothstep(.16, .30, layer));
+  alb *= 1.-.45*wetK*smoothstep(.010, .0, d-dryEdge); alb *= .62+.85*h.r*.9+.35*(h.g-.5); alb *= .7+.6*h.g;
   float root = smoothstep(.90,.99, vn2(vec2(q.x*520.+9.*vn2(vec2(q.y*38.,1.)), q.y*20.)))*smoothstep(.075, .0, d+.05*vn2(vec2(q.x*31.,4.))); alb = mix(alb, vec3(.21,.155,.085), root*.75);
-  float ao = a.b*a.b*mix(1., .35, hole)*mix(.55, 1., smoothstep(.0, .012, d)); alb = mix(alb, topc*1.25, near*.8); 
-  vec3 k = (envAt(normalize(n+vec3(0.,.5,0.)), 1.)*2.1+uSunCol*.17*clamp(dot(n, normalize(vec3(-.5,.75,.55))), 0., 1.))*alb*ao;
-  k += envAt(reflect(-v, n), .7)*.018*ao; k *= mix(1., .20, smoothstep(.09, .45, d)); k += uSunCol*alb*.6*smoothstep(.004, .0, d);
+  float ao = a.b*a.b*mix(1., .35, hole)*mix(.55, 1., smoothstep(.0, .012, d)); alb = mix(alb, vec3(.125,.076,.044), near*.7); 
+  vec3 k = (envAt(normalize(n+vec3(0.,.5,0.)), 1.)*2.5+uSunCol*.40*clamp(dot(n, normalize(vec3(-.55,.75,.45))), 0., 1.))*alb*ao;
+  k += envAt(reflect(-v, n), .7)*.018*ao; k *= mix(1., .20, smoothstep(.12, .45, d)); k += uSunCol*alb*.6*smoothstep(.004, .0, d);
   o = vec4(haze(k, vW), 1.); }` }));
     this.cutMesh.frustumCulled = false; this.cutMesh.visible = false; this.group.add(this.cutMesh);
   }
@@ -160,8 +194,8 @@ void main(){ float top = ground(vW.xz, 1.); if (vW.y > top) discard; float d = t
     for (let i = 0; i < p.count; i++) { const k = key(i); if (!nn.has(k)) nn.set(k, new Vector3()); nn.get(k).add(_v.fromBufferAttribute(q, i)); } for (let i = 0; i < p.count; i++) { _v.copy(nn.get(key(i))).normalize(); q.setXYZ(i, _v.x, _v.y, _v.z); }
     g.deleteAttribute('uv');
     const R = rand(11), list = [];
-    for (let i = 0; i < 3400; i++) {
-      const at = R(), x = at < .42 ? 6.05 + (R() + R() - 1) * .95 : at < .62 ? (R() + R() - 1) * .95 : -1.2 + R() * 9.6, z = -.09 + (R() + R() - 1) * .62, big = R(); const s = .0016 + .0052 * big * big * big * big + (big > .985 ? .006 * R() : 0);
+    for (let i = 0; i < 1500; i++) {
+      const at = R(), x = at < .42 ? RX + (R() + R() - 1) * .95 : at < .62 ? (R() + R() - 1) * .95 : -1.2 + R() * 9.6, z = -.09 + (R() + R() - 1) * .62, big = R(); const s = .0016 + .0052 * big * big * big * big + (big > .985 ? .006 * R() : 0);
       if (this.keep(x, z, s)) continue; list.push({ x, z, s: i % 9 ? s * .85 : s, a: R() * 6.28, b: R(), c: i % 9 ? .7 + .3 * R() : .5 * R(), r: -s });
     }
     const V = `in vec4 iA, iB; vec3 put(vec3 q, out mat2 M){ float c = cos(iB.x), s = sin(iB.x); M = mat2(c, s, -s, c); q.xz = M*q.xz; return iA.xyz+q*iA.w; }`;
@@ -169,19 +203,44 @@ void main(){ float top = ground(vW.xz, 1.); if (vW.y > top) discard; float d = t
       vertexShader: `precision highp float; precision highp sampler2D; out vec3 vW, vN, vO; out float vS; ${FIELD} ${V} void main(){ mat2 M; vec3 w = put(position, M); w.y += ground(iA.xz, 4.)-iA.w*.12; vN = normal; vN.xz = M*vN.xz; vW = w; vO = position+iB.y*9.; vS = iB.z; gl_Position = projectionMatrix*viewMatrix*vec4(w, 1.); }`,
       fragmentShader: `precision highp float; precision highp sampler2D; in vec3 vW, vN, vO; in float vS; layout(location=0) out vec4 o; uniform vec4 uCut; uniform float uCutOn; ${NOISE}${LIGHT}${FOG}
 void main(){ if (uCutOn > .5 && dot(vW, uCut.xyz) > uCut.w) discard; vec3 v = normalize(cameraPosition-vW), ng = normalize(vN); float a = fbm3(vO*2.3), b = vn3(vO*14.);
- vec3 n = normalize(ng+(vec3(vn3(vO*6.),vn3(vO*6.+9.),vn3(vO*6.+19.))-.5)*.5); vec3 alb = mix(vec3(.085,.066,.048), vec3(.21,.18,.145), a)*(.8+.4*b); alb = mix(alb, mix(vec3(.075,.046,.026), vec3(.150,.098,.056), a*.6+(vS-.7)*1.4), step(.62, vS)); alb = mix(alb, vec3(.07,.045,.026), smoothstep(.1,-.5,ng.y)*.8);
+ vec3 n = normalize(ng+(vec3(vn3(vO*6.),vn3(vO*6.+9.),vn3(vO*6.+19.))-.5)*.5); vec3 alb = mix(vec3(.066,.050,.036), vec3(.125,.103,.079), a)*(.8+.4*b); alb = mix(alb, mix(vec3(.075,.046,.026), vec3(.150,.098,.056), a*.6+(vS-.7)*1.4), step(.62, vS)); alb = mix(alb, vec3(.07,.045,.026), smoothstep(.1,-.5,ng.y)*.8);
  float ao = smoothstep(-.75, .5, ng.y)*.85+.15; vec3 c = shade(vW, n, ng, v, alb, .72, 0., vec3(.035), ao*bodyAO(vW, ng), ng, sunVis(vW, ng), 0.); o = vec4(haze(c, vW), 1.); }` });
     const depth = new ShaderMaterial({ glslVersion: GLSL3, uniforms: this.f, vertexShader: `precision highp float; precision highp sampler2D; ${FIELD} ${V} void main(){ mat2 M; vec3 w = put(position, M); w.y += ground(iA.xz, 4.)-iA.w*.12; gl_Position = projectionMatrix*viewMatrix*vec4(w, 1.); }`, fragmentShader: 'precision highp float; out vec4 o; void main(){ o = vec4(1.); }' });
     this.stoneMeshes = this.scatter(g, this.stoneM, depth, list);
   }
+  // clods with flat broken faces, some half sunk, thick round the dart and the rover: four shapes, each the hull of a dozen random points
+  clods() {
+    const shape = seed => { const R = rand(seed), P = []; for (let i = 0; i < 13; i++) { const z = 1 - 2 * (i + .5) / 13 + .1 * (R() - .5), a = i * 2.4 + R() * .9, r = Math.sqrt(Math.max(0, 1 - z * z)), k = .72 + .5 * R(); P.push(new Vector3(r * Math.cos(a) * k, z * k * .74, r * Math.sin(a) * k * .86)); }
+      const out = [], a = new Vector3(), b = new Vector3(), n = new Vector3(); for (let i = 0; i < 13; i++) for (let j = i + 1; j < 13; j++) for (let k = j + 1; k < 13; k++) { n.crossVectors(a.subVectors(P[j], P[i]), b.subVectors(P[k], P[i])); const d = P.map((q, m) => m === i || m === j || m === k ? 0 : a.subVectors(q, P[i]).dot(n)); const up = d.some(x => x > 1e-9), dn = d.some(x => x < -1e-9); if (up && dn) continue; for (const q of up ? [i, k, j] : [i, j, k]) out.push(P[q].x, P[q].y, P[q].z); }
+      const g = new BufferGeometry(); g.setAttribute('position', new BufferAttribute(new Float32Array(out), 3)); g.setIndex([...Array(out.length / 3).keys()]); return g; };
+    const R = rand(4711), lists = [[], [], [], []], bed = this.f.uBed.value;
+    const put = (x, z, s, sunk) => lists[Math.floor(R() * 4)].push({ x, z, s, a: R() * 6.28, b: R(), c: sunk, d: R(), r: -s });
+    for (let i = 0; i < 2700; i++) {
+      const rover = i % 5 < 2, w = rover ? .62 : .58, r = Math.pow(R(), .62) * w, t = R() * 6.283, x = rover ? -.06 + 1.25 * r * Math.cos(t) : RX + 1.15 * r * Math.cos(t), z = rover ? -.02 + r * Math.sin(t) : RZ + r * Math.sin(t), big = R(), s = .0019 + .0062 * big ** 5;
+      if (this.laneJ(x, z) > .10 || this.track(x, z) || (Math.abs(x - RX) < .13 && Math.abs(z - RZ) < .030 + s)) continue; put(x, z, s, R() < .45 || s > .0055 ? .32 + .45 * R() : .15 * R());
+    }
+    for (let i = 0; i < 260; i++) { const x = .6 + R() * 7, z = -.11 + (R() + R() - 1) * .5, s = .0022 + .0055 * R() ** 5; if (this.laneJ(x, z) < .05 && !this.track(x, z)) put(x, z, s, .3 * R()); }             // some on the way
+    for (let i = 0; i < 46; i++) { const u = R(), side = i % 2 ? 1 : -1, s = .0024 + .0040 * R() * R(); put(bed.x + (bed.z - bed.x) * u, bed.y + (bed.w - bed.y) * u + side * (.0225 + s + .012 * R() * R()), s, .1); }                       // against the belly of the dart
+    const V = `in vec4 iA, iB; vec3 put(vec3 q, out mat3 M){ float c = cos(iB.x), s = sin(iB.x), u = (iB.w-.5)*1.1, v = (iB.y-.5)*1.1; M = mat3(c,0.,s, 0.,1.,0., -s,0.,c)*mat3(1.,0.,0., 0.,cos(u),sin(u), 0.,-sin(u),cos(u))*mat3(cos(v),sin(v),0., -sin(v),cos(v),0., 0.,0.,1.); vec3 w = M*q*iA.w; w += vec3(iA.x, ground(iA.xz, 2.)+iA.w*(.42-.75*iB.z), iA.z); return w; }`;
+    const mat = new ShaderMaterial({ glslVersion: GLSL3, uniforms: { ...this.shared, ...this.f },
+      vertexShader: `precision highp float; precision highp sampler2D; out vec3 vW, vO; out float vH, vK; ${FIELD} ${V} void main(){ mat3 M; vec3 w = put(position, M); vW = w; vO = position*iA.w*1000.+iB.y*40.; vH = (w.y-ground(iA.xz, 2.))/iA.w; vK = iB.w; gl_Position = projectionMatrix*viewMatrix*vec4(w, 1.); }`,
+      fragmentShader: `precision highp float; precision highp sampler2D; in vec3 vW, vO; in float vH, vK; layout(location=0) out vec4 o; uniform vec4 uCut; uniform float uCutOn; ${NOISE}${LIGHT}${FOG}
+void main(){ if (uCutOn > .5 && dot(vW, uCut.xyz) > uCut.w) discard; vec3 v = normalize(cameraPosition-vW), ng = normalize(cross(dFdx(vW), dFdy(vW))); if (dot(ng, v) < 0.) ng = -ng;
+ float px = length(fwidth(vO)), a = vn3(vO*.42), b = vn3(vO*1.7), c0 = vn3(vO*4.5); vec3 r = vec3(vn3(vO*1.1+7.), vn3(vO*1.1+17.), vn3(vO*1.1+27.))-.5, f = vec3(c0, vn3(vO*4.5+5.), vn3(vO*4.5+11.))-.5; vec3 n = normalize(ng+r*.75*(1.-smoothstep(1., 4., px))+f*.55*(1.-smoothstep(.25, 1., px)));
+ vec3 alb = mix(vec3(.046,.029,.0175), vec3(.128,.086,.054), clamp(.26+.45*vK+.5*(a-.5)+.22*n.y, 0., 1.))*(.62+.76*b); float ao = mix(.22, 1., smoothstep(-.15, .75, vH))*(.75+.25*c0);
+ vec3 c = shade(vW, n, ng, v, alb, .88, 0., vec3(.006), ao*bodyAO(vW, ng), normalize(ng+vec3(0.,.6,0.)), sunVis(vW, ng), 0.); o = vec4(haze(c, vW), 1.); }` });
+    const depth = new ShaderMaterial({ glslVersion: GLSL3, uniforms: this.f, vertexShader: `precision highp float; precision highp sampler2D; ${FIELD} ${V} void main(){ mat3 M; gl_Position = projectionMatrix*viewMatrix*vec4(put(position, M), 1.); }`, fragmentShader: 'precision highp float; out vec4 o; void main(){ o = vec4(1.); }' });
+    this.clodM = mat; this.clodMeshes = lists.flatMap((l, i) => this.scatter(shape(31 + i), mat, depth, l));
+  }
+  track(x, z) { return x > -.42 && x < 3.1 && Math.abs(Math.abs(z + .068) - .208) < .036; }                              // where the wheels stand and roll
   // where dart and base stand nothing may stick through them
-  keep(x, z, s) { const inn = (a, b, c, d) => x > a && x < b && z > c && z < d; return inn(-.24, .08, -.22, .11) || (s > .003 && (inn(5.85, 6.4, -.25, .12) || inn(3.5, 6.4, -.25, .15) && s > .0045)); }
+  keep(x, z, s) { const inn = (a, b, c, d) => x > a && x < b && z > c && z < d; return (s > .003 && this.track(x, z)) || (s > .003 && (inn(RX - .22, RX + .35, RZ - .24, RZ + .13) || inn(RX - 2.5, RX + .35, RZ - .25, RZ + .16) && s > .0045)); }
 
   grass() {
     const tuft = (blades, seg, seed, wide = 1) => {
       const R = rand(seed), p = [], a = [], idx = [];
       for (let b = 0; b < blades; b++) {
-        const az = R() * 6.283, r = Math.sqrt(R()) * .55 * wide, h = .45 + .55 * R(), lean = .25 + .75 * R() * R(), w = .020 + .016 * R(), s0 = R(), base = p.length / 3, la = az + (R() - .5) * 1.4, tw = R() * 3;
+        const az = R() * 6.283, r = Math.sqrt(R()) * .55 * wide, h = .45 + .55 * R(), lean = .38 + .62 * R() * R(), w = .020 + .016 * R(), s0 = R(), base = p.length / 3, la = az + (R() - .5) * 1.4, tw = R() * 3;
         for (let i = 0; i <= seg; i++) { const t = i / seg, bend = lean * t * t * .9; for (const e of i === seg ? [0] : [-1, 1]) {
           const cx = Math.cos(az) * r * .4 + Math.cos(la) * bend, cz = Math.sin(az) * r * .4 + Math.sin(la) * bend, y = h * (t - .22 * lean * t * t * t); const ww = w * (1 - t * t * .85) * e;
           p.push(cx - Math.sin(la + tw * t * .4) * ww, y, cz + Math.cos(la + tw * t * .4) * ww); a.push(t, s0, la, e); } }
@@ -190,32 +249,33 @@ void main(){ if (uCutOn > .5 && dot(vW, uCut.xyz) > uCut.w) discard; vec3 v = no
       const g = new BufferGeometry(); g.setAttribute('position', new BufferAttribute(new Float32Array(p), 3)); g.setAttribute('aB', new BufferAttribute(new Float32Array(a), 4)); g.setIndex(idx); return g;
     };
     const FB = FIELD;
-    const V = `precision highp float; precision highp sampler2D; in vec4 iA, iB, aB; uniform float uTime; ${FB}
-vec3 put(out vec3 nn){ float c = cos(iB.x), s = sin(iB.x); mat2 M = mat2(c, s, -s, c); vec3 q = position*vec3(iA.w, iA.w*(.75+.6*iB.y), iA.w); q.xz = M*q.xz; float t = aB.x, wd = sin(uTime*1.3+iA.x*2.1+iA.z*1.3)*.5+sin(uTime*2.9+iA.x*5.+aB.y*6.)*.25; q.x += wd*t*t*iA.w*.06; q.z += wd*t*t*iA.w*.03;
+    const V = `precision highp float; precision highp sampler2D; in vec4 iA, iB, aB; uniform float uTime, uEyeK; uniform vec4 uEye; ${FB}
+vec3 put(out vec3 nn){ float c = cos(iB.x), s = sin(iB.x); mat2 M = mat2(c, s, -s, c); vec2 ea = uEye.zw-uEye.xy, ed = iA.xz-uEye.xy; float eh = clamp(dot(ed, ea)/max(dot(ea, ea), 1e-6), 0., 1.), room = mix(1., smoothstep(.04+.05*eh, .13+.12*eh, length(ed-ea*eh)), uEyeK); vec3 q = position*vec3(iA.w, iA.w*(.75+.6*iB.y), iA.w)*room; q.xz = M*q.xz; float t = aB.x, wd = sin(uTime*1.3+iA.x*2.1+iA.z*1.3)*.5+sin(uTime*2.9+iA.x*5.+aB.y*6.)*.25; q.x += wd*t*t*iA.w*.06; q.z += wd*t*t*iA.w*.03;
   vec2 L = M*vec2(cos(aB.z), sin(aB.z)); nn = normalize(vec3(-L.x*.2+L.y*aB.w*.55, .55, -L.y*.2-L.x*aB.w*.55)-vec3(L.x,0.,L.y)*.55); vec3 w = iA.xyz+q; w.y += ground(iA.xz, 5.)-.002; return w; }`;
     this.grassM = new ShaderMaterial({ glslVersion: GLSL3, side: DoubleSide, uniforms: { ...this.shared, ...this.f },
       vertexShader: V + `out vec3 vW, vN; out vec4 vB; out float vT; void main(){ vec3 n; vec3 w = put(n); vW = w; vN = n; vB = aB; vT = iB.z; gl_Position = projectionMatrix*viewMatrix*vec4(w, 1.); }`,
       fragmentShader: `precision highp float; precision highp sampler2D; in vec3 vW, vN; in vec4 vB; in float vT; layout(location=0) out vec4 o; uniform vec4 uCut; uniform float uCutOn; ${NOISE}${LIGHT}${FOG}
-void main(){ if (uCutOn > .5 && dot(vW, uCut.xyz) > uCut.w) discard; vec3 v = normalize(cameraPosition-vW), n = normalize(vN); if (dot(n, v) < 0.) n = -n; float t = vB.x, dryb = step(.62, fract(vB.y*7.3+vT));
- vec3 alb = mix(vec3(.030,.060,.010), vec3(.095,.145,.030), t); alb = mix(alb, mix(vec3(.17,.12,.045), vec3(.40,.30,.13), t), clamp(dryb*.8+vT*.35, 0., 1.)); alb *= .8+.4*vB.y; alb *= 1.-.25*smoothstep(.35, .0, abs(vB.w))*step(t,.98);
- float ao = mix(.18, 1., smoothstep(0., .65, t)), vis = sunVis(vW, uSunDir)*mix(.25, 1., smoothstep(.05,.6,t)); float back = clamp(dot(-n, uSunDir), 0., 1.), fwd = pow(clamp(dot(-v, uSunDir), 0., 1.), 4.);
+void main(){ if (uCutOn > .5 && dot(vW, uCut.xyz) > uCut.w) discard; vec3 v = normalize(cameraPosition-vW), n = normalize(vN); if (dot(n, v) < 0.) n = -n; float t = vB.x, dryb = step(.86, fract(vB.y*7.3+vT));
+ vec3 alb = mix(vec3(.026,.066,.010), vec3(.135,.245,.034), t); alb = mix(alb, mix(vec3(.13,.115,.040), vec3(.36,.31,.12), t), clamp(dryb*.75+vT*.14, 0., 1.)); alb *= .8+.4*vB.y; alb *= 1.-.25*smoothstep(.35, .0, abs(vB.w))*step(t,.98);
+ float ao = mix(.07, 1., smoothstep(0., .72, t)), vis = sunVis(vW, uSunDir)*mix(.25, 1., smoothstep(.05,.6,t)); float back = clamp(dot(-n, uSunDir), 0., 1.), fwd = pow(clamp(dot(-v, uSunDir), 0., 1.), 4.);
  vec3 c = shade(vW, n, n, v, alb, .52, 0., vec3(.04), ao, vec3(0.,1.,0.), vis, .25); c += alb*vec3(1.25,1.2,.5)*uSunCol*vis*(.55*back+1.3*fwd); o = vec4(haze(c, vW), 1.); }` });
-    const depth = new ShaderMaterial({ glslVersion: GLSL3, side: DoubleSide, uniforms: { ...this.f, uTime: this.shared.uTime }, vertexShader: V + 'void main(){ vec3 n; gl_Position = projectionMatrix*viewMatrix*vec4(put(n), 1.); }', fragmentShader: 'precision highp float; out vec4 o; void main(){ o = vec4(1.); }' });
+    const depth = new ShaderMaterial({ glslVersion: GLSL3, side: DoubleSide, uniforms: { ...this.f, uTime: this.shared.uTime, uEye: this.shared.uEye, uEyeK: this.shared.uEyeK }, vertexShader: V + 'void main(){ vec3 n; gl_Position = projectionMatrix*viewMatrix*vec4(put(n), 1.); }', fragmentShader: 'precision highp float; out vec4 o; void main(){ o = vec4(1.); }' });
     const near = [], far = [], R = rand(5);
-    for (let i = 0; i < 9000 && near.length < 2000; i++) {
-      const x = -2.0 + R() * 11.5, z = -.11 + (R() < .5 ? -1 : 1) * (.18 + 1.75 * Math.pow(R(), 1.1)), l = this.laneJ(x, z); if (l < .02 && !(R() < .035 && l > -.3)) continue; if (this.keep(x, z, 1) || inBox(x, z)) continue;
-      const k = Math.min(1, .35 + l * 1.6); near.push({ x, z, s: (.035 + .075 * k * (.5 + R())) , a: R() * 6.28, b: R(), c: R(), r: R() });
+    for (let i = 0; i < 20000 && near.length < 4000; i++) {
+      const x = -2.0 + R() * 11.5, z = -.11 + (R() < .5 ? -1 : 1) * (.18 + 1.75 * Math.pow(R(), 1.1)), l = this.laneJ(x, z); if (l < .02 && !(R() < .035 && l > -.3)) continue; if (this.keep(x, z, 1) || inBox(x, z) || Math.abs(x - .105 - Math.round(x - .105)) < .028 && x > .6 && x < 4.6) continue;
+      const k = Math.min(1, .35 + l * 1.6); near.push({ x, z, s: (.016 + .036 * k * (.5 + R())) , a: R() * 6.28, b: R(), c: R(), r: R() });
     }
-    for (let i = 0; i < 1300; i++) { const x = -7 + R() * 22, z = -.11 + (R() < .5 ? -1 : 1) * (1.15 + 11 * Math.pow(R(), 1.6)); far.push({ x, z, s: .13 + .12 * R(), a: R() * 6.28, b: R() * .8, c: R(), r: R() }); }
-    this.near = this.scatter(tuft(13, 3, 3), this.grassM, depth, near); this.far = this.scatter(tuft(24, 2, 8, 3.6), this.grassM, null, far);
+    for (let i = 0; i < 2600; i++) { const x = -7 + R() * 22, z = -.11 + (R() < .5 ? -1 : 1) * (1.15 + 11 * Math.pow(R(), 1.6)); far.push({ x, z, s: .060 + .045 * R(), a: R() * 6.28, b: R() * .8, c: R(), r: R() }); }
+    this.near = this.scatter(tuft(9, 3, 3, 1.5), this.grassM, depth, near); this.far = this.scatter(tuft(16, 2, 8, 3.8), this.grassM, null, far);
   }
   setDensity(k) { this.density = k; }
   // strips far from the camera carry fewer stalks and stones; the shadow pass makes do with fewer still
   thin(cam, shadow) {
     const f = (m, k) => { const n = Math.ceil(m.userData.full * Math.min(1, Math.max(0, k))); m.geometry.instanceCount = n; }, far = m => m.geometry.boundingSphere.center.distanceTo(cam.position), D = this.density;
     const blades = (m, n, tri, k) => m.geometry.setDrawRange(0, 3 * tri * Math.max(3, Math.round(n * Math.min(1, k))));
-    for (const m of this.near) { const d = far(m); f(m, D * (shadow ? .62 : 1) * Math.min(1, 1.45 - d * .20)); blades(m, 13, 5, 1.35 - d * .17); }
-    for (const m of this.far) { const d = far(m); f(m, D * Math.max(.45, 1.2 - d * .05)); blades(m, 24, 3, Math.max(.5, 1.25 - d * .06)); }
+    for (const m of this.near) { const d = far(m); f(m, D * (shadow ? .62 : 1) * Math.min(1, 1.45 - d * .20)); blades(m, 9, 5, 1.35 - d * .17); }
+    for (const m of this.far) { const d = far(m); f(m, D * Math.max(.45, 1.2 - d * .05)); blades(m, 16, 3, Math.max(.5, 1.25 - d * .06)); }
+    for (const m of this.clodMeshes) { const d = far(m); f(m, (.35 + .65 * D) * (shadow ? .55 : 1) * Math.min(1, Math.max(.10, 1.5 - d * .45))); }
     for (const m of this.stoneMeshes) { const d = far(m); f(m, (.4 + .6 * D) * (shadow ? .22 : 1) * Math.min(1, Math.max(.06, 1.25 - d * .55))); }
   }
 
@@ -244,6 +304,9 @@ void main(){ vec3 v = normalize(cameraPosition-vW), n = normalize(cross(dFdx(vW)
       if (t < up) { float f = t/up, a = iB.x*6.283+f*9., r = .0085+.003*iB.y; w = E.xyz+ax*dep*(1.-f)*(.3+.7*iB.z)+(vec3(0.,0.,1.)*cos(a)+sd*sin(a))*r; }
       else { float a = iB.x*6.283; vec3 v = vec3(cos(a)*.24*(.4+iB.y), .28+.55*iB.z, sin(a)*.24*(.4+iB.y)); vec3 p = E.xyz+vec3(cos(a),.3,sin(a))*.010; w = fly(p, v, t-up, air); }
       if (!ok) s = 0.; vS = iA.y; vW = w+rot(iB.xyz-.5, air*30.+iB.w*6.)*position*s; gl_Position = projectionMatrix*viewMatrix*vec4(vW, 1.); }`, { glsl: 'uniform vec4 uE[2]; uniform vec3 uAx; uniform float uEnd;', u: { uE: U([new Vector4(), new Vector4()]), uAx: U(new Vector3(0, -1, 0)), uEnd: U(9), uIn: U(.5) } });
+    // thrown back by wheels that spin
+    this.spray = mk(760, 55, `void main(){ int k = int(iA.w*5.999); vec3 ax = vec3(-.268+.18*float(k%3)+uX, 0., -.068+(k < 3 ? -.208 : .208)); float per = .50+.35*iB.y, t = fract(uT/per+iA.x)*per, on = step(iA.y, uAmt);
+      vec3 p = ax+vec3(-.050, .022, (iB.z-.5)*.046), v = vec3(-(.55+1.5*iB.x), .55+1.45*iB.w*iB.w, (iB.z-.5)*.5); float air; vec3 w = fly(p, v, t, air); float s = on*mix(.0010, .0070, pow(iA.z, 3.))*smoothstep(1., .85, t/per); vS = iB.w; vW = w+rot(iB.xyz-.5, air*(18.+24.*iA.y))*position*s; gl_Position = projectionMatrix*viewMatrix*vec4(vW, 1.); }`, { glsl: 'uniform float uAmt, uX;', u: { uAmt: U(0), uX: U(0), uIn: U(.2) } });
   }
   dust() {
     const g = new InstancedBufferGeometry(); g.setAttribute('position', new BufferAttribute(new Float32Array([-1, -1, 0, 1, -1, 0, 1, 1, 0, -1, 1, 0]), 3)); g.setIndex([0, 1, 2, 0, 2, 3]);
@@ -259,16 +322,19 @@ void main(){ vec3 v = normalize(cameraPosition-vW), n = normalize(cross(dFdx(vW)
 
   update(f, stage) {
     const on = f.world !== false; this.group.visible = on; if (!on) return;
-    const w = f.fx || {}, L = f.groundAt || f.cam.look; this.centre(L.x, L.z);
+    this.stakeMesh.visible = !!f.stakes; this.f.uLines.value = f.stakes ? 1 : 0; const w = f.fx || {}, L = f.groundAt || f.cam.look; this.centre(L.x, L.z);
     const m = this.f.uMound.value; for (let i = 0; i < 2; i++) { const q = w.mound && w.mound[i]; if (q) m[i].copy(q); else m[i].set(0, 0, .03, 0); }
     if (w.scuff) this.f.uScuff.value.copy(w.scuff); else this.f.uScuff.value.set(0, 0, 0, 0);
+    this.f.uRov.value.set(...(f.rover ? [f.rover.x, 1, f.rover.dug ?? 1, 0] : [0, 0, 0, 0])); this.f.uHill.value = f.tilt ? 1 : 0;
+    if (w.bed) { this.f.uBed.value.copy(w.bed); this.f.uBedW.value = w.bedW; } else this.f.uBedW.value = 0;
     this.f.uCutOn.value = w.cut ? 1 : 0; this.cutMesh.visible = !!w.cut; if (w.cut) { this.f.uCut.value.copy(w.cut.plane); this.cutOwn.uX.value = w.cut.x; this.cutOwn.uAugA.value.copy(w.cut.a); this.cutOwn.uAugB.value.copy(w.cut.b); }
     const s = this.splash.userData.u; this.splash.visible = !!w.splash; if (w.splash) { s.uT.value = w.splash.t; s.uFrom.value.copy(w.splash.from); s.uTo.value.copy(w.splash.to); }
     const p = this.spoil.userData.u; this.spoil.visible = !!w.spoil; if (w.spoil) { p.uT.value = w.spoil.t; p.uEnd.value = w.spoil.end; p.uE.value[0].copy(w.spoil.e[0]); p.uE.value[1].copy(w.spoil.e[1]); p.uAx.value.copy(w.spoil.ax); }
+    const y = this.spray.userData.u; this.spray.visible = !!w.spray; if (w.spray) { y.uT.value = w.spray.t; y.uAmt.value = w.spray.amt; y.uX.value = w.spray.x; }
     this.dustMesh.visible = !!w.dust; if (w.dust) { const d = this.dustU; d.uT.value = w.dust.t; d.uFrom.value.copy(w.dust.from); d.uTo.value.copy(w.dust.to); d.uAmt.value = w.dust.amt ?? 1; d.uSize.value = w.dust.size ?? .05; }
   }
   dispose() { this.soil.h.dispose(); this.soil.n.dispose(); }
 }
 const _v = new Vector3();
-function inBox(x, z) { return (x > -.32 && x < .30 && z > -.26 && z < .16) || (x > 5.80 && x < 6.45 && z > -.27 && z < .17); }
+function inBox(x, z) { return (x > -.42 && x < 3.1 && z > -.31 && z < .175) || (x > RX - .27 && x < RX + .40 && z > RZ - .27 && z < RZ + .18); }
 function rand(s) { return () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }

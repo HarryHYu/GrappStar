@@ -1,5 +1,7 @@
 # Replacement sentences
 
+**Status 23 Dec, 22:15 UTC: done, do not apply again.** The guides got most of these from another agent (dart-v1 5635e8e), the missing ones from this branch. Not in: the line for the test day card (`docs/safety/TEST_DAY_CARD.md`), the card would run onto a second page.
+
 For the owner of each file. Line numbers are those of commit 4f822de. Every OLD text was found exactly once by `replace_texts.py`;
 `python docs/review/attack_wiring/replace_texts.py --apply` puts all of them in. Afterwards rebuild the papers (`make_electronics.py`, `make_guide.py`, the run sheet
 and the picture sheet), because their PDF files are made from these texts. I changed none of these files.

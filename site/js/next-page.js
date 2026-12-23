@@ -6,7 +6,7 @@ import { bars } from './holds.js';
 
 const block = (x, y) => `<rect x="${x}" y="${y}" width="56" height="56" rx="4" fill="none" stroke="#d3bfa6" stroke-width="2"/>`;
 $('#g-mass').innerHTML = `<g>${[0, 1, 2, 3, 4, 5].map(i => block(4 + (i % 3) * 64, 146 - Math.floor(i / 3) * 64)).join('')}${[0, 1].map(i => block(340 + i * 64, 146)).join('')}</g>
-  <path d="M0 204H560" stroke="#8a7a69" stroke-width="2"/><g font-size="17" color="#d3bfa6"><text x="4" y="230">today, about ${document.body.dataset.kg} kg</text><text x="340" y="230">goal, 2 kg</text></g>`;
+  <path d="M0 204H560" stroke="#8a7a69" stroke-width="2"/><g font-size="17" color="#d3bfa6"><text x="4" y="230">today, about ${document.body.dataset.kg} kg empty</text><text x="340" y="230">goal, 2 kg</text></g>`;
 const p = DART.pivots.arm, up = 21 + p[2], long = d => (d + up) / Math.sin(49.75 * Math.PI / 180), first = long(46.5) - 20;
 const pale = { body: '#e9dcc6', skin: '#5a4c40', nose: '#6b5e52', legc: '#8d7f70', armc: '#b8a68f' };
 const one = (x, depth, goal) => `<g transform="translate(${x} 60)"><g transform="translate(${p[0]} ${-p[2]}) rotate(49.75)"><g transform="translate(20 0) scale(${((long(depth) - 20) / first).toFixed(3)} 1) translate(-20 0)"><path d="${DART.drill}" fill="${goal ? 'var(--rope)' : '#d3bfa6'}"/></g></g>
@@ -69,8 +69,8 @@ else {
   whileSeen(ahead, () => { last = 0; run = requestAnimationFrame(step); }, () => cancelAnimationFrame(run));
 }
 
-// what the 30 cm screw should hold, from docs/next_version: lowest, best guess, highest, in newtons
-bars($('#g-screw'), [['Settled garden soil', 87, 250, 660], ['Damp sand', 83, 165, 400], ['Freshly dug bed', 63, 145, 330], ['Dry sand', 46, 110, 265]], { max: 700, ticks: [0, 200, 400, 600] });
+// what the 30 cm screw with 30 mm thread should hold, from docs/next_version/numbers.json, hold_c6_narrow: lowest, best guess, highest, in newtons
+bars($('#g-screw'), [['Settled garden soil', 87, 250, 660], ['Damp sand', 57, 125, 335], ['Freshly dug bed', 44, 110, 265], ['Dry sand', 33, 77, 215]], { max: 700, ticks: [0, 200, 400, 600] });
 
 // three weekend tests: the sticks are 20 mm thick and drawn at 2 units = 1 mm, the screw at 1 unit = 1 mm
 const soil = `<defs><linearGradient id="down" x2="0" y2="1"><stop offset=".45" stop-color="#2a1a10"/><stop offset="1" stop-color="#2a1a10" stop-opacity="0"/></linearGradient></defs><path d="M0 92l38-3 24 2 61-3 18 3 77-1 30 2 52-4 26 3 90 0 22-3 47 3 63-2 19 3 58-2 75 1V430H0Z" fill="url(#down)"/>`;
@@ -80,8 +80,8 @@ $('#g-stick').innerHTML = soil + [[30, 5, 34], [262, 10, 91], [494, 15, 165]].ma
 const bottle = x => `<path d="M${x} 6l7-14v-9h12v9l7 14v52h-26z" fill="#9fb4bf"/><path d="M${x + 6}-22h14v6h-14z" fill="var(--rope)"/>`;
 const flight = Array.from({ length: 8 }, (_, i) => `M-38 ${120 + i * 26}l76-15v8l-76 15z`).join('');
 $('#g-turn').innerHTML = `${soil}<g transform="translate(150 0)"><path d="M-8 58h16V318L0 344l-8-26z" fill="var(--rope)"/><path d="${flight}" fill="var(--rope)"/>
-  <path d="M-46 58h92v10h-92z" fill="#d8b27a"/>${bottle(-34)}${bottle(8)}<path d="M8 72h200v11H8z" fill="#d3bfa6"/></g>${pull(356, 77, 476)}
-  <g font-size="20"><text x="215" y="52">20 cm lever</text><text x="500" y="84">scale</text><text x="215" y="230">25 cm screw</text></g>`;
+  <path d="M-46 58h92v10h-92z" fill="#d8b27a"/>${bottle(-34)}${bottle(8)}<path d="M8 72h102v11H8z" fill="#d3bfa6"/></g>${pull(258, 77, 378)}
+  <g font-size="20"><text x="215" y="52">10 cm lever</text><text x="402" y="84">scale</text><text x="215" y="230">25 cm screw</text></g>`;
 
 // the plough: it lies on the ground, is dragged to the left and goes down as it goes
 const share = (x, y, a, o) => `<path d="M0 0L36-54L142-114L168-80Z" transform="translate(${x} ${y}) rotate(${a})" fill="var(--rope)" opacity="${o}"/>`;

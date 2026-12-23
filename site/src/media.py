@@ -15,7 +15,7 @@ PICTURES = {
     'drills': ('photo-drills', 1600, 80), 'launcher': ('photo-launcher', 1920, 80), 'launcher_studio': ('photo-launcher-studio', 1600, 84), 'launcher_motor': ('photo-motor', 1600, 80),
     'winch': ('photo-winch', 1600, 80), 'next_concept': ('next-concept', 1800, 82),
 }
-FILMS = ['cut15', 'turn_dart', 'turn_launcher', 'a_draw', 'b_shot', 'c_flight', 'd_righting', 'e_drills', 'f_pull', 'g_home', 'loop_dart', 'loop_dart_small']
+FILMS = ['cut15', 'turn_dart', 'turn_launcher', 'a_draw', 'b_shot', 'c_flight', 'd_righting', 'e_drills', 'f_pull', 'g_home', 'h_build_dart', 'i_build_launcher', 'loop_dart', 'loop_dart_small']
 LIMIT = 2_600_000                                     # bytes for one film
 
 

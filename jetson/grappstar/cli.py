@@ -4,7 +4,7 @@
   cameras     list cameras and their formats
   snap        save frames from a camera (for calibration images)
   base        talk to the base: status | ping | monitor | console | cock | fire | tow | retrieve | reel DUTY SECONDS |
-              stop | estop | clear | cmd '<json>'
+              stop | estop | clear | cmd '<json>' | looked '<what you saw>'
   dart        talk to the dart: status | key C --hold S | stop | auto | release | flightlog
   mockbase    run the simulated base on a pseudo terminal (--pty) for testing the client
   mockdart    run the simulated dart HTTP API
@@ -205,27 +205,9 @@ def _base_client(a):
 
 
 def parse_console_line(line: str) -> Optional[dict]:
-    """base console input: a JSON object ({"cmd": "set", "key": "limit_n", "val": 30}), or a bare command word with
-    optional key=value pairs ("stop", "estop", "status", "reel duty=0.3 max_n=20 until=stop"). None for blank."""
-    line = line.strip()
-    if not line:
-        return None
-    if line.startswith("{"):
-        obj = json.loads(line)
-        if not isinstance(obj, dict) or not isinstance(obj.get("cmd"), str):
-            raise ValueError('a JSON line needs "cmd"')
-        return obj
-    words = line.split()
-    obj: dict = {"cmd": words[0]}
-    for w in words[1:]:
-        if "=" not in w:
-            raise ValueError(f"expected key=value, got {w!r}")
-        k, v = w.split("=", 1)
-        try:
-            obj[k] = json.loads(v)          # numbers, true/false, null, "quoted"
-        except ValueError:
-            obj[k] = v                      # bare text (until=stop, to=REEL)
-    return obj
+    """base console input as a command, None for blank, ValueError with the right spelling (comms/console_words.py)."""
+    from .comms.console_words import parse
+    return parse(line)
 
 
 def tel_line(t: dict) -> str:
@@ -236,7 +218,10 @@ def tel_line(t: dict) -> str:
 
 
 def base_console(c, inp, out, tel_every: float = 0.5) -> int:
-    """One connection: prints telemetry (every tel_every s) and every event, and sends what is typed. "quit" ends."""
+    """One connection: prints telemetry (every tel_every s) and every event, and sends what is typed. "quit" ends.
+    After a fire without a seen shot it refuses everything that moves or clears until a person says what they saw (comms/shot_lock.py)."""
+    from .comms.shot_lock import HELP, Locked, ShotLock
+    lock = ShotLock(c)
     last = {"t": 0.0}
 
     def on_tel(t):
@@ -247,19 +232,27 @@ def base_console(c, inp, out, tel_every: float = 0.5) -> int:
     c.add_tel_callback(on_tel)
     c.add_evt_callback(lambda e: print("EVENT", json.dumps({k: v for k, v in e.items() if k[0] != "_"}),
                                        file=out, flush=True))
-    print('base console: type a command ("stop", "estop", "status", "reel duty=0.3 max_n=20 until=stop") or a JSON '
+    print('base console: type a command ("stop", "status", "cal seated", "set springs 1", "reel duty=0.3 max_n=20 until=stop") or a JSON '
           'line; "quit" ends', file=out, flush=True)
+    if lock.why:
+        print("LOCKED", HELP, file=out, flush=True)
     for line in inp:
         if line.strip() in ("quit", "exit", "q"):
             break
         try:
+            said = lock.looked(line)
+            if said is not None:
+                print("LOOKED", said, file=out, flush=True)
+                continue
             obj = parse_console_line(line)
             if obj is None:
                 continue
             name = obj.pop("cmd")
             obj.pop("id", None)
-            r = c.cmd(name, check=False, timeout=3.0, **obj)
+            r = lock.cmd(name, check=False, timeout=3.0, **obj)
             print("REPLY", json.dumps(r), file=out, flush=True)
+        except Locked as e:
+            print("LOCKED", e, file=out, flush=True)
         except Exception as e:              # bad input or a timeout: say so and keep the console open
             print("ERROR", e, file=out, flush=True)
     return 0
@@ -296,8 +289,15 @@ def follow_motion(c, mark: int) -> int:
 
 def cmd_base(a) -> int:
     from .comms.base import BaseTimeout, base_fw_text
+    from .comms.console_words import check
+    from .comms.shot_lock import Locked, ShotLock
     c = _base_client(a)
     try:
+        lock = ShotLock(c)
+        if a.what == "looked":
+            c.wait_tel(lambda t: True, 3.0)
+            print(lock.looked(" ".join(a.args)) or lock.looked("i looked"))
+            return 1 if lock.why else 0
         if a.what == "console":
             return base_console(c, sys.stdin, sys.stdout)
         if a.what == "monitor":
@@ -313,11 +313,11 @@ def cmd_base(a) -> int:
                 print("not fired")
                 return 1
             m = c.event_mark()
-            r = c.cmd("arm", check=False)
+            r = lock.cmd("arm", check=False)
             if not r.get("ok"):
                 print(json.dumps(r))
                 return 1
-            r = c.cmd("fire", token=r["token"], check=False)
+            r = lock.cmd("fire", token=r["token"], check=False)
             print(json.dumps(r))
             if not r.get("ok"):
                 return 1
@@ -325,20 +325,22 @@ def cmd_base(a) -> int:
             return follow_motion(c, m)
         m = c.event_mark()
         if a.what == "cmd":
-            obj = json.loads(a.args[0])
+            if not a.args:
+                raise ValueError('base cmd needs a command, like  base cmd cal seated')
+            obj = check(json.loads(a.args[0])) if a.args[0].lstrip().startswith("{") else parse_console_line(" ".join(a.args))
             name = obj.pop("cmd")
             obj.pop("id", None)
-            r = c.cmd(name, check=False, timeout=a.timeout, **obj)
+            r = lock.cmd(name, check=False, timeout=a.timeout, **obj)
         elif a.what in ("cock", "retrieve"):
-            r = c.cmd(a.what, check=False, timeout=a.timeout)
+            r = lock.cmd(a.what, check=False, timeout=a.timeout)
         elif a.what == "tow":
-            r = c.cmd("tow", max_n=float(a.max_n), check=False, timeout=a.timeout)
+            r = lock.cmd("tow", max_n=float(a.max_n), check=False, timeout=a.timeout)
         elif a.what == "reel":
             # bench test: reel for a fixed time (default 1 s), always followed by stop
             duty = float(a.args[0]) if a.args else 0.5
             secs = float(a.args[1]) if len(a.args) > 1 else 1.0
             try:
-                r = c.cmd("reel", duty=duty, max_n=float(a.max_n), until="stop", check=False)
+                r = lock.cmd("reel", duty=duty, max_n=float(a.max_n), until="stop", check=False)
                 if r.get("ok"):
                     time.sleep(min(secs, 10.0))
             finally:
@@ -351,7 +353,7 @@ def cmd_base(a) -> int:
             if c.tel and "tel" not in r:
                 r["tel"] = c.tel
         else:
-            r = c.cmd(a.what, check=False, timeout=a.timeout)
+            r = lock.cmd(a.what, check=False, timeout=a.timeout)
         print(json.dumps(r, indent=1))
         if base_fw_text(r.get("fw")):
             print("NOTE:", base_fw_text(r["fw"]))
@@ -361,6 +363,12 @@ def cmd_base(a) -> int:
     except BaseTimeout as e:
         print("timeout:", e)
         return 1
+    except Locked as e:
+        print(e)
+        return 3
+    except ValueError as e:                 # a wrong command: say how it is written
+        print("not sent:", e)
+        return 2
     except KeyboardInterrupt:
         return 0
     finally:
@@ -533,7 +541,7 @@ def main(argv=None) -> int:
     s.add_argument("--out", default=os.path.join(JETSON_DIR, "calib", "images"))
 
     s = sub.add_parser("base", help="talk to the base")
-    s.add_argument("what", choices=["status", "ping", "monitor", "console", "cmd", "stop", "estop", "clear", "cock",
+    s.add_argument("what", choices=["status", "ping", "monitor", "console", "cmd", "looked", "stop", "estop", "clear", "cock",
                                     "reel", "tow", "retrieve", "fire"],
                    help="cock: about a minute of small moves, then READY; fire: confirm, then arm and fire on one "
                         "connection (the token lives 3 s); reel: duty and seconds, then stop; tow: until --max-n. "

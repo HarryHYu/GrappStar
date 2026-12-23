@@ -4,8 +4,9 @@ Firmware `base-3.0.8`. Teach the base its real motor and springs. Do BENCH_TEST.
 motor, the rest in the assembled base. In this order, because each one uses the ones before.
 
 - Commands go into the Arduino Serial Monitor (line ending "Newline"), or on the Jetson into `python3 -m grappstar base console`
-  (after `sudo systemctl stop grappstar`).
-- Whatever you `set` or `cal` here stays in the board, also after a new upload (`set line_m` too, until the next shot). Read a value
+  (after `sudo systemctl stop grappstar`). Short ones like `set free_a 2.5` work only in that console; the Serial Monitor needs the long
+  line `{"id":1,"cmd":"set","key":"free_a","val":2.5}`.
+- Whatever you `set` or `cal` here stays in the board, also after a new upload (`line_m` too, until the next shot). Read a value
   with `{"id":1,"cmd":"get","key":"free_a"}`. `{"id":1,"cmd":"cal","what":"factory"}` puts all of it back.
 - After a `FAULT`: read `why`, fix the cause, `{"id":1,"cmd":"clear"}`.
 - Battery unplugged before you move any wire, plug or the meter leads.
@@ -47,7 +48,7 @@ wide the printed bumps really press the `SW_INDEX` lever. No springs needed. Car
    "When something binds", steps 3 and 4).
 5. Pull the line out again (BENCH_TEST.md, end of part 2) and set `line_m` back to 0.
 
-If the reel ends by itself with `LIMIT`, it rubs a lot: look for it. Nothing found: `set free_a` 2.5 and once more from step 3.
+If the reel ends by itself with `LIMIT`, it rubs a lot: look for it. Nothing found: `set free_a 2.5` and once more from step 3.
 
 All of it counts at once and stays in the board. Do it again after every change of gears, bearings or drum, and whenever a draw stops with
 "line stays loose", "SW_INDEX edge overdue" or "spring felt, SW_HOME still closed (or cal free)" although nothing is caught.

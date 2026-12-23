@@ -343,7 +343,7 @@ The turn from v34 to v35 was the most important step. The simulated hold went do
 | Hard to take apart | no glue, five screws, all from outside |
 | The line pulled on a back plate that was only a cap | the line goes round a post in the frame |
 | Nothing held the nose | a bead snaps into a groove |
-| No room for the wires | channels for them; all 47 wires were checked together in the drawing |
+| No room for the wires | channels for them; all 47 wires that run through the dart were checked together in the drawing (number 48 is the diode's own leg) |
 | Small tabs broke when the supports came off | no thin tabs on parts that are handled |
 | Drill tips blunt, thread started too high | sharp tip, thread down to 1.2 mm from the point |
 

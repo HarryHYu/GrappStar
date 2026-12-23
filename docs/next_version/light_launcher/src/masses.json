@@ -1,0 +1,134 @@
+{
+ "breech": {
+  "material": "PETG",
+  "number": 1,
+  "grams": 79.3,
+  "solids": 1,
+  "size": [
+   82,
+   106,
+   75
+  ]
+ },
+ "bracket": {
+  "material": "PETG",
+  "number": 1,
+  "grams": 48.5,
+  "solids": 1,
+  "size": [
+   89,
+   90,
+   44
+  ]
+ },
+ "muzzle": {
+  "material": "PETG",
+  "number": 1,
+  "grams": 21.4,
+  "solids": 1,
+  "size": [
+   32,
+   75,
+   34
+  ]
+ },
+ "sled": {
+  "material": "PPA",
+  "number": 1,
+  "grams": 20.8,
+  "solids": 1,
+  "size": [
+   74,
+   74,
+   28
+  ]
+ },
+ "drum": {
+  "material": "PPA",
+  "number": 1,
+  "grams": 10.2,
+  "solids": 1,
+  "size": [
+   27,
+   43,
+   27
+  ]
+ },
+ "hub": {
+  "material": "PPA",
+  "number": 1,
+  "grams": 2.1,
+  "solids": 1,
+  "size": [
+   19,
+   26,
+   19
+  ]
+ },
+ "collar": {
+  "material": "PPA",
+  "number": 1,
+  "grams": 2.8,
+  "solids": 1,
+  "size": [
+   21,
+   14,
+   21
+  ]
+ },
+ "fork": {
+  "material": "PPA",
+  "number": 1,
+  "grams": 2.2,
+  "solids": 1,
+  "size": [
+   28,
+   7,
+   42
+  ]
+ },
+ "pawl": {
+  "material": "PPA",
+  "number": 1,
+  "grams": 0.5,
+  "solids": 1,
+  "size": [
+   19,
+   4,
+   18
+  ]
+ },
+ "sear": {
+  "material": "PPA",
+  "number": 1,
+  "grams": 3.7,
+  "solids": 1,
+  "size": [
+   61,
+   10,
+   10
+  ]
+ },
+ "bumper": {
+  "material": "TPU",
+  "number": 2,
+  "grams": 1.2,
+  "solids": 1,
+  "size": [
+   14,
+   14,
+   14
+  ]
+ },
+ "stirrup_red": {
+  "material": "PETG",
+  "number": 1,
+  "grams": 22.4,
+  "solids": 1,
+  "size": [
+   72,
+   106,
+   26
+  ]
+ }
+}

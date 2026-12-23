@@ -70,6 +70,11 @@ def test_order_and_stop_pages(data):
     assert "M+ and M- are empty" in json.dumps(data["pages"][at("first")])
 def test_every_wire_is_measured(data):
     for p in wires(data): x = [x for s in p["s"] if s["k"] == "ticks" for x in s["i"]]; assert x and all("mode" in y for y in x), p["id"]
+def test_mistakes_that_only_these_tests_find(data):
+    """under the driver no name is printed: GND is found with the meter before the first resistor (on VCC it would switch the driver on). The motor's wires are cut in the box: M+ is held against B+ and B- again"""
+    P = {p["id"]: p for p in data["pages"]}; t = lambda i: [(x["a"], x["b"], x["must"]) for s in P[i]["s"] if s["k"] == "ticks" for x in s["i"] if x.get("mode") == "BEEP"]
+    assert "GND" in t("w-10k-R")[0][0] and "B-" in t("w-10k-R")[0][1] and t("w-10k-R")[0][2] == "beep" and "before you solder" in next(s for s in P["w-10k-R"]["s"] if s["k"] == "steps")["i"][0]
+    assert [("M+" in a, b[b.index("<b>"):b.index("</b>")][3:], m) for a, b, m in t("turn2")] == [(True, "B+", "silent"), (True, "B-", "silent"), (False, "B-", "silent")]
 def test_commands_are_those_of_the_bench_test(data):
     B = rd(os.path.join(ROOT, "firmware", "base", "BENCH_TEST.md")); n = 0
     for c in re.findall(r"<code>(\{.*?\})</code>", json.dumps(data["pages"], ensure_ascii=False).replace('\\"', '"').replace("&quot;", '"')):

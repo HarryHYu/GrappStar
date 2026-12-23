@@ -39,7 +39,7 @@
   };
   G.start = () => { G.use('js/site.js'); if (first) G.use(first); };
 })();
-grappstar.parts = {"scene.json": [0], "scene.bin": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]};
+grappstar.parts = {"scene.json": [0], "scene.bin": [1, 2, 3, 4, 5], "launcher.bin": [6, 7, 8, 9, 10, 11, 12]};
 grappstar.def('js/bench.js', (__out, __use, __load, fetch) => { 'use strict';
 // The close-up of one machine: turn it, take it apart, tap a part or its name. The names are in the page itself (build.py).
 const { $, $$, calm, clamp } = __use('js/site.js');
@@ -150,7 +150,7 @@ grappstar.def('js/dart-page.js', (__out, __use, __load, fetch) => { 'use strict'
 // The dart's page: the close-up, the way of the pull through the dart, and how it stands up.
 const DART = __use('js/shapes-dart.js').default;
 const LANDINGS = __use('js/data-landings.js').default;
-const { $, $$, calm, clamp, dartSVG } = __use('js/site.js');
+const { $, $$, calm, clamp, smooth, dartSVG } = __use('js/site.js');
 const { bench } = __use('js/bench.js');
 const { holds } = __use('js/holds.js');
 
@@ -201,23 +201,58 @@ bench($('.bench'), 'dart');
   draw();
 }
 
-// ---------- how it stands up: 80 simulated landings, each at the angle it came to rest, further out = slower
+// ---------- how it stands up: 80 simulated landings, each at the angle it came to rest, further out = slower.
+// The dart in the middle, seen end on, lies the way it landed and does the push of the leg, about four times as fast as calculated.
 {
   const small = matchMedia('(max-width:640px)').matches ? 13 : 8.5;
-  const svg = $('.stand svg'), tip = $('.stand .say'), R = t => 26 + t * 7.2, idle = tip.textContent;
+  const svg = $('.stand svg'), tip = $('.stand .say'), R = t => 26 + t * 7.2;
   const at = (roll, t) => { const a = (roll + 90) * Math.PI / 180; return [Math.cos(a) * R(t), Math.sin(a) * R(t)]; };
   svg.innerHTML = [5, 10, 15].map(t => `<circle r="${R(t)}" fill="none" stroke="currentColor" stroke-opacity=".35"/><text x="${R(t) * .7071 + 3}" y="${-R(t) * .7071 - 3}" font-size="${small - 1}">${t} s</text>`).join('')
-    + `<g><rect x="-13" y="-8.600" width="26" height="17.200" rx="3" fill="currentColor"/><rect x="-9" y="-10.500" width="18" height="3" rx="1.500" fill="var(--mark)"/><path d="M-16-4h3v7h-3zM13-4h3v7h-3z" fill="currentColor"/></g>`
+    + `<path d="M-33 21.500H33" stroke="currentColor" stroke-width="1.500" stroke-linecap="round"/><g data-dart><path data-leg stroke="var(--mark)" stroke-width="4" stroke-linecap="round"/><rect x="-15" y="-10" width="30" height="20" rx="4" fill="currentColor"/><circle cx="-16" r="5.500" fill="var(--mark)"/><circle cx="16" r="5.500" fill="var(--mark)"/><rect x="-7" y="-12" width="14" height="3.500" rx="1.700" fill="currentColor"/></g>`
     + LANDINGS.map(([roll, t], i) => { const [x, y] = at(roll, t); return `<circle data-i="${i}" cx="${x}" cy="${y}" r="2.900" fill="none" stroke="currentColor" stroke-width="1.500"/>`; }).join('')
     + `<text y="${163 + small * .6}" font-size="${small}" text-anchor="middle">landed on its belly</text><text y="${small > 9 ? -164 : -162}" font-size="${small}" text-anchor="middle">landed on its back</text>`;
-  svg.addEventListener('pointermove', e => {
+  const dart = $('[data-dart]', svg), leg = $('[data-leg]', svg), marks = $$('[data-i]', svg);
+  // roll in degrees, out: how far the leg stands out of the back, in drawing units. The lowest point always touches the ground line.
+  const lie = (roll, out) => {
+    const c = Math.cos(roll * Math.PI / 180), n = Math.abs(Math.sin(roll * Math.PI / 180));
+    const low = Math.max(21.5 * n, 10 * Math.abs(c) + 5 * n, out > .5 ? -(12 + out) * c : 0);
+    dart.setAttribute('transform', `translate(0 ${(20.7 - low).toFixed(2)}) rotate(${roll.toFixed(1)})`);
+    leg.setAttribute('d', out > .5 ? `M0 -10V${(-12 - out).toFixed(1)}` : '');
+  };
+  let run = 0, now = -1;
+  const show = i => {
+    if (i === now) return;
+    now = i;
+    cancelAnimationFrame(run);
+    const [roll, t] = LANDINGS[i], back = Math.abs(roll) > 60, len = t * 250, t0 = performance.now();
+    marks.forEach((m, k) => { m.classList.toggle('now', k === i); });
+    tip.textContent = `Came to rest ${Math.abs(roll)} degrees from belly down, upright after ${t} seconds.`;
+    if (calm) return lie(roll, back ? 16 : 0);
+    const step = n => {
+      const k = clamp((n - t0) / len), out = back ? 20 * smooth(k, .12, .5) * (1 - smooth(k, .86, 1)) : 0;
+      lie(roll * (1 - smooth(k, back ? .42 : .25, back ? .84 : .7)), out);
+      if (k < 1) run = requestAnimationFrame(step);
+    };
+    run = requestAnimationFrame(step);
+  };
+  const near = e => {
     const p = svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY;
     const q = p.matrixTransform(svg.getScreenCTM().inverse());
-    let best = 9, hit = null;
-    for (const l of LANDINGS) { const [x, y] = at(l[0], l[1]), d = Math.hypot(x - q.x, y - q.y); if (d < best) { best = d; hit = l; } }
-    tip.textContent = hit ? `Came to rest ${Math.abs(hit[0])} degrees from belly down, upright after ${hit[1]} seconds.` : idle;
-  });
-  svg.addEventListener('pointerleave', () => { tip.textContent = idle; });
+    let best = e.type === 'pointerdown' ? 16 : 9, hit = -1;
+    LANDINGS.forEach((l, i) => { const [x, y] = at(l[0], l[1]), d = Math.hypot(x - q.x, y - q.y); if (d < best) { best = d; hit = i; } });
+    if (hit < 0) return;
+    if (e.type === 'pointerdown') now = -1;
+    show(hit);
+  };
+  svg.addEventListener('pointermove', near);
+  svg.addEventListener('pointerdown', near);
+  // by button, one after the other, the slow ones on the back first
+  const order = LANDINGS.map((l, i) => i).sort((a, b) => (Math.abs(LANDINGS[b][0]) > 120) - (Math.abs(LANDINGS[a][0]) > 120));
+  let next = 0;
+  $('.stand .again').addEventListener('click', () => show(order[next++ % order.length]));
+  lie(0, 0);
+  // the first one plays by itself when the ring comes into view
+  if (!calm) new IntersectionObserver((es, io) => { if (es.some(e => e.isIntersecting)) { io.disconnect(); if (now < 0) show(order[next++]); } }, { threshold: .7 }).observe(svg);
 }
 });
 grappstar.def('js/data-landings.js', (__out, __use, __load, fetch) => { 'use strict';
@@ -231,6 +266,80 @@ __out.default = {"know-your-machine":{"title":"Know your machine","pages":[[1061
 grappstar.def('js/data-throws.js', (__out, __use, __load, fetch) => { 'use strict';
 // Made with physics.js: 1, 2 and 3 springs, rail at 34 degrees. p = path of the dart, f = the rope every 0.04 s, all in metres.
 __out.default = [{"say":"1.7","range":1.676,"apex":0.688,"v":3.821,"t":0.573,"p":[[0.076,0.469],[0.139,0.509],[0.202,0.546],[0.264,0.578],[0.326,0.606],[0.388,0.63],[0.449,0.65],[0.51,0.666],[0.57,0.677],[0.63,0.685],[0.69,0.688],[0.749,0.687],[0.807,0.682],[0.865,0.672],[0.922,0.659],[0.979,0.641],[1.035,0.62],[1.09,0.594],[1.145,0.564],[1.199,0.53],[1.252,0.493],[1.304,0.451],[1.356,0.405],[1.406,0.355],[1.456,0.301],[1.505,0.244],[1.553,0.182],[1.6,0.117],[1.646,0.047],[1.676,0]],"f":[[[-0.213,0.274],[0.076,0.469]],[[-0.213,0.274],[0.202,0.546]],[[-0.213,0.274],[0.326,0.606]],[[-0.213,0.274],[0.449,0.65]],[[-0.213,0.274],[0.57,0.677]],[[-0.213,0.274],[0.69,0.688]],[[-0.213,0.274],[0.807,0.682]],[[-0.213,0.274],[0.922,0.659]],[[-0.213,0.274],[0.456,0.459],[1.035,0.62]],[[-0.213,0.274],[0.558,0.439],[1.145,0.564]],[[-0.213,0.274],[0.658,0.404],[1.252,0.493]],[[-0.213,0.274],[0.758,0.355],[1.356,0.405]],[[-0.213,0.274],[0.856,0.292],[1.456,0.301]],[[-0.213,0.274],[0.954,0.214],[1.553,0.182]],[[-0.213,0.274],[0.455,0.193],[1.051,0.121],[1.646,0.047]],[[-0.213,0.274],[0.488,0.173],[1.082,0.088],[1.676,0]]]},{"say":"3.5","range":3.505,"apex":1.012,"v":6.034,"t":0.77,"p":[[0.076,0.469],[0.176,0.534],[0.275,0.595],[0.374,0.652],[0.473,0.705],[0.571,0.754],[0.669,0.798],[0.766,0.838],[0.862,0.874],[0.959,0.906],[1.054,0.934],[1.15,0.957],[1.244,0.976],[1.338,0.991],[1.432,1.002],[1.525,1.009],[1.618,1.012],[1.709,1.01],[1.801,1.005],[1.891,0.995],[1.981,0.981],[2.071,0.963],[2.16,0.941],[2.248,0.915],[2.335,0.885],[2.421,0.85],[2.507,0.812],[2.592,0.77],[2.676,0.723],[2.759,0.673],[2.842,0.618],[2.924,0.56],[3.005,0.498],[3.085,0.431],[3.164,0.361],[3.242,0.287],[3.319,0.209],[3.395,0.127],[3.47,0.042],[3.505,0]],"f":[[[-0.213,0.274],[0.076,0.469]],[[-0.213,0.274],[0.275,0.595]],[[-0.213,0.274],[0.473,0.705]],[[-0.213,0.274],[0.669,0.798]],[[-0.213,0.274],[0.338,0.582],[0.862,0.874]],[[-0.213,0.274],[0.522,0.656],[1.054,0.934]],[[-0.213,0.274],[0.704,0.716],[1.244,0.976]],[[-0.213,0.274],[0.883,0.76],[1.432,1.002]],[[-0.213,0.274],[0.505,0.563],[1.061,0.788],[1.618,1.012]],[[-0.213,0.274],[0.673,0.595],[1.237,0.8],[1.801,1.005]],[[-0.213,0.274],[0.839,0.614],[1.41,0.798],[1.981,0.981]],[[-0.213,0.274],[0.426,0.454],[1.004,0.618],[1.581,0.78],[2.16,0.941]],[[-0.213,0.274],[0.584,0.466],[1.167,0.606],[1.751,0.747],[2.335,0.885]],[[-0.213,0.274],[0.741,0.463],[1.329,0.581],[1.918,0.697],[2.507,0.812]],[[-0.213,0.274],[0.897,0.448],[1.49,0.542],[2.083,0.634],[2.676,0.723]],[[-0.213,0.274],[0.457,0.351],[1.053,0.42],[1.649,0.488],[2.245,0.555],[2.842,0.618]],[[-0.213,0.274],[0.61,0.334],[1.208,0.377],[1.807,0.42],[2.406,0.461],[3.005,0.498]],[[-0.213,0.274],[0.764,0.302],[1.364,0.32],[1.964,0.337],[2.564,0.351],[3.164,0.361]],[[-0.213,0.274],[0.919,0.258],[1.519,0.249],[2.119,0.239],[2.719,0.226],[3.319,0.209]],[[-0.213,0.274],[0.476,0.233],[1.075,0.199],[1.674,0.163],[2.273,0.126],[2.872,0.086],[3.47,0.042]],[[-0.213,0.274],[0.513,0.224],[1.112,0.183],[1.71,0.141],[2.309,0.098],[2.907,0.051],[3.505,0]]]},{"say":"4.8","range":4.786,"apex":1.248,"v":7.243,"t":0.883,"p":[[0.076,0.469],[0.196,0.548],[0.315,0.622],[0.434,0.693],[0.553,0.759],[0.671,0.821],[0.788,0.879],[0.905,0.932],[1.022,0.982],[1.138,1.027],[1.253,1.068],[1.368,1.104],[1.482,1.137],[1.596,1.165],[1.709,1.189],[1.822,1.209],[1.934,1.225],[2.046,1.237],[2.156,1.244],[2.267,1.248],[2.376,1.247],[2.485,1.242],[2.594,1.233],[2.701,1.22],[2.808,1.202],[2.914,1.181],[3.019,1.155],[3.124,1.126],[3.228,1.092],[3.332,1.055],[3.434,1.013],[3.536,0.967],[3.636,0.917],[3.736,0.863],[3.836,0.806],[3.934,0.744],[4.031,0.678],[4.127,0.608],[4.223,0.535],[4.317,0.457],[4.411,0.376],[4.503,0.291],[4.595,0.201],[4.685,0.109],[4.775,0.012],[4.786,0]],"f":[[[-0.213,0.274],[0.076,0.469]],[[-0.213,0.274],[0.315,0.622]],[[-0.213,0.274],[0.553,0.759]],[[-0.213,0.274],[0.788,0.879]],[[-0.213,0.274],[0.501,0.683],[1.022,0.982]],[[-0.213,0.274],[0.725,0.782],[1.253,1.068]],[[-0.213,0.274],[0.413,0.592],[0.947,0.865],[1.482,1.137]],[[-0.213,0.274],[0.626,0.673],[1.167,0.931],[1.709,1.189]],[[-0.213,0.274],[0.837,0.739],[1.385,0.982],[1.934,1.225]],[[-0.213,0.274],[0.491,0.562],[1.046,0.79],[1.601,1.018],[2.156,1.244]],[[-0.213,0.274],[0.691,0.614],[1.252,0.826],[1.814,1.037],[2.376,1.247]],[[-0.213,0.274],[0.89,0.652],[1.457,0.846],[2.025,1.04],[2.594,1.233]],[[-0.213,0.274],[0.514,0.498],[1.087,0.675],[1.66,0.852],[2.234,1.029],[2.808,1.202]],[[-0.213,0.274],[0.703,0.525],[1.282,0.684],[1.861,0.843],[2.44,1.001],[3.019,1.155]],[[-0.213,0.274],[0.893,0.539],[1.476,0.679],[2.06,0.819],[2.644,0.957],[3.228,1.092]],[[-0.213,0.274],[0.493,0.418],[1.081,0.539],[1.669,0.66],[2.256,0.781],[2.845,0.898],[3.434,1.013]],[[-0.213,0.274],[0.677,0.425],[1.268,0.526],[1.86,0.627],[2.451,0.727],[3.044,0.824],[3.636,0.917]],[[-0.213,0.274],[0.86,0.419],[1.455,0.5],[2.049,0.58],[2.644,0.658],[3.24,0.734],[3.836,0.806]],[[-0.213,0.274],[0.446,0.34],[1.044,0.4],[1.641,0.459],[2.238,0.518],[2.835,0.575],[3.433,0.629],[4.031,0.678]],[[-0.213,0.274],[0.628,0.327],[1.227,0.366],[1.826,0.405],[2.425,0.442],[3.024,0.477],[3.623,0.509],[4.223,0.535]],[[-0.213,0.274],[0.811,0.302],[1.411,0.32],[2.011,0.336],[2.611,0.352],[3.211,0.364],[3.811,0.373],[4.411,0.376]],[[-0.213,0.274],[0.395,0.269],[0.995,0.265],[1.595,0.26],[2.195,0.254],[2.795,0.247],[3.395,0.236],[3.995,0.222],[4.595,0.201]],[[-0.213,0.274],[0.58,0.239],[1.18,0.212],[1.779,0.185],[2.379,0.157],[2.978,0.127],[3.577,0.094],[4.176,0.056],[4.775,0.012]],[[-0.213,0.274],[0.592,0.236],[1.191,0.208],[1.79,0.18],[2.39,0.151],[2.989,0.12],[3.588,0.085],[4.187,0.046],[4.786,0]]]}];
+});
+grappstar.def('js/foot.js', (__out, __use, __load, fetch) => { 'use strict';
+// The foot of every page: a last picture between the page and the ground, another one on each page. All shapes are the real ones.
+const L = __use('js/shapes-launcher.js').default;
+const DART = __use('js/shapes-dart.js').default;
+const { machine, rover } = __use('js/rover.js');
+
+const soft = (share, to) => `color-mix(in srgb,var(--machine) ${share}%,${to})`;
+const look = { body: 'var(--machine)', skin: soft(86, '#6b5b4c'), drill: '#c9b69c', nose: soft(62, '#7a6a5b'), legc: soft(74, '#7a6a5b'), armc: soft(50, '#8a7868') };
+const rope = (d, w) => `<path d="${d}" fill="none" stroke="var(--rope)" stroke-width="${w}" stroke-linecap="round"/>`;
+
+// what stands on the ground. w, h: the size of the picture in pixels; g: height of the ground line; slim: a phone; dartSVG from site.js
+const scenes = {
+  // the dart holds the rope, drills in the ground
+  dart({ w, h, slim, dart }) {
+    const k = slim ? w / 330 : Math.min(w / 640, h / 96), gx = slim ? w * .2 : w * .5, g = h - 58 * k, ty = g - 21 * k;
+    return { g, k, flat: [gx - 9 * k, gx + 175 * k], back: rope(`M${w + 5} ${g - (slim ? 60 : 88) * k}L${gx + 156 * k} ${ty + 2 * k}`, Math.max(2.5, 1.3 * k)), front: `<g transform="translate(${gx} ${ty}) scale(${k})">${dart(look)}</g>` };
+  },
+  // the launcher on its rover, rope out
+  launcher({ w, h, slim }) {
+    const k = h * .8 / 600, x = slim ? w * .42 : w * .64, g = h * .84;
+    return { g, k: 2, back: rope(`M${x + 232 * k} ${g - 553 * k}Q${x + 600 * k} ${g - 420 * k} ${w + 5} ${g - 300 * k}`, 3), front: `<g transform="translate(${x} ${g}) scale(${k})" color="var(--machine)">${machine({ dart: false })}</g>` };
+  },
+  // in the air
+  films({ w, h, slim, dart }) {
+    const k = slim ? w / 420 : Math.min(w / 900, h / 130), x = w * (slim ? .56 : .62), y = h * .42;
+    return { g: h * .86, k: 2, back: '', front: rope(`M-5 ${h * .5}Q${w * .3} ${h * .1} ${x - 156 * k * .9} ${y - 6 * k}`, Math.max(2, k)) + `<g transform="translate(${x} ${y}) rotate(12) scale(${-k} ${k})">${dart({ ...look, arm: 0 })}</g>` };
+  },
+  // only its outline: calculated, not there yet
+  proof({ w, h, slim }) {
+    const k = slim ? w / 330 : Math.min(w / 640, h / 96), gx = slim ? w * .2 : w * .5, g = h - 58 * k, p = DART.pivots, a = d => `transform="translate(${p.arm[0]} ${-p.arm[2]}) rotate(49.75)" d="${d}"`;
+    return { g, k, flat: [gx - 9 * k, gx + 175 * k], back: '', front: `<g transform="translate(${gx} ${g - 21 * k}) scale(${k})" fill="none" stroke="var(--on-sky)" stroke-width="${1.6 / k}"><path d="${DART.covers}"/><path d="${DART.nose}"/><path d="${DART.frame}"/><path stroke="var(--bone)" ${a(DART.drill)}/></g>` };
+  },
+  // the rover alone, dug in up to its axles, no rope
+  why({ w, h, slim }) {
+    const k = h * .55 / 190, x = slim ? w * .55 : w * .66, g = h * .74;
+    return { g, k: 3, back: `<g transform="translate(${x} ${g + 62 * k}) rotate(-5) scale(${k})" color="var(--machine)">${rover()}</g>`, front: '', heap: [x - 400 * k, x + 210 * k, 16 * k] };
+  },
+  // the parts of the dart in a row, before it is put together
+  build({ w, h, slim }) {
+    const k = slim ? w / 300 : Math.min(w / 820, h / 74), g = h * .88, p = (d, x, y, f, r = 0) => `<path transform="translate(${x * k} ${g + y * k}) rotate(${r}) scale(${k})" d="${d}" fill="${f}" fill-rule="evenodd"/>`, a = slim ? 22 : 300;
+    return { g, k: 2, back: '', front: p(DART.frame, a, -21, look.body) + (slim ? '' : p(DART.nose, a - 60, -21, look.nose) + p(DART.leg, a + 190, -7, look.legc) + p(DART.arm, a + 370, -13, look.armc)) + p(DART.drill, slim ? 208 : a + 370, -13, '#6d4a34') };
+  },
+  // a screw set in firm ground, and the rover drives on
+  next({ w, h, slim }) {
+    const k = h * .5 / 200, x = slim ? w * .74 : w * .72, g = h * .56, s = slim ? w * .24 : w * .44, d = (h - g) * .9;
+    const thread = Array.from({ length: 9 }, (_, i) => `M-${9 * k} ${(i + .6) * d / 10}l${18 * k}-${5 * k}v${4 * k}l-${18 * k} ${5 * k}z`).join('');
+    return { g, k: 2, over: `<g transform="translate(${s} ${g}) rotate(-12)" fill="#c9b69c"><path d="M-${2.4 * k} -${26 * k}h${4.8 * k}V${d}l-${2.4 * k} ${8 * k}l-${2.4 * k}-${8 * k}z"/><path d="${thread}"/></g>`,
+      back: rope(`M${s - 6 * k} ${g - 24 * k}L${x - 352 * k} ${g - 104 * k}`, 3), front: `<g transform="translate(${x} ${g}) scale(${k})" color="var(--machine)">${rover()}</g>` };
+  },
+  // thrown: the launcher on the left, the dart on its way
+  try({ w, h, slim, dart }) {
+    const k = h * .66 / 600, x = slim ? w * .16 : w * .1, g = h * .86, X = x + 232 * k, Y = g - 553 * k, dx = w * (slim ? .8 : .74), dy = g - h * .42, q = slim ? w / 900 : Math.min(w / 1500, h / 220);
+    return { g, k: 2, back: '', front: `<g transform="translate(${x} ${g}) scale(${k})" color="var(--machine)">${machine()}</g><path d="M${X} ${Y}Q${w * .5} ${-h * .22} ${dx} ${dy}" fill="none" stroke="var(--rope-sky)" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/>`
+      + `<g transform="translate(${dx + 80 * q} ${dy + 40 * q}) rotate(28) scale(${-q} ${q})">${dart({ ...look, arm: 0 })}</g>` };
+  },
+};
+
+function foot(hole, dart) {
+  const name = document.body.className.match(/\bp-(\w+)/)?.[1], scene = scenes[name] || scenes.dart;
+  const put = () => {
+    const w = hole.clientWidth, h = hole.clientHeight;
+    if (!w) return;
+    const s = scene({ w, h, slim: w < 700, dart }), { g, k } = s, [a, b, up] = s.heap || [0, 0, 0];
+    const top = Array.from({ length: 81 }, (_, i) => {
+      const x = i / 80 * w, level = s.flat && x > s.flat[0] && x < s.flat[1];
+      return `${x.toFixed(0)} ${(level ? g : g + Math.sin(x / w * 9) * 1.4 * k + (i % 3) * .6 - (x > a && x < b ? Math.sin((x - a) / (b - a) * Math.PI) ** 2 * up : 0)).toFixed(1)}`;
+    }).join('L');
+    hole.innerHTML = `<svg width="${w}" height="${h}" aria-hidden="true">${s.back}<path d="M0 ${h}V${g}L${top}V${h}Z" fill="var(--loam)"/>${s.over || ''}${s.front}
+      <path d="M0 ${h}V${h - 26}Q${w * .25} ${h - 50} ${w * .5} ${h - 24}T${w} ${h - 34}V${h}Z" fill="var(--top)"/></svg>`;
+  };
+  new ResizeObserver(put).observe(hole);
+}
+Object.assign(__out, { foot });
 });
 grappstar.def('js/holds.js', (__out, __use, __load, fetch) => { 'use strict';
 // What the ground should hold: a hollow bar for the likely range, a tick for the best guess. A measured value is solid.
@@ -261,13 +370,25 @@ const { $, $$, clamp, smooth, calm } = __use('js/site.js');
 const { startStage, nameTags } = __use('js/stage-loader.js');
 const { throwsChart } = __use('js/throws.js');
 const { holds } = __use('js/holds.js');
+const { sound } = __use('js/sound.js');
 
-const film = $('.film'), canvas = $('canvas', film), chaps = $$('.chaps>li', film), caps = chaps.map(c => $('.cap', c));
-let stage = null, spots = [], vh = 1, now = -1;
+// For each chapter: the part of it in which its words are on the screen, and how many seconds "Play the film" gives it.
+// Between the words of two chapters there is a picture that says it alone: the shot, the landing, the first bite, the dart coming home.
+const PLAN = [
+  { id: 'hero', text: [0, .46], secs: 9 }, { id: 'load', text: [.08, .80], secs: 8 }, { id: 'draw', text: [.08, .80], secs: 10 },
+  { id: 'shot', text: [.06, .50], secs: 11 }, { id: 'flight', text: [.12, .74], secs: 9 }, { id: 'landing', text: [.24, .86], secs: 13 },
+  { id: 'drill', text: [.32, .88], secs: 14 }, { id: 'pull', text: [.08, .86], secs: 13 }, { id: 'home', text: [.08, .60], secs: 15 },
+];
+const FADE = .05;
+
+const film = $('.film'), canvas = $('canvas', film), chaps = $$('.chaps>li', film), caps = chaps.map(c => $('.cap', c)), last = chaps.length - 1;
+const gauge = $('.gauge', film), end = $('.end', film);
+let stage = null, whole = false, spots = [], vh = 1, now = -1, place = 0;
 const upright = matchMedia('(max-aspect-ratio:10/11)');
 
 const flat = () => {
   film.classList.add('flat');
+  film.classList.remove('on');
   caps.forEach(c => { c.style.visibility = ''; c.style.removeProperty('--o'); });      // the scroll may have hidden some already
 };
 
@@ -277,14 +398,14 @@ const measure = () => {
   const y = scrollY;
   spots = chaps.map((c, i) => {
     const r = c.getBoundingClientRect();
-    const top = i ? 0 : vh * .5, end = i === chaps.length - 1 ? vh * .5 : 0;      // the first one starts, the last one ends with the window
+    const top = i ? 0 : vh * .5, end = i === last ? vh * .5 : 0;      // the first one starts, the last one ends with the window
     return { a: r.top + y + top, h: r.height - top - end, b: r.bottom + y };
   });
   rooms();
 };
 
 // The part of the picture that no words cover: the scene keeps what each chapter is about inside it.
-// First between the headline and the lines at the bottom, then right of the words, on an upright screen above them.
+// First between the headline and the lines at the bottom, then right of the words, on an upright screen above them; without words the whole picture.
 let words = { x: 0, y: 0 }, low = false;
 const rooms = () => {
   low = upright.matches;
@@ -295,7 +416,9 @@ const rooms = () => {
   stage?.room([
     [low ? 8 : W * .1, h1 + 6, end, Math.min(H, under - 10)],
     low ? [8, 72, end, words.y - 26] : [words.x + 30, 72, end, H - 24],
-  ]);
+    low ? [8, 80, end, H * .82] : [W * .07, 78, end, H - 30],
+    [low ? 8 : W * .07, 78, end, H - 118],                      // the last picture stands above its two buttons
+  ], PLAN.map(p => p.text));
 };
 
 const knots = $('.knots ol');
@@ -303,11 +426,26 @@ knots.innerHTML = chaps.map((c, i) => {
   const t = i ? $('h2', c).textContent : 'The dart';
   return `<li><button type="button" data-i="${i}" aria-label="Step ${i + 1}: ${t}"><span>${t}</span></button></li>`;
 }).join('');
-const goTo = i => scrollTo({ top: i ? spots[i].a + spots[i].h * .22 - vh * .5 : 0, behavior: calm ? 'auto' : 'smooth' });
+const goTo = i => scrollTo({ top: i ? spots[i].a + spots[i].h * (PLAN[i].text[0] + .10) - vh * .5 : 0, behavior: calm ? 'auto' : 'smooth' });
 knots.addEventListener('click', e => {
   const b = e.target.closest('button');
   if (b) { stop(); goTo(+b.dataset.i); }
 });
+
+// Until the scene runs, the finished picture of the chapter stands there, and changes with the chapter.
+const first = $('.poster', film), shown = { 0: first };
+const picture = i => {
+  if (!shown[i]) {
+    const p = shown[i] = new Image();
+    p.alt = '';
+    p.className = 'poster over';
+    p.src = $('.still', chaps[i]).getAttribute('src');
+    p.decode().catch(() => {}).then(() => requestAnimationFrame(() => p.classList.toggle('now', now === i)));
+    first.parentElement.after(p);
+  }
+  for (const k in shown) if (+k) shown[k].classList.toggle('now', +k === i && shown[k].complete);
+};
+const live = () => film.classList.toggle('on', !!stage && (whole || place < .46));
 
 const plays = $$('[data-play]', film), side = $('.play', film), root = document.documentElement;
 let queued = false, playing = 0;
@@ -316,24 +454,32 @@ const update = () => {
   if (film.classList.contains('flat') || !spots.length) return;
   const L = scrollY + vh * .5;
   let i = spots.findIndex(s => L < s.a + s.h);
-  if (i < 0) i = spots.length - 1;
-  const t = clamp((L - spots[i].a) / spots[i].h), last = caps.length - 1;
+  if (i < 0) i = last;
+  const t = clamp((L - spots[i].a) / spots[i].h), [a, b] = PLAN[i].text, on = (i ? smooth(t, a, a + FADE) : 1) * (1 - smooth(t, b - FADE, b));
   caps.forEach((c, k) => {
-    const s = spots[k], o = Math.min(k ? smooth((L - s.a) / vh, -.34, -.08) : 1, k === last ? 1 : smooth((s.b - L) / vh, .06, .34));
+    const o = k === i ? on : 0;
     c.style.setProperty('--o', o.toFixed(3));
     c.style.visibility = o < .01 ? 'hidden' : '';
   });
-  film.style.setProperty('--h', (1 - smooth((L - spots[0].a) / spots[0].h, .5, .95)).toFixed(3));
+  const over = i === last ? smooth(t, .86, .93) : 0;
+  end.style.setProperty('--o', over.toFixed(3));
+  end.style.visibility = over < .01 ? 'hidden' : '';
+  side.classList.toggle('gone', over > .3);
+  film.style.setProperty('--h', (i ? 0 : on).toFixed(3));
+  film.style.setProperty('--v', (i ? on : 0).toFixed(3));
+  place = i + t;
   stage?.setScroll(i, t);
   knots.style.setProperty('--f', clamp((i + t) / last).toFixed(4));
   if (i !== now) {
     now = i;
     side.hidden = !i && !playing;
+    if (!whole) picture(i);
     $$('button', knots).forEach((b, k) => {
       b.classList.toggle('done', k < i);
       if (k === i) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
     });
   }
+  if (!whole) live();
 };
 const ask = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
 
@@ -346,22 +492,36 @@ const stop = () => {
   side.hidden = now < 1;
   root.style.scrollBehavior = '';
 };
-plays.forEach(p => p.addEventListener('click', () => {
-  if (playing) return stop();
+const play = from => {
   const end = spots.at(-1).b - vh, begin = spots[0].a - vh * .5;
-  let y = scrollY < begin || scrollY > end - 60 ? begin : scrollY, last = performance.now();
+  let y = from || scrollY < begin || scrollY > end - 60 ? begin : scrollY, then = performance.now();
   root.style.scrollBehavior = 'auto';
   plays.forEach(p => { p.textContent = 'Stop'; });
   side.hidden = false;
   const step = t => {
-    y += Math.min(60, t - last) / 1000 * vh * .27;
-    last = t;
+    y += Math.min(60, t - then) / 1000 * spots[Math.max(0, now)].h / PLAN[Math.max(0, now)].secs;
+    then = t;
     scrollTo(0, y);
     if (y < end) playing = requestAnimationFrame(step); else stop();
   };
   playing = requestAnimationFrame(step);
-}));
-for (const ev of ['wheel', 'touchstart', 'keydown']) addEventListener(ev, e => { if (!e.target.closest?.('[data-play]')) stop(); }, { passive: true });
+};
+plays.forEach(p => p.addEventListener('click', () => { if (playing) stop(); else play(); }));
+$('[data-again]', film).addEventListener('click', () => { stop(); scrollTo({ top: 0, behavior: 'instant' }); measure(); play(true); });
+for (const ev of ['wheel', 'touchstart', 'keydown']) addEventListener(ev, e => { if (!e.target.closest?.('[data-play],[data-again]')) stop(); }, { passive: true });
+
+// What the scene says about each picture: the pull in the rope for the needle, the moment of the shot for the sound.
+const hum = sound($('.hear', film));
+const frame = f => {
+  const on = f.s > 7.1 && f.s < 7.98;
+  gauge.classList.toggle('on', on);
+  if (on) {
+    gauge.style.setProperty('--a', (-90 + 180 * Math.min(1, f.pull / 40)).toFixed(1) + 'deg');
+    const n = Math.round(f.pull) + ' N';
+    if (gauge.dataset.n !== n) gauge.dataset.n = $('.num', gauge).textContent = n;
+  }
+  hum(f);
+};
 
 if (calm || navigator.connection?.saveData) flat();
 else {
@@ -370,10 +530,17 @@ else {
   addEventListener('scroll', ask, { passive: true });
   new ResizeObserver(() => { measure(); ask(); }).observe(document.body);
   // the picture first, then the film: the scene starts to load when the page itself is complete
-  const free = l => low ? l.y < words.y - 20 : l.x > words.x - 2 || l.y < words.y - 24;       // not under the words
+  const free = l => l.id !== 'rover' && place - now < PLAN[Math.max(0, now)].text[1] && place - now > PLAN[Math.max(0, now)].text[0] - .04
+    ? low ? l.y < words.y - 20 : l.x > words.x - 2 || l.y < words.y - 24 : true;       // not under the words
+  const say = $('.wait', film);
   const begin = async () => {
-    stage = await startStage(canvas, { fail: flat, onLabel: nameTags($('.labels', film), canvas, free), onProgress: p => film.style.setProperty('--l', p) });
-    if (stage) { film.classList.add('on'); measure(); update(); }
+    film.classList.add('loading');
+    stage = await startStage(canvas, { fail: flat, early: true, onFrame: frame, onLabel: nameTags($('.labels', film), canvas, free),
+      onProgress: p => { film.style.setProperty('--l', p); say.textContent = `The 3D film is loading: ${Math.round(p * 100)} %`; } });
+    if (!stage) return;
+    measure();
+    update();
+    stage.whole.then(() => { whole = true; film.classList.add('whole'); live(); update(); }, flat);
   };
   if (document.readyState === 'complete') begin(); else addEventListener('load', begin, { once: true });
 }
@@ -393,7 +560,7 @@ grappstar.def('js/mech.js', (__out, __use, __load, fetch) => { 'use strict';
 // The launcher's gears in side view. Outlines, tooth counts and angles are the real ones, only the speed is not:
 // the real draw takes about a minute and stops after each of its 24 steps to wind up loose rope.
 const L = __use('js/shapes-launcher.js').default;
-const { $, $$, calm, clamp, mix, smooth, whileSeen } = __use('js/site.js');
+const { $, $$, calm, clamp, dartSVG, mix, smooth, whileSeen } = __use('js/site.js');
 
 const DEG = Math.PI / 180;
 const DRAW = 424.8, LET = 431.9, TURN = 40 / 26 * 360;      // degrees of the small drive gear: full draw, the last tooth lets go, one turn of the big gear
@@ -405,28 +572,34 @@ const path = (k, a) => `<path d="${L[k]}" fill-rule="evenodd" ${a}/>`;
 
 function mechanism(root) {
   const svg = $('svg', root), say = $('.say', root), buttons = $$('button[data-m]', root), c = L.c;
-  const cr = (k, r) => `<circle cx="${c[k][0]}" cy="${c[k][1]}" r="${r}" fill="#141210"/>`;
+  const along = (a, u) => [a * .82904 + u * -.55919, a * -.55919 - u * .82904];         // way along the rail and height over it, to the drawing
+  const P = (a, u) => along(a, u).map(v => v.toFixed(1)).join(' ');
   const wheel = (k, col) => g(k, c[k] || c.big, path(k, `fill="${col}"`) + '<circle r="4.5" fill="#141210"/>');
-  svg.innerHTML = `
-    ${path('deck', 'fill="#3a322c"')}${path('side', 'fill="none" stroke="#6b5e52" stroke-width="1.6"')}
-    ${path('stand', 'fill="#26211d" stroke="#4e443b"')}${path('rail', 'fill="#2b2521" stroke="#6b5e52"')}
-    <g data-g="sled">${path('sled', 'fill="#57493d"')}${path('yoke', 'fill="#6d5c4d"')}</g>
+  // the colours of the printed parts, the black ones a little lighter so that they show on black
+  const BLUE = '#1f6be0', GREY = '#8d9297', BLACK = '#41454c', line = 'stroke="#868c95" stroke-width="1"';
+  const dark = (k, id = k) => g(id, c[k] || c.big, path(k, `fill="${BLACK}" ${line}`) + '<circle r="4.5" fill="#141210"/>');
+  // the 13 missing teeth: a piece of a ring on the layer that touches the sled
+  const arc = (r, a) => `${(r * Math.cos(a * DEG)).toFixed(2)} ${(r * Math.sin(a * DEG)).toFixed(2)}`, gap = `<path data-gap d="M${arc(47.4, 144.5)}L${arc(53, 144.5)}A53 53 0 0 1 ${arc(53, 257)}L${arc(47.4, 257)}A47.4 47.4 0 0 0 ${arc(47.4, 144.5)}Z" fill="#ff6a1f"/>`;
+  svg.innerHTML = `<defs><linearGradient id="away" gradientUnits="userSpaceOnUse" x1="250" x2="352" y1="0" y2="0"><stop stop-color="#ff5a1f"/><stop offset="1" stop-color="#ff5a1f" stop-opacity="0"/></linearGradient></defs>
+    ${path('deck', `fill="${GREY}"`)}${path('side', `fill="${BLUE}" fill-opacity=".13" stroke="${BLUE}" stroke-width="1.6"`)}
+    ${path('stand', 'fill="#5d6166"')}${path('rail', 'fill="#6c7176" stroke="#a3a7ab" stroke-width="1"')}
+    ${path('gearbox', 'fill="#b9bdc2"')}${path('bumper', 'fill="#f56b13"')}
+    <g data-g="sled">${path('sled', `fill="${BLACK}" ${line}`)}${path('yoke', `fill="#2f3237" ${line}`)}</g>
     <path data-g="rope" fill="none" stroke="var(--rope)" stroke-width="3" stroke-linejoin="round"/>
-    <g data-g="dart">${path('dart', 'fill="#f0e2cd"')}</g>
+    <g data-g="dart"><g transform="translate(${P(234, 87)}) rotate(-34) scale(-1 1)">${dartSVG({ arm: 0, body: '#3a3e45', skin: '#5a6068', drill: '#ff6a2c', nose: '#ff6a2c', legc: '#6b717a', armc: '#3c4047' })}</g></g>
     <path data-g="spring" fill="none" stroke="#d9d2c6" stroke-width="2.6" stroke-linejoin="round"/>
     <circle cx="${c.launch_pin_gate_r[0]}" cy="${c.launch_pin_gate_r[1]}" r="6" fill="#d9d2c6"/>
-    <g class="t-launch">${g('big_full', c.big, path('big_full', 'fill="#7f7266"'))}${g('big_sector', c.big, path('big_sector', 'fill="#e6d8c3"') + '<circle r="5" fill="#141210"/>')}</g>
-    <g class="t-winch">${wheel('i1', '#b9693c')}${wheel('i2', '#b9693c')}${wheel('i3', '#b9693c')}${wheel('drum', '#8f5230')}${g('wgear', c.wgear, path('wgear', 'fill="#d98a58"'))}</g>
-    <g class="t-motor">${wheel('main', '#b08d3c')}${wheel('pinion', '#f0d489')}</g>
-    <g class="t-launch">${wheel('drive', '#e6d8c3')}</g>`;
+    <g class="t-launch">${g('big_full', c.big, path('big_full', 'fill="#292c31" stroke="#6b717a" stroke-width="1"'))}${g('big_sector', c.big, gap + path('big_sector', `fill="${BLACK}" ${line}`) + '<circle r="5" fill="#141210"/>')}</g>
+    <g class="t-winch">${wheel('i1', BLUE)}${wheel('i2', BLUE)}${wheel('i3', BLUE)}${dark('drum')}<circle cx="${c.drum[0]}" cy="${c.drum[1]}" r="${RD}" fill="none" stroke="#ff5a1f" stroke-width="4"/>${dark('wgear')}</g>
+    <g class="t-motor">${wheel('main', '#2f7bf0')}${dark('pinion')}</g>
+    <g class="t-launch">${dark('drive')}</g>`;
   const el = {};
   $$('[data-g]', svg).forEach(e => { el[e.dataset.g] = e; });
+  const hole = $('[data-gap]', svg);
   const turn = (id, deg) => el[id].firstElementChild.setAttribute('transform', `rotate(${deg.toFixed(2)})`);
 
   // the state. main: motor side; play: 0 to 36; drive: the draw; sled in mm drawn; out: way of the dart along the rail, null = lying in the launcher
   const s = { mode: 'stop', main: 0, play: 0, drive: 0, sled: 0, winch: 0, drum: 0, out: null, shot: 0, far: false };
-  const along = (a, u) => [a * .82904 + u * -.55919, a * -.55919 - u * .82904];
-  const P = (a, u) => along(a, u).map(v => v.toFixed(1)).join(' ');
 
   const draw = () => {
     turn('pinion', -s.main * 44 / 16); turn('main', s.main); turn('drive', s.drive);
@@ -443,6 +616,9 @@ function mechanism(root) {
     const a0 = 63.25 - s.sled, a1 = 252.15, n = 26, q = [];
     for (let i = 0; i <= n; i++) q.push(P(mix(a0 + 12, a1 - 12, i / n), 74 + (i % 2 ? 7 : -7)));
     el.spring.setAttribute('d', `M${P(a0, 74)}L${q.join('L')}L${P(a1, 74)}`);
+    el.rope.setAttribute('stroke', s.far ? 'url(#away)' : 'var(--rope)');         // it fades before it reaches the words beside the picture
+    const now = s.drive % TURN;
+    hole.style.opacity = s.shot ? 1 : (.3 + .7 * smooth(now, DRAW - 150, DRAW - 20) * (1 - smooth(now, LET, LET + 60))).toFixed(2);
     svg.dataset.on = s.mode;
   };
 
@@ -831,10 +1007,12 @@ const story = {
   v36: ['Version 36, December', 'One frame for all forces, longer stops. The first one printed at full size. It showed nine things that felt wrong in the hand.'],
   v37: ['Version 37, now', 'All nine answered. The rope runs round a post, five screws hold everything. The plastic test build is on the printer.'],
 };
-$('#old').innerHTML = Object.entries(story).map(([k, [h, t]]) => {
+$('#old').insertAdjacentHTML('afterbegin', Object.entries(story).map(([k, [h, t]]) => {
   const v = DART.hist[k];
   return `<figure><svg viewBox="-92 -44 292 144" class="draw" role="img" aria-label="${h}, side view"><path d="M-92 21.5H200V100H-92Z" fill="var(--loam)"/><g fill="#1d1713"><path d="${v.body}"/></g><path d="${v.leg}" fill="#8a7a69"/><path d="${v.drills}" fill="var(--mark)"/><path d="${v.arms}" fill="#5d4a3c"/></svg><figcaption><h3>${h}</h3><p>${t}</p></figcaption></figure>`;
-}).join('');
+}).join(''));
+// the window would stay with the two launchers that were there first: back to the oldest dart
+requestAnimationFrame(() => $('#old').scrollTo({ left: 0, behavior: 'instant' }));
 });
 grappstar.def('js/rover.js', (__out, __use, __load, fetch) => { 'use strict';
 // A plain test rover with the launcher on its back, side view, true to size: millimetres, 0 0 is on the ground under the main shaft.
@@ -1017,6 +1195,7 @@ grappstar.def('js/site.js', (__out, __use, __load, fetch) => { 'use strict';
 // slider fills, and the dart at the bottom of the hole.
 const DART = __use('js/shapes-dart.js').default;
 const { sheets } = __use('js/sheets.js');
+const { foot } = __use('js/foot.js');
 
 const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const $ = (s, r = document) => r.querySelector(s);
@@ -1045,11 +1224,16 @@ if (!still) document.querySelectorAll('video[data-src]').forEach(v => {
   const hush = v.parentElement.querySelector('.hush');
   let held = false;
   v.addEventListener('playing', () => { v.classList.add('on'); hush.hidden = false; }, { once: true });
+  // a film that does not run in a circle ends on the picture that lies under it: it rests there for a while, fades out and starts again
+  if ('once' in v.dataset) v.addEventListener('ended', () => setTimeout(() => {
+    v.classList.remove('on');
+    setTimeout(() => { v.currentTime = 0; if (!held) v.play().then(() => v.classList.add('on')).catch(() => {}); }, 900);
+  }, 4500));
   hush.addEventListener('click', () => { held = !held; hush.textContent = held ? 'Play' : 'Pause'; held ? v.pause() : v.play(); });
   new IntersectionObserver(es => es.forEach(e => {
     if (!e.isIntersecting) return v.pause();
     if (!v.src) v.src = v.dataset.small && innerWidth * devicePixelRatio < 1300 ? v.dataset.small : v.dataset.src;
-    if (!held) v.play().catch(() => {});
+    if (!held && !v.ended) v.play().catch(() => {});
   })).observe(v);
 });
 
@@ -1061,8 +1245,9 @@ function whileSeen(el, on, off) {
 // the dart in side view. fold and leg in degrees, 49.75 = arms at work, 0 = folded
 function dartSVG({ arm = 49.75, leg = 0, body = 'currentColor', skin = body, drill = body, nose = body, legc = body, armc = drill } = {}) {
   const p = DART.pivots, g = (piv, deg, inner) => `<g transform="translate(${piv[0]} ${-piv[2]}) rotate(${deg})">${inner}</g>`;
-  return g(p.arm, arm, `<path d="${DART.drill}" fill="${drill}"/>`)
-    + `<path d="${DART.covers}" fill="${skin}"/><path d="${DART.nose}" fill="${nose}"/><path d="${DART.frame}" fill="${body}" fill-rule="evenodd"/>`
+  const d = g(p.arm, arm, `<path d="${DART.drill}" fill="${drill}"/>`), folded = arm < 9;        // folded, the drill lies on the outside of the body
+  return (folded ? '' : d)
+    + `<path d="${DART.covers}" fill="${skin}"/><path d="${DART.nose}" fill="${nose}"/><path d="${DART.frame}" fill="${body}" fill-rule="evenodd"/>` + (folded ? d : '')
     + g(p.leg, leg, `<path d="${DART.leg}" fill="${legc}"/>`)
     + g(p.arm, arm, `<path d="${DART.arm}" fill="${armc}" stroke="${body}" stroke-width=".5"/>`);
 }
@@ -1119,36 +1304,79 @@ function dartSVG({ arm = 49.75, leg = 0, body = 'currentColor', skin = body, dri
     a.addEventListener('click', e => { const b = e.target.closest('button'); if (b) s.scrollBy({ left: (b.dataset.d === 'back' ? -1 : 1) * (s.firstElementChild.offsetWidth + 24), behavior: calm ? 'auto' : 'smooth' }); });
   });
 
-  // foot of the page: the dart holds the rope, true shape, drills in the ground
   const hole = $('.hole');
-  if (hole) {
-    const put = () => {
-      const w = hole.clientWidth, h = hole.clientHeight, narrow = w < 700, k = narrow ? w / 330 : Math.min(w / 640, h / 96);
-      const gx = narrow ? w * .2 : w * .5, gy = h - 58 * k, tx = gx + 156 * k, ty = gy - 21 * k, y = (x, a) => gy + Math.sin(x / w * 9) * a * k;
-      const top = Array.from({ length: 41 }, (_, i) => { const x = i / 40 * w; return `${x.toFixed(0)} ${(x > gx - 9 * k && x < gx + 175 * k ? gy : y(x, 1.4) + (i % 3) * .6).toFixed(1)}`; }).join('L');
-      hole.innerHTML = `<svg width="${w}" height="${h}" aria-hidden="true">
-        <path d="M${w + 5} ${gy - (narrow ? 60 : 88) * k}L${tx} ${ty + 2 * k}" stroke="var(--rope)" stroke-width="${Math.max(2.5, 1.3 * k)}"/>
-        <path d="M0 ${h}V${gy}L${top}V${h}Z" fill="var(--loam)"/>
-        <g transform="translate(${gx} ${ty}) scale(${k})">${dartSVG({ body: 'var(--machine)', skin: 'color-mix(in srgb,var(--machine) 86%,#6b5b4c)', drill: '#c9b69c', nose: 'color-mix(in srgb,var(--machine) 62%,#7a6a5b)', legc: 'color-mix(in srgb,var(--machine) 74%,#7a6a5b)', armc: 'color-mix(in srgb,var(--machine) 50%,#8a7868)' })}</g>
-        <path d="M0 ${h}V${h - 9 * k}Q${w * .25} ${h - 17 * k} ${w * .5} ${h - 8 * k}T${w} ${h - 11 * k}V${h}Z" fill="var(--top)"/></svg>`;
-    };
-    new ResizeObserver(put).observe(hole);
-  }
+  if (hole) foot(hole, dartSVG);
 }
 Object.assign(__out, { calm, $, $$, clamp, smooth, mix, whenNear, whileSeen, dartSVG });
+});
+grappstar.def('js/sound.js', (__out, __use, __load, fetch) => { 'use strict';
+// The sound of the film, off until somebody asks for it. The clips are computed (scene/tools/sound.py) and come as one plain script, app/sound.js, with the first tap.
+const { clamp, smooth } = __use('js/site.js');
+
+// button: "Sound: off". Gives back a function that wants to know, for every picture, where the film is: { s, bang, dig, pull }
+function sound(button) {
+  let air = null, main = null, clips = null, on = false, was = { s: 0 };
+  const loops = {}, G = self.grappstar;
+  button.hidden = !(G && (self.AudioContext || self.webkitAudioContext));
+
+  const bytes = text => { const t = atob(text), b = new Uint8Array(t.length); for (let i = 0; i < t.length; i++) b[i] = t.charCodeAt(i); return b.buffer; };
+  // a steady sound whose end runs softly into its beginning
+  const circle = b => {
+    const r = b.sampleRate, cut = Math.round(.06 * r), over = Math.round(.3 * r), n = b.length - 2 * cut - over, out = air.createBuffer(1, n, r), x = b.getChannelData(0), y = out.getChannelData(0);
+    for (let i = 0; i < n; i++) { const k = i / over; y[i] = k < 1 ? x[cut + i] * Math.sin(k * Math.PI / 2) + x[cut + n + i] * Math.cos(k * Math.PI / 2) : x[cut + i]; }
+    return out;
+  };
+  const load = async () => {
+    await G.script('sound.js');
+    const names = Object.keys(G.sounds), all = await Promise.all(names.map(n => air.decodeAudioData(bytes(G.sounds[n]))));
+    clips = Object.fromEntries(names.map((n, i) => [n, all[i]]));
+    for (const n of ['drill', 'winch', 'dig']) {
+      const s = air.createBufferSource(), g = air.createGain();
+      s.buffer = circle(clips[n]); s.loop = true; g.gain.value = 0; s.connect(g).connect(main); s.start();
+      loops[n] = g.gain;
+    }
+  };
+  const show = () => { button.textContent = on ? 'Sound: on' : 'Sound: off'; button.setAttribute('aria-pressed', on); };
+  button.addEventListener('click', async () => {
+    on = !on;
+    show();
+    try {
+      if (!air) { air = new (self.AudioContext || self.webkitAudioContext)(); main = air.createGain(); main.connect(air.destination); await load(); }
+      if (on) await air.resume();
+      main.gain.setTargetAtTime(on ? .8 : 0, air.currentTime, .05);
+      if (!on) setTimeout(() => { if (!on) air.suspend(); }, 400);
+    } catch (e) { on = false; show(); button.hidden = true; console.info('No sound:', e.message); }
+  });
+  document.addEventListener('visibilitychange', () => { if (air && on) document.hidden ? air.suspend() : air.resume(); });
+
+  const once = (name, late = 0) => { const s = air.createBufferSource(); s.buffer = clips[name]; s.connect(main); s.start(0, Math.max(0, late)); };
+  return f => {
+    if (on && clips) {
+      const s = f.s, part = (a, b, c, d) => smooth(s, a, b) * (1 - smooth(s, c, d)), run = clamp(Math.abs(s - was.s) * 60 / .06);      // a loop falls silent when nobody scrolls
+      if (f.bang !== undefined && was.bang === undefined) once('bang', f.bang);
+      if (was.s < 5.12 && s >= 5.12 && s < 5.4) once('land');
+      const set = (n, v) => loops[n].setTargetAtTime(v, air.currentTime, .12);
+      set('dig', .8 * (f.dig || 0));
+      set('drill', .7 * part(6.16, 6.22, 6.84, 6.88) * run);
+      set('winch', .7 * Math.max(part(2.08, 2.14, 2.88, 2.94), part(7.04, 7.10, 7.96, 8), .6 * part(8.25, 8.3, 8.86, 8.92)) * run);
+    }
+    was = { s: f.s, bang: f.bang };
+  };
+}
+Object.assign(__out, { sound });
 });
 grappstar.def('js/stage-loader.js', (__out, __use, __load, fetch) => { 'use strict';
 // Starts the 3D scene in a canvas. If that cannot work (no WebGL, a file missing, a phone that gives up), the page falls
 // back to its still pictures, which are in the HTML from the start.
 
-async function startStage(canvas, { onProgress, onLabel, theme = 'day', fail }) {
+async function startStage(canvas, { onProgress, onLabel, onFrame, early, theme = 'day', fail }) {
   try {
     const probe = document.createElement('canvas').getContext('webgl2');
     if (!probe) throw new Error('no WebGL2');
     probe.getExtension('WEBGL_lose_context')?.loseContext();
     const { createStage } = await __load('scene/stage.js');
     canvas.addEventListener('stageerror', () => fail(), { once: true });
-    return await createStage(canvas, { onProgress, onLabel, theme });
+    return await createStage(canvas, { onProgress, onLabel, onFrame, early, theme });
   } catch (e) {
     console.info('Still pictures instead of the 3D scene:', e.message);
     fail(e);
@@ -1160,8 +1388,9 @@ async function startStage(canvas, { onProgress, onLabel, theme = 'day', fail }) 
 function nameTags(box, canvas, show) {
   const tags = new Map();
   let last = [];
-  return (list = last) => {
+  return (list = last, cut) => {
     last = list;
+    box.classList.toggle('cut', !!cut);          // another picture: the old names go at once
     const seen = new Set();
     for (const l of list) {
       let t = tags.get(l.id);
@@ -1203,9 +1432,9 @@ function throwsChart(svg) {
       + `<g transform="translate(${X(0)} ${Z(0)}) scale(${k / 1000})" color="var(--mbody,currentColor)">${machine()}</g>`
       + DATA.map((d, i) => `<path class="tr" data-i="${i}" d="M${d.p.map(q => X(q[0]).toFixed(1) + ' ' + Z(q[1]).toFixed(1)).join('L')}" fill="none" stroke="var(--mark)" stroke-width="${slim ? 2 : 3}" stroke-dasharray="2 ${slim ? 6 : 8}" stroke-linecap="round"/>`
         + `<g transform="translate(${X(d.range)} ${Z(0)})"><circle r="${slim ? 4 : 6}" fill="var(--mark)"/></g>`
-        // each distance stands right of its landing point: that is the only place no curve crosses
-        + `<text class="d" x="${X(d.range) + (slim ? 6 : 13)}" y="${Z(0) - (slim ? 6 : 13)}" font-size="${slim ? 14 : 24}">${d.say} m</text>`
-        + (slim ? '' : `<text x="${X(d.range) + 14}" y="${Z(0) - 40}" font-size="15" opacity=".8">${names[i]}</text>`)).join('')
+        // hollow, because calculated. Each distance stands right of its landing point: that is the only place no curve crosses
+        + `<text class="d hol" x="${X(d.range) + (slim ? 6 : 13)}" y="${Z(0) - (slim ? 7 : 13)}" font-size="${slim ? 19 : 36}">${d.say} m</text>`
+        + (slim ? '' : `<text x="${X(d.range) + 14}" y="${Z(0) - 54}" font-size="15" opacity=".8">${names[i]}</text>`)).join('')
       + `<path class="line" fill="none" stroke="var(--rope)" stroke-width="2"/><g class="fly" visibility="hidden"><g transform="scale(${-k / 1000 * 1.15} ${k / 1000 * 1.15}) translate(-82 0)">${dartSVG({ arm: 0 })}</g></g>`;
   };
   const fly = () => {

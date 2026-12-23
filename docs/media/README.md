@@ -57,6 +57,8 @@ The glass in k_glass is only a way to look inside: the real shell is black plast
 The farm makes the films without sound. `src/sound.py` computes the sound and puts it into a finished film:
 
     kedge/.venv/bin/python docs/media/src/sound.py add b_shot      one film (add all: every film that is there)
+    kedge/.venv/bin/python docs/media/src/sound.py add f_pull2     a second version of a film: made like the first, with its own times from films.py
+    kedge/.venv/bin/python docs/media/src/sound.py page            the shot in real time for the home page: site/media/sound/shot.mp3 and shot.ogg
     kedge/.venv/bin/python docs/media/src/sound.py check           measures all tracks
     kedge/.venv/bin/python docs/media/src/sound.py look b_shot     draws the sound over the picture numbers
 

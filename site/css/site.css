@@ -494,6 +494,11 @@ input[type=range]::-moz-range-thumb{width:30px;height:30px;border-radius:50%;bor
 @media(max-width:640px){#g-mass text{font-size:24px}#g-deep text:not(.d){font-size:21px}#g-low text{font-size:64px}
   .foot .cols{grid-template-columns:1fr 1fr}.foot .cols>div{grid-column:1/-1}}
 
+.ask .tell{position:sticky;top:66px;z-index:4;margin-inline:calc(var(--gut)*-1);background:linear-gradient(var(--sky2),var(--sky3))}.ask .tell svg{display:block;width:100%;max-width:none;height:clamp(150px,30vh,300px);overflow:hidden;color:var(--machine)}
+#r-say{margin:0;max-width:none;padding:14px var(--gut);min-height:3.4em;align-content:center;background:var(--plastic) var(--lines);color:var(--bone);font:400 clamp(17px,2vw,28px)/1.25 var(--display);border-left:12px solid #d9a441}#r-say[data-v=yes]{border-color:#3d8a58}#r-say[data-v=no]{border-color:#b9442a}
+.because{display:grid;gap:26px clamp(30px,5vw,80px);margin-top:34px;padding-top:26px;border-top:1px solid var(--rule)}.because h2,.because h3{font-size:clamp(20px,2vw,28px);margin:0 0 12px}.because h3{margin-top:20px}.because #r-bars{margin:0 0 16px}.because .hrow{grid-template-columns:minmax(0,1fr)}.because .hrow b{padding-right:0}.because ul{margin:0;padding-left:1.1em}.because li{margin-bottom:10px}.because p+p{margin-top:12px}
+@media(min-width:900px){.because{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-height:560px){.ask .tell{position:relative;top:0}}
+@media(max-width:759px){#r-say{font-size:17px;min-height:4.9em;padding-block:10px}.ask .tell svg{height:clamp(130px,21vh,170px)}}
 .ways{display:grid;gap:clamp(34px,4vw,56px)}.ways img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:4px}.ways h3{margin:18px 0 10px;font-size:clamp(20px,2vw,28px)}.ways p+p{margin-top:12px}
 @media(min-width:900px){.ways{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:clamp(24px,3vw,44px)}}
 .fit{width:100%;max-width:900px;border-collapse:collapse;margin:14px 0 16px;table-layout:fixed}.fit caption{text-align:left;color:var(--dim);padding-bottom:12px}.fit th{text-align:left;font-weight:500;padding:8px 10px 8px 0}.fit thead th+th{text-align:center;padding:8px 2px}.fit th:first-child{width:44%}

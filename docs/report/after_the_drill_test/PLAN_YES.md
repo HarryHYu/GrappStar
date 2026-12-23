@@ -9,7 +9,7 @@
 | Print next | Do NOT print |
 |---|---|
 | the dart's soft parts (nose, battery clamps), 40 min | **the strong black dart parts:** first the plastic dart must stand up and drill in, and your five measurements are missing |
-| after 8 January, when the chat says that the new files are there: launcher plate 1, the winch, over night | **launcher plates 2 to 7:** 61 h, and no shot is possible before the police answer |
+| on free nights: the key test (50 minutes), then launcher plate 1, the winch (10 h 45). Your hands stay with the dart until 8 January | **launcher plates 2 to 7 before 8 January:** 61 h, and no shot is possible before the police answer |
 
 **The story.** Conrad: "Two calculations disagreed about our drill. So we asked the soil. With 150 grams it went in __ of __ times." Diamond: "We were not sure that the drill goes in. In our soil it did, __ of __ times." Say "the anchor works" only if shot 4 shows it.
 
@@ -20,9 +20,9 @@
 | 24 Dec | drill test, film it (shot 0); photos. An adult sends the letter to the police | 1.5 | garden plate, about 5 h; then white card, 1 h |
 | 25 to 26 Dec | rest | 0 | |
 | 27 Dec | 10 tries at 45 degrees and 10 flat, 150 g; rod test on the same spots (NAIL_TEST) | 2 | soft parts, 40 min |
-| 28 Dec | garden pull test, 30 pulls (shot 1) | 2 | |
+| 28 Dec | garden pull test, rounds 1 to 15: 30 pulls (shot 1) | 2 | |
 | 29 Dec | **write:** Conrad, how it works, 1.25 h. Two wires on a drill motor, 0.75 h | 2 | |
-| 30 Dec | garden pull test, the last 20 pulls, type the numbers in | 2 | |
+| 30 Dec | garden pull test, rounds 16 to 20: 20 pulls, type the numbers in | 2 | |
 | 31 Dec | **write:** how it works, again, 1 h. One drill with its motor, T1 part A (shot 2), 1 h | 2 | |
 | 1 Jan | free | 0 | |
 | 2 Jan | **write:** tests and progress, 2 h. Dart dry, file the two rear corners, leg by hand (shot 3), 2 h | 4 | |

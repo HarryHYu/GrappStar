@@ -1,0 +1,4 @@
+69 g   sum C, highest pull so far, N: 20 cm: 14 (13 to 15) | 40 cm: 20 (19 to 23) | 66 cm: 23 (21 to 27) | 90 cm: 24 (22 to 28) | 120 cm: 24 (22 to 29) | share of sands with 25 N by 66 cm 35 %, 33 N 12 %
+69 g   sum A, highest pull so far, N: 20 cm: 6 (3 to 7) | 40 cm: 16 (14 to 22) | 66 cm: 19 (14 to 35) | 90 cm: 29 (16 to 43) | 120 cm: 33 (16 to 50) | share of sands with 25 N by 66 cm 45 %, 33 N 27 %
+104 g  sum C, highest pull so far, N: 20 cm: 19 (18 to 22) | 40 cm: 30 (28 to 36) | 66 cm: 36 (33 to 44) | 90 cm: 38 (35 to 46) | 120 cm: 39 (35 to 48) | share of sands with 25 N by 66 cm 90 %, 33 N 70 %
+104 g  sum A, highest pull so far, N: 20 cm: 5 (4 to 6) | 40 cm: 23 (19 to 27) | 66 cm: 25 (19 to 50) | 90 cm: 25 (19 to 61) | 120 cm: 25 (19 to 69) | share of sands with 25 N by 66 cm 55 %, 33 N 45 %

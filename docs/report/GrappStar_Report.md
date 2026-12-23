@@ -1,669 +1,618 @@
-# GrappStar project report (draft)
+# GrappStar: a thrown anchor that screws itself into the ground
 
-Engineering report draft, 8 December 2026. Repository branch `dart-v1`. Status: designed, simulated and software
-tested; **not yet built or field tested**. Every number below comes from a file in the repository (path given) and is
-a model or design value unless a section says it was measured. Section 9 lists the real data still missing.
+Engineering report. A design study of a small rover recovery system, before field tests.
+
+**State: 23 December 2026. Dart v37 (round 9) and launcher D59.**
+
+> **Read this first.** No complete system has been built. No shot has been fired with the present design. No drill of the dart has been in soil. So every number for distance, turning upright and holding force in this report comes from a calculation or a simulation. Section 10 lists the few things that were built and measured. Where a value is not known, the report says "unknown" or leaves the table cell empty.
+
+> **How to read the brackets.** [S1] to [S29] are files of the project. They are listed in section 16. [R1] to [R16] are outside publications. They are listed in section 17. "Own sum" means a sum worked out in this report from numbers that have a source.
 
 @@toc
 
 ## Summary
 
-GrappStar is a small rover self-recovery system. A base station on the rover fires an anchor dart (KEDGE) on a 1 mm
-Dyneema tether. The dart flies nose first, lands, rights itself, screws two counter-rotating drills into the soil and
-reports that it is anchored. The base then winds the tether and the rover winches itself toward the dart. Finally the
-dart unscrews, lets go and is reeled home onto the launcher.
+A small rover gets stuck when its wheels spin on soft ground or on a slope. A winch can pull it out, but only if something holds the other end of the line. In GrappStar a launcher on the rover throws a small dart on a line. The dart is meant to land, turn itself upright and screw two drills into the ground. The rover then pulls itself forward on the line. After that the dart unscrews itself, and the winch brings it back for the next throw.
 
-State at the time of writing:
+**The dart** is 160 mm long and weighs 255 g in the drawing [S2]. One printed frame carries the pull of the line from the tail to the drill arms. When the line pulls, the arms press against printed stops, so no motor has to hold the load.
 
-- **Dart KEDGE v35** (11 Nov 2026): CAD final and audited (collision audit CLEAN at 1 degree steps, fits the launcher
-  in all 1684 launcher states), 249.6 g, print pack and run sheet done (`kedge/pack_v35`). The drill tips rake back
-  toward the tether like a tent peg, so the tow closes each drill pod onto a printed stop instead of loading the
-  motor. Self-righting succeeded in 80 of 80 simulated loam landings and 20 of 20 in sand
-  (`kedge/sim_righting/v35_check/v35_righting_tow.json`). Flight is nose first at every rail angle from 6 to 47
-  degrees with the tether, and tumbles without it (`kedge/phys35/flight35.json`).
-- **Base station**: the full D50 design (one wiper motor, selector drum, aim, capstan with a wrap cup, 197 printed
-  part types) is archived on branch `archive/d50-final`. It is being simplified to the **D51 MVP**: the same wiper
-  motor cocks and fires in one direction and reels in the other through two one-way (sprag) bearings and a
-  spincast reel, at a fixed 34 degree rail angle, with about 55 printed part types (`base/spec/D51.md`). D51 CAD,
-  physics and firmware are in progress.
-- **Software**: base firmware (D50, base-1.3.1) passed 470 logic checks and 500 fuzz seeds on the PC; dart firmware
-  v4.2 passed 313 logic checks, 15 simulator tests and 6 x 8000 fuzz episodes; the Jetson app passed 465 tests; the
-  end-to-end system test ran the three real code bases together and passed 49 of 55 scenarios.
-- **Predicted performance** (D51, model): about 3.5 m range at 34 degrees with the assumed 0.8 N spincast peel force,
-  4.1 m at 0.5 N; tow limited to 40 N by default at the dart (cap 50 N); soil holding in the simulation 45 to 49.5 N
-  in moist loam and about 17 N in dry sand.
+**The launcher** uses one car wiper motor for everything. Turned one way it draws one to three springs and fires. Turned the other way it winds in the line. Two one-way bearings and a screw collar do the switching [S11].
 
-The next step is to build and measure: the spring rate, the wiper motor, the spincast peel force and a soil pull test
-decide most of the numbers above. Section 7 is the test plan with blank result tables, and `docs/report/FILMING_PLAN.md`
-is the matching shot list.
+**What the models predict, not yet measured:**
 
-## 1. Problem and goal
-
-### 1.1 Problem
-
-A small ground rover that bogs down, or has to climb a bank, needs an anchor point ahead of it to winch against.
-Carrying an anchor out by hand defeats the purpose of a rover. The rover must place the anchor itself, at a
-distance, in soil it has not prepared, and then get the anchor back so it can do it again.
-
-### 1.2 Goal
-
-Build a backyard-scale prototype that shows the whole loop from the rover, with no hand on the dart:
-
-1. Fire an anchor dart on a tether from a base station on the rover.
-2. The dart lands, rights itself if it landed on its side or back, and anchors itself in soil.
-3. The base winds the tether and pulls the rover toward the dart, with the pull limited to what the anchor holds.
-4. The dart releases on command and is reeled home and re-seated in the launcher, ready for the next shot.
-
-The current phase is an **MVP**: fire and reel reliably, then demonstrate one anchor and one tow in moist loam. Aiming,
-long range and hard ground are later phases.
-
-## 2. System overview
-
-![Figure 1. System overview: the rover with the D51 base station (left) and the KEDGE v35 dart (right). Solid lines are wires or shafts, dashed lines are radio links and the tether.](fig/fig01_system.png)
-
-The system has three parts (figure 1):
-
-| Part | What it is | Main hardware | Software |
-|---|---|---|---|
-| Rover and base station | launcher and reel on the rover deck, all driven by one 12 V wiper motor | wiper motor, BTS7960 driver, ESP32-S3 DevKitC-1, 2 x CSK20PP sprag bearings, 2 x Century C-243 springs, spincast reel, 20 m of 1 mm Dyneema; 3S LiPo 5200 mAh | `firmware/base` (ESP32-S3, JSON lines over USB, contract C1) |
-| Rover computer | mission control, video, vision and the operator page | Jetson Orin Nano Super, Kiyo X camera, RC832 5.8 GHz receiver with USB capture | `jetson/` (Python package `grappstar`) |
-| Dart KEDGE v35 | anchor that flies on the tether, rights itself and drills in | XIAO ESP32S3, 2 x DRV8833, INA219, BNO085, 2 N20 worm motors (deploy, righting leg), 2 drill gearmotors, Caddx Ant camera and Zeus VTX, 2S 18350 pack | `firmware/dart` (v4.3, WiFi access point, HTTP contract C2) |
-
-Mission in short (D51 sequence, `base/spec/D51.md` section 6): cock, take up the cock slack, arm and fire, flight
-(the line peels off the spincast spool), landing and the dart's landing-zone video, self-righting and anchoring,
-tow with a tension limit, release, reel in, final approach until the dart is seated in the launcher.
-
-![Figure 2. Render of the D50 base station with a KEDGE dart on the rail, on a workshop table (render/out/table_a.png). D51 keeps the D50 launch rail, carriage, springs, cock drive and electronics bay; the selector drum, aim train and capstan reel unit seen here are removed.](fig/fig02_render_base.jpg)
-
-## 3. Requirements
-
-The requirements grew with the project; the table records where each came from and how it is checked now.
-
-| ID | Requirement | Target | Source | Status now |
-|---|---|---|---|---|
-| R1 | Launch the dart on its tether from the rover | first goal about 12 m (Sep 2026 die-spring launcher); with the two springs in hand the physics gives 4 to 5 m; D51 MVP accepts about 3.5 to 4.5 m at a fixed 34 deg | `docs/README_sep2026.md`, `base/physics/FINDINGS.md` F1, `base/spec/D51.md` 3 | model only |
-| R2 | The dart flies nose first | angle of attack under 45 deg for the whole flight | `kedge/flight_sim.py` test, decision D11 | sim: met at 6 to 47 deg with the tether |
-| R3 | Never fire without the tether attached | rule in every procedure | D11 (`base/spec/DECISIONS.md`) | procedural |
-| R4 | The dart rights itself from any landing attitude | right and anchor without help | v34 brief, `firmware/dart/API.md` v4.3 | sim: 100 percent (loam 80/80, sand 20/20) |
-| R5 | The dart anchors in moist loam | holds at least 20 N (test pass); first tows at or under 40 N | `docs/build/TEST_PLAN.md` stage 8, D46, D51 | sim: 45 to 49.5 N; needs a pull test |
-| R6 | Tension-limited tow | default 40 N at the dart, cap 50 N (D51; D50 cap 55 N) | `base/spec/D51.md` 8, D43, D46 | firmware logic tested (D50); D51 firmware to write |
-| R7 | The dart releases on command and is reeled home and seated without handling | SW_SEATED closes | BASE_SPEC 10.1, D51 6 | firmware and system test (D50) |
-| R8 | One actuator for the whole base station | one 12 V wiper motor | design rule, `knowledge/SYSTEM_PLAN_2026-11-03.md` | D51: yes, and no N20 any more |
-| R9 | Only parts in hand (608 bearings the one allowed purchase); print in PLA, PPA-CF for loaded gears and shafts; Bambu X2D | | `README.md` rules | design rule |
-| R10 | Mechanical and electrical overload protection | printed 5 N m shear pin; current trips 3 to 6.5 A; tow tension estimate | D8, D26, D33 | design; trips tested in firmware sim |
-| R11 | Live video from the dart for the landing-zone verdict | 5.8 GHz analog to the Jetson | system plan | Jetson vision tested on synthetic video only |
-| R12 | Line strength above any pull the base can make | Dyneema break 667 N; D50 wiper stall at the line 223 N, at the shear pin 79 N | `base/physics/SUMMARY.md` | model |
-| R13 | Dart energy for a mission | anchoring and release under 6 percent of the pack; video about 1.85 h | `kedge/DART_PHYSICS32.md` | model |
-| R14 | No em dashes, plain black Arial documents, no names on documents | | `README.md` rules | this report |
-
-## 4. Design evolution
-
-### 4.1 Dart: v26 to v35
-
-![Figure 3. Six dart versions, deployed, side view, nose on the left and tether on the right (kedge/outNN/img_deployed_side.png). Up to v33 a kick leg plants a foot auger ahead of the nose; v34 replaces it with a righting leg folded flush on the hull top; v35 turns the drill pods round so the tips rake back toward the tether.](fig/fig03_dart_evolution.jpg)
-
-| Version, date | What changed | Why | Result |
-|---|---|---|---|
-| v26 (1 Nov) | First complete dart: Ø42 x 167 clamshell hull, kick leg swings 200 deg over the nose and plants a foot auger ahead of the dart, two drill legs swing 38 deg down the flanks, Ø14 augers 38 mm deep, raked tailward | the foot stops the nose lifting under the tether pull; the tailward rake points the drills into the pull | both augers had the same thread hand, so one would have unscrewed: rule "L and R opposite hands" (`kedge/HANDOVER_v26_original.md`, `kedge/CLAUDE.md` 5) |
-| v27 to v29 (1 to 2 Nov) | new generator `kedge_v27.py`, opposite-hand Ø16 x 70 augers, pods 42.25 deg, foot N20 in the foot housing, firmware v3, 53-wire cut list | first buildable pack | `kedge/pack_v29` |
-| v30 (2 to 3 Nov) | Ø17 x 72 augers, pods at y 31 | about 8 percent more holding | the dart the base station was sized for (D10: 279 g) |
-| v31 (analysed 7 Nov) | packaging: power switch safe in the launcher cradle, keel wire channel, USB-C reachable, DRV8833 #3 off the dart (firmware v4), radial Ø13 augers on F693ZZ pairs | firmware v4 pin map, assembly and wiring room | physics found the problems that drove v32 to v35 (`kedge/DART_PHYSICS31.md`): the radial augers sweep sideways through soil (deploy needs 2.8 N m in loam against the worm's 0.21 N m stall, so only a milling deploy works), CG 6.8 mm above the axis (rolls onto a flank, no belly-down rest), and it tumbles without the tether |
-| v32c (7 Nov) | drill gearmotors inside hollow sleeve augers (Ø22 flights), kick leg on the centreline, tether on a PPA-CF tail boom | owner's anchoring layout: bigger augers, symmetric kick | mass 286.8 g; drill release margin only 0.78 in loam: the sleeve could not unscrew above about 4 kPa cohesion (`kedge/DART_PHYSICS32.md`) |
-| v33 (7 Nov) | tapered gimlet drills: motor in a short Ø18.7 hub, core Ø9.6 tapering to Ø6, buttress flight OD 16, pitch 12; steel M3 shaft as a spine; deploy 50 deg | cut the spin torque so the drills can unscrew | spin torque about 0.35 of v32, release margin about 2.2 (estimate); 270.3 g; CG still 7.9 mm high, still no belly-down rest |
-| v34 (9 Nov) | the self-righting layout from the righting study: a righting leg replaces the kick leg and foot (one motor fewer), pods move to the tail and fold forward, cells in line on the belly for a low CG, tether tied in the tail face, both pods on one deploy worm with press-fit couplers, 14.6 g nose putty | land in any attitude and still anchor; simpler; lower CG | righting 100 percent in the sim; held 55 N in loam in 79 of 80 runs; but the deployed tips now pointed forward, away from the tether, so the tow pulled the pods open against the self-locking worm: about 0.9 N m at 55 N against a 0.21 N m drive stall (`kedge/sim_righting/v34_check`) |
-| v35 (11 Nov) | pods hinge at the front (x 50) and fold aft along the flanks; deployed, the tips go down and back under the line like a tent peg; the hull halves, tray and righting leg reprinted, every other part reused | "the tow must close the pod onto its stop, never open it" | tow worm load 0.00 N m (the printed deploy stops take 4.24 N m for both pods); CG 7.6 mm further forward, so flight is more stable (peak angle of attack 23 deg against v34's 28); simulated loam holding 45 to 49.5 N (below v34, see 5.2) |
-
-The pattern: every version was driven by a simulation or audit finding of the version before. v31 and v32 were
-analysed for anchoring and release, v33 fixed release, v34 fixed the landing attitude and simplified the legs, v35
-fixed the load path of the tow.
-
-### 4.2 Base station: from the September plan to the D51 MVP
-
-| Stage, date | Concept | Why it changed |
+| Question | Model says | Main reason to doubt it |
 |---|---|---|
-| September plan | external die-spring launcher (about 12 m, manual cocking), reel stack: staging spool, windlass with its own motor, capstan on the wiper through a sprag, pinch brake; 400 N tow target | the reel stack needed a second motor and was not planned in detail (`docs/README_sep2026.md`) |
-| Overnight ground station (3 Nov) | one wiper motor: forward reels with an end-pull spincast reel, backward runs a launcher program gear (cock, sear, lift, shot, drop); fixed 35 deg fire; 47 parts (`kedge/gs`, figure 4) | rejected the next morning: it replaced the owner's self-wrapping capstan, fixed the angle instead of aiming, had no system swap and needed bought parts (`knowledge/SYSTEM_PLAN_2026-11-03.md`) |
-| Full base, D1 to D48 (3 Nov) | one wiper motor plus an N20 selector drum (LAUNCH, NEUTRAL, WRAP, REEL) moving a dog collar; coaxial launch sleeve with sprag #1; crank-rocker aim 6 to 47 deg; capstan with 7 wraps laid by a wrap cup; take-up bus and slip clutch; about 230 parts in 5 CAD modules; audit, sim, print pack, firmware, Jetson app and system test in one day | the agreed system plan: aim, swap systems, keep the capstan |
-| D49 (4 to 5 Nov) | reel unit on the tilting rail, so the line runs straight at every pitch | about 0.9 kg on the rail: too heavy for the launcher (`base/spec/proposals/D49_rail_reel_layout.md`) |
-| D50 (5 to 6 Nov) | reel unit on a bolt-on deck tile behind the launcher; three bevel pairs and two idler trains; 197 printed part types, PLA 115 objects (about 4.6 kg, 124 h) plus PPA-CF 87 objects (about 1.9 kg, 89 h) | the straight D49 line at the tow pitch without weight on the rail; archived on `archive/d50-final` |
-| D51 MVP (8 Dec) | direction selects the job, nothing shifts: forward cocks and fires through sprag #1, backward reels with a spincast reel geared directly to the main shaft; the second sprag becomes the big gear backstop; fixed 34 deg rail; target about 55 printed part types | owner's brief: "we want auto cocking and swapping between cocking and reeling... less parts when possible... this is just MVP, we just want to fire it and reel it" (`base/spec/D51.md`) |
+| How far does it fly? | 2.0, 4.4 and about 6 m with 1, 2 and 3 springs [S12] | the springs were never weighed |
+| Does it turn upright? | yes in 170 of 170 simulated landings [S7] | flat, simple ground in the simulation |
+| How hard can the rover pull in moist loam? | about 49 N, the weight of 5 kg [S1] | depends on the soil: 23 to 157 N over a range of real loams [S9] |
+| How hard in dry sand? | about 17 N [S1] | weak even in the model |
 
-Why simplify. D50 was complete on paper but large: about 200 printed objects and about 213 printer hours before
-the first shot, with an N20 selector drum, a wrap cup and a capstan whose interlocks produced most of the design
-decisions (D16, D22, D27, D35, D41) and most of the system-test findings (F4 wrap jamming against an anchored line,
-F20 fly-in trips on a taut line, F21 tow overshoot on a stiff line). D51 removes the selector drum (24 part types),
-the aim train (16), the capstan reel unit (85), the AS5600 encoder, the drum N20, its DRV8833 and its buck converter.
-What it keeps is the part of D50 that every shot needs: the launch rail, carriage, springs, sprag cock drive, contacts,
-coupler with the shear pin and the electronics bay. It returns to two ideas from the overnight ground station: the
-spincast reel geared directly to the main shaft (so every forward run retracts the pickup pin before the shot) and a
-backstop on the launch gear.
+**What is real so far:** a full size plastic test print of the dart before this one (v36), motor tests on a breadboard, link tests of the circuit boards, and early hand experiments. The test print showed clear faults. The present dart answers each of them (section 9) and is being printed as a plastic test build now [S1].
 
-The price is: no aiming (the Jetson can only choose a target at the fixed range by driving the rover), no de-cock
-(a cocked launcher can only be emptied by firing it with the tether on), and a range that depends on the spincast
-peel force, which nobody has measured yet.
+**Close relatives exist.** In 2025 a university team working with NASA showed a rover that throws an anchor on a line and winches itself along. They measured it in sand [R1]. An older US patent application describes a launched anchor that turns upright and drills in [R2]. This project combines the two ideas in a small printed machine.
 
-![Figure 4. The overnight ground station of 3 Nov (kedge/pack_gs/renders/01_overview.png): one wiper, spincast reel and program gear, fixed fire angle. D51 brings back its spincast reel and backstop on the D50 launch rail.](fig/fig06_gs_overnight.jpg)
+**The next step is a test, not more design.** Section 11 gives the test plan with empty tables.
 
-## 5. Detailed design
+## 1. The problem
 
-### 5.1 Dart mechanics (KEDGE v35)
+Wheels need the ground to push against. In loose sand, on a wet bank or on a steep slope the ground gives way, and the wheels only dig a hole. Two rovers on Mars show how costly this can be. Opportunity was stuck in a small dune in 2005, and getting it out took more than five weeks [R12]. Spirit broke through a crust in 2009, and NASA called it a fixed station in January 2010 [R13] [R14].
 
-Source: `kedge/CLAUDE.md` section 5 (v35 block), generator `kedge/kedge_v35.py`, outputs `kedge/out35`, pack
-`kedge/pack_v35` (run sheet and engineering report PDFs).
+On Earth, a driver walks out with a ground anchor and a winch line. A robot has nobody who can do that. Its anchor must get out, take hold and come back by itself.
 
-![Figure 5. KEDGE v35 deployed (kedge/out35/review/03_deployed_34_front.png): the pods hinge near the nose and the drill tips go down and back toward the tether (yellow), under the line.](fig/fig04_dart_v35.jpg)
+How much pull is needed? For a slow vehicle on a slope, the line must carry
 
-| Item | v35 value |
+```
+pull = mass x 9.81 x (sin(slope) + drag x cos(slope))
+```
+
+At 30 degrees and a rolling drag of 0.2 this is 0.67 of the weight. So 49 N would move about 7.5 kg up such a slope if the wheels gave no help at all (own sum, same result in [S1]). This is the size of a small student rover, far from a car or a large space rover.
+
+These goals came from the student and steered the design:
+
+| Goal | What it led to |
 |---|---|
-| Hull | Ø42 clamshell split on the horizontal centreline, folded envelope x 0 to 152, y ±40.5, z -21 to 21.3 mm; flat tail face for the launcher pusher |
-| Mass and CG | 249.6 g including 14.6 g nose putty; CG folded x 75.57, z +0.39 mm; anchored z -3.83 |
-| Printed | 81.22 cm3: hull top and bottom, nose, tray, righting leg (PLA); couplers (PPA-CF); plates A, B PLA and C PPA-CF |
-| Drill pods | pivot x 50, z 9.5, drill axis |y| 31.15; deploy 46.75 deg to a carved hard stop; one deploy N20 worm drives both pods through press-fit couplers |
-| Drills | gimlets: flight OD 16, pitch 12, core Ø9.6 to Ø6, 43.5 mm deep; motor in the hub, M3 shaft as a steel spine; left and right opposite hands, counter-rotating so the dart does not twist |
-| Righting leg | hinge x 33, z 14.5 on the top centreline, swings 0 to 178 deg; pad on the tail top 113 mm from the hinge, about 37 wide; folds flush in a dorsal groove |
-| Tether | through two Ø2 holes in the tail face, tied to itself (bowline and stopper); the line pulls on the hull, on the axis |
-| Interior, nose to tail | camera and nose putty, leg cradle, disc 1, deploy cradle with DRV8833 #1 and #2, disc 1b, two 18350 cells in line on the belly, rear disc, JST sockets, capacitor |
+| Only one motor on the rover side | the direction of the motor picks the job |
+| The dart must work however it lands | a leg that turns it upright |
+| The pull must never rest on a small motor | arms that press on printed stops |
+| The dart must come back and be used again | drills that unscrew, a tail that slides into the launcher |
+| The line must run straight, without a pulley | the drum sits behind the rail, in line with the throw |
+| Printed on one hobby printer, from parts already in hand | plain screws of one size, no bought gears, a fuse made of printer filament |
 
-Assembly: tray populated in the open, tray into the bottom half, drill leads in, top half lowered over the motor
-stubs, 8 radial M3 x 8 screws, pods, leg and skin plugs (`kedge/pack_v35/KEDGE_v35_run_sheet.pdf`). The right pod
-covers the USB-C window, so the XIAO is flashed over USB before the pods go on and over WiFi (OTA) after.
+## 2. Related work
 
-### 5.2 Anchoring physics and the tent-peg rake
+This section rests on a web search in English [S25], not on a professional patent search. A specialist may know more.
 
-How the anchor holds. Each drill is a short pile loaded both down (holding the dart down as it pitches up about its
-heel) and across its axis, with a smaller pull-out along it (see item 2 below; the v31 model treated it as a purely
-lateral pile, so its numbers are an upper bound on the lateral part only). The soil resists with a passive pressure
-that grows with depth and cohesion (Broms' lateral pile model in `kedge/dart_anchor.py`). In v31 the predicted
-holding at 3 m from the rover was 8.3 N in dry sand, 45.5 N in moist loam with 5 kPa cohesion and about 290 N in firm
-clay if the drills could install there, which they cannot (`kedge/DART_PHYSICS31.md`). Holding scales mostly with
-cohesion: 23 N at 2 kPa, 45.5 N at 5 kPa, 83 N at 10 kPa (v31). The pull test sets this number.
+**The Resettable Land Anchor Launcher (2025)** is the closest work [R1]. A spring launcher sits on a rover about half a metre long. It throws a 250 g plough anchor on a line. A winch motor winds up the springs and pulls the rover. A second small motor lets the trigger go. The winch then pulls the anchor back into the launcher. The team measured about 75 N sideways in dry beach sand over 20 trials. With the anchor their rover climbed about 2 m up a 17 degree slope of artificial Moon soil, with three launches in 6 minutes. Without it the rover managed 15 degrees.
 
-The tent-peg rake (v35). A tent peg is driven with its head leaning away from the tent, so its tip points under the
-load; a pull on the guy line then levers the peg against undisturbed soil instead of drawing it out. In v35 the pods
-hinge forward and the deployed tips point down and back toward the tether, that is toward the rover that pulls.
-Two things follow:
+**The Remote Anchoring Module of Tethers Unlimited** was planned for bridging rivers [R2]. A mortar throws an anchor on a line. The anchor lands, turns itself upright, drills in and reports that it is ready. It is much larger, and it is not made to come back. We found no published test results.
 
-1. The tow moment on each pod tries to swing it further down, which drives it onto its printed deploy stop. The
-   stop, not the worm gearbox, carries the load. In the simulation the deploy worm sees 0.00 N m in the tow; in v34
-   (tips forward, line on the hull) it saw about 0.9 N m against a 0.21 N m drive stall.
-2. At the moment the dart starts to slide (simulation, moist loam, median per drill) each tip carries about 23 N: 18.7 N
-   downward and 13.5 N horizontal, that is 11.6 N along the drill axis (pulling it out) and 20.1 N across it. The line pulls
-   62 mm above the tips, so the dart pitches nose up about its heel (about 13 deg before it slides) and the drills
-   mostly hold the dart down rather than resist the pull directly. The augers cannot screw themselves in (their axis
-   passes through the hinge); they mill their way in. The yard pull test (kedge/DART_PULLTEST.md) measures what the
-   simulation cannot.
+**Launched anchors for a telescope in a Moon crater** were studied at NASA's JPL [R3]. A lander would throw anchors with lines over the crater rim. The team looked at screw anchors too, and chose a plough.
 
-| Tow result (simulation, rover 3 m) | v34 (tips forward) | v35 (tips back) |
+**A root inspired anchor (2025)** pushes a growing tip into the soil [R4]. The device weighs 300 g and holds 120 N on average. It is placed on the ground, not thrown.
+
+Other rovers use a second machine as the anchor: one half of JPL's DuAxel stays behind while the other half drives down a slope [R6], and another team used two rovers, one as the hook [R7]. An older robot shoots a hook and pulls itself along the line, but it grips objects, not soil [R5]. Single parts of our design are old too: two drills that turn against each other to cancel their twist [R8], screw feet with motors on drones [R9], and screw anchors for car winches [R10].
+
+@@pagebreak
+
+| | The 2025 launcher [R1] | This project |
 |---|---|---|
-| Deploy worm torque in the tow | about 0.9 N m (tail tie) | 0.00 N m |
-| Deploy stops (both pods) | | 4.24 N m, about 280 N on each stop face 8.5 mm from the pivot |
-| Moist loam | held 55 N in 79 of 80 runs | moved at 45 to 49.5 N (median 49.0) |
-| Dry sand | slid at 18.3 N | slid at 17.2 N |
+| Anchor | plough, digs in when pulled | two drills that turn opposite ways |
+| Turns upright | a heavy tip rolls it over | a leg with a motor pushes it over |
+| Lets go | the winch pulls it out | the drills turn backward |
+| Motors on the rover side | winch motor and a small trigger motor | one |
+| Parts inside the anchor | none, it is passive | 4 small motors, battery, electronics |
+| Hold in dry sand | about 75 N, **measured** | about 17 N, **simulated** |
+| Tested in soil | **yes** | **no** |
 
-Why v35 holds less in the simulation. The anchors are near the tail, so the pull pitches the nose up about the tail
-edge (12 deg at 45 N), weight comes off the hull and both drills reach the simulation's 25 N isotropic soil cap. The
-soil model does not credit a drill loaded sideways more than one loaded along its axis, which is exactly what the
-rake changes. A soil pull test decides; the CAD was not changed for it (`kedge/V35_PROGRESS.md`).
+A plough is simpler, has no battery and already works. In dry sand it looks clearly better than our dart. The drills have to show by test what they add in firmer soil. This is the main open question of the project.
 
-![Figure 6. The tow with the front-hinged pod layout of v35 in the righting and tow study (kedge/reports/fig/sim_tow_front_layout.png): 49 N on the rope, 12 deg nose-up pitch, no load through either worm motor, about 2.4 N m on each printed stop.](fig/fig05_tow_sim.jpg)
+What can be claimed today is narrow:
 
-Installing and releasing. The augers sweep sideways through the soil as the pods swing down, so the 0.21 N m deploy
-worm cannot push them in by itself: the firmware runs a milling deploy (drills spinning, worm pushing and pausing,
-up to 150 s, then a 60 s rest for motor heat). It stops when the drill pair reads over 67 percent of its stall (the
-depth guard) and reports `depth_limited`. Release is the reverse: drills unscrew alone for 3 s, then the pods lift
-while the drills keep unscrewing. The gimlet drills of v33 to v35 were sized so the 100 rpm drill motors can unscrew
-them in loam (release margin about 2.2, estimate; `kedge/CLAUDE.md` v33 block). Firm clay is out of reach for these
-motors: the documents say "loam and softer".
+> Launched tethered anchors for rovers have been shown before [R1], and a self righting, self drilling launched anchor was described by Tethers Unlimited [R2]. We combine the two ideas in a small, 3D printed system in which the anchor screws itself in, screws itself out again, and is reeled home for reuse. To our knowledge this combination has not been published [S25].
 
-### 5.3 Self-righting
+Until there are measurements, this is a claim about a design, not about a machine that works.
 
-The v31 analysis showed that a folded dart does not come to rest belly down (CG above the axis): it leans about 36 to
-42 deg on a flank, lies on its side or ends upside down (`kedge/DART_PHYSICS32.md`). v34 and v35 lower the CG to the
-axis and add a righting leg. Policy (`firmware/dart/API.md`, `/auto`):
+## 3. How it works, step by step
 
-- tilt under 15 deg: anchor directly;
-- tilt over 110 deg (on its back): the leg swings out over the nose and pushes the dart over end to end, then folds;
-- on a flank: both pods swing down with the drills off until the low pod rolls it onto its belly;
-- every 4th flank move is a leg flip; after 6 moves still not upright: fault `NOT_UPRIGHT`, reel in and fire again.
+![Figure 1. The parts of the system and how they talk to each other. Solid lines are inside one machine. Dashed lines go between rover and dart. Drawn from the files S11, S17 and S18.](fig/fig01_system.png "165 mm")
 
-The policy was developed in a rigid-body simulation (Rapier physics, `kedge/sim_righting/index.html` simCore) and
-checked on the v35 masses, pivots and stops (`kedge/sim_righting/v35_check`, one deploy worm on a rigid axle, line
-tied in the tail face).
+![Figure 2. The three poses of the dart v37, from its CAD model. In real use pose B happens while the dart lies on its side or back: the leg pushes against the ground and rolls it over.](fig/fig03_dart_steps.jpg "160 mm")
 
-| Case | Runs | Righted and anchored | Righting time median / max |
-|---|---|---|---|
-| Loam, random landings | 80 | 80 | 7.0 / 17.1 s |
-| Sand, random landings | 20 | 20 | 4.7 / 17.1 s |
-| Loam, 5 named poses (belly, back, flanks, nose down) | 20 | 20 | 4.0 / 13.9 s |
-| Sand, named poses | 10 | 10 | 4.0 / 13.9 s |
-| Loam, fixed arrival paths 25, 35, 45, 57 deg | 40 | 40 | 5.9 / 14.5 s |
+1. **Draw.** The motor turns forward. A gear pulls the sled back tooth by tooth against the springs. After every small step the motor turns back a little and winds up the line that has gone slack. There are 24 steps of 9.7 mm. Together they take about 46 s [S11].
+2. **Fire.** A person gives the order. The motor makes the line tight once more, then turns forward until the big gear reaches its gap without teeth. The sled is free and the springs throw the dart. The drum turns freely and lets the line out.
+3. **Land and turn upright.** A sensor in the dart feels how it lies. The leg swings out and pushes it over until it is belly down.
+4. **Drill.** One motor swings both drill arms down and back. The drills turn opposite ways, so their twist cancels. The winch pulls very gently meanwhile, because the tips bite better that way (section 7.4).
+5. **Check.** The dart reports its tilt and the current of its drills by radio. The rover gives the line a small test pull.
+6. **Tow.** The winch pulls the rover toward the dart. The program stops the pull at 40 N, and never allows more than 50 N. Nearer than 2 m it must stay under 40 N [S11].
+7. **Let go.** The drills turn backward and the arms fold up.
+8. **Come home.** The winch pulls the dart in, tail first. At the end it slides over the nose of the sled into the launcher. Nobody has tried this last step with real parts [S11].
 
-![Figure 7. Time to right itself against the roll at landing, 100 random v35 landings in the simulation. Belly-down landings need no righting; landings on the back take a leg flip (about 8 to 14 s).](fig/fig09_righting.png)
+## 4. The dart
 
-One load in the same runs needs attention: at the landing impact the simulation puts up to 2.1 N m (median 0.88 N m)
-through the locked deploy worm, above its 0.21 N m drive stall, in 76 of 80 loam runs. A self-locking worm holds more
-than it can drive, but its back-drive strength is not measured (the anchoring model assumed 0.6 N m). Bench test B2 in
-`kedge/DART_PULLTEST.md` measures it; see the risk list.
+![Figure 3. The dart taken apart. Grey is the frame with its caps and the two trays for boards and battery. Red are the two drill arms with their drills. The long orange part is the leg, the short one is the soft nose. The pale blue parts are covers that slide on.](fig/fig04_dart_exploded.jpg "108 mm")
 
-### 5.4 Flight stability
+### 4.1 One frame takes the force
 
-The folded dart is aerodynamically unstable on its own: its aerodynamic centre (about x 40 mm at 10 deg) is well ahead
-of the CG (x 75.6 mm), a static margin of about -0.9 calibre. Ballast cannot fix this at these speeds. What keeps it
-nose first is the tether: the light payout drag pulls the tail back along the flight path and makes a restoring
-moment. With the line tied in the tail face the tow arm is 76.4 mm (v34 68.9 mm), and the "neutral speed", above which
-the airframe's unstable moment would win, is 11.7 m/s, well above the 6.8 to 7.1 m/s flight. This is why decision
-D11 says never fire without the tether.
+The line pulls at the tail and the drills hold near the front. Everything between them has to carry the pull. In early versions this path went through a shell of two halves, screws and a back plate. Now it goes through one single print, the frame, made of nylon with carbon fibre (PPA-CF).
 
-![Figure 8. Peak angle of attack in flight against the rail pitch, launch tip-off disturbance 0.4 rad/s nose up (kedge/phys35/flight35.json). With the tether both v34 and v35 stay under 45 deg; without it v35 tumbles at every pitch.](fig/fig08_flight.png)
+The line is tied round a post that is part of the frame, 5.8 mm thick, inside the tail. A curved tunnel leads round it, so the line can be threaded from outside. The dart is designed for a pull of 75 N, half as much again as the program allows. At 75 N the hand calculation gives the post a safety factor between 1.65 and 2.5, depending on how stiffly its ends are held [S4]. This is one of the lowest factors in the dart, so the tie gets its own pull test before the first throw.
 
-| Rail pitch | Range (m) | Flight time (s) | Impact speed (m/s) | Path at impact (deg down) | Peak AoA with tether (deg) |
-|---|---|---|---|---|---|
-| 6 | 2.43 | 0.37 | 6.9 | 24 | 15.3 |
-| 20 | 3.71 | 0.62 | 6.7 | 32 | 15.8 |
-| 34 | 4.48 | 0.87 | 6.6 | 45 | 22.7 |
-| 47 | 4.39 | 1.07 | 6.5 | 57 | 20.9 |
+The covers, the nose and the trays carry nothing. There is no glue. Five equal screws hold the dart together, all reached from outside [S3].
 
-(v35, 6.8 m/s, 0.25 N line drag, tip-off 0.4 rad/s nose up; with a harsher 5 deg plus 1 rad/s disturbance the peak is
-22 to 28 deg, still nose first. These ranges use the dart flight model, not the D51 spincast peel.)
+### 4.2 Arms that rake back like a tent peg
 
-Impact. The v32 analysis gives rigid-body upper bounds of about 120 g on soft soil, 450 g on gravel and 950 g on hard
-ground at 34 deg; the BNO085 clips at 8 g in every case, and the PPA-CF couplers have a margin of only about 0.4 on
-hard ground: do not fire at concrete, rock or packed gravel (`kedge/DART_PHYSICS32.md` item 9).
+A tent peg stands with its head leaning away from the tent, so the rope pushes it deeper instead of pulling it out. The drills work the same way. The arms turn on an axle near the front. They swing down by about 50 degrees, and the tips point down and back, toward the rover [S3]. When the line pulls the dart backward, the soil pushes the tips forward. That tries to open the arms further, and there each arm meets a hard stop in the frame.
 
-### 5.5 Base launcher and spring energy
-
-Source: `base/spec/BASE_SPEC.md` section 8, `base/physics/SUMMARY.md`, `base/spec/D51.md` sections 1 and 4.
-
-![Figure 9. KEDGE on the launch rail (render/out/table_dart.png): carriage and pusher behind the dart tail, the wiper motor and coupler in front.](fig/fig12_dart_on_rail.jpg)
-
-Two Century C-243 extension springs (1.37 mm wire, catalogue 38.4 N maximum safe load, 302 mm maximum deflection)
-pull a printed carriage along the rail; the carriage pushes the dart's tail face.
-
-| Item | Value | Source |
-|---|---|---|
-| Spring rate and initial tension (assumed until the hang test) | 0.125 N/mm, 7.0 N | `base/spec/params.py` SPRING |
-| Stroke, extension at full cock | 241 mm, 265 mm (D30; fallback hole set 256.5 mm) | D30 |
-| Force per spring at full cock | about 40 N (4 percent over the catalogue rating, which is a 100,000 cycle figure) | `base/physics/FINDINGS.md` |
-| Stored energy, two springs | 12.1 J | SUMMARY |
-| Muzzle speed | 6.87 m/s with the 279 g D50 reference dart; about 7.14 m/s with v35 (249.6 g) | SUMMARY, D51.md 3 |
-| Launch | peak 18 g, stroke 59 ms, efficiency (dart KE / stored) 55 percent | SUMMARY |
-| Carriage stop | carriage 1.90 J plus spring 0.83 J at the stop; printed PLA flexure, 19 mm travel, peak about 287 N (limit 300 N, D6, D26) | SUMMARY |
-| Cock torque and current | 2.93 N m, 4.7 A at the wiper (D50); about 2.6 N m, 4.4 A (D51) | SUMMARY, D51.md 8 |
-| Cock trip | 6.5 A for 30 ms after a 50 ms blank | D33 |
-
-Drive (D51). The wiper output turns a coupler with a printed PLA shear pin (about 5 N m, D26), then the main shaft. In
-the forward direction sprag #1 (a CSK20PP in the 26T m2.5 drive gear) locks and turns the 40T big gear on the rail,
-whose sector layer draws the carriage rack back and releases it at its relieved last tooth: 553.8 forward wiper degrees
-per shot from rest, release at 432.7 (D50 kinematics, unchanged). New in D51: sprag #2 sits in the big gear hub on a
-fixed stub as a backstop, so a backward (reel) run can never let the spring back-drive the gear. That makes it possible
-to wind in the 0.24 m of slack the cock creates before the shot, and it is also why D51 has no de-cock.
-
-### 5.6 Range model
-
-Source: `base/physics/flight.py`, `base/physics/payout.py`, `base/out/ballistics.json` (contract C3).
-
-The base flight model is a point-mass dart with drag, launched from the rail exit, trailing a bead-chain tether
-(line weight, cross-flow and skin drag, ground contact) that pays out against a brake or a coupled reel model. Range
-is measured from the ground point under the rail pivot (D29). Each review recomputed it independently; a blind
-cross-check with no access to the code got the same muzzle speed (7.77 against 7.78 m/s on the same inputs).
-
-| D50 numbers (two springs, 279 g dart) | Value |
+| ![Stop](fig/fig05b_stop.jpg "82 mm") | ![Line](fig/fig05c_tie.jpg "82 mm") |
 |---|---|
-| Range at 38 deg, payout drag 0.25 / 0.5 / 0.75 N | 4.79 / 4.25 / 3.77 m |
-| Same shot without a tether | 5.16 m |
-| Flight time and apex at 0.5 N | 0.91 s, 1.32 m |
-| Impact at 0.5 N | 6.2 m/s, 55 deg down |
-| Sensitivity | every 10 mm less spring extension costs about 0.15 m |
+| **Figure 4a.** Cut through one drill arm in its working position. The finger on the arm lies on a step in the frame. The tow presses it there. | **Figure 4b.** Cut through the tail, seen from above. The line goes round a printed post that is part of the frame. |
 
-![Figure 10. Range against rail pitch: the D50 ballistics table for three payout drags (lines) and the D51 predictions at the fixed 34 deg rail for three spincast peel forces (markers).](fig/fig07_range.png)
+At a pull of 75 N each stop takes about 197 N, because the finger is only 14.7 mm away from the axle. The contact face has a safety factor of 13. The root of the finger is the weaker place, with 28.9 MPa and a factor of 2.8 [S4].
 
-D51 (`base/spec/D51.md` section 3, v35 dart at 7.14 m/s with the spincast end-pull peel): best range about 3.55 m at
-30 deg and 3.52 m at 34 deg with the assumed 0.8 N peel; 4.12 m at 33 to 34 deg if the real peel is 0.5 N; about
-0.3 N would be needed for 4.5 m. 34 deg was chosen because it is within 1 percent of the best at 0.8 N, it is the best
-at 0.5 N, it keeps the tow push on the carriage under the spring preload (5.8) and the rail-rear fork about 75 mm above
-the deck. The detailed D51 physics output (`base/out/d51/physics`) is still to come.
+The motor that swings the arms has a worm gear and can drive about 0.21 N m. In the simulated tows it carried 0.00 N m, in every run. The two stops together took about 4.7 N m [S7]. This is the point of the whole layout. In an older version the tips pointed forward, and there the tow loaded this motor with about 0.9 N m, four times what it can drive [S23].
 
-### 5.7 Spincast payout
+### 4.3 Drills, leg and electronics
 
-Source: `base/spec/D51.md` sections 1, 2 and 5; `base/spec/params.py` D51 block; heritage `kedge/gs/gs_gen.py` and
-`kedge/gs/physics_gs.py`.
+**Drills.** Each drill is a printed screw with its motor inside. The tip is a sharp point, and the thread starts 1.2 mm behind it [S21]. With a pitch of 12 mm and about 100 turns a minute a drill needs about 5.5 s to go in, if the soil lets it [S5]. The tips reach 46.5 mm deep [S3]. A bit of paperclip wire locks each drill on its arm, so that it cannot screw itself off [S21].
 
-A spincast reel has a stationary spool. In flight the line peels off the front of the spool over the rotor rim, so
-the spool does not have to spin up (no overrun, no bird's nest), and the only drag is the peel friction. To reel in, a
-rotor turns round the spool, a pickup pin pops out, catches the line and wraps it back onto the spool.
+**Leg.** The dart can land on its belly, its side or its back. A long leg lies along its top and swings through 178 degrees [S3]. On its way it pushes against the ground and rolls the dart over. Then it folds back. A worm motor holds it when the power is off.
 
-| Item | D51 value |
-|---|---|
-| Spool | stationary, 20 m of 1 mm Dyneema, core 36, flanges 58, 26 wide, 4 deg back taper; line pack radius 18 mm empty to 25.5 mm full |
-| Rotor | PPA-CF, skirt and radial pin guide; geared directly to the coupler's 50T bus gear in both directions (D51.md: 34T reel gear, 1.47 x wiper; params.py 1.6.0 at the time of writing: 40T, 1.25 x wiper; the CAD run sets the final value) |
-| Pickup pin | moved by a friction drag disc with a spiral slot: OUT when the rotor winds (wiper backward), IN when it unwinds (wiper forward) within the first 20 to 34 wiper deg |
-| Peel force | 0.8 N assumed (the overnight ground station model); not measured |
-| Line path | spool, axial eye in the cover, 693ZZ turn pulley under the pivot, under the rail floor, bottom and top pulleys at the rail rear (D36 positions), forward on the dart axis through the pusher hole to the tail tie |
+**Electronics.** A XIAO ESP32S3 board runs the dart. It has two double motor drivers for the four small motors, a tilt sensor, a current sensor, a small camera with its own video sender, and two lithium cells [S23]. There are no wires in the line. The dart talks to the rover by WiFi.
 
-Why the rotor has no one-way bearing of its own: the pin must be IN at the shot. A rotor on a one-way would sit still
-at the shot with the pin still OUT from the last reel-in, and the first peeling loop would catch the pin. Gearing it
-directly means every forward (cock or fire) run turns the rotor backward and retracts the pin; the cock stops short of
-the release so the fire run retracts the pin before the carriage lets go.
+## 5. The launcher
 
-### 5.8 Tow tension limit
+![Figure 5. The launcher D59 with the dart in place, from its CAD model. Green are the two side plates. The rail stands at 34 degrees, always.](fig/fig02_launcher.jpg "112 mm")
 
-There is no load cell in the MVP. The tow force is estimated from the wiper current measured by the BTS7960 current
-sense: torque is roughly proportional to current above the free-running current, and the line force follows through
-the reel radius and the path friction.
+### 5.1 One motor, and its direction picks the job
 
-| Build | Estimate (dart side) | Limit | Hard trip |
+| Motor | At the launcher | At the winch | Result |
 |---|---|---|---|
-| D50 (capstan, path gain 1.18) | T = 14.4 x (I - I_free) - 2.5 N | default 50 N, cap 55 N; first field tows at or under 40 N (D46) | 6.5 A averaged over 200 ms |
-| D51 (spincast) | T = k_T x (I - I_free) - T0, with k_T depending on the spool fill (line radius 18 to 25.5 mm) | default 40 N, cap 50 N | 6.5 A averaged over 200 ms |
+| Forward | a one-way bearing grips, the big gear pulls the sled back | a collar screws itself out of the drum's teeth, the drum is free | draw, then fire |
+| Backward | that bearing slips; a second one stops the big gear from turning back | the collar screws itself in, the drum winds | tow, reel in |
+| Off | worm gear and second bearing hold the springs | worm gear holds the drum | holds without current |
 
-The D51 cap also keeps the push of the line over the muzzle roller on the carriage, T (1 - cos a), at most about 15 N
-against the 19.9 N spring preload at 34 deg (D51.md section 8), so the tow cannot push the carriage off its home
-contact. The estimate must be calibrated with a luggage scale at the line end (MEASURE_LIST G9, CALIBRATION.md); the
-system test showed that with factory constants a simulated tow reached 61 N against a 40 N limit, and that even when
-calibrated a short, stiff line overshoots (F21: 46.2 N in the mission run and 50.4 N at full duty for a
-40 N limit, section 6). The worm gear holds the line
-unpowered when the motor stops, so the base holds the tension it reached.
+Between the two jobs there are 36 degrees of free play. The collar needs 29 degrees to move in or out. So the drum is always free before the sled moves [S11].
 
-Other trips (D51): take-up 3 N target with a 3 A trip; reel-in 5 A; final approach limited to 20 N (D41) with a 3 A
-trip; 50 ms blank after every start (D8).
+The motor is a 12 V car wiper motor with its own worm gear. On the motor in hand the old output shaft no longer turns, but the white nylon wheel inside does. So the machine takes its power straight from that wheel [S14]. A loose ring with claws between wheel and new shaft forgives about 1.5 mm of error.
 
-### 5.9 Electronics
+![Figure 6. Cut through the motor unit, from the building sheets. The white wheel is the part of the old motor that still turns.](fig/fig06_motor.jpg "84 mm")
 
-Source: `docs/build/SYSTEM_ELECTRICAL.md`, `firmware/base/WIRING.md`, `firmware/dart/WIRING.md`, `base/spec/D51.md` 7.
+### 5.2 Why the gears have the size they have
 
-Rover and base. A 3S LiPo (5200 mAh, 9.9 to 12.6 V) feeds an XT60 Y harness: lead #2 with a 20 A fuse to the BTS7960
-and the wiper motor (10 A blew on inrush in early bench work), lead #1 with a 10 A fuse to the Jetson barrel jack and a
-1 A tap for the RC832. The ESP32-S3 DevKitC is powered only from the Jetson's USB. D51 removes the drum branch (MP1584
-#2, DRV8833 #3, N20), the AS5600 and the HX711; the base senses with three printed contacts (an M3 screw head touching
-an M3 nut, internal pull-up, 20 ms debounce): SW_HOME (GPIO 21), SW_SEATED (41) and SW_INDEX (35, six bumps per wiper
-turn, the wiper angle), plus the BTS7960 current sense (GPIO 1) and a battery divider (GPIO 2).
+**From the motor to the main shaft: 16 to 44 teeth.** Three springs at full draw pull with 120 N. The big gear takes this at a radius of 50 mm, which is 6.0 N m. The gear that drives it has 26 teeth and the big gear 40, so the main shaft needs 3.9 N m, or 4.6 N m with friction [S12]. A wiper motor of this size gives perhaps 4.5 to 12 N m at its white wheel [S14]. That would be tight. The step from 16 to 44 teeth brings the need down to 2.3 N m, or 2.8 with dry gears. This is 39 % of a guessed 6 N m [S11] [S12].
 
-Dart. Two 18350 cells in series (6.0 to 8.4 V) through an OTOTEC 2S BMS and a JST shorting plug (the ON switch). The
-motors run directly from the pack through 2 x DRV8833 (#1: deploy and righting leg, #2: both drills in parallel with
-one pair of leads swapped so they counter-rotate). An INA219 measures the motor current (the buck taps before the
-shunt). An MP1584 buck at 5.04 V feeds the XIAO (through a Schottky diode), the camera and the VTX. The BNO085 gives
-attitude and the impact. Bench currents measured at 8 V: worm N20 20 to 27 mA free, about 180 mA stall; drill pair 60
-to 70 mA free, about 700 mA stall (`kedge/CLAUDE.md` section 2). These are the only measured electrical numbers so far.
+**From the main shaft to the winch: three equal gears of 26 teeth.** The drum sits 24 cm behind the main shaft. Before, one large wheel with 76 teeth bridged this gap. It was 195 mm across and could wobble by about 2 mm at the rim. Now three solid gears, each 70 mm across, turn on posts that are held at both ends. An odd number of gears keeps the drum's direction. The price is friction: the winch pulls about 9 % less for the same current [S14].
 
-### 5.10 Firmware state machines
+**The big gear has a gap.** Only 27 of its 40 teeth reach the sled. When the gap comes round, the sled is free. No separate trigger is needed [S11].
 
-Base, D51 (to be written; specified in `base/spec/D51.md` section 6). The firmware is a sequence of states driven by
-the Jetson's commands (`cock`, `arm`, `fire`, `reel`, `stop`, `retrieve`, `set line_m`, `cal`):
+**The fuse is made of printer filament.** Two pieces of 1.75 mm filament hold the small gear on its shaft. They should break at about 10 N m on the main shaft, 2.2 times what the draw needs [S11]. If something jams, they go first.
 
-| State | Wiper | Ends when |
-|---|---|---|
-| BOOT | off | switches read; SW_HOME open at boot is treated as cocked |
-| IDLE | off | command; a shot needs SW_SEATED and SW_HOME |
-| COCK | forward, full duty, slow over the last 60 deg | index count reaches the cock stop (about 400 deg, re-zeroed on the SW_HOME opening edge) |
-| TAKE_UP | backward about 30 percent | tension estimate about 3 N or 2.5 wiper turns |
-| READY | off | `arm`, then `fire` with the token (valid 3 s) |
-| FIRE | forward, full duty | index count reaches the rest (553.8 deg); SW_HOME ignored 0.5 s after the release, then must be closed |
-| FLIGHT, ANCHOR | off | dart reports landed, then ANCHORED |
-| TOW | backward | tension estimate reaches max_n; the worm holds |
-| RELEASE | off | dart reports released |
-| REEL_IN | backward, full duty | line estimate about 1.5 m |
-| APPROACH | backward about 30 percent | SW_SEATED closes; DART_STUCK on timeout or over 20 N |
+### 5.3 The winch
 
-Base, D50 (written and tested: `firmware/base`, base-1.3.1). All logic is plain C++ in headers so it runs on a PC
-against a plant model (`firmware/base/test/sim.h`): drum mover, aim, cock, fire, decock, wrap, tidy, tow, retrieve,
-power-loss recovery from NVS records, current trips, a 5 ms tick task with a watchdog. D51 reuses this structure,
-the C1 protocol, the trips and the power-loss handling, and drops the drum, aim and wrap states.
+The line runs straight from the top of the drum to the dart, without a pulley or a bend. The drum has room for 12 m of 1 mm line, but gets only 9 m, so that a loose loop cannot climb over its rim [S11]. When the shot starts, the line is already tight. So the drum speeds up together with the dart, and the line pulls with 7.7 N at most. With slack in the line the drum would be jerked, and the peak would be about 28 N [S11].
 
-Dart (`firmware/dart`, kedge-dart-v4.3). Phases IDLE, ARMED, FLIGHT, LANDED, ANCHORING, ANCHORED, RELEASING, FAULT.
-When armed it detects the launch (free fall or push-over) and the impact (over 3.5 g at least 250 ms after launch,
-D28), then starts `/auto` by itself: righting (5.3), milling deploy with the drills spinning, drills finishing,
-ANCHORED, then reports `moving` if the anchor creeps under the tow. `/release` reverses it. Safety and all I2C run in
-a FreeRTOS task every 5 ms; total motor current trip 2000 mA for 10 ms; WiFi deadman 350 ms on held keys; brownout or watchdog resets
-boot into FAULT with the motors off; a 50 Hz flight log keeps 12 s around each flight for the Jetson.
+![Figure 7. The launcher from behind. The line runs straight from the drum through the yoke to the tail of the dart. Three equal gears bring the turning from the main gear to the winch gear.](fig/fig07_launcher_rear.jpg "96 mm")
 
-### 5.11 Jetson vision and mission
+The winch winds 5 to 7.5 cm of line per second without load [S12]. So 6 m take about one and a half to two minutes (own sum). The current of the motor tells the program how hard the line pulls: about 15.4 N per ampere with a full drum, minus an offset [S12]. This number rests on a guessed motor and has to be calibrated with a luggage scale.
 
-Source: `jetson/README.md` (vision numbers: section 13), `jetson/REPORT.md`.
+![Figure 8. The winch taken apart, from the building sheets. The orange collar runs on the coarse screw of the shaft and joins or frees the drum. The hand crank is for the first tests.](fig/fig08_winch.jpg "122 mm")
 
-| Module | What it does | Checked on |
-|---|---|---|
-| Comms | C1 base client (USB serial, id-matched replies, events, reconnect) and C2 dart client (HTTP, 409 refusals, clock sync) | the real firmware logic (basesim) and the real dart firmware in a host simulator |
-| Flight analysis | flight phases from motion energy fused with the IMU, horizon pitch track, range estimate | synthetic flights with a realistic analog Caddx model: range median error 1.2 percent with the dart flight log, 4.4 percent video only |
-| Landing zone | ground region under a levelled horizon, classical features plus LDA prototypes, score 0 to 100 with reasons | re-learned on 216 realistic synthetic flights; verdict as expected 90 percent, no GO on sand, rock or water |
-| Aerial map | ORB features, RANSAC homography chain, landing marker | synthetic; marker median 0.07 m |
-| Targeting | click or orange marker on the Kiyo view, flat-ground range and bearing from the pivot | calibration routines; synthetic |
-| Mission | state machine with operator prompts before each dangerous step, JSONL log, recording and replay; `serve --sim` runs a whole mission on any PC | tests and the system test |
+### 5.4 What holds it together
 
-The mission and the mock base follow the D50 command sequence (aim, wrap, tidy, fly-in, unwrap). They must be cut down
-to the D51 sequence; with a fixed rail the targeting becomes "is the target at the fixed range, and if not, how far
-should the rover drive". The rover drive itself is not driven by the Jetson yet (unknown hardware): the tow asks the
-operator to drive.
+Two flat side plates carry the rail and the axles. The rail's square lugs sit in square holes, so shape takes the load and the screws only keep the parts in place. Every part that must stay is held by a screw: a tight fit alone does not count. All screws are the same size. The weakest teeth of the winch have a safety factor of about 1.9 at a pull of 75 N. The weakest of the parts that take the shot has 2.4 [S11]. A review of the version before found several places that needed a better hold (section 12.2).
 
-## 6. Verification done so far
+## 6. Size, mass, screws and print time
 
-Everything in this section is analysis, simulation or software test. **No part of the system has been built or run
-on hardware**, apart from early bench runs of single motors on a breadboard (section 5.9).
+All values that still change are in this one table. Both columns are the versions of 23 December.
 
-| Area | Method | Result | Source |
+| Item | Dart v37 | Launcher D59 | Source |
 |---|---|---|---|
-| Dart geometry v35 | exact-mesh collision sweep at 1 deg steps (leg 179 steps, pods 48 steps), hard stops, insertion sweeps, screw bite, one shell per printed part | CLEAN; hard stop overlaps only past the stops (deploy +2.5 deg 5.24 mm3); insertion sweeps zero; screw bite 10.1 mm3 each | `kedge/out35/audit.json`, `kedge/CLAUDE.md` 5 |
-| Dart in the launcher | v35 posed against the real launcher in every base state | FITS over 1684 states | `kedge/launcher_fit.py`, out35 |
-| Dart STEP and wiring | STEP reimport; wire room in the keel and top passages | all STEP valid; wire room OK | pack_v35 `step_check.json`, out35 |
-| Base geometry D50 | exact-mesh audit of the whole assembly over the mission | 272 parts over 47,622 states: two known small overlaps in passing poses (24.5 and 55.6 mm3, check by hand at assembly); 16 gear meshes pass | `base/out/base/audit.txt` |
-| Righting and tow (v35) | rigid-body sim, 170 landings in total | 100 percent righted and anchored; tow worm 0 N m; loam 45 to 49.5 N, sand 17.2 N | `kedge/sim_righting/v35_check` |
-| Flight (v35) | planar rigid-body sim with strip aerodynamics, 9 pitches x 4 disturbances, mass spreads | nose first in every tethered case; tumbles without the tether | `kedge/phys35/flight35.json` |
-| Base physics | launch, flight, payout, capstan, drivetrain, printed gears, recoil, mission models; 83 tests; 14 review rounds including a blind cross-check | numbers in 5.5 to 5.8 | `base/physics/REPORT.md` |
-| Base firmware D50 | PC logic tests against a plant model, fuzz | 470 of 470 checks; fuzz 300 seeds (27.9 h simulated, 928 shots) and 200 seeds with faults (19.5 h, 227 shots), no invariant violated; base-1.3.0 compiled (31 percent of flash) | `firmware/base/REPORT.md` |
-| Dart firmware | logic tests with a motor plant, fuzz, the real sketch in a host simulator, web page in headless Chromium | v4.2: 313 checks, 15 simulator tests, fuzz 6 seeds x 8000 episodes; compiles on esp32 core 3.3.12 and 2.0.17; 14 review rounds | `firmware/dart/REPORT.md` |
-| Jetson | pytest | 465 passed plus 6 slow real-firmware tests (7 Nov) | `jetson/REPORT.md` |
-| Whole system | the three real code bases talking over a pseudo-terminal and HTTP, with a plant and fault injection (power loss, USB unplug, serial garbage, jams) | 49 of 55 scenarios pass, including the nominal mission, the refusals and every power-loss phase | `systest/REPORT.md` |
+| Size | 160 mm long, 64.7 mm wide, 43 mm high when folded | floor plate 239 x 279 mm | [S3] [S11] |
+| Mass, from the drawing | 255 g: 121 g printed, 134 g bought parts and wires | whole machine unknown; moving sled 146 g, drum 41 g | [S2] [S11] |
+| Mass, weighed | | | none yet |
+| Balance point, folded | 82 mm behind the nose tip, 1.4 mm above the axis | | [S2] |
+| Screws M3 x 8 | 5 | 57 (60 if the motor's old cover screws are gone) | [S10] [S11] |
+| Brass inserts M3 | 7 | 20 (27 if those of the trial parts are not used again) | [S10] [S11] |
+| Other small parts | 2 nuts M3, 4 paperclips | 2 bits of 1.75 mm filament (the fuse), 2 one-way bearings, 1 to 3 springs | [S10] [S11] |
+| Print time | 10.2 h for the real dart; 9.7 h for the plastic test build | 156 h in 24 small files, trial parts included; the clean set of 14 plates takes 142 h | [S10] [S15] |
+| Plastic | 141 g for the real dart: 100 g PPA-CF, 19 g PLA, 16 g PETG, 7 g TPU, with supports | 4.4 kg PLA, 0.89 kg PPA-CF, 0.05 kg TPU | [S10] [S15] |
+| Shop price of the parts | together about A$956 used, A$1,211 to buy in whole packs | | no labour, no postage [S29] |
 
-System test failures still open (D50 firmware): F21, the tow on a stiff 3 m line overshoots the limit plus 15 percent
-bound (46.2 N in the mission run and 50.4 N at full duty, against a 46.0 N bound for a 40 N limit); four scenarios
-whose injected fault is never reached (the tow leaves too little line for the capstan reel-in step).
+## 7. The models, and what they cannot tell
 
-![Figure 11. v35 audit sheet: 24 views folded, deployed and in motion (kedge/out35/audit_sheet.png).](fig/fig11_audit_v35.jpg)
+A model is only as good as its inputs, so they come first.
 
-### 6.1 Honest limits
+| Model | What it includes | What was guessed or left out |
+|---|---|---|
+| Throw [S12] | spring force, friction of the sled, mass of sled and dart, the drum that has to spin up, gravity, air drag, drag and weight of the line | spring strength from a data sheet; friction 0.30; how hard the soft finger brakes the drum; wind |
+| Flight attitude [S6] | air forces on slices of the real shape, pull of the line, small pushes at the start | tumbling in three directions at once; gusts |
+| Turning upright and tow [S7] | rigid bodies on flat ground, motor limits, 170 landings | stones, grass, slopes, soft ground that swallows the leg |
+| Drill entry [S5] | balance of forces by hand, dart lying still | the soil itself: whether a tip bites is not calculated |
+| Holding force [S8] [S9] | in the simulation a fixed largest force per drill; in an older sum a theory for piles pushed sideways | real soil; layers; roots; water; damage done by drilling |
+| Strength [S4] [S11] [S12] | hand formulas at the most loaded places | print faults, ageing, heat, repeated load |
 
-- Nothing is built. Every performance number is a model with assumed inputs: the spring rate and initial tension, the
-  wiper motor (dimensions, free speed, stall), the spincast peel force, the dart's bought-part masses, the soil
-  cohesion, the worm back-drive strength and the rover (4 kg, 0.30 m wheelbase, 0.15 m deck assumed).
-- The anchoring and righting results come from one simplified soil model (an isotropic 25 N cap per drill in the
-  righting sim; Broms lateral piles in the anchoring model). The real holding can be higher or lower.
-- The firmware and system tests run against plant models written by the same project; they prove the logic, not the
-  physics. Motor and gear friction, clutch feel and camera optics are not modelled.
-- D51 is a specification. Its CAD, its physics run, its firmware and the Jetson changes are not done, so none of the
-  software results above apply to D51 as such. The launch train, contacts and trips it keeps were verified in D50.
-- The vision was tuned on synthetic frames and must be re-learned on real Caddx Ant footage.
+The main guessed inputs are listed in [S13]. The most important ones are the motor's strength (6 N m at the white wheel, range 4.5 to 12) and the springs.
 
-## 7. Test plan for the physical prototype
+### 7.1 Energy and speed
 
-The staged plan is `docs/build/TEST_PLAN.md` (written for D50). For D51 the stages stay in the same order, minus the
-aim, the drum and the wrap: stage 4 tests cock, take-up, fire and reel; stage 7 is reel-in and approach. The dart has
-its own bench test (`firmware/dart/BENCH_TEST.md`, written for v34: the v35 deploy turns the other way) and the soil
-pull test (`kedge/DART_PULLTEST.md`). Never fire without the tether attached. Film each stage as in
-`docs/report/FILMING_PLAN.md` and give each result its video ID.
+Each spring is stretched from 24 to 265 mm. The force rises from about 10 to 40 N [S11] [S12]. The mean force times the way gives the energy:
 
-Fill the blank columns during the tests. "Predicted" is the repository value the result is compared with.
+```
+(10.0 + 40.1) / 2 x 0.241 m = 6.0 J per spring
+```
 
-### 7.1 Measurements before printing (MEASURE_LIST A, B)
+Three springs store 18.1 J, and about 2.4 J go into friction. The rest moves 484 g: dart, sled, a part of the springs and the turning drum. The speed is then the square root of 2 x 15.7 / 0.484, which is 8.05 m/s. The full model gives 8.15 m/s [S12]. They agree because they use the same inputs. This checks the sums, not the springs.
 
-| Item | Assumed now | Measured .................... | Date | Note or photo |
-|---|---|---|---|---|
-| Wiper shaft diameter, flats, thread, length (A1 to A3) | 10 mm, 8 mm flats, M8, 20 mm | | | |
-| Wiper mount holes, housing (A4, A5) | typical car wiper | | | |
-| Spring free length L0 (B1) | 165.1 mm | | | |
-| Spring rate k, both springs (B2) | 0.125 N/mm | | | |
-| Spring initial tension F0, both springs (B2) | 7.0 N | | | |
-| Force at full cock 265 mm, stronger spring (B4) | about 40 N (use hole set F if over 38.4 N) | | | |
-| Dart mass, finished, with putty and knot (F2) | 249.6 g (v35 CAD) | | | |
-
-### 7.2 Base bench stages (D51)
-
-| Stage | Test | Predicted or pass criterion | Measured .................... | Pass | Date | Video |
+| Springs | Energy | Speed | Distance with line | Time in the air | Highest point | Highest push on the dart |
 |---|---|---|---|---|---|---|
-| 0 | Fit and risk coupons | every check on the coupon sheets passes | | | | |
-| 1 | Power-on | no short; ESP32 replies; vbat within 0.3 V of the meter | | | | |
-| 2 | Wiper alone: direction and free current | forward jog = cock direction; free current about 1 to 2 A at jog power | | | | |
-| 2 | Current sense calibration (G1) | two-point fit | | | | |
-| 3 | Contacts SW_HOME, SW_SEATED, SW_INDEX | each changes and returns; 6 index bumps per wiper turn | | | | |
-| 4 | Dry cock and fire with rubber bands, 10 cycles | carriage travels, releases, re-engages; backstop holds during backward runs | | | | |
-| 4 | Spincast pin in and out | pin OUT on backward, IN within the first 20 to 34 deg forward | | | | |
-| 4 | estop in each kind of move | wiper stops at once | | | | |
-| 5 | Springs on, no dart, 6 shots | carriage stops on the flexure; nothing cracks | | | | |
-| 5 | Cock current peak | about 4.4 A (D51); trip 6.5 A | | | | |
-| 6 | Spincast peel force (hanging weights on the line) | 0.8 N assumed; 0.3 to 0.8 N plausible | | | | |
+| 1 | 6.0 J | 4.2 m/s | 2.0 m | 0.61 s | 0.74 m | 7 g |
+| 2 | 12.1 J | 6.8 m/s | 4.4 m | 0.84 s | 1.16 m | 18 g |
+| 3 | 18.1 J | 8.2 m/s | 5.9 m | 0.97 s | 1.46 m | 25 g |
 
-### 7.3 Shots with a dummy dart (stage 6) at the fixed 34 deg rail
+All values are from [S12], for a launcher on the rover and level ground. From the floor the distances are 1.9, 4.3 and 5.8 m [S11].
 
-Dummy: spare dart shells taped shut with sand or nuts to the real mass (about 250 g with the nose putty), nose painted
-bright, tether tied in the tail face.
+![Figure 9. Calculated distance against the angle of the rail. The bars show what happens when the soft finger brakes the drum less (0.25 N) or more (1.5 N) than the assumed 0.5 N. Data: S12.](fig/fig09_range.png "128 mm")
 
-| Shot | Peel force N | Muzzle speed (video) m/s | Range from the pivot ground point m | Nose first (yes or no) | Payout clean | Video |
-|---|---|---|---|---|---|---|
-| Predicted | 0.8 | about 7.1 | 3.52 (4.12 at 0.5 N) | yes | yes | |
-| 1 | | | | | | |
-| 2 | | | | | | |
-| 3 | | | | | | |
-| 4 | | | | | | |
-| 5 | | | | | | |
-| Mean | | | | | | |
+The angle of the rail matters little between 30 and 42 degrees, so a fixed rail at 34 degrees costs almost nothing. The brake on the drum matters a lot. With three springs the distance falls from 6.4 to 4.5 m between the lightest and the hardest brake [S12]. But with a very light brake the drum throws loose line after the landing.
 
-Pass: nose first, clean payout, range within 30 percent of the prediction. After two or three shots run
-`calib.py range` to fit the muzzle speed factor (TEST_PLAN stage 6 step 5).
+### 7.2 Flight
 
-### 7.4 Reel and tow (stages 7 and 7b)
+The balance point of the dart lies behind the centre of the air forces, so without a line it would tumble. The older v35 did this in the model [S6]. The line cures it: it pulls gently at the tail and keeps the nose forward. In the model the present dart flies nose first with one, two and three springs, with the rail at 34 degrees. The worst case is one spring and very little pull from the line. There the nose swings 44.4 degrees off the path, just inside the limit of 45 degrees that was set. One case fails: one spring on a rover that stands 13 degrees nose up [S6].
 
-| Test | Predicted or pass criterion | Measured .................... | Pass | Date | Video |
+### 7.3 Turning upright
+
+![Figure 10. How long the simulated dart needs to turn upright, against the way it lies after landing. Data: the random landings in S7.](fig/fig10_righting.png "128 mm")
+
+The simulation ran 100 random landings, 30 fixed positions and 40 fixed flight paths, in two kinds of soil. The dart ended upright with its drills in the ground in all 170 runs. The random landings on loam took 8.8 s in the median and 17.1 s at most [S7]. Landings on the back take longest.
+
+A count of 170 of 170 only says that the idea works on flat, clean ground inside a program. The real count will probably be lower.
+
+### 7.4 Do the drills bite?
+
+This is the largest doubt in the dart. The arms swing round a hinge, so the arm motor cannot push a drill along its own length. Only the weight of the dart does that, and it gives about 0.2 N per drill. That is the weight of 20 g. A gentle pull on the line helps, because the tips point back: 2 N on the line gives about 1.3 N per drill, and 3 N about 1.8 N. With more than about 5 N the tips start to skate [S5].
+
+So the winch pulls gently while the dart drills. The dart should creep back by about 11 cm while the arms finish their swing [S5]. Whether 1 to 2 N are enough to start a printed drill in real soil is unknown. A test with one drill in the hand can answer this in five minutes, so it comes first.
+
+### 7.5 How hard can the rover pull?
+
+In the simulation, soil is one number: the largest sideways force that one drill can take. It is set to 25 N for moist loam and 7 N for dry sand [S8]. Two drills then give 50 N or 14 N, and the friction of the belly adds or takes a little. So the result of the simulated tow is mostly what was put in. It shows that the dart does not flip, slide off or break its arms before the soil gives way. It does **not** show how strong the soil is.
+
+The project uses about 49 N for loam and about 17 N for dry sand [S1]. The present result file gives 44 to 55 N in loam, with a median of 53 N, and 16.7 to 17.9 N in sand [S7]. The 49 N is the median of the older v35. This report keeps the lower number, because the difference is much smaller than the doubt about the soil.
+
+![Figure 11. Calculated holding force against the stickiness of the soil. Made for the older dart v31, with a theory for short piles (R11). The method is the same, the drills were a little different. Data: item 5 in S9.](fig/fig11_soil.png "128 mm")
+
+Figure 11 shows how large that doubt is. Between a weak and a strong loam the same dart holds 23 or 157 N. A drill also cannot enter firm clay at all [S9]. Only a pull test can settle this.
+
+### 7.6 The Moon
+
+The 49 N must not be used for the Moon. The loam in the model has a stickiness of 5 kPa, the top 15 cm of Moon soil about a tenth of that [S25]. The dart would weigh only 0.4 N there, so nothing would push the drills in. An Earth prototype can test the idea, but it cannot show that it works in space.
+
+## 8. The programs, and how they were tested
+
+Three programs work together. One runs on the board in the launcher and moves the motor. One runs in the dart. The third runs on a Jetson computer on the rover, reads the pictures and leads through the mission. A person on a web page still gives the order to arm and to fire.
+
+Some rules are built in. After a power cut a drawn launcher starts again as "drawn" and moves nothing by itself. The motor stops when its current goes too high. The rover refuses to tow when the pull was never calibrated [S20].
+
+The programs were tested against simulated machines: another program plays the motor, the springs, the line and the contacts, with friction and errors.
+
+| Test | Result | Source |
+|---|---|---|
+| Launcher program 3.0.4, logic checks | 596 of 596 passed | [S17] |
+| Launcher program, random orders, broken contacts and power cuts: 497 simulated hours, 7,600 shots | one shot with 15 mm of loose line, where the test allows 11.5 mm; nothing else | [S17] |
+| Dart program 4.6, four test sets | 364 of 364, 16 of 16, 10 of 10, 12 of 12 | [S18] |
+| Program on the Jetson | 467 of 467 fast tests, 19 of 19 slow tests | [S19] |
+| Whole missions with all three programs | 23 of 23, two of them only on the second run | [S20] |
+| Launcher drawings: do moving parts touch? | none in 38,456 positions of 94 parts, after one repair (a contact lever cut 0.8 mm into the rail) | [S28] |
+| Dart drawings: do moving parts touch? | none, in steps of 1 degree, and every part can be slid into place | [S3] |
+
+The 23 missions include power cuts, a jammed drill, a lost WiFi link, a line that catches, and a dart that drags at 20 N. They found real faults that were then repaired. One example: with a very short line, a test pull of 15 N peaked near 40 N, because the line went tight at full speed. One weakness stays: on a line shorter than about 3 m the real pull can be up to 18 N above the limit [S20].
+
+One finding is a warning. When the program was told the wrong number of springs, 145 of 300 simulated launchers stopped with a fault, and 2 let go during the draw [S17]. So nobody may stand in front, whatever the program says.
+
+The picture program was tested only on artificial pictures. With the flight log of the dart, its distance was wrong by 1.2 % in the median. It never said "good ground" for sand, rock or water in 24 tries [S19]. How it does on real video is unknown.
+
+**The largest gap:** the present versions of the launcher and dart programs have never run on a real board, and no motor has been moved by them [S17] [S18].
+
+## 9. How the design changed, and why
+
+### 9.1 The dart
+
+![Figure 12. OLD dart versions, for history only. None of these is the present design. Same camera for all.](fig/fig12_old_darts.jpg "126 mm")
+
+| Old version | What was new | What was wrong with it |
+|---|---|---|
+| v26 to v31, November | a kick leg that planted a third drill ahead of the nose, two drills at the sides | it could not lie on its belly by itself; the drills swept sideways through the soil, which the arm motor could not do [S9] |
+| v32 | motors inside hollow drills | the drills were so thick that they might not have unscrewed again [S26] |
+| v33 | slim, pointed drills | still no way to turn upright |
+| v34 | the righting leg; one motor fewer | the tips pointed forward, so the tow pulled the arms off their stops and against their motor: about 0.9 N m on a motor that drives 0.21 [S23] |
+| v35 | the arms turned round, tips back like a tent peg | the shell of two halves carried the load; the stops were short |
+| v36, December | one frame for all forces, longer stops | printed for real; see the next table |
+
+The turn from v34 to v35 was the most important step. The simulated hold in loam went down a little, from 55 to about 49 N [S26]. But the load moved from a small gear to a solid piece of plastic.
+
+**The first full size print.** In December the student printed v36 in PLA, put it together, and noted what felt wrong [S21]. This was the most useful test of the project so far. It showed what the simulations had not.
+
+| Found on the printed v36 | What v37 does about it |
+|---|---|
+| The leg motor's holder sat loose and nearly fell out | the space round it is filled, one screw holds it |
+| The trays for the boards were shaky, a click held them | they slide under lips into a wedge; the tail cover locks them |
+| Joints were too tight for a real printer | one table of gaps for all joints, and a small fit test to print first |
+| Hard to take apart | no glue, five screws, all from outside |
+| The line pulled on a back plate that was only a cap | the line goes round a post in the frame |
+| Nothing held the nose | a bead snaps into a groove |
+| No room for the wires | channels for them; all 47 wires were checked together in the drawing |
+| Small tabs broke when the supports came off | no thin tabs on parts that are handled |
+| Drill tips blunt, thread started too high | sharp tip, thread down to 1.2 mm from the point |
+
+One more fault came out later, when photographs of the real motors were measured. Both worm motors had been drawn turned by 90 degrees, with the shaft 2 mm off. They would not have fitted the printed frame. Nobody had tried them in it [S3].
+
+The new line tie took three tries. The line could not be threaded round the first two bars. The third, a post with a curved tunnel, works in the drawing [S21]. The lesson: ask "can a hand do this?" as early as "is it strong enough?".
+
+### 9.2 The launcher
+
+| ![Old](fig/fig13a_old_station.jpg "82 mm") | ![Old](fig/fig13b_old_d50.jpg "82 mm") |
+|---|---|
+| **Figure 13a.** OLD: the station of 3 November. | **Figure 13b.** OLD: launcher D50, a picture made by a computer, not a photo. |
+
+| Old version | Idea | Why it was left |
+|---|---|---|
+| Plan of September | a cocked spring launcher and a separate winch | needed a second motor [S27] |
+| Station of 3 November | one motor, a reel like a fishing reel, fixed angle | no aim, not the winch the student wanted, needed bought parts [S26] |
+| D50, early November | aims up and down; a drum with a second small motor switches between jobs | 202 printed pieces and about 213 hours of printing [S27] |
+| D51, December | no aim, fixed rail; the motor's direction picks the job; fishing reel again | a plain drum needs fewer parts and lets the line leave straight |
+| D52 | drum in line with the rail, with the screw collar | the real motor's old output no longer turns |
+| D53 to D55 | driven from the white wheel; two flat side plates; one kind of screw | 85 screws of six lengths became 40 equal ones |
+| D56, D57 | second window for the safety bar; three equal gears instead of one large wheel | gear stand leaned, and nearly touched the winch |
+| D58 | stiffer gear stand; friction counted honestly | important parts hung on bits of filament; gears with too little play |
+| D59, now | a screw on every part that must stay, more play in the gears, better rest for the sled | not printed yet |
+
+The big step was D51. The student asked for fewer parts and only two jobs: fire it and reel it in [S14]. This threw away most of D50.
+
+## 10. What was really built and measured
+
+There are no photographs of the printed parts in the repository. So this section rests on written notes.
+
+**[GAP: photos of the printed v36, the breadboard, the wiper motor and the v37 test build. With date and a ruler in the picture.]**
+
+| What | Result | Source |
+|---|---|---|
+| Early hand experiments, May to June: line wrapped round a post, line off the end of a spool, a hand thrown weighted line | notes in the student's project folio | [S1]; the folio is not in the repository, so this could not be checked |
+| Small reels printed and turned by hand, a dart at 55 % size, a launcher at 30 % size, a hand test launcher of 21 pieces | built | the same |
+| All five motors of an earlier dart and the current sensor on a breadboard | ran | the same |
+| Wiper motor rebuilt to two wires, on its driver | ran | the same |
+| Current of a worm motor at 8 V | 20 to 27 mA free, about 180 mA stalled | [S23] |
+| Current of the pair of drill motors at 8 V | 60 to 70 mA free, about 700 mA stalled | [S23] |
+| Rover camera calibrated | error 0.32 pixels, field of view 73 degrees | [S22], 11 December |
+| Launcher board and Jetson joined by USB for 10 minutes | about 22,000 orders, 0 errors, 1.8 ms for an answer in the middle | [S22], 12 December, bare board, older program 2.0.0 |
+| Dart board over WiFi for 40 s | 127 answers, 0 errors, 28 ms in the middle, 346 ms at worst | [S22], 12 December, bare board, older program 4.4 |
+| Video receiver | 897 pictures in 30 s without a failed read; no camera was connected | [S22], 13 December |
+| Full size test print of dart v36 in PLA | put together, faults listed in section 9.1 | [S21] |
+| Test print of dart v37 in PLA | started on 23 December, without the small fit test before it | [S22] |
+
+One warning came out of the link tests: the dart board was reported very hot after about 40 minutes. The cause is unknown [S22]. Nothing of the launcher D59 is printed yet [S28].
+
+## 11. Test plan
+
+The tables are the same as in the plan for a paper [S24]. "Model says" was filled in before the tests. The tables 11.4 and 11.5 stay empty until something is measured.
+
+### 11.1 The six that matter most
+
+1. **Throw:** speed and distance, 10 shots per number of springs.
+2. **Upright:** 30 landings from real throws or drops.
+3. **Bite:** do the drills go in, 10 tries per soil, with a slack line and with a gentle pull.
+4. **Hold:** the pull at which the dart starts to move, 10 fresh spots in each of 2 soils.
+5. **Compare:** the same pull test with a plain anchor of the **same mass**, in the same soils on the same day.
+6. **Whole cycle:** 20 full cycles in a row, with every failure written down.
+
+Test 5 makes it science. Without it nobody can say what the drills are good for.
+
+### 11.2 Rules and sums
+
+- Fix the number of tries before the start. Do not stop early because it looks good.
+- Mix the order of the anchors with a coin. Use a fresh spot, at least half a metre from the last one.
+- Count every try. If one is left out, say which and why.
+- If something breaks and the design changes, start the count again.
+- Give mean, standard deviation and a 95 % interval. Show every point in the plot.
+- Compare two anchors with a Welch t test, chosen before the test. Do not tune the model on the same data that test it.
+
+So ten good tries out of ten do not mean "it always works". The true rate can still be anything from 69 to 100 %. With 20 of 20 it is 83 to 100 %, with 30 of 30 it is 88 to 100 %, and with 27 of 30 it is 74 to 98 % [S24].
+
+### 11.3 What is measured and how
+
+| No. | What | How | Repeats | Model says |
+|---|---|---|---|---|
+| 0 | Mass of the dart as flown | kitchen scale | 3 | 255 g |
+| 1a | Spring force against stretch | hang known weights, 6 points | 3 springs, 3 runs each | 12.1 J for 2 springs |
+| 1b | Speed, 1 spring | phone at 240 pictures a second, ruler in the picture | 10 | 4.2 m/s |
+| 1c | Speed, 2 springs | same | 10 | 6.8 m/s |
+| 1d | Speed, 3 springs | same | 10 | 8.2 m/s |
+| 1e | Distance, 1 spring | tape, to the landing point, line on | 10 | 1.9 to 2.0 m |
+| 1f | Distance, 2 springs | same | 10 | 4.3 to 4.4 m |
+| 1g | Distance, 3 springs | same | 10 | 5.8 to 5.95 m |
+| 1h | Lands nose first? | video from the side | all shots | yes |
+| 2a | Turns upright, loam | from real landings | 30 | 170 of 170 (all soils) |
+| 2b | Turns upright, sand | same | 30 | see 2a |
+| 2c | Time to turn upright | video | same shots | median 8.8 s, at most 17.8 s |
+| 3a | Drills go in, slack line, loam | depth with a ruler, seconds | 10 | may skate |
+| 3b | Drills go in, 200 to 300 g pull, loam | same | 10 | should bite |
+| 3c | 3a and 3b in sand | same | 10 and 10 | unknown |
+| 4a | Pull at the first slip, moist loam | luggage scale, about 5 N more each second, fresh spot each time | 10 | about 49 N |
+| 4b | Pull at the first slip, dry sand | same | 10 | about 17 N |
+| 5a | Plain anchor of the same mass, loam | same way, same day, mixed order | 10 | no model |
+| 5b | Plain anchor of the same mass, sand | same | 10 | about 75 N in [R1] |
+| 6 | Unscrews and comes free | after each pull | all | should work |
+| 7 | Tow: time and distance | rover on soil, wheels off, then on | 5 each | limit 40 to 50 N |
+| 8 | Steepest slope with and without the anchor | tilted board with soil, or a bank | 5 each | no model |
+| 9 | Line force from the motor current | against the scale, 6 loads | 5 each | 15.4 N per ampere |
+| 10 | Whole cycle without a hand on it | full mission | 20 in a row | 23 of 23 in software |
+| 11 | Damage | look at every printed part | after 20 cycles | unknown |
+
+### 11.4 Results
+
+| No. | Mean or count | Standard deviation | 95 % interval | Failures | Date, video |
 |---|---|---|---|---|---|
-| Reel-in to about 1.5 m, 5 cycles | line lays on the spool, no loops | | | | |
-| Approach until SW_SEATED, 5 cycles | dummy seats tail first, under 20 N | | | | |
-| Next shot after a reel cycle | clean payout, pin IN | | | | |
-| Bench tow at 30 N then 40 N (scale on a post at least 5 m away) | base holds at 35 to 45 N on the scale | | | | |
-| Tension law k_T at a full spool | starting constants in params D51 | | | | |
-| Tension law k_T at a part-empty spool | k_T changes with the line radius | | | | |
+| 0 | | | | | |
+| 1a | | | | | |
+| 1b | | | | | |
+| 1c | | | | | |
+| 1d | | | | | |
+| 1e | | | | | |
+| 1f | | | | | |
+| 1g | | | | | |
+| 1h | | | | | |
+| 2a | | | | | |
+| 2b | | | | | |
+| 2c | | | | | |
+| 3a | | | | | |
+| 3b | | | | | |
+| 3c | | | | | |
+| 4a | | | | | |
+| 4b | | | | | |
+| 5a | | | | | |
+| 5b | | | | | |
+| 6 | | | | | |
+| 7 | | | | | |
+| 8 | | | | | |
+| 9 | | | | | |
+| 10 | | | | | |
+| 11 | | | | | |
 
-### 7.5 Dart bench (firmware/dart/BENCH_TEST.md) and pull test bench (kedge/DART_PULLTEST.md part A)
+**Stop at 4 kg on the scale (about 39 N) when the frame is PLA, and at 8 kg with the real frame** [S5]. So the test build can only show "at least 39 N", if it does not slip before.
 
-| Test | Predicted | Measured .................... | Pass | Date | Video |
-|---|---|---|---|---|---|
-| Directions: pods down, leg over the nose, drills screw in (left clockwise, right anticlockwise from the pivot end) | as BENCH_TEST step 0 | | | | |
-| Deploy worm stall current at 2S | about 180 mA at 8 V | | | | |
-| Drill pair stall current at 2S | about 700 mA at 8 V | | | | |
-| B1 worm stall torque | about 0.21 N m | | | | |
-| B2 worm back-drive strength (unpowered, stop at 1 N m) | 0.6 N m assumed; sim landing loads up to 2.1 N m | | | | |
-| B3 drill motor stall torque | about 0.18 N m | | | | |
-| Righting from the back on a towel, 5 tries | leg flip, upright | | | | |
-| Righting from each flank, 5 tries | pods roll it upright | | | | |
-| Full `/auto` in a tray of damp soil | ANCHORED; note time and warnings | | | | |
-| `/release` | drills out, pods up, free | | | | |
+### 11.5 The soil, every time
 
-### 7.6 Anchor in soil (stage 8) and pull test (DART_PULLTEST part B)
-
-Three pulls per soil, each in fresh ground at least 30 cm from the last holes; stop at 50 N. Holding = the force at 5
-mm of tail movement.
-
-| Soil, pull | Anchor time s | Warnings | Force at 5 mm N | Force at first slip N | Dart pitch at slip deg | Release ok | Video |
-|---|---|---|---|---|---|---|---|
-| Predicted, moist loam | under 150 | none | about 45 (sim) | 45 to 49.5 (sim) | about 12 | yes | |
-| Moist loam 1 | | | | | | | |
-| Moist loam 2 | | | | | | | |
-| Moist loam 3 | | | | | | | |
-| Predicted, dry sand | under 30 | | | about 17 (sim) | | yes | |
-| Dry sand 1 | | | | | | | |
-| Dry sand 2 | | | | | | | |
-| Dry sand 3 | | | | | | | |
-
-Tow limit rule: the hand result minus 10 N, never above 40 N for the first field tows.
-
-### 7.7 Full mission (stage 9)
-
-| Run | Target distance m | Landed m from target | Righting needed | Anchored | Tow limit N | Rover moved m | Released and seated | Faults | Video |
+| No. | Day and spot | Soil name | Wet mass (g) | Dry mass (g) | Water (%) | Volume (mL) | Density (g/mL) | Simple strength | Weather |
 |---|---|---|---|---|---|---|---|---|---|
 | 1 | | | | | | | | | |
 | 2 | | | | | | | | | |
 | 3 | | | | | | | | | |
+| 4 | | | | | | | | | |
 
-Pass: the whole sequence runs with only the expected operator confirmations, the dart anchors, the rover is pulled
-toward it, the dart releases and is reeled home.
+Water in percent is the lost mass divided by the dry mass, times 100. The dry mass is weighed after an oven at about 105 °C. For the simple strength, drop the same steel rod from the same height five times and measure how deep it goes. Without these columns nobody can repeat the test. An old study of anchors for the Moon warned that its dense test soil held more than real soil would [R15].
 
-## 8. Risks and next steps
+## 12. Limits and known weak points
 
-### 8.1 Risks
+### 12.1 Limits of the idea
 
-| Risk | Effect | Mitigation now | Retired by |
-|---|---|---|---|
-| Real soil holding lower than the sim (v35 sim 45 to 49.5 N in loam, 17 N in sand) | the rover cannot tow itself, or the dart drags | tow limit from the hand pull minus 10 N; tow stops on the dart's `moving` report | pull test (7.6) |
-| Spincast peel force higher than 0.8 N | range under 3.5 m | fixed rail at the 0.5 N optimum; peel friction can be tuned | peel test and dummy shots (7.2, 7.3) |
-| Springs 4 percent over the catalogue rating, no spring guard in D51 | a hook or coil fails, parts fly | safety glasses, nobody within 1 m beside the rail while cocked, check both hooks each session; the D50 guard bolts on | hang test and 6 dry shots (7.1, stage 5) |
-| No de-cock in D51 | a cocked launcher after a fault can only be emptied by firing | cock is refused without SW_SEATED; operator finishes with `cock` then `fire`, tether on | procedure |
-| Landing impact loads on the locked deploy worm (sim up to 2.1 N m) | stripped worm gear, pods no longer hold position | press-fit couplers with no play; nose putty | B2 back-drive test, dummy-dart drop onto soil |
-| Tow overshoot on a short stiff line (F21: 46 to 50 N for a 40 N limit in the system test) | anchor pulled out or parts overloaded | first tows at or under 40 N; line at least 5 m; calibrate the law | bench tow (7.4) |
-| Tension estimate wrong without calibration (61 N against 40 N in the sim) | over-pull | firmware refuses a tow without calibration (F28 guard) | G9 calibration |
-| Printed shear pin slips early or late (layer lines on the shear plane slip at 2.5 to 3.3 N m) | cock fails or no protection | print lying down; break 3 spares on a torque arm first (D44) | G14 |
-| Wiper motor dimensions and torque unknown | coupler and motor plate do not fit | parametric motor plate and coupler; measure before printing | MEASURE_LIST A |
-| Hard ground impact (PPA-CF coupler margin about 0.4 on hard ground) | broken pods | never fire at concrete, rock or packed gravel | field choice |
-| Vision tuned only on synthetic frames | wrong landing verdicts | operator confirms every verdict | re-learn on real footage |
-| D51 not yet in CAD, physics or firmware | numbers move | D51 spec fixes directions, switches and sequence; the CAD run sets the gear and angle values | D51 pipeline run |
+- **It needs good ground within about 6 m,** and a clear way for the line.
+- **Dry sand is a weak point.** The model gives about 17 N. A plough of about the same mass was measured at about 75 N [R1]. Pulling in short tugs may help in sand [R16].
+- **Hard ground.** The drills cannot enter firm clay [S9]. Rock and roots were not looked at.
+- **It is small.** The program limits the pull to 50 N. A 50 kg rover on a 30 degree slope with dead wheels would need about 330 N [S26].
+- **The dart is active.** It has motors, a battery and a radio, and each can fail.
+- **There is no way back.** Once the springs are drawn, only a shot empties the launcher.
 
-### 8.2 Next steps
+### 12.2 Known weak points of the present drawings
 
-1. Finish D51: CAD run and audit (`base/run_all.sh d51`), physics (`base/out/d51/physics`), print pack, firmware
-   state machine and PROTOCOL.md, mock base and mission in the Jetson app, system test on the D51 sequence.
-2. Update `docs/build/TEST_PLAN.md` and `firmware/dart/BENCH_TEST.md` for D51 and v35.
-3. Measure before printing: wiper (A1 to A5, A8), spring hang test (B1 to B4). Put the numbers in
-   `base/spec/params.py` and rerun the pipelines.
-4. Print the coupons, then the dart (pack_v35) and the D51 base.
-5. Bench stages 0 to 5, dart bench test, pull test bench part A.
-6. Dummy shots, reel cycles, bench tow; calibrate the range factor and the tension law.
-7. Soil pull test, then the first anchored tow, then the full mission. Film each stage.
-8. Feed every measured number back into the models and this report; replace each "predicted" with "measured".
-
-## 9. Data this report still needs
-
-| Gap | Section | How to get it |
+| Weak point | What is known | Source |
 |---|---|---|
-| Spring rate, initial tension and force at full cock (both springs) | 5.5, 7.1 | hang test, `calib.py spring` |
-| Wiper motor dimensions, free speed, free current | 5.5, 7.1 | MEASURE_LIST A, telemetry |
-| Muzzle speed | 5.5, 7.3 | 240 fps side video with a scale |
-| Spincast peel force | 5.6, 5.7 | hanging weights on the line |
-| Range at 34 deg (several shots) | 5.6, 7.3 | tape from the pivot ground point |
-| Cock current peak | 5.5, 7.2 | telemetry `amps` |
-| Tension law k_T and T0 (at two spool fills) and I_free | 5.8, 7.4 | luggage scale at the line end |
-| Dart finished mass and CG, bought part masses | 5.1 | kitchen scale, balance on an edge |
-| Dart motor stall currents and torques, worm back-drive strength | 5.2, 5.3, 7.5 | BENCH_TEST, DART_PULLTEST part A |
-| Real righting success and times | 5.3, 7.5 | bench and field tries |
-| Soil holding force, anchor time, release in loam and sand | 5.2, 7.6 | DART_PULLTEST part B |
-| Real impact level (`peak_g`) and flight attitude | 5.4 | dart flight log, video |
-| Tow with the rover: force, distance moved | 7.7 | field run |
-| Rover mass, wheelbase, deck height | 6.1 | MEASURE_LIST E |
-| Real camera footage for the vision re-learning | 5.11 | `learn` commands on recorded flights |
-| D51 CAD part count, print mass and hours, final gear ratio and angles | 4.2, 5.7 | D51 pipeline (base/out/d51) |
-| D51 physics (tension constants, range with the CAD masses) | 5.6, 5.8 | base/out/d51/physics |
-| D51 firmware test counts and system test results | 6 | firmware and systest on D51 |
+| Drill entry | only 1 to 2 N of push per drill; never tried | [S5] |
+| Small socket between leg motor and leg | gives first at the hardest push; its factor is 0.78 without friction and 1.24 with it; made to be replaced | [S3] |
+| Line post in the tail | factor 1.65 to 2.5, across the layers of the print | [S4] |
+| One spring on a rover that points up | the dart may land sideways | [S6] |
+| Hot dart board | cause unknown | [S22] |
 
-## 10. References
+A second AI review looked at launcher D58 before printing [S16]. It found seven things that had to change, although the computer had found no collision in 38,449 positions. D59 answers them [S14]:
 
-Project files (repository paths):
+| Found in D58 | Changed in D59 |
+|---|---|
+| The fixed axle of the big gear hung on one bit of filament. It carries the bearing that holds the drawn springs. If it walks out, the sled fires by itself | two screws through its flange |
+| The pins that hold the springs hung on bits of filament too | one screw each, and a safety loop of line through every spring |
+| With three springs the soft bumpers give way by 1 to 2 mm. Then the first tooth of the big gear can land on top of a tooth of the sled, and jam | longer bumpers; the first tooth now finds its gap when the sled rests anywhere from 4.5 mm behind to 2 mm ahead of its place |
+| The gears had so little play that a normal print would bind | almost twice the play in every pair |
+| The rail could rock on its lugs, and the last winch gear with it | lugs further apart; a bar holds all winch gears at their distance |
+| The tail of the dart could hit the edge of the sled on its way home | a ramp |
 
-- Project overview and history: `README.md`, `docs/LOG.md`, `docs/README_sep2026.md`, `knowledge/SYSTEM_PLAN_2026-11-03.md`
-- Base station spec and decisions: `base/spec/BASE_SPEC.md`, `base/spec/DECISIONS.md` (D1 to D50), `base/spec/D51.md`, `base/spec/params.py`, `base/spec/proposals/D49_rail_reel_layout.md`
-- Base physics: `base/physics/SUMMARY.md`, `base/physics/REPORT.md`, `base/physics/FINDINGS.md`, `base/out/ballistics.json`
-- Base CAD audit: `base/out/base/audit.txt`; D50 archive: branch `archive/d50-final`
-- Overnight ground station: `kedge/gs/`, `kedge/pack_gs/`
-- Dart history and geometry: `kedge/CLAUDE.md` (sections 5 and 7), `kedge/HANDOVER_v26_original.md`, `kedge/V34_PROGRESS.md`, `kedge/V35_PROGRESS.md`, `kedge/DART_V31_NOTES.md`
-- Dart physics: `kedge/DART_PHYSICS31.md`, `kedge/DART_PHYSICS32.md`, `kedge/DART_PHYSICS34.md`, `kedge/phys35/flight35.json`, `kedge/DART_PULLTEST.md`
-- Righting and tow simulation: `kedge/sim_righting/` (study), `kedge/sim_righting/v35_check/v35_righting_tow.json`
-- Dart pack: `kedge/pack_v35/KEDGE_v35_engineering_report.pdf` (generator `kedge/report35.py`), `kedge/pack_v35/KEDGE_v35_run_sheet.pdf`
-- Firmware: `firmware/base/REPORT.md`, `firmware/base/PROTOCOL.md`, `firmware/base/CALIBRATION.md`, `firmware/dart/REPORT.md`, `firmware/dart/API.md`, `firmware/dart/BENCH_TEST.md`, `firmware/dart/FAILURE_MODES.md`
-- Jetson: `jetson/README.md`, `jetson/REPORT.md`, `jetson/INTERFACES.md`
-- System test: `systest/REPORT.md`, `systest/FINDINGS.md`
-- Build and test: `docs/build/GrappStar_Build_Guide.pdf`, `docs/build/TEST_PLAN.md`, `docs/build/MEASURE_LIST.md`, `docs/build/MEASURE_RESULTS.md`, `docs/build/SYSTEM_ELECTRICAL.md`
-- Renders: `render/SPEC.md`, `render/BUILD.md`, `render/out/`
-- Filming plan for the tests: `docs/report/FILMING_PLAN.md`
+The collision check then found one mistake that these changes had brought in: a contact lever had been moved and touched the rail. It is now shorter.
 
-Background:
+All of this is a calculation or a drawing. "No collision" does not mean "ready to print", and "ready to print" does not mean "works".
 
-- B. B. Broms, "Lateral resistance of piles in cohesive soils" and "... in cohesionless soils", Journal of the Soil
-  Mechanics and Foundations Division, ASCE, 1964 (lateral pile model used for the drills).
-- Euler-Eytelwein capstan equation (D50 capstan wraps).
-- J. E. Shigley, Mechanical Engineering Design (extension spring hook and body limits used in the spring model).
+## 13. Safety
 
-Figure sources: every figure is generated by `docs/report/make_report.py` from the repository files named in its
-caption; rebuild with `kedge/.venv/bin/python docs/report/make_report.py`.
+Three drawn springs hold 18 J, and the dart flies with about 8.5 J at 8.2 m/s [S12] (own sum). That can take out an eye. The sled hits its bumpers with up to about 560 N [S11]. That can break a finger.
+
+1. The launcher counts as loaded from the moment the draw begins.
+2. Nobody stands in front, ever, also not when the red bar is in. Nobody stands within 2 m beside it during a draw.
+3. Safety glasses for everybody from the first spring on. An adult is there.
+4. The first shots use one spring and a dummy, turned by hand, with no motor and no electronics.
+5. The red bar fits only in the last part of the draw, from 169 mm on. Before that nobody reaches in.
+6. The line stays tied on for every shot.
+7. Without power: bar in, battery off, take out the two filament pins, then empty the launcher forward with the crank [S11].
+8. The 20 A fuse in the battery wire is the emergency switch.
+9. Hands stay clear of the drills and of a line under tension.
+10. Lithium cells are charged on something that cannot burn, with somebody in the room.
+
+![Figure 14. The red bar goes through both walls of the rail, just in front of the drawn yoke. It holds the sled, not the dart.](fig/fig14_bar.jpg "100 mm")
+
+**The law.** In some places a device that throws something with a spring can count as a weapon, whatever it is for. The team has not settled this. An adult should ask the responsible police office in writing before the first shot with springs [S26].
+
+## 14. How AI tools were used
+
+This has to be said plainly. **Most of the drawings, the programs, the simulations, the checks and much of the text of this report were made with an AI tool, Claude, under the direction of the student.** The student gave the goals, judged the results, made the decisions, and did the building and the testing by hand.
+
+| Work | Who |
+|---|---|
+| Goals, rules, choice between designs | the student |
+| CAD models, written as program code | the AI tool, after the student's instructions |
+| Programs for the launcher, the dart and the rover computer | the AI tool |
+| Simulations, calculations and their checks | the AI tool |
+| Printing, putting together, wiring, breadboard tests, measuring | the student |
+| Finding the faults of the printed v36 | the student; the changes in the drawing were then made by the AI tool |
+| Reviews of the drawings | mostly further runs of the AI tool |
+| This report | drafted by the AI tool from the project files; to be checked and corrected by the student |
+
+What this means for the reader:
+
+- Reviews by the same kind of tool share the same blind spots. The two motors drawn turned by 90 degrees passed several checks. Only photographs of the real motors showed the fault.
+- A result such as "596 of 596" shows that the program does what its tests ask. The same tool wrote both.
+- An AI tool can state a wrong number with great confidence. So every number here has a source, and real tests count more than any table in this report.
+
+**[GAP: in the student's own words. Which ideas were mine? Which decisions did I make, and why? What did I build with my own hands, and what went wrong? What can I explain without help? Where did I disagree with the tool, and who was right?]**
+
+## 15. What comes next
+
+1. Finish the plastic test build of the dart. Weigh it, and check every fit.
+2. Hold one drill in the hand and try it in garden soil. If it does not bite at a gentle push, change the tip first.
+3. Measure the springs and the wiper motor. This removes the two largest guesses in the launcher.
+4. Print the launcher in stages: launcher by hand crank with one spring, then the winch, then the motor.
+5. Do the six tests of section 11.1.
+
+There is a stop sign too. If a plough of the same mass holds more in every soil, the drills should go and the launcher should stay. The longer plan is in `docs/competitions/NEXT_STEPS.md`.
+
+For an open hardware paper, the measurements, the real mass and a choice of licence are missing. No licence has been chosen yet [S26].
+
+## 16. Where the numbers come from
+
+Paths start at the top of the project folder. The files in `docs/competitions` are the team's own notes and are not in the public copy.
+
+| Mark | File | What it was used for |
+|---|---|---|
+| S1 | `docs/competitions/FACTS.md` | what may be said, early experiments, headline numbers |
+| S2 | `kedge/out37/mass_props.json` | mass and balance of the dart |
+| S3 | `kedge/V37_PROGRESS.md`, `kedge/V37_LAUNCH_INTERFACE.md` | dart v37: sizes, rounds of change, checks |
+| S4 | `kedge/phys37/calc37.json` | strength of the dart |
+| S5 | `kedge/phys37/entry37.json`, `kedge/DART_PULLTEST.md` | drill entry, pull test, limits on the scale |
+| S6 | `kedge/phys37/flight37.json`, `kedge/phys35/flight35.json` | flight attitude, now and in v35 |
+| S7 | `kedge/sim_righting/v37_check/v37_righting_tow.json` | turning upright and tow |
+| S8 | `kedge/sim_righting/index.html` | the simulation itself, with its soil values |
+| S9 | `kedge/DART_PHYSICS31.md` | soil stickiness, limits of drilling (dart v31) |
+| S10 | `kedge/pack_v37/slices.json`, `kedge/pack_v37/hardware.json` | dart: print time, plastic, screws |
+| S11 | `base/spec/D51.md` | how the launcher works, loads, limits, safety |
+| S12 | `base/out/d51/physics/d51_physics.json`, `RANGE_NOTE.md` in the same folder | speed, distance, motor load, winch |
+| S13 | `base/spec/ASSUMPTIONS.md` | every guessed number of the launcher |
+| S14 | `base/spec/DECISIONS.md` | launcher decisions D51 to D59 and their reasons |
+| S15 | `base/stages/plates.json` | launcher: print time and plastic |
+| S16 | `base/spec/REVIEW_D58.md` | review of 23 December |
+| S17 | `firmware/base/REPORT.md` | tests of the launcher program |
+| S18 | `firmware/dart/REPORT.md` | tests of the dart program |
+| S19 | `jetson/REPORT.md`, `jetson/README.md` section 13 | tests of the rover program and the picture program |
+| S20 | `systest/REPORT.md` | whole missions |
+| S21 | `kedge/V36_TEST_NOTES.md` | findings on the printed v36 |
+| S22 | `docs/LOG.md` | dates, link tests, print start |
+| S23 | `kedge/CLAUDE.md` | parts list of the dart, measured currents |
+| S24 | `docs/competitions/PUBLISHING.md` section 6 | test plan |
+| S25 | `docs/competitions/PRIOR_ART.md` | related work, Moon soil |
+| S26 | `docs/competitions/NEXT_STEPS.md`; for old versions `kedge/DART_PHYSICS32.md`, `kedge/V35_PROGRESS.md` and `knowledge/SYSTEM_PLAN_2026-11-03.md` | next steps, law; history |
+| S27 | `docs/README_sep2026.md`; `README.md` on the branch `archive/d50-final` | launcher history |
+| S28 | `base/spec/BASE_PROGRESS.md` | results of the launcher's checks |
+| S29 | `docs/competitions/COST_SHEET.md` | shop prices of 23 December |
+
+## 17. References
+
+- [R1] "Resettable Land Anchor Launcher", IEEE International Conference on Robotics and Automation (ICRA) 2025, pages 13443 to 13449. https://aschepelmann.github.io/papers/ICRA2025.pdf , https://doi.org/10.1109/ICRA55743.2025.11128100
+- [R2] Tethers Unlimited, launchable tethered remote anchoring module, US patent application 2017/0121927 A1. https://patents.google.com/patent/US20170121927A1/en
+- [R3] Lunar Crater Radio Telescope, NIAC phase 2 report. https://arxiv.org/pdf/2612.11828
+- [R4] Root inspired anchor, 2025. https://arxiv.org/abs/2511.10901 (abstract and introduction read)
+- [R5] Tethered Detachable Hook for the "Spiderman" robot, 2009. https://doi.org/10.1007/978-3-642-13408-1_3 (abstract read)
+- [R6] JPL, Axel and DuAxel. https://www.jpl.nasa.gov/news/this-transforming-rover-can-explore-the-toughest-terrain
+- [R7] DLR, winch experiment with two rovers, 2022. https://elib.dlr.de/204330/1/20240517_paper_winch_experiment_ELIB_copyright.pdf (introduction read)
+- [R8] US patent 3,181,631, two drills that turn against each other, 1965. https://patents.google.com/patent/US3181631 (abstract read)
+- [R9] US patent 11,713,117 B2, drone legs with motor driven screws. https://patents.google.com/patent/US11713117B2/en
+- [R10] US patent 6,375,110 B1, vehicle winch with a screw anchor. https://patents.google.com/patent/US6375110B1/en
+- [R11] Lateral resistance of piles in cohesive soils, 1964. Used through `kedge/dart_anchor.py`; the original paper was not read for this report.
+- [R12] JPL, looking back at Purgatory Dune. https://www.jpl.nasa.gov/images/pia07999-looking-back-at-purgatory-dune
+- [R13] The Planetary Society, rover update, 2010. https://www.planetary.org/articles/05-26-mer-update
+- [R14] The Planetary Society, Spirit becomes a fixed station, 2010. https://www.planetary.org/articles/2320
+- [R15] NASA student study of anchors for the Moon and Mars, 1990s. https://ntrs.nasa.gov/citations/19950006277 (read in part)
+- [R16] A controller that pulls a light anchor in short tugs, 2025. https://edg.berkeley.edu/wp-content/uploads/2025/05/ICRA25_4494_FI-1.pdf (first page read)
+
+The links come from [S25] and were not opened again. Names of authors are left out; a paper has to add them.

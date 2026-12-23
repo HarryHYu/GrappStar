@@ -1,15 +1,22 @@
 #!/usr/bin/env python3
-"""Build the GrappStar project report figures and PDFs.
+"""Build the figures and the PDF of the GrappStar engineering report.
 
 Run from the repo folder:  kedge/.venv/bin/python docs/report/make_report.py
-Needs: reportlab, Pillow, matplotlib (all in kedge/requirements.txt), graphviz `dot` for the system diagram,
-Liberation Sans (Linux) or Arial (macOS). The PDF renderer is docs/build/make_guide.py build_pdf (same plain black
-Arial look as the build guide).
+    --pdf-only   keep the figures, only build the PDF
+    --shoot      first take new pictures of the launcher (base/out/d51/assembly.html) and of the dart (kedge/out37);
+                 needs node with playwright and Chrome, stays offline. Do this after the drawings changed, then look
+                 at fig02: its labels are placed by hand (LAUNCHER_LABELS).
+    --filming    also build docs/report/FILMING_PLAN.pdf and its storyboard picture
 
-Inputs (repo files, read only): render/out, kedge/out29..out35, kedge/out35/review, kedge/reports/fig,
-kedge/pack_gs/renders, kedge/phys35/flight35.json, kedge/sim_righting/v35_check/v35_righting_tow.json,
-base/out/ballistics.json.
-Outputs: docs/report/fig/*, docs/report/GrappStar_Report.pdf, docs/report/FILMING_PLAN.pdf.
+Needs: reportlab, Pillow, matplotlib (all in kedge/requirements.txt), graphviz `dot` for the system diagram,
+Liberation Sans (Linux) or Arial (macOS). The PDF renderer is docs/build/make_guide.py build_pdf (the same plain
+black look as the build guide).
+
+Inputs (repo files, read only)
+    present dart v37:       kedge/out37/review/*.png, kedge/pack_v37/pictures, kedge/sim_righting/v37_check
+    present launcher D58:   base/stages/*/img, base/out/d51/physics/d51_physics.json, base/out/d51/assembly.html
+    old versions (stamped): kedge/out29..out36, render/out/table_a.png, kedge/pack_gs/renders
+Outputs: docs/report/fig/*, docs/report/GrappStar_Report.pdf.
 A missing input skips that figure (the PDF then says the picture is missing); nothing else stops the build.
 """
 import importlib.util
@@ -18,6 +25,7 @@ import os
 import re
 import subprocess
 import sys
+import tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
@@ -40,13 +48,40 @@ def font_file(bold=False):
     return None
 
 
+def pil_font(size, bold=True):
+    from PIL import ImageFont
+    ff = font_file(bold)
+    return ImageFont.truetype(ff, size) if ff else ImageFont.load_default()
+
+
 # ---------------------------------------------------------------------------------------------- pictures
+def flat(im):
+    """RGB on white."""
+    from PIL import Image
+    if im.mode == "RGB":
+        return im
+    im = im.convert("RGBA")
+    bg = Image.new("RGB", im.size, (255, 255, 255))
+    bg.paste(im, mask=im.split()[-1])
+    return bg
+
+
+def trim(im, pad=16, tol=14):
+    """Cut the empty edge away (the colour of the top left corner counts as empty)."""
+    from PIL import Image, ImageChops
+    im = flat(im)
+    bg = Image.new("RGB", im.size, im.getpixel((2, 2)))
+    diff = ImageChops.difference(im, bg).convert("L").point(lambda v: 255 if v > tol else 0)
+    box = diff.getbbox()
+    if not box:
+        return im
+    return im.crop((max(0, box[0] - pad), max(0, box[1] - pad),
+                    min(im.width, box[2] + pad), min(im.height, box[3] + pad)))
+
+
 def save_jpg(im, name, maxw=MAXW):
     from PIL import Image
-    if im.mode != "RGB":
-        bg = Image.new("RGB", im.size, (255, 255, 255))
-        bg.paste(im, mask=im.split()[-1] if im.mode in ("RGBA", "LA") else None)
-        im = bg
+    im = flat(im)
     if im.width > maxw:
         im = im.resize((maxw, round(im.height * maxw / im.width)), Image.LANCZOS)
     out = os.path.join(FIG, name)
@@ -54,112 +89,272 @@ def save_jpg(im, name, maxw=MAXW):
     return out
 
 
-def copy_pic(src, name, crop=None, maxw=MAXW):
+def copy_pic(src, name, crop=None, maxw=MAXW, cut=False):
     from PIL import Image
     if not os.path.exists(p(src)):
         print(f"skip {name}: {src} missing")
         return None
     im = Image.open(p(src))
-    if crop:
-        im = im.crop(crop)
-    return save_jpg(im, name, maxw)
+    if crop:             # as parts of the width and height (0 to 1), or in pixels
+        w, h = (im.width, im.height) if max(crop) <= 1 else (1, 1)
+        im = im.crop(tuple(round(v) for v in (crop[0] * w, crop[1] * h, crop[2] * w, crop[3] * h)))
+    return save_jpg(trim(im) if cut else im, name, maxw)
 
 
-def dart_montage():
-    """Deployed side views of the dart versions, same camera, two columns."""
-    from PIL import Image, ImageDraw, ImageFont
-    tiles = [("kedge/out29/img_deployed_side.png", "v29 (2 Nov): kick leg and foot auger, radial pods"),
-             ("kedge/out31/img_deployed_side.png", "v31: packaging round, radial augers"),
-             ("kedge/out32/img_deployed_side.png", "v32c (7 Nov): drill motors inside the augers, tail boom"),
-             ("kedge/out33/img_deployed_side.png", "v33 (7 Nov): tapered gimlet drills"),
-             ("kedge/out34/img_deployed_side.png", "v34 (9 Nov): righting leg, pods at the tail"),
-             ("kedge/out35/img_deployed_side.png", "v35 (11 Nov): pods hinge forward, tips rake back")]
+# The launcher as it stands in the present CAD, without the page's buttons. Local file, browser offline.
+SHOOT_JS = r"""
+const { chromium } = require(process.argv[2]);
+(async () => {
+  const b = await chromium.launch({ executablePath: process.argv[5], args: ['--use-gl=angle', '--use-angle=swiftshader',
+    '--enable-webgl', '--ignore-gpu-blocklist', '--enable-unsafe-swiftshader', '--no-sandbox'] });
+  const c = await b.newContext({ viewport: { width: 1400, height: 1000 }, deviceScaleFactor: 2, offline: true });
+  const p = await c.newPage();
+  await p.goto('file://' + process.argv[3]);
+  await p.waitForFunction(() => window.READY, null, { timeout: 120000 });
+  await p.addStyleTag({ content: '#card,#nav,#tip{display:none!important} body{background:#fff!important}' });
+  await p.evaluate(() => { const V = ASM.viewer; ASM.go(ASM.steps.length - 1, true); V.setGround(false);
+    V.renderer.setClearColor(0xffffff, 1); V.scene.background = null; V.scene.fog = null; });
+  await p.waitForTimeout(3000);
+  for (const [k, v] of [['1', [-52, 24, 0.8]], ['2', [150, 26, 0.95]]]) {
+    await p.evaluate(v => { ASM.viewer.view(...v); ASM.viewer.render(); }, v);
+    await p.waitForTimeout(800);
+    await p.screenshot({ path: process.argv[4] + k + '.png' });
+  }
+  await b.close();
+})().catch(e => { console.error(String(e)); process.exit(1); });
+"""
+
+
+def shoot_launcher():
+    from PIL import Image
+    page = p("base/out/d51/assembly.html")
+    pw = os.environ.get("PLAYWRIGHT", "/opt/node22/lib/node_modules/playwright")
+    chrome = os.environ.get("CHROME", "/usr/bin/google-chrome")
+    with tempfile.TemporaryDirectory() as tmp:
+        js, png = os.path.join(tmp, "shoot.js"), os.path.join(tmp, "a")
+        with open(js, "w") as f:
+            f.write(SHOOT_JS)
+        try:
+            subprocess.run(["node", js, pw, page, png, chrome], check=True, timeout=300)
+        except Exception as e:
+            print(f"skip the new launcher pictures: {e}")
+            return
+        for k in "12":
+            save_jpg(trim(Image.open(png + k + ".png"), pad=30), f"src_launcher_{k}.jpg", 2000)
+
+
+DART_VIEWS = [["src_dart_1", 0, 0], ["src_dart_2", 95, 0], ["src_dart_3", 0, "D"]]      # name, leg angle, arms
+
+
+def shoot_dart():
+    """Three poses of the present dart with one camera, through the dart's own viewer (kedge/review37.js)."""
+    from PIL import Image
+    pw = os.environ.get("PLAYWRIGHT", "/opt/node22/lib/node_modules/playwright")
+    views = [[n, leg, arm, [66, 0, 38], 430, 2.4, 0.28] for n, leg, arm in DART_VIEWS]
+    with tempfile.TemporaryDirectory() as tmp:
+        vj = os.path.join(tmp, "views.json")
+        with open(vj, "w") as f:
+            json.dump(views, f)
+        try:
+            subprocess.run(["node", p("kedge/review37.js"), p("kedge/out37"), vj, os.path.relpath(tmp, p("kedge/out37"))],
+                           check=True, timeout=300, env={**os.environ, "NODE_PATH": os.path.dirname(pw)})
+        except Exception as e:
+            print(f"skip the new dart pictures: {e}")
+            return
+        for n, _, _ in DART_VIEWS:
+            save_jpg(Image.open(os.path.join(tmp, n + ".png")), n + ".jpg")
+
+
+def dart_steps():
+    from PIL import Image, ImageDraw
+    names = ["A  folded, as it flies", "B  the leg turns it upright", "C  drills down, anchored"]
+    w, h, gap = 640, 590, 20
+    sheet = Image.new("RGB", (3 * w + 2 * gap, h + 70), (255, 255, 255))
+    d = ImageDraw.Draw(sheet)
+    for k, (n, _, _) in enumerate(DART_VIEWS):
+        src = os.path.join(FIG, n + ".jpg")
+        if not os.path.exists(src):
+            print(f"skip fig03_dart_steps.jpg: fig/{n}.jpg missing, run with --shoot")
+            return None
+        sheet.paste(Image.open(src).convert("RGB").crop((230, 60, 230 + w, 60 + h)), (k * (w + gap), 70))
+        d.text((k * (w + gap) + 6, 10), names[k], fill=(0, 0, 0), font=pil_font(44))
+    return save_jpg(sheet, "fig03_dart_steps.jpg", 1900)
+
+
+# text, point on the machine, middle of the text; both as a part of the picture's width and height
+WINCH_LABELS = [
+    ("dart v37", (0.27, 0.18), (0.60, 0.05)),
+    ("springs", (0.41, 0.22), (0.72, 0.14)),
+    ("yoke", (0.43, 0.345), (0.72, 0.23)),
+    ("line", (0.392, 0.41), (0.72, 0.32)),
+    ("main gear", (0.65, 0.42), (0.92, 0.40)),
+    ("wiper motor", (0.87, 0.56), (1.02, 0.49)),
+    ("three\nequal gears", (0.80, 0.70), (1.04, 0.73)),
+    ("winch gear", (0.845, 0.80), (1.04, 0.90)),
+    ("collar", (0.71, 0.835), (0.90, 0.97)),
+    ("drum", (0.667, 0.885), (0.68, 1.01)),
+    ("electronics", (0.43, 0.83), (0.10, 0.93)),
+    ("place for the\nhand crank", (0.26, 0.545), (0.02, 0.50)),
+]
+LAUNCHER_LABELS = [
+    ("dart v37", (0.60, 0.13), (0.36, 0.05)),
+    ("sled", (0.90, 0.10), (1.03, 0.22)),
+    ("springs\n(1 to 3)", (0.62, 0.18), (0.30, 0.17)),
+    ("yoke", (0.497, 0.315), (0.12, 0.23)),
+    ("big gear", (0.71, 0.36), (0.93, 0.42)),
+    ("bumpers", (0.55, 0.30), (0.96, 0.32)),
+    ("line", (0.33, 0.35), (0.05, 0.32)),
+    ("three\nequal gears", (0.14, 0.42), (-0.05, 0.42)),
+    ("wiper motor", (0.09, 0.54), (-0.03, 0.62)),
+    ("main gear", (0.45, 0.50), (0.93, 0.53)),
+    ("side plates", (0.58, 0.68), (0.93, 0.66)),
+    ("computer", (0.38, 0.86), (0.72, 0.93)),
+]
+
+
+def draw_labels(im, labels, box, size=34):
+    """labels: (text, point, middle of the text), points as parts of the picture area box = (x, y, width, height)."""
+    from PIL import ImageDraw
+    d = ImageDraw.Draw(im)
+    f = pil_font(size, bold=False)
+    x0, y0, w, h = box
+    for text, (ax, ay), (tx, ty) in labels:
+        a, t = (x0 + ax * w, y0 + ay * h), (x0 + tx * w, y0 + ty * h)
+        d.line([a, t], fill=(0, 0, 0), width=3)
+        d.ellipse([a[0] - 7, a[1] - 7, a[0] + 7, a[1] + 7], fill=(0, 0, 0))
+        bb = d.multiline_textbbox(t, text, font=f, anchor="mm", align="center", spacing=4)
+        d.rectangle([bb[0] - 10, bb[1] - 8, bb[2] + 10, bb[3] + 8], fill=(255, 255, 255), outline=(0, 0, 0), width=2)
+        d.multiline_text(t, text, fill=(0, 0, 0), font=f, anchor="mm", align="center", spacing=4)
+
+
+def labelled(src, name, labels, size=40):
+    from PIL import Image
+    if not os.path.exists(p(src)):
+        print(f"skip {name}: {src} missing")
+        return None
+    im = flat(Image.open(p(src)))
+    draw_labels(im, labels, (0, 0, im.width, im.height), size)
+    return save_jpg(im, name)
+
+
+def launcher_labels(src_name, labels, name, size=34):
+    from PIL import Image
+    src = os.path.join(FIG, src_name)
+    if not os.path.exists(src):
+        print(f"skip {name}: fig/{src_name} missing, run with --shoot")
+        return None
+    pic = Image.open(src).convert("RGB")
+    pic = pic.resize((1400, round(pic.height * 1400 / pic.width)), Image.LANCZOS)
+    mx, my = 190, 60
+    im = Image.new("RGB", (pic.width + 2 * mx, pic.height + 2 * my), (255, 255, 255))
+    im.paste(pic, (mx, my))
+    draw_labels(im, labels, (mx, my, pic.width, pic.height), size)
+    return save_jpg(im, name)
+
+
+def old_darts():
+    """Deployed side views of the OLD dart versions, same camera, two columns."""
+    from PIL import Image, ImageDraw
+    tiles = [("kedge/out29/img_deployed_side.png", "OLD v29: kick leg and a foot drill"),
+             ("kedge/out31/img_deployed_side.png", "OLD v31: rounder body, same idea"),
+             ("kedge/out32/img_deployed_side.png", "OLD v32: motors inside the drills"),
+             ("kedge/out33/img_deployed_side.png", "OLD v33: pointed drills"),
+             ("kedge/out34/img_deployed_side.png", "OLD v34: righting leg, tips forward"),
+             ("kedge/out35/img_deployed_side.png", "OLD v35: tips turned back")]
     crop = (170, 250, 1330, 790)
     tw, th = crop[2] - crop[0], crop[3] - crop[1]
     sheet = Image.new("RGB", (2 * tw, 3 * th), (255, 255, 255))
-    ff = font_file(True)
-    font = ImageFont.truetype(ff, 34) if ff else ImageFont.load_default()
     for i, (src, label) in enumerate(tiles):
         if not os.path.exists(p(src)):
             continue
         im = Image.open(p(src)).convert("RGB").crop(crop)
-        d = ImageDraw.Draw(im)
-        d.text((16, 10), label, fill=(0, 0, 0), font=font)
+        ImageDraw.Draw(im).text((16, 10), label, fill=(0, 0, 0), font=pil_font(44))
         sheet.paste(im, ((i % 2) * tw, (i // 2) * th))
     d = ImageDraw.Draw(sheet)
-    for c in range(1, 2):
-        d.line([(c * tw, 0), (c * tw, sheet.height)], fill=(0, 0, 0), width=2)
-    for r in range(1, 3):
+    d.line([(tw, 0), (tw, sheet.height)], fill=(0, 0, 0), width=2)
+    for r in (1, 2):
         d.line([(0, r * th), (sheet.width, r * th)], fill=(0, 0, 0), width=2)
-    return save_jpg(sheet, "fig03_dart_evolution.jpg")
+    return save_jpg(sheet, "fig12_old_darts.jpg")
+
+
+def old_pic(src, name, label, crop=None):
+    """A picture of an old version with the word OLD burnt in."""
+    from PIL import Image, ImageDraw
+    if not os.path.exists(p(src)):
+        print(f"skip {name}: {src} missing")
+        return None
+    im = flat(Image.open(p(src)))
+    if crop:
+        im = im.crop(crop)
+    im = im.resize((1000, round(im.height * 1000 / im.width)), Image.LANCZOS)
+    sheet = Image.new("RGB", (im.width, im.height + 66), (255, 255, 255))
+    sheet.paste(im, (0, 66))
+    ImageDraw.Draw(sheet).text((6, 8), label, fill=(0, 0, 0), font=pil_font(40))
+    return save_jpg(sheet, name)
 
 
 def system_diagram():
-    """D51 system block diagram (graphviz, black on white)."""
+    """Block diagram of the present system: launcher D58 and dart v37 (graphviz, black on white)."""
     dot = r'''
 digraph G {
-  graph [rankdir=TB, fontname="Liberation Sans", fontsize=13, nodesep=0.3, ranksep=0.35, bgcolor="white", pad=0.2];
-  node  [shape=box, fontname="Liberation Sans", fontsize=11, color=black, fontcolor=black, penwidth=1.0, margin="0.10,0.05"];
-  edge  [fontname="Liberation Sans", fontsize=9, color=black, fontcolor=black, arrowsize=0.6];
+  graph [fontname="Liberation Sans", bgcolor="white", pad=0.08, splines=line];
+  node  [shape=box, fontname="Liberation Sans", fontsize=11, color=black, fontcolor=black, penwidth=1.0, margin="0.09,0.06"];
+  edge  [fontname="Liberation Sans", fontsize=10.5, color=black, fontcolor=black, arrowsize=0.7];
 
-  subgraph cluster_rover {
-    label="Rover and D51 base station"; color=black; style=solid;
-    lipo   [label="3S LiPo 5200 mAh\nfused 20 A / 10 A"];
-    jetson [label="Jetson Orin Nano Super\nmission, vision, operator page"];
-    kiyo   [label="Kiyo X camera\n(targeting)"];
-    rx     [label="RC832 5.8 GHz receiver\n+ USB capture"];
-    esp    [label="ESP32-S3 DevKitC\nbase firmware"];
-    bts    [label="BTS7960 driver\n(current sense = tension)"];
-    sw     [label="SW_HOME, SW_SEATED,\nSW_INDEX contacts"];
-    wiper  [label="12 V wiper motor\n(self-locking worm)"];
-    shear  [label="coupler with\n5 N m shear pin"];
-    sprag1 [label="sprag #1 (forward only)\n26T drive gear"];
-    big    [label="40T big gear\nbackstop sprag #2"];
-    rack   [label="rack and carriage\n2 springs, 12.1 J"];
-    rail   [label="rail fixed at 34 deg\npusher, muzzle roller"];
-    reel   [label="spincast reel\nrotor 1.47 x wiper\n20 m Dyneema"];
-    pul    [label="turn, bottom and\ntop pulleys"];
-  }
+  frame1 [pos="253,400", width=7.35, height=6.5, fixedsize=true, label=""];
+  frame2 [pos="717,400", width=3.8, height=6.5, fixedsize=true, label=""];
 
-  subgraph cluster_dart {
-    label="KEDGE v35 dart (249.6 g)"; labelloc=b; color=black; style=solid;
-    xiao  [label="XIAO ESP32S3\ndart firmware v4.3, WiFi AP"];
-    sens  [label="BNO085 IMU\nINA219 current"];
-    drv   [label="2 x DRV8833"];
-    dep   [label="deploy N20 worm\n(both pods)"];
-    drl   [label="2 drill motors\ncounter-rotating"];
-    leg   [label="righting leg\nN20 worm"];
-    cam   [label="Caddx Ant camera\nZeus VTX 25 mW"];
-    batt  [label="2S 18350 + BMS"];
-  }
+  lipo   [pos="75,575", label="battery 3S,\n20 A fuse"];
+  jetson [pos="250,575", label="Jetson computer: decides,\nreads pictures, operator page"];
+  cams   [pos="435,575", label="rover camera and\nvideo receiver"];
+  bts    [pos="75,485", label="motor driver, its\ncurrent shows the pull"];
+  esp    [pos="250,485", label="ESP32-S3 board,\nbase program 3.0.3"];
+  sw     [pos="430,485", label="3 contacts: sled home,\ndart seated, shaft bumps"];
+  wiper  [pos="200,405", label="12 V wiper motor with worm gear,\nwhite wheel, 16 to 44 teeth, filament fuse"];
+  main   [pos="200,340", label="main shaft"];
+  big    [pos="105,265", label="drive gear and big gear on\none-way bearings: draw and fire"];
+  drum   [pos="390,265", label="three equal gears, drum\nwith screw collar: winch"];
+  sled   [pos="105,195", label="sled, yoke, 1 to 3 springs"];
 
-  lipo -> bts; lipo -> jetson;
-  jetson -> esp [label="USB serial\n(contract C1)", dir=both];
-  kiyo -> jetson; rx -> jetson;
-  esp -> bts; sw -> esp;
-  bts -> wiper;
-  wiper -> shear;
-  shear -> sprag1 [label="forward:\ncock, fire"];
-  sprag1 -> big -> rack -> rail;
-  shear -> reel [label="50T/34T\nboth ways"];
-  reel -> pul -> rail [label="line"];
-  rail -> xiao [label="tether (no wires)", style=dashed];
-  jetson -> xiao [label="2.4 GHz WiFi\n(contract C2)", dir=both, style=dashed];
-  cam -> rx [label="5.8 GHz analog video", style=dashed];
-  batt -> xiao; xiao -> drv; sens -> xiao;
-  drv -> dep; drv -> drl; drv -> leg;
+  cam    [pos="640,575", label="camera and\nvideo sender"];
+  xiao   [pos="640,485", label="XIAO ESP32S3,\ndart program 4.6"];
+  sens   [pos="792,485", label="tilt sensor,\ncurrent sensor"];
+  drv    [pos="640,405", label="2 motor drivers"];
+  leg    [pos="627,335", label="leg motor\n(worm gear)"];
+  dep    [pos="714,335", label="arm motor\n(worm gear)"];
+  drl    [pos="806,335", label="2 drill motors,\nopposite ways"];
+  tail   [pos="672,240", label="frame: carries the line's pull"];
+
+  lipo -> jetson; cams -> jetson; lipo -> bts;
+  jetson -> esp [dir=both];
+  sw -> esp; esp -> bts; bts -> wiper; wiper -> main;
+  main -> big; main -> drum; big -> sled;
+  sens -> xiao; xiao -> drv; drv -> leg; drv -> dep; drv -> drl;
+  cam -> cams [style=dashed]; jetson -> xiao [dir=both, style=dashed];
+  drum -> tail [style=dashed]; sled -> tail [style=dashed];
+
+  node [shape=plaintext, fontsize=10.5, margin=0];      // words beside the arrows
+  h1 [pos="253,619", fontsize=13, label="On the rover: launcher D58"];
+  h2 [pos="717,619", fontsize=13, label="On the line: dart v37"];
+  t1 [pos="228,532", label="USB"];
+  t2 [pos="122,305", label="forward"];
+  t3 [pos="330,308", label="backward"];
+  t4 [pos="548,596", label="5.8 GHz\nvideo"];
+  t5 [pos="545,524", label="WiFi"];
+  t6 [pos="548,270", label="line"];
+  t7 [pos="330,200", label="throws the dart"];
 }
 '''
     out = os.path.join(FIG, "fig01_system.png")
     try:
-        subprocess.run(["dot", "-Tpng", "-Gdpi=130", "-o", out], input=dot.encode(), check=True)
+        subprocess.run(["neato", "-n2", "-Tpng", "-Gdpi=170", "-o", out], input=dot.encode(), check=True)
     except Exception as e:     # graphviz missing: keep the old picture if there is one
         print(f"skip fig01_system.png: {e}")
         return None
     from PIL import Image
     im = Image.open(out)
     if im.width > MAXW:
-        im = im.resize((MAXW, round(im.height * MAXW / im.width)), Image.LANCZOS)
+        im = im.convert("L").resize((MAXW, round(im.height * MAXW / im.width)), Image.LANCZOS)
         im.save(out)
     return out
 
@@ -179,123 +374,117 @@ def mpl_setup():
         plt.rcParams["font.family"] = font_manager.FontProperties(fname=ff).get_name()
     plt.rcParams.update({"font.size": 10, "axes.edgecolor": "black", "axes.labelcolor": "black",
                          "xtick.color": "black", "ytick.color": "black", "text.color": "black",
-                         "axes.linewidth": 0.8, "grid.color": "#bbbbbb", "grid.linewidth": 0.5,
-                         "savefig.dpi": 150})
+                         "axes.linewidth": 0.8, "grid.color": "#cccccc", "grid.linewidth": 0.5,
+                         "axes.axisbelow": True, "axes.spines.top": False, "axes.spines.right": False,
+                         "savefig.dpi": 180})
     return plt
 
 
+def finish(plt, fig, name):
+    fig.tight_layout()
+    out = os.path.join(FIG, name)
+    fig.savefig(out)
+    plt.close(fig)
+    return out
+
+
 def chart_range(plt):
-    src = p("base/out/ballistics.json")
+    src = p("base/out/d51/physics/d51_physics.json")
     if not os.path.exists(src):
-        print("skip fig07_range.png: ballistics.json missing")
+        print("skip fig09_range.png: d51_physics.json missing")
         return None
     d = json.load(open(src))
-    pitch = [r["pitch_deg"] for r in d["table"]]
-    fig, ax = plt.subplots(figsize=(7.2, 3.9))
-    styles = ["-", "--", ":"]
-    for j, drag in enumerate(d["drag_n"]):
-        rng = [r["range_m"][j] for r in d["table"]]
-        ax.plot(pitch, rng, styles[j], color="black", lw=1.6)
-        ax.annotate(f"D50 table, {drag} N payout drag", (pitch[-1], rng[-1]), xytext=(4, 0),
-                    textcoords="offset points", va="center", fontsize=8.5)
-    ax.axvline(34, color="black", lw=0.8, ls="-.")
-    ax.text(34.4, 2.32, "D51 fixed rail 34 deg", fontsize=8.5, rotation=90, va="bottom")
-    # D51 spec numbers (base/spec/D51.md section 3): v35 dart, 7.14 m/s, spincast end-pull peel
-    pts = [(34, 3.52, "s", "D51, 0.8 N peel: 3.52 m"), (34, 4.12, "^", "D51, 0.5 N peel: 4.12 m"),
-           (34, 4.5, "o", "D51, 0.3 N peel: about 4.5 m")]
-    for x, y, m, lab in pts:
-        ax.plot([x], [y], m, color="black", mfc="white", ms=7, mew=1.3, ls="none", label=lab)
-    ax.legend(loc="lower right", frameon=False, fontsize=8.5, title="D51 at 34 deg, spincast peel force",
-              title_fontsize=8.5)
-    ax.set_xlabel("rail pitch (deg)")
-    ax.set_ylabel("range from the pivot ground point (m)")
-    ax.set_xlim(4, 64)
-    ax.set_xticks([6, 10, 20, 30, 34, 40, 47])
-    ax.set_ylim(2.2, 5.0)
-    ax.grid(True)
-    for s in ("top", "right"):
-        ax.spines[s].set_visible(False)
-    fig.tight_layout()
-    out = os.path.join(FIG, "fig07_range.png")
-    fig.savefig(out)
-    plt.close(fig)
-    return out
-
-
-def chart_flight(plt):
-    src = p("kedge/phys35/flight35.json")
-    if not os.path.exists(src):
-        print("skip fig08_flight.png: flight35.json missing")
-        return None
-    d = json.load(open(src))
-    el = d["elevations"]
-    cases = [("v35 putty, bought x1.0 | tail tie x 152 z -2.4", "-", "o", "v35 with the tether (tail tie)"),
-             ("v34 putty, bought x1.0 | tail tie x 152 z -2.4", "--", "s", "v34 with the tether"),
-             ("v35 putty, bought x1.0 | no tether", ":", "^", "v35 without a tether")]
-    fig, ax = plt.subplots(figsize=(7.2, 3.6))
-    for key, ls, m, lab in cases:
-        c = d["cases"][key]
-        y = [c[f"rail {e} deg, tip-off 0.4 rad/s nose up"]["aoa_max_deg"] for e in el]
-        ax.plot(el, y, ls, marker=m, color="black", mfc="white", ms=6, lw=1.4)
-        ax.annotate(lab, (el[-1], y[-1]), xytext=(6, 0), textcoords="offset points", va="center", fontsize=8.5)
-    ax.axhline(45, color="black", lw=0.8, ls="-.")
-    ax.text(27, 38, "45 deg: above this the dart is no longer flying nose first", fontsize=8.5)
-    ax.set_xlabel("rail pitch (deg)")
-    ax.set_ylabel("peak angle of attack in flight (deg)")
-    ax.set_xlim(4, 66)
-    ax.set_xticks(el)
-    ax.set_ylim(0, 140)
-    ax.grid(True)
-    for s in ("top", "right"):
-        ax.spines[s].set_visible(False)
-    fig.tight_layout()
-    out = os.path.join(FIG, "fig08_flight.png")
-    fig.savefig(out)
-    plt.close(fig)
-    return out
+    mid, rail = d["pads_n"].index(d["pad_n"]), d["pitch_deg"]
+    fig, ax = plt.subplots(figsize=(6.9, 3.4))
+    for table, lab, dx in ((d["two_springs"]["table"], "2 springs", 0.2), (d["table"], "3 springs", -0.2)):
+        x, y = [r["pitch_deg"] for r in table], [r["range_m"][mid] for r in table]
+        ax.plot(x, y, "--", color="black", lw=1.4)
+        ax.annotate(lab, (x[-1], y[-1]), xytext=(6, 0), textcoords="offset points", va="center")
+        r = min(table, key=lambda r: abs(r["pitch_deg"] - rail))
+        lo, hi, at = min(r["range_m"]), max(r["range_m"]), r["range_m"][mid]
+        ax.errorbar([rail + dx], [at], yerr=[[at - lo], [hi - at]], fmt="o", color="black", mfc="white", mew=1.6, ms=8,
+                    lw=1.6, capsize=5)
+        ax.annotate(f"{at:.1f} m", (rail + 0.2, at), xytext=(10, 7), textcoords="offset points")
+    one = d["one_spring"]["at_34"]["range_m"]          # one spring was only worked out at the rail's own angle
+    ax.plot([rail], [one], "o", color="black", mfc="white", mew=1.6, ms=8)
+    ax.annotate(f"{one:.1f} m, 1 spring (only worked out at this angle)", (rail, one), xytext=(10, 7),
+                textcoords="offset points")
+    ax.text(rail, 0.15, "the rail stands at 34 degrees", ha="center", va="bottom", fontsize=9)
+    ax.set_xlabel("angle of the rail (degrees)")
+    ax.set_ylabel("distance on level ground (m)")
+    ax.set_ylim(0, 7.2)
+    ax.set_xlim(x[0] - 0.7, x[-1] + 2.5)
+    ax.set_xticks([round(v) for v in x])
+    ax.grid(True, axis="y")
+    return finish(plt, fig, "fig09_range.png")
 
 
 def chart_righting(plt):
-    src = p("kedge/sim_righting/v35_check/v35_righting_tow.json")
+    src = p("kedge/sim_righting/v37_check/v37_righting_tow.json")
     if not os.path.exists(src):
-        print("skip fig09_righting.png: v35_righting_tow.json missing")
+        print("skip fig10_righting.png: v37_righting_tow.json missing")
         return None
-    d = json.load(open(src))
-    soils = d["configs"]["F_rigid_tie"]["soils"]
-    fig, ax = plt.subplots(figsize=(7.2, 3.4))
-    for key, m, lab in (("loam", "o", "loam, 80 random landings"), ("sand", "x", "sand, 20 random landings")):
+    soils = json.load(open(src))["configs"]["F37_rigid_tie"]["soils"]
+    fig, ax = plt.subplots(figsize=(6.9, 3.3))
+    for key, m, fc, lab in (("loam", "o", "white", "loam, 80 random landings"),
+                            ("sand", "^", "black", "sand, 20 random landings")):
         rows = soils[key]["per_run"]
-        ax.plot([r[2] for r in rows], [r[5] for r in rows], m, color="black", mfc="white", ms=6, mew=1.1,
-                label=lab, ls="none")
-    ax.set_xlabel("roll at landing (deg; 0 = belly down, 180 = on its back)")
-    ax.set_ylabel("time to right itself (s)")
+        ax.plot([r[2] for r in rows], [r[5] for r in rows], m, color="black", mfc=fc, ms=6, mew=1.1, label=lab, ls="none")
+    ax.set_xlabel("roll angle at landing (degrees; 0 = belly down, 180 = on its back)")
+    ax.set_ylabel("time until upright (s)")
     ax.set_xlim(-185, 185)
     ax.set_xticks([-180, -120, -60, 0, 60, 120, 180])
-    ax.set_ylim(0, 20)
-    ax.grid(True)
-    ax.legend(frameon=False, fontsize=8.5, loc="upper center")
-    for s in ("top", "right"):
-        ax.spines[s].set_visible(False)
-    fig.tight_layout()
-    out = os.path.join(FIG, "fig09_righting.png")
-    fig.savefig(out)
-    plt.close(fig)
-    return out
+    ax.set_ylim(0, 21)
+    ax.grid(True, axis="y")
+    ax.legend(frameon=False, fontsize=9, loc="upper left", ncol=2)
+    return finish(plt, fig, "fig10_righting.png")
+
+
+def chart_soil(plt):
+    """Hold against stickiness of the soil. Numbers of the older dart v31: kedge/DART_PHYSICS31.md, item 5."""
+    c, n = [2, 5, 10, 20], [23.1, 45.5, 82.7, 157.3]
+    fig, ax = plt.subplots(figsize=(6.9, 3.3))
+    ax.plot(c, n, "-o", color="black", mfc="white", mew=1.6, ms=8, lw=1.8)
+    for x, y in zip(c, n):
+        ax.annotate(f"{y:.0f} N", (x, y), xytext=(-8, 8), textcoords="offset points", ha="right")
+    for y, lab in ((50, "highest pull the program allows, 50 N"), (75, "pull the dart's frame is designed for, 75 N")):
+        ax.axhline(y, color="black", lw=0.9, ls="--", zorder=0)
+        ax.text(20.6, y - 2.5, lab, ha="right", va="top", fontsize=9)
+    ax.set_xlabel("stickiness (cohesion) of the soil in kPa")
+    ax.set_ylabel("holding force, calculated (N)")
+    ax.set_xlim(0, 21)
+    ax.set_xticks([0, 2, 5, 10, 15, 20])
+    ax.set_ylim(0, 175)
+    ax.grid(True, axis="y")
+    return finish(plt, fig, "fig11_soil.png")
+
+
+R37 = "kedge/out37/review/"
 
 
 def build_figures():
     os.makedirs(FIG, exist_ok=True)
     made = [system_diagram(),
-            copy_pic("render/out/table_a.png", "fig02_render_base.jpg"),
-            dart_montage(),
-            copy_pic("kedge/out35/review/03_deployed_34_front.png", "fig04_dart_v35.jpg"),
-            copy_pic("kedge/reports/fig/sim_tow_front_layout.png", "fig05_tow_sim.jpg"),
-            copy_pic("kedge/pack_gs/renders/01_overview.png", "fig06_gs_overnight.jpg"),
-            copy_pic("render/out/shots_sheet.png", "fig10_storyboard.jpg", crop=(0, 0, 1920, 540)),
-            copy_pic("kedge/out35/audit_sheet.png", "fig11_audit_v35.jpg"),
-            copy_pic("render/out/table_dart.png", "fig12_dart_on_rail.jpg")]
+            launcher_labels("src_launcher_1.jpg", LAUNCHER_LABELS, "fig02_launcher.jpg", 40),
+            launcher_labels("src_launcher_2.jpg", WINCH_LABELS, "fig07_launcher_rear.jpg", 46),
+            dart_steps(),
+            copy_pic(R37 + "r07_exploded.png", "fig04_dart_exploded.jpg", cut=True),
+            labelled(R37 + "r15_horn_stop_section_y16.png", "fig05b_stop.jpg",
+                     [("finger on the arm", (0.53, 0.60), (0.40, 0.90)), ("step in the frame", (0.60, 0.62), (0.80, 0.52)),
+                      ("axle", (0.43, 0.32), (0.66, 0.10)), ("drill", (0.09, 0.80), (0.12, 0.42))]),
+            labelled(R37 + "c24_tie_tunnel_section_z.png", "fig05c_tie.jpg",
+                     [("line", (0.66, 0.36), (0.84, 0.14)), ("printed post", (0.60, 0.52), (0.84, 0.80)),
+                      ("knot", (0.82, 0.44), (0.92, 0.58))]),
+            copy_pic("base/stages/2_motor/img/section.jpg", "fig06_motor.jpg", crop=(0.27, 0, 1, 1)),
+            copy_pic("base/stages/3_winch_by_hand/img/explode.jpg", "fig08_winch.jpg"),
+            old_darts(),
+            old_pic("kedge/pack_gs/renders/01_overview.png", "fig13a_old_station.jpg", "OLD: overnight station, 3 Nov 2026"),
+            old_pic("render/out/table_a.png", "fig13b_old_d50.jpg", "OLD: launcher D50"),
+            copy_pic("base/stages/4_launcher/img/bar.jpg", "fig14_bar.jpg")]
     plt = mpl_setup()
-    made += [chart_range(plt), chart_flight(plt), chart_righting(plt)]
+    made += [chart_range(plt), chart_righting(plt), chart_soil(plt)]
+    if "--filming" in sys.argv:
+        made.append(copy_pic("render/out/shots_sheet.png", "fig10_storyboard.jpg", crop=(0, 0, 1920, 540)))
     for m in made:
         if m:
             print(f"wrote {os.path.relpath(m, ROOT)}")
@@ -328,11 +517,15 @@ def md_to_pdf(guide, md_name, pdf_name, title):
 
 
 def main():
+    if "--shoot" in sys.argv:
+        shoot_launcher()
+        shoot_dart()
     if "--pdf-only" not in sys.argv:
         build_figures()
     guide = load_guide()
-    ok = md_to_pdf(guide, "GrappStar_Report.md", "GrappStar_Report.pdf", "GrappStar project report (draft)")
-    ok &= md_to_pdf(guide, "FILMING_PLAN.md", "FILMING_PLAN.pdf", "GrappStar filming plan")
+    ok = md_to_pdf(guide, "GrappStar_Report.md", "GrappStar_Report.pdf", "GrappStar engineering report")
+    if "--filming" in sys.argv:
+        ok &= md_to_pdf(guide, "FILMING_PLAN.md", "FILMING_PLAN.pdf", "GrappStar filming plan")
     return 0 if ok else 1
 
 

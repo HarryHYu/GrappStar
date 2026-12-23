@@ -20,6 +20,10 @@ The launcher changed a little while the pictures were being made. Only i_build_l
 | dart_studio.jpg | The dart alone, folded the way it flies. |
 | dart_exploded.jpg | The dart taken apart. The wires are left out. |
 | dart_cut.jpg | The dart cut open along the middle. The orange faces are where the shell is cut; the parts inside are whole. The drill on the near side is left out. The wires follow the paths worked out in the drawing: 47 of the 48; one very short one is missing. |
+| rover_hero.jpg | The loaded launcher on a stand-in rover, on a gentle slope of 8 degrees in low sun. The rover is not our design. |
+| rover_shot.jpg | The dart has just left the launcher (0.03 seconds before), the line runs out behind it. Seen from low beside the stand-in rover. The line is drawn thicker than it is. |
+| drill_macro.jpg | One drill of the dart going into loose soil, from very near. The part you see is about 7 cm wide. The crumbs on the thread are put there by us for the picture; nobody has drilled into soil with this version yet. |
+| launcher_night.jpg | The launcher alone in the dark, lit from behind. |
 | launcher_studio.jpg | The launcher alone. |
 | dart_cutout.png, launcher_cutout.png | The dart and the launcher with no background, to put on a page or a poster. |
 

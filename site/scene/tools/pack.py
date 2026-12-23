@@ -1,4 +1,5 @@
-"""Puts everything the scene loads into two files: data/scene.json (names, places, looks) and data/scene.bin (numbers, gzip).
+"""Puts everything the scene loads into three files: data/scene.json (names, places, looks), data/scene.bin (numbers of dart and mission, gzip)
+and data/launcher.bin (numbers of the launcher, gzip), which may come later.
 
     python pack.py --work WORK --data page_data.json [--out ../data]
 
@@ -118,14 +119,20 @@ def main():
             for q_ in ("ni", "v0", "nv"):
                 x[q_] = int(x[q_])
     os.makedirs(a.out, exist_ok=True)
-    raw = b"".join(B.buf)
-    with open(os.path.join(a.out, "scene.bin"), "wb") as fh:
-        fh.write(gzip.compress(raw, 9, mtime=0))
+    raw = [b"", b""]
+    for (name, d), b in zip(B.toc.items(), B.buf):
+        f = int(name.startswith("launcher"))
+        d["o"] = len(raw[f])
+        d.update(dict(f=1) if f else {})
+        raw[f] += b
+    for name, b in zip(("scene.bin", "launcher.bin"), raw):
+        with open(os.path.join(a.out, name), "wb") as fh:
+            fh.write(gzip.compress(b, 9, mtime=0))
     json.dump(head, open(os.path.join(a.out, "scene.json"), "w"), separators=(",", ":"))
-    sizes = [dict(name=n, size=os.path.getsize(os.path.join(a.out, n))) for n in ("scene.json", "scene.bin")]
+    sizes = [dict(name=n, size=os.path.getsize(os.path.join(a.out, n))) for n in ("scene.json", "scene.bin", "launcher.bin")]
     open(os.path.join(a.out, "files.js"), "w").write("export default " + json.dumps(sizes) + ";\n")
     print("packed bytes:", S)
-    print("scene.bin", os.path.getsize(os.path.join(a.out, "scene.bin")), "raw", len(raw), "scene.json", os.path.getsize(os.path.join(a.out, "scene.json")), len(k), "samples")
+    print("files", sizes, "raw", [len(b) for b in raw], len(k), "samples")
 
 
 if __name__ == "__main__":

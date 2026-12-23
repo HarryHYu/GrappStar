@@ -1,5 +1,6 @@
 """Is everything inside the picture? By numbers, for every frame of a film, nothing is rendered.
-framing.py NAME [step=1] [only=part,part] [each=1]     the smallest distance to the four edges in percent of the picture (below 0: cut off), and in which frame"""
+framing.py NAME [step=1] [only=part,part] [each=1] [settled=1: only parts that have reached their last place, for the building films]
+    the smallest distance to the four edges in percent of the picture (below 0: cut off), and in which frame"""
 import sys, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import bpy, numpy as np, films as F, gs_render as R, gs_mats as G
@@ -26,13 +27,15 @@ def seen(o):
 
 
 def main():
-    a = sys.argv[1:]; opt = dict(q.split("=", 1) for q in a[1:] if "=" in q); name = a[0]; W, H = 1920, 1080; f, n, blur, still = F.FILMS[name]; F.OPT.update({k: v for k, v in opt.items() if k not in ("step", "only", "each")}); R.clean(); R.setup(W, H, 4); fr = f(); only = opt.get("only", "").split(",") if "only" in opt else None; rows = {}
+    a = sys.argv[1:]; opt = dict(q.split("=", 1) for q in a[1:] if "=" in q); name = a[0]; W, H = 1920, 1080; f, n, blur, still = F.FILMS[name]; F.OPT.update({k: v for k, v in opt.items() if k not in ("step", "only", "each", "settled")}); R.clean(); R.setup(W, H, 4); fr = f(); only = opt.get("only", "").split(",") if "only" in opt else None; rows = {}; last = {}
+    if "settled" in opt: fr(n - 1); bpy.context.view_layer.update(); last = {o.name: np.array(o.matrix_basis) for o in bpy.data.objects}
     for i in sorted(set(list(range(0, n, int(opt.get("step", 1)))) + [n - 1])):
         fr(i); bpy.context.view_layer.update(); cam = bpy.context.scene.camera
         for c in ("DART", "BASE", "LINE"):
             if c not in bpy.data.collections: continue
             for o in bpy.data.collections[c].objects:
                 if o.type != "MESH" or o.name == "block" or o.hide_render or not len(o.data.vertices) or min(abs(s) for s in o.matrix_world.to_scale()) < 0.02: continue
+                if last and np.abs(np.array(o.matrix_basis) - last[o.name]).max() > 0.001: continue
                 k = o.name if only or "each" in opt else c
                 if only and not any(q in o.name for q in only): continue
                 p = pts(o); q = F.project(cam, p, W, H) / [W, H]

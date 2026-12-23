@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Builds everything that is made from protocols/*.md, schema.json and tools/enter_page.html:
+"""Builds everything that is made from protocols/*.md, schema.json, tools/enter_*.* and the predictions in analyse.py:
 
     protocols/T0..T9.pdf      front: what to do, back: the table to fill in with a pen
     protocols/ALL_SHEETS.pdf  the same in one file, in the order in which the tests are done
     protocols/sketches/*.svg  the sketches for the Markdown pages
     templates/*.csv           empty tables, one for each test, and COLUMNS.md that explains every column
-    enter.html                the page for the phone, with the list of columns inside
+    enter.html                the page for the phone, one file: columns, predictions, sketches and words inside
     the table at the end of every protocols/*.md (below the mark "table to fill in")
 
     kedge/.venv/bin/python testkit/tools/make_sheets.py            (needs reportlab)
@@ -13,6 +13,7 @@
 
 Edit the words in protocols/*.md, the columns in schema.json, the paper tables below. Never edit the files listed above.
 """
+import ast
 import csv
 import json
 import os
@@ -121,7 +122,7 @@ PAPER = {
         dict(title="Hooks and wire of each spring, before and after", head=["Spring 1", "Spring 2", "Spring 3"], w=[60.7, 60.7, 60.6], h=48, rows=[["", "", ""]])]),
 }
 # which columns of schema.json have no place of their own on the paper (they go into the note, or the page fills them)
-NOT_ON_PAPER = {"nr", "film", "note", "left_out", "why_left_out", "odd_ok", "row_id"}
+NOT_ON_PAPER = {"nr", "film", "note", "left_out", "why_left_out", "odd_ok", "row_id", "who", "entered", "asked", "changed"}
 
 
 # ------------------------------------------------------------------------------------------------ the words
@@ -273,7 +274,7 @@ def templates(sc):
             doc.append("| `part` | Which part of the test | | " + ", ".join(f"`{a}` {b.lower() if not b.startswith('A ') else b}" for a, b in t["parts"]) + " |")
         for c in t["columns"]:
             if c["type"] == "hidden":
-                what, ok = ("the page writes this by itself", "leave empty")
+                what, ok = ((c["label"] + ", the page writes this by itself") if c["label"] else "the page writes this by itself", "leave empty")
             else:
                 what = c["label"] + (f" (only for {', '.join(c['parts'])})" if c.get("parts") else "")
                 ok = ", ".join(f"`{a}`" + (f" {b}" if a != b else "") for a, b in c["choices"]) if c["type"] == "pick" else \
@@ -284,11 +285,38 @@ def templates(sc):
     open(os.path.join(d, "COLUMNS.md"), "w", encoding="utf-8").write("\n".join(doc) + "\n")
 
 
+def predictions():
+    """What the models say, read out of analyse.py without running it, so that phone and laptop can never promise different things."""
+    want = {"G", "MODEL", "R_CORE", "R_FULL", "LINE_MM2", "SOIL", "WRONG", "STICK_WRONG", "BITE", "FIRST_MM", "CLEAR"}
+    out, tree = {}, ast.parse(open(os.path.join(KIT, "analyse.py"), encoding="utf-8").read())
+    for a in (n for n in tree.body if isinstance(n, ast.Assign)):
+        names = [x.id for x in (a.targets[0].elts if isinstance(a.targets[0], ast.Tuple) else a.targets)]
+        if want & set(names):
+            v = eval(compile(ast.Expression(a.value), "analyse.py", "eval"), {"__builtins__": {}, "dict": dict})
+            out.update({k: x for k, x in zip(names, v if len(names) > 1 else [v]) if k in want})
+    assert set(out) == want, want - set(out)
+    out["BITE"] = {f"{a}|{b}": v for (a, b), v in out["BITE"].items()}
+    out["T3_ORDER"] = [p[0] for p in mixed_positions()]
+    return out
+
+
+def enter_html(sc):
+    """enter.html: one file without any request to the outside. The frame and the look stand in enter_page.html, the sums in enter_sums.js,
+    the steps and questions in enter_words.js, the screens in enter_app.js. The list of columns, the predictions, the sketches and the words of
+    the sheets come from schema.json, analyse.py, sketches.py and protocols/*.md."""
+    js = lambda v: json.dumps(v, separators=(",", ":"), ensure_ascii=True).replace("</", "<\\/")
+    src = lambda n: open(os.path.join(HERE, n), encoding="utf-8").read().rstrip("\n")
+    page = src("enter_page.html") + "\n"
+    words = {t["id"]: read_md(os.path.join(KIT, "protocols", t["file"] + ".md"))[0] for t in sc["tests"]}
+    for mark, text in (("/*SCHEMA*/null", js(sc)), ("/*PREDICTIONS*/null", js(predictions())), ("/*SKETCHES*/null", js({t["id"]: sketches.svg(t["id"]) for t in sc["tests"]})),
+                       ("/*WORDS*/null", js(words)), ("/*SUMS*/", src("enter_sums.js")), ("/*GUIDE*/", src("enter_words.js")), ("/*APP*/", src("enter_app.js"))):
+        assert page.count(mark) == 1, mark
+        page = page.replace(mark, text)
+    return page
+
+
 def enter_page(sc):
-    page = open(os.path.join(HERE, "enter_page.html"), encoding="utf-8").read()
-    js = json.dumps(sc, separators=(",", ":"), ensure_ascii=True).replace("</", "<\\/")
-    assert page.count("/*SCHEMA*/null") == 1
-    open(os.path.join(KIT, "enter.html"), "w", encoding="utf-8").write(page.replace("/*SCHEMA*/null", js))
+    open(os.path.join(KIT, "enter.html"), "w", encoding="utf-8").write(enter_html(sc))
 
 
 def main():

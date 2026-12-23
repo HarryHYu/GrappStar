@@ -1,5 +1,5 @@
 // The rope and the three springs: tubes that follow a line, bent on the graphics card.
-import { ShaderMaterial, GLSL3, BufferGeometry, BufferAttribute, DataTexture, RGBAFormat, FloatType, NearestFilter, Mesh, DoubleSide, Vector3 } from '../vendor/three.min.js';
+import { ShaderMaterial, GLSL3, BufferGeometry, BufferAttribute, DataTexture, RGBAFormat, FloatType, NearestFilter, Mesh, DoubleSide, Vector2, Vector3 } from '../vendor/three.min.js';
 import { NOISE, LIGHT, FOG } from './glsl.js';
 
 function tube(rings, sides) {
@@ -60,13 +60,13 @@ void main(){ if (dot(vW, uClip.xyz) > uClip.w) discard;
 }
 
 const TURNS = 96, SEG = 8, HOOK = 16;
-const SPRING_V = `precision highp float; uniform vec3 uA, uB, uUp; uniform float uTurns;
+const SPRING_V = `precision highp float; uniform vec3 uA, uB, uUp; uniform float uTurns; uniform vec2 uShake;
 vec3 wire(float i, vec3 X, vec3 Y, vec3 Z, float L){                       // mm from loop A towards loop B
   float n = uTurns*${SEG}., h = ${HOOK}., m = n+2.*h; float body = L-24.; const float R = 7.3, Q = 4.8;
   if (i < h || i > n+h) { float e = i < h ? i/h : (m-i)/h; float s = i < h ? 1. : -1.; float t = mix(2.75*3.14159, 1.02*3.14159, 0.)*0.;
     float a = (1.-e)*5.2; vec2 c = e < .72 ? vec2(cos(.75+e/.72*4.8), sin(.75+e/.72*4.8))*Q : mix(vec2(cos(5.55), sin(5.55))*Q, vec2(12., 0.), (e-.72)/.28);
     float r2 = e < .72 ? 0. : smoothstep(.72, 1., e)*R; vec3 o = X*(s > 0. ? c.x : L-c.x)+Y*(c.y+(e < .72 ? 0. : r2)); return o; }
-  float k = i-h, a = k/${SEG}.*6.2831853; return X*(12.+body*k/n)+Y*cos(a)*R+Z*sin(a)*R; }
+  float k = i-h, a = k/${SEG}.*6.2831853; float w = uShake.x*sin(3.14159*k/n); return X*(12.+body*k/n+uShake.x*.8*sin(k/n*25.+uShake.y*1.7))+Y*(cos(a)*R+w*sin(uShake.y))+Z*(sin(a)*R+w*.6*cos(uShake.y*.83)); }          // uShake: how far (mm) and where in its swing, after the shot
 `;
 const SPRING_MAIN = `vec3 X = uB-uA; float L = length(X); X /= L; vec3 Y = normalize(cross(uUp, X)), Z = cross(X, Y);
   float i = position.x; vec3 c = wire(i, X, Y, Z, L), t = normalize(wire(i+.5, X, Y, Z, L)-wire(max(i-.5,0.), X, Y, Z, L)+X*1e-4);
@@ -74,17 +74,17 @@ const SPRING_MAIN = `vec3 X = uB-uA; float L = length(X); X /= L; vec3 Y = norma
 export class Spring {
   constructor(shared, rootU) {
     if (!Spring.geo) Spring.geo = tube(TURNS * SEG + 2 * HOOK + 1, 4);
-    const own = this.own = { uA: { value: new Vector3() }, uB: { value: new Vector3() }, uUp: { value: new Vector3(0, 0, 1) }, uTurns: { value: TURNS }, uRoot: rootU, uGlow: { value: 0 }, uAlive: { value: 1 } };
+    const own = this.own = { uA: { value: new Vector3() }, uB: { value: new Vector3() }, uUp: { value: new Vector3(0, 0, 1) }, uTurns: { value: TURNS }, uRoot: rootU, uGlow: { value: 0 }, uAlive: { value: 1 }, uCutY: { value: -1e4 }, uShake: { value: new Vector2() } };
     const mat = new ShaderMaterial({ glslVersion: GLSL3, uniforms: { ...shared, ...own },
-      vertexShader: SPRING_V + `uniform mat4 uRoot; out vec3 vW, vN, vT; out float vIn; out vec2 vS; void main(){ ${SPRING_MAIN} vec4 w = uRoot*vec4(r, 1.); vW = w.xyz; vN = normalize(mat3(uRoot)*n); vT = normalize(mat3(uRoot)*t);
+      vertexShader: SPRING_V + `uniform mat4 uRoot; out vec3 vW, vN, vT; out float vIn, vY; out vec2 vS; void main(){ ${SPRING_MAIN} vY = r.y; vec4 w = uRoot*vec4(r, 1.); vW = w.xyz; vN = normalize(mat3(uRoot)*n); vT = normalize(mat3(uRoot)*t);
         vec3 q = c-X*dot(c, X); vIn = dot(n, normalize(q+1e-4)); vS = vec2(position.x, position.y); gl_Position = projectionMatrix*viewMatrix*w; }`,
-      fragmentShader: `precision highp float; precision highp sampler2D; in vec3 vW, vN, vT; in float vIn; in vec2 vS; layout(location=0) out vec4 o; uniform float uGlow, uAlive; uniform vec4 uClip;
+      fragmentShader: `precision highp float; precision highp sampler2D; in vec3 vW, vN, vT; in float vIn, vY; in vec2 vS; layout(location=0) out vec4 o; uniform float uGlow, uAlive, uCutY; uniform vec4 uClip;
 ${NOISE}${LIGHT}${FOG}
-void main(){ if (dot(vW, uClip.xyz) > uClip.w) discard; vec3 v = normalize(cameraPosition-vW), n = normalize(vN); float ao = mix(.30, 1., smoothstep(-1., .7, vIn));
+void main(){ if (dot(vW, uClip.xyz) > uClip.w || vY < uCutY) discard; vec3 v = normalize(cameraPosition-vW), n = normalize(vN); float ao = mix(.30, 1., smoothstep(-1., .7, vIn));
   float l = vn2(vec2(vS.x*.15, vS.y*14.)); vec3 c = shade(vW, normalize(n+cross(n,normalize(vT))*(l-.5)*.12), n, v, vec3(.78,.78,.79)*(.86+.24*l), .21+.12*l, 1., vec3(.05), ao, n, sunVis(vW, n)*mix(.35,1.,ao), 0.)+keyLight(n, v, vec3(.74), .3, 1., vec3(.05), ao);
   float fr = pow(1.-clamp(dot(n, v), 0., 1.), 2.); o = vec4(haze(c*uAlive+uGlow*vec3(1.,.42,.08)*(.12+fr), vW), 1.); }` });
     this.mesh = new Mesh(Spring.geo, mat); this.mesh.frustumCulled = false;
-    this.mesh.userData.depth = new ShaderMaterial({ glslVersion: GLSL3, uniforms: own, vertexShader: SPRING_V + `uniform mat4 uRoot; void main(){ ${SPRING_MAIN} r = uA+c*vec3(1.)-(c-X*dot(c,X))*.12+n*.25; gl_Position = projectionMatrix*viewMatrix*uRoot*vec4(r, 1.); }`, fragmentShader: 'precision highp float; out vec4 o; void main(){ o = vec4(1.); }' });
+    this.mesh.userData.depth = new ShaderMaterial({ glslVersion: GLSL3, uniforms: own, vertexShader: SPRING_V + `uniform mat4 uRoot; out float vY; void main(){ ${SPRING_MAIN} vY = r.y; r = uA+c*vec3(1.)-(c-X*dot(c,X))*.12+n*.25; gl_Position = projectionMatrix*viewMatrix*uRoot*vec4(r, 1.); }`, fragmentShader: 'precision highp float; in float vY; uniform float uCutY; out vec4 o; void main(){ if (vY < uCutY) discard; o = vec4(1.); }' });
   }
 }
 

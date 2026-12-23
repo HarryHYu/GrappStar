@@ -202,12 +202,15 @@ def gear_room(n):
                        cyl_y(n["rb"] + n["m"] + 0.8, -8.0, y0, n["cd"], 0.0)])
 
 
-def _rail_mounts(us, dia):
-    """Square locating bosses (added) and the screw holes (cut) on both outer faces."""
+def _rail_mounts(us, dia, low):
+    """Square locating bosses (added) and the screw holes (cut) on both outer faces. low: the end (+1 or -1 along u) that is down on the printer."""
     add, cut = [], []
+    h = DIA / math.sqrt(2.0)
     for sg in (1, -1):
         for u in dia:
             b = ext_y(diamond(u, W_LOC, DIA), sg * (Y1W - 1.0), sg * (Y1W + DIA_H))
+            ue = u + low * h                             # D67: the lowest corner climbs from the wall at 45 deg; as a level edge it was a finger 5.5 long, printed into the air
+            b = b - ext_w([(ue, sg * Y1W), (ue - low * (DIA_H + 0.5), sg * (Y1W + DIA_H + 0.5)), (ue + low, sg * (Y1W + DIA_H + 0.5)), (ue + low, sg * Y1W)], W_LOC - DIA, W_LOC + DIA)
             add.append(b)
         for u in us:
             cut.append(bolt("insert", (u, sg * Y1W, W_SCR), (0, sg, 0), horizontal=True, depth=6.2) if sg > 0 else
@@ -260,7 +263,7 @@ def _bar_mark_cut(P):
 
 def rail_rear_solid(P):
     n = L(P)
-    add, cut = _rail_mounts(SCR_U[0], DIA_U[0])
+    add, cut = _rail_mounts(SCR_U[0], DIA_U[0], -1)
     u0, u1 = U_REAR, U_SPLIT - 0.2
     f0, f1 = FLANGE_U
     s = [channel(u0, u1, u0, -24.0), *add, B(f0, f1, -Y1W, Y1W, FLANGE_W0, W_SHELF[0] + 0.01),
@@ -299,7 +302,7 @@ def rail_front_solid(P):
     ug1 = gate_u(P)[1]
     ug0 = ug1 - GATE_T
     ue = ear_u(P)
-    add, cut = _rail_mounts(SCR_U[1], DIA_U[1])
+    add, cut = _rail_mounts(SCR_U[1], DIA_U[1], 1)
     s = [channel(U_SPLIT + 0.2, ug1, 129.0, ug1), *add]
     for sg in (1, -1):
         d = EAR_Y1 - Y1W                                # stop ears: flat face to the rear, 45 deg underneath as printed
@@ -315,6 +318,13 @@ def rail_front_solid(P):
     us, _, ws = sw_root(P, "seated")                    # room for the seat lever in the left ear's gusset
     wl, un = _ledge_top(ws), SW_U["seated"] - 7.5
     cut2.append(ext_y([(us - 8.5, wl), (us - 8.5, 80.0), (un + wl - 75.0, 80.0), (un + 5.0, wl)], Y1W, Y1W + SW_B + 1.7))     # 45 deg roof as printed
+    # D67: what stays of the ear outside that room began as a finger 7 long in the air, as printed; now it climbs from the wall below it at 45 deg
+    yo, wt = Y1W + SW_B + 1.7, EAR_W[1] + 0.5
+    uo = ue + EAR_T + (EAR_Y1 - yo)
+    cut2.append(ext_y([(uo + 1.0, wl), (uo, wl), (uo - (wt - wl), wt), (uo + 1.0, wt)], yo - 0.05, EAR_Y1))
+    # and the shelf beside the big gear comes back where it is 0.5 thick, not as a feather
+    yg, uf = n["y_full"][1] + 0.8, n["cd"] - math.sqrt((n["rb"] + n["m"] + 0.8) ** 2 - (W_SHELF[1] - 0.5) ** 2)
+    cut2.append(ext_w([(uf + 5.0, yg), (uf, yg), (uf - (yg - Y_SHELF + 0.2), Y_SHELF - 0.2), (uf + 5.0, Y_SHELF - 0.2)], W_SHELF[0] - 0.5, W_SHELF[1] + 0.5))
     r = prim.union(s + add2)
     cut += cut2 + [_fork_cut(gate_pin_u(P), ug0, ug1, -1), gear_room(n), lead_in(U_SPLIT + 0.2, -1), lead_in(ug1, 1),
                    B(ug0 - 1, ug1 + 1, 0.1 - Y_SHELF, Y_SHELF - 0.1, 45.4, W_SHELF[0])]
@@ -861,7 +871,9 @@ def yoke_solid(P):
             h, hw = 9.5, 8.6                             # diamond: half length along s, half height along w
             if sg < 0 and TAB_S[0] - 14.0 < sc + h and sc - h < TAB_S[1] + 4.0:
                 continue                                 # the tab stands there
-            win.append(ext_y([(sc - h, 74.2), (sc, 74.2 - hw), (sc + h, 74.2), (sc, 74.2 + hw)], min(sg * 9.0, sg * 40.0), max(sg * 9.0, sg * 40.0)))
+            lo = 72.4 if sc + h > YK_SCR_S[1] - 20.0 else 0.0      # D67: beside the front screw pad the wall stays up to the pad's edge (w 72), else the pad's corner starts in the air as printed
+            q = Polygon([(sc - h, 74.2), (sc, 74.2 - hw), (sc + h, 74.2), (sc, 74.2 + hw)]).intersection(box(sc - 50.0, lo, sc + 50.0, 200.0))
+            win.append(ext_y(list(q.exterior.coords)[:-1], min(sg * 9.0, sg * 40.0), max(sg * 9.0, sg * 40.0)))
     base = box(-16.5, 59.75, 16.5, 72.0).difference(c0.buffer(TR_RI, 128))
     tr[0] = tr[0] - prim.union(win)
     tr.append(ext_u(base, -1.0, YK_SCR_S[0] + 7.0))

@@ -26,7 +26,7 @@ In this order. The times are guesses, nobody has done the tests yet.
 | T9 | How strong is the soil? A stick and a scale | half an hour a soil | **yes, today** |
 | T1 part A | Does one drill bite? | 45 minutes a soil | **yes, with one plastic drill and one motor** |
 | T1 part B | Does the whole dart drill in? | 1 hour a soil | when the plastic (PLA) dart is wired and has passed its bench test |
-| T2 | How hard can you pull? | 1.5 hours a soil | same. **PLA only up to 4 kg.** Enough for sand and a dug bed, not for settled soil |
+| T2 | How hard can you pull? Dart against plough | 2 hours a soil, 1 hour for the films | same, and the printed plough. **PLA only up to 4 kg.** Enough for sand and a dug bed, not for settled soil |
 | T3 | Does it turn upright? | 1.5 hours | same, laid down by hand |
 | T6 part A | What does the winch lift by hand? | half an hour | when the winch of the launcher is built |
 | T6 parts B and C | How fast, and what does the current say? | 2.5 hours | motor side built and bench tested. C needs springs, so also the answer about the law |
@@ -36,7 +36,7 @@ In this order. The times are guesses, nobody has done the tests yet.
 
 ## The predictions, fixed before the first pull
 
-| Ground | The dart should hold | The stick of T9 should hold |
+| Ground | The dart should hold (number 1 of T2) | The stick of T9 should hold |
 |---|---|---|
 | dug bed | 17 N, likely 10 to 28 N (1.7 kg) | 31 N, likely 9 to 55 N |
 | settled moist soil | 38 N, likely 20 to 60 N (3.9 kg) | 90 N, likely 21 to 165 N |
@@ -51,6 +51,26 @@ The stick column was made wider on 24 December 2026, before anybody pulled anyth
 
 **What the stick can tell:** which soil is stronger, how much a day or rain changes, and whether your ground is far from what we assumed. **What it cannot tell:** the number for the dart. The dart may hold a quarter of the stick or one and a half times the stick, and that is wider than the dart's own column above. After 5 or more pulls with both in the same soil you have your own ratio. Use that one.
 
+## Two numbers for every pull of T2
+
+A plough holds little at first and most after a long drag. The dart holds most in the first centimetres. One "highest pull" would be unfair to one of them. So every film gives two numbers:
+
+- **Number 1:** the highest pull before the anchor had moved 5 cm.
+- **Number 2:** the highest pull until it had moved 60 cm, came out, or reached your limit.
+
+The anchor to compare with is the printed plough in `docs/next_version/tests` (three parts: body, lid, arm). Plastic and screws are about 190 g by calculation, so 65 to 70 g of coins go into its point. Weigh it. It may differ from the dart by 5 g at most. The weekend test in that folder fills the same plough to 500 g. Empty it before T2: here it has to weigh the same as the dart. That test also finds the best hole for its arm. Not done yet? Take 25, and never change it during T2. It is our own plough, not the published one.
+
+`analyse.py` compares dart and plough once for each number:
+
+- It uses a rank test (Mann-Whitney). The test only asks which pull is higher. So a pull that ended at the limit needs no guess.
+- All pulls that ended at the limit share the top place. If the two limits were different, the lower one counts for both.
+- All tries without a pull (never went in, arms not down) count as 0 and share the last place.
+- A difference counts as clear when p is under 0.05. p is the chance to see a difference like this by luck alone.
+- **The one main question, chosen before the first pull: number 1 in settled moist soil.** Everything else is a side result.
+- "No clear difference" does not mean that both are equally good. And a winner in one soil says nothing about another soil.
+
+Files from the old sheet have one number only. The program still reads them. That number counts as number 2, and as number 1 too if the anchor never moved more than 5 cm.
+
 ## A weekend without the dart (possible now)
 
 1. **Friday evening:** jars for two or three soils (T7), scale and phone (T0).
@@ -61,17 +81,17 @@ Then you have measured soils, and you know which one is strongest. Put these fil
 
 ## A weekend with the dart (wired and bench tested)
 
-1. **Friday evening:** jars, T0, charge both batteries, print the sheets, weigh the dart.
+1. **Friday evening:** jars, T0, charge both batteries, print the sheets, weigh the dart and fill the plough to the same mass.
 2. **Saturday, soil 1, the dug bed:** T7, 5 stick pulls, T1 part B, T2, 5 stick pulls. Every dart that is well drilled in after T1 can be pulled for T2 at once, that saves an hour. After it T3 on the same bed.
 3. **Sunday, soil 2, sand:** the same without T3. Dry the soil in the oven, read the jars, type in, run the program.
 
-Too much for one weekend? Leave out the side rows of T2 first, then T3. Never leave out T0, T7 and T9: without them nobody can repeat your pulls.
+Too much for one weekend? Leave out the side rows of T2 first, then T3. Never do the dart one weekend and the plough the next. Never leave out T0, T7 and T9: without them nobody can repeat your pulls.
 
 ## Safety that counts for every test
 
 - **Both arms of the dart fully down on their stops before anybody pulls harder than half a kilo.** Else the pull lands on the small gear of the arm motor.
-- PLA dart: never over 4 kg.
-- Never stand in line with a rope that is pulled. Glasses for springs and sticks.
+- PLA dart: never over 4 kg. Strong dart: never over 8 kg. The plough gets the same limit as the dart.
+- Never stand in line with a rope that is pulled. In T2 the cord goes round a stake and you pull from the side. Glasses for springs and sticks.
 - No spring on the launcher before the written answer about the law and an adult beside you.
 
 ## Type the numbers in

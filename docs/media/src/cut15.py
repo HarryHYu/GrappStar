@@ -11,9 +11,9 @@ END, FADE, TEXT = 72, 10, ("Designed and simulated.", "Nothing has been fired ye
 
 def card(d):
     im = Image.open(HERO).convert("RGB"); W, H = im.size; k = min(W / 16, H / 9); w, h = k * 16, k * 9; x0, y0 = (W - w) / 2, (H - h) / 2; layer = Image.new("RGBA", (1920, 1080), (0, 0, 0, 0)); g = ImageDraw.Draw(layer); f = ImageFont.load_default(size=74)
-    for i, t in enumerate(TEXT): a = g.textlength(t, font=f); g.text(((1920 - a) / 2, 400 + 104 * i), t, font=f, fill=(255, 255, 255, 255))
+    for i, t in enumerate(TEXT): g.text((130, 660 + 104 * i), t, font=f, fill=(255, 255, 255, 255))
     for i in range(END):
-        z = 1.0 + 0.05 * i / END; bw, bh = w / z, h / z; b = im.resize((1920, 1080), Image.LANCZOS, box=(x0 + (w - bw) * 0.6, y0 + (h - bh) * 0.6, x0 + (w - bw) * 0.6 + bw, y0 + (h - bh) * 0.6 + bh)); u = min(1.0, max(0.0, (i - 8) / 12)); b = ImageEnhance.Brightness(b).enhance(1 - 0.58 * u); t = layer.copy(); t.putalpha(layer.getchannel("A").point(lambda v: int(v * u))); b.paste(t, (0, 0), t); b.save(f"{d}/{i:04d}.png")
+        z = 1.0 + 0.05 * i / END; bw, bh = w / z, h / z; b = im.resize((1920, 1080), Image.LANCZOS, box=(x0 + (w - bw) * 0.6, y0 + (h - bh) * 0.6, x0 + (w - bw) * 0.6 + bw, y0 + (h - bh) * 0.6 + bh)); u = min(1.0, max(0.0, (i - 8) / 12)); b = ImageEnhance.Brightness(b).enhance(1 - 0.50 * u); t = layer.copy(); t.putalpha(layer.getchannel("A").point(lambda v: int(v * u))); b.paste(t, (0, 0), t); b.save(f"{d}/{i:04d}.png")
 
 
 with tempfile.TemporaryDirectory() as d:
@@ -21,7 +21,7 @@ with tempfile.TemporaryDirectory() as d:
     for n, s, k in CUTS: a += ["-i", os.path.join(F, n + ".mp4")]
     a += ["-framerate", "24", "-i", d + "/%04d.png"]; q = "".join(f"[{i}:v]trim=start_frame={s}:end_frame={s + k},setpts=PTS-STARTPTS,fps=24,format=yuv420p,scale=1920:1080,setsar=1[v{i}];" for i, (n, s, k) in enumerate(CUTS)); m = len(CUTS); tot = sum(k for _, _, k in CUTS)
     q += "".join(f"[v{i}]" for i in range(m)) + f"concat=n={m}:v=1:a=0,settb=1/24,fps=24[a];[{m}:v]format=yuv420p,setsar=1,settb=1/24,fps=24[b];[a][b]xfade=transition=fade:duration={FADE / 24}:offset={(tot - FADE) / 24}[o]"
-    for crf in (20, 22, 24, 26):
+    for crf in (18, 20, 22, 24, 26):
         subprocess.run(a + ["-filter_complex", q, "-map", "[o]", "-c:v", "libx264", "-preset", "slow", "-crf", str(crf), "-pix_fmt", "yuv420p", "-movflags", "+faststart", OUT], check=True)
         if os.path.getsize(OUT) < 9.5e6: break
     print(OUT, os.path.getsize(OUT))

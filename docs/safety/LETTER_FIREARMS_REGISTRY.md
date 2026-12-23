@@ -16,7 +16,7 @@ What it is:
 - **What it throws:** an anchor of about 255 g and 160 mm length with a soft nose, two small motor driven soil drills with sharp tips, and a folding leg. It is tied to a line. [For the first tests with the hand crank a plastic dummy of the same weight, without drills, would be thrown without the line.]
 - **How hard:** calculated, not measured, at most about 8 metres per second and 9 joules in the air, landing 2 to 7 metres away.
 - **Where:** private land only, with the owner's permission, an adult present for every shot, and a marked empty zone of 20 by 10 metres.
-- **State today:** the parts are being 3D printed. It has never been assembled with springs and never been fired.
+- **State on [date, check it again on the day this is sent]:** a plastic test print of an earlier anchor exists, and the next one is being printed. No part of the launcher is printed. It has never been assembled and never been fired.
 
 My questions:
 

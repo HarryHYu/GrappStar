@@ -1,0 +1,9 @@
+1 spring(s): READY 40 of 40, big gear at 203 to 320 deg (middle 268), so the shot comes after 112 to 229 deg more
+    collar free  : a take-up winds -0.0 / 1.1 / 7.1 mm more than the draw made loose (10 % / middle / 90 %); alarm (five on average over 8 mm, in the first nine steps) in 2 of 40 draws
+    collar JAMMED: a take-up winds 8.7 / 10.3 / 12.1 mm more than the draw made loose (10 % / middle / 90 %); alarm (five on average over 8 mm, in the first nine steps) in 40 of 40 draws
+2 spring(s): READY 40 of 40, big gear at 303 to 388 deg (middle 342), so the shot comes after 44 to 129 deg more
+    collar free  : a take-up winds 0.2 / 1.8 / 7.8 mm more than the draw made loose (10 % / middle / 90 %); alarm (five on average over 8 mm, in the first nine steps) in 0 of 40 draws
+    collar JAMMED: a take-up winds 12.5 / 14.5 / 15.5 mm more than the draw made loose (10 % / middle / 90 %); alarm (five on average over 8 mm, in the first nine steps) in 40 of 40 draws
+3 spring(s): READY 40 of 40, big gear at 336 to 401 deg (middle 364), so the shot comes after 31 to 96 deg more
+    collar free  : a take-up winds 0.4 / 2.2 / 8.1 mm more than the draw made loose (10 % / middle / 90 %); alarm (five on average over 8 mm, in the first nine steps) in 3 of 40 draws
+    collar JAMMED: a take-up winds 13.4 / 15.2 / 15.5 mm more than the draw made loose (10 % / middle / 90 %); alarm (five on average over 8 mm, in the first nine steps) in 40 of 40 draws

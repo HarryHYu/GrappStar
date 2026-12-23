@@ -69,7 +69,7 @@ Hammer two pegs in front of the board so that it cannot move. Rope to the scale,
 
 ![The anchor](img/5_anchor.png)
 
-Sled with weight to 15 kg or more, against the two pegs. Put the dart on the ground **by hand**, 3 to 4 m ahead, tail to the launcher. Let it stand up and drill in. **Both arms fully down on their stops? If not: no pull.** Lay a ruler beside it and film it. Let the winch pull 5, 10, then 15 N, and wait 10 seconds each time.
+Sled with weight to 15 kg or more, against the two pegs. Put the dart on the ground **by hand**, 3 to 4 m ahead, tail to the launcher. Let it stand up and drill in. **Both arms fully down on their stops? If not: no pull.** A newer sum says that today's drills mostly stop after a few millimetres in settled soil. Then take damp sand or a freshly dug bed. Lay a ruler beside it and film it. Let the winch pull 5, 10, then 15 N, and wait 10 seconds each time.
 
 It still holds? Then plug out, hook the scale into the rope near the launcher (the rope behind it hangs loose) and go on **by hand with the scale**, as in test sheet T2, up to 4 kg. 5 tries, each in fresh ground.
 

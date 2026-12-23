@@ -37,14 +37,14 @@ Main question: pulled level, does a printed screw hold more or less than a plain
 | 0.30 | 8 | 87 % | 89 % |
 | 0.40 | 8 | 70 % | 66 % |
 
-**Pilot:** 8 pulls with one kind of peg (16 mm, 100 mm deep) in soil left alone, outside the strips. Scatter = standard deviation of the natural logarithm. Up to 0.30: 6 strips. Over 0.30: 8 strips. Over 0.40: improve the method and do the pilot again. No screw is pulled in the pilot, so nobody can peek at the answer. Pilot pulls are not used in the result. After this the number of strips does not change.
+**Pilot:** 8 pulls with one kind of peg (16 mm, 100 mm deep) in soil left alone, outside the strips. Scatter = standard deviation of the natural logarithm. Up to 0.30: 6 strips. Over 0.30: 8 strips. Over 0.40: improve the method and do the pilot again. No screw is pulled in the pilot. **If ONE_MORNING.md was done before:** its 12 stick pulls take the place of the pilot. The student then already knows one result, for one other size. This is reported, and the two tests are never added together. Pilot pulls are not used in the result. After this the number of strips does not change.
 
 ## 4. Doing a pull
 
 1. Go to the spot on the list. Tap the peg in, or turn the screw in, upright, until the thick part is level with the ground.
 2. Loop of cord round the thin neck, 6 mm above the ground. Pull level toward the **round** side of the pin. For pegs the list says which way it faces. A screw faces where it stops.
 3. Film scale and code card. Nothing else is in the picture, and nobody says the name of the pin.
-4. Half a kilo more each second, in dug soil a quarter. Stop when it lets go or at the limit: 12 kg for 16 mm, 20 kg for 24 mm, or two thirds of what broke the spare pin, if that is less.
+4. Half a kilo more each second, in dug soil a quarter. Stop when it lets go or at the limit: 10 kg for 16 mm, 20 kg for 24 mm, or two thirds of what broke the spare pin, if that is less.
 5. Write `let go`, `limit` or `never went in`. Look into the hole for stones and roots, and write that **now**.
 
 ## 5. Reading

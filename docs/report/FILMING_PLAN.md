@@ -1,4 +1,8 @@
-# GrappStar filming plan
+# OLD: filming plan for the launcher of 8 December
+
+**OLD. Do not use the distances and safety rules below.** They belong to a launcher and a dart that are not built any more. On a test day only `docs/safety/TEST_DAY_CARD.md` counts: free zone 20 m long and 10 m wide, everybody else 3 m behind. The ideas for the camera can still help.
+
+**Outdated, see [FILMING_PLAN_2.md](FILMING_PLAN_2.md).**
 
 What to film, from where and with which settings, so the footage shows the system working and gives the numbers
 the project report still needs (`docs/report/GrappStar_Report.md` sections 7 and 9). The test stages are the ones in
@@ -7,7 +11,7 @@ the KEDGE v35 dart and the D51 MVP base (fixed 34 deg rail, spincast reel).
 
 @@toc
 
-## 1. Rules first
+## 1. OLD rules (do not follow, see the top)
 
 - **Never fire without the tether attached** (decision D11). This includes dry shots with a dummy dart.
 - **Keep clear of the line.** Stand beside the line, never in line with it, never step over a taut line. Nobody and no

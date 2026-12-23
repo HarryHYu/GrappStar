@@ -1,10 +1,12 @@
 # Your plan: 120 pulls, about nine days
 
+**Too much for now? Do ONE_MORNING.md first: 30 pulls in 3 to 4 hours.** It also replaces day 3.
+
 Question: **pulled level, does a printed screw hold more than a plain peg of the same width and depth?** Nobody has tested these pins yet. All times are guesses. Read PREREGISTRATION.md once before you start.
 
 ## What you need
 
-- Printer, about 600 g of PLA. Nothing has to be bought if you have the rest at home.
+- Printer, about 400 g of PLA. Nothing has to be bought if you have the rest at home.
 - Luggage scale, kitchen scale, cord, hammer with a wooden block, spade, ruler, watering can, phone with a small stand, cards for the film codes
 - For the soil: jar with lid, food tin, oven, steel rod with a full 500 mL bottle (sheet T7 of the test kit)
 - Glasses for everybody, gloves, closed shoes
@@ -25,12 +27,12 @@ If the trial pulls scatter a lot (over 0.30), you need 8 strips: 160 pulls.
 
 **Day 0, half an hour. Teacher.** Show the question. Ask what use of AI is allowed. Start a logbook today, on paper, with dates.
 
-**Day 1. Print.** The eight files in `experiment/pins`, two sets. PLA, lying on the flat side, 100 % infill, 6 walls, supports only under the point. File the points clean. Print the handle from `docs/next_version/tests/handle.stl` too: the six sided end of every pin is made for it. Measure the width of every pin and write it down. Nobody has printed these pins yet, so print one and look at it before you print all.
+**Day 1. Print.** `experiment/pins/ALL_EIGHT_PINS_plate_PLA.3mf`, all lying the right way. PLA, layers 0.2 mm, 100 % infill, 6 walls, brim 4 mm, supports from the bed only, for places flatter than 35 degrees. About 6.9 hours and 185 g a plate (from a slicing program). Print it twice. File the points clean. Print the handle from `docs/next_version/tests/handle.stl` too: the six sided end of every pin is made for it. Measure the width of every pin and write it down. Nobody has printed these pins yet, so print one and look at it before you print all.
 
 **Day 2, 3 hours. Tools and a broken pin.**
 
 - Check the luggage scale with 12 known loads (sheet T0). Under 1 kg it may be coarse. Write down the smallest step it shows.
-- Break one 16 mm screw on purpose: clamp the thick part, pull at the neck, a blanket over it, glasses on. New limit = two thirds of that number, but never over 12 kg. By our sum the plastic sees 27 MPa at 12 kg.
+- Break one 16 mm screw on purpose: clamp the thick part, pull at the neck, a blanket over it, glasses on. New limit = two thirds of that number, but never over 10 kg. By our sum it breaks near 15 kg.
 - Start the jar with soil. It stands 2 days.
 
 **Day 3, 2 hours. Trial.** 8 pulls with the 16 mm peg, 100 mm deep, in soil left alone, not in your strips. Practise filming. Work out the scatter: `python3 -c "import statistics as s,math; print(s.stdev(math.log(x) for x in [your 8 numbers]))"`. Up to 0.30: 6 strips. More: 8. Over 0.40: find out why and try again.

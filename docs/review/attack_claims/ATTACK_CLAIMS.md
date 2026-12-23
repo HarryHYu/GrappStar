@@ -2,6 +2,8 @@
 
 24 December 2026 (Sydney). Read as a judge would. **Nothing of this project has been fired, pulled or drilled into soil, and nothing here changes that.** All 174 claims are in `claims.csv`: 33 must be corrected. My own sums are in `sums.py`. New relatives are in `PRIOR_ART_ADD.md`.
 
+**State, later the same day:** points 1 and 3 to 10 are corrected on this branch, point 2 by another helper. The line numbers and the wrong sentences below are those of the texts before that. The shop prices are still without an open source; the texts now say so.
+
 **In short.** The sums hold up: I worked out 50 numbers again, and only a few differ in a way that matters (points 5, 7 and 9). The worst faults are elsewhere. The planned test against the plough is unfair to the plough. A bad result of the project's own simulation is missing on the front pages. The choice of the next version does not survive the weight of its own drawing.
 
 ## 1. What must be corrected, worst first

@@ -55,10 +55,10 @@ The sums and their weak points are in the [report](docs/report/GrappStar_Report.
 ## Others did this before
 
 - **Resettable Land Anchor Launcher (2025),** a university team working with NASA ([paper](https://doi.org/10.1109/ICRA55743.2025.11128100)). A spring launcher on a small rover
-  throws a 250 g plough on a line, and the rover winches itself along. They built it and **measured** about 75 N in dry beach sand, after 60 cm of dragging. In dry sand that is far better than our calculated 6 N.
+  throws a 250 g plough on a line, and the rover winches itself along. They built it and **measured** 75 N on average (five level pulls, 58 to 90 N; each is the highest force during up to 60 cm of pulling, after a first 60 cm of dragging to bury it), in dry unprepared beach sand. In dry sand that is far better than our calculated 6 N.
 - **Remote Anchoring Module, Tethers Unlimited** ([US patent application 2017/0121927](https://patents.google.com/patent/US20170121927A1/en)). A launched anchor on a line that turns upright and drills itself in.
 
-This project puts the two ideas together in a small printed machine whose anchor screws itself out again and is wound home. More relatives are in section 2 of the
+This project puts the two ideas together in a small printed machine whose anchor screws itself out again and is wound home. More relatives, also ways out of the sand that need no anchor, are in section 2 of the
 [report](docs/report/GrappStar_Report.md). We searched the web, not a patent office, so there may be others.
 
 ## Safety
@@ -79,7 +79,7 @@ This project puts the two ideas together in a small printed machine whose anchor
 | [docs/build](docs/build) | how to build it: begin with [START_HERE](docs/build/START_HERE.md); wiring; test plan |
 | [docs/report](docs/report) | the engineering report, with a source for its numbers |
 | [docs/safety](docs/safety), [docs/rover](docs/rover) | cards and forms for the test days; how the launcher stands on the rover, and when it falls over |
-| [docs/learn](docs/learn) | the whole machine explained, with every sum done by hand and questions to test yourself |
+| [docs/learn](docs/learn) | the whole machine explained, with every sum done by hand and questions to test yourself; and [the strongest argument against it](docs/learn/AGAINST.md) |
 | [docs/review](docs/review) | independent checks: the physics worked out a second time, and a reader who tried to follow the building sheets |
 | [docs/next_version](docs/next_version) | study of a lighter and stronger next version. Only on paper |
 | [docs/media](docs/media), [site](site) | sources of the pictures and films; a website, still being made |
@@ -99,7 +99,7 @@ is decision D51, so its files still carry "d51" in their names. What changed whe
 ## Build it
 
 You need a 3D printer with a bed of 256 mm, PLA, PPA-CF, PETG and TPU, a 12 V car wiper motor, pull springs, two one-way bearings and hobby electronics. The parts are worth about
-A$956 in shops. One kind of screw is used everywhere: M3 x 8.
+A$956 in shops (our own price list of December 2026, not published). One kind of screw is used everywhere: M3 x 8.
 
 1. Read [docs/build/START_HERE.md](docs/build/START_HERE.md): what to print, in which order, and what to test before the next step.
 2. Dart: the sheet with pictures, [KEDGE_v37_build_in_pictures.pdf](kedge/pack_v37/KEDGE_v37_build_in_pictures.pdf).
@@ -137,7 +137,7 @@ Open http://localhost:8080. You can play a whole mission on the operator's page,
 | Whole missions, all three programs together | `sh systest/batch.sh 2` | about 40 minutes |
 | All of these and the drawing tools | `scripts/check_all.sh` | about 75 minutes |
 
-The small copy above was tried with the upper two rows and with the simulator; the last row needs the whole repository. They need Linux or a Mac with Python 3 and a C++ compiler (g++), and take longer on a busy computer. On 23 December 23 of 23 simulated missions passed. The programs of the two boards have changed since then, so run them again. A passed test shows that the programs do what
+The small copy above was tried with the upper two rows and with the simulator; the last row needs the whole repository. They need Linux or a Mac with Python 3 and a C++ compiler (g++), and take longer on a busy computer. On 23 December 23 of 23 simulated missions passed. They ran with launcher program 3.0.8 and dart program 4.7; when one of them changes, run them again. A passed test shows that the programs do what
 their tests ask. It does not show that the machine works.
 
 The drawings are programs too. `kedge/run_all37.sh` makes the dart again (about 65 minutes, up to 11 GB of memory), `bash base/run_all.sh d51` the launcher (about an hour). Both need the

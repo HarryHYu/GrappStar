@@ -438,7 +438,8 @@ Test 5 makes it science. Without it nobody can say what the drills are good for.
 - Count every try. If one is left out, say which and why.
 - If something breaks and the design changes, start the count again.
 - Give mean, standard deviation and a 95 % interval. Show every point in the plot.
-- **The one main question:** which anchor reaches the higher pull in settled, moist garden soil, when it may move up to 120 cm? This rule was changed on 24 December 2026, before the first pull. Before, the test stopped at 60 cm and counted only the first 5 cm. The team of 2025 dragged its plough 60 cm before it began to measure [R1], so the old rule was unfair to the plough.
+- **Main question 1:** which anchor, dart or plough, reaches the higher pull in settled, moist garden soil, when it may move up to 120 cm? This rule was changed on 24 December 2026, before the first pull. Before, the test stopped at 60 cm and counted only the first 5 cm. The team of 2025 dragged its plough 60 cm before it began to measure [R1], so the old rule was unfair to the plough.
+- **Main question 2, added on 24 December 2026, before the first pull:** the same rule in loose dry sand, for the dart, the plough and a light scoop. The reason: in 22 cases of stuck rovers and robots that we collected, all 8 from space, dunes and sand tests sat in loose sand or loose Moon soil. Question 1 stays as it was, and both answers are reported, whatever comes out. Our sums expect the dart to lose in dry sand.
 - Compare the two anchors with a rank test (Mann-Whitney), chosen before the test. Do not tune the model on the same data that test it.
 
 So ten good tries out of ten do not mean "it always works". The true rate can still be anything from 69 to 100 %. With 20 of 20 it is 83 to 100 %, with 30 of 30 it is 88 to 100 %, and with 27 of 30 it is 74 to 98 % [S24].

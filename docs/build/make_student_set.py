@@ -49,7 +49,7 @@ SETS = [
          pic="docs/next_version/drill_bite/plate/ends.png", goal="Good to know before the big prints. At the end you know which drill end bites best, or which other shape holds.",
          not_yet="Print no strong black dart parts and no launcher plates before the chat says so.",
          files=[("Three_doors", AFTER + "THREE_DOORS.pdf"), ("Plan_if_it_went_in_only_sometimes", AFTER + "PLAN_HALF.pdf"), ("Plan_if_it_did_not_go_in", AFTER + "PLAN_NO.pdf"), ("Four_new_drill_ends", "docs/next_version/drill_bite/plate/DRILL_ENDS_TEST.pdf"), GARDEN, FORM, ("The_light_scoop", "docs/next_version/anchor_c/TEST_SHEET.pdf"), ("If_you_can_get_to_dry_sand", "docs/next_version/which_ground/SAND_DAY.pdf")],
-         more="To print: DRILL_ENDS_1_with_knob_PLA (sheet 4), middle_plate_PLA (sheets 7 and 8), sand_day_plate (sheet 8). A plan says three drill ends? Print these four instead."),
+         more="To print: DRILL_ENDS_1_with_knob_PLA (sheet 4), middle_plate_PLA (sheet 7), middle_scoop_PLA, 119 g (sheet 8, first page). A plan says three drill ends? Print these four instead."),
 ]
 
 CSS = """@page{size:A4;margin:15mm 16mm}body{font:14pt/1.4 "Liberation Sans",Arial,sans-serif;color:#000;margin:0}h1{font-size:28pt;margin:0 0 4mm}h2{font-size:17pt;margin:6mm 0 2mm;border-top:1.5pt solid #000;padding-top:3mm}
@@ -70,17 +70,20 @@ def letter(src, dst):
     MG.build_pdf(MG.clean(open(src, encoding="utf-8").read()), dst, "Letter to the police registry (draft)")
 
 
-def line_on_top(page, words):
-    import io
-    from pypdf import PdfReader
-    from reportlab.pdfgen import canvas
-    b, (w, h) = io.BytesIO(), (float(page.mediabox.width), float(page.mediabox.height))
-    c = canvas.Canvas(b, pagesize=(w, h), invariant=1)
-    c.setFont("Helvetica-Bold", 9.6)
-    c.drawString(39, h - 14, words)
-    c.save()
-    b.seek(0)
-    page.merge_page(PdfReader(b).pages[0])
+def line_on_top(w, words):
+    """A line above the text of the first page. Written by hand: merge_page of pypdf gives its fonts a random name, so the file would differ every time."""
+    from pypdf.generic import DecodedStreamObject, DictionaryObject, NameObject
+    page = w.pages[0]
+    font = w._add_object(DictionaryObject({NameObject("/Type"): NameObject("/Font"), NameObject("/Subtype"): NameObject("/Type1"), NameObject("/BaseFont"): NameObject("/Helvetica-Bold")}))
+    res = page["/Resources"].get_object()
+    if "/Font" not in res:
+        res[NameObject("/Font")] = DictionaryObject()
+    res["/Font"].get_object()[NameObject("/LineOnTop")] = font
+    y = float(page.mediabox.height) - 14
+    t = words.replace("\\", "\\\\").replace("(", "\\(").replace(")", "\\)")
+    new = DecodedStreamObject()
+    new.set_data(b"q\n" + page.get_contents().get_data() + f"\nQ\nq 0 g BT /LineOnTop 9.6 Tf 39 {y:.2f} Td ({t}) Tj ET Q\n".encode("latin-1"))
+    page[NameObject("/Contents")] = w._add_object(new.flate_encode())
 
 
 def copy(f, dst):
@@ -101,7 +104,7 @@ def copy(f, dst):
             else:
                 w.add_page(p)
         if len(f) > 3:
-            line_on_top(w.pages[0], f[3])
+            line_on_top(w, f[3])
         assert len(gone) == len(f[2]), (f[1], "pages to leave out not found", gone)
         w.write(dst)
     else:
@@ -158,7 +161,7 @@ def main():
             if i == 0 and LAUNCHER_FILES_READY:
                 s["files"] += WAITING
             elif i == 0:
-                s["more"] = "The folder that starts with WAIT holds the launcher. Open it when somebody writes in the chat: the new files are there. The drill did not bite? Then open envelope 6. Going to a beach these holidays? Take sheet 8 of envelope 6 along, and print its parts before you go."
+                s["more"] = "The folder that starts with WAIT holds the launcher. Open it when somebody writes in the chat: the new files are there. The drill did not bite? Then open envelope 6. Going to a beach these holidays? Take sheet 8 of envelope 6 along, and print its scoop before you go."
                 os.makedirs(os.path.join(d, WAIT))
                 for j, f in enumerate(WAITING, 1):
                     copy(f, os.path.join(d, WAIT, name(j, f)))

@@ -23,11 +23,11 @@ def model(pulls, invented, soil, pair=None):
         S = [f"In {soil}, pulled level, the {a} held {f2(c['ratio'])} times as much as the {b} ({c['rounds']} rounds, middle pulls {mid[a]} and {mid[b]} kg).",
              f"The true value probably lies between {f2(c['low'])} and {f2(c['high'])} (95 % range): {'a clear difference' if clear else 'no clear difference, and that is no proof that they are equal'}. Predicted before the test: {f2(q['best'])} ({f2(q['low'])} to {f2(q['high'])})." + (f" {c['lost']} more rounds ended at a stop number and are not in this ratio." if c["lost"] else "")]
     elif alone:                                              # nothing was pulled as a pair: say the middles, compare nothing
-        m = [x for x in rows if x["middle"]]; S = [f"In {soil}, pulled level, the middle pulls were: " + ", ".join(f"{x['piece']} {x['middle']} kg ({x['pulls']} pulls)" for x in m) + "." if m else f"In {soil} no piece has {ENOUGH} pulls yet.", "No pair was pulled round by round, so there is no verdict on which one holds more."]
+        m = [x for x in rows if x["middle"]]; S = [f"In {soil}, pulled level, the middle pulls were: " + ", ".join(f"{x['piece']} {x['middle']} kg ({x['pulls']} pulls)" for x in m) + "." if m else f"In {soil} no piece has {ENOUGH} pulls yet.", "None of the four planned pairs was pulled, so there is no verdict on which one holds more."]
     else:
         S = [f"In {soil} there are {c['rounds']} complete rounds of {a} and {b} so far" + (f", and {c['lost']} that ended at a stop number" if c["lost"] else "") + ".", f"That is too few to say which one holds more: under {ENOUGH} rounds there is no verdict."]
     S.append("It does not show what happens in another garden, on another day or with another size, and it is no number for the whole dart.")
-    line = f"{a} / {b}: {f2(c['ratio'])} times (95 % range {f2(c['low'])} to {f2(c['high'])}, {c['rounds']} rounds)" if done else "No pair pulled round by round: no verdict" if alone else f"{a} / {b}: {c['rounds']} complete rounds, no verdict under {ENOUGH}"
+    line = f"{a} / {b}: {f2(c['ratio'])} times (95 % range {f2(c['low'])} to {f2(c['high'])}, {c['rounds']} rounds)" if done else "None of the four planned pairs was pulled: no verdict" if alone else f"{a} / {b}: {c['rounds']} complete rounds, no verdict under {ENOUGH}"
     return dict(invented=invented, soil=soil, pair=[a, b], rows=rows, ratio=[f2(c[k]) for k in ("ratio", "low", "high")] if done else None, rounds=c["rounds"], line=line, sentences=S)
 
 

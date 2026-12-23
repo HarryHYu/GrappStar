@@ -135,13 +135,13 @@ function model(pulls, P, invented, soil, pair) {
   } else if (!pair && !c.rounds && !c.lost) {                      // nothing was pulled as a pair: say the middles, compare nothing
     const m = rows.filter(r => r.middle);
     S.push(m.length ? `In ${soil}, pulled level, the middle pulls were: ${m.map(r => `${r.piece} ${r.middle} kg (${r.pulls} pulls)`).join(", ")}.` : `In ${soil} no piece has ${ENOUGH} pulls yet.`);
-    S.push("No pair was pulled round by round, so there is no verdict on which one holds more.");
+    S.push("None of the four planned pairs was pulled, so there is no verdict on which one holds more.");
   } else {
     S.push(`In ${soil} there are ${c.rounds} complete rounds of ${a} and ${b} so far${c.lost ? `, and ${c.lost} that ended at a stop number` : ""}.`);
     S.push(`That is too few to say which one holds more: under ${ENOUGH} rounds there is no verdict.`);
   }
   S.push("It does not show what happens in another garden, on another day or with another size, and it is no number for the whole dart.");
-  return {invented, soil, pair: [a, b], rows, ratio: done ? [f2(c.ratio), f2(c.low), f2(c.high)] : null, rounds: c.rounds, line: done ? `${a} / ${b}: ${f2(c.ratio)} times (95 % range ${f2(c.low)} to ${f2(c.high)}, ${c.rounds} rounds)` : !pair && !c.rounds && !c.lost ? "No pair pulled round by round: no verdict" : `${a} / ${b}: ${c.rounds} complete rounds, no verdict under ${ENOUGH}`, sentences: S};
+  return {invented, soil, pair: [a, b], rows, ratio: done ? [f2(c.ratio), f2(c.low), f2(c.high)] : null, rounds: c.rounds, line: done ? `${a} / ${b}: ${f2(c.ratio)} times (95 % range ${f2(c.low)} to ${f2(c.high)}, ${c.rounds} rounds)` : !pair && !c.rounds && !c.lost ? "None of the four planned pairs was pulled: no verdict" : `${a} / ${b}: ${c.rounds} complete rounds, no verdict under ${ENOUGH}`, sentences: S};
 }
 // straight up: only counted, never judged (3 rounds)
 function upLine(pulls) {

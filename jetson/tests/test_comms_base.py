@@ -1,4 +1,4 @@
-"""BaseClient against MockBase. The mock follows the real firmware (base_logic.h, fw base-3.0.4, base/spec/D51.md v3):
+"""BaseClient against MockBase. The mock follows the real firmware (base_logic.h, fw base-3.0.8, base/spec/D51.md v3):
 one wiper motor, FORWARD cocks and fires in small steps, BACKWARD winds line on the winch drum.
 
 The last test runs the same scripted shot (cock, fire, tow, release, retrieve) against basesim (the real firmware logic,
@@ -14,7 +14,7 @@ import time
 import pytest
 
 from grappstar.comms.base import BaseClient, BaseDisconnected, BaseError, BaseTimeout, pipe_pair, tel_seated, \
-    tel_carriage_home, TOW_LIMIT_MAX_N, STATES, PHASES, FAULTS, ERRORS, EVENTS
+    tel_carriage_home, TOW_LIMIT_MAX_N, STATES, PHASES, FAULTS, ERRORS, EVENTS, BASE_FW, DART_FW, base_fw_text, fw_age
 from grappstar.comms import mock_base
 from grappstar.comms.mock_base import MockBase, connected_pair, serve_pty, SW_KEYS, FW, COCK_STOP_DEG, \
     RELEASE_DEG, FACTORY, tow_cap_n
@@ -85,7 +85,7 @@ def shoot(mb, c):
 def test_ping_status_and_telemetry(pair):
     mb, c = pair
     r = c.ping()
-    assert r["ok"] and r["fw"] == FW == "base-3.0.4" and isinstance(r["t"], int)
+    assert r["ok"] and r["fw"] == FW and fw_age(FW) == "" and isinstance(r["t"], int)
     assert any(e["evt"] == "HELLO" and e["fw"] == FW for e in c.events())
     boot = next(e for e in c.events() if e["evt"] == "BOOT")
     assert boot["fw"] == FW and boot["phase"] == "REST" and boot["home"] is True and boot["seated"] is True
@@ -320,6 +320,15 @@ def test_creep_never_runs_while_drawn_or_holding(pair):
     assert err_of(c.creep, 0.3) == "HOLDING"
 
 
+def test_version_on_the_board():
+    """3.0.7 and 3.0.8 fit. An older one is named to the operator, with what to load; the mock says the version of the firmware
+    source beside it."""
+    assert [fw_age(v) for v in ("base-3.0.7", "base-3.0.8", None)] == ["", "", ""] == [base_fw_text(v) for v in BASE_FW + (None,)]
+    assert [fw_age(v) for v in ("base-3.0.6", "base-2.9.9", "c1-1.0", "base-3.0.10", "base-3.1.0")] == ["old"] * 3 + ["new"] * 2
+    assert "base-3.0.6" in base_fw_text("base-3.0.6") and "Load base-3.0.8" in base_fw_text("base-3.0.6")
+    assert [fw_age(v, DART_FW) for v in ("kedge-dart-v4.7", "kedge-dart-v4.7-mock", "kedge-dart-v4.6", "kedge-dart-v5")] == ["", "", "old", "new"]
+
+
 def test_arm_and_fire_refusals_and_token(pair):
     mb, c = pair
     assert err_of(c.arm) == "NOT_COCKED"
@@ -329,7 +338,7 @@ def test_arm_and_fire_refusals_and_token(pair):
     assert err_of(c.fire, tok + 1 if tok < 999999 else tok - 1) == "BAD_TOKEN"
     assert err_of(c.fire, tok) == "NOT_ARMED"           # a bad token cancels the arm
     tok = c.arm()
-    time.sleep(3.2 / SCALE + 0.3)
+    time.sleep((mock_base.TOKEN_S + 0.2) / SCALE + 0.3)
     assert err_of(c.fire, tok) == "TOKEN_EXPIRED"
     tok = c.arm()
     assert err_of(c.fire, "x") == "BAD_ARG"
@@ -367,10 +376,11 @@ def test_reel_until_stop_limit_does_not_hold_and_tow_holds(pair):
 
 def test_close_tow_is_capped(pair):
     """With the dart close, the line's turn over the front of the launcher would push the carriage off its stop, so a
-    tow or reel in is capped by the line out (40 N only from about 2.3 m, 50 N from about 4 m)."""
+    tow or reel in is capped by the line out (three springs: 40 N only from about 2.3 m, 50 N from about 3.8 m; two hold two thirds of that)."""
     mb, c = pair
     cap = tow_cap_n
     assert cap(2.3) == pytest.approx(40, abs=1) and cap(4.0) == pytest.approx(50, abs=0.5)
+    assert cap(2.3, 2) == pytest.approx(27, abs=0.5) and cap(4.3, 2) == pytest.approx(35, abs=0.5)      # PROTOCOL.md: the dart 2 and 4 m away
     assert cap(None) < cap(0.5) < cap(0.9) < 40 and cap(6.0) == 50
     shoot(mb, c)
     with mb.lock:

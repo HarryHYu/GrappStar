@@ -4,7 +4,7 @@ import { PIECES } from './pieces.js';
 import { DECK } from './rover.js';
 
 export const CHAPTERS = [
-  { id: 'hero', title: 'The dart', len: 9, still: .06 },
+  { id: 'hero', title: 'The dart', len: 9, still: 0 },
   { id: 'load', title: 'Load', len: 7, still: .82 },
   { id: 'draw', title: 'Draw the springs', len: 12, still: .72 },
   { id: 'shot', title: 'Shot', len: 9, still: .641 },
@@ -201,14 +201,14 @@ export class Film {
   }
   low(s) { const q = SKY.find(q => s < q[0]) || SKY[SKY.length - 1]; return SUN[q[1]][2]; }
   at(s, stage) {
-    s = clamp(s, 0, 8.9999); const c = Math.floor(s), u = s - c, e = this.ev, R = this.R, clock = stage.stilling || stage.reduced ? 3.1 : stage.clock;
+    s = clamp(s, 0, 8.9999); const c = Math.floor(s), u = s - c, e = this.ev, R = this.R, held = stage.stilling || stage.reduced, clock = held ? (c ? 3.1 : 0) : stage.clock;              // the still of the first chapter is the very first picture of the film, so that the change to the moving one does not show
     const f = { s, sun: this.sunAt(s), sunCol: this.low(s) ? null : [3.55, 2.72, 1.92], exposure: this.low(s) ? 1.32 : 1.08, bloom: this.low(s) ? .05 : .026, key: this.low(s) ? null : [-.62, .70, .45, .30], fx: {}, dust: 0, dustL: .03, fade: 1, labels: [], gone: {}, cam: {} };
     const t = f.t = this.time(s), pose = { t }; R.lift = DECK * 1000; f.rover = { x: 0, dug: 1 };
     if (c === 2) pose.smooth = 1.9 * ss(.02, .15, u) * (1 - ss(.80, .95, u));
     // ---- the dart before the film starts: it floats in the evening light, then slides into the half pipe. In the first second and a half the rope pulls tight and one drill turns once
     if (s < 2) {
       const home = V().copy(this.fwd).multiplyScalar(lerp(330, 0, s5(1.02, 1.62, s))).add(this.seat.p);
-      const k = s5(.62, 1.12, s), hang = 1 - ss(.45, .75, s), wake = ss(0, 1.5, clock), yaw = -.42 + .95 * u * (c === 0 ? 1 : 0) + (c === 1 ? .95 : 0) + (.13 * Math.sin(clock * .785 - .9) - .16 * (1 - wake)) * (.35 + .65 * hang);
+      const k = s5(.62, 1.12, s), hang = 1 - ss(.45, .75, s), wake = ss(0, 1.5, clock), yaw = -.42 + .95 * u * (c === 0 ? 1 : 0) + (c === 1 ? .95 : 0) + (.13 * Math.sin(clock * .785) - .04 * (1 - wake)) * (.35 + .65 * hang);
       const q = new Quaternion().setFromAxisAngle(V(0, 0, 1), Math.PI + yaw).multiply(new Quaternion().setFromAxisAngle(V(1, 0, 0), -.34 + .17 * Math.sin(clock * .61 + 1) + .5 * u * (c === 0 ? 1 : 1))).multiply(new Quaternion().setFromAxisAngle(V(0, 1, 0), .10 + .04 * Math.sin(clock * .9)));
       const mid = V(760, 140, 300), p = V(-80, 0, 0).applyQuaternion(q).add(mid);
       p.z += 6 * Math.sin(clock * .785 + .4); p.lerp(home, k); q.slerp(this.seat.q, k); pose.dart = { p, q };
@@ -229,7 +229,7 @@ export class Film {
     if (s >= BANG.a && s < BANG.b) this.bang(f, t - e.release);
     if (c === 8 && u > .24 && u < .5) f.pan = [.018, 0];
     if (c === 0 || s < 1.2) {                                                                                      // a light that runs along the dart, at once when the page opens and then every eight seconds
-      const k = 1 - ss(.55, .9, s), w = clock < 2.2 ? lerp(-1.15, 1.15, ss(.1, 1.6, clock)) : Math.cos((clock - 2.2) * .785) * 1.15, g = Math.exp(-w * w * 1.4) + .35;
+      const k = 1 - ss(.55, .9, s), w = held ? -.35 : clock < 2.2 ? lerp(-1.15, 1.15, ss(.1, 1.6, clock)) : Math.cos((clock - 2.2) * .785) * 1.15, g = Math.exp(-w * w * 1.4) + .35;
       f.key = [-.62 * (1 - k) + 1.5 * w * k, .70 - .05 * k, .45 - .1 * k, .30 + 1.5 * k * g]; f.keyCol = [1.05, .98, .90];
     }
     if (s >= 5 && s < 7) { f.key = [-.50, .62, .72, 2.3]; f.keyCol = [1.08, 1, .92]; }  // the sun stands behind the dart: a white board in front throws light back
@@ -266,7 +266,7 @@ export class Film {
   // the rope between the seat and a dart that hangs in front of the launcher: it sags
   slack(stage, s) {
     const n = this.R.line(0, this.buf || (this.buf = new Float32Array(600))), p = this.buf, m = 25, end = V(164, 0, 0).applyMatrix4(this.R.joints[this.R.dartRoot].world), a = V(p[3 * m - 3], p[3 * m - 2], p[3 * m - 1]);
-    const L = a.distanceTo(end), c = stage.stilling || stage.reduced ? 9 : stage.clock, pull = 1 - Math.exp(-c * 3.2) * Math.cos(c * 9), sag = L * lerp(.42, .10, s > .3 ? 1 : pull) * ss(.02, .2, L / 1000);                   // it pulls tight when the page opens and swings a little
+    const L = a.distanceTo(end), c = stage.stilling || stage.reduced ? (s < 1 ? 0 : 9) : stage.clock, pull = 1 - Math.exp(-c * 3.2) * Math.cos(c * 9), sag = L * lerp(.24, .10, s > .3 ? 1 : pull) * ss(.02, .2, L / 1000);                   // it pulls tight when the page opens and swings a little
     for (let i = m; i < n; i++) { const k = (i - m + 1) / (n - m); p[3 * i] = lerp(a.x, end.x, k); p[3 * i + 1] = lerp(a.y, end.y, k); p[3 * i + 2] = lerp(a.z, end.z, k) - sag * 4 * k * (1 - k); }
     return { p, n };
   }

@@ -170,8 +170,8 @@ def test_empty_and_bad_inputs():
 
 
 # ---------------------------------------------------------------- the real launcher's shot (review R1-C #6)
-# The real launcher (base/out/d51/physics/d51_physics.json) gives about 8.2 m/s at the fixed 34 deg rail: 6 m, flight
-# about 1 s. Video-only range must stay within 15 percent of the truth for 6 percent speed scatter and for a rover
+# The real launcher (base/out/d51/physics/d51_physics.json) gives about 7.2 m/s at the fixed 34 deg rail: 4.8 m, flight
+# about 0.9 s. Video-only range must stay within 15 percent of the truth for 6 percent speed scatter and for a rover
 # standing on a slope (rail 28 to 40 deg). The prior here is a table made from the sim's own drag model at the real
 # muzzle speed: the "launcher" the video sees and the table agree on the model.
 
@@ -224,19 +224,20 @@ def test_video_only_range_at_real_speed_with_aim(pitch, speed, seed):
     assert 0.6 * v_nom - 1e-6 <= r.v0 <= 1.4 * v_nom + 1e-6          # searched only in the band around C3
 
 
-@pytest.mark.parametrize("pitch,v,seed", [(28, 8.7, 11), (34, 9.4, 12), (40, 9.1, 13)])
-def test_video_only_range_at_real_speed_without_aim(pitch, v, seed):
-    """No commanded pitch: the pitch comes from the horizon on the rail or the flight time."""
+@pytest.mark.parametrize("pitch,share,seed", [(28, 0.96, 11), (34, 1.03, 12), (40, 1.0, 13)])
+def test_video_only_range_at_real_speed_without_aim(pitch, share, seed):
+    """No commanded pitch: the pitch comes from the horizon on the rail or the flight time. share: of the table's speed."""
     v_nom = V_NOM
-    frames, truth = real_sim(seed, pitch, v)
+    frames, truth = real_sim(seed, pitch, share * v_nom)
     r = analyze_flight(frames, None, ballistics=_sim_table(v_nom))
     err = (r.range_m - truth["range_pivot_m"]) / truth["range_pivot_m"]
     assert abs(err) < REAL_TOL, (r.range_m, truth["range_pivot_m"], r.v0, r.launch_pitch_deg, r.notes)
 
 
-@pytest.mark.parametrize("pitch,v,seed", [(34, 8.6, 0), (40, 9.4, 7)])
-def test_imu_range_at_real_speed(pitch, v, seed):
+@pytest.mark.parametrize("pitch,share,seed", [(34, 0.945, 0), (40, 1.03, 7)])
+def test_imu_range_at_real_speed(pitch, share, seed):
     v_nom = V_NOM
+    v = share * v_nom
     frames, truth = real_sim(seed, pitch, v)
     r = analyze_flight(frames, truth["flightlog"], ballistics=_sim_table(v_nom))
     assert r.source == "video+imu"

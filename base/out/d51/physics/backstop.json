@@ -178,7 +178,7 @@
    "how": "motor lets it back",
    "deg": 4.5,
    "mm": 3.9,
-   "n": 125,
+   "n": 118,
    "times": 1.2
   },
   {
@@ -186,23 +186,23 @@
    "how": "hand brings the crank back, 1 turn a second",
    "deg": 4.5,
    "mm": 3.9,
-   "n": 163,
-   "times": 1.6
+   "n": 144,
+   "times": 1.4
   },
   {
    "play": "play of the key and the rib",
    "how": "hand lets go of the crank",
    "deg": 4.5,
    "mm": 3.9,
-   "n": 486,
-   "times": 4.8
+   "n": 311,
+   "times": 3.1
   },
   {
    "play": "a thin fixed rib in a 6 mm slot (not built)",
    "how": "motor lets it back",
    "deg": 11.1,
    "mm": 9.7,
-   "n": 125,
+   "n": 118,
    "times": 1.2
   },
   {
@@ -210,16 +210,32 @@
    "how": "hand brings the crank back, 1 turn a second",
    "deg": 11.1,
    "mm": 9.7,
-   "n": 163,
-   "times": 1.6
+   "n": 144,
+   "times": 1.4
   },
   {
    "play": "a thin fixed rib in a 6 mm slot (not built)",
    "how": "hand lets go of the crank",
    "deg": 11.1,
    "mm": 9.7,
-   "n": 693,
-   "times": 6.8
+   "n": 407,
+   "times": 4.0
+  }
+ ],
+ "after_blow": [
+  {
+   "print": "every face 0.2 too small",
+   "where": "slot in the bore, 1.6 deep",
+   "what": "rib of the axle against the steel (pressure)",
+   "mpa": 83.8,
+   "sf": 1.2
+  },
+  {
+   "print": "as drawn",
+   "where": "slot in the bore, 1.6 deep",
+   "what": "rib of the axle against the steel (pressure)",
+   "mpa": 72.7,
+   "sf": 1.4
   }
  ]
 }

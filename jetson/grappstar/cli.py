@@ -4,7 +4,7 @@
   cameras     list cameras and their formats
   snap        save frames from a camera (for calibration images)
   base        talk to the base: status | ping | monitor | console | cock | fire | tow | retrieve | reel DUTY SECONDS |
-              stop | estop | clear | cmd '<json>'
+              stop | estop | clear | cmd '<json>' | looked '<what you saw>'
   dart        talk to the dart: status | key C --hold S | stop | auto | release | flightlog
   mockbase    run the simulated base on a pseudo terminal (--pty) for testing the client
   mockdart    run the simulated dart HTTP API
@@ -18,6 +18,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import signal
 import sys
 import time
 from typing import Optional
@@ -35,6 +36,76 @@ def _size(s: str):
     return (int(w), int(h))
 
 
+def _good_size(v) -> bool:
+    w, h = _size(v)
+    return 160 <= w <= 4096 and 120 <= h <= 2160
+
+
+def _good_axes(v) -> bool:
+    from .comms.dart import _axis_matrix
+    return _axis_matrix(v) is not None          # raises for a mirrored or misspelled one
+
+
+def _between(lo: float, hi: float):
+    return lambda v: not isinstance(v, bool) and lo <= float(v) <= hi
+
+
+def _text(v) -> bool:
+    return isinstance(v, str) and bool(v.strip())
+
+
+# what a value in settings.json must look like, and the words for the page when it does not
+SETTING_OK = {
+    "rover_size": (_good_size, 'like "1280x720"'), "dart_size": (_good_size, 'like "720x480"'),
+    "fourcc": (lambda v: v in ("YUYV", "MJPG"), "YUYV or MJPG"), "rover_fourcc": (lambda v: v in ("YUYV", "MJPG"), "YUYV or MJPG"),
+    "deinterlace": (lambda v: v in ("none", "bob", "blend", "linear"), "none, bob, blend or linear"),
+    "tow_limit": (_between(1, 50), "1 to 50 (N)"),
+    "tip_pull_n": (lambda v: _between(0, 200)(v) and not 0 < float(v) < 5, "5 to 200 (N, a scale in kg: times 10), or 0 = not tested"),
+    "range_m": (lambda v: _between(0, 12)(v) and not 0 < float(v) < 1, "0 or 1 to 12 (metres)"),
+    "deck_height": (_between(0, 1.0), "0 to 1 (metres, so 15 cm is 0.15)"),
+    "dart_video_latency_s": (_between(0, 1.0), "0 to 1 (seconds)"),
+    "dart_hfov_deg": (lambda v: v is None or _between(20, 200)(v), "20 to 200 (degrees)"),
+    "dart_aspect": (lambda v: v in ("4:3", "16:9"), "4:3 or 16:9"),
+    "imu_axes": (_good_axes, 'like "y,-x,z" (a turn, not a mirror picture)'),
+    "port": (lambda v: isinstance(v, (int, str)) and _between(1, 65535)(int(v)) and not isinstance(v, bool), "1 to 65535"),
+    "sim_seed": (lambda v: isinstance(v, (int, str)) and not isinstance(v, bool) and int(v) >= 0, "a whole number"),
+    "no_drag_in": (lambda v: isinstance(v, bool), "true or false"), "sim": (lambda v: isinstance(v, bool), "true or false"),
+    "gst": (lambda v: isinstance(v, bool), "true or false"),
+    **{k: (_text, "a text in quotes") for k in ("base", "dart", "rover_cam", "dart_cam", "host", "calib", "dart_cam_calib",
+                                                "sim_landing", "token", "model", "ballistics", "runs")},
+}
+
+
+def site_settings(path: str, known) -> tuple:
+    """settings.json -> (the values that make sense, what was wrong). One bad value costs only itself: the default is
+    used and the page says so. The boot service must come up whatever is in the file."""
+    try:
+        with open(path) as f:
+            raw = json.load(f)
+        if not isinstance(raw, dict):
+            raise ValueError("it must start with { and end with }")
+    except Exception as e:
+        return {}, [f"settings.json is NOT USED, all defaults count ({e})."]
+    good, notes = {}, []
+    for k, v in raw.items():
+        name = k.replace("-", "_")
+        if name not in known:
+            notes.append(f'settings.json: unknown setting "{k}" ignored.')
+            continue
+        if name == "token" and isinstance(v, int) and not isinstance(v, bool):
+            v = str(v)                      # a password of digits without quotes must not leave the page open
+        ok, want = SETTING_OK.get(name, (lambda v: True, ""))
+        try:
+            fine = bool(ok(v))
+        except Exception:
+            fine = False
+        if fine:
+            good[name] = v
+        else:
+            notes.append(f'settings.json: "{k}": {json.dumps(v)} is not possible, the default counts. It must be {want}.')
+    return good, notes
+
+
 def cmd_serve(a) -> int:
     from .app import App, AppConfig
     from .ui.server import serve
@@ -44,19 +115,28 @@ def cmd_serve(a) -> int:
                     sim_landing=a.sim_landing, sim_seed=a.sim_seed, calib_path=a.calib,
                     dart_deinterlace=a.deinterlace, terrain_model=a.model, ballistics_path=a.ballistics,
                     deck_height_m=a.deck_height, dart_cam_calib=a.dart_cam_calib, dart_hfov_deg=a.dart_hfov_deg,
-                    dart_aspect=a.dart_aspect, dart_video_latency_s=a.dart_video_latency_s)
+                    dart_aspect=a.dart_aspect, dart_video_latency_s=a.dart_video_latency_s,
+                    notes=list(getattr(a, "notes", [])))
     if a.runs:
         cfg.runs_dir = a.runs
     if not 1.0 <= a.tow_limit <= 50.0:
         print(f"--tow-limit {a.tow_limit}: must be 1 to 50 N (pull at the dart; the base refuses more)")
         return 2
+    if a.tip_pull_n and not 5.0 <= a.tip_pull_n <= 200.0:
+        print(f"--tip-pull-n {a.tip_pull_n}: must be 5 to 200 N (a scale in kg: times 10), or 0 = not tested")
+        return 2
     if a.range_m and not 1.0 <= a.range_m <= 12.0:
         print(f"--range-m {a.range_m}: must be 1 to 12 m, or 0 for the computed distance")
         return 2
     cfg.mission.tow_limit_n = a.tow_limit
+    cfg.mission.tip_pull_n = float(a.tip_pull_n)
     cfg.mission.range_m = a.range_m
     cfg.mission.drag_in = not a.no_drag_in
     cfg.mission.imu_axes = a.imu_axes
+    try:                                # systemctl stop and the desk window send SIGTERM: end like Ctrl+C, so that
+        signal.signal(signal.SIGTERM, signal.default_int_handler)      # the base is stopped and the videos are closed
+    except ValueError:
+        pass                            # not the main thread (tests)
     app = App(cfg).start()
     print(f"GrappStar operator page: http://0.0.0.0:{a.port}/  ({'SIMULATOR' if a.sim else 'hardware'})")
     try:
@@ -125,27 +205,9 @@ def _base_client(a):
 
 
 def parse_console_line(line: str) -> Optional[dict]:
-    """base console input: a JSON object ({"cmd": "set", "key": "limit_n", "val": 30}), or a bare command word with
-    optional key=value pairs ("stop", "estop", "status", "reel duty=0.3 max_n=20 until=stop"). None for blank."""
-    line = line.strip()
-    if not line:
-        return None
-    if line.startswith("{"):
-        obj = json.loads(line)
-        if not isinstance(obj, dict) or not isinstance(obj.get("cmd"), str):
-            raise ValueError('a JSON line needs "cmd"')
-        return obj
-    words = line.split()
-    obj: dict = {"cmd": words[0]}
-    for w in words[1:]:
-        if "=" not in w:
-            raise ValueError(f"expected key=value, got {w!r}")
-        k, v = w.split("=", 1)
-        try:
-            obj[k] = json.loads(v)          # numbers, true/false, null, "quoted"
-        except ValueError:
-            obj[k] = v                      # bare text (until=stop, to=REEL)
-    return obj
+    """base console input as a command, None for blank, ValueError with the right spelling (comms/console_words.py)."""
+    from .comms.console_words import parse
+    return parse(line)
 
 
 def tel_line(t: dict) -> str:
@@ -156,7 +218,10 @@ def tel_line(t: dict) -> str:
 
 
 def base_console(c, inp, out, tel_every: float = 0.5) -> int:
-    """One connection: prints telemetry (every tel_every s) and every event, and sends what is typed. "quit" ends."""
+    """One connection: prints telemetry (every tel_every s) and every event, and sends what is typed. "quit" ends.
+    After a fire without a seen shot it refuses everything that moves or clears until a person says what they saw (comms/shot_lock.py)."""
+    from .comms.shot_lock import HELP, Locked, ShotLock
+    lock = ShotLock(c)
     last = {"t": 0.0}
 
     def on_tel(t):
@@ -167,19 +232,27 @@ def base_console(c, inp, out, tel_every: float = 0.5) -> int:
     c.add_tel_callback(on_tel)
     c.add_evt_callback(lambda e: print("EVENT", json.dumps({k: v for k, v in e.items() if k[0] != "_"}),
                                        file=out, flush=True))
-    print('base console: type a command ("stop", "estop", "status", "reel duty=0.3 max_n=20 until=stop") or a JSON '
+    print('base console: type a command ("stop", "status", "cal seated", "set springs 1", "reel duty=0.3 max_n=20 until=stop") or a JSON '
           'line; "quit" ends', file=out, flush=True)
+    if lock.why:
+        print("LOCKED", HELP, file=out, flush=True)
     for line in inp:
         if line.strip() in ("quit", "exit", "q"):
             break
         try:
+            said = lock.looked(line)
+            if said is not None:
+                print("LOOKED", said, file=out, flush=True)
+                continue
             obj = parse_console_line(line)
             if obj is None:
                 continue
             name = obj.pop("cmd")
             obj.pop("id", None)
-            r = c.cmd(name, check=False, timeout=3.0, **obj)
+            r = lock.cmd(name, check=False, timeout=3.0, **obj)
             print("REPLY", json.dumps(r), file=out, flush=True)
+        except Locked as e:
+            print("LOCKED", e, file=out, flush=True)
         except Exception as e:              # bad input or a timeout: say so and keep the console open
             print("ERROR", e, file=out, flush=True)
     return 0
@@ -215,9 +288,16 @@ def follow_motion(c, mark: int) -> int:
 
 
 def cmd_base(a) -> int:
-    from .comms.base import BaseTimeout
+    from .comms.base import BaseTimeout, base_fw_text
+    from .comms.console_words import check
+    from .comms.shot_lock import Locked, ShotLock
     c = _base_client(a)
     try:
+        lock = ShotLock(c)
+        if a.what == "looked":
+            c.wait_tel(lambda t: True, 3.0)
+            print(lock.looked(" ".join(a.args)) or lock.looked("i looked"))
+            return 1 if lock.why else 0
         if a.what == "console":
             return base_console(c, sys.stdin, sys.stdout)
         if a.what == "monitor":
@@ -233,11 +313,11 @@ def cmd_base(a) -> int:
                 print("not fired")
                 return 1
             m = c.event_mark()
-            r = c.cmd("arm", check=False)
+            r = lock.cmd("arm", check=False)
             if not r.get("ok"):
                 print(json.dumps(r))
                 return 1
-            r = c.cmd("fire", token=r["token"], check=False)
+            r = lock.cmd("fire", token=r["token"], check=False)
             print(json.dumps(r))
             if not r.get("ok"):
                 return 1
@@ -245,20 +325,22 @@ def cmd_base(a) -> int:
             return follow_motion(c, m)
         m = c.event_mark()
         if a.what == "cmd":
-            obj = json.loads(a.args[0])
+            if not a.args:
+                raise ValueError('base cmd needs a command, like  base cmd cal seated')
+            obj = check(json.loads(a.args[0])) if a.args[0].lstrip().startswith("{") else parse_console_line(" ".join(a.args))
             name = obj.pop("cmd")
             obj.pop("id", None)
-            r = c.cmd(name, check=False, timeout=a.timeout, **obj)
+            r = lock.cmd(name, check=False, timeout=a.timeout, **obj)
         elif a.what in ("cock", "retrieve"):
-            r = c.cmd(a.what, check=False, timeout=a.timeout)
+            r = lock.cmd(a.what, check=False, timeout=a.timeout)
         elif a.what == "tow":
-            r = c.cmd("tow", max_n=float(a.max_n), check=False, timeout=a.timeout)
+            r = lock.cmd("tow", max_n=float(a.max_n), check=False, timeout=a.timeout)
         elif a.what == "reel":
             # bench test: reel for a fixed time (default 1 s), always followed by stop
             duty = float(a.args[0]) if a.args else 0.5
             secs = float(a.args[1]) if len(a.args) > 1 else 1.0
             try:
-                r = c.cmd("reel", duty=duty, max_n=float(a.max_n), until="stop", check=False)
+                r = lock.cmd("reel", duty=duty, max_n=float(a.max_n), until="stop", check=False)
                 if r.get("ok"):
                     time.sleep(min(secs, 10.0))
             finally:
@@ -271,14 +353,22 @@ def cmd_base(a) -> int:
             if c.tel and "tel" not in r:
                 r["tel"] = c.tel
         else:
-            r = c.cmd(a.what, check=False, timeout=a.timeout)
+            r = lock.cmd(a.what, check=False, timeout=a.timeout)
         print(json.dumps(r, indent=1))
+        if base_fw_text(r.get("fw")):
+            print("NOTE:", base_fw_text(r["fw"]))
         if r.get("ok") and a.what in ("cock", "tow", "retrieve", "cmd"):
             return follow_motion(c, m)          # returns at once when nothing moves
         return 0 if r.get("ok") else 1
     except BaseTimeout as e:
         print("timeout:", e)
         return 1
+    except Locked as e:
+        print(e)
+        return 3
+    except ValueError as e:                 # a wrong command: say how it is written
+        print("not sent:", e)
+        return 2
     except KeyboardInterrupt:
         return 0
     finally:
@@ -418,6 +508,8 @@ def main(argv=None) -> int:
     s.add_argument("--model", help="ONNX terrain classifier (optional)")
     s.add_argument("--ballistics", help="shot table (default base/out/d51/physics/d51_physics.json)")
     s.add_argument("--tow-limit", type=float, default=40.0, help="tow tension limit, N")
+    s.add_argument("--tip-pull-n", type=float, default=0.0, help="tipping test by hand: the pull that just lifts the rover's rear "
+                   "wheels, N. The line never pulls with more than two thirds of it; 0 = not tested, then 15 N at most")
     s.add_argument("--range-m", type=float, default=0.0,
                    help="how far out the dart lands, measured with a tape, m (0 = the computed distance)")
     s.add_argument("--no-drag-in", action="store_true",
@@ -449,7 +541,7 @@ def main(argv=None) -> int:
     s.add_argument("--out", default=os.path.join(JETSON_DIR, "calib", "images"))
 
     s = sub.add_parser("base", help="talk to the base")
-    s.add_argument("what", choices=["status", "ping", "monitor", "console", "cmd", "stop", "estop", "clear", "cock",
+    s.add_argument("what", choices=["status", "ping", "monitor", "console", "cmd", "looked", "stop", "estop", "clear", "cock",
                                     "reel", "tow", "retrieve", "fire"],
                    help="cock: about a minute of small moves, then READY; fire: confirm, then arm and fire on one "
                         "connection (the token lives 3 s); reel: duty and seconds, then stop; tow: until --max-n. "
@@ -502,16 +594,11 @@ def main(argv=None) -> int:
     # site settings: jetson/settings.json holds defaults for serve (keys = option names with _ instead of -),
     # so the systemd service and the command line agree. Command line options still win.
     if argv and argv[0] == "serve" and os.path.exists(SETTINGS):
-        try:
-            with open(SETTINGS) as f:
-                site = {k.replace("-", "_"): v for k, v in json.load(f).items()}
-            known = {x.dest for x in sub.choices["serve"]._actions}
-            for k in sorted(set(site) - known):             # a typo or an option that no longer exists (drag)
-                print(f"WARNING: {SETTINGS}: unknown setting \"{k}\" ignored")
-            sub.choices["serve"].set_defaults(**{k: v for k, v in site.items() if k in known})
-            print(f"settings from {SETTINGS}")
-        except Exception as e:
-            print(f"WARNING: {SETTINGS} ignored: {e}")
+        site, notes = site_settings(SETTINGS, {x.dest for x in sub.choices["serve"]._actions})
+        for n in notes:
+            print("WARNING:", n)
+        sub.choices["serve"].set_defaults(notes=notes, **site)
+        print(f"settings from {SETTINGS}")
     a = ap.parse_args(argv)
     return {"serve": cmd_serve, "cameras": cmd_cameras, "snap": cmd_snap, "base": cmd_base, "dart": cmd_dart,
             "mockbase": cmd_mockbase, "mockdart": cmd_mockdart, "replay": cmd_replay,

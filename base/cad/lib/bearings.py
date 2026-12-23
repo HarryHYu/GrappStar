@@ -12,9 +12,11 @@ ribs crush when the bearing is pressed in. A lead-in cone at the mouth starts th
 
 Bearing numbers (d x D x B):
   608     8 x 22 x 7. Model races: inner race OD 12.4, outer race ID 18.6 (shields between, 0.25 recess).
-  CSK20PP 20 x 47 x 14 sprag one-way bearing, 50 N m. Inner keyway 6 wide x 2.8 deep (DIN 6885 hub depth for a
-          20 mm shaft). Outer keyway 6 wide x CSK20_OKEY_D deep (1.5 assumed from the catalog; measure the real
-          part and edit CSK20_OKEY_D). Model races: inner OD 30, outer ID 38 (approximate).
+  CSK20PP 20 x 47 x 14 sprag one-way bearing, 50 N m. Nobody has measured the two in the drawer (D69), so there are two
+          possible slots on the outside, 3 x 1.5 (the maker's data sheet) and 6 x 1.5 (assumed before), and two in the
+          bore, both 6 wide: 1.6 deep (DIN 6885 sheet 3, the data sheet) and 2.8 (sheet 1). Whatever touches a slot has to
+          fit all of them: CSK20_OSLOTS, CSK20_ISLOTS, and the shapes made from them (loose key, inner rib) further down.
+          Model races: inner OD 30, outer ID 38 (approximate).
   693ZZ   3 x 8 x 4.
   F693ZZ  3 x 8 x 4 with flange 9.5 x 0.6 (flange is part of the 4 mm width, at the top in the model).
 """
@@ -31,8 +33,10 @@ B608_LIP_D = 14.0         # default seat lip bore: outer race seats on the lip, 
 
 # CSK20PP sprag bearing
 CSK20_D, CSK20_OD, CSK20_W = 20.0, 47.0, 14.0
-CSK20_IKEY_W, CSK20_IKEY_D = 6.0, 2.8     # inner keyway width, depth from the bore
-CSK20_OKEY_W, CSK20_OKEY_D = 6.0, 1.5     # outer keyway width, depth from the OD (assumed, measure)
+CSK20_OSLOTS = ((3.0, 1.5), (6.0, 1.5))   # D69 outer slot, width x depth from the OD: the maker's data sheet, and the older assumption
+CSK20_ISLOTS = ((6.0, 1.6), (6.0, 2.8))   # D69 slot in the bore: DIN 6885 sheet 3 (data sheet), and sheet 1
+CSK20_IKEY_W, CSK20_IKEY_D = 6.0, 2.8     # inner keyway of the archived designs (reel, D50 launcher: never printed)
+CSK20_OKEY_W, CSK20_OKEY_D = 6.0, 1.5     # outer keyway of the archived designs. The D51 build uses the slots above, not these four
 CSK20_INNER_OD = 30.0
 CSK20_OUTER_ID = 38.0
 CSK20_LIP_D = 34.0
@@ -172,6 +176,80 @@ def bearing_csk20(okey_deg=0.0, ikey_deg=0.0):
                   -CSK20_W - 1, 1)
     ik = prim.box(0, CSK20_D / 2 + CSK20_IKEY_D, -CSK20_IKEY_W / 2, CSK20_IKEY_W / 2, -CSK20_W - 1, 1)
     return b - prim.place(ok, tf.Rz(okey_deg)) - prim.place(ik, tf.Rz(ikey_deg))
+
+
+# ---- D69: one loose key and one rib that fit every slot of CSK20_OSLOTS / CSK20_ISLOTS
+PRINT_ERR = 0.2                           # printing error a side the shapes below are made for
+SLOT_TOL = 0.05                           # a slot of the steel may be this much narrower in all
+KEY_N = tuple(w - 2 * PRINT_ERR - SLOT_TOL for w, _ in CSK20_OSLOTS)     # widths of the key's two noses: 2.55 and 5.55
+KEY_CREST = CSK20_OD / 2 - min(d for _, d in CSK20_OSLOTS) + 0.3         # r of the nose's tip, 0.3 over the slot's floor
+KEY_R = (23.85, 26.05)                    # r of the key's wide middle: just outside the bearing, and its back
+KEY_W, KEY_L, KEY_GAP = 10.0, 13.6, 0.4   # middle's width, length along the axis, free length in the pocket
+KEY_BACK = 0.45                           # radial room behind the key
+KEY_RIDGE = 0.45                          # two small ridges in the pocket reach this far into the key's back: they push the nose down to 0.15 above the slot's
+                                          # floor or right onto it, and get squashed when the key is printed too fat
+KEY_LEAD = 0.5                            # slope at both ends: lead in, and room for a squashed first layer
+RIB_CREST = CSK20_D / 2 + min(d for _, d in CSK20_ISLOTS) - 0.25         # r 11.35: 0.05 of air left when it prints 0.2 too high
+RIB_W = min(w for w, _ in CSK20_ISLOTS) - 2 * PRINT_ERR - SLOT_TOL       # 5.55
+
+
+def _bar(x0, x1, w, l, lead, tip=0.0):
+    """Box x0..x1, |y| <= w/2, z 0..l, every edge at both ends sloped by lead; tip: slope along the two edges at x1 (or x0 when negative)."""
+    a, t = w / 2, abs(tip)
+    pts = []
+    for z, d in ((0.0, lead), (lead, 0.0), (l - lead, 0.0), (l, lead)):
+        lo, hi, b = x0 + d, x1 - d, a - d
+        for sy in (1, -1):
+            pts += [(lo, sy * (b - (t if tip < 0 else 0)), z), (lo + (t if tip < 0 else 0), sy * b, z),
+                    (hi, sy * (b - (t if tip > 0 else 0)), z), (hi - (t if tip > 0 else 0), sy * b, z)]
+    from manifold3d import Manifold
+    return Manifold.hull_points(pts)
+
+
+def csk20_key(narrow=True):
+    """The loose key between a gear and the bearing's outer ring, z = 0..KEY_L, in its place on +X: a wide middle that sits in the gear's
+    pocket and a nose on both sides, one for a 3 mm slot, one for a 6 mm slot. narrow: which of them looks at the bearing. Prints standing."""
+    l_n = KEY_R[0] - KEY_CREST
+    s = _bar(KEY_R[0], KEY_R[1], KEY_W, KEY_L, KEY_LEAD)
+    inn, out = KEY_N if narrow else KEY_N[::-1]
+    s = s + _bar(KEY_CREST, KEY_R[0] + 1.3, inn, KEY_L, KEY_LEAD, -0.35)
+    return s + _bar(KEY_R[1] - 1.3, KEY_R[1] + l_n, out, KEY_L, KEY_LEAD, 0.35)
+
+
+def csk20_pocket(z0, z_mouth, up=True, clear=KEY_CLEAR):
+    """Cutter for the key's pocket in a gear, on +X, z = z0 .. z0 + KEY_L + KEY_GAP (z0: its floor, the side away from the mouth; up=False: the
+    mouth lies on the -z side and the pocket goes from z0 downwards). Closed towards the mouth, so the key goes in from inside the empty
+    seat and the bearing then keeps it there. The lip over it stands back 0.6 from the seat: a bridge that sags cannot touch the bearing."""
+    h, sg = KEY_L + KEY_GAP, 1 if up else -1
+    zz = lambda a, b: (min(z0 + sg * a, z0 + sg * b), max(z0 + sg * a, z0 + sg * b))
+    l_n = KEY_R[0] - KEY_CREST
+    c = prim.box(20.0, KEY_R[1] + KEY_BACK, -KEY_W / 2 - clear, KEY_W / 2 + clear, *zz(0, h))
+    c = c + prim.box(KEY_R[1], KEY_R[1] + l_n + KEY_BACK, -max(KEY_N) / 2 - clear - 0.1, max(KEY_N) / 2 + clear + 0.1, *zz(0, h))
+    from manifold3d import Manifold
+    xb = KEY_R[1] + KEY_BACK
+    for y in (-4.1, 4.1):                                                 # the ridges: 3.4 long at the foot, sloped all round
+        t = KEY_BACK + KEY_RIDGE
+        zc, q = z0 + sg * h / 2, []
+        for x, b, l in ((xb + 0.05, 0.55, 1.7), (xb - t, 0.15, 1.7 - t)):
+            q += [(x, y + i * b, zc + j * l) for i in (1, -1) for j in (1, -1)]
+        c = c - Manifold.hull_points(q)
+    m0, m1 = sorted((z0 + sg * (h - 0.5), z_mouth + sg * 1.0))
+    return c + prim.box(20.0, CSK20_OD / 2 + 0.75, -KEY_W / 2 - clear, KEY_W / 2 + clear, m0, m1)
+
+
+KEY_POCKET_R = KEY_R[1] + (KEY_R[0] - KEY_CREST) + KEY_BACK              # the pocket's deepest place
+
+
+def csk20_inner_rib(z0, z1, r0, lead_top=1.0):
+    """Rib for the slot in the bearing's bore, on +X, z0..z1, sloped at its upper end (that end goes in first) and along its two outer edges."""
+    a, e, f = RIB_W / 2, 0.45, 0.6
+    pts = []
+    for z, dx, dy in ((z0, 0.0, 0.0), (z1 - lead_top, 0.0, 0.0), (z1, lead_top, f)):
+        x = RIB_CREST - dx
+        for sy in (1, -1):
+            pts += [(r0, sy * (a - dy), z), (x - e, sy * (a - dy), z), (x, sy * (a - dy - e), z)]
+    from manifold3d import Manifold
+    return Manifold.hull_points(pts)
 
 
 def bearing_csk20_inner_race():

@@ -1,11 +1,11 @@
 """GrappStar mission: the whole shot from preflight back to a seated dart, with operator confirmations and fault
 handling.
 
-The base (base/spec/D51.md v3, firmware/base/PROTOCOL.md, fw base-3.0.4): one wiper motor, the direction picks the job;
+The base (base/spec/D51.md v3, firmware/base/PROTOCOL.md, fw base-3.0.8): one wiper motor, the direction picks the job;
 the rail is fixed at 34 deg. There is no aim, and a drawn spring can only be emptied by a shot.
   PREFLIGHT       base link, no fault, dart seated (or the launcher already READY), battery, dart reachable, videos,
                   a target
-  AIM             no base motion: the fixed rail lands the dart about 6 m out (4.4 m with two springs); the operator turns and places the rover
+  AIM             no base motion: the fixed rail lands the dart about 4.8 m out (3.5 m with two springs); the operator turns and places the rover
                   so the target is at that distance
   COCK            base cock: about a minute of small steps, each followed by a take-up of the loose line, then COCKED
                   and READY
@@ -29,15 +29,17 @@ left cocked can only be emptied by a shot with the tether on (Recover dart offer
 """
 from __future__ import annotations
 
+import math
 import os
+import shutil
 import threading
 import time
 import traceback
 from dataclasses import dataclass, field
-from typing import Any, Callable, Dict, List, Optional
+from typing import Any, Callable, Dict, List, Optional, Tuple
 
 from .ballistics import RAIL_DEG, Ballistics
-from .comms.base import BaseDisconnected, BaseError, BaseTimeout
+from .comms.base import DART_FW, BaseDisconnected, BaseError, BaseTimeout, base_fw_text, fw_age
 from .comms.dart import DartError, DartRefused, remap_flightlog
 from .rover import OperatorRover, RoverDrive
 
@@ -49,7 +51,7 @@ DRAWN_STEPS = ("COCK", "FIRE")      # a failure here can leave the launcher draw
 RETRIEVE_MAX_S = 600.0           # the longest retrieve the firmware allows (it computes its own limit from line_m)
 DRILL_SEQS = ("deploy + drills", "drills finishing")     # the dart's anchor steps in which the drills go into the ground
 LOG_FREEZE_WAIT_S = 6.0          # API v4: the flight log freezes 3 s after the landing; wait at most this long
-# dart fault codes (firmware/dart/API.md, firmware v4.6 for the v37 dart) in plain words for the operator. It has no foot
+# dart fault codes (firmware/dart/API.md, firmware v4.8 for the v37 dart) in plain words for the operator. It has no foot
 # and no kick leg: the kick channel drives the righting leg, so KICK_* are about that leg; FOOT_JAM and NO_GROUND are
 # never raised since v4.3 (kept for older firmware).
 DART_FAULT_HELP = {
@@ -73,12 +75,117 @@ DART_FAULT_HELP = {
 
 
 # the warnings of an anchor that did end (API.md "warnings")
+# Arms that are not on their printed stops at 50 deg (after depth_limited or pods_time_limit about 26 to 39 deg): then nothing
+# but the worm gear of the one small arm motor holds them against the line, and every newton of pull puts 60 to 70 N mm on it.
+# It is assumed to carry about 600 N mm (never measured), so about 9 N of pull could break it, and then the dart can neither
+# fold its arms nor let go. Only the dart can say it (status arms_on_stops, dart firmware v4.7): true, false or null (not known,
+# always so after a restart). The rule: more than gentle_pull_n ONLY with true. Hence pull_cap_n and arms_out below.
+HALFWAY_WARNINGS = ("depth_limited", "pods_time_limit")
 DART_WARN_HELP = {
     "tail_up": "The dart's tail is still in the air: the drills are probably not in the ground",
     "depth_limited": "The drills turned heavily and stopped early, so that they can still be unscrewed: not as deep as normal",
-    "pods_time_limit": "The drill pods may not be all the way down",
+    "pods_time_limit": "The arms with the drills may not be all the way down",
     "drills_stalled": "A drill was stopped by something hard (a stone?)",
 }
+
+
+def arms_down(s: Optional[dict]) -> bool:
+    """The dart says that its arms are on their printed stops. False, null and a missing field (firmware before v4.7) are no."""
+    return (s or {}).get("arms_on_stops") is True
+
+
+def fold_unsure(s: Optional[dict]) -> bool:
+    """A status after a release that does not promise folded arms (pods_time_limit)."""
+    return any(w in HALFWAY_WARNINGS for w in ((s or {}).get("warnings") or []))
+
+
+def folded(s: Optional[dict]) -> bool:
+    """The dart itself says that a release folded its arms, and nothing has moved them since."""
+    s = s or {}
+    return s.get("phase") == "IDLE" and s.get("seq") == "released" and s.get("arms_on_stops") is False and not fold_unsure(s)
+
+
+# The line leaves the launcher about 55 cm above the ground, so a light rover tips onto its nose (calculated: at 22 N with
+# 3 kg, 27 N with 5 kg, 53 N with 15 kg, wheel base 30 cm). Neither the base nor this program feels it: the pull FALLS while it
+# tips, so the limit is never reached and the winch goes on. Only a cap from a test by hand helps (and eyes on the wheels).
+TIP_SHARE = 2.0 / 3.0
+
+
+def tip_cap_n(cfg) -> float:
+    """The most the line may ever pull so that the rover stays on its wheels: two thirds of the tipping pull measured by
+    hand (tip_pull_n), or untested_tow_n while nobody has measured it. Rounded down to 0.1 N."""
+    return math.floor(cfg.tip_pull_n * TIP_SHARE * 10.0) / 10.0 if cfg.tip_pull_n > 0 else cfg.untested_tow_n
+
+
+# base-3.0.6, PROTOCOL.md part 3: a stop less than about 0.2 s before the release can come too late. The base then finds the
+# carriage at the front although it counted the spring as drawn, and says SWITCH_DISAGREE with one of these reasons (the
+# second one after a restart). It cannot know whether the dart flew or the contact lies: somebody has to look.
+FLEW_TEXT = "The dart probably flew: the launcher was stopped in the last moment before the shot."
+UNSEEN_TEXT = "The launcher did not see its own shot. The dart may have flown, or the spring is still drawn."
+STUCK_TEXT = "The motor has turned forward, but the small contact at the front of the launcher never opened. It may be stuck, and the spring may be drawn."
+WIRES_TEXT = "The carriage moved back while the motor should only wind the line in. The two motor wires are probably swapped, and the spring may be drawn."
+# base-3.0.8: other reasons after which nobody knows whether the spring is drawn. (start of the reason, kind, plain words)
+LOOK = (("SW_HOME closed while cocked", "flew", FLEW_TEXT), ("SW_HOME closed but the saved", "flew", FLEW_TEXT),
+        ("no release seen", "unseen", UNSEEN_TEXT), ("fire cycle took too long", "unseen", UNSEEN_TEXT),
+        ("SW_HOME never opened", "front", STUCK_TEXT), ("spring felt, SW_HOME still", "front", STUCK_TEXT),
+        ("SW_HOME closed but the spring", "front", "The launcher still pulls after the shot. Perhaps there was no shot, and the spring is still drawn."),
+        ("SW_HOME closed while cocking", "front", "The small contact at the front closed while the spring was being drawn."),
+        ("SW_HOME opened while winding", "wires", WIRES_TEXT))
+AT_REST = ("REST", "RESETTING")
+AT_FRONT = "I looked: the sled is at the front"          # the only answer that lets anything move again, and it is asked twice
+AT_FRONT_Q = ("Say it a second time. You saw with your own eyes, from 2 m away: the sled touches the two soft rings at the front, and the springs "
+              "hang loose? If that is wrong, the next move can shoot.")
+EMERGENCY = ("The spring is drawn, and the sled may hang on the line: it can shoot at any moment. Press no button, also when the screen says "
+             "READY. Everybody back, nobody in front, yellow plug out. Take the EMERGENCY CARD, box 4: the adult, one finger on the line. "
+             "Red safety bar in only if the line gives way. This page does not shoot again")
+SHORT_LINE_M = 0.6          # about 0.3 m of the line lies inside the launcher: the dart is right in front of the rail then
+SEATED_Q = ("The launcher does not know whether the dart is still in it (it restarted while drawn, or a shot was stopped in the last moment). "
+            "Is the dart in the carriage and tied on? Look from 2 m away, or with the red safety bar in.")
+
+
+def look_first(st: Optional[dict], tel: Optional[dict] = None) -> Tuple[str, str]:
+    """(kind, plain words) when somebody has to look at the launcher before anything else, else ("", ""). st: a base status
+    reply (why, no code) or a FAULT event (code, why). tel: with it also every other case where the launcher counts as drawn
+    with its carriage contact closed (a jam on the way back to rest): the base then refuses to cock and to shoot."""
+    st, tel = st or {}, tel or {}
+    if (st.get("code") or st.get("fault") or "SWITCH_DISAGREE") in ("SWITCH_DISAGREE", "BAD_STATE") and st.get("phase") not in AT_REST:
+        for start, kind, text in LOOK:
+            if str(st.get("why") or "").startswith(start):
+                return kind, text
+    if str(st.get("why") or "").startswith("wiper over") and st.get("phase") in ("COCKED", "FIRING"):
+        return "unseen", UNSEEN_TEXT            # two springs on a jammed drum: the motor pulls on the line until its limit
+    if tel.get("phase") == "COCKED" and tel.get("state") != "FIRE" and sw_closed(tel, "H"):
+        return "front", "The launcher counts as loaded, but its small contact says that the carriage is at the front."
+    return "", ""
+
+
+def probably_flew(st: Optional[dict]) -> bool:
+    """The launcher was drawn, now the carriage is at the front."""
+    return look_first(st)[0] == "flew"
+
+
+def _dot(msg: str) -> str:
+    """One full stop at the end, before the next sentence."""
+    return msg.rstrip(". ") + "."
+
+
+def base_err_text(e: BaseError) -> str:
+    """Plain words for the refusals of the base that a person has to repair, "" for the others."""
+    if e.err == "NO_SHOT_SEEN":
+        return ("Not sent. The launcher was told to shoot, and nobody saw the shot end. The spring may still be drawn. Go and look, from 2 m away. "
+                "Then press Recover dart: it asks what you saw")
+    if e.err == "CURRENT_SENSOR":
+        return ("The motor stands still, but the launcher reads that it draws current. A wire of the small current board is loose, or its "
+                "zero was never set: launcher bench test, part 1, step 4")
+    if e.err == "NOT_SEATED" and e.cmd in ("cock", "jog"):
+        return ("The launcher does not see the dart. Push the dart all the way in. Is it in: the small lever behind it is stuck. "
+                "Move the lever by hand once")
+    if e.err == "SWITCH_DISAGREE" and e.cmd in ("retrieve", "reel"):
+        return ("The small lever says that the dart is home, but the line counts as out. Look: is the dart home, all is well. "
+                "Is it outside, the lever is stuck: free it by hand")
+    if e.err == "SWITCH_DISAGREE" and e.cmd in ("cock", "arm", "fire"):
+        return "The launcher and its small contact at the front do not agree. Treat it as loaded. Look from 2 m away first"
+    return ""
 
 
 def dart_fault_text(err) -> str:
@@ -129,6 +236,12 @@ def dart_seated(tel: dict) -> Optional[bool]:
     return sw_closed(tel, "S")
 
 
+def seat_stuck(tel: dict) -> bool:
+    """The lever says "dart in the carriage", but the line is out: a stuck lever, or a wrong count (base-3.0.8 refuses the retrieve
+    then)."""
+    return dart_seated(tel) is True and (tel.get("line_m") or 0) > 1.5
+
+
 class Aborted(Exception):
     """The operator pressed STOP or chose Abort."""
 
@@ -139,6 +252,8 @@ class MissionConfig:
     range_m: float = 0.0            # how far out the dart lands, measured with a tape; 0 = from the base physics
     range_tol_m: float = 0.6        # AIM: target farther than this from the expected range: move the rover
     tow_limit_n: float = 40.0       # tension at the dart, at most 50 N (the firmware caps it too)
+    tip_pull_n: float = 0.0         # tipping test by hand: the pull that just lifts the rover's rear wheels; 0 = not tested
+    untested_tow_n: float = 15.0    # the most any pull may be while tip_pull_n is unknown (tip_cap_n)
     check_n: float = 15.0           # anchored check pull
     check_hold_s: float = 2.0       # hold at the check tension this long
     check_keep_frac: float = 0.7    # tension must stay above this fraction of the limit (load cell only)
@@ -147,20 +262,27 @@ class MissionConfig:
     approach_duty: float = 0.3      # retrieve: the last 1.5 m into the carriage
     vbat_min: float = 10.8          # 3S: 3.6 V per cell under light load
     cock_timeout_s: float = 130.0   # READY after about a minute; the firmware gives up after 120 s
+    fire_now_timeout_s: float = 60.0   # FIRE NOW not pressed for this long: ask "area clear?" again
+    disk_min_gb: float = 0.5        # preflight refuses under this much free space for the videos and logs,
+    disk_low_gb: float = 3.0        # and warns under this (both cameras together: up to about 0.25 GB a minute)
     fire_timeout_s: float = 130.0   # FIRED after about 10 s, up to 30 s (one spring: a minute); the firmware gives up after 120 s
     reset_timeout_s: float = 30.0   # RESET after FIRED
     check_timeout_s: float = 120.0  # the check pull first winds in whatever line is loose, about 2.1 cm/s
     tow_timeout_s: float = 150.0    # one tow round: the slack the rover made, about 4 cm/s
     # the gentle wind-in while the drills go in (every number here is a guess for the yard test)
     drag_in: bool = True            # the switch on the operator page; the dart also anchors without it
-    drag_in_slack_m: float = 0.0    # loose line after a landing; 0 = from the base physics (about 1 m). Too much drags the dart along
-    drag_in_max_n: float = 0.0      # the end condition once the drills hold; 0 = the firmware's own (6 N)
+    drag_in_slack_m: float = 0.0    # loose line after a landing; 0 = from the base physics (about 0.8 m). Too much drags the dart along
+    # the wind-in runs while the arms are on their way down. The base ends it after two pulses over this, or at once at twice
+    # this. In the firmware's simulator 6 N gave peaks of 10 to 14 N on a stiff line, 2.5 N gives 5 to 7 N (stiff
+    # line: 13). The first 8 cm run with RUN_UP_N (see _DragIn). 0 = the firmware's own (6 N): do not use it before the gear is measured
+    drag_in_max_n: float = 2.5
+    gentle_pull_n: float = 5.0      # the most any pull may be unless the dart says arms_on_stops: true
     land_timeout_s: float = 10.0
     still_s: float = 1.0            # line out unchanged this long = landed
     settle_s: float = 2.0           # wait after landing before analysing (dart video settles)
-    anchor_timeout_s: float = 260.0  # dart: righting (about 10 s a move, up to 6) then the milling deploy (loam
+    anchor_timeout_s: float = 260.0  # dart: righting (up to 20 s for the leg, up to 6 moves) then the milling deploy (loam
                                      # about 90 s, up to 150 s): the dart's own anchor limit is 240 s (dart-fw)
-    release_timeout_s: float = 180.0  # dart v4.1: rocking and milling the pods up, up to 180 s (dart-fw)
+    release_timeout_s: float = 190.0  # dart: rocking and milling the pods up; its own limit is 180 s, its fault says more than ours
     tow_max_rounds: int = 30
     auto_anchor_on_landing: bool = False   # True: press A so the dart anchors by itself (skips the verdict)
     require_dart_video: bool = False       # True: preflight refuses without a dart video signal
@@ -223,7 +345,17 @@ class Mission:
         self.results: Dict[str, Any] = {}
         self.shot: Dict[str, Any] = {}
         self.reshoots = 0
+        # what the dart itself forgets when it restarts (its phase is IDLE then): only this program can remember it. The App
+        # hands both on to the next mission (Recover dart), see remember()
         self.dart_anchored = False
+        self.knows_dart = False         # False: a fresh program that has not seen what happened to this dart
+
+    def remember(self, before: Optional["Mission"]) -> None:
+        """Take over what the mission before knew about the dart out there."""
+        if before is not None:
+            self.dart_anchored = before.dart_anchored
+            self.shot["arms_out"] = bool(before.shot.get("arms_out"))
+            self.knows_dart = before.knows_dart
 
     # ------------------------------------------------ public
     def start(self, recover: bool = False) -> None:
@@ -245,19 +377,19 @@ class Mission:
             self._skip_base_stop = True
         if not self.running():
             return
-        self.log.warn(f"abort requested: {why}")
-        self.cancel.set()
+        self.cancel.set()         # before the log line: a slow or full disk must not hold up a STOP
         with self.fire_lock:      # wait out an arm+fire already in progress (a few ms), so STOP comes after it
             pass
         with self._pcv:
             self._pcv.notify_all()
+        self.log.warn(f"abort requested: {why}")
 
     def answer(self, prompt_id: str, choice: str, text: Optional[str] = None) -> bool:
         """text (optional, sent by the page): the prompt text the operator saw; it must match (review r2_H #9)."""
         with self._pcv:
             p = self.prompt
-            if p is None or p.id != prompt_id or choice not in p.choices:
-                return False
+            if p is None or p.id != prompt_id or choice not in p.choices or p.answer is not None:
+                return False                # the first answer counts: a second page can never turn Abort into FIRE NOW
             if text is not None and text != p.text:
                 return False
             p.answer = choice
@@ -271,8 +403,10 @@ class Mission:
                 "shot": self.shot, "reshoots": self.reshoots, "run_dir": self.run_dir, "rover": self.rover.name}
 
     # ------------------------------------------------ helpers used by steps and the rover hook
-    def ask(self, text: str, choices: List[str], danger: bool = False, timeout: Optional[float] = None) -> str:
-        """Show a prompt and block until the operator answers. STOP raises Aborted."""
+    def ask(self, text: str, choices: List[str], danger: bool = False, timeout: Optional[float] = None,
+            changed: Optional[Callable[[], bool]] = None) -> str:
+        """Show a prompt and block until the operator answers. STOP raises Aborted. changed() turning true ends the
+        question without an answer (returns ""): the caller asks again with new numbers."""
         with _PROMPT_LOCK:
             _PROMPT_SEQ[0] += 1
             pid = f"p{_PROMPT_SEQ[0]}-{int(time.time()) % 100000}"
@@ -280,15 +414,18 @@ class Mission:
             p = Prompt(pid, text, list(choices), danger, self.step)
             self.prompt = p
         self.log.write("prompt", id=p.id, text=text, choices=choices, danger=danger, step=self.step)
-        t_end = None if timeout is None else time.time() + timeout
+        t_end = None if timeout is None else time.monotonic() + timeout
         with self._pcv:
             while p.answer is None:
                 if self.cancel.is_set():
                     self.prompt = None
                     raise Aborted("operator STOP")
-                if t_end is not None and time.time() > t_end:
+                if t_end is not None and time.monotonic() > t_end:
                     self.prompt = None
                     raise TimeoutError("no answer")
+                if changed is not None and changed():
+                    self.prompt = None
+                    return ""
                 self._pcv.wait(0.2)
             self.prompt = None
         self.log.write("answer", id=p.id, choice=p.answer, msg=f"{p.answer} ({text[:60]})")
@@ -382,15 +519,24 @@ class Mission:
             self._safe_stop()
         finally:
             self.prompt = None
-            phase = None
+            phase, look = None, ""
             if self.state in ("ABORTED", "FAILED"):
+                if self.shot.get("fire_sent") and self.step == "FIRE":
+                    time.sleep(0.6)         # the base needs a moment to see that the shot came although it was stopped
                 try:
-                    phase = self.base.status(timeout=1.0).get("phase")
+                    st = self.base.status(timeout=1.0)
+                    phase, look = st.get("phase"), look_first(st, self.tel())[1]
                 except Exception:
                     pass
+                look = look or (UNSEEN_TEXT if self.locked() else "")
             drawn = phase in ("COCKING", "COCKED", "FIRING") or (
                 phase is None and self.shot.get("cocked") and not self.shot.get("fire_sent"))
-            if self.state in ("ABORTED", "FAILED") and drawn:
+            if look and not self.shot.get("still_in"):
+                msg = (f"{look} Go and look, from 2 m away first. Treat the launcher as loaded until you see it empty. Then "
+                       "press Recover dart")
+                self.error = (self.error + ". " if self.error else "") + msg
+                self.log.warn(msg)
+            elif self.state in ("ABORTED", "FAILED") and drawn and not self.shot.get("still_in"):
                 msg = (f"Launcher spring is DRAWN (phase {phase or 'cocked'}): keep clear of the rail. It can only be "
                        "emptied by a shot into a clear area with the tether on (Recover dart offers it).")
                 self.error = (self.error + ". " if self.error else "") + msg
@@ -437,8 +583,9 @@ class Mission:
                 self.log.error(msg)
                 is_fault = isinstance(e, BaseError) and e.err in BASE_FAULTS
                 st = self.tel().get("state")
-                if not isinstance(e, BaseDisconnected) and not is_fault and st != "FAULT":
-                    self.base.safe_stop()      # a fault already stopped the wiper
+                if not is_fault and st != "FAULT":
+                    self.base.safe_stop()      # a fault already stopped the wiper. Link down: the stop stays owed
+                    #                            and goes out first when the link is back (comms/base.py)
                 if self.dart_motion_possible():      # whatever failed, never leave dart motors running
                     self.dart.safe_stop()
                 choices = ["Retry", "Abort"]
@@ -450,15 +597,24 @@ class Mission:
                 if is_fault and name in ("TOW", "CHECK"):
                     choices = ["Release the dart", "Retry", "Abort"]
                 if is_fault:
-                    msg += ". The base is in FAULT: check it, then Retry clears the fault."
-                if name in DRAWN_STEPS:
-                    msg += (" The launcher may be drawn: keep clear of the rail, nobody goes near unless the red safety "
+                    msg = _dot(msg) + " The base is in FAULT: check it, then Retry clears the fault."
+                look = look_first(e.reply if isinstance(e.reply, dict) else None)[1] if is_fault else ""
+                locked = self.locked() and st != "FIRE"
+                look = look or (UNSEEN_TEXT if locked else "")
+                if look:
+                    msg = f"{_dot(msg)} {look} Go and look, from 2 m away first."
+                elif isinstance(e, BaseError) and base_err_text(e):
+                    msg = f"{_dot(msg)} {base_err_text(e)}."
+                if locked:
+                    msg = _dot(msg) + " Nobody touches it, nobody in front. Retry only asks what you saw."
+                elif name in DRAWN_STEPS:
+                    msg = _dot(msg) + (" The launcher may be drawn: keep clear of the rail, nobody goes near unless the red safety "
                             "bar is in. Retry finishes the cock (or fires); a drawn spring can only be emptied by a shot.")
                 if isinstance(e, BaseError) and e.err == "NOT_TAUT":
-                    msg += (" The base never felt the line go tight: check the tether is tied to the dart and wound on "
+                    msg = _dot(msg) + (" The base never felt the line go tight: check the tether is tied to the dart and wound on "
                             "the drum, then Retry.")
                 if isinstance(e, BaseError) and e.err == "BASE_RESET":
-                    msg += ". The base restarted (power or USB): check it before Retry."
+                    msg = _dot(msg) + " The base restarted (power or USB): check it before Retry."
                 c = self.ask(msg, choices, danger=True)
                 if c == "Skip":
                     self.log.warn(f"{name} skipped by the operator")
@@ -468,7 +624,54 @@ class Mission:
                     continue
                 return c   # a custom choice from StepFailed.choices
 
+    def locked(self) -> bool:
+        """A shot was sent and nobody saw its end (comms/shot_lock.py): nothing may move before a person has looked."""
+        return bool(getattr(getattr(self.base, "shot_lock", None), "why", ""))
+
+    def _ask_look(self) -> None:
+        """The base does not know whether the launcher is drawn (LOOK). A person has to look: cal rest says that the launcher is
+        empty (wrong on a drawn spring, the next cock can fire it: hence the question)."""
+        try:
+            st = self.base.status(timeout=1.0)
+        except (BaseError, BaseTimeout, BaseDisconnected):
+            if not self.locked():
+                return
+            st = {}
+        kind, text = look_first(st, self.tel())
+        if not kind and self.locked():
+            kind, text = "unseen", UNSEEN_TEXT          # also after a STOP: it may have been let go and hang on the line
+        if not kind:
+            return
+        if kind == "wires":
+            raise Aborted(f"{text} Nobody in front of the rail, red safety bar in. Switch the motor power off and swap the two motor "
+                          "wires. Then press Recover dart")
+        gone = kind != "front"
+        drawn = "Dart is still in it" if gone else "It is drawn"
+        c = self.ask(f"{text} Go and look, from 2 m away first, and stay out of the line of the rail. "
+                     + ("Is the dart gone, and does the carriage rest at the front with loose springs?" if gone else
+                        "Does the carriage rest at the front with loose springs?"), [AT_FRONT, drawn, "Abort"], danger=True)
+        if c == AT_FRONT and self.ask(AT_FRONT_Q, ["Yes, I saw it myself", "No, I am not sure", "Abort"], danger=True) != "Yes, I saw it myself":
+            c = drawn                       # not sure: it is loaded
+        if c == drawn:
+            self.shot["still_in"] = True
+            raise Aborted(EMERGENCY + ("" if kind == "unseen" else ". The switch at the front reports wrongly: repair it when the launcher is empty"))
+        k = getattr(self.base, "shot_lock", None)
+        if k is not None:
+            k.saw_front()
+        try:
+            self.go.cal_rest()
+        except (BaseError, BaseTimeout, BaseDisconnected) as e:
+            if k is not None:
+                k.shut("the sled was seen at the front, but the launcher did not take it")
+            if not isinstance(e, BaseError) or e.err != "SWITCH_DISAGREE":
+                raise
+            raise Aborted("the carriage is at the front, but its small contact does not say so. Repair the contact, then press Recover dart")
+        if gone:
+            self.shot["flew"] = True
+        self.log.warn("the operator saw the launcher empty: cal rest")
+
     def _clear_fault(self) -> None:
+        self._ask_look()
         try:
             # always send clear (harmless without a fault; telemetry may not show a fresh fault yet)
             t0 = time.time()
@@ -517,19 +720,28 @@ class Mission:
                  ["Base may move", "Abort"], danger=True)
         self._clear_fault()
         try:
-            ph = self.dart.status()["phase"]
+            s = self.dart.status()
         except DartError:
-            ph = None
-        if ph in ("ANCHORING", "ANCHORED", "FAULT", "RELEASING"):
+            s = {}
+        # out: the contact says so. In a drawn launcher it cannot be read: the dart is in it, its motors must not run there
+        ph, out = s.get("phase"), self.dart_is_out()
+        if folded(s):                           # let go meanwhile with the dart's own keys
+            self.dart_anchored = self.shot["arms_out"] = False
+        elif (ph in ("ANCHORING", "ANCHORED", "RELEASING")
+                # IDLE proves nothing: the dart restarted (it remembers nothing), or a STOP ended its anchor half way. This
+                # program remembers; if it restarted too, nobody knows, and a release of folded arms does no harm
+                or (ph and out and (ph == "FAULT" or self.dart_anchored or self.shot.get("arms_out") or not self.knows_dart))):
             self.dart_anchored = True
             self._do("RELEASE", self.release_dart)
+        elif ph is None and out and not self.knows_dart:
+            self.shot["arms_out"] = True        # a silent dart, and nobody knows: its arms may still be in the ground
         try:
             phase = self.base.status(timeout=1.0).get("phase")
         except (BaseError, BaseTimeout, BaseDisconnected):
             phase = None
         if phase in ("COCKING", "COCKED", "FIRING"):
             self._do("FIRE", self.fire_clear)       # a drawn launcher is emptied only by a shot
-        if not dart_seated(self.tel()):
+        if not dart_seated(self.tel()) or seat_stuck(self.tel()):
             self.bring_home()
 
     def fire_clear(self) -> None:
@@ -543,8 +755,7 @@ class Mission:
         except (BaseError, BaseTimeout, BaseDisconnected):
             st = {}
         if st.get("seated") is False:
-            self.ask("The base lost the seated reading (a restart while drawn). Is the dart in the carriage and tied "
-                     "on? Look from 2 m away, or with the red safety bar in.", ["Dart is in and tied on", "Abort"], danger=True)
+            self.ask(SEATED_Q, ["Dart is in and tied on", "Abort"], danger=True)
             self.go.cal_seated()
         self.shot.setdefault("range_m", self.expected_range())
         self.fire()
@@ -576,6 +787,8 @@ class Mission:
         try:
             r = self.base.ping(timeout=1.5)
             self.log.info(f"base {r.get('fw', 'firmware ?')}")
+            if base_fw_text(r.get("fw")):
+                (problems if fw_age(r.get("fw")) == "old" else warnings).append(base_fw_text(r.get("fw")).rstrip("."))
             st = self.base.status()
             t = dict(self.tel())
             t.update({k: v for k, v in st.items() if k not in ("id", "ok")})   # PROTOCOL: flat status fields
@@ -588,9 +801,8 @@ class Mission:
             problems.append(f"launcher still moving (phase {ph}): wait for RESET, then Retry")
         elif ph in ("COCKING", "COCKED"):
             if t.get("seated") is False:
-                problems.append(f"launcher {ph} but the base does not know the dart is seated (a restart while "
-                                "drawn): check the dart is in the carriage and tied on, then Recover dart (it fires "
-                                "into a clear area) or Abort")
+                problems.append(f"launcher {ph} but it does not know whether the dart is in it (a restart while drawn, or a shot "
+                                "stopped in the last moment): press Recover dart, it asks what you see and fires into a clear area")
             else:
                 warnings.append(f"launcher already {ph}: the mission takes it from here")
         elif dart_seated(t) is False:
@@ -598,8 +810,16 @@ class Mission:
         vb = t.get("vbat")
         if vb is not None and vb < self.cfg.vbat_min:
             problems.append(f"battery low {vb:.1f} V")
+        gb = self.disk_free_gb()
+        if gb is not None and gb < self.cfg.disk_min_gb:
+            problems.append(f"the disk is full ({gb:.1f} GB free): copy old folders out of jetson/runs and delete them")
+        elif gb is not None and gb < self.cfg.disk_low_gb:
+            warnings.append(f"the disk is nearly full ({gb:.1f} GB free): the videos may be cut short")
         try:
             ds = self.dart.status()
+            if fw_age(ds.get("fw"), DART_FW) == "old":
+                warnings.append(f"the dart has an old program ({ds.get('fw')}): it does not say whether its arms are down, so the "
+                                f"line pulls with {self.cfg.gentle_pull_n:g} N at most. Load {DART_FW[-1]}, see firmware/dart/README.md")
             if ds["phase"] not in ("IDLE", "ARMED"):
                 problems.append(f"dart busy ({ds['phase']}: {ds.get('event')})")
             rv = ds.get("batt_V") if isinstance(ds.get("batt_V"), (int, float)) and ds.get("batt_V") >= 0 else ds.get("rail_V")
@@ -646,6 +866,12 @@ class Mission:
                  "clear and hands off the base?", ["Base may move", "Abort"], danger=True)
         self.log.info("preflight ok")
 
+    def disk_free_gb(self) -> Optional[float]:
+        try:
+            return shutil.disk_usage(self.run_dir or os.path.dirname(os.path.abspath(self.log.path))).free / 1e9
+        except (OSError, TypeError, AttributeError):
+            return None
+
     @property
     def bal(self) -> Ballistics:
         """The shot table for the springs the base is set to."""
@@ -670,17 +896,23 @@ class Mission:
     def aim(self) -> None:
         """The rail is fixed at rail_deg, so the base does not move here. The operator turns the rover to the
         target bearing and places it so the target is at the expected landing distance."""
-        tgt = self.get_target() or {}
-        rng = float(tgt.get("range_m") or 0)
-        exp = self.expected_range()
-        line = round(self.line_out(exp), 2)
-        self.shot = {"range_m": rng, "bearing_deg": tgt.get("bearing_deg"), "pitch_deg": self.cfg.rail_deg,
-                     "expected_range_m": exp,
-                     "solution": {"pitch_deg": self.cfg.rail_deg, "range_m": exp, "line_out_m": line,
-                                  "range_max_m": exp, "reachable": True, "note": "fixed rail"}}
-        move = placement(tgt, exp, self.cfg.range_tol_m)
-        self.ask(f"{move + ' ' if move else ''}The fixed {self.cfg.rail_deg:.0f} deg rail lands the dart about "
-                 f"{exp:.1f} m out (line out about {line:.1f} m). Rover in place?", ["Rover in place", "Abort"])
+        c = ""
+        self.knows_dart, self.dart_anchored = True, False      # (preflight saw it seated in the launcher: arms folded)
+        while not c:                    # a new target (the rover was turned, the target tapped again): new numbers
+            tgt = self.get_target() or {}
+            rng = float(tgt.get("range_m") or 0)
+            exp = self.expected_range()
+            line = round(self.line_out(exp), 2)
+            self.shot = {"range_m": rng, "bearing_deg": tgt.get("bearing_deg"), "pitch_deg": self.cfg.rail_deg,
+                         "expected_range_m": exp,
+                         "solution": {"pitch_deg": self.cfg.rail_deg, "range_m": exp, "line_out_m": line,
+                                      "range_max_m": exp, "reachable": True, "note": "fixed rail"}}
+            move = placement(tgt, exp, self.cfg.range_tol_m)
+            text = (f"{move} Then tap the target again on the rover picture: this text changes to the new numbers."
+                    if move else "The rover stands right for this target.")
+            c = self.ask(f"{text} The dart always lands about {exp:.1f} m out. Rover in place?",
+                         ["Rover in place", "Abort"], changed=lambda old=tgt: (self.get_target() or {}) is not old
+                         and (self.get_target() or {}) != old)
         self.log.info(f"aim: fixed rail {self.cfg.rail_deg} deg, expected {exp:.2f} m, target {rng:.2f} m")
 
     def cock(self) -> None:
@@ -717,7 +949,8 @@ class Mission:
             return
         if m0 is not None:
             try:
-                self.wait_evt("RESET", self.cfg.reset_timeout_s, m0)
+                if self.wait_evt("RESET", self.cfg.reset_timeout_s, m0).get("ok") is not True:
+                    raise StepFailed("the launcher did not come back to rest after the shot. Treat it as loaded, look from 2 m away first")
                 return
             except BaseTimeout:
                 pass
@@ -767,6 +1000,11 @@ class Mission:
                 raise StepFailed(f"dart refused arm: {e.reason}")
         except DartError as e:
             self.log.warn(f"dart not answering at arm: {e} (landing will be detected from the line and video)")
+            c = self.ask("The dart does not answer on its WiFi. Fired like this it cannot anchor and cannot be released: "
+                         "only the line can bring it back. Is it switched on, and is the rover on the dart's WiFi (KEDGE)?",
+                         ["Retry", "Fire without its radio", "Abort"], danger=True)
+            if c == "Retry":
+                raise StepFailed(f"dart not answering: {e}")
         if self.run_dir:
             for name, c in self.cams.items():
                 if c is None:
@@ -780,7 +1018,7 @@ class Mission:
         """True when telemetry says the dart has left the launcher (line out, or not seated with the carriage home:
         SW_SEATED is open whenever the carriage is drawn, seated or not)."""
         t = self.tel()
-        return (t.get("line_m") or 0) > 0.3 or dart_seated(t) is False
+        return bool(self.shot.get("flew")) or (t.get("line_m") or 0) > 0.3 or dart_seated(t) is False
 
     def fire(self) -> None:
         if self.shot.get("fire_sent") and self.dart_is_out():
@@ -800,17 +1038,21 @@ class Mission:
             except (BaseError, BaseTimeout):
                 st = {}
         if st.get("seated") is False and st.get("phase") == "COCKED":
-            # a restart while drawn (or the dart taken out at the cock) loses the seated reading: arm would refuse
-            # NOT_SEATED. Only the operator can see the dart in the drawn carriage.
-            self.ask("The base lost the seated reading (a restart while drawn). Is the dart in the carriage and tied "
-                     "on? Look from 2 m away, or with the red safety bar in.", ["Dart is in and tied on", "Abort"], danger=True)
+            # a restart while drawn, a fire stopped at full draw (base-3.0.8) or a stuck lever loses the seated reading: arm would
+            # refuse NOT_SEATED. Only the operator can see the dart in the drawn carriage.
+            self.ask(SEATED_Q, ["Dart is in and tied on", "Abort"], danger=True)
             self.go.cal_seated()
-        self.ask(f"FIRE (fixed {self.cfg.rail_deg:.0f} deg rail, about {self.expected_range():.1f} m)? Look at the line from 2 m "
-                 "away, go near only with the red safety bar in. Now: RED BAR OUT, area clear, tether on, line free, "
-                 "everyone behind the launcher?", ["Fire", "Abort"], danger=True)
-        self.ask("Second confirmation: FIRE NOW? The launcher draws the last few millimetres first: the shot comes "
-                 "after about 10 seconds, sometimes up to half a minute. STOP works until then.",
-                 ["FIRE NOW", "Abort"], danger=True)
+        while True:
+            self.ask(f"FIRE? The dart lands about {self.expected_range():.1f} m out. Go near only with the red safety bar in. "
+                     "Look from 2 m away and check:\n1. RED BAR OUT\n2. area clear\n3. tether on, line free\n"
+                     "4. everyone behind the launcher", ["Fire", "Abort"], danger=True)
+            try:
+                self.ask("Second confirmation: FIRE NOW? The launcher draws the last few millimetres first: the shot comes "
+                         "after about 10 seconds, sometimes up to half a minute. STOP works until then.",
+                         ["FIRE NOW", "Abort"], danger=True, timeout=self.cfg.fire_now_timeout_s)
+                break
+            except TimeoutError:        # somebody may have walked into the area since "area clear"
+                self.log.warn(f"FIRE NOW not pressed for {self.cfg.fire_now_timeout_s:.0f} s: asking for the clear area again")
         with self.fire_lock:               # STOP takes this lock too, so it can never slip between arm and fire
             self.check_cancel()
             token = self.base.arm()
@@ -836,20 +1078,23 @@ class Mission:
     def wait_landing(self) -> None:
         """Landed when the dart says so, or the line has stopped paying out (and the dart video is still)."""
         t_fire = self.shot.get("t_fire", time.time())
-        t_end = time.time() + self.cfg.land_timeout_s
-        last_line, line_t = None, time.time()
+        mono0 = time.monotonic() - max(0.0, min(5.0, time.time() - t_fire))     # the shot on the clock nobody can set
+        t_end = time.monotonic() + self.cfg.land_timeout_s
+        last_line, line_t = None, time.monotonic()
         sources = set()
         # a dart still showing LANDED from an earlier shot only counts after it has been seen in FLIGHT again
         stale = self.shot.get("dart_phase_at_arm") != "ARMED"     # any arm not confirmed needs a seen FLIGHT
         seen_flight = False
-        while time.time() < t_end:
+        while time.monotonic() < t_end:
             self.check_cancel()
             t = self.tel()
+            if t.get("fault") and t.get("phase") in ("COCKING", "COCKED", "FIRING"):    # FIRED proves nothing (base-3.0.8)
+                raise Aborted("the launcher stopped with a fault right after the shot and counts as loaded. Nobody goes near")
             line = t.get("line_m")
             if line is not None:
                 if last_line is None or abs(line - last_line) > 0.02:
-                    last_line, line_t = line, time.time()
-                elif line > 1.0 and time.time() - line_t >= self.cfg.still_s:
+                    last_line, line_t = line, time.monotonic()
+                elif line > 1.0 and time.monotonic() - line_t >= self.cfg.still_s:
                     sources.add("line")
             try:
                 # C2: never poll faster than 5 Hz overall: the App's DartPoller keeps a fresh status, read it
@@ -869,7 +1114,7 @@ class Mission:
                 pass
             if self._video_still(t_fire):
                 sources.add("video")
-            if "dart" in sources or len(sources) >= 2 or ("line" in sources and time.time() - t_fire > 3.0):
+            if "dart" in sources or len(sources) >= 2 or ("line" in sources and time.monotonic() - mono0 > 3.0):
                 break
             self.sleep(0.1)
         self.shot["landing_sources"] = sorted(sources)
@@ -955,12 +1200,18 @@ class Mission:
                 self.log.warn("flight log is not from this shot (arm not confirmed or launch before the arm): ignored")
                 fl = None
             else:
-                fl = remap_flightlog(fl, self.cfg.imu_axes)
-            if self.run_dir:
+                try:
+                    fl = remap_flightlog(fl, self.cfg.imu_axes)
+                except (ValueError, TypeError, KeyError, IndexError) as e:      # wrong imu_axes, a broken log
+                    self.log.warn(f"flight log not used ({e})")
+                    fl = None
+            if self.run_dir and fl is not None:
                 import json
-                if fl is not None:
+                try:
                     with open(os.path.join(self.run_dir, f"flightlog_shot{self.reshoots}.json"), "w") as f:
                         json.dump(dict(fl, clock_offset_s=self.dart.clock_offset()), f)
+                except OSError as e:
+                    self.log.warn(f"flight log not saved ({e})")
         except DartError as e:
             self.log.warn(f"no flightlog: {e}")
         for name, cam in self.cams.items():
@@ -996,6 +1247,10 @@ class Mission:
         score = tr.get("score", 0)
         reasons = " ".join(tr.get("reasons", [])[:4])
         head = f"Landing zone: {cls.replace('_', ' ')}, score {score}/100, verdict {verdict.replace('_', ' ')}. {reasons}"
+        if not frames:                  # no receiver, no signal: do not send the operator to a camera that shows nothing
+            head = ("Landing zone: not known, the dart camera sent no pictures. Look at the place from where you stand. Firm "
+                    "soil without big stones or loose sand? Then anchor: a gentle test pull comes before the tow. Not sure? "
+                    "Retrieve and reshoot.")
         if verdict == "GO":
             choices = ["Anchor", "Retrieve and reshoot", "Abort"]
         else:
@@ -1065,16 +1320,25 @@ class Mission:
             self.log.warn(f"could not set line_m on the base: {e}")
 
     def anchor(self) -> Optional[str]:
-        if self.shot.pop("dart_rebooted", False):
+        rebooted = self.shot.pop("dart_rebooted", False)
+        if rebooted:
             self.dart.safe_stop()              # clears a reboot FAULT before /auto
         s = self.dart.status()
         if s["phase"] == "FLIGHT":
             # /auto is refused in FLIGHT: the dart's own landing decision ends it (15 s timeout at worst)
             self.log.info("dart still in FLIGHT: waiting for its landing decision")
             s = self.dart.wait_phase(("LANDED", "ANCHORING", "ANCHORED", "IDLE", "ARMED"), 17.0, cancel=self.cancel)
-        if s["phase"] == "ANCHORED":
+        if s["phase"] == "ANCHORED":            # a Retry that finds the dart anchored after all
+            self.dart_anchored = self.shot["arms_out"] = True
+            return self._ask_arms(s)
+        if (s["phase"] in ("IDLE", "LANDED", "FAULT") and "arms_on_stops" in s and s["arms_on_stops"] is None
+                and (self.shot.get("arms_out") or (rebooted and s.get("reset") != "poweron"))):
+            # it restarted and does not know where its arms are (after a power-on it takes them as folded: right only if they never
+            # moved). An /auto from here would end without arms_on_stops true, so with 5 N at most: fold them first, 5 to 12 s
+            self.log.info("the dart restarted and does not know where its arms are: folding them before the anchor")
             self.dart_anchored = True
-            return None
+            self.release_dart()
+            s = self.dart.status()
         if s["phase"] == "ARMED":
             # the dart never saw the launch: /auto is refused while armed ("disarm first")
             self.log.warn("dart still ARMED (launch not seen): disarming before /auto")
@@ -1082,9 +1346,13 @@ class Mission:
         if s["phase"] not in ("ANCHORING",):
             # dart: /auto rights a dart on its side or back by itself (seq "righting: ...", phase ANCHORING);
             # it no longer refuses "not upright". A dart it cannot right ends in fault NOT_UPRIGHT (below).
+            before = self.shot.get("arms_out")
+            self.shot["arms_out"] = True        # until a release says that they are folded
             try:
                 self.dart.auto()
             except DartRefused as e:
+                if "already anchored" not in e.reason:
+                    self.shot["arms_out"] = before          # nothing has moved
                 if e.reason.startswith("motors hot"):
                     raise StepFailed(f"dart refused auto: {e.reason} (after a long milling deploy). Wait a minute, "
                                      "then Retry", choices=["Retry", "Release and reshoot"])
@@ -1124,6 +1392,9 @@ class Mission:
         self.dart_anchored = True
         warn = [w for w in (s.get("warnings") or []) if w]
         self.shot["anchor_warnings"] = warn
+        self.shot["arms_out"] = True
+        if not arms_down(s):
+            return self._ask_arms(s)
         if warn:
             c = self.ask(f"Dart anchored WITH WARNINGS ({', '.join(warn)}): the anchor may be weak. "
                          + "".join(DART_WARN_HELP[w] + ". " for w in warn if w in DART_WARN_HELP) +
@@ -1134,18 +1405,58 @@ class Mission:
         self.log.info("dart anchored")
         return None
 
+    def _ask_arms(self, s: dict) -> Optional[str]:
+        """Nobody promises that the arms are on their stops: a full pull could land on the arm motor's gear. From here to the
+        next shot every pull is capped (pull_cap_n in self.shot, which only aim() makes new), whatever is retried or
+        reconnected."""
+        if arms_down(s):
+            return None
+        warn = [w for w in (s.get("warnings") or []) if w]
+        self.shot["anchor_warnings"] = warn
+        n = self.cfg.gentle_pull_n
+        self.shot["pull_cap_n"] = n             # before the question, so that nothing can pull harder meanwhile
+        gently = f"Pull gently ({n:g} N at most)"
+        more = "".join(f" {DART_WARN_HELP.get(w, w)}." for w in warn if w not in HALFWAY_WARNINGS)
+        half = [w for w in warn if w in HALFWAY_WARNINGS]
+        best = "Best: release it and shoot again."
+        if "arms_on_stops" not in s:
+            why = "its program is too old to say whether its arms are all the way down"
+            best = "For a full pull it needs its new program (v4.7 or later): shooting again changes nothing."
+        elif half or s["arms_on_stops"] is False:
+            why = "its arms may have stopped half way" + (f" ({', '.join(half)})" if half else "")
+        else:
+            why = "it cannot say whether its arms are all the way down"
+        # tail_up: the drills are probably not in the ground, so do not tell the student that the dart holds
+        start = "The dart says ANCHORED, but it may not hold, and" if "tail_up" in warn else "The dart holds, but"
+        c = self.ask(f"{start} {why}.{more} Then only the small motor that folds the arms holds them. A strong pull could "
+                     "break its gear: then the dart can neither fold its arms nor let go.\n"
+                     f"{best}\nOr pull gently: {n:g} N at most until the next shot.",
+                     ["Release and reshoot", gently, "Abort"], danger=True)
+        if c == "Release and reshoot":
+            return c
+        self.log.warn(f"arms not surely down: every pull is capped at {n:g} N until the next shot")
+        return None
+
     def _wait_anchored(self) -> dict:
         """Wait for ANCHORED, with the gentle wind-in running while the dart reports its drill step."""
         d = _DragIn(self)
         try:
             return self.dart.wait_phase("ANCHORED", self.cfg.anchor_timeout_s, cancel=self.cancel, log=self.log.info,
-                                        on_poll=d.step)
+                                        on_poll=d.step, restart_fails=True)
         finally:
             d.end("the wait for the anchor ended")
 
     def anchored_check(self) -> Optional[str]:
         """Pull to check_n. If the line stops coming in, the dart holds. If it keeps coming in at the check tension,
         the dart is dragging."""
+        if not self.shot.get("pull_cap_n"):
+            s = self._arms_status()             # it may have restarted since it anchored
+            if not arms_down(s) and self._ask_arms(s):
+                return "Release and reshoot"
+        if self.shot.get("pull_cap_n") and self.tension_uncalibrated() and not self.cfg.allow_uncalibrated_tow:
+            raise StepFailed(f"the arms may stand half way, and the pull measurement is not calibrated: the base cannot keep "
+                             f"to {self.shot['pull_cap_n']:g} N. Release the dart and shoot again",
+                             choices=["Release and reshoot"])
         self.wait_launcher_rest()
         self.base_idle()
         line0 = self.tel().get("line_m") or 0.0
@@ -1187,11 +1498,25 @@ class Mission:
         except (BaseError, BaseTimeout, BaseDisconnected):
             return True
 
+    def _arms_status(self) -> dict:
+        """The freshest status for the question "are the arms on their stops". A silent dart: they do not move by themselves,
+        so its last word counts."""
+        try:
+            return self.dart.status()
+        except DartError:
+            return dict(self.dart.last or {})
+
     def tow_max_n(self, want: float) -> float:
-        """max_n for a pull: the wanted tension, at most 50 N, and at most what the base allows for the line out (get
+        """max_n for a pull: the wanted tension, at most 50 N, at most what the rover stands without tipping (tip_cap_n),
+        at most gentle_pull_n unless the dart says that its arms are down, and at most what the base allows for the line out (get
         tow_cap_n: with the dart close, the line's turn over the lip roller would push the carriage off its stop). The
         firmware applies the same cap by itself; asking first keeps the mission's numbers and log honest."""
-        n = min(float(want), 50.0)
+        if not self.shot.get("pull_cap_n") and not arms_down(self._arms_status()):
+            self.shot["pull_cap_n"] = self.cfg.gentle_pull_n
+            self.log.warn(f"the dart does not say (any more) that its arms are down (did it restart?): {self.cfg.gentle_pull_n:g} N at "
+                          "most until the next shot")
+        want = min(float(want), float(self.shot.get("pull_cap_n") or 50.0), tip_cap_n(self.cfg))
+        n = min(want, 50.0)
         try:
             n = min(n, float(self.base.get("tow_cap_n").get("val")))
         except (BaseError, BaseTimeout, BaseDisconnected, TypeError, ValueError):
@@ -1202,7 +1527,7 @@ class Mission:
             self.shot["tow_capped_n"] = n
         return n
 
-    def tow(self) -> None:
+    def tow(self, start: bool = True) -> None:
         # tension_n is an estimate from the motor current (also while it is shown in HOLD): no trust without a calibration
         try:
             k = self.base.get("k_n_per_a").get("val")
@@ -1213,6 +1538,14 @@ class Mission:
                              "cannot be trusted. Calibrate it (firmware/base/CALIBRATION.md), then Retry; or release "
                              "the dart.",
                              choices=["Retry", "Release the dart"])
+        if start:
+            hook = getattr(self.rover, "tow_start", None)        # a drive of its own may have only tow_assist
+            r = hook(self, self.tow_max_n(self.cfg.tow_limit_n)) if hook else "go"
+            if r == "done":
+                self.log.info("no tow: the operator lets the dart go")
+                return
+            if r == "abort":
+                raise Aborted("operator chose Abort")
         rounds = 0
         while rounds < self.cfg.tow_max_rounds + getattr(self, "_extra_tow_rounds", 0):
             rounds += 1
@@ -1240,7 +1573,17 @@ class Mission:
                                  choices=["Release and bring home"])
             self._last_limit_t = time.time()
             tn = e.get("tension_n", self.tel().get("tension_n"))
-            self.log.info(f"tow round {rounds}: holding at {tn} N, line {self.tel().get('line_m')} m")
+            line = self.tel().get("line_m")
+            self.log.info(f"tow round {rounds}: holding at {tn} N, line {line} m")
+            if line is not None and line < SHORT_LINE_M:
+                # it "holds" at the low limit of a short line: nothing here can tell a rover that came to the dart from a dart that slid
+                c = self.ask(f"Only {line:.1f} m of line is left, so the pull cannot get stronger. Look: did the rover drive to the dart, or was "
+                             "the dart pulled out of the ground and slid to the rover? The dart lets go next.",
+                             ["Rover came to the dart", "Dart slid to the rover", "Abort"], danger=True)
+                self.shot["tow_end"] = c
+                self.shot["anchor_moved"] = c == "Dart slid to the rover"
+                self.log.info(f"tow over, {line} m of line left: {c}")
+                return
             r = self.rover.tow_assist(self, tn)
             if r == "done":
                 self.log.info("rover free")
@@ -1251,7 +1594,7 @@ class Mission:
                      ["Release the dart", "Keep towing", "Abort"])
         if c == "Keep towing":
             self._extra_tow_rounds = getattr(self, "_extra_tow_rounds", 0) + 10   # this mission only
-            return self.tow()
+            return self.tow(start=False)
 
     def _anchor_moving(self) -> bool:
         """Dart API v4.1 `moving`: while ANCHORED the dart tilted over 2 deg from where it anchored, or felt more
@@ -1301,22 +1644,35 @@ class Mission:
             else:
                 raise StepFailed(f"dart refused release: {e.reason}")
         try:
-            self.dart.wait_phase(("IDLE",), self.cfg.release_timeout_s, cancel=self.cancel, log=self.log.info,
-                                 want_seq="released")
+            s = self.dart.wait_phase(("IDLE",), self.cfg.release_timeout_s, cancel=self.cancel, log=self.log.info,
+                                     want_seq="released", restart_fails=True)
         except DartError as e:
             if "cancelled" in str(e):
                 raise Aborted("operator STOP")
             raise StepFailed(f"dart release did not finish: {dart_fault_text(e)}. Use the manual dart keys, then Retry.")
         self.dart_anchored = False
+        self.shot["arms_out"] = fold_unsure(s)  # pods_time_limit on the way up: somebody has to look (retrieve asks)
         self.log.info("dart released")
 
     def retrieve(self) -> None:
         """base retrieve: full duty down to 1.5 m of line, then the approach duty until the dart seats in the carriage
         (SEATED). DART_STUCK over retrieve_limit_n, or after the time limit the firmware computes from line_m."""
         t = self.tel()
+        if seat_stuck(t):                   # or the dart slid home during a pull and the count of the line is wrong
+            if self.ask(f"The small lever at the launcher says that the dart is home, but {t['line_m']:.1f} m of line count as out. Look from "
+                        "2 m away: is the dart in the launcher?", ["Dart is in it", "Dart is outside", "Abort"], danger=True) == "Dart is in it":
+                self.base.set("line_m", 0.0)
+                return
+            raise StepFailed("the small lever that feels the dart is stuck. Free it by hand, then Retry")
         if dart_seated(t):
             return
         self.wait_launcher_rest()
+        max_n = min(self.cfg.retrieve_limit_n, tip_cap_n(self.cfg))     # a dart that is caught can tip the rover too
+        if self.shot.get("arms_out"):
+            max_n = min(max_n, self.cfg.gentle_pull_n)
+            self.ask("The dart's arms may still be out, and a drill that catches could break the small motor that folds them. "
+                     "The launcher is empty now: walk to the dart and look. Lift it out of the ground and lay it down on its belly. "
+                     f"Then the line pulls it home with {max_n:g} N at most.", ["Dart lies free", "Abort"], danger=True)
         self.base_idle()
         line = self.tel().get("line_m")
         if line is None and not self.shot.get("towed"):
@@ -1327,7 +1683,7 @@ class Mission:
                 except (BaseError, BaseTimeout, BaseDisconnected):
                     pass
         m = self.base.event_mark()
-        self.go.retrieve(duty=self.cfg.approach_duty, max_n=self.cfg.retrieve_limit_n)
+        self.go.retrieve(duty=self.cfg.approach_duty, max_n=max_n)
         try:
             self.wait_evt(("SEATED",), RETRIEVE_MAX_S + 10.0, m)
         except BaseError as be:
@@ -1363,8 +1719,14 @@ class _DragIn:
     it by itself after 1.5 s without a keep-alive, at its length cap, or when the line holds. One run per anchor try.
     Nothing here can fail the anchor: the dart must also hold without it."""
 
+    # The base ends a wind-in at twice max_n on its raw reading. After a shot the motor's own run-up (it speeds up after 4 cm) reads
+    # like 6 to 7 N: with 2.5 N from the start it stopped there every time, with the line still loose (real base program in the
+    # simulator). So the start gets more. No drill is in the ground yet then, and the dart would only slide.
+    RUN_UP_N, RUN_UP_M, RUN_UP_S = 4.0, 0.08, 4.0
+
     def __init__(self, mission):
         self.m, self.state, self.mark, self.line0 = mission, "waiting", 0, None
+        self.t0, self.run_up = 0.0, False
 
     def step(self, s: Optional[dict]) -> None:
         """Called with every dart status of the wait, and with None for each poll without an answer."""
@@ -1384,9 +1746,14 @@ class _DragIn:
                 slack = max(0.0, min(2.0, loose - wound))
                 self.mark = m.base.event_mark()
                 self.line0 = m.tel().get("line_m")
-                m.go.creep(slack, m.cfg.drag_in_max_n or None)
+                n = m.cfg.drag_in_max_n or None
+                self.t0, self.run_up = time.monotonic(), bool(n and n < self.RUN_UP_N and slack > 0.06)
+                m.go.creep(slack, self.RUN_UP_N if self.run_up else n)
                 self.state = "running"
                 m.log.info(f"drills going in: winding the line in gently ({slack:.2f} m of loose line first)")
+            elif self.run_up and (time.monotonic() - self.t0 > self.RUN_UP_S or (self.line0 or 0) - (m.tel().get("line_m") or 99) > self.RUN_UP_M):
+                self.run_up = False
+                m.go.creep(max_n=m.cfg.drag_in_max_n)
             else:
                 m.go.creep()
         except BaseError as e:

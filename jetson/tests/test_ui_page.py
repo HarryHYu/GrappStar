@@ -57,7 +57,7 @@ def test_settings_keys_match_status_config_and_set(tmp_path):
     """The settings inputs use the keys App.status()['config'] reports and App.act_set accepts."""
     from grappstar.app import App, AppConfig
     keys = set(re.findall(r'data-set="([a-z_]+)"', HTML))
-    assert keys == set(re.findall(r'data-key="([a-z_]+)"', HTML)) == {"tow_limit_n", "range_m"}
+    assert keys == set(re.findall(r'data-key="([a-z_]+)"', HTML)) == {"tow_limit_n", "tip_pull_n", "range_m"}
     app = App(AppConfig(runs_dir=str(tmp_path)))
     for k in keys:
         r = app.act_set(key=k, val=12.0 if k == "tow_limit_n" else 5.5)

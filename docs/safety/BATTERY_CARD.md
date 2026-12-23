@@ -6,11 +6,11 @@ Two kinds of lithium battery are in this project. Both can burn, also when nothi
 | | Rover battery (flat soft pack, 3 cells) | Dart battery (two small round metal cells) |
 |---|---|---|
 | Charger program | LiPo, BALANCE, 3S, 5.2 A or less. White plug in as well | LiIo, BALANCE, 2S, 0.5 A (1.0 A at most). Loose cells: in the small round cell charger |
-| Before charging | not swollen, no dent, no smell, cold | the same. The dart's power plug is OUT |
+| Before charging | not swollen, no dent, no smell, cold | the same. The dart's power plug is OUT. **That plug never goes into the wide charge socket** |
 | Full | 12.6 V | 8.2 to 8.4 V |
 | Charge again at | 10.8 V (3.6 V a cell, resting) | 7.2 V |
 | Never below | 9.9 V while working | 6.0 V |
-| Put away for more than a few days | charger program STORAGE, 11.4 V (3.8 V a cell) | about half full, power plug out |
+| Put away for more than a few days | charger program STORAGE, 11.4 V (3.8 V a cell) | about half full, power plug out, cap on the wide charge socket |
 
 ## Charging
 

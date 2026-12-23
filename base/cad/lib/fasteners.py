@@ -88,11 +88,11 @@ def m3_tap(depth, horizontal=False, teardrop=False, teardrop_deg=90.0, extra=1.0
 
 
 def m3_counterbore(depth, head_depth=M3_HEAD_H + 0.2, horizontal=False, teardrop=False, teardrop_deg=90.0,
-                   extra=1.0):
-    """M3 SHCS counterbored hole: head pocket d M3_HEAD_D = 6.1 from z = -head_depth up, clearance 3.4 down to
+                   extra=1.0, head_d=M3_HEAD_D):
+    """M3 SHCS counterbored hole: head pocket d head_d (M3_HEAD_D = 6.1) from z = -head_depth up, clearance 3.4 down to
     z = -depth (depth from the mouth, so the screw grips depth - head_depth of host). Place m3_shcs at
     z = -head_depth to seat it."""
-    head = _round(M3_HEAD_D, -head_depth, extra, horizontal, teardrop, teardrop_deg)
+    head = _round(head_d, -head_depth, extra, horizontal, teardrop, teardrop_deg)
     return head + _round(M3_CLEAR_D, -depth, extra, horizontal, teardrop, teardrop_deg)
 
 

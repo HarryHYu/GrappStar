@@ -4,8 +4,10 @@ Read this page before a judge says it. **Every number of ours is calculated, not
 
 ## Why it could be useless
 
+**Before everything else: the drills may not get in.** By our newest sum they stop after about 4 mm in ordinary settled garden soil and in lawn. In a dug bed they get in in 0 to 35 % of the soils, in dry sand 38 to 80 %, in damp sand 42 to 93 %. Calculated from the hardness of 170 garden plots that others measured. Every newton below is true only if they get in.
+
 1. **It eats its own pull.** Launcher, battery and dart weigh 6.6 kg. With dead wheels they need 44 N for themselves on 30 degrees. Settled garden soil should give 38 N. From about 24 degrees on, the set uses up everything it can pull. In a dug bed that starts at 4 degrees, in dry sand on level ground.
-2. **It holds best where rovers do not get stuck.** Firm, moist soil gives 38 N, and wheels work there. Loose, dry sand gives about 6 N, and wheels fail there.
+2. **It holds best where rovers do not get stuck.** Firm, moist soil gives 38 N if the drills get in, which is in doubt, and wheels work there. Loose, dry sand gives about 6 N, and wheels fail there.
 3. **The window is narrow.** The line leaves high up. A 5 kg rover may only be pulled with about 18 N, or it can tip. That is about a sixth of what rover and launcher weigh together. If the wheels lack more than that, the anchor cannot help. If they lack nothing, the rover drives out alone.
 4. **Something simpler often wins.**
 
@@ -33,6 +35,7 @@ Read this page before a judge says it. **Every number of ours is calculated, not
 | "Why not throw the plough?" | Perhaps that is right. Both are being compared for the next version. |
 | "It drills with the push of 20 grams?" | About 150 with a gentle pull on the line. Whether that is enough is the biggest doubt. One drill in the hand answers it in five minutes. |
 | "616 checks, 23 missions?" | They test programs, not the machine. The same AI tool wrote the programs and the checks. Do not begin with them. |
+| "Is the idea new?" | No. A patent of 1974 has a rocket thrown anchor that rights itself, so that an armoured vehicle can winch itself out. An application of 2017 has one that drills itself in. |
 | "What did you do yourself?" | Only you can answer this. Have dates and things to show. |
 | "Is it legal?" | Say if the police have answered, and what. |
 

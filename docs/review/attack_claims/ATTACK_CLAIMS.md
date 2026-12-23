@@ -95,7 +95,8 @@ The plough's points are soft too: they count 165 N in settled soil, where the te
 | Part | Known since |
 |---|---|
 | Rover throws an anchor, winches, takes it back, throws again | 2025, measured |
-| Thrown anchor stands up and drills itself in | patent application 2017 |
+| Thrown anchor rights itself, the vehicle winches itself out | patent 1974, expired |
+| Thrown anchor stands up and drills itself in | patent application 2017, abandoned |
 | Two drills that turn against each other | patent 1965 |
 | Arms that the pull drives deeper, and a push lifts out | spikes on a hinge, 2022, measured in sand |
 | Anchor that sets itself without a person beside it | patent 1995 |

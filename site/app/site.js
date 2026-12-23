@@ -261,7 +261,7 @@ __out.default = [[140,13.0],[-45,5.0],[-66,4.8],[31,3.5],[-103,5.0],[80,8.9],[-1
 });
 grappstar.def('js/data-sheets.js', (__out, __use, __load, fetch) => { 'use strict';
 // Made by src/build.py: the pages of the paper sheets, width and height in pixels.
-__out.default = {"know-your-machine":{"title":"Know your machine","pages":[[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500]],"from":"bacc19d2428b"},"test-sheets":{"title":"Test sheets","pages":[[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500]],"from":"b8f30f326db8"},"mounting-sheet":{"title":"The launcher on the rover","pages":[[1060,1500]],"from":"56bd0b5202a3"},"test-day-card":{"title":"Test day card","pages":[[1061,1500]],"from":"d4fed00930a3"},"weekend-test":{"title":"Three weekend tests","pages":[[1060,1500],[1060,1500]],"from":"0057dc366d5e"},"hazards":{"title":"What can go wrong","pages":[[1725,1220],[1725,1220],[1725,1220],[1725,1220]],"from":"5c163483448b"}};
+__out.default = {"know-your-machine":{"title":"Know your machine","pages":[[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500]],"from":"c7e705243f1e"},"test-sheets":{"title":"Test sheets","pages":[[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500]],"from":"4c194a850a93"},"mounting-sheet":{"title":"The launcher on the rover","pages":[[1060,1500]],"from":"e983e08f42a5"},"test-day-card":{"title":"Test day card","pages":[[1061,1500]],"from":"ba9bebed8a5a"},"weekend-test":{"title":"Three weekend tests","pages":[[1060,1500],[1060,1500]],"from":"9e14ee73a455"},"hazards":{"title":"What can go wrong","pages":[[1725,1220],[1725,1220],[1725,1220],[1725,1220]],"from":"00b4298a5de9"}};
 });
 grappstar.def('js/data-throws.js', (__out, __use, __load, fetch) => { 'use strict';
 // Made with physics.js: 1, 2 and 3 springs, rail at 34 degrees. p = path of the dart, f = the rope every 0.04 s, all in metres.
@@ -352,7 +352,7 @@ function holds(root, { max = 78.48, rival = false, keys = ['loam', 'bed', 'damp'
   const pc = n => (n / max * 100).toFixed(2) + '%';
   const row = ([name, lo, best, hi]) => `<div class="hrow"><b>${name}</b><div class="lane"><i class="range" style="left:${pc(lo)};width:${pc(hi - lo)}"></i><i class="tick" style="left:${pc(best)}"></i><span class="say2" style="left:${pc(hi)}">about ${kg(best)}, ${lo} to ${hi} N</span></div></div>`;
   root.innerHTML = keys.map(k => row([SOILS[k].name, SOILS[k].lo, SOILS[k].hold, SOILS[k].hi])).join('')
-    + (rival ? `<div class="hrow rival"><b>A thrown plough of the same mass in dry beach sand, after 60 cm of dragging</b><div class="lane"><i class="dot" style="left:${pc(75)}"></i><span class="say2 left" style="right:calc(${(100 - 75 / max * 100).toFixed(2)}% + 24px)">up to 7.6 kg, measured</span></div></div>` : '')
+    + (rival ? `<div class="hrow rival"><b>A thrown plough of the same mass in dry beach sand, after 60 cm of dragging</b><div class="lane"><i class="dot" style="left:${pc(75)}"></i><span class="say2 left" style="right:calc(${(100 - 75 / max * 100).toFixed(2)}% + 24px)">7.6 kg on average, measured</span></div></div>` : '')
     + `<div class="hrow axis" aria-hidden="true"><b></b><div class="lane">${[0, 2, 4, 6, 8].filter(k => k * 9.81 <= max + 1).map(k => `<span style="left:${pc(k * 9.81)}">${k}${k === 8 ? ' kg' : ''}</span>`).join('')}</div></div>`;
 }
 
@@ -406,6 +406,7 @@ const measure = () => {
 
 // The part of the picture that no words cover: the scene keeps what each chapter is about inside it.
 // First between the headline and the lines at the bottom, then right of the words, on an upright screen above them; without words the whole picture.
+const sideways = matchMedia('(max-height:560px) and (min-aspect-ratio:10/11)');
 let words = { x: 0, y: 0 }, low = false;
 const rooms = () => {
   low = upright.matches;
@@ -414,7 +415,7 @@ const rooms = () => {
   const cap = caps[1], end = W - (low ? 26 : Math.max(16, innerWidth * .024) + 52);
   words = { x: box(cap).right - b.left, y: parseFloat(getComputedStyle(cap).top) };
   stage?.room([
-    [low ? 8 : W * .1, h1 + 6, end, Math.min(H, under - 10)],
+    sideways.matches ? [box(caps[0]).right - b.left + 20, 76, end, H - 24] : [low ? 8 : W * .1, h1 + 6, end, Math.min(H, under - 10)],
     low ? [8, 72, end, words.y - 26] : [words.x + 30, 72, end, H - 24],
     low ? [8, 80, end, H * .82] : [W * .07, 78, end, H - 30],
     [low ? 8 : W * .07, 78, end, H - 118],                      // the last picture stands above its two buttons
@@ -515,7 +516,7 @@ for (const ev of ['wheel', 'touchstart', 'keydown']) addEventListener(ev, e => {
 const hum = sound($('.hear', film));
 const frame = f => {
   const on = f.s > 7.1 && f.s < 7.98;
-  gauge.classList.toggle('on', on);
+  if (gauge.classList.contains('on') !== on) { gauge.classList.toggle('on', on); names?.(); }
   if (on) {
     gauge.style.setProperty('--a', (-90 + 180 * Math.min(1, f.pull / 40)).toFixed(1) + 'deg');
     const n = Math.round(f.pull) + ' N';
@@ -531,7 +532,7 @@ else {
   addEventListener('scroll', ask, { passive: true });
   new ResizeObserver(() => { measure(); ask(); }).observe(document.body);
   // the picture first, then the film: the scene starts to load when the page itself is complete
-  const free = l => gauge.classList.contains('on') && l.x < gauge.offsetLeft + gauge.offsetWidth && l.y < gauge.offsetTop + gauge.offsetHeight + 14 ? false       // not under the needle
+  const free = l => gauge.classList.contains('on') && l.x > gauge.offsetLeft - 130 && l.x < gauge.offsetLeft + gauge.offsetWidth && l.y < gauge.offsetTop + gauge.offsetHeight + 14 ? false       // not under the needle
     : l.id !== 'rover' && place - now < PLAN[Math.max(0, now)].text[1] && place - now > PLAN[Math.max(0, now)].text[0] - .04
     ? low ? l.y < words.y - 20 : l.x > words.x - 2 || l.y < words.y - 24 : true;       // not under the words
   const say = $('.wait', film);
@@ -710,28 +711,26 @@ function mechanism(root) {
 Object.assign(__out, { mechanism });
 });
 grappstar.def('js/next-page.js', (__out, __use, __load, fetch) => { 'use strict';
-// The Next page: three goals drawn to scale, the screw anchor that is set first, and the three weekend tests.
-const DART = __use('js/shapes-dart.js').default;
+// The Next page: three goals, the screw anchor that is set first, and the three small tests.
+const { SOILS } = __use('js/physics.js');
 const { $, $$, calm, dartSVG, whileSeen } = __use('js/site.js');
 const { machine, rover } = __use('js/rover.js');
 const { bars } = __use('js/holds.js');
 
-const block = (x, y) => `<rect x="${x}" y="${y}" width="56" height="56" rx="4" fill="none" stroke="#d3bfa6" stroke-width="2"/>`;
-$('#g-mass').innerHTML = `<g>${[0, 1, 2, 3, 4, 5].map(i => block(4 + (i % 3) * 64, 146 - Math.floor(i / 3) * 64)).join('')}${[0, 1].map(i => block(340 + i * 64, 146)).join('')}</g>
-  <path d="M0 204H560" stroke="#8a7a69" stroke-width="2"/><g font-size="17" color="#d3bfa6"><text x="4" y="230">today, about ${document.body.dataset.kg} kg empty</text><text x="340" y="230">goal, 2 kg</text></g>`;
-const p = DART.pivots.arm, up = 21 + p[2], long = d => (d + up) / Math.sin(49.75 * Math.PI / 180), first = long(46.5) - 20;
+const block = (x, y, part = 1) => `<rect x="${x}" y="${y}" width="56" height="56" rx="4" fill="none" stroke="#d3bfa6" stroke-width="2"/><rect x="${x}" y="${y + 56 * (1 - part)}" width="56" height="${56 * part}" rx="4" fill="#d3bfa6" fill-opacity=".45"/>`;
+const now = +document.body.dataset.ready;                              // kg with battery and dart; every square is one kilogram
+$('#g-mass').innerHTML = `<g>${Array.from({ length: Math.ceil(now) }, (_, i) => block(4 + (i % 4) * 64, 146 - Math.floor(i / 4) * 64, Math.min(1, now - i))).join('')}${block(340, 146, .8)}</g>
+  <path d="M0 204H560" stroke="#8a7a69" stroke-width="2"/><g font-size="17" color="#d3bfa6"><text x="4" y="230">today, about ${now} kg, ready to go</text><text x="340" y="230">goal, 0.8 kg</text></g>`;
 const pale = { body: '#e9dcc6', skin: '#5a4c40', nose: '#6b5e52', legc: '#8d7f70', armc: '#b8a68f' };
-const one = (x, depth, goal) => `<g transform="translate(${x} 60)"><g transform="translate(${p[0]} ${-p[2]}) rotate(49.75)"><g transform="translate(20 0) scale(${((long(depth) - 20) / first).toFixed(3)} 1) translate(-20 0)"><path d="${DART.drill}" fill="${goal ? 'var(--rope)' : '#d3bfa6'}"/></g></g>
-  ${dartSVG({ arm: 49.75, drill: 'none', ...pale })}
-  <text class="d deep" x="0" y="194" font-size="30">${depth === 46.5 ? '38 N' : depth === 93 ? '76 N' : '138 N'}</text><text x="0" y="218" font-size="16">${Math.floor(depth)} mm${goal ? ' deep' : ', today'}</text></g>`;
-$('#g-deep').innerHTML = `<path d="M0 81H560V296H0Z" fill="#3b2a20"/><g color="#f7ead7">${one(4, 46.5, false)}${one(178, 93, true)}${one(356, 140, true)}</g>`;
+// dry sand, N: lowest, best guess, highest. Drills: js/physics.js. Scoop: docs/next_version/one_scoop/ONE_SCOOP.md
+bars($('#g-hold'), [['Today\'s drills, if they get in', SOILS.sand.lo, SOILS.sand.hold, SOILS.sand.hi], ['The new scoop, after dragging', 30, 55, 90]], { max: 100, ticks: [0, 25, 50, 75, 100] });
 
 const lean = 17 * Math.PI / 180, nx = 92 + 140 * Math.cos(lean) + 553 * Math.sin(lean), ny = 140 * Math.sin(lean) - 553 * Math.cos(lean);
 $('#g-low').innerHTML = `<path d="M-400 0H1040V70H-400Z" fill="#3b2a20"/><g opacity=".22">${machine()}</g><g class="lean">${machine()}</g>
   <path class="rp" d="M${nx.toFixed(0)} ${ny.toFixed(0)}L842 -24" stroke="var(--rope)" stroke-width="7"/><g transform="translate(1000 -21) scale(-1 1)">${dartSVG({ arm: 49.75, drill: '#d3bfa6', ...pale })}</g>
   <path d="M560 -553v553M540 -553h40M540 0h40" stroke="var(--bone)" stroke-width="4"/><text x="592" y="-300" font-size="44">55 cm</text>`;
 
-// The screw anchor, 1 unit = 1 mm. The rover turns it in on firm ground, pulls to test it, drives on, sinks, winds itself back.
+// The screw anchor, 1 unit = 1 mm, but the screw itself is drawn three times as big: 10 cm would hardly be seen. The rover turns it in on firm ground, pulls to test it, drives on, sinks, winds itself back.
 // The screw leans 15 degrees away from the pull.
 const ahead = $('.ahead'), acts = $$('.acts li'), WIDE = 3600, bury = 95;
 const slim = innerWidth < 760, from = slim ? 1150 : 0, post = slim ? 1400 : 700;
@@ -743,7 +742,7 @@ ahead.innerHTML = `<defs><clipPath id="wound"><rect x="-40" y="22" width="80" he
   <g transform="translate(${post} 0) rotate(-15)"><g class="core"><path d="M-6-20h12V264L0 298l-6-34z" fill="#4c4138"/><path d="M-15-34h30v22h-30z" fill="var(--brass)"/></g><g clip-path="url(#wound)"><path d="${ribs}" fill="#4c4138"/></g></g>
   <path class="line" fill="none" stroke="var(--rope)" stroke-width="9"/><g class="car"></g>
   <path d="M2150 0C2350 0 2500 40 2700 40H${WIDE}V370H2600C2480 200 2260 90 2150 0Z" fill="var(--drift)" fill-opacity=".8"/>
-  <text class="cm" x="${post + 130}" y="${slim ? 250 : 210}" font-size="${slim ? 74 : 52}" style="color:var(--bone)">30 cm</text>`;
+  <text class="cm" x="${post + 130}" y="${slim ? 200 : 180}" font-size="${slim ? 74 : 52}" style="color:var(--bone)">10 cm<tspan x="${post + 130}" dy="1.2em" font-size="${slim ? 52 : 36}">drawn 3 times as big</tspan></text>`;
 const car = $('.car', ahead), line = $('.line', ahead), core = $('.core', ahead), wound = $('#wound rect', ahead), cm = $('.cm', ahead);
 const R15 = 15 * Math.PI / 180, HOME = post + 440, TEST = HOME + 230, END = 2950, UP = 312;
 
@@ -781,21 +780,20 @@ else {
   whileSeen(ahead, () => { last = 0; run = requestAnimationFrame(step); }, () => cancelAnimationFrame(run));
 }
 
-// what the 30 cm screw with 30 mm thread should hold, from docs/next_version/numbers.json, hold_c6_narrow: lowest, best guess, highest, in newtons
-bars($('#g-screw'), [['Settled garden soil', 87, 250, 660], ['Damp sand', 57, 125, 335], ['Freshly dug bed', 44, 110, 265], ['Dry sand', 33, 77, 215]], { max: 700, ticks: [0, 200, 400, 600] });
-
-// three weekend tests: the sticks are 20 mm thick and drawn at 2 units = 1 mm, the screw at 1 unit = 1 mm
+// the three small tests, not to scale
 const soil = `<defs><linearGradient id="down" x2="0" y2="1"><stop offset=".45" stop-color="#2a1a10"/><stop offset="1" stop-color="#2a1a10" stop-opacity="0"/></linearGradient></defs><path d="M0 92l38-3 24 2 61-3 18 3 77-1 30 2 52-4 26 3 90 0 22-3 47 3 63-2 19 3 58-2 75 1V430H0Z" fill="url(#down)"/>`;
 const pull = (x, y, to) => `<path d="M${x} ${y}H${to}" stroke="var(--rope)" stroke-width="4"/><path d="M${to - 6} ${y - 8}l16 8-16 8z" fill="var(--rope)"/>`;
-$('#g-stick').innerHTML = soil + [[30, 5, 34], [262, 10, 91], [494, 15, 165]].map(([x, d, n]) => `<g><path d="M${x} 0h40V${90 + d * 20}h-40z" fill="#d8b27a"/>${pull(x + 40, 80, x + 150)}<text class="d deep big" x="${x + 56}" y="150" font-size="38">${n} N</text><text x="${x + 56}" y="${slim ? 192 : 180}" font-size="20">${d} cm</text></g>`).join('');
+$('#g-cart').innerHTML = `<g transform="translate(190 104) scale(.42)" color="#d3bfa6"><path d="M-300-300h360v150h-360z" fill="none" stroke="#d3bfa6" stroke-width="12"/><g transform="translate(0 30)">${rover()}</g></g><g transform="translate(0 30) scale(1 .69)">${soil}</g>
+  ${pull(262, 56, 470)}<rect x="482" y="34" width="86" height="44" rx="6" fill="#d3bfa6"/><text x="496" y="64" font-size="22" style="color:#2a1a10">kg ?</text><path d="M568 56h110" stroke="var(--rope)" stroke-width="4"/>
+  <g font-size="${slim ? 28 : 20}"><text x="60" y="160">sunk to the axles</text><text x="${slim ? 440 : 482}" y="${slim ? 126 : 120}">luggage scale</text><text x="60" y="${slim ? 198 : 190}">wheels tied, then free</text></g>`;
 
 const bottle = x => `<path d="M${x} 6l7-14v-9h12v9l7 14v52h-26z" fill="#9fb4bf"/><path d="M${x + 6}-22h14v6h-14z" fill="var(--rope)"/>`;
 const flight = Array.from({ length: 8 }, (_, i) => `M-38 ${120 + i * 26}l76-15v8l-76 15z`).join('');
 $('#g-turn').innerHTML = `${soil}<g transform="translate(150 0)"><path d="M-8 58h16V318L0 344l-8-26z" fill="var(--rope)"/><path d="${flight}" fill="var(--rope)"/>
-  <path d="M-46 58h92v10h-92z" fill="#d8b27a"/>${bottle(-34)}${bottle(8)}<path d="M8 72h102v11H8z" fill="#d3bfa6"/></g>${pull(258, 77, 378)}
-  <g font-size="20"><text x="215" y="52">10 cm lever</text><text x="402" y="84">scale</text><text x="215" y="230">25 cm screw</text></g>`;
+  <path d="M-46 58h92v10h-92z" fill="#d8b27a"/>${bottle(-34)}${bottle(8)}</g>${pull(200, 82, 378)}
+  <g font-size="20"><text x="215" y="40">1.5 kg of water as push</text><text x="402" y="89">then pull, scale</text><text x="215" y="230">10 cm screw</text></g>`;
 
-// the plough: it lies on the ground, is dragged to the left and goes down as it goes
+// the scoop: it lies on the ground, is dragged to the left and goes down as it goes
 const share = (x, y, a, o) => `<path d="M0 0L36-54L142-114L168-80Z" transform="translate(${x} ${y}) rotate(${a})" fill="var(--rope)" opacity="${o}"/>`;
 $('#g-plough').innerHTML = `${soil}<path d="M520 88Q400 120 250 330" fill="none" stroke="#d3bfa6" stroke-width="2.500" stroke-dasharray="7 8"/>${share(508, 86, 27, .3)}${share(392, 176, 14, .55)}
   <path d="M345 246L262 92L120 84" fill="none" stroke="#d3bfa6" stroke-width="10" stroke-linejoin="round"/>${share(250, 330, 0, 1)}
@@ -991,7 +989,30 @@ function programPull({ springs, dist, rail = 34 }) {
   const held = 12.06 * springs / 2, push = 1.091 - Math.cos(rail * PI / 180 + Math.atan(0.566 / Math.max(dist, 0.01)));
   return Math.min(PULL_STOP, held / push);
 }
-Object.assign(__out, { MODEL, fingerDrag, launch, fly, shoot, pullNeeded, heaviest, tipsAt, SOILS, PULL_STOP, programPull });
+
+// Do the drills get into the ground at all? Two teams worked it out separately and do not agree. Nothing here is measured.
+// PUSH: what one drill has along its own length, in N, for a pull on the rope of 0, 1 and 3 N (second sum; the first says 0.2 and 1.6).
+// need: the push one drill needs, in N. share: how many of 100 such soils let it in, middle values, at a rope pull of `at` N.
+// one = docs/next_version/soil_hardness/HARDNESS.md, table 2 and books.txt (both drills all the way in; 0, 200 and 300 g on the rope)
+// two = docs/review/attack_dart/SOIL_SECOND_OPINION.md and its evidence (one drill past the first 20 mm). At 1 N: middle of its two runs.
+// Hard, dry ground was in neither sum. It counts as a no, because in firm lawn, which is softer, both already say "mostly not" with a slack rope.
+const PUSH = { at: [0, 1, 3], lo: [.17, .3, 1.3], hi: [.25, .7, 1.8] };
+const AT1 = [0, 1.96, 2.94], AT2 = [0, 1, 3];
+const BITE = {
+  loam: { one: { need: [5, 30], at: AT1, lo: [0, 0, 0], hi: [0, 0, 0] }, two: { need: [.1, 6], at: AT2, share: [10, 22, 50] } },
+  bed:  { one: { need: [1.9, 11], at: AT1, lo: [0, 0, 0], hi: [0, 7, 35] }, two: { need: [0, 2.5], at: AT2, share: [30, 53, 85] } },
+  damp: { one: { need: [0, 2.2], at: AT1, lo: [8, 28, 42], hi: [80, 88, 93] }, two: { need: [0, .7], at: AT2, share: [50, 81, 95] } },
+  sand: { one: { need: [.5, 2.2], at: AT1, lo: [2, 23, 38], hi: [27, 68, 80] }, two: { need: [0, .1], at: AT2, share: [100, 100, 100] } },
+};
+const along = (x, xs, ys) => { let i = 1; while (i < xs.length - 1 && x > xs[i]) i++; const t = Math.max(0, Math.min(1, (x - xs[i - 1]) / (xs[i] - xs[i - 1]))); return ys[i - 1] + (ys[i] - ys[i - 1]) * t; };
+const YES = 50, NO = 20;                              // both sums at least YES: it probably gets in. Both at most NO: it probably stays out. Our choice.
+function bite({ soil, pull }) {
+  const push = [along(pull, PUSH.at, PUSH.lo), along(pull, PUSH.at, PUSH.hi)], b = BITE[soil];
+  if (!b) return { push, end: 'out' };
+  const one = (along(pull, b.one.at, b.one.lo) + along(pull, b.one.at, b.one.hi)) / 2, two = along(pull, b.two.at, b.two.share);
+  return { push, one: { need: b.one.need, share: one }, two: { need: b.two.need, share: two }, end: Math.min(one, two) >= YES ? 'in' : Math.max(one, two) <= NO ? 'out' : 'open' };
+}
+Object.assign(__out, { MODEL, fingerDrag, launch, fly, shoot, pullNeeded, heaviest, tipsAt, SOILS, PULL_STOP, programPull, PUSH, BITE, YES, NO, bite });
 });
 grappstar.def('js/proof-page.js', (__out, __use, __load, fetch) => { 'use strict';
 // The old darts, all to the same scale, drills down as if at work.
@@ -1499,19 +1520,20 @@ Object.assign(__out, { throwsChart });
 });
 grappstar.def('js/try.js', (__out, __use, __load, fetch) => { 'use strict';
 // The toy: one throw and one pull, both from physics.js, both drawn to scale. "Throw" plays them one after the other:
-// the dart flies, the drills go in, the rope goes tight, and then the rover drives, or tips, or the dart ploughs.
+// the dart flies and lands, and a meter shows whether the drills get past the first 2 cm. That is an open question, so the page stops there.
+// The second button plays the rest as if they were in: the rope goes tight, and the rover drives, or tips, or the dart ploughs.
 const L = __use('js/shapes-launcher.js').default;
 const { $, $$, calm, clamp, mix, smooth, dartSVG } = __use('js/site.js');
-const { shoot, pullNeeded, heaviest, tipsAt, programPull, PULL_STOP, SOILS } = __use('js/physics.js');
+const { shoot, pullNeeded, heaviest, tipsAt, programPull, PULL_STOP, SOILS, bite } = __use('js/physics.js');
 const { launcherSVG, rover } = __use('js/rover.js');
 
 const cap = t => t[0].toUpperCase() + t.slice(1), gauge = $('#gauge');
-const svg = $('.scene'), verdict = $('.verdict'), button = $('.throw');
+const svg = $('.scene'), verdict = $('.verdict'), button = $('.throw'), pull = $('.haul'), box = $('#bite');
 const val = id => +$('#' + id).value, pickOf = n => $$(`input[name=${n}]`).find(i => i.checked).value;
 const out = (id, t) => { $(`output[for=${id}]`).textContent = t; };
 const ground = { loam: 'var(--loam)', bed: '#5d3d29', damp: '#a87f50', sand: '#c99f63', hard: '#8a4a2a' };
-const FULL = 49.75, HARD = 13, GAP = 420;      // degrees the drill arms reach, and in hard ground; how far rover or dart move in the picture, in the rover's millimetres
-let shot = null, key = '', S = null, thrown = false, run = 0, el = {};
+const FULL = 49.75, GAP = 420, REST = { in: 1, open: .5, out: .4 };      // degrees the drill arms reach; how far rover or dart move in the picture, in the rover's millimetres; how far the arms are out when the first 2 cm are decided
+let shot = null, key = '', S = null, stage = 0, run = 0, el = {};
 
 const rot = (x, y, d) => { const r = d * Math.PI / 180; return [x * Math.cos(r) - y * Math.sin(r), x * Math.sin(r) + y * Math.cos(r)]; };
 const car = cls => `<g class="${cls}">${rover({ cls: 'wh' })}${launcherSVG()}</g>`;
@@ -1520,8 +1542,8 @@ const crumbs = (n, w, up) => Array.from({ length: n + 1 }, (_, i) => `${(i / n *
 // everything that follows from the settings
 const setUp = () => {
   const w = svg.clientWidth; if (!w) return false;
-  const springs = +pickOf('springs'), soil = pickOf('soil'), mass = val('k-mass'), slope = val('k-slope'), wheel = val('k-wheels'), pitch = val('k-pitch');
-  out('k-mass', mass + ' kg'); out('k-slope', slope + '°'); out('k-wheels', wheel < 0 ? 'nothing' : wheel + '°'); out('k-pitch', pitch + '°');
+  const springs = +pickOf('springs'), soil = pickOf('soil'), mass = val('k-mass'), slope = val('k-slope'), wheel = val('k-wheels'), pitch = val('k-pitch'), soft = val('k-rope');
+  out('k-mass', mass + ' kg'); out('k-slope', slope + '°'); out('k-wheels', wheel < 0 ? 'nothing' : wheel + '°'); out('k-pitch', pitch + '°'); out('k-rope', soft ? `${soft} N, like ${soft * 100} g` : 'nothing, it hangs loose');
   const k2 = springs + '/' + pitch;
   if (k2 !== key) { key = k2; shot = shoot({ springs, pitch }); }
   const alone = wheel < 0 ? null : wheel, need = pullNeeded({ mass, slope, wheelsAlone: alone }), G = SOILS[soil], hold = G.hold, tips = tipsAt({ mass, slope });
@@ -1536,7 +1558,7 @@ const setUp = () => {
   // what happens at the end of the rope, in the same order as the verdict
   const end = !hold ? 'home' : !tips ? 'back' : need <= 0 ? 'alone' : need > tips && tips < G.hi ? 'nose' : need > prog && need <= G.hi ? 'stuck' : need > tips * 2 / 3 && need <= G.hi ? 'stuck'
     : need <= G.lo ? 'drive' : need > safe && need <= hold ? 'stuck' : need <= hold ? 'drive' : 'plough';
-  S = { w, springs, soil, mass, slope, alone, need, G, hold, tips, range, prog, safe, slim, H, base, wa, wb, k, XMIN, XMAX, aa, deg: aa * 180 / Math.PI, flat, kr, ox: wa, end, col: ground[soil] };
+  S = { w, springs, soil, mass, slope, alone, need, G, hold, tips, range, prog, safe, slim, H, base, wa, wb, k, XMIN, XMAX, aa, deg: aa * 180 / Math.PI, flat, kr, ox: wa, end, soft, B: bite({ soil, pull: soft }), col: ground[soil] };
   return true;
 };
 
@@ -1554,7 +1576,7 @@ const build = () => {
     <path data-g="arc" fill="none" stroke="var(--mark)" stroke-width="${slim ? 2 : 3}" stroke-dasharray="2 8" stroke-linecap="round"/>
     <g data-g="far"><circle cx="${X(range)}" cy="${base}" r="${slim ? 4 : 6}" fill="var(--mark)"/><text class="d hol" x="${X(range) + (slim ? 8 : 14)}" y="${base - (slim ? 9 : 14)}" font-size="${slim ? 24 : S.w < 1100 ? 30 : 42}">${range.toFixed(1)} m</text></g>
     <path data-g="line" fill="none" stroke="var(--rope)" stroke-width="2"/><g data-g="dart"><g transform="scale(${-k / 1000 * 1.2} ${k / 1000 * 1.2}) translate(-82 0)"></g></g>
-    <g data-g="lens"><g clip-path="url(#lens)"><circle r="${r}" fill="var(--sky2)"/><path d="M${-r} ${r * .02}H${r}V${r}H${-r}Z" fill="${col}"/><g data-g="near" transform="scale(${-r / 100} ${r / 100}) translate(-84 -19)"></g></g><circle r="${r}" fill="none" stroke="var(--on-sky)" stroke-width="2"/></g>
+    <g data-g="lens"><g clip-path="url(#lens)"><circle r="${r}" fill="var(--sky2)"/><path d="M${-r} ${r * .02}H${r}V${r}H${-r}Z" fill="${col}"/><g data-g="near" transform="scale(${-r / 100} ${r / 100}) translate(-84 -19)"></g></g><circle r="${r}" fill="none" stroke="var(--on-sky)" stroke-width="2"/><text data-g="ask" class="d" text-anchor="middle" x="0" y="${-r * .5}" font-size="${r * .46}" style="color:var(--mark)">?</text></g>
     <g transform="translate(${cx} ${cy}) rotate(${-deg}) scale(${kr})"><path data-g="rut" fill="#1b0d06" fill-opacity=".34"/><g data-g="car">${car('two')}</g><path data-g="soil" d="M-400 60V6L${crumbs(11, 800, 26)}L400 6V60Z" fill="${col}"/>
       <path data-g="furrow" fill="#1b0d06" fill-opacity=".4"/><g data-g="hold"><g transform="scale(-1.25 1.25) translate(-80 -21)"></g></g><path data-g="heap" d="M${crumbs(9, 190, 58)}Z" fill="${col}" stroke="#1b0d06" stroke-opacity=".25" stroke-width="4"/></g>
     <path data-g="rope" fill="none" stroke="var(--rope)" stroke-width="${slim ? 2.4 : 3.4}" stroke-linecap="round"/>`;
@@ -1565,13 +1587,12 @@ const build = () => {
 };
 const dartIn = (g, arm, o) => { const id = g.dataset.g + arm.toFixed(1); if (el.arms[g.dataset.g] !== id) { el.arms[g.dataset.g] = id; (g.dataset.g === 'near' ? g : g.firstElementChild).innerHTML = dartSVG({ arm, ...o }); } };
 
-// one picture. f: sample of the flight, arm: 0 to 1 drills in, pan: phone only, which half is seen, tight: 0 slack rope to 1, go: 0 to 1 of what happens at the end
-const pose = ({ f = 0, arm = 0, pan = 0, tight = 0, go = 0, spin = 0 }) => {
-  const there = f >= shot.path.length - 1 ? smooth(arm, .45, .8) : 0;         // the slope gets its dart and its rope once the drills are in
-  el.hold.style.opacity = el.rope.style.opacity = there;
+// one picture. f: sample of the flight, arm: 0 to 1 drill arms out, on: the slope has its dart and its rope, ask: the question mark, pan: phone only, which half is seen, tight: 0 slack rope to 1, go: 0 to 1 of what happens at the end
+const pose = ({ f = 0, arm = 0, on = 0, ask = 0, pan = 0, tight = 0, go = 0, spin = 0 }) => {
+  el.hold.style.opacity = el.rope.style.opacity = on; el.ask.style.opacity = ask;
   const { X, Z, base, k, w, H, end, kr, deg, cx, cy, hold, slim, tips } = S, n = shot.path.length - 1, i = Math.min(Math.floor(f), n), q = shot.path[i], b = shot.path[Math.min(i + 1, n)], c = shot.path[Math.max(0, i - 1)], up = f > 0;
   svg.setAttribute('viewBox', `${slim ? pan * w : 0} 0 ${w} ${H}`);
-  const landed = f >= n, reach = arm * (hold ? FULL : HARD);
+  const landed = f >= n, reach = arm * FULL;
   el.load.style.display = up ? 'none' : ''; el.dart.style.display = el.line.style.display = up ? '' : 'none'; el.far.style.display = landed ? '' : 'none';
   if (up) {
     el.arc.setAttribute('d', 'M' + shot.path.slice(0, i + 1).map(p => X(p.x).toFixed(1) + ' ' + Z(p.z).toFixed(1)).join('L'));
@@ -1603,7 +1624,7 @@ const pose = ({ f = 0, arm = 0, pan = 0, tight = 0, go = 0, spin = 0 }) => {
   el.rope.setAttribute('d', `M${A.map(v => v.toFixed(1)).join(' ')}Q${((A[0] + B[0]) / 2).toFixed(1)} ${((A[1] + B[1]) / 2 + len * loose * 2).toFixed(1)} ${B.map(v => v.toFixed(1)).join(' ')}`);
 };
 const wbUnits = x => x * 1900 / Math.cos(S.aa);
-const DONE = { f: 1e6, arm: 1, pan: 1, tight: 1, go: 1 };
+const DOWN = () => ({ f: 1e6, arm: REST[S.B.end], ask: S.B.end === 'open' ? 1 : 0 }), DONE = () => ({ f: 1e6, arm: S.hold ? 1 : REST.out, on: 1, tight: 1, go: 1 });
 
 const sentences = () => {
   const { springs, slope, need, G, hold, tips, prog, safe, range, alone } = S, n1 = Math.max(1, Math.round(need)), tn = Math.round(tips), pn = Math.floor(prog), say = [];
@@ -1620,46 +1641,84 @@ const sentences = () => {
   else say.push(`<b>No.</b> It would take ${n1} N, and ${G.short} should hold ${G.hi} at the very most. The dart would plow through the ground.`);
   const top = hold && tips ? heaviest({ pull: Math.min(hold, prog), slope, wheelsAlone: alone }) : 0;
   if (hold && tips && need > hold && need <= tips) say.push(top < +document.body.dataset.ready ? `At this slope our best guess would not even move the launcher, which weighs about ${document.body.dataset.ready} kg with battery and dart.` : `At this slope our best guess gets out about ${Math.round(top)} kg, launcher included.`);
-  return say.join(' ');
+  return (hold && tips && need > 0 ? 'If the drills are in: ' : '') + say.join(' ');
 };
 
 // the same as a scale: what is needed against what the ground should hold
 const scale = () => {
   const { need, G, hold, tips } = S, n1 = Math.max(1, Math.round(need)), tn = Math.round(tips), max = 78.48, pc = n => Math.min(100, n / max * 100).toFixed(2) + '%';
-  gauge.innerHTML = `<div class="hrow"><b>${hold ? 'The ground should hold' : 'No number for hard ground'}</b><div class="lane">${hold ? `<i class="range" style="left:${pc(G.lo)};width:${pc(G.hi - G.lo)}"></i><i class="tick" style="left:${pc(hold)}"></i>` : ''}</div></div>
+  gauge.innerHTML = `<div class="hrow"><b>${hold ? 'If the drills are in, the ground should hold' : 'No number for hard ground'}</b><div class="lane">${hold ? `<i class="range" style="left:${pc(G.lo)};width:${pc(G.hi - G.lo)}"></i><i class="tick" style="left:${pc(hold)}"></i>` : ''}</div></div>
     <div class="hrow need"><b>The rope has to pull</b><div class="lane">${tips && tips < max ? `<i class="edge${tips > 52 ? ' l' : ''}" style="left:${pc(tips)}"><span>${tn} N, tips over</span></i>` : ''}<i class="amount" style="width:${pc(need)}"></i><span class="say2${need > 62 ? tips < 30 ? ' in r' : ' in' : ''}" style="left:${need > 62 ? (tips < 30 ? 'auto;right:10px' : '0') + ';color:var(--rope-ink)' : pc(need)}">${need <= 0 ? 'nothing' : need > max ? n1 + ' N, off the scale' : n1 + ' N'}</span></div></div>
     <div class="hrow axis" aria-hidden="true"><b></b><div class="lane">${[0, 2, 4, 6, 8].map(k => `<span style="left:${pc(k * 9.81)}">${k}${k === 8 ? ' kg' : ''}</span>`).join('')}</div></div>`;
 };
 
-const ready = { f: 0, arm: 0, pan: 0, tight: 0, go: 0 };
+// the first 2 cm: the push a drill has against the push it needs, by both sums, and how many of ten soils let it in
+const TOP = 6, nice = n => n < 10 ? String(+n.toFixed(1)) : n.toFixed(0), span = ([a, b]) => `${nice(a)} to ${nice(b)} N`, tens = s => Math.round(s / 10);
+const TELL = { in: 'It probably gets in', open: 'Open question', out: 'It probably stays out' };
+const meter = (fill = 1) => {
+  const { B, G } = S, pc = n => Math.min(100, n / TOP * 100).toFixed(2) + '%', p = B.push.map(n => n * fill);
+  const need = (t, s) => `<div class="hrow"><b>${t} <span>${s ? span(s.need) : 'no number'}</span></b><div class="lane">${s ? `<i class="range${s.need[1] > TOP ? ' on' : ''}" style="left:${pc(s.need[0])};width:${pc(Math.min(s.need[1], TOP) - s.need[0])}"></i>` : ''}</div></div>`;
+  $('.push', box).innerHTML = `<div class="hrow"><b>Each drill can push <span>${S.soft ? span(B.push) : 'about 0.2 N'}</span></b><div class="lane"><i class="has" style="width:${pc(p[1])}"></i><i class="has sure" style="width:${pc(p[0])}"></i></div></div>${need('It needs, first sum', B.one)}${need('It needs, second sum', B.two)}
+    <div class="hrow axis" aria-hidden="true"><b></b><div class="lane">${[0, 2, 4, 6].map(k => `<span style="left:${pc(k)}">${k}${k === TOP ? ' N' : ''}</span>`).join('')}</div></div>`;
+  const row = (t, s) => `<div class="ten"><span>${t}</span><span class="dots" aria-hidden="true">${Array.from({ length: 10 }, (_, i) => `<i${i < tens(s.share) ? ' class="y"' : ''}></i>`).join('')}</span><b>${tens(s.share)} of 10</b></div>`;
+  $('.fate', box).innerHTML = fill < 1 ? '<h3>Does it get in?</h3>' : `<h3>${TELL[B.end]}</h3>` + (B.one ? `<p>Ten soils like ${G.short}: how many let the drills in?</p>${row('First sum', B.one)}${row('Second sum', B.two)}` : '<p>Neither sum covers hard, dry ground. It is harder than a lawn, and in a lawn the drills already mostly fail with a loose rope. So we count it as a no.</p>');
+};
+const decided = () => {
+  const { B, G, soft } = S, w = soft ? `With ${soft} N on the rope` : 'With a loose rope';
+  return `<b>${TELL[B.end]}.</b> ` + (!B.one ? 'The drills scrape over hard, dry ground.' : B.end === 'in' ? `${w} both sums let the drills into ${G.short} at least every second time.` : B.end === 'out' ? `${w} both sums say the drills mostly scrape over ${G.short}.${soft < 1 ? ' Pull a little harder while it drills.' : ''}`
+    : `${w} the drills get into ${tens(B.one.share)} of 10 soils like ${G.short} by one sum, and into ${tens(B.two.share)} by the other.`) + ' Calculated, never tested.';
+};
+
+const ready = { f: 0, arm: 0, tight: 0, go: 0 };
 let half = 0;                                           // phone: the half of the picture in which the last change shows
-const rest = () => { pose(thrown ? { ...DONE, pan: half } : { ...ready, pan: half }); if (thrown) verdict.innerHTML = sentences(); };
-const stop = () => { cancelAnimationFrame(run); run = 0; button.textContent = thrown ? 'Throw again' : 'Throw'; };
+const show = () => {                                     // what is on the page at each stage: 0 ready, 1 landed, 2 pulled
+  box.hidden = !stage; pull.hidden = stage !== 1; gauge.hidden = stage !== 2; pull.textContent = S.hold ? 'If it gets in: pull' : 'Pull the rope';
+  button.textContent = stage ? 'Throw again' : 'Throw'; if (stage) meter();
+};
+const rest = () => { pose({ ...(stage === 2 ? DONE() : stage ? DOWN() : ready), pan: half }); show(); if (stage) verdict.innerHTML = stage === 2 ? sentences() : decided(); };
+const stop = () => { cancelAnimationFrame(run); run = 0; };
 const change = e => {
-  if (e?.target.id) half = /k-(slope|mass|wheels)/.test(e.target.id) || (thrown && e.target.name === 'soil') ? 1 : 0;
+  if (e?.target.id) half = /k-(slope|mass|wheels)/.test(e.target.id) || (stage === 2 && e.target.name === 'soil') ? 1 : 0;
   if (!setUp()) return;
   stop(); build(); scale(); rest();
 };
 
-const play = () => {
-  stop(); thrown = true;
-  if (calm) { half = 1; button.textContent = 'Throw again'; return rest(); }
-  button.textContent = 'Throwing';
-  const n = shot.path.length - 1, FLY = n * .02 / .8, BITE = FLY + .25, PAN = BITE + 1.7, PULL = PAN + (S.slim ? .55 : .1), GO = PULL + .8, STOP = GO + ({ nose: 1.1, back: 1.1, stuck: 1.3 }[S.end] || 2.6);
-  const hold = S.hold, tell = [[0, 'It flies.'], [BITE, hold ? 'The drills go in.' : 'The drills scrape. The ground is too hard.'], [PULL, S.end === 'alone' ? 'The wheels turn.' : S.end === 'back' ? 'It is too steep.' : S.end === 'home' ? 'Nothing holds. The rope comes back.' : 'The rope goes tight.']];
+// plays a film of `len` seconds: tell = what the verdict says from when on, draw = the picture at a time
+const film = (len, tell, draw) => {
   let t0 = 0, said = -1;
   const step = now => {
     t0 ||= now;
     const t = (now - t0) / 1000, i = tell.findLastIndex(([at]) => t >= at);
     if (i !== said) { said = i; verdict.textContent = tell[i][1]; }
-    const tight = smooth(t, PULL, GO - .1);
-    pose({ f: Math.max(.01, Math.min(t / .02 * .8, n)), arm: clamp((t - BITE) / 1.4), pan: smooth(t, PAN, PAN + .5), tight, go: clamp((t - GO) / (STOP - GO)),
-      spin: S.end === 'plough' || S.end === 'stuck' ? Math.max(0, t - PULL) * 260 : 0 });
-    if (t < STOP) run = requestAnimationFrame(step);
-    else { run = 0; half = 1; button.textContent = 'Throw again'; verdict.innerHTML = sentences(); }
+    if (t < len) { draw(t); run = requestAnimationFrame(step); } else { run = 0; rest(); }
   };
   run = requestAnimationFrame(step);
 };
+// the meter belongs to the picture: bring it up under the picture when it is still below the window
+const seeMeter = () => {
+  const f = $('.toy .field'), under = getComputedStyle(f).position === 'sticky' ? 66 + f.offsetHeight : 66, r = box.getBoundingClientRect();
+  if (r.top + Math.min(r.height, 230) > innerHeight) scrollBy({ top: r.top - under, behavior: calm ? 'auto' : 'smooth' });
+};
+const play = () => {
+  stop(); stage = 1; half = 0;
+  if (calm) { rest(); return seeMeter(); }
+  box.hidden = pull.hidden = gauge.hidden = true; button.textContent = 'Throwing';
+  const n = shot.path.length - 1, FLY = n * .02 / .8, BITE = FLY + .25, PRESS = BITE + 1.1, LEN = PRESS + 1.5, end = REST[S.B.end];
+  film(LEN, [[0, 'It flies.'], [BITE, 'It is down. The drill arms swing out.'], [PRESS, S.soft ? 'The drills turn, and the rope pulls softly.' : 'The drills turn. Only the weight of the dart helps.']], t => {
+    const p = clamp((t - PRESS) / 1.3);
+    pose({ f: Math.max(.01, Math.min(t / .02 * .8, n)), arm: t < PRESS ? clamp((t - BITE) / 1) * REST.out : mix(REST.out, end, p) + Math.sin(t * 55) * .012 });
+    if (t >= PRESS) { const first = box.hidden; box.hidden = false; meter(Math.min(.999, p)); if (first) seeMeter(); }
+  });
+};
+const haul = () => {
+  stop(); stage = 2;
+  if (calm) { half = 1; rest(); return button.focus({ preventScroll: true }); }
+  const { end, hold, B } = S, PAN = .7, PULL = PAN + (S.slim ? .55 : .1), GO = PULL + .8, LEN = GO + ({ nose: 1.1, back: 1.1, stuck: 1.3 }[end] || 2.6), from = REST[B.end], to = hold ? 1 : from;
+  pull.hidden = true; button.focus({ preventScroll: true }); half = 1;
+  film(LEN, [[0, hold ? 'Say the drills are in.' : 'The drills have no hold.'], [PULL, end === 'alone' ? 'The wheels turn.' : end === 'back' ? 'It is too steep.' : end === 'home' ? 'Nothing holds. The rope comes back.' : 'The rope goes tight.']], t =>
+    pose({ f: 1e6, arm: mix(from, to, smooth(t, 0, .6)), on: smooth(t, .2, .6), pan: smooth(t, PAN, PAN + .5), tight: smooth(t, PULL, GO - .1), go: clamp((t - GO) / (LEN - GO)), spin: end === 'plough' || end === 'stuck' ? Math.max(0, t - PULL) * 260 : 0 }));
+};
+pull.addEventListener('click', haul);
 button.addEventListener('click', play);
 $('#toy').addEventListener('input', change);
 let seenW = 0;
@@ -1670,7 +1729,7 @@ grappstar.def('js/why-page.js', (__out, __use, __load, fetch) => { 'use strict';
 // Teams on the lists of the Australian Rover Challenge: every team is one small rover, stacked by year.
 const { $, calm, whenNear } = __use('js/site.js');
 
-const svg = $('.grow svg'), data = [[2023, 8], [2024, 13], [2025, 20], [2026, 30], [2027, 40]];
+const svg = $('.grow svg'), data = [[2023, 8], [2024, 14], [2025, 24], [2026, 30], [2027, 40]];
 const one = (x, y, i) => `<g class="r" style="--i:${i}" transform="translate(${x} ${y})"><path d="M2 9.500 4.200 6.300h8.500l2-2.300 7.500-3 .8 1.400-7.300 4H27l2.500 1.700v2z"/><circle cx="7" cy="12" r="3.200"/><circle cx="16" cy="12" r="3.200"/><circle cx="25" cy="12" r="3.200"/></g>`;
 svg.innerHTML = `<g fill="currentColor">${data.map(([y, n], c) => {
   const x = 18 + c * 126, cols = 3;

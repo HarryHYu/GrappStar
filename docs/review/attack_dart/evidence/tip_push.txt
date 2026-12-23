@@ -1,0 +1,10 @@
+W 2.47 N. a DRILL (half of the pair). down = straight down, along = along the drill. motor = N m the arm motor needs for both
+leg in   arms  17.5: tail lifted  0.0 deg, drill 17.5 deg to the ground, motor 0.11 | down 0 N line 0.56, 1 N line 0.55, 3 N line 0.54 | along 0 N 0.17-0.17, 1 N 0.29-0.46, 3 N 1.30-1.44
+leg in   arms  30.0: tail lifted 10.0 deg, drill 20.0 deg to the ground, motor 0.11 | down 0 N line 0.55, 1 N line 0.64, 3 N line 0.83 | along 0 N 0.19-0.19, 1 N 0.39-0.54, 3 N 1.57-1.62
+leg in   arms  40.0: tail lifted 18.2 deg, drill 21.8 deg to the ground, motor 0.11 | down 0 N line 0.54, 1 N line 0.72, 3 N line 1.03 | along 0 N 0.20-0.20, 1 N 0.48-0.60, 3 N 1.76-1.76 TIPS BACK
+leg in   arms  49.8: tail lifted 26.6 deg, drill 23.2 deg to the ground, motor 0.12 | down 0 N line 0.63, 1 N line 0.85, 3 N line 1.03 | along 0 N 0.25-0.25, 1 N 0.62-0.70, 3 N 1.77-1.77 TIPS BACK
+leg out  arms  17.5: tail lifted  0.0 deg, drill 17.5 deg to the ground, motor 0.11 | down 0 N line 0.56, 1 N line 0.55, 3 N line 0.54 | along 0 N 0.17-0.17, 1 N 0.29-0.46, 3 N 1.30-1.44
+leg out  arms  30.0: tail lifted 10.0 deg, drill 20.0 deg to the ground, motor 0.11 | down 0 N line 0.55, 1 N line 0.64, 3 N line 0.83 | along 0 N 0.19-0.19, 1 N 0.39-0.54, 3 N 1.57-1.62
+leg out  arms  40.0: tail lifted 17.4 deg, drill 22.6 deg to the ground, motor 0.17 | down 0 N line 0.89, 1 N line 0.94, 3 N line 1.03 | along 0 N 0.34-0.34, 1 N 0.70-0.76, 3 N 1.77-1.77 TIPS BACK
+leg out  arms  49.8: tail lifted 21.5 deg, drill 28.2 deg to the ground, motor 0.17 | down 0 N line 0.90, 1 N line 1.00, 3 N line 1.03 | along 0 N 0.43-0.43, 1 N 0.82-0.86, 3 N 1.79-1.79 TIPS BACK
+ceiling: the whole dart on the two points 1.23 N each, on one point 2.47 N

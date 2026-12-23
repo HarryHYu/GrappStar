@@ -12,8 +12,8 @@ FR = os.environ.get("GS_FRAMES") or os.path.join(os.path.expanduser("~"), "gs_re
 FPS = 24
 FILMS = {}
 heaps = []                                                    # where the ground itself changes
-EV = dict(turn_dart=0.0, turn_launcher=0.0, a_draw=0.5, b_shot=0.5, c_flight=0.6, b_shot2=0.5, c_flight2=0.6, j_gears=0.9, k_glass=0.0)
-POSTER = dict(turn_dart=0, turn_launcher=0, a_draw=150, b_shot=100, c_flight=60, d_righting=120, e_drills=150, f_pull=120, g_home=60, h_build_dart=165, i_build_launcher=280, j_gears=96, k_glass=70, f_pull2=110, g_home2=120, b_shot2=100, c_flight2=60, h_build_dart2=165, i_build_launcher2=280)                                                   # which frame is shown before the film runs (else the middle one)
+EV = dict(turn_dart=0.0, turn_launcher=0.0, a_draw=0.5, b_shot=0.5, c_flight=0.6, b_shot2=0.5, c_flight2=0.6, j_gears=0.9, k_glass=0.0, m_glass_launcher=0.2, g_home3=0.9)
+POSTER = dict(turn_dart=0, turn_launcher=0, a_draw=150, b_shot=100, c_flight=60, d_righting=120, e_drills=150, f_pull=120, g_home=60, h_build_dart=165, i_build_launcher=280, j_gears=96, k_glass=70, m_glass_launcher=72, f_pull2=110, g_home2=120, g_home3=88, b_shot2=100, c_flight2=60, h_build_dart2=165, i_build_launcher2=280)                                                   # which frame is shown before the film runs (else the middle one)
 OPT = S.OPT
 
 
@@ -428,6 +428,48 @@ def k_glass():
     return fr
 
 
+# ---------------------------------------------------------------- m the launcher as glass: plates and rail turn clear, one sees a draw, the shot and the line coming in, then the plates come back
+@film(8.0)
+def m_glass_launcher():
+    m = Mission(); e = m.ev; w = S.World(-66.0, 125.0, S.GZ); L = D.Launcher(S.DATA); d = D.Dart(); piv = bpy.data.objects.new("turn", None); bpy.context.scene.collection.objects.link(piv); L.root.parent = piv; d.root.parent = piv; C, front = {}, []; H = 0.2
+    skins = dict(pla_blue=((0.86, 0.91, 1.0), (0.06, 0.16, 0.62), 0.03, (0.05, 0.16, 0.75), 0.6), pla_grey=((0.93, 0.945, 0.96), (0.22, 0.25, 0.29), 0.02, (0.6, 0.65, 0.7), 0.6))
+    for k in ("launch_side_l", "launch_side_r", "launch_rail_rear", "launch_rail_front", "launch_spacer_big", "launch_spacer_drive", "winch_frame", "winch_bracket", "winch_idler_bar", "motor_plate", "frame_ebay", "frame_ebay_lid"):
+        o = L.O[k]; q = o.data.materials[0]
+        if q.name not in C: C[q.name], v = glassy(q, L.root, *skins[q.name]); front.append(v)
+        o.data.materials[0] = C[q.name]
+    for n in ("launch_sprag", "launch_backstop"):
+        v = verts(L.O[n]) * 1000; L.O[n].data.materials.clear(); L.O[n].data.materials.append(turned("ring_" + n, (0.52, 0.53, 0.55), (v.min(0) + v.max(0)) / 2))
+    E.studio(0.0, 3.2, centre=(0, 0, 0.12), key=float(OPT.get("key", 0.9)), rim=float(OPT.get("rim", 1.3)), glow=0); cam = E.camera((-0.96, -0.86, 0.5), (0, 0, H), 47, 16.0); bpy.context.scene.cycles.transparent_max_bounces = 64
+    pick = lambda *a: [L.O[k] for k in a if k in L.O]; lamp = {}
+    for k, objs in dict(draw=pick("launch_big_gear", "launch_drive_gear", "launch_sprag", "launch_backstop", "launch_sleeve", "launch_gear_stub", "launch_carriage", "launch_carriage_yoke"), reel=pick("winch_gear", "winch_idler_1", "winch_idler_2", "winch_idler_3", "winch_shaft", "winch_collar", "winch_drum", "winch_line_pack", "drum_coupler")).items():
+        a = E.area("warm_" + k, (-0.55, -0.75, H + 0.50), (0, 0, H), (0.40, 0.30), 1.0, (1.0, 0.70, 0.42)); b = E.area("warm2_" + k, (0.70, -0.55, H - 0.02), (0, 0, H), (0.15, 0.60), 1.0, (1.0, 0.70, 0.42)); only(a, objs); only(b, objs); lamp[k] = (a, b)
+    # the draw without the pauses of the motor: the moment of the calculation follows the turning of the drive gear
+    g = np.linspace(e["cock0"], e["release"] - 0.004, 9000); q = np.array([m.joints(t)["launch_drive"] for t in g]); q = np.maximum.accumulate(q); keep = np.r_[True, np.diff(q) > 1e-6]; g, q = g[keep], q[keep]; q0, q1, q2 = q[0], q[-1], m.joints(e["fire_end"])["launch_drive"]
+    TJ = tmap([(4.1, e["release"] - 0.004), (4.25, e["release"] + 0.002), (4.80, e["home"]), (5.15, e["home"] + 0.055), (5.40, e["home"] + 0.17)]); TR = tmap([(5.55, e["reel0"] - 0.02), (5.85, e["reel0"] + 0.45), (6.30, 121.5), (7.55, e["seated"]), (8.0, e["seated"] + 0.3)])
+    base = m.joints(e["cock0"]); gear = {"drum_main": 1.0, "winch_shaft": 1.5, "winch_idler_1": -15 / 13, "winch_idler_2": 15 / 13, "winch_idler_3": -15 / 13, "motor_pinion": -2.75, "motor_wheel": -2.75}; turns = (q2 - q0) + 720.0; qh = m.joints(e["home"])["launch_drive"]      # turns: the way back while the line is wound in, much shorter than in reality, so that shaft and gears end as they began
+    ropeA, ropeB = m.rope(float(TJ(5.40))), m.rope(e["reel0"]) - np.array([m.joints(e["reel0"])["rover"], 0, 0]); rp = Rope((0, 300)); n = FILMS["m_glass_launcher"][1]; up = lambda s, a, b: ease((s - a) / (b - a)); drum1 = m.joints(float(TJ(5.40)))["winch_drum"] - m.joints(float(TJ(4.1)))["winch_drum"]; P = float(OPT.get("warm", 14.0))
+    free = -(drum1 - 1.5 * turns) % 360.0                                       # so much further the empty drum runs out, unseen in the blur, so that the end fits the start
+    def fr(i):
+        s = i / FPS; x = -0.36 + 0.70 * (up(s, 0.4, 1.6) - up(s, 6.8, 7.9)); drum = 0.0; hide = False
+        for v in front: v.default_value = x
+        if s < 4.1: a = q0 + (q1 - q0) * float(np.interp(s, [0.9, 1.3, 3.7, 4.1], [0, 0.07, 0.94, 1.0])); t = float(np.interp(a, q, g)); shift = 0.0
+        elif s < 5.40: t = float(TJ(s)); a = m.joints(t)["launch_drive"] if s < 4.8 else qh + (q2 - qh) * float(np.interp(s, [4.8, 5.3, 5.6], [0, 0.72, 1.0])); drum = m.joints(t)["winch_drum"] - m.joints(float(TJ(4.1)))["winch_drum"]; shift = 0.0
+        else: t = max(float(TR(s)), e["reel0"] - 0.02); a = q2; drum = drum1 + free * up(s, 5.40, 5.55); shift = m.joints(t)["rover"]; hide = s < 5.95
+        J = m.joints(t); J.pop("rover"); back_ = turns * float(np.interp(s, [5.7, 5.95, 7.3, 7.6], [0, 0.07, 0.92, 1.0])); a = a if s < 5.40 else qh + (q2 - qh) * float(np.interp(s, [4.8, 5.3, 5.6], [0, 0.72, 1.0])); main = a - q0 - back_
+        for k, r in gear.items(): J[k] = base[k] + r * main
+        J["launch_sleeve"] = base["launch_sleeve"] + main; J["launch_drive"] = a; J["launch_big_gear"] = base["launch_big_gear"] - (a - q0) * 360.0 / (q2 - q0); J["winch_drum"] = base["winch_drum"] + drum - 1.5 * back_; J["winch_collar"] = J["winch_shaft"]; J["winch_collar_slide"] = -5.5 * (up(s, 0.7, 0.95) - up(s, 5.45, 5.65)); L.set(J, off=w.p((0, 0, 0)))
+        Q = m.dart(t).copy(); Q[0, 3] -= shift; d.pose(leg=J["dart_leg"], podL=J["dart_pod_L"], podR=J["dart_pod_R"], augL=J["dart_auger_L"], augR=J["dart_auger_R"], root=w.M(Q))
+        for o in d.O.values(): o.hide_render = hide
+        r_ = m.rope(t) - np.array([shift, 0, 0]); r_ = ropeA + (ropeB - ropeA) * up(s, 5.40, 5.85) if 5.40 <= s < 5.85 else r_; rp.set(clean_rope(w.p(r_)))
+        if rp.o: rp.o.parent = piv
+        for k, (p1, p2, p3, p4) in dict(draw=(0.9, 1.6, 4.9, 5.6), reel=(5.2, 5.8, 7.0, 7.7)).items():
+            y = up(s, p1, p2) - up(s, p3, p4)
+            for j, l in enumerate(lamp[k]): l.data.energy = max(1e-6, P * y * (1.0, 0.5)[j]); l.hide_render = y <= 0
+        piv.rotation_euler = (0, 0, math.radians(float(OPT["yaw"]) if "yaw" in OPT else -14 + 96.0 * i / n + 130.0 * up(s, 0.1, 2.1) + 134.0 * up(s, 4.9, 6.7)))          # quickly to the side of the big gear, slowly during the draw and the shot, quickly to the side of the winch
+        z = up(s, 1.0, 2.2) - up(s, 4.6, 5.4); y = up(s, 4.6, 5.6) - up(s, 6.9, 7.9); tg = np.array([0, 0, H - 0.010 + 0.020 * y]); D_ = 1.07 - 0.13 * z + 0.12 * y; cam_key(cam, tuple(tg + np.array([-0.90, -0.95, 0.26]) * D_), tuple(tg), float(OPT.get("lens", 50)), (-0.06, -0.08, H))
+    return fr
+
+
 # ---------------------------------------------------------------- second version of the films outside: real trees, a stand-in rover, a line one can see against the sky
 EXTRA = []                                                                # places (m) that have to be drawn in every picture of a film with a standing camera
 CORD = "#e25d08"
@@ -497,6 +539,78 @@ def c_flight2():
     return fr
 
 
+def blurred(ob, i, pose, s, h=0.25):
+    """motion blur for objects that are put in their place by pose(second): ob: the objects, i: picture, h: half the opening time in pictures"""
+    A = []
+    for q in (s - h / FPS, s + h / FPS): pose(q); A.append([o.matrix_basis.copy() for o in ob])
+    pose(s)
+    for o, a, b in zip(ob, *A):
+        if max(abs(a[r][c] - b[r][c]) for r in range(3) for c in range(4)) > 2e-5: S.keyed(o, i + 10, a, b)
+        elif o.animation_data: o.animation_data_clear(); o.matrix_basis = a
+
+
+class Shots:
+    """a film of a few standing cameras. Each camera sees a picture GRID times as large as the film's; the film shows a window of it, which wanders and gets smaller (pan and push without
+    computing the field again). The background is computed once for each camera, without anything that moves"""
+    def __init__(s, parts):
+        """parts: (first picture, last picture, GRID, ((second, middle x, middle y, size), ...)[, "last"]): place and size of the window, 1 = the whole large picture. last: the background shows
+        the ground as it is in the last picture of the part, not in the first"""
+        s.parts = parts; s.K = []
+        for q in parts:                                                              # a soft way through the places, without a stop in between
+            K = np.array(q[3], float); h = np.diff(K[:, 0]); d = np.diff(K[:, 1:], axis=0) / h[:, None]; g = np.zeros((len(K), 3)); g[0] = d[0] * 0.8
+            for j in range(1, len(K) - 1): g[j] = np.where(d[j - 1] * d[j] > 0, 2 * d[j - 1] * d[j] / np.where(np.abs(d[j - 1] + d[j]) > 1e-12, d[j - 1] + d[j], 1), 0)
+            s.K.append((K, h, g))
+    def part(s, i): return next(k for k, q in enumerate(s.parts) if q[0] <= i <= q[1])
+    def grid(s, i): return s.parts[s.part(i)][2]
+    def plate(s, i): q = s.parts[s.part(i)]; return q[1] if len(q) > 4 and q[4] == "last" else q[0]
+    def window(s, i):
+        K, h, g = s.K[s.part(i)]; t = i / FPS; j = int(np.clip(np.searchsorted(K[:, 0], t, "right") - 1, 0, len(K) - 2)); u = min(max((t - K[j, 0]) / h[j], 0.0), 1.0); x, y, z = K[j, 1:] * (2 * u ** 3 - 3 * u * u + 1) + K[j + 1, 1:] * (3 * u * u - 2 * u ** 3) + h[j] * (g[j] * (u ** 3 - 2 * u * u + u) + g[j + 1] * (u ** 3 - u * u))
+        x, y = float(np.clip(x, z / 2, 1 - z / 2)), float(np.clip(y, z / 2, 1 - z / 2)); return x - z / 2, y - z / 2, float(z)
+
+
+@film(8.0, blur=True, still="shots")
+def g_home3():
+    """the drills turn back and fold in, the line drags the dart home; then beside the rover: it is lifted by its tail, goes over the roller and down into the rail"""
+    m = Mission(near=S.NEAR); e = m.ev; H = O2.Higher(m); end = m.joints(e["rover1"])["rover"]; CUT = 90; c = CUT / FPS; G.rope(col=CORD); w, d, X, j, t0 = S.anchored(e["release0"]); sc = lambda q: w.p(q) / 1000.0; x0, py = float(sc([end, 0, 0])[0]), float(sc([0, O2.MIDY, 0])[1])
+    CAMS = (((0.42, -0.43, 0.205), (-0.60, 0.02, 0.045), 28), ((-1.42, -0.92, 0.800), (-1.92, 0.05, 0.300), 26))          # place, target, lens of the two cameras (sounds/cues.py reads this line, CUT and the times)
+    tm = tmap([(0, e["release0"]), (2.05, e["release1"] - 2.1), (2.50, e["release1"]), (2.56, e["reel0"]), (2.64, e["reel0"] + 0.10), (2.74, e["reel0"] + 0.36), (c - 0.0001, 111.5), (c, 114.75), (4.20, e["reel1"]), (4.22, e["approach0"]), (4.50, 118.1),
+               (5.36, H.t1 - 0.55), (5.50, H.t1), (6.35, H.t2), (6.95, 131.1), (7.62, e["seated"]), (8.0, e["seated"] + 0.3)]); half = 0.5 / FPS; part = lambda s, i: min(max(s, 0.0 if i < CUT else c), c - 0.0002 if i < CUT else 8.0); ta = lambda s: tm(s)
+    q = np.linspace(e["reel0"], H.t1, 500); root = np.array([sc(H.dart(t)[:3, 3])[:2] for t in q]); tail = np.array([sc((H.dart(t) @ [160.0, 0, 0, 1])[:3])[:2] for t in q]); xl = float(np.interp(H.lift0, q, tail[:, 0])); xe = float(root[-1, 0]); front = lambda t: float(np.interp(t, q, np.minimum(np.where(q < H.lift0, tail[:, 0], 9.0), root[:, 0]))) if t > q[0] else float(tail[0, 0]); fx = np.minimum.accumulate([front(t) for t in q]); front = lambda t: float(np.interp(t, q, fx))
+    way = np.vstack([[[root[0, 0] + 0.05, root[0, 1]]], root, [[root[-1, 0] - 0.2, root[-1, 1]]]]); en = S.entry(d, X, j["dart_pod_L"]); hp = 0.0095; heaps_ = [(q_[0] - 0.002, q_[1], 0.024, hp) for q_ in en] + [(q_[0] + 0.014, q_[1] + k * 0.010, 0.017, hp * 0.7) for q_, k in zip(en, (1, -1))] + list(O2.NOSE)
+    f = O2.Way(3, near=(0.5, 0.42), heaps=heaps_, flat=[(-0.085, 0.045, -0.013, 0.013, -0.0012, 0.03), (-0.092, -0.06, -0.02, 0.02, -0.002, 0.02)], way=way, high=0.0074); f.build(); f.crumbs(46000, R=0.62, clear=[(-0.075, 0.07, -0.016, 0.016)], track=(0.0, 0.35, 20000)); O2.nose_clods(f); O2.soft_ground(f, x0, py, x0 + 0.092, x0 - 0.95, -0.33, step=0.0032, clods=11000, tuck=True); _meadow2(f, 0.36, 1.6, track=(0.03, 0.42)); far = bpy.data.objects["farfield"].data
+    for k in range(len(far.vertices) // 3): far.vertices[k].co.z = -0.08                      # the edge of the far green goes under the field: no dark gap from a high camera
+    E.sun_sky(float(OPT.get("az", 292.0)), float(OPT.get("el", 17.0)), 4.4, 1.0)
+    R_ = float(d.P["R_OUT"]) / 1000.0; wide = lambda x: np.where(np.asarray(x) > xl, 0.0168, 0.0060 + 0.0060 * np.clip((np.asarray(x) - xe) / (xl - xe), 0, 1)); tr = O2.Trail(f, wide, 0.0002, R_, float(tail[0, 0]) + 0.05, holes=[tuple(q_) for q_ in en])
+    L, rv = _on_rover(w, e["release0"]); rv.set(np.array([end, 0, S.GZ]) - w.o, 420.0); d.set_dirt(0.14, 0.0, {k: 0.75 for k in ("drill_leg_L_auger", "drill_leg_R_auger")}); A = [d.root] + [d.g[k] for k in ("podL", "podR", "augL", "augR")]
+    def dart(s): t = ta(s); J = m.joints(t); d.pose(leg=J["dart_leg"], podL=J["dart_pod_L"], podR=J["dart_pod_R"], augL=J["dart_auger_L"], augR=J["dart_auger_R"], root=w.M(H.dart(t)))
+    def base(s): J = H.joints(ta(s)); x = J.pop("rover"); L.set(J, off=w.p((x, 0, O2.LIFT)))
+    fall = O2.Falling(d, f, en, (0.0, 2.05)); fall.learn(dart); cam = E.camera(CAMS[0][0], CAMS[0][1], CAMS[0][2], 16.0); rp = O2.Line2(cam)
+    sh = Shots([(0, CUT - 1, float(OPT.get("gridA", 1.45)), ((0.0, 0.69, 0.67, 0.62), (1.9, 0.675, 0.665, 0.60), (2.5, 0.65, 0.65, 0.60), (c + 0.1, 0.43, 0.350, 0.60))), (CUT, 191, float(OPT.get("gridB", 1.6)), ((c, 0.525, 0.57, 0.95), (4.6, 0.405, 0.555, 0.76), (5.5, 0.36, 0.495, 0.67), (6.6, 0.35, 0.40, 0.63), (8.0, 0.335, 0.40, 0.56)), "last")]); ways = [set(), set()]
+    for k, q_ in enumerate((np.linspace(0, c - 0.001, 5), np.linspace(c, 8.0, 7))):              # what turns or moves on the launcher in each part; all the rest of launcher and rover belongs to the background
+        base(q_[0]); first = {o.name: o.matrix_basis.copy() for o in L.O.values()}
+        for v in q_[1:]: base(v); ways[k] |= {o.name for o in L.O.values() if max(abs(o.matrix_basis[a][b] - first[o.name][a][b]) for a in range(3) for b in range(4)) > 2e-5}
+    print("turning parts:", len(ways[0]), len(ways[1]))
+    def fr(i):
+        s = i / FPS; k = int(i >= CUT); lim = lambda q_: part(q_, i); t = ta(s)
+        if fr.k != k:
+            for c_ in ("BASE",):
+                for o in bpy.data.collections[c_].objects:
+                    if o.name in ways[k]: o.pop("static", None)
+                    else: o["static"] = 1
+            fr.k = k
+        cam_key(cam, *CAMS[k], ((0.0, -0.02, 0.04), (-1.98, 0.05, 0.30))[k]); cam.data.dof.aperture_fstop = (18.0, 11.0)[k]
+        blurred(A, i, lambda q_: dart(lim(q_)), s); blurred(list(L.O.values()), i, lambda q_: base(lim(q_)), s); bpy.context.scene.frame_set(i + 10); fr.rope = clean_rope(w.p(H.rope(t))); rp.set(fr.rope, w.p(H.rope(t))[33]); hole = up_(s, 0.5, 2.0); tr.set(front(t), hole); fall.set(s)
+    def changed(i):
+        """groups of points round everything that is not as in the background picture"""
+        bpy.context.view_layer.update(); t = ta(i / FPS); mv = list(moving()); G_ = [np.vstack([points(o) for o in mv if o.name.startswith("dart")])] + [points(o) for o in mv if o.name.startswith("base")]; a, b = sorted((front(t), front(ta(sh.plate(i) / FPS)))); G_ += [tr.seen(u, u + 0.10) for u in np.arange(a, b, 0.10)] if b - a > 1e-5 else []
+        if i < CUT: G_.append(np.vstack([fall.P, [(a + k, b + n_, z) for a, b in en for k in (-0.03, 0.03) for n_ in (-0.03, 0.03) for z in (0, 0.012)]]))
+        return G_, fr.rope * 0.001
+    fr.shots, fr.changed, fr.k = sh, changed, None; return fr
+
+
+def up_(s, a, b): return ease((s - a) / (b - a))
+
+
 # ----------------------------------------------------------------
 def project(cam, p, W, H):
     """metres -> pixels from the top left"""
@@ -530,16 +644,67 @@ def region(W, H, r):
     s.use_border = True; s.use_crop_to_border = True; s.border_min_x, s.border_max_x = (r[0] + 0.25) / W, (r[2] + 0.25) / W; s.border_min_y, s.border_max_y = (H - r[3] + 0.25) / H, (H - r[1] + 0.25) / H
 
 
-def compose(plate, part, r, out, W, H, w, h, zoom, cx, cy, feather=20):
+def compose(plate, part, r, out, W, H, w, h, zoom, cx, cy, feather=20, box=None):
     from PIL import Image
-    A = np.asarray(Image.open(plate).convert("RGB"), np.float32).copy(); B = np.asarray(Image.open(part).convert("RGB"), np.float32); hh, ww = B.shape[:2]
-    if (ww, hh) != (r[2] - r[0], r[3] - r[1]): raise SystemExit(f"part {ww}x{hh} is not {r}")
-    fx = np.ones(ww); fy = np.ones(hh); g = np.linspace(0, 1, feather + 2)[1:-1]
-    if r[0] > 0: fx[:feather] = g
-    if r[2] < W: fx[-feather:] = np.minimum(fx[-feather:], g[::-1])
-    if r[1] > 0: fy[:feather] = g
-    if r[3] < H: fy[-feather:] = np.minimum(fy[-feather:], g[::-1])
-    m = np.minimum(fy[:, None], fx[None])[..., None]; A[r[1]:r[3], r[0]:r[2]] = A[r[1]:r[3], r[0]:r[2]] * (1 - m) + B * m; I = Image.fromarray(np.clip(A + 0.5, 0, 255).astype(np.uint8)); bw, bh = W / zoom, H / zoom; x, y = (W - bw) * cx, (H - bh) * cy; I.resize((w, h), Image.LANCZOS, box=(x, y, x + bw, y + bh)).save(out + ".tmp.png"); os.replace(out + ".tmp.png", out)
+    A = np.asarray(Image.open(plate).convert("RGB"), np.float32).copy()
+    for part, r in (part if isinstance(part, list) else [(part, r)]):
+        B = np.asarray(Image.open(part).convert("RGB"), np.float32); hh, ww = B.shape[:2]
+        if (ww, hh) != (r[2] - r[0], r[3] - r[1]): raise SystemExit(f"part {ww}x{hh} is not {r}")
+        fx = np.ones(ww); fy = np.ones(hh); g = np.linspace(0, 1, feather + 2)[1:-1]
+        if r[0] > 0: fx[:feather] = g
+        if r[2] < W: fx[-feather:] = np.minimum(fx[-feather:], g[::-1])
+        if r[1] > 0: fy[:feather] = g
+        if r[3] < H: fy[-feather:] = np.minimum(fy[-feather:], g[::-1])
+        m = np.minimum(fy[:, None], fx[None])[..., None]; A[r[1]:r[3], r[0]:r[2]] = A[r[1]:r[3], r[0]:r[2]] * (1 - m) + B * m
+    I = Image.fromarray(np.clip(A + 0.5, 0, 255).astype(np.uint8)); bw, bh = W / zoom, H / zoom; x, y = (W - bw) * cx, (H - bh) * cy; I.resize((w, h), Image.LANCZOS, box=box or (x, y, x + bw, y + bh)).save(out + ".tmp.png"); os.replace(out + ".tmp.png", out)
+
+
+def boxes(W, H, win, groups, rope, low=0.15, most=0.005):
+    """the places of the large picture that have to be computed again: a box for each group of moving points (metres) and its shadow, short boxes along the line; boxes that overlap much become one"""
+    cam = bpy.context.scene.camera; bpy.context.view_layer.update(); d = np.array(bpy.data.objects["sun"].matrix_world.to_quaternion() @ Vector((0, 0, -1))); m = 0.016 * W; B = []; fall = lambda P: P + np.maximum(P[:, 2:] + 0.004, 0) / -d[2] * d
+    def add(P, m):
+        q = project(cam, P, W, H)
+        if len(q): B.append([*np.floor(q.min(0) - m), *np.ceil(q.max(0) + m)])
+    for P in groups: add(P, m); add(fall(P), m)
+    if rope is not None:
+        L = np.r_[0, np.cumsum(np.linalg.norm(np.diff(rope, axis=0), axis=1))]; g = np.linspace(0, L[-1], 400); q = np.c_[[np.interp(g, L, rope[:, k]) for k in range(3)]].T
+        for line in (q, fall(q[q[:, 2] < low])):
+            if len(line) < 2: continue
+            a = project(cam, line, W, H); a = a[(a > -200).all(1) & (a < [W + 200, H + 200]).all(1)]
+            if len(a) < 2: continue
+            l = np.r_[0, np.cumsum(np.linalg.norm(np.diff(a, axis=0), axis=1))]; k = max(1, int(l[-1] / (0.055 * W))); o, v = max(0.011 * W, 14), max(0.0085 * W, 14)          # the boxes of the line overlap by more than their soft edge
+            for j in range(k): u = a[(l >= l[-1] * j / k - o) & (l <= l[-1] * (j + 1) / k + o)]; B.append([*np.floor(u.min(0) - v), *np.ceil(u.max(0) + v)]) if len(u) else None
+    x, y, z = win; C = []
+    for b in B:
+        b = [int(max(b[0], x * W - 26, 0)), int(max(b[1], y * H - 26, 0)), int(min(b[2], (x + z) * W + 26, W)), int(min(b[3], (y + z) * H + 26, H))]
+        if b[2] - b[0] > 8 and b[3] - b[1] > 8: C.append(b)
+    ar = lambda b: (b[2] - b[0]) * (b[3] - b[1]); un = lambda a, b: [min(a[0], b[0]), min(a[1], b[1]), max(a[2], b[2]), max(a[3], b[3])]
+    while len(C) > 1:                                                                             # starting one more box costs about as much as 0.005 of the large picture
+        g, i, j = min((ar(un(C[i], C[j])) - ar(C[i]) - ar(C[j]), i, j) for i in range(len(C)) for j in range(i))
+        if g > most * W * H: break
+        C[j] = un(C[i], C[j]); C.pop(i)
+    return C
+
+
+def shots(fr, name, out, todo, w, h, spp):
+    """a film with class Shots: background once for each camera, then only what moves, inside the window"""
+    sc = bpy.context.scene; sh = fr.shots; noise = float(OPT.get("noise", 0.03)); k = 0
+    for i in todo:
+        p = sh.part(i); W, H = (int(round(v * sh.grid(i) / 2)) * 2 for v in (w, h)); sc.render.resolution_x, sc.render.resolution_y = W, H; plate = f"{out}/plate{p}_{W}.png"
+        if "dry" not in OPT and not os.path.exists(plate):
+            fr(sh.plate(i)); mv = list(moving())
+            for o in mv: o.hide_render = True
+            sc.cycles.samples = int(OPT.get("platespp", 4 * spp)); sc.cycles.adaptive_threshold = 0.015; R.render(plate + ".tmp.png"); os.replace(plate + ".tmp.png", plate); sc.cycles.samples = spp; sc.cycles.adaptive_threshold = noise
+            for o in mv: o.hide_render = False
+        o = f"{out}/{i:04d}.png"
+        if os.path.exists(o): continue
+        c0 = os.times(); fr(i); x, y, z = sh.window(i); Q = boxes(W, H, (x, y, z), *fr.changed(i)); a = sum((q[2] - q[0]) * (q[3] - q[1]) for q in Q) / w / h; k += a
+        if "dry" in OPT:
+            P = project(sc.camera, np.vstack([points(o_) for o_ in moving() if o_.name.startswith("dart")]), W, H) / [W, H]; P = (P - [x, y]) / z; print(i, "dart x %.2f..%.2f y %.2f..%.2f" % (P[:, 0].min(), P[:, 0].max(), P[:, 1].min(), P[:, 1].max()), "launcher and rover x %.2f..%.2f y %.2f..%.2f" % tuple(np.percentile((project(sc.camera, np.vstack([points(o_) for o_ in bpy.data.collections["BASE"].objects if o_.type == "MESH"]), W, H)[:, k] / (W, H)[k] - (x, y)[k]) / z, v) for k in (0, 1) for v in (0, 100)), "to compute: %d boxes, %.2f of a picture" % (len(Q), a), [tuple(round(float(v), 2) for v in (*((np.array(q[:2]) / [W, H] - [x, y]) / z), *((np.array(q[2:]) / [W, H] - [x, y]) / z), (q[2] - q[0]) * (q[3] - q[1]) / w / h)) for q in Q], flush=True); continue
+        J = []
+        for j, q in enumerate(Q): region(W, H, q); R.render(f"{o}.part{j}.png"); J.append((f"{o}.part{j}.png", q))
+        region(W, H, None); compose(plate, J, None, o, W, H, w, h, 1 / z, 0, 0, feather=10, box=(x * W, y * H, (x + z) * W, (y + z) * H)); [os.remove(q) for q, _ in J]; c1 = os.times(); print(f"  picture {i}: {len(Q)} boxes, {a:.2f} of a picture\n  processor {c1.user + c1.system - c0.user - c0.system:.0f} s", flush=True)
+    print("on average %.2f of a picture" % (k / max(len(todo), 1)))
 
 
 def main():
@@ -560,9 +725,9 @@ def main():
         if "=" in q: k, v = q.split("=", 1); OPT[k] = v
     f, n, blur, still = FILMS[name]; out = OPT.get("dir") or os.path.join(FR, name); os.makedirs(out, exist_ok=True); fl = [int(x) for x in OPT["frames"].split(",")] if "frames" in OPT else list(range(int(OPT.get("from", 0)), min(n, int(OPT.get("to", n - 1)) + 1))); todo = [i for i in fl if not os.path.exists(f"{out}/{i:04d}.png")]
     if not todo: print(name, "is complete"); return
-    W, H = (int(round(w * 1.0833 / 2)) * 2, int(round(h * 1.0833 / 2)) * 2) if still else (w, h); G.OPT["layers"] = float(OPT.get("layers", 0.8)); G.OPT["bevel_samples"] = 2; t0 = time.time(); R.clean(); s = R.setup(W, H, spp, threads=int(OPT.get("threads", 2)), exposure=float(OPT.get("ev", EV.get(name, 0.9))), noise=float(OPT.get("noise", 0.03)), bounces=(4, 2, 3, 6, 6)); s.cycles.denoising_quality = "BALANCED"; s.cycles.denoising_prefilter = "ACCURATE" if name == "c_flight2" else "FAST"; s.render.use_motion_blur = blur
+    W, H = (int(round(w * 1.0833 / 2)) * 2, int(round(h * 1.0833 / 2)) * 2) if still and still != "shots" else (w, h); G.OPT["layers"] = float(OPT.get("layers", 0.8)); G.OPT["bevel_samples"] = 2; t0 = time.time(); R.clean(); s = R.setup(W, H, spp, threads=int(OPT.get("threads", 2)), exposure=float(OPT.get("ev", EV.get(name, 0.9))), noise=float(OPT.get("noise", 0.03)), bounces=(4, 2, 3, 6, 6)); s.cycles.denoising_quality = "BALANCED"; s.cycles.denoising_prefilter = "ACCURATE" if name == "c_flight2" else "FAST"; s.render.use_motion_blur = blur
     fr = f(); s.cycles.use_light_tree = "sun" not in bpy.data.objects; print(f"{name}: scene in {time.time() - t0:.0f} s, {len(todo)} frames to do", flush=True); plate = f"{out}/plate_{W}.png"; extra = None
-    if still:
+    if still and still != "shots":
         z0, z1, cx, cy = still
         if not os.path.exists(plate) and "dry" not in OPT:
             fr(n - 1); mv = [o for o in moving()]
@@ -571,6 +736,7 @@ def main():
             for o in mv: o.hide_render = False
         if EXTRA: extra = np.vstack(EXTRA)
         if "heaps" in globals() and heaps: extra = np.array([(x + i * 1.6 * q, y + j * 1.6 * q, k * hh * 1.4) for x, y, q, hh in heaps for i in (-1, 1) for j in (-1, 1) for k in (0, 1)])
+    if still == "shots": return shots(fr, name, out, todo, w, h, spp)
     if "dry" in OPT:                                                                              # only says how much of the picture has to be rendered
         for i in todo:
             fr(i); q = rect(W, H, extra); p = project(bpy.context.scene.camera, np.vstack([points(o_) for o_ in moving() if o_.name.startswith("dart")]), W, H); print("dart x %.2f..%.2f y %.2f..%.2f" % (p[:, 0].min() / W, p[:, 0].max() / W, p[:, 1].min() / H, p[:, 1].max() / H), end="  "); print(i, q, f"{(q[2] - q[0]) * (q[3] - q[1]) / W / H:.2f}")

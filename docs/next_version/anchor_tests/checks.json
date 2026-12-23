@@ -1,0 +1,249 @@
+{
+ "pieces": {
+  "thick_stick": {
+   "closed": true,
+   "bodies": 1,
+   "size": [
+    25.0,
+    25.0,
+    103.0
+   ],
+   "cm3": 41.92,
+   "bed_mm2": 452,
+   "starts_in_the_air": 0,
+   "hangs_over": 0,
+   "worst": null,
+   "grams": 23.3,
+   "slicer_warnings": [],
+   "grams_solid": 52.2
+  },
+  "long_screw": {
+   "closed": true,
+   "bodies": 1,
+   "size": [
+    25.0,
+    25.0,
+    103.0
+   ],
+   "cm3": 29.42,
+   "bed_mm2": 452,
+   "starts_in_the_air": 0,
+   "hangs_over": 0,
+   "worst": null,
+   "grams": 20.9,
+   "slicer_warnings": [
+    "stability issues:",
+    "",
+    "long_screw",
+    "Low bed adhesion"
+   ],
+   "grams_solid": 36.6
+  },
+  "wide_screw": {
+   "closed": true,
+   "bodies": 1,
+   "size": [
+    36.4,
+    36.4,
+    78.0
+   ],
+   "cm3": 26.72,
+   "bed_mm2": 452,
+   "starts_in_the_air": 0,
+   "hangs_over": 0,
+   "worst": null,
+   "grams": 19.2,
+   "slicer_warnings": [
+    "stability issues:",
+    "",
+    "wide_screw",
+    "Low bed adhesion"
+   ],
+   "grams_solid": 33.3
+  },
+  "thin_stick": {
+   "closed": true,
+   "bodies": 1,
+   "size": [
+    20.0,
+    20.0,
+    87.7
+   ],
+   "cm3": 11.91,
+   "bed_mm2": 314,
+   "starts_in_the_air": 0,
+   "hangs_over": 0,
+   "worst": null,
+   "grams": 10.2,
+   "slicer_warnings": [],
+   "grams_solid": 14.8
+  },
+  "dart_drill": {
+   "closed": true,
+   "bodies": 1,
+   "size": [
+    20.0,
+    20.0,
+    87.7
+   ],
+   "cm3": 7.2,
+   "bed_mm2": 305,
+   "starts_in_the_air": 0,
+   "hangs_over": 0,
+   "worst": null,
+   "grams": 8.6,
+   "slicer_warnings": [
+    "stability issues:",
+    "",
+    "dart_drill",
+    "Low bed adhesion"
+   ],
+   "grams_solid": 8.9
+  },
+  "plate": {
+   "closed": true,
+   "bodies": 1,
+   "size": [
+    44.7,
+    44.7,
+    4.0
+   ],
+   "cm3": 7.84,
+   "bed_mm2": 1969,
+   "starts_in_the_air": 0,
+   "hangs_over": 4,
+   "worst": [
+    0.7,
+    5.5
+   ],
+   "grams": 7.8,
+   "slicer_warnings": [],
+   "grams_solid": 10.1
+  },
+  "flat_plough": {
+   "closed": true,
+   "bodies": 1,
+   "size": [
+    40.0,
+    70.0,
+    43.0
+   ],
+   "cm3": 14.03,
+   "bed_mm2": 2000,
+   "starts_in_the_air": 0,
+   "hangs_over": 4,
+   "worst": [
+    0.7,
+    5.5
+   ],
+   "grams": 14.4,
+   "slicer_warnings": [],
+   "grams_solid": 17.9
+  },
+  "folded_plough": {
+   "closed": true,
+   "bodies": 1,
+   "size": [
+    58.0,
+    48.0,
+    70.0
+   ],
+   "cm3": 12.84,
+   "bed_mm2": 138,
+   "starts_in_the_air": 0,
+   "hangs_over": 0,
+   "worst": null,
+   "grams": 15.0,
+   "slicer_warnings": [
+    "stability issues:",
+    "",
+    "folded_plough",
+    "Low bed adhesion"
+   ],
+   "grams_solid": 15.1
+  }
+ },
+ "least_room_mm": 14.4,
+ "long_screws": {
+  "long_screw_right": {
+   "closed": true,
+   "bodies": 1,
+   "size": [
+    24.0,
+    24.0,
+    193.0
+   ],
+   "cm3": 15.15,
+   "bed_mm2": 438,
+   "starts_in_the_air": 0,
+   "hangs_over": 0,
+   "worst": null
+  },
+  "long_screw_left": {
+   "closed": true,
+   "bodies": 1,
+   "size": [
+    24.0,
+    24.0,
+    193.0
+   ],
+   "cm3": 15.15,
+   "bed_mm2": 438,
+   "starts_in_the_air": 0,
+   "hangs_over": 0,
+   "worst": null
+  }
+ },
+ "on_the_bed": [
+  57.5,
+  16.0,
+  184.0,
+  188.2
+ ],
+ "slicer": {
+  "hours": 3.67,
+  "grams": 121.4,
+  "supports": false,
+  "warnings": [],
+  "errors": [],
+  "not_closed": 0
+ },
+ "slicer_long_screws": {
+  "hours": 1.76,
+  "grams": 35.2,
+  "supports": false,
+  "warnings": [],
+  "errors": [],
+  "not_closed": 0
+ },
+ "bad_edges_in_the_files": {
+  "dart_drill.stl": 0,
+  "flat_plough.stl": 0,
+  "folded_plough.stl": 0,
+  "long_screw.stl": 0,
+  "long_screw_left.stl": 0,
+  "long_screw_right.stl": 0,
+  "plate.stl": 0,
+  "thick_stick.stl": 0,
+  "thin_stick.stl": 0,
+  "wide_screw.stl": 0,
+  "GARDEN_PULL_TEST_plate_PLA.3mf": 0,
+  "LONG_SCREW_TEST_plate_PLA.3mf": 0
+ },
+ "slicer_solid": {
+  "hours": 4.93,
+  "grams": 190.9,
+  "supports": false,
+  "warnings": [],
+  "errors": [],
+  "not_closed": 0
+ },
+ "slicer_long_screws_solid": {
+  "hours": 1.84,
+  "grams": 38.0,
+  "supports": false,
+  "warnings": [],
+  "errors": [],
+  "not_closed": 0
+ }
+}

@@ -1,0 +1,41 @@
+settled loam | kit as it is (stop 0.087)
+   2 kg: depth 39 / 70 mm, hold 52 / 84 N, harsh 7 / 23 N; level open (0.78 to 0.99, harsh 0.68); uphill open (0.69 to 0.95, harsh 0.58)
+   3 kg: depth 51 / 72 mm, hold 77 / 91 N, harsh 17 / 26 N; level yes (0.86 to 0.99, harsh 0.73); uphill open (0.78 to 0.95, harsh 0.50)
+   5 kg: depth 72 / 77 mm, hold 92 / 95 N, harsh 26 / 30 N; level yes (0.94 to 0.99, harsh 0.72); uphill open (0.88 to 0.95, harsh 0.38)
+settled loam | same, motor at 12 V (stop 0.13)
+   2 kg: depth 39 / 94 mm, hold 52 / 104 N, harsh 7 / 33 N; level open (0.78 to 0.99, harsh 0.68); uphill open (0.69 to 0.95, harsh 0.63)
+   3 kg: depth 67 / 98 mm, hold 84 / 109 N, harsh 28 / 34 N; level yes (0.86 to 0.99, harsh 0.75); uphill open (0.78 to 0.95, harsh 0.66)
+   5 kg: depth 97 / 100 mm, hold 107 / 116 N, harsh 36 / 38 N; level yes (0.94 to 0.99, harsh 0.84); uphill open (0.88 to 0.95, harsh 0.59)
+settled loam | long thin point + 12 V
+   2 kg: depth 77 / 100 mm, hold 92 / 119 N, harsh 29 / 39 N; level yes (0.88 to 1.00, harsh 0.82); uphill open (0.79 to 0.99, harsh 0.77)
+   3 kg: depth 91 / 100 mm, hold 104 / 125 N, harsh 38 / 41 N; level yes (0.93 to 1.00, harsh 0.89); uphill yes (0.86 to 0.99, harsh 0.81)
+   5 kg: depth 100 / 100 mm, hold 121 / 132 N, harsh 42 / 44 N; level yes (0.99 to 1.00, harsh 0.95); uphill yes (0.94 to 0.99, harsh 0.74)
+dug bed | kit as it is (stop 0.087)
+   2 kg: depth 100 / 100 mm, hold 36 / 40 N, harsh 15 / 15 N; level yes (0.93 to 0.98, harsh 0.81); uphill open (0.86 to 0.91, harsh 0.47)
+   3 kg: depth 100 / 100 mm, hold 38 / 40 N, harsh 15 / 15 N; level yes (0.94 to 0.97, harsh 0.71); uphill open (0.83 to 0.87, harsh 0.21)
+   5 kg: depth 100 / 100 mm, hold 43 / 43 N, harsh 16 / 16 N; level open (0.92 to 0.94, harsh 0.39); uphill open (0.67 to 0.68, harsh 0.01)
+dug bed | same, motor at 12 V (stop 0.13)
+   2 kg: depth 100 / 100 mm, hold 36 / 40 N, harsh 15 / 15 N; level yes (0.93 to 0.98, harsh 0.81); uphill open (0.86 to 0.91, harsh 0.49)
+   3 kg: depth 100 / 100 mm, hold 38 / 40 N, harsh 15 / 16 N; level yes (0.94 to 0.97, harsh 0.71); uphill open (0.83 to 0.87, harsh 0.26)
+   5 kg: depth 100 / 100 mm, hold 43 / 43 N, harsh 17 / 18 N; level open (0.92 to 0.94, harsh 0.43); uphill open (0.67 to 0.68, harsh 0.02)
+dug bed | long thin point + 12 V
+   2 kg: depth 100 / 100 mm, hold 39 / 43 N, harsh 15 / 16 N; level yes (0.98 to 1.00, harsh 0.90); uphill open (0.92 to 0.96, harsh 0.52)
+   3 kg: depth 100 / 100 mm, hold 40 / 43 N, harsh 16 / 17 N; level yes (0.97 to 0.99, harsh 0.77); uphill open (0.87 to 0.89, harsh 0.27)
+   5 kg: depth 100 / 100 mm, hold 43 / 43 N, harsh 17 / 18 N; level open (0.93 to 0.94, harsh 0.43); uphill open (0.67 to 0.68, harsh 0.02)
+damp sand | kit as it is (stop 0.087)
+   2 kg: depth 100 / 100 mm, hold 54 / 54 N, harsh 16 / 16 N; level yes (1.00 to 1.00, harsh 0.94); uphill open (0.96 to 0.98, harsh 0.58)
+   3 kg: depth 100 / 100 mm, hold 54 / 54 N, harsh 16 / 17 N; level yes (0.99 to 0.99, harsh 0.80); uphill open (0.91 to 0.93, harsh 0.30)
+   5 kg: depth 100 / 100 mm, hold 54 / 54 N, harsh 17 / 17 N; level open (0.96 to 0.96, harsh 0.45); uphill open (0.77 to 0.78, harsh 0.04)
+damp sand | same, motor at 12 V (stop 0.13)
+   2 kg: depth 100 / 100 mm, hold 54 / 54 N, harsh 19 / 19 N; level yes (1.00 to 1.00, harsh 0.94); uphill yes (0.96 to 0.98, harsh 0.62)
+   3 kg: depth 100 / 100 mm, hold 54 / 54 N, harsh 19 / 19 N; level yes (0.99 to 0.99, harsh 0.82); uphill open (0.91 to 0.93, harsh 0.38)
+   5 kg: depth 100 / 100 mm, hold 54 / 54 N, harsh 20 / 20 N; level open (0.96 to 0.96, harsh 0.51); uphill open (0.77 to 0.78, harsh 0.06)
+damp sand | long thin point + 12 V
+   2 kg: depth 100 / 100 mm, hold 54 / 54 N, harsh 19 / 20 N; level yes (1.00 to 1.00, harsh 0.95); uphill yes (0.98 to 0.98, harsh 0.63)
+   3 kg: depth 100 / 100 mm, hold 54 / 54 N, harsh 20 / 20 N; level yes (0.99 to 0.99, harsh 0.82); uphill open (0.93 to 0.93, harsh 0.38)
+   5 kg: depth 100 / 100 mm, hold 54 / 54 N, harsh 20 / 20 N; level open (0.96 to 0.96, harsh 0.51); uphill open (0.78 to 0.78, harsh 0.06)
+N20 worm motor: stall 0.21 N m at 8 V (worked out from current), two thirds 0.14; 27 turns a minute at 12 V, about 17 at 7.4 V: 8 turns in 28 s. 2 in hand, both belong to the dart
+
+real	0m2.139s
+user	0m7.383s
+sys	0m0.141s

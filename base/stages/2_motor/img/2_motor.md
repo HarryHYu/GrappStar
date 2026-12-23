@@ -16,7 +16,7 @@ This stage joins your wiper motor to the printed parts through the white wheel, 
 
 Print 2a and 2b when stage 1 has passed (they use its gaps); they do not depend on the photos of stage 0. **2c, 2d and 2e are still drawn from guesses: wait with them until the photos have been worked in.**
 
-Print 2a to 2d in PLA first. If everything fits and the test is passed, print 2e (the same parts in PPA-CF) and swap them in. 2e: dry the filament first (70 C for 8 hours, or what the bag says). Take the 3 brass inserts out of the PLA cover for it: a screw half way in, the hot iron on the brass, pull the screw with pliers.
+Print 2a to 2d in PLA first. If everything fits and the test is passed, print 2e (the same parts in PPA-CF) and swap them in. 2e: dry the roll first, on the printer's own heatbed at 110 to 120 C for 12 hours under its cardboard box, turned over once with gloves; look first whether the spool can take that heat; never in the kitchen oven. A thin coat of glue stick on the plate. Take the 3 brass inserts out of the PLA cover for it: a screw half way in, the hot iron on the brass, pull the screw with pliers.
 
 | ![](2a_shaft_and_arm.jpg "56 mm") | ![](2b_motor_plate.jpg "56 mm") | ![](2c_check_sheet.jpg "56 mm") |
 |---|---|---|

@@ -100,6 +100,27 @@ def test_preflight_refuses_without_target(tmp_path):
         r.close()
 
 
+def test_preflight_names_an_old_program(tmp_path, monkeypatch):
+    """An old program on the launcher's board: no shot (its pull limits do not fit the springs). On the dart: a warning."""
+    from grappstar.comms import mock_base
+    monkeypatch.setattr(mock_base, "FW", "base-3.0.6")
+    r = Rig(tmp_path)
+    r.md.old_fw = True
+    seen = []
+
+    def fix(p):
+        seen.append(p.text)
+        monkeypatch.setattr(mock_base, "FW", "base-3.0.8")
+        return "Retry"
+    r.policy.update({"old program (base": fix, "old program (kedge": "Abort"})
+    try:
+        m = r.run()
+        assert len(seen) == 1 and "base-3.0.6" in seen[0] and "Load base-3.0.8" in seen[0]
+        assert "kedge-dart-v4.6" in r.answers[-1][0] and "5 N at most" in r.answers[-1][0] and m.state == "ABORTED"
+    finally:
+        r.close()
+
+
 def test_preflight_dart_unreachable_then_retry(tmp_path):
     r = Rig(tmp_path)
     r.md.down = True
@@ -379,7 +400,9 @@ def test_tow_max_n_follows_the_close_tow_cap(tmp_path):
     infos = []
     log = type("L", (), {"info": lambda self, m, **k: infos.append(m), "warn": lambda *a, **k: None,
                          "write": lambda *a, **k: None})()
-    m = Mission(B(), None, {}, None, log, analyse=lambda *a, **k: {})
+    dart = type("D", (), {"status": lambda self: {"phase": "ANCHORED", "arms_on_stops": True}})()
+    m = Mission(B(), dart, {}, None, log, analyse=lambda *a, **k: {})
+    m.cfg.tip_pull_n = 75.0         # a rover that stands firmly
     assert m.tow_max_n(40) == 22.4 == m.shot["tow_capped_n"]
     assert any("capped" in i for i in infos)
     assert m.tow_max_n(15) == 15

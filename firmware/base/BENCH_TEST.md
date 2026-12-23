@@ -1,6 +1,6 @@
 # Base station bench test
 
-Firmware `base-3.0.7`. First do the page "First flash and first look" in README.md, then wire the box (WIRING.md, with its meter
+Firmware `base-3.0.8`. First do the page "First flash and first look" in README.md, then wire the box (WIRING.md, with its meter
 checks). This page is in two parts: **Part 1** the electronics with the bare motor, before the launcher is built; **Part 2** the
 assembled base, from rubber bands to three springs. The geometry and the safety distances for Part 2 are in
 `docs/build/TEST_PLAN.md`.
@@ -10,7 +10,7 @@ assembled base, from rubber bands to three springs. The geometry and the safety 
 - Battery unplugged whenever a wire or plug moves. The one exception is the yellow plug (XT60) in the motor's battery wire, outside the box:
   it is the emergency switch, pull it at any time (from the second part on with a string of 3 m).
 - The motor does not stop for a finger. Nothing near a turning shaft, no hand on it, sleeves and hair tied back.
-- Keep `{"id":9,"cmd":"stop"}` ready to paste.
+- Keep `{"id":9,"cmd":"stop"}` ready to paste. In a hurry any line with the word stop in it stops the motor, also a bare `stop`.
 
 Commands go into the Arduino Serial Monitor (line ending "Newline"), one line each. On the Jetson: `sudo systemctl stop grappstar`,
 then `python3 -m grappstar base console`, where `jog dir=-1 ms=500` or a bare `stop` is enough.
@@ -26,12 +26,13 @@ time (carriage at the front, dart in place), a wire on pin **40** loose, to touc
 | 1 | USB in, battery still out | telemetry with `"state":"IDLE"`, `"phase":"REST"`, `"sw":{"H":1,"S":1}`, `vbat` about 0, `amps` about 0 | `amps` of several A: the two resistors at pin 1 are missing or loose (WIRING.md section 4) |
 | 2 | `{"id":1,"cmd":"jog","dir":-1,"ms":500}` | refused: `"err":"NO_POWER"` | answered `ok`: the battery divider at pin 2 is wrong |
 | 3 | hands off, battery in, last | nothing moves; `vbat` within 0.3 V of the meter at the battery plug | moves, smells, gets hot: battery out at once |
-| 4 | `{"id":2,"cmd":"cal","what":"current"}` | `ok`, and `amps` 0 | `OUT_OF_RANGE`: over 5 A at rest, wiring of pin 1 |
+| 4 | `{"id":2,"cmd":"cal","what":"current"}` | `ok`, and `amps` 0 | `OUT_OF_RANGE`: over 5 A at rest, wiring of pin 1. `CURRENT_SENSOR` at a later command: this step was left out, or the reading has moved by more than 0.5 A since |
 | 5 | the jog of step 2 again | the shaft turns for half a second, **counter-clockwise when you look at its end** (this is BACKWARD, it winds line in); `wiper_deg` goes DOWN by about 30; `amps` about 1.5 to 3 while it turns | clockwise: battery out, swap the two motor wires at M+ and M-, again. No movement: meter between M+ and M- during a jog. Fault `CURRENT_SENSOR`: motor wire open, or the wire to pin 1 |
 | 6 | the same with `"dir":1` | the shaft turns clockwise (FORWARD), a little less far; `wiper_deg` goes UP | |
 | 7 | step 5 three or four times more | the base stops with `FAULT`, `ANGLE_SENSOR`, "SW_INDEX edge overdue". **That is right:** it has turned 100 degrees and no bump has pressed the contact on pin 40 | it never stops: battery out, report it |
 | 8 | touch the pin 40 wire to GND once, then `{"id":3,"cmd":"clear"}`, then step 5 | it runs again (every touch is good for another 100 degrees) | `I` must show in `sw` while you touch |
 | 9 | `{"id":4,"cmd":"jog","dir":-1,"ms":1500}` and at once `{"id":9,"cmd":"stop"}` | stops at once, `ABORTED`, `"why":"stop"` | battery out, report it |
+| 9b | a strip of tape on the shaft as a flag. Phone on slow motion (240 pictures a second), film step 9 | from the moment the flag slows down until it stands still: at most 36 pictures (0.15 s). Write the number down | more: **no springs with this motor yet**, tell whoever looks after the program. It counts on a motor that stops quickly; in the simulation one that needs 0.2 s could draw too far |
 | 10 | the long jog again, and while it runs press the RST button on the board | the motor stops at once, stays off, and the board starts again with a `BOOT` line | the two 10 k resistors at R_EN and L_EN are missing: battery out |
 | 10b | only once, with the bare motor: in the sketch take the two slashes off the line `// #define HANG_TEST 1`, flash, long jog. The program hangs on purpose after one second | the motor stops within about a second, then `HELLO` with `"reset":"WATCHDOG"` (or `"PANIC"`). **Put the slashes back and flash again** | it runs on for longer: battery out, and tell whoever looks after the program |
 | 10c | motor stopped for a second. Meter (volts): R_EN to GND, then L_EN to GND, at the driver. Then once more during a long jog | about 0 V at rest, about 3.3 V while it runs. So a stuck wire alone cannot start the motor | battery out, report it |

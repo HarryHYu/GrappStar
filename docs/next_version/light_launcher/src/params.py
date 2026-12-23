@@ -12,7 +12,7 @@ BUMP_T = 14.0
 MUZ_X0, MUZ_X1 = HOME_X + SLED_L + BUMP_T, 354.0
 ROD_D = 8.0                                    # tail rod of the anchor, 8/6 carbon tube
 # --- drum and clutch ---
-DRUM_X, CORE_R, DRUM_W, FLANGE_R = 18.0, 8.0, 26.0, 13.5
+DRUM_X, CORE_R, DRUM_W, FLANGE_R = 18.0, 7.5, 26.0, 13.5
 LINE_D, LINE_L = 0.5, 6.5                      # mm, m
 DRUM_Z = -(CORE_R + 1.2)
 HEX = 7.0                                      # across flats, hub the clutch collar slides on

@@ -19,14 +19,14 @@ LEFT is your left when the nose points at you.
 
 **Step 1. The battery cells, still loose**
 - [ ] The plastic skin has no cut. Only the button and the flat bottom are bare metal.
-- [ ] A ring of brown heat proof tape lies round each button. It covers the whole rim. **The rim is minus, the button is plus. A thin metal strip that touches both burns.**
+- [ ] Two rings of brown heat proof tape lie round each button (fix sheet, page 1). They cover the whole rim. **The rim is minus, the button is plus. A thin metal strip that touches both burns.**
 - [ ] The same tape is on the thin strip's tab, on the side that looks at the front cell.
 - [ ] Volts, red on the button: each cell 3.7 to 4.2, both nearly the same (within 0.05).
 
 Put both cells away. They come back in step 5.
 
 **Step 2. The frame's wires. No cells!**
-- [ ] Try gently: does the ON plug go into the **wide** white socket (3 pins)? It must not. Write down what happens. If it goes in: no cells until that socket has a cap that cannot fall off.
+- [ ] The ON plug sits in its printed key (fix sheet, page 2). Try to push it into the **wide** white socket (3 pins), also turned over. It must stop before it goes in. If it goes in: no cells, ask.
 - [ ] Paint the ON plug and the narrow socket (2 pins) the same colour.
 - [ ] Beep: front spring to pin 1 of the wide socket. Thin strip to pin 2. Rear plate to pin 3.
 - [ ] No beep between pins 1, 2 and 3.

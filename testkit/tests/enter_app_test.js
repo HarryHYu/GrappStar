@@ -33,7 +33,7 @@ async function pull(f, p) {
   if (p.anchor === "dart") await number(f, "120");
   await f.tap("#go");                                                  /* the pull is over */
   await f.tap(`[data-v=${p.end}]`);
-  if (p.end !== "moved_60") await number(f, p.slide);
+  if (p.end !== "moved_120") await number(f, p.slide);
   await number(f, p.n2);
   if (p.slide > 50) { if (p.n1) await number(f, p.n1); else await f.tap("#go"); }
   if (p.anchor === "dart") await f.tap("[data-v=yes]");
@@ -43,7 +43,7 @@ function madeUpPull(anchor, soil) {
   const mid = soil === 1 ? { dart: 1.7, plough: 1.1 } : { dart: 3.6, plough: 2.2 }, kg = Math.round(20 * mid[anchor] * (0.75 + 0.5 * rnd())) / 20;
   if (anchor === "dart" && rnd() < 0.1) return { anchor, end: rnd() < 0.5 ? "not_in" : "arms_short" };
   if (kg >= 4) return { anchor, end: "limit", slide: 20, n2: "4" };
-  return anchor === "dart" ? { anchor, end: "nose_up", slide: rnd() < 0.5 ? 40 : 90, n2: String(kg), n1: String(Math.round(18 * kg) / 20) } : { anchor, end: "moved_60", slide: 600, n2: String(kg), n1: String(Math.round(10 * kg) / 20) };
+  return anchor === "dart" ? { anchor, end: "nose_up", slide: rnd() < 0.5 ? 40 : 90, n2: String(kg), n1: String(Math.round(18 * kg) / 20) } : { anchor, end: "moved_120", slide: 1200, n2: String(kg), n1: String(Math.round(10 * kg) / 20) };
 }
 function python(json, name) {
   const d = path.join(TMP, name); fs.mkdirSync(path.join(d, "in"), { recursive: true }); fs.writeFileSync(path.join(d, "in", "page.json"), json);
@@ -88,7 +88,7 @@ async function against(f, p, tag) {
     for (let i = 0; i < 20; i++) {
       if (i) await f.tap("#go");
       const bar = await text(f, "#bar .t"), m = /^Spot (\d+), (dart|plough)$/.exec(bar); assert(m && +m[1] === i + 1, "the page asks for " + bar + " at pull " + (i + 1)); order[soil].push(m[2]);
-      const q = madeUpPull(m[2], soil); if (i === 2 && soil === 1) { q.n1 = null; if (q.end === "not_in" || q.end === "arms_short" || q.slide <= 50) Object.assign(q, { end: q.anchor === "dart" ? "slid" : "moved_60", slide: q.anchor === "dart" ? 90 : 600, n2: "1.5" }); }
+      const q = madeUpPull(m[2], soil); if (i === 2 && soil === 1) { q.n1 = null; if (q.end === "not_in" || q.end === "arms_short" || q.slide <= 50) Object.assign(q, { end: q.anchor === "dart" ? "slid" : "moved_120", slide: q.anchor === "dart" ? 90 : 1200, n2: "1.5" }); }
       if (i === 0) { await fits(f, "T2 do"); if (tag) await shot(p, tag + "_T2_do" + soil); }
       await pull(f, q); await fits(f, "T2 check"); if (i === 1 && tag) await shot(p, tag + "_T2_check" + soil);
       await f.tap("#save"); await fits(f, "T2 result " + soil + "/" + i);
@@ -99,8 +99,8 @@ async function against(f, p, tag) {
     assert(/number 1 is still missing for 1 pull|number 1 still/i.test(await text(f, "#app")) || soil === 2, "the missing number 1 is not shown");
     if (soil === 1) {                                                  /* number 1 comes from the film later: no change, only filled in */
       await f.tap("#missing"); await fits(f, "number 1 later"); if (tag) await shot(p, tag + "_number1"); await number(f, "0.9"); await f.tap("#save"); assert(!(await has(f, "#missing"))); assert(!/put right later/i.test(await text(f, "#app")), "filling in an empty number counts as a change");
-      await f.tap("#list li button"); await f.tap("#fix"); const old = await f.inputValue("#f_note"); assert.strictEqual(old, ""); await f.fill("#f_film", "IMG_0001"); await f.fill("#f_rope_dist_cm", "310"); await fits(f, "putting right"); await f.tap("#save"); if (await has(f, "#save")) await f.tap("#save");
-      assert(/was 300 cm/.test(await text(f, "#app")), "the old number is not kept beside the new one"); if (tag) await shot(p, tag + "_changed"); await f.tap("#go");
+      await f.tap("#list li button"); await f.tap("#fix"); const old = await f.inputValue("#f_note"); assert.strictEqual(old, ""); await f.fill("#f_film", "IMG_0001"); await f.fill("#f_rope_dist_cm", "410"); await fits(f, "putting right"); await f.tap("#save"); if (await has(f, "#save")) await f.tap("#save");
+      assert(/was 400 cm/.test(await text(f, "#app")), "the old number is not kept beside the new one"); if (tag) await shot(p, tag + "_changed"); await f.tap("#go");
     }
   }
   assert.notStrictEqual(order[1].join(), order[2].join(), "the same order twice");
@@ -134,7 +134,7 @@ async function compare(f, json, name) {
     const T2 = JSON.parse(json).rows.T2; assert.deepStrictEqual(T2.slice(0, 20).map(r => r.anchor), order[1]); T2.forEach((r, i) => { assert.strictEqual(r.asked, "spot " + (i % 20 + 1)); assert(/^\d{4}-\d\d-\d\d \d\d:\d\d$/.test(r.entered)); });
     await p1.tap("#copy"); await p1.waitForFunction(() => /^Copied/.test(document.querySelector("#told").textContent)); assert.strictEqual(JSON.parse(await p1.evaluate(() => navigator.clipboard.readText())).check, code);
     const [d] = await Promise.all([p1.waitForEvent("download"), p1.tap("#file")]); assert.strictEqual(JSON.parse(fs.readFileSync(await d.path(), "utf8")).check, code);
-    await p1.selectOption("#whatsel", "text"); const words = (await p1.inputValue("#out")); assert(words.includes(code) && words.includes("Order drawn by the page") && /spoiled: /.test(words) && /was 300 cm/.test(words)); if (SHOTS) fs.writeFileSync(path.join(SHOTS, "logbook.txt"), words);
+    await p1.selectOption("#whatsel", "text"); const words = (await p1.inputValue("#out")); assert(words.includes(code) && words.includes("Order drawn by the page") && /spoiled: /.test(words) && /was 400 cm/.test(words)); if (SHOTS) fs.writeFileSync(path.join(SHOTS, "logbook.txt"), words);
     await p1.selectOption("#whatsel", "T9"); assert.strictEqual((await p1.inputValue("#out")).trim().split("\n").length, 12);
     /* a changed number gives another check code, and analyse.py says so */
     const forged = JSON.parse(json); forged.rows.T2[4].peak_kg = "3.9"; assert(python(JSON.stringify(forged), "forged").notes.some(n => /check code/.test(n)), "a changed file is not noticed");

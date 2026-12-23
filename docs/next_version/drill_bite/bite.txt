@@ -1,0 +1,36 @@
+
+== dug bed: push one drill needs, N, middle soil: smallest to largest of the four sums. Then share of soils (%) in which it gets 40 mm in by itself, motor limit counted
+  a today                                    at 3,5,9,15,21,31,39 mm: 0.6-0.6  0.9-1.0  1.7-2.0  1.5-4.1  1.2-4.8  0.4-6.0  0.0-7.2 | 20g 0-0 150g 0-38 300g 2-82 500g 17-100 1000g 77-100 | all 65 mm at 300 g 0-73 (motor not counted 0-82) | N m at 39 mm 0.02-0.04
+       four sums at 300 g (strict sticky, strict as before, kind sticky, kind as before): 22 2 82 73; at 150 g 2 0 38 8
+  b printed corkscrew, 14 mm without core    at 3,5,9,15,21,31,39 mm: 0.4-0.5  0.3-0.5  0.0-0.4  0.8-3.6  0.4-3.8  0.0-3.9  0.0-6.5 | 20g 0-0 150g 0-70 300g 2-90 500g 25-100 1000g 72-100 | all 65 mm at 300 g 0-90 (motor not counted 0-100) | N m at 39 mm 0.03-0.06
+       four sums at 300 g (strict sticky, strict as before, kind sticky, kind as before): 20 2 87 90; at 150 g 3 0 70 52
+  c thin core, thread from the tip           at 3,5,9,15,21,31,39 mm: 0.3-0.3  0.4-0.5  0.7-0.9  1.2-2.4  1.1-2.6  0.8-3.0  0.2-5.7 | 20g 0-0 150g 0-58 300g 2-90 500g 37-100 1000g 85-100 | all 65 mm at 300 g 0-85 (motor not counted 0-90) | N m at 39 mm 0.01-0.03
+       four sums at 300 g (strict sticky, strict as before, kind sticky, kind as before): 30 2 90 80; at 150 g 7 0 58 22
+  d two cutting lips, open thread            at 3,5,9,15,21,31,39 mm: 0.7-2.3  0.7-2.3  0.6-2.4  0.5-2.7  0.4-2.9  0.0-3.2  0.0-5.9 | 20g 0-0 150g 0-87 300g 2-100 500g 35-100 1000g 85-100 | all 65 mm at 300 g 0-97 (motor not counted 0-100) | N m at 39 mm 0.01-0.03
+       four sums at 300 g (strict sticky, strict as before, kind sticky, kind as before): 33 2 100 97; at 150 g 3 0 87 67
+  e steel wire, double corkscrew, 10 mm      at 3,5,9,15,21,31,39 mm: 0.0-0.1  0.0-0.0  0.0-0.0  1.0-2.2  1.1-2.6  1.0-3.1  0.3-5.8 | 20g 0-2 150g 0-65 300g 2-87 500g 35-100 1000g 85-100 | all 65 mm at 300 g 0-75 (motor not counted 0-87) | N m at 39 mm 0.02-0.03
+       four sums at 300 g (strict sticky, strict as before, kind sticky, kind as before): 28 2 87 72; at 150 g 7 0 65 17
+
+== settled loam: push one drill needs, N, middle soil: smallest to largest of the four sums. Then share of soils (%) in which it gets 40 mm in by itself, motor limit counted
+  a today                                    at 3,5,9,15,21,31,39 mm: 1.6-1.7  2.3-2.6  4.6-5.3  4.2-10.9  3.2-12.8  1.1-16.2  0.0-19.4 | 20g 0-0 150g 0-0 300g 0-3 500g 0-42 1000g 2-88 | all 65 mm at 300 g 0-2 (motor not counted 0-3) | N m at 39 mm 0.04-0.10
+       four sums at 300 g (strict sticky, strict as before, kind sticky, kind as before): 0 0 3 2; at 150 g 0 0 0 0
+  b printed corkscrew, 14 mm without core    at 3,5,9,15,21,31,39 mm: 1.0-1.4  0.7-1.2  0.1-1.0  2.3-9.4  0.9-9.6  0.0-10.3  0.0-17.3 | 20g 0-0 150g 0-0 300g 0-13 500g 0-58 1000g 0-58 | all 65 mm at 300 g 0-8 (motor not counted 0-72) | N m at 39 mm 0.08-0.16
+       four sums at 300 g (strict sticky, strict as before, kind sticky, kind as before): 0 0 8 13; at 150 g 0 0 0 0
+  c thin core, thread from the tip           at 3,5,9,15,21,31,39 mm: 0.7-0.8  1.0-1.2  1.8-2.3  3.1-6.3  2.9-7.0  2.0-8.0  0.6-15.3 | 20g 0-0 150g 0-2 300g 0-33 500g 0-62 1000g 8-92 | all 65 mm at 300 g 0-13 (motor not counted 0-38) | N m at 39 mm 0.03-0.08
+       four sums at 300 g (strict sticky, strict as before, kind sticky, kind as before): 2 0 33 5; at 150 g 0 0 2 0
+  d two cutting lips, open thread            at 3,5,9,15,21,31,39 mm: 1.9-5.9  1.8-6.1  1.5-6.5  1.2-7.2  0.7-7.8  0.0-8.5  0.0-15.8 | 20g 0-0 150g 0-10 300g 0-67 500g 0-85 1000g 7-100 | all 65 mm at 300 g 0-45 (motor not counted 0-78) | N m at 39 mm 0.03-0.08
+       four sums at 300 g (strict sticky, strict as before, kind sticky, kind as before): 2 0 67 47; at 150 g 0 0 10 0
+  e steel wire, double corkscrew, 10 mm      at 3,5,9,15,21,31,39 mm: 0.0-0.2  0.0-0.1  0.0-0.0  2.6-5.9  2.8-6.9  2.5-8.2  1.0-15.6 | 20g 0-0 150g 0-12 300g 0-28 500g 0-50 1000g 7-87 | all 65 mm at 300 g 0-7 (motor not counted 0-45) | N m at 39 mm 0.04-0.09
+       four sums at 300 g (strict sticky, strict as before, kind sticky, kind as before): 2 0 28 2; at 150 g 0 0 12 0
+
+== damp sand: push one drill needs, N, middle soil: smallest to largest of the four sums. Then share of soils (%) in which it gets 40 mm in by itself, motor limit counted
+  a today                                    at 3,5,9,15,21,31,39 mm: 0.0-0.0  0.0-0.0  0.0-0.0  0.0-0.1  0.0-0.3  0.0-0.6  0.0-1.0 | 20g 10-90 150g 65-100 300g 83-100 500g 97-100 1000g 100-100 | all 65 mm at 300 g 55-97 (motor not counted 55-100) | N m at 39 mm 0.01-0.02
+       four sums at 300 g (strict sticky, strict as before, kind sticky, kind as before): 93 83 100 100; at 150 g 87 65 100 93
+  b printed corkscrew, 14 mm without core    at 3,5,9,15,21,31,39 mm: 0.0-0.0  0.0-0.0  0.0-0.0  0.0-0.0  0.0-0.0  0.0-0.2  0.0-0.4 | 20g 33-90 150g 82-100 300g 90-100 500g 90-100 1000g 90-100 | all 65 mm at 300 g 60-100 (motor not counted 60-100) | N m at 39 mm 0.01-0.03
+       four sums at 300 g (strict sticky, strict as before, kind sticky, kind as before): 90 97 92 100; at 150 g 83 82 92 100
+  c thin core, thread from the tip           at 3,5,9,15,21,31,39 mm: 0.0-0.0  0.0-0.0  0.0-0.0  0.0-0.0  0.0-0.1  0.0-0.2  0.0-0.3 | 20g 32-90 150g 83-100 300g 100-100 500g 100-100 1000g 100-100 | all 65 mm at 300 g 65-100 (motor not counted 65-100) | N m at 39 mm 0.01-0.01
+       four sums at 300 g (strict sticky, strict as before, kind sticky, kind as before): 100 100 100 100; at 150 g 95 83 100 100
+  d two cutting lips, open thread            at 3,5,9,15,21,31,39 mm: 0.0-0.1  0.0-0.1  0.0-0.2  0.0-0.2  0.0-0.3  0.0-0.4  0.0-0.5 | 20g 25-98 150g 83-100 300g 95-100 500g 100-100 1000g 100-100 | all 65 mm at 300 g 60-100 (motor not counted 60-100) | N m at 39 mm 0.01-0.02
+       four sums at 300 g (strict sticky, strict as before, kind sticky, kind as before): 100 95 100 100; at 150 g 93 83 100 100
+  e steel wire, double corkscrew, 10 mm      at 3,5,9,15,21,31,39 mm: 0.0-0.0  0.0-0.0  0.0-0.0  0.0-0.0  0.0-0.0  0.0-0.2  0.0-0.3 | 20g 40-92 150g 83-100 300g 100-100 500g 100-100 1000g 100-100 | all 65 mm at 300 g 65-100 (motor not counted 65-100) | N m at 39 mm 0.01-0.02
+       four sums at 300 g (strict sticky, strict as before, kind sticky, kind as before): 100 100 100 100; at 150 g 97 83 100 100

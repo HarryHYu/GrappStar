@@ -5,21 +5,21 @@ dart out37, 2.50 N, drill arm 102.6 mm
   test row: upright, 80 g            push along one drill 0.78 N at the start, 0.78 at 10 mm, 0.78 at 20 mm; drill 90 deg to the ground
   test row: upright, 150 g           push along one drill 1.47 N at the start, 1.47 at 10 mm, 1.47 at 20 mm; drill 90 deg to the ground
 share of soils (%) in which ONE printed drill passes 20 mm along itself: way 1 lowest to highest of four | way 2
-  dug bed              now, slack rope, arms down           0 to   0 |  30   with 90 s instead of 25 s: |  56
-  dug bed              rope steady 2 N                      0 to   8 |  78   with 90 s instead of 25 s: |  94
-  dug bed              sitting on the tail, slack rope      0 to   2 |  71   with 90 s instead of 25 s: |  90
-  dug bed              test row: upright, 80 g              0 to   0 |  60   with 90 s instead of 25 s: |  84
-  dug bed              test row: upright, 150 g             0 to   8 |  80   with 90 s instead of 25 s: |  95
-  settled moist soil   now, slack rope, arms down           0 to   0 |  21   with 90 s instead of 25 s: |  45
-  settled moist soil   rope steady 2 N                      0 to   0 |  47   with 90 s instead of 25 s: |  74
-  settled moist soil   sitting on the tail, slack rope      0 to   0 |  41   with 90 s instead of 25 s: |  68
-  settled moist soil   test row: upright, 80 g              0 to   0 |  35   with 90 s instead of 25 s: |  61
-  settled moist soil   test row: upright, 150 g             0 to   0 |  50   with 90 s instead of 25 s: |  76
-  dry hard soil        now, slack rope, arms down           0 to   0 |  15   with 90 s instead of 25 s: |  37
-  dry hard soil        rope steady 2 N                      0 to   0 |  22   with 90 s instead of 25 s: |  46
-  dry hard soil        sitting on the tail, slack rope      0 to   0 |  20   with 90 s instead of 25 s: |  44
-  dry hard soil        test row: upright, 80 g              0 to   0 |  20   with 90 s instead of 25 s: |  43
-  dry hard soil        test row: upright, 150 g             0 to   0 |  23   with 90 s instead of 25 s: |  47
+  dug bed              now, slack rope, arms down           0 to   0 |  60 in 25 s |  69 in 90 s   (13 times turning, as their sum has it: 30)
+  dug bed              rope steady 2 N                      0 to   8 |  95 in 25 s |  98 in 90 s   (13 times turning, as their sum has it: 78)
+  dug bed              sitting on the tail, slack rope      0 to   2 |  92 in 25 s |  95 in 90 s   (13 times turning, as their sum has it: 71)
+  dug bed              test row: upright, 80 g              0 to   0 |  86 in 25 s |  91 in 90 s   (13 times turning, as their sum has it: 60)
+  dug bed              test row: upright, 150 g             0 to   8 |  96 in 25 s |  98 in 90 s   (13 times turning, as their sum has it: 80)
+  settled moist soil   now, slack rope, arms down           0 to   0 |  48 in 25 s |  57 in 90 s   (13 times turning, as their sum has it: 21)
+  settled moist soil   rope steady 2 N                      0 to   0 |  77 in 25 s |  85 in 90 s   (13 times turning, as their sum has it: 47)
+  settled moist soil   sitting on the tail, slack rope      0 to   0 |  72 in 25 s |  79 in 90 s   (13 times turning, as their sum has it: 41)
+  settled moist soil   test row: upright, 80 g              0 to   0 |  65 in 25 s |  74 in 90 s   (13 times turning, as their sum has it: 35)
+  settled moist soil   test row: upright, 150 g             0 to   0 |  79 in 25 s |  86 in 90 s   (13 times turning, as their sum has it: 50)
+  dry hard soil        now, slack rope, arms down           0 to   0 |  40 in 25 s |  48 in 90 s   (13 times turning, as their sum has it: 15)
+  dry hard soil        rope steady 2 N                      0 to   0 |  50 in 25 s |  59 in 90 s   (13 times turning, as their sum has it: 22)
+  dry hard soil        sitting on the tail, slack rope      0 to   0 |  48 in 25 s |  56 in 90 s   (13 times turning, as their sum has it: 20)
+  dry hard soil        test row: upright, 80 g              0 to   0 |  46 in 25 s |  54 in 90 s   (13 times turning, as their sum has it: 20)
+  dry hard soil        test row: upright, 150 g             0 to   0 |  51 in 25 s |  59 in 90 s   (13 times turning, as their sum has it: 23)
 
 tipping back: pull 2.0 N with the arms on their stops (2.7 N at 40 deg)
    grip 0.4: the dart slides at 1.0 N -> slides before it tips

@@ -1,4 +1,4 @@
-// The sound of the film, off until somebody asks for it. The clips are computed (scene/tools/sound.py) and come as one plain script, app/sound.js, with the first tap.
+// The sound of the film, off until somebody asks for it. The clips are computed (scene/tools/sound.py, the shot in docs/media/src/sound.py) and come as one plain script, app/sound.js, with the first tap.
 import { clamp, smooth } from './site.js';
 
 // button: "Sound: off". Gives back a function that wants to know, for every picture, where the film is: { s, bang, dig, pull }

@@ -1,0 +1,34 @@
+/* story.html only */
+.p-story .top{padding-bottom:clamp(40px,6vw,80px)}
+.lineup{margin:0}.lineup img{width:100%;border-radius:4px}
+.lineup ol{display:grid;grid-template-columns:repeat(9,1fr);list-style:none;padding:0 .9%;margin:8px 0 0;text-align:center;font-weight:700}
+.lineup figcaption{margin-top:12px;color:var(--dim);font-size:15px}
+.told{list-style:none;margin:0;padding:0;display:grid;gap:clamp(48px,7vw,96px)}
+.told li{max-width:34em}
+.told h3{margin:6px 0 14px;font-size:clamp(23px,2.4vw,34px)}
+.told p+p{margin-top:.6em}
+.told .when{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
+.tag{font-size:14px;padding:2px 10px;border-radius:99px;border:1px solid var(--rule)}
+.tag.real,.tag.meas{background:var(--rope);border-color:var(--rope);color:var(--rope-ink);font-weight:700}
+.proof{font-size:14px}
+.told .inline{width:min(100%,420px);margin:0 0 6px}
+.stage{display:none}
+.story.live .stage{display:block;position:sticky;top:66px;z-index:4;background:var(--top) url(../media/grain.webp) 0 0/900px;padding:6px 0 10px;text-align:center}
+.story.live .inline{display:none}
+.story.live .told li{min-height:58vh}
+.view{position:relative;aspect-ratio:1;width:min(100%,34vh);margin:0 auto}
+.view img{position:absolute;inset:0;width:100%;opacity:0;transform:scale(.96);transition:opacity .45s var(--ease),transform .45s var(--ease)}
+.view img.on{opacity:1;transform:none}
+.stage .name{font:400 20px var(--display);margin:0 auto}
+.vers{display:flex;justify-content:center;margin:6px 0}
+.vers button{flex:1 1 0;max-width:44px;min-height:40px;padding:0;background:none;border:0;border-bottom:3px solid var(--rule);cursor:pointer;font-weight:500}
+.vers button[aria-pressed=true]{border-color:var(--rope);font-weight:700}
+.stage>.dim{display:none}
+@media(min-width:900px){
+  .story.live{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,4vw,64px);align-items:start}
+  .story.live .stage{order:2;top:90px;padding:0}
+  .story.live .view{width:min(100%,58vh)}
+  .story.live .stage>.dim{display:block;margin:6px auto;font-size:15px}
+  .story.live .told li{min-height:64vh}
+  .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:64px}
+}

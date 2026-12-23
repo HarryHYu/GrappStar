@@ -127,10 +127,10 @@ def track_solid(P):
 
 
 def runner_solid(P):
-    """43 mm of the real sled with its teeth. Prints on its long edge, like the sled (cut between two teeth: a sliver of a tooth would start in the air)."""
+    """43 mm of the real sled with its teeth. Prints on its long edge, like the sled (cut where no tooth and no bar of the lattice starts in the air: 46 to 48 is clean in Bambu Studio too, 40 was not)."""
     import launch_d54 as D
-    s = D.sled_solid(P) ^ box(40.0, 83.0, -60, 60, 0, 90)
-    return prim.tidy(s.translate((-40.0, 0, 0)))
+    s = D.sled_solid(P) ^ box(47.0, 90.0, -60, 60, 0, 90)
+    return prim.tidy(s.translate((-47.0, 0, 0)))
 
 
 R_TRACK, R_RUNNER = tf.Ry(-90), tf.mul(tf.Rz(0), tf.Rx(90))

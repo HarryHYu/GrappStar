@@ -213,7 +213,7 @@ def stage1():
         ("h", "Print"),
         ("t", _plate_rows(res, words), [43, 18, 55, 32, 26]),
         ("p", "Print 1a now, with the PLA profile you want to use for the big parts. 1b is the same test for the black PPA-CF: print it before the first real "
-              "PPA-CF part (dry the filament first: 70 C for 8 hours, or what the bag says; hardened nozzle). The parts of 1a and 1b can be mixed: the "
+              "PPA-CF part (dry the roll first, on the printer's own heatbed at 110 to 120 C for 12 hours under its cardboard box, turned over once with gloves; look first whether the spool can take that heat; never in the kitchen oven. Hardened nozzle, a thin coat of glue stick on the plate, door closed). The parts of 1a and 1b can be mixed: the "
               "machine has PPA-CF shafts in PLA holes."),
         ("imgs", [(img(p.name + ".jpg"), p.name) for p in plates], 150),
         ("h", "You need as well"),
@@ -311,7 +311,7 @@ def stage2():
     bl.append(("p", note))
     bl += [
         ("p", "Print 2a to 2d in PLA first. If everything fits and the test is passed, print 2e (the same parts in PPA-CF) and swap them in. "
-              f"2e: dry the filament first (70 C for 8 hours, or what the bag says). Take the {old_n} brass inserts out of the PLA cover for it: a screw half way in, the hot iron on the brass, pull the screw with pliers."),
+              f"2e: dry the roll first, on the printer's own heatbed at 110 to 120 C for 12 hours under its cardboard box, turned over once with gloves; look first whether the spool can take that heat; never in the kitchen oven. A thin coat of glue stick on the plate. Take the {old_n} brass inserts out of the PLA cover for it: a screw half way in, the hot iron on the brass, pull the screw with pliers."),
         ("imgs", [(img(p.name + ".jpg"), p.name) for p in plates[:3]], 174),
         ("imgs", [(img(p.name + ".jpg"), p.name) for p in plates[3:]], 116),
         ("h", "You need as well"),

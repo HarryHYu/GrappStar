@@ -3,7 +3,7 @@
   "1a_fit_test_PLA": {
    "material": "PLA",
    "time_h": 4.31,
-   "grams": 123.8,
+   "grams": 124.0,
    "infill": "100 %",
    "layer": "0.2 mm",
    "brim": true,
@@ -84,7 +84,7 @@
     {
      "name": "runner",
      "qty": 1,
-     "volume_mm3": 7379.3,
+     "volume_mm3": 7495.0,
      "model": [
       "runner"
      ]
@@ -93,8 +93,8 @@
   },
   "1b_fit_test_PPACF": {
    "material": "PPA-CF",
-   "time_h": 2.17,
-   "grams": 46.8,
+   "time_h": 2.18,
+   "grams": 46.9,
    "infill": "100 %",
    "layer": "0.2 mm",
    "brim": true,
@@ -135,7 +135,7 @@
     {
      "name": "runner",
      "qty": 1,
-     "volume_mm3": 7379.3,
+     "volume_mm3": 7495.0,
      "model": [
       "runner"
      ]

@@ -671,8 +671,8 @@ def sheet():
           ("t", rows, [16, 98, 19, 20, 19]),
           ("p", "**Print in the order of the first column**, not by the numbers in the names. **BOOK_1_launcher_by_hand** shows what to clean, check, build and test after every plate."),
           ("p", "**A yellow note that is fine:** \"launch_carriage has floating cantilever\". Any other note about a part that floats: do not print, send a photo of the screen."),
-          ("b", ["**Soft TPU:** not through the AMS, it is too soft: spool outside, main nozzle. The roll must be dry.",
-                 "**Black PPA-CF:** only with a **hardened** nozzle, it grinds soft ones away. Not through the AMS, it breaks in the tube: spool outside, main nozzle. Dry the roll first, keep door and lid closed. "
+          ("b", ["**Soft TPU:** spool outside, not in the AMS. The roll must be dry.",
+                 "**Black PPA-CF:** only with a **hardened** nozzle, it grinds soft ones away. Spool outside, not in the AMS. Dry the roll first (heatbed 110 to 120 C, 12 hours, never the kitchen oven), glue stick on the plate, door and lid closed. "
                  "Its note about brittle plastic is normal.",
                  f"Checked with Bambu Studio {next(iter(D.values())).get('program', '')}. **It says the file is from a newer version:** update it. Times are calculated, nothing is printed yet."])]
     with tempfile.TemporaryDirectory() as d:

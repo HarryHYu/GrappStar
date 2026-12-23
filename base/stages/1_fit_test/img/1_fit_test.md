@@ -9,7 +9,7 @@ This small print shows how exact your printer really prints, before the big part
 | 1a_fit_test_PLA.3mf | PLA | A = the small keys (x2); B = the block with a square lug; C = the bar with round and six sided holes; D = the small bar with three wide holes; E = the plug with a six sided end; F = a short piece of the sled with teeth; G = the three thin rings; H = the strap with a square hole; I = the short plug with a rib; J = a short piece of the rail | 0.2 mm, 100 % infill, no support, brim 5 mm | 4 h 20 min, 124 g |
 | 1b_fit_test_PPACF.3mf | PPA-CF | A = the small keys (x2); B = the plug with a six sided end; C = a short piece of the sled with teeth; D = the three thin rings; E = the short plug with a rib | 0.2 mm, 100 % infill, no support, brim 5 mm | 2 h 15 min, 47 g |
 
-Print 1a now, with the PLA profile you want to use for the big parts. 1b is the same test for the black PPA-CF: print it before the first real PPA-CF part (dry the filament first: 70 C for 8 hours, or what the bag says; hardened nozzle). The parts of 1a and 1b can be mixed: the machine has PPA-CF shafts in PLA holes.
+Print 1a now, with the PLA profile you want to use for the big parts. 1b is the same test for the black PPA-CF: print it before the first real PPA-CF part (dry the roll first, on the printer's own heatbed at 110 to 120 C for 12 hours under its cardboard box, turned over once with gloves; look first whether the spool can take that heat; never in the kitchen oven. Hardened nozzle, a thin coat of glue stick on the plate, door closed). The parts of 1a and 1b can be mixed: the machine has PPA-CF shafts in PLA holes.
 
 | ![](1a_fit_test_PLA.jpg "73 mm") | ![](1b_fit_test_PPACF.jpg "73 mm") |
 |---|---|

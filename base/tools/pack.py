@@ -77,7 +77,7 @@ SETTINGS = {
              "Nozzle 245 C, bed 70 C, glue stick on smooth PEI"],
     "PPA-CF": ["Hardened steel nozzle (0.4 or 0.6 mm), never a brass nozzle", "0.2 mm layers",
                _walls("PPA-CF"), _infill("PPA-CF"),
-               "Dry the filament first (80 C for 8 h or more) and print from a dry box",
+               "Dry the roll first (heatbed 110 to 120 C, 12 h, turned once; never the kitchen oven), glue stick on the plate, print from a dry box",
                "Enclosure closed, chamber heated if the printer can",
                "Nozzle 290 to 320 C, bed 100 to 110 C (check the spool label)",
                "Parts marked 100 % infill (the winch shaft, collar, drum, dog ring, gears, idler pin, finger, bushing): "
@@ -92,7 +92,7 @@ SETTINGS = {
 # the test stages' plates (tools.stages): everything solid, nothing with supports
 STAGE_SETTINGS = {
     "PLA": ["0.4 mm nozzle, 0.2 mm layers, 100 % infill, no supports", "Nozzle 220 C, bed 55 to 60 C, textured plate", "Brim 5 mm where the plate table says so"],
-    "PPA-CF": ["Hardened steel nozzle, never a brass one. 0.2 mm layers, 100 % infill, no supports", "Dry the filament first (80 C for 8 h or more) and print from a dry box",
+    "PPA-CF": ["Hardened steel nozzle, never a brass one. 0.2 mm layers, 100 % infill, no supports", "Dry the roll first (heatbed 110 to 120 C, 12 h, turned once; never the kitchen oven), glue stick on the plate, print from a dry box",
                "Enclosure closed", "Nozzle and bed temperature as on the spool label (about 300 C and 100 C)", "Brim 5 mm where the plate table says so"],
     "TPU": ["0.2 mm layers, 100 % infill, no supports", "Slowly, from an outside spool, not through the AMS", "Nozzle 220 to 230 C, bed 35 to 45 C"],
 }

@@ -4,7 +4,7 @@ One guide from parts to first mission: print, wire, flash, calibrate, test. Ever
 wiring step starts with the battery unplugged.
 
 
-Built 2026-12-24 09:19 Sydney time from commit `7ca427be`.
+Built 2026-12-24 09:49 Sydney time from commit `66a45a71`.
 
 
 How to use it: read section 1 and 2 first, then work through the "Order of work" list in section 1. Where a section
@@ -53,7 +53,7 @@ Look at the table above first: some of these files wait. All files in the folder
 
 **The best order for row 4 and 5 is not the order of the numbers.** By hand plate 1, then the soft bumpers, then by hand 6, 4, 3, 7, 5 and 2. So the winch works after the first night and the gears turn after 25 hours instead of 59. The big flat tile, which can wait, comes last. Two pages for every plate show what to clean, what to check, what to build and how to test it: [`BOOK_1_launcher_by_hand.pdf`](../../base/print_sets/BOOK_1_launcher_by_hand.pdf).
 
-**Weigh your rolls first:** the launcher needs about 4.3 kg of PLA. Too little? Only these four may be lighter: the two deck tiles and the two rails, with 6 walls and 30 % infill, pattern "cubic" (click the part under "Objects", then "Strength"). That saves about 0.4 kg and 7 hours. All the rest stays at 100 %. The launcher files are in [`base/print_sets/ready`](../../base/print_sets/ready), the books one folder higher: BOOK_1, then [`HOW_TO_BUILD_2_motor_side.pdf`](../../base/print_sets/HOW_TO_BUILD_2_motor_side.pdf), and [`BOOK_3_springs_and_shots.pdf`](../../base/print_sets/BOOK_3_springs_and_shots.pdf) for later. The dart's building steps in pictures: [`KEDGE_v37_build_in_pictures.pdf`](../../kedge/pack_v37/KEDGE_v37_build_in_pictures.pdf).
+**Weigh your rolls first:** the launcher needs about 4.3 kg of PLA. Too little? Say so in the chat before you start. Make nothing lighter by yourself: every part stays at 100 % (a newer sum of 24 December 2026 shows that a light deck tile without solid blocks is too weak). The launcher files are in [`base/print_sets/ready`](../../base/print_sets/ready), the books one folder higher: BOOK_1, then [`HOW_TO_BUILD_2_motor_side.pdf`](../../base/print_sets/HOW_TO_BUILD_2_motor_side.pdf), and [`BOOK_3_springs_and_shots.pdf`](../../base/print_sets/BOOK_3_springs_and_shots.pdf) for later. The dart's building steps in pictures: [`KEDGE_v37_build_in_pictures.pdf`](../../kedge/pack_v37/KEDGE_v37_build_in_pictures.pdf).
 
 **Too much at once?** The same launcher is in [`base/stages`](../../base/stages) in 24 smaller files, with a small fit test first (`1a_fit_test_PLA`, 4 h 15). If a hole or a gap comes out wrong on the first launcher plate, stop there and send a photo: one number changes all of them.
 
@@ -87,7 +87,7 @@ tube and the groove round it (the paperclip runs there). Trim the brim of both c
 
 ### 3. Not yet
 
-- No strong plastic (PPA-CF) for the big parts before the plain ones fit.
+- No strong plastic (PPA-CF) for the big parts before the plain ones fit. The first black print is one small piece of 44 minutes, after drying the roll for 12 hours: [the page about the black plastic](../next_version/faster_print/BLACK_PLASTIC.pdf). The strong black dart waits for the five measurements and for round 11.
 - The file "after motor photos" waits for the photos.
 - No springs before the launcher has passed its tests without them, and before the answer to the letter. Nothing is ever fired without the line tied on, except the dummy in BOOK_3.
 - An adult is there for the ten minute brake test and for every shot. The two test day cards (by hand, with the motor), the emergency card and the risk form in [`docs/safety`](../safety) are one page each: print them.
@@ -452,8 +452,11 @@ If the fit tests say that a gap is wrong, the number is changed in the design (o
 Material:
 
 - **PLA** for everything that is large and quiet, for the dummy parts and for every first try.
-- **PPA-CF** (black, with carbon) for what moves and carries load. Hardened steel nozzle, never a brass one. Dry the spool first, about 80 C for 8 hours, wet
-  filament prints weak. Use the Bambu PPA-CF profile for the temperatures. Fresh air in the room, a dust mask when you sand or trim it.
+- **PPA-CF** (black, with carbon) for what moves and carries load. Hardened steel nozzle, never a brass one (the X2D comes with a hardened one).
+  Main nozzle, spool outside, not through the AMS. Dry the spool first: on the printer's heatbed at 110 to 120 C for 12 hours, under its cardboard box, turned over after 6 hours
+  with gloves. Another brand: what its label says. Never in a kitchen oven. Wet filament prints weak. Wash the plate, then a thin coat of glue stick. Use the Bambu PPA-CF profile
+  only if the label says so, else Generic PPA-CF. Fresh air in the room, gloves and glasses when you take supports off, a dust mask when you sand or trim it.
+  The first black print is one small piece of 44 minutes: `docs/next_version/faster_print/BLACK_PLASTIC.md`.
 - **TPU** (soft) for the base's bumpers and fingers and for the dart's nose and clamps. Slowly, from a spool outside, not through the AMS.
 
 The order of the first prints is in "Start here" at the front of this guide.
@@ -534,7 +537,7 @@ Each stage has its own folder in `base/stages` with its 3MF files and its sheet.
 
 All stages together: PLA 4.4 kg in 116 h, PPA-CF 892 g in 36 h, TPU 51 g in 4 h.
 
-To save plastic: the deck, the rails and the side plates of stage 4 may be printed with 30 % infill and more walls. That saves 0.4 kg and 7 hours. The table with the settings is on page 2 of the sheet of stage 4. Everything else stays at 100 %.
+Every part stays at 100 % infill. The table with lighter settings on the sheet of stage 4 is an older sum: a newer one (24 December 2026) shows that a light deck tile without solid blocks is too weak. Too little plastic? Say so in the chat before you start.
 
 
 If one part breaks or gets lost: every part of the finished base alone, already lying the right way round, is in

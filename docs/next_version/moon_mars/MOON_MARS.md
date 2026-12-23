@@ -45,7 +45,7 @@
 | Plough 500 g, 20 cm deep | 150 / 150 (scaled from the measured 75) | 130 / 200 | **91 / 90** | 36 / 45 |
 | Same plough, only 10 cm deep | 25 / 27 | 33 / 60 | **19 / 24** | 8 / 12 |
 | Screw, 45 mm thread, 30 cm deep | 128 / 110 | 220 / 60 | **530 / 50** | 52 / 20 |
-| **Needed: 20 kg rover, dead wheels, soft 20 degree slope to sunk to the hubs** | 122 to 196 | 46 to 74 | **20 to 32** | 20 to 32 |
+| **Needed: 20 kg rover, freely rolling wheels (locked ones need more), soft 20 degree slope to sunk to the hubs** | 122 to 196 | 46 to 74 | **20 to 32** | 20 to 32 |
 
 ![Hold against need](img/hold.png)
 

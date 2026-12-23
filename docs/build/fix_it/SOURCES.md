@@ -321,26 +321,28 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `ps4y` | Answer: The settings were changed. Print the ready file | base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf page 1 | Never "Import geometry only": that throws the settings away. |
 |  |  | docs/build/src/04_printing.md:11 | \| Base \| none, on no plate \| |
 | `ps4n` | Answer: Print it again with less support | kedge/pack_v38/KEDGE_round10_run_sheet.pdf page 11 | "Don't support bridges" on: then the |
-| `pb1` | Question: Did you dry the roll just before printing? | docs/build/src/04_printing.md:19 | Dry the spool first, about 80 C for 8 hours |
-| `pb1e` | Answer: Dry the roll: about 80 °C for 8 hours | docs/build/src/04_printing.md:19 | Dry the spool first, about 80 C for 8 hours, wet |
+| `pb1` | Question: Did you dry the roll just before printing? | docs/build/src/04_printing.md:20 | on the printer's heatbed at 110 to 120 C for 12 hours |
+| `pb1e` | Answer: Dry the roll: 12 hours at 110 to 120 °C | docs/build/src/04_printing.md:20 | under its cardboard box, turned over after 6 hours |
+|  |  | docs/build/src/04_printing.md:21 | Never in a kitchen oven. Wet filament prints weak. |
+|  |  | docs/build/src/04_printing.md:21 | then a thin coat of glue stick |
 |  |  | base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf page 1 | Dry the roll first, keep door and lid closed. |
 | `pb2` | Question: Is the nozzle a hardened steel one, and the roll outside (not in the AMS)? | base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf page 1 | only with a hardened nozzle, it grinds soft ones away. Not through the AMS, it |
-| `pb2e` | Answer: Hardened nozzle, roll outside | docs/build/src/04_printing.md:19 | Hardened steel nozzle, never a brass one. |
+| `pb2e` | Answer: Hardened nozzle, roll outside | docs/build/src/04_printing.md:19 | Hardened steel nozzle, never a brass one (the X2D comes with a hardened one). |
 |  |  | base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf page 1 | breaks in the tube: spool outside, main nozzle |
-| `pb3` | Question: Only thin threads, and the layers hold together? | kedge/pack_v38/KEDGE_round10_run_sheet.pdf page 11 | Never printed PPA-CF before? Print one hinge cap alone first to check the settings. |
-| `pb3y` | Answer: Cut the threads off. Use the part | docs/build/src/04_printing.md:20 | a dust mask when you sand or trim it |
-| `pb3n` | Answer: Stop. Do not use it for a loaded part | docs/build/src/04_printing.md:20 | Use the Bambu PPA-CF profile for the temperatures. |
-|  |  | kedge/pack_v38/KEDGE_round10_run_sheet.pdf page 11 | Print one hinge cap alone first to check the settings. |
+| `pb3` | Question: Only thin threads, and the layers hold together? | docs/build/src/04_printing.md:23 | The first black print is one small piece of 44 minutes |
+| `pb3y` | Answer: Cut the threads off. Use the part | docs/build/src/04_printing.md:22 | a dust mask when you sand or trim it |
+| `pb3n` | Answer: Stop. Do not use it for a loaded part | docs/build/src/04_printing.md:22 | only if the label says so, else Generic PPA-CF |
+|  |  | docs/build/src/04_printing.md:23 | The first black print is one small piece of 44 minutes |
 | `pt1` | Question: Did it come through the AMS (the box that changes rolls)? | base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf page 1 | not through the AMS, it is too soft: spool outside, main nozzle |
 | `pt1e` | Answer: Roll outside, straight into the main nozzle | base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf page 1 | Soft TPU: not through the AMS, it is too soft: spool outside, main nozzle. |
-|  |  | docs/build/src/04_printing.md:21 | Slowly, from a spool outside, not through the AMS. |
+|  |  | docs/build/src/04_printing.md:24 | Slowly, from a spool outside, not through the AMS. |
 | `pt2` | Question: Squeeze a soft part flat. Is it round again at once, without a split? | base/print_sets/BOOK_1_launcher_by_hand.pdf page 6 | Round again at once. |
 | `pt3` | Answer: The part is good. Take the threads off | base/print_sets/BOOK_1_launcher_by_hand.pdf page 6 | Pull off thin strings. |
 | `pt4` | Answer: The plastic was wet or too cold | base/print_sets/BOOK_1_launcher_by_hand.pdf page 6 | dry the roll, print again |
 | `pw1` | Question: Is it much lighter than the sheet says? | base/print_sets/BOOK_1_launcher_by_hand.pdf page 4 | About 360 g. |
 |  |  | base/print_sets/BOOK_1_launcher_by_hand.pdf page 14 | 255 g, 10 g more or less. |
 | `pw1y` | Answer: The inside was not printed full | base/print_sets/BOOK_1_launcher_by_hand.pdf page 4 | not printed full. Stop. |
-|  |  | docs/build/START_HERE.md:39 | Only these four may be lighter |
+|  |  | docs/build/START_HERE.md:39 | Make nothing lighter by yourself: every part stays at 100 % |
 | `pw1n` | Answer: This is fine | base/print_sets/BOOK_1_launcher_by_hand.pdf page 14 | 255 g, 10 g more or less. |
 | `pi1` | Question: Put a cold insert on the ruler. Is it about 5 mm thick? | kedge/pack_v38/KEDGE_round10_run_sheet.pdf page 2 | FIRST hold one insert to a ruler. |
 |  |  | base/print_sets/BOOK_1_launcher_by_hand.pdf page 3 | About 5 mm wide: melt nothing in. |
@@ -1290,7 +1292,7 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | kedge/DART_PULLTEST.md:44 | \| Settled, moist garden soil \| 20 to 60 N \| 2 to 6 kg \| |
 |  |  | kedge/DART_PULLTEST.md:45 | \| Dry sand \| 3 to 14 N \| 0.3 to 1.4 kg \| |
 |  |  | kedge/DART_PULLTEST.md:46 | \| Damp sand \| 8 to 25 N \| 0.8 to 2.5 kg \| |
-| `gs2y` | Answer: This is what we expect. It is a good result | testkit/protocols/T2_pull_out.md:54 | 4 kg on PLA, 8 kg on the strong dart. Never more. |
+| `gs2y` | Answer: This is what we expect. It is a good result | testkit/protocols/T2_pull_out.md:55 | 4 kg on PLA, 8 kg on the strong dart. Never more. |
 |  |  | kedge/DART_PULLTEST.md:106 | set the reel's tension limit to about 80 percent of it |
 | `gs3_` | Answer: Much less than that | kedge/DART_PULLTEST.md:109 | check how deep the drills went (about 46 mm is all the way) |
 |  |  | testkit/protocols/T2_pull_out.md:26 | Pull slowly, half a kilo more each second |
@@ -1335,5 +1337,5 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `gr1` | Question: Is it caught at the rover: wheel, corner, or beside the launcher's nose? | docs/rover/MOUNTING_SHEET.pdf page 1 | Rope runs straight ahead, at most 30 degrees to the side. |
 | `gr1y` | Answer: Free it, then turn the rover | docs/rover/MOUNTING_SHEET.pdf page 1 | Rope isn't under a wheel. All wires go out to the back or right. |
 |  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:30 | Before you walk up: STOP, yellow plug out, sled seen at the FRONT. |
-| `gr2` | Answer: Free it by hand | testkit/protocols/T2_pull_out.md:55 | a frayed rope: photo, repair, start the count again |
+| `gr2` | Answer: Free it by hand | testkit/protocols/T2_pull_out.md:56 | a frayed rope: photo, repair, start the count again |
 |  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:16 | The rope lies straight, nobody stands on it or in a loop. |

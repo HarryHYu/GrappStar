@@ -115,7 +115,7 @@ for m_r in (5, 10):
     now = tip(m_r, 6.0, -WB/2, .55); new = tip(m_r, MR/1000, xl, h_low); s20 = tip(m_r, MR/1000, xl, h_low, 20); hi_ = tip(m_r, MR/1000, xl, .33)
     N["tip"][m_r] = dict(now=now, new=new, slope20=s20, stays_up=hi_)
     need = lambda ml: (m_r+ml)*G*(math.sin(math.radians(30))+.2*math.cos(math.radians(30)))
-    print(f"{m_r:2d} kg rover: today {now:.0f} N; new {new:.0f} N, uphill 20 deg {s20:.0f} N; if the barrel stays up {hi_:.0f} N. Two thirds of it: {new*2/3:.0f} N. Needed on 30 deg with dead wheels: today {need(6.6):.0f} N, new {need(MR/1000+.25):.0f} N")
+    print(f"{m_r:2d} kg rover: today {now:.0f} N; new {new:.0f} N, uphill 20 deg {s20:.0f} N; if the barrel stays up {hi_:.0f} N. Two thirds of it: {new*2/3:.0f} N. Needed on 30 deg with freely rolling wheels: today {need(6.6):.0f} N, new {need(MR/1000+.25):.0f} N")
     N["tip"][m_r].update(need_now=need(6.6), need_new=need(MR/1000+.25))
 p = (.25+m_sled)*v1; print(f"kick of the shot: {p:.2f} N s; a 5 kg rover rolls back at {p*math.cos(math.radians(UP_DEG))/(5+MR/1000):.2f} m/s, free wheels, {(p*math.cos(math.radians(UP_DEG))/(5+MR/1000))**2/(2*G*.05)*1000:.0f} mm at rolling drag 0.05")
 

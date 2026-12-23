@@ -253,10 +253,25 @@ def test_dart_against_plough_for_both_numbers(made):
     assert min(m["at_top"]) > 0 and m["zeros"] == [2, 0] and "more_n" not in m                       # limits and tries that never went in: no mean of them
     assert c["sand_dry"][1]["more_n"]["diff"] > 0 > c["sand_dry"][2]["more_n"]["diff"]
     text = A.report(R, rows, notes, up, [])[0]
-    for words in ("Number 2, up to 120 cm (the main question): ", "Number 1, before 5 cm: the dart holds more", "Number 2, up to 120 cm: the plough holds more", "What it means:", "What it does not mean:", "share the top place", "share the last place",
-                  "says nothing about the published plough", "One main question was chosen before the first pull"):
+    for words in ("Number 2, up to 120 cm (main question 1): ", "Number 2, up to 120 cm (main question 2): the plough holds more", "Number 1, before 5 cm: the dart holds more", "What it means:", "What it does not mean:", "share the top place", "share the last place",
+                  "says nothing about the published plough", "Two main questions were chosen before the first pull", "**Main question 2 has no answer yet:** dry sand, dart against light scoop."):
         assert words in text, words
-    assert text.count("(the main question)") == 1
+    assert text.count("(main question 1)") == 1 and text.count("(main question 2)") == 1 and "Main question 1 has no answer yet" not in text
+
+
+def test_the_second_main_question_dry_sand_with_the_scoop(tmp_path):
+    """Added on 24 December 2026, before the first pull. The first question stays, both have to be in the report."""
+    sand = lambda t: t.replace("loam_settled", "sand_dry")
+    dart, plough = [(0.6 + i / 50, 0.6 + i / 50, "nose_up", 40) for i in range(10)], [(0.5, 2 + i / 10, "moved_120", 1200) for i in range(10)]
+    scoop = [(0.1, 0.3 + i / 100, "moved_120", 1200) for i in range(10)]
+    R, text, notes = compared(tmp_path, HEAD2 + sand(lines("dart", dart) + lines("plough", plough) + lines("scoop", scoop)))
+    c = {q["other"]: q["numbers"][1]["winner"] for q in R["T2"]["compare"]}
+    assert not notes and c == {"plough": "other", "scoop": "dart"}
+    assert text.count("(main question 2)") == 2 and "Main question 2 has no answer" not in text
+    assert "Main question 1 has no answer yet:** settled moist soil, dart against printed plough" in text and "Dart against light scoop" in text
+    assert set(A.MAIN) == {("loam_settled", "low rope", "plough", 2), ("sand_dry", "low rope", "plough", 2), ("sand_dry", "low rope", "scoop", 2)}
+    for t in (read("README.md"), read("protocols", "T2_pull_out.md")):
+        assert "24 December 2026" in t and "whatever comes out" in t and "loose dry sand" in t
 
 
 def test_all_limits_share_the_top_and_all_misses_share_zero(tmp_path):

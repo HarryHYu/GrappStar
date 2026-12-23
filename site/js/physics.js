@@ -1,0 +1,181 @@
+// The project's own throw model, carried over line by line from base/physics (launcher.py, flight.py, payout.py)
+// with the launcher's present numbers (base/physics/d51.py). Checked against the Python version: see the note at the end.
+// Everything here is a calculation. No spring has been weighed and nothing has been fired yet.
+
+const G = 9.81, RHO = 1.20, PI = Math.PI;
+
+export const MODEL = {
+  dart: { mass: 0.2547, cda: 0.0026 },
+  line: { d: 0.001, lam: 0.0006, cdn: 1.2, cfa: 0.010 },
+  spring: { k: 125, f0: 7.0, mass: 0.05300129601155581, preload: 0.0238 },
+  stroke: 0.2409, sled: 0.1473, mu: 0.30,
+  pushW: 0.085, springW: 0.074, third: 0.065, shoe: [0.252, 0.209],
+  pivotH: 0.315, releaseU: 0.149, dartW: 0.085, guideU: -0.2, guideW: 0.085,
+  drum: { i: 1.763683959572249e-05, m: 0.0408, core: 0.020, width: 0.010, pitch2: 1.15e-6, rim: 0.0315, stored: 9 },
+  gain: 1.1226851851851851, hub: 0.0007506489375000001, muPad: 0.60, rFull: 0.027,
+};
+
+const lineRadius = left => {
+  const d = MODEL.drum;
+  return Math.sqrt(d.core ** 2 + Math.max(left, 0) * d.pitch2 / (PI * d.width));
+};
+const drumInertia = left => {
+  const d = MODEL.drum, r = lineRadius(left);
+  return d.i + 0.5 * MODEL.line.lam * left * (d.core ** 2 + r ** 2);
+};
+export const fingerDrag = pad => MODEL.muPad * pad * MODEL.drum.rim / MODEL.rFull;
+
+// what the line does to the dart while the springs push: a steady drag and the drum that has to spin up
+function strokeLoad(pad) {
+  const full = MODEL.drum.stored;
+  return {
+    force: (fingerDrag(pad) + 2 * MODEL.hub / MODEL.rFull) * MODEL.gain,
+    mass: drumInertia(full) / lineRadius(full) ** 2 * MODEL.gain,
+  };
+}
+
+// one shot from full draw: every spring is cut into 16 masses with stiff bits between, the sled and the dart ride on the rail
+export function launch({ springs = 3, pitch = 34, pad = 0.5, n = 16, dt = 1e-5 } = {}) {
+  const M = MODEL, sp = M.spring, S = M.stroke, th = pitch * PI / 180;
+  const e0 = sp.preload, eFull = e0 + S, load = strokeLoad(pad);
+  const force = x => (x > 0 ? sp.f0 + sp.k * x : 0), energy = x => sp.f0 * x + 0.5 * sp.k * x * x;
+  const resist = m => m * G * (Math.sin(th) + M.mu * Math.cos(th));
+  const springW = M.springW - (springs % 2 ? M.third / springs : 0), dw = Math.abs(M.pushW - springW);
+  const tilt = (F, x) => {                                  // the springs pull under the dart: the sled presses harder on its rail
+    const L = Math.max(0.03, M.shoe[0] + (M.shoe[1] - M.shoe[0]) * Math.min(Math.max(x / S, 0), 1));
+    return M.mu * 2 * F * dw / L;
+  };
+  const mNode = sp.mass / n, kEl = sp.k * n, extFull = eFull / n, kSolid = 200 * kEl, cEl = 0.04 * Math.sqrt(kEl * mNode);
+  const u = new Float64Array(n + 1), w = new Float64Array(n + 1), fs = new Float64Array(n + 1);
+  const kCord = 3e5, fFull = force(eFull), md = M.dart.mass, mc = M.sled;
+  let x = 0, v = 0, t = 0, aPeak = 0;
+  const trace = [];
+  while (x < S && t < 1) {
+    for (let i = 1; i <= n; i++) {
+      const ext = extFull - (u[i] - u[i - 1]);
+      fs[i] = (ext > 0 ? sp.f0 + kEl * ext : kSolid * ext) + cEl * (w[i - 1] - w[i]);
+    }
+    const cord = Math.max(0, fFull + kCord * (u[n] - x));
+    for (let i = 1; i <= n; i++) {
+      let f = fs[i] - (i < n ? fs[i + 1] : 0);
+      if (i === n) f -= cord;
+      w[i] += f / (i === n ? mNode / 2 : mNode) * dt;
+      u[i] += w[i] * dt;
+    }
+    const F = springs * cord;
+    const a = (F - resist(mc) - resist(md) - load.force - tilt(F, x)) / (mc + md + load.mass);
+    if (a > aPeak) aPeak = a;
+    v += a * dt; x += v * dt;
+    if (v < 0 && t > 1e-3) return { stalled: true, v: 0 };
+    if (Math.round(t / dt) % 200 === 0) trace.push([t, x, v]);
+    t += dt;
+  }
+  return { v, tStroke: t, energy: springs * (energy(eFull) - energy(e0)), aPeakG: aPeak / G, springLoad: springs * fFull, trace };
+}
+
+// the flight: the dart is a point with air drag, the line a chain of small weights that the free drum lets out
+export function fly({ v, pitch = 34, pad = 0.5, record = true } = {}) {
+  const M = MODEL, L = M.line, th = pitch * PI / 180, c = Math.cos(th), s = Math.sin(th);
+  const seg = 0.60, ea = 3000, brake = fingerDrag(pad), mb = L.lam * seg;
+  const ex = M.guideU * c - M.guideW * s, ez = M.pivotH + M.guideU * s + M.guideW * c;
+  const mx = M.releaseU * c - M.dartW * s, mz = M.pivotH + M.releaseU * s + M.dartW * c;
+  let X = [mx], Z = [mz], VX = [v * c], VZ = [v * s];                       // the last one is the dart
+  const d0 = Math.hypot(mx - ex, mz - ez), ux0 = (mx - ex) / d0, uz0 = (mz - ez) / d0;
+  let payRate = Math.max(0, VX[0] * ux0 + VZ[0] * uz0), l0 = d0, paid = d0, omega = payRate / lineRadius(M.drum.stored - d0);
+  const brakeTorque = brake * lineRadius(M.drum.stored), hub = 2 * M.hub;
+  const dt = Math.min(2e-4, 0.35 * Math.sqrt(mb / (ea / seg)));
+  let t = 0, apex = mz, landed = false, next = 0;
+  const path = [];
+  const snap = () => path.push({ t, x: X[X.length - 1], z: Z[Z.length - 1], line: [[ex, ez], ...X.map((q, i) => [q, Z[i]])] });
+  while (t < 6) {
+    if (record && t >= next) { snap(); next += 0.02; }
+    const n = X.length, FX = new Array(n).fill(0), FZ = new Array(n).fill(0);
+    let T0 = 0, px = ex, pz = ez, pvx = 0, pvz = 0, ux = 0, uz = 0, u0x = 0, u0z = 0;
+    for (let i = 0; i < n; i++) {
+      const dx = X[i] - px, dz = Z[i] - pz, len = Math.max(Math.hypot(dx, dz), 1e-6);
+      ux = dx / len; uz = dz / len;
+      if (i === 0) { u0x = ux; u0z = uz; pvx = payRate * ux; pvz = payRate * uz; }
+      const rest = i === 0 ? Math.max(l0, 1e-4) : seg, k = ea / rest;
+      let T = k * (len - rest);
+      if (T > 0) T += Math.sqrt(k * mb) * ((VX[i] - pvx) * ux + (VZ[i] - pvz) * uz); else T = 0;
+      if (T < 0) T = 0;
+      if (i === 0) T0 = T;
+      FX[i] -= T * ux; FZ[i] -= T * uz;
+      if (i > 0) { FX[i - 1] += T * ux; FZ[i - 1] += T * uz; }
+      const vmx = 0.5 * (VX[i] + pvx), vmz = 0.5 * (VZ[i] + pvz), vt = vmx * ux + vmz * uz;
+      const vnx = vmx - vt * ux, vnz = vmz - vt * uz, vn = Math.hypot(vnx, vnz), q = -0.5 * RHO * L.d * len;
+      const fx = q * (L.cdn * vn * vnx + PI * L.cfa * Math.abs(vt) * vt * ux), fz = q * (L.cdn * vn * vnz + PI * L.cfa * Math.abs(vt) * vt * uz);
+      FX[i] += 0.5 * fx; FZ[i] += 0.5 * fz;
+      if (i > 0) { FX[i - 1] += 0.5 * fx; FZ[i - 1] += 0.5 * fz; }
+      px = X[i]; pz = Z[i]; pvx = VX[i]; pvz = VZ[i];
+    }
+    const j = n - 1, sp = Math.hypot(VX[j], VZ[j]);
+    for (let i = 0; i < n; i++) FZ[i] -= (i === j ? M.dart.mass + 0.5 * mb : mb) * G;
+    FX[j] -= 0.5 * RHO * M.dart.cda * sp * VX[j]; FZ[j] -= 0.5 * RHO * M.dart.cda * sp * VZ[j];
+    for (let i = 0; i < n; i++) {
+      const m = i === j ? M.dart.mass + 0.5 * mb : mb;
+      VX[i] += FX[i] / m * dt; VZ[i] += FZ[i] / m * dt;
+      X[i] += VX[i] * dt; Z[i] += VZ[i] * dt;
+      if (i < j && Z[i] < 0) { Z[i] = 0; VX[i] = 0; VZ[i] = 0; }
+    }
+    // the drum
+    let dl = 0;
+    if (paid < M.drum.stored) {
+      const left = M.drum.stored - paid, r = lineRadius(left), drive = T0 / M.gain * r, res = brakeTorque + hub;
+      if (omega > 0 || drive > res) { omega = Math.max(0, omega + (drive - res) / drumInertia(left) * dt); dl = omega * r * dt; }
+    } else omega = 0;
+    paid += dl; l0 += dl; payRate = dl / dt;
+    if (l0 > 2 * seg) {                                                       // a new bit of line leaves the drum
+      const f = (l0 - seg) / l0, vx = payRate * u0x, vz = payRate * u0z;
+      const nx = ex + (X[0] - ex) * f, nz = ez + (Z[0] - ez) * f, nvx = vx + f * (VX[0] - vx), nvz = vz + f * (VZ[0] - vz);
+      X.unshift(nx); Z.unshift(nz); VX.unshift(nvx); VZ.unshift(nvz); l0 -= seg;
+    }
+    const k = X.length - 1;
+    if (Z[k] > apex) apex = Z[k];
+    t += dt;
+    if (Z[k] <= 0) { landed = true; break; }
+  }
+  if (record) snap();
+  const k = X.length - 1;
+  return { landed, range: X[k], time: t, apex, vEnd: Math.hypot(VX[k], VZ[k]), path };
+}
+
+export function shoot(o = {}) {
+  const a = launch(o), f = fly({ ...o, v: a.v });
+  return { ...a, ...f };
+}
+
+// pull on the line that moves a rover up a slope: weight along the slope, plus rolling drag, less what the wheels still do.
+// wheelsAlone = the steepest slope in degrees that the wheels manage without help, or null for wheels that do nothing.
+export function pullNeeded({ mass, slope, wheelsAlone = null, drag = 0.2, g = G }) {
+  const a = slope * PI / 180;
+  const net = wheelsAlone === null ? drag : -Math.tan(wheelsAlone * PI / 180);
+  return Math.max(0, mass * g * (Math.sin(a) + net * Math.cos(a)));
+}
+export function heaviest({ pull, slope, wheelsAlone = null, drag = 0.2, g = G }) {
+  const one = pullNeeded({ mass: 1, slope, wheelsAlone, drag, g });
+  return one > 1e-9 ? pull / one : Infinity;
+}
+
+// The rope leaves the launcher 55 cm above the ground, so it also pulls the rover over its front wheels. This is the pull
+// that lifts the rear wheels, straight ahead, nose uphill, dart 4 m away. Level plate 15 cm high, launcher in the middle
+// (docs/rover/ROVER_FIT.md). 0 = it falls over backward by itself. Lengths in metres from the front wheels' ground point. mass = rover and launcher together.
+export function tipsAt({ mass, slope = 0, base = 0.3, g = G }) {
+  const mid = -base / 2, M = 6.0, sl = Math.tan(slope * PI / 180), gl = Math.hypot(sl, 1), rope = [mid + 0.29838, 0.55328], far = Math.hypot(4, 0.02 - rope[1]);
+  const pull = [4 / far, (0.02 - rope[1]) / far], turn = (x, z, fx, fz) => x * fz - z * fx;
+  const weigh = edge => turn(mid - edge, 0.10, -sl / gl, -1 / gl) * Math.max(0, mass - M) + turn(mid + 0.01376 - edge, 0.28364, -sl / gl, -1 / gl) * M;
+  const own = weigh(0);
+  if (weigh(-base) >= 0) return 0;                          // so steep that it falls over backward by itself
+  return Math.max(0, -own * g / turn(rope[0], rope[1], pull[0], pull[1]));
+}
+
+// holding force of the present dart in N: best guess and likely range, from the project's soil sums of 23 December 2026
+// (a wedge of soil in front of two leaning drills, 200 random soils for each kind). None of them is measured.
+export const SOILS = {
+  loam: { name: 'Settled, moist garden soil', short: 'settled garden soil', lo: 20, hold: 38, hi: 60 },
+  bed:  { name: 'Freshly dug garden bed', short: 'a freshly dug bed', lo: 10, hold: 17, hi: 28 },
+  damp: { name: 'Damp sand', short: 'damp sand', lo: 8, hold: 14, hi: 25 },
+  sand: { name: 'Dry sand', short: 'dry sand', lo: 3, hold: 6, hi: 14 },
+  hard: { name: 'Hard dry ground, gravel', short: 'hard dry ground', lo: 0, hold: 0, hi: 0 },
+};
+export const PULL_STOP = 40, PULL_LIMIT = 50;

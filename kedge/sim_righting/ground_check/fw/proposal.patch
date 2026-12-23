@@ -1,0 +1,60 @@
+--- a/kedge_logic.h
++++ b/kedge_logic.h
+@@ -156,6 +156,10 @@
+   //   rightTries moves in all, then fault NOT_UPRIGHT. No attitude (BNO085 silent) or /auto?force=1: no righting,
+   //   anchored as it lies.
+   float rightedMaxDeg = 15, rightAcceptDeg = 20, rightInvDeg = 110, legOverDeg = 60, rollLevelDeg = 10;
++  // proposal (slopes): gravity alone cannot tell "belly down on a slope" from "leaning". The pods can: while they roll the dart the tilt falls to
++  // its lowest value (belly down, whatever the slope is), then the pods lift the tail and it grows again. So a roll also ends rollPastDeg past the
++  // lowest tilt, when that was under slopeMaxDeg, and that place counts as upright
++  float slopeMaxDeg = 42, rollPastDeg = 3;
+   // The leg slows down a lot while it lifts the dart (0.15 to 0.19 of its 0.21 N m): the study sim run with the motor's own
+   // speed and current at each battery voltage needs 7.8 s at 8.0 V, 10.8 s at 7.2 V and 15.8 s at 6.6 V, drawing 143 to
+   // 172 mA (at refV). So the time limit is 20 s and the stall line of this one move is 165 (real stall about 180).
+@@ -404,7 +408,7 @@
+   bool tailOn = false; uint32_t tailT = 0; float deployTilt0 = 0;       // v4.5: tail down again (D_AFTER), tilt when the pods started
+   int rocks = 0; float soilMa = -1; int guardHits = 0; bool guardOn = false; uint32_t guardT = 0; uint32_t millEndT = 0, millDurMs = 0;
+   // v4.3 righting: moves made (all, belly up, on a flank), pods left out by a pod roll, /auto?force=1, when the dart went over
+-  int rightN = 0, rightInv = 0, rightSide = 0; bool rollOut = false, forceAnchor = false; uint32_t overT = 0;
++  int rightN = 0, rightInv = 0, rightSide = 0; bool rollOut = false, forceAnchor = false; uint32_t overT = 0; float rollMin = 180; bool rollLevel = false;
+   float g0[3] = {0, 0, 0}; bool g0ok = false, moving = false, moveOn = false; uint32_t moveT = 0;   // anchor motion (ANCHORED)
+ 
+   // ---- orientation (BNO085 accelerometer while still)
+@@ -680,7 +684,7 @@
+     if (armed) { armed = false; ev("auto: disarmed first (the launch was not seen)"); }
+     stopAll(now); pairReset(now); fault = F_NONE; armed = false; warn = 0; drillsStalled = false;
+     millPause = milled = rocking = false; rocks = 0; soilMa = -1; guardHits = 0; guardOn = false;
+-    rightN = rightInv = rightSide = 0; forceAnchor = force;
++    rightN = rightInv = rightSide = 0; forceAnchor = force; rollLevel = false;
+     rollOut = !deployKnown || deployPos > 0.05f * tu.podsTravelMs;   // pods left out (a stopped anchor): folded before a righting move
+     seqStart = now; peakMa = 0;
+     if (!legFolded()) { startLegFold(now, "auto: leg to its fold stop first"); return nullptr; }   // the pods never deploy with the leg out
+@@ -744,7 +748,7 @@
+     if (forceAnchor) { startDeploy(now, "auto: forced, no righting: deploy with drills spinning"); return; }
+     if (!tiltKnown(now)) { startDeploy(now, "auto: attitude unknown, no righting: deploy + drills"); return; }
+     float tilt = tiltDeg();
+-    if (tilt < (rightN ? tu.rightAcceptDeg : tu.rightedMaxDeg)) {   // after a move the pods hold it: up to 20 deg is upright enough
++    if (tilt < (rightN ? tu.rightAcceptDeg : tu.rightedMaxDeg) || (rollLevel && tilt < rollMin + 3 * tu.rollPastDeg)) {   // after a move the pods hold it: up to 20 deg is upright enough
+       if (rightN) snprintf(b, sizeof b, "auto: upright after %d righting move%s (tilt %.0f deg), deploy", rightN, rightN > 1 ? "s" : "", tilt);
+       else snprintf(b, sizeof b, "auto: upright (tilt %.0f deg), deploy with drills spinning", tilt);
+       startDeploy(now, b); return;
+@@ -760,7 +764,7 @@
+     // belly up: the leg flips it end over end; on a flank: the pods roll it (every 4th flank move a leg flip, as the sim)
+     bool inv = tilt > tu.rightInvDeg, leg = inv || rightSide % 4 == 3;
+     if (inv) rightInv++; else rightSide++;
+-    rightN++; stopAll(now); seqT0 = now; pairReset(now); overT = 0;
++    rollMin = 180; rollLevel = false; rightN++; stopAll(now); seqT0 = now; pairReset(now); overT = 0;
+     if (leg) { seq = RT_LEG_OUT; drive(KICK, +1, tu.legOutMaxMs, now); }
+     else { seq = RT_PODS; drive(DEPLOY, +1, tu.rollMaxMs, now); }
+     snprintf(b, sizeof b, "righting %d: %s (tilt %.0f deg)", rightN, leg ? "leg flip" : "pods roll it, drills off", tilt); ev(b);
+@@ -1051,7 +1055,9 @@
+         }
+         break;
+       case RT_PODS:        // both pods out, drills off: the low pod rolls the dart onto its belly (sim pod roll)
+-        if ((tiltKnown(now) && tiltDeg() < tu.rollLevelDeg) || soloStalled(DEPLOY, now, tu.rollStallMs) || !dir[DEPLOY]) {
++        if (tiltKnown(now) && tiltDeg() < rollMin) rollMin = tiltDeg();
++        rollLevel = tiltKnown(now) && rollMin < tu.slopeMaxDeg && tiltDeg() > rollMin + tu.rollPastDeg;
++        if (rollLevel || (tiltKnown(now) && tiltDeg() < tu.rollLevelDeg) || soloStalled(DEPLOY, now, tu.rollStallMs) || !dir[DEPLOY]) {
+           drive(DEPLOY, 0, 0, now); rollOut = true;   // held where they are (the worm self-locks)
+           seq = RT_SETTLE; seqT0 = now; pairReset(now); ev("righting: pods stopped, settling");
+         }

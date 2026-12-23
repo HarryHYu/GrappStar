@@ -18,7 +18,7 @@ Inputs (repo files, read only)
     present dart v37:       kedge/out37/review/*.png, kedge/pack_v37/pictures, kedge/sim_righting/v37_check
     present launcher D59:   base/stages/*/img, base/out/d51/physics/d51_physics.json, base/out/d51/assembly.html
     old versions (stamped): kedge/out29..out36, render/out/table_a.png, kedge/pack_gs/renders
-Outputs: docs/report/fig/*, docs/report/GrappStar_Report.pdf.
+Outputs: docs/report/fig/*, docs/report/GrappStar_Report.pdf, docs/report/short/SHORT_REPORT.pdf.
 A missing input skips that figure (the PDF then says the picture is missing); nothing else stops the build.
 """
 import importlib.util
@@ -555,6 +555,9 @@ def main():
     guide = load_guide()
     ok = check_numbers()
     ok &= md_to_pdf(guide, "GrappStar_Report.md", "GrappStar_Report.pdf", "GrappStar engineering report")
+    sys.path.insert(0, os.path.join(HERE, "short"))
+    import make_short                                   # the four pages for a reader who has never seen a robot
+    ok &= make_short.build(draw="--pdf-only" not in sys.argv)
     if "--filming" in sys.argv:
         ok &= md_to_pdf(guide, "FILMING_PLAN.md", "FILMING_PLAN.pdf", "GrappStar filming plan")
     return 0 if ok else 1

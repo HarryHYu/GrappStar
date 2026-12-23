@@ -369,11 +369,11 @@ PLAIN = [("The numbers are used in the steps; the letters below only show where 
          ("Stages 1 to 4 are passed, and the final parts are in the machine: 2e, 3d and 4h, all in PPA-CF.", "The launcher works by hand and the motor has passed its own test. The strong black parts must be in before any spring goes on."),
          ("The winch and the hand crank from stage 3.", "The winch and the hand crank from part A."), ("the winch from stage 3", "the winch from part A"),
          ("Iron at about 220 C for PLA, 280 C for PPA-CF", "Iron at about 220 C for PLA, 280 C for the black parts"),
-         ("the small gear from stage 2", "the small gear from part A"), ("(as in stage 2)", "(as in part A)"), ("from stage 4", "from the first sheet"), ("Winch gear from stage 3", "Winch gear"),
-         ("as in stage 4", "as in the first sheet"),
-         ("did in stages 3 and 4", "did on the first sheet"), ("This stage joins", "This part joins"), ("In this stage only", "On this sheet only"), ("In this stage", "On this sheet"), ("This stage shows", "This part shows"),
+         ("the small gear from stage 2", "the small gear from part A"), ("(as in stage 2)", "(as in part A)"), ("from stage 4", "from BOOK_3"), ("Winch gear from stage 3", "Winch gear"),
+         ("goes back as in stage 4", "goes back as in BOOK_1"), ("as in stage 4", "as in BOOK_3"),
+         ("did in stages 3 and 4", "did in BOOK_1"), ("This stage joins", "This part joins"), ("In this stage only", "On this sheet only"), ("In this stage", "On this sheet"), ("This stage shows", "This part shows"),
          ("this stage works without the line", "this part works without the line"), ("from stage 2", "from part A"), ("Winch gear from stage 3", "Winch gear")]
-# these files are printed in another order than the stages: the big deck tile comes last (AFTER_EACH_PLATE), so step 3 needs a second stand
+# these files are printed in another order than the stages: the big deck tile comes last (tools/book_of_plates.py), so step 3 needs a second stand
 STAND = [("The big deck tile alone, without the small one, is your stand. Slide the foot of the right side plate (1, the one with the big SQUARE hole) back under the bridge on the tile until it stops, lower its front: "
           "the foot drops behind the low step. 1 screw at the front of the foot, and the plate stands by itself.",
           "The right side plate (1, the one with the big SQUARE hole) needs a stand: the big deck tile or two equal piles of heavy books. **Books:** the plate stands upright between the two piles. "
@@ -402,16 +402,13 @@ def _stage_md(name, title):
     return s
 
 
-GUIDES = [dict(out="HOW_TO_BUILD_1_by_hand.pdf", title="The launcher by hand crank: print it, build it, try it", foot="The launcher by hand crank", sets=("hand", "soft"),
-               about="This gets the launcher and its winch working with your hand on a crank: no motor, no wires. Every part is called by its name; the pictures show which is which.",
-               stages=((3, "3_winch_by_hand", "Part A: the winch"), (4, "4_launcher", "Part B: the launcher"))),
-          dict(out="HOW_TO_BUILD_2_motor_side.pdf", title="The motor side: print it, build it, try it", foot="The motor side", sets=("drive", "motor"),
+GUIDES = [dict(out="HOW_TO_BUILD_2_motor_side.pdf", title="The motor side: print it, build it, try it", foot="The motor side", sets=("drive", "motor"),
                about="Do this when the launcher works by hand. **The file with \"after motor photos\" in its name waits for the photos of your motor:** the new cover, the drive disc, the loose ring and the check sheet in it are still drawn from guesses. The rest can be printed at any time.",
                stages=((2, "2_motor", "Part A: the motor on the table"), (5, "5_all_together", "Part B: everything together")))]
 
 
 def howto():
-    """Two building sheets for the sets: which files, then the steps of the stages, all with names instead of plate codes."""
+    """The building sheet of the motor side (the launcher by hand has its own book, tools/book_of_plates.py): which files, then the steps of the stages, all with names instead of plate codes."""
     sys.path.insert(0, os.path.join(os.path.dirname(BASE), "docs", "build"))
     import make_guide as MG
     from cad.parts import hardware as HW
@@ -424,7 +421,7 @@ def howto():
     for g in GUIDES:
         n = [r for k in g["sets"] for r in res[k]]
         md = [f"# {g['title']}", "", g["about"], "", "**Print the files in the folder \"ready\":** they open in Bambu Studio with every setting inside. The sheet HOW_TO_OPEN_AND_PRINT shows how.", "",
-              "**Do not print in the order of this list!** The right order, and what to try after every plate, is on page 1 of AFTER_EACH_PLATE. \"Send\" and \"send a photo\" always mean: in the chat.", "",
+              "**The best order is 2, 4, 1, 3.** What to clean and try after every plate is on AFTER_EACH_PLATE_motor_side. \"Send\" and \"send a photo\" always mean: in the chat.", "",
               "| File | Plastic | Time | Weight |", "|---|---|---|---|"]
         for r in n:
             b = ready.get(r["file"], r)                       # what the real Bambu Studio says, else the old slicer
@@ -433,9 +430,9 @@ def howto():
         ns, ni = (sum(by[k][w] for k, *_ in g["stages"]) for w in ("screws", "inserts"))
         md += ["", f"Count first: **{ns} screws M3 x 8 and {ni} brass inserts** for this sheet. (The whole launcher with its motor side: {tot['screws']} screws, {tot['inserts'] - HW.COUPON_INSERTS} inserts.)", "",
                "Do not scale or turn anything. If one part comes out bad, print only that one again: delete the others in the slicer.", ""]
-        w = 74 if len(n) % 4 == 3 else 75                    # seven pictures: two on the first page, five on the second
-        for i in range(0, len(n), 2):
-            two = n[i:i + 2]
+        w, k = (55, 3) if len(n) == 5 else (75, 2)            # five pictures fit on the first page in rows of three
+        for i in range(0, len(n), k):
+            two = n[i:i + k]
             md += ["| " + " | ".join(f"![]({pic(r['file'])} \"{w} mm\")" for r in two) + " |", "|" + "---|" * len(two), "| " + " | ".join(r["file"].replace(".3mf", "") for r in two) + " |", ""]
         for _, name, title in g["stages"]:
             md += [_stage_md(name, title), ""]                    # its heading starts a new page

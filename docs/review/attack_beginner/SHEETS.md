@@ -1,5 +1,7 @@
 # The smallest set of sheets
 
+> **Done on 24 Dec 2026.** The set is a real folder now: [`docs/student`](../../student), made by `docs/build/make_student_set.py`. `AFTER_EACH_PLATE` (plates 1 to 8) and `HOW_TO_BUILD_1` became [`BOOK_1_launcher_by_hand.pdf`](../../../base/print_sets/BOOK_1_launcher_by_hand.pdf), 19 pages with a double page for each plate; the springs became `BOOK_3_springs_and_shots.pdf`. Below is the proposal as it was before.
+
 **Today: 34 PDFs with 231 pages lie in the building folders, and 99 more in the big guide** (MEASURED with pdfinfo, 24 Dec state). **To the first garden test the student needs 40.** Nothing has to be written again for that: only print these pages, in this order, in one folder.
 
 ## Envelope 1: until the winch, the launcher by hand and the plastic dart work, and the first garden test

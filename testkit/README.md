@@ -125,8 +125,6 @@ It writes `testkit/results/RESULTS.md`. Read "Look at these" first: there it nam
 - Raw files, films and soil sheets are kept and shown.
 - The text says what was not tested: other soils, slopes, rain, roots.
 
-More about it in `docs/competitions/PUBLISHING.md`.
-
 ## For whoever changes the kit
 
 Words: `protocols/*.md` above the mark. Columns: `schema.json`. Paper tables: `tools/make_sheets.py`. Phone page: `tools/enter_page.html` (frame and look), `enter_words.js` (steps and questions), `enter_sums.js` (the sums of `analyse.py`), `enter_app.js` (screens). `make_sheets.py` puts them into one file. Changed a sum in `analyse.py`? Change it in `enter_sums.js` too. The test finds every difference. Then:

@@ -1,6 +1,6 @@
 # Start here
 
-**Today: read only [`TODAY.pdf`](TODAY.pdf) and do what it says. This page is for looking things up.**
+**Today: read only [`TODAY.pdf`](TODAY.pdf) and do what it says. All sheets you need lie in one folder, [`docs/student`](../student). This page is for looking things up.**
 
 **Print no launcher part at the moment (rows 4 to 9 below, and the small fit test).** The ribs that hold the two steel one-way bearings were drawn for a slot 6 mm wide, the maker's table says 3 mm. New files are being made. When they are there, [`TODAY_2.pdf`](TODAY_2.pdf) starts the first big plate. The white card (row 3) and the dart's soft parts (row 2) can be printed now.
 
@@ -22,9 +22,9 @@ Rows 4 to 9 wait for the new files, see above. All files in the folder `ready` o
 | 8 | [`5_launcher_strong_parts_PPACF`](../../base/print_sets/ready/5_launcher_strong_parts_PPACF_with_brim.3mf) | PPA-CF | 0.46 kg | 21 h 45 | the loaded parts again in strong plastic, once the PLA ones fit and turn well. They go in **before the first spring** |
 | 9 | [`6_motor_strong_parts_PPACF`](../../base/print_sets/ready/6_motor_strong_parts_PPACF.3mf) | PPA-CF | 0.12 kg | 5 h 20 | **last, after the photos too**: the three parts on the wiper motor in strong plastic |
 
-**The best order for row 4 and 5 is not the order of the numbers.** By hand plate 1, then the soft bumpers, then by hand 6, 4, 3, 7, 5 and 2. So the winch works after the first night and the gears turn after 25 hours instead of 59. The big flat tile, which can wait, comes last. One page for every plate says what to clean, what to try with your fingers and what you can already build: [`AFTER_EACH_PLATE.pdf`](../../base/print_sets/AFTER_EACH_PLATE.pdf).
+**The best order for row 4 and 5 is not the order of the numbers.** By hand plate 1, then the soft bumpers, then by hand 6, 4, 3, 7, 5 and 2. So the winch works after the first night and the gears turn after 25 hours instead of 59. The big flat tile, which can wait, comes last. Two pages for every plate show what to clean, what to check, what to build and how to test it: [`BOOK_1_launcher_by_hand.pdf`](../../base/print_sets/BOOK_1_launcher_by_hand.pdf).
 
-**Weigh your rolls first:** the launcher needs about 4.3 kg of PLA. Too little? Only these four may be lighter: the two deck tiles and the two rails, with 6 walls and 30 % infill, pattern "cubic" (click the part under "Objects", then "Strength"). That saves about 0.4 kg and 7 hours. All the rest stays at 100 %. The launcher files are in [`base/print_sets/ready`](../../base/print_sets/ready), the two building sheets one folder higher: [`HOW_TO_BUILD_1_by_hand.pdf`](../../base/print_sets/HOW_TO_BUILD_1_by_hand.pdf) and [`HOW_TO_BUILD_2_motor_side.pdf`](../../base/print_sets/HOW_TO_BUILD_2_motor_side.pdf). The dart's building steps in pictures: [`KEDGE_v37_build_in_pictures.pdf`](../../kedge/pack_v37/KEDGE_v37_build_in_pictures.pdf).
+**Weigh your rolls first:** the launcher needs about 4.3 kg of PLA. Too little? Only these four may be lighter: the two deck tiles and the two rails, with 6 walls and 30 % infill, pattern "cubic" (click the part under "Objects", then "Strength"). That saves about 0.4 kg and 7 hours. All the rest stays at 100 %. The launcher files are in [`base/print_sets/ready`](../../base/print_sets/ready), the books one folder higher: BOOK_1, then [`HOW_TO_BUILD_2_motor_side.pdf`](../../base/print_sets/HOW_TO_BUILD_2_motor_side.pdf), and [`BOOK_3_springs_and_shots.pdf`](../../base/print_sets/BOOK_3_springs_and_shots.pdf) for later. The dart's building steps in pictures: [`KEDGE_v37_build_in_pictures.pdf`](../../kedge/pack_v37/KEDGE_v37_build_in_pictures.pdf).
 
 **Too much at once?** The same launcher is in [`base/stages`](../../base/stages) in 24 smaller files, with a small fit test first (`1a_fit_test_PLA`, 4 h 15). If a hole or a gap comes out wrong on the first launcher plate, stop there and send a photo: one number changes all of them.
 
@@ -60,7 +60,7 @@ tube and the groove round it (the paperclip runs there). Trim the brim of both c
 
 - No strong plastic (PPA-CF) for the big parts before the plain ones fit.
 - The file "after motor photos" waits for the photos.
-- No springs before the launcher has passed its tests without them, and before the answer to the letter. Nothing is ever fired without the line tied on, except the dummy on the first sheet.
+- No springs before the launcher has passed its tests without them, and before the answer to the letter. Nothing is ever fired without the line tied on, except the dummy in BOOK_3.
 - An adult is there for the ten minute brake test and for every shot. The test day card, the emergency card and the risk form in [`docs/safety`](../safety) are one page each: print them.
 - No pull with the winch on the rover before the tipping test ([`docs/rover/MOUNTING_SHEET.pdf`](../rover/MOUNTING_SHEET.pdf)): the rope pulls high up, and a light rover falls onto its nose.
 - Battery unplugged before you touch, add or move a wire. On the dart: the plug in the tail out, and never in together with the USB cable.
@@ -100,8 +100,9 @@ All the base's guesses: [`base/spec/ASSUMPTIONS.md`](../../base/spec/ASSUMPTIONS
 
 | What | Where |
 |---|---|
+| **Every sheet in the order of use**, five envelopes: open only number 1 | [`docs/student`](../student) |
 | Dart: print files, fit test sheet, building steps in pictures, run sheet (the same steps with all the details) | [`kedge/pack_v37`](../../kedge/pack_v37) |
-| Launcher: the clean set of print files and the two building sheets | [`base/print_sets`](../../base/print_sets) |
+| Launcher: the clean set of print files and the books | [`base/print_sets`](../../base/print_sets) |
 | Launcher: the same in 24 small files, one folder for each stage; a picture of every file: [`WHAT_IS_IN_EACH_FILE.pdf`](../../base/stages/WHAT_IS_IN_EACH_FILE.pdf) | [`base/stages`](../../base/stages) |
 | Wiring, with every wire's length and a picture of the pads | [`docs/build/ELECTRONICS_BUILD.pdf`](ELECTRONICS_BUILD.pdf) |
 | **Building it step by step in 3D**, dart and launcher, 69 steps, made for the phone next to you on the table | [open it](https://claude.ai/artifact/MuPtm1Wj6R8qgop6avRWrA) |

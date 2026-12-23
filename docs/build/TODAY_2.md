@@ -22,7 +22,7 @@ A sharp knife, the key for the small screws, 3 small screws (M3 x 8), vaseline, 
 
 ![The finished winch lifts a bottle. That is the goal of this week](today/winch_test.jpg)
 
-Let the plate get cold. Then open the book of the plates at plate 1: clean, check, build, test.
+Let the plate get cold. Then open `BOOK_1_launcher_by_hand` at page 4: clean, check, build, test.
 
 At the end you turn a crank and the drum turns along. Turn back, and the drum is free.
 

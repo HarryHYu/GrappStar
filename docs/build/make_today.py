@@ -53,7 +53,7 @@ def words():
               ("Put these on the table for tomorrow", None,
                ["A sharp knife, the key for the small screws, 3 small screws (M3 x 8), vaseline, a ruler, a bank card, the kitchen scale, and the two steel rings (47 mm wide, 20 mm hole)."]),
               ("Tomorrow: the winch in your hand", ("winch_test.jpg", "The finished winch lifts a bottle. That is the goal of this week"),
-               ["Let the plate get cold. Then open the book of the plates at plate 1: clean, check, build, test.", "At the end you turn a crank and the drum turns along. Turn back, and the drum is free."])],
+               ["Let the plate get cold. Then open `BOOK_1_launcher_by_hand` at page 4: clean, check, build, test.", "At the end you turn a crank and the drum turns along. Turn back, and the drum is free."])],
         done=["Plate is printing", "Tools on the table"],
         end=["**Then stop.** The next plate starts only when all checks of this one are ticked."],
         small="Time and weight are calculated. The pictures are made by a computer.")

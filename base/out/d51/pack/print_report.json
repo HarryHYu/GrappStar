@@ -1,5 +1,5 @@
 {
- "created": "2026-12-23 00:17",
+ "created": "2026-12-23 07:32",
  "bed": [
   256.0,
   256.0,
@@ -39,15 +39,15 @@
    "dims": [
     56.0,
     150.0,
-    224.3
+    224.45
    ],
-   "volume_cm3": 264.97,
-   "mass_g": 328.6,
-   "model_mass_g": 328.56,
+   "volume_cm3": 267.03,
+   "mass_g": 331.1,
+   "model_mass_g": 331.11,
    "walls": null,
    "infill": 1.0,
-   "time_h": 9.74,
-   "overhang_mm2": 882.7,
+   "time_h": 9.8,
+   "overhang_mm2": 377.3,
    "supports": "no (short bridges only, sliced and looked at)",
    "orientation": "Rotated: the part's -x axis points up.",
    "notes": "Front rail: the same channel with the two stop ears and the gate the springs hook onto; prints standing on its front end",
@@ -61,17 +61,17 @@
    "qty": 1,
    "dims": [
     215.88,
-    217.98,
+    218.49,
     42.8
    ],
-   "volume_cm3": 230.56,
-   "mass_g": 285.9,
-   "model_mass_g": 285.89,
+   "volume_cm3": 227.47,
+   "mass_g": 282.1,
+   "model_mass_g": 282.07,
    "walls": null,
    "infill": 1.0,
-   "time_h": 7.41,
-   "overhang_mm2": 128.0,
-   "supports": "no (short bridges only, sliced and looked at)",
+   "time_h": 7.32,
+   "overhang_mm2": 82.2,
+   "supports": "no",
    "orientation": "Rotated: the part's -y axis points up.",
    "notes": "Gear stand: three posts for the three equal gears, the tower for the index contact lever, 2 x M3 x 8 into the deck; prints lying on its front face, no support",
    "watertight": true,
@@ -87,13 +87,13 @@
     115.0,
     60.0
    ],
-   "volume_cm3": 187.95,
-   "mass_g": 233.1,
-   "model_mass_g": 233.06,
+   "volume_cm3": 187.29,
+   "mass_g": 232.2,
+   "model_mass_g": 232.24,
    "walls": null,
    "infill": 1.0,
-   "time_h": 6.22,
-   "overhang_mm2": 1986.6,
+   "time_h": 6.2,
+   "overhang_mm2": 2143.1,
    "supports": "no (short bridges only, sliced and looked at)",
    "orientation": "As modelled, bottom face on the bed.",
    "notes": "Main gear, one print on its big gear: 44T m2.5 from the motor unit, SW_INDEX cam, 30T m2.5 to the winch, hex socket for the main shaft; turns on the motor plate's stub",
@@ -110,12 +110,12 @@
     189.0,
     45.0
    ],
-   "volume_cm3": 180.9,
+   "volume_cm3": 180.85,
    "mass_g": 224.3,
-   "model_mass_g": 224.31,
+   "model_mass_g": 224.26,
    "walls": null,
    "infill": 1.0,
-   "time_h": 5.9,
+   "time_h": 5.89,
    "overhang_mm2": 93.6,
    "supports": "no",
    "orientation": "Rotated: the part's +y axis points up.",
@@ -133,13 +133,13 @@
     100.0,
     212.8
    ],
-   "volume_cm3": 175.65,
-   "mass_g": 217.8,
-   "model_mass_g": 217.81,
+   "volume_cm3": 175.49,
+   "mass_g": 217.6,
+   "model_mass_g": 217.6,
    "walls": null,
    "infill": 1.0,
-   "time_h": 6.9,
-   "overhang_mm2": 950.7,
+   "time_h": 6.89,
+   "overhang_mm2": 988.4,
    "supports": "no (short bridges only, sliced and looked at)",
    "orientation": "Rotated: the part's +x axis points up.",
    "notes": "Rear rail: a U channel with the sled's track; prints standing on its rear end, no support",
@@ -152,20 +152,20 @@
    "material": "PLA",
    "qty": 1,
    "dims": [
-    240.12,
-    238.74,
+    240.55,
+    241.46,
     22.0
    ],
-   "volume_cm3": 170.22,
-   "mass_g": 211.1,
-   "model_mass_g": 211.08,
+   "volume_cm3": 174.2,
+   "mass_g": 216.0,
+   "model_mass_g": 216.0,
    "walls": null,
    "infill": 1.0,
-   "time_h": 5.41,
+   "time_h": 5.53,
    "overhang_mm2": 61.2,
    "supports": "no",
    "orientation": "Rotated: the part's +y axis points up.",
-   "notes": "Left side plate of the launcher: its foot goes under the bridge on the deck and takes one M3 x 8 at the front; it holds the gears' bearings and both rail pieces (lugs and 3 x M3 x 8); prints lying on its flat inner face",
+   "notes": "Left side plate of the launcher: its foot goes under the bridge on the deck and takes one M3 x 8 at the front; it holds the gears' bearings and both rail pieces (lugs and 4 x M3 x 8); prints lying on its flat inner face",
    "watertight": true,
    "stl": "stl/launch_side_l.stl"
   },
@@ -175,20 +175,20 @@
    "material": "PLA",
    "qty": 1,
    "dims": [
-    238.74,
-    240.12,
+    241.46,
+    240.55,
     22.0
    ],
-   "volume_cm3": 158.88,
-   "mass_g": 197.0,
-   "model_mass_g": 197.01,
+   "volume_cm3": 162.78,
+   "mass_g": 201.8,
+   "model_mass_g": 201.85,
    "walls": null,
    "infill": 1.0,
-   "time_h": 5.06,
+   "time_h": 5.18,
    "overhang_mm2": 61.2,
    "supports": "no",
    "orientation": "Rotated: the part's -y axis points up.",
-   "notes": "Right side plate of the launcher: its foot goes under the bridge on the deck and takes one M3 x 8 at the front; it holds the gears' bearings and both rail pieces (lugs and 3 x M3 x 8); prints lying on its flat inner face",
+   "notes": "Right side plate of the launcher: its foot goes under the bridge on the deck and takes one M3 x 8 at the front; it holds the gears' bearings and both rail pieces (lugs and 4 x M3 x 8); prints lying on its flat inner face",
    "watertight": true,
    "stl": "stl/launch_side_r.stl"
   },
@@ -248,12 +248,12 @@
     124.89,
     82.0
    ],
-   "volume_cm3": 104.54,
-   "mass_g": 129.6,
-   "model_mass_g": 129.63,
+   "volume_cm3": 103.83,
+   "mass_g": 128.7,
+   "model_mass_g": 128.75,
    "walls": null,
    "infill": 1.0,
-   "time_h": 3.8,
+   "time_h": 3.77,
    "overhang_mm2": 1310.4,
    "supports": "no (short bridges only, sliced and looked at)",
    "orientation": "Rotated: the part's -x axis points up.",
@@ -285,22 +285,45 @@
    "stl": "stl/frame_ebay_lid.stl"
   },
   {
+   "name": "winch_idler_bar",
+   "subsystem": "winch",
+   "material": "PLA",
+   "qty": 1,
+   "dims": [
+    195.18,
+    109.03,
+    7.0
+   ],
+   "volume_cm3": 41.18,
+   "mass_g": 51.1,
+   "model_mass_g": 51.06,
+   "walls": null,
+   "infill": 1.0,
+   "time_h": 1.32,
+   "overhang_mm2": 0.0,
+   "supports": "no",
+   "orientation": "Rotated: the part's +y axis points up.",
+   "notes": "Bar over the ends of the three posts: holds them together, keeps the three gears on and the winch gear at the right distance; 2 x M3 x 8",
+   "watertight": true,
+   "stl": "stl/winch_idler_bar.stl"
+  },
+  {
    "name": "winch_idler_1",
    "subsystem": "winch",
    "material": "PLA",
    "qty": 1,
    "dims": [
     70.0,
-    69.67,
+    69.66,
     12.0
    ],
-   "volume_cm3": 35.16,
-   "mass_g": 43.6,
-   "model_mass_g": 43.6,
+   "volume_cm3": 34.92,
+   "mass_g": 43.3,
+   "model_mass_g": 43.3,
    "walls": null,
    "infill": 1.0,
-   "time_h": 1.17,
-   "overhang_mm2": 0.1,
+   "time_h": 1.16,
+   "overhang_mm2": 99.7,
    "supports": "no",
    "orientation": "As modelled, bottom face on the bed.",
    "notes": "One of three equal gears, 26 teeth, in a row between the main gear and the winch gear",
@@ -314,16 +337,16 @@
    "qty": 1,
    "dims": [
     70.0,
-    69.67,
+    69.66,
     12.0
    ],
-   "volume_cm3": 35.16,
-   "mass_g": 43.6,
-   "model_mass_g": 43.6,
+   "volume_cm3": 34.92,
+   "mass_g": 43.3,
+   "model_mass_g": 43.3,
    "walls": null,
    "infill": 1.0,
-   "time_h": 1.17,
-   "overhang_mm2": 0.1,
+   "time_h": 1.16,
+   "overhang_mm2": 99.7,
    "supports": "no",
    "orientation": "As modelled, bottom face on the bed.",
    "notes": "One of three equal gears, 26 teeth, in a row between the main gear and the winch gear",
@@ -337,44 +360,21 @@
    "qty": 1,
    "dims": [
     70.0,
-    69.67,
+    69.66,
     12.0
    ],
-   "volume_cm3": 35.16,
-   "mass_g": 43.6,
-   "model_mass_g": 43.6,
+   "volume_cm3": 34.92,
+   "mass_g": 43.3,
+   "model_mass_g": 43.3,
    "walls": null,
    "infill": 1.0,
-   "time_h": 1.17,
-   "overhang_mm2": 0.1,
+   "time_h": 1.16,
+   "overhang_mm2": 99.7,
    "supports": "no",
    "orientation": "As modelled, bottom face on the bed.",
    "notes": "One of three equal gears, 26 teeth, in a row between the main gear and the winch gear",
    "watertight": true,
    "stl": "stl/winch_idler_3.stl"
-  },
-  {
-   "name": "winch_idler_bar",
-   "subsystem": "winch",
-   "material": "PLA",
-   "qty": 1,
-   "dims": [
-    158.22,
-    53.13,
-    5.0
-   ],
-   "volume_cm3": 20.64,
-   "mass_g": 25.6,
-   "model_mass_g": 25.59,
-   "walls": null,
-   "infill": 1.0,
-   "time_h": 0.67,
-   "overhang_mm2": 0.0,
-   "supports": "no",
-   "orientation": "Rotated: the part's -y axis points up.",
-   "notes": "Bar over the ends of the three posts: holds them together and keeps the three gears on; two bits of filament keep it there",
-   "watertight": true,
-   "stl": "stl/winch_idler_bar.stl"
   },
   {
    "name": "launch_spacer_drive",
@@ -428,13 +428,13 @@
    "material": "PLA",
    "qty": 1,
    "dims": [
-    59.0,
+    57.5,
     37.8,
     8.0
    ],
-   "volume_cm3": 3.81,
-   "mass_g": 4.7,
-   "model_mass_g": 4.72,
+   "volume_cm3": 3.61,
+   "mass_g": 4.5,
+   "model_mass_g": 4.48,
    "walls": null,
    "infill": 1.0,
    "time_h": 0.17,
@@ -451,13 +451,13 @@
    "material": "PLA",
    "qty": 1,
    "dims": [
-    59.0,
+    57.5,
     37.8,
     8.0
    ],
-   "volume_cm3": 3.81,
-   "mass_g": 4.7,
-   "model_mass_g": 4.72,
+   "volume_cm3": 3.61,
+   "mass_g": 4.5,
+   "model_mass_g": 4.48,
    "walls": null,
    "infill": 1.0,
    "time_h": 0.17,
@@ -474,13 +474,13 @@
    "material": "PLA",
    "qty": 1,
    "dims": [
-    59.0,
+    57.5,
     37.8,
     8.0
    ],
-   "volume_cm3": 3.81,
-   "mass_g": 4.7,
-   "model_mass_g": 4.72,
+   "volume_cm3": 3.61,
+   "mass_g": 4.5,
+   "model_mass_g": 4.48,
    "walls": null,
    "infill": 1.0,
    "time_h": 0.17,
@@ -566,18 +566,18 @@
    "material": "PPA-CF",
    "qty": 1,
    "dims": [
-    104.98,
-    104.98,
+    104.99,
+    104.99,
     27.5
    ],
-   "volume_cm3": 124.56,
-   "mass_g": 155.7,
-   "model_mass_g": 155.7,
+   "volume_cm3": 123.77,
+   "mass_g": 154.7,
+   "model_mass_g": 154.72,
    "walls": null,
    "infill": 1.0,
-   "time_h": 7.11,
-   "overhang_mm2": 1.1,
-   "supports": "no",
+   "time_h": 7.07,
+   "overhang_mm2": 159.5,
+   "supports": "no (short bridges only, sliced and looked at)",
    "orientation": "Rotated: the part's -z axis points up.",
    "notes": "Big gear m2.5: 27 of 40 teeth for the rack and a full ring of 40 for the small gear; the one-way bearing sits in its back",
    "watertight": true,
@@ -616,13 +616,13 @@
     150.0,
     140.0
    ],
-   "volume_cm3": 61.6,
-   "mass_g": 77.0,
-   "model_mass_g": 77.0,
+   "volume_cm3": 61.47,
+   "mass_g": 76.8,
+   "model_mass_g": 76.84,
    "walls": null,
    "infill": 1.0,
    "time_h": 4.39,
-   "overhang_mm2": 224.9,
+   "overhang_mm2": 232.9,
    "supports": "no (short bridges only, sliced and looked at)",
    "orientation": "Rotated: the part's +x axis points up.",
    "notes": "Yoke: pushes the dart, carries the springs and the dart's half pipe, its lobes hit the bumpers; on the sled with a tongue and 4 x M3 x 8 from below; prints standing on its flat rear face",
@@ -637,15 +637,15 @@
    "dims": [
     34.0,
     33.99,
-    137.5
+    144.5
    ],
-   "volume_cm3": 55.91,
-   "mass_g": 69.9,
-   "model_mass_g": 69.89,
+   "volume_cm3": 57.59,
+   "mass_g": 72.0,
+   "model_mass_g": 71.98,
    "walls": null,
    "infill": 1.0,
-   "time_h": 4.06,
-   "overhang_mm2": 50.3,
+   "time_h": 4.2,
+   "overhang_mm2": 55.3,
    "supports": "no",
    "orientation": "Rotated: the part's -z axis points up.",
    "notes": "Winch shaft with a coarse screw on it; prints standing on its thick end with a brim, no support",
@@ -660,15 +660,15 @@
    "dims": [
     197.02,
     194.83,
-    43.0
+    42.4
    ],
-   "volume_cm3": 51.96,
-   "mass_g": 65.0,
-   "model_mass_g": 64.95,
+   "volume_cm3": 52.27,
+   "mass_g": 65.3,
+   "model_mass_g": 65.34,
    "walls": null,
    "infill": 1.0,
-   "time_h": 3.19,
-   "overhang_mm2": 2717.2,
+   "time_h": 3.2,
+   "overhang_mm2": 2867.1,
    "supports": "no (short bridges only, sliced and looked at)",
    "orientation": "Rotated: the part's +y axis points up.",
    "notes": "Sled: runs in the track, rack teeth underneath, round nose for the line in front; prints standing on its long side edge",
@@ -685,13 +685,13 @@
     48.0,
     106.5
    ],
-   "volume_cm3": 49.15,
-   "mass_g": 61.4,
-   "model_mass_g": 61.44,
+   "volume_cm3": 49.05,
+   "mass_g": 61.3,
+   "model_mass_g": 61.31,
    "walls": null,
    "infill": 1.0,
-   "time_h": 3.47,
-   "overhang_mm2": 2.5,
+   "time_h": 3.46,
+   "overhang_mm2": 39.1,
    "supports": "no",
    "orientation": "As modelled, bottom face on the bed.",
    "notes": "Launch sleeve: its hex cup sits loose on the main shaft (36 deg of play on purpose), its key drives the bearing in the drive gear, the hex at the far end takes the hand crank; prints standing on the cup",
@@ -706,18 +706,18 @@
    "dims": [
     60.0,
     60.0,
-    84.0
+    80.5
    ],
-   "volume_cm3": 44.84,
-   "mass_g": 56.1,
-   "model_mass_g": 56.06,
+   "volume_cm3": 43.73,
+   "mass_g": 54.7,
+   "model_mass_g": 54.67,
    "walls": null,
    "infill": 1.0,
-   "time_h": 3.07,
-   "overhang_mm2": 32.2,
+   "time_h": 2.99,
+   "overhang_mm2": 40.1,
    "supports": "no",
    "orientation": "As modelled, bottom face on the bed.",
-   "notes": "Fixed axle of the big gear: the square sits in the right side plate, a bit of filament keeps it in; prints standing on its flange",
+   "notes": "Fixed axle of the big gear: the square sits in the right side plate, two M3 x 8 through the flange hold it; prints standing on its flange",
    "watertight": true,
    "stl": "stl/launch_gear_stub.stl"
   },
@@ -768,6 +768,29 @@
    "stl": "stl/winch_drum.stl"
   },
   {
+   "name": "winch_gear",
+   "subsystem": "winch",
+   "material": "PPA-CF",
+   "qty": 1,
+   "dims": [
+    55.0,
+    55.0,
+    28.0
+   ],
+   "volume_cm3": 26.79,
+   "mass_g": 33.5,
+   "model_mass_g": 33.49,
+   "walls": null,
+   "infill": 1.0,
+   "time_h": 1.68,
+   "overhang_mm2": 100.8,
+   "supports": "no (short bridges only, sliced and looked at)",
+   "orientation": "Rotated: the part's -z axis points up.",
+   "notes": "Winch gear, 20 teeth, on the shaft's six sided end, one M3 x 8 through its hub; the hub runs in the bar over the posts",
+   "watertight": true,
+   "stl": "stl/winch_gear.stl"
+  },
+  {
    "name": "motor_shaft",
    "subsystem": "motor",
    "material": "PPA-CF",
@@ -789,29 +812,6 @@
    "notes": "Shaft d20 with its flange; prints on the flange",
    "watertight": true,
    "stl": "stl/motor_shaft.stl"
-  },
-  {
-   "name": "winch_gear",
-   "subsystem": "winch",
-   "material": "PPA-CF",
-   "qty": 1,
-   "dims": [
-    55.0,
-    55.0,
-    21.0
-   ],
-   "volume_cm3": 23.97,
-   "mass_g": 30.0,
-   "model_mass_g": 29.96,
-   "walls": null,
-   "infill": 1.0,
-   "time_h": 1.48,
-   "overhang_mm2": 17.4,
-   "supports": "no",
-   "orientation": "Rotated: the part's -z axis points up.",
-   "notes": "Winch gear, 20 teeth, on the shaft's six sided end; a bit of filament through its collar holds it",
-   "watertight": true,
-   "stl": "stl/winch_gear.stl"
   },
   {
    "name": "winch_collar",
@@ -843,17 +843,17 @@
    "qty": 1,
    "dims": [
     70.0,
-    69.68,
+    69.66,
     16.5
    ],
-   "volume_cm3": 21.7,
-   "mass_g": 27.1,
-   "model_mass_g": 27.13,
+   "volume_cm3": 21.39,
+   "mass_g": 26.7,
+   "model_mass_g": 26.73,
    "walls": null,
    "infill": 1.0,
-   "time_h": 1.32,
-   "overhang_mm2": 0.0,
-   "supports": "no",
+   "time_h": 1.3,
+   "overhang_mm2": 104.8,
+   "supports": "no (short bridges only, sliced and looked at)",
    "orientation": "Rotated: the part's -z axis points up.",
    "notes": "Small drive gear, 26 teeth, with the other one-way bearing",
    "watertight": true,
@@ -869,14 +869,14 @@
     45.0,
     28.0
    ],
-   "volume_cm3": 19.47,
-   "mass_g": 24.3,
-   "model_mass_g": 24.33,
+   "volume_cm3": 19.32,
+   "mass_g": 24.1,
+   "model_mass_g": 24.15,
    "walls": null,
    "infill": 1.0,
-   "time_h": 1.28,
-   "overhang_mm2": 67.7,
-   "supports": "no",
+   "time_h": 1.27,
+   "overhang_mm2": 128.8,
+   "supports": "no (short bridges only, sliced and looked at)",
    "orientation": "As modelled, bottom face on the bed.",
    "notes": "Pinion 16T m2.5, prints gear down; held by the filament pins",
    "watertight": true,
@@ -970,7 +970,7 @@
    "overhang_mm2": 7.5,
    "supports": "no",
    "orientation": "As modelled, bottom face on the bed.",
-   "notes": "Spring pin in the yoke, kept in by a bit of 1.75 filament right behind its thumb plate, both ends melted to a head",
+   "notes": "Spring pin in the yoke, one M3 x 8 from above keeps it in",
    "watertight": true,
    "stl": "stl/launch_pin_yoke_l.stl"
   },
@@ -993,7 +993,7 @@
    "overhang_mm2": 7.5,
    "supports": "no",
    "orientation": "As modelled, bottom face on the bed.",
-   "notes": "Spring pin in the front rail's gate, kept in by a bit of 1.75 filament right behind its thumb plate, both ends melted to a head",
+   "notes": "Spring pin in the front rail's gate, one M3 x 8 from above keeps it in",
    "watertight": true,
    "stl": "stl/launch_pin_gate_l.stl"
   },
@@ -1016,7 +1016,7 @@
    "overhang_mm2": 7.5,
    "supports": "no",
    "orientation": "As modelled, bottom face on the bed.",
-   "notes": "Spring pin in the yoke, kept in by a bit of 1.75 filament right behind its thumb plate, both ends melted to a head",
+   "notes": "Spring pin in the yoke, one M3 x 8 from above keeps it in",
    "watertight": true,
    "stl": "stl/launch_pin_yoke_r.stl"
   },
@@ -1039,7 +1039,7 @@
    "overhang_mm2": 7.5,
    "supports": "no",
    "orientation": "As modelled, bottom face on the bed.",
-   "notes": "Spring pin in the front rail's gate, kept in by a bit of 1.75 filament right behind its thumb plate, both ends melted to a head",
+   "notes": "Spring pin in the front rail's gate, one M3 x 8 from above keeps it in",
    "watertight": true,
    "stl": "stl/launch_pin_gate_r.stl"
   },
@@ -1049,20 +1049,20 @@
    "material": "TPU",
    "qty": 1,
    "dims": [
-    60.0,
+    63.0,
     28.0,
     23.0
    ],
-   "volume_cm3": 19.41,
-   "mass_g": 23.5,
-   "model_mass_g": 23.49,
+   "volume_cm3": 19.81,
+   "mass_g": 24.0,
+   "model_mass_g": 23.97,
    "walls": null,
    "infill": 1.0,
-   "time_h": 2.32,
-   "overhang_mm2": 101.6,
+   "time_h": 2.36,
+   "overhang_mm2": 187.6,
    "supports": "no (short bridges only, sliced and looked at)",
    "orientation": "As modelled, bottom face on the bed.",
-   "notes": "Bumper: two soft rings that stop the carriage; pushed onto the two pegs of the stop ear",
+   "notes": "Bumper: two soft rings that stop the carriage; its foot sits on the square peg of the stop ear, one M3 x 8 from outside holds it",
    "watertight": true,
    "stl": "stl/launch_bumper_l.stl"
   },
@@ -1072,20 +1072,20 @@
    "material": "TPU",
    "qty": 1,
    "dims": [
-    60.0,
+    63.0,
     28.0,
     23.0
    ],
-   "volume_cm3": 19.41,
-   "mass_g": 23.5,
-   "model_mass_g": 23.49,
+   "volume_cm3": 19.81,
+   "mass_g": 24.0,
+   "model_mass_g": 23.97,
    "walls": null,
    "infill": 1.0,
-   "time_h": 2.32,
-   "overhang_mm2": 101.6,
+   "time_h": 2.36,
+   "overhang_mm2": 187.6,
    "supports": "no (short bridges only, sliced and looked at)",
    "orientation": "As modelled, bottom face on the bed.",
-   "notes": "Bumper: two soft rings that stop the carriage; pushed onto the two pegs of the stop ear",
+   "notes": "Bumper: two soft rings that stop the carriage; its foot sits on the square peg of the stop ear, one M3 x 8 from outside holds it",
    "watertight": true,
    "stl": "stl/launch_bumper_r.stl"
   },
@@ -1099,16 +1099,16 @@
     35.51,
     9.0
    ],
-   "volume_cm3": 2.16,
+   "volume_cm3": 2.17,
    "mass_g": 2.6,
-   "model_mass_g": 2.62,
+   "model_mass_g": 2.63,
    "walls": null,
    "infill": 1.0,
    "time_h": 0.3,
-   "overhang_mm2": 73.7,
+   "overhang_mm2": 36.7,
    "supports": "no",
    "orientation": "Rotated: the part's +y axis points up.",
-   "notes": "Soft rubbing finger, the same print twice, pushed onto a peg on the winch frame: holds the collar back a little so that it screws along the shaft",
+   "notes": "Soft rubbing finger, the same print twice, one M3 x 8 through its foot into the winch frame: holds the collar back a little so that it screws along the shaft",
    "watertight": true,
    "stl": "stl/winch_finger_collar.stl"
   },
@@ -1122,16 +1122,16 @@
     35.51,
     9.0
    ],
-   "volume_cm3": 2.16,
+   "volume_cm3": 2.17,
    "mass_g": 2.6,
-   "model_mass_g": 2.62,
+   "model_mass_g": 2.63,
    "walls": null,
    "infill": 1.0,
    "time_h": 0.3,
-   "overhang_mm2": 73.7,
+   "overhang_mm2": 36.7,
    "supports": "no",
    "orientation": "Rotated: the part's +y axis points up.",
-   "notes": "Soft rubbing finger, the same print twice, pushed onto a peg on the winch frame: a light brake on the drum, so the line does not overrun",
+   "notes": "Soft rubbing finger, the same print twice, one M3 x 8 through its foot into the winch frame: a light brake on the drum, so the line does not overrun",
    "watertight": true,
    "stl": "stl/winch_finger_drum.stl"
   }
@@ -1202,7 +1202,7 @@
     {
      "name": "track",
      "qty": 1,
-     "volume_mm3": 14230.8,
+     "volume_mm3": 14110.8,
      "model": [
       "track"
      ]
@@ -1210,7 +1210,7 @@
     {
      "name": "runner",
      "qty": 1,
-     "volume_mm3": 7910.9,
+     "volume_mm3": 7379.3,
      "model": [
       "runner"
      ]
@@ -1229,8 +1229,8 @@
    ],
    "build_items": 9,
    "solo": false,
-   "mass_g": 123.1,
-   "time_h": 4.19,
+   "mass_g": 122.3,
+   "time_h": 4.11,
    "brim": true
   },
   {
@@ -1266,7 +1266,7 @@
     {
      "name": "runner",
      "qty": 1,
-     "volume_mm3": 7910.9,
+     "volume_mm3": 7379.3,
      "model": [
       "runner"
      ]
@@ -1280,8 +1280,8 @@
    ],
    "build_items": 4,
    "solo": false,
-   "mass_g": 45.8,
-   "time_h": 2.03,
+   "mass_g": 45.1,
+   "time_h": 1.96,
    "brim": true
   },
   {
@@ -1309,7 +1309,7 @@
     {
      "name": "motor_pinion",
      "qty": 1,
-     "volume_mm3": 19465.4,
+     "volume_mm3": 19317.0,
      "model": [
       "motor_pinion"
      ]
@@ -1358,8 +1358,8 @@
    ],
    "build_items": 7,
    "solo": false,
-   "mass_g": 145.2,
-   "time_h": 4.14,
+   "mass_g": 145.0,
+   "time_h": 4.13,
    "brim": false
   },
   {
@@ -1371,7 +1371,7 @@
     {
      "name": "motor_plate",
      "qty": 1,
-     "volume_mm3": 180895.2,
+     "volume_mm3": 180854.8,
      "model": [
       "motor_plate"
      ]
@@ -1484,7 +1484,7 @@
     {
      "name": "motor_pinion",
      "qty": 1,
-     "volume_mm3": 19465.4,
+     "volume_mm3": 19317.0,
      "model": [
       "motor_pinion"
      ]
@@ -1499,8 +1499,8 @@
    ],
    "build_items": 5,
    "solo": false,
-   "mass_g": 180.5,
-   "time_h": 6.85,
+   "mass_g": 180.4,
+   "time_h": 6.84,
    "brim": false
   },
   {
@@ -1512,7 +1512,7 @@
     {
      "name": "winch_frame",
      "qty": 1,
-     "volume_mm3": 104539.8,
+     "volume_mm3": 103828.0,
      "model": [
       "winch_frame"
      ]
@@ -1520,7 +1520,7 @@
     {
      "name": "hand_crank",
      "qty": 1,
-     "volume_mm3": 55284.4,
+     "volume_mm3": 55081.2,
      "model": [
       "hand_crank"
      ]
@@ -1532,8 +1532,8 @@
    ],
    "build_items": 2,
    "solo": false,
-   "mass_g": 200.9,
-   "time_h": 5.93,
+   "mass_g": 199.7,
+   "time_h": 5.92,
    "brim": false
   },
   {
@@ -1545,7 +1545,7 @@
     {
      "name": "winch_shaft",
      "qty": 1,
-     "volume_mm3": 55908.7,
+     "volume_mm3": 57585.7,
      "model": [
       "winch_shaft"
      ]
@@ -1583,8 +1583,8 @@
    ],
    "build_items": 4,
    "solo": false,
-   "mass_g": 148.5,
-   "time_h": 4.12,
+   "mass_g": 150.6,
+   "time_h": 4.2,
    "brim": true
   },
   {
@@ -1596,7 +1596,7 @@
     {
      "name": "soft_finger",
      "qty": 2,
-     "volume_mm3": 2164.6,
+     "volume_mm3": 2172.3,
      "model": [
       "winch_finger_drum",
       "winch_finger_collar"
@@ -1609,7 +1609,7 @@
    "build_items": 2,
    "solo": false,
    "mass_g": 5.4,
-   "time_h": 0.46,
+   "time_h": 0.48,
    "brim": false
   },
   {
@@ -1621,7 +1621,7 @@
     {
      "name": "winch_shaft",
      "qty": 1,
-     "volume_mm3": 55908.7,
+     "volume_mm3": 57585.7,
      "model": [
       "winch_shaft"
      ]
@@ -1653,7 +1653,7 @@
     {
      "name": "winch_gear",
      "qty": 1,
-     "volume_mm3": 23965.9,
+     "volume_mm3": 26793.8,
      "model": [
       "winch_gear"
      ]
@@ -1668,8 +1668,8 @@
    ],
    "build_items": 5,
    "solo": false,
-   "mass_g": 173.2,
-   "time_h": 6.62,
+   "mass_g": 178.7,
+   "time_h": 6.86,
    "brim": true
   },
   {
@@ -1705,7 +1705,7 @@
     {
      "name": "launch_rail_rear",
      "qty": 1,
-     "volume_mm3": 175654.3,
+     "volume_mm3": 175486.1,
      "model": [
       "launch_rail_rear"
      ]
@@ -1713,7 +1713,7 @@
     {
      "name": "launch_rail_front",
      "qty": 1,
-     "volume_mm3": 264968.5,
+     "volume_mm3": 267026.1,
      "model": [
       "launch_rail_front"
      ]
@@ -1725,8 +1725,8 @@
    ],
    "build_items": 2,
    "solo": false,
-   "mass_g": 557.1,
-   "time_h": 18.02,
+   "mass_g": 559.3,
+   "time_h": 18.07,
    "brim": true
   },
   {
@@ -1771,7 +1771,7 @@
     {
      "name": "safety_bar",
      "qty": 1,
-     "volume_mm3": 35016.3,
+     "volume_mm3": 31228.4,
      "model": [
       "safety_bar"
      ]
@@ -1779,7 +1779,7 @@
     {
      "name": "crank_extension",
      "qty": 1,
-     "volume_mm3": 21492.6,
+     "volume_mm3": 21338.8,
      "model": [
       "crank_extension"
      ]
@@ -1804,8 +1804,8 @@
    ],
    "build_items": 8,
    "solo": false,
-   "mass_g": 498.3,
-   "time_h": 10.8,
+   "mass_g": 493.4,
+   "time_h": 10.74,
    "brim": false
   },
   {
@@ -1817,7 +1817,7 @@
     {
      "name": "launch_side_l",
      "qty": 1,
-     "volume_mm3": 170223.9,
+     "volume_mm3": 174196.0,
      "model": [
       "launch_side_l"
      ]
@@ -1828,8 +1828,8 @@
    ],
    "build_items": 1,
    "solo": false,
-   "mass_g": 212.9,
-   "time_h": 4.73,
+   "mass_g": 217.8,
+   "time_h": 4.85,
    "brim": false
   },
   {
@@ -1841,7 +1841,7 @@
     {
      "name": "launch_side_r",
      "qty": 1,
-     "volume_mm3": 158877.4,
+     "volume_mm3": 162779.9,
      "model": [
       "launch_side_r"
      ]
@@ -1852,8 +1852,8 @@
    ],
    "build_items": 1,
    "solo": false,
-   "mass_g": 198.8,
-   "time_h": 4.48,
+   "mass_g": 203.6,
+   "time_h": 4.63,
    "brim": false
   },
   {
@@ -1865,7 +1865,7 @@
     {
      "name": "launch_carriage",
      "qty": 1,
-     "volume_mm3": 51961.9,
+     "volume_mm3": 52274.0,
      "model": [
       "launch_carriage"
      ]
@@ -1873,7 +1873,7 @@
     {
      "name": "launch_carriage_yoke",
      "qty": 1,
-     "volume_mm3": 61602.0,
+     "volume_mm3": 61473.3,
      "model": [
       "launch_carriage_yoke"
      ]
@@ -1881,7 +1881,7 @@
     {
      "name": "launch_big_gear",
      "qty": 1,
-     "volume_mm3": 124562.3,
+     "volume_mm3": 123774.1,
      "model": [
       "launch_big_gear"
      ]
@@ -1889,7 +1889,7 @@
     {
      "name": "launch_drive_gear",
      "qty": 1,
-     "volume_mm3": 21702.6,
+     "volume_mm3": 21385.7,
      "model": [
       "launch_drive_gear"
      ]
@@ -1897,7 +1897,7 @@
     {
      "name": "launch_sleeve",
      "qty": 1,
-     "volume_mm3": 49149.1,
+     "volume_mm3": 49049.3,
      "model": [
       "launch_sleeve"
      ]
@@ -1905,7 +1905,7 @@
     {
      "name": "launch_gear_stub",
      "qty": 1,
-     "volume_mm3": 44844.4,
+     "volume_mm3": 43732.7,
      "model": [
       "launch_gear_stub"
      ]
@@ -1913,7 +1913,7 @@
     {
      "name": "spring_pin",
      "qty": 4,
-     "volume_mm3": 2032.5,
+     "volume_mm3": 2031.8,
      "model": [
       "launch_pin_yoke_l",
       "launch_pin_yoke_r",
@@ -1933,8 +1933,8 @@
    ],
    "build_items": 10,
    "solo": false,
-   "mass_g": 458.7,
-   "time_h": 15.74,
+   "mass_g": 455.8,
+   "time_h": 15.58,
    "brim": true
   },
   {
@@ -1946,7 +1946,7 @@
     {
      "name": "bumper",
      "qty": 2,
-     "volume_mm3": 19414.7,
+     "volume_mm3": 19809.8,
      "model": [
       "launch_bumper_l",
       "launch_bumper_r"
@@ -1958,8 +1958,8 @@
    ],
    "build_items": 2,
    "solo": false,
-   "mass_g": 48.7,
-   "time_h": 3.83,
+   "mass_g": 49.7,
+   "time_h": 3.91,
    "brim": false
   },
   {
@@ -1971,7 +1971,7 @@
     {
      "name": "launch_carriage",
      "qty": 1,
-     "volume_mm3": 51961.9,
+     "volume_mm3": 52274.0,
      "model": [
       "launch_carriage"
      ]
@@ -1979,7 +1979,7 @@
     {
      "name": "launch_carriage_yoke",
      "qty": 1,
-     "volume_mm3": 61602.0,
+     "volume_mm3": 61473.3,
      "model": [
       "launch_carriage_yoke"
      ]
@@ -1987,7 +1987,7 @@
     {
      "name": "launch_big_gear",
      "qty": 1,
-     "volume_mm3": 124562.3,
+     "volume_mm3": 123774.1,
      "model": [
       "launch_big_gear"
      ]
@@ -1995,7 +1995,7 @@
     {
      "name": "launch_drive_gear",
      "qty": 1,
-     "volume_mm3": 21702.6,
+     "volume_mm3": 21385.7,
      "model": [
       "launch_drive_gear"
      ]
@@ -2003,7 +2003,7 @@
     {
      "name": "launch_sleeve",
      "qty": 1,
-     "volume_mm3": 49149.1,
+     "volume_mm3": 49049.3,
      "model": [
       "launch_sleeve"
      ]
@@ -2011,7 +2011,7 @@
     {
      "name": "launch_gear_stub",
      "qty": 1,
-     "volume_mm3": 44844.4,
+     "volume_mm3": 43732.7,
      "model": [
       "launch_gear_stub"
      ]
@@ -2019,7 +2019,7 @@
     {
      "name": "spring_pin",
      "qty": 4,
-     "volume_mm3": 2032.5,
+     "volume_mm3": 2031.8,
      "model": [
       "launch_pin_yoke_l",
       "launch_pin_yoke_r",
@@ -2039,8 +2039,8 @@
    ],
    "build_items": 10,
    "solo": false,
-   "mass_g": 443.9,
-   "time_h": 19.19,
+   "mass_g": 441.1,
+   "time_h": 19.0,
    "brim": true
   },
   {
@@ -2052,7 +2052,7 @@
     {
      "name": "winch_bracket",
      "qty": 1,
-     "volume_mm3": 230558.2,
+     "volume_mm3": 227473.6,
      "model": [
       "winch_bracket"
      ]
@@ -2063,8 +2063,8 @@
    ],
    "build_items": 1,
    "solo": false,
-   "mass_g": 288.2,
-   "time_h": 6.46,
+   "mass_g": 284.4,
+   "time_h": 6.33,
    "brim": false
   },
   {
@@ -2076,7 +2076,7 @@
     {
      "name": "winch_idler",
      "qty": 3,
-     "volume_mm3": 35159.8,
+     "volume_mm3": 34918.0,
      "model": [
       "winch_idler_1",
       "winch_idler_2",
@@ -2086,7 +2086,7 @@
     {
      "name": "winch_idler_bar",
      "qty": 1,
-     "volume_mm3": 20637.8,
+     "volume_mm3": 41180.4,
      "model": [
       "winch_idler_bar"
      ]
@@ -2094,7 +2094,7 @@
     {
      "name": "lever",
      "qty": 3,
-     "volume_mm3": 3806.4,
+     "volume_mm3": 3611.1,
      "model": [
       "launch_sw_home",
       "launch_sw_seated",
@@ -2118,8 +2118,8 @@
    ],
    "build_items": 8,
    "solo": false,
-   "mass_g": 173.7,
-   "time_h": 4.93,
+   "mass_g": 197.4,
+   "time_h": 5.43,
    "brim": false
   },
   {
@@ -2131,7 +2131,7 @@
     {
      "name": "drum_coupler",
      "qty": 1,
-     "volume_mm3": 187949.9,
+     "volume_mm3": 187291.7,
      "model": [
       "drum_coupler"
      ]
@@ -2151,8 +2151,8 @@
    ],
    "build_items": 2,
    "solo": false,
-   "mass_g": 291.1,
-   "time_h": 7.18,
+   "mass_g": 290.3,
+   "time_h": 7.16,
    "brim": false
   },
   {
@@ -2208,23 +2208,23 @@
  "warnings": [],
  "totals": {
   "PLA": {
-   "mass_g": 4376.4,
-   "filament_m": 1467.34,
-   "time_h": 114.52,
+   "mass_g": 4399.5,
+   "filament_m": 1475.08,
+   "time_h": 114.95,
    "count": 61,
    "plates": 17
   },
   "PPA-CF": {
-   "mass_g": 885.3,
-   "filament_m": 294.45,
-   "time_h": 36.26,
+   "mass_g": 887.2,
+   "filament_m": 295.08,
+   "time_h": 36.23,
    "count": 25,
    "plates": 5
   },
   "TPU": {
-   "mass_g": 54.1,
-   "filament_m": 18.59,
-   "time_h": 4.29,
+   "mass_g": 55.1,
+   "filament_m": 18.93,
+   "time_h": 4.39,
    "count": 4,
    "plates": 2
   }

@@ -45,37 +45,97 @@
   "hits": []
  },
  {
-  "move": "screw rail screw u -9 side 1",
+  "move": "screw rail screw u -24 side 1",
   "ok": true,
   "free_mm": 110.0,
   "then": ""
  },
  {
-  "move": "screw rail screw u -9 side -1",
+  "move": "screw rail screw u -24 side -1",
   "ok": true,
   "free_mm": 110.0,
   "then": ""
  },
  {
-  "move": "screw rail screw u 42.5 side 1",
+  "move": "screw rail screw u 6 side 1",
   "ok": true,
   "free_mm": 110.0,
   "then": ""
  },
  {
-  "move": "screw rail screw u 42.5 side -1",
+  "move": "screw rail screw u 6 side -1",
   "ok": true,
   "free_mm": 110.0,
   "then": ""
  },
  {
-  "move": "screw rail screw u 109 side 1",
+  "move": "screw rail screw u 62 side 1",
   "ok": true,
   "free_mm": 110.0,
   "then": ""
  },
  {
-  "move": "screw rail screw u 109 side -1",
+  "move": "screw rail screw u 62 side -1",
+  "ok": true,
+  "free_mm": 110.0,
+  "then": ""
+ },
+ {
+  "move": "screw rail screw u 90 side 1",
+  "ok": true,
+  "free_mm": 110.0,
+  "then": ""
+ },
+ {
+  "move": "screw rail screw u 90 side -1",
+  "ok": true,
+  "free_mm": 110.0,
+  "then": ""
+ },
+ {
+  "move": "screw gear axle flange +1",
+  "ok": true,
+  "free_mm": 110.0,
+  "then": ""
+ },
+ {
+  "move": "screw gear axle flange -1",
+  "ok": true,
+  "free_mm": 110.0,
+  "then": ""
+ },
+ {
+  "move": "screw bumper side +1",
+  "ok": true,
+  "free_mm": 110.0,
+  "then": ""
+ },
+ {
+  "move": "screw bumper side -1",
+  "ok": true,
+  "free_mm": 110.0,
+  "then": ""
+ },
+ {
+  "move": "screw spring pin yoke side +1",
+  "ok": true,
+  "free_mm": 110.0,
+  "then": ""
+ },
+ {
+  "move": "screw spring pin front rail side +1",
+  "ok": true,
+  "free_mm": 110.0,
+  "then": ""
+ },
+ {
+  "move": "screw spring pin yoke side -1",
+  "ok": true,
+  "free_mm": 110.0,
+  "then": ""
+ },
+ {
+  "move": "screw spring pin front rail side -1",
   "ok": true,
   "free_mm": 110.0,
   "then": ""
@@ -129,6 +189,36 @@
   "then": ""
  },
  {
+  "move": "screw winch gear hub",
+  "ok": true,
+  "free_mm": 110.0,
+  "then": ""
+ },
+ {
+  "move": "screw gear bar x -69",
+  "ok": true,
+  "free_mm": 110.0,
+  "then": ""
+ },
+ {
+  "move": "screw gear bar x -198",
+  "ok": true,
+  "free_mm": 110.0,
+  "then": ""
+ },
+ {
+  "move": "screw soft finger collar",
+  "ok": true,
+  "free_mm": 110.0,
+  "then": ""
+ },
+ {
+  "move": "screw soft finger drum",
+  "ok": true,
+  "free_mm": 110.0,
+  "then": ""
+ },
+ {
   "move": "screw box tab",
   "ok": true,
   "free_mm": 110.0,
@@ -149,7 +239,7 @@
  {
   "move": "screw gear stand x -110",
   "ok": true,
-  "free_mm": 86.7,
+  "free_mm": 86.6,
   "then": "winch_bracket"
  },
  {
@@ -161,7 +251,7 @@
  {
   "move": "screw motor foot x -63",
   "ok": true,
-  "free_mm": 93.6,
+  "free_mm": 93.5,
   "then": "motor_pinion"
  },
  {

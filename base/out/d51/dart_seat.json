@@ -10,17 +10,17 @@
   "ok": true
  },
  "down 0.1": {
-  "overlap_mm3": 71.27,
+  "overlap_mm3": 70.09,
   "must_touch": true,
   "ok": true
  },
  "left 0.4": {
-  "overlap_mm3": 90.21,
+  "overlap_mm3": 87.78,
   "must_touch": true,
   "ok": true
  },
  "right 0.4": {
-  "overlap_mm3": 62.86,
+  "overlap_mm3": 60.72,
   "must_touch": true,
   "ok": true
  },
@@ -35,7 +35,7 @@
   "ok": true
  },
  "mass": {
-  "dart_files_g": 254.3,
+  "dart_files_g": 255.1,
   "params_g": 254.7
  },
  "faults": []

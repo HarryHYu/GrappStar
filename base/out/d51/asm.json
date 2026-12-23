@@ -1,6 +1,6 @@
 {
  "version": 1,
- "created": "2026-12-23 00:17",
+ "created": "2026-12-23 07:31",
  "subsystems": [
   "frame",
   "motor",
@@ -631,7 +631,7 @@
      0.455545,
      0.890213,
      0.0,
-     -53.139075
+     -53.209785
     ],
     [
      0.0,
@@ -643,7 +643,7 @@
      0.890213,
      -0.455545,
      0.0,
-     -53.139075
+     -53.209785
     ],
     [
      0.0,
@@ -999,8 +999,8 @@
    "bought_ref": "",
    "printed": true,
    "infill": 1.0,
-   "volume_mm3": 19465.38,
-   "mass_g": 24.33,
+   "volume_mm3": 19317.02,
+   "mass_g": 24.15,
    "bbox": [
     [
      -22.5,
@@ -1132,8 +1132,8 @@
    "bought_ref": "5 x M3x8 screw; 5 x M3 heat-set insert",
    "printed": true,
    "infill": 1.0,
-   "volume_mm3": 180895.15,
-   "mass_g": 224.31,
+   "volume_mm3": 180854.8,
+   "mass_g": 224.26,
    "bbox": [
     [
      -114.0,
@@ -1159,7 +1159,7 @@
      0.455545,
      0.890213,
      0.0,
-     -53.139075
+     -53.209785
     ],
     [
      0.0,
@@ -1171,7 +1171,7 @@
      0.890213,
      -0.455545,
      0.0,
-     -53.139075
+     -53.209785
     ],
     [
      0.0,
@@ -1213,7 +1213,7 @@
      0.455545,
      0.890213,
      0.0,
-     -53.139075
+     -53.209785
     ],
     [
      0.0,
@@ -1225,7 +1225,7 @@
      0.890213,
      -0.455545,
      0.0,
-     -53.139075
+     -53.209785
     ],
     [
      0.0,
@@ -1427,8 +1427,8 @@
    "bought_ref": "",
    "printed": true,
    "infill": 1.0,
-   "volume_mm3": 187949.92,
-   "mass_g": 233.06,
+   "volume_mm3": 187291.73,
+   "mass_g": 232.24,
    "bbox": [
     [
      -57.5,
@@ -1559,13 +1559,13 @@
      0.087156,
      -0.0,
      0.996195,
-     47.523913
+     47.306024
     ],
     [
      0.996195,
      0.0,
      -0.087156,
-     4.087935
+     2.73086
     ],
     [
      0.0,
@@ -1581,12 +1581,12 @@
     ]
    ],
    "color": "#a9c8a2",
-   "notes": "Left side plate of the launcher: its foot goes under the bridge on the deck and takes one M3 x 8 at the front; it holds the gears' bearings and both rail pieces (lugs and 3 x M3 x 8); prints lying on its flat inner face",
-   "bought_ref": "4 x M3x8 screw; 1 x M3 heat-set insert",
+   "notes": "Left side plate of the launcher: its foot goes under the bridge on the deck and takes one M3 x 8 at the front; it holds the gears' bearings and both rail pieces (lugs and 4 x M3 x 8); prints lying on its flat inner face",
+   "bought_ref": "5 x M3x8 screw; 3 x M3 heat-set insert",
    "printed": true,
    "infill": 1.0,
-   "volume_mm3": 170223.87,
-   "mass_g": 211.08,
+   "volume_mm3": 174196.04,
+   "mass_g": 216.0,
    "bbox": [
     [
      -133.413,
@@ -1594,7 +1594,7 @@
      -163.632
     ],
     [
-     116.0,
+     120.999,
      50.0,
      62.999
     ]
@@ -1638,13 +1638,13 @@
      0.996195,
      -0.0,
      -0.087156,
-     4.087935
+     2.73086
     ],
     [
      0.087156,
      0.0,
      0.996195,
-     47.523913
+     47.306024
     ],
     [
      0.0,
@@ -1660,12 +1660,12 @@
     ]
    ],
    "color": "#a9c8a2",
-   "notes": "Right side plate of the launcher: its foot goes under the bridge on the deck and takes one M3 x 8 at the front; it holds the gears' bearings and both rail pieces (lugs and 3 x M3 x 8); prints lying on its flat inner face",
-   "bought_ref": "4 x M3x8 screw; 1 x M3 heat-set insert",
+   "notes": "Right side plate of the launcher: its foot goes under the bridge on the deck and takes one M3 x 8 at the front; it holds the gears' bearings and both rail pieces (lugs and 4 x M3 x 8); prints lying on its flat inner face",
+   "bought_ref": "5 x M3x8 screw; 3 x M3 heat-set insert",
    "printed": true,
    "infill": 1.0,
-   "volume_mm3": 158877.39,
-   "mass_g": 197.01,
+   "volume_mm3": 162779.86,
+   "mass_g": 201.85,
    "bbox": [
     [
      -133.413,
@@ -1673,7 +1673,7 @@
      -163.632
     ],
     [
-     116.0,
+     120.999,
      -28.0,
      62.999
     ]
@@ -1743,8 +1743,8 @@
    "bought_ref": "",
    "printed": true,
    "infill": 1.0,
-   "volume_mm3": 175654.27,
-   "mass_g": 217.81,
+   "volume_mm3": 175486.12,
+   "mass_g": 217.6,
    "bbox": [
     [
      -178.0,
@@ -1808,7 +1808,7 @@
      -1.0,
      0.0,
      0.0,
-     259.5
+     259.649994
     ],
     [
      0.0,
@@ -1822,8 +1822,8 @@
    "bought_ref": "",
    "printed": true,
    "infill": 1.0,
-   "volume_mm3": 264968.49,
-   "mass_g": 328.56,
+   "volume_mm3": 267026.06,
+   "mass_g": 331.11,
    "bbox": [
     [
      35.2,
@@ -1831,7 +1831,7 @@
      26.0
     ],
     [
-     259.5,
+     259.65,
      75.0,
      82.0
     ]
@@ -1849,7 +1849,7 @@
      1.0,
      0.0,
      0.0,
-     70.6
+     70.75
     ],
     [
      0.0,
@@ -1887,7 +1887,7 @@
      0.0,
      1.0,
      0.0,
-     21.5
+     21.200001
     ],
     [
      0.0,
@@ -1901,18 +1901,18 @@
    "bought_ref": "4 x M3x8 screw; 4 x M3 heat-set insert",
    "printed": true,
    "infill": 1.0,
-   "volume_mm3": 51961.93,
-   "mass_g": 64.95,
+   "volume_mm3": 52274.01,
+   "mass_g": 65.34,
    "bbox": [
     [
      -20.0,
-     -21.5,
-     47.6
+     -21.2,
+     47.7
     ],
     [
      253.0,
-     21.5,
-     62.3
+     21.2,
+     63.0
     ]
    ],
    "step": null
@@ -1928,7 +1928,7 @@
      1.0,
      0.0,
      0.0,
-     70.6
+     70.75
     ],
     [
      0.0,
@@ -1980,8 +1980,8 @@
    "bought_ref": "",
    "printed": true,
    "infill": 1.0,
-   "volume_mm3": 61601.99,
-   "mass_g": 77.0,
+   "volume_mm3": 61473.34,
+   "mass_g": 76.84,
    "bbox": [
     [
      -15.0,
@@ -2059,17 +2059,17 @@
    "bought_ref": "",
    "printed": true,
    "infill": 1.0,
-   "volume_mm3": 124562.29,
-   "mass_g": 155.7,
+   "volume_mm3": 123774.12,
+   "mass_g": 154.72,
    "bbox": [
     [
-     -52.492,
-     -52.492,
+     -52.493,
+     -52.493,
      -9.0
     ],
     [
-     52.492,
-     52.492,
+     52.493,
+     52.493,
      18.5
     ]
    ],
@@ -2138,17 +2138,17 @@
    "bought_ref": "",
    "printed": true,
    "infill": 1.0,
-   "volume_mm3": 21702.63,
-   "mass_g": 27.13,
+   "volume_mm3": 21385.72,
+   "mass_g": 26.73,
    "bbox": [
     [
      -35.0,
-     -34.838,
+     -34.83,
      2.0
     ],
     [
      35.0,
-     34.838,
+     34.83,
      18.5
     ]
    ],
@@ -2322,11 +2322,11 @@
    ],
    "color": "#3a3f45",
    "notes": "Launch sleeve: its hex cup sits loose on the main shaft (36 deg of play on purpose), its key drives the bearing in the drive gear, the hex at the far end takes the hand crank; prints standing on the cup",
-   "bought_ref": "",
+   "bought_ref": "2 x M3x8 screw",
    "printed": true,
    "infill": 1.0,
-   "volume_mm3": 49149.12,
-   "mass_g": 61.44,
+   "volume_mm3": 49049.3,
+   "mass_g": 61.31,
    "bbox": [
     [
      -24.0,
@@ -2352,7 +2352,7 @@
      1.0,
      0.0,
      0.0,
-     82.6
+     82.75
     ],
     [
      0.0,
@@ -2400,12 +2400,12 @@
     ]
    ],
    "color": "#3a3f45",
-   "notes": "Fixed axle of the big gear: the square sits in the right side plate, a bit of filament keeps it in; prints standing on its flange",
-   "bought_ref": "",
+   "notes": "Fixed axle of the big gear: the square sits in the right side plate, two M3 x 8 through the flange hold it; prints standing on its flange",
+   "bought_ref": "2 x M3x8 screw",
    "printed": true,
    "infill": 1.0,
-   "volume_mm3": 44844.43,
-   "mass_g": 56.06,
+   "volume_mm3": 43732.73,
+   "mass_g": 54.67,
    "bbox": [
     [
      -30.0,
@@ -2415,7 +2415,7 @@
     [
      30.0,
      30.0,
-     44.0
+     40.5
     ]
    ],
    "step": null
@@ -2510,7 +2510,7 @@
      1.0,
      0.0,
      0.0,
-     82.6
+     82.75
     ],
     [
      0.0,
@@ -2747,7 +2747,7 @@
      -1.0,
      -0.0,
      0.0,
-     130.6
+     130.75
     ],
     [
      0.0,
@@ -2773,7 +2773,7 @@
      1.0,
      0.0,
      0.0,
-     -30.0
+     -31.5
     ],
     [
      0.0,
@@ -2795,12 +2795,12 @@
     ]
    ],
    "color": "#404040",
-   "notes": "Bumper: two soft rings that stop the carriage; pushed onto the two pegs of the stop ear",
-   "bought_ref": "",
+   "notes": "Bumper: two soft rings that stop the carriage; its foot sits on the square peg of the stop ear, one M3 x 8 from outside holds it",
+   "bought_ref": "1 x M3x8 screw",
    "printed": true,
    "infill": 1.0,
-   "volume_mm3": 19414.71,
-   "mass_g": 23.49,
+   "volume_mm3": 19809.85,
+   "mass_g": 23.97,
    "bbox": [
     [
      0.0,
@@ -2808,7 +2808,7 @@
      39.5
     ],
     [
-     60.0,
+     63.0,
      14.0,
      62.5
     ]
@@ -2826,7 +2826,7 @@
      1.0,
      0.0,
      0.0,
-     63.1
+     63.25
     ],
     [
      0.0,
@@ -2874,11 +2874,11 @@
     ]
    ],
    "color": "#c03030",
-   "notes": "Spring pin in the yoke, kept in by a bit of 1.75 filament right behind its thumb plate, both ends melted to a head",
-   "bought_ref": "",
+   "notes": "Spring pin in the yoke, one M3 x 8 from above keeps it in",
+   "bought_ref": "1 x M3x8 screw",
    "printed": true,
    "infill": 1.0,
-   "volume_mm3": 2032.49,
+   "volume_mm3": 2031.79,
    "mass_g": 2.54,
    "bbox": [
     [
@@ -2905,7 +2905,7 @@
      1.0,
      0.0,
      0.0,
-     252.0
+     252.15
     ],
     [
      0.0,
@@ -2953,11 +2953,11 @@
     ]
    ],
    "color": "#c03030",
-   "notes": "Spring pin in the front rail's gate, kept in by a bit of 1.75 filament right behind its thumb plate, both ends melted to a head",
-   "bought_ref": "",
+   "notes": "Spring pin in the front rail's gate, one M3 x 8 from above keeps it in",
+   "bought_ref": "1 x M3x8 screw",
    "printed": true,
    "infill": 1.0,
-   "volume_mm3": 2032.49,
+   "volume_mm3": 2031.79,
    "mass_g": 2.54,
    "bbox": [
     [
@@ -2984,7 +2984,7 @@
      -1.0,
      -0.0,
      0.0,
-     130.6
+     130.75
     ],
     [
      0.0,
@@ -3010,7 +3010,7 @@
      1.0,
      0.0,
      0.0,
-     -30.0
+     -31.5
     ],
     [
      0.0,
@@ -3032,12 +3032,12 @@
     ]
    ],
    "color": "#404040",
-   "notes": "Bumper: two soft rings that stop the carriage; pushed onto the two pegs of the stop ear",
-   "bought_ref": "",
+   "notes": "Bumper: two soft rings that stop the carriage; its foot sits on the square peg of the stop ear, one M3 x 8 from outside holds it",
+   "bought_ref": "1 x M3x8 screw",
    "printed": true,
    "infill": 1.0,
-   "volume_mm3": 19414.71,
-   "mass_g": 23.49,
+   "volume_mm3": 19809.85,
+   "mass_g": 23.97,
    "bbox": [
     [
      0.0,
@@ -3045,7 +3045,7 @@
      39.5
     ],
     [
-     60.0,
+     63.0,
      14.0,
      62.5
     ]
@@ -3063,7 +3063,7 @@
      -1.0,
      -0.0,
      0.0,
-     63.1
+     63.25
     ],
     [
      0.0,
@@ -3111,11 +3111,11 @@
     ]
    ],
    "color": "#c03030",
-   "notes": "Spring pin in the yoke, kept in by a bit of 1.75 filament right behind its thumb plate, both ends melted to a head",
-   "bought_ref": "",
+   "notes": "Spring pin in the yoke, one M3 x 8 from above keeps it in",
+   "bought_ref": "1 x M3x8 screw",
    "printed": true,
    "infill": 1.0,
-   "volume_mm3": 2032.49,
+   "volume_mm3": 2031.79,
    "mass_g": 2.54,
    "bbox": [
     [
@@ -3142,7 +3142,7 @@
      -1.0,
      -0.0,
      0.0,
-     252.0
+     252.15
     ],
     [
      0.0,
@@ -3190,11 +3190,11 @@
     ]
    ],
    "color": "#c03030",
-   "notes": "Spring pin in the front rail's gate, kept in by a bit of 1.75 filament right behind its thumb plate, both ends melted to a head",
-   "bought_ref": "",
+   "notes": "Spring pin in the front rail's gate, one M3 x 8 from above keeps it in",
+   "bought_ref": "1 x M3x8 screw",
    "printed": true,
    "infill": 1.0,
-   "volume_mm3": 2032.49,
+   "volume_mm3": 2031.79,
    "mass_g": 2.54,
    "bbox": [
     [
@@ -3221,7 +3221,7 @@
      1.0,
      0.0,
      0.0,
-     252.0
+     252.15
     ],
     [
      0.0,
@@ -3275,7 +3275,7 @@
      1.0,
      0.0,
      0.0,
-     63.1
+     63.25
     ],
     [
      0.0,
@@ -3329,7 +3329,7 @@
      1.0,
      0.0,
      0.0,
-     75.1
+     75.25
     ],
     [
      0.0,
@@ -3383,7 +3383,7 @@
      1.0,
      0.0,
      0.0,
-     108.08
+     108.23
     ],
     [
      0.0,
@@ -3437,7 +3437,7 @@
      1.0,
      0.0,
      0.0,
-     141.06
+     141.21
     ],
     [
      0.0,
@@ -3491,7 +3491,7 @@
      1.0,
      0.0,
      0.0,
-     174.04
+     174.19
     ],
     [
      0.0,
@@ -3545,7 +3545,7 @@
      1.0,
      0.0,
      0.0,
-     207.02
+     207.17
     ],
     [
      0.0,
@@ -3599,7 +3599,7 @@
      1.0,
      0.0,
      0.0,
-     252.0
+     252.15
     ],
     [
      0.0,
@@ -3653,7 +3653,7 @@
      1.0,
      0.0,
      0.0,
-     63.1
+     63.25
     ],
     [
      0.0,
@@ -3707,7 +3707,7 @@
      1.0,
      0.0,
      0.0,
-     75.1
+     75.25
     ],
     [
      0.0,
@@ -3761,7 +3761,7 @@
      1.0,
      0.0,
      0.0,
-     108.08
+     108.23
     ],
     [
      0.0,
@@ -3815,7 +3815,7 @@
      1.0,
      0.0,
      0.0,
-     141.06
+     141.21
     ],
     [
      0.0,
@@ -3869,7 +3869,7 @@
      1.0,
      0.0,
      0.0,
-     174.04
+     174.19
     ],
     [
      0.0,
@@ -3923,7 +3923,7 @@
      1.0,
      0.0,
      0.0,
-     207.02
+     207.17
     ],
     [
      0.0,
@@ -3977,7 +3977,7 @@
      1.0,
      0.0,
      0.0,
-     252.0
+     252.15
     ],
     [
      0.0,
@@ -4031,7 +4031,7 @@
      1.0,
      0.0,
      0.0,
-     63.1
+     63.25
     ],
     [
      0.0,
@@ -4085,7 +4085,7 @@
      1.0,
      0.0,
      0.0,
-     75.1
+     75.25
     ],
     [
      0.0,
@@ -4139,7 +4139,7 @@
      1.0,
      0.0,
      0.0,
-     108.08
+     108.23
     ],
     [
      0.0,
@@ -4193,7 +4193,7 @@
      1.0,
      0.0,
      0.0,
-     141.06
+     141.21
     ],
     [
      0.0,
@@ -4247,7 +4247,7 @@
      1.0,
      0.0,
      0.0,
-     174.04
+     174.19
     ],
     [
      0.0,
@@ -4301,7 +4301,7 @@
      1.0,
      0.0,
      0.0,
-     207.02
+     207.17
     ],
     [
      0.0,
@@ -4381,7 +4381,7 @@
      1.0,
      0.0,
      0.0,
-     -21.5
+     -20.75
     ],
     [
      0.0,
@@ -4407,8 +4407,8 @@
    "bought_ref": "3 x M3x8 screw",
    "printed": true,
    "infill": 1.0,
-   "volume_mm3": 3806.35,
-   "mass_g": 4.72,
+   "volume_mm3": 3611.08,
+   "mass_g": 4.48,
    "bbox": [
     [
      -8.0,
@@ -4416,7 +4416,7 @@
      -7.0
     ],
     [
-     51.0,
+     49.5,
      8.0,
      30.8
     ]
@@ -4460,7 +4460,7 @@
      1.0,
      0.0,
      0.0,
-     -21.5
+     -20.75
     ],
     [
      0.0,
@@ -4486,8 +4486,8 @@
    "bought_ref": "3 x M3x8 screw",
    "printed": true,
    "infill": 1.0,
-   "volume_mm3": 3806.35,
-   "mass_g": 4.72,
+   "volume_mm3": 3611.08,
+   "mass_g": 4.48,
    "bbox": [
     [
      -8.0,
@@ -4495,7 +4495,7 @@
      -7.0
     ],
     [
-     51.0,
+     49.5,
      8.0,
      30.8
     ]
@@ -4544,12 +4544,12 @@
    "mass_g": null,
    "bbox": [
     [
-     -235.995,
+     -235.595,
      -2.0,
      81.1
     ],
     [
-     -185.315,
+     -184.915,
      -1.0,
      82.1
     ]
@@ -4598,12 +4598,12 @@
    "mass_g": null,
    "bbox": [
     [
-     -205.881,
+     -205.512,
      -2.0,
      81.1
     ],
     [
-     -155.201,
+     -154.832,
      -1.0,
      82.1
     ]
@@ -4652,12 +4652,12 @@
    "mass_g": null,
    "bbox": [
     [
-     -175.767,
+     -175.429,
      -2.0,
      81.1
     ],
     [
-     -125.087,
+     -124.749,
      -1.0,
      82.1
     ]
@@ -4706,12 +4706,12 @@
    "mass_g": null,
    "bbox": [
     [
-     -145.652,
+     -145.346,
      -2.0,
      81.1
     ],
     [
-     -94.972,
+     -94.666,
      -1.0,
      82.1
     ]
@@ -4760,12 +4760,12 @@
    "mass_g": null,
    "bbox": [
     [
-     -115.538,
+     -115.263,
      -2.0,
      81.1
     ],
     [
-     -64.858,
+     -64.583,
      -1.0,
      82.1
     ]
@@ -4814,12 +4814,12 @@
    "mass_g": null,
    "bbox": [
     [
-     -85.423,
+     -85.18,
      -2.0,
      81.1
     ],
     [
-     -34.743,
+     -34.5,
      -1.0,
      82.1
     ]
@@ -4868,12 +4868,12 @@
    "mass_g": null,
    "bbox": [
     [
-     -55.309,
+     -55.096,
      -2.0,
      81.1
     ],
     [
-     -4.629,
+     -4.416,
      -1.0,
      82.1
     ]
@@ -4922,12 +4922,12 @@
    "mass_g": null,
    "bbox": [
     [
-     -25.194,
+     -25.013,
      -2.0,
      81.1
     ],
     [
-     25.486,
+     25.667,
      -1.0,
      82.1
     ]
@@ -4976,12 +4976,12 @@
    "mass_g": null,
    "bbox": [
     [
-     4.92,
+     5.07,
      -2.0,
      81.1
     ],
     [
-     55.6,
+     55.75,
      -1.0,
      82.1
     ]
@@ -5030,12 +5030,12 @@
    "mass_g": null,
    "bbox": [
     [
-     55.59,
+     55.74,
      -3.2,
      79.9
     ],
     [
-     68.8,
+     68.95,
      0.2,
      83.3
     ]
@@ -5080,7 +5080,7 @@
    "bought_ref": "KEDGE v37 dart (made separately)",
    "printed": false,
    "infill": 1.0,
-   "volume_mm3": 150423.18,
+   "volume_mm3": 151086.64,
    "mass_g": null,
    "bbox": [
     [
@@ -5159,13 +5159,13 @@
    "bought_ref": "",
    "printed": true,
    "infill": 1.0,
-   "volume_mm3": 55908.67,
-   "mass_g": 69.89,
+   "volume_mm3": 57585.68,
+   "mass_g": 71.98,
    "bbox": [
     [
      -17.0,
      -16.997,
-     26.5
+     19.5
     ],
     [
      17.0,
@@ -5234,17 +5234,17 @@
     ]
    ],
    "color": "#d97a00",
-   "notes": "Winch gear, 20 teeth, on the shaft's six sided end; a bit of filament through its collar holds it",
-   "bought_ref": "",
+   "notes": "Winch gear, 20 teeth, on the shaft's six sided end, one M3 x 8 through its hub; the hub runs in the bar over the posts",
+   "bought_ref": "1 x M3x8 screw",
    "printed": true,
    "infill": 1.0,
-   "volume_mm3": 23965.87,
-   "mass_g": 29.96,
+   "volume_mm3": 26793.77,
+   "mass_g": 33.49,
    "bbox": [
     [
      -27.5,
      -27.5,
-     27.0
+     20.0
     ],
     [
      27.5,
@@ -5529,17 +5529,17 @@
    "bought_ref": "",
    "printed": true,
    "infill": 1.0,
-   "volume_mm3": 35159.78,
-   "mass_g": 43.6,
+   "volume_mm3": 34917.96,
+   "mass_g": 43.3,
    "bbox": [
     [
      -35.0,
-     -34.835,
+     -34.83,
      36.0
     ],
     [
      35.0,
-     34.835,
+     34.83,
      48.0
     ]
    ],
@@ -5608,17 +5608,17 @@
    "bought_ref": "",
    "printed": true,
    "infill": 1.0,
-   "volume_mm3": 35159.78,
-   "mass_g": 43.6,
+   "volume_mm3": 34917.96,
+   "mass_g": 43.3,
    "bbox": [
     [
      -35.0,
-     -34.835,
+     -34.83,
      36.0
     ],
     [
      35.0,
-     34.835,
+     34.83,
      48.0
     ]
    ],
@@ -5687,17 +5687,17 @@
    "bought_ref": "",
    "printed": true,
    "infill": 1.0,
-   "volume_mm3": 35159.78,
-   "mass_g": 43.6,
+   "volume_mm3": 34917.96,
+   "mass_g": 43.3,
    "bbox": [
     [
      -35.0,
-     -34.835,
+     -34.83,
      36.0
     ],
     [
      35.0,
-     34.835,
+     34.83,
      48.0
     ]
    ],
@@ -5740,19 +5740,19 @@
      1.0,
      0.0,
      0.0,
-     133.150324
+     151.751311
     ],
     [
      0.0,
-     0.0,
-     1.0,
-     24.022527
-    ],
-    [
      0.0,
      -1.0,
+     -51.853338
+    ],
+    [
      0.0,
-     35.599998
+     1.0,
+     0.0,
+     -28.6
     ],
     [
      0.0,
@@ -5762,22 +5762,22 @@
     ]
    ],
    "color": "#5a5f65",
-   "notes": "Bar over the ends of the three posts: holds them together and keeps the three gears on; two bits of filament keep it there",
-   "bought_ref": "",
+   "notes": "Bar over the ends of the three posts: holds them together, keeps the three gears on and the winch gear at the right distance; 2 x M3 x 8",
+   "bought_ref": "2 x M3x8 screw",
    "printed": true,
    "infill": 1.0,
-   "volume_mm3": 20637.82,
-   "mass_g": 25.59,
+   "volume_mm3": 41180.43,
+   "mass_g": 51.06,
    "bbox": [
     [
-     -212.263,
-     30.6,
-     -50.588
+     -249.341,
+     28.6,
+     -106.369
     ],
     [
-     -54.038,
+     -54.162,
      35.6,
-     2.542
+     2.662
     ]
    ],
    "step": null
@@ -5924,8 +5924,8 @@
    "bought_ref": "2 x M3x8 screw; 2 x M3 heat-set insert",
    "printed": true,
    "infill": 1.0,
-   "volume_mm3": 104539.79,
-   "mass_g": 129.63,
+   "volume_mm3": 103827.99,
+   "mass_g": 128.75,
    "bbox": [
     [
      -260.0,
@@ -5999,12 +5999,12 @@
     ]
    ],
    "color": "#e0b040",
-   "notes": "Soft rubbing finger, the same print twice, pushed onto a peg on the winch frame: holds the collar back a little so that it screws along the shaft",
-   "bought_ref": "",
+   "notes": "Soft rubbing finger, the same print twice, one M3 x 8 through its foot into the winch frame: holds the collar back a little so that it screws along the shaft",
+   "bought_ref": "1 x M3x8 screw",
    "printed": true,
    "infill": 1.0,
-   "volume_mm3": 2164.63,
-   "mass_g": 2.62,
+   "volume_mm3": 2172.28,
+   "mass_g": 2.63,
    "bbox": [
     [
      0.0,
@@ -6078,12 +6078,12 @@
     ]
    ],
    "color": "#e0b040",
-   "notes": "Soft rubbing finger, the same print twice, pushed onto a peg on the winch frame: a light brake on the drum, so the line does not overrun",
-   "bought_ref": "",
+   "notes": "Soft rubbing finger, the same print twice, one M3 x 8 through its foot into the winch frame: a light brake on the drum, so the line does not overrun",
+   "bought_ref": "1 x M3x8 screw",
    "printed": true,
    "infill": 1.0,
-   "volume_mm3": 2164.63,
-   "mass_g": 2.62,
+   "volume_mm3": 2172.28,
+   "mass_g": 2.63,
    "bbox": [
     [
      0.0,
@@ -6141,7 +6141,7 @@
      -0.71934,
      0.0,
      0.694658,
-     -28.182766
+     -28.433236
     ],
     [
      0.0,
@@ -6161,18 +6161,18 @@
    "bought_ref": "2 x M3x8 screw; 2 x M3 heat-set insert",
    "printed": true,
    "infill": 1.0,
-   "volume_mm3": 230558.21,
-   "mass_g": 285.89,
+   "volume_mm3": 227473.59,
+   "mass_g": 282.07,
    "bbox": [
     [
-     -217.262,
+     -217.627,
      13.7,
      -165.0
     ],
     [
      38.146,
      56.5,
-     7.541
+     7.661
     ]
    ],
    "step": null
@@ -6214,7 +6214,7 @@
      1.0,
      0.0,
      0.0,
-     -21.5
+     -20.75
     ],
     [
      0.0,
@@ -6240,8 +6240,8 @@
    "bought_ref": "3 x M3x8 screw",
    "printed": true,
    "infill": 1.0,
-   "volume_mm3": 3806.35,
-   "mass_g": 4.72,
+   "volume_mm3": 3611.08,
+   "mass_g": 4.48,
    "bbox": [
     [
      -8.0,
@@ -6249,7 +6249,7 @@
      -7.0
     ],
     [
-     51.0,
+     49.5,
      8.0,
      30.8
     ]
@@ -6317,9 +6317,9 @@
    "parent": null,
    "kind": "rev",
    "origin": [
-    -53.13907460616906,
+    -53.20978528428771,
     -33.5,
-    -53.139074606169046
+    -53.2097852842877
    ],
    "axis": [
     0.0,
@@ -6360,9 +6360,9 @@
    "parent": null,
    "kind": "rev",
    "origin": [
-    -53.13907460616906,
+    -53.20978528428771,
     0.0,
-    -53.139074606169046
+    -53.2097852842877
    ],
    "axis": [
     0.0,
@@ -6589,8 +6589,8 @@
    "parent": "drum_base",
    "kind": "rev",
    "origin": [
-    16.17078663453286,
-    105.02476281428581,
+    16.025700941221977,
+    105.30664083789304,
     0.0
    ],
    "axis": [
@@ -6607,8 +6607,8 @@
    "parent": "drum_base",
    "kind": "rev",
    "origin": [
-    99.9492177086547,
-    78.47862615484698,
+    100.02582215296661,
+    78.41434739387833,
     0.0
    ],
    "axis": [
@@ -6625,8 +6625,8 @@
    "parent": "drum_base",
    "kind": "fixed",
    "origin": [
-    99.9492177086547,
-    78.47862615484698,
+    100.02582215296661,
+    78.41434739387833,
     0.0
    ],
    "axis": [
@@ -6846,7 +6846,7 @@
    "base": null,
    "limits": [
     -24.5,
-    241.36546738526
+    241.11546738526
    ],
    "gear": null
   },
@@ -6855,7 +6855,7 @@
    "parent": "launch_rail",
    "kind": "rev",
    "origin": [
-    82.6,
+    82.75,
     0.0,
     0.0
    ],
@@ -6909,7 +6909,7 @@
    "parent": "launch_dart_w",
    "kind": "rev",
    "origin": [
-    146.6,
+    146.75,
     0.0,
     85.0
    ],
@@ -7235,7 +7235,7 @@
    "parent": "launch_rail",
    "kind": "rev",
    "origin": [
-    191.0,
+    189.5,
     0.0,
     58.428571428571416
    ],
@@ -7253,7 +7253,7 @@
    "parent": "launch_rail",
    "kind": "rev",
    "origin": [
-    229.5,
+    226.5,
     0.0,
     50.22857142857143
    ],
@@ -7314,9 +7314,9 @@
    "parent": null,
    "kind": "rev",
    "origin": [
-    -69.03544032131092,
+    -69.15863518601981,
     0.0,
-    -12.455138684202506
+    -12.334734663016597
    ],
    "axis": [
     0.0,
@@ -7357,9 +7357,9 @@
    "parent": null,
    "kind": "rev",
    "origin": [
-    -133.1503218171542,
+    -133.39494758299907,
     0.0,
-    -24.0225269276208
+    -23.791552268167244
    ],
    "axis": [
     0.0,
@@ -7400,9 +7400,9 @@
    "parent": null,
    "kind": "rev",
    "origin": [
-    -197.2652033129975,
+    -197.63125997997832,
     0.0,
-    -35.589915171039095
+    -35.24836987331789
    ],
    "axis": [
     0.0,
@@ -7567,7 +7567,7 @@
  "steps": [
   {
    "title": "Print and sort the parts",
-   "text": "Print every part lying as it does in its 3MF file. PLA for the big frame parts, PPA-CF (dry, hardened nozzle, 100 percent) for gears, shafts, sled, yoke, drum and collar, TPU for the two bumpers and the two rubbing fingers. There is one screw size, M3 x 8 (40 of them), and one insert size (15 in the machine). The rest holds by itself: square lugs, bridges, pegs, and short bits of 1.75 mm filament used as pins. There is nothing to glue.",
+   "text": "Print every part lying as it does in its 3MF file. PLA for the big frame parts, PPA-CF (dry, hardened nozzle, 100 percent) for gears, shafts, sled, yoke, drum and collar, TPU for the two bumpers and the two rubbing fingers. There is one screw size, M3 x 8 (57 of them), and one insert size (19 in the machine). The rest holds by itself: square lugs, bridges and pegs. The only filament pins are the two in the small gear: they are the fuse. There is nothing to glue.",
    "parts": [],
    "handle": [],
    "subsystem": "winch",
@@ -7581,7 +7581,7 @@
   },
   {
    "title": "Press in the brass inserts",
-   "text": "Only where this list says so: 6 in the deck, 2 in the rear end of the rear rail, 4 in the underside of the yoke, 3 in the motor cover. Soldering iron with the insert tip, about 220 C in PLA and 280 C in PPA-CF. Rest the insert on its hole (4 mm), let it sink by its own weight and a light push until it is level or just below. Every smaller hole (2.6 mm) takes the screw straight in the plastic: turn it in slowly, stop when the head touches, never tighten hard.",
+   "text": "Only where this list says so: 6 in the deck, 2 in the rear end of the rear rail, 4 in the left flanks of the two rails, 4 in the underside of the yoke, 3 in the motor cover. Soldering iron with the insert tip, about 220 C in PLA and 280 C in PPA-CF. Rest the insert on its hole (4 mm), let it sink by its own weight and a light push until it is level or just below. Every smaller hole (2.6 mm) takes the screw straight in the plastic: turn it in slowly, stop when the head touches, never tighten hard.",
    "parts": [],
    "handle": [],
    "subsystem": "winch",
@@ -7627,13 +7627,13 @@
    "label": "launcher 110",
    "seq": 3,
    "warnings": [
-    "launch_backstop, launch_big_gear, launch_drive_gear, launch_sprag rest only on parts placed later (by 'Big gear and its axle', 'Carriage', 'Drive gear and launch sleeve', 'Loose rings and the left side plate')"
+    "launch_backstop, launch_big_gear, launch_drive_gear, launch_sprag rest only on parts placed later (by 'Big gear and its axle', 'Drive gear and launch sleeve', 'Loose rings and the left side plate')"
    ],
    "heading": "Step 4 (launcher 110): One-way bearings into their gears"
   },
   {
    "title": "Rail pieces onto the right side plate",
-   "text": "Right side plate, inner face up. Lay the rear rail on it, then the front rail: the square lugs drop into the square holes. Turn it over and put in 3 x M3 x 8 from outside.",
+   "text": "Right side plate, inner face up. Lay the rear rail on it, then the front rail: the square lugs drop into the square holes. Turn it over and put in 4 x M3 x 8 from outside.",
    "parts": [
     "launch_side_r",
     "launch_rail_rear",
@@ -7651,7 +7651,7 @@
   },
   {
    "title": "Big gear and its axle",
-   "text": "Hold the big gear in the slot under the rail, its bearing towards the right side plate, and push the gear axle in from outside: the square goes into the plate, the rib on the axle into the slot in the bearing. No screw: a bit of filament holds it later. Check: seen from the left, the gear turns clockwise only.",
+   "text": "Hold the big gear in the slot under the rail, its bearing towards the right side plate, and push the gear axle in from outside: the square goes into the plate, the rib on the axle into the slot in the bearing. 2 x M3 x 8 through its round flange into the plate: never leave them out, this axle carries the brake. Check: seen from the left, the gear turns clockwise only.",
    "parts": [
     "launch_gear_stub"
    ],
@@ -7683,7 +7683,7 @@
   },
   {
    "title": "Loose rings and the left side plate",
-   "text": "Slide one loose ring onto the axle and the one with the nose onto the sleeve, nose first. Then the left side plate over both ends: 3 x M3 x 8 into the rails. Push a 40 mm bit of filament through the small hole in the axle's end, outside the plate, cut it off 5 mm outside on both sides and melt both ends to a thick head, so it cannot fall out. Spin the sleeve by hand: it must turn freely; a tight spot means a screw pulled something crooked, so loosen all six and tighten them again evenly.",
+   "text": "Slide one loose ring onto the axle and the one with the nose onto the sleeve, nose first. Then the left side plate over both ends: 4 x M3 x 8 into the brass inserts in the rails. Spin the sleeve by hand: it must turn freely; a tight spot means a screw pulled something crooked, so loosen all eight and tighten them again evenly.",
    "parts": [
     "launch_spacer_big",
     "launch_spacer_drive",
@@ -7718,7 +7718,7 @@
   },
   {
    "title": "Carriage",
-   "text": "Set the yoke on the sled, tongue into the slot, 4 x M3 x 8 from below. Slide it into the track from the REAR end of the rail, round nose first, teeth down, all the way to the front. It must fall from end to end by its own weight when you tilt the rail. Then push the two soft bumpers onto the pegs of the stop ears: they stop the carriage. A small click from the right lever tells that the carriage is home.",
+   "text": "Set the yoke on the sled, tongue into the slot, 4 x M3 x 8 from below. Slide it into the track from the REAR end of the rail, round nose first, teeth down, all the way to the front. It must fall from end to end by its own weight when you tilt the rail. Then the two soft bumpers onto the square pegs of the stop ears, 1 x M3 x 8 each from outside: they stop the carriage and press it back 3 mm, that is on purpose. A small click from the right lever tells that the carriage is home.",
    "parts": [
     "launch_carriage",
     "launch_carriage_yoke",
@@ -7751,7 +7751,7 @@
   },
   {
    "title": "Line into the drum",
-   "text": "Push the end of the line from the groove through the small hole into the drum's bore, tie a thick knot (figure of eight, twice) and pull it back into its pocket. Nothing may stick into the bore. Push the two soft rubbing fingers onto their pegs in the frame, right down to the wall.",
+   "text": "Push the end of the line from the groove through the small hole into the drum's bore, tie a thick knot (figure of eight, twice) and pull it back into its pocket. Nothing may stick into the bore. The two soft rubbing fingers onto the front wall of the frame, 1 x M3 x 8 through each foot.",
    "parts": [
     "winch_frame",
     "winch_drum",
@@ -7771,7 +7771,7 @@
   },
   {
    "title": "Drum, collar and shaft",
-   "text": "Hold the drum in the wide space of the frame, its teeth towards the narrow side, and the collar beside it, teeth to teeth. Push the shaft in from the wide side, six sided end first: through the drum, then turn it so that the collar climbs onto the coarse thread, then through both walls. Round bearing plate over the thick end, its peg into the wall, 1 x M3 x 8. Winch gear onto the six sided end, a bit of 1.75 filament through both, both ends melted to a head.",
+   "text": "Hold the drum in the wide space of the frame, its teeth towards the narrow side, and the collar beside it, teeth to teeth. Push the shaft in from the wide side, six sided end first: through the drum, then turn it so that the collar climbs onto the coarse thread, then through both walls. Round bearing plate over the thick end, its peg into the wall, 1 x M3 x 8. Winch gear onto the six sided end, 1 x M3 x 8 from the side through its hub.",
    "parts": [
     "winch_collar",
     "winch_shaft",
@@ -7825,7 +7825,7 @@
   },
   {
    "title": "Gear stand and its three gears",
-   "text": "Gear stand into its place between the low ridges on the deck, 2 x M3 x 8. The three equal gears onto the three posts from the motor side, then the long bar over the ends of the posts, then a bit of filament through the end of the first and the last post, both ends melted to a head. The gears must turn freely and mesh with the winch gear.",
+   "text": "Gear stand into its place between the low ridges on the deck, 2 x M3 x 8. The three equal gears onto the three posts from the motor side, then the long bar over the ends of the posts and round the hub of the winch gear, 2 x M3 x 8 into the first and the last post. The bar sets the distance of the gears: put it on before you tighten the stand. The gears must turn freely and mesh with the winch gear.",
    "parts": [
     "winch_bracket",
     "winch_idler_1",
@@ -7987,7 +7987,7 @@
   },
   {
    "title": "Springs (only at the test that needs them)",
-   "text": "Carriage home, motor unplugged, safety glasses on. Loop of a spring into the slot of the front gate, red pin through from outside until its thumb plate touches, a bit of filament from top to bottom right behind that plate, both ends melted to a head. Pull the other loop back to the yoke with pliers or a loop of line (about 1 kg) and pin it the same way. Start with ONE, on the right; the second goes on the left; a third goes outside the right one on the same two pins, one pin through both loops. The test sheet says when to add the next. The red safety bar goes from the left into the window just in front of the drawn yoke (the rear one when the front edge of the yoke is between the two lines on the rail), never into one behind it. It stops the carriage, not the dart. Nobody in front, ever.",
+   "text": "Carriage home, motor unplugged, safety glasses on. Loop of a spring into the slot of the front gate, red pin through from outside until its thumb plate touches, 1 x M3 x 8 from above into the pin. A loop of the 1 mm line through the spring, pin to pin: if the steel breaks, the line catches it. Pull the other loop back to the yoke with pliers or a loop of line (about 1 kg) and pin it the same way. Start with ONE, on the right; the second goes on the left; a third goes outside the right one on the same two pins, one pin through both loops. The test sheet says when to add the next. The red safety bar goes from the left into the window just in front of the drawn yoke (the rear one when the front edge of the yoke is between the two lines on the rail), never into one behind it. It stops the carriage, not the dart. Nobody in front, ever.",
    "parts": [
     "launch_pin_gate_l",
     "launch_pin_gate_r",
@@ -8284,16 +8284,16 @@
   },
   "BUILD": "D51",
   "D51": {
-   "version": "1.9.1",
+   "version": "1.10.0",
    "rail_deg": 34.0,
    "shot": {
     "cycle_deg": 553.8,
-    "home_open_deg": 9.0,
+    "home_open_deg": 13.5,
     "cock_stop_deg": 411.0,
-    "release_deg": 432.7,
+    "release_deg": 431.9,
     "full_draw_deg": 424.8,
-    "fire_stop_deg": 428.5,
-    "note": "SLEEVE deg (forward) from the big gear REST: first tooth bite at about 3, SW_HOME opens at about 9 (4 mm of carriage travel), cock stop 411 (233 of 240.9 mm drawn, 97 percent: READY), full draw 424.8, the plateau to the release at 432.7, rest again at 553.8. The main shaft leads the sleeve by up to cock_steps.play_deg (the hex ring's lost motion): every forward run after a backward one turns the wiper play_deg before the sleeve moves. FIRE (two stages, no slack at the shot): forward to fire_stop_deg (the plateau middle, +-3.9), backward take-up there (the backstop holds full draw), then forward through the play (the winch collar screws out in clutch_deg) and on to the release"
+    "fire_stop_deg": 428.0,
+    "note": "SLEEVE deg (forward) from the big gear REST: first tooth bite at about 3, SW_HOME opens at about 13.5 (7 mm of carriage travel; D59: the bumpers press the sled 1 to 3 mm back), cock stop 411 (233 of 240.9 mm drawn, 97 percent: READY), full draw 424.8, the plateau to the release at 431.9, rest again at 553.8. The main shaft leads the sleeve by up to cock_steps.play_deg (the hex ring's lost motion): every forward run after a backward one turns the wiper play_deg before the sleeve moves. FIRE (two stages, no slack at the shot): forward to fire_stop_deg (the plateau middle, +-3.5), backward take-up there (the backstop holds full draw), then forward through the play (the winch collar screws out in clutch_deg) and on to the release"
    },
    "index": {
     "bumps": 6,
@@ -8418,7 +8418,7 @@
     ]
    },
    "angles": {
-    "release": 432.7,
+    "release": 431.9,
     "rest": 553.8,
     "cock_stop": 411.0
    }
@@ -10631,13 +10631,13 @@
    [
     "fire_draw",
     0.4,
-    "FIRE, stage 1: the big gear draws the carriage from the cock stop (411) to full draw (424.8) and on to the plateau middle (428.5; the release is at 432.7): 8 mm of line goes slack.",
+    "FIRE, stage 1: the big gear draws the carriage from the cock stop (411) to full draw (424.8) and on to the plateau middle (428; the release is at 431.9): 8 mm of line goes slack.",
     {
-     "wiper_deg": 246.1291,
-     "sleeve_deg": 210.1291,
+     "wiper_deg": 245.6291,
+     "sleeve_deg": 209.6291,
      "clutch": 0.0,
      "winch_deg": -1151.056,
-     "cock": 0.5773252068777561,
+     "cock": 0.5739656265972051,
      "slack_mm": 7.8246000000000056,
      "dir": 1.0
     }
@@ -10647,10 +10647,10 @@
     0.2,
     "FIRE, stage 2: motor BACKWARD at full draw (the backstop holds it): the collar screws into the drum's dogs.",
     {
-     "wiper_deg": 216.7991,
-     "sleeve_deg": 210.1291,
+     "wiper_deg": 216.2991,
+     "sleeve_deg": 209.6291,
      "clutch": 1.0,
-     "winch_deg": -1174.801,
+     "winch_deg": -1175.551,
      "dir": -1.0
     }
    ],
@@ -10659,10 +10659,10 @@
     0.5,
     "FIRE, stage 2: the drum winds the 8 mm (13 deg, to 5 N): the line is taut through the pusher hole.",
     {
-     "wiper_deg": 203.5361,
-     "sleeve_deg": 203.5361,
+     "wiper_deg": 203.0361,
+     "sleeve_deg": 203.0361,
      "clutch": 1.0,
-     "winch_deg": -1194.696,
+     "winch_deg": -1195.446,
      "slack_mm": 0.0,
      "line_out_m": -0.2409,
      "dir": -1.0
@@ -10673,22 +10673,22 @@
     0.12,
     "FIRE, stage 3: motor FORWARD: the collar screws out in 29 deg (the sleeve stands: the play); the rubbing finger holds the free drum, the line stays taut.",
     {
-     "wiper_deg": 232.8661,
-     "sleeve_deg": 203.5361,
+     "wiper_deg": 232.3661,
+     "sleeve_deg": 203.0361,
      "clutch": 0.0,
-     "winch_deg": -1194.696,
+     "winch_deg": -1195.446,
      "dir": 1.0
     }
    ],
    [
     "fire",
     0.6,
-    "The play ends, the big gear turns on: the relieved tooth lets go at 432.7: the carriage throws the dart and the free drum spins up with it on the taut line; the big gear runs on to rest.",
+    "The play ends, the big gear turns on: the relieved tooth lets go at 431.9: the carriage throws the dart and the free drum spins up with it on the taut line; the big gear runs on to rest.",
     {
      "wiper_deg": 364.8361,
      "sleeve_deg": 328.8361,
      "clutch": 0.0,
-     "winch_deg": -719.575,
+     "winch_deg": -720.325,
      "cock": 0.0,
      "line_out_m": 0.0,
      "dart_flight": 0.05,
@@ -10703,7 +10703,7 @@
      "dart_flight": 1.0,
      "line_out_m": 4.6,
      "fired": 1,
-     "winch_deg": -473.11,
+     "winch_deg": -473.86,
      "dir": 0.0
     }
    ],
@@ -12026,7 +12026,7 @@
     }
    ]
   ],
-  "VERSION": "1.9.1-D51",
+  "VERSION": "1.10.0-D51",
   "WIPER": {
    "measured": false,
    "n0_rpm": 45.0,
@@ -13375,13 +13375,13 @@
    [
     "fire_draw",
     0.4,
-    "FIRE, stage 1: the big gear draws the carriage from the cock stop (411) to full draw (424.8) and on to the plateau middle (428.5; the release is at 432.7): 8 mm of line goes slack.",
+    "FIRE, stage 1: the big gear draws the carriage from the cock stop (411) to full draw (424.8) and on to the plateau middle (428; the release is at 431.9): 8 mm of line goes slack.",
     {
-     "wiper_deg": 246.1291,
-     "sleeve_deg": 210.1291,
+     "wiper_deg": 245.6291,
+     "sleeve_deg": 209.6291,
      "clutch": 0.0,
      "winch_deg": -1151.056,
-     "cock": 0.5773252068777561,
+     "cock": 0.5739656265972051,
      "slack_mm": 7.8246000000000056,
      "dir": 1.0
     }
@@ -13391,10 +13391,10 @@
     0.2,
     "FIRE, stage 2: motor BACKWARD at full draw (the backstop holds it): the collar screws into the drum's dogs.",
     {
-     "wiper_deg": 216.7991,
-     "sleeve_deg": 210.1291,
+     "wiper_deg": 216.2991,
+     "sleeve_deg": 209.6291,
      "clutch": 1.0,
-     "winch_deg": -1174.801,
+     "winch_deg": -1175.551,
      "dir": -1.0
     }
    ],
@@ -13403,10 +13403,10 @@
     0.5,
     "FIRE, stage 2: the drum winds the 8 mm (13 deg, to 5 N): the line is taut through the pusher hole.",
     {
-     "wiper_deg": 203.5361,
-     "sleeve_deg": 203.5361,
+     "wiper_deg": 203.0361,
+     "sleeve_deg": 203.0361,
      "clutch": 1.0,
-     "winch_deg": -1194.696,
+     "winch_deg": -1195.446,
      "slack_mm": 0.0,
      "line_out_m": -0.2409,
      "dir": -1.0
@@ -13417,22 +13417,22 @@
     0.12,
     "FIRE, stage 3: motor FORWARD: the collar screws out in 29 deg (the sleeve stands: the play); the rubbing finger holds the free drum, the line stays taut.",
     {
-     "wiper_deg": 232.8661,
-     "sleeve_deg": 203.5361,
+     "wiper_deg": 232.3661,
+     "sleeve_deg": 203.0361,
      "clutch": 0.0,
-     "winch_deg": -1194.696,
+     "winch_deg": -1195.446,
      "dir": 1.0
     }
    ],
    [
     "fire",
     0.6,
-    "The play ends, the big gear turns on: the relieved tooth lets go at 432.7: the carriage throws the dart and the free drum spins up with it on the taut line; the big gear runs on to rest.",
+    "The play ends, the big gear turns on: the relieved tooth lets go at 431.9: the carriage throws the dart and the free drum spins up with it on the taut line; the big gear runs on to rest.",
     {
      "wiper_deg": 364.8361,
      "sleeve_deg": 328.8361,
      "clutch": 0.0,
-     "winch_deg": -719.575,
+     "winch_deg": -720.325,
      "cock": 0.0,
      "line_out_m": 0.0,
      "dart_flight": 0.05,
@@ -13448,11 +13448,11 @@
     "dart_flight": 1.0,
     "line_out_m": 4.6,
     "fired": 1,
-    "winch_deg": -473.11,
+    "winch_deg": -473.86,
     "dir": 0.0
    }
   ],
-  "_FS": 428.5,
+  "_FS": 428.0,
   "_FULL": 424.8,
   "_H": 35.38834746712189,
   "_I1": [
@@ -13520,7 +13520,7 @@
    "peel_n": 0.42,
    "note": "D52 winch drum (DECISIONS D52): the screw collar on the drum shaft clutches the drum on BACKWARD and frees it on FORWARD; a light rubbing finger on the drum's flange. rotor_ratio = drum turns per main shaft turn (wiper_deg in this file always means the MAIN SHAFT; the white wheel turns MOTOR ratio 2.75 times as far, the other way round)"
   },
-  "_REL": 432.7,
+  "_REL": 431.9,
   "_REST": 553.8,
   "_RT": 1.5,
   "_TB": [
@@ -13599,14 +13599,14 @@
   {
    "stage": 100,
    "title": "Print and sort the parts",
-   "text": "Print every part lying as it does in its 3MF file. PLA for the big frame parts, PPA-CF (dry, hardened nozzle, 100 percent) for gears, shafts, sled, yoke, drum and collar, TPU for the two bumpers and the two rubbing fingers. There is one screw size, M3 x 8 (40 of them), and one insert size (15 in the machine). The rest holds by itself: square lugs, bridges, pegs, and short bits of 1.75 mm filament used as pins. There is nothing to glue.",
+   "text": "Print every part lying as it does in its 3MF file. PLA for the big frame parts, PPA-CF (dry, hardened nozzle, 100 percent) for gears, shafts, sled, yoke, drum and collar, TPU for the two bumpers and the two rubbing fingers. There is one screw size, M3 x 8 (57 of them), and one insert size (19 in the machine). The rest holds by itself: square lugs, bridges and pegs. The only filament pins are the two in the small gear: they are the fuse. There is nothing to glue.",
    "parts": [],
    "subsystem": "winch"
   },
   {
    "stage": 101,
    "title": "Press in the brass inserts",
-   "text": "Only where this list says so: 6 in the deck, 2 in the rear end of the rear rail, 4 in the underside of the yoke, 3 in the motor cover. Soldering iron with the insert tip, about 220 C in PLA and 280 C in PPA-CF. Rest the insert on its hole (4 mm), let it sink by its own weight and a light push until it is level or just below. Every smaller hole (2.6 mm) takes the screw straight in the plastic: turn it in slowly, stop when the head touches, never tighten hard.",
+   "text": "Only where this list says so: 6 in the deck, 2 in the rear end of the rear rail, 4 in the left flanks of the two rails, 4 in the underside of the yoke, 3 in the motor cover. Soldering iron with the insert tip, about 220 C in PLA and 280 C in PPA-CF. Rest the insert on its hole (4 mm), let it sink by its own weight and a light push until it is level or just below. Every smaller hole (2.6 mm) takes the screw straight in the plastic: turn it in slowly, stop when the head touches, never tighten hard.",
    "parts": [],
    "subsystem": "winch"
   },
@@ -13635,7 +13635,7 @@
   {
    "stage": 111,
    "title": "Rail pieces onto the right side plate",
-   "text": "Right side plate, inner face up. Lay the rear rail on it, then the front rail: the square lugs drop into the square holes. Turn it over and put in 3 x M3 x 8 from outside.",
+   "text": "Right side plate, inner face up. Lay the rear rail on it, then the front rail: the square lugs drop into the square holes. Turn it over and put in 4 x M3 x 8 from outside.",
    "parts": [
     "launch_side_r",
     "launch_rail_rear",
@@ -13646,7 +13646,7 @@
   {
    "stage": 112,
    "title": "Big gear and its axle",
-   "text": "Hold the big gear in the slot under the rail, its bearing towards the right side plate, and push the gear axle in from outside: the square goes into the plate, the rib on the axle into the slot in the bearing. No screw: a bit of filament holds it later. Check: seen from the left, the gear turns clockwise only.",
+   "text": "Hold the big gear in the slot under the rail, its bearing towards the right side plate, and push the gear axle in from outside: the square goes into the plate, the rib on the axle into the slot in the bearing. 2 x M3 x 8 through its round flange into the plate: never leave them out, this axle carries the brake. Check: seen from the left, the gear turns clockwise only.",
    "parts": [
     "launch_gear_stub"
    ],
@@ -13664,7 +13664,7 @@
   {
    "stage": 114,
    "title": "Loose rings and the left side plate",
-   "text": "Slide one loose ring onto the axle and the one with the nose onto the sleeve, nose first. Then the left side plate over both ends: 3 x M3 x 8 into the rails. Push a 40 mm bit of filament through the small hole in the axle's end, outside the plate, cut it off 5 mm outside on both sides and melt both ends to a thick head, so it cannot fall out. Spin the sleeve by hand: it must turn freely; a tight spot means a screw pulled something crooked, so loosen all six and tighten them again evenly.",
+   "text": "Slide one loose ring onto the axle and the one with the nose onto the sleeve, nose first. Then the left side plate over both ends: 4 x M3 x 8 into the brass inserts in the rails. Spin the sleeve by hand: it must turn freely; a tight spot means a screw pulled something crooked, so loosen all eight and tighten them again evenly.",
    "parts": [
     "launch_spacer_big",
     "launch_spacer_drive",
@@ -13685,7 +13685,7 @@
   {
    "stage": 116,
    "title": "Carriage",
-   "text": "Set the yoke on the sled, tongue into the slot, 4 x M3 x 8 from below. Slide it into the track from the REAR end of the rail, round nose first, teeth down, all the way to the front. It must fall from end to end by its own weight when you tilt the rail. Then push the two soft bumpers onto the pegs of the stop ears: they stop the carriage. A small click from the right lever tells that the carriage is home.",
+   "text": "Set the yoke on the sled, tongue into the slot, 4 x M3 x 8 from below. Slide it into the track from the REAR end of the rail, round nose first, teeth down, all the way to the front. It must fall from end to end by its own weight when you tilt the rail. Then the two soft bumpers onto the square pegs of the stop ears, 1 x M3 x 8 each from outside: they stop the carriage and press it back 3 mm, that is on purpose. A small click from the right lever tells that the carriage is home.",
    "parts": [
     "launch_carriage",
     "launch_carriage_yoke",
@@ -13704,7 +13704,7 @@
   {
    "stage": 130,
    "title": "Line into the drum",
-   "text": "Push the end of the line from the groove through the small hole into the drum's bore, tie a thick knot (figure of eight, twice) and pull it back into its pocket. Nothing may stick into the bore. Push the two soft rubbing fingers onto their pegs in the frame, right down to the wall.",
+   "text": "Push the end of the line from the groove through the small hole into the drum's bore, tie a thick knot (figure of eight, twice) and pull it back into its pocket. Nothing may stick into the bore. The two soft rubbing fingers onto the front wall of the frame, 1 x M3 x 8 through each foot.",
    "parts": [
     "winch_frame",
     "winch_drum",
@@ -13717,7 +13717,7 @@
   {
    "stage": 131,
    "title": "Drum, collar and shaft",
-   "text": "Hold the drum in the wide space of the frame, its teeth towards the narrow side, and the collar beside it, teeth to teeth. Push the shaft in from the wide side, six sided end first: through the drum, then turn it so that the collar climbs onto the coarse thread, then through both walls. Round bearing plate over the thick end, its peg into the wall, 1 x M3 x 8. Winch gear onto the six sided end, a bit of 1.75 filament through both, both ends melted to a head.",
+   "text": "Hold the drum in the wide space of the frame, its teeth towards the narrow side, and the collar beside it, teeth to teeth. Push the shaft in from the wide side, six sided end first: through the drum, then turn it so that the collar climbs onto the coarse thread, then through both walls. Round bearing plate over the thick end, its peg into the wall, 1 x M3 x 8. Winch gear onto the six sided end, 1 x M3 x 8 from the side through its hub.",
    "parts": [
     "winch_collar",
     "winch_shaft",
@@ -13746,7 +13746,7 @@
   {
    "stage": 134,
    "title": "Gear stand and its three gears",
-   "text": "Gear stand into its place between the low ridges on the deck, 2 x M3 x 8. The three equal gears onto the three posts from the motor side, then the long bar over the ends of the posts, then a bit of filament through the end of the first and the last post, both ends melted to a head. The gears must turn freely and mesh with the winch gear.",
+   "text": "Gear stand into its place between the low ridges on the deck, 2 x M3 x 8. The three equal gears onto the three posts from the motor side, then the long bar over the ends of the posts and round the hub of the winch gear, 2 x M3 x 8 into the first and the last post. The bar sets the distance of the gears: put it on before you tighten the stand. The gears must turn freely and mesh with the winch gear.",
    "parts": [
     "winch_bracket",
     "winch_idler_1",
@@ -13847,7 +13847,7 @@
   {
    "stage": 999,
    "title": "Springs (only at the test that needs them)",
-   "text": "Carriage home, motor unplugged, safety glasses on. Loop of a spring into the slot of the front gate, red pin through from outside until its thumb plate touches, a bit of filament from top to bottom right behind that plate, both ends melted to a head. Pull the other loop back to the yoke with pliers or a loop of line (about 1 kg) and pin it the same way. Start with ONE, on the right; the second goes on the left; a third goes outside the right one on the same two pins, one pin through both loops. The test sheet says when to add the next. The red safety bar goes from the left into the window just in front of the drawn yoke (the rear one when the front edge of the yoke is between the two lines on the rail), never into one behind it. It stops the carriage, not the dart. Nobody in front, ever.",
+   "text": "Carriage home, motor unplugged, safety glasses on. Loop of a spring into the slot of the front gate, red pin through from outside until its thumb plate touches, 1 x M3 x 8 from above into the pin. A loop of the 1 mm line through the spring, pin to pin: if the steel breaks, the line catches it. Pull the other loop back to the yoke with pliers or a loop of line (about 1 kg) and pin it the same way. Start with ONE, on the right; the second goes on the left; a third goes outside the right one on the same two pins, one pin through both loops. The test sheet says when to add the next. The red safety bar goes from the left into the window just in front of the drawn yoke (the rear one when the front edge of the yoke is between the two lines on the rail), never into one behind it. It stops the carriage, not the dart. Nobody in front, ever.",
    "parts": [
     "launch_pin_gate_l",
     "launch_pin_gate_r",

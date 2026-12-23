@@ -1,6 +1,6 @@
 {
  "n_parts": 94,
- "n_states": 38449,
+ "n_states": 38456,
  "errors": [],
  "static": [
   {
@@ -282,11 +282,13 @@
    "material": "PPA-CF",
    "printed": true,
    "fails": [],
-   "warns": [],
+   "warns": [
+    "overhang 128.8 mm2 steeper than 45 deg: needs supports or a better print_tf"
+   ],
    "status": "NoError",
-   "volume_mm3": 19465.38,
-   "area_mm2": 8353.28,
-   "mass_g": 24.33,
+   "volume_mm3": 19317.02,
+   "area_mm2": 8339.5,
+   "mass_g": 24.15,
    "shells": 1,
    "genus": 7,
    "stl_watertight": true,
@@ -295,9 +297,9 @@
     45.0,
     28.0
    ],
-   "bed_contact_mm2": 826.0,
-   "overhang_mm2": 67.7,
-   "overhang_frac": 0.0081
+   "bed_contact_mm2": 710.4,
+   "overhang_mm2": 128.8,
+   "overhang_frac": 0.0154
   },
   {
    "name": "motor_shear_pins",
@@ -323,9 +325,9 @@
    "fails": [],
    "warns": [],
    "status": "NoError",
-   "volume_mm3": 180895.15,
-   "area_mm2": 50589.45,
-   "mass_g": 224.31,
+   "volume_mm3": 180854.8,
+   "area_mm2": 50578.93,
+   "mass_g": 224.26,
    "shells": 1,
    "genus": 8,
    "stl_watertight": true,
@@ -334,7 +336,7 @@
     189.0,
     45.0
    ],
-   "bed_contact_mm2": 14516.4,
+   "bed_contact_mm2": 14513.1,
    "overhang_mm2": 93.6,
    "overhang_frac": 0.0018
   },
@@ -403,12 +405,12 @@
    "printed": true,
    "fails": [],
    "warns": [
-    "overhang 1986.6 mm2 steeper than 45 deg: needs supports or a better print_tf"
+    "overhang 2143.1 mm2 steeper than 45 deg: needs supports or a better print_tf"
    ],
    "status": "NoError",
-   "volume_mm3": 187949.92,
-   "area_mm2": 48641.74,
-   "mass_g": 233.06,
+   "volume_mm3": 187291.73,
+   "area_mm2": 48588.14,
+   "mass_g": 232.24,
    "shells": 1,
    "genus": 1,
    "stl_watertight": true,
@@ -417,9 +419,9 @@
     115.0,
     60.0
    ],
-   "bed_contact_mm2": 8718.5,
-   "overhang_mm2": 1986.6,
-   "overhang_frac": 0.0408
+   "bed_contact_mm2": 8403.0,
+   "overhang_mm2": 2143.1,
+   "overhang_frac": 0.0441
   },
   {
    "name": "drum_shaft",
@@ -452,20 +454,20 @@
    "fails": [],
    "warns": [],
    "status": "NoError",
-   "volume_mm3": 170223.87,
-   "area_mm2": 58110.36,
-   "mass_g": 211.08,
+   "volume_mm3": 174196.04,
+   "area_mm2": 59358.1,
+   "mass_g": 216.0,
    "shells": 1,
-   "genus": 12,
+   "genus": 13,
    "stl_watertight": true,
    "print_bbox": [
-    240.12,
-    238.74,
+    240.55,
+    241.46,
     22.0
    ],
-   "bed_contact_mm2": 19127.5,
+   "bed_contact_mm2": 19636.6,
    "overhang_mm2": 61.5,
-   "overhang_frac": 0.0011
+   "overhang_frac": 0.001
   },
   {
    "name": "launch_side_r",
@@ -475,18 +477,18 @@
    "fails": [],
    "warns": [],
    "status": "NoError",
-   "volume_mm3": 158877.39,
-   "area_mm2": 55815.35,
-   "mass_g": 197.01,
+   "volume_mm3": 162779.86,
+   "area_mm2": 57165.56,
+   "mass_g": 201.85,
    "shells": 1,
-   "genus": 12,
+   "genus": 13,
    "stl_watertight": true,
    "print_bbox": [
-    238.74,
-    240.12,
+    241.46,
+    240.55,
     22.0
    ],
-   "bed_contact_mm2": 18124.7,
+   "bed_contact_mm2": 18633.7,
    "overhang_mm2": 61.5,
    "overhang_frac": 0.0011
   },
@@ -497,12 +499,12 @@
    "printed": true,
    "fails": [],
    "warns": [
-    "overhang 950.7 mm2 steeper than 45 deg: needs supports or a better print_tf"
+    "overhang 988.4 mm2 steeper than 45 deg: needs supports or a better print_tf"
    ],
    "status": "NoError",
-   "volume_mm3": 175654.27,
-   "area_mm2": 64087.98,
-   "mass_g": 217.81,
+   "volume_mm3": 175486.12,
+   "area_mm2": 64243.4,
+   "mass_g": 217.6,
    "shells": 1,
    "genus": 4,
    "stl_watertight": true,
@@ -512,8 +514,8 @@
     212.8
    ],
    "bed_contact_mm2": 2202.7,
-   "overhang_mm2": 950.7,
-   "overhang_frac": 0.0148
+   "overhang_mm2": 988.4,
+   "overhang_frac": 0.0154
   },
   {
    "name": "launch_rail_front",
@@ -522,23 +524,23 @@
    "printed": true,
    "fails": [],
    "warns": [
-    "overhang 882.7 mm2 steeper than 45 deg: needs supports or a better print_tf"
+    "overhang 377.3 mm2 steeper than 45 deg: needs supports or a better print_tf"
    ],
    "status": "NoError",
-   "volume_mm3": 264968.49,
-   "area_mm2": 81077.63,
-   "mass_g": 328.56,
+   "volume_mm3": 267026.06,
+   "area_mm2": 81316.18,
+   "mass_g": 331.11,
    "shells": 1,
-   "genus": 9,
+   "genus": 7,
    "stl_watertight": true,
    "print_bbox": [
     56.0,
     150.0,
-    224.3
+    224.45
    ],
    "bed_contact_mm2": 4978.1,
-   "overhang_mm2": 882.7,
-   "overhang_frac": 0.0109
+   "overhang_mm2": 377.3,
+   "overhang_frac": 0.0046
   },
   {
    "name": "launch_carriage",
@@ -547,23 +549,23 @@
    "printed": true,
    "fails": [],
    "warns": [
-    "overhang 2463.4 mm2 steeper than 45 deg: needs supports or a better print_tf"
+    "overhang 2546.1 mm2 steeper than 45 deg: needs supports or a better print_tf"
    ],
    "status": "NoError",
-   "volume_mm3": 51961.93,
-   "area_mm2": 35287.06,
-   "mass_g": 64.95,
+   "volume_mm3": 52274.01,
+   "area_mm2": 35039.03,
+   "mass_g": 65.34,
    "shells": 1,
    "genus": 64,
    "stl_watertight": true,
    "print_bbox": [
     197.02,
     194.83,
-    43.0
+    42.4
    ],
    "bed_contact_mm2": 1763.2,
-   "overhang_mm2": 2463.4,
-   "overhang_frac": 0.0698
+   "overhang_mm2": 2546.1,
+   "overhang_frac": 0.0727
   },
   {
    "name": "launch_carriage_yoke",
@@ -572,14 +574,14 @@
    "printed": true,
    "fails": [],
    "warns": [
-    "overhang 224.9 mm2 steeper than 45 deg: needs supports or a better print_tf"
+    "overhang 232.9 mm2 steeper than 45 deg: needs supports or a better print_tf"
    ],
    "status": "NoError",
-   "volume_mm3": 61601.99,
-   "area_mm2": 43887.74,
-   "mass_g": 77.0,
+   "volume_mm3": 61473.34,
+   "area_mm2": 43813.71,
+   "mass_g": 76.84,
    "shells": 1,
-   "genus": 17,
+   "genus": 15,
    "stl_watertight": true,
    "print_bbox": [
     53.0,
@@ -587,8 +589,8 @@
     140.0
    ],
    "bed_contact_mm2": 4098.4,
-   "overhang_mm2": 224.9,
-   "overhang_frac": 0.0051
+   "overhang_mm2": 232.9,
+   "overhang_frac": 0.0053
   },
   {
    "name": "launch_big_gear",
@@ -596,22 +598,24 @@
    "material": "PPA-CF",
    "printed": true,
    "fails": [],
-   "warns": [],
+   "warns": [
+    "overhang 159.5 mm2 steeper than 45 deg: needs supports or a better print_tf"
+   ],
    "status": "NoError",
-   "volume_mm3": 124562.29,
-   "area_mm2": 41089.24,
-   "mass_g": 155.7,
+   "volume_mm3": 123774.12,
+   "area_mm2": 41005.68,
+   "mass_g": 154.72,
    "shells": 1,
    "genus": 1,
    "stl_watertight": true,
    "print_bbox": [
-    104.98,
-    104.98,
+    104.99,
+    104.99,
     27.5
    ],
-   "bed_contact_mm2": 7450.3,
-   "overhang_mm2": 1.1,
-   "overhang_frac": 0.0
+   "bed_contact_mm2": 7103.2,
+   "overhang_mm2": 159.5,
+   "overhang_frac": 0.0039
   },
   {
    "name": "launch_drive_gear",
@@ -619,22 +623,24 @@
    "material": "PPA-CF",
    "printed": true,
    "fails": [],
-   "warns": [],
+   "warns": [
+    "overhang 104.8 mm2 steeper than 45 deg: needs supports or a better print_tf"
+   ],
    "status": "NoError",
-   "volume_mm3": 21702.63,
-   "area_mm2": 12198.51,
-   "mass_g": 27.13,
+   "volume_mm3": 21385.72,
+   "area_mm2": 12145.38,
+   "mass_g": 26.73,
    "shells": 1,
    "genus": 1,
    "stl_watertight": true,
    "print_bbox": [
     70.0,
-    69.68,
+    69.66,
     16.5
    ],
-   "bed_contact_mm2": 2119.9,
-   "overhang_mm2": 0.0,
-   "overhang_frac": 0.0
+   "bed_contact_mm2": 1891.2,
+   "overhang_mm2": 104.8,
+   "overhang_frac": 0.0086
   },
   {
    "name": "launch_sprag",
@@ -672,11 +678,11 @@
    "fails": [],
    "warns": [],
    "status": "NoError",
-   "volume_mm3": 49149.12,
-   "area_mm2": 13864.24,
-   "mass_g": 61.44,
+   "volume_mm3": 49049.3,
+   "area_mm2": 13998.94,
+   "mass_g": 61.31,
    "shells": 1,
-   "genus": 0,
+   "genus": 1,
    "stl_watertight": true,
    "print_bbox": [
     48.0,
@@ -684,8 +690,8 @@
     106.5
    ],
    "bed_contact_mm2": 1304.0,
-   "overhang_mm2": 2.5,
-   "overhang_frac": 0.0002
+   "overhang_mm2": 39.1,
+   "overhang_frac": 0.0028
   },
   {
    "name": "launch_gear_stub",
@@ -695,20 +701,20 @@
    "fails": [],
    "warns": [],
    "status": "NoError",
-   "volume_mm3": 44844.43,
-   "area_mm2": 12360.24,
-   "mass_g": 56.06,
+   "volume_mm3": 43732.73,
+   "area_mm2": 12087.95,
+   "mass_g": 54.67,
    "shells": 1,
-   "genus": 1,
+   "genus": 2,
    "stl_watertight": true,
    "print_bbox": [
     60.0,
     60.0,
-    84.0
+    80.5
    ],
-   "bed_contact_mm2": 2826.9,
-   "overhang_mm2": 32.2,
-   "overhang_frac": 0.0026
+   "bed_contact_mm2": 2768.9,
+   "overhang_mm2": 40.1,
+   "overhang_frac": 0.0033
   },
   {
    "name": "launch_spacer_drive",
@@ -809,23 +815,23 @@
    "printed": true,
    "fails": [],
    "warns": [
-    "overhang 101.6 mm2 steeper than 45 deg: needs supports or a better print_tf"
+    "overhang 187.6 mm2 steeper than 45 deg: needs supports or a better print_tf"
    ],
    "status": "NoError",
-   "volume_mm3": 19414.71,
-   "area_mm2": 9291.34,
-   "mass_g": 23.49,
+   "volume_mm3": 19809.85,
+   "area_mm2": 9918.28,
+   "mass_g": 23.97,
    "shells": 1,
-   "genus": 2,
+   "genus": 4,
    "stl_watertight": true,
    "print_bbox": [
-    60.0,
+    63.0,
     28.0,
     23.0
    ],
-   "bed_contact_mm2": 872.8,
-   "overhang_mm2": 101.6,
-   "overhang_frac": 0.0109
+   "bed_contact_mm2": 956.8,
+   "overhang_mm2": 187.6,
+   "overhang_frac": 0.0189
   },
   {
    "name": "launch_pin_yoke_l",
@@ -835,18 +841,18 @@
    "fails": [],
    "warns": [],
    "status": "NoError",
-   "volume_mm3": 2032.49,
-   "area_mm2": 1276.24,
+   "volume_mm3": 2031.79,
+   "area_mm2": 1276.34,
    "mass_g": 2.54,
    "shells": 1,
-   "genus": 1,
+   "genus": 0,
    "stl_watertight": true,
    "print_bbox": [
     14.0,
     39.4,
     7.35
    ],
-   "bed_contact_mm2": 188.6,
+   "bed_contact_mm2": 192.4,
    "overhang_mm2": 7.5,
    "overhang_frac": 0.0059
   },
@@ -858,18 +864,18 @@
    "fails": [],
    "warns": [],
    "status": "NoError",
-   "volume_mm3": 2032.49,
-   "area_mm2": 1276.24,
+   "volume_mm3": 2031.79,
+   "area_mm2": 1276.34,
    "mass_g": 2.54,
    "shells": 1,
-   "genus": 1,
+   "genus": 0,
    "stl_watertight": true,
    "print_bbox": [
     14.0,
     39.4,
     7.35
    ],
-   "bed_contact_mm2": 188.6,
+   "bed_contact_mm2": 192.4,
    "overhang_mm2": 7.5,
    "overhang_frac": 0.0059
   },
@@ -880,23 +886,23 @@
    "printed": true,
    "fails": [],
    "warns": [
-    "overhang 101.6 mm2 steeper than 45 deg: needs supports or a better print_tf"
+    "overhang 187.6 mm2 steeper than 45 deg: needs supports or a better print_tf"
    ],
    "status": "NoError",
-   "volume_mm3": 19414.71,
-   "area_mm2": 9291.34,
-   "mass_g": 23.49,
+   "volume_mm3": 19809.85,
+   "area_mm2": 9918.28,
+   "mass_g": 23.97,
    "shells": 1,
-   "genus": 2,
+   "genus": 4,
    "stl_watertight": true,
    "print_bbox": [
-    60.0,
+    63.0,
     28.0,
     23.0
    ],
-   "bed_contact_mm2": 872.8,
-   "overhang_mm2": 101.6,
-   "overhang_frac": 0.0109
+   "bed_contact_mm2": 956.8,
+   "overhang_mm2": 187.6,
+   "overhang_frac": 0.0189
   },
   {
    "name": "launch_pin_yoke_r",
@@ -906,18 +912,18 @@
    "fails": [],
    "warns": [],
    "status": "NoError",
-   "volume_mm3": 2032.49,
-   "area_mm2": 1276.24,
+   "volume_mm3": 2031.79,
+   "area_mm2": 1276.34,
    "mass_g": 2.54,
    "shells": 1,
-   "genus": 1,
+   "genus": 0,
    "stl_watertight": true,
    "print_bbox": [
     14.0,
     39.4,
     7.35
    ],
-   "bed_contact_mm2": 188.6,
+   "bed_contact_mm2": 192.4,
    "overhang_mm2": 7.5,
    "overhang_frac": 0.0059
   },
@@ -929,18 +935,18 @@
    "fails": [],
    "warns": [],
    "status": "NoError",
-   "volume_mm3": 2032.49,
-   "area_mm2": 1276.24,
+   "volume_mm3": 2031.79,
+   "area_mm2": 1276.34,
    "mass_g": 2.54,
    "shells": 1,
-   "genus": 1,
+   "genus": 0,
    "stl_watertight": true,
    "print_bbox": [
     14.0,
     39.4,
     7.35
    ],
-   "bed_contact_mm2": 188.6,
+   "bed_contact_mm2": 192.4,
    "overhang_mm2": 7.5,
    "overhang_frac": 0.0059
   },
@@ -1258,20 +1264,20 @@
    "fails": [],
    "warns": [],
    "status": "NoError",
-   "volume_mm3": 3806.35,
-   "area_mm2": 2735.05,
-   "mass_g": 4.72,
+   "volume_mm3": 3611.08,
+   "area_mm2": 2671.86,
+   "mass_g": 4.48,
    "shells": 1,
    "genus": 2,
    "stl_watertight": true,
    "print_bbox": [
-    59.0,
+    57.5,
     37.8,
     8.0
    ],
-   "bed_contact_mm2": 391.2,
+   "bed_contact_mm2": 366.8,
    "overhang_mm2": 74.5,
-   "overhang_frac": 0.0272
+   "overhang_frac": 0.0279
   },
   {
    "name": "launch_sw_home",
@@ -1281,20 +1287,20 @@
    "fails": [],
    "warns": [],
    "status": "NoError",
-   "volume_mm3": 3806.35,
-   "area_mm2": 2735.05,
-   "mass_g": 4.72,
+   "volume_mm3": 3611.08,
+   "area_mm2": 2671.86,
+   "mass_g": 4.48,
    "shells": 1,
    "genus": 2,
    "stl_watertight": true,
    "print_bbox": [
-    59.0,
+    57.5,
     37.8,
     8.0
    ],
-   "bed_contact_mm2": 391.2,
+   "bed_contact_mm2": 366.8,
    "overhang_mm2": 74.5,
-   "overhang_frac": 0.0272
+   "overhang_frac": 0.0279
   },
   {
    "name": "launch_line_a0",
@@ -1446,8 +1452,8 @@
     "30 shells"
    ],
    "status": "NoError",
-   "volume_mm3": 150423.18,
-   "area_mm2": 128266.89,
+   "volume_mm3": 151086.64,
+   "area_mm2": 128862.44,
    "mass_g": null,
    "shells": 30,
    "genus": 37
@@ -1460,20 +1466,20 @@
    "fails": [],
    "warns": [],
    "status": "NoError",
-   "volume_mm3": 55908.67,
-   "area_mm2": 11675.65,
-   "mass_g": 69.89,
+   "volume_mm3": 57585.68,
+   "area_mm2": 12101.35,
+   "mass_g": 71.98,
    "shells": 1,
    "genus": 1,
    "stl_watertight": true,
    "print_bbox": [
     34.0,
     33.99,
-    137.5
+    144.5
    ],
    "bed_contact_mm2": 530.7,
-   "overhang_mm2": 50.3,
-   "overhang_frac": 0.0043
+   "overhang_mm2": 55.3,
+   "overhang_frac": 0.0046
   },
   {
    "name": "winch_gear",
@@ -1481,22 +1487,24 @@
    "material": "PPA-CF",
    "printed": true,
    "fails": [],
-   "warns": [],
+   "warns": [
+    "overhang 100.8 mm2 steeper than 45 deg: needs supports or a better print_tf"
+   ],
    "status": "NoError",
-   "volume_mm3": 23965.87,
-   "area_mm2": 9113.12,
-   "mass_g": 29.96,
+   "volume_mm3": 26793.77,
+   "area_mm2": 10138.8,
+   "mass_g": 33.49,
    "shells": 1,
-   "genus": 3,
+   "genus": 2,
    "stl_watertight": true,
    "print_bbox": [
     55.0,
     55.0,
-    21.0
+    28.0
    ],
-   "bed_contact_mm2": 1644.6,
-   "overhang_mm2": 17.4,
-   "overhang_frac": 0.0019
+   "bed_contact_mm2": 1500.4,
+   "overhang_mm2": 100.8,
+   "overhang_frac": 0.0099
   },
   {
    "name": "winch_collar",
@@ -1566,20 +1574,20 @@
    "fails": [],
    "warns": [],
    "status": "NoError",
-   "volume_mm3": 35159.78,
-   "area_mm2": 11313.74,
-   "mass_g": 43.6,
+   "volume_mm3": 34917.96,
+   "area_mm2": 11296.25,
+   "mass_g": 43.3,
    "shells": 1,
    "genus": 1,
    "stl_watertight": true,
    "print_bbox": [
     70.0,
-    69.67,
+    69.66,
     12.0
    ],
-   "bed_contact_mm2": 2863.0,
-   "overhang_mm2": 0.1,
-   "overhang_frac": 0.0
+   "bed_contact_mm2": 2675.9,
+   "overhang_mm2": 99.7,
+   "overhang_frac": 0.0088
   },
   {
    "name": "winch_idler_2",
@@ -1589,20 +1597,20 @@
    "fails": [],
    "warns": [],
    "status": "NoError",
-   "volume_mm3": 35159.78,
-   "area_mm2": 11313.74,
-   "mass_g": 43.6,
+   "volume_mm3": 34917.96,
+   "area_mm2": 11296.25,
+   "mass_g": 43.3,
    "shells": 1,
    "genus": 1,
    "stl_watertight": true,
    "print_bbox": [
     70.0,
-    69.67,
+    69.66,
     12.0
    ],
-   "bed_contact_mm2": 2863.0,
-   "overhang_mm2": 0.1,
-   "overhang_frac": 0.0
+   "bed_contact_mm2": 2675.9,
+   "overhang_mm2": 99.7,
+   "overhang_frac": 0.0088
   },
   {
    "name": "winch_idler_3",
@@ -1612,20 +1620,20 @@
    "fails": [],
    "warns": [],
    "status": "NoError",
-   "volume_mm3": 35159.78,
-   "area_mm2": 11313.74,
-   "mass_g": 43.6,
+   "volume_mm3": 34917.96,
+   "area_mm2": 11296.25,
+   "mass_g": 43.3,
    "shells": 1,
    "genus": 1,
    "stl_watertight": true,
    "print_bbox": [
     70.0,
-    69.67,
+    69.66,
     12.0
    ],
-   "bed_contact_mm2": 2863.0,
-   "overhang_mm2": 0.1,
-   "overhang_frac": 0.0
+   "bed_contact_mm2": 2675.9,
+   "overhang_mm2": 99.7,
+   "overhang_frac": 0.0088
   },
   {
    "name": "winch_idler_bar",
@@ -1635,18 +1643,18 @@
    "fails": [],
    "warns": [],
    "status": "NoError",
-   "volume_mm3": 20637.82,
-   "area_mm2": 10707.71,
-   "mass_g": 25.59,
+   "volume_mm3": 41180.43,
+   "area_mm2": 16988.91,
+   "mass_g": 51.06,
    "shells": 1,
    "genus": 3,
    "stl_watertight": true,
    "print_bbox": [
-    158.22,
-    53.13,
-    5.0
+    195.18,
+    109.03,
+    7.0
    ],
-   "bed_contact_mm2": 4127.6,
+   "bed_contact_mm2": 6138.1,
    "overhang_mm2": 0.0,
    "overhang_frac": 0.0
   },
@@ -1683,9 +1691,9 @@
     "overhang 1066.7 mm2 steeper than 45 deg: needs supports or a better print_tf"
    ],
    "status": "NoError",
-   "volume_mm3": 104539.79,
-   "area_mm2": 41218.0,
-   "mass_g": 129.63,
+   "volume_mm3": 103827.99,
+   "area_mm2": 41008.25,
+   "mass_g": 128.75,
    "shells": 1,
    "genus": 7,
    "stl_watertight": true,
@@ -1694,9 +1702,9 @@
     124.89,
     82.0
    ],
-   "bed_contact_mm2": 2668.7,
+   "bed_contact_mm2": 2612.7,
    "overhang_mm2": 1066.7,
-   "overhang_frac": 0.0259
+   "overhang_frac": 0.026
   },
   {
    "name": "winch_finger_collar",
@@ -1706,9 +1714,9 @@
    "fails": [],
    "warns": [],
    "status": "NoError",
-   "volume_mm3": 2164.63,
-   "area_mm2": 1647.32,
-   "mass_g": 2.62,
+   "volume_mm3": 2172.28,
+   "area_mm2": 1657.16,
+   "mass_g": 2.63,
    "shells": 1,
    "genus": 1,
    "stl_watertight": true,
@@ -1718,8 +1726,8 @@
     9.0
    ],
    "bed_contact_mm2": 263.7,
-   "overhang_mm2": 73.7,
-   "overhang_frac": 0.0447
+   "overhang_mm2": 36.7,
+   "overhang_frac": 0.0221
   },
   {
    "name": "winch_finger_drum",
@@ -1729,9 +1737,9 @@
    "fails": [],
    "warns": [],
    "status": "NoError",
-   "volume_mm3": 2164.63,
-   "area_mm2": 1647.32,
-   "mass_g": 2.62,
+   "volume_mm3": 2172.28,
+   "area_mm2": 1657.16,
+   "mass_g": 2.63,
    "shells": 1,
    "genus": 1,
    "stl_watertight": true,
@@ -1741,8 +1749,8 @@
     9.0
    ],
    "bed_contact_mm2": 263.7,
-   "overhang_mm2": 73.7,
-   "overhang_frac": 0.0447
+   "overhang_mm2": 36.7,
+   "overhang_frac": 0.0221
   },
   {
    "name": "winch_bracket",
@@ -1750,24 +1758,22 @@
    "material": "PLA",
    "printed": true,
    "fails": [],
-   "warns": [
-    "overhang 128.0 mm2 steeper than 45 deg: needs supports or a better print_tf"
-   ],
+   "warns": [],
    "status": "NoError",
-   "volume_mm3": 230558.21,
-   "area_mm2": 66222.64,
-   "mass_g": 285.89,
+   "volume_mm3": 227473.59,
+   "area_mm2": 65315.6,
+   "mass_g": 282.07,
    "shells": 1,
-   "genus": 7,
+   "genus": 5,
    "stl_watertight": true,
    "print_bbox": [
     215.88,
-    217.98,
+    218.49,
     42.8
    ],
-   "bed_contact_mm2": 18588.3,
-   "overhang_mm2": 128.0,
-   "overhang_frac": 0.0019
+   "bed_contact_mm2": 18612.2,
+   "overhang_mm2": 82.5,
+   "overhang_frac": 0.0013
   },
   {
    "name": "winch_sw_index",
@@ -1777,20 +1783,20 @@
    "fails": [],
    "warns": [],
    "status": "NoError",
-   "volume_mm3": 3806.35,
-   "area_mm2": 2735.05,
-   "mass_g": 4.72,
+   "volume_mm3": 3611.08,
+   "area_mm2": 2671.86,
+   "mass_g": 4.48,
    "shells": 1,
    "genus": 2,
    "stl_watertight": true,
    "print_bbox": [
-    59.0,
+    57.5,
     37.8,
     8.0
    ],
-   "bed_contact_mm2": 391.2,
+   "bed_contact_mm2": 366.8,
    "overhang_mm2": 74.5,
-   "overhang_frac": 0.0272
+   "overhang_frac": 0.0279
   },
   {
    "name": "base_jetson",
@@ -1813,19 +1819,19 @@
   {
    "a": "drum_coupler",
    "b": "winch_sw_index",
-   "max_vol_mm3": 0.729,
-   "n_states": 10587,
-   "worst_state": 13754,
-   "phase": "tow",
-   "t": 57.68085106382979,
+   "max_vol_mm3": 0.727,
+   "n_states": 10586,
+   "worst_state": 30507,
+   "phase": "approach",
+   "t": 68.65283018867925,
    "why": "the nub rides on the bumps"
   },
   {
    "a": "launch_backstop",
    "b": "launch_gear_stub",
    "max_vol_mm3": 208.323,
-   "n_states": 2337,
-   "worst_state": 8487,
+   "n_states": 2334,
+   "worst_state": 8483,
    "phase": "flight",
    "t": 49.6,
    "why": "the stub's key in the bearing's inner ring"
@@ -1833,481 +1839,481 @@
   {
    "a": "launch_carriage_yoke",
    "b": "launch_bumper_l",
-   "max_vol_mm3": 2474.879,
-   "n_states": 6,
-   "worst_state": 38254,
+   "max_vol_mm3": 2479.539,
+   "n_states": 1027,
+   "worst_state": 38260,
    "phase": "launch_stop",
    "t": null,
-   "why": "the lobes press the bumpers (drawn at rest)"
+   "why": "the lobes press the bumpers (3 mm too long on purpose)"
   },
   {
    "a": "launch_carriage_yoke",
    "b": "launch_bumper_r",
-   "max_vol_mm3": 2474.879,
-   "n_states": 6,
-   "worst_state": 38254,
+   "max_vol_mm3": 2479.539,
+   "n_states": 1027,
+   "worst_state": 38260,
    "phase": "launch_stop",
    "t": null,
-   "why": "the lobes press the bumpers (drawn at rest)"
+   "why": "the lobes press the bumpers (3 mm too long on purpose)"
   },
   {
    "a": "launch_carriage_yoke",
    "b": "launch_sw_home",
    "max_vol_mm3": 0.367,
-   "n_states": 30,
-   "worst_state": 31123,
+   "n_states": 54,
+   "worst_state": 31152,
    "phase": "re_cock",
-   "t": 70.82307692307693,
+   "t": 70.99230769230769,
    "why": "the tab presses the nub"
   },
   {
    "a": "launch_line_a0",
    "b": "launch_line_a1",
-   "max_vol_mm3": 38.007,
+   "max_vol_mm3": 38.005,
    "n_states": 2035,
-   "worst_state": 6864,
-   "phase": "fire_draw",
-   "t": 48.1,
+   "worst_state": 38209,
+   "phase": "launch_sweep",
+   "t": null,
    "why": "telescoped model of one straight line"
   },
   {
    "a": "launch_line_a0",
    "b": "launch_line_a2",
-   "max_vol_mm3": 38.003,
-   "n_states": 970,
-   "worst_state": 6864,
-   "phase": "fire_draw",
-   "t": 48.1,
+   "max_vol_mm3": 38.001,
+   "n_states": 969,
+   "worst_state": 38209,
+   "phase": "launch_sweep",
+   "t": null,
    "why": "telescoped model of one straight line"
   },
   {
    "a": "launch_line_a0",
    "b": "launch_line_a3",
-   "max_vol_mm3": 38.0,
-   "n_states": 864,
-   "worst_state": 6864,
-   "phase": "fire_draw",
-   "t": 48.1,
+   "max_vol_mm3": 37.996,
+   "n_states": 863,
+   "worst_state": 38209,
+   "phase": "launch_sweep",
+   "t": null,
    "why": "telescoped model of one straight line"
   },
   {
    "a": "launch_line_a0",
    "b": "launch_line_a4",
-   "max_vol_mm3": 37.997,
-   "n_states": 676,
-   "worst_state": 6864,
-   "phase": "fire_draw",
-   "t": 48.1,
+   "max_vol_mm3": 37.991,
+   "n_states": 770,
+   "worst_state": 38209,
+   "phase": "launch_sweep",
+   "t": null,
    "why": "telescoped model of one straight line"
   },
   {
    "a": "launch_line_a0",
    "b": "launch_line_a5",
-   "max_vol_mm3": 37.993,
-   "n_states": 684,
-   "worst_state": 6864,
-   "phase": "fire_draw",
-   "t": 48.1,
+   "max_vol_mm3": 37.987,
+   "n_states": 678,
+   "worst_state": 38209,
+   "phase": "launch_sweep",
+   "t": null,
    "why": "telescoped model of one straight line"
   },
   {
    "a": "launch_line_a0",
    "b": "launch_line_a6",
-   "max_vol_mm3": 37.99,
-   "n_states": 597,
-   "worst_state": 6864,
-   "phase": "fire_draw",
-   "t": 48.1,
+   "max_vol_mm3": 37.982,
+   "n_states": 594,
+   "worst_state": 38209,
+   "phase": "launch_sweep",
+   "t": null,
    "why": "telescoped model of one straight line"
   },
   {
    "a": "launch_line_a0",
    "b": "launch_line_a7",
-   "max_vol_mm3": 37.987,
-   "n_states": 544,
-   "worst_state": 6864,
-   "phase": "fire_draw",
-   "t": 48.1,
+   "max_vol_mm3": 37.977,
+   "n_states": 536,
+   "worst_state": 38209,
+   "phase": "launch_sweep",
+   "t": null,
    "why": "telescoped model of one straight line"
   },
   {
    "a": "launch_line_a0",
    "b": "launch_line_a8",
-   "max_vol_mm3": 37.983,
-   "n_states": 486,
-   "worst_state": 6864,
-   "phase": "fire_draw",
-   "t": 48.1,
+   "max_vol_mm3": 37.973,
+   "n_states": 480,
+   "worst_state": 38209,
+   "phase": "launch_sweep",
+   "t": null,
    "why": "telescoped model of one straight line"
   },
   {
    "a": "launch_line_a0",
    "b": "winch_line_pack",
-   "max_vol_mm3": 1.105,
-   "n_states": 15049,
-   "worst_state": 1372,
-   "phase": "take_up",
-   "t": 10.96,
+   "max_vol_mm3": 0.957,
+   "n_states": 14694,
+   "worst_state": 13506,
+   "phase": "tow",
+   "t": 57.59424460431655,
    "why": "the line leaves the pack at the drum top"
   },
   {
    "a": "launch_line_a1",
    "b": "launch_line_a2",
-   "max_vol_mm3": 38.007,
+   "max_vol_mm3": 38.005,
    "n_states": 2035,
-   "worst_state": 6864,
-   "phase": "fire_draw",
-   "t": 48.1,
+   "worst_state": 38209,
+   "phase": "launch_sweep",
+   "t": null,
    "why": "telescoped model of one straight line"
   },
   {
    "a": "launch_line_a1",
    "b": "launch_line_a3",
-   "max_vol_mm3": 38.003,
-   "n_states": 970,
-   "worst_state": 6864,
-   "phase": "fire_draw",
-   "t": 48.1,
+   "max_vol_mm3": 38.001,
+   "n_states": 969,
+   "worst_state": 38209,
+   "phase": "launch_sweep",
+   "t": null,
    "why": "telescoped model of one straight line"
   },
   {
    "a": "launch_line_a1",
    "b": "launch_line_a4",
-   "max_vol_mm3": 38.0,
-   "n_states": 864,
-   "worst_state": 6864,
-   "phase": "fire_draw",
-   "t": 48.1,
+   "max_vol_mm3": 37.996,
+   "n_states": 863,
+   "worst_state": 38209,
+   "phase": "launch_sweep",
+   "t": null,
    "why": "telescoped model of one straight line"
   },
   {
    "a": "launch_line_a1",
    "b": "launch_line_a5",
-   "max_vol_mm3": 37.997,
-   "n_states": 676,
-   "worst_state": 6864,
-   "phase": "fire_draw",
-   "t": 48.1,
+   "max_vol_mm3": 37.991,
+   "n_states": 770,
+   "worst_state": 38209,
+   "phase": "launch_sweep",
+   "t": null,
    "why": "telescoped model of one straight line"
   },
   {
    "a": "launch_line_a1",
    "b": "launch_line_a6",
-   "max_vol_mm3": 37.993,
-   "n_states": 684,
-   "worst_state": 6864,
-   "phase": "fire_draw",
-   "t": 48.1,
+   "max_vol_mm3": 37.987,
+   "n_states": 678,
+   "worst_state": 38209,
+   "phase": "launch_sweep",
+   "t": null,
    "why": "telescoped model of one straight line"
   },
   {
    "a": "launch_line_a1",
    "b": "launch_line_a7",
-   "max_vol_mm3": 37.99,
-   "n_states": 597,
-   "worst_state": 6864,
-   "phase": "fire_draw",
-   "t": 48.1,
+   "max_vol_mm3": 37.982,
+   "n_states": 594,
+   "worst_state": 38209,
+   "phase": "launch_sweep",
+   "t": null,
    "why": "telescoped model of one straight line"
   },
   {
    "a": "launch_line_a1",
+   "b": "launch_line_a8",
+   "max_vol_mm3": 37.977,
+   "n_states": 536,
+   "worst_state": 38209,
+   "phase": "launch_sweep",
+   "t": null,
+   "why": "telescoped model of one straight line"
+  },
+  {
+   "a": "launch_line_a1",
+   "b": "winch_line_pack",
+   "max_vol_mm3": 0.954,
+   "n_states": 760,
+   "worst_state": 38209,
+   "phase": "launch_sweep",
+   "t": null,
+   "why": "the line leaves the pack at the drum top"
+  },
+  {
+   "a": "launch_line_a2",
+   "b": "launch_line_a3",
+   "max_vol_mm3": 38.005,
+   "n_states": 2035,
+   "worst_state": 38209,
+   "phase": "launch_sweep",
+   "t": null,
+   "why": "telescoped model of one straight line"
+  },
+  {
+   "a": "launch_line_a2",
+   "b": "launch_line_a4",
+   "max_vol_mm3": 38.001,
+   "n_states": 969,
+   "worst_state": 38209,
+   "phase": "launch_sweep",
+   "t": null,
+   "why": "telescoped model of one straight line"
+  },
+  {
+   "a": "launch_line_a2",
+   "b": "launch_line_a5",
+   "max_vol_mm3": 37.996,
+   "n_states": 863,
+   "worst_state": 38209,
+   "phase": "launch_sweep",
+   "t": null,
+   "why": "telescoped model of one straight line"
+  },
+  {
+   "a": "launch_line_a2",
+   "b": "launch_line_a6",
+   "max_vol_mm3": 37.991,
+   "n_states": 770,
+   "worst_state": 38209,
+   "phase": "launch_sweep",
+   "t": null,
+   "why": "telescoped model of one straight line"
+  },
+  {
+   "a": "launch_line_a2",
+   "b": "launch_line_a7",
+   "max_vol_mm3": 37.987,
+   "n_states": 678,
+   "worst_state": 38209,
+   "phase": "launch_sweep",
+   "t": null,
+   "why": "telescoped model of one straight line"
+  },
+  {
+   "a": "launch_line_a2",
+   "b": "launch_line_a8",
+   "max_vol_mm3": 37.982,
+   "n_states": 594,
+   "worst_state": 38209,
+   "phase": "launch_sweep",
+   "t": null,
+   "why": "telescoped model of one straight line"
+  },
+  {
+   "a": "launch_line_a2",
+   "b": "winch_line_pack",
+   "max_vol_mm3": 0.952,
+   "n_states": 363,
+   "worst_state": 38209,
+   "phase": "launch_sweep",
+   "t": null,
+   "why": "the line leaves the pack at the drum top"
+  },
+  {
+   "a": "launch_line_a3",
+   "b": "launch_line_a4",
+   "max_vol_mm3": 38.005,
+   "n_states": 2035,
+   "worst_state": 38209,
+   "phase": "launch_sweep",
+   "t": null,
+   "why": "telescoped model of one straight line"
+  },
+  {
+   "a": "launch_line_a3",
+   "b": "launch_line_a5",
+   "max_vol_mm3": 38.001,
+   "n_states": 969,
+   "worst_state": 38209,
+   "phase": "launch_sweep",
+   "t": null,
+   "why": "telescoped model of one straight line"
+  },
+  {
+   "a": "launch_line_a3",
+   "b": "launch_line_a6",
+   "max_vol_mm3": 37.996,
+   "n_states": 863,
+   "worst_state": 38209,
+   "phase": "launch_sweep",
+   "t": null,
+   "why": "telescoped model of one straight line"
+  },
+  {
+   "a": "launch_line_a3",
+   "b": "launch_line_a7",
+   "max_vol_mm3": 37.991,
+   "n_states": 770,
+   "worst_state": 38209,
+   "phase": "launch_sweep",
+   "t": null,
+   "why": "telescoped model of one straight line"
+  },
+  {
+   "a": "launch_line_a3",
    "b": "launch_line_a8",
    "max_vol_mm3": 37.987,
-   "n_states": 544,
-   "worst_state": 6864,
-   "phase": "fire_draw",
-   "t": 48.1,
-   "why": "telescoped model of one straight line"
-  },
-  {
-   "a": "launch_line_a1",
-   "b": "winch_line_pack",
-   "max_vol_mm3": 1.104,
-   "n_states": 944,
-   "worst_state": 6973,
-   "phase": "fire_take_up",
-   "t": 48.650000000000006,
-   "why": "the line leaves the pack at the drum top"
-  },
-  {
-   "a": "launch_line_a2",
-   "b": "launch_line_a3",
-   "max_vol_mm3": 38.007,
-   "n_states": 2035,
-   "worst_state": 6864,
-   "phase": "fire_draw",
-   "t": 48.1,
-   "why": "telescoped model of one straight line"
-  },
-  {
-   "a": "launch_line_a2",
-   "b": "launch_line_a4",
-   "max_vol_mm3": 38.003,
-   "n_states": 970,
-   "worst_state": 6864,
-   "phase": "fire_draw",
-   "t": 48.1,
-   "why": "telescoped model of one straight line"
-  },
-  {
-   "a": "launch_line_a2",
-   "b": "launch_line_a5",
-   "max_vol_mm3": 38.0,
-   "n_states": 864,
-   "worst_state": 6864,
-   "phase": "fire_draw",
-   "t": 48.1,
-   "why": "telescoped model of one straight line"
-  },
-  {
-   "a": "launch_line_a2",
-   "b": "launch_line_a6",
-   "max_vol_mm3": 37.997,
-   "n_states": 676,
-   "worst_state": 6864,
-   "phase": "fire_draw",
-   "t": 48.1,
-   "why": "telescoped model of one straight line"
-  },
-  {
-   "a": "launch_line_a2",
-   "b": "launch_line_a7",
-   "max_vol_mm3": 37.993,
-   "n_states": 684,
-   "worst_state": 6864,
-   "phase": "fire_draw",
-   "t": 48.1,
-   "why": "telescoped model of one straight line"
-  },
-  {
-   "a": "launch_line_a2",
-   "b": "launch_line_a8",
-   "max_vol_mm3": 37.99,
-   "n_states": 597,
-   "worst_state": 6864,
-   "phase": "fire_draw",
-   "t": 48.1,
-   "why": "telescoped model of one straight line"
-  },
-  {
-   "a": "launch_line_a2",
-   "b": "winch_line_pack",
-   "max_vol_mm3": 1.102,
-   "n_states": 543,
-   "worst_state": 6866,
-   "phase": "fire_draw",
-   "t": 48.10714285714286,
-   "why": "the line leaves the pack at the drum top"
-  },
-  {
-   "a": "launch_line_a3",
-   "b": "launch_line_a4",
-   "max_vol_mm3": 38.007,
-   "n_states": 2035,
-   "worst_state": 6864,
-   "phase": "fire_draw",
-   "t": 48.1,
-   "why": "telescoped model of one straight line"
-  },
-  {
-   "a": "launch_line_a3",
-   "b": "launch_line_a5",
-   "max_vol_mm3": 38.003,
-   "n_states": 970,
-   "worst_state": 6864,
-   "phase": "fire_draw",
-   "t": 48.1,
-   "why": "telescoped model of one straight line"
-  },
-  {
-   "a": "launch_line_a3",
-   "b": "launch_line_a6",
-   "max_vol_mm3": 38.0,
-   "n_states": 864,
-   "worst_state": 6864,
-   "phase": "fire_draw",
-   "t": 48.1,
-   "why": "telescoped model of one straight line"
-  },
-  {
-   "a": "launch_line_a3",
-   "b": "launch_line_a7",
-   "max_vol_mm3": 37.997,
-   "n_states": 676,
-   "worst_state": 6864,
-   "phase": "fire_draw",
-   "t": 48.1,
-   "why": "telescoped model of one straight line"
-  },
-  {
-   "a": "launch_line_a3",
-   "b": "launch_line_a8",
-   "max_vol_mm3": 37.993,
-   "n_states": 684,
-   "worst_state": 6864,
-   "phase": "fire_draw",
-   "t": 48.1,
+   "n_states": 678,
+   "worst_state": 38209,
+   "phase": "launch_sweep",
+   "t": null,
    "why": "telescoped model of one straight line"
   },
   {
    "a": "launch_line_a3",
    "b": "winch_line_pack",
-   "max_vol_mm3": 1.1,
-   "n_states": 360,
-   "worst_state": 6866,
-   "phase": "fire_draw",
-   "t": 48.10714285714286,
+   "max_vol_mm3": 0.95,
+   "n_states": 349,
+   "worst_state": 38209,
+   "phase": "launch_sweep",
+   "t": null,
    "why": "the line leaves the pack at the drum top"
   },
   {
    "a": "launch_line_a4",
    "b": "launch_line_a5",
-   "max_vol_mm3": 38.007,
+   "max_vol_mm3": 38.005,
    "n_states": 2035,
-   "worst_state": 6864,
-   "phase": "fire_draw",
-   "t": 48.1,
+   "worst_state": 38209,
+   "phase": "launch_sweep",
+   "t": null,
    "why": "telescoped model of one straight line"
   },
   {
    "a": "launch_line_a4",
    "b": "launch_line_a6",
-   "max_vol_mm3": 38.003,
-   "n_states": 970,
-   "worst_state": 6864,
-   "phase": "fire_draw",
-   "t": 48.1,
+   "max_vol_mm3": 38.001,
+   "n_states": 969,
+   "worst_state": 38209,
+   "phase": "launch_sweep",
+   "t": null,
    "why": "telescoped model of one straight line"
   },
   {
    "a": "launch_line_a4",
    "b": "launch_line_a7",
-   "max_vol_mm3": 38.0,
-   "n_states": 864,
-   "worst_state": 6864,
-   "phase": "fire_draw",
-   "t": 48.1,
+   "max_vol_mm3": 37.996,
+   "n_states": 863,
+   "worst_state": 38209,
+   "phase": "launch_sweep",
+   "t": null,
    "why": "telescoped model of one straight line"
   },
   {
    "a": "launch_line_a4",
    "b": "launch_line_a8",
-   "max_vol_mm3": 37.997,
-   "n_states": 676,
-   "worst_state": 6864,
-   "phase": "fire_draw",
-   "t": 48.1,
+   "max_vol_mm3": 37.991,
+   "n_states": 770,
+   "worst_state": 38209,
+   "phase": "launch_sweep",
+   "t": null,
    "why": "telescoped model of one straight line"
   },
   {
    "a": "launch_line_a4",
    "b": "winch_line_pack",
-   "max_vol_mm3": 1.099,
-   "n_states": 346,
-   "worst_state": 6866,
-   "phase": "fire_draw",
-   "t": 48.10714285714286,
+   "max_vol_mm3": 0.947,
+   "n_states": 336,
+   "worst_state": 38209,
+   "phase": "launch_sweep",
+   "t": null,
    "why": "the line leaves the pack at the drum top"
   },
   {
    "a": "launch_line_a5",
    "b": "launch_line_a6",
-   "max_vol_mm3": 38.007,
+   "max_vol_mm3": 38.005,
    "n_states": 2035,
-   "worst_state": 6864,
-   "phase": "fire_draw",
-   "t": 48.1,
+   "worst_state": 38209,
+   "phase": "launch_sweep",
+   "t": null,
    "why": "telescoped model of one straight line"
   },
   {
    "a": "launch_line_a5",
    "b": "launch_line_a7",
-   "max_vol_mm3": 38.003,
-   "n_states": 970,
-   "worst_state": 6864,
-   "phase": "fire_draw",
-   "t": 48.1,
+   "max_vol_mm3": 38.001,
+   "n_states": 969,
+   "worst_state": 38209,
+   "phase": "launch_sweep",
+   "t": null,
    "why": "telescoped model of one straight line"
   },
   {
    "a": "launch_line_a5",
    "b": "launch_line_a8",
-   "max_vol_mm3": 38.0,
-   "n_states": 864,
-   "worst_state": 6864,
-   "phase": "fire_draw",
-   "t": 48.1,
+   "max_vol_mm3": 37.996,
+   "n_states": 863,
+   "worst_state": 38209,
+   "phase": "launch_sweep",
+   "t": null,
    "why": "telescoped model of one straight line"
   },
   {
    "a": "launch_line_a5",
    "b": "winch_line_pack",
-   "max_vol_mm3": 1.097,
-   "n_states": 176,
-   "worst_state": 7044,
-   "phase": "fire_unclutch",
-   "t": 48.900000000000006,
+   "max_vol_mm3": 0.945,
+   "n_states": 167,
+   "worst_state": 38209,
+   "phase": "launch_sweep",
+   "t": null,
    "why": "the line leaves the pack at the drum top"
   },
   {
    "a": "launch_line_a6",
    "b": "launch_line_a7",
-   "max_vol_mm3": 38.007,
+   "max_vol_mm3": 38.005,
    "n_states": 2035,
-   "worst_state": 6864,
-   "phase": "fire_draw",
-   "t": 48.1,
+   "worst_state": 38209,
+   "phase": "launch_sweep",
+   "t": null,
    "why": "telescoped model of one straight line"
   },
   {
    "a": "launch_line_a6",
    "b": "launch_line_a8",
-   "max_vol_mm3": 38.003,
-   "n_states": 970,
-   "worst_state": 6864,
-   "phase": "fire_draw",
-   "t": 48.1,
+   "max_vol_mm3": 38.001,
+   "n_states": 969,
+   "worst_state": 38209,
+   "phase": "launch_sweep",
+   "t": null,
    "why": "telescoped model of one straight line"
   },
   {
    "a": "launch_line_a6",
    "b": "winch_line_pack",
-   "max_vol_mm3": 1.095,
-   "n_states": 173,
-   "worst_state": 7044,
-   "phase": "fire_unclutch",
-   "t": 48.900000000000006,
+   "max_vol_mm3": 0.943,
+   "n_states": 166,
+   "worst_state": 38209,
+   "phase": "launch_sweep",
+   "t": null,
    "why": "the line leaves the pack at the drum top"
   },
   {
    "a": "launch_line_a7",
    "b": "launch_line_a8",
-   "max_vol_mm3": 38.007,
+   "max_vol_mm3": 38.005,
    "n_states": 2035,
-   "worst_state": 6864,
-   "phase": "fire_draw",
-   "t": 48.1,
+   "worst_state": 38209,
+   "phase": "launch_sweep",
+   "t": null,
    "why": "telescoped model of one straight line"
   },
   {
    "a": "launch_line_a7",
    "b": "launch_line_p",
-   "max_vol_mm3": 0.004,
-   "n_states": 13,
-   "worst_state": 6864,
-   "phase": "fire_draw",
-   "t": 48.1,
+   "max_vol_mm3": 0.003,
+   "n_states": 3,
+   "worst_state": 38209,
+   "phase": "launch_sweep",
+   "t": null,
    "why": "same line"
   },
   {
    "a": "launch_line_a7",
    "b": "winch_line_pack",
-   "max_vol_mm3": 1.094,
-   "n_states": 170,
-   "worst_state": 7044,
-   "phase": "fire_unclutch",
-   "t": 48.900000000000006,
+   "max_vol_mm3": 0.94,
+   "n_states": 163,
+   "worst_state": 38209,
+   "phase": "launch_sweep",
+   "t": null,
    "why": "the line leaves the pack at the drum top"
   },
   {
@@ -2323,39 +2329,19 @@
   {
    "a": "launch_line_a8",
    "b": "winch_line_pack",
-   "max_vol_mm3": 1.092,
-   "n_states": 168,
-   "worst_state": 6872,
-   "phase": "fire_draw",
-   "t": 48.12857142857143,
+   "max_vol_mm3": 0.938,
+   "n_states": 160,
+   "worst_state": 38209,
+   "phase": "launch_sweep",
+   "t": null,
    "why": "the line leaves the pack at the drum top"
-  },
-  {
-   "a": "launch_rail_front",
-   "b": "launch_bumper_l",
-   "max_vol_mm3": 58.183,
-   "n_states": 1970,
-   "worst_state": 0,
-   "phase": "load",
-   "t": 0.0,
-   "why": "TPU holes tight on the pegs (0.15)"
-  },
-  {
-   "a": "launch_rail_front",
-   "b": "launch_bumper_r",
-   "max_vol_mm3": 58.183,
-   "n_states": 1970,
-   "worst_state": 0,
-   "phase": "load",
-   "t": 0.0,
-   "why": "TPU holes tight on the pegs (0.15)"
   },
   {
    "a": "launch_sprag",
    "b": "launch_sleeve",
    "max_vol_mm3": 208.323,
-   "n_states": 11114,
-   "worst_state": 38175,
+   "n_states": 11120,
+   "worst_state": 38182,
    "phase": "drum_index",
    "t": 0.0,
    "why": "the sleeve's key in the bearing's inner ring (the model has no slot there)"
@@ -2365,7 +2351,7 @@
    "b": "launch_spring_l_1",
    "max_vol_mm3": 302.259,
    "n_states": 6,
-   "worst_state": 38256,
+   "worst_state": 38263,
    "phase": "launch_stop",
    "t": null,
    "why": "the drawn spring pieces telescope when the carriage runs into the bumpers"
@@ -2375,7 +2361,7 @@
    "b": "launch_spring_l_2",
    "max_vol_mm3": 302.259,
    "n_states": 6,
-   "worst_state": 38256,
+   "worst_state": 38263,
    "phase": "launch_stop",
    "t": null,
    "why": "the drawn spring pieces telescope when the carriage runs into the bumpers"
@@ -2385,7 +2371,7 @@
    "b": "launch_spring_l_3",
    "max_vol_mm3": 302.259,
    "n_states": 6,
-   "worst_state": 38256,
+   "worst_state": 38263,
    "phase": "launch_stop",
    "t": null,
    "why": "the drawn spring pieces telescope when the carriage runs into the bumpers"
@@ -2395,7 +2381,7 @@
    "b": "launch_spring_l_4",
    "max_vol_mm3": 302.259,
    "n_states": 6,
-   "worst_state": 38256,
+   "worst_state": 38263,
    "phase": "launch_stop",
    "t": null,
    "why": "the drawn spring pieces telescope when the carriage runs into the bumpers"
@@ -2405,7 +2391,7 @@
    "b": "launch_spring_l_4",
    "max_vol_mm3": 125.834,
    "n_states": 6,
-   "worst_state": 38255,
+   "worst_state": 38262,
    "phase": "launch_stop",
    "t": null,
    "why": "the drawn spring pieces telescope when the carriage runs into the bumpers"
@@ -2415,7 +2401,7 @@
    "b": "launch_spring_l_0",
    "max_vol_mm3": 125.834,
    "n_states": 6,
-   "worst_state": 38255,
+   "worst_state": 38263,
    "phase": "launch_stop",
    "t": null,
    "why": "the drawn spring pieces telescope when the carriage runs into the bumpers"
@@ -2425,7 +2411,7 @@
    "b": "launch_spring_m_1",
    "max_vol_mm3": 302.259,
    "n_states": 6,
-   "worst_state": 38256,
+   "worst_state": 38263,
    "phase": "launch_stop",
    "t": null,
    "why": "the drawn spring pieces telescope when the carriage runs into the bumpers"
@@ -2435,7 +2421,7 @@
    "b": "launch_spring_m_2",
    "max_vol_mm3": 302.259,
    "n_states": 6,
-   "worst_state": 38256,
+   "worst_state": 38263,
    "phase": "launch_stop",
    "t": null,
    "why": "the drawn spring pieces telescope when the carriage runs into the bumpers"
@@ -2445,7 +2431,7 @@
    "b": "launch_spring_m_3",
    "max_vol_mm3": 302.259,
    "n_states": 6,
-   "worst_state": 38256,
+   "worst_state": 38263,
    "phase": "launch_stop",
    "t": null,
    "why": "the drawn spring pieces telescope when the carriage runs into the bumpers"
@@ -2455,7 +2441,7 @@
    "b": "launch_spring_m_4",
    "max_vol_mm3": 302.259,
    "n_states": 6,
-   "worst_state": 38256,
+   "worst_state": 38263,
    "phase": "launch_stop",
    "t": null,
    "why": "the drawn spring pieces telescope when the carriage runs into the bumpers"
@@ -2465,7 +2451,7 @@
    "b": "launch_spring_m_4",
    "max_vol_mm3": 125.834,
    "n_states": 6,
-   "worst_state": 38255,
+   "worst_state": 38262,
    "phase": "launch_stop",
    "t": null,
    "why": "the drawn spring pieces telescope when the carriage runs into the bumpers"
@@ -2475,7 +2461,7 @@
    "b": "launch_spring_m_0",
    "max_vol_mm3": 125.834,
    "n_states": 6,
-   "worst_state": 38255,
+   "worst_state": 38263,
    "phase": "launch_stop",
    "t": null,
    "why": "the drawn spring pieces telescope when the carriage runs into the bumpers"
@@ -2485,7 +2471,7 @@
    "b": "launch_spring_r_1",
    "max_vol_mm3": 302.259,
    "n_states": 6,
-   "worst_state": 38256,
+   "worst_state": 38263,
    "phase": "launch_stop",
    "t": null,
    "why": "the drawn spring pieces telescope when the carriage runs into the bumpers"
@@ -2495,7 +2481,7 @@
    "b": "launch_spring_r_2",
    "max_vol_mm3": 302.259,
    "n_states": 6,
-   "worst_state": 38256,
+   "worst_state": 38263,
    "phase": "launch_stop",
    "t": null,
    "why": "the drawn spring pieces telescope when the carriage runs into the bumpers"
@@ -2505,7 +2491,7 @@
    "b": "launch_spring_r_3",
    "max_vol_mm3": 302.259,
    "n_states": 6,
-   "worst_state": 38256,
+   "worst_state": 38263,
    "phase": "launch_stop",
    "t": null,
    "why": "the drawn spring pieces telescope when the carriage runs into the bumpers"
@@ -2515,7 +2501,7 @@
    "b": "launch_spring_r_4",
    "max_vol_mm3": 302.259,
    "n_states": 6,
-   "worst_state": 38256,
+   "worst_state": 38263,
    "phase": "launch_stop",
    "t": null,
    "why": "the drawn spring pieces telescope when the carriage runs into the bumpers"
@@ -2525,7 +2511,7 @@
    "b": "launch_spring_r_4",
    "max_vol_mm3": 125.834,
    "n_states": 6,
-   "worst_state": 38255,
+   "worst_state": 38262,
    "phase": "launch_stop",
    "t": null,
    "why": "the drawn spring pieces telescope when the carriage runs into the bumpers"
@@ -2535,7 +2521,7 @@
    "b": "launch_spring_r_0",
    "max_vol_mm3": 125.834,
    "n_states": 6,
-   "worst_state": 38255,
+   "worst_state": 38263,
    "phase": "launch_stop",
    "t": null,
    "why": "the drawn spring pieces telescope when the carriage runs into the bumpers"
@@ -2543,11 +2529,11 @@
   {
    "a": "launch_sw_seated",
    "b": "launch_dart",
-   "max_vol_mm3": 0.421,
-   "n_states": 77,
-   "worst_state": 32259,
-   "phase": "re_cock",
-   "t": 78.69,
+   "max_vol_mm3": 0.484,
+   "n_states": 82,
+   "worst_state": 7519,
+   "phase": "fire",
+   "t": 49.3844262295082,
    "why": "the dart's pod presses the nub"
   },
   {
@@ -2574,41 +2560,21 @@
    "a": "winch_collar",
    "b": "winch_finger_collar",
    "max_vol_mm3": 356.733,
-   "n_states": 20848,
-   "worst_state": 33785,
-   "phase": "re_unclutch",
-   "t": 89.30000000000001,
+   "n_states": 20846,
+   "worst_state": 19331,
+   "phase": "tow",
+   "t": 59.708219178082196,
    "why": "soft finger drawn unbent: it presses on the collar"
   },
   {
    "a": "winch_drum",
    "b": "winch_finger_drum",
    "max_vol_mm3": 54.009,
-   "n_states": 21849,
-   "worst_state": 26487,
-   "phase": "reel_in",
-   "t": 65.09137466307278,
+   "n_states": 21846,
+   "worst_state": 17510,
+   "phase": "tow",
+   "t": 58.98519855595668,
    "why": "soft finger drawn unbent: it presses on the drum's rim"
-  },
-  {
-   "a": "winch_frame",
-   "b": "winch_finger_collar",
-   "max_vol_mm3": 15.36,
-   "n_states": 1970,
-   "worst_state": 0,
-   "phase": "load",
-   "t": 0.0,
-   "why": "soft finger tight on its peg"
-  },
-  {
-   "a": "winch_frame",
-   "b": "winch_finger_drum",
-   "max_vol_mm3": 15.36,
-   "n_states": 1970,
-   "worst_state": 0,
-   "phase": "load",
-   "t": 0.0,
-   "why": "soft finger tight on its peg"
   }
  ],
  "clearances": [
@@ -2643,7 +2609,7 @@
    "min_mm": 0.0,
    "gap": 0.0,
    "ok": true,
-   "worst_state": 673,
+   "worst_state": 675,
    "phase": "cock",
    "why": "the sled lies on the track",
    "note": ""
@@ -2653,9 +2619,9 @@
    "b": "launch_drive_gear",
    "rule": "launch_big_gear / launch_drive_gear",
    "min_mm": 0.0,
-   "gap": 0.006,
+   "gap": 0.167,
    "ok": true,
-   "worst_state": 38231,
+   "worst_state": 38238,
    "phase": "launch_reset",
    "why": "teeth in mesh",
    "note": ""
@@ -2667,8 +2633,8 @@
    "min_mm": 0.6,
    "gap": 0.793,
    "ok": true,
-   "worst_state": 6864,
-   "phase": "fire_draw",
+   "worst_state": 36630,
+   "phase": "re_cock",
    "why": "big gear in its slot through the rails",
    "note": ""
   },
@@ -2679,8 +2645,8 @@
    "min_mm": 0.6,
    "gap": 3.419,
    "ok": true,
-   "worst_state": 4855,
-   "phase": "cock",
+   "worst_state": 33326,
+   "phase": "re_cock",
    "why": "drive gear in its slot through the rails",
    "note": ""
   },
@@ -2725,10 +2691,10 @@
    "b": "winch_bracket",
    "rule": "drum_coupler / winch_bracket",
    "min_mm": 0.4,
-   "gap": 1.813,
+   "gap": 1.806,
    "ok": true,
-   "worst_state": 36031,
-   "phase": "re_unclutch",
+   "worst_state": 10375,
+   "phase": "tow",
    "why": "main gear 0.5 behind the gear stand",
    "note": ""
   },
@@ -2749,7 +2715,7 @@
    "b": "winch_bracket",
    "rule": "winch_bracket / winch_frame",
    "min_mm": 1.5,
-   "gap": 3.382,
+   "gap": 3.39,
    "ok": true,
    "worst_state": 0,
    "phase": "load",
@@ -2809,10 +2775,10 @@
    "b": "winch_frame",
    "rule": "launch_carriage_yoke / winch_*",
    "min_mm": 0.8,
-   "gap": 1.1,
+   "gap": 2.1,
    "ok": true,
-   "worst_state": 6803,
-   "phase": "fire_arm",
+   "worst_state": 6807,
+   "phase": "fire_draw",
    "why": "the drawn yoke over the winch frame's front wall",
    "note": ""
   },
@@ -2821,9 +2787,9 @@
    "b": "winch_frame",
    "rule": "launch_carriage / winch_frame",
    "min_mm": 0.5,
-   "gap": 0.7,
+   "gap": 1.7,
    "ok": true,
-   "worst_state": 6578,
+   "worst_state": 6581,
    "phase": "cock",
    "why": "the drawn sled over the winch frame's front wall",
    "note": ""
@@ -2832,8 +2798,10 @@
  "floating": [],
  "checks": [],
  "warns": [
+  "Allow('launch_bumper_*', 'launch_rail_front') never matched an overlap: remove it or narrow it",
   "Allow('launch_line_p', 'launch_carriage') never matched an overlap: remove it or narrow it",
   "Allow('launch_line_p', 'launch_dart') never matched an overlap: remove it or narrow it",
+  "Allow('winch_finger_*', 'winch_frame') never matched an overlap: remove it or narrow it",
   "joint launch_spring_seg_0 is geared to launch_carriage (ratio 0.9) but no Mesh is declared between their parts: declare meshes(P) so the centre distance is checked",
   "joint launch_spring_seg_1 is geared to launch_carriage (ratio 0.7) but no Mesh is declared between their parts: declare meshes(P) so the centre distance is checked",
   "joint launch_spring_seg_2 is geared to launch_carriage (ratio 0.5) but no Mesh is declared between their parts: declare meshes(P) so the centre distance is checked",
@@ -2849,91 +2817,91 @@
   "joint launch_line_a7 is geared to launch_carriage (ratio 0.875) but no Mesh is declared between their parts: declare meshes(P) so the centre distance is checked"
  ],
  "stats": {
-  "chunked_parts": 7,
-  "chunks": 128,
-  "triangles": 407384,
-  "envelope_cleared_pairs": 666,
-  "cropped_pairs": 50,
-  "substates": 36479,
-  "candidate_pair_states": 1041056,
-  "distinct_poses": 645619,
-  "exact_items": 526982,
-  "exact_chunk_pairs": 819328,
+  "chunked_parts": 13,
+  "chunks": 150,
+  "triangles": 447864,
+  "envelope_cleared_pairs": 663,
+  "cropped_pairs": 52,
+  "substates": 36486,
+  "candidate_pair_states": 1065978,
+  "distinct_poses": 668972,
+  "exact_items": 547837,
+  "exact_chunk_pairs": 1049530,
   "busiest_pairs": [
-   {
-    "a": "winch_collar",
-    "b": "winch_frame",
-    "poses": 20131,
-    "chunk_pairs": 80524
-   },
-   {
-    "a": "motor_shaft",
-    "b": "drum_coupler",
-    "poses": 35574,
-    "chunk_pairs": 68917
-   },
    {
     "a": "motor_pinion",
     "b": "drum_coupler",
-    "poses": 35574,
-    "chunk_pairs": 64750
-   },
-   {
-    "a": "drum_coupler",
-    "b": "winch_sw_index",
-    "poses": 15947,
-    "chunk_pairs": 55980
-   },
-   {
-    "a": "drum_coupler",
-    "b": "winch_bracket",
-    "poses": 12870,
-    "chunk_pairs": 51480
-   },
-   {
-    "a": "motor_shaft",
-    "b": "winch_sw_index",
-    "poses": 30932,
-    "chunk_pairs": 30932
+    "poses": 35566,
+    "chunk_pairs": 118310
    },
    {
     "a": "winch_collar",
-    "b": "winch_finger_collar",
-    "poses": 20118,
-    "chunk_pairs": 30615
+    "b": "winch_frame",
+    "poses": 20130,
+    "chunk_pairs": 80520
    },
    {
     "a": "winch_gear",
     "b": "winch_idler_3",
-    "poses": 29649,
-    "chunk_pairs": 29649
+    "poses": 29641,
+    "chunk_pairs": 74677
    },
    {
-    "a": "motor_pinion",
-    "b": "winch_sw_index",
-    "poses": 28534,
-    "chunk_pairs": 28534
+    "a": "motor_shaft",
+    "b": "drum_coupler",
+    "poses": 35566,
+    "chunk_pairs": 68703
+   },
+   {
+    "a": "winch_gear",
+    "b": "winch_idler_bar",
+    "poses": 14756,
+    "chunk_pairs": 59024
+   },
+   {
+    "a": "drum_coupler",
+    "b": "winch_bracket",
+    "poses": 12869,
+    "chunk_pairs": 51476
+   },
+   {
+    "a": "winch_idler_1",
+    "b": "winch_idler_2",
+    "poses": 16134,
+    "chunk_pairs": 43661
+   },
+   {
+    "a": "winch_idler_2",
+    "b": "winch_idler_3",
+    "poses": 16130,
+    "chunk_pairs": 43651
    },
    {
     "a": "drum_coupler",
     "b": "winch_idler_1",
-    "poses": 16156,
-    "chunk_pairs": 26283
+    "poses": 16154,
+    "chunk_pairs": 38160
    },
    {
-    "a": "winch_drum",
-    "b": "winch_finger_drum",
-    "poses": 20539,
-    "chunk_pairs": 20539
+    "a": "launch_drive_gear",
+    "b": "launch_sleeve",
+    "poses": 9414,
+    "chunk_pairs": 37656
    },
    {
-    "a": "launch_rail_front",
-    "b": "launch_dart",
-    "poses": 3008,
-    "chunk_pairs": 18929
+    "a": "motor_pinion",
+    "b": "winch_sw_index",
+    "poses": 28520,
+    "chunk_pairs": 31041
+   },
+   {
+    "a": "motor_shaft",
+    "b": "winch_sw_index",
+    "poses": 30919,
+    "chunk_pairs": 30919
    }
   ],
-  "clearance_evals": 231675,
+  "clearance_evals": 231564,
   "given_states": 1970
  },
  "contact_graph": {
@@ -2998,7 +2966,6 @@
    "motor_puck"
   ],
   "motor_pinion": [
-   "drum_coupler",
    "motor_shaft",
    "motor_shear_pins"
   ],
@@ -3028,7 +2995,6 @@
   ],
   "drum_coupler": [
    "drum_shaft",
-   "motor_pinion",
    "winch_idler_1",
    "winch_sw_index"
   ],
@@ -3069,7 +3035,6 @@
    "launch_sw_seated"
   ],
   "launch_carriage": [
-   "launch_big_gear",
    "launch_carriage_yoke",
    "launch_rail_front"
   ],
@@ -3083,12 +3048,9 @@
    "launch_sw_home"
   ],
   "launch_big_gear": [
-   "launch_backstop",
-   "launch_carriage",
-   "launch_drive_gear"
+   "launch_backstop"
   ],
   "launch_drive_gear": [
-   "launch_big_gear",
    "launch_sprag"
   ],
   "launch_sprag": [
@@ -3358,7 +3320,7 @@
     44
    ],
    "kind": "spur",
-   "expected": 75.15,
+   "expected": 75.25,
    "states": 1970,
    "ok": true,
    "fails": []
@@ -3372,7 +3334,7 @@
     26
    ],
    "kind": "spur",
-   "expected": 70.15,
+   "expected": 70.25,
    "states": 1970,
    "ok": true,
    "fails": []
@@ -3386,7 +3348,7 @@
     26
    ],
    "kind": "spur",
-   "expected": 65.15,
+   "expected": 65.25,
    "states": 1970,
    "ok": true,
    "fails": []
@@ -3400,7 +3362,7 @@
     26
    ],
    "kind": "spur",
-   "expected": 65.15,
+   "expected": 65.25,
    "states": 1970,
    "ok": true,
    "fails": []
@@ -3414,7 +3376,7 @@
     20
    ],
    "kind": "spur",
-   "expected": 57.65,
+   "expected": 57.75,
    "states": 1970,
    "ok": true,
    "fails": []
@@ -3422,23 +3384,23 @@
  ],
  "mesh_fails": [],
  "timing": {
-  "world": 2.24,
-  "chunks": 0.53,
-  "broad": 54.06,
-  "static": 0.37,
-  "exact": 718.48,
-  "clearance": 957.53,
-  "floating": 1.17,
-  "checks": 3.39,
-  "meshes": 2.38
+  "world": 4.11,
+  "chunks": 0.99,
+  "broad": 90.85,
+  "static": 0.44,
+  "exact": 526.62,
+  "clearance": 883.54,
+  "floating": 1.44,
+  "checks": 10.94,
+  "meshes": 3.71
  },
  "static_fails": [],
  "clean": true,
- "seconds": 1740.2,
+ "seconds": 1522.7,
  "settings": {
   "dt": 0.1,
   "max_mm": 0.5,
-  "jobs": 1,
+  "jobs": 3,
   "refine": "pair"
  }
 }

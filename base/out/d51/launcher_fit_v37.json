@@ -1,12 +1,12 @@
 {
- "out": "out37",
+ "out": "../kedge/out37",
  "ref": "base/cad/parts/launch_dart_v30_solid.npz",
  "states": 765,
  "build": "D51",
- "params_version": "1.8.0-D51",
+ "params_version": "1.10.0-D51",
  "overlaps_new": {
   "launch_sw_seated": [
-   0.387,
+   0.407,
    "re_cock",
    {
     "aim_deg": 34.0,
@@ -17,7 +17,7 @@
  },
  "overlaps_ref": {
   "launch_sw_seated": [
-   0.469,
+   0.474,
    "re_cock",
    {
     "aim_deg": 34.0,
@@ -42,76 +42,50 @@
    {}
   ],
   "launch_line_a7": [
-   10.122,
-   "fire",
+   10.12,
+   "launch_shot",
    {
-    "aim_deg": 34.0,
-    "dart_flight": 0.0013999999999985036,
-    "dart_return": 0.0
+    "launch_travel": 240.61546738526
    }
   ],
   "launch_line_a6": [
-   10.118,
-   "fire",
-   {
-    "aim_deg": 34.0,
-    "dart_flight": 0.0013999999999985036,
-    "dart_return": 0.0
-   }
+   10.116,
+   "launch_sweep",
+   {}
   ],
   "launch_line_a4": [
-   10.112,
-   "fire",
+   10.106,
+   "launch_shot",
    {
-    "aim_deg": 34.0,
-    "dart_flight": 0.0013999999999985036,
-    "dart_return": 0.0
+    "launch_travel": 240.61546738526
    }
   ],
   "launch_line_a5": [
-   10.115,
-   "fire",
-   {
-    "aim_deg": 34.0,
-    "dart_flight": 0.0013999999999985036,
-    "dart_return": 0.0
-   }
+   10.111,
+   "launch_sweep",
+   {}
   ],
   "launch_line_a0": [
-   10.098,
-   "fire",
-   {
-    "aim_deg": 34.0,
-    "dart_flight": 0.0013999999999985036,
-    "dart_return": 0.0
-   }
+   10.088,
+   "launch_sweep",
+   {}
   ],
   "launch_line_a1": [
-   10.102,
-   "fire",
+   10.092,
+   "launch_shot",
    {
-    "aim_deg": 34.0,
-    "dart_flight": 0.0013999999999985036,
-    "dart_return": 0.0
+    "launch_travel": 240.61546738526
    }
   ],
   "launch_line_a2": [
-   10.105,
-   "fire",
-   {
-    "aim_deg": 34.0,
-    "dart_flight": 0.0013999999999985036,
-    "dart_return": 0.0
-   }
+   10.097,
+   "launch_sweep",
+   {}
   ],
   "launch_line_a3": [
-   10.108,
-   "fire",
-   {
-    "aim_deg": 34.0,
-    "dart_flight": 0.0013999999999985036,
-    "dart_return": 0.0
-   }
+   10.102,
+   "launch_sweep",
+   {}
   ]
  },
  "rope_checks": {
@@ -152,7 +126,7 @@
  "fails": {},
  "wanted_contacts": {
   "launch_sw_seated": {
-   "mm3": 0.387,
+   "mm3": 0.407,
    "max_mm3": 6.0,
    "why": "the dart's pod presses the nub"
   }
@@ -160,18 +134,18 @@
  "line_model_overlaps": {
   "rope | launch_line_a8": 10.125,
   "rope | launch_line_p": 33.995,
-  "rope | launch_line_a7": 10.122,
-  "rope | launch_line_a6": 10.118,
-  "rope | launch_line_a4": 10.112,
-  "rope | launch_line_a5": 10.115,
-  "rope | launch_line_a0": 10.098,
-  "rope | launch_line_a1": 10.102,
-  "rope | launch_line_a2": 10.105,
-  "rope | launch_line_a3": 10.108
+  "rope | launch_line_a7": 10.12,
+  "rope | launch_line_a6": 10.116,
+  "rope | launch_line_a4": 10.106,
+  "rope | launch_line_a5": 10.111,
+  "rope | launch_line_a0": 10.088,
+  "rope | launch_line_a1": 10.092,
+  "rope | launch_line_a2": 10.097,
+  "rope | launch_line_a3": 10.102
  },
  "rest": {
   "dart_vs_carriage_mm3": 0.0,
-  "dart_down_0p5_vs_carriage_mm3": 1064.037
+  "dart_down_0p5_vs_carriage_mm3": 1058.182
  },
- "seconds": 217
+ "seconds": 450
 }

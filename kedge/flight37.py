@@ -12,7 +12,8 @@ import flight35 as F
 import mass34
 HERE = os.path.dirname(os.path.abspath(__file__))
 SEP = dict(v0=9.422, tipoff_deg=11.9)                                             # the worst case of all launchers so far (D51, three springs), kept on purpose: base's own sim now shoots softer
-PT = json.load(open(os.path.join(HERE, "out37", "parts.json")))["P"]
+OUT = os.environ.get("FLIGHT_OUT", "out37")                                       # the build to fly (round 10: FLIGHT_OUT=out38)
+PT = json.load(open(os.path.join(HERE, OUT, "parts.json")))["P"]
 V0 = float(SEP["v0"]); TIP = float(SEP["tipoff_deg"]); WT = math.radians(TIP) / 0.15
 SPEEDS = (4.24, 6.83, 8.16, V0)                                                    # m/s: 1, 2, 3 springs on D55, and the old launcher's
 DIST = dict(F.DIST)
@@ -24,7 +25,7 @@ TENS = (1.5, 0.25)
 
 def builds_of():
     B = {}
-    for tag, out, keys in (("v37", "out37", ("putty, bought x1.0", "putty, bought x aft", "putty, bought z up")), ):                    # (round 7: v36 no longer flown beside it)
+    for tag, out, keys in (("v37", OUT, ("putty, bought x1.0", "putty, bought x aft", "putty, bought z up")), ):                    # (round 7: v36 no longer flown beside it)
         rows = mass34.load(os.path.join(HERE, out))[0]
         air = F.Air(os.path.join(HERE, out)); C = mass34.cases(rows)
         for k in keys:

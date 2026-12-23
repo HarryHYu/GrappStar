@@ -1,59 +1,76 @@
-/home/user/grappstar/kedge/.venv/lib/python3.13/site-packages/trimesh/triangles.py:302: RuntimeWarning: invalid value encountered in divide
+/home/user/GrappStar/kedge/.venv/lib/python3.13/site-packages/trimesh/triangles.py:302: RuntimeWarning: invalid value encountered in divide
   center_mass = integrated[1:4] / volume
-/home/user/grappstar/kedge/.venv/lib/python3.13/site-packages/trimesh/triangles.py:302: RuntimeWarning: invalid value encountered in divide
+/home/user/GrappStar/kedge/.venv/lib/python3.13/site-packages/trimesh/triangles.py:302: RuntimeWarning: invalid value encountered in divide
   center_mass = integrated[1:4] / volume
-audit: 94 parts, 1970 states + 36486 pair sub-states, 287 pairs to check exactly
-audit: exact pairs 44/287 (56 s)
-audit: exact pairs 47/287 (110 s)
-audit: exact pairs 57/287 (135 s)
-audit: exact pairs 98/287 (177 s)
-audit: exact pairs 146/287 (211 s)
-audit: exact pairs 268/287 (258 s)
-audit: exact pairs 270/287 (288 s)
-audit: exact pairs 271/287 (325 s)
-audit: exact pairs 274/287 (417 s)
-audit: exact pairs 275/287 (453 s)
-audit: exact pairs 278/287 (478 s)
-audit: exact pairs 280/287 (526 s)
-audit: clearance motor_pinion / motor_plate 3816/28480 (20 s)
-audit: clearance motor_pinion / motor_plate 7644/28480 (40 s)
-audit: clearance motor_pinion / motor_plate 11376/28480 (60 s)
-audit: clearance motor_pinion / motor_plate 14988/28480 (80 s)
-audit: clearance motor_pinion / motor_plate 18780/28480 (100 s)
-audit: clearance motor_pinion / motor_plate 23184/28480 (120 s)
-audit: clearance motor_pinion / motor_plate 27048/28480 (140 s)
-audit: clearance winch_collar / winch_frame 3744/20130 (20 s)
-audit: clearance winch_collar / winch_frame 9888/20130 (40 s)
-audit: clearance winch_collar / winch_frame 14652/20130 (60 s)
-audit: clearance winch_collar / winch_frame 18708/20130 (80 s)
-audit: clearance drum_coupler / winch_bracket 3204/14182 (20 s)
-audit: clearance drum_coupler / winch_bracket 6048/14182 (40 s)
-audit: clearance drum_coupler / winch_bracket 8904/14182 (60 s)
-audit: clearance drum_coupler / winch_bracket 11784/14182 (80 s)
-audit: clearance winch_idler_[123] / winch_bracket 2280/48418 (20 s)
-audit: clearance winch_idler_[123] / winch_bracket 4920/48418 (40 s)
-audit: clearance winch_idler_[123] / winch_bracket 7644/48418 (60 s)
-audit: clearance winch_idler_[123] / winch_bracket 10164/48418 (80 s)
-audit: clearance winch_idler_[123] / winch_bracket 12852/48418 (100 s)
-audit: clearance winch_idler_[123] / winch_bracket 15564/48418 (120 s)
-audit: clearance winch_idler_[123] / winch_bracket 18120/48418 (140 s)
-audit: clearance winch_idler_[123] / winch_bracket 21408/48418 (161 s)
-audit: clearance winch_idler_[123] / winch_bracket 24756/48418 (181 s)
-audit: clearance winch_idler_[123] / winch_bracket 28272/48418 (201 s)
-audit: clearance winch_idler_[123] / winch_bracket 31428/48418 (221 s)
-audit: clearance winch_idler_[123] / winch_bracket 34452/48418 (241 s)
-audit: clearance winch_idler_[123] / winch_bracket 37860/48418 (261 s)
-audit: clearance winch_idler_[123] / winch_bracket 41400/48418 (281 s)
-audit: clearance winch_idler_[123] / winch_bracket 44868/48418 (301 s)
-audit: clearance winch_bracket / motor_* 17364/84691 (20 s)
-audit: clearance winch_bracket / motor_* 32496/84691 (40 s)
-audit: clearance winch_bracket / motor_* 39372/84691 (60 s)
-audit: clearance winch_bracket / motor_* 45792/84691 (80 s)
-audit: clearance winch_bracket / motor_* 52032/84691 (100 s)
-audit: clearance winch_bracket / motor_* 58296/84691 (120 s)
-audit: clearance winch_bracket / motor_* 73632/84691 (140 s)
-audit: clearance winch_drum / winch_frame 14508/20768 (20 s)
-parts 94, states 38456, 1522.7 s
+audit: 94 parts, 1972 states + 35038 pair sub-states, 287 pairs to check exactly
+audit: exact pairs 36/287 (34 s)
+audit: exact pairs 44/287 (122 s)
+audit: exact pairs 47/287 (219 s)
+audit: exact pairs 57/287 (273 s)
+audit: exact pairs 98/287 (342 s)
+audit: exact pairs 146/287 (393 s)
+audit: exact pairs 230/287 (419 s)
+audit: exact pairs 268/287 (452 s)
+audit: exact pairs 270/287 (484 s)
+audit: exact pairs 271/287 (530 s)
+audit: exact pairs 274/287 (624 s)
+audit: exact pairs 275/287 (669 s)
+audit: exact pairs 278/287 (701 s)
+audit: exact pairs 280/287 (760 s)
+audit: clearance motor_pinion / motor_plate 2304/28504 (20 s)
+audit: clearance motor_pinion / motor_plate 5104/28504 (40 s)
+audit: clearance motor_pinion / motor_plate 7792/28504 (60 s)
+audit: clearance motor_pinion / motor_plate 10264/28504 (80 s)
+audit: clearance motor_pinion / motor_plate 12416/28504 (100 s)
+audit: clearance motor_pinion / motor_plate 14944/28504 (120 s)
+audit: clearance motor_pinion / motor_plate 17040/28504 (140 s)
+audit: clearance motor_pinion / motor_plate 18216/28504 (160 s)
+audit: clearance motor_pinion / motor_plate 19808/28504 (180 s)
+audit: clearance motor_pinion / motor_plate 21696/28504 (200 s)
+audit: clearance motor_pinion / motor_plate 23456/28504 (221 s)
+audit: clearance motor_pinion / motor_plate 25040/28504 (241 s)
+audit: clearance motor_pinion / motor_plate 27168/28504 (261 s)
+audit: clearance launch_carriage_yoke / launch_rail_* 2704/2924 (20 s)
+audit: clearance winch_collar / winch_frame 2280/20613 (20 s)
+audit: clearance winch_collar / winch_frame 5264/20613 (40 s)
+audit: clearance winch_collar / winch_frame 10992/20613 (60 s)
+audit: clearance winch_collar / winch_frame 16176/20613 (80 s)
+audit: clearance winch_collar / winch_frame 20152/20613 (100 s)
+audit: clearance drum_coupler / winch_bracket 2984/14280 (20 s)
+audit: clearance drum_coupler / winch_bracket 5912/14280 (40 s)
+audit: clearance drum_coupler / winch_bracket 8888/14280 (60 s)
+audit: clearance drum_coupler / winch_bracket 11712/14280 (80 s)
+audit: clearance winch_idler_[123] / winch_bracket 2360/48728 (20 s)
+audit: clearance winch_idler_[123] / winch_bracket 4632/48728 (40 s)
+audit: clearance winch_idler_[123] / winch_bracket 6936/48728 (60 s)
+audit: clearance winch_idler_[123] / winch_bracket 9376/48728 (80 s)
+audit: clearance winch_idler_[123] / winch_bracket 11776/48728 (100 s)
+audit: clearance winch_idler_[123] / winch_bracket 14088/48728 (120 s)
+audit: clearance winch_idler_[123] / winch_bracket 16584/48728 (140 s)
+audit: clearance winch_idler_[123] / winch_bracket 19104/48728 (160 s)
+audit: clearance winch_idler_[123] / winch_bracket 21656/48728 (180 s)
+audit: clearance winch_idler_[123] / winch_bracket 24248/48728 (200 s)
+audit: clearance winch_idler_[123] / winch_bracket 26760/48728 (220 s)
+audit: clearance winch_idler_[123] / winch_bracket 29312/48728 (240 s)
+audit: clearance winch_idler_[123] / winch_bracket 31856/48728 (260 s)
+audit: clearance winch_idler_[123] / winch_bracket 34448/48728 (281 s)
+audit: clearance winch_idler_[123] / winch_bracket 37016/48728 (301 s)
+audit: clearance winch_idler_[123] / winch_bracket 39592/48728 (321 s)
+audit: clearance winch_idler_[123] / winch_bracket 42152/48728 (341 s)
+audit: clearance winch_idler_[123] / winch_bracket 44640/48728 (361 s)
+audit: clearance winch_idler_[123] / winch_bracket 47176/48728 (381 s)
+audit: clearance winch_bracket / motor_* 12600/85366 (20 s)
+audit: clearance winch_bracket / motor_* 25608/85366 (40 s)
+audit: clearance winch_bracket / motor_* 33040/85366 (60 s)
+audit: clearance winch_bracket / motor_* 37256/85366 (80 s)
+audit: clearance winch_bracket / motor_* 42128/85366 (100 s)
+audit: clearance winch_bracket / motor_* 47144/85366 (120 s)
+audit: clearance winch_bracket / motor_* 52128/85366 (140 s)
+audit: clearance winch_bracket / motor_* 56920/85366 (160 s)
+audit: clearance winch_bracket / motor_* 65632/85366 (180 s)
+audit: clearance winch_bracket / motor_* 78392/85366 (200 s)
+audit: clearance winch_drum / winch_frame 13720/21254 (20 s)
+parts 94, states 37036, 2072.5 s
   CLEARANCE ok   motor_pinion / motor_plate: min gap 0.5 mm (need 0.4) 
   CLEARANCE ok   motor_gearbox / base_jetson: min gap 15.0 mm (need 5.0) 
   CLEARANCE ok   launch_rail_rear / launch_carriage: min gap 0.0 mm (need 0.0) 
@@ -61,7 +78,7 @@ parts 94, states 38456, 1522.7 s
   CLEARANCE ok   launch_rail_front / launch_big_gear: min gap 0.793 mm (need 0.6) 
   CLEARANCE ok   launch_rail_rear / launch_drive_gear: min gap 3.419 mm (need 0.6) 
   CLEARANCE ok   launch_side_l / launch_carriage_yoke: min gap 2.8 mm (need 1.0) 
-  CLEARANCE ok   launch_rail_rear / launch_carriage_yoke: min gap 0.6 mm (need 0.4) 
+  CLEARANCE ok   launch_rail_rear / launch_carriage_yoke: min gap 0.599 mm (need 0.4) 
   CLEARANCE ok   winch_collar / winch_frame: min gap 0.3 mm (need 0.2) 
   CLEARANCE ok   drum_coupler / winch_bracket: min gap 1.806 mm (need 0.4) 
   CLEARANCE ok   winch_idler_1 / winch_bracket: min gap 0.2 mm (need 0.2) 
@@ -91,8 +108,8 @@ parts 94, states 38456, 1522.7 s
   warn joint launch_line_a6 is geared to launch_carriage (ratio 0.75) but no Mesh is declared between their parts: declare meshes(P) so the centre distance is checked
   warn joint launch_line_a7 is geared to launch_carriage (ratio 0.875) but no Mesh is declared between their parts: declare meshes(P) so the centre distance is checked
   warn frame_ebay: overhang 2190.4 mm2 steeper than 45 deg: needs supports or a better print_tf
-  warn frame_deck_1: overhang 523.2 mm2 steeper than 45 deg: needs supports or a better print_tf
-  warn frame_deck_2: overhang 456.0 mm2 steeper than 45 deg: needs supports or a better print_tf
+  warn frame_deck_1: overhang 434.3 mm2 steeper than 45 deg: needs supports or a better print_tf
+  warn frame_deck_2: overhang 367.1 mm2 steeper than 45 deg: needs supports or a better print_tf
   warn motor_cover: overhang 180.3 mm2 steeper than 45 deg: needs supports or a better print_tf
   warn motor_shaft: overhang 103.2 mm2 steeper than 45 deg: needs supports or a better print_tf
   warn motor_pinion: overhang 128.8 mm2 steeper than 45 deg: needs supports or a better print_tf
@@ -100,9 +117,9 @@ parts 94, states 38456, 1522.7 s
   warn motor_disc_screws: 4 shells
   warn drum_coupler: overhang 2143.1 mm2 steeper than 45 deg: needs supports or a better print_tf
   warn launch_rail_rear: overhang 988.4 mm2 steeper than 45 deg: needs supports or a better print_tf
-  warn launch_rail_front: overhang 377.3 mm2 steeper than 45 deg: needs supports or a better print_tf
-  warn launch_carriage: overhang 2546.1 mm2 steeper than 45 deg: needs supports or a better print_tf
-  warn launch_carriage_yoke: overhang 232.9 mm2 steeper than 45 deg: needs supports or a better print_tf
+  warn launch_rail_front: overhang 738.7 mm2 steeper than 45 deg: needs supports or a better print_tf
+  warn launch_carriage: overhang 2554.2 mm2 steeper than 45 deg: needs supports or a better print_tf
+  warn launch_carriage_yoke: overhang 231.8 mm2 steeper than 45 deg: needs supports or a better print_tf
   warn launch_big_gear: overhang 159.5 mm2 steeper than 45 deg: needs supports or a better print_tf
   warn launch_drive_gear: overhang 104.8 mm2 steeper than 45 deg: needs supports or a better print_tf
   warn launch_bumper_l: overhang 187.6 mm2 steeper than 45 deg: needs supports or a better print_tf
@@ -115,6 +132,6 @@ parts 94, states 38456, 1522.7 s
   warn launch_spring_m_hook_c: 2 shells
   warn launch_dart: 30 shells
   warn winch_gear: overhang 100.8 mm2 steeper than 45 deg: needs supports or a better print_tf
-  warn winch_frame: overhang 1066.7 mm2 steeper than 45 deg: needs supports or a better print_tf
+  warn winch_frame: overhang 1100.4 mm2 steeper than 45 deg: needs supports or a better print_tf
   allowed contacts: 76
 CLEAN

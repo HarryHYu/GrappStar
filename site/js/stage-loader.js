@@ -22,7 +22,7 @@ export function nameTags(box, canvas, show) {
   let last = [];
   return (list = last, cut) => {
     last = list;
-    box.classList.toggle('cut', !!cut);          // another picture: the old names go at once
+    if (list.length && cut !== undefined) box.classList.toggle('swap', cut);          // another picture: the old names go at once
     const seen = new Set();
     for (const l of list) {
       let t = tags.get(l.id);

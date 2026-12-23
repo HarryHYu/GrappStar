@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en" class="nojs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How it got here, GrappStar</title>
+<meta name="claude:search" content="The design history of the GrappStar dart and launcher: nine dart versions drawn to one scale, sixteen changes with their evidence, which came from a printed part, a measurement or only a calculation, and the mistakes on the way.">
+<meta name="description" content="How the design of GrappStar changed: what was tried, what was wrong, and what changed because of it, with the date and the proof for every step.">
+<meta name="theme-color" content="#141210">
+<link rel="icon" href="media/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/edges.css">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/story.css">
+</head>
+<body class="p-story" data-kg="6" data-ready="6.6">
+<a class="skip" href="#main">Skip to the text</a>
+<header class="bar">
+  <a class="name" href="index.html">GrappStar</a>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" aria-label="Pages"><ul><li><a href="dart.html">Dart</a></li><li><a href="launcher.html">Launcher</a></li><li><a href="films.html">Films</a></li><li><a href="proof.html">Proof</a></li><li><a href="why.html">Why</a></li><li><a href="build.html">Build</a></li><li><a href="next.html">Next</a></li><li><a href="try.html">Try it</a></li></ul></nav>
+  <div class="tow" aria-hidden="true"></div>
+</header>
+<main id="main">
+<section class="band plastic top">
+  <div class="in">
+    <div class="head"><h1>How it got here</h1>
+      <p class="lead">Sixteen steps from the oldest version kept here to today. Two were forced by a printed dart, one by measuring bought parts, most only by calculation. Nothing has been fired and no drill has been in soil.</p>
+      <p class="m dim">One student sets the goals, builds and decides. An AI tool, Claude, did much of the drawing, the programs and the checking, and most of the reviews.</p></div>
+    <figure class="lineup"><img src="media/story-lineup.webp" alt="Nine versions of the dart side by side at one scale, folded, version 29 on the left and version 37 on the right" width="2400" height="400" decoding="async">
+      <ol aria-label="Versions from left to right"><li>29</li><li>30</li><li>31</li><li>32</li><li>33</li><li>34</li><li>35</li><li>36</li><li>37</li></ol>
+      <figcaption>Versions 29 to 37, folded, one camera and one scale. Computer pictures from the shapes saved for each version. The colours are the same rule for all, not the colours of real prints. Earlier versions have no shapes saved, so they are not shown.</figcaption></figure>
+  </div>
+</section>
+
+<section class="band topsoil ground">
+  <div class="in">
+    <div class="head"><h2>The dart</h2></div>
+    <div class="story">
+      <div class="stage"><div class="view" role="img" aria-label="The dart, version 29"><img data-v="29" data-src="media/story-v29.webp" alt="" width="730" height="730" decoding="async"><img data-v="30" data-src="media/story-v30.webp" alt="" width="730" height="730" decoding="async"><img data-v="31" data-src="media/story-v31.webp" alt="" width="730" height="730" decoding="async"><img data-v="32" data-src="media/story-v32.webp" alt="" width="730" height="730" decoding="async"><img data-v="33" data-src="media/story-v33.webp" alt="" width="730" height="730" decoding="async"><img data-v="34" data-src="media/story-v34.webp" alt="" width="730" height="730" decoding="async"><img data-v="35" data-src="media/story-v35.webp" alt="" width="730" height="730" decoding="async"><img data-v="36" data-src="media/story-v36.webp" alt="" width="730" height="730" decoding="async"><img data-v="37" data-src="media/story-v37.webp" alt="" width="730" height="730" decoding="async"></div>
+        <p class="name" aria-live="polite">Version 29</p><div class="vers"><button type="button" data-pick="29" aria-label="Version 29">29</button><button type="button" data-pick="30" aria-label="Version 30">30</button><button type="button" data-pick="31" aria-label="Version 31">31</button><button type="button" data-pick="32" aria-label="Version 32">32</button><button type="button" data-pick="33" aria-label="Version 33">33</button><button type="button" data-pick="34" aria-label="Version 34">34</button><button type="button" data-pick="35" aria-label="Version 35">35</button><button type="button" data-pick="36" aria-label="Version 36">36</button><button type="button" data-pick="37" aria-label="Version 37">37</button></div>
+        <p class="m dim">The saved shapes of version 36 already have the sharp drill tips.</p></div>
+      <ol class="told">
+      <li data-v="29">
+        <img class="inline" src="media/story-v29.webp" alt="Version 29: drills on arms at the sides, a kicking leg on top" width="730" height="730" loading="lazy" decoding="async"><p class="when"><b>3 November</b><span class="tag choice">A design choice</span></p>
+        <h3>The starting point</h3>
+        <p><b>We had:</b> versions 29 to 31. Two drills on arms at the sides and a leg that kicked a third drill out ahead. Motors had run on a breadboard.</p>
+        <p><b>What showed the problem:</b> it could not lie on its belly by itself.</p>
+        <p><b>What changed:</b> everything below.</p>
+        <p class="proof dim">Commit a49cc435</p>
+      </li>
+      <li data-v="32">
+        <img class="inline" src="media/story-v32.webp" alt="Version 32: thick drills with their motors inside, the leg on the middle line" width="730" height="730" loading="lazy" decoding="async"><p class="when"><b>7 November</b><span class="tag sums">Calculation only, not tried</span></p>
+        <h3>Drills cannot be swept sideways</h3>
+        <p><b>We had:</b> drills swinging sideways into the ground.</p>
+        <p><b>What showed the problem:</b> a sum. Sweeping them needs 0.56 N m in dry sand and 3.8 N m in moist loam. The motor gives 0.21 N m.</p>
+        <p><b>What changed:</b> a motor inside each drill, the leg on the middle line, the rope on a tail boom.</p>
+        <p class="proof dim">Commit 9f9e2703</p>
+      </li>
+      <li data-v="33">
+        <img class="inline" src="media/story-v33.webp" alt="Version 33: slim tapered drills" width="730" height="730" loading="lazy" decoding="async"><p class="when"><b>7 November</b><span class="tag mixed">A choice, checked by calculation</span></p>
+        <h3>Too thick to get out again</h3>
+        <p><b>We had:</b> thick drills.</p>
+        <p><b>What showed the problem:</b> an estimate. Unscrewing them needed more than the motor has (margin 0.78).</p>
+        <p><b>What changed:</b> thin tapered drills with a pointed tip (margin about 2.2, estimated).</p>
+        <p class="proof dim">Commit 7e353bfb</p>
+      </li>
+      <li data-v="34">
+        <img class="inline" src="media/story-v34.webp" alt="Version 34: a righting leg, drills folded forward from the tail" width="730" height="730" loading="lazy" decoding="async"><p class="when"><b>8 to 9 November</b><span class="tag sums">Calculation only, not tried</span></p>
+        <h3>It could land on its back</h3>
+        <p><b>We had:</b> a dart about 123 mm tall when folded.</p>
+        <p><b>What showed the problem:</b> a simulation of landing and standing up again.</p>
+        <p><b>What changed:</b> a leg that turns it over, the drills at the tail, no boom. About 42 mm tall folded.</p>
+        <p class="proof dim">Commit 6a6d0517</p>
+      </li>
+      <li data-v="35">
+        <img class="inline" src="media/story-v35.webp" alt="Version 35: drills turned to rake back" width="730" height="730" loading="lazy" decoding="async"><p class="when"><b>11 November</b><span class="tag sums">Calculation only, not tried</span></p>
+        <h3>The rope pulled the arms open</h3>
+        <p><b>We had:</b> drill tips pointing forward.</p>
+        <p><b>What showed the problem:</b> a sum. The pull took the arms off their stops: about 0.9 N m on a motor that drives 0.21.</p>
+        <p><b>What changed:</b> the arms turned round, tips raked back like a tent peg. The simulated hold went down a little, from 55 to about 49 N, but the load moved from a small gear to solid plastic.</p>
+        <p class="proof dim">Commit 34cfac8d</p>
+      </li>
+      <li data-v="36">
+        <img class="inline" src="media/story-v36.webp" alt="Version 36: one black frame with clear covers" width="730" height="730" loading="lazy" decoding="async"><p class="when"><b>16 December</b><span class="tag choice">A design choice</span></p>
+        <h3>One frame carries everything</h3>
+        <p><b>We had:</b> a shell in two halves that carried the load.</p>
+        <p><b>What showed the problem:</b> a new build of the same layout.</p>
+        <p><b>What changed:</b> one frame of carbon nylon for all forces, clear covers that slide on, a narrower body.</p>
+        <p class="proof dim">Commit ffa9b331</p>
+      </li>
+      <li data-v="36">
+        <img class="inline" src="media/story-v36.webp" alt="Version 36: one black frame with clear covers" width="730" height="730" loading="lazy" decoding="async"><p class="when"><b>20 December</b><span class="tag real">Seen on a printed part</span></p>
+        <h3>The first full size print</h3>
+        <p><b>We had:</b> version 36, printed in plain plastic and put together.</p>
+        <p><b>What showed the problem:</b> building it. Small tabs snapped off, a motor holder printed badly and sat loose, joints barely fitted, nothing held the nose, the rope pulled on a removable end cap, and it was hard to open.</p>
+        <p><b>What changed:</b> version 37: more play in every joint, screws where clicks were, the rope tied to the frame, small fit tests to print first. Not yet proven on a print.</p>
+        <p class="proof dim">Commit 4128dcc7</p>
+      </li>
+      <li data-v="36">
+        <img class="inline" src="media/story-v36.webp" alt="Version 36: one black frame with clear covers" width="730" height="730" loading="lazy" decoding="async"><p class="when"><b>20 December</b><span class="tag real">Seen on a printed part</span></p>
+        <h3>The drills were too blunt</h3>
+        <p><b>We had:</b> rounded tips, the thread stopping short of the end.</p>
+        <p><b>What showed the problem:</b> looking at the printed drill. It was judged too blunt to get into soil.</p>
+        <p><b>What changed:</b> a sharp 0.6 mm point with the thread run down to 1.2 mm from it. Still not tried in soil.</p>
+        <p class="proof dim">Commit 45ae92f0</p>
+      </li>
+      <li data-v="37">
+        <img class="inline" src="media/story-v37.webp" alt="Version 37: the present design" width="730" height="730" loading="lazy" decoding="async"><p class="when"><b>20 to 22 December</b><span class="tag sums">Calculation only, not tried</span></p>
+        <h3>A rope nobody could thread</h3>
+        <p><b>We had:</b> a new bar for the rope, and drills held only by their own thread.</p>
+        <p><b>What showed the problem:</b> reviews of the drawing. The rope could not be got round the bar, and a drill could walk off its arm once it bit.</p>
+        <p><b>What changed:</b> a round post with a U shaped tunnel, and a wire ring that locks each drill. The rope tie took three tries.</p>
+        <p class="proof dim">Commits 2d159633, 39a87d16</p>
+      </li>
+      <li data-v="37">
+        <img class="inline" src="media/story-v37.webp" alt="Version 37: the present design" width="730" height="730" loading="lazy" decoding="async"><p class="when"><b>22 December</b><span class="tag meas">Measured on a bought part</span></p>
+        <h3>Two motors drawn a quarter turn wrong</h3>
+        <p><b>We had:</b> two small motors drawn the wrong way round since version 36. Several checks had passed.</p>
+        <p><b>What showed the problem:</b> photos of the real motors beside a caliper. Neither would have fitted its printed pocket.</p>
+        <p><b>What changed:</b> both motors redrawn, their pockets rebuilt, and a gauge to print first.</p>
+        <p class="proof dim">Commit e2a25229</p>
+      </li>
+      <li data-v="37">
+        <img class="inline" src="media/story-v37.webp" alt="Version 37: the present design" width="730" height="730" loading="lazy" decoding="async"><p class="when"><b>23 December</b><span class="tag sums">Calculation only, not tried</span></p>
+        <h3>The thread touches a corner</h3>
+        <p><b>We had:</b> a clean collision check, with the drills standing still.</p>
+        <p><b>What showed the problem:</b> the same check with the drills turning: the thread touches the rear corner of the body in 9 of 18 turns.</p>
+        <p><b>What changed:</b> a 3 mm slope to file on both rear corners, written into the building sheets.</p>
+        <p class="proof dim">Commit 8f69d0e0</p>
+      </li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="band loam ground g2">
+  <div class="in">
+    <div class="head"><h2>The launcher and its program</h2></div>
+    <ol class="told cards">
+      <li>
+        <p class="when"><b>8 December</b><span class="tag choice">A design choice</span></p>
+        <h3>Too much machine</h3>
+        <p><b>We had:</b> a launcher base of 197 printed parts with separate aiming and reeling.</p>
+        <p><b>What showed the problem:</b> it was too much to build.</p>
+        <p><b>What changed:</b> one motor whose direction picks the job, a fixed angle, no aiming. 55 printed parts.</p>
+        <p class="proof dim">Commit ccae4c87</p>
+      </li>
+      <li>
+        <p class="when"><b>22 to 23 December</b><span class="tag mixed">A choice, checked by calculation</span></p>
+        <h3>The giant gear</h3>
+        <p><b>We had:</b> a 20 cm gear wheel between the main gear and the winch.</p>
+        <p><b>What showed the problem:</b> looking at the drawing: big, wobbly, likely to break.</p>
+        <p><b>What changed:</b> three equal 7 cm gears. We first wrote that this pulls 11 % harder. A review showed it pulls about 9 % less, because three gears rub.</p>
+        <p class="proof dim">Commits 5492156d, 44071bab</p>
+      </li>
+      <li>
+        <p class="when"><b>23 December</b><span class="tag sums">Calculation only, not tried</span></p>
+        <h3>5.8 metres became 4.8</h3>
+        <p><b>We had:</b> springs counted at 18.1 J.</p>
+        <p><b>What showed the problem:</b> a second set of sums, made without the first ones' programs. The maker's own two numbers for the spring contradict each other.</p>
+        <p><b>What changed:</b> 14.8 J, 4.8 m, and lower pull limits near the launcher. The springs are still not weighed.</p>
+        <p class="proof dim">Commit 9021a970</p>
+      </li>
+      <li>
+        <p class="when"><b>23 December</b><span class="tag sums">Calculation only, not tried</span></p>
+        <h3>Shots nobody had ordered</h3>
+        <p><b>We had:</b> a launcher program that passed its own tests.</p>
+        <p><b>What showed the problem:</b> a reviewer's second model of the machine. With a sticking contact, 112 of 610 draws ended in a shot nobody had ordered.</p>
+        <p><b>What changed:</b> eleven weak places closed. Same fault afterwards: 0 of 2,440.</p>
+        <p class="proof dim">Commit 3ba76b4c</p>
+      </li>
+      <li>
+        <p class="when"><b>23 December</b><span class="tag sums">Calculation only, not tried</span></p>
+        <h3>Weak and floating places</h3>
+        <p><b>We had:</b> launcher shapes that had passed the collision checks.</p>
+        <p><b>What showed the problem:</b> strength and print checks. A rear leg at 38 of 40 MPa in the light print, a corner loaded more than hand sums showed, and pieces that would have started printing in thin air.</p>
+        <p><b>What changed:</b> side plates solid, rounder corners, stronger bridges, the floating pieces cut or supported.</p>
+        <p class="proof dim">Commits 7f40496f, a1a8966c, ae35ab21</p>
+      </li>
+    </ol>
+    <p class="m" style="margin-top:40px">What is checked and what is still untested: <a href="proof.html">the proof page</a>. Dates come from the project's version history, in universal time.</p>
+  </div>
+</section>
+</main>
+<footer class="foot sky">
+  <a class="nextup" href="proof.html"><span class="dim">What was checked, what broke, and what nobody has tested yet.</span><b>What is proven</b></a>
+  <div class="hole" aria-hidden="true"></div>
+  <div class="cols">
+    <div class="small dim m"><p>State of 23 December 2026. No complete machine exists yet, nothing of this version has been fired, and no drill of it has been in soil. Hollow figures on this site are calculated, solid ones are real.</p><p>Pictures are rendered from the drawings. Built with the help of AI.</p></div>
+    <ul class="small"><li><a href="dart.html">Dart</a></li><li><a href="launcher.html">Launcher</a></li><li><a href="films.html">Films</a></li><li><a href="proof.html">Proof</a></li></ul>
+    <ul class="small"><li><a href="why.html">Why</a></li><li><a href="build.html">Build</a></li><li><a href="next.html">Next</a></li><li><a href="try.html">Try it</a></li><li><a href="proof.html#made">How it was made</a></li><li><a href="story.html">How it got here</a></li></ul>
+  </div>
+</footer>
+<script src="app/site.js" data-run="js/story-page.js" defer></script>
+
+</body>
+</html>

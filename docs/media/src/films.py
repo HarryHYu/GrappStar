@@ -239,8 +239,8 @@ class Movers:
 
 
 @film(10.0, blur=True)
-def h_build_dart():
-    pl = BP.dart_plan(); mid = pl.B["mid"]; d = D.Dart(ways=True); d.root.matrix_basis = D.mat(T((-80, 0, 21))); G_ = {}; ob = {}
+def h_build_dart(pl=None):
+    pl = pl or BP.dart_plan(); mid = pl.B["mid"]; d = D.Dart(ways=True); d.root.matrix_basis = D.mat(T((-80, 0, 21))); G_ = {}; ob = {}
     for n, o in list(d.O.items()):
         if n.startswith("dart_span"): G_.setdefault("lead_" + n[10], []).append(o); continue
         if n in ("screws", "inserts"): ob.update({k: [q] for k, q in split(o, {k: v for k, v in mid.items() if k.startswith("d:" + n[:-1])}).items()}); continue
@@ -273,8 +273,8 @@ def h_build_dart():
 
 
 @film(12.0, blur=True)
-def i_build_launcher():
-    pl = BP.launcher_plan(); w = S.World(); w = S.World(-66.0, 125.0, S.GZ); L = D.Launcher(S.DATA); tm = 1.0; J = w.m.joints(tm); J.pop("rover"); L.set(J, off=w.p((0, 0, 0))); d = D.Dart(); j = w.m.joints(tm); d.pose(root=w.M(w.m.dart(tm)))
+def i_build_launcher(pl=None, eye=None):
+    pl = pl or BP.launcher_plan(); w = S.World(); w = S.World(-66.0, 125.0, S.GZ); L = D.Launcher(S.DATA); tm = 1.0; J = w.m.joints(tm); J.pop("rover"); L.set(J, off=w.p((0, 0, 0))); d = D.Dart(); j = w.m.joints(tm); d.pose(root=w.M(w.m.dart(tm)))
     ob = {k: [o] for k, o in L.O.items()}; pl.by["winch_line_pack"] = pl.by["winch_drum"]
     for q in "lrm":
         o = bpy.data.objects.get("base_coil_" + q)
@@ -287,8 +287,23 @@ def i_build_launcher():
         t = i / FPS; bpy.context.scene.frame_set(i + 10); mv.set(t, i + 10); on = pl.place("dart", t)[0]; u = ease(t / (T_ - 0.3)); piv.rotation_euler = (0, 0, math.radians(float(OPT.get("yaw0", 150.0)) * (1 - u)))
         for o in kids: o.hide_render = not on
         if ro: grown(ro, grow_at(pl, "rope", t))
+        if eye: eye(cam, t); return
         z = 1 - ease((t - 4.5) / 2.0); q = 1 - ease((t - 5.4) / 4.5); cam_key(cam, (-0.96, -0.86, 0.50 + 0.13 * z), (0.0, 0.0, 0.195 + 0.135 * z), 47 - 7.5 * q, (-0.08, -0.08, 0.2 + 0.15 * z))
     return fr
+
+
+@film(10.0, blur=True)
+def h_build_dart2():
+    """the dart goes together in the order of the newer building page"""
+    return h_build_dart(BP.dart_plan2())
+
+
+@film(12.0, blur=True)
+def i_build_launcher2():
+    """the launcher goes together in the order of the newer building page: first on the big deck tile, then lifted off, then set down on both"""
+    def eye(cam, t):
+        z = ease((t - 3.35) / 1.05) * (1 - ease((t - 5.65) / 1.45)); q = 1 - ease((t - 6.4) / 4.2); cam_key(cam, (-0.96, -0.86, 0.50 + 0.10 * z), (0.0, 0.0, 0.195 + 0.100 * z), 45.5 - 6.0 * q - 6.5 * z + 8.0 * (1 - ease((t - 1.2) / 2.6)), (-0.08, -0.08, 0.2 + 0.12 * z))
+    return i_build_launcher(BP.launcher_plan2(), eye)
 
 
 # ---------------------------------------------------------------- j the heart of the launcher: the gear with the gap walks the sled back and lets it go
@@ -454,6 +469,34 @@ def g_home2():
     return fr
 
 
+def _opt(k, a): return tuple(float(x) for x in OPT.get(k, a).split(","))
+
+
+@film(6.0, still=(1.0, 1.05, 0.6, 0.4))
+def b_shot2():
+    """the shot from the stand-in rover's deck, in slow motion"""
+    G.rope(col=CORD); w = S.World(-66.0, 144.5, S.GZ - O2.LIFT); e = w.m.ev; L = D.Launcher(S.DATA); rv = O2.Rover(); g = np.array([66.0, -144.5, 0.0]); rv.set(g, 0.0); d = D.Dart(inside=True, wires=True); px, py = 0.066, (O2.MIDY - 144.5) / 1000
+    f = E.Field(5, near=(0.55, 0.55), step=0.003); f.build(); f.crumbs(42000, R=1.0, smax=0.011, stones=900, straws=600); O2.soft_ground(f, px, py, px + 0.092, px - 1.1, px + 1.35); _meadow2(f, 0.60, 1.7); E.sun_sky(float(OPT.get("az", 300.0)), float(OPT.get("el", 16.0)), 4.2, 1.0)
+    cam = E.camera(_opt("cam", "0.70,-1.48,0.37"), _opt("tgt", "0.20,-0.04,0.350"), float(OPT.get("lens", 31)), float(OPT.get("f", 9)), focus=_opt("focus", "0.10,-0.10,0.40")); r = e["release"]; tm = tmap([(0, r - 0.35), (1.2, r - 0.004), (3.8, e["sep"]), (6.0, e["sep"] + 0.043)]); rp = O2.Line2(cam, 2.2)
+    def fr(i): t = tm(i / FPS); J = w.m.joints(t); J.pop("rover"); L.set(J, off=w.p((0, 0, 0))); j = w.m.joints(t); d.pose(augL=j["dart_auger_L"], augR=j["dart_auger_R"], root=w.M(w.m.dart(t))); q = w.p(w.m.rope(t)); rp.set(clean_rope(q), q[33])
+    return fr
+
+
+@film(5.0, blur=True)
+def c_flight2():
+    """the flight from the rover's deck: first one looks back along the line, the rover gets smaller; then the camera swings to the dart's side"""
+    G.rope(col=CORD); m = Mission(); e = m.ev; gz = S.GZ - O2.LIFT; F = Flight(m, ground=gz, T=None); print("flight %.2f m, %.2f s, highest %.2f m" % (F.range, F.T, F.apex)); d = D.Dart(); tm = tmap([(0, 0.05), (5.0, F.T - 0.012)]); cam = E.camera((0, -1, 0), (0, 0, 0), 60, 7.0); rp = O2.Line2(cam); cg = lambda t: (F.at(t)[0] @ [80, 0, 0, 1])[:3]; py = O2.MIDY / 1000
+    f = E.Field(9, near=(0.4, 0.4), step=0.005); f.build(); O2.soft_ground(f, 0.0, py, 0.092, -1.1, 1.35); free = lambda x, y: np.clip((np.maximum(np.abs(y - py) - 0.42, x - 1.1) + 0.10 * f._s(f.a2, x * 5, y * 5, 0.02)) / 0.3, 0, 1)
+    f.grass(54000, (-7.5, 7.5, -3.5, 7.5), lambda x, y: (0.55 + 0.45 * (f._s(f.a2, x * 3, y * 3, 0.02) > -0.6)) * free(x, y), 0.055, 26, 31, "grass_mid", 0.7, 1.4, 0.035, 0.0026); E.far_grass(7.5, 330.0); O2.field_haze(); O2.woods(); E.sun_sky(float(OPT.get("az", 300.0)), float(OPT.get("el", 16.0)), 4.4, 1.0)
+    L = D.Launcher(S.DATA); rv = O2.Rover(); rv.set(np.zeros(3), 0.0); car = bpy.data.objects.new("carrier", None); D.coll("ENV").objects.link(car); L.root.parent = car; rv.root.parent = car; en = S.env_objects(); at = lambda t: Matrix.Translation(Vector(-(cg(t) - [0, 0, gz]) / 1000))
+    def fr(i):
+        s = i / FPS; t = tm(s); X, line = F.at(t); c = cg(t); d.pose(root=T(-c) @ X); J = m.joints(e["sep"] + t); J.pop("rover"); L.set(J, off=(0, 0, -gz)); bpy.context.scene.frame_set(i + 10); A, B = at(tm(s - 0.5 / FPS)), at(tm(s + 0.5 / FPS))
+        for q in en: S.keyed(q, i + 10, A, B)
+        q = line - c; b = -q[33] / np.linalg.norm(q[33]); u = ease(np.clip((s - 1.7) / 3.3, 0, 1)); a = math.radians(-13 - 1.6 * s - 85 * u); el0, el1 = math.asin(np.clip(b[2], -1, 1)) + math.radians(9), math.radians(1.5); el = el0 + (el1 - el0) * u; k = 0.66 - 0.04 * u; h = (c[2] - gz) / 1000; z = max(k * math.sin(el), 0.07 - h)
+        cam_key(cam, (k * math.cos(el) * math.cos(a), k * math.cos(el) * math.sin(a), z), tuple(-b * 0.11 * (1 - u) + np.array([-0.035, 0, 0]) * u), 40 + 16 * u, (0, 0, 0)); rp.set(clean_rope(q), q[33])
+    return fr
+
+
 # ----------------------------------------------------------------
 def project(cam, p, W, H):
     """metres -> pixels from the top left"""
@@ -512,12 +555,12 @@ def main():
             at = y + 1
         if at != n: sys.exit(f"frames {at}..{n - 1} of {a[1]} are missing")
         print("all", n, "frames are there"); return
-    pos = [q for q in a[1:] if "=" not in q]; w, h, spp = (int(pos[0]), int(pos[1]), int(pos[2])) if len(pos) >= 3 else (1920, 1080, 24 if name.startswith('turn') else 18)
+    pos = [q for q in a[1:] if "=" not in q]; w, h, spp = (int(pos[0]), int(pos[1]), int(pos[2])) if len(pos) >= 3 else (1920, 1080, 24 if name.startswith('turn') or name == 'c_flight2' else 18)
     for q in a[1:]:
         if "=" in q: k, v = q.split("=", 1); OPT[k] = v
     f, n, blur, still = FILMS[name]; out = OPT.get("dir") or os.path.join(FR, name); os.makedirs(out, exist_ok=True); fl = [int(x) for x in OPT["frames"].split(",")] if "frames" in OPT else list(range(int(OPT.get("from", 0)), min(n, int(OPT.get("to", n - 1)) + 1))); todo = [i for i in fl if not os.path.exists(f"{out}/{i:04d}.png")]
     if not todo: print(name, "is complete"); return
-    W, H = (int(round(w * 1.0833 / 2)) * 2, int(round(h * 1.0833 / 2)) * 2) if still else (w, h); G.OPT["layers"] = float(OPT.get("layers", 0.8)); G.OPT["bevel_samples"] = 2; t0 = time.time(); R.clean(); s = R.setup(W, H, spp, threads=int(OPT.get("threads", 2)), exposure=float(OPT.get("ev", EV.get(name, 0.9))), noise=float(OPT.get("noise", 0.03)), bounces=(4, 2, 3, 6, 6)); s.cycles.denoising_quality = "BALANCED"; s.cycles.denoising_prefilter = "FAST"; s.render.use_motion_blur = blur
+    W, H = (int(round(w * 1.0833 / 2)) * 2, int(round(h * 1.0833 / 2)) * 2) if still else (w, h); G.OPT["layers"] = float(OPT.get("layers", 0.8)); G.OPT["bevel_samples"] = 2; t0 = time.time(); R.clean(); s = R.setup(W, H, spp, threads=int(OPT.get("threads", 2)), exposure=float(OPT.get("ev", EV.get(name, 0.9))), noise=float(OPT.get("noise", 0.03)), bounces=(4, 2, 3, 6, 6)); s.cycles.denoising_quality = "BALANCED"; s.cycles.denoising_prefilter = "ACCURATE" if name == "c_flight2" else "FAST"; s.render.use_motion_blur = blur
     fr = f(); s.cycles.use_light_tree = "sun" not in bpy.data.objects; print(f"{name}: scene in {time.time() - t0:.0f} s, {len(todo)} frames to do", flush=True); plate = f"{out}/plate_{W}.png"; extra = None
     if still:
         z0, z1, cx, cy = still

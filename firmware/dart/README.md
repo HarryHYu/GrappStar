@@ -36,7 +36,7 @@ the flight, and takes commands over WiFi.
 
 Nothing can move on USB alone: the motors get power only from the battery side.
 
-**D. First look on its own power** (wired and meter-checked, WIRING.md; run sheet step 4.12: the lid and all covers are still off)
+**D. First look on its own power** (wired and meter-checked, WIRING.md; run sheet step 4.11: the lid and all covers are still off)
 
 1. Pull the USB cable. Video antenna clicked on. Hands away from the motors. Put the power loop plug in, a finger on its white socket.
    You should see: nothing moves, nothing gets warm in 30 seconds. Anything hot or smelling: plug out at once.
@@ -46,7 +46,18 @@ Nothing can move on USB alone: the motors get power only from the battery side.
    once. The big STOP button stops everything.
 4. Go on with BENCH_TEST.md, step 1. It says which way every motor must turn and which numbers to write down.
 
-The board gets warm after a while with its WiFi on. That is normal; pull the plug when you are not using it.
+The board gets hot after a while with its WiFi on: 50 to 60 C on its silver lid in a warm room, too hot to keep a finger on for long. That is normal; pull the plug when you are not using it.
+
+## Is this board too hot?
+
+Both small boards side by side on the table, nothing connected, not lying on metal, each with its antenna clicked on.
+
+| Do | Good | Not good |
+|---|---|---|
+| Not plugged in. Meter on ohms: 3V3 to GND, then 5V to GND, on both boards | both boards about the same | much lower than on the other board: a short. Look under it with a torch for solder or metal |
+| Plug it in. A finger on the silver lid for the first minute | warm at most | too hot to touch within one minute: this board is broken, use the other |
+| Same sketch on both, 15 minutes each, standing free in the air | both get equally hot | one gets much hotter: use the other |
+| Meter on volts, plugged in: 5V to GND, 3V3 to GND | 4.75 to 5.25 V, and 3.2 to 3.4 V | 5V higher: another cable or socket. 3V3 wrong: this board is broken |
 
 ## Flashing again later over WiFi
 

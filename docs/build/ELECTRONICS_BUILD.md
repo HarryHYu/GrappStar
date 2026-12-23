@@ -76,9 +76,9 @@ Which file wins if this guide is older than it:
 <!-- DART_TOTALS_BEGIN -->
 | Gauge | Colour and total mm |
 |---|---|
-| 22 AWG | black 110, red 320 |
+| 22 AWG | black 110, red 325 |
 | 24 AWG | black 125, orange 150 |
-| 26 AWG | black 335, orange 85, red 405, white 230 |
+| 26 AWG | black 335, orange 85, red 295, white 130 |
 | 28 AWG | black 960, blue 120, green 135, grey 265, orange 180, purple 260, red 620, red/white 310, yellow 135 |
 <!-- DART_TOTALS_END -->
 
@@ -281,10 +281,10 @@ through the CAD, plus 10 percent and at least 25 mm. "Same pad" means a second w
 |---|---|---|---|---|---|---|
 | 1 | Front spring (B-, cell 1 base) | BMS B- | black | 22 AWG | 35 | solder to the spring tab before the cells go in; out the front bulkhead's left window to the BMS's front end |
 | 2 | BM strip tab (between the cells) | BMS BM | white | 26 AWG | 40 | solder before the cells go in; the tab sits 0.4 under the cell tops |
-| 3 | Rear plate (B+, cell 2 button) | BMS B+ | red | 22 AWG | 70 | out the rear bulkhead's left window, forward beside cell 2 |
+| 3 | Rear plate (B+, cell 2 button) | BMS B+ | red | 22 AWG | 75 | out the rear bulkhead's left window, forward beside cell 2 |
 | 4 | BMS B- | Charge socket pin 1 (JST-XH 3-pin, right, tail face) | black | 26 AWG | 140 | balance charge; behind the rear bulkhead to the right header |
-| 5 | BMS BM | Charge socket pin 2 (JST-XH 3-pin, right, tail face) | white | 26 AWG | 190 |  |
-| 6 | BMS B+ | Charge socket pin 3 (JST-XH 3-pin, right, tail face) | red | 26 AWG | 195 |  |
+| 5 | BMS BM | Charge socket pin 2 (JST-XH 3-pin, right, tail face) | white | 26 AWG | 90 |  |
+| 6 | BMS B+ | Charge socket pin 3 (JST-XH 3-pin, right, tail face) | red | 26 AWG | 85 |  |
 | 7 | BMS P+ | Power loop socket pin 1 (JST-XH 2-pin, left, tail face) | red | 22 AWG | 75 | the shorting plug is the ON switch |
 | 8 | Power loop socket pin 2 | MP1584 IN+ | red | 22 AWG | 175 | round behind the rear bulkhead to the right, forward beside the cells, up over the front bulkhead |
 | 9 | MP1584 IN+ (same pad) | INA219 VIN+ | red | 26 AWG | 105 | the buck taps before the shunt; back along the MP1584's right edge, across between the two boards to the LEFT and down the long window (round 7: 26 AWG, all the motors together take under 2 A) |
@@ -460,8 +460,8 @@ A pad that takes two wires gets both at once.
    then cell 2, button against the rear plate: it presses the strip against cell 1. Then the two soft clamps (run sheet steps 4.5 and 4.6). **From here on the BMS and the pins of the charge socket are live.** Push both sockets into their
    square holes from the tail, pins first, the side with the two slots toward the middle, until 1 mm still stands out; the capacitor into its cup, 47 and 48 out to the RIGHT past the block with the two round holes
    and hanging out of the tail (step 4.7). A strip of tape over the charge socket's opening until you use it.
-- Check (DC volts): charge pin 3 (red probe) to pin 1: **7.4 to 8.4 V, positive**. Pin 2 to pin 1: 3.7 to 4.2 V (cell 1).
-  Pin 3 to pin 2: 3.7 to 4.2 V (cell 2). Loop pin 1 to the free end of wire 12: the same as pin 3 to pin 1 (0 V: the BMS is asleep,
+- Check (DC volts): charge pin 3 (red probe) to pin 1: **6.8 to 8.4 V, positive** (under 7.4 V: charge first, section 4.10). Pin 2 to pin 1: 3.4 to 4.2 V (cell 1).
+  Pin 3 to pin 2: 3.4 to 4.2 V (cell 2). Loop pin 1 to the free end of wire 12: the same as pin 3 to pin 1 (0 V: the BMS is asleep,
   section 4.11). Loop pin 2 to the free end of wire 12: **0 V**. A cell the wrong way round shows here, while you can still reach it.
 
 **D7. POWER OFF. Deck 1's own ends, with deck 2 out of the way (wires 9, 10, 18 to 22, 25 to 32).** Not in the frame: on the
@@ -547,7 +547,7 @@ or the charge socket.
 | DRV#1 VIN to GND, DRV#2 VIN to GND | no steady beep |
 | XIAO 5V to GND | chirp (the capacitor), then silence |
 | XIAO 3V3 to GND | no steady beep |
-| **DC volts:** loop pin 1 (red probe) to MP1584 IN- | the pack: 7.4 to 8.4 V, positive (it proves wire 12 too) |
+| **DC volts:** loop pin 1 (red probe) to MP1584 IN- | the pack: 6.8 to 8.4 V, positive (it proves wire 12 too). 0 V: the battery board is asleep, wake it: loop plug OUT, USB out, touch a 1 k resistor for one second between charge socket pin 1 (B-) and MP1584 IN- (P-), then measure again (the charger on the 3-pin socket does not wake it: that socket sits on the cells' side) |
 | **DC volts:** loop pin 2 to MP1584 IN- | 0 V |
 
 **D14. First power in the dart, on its cells, and the direction test.** Section 4.8, part B, then section 4.9, tests T1 to T6 without the drills (key `3` waits for D15). Everything is still
@@ -642,9 +642,10 @@ Optional before flashing: `cd firmware/dart/test && ./run_tests.sh --quick` (nee
 leg on, no lid, no covers**: nothing touches the motor shafts. The two drill motors are not connected yet.
 
 1. POWER OFF: loop plug out. Antennas on. Look once more: bench clips gone, no bare wire end anywhere.
-2. USB check: plug the USB cable straight into the XIAO (hold deck 2 with a finger while you push). Serial Monitor, `z`: `0x40` and
+2. USB check: plug the USB cable straight into the XIAO (hold deck 2 with a finger while you push). If the computer reports a power problem or the port goes dead: unplug, wait 10 s, plug in again. The
+   big capacitor is filling up; nothing is broken. Serial Monitor, `z`: `0x40` and
    `0x4a` (or `0x4b`). Unplug USB.
-3. DC volts, loop pin 1 to MP1584 IN-: 7.4 to 8.4 V, positive. Loop pin 2 to MP1584 IN-: 0 V.
+3. DC volts, loop pin 1 to MP1584 IN-: 6.8 to 8.4 V, positive (0 V: wake the battery board, section 4.11). Loop pin 2 to MP1584 IN-: 0 V.
 4. **Insert the power loop plug** (hold the white socket). Nothing moves, nothing gets warm in 30 s.
 5. Page: `IDLE`, `INA219 ok`, `BNO085 ok`, rail matches the metered pack voltage within 0.15 V, `battery ok 7.xx V`.
 6. Go on with the direction test (section 4.9), a finger on top of the deploy motor.
@@ -683,20 +684,24 @@ The cells sit inside the closed dart, so charge through the 3-pin socket at the 
 the pack before it will balance charge. Take a 2S JST-XH balance extension (3-pin, male to female). Cut it in the
 middle. Rejoin the three wires colour to colour (solder, heat shrink). At the black (pin 1) and red (pin 3) joints,
 also solder a 22 AWG tail about 150 mm long, black and red, ending in bare tinned ends in heat shrink sleeves that
-leave 8 mm showing (for the B6's crocodile clips). Mark the red tail "+".
+leave 8 mm showing (for the B6's crocodile clips). Mark the red tail "+". Cut two more pieces of heat shrink or straw as caps for the bare ends:
+**while this lead is in the dart, its two bare ends are the cells themselves, with no fuse and no protection. They must never touch.**
 
-Check the lead: plug it into the dart's charge socket (loop plug out). Meter the red tail (red probe) to the black tail:
+Check the lead: both caps on, then plug it into the dart's charge socket (loop plug out). Take one cap off at a time and hold the ends well apart. Meter the red tail (red probe) to the black tail:
 **pack voltage, positive**. The balance plug end: pin 3 to pin 1 the same. Negative: the extension is wired the other
-way round from the socket; fix it before the charger ever sees it.
+way round from the socket; lead out of the dart, and fix it before the charger ever sees it.
+
+The right lead of the B6: the one with two **round banana plugs** at the charger's end and crocodile clips at the other is the OUTPUT. The one with a round
+barrel plug and crocodile clips is the charger's own 12 V INPUT: never near the dart.
 
 Charging:
 
 1. Dart on the fire-safe surface, loop plug out.
 2. B6: program **LiIo** (Li-ion), **BALANCE**, **2S**, **0.5 A** (1.0 A at most). LiIo on the B6 stops at 4.1 V per
    cell (8.2 V): a little under full, gentle on the cells. Never the LiPo 3S program.
-3. Charge lead into the dart. Balance plug into the B6's 2S balance port; crocodile clips: red to the red tail, black
-   to the black tail. Start; the B6 must show 2S (it shows "connection break" if a lead is off).
-4. Stay nearby. When it finishes: unplug the B6 clips, then the lead from the dart. Cover the charge socket (a piece of
+3. In this order: crocodile clips on the tails (red to the red tail, black to the black tail), the balance plug into the B6's 2S
+   balance port, and **the lead into the dart LAST**. Start; the B6 must show 2S (it shows "connection break" if a lead is off).
+4. Stay nearby. When it finishes: stop the B6, **the lead out of the dart FIRST**, then the clips. Cover the charge socket (a piece of
    tape): its pins are the bare cells with no fuse.
 
 Alternative: take the cells out (opening the dart) and charge them in the XTAR MC2.
@@ -712,7 +717,7 @@ Alternative: take the cells out (opening the dart) and charge them in the XTAR M
 | `z` finds only 0x40 or only 0x4a | that board's four wires | beep wires 26, 28, 30, 32 (BNO085) or 25, 27, 29, 31 (INA219) |
 | Page: `INA219 MISSING` while `z` sees 0x40 | VIN+ and VIN- swapped (negative current) | swap wires 9 and 10 at the INA219 |
 | `current` reads about 10 times too high or low | INA219 shunt is not R100 | fit a board with R100 (the firmware assumes 0.1 ohm) |
-| Nothing powers on from the cells, but B+ to B- is right | BMS output off (asleep after the cells went in) or loop plug not making contact | meter P+ to P-; if 0 V, connect the charger for a few seconds (section 4.10) to wake the BMS; re-seat the plug |
+| Nothing powers on from the cells, but B+ to B- is right | BMS output off (asleep after the cells went in) or loop plug not making contact | meter P+ to P-; if 0 V, wake it: loop plug OUT, USB out, touch a 1 k resistor for one second between charge socket pin 1 (B-) and MP1584 IN- (P-), then measure again (the charger on the 3-pin socket does not wake it: that socket sits on the cells' side); re-seat the plug |
 | Pack reads 0 V or one cell 0 V at the charge socket | a cell in backwards, a contact not touching | cells out; check the spring and plates, cell direction (base forward) |
 | XIAO resets when a motor starts | weak contact at the cells or the loop plug; capacitor missing | press the cells, check the plug; check the capacitor (47, 48) |
 | A motor does not run, others do | its two output wires, its input pair, or SLP not at 3.3 V | beep the pair; meter SLP to ground with power on: 3.3 V |
@@ -762,12 +767,12 @@ The pins and resistors here are the ones of `firmware/base/WIRING.md`. If the tw
 |---|---|---|
 | ESP32-S3 DevKitC-1 | 1 | black board as long as a finger, two USB sockets side by side. Any variant works |
 | BTS7960 module (IBT-2) | 1 | board with a big black finned heat sink and four big screw terminals (B+, B-, M+, M-). Header: RPWM, LPWM, R_EN, L_EN, R_IS, L_IS, VCC, GND |
-| 12 V wiper motor | 1 | red and black used; the green wire is never connected (tape its end) |
+| 12 V wiper motor | 1 | two wires used. Which two: the check in step B10 (an old note says it ran on green and red before it was rebuilt to two wires). Any third wire is never connected (tape its end) |
 | XT60 lead #2 with 20 A fuse | 1 | yellow plug, thick wires, built (10 A blew when the motor started; keep 20 A) |
 | XT60 Y harness | 1 | shared with the rover (step R1 if not made) |
 | Resistors 10 k x 2, 1 k, 680 R, 100 k, 22 k; 1 uF capacitor; optional 100 nF | 1 set | meter each resistor on ohms before soldering. A value is missing: the last column of the table in WIRING.md section 2 says what else will do |
 | Small hole board | 1 | for the resistors. It slides into two grooves of the printed box |
-| Female jumper wires | 6 | ESP32 header to BTS7960 header |
+| Female jumper wires | 6, and about 5 more to cut in half | 6: ESP32 header to BTS7960 header. The halves are the plugs for GPIO1, 2, 21, 40, 41 and the grounds: solder the 26 AWG wires to them, heat shrink over the joint |
 | Thin wire (26 AWG) | about 3 m | two wires of about 40 cm for each contact, and the wires of the hole board |
 | Printed contacts: three green levers | 3 | plate `5b_three_gears`. Each has two M3 x 8 screws as contacts and one that holds it |
 | USB data cable | 1 | into the socket marked **USB**, not UART |
@@ -835,11 +840,12 @@ M+ to M- no steady beep.
 
 **B2. Flash the bare ESP32 (USB only).** Section 5.7. Check: the `BOOT` line and running telemetry.
 
-**B3. POWER OFF. BTS7960 pull-downs.** Solder a 10 k from R_EN to a GND pin and a 10 k from L_EN to a GND pin on the
-BTS7960 header (they keep the motor off while the ESP32 restarts or is flashed). Heat shrink the legs.
+**B3. POWER OFF. BTS7960 pull-downs.** On the UNDERSIDE of the board, where the header's pins come through: a 10 k from R_EN to GND and a 10 k from L_EN
+to GND (there is only one GND pin on the header: both go to it). They keep the motor off while the ESP32 restarts or is flashed. On the top side the jumper
+plugs would no longer fit. Heat shrink the legs.
 - Check (ohms): R_EN to GND about 10 k, L_EN to GND about 10 k.
 
-**B4. POWER OFF. Look for an onboard IS resistor.** Tie R_IS and L_IS together with a short link. Ohms from that point to
+**B4. POWER OFF. Look for an onboard IS resistor.** Tie R_IS and L_IS together with a short link, on the underside too. Ohms from that point to
 GND: `OL` means none (the default scale 12.5 is right). A reading Rb means: `Rx = 1680 in parallel with Rb`, then
 `amps_per_volt = 8500 x 1680 / (Rx x 680)` (two onboard 1 k give about 54.5); write it down, you send it to the base in 5.8.
 
@@ -868,8 +874,13 @@ front, dart in place), and a loose wire on GPIO40, to touch to GND by hand.
 goes; touch the GPIO40 wire to GND: `I` comes. Put them back. Unplug USB.
 - `amps` shows several A: the resistors at GPIO1 are missing or loose (B5).
 
-**B10. POWER OFF. Power side.** Lead #2 to the BTS7960: red to B+, black to B- (14 AWG; the 100 k from B6 at the B+
-screw). Motor red to M+, black to M-. Tighten every screw firmly, then tug each wire. Green wire taped off.
+**B10. Power side.** Three things, in this order.
+1. **Which way round is lead #2?** Its two bare ends held well apart, not on the module yet. Battery in. Meter on DC volts, red probe on the RED wire: the battery
+   voltage, POSITIVE. Battery out. (The module has no protection: the wrong way round it burns before the fuse does.)
+2. **The motor's wires.** Motor loose, battery out, meter on ohms. Between its two wires: a few ohms or less while you turn the shaft a little. From each wire to
+   the motor's bare metal: `OL`. If one of them is not `OL`: stop, do not connect the motor, ask first (its metal case would carry 12 V in one direction).
+3. POWER OFF. Lead #2 to the BTS7960: red to B+, black to B- (14 AWG; the 100 k from B6 at the B+ screw). Motor red to M+, black to M- (which way round
+   only decides the direction). Tighten every screw firmly, then tug each wire. A third motor wire is taped off.
 - Check (beep): B+ to B- no steady beep (a chirp is the module's capacitor). M+ to M- beeps (that is the motor's winding,
   about 1 ohm: normal). M+ to B+ and M+ to B-: no steady beep both ways round (section 3.2).
 - Check (beep): ESP32 GND to BTS7960 GND, hole board GND and B- all beep (common ground).
@@ -904,7 +915,8 @@ should see, line by line: `firmware/base/README.md`, "First flash and first look
 
 ### 5.8 First power-on and tests
 
-1. POWER OFF. All checks of B3 to B10 done. Nothing on the motor's shaft but the tape flag.
+1. POWER OFF. All checks of B3 to B10 done, also the volts and the direction of lead #2. **For the very first time take the motor's two wires off M+ and M-.**
+   Steps 2 to 5, then battery out, motor on, and steps 2 to 5 again. Nothing on the motor's shaft but the tape flag.
 2. Plug USB in first. Telemetry shows `"state":"IDLE"`.
 3. Hands clear of the motor. Plug the LiPo into the Y harness, last. Nothing moves.
 4. Meter: BTS7960 B+ to B- = battery voltage, positive. GPIO2 to GND = battery x 22 / 122 (12.0 V gives 2.16 V).

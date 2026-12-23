@@ -89,6 +89,10 @@ by the 3S LiPo on XT60 lead #1 (10 A fuse).
 Pass: INA219 ok, rail agrees with the meter. If `INA219 MISSING`: battery unplugged, check D4/D5 and 3V3/GND to the
 INA219. Then, with the plug out, plug in USB: Serial Monitor `z` must list 0x40.
 
+5. **A bump must not switch it off** (on the dart's own cells, open dart, motors idle). Lift the rear cell off its contact for a moment with a plastic
+   stick, five times. Each time the board starts again by itself: the page comes back within about 10 s. This is what a hard landing can do.
+   If it stays dark until you wake the battery board (`docs/build/ELECTRONICS_BUILD.md` section 4.11): write it down and do not fly it yet.
+
 ## Step 2. BNO085 and attitude
 
 1. Press `b`: roll, pitch and |a| about 1.00 g with the dart still.

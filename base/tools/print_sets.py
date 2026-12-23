@@ -44,16 +44,17 @@ EITHER = ("frame_deck_2", "hand_crank", "safety_bar", "spring_pin", "square_bloc
           "winch_bushing", "winch_collar", "winch_drum")                   # low and wide: these stick without a brim too
 NEED_BRIM = ("launch_carriage", "launch_rail_front", "launch_rail_rear", "winch_shaft", "drum_shaft")
 WORDS = dict(frame_ebay="the electronics box", frame_ebay_lid="the lid of the box", frame_ebay_esp_clamp="the small bar for the computer board",
-             frame_deck_1="the big floor tile", frame_deck_2="the small floor tile", motor_cover="the motor's new cover", motor_disc="the disc on the white wheel",
-             motor_puck="the loose ring", motor_shaft="the motor shaft", motor_pinion="the small gear", motor_plate="the motor's stand",
+             frame_deck_1="the big deck tile", frame_deck_2="the small deck tile", motor_cover="the new cover", motor_disc="the drive disc",
+             motor_puck="the loose ring", motor_shaft="the motor shaft", motor_pinion="the small gear", motor_plate="the motor plate",
              drum_coupler="the main gear", drum_shaft="the main shaft", launch_side_l="the left side plate", launch_side_r="the right side plate",
              launch_rail_rear="the rear rail", launch_rail_front="the front rail", launch_carriage="the sled", launch_carriage_yoke="the yoke (pushes the dart)",
              launch_big_gear="the big gear", launch_drive_gear="the drive gear", launch_sleeve="the launch sleeve", launch_gear_stub="the gear axle",
-             launch_spacer_drive="the ring with a nose", launch_spacer_big="the plain ring", square_block="square blocks", spring_pin="spring pins",
+             launch_spacer_drive="the ring with a nose", launch_spacer_big="the plain ring", square_block="square blocks", spring_pin="pins",
              lever="contact levers", bumper="the soft bumpers", soft_finger="the soft fingers", winch_shaft="the winch shaft", winch_gear="the winch gear",
-             winch_collar="the collar with teeth", winch_drum="the line drum", winch_idler="the three equal gears", winch_idler_bar="the long bar with a ring",
-             winch_bushing="the bearing plate", winch_frame="the winch frame", winch_bracket="the gear stand", hand_crank="the hand crank",
-             crank_extension="the crank extension", safety_bar="the safety bar", dummy_dart="the dummy dart", check_sheet="the check sheet")
+             winch_collar="the collar", winch_drum="the drum", winch_idler="the three equal gears", winch_idler_bar="the long bar",
+             winch_bushing="the round bearing plate", winch_frame="the frame", winch_bracket="the gear stand", hand_crank="the hand crank",
+             crank_extension="the crank extension", safety_bar="the red bar (red tape on it)", dummy_dart="the dummy dart", check_sheet="the check sheet",
+             test_arm="the test arm", drill_guide="the drill guide", ring_04="thin ring 0.4", ring_08="thin ring 0.8")
 SAME = dict(square_block=("launch_winch_key_l", "launch_winch_key_r"), lever=("launch_sw_home", "launch_sw_seated", "winch_sw_index"),
             spring_pin=("launch_pin_yoke_l", "launch_pin_yoke_r", "launch_pin_gate_l", "launch_pin_gate_r"), bumper=("launch_bumper_l", "launch_bumper_r"),
             soft_finger=("winch_finger_drum", "winch_finger_collar"), winch_idler=("winch_idler_1", "winch_idler_2", "winch_idler_3"))
@@ -62,9 +63,11 @@ SAME = dict(square_block=("launch_winch_key_l", "launch_winch_key_r"), lever=("l
 def _stamp():
     import glob
     import hashlib
+    import inspect
     h = hashlib.sha256()
     for f in sorted(glob.glob(os.path.join(BASE, "cad", "**", "*.py"), recursive=True) + glob.glob(os.path.join(BASE, "spec", "*.py")) + glob.glob(os.path.join(BASE, "spec", "*.json"))):
         h.update(open(f, "rb").read())
+    h.update((inspect.getsource(_items) + repr((SAME, MOTOR, AFTER, STAY_PLA, NEED_BRIM))).encode())          # which part belongs to which set
     return h.hexdigest()[:16]
 
 
@@ -97,7 +100,7 @@ def _items():
     P = S._P()
     parts, X = S.asm(P).parts, S._tools(P)
     twin = {n: k for k, v in SAME.items() for n in v}
-    out = dict(test=[], strong=[], soft=[], motor=[])
+    out = dict(test=[], strong=[], soft=[], motor=[], motor_strong=[])
     done = set()
     for n, p in parts.items():
         if not p.printed:
@@ -112,13 +115,14 @@ def _items():
             out["soft"].append(it())
         elif k in MOTOR:
             out["motor"].append(it())
-            out["strong"].append(it())
+            out["motor_strong"].append(it())
         else:
             out["test"].append(it())
             if p.material == "PPA-CF" and k not in STAY_PLA:
-                out["strong"].append(it())
+                out["motor_strong" if k in AFTER else "strong"].append(it())
     out["test"] += [K.Item(n, *X[n]) for n in ("hand_crank", "crank_extension", "safety_bar", "dummy_dart")]
-    out["motor"].append(K.Item("check_sheet", RG.check_sheet(P), tf.I4))
+    out["motor"] += [K.Item("check_sheet", RG.check_sheet(P), tf.I4), K.Item("test_arm", RG.arm_solid(), tf.I4), K.Item("drill_guide", RG.drill_guide(), tf.I4),
+                     K.Item("ring_04", RG.shim(0.4), tf.I4), K.Item("ring_08", RG.shim(0.8), tf.I4)]
     return out
 
 
@@ -247,16 +251,17 @@ DRIVE = ("motor_plate", "drum_coupler", "drum_shaft", "motor_shaft", "motor_pini
 SETS = dict(hand=("1_launcher_by_hand_PLA", "PLA", True, "The launcher and its winch, drawn with the hand crank. No motor, no wires. ONE spring at most in this plastic."),
             soft=("2_launcher_soft_parts_TPU", "TPU", False, "The rubber parts. They stay for good."),
             drive=("3_launcher_motor_side_PLA", "PLA", True, "Motor stand, gears and electronics box. Goes on when the launcher works by hand. The box can wait until last."),
-            motor=("4_launcher_after_motor_photos_PLA", "PLA", False, "These four touch your own motor. Wait for the photos of the motor, then you get this file again."),
-            strong=("5_launcher_strong_parts_PPACF", "PPA-CF", True, "Only the parts that carry the force, once more in the strong black plastic. After the PLA ones fit. Two and three springs need these."))
-TRIES = dict(hand=32, soft=4, drive=60, motor=4, strong=48)
+            motor=("4_launcher_after_motor_photos_PLA", "PLA", False, "These touch your own motor, or help you to try it. Wait for the photos of the motor, then you get this file again."),
+            strong=("5_launcher_strong_parts_PPACF", "PPA-CF", True, "Only the parts that carry the force, once more in the strong black plastic. After the PLA ones fit. Two and three springs need these."),
+            motor_strong=("6_motor_strong_parts_PPACF", "PPA-CF", False, "The three parts on your motor, once more in the strong black plastic. After the photos, and after the plain ones have passed the motor test."))
+TRIES = dict(hand=32, soft=4, drive=60, motor=8, strong=48, motor_strong=4)
 
 
 def groups():
     I = items()
     t = [i for i in I["test"] if i.name not in AFTER]
     return dict(hand=[i for i in t if i.name not in DRIVE], soft=I["soft"], drive=[i for i in t if i.name in DRIVE],
-                motor=I["motor"] + [i for i in I["test"] if i.name in AFTER], strong=I["strong"])
+                motor=I["motor"] + [i for i in I["test"] if i.name in AFTER], strong=I["strong"], motor_strong=I["motor_strong"])
 
 
 def picture(pl, fn, w=1500):
@@ -275,7 +280,7 @@ def picture(pl, fn, w=1500):
     for n, it, s in sorted(pl.placed, key=lambda t: -np.prod(prim.bbox(t[2])[1][:2] - np.array(prim.bbox(t[2])[0][:2]))):
         t = WORDS[it.name]
         if it.qty > 1 and t.endswith("s") and it.name != "lever":
-            t = {"spring_pin": "spring pin", "square_block": "square block", "bumper": "soft bumper", "soft_finger": "soft finger", "winch_idler": "equal gear"}[it.name]
+            t = {"spring_pin": "pin", "square_block": "square block", "bumper": "soft bumper", "soft_finger": "soft finger", "winch_idler": "equal gear"}[it.name]
         t = "contact lever" if it.name == "lever" else "equal gear" if it.name == "winch_idler" else t.replace("the ", "", 1)
         cs = max(s.project().decompose(), key=lambda c: c.area())      # the label sits on material, not in a hole
         me = np.concatenate([np.asarray(q, float) for q in cs.to_polygons()])
@@ -335,12 +340,13 @@ def make(only=None):
 PLAIN = [("The numbers are used in the steps; the letters below only show where each part lies on its plate.", "The numbers are used in the steps."),
          ("| 1 (right) | PLA (4f) |", "| 1 (right) | plain plastic (PLA) |"), ("| 2 | PPA-CF (4h) |", "| 2 | the strong black parts |"),
          ("| 3, if you have a third one | PPA-CF (4h) |", "| 3, if you have a third one | the strong black parts |"),
-         ("Stages 1 to 4 are passed, and the final parts are in the machine: 2e, 3d and 4h, all in PPA-CF.", "The launcher works by hand, the motor has passed its own test, and the strong black parts are in."),
+         ("Stages 1 to 4 are passed, and the final parts are in the machine: 2e, 3d and 4h, all in PPA-CF.", "The launcher works by hand and the motor has passed its own test. For two or three springs the strong black parts must be in as well; for one spring the plain ones do."),
          ("The winch and the hand crank from stage 3.", "The winch and the hand crank from part A."), ("the winch from stage 3", "the winch from part A"),
          ("Iron at about 220 C for PLA, 280 C for PPA-CF", "Iron at about 220 C for PLA, 280 C for the black parts"),
          ("the small gear from stage 2", "the small gear from part A"), ("(as in stage 2)", "(as in part A)"), ("from stage 4", "from the first sheet"), ("Winch gear from stage 3", "Winch gear"),
          ("as in stage 4", "as in the first sheet"),
-         ("did in stages 3 and 4", "did on the first sheet")]
+         ("did in stages 3 and 4", "did on the first sheet"), ("This stage joins", "This part joins"), ("In this stage only", "On this sheet only"), ("In this stage", "On this sheet"), ("This stage shows", "This part shows"),
+         ("this stage works without the line", "this part works without the line"), ("from stage 2", "from part A"), ("Winch gear from stage 3", "Winch gear")]
 
 
 def _stage_md(name, title):
@@ -364,7 +370,7 @@ GUIDES = [dict(out="HOW_TO_BUILD_1_by_hand.pdf", title="The launcher by hand cra
                about="This gets the launcher and its winch working with your hand on a crank: no motor, no wires. Every part is called by its name; the pictures show which is which.",
                stages=((3, "3_winch_by_hand", "Part A: the winch"), (4, "4_launcher", "Part B: the launcher"))),
           dict(out="HOW_TO_BUILD_2_motor_side.pdf", title="The motor side: print it, build it, try it", foot="The motor side", sets=("drive", "motor"),
-               about="Do this when the launcher works by hand. **The file with \"after motor photos\" in its name waits for the photos of your motor:** its four parts are still drawn from guesses. The rest can be printed at any time.",
+               about="Do this when the launcher works by hand. **The file with \"after motor photos\" in its name waits for the photos of your motor:** the new cover, the drive disc, the loose ring and the check sheet in it are still drawn from guesses. The rest can be printed at any time.",
                stages=((2, "2_motor", "Part A: the motor on the table"), (5, "5_all_together", "Part B: everything together")))]
 
 
@@ -383,7 +389,7 @@ def howto():
         for r in n:
             md.append(f"| {r['file'].replace('.3mf', '')} | {r['material']} | 0.2 mm layers, 100 % infill, no supports{', brim 8 mm' if r['brim'] else ''} | {r['time_h']:.0f} h | {r['grams']:.0f} g |")
         ns, ni = (sum(by[k][w] for k, *_ in g["stages"]) for w in ("screws", "inserts"))
-        md += ["", f"Count first: **{ns} screws M3 x 8 and {ni} brass inserts** for this sheet. (The whole launcher with its motor side: {tot['screws']} screws, {tot['inserts']} inserts.)", "",
+        md += ["", f"Count first: **{ns} screws M3 x 8 and {ni} brass inserts** for this sheet. (The whole launcher with its motor side: {tot['screws']} screws, {tot['inserts'] - HW.COUPON_INSERTS} inserts.)", "",
                "Do not scale or turn anything. If one part comes out bad, print only that one again: delete the others in the slicer.", ""]
         w = 74 if len(n) % 4 == 3 else 80                    # seven pictures: two on the first page, five on the second
         for i in range(0, len(n), 2):

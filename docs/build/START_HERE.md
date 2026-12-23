@@ -10,12 +10,13 @@ Everything at 0.2 mm layers and 100 % infill. The launcher files need no support
 |---|---|---|---|---|
 | 1 | `3_dart_test_build_PLA.3mf` (printing) | PLA, tree supports, brim on six parts, see below | 9 h 45 | every hard part of the dart, on one plate |
 | 2 | `3_dart_soft_parts_TPU.3mf` | TPU | 40 min | the dart's rubbery nose and two battery clamps |
-| 3 | `measuring_card.3mf` | PLA, light colour | 1 h | you lay the open wiper motor in it and take photos, that measures it |
+| 3 | `measuring_card.3mf` (in `base/stages/0_measuring_card`) | PLA, light colour | 1 h | you lay the open wiper motor in it and take photos, that measures it |
 | 4 | `1_launcher_by_hand_PLA`, six plates | PLA | 74 h | the whole launcher and its winch, turned by hand: no motor, no wires |
 | 5 | `2_launcher_soft_parts_TPU` | TPU | 4 h 30 | two soft bumpers, two soft fingers |
 | 6 | `3_launcher_motor_side_PLA`, four plates | PLA | 34 h | gears, stands, electronics box |
-| 7 | `4_launcher_after_motor_photos_PLA` | PLA | 3 h 40 | **waits for the photos of row 3**: the four parts that touch the wiper motor |
-| 8 | `5_launcher_strong_parts_PPACF`, two plates | PPA-CF | 26 h | **last**: the loaded parts again in strong plastic, once the PLA ones fit |
+| 7 | `4_launcher_after_motor_photos_PLA` | PLA | 3 h 40 | **waits for the photos of row 3**: the parts that touch the wiper motor, and four small helpers for its first test |
+| 8 | `5_launcher_strong_parts_PPACF`, two plates | PPA-CF | 26 h | the loaded parts again in strong plastic, once the PLA ones fit and have shot with one spring. Two and three springs need them |
+| 9 | `6_motor_strong_parts_PPACF` | PPA-CF | 3 h | **last, after the photos too**: the three parts on the wiper motor in strong plastic |
 
 The launcher files are in `base/print_sets`, with two building sheets: `HOW_TO_BUILD_1_by_hand.pdf` and `HOW_TO_BUILD_2_motor_side.pdf`. The dart's building steps in pictures: `KEDGE_v37_build_in_pictures.pdf`.
 
@@ -34,13 +35,13 @@ tube and the groove round it (the paperclip runs there). Trim the brim of both c
 
 1. **Put the dart together** in plastic, without the electronics first. Does the right-angle motor (its two metal tabs cut and folded first) drop into its place and hang on its shaft?
 2. **Wiper motor photos**, sheet `0_measuring_card.pdf`. Four parts of the motor drive wait for them.
-3. **Count your M3 x 8 screws.** The launcher needs 57 (3 more if the old screws of the wiper motor's cover are gone), the dart 5. Inserts: 20 for the launcher, 7 for the dart. Parts you print a second
+3. **Count your M3 x 8 screws.** The launcher needs 57 (3 more if the old screws of the wiper motor's cover are gone), the dart 5. Inserts: 19 for the launcher, 7 for the dart, 1 more if you print the launcher's small fit test. Parts you print a second
    time in strong plastic need their inserts again (7 for the launcher): take them out of the PLA parts or use new ones, your 40 are enough. **Hold one insert to a ruler:** how wide, how long?
 4. **Springs**, safety glasses on: count them. Measure one from hook to hook, then hang 1, 2 and 3 kg of water bottles on it and measure each time.
 5. **Garden test**: one drill motor with its printed drill in your hand, as in `kedge/DART_PULLTEST.md` test 1a.
 6. **The letter.** An adult asks the police Firearms Registry in writing whether the launcher needs a licence or a permit. The answer has to be there before the first spring goes on. Everything else can go on meanwhile.
 7. If there is time, flash both small boards on the USB cable, no battery: `firmware/dart/README.md` and `firmware/base/README.md`, parts A to C.
-   The dart's board got very hot on USB last time: if it gets too hot to touch within a minute with nothing connected, unplug it and use the spare.
+   The dart's board got very hot on USB last time. Most of that is normal: with its WiFi on all the time it runs at 50 to 60 C. Too hot to touch within ONE minute is not normal: unplug it, use the spare, and do the small test in `firmware/dart/README.md`, "Is this board too hot?".
 
 **Send back:** what did not fit, the motor photos, the spring lengths, a video of the garden test, the number of screws.
 
@@ -70,8 +71,8 @@ I guessed these because nobody has measured them. If one is wrong, only the part
 | Guess | What I used | If it is wrong | How you find out |
 |---|---|---|---|
 | Shape of the right-angle motors | read from your photos, the makers' drawings agree | the dart's frame and holder | put the motor in |
-| Size of the wiper motor's gearbox and white wheel | 71.4 mm across, wheel 7 mm deep | the four parts of file 7 | the photos |
-| Strength of the wiper motor | 6 N m | below 3.5: two springs instead of three | the scale test on the second building sheet |
+| Size of the wiper motor's gearbox and white wheel | 71.4 mm across, wheel 7 mm deep | the parts of files 7 and 9 that touch the motor | the photos |
+| Strength of the wiper motor | 6 N m, that is 4 kg on the scale | less than 2.6 kg on the scale: two springs instead of three | the scale test on the second building sheet |
 | Number and strength of the springs | 2 or 3, 12.5 N per 10 cm | distance only: about 2, 4.4 or 6 m with 1, 2 or 3 springs | section 2, step 3 |
 | The drill tip bites in your soil at 150 g | worked out by hand | only the two drills | garden test |
 | Size of the dart's small battery board | 40.8 x 8 x 2.1 mm, from the shop's page | its pocket in the frame | hold a ruler to it |

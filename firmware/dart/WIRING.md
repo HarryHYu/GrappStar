@@ -145,7 +145,8 @@ changing a sign in the firmware.
 ## Why these pins (for whoever changes them)
 
 - D0 to D3, D8, D9 (GPIO1 to 4, 7, 8) float at reset and the DRV8833 inputs have their own pull-downs, so the motors stay
-  off while the XIAO boots or is being flashed.
+  off while the XIAO boots or is being flashed. (D2 is GPIO3, which the chip also reads at start: it only chooses a debugging
+  port, so nothing changes here.)
 - D6 / D7 are GPIO43 / 44, the chip's own serial port: it prints its boot text there for about 25 ms after every reset.
   Nothing is wired there. It is also why the sketch refuses to compile with "USB CDC On Boot" disabled.
 - D10 (GPIO9) is quiet at boot.

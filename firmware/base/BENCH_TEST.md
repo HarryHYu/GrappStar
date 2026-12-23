@@ -38,6 +38,9 @@ time (carriage at the front, dart in place), a wire on pin **40** loose, to touc
 
 After every fault: `clear`. Write down: the `amps` of step 5, which way `dir` -1 turned, and how warm the driver board got.
 
+**Now CALIBRATION.md sections 1 and 2. Not optional: before any spring.** Until the current scale is set with a meter in the motor's wire, the driver's own
+measurement can be far off (its maker allows 3 to 14 thousand to one where the sketch assumes 8.5), so the 8 A limit of a draw could act anywhere between about 3 and 13 A.
+
 ## Part 2: the assembled base
 
 Do them in this order. Before every `cock`: safety glasses on, the area in front clear, nobody within 2 m beside the launcher, and the dart
@@ -62,7 +65,7 @@ send `cock` the launcher counts as loaded, and only a shot empties it.**
 | Step | Do | You should see | If not |
 |---|---|---|---|
 | 1 | Press each green lever by hand (battery out, USB in) | right lever on the rail: `H`; left lever: `S`; lever on the gear stand: `I`. With the carriage at the front `H` is on by itself | bend or clean the contact; the screws must part again by themselves |
-| 2 | nothing: this was test 1 of the stage 5 sheet, with the hand crank, before the two bits of filament went into the small gear. **Now the motor holds the gears: crank off, and it stays off** | | |
+| 2 | nothing: this was test 1 of part B of the second building sheet (`HOW_TO_BUILD_2_motor_side.pdf`), with the hand crank, before the two bits of filament went into the small gear. **Now the motor holds the gears: crank off, and it stays off** | | |
 | 3 | Carriage at the front (`H` on). Pull the USB cable and plug it in again | `"phase":"REST"` | `COCKED`: `H` is not closed |
 | 4 | battery in, `{"id":1,"cmd":"set","key":"require_seated","val":false}`, `{"id":2,"cmd":"jog","dir":-1,"ms":300}`, then **once** `{"id":3,"cmd":"jog","dir":1,"ms":500}`. Watch the gear with the six bumps next to the motor | the first moves its top edge a tooth to the rear, the second about two teeth **to the front of the launcher**. That is FORWARD. The six sided end on the left does not turn yet: there is play first | the other way round: battery out, swap the two motor wires at M+ and M- |
 | 5 | `{"id":4,"cmd":"set","key":"line_m","val":6}`, then `{"id":5,"cmd":"reel","duty":0.5,"max_n":50}`, count to three, `{"id":6,"cmd":"stop"}` | after about a tenth of a turn the drum turns and would wind line; `I` comes and goes; the big gear under the rail stands still | the big gear turns back: its one-way bearing sits the wrong way round. The drum stands still: "The drum does not wind" in `docs/build/src/13_troubleshooting.md` |
@@ -140,8 +143,8 @@ first, into the window just in front of the yoke. No window is free in front of 
 
 1. Bar out, area clear, dart or dummy in the launcher and tied to the line. `clear`, `cock`. It carries on: `arm`, `fire`, now it is empty.
    (`arm` answers `NOT_SEATED` after a restart: look from 2 m away that the dart is in and tied on, then `cal seated`.)
-2. It stops at the same place again: battery out, and empty it by hand as the last page of the stage 5 sheet says
-   (`base/stages/5_all_together`, "It is drawn and the motor does not run any more").
+2. It stops at the same place again: battery out, and empty it by hand as the last page of the second building sheet says
+   (`base/print_sets/HOW_TO_BUILD_2_motor_side.pdf`, "It is drawn and the motor does not run any more").
 3. Only now look for the cause: carriage at the front, battery out, springs off, and the two bits of filament out of the small gear, or
    the motor holds everything. Hand crank on the left end: counter-clockwise turns the launcher, clockwise the winch. Feel for the
    tight spot.

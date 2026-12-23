@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Build it in 3D</title>
+<meta name="claude:search" content="Step by step building instructions in 3D for a small launcher, its winch and motor side, and an anchor dart. Each step slides the new parts into place on a model you turn with a finger, with a few plain words and a done tick. Looks like a digital brick set manual.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..110,400..750&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10181b);--ink:light-dark(#0c2229,#eaf2f3);--soft:light-dark(#4b626a,#9fb4ba);--line:light-dark(#d3dee1,#2a3a40);--mat:#0f5160;--mat2:#0b4250;--hot:#ffa928;--btn:light-dark(#0f5160,#2b8296);--stop:light-dark(#b3261e,#ff8a80);--stopbg:light-dark(#fdecea,#3a1815)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,"Helvetica Neue",Arial,sans-serif;overflow:hidden}
+main{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) minmax(0,38%) auto}
+nav{display:flex;gap:4px;overflow-x:auto;padding:max(6px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) 6px max(10px,env(safe-area-inset-left));background:var(--mat2);scrollbar-width:none}
+nav button{flex:none;min-height:44px;padding:0 13px;border:0;border-radius:9px;background:none;color:#cfe3e7;font:600 15px/1 inherit;font-family:inherit;cursor:pointer}
+nav button[aria-current=true]{background:#fff;color:#0b4250}
+nav small{font-weight:500;font-size:13px;opacity:.8;margin-left:5px;font-variant-numeric:tabular-nums}
+#view{position:relative;background:var(--mat);overflow:hidden}
+#view canvas{position:absolute;inset:0;touch-action:none;display:block}
+#tags{position:absolute;inset:0;pointer-events:none}
+#tags span{position:absolute;left:0;top:0;padding:3px 9px;border-radius:7px;background:var(--hot);color:#231400;font-size:14px;font-weight:650;line-height:1.25;white-space:nowrap}
+#tags i{position:absolute;left:0;top:0;height:1.5px;background:var(--hot);transform-origin:0 50%}
+#tip{position:absolute;left:12px;bottom:12px;padding:5px 11px;border-radius:7px;background:#fffffff2;color:#0c2229;font-weight:600;font-size:14px;pointer-events:none}
+#play{position:absolute;right:12px;bottom:12px;display:flex;gap:8px;align-items:center}
+#play button{min-width:44px;min-height:44px;padding:0 14px;border-radius:10px;border:0;background:#ffffff24;color:#fff;font:600 15px/1 inherit;font-family:inherit;cursor:pointer}
+#load{position:absolute;inset:0;display:grid;place-content:center;color:#fff;font-weight:600;text-align:center;background:var(--mat);padding:20px}
+article{overflow-y:auto;padding:14px max(16px,env(safe-area-inset-right)) 18px max(16px,env(safe-area-inset-left));-webkit-overflow-scrolling:touch}
+article h1{font-size:23px;line-height:1.14;font-weight:700;font-stretch:104%;margin:0 0 7px;text-wrap:balance}
+article p{margin:0 0 10px;max-width:62ch}
+article ul,article ol{margin:6px 0 8px;padding-left:20px}
+article li{margin:2px 0}
+.need{border-top:1px solid var(--line);padding-top:10px;margin-top:12px;color:var(--soft);font-size:15px}
+.need b{color:var(--ink)}
+.stop h1{color:var(--stop)}
+.stop .txt{background:var(--stopbg);padding:11px 13px;border-radius:10px}
+footer{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;padding:8px max(12px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));border-top:1px solid var(--line)}
+footer button{min-height:48px;padding:0 18px;border-radius:11px;border:1px solid var(--line);background:none;color:var(--ink);font:650 16px/1 inherit;font-family:inherit;cursor:pointer}
+#next{background:var(--btn);border-color:var(--btn);color:#fff}
+button:disabled{opacity:.35;cursor:default}
+button:focus-visible,input:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+#mid{display:grid;gap:3px;justify-items:center;font-size:14px;color:var(--soft)}
+#dots{display:flex;gap:3px;width:100%;max-width:340px}
+#dots button{flex:1;min-height:22px;padding:0;border:0;border-radius:0;background:none;position:relative}
+#dots button::after{content:"";position:absolute;left:0;right:0;top:8px;height:6px;border-radius:3px;background:var(--line)}
+#dots button.d::after{background:var(--btn)}
+#dots button[aria-current=true]::after{top:5px;height:12px;background:var(--hot)}
+@media(min-width:860px){main{grid-template-columns:minmax(0,1fr) 390px;grid-template-rows:auto minmax(0,1fr) auto}nav{grid-column:1/-1}#view{grid-row:2/4}article{grid-column:2;padding:24px 24px}article h1{font-size:28px}footer{grid-column:2}}
+@media(max-height:560px) and (max-width:859px){main{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto}nav{grid-column:1/-1}#view{grid-row:2/4}article,footer{grid-column:2}}
+</style></head><body>
+<main>
+<nav id="chs" aria-label="Chapters"></nav>
+<section id="view" aria-label="3D model, turn it with a finger"><div id="tags"></div><div id="tip" hidden></div><div id="play"><button id="again" type="button">Show again</button></div><div id="load">Loading the model</div></section>
+<article id="card"><h1 id="ttl">Build it in 3D</h1><div id="txt" class="txt"><p>Every step on a model you can turn with a finger. The orange parts are the new ones.</p></div><div id="need" class="need" hidden></div></article>
+<footer><button id="prev" type="button">Back</button><div id="mid"><span id="cnt"></span><div id="dots"></div></div><button id="next" type="button">Next</button></footer>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>/*DATA*/</script>
+<script>/*APP*/</script>
+</body></html>

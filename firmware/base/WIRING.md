@@ -36,7 +36,7 @@ Pins the firmware avoids on purpose: 0, 3, 45, 46 (boot strapping), 19 and 20 (t
 | 10 k | BTS7960 R_EN | GND (BTS7960 header) | keeps the bridge off while the ESP32 resets or is flashed | any value from 4.7 k to 47 k |
 | 10 k | BTS7960 L_EN | GND (BTS7960 header) | same | any value from 4.7 k to 47 k |
 | 1 k | R_IS + L_IS (tied) | GPIO1 | series protection for the pin | any value from 1 k to 4.7 k |
-| 680 R | GPIO1 | GND | turns the IS current into a voltage (`amps_per_volt` = 8500 / 680 = 12.5) | any value from 470 R to 1 k, then `set amps_per_volt` to 8500 / your value (1 k: 8.5) |
+| 680 R | GPIO1 | GND | turns the IS current into a voltage (`amps_per_volt` = 8500 / 680 = 12.5) | any value from 470 R to 680 R, then `set amps_per_volt` to 8500 / your value (470 R: 18.1). Not more: in a fault the module sends up to 7 mA, and with 1 k that is more than the pin may see |
 | 1 uF capacitor (strongly recommended) | GPIO1 (at the ESP32 end of the IS wire) | GND | smooths the IS pulses (the sketch already averages 16 reads across the PWM period) | 1 uF to 2.2 uF, ceramic best. The pull on the line is worked out from this reading: fit it |
 | 100 k | BTS7960 B+ screw (soldered right at the screw) | the long wire to GPIO2 | battery divider top: the long wire carries only the divided voltage | leave the divider out (both resistors) and send `{"id":1,"cmd":"set","key":"vbat_wired","val":false}` after every start-up: no `vbat`, no battery checks |
 | 22 k | GPIO2 | GND | battery divider bottom (12.6 V reads 2.27 V) | as above: the firmware assumes exactly 100 k / 22 k |
@@ -66,7 +66,8 @@ ESP32 power: USB from the Jetson (from the Mac on the bench)
 ## 4. BTS7960 details
 
 - **10 k pull-downs on R_EN and L_EN.** While the ESP32 resets or is being flashed its pins float, and a floating
-  enable pin can let the motor twitch. Solder each resistor between the EN pin and a GND pin on the BTS7960 header. BENCH_TEST.md step 10 checks them.
+  enable pin can let the motor twitch. Solder both on the UNDERSIDE of the board, from the EN pin's joint to the one GND pin's joint (on the top side the jumper
+  plugs would no longer fit). BENCH_TEST.md step 10 checks them.
 - **VCC** to ESP32 3V3, **GND** to ESP32 GND.
 - **IS divider:** tie R_IS and L_IS together, a 1 k resistor to GPIO1, a 680 R resistor from GPIO1 to GND. The IS pin
   gives motor amps divided by 8500: at 20 A that is 2.35 mA, about 1.6 V at GPIO1. So `amps_per_volt` = 12.5 (the
@@ -103,7 +104,7 @@ You need: multimeter, the 20 A fuse lead (XT60 lead #2), resistors 2 x 10 k, 1 k
 
 ### Part A: build
 
-1. Battery unplugged. Solder the two 10 k pull-downs: R_EN to GND and L_EN to GND on the BTS7960 header.
+1. Battery unplugged. Solder the two 10 k pull-downs on the underside of the BTS7960 board: R_EN to GND and L_EN to GND.
 2. Battery unplugged. Check the BTS7960 for an onboard IS resistor (section 4). Write the number down.
 3. Battery unplugged. Wire the IS divider: R_IS and L_IS tied, 1 k to GPIO1, 680 R from GPIO1 to GND, and the 1 uF
    capacitor from GPIO1 to GND at the ESP32 end.
@@ -114,8 +115,10 @@ You need: multimeter, the 20 A fuse lead (XT60 lead #2), resistors 2 x 10 k, 1 k
    21 to GND and one from pin 41 to GND instead.
 7. Battery unplugged. USB check with no power wiring yet: plug USB into the port labelled USB, do "First look" in
    README.md, close each contact and watch `sw`. Now `vbat` and `amps` must read about 0. Unplug USB.
-8. Battery unplugged. Power: fused XT60 lead + to BTS7960 B+, - to B-. Use 14 AWG. The 20 A fuse in the + lead.
-9. Battery unplugged. Motor to M+ and M- (red to M+, black to M-).
+8. The fused XT60 lead, NOT on the module yet, its two ends held well apart: battery in, red probe on the red wire: battery voltage, POSITIVE. Battery out.
+   (The BTS7960 has no protection against a reversed battery.) Then, battery unplugged: lead + to BTS7960 B+, - to B-. Use 14 AWG. The 20 A fuse in the + lead.
+9. Battery unplugged. Motor loose, meter on ohms: a few ohms or less between its two wires; from each wire to the motor's bare metal `OL`. Not `OL`: stop and ask.
+   Then the motor to M+ and M- (red to M+, black to M-).
 10. Battery unplugged. Ground: check ESP32 GND and BTS7960 GND are joined.
 
 ### Part B: checks with the multimeter (still unplugged)
@@ -130,6 +133,6 @@ You need: multimeter, the 20 A fuse lead (XT60 lead #2), resistors 2 x 10 k, 1 k
 ### Part C: first power
 
 15. Battery unplugged. Plug USB in first. The Serial Monitor shows telemetry with `"state":"IDLE"`.
-16. Hands clear of the motor. Plug the battery in, last. Nothing should move. Compare the battery voltage at the XT60
+16. The very first time with the motor's wires off M+ and M-; when all is good, battery out, motor on, and once more. Hands clear of the motor. Plug the battery in, last. Nothing should move. Compare the battery voltage at the XT60
     with `vbat` in telemetry. If anything is hot, smells or the motor moves on its own: unplug the battery at once.
 17. Go on with BENCH_TEST.md.

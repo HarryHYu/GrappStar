@@ -120,19 +120,23 @@ Do not change the prediction afterwards, not even if it looks silly.
 
 **Why:** one idea for the next dart is a fork of two long screws that pull themselves into the ground. Holding is not its problem, getting in is. This test can end the idea cheaply. Do it in **settled soil**.
 
+**You need nothing special.** Steps 1 and 2 decide whether the idea lives. Step 3 is only a first look: with plain plastic screws you stop at 1.5 kg.
+
 **Print:** LONG_SCREW_TEST_plate_PLA.3mf, a second small plate. About **{{HOURS2}} hours and {{GRAMS2}} g**, same settings, but **brim 8 mm** (solid: {{H2SOLID}} hours, {{G2SOLID}} g). They stand 19 cm high on a thin core: stay near for the last hour, and take them off by the head, not by the point.
 
 <img src="img/long_screws.png" width="560" alt="The right and the left long screw with depth marks">
 
 The dashed lines show where the ground is when the screw is that deep.
 
-**You need as well:** a kitchen scale, 50 g of coins, a pebble of 60 g, tape, and for step 3 **a steel rod 4 mm thick and 175 mm long or longer** (a thin steel tent peg or knitting needle may fit). Mark 30, 60, 90 and 120 mm from the point with a pen. The one marked RIGHT goes in clockwise, the one marked LEFT the other way round.
+**You need as well:** a kitchen scale, 50 g of coins, a pebble of 60 g and tape. Mark 30, 60, 90 and 120 mm from the point with a pen. The one marked RIGHT goes in clockwise, the one marked LEFT the other way round.
 
 **Step 1. Does it pull itself in?** Tape the coins on the head of one screw. Press it 30 mm in, upright. Let go. Now turn the head with your fingertips, 10 turns, and **do not press**. Measure how much deeper it went. Do the same from 60, 90 and 120 mm, each in fresh ground.
 
 **Step 2. Does tapping help?** Start again at 30 mm, coins off. Turn slowly, and three times in each turn let the pebble fall on the head from 7 cm. Count the taps until it is 90 mm deep. Stop at 100.
 
-**Step 3. Do two hold?** Turn both all the way in (the smooth neck ends at the ground), 30 mm apart, both leaning 20 degrees toward you. Push the steel rods into the holes in the heads. One loop of cord round both, right at the ground. Pull level, 1 cm every 2 seconds. **Stop at 4 kg. Without steel rods stop at 1.5 kg**, the plastic alone may snap at about 2 kg (calculated).
+**Step 3. Do two hold?** Turn both all the way in (the smooth neck ends at the ground), 30 mm apart, both leaning 20 degrees toward you. One loop of cord round both, right at the ground. Pull level, 1 cm every 2 seconds. **Stop at 1.5 kg**, the plastic may snap at about 2 kg (calculated). Letting go below 1.5 kg is bad news. Still holding at 1.5 kg proves little.
+
+*Only if you happen to have them:* two straight steel rods 4 mm thick and at least 175 mm long, for example steel knitting needles or thin tent pegs. Push one into the hole in each head after turning in. Then you may pull to 4 kg.
 
 | Step | Prediction (calculated or guessed, never tested) | Try 1 | Try 2 | Try 3 | The idea is dead if |
 |---|---|---|---|---|---|
@@ -141,6 +145,6 @@ The dashed lines show where the ground is when the screw is that deep.
 | 1, from 90 mm | begins to go in by itself (somewhere between 60 and 150 mm) | | | | |
 | 1, from 120 mm | goes in | | | | it does not go in by itself, **and** the thinner real screw on its steel rod does not either |
 | 2, taps from 30 to 90 mm | 25 to 60 | | | | more than 100 taps |
-| 3, highest pull of the pair in kg | 5.7 (3.5 to 11) for the whole fork, so you will probably stop at 4 | | | | under 2.5 kg, fully in, with the rods inside |
+| 3, highest pull of the pair in kg | 5.7 (3.5 to 11) for the whole fork, so you will probably stop at the limit | | | | under 2.5 kg, fully in (only rods can show 2.5 or more) |
 
-This screw has a core of 8 mm, the real one 6. So it goes in worse: **a yes counts, a no needs a second try** with the thin one (`anchor_b/stl/thread_right.stl` on a 4 mm steel rod). Date, soil and weather: ____________________________________________
+This screw has a core of 8 mm, the real one 6. So it goes in worse: **a yes counts, a no needs a second try** with the thin one (`anchor_b/stl/thread_right.stl` on a 4 mm steel rod). Without such a rod a "no" in step 1 stays open, it does not end the idea. Date, soil and weather: ____________________________________________

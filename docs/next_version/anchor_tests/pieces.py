@@ -97,7 +97,7 @@ def long_test_screw(left=False):
     drop = CS([[(4.5 * math.cos(t), 4.5 * math.sin(t)) for t in np.linspace(math.radians(-225), math.radians(45), 40)] + [(0, 4.5 * math.sqrt(2))]]); s = s - drop.extrude(60).translate((0, 0, -30)).rotate((90, 0, 0)).translate((0, 0, 6.5))
     h = GROUND + p["rod_deep"]; s = s - cyl(p["rod"] / 2, -1, h, n=48) - cyl(p["rod"] / 2, h - .01, h + p["rod"] / 2, .05, 48)
     if left: s = s.mirror((1, 0, 0))
-    return mark(mark(s, "LEFT" if left else "RIGHT", 4., (0, 5.6)), "4 KG", 4., (0, -5.6))
+    return mark(mark(s, "LEFT" if left else "RIGHT", 4., (0, 5.6)), "1.5 KG", 4., (0, -5.6))
 
 
 def plate():

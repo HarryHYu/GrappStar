@@ -89,3 +89,11 @@ def test_solid_print():
     c = json.load(open(K + "/checks.json"))
     for k in ("slicer_solid", "slicer_long_screws_solid"): assert not c[k]["supports"] and not c[k]["warnings"] and not c[k]["errors"]
     assert c["slicer_solid"]["grams"] > sum(q["grams_solid"] for q in c["pieces"].values()) - 1
+def test_every_piece_is_a_real_closed_solid():
+    """the check of the coordinating team: load the file, join equal points, then watertight and a volume; one body; no edge with more or fewer than two faces"""
+    import glob, trimesh; from collections import Counter
+    F = sorted(glob.glob(K + "/stl/*.stl")); assert len(F) == 10
+    for f in F:
+        m = trimesh.load(f); m.merge_vertices(); assert m.is_watertight and m.is_volume and m.body_count == 1, f; assert set(Counter(map(tuple, m.edges_sorted)).values()) == {2}, f
+    for f in glob.glob(K + "/*.3mf"):
+        for n, m in trimesh.load(f).geometry.items(): m = m.copy(); m.merge_vertices(); assert m.is_volume and set(Counter(map(tuple, m.edges_sorted)).values()) == {2}, (f, n)

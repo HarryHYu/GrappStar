@@ -1,5 +1,5 @@
 """The joint scoop as a model in both sums, and the search for its angle.  python shape.py
-Soils of sum C: c, phi, weight as in anchor_c/compare.py, hardness from the books (soil_hardness/HARDNESS.md, table 1 and the ranges below it)."""
+Soils of sum C: c, phi, weight as in anchor_c/compare.py, published hardness of garden soils (soil_hardness/HARDNESS.md, table 1 and the ranges below it)."""
 from swap import *
 from multiprocessing import Pool
 BOOK={'dry sand':(.05,2.0),'damp sand':(.12,1.6),'dug bed':(.2,1.0),'settled loam':(.6,2.2),'firm lawn':(.9,3.0)}      # MPa

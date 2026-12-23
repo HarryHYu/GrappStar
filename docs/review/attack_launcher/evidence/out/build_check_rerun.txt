@@ -1,0 +1,248 @@
+
+1. The way in
+  ok    2.4 drive disc onto the white wheel: motor_disc: free
+  ok    2.6 loose ring, then the shaft: motor_puck: free
+  ok    2.6 loose ring, then the shaft: motor_shaft: free
+  ok    2.7 printed cover over the shaft: motor_cover: free
+  ok    2.10 motor plate over the shaft: motor_plate: free
+  ok    3.1 two soft fingers onto the front wall, from inside: winch_finger_collar: free
+  ok    3.1 two soft fingers onto the front wall, from inside: winch_finger_drum: free
+  ok    3.4 drum and collar side by side into the wide space, from above: winch_drum: free | in place: winch_drum already sits in winch_finger_drum (54.0 mm3, 0.93 mm deep)
+  ok    3.4 drum and collar side by side into the wide space, from above: winch_collar: free | in place: winch_collar already sits in winch_finger_collar (356.7 mm3, 1.78 mm deep)
+  ok    3.5 shaft in through the big round opening, turning on the coarse screw: winch_shaft: free
+  ok    3.6 round bearing plate over the thick end: winch_bushing: free
+  ok    3.7 hand crank onto the six sided end: crank_on_winch: free
+  ok    4.2 bearings into the gears: launch_backstop: free
+  ok    4.2 bearings into the gears: launch_sprag: free
+  ok    4.3a right side plate onto the big deck tile, 1 screw: the stand: launch_side_r: free
+  ok    4.3b rear rail, 2 screws: launch_rail_rear: free
+  ok    4.3c front rail, 2 screws: launch_rail_front: free
+  ok    4.4 big gear up into the slot, axle in from outside, 2 screws: launch_big_gear+launch_backstop: free
+  ok    4.4 big gear up into the slot, axle in from outside, 2 screws: launch_gear_stub: free | in place: launch_gear_stub already sits in launch_backstop (208.3 mm3, 1.57 mm deep)
+  ok    4.5 drive gear up behind its place, forward into the big gear, launch sleeve in from outside: launch_drive_gear+launch_sprag: free
+  ok    4.5 drive gear up behind its place, forward into the big gear, launch sleeve in from outside: launch_sleeve: free | in place: launch_sleeve already sits in launch_sprag (208.3 mm3, 1.57 mm deep)
+  ok    4.6a two rings, left side plate, 4 screws: launch_spacer_big: free
+  ok    4.6a two rings, left side plate, 4 screws: launch_spacer_drive: free
+  ok    4.6a two rings, left side plate, 4 screws: launch_side_l: free
+  ok    4.6b off the tile again, onto its own two feet: launch_rail_rear+launch_rail_front+launch_side_r+launch_gear_stub+launch_big_gear+launch_backstop+launch_drive_gear+launch_sprag+launch_sleeve+launch_spacer_*+launch_side_l: free
+  ok    4.7a yoke onto the sled, 4 screws from below: launch_carriage_yoke: free
+  ok    4.7b the left soft bumper, before the sled goes in: launch_bumper_l: free
+  ok    4.7b the right soft bumper, before the sled goes in: launch_bumper_r: free
+  ok    4.7c sled into the rail from the rear, all the way to the front: launch_carriage+launch_carriage_yoke: free | in place: launch_carriage_yoke already sits in launch_bumper_l (400.3 mm3, 1.18 mm deep); launch_carriage_yoke already sits in launch_bumper_r (400.3 mm3, 1.18 mm deep)  (23 s)
+  ok    4.8 winch with the square blocks in its pockets onto the rail's rear end, 2 screws: winch_frame+winch_finger_*+winch_drum+winch_collar+winch_shaft+winch_bushing+launch_winch_key_*: free
+  ok    4.9a small deck tile onto the big one, from above: frame_deck_2: free
+  ok    4.9b launcher onto the deck: nose up, back under the bridges, nose down; 1 screw a foot: launch_rail_rear+launch_rail_front+launch_side_r+launch_gear_stub+launch_big_gear+launch_backstop+launch_drive_gear+launch_sprag+launch_sleeve+launch_spacer_*+launch_side_l+launch_carriage+launch_carriage_yoke+launch_bumper_*+launch_winch_key_*+winch_frame+winch_finger_*+winch_drum+winch_collar+winch_shaft+winch_bushing: free
+  ok    4.10 extension, then the hand crank: crank_extension: free
+  ok    4.10 extension, then the hand crank: hand_crank: free
+  ok    4.s spring pins from outside, a screw from above right behind the flat plate: launch_pin_gate_r: free
+  ok    4.s spring pins from outside, a screw from above right behind the flat plate: launch_pin_yoke_r: free
+  ok    4.s spring pins from outside, a screw from above right behind the flat plate: launch_pin_gate_l: free
+  ok    4.s spring pins from outside, a screw from above right behind the flat plate: launch_pin_yoke_l: free
+  ok    5.2 gear stand between the ridges, 2 screws: winch_bracket: free
+  ok    5.3 winch gear onto the winch's shaft, 1 screw: winch_gear: free
+  ok    5.4 three gears onto the posts, the long bar, 2 screws: winch_idler_1: free
+  ok    5.4 three gears onto the posts, the long bar, 2 screws: winch_idler_2: free
+  ok    5.4 three gears onto the posts, the long bar, 2 screws: winch_idler_3: free
+  ok    5.4 three gears onto the posts, the long bar, 2 screws: winch_idler_bar: free
+  ok    5.5a left contact lever on the front rail: its overhang lets it in from above only, along the wall: launch_sw_seated: free
+  ok    5.5b right contact lever, straight from the side: launch_sw_home: free
+  ok    5.6 small gear, main gear, main shaft onto the motor unit, on the table: motor_pinion: free
+  ok    5.6 small gear, main gear, main shaft onto the motor unit, on the table: drum_coupler: free
+  ok    5.6 small gear, main gear, main shaft onto the motor unit, on the table: drum_shaft: free
+  ok    5.7 motor unit in from the right, 2 screws: motor_gearbox+motor_white_wheel+motor_wheel_pin+motor_disc+motor_puck+motor_shaft+motor_cover+motor_plate+motor_pinion+drum_coupler+drum_shaft: free
+  ok    5.8 third contact lever, in from the front and up, 1 screw: winch_sw_index: free | in place: winch_sw_index already sits in drum_coupler (0.7 mm3, 0.20 mm deep)
+  ok    5.9 crank with its extension for the test by hand: crank_extension+hand_crank: free
+  ok    5.11 boards into the box, on the table: frame_pcb_esp32: free
+  ok    5.11 boards into the box, on the table: frame_ebay_esp_clamp: free
+  ok    5.11 boards into the box, on the table: frame_pcb_bts7960: free
+  ok    5.11 boards into the box, on the table: frame_perfboard: free
+  ok    5.11 boards into the box, on the table: frame_fuse_20a: free
+  ok    5.12 box in from the left, forward under the bridges, 1 screw: frame_ebay+frame_pcb_*+frame_perfboard+frame_fuse_20a+frame_ebay_esp_clamp: free
+  ok    5.14 lid in from the left, 1 screw: frame_ebay_lid: free
+  ok    5.15 Jetson into its rim: base_jetson: free
+
+2. Screws, the key, a finger
+  ok    2.5: screw disc 0: key long 360, short 360 deg
+  ok    2.5: screw disc 1: key long 360, short 360 deg
+  ok    2.5: screw disc 2: key long 360, short 360 deg
+  ok    2.5: screw disc 3: key long 360, short 360 deg
+  ok    2.7: screw cover ear 0: key long 360, short 0 deg, NO FINGER reaches the screw: it must stick on the key
+  ok    2.7: screw cover ear 1: key long 360, short 0 deg, NO FINGER reaches the screw: it must stick on the key
+  ok    2.7: screw cover ear 2: key long 360, short 0 deg, NO FINGER reaches the screw: it must stick on the key
+  ok    2.10: screw plate 0: bites 5.0 mm, key long 360, short 200 deg
+  ok    2.10: screw plate 1: bites 5.0 mm, key long 360, short 220 deg
+  ok    2.10: screw plate 2: bites 5.0 mm, key long 360, short 90 deg
+  ok    3.1: screw soft finger collar: bites 4.8 mm, key long 360, short 70 deg, NO FINGER reaches the screw: it must stick on the key
+  ok    3.1: screw soft finger drum: bites 4.8 mm, key long 130, short 70 deg
+  ok    3.6: screw bushing: bites 4.8 mm, key long 360, short 320 deg
+  ok    4.3a: screw launcher foot y 96: bites 5.0 mm, key long 200, short 190 deg
+  ok    4.3b: screw rail screw u -24 side -1: bites 4.8 mm, key long 360, short 360 deg
+  ok    4.3b: screw rail screw u 6 side -1: bites 4.8 mm, key long 360, short 360 deg
+  ok    4.3c: screw rail screw u 62 side -1: bites 4.8 mm, key long 360, short 340 deg
+  ok    4.3c: screw rail screw u 90 side -1: bites 4.8 mm, key long 360, short 310 deg
+  ok    4.4: screw gear axle flange +1: bites 4.8 mm, key long 360, short 310 deg
+  ok    4.4: screw gear axle flange -1: bites 4.8 mm, key long 360, short 360 deg
+  ok    4.6a: screw rail screw u -24 side 1: bites 5.0 mm, key long 360, short 320 deg
+  ok    4.6a: screw rail screw u 6 side 1: bites 5.0 mm, key long 360, short 330 deg
+  ok    4.6a: screw rail screw u 62 side 1: bites 5.0 mm, key long 360, short 340 deg
+  ok    4.6a: screw rail screw u 90 side 1: bites 5.0 mm, key long 360, short 310 deg
+  ok    4.7a: screw yoke 0+1: bites 5.0 mm, key long 360, short 360 deg
+  ok    4.7a: screw yoke 0-1: bites 5.0 mm, key long 360, short 360 deg
+  ok    4.7a: screw yoke 1+1: bites 5.0 mm, key long 360, short 360 deg
+  ok    4.7a: screw yoke 1-1: bites 5.0 mm, key long 360, short 360 deg
+  ok    4.7b: screw bumper side +1: bites 4.8 mm, key long 360, short 360 deg
+  ok    4.7b: screw bumper side -1: bites 4.8 mm, key long 360, short 360 deg
+  ok    4.8: screw winch frame y -44.7: bites 5.0 mm, key long 110, short 10 deg, NO FINGER reaches the screw: it must stick on the key
+  ok    4.8: screw winch frame y 44.7: bites 5.0 mm, key long 360, short 270 deg
+  ok    4.9b: screw launcher foot y 184: bites 5.0 mm, key long 200, short 190 deg
+  ok    4.9b: screw launcher foot y 96: bites 5.0 mm, key long 200, short 190 deg
+  ok    4.10: screw ext: bites 4.7 mm, key long 280, short 270 deg
+  ok    4.10: screw crank: bites 4.7 mm, key long 360, short 320 deg
+  ok    4.s: screw spring pin front rail side -1: bites 3.7 mm, key long 360, short 360 deg
+  ok    4.s: screw spring pin front rail side +1: bites 3.7 mm, key long 360, short 360 deg
+  ok    4.s: screw spring pin yoke side -1: bites 3.7 mm, key long 360, short 360 deg
+  ok    4.s: screw spring pin yoke side +1: bites 3.7 mm, key long 360, short 360 deg
+  ok    5.2: screw gear stand x -146: bites 5.0 mm, key long 280, short 220 deg
+  ok    5.2: screw gear stand x -110: bites 5.0 mm, key long 290, short 150 deg
+  ok    5.2: screw ledge index: bites 7.7 mm, key long 360, short 320 deg
+  ok    5.3: screw winch gear hub: bites 4.7 mm, key long 360, short 310 deg
+  ok    5.4: screw gear bar x -69: bites 4.3 mm, key long 360, short 360 deg
+  ok    5.4: screw gear bar x -198: bites 4.3 mm, key long 360, short 360 deg
+  ok    5.4x: screw rail screw u -24 side -1: bites 4.8 mm, key long 270, short 360 deg
+  ok    5.4x: screw rail screw u 6 side -1: bites 4.8 mm, key long 360, short 310 deg
+  ok    5.4x: screw rail screw u -24 side 1: bites 5.0 mm, key long 360, short 320 deg
+  ok    5.4x: screw rail screw u 6 side 1: bites 5.0 mm, key long 360, short 210 deg
+  ok    5.5a: screw ledge seated: bites 6.9 mm, key long 360, short 360 deg
+  ok    5.5a: screw lever seated, contact: bites 5.2 mm, key long 360, short 280 deg
+  ok    5.5a: screw lever seated, foot: bites 3.9 mm, key long 360, short 140 deg
+  ok    5.5b: screw ledge home: bites 6.9 mm, key long 360, short 330 deg
+  ok    5.5b: screw lever home, contact: bites 5.2 mm, key long 360, short 280 deg
+  ok    5.5b: screw lever home, foot: bites 3.9 mm, key long 360, short 250 deg
+  ok    5.7: screw motor foot x -97: bites 5.0 mm, key long 140, short 10 deg
+  ok    5.7: screw motor foot x -63: bites 5.0 mm, key long 340, short 40 deg
+  ok    5.8: screw third lever, contact: bites 5.3 mm, key long 360, short 280 deg
+  ok    5.8: screw third lever, foot: bites 3.7 mm, key long 260, short 180 deg
+  ok    5.11: screw esp bar: bites 3.8 mm, key long 360, short 280 deg
+  ok    5.11: screw driver 0: bites 6.2 mm, key long 360, short 70 deg
+  ok    5.11: screw driver 1: bites 6.2 mm, key long 360, short 110 deg
+  ok    5.12: screw box tab: bites 3.8 mm, key long 360, short 180 deg
+  ok    5.14: screw box lid: bites 4.8 mm, key long 360, short 360 deg
+  ok    this check knows 57 of 57 screws and 19 of 19 inserts of the parts list
+
+3. Brass inserts
+  ok    2.2: insert i cover 0: the iron reaches it
+  ok    2.2: insert i cover 1: the iron reaches it
+  ok    2.2: insert i cover 2: the iron reaches it
+  ok    4.1: insert i foot 0: the iron reaches it
+  ok    4.1: insert i foot 1: the iron reaches it
+  ok    4.1: insert i rear 0: the iron reaches it
+  ok    4.1: insert i rear 1: the iron reaches it
+  ok    4.1: insert i rail -24: the iron reaches it
+  ok    4.1: insert i rail 6: the iron reaches it
+  ok    4.1: insert i rail 62: the iron reaches it
+  ok    4.1: insert i rail 90: the iron reaches it
+  ok    4.1: insert i yoke 0+1: the iron reaches it
+  ok    4.1: insert i yoke 0-1: the iron reaches it
+  ok    4.1: insert i yoke 1+1: the iron reaches it
+  ok    4.1: insert i yoke 1-1: the iron reaches it
+  ok    5.1: insert i stand 0: the iron reaches it
+  ok    5.1: insert i stand 1: the iron reaches it
+  ok    5.1: insert i motor 0: the iron reaches it
+  ok    5.1: insert i motor 1: the iron reaches it
+
+4. The wrong way round
+  ok    one-way bearing the other way up in the big gear: NOT stopped by shape; the test in step 2 of sheet 4 (which way it grips)
+  ok    one-way bearing the other way up in the drive gear: NOT stopped by shape; the test in step 2 of sheet 4
+  ok    big gear with its bearing to the left: stopped by shape (launch_gear_stub 2098, launch_rail_front 248 mm3)
+  ok    drive gear with its bearing to the left: stopped by shape (launch_sleeve 2826 mm3)
+  ok    rear rail turned end for end on the right plate: stopped by shape (launch_rail_front 66553 mm3)
+  ok    front rail turned end for end: stopped by shape (launch_rail_rear 95524, launch_side_l 8334, launch_side_r 5933 mm3)
+  ok    plain ring and ring with a nose swapped: the nose ring on the axle: stopped by shape (launch_big_gear 978 mm3)
+  ok    plain ring and ring with a nose swapped: the plain ring on the sleeve: NOT stopped by shape; its partner does not fit, see the line above
+  ok    ring with a nose, nose outward: stopped by shape (launch_drive_gear 715 mm3)
+  ok    yoke turned round on the sled: stopped by shape (launch_carriage 1781 mm3)
+  ok    sled with its yoke into the rail tail first: NOT stopped by shape; the half pipe looks backwards
+  ok    sled alone, teeth up: stopped by shape (launch_carriage_yoke 1454 mm3)
+  ok    soft bumper upside down: NOT stopped by shape; same thing either way
+  ok    winch upside down on the rail: NOT stopped by shape; sheet 4 step 8: holes do not line up
+  ok    drum the wrong way round (teeth to the wall with the big opening): stopped by shape (winch_frame 25 mm3)
+  ok    collar the wrong way round (teeth away from the drum): NOT stopped by shape; test 1 of sheet 3: the drum never turns along
+  ok    drum and collar swapped in the wide space: stopped by shape (winch_finger_collar 401, winch_frame 85 mm3)
+  ok    soft finger upside down: stopped by shape (winch_frame 590 mm3)
+  ok    round bearing plate turned by half a turn: stopped by shape (winch_frame 15 mm3)
+  ok    winch gear with its hub inward: stopped by shape (winch_idler_bar 2874 mm3)
+  ok    one of the three gears turned over: NOT stopped by shape; same thing either way
+  ok    long bar with its pockets outward: stopped by shape (winch_bracket 1388 mm3)
+  ok    small gear with its hub towards the plate: NOT stopped by shape; the holes for the filament are at other places
+  ok    main gear turned round: stopped by shape (motor_plate 2357 mm3)
+  ok    main shaft with its thin end inward: stopped by shape (launch_sleeve 5420 mm3)
+  ok    loose ring of the motor upside down: stopped by shape (motor_shaft 6999 mm3)
+  ok    cover (with the motor) turned by a third under the motor plate: NOT stopped by shape; the can points another way than in the picture
+  ok    cover (with the motor) turned by two thirds: stopped by shape (frame_deck_1 11348 mm3)
+  ok    left contact lever pointing forward: NOT stopped by shape; screw B would look down
+  ok    spring pin turned by half a turn (its blind hole down): NOT stopped by shape; the screw from above does not go in
+
+5. Who holds it
+  ok    2.4 drive disc onto the white wheel: one hand holds motor_white_wheel
+  ok    2.6 loose ring, then the shaft: one hand holds motor_white_wheel
+  ok    2.7 printed cover over the shaft: nothing falls (lies there: motor_disc, motor_puck, motor_shaft, motor_cover)
+  ok    2.10 motor plate over the shaft: nothing falls (lies there: motor_plate)
+  ok    3.1 two soft fingers onto the front wall, from inside: nothing falls (lies there: winch_finger_collar, winch_finger_drum)
+  known 3.4 drum and collar side by side into the wide space, from above: THIRD HAND: winch_drum, winch_collar fall  [one hand holds the two side by side, the other pushes the shaft in]
+  ok    3.5 shaft in through the big round opening, turning on the coarse screw: nothing falls (lies there: winch_collar, winch_drum, winch_shaft)
+  ok    3.6 round bearing plate over the thick end: nothing falls (lies there: winch_shaft, winch_collar, winch_drum, winch_bushing)
+  ok    3.7 hand crank onto the six sided end: nothing falls (lies there: crank_on_winch)
+  ok    4.2 bearings into the gears: nothing falls (lies there: launch_big_gear, launch_drive_gear, launch_backstop, launch_sprag)
+  ok    4.3a right side plate onto the big deck tile, 1 screw: the stand: nothing falls (lies there: launch_side_r)
+  ok    4.3b rear rail, 2 screws: nothing falls (lies there: launch_rail_rear)
+  ok    4.3c front rail, 2 screws: nothing falls (lies there: launch_rail_front)
+  ok    4.4 big gear up into the slot, axle in from outside, 2 screws: nothing falls (lies there: launch_big_gear, launch_gear_stub)
+  ok    4.5 drive gear up behind its place, forward into the big gear, launch sleeve in from outside: nothing falls (lies there: launch_drive_gear, launch_sleeve)
+  ok    4.6a two rings, left side plate, 4 screws: nothing falls (lies there: launch_sleeve, launch_drive_gear, launch_spacer_big, launch_spacer_drive, launch_side_l)
+  ok    4.6b off the tile again, onto its own two feet: nothing falls (lies there: launch_side_l)
+  ok    4.7a yoke onto the sled, 4 screws from below: nothing falls (lies there: launch_carriage_yoke)
+  ok    4.7b the left soft bumper, before the sled goes in: one hand holds launch_bumper_l while the screws go in
+  ok    4.7b the right soft bumper, before the sled goes in: one hand holds launch_bumper_r while the screws go in
+  ok    4.7c sled into the rail from the rear, all the way to the front: one hand holds launch_carriage
+  ok    4.8 winch with the square blocks in its pockets onto the rail's rear end, 2 screws: one hand holds the winch while the screws go in
+  ok    4.9a small deck tile onto the big one, from above: nothing falls (lies there: frame_deck_2)
+  ok    4.9b launcher onto the deck: nose up, back under the bridges, nose down; 1 screw a foot: nothing falls (lies there: launch_side_l)
+  ok    4.10 extension, then the hand crank: nothing falls (lies there: crank_extension, hand_crank)
+  ok    4.s spring pins from outside, a screw from above right behind the flat plate: nothing falls (lies there: launch_pin_gate_r, launch_pin_yoke_r, launch_pin_gate_l, launch_pin_yoke_l)
+  ok    5.2 gear stand between the ridges, 2 screws: nothing falls (lies there: winch_bracket)
+  ok    5.3 winch gear onto the winch's shaft, 1 screw: nothing falls (lies there: winch_gear)
+  ok    5.4 three gears onto the posts, the long bar, 2 screws: nothing falls (lies there: winch_idler_1, winch_idler_2, winch_idler_3, winch_idler_bar)
+  ok    5.5a left contact lever on the front rail: its overhang lets it in from above only, along the wall: one hand holds launch_sw_seated while the screws go in
+  ok    5.5b right contact lever, straight from the side: one hand holds launch_sw_home while the screws go in
+  ok    5.6 small gear, main gear, main shaft onto the motor unit, on the table: nothing falls (lies there: motor_pinion, drum_coupler, drum_shaft)
+  ok    5.7 motor unit in from the right, 2 screws: nothing falls (lies there: motor_cover)
+  ok    5.8 third contact lever, in from the front and up, 1 screw: one hand holds winch_sw_index while the screws go in
+  ok    5.9 crank with its extension for the test by hand: nothing falls (lies there: crank_extension)
+  ok    5.11 boards into the box, on the table: nothing falls (lies there: frame_pcb_esp32, frame_ebay_esp_clamp, frame_pcb_bts7960, frame_perfboard, frame_fuse_20a)
+  ok    5.12 box in from the left, forward under the bridges, 1 screw: nothing falls (lies there: frame_ebay)
+  ok    5.14 lid in from the left, 1 screw: nothing falls (lies there: frame_ebay_lid)
+  ok    5.15 Jetson into its rim: nothing falls (lies there: frame_ebay_lid, base_jetson)
+
+6. Taking apart
+  ok    spring: pin gate l: screw spring pin front rail side +1: bites 3.7 mm, key long 360, short 360 deg || launch_pin_gate_l: free
+  ok    spring: pin gate r: screw spring pin front rail side -1: bites 3.7 mm, key long 360, short 360 deg || launch_pin_gate_r: free
+  ok    spring: pin yoke l: screw spring pin yoke side +1: bites 3.7 mm, key long 360, short 360 deg || launch_pin_yoke_l: free
+  ok    spring: pin yoke r: screw spring pin yoke side -1: bites 3.7 mm, key long 360, short 360 deg || launch_pin_yoke_r: free
+  known soft bumper l, sled at the front: screw bumper side +1: bites 4.8 mm, key long 360, short 360 deg || launch_bumper_l: launch_bumper_l / launch_carriage_yoke squeezed 2.0 mm | in place: launch_bumper_l already sits in launch_carriage_yoke (400.3 mm3, 1.18 mm deep)  [springs off and the sled pushed back, next line]
+  ok    soft bumper l, springs off, sled half way back: screw bumper side +1: bites 4.8 mm, key long 360, short 360 deg || launch_bumper_l: free
+  known soft bumper r, sled at the front: screw bumper side -1: bites 4.8 mm, key long 360, short 360 deg || launch_bumper_r: launch_bumper_r / launch_carriage_yoke squeezed 2.0 mm | in place: launch_bumper_r already sits in launch_carriage_yoke (400.3 mm3, 1.18 mm deep)  [springs off and the sled pushed back, next line]
+  ok    soft bumper r, springs off, sled half way back: screw bumper side -1: bites 4.8 mm, key long 360, short 360 deg || launch_bumper_r: free
+  ok    contact lever seated, springs on: screw lever seated, foot: bites 3.9 mm, key long 360, short 120 deg || launch_sw_seated: free
+  ok    contact lever seated, springs off: screw lever seated, foot: bites 3.9 mm, key long 360, short 140 deg || launch_sw_seated: free
+  known contact lever home, springs on: screw lever home, foot: bites 3.9 mm, key long 360, short 150 deg || launch_sw_home: launch_sw_home hits launch_spring_m_3 (176 mm3, 37 mm from its place); launch_sw_home hits launch_spring_r_3 (176 mm3, 19 mm from its place) | in place: launch_sw_home already sits in launch_carriage_yoke (24.3 mm3, 0.83 mm deep)  [springs off first, next line]
+  ok    contact lever home, springs off: screw lever home, foot: bites 3.9 mm, key long 360, short 250 deg || launch_sw_home: free | in place: launch_sw_home already sits in launch_carriage_yoke (24.3 mm3, 0.83 mm deep)
+  known third lever, Jetson in its rim: screw third lever, foot: bites 3.7 mm, key long 260, short 130 deg || winch_sw_index: winch_sw_index hits base_jetson (1255 mm3, 72 mm from its place) | in place: winch_sw_index already sits in drum_coupler (0.7 mm3, 0.20 mm deep)  [Jetson out first, next line]
+  ok    third lever, Jetson out: screw third lever, foot: bites 3.7 mm, key long 260, short 180 deg || winch_sw_index: free | in place: winch_sw_index already sits in drum_coupler (0.7 mm3, 0.20 mm deep)
+  ok    line: the shaft out to the left, box in its place: screw bushing: bites 4.8 mm, key long 360, short 270 deg || screw winch gear hub: bites 4.7 mm, key long 360, short 310 deg || winch_bushing: free || winch_shaft: free
+  ok    line: the same without the electronics box: screw bushing: bites 4.8 mm, key long 360, short 310 deg || screw winch gear hub: bites 4.7 mm, key long 360, short 310 deg || winch_bushing: free || winch_shaft: free
+  ok    line: the winch gear's screw at any angle the gear can stand at: the key reaches it at 24 of 24 angles
+  ok    line: then the drum up and out: winch_drum: free | in place: winch_drum already sits in winch_finger_drum (54.0 mm3, 0.93 mm deep)
+  ok    fuse pins: a 40 mm piece goes in straight at 97 % / 100 % of all angles the motor can stop at, both at 97 %; in the way: drum_coupler, winch_sw_index, motor_plate, winch_bracket
+
+BUILD CHECK 233 checks: OK
+exit 0

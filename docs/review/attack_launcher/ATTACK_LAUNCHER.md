@@ -2,6 +2,8 @@
 
 24 December 2026, launcher D65 and later, program base-3.0.8. Nothing is printed, nothing was fired. Every number is marked MEASURED (in the print meshes, by me), CALCULATED or GUESSED. Programs and their output: `evidence/`.
 
+**Corrected by `ATTACK_LAUNCHER_2.md`:** in attack 4 the way out with `clear` and `fire` does not work (tried with the real program). For attack 3 there is a better way than cutting the line.
+
 ## What may go on the printer today
 
 **First, one minute with a ruler:** take one of the two steel one-way bearings. How wide is the slot on its **outside** (3 or 6 mm)? How deep is the slot in its **hole** (1.6 or 2.8 mm)? See attack 1.

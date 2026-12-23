@@ -35,7 +35,7 @@ from cad.lib import prim, tf                       # noqa: E402
 from tools import print_sets as PS                 # noqa: E402
 from tools import stage_kit as K                   # noqa: E402
 
-OUT = os.path.join(PS.OUT, "AFTER_EACH_PLATE.pdf")
+OUT = os.path.join(PS.OUT, "AFTER_EACH_PLATE_motor_side.pdf")
 STAGES = os.path.join(BASE, "stages")
 TITLE = "After each plate: it is off the printer, what now?"
 HAND = "1_launcher_by_hand_PLA_"
@@ -714,7 +714,7 @@ def markdown(pic):
     md += ["", f"Plates 1 to 8 are the launcher by hand crank: {hours(hand):.0f} hours of printing. One long plate each night and a short one by day make about a week, with the evenings free for the tests. Plates 9 to 12 are the motor side, {hours(motor):.0f} hours more. They can wait until the launcher works by hand.", "",
            "**Three rules**", "",
            "1. The next plate starts only when all checks of the last one are ticked.",
-           "2. A check fails and cleaning does not help: stop, take a photo of the two parts with a ruler beside them, send it, and do not print on. Every gap is one number in the drawing. Changing it and sending new files is quick, filing for a week is not.",
+           "2. A check fails and cleaning does not help: stop, take a photo of the two parts with a ruler beside them, send it in the chat, and do not print on. Every gap is one number in the drawing. Changing it and sending new files is quick, filing for a week is not.",
            "3. **No spring goes on any of these parts.** All of this works with the hand crank, without springs and without the motor. The springs wait for the strong black parts and for the answer to the letter (sheet 1).", "",
            "\"Sheet 1\" is HOW_TO_BUILD_1_by_hand, \"sheet 2\" is HOW_TO_BUILD_2_motor_side: the building steps are there. All pictures are computer pictures of the drawing. All numbers are calculated or measured on the drawing, nobody has printed these parts yet.", "",
            "@@pagebreak", "## The same after every plate", "",
@@ -735,7 +735,7 @@ def markdown(pic):
            f"| {num['collar on screw']} mm | collar on the coarse screw | runs easily and rattles |", "",
            "**Too tight in one place:** scrape the red edge once more, then turn the two parts in each other a few times. **Too tight everywhere, or so loose that a part moves by more than 1 mm:** that is the printer or the drawing and not your cleaning. Do not file, do not scale the files, do not print the next plate. Send a photo.", "",
            "**One bad part:** print only that one again. Open the same file and delete the other parts.", "",
-           "**On the first day already:** hold one brass insert to the ruler. If it is 5 mm thick or more, send the number before you print the plate with the rear rail (number 6), the first one with holes for inserts.", "",
+           "**On the first day already:** hold one brass insert to the ruler. If it is about 5 mm wide, melt nothing in, and send the number in the chat before you print the plate with the rear rail (number 6), the first one with holes for inserts.", "",
            "**Steel bearings not there yet?** Do the checks with them later, but before you print number 6.", ""]
     for k in keys:
         t, f, first[0] = TEXT[k], FILE[k], True
@@ -762,7 +762,7 @@ def markdown(pic):
     md += ["## And then", "",
            "- **The file with \"after_motor_photos\" in its name waits.** The parts in it are drawn from guesses until the photos of your motor are there.",
            "- **Strong black plastic:** file 5 comes when everything above works without springs. All shapes are then proven in cheap plastic, and only the loaded parts are printed again. File 6 belongs to the motor and waits for its photos too.",
-           "- **Springs** go on after that, and only when the answer to the letter to the police is there. Sheet 1 says how.", ""]
+           "- **Springs** go on after that, and only when the answer to the letter to the police is there. BOOK_3_springs_and_shots says how.", ""]
     return "\n".join(md)
 
 
@@ -826,8 +826,16 @@ def main(again=None):
         fn = os.path.join(d, dict(top="t_", under="u_", build="b_", small="n_", lip="")[kind] + k + ".jpg")
         return fn if os.path.exists(fn) else None
     md = markdown(pic)
+    # plates 1 to 8 are in the book now (tools/book_of_plates.py): this sheet keeps the four plates of the motor side
+    md = md[md.index("## 9. "):]
+    for a, b in (("Sheet 2, part B", "HOW_TO_BUILD_2_motor_side, part B"), ("sheet 2, part B", "HOW_TO_BUILD_2_motor_side, part B")):
+        md = md.replace(a, b)
+    md = md.replace("## 10. ", "@@pagebreak\n## 10. ", 1)
+    assert not re.search(r"[Ss]heet [12]\b", md), re.findall(r".{40}[Ss]heet [12]\b.{20}", md)
+    md = ("# The four plates of the motor side: clean, check, try\n\nOne after the other, when BOOK_1 is finished. The rules are the same as there: cold plate, skirt off, knife round the red edges, "
+          "the next plate only when all boxes are ticked. Stop means: a photo into the chat.\n\n") + md
     assert "\u2014" not in md and "\u2013" not in md, "no long dashes"
-    MG.build_pdf(md, OUT, "After each plate")
+    MG.build_pdf(md, OUT, "The four plates of the motor side")
     print("written:", OUT)
 
 

@@ -22,11 +22,12 @@
   <div class="tow" aria-hidden="true"></div>
 </header>
 <main id="main">
-<section class="shot">
-  <img src="media/head-proof.webp" alt="The dart lies on bare soil, its two drills in the ground, the rope running off to the left" width="1920" height="1080" fetchpriority="high">
+<section class="shot half" style="--at:66%">
+  <img src="media/head-proof.webp" alt="The dart lies on bare soil, its two drills in the ground, the rope running off to the left" width="1920" height="1080" fetchpriority="high"><video class="bg" data-src="media/films/head-proof.mp4" data-small="media/films/head-proof_small.mp4" muted data-once playsinline preload="none" aria-hidden="true" tabindex="-1"></video><button class="btn hush" type="button" hidden>Pause</button>
   <div class="in"><h1>What is proven, and what is not</h1>
     <p class="lead">Short version: a lot was calculated and simulated, a few things were measured on the bench, one full size dart was printed and put together. Nothing of the present version has been fired, and no drill has been in soil.</p>
-    <p class="key" style="margin-top:10px"><span><b class="calc">38</b>calculated or simulated</span><span><b>75</b>real</span></p></div>
+    <p class="key"><span><b class="calc">hollow</b>figures are calculated</span><span><b>solid</b>figures are real</span></p></div>
+  <p class="made">Computer picture, calculated, not filmed. About twice as fast as calculated</p>
 </section>
 
 <section class="band topsoil ground">
@@ -52,22 +53,22 @@
   </div>
 </section>
 
+<section class="wide plastic"><video data-play data-poster="media/films/c_flight.jpg" muted loop playsinline controls preload="none" width="1280" height="720" aria-label="The dart flies in a low arc with the rope behind it"><source src="media/films/c_flight.mp4" type="video/mp4"></video><div class="say3"><h2>What the computer has checked</h2><p>The real programs ran against pretend machines: motor, springs, rope, contacts and dart, with friction and with faults on purpose. This flight comes out of the same sums. It runs about 6 times slower than calculated. <span class="dim">Computer picture, calculated, not filmed.</span></p></div></section>
 <section class="band loam ground g2">
   <div class="in">
-    <div class="head"><h2>What the computer has checked</h2>
-      <p class="lead">The real programs ran against pretend machines: motor, springs, rope, contacts and dart, with friction and with faults on purpose.</p></div>
+    
     <div class="figs">
-      <div><div class="num calc"><span data-roll>23/23</span></div><p>whole missions in one run on 23 December, all three programs working together. The launcher's was version 3.0.6. The list is below.</p></div>
+      <div><div class="num calc"><span data-roll>23/23</span></div><p>whole missions in one run on 23 December, all three programs working together. The launcher's was version 3.0.6. All of them are in the list below.</p></div>
       <div><div class="num calc"><span data-roll>7,600</span></div><p>shots in 497 simulated hours, with random orders, broken contacts and power cuts. That was the launcher's older program, 3.0.3. One of them left 15 mm of loose rope where 11.5 were allowed. That was the one miss of this search. It did not find everything, see below.</p></div>
       <div><div class="num calc"><span data-roll>38,456</span></div><p>positions of the launcher's 94 parts in the run of 23 December, looking for parts that touch. None do, after two repairs: a lever cut into the rail, and a wire loop of the dart rubbed on the sled. Some shapes changed after that run, so it has to be done again.</p></div>
     </div>
-    <h3 style="margin-top:64px">The 23 missions</h3>
+    <details class="fold"><summary>All 23 missions, from "All goes well" to "Motor runs on after every stop"</summary>
     <ol class="missions">
       <li>All goes well</li><li>All goes well, without the gentle pull while drilling</li><li>Pull never calibrated: the rover must refuse to tow</li><li>Very short, stiff rope</li><li>Motor jams while drawing</li>
       <li class="p">Power cut early in the draw</li><li class="p">Power cut late in the draw</li><li class="p">Power cut between the order and the shot</li><li class="p">Power cut during the gentle pull</li><li class="p">Power cut during the test pull</li><li class="p">Power cut while the rope holds the rover</li><li class="p">Power cut while winding in</li>
-      <li>Drills jammed: the test pull must catch it</li><li>Dart drags at 20 N: the rover must notice</li><li>Rope catches on something on the way home</li><li>Cable pulled out during the tow</li><li>Cable drops out for a moment</li><li>Rubbish on the line between the computers</li>
+      <li>Drills jammed: the test pull must catch it</li><li>Dart drags at 20 N: the rover must notice</li><li>Rope catches on something on the way home</li><li>Cable pulled out during the tow</li><li>Cable drops out for a moment</li><li>Garbled messages between the computers</li>
       <li>Landed in water: fetch it and throw again</li><li>WiFi drops right after landing</li><li>Dart falls silent while drilling</li><li>Battery sags during the tow</li><li>Motor runs on after every stop</li>
-    </ol>
+    </ol></details>
     <h3 style="margin-top:clamp(56px,7vw,100px)">Then a second look found eleven weak places</h3>
     <p class="m">The launcher's program was reviewed once more, against a second model of the machine, written from nothing. The worst find: the contact that feels the sled at the front sticks and lets go too late. The program then counts wrong and draws too far.</p>
     <div class="figs two before">
@@ -81,13 +82,19 @@
 </section>
 
 <section class="band plastic">
-  <div class="in two">
-    <div class="stick-side head" style="margin:0"><h2>What is real</h2>
-      <p class="lead">Not much yet, but each of these happened on a table and not in a program.</p></div>
-    <ul class="rows solid">
-      <li><b>22,000 orders, no errors.</b> The launcher's board and the rover's computer talked for ten minutes. Half of the answers came within 1.8 thousandths of a second. Bare board, older program.</li>
+  <div class="in">
+    <div class="head"><h2>What is real</h2>
+      <p class="lead">Not much yet, but each of these happened on a table and not in a program. These three are photographs.</p></div>
+    <div class="reals">
+      <figure><img src="media/real-motor.webp" alt="A small motor with a brass gearbox between the jaws of a caliper that shows 33.04 mm, behind it a breadboard full of coloured wires" width="880" height="1100" loading="lazy" decoding="async"><figcaption><b>33.04 mm.</b> The motor that swings the arms</figcaption></figure>
+      <figure><img src="media/real-computer.webp" alt="A tiny circuit board between the jaws of a caliper that shows 17.74 mm" width="880" height="1100" loading="lazy" decoding="async"><figcaption><b>17.74 mm.</b> The computer of the dart</figcaption></figure>
+      <figure><img src="media/real-camera.webp" alt="A tiny camera between the jaws of a caliper that shows 14.59 mm, on a white table" width="880" height="1100" loading="lazy" decoding="async"><figcaption><b>14.59 mm.</b> The camera in the nose</figcaption></figure>
+    </div>
+    <p class="capn">Bought parts, measured with a caliper. Photographs, not drawings.</p>
+    <ul class="screws cols2 solid">
+      <li><b>22,000 orders, no errors.</b> The launcher's board and the rover's computer talked for ten minutes. Half of the answers came within 1.8 milliseconds. Bare board, older program.</li>
       <li><b>127 answers over WiFi, no errors.</b> The dart's board on the table, 40 seconds, older program.</li>
-      <li><b>Five motors of an earlier dart</b> on a breadboard. All ran, and their currents were read. A stalled worm motor takes about 180 thousandths of an ampere, a pair of drill motors about 700.</li>
+      <li><b>Five motors of an earlier dart</b> on a breadboard. All ran, and their currents were read. A stalled worm motor takes about 180 milliamps, a pair of drill motors about 700.</li>
       <li><b>A wiper motor taken apart</b> and wired again, running on its driver.</li>
       <li><b>The rover's camera</b> measured with a test pattern: 0.32 pixels off.</li>
       <li><b>One full size dart</b>, version 36, printed in plain plastic and put together. More about it below.</li>
@@ -99,8 +106,11 @@
 <section class="band sand ground g3">
   <div class="in">
     <div class="head"><h2>What did not work</h2>
-      <p class="lead">The old darts, all to the same scale, drills down as if at work. Each one had a reason to go.</p></div>
-    <div class="strip" id="old" tabindex="0" role="group" aria-label="Old versions of the dart, side by side"></div>
+      <p class="lead">The old darts, all to the same scale, drills down as if at work, and after them two old launchers. Each one had a reason to go.</p></div>
+    <div class="strip" id="old" tabindex="0" role="group" aria-label="Old versions of the dart and the launcher, side by side">
+      <figure><img src="media/old-station.jpg" alt="The first launcher station, a computer picture from November" loading="lazy" width="900" height="675"><figcaption><h3>First launcher, 3 November</h3><p>One motor and a reel like on a fishing rod. It could not aim and needed bought parts.</p></figcaption></figure>
+      <figure><img src="media/old-d50.jpg" alt="The second launcher, a computer picture" loading="lazy" width="900" height="675"><figcaption><h3>Second launcher, early November</h3><p>Aims up and down, two motors, 202 printed pieces, about 213 hours of printing. Too much. It was cut down to two jobs: throw, and wind in.</p></figcaption></figure>
+    </div>
     <div class="arrows" data-for="old"><button class="btn" type="button" data-d="back">Back</button><button class="btn" type="button" data-d="on">Next</button></div>
     <p class="m lead" style="margin-top:clamp(36px,4vw,60px)"><b>The present dart has one too, found on 23 December.</b> A check that also turned the drills showed that the thread of a drill can catch the rear corner of the body when the arms swing out, in 9 of 18 positions. The earlier check had only moved the arms. On the plastic dart that corner gets filed, and the next drawing has a slope there.</p>
   </div>
@@ -123,7 +133,8 @@
 <section class="band clay ground">
   <div class="in">
     <div class="head"><h2>One plastic dart taught more than the simulations</h2>
-      <p class="lead">Version 36 was printed at full size and put together by hand. This is what felt wrong, and what the present dart does about it.</p></div>
+      <p class="lead">Version 36 was printed at full size and put together by hand. Nine things felt wrong. The leg motor nearly fell out, the joints were too tight for a real printer, there was no room for the wires, and the rope pulled on a plate that was only a cap. The present dart has an answer to each.</p></div>
+    <details class="fold"><summary>All nine faults, and what changed</summary>
     <table class="stack">
       <thead><tr><th scope="col">What was wrong</th><th scope="col">What changed</th></tr></thead>
       <tbody>
@@ -137,35 +148,19 @@
         <tr><th scope="row">Small tabs broke with the supports</th><td>no thin tabs on parts that are handled</td></tr>
         <tr><th scope="row">Drill tips blunt</th><td>sharp point, thread down to 1.2 mm from it</td></tr>
       </tbody></table>
+    </details>
     <p class="m lead" style="margin-top:36px">A tenth fault came out later, on photographs of the real motors. Two of them had been drawn turned by a quarter turn and would never have fitted. Several computer checks had passed them.</p>
-  </div>
-</section>
-
-<section class="band loam ground g2">
-  <div class="in">
-    <div class="head"><h2>The launcher had old lives too</h2></div>
-    <div class="olds">
-      <figure><img src="media/old-station.jpg" alt="The first launcher station, a computer picture from November" loading="lazy" width="900" height="675"><figcaption class="capn"><b>3 November.</b> One motor and a reel like on a fishing rod. It could not aim and needed bought parts.</figcaption></figure>
-      <figure><img src="media/old-d50.jpg" alt="The second launcher, a computer picture" loading="lazy" width="900" height="675"><figcaption class="capn"><b>Early November.</b> Aims up and down, two motors, 202 printed pieces, about 213 hours of printing. Too much. It was cut down to two jobs: throw, and wind in.</figcaption></figure>
-    </div>
   </div>
 </section>
 
 <section class="band topsoil ground g3" id="made">
   <div class="in two">
     <div class="head stick-side" style="margin:0"><h2>How it was made</h2>
-      <p class="lead">Most of the drawings, programs, simulations, checks and much of the text, this website included, were made with an AI tool, Claude, under the direction of the student.</p></div>
+      <p class="lead">"We" on this site means one student and an AI tool, Claude. The student directs and builds. The tool draws and calculates.</p></div>
     <div>
-      <ul class="rows">
-        <li><b>The student</b> set the goals and the rules, chose between designs, and did the printing, wiring, building and measuring by hand. The faults of the printed dart were found by hand too.</li>
-        <li><b>The AI tool</b> wrote the drawings as program code, the programs, the simulations and most of the checks.</li>
-      </ul>
-      <p style="margin-top:24px">What that means for a reader:</p>
-      <ul class="screws" style="margin-top:14px">
-        <li>A tool that checks its own work shares its own blind spots. The two motors drawn the wrong way round passed several checks.</li>
-        <li>"All tests passed" says that a program does what its tests ask. The same tool wrote both.</li>
-        <li>So real tests count more than any table on this site.</li>
-      </ul>
+      <p>By hand: the goals and the rules, the choice between designs, the printing, wiring, building and measuring. The faults of the printed dart were found by hand too.</p>
+      <p>With the tool: most of the drawings, which are written as program code, the programs, the simulations, most of the checks and much of the text, this website included.</p>
+      <p class="lead" style="margin-top:28px">A tool that checks its own work shares its own blind spots. The two motors drawn the wrong way round passed several checks. "All tests passed" says that a program does what its tests ask, and the same tool wrote both. So real tests count more than any table on this site.</p>
     </div>
   </div>
 </section>

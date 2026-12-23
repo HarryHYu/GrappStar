@@ -8,6 +8,8 @@ const svg = $('.scene'), verdict = $('.verdict');
 const val = id => +$('#' + id).value, pickOf = n => $$(`input[name=${n}]`).find(i => i.checked).value;
 const out = (id, t) => { $(`output[for=${id}]`).textContent = t; };
 const ground = { loam: ['var(--loam)'], bed: ['#5d3d29'], damp: ['#a87f50'], sand: ['#c99f63'], hard: ['#8a4a2a'] };
+const XMIN = -.6, XMAX = 6.4;   // metres shown by the throw drawing
+const throwBox = w => ({ wa: w < 760 ? w : w * .6, gy: w < 760 ? w * .42 : Math.min(w * .27, 380) });
 let shot = null, key = '', fly = 0;
 
 const draw = () => {
@@ -21,7 +23,7 @@ const draw = () => {
   // left: the throw. right (below on a phone): the slope
   const wa = slim ? w : w * .6, wb = slim ? w : w * .4, ha = slim ? w * .42 : Math.min(w * .27, 380), hb = slim ? w * .62 : ha, H = slim ? ha + hb + 40 : ha + 60;
   svg.setAttribute('viewBox', `0 0 ${w} ${H}`); svg.style.height = H + 'px';
-  const xmin = -.6, xmax = 7.2, k = wa / (xmax - xmin), gy = ha, X = x => (x - xmin) * k, Z = z => gy - z * k;
+  const k = wa / (XMAX - XMIN), gy = ha, X = x => (x - XMIN) * k, Z = z => gy - z * k;
   const [col] = ground[soil], fs = slim ? 14 : 16;
   const p = shot.path.map(q => X(q.x).toFixed(1) + ' ' + Z(q.z).toFixed(1)).join('L');
   const range = shot.landed ? shot.range : 0;
@@ -31,18 +33,22 @@ const draw = () => {
   const base = oy + hb - (slim ? 0 : 0), y0 = base, yAt = x => y0 - Math.tan(a) * (x - ox) * clamp((hb * .74) / Math.max(rise, 1), 0, 1);
   const real = rise > hb * .74, aa = real ? Math.atan(hb * .74 / run) : a, deg = aa * 180 / Math.PI;
   const cx = ox + wb * .3, cy = yAt(cx), dx = ox + wb * .84, dy = yAt(dx);
+  // the rope leaves at the tip of the rail (232 ahead, 553 up in the drawing) and follows the machine when it falls
+  const fall = !hold ? 0 : !tips ? -34 : need > tips ? 24 : 0, foot = tips ? 92 : -268;
+  const turn = (x, y, d) => { const r = d * Math.PI / 180; return [x * Math.cos(r) - y * Math.sin(r), x * Math.sin(r) + y * Math.cos(r)]; };
+  const nose = turn(232 - foot, -553, fall), [rx, ry] = turn(nose[0] + foot, nose[1], -deg);
   svg.innerHTML = `
     <path d="M0 ${gy}H${wa}V${slim ? ha + 34 : H}H0Z" fill="${col}"/>
     <path d="M${ox} ${y0}L${ox + wb} ${yAt(ox + wb)}V${H}H${ox}Z" fill="${col}"/>${slim ? '' : `<path d="M${wa} ${gy}V${H}" stroke="var(--sky3)" stroke-opacity=".0"/>`}
-    <g font-size="${fs - 2}" style="color:var(--bone)">${Array.from({ length: slim ? 7 : 8 }, (_, i) => `<path d="M${X(i)} ${gy}v7" stroke="var(--bone)" stroke-width="2"/><text x="${X(i)}" y="${gy + 23}" text-anchor="middle">${i}${i === 7 || (slim && i === 6) ? ' m' : ''}</text>`).join('')}</g>
+    <g font-size="${fs - 2}" style="color:var(--bone)">${Array.from({ length: 7 }, (_, i) => `<path d="M${X(i)} ${gy}v7" stroke="var(--bone)" stroke-width="2"/><text x="${X(i)}" y="${gy + 23}" text-anchor="middle">${i}${i === 6 ? ' m' : ''}</text>`).join('')}</g>
     <g transform="translate(${X(0)} ${gy}) scale(${k / 1000})">${machine()}</g>
     <path d="M${p}" fill="none" stroke="var(--mark)" stroke-width="${slim ? 2 : 3}" stroke-dasharray="2 8" stroke-linecap="round"/>
     <circle cx="${X(range)}" cy="${gy}" r="${slim ? 5 : 7}" fill="var(--mark)"/>
     <text class="d" x="${slim && range > 5.2 ? w - 10 : X(range) + 14}" y="${gy - (slim && range > 5.2 ? 22 : 14)}" text-anchor="${slim && range > 5.2 ? 'end' : 'start'}" font-size="${slim ? 20 : 30}">${range.toFixed(1)} m</text>
     <path data-l fill="none" stroke="var(--rope)" stroke-width="2"/><g data-d visibility="hidden"><g transform="scale(${-k / 1000 * 1.2} ${k / 1000 * 1.2}) translate(-82 0)">${dartSVG({ arm: 0 })}</g></g>
-    <g transform="translate(${cx} ${cy}) rotate(${-deg}) scale(${kr})"><g class="nose" style="transform-origin:${tips ? 92 : -268}px 0;transform:rotate(${!hold ? 0 : !tips ? -34 : need > tips ? 24 : 0}deg)">${machine()}</g></g>
-    <g transform="translate(${dx} ${dy}) rotate(${-deg}) scale(${-kr * 1.25} ${kr * 1.25}) translate(-80 -21)" color="${hold ? 'currentColor' : 'var(--on-sky2)'}">${dartSVG({ arm: hold ? 49.75 : 0, body: '#141210', drill: hold ? '#f4e4cc' : '#141210' })}</g>
-    <path d="M${cx + Math.sin(-aa) * 370 * kr - 150 * kr * Math.cos(aa)} ${cy - Math.cos(aa) * 370 * kr + 150 * kr * Math.sin(aa)}L${dx - 95 * kr * 1.25 * Math.cos(aa)} ${dy + 95 * kr * 1.25 * Math.sin(aa) - 20 * kr}" stroke="var(--rope)" stroke-width="${slim ? 2 : 3}"/>
+    <g transform="translate(${cx} ${cy}) rotate(${-deg}) scale(${kr})"><g class="nose" style="transform-origin:${foot}px 0;transform:rotate(${fall}deg)">${machine()}</g></g>
+    <g transform="translate(${dx} ${dy}) rotate(${-deg}) scale(${-kr * 1.25} ${kr * 1.25}) translate(-80 -21)" color="${hold ? 'currentColor' : 'var(--on-sky2)'}">${dartSVG({ arm: hold ? 49.75 : 0, body: 'var(--machine)', drill: hold ? '#f4e4cc' : 'var(--machine)' })}</g>
+    <path d="M${cx + rx * kr} ${cy + ry * kr}L${dx - 95 * kr * 1.25 * Math.cos(aa)} ${dy + 95 * kr * 1.25 * Math.sin(aa) - 20 * kr}" stroke="var(--rope)" stroke-width="${slim ? 2 : 3}"/>
     ${real ? `<text x="${ox + wb - 12}" y="${H - 12}" text-anchor="end" font-size="${fs - 2}" style="fill:var(--bone)">slope drawn flatter than it is</text>` : ''}`;
 
   const say = [];
@@ -57,13 +63,13 @@ const draw = () => {
   else say.push(`<b>No.</b> It would take ${n1} N, and ${G.short} should hold ${G.hi} at the very most. The dart would plow through the ground.`);
   if (hold && tips && need > 0 && need <= tips && need > tips * 2 / 3 && need <= G.hi) say.push(`Careful: at about ${tn} N this rover would tip on to its nose.`);
   const top = hold && tips ? heaviest({ pull: Math.min(hold, PULL_STOP), slope, wheelsAlone: alone }) : 0;
-  if (hold && tips && need > hold && need <= tips) say.push(top < 6 ? 'At this slope our best guess would not even move the launcher, which weighs 6 kg itself.' : `At this slope our best guess gets out about ${Math.round(top)} kg, launcher included.`);
+  if (hold && tips && need > hold && need <= tips) say.push(top < 6 ? `At this slope our best guess would not even move the launcher, which weighs ${document.body.dataset.kg} kg itself.` : `At this slope our best guess gets out about ${Math.round(top)} kg, launcher included.`);
   verdict.innerHTML = say.join(' ');
 
   // the same as a scale: what is needed against what the ground should hold
   const max = 78.48, pc = n => Math.min(100, n / max * 100).toFixed(2) + '%';
   gauge.innerHTML = `<div class="hrow"><b>${hold ? 'The ground should hold' : 'No number for hard ground'}</b><div class="lane">${hold ? `<i class="range" style="left:${pc(G.lo)};width:${pc(G.hi - G.lo)}"></i><i class="tick" style="left:${pc(hold)}"></i>` : ''}</div></div>
-    <div class="hrow need"><b>The rope has to pull</b><div class="lane">${tips && tips < max ? `<i class="edge${tips > 52 ? ' l' : ''}" style="left:${pc(tips)}"><span>${tn} N, tips over</span></i>` : ''}<i class="bar" style="width:${pc(need)}"></i><span class="say2" style="left:${need > 62 ? 'auto;right:0;color:var(--bone)' : pc(need)}">${need <= 0 ? 'nothing' : need > max ? n1 + ' N, off the scale' : n1 + ' N'}</span></div></div>
+    <div class="hrow need"><b>The rope has to pull</b><div class="lane">${tips && tips < max ? `<i class="edge${tips > 52 ? ' l' : ''}" style="left:${pc(tips)}"><span>${tn} N, tips over</span></i>` : ''}<i class="amount" style="width:${pc(need)}"></i><span class="say2${need > 62 ? tips < 30 ? ' in r' : ' in' : ''}" style="left:${need > 62 ? (tips < 30 ? 'auto;right:10px' : '0') + ';color:var(--rope-ink)' : pc(need)}">${need <= 0 ? 'nothing' : need > max ? n1 + ' N, off the scale' : n1 + ' N'}</span></div></div>
     <div class="hrow axis" aria-hidden="true"><b></b><div class="lane">${[0, 2, 4, 6, 8].map(k => `<span style="left:${pc(k * 9.81)}">${k}${k === 8 ? ' kg' : ''}</span>`).join('')}</div></div>`;
 };
 
@@ -74,7 +80,7 @@ const play = () => {
   const step = t => {
     const g = $('[data-d]', svg), l = $('[data-l]', svg); if (!g) { fly = requestAnimationFrame(step); return; }
     const f = Math.max(0, t - t0) / 1000 * .8 / .02, i = Math.min(Math.floor(f), shot.path.length - 1), q = shot.path[i], n = shot.path[Math.min(i + 1, shot.path.length - 1)], m = shot.path[Math.max(0, i - 1)];
-    const wa = svg.clientWidth < 760 ? svg.clientWidth : svg.clientWidth * .6, k = wa / 7.8, gy = svg.clientWidth < 760 ? svg.clientWidth * .42 : Math.min(svg.clientWidth * .27, 380), X = x => (x + .6) * k, Z = z => gy - z * k;
+    const { wa, gy } = throwBox(svg.clientWidth), k = wa / (XMAX - XMIN), X = x => (x - XMIN) * k, Z = z => gy - z * k;
     g.setAttribute('visibility', 'visible');
     g.setAttribute('transform', `translate(${X(q.x)} ${Z(q.z)}) rotate(${Math.atan2(-(n.z - m.z), n.x - m.x || .001) * 180 / Math.PI})`);
     l.setAttribute('d', 'M' + q.line.map(a => X(a[0]).toFixed(1) + ' ' + Z(a[1]).toFixed(1)).join('L'));

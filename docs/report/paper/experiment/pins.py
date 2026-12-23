@@ -1,11 +1,11 @@
-"""Prints for the test: 4 plain pegs and 4 screws, as STL, lying on their flat side. Needs numpy, trimesh, manifold3d.
+"""Prints for the test: 3 plain pegs and 2 screws, as STL, lying on their flat side. Needs numpy, trimesh, manifold3d.
 Every pin: point at x = 0, ground line where the thick part ends, 12 mm free neck for the cord, six sided end for the handle."""
 import math, os, sys
 import numpy as np, trimesh, manifold3d as m3
 from design import *
 HERE = os.path.dirname(os.path.abspath(__file__)); TIP = 0.9                # the point is TIP x outside width long
 def body(shape, w, L):
-    ro, rc, p, tip = w / 2, CORE[w] / 2, PITCH[w], TIP * w; crest, root = .20 * p, .42 * p; n = 18; xs = np.r_[np.linspace(0, L, int(L / p * n) + 1)]; rows = []
+    ro, rc, p, tip = w / 2, thick(shape, w) / 2, PITCH.get(w, 8.0), TIP * w; crest, root = .20 * p, .42 * p; n = 18; xs = np.r_[np.linspace(0, L, int(L / p * n) + 1)]; rows = []
     for x in xs:
         k = min(1, .04 + .96 * x / tip); R, r = ro * k, (rc if shape == "screw" else ro) * k; h = R - r
         if shape == "peg": s = np.linspace(-p / 2, p / 2, 49)[:-1]; q = np.full(48, R)
@@ -20,17 +20,13 @@ def pin(shape, w, L):
     X = lambda m: m.rotate((0, 90, 0)); rc = NECK_D / 2
     s = body(shape, w, L) + X(m3.Manifold.cylinder(NECK + 1, rc, rc, 96)).translate((L - .5, 0, 0)) + X(m3.CrossSection.circle(HEX / math.sqrt(3), 6).rotate(30).extrude(HEX_L)).translate((L + NECK, 0, 0))
     s = s.trim_by_plane((0, 0, 1), -FLAT[w]); return s.translate((0, 0, FLAT[w]))
-def on_plate(k, L, w):
-    """place of pin number k on the bed: two columns, four rows"""
-    return (18 if L == 100 else 162, 60 + 36 * k)
+def on_plate(k): return (30 + 118 * (k // 3), 60 + 40 * (k % 3))         # two columns
 if __name__ == "__main__":
-    sys.path.insert(0, os.path.join(HERE, *[".."] * 4, "kedge")); from cleanmesh import write_3mf; plate = {}
+    sys.path.insert(0, os.path.join(HERE, *[".."] * 4, "kedge")); from cleanmesh import write_3mf; plate = {}; L = DEPTH
     os.makedirs(os.path.join(HERE, "pins"), exist_ok=True)
-    for shape in SHAPES:
-        for w in WIDTHS:
-            for L in DEPTHS:
-                m = pin(shape, w, L); assert m.status() == m3.Error.NoError; g = m.to_mesh64() if hasattr(m, "to_mesh64") else m.to_mesh()
-                t = trimesh.Trimesh(g.vert_properties[:, :3], g.tri_verts); v = t.vertices; v = v[v[:, 0] <= L + .01]; b = np.array([v.min(0), v.max(0)])
-                name = f"{shape}_{w}x{L}"; k = 2 * SHAPES.index(shape) + WIDTHS.index(w); u = t.copy(); u.apply_translation((*on_plate(k, L, w), 0)); plate[name] = u; t.export(os.path.join(HERE, "pins", name + ".stl"))
-                print(f"{name:14s} watertight {t.is_watertight}  parts {len(m.decompose())}  thick part {b[0][0]:.1f} to {b[1][0]:.1f} long, {b[1][1]-b[0][1]:.2f} wide, {b[1][2]:.2f} high; whole {t.extents.round(1)}  {t.volume*1.24e-3:.0f} g PLA solid")
-    write_3mf(plate, os.path.join(HERE, "pins", "ALL_EIGHT_PINS_plate_PLA.3mf"))
+    for k, (shape, w) in enumerate(PINS):
+        m = pin(shape, w, L); assert m.status() == m3.Error.NoError; g = m.to_mesh64() if hasattr(m, "to_mesh64") else m.to_mesh()
+        t = trimesh.Trimesh(g.vert_properties[:, :3], g.tri_verts); v = t.vertices; v = v[v[:, 0] <= L + .01]; b = np.array([v.min(0), v.max(0)])
+        name = f"{shape}_{w}x{L}"; u = t.copy(); u.apply_translation((*on_plate(k), 0)); plate[name] = u; t.export(os.path.join(HERE, "pins", name + ".stl"))
+        print(f"{name:14s} watertight {t.is_watertight}  parts {len(m.decompose())}  thick part {b[0][0]:.1f} to {b[1][0]:.1f} long, {b[1][1]-b[0][1]:.2f} wide, {b[1][2]:.2f} high; whole {t.extents.round(1)}  {t.volume*1.24e-3:.0f} g PLA solid")
+    write_3mf(plate, os.path.join(HERE, "pins", "ALL_FIVE_PINS_plate_PLA.3mf"))

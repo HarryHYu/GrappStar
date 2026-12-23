@@ -23,7 +23,7 @@ import make_student_set as MS  # noqa: E402
 
 import pypdf  # noqa: E402
 R = lambda *p: os.path.join(ROOT, *p)
-SHEETS = sorted({f[1] for s in MS.SETS for f in s["files"]} | {f[1] for f in MS.WAITING} | {"docs/build/START_HERE.md", "docs/build/TODAY.md", "docs/build/TODAY_2.md", "testkit/README.md", "kedge/DART_PULLTEST.md"})
+SHEETS = sorted({f[1] for s in MS.SETS for f in s["files"]} | {"docs/build/START_HERE.md", "docs/build/TODAY.md", "docs/build/TODAY_2.md", "testkit/README.md", "kedge/DART_PULLTEST.md"})
 
 
 @functools.lru_cache(None)
@@ -65,7 +65,7 @@ NAME = re.compile(rf"(?<![\w/.-])((?:[\w.-]+/)*[\w-]+\.{EXT})\b(?!/)")
 FOLDER = re.compile(r"(?<![\w/.-])((?:docs|base|kedge|testkit|firmware|jetson)/[\w./-]*[\w])(?!\.\w)")
 CAPS = re.compile(r"\b((?:HOW_TO|BOOK|AFTER|TEST_DAY|EMERGENCY|BATTERY|KEDGE|START|TODAY|MOUNTING|WIRING|BENCH)_[A-Za-z0-9_]+)\b(?!\.)")
 PRINTS = re.compile(r"\b([1-6]_(?:launcher|motor|dart)_[A-Za-z0-9_]+)\b(?!\.)")
-LATER = {"my_pulls.csv", "sand_day.csv", "sand_short.csv", "testkit/results/RESULTS.md", "results/RESULTS.md", "kedge/.venv/bin/python"}      # they come into being when somebody runs a program
+LATER = {"my_pulls.csv", "my_readings.csv", "sand_day.csv", "sand_short.csv", "testkit/results/RESULTS.md", "results/RESULTS.md", "kedge/.venv/bin/python"}      # they come into being when somebody runs a program
 
 
 def wrong_names(t):
@@ -160,7 +160,6 @@ SAME = [
     ("stick, how deep", r"(\d{3}) mm deep", 1),
     ("stick, how thick", r"round (?:wooden )?stick,? (?:best )?(\d\d) mm thick", 2),
     ("jog that frees the drum", r"(?:\"ms\":|forward )(\d{3})(?: ms|\})", 2),
-    ("what waits for new files", r"by hand (1)(?: of 7)?, by hand", 2),
     ("supply board for one drill", r"board,? set to (\d\.\d) V", 2),
     ("iron for plain plastic", r"[Ii]ron at (?:about )?(\d{3}) C(?: for PLA|, slowly| \(280)", 3),
     ("iron for black plastic", r"(\d{3}) C for the black p", 3),
@@ -196,17 +195,6 @@ def test_two_ways_to_shoot_are_named():
     """BOOK_3 measures from the floor without a rope, the motor sheet with the rope: other numbers, so both must say which one it is."""
     assert re.search(r"1 \(right\).*1\.8 m", text("base/print_sets/BOOK_3_springs_and_shots.pdf"))
     assert re.search(r"dummy on the line.*flies 1\.6 m", text("base/print_sets/HOW_TO_BUILD_2_motor_side.pdf"))
-
-
-def test_what_must_wait_is_the_same_everywhere():
-    """Until the new launcher files are there: by hand 1, 2 and 6, black file 5 and the fit test. And the plate for today is the garden plate."""
-    if MS.LAUNCHER_FILES_READY:
-        pytest.skip("the new files are there")
-    a, b = text("docs/build/START_HERE.md"), text("docs/build/TODAY_2.pdf")
-    wait = " ".join(re.findall(r"\| ([^|]*) \| wait for (?:the )?new file", a))
-    for w in ("by hand 1", "by hand 2", "by hand 6", "black file 5", "fit test"):
-        assert w in wait and w in b, w
-    assert "GARDEN_PULL_TEST_plate_PLA.3mf" in text("docs/build/TODAY.pdf") and "Print no launcher part today" in text("docs/build/TODAY.pdf")
 
 
 def test_the_jog_is_the_one_of_the_bench_test():
@@ -289,12 +277,21 @@ def test_the_help_page_still_says_what_the_sheets_say():
 
 def test_sheet_numbers_on_today_and_the_covers():
     files = {s["folder"][0]: [f[0] for f in s["files"]] for s in MS.SETS}
+    n = lambda e, w: files[e].index(w) + 1
     t = text("docs/build/TODAY.pdf")
-    n = lambda w: files["1"].index(w) + 1
-    assert f"garden test, sheet {n('Garden_test')} in" in t and f"small dart plate, sheet {n('Small_dart_plate_only_if_the_printer_is_free')}" in t
-    assert f"sheets {n('For_a_parent')} and {n('For_an_adult_letter_to_the_police')}." in t
-    c = open(R("docs/build/make_student_set.py"), encoding="utf-8").read()
-    assert f"sheet {files['6'].index('If_you_can_get_to_dry_sand') + 1} of envelope 6" in c
+    assert f"garden test, sheet {n('1', 'Garden_test')} in" in t and f"sheets {n('1', 'For_a_parent')} and {n('1', 'For_an_adult_letter_to_the_police')}." in t
+    assert "The launcher waits: envelope 3" in t and "Envelope 2 says how it goes on" in t and "Start_the_launcher" in files["3"] and "Three_doors" in files["2"]
+    c = {s["folder"][0]: " ".join([s["goal"], s["not_yet"], s.get("more", ""), *s["when"]]) for s in MS.SETS}
+    assert f"envelope 1, sheet {n('1', 'Does_one_drill_bite')}" in c["2"] and n("2", "Plan_YES_it_bites") == 2 and "sheet 2, 3 or 4" in c["2"]
+    assert f"(sheet {n('2', 'Four_new_drill_ends')})" in c["2"] and f"sheets {n('2', 'One_scoop_for_dry_sand')} and {n('2', 'If_you_can_get_to_dry_sand')}" in c["2"]
+    assert f"only sheet {n('3', 'Start_the_launcher')}" in c["3"] and f"sheets {n('3', 'Start_the_launcher')} to {n('3', 'BOOK_1_launcher_by_hand')}" in c["3"]
+    assert f"tipping test (sheet {n('6', 'Launcher_on_the_rover')})" in c["6"] and "open envelope 5" in c["4"]
+
+
+def test_envelope_1_is_the_first_week_and_nothing_else():
+    assert len(MS.SETS) == 6 and len(MS.SETS[0]["files"]) <= 9
+    days = " ".join(text(f"docs/report/after_the_drill_test/PLAN_{n}.pdf") for n in ("YES", "HALF", "NO"))
+    assert days.count("NAIL_TEST") >= 3 and any("NAIL_TEST" in f[1] for f in MS.SETS[0]["files"])
 
 
 def test_the_page_for_a_parent_says_what_the_papers_say():
@@ -305,6 +302,40 @@ def test_the_page_for_a_parent_says_what_the_papers_say():
     ready = json.load(open(R("base/print_sets/ready/ready.json"), encoding="utf-8"))
     h = sum(q["time_h"] for f, q in ready.items() if f.startswith("1_launcher_by_hand") or f.startswith("2_launcher_soft"))
     assert f"{h:.0f} hours of printing" in t, h
+
+
+def test_the_launcher_starts_with_the_small_print():
+    """The key test, then by hand 1 of 7: file, time and weight from the slicer's lists, the two small keys are explained, and the rules before the first spring stand."""
+    t, b1, b3 = text("docs/build/TODAY_2.pdf"), text("base/print_sets/BOOK_1_launcher_by_hand.pdf"), text("base/print_sets/BOOK_3_springs_and_shots.pdf")
+    f = json.load(open(R("base/print_sets/ready/ready.json"), encoding="utf-8"))["0_try_the_keys_first_PLA_with_brim.3mf"]
+    for n in (t, text("docs/build/START_HERE.md"), b1, text("base/print_sets/TRY_THE_KEYS_FIRST.pdf")):
+        assert f"{10 * round(f['time_h'] * 6)} minutes" in n and f"{f['grams']:.0f} g" in n and "0_try_the_keys_first" in n
+    assert t.index("0_try_the_keys_first") < t.index("1_launcher_by_hand_PLA_1_of_7") and "two small keys" in t and "two small keys" in b1
+    for w in ("the two small keys", "20 good shots", "Never let go of the crank", "5 kg before you use one spring, 10 kg before two, 15 kg before three", "the police have answered in writing"):
+        assert w in b3, w
+    hand = text("docs/safety/TEST_DAY_CARD_HAND.pdf")
+    assert "20 good shots" in hand and "Never let go of the crank" in hand and "5, 10, 15 kg" in hand
+
+
+def test_no_picture_is_missing():
+    """The PDF maker writes "(picture missing: name)" when it does not find a file."""
+    stages = [f for f in tracked()[0] if re.fullmatch(r"base/stages/[^/]+/[^/]+\.pdf", f)]
+    assert len(stages) > 4
+    bad = [f for f in list(SHEETS) + stages + ["docs/build/START_HERE.pdf"] if os.path.exists(R(f)) and "picture missing" in text(f)]
+    assert not bad, bad
+
+
+def test_the_map_of_papers_is_complete():
+    """docs/next_version/README.md names every paper of that folder, and a paper in its table "Older papers" says so itself at the top."""
+    d = "docs/next_version/"
+    m = open(R(d + "README.md"), encoding="utf-8").read()
+    papers = [f[len(d):] for f in tracked()[0] if f.startswith(d) and f.endswith(".md") and not re.search(r"/src/|\.tpl\.md$|/sums/|README\.md$|ABSTRACT_POSTER", f)]
+    assert len(papers) > 30
+    missing = [f for f in papers if f"]({f})" not in m]
+    assert not missing, ("not in the map", missing)
+    for f in ("anchor_c/ANCHOR_C.md", "anchor_a/ANCHOR_A.md", "anchor_a/LIGHT_SET.md", "tests/WEEKEND_TEST.md"):
+        if os.path.exists(R(d + f)):
+            assert re.search("replaced", open(R(d + f), encoding="utf-8").read()[:900], re.I), f
 
 
 def test_no_old_words():
@@ -343,12 +374,8 @@ def test_the_folder_is_up_to_date():
     say = "run docs/build/make_student_set.py again: "
     for i, s in enumerate(MS.SETS):
         d = os.path.join(MS.OUT, s["folder"])
-        files, extra = list(s["files"]), []
-        if i == 0 and MS.LAUNCHER_FILES_READY:
-            files += MS.WAITING
-        elif i == 0:
-            extra = [os.path.join(MS.WAIT, MS.name(j, f)) for j, f in enumerate(MS.WAITING, 1)]
-        want = [("", None)] + [(MS.name(j, f, len(files)), f) for j, f in enumerate(files, 1)] + [(e, MS.WAITING[j]) for j, e in enumerate(extra)]
+        files = s["files"]
+        want = [("", None)] + [(MS.name(j, f, len(files)), f) for j, f in enumerate(files, 1)]
         have = {os.path.relpath(os.path.join(a, q), d) for a, _, c in os.walk(d) for q in c}
         assert have == {MS.first(i, len(files))} | {w for w, f in want if f}, say + s["folder"]
         for w, f in want:

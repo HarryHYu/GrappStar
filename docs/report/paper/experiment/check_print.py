@@ -1,4 +1,4 @@
-"""Print check of the eight pins: slices them with the project's own settings, looks at every layer, does the strength sum by hand a second way.
+"""Print check of the five pins: slices them with the project's own settings, looks at every layer, does the strength sum by hand a second way.
 Needs prusa-slicer, numpy, trimesh, manifold3d. The sums take seconds, the slicer some minutes. Writes check_print.json. Nothing here was printed."""
 import json, math, os, re, subprocess, sys, tempfile
 import numpy as np, manifold3d as m3
@@ -27,15 +27,15 @@ def layers(m, L, tip):
                 if d.area() > .2 and 2 * d.area() / per > .03: w = "point" if (b[0] + b[2]) / 2 < tip else "thick"; o[w] = max(o[w], d.area())
         prev = c
     return {k: round(v, 1) for k, v in o.items()}
-def hand(w, kg, L=.1, e=CORD / 1e3):
+def hand(shape, w, kg, L=DEPTH / 1e3, e=CORD / 1e3):
     """bending by hand, no soil values. The soil can push evenly (stiff loam) or grow with depth (sand). Balance about the cord gives the turning point."""
     P = kg * G; out = {}
     for n, k in (("even", 0), ("grows with depth", 1)):
         f = lambda a: 2 * (a ** (k + 2) / (k + 2) + e * a ** (k + 1) / (k + 1)) - (L ** (k + 2) / (k + 2) + e * L ** (k + 1) / (k + 1)); lo, hi = 0, L
         for _ in range(60): a = (lo + hi) / 2; lo, hi = (a, hi) if f(a) < 0 else (lo, a)
         q = P * (k + 1) / (2 * a ** (k + 1) - L ** (k + 1)); x = (P * (k + 1) / q) ** (1 / (k + 1)); out[n] = P * (e + x) - q * x ** (k + 2) * (1 / (k + 1) - 1 / (k + 2))
-    M = max(out.values()); s = M * 1e3 / section(CORE[w], FLAT[w]); return dict(kg=kg, moment_Nm={k: round(v, 2) for k, v in out.items()}, MPa=round(s, 1), breaks_at_kg=round(kg * 40 / s, 1))
+    M = max(out.values()); s = M * 1e3 / section(thick(shape, w), FLAT[w]); return dict(kg=kg, moment_Nm={k: round(v, 2) for k, v in out.items()}, MPa=round(s, 1), breaks_at_kg=round(kg * 40 / s, 1))
 if __name__ == "__main__":
-    R = dict(pins={f"{a}_{w}x{L}": layers(pin(a, w, L), L, .9 * w) for a in SHAPES for w in WIDTHS for L in DEPTHS}, strength_of_the_core={w: hand(w, LIMIT_KG[w]) for w in WIDTHS})
-    R["hex"] = dict(hole=HEX + .6, across_the_sides=HEX, room_each_side=.3, height_of_the_end={w: round(HEX / 2 + min(FLAT[w], HEX / 2), 2) for w in WIDTHS}); print(json.dumps(R, indent=1), flush=True)
-    R["plate"] = slice_([os.path.join(HERE, "pins", "ALL_EIGHT_PINS_plate_PLA.3mf")], cfg(), ["--dont-arrange"]); print(R["plate"]); json.dump(R, open(os.path.join(HERE, "check_print.json"), "w"), indent=1)
+    R = dict(pins={f"{a}_{w}x{L}": layers(pin(a, w, L), L, .9 * w) for a, w in PINS for L in (DEPTH,)}, strength={f"{a}_{w}": hand(a, w, LIMIT_KG[a, w]) for a, w in PINS})
+    R["hex"] = dict(hole=HEX + .6, across_the_sides=HEX, room_each_side=.3, height_of_the_end={w: round(HEX / 2 + min(FLAT[w], HEX / 2), 2) for w in PEGS}); print(json.dumps(R, indent=1), flush=True)
+    R["plate"] = slice_([os.path.join(HERE, "pins", "ALL_FIVE_PINS_plate_PLA.3mf")], cfg(), ["--dont-arrange"]); print(R["plate"]); json.dump(R, open(os.path.join(HERE, "check_print.json"), "w"), indent=1)

@@ -25,6 +25,7 @@ from urllib.parse import unquote
 # Pages that only describe the past. (pattern, why)
 HISTORY = [
     ("*.tpl.md", "a template, not a page: its pictures are right in the finished page"),
+    ("*.template.md", "a template, not a page: its links are right in the finished page"),
     ("kedge/vendor/*", "somebody else's library (three.js)"),
     ("originals/*", "source files, untouched on purpose"),
     ("knowledge/*", "old notes and plans, November"),
@@ -75,6 +76,7 @@ MADE_LATER = [
     ("*points.json", "filled in by hand for base/tools/measure_photo.py"),
     ("*my_pulls*.csv", "saved by the student from the page ENTER_PULLS or written by hand"),
     ("*sand_*.csv", "typed in by the student after the morning on sand"),
+    ("*shot_not_seen.json", "written by the rover computer after a shot that nobody saw"),
     ("*settings.json", "made on the Jetson, not for git"),
     ("*calib/*", "made by the calibration on the Jetson"),
     ("*runs/*", "made by each mission on the Jetson"),

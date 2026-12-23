@@ -1,0 +1,67 @@
+#!/usr/bin/env python3
+"""The stop kilos of the small tests, read from the test sheets and written into SMALL_TESTS_CARD.md. No number of the first two columns is typed here.
+python docs/safety/small_tests.py          writes the table (make_safety.py calls this first)
+python docs/safety/small_tests.py --check  only looks whether the table in the card is still the one of the sheets"""
+import os
+import re
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+N = os.path.join(HERE, "../next_version")
+A, B = "<!-- stop kilos, written by small_tests.py -->", "<!-- end of stop kilos -->"
+
+
+def find(file, pattern):
+    """the one place in a sheet that names the number; a changed sheet stops the program instead of leaving an old number on the card"""
+    t = re.sub(r"\s+", " ", open(os.path.join(N, file), encoding="utf-8").read().replace("**", ""))
+    m = re.findall(pattern, t)
+    if len(set(m)) != 1:
+        sys.exit(f"small_tests.py: {file} no longer says this in one way: {pattern} -> {m}")
+    return m[0]
+
+
+def rows():
+    g, s, k, d = "anchor_tests/GARDEN_PULL_TEST.md", "which_ground/SAND_DAY.md", "set_before/TEST_SHEET.md", "drill_bite/BITE_TEST.md"
+    p = "anchor_tests/pieces.py"
+    big = {n: find(p, rf"\b{n}=dict\([^)]*kg=([\d.]+)\)") for n in ("thick_stick", "long_screw", "wide_screw")}
+    plough = find(p, r"PL = dict\([^#]*?kg=([\d.]+)\)")
+    top = sorted({*big.values(), plough}, key=float)
+    small = find(g, r"Stop thin stick and drill both at ([\d.]+) kg")
+    nail = find(g, r"Without a nail stop at ([\d.]+) kg")
+    fork, rods = find(g, r"Pull level, 1 cm every 2 seconds\. Stop at ([\d.]+) kg"), find(g, r"Then you may pull to ([\d.]+) kg")
+    cart, scoop, flat = find(s, r"stop at ([\d.]+) kg for the cart, ([\d.]+) kg for the scoop [^,]*, ([\d.]+) kg for the flat plough")
+    short, long = find(k, r"Pull with ([\d.]+) kg at most, with the long point ([\d.]+) kg")
+    push = find(d, r"Never push harder than ([\d.]+) kg")
+    r = [("Drill by hand", f"push **{push} kg**, no pulling", "the sharp point in your other hand"),
+         ("Garden, thick stick, both big screws, plate, ploughs", f"**{' or '.join(top)} kg**", "**not small:** piece or cord flies, you fall backwards"),
+         ("Garden, thin stick and dart's drill", f"**{small} kg**, drill without a nail **{nail} kg**", "the piece snaps, a splinter"),
+         ("Garden, the two fork screws", f"**{fork} kg**, with steel rods **{rods} kg**", "the same"),
+         ("Ten centimetre screw", f"**{short} kg**, long point **{long} kg**", "the same, and hair or a finger at the turning screw"),
+         ("Sand, cart", f"**{cart} kg**", "**not small:** cord flies, you fall backwards"),
+         ("Sand, scoop and flat plough", f"scoop **{scoop} kg**, plough **{flat} kg**", "the scoop jumps out of the sand toward you"),
+         ("Kitchen table", "grams only", "salt in the eyes")]
+    if os.path.exists(os.path.join(N, "test_cart/BUILD_SHEET.md")):
+        r.insert(7, ("Printed cart", f"**{find('test_cart/BUILD_SHEET.md', r'Stop at ([0-9.]+) kg on the scale')} kg**", "it tips forward and the bottles fall"))
+    sheet = os.path.isdir(os.path.join(N, "winch_rescue"))
+    r.append(("Hand winch on a cart", "**read its own sheet**" if sheet else "**no sheet yet: do not do it**", "crank turns back, finger at the drum, tight line"))
+    return r
+
+
+def table():
+    return "\n".join([A, "<!-- widths 34 30 36 -->", "| Test | Stop at | What can hurt you most |", "|---|---|---|"] + ["| " + " | ".join(c) + " |" for c in rows()] + [B])
+
+
+def write(check=False):
+    f = os.path.join(HERE, "SMALL_TESTS_CARD.md")
+    t = open(f, encoding="utf-8").read()
+    n = t[:t.index(A)] + table() + t[t.index(B) + len(B):]
+    if check:
+        return n == t
+    if n != t:
+        open(f, "w", encoding="utf-8").write(n)
+    return True
+
+
+if __name__ == "__main__":
+    if not write("--check" in sys.argv):
+        sys.exit("SMALL_TESTS_CARD.md is older than the test sheets: run make_safety.py")

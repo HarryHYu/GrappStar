@@ -1,7 +1,7 @@
 // The dart on real ground: slopes, bumps, stones, furrows, walls, soft soil, slippery ground, weak leg motor, a pulling line.
 // Physics: Rapier (the engine and the solver settings of ../index.html simCore), 1 ms steps, contact shapes / masses / inertias from the CAD
 // (geometry.json). The brain is NOT a copy: it is the dart's real program (firmware/dart/kedge_dart/kedge_logic.h, unchanged, compiled to
-// fw/kedge_fw.wasm). It gets what the real one gets, every 5 ms: motor current, battery voltage, the BNO085's acceleration. It gives motor
+// fw/kedge_fw_v47.wasm and fw/kedge_fw_v48.wasm). It gets what the real one gets, every 5 ms: motor current, battery voltage, the BNO085's acceleration. It gives motor
 // directions back. So steps, limits, retries and tilt thresholds are the program's own.
 // Frame: y at right angles to the mean ground, x where the nose points at the start, z to the right. A slope is gravity leaning over:
 // phi = the way the nose points at the start, 0 uphill, 90 across, 180 downhill.

@@ -9,6 +9,7 @@
 <meta name="theme-color" content="#141210">
 <link rel="icon" href="media/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/edges.css">
 <link rel="stylesheet" href="css/site.css">
 <noscript><style>.film{display:block!important;margin:0!important}.film>.stick{display:none!important}.film .still{display:block!important;width:100%}.film .chaps>li{height:auto!important;padding:0!important}.film .cap{position:static!important;max-width:none!important;padding:26px 6vw 46px}.film [data-play]{display:none}</style></noscript>
 </head>
@@ -17,7 +18,7 @@
 <header class="bar">
   <a class="name" href="index.html" aria-current="page">GrappStar</a>
   <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
-  <nav id="nav" aria-label="Pages"><ul><li><a href="dart.html">Dart</a></li><li><a href="launcher.html">Launcher</a></li><li><a href="proof.html">Proof</a></li><li><a href="why.html">Why</a></li><li><a href="build.html">Build</a></li><li><a href="next.html">Next</a></li><li><a href="try.html">Try it</a></li></ul></nav>
+  <nav id="nav" aria-label="Pages"><ul><li><a href="dart.html">Dart</a></li><li><a href="launcher.html">Launcher</a></li><li><a href="films.html">Films</a></li><li><a href="proof.html">Proof</a></li><li><a href="why.html">Why</a></li><li><a href="build.html">Build</a></li><li><a href="next.html">Next</a></li><li><a href="try.html">Try it</a></li></ul></nav>
   <div class="tow" aria-hidden="true"></div>
 </header>
 <main id="main">
@@ -79,7 +80,7 @@
   <picture><source media="(max-width:640px)" srcset="media/photo-hero-tall.webp" width="1080" height="1920"><img src="media/photo-hero.webp" alt="The dart holds in dark, crumbly soil, both orange drills in the ground. A tight rope runs back to the blue launcher, far away and out of focus" width="1920" height="1080" loading="lazy"></picture>
   <div class="in"><h2>As long as a hand</h2>
     <p class="lead">160 mm, 255 g by the drawing. It flies, stands up, screws itself in, holds, lets go and comes home.</p>
-    <p style="margin-top:18px"><a class="go" href="dart.html">Look inside the dart</a></p></div>
+    <p style="margin-top:18px"><a class="go" href="dart.html">Look inside the dart</a> <a class="go" href="films.html" style="margin-left:26px">See the films</a></p></div>
   <p class="made">Rendered from the drawings, not a photograph</p>
 </section>
 
@@ -135,11 +136,11 @@
   <div class="hole" aria-hidden="true"></div>
   <div class="cols">
     <div class="small dim m"><p>State of 23 December 2026. No complete machine exists yet, nothing of this version has been fired, and no drill of it has been in soil. Hollow figures on this site are calculated, solid ones are real.</p><p>Pictures are rendered from the drawings. Built with the help of AI.</p></div>
-    <ul class="small"><li><a href="dart.html">Dart</a></li><li><a href="launcher.html">Launcher</a></li><li><a href="proof.html">Proof</a></li></ul>
+    <ul class="small"><li><a href="dart.html">Dart</a></li><li><a href="launcher.html">Launcher</a></li><li><a href="films.html">Films</a></li><li><a href="proof.html">Proof</a></li></ul>
     <ul class="small"><li><a href="why.html">Why</a></li><li><a href="build.html">Build</a></li><li><a href="next.html">Next</a></li><li><a href="try.html">Try it</a></li><li><a href="proof.html#made">How it was made</a></li></ul>
   </div>
 </footer>
-<script type="module" src="js/site.js"></script>
-<script type="module" src="js/home.js"></script>
+<script src="app/site.js" data-run="js/home.js" defer></script>
+
 </body>
 </html>

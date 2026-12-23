@@ -15,6 +15,11 @@ export const CHAPTERS = [
 ];
 const GZ = -173, V = (x, y, z) => new Vector3(x, y, z);
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), lerp = (a, b, k) => a + (b - a) * k;
+// Where the sun stands: on the side of the camera wherever a machine is shown, low behind the dart where it lies on the ground.
+// [until, turn round (0 = along the flight, 90 = towards the camera's side), height], degrees. It jumps only at hard cuts; between the first two shots it wanders with the camera.
+const SUN = { left: [149, 25.7, 0], front: [19.5, 25, 0], back: [-50.2, 21, 1] };                                   // the third: 1 = a warm sun behind things, 0 = a clearer one before them
+const SKY = [[.95, 'left'], [5, 'front'], [7, 'back'], [7.42, 'left'], [8.24, 'front'], [9, 'front']];
+const sunDir = ([az, el]) => { const a = az * Math.PI / 180, e = el * Math.PI / 180; return new Vector3(Math.cos(a) * Math.cos(e), Math.sin(e), Math.sin(a) * Math.cos(e)); };
 const ss = (a, b, x) => { x = clamp((x - a) / (b - a)); return x * x * (3 - 2 * x); };
 const s5 = (a, b, x) => { x = clamp((x - a) / (b - a)); return x * x * x * (x * (6 * x - 15) + 10); };
 // straight pieces with rounded corners: [[u, value], ...]
@@ -30,7 +35,6 @@ function course(k, u) {
 export class Film {
   constructor(stage) {
     this.stage = stage; const R = this.R = stage.rig, e = this.ev = stage.data.head.events;
-    this.sun = V(.60, .36, -.72).normalize();
     this.seat = { p: V(), q: new Quaternion() }; R.dartAt(0, this.seat.p, this.seat.q);
     this.fwd = V(-1, 0, 0).applyQuaternion(this.seat.q);
     const land = { p: V(), q: new Quaternion() }; R.dartAt(e.deploy0, land.p, land.q); this.rest = land;
@@ -97,8 +101,7 @@ export class Film {
   cut() {
     const r = this.restC, h = this.toW(this.hit.p);
     return [
-      { a: 0, b: 5.0, see: [[0, 'D', .92], [.70, 'D', .88], [1.05, 'D', .68], [1.25, 'DA', 1.05], [1.45, 'A', 1.2], [1.62, 'DR', 1], [1.90, 'D', .54], [2.14, 'D', .54], [2.42, 'A', 1.22], [2.84, 'A', 1.22], [3.05, 'GD', .95], [3.40, 'GD', .95], [3.60, 'GDR', .95],
-        [3.80, 'DR', .95], [4.02, 'D', .72], [4.35, 'D', .74], [4.70, 'D', .62], [5.00, 'D', .62]], k: [
+      { a: 0, b: 3.92, see: [[0, 'D', .92], [.70, 'D', .88], [1.05, 'D', .68], [1.25, 'DA', 1.05], [1.45, 'A', 1.2], [1.62, 'DR', 1], [1.90, 'D', .54], [2.14, 'D', .54], [2.42, 'A', 1.22], [2.84, 'A', 1.22], [3.05, 'GD', .95], [3.40, 'GD', .95], [3.60, 'GDR', .95], [3.80, 'DR', .95], [3.92, 'DR', .95]], k: [
         { s: 0.00, d: [.110, .038, .290], l: [.002, -.004, 0], fov: 27, blur: .011 },
         { s: 0.45, d: [-.080, .028, .300], l: [.004, 0, 0], fov: 27, blur: .011 },
         { s: 0.85, d: [-.150, .065, .370], l: [0, .0, 0], fov: 30, blur: .008 },
@@ -112,6 +115,10 @@ export class Film {
         { s: 3.40, b: [.12, .26, .36], bl: [.085, .240, -.14], fov: 30, blur: .006 },
         { s: 3.60, b: [.42, .40, .46], bl: [.17, .34, -.14], fov: 36, blur: .004 },
         { s: 3.80, b: [.56, .47, .52], bl: [.36, .45, -.14], fov: 38, blur: .004 },
+        { s: 3.92, b: [.58, .48, .54], bl: [.40, .47, -.14], fov: 39, blur: .004 },
+      ] },
+      { a: 3.92, b: 5.0, see: [[3.92, 'D', .72], [4.35, 'D', .74], [4.70, 'D', .62], [5.00, 'D', .62]], k: [
+        { s: 3.92, d: [-.10, -.02, .48], l: [.06, .025, 0], fov: 36, blur: .006 },
         { s: 4.05, d: [-.06, -.02, .46], l: [.05, .025, 0], fov: 36, blur: .006 },
         { s: 4.35, d: [.06, -.075, .40], l: [-.01, .010, 0], fov: 36, blur: .007 },
         { s: 4.70, d: [.22, -.09, .58], l: [-.13, .0, 0], fov: 40, blur: .004 },
@@ -153,9 +160,14 @@ export class Film {
     ];
   }
 
+  sunAt(s) {
+    const i = SKY.findIndex(q => s < q[0]), a = SUN[SKY[i < 0 ? SKY.length - 1 : i][1]]; if (s < .95 || s > 1.25) return sunDir(a);
+    const k = ss(.95, 1.25, s), l = SUN.left; return sunDir([lerp(l[0], SUN.front[0], k), lerp(l[1], SUN.front[1], k)]);
+  }
+  low(s) { const q = SKY.find(q => s < q[0]) || SKY[SKY.length - 1]; return SUN[q[1]][2]; }
   at(s, stage) {
     s = clamp(s, 0, 8.9999); const c = Math.floor(s), u = s - c, e = this.ev, R = this.R, clock = stage.stilling || stage.reduced ? 0 : stage.clock;
-    const f = { s, sun: this.sun, exposure: 1.32, fx: {}, dust: 0, dustL: .03, fade: 1, labels: [], gone: {}, cam: {} };
+    const f = { s, sun: this.sunAt(s), sunCol: this.low(s) ? null : [3.55, 2.72, 1.92], exposure: this.low(s) ? 1.32 : 1.08, bloom: this.low(s) ? .05 : .034, key: this.low(s) ? null : [-.62, .70, .45, .30], fx: {}, dust: 0, dustL: .03, fade: 1, labels: [], gone: {}, cam: {} };
     const t = f.t = this.T[c](u), pose = { t };
     if (c === 2) pose.smooth = 1.9 * ss(.02, .15, u) * (1 - ss(.80, .95, u));
     // ---- the dart before the film starts: it floats in the evening light, then slides into the half pipe
@@ -169,13 +181,13 @@ export class Film {
     R.pose(pose);
     if (s < 2) f.rope = this.slack(stage, s);
     // ---- the open side for the look at the gears
-    if (s > 2.24 && s < 3.80) f.open = ss(2.24, 2.52, s) * (1 - ss(3.62, 3.80, s));
-    if (s > 2.82 && s < 3.80) f.side = ss(2.82, 3.02, s) * (1 - ss(3.62, 3.80, s));                                                  // the motor side goes too: nothing stands before the gear with the gap
+    if (s > 2.24 && s < 3.92) f.open = ss(2.24, 2.52, s);                                                                           // shut again behind the hard cut to the flight, when nobody sees it
+    if (s > 2.78 && s < 3.92) f.side = ss(2.78, 3.0, s);                                                  // the motor side goes too: nothing stands before the gear with the gap
     if (s > 2.3 && s < 3.6) f.small = 'dart';
     if (c === 4) { const v = ss(.02, .22, u) * (1 - ss(.80, .98, u)); f.pan = [.085 * v, .012 * v]; }
     if (c === 8 && u > .24 && u < .5) f.pan = [.018, 0];
-    if (c === 0 || s < 1.2) { const w = Math.sin(clock * .42 + u * 4.2 - 1.2), k = 1 - ss(.95, 1.2, s); f.key = [-.62 * (1 - k) + 1.25 * w * k, .70 - .12 * k, .45 - .1 * k * w * w, .95 + .55 * k]; }                    // a light that runs along the dart
-    if (s > 4.8) { const k = ss(4.8, 5.02, s) * (1 - ss(7.0, 7.02, s)) + ss(7.40, 7.42, s) * (1 - ss(8.2, 8.3, s)); f.key = [lerp(-.62, -.50, k), lerp(.70, .62, k), lerp(.45, .72, k), lerp(.95, 2.3, k)]; f.keyCol = [lerp(.92, 1.08, k), lerp(.98, 1, k), lerp(1.08, .92, k)]; }  // the sun stands behind the dart: a white board in front throws light back
+    if (c === 0 || s < 1.2) { const w = Math.sin(clock * .42 + u * 4.2 - 1.2), k = 1 - ss(.95, 1.2, s); f.key = [-.62 * (1 - k) + 1.25 * w * k, .70 - .12 * k, .45 - .1 * k * w * w, .30 + .45 * k]; }                    // a light that runs along the dart
+    if (s >= 5 && s < 7) { const k = 1; f.key = [lerp(-.62, -.50, k), lerp(.70, .62, k), lerp(.45, .72, k), lerp(.95, 2.3, k)]; f.keyCol = [lerp(.92, 1.08, k), lerp(.98, 1, k), lerp(1.08, .92, k)]; }  // the sun stands behind the dart: a white board in front throws light back
     this.camera(f, s);
     // ---- what happens on the ground
     const h = this.toW(this.hit.p), r = this.restC;

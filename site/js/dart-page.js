@@ -1,7 +1,7 @@
 // The dart's page: the close-up, the way of the pull through the dart, and how it stands up.
 import DART from './shapes-dart.js';
 import LANDINGS from './data-landings.js';
-import { $, $$, calm, clamp, dartSVG } from './site.js';
+import { $, $$, calm, clamp, smooth, dartSVG } from './site.js';
 import { bench } from './bench.js';
 import { holds } from './holds.js';
 
@@ -52,21 +52,54 @@ bench($('.bench'), 'dart');
   draw();
 }
 
-// ---------- how it stands up: 80 simulated landings, each at the angle it came to rest, further out = slower
+// ---------- how it stands up: 80 simulated landings, each at the angle it came to rest, further out = slower.
+// The dart in the middle, seen end on, lies the way it landed and does the push of the leg, about four times as fast as calculated.
 {
   const small = matchMedia('(max-width:640px)').matches ? 13 : 8.5;
-  const svg = $('.stand svg'), tip = $('.stand .say'), R = t => 26 + t * 7.2, idle = tip.textContent;
+  const svg = $('.stand svg'), tip = $('.stand .say'), R = t => 26 + t * 7.2;
   const at = (roll, t) => { const a = (roll + 90) * Math.PI / 180; return [Math.cos(a) * R(t), Math.sin(a) * R(t)]; };
   svg.innerHTML = [5, 10, 15].map(t => `<circle r="${R(t)}" fill="none" stroke="currentColor" stroke-opacity=".35"/><text x="${R(t) * .7071 + 3}" y="${-R(t) * .7071 - 3}" font-size="${small - 1}">${t} s</text>`).join('')
-    + `<g><rect x="-13" y="-8.600" width="26" height="17.200" rx="3" fill="currentColor"/><rect x="-9" y="-10.500" width="18" height="3" rx="1.500" fill="var(--mark)"/><path d="M-16-4h3v7h-3zM13-4h3v7h-3z" fill="currentColor"/></g>`
+    + `<path d="M-33 21.500H33" stroke="currentColor" stroke-width="1.500" stroke-linecap="round"/><g data-dart><path data-leg stroke="var(--mark)" stroke-width="4" stroke-linecap="round"/><rect x="-15" y="-10" width="30" height="20" rx="4" fill="currentColor"/><circle cx="-16" r="5.500" fill="var(--mark)"/><circle cx="16" r="5.500" fill="var(--mark)"/><rect x="-7" y="-12" width="14" height="3.500" rx="1.700" fill="currentColor"/></g>`
     + LANDINGS.map(([roll, t], i) => { const [x, y] = at(roll, t); return `<circle data-i="${i}" cx="${x}" cy="${y}" r="2.900" fill="none" stroke="currentColor" stroke-width="1.500"/>`; }).join('')
     + `<text y="${163 + small * .6}" font-size="${small}" text-anchor="middle">landed on its belly</text><text y="${small > 9 ? -164 : -162}" font-size="${small}" text-anchor="middle">landed on its back</text>`;
-  svg.addEventListener('pointermove', e => {
+  const dart = $('[data-dart]', svg), leg = $('[data-leg]', svg), marks = $$('[data-i]', svg);
+  // roll in degrees, out: how far the leg stands out of the back, in drawing units. The lowest point always touches the ground line.
+  const lie = (roll, out) => {
+    const c = Math.cos(roll * Math.PI / 180), n = Math.abs(Math.sin(roll * Math.PI / 180));
+    const low = Math.max(21.5 * n, 10 * Math.abs(c) + 5 * n, out > .5 ? -(12 + out) * c : 0);
+    dart.setAttribute('transform', `translate(0 ${(20.7 - low).toFixed(2)}) rotate(${roll.toFixed(1)})`);
+    leg.setAttribute('d', out > .5 ? `M0 -10V${(-12 - out).toFixed(1)}` : '');
+  };
+  let run = 0, now = -1;
+  const show = i => {
+    if (i === now) return;
+    now = i;
+    cancelAnimationFrame(run);
+    const [roll, t] = LANDINGS[i], back = Math.abs(roll) > 60, len = t * 250, t0 = performance.now();
+    marks.forEach((m, k) => { m.classList.toggle('now', k === i); });
+    tip.textContent = `Came to rest ${Math.abs(roll)} degrees from belly down, upright after ${t} seconds.`;
+    if (calm) return lie(roll, back ? 16 : 0);
+    const step = n => {
+      const k = clamp((n - t0) / len), out = back ? 20 * smooth(k, .12, .5) * (1 - smooth(k, .86, 1)) : 0;
+      lie(roll * (1 - smooth(k, back ? .42 : .25, back ? .84 : .7)), out);
+      if (k < 1) run = requestAnimationFrame(step);
+    };
+    run = requestAnimationFrame(step);
+  };
+  const near = e => {
     const p = svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY;
     const q = p.matrixTransform(svg.getScreenCTM().inverse());
-    let best = 9, hit = null;
-    for (const l of LANDINGS) { const [x, y] = at(l[0], l[1]), d = Math.hypot(x - q.x, y - q.y); if (d < best) { best = d; hit = l; } }
-    tip.textContent = hit ? `Came to rest ${Math.abs(hit[0])} degrees from belly down, upright after ${hit[1]} seconds.` : idle;
-  });
-  svg.addEventListener('pointerleave', () => { tip.textContent = idle; });
+    let best = e.type === 'pointerdown' ? 16 : 9, hit = -1;
+    LANDINGS.forEach((l, i) => { const [x, y] = at(l[0], l[1]), d = Math.hypot(x - q.x, y - q.y); if (d < best) { best = d; hit = i; } });
+    if (hit < 0) return;
+    if (e.type === 'pointerdown') now = -1;
+    show(hit);
+  };
+  svg.addEventListener('pointermove', near);
+  svg.addEventListener('pointerdown', near);
+  // by button, one after the other, the slow ones on the back first
+  const order = LANDINGS.map((l, i) => i).sort((a, b) => (Math.abs(LANDINGS[b][0]) > 120) - (Math.abs(LANDINGS[a][0]) > 120));
+  let next = 0;
+  $('.stand .again').addEventListener('click', () => show(order[next++ % order.length]));
+  lie(0, 0);
 }

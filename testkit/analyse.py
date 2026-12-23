@@ -28,6 +28,7 @@ import math
 import os
 import re
 import sys
+import zlib
 from statistics import NormalDist, median_high, median_low
 
 import numpy as np
@@ -48,7 +49,7 @@ MODEL = dict(
     sled_kg=0.1473, drum_kg=0.02934, line_n=0.423, spring_kg=0.0530, mu=0.30, dart_kg=0.2547,    # base/physics/d51.py hand_check, stroke_load
     couple_m={1: 0.058, 2: 0.011, 3: 0.03267},                      # base/physics/d51.py: spring line below the dart's axis
     release_x_m=0.0760, deck_edge_m=0.0534,                          # middle of the dart when it leaves, against the main shaft; front edge of the deck
-    speed={1: 3.85, 2: 6.07, 3: 7.28},                              # base/out/d51/physics/d51_physics.json (rope on)
+    speed={1: 3.82, 2: 6.03, 3: 7.24},                              # base/out/d51/physics/d51_physics.json (rope on). Corrected on 24 December 2026 after a new soft stop in the launcher, before any shot (was 3.85, 6.07, 7.28)
     range_rope={1: 1.6, 2: 3.4, 3: 4.7}, range_free={1: 1.8, 2: 3.9, 3: 5.4},      # base/spec/D51.md section 3, from the floor
     winch_n_a=16.6, winch_off_n=-1.5, winch_cm_s=(5.1, 6.9),        # base/spec/D51.md section 4, d51_physics.json
     right_s=(8.8, 17.8), dart_g=255.0)
@@ -66,16 +67,6 @@ CLEAR, MAIN = 0.05, ("loam_settled", "low rope", "plough", 1)        # below thi
 ANCHOR = dict(dart="dart", plough="printed plough", plain="plain anchor")
 THUMB = dict(fist="under 12 kPa", thumb_easy="12 to 25 kPa", thumb_push="25 to 50 kPa", thumb_dent="50 to 100 kPa", nail="100 to 200 kPa", hard="over 200 kPa",
              loose="loose, does not stick")                         # usual field words for soils that stick (soft, firm, stiff clay); rough
-
-
-def load_model():
-    """The speeds straight from the launcher's physics file, when it is there."""
-    try:
-        d = json.load(open(os.path.join(ROOT, "base", "out", "d51", "physics", "d51_physics.json"), encoding="utf-8"))
-        MODEL["speed"] = {1: d["one_spring"]["at_34"]["v_muzzle"], 2: d["two_springs"]["at_34"]["v_muzzle"], 3: d["at_34"]["v_muzzle"]}
-    except (OSError, KeyError, ValueError):
-        pass
-    return MODEL
 
 
 # ================================================================================================ sums
@@ -263,6 +254,8 @@ def weibull(x, held, boot=2000, seed=1):
     h = y > lim
     y = np.minimum(y, lim)
     ok = ((~h).sum(1) >= 2)
+    if ok.sum() < boot / 10:                                            # one pull that broke at a low force hides nearly every other one: no honest bound
+        return None
     kb, sb = fit(y[ok], h[ok])
     b = sb * (-math.log(0.9)) ** (1 / kb)
     low = b10 * math.exp(-float(np.quantile(kb * np.log(b / b10), 0.95)) / k)       # this ratio does not depend on the true shape and scale
@@ -272,6 +265,13 @@ def weibull(x, held, boot=2000, seed=1):
 # ================================================================================================ reading
 def schema():
     return json.load(open(os.path.join(HERE, "schema.json"), encoding="utf-8"))
+
+
+def check_code(rows):
+    """The same code that enter.html shows under its results: CRC-32 over all filled cells. One changed number gives another code."""
+    l = [t + "|" + "|".join(f"{k}={r[k]}" for k in sorted(r) if r[k] not in ("", None)) for t, rs in rows.items() for r in rs]
+    h = f"{zlib.crc32(chr(10).join(sorted(l, key=lambda x: x.encode('utf-16-be', 'surrogatepass'))).encode('utf-8', 'replace')):08X}"
+    return h[:4] + " " + h[4:]
 
 
 def number(s):
@@ -304,6 +304,8 @@ def read_all(folder):
             except (ValueError, KeyError, AssertionError, TypeError):
                 notes.append(f"{name}: not a file of enter.html, not read.")
                 continue
+            if d.get("check") and d["check"] != check_code(d["rows"]):
+                notes.append(f"{name}: the check code in the file is {d['check']}, but these numbers give {check_code(d['rows'])}. Somebody changed the file after it was copied.")
             for t, rs in d["rows"].items():
                 raw.setdefault(t, []).extend((name, i + 1, {k: str(v) for k, v in r.items()}) for i, r in enumerate(rs))
     out, made_up = {}, False
@@ -364,6 +366,8 @@ def read_all(folder):
             if bad:
                 notes.append(f"{where}: NOT USED, " + "; ".join(bad) + ".")
                 continue
+            if q.get("changed"):
+                notes.append(f"{where}: put right after it was saved, {q['changed']}.")
             if q["left_out"] == "yes" and not q.get("why_left_out"):
                 notes.append(f"{where}: left out without a reason. A reader will ask why.")
             good.append(q)
@@ -1263,7 +1267,6 @@ def figures(R, out, made_up):
 
 
 def analyse(folder):
-    load_model()
     rows, notes, made_up = read_all(folder)
     t0 = do_t0(rows["T0"])
     t5, t9 = do_t5(rows["T5"], t0), do_t9(rows["T9"], t0)

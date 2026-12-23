@@ -11,4 +11,4 @@ print("largest jump between two steps:", max(abs(a-b) for a, b in zip(need, need
 u = math.atan2(4.4, 3.3); up = math.cos(u)*31.5; back = math.sin(u)*3.5
 for mu in (.2, .3, .5): print(f"   push on the ramp, rubbing {mu}: lifts with {31.5*(math.cos(u)-mu*math.sin(u)) - 3.5*(math.sin(u)+mu*math.cos(u)):.1f} mm of lever (plus = opens)")
 print("holds after the repair: sled stops after", next(d for d in np.arange(0, 9, .25) if (sl.translate((float(d), 0, 0)) ^ h2).volume() > .5), "mm")
-F = 34.2; print("nose, 34 N on the lower 2.5 mm:", round(6*F*2/(8.3*3.5**2), 1), "MPa of 40")
+F = F_SP; print(f"nose, {F:.0f} N on the lower 2.5 mm:", round(6*F*2/(8.3*3.5**2), 1), "MPa of 40")

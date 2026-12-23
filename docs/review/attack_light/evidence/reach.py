@@ -1,7 +1,7 @@
 """Screws: can a 3 mm hex key / 6 mm driver get to the head in the building order? Bodies already there at that step, rail frame. Straight room behind the head and swing of an L key (short arm 20 in the head, long arm 63)."""
 from lib import *
-XJ = 203.; LEG = 394.; FOOT = -39.; PX = 438.; STOP = 355.; WX, WZ0 = 455., 28.
-R = dict(rail_rear=S("rail_rear"), rail_front=S("rail_front"), splice=S("splice")+S("splice", True), sled=S("sled").translate((241, 0, 0)), pusher=S("pusher").translate((241, 0, 0)), block=S("hook_block"),
+XJ = 203.; LEG = 394.-D; FOOT = -39.; PX = 438.; STOP = 355.-D; WX, WZ0 = 455.-D*math.cos(T), 28.
+R = dict(rail_rear=S("rail_rear"), rail_front=S("rail_front"), splice=S("splice")+S("splice", True), sled=S("sled").translate((STROKE, 0, 0)), pusher=S("pusher").translate((STROKE, 0, 0)), block=S("hook_block"),
          hooks=S("hook")+S("hook", True), rings=S("bumper_TPU")+S("bumper_TPU", True), pin=S("spring_pin"), foot=to_rail(S("rear_foot")), leg=to_rail(S("front_leg")))
 win = lambda n: to_rail(S(n).translate((WX, 0, WZ0)))
 for n in ("winch_box", "winch_cheek", "drum", "crank", "pawl", "line_tray"): R[n] = win(n)
@@ -21,13 +21,13 @@ def test(nm, p, d, there):
 tl = lambda q: tuple(np.array(to_rail(Manifold.cube((.002, .002, .002)).translate(tuple(np.array(q)-.001))).bounding_box()[:3]))
 up = np.array(tl((0, 0, 1)))-np.array(tl((0, 0, 0))); right = (0, -1, 0); fwd = np.array(tl((1, 0, 0)))-np.array(tl((0, 0, 0)))
 rail = ["rail_rear"]; both = rail+["rail_front"]
-for y in (-8.5, 8.5): test(f"pusher on sled x {6 if y<0 else 16}", (241+(6 if y < 0 else 16), 0, 12.5), (0, 0, 1), ["sled", "pusher"])
+for y in (-8.5, 8.5): test(f"pusher on sled x {6 if y<0 else 16}", (STROKE+(6 if y < 0 else 16), 0, 12.5), (0, 0, 1), ["sled", "pusher"])
 for x in (-28, -11): test(f"hook block on rail, x {x}", (x, -3.8, 3), (0, 0, 1), rail+["block"]); test("   the same with the hooks on", (x, -3.8, 3), (0, 0, 1), rail+["block", "hooks"])
 for k in (1, -1): test(f"pin screw of a hook, y {k*25}", (-20, k*25, 6.5), (0, k, 0), rail+["block", "hooks"])
 for x in (179, 195, 211, 227): test(f"joint x {x}, sled at the joint", (x, -18.7, -16), (0, -1, 0), both+["splice"]);
 R["sledj"] = S("sled").translate((158, 0, 0)); test("joint x 195, sled over it", (195, -18.7, -16), (0, -1, 0), both+["splice", "sledj"])
-test("soft ring, from the front", (359, -27, -11), (1, 0, 0), both+["rings"]); test("   the same, front leg on", (359, -27, -11), (1, 0, 0), both+["rings", "leg"])
-test("spring pin", (442, 27.2, -19.2), (0, 1, 0), both+["pin"]); test("   the same, all standing", (442, 27.2, -19.2), (0, 1, 0), both+["pin", "leg", "winch_box", "line_tray", "deck"])
+test("soft ring, from the front", (359-D, -27, -11), (1, 0, 0), both+["rings"]); test("   the same, front leg on", (359-D, -27, -11), (1, 0, 0), both+["rings", "leg"])
+test("spring pin", (442-D, 27.2, -19.2), (0, 1, 0), both+["pin"]); test("   the same, all standing", (442-D, 27.2, -19.2), (0, 1, 0), both+["pin", "leg", "winch_box", "line_tray", "deck"])
 A = both+["block", "hooks", "splice", "rings", "pin", "foot", "leg", "sled", "pusher", "deck"]
 test("rail on rear foot", (FOOT, -20, 0), (0, 0, 1), A); test("rail on front leg", (LEG, -20, 0), (0, 0, 1), A)
 c = deck_xyz(FOOT, 0, 0)

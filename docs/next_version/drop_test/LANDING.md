@@ -26,6 +26,7 @@
 - **Speed hardly counts, energy does.** A hammer probe dropped from 20, 40 and 60 cm needed 3.62, 3.72 and 3.84 J for each cm in the same pasture, no real difference (MEASURED [1]). I add 12 % for each factor 10 in speed (5 to 20 %, a guess).
 - **Rubbing on the sides:** 2.5 % of the hardness on every bit of side (1 to 5 %, a guess). For thin long spikes that is a big part.
 - **Check in sand:** a printed dart with a wooden spike went 110 and 160 mm deep in two sands from 1.5 m. From 3.7 m it went about 1.3 to 1.8 times as deep (MEASURED [2], partly read off a figure). My sum says 1.4 times. Its weight is not given, so only this ratio can be checked.
+- **A second sum:** team C wrote its own program for its scoop with the same energy rule (`anchor_c/landing.py`). It also finds that the landing gets the nose in: 36 mm in settled loam and 25 mm under a lawn with 1.5 J in the soil (calculated, softer ground assumed than here).
 - **Lighter anchors** with 2.5 J (130 g): 10 mm spike 39 mm in settled soil, 28 mm under grass.
 
 **When it goes wrong.** *Glancing off:* the points have half angles of 15 to 30 degrees, so at 40 degrees and more they bite. That is a rule of thumb; roots, a dry crust and stones can still throw it off. *Turning while it enters:* by my rough sum under 1 degree in 3 ms. *It does not arrive point first:* then most of this page is void. It needs a tail. *Falling over afterwards* at 45 degrees: the weight pushes with 1.8 N. Settled soil can take 4 N, a dug bed 1.6, dry sand 0.4. So in loose ground it tips.

@@ -4,6 +4,8 @@ H = os.path.dirname(os.path.abspath(__file__)); T = json.load(open(H + "/hammer.
 N = [("8 mm", "spike 8 mm"), ("10 mm", "spike 10 mm"), ("14 mm", "spike 14 mm"), ("10 mm, barbs", "spike 10 mm, small barbs"), ("blade", "blade 26 x 4.4 mm")]; G = ["dug bed, 0.4 MPa", "settled soil, 1.0 MPa", "under grass, 1.7 MPa", "damp sand"]
 c = lambda g, n, k, u: (lambda v: "**%.0f** (%.0f to %.0f)" % (v[1] * u, v[0] * u, v[2] * u) if round(v[0] * u) != round(v[2] * u) else "**%.0f**" % (v[1] * u))(T[g][n][k])
 def tab(k, u): return "| | Dug bed | Settled soil | Under grass | Damp sand |\n|---|---|---|---|---|\n" + "\n".join(f"| {a} | " + " | ".join(c(g, n, k, u) for g in G) + " |" for a, n in N)
+import hardness as hd
+HARD = " | ".join("%.1f (%.1f to %.1f)" % (hd.hardness(m), hd.hardness(m, .75, rate=.2, side=.05), hd.hardness(m, .95, rate=.05, side=.01)) for m in range(30, 81, 10))
 MD = f"""# Drop test: does the landing drive a spike in, and does it hold?
 
 **One adult and one student, one afternoon.** A thrown dart lands with 6.6 J. A fall from 2.65 m gives the same speed. So the landing can be tested without any launcher. Everything below is calculated, nothing was tried.
@@ -73,6 +75,16 @@ I count on 85 % of the energy arriving (strings and cord brake a little, a guess
 - **The hammer is dead** if the 10 mm spike goes in less than 30 mm (middle of 5 upright drops). I predict {T[G[1]]['spike 10 mm']['depth 90'][1] * 1e3:.0f} mm.
 - **The spike as an anchor on its own is dead** if on the bank the better one of blade and barbs holds less than 15 N, 1.5 kg (middle of 5). I predict {T[G[1]]['spike 10 mm, small barbs']['hold 135'][1]:.0f} N, so I expect this one to die. Over 30 N I was badly wrong, and the idea is worth a dart.
 - **PLA is out** if 2 of the 35 drops in stone-free soil break a spike.
+
+## 6. A gift for all three anchors: how hard is the ground?
+
+Hardness is the weakest number in every sum we have. The depth of the **10 mm spike, upright, in garden soil** gives it back (255 g from 2.65 m, or 451 g from 1.5 m; not for sand):
+
+| Depth, mm | 30 | 40 | 50 | 60 | 70 | 80 |
+|---|---|---|---|---|---|---|
+| Hardness, MPa | {HARD} |
+
+In brackets: what my guesses about speed, rubbing and lost energy leave open. The rod of the nail test (T7) measures hardness directly. **Do both on the same spots:** if they disagree, believe the rod and correct this table (`hardness.py`).
 
 5 pulls show big differences only. Blade against barbs will stay open if they are closer than about half.
 """

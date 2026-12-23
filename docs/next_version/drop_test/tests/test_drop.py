@@ -16,3 +16,6 @@ def test_numbers_in_the_sheet():
     T = json.load(open(os.path.join(D, "..", "hammer.json")))["test"][g]; assert 55 < 1e3 * T["spike 10 mm"]["depth 90"][1] < 70 and 9 < T["blade 26 x 4.4 mm"]["hold 135"][1] < 14
 def test_plate():
     c = json.load(open(os.path.join(D, "..", "checks.json"))); assert c["slicer"]["time"].startswith("2h") and not c["slicer"]["supports"] and all(p["closed"] and p["bodies"] == 1 and p["starts_in_the_air"] == 0 for p in c["parts"].values())
+def test_hardness_comes_back():
+    import hardness as hd
+    for q in (.8, 1.4, 2.5): assert hd.hardness(1e3 * h.depth(g, q, S["spike 10 mm"], .85 * h.M * h.G * h.H, h.M)) == pytest.approx(q, rel=.04)

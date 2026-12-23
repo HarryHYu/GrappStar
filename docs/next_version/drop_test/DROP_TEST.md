@@ -88,4 +88,14 @@ I count on 85 % of the energy arriving (strings and cord brake a little, a guess
 - **The spike as an anchor on its own is dead** if on the bank the better one of blade and barbs holds less than 15 N, 1.5 kg (middle of 5). I predict 13 N, so I expect this one to die. Over 30 N I was badly wrong, and the idea is worth a dart.
 - **PLA is out** if 2 of the 35 drops in stone-free soil break a spike.
 
+## 6. A gift for all three anchors: how hard is the ground?
+
+Hardness is the weakest number in every sum we have. The depth of the **10 mm spike, upright, in garden soil** gives it back (255 g from 2.65 m, or 451 g from 1.5 m; not for sand):
+
+| Depth, mm | 30 | 40 | 50 | 60 | 70 | 80 |
+|---|---|---|---|---|---|---|
+| Hardness, MPa | 3.2 (2.2 to 4.6) | 2.0 (1.3 to 2.9) | 1.4 (0.9 to 2.0) | 1.0 (0.6 to 1.5) | 0.8 (0.5 to 1.2) | 0.6 (0.4 to 1.0) |
+
+In brackets: what my guesses about speed, rubbing and lost energy leave open. The rod of the nail test (T7) measures hardness directly. **Do both on the same spots:** if they disagree, believe the rod and correct this table (`hardness.py`).
+
 5 pulls show big differences only. Blade against barbs will stay open if they are closer than about half.

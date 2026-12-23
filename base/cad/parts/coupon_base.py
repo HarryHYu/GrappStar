@@ -109,7 +109,7 @@ def screw_strap_solid():
     """Strap with two countersunk screw places (8 thick, head 5 deep) and the square hole for the lug."""
     b = prim.extrude(_rr(56.0, 18.0, 3.0), T)
     for x in (-20.0, 20.0):
-        b = b - FF.m3_counterbore(T + 1.0, head_depth=5.0).translate((x, 0, T))
+        b = b - FF.m3_counterbore(T + 1.0, head_depth=5.0, head_d=fits.M3_HEAD_WIDE_D).translate((x, 0, T))
     return prim.tidy(b - _diamond(12.0 + 2 * fits.SLIDE, T + 2).translate((0, 0, -1)))
 
 

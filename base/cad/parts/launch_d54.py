@@ -731,7 +731,7 @@ def gear_stub_solid(P):
          prim.cyl(13.0, SPR2_Y[0] - 0.2 + Y1W + 0.3, z=-Y1W - 0.3), prim.cyl(r0, ze - SPR2_Y[0] + 1.0, z=SPR2_Y[0] - 1.0),
          _inner_rib(SPR2_Y[0] - 1.0, SPR2_Y[1] - 0.4, 5.0)]
     b = prim.union(s) - prim.chamfer_ring(r0, 10.0, 1.2, z=ze - 10.0)
-    return prim.tidy(prim.diff(b, [prim.place(FF.m3_counterbore(5.0, head_depth=1.0), tf.mul(tf.T(sx * STUB_SCR_R, 0, -YP - 4.0), tf.Rx(180))) for sx in (1, -1)]))
+    return prim.tidy(prim.diff(b, [prim.place(FF.m3_counterbore(5.0, head_depth=1.0, head_d=fits.M3_HEAD_WIDE_D), tf.mul(tf.T(sx * STUB_SCR_R, 0, -YP - 4.0), tf.Rx(180))) for sx in (1, -1)]))
 
 
 def spacer_solid(which):
@@ -820,7 +820,7 @@ def sled_solid(P):
     cut.append(B(TONGUE_S[0] - f, TONGUE_S[1] + f, -TONGUE_Y - f, TONGUE_Y + f, w0 - 1, w1 + 1))
     for sc in YK_SCR_S:
         for sy in (1, -1):
-            cut.append(bolt("bore", (sc, sy * YK_SCR_Y, w0), (0, 0, -1), depth=9.0, head_depth=3.7, horizontal=True, extra=3.0))          # extra: an edge of the sled stood 0.3 into the head's way
+            cut.append(bolt("bore", (sc, sy * YK_SCR_Y, w0), (0, 0, -1), depth=9.0, head_depth=3.7, horizontal=True, extra=3.0, head_d=fits.M3_HEAD_WIDE_D))          # extra: an edge of the sled stood 0.3 into the head's way
     x_ = YK_SCR_S[0] + 7.0                              # the upper strip (as printed) starts from the lattice at 45 deg
     cut.append(ext_u([(yi - 1.0, wt - 0.01), (yi + 0.01, wt - 0.01), (yi + 2.0, wt + 2.0), (yi + 2.0, w1 + 1.0), (yi - 1.0, w1 + 1.0)], x_, YK_SCR_S[1] - 6.5))
     cut.append(ext_u([(yi - 1.0, wt - 0.01), (yi + 0.01, wt - 0.01), (yi + 2.0, wt + 2.0), (yi + 2.0, w1 + 1.0), (yi - 1.0, w1 + 1.0)], YK_SCR_S[1] + 6.5, s1 - 8.0))
@@ -1364,7 +1364,7 @@ def crank_solid(P=None):
     rc = af / math.sqrt(3)
     c = c + prim.cyl(11.0, 72.0, x=r) + prim.cyl(11.0, 3.0, x=r, z=72.0 - 0.01, r2=8.0)
     c = c - _LA()._hex_prism(af, -1.0, CRANK_T + 1.0) - prim.cyl(rc + 0.8, 0.81, z=-0.01, r2=rc + 0.05) - prim.cyl(4.0, 90.0, x=r, z=3.0)
-    return c - prim.place(FF.m3_counterbore(14.0, head_depth=20.0 - af / 2 - 3.0, horizontal=True), tf.mul(tf.T(0, 20.0, CRANK_PIN_Z), _z_to((0, 1, 0))))
+    return c - prim.place(FF.m3_counterbore(14.0, head_depth=20.0 - af / 2 - 3.0, head_d=fits.M3_HEAD_WIDE_D, horizontal=True), tf.mul(tf.T(0, 20.0, CRANK_PIN_Z), _z_to((0, 1, 0))))
 
 
 def crank_ext_solid(P=None):
@@ -1378,7 +1378,7 @@ def crank_ext_solid(P=None):
     b = prim.cyl(14.5, CRANK_Y - z0, z=z0) + LA._hex_prism(af, CRANK_Y - 1.0, CRANK_Y + CRANK_T)
     b = b - LA._hex_prism(ai, z0 - 1.0, zc) - (LA._hex_prism(ai, zc - 0.01, zc + 12.0) ^ prim.cyl(rc + 0.05, rc - 2.0, z=zc - 0.02, r2=2.0).rotate((0, 0, 1.3)))
     b = b - prim.cyl(rc + 0.8, 0.81, z=z0 - 0.01, r2=rc + 0.05).rotate((0, 0, 1.3)) - prim.chamfer_ring(af / 2 + 0.95, CRANK_T, 1.0, z=CRANK_Y).rotate((0, 0, 1.3))
-    b = b - prim.place(FF.m3_counterbore(8.0, head_depth=14.5 - ai / 2 - 3.0, horizontal=True), tf.mul(tf.T(0, 14.5, HAND_SCR_Y), _z_to((0, 1, 0))))
+    b = b - prim.place(FF.m3_counterbore(8.0, head_depth=14.5 - ai / 2 - 3.0, head_d=fits.M3_HEAD_WIDE_D, horizontal=True), tf.mul(tf.T(0, 14.5, HAND_SCR_Y), _z_to((0, 1, 0))))
     return b - prim.cylY((fits.M3_TAP_D + fits.HOLE_HORIZ_EXTRA) / 2, -30.0, 30.0, x=0.0, z=CRANK_Y + CRANK_PIN_Z)
 
 

@@ -98,7 +98,7 @@ def test_table_in_the_guide_is_the_prediction():
     import make_guide as M; t = open(K + "/GARDEN_PULL_TEST.md").read(); assert M.table() in t
 def test_files_are_whole_for_strict_programs():
     import glob, pieces as Q
-    F = glob.glob(K + "/stl/*.stl") + glob.glob(K + "/*.3mf"); assert len(F) == 13
+    F = glob.glob(K + "/stl/*.stl") + glob.glob(K + "/*.3mf"); assert len(F) == 11
     for f in F: assert Q.bad_edges(f) == 0, f
 def test_solid_print():
     c = json.load(open(K + "/checks.json"))

@@ -133,13 +133,13 @@ Luggage scale with a hold function, phone, 3 m of strong cord that does not stre
 
 <div class="pb"></div>
 
-## 9. One more hour: the two fork screws
+## 9. One more hour: the two fork screws (waits)
 
 **Why:** one idea for the next dart is a fork of two long screws that pull themselves into the ground. Holding is not its problem, getting in is. This test can end the idea cheaply. Do it in **settled soil**.
 
 **You need nothing special.** Steps 1 and 2 decide whether the idea lives. Step 3 is only a first look: with plain plastic screws you stop at 1.5 kg.
 
-**Print:** LONG_SCREW_TEST_plate_PLA.3mf, a second small plate. About **2.2 hours and 36 g**, full, brim 8 mm: every setting is inside, choose Open as project. **Risky print, not now:** they stand 19 cm high on a thin core. A nozzle that pushes with 3 N moves the top by about 10 mm (calculated), so the last third may come out crooked or break off. If you try it all the same: stay near for the last hour, and take them off by the head, not by the point.
+**This test waits. There is nothing to print for it now.** The first drawing stood 19 cm high on a thin core: a nozzle that pushes with 3 N moves the top by about 10 mm (calculated), so it would come out crooked or break off. New screws that print lying down have to be drawn first. Start only when somebody writes in the chat: the new screws are there.
 
 <img src="img/long_screws.png" width="560" alt="The right and the left long screw with depth marks">
 

@@ -27,6 +27,10 @@ def words():
     r = json.load(open(os.path.join(ROOT, "base/print_sets/ready/ready.json"), encoding="utf-8"))[PLATE + ".3mf"]
     m = 5 * round(r["time_h"] * 12)
     t, g = f"{m // 60} h {m % 60:02d}", f"{r['grams']:.0f} g"
+    count = "zero one two three four five six seven eight nine ten eleven twelve".split()[r["parts"]]
+    nx = json.load(open(os.path.join(ROOT, "docs/next_version/faster_print/print_these_next/list.json"), encoding="utf-8"))["plates"][0]          # the garden plate as the real program slices it
+    assert nx["source"] == GARDEN, nx
+    gt, gg = (f"{nx['minutes'] // 60} h {5 * round(nx['minutes'] % 60 / 5):02d}" if nx["minutes"] % 60 < 58 else f"{nx['minutes'] // 60 + 1} h"), f"{nx['grams']:.0f} g"
     for f in (CARD, GARDEN, BITE, f"base/print_sets/ready/{PLATE}.3mf"):
         assert os.path.exists(os.path.join(ROOT, f)), f
     g_md = open(os.path.join(ROOT, GARDEN_MD), encoding="utf-8").read()                    # settings, time and weight as the guide of the garden test says them
@@ -40,9 +44,9 @@ def words():
                ["Take one printed drill of the dart, a ruler, a phone. No motor.",
                 "Point on the ground, drill leaning about 45 degrees. Push a little (150 g, learn it on the kitchen scale) and turn slowly, up to 40 turns (two dents: right, one dent: left). Film it with the ruler beside it. **Past 2 cm and still going: yes.** Never push harder than 1 kg.",
                 f"The sheet with the table: `{BITE}`"]),
-              ("Print the garden plate", ("garden_pieces.png", "The nine pieces for the garden test"),
-               [f"File: `{GARDEN}`", "Drag it into Bambu Studio and choose **Open as project**. All settings are inside: turn nothing, change nothing. Check: plain PLA, inside 100 %. Print.",
-                "About 5.5 hours and 210 g. (15 % grid also works: 4.0 hours, 132 g.)"]),
+              ("Print the garden plate", ("garden_pieces.png", "The eight pieces for the garden test"),
+               [f"File: `{GARDEN}`", "Drag it into Bambu Studio, **Open as project**, change nothing, slice, print. Every setting is inside (plain PLA, layers 0.28 mm, 4 walls, inside 100 %, brim 5 mm, no supports).",
+                f"About **{gt} and {gg}**. More than a quarter off? Stop, send a photo."]),
               ("While it prints: one photo, five things, one ruler", ("five_things.svg", "Five things and a ruler on white paper"),
                [["White paper on the table. Lay on it: the steel ring bearing, two screws, two brass inserts, the small computer board, the motor driver.",
                  "Put a ruler beside them.", "Phone straight above, 40 cm high. One photo. You measure nothing."]]),
@@ -67,10 +71,10 @@ def words():
                 "Then the sheet `Try_the_keys` with one steel bearing (47 mm wide, 20 mm hole). **All three good? Go on.** Not: stop, send a photo."]),
               ("What the two small keys are for", ("keys.jpg", "Turn the key until one nose fits the slot of the steel bearing"),
                ["Each one joins a steel bearing to its gear. Without it the gear does not turn along. One nose is wide, one is narrow: use the one that fits the slot. Tiny, so do not lose them."]),
-              ("That night: the first big plate", ("first_plate.jpg", "The nine parts of the first plate"),
+              ("That night: the first big plate", ("first_plate.jpg", f"The {count} parts of the first plate"),
                [f"File: `base/print_sets/ready/{PLATE}.3mf`. Drag it into Bambu Studio, **Open as project**, change nothing, slice.",
-                f"PLA. It must say about **{t} and {g}**. (Roll says Bambu PLA Basic? Choose that: about 8 h 55.) Another number: do not print, send a photo. Is there 100 g more than that on the roll? Print."]),
-              ("The day after: the winch in your hand", ("winch_test.jpg", "The finished winch lifts a bottle. That is the goal"),
+                f"PLA. It must say about **{t} and {g}**. (Roll says Bambu PLA Basic? Choose that: about 8 h 55.) **Stop only when it is more than a quarter off,** then send a photo. Is there 100 g more than that on the roll? Print."]),
+              ("The day after: the winch in your hand", ("winch_test.jpg", "The finished winch lifts a bottle. That is the goal of this week"),
                ["Let the plate get cold. Open `BOOK_1_launcher_by_hand` at page 4: clean, check, build, test. You turn a crank and the drum turns along. Turn back, and the drum is free."])],
         done=["Keys printed", "All three good", "First big plate"],
         end=["**Then stop.** The book says which plate is next. No spring goes on: first the police answer in writing, and an adult is there."],

@@ -163,14 +163,14 @@ def sheet():
     d = tempfile.mkdtemp()
     K.sheet(os.path.join(d, "WINCH_RESCUE.pdf"), "Hand winch pulls a stuck cart", [
         ("p", "All calculated, nothing tried. You need: the winch of plate 1 with 3 m of line, the two new parts (winch_rescue_PLA, 1 h 55, 55 g), 7 screws M3 x 8, a pencil, a luggage scale, a glove, the printed test cart with bags of sand, 3 kg together."),
-        ("imgs", [(img("cart.jpg"), "The crank is on the left."), (img("pencil.jpg"), "The pencil stops the crank.")], 112),
+        ("imgs", [(img("cart.jpg"), "The crank is on the left."), (img("pencil.jpg"), "The pencil, for a pause only.")], 112),
         ("n", ["**Build.** Foot to the winch's front wall, 2 screws from inside. Foot to the back of the cart, 4 screws. Short crank on, 1 screw. The line leaves at the BOTTOM of the drum, goes through the left window of the deck and out over the round lip under its front edge.",
                "**Anchor** 1.5 m in front, by hand: a stick 2 cm thick, 20 cm deep. Scale between line and anchor, cloth over the line.",
                "**Two people, glasses on.** One cranks and presses the sand bags down with the other hand, straight down, never forward. The other one stands a step beside the line, reads the scale and calls every kilo. Nobody in front, behind the anchor or over the line.",
                "**Crank** slowly: down at the front, up at the back. For the first turn one finger on the orange collar until it takes the drum along, while the line is still LOOSE. Line tight: no finger near it."]),
-        ("box", "**STOP at 5.5 kg on the scale.** Also when a rear wheel lifts, the anchor moves or plastic turns white. (Pull 0: stop at 2.5 kg.) "
-                "**There is no ratchet: never let go of a tight crank.** It spins back and hits. A pause: pencil through the hole, then let the crank come back until the pencil leans on the wall. It got away? Hand off, let it spin. "
-                "To end: pencil out, turn back by hand until the line is loose. **What gives way first** is the anchor or the cart: it tips at about 6 kg on hard ground. The pencil breaks at about 14 kg."),
+        ("box", "**STOP at 5 kg on the scale.** Also when a rear wheel lifts, the anchor moves or plastic turns white. (Pull 0: stop at 2.5 kg.) "
+                "**There is no ratchet: never let go of a tight crank.** It spins back and hits. **A pause: only up to 3 kg.** Stop with the arm level to the back, the second person puts the pencil in, lower the crank on to it. Never let it run into the pencil, it snaps. It got away? Hand off, let it spin. "
+                "To end: pencil out, turn back by hand until the line is loose. **What gives way first** is the anchor or the cart: it tips at about 6 kg on hard ground."),
         ("t", [["Pull", "Wheels", "Anchor", "Highest kg", "Moved cm", "Slipped cm", "Gave way"],
                ["0  line tied to the cart itself", "free", "none", "stop at 2.5", "", "", ""], ["1  on the floor", "free", "table leg", "", "", "", ""], *[[f"2  dug in to the axles, try {k}", "free", "stick", "", "", "", ""] for k in range(1, 6)],
                ["3  dug in to the axles", "locked", "stick", "", "", "", ""], ["4  dug in to the axles", "free", "screw or scoop", "", "", "", ""]], [52, 15, 27, 22, 19, 21, 18]),

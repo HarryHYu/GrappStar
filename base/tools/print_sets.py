@@ -295,7 +295,7 @@ def picture(pl, fn, w=1500):
     dots = [(x, y) for _, x, y, _ in marks]
     for t, x0, y0, hw in sorted(marks, key=lambda m: m[2]):
         best = None
-        for r_ in range(0, 260, 20):                                     # the nearest free place round the mark
+        for r_ in range(60 if t == "key" else 0, 260, 20):                # the nearest free place round the mark; beside it when the part is smaller than its name
             for a in range(0, 360, 30) if r_ else (0,):
                 x = min(max(x0 + 1.6 * r_ * math.cos(math.radians(a)), hw + 6), w - hw - 6)
                 y = min(max(y0 + r_ * math.sin(math.radians(a)), 32), w - 32)

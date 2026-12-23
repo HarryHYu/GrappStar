@@ -91,7 +91,7 @@ right at the ground and pull sideways, slowly, until it moves. Three times in fr
    drills stopped early, or the arms look half way, do not pull harder than 0.5 kg. Then the pull lands on the small gear of the
    arm motor and can break it, and the dart cannot let go any more. Fold it up and try a softer or wetter spot.
 3. Tie the line to the scale's hook. Stand 3 m behind the dart, in line with it (not more than about 30 degrees to the side: before the drills hold, a sideways pull of 0.3 kg can roll the dart). Hold the scale about 40 cm above the
-   ground (the rover's reel height): the pull then rises a little, as in real use.
+   ground: the pull then rises a little, as in real use (the rover's rope starts about 55 cm up, that is the same slope from 4 m away).
 
 ## Pull
 

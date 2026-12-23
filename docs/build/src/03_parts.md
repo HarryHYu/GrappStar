@@ -36,7 +36,7 @@ Schottky diode, one capacitor, 5 screws M3 x 8 and 7 inserts (6 more for its fit
 
 Soldering iron (with a tip for the inserts if there is one), solder, flux, multimeter, wire strippers, side cutters, pliers, heat gun, caliper, the key or
 screwdriver for the M3 screws, tweezers, kitchen scale, luggage scale, tape measure, a thick glove, vaseline, cable ties. Safety glasses for everybody in the
-room. For the holes in the rover: a drill with a 3.4 mm bit, the base's deck is its own drill guide.
+room. For the holes in the rover: a drill with a 2.5 mm bit for a plastic plate (the screws cut their own thread) or a 3.4 mm bit for thin metal (nut below). The base's deck is its own drill guide. How to fix it and where: `docs/rover/MOUNTING_SHEET.pdf`.
 
 ## Every printed part and every screw of the base
 

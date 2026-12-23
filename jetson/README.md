@@ -617,8 +617,10 @@ Before the first real launch:
       target too. Everyone knows the shout for stop.
 - [ ] Line tied to the dart tail and running straight from the drum through the hole in the carriage, laid so it cannot snag on the
       rover, feet or wires.
-- [ ] Tow limit set, and you know what it is. The rule: the dart's hand-pull holding force (TEST_PLAN) minus 10 N;
-      firmware cap 50 N at the dart, and lower with the dart close (the base caps it by the line out). Set it in two
+- [ ] Tipping test done (`docs/rover/MOUNTING_SHEET.pdf`, box 4): the rope pulls about 55 cm above the ground, and a light rover
+      tips onto its nose before 40 N. No program notices that. One person watches the rear wheels during every pull.
+- [ ] Tow limit set, and you know what it is. The rule: 80 % of the dart's hand-pull holding force (TEST_PLAN B3) or two
+      thirds of the tipping pull, whichever is lower; firmware cap 50 N at the dart, and lower with the dart close (the base caps it by the line out). Set it in two
       places: the base (`python3 -m grappstar base cmd '{"cmd": "set", "key": "limit_n", "val": 40}'`) and the Jetson
       (`settings.json` key `tow_limit`, or `serve --tow-limit <N>`, or the page's "Tow limit N at the dart" field).
       The default 40 N is only a start.

@@ -32,7 +32,7 @@ A1, A5 and part B belong to the dart, the others to the base. Neither waits for 
 | B2 | It turns itself upright and drills in | `BENCH_TEST.md` step 9 | upright from its back and both sides, `ANCHORED`, comes out again after `RELEASE` |
 | B3 | How hard can you pull | `kedge/DART_PULLTEST.md` test 2 | you know the lowest pull that moved it, for each soil |
 
-Write the lowest number of B3 here: ____ N. The base's limit is 80 % of it, never over 40 N for the first pulls.
+Write the lowest number of B3 here: ____ N. The base's limit is 80 % of it, never over 40 N for the first pulls. On the rover a second limit comes on top: the tipping test (part E).
 
 ## C. Both together, on the ground
 
@@ -63,10 +63,13 @@ lay it in by hand and send a film.
 
 ## E. On the rover
 
-1. The base bolted on, the LiPo strapped down. Wheels blocked. One shot with one spring, plug out: does the rover stay where it is?
+The sheet for this part is `docs/rover/MOUNTING_SHEET.pdf` (where the launcher goes, how it is fixed, the balance point).
+
+1. The rover screws first, the electronics box after: 4 of the 11 holes are under it. The LiPo strapped down. Wheels blocked. One shot with one spring, plug out: does the rover stay where it is?
 2. Two springs, as C2.
-3. Wheels free, on grass: anchor, `tow` up to your limit. Does the rover roll toward the dart?
-4. The whole mission from the web page.
+3. **Tipping test, before the winch ever pulls.** The rope leaves the launcher about 55 cm above the ground, so a light rover falls onto its nose before the rope reaches full pull (calculated: a 5 kg rover at about 27 N), and the program does not notice it. Pull the rope by hand with the luggage scale until the rear wheels just lift: ____ N. **The limit is two thirds of that, or 80 % of B3, whichever is lower.**
+4. Wheels free, on grass: anchor, `tow` with 10 N, 15 N, then up to your limit. First with the wheels only rolling, then the same spot with the wheels turning slowly, not faster than the rope comes in: how much less pull does it need? Nobody knows that number yet, write it down. One person watches only the rear wheels, with a finger on STOP. Does the rover roll toward the dart?
+5. The whole mission from the web page.
 
 **Passed** when the rover pulls itself 1 m toward the dart, the dart lets go, and comes home.
 

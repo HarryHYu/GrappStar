@@ -1,0 +1,115 @@
+{
+ "(-175.5, 45.0)": [
+  [
+   "winch_idler_3",
+   102
+  ],
+  [
+   "winch_bracket",
+   104
+  ]
+ ],
+ "(-175.5, -73.0)": [
+  [
+   "motor_gearbox",
+   127
+  ]
+ ],
+ "(-100.0, 67.0)": [
+  [
+   "frame_ebay",
+   0
+  ],
+  [
+   "frame_ebay_lid",
+   54
+  ]
+ ],
+ "(-65.0, 121.0)": [
+  [
+   "frame_ebay",
+   0
+  ],
+  [
+   "frame_ebay_lid",
+   54
+  ],
+  [
+   "launch_rail_rear",
+   155
+  ]
+ ],
+ "(-27.0, 121.0)": [
+  [
+   "launch_rail_rear",
+   182
+  ]
+ ],
+ "(43.5, 74.0)": [
+  [
+   "launch_bumper_r",
+   240
+  ],
+  [
+   "launch_spring_m_0",
+   272
+  ],
+  [
+   "launch_spring_m_1",
+   291
+  ]
+ ],
+ "(43.5, -73.0)": [],
+ "(-65.0, 159.0)": [
+  [
+   "frame_ebay",
+   0
+  ],
+  [
+   "frame_ebay_lid",
+   54
+  ],
+  [
+   "launch_rail_rear",
+   155
+  ]
+ ],
+ "(-175.5, 186.0)": [
+  [
+   "frame_ebay",
+   0
+  ],
+  [
+   "frame_ebay_lid",
+   54
+  ],
+  [
+   "winch_frame",
+   77
+  ]
+ ],
+ "(-27.0, 159.0)": [
+  [
+   "launch_drive_gear",
+   143
+  ],
+  [
+   "launch_rail_rear",
+   182
+  ]
+ ],
+ "(43.5, 159.0)": [
+  [
+   "launch_big_gear",
+   164
+  ],
+  [
+   "launch_spacer_big",
+   207
+  ],
+  [
+   "launch_rail_front",
+   229
+  ]
+ ]
+}

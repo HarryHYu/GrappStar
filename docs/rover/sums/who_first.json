@@ -1,0 +1,138 @@
+{
+ "W1_200_3": 14,
+ "W1_200_5": 17,
+ "W1_200_10": 26,
+ "W1_200_15": 34,
+ "W1_300_3": 22,
+ "W1_300_5": 27,
+ "W1_300_10": 40,
+ "W1_300_15": 53,
+ "W1_400_3": 30,
+ "W1_400_5": 37,
+ "W1_400_10": 54,
+ "W1_400_15": 72,
+ "W2_3_0": {
+  "tip": 22,
+  "firm": "9 / 5",
+  "loose sand": "28* / 17",
+  "half dug in": "58* / 35*"
+ },
+ "W2_3_10": {
+  "tip": 28,
+  "firm": "25 / 15",
+  "loose sand": "44* / 26",
+  "half dug in": "74* / 44*"
+ },
+ "W2_3_20": {
+  "tip": 32,
+  "firm": "39* / 24",
+  "loose sand": "58* / 35*",
+  "half dug in": "88* / 53*"
+ },
+ "W2_5_0": {
+  "tip": 27,
+  "firm": "11 / 7",
+  "loose sand": "34* / 20",
+  "half dug in": "71* / 43*"
+ },
+ "W2_5_10": {
+  "tip": 33,
+  "firm": "30 / 18",
+  "loose sand": "53* / 32",
+  "half dug in": "90* / 54*"
+ },
+ "W2_5_20": {
+  "tip": 38,
+  "firm": "48* / 29",
+  "loose sand": "71* / 42*",
+  "half dug in": "107* / 64*"
+ },
+ "W2_10_0": {
+  "tip": 40,
+  "firm": "16 / 10",
+  "loose sand": "49* / 30",
+  "half dug in": "103* / 62*"
+ },
+ "W2_10_10": {
+  "tip": 48,
+  "firm": "44 / 26",
+  "loose sand": "77* / 46",
+  "half dug in": "132* / 79*"
+ },
+ "W2_10_20": {
+  "tip": 54,
+  "firm": "70* / 42",
+  "loose sand": "103* / 62*",
+  "half dug in": "156* / 94*"
+ },
+ "W2_15_0": {
+  "tip": 53,
+  "firm": "21 / 13",
+  "loose sand": "65* / 39",
+  "half dug in": "136* / 81*"
+ },
+ "W2_15_10": {
+  "tip": 62,
+  "firm": "57 / 34",
+  "loose sand": "102* / 61",
+  "half dug in": "173* / 104*"
+ },
+ "W2_15_20": {
+  "tip": 69,
+  "firm": "92* / 55",
+  "loose sand": "135* / 81*",
+  "half dug in": "205* / 123*"
+ },
+ "W3_settled moist soil_0": {
+  "firm": "32/57",
+  "loose sand": "-/14",
+  "half dug in": "-/-"
+ },
+ "W3_settled moist soil_10": {
+  "firm": "8/17",
+  "loose sand": "-/7",
+  "half dug in": "-/-"
+ },
+ "W3_settled moist soil_20": {
+  "firm": "-/8",
+  "loose sand": "-/-",
+  "half dug in": "-/-"
+ },
+ "W3_dug bed_0": {
+  "firm": "11/22",
+  "loose sand": "-/3",
+  "half dug in": "-/-"
+ },
+ "W3_dug bed_10": {
+  "firm": "-/4",
+  "loose sand": "-/-",
+  "half dug in": "-/-"
+ },
+ "W3_dug bed_20": {
+  "firm": "-/-",
+  "loose sand": "-/-",
+  "half dug in": "-/-"
+ },
+ "W3_dry sand_0": {
+  "firm": "-/4",
+  "loose sand": "-/-",
+  "half dug in": "-/-"
+ },
+ "W3_dry sand_10": {
+  "firm": "-/-",
+  "loose sand": "-/-",
+  "half dug in": "-/-"
+ },
+ "W3_dry sand_20": {
+  "firm": "-/-",
+  "loose sand": "-/-",
+  "half dug in": "-/-"
+ },
+ "W4_deck in the middle of the wheels": 27,
+ "W4_deck 90 mm further back than the front wheels' line": 34,
+ "W4_120 mm": 37,
+ "W4_120 mm, deck 10 cm high": 41,
+ "W4_stick_100": 49,
+ "W4_stick_200": 71,
+ "W4_stick_300": 94
+}

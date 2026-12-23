@@ -148,7 +148,7 @@ Same random soils for every row (changes.py, combo.py). Gains in percent of toda
 
 | Change | Dry sand | Dug bed | Loam | Effort | Verdict |
 |---|---|---|---|---|---|
-| **Rover turns its own wheels gently while winching** | need falls 40 % | need falls 40 % | need falls 40 % | none | **do it** |
+| **Rover turns its own wheels gently while winching** | need falls, amount not known | same | same | none | **do it, and measure it** |
 | **Arms swing to 60 degrees, not 50** | +23 % | +23 % | +22 % | new stop faces on the black frame, not printed yet | **do it if the checks pass** |
 | **Drills 7 mm longer** (all that fits folded) | +19 % | +14 % | +14 % | two small prints | **do it with the 60 degrees** |
 | Both together | +42 % | +35 % | +36 % | | depth 46 to 63 mm |
@@ -163,7 +163,7 @@ Same random soils for every row (changes.py, combo.py). Gains in percent of toda
 | Pulling and letting go many times | -15 to +10 % | not known | not known | none | no |
 | Shaking (vibration) | helps going in only | same | same | a new motor | no |
 
-- The 40 percent for driving wheels is an army recovery rule: driven wheels cut the resistance by 40 percent, and pulling back along the own tracks cuts it by 10 percent ([FM 4-30.31, page 2-5](https://archive.org/download/MManuals/Fm4-30-31RecoveryAndBattleDamageAssessmentAndRepair.pdf)). It is made for trucks. A small rover may differ. Spinning wheels dig, so turn them slowly.
+- Corrected on 24 Dec 2026: an earlier version promised 40 percent for driving wheels. That number comes from an army recovery rule for vehicles on TRACKS, and the same manual says that these factors do not apply to wheeled vehicles ([FM 4-30.31, page 2-5](https://archive.org/download/MManuals/Fm4-30-31RecoveryAndBattleDamageAssessmentAndRepair.pdf)). So for a rover on wheels nobody knows the number. Wheels that push must help a little. Test it: the same slope with wheels off, then on. Spinning wheels dig, so turn them slowly.
 - The 60 degrees needs three checks first: the thick part of the drill goes 4.5 mm into the ground (now 2 mm), the arm motor must push that in, and the torque at full depth rises about 10 percent (25 percent with the longer drill).
 - The 7 mm longer drill ends 0.4 mm before the tail face when folded. The launcher fit must be run again. I did not run it.
 - Repeated pulls: small screw anchors in sand kept between 85 and 110 percent of their strength after many load cycles ([model tests, 2022](https://www.mdpi.com/2077-1312/10/10/1338)). That is no gain to count on. Short tugs help a plough, which digs deeper. A screw does not.

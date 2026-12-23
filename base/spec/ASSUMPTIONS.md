@@ -67,7 +67,7 @@ If the old screws of the motor's cover are gone, three more M3 x 8 hold it: 60 s
 | What it is | Guess | How sure | If it is wrong | Check |
 |---|---|---|---|---|
 | Mass of the dart, ready to fly | 254.7 g | fair, from the drawing of the dart (v37) | 10 g more: 2 % less distance | kitchen scale |
-| The line | braided, 1 mm thick, holds 60 kg | fair | thicker than 1.5 mm: 12 m do not fit on the drum | caliper; weigh a loop with a luggage scale |
+| The line | braided, 1 mm thick, holds 60 kg | fair | thicker than 1.2 mm: 9 m do not fit well on the drum, a loose loop climbs over its rim | caliper; weigh a loop with a luggage scale |
 | How easily the free drum turns | the line starts to pull off at about 60 g | guess, depends on the two soft fingers | too easy: loops of loose line after the landing. Too hard: 1 N more costs 2 m of distance | stage 3, test 2 |
 | How much line lies loose after a shot | 1 m with three springs | guess | the winch needs some seconds more | look after the first shots |
 | What pulls the dart out of the ground | unknown. The base pulls 50 N at most (5 kg) | guess | the dart comes out sooner: less pulling force | pull test of the dart |
@@ -78,10 +78,10 @@ If the old screws of the motor's cover are gone, three more M3 x 8 hold it: 60 s
 |---|---|---|---|---|
 | Free flat place on it | 24 cm long and 28 cm wide for the base, 8 cm more behind for the drum, and nothing high in the 18 cm in front of it, where the rail sticks out | guess | the deck gets another outline | tape measure |
 | Height of that place over the ground | 15 cm | guess | on the floor the dart flies 10 cm less far, that is all | tape measure |
-| Thickness of the rover's plate, bolts | any M3 bolt that reaches through 8 mm of deck and the plate, with a nut under it | guess | wood screws or cable ties through the same holes | look |
+| Thickness of the rover's plate, bolts | the same M3 x 8 screws: their heads sink into the deck and 5 mm comes out below, enough for a plastic plate of 5 mm or more (2.5 mm hole) or thin metal with a nut under it | worked out | wood screws or cable ties through the same holes | look |
 | Which way is forward | the launcher throws over the front edge of the rover | guess | turn the base, the holes are its own drill guide | look |
 | How slippery the floor is, for the tests without a board | friction 0.3, like wood on a smooth floor. Then 2 kg on the deck hold the launcher for one spring, 4 kg for two, 6 kg for three | fair, worked out in `base/physics/kick.py` | it slides a few cm back or its rear end hops: more weight | first shots, look from the side |
-| Does it tip the rover | no: a shot pushes back with 90 N for less than a tenth of a second, the line pulls with 50 N at most, 20 cm above the deck | fair | keep the pull under 30 N | first pulls by hand with a luggage scale |
+| Does it tip the rover | the shot does not (a wheel hops less than 1 cm). **The rope can:** it pulls 40 cm above the deck. A 5 kg rover with 30 cm between its axles tips onto its nose at about 27 N, a 10 kg one at 40 N (`docs/rover/ROVER_FIT.md`) | worked out, the rover is not known | pull limit two thirds of the tipping pull; launcher so that the balance point is midway between the axles; two sticks 20 cm ahead of the front wheels | tipping test by hand with a luggage scale, before the winch ever pulls |
 
 ## 6. The boards
 

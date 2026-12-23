@@ -1,0 +1,477 @@
+{
+ "all 11|nothing pulls, standing": [
+  0,
+  0,
+  0
+ ],
+ "all 11|rope 40 N, 0 deg ": [
+  16,
+  5,
+  67
+ ],
+ "all 11|rope 40 N, 20 deg left": [
+  18,
+  6,
+  61
+ ],
+ "all 11|rope 40 N, 45 deg left": [
+  18,
+  12,
+  49
+ ],
+ "all 11|rope 40 N, 90 deg left": [
+  16,
+  16,
+  43
+ ],
+ "all 11|rope 40 N, 45 deg right": [
+  14,
+  12,
+  54
+ ],
+ "all 11|rope 40 N, 90 deg right": [
+  9,
+  16,
+  42
+ ],
+ "all 11|rope 50 N, 0 deg ": [
+  22,
+  6,
+  90
+ ],
+ "all 11|rope 50 N, 20 deg left": [
+  24,
+  7,
+  83
+ ],
+ "all 11|rope 50 N, 45 deg left": [
+  25,
+  15,
+  69
+ ],
+ "all 11|rope 50 N, 90 deg left": [
+  22,
+  20,
+  62
+ ],
+ "all 11|rope 50 N, 45 deg right": [
+  19,
+  14,
+  74
+ ],
+ "all 11|rope 50 N, 90 deg right": [
+  12,
+  20,
+  59
+ ],
+ "all 11|the small gear's fuse breaks, 139 N": [
+  71,
+  18,
+  302
+ ],
+ "all 11|shot pushes back, 3 springs, 120 N": [
+  15,
+  13,
+  52
+ ],
+ "all 11|sled hits the soft rings, 3 springs, 560 N": [
+  149,
+  61,
+  704
+ ],
+ "all 11|2 springs, 467 N": [
+  123,
+  51,
+  582
+ ],
+ "all 11|1 spring, 295 N": [
+  76,
+  32,
+  356
+ ],
+ "all 11|picked up by the rail with the rover hanging, 10 kg": [
+  29,
+  0,
+  156
+ ],
+ "7 reachable|nothing pulls, standing": [
+  0,
+  0,
+  0
+ ],
+ "7 reachable|rope 40 N, 0 deg ": [
+  26,
+  9,
+  62
+ ],
+ "7 reachable|rope 40 N, 20 deg left": [
+  25,
+  7,
+  54
+ ],
+ "7 reachable|rope 40 N, 45 deg left": [
+  22,
+  13,
+  41
+ ],
+ "7 reachable|rope 40 N, 90 deg left": [
+  16,
+  18,
+  40
+ ],
+ "7 reachable|rope 40 N, 45 deg right": [
+  20,
+  16,
+  56
+ ],
+ "7 reachable|rope 40 N, 90 deg right": [
+  12,
+  18,
+  42
+ ],
+ "7 reachable|rope 50 N, 0 deg ": [
+  36,
+  11,
+  85
+ ],
+ "7 reachable|rope 50 N, 20 deg left": [
+  34,
+  8,
+  75
+ ],
+ "7 reachable|rope 50 N, 45 deg left": [
+  30,
+  16,
+  57
+ ],
+ "7 reachable|rope 50 N, 90 deg left": [
+  23,
+  22,
+  58
+ ],
+ "7 reachable|rope 50 N, 45 deg right": [
+  28,
+  21,
+  78
+ ],
+ "7 reachable|rope 50 N, 90 deg right": [
+  17,
+  22,
+  60
+ ],
+ "7 reachable|the small gear's fuse breaks, 139 N": [
+  118,
+  30,
+  288
+ ],
+ "7 reachable|shot pushes back, 3 springs, 120 N": [
+  15,
+  22,
+  50
+ ],
+ "7 reachable|sled hits the soft rings, 3 springs, 560 N": [
+  271,
+  102,
+  728
+ ],
+ "7 reachable|2 springs, 467 N": [
+  224,
+  85,
+  601
+ ],
+ "7 reachable|1 spring, 295 N": [
+  137,
+  54,
+  365
+ ],
+ "7 reachable|picked up by the rail with the rover hanging, 10 kg": [
+  38,
+  0,
+  144
+ ],
+ "4 corners|nothing pulls, standing": [
+  0,
+  0,
+  0
+ ],
+ "4 corners|rope 40 N, 0 deg ": [
+  28,
+  15,
+  54
+ ],
+ "4 corners|rope 40 N, 20 deg left": [
+  29,
+  11,
+  51
+ ],
+ "4 corners|rope 40 N, 45 deg left": [
+  27,
+  19,
+  43
+ ],
+ "4 corners|rope 40 N, 90 deg left": [
+  19,
+  25,
+  35
+ ],
+ "4 corners|rope 40 N, 45 deg right": [
+  25,
+  25,
+  40
+ ],
+ "4 corners|rope 40 N, 90 deg right": [
+  18,
+  25,
+  31
+ ],
+ "4 corners|rope 50 N, 0 deg ": [
+  37,
+  18,
+  74
+ ],
+ "4 corners|rope 50 N, 20 deg left": [
+  39,
+  14,
+  69
+ ],
+ "4 corners|rope 50 N, 45 deg left": [
+  37,
+  23,
+  60
+ ],
+ "4 corners|rope 50 N, 90 deg left": [
+  27,
+  32,
+  49
+ ],
+ "4 corners|rope 50 N, 45 deg right": [
+  35,
+  32,
+  56
+ ],
+ "4 corners|rope 50 N, 90 deg right": [
+  26,
+  32,
+  45
+ ],
+ "4 corners|the small gear's fuse breaks, 139 N": [
+  124,
+  51,
+  246
+ ],
+ "4 corners|shot pushes back, 3 springs, 120 N": [
+  23,
+  37,
+  41
+ ],
+ "4 corners|sled hits the soft rings, 3 springs, 560 N": [
+  304,
+  173,
+  564
+ ],
+ "4 corners|2 springs, 467 N": [
+  251,
+  144,
+  465
+ ],
+ "4 corners|1 spring, 295 N": [
+  154,
+  91,
+  283
+ ],
+ "4 corners|picked up by the rail with the rover hanging, 10 kg": [
+  79,
+  0,
+  150
+ ],
+ "4 round the bridges|nothing pulls, standing": [
+  0,
+  0,
+  0
+ ],
+ "4 round the bridges|rope 40 N, 0 deg ": [
+  41,
+  10,
+  119
+ ],
+ "4 round the bridges|rope 40 N, 20 deg left": [
+  41,
+  45,
+  113
+ ],
+ "4 round the bridges|rope 40 N, 45 deg left": [
+  39,
+  82,
+  94
+ ],
+ "4 round the bridges|rope 40 N, 90 deg left": [
+  51,
+  109,
+  124
+ ],
+ "4 round the bridges|rope 40 N, 45 deg right": [
+  24,
+  82,
+  73
+ ],
+ "4 round the bridges|rope 40 N, 90 deg right": [
+  11,
+  109,
+  38
+ ],
+ "4 round the bridges|rope 50 N, 0 deg ": [
+  56,
+  13,
+  164
+ ],
+ "4 round the bridges|rope 50 N, 20 deg left": [
+  57,
+  56,
+  157
+ ],
+ "4 round the bridges|rope 50 N, 45 deg left": [
+  58,
+  103,
+  139
+ ],
+ "4 round the bridges|rope 50 N, 90 deg left": [
+  76,
+  136,
+  186
+ ],
+ "4 round the bridges|rope 50 N, 45 deg right": [
+  34,
+  102,
+  105
+ ],
+ "4 round the bridges|rope 50 N, 90 deg right": [
+  16,
+  136,
+  55
+ ],
+ "4 round the bridges|the small gear's fuse breaks, 139 N": [
+  193,
+  36,
+  560
+ ],
+ "4 round the bridges|shot pushes back, 3 springs, 120 N": [
+  22,
+  25,
+  65
+ ],
+ "4 round the bridges|sled hits the soft rings, 3 springs, 560 N": [
+  427,
+  119,
+  1275
+ ],
+ "4 round the bridges|2 springs, 467 N": [
+  353,
+  99,
+  1053
+ ],
+ "4 round the bridges|1 spring, 295 N": [
+  215,
+  63,
+  643
+ ],
+ "4 round the bridges|picked up by the rail with the rover hanging, 10 kg": [
+  55,
+  0,
+  188
+ ],
+ "6: corners and front|nothing pulls, standing": [
+  0,
+  0,
+  0
+ ],
+ "6: corners and front|rope 40 N, 0 deg ": [
+  27,
+  10,
+  58
+ ],
+ "6: corners and front|rope 40 N, 20 deg left": [
+  29,
+  8,
+  53
+ ],
+ "6: corners and front|rope 40 N, 45 deg left": [
+  27,
+  14,
+  43
+ ],
+ "6: corners and front|rope 40 N, 90 deg left": [
+  19,
+  19,
+  37
+ ],
+ "6: corners and front|rope 40 N, 45 deg right": [
+  24,
+  16,
+  43
+ ],
+ "6: corners and front|rope 40 N, 90 deg right": [
+  15,
+  19,
+  36
+ ],
+ "6: corners and front|rope 50 N, 0 deg ": [
+  37,
+  12,
+  78
+ ],
+ "6: corners and front|rope 50 N, 20 deg left": [
+  39,
+  10,
+  73
+ ],
+ "6: corners and front|rope 50 N, 45 deg left": [
+  36,
+  17,
+  61
+ ],
+ "6: corners and front|rope 50 N, 90 deg left": [
+  26,
+  23,
+  53
+ ],
+ "6: corners and front|rope 50 N, 45 deg right": [
+  33,
+  21,
+  61
+ ],
+ "6: corners and front|rope 50 N, 90 deg right": [
+  21,
+  23,
+  52
+ ],
+ "6: corners and front|the small gear's fuse breaks, 139 N": [
+  122,
+  34,
+  263
+ ],
+ "6: corners and front|shot pushes back, 3 springs, 120 N": [
+  16,
+  25,
+  47
+ ],
+ "6: corners and front|sled hits the soft rings, 3 springs, 560 N": [
+  284,
+  117,
+  614
+ ],
+ "6: corners and front|2 springs, 467 N": [
+  235,
+  97,
+  507
+ ],
+ "6: corners and front|1 spring, 295 N": [
+  144,
+  62,
+  310
+ ],
+ "6: corners and front|picked up by the rail with the rover hanging, 10 kg": [
+  44,
+  0,
+  149
+ ]
+}

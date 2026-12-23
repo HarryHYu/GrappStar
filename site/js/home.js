@@ -3,13 +3,25 @@ import { $, $$, clamp, smooth, calm } from './site.js';
 import { startStage, nameTags } from './stage-loader.js';
 import { throwsChart } from './throws.js';
 import { holds } from './holds.js';
+import { sound } from './sound.js';
 
-const film = $('.film'), canvas = $('canvas', film), chaps = $$('.chaps>li', film), caps = chaps.map(c => $('.cap', c));
-let stage = null, spots = [], vh = 1, now = -1;
+// For each chapter: the part of it in which its words are on the screen, and how many seconds "Play the film" gives it.
+// Between the words of two chapters there is a picture that says it alone: the shot, the landing, the first bite, the dart coming home.
+const PLAN = [
+  { id: 'hero', text: [0, .46], secs: 9 }, { id: 'load', text: [.08, .80], secs: 8 }, { id: 'draw', text: [.08, .80], secs: 10 },
+  { id: 'shot', text: [.06, .50], secs: 11 }, { id: 'flight', text: [.12, .74], secs: 9 }, { id: 'landing', text: [.24, .86], secs: 13 },
+  { id: 'drill', text: [.32, .88], secs: 14 }, { id: 'pull', text: [.08, .86], secs: 13 }, { id: 'home', text: [.08, .60], secs: 15 },
+];
+const FADE = .05;
+
+const film = $('.film'), canvas = $('canvas', film), chaps = $$('.chaps>li', film), caps = chaps.map(c => $('.cap', c)), last = chaps.length - 1;
+const gauge = $('.gauge', film), end = $('.end', film);
+let stage = null, whole = false, spots = [], vh = 1, now = -1, place = 0;
 const upright = matchMedia('(max-aspect-ratio:10/11)');
 
 const flat = () => {
   film.classList.add('flat');
+  film.classList.remove('on');
   caps.forEach(c => { c.style.visibility = ''; c.style.removeProperty('--o'); });      // the scroll may have hidden some already
 };
 
@@ -19,14 +31,14 @@ const measure = () => {
   const y = scrollY;
   spots = chaps.map((c, i) => {
     const r = c.getBoundingClientRect();
-    const top = i ? 0 : vh * .5, end = i === chaps.length - 1 ? vh * .5 : 0;      // the first one starts, the last one ends with the window
+    const top = i ? 0 : vh * .5, end = i === last ? vh * .5 : 0;      // the first one starts, the last one ends with the window
     return { a: r.top + y + top, h: r.height - top - end, b: r.bottom + y };
   });
   rooms();
 };
 
 // The part of the picture that no words cover: the scene keeps what each chapter is about inside it.
-// First between the headline and the lines at the bottom, then right of the words, on an upright screen above them.
+// First between the headline and the lines at the bottom, then right of the words, on an upright screen above them; without words the whole picture.
 let words = { x: 0, y: 0 }, low = false;
 const rooms = () => {
   low = upright.matches;
@@ -37,7 +49,9 @@ const rooms = () => {
   stage?.room([
     [low ? 8 : W * .1, h1 + 6, end, Math.min(H, under - 10)],
     low ? [8, 72, end, words.y - 26] : [words.x + 30, 72, end, H - 24],
-  ]);
+    low ? [8, 80, end, H * .82] : [W * .07, 78, end, H - 30],
+    [low ? 8 : W * .07, 78, end, H - 118],                      // the last picture stands above its two buttons
+  ], PLAN.map(p => p.text));
 };
 
 const knots = $('.knots ol');
@@ -45,11 +59,26 @@ knots.innerHTML = chaps.map((c, i) => {
   const t = i ? $('h2', c).textContent : 'The dart';
   return `<li><button type="button" data-i="${i}" aria-label="Step ${i + 1}: ${t}"><span>${t}</span></button></li>`;
 }).join('');
-const goTo = i => scrollTo({ top: i ? spots[i].a + spots[i].h * .22 - vh * .5 : 0, behavior: calm ? 'auto' : 'smooth' });
+const goTo = i => scrollTo({ top: i ? spots[i].a + spots[i].h * (PLAN[i].text[0] + .10) - vh * .5 : 0, behavior: calm ? 'auto' : 'smooth' });
 knots.addEventListener('click', e => {
   const b = e.target.closest('button');
   if (b) { stop(); goTo(+b.dataset.i); }
 });
+
+// Until the scene runs, the finished picture of the chapter stands there, and changes with the chapter.
+const first = $('.poster', film), shown = { 0: first };
+const picture = i => {
+  if (!shown[i]) {
+    const p = shown[i] = new Image();
+    p.alt = '';
+    p.className = 'poster over';
+    p.src = $('.still', chaps[i]).getAttribute('src');
+    p.decode().catch(() => {}).then(() => requestAnimationFrame(() => p.classList.toggle('now', now === i)));
+    first.parentElement.after(p);
+  }
+  for (const k in shown) if (+k) shown[k].classList.toggle('now', +k === i && shown[k].complete);
+};
+const live = () => film.classList.toggle('on', !!stage && (whole || place < .46));
 
 const plays = $$('[data-play]', film), side = $('.play', film), root = document.documentElement;
 let queued = false, playing = 0;
@@ -58,24 +87,32 @@ const update = () => {
   if (film.classList.contains('flat') || !spots.length) return;
   const L = scrollY + vh * .5;
   let i = spots.findIndex(s => L < s.a + s.h);
-  if (i < 0) i = spots.length - 1;
-  const t = clamp((L - spots[i].a) / spots[i].h), last = caps.length - 1;
+  if (i < 0) i = last;
+  const t = clamp((L - spots[i].a) / spots[i].h), [a, b] = PLAN[i].text, on = (i ? smooth(t, a, a + FADE) : 1) * (1 - smooth(t, b - FADE, b));
   caps.forEach((c, k) => {
-    const s = spots[k], o = Math.min(k ? smooth((L - s.a) / vh, -.34, -.08) : 1, k === last ? 1 : smooth((s.b - L) / vh, .06, .34));
+    const o = k === i ? on : 0;
     c.style.setProperty('--o', o.toFixed(3));
     c.style.visibility = o < .01 ? 'hidden' : '';
   });
-  film.style.setProperty('--h', (1 - smooth((L - spots[0].a) / spots[0].h, .5, .95)).toFixed(3));
+  const over = i === last ? smooth(t, .86, .93) : 0;
+  end.style.setProperty('--o', over.toFixed(3));
+  end.style.visibility = over < .01 ? 'hidden' : '';
+  side.classList.toggle('gone', over > .3);
+  film.style.setProperty('--h', (i ? 0 : on).toFixed(3));
+  film.style.setProperty('--v', (i ? on : 0).toFixed(3));
+  place = i + t;
   stage?.setScroll(i, t);
   knots.style.setProperty('--f', clamp((i + t) / last).toFixed(4));
   if (i !== now) {
     now = i;
     side.hidden = !i && !playing;
+    if (!whole) picture(i);
     $$('button', knots).forEach((b, k) => {
       b.classList.toggle('done', k < i);
       if (k === i) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
     });
   }
+  if (!whole) live();
 };
 const ask = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
 
@@ -88,22 +125,36 @@ const stop = () => {
   side.hidden = now < 1;
   root.style.scrollBehavior = '';
 };
-plays.forEach(p => p.addEventListener('click', () => {
-  if (playing) return stop();
+const play = from => {
   const end = spots.at(-1).b - vh, begin = spots[0].a - vh * .5;
-  let y = scrollY < begin || scrollY > end - 60 ? begin : scrollY, last = performance.now();
+  let y = from || scrollY < begin || scrollY > end - 60 ? begin : scrollY, then = performance.now();
   root.style.scrollBehavior = 'auto';
   plays.forEach(p => { p.textContent = 'Stop'; });
   side.hidden = false;
   const step = t => {
-    y += Math.min(60, t - last) / 1000 * vh * .27;
-    last = t;
+    y += Math.min(60, t - then) / 1000 * spots[Math.max(0, now)].h / PLAN[Math.max(0, now)].secs;
+    then = t;
     scrollTo(0, y);
     if (y < end) playing = requestAnimationFrame(step); else stop();
   };
   playing = requestAnimationFrame(step);
-}));
-for (const ev of ['wheel', 'touchstart', 'keydown']) addEventListener(ev, e => { if (!e.target.closest?.('[data-play]')) stop(); }, { passive: true });
+};
+plays.forEach(p => p.addEventListener('click', () => { if (playing) stop(); else play(); }));
+$('[data-again]', film).addEventListener('click', () => { stop(); scrollTo({ top: 0, behavior: 'instant' }); measure(); play(true); });
+for (const ev of ['wheel', 'touchstart', 'keydown']) addEventListener(ev, e => { if (!e.target.closest?.('[data-play],[data-again]')) stop(); }, { passive: true });
+
+// What the scene says about each picture: the pull in the rope for the needle, the moment of the shot for the sound.
+const hum = sound($('.hear', film));
+const frame = f => {
+  const on = f.s > 7.1 && f.s < 7.98;
+  gauge.classList.toggle('on', on);
+  if (on) {
+    gauge.style.setProperty('--a', (-90 + 180 * Math.min(1, f.pull / 40)).toFixed(1) + 'deg');
+    const n = Math.round(f.pull) + ' N';
+    if (gauge.dataset.n !== n) gauge.dataset.n = $('.num', gauge).textContent = n;
+  }
+  hum(f);
+};
 
 if (calm || navigator.connection?.saveData) flat();
 else {
@@ -112,10 +163,17 @@ else {
   addEventListener('scroll', ask, { passive: true });
   new ResizeObserver(() => { measure(); ask(); }).observe(document.body);
   // the picture first, then the film: the scene starts to load when the page itself is complete
-  const free = l => low ? l.y < words.y - 20 : l.x > words.x - 2 || l.y < words.y - 24;       // not under the words
+  const free = l => l.id !== 'rover' && place - now < PLAN[Math.max(0, now)].text[1] && place - now > PLAN[Math.max(0, now)].text[0] - .04
+    ? low ? l.y < words.y - 20 : l.x > words.x - 2 || l.y < words.y - 24 : true;       // not under the words
+  const say = $('.wait', film);
   const begin = async () => {
-    stage = await startStage(canvas, { fail: flat, onLabel: nameTags($('.labels', film), canvas, free), onProgress: p => film.style.setProperty('--l', p) });
-    if (stage) { film.classList.add('on'); measure(); update(); }
+    film.classList.add('loading');
+    stage = await startStage(canvas, { fail: flat, early: true, onFrame: frame, onLabel: nameTags($('.labels', film), canvas, free),
+      onProgress: p => { film.style.setProperty('--l', p); say.textContent = `The 3D film is loading: ${Math.round(p * 100)} %`; } });
+    if (!stage) return;
+    measure();
+    update();
+    stage.whole.then(() => { whole = true; film.classList.add('whole'); live(); update(); }, flat);
   };
   if (document.readyState === 'complete') begin(); else addEventListener('load', begin, { once: true });
 }

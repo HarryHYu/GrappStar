@@ -115,9 +115,9 @@ Everything is printed with 100 % infill. The times come from a slicer with caref
 | 1 fit test | 122 g | 45 g |  | 6 h, 2 plates |
 | 2 motor | 494 g | 180 g |  | 19 h, 5 plates |
 | 3 winch by hand | 347 g | 179 g | 5 g | 17 h, 4 plates |
-| 4 launcher | 2488 g | 441 g | 50 g | 87 h, 8 plates |
+| 4 launcher | 2538 g | 446 g | 46 g | 87 h, 8 plates |
 | 5 all together | 945 g | 42 g |  | 26 h, 5 plates |
-| **Everything** | **4.4 kg** | **887 g** | **55 g** | **156 h** |
+| **Everything** | **4.4 kg** | **892 g** | **51 g** | **156 h** |
 <!-- plates:end -->
 
 If you want to save plastic, these plates may be lighter. They carry little for their size, and the slicer still puts solid walls round every hole.
@@ -125,13 +125,11 @@ If you want to save plastic, these plates may be lighter. They carry little for 
 <!-- light:begin -->
 | Plate | 100 % infill | 30 % infill, pattern "cubic" | Weakest place at 30 % |
 |---|---|---|---|
-| 4a_deck_big | 558 g, 10 h 05 min | 6 walls: 297 g, 6 h 50 min | holds 1.9 times the load |
-| 4b_rails | 559 g, 18 h 05 min | 4 walls: 374 g, 13 h 35 min | holds 2.6 times the load |
-| 4c_deck_small_and_tools (only the small deck tile is lighter) | 493 g, 10 h 45 min | 6 walls: 435 g, 10 h 00 min | holds 2.1 times the load |
-| 4d_side_left | 218 g, 4 h 55 min | 4 walls: 127 g, 3 h 30 min | holds 2.8 times the load |
-| 4e_side_right | 204 g, 4 h 40 min | 4 walls: 120 g, 3 h 25 min | holds 2.8 times the load |
+| 4a_deck_big | 564 g, 10 h 15 min | 6 walls: 300 g, 6 h 55 min | holds 1.9 times the load |
+| 4b_rails | 559 g, 18 h 05 min | 6 walls: 451 g, 15 h 00 min | holds 3.7 times the load |
+| 4c_deck_small_and_tools (only the small deck tile is lighter) | 500 g, 10 h 55 min | 6 walls: 439 g, 10 h 05 min | holds 2.3 times the load |
 
-Either works; the lower one saves 0.7 kg and 11 hours.
+Either works; the lower one saves 0.4 kg and 7 hours.
 <!-- light:end -->
 
 Everything else stays at 100 %: all PPA-CF and TPU parts, the gears, the sled, the yoke, axles, sleeve and pins, the motor plate, the gear stand (its post carries both gears when the filament fuse breaks), the winch

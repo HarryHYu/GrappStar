@@ -42,7 +42,7 @@
 grappstar.parts = {"scene.json": [0], "scene.bin": [1, 2, 3, 4, 5], "launcher.bin": [6, 7, 8, 9, 10, 11, 12]};
 grappstar.def('js/bench.js', (__out, __use, __load, fetch) => { 'use strict';
 // The close-up of one machine: turn it, take it apart, tap a part or its name. The names are in the page itself (build.py).
-const { $, $$, calm, clamp } = __use('js/site.js');
+const { $, $$, calm, clamp, thin, whenNear } = __use('js/site.js');
 const { startStage } = __use('js/stage-loader.js');
 
 async function bench(root, mode) {
@@ -120,7 +120,17 @@ async function bench(root, mode) {
     told.textContent = 'A film instead of the 3D model, because this browser cannot show it. The names still say what each part does.';
   };
 
-  stage = await startStage(canvas, { fail, onLabel: tags, theme: 'studio', onProgress() {} });
+  // the 3D model is 4 MB: it loads when it comes on the screen, on a very slow line when somebody touches it
+  let asked = false;
+  await new Promise(ok => {
+    const go = () => { asked = true; ok(); };
+    if (thin) for (const ev of ['pointerdown', 'click', 'input']) root.addEventListener(ev, go, { once: true });
+    else whenNear(root, ok, '-12%');
+  });
+  let first = told.innerHTML;
+  const wait = p => { if (!asked || told.innerHTML !== first) return; told.textContent = `The 3D model is loading: ${Math.round(p * 100)} %`; first = told.innerHTML; };
+  stage = await startStage(canvas, { fail, onLabel: tags, theme: 'studio', onProgress: wait });
+  if (stage && asked && told.innerHTML === first) told.innerHTML = idle;
   if (!stage) return null;
   stage.mode(mode);
   stage.orbit(true);
@@ -261,7 +271,7 @@ __out.default = [[140,13.0],[-45,5.0],[-66,4.8],[31,3.5],[-103,5.0],[80,8.9],[-1
 });
 grappstar.def('js/data-sheets.js', (__out, __use, __load, fetch) => { 'use strict';
 // Made by src/build.py: the pages of the paper sheets, width and height in pixels.
-__out.default = {"know-your-machine":{"title":"Know your machine","pages":[[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500]],"from":"c7e705243f1e"},"test-sheets":{"title":"Test sheets","pages":[[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500]],"from":"4c194a850a93"},"mounting-sheet":{"title":"The launcher on the rover","pages":[[1060,1500]],"from":"e983e08f42a5"},"test-day-card":{"title":"Test day card","pages":[[1061,1500]],"from":"ba9bebed8a5a"},"weekend-test":{"title":"Three weekend tests","pages":[[1060,1500],[1060,1500]],"from":"9e14ee73a455"},"hazards":{"title":"What can go wrong","pages":[[1725,1220],[1725,1220],[1725,1220],[1725,1220]],"from":"00b4298a5de9"}};
+__out.default = {"know-your-machine":{"title":"Know your machine","pages":[[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500]],"from":"ce0dc06258a2"},"test-sheets":{"title":"Test sheets","pages":[[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500]],"from":"4c194a850a93"},"mounting-sheet":{"title":"The launcher on the rover","pages":[[1060,1500]],"from":"e983e08f42a5"},"test-day-card":{"title":"Test day card","pages":[[1061,1500]],"from":"ba9bebed8a5a"},"weekend-test":{"title":"Three weekend tests","pages":[[1060,1500],[1060,1500]],"from":"9e14ee73a455"},"hazards":{"title":"What can go wrong","pages":[[1725,1220],[1725,1220],[1725,1220],[1725,1220]],"from":"00b4298a5de9"}};
 });
 grappstar.def('js/data-throws.js', (__out, __use, __load, fetch) => { 'use strict';
 // Made with physics.js: 1, 2 and 3 springs, rail at 34 degrees. p = path of the dart, f = the rope every 0.04 s, all in metres.
@@ -366,7 +376,7 @@ Object.assign(__out, { kg, holds, bars });
 });
 grappstar.def('js/home.js', (__out, __use, __load, fetch) => { 'use strict';
 // The front page: the mission film, tied to scrolling, and the drawing of the three throws.
-const { $, $$, clamp, smooth, calm } = __use('js/site.js');
+const { $, $$, clamp, smooth, calm, thin } = __use('js/site.js');
 const { startStage, nameTags } = __use('js/stage-loader.js');
 const { throwsChart } = __use('js/throws.js');
 const { holds } = __use('js/holds.js');
@@ -546,7 +556,9 @@ else {
     update();
     stage.whole.then(() => { whole = true; film.classList.add('whole'); live(); update(); }, flat);
   };
-  if (document.readyState === 'complete') begin(); else addEventListener('load', begin, { once: true });
+  // on a very slow line the pictures of the chapters tell the story, and the 3D film loads when somebody asks for the film
+  if (thin) plays.forEach(p => p.addEventListener('click', () => { if (!stage && !film.classList.contains('loading')) begin(); }));
+  else if (document.readyState === 'complete') begin(); else addEventListener('load', begin, { once: true });
 }
 throwsChart($('.throws'));
 holds($('#holds'), { rival: true });
@@ -1115,13 +1127,16 @@ grappstar.def('js/sheets.js', (__out, __use, __load, fetch) => { 'use strict';
 // On a wide screen the pages stand side by side (buttons, arrow keys), on a phone one under the other. A tap zooms.
 // The pictures come out of src/build.py and load only once a sheet is opened.
 const SHEETS = __use('js/data-sheets.js').default;
+const STACK = 4;                                                          // pages in one picture, the same number as in src/build.py
 
 function sheets() {
   const calm = matchMedia('(prefers-reduced-motion:reduce)').matches, wide = matchMedia('(min-width:801px)');
   let box = null, strip, zoom, big, name = '', at = 0, zoomed = false, y = 0;
   const q = s => box.querySelector(s), leaves = () => [...strip.children];
   const wanted = () => { const m = location.hash.match(/^#sheet-([\w-]+)$/); return m && SHEETS[m[1]] ? m[1] : ''; };
-  const file = i => `papers/${name}-${String(i + 1).padStart(2, '0')}.webp`;
+  const file = i => `papers/${name}-${String(Math.floor(i / STACK) + 1).padStart(2, '0')}.webp`;
+  const many = i => Math.min(STACK, SHEETS[name].pages.length - Math.floor(i / STACK) * STACK);      // how many pages its picture holds
+  const frame = ([w, h], i) => `--r:${(w / h).toFixed(4)};--n:${many(i)};--k:${i % STACK}`;
 
   const make = () => {
     box = document.createElement('dialog');
@@ -1129,7 +1144,7 @@ function sheets() {
     box.setAttribute('aria-labelledby', 'sheet-title');
     box.innerHTML = `<div class="sheetbar"><h2 id="sheet-title"></h2><p aria-live="polite"></p>
       <div><button class="btn line sheet-prev" type="button">Back</button><button class="btn line sheet-next" type="button">Next</button><button class="btn hot sheet-shut" type="button">Close</button></div></div>
-      <div class="sheetrow" tabindex="-1"></div><div class="sheetzoom" tabindex="-1" hidden><img alt=""></div>`;
+      <div class="sheetrow" tabindex="-1"></div><div class="sheetzoom" tabindex="-1" hidden><span class="leafpic"><img alt=""></span></div>`;
     document.body.append(box);
     strip = q('.sheetrow'); zoom = q('.sheetzoom'); big = q('.sheetzoom img');
     q('.sheet-shut').addEventListener('click', () => box.close());
@@ -1184,8 +1199,8 @@ function sheets() {
     if (zoomed) { at = i; tell(); picture(); zoom.scrollTo(0, 0); place(i, 'instant'); } else place(i, calm || Math.abs(i - at) > 2 ? 'instant' : 'smooth');
   };
   const picture = () => {
-    const [w, h] = SHEETS[name].pages[at];
-    big.width = w; big.height = h; big.src = file(at); big.alt = `Page ${at + 1}, large`;
+    big.parentElement.style = frame(SHEETS[name].pages[at], at);
+    big.src = file(at); big.alt = `Page ${at + 1}, large`;
   };
   const grow = (i, x, z) => {                                             // the place under the finger stays under the finger
     at = i; zoomed = true; zoom.hidden = false; tell(); picture();
@@ -1200,7 +1215,7 @@ function sheets() {
     name = n; at = 0; zoomed = false; zoom.hidden = true;
     const s = SHEETS[n];
     q('h2').textContent = s.title;
-    strip.innerHTML = s.pages.map(([w, h], i) => `<div class="sheetleaf" style="--r:${(w / h).toFixed(4)}"><button type="button"><img src="${file(i)}" width="${w}" height="${h}" loading="lazy" decoding="async" alt="${s.title}, page ${i + 1} of ${s.pages.length}. Zoom in"></button></div>`).join('');
+    strip.innerHTML = s.pages.map(([w, h], i) => `<div class="sheetleaf" style="${frame([w, h], i)}"><button type="button"><span class="leafpic"><img src="${file(i)}" loading="lazy" decoding="async" alt="${s.title}, page ${i + 1} of ${s.pages.length}. Zoom in"></span></button></div>`).join('');
     if (!box.open) box.showModal();
     strip.scrollTo(0, 0); place(0, 'instant'); tell();
     q('.sheet-shut').focus({ preventScroll: true });
@@ -1239,6 +1254,8 @@ function whenNear(el, fn, margin = '60%') {
 // films in the text play while they are on the screen, silently, unless less motion is wanted
 // (and unless data are to be saved). Before that not even their picture is loaded.
 const still = calm || navigator.connection?.saveData;
+// a very slow line, or somebody who saves data: big things load only when they are asked for
+const thin = navigator.connection?.saveData || /2g|3g/.test(navigator.connection?.effectiveType || '');
 document.querySelectorAll('video[data-play]').forEach(v => {
   whenNear(v, () => { if (v.dataset.poster) v.poster = v.dataset.poster; });
   if (!still) new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? v.ended || v.play().catch(() => {}) : v.pause()), { threshold: .4 }).observe(v);
@@ -1331,7 +1348,7 @@ function dartSVG({ arm = 49.75, leg = 0, body = 'currentColor', skin = body, dri
   const hole = $('.hole');
   if (hole) foot(hole, dartSVG);
 }
-Object.assign(__out, { calm, $, $$, clamp, smooth, mix, whenNear, whileSeen, dartSVG });
+Object.assign(__out, { calm, $, $$, clamp, smooth, mix, whenNear, thin, whileSeen, dartSVG });
 });
 grappstar.def('js/sound.js', (__out, __use, __load, fetch) => { 'use strict';
 // The sound of the film, off until somebody asks for it. The clips are computed (scene/tools/sound.py, the shot in docs/media/src/sound.py) and come as one plain script, app/sound.js, with the first tap.

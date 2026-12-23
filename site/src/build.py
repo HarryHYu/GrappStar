@@ -16,7 +16,7 @@ SHEETS = {
     'weekend-test': ('docs/next_version/tests/WEEKEND_TEST.pdf', 'Three weekend tests', 'weekend'),
     'hazards': ('docs/safety/HAZARD_ANALYSIS.pdf', 'What can go wrong', 'hazard'),
 }
-LONG, QUALITY = 1500, 58                                                  # height of an upright page in pixels, WebP quality
+LONG, QUALITY, STACK = 1500, 58, 4                                                  # height of an upright page in pixels, WebP quality
 
 
 def sheet_pages():
@@ -29,11 +29,11 @@ def sheet_pages():
         if not os.path.exists(ROOT + pdf):                                # the site alone, without the project round it
             new[name] = was; continue
         mark = hashlib.sha256(open(ROOT + pdf, 'rb').read()).hexdigest()[:12]
-        if was.get('from') == mark and len(made) == len(was['pages']) and os.path.exists(f'{S}media/paper-{thumb}.webp'):
+        if was.get('from') == mark and len(made) == -(-len(was['pages']) // STACK) and os.path.exists(f'{S}media/paper-{thumb}.webp'):
             new[name] = dict(was, title=title); continue
         from PIL import Image
         for f in made: os.remove(f)
-        os.makedirs(S + 'papers', exist_ok=True); sizes = []
+        os.makedirs(S + 'papers', exist_ok=True); sizes, leaves = [], []
         with tempfile.TemporaryDirectory() as tmp:
             subprocess.run(['pdftoppm', '-r', '200', '-png', ROOT + pdf, tmp + '/p'], check=True)
             for i, f in enumerate(sorted(glob.glob(tmp + '/p*.png'))):
@@ -43,7 +43,13 @@ def sheet_pages():
                     t = max(424 / im.width, 600 / im.height)              # the small picture shows its left part
                     im.resize((round(im.width * t), round(im.height * t)), Image.LANCZOS).crop((0, 0, 424, 600)).save(f'{S}media/paper-{thumb}.webp', quality=80, method=6)
                 im = im.resize((round(im.width * k), round(im.height * k)), Image.LANCZOS)
-                im.save(f'{S}papers/{name}-{i + 1:02d}.webp', quality=QUALITY, method=6); sizes.append(list(im.size))
+                leaves.append(im); sizes.append(list(im.size))
+            for i in range(0, len(leaves), STACK):                         # four pages in one picture: fewer files, and the viewer shows one at a time
+                four = leaves[i:i + STACK]; w, h = four[0].size
+                assert all(p.size == (w, h) for p in four), name
+                sheet = Image.new('RGB', (w, h * len(four)))
+                for k, p in enumerate(four): sheet.paste(p, (0, h * k))
+                sheet.save(f'{S}papers/{name}-{i // STACK + 1:02d}.webp', quality=QUALITY, method=6)
         new[name] = {'title': title, 'pages': sizes, 'from': mark}
         print(name, len(sizes), 'pages,', sum(os.path.getsize(f) for f in glob.glob(f'{S}papers/{name}-*.webp')) // 1024, 'KB')
     text = '// Made by src/build.py: the pages of the paper sheets, width and height in pixels.\nexport default ' + json.dumps(new, separators=(',', ':')) + ';\n'
@@ -98,6 +104,13 @@ def loop(m):
     return f'<video class="bg" data-src="media/films/{n}.mp4"{small} muted{end} playsinline preload="none" aria-hidden="true" tabindex="-1"></video><button class="btn hush" type="button" hidden>Pause</button>' if film_there(n) else ''
 if any(map(film_there,FILMS)):
     NAV.insert(2,('films','Films')); FLOW.insert(3,('films','Watch it work','Every step of a mission as a short film, made by the computer.'))
+def quiet(html):
+    """What a visitor without JavaScript gets: the film's picture as a link to it, a sentence for each empty drawing, no dead controls."""
+    html=re.sub(r'(<video data-play data-poster="([^"]+)"[^>]*aria-label="([^"]*)"[^>]*>\s*<source src="([^"]+)"[^>]*></video>)',r'\1<noscript><a href="\4"><img src="\2" alt="Play the film: \3" width="1280" height="720" loading="lazy" style="width:100%"></a></noscript>',html)
+    html=re.sub(r'(<svg class="draw[^>]*aria-label="([^"]*)"[^>]*></svg>)',r'\1<noscript><p class="capn">This drawing needs JavaScript. It shows: \2</p></noscript>',html)
+    soils=re.findall(r"\bname: '([^']+)'[^}]*?\blo: ([\d.]+)[^}]*?\bhold: ([\d.]+)[^}]*?\bhi: ([\d.]+)",open(S+'js/physics.js').read())
+    html=re.sub(r'(<div class="holds[^>]*id="holds">)</div>',lambda m:m.group(1)+'<noscript><ul>'+''.join(f'<li>{n}: about {b} N, somewhere between {a} and {c}</li>' for n,a,b,c in soils if float(b))+'</ul></noscript></div>',html) if soils else html
+    return html.replace('</head>',f'<noscript><style>video[data-play],svg.draw:empty,body:not(.p-try) label.c,body:not(.p-try) .seg,.bench .open,.bench .told,.bench .pick,.again,.arrows,.stage,.pick.big{{display:none!important}}</style></noscript>\n</head>')
 def page(name):
     src=open(f'{W}/pages/{name}.html').read()
     meta=dict(re.findall(r'^@(\w+) (.*)$',src,re.M)); body=re.sub(r'^@\w+ .*\n','',src,flags=re.M)
@@ -145,11 +158,12 @@ def page(name):
     <ul class="small">{''.join(f'<li><a href="{n}.html">{t}</a></li>' for n,t in NAV[len(NAV)//2:])}<li><a href="proof.html#made">How it was made</a></li><li><a href="story.html">How it got here</a></li></ul>
   </div>
 </footer>
-<script src="app/site.js" data-run="{meta.get('run','')}" defer></script>
+<script src="app/site.js" data-run="{meta.get('run','')}" defer onerror="document.documentElement.className='broken'"></script>
 {meta.get('script','')}
 </body>
 </html>
 '''
+    html=quiet(html)
     assert '\u2014' not in html and '\u2013' not in html, name
     open(S+name+'.html','w').write(html); return len(html)
 for f in sorted(os.listdir(W+'/pages')):

@@ -558,6 +558,43 @@
    }
   }
  },
+ "long_screw_strength": {
+  "sand_dry": {
+   "arm_mm": 73,
+   "alone_one_N": 10,
+   "alone_pair_kg": 1.9,
+   "with_rod_pair_kg": 12.5,
+   "rod_MPa_at_4_kg": 192
+  },
+  "sand_damp": {
+   "arm_mm": 64,
+   "alone_one_N": 11,
+   "alone_pair_kg": 2.2,
+   "with_rod_pair_kg": 14.2,
+   "rod_MPa_at_4_kg": 170
+  },
+  "bed_dug": {
+   "arm_mm": 60,
+   "alone_one_N": 11,
+   "alone_pair_kg": 2.3,
+   "with_rod_pair_kg": 15.1,
+   "rod_MPa_at_4_kg": 159
+  },
+  "loam_settled": {
+   "arm_mm": 58,
+   "alone_one_N": 12,
+   "alone_pair_kg": 2.4,
+   "with_rod_pair_kg": 15.7,
+   "rod_MPa_at_4_kg": 153
+  },
+  "lawn_hard": {
+   "arm_mm": 56,
+   "alone_one_N": 12,
+   "alone_pair_kg": 2.5,
+   "with_rod_pair_kg": 16.2,
+   "rod_MPa_at_4_kg": 148
+  }
+ },
  "check_against_project": {
   "sand_dry": 6.8,
   "sand_damp": 31.1,

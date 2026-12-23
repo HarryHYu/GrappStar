@@ -156,6 +156,36 @@
   }
  },
  "least_room_mm": 14.4,
+ "long_screws": {
+  "long_screw_right": {
+   "closed": true,
+   "bodies": 1,
+   "size": [
+    24.0,
+    24.0,
+    193.0
+   ],
+   "cm3": 15.15,
+   "bed_mm2": 438,
+   "starts_in_the_air": 0,
+   "hangs_over": 0,
+   "worst": null
+  },
+  "long_screw_left": {
+   "closed": true,
+   "bodies": 1,
+   "size": [
+    24.0,
+    24.0,
+    193.0
+   ],
+   "cm3": 15.15,
+   "bed_mm2": 438,
+   "starts_in_the_air": 0,
+   "hangs_over": 0,
+   "worst": null
+  }
+ },
  "on_the_bed": [
   57.5,
   16.0,
@@ -165,6 +195,14 @@
  "slicer": {
   "hours": 3.68,
   "grams": 121.4,
+  "supports": false,
+  "warnings": [],
+  "errors": [],
+  "not_closed": 0
+ },
+ "slicer_long_screws": {
+  "hours": 1.75,
+  "grams": 35.2,
   "supports": false,
   "warnings": [],
   "errors": [],

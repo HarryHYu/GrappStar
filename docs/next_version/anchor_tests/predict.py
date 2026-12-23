@@ -5,8 +5,8 @@ the depth (points, tapered drill), the cord 5 mm above the ground, the buried pl
 Upright pieces  method 1 = Brinch Hansen, method 2 = Broms. Best = method 1 in the middle soil (dry sand x 1.5), low = method 2, high = 1.3 x method 1 in strong soil:
                 the project's rule for sticks. Screws: the soil sits between the threads, so the front is the outer width. Low end: only the core counts.
 Plate           method 1 = soil wedge from the plate's lower edge up to the ground, a little less because the plate ends 35 mm down (Ovesen's rule), method 2 = Broms on its area.
-Ploughs         method 1 = soil wedge on the blade at the depth it reaches. That depth is a GUESS: 20 to 60 mm for the point.
-                method 2, dry sand only = the measured 75 N of a 250 g plough of others, made smaller with the mass."""
+Ploughs         after 60 cm of dragging (the highest pull between 60 and 120 cm of way). Method 1 = soil wedge on the blade at the depth it reaches. That depth is a GUESS: 20 to 60 mm for the point.
+                method 2, dry sand only = the measured 75 N (average of five level pulls, 58 to 90) of a 250 g plough of others, made smaller with the mass."""
 import json, math, os, sys
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(HERE, "..", "..", ".."); sys.path[:0] = [HERE, os.path.join(ROOT, "kedge", "soil"), os.path.join(HERE, "..", "src")]
@@ -90,6 +90,17 @@ def blades(F=15 * G):
     return dict(plate_at_the_holes=round(F * a / 8 / ((a - 2 * h) * t * t / 6), 1), flat_plough_blade=round(p * u * u / 2 / (Q.PL["t"] ** 2 / 6), 1), folded_plough_blade=round(p * u * u / 2 / (tf ** 2 / 6), 1), plough_arm_pulled_sideways_to_itself=round(F * (H - 20) / (Q.PL["fin"] * 34 ** 2 / 6), 1))
 
 
+def long_pair():
+    """one of the two long test screws, all the way in: which pull AT THE HEAD brings the printed core to 15 MPa across the layers, alone and with a 4 mm steel rod inside (steel stress then).
+    The pair shares the pull, so the pair bears twice this if both really pull. Smooth neck 8 wide, thread 16 wide lower down"""
+    p = Q.LONG; L = p["deep"] / 1e3; top = p["deep"] - p["point"] - p["thread"]; w = lambda z: 1e-3 * (p["core"] if z * 1e3 < top else p["d"]); wide = lambda z: 1e-3 * p["d"]; d, h = p["core"], p["rod"]; W = math.pi / 32 * (d ** 4 - h ** 4) / d
+    ip, ist = math.pi / 64 * (d ** 4 - h ** 4) * 2500, math.pi / 64 * 4 ** 4 * 200000; out = {}
+    for k in SOILS:
+        c = ST.CL[k][0]; s = (np.mean(c[0]) * 1e3, np.mean(c[1]), np.mean(c[2]) * 1e3); arm = max(balance(L, f, s, m)[1] / balance(L, f, s, m)[0] for f in (w, wide) for m in ("hansen", "broms"))
+        F = 15 * W / (arm * 1e3); out[k] = dict(arm_mm=round(arm * 1e3), alone_one_N=round(F), alone_pair_kg=round(2 * F / G, 1), with_rod_pair_kg=round(2 * F * (ip + ist) / ip / G, 1), rod_MPa_at_4_kg=round(4 * G / 2 * arm * 1e3 * ist / (ip + ist) / (math.pi * 64 / 32)))
+    return out
+
+
 if __name__ == "__main__":
     mass = json.load(open(HERE + "/checks.json"))["pieces"] if os.path.exists(HERE + "/checks.json") else {}; g = lambda n: mass.get(n, {}).get("grams", 14.)
     out = dict(note="calculated before any pull, newtons", unit="N", pieces={}, extra={}, strength={n: strength(n) for n in Q.UP}); out["strength_blades_MPa"] = blades(); print(json.dumps(out["strength"], indent=0), out["strength_blades_MPa"]); rd = lambda d: {a: None if b is None else float(f"{b:.2g}") for a, b in d.items()}
@@ -99,5 +110,6 @@ if __name__ == "__main__":
     out["extra"]["thick_stick_55_deep"] = {k: rd(upright("thick_stick", k, Q.SHORT)) for k in SOILS}
     out["extra"]["dart_drill_leaning_50"] = {k: dict(method1=round(leaning(k, "low")[1], 1), method2=round(leaning(k, "broms")[1], 1)) for k in SOILS}
     out["ratios"] = ratios(); print(json.dumps(out["ratios"], indent=0))
+    out["long_screw_strength"] = long_pair(); print("LONG", json.dumps(out["long_screw_strength"]))
     out["check_against_project"] = {k: round(ST.BEST.get(k, 1) * pct([balance(.1, lambda z: .02, s, "hansen", 24, 0.)[0] for s in ST.soils(k, N)])[1], 1) for k in SOILS}
     print(json.dumps(out["extra"])); print("20 x 100 without a point, cord at the ground (the project says 7, 33, 31, 90, 230):", out["check_against_project"]); json.dump(out, open(HERE + "/prediction.json", "w"), indent=1)

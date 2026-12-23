@@ -1,0 +1,31 @@
+today, 6.5 kg               0 deg | 2 kg  0.13 tips   (weak anchor, no reserve  0.00) | 3 kg  0.16 tips   (weak anchor, no reserve  0.00) | 5 kg  0.18 anchor (weak anchor, no reserve  0.00) | 10 kg  0.13 anchor (weak anchor, no reserve  0.00)
+today, 6.5 kg              15 deg | 2 kg -0.13 tips   (weak anchor, no reserve -0.26) | 3 kg -0.11 anchor (weak anchor, no reserve -0.26) | 5 kg -0.14 anchor (weak anchor, no reserve -0.26) | 10 kg -0.18 anchor (weak anchor, no reserve -0.26)
+half way, 3.4 kg            0 deg | 2 kg  0.39 anchor (weak anchor, no reserve  0.00) | 3 kg  0.33 anchor (weak anchor, no reserve  0.00) | 5 kg  0.25 anchor (weak anchor, no reserve  0.00) | 10 kg  0.16 anchor (weak anchor, no reserve  0.00)
+half way, 3.4 kg           15 deg | 2 kg -0.01 anchor (weak anchor, no reserve -0.26) | 3 kg -0.04 anchor (weak anchor, no reserve -0.26) | 5 kg -0.10 anchor (weak anchor, no reserve -0.26) | 10 kg -0.16 anchor (weak anchor, no reserve -0.26)
+light, short throw 2.1 m    0 deg | 2 kg  0.72 anchor (weak anchor, no reserve  0.00) | 3 kg  0.53 anchor (weak anchor, no reserve  0.00) | 5 kg  0.35 anchor (weak anchor, no reserve  0.00) | 10 kg  0.19 anchor (weak anchor, no reserve  0.00)
+light, short throw 2.1 m   15 deg | 2 kg  0.21 anchor (weak anchor, no reserve -0.26) | 3 kg  0.09 anchor (weak anchor, no reserve -0.26) | 5 kg -0.03 anchor (weak anchor, no reserve -0.26) | 10 kg -0.14 anchor (weak anchor, no reserve -0.26)
+light, long throw 3.6 m     0 deg | 2 kg  0.73 anchor (weak anchor, no reserve  0.00) | 3 kg  0.54 anchor (weak anchor, no reserve  0.00) | 5 kg  0.36 anchor (weak anchor, no reserve  0.00) | 10 kg  0.19 anchor (weak anchor, no reserve  0.00)
+light, long throw 3.6 m    15 deg | 2 kg  0.22 anchor (weak anchor, no reserve -0.26) | 3 kg  0.10 anchor (weak anchor, no reserve -0.26) | 5 kg -0.03 anchor (weak anchor, no reserve -0.26) | 10 kg -0.13 anchor (weak anchor, no reserve -0.26)
+guesses that matter, light short throw, 3 kg: {'wheelbase 0.18': 0.53, 'wheelbase 0.24': 0.53, 'wheelbase 0.30': 0.53} {'slope hold x0.5': 0.01, 'slope hold x0.65': 0.09, 'slope hold x0.9': 0.22}
+heaviest things on top so that a wheel share of 0.3 / 0.5 / 0.7 still works, hold 30 N, level: {2: [4.8, 2.1, 0.9], 3: [3.8, 1.1, -0.1], 5: [1.8, -0.9, -2.1], 10: [-3.2, -5.9, -7.1]}
+way for the rover: line = throw + 0.01 - 0.07 - 0.12; minus 0.8 m stop; minus digging
+  throw 1.7: digging 0.4 m -> 0.32 m, 0.66 m -> 0.06 m, 1.2 m -> -0.48 m
+  throw 2.14: digging 0.4 m -> 0.76 m, 0.66 m -> 0.50 m, 1.2 m -> -0.04 m
+  throw 2.5: digging 0.4 m -> 1.12 m, 0.66 m -> 0.86 m, 1.2 m -> 0.32 m
+  throw 3.6: digging 0.4 m -> 2.22 m, 0.66 m -> 1.96 m, 1.2 m -> 1.42 m
+  throw 2.8: digging 0.4 m -> 1.42 m, 0.66 m -> 1.16 m, 1.2 m -> 0.62 m
+set before, screw holds  7 N, level              2 / 3 / 5 kg: [0.19, 0.14, 0.09]
+set before, screw holds  7 N, stuck driving up   2 / 3 / 5 kg: [0.45, 0.4, 0.35]
+set before, screw holds  7 N, stuck driving down 2 / 3 / 5 kg: [-0.13, -0.17, -0.2]
+set before, screw holds 15 N, level              2 / 3 / 5 kg: [0.42, 0.3, 0.19]
+set before, screw holds 15 N, stuck driving up   2 / 3 / 5 kg: [0.67, 0.55, 0.45]
+set before, screw holds 15 N, stuck driving down 2 / 3 / 5 kg: [0.01, -0.07, -0.14]
+set before, screw holds 25 N, level              2 / 3 / 5 kg: [0.69, 0.49, 0.31]
+set before, screw holds 25 N, stuck driving up   2 / 3 / 5 kg: [0.95, 0.75, 0.57]
+set before, screw holds 25 N, stuck driving down 2 / 3 / 5 kg: [0.19, 0.06, -0.06]
+set before, screw holds 52 N, level              2 / 3 / 5 kg: [0.87, 0.62, 0.39]
+set before, screw holds 52 N, stuck driving up   2 / 3 / 5 kg: [1.13, 0.88, 0.65]
+set before, screw holds 52 N, stuck driving down 2 / 3 / 5 kg: [0.61, 0.36, 0.13]
+set before, screw holds 95 N, level              2 / 3 / 5 kg: [0.87, 0.62, 0.39]
+set before, screw holds 95 N, stuck driving up   2 / 3 / 5 kg: [1.13, 0.88, 0.65]
+set before, screw holds 95 N, stuck driving down 2 / 3 / 5 kg: [0.61, 0.36, 0.13]

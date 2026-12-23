@@ -55,7 +55,8 @@ What moves, in plain words:
 
 ## 4. What to do
 
-1. **T1 part A first**, and add two pushes: 500 g and 1 kg. My prediction for one drill (`t1a.txt`), share of tries that bite and go on: **dug bed** 0 to 35 % at 150 g, 0 to 78 % at 300 g, 38 to 100 % at 1 kg. **Settled loam** none at 150 g, 0 to 3 % at 300 g, 0 to 92 % at 1 kg. **Damp sand** 40 to 100 % at 150 g. The wide ranges are the two open doubts, and this test closes them. **If it bites in settled loam at 150 g, this whole page is too strict.**
+0. **Before all this, since 24 December: one drill by hand**, no motor (`../drill_bite/BITE_TEST.pdf`). It answers the same question in 20 minutes.
+1. **Then T1 part A**, and add two pushes: 500 g and 1 kg. My prediction for one drill (`t1a.txt`), share of tries that bite and go on: **dug bed** 0 to 35 % at 150 g, 0 to 78 % at 300 g, 38 to 100 % at 1 kg. **Settled loam** none at 150 g, 0 to 3 % at 300 g, 0 to 92 % at 1 kg. **Damp sand** 40 to 100 % at 150 g. The wide ranges are the two open doubts, and this test closes them. **If it bites in settled loam at 150 g, this whole page is too strict.**
 2. **The rod test** (`NAIL_TEST.md`, one page) on the same spots, then `predict.py`. It extends T7, it is not a new kind of test.
 3. For a first show with today's dart: damp sand, or a bed dug the same day, where the 8 mm rod needs under 0.5 kg.
 

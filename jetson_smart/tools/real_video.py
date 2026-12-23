@@ -59,6 +59,15 @@ def run(folder, h, pitch):
         out["standing, seen speed m/s, 95 % below"] = round(float(np.percentile(np.abs(A[still, 2]), 95)), 4)
     out["highest chance of stuck while driving"] = round(max(r[6] for r in rows), 3)
     out["false alarms"] = alarms
+    # the webcam alone: the wheels' speed is taken as the order, the judge is not told that the wheels really turn
+    eye, j, n, was, st = MotionEye(camera(h, pitch)), StuckJudge(), 0, False, {}
+    for t, f in pics:
+        w = at(od, t)
+        a = j.update(t, w[0], w[1], None, None, eye.update(cv2.imread(f), t))
+        n += a.state == "stuck" and not was
+        was = a.state == "stuck"
+        st[a.state] = st.get(a.state, 0) + 1
+    out["webcam alone: false alarms"], out["webcam alone: pictures called"] = n, st
     # spliced: the longest time of standing still, wheels claim 0.33 m/s
     runs, cur = [], []
     for (t, f) in pics:

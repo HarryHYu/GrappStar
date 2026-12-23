@@ -3,7 +3,7 @@ Rail frame: x forward along the rail, y left, z up; z = 0 is the top of the rail
 import json, math, os, sys
 import cadquery as cq
 H = os.path.dirname(os.path.abspath(__file__))
-STROKE = float(os.environ.get("STROKE", 163)); D = 241-STROKE; TAG = "" if D else "_long"      # 163 mm draw: about 5 m/s.  STROKE=241: the long one, about 7 m/s
+STROKE = float(os.environ.get("STROKE", 212)); D = 241-STROKE; TAG = {212: "", 241: "_long", 163: "_short"}[STROKE]      # 212 mm draw: 3.0 m.  STROKE=163: 2.1 m, 241: 3.6 m
 SP_FREE, SP_HOME = 165.0, 189.0                     # spring: hook to hook, free and at home
 TILT = 27.0
 FW, FT, WO, WT, WZ = 26.0, 3.5, 14.5, 3.0, -24.0    # rail: half width and thickness of the top, outer face, thickness and lower end of the two walls
@@ -14,7 +14,7 @@ PIN_X = TAB_X+STROKE+SP_HOME                        # front spring pin
 HOME = STROKE; RING_D = 24.0; STOP_X = HOME+SL+RING_D
 FLOOR = 4.0                                         # top of the sled, the scoop's keel lies on it
 FACE_X = 48.0                                       # where the pusher touches the scoop's arm web
-BAR_X = (141.0,)                                    # red bar: just in front of the scoop
+BAR_X = (143.0,)                                    # red bar: just in front of the scoop
 LIP = -10.0; BLK = (-28.5, -14.0)                   # the rail pushes with this edge against the step of the rear foot; screws of the hook block
 KEY = 16.0                                          # keys of the joint, this far from its middle
 INS, FREE, TAP = 2.0, 1.7, 1.35                     # radii: hole for an insert, free hole, hole that an M3 screw cuts its thread into
@@ -45,8 +45,8 @@ def rail():
         for bx in BAR_X: r = r.cut(box(bx-.3, bx+8.3, *sy(k, 16.7, 22.3), -5, 1))                # sockets of the red bar
         r = r.cut(cyl("x", FREE, STOP_X-1, STOP_X+30, k*27, -11)).cut(cyl("x", 3.2, STOP_X+4, STOP_X+40, k*27, -11))
         for x in (XJ-24, XJ-8, XJ+8, XJ+24): r = r.cut(cyl("y", TAP, *sy(k, 5, 20), x, -16))
-        for a, b in ((20, 49), (52, 81), (104, 132), *(((238, 270),) if D else ((245, 285), (290, 330))), (406-D, 430-D)): r = r.cut(prof([(a, -9), (b, -9), (b-9, -18), (a+9, -18)], *sy(k, 5, 20)))   # windows, lighter
-    r = r.cut(box(STOP_X+12, X1+1, -10.5, 10.5, -2.1, 1))                                              # shallow groove: the scoop's keel sinks a little while it leaves
+        for a, b in ((20, 49), (52, 81), (104, 132), *(((238, 270),) if D > 50 else ((243, 270), (276, 303)) if D else ((245, 285), (290, 330))), (406-D, 430-D)): r = r.cut(prof([(a, -9), (b, -9), (b-9, -18), (a+9, -18)], *sy(k, 5, 20)))   # windows, lighter
+    r = r.cut(box(STOP_X+12, X1+1, -10.5, 10.5, -1.6, 1))                                              # shallow groove: the scoop's keel sinks a little while it leaves
     r = r.cut(cyl("y", 5.15, -20, 30, PIN_X, SP_Z))
     return r.cut(cyl("y", INS, 17.5, 24, PIN_X+4, -19.2)).cut(cyl("y", TAP, 13, 24, PIN_X+4, -19.2))
 def rail_rear(): return rail().intersect(box(X0-1, XJ, -60, 60, -60, 60))
@@ -54,7 +54,7 @@ def rail_front(): return rail().intersect(box(XJ, X1+1, -60, 60, -60, 60))
 def splice(k=1):
     """joins the two rail halves, outside on each wall; two keys carry the blow, the screws only hold it on"""
     s = box(XJ-32, XJ+32, *sy(k, WO+.1, WO+4.1), -23, -9.5)
-    for x in (XJ-KEY, XJ+KEY): s = s.union(box(x-3.35, x+3.35, *sy(k, WO-WT+.2, WO+1), -20.35, -11.65))
+    for x in (XJ-KEY, XJ+KEY): s = s.union(box(x-3.27, x+3.27, *sy(k, WO-WT+.2, WO+1), -20.2, -11.8))
     for x in (XJ-24, XJ-8, XJ+8, XJ+24): s = s.cut(cyl("y", FREE, *sy(k, 5, 30), x, -16))
     return s
 def sled(x=0.):
@@ -84,8 +84,8 @@ def hook_block():
     return b.cut(cyl("y", 3.15, -30, 30, HX, 6.5)).cut(cyl("y", INS, 20, 27, HX+PS, 6.5)).cut(cyl("y", TAP, 15, 27, HX+PS, 6.5))
 PS = 10.5
 def hook_pin():
-    """one smooth pin through both hooks and all four holders; a screw at its flat head keeps it in"""
-    p = cyl("y", 3, -25.5, 26.5, HX, 6.5).union(box(HX-4, HX+PS+4, 26.2, 29.2, 2.7, 10.3)); return p.cut(cyl("y", FREE, 20, 40, HX+PS, 6.5))
+    """one smooth 5.6 mm pin, flat below so that it lies on the bed, through both hooks and all four holders; a screw at its flat head keeps it in"""
+    p = cyl("y", 2.8, -25.5, 26.5, HX, 6.5).cut(box(HX-5, HX+5, -30, 30, 0, 4.1)).union(box(HX-4, HX+PS+4, 26.2, 29.2, 4.1, 10.3)); return p.cut(cyl("y", FREE, 20, 40, HX+PS, 6.5))
 LEAN = math.tan(math.radians(15))
 def CATCH(z): return 6+LEAN*(z-4)+.6                    # rear face of the hook's nose, 0.6 mm from the sled's edge
 def hook(k=1, deg=0.):
@@ -100,8 +100,8 @@ def bumper(k=1, squeeze=0.):
     c = cq.Workplane("XY").center(HOME+SL+RING_D/2, k*28).circle(RING_D/2).circle(RING_D/2-3.2).extrude(12).translate((0, 0, -17))
     c = c.union(box(STOP_X-6, STOP_X, k*27-6, k*27+6, -17, -5)); return c.cut(cyl("x", TAP, STOP_X-5, STOP_X+5, k*27, -11))
 def red_bar(i=0):
-    x = BAR_X[i]; b = box(x, x+8, -26, 70, .4, 9).union(pair(lambda k: box(x, x+8, *sy(k, 17, 22), -20, 3))).union(box(x, x+8, -26, 26, 0.4, 42))
-    b = b.cut(box(x-1, x+9, -14, 14, 16, 36)).union(box(x, x+8, 66, 150, .4, 20)).cut(box(x-1, x+9, 82, 142, 5.5, 15)).cut(cyl("x", 2, x-1, x+9, 74, 13))
+    x = BAR_X[i]; b = box(x, x+8, -26, 70, .4, 9).union(pair(lambda k: box(x, x+8, *sy(k, 17, 22), -20, 3))).union(box(x, x+8, -26, 26, 0.4, 26))
+    b = b.union(box(x, x+8, 66, 150, .4, 20)).cut(box(x-1, x+9, 82, 142, 5.5, 15)).cut(cyl("x", 2, x-1, x+9, 74, 13))
     return b
 # --- parts that stand on the rover's deck.  They are drawn in the deck frame: X forward, Z up, origin = rear lower corner of the rail turned by TILT ---
 T = math.radians(TILT); ZR = 6.0                      # the rail's lowest corner is this far above the deck
@@ -119,7 +119,7 @@ def saddle(x, L, y1, zlow):
     return out
 def rear_foot():
     c = pt(FOOT_X, 0); f = saddle(FOOT_X, 9.5, 27, 0).union(pair(lambda k: box(c[0], c[0]+14, *sy(k, WO+.3, 27), 0, 60)).cut(to_deck(box(X0-80, X1+80, -80, 80, -FT, 200)))).union(box(c[0]-14, c[0]+22, -40, 40, 0, 4)).cut(to_deck(box(X0-20, 60, -WO-.3, WO+.3, WZ-.3, 40)))
-    w = to_deck(box(-24, -1, -11.2, 11.2, -15, -8.3).union(box(-24, -1, -6, 6, -60, -8.3)).union(box(LIP+.2, -1, -11.2, 11.2, -9, -FT-.3)))                  # stands inside the rail; its step takes the blow
+    w = to_deck(box(-24, -1, -11.2, 11.2, -60, -8.3).union(box(LIP+.2, -1, -11.2, 11.2, -9, -FT-.3)))                  # stands inside the rail; its step takes the blow
     f = f.union(w.intersect(box(-100, 200, -60, 60, 0, 200))).union(box(c[0], 53, -12, 12, 0, 4))
     for x in (c[0]-8, c[0]+16):
         for y in (-34, 34): f = f.cut(cyl("z", FREE, -1, 6, x, y))

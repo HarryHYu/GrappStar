@@ -80,7 +80,7 @@ cases="| | Who | When | Mass, kg | Ground | What happened | What it cost | How i
 for r in rows:
     l=r["link"].split(" ; "); L=f"[{r['place_in_source']}]({l[0]})"+(f", [link 2]({l[1]})" if len(l)>1 else "")
     cases+=f"| {r['no']} | {r['who']} | {r['when']} | {r['mass_kg']} | {r['ground']} | {r['what_happened']} | {r['cost']} | {r['how_free']} | {r['told_by'][0]} | {L} |\n"
-t=(pathlib.Path(__file__).with_name("CASES.template.md")).read_text()
+t=(pathlib.Path(__file__).with_name("CASES.tpl.md")).read_text()
 for k,v in dict(GROUND=G,MASS=W,FREED=H,TOLD=T,CASES=cases).items(): t=t.replace("{{"+k+"}}",v)
 assert "{{" not in t
 (OUT/"CASES.md").write_text(t)

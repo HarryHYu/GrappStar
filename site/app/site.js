@@ -261,7 +261,7 @@ __out.default = [[140,13.0],[-45,5.0],[-66,4.8],[31,3.5],[-103,5.0],[80,8.9],[-1
 });
 grappstar.def('js/data-sheets.js', (__out, __use, __load, fetch) => { 'use strict';
 // Made by src/build.py: the pages of the paper sheets, width and height in pixels.
-__out.default = {"know-your-machine":{"title":"Know your machine","pages":[[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500]],"from":"7a53b6fa8873"},"test-sheets":{"title":"Test sheets","pages":[[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500]],"from":"b8f30f326db8"},"mounting-sheet":{"title":"The launcher on the rover","pages":[[1060,1500]],"from":"56bd0b5202a3"},"test-day-card":{"title":"Test day card","pages":[[1061,1500]],"from":"d4fed00930a3"},"weekend-test":{"title":"Three weekend tests","pages":[[1060,1500],[1060,1500]],"from":"0057dc366d5e"},"hazards":{"title":"What can go wrong","pages":[[1725,1220],[1725,1220],[1725,1220],[1725,1220]],"from":"5c163483448b"}};
+__out.default = {"know-your-machine":{"title":"Know your machine","pages":[[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500]],"from":"bacc19d2428b"},"test-sheets":{"title":"Test sheets","pages":[[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500]],"from":"b8f30f326db8"},"mounting-sheet":{"title":"The launcher on the rover","pages":[[1060,1500]],"from":"56bd0b5202a3"},"test-day-card":{"title":"Test day card","pages":[[1061,1500]],"from":"d4fed00930a3"},"weekend-test":{"title":"Three weekend tests","pages":[[1060,1500],[1060,1500]],"from":"0057dc366d5e"},"hazards":{"title":"What can go wrong","pages":[[1725,1220],[1725,1220],[1725,1220],[1725,1220]],"from":"5c163483448b"}};
 });
 grappstar.def('js/data-throws.js', (__out, __use, __load, fetch) => { 'use strict';
 // Made with physics.js: 1, 2 and 3 springs, rail at 34 degrees. p = path of the dart, f = the rope every 0.04 s, all in metres.
@@ -383,7 +383,7 @@ const FADE = .05;
 
 const film = $('.film'), canvas = $('canvas', film), chaps = $$('.chaps>li', film), caps = chaps.map(c => $('.cap', c)), last = chaps.length - 1;
 const gauge = $('.gauge', film), end = $('.end', film);
-let stage = null, whole = false, spots = [], vh = 1, now = -1, place = 0;
+let stage = null, whole = false, spots = [], vh = 1, now = -1, place = 0, names = null;
 const upright = matchMedia('(max-aspect-ratio:10/11)');
 
 const flat = () => {
@@ -480,6 +480,7 @@ const update = () => {
     });
   }
   if (!whole) live();
+  names?.();                 // the words have moved: which names of parts may stand beside them now
 };
 const ask = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
 
@@ -530,12 +531,14 @@ else {
   addEventListener('scroll', ask, { passive: true });
   new ResizeObserver(() => { measure(); ask(); }).observe(document.body);
   // the picture first, then the film: the scene starts to load when the page itself is complete
-  const free = l => l.id !== 'rover' && place - now < PLAN[Math.max(0, now)].text[1] && place - now > PLAN[Math.max(0, now)].text[0] - .04
+  const free = l => gauge.classList.contains('on') && l.x < gauge.offsetLeft + gauge.offsetWidth && l.y < gauge.offsetTop + gauge.offsetHeight + 14 ? false       // not under the needle
+    : l.id !== 'rover' && place - now < PLAN[Math.max(0, now)].text[1] && place - now > PLAN[Math.max(0, now)].text[0] - .04
     ? low ? l.y < words.y - 20 : l.x > words.x - 2 || l.y < words.y - 24 : true;       // not under the words
   const say = $('.wait', film);
   const begin = async () => {
     film.classList.add('loading');
-    stage = await startStage(canvas, { fail: flat, early: true, onFrame: frame, onLabel: nameTags($('.labels', film), canvas, free),
+    names = nameTags($('.labels', film), canvas, free);
+    stage = await startStage(canvas, { fail: flat, early: true, onFrame: frame, onLabel: names,
       onProgress: p => { film.style.setProperty('--l', p); say.textContent = `The 3D film is loading: ${Math.round(p * 100)} %`; } });
     if (!stage) return;
     measure();
@@ -1310,7 +1313,7 @@ function dartSVG({ arm = 49.75, leg = 0, body = 'currentColor', skin = body, dri
 Object.assign(__out, { calm, $, $$, clamp, smooth, mix, whenNear, whileSeen, dartSVG });
 });
 grappstar.def('js/sound.js', (__out, __use, __load, fetch) => { 'use strict';
-// The sound of the film, off until somebody asks for it. The clips are computed (scene/tools/sound.py) and come as one plain script, app/sound.js, with the first tap.
+// The sound of the film, off until somebody asks for it. The clips are computed (scene/tools/sound.py, the shot in docs/media/src/sound.py) and come as one plain script, app/sound.js, with the first tap.
 const { clamp, smooth } = __use('js/site.js');
 
 // button: "Sound: off". Gives back a function that wants to know, for every picture, where the film is: { s, bang, dig, pull }
@@ -1390,7 +1393,7 @@ function nameTags(box, canvas, show) {
   let last = [];
   return (list = last, cut) => {
     last = list;
-    box.classList.toggle('cut', !!cut);          // another picture: the old names go at once
+    if (list.length && cut !== undefined) box.classList.toggle('swap', cut);          // another picture: the old names go at once
     const seen = new Set();
     for (const l of list) {
       let t = tags.get(l.id);
@@ -1412,6 +1415,43 @@ function nameTags(box, canvas, show) {
   };
 }
 Object.assign(__out, { startStage, nameTags });
+});
+grappstar.def('js/story-page.js', (__out, __use, __load, fetch) => { 'use strict';
+// The dart in the middle changes from version to version while the text goes by. Without a script, or when less motion
+// is wanted, every step keeps its own picture and nothing here is needed.
+const { $, $$, calm } = __use('js/site.js');
+
+const box = $('.story');
+if (box && !calm && 'IntersectionObserver' in window) {
+  box.classList.add('live');
+  const view = $('.view', box), imgs = $$('img', view), buttons = $$('[data-pick]', box), name = $('.name', box);
+  const show = v => {
+    for (const i of imgs) {
+      const on = i.dataset.v === v;
+      if (on && !i.src) i.src = i.dataset.src;
+      i.classList.toggle('on', on);
+    }
+    buttons.forEach(b => b.setAttribute('aria-pressed', b.dataset.pick === v));
+    name.textContent = `Version ${v}`;
+    view.setAttribute('aria-label', `The dart, version ${v}`);
+  };
+  buttons.forEach(b => b.addEventListener('click', () => show(b.dataset.pick)));
+  const steps = $$('.told li[data-v]', box);
+  // the step that is at the reading line, three quarters down the window, gives the picture
+  let now = null, queued = false;
+  const read = () => {
+    queued = false;
+    let at = steps[0];
+    for (const s of steps) if (s.getBoundingClientRect().top < innerHeight * .72) at = s;
+    if (at !== now) { now = at; show(at.dataset.v); }
+  };
+  const ask = () => { if (!queued) { queued = true; requestAnimationFrame(read); } };
+  addEventListener('scroll', ask, { passive: true });
+  addEventListener('resize', ask);
+  read();
+  // all nine are small: fetch them once the story is near
+  setTimeout(() => imgs.forEach(i => { if (!i.src) i.src = i.dataset.src; }), 1500);
+}
 });
 grappstar.def('js/throws.js', (__out, __use, __load, fetch) => { 'use strict';
 // The three calculated throws, drawn to scale: launcher on the rover, level ground, rope on.

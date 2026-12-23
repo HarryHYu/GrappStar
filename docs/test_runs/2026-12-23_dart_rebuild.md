@@ -46,7 +46,7 @@ Not run (pictures, viewer and zip files, or tools that change the source): `shot
 | Wiring programs | 0.9 | 47 wires all get through; wire room OK, 3.99; cut list identical |
 | Launcher fit, project settings | 6.0 | FITS |
 | Launcher fit, `kedge/launcher_fit.py ../kedge/out37` | 6.1 | FITS |
-| `flight37.py` | 2.8 | nose first in every case; log identical |
+| `flight37.py` | 2.8 | log identical; 10 of 12 printed cases nose first (see notes) |
 | Righting and tow simulation | 7.7 | 170 of 170 righted; result file identical |
 | `sliceall37.py`, `cleanmesh.py` | 1.5 | no slicer errors; hours and grams identical; meshes whole |
 | Sheets and pictures remade | 2.2 | text of all 5 PDFs identical; pictures identical |
@@ -81,5 +81,6 @@ No STL or print file part differs by more than 0.02 mm. Each item below was trac
 None. One mistake of mine: the first firmware test run used a copy without `jetson/`, so the 10 rover client tests were skipped. The script still printed "Jetson client tests OK" (`firmware/dart/sim/test_jetson_client.py:40` skips, `run_tests.sh` does not notice). Rerun with the folder: 10 of 10 pass.
 
 ## Notes for the print (same in the committed reports, so not new)
+- Flight (`phys37/flight37.log`): with one spring (4.24 m/s) the dart is not nose first in some 47 degree rail cases (rover tilted 13 degrees nose up), at both line drags. The project notes already record this.
 - Leg coupler socket on the motor's stub: safety factor 0.78 without friction, 1.24 with, at the highest righting load (`calc37.py`). The project notes already call it the part that gives first.
 - `walls37.py`, material under 1.2 mm: frame 59.5 mm3, tail cover 12.7, lid 114, lower tray 16, upper tray 2.5. The project notes explain the first two. The lid area is 1.0 mm thick (a 0.2 mm pocket over the motor, noted in `V37_PROGRESS.md`). The lower tray is 0.9 mm thick at one spot checked (x 101.5, y 9.3); I did not trace why.

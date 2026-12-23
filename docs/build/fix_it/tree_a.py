@@ -38,6 +38,8 @@ M("danger", "Danger now", [
     ("*It smokes, hisses, swells or burns", "t_batt", "x_fire"),
     ("*The launcher is drawn and something is wrong", "l_bar", "x_drawn"),
     ("*The big motor does not stop, or starts by itself", "l_motor", "x_run"),
+    ("*I hold the hand crank and it does not turn light", "w_gears", "x_crank"),
+    ("*The hand crank slipped out of my hand", "w_gears", "x_slip"),
     ("*A finger, hair or cloth is caught", "w_gears", "x_caught"),
     ("*Somebody is hurt", None, "x_hurt"),
     ("*A spring broke or came off", "l_spring", "x_spring"),
@@ -56,6 +58,14 @@ E("x_run", "Everybody back, behind the launcher, at once", [
     "Pull the string of the yellow plug.", "No string? Wait until it has <b>just shot</b>. Then go in from behind and pull the yellow plug.",
     "Do not use it again before the motor driver is changed or checked."],
     [("CE", "a drawn launcher after about 1 second, one with the sled at the front after about 7 seconds")], kind="stop", pic="l_who", still="x_drawn")
+S("x_crank", "Keep holding the crank. Do not bring it up", ["The brake does not hold. If you let go, the springs hit it about three times as hard as they pull.", "Everybody else behind you. Nobody in front.",
+    "Is the heavy crate on the board? Then <b>push on, over the top and right round, until it shoots.</b>", "No crate on it? Keep holding and call the adult. The crank can lift the launcher.", "Then look: the sled is at the front. Only now let go.", "Springs off. Glasses and glove on."],
+    "xk1", [("L4", "Keep holding, do not bring it up. Push on, over the top and right round, until it shoots (the heavy crate must be on the board for that), then springs off."), ("L4", "hit the brake about three times as hard as they pull")], "spring", btn="It has shot. The springs are off", pic="w_gears")
+S("x_slip", "Stay behind. Finish this shot with slow hands", ["The springs fell back a little and hit the brake hard. That is nearly all it can take.", "Nobody in front. The dummy still lies in it? Then finish the shot, slowly. Never let go again.", "The handle does not turn light? Go back and tap <b>I hold the hand crank and it does not turn light</b>.", "It has shot, the sled is at the front: springs off.", "Not sure if it can hold? Hands off, everybody back, ask for help."],
+    "xk1", [("L4", "Finish that shot with slow hands, springs off, take the gears out")], "spring", btn="It has shot. The springs are off", pic="w_gears")
+E("xk1", "No spring goes on before you have looked inside", ["Springs off, crank off. Take the gears out.", "Look with a torch: the teeth, the <b>two small keys</b>, and the rib of the gear's axle. White, bent or cracked: new part.", "Put it together again as on the building sheet. Then the pull test with 5, 10 and 15 kg (tap What next)."],
+    [("L4", "look at the teeth, the two keys and the axle's rib before you draw again")], risk="spring", pic="w_brake", kind="stop", still="lbp")
+N["xk1"].update(sl="What next")
 E("x_caught", "Pull the yellow plug, then the battery", [
     "Never turn the motor to get free.", "<b>Sled at the front:</b> an adult pulls the two bits of filament out of the small gear. Now the gears turn by hand.",
     "Hair or cloth: cut it.", "<b>Sled not at the front:</b> leave the bits in, take nothing off the launcher, call 000."],

@@ -24,16 +24,16 @@ Found while writing `fix_it.html`. On each of these the page says so and ends wi
 | Dart stuck in the ground (`g_dig`) | "dig it out" | how, without hurting drills and arms |
 | Rope caught on a stone or root (`gr2`) | never cut a tight rope | the rest |
 | Hard dry ground (`gb3n`) | no value, the drills do not bite | nothing for this version |
-| Slope of 20 degrees or more (`gu2n`) | it slides or rolls away, also with program 4.8 (simulated) | level ground |
+| Launcher: nothing flew a second time, motor works, rope soft (`ld_shoot`) | sheet: go on with step 5, the hand crank | whether the rope has to be felt again before that. The page stops there and asks |
+| Slope of more than 20 degrees (`gu2n`) | with program 4.8 up to 15 degrees works in the simulation, steeper the dart slides or rolls away | nothing for this version |
 | Soft nose never clicks (`mn1`) | letter F of the fit test | a repair |
 
 ## Places where our papers contradict each other or the program
 
 1. **Repaired:** the short commands (`cal seated`, `set springs 0`) were refused by the console of the rover computer. It takes them now, a wrong command gets the right spelling, and a test runs every printed command through the console and through the real launcher program (`jetson/tests/test_paper_commands.py`).
 2. **Repaired:** the old distances in `firmware/base/BENCH_TEST.md`, part 2 C.
-3. **Decided, not yet on the sheets:** the red bar comes out before a tight rope is cut, and stays in when the cross piece leans on it (then nobody cuts). The page says it. The emergency card (box 4 B) and the last page of the motor sheet (step 2) do not mention the bar there.
-4. `testkit/protocols/T3_righting.md` asks for a slope of a hand's width on half a metre, about 10 degrees. There the present program fails about every second time (simulated).
-5. The dart's wiring cheat sheet (PDF) says that the pad SLP may stay empty. The wiring sheet says that both SLP wires are fitted.
+3. **Repaired:** the red bar comes out before a tight rope is cut, and stays in when the cross piece leans on it (then nobody cuts). Page, emergency card (box 4 B) and motor sheet (step 2) now say the same.
+4. The dart's wiring cheat sheet (PDF) says that the pad SLP may stay empty. The wiring sheet says that both SLP wires are fitted.
 
 ## What could not be checked
 

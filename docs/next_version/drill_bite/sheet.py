@@ -26,13 +26,13 @@ def picture():
     gx = 285; ax.add_patch(Polygon([(185, 0), (375, 0), (375, 30), (185, 30)], fc=SOIL, ec="none", zorder=-5)); ax.plot([185, 375], [30, 30], color="#8a5a2b", lw=1.6)
     T = turned(45); tip = T @ np.array([102.63, 0, 0]); draw(ax, drill("R"), BLUE, -90, 0, (gx - tip[0], 28 - tip[2]), T); hx, hz = gx - tip[0] + 8.7 * T[0, 0], 28 - tip[2] + 8.7 * T[2, 0]; u = np.array([T[0, 0], T[2, 0]])
     ax.annotate("", (hx - 3 * u[0], hz - 3 * u[1]), (hx - 34 * u[0], hz - 34 * u[1]), arrowprops=dict(arrowstyle="-|>", color="#2a78d6", lw=5, mutation_scale=26)); ax.text(hx - 12 * u[0] + 10, hz - 28 * u[1] + 8, "push along the drill:\n150 g, then 300 g, then 1 kg", fontsize=10.5, va="center", ha="left", color=INK)
-    w = np.degrees(math.atan2(-u[1], -u[0])); a = np.radians(np.linspace(w, 180 if u[0] > 0 else 0, 30)); ax.plot(gx + 40 * np.cos(a), 30 + 40 * np.sin(a), color=INK, lw=1); ax.text(gx + 47 * math.cos(a[15]), 30 + 47 * math.sin(a[15]), "45°", ha="center", va="center", fontsize=11)
+    w = np.degrees(math.atan2(-u[1], -u[0])); a = np.radians(np.linspace(w, 180 if u[0] > 0 else 0, 30)); ax.plot(gx + 40 * np.cos(a), 30 + 40 * np.sin(a), color=INK, lw=1); ax.text(gx + 58 * math.cos(a[15]), 30 + 47 * math.sin(a[15]), "45°\n(flat: 20°)", ha="center", va="center", fontsize=11)
     ax.add_patch(Polygon([(330, 30), (340, 30), (340, 110), (330, 110)], fc="#f2d16b", ec=INK, lw=.8))
     for k in range(17): ax.plot([330, 336 if k % 2 == 0 else 333.5], [30 + 5 * k] * 2, color=INK, lw=.7)
     ax.text(344, 70, "ruler,\nin the film", fontsize=10, va="center"); ax.text(280, 14, "ground", ha="center", va="center", fontsize=10.5); ax.text(280, -17, "One finger pushes on the back end,\nthe other hand turns", ha="center", fontsize=10.5, color=INK)
     ax.set_xlim(-45, 382); ax.set_ylim(-27, 150); ax.set_aspect("equal"); ax.axis("off"); fig.savefig(HERE + "/img/bite.png", dpi=190, bbox_inches="tight", pad_inches=.03); plt.close(fig)
-CSS = """@page{size:A4;margin:12mm 15mm}body{font:10.6pt/1.34 "Liberation Sans",Arial,sans-serif;color:#000;margin:0}h1{font-size:19pt;margin:0 0 3pt}h2{font-size:13pt;margin:8pt 0 2pt}p{margin:3pt 0}ol,ul{margin:3pt 0;padding-left:17pt}li{margin:2pt 0}
-table{border-collapse:collapse;width:100%;margin:5pt 0;font-size:10pt}td,th{border:.6pt solid #666;padding:3.5pt 5pt;text-align:left}th{background:#eee}img{display:block;width:90%;margin:3pt auto}"""
+CSS = """@page{size:A4;margin:12mm 15mm}body{font:9.9pt/1.29 "Liberation Sans",Arial,sans-serif;color:#000;margin:0}h1{font-size:19pt;margin:0 0 3pt}h2{font-size:13pt;margin:8pt 0 2pt}p{margin:3pt 0}ol,ul{margin:3pt 0;padding-left:17pt}li{margin:2pt 0}
+table{border-collapse:collapse;width:100%;margin:5pt 0;font-size:9.4pt}td,th{border:.6pt solid #666;padding:3.5pt 5pt;text-align:left}th{background:#eee}td{white-space:nowrap;height:16pt}td:first-child{white-space:normal}td small{color:#777;font-size:7.5pt}img{display:block;width:84%;margin:2pt auto}"""
 def pdf(name="BITE_TEST"):
     h = subprocess.run(["pandoc", "-f", "markdown-implicit_figures", "-t", "html", f"{HERE}/{name}.md"], capture_output=True, text=True, check=True).stdout.replace('src="img/', f'src="file://{HERE}/img/'); h = re.sub(r"<colgroup>.*?</colgroup>", "", h, flags=re.S)
     with tempfile.TemporaryDirectory() as d:

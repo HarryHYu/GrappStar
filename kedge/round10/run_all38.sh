@@ -57,7 +57,7 @@ rm -rf $K/*.stl $K/*.3mf $K/coupon $K/print_now; $PY coupon37.py $O $K/coupon; $
 $PY pack37_one.py $K || exit 1
 $PY cleanmesh.py $K/*.3mf || exit 1; [ -n "$LIGHT" ] || $PY sliceall37.py $K || exit 1
 $PY fitsheet37.py $O $K | tail -1; $PY buildsheet37.py $O $K | tail -1; $PY filepics37.py $O $K | tail -1
-if [ -z "$LIGHT" ]; then $PY audit37.py $O; $PY runsheet37.py $O $K; $PY retired37.py $O $K || exit 1; ./mkpub.sh $O $U > /dev/null
+if [ -z "$LIGHT" ]; then $PY audit37.py $O; $PY runsheet37.py $O $K; $PY wireguide37.py $O $K || echo "WIRE GUIDE: the papers are older than the cut list: run docs/build/make_electronics.py, then wireguide37.py again"; $PY retired37.py $O $K || exit 1; ./mkpub.sh $O $U > /dev/null
   say "9 pictures"
   timeout 2400 node shots.js $O > /dev/null; $PY sheet.py $O; rm -f $O/_c*.png $O/_s*.png $O/_shots.json
   timeout 3600 node review37.js $O views37.json; $PY lockwire37.py $O $O/review/c22_lock_wire_section_y23.png 2> /dev/null; fi

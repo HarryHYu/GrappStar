@@ -6,8 +6,8 @@ This small print shows how exact your printer really prints, before the big part
 
 | File | Material | What is on it | Settings | Time, weight |
 |---|---|---|---|---|
-| 1a_fit_test_PLA.3mf | PLA | A = the two small keys (x2); B = the block with a square lug; C = the bar with round and six sided holes; D = the small bar with three wide holes; E = the plug with a six sided end; F = a short piece of the sled with teeth; G = the three thin rings; H = the strap with a square hole; I = the short plug with a rib; J = a short piece of the rail | 0.2 mm, 100 % infill, no support, brim 5 mm | 4 h 20 min, 124 g |
-| 1b_fit_test_PPACF.3mf | PPA-CF | A = the two small keys (x2); B = the plug with a six sided end; C = a short piece of the sled with teeth; D = the three thin rings; E = the short plug with a rib | 0.2 mm, 100 % infill, no support, brim 5 mm | 2 h 15 min, 47 g |
+| 1a_fit_test_PLA.3mf | PLA | A = the small keys (x2); B = the block with a square lug; C = the bar with round and six sided holes; D = the small bar with three wide holes; E = the plug with a six sided end; F = a short piece of the sled with teeth; G = the three thin rings; H = the strap with a square hole; I = the short plug with a rib; J = a short piece of the rail | 0.2 mm, 100 % infill, no support, brim 5 mm | 4 h 20 min, 124 g |
+| 1b_fit_test_PPACF.3mf | PPA-CF | A = the small keys (x2); B = the plug with a six sided end; C = a short piece of the sled with teeth; D = the three thin rings; E = the short plug with a rib | 0.2 mm, 100 % infill, no support, brim 5 mm | 2 h 15 min, 47 g |
 
 Print 1a now, with the PLA profile you want to use for the big parts. 1b is the same test for the black PPA-CF: print it before the first real PPA-CF part (dry the filament first: 70 C for 8 hours, or what the bag says; hardened nozzle). The parts of 1a and 1b can be mixed: the machine has PPA-CF shafts in PLA holes.
 
@@ -26,6 +26,8 @@ Print 1a now, with the PLA profile you want to use for the big parts. 1b is the 
 ## Test
 
 ![](tests.jpg "165 mm")
+
+![Test 4: the same small key (red) for both kinds of bearing. Only the side that looks at the steel ring changes.](key.jpg "120 mm")
 
 1. **Round holes.** Push the round part of the plug into the three round holes. It should turn easily with two fingers and wobble as little as possible.
 2. **Six sided holes.** The end of the plug should slide in by hand without force and turn the bar without much play.

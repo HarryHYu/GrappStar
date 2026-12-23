@@ -251,6 +251,8 @@ bench($('.bench'), 'dart');
   let next = 0;
   $('.stand .again').addEventListener('click', () => show(order[next++ % order.length]));
   lie(0, 0);
+  // the first one plays by itself when the ring comes into view
+  if (!calm) new IntersectionObserver((es, io) => { if (es.some(e => e.isIntersecting)) { io.disconnect(); if (now < 0) show(order[next++]); } }, { threshold: .7 }).observe(svg);
 }
 });
 grappstar.def('js/data-landings.js', (__out, __use, __load, fetch) => { 'use strict';
@@ -304,8 +306,8 @@ const scenes = {
   },
   // the parts of the dart in a row, before it is put together
   build({ w, h, slim }) {
-    const k = slim ? w / 300 : Math.min(w / 820, h / 74), g = h * .88, p = (d, x, y, f, r = 0) => `<path transform="translate(${x * k} ${g + y * k}) rotate(${r}) scale(${k})" d="${d}" fill="${f}" fill-rule="evenodd"/>`, a = slim ? 60 : 300;
-    return { g, k: 2, back: '', front: p(DART.frame, a, -21, look.body) + (slim ? '' : p(DART.nose, a - 60, -21, look.nose) + p(DART.leg, a + 190, -7, look.legc) + p(DART.arm, a + 370, -13, look.armc)) + p(DART.drill, slim ? 150 : a + 370, -13, '#6d4a34') };
+    const k = slim ? w / 300 : Math.min(w / 820, h / 74), g = h * .88, p = (d, x, y, f, r = 0) => `<path transform="translate(${x * k} ${g + y * k}) rotate(${r}) scale(${k})" d="${d}" fill="${f}" fill-rule="evenodd"/>`, a = slim ? 22 : 300;
+    return { g, k: 2, back: '', front: p(DART.frame, a, -21, look.body) + (slim ? '' : p(DART.nose, a - 60, -21, look.nose) + p(DART.leg, a + 190, -7, look.legc) + p(DART.arm, a + 370, -13, look.armc)) + p(DART.drill, slim ? 208 : a + 370, -13, '#6d4a34') };
   },
   // a screw set in firm ground, and the rover drives on
   next({ w, h, slim }) {

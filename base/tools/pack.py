@@ -185,6 +185,8 @@ def fonts():
     global _FONTS
     if _FONTS:
         return _FONTS
+    from reportlab import rl_config as _rl
+    _rl.invariant = 1    # no build time in the PDF: the same text makes the same file, so two branches do not clash
     from reportlab.pdfbase import pdfmetrics
     from reportlab.pdfbase.ttfonts import TTFont
     cands = [("LiberationSans", "LiberationSans-Regular.ttf", "LiberationSans-Bold.ttf"),

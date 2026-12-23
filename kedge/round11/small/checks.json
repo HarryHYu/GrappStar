@@ -1,0 +1,129 @@
+{
+ "battery box, overlaps mm3 (all 0 wanted)": {},
+ "least air mm: plate to the cell without its button": 0.72,
+ "cell and washer from above, pushed 0.4 to the tail, box only": 0.0,
+ "key seated: overlap mm3 / least air mm": {
+  "cover": [
+   0.0,
+   0.3
+  ],
+  "frame": [
+   0.0,
+   0.25
+  ],
+  "belly": [
+   0.0,
+   0.88
+  ],
+  "rope": [
+   0.0,
+   3.0
+  ],
+  "on_socket": [
+   0.0,
+   0.5
+  ],
+  "charge_socket": [
+   0.0,
+   0.2
+  ],
+  "plug_and_loop": [
+   0.005,
+   0.0
+  ]
+ },
+ "key + plug pulled straight out: worst overlap mm3": 0.0,
+ "new cover: overlaps with the round 9 dart mm3": {},
+ "camera dummy: overlap mm3 / least air mm": {
+  "nose": [
+   0.0,
+   0.2
+  ],
+  "frame": [
+   0.0,
+   0.4
+  ]
+ },
+ "camera dummy: can move to the front / to the back mm": [
+  0.25,
+  0.45
+ ],
+ "key + plug against the launcher in all its positions: worst overlap mm3 / least air mm (0.2 = the plug itself, as before)": {
+  "launch_sweep": [
+   0.0,
+   0.2
+  ],
+  "launch_flight": [
+   0.0,
+   2.51
+  ],
+  "launch_stop": [
+   0.0,
+   0.29
+  ],
+  "approach": [
+   0.0,
+   0.29
+  ]
+ },
+ "wrong socket, upright, tail cover on: stops mm before it is in (4.95 = does not enter at all)": 5.5,
+ "wrong socket, turned over, tail cover on: stops mm before it is in (4.95 = does not enter at all)": 8.25,
+ "wrong socket, upright, tail cover off: stops mm before it is in (4.95 = does not enter at all)": 5.25,
+ "wrong socket, turned over, tail cover off: stops mm before it is in (4.95 = does not enter at all)": 4.75,
+ "pieces: size mm, volume cm3, area on the bed mm2": {
+  "battery_box": [
+   [
+    45.8,
+    21.8,
+    19.2
+   ],
+   4.75,
+   799
+  ],
+  "soft_bridge": [
+   [
+    3.8,
+    12.6,
+    10.8
+   ],
+   0.29,
+   31
+  ],
+  "soft_washer": [
+   [
+    18.2,
+    18.2,
+    0.4
+   ],
+   0.09,
+   223
+  ],
+  "camera_dummy": [
+   [
+    14.2,
+    13.6,
+    19.0
+   ],
+   2.06,
+   86
+  ],
+  "on_key": [
+   [
+    14.5,
+    17.6,
+    7.5
+   ],
+   0.33,
+   96
+  ],
+  "tail_cover": [
+   [
+    38.2,
+    42.0,
+    4.0
+   ],
+   3.46,
+   897
+  ]
+ }
+}

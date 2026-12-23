@@ -37,15 +37,17 @@ None of these was measured on the present machine.
 | Energy with 3 springs | about 14.8 J in the springs, 6.7 J in the dart at 7.2 m/s | calculated |
 | Turns itself upright | in all of 125 different landings, on flat ground | simulated |
 | Time to drill in | 9 to 15 seconds | calculated |
-| Hold in settled, moist garden soil | about 38 N (4 kg on a luggage scale), likely 20 to 60 N | calculated |
-| Hold in a freshly dug garden bed | about 17 N, likely 10 to 28 N | calculated |
-| Hold in damp sand | about 14 N, likely 8 to 25 N | calculated |
-| Hold in dry sand | about 6 N, likely 3 to 14 N | calculated |
+| Hold in settled, moist garden soil | about 38 N (4 kg on a luggage scale), likely 20 to 60 N | calculated, only if the drills get in (open question) |
+| Hold in a freshly dug garden bed | about 17 N, likely 10 to 28 N | calculated, only if the drills get in (open question) |
+| Hold in damp sand | about 14 N, likely 8 to 25 N | calculated, only if the drills get in (open question) |
+| Hold in dry sand | about 6 N, likely 3 to 14 N | calculated, only if the drills get in (open question) |
 | Hard dry ground, gravel | unknown, the drills may not go in | |
 | Pull limit in the program | 40 N normally, 50 N at most | set by us |
 | Pull that tips a 5 kg rover with a wheel base of 30 cm onto its nose | about 27 N | calculated |
 
-**What that means.** On a 30 degree slope with wheels that do not help at all, 38 N moves about 5 to 6 kg, rover and launcher together. The launcher alone weighs about that much.
+**First the drills must get in.** Calculated, never tested. The hold counts only if the drills get into the ground, and the first 2 cm are the open question: two independent sums give anything from 0 to 50 % for ordinary garden soil with a gentle pull, more in a freshly dug bed or damp sand. A ten minute test by hand decides it.
+
+**What the hold would mean.** On a 30 degree slope with wheels that do not help at all, 38 N moves about 5 to 6 kg, rover and launcher together. The launcher alone weighs about that much.
 The line also pulls high up, 55 cm above the ground, so a light rover can fall onto its nose before the anchor lets go, and the program does not notice it
 ([launcher and rover as one machine](docs/rover/ROVER_FIT.md)). So today this is a demonstrator and a measuring tool, not a rescue product. It can help a rover whose own wheels still do
 most of the work. The next version needs less weight and a stronger hold: [study of the next version](docs/next_version/NEXT_VERSION.md).
@@ -55,10 +57,13 @@ The sums and their weak points are in the [report](docs/report/GrappStar_Report.
 ## Others did this before
 
 - **Resettable Land Anchor Launcher (2025),** a university team working with NASA ([paper](https://doi.org/10.1109/ICRA55743.2025.11128100)). A spring launcher on a small rover
-  throws a 250 g plough on a line, and the rover winches itself along. They built it and **measured** about 75 N in dry beach sand, after 60 cm of dragging. In dry sand that is far better than our calculated 6 N.
-- **Remote Anchoring Module, Tethers Unlimited** ([US patent application 2017/0121927](https://patents.google.com/patent/US20170121927A1/en)). A launched anchor on a line that turns upright and drills itself in.
+  throws a 250 g plough on a line, and the rover winches itself along. They built it and **measured** 75 N on average (five level pulls, 58 to 90 N; each is the highest force during up to 60 cm of pulling, after a first 60 cm of dragging to bury it), in dry unprepared beach sand. In dry sand that is far better than our calculated 6 N.
+- **Remote Anchoring Module, Tethers Unlimited** ([US patent application 2017/0121927](https://patents.google.com/patent/US20170121927A1/en)). A launched anchor on a line that turns upright and drills itself in. The application was abandoned.
+- **Rocket thrown ground anchor for armoured vehicles** ([US patent 3,828,497, 1974](https://patents.google.com/patent/US3828497A/en), expired). It rights itself when the line is pulled and digs in, and the vehicle winches itself out.
 
-This project puts the two ideas together in a small printed machine whose anchor screws itself out again and is wound home. More relatives are in section 2 of the
+So the basic idea is not new, and we do not claim it.
+
+This project puts known ideas together in a small printed machine whose anchor screws itself out again and is wound home. More relatives, also ways out of the sand that need no anchor, are in section 2 of the
 [report](docs/report/GrappStar_Report.md). We searched the web, not a patent office, so there may be others.
 
 ## Safety
@@ -69,7 +74,7 @@ This project puts the two ideas together in a small printed machine whose anchor
 - Once the springs are drawn there is no way back: only a shot empties the launcher.
 - **The law must be checked.** In some places a device that throws something with a spring can count as a weapon. Ask the responsible police office in writing before any spring goes on. We have not settled this ourselves.
 - Unplug the battery before you touch or move a wire. Never charge lithium cells without somebody in the room.
-- Read before the test day: [test day card](docs/safety/TEST_DAY_CARD.md), [emergency card](docs/safety/EMERGENCY_CARD.md), [battery card](docs/safety/BATTERY_CARD.md),
+- Read before the test day: test day cards for shots [by hand](docs/safety/TEST_DAY_CARD_HAND.md) and [with the motor](docs/safety/TEST_DAY_CARD_MOTOR.md), [emergency card](docs/safety/EMERGENCY_CARD.md), [battery card](docs/safety/BATTERY_CARD.md),
   [risk assessment](docs/safety/RISK_ASSESSMENT.md) (a draft that an adult has to check) and [what can go wrong inside the machine](docs/safety/HAZARD_ANALYSIS.md).
 
 ## What is in which folder
@@ -79,7 +84,7 @@ This project puts the two ideas together in a small printed machine whose anchor
 | [docs/build](docs/build) | how to build it: begin with [START_HERE](docs/build/START_HERE.md); wiring; test plan |
 | [docs/report](docs/report) | the engineering report, with a source for its numbers |
 | [docs/safety](docs/safety), [docs/rover](docs/rover) | cards and forms for the test days; how the launcher stands on the rover, and when it falls over |
-| [docs/learn](docs/learn) | the whole machine explained, with every sum done by hand and questions to test yourself |
+| [docs/learn](docs/learn) | the whole machine explained, with every sum done by hand and questions to test yourself; and [the strongest argument against it](docs/learn/AGAINST.md) |
 | [docs/review](docs/review) | independent checks: the physics worked out a second time, and a reader who tried to follow the building sheets |
 | [docs/next_version](docs/next_version) | study of a lighter and stronger next version. Only on paper |
 | [docs/media](docs/media), [site](site) | sources of the pictures and films; a website, still being made |
@@ -99,11 +104,11 @@ is decision D51, so its files still carry "d51" in their names. What changed whe
 ## Build it
 
 You need a 3D printer with a bed of 256 mm, PLA, PPA-CF, PETG and TPU, a 12 V car wiper motor, pull springs, two one-way bearings and hobby electronics. The parts are worth about
-A$956 in shops. One kind of screw is used everywhere: M3 x 8.
+A$956 in shops (our own price list of December 2026, not published). One kind of screw is used everywhere: M3 x 8.
 
 1. Read [docs/build/START_HERE.md](docs/build/START_HERE.md): what to print, in which order, and what to test before the next step.
 2. Dart: the sheet with pictures, [KEDGE_v37_build_in_pictures.pdf](kedge/pack_v37/KEDGE_v37_build_in_pictures.pdf).
-3. Launcher: [HOW_TO_BUILD_1_by_hand.pdf](base/print_sets/HOW_TO_BUILD_1_by_hand.pdf), turned by a hand crank, then [HOW_TO_BUILD_2_motor_side.pdf](base/print_sets/HOW_TO_BUILD_2_motor_side.pdf).
+3. Launcher: [BOOK_1_launcher_by_hand.pdf](base/print_sets/BOOK_1_launcher_by_hand.pdf), turned by a hand crank, two pages for every plate, then [HOW_TO_BUILD_2_motor_side.pdf](base/print_sets/HOW_TO_BUILD_2_motor_side.pdf).
 4. Wires: [ELECTRONICS_BUILD.pdf](docs/build/ELECTRONICS_BUILD.pdf). Tests, from the table to the garden: [TEST_PLAN.md](docs/build/TEST_PLAN.md).
 5. Measure. Three tests need no machine at all, only a luggage scale, a wooden stick and a jar: [testkit](testkit/README.md).
 
@@ -137,7 +142,7 @@ Open http://localhost:8080. You can play a whole mission on the operator's page,
 | Whole missions, all three programs together | `sh systest/batch.sh 2` | about 40 minutes |
 | All of these and the drawing tools | `scripts/check_all.sh` | about 75 minutes |
 
-The small copy above was tried with the upper two rows and with the simulator; the last row needs the whole repository. They need Linux or a Mac with Python 3 and a C++ compiler (g++), and take longer on a busy computer. On 23 December 23 of 23 simulated missions passed. The programs of the two boards have changed since then, so run them again. A passed test shows that the programs do what
+The small copy above was tried with the upper two rows and with the simulator; the last row needs the whole repository. They need Linux or a Mac with Python 3 and a C++ compiler (g++), and take longer on a busy computer. On 23 December 23 of 23 simulated missions passed. They ran with launcher program 3.0.8 and dart program 4.7; when one of them changes, run them again. A passed test shows that the programs do what
 their tests ask. It does not show that the machine works.
 
 The drawings are programs too. `kedge/run_all37.sh` makes the dart again (about 65 minutes, up to 11 GB of memory), `bash base/run_all.sh d51` the launcher (about an hour). Both need the

@@ -1,0 +1,15 @@
+lean and hold, settled soil, 60 mm in the ground, N (middle of wedge and Broms). 0 = upright, + = tail leans to the rover
+  spike 10 mm                  {-30: 11, -15: 18, 0: 13, 15: 8, 30: 6, 45: 5}
+  spike 10 mm, small barbs     {-30: 19, -15: 21, 0: 19, 15: 15, 30: 13, 45: 12}
+  blade 26 x 4.4 mm            {-30: 21, -15: 32, 0: 26, 15: 18, 30: 13, 45: 11}
+does it stay standing at 45 degrees? weight 2.5 N acts 70 mm above the ground on the spike's axis; push it can take there (Broms), middle soil
+  dry sand                 0.4 N against 1.8 N
+  damp sand                1.3 N against 1.8 N
+  dug bed, 0.4 MPa         1.6 N against 1.8 N
+  settled soil, 1.0 MPa    4.0 N against 1.8 N
+  under grass, 1.7 MPa     8.3 N against 1.8 N
+against tests by others
+  printed dart with a wooden spike dropped into sand from 1.5 / 2.5 / 3.7 m: measured 110 to 160 mm at 1.5 m; 3.7 m gave about 1.3 to 1.8 times that. Our sum: 1.41 times
+  hammer probe in a pasture, same soil with 20 / 40 / 60 cm drops: measured 3.62 / 3.72 / 3.84 J a cm, so speed hardly counts. Our speed effect: 1 / 1.015 / 1.023
+  the same probe: 3.7 J a cm on a 20.3 mm cone = 1.15 MPa of energy per volume, a normal hardness for grassland
+stone after 3 mm of way: 2210 N on average. PLA spike 10 mm squashes at about 4140 N (50 MPa)

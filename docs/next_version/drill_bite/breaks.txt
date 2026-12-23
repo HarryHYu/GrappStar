@@ -1,0 +1,6 @@
+today, 10 mm behind the point                    twist   4.9 MPa at the program's stop,  10.2 at stall; sideways 3 N:   3.4 MPa
+c, 8 mm behind the point                         twist  26.7 MPa at the program's stop,  55.9 at stall; sideways 3 N:  14.7 MPa
+c, d, e, thinnest place round the steel shaft    twist   4.5 MPa at the program's stop,   9.5 at stall; sideways 3 N:   4.7 MPa
+d, core behind the edges                         twist   9.5 MPa at the program's stop,  19.9 at stall; sideways 3 N:   4.6 MPa
+e, at the wire hole (hole taken off)             twist  11.3 MPa at the program's stop,  23.6 at stall; sideways 3 N:   1.2 MPa
+e, two wires 1 mm: all the motor's turn on them 443 MPa at the program's stop (jammed on a stone: they bend); in settled loam they carry about 4 N mm each: 41 MPa; sideways 3 N shared, 10 mm out: 153 MPa. Soft wire bends from about 250, spring wire from about 1500 (from memory)

@@ -76,7 +76,7 @@ by the 3S LiPo on XT60 lead #1 (10 A fuse). There are no cells in the dart yet: 
    With the board fitted you can also check it in step 4: the drill pair free current must read about 60 to 70 mA, not
    about 6 or 30.
 1. Meter the supply. Open dart, plug in: from the MP1584's IN+ pad (red probe) to its IN- pad (black), both at the front of the upper deck. Closed dart,
-   before you put the plug in: pin 3 to pin 1 of the charge socket. Compare with
+   before you put the plug in: pin 3 to pin 1 of the charge socket (red lead in the V socket of the meter; then the cap back on). Compare with
    `rail` on the page: within 0.15 V (the INA219 reads after its shunt, so `rail` can be a few tens of mV lower). Write
    both down.
 2. With nothing running, `current` reads 0 to 5 mA (the INA219 sees the motor rail only).
@@ -89,7 +89,7 @@ by the 3S LiPo on XT60 lead #1 (10 A fuse). There are no cells in the dart yet: 
 Pass: INA219 ok, rail agrees with the meter. If `INA219 MISSING`: battery unplugged, check D4/D5 and 3V3/GND to the
 INA219. Then, with the plug out, plug in USB: Serial Monitor `z` must list 0x40.
 
-5. **A bump must not switch it off** (on the dart's own cells, open dart, motors idle). Lift the rear cell off its contact for a moment with a plastic
+5. **A bump must not switch it off. Do this before the first flight** (on the dart's own cells with their Kapton rings, ELECTRONICS_BUILD D12; open dart, motors idle). Lift the rear cell off its contact for a moment with a plastic
    stick, five times. Each time the board starts again by itself: the page comes back within about 10 s. This is what a hard landing can do.
    If it stays dark until you wake the battery board (`docs/build/ELECTRONICS_BUILD.md` section 4.11): write it down and do not fly it yet.
 
@@ -237,7 +237,8 @@ armed dart can start the auto sequence by itself after a knock.
 ## Step 9. Anchor and release on soil (closed dart)
 
 1. **Battery unplugged.** Leg and pods folded. Lay the dart on the damp soil, belly down, nose clear of the tray wall. Plug in.
-2. Page: press `AUTO anchor`. This is what you should see:
+2. Page: press `AUTO anchor`. **Does the WiFi break off now? Hands off:** the dart goes on to its end by itself. Wait until it has been still for one minute, then connect again.
+   This is what you should see:
    - `auto: upright (tilt N deg)` (no righting). The pods start to swing down and stop for a moment at about 10 deg while
      the drills come up to speed.
    - **The tail lifts off the ground, up to about 26 deg.** That is normal: the pods stand the dart up on its drill tips.

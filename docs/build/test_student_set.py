@@ -1,0 +1,339 @@
+"""Do the student's sheets fit together? python3 -m pytest -q docs/build/test_student_set.py   (needs pypdf; a few seconds)
+
+1. every file, folder, book and card that a sheet names exists, and "page 4 of BOOK_1" is not behind its last page
+2. two sheets that give a number for the same thing give the same number, and the number is the one of its source (ready.json, hardware.py)
+3. docs/student is not older than the sheets it was made from
+"""
+import collections
+import functools
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+
+import pytest
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(os.path.dirname(HERE))
+sys.path.insert(0, HERE)
+import make_student_set as MS  # noqa: E402
+
+import pypdf  # noqa: E402
+R = lambda *p: os.path.join(ROOT, *p)
+SHEETS = sorted({f[1] for s in MS.SETS for f in s["files"]} | {f[1] for f in MS.WAITING} | {"docs/build/START_HERE.md", "docs/build/TODAY.md", "docs/build/TODAY_2.md", "testkit/README.md", "kedge/DART_PULLTEST.md"})
+
+
+@functools.lru_cache(None)
+def pages(f):
+    """Text of every page. A name broken at the end of a line is put together again."""
+    if not f.endswith(".pdf"):
+        t = open(R(f), encoding="utf-8").read()
+        t = re.sub(r"<(script|style)\b.*?</\1>", " ", t, flags=re.S) if f.endswith(".html") else t
+        t = re.sub(r"!\[[^\]]*\]\([^)]*\)", " ", t)
+        return [re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", t).replace("**", "").replace("`", ""))]
+    out = []
+    for p in pypdf.PdfReader(R(f)).pages:
+        t = p.extract_text().replace("\u00a0", " ")
+        t = re.sub(r"(?<=[A-Za-z0-9])([/_])[ \t]*\n[ \t]*(?=[A-Za-z0-9_])", r"\1", t)
+        out.append(re.sub(r"\s+", " ", t))
+    return out
+
+
+text = lambda f: " ".join(pages(f))
+
+
+@functools.lru_cache(None)
+def tracked():
+    """Every file of the project: git's list, and what is on the disk but not yet added."""
+    ls = lambda *a: subprocess.run(["git", "-C", ROOT, "ls-files", *a], capture_output=True, text=True).stdout.splitlines()
+    files = (set(ls()) - set(ls("--deleted"))) | set(ls("--others", "--exclude-standard"))      # git's list also knows the folders that a small checkout left out
+    folders = {d for f in files for d in [os.path.dirname(f)]}
+    while True:
+        more = {os.path.dirname(d) for d in folders} - folders
+        if not more:
+            break
+        folders |= more
+    return files, folders
+
+
+# ------------------------------------------------------------------------------------------------ 1. names
+EXT = r"(?:pdf|md|3mf|html|py|ino|csv|json|stl)"
+NAME = re.compile(rf"(?<![\w/.-])((?:[\w.-]+/)*[\w-]+\.{EXT})\b(?!/)")
+FOLDER = re.compile(r"(?<![\w/.-])((?:docs|base|kedge|testkit|firmware|jetson)/[\w./-]*[\w])(?!\.\w)")
+CAPS = re.compile(r"\b((?:HOW_TO|BOOK|AFTER|TEST_DAY|EMERGENCY|BATTERY|KEDGE|START|TODAY|MOUNTING|WIRING|BENCH)_[A-Za-z0-9_]+)\b(?!\.)")
+PRINTS = re.compile(r"\b([1-6]_(?:launcher|motor|dart)_[A-Za-z0-9_]+)\b(?!\.)")
+LATER = {"my_pulls.csv", "sand_day.csv", "testkit/results/RESULTS.md", "results/RESULTS.md", "kedge/.venv/bin/python"}      # they come into being when somebody runs a program
+
+
+def wrong_names(t):
+    files, folders = tracked()
+    base = collections.defaultdict(list)
+    for f in files:
+        base[os.path.basename(f)].append(f)
+    stems = {os.path.splitext(b)[0] for b in base}
+    bad = []
+    for n in set(NAME.findall(t)):
+        if "/" in n:
+            q = re.sub(r"^(?:\.\.?/)+", "", n)
+            ok = any(f == q or f.endswith("/" + q) for f in base.get(os.path.basename(n), ()))
+        else:
+            ok = n in base
+        if not ok and n not in LATER:
+            bad.append(n)
+    for n in set(FOLDER.findall(t)):
+        if n not in LATER and n not in folders and n not in files and not any(f.startswith(n) for f in files):
+            bad.append(n)
+    for n in set(CAPS.findall(t)) | set(PRINTS.findall(t)):
+        if not any(s == n or s.startswith(n + "_") for s in stems):
+            bad.append(n)
+    return sorted(set(bad))
+
+
+def test_the_check_of_names_finds_mistakes():
+    assert wrong_names("Look into base/print_sets/HOW_TO_FLY.pdf, base/nowhere, BOOK_7_wings and 1_launcher_by_foot_PLA") == ["1_launcher_by_foot_PLA", "BOOK_7_wings", "base/nowhere", "base/print_sets/HOW_TO_FLY.pdf"]
+    assert wrong_names("base/print_sets/ready, BOOK_1_launcher_by_hand, kedge/pack_v37/KEDGE_v37_build_in_pictures.pdf") == []
+
+
+@pytest.mark.parametrize("f", SHEETS)
+def test_every_name_on_the_sheet_exists(f):
+    assert not wrong_names(text(f)), f
+
+
+def page_marks(t):
+    """[(page, name)] of phrases such as "page 1 of BOOK_1" and "`BOOK_1` at page 4"."""
+    a = [(int(n), m) for n, m in re.findall(r"\bpages? (\d+) of (?:the )?([A-Z][A-Z0-9_]{3,}\w*)", t)]
+    return a + [(int(n), m) for m, n in re.findall(r"\b([A-Z][A-Z0-9]+_\w+)(?:\.pdf)?,? (?:at )?page (\d+)", t)]
+
+
+def test_pages_that_are_named_exist():
+    pdf = {os.path.splitext(os.path.basename(f))[0]: f for f in tracked()[0] if f.endswith(".pdf") and f.startswith(("base/print_sets", "docs/build", "docs/safety", "docs/rover", "kedge/pack_v3", "testkit"))}
+    seen, bad = 0, []
+    for f in SHEETS:
+        for n, m in page_marks(text(f)):
+            hit = [q for s, q in pdf.items() if s == m or s.startswith(m + "_")]
+            seen += 1
+            if not hit or n > len(pages(hit[0])):
+                bad.append((f, n, m))
+    assert seen >= 1 and not bad, bad
+
+
+# ------------------------------------------------------------------------------------------------ 2. numbers
+def hm(h):
+    m = 5 * round(h * 12)
+    return f"{m // 60} h {m % 60:02d}" if m >= 60 else f"{m} minutes"
+
+
+def test_time_and_weight_of_every_plate():
+    ready = json.load(open(R("base/print_sets/ready/ready.json"), encoding="utf-8"))
+    seen, bad = 0, []
+    for f in SHEETS:
+        for stem, h, mi, g in re.findall(r"\b([1-6]_launcher_\w+?|6_motor_\w+?|3_dart_soft_parts_TPU)(?:\.3mf)?\.? (?:PLA |TPU |PPA-CF )?(\d+) h (\d\d),? (?:must )?(\d+) g", text(f)):
+            r = ready.get(stem + ".3mf")
+            seen += 1
+            if r is None or abs(int(h) * 60 + int(mi) - r["time_h"] * 60) > 4 or abs(int(g) - r["grams"]) > 1:
+                bad.append((f, stem, h, mi, g))
+    assert seen >= 25 and not bad, (seen, bad)
+    t = text("docs/build/TODAY_2.pdf")
+    r = ready["1_launcher_by_hand_PLA_1_of_7_with_brim.3mf"]
+    assert hm(r["time_h"]) in t and f"{r['grams']:.0f} g" in t
+
+
+# (what, pattern with the numbers in brackets, how many sheets must say it). All sheets have to say the same.
+SAME = [
+    ("screws of the whole launcher", r"(?:launcher needs|whole launcher[^.]{0,40}?:) (\d\d)(?: screws)?", 2),
+    ("inserts of the launcher", r"(?:Inserts: |57 screws, )(\d\d)(?: for the launcher| inserts)", 2),
+    ("free zone, length", r"(\d\d) m long(?:,| and) 10 m wide", 4),
+    ("weight on the deck for 1, 2, 3 springs", r"(?:at least|[Ww]eight on the deck:) (\d) ?(?:kg for one spring)?, (\d) ?(?:kg for two)?, (\d) kg for (?:three|1, 2, 3)", 2),
+    ("wide steel ring", r"(?:rings, |\(|steel rings \()(\d\d) mm wide", 3),
+    ("hole of the steel ring", r"(\d\d) mm hole", 2),
+    ("a good insert is so wide", r"About (\d) (?:mm )?wide(?:: good| is right)", 2),
+    ("a wrong insert is so wide", r"[Aa]bout (\d) (?:mm )?wide[:?] (?:Then |the holes[^.]*\. )?[Mm]elt nothing in", 4),
+    ("weight of the dummy", r"(\d{3}) g, (?:give or take )?10 g", 1),
+    ("line on the drum", r"(\d+) m (?:of the dart's line|\(not more: it would climb)", 2),
+    ("longest time it may stay drawn", r"(?:drawn for more|never longer|drawn longer) than (\d+) minutes", 3),
+    ("the brake test", r"(?:launcher, for|Brake test,|The) (\d+)[ -]minutes?(?: brake)?(?: test)?\b", 2),
+    ("pull limit of the plastic dart", r"(?:no more than|with|up to|never over|at) (\d) kg(?: at most|\.? \(?(?:on(?! ordinary)|Enough))", 2),
+    ("scale for three springs", r"(\d\.\d) kg (?:or more|on the scale: two)", 2),
+    ("stick, how deep", r"(\d{3}) mm deep", 1),
+    ("stick, how thick", r"round (?:wooden )?stick,? (?:best )?(\d\d) mm thick", 2),
+    ("jog that frees the drum", r"(?:\"ms\":|forward )(\d{3})(?: ms|\})", 2),
+    ("what waits for new files", r"by hand (1)(?: of 7)?, by hand", 2),
+    ("supply board for one drill", r"board,? set to (\d\.\d) V", 2),
+    ("iron for plain plastic", r"[Ii]ron at (?:about )?(\d{3}) C(?: for PLA|, slowly| \(280)", 3),
+    ("iron for black plastic", r"(\d{3}) C for the black p", 3),
+    ("first plate, wood screws", r"(\d\d) wood screws 3 (?:x|mm)", 3),
+    ("emergency number", r"[Cc](?:ALL|all) (\d{3})", 2),
+]
+
+
+@pytest.mark.parametrize("what,rx,least", SAME, ids=[s[0] for s in SAME])
+def test_same_number_on_all_sheets(what, rx, least):
+    said = {}
+    for f in SHEETS:
+        got = {m if isinstance(m, str) else tuple(m) for m in re.findall(rx, text(f))}
+        if got:
+            said[f] = got
+    if what == "first plate, wood screws":                       # START_HERE counts both boards together: 2 for the winch, 11 for the deck
+        said["docs/build/START_HERE.md"] = {str(int(q) - 2) for q in said["docs/build/START_HERE.md"]}
+    assert len(said) >= least, (what, "found only in", said)
+    assert len(set().union(*said.values()) if said else {0}) == 1 or not said, (what, said)
+
+
+def test_screws_and_inserts_come_from_the_drawing():
+    """57 and 19 also stand in the list that the parts themselves are checked against (base/spec/ASSUMPTIONS.md is made from cad/parts/hardware.py)."""
+    a = open(R("base/spec/ASSUMPTIONS.md"), encoding="utf-8").read()
+    row = re.search(r"\| \**The whole base[^|]*\| \**(\d+)\**[^|]*\| \**(\d+)", a)
+    assert row, "the sum in ASSUMPTIONS.md section 3 has another form now"
+    t = text("docs/build/START_HERE.md")
+    fit = 1                                                      # the small fit test's insert is not counted in START_HERE's 19
+    assert f"launcher needs {row[1]}" in t and f"Inserts: {int(row[2]) - fit} for the launcher" in t, row.groups()
+
+
+def test_two_ways_to_shoot_are_named():
+    """BOOK_3 measures from the floor without a rope, the motor sheet with the rope: other numbers, so both must say which one it is."""
+    assert re.search(r"1 \(right\).*1\.8 m", text("base/print_sets/BOOK_3_springs_and_shots.pdf"))
+    assert re.search(r"dummy on the line.*flies 1\.6 m", text("base/print_sets/HOW_TO_BUILD_2_motor_side.pdf"))
+
+
+def test_what_must_wait_is_the_same_everywhere():
+    """Until the new launcher files are there: by hand 1, 2 and 6, black file 5 and the fit test. And the plate for today is the garden plate."""
+    if MS.LAUNCHER_FILES_READY:
+        pytest.skip("the new files are there")
+    a, b = text("docs/build/START_HERE.md"), text("docs/build/TODAY_2.pdf")
+    wait = " ".join(re.findall(r"\| ([^|]*) \| wait for (?:the )?new file", a))
+    for w in ("by hand 1", "by hand 2", "by hand 6", "black file 5", "fit test"):
+        assert w in wait and w in b, w
+    assert "GARDEN_PULL_TEST_plate_PLA.3mf" in text("docs/build/TODAY.pdf") and "Print no launcher part today" in text("docs/build/TODAY.pdf")
+
+
+def test_the_jog_is_the_one_of_the_bench_test():
+    """800 ms: frees the drum, the sled does not move (run in the simulation of firmware/base/test, 24 Dec 2026: at 900 ms the gear pulls it 3 mm)."""
+    assert '"dir":1,"ms":800' in open(R("firmware/base/BENCH_TEST.md"), encoding="utf-8").read()
+
+
+MOTOR, CARD_M, CARD_E = "base/print_sets/HOW_TO_BUILD_2_motor_side.pdf", "docs/safety/TEST_DAY_CARD_MOTOR.pdf", "docs/safety/EMERGENCY_CARD.pdf"
+
+
+def test_a_sled_that_hangs_on_the_line():
+    """No button helps (simulated, docs/review/attack_launcher/ATTACK_LAUNCHER_2.md, part 1). One adult cuts the line from behind, and only when the dart still lies in it."""
+    for f in (MOTOR, CARD_E):
+        t = text(f)
+        assert "hard like a guitar string" in t and "It shoots at that moment" in t and "do not cut" in t, f
+    for f in (MOTOR, CARD_M):
+        assert re.search(r"press no button any more, not `?clear`?, not `?cock`?, not `?fire", text(f)), f
+    for f in SHEETS:
+        assert not re.search(r"clear`?,? (?:and )?then `?fire", text(f)), f
+
+
+def test_the_rope_may_be_cut_only_in_one_case():
+    t = text(CARD_E)
+    assert "Never cut it: the dart is OUT there" in t and "only for box 4 B, when the dart still lies IN the launcher" in t
+
+
+def test_the_emergency_shot_frees_the_drum_first():
+    t = text(MOTOR)
+    order = ["bits of filament out of the small gear", "Free the drum.", "without its screw", "Never bring the handle up again"]
+    at = [t.index(w, t.index("It is drawn and the motor does not run any more Look") if "any more Look" in t else 0) for w in order]
+    assert at == sorted(at), at
+
+
+def test_nobody_can_load_it_alone():
+    for f in ("base/print_sets/BOOK_3_springs_and_shots.pdf", "docs/safety/TEST_DAY_CARD_HAND.pdf", CARD_M):
+        assert re.search(r"adult keeps the four spring pins", text(f)), f
+
+
+@pytest.mark.parametrize("f", ["base/print_sets/BOOK_3_springs_and_shots.pdf", MOTOR, "docs/safety/TEST_DAY_CARD_HAND.pdf", CARD_M, "docs/safety/RISK_ASSESSMENT.pdf", "docs/safety/LETTER_FIREARMS_REGISTRY.md",
+                               "docs/build/ELECTRONICS_BUILD.md", "docs/build/src/02_safety.md", "firmware/base/BENCH_TEST.md", "testkit/sled/SLED.md", "base/tools/stages.py", "base/tools/build3d_steps.py"])
+def test_the_free_zone_is_the_same_everywhere(f):
+    t = text(f)
+    assert re.search(r"20 x 10 m|20 by 10|20 m long|20 m free", t), f
+    assert not re.search(r"15 x 10|15 by 10|15 m long|15 m free|on a hard floor with three springs", t), f
+
+
+def test_the_front_rail_goes_in_from_above():
+    """Measured in the print meshes: straight from the left it hits the big gear. 1 cm to the left and then down is free only while the gap of the gear looks up."""
+    t = " ".join(text("base/print_sets/BOOK_1_launcher_by_hand.pdf").split())
+    step = t[t.index("Turn the gap of the big gear up"):][:260]
+    assert "1 cm to the left" in step and "from above" in step, step
+    assert "more plastic on the roll" in t and "Push it to the front with your hand" in t
+
+
+def test_as_many_motor_photos_on_both_sheets():
+    for f in ("docs/build/TODAY.pdf", "base/stages/0_measuring_card/0_measuring_card.pdf"):
+        t = " ".join(text(f).split())
+        assert re.search(r"four (motor )?photos", t) and "lifts out easily, a fifth" in t, f
+
+
+def test_today_asks_for_the_same_drill_test():
+    a, b = (" ".join(text(f).split()) for f in ("docs/build/TODAY.pdf", "docs/next_version/drill_bite/BITE_TEST.pdf"))
+    for w in ("40 turns", "ast 2 cm and still going", "150 g", "20 minutes", "ever push harder than 1 kg"):
+        assert w in a and w in b, w
+
+
+def test_the_help_page_still_says_what_the_sheets_say():
+    """docs/build/fix_it: every answer names the words of the sheet it stands on. Sheets that are not here (part of the repository only) are left out."""
+    if not shutil.which("pdftotext"):
+        pytest.skip("pdftotext is not here")
+    d = os.path.join(ROOT, "docs", "build", "fix_it")
+    code = ("import os, sys, build as b, tree_b as t\n"
+            "here = {k for k, f in b.F.items() if os.path.exists(os.path.join(b.R, f))}\n"
+            "bad = [(i, b.F[k], q) for i, n in t.N.items() for k, q in n.get('src', []) if k in here and not b.find(k, q)]\n"
+            "print(len(here)); sys.exit(str(bad) if bad else 0)")
+    r = subprocess.run([sys.executable, "-c", code], cwd=d, capture_output=True, text=True)
+    assert r.returncode == 0, r.stderr[-1500:]
+    assert int(r.stdout) > 10
+
+
+def test_sheet_numbers_on_today_and_the_covers():
+    files = {s["folder"][0]: [f[0] for f in s["files"]] for s in MS.SETS}
+    t = text("docs/build/TODAY.pdf")
+    n = lambda w: files["1"].index(w) + 1
+    assert f"garden test, sheet {n('Garden_test')} in" in t and f"small dart plate, sheet {n('Small_dart_plate_only_if_the_printer_is_free')}" in t
+    assert f"sheets {n('For_a_parent')} and {n('For_an_adult_letter_to_the_police')}." in t
+    c = open(R("docs/build/make_student_set.py"), encoding="utf-8").read()
+    assert f"sheet {files['6'].index('If_you_can_get_to_dry_sand') + 1} of envelope 6" in c
+
+
+def test_the_page_for_a_parent_says_what_the_papers_say():
+    t, risk, zone = text("docs/safety/FOR_A_PARENT.pdf"), text("docs/safety/RISK_ASSESSMENT.md"), text("docs/safety/HAZARD_ANALYSIS.md")
+    for w in ("up to 8.5 joules", "over 100 times", "20 m long and 10 m wide", "Nothing has been fired", "No battery is in the dart", "call 000"):
+        assert w in t, w
+    assert "Up to 8.5 J: over 100 times" in risk and "20 m long and 10 m wide" in zone
+    ready = json.load(open(R("base/print_sets/ready/ready.json"), encoding="utf-8"))
+    h = sum(q["time_h"] for f, q in ready.items() if f.startswith("1_launcher_by_hand") or f.startswith("2_launcher_soft"))
+    assert f"{h:.0f} hours of printing" in t, h
+
+
+def test_no_old_words():
+    for f in SHEETS:
+        t = text(f)
+        assert not re.search("\u2014", t), (f, "long dash")
+        assert not re.search(r"print_now|HOW_TO_BUILD_1|AFTER_EACH_PLATE(?!_motor)|TEST_DAY_CARD(?!_HAND|_MOTOR)", t), f
+
+
+# ------------------------------------------------------------------------------------------------ 3. the folder
+def test_the_folder_is_up_to_date():
+    say = "run docs/build/make_student_set.py again: "
+    for i, s in enumerate(MS.SETS):
+        d = os.path.join(MS.OUT, s["folder"])
+        files, extra = list(s["files"]), []
+        if i == 0 and MS.LAUNCHER_FILES_READY:
+            files += MS.WAITING
+        elif i == 0:
+            extra = [os.path.join(MS.WAIT, MS.name(j, f)) for j, f in enumerate(MS.WAITING, 1)]
+        want = [("", None)] + [(MS.name(j, f, len(files)), f) for j, f in enumerate(files, 1)] + [(e, MS.WAITING[j]) for j, e in enumerate(extra)]
+        have = {os.path.relpath(os.path.join(a, q), d) for a, _, c in os.walk(d) for q in c}
+        assert have == {MS.first(i, len(files))} | {w for w, f in want if f}, say + s["folder"]
+        for w, f in want:
+            if not f or f[1].endswith(".md"):
+                continue
+            if len(f) > 2 and f[2]:
+                a = [t for t in pages(f[1]) if not any(h in t[:300] for h in f[2])]
+                assert a == pages(os.path.relpath(os.path.join(d, w), ROOT)), say + w
+            elif len(f) > 3:
+                t = pages(os.path.relpath(os.path.join(d, w), ROOT))[0]
+                assert f[3] in t and pages(f[1])[0][:200] in t, say + w
+            else:
+                assert open(os.path.join(d, w), "rb").read() == open(R(f[1]), "rb").read(), say + w

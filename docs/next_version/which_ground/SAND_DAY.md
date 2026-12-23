@@ -1,0 +1,181 @@
+# Sand test
+
+Two versions. **Do the short one. The long one is for a second day, if you feel like it.** Both are in [SAND_DAY.pdf](SAND_DAY.pdf): page 1 short, page 2 long. Everything so far is calculated, nobody has pulled any of this.
+
+# Page one: 15 pulls, a good hour
+
+**Two questions, in the same loose dry sand:**
+1. **How much easier does a stuck 5 kg cart come out when its wheels can turn?** This is the most useful question of the morning.
+2. Does our scoop hold more than the cart needs?
+
+> **Corrected on 24 December, before any pull.** The first version said that the cart needs 3.1 / 4.1 / 6.6 kg (wheels of 5 / 10 / 15 cm). **Withdrawn:** it rested on one car pulled out with a jerk. A laboratory dragged one locked wheel through dry sand and needed 0.84 to 0.97 times its weight [measured, paper](https://link.springer.com/article/10.1186/s40648-020-00183-0). So a cart with locked wheels needs more than I said, and it must be dragged further than 5 cm.
+
+**Print one piece:** `../one_scoop/middle_scoop_PLA.3mf`, 4.4 hours, **119 g**, about 140 g with coins. File both front edges thin from the lower side. Tape on 10 g of coins near the nose and 5 g on each side of the line end. **Does Bambu Studio say about 71 g? Then it is the old file. Do not print it:** its arm breaks when the cord pulls from the side (calculated by its team). The strong one is on branch helper/anchor-c, commit 371d450 or later. The `quick_scoop` (27 g) is only for the drop test, not for this.
+
+**The cart comes from the house:**
+
+| Thing | Good? |
+|---|---|
+| Your own rover chassis | **best**, but only the bare chassis without motors: sand ruins motors and gears, and a gear motor does not let the wheel turn freely |
+| Toy pram, toy truck with four wheels | **good**, tie a box on top |
+| Box tied on a skateboard | works, but the wheels are small |
+| Flower pot trolley | works if the wheels cannot swivel: tape them straight |
+| Bin or shopping bag on two wheels | **no**, it tips over, and two wheels are not four |
+
+**Rule:** four wheels that turn easily, about **10 cm** high (8 to 12). Cart and load together 5 kg, weighed on the same scale. For "locked" tie every wheel to the frame with cord. Dug in to the axles, its belly must still be free of the sand. Ask before you take it, sand gets everywhere.
+
+**Prediction in kg, 5 kg cart, dug in to the axles, before any pull:**
+
+| | Highest pull | At the end of the way |
+|---|---|---|
+| Wheels **locked**, 10 cm wheels | **5.7 (4 to 11.5)** | 4.5 (3.5 to 6) |
+| Wheels **free** | **2.5 (1 to 5)** | 1 (0.3 to 2.5) |
+| Scoop, 60 to 120 cm | **5.5 (3 to 8)** | |
+
+- Locked with 5 cm wheels 4.7, with 15 cm wheels 8.2: a wheel dug in to its axle pushes a wall of sand, and a bigger one stands deeper. In the laboratory, where each wheel sank only as deep as it wanted, a bigger wheel needed a little *less*. So wheel size is not settled. Measure yours and write it down.
+- The end value for locked wheels is the best known number here: it comes from the measured wheel. **The numbers for free wheels are only my judgement.** Nobody we know has measured it.
+- **We expect:** free wheels need less than half. The scoop about ties with locked wheels (1.0) and wins clearly with free wheels (2.2).
+
+**On the sand:** the place, safety and care rules are the ones of the long version (sections 2 and 4). In short: ask the owner, look for glass, an adult is there, glasses on, nobody in line with the cord.
+
+1. Hang 2 litres of water on the scale: about 2.0 kg. Loosen a lane 20 cm deep, smooth it.
+2. Draw the order of the three from a cup, new for each round.
+3. **Cart, wheels locked:** wiggle it in to the axles, or dig slots and push the sand back. Pull level and slowly, 1 cm a second, **at least 40 cm far**. Two numbers: the **highest**, and the one **at the end** while it still moves. Stop at 15 kg.
+4. **Cart, wheels free:** untie them, turn each wheel once by hand to shake the sand out. Dig in just as deep. The same two numbers.
+5. **Scoop:** set it down on its nose and its line end, nose toward you. Cord 2 m, low and level, never from the side: a line at 30 degrees costs about a third of the hold (simulated). Pull 120 cm, 1 cm a second. Highest kg between 60 and 120 cm. It only slides on top: write 0. Stop at **8 kg**.
+6. Five rounds. Fresh or freshly loosened sand each time. Then stop, good or bad. Fill the holes.
+
+| Kg | 1 | 2 | 3 | 4 | 5 | our guess |
+|---|---|---|---|---|---|---|
+| locked, highest / end | / | / | / | / | / | 5.7 / 4.5 |
+| free, highest / end | / | / | / | / | / | 2.5 / 1 |
+| scoop | | | | | | 5.5 |
+
+**What the numbers decide** (highest pulls, divided round by round):
+- **Locked divided by free:** over 1 in all 5 rounds and 2 or more in the middle one = turning wheels help as much as an anchor twice as strong. Then "let the wheels turn" becomes the first rule of every rescue. Over 1 in 2 rounds or fewer = it does not help, and we were wrong.
+- **Scoop divided by locked, scoop divided by free:** yes = over 1 in all 5 and 1.5 or more in the middle one. No = over 1 in 2 or fewer. In between: just about.
+- **End value of the locked cart under 0.7 times its weight** (3.5 kg): then the laboratory number does not fit your sand.
+
+**Free is not the same as driven.** A rover turns its wheels with motors. That should help more than free wheels if they turn slowly, and it can dig the rover deeper if they spin. This test shows only the free half.
+
+**Time, guessed:** 10 minutes to set up, 50 for 15 pulls, 10 to tidy up.
+
+**What is lost against the long version:** you learn nothing about firm sand beside the trap, nothing about lighter or heavier carts, and you have no second anchor to compare with.
+
+**The film, in one sentence:** *Film every pull from before the cord gets tight until the sand lies still, in one go without a cut, with a slip showing the date, the round and "locked" or "free", the scale's display, the ruler beside the lane, and the smooth sand before and the hole after it in the picture.* The adult walks beside it with the phone, never in line with the cord.
+
+**At home:** 15 lines into `sand_short.csv`, columns as in section 8. Pieces: `cart locked`, `cart free`, `one scoop`. For the cart the first number is the highest and the second the end value. Then `python3 sand_short.py sand_short.csv 10` (10 = your wheel in cm). It draws the picture and answers the questions. Do not use the garden test's phone page for it.
+
+---
+
+# Page two, for a second day: One morning on sand
+
+**The question:** does our anchor hold more than a stuck cart needs, in the same sand? **Everything so far is calculated. Nobody has pulled any of this.** The prediction below was written down first. A result that proves it wrong is a good result. The page to take along is page 2 of [SAND_DAY.pdf](SAND_DAY.pdf). It uses the older two-part scoop and a printed cart.
+
+![Prediction](img/prediction.png)
+
+## 1. Print at home (about 5 hours, 200 g PLA, nothing to buy)
+
+| File | Settings | Time |
+|---|---|---|
+| `../anchor_c/middle_plate_PLA.3mf`, the light scoop | as it is | 1.7 h, 59 g |
+| `stl/sand_day_plate.stl`: two cart sides and the flat plough | PLA, 0.28 mm layers, 3 walls, 10 % grid, brim 3 mm, no supports. Do not turn it | about 3.3 h, 142 g |
+
+Times are from slicing programs. The second is scaled from another program, at worst 4.4 h. File the two front edges of the scoop thin, and tape 11 g of coins on top near its nose.
+
+**The cart:** lay a board or a flat box (about 25 x 30 cm) on the two sides, 20 cm apart. Tie cord through the three holes in each beam and round the board, tight. The wheels are fixed on purpose: a stuck rover with its motors off does not roll. ![The cart](img/cart.png)
+
+Tie one cord from both low front holes to one point 50 cm ahead: there the scale hooks in. Load with water bottles until **cart and load together** weigh 2, 5 and 10 kg. A very heavy board: leave out the 2 kg.
+
+**Take along:** luggage scale, phone, 5 m of strong cord that does not stretch, ruler, stick with marks at 5, 60 and 120 cm, small spade, water bottles, tape, slips of paper and a cup, pen, the page, glasses and closed shoes for both, hat, sun cream, drinking water.
+
+## 2. Which place
+
+- **A beach above the tide line** (best: loose and firm sand lie side by side), **a sand volleyball court** or **a big sandpit**. Dry sand at least 18 cm deep: dig one hole and look.
+- **Ask who owns it, and ask for a yes.** Not in dunes with plants, not where animals nest, not where others play or lie. Early in the morning is empty and cool.
+- Rake through every lane with a stick first: **no glass, no wire.** Fill every hole and pick up every piece of plastic at the end.
+- Not in rain, storm or strong wind. Stay away from the water. Shade and a drink after every round.
+
+**Two kinds of sand:** *loose* = dry, runs through the fingers. Loosen each lane 20 cm deep by hand and smooth it. *Firm* = the trodden, damp or crusted sand right beside it. Leave that as it is. On a court: tread one strip firm, three times heel to toe. Write down which it was and take a photo.
+
+## 3. One round = 7 pulls. Five rounds = 35 pulls, about 3 hours
+
+Draw the order from the cup, new for each round. Every pull gets fresh or freshly loosened sand, 40 cm from the last one.
+
+1. **Cart with 2, 5 and 10 kg, loose sand (3 pulls).** Press and wiggle it down until the sand reaches the line through the wheels. If it will not go: dig two slots, set it in, push the sand back. Always the same way. Pull level and slowly, 1 cm a second, **at least 40 cm**. Write the **highest** number. (Corrected 24 December: 5 cm was too short, a locked wheel needs about 20 cm until the pull stops rising.)
+2. **Scoop and flat plough, loose sand (2 pulls).** Lay it on the sand, nose toward you, cord at least 2 m and low. Pull 120 cm, 1 cm a second, never jerk. Write two numbers: the highest in the first 5 cm, and the highest between 60 and 120 cm. **It skates on top? The second number is 0,** and write "skated".
+3. **The same two on firm sand (2 pulls).**
+
+Film the scale and the marks, take the numbers from the film. Before the first pull hang 2 litres of water on the scale: about 2.0 kg.
+
+## 4. Stop rules
+
+- **Safety, one pull:** stop at **15 kg** for the cart, **5 kg** for the scoop (its thin arm can break when the cord pulls from the side), **3 kg** for the flat plough, or when plastic cracks. Write "limit" or "broke". Glasses on. Nobody in line with the cord, never wrap it round a hand, one foot back. The adult is there all the time.
+- **The day:** stop after round 5, **also if the result looks bad or nearly good.** Never add pulls to make it nicer. Never leave one out. Stone or something broke: do the **whole round** again with a new round number.
+- **Early end:** the scoop skates in all of the first 3 rounds in loose sand. Then this scoop is dead for today: finish only the cart pulls, they count for every anchor.
+- Under 5 complete rounds: no verdict.
+
+## 5. The prediction, made on 24 December 2026, before any pull
+
+In kg on the scale, loose dry sand: best guess (likely range).
+
+| Cart 2 kg | Cart 5 kg | Cart 10 kg | Light scoop | Flat plough |
+|---|---|---|---|---|
+| 2.1 (1.6 to 6) | 4.8 (4 to 11.5) | 9.3 (8 to 21) | 3.4 (0.6 to 5) | 0.4 (0 to 1) |
+
+*Withdrawn on 24 December, before any pull: 1.5, 3.2 and 6.2 kg for the cart. They were too low for wheels that do not turn.*
+
+**Anchor divided by cart. Over 1 the anchor wins.**
+
+| | Cart 2 kg | Cart 5 kg | Cart 10 kg |
+|---|---|---|---|
+| **Light scoop, 59 g** | **1.6** (0.1 to 3.1) | **0.7** (0 to 1.2) | **0.4** (0 to 0.6) |
+| Flat plough, 14 to 17 g | 0.2 (0 to 0.6) | 0.1 (0 to 0.2) | 0 (0 to 0.1) |
+
+- **So we expect:** the scoop frees the 2 kg cart and loses against 5 and 10 kg, because the wheels of this cart never turn. The 10 kg cart may reach the 15 kg stop: write "limit". The small plough loses everywhere.
+- **Firm sand: no number.** The sums say it either bites or skates. If it skates there in 3 of 5 rounds, the anchor needs a chosen landing place.
+- **It counts as a yes** if the scoop wins in all 5 rounds and the middle ratio is 1.5 or more. **No** if it wins in 2 or fewer. In between: just about, not enough to rely on.
+- **Our sums are wrong** if the middle of 5 pulls lies outside its range.
+
+With wheels that do not turn, a small rover in dry sand needs roughly 0.7 to 1.2 times its weight. One wheel alone was measured at 0.9 (Fujiwara 2020). A whole small rover: nobody, as far as we found. Cart: 0.9 kg for each kg (measured on one locked wheel that had sunk 2 to 4.5 cm) plus half of the extra wall of sand in front of four narrow wheels dug in to the axle. The range is the one of [PULL_SECOND_OPINION.md](PULL_SECOND_OPINION.md). The scoop and plough numbers are the ones of their own teams. The scoop's range was changed by its team once, on 24 December, before any pull: 5 kg is its new stop.
+
+## 6. If there is time: the same track pull (10 pulls, about 30 minutes)
+
+**Question:** does a rear wheel that does not turn need less pull, because it runs in the track of the front wheel? I did not find a measurement of this. That does not mean that there is none.
+
+1. Take the printed cart with 5 kg, its wheels never turn. Set it on **fresh, loosened, smooth sand. Do not dig it in.** Pull level, 1 cm a second, 60 cm far. Write the pull at 50 cm, while it moves.
+2. Lift it straight up. **Do not smooth.** Put it back into its own tracks at the start. Pull again, the same way. Write the pull at 50 cm: before it reaches the heap at the end of the track.
+3. Five times, each time in a new place.
+
+| Kg at 50 cm | 1 | 2 | 3 | 4 | 5 |
+|---|---|---|---|---|---|
+| fresh sand | | | | | |
+| own track | | | | | |
+
+Divide second by first, five times, and take the middle one. **Near 1:** the track does not help. **Near 0.5:** in a track a wheel costs half. **Our guess, before any pull: 0.8 (0.5 to 1.1).** For the fresh sand 4.5 kg (3.5 to 6). It is only like a rear wheel, not the same: here all four wheels run in tracks, and the cart was lifted in between. Keep these numbers out of `sand_day.csv`. Say "I did not find it published", never "I am the first".
+
+## 7. Five minutes on the kitchen floor, the day before
+
+1. Load the cart, tie the cord, film **one whole pull** over the floor or a carpet. Then watch the film. Three things go wrong on a first pull:
+2. **The number cannot be read.** Glare, a dark display, too far away. Hold the phone 50 cm from the scale and walk with it. Can you read every number in the film? If not, tape a paper shade over the display.
+3. **The cord is too high.** Your hand comes up and lifts the cart. Hook the cord at the height of the axles, keep the scale just above the floor, use 2 m of cord.
+4. **The box tips or slides off.** Put the bottles low and in the middle, and tie them. Pull once with a small jerk: does everything stay?
+5. Do the film check with the slip as well: date, round, "locked" or "free" in the picture.
+6. The floor's number means nothing for the sand. Do not write it down as a result.
+
+## 8. After the morning
+
+- Type the page into a table with the columns of the garden test: `soil,round,piece,kg_first_5cm,kg_60_to_120cm,end,note`. Soils: `dry sand` (loose) and `firm sand`. Pieces: `cart 2 kg`, `cart 5 kg`, `cart 10 kg`, `light scoop`, `flat plough`. For the cart the second number stays empty. End: `out`, `limit`, `broke`, `stone`.
+- `python3 sand_day.py sand_day.csv` puts your dots into the picture above and says yes, no or just about. **That is the picture for the judges.**
+- **Call the file `sand_day.csv` and keep it apart.** The garden test's phone page and `analyse.py` do not know the cart or the firm sand: one such line stops the whole table. Its owner was asked and leaves it so for now. Only the lines of scoop and plough in `dry sand` may be copied there, with new round numbers.
+- Came out or skated: type 0 for the second number, never leave it empty. A round with "limit" is counted and named, but not in the ratio. **The cart did not move at 15 kg?** Then the anchor holds *at most* so much of what is needed. Say it in those words.
+
+**What it does not show:** a rover whose wheels turn, a real landing, a slope, Mars. The scoop is laid down by hand here, nose first. One place, one day.
+
+## 9. The sentence for the judges
+
+Only true until the test is done. After it, put your numbers in.
+
+- **10 words:** Sand has trapped Mars rovers. Our anchor is for sand.
+- **25 words:** Loose sand trapped Spirit for good and held Opportunity for five weeks. Our anchor is made for such sand, and it has not been tested.
+- **50 words:** On Mars, loose sand trapped Spirit for good and held Opportunity for over five weeks. Our anchor is made for such ground. By our sums it does not hold in a firm lawn, and the ground beside a sand trap may be too firm. We have not tested it yet.

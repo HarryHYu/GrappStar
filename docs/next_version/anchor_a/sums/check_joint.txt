@@ -1,0 +1,14 @@
+as published sum C edge 0.5 mm  dry sand  66 N (  3- 80) digs in  70 % | damp sand   3 N (  3-137) digs in  20 % | dug bed   4 N (  3-150) digs in  20 % | settled loam   3 N (  3-  4) digs in   0 % | firm lawn   5 N (  4-  5) digs in   0 %
+as published sum C edge 0.2 mm  dry sand  61 N ( 48- 77) digs in  97 % | damp sand 150 N (  7-150) digs in  87 % | dug bed 150 N (150-150) digs in 100 % | settled loam 150 N (  7-150) digs in  83 % | firm lawn 150 N (136-150) digs in  90 %
+as published sum C edge 0.3 mm  dry sand  64 N ( 38- 82) digs in  90 % | damp sand 142 N (  3-150) digs in  70 % | dug bed 150 N (  6-150) digs in  83 % | settled loam   5 N (  4-150) digs in  17 % | firm lawn   6 N (  6-150) digs in  27 %
+as published sum A              dry sand  77 N ( 65- 97) digs in 100 % | damp sand 113 N ( 47-147) digs in 100 % | dug bed  81 N ( 51-123) digs in 100 % | settled loam 150 N (132-150) digs in 100 % | firm lawn 150 N (150-150) digs in 100 %
+MENDED       sum C edge 0.5 mm  dry sand  64 N (  3- 77) digs in  67 % | damp sand   3 N (  2-  4) digs in   3 % | dug bed   2 N (  2-  3) digs in   0 % | settled loam   2 N (  2-  2) digs in   0 % | firm lawn   2 N (  2-  2) digs in   0 %
+MENDED       sum C edge 0.2 mm  dry sand  58 N ( 36- 71) digs in  90 % | damp sand 105 N (  3-150) digs in  57 % | dug bed 150 N (  3-150) digs in  70 % | settled loam   3 N (  2-  4) digs in   0 % | firm lawn   3 N (  3-  4) digs in   0 %
+MENDED       sum C edge 0.3 mm  dry sand  64 N ( 37- 81) digs in  90 % | damp sand   4 N (  2-130) digs in  23 % | dug bed   3 N (  2-150) digs in  17 % | settled loam   2 N (  2-  3) digs in   0 % | firm lawn   3 N (  2-  3) digs in   0 %
+MENDED       sum A              dry sand  77 N ( 65- 97) digs in 100 % | damp sand  82 N ( 54-105) digs in 100 % | dug bed  83 N ( 46-123) digs in 100 % | settled loam 125 N (  4-146) digs in  67 % | firm lawn   6 N (  5-150) digs in  33 %
+joint, drawing: 92.1 g, balance point 72.0 mm ahead of the joint, 28.5 mm above the blade
+joint, their sum C: 92.1 g, 64.7 mm ahead
+joint, in sum A: 92.1 g, 63.7 mm ahead; blade 123 cm2 (drawing 123)
+wide head, my own: 147.6 g, 66.2 mm ahead along the arm (drawing 67.7); dry sand  201 (165 to 241) | peak  318 (268 to 387) | nose 346 mm | skates  0 % | unsolved 0 %
+wide head, their wideA: 148.0 g, 69.3 mm ahead along the arm (drawing 67.7); dry sand  194 (157 to 232) | peak  294 (241 to 345) | nose 339 mm | skates  0 % | unsolved 0 %
+wide head, their wideC: 148.0 g, balance 65.2 mm ahead of the joint along the blade (drawing 66.2), area 194 cm2

@@ -1,0 +1,4 @@
+launch_drive_gear  outer rib: 5.60 wide, 1.30 tall into the ring. Real slot 3.0 x 1.5. Too wide by +2.60, too tall by -0.20 mm
+launch_big_gear    outer rib: 5.60 wide, 1.30 tall into the ring. Real slot 3.0 x 1.5. Too wide by +2.60, too tall by -0.20 mm
+launch_gear_stub   inner rib: 5.60 wide, 2.60 tall into the ring. Real slot 6.0 x 1.6. Too wide by -0.40, too tall by +1.00 mm
+launch_sleeve      inner rib: 5.60 wide, 2.60 tall into the ring. Real slot 6.0 x 1.6. Too wide by -0.40, too tall by +1.00 mm

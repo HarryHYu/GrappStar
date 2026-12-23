@@ -168,7 +168,7 @@ function check(t, part, r) {
     if (r.stopped_by === "arms_short" && v.peak_kg > 0.5) odd.peak_kg = "Never over 0.5 kg when the arms are not down: the pull lands on the small gear of the arm motor.";
     else if (r.stopped_by !== "not_in" && v.peak_kg > v.limit_kg + 0.25) odd.peak_kg = "That is over your limit. Is it right?";
     if (r.stopped_by === "limit" && v.peak_kg !== null && v.peak_kg < 0.9 * v.limit_kg) odd.peak_kg = "Stopped at the limit, but this is far below it.";
-    if (r.stopped_by === "moved_60" && v.slide_mm !== null && v.slide_mm < 550) odd.slide_mm = "60 cm are 600 mm.";
+    if (r.stopped_by === "moved_120" && v.slide_mm !== null && v.slide_mm < 1150) odd.slide_mm = "120 cm are 1200 mm.";
     if (v.peak5_kg !== null && v.peak_kg !== null) {
       if (v.peak5_kg > v.peak_kg) stop.peak_kg = "Number 2 is the highest of the whole film, so it is never smaller than number 1.";
       else if (v.peak5_kg < v.peak_kg && v.slide_mm !== null && v.slide_mm <= 50) stop.peak5_kg = "It never moved more than 5 cm, so both numbers have to be the same.";
@@ -364,13 +364,13 @@ const JUDGE = {
     if (A.R.T0.luggage && A.R.T0.luggage.used) out.more.push(SCALE);
     const c = A.R.T2.compare.filter(z => here(z) && z.other === "plough")[0];
     if (c) {
-      const all = b.left <= 0, same1 = d && q && d.number === 1 && q.number === 1, t = c.numbers[same1 ? 0 : 1], z = t.test, luck = z && (z.p < 0.001 ? "less than once in 1000 times" : z.p < 0.0015 ? "about once in 1000 times" : z.p < 0.1 ? "about " + (1000 * z.p).toFixed(0) + " times in 1000" : "about " + (100 * z.p).toFixed(0) + " times in 100");
-      out.against = t; const span = same1 ? "Before 5 cm" : "In the whole pull";
+      const all = b.left <= 0, same1 = d && q && d.number === 1 && q.number === 1, t = c.numbers[1], z = t.test, luck = z && (z.p < 0.001 ? "less than once in 1000 times" : z.p < 0.0015 ? "about once in 1000 times" : z.p < 0.1 ? "about " + (1000 * z.p).toFixed(0) + " times in 1000" : "about " + (100 * z.p).toFixed(0) + " times in 100");
+      out.against = t; const span = "In the whole pull";
       out.versus = !z ? "Dart against plough: too early to say. It needs 3 of each at the very least." : !all ? span + " the dart is ahead in " + Math.round(100 * z.more) + " of 100 pairs so far. That counts only when all " + b.goal + " pulls are done."
         : t.winner === "dart" ? span + " the dart holds more than the plough. If both were equally good, luck alone would give this " + luck + "." : t.winner === "other" ? span + " the plough holds more than the dart. If both were equally good, luck alone would give this " + luck + ". A result is a result." : t.winner === "none" ? span + " there is no clear difference between dart and plough. That does not mean both are equally good." : "Dart and plough: too few different pulls to tell.";
-      if (z && all) out.more.push(ctx.soil_kind === "loam_settled" && same1 ? "Dart against plough in this soil is the one main question, chosen before the first pull." : "Dart against plough is a side result here. The one main question, chosen before the first pull, is number 1 in settled moist soil.");
+      if (z && all) out.more.push(ctx.soil_kind === "loam_settled" ? "Dart against plough in this soil is the one main question, chosen before the first pull." : "Dart against plough is a side result here. The one main question, chosen before the first pull, is the highest pull of the whole film in settled moist soil.");
       if (z) out.pair = [kgf(KG(median(t.number === 1 ? d.x : d.whole.x))) + " against " + kgf(KG(median(t.number === 1 ? q.x : q.whole.x))) + " kg", !all ? "Not all pulls are done" : { dart: "The dart holds more", other: "The plough holds more", none: "No clear difference" }[t.winner] || "Too few pulls to tell"];
-      if (all && same1 && c.numbers[1].test) { const u = c.numbers[1]; out.more.push("Up to 60 cm: " + ({ dart: "the dart holds more.", other: "the plough holds more.", none: "no clear difference." }[u.winner] || "too few pulls to tell.")); }
+      if (all && same1 && c.numbers[0].test) { const u = c.numbers[0]; out.more.push("Before 5 cm: " + ({ dart: "the dart holds more.", other: "the plough holds more.", none: "no clear difference." }[u.winner] || "too few pulls to tell.")); }
       if (all && c.mass[0] && c.mass[1] && Math.abs(c.mass[0] - c.mass[1]) > 5) out.stop.push("The dart weighs " + c.mass[0].toFixed(0) + " g and the plough " + c.mass[1].toFixed(0) + " g. They may differ by 5 g at most, so the comparison is not fair.");
       if (!c.same_days && all) out.more.push("Dart and plough were not pulled on the same days. Then the weather may make the difference.");
     }
@@ -773,7 +773,7 @@ function tryScreen() {
   }
   if (S.pick) {
     const k = col(t, S.pick), only = S.only && S.only(v), words = S.words ? S.words(v) : {};
-    put(el("h1", { text: S.q || k.label }), S.help ? el("p", { text: S.help }) : null, el("div", { "class": "pick low" }, (only || k.choices.map(x => x[0])).map(x => btn(words[x] || cap(say(k, x)), () => { v[S.pick] = x; if (S.pick === "stopped_by" && x === "moved_60" && !v.slide_mm) v.slide_mm = "600"; else if (S.pick === "stopped_by" && x !== "moved_60" && v.slide_mm === "600") v.slide_mm = ""; step(1); }, { "class": v[S.pick] === x ? "on" : null, "data-v": x }))));
+    put(el("h1", { text: S.q || k.label }), S.help ? el("p", { text: S.help }) : null, el("div", { "class": "pick low" }, (only || k.choices.map(x => x[0])).map(x => btn(words[x] || cap(say(k, x)), () => { v[S.pick] = x; if (S.pick === "stopped_by" && x === "moved_120" && !v.slide_mm) v.slide_mm = "600"; else if (S.pick === "stopped_by" && x !== "moved_120" && v.slide_mm === "600") v.slide_mm = ""; step(1); }, { "class": v[S.pick] === x ? "on" : null, "data-v": x }))));
     if (S.skip) act(btn("Skip", () => { v[S.pick] = ""; step(1); }, { "class": "main", id: "skip" }));
     return;
   }
@@ -800,7 +800,7 @@ function paceBox(d, o) {
     startClock(s => {
       const k = Math.floor(s), tick = k !== last; last = k;
       if (s < 3) { if (tick) { show(String(3 - k), ""); beep(500, 70); } return; }
-      if (sixty) { const m = s - sixty, cm = Math.min(60, 2 * m); show(cm.toFixed(0), "cm"); fill.style.width = cm / 0.6 + "%"; words.textContent = m < 30 ? "So far it should have come. Slowly on." : "60 cm. That is enough, stop."; if (tick) beep(m < 30 ? 660 : 330, 60); if (m > 31) clearInterval(W.t); return; }
+      if (sixty) { const m = s - sixty, cm = Math.min(120, 2 * m); show(cm.toFixed(0), "cm"); fill.style.width = cm / 1.2 + "%"; words.textContent = m < 60 ? "So far it should have come. Slowly on." : "120 cm. That is enough, stop."; if (tick) beep(m < 60 ? 660 : 330, 60); if (m > 61) clearInterval(W.t); return; }
       const kg = Math.min(lim, (s - 3) * rate);
       show(kg.toFixed(1), "kg"); fill.style.width = 100 * kg / lim + "%";
       if (kg >= lim) { words.textContent = "Stop. That is your limit of " + lim + " kg."; beep(330, 600); buzz([200, 100, 200]); clearInterval(W.t); } else { words.textContent = "Pull this hard now."; if (tick) beep(880, 50); }
@@ -857,7 +857,7 @@ function finished(d) {                                                 /* the dr
   f.forEach(s => { let n = s.num ? (typeof s.num === "function" ? s.num(v) : s.num) : s.pick; const on = !s.when || s.when(v); if (n) { all.add(n); if (on || (d.set || []).indexOf(n) >= 0) seen.add(n); } if (s.do) { const w = s.do(v).watch; if (w) w.ends.concat(w.then || []).forEach(e => Object.keys(e[1]).concat(e[2] || []).forEach(k => { all.add(k); seen.add(k); })); } });
   if (t.parts.length) r.part = d.part;
   const auto = {};
-  if (d.id === "T2" && !NO_PULL.includes(v.stopped_by)) { if (v.stopped_by === "moved_60") auto.slide_mm = v.slide_mm || "600"; if (num(v.slide_mm) !== null && num(v.slide_mm) <= 50) auto.peak5_kg = v.peak_kg; }
+  if (d.id === "T2" && !NO_PULL.includes(v.stopped_by)) { if (v.stopped_by === "moved_120") auto.slide_mm = v.slide_mm || "1200"; if (num(v.slide_mm) !== null && num(v.slide_mm) <= 50) auto.peak5_kg = v.peak_kg; }
   if (d.id === "T2") auto.stopped_by = v.stopped_by;
   cols(t, d.part).forEach(c => { const s = c.name in auto ? auto[c.name] : all.has(c.name) && !seen.has(c.name) ? "" : v[c.name]; const x = String(s === undefined || s === null ? "" : s).trim(); r[c.name] = (c.type === "number" || c.type === "whole") && x && !isNaN(num(x)) ? String(num(x)) : x; });
   r.date = today(); r.left_out = "no"; r.asked = d.asked || ""; r.film = v.film || ""; r.note = v.note || ""; r.who = v.who === undefined ? data.who : v.who;
@@ -1128,8 +1128,8 @@ function inventRest(id, part) {
     const b = board(id, part), l = nextLine(id, part, b); if (!l) break;
     const v = Object.assign({}, context(id, part), l.set), w = m[v.soil_kind] || [null, 10, 60], mid = KG(w[0] || (w[1] + w[2]) / 2), lim = num(v.limit_kg), kg = Math.max(0.1, mid * (l.set.anchor === "plough" ? 0.75 : 1) * (1 + 0.2 * bell())), held = kg >= lim, r = {};
     t.columns.forEach(c => { r[c.name] = c.scope === "same" ? v[c.name] || "" : ""; }); Object.assign(r, l.set);
-    Object.assign(r, { nr: nextNr(t, part, r), date: today(), place: "PRACTICE", note: "PRACTICE, invented", left_out: "no", entered: now(), asked: id === "T2" ? "spot " + spotNr(b) : "", row_id: newId(), peak_kg: Math.min(kg, lim).toFixed(2), stopped_by: held ? "limit" : id === "T2" ? (l.set.anchor === "dart" ? "nose_up" : "moved_60") : "moved" });
-    if (id === "T2") { const dart = l.set.anchor === "dart"; if (dart && Math.random() < 0.08) Object.assign(r, { stopped_by: "not_in", peak_kg: "", slide_mm: "" }); else { r.slide_mm = held ? "20" : dart ? "90" : "600"; r.peak5_kg = held ? r.peak_kg : (r.peak_kg * (dart ? 0.95 : 0.5)).toFixed(2); } }
+    Object.assign(r, { nr: nextNr(t, part, r), date: today(), place: "PRACTICE", note: "PRACTICE, invented", left_out: "no", entered: now(), asked: id === "T2" ? "spot " + spotNr(b) : "", row_id: newId(), peak_kg: Math.min(kg, lim).toFixed(2), stopped_by: held ? "limit" : id === "T2" ? (l.set.anchor === "dart" ? "nose_up" : "moved_120") : "moved" });
+    if (id === "T2") { const dart = l.set.anchor === "dart"; if (dart && Math.random() < 0.08) Object.assign(r, { stopped_by: "not_in", peak_kg: "", slide_mm: "" }); else { r.slide_mm = held ? "20" : dart ? "90" : "1200"; r.peak5_kg = held ? r.peak_kg : (r.peak_kg * (dart ? 0.95 : 0.5)).toFixed(2); } }
     rows(id).push(r);
   }
 }

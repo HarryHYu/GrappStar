@@ -1,0 +1,57 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>If we started again from the stuck robots</title><style>
+@page{size:A4;margin:0}*{box-sizing:border-box}body{margin:0;font:10.4pt/1.4 Inter,"DejaVu Sans",sans-serif;color:#1c2430}
+.p{width:210mm;height:296mm;padding:13mm 16mm 10mm;overflow:hidden;break-after:page}.p:last-child{break-after:auto}
+h1{font-size:21pt;line-height:1.12;margin:0 0 2mm}h2{font-size:12.3pt;margin:4.5mm 0 1.5mm;color:#1f5a6b}p{margin:0 0 2mm}.lead{font-size:11.2pt}
+.r{display:flex;align-items:center;margin:1.1mm 0;font-size:9.6pt}.r span{width:62mm}.r i,.r u{display:block;height:4.4mm;background:#1f5a6b}.r u{background:#b5cdd4;margin-right:2mm}
+.o{display:flex;gap:4mm}.o>div{flex:1;background:#eef4f5;border-radius:2mm;padding:3mm 3.5mm;font-size:9.5pt}.o h3{margin:0 0 1.5mm;font-size:11pt}.o p{margin:0 0 1.6mm}
+ul,ol{margin:0;padding-left:5mm}li{margin-bottom:1mm}table{border-collapse:collapse;width:100%;font-size:9.4pt;margin:2mm 0 3mm}th,td{border-bottom:.25mm solid #c9d3d6;padding:1.4mm 2mm;text-align:left}th{background:#eef4f5}
+.f{font-size:8.5pt;color:#555;border-top:.3mm solid #ccc;padding-top:2mm;margin-top:4mm}</style>
+<div class="p"><h1>If we started again from the stuck robots</h1>
+<p class="lead">We took 25 real robots that got stuck and asked: which simple thing would have helped the most of them? This page has three options. <b>It does not choose. You do.</b></p>
+<h2>How many of the 25 it would have helped (our judgement, not a test)</h2>{{BARS}}
+<p style="margin-top:2mm">In {{NN}} of the 25, none of our nine ideas would have helped, as far as the reports tell.</p>
+<h2>Three options</h2><div class="o">
+<div><h3>A. Know it earlier</h3><p>The robot notices that its wheels slip, stops, and drives back before it is dug in.</p><p><b>For:</b> helps the most cases. Weighs nothing extra if a camera is there. The weight of the robot does not matter. Can be tried on a table and in a sandpit.</p><p><b>Against:</b> only a few seconds of time. False alarms. No help with rails, holes and broken tracks. Less to see on a stage. Our program says "stuck" today, which is too late for this.</p></div>
+<div><h3>B. Two help each other</h3><p>A second robot brings a rope or a hook and pulls.</p><p><b>For:</b> it really worked in two of the cases, once with a rope and once by a lucky bump. Nobody has to go there. Good to watch.</p><p><b>Against:</b> the helper must be heavy enough or stand on firm ground. Two robots cost twice. Catching the hook is hard. A university team has already built such a pair.</p></div>
+<div><h3>C. Never let go of the rope</h3><p>A rope from the firm side, tight from the start, or a winch whose hook a person ties on.</p><p><b>For:</b> simple and strong. Cheap to test with a scale. Close to what you have.</p><p><b>Against:</b> somebody must stand at the firm end. It catches at corners. A rope can break or become the trap. Such lines are for sale.</p></div></div>
+<h2>And the anchor?</h2>
+<p>By our sums, a scoop like ours would have helped in none of the 25. It is still an open science question how a light anchor holds in sand. You can go on with it, change it, or use what you learned for A, B or C.</p>
+<h2>Questions before you choose</h2>
+<ol><li>Which of the 25 stories interests you the most, and why?</li><li>Is your robot alone, or does somebody see it?</li><li>Which one number would you like to measure first?</li><li>What would show you in one afternoon that your idea is wrong?</li></ol>
+<p class="f">The 25 are reports we found, not a fair sample of all robots. Dark = likely, light = maybe. The table, sources and prices are in WHAT_WOULD_HELP.md. 24 December 2026.</p></div>
+
+<div class="p"><h1>A. Know it earlier: the physics</h1>
+<p class="lead">A wheel that begins to slip digs. The deeper it is, the harder it gets.</p>
+<h2>How hard must one pull or push? (in newtons, 10 N is about 1 kg on a scale)</h2>{{P1}}
+<p>The number in front is our best guess, the brackets show how far off it can be. All calculated. The first line is a guess.</p>
+<h2>What the wheels can do themselves</h2><p>On loose test soil a rover could push itself with about a quarter of its weight (measured by a space laboratory). That is enough at the start. Dug in, it may not be enough.</p>
+<h2>How much time is there?</h2><p>A team warned a 90 kg robot on snow before it got stuck. On average the warning came 2.9 seconds and 1.8 m before the stop. In the worst ones only 1 second and 0.4 m (measured, 17 times). Our own program needs about 3.6 seconds to say "stuck" (simulated). At 0.3 m a second the wheels rub over {{S2}} m of ground in that time.</p>
+<h2>Needed on the robot</h2><p>No line. No extra weight, if a camera and a computer are there. Today a person drives our rover, so the program can only warn.</p>
+<h2>What can go wrong</h2><ul><li>False alarms, above all in turns.</li><li>The camera sees nothing: dark, dust, sun.</li><li>The ground behind is just as soft.</li><li>The trap is a hole, a rail or a broken track. Then there is no slow start.</li></ul>
+<h2>A test with things we have</h2><ol><li>Do the desk demo with the webcam and a blanket.</li><li>Put any toy vehicle in a sandpit. Not the good rover: sand ruins motors.</li><li>Hold a ruler beside a wheel and film from the side.</li><li>Let the wheel spin for 1, 2, 4 and 8 turns. Each time: how deep is it, and can it still drive back?</li></ol>
+<p><b>The number to find:</b> after how many turns can it not get out alone? We found no page that tells it for a small rover in sand.</p></div>
+
+<div class="p"><h1>B. Two help each other: the physics</h1>
+<p class="lead">The helper is held only by its own weight and the grip of its wheels.</p>
+<h2>How heavy must the helper be? (1 = as heavy as the stuck one)</h2>{{P2}}
+<p>Calculated for level sand, from the pull that a stuck 10 kg rover needs. The grip numbers for firm ground are guesses.</p>
+<ul><li>If the stuck robot can still turn its wheels and the helper stands on firm ground, an equal helper may be enough.</li><li>If the wheels are dead, the helper must be much heavier, or it slides.</li></ul>
+<h2>Has somebody done it?</h2><p>Yes. A university team built two rovers. One freed the other with a claw in 4 of 5 trials. The trap was a rock under the belly, not sand. They write that one robot generally can't free another of the same weight. That fits our sums. Aiming the claw gave them a lot of trouble.</p>
+<h2>Length and weight</h2><ul><li>The rope must be longer than the soft place, so that the helper stays on firm ground. For a small rover perhaps 2 to 5 m (guess).</li><li>The stuck robot needs only a ring that is easy to catch, perhaps 20 to 50 g (guess).</li></ul>
+<h2>What can go wrong</h2><ul><li>The helper gets stuck too.</li><li>The hook misses.</li><li>The rope gets under a wheel.</li></ul>
+<h2>A test with things we have</h2><ol><li>The printed cart is the stuck robot. Dig it in to its axles, wheels free.</li><li>Pull it out with the luggage scale. Write the highest number.</li><li>Tie the scale to a toy vehicle with bottles on it. Drive away until it slides. Write the highest number.</li><li>Add bottles until the second number is higher than the first.</li></ol>
+<p><b>The number to find:</b> how many kilograms must the helper have for each kilogram of the stuck one?</p></div>
+
+<div class="p"><h1>C. Never let go of the rope: the physics</h1>
+<p class="lead">A tight rope helps before the wheels dig in. A slack rope helps too late.</p>
+<h2>The volcano case</h2><p>A 40 kg rover climbed a crater with its own winch. In that report the steepest part was 28 degrees. By our sums it needed there:</p>
+<table><tr><th>When</th><th>Pull in newtons</th></tr><tr><td>Just starting to slip</td><td>{{E1}}</td></tr><tr><td>Dug in, wheels turn slowly</td><td>{{E2}}</td></tr><tr><td>Dug in, wheels dead</td><td>{{E3}}</td></tr></table>
+<p>The winch held 500 N in the workshop. So it was strong enough early, and at its limit late. The report does not say how deep or how steep it was at that spot. This fits, but it proves nothing.</p>
+<h2>Corners eat the pull</h2>{{P3}}
+<p>Calculated, the friction is a guess. In a wood, a street or a mine with many turns the rope catches.</p>
+<h2>Pull low</h2><p>A 5 kg rover without a launcher on it, with 30 cm between its axles, tips forward at about {{TIPH}} N if the rope leaves 55 cm above the ground, but only at about {{TIPL}} N if it leaves at 5 cm (calculated).</p>
+<h2>Length and weight</h2><p>The rope must be as long as the whole way in. If a person pulls, the robot carries only a ring. The winch on the volcano weighed 4 kg, a tenth of its rover.</p>
+<h2>What can go wrong</h2><ul><li>Slack rope, or rope under a wheel.</li><li>The rope breaks, or it becomes the trap. Both happened in our 25 cases.</li><li>Nobody can stand at the firm end.</li></ul>
+<h2>A test with things we have</h2><ol><li>Printed cart, wheels free, on loose sand. Rope tied low, luggage scale at the other end.</li><li>Pull it over the sand before it digs in. Write the highest number.</li><li>Dig it in to its axles and pull again. Do both five times.</li></ol>
+<p>Nobody in line with the rope. Glasses on, an adult is there, stop at 15 kg.</p>
+<p><b>The number to find:</b> how many times less must a rope pull that is tight from the start?</p></div></html>

@@ -10,7 +10,7 @@
   "ok": true
  },
  "down 0.1": {
-  "overlap_mm3": 70.09,
+  "overlap_mm3": 70.1,
   "must_touch": true,
   "ok": true
  },
@@ -20,7 +20,7 @@
   "ok": true
  },
  "right 0.4": {
-  "overlap_mm3": 60.72,
+  "overlap_mm3": 61.21,
   "must_touch": true,
   "ok": true
  },

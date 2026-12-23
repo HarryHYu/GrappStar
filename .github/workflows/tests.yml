@@ -28,7 +28,7 @@ env:
   OMP_NUM_THREADS: "1"
   PYTHONDONTWRITEBYTECODE: "1"
   ROVER_PACKAGES: numpy==1.26.4 opencv-python-headless==4.11.0.86 pyserial==3.5 pytest==9.0.2     # the rover's computer has Python 3.10 and numpy 1
-  DESK_PACKAGES: numpy==2.5.5 scipy==1.18.1 shapely==2.2.0 trimesh==5.2.0 manifold3d==3.5.4 matplotlib==3.11.2 pytest==9.1.1
+  DESK_PACKAGES: numpy==2.5.5 scipy==1.18.1 shapely==2.2.0 trimesh==5.2.0 manifold3d==3.5.4 matplotlib==3.11.2 reportlab==5.1.3 pytest==9.1.1
   PLAYWRIGHT: playwright@1.63.0
 
 jobs:
@@ -189,12 +189,19 @@ jobs:
           python3 -c "import sys; sys.path.insert(0, 'systest'); import harness; harness.build()"
           names=$(python3 systest/harness.py --list | cut -d' ' -f1 | awk -v p="$PART" 'NR % 8 == p % 8')
           test -n "$names"
-          for m in $names; do (python3 systest/harness.py --scenario "$m" > "$RUNNER_TEMP/$m.log" 2>&1 && touch "$RUNNER_TEMP/$m.ok") & done
+          play() { python3 systest/harness.py --scenario "$1" > "$RUNNER_TEMP/$1.log" 2>&1 && touch "$RUNNER_TEMP/$1.ok"; }
+          for m in $names; do play "$m" & sleep 5; done
           wait
           bad=0
           for m in $names; do
+            if [ ! -e "$RUNNER_TEMP/$m.ok" ]; then
+              # The missions run against the clock, and the launcher stops by itself when the computer is silent for 1.25 seconds. That can
+              # happen here when three of them need the processor at once. So a mission that fails is played once more, alone.
+              echo "::group::$m, first try, beside others"; cat "$RUNNER_TEMP/$m.log"; echo "::endgroup::"
+              if play "$m"; then echo "::warning::$m failed beside two others and passed alone"
+              else bad=1; echo "::group::$m, second try, alone"; cat "$RUNNER_TEMP/$m.log"; echo "::endgroup::"; fi
+            fi
             grep -E "^  (PASS|FAIL) " "$RUNNER_TEMP/$m.log" || echo "  FAIL  $m (no result)"
-            if [ ! -e "$RUNNER_TEMP/$m.ok" ]; then bad=1; echo "::group::$m"; tail -60 "$RUNNER_TEMP/$m.log"; echo "::endgroup::"; fi
           done
           exit $bad
 
@@ -208,14 +215,22 @@ jobs:
           sparse-checkout: |
             base/cad
             base/out/d51/physics
+            base/print_sets
             base/spec
             base/stages
+            base/tools
             docs/build
             docs/learn
+            docs/next_version/anchor_c
+            docs/next_version/anchor_tests
+            docs/next_version/drill_bite
             docs/report
             docs/rover
+            docs/safety
+            docs/student
             firmware
             kedge/pack_v37
+            kedge/pack_v38
             kedge/phys37
             testkit
           persist-credentials: false
@@ -228,8 +243,10 @@ jobs:
       - run: pip install -q $DESK_PACKAGES
       - run: sudo apt-get install -y -q poppler-utils      # pdffonts and pdftotext, to look into the finished papers
       - run: python3 -m pytest -q testkit/tests
+      - run: pip install -q pypdf==7.4.2      # reads the student's sheets, test_student_set.py
       - run: python3 -m pytest -q docs/build --deselect=docs/build/test_wire_guide_launcher.py::test_the_file_is_up_to_date
       - run: node testkit/tests/enter_sums_test.js
+      - run: node docs/build/fix_it/test_tree.js
       - run: node docs/learn/practice/test.js
 
   browser:

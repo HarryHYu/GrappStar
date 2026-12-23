@@ -1,0 +1,6 @@
+push one drill needs, share of soils where the push is enough, %: lowest and highest of the four sums (strict / kind, sticky / as before)
+dry sand     20 g: 2 to 27  150 g: 35 to 77  300 g: 62 to 87  500 g: 75 to 98  1000 g: 90 to 100  3000 g: 100 to 100
+damp sand    20 g: 8 to 93  150 g: 40 to 100  300 g: 62 to 100  500 g: 83 to 100  1000 g: 97 to 100  3000 g: 100 to 100
+dug bed      20 g: 0 to 0  150 g: 0 to 35  300 g: 0 to 78  500 g: 2 to 98  1000 g: 38 to 100  3000 g: 100 to 100
+settled loam 20 g: 0 to 0  150 g: 0 to 0  300 g: 0 to 3  500 g: 0 to 50  1000 g: 0 to 92  3000 g: 50 to 100
+firm lawn    20 g: 0 to 0  150 g: 0 to 0  300 g: 0 to 2  500 g: 0 to 17  1000 g: 0 to 83  3000 g: 35 to 100

@@ -1,0 +1,134 @@
+"""Your pulls against the prediction.   python3 analyse.py my_pulls.csv        needs matplotlib (pip install matplotlib)
+Reads a table like empty_table.csv, prints the results in words, writes my_pulls_chart.png and my_pulls_result.txt beside it.
+The prediction comes from prediction.json, made before any pull. Do not change that file afterwards."""
+import csv, json, math, os, statistics as st, sys
+HERE = os.path.dirname(os.path.abspath(__file__)); G = 9.81
+PIECES = {"thick stick": "thick_stick", "long screw": "long_screw", "wide screw": "wide_screw", "thin stick": "thin_stick", "dart's drill": "dart_drill", "plate": "plate", "flat plough": "flat_plough", "folded plough": "folded_plough"}
+SOILS = {"dry sand": "sand_dry", "damp sand": "sand_damp", "dug bed": "bed_dug", "settled soil": "loam_settled", "firm lawn": "lawn_hard"}
+ENDS = ("out", "limit", "broke", "stone")
+PLOUGH_AGAINST = ("long screw", "plate")
+PAIRS = (("long screw", "wide screw"), ("long screw", "thick stick"), ("dart's drill", "thin stick"), ("thick stick", "thin stick"))
+# Two numbers for every pull: "first" = highest pull in the first 5 cm, "late" = highest pull between 60 and 120 cm of way (0 = it came out before that).
+# A plough must dig in first: the makers of the 2025 plough dragged it 60 cm before they measured. So ploughs are judged by "late", all others by "first".
+MAIN = {n: "late" if "plough" in n else "first" for n in PIECES}
+# Two more pieces from another team (docs/next_version/anchor_c, own plates and sheets), judged like a plough. Their predictions stand in their own files, made before any pull.
+SCOOPS = {"light scoop": "prediction_scoop.json", "one scoop": "prediction_one_scoop.json"}      # stop at 10 and 8 kg
+ALL = dict(PIECES, **{n: n.replace(" ", "_") for n in SCOOPS}); MAIN.update({n: "late" for n in SCOOPS})
+def prediction():
+    """all prediction files in one, in newtons"""
+    P = json.load(open(HERE + "/prediction.json"))
+    for n, f in SCOOPS.items(): P["pieces"][ALL[n]] = {SOILS[s]: dict(zip(("best", "low", "high"), (x * G for x in v))) for s, v in json.load(open(f"{HERE}/{f}"))["from_60_to_120cm"].items()}
+    return P
+T975 = [0, 12.71, 4.303, 3.182, 2.776, 2.571, 2.447, 2.365, 2.306, 2.262, 2.228, 2.201, 2.179, 2.160, 2.145, 2.131, 2.120, 2.110, 2.101, 2.093, 2.086, 2.080, 2.074, 2.069, 2.064, 2.060, 2.056, 2.052, 2.048, 2.045, 2.042]
+SAME_STOP = {("dart's drill", "thin stick"): 5.0}          # both stop here: with 8 and 5 kg the drill could only lose
+ENOUGH = 5                                                  # fewer pulls than this: no verdict
+
+
+def read(fn):
+    """(pulls, invented?). Stops with the line number when something in the table cannot be right"""
+    text = open(fn, encoding="utf-8-sig").read(); lines = [l for l in text.splitlines() if l.strip() and not l.startswith("#")]; out = []
+    invented = "INVENTED" in text.upper() or "invented" in os.path.basename(fn).lower()
+    for i, r in enumerate(csv.DictReader(lines), 2):
+        r = {(k or "").strip(): (v or "").strip() for k, v in r.items() if not isinstance(v, list)}
+        if not any(r.get(k) for k in ("kg_first_5cm", "kg_60_to_120cm", "end")): continue    # a line not used
+        def bad(why): raise ValueError(f"line {i}: {why}")
+        soil, piece, end = r.get("soil", "").lower(), r.get("piece", "").lower().replace("\u2019", "'"), r.get("end", "").lower()
+        if soil not in SOILS: bad(f"soil '{soil}' is not one of: {', '.join(SOILS)}")
+        if piece not in ALL: bad(f"piece '{piece}' is not one of: {', '.join(PIECES)}")
+        if end not in ENDS: bad(f"end '{end}' is not one of: {', '.join(ENDS)}")
+        v = {}
+        for k, c in (("first", "kg_first_5cm"), ("late", "kg_60_to_120cm")):
+            try: v[k] = float(r[c].replace(",", ".")) if r.get(c) else None
+            except ValueError: bad(f"'{r[c]}' is not a number")
+            if v[k] is not None and not 0 <= v[k] <= 20: bad("kg must be between 0 and 20")
+        if end in ("out", "limit"):
+            if v["first"] is None: bad("the number for the first 5 cm is missing")
+            if MAIN[piece] == "first" and v["first"] == 0: bad("kg must be over 0")
+            if MAIN[piece] == "late" and v["late"] is None:
+                if end == "limit": v["late"] = v["first"]          # held at the limit before it had gone 60 cm
+                else: bad("a plough needs the number for 60 to 120 cm (0 if it came out before)")
+        try: rnd = int(r.get("round", ""))
+        except ValueError: bad("the round must be a whole number")
+        if any((rnd, soil, piece) == (p["round"], p["soil"], p["piece"]) and end in ("out", "limit") and p["end"] in ("out", "limit") for p in out): bad(f"{piece} is there twice in round {rnd}")
+        out.append(dict(round=rnd, soil=soil, piece=piece, kg=v[MAIN[piece]], first=v["first"], late=v["late"], end=end, note=r.get("note", "")))
+    return out, invented
+
+
+def verdict(good, q):
+    """median against the range of the prediction. A pull that ended at the limit is known only as 'at least'"""
+    if len(good) < ENOUGH: return f"only {len(good)} pulls, too few to judge"
+    v = sorted(good, key=lambda p: (p["kg"], p["end"] == "limit")); lo, hi = q["low"] / G, q["high"] / G
+    n = len(v); mid = [v[(n - 1) // 2], v[n // 2]]; m = (mid[0]["kg"] + mid[1]["kg"]) / 2; least = any(p["end"] == "limit" for p in mid)
+    if m > hi: return "SUMS WRONG: holds more than predicted"
+    if least: return "at the limit, cannot be judged from above" if m >= lo else "at the limit, the limit was too low to judge"
+    return "SUMS WRONG: holds less than predicted" if m < lo else "inside the predicted range"
+
+
+def compare(pulls, a, b):
+    """A / B, round by round in the same soil: mean ratio and the range in which the true one lies with 95 % (t test on the logs)"""
+    A, B = ({p["round"]: p for p in pulls if p["piece"] == n and p["end"] in ("out", "limit")} for n in (a, b)); R = sorted(set(A) & set(B))
+    top = SAME_STOP.get((a, b), 99); ok = [r for r in R if A[r]["end"] == B[r]["end"] == "out" and max(A[r]["kg"], B[r]["kg"]) < top and A[r]["kg"] > 0 and B[r]["kg"] > 0]; lost = len(R) - len(ok)
+    if len(ok) < ENOUGH: return dict(rounds=len(ok), lost=lost)
+    d = [math.log(A[r]["kg"] / B[r]["kg"]) for r in ok]; n = len(d); m, s = st.mean(d), st.stdev(d); w = T975[min(n - 1, 30)] * s / math.sqrt(n)
+    return dict(rounds=n, lost=lost, ratio=math.exp(m), low=math.exp(m - w), high=math.exp(m + w), scatter=s / math.sqrt(2))
+
+
+def report(pulls, P, invented):
+    o = ["INVENTED DATA, NOT A MEASUREMENT"] if invented else []
+    for s in [s for s in SOILS if any(p["soil"] == s for p in pulls)]:
+        o.append(f"\n{s.upper()}"); here = [p for p in pulls if p["soil"] == s]
+        for n in ALL:
+            mine = [p for p in here if p["piece"] == n]; good = [p for p in mine if p["end"] in ("out", "limit")]
+            if not mine: continue
+            q = P["pieces"][ALL[n]][SOILS[s]]; lim = sum(p["end"] == "limit" for p in good); left = len(mine) - len(good)
+            k = [p["kg"] for p in good]; val = f"middle {st.median(k):.2f} kg ({min(k):.2f} to {max(k):.2f}), {len(k)} pulls{' after 60 cm of dragging' if MAIN[n] == 'late' else ''}" if k else "no good pull"
+            o.append(f"  {n}: {val}{f', {lim} ended at the limit' if lim else ''}{f', {left} left out (broke or stone)' if left else ''}. Predicted {q['best'] / G:.2f} ({q['low'] / G:.2f} to {q['high'] / G:.2f}). {verdict(good, q)}.")
+            if n in SCOOPS and good: o.append(f"    {n}, every pull in kg: {', '.join(f'{k:.2f}' for k in sorted(p['kg'] for p in good))}. It digs in or it skates: if these fall into two groups, the middle one says little.")
+        for a in ("flat plough", "folded plough"):              # the fair table: both numbers for both
+            for b in PLOUGH_AGAINST:
+                X = [[p for p in here if p["piece"] == n and p["end"] in ("out", "limit")] for n in (a, b)]
+                if min(map(len, X)) < ENOUGH: continue
+                m = lambda x, k: f"{st.median(p[k] or 0 for p in x):.2f}"
+                o.append(f"  {a} against {b}, both numbers: first 5 cm {m(X[0], 'first')} against {m(X[1], 'first')} kg, after 60 cm {m(X[0], 'late')} against {m(X[1], 'late')} kg (0 = it had come out). Say both, never only one.")
+        for a, b in PAIRS:
+            c = compare(here, a, b)
+            if "ratio" not in c: continue
+            q = P["ratios"][f"{PIECES[a]}/{PIECES[b]}"][SOILS[s]]; clear = "a clear difference" if c["low"] > 1 or c["high"] < 1 else "no clear difference (not a proof that they are equal)"
+            fits = "SUMS WRONG here" if c["low"] > q["high"] or c["high"] < q["low"] else "fits"
+            o.append(f"  {a} / {b}: {c['ratio']:.2f} times (true value between {c['low']:.2f} and {c['high']:.2f}, {c['rounds']} rounds), {clear}. Predicted {q['best']:.2f} ({q['low']:.2f} to {q['high']:.2f}): {fits}." +
+                     (f" {c['lost']} rounds ended at a limit and are missing here: look at them by hand." if c["lost"] else ""))
+    return "\n".join(o).strip()
+
+
+def chart(pulls, P, fn, invented):
+    import logging, matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt; logging.getLogger("matplotlib.font_manager").setLevel(logging.ERROR)      # a missing font is no reason to shout
+    plt.rcParams["font.family"] = ["Liberation Sans", "Arial", "DejaVu Sans"]; S = [s for s in SOILS if any(p["soil"] == s for p in pulls)]; rows = {s: [n for n in ALL if any(p["soil"] == s and p["piece"] == n for p in pulls)] for s in S}
+    fig, axs = plt.subplots(len(S), 1, figsize=(8, 1.5 + sum(.42 * len(rows[s]) + .75 for s in S)), squeeze=False, sharex=True, gridspec_kw=dict(height_ratios=[len(rows[s]) + .8 for s in S]))
+    INK, SOFT, BAND, BLUE = "#0b0b0b", "#52514e", "#d5d3cc", "#2a78d6"; X0, X1 = .04, 60
+    for ax, s in zip(axs[:, 0], S):
+        for y, n in enumerate(rows[s]):
+            q = P["pieces"][ALL[n]][SOILS[s]]; lo = max(q["low"] / G, X0); hi = min(q["high"] / G, X1); ax.plot([lo, hi], [y, y], color=BAND, lw=13, solid_capstyle="butt", zorder=1)
+            b = q["best"] / G
+            if b < X1: ax.plot([b, b], [y - .27, y + .27], color=SOFT, lw=2, zorder=2)
+            good = sorted((p for p in pulls if p["soil"] == s and p["piece"] == n and p["end"] in ("out", "limit")), key=lambda p: p["round"])
+            for end, mk in (("out", "o"), ("limit", ">")):                      # a 0 cannot stand on this axis: it sits at the left edge
+                v = [(max(p["kg"], X0 * 1.05), y + .16 * ((i % 3) - 1)) for i, p in enumerate(good) if p["end"] == end]
+                if v: ax.scatter(*zip(*v), s=34, marker=mk, color=BLUE, edgecolor="white", linewidth=.8, zorder=3)
+        ax.set_xscale("log"); ax.set_xlim(X0, X1); ax.set_ylim(len(rows[s]) - .45, -.55); ax.set_yticks(range(len(rows[s])), rows[s], fontsize=10, color=INK); ax.set_title(s, loc="left", fontsize=11, fontweight="bold", color=INK)
+        T = [.05, .1, .2, .5, 1, 2, 5, 10, 20, 50]; ax.set_xticks(T, [f"{t:g}" for t in T]); ax.minorticks_off(); ax.grid(axis="x", color="#ecebe6", lw=.8, zorder=0); ax.set_axisbelow(True); ax.tick_params(length=0, colors=SOFT, labelcolor=INK)
+        for k in ax.spines.values(): k.set_visible(False)
+    axs[-1, 0].set_xlabel("pull in kg: first 5 cm, ploughs after 60 cm of dragging", color=SOFT)
+    from matplotlib.lines import Line2D
+    H = [Line2D([], [], color=BAND, lw=10, label="predicted range"), Line2D([], [], color=SOFT, lw=0, marker="|", ms=12, mew=2, label="best guess"), Line2D([], [], color=BLUE, lw=0, marker="o", ms=6, label="your pull"), Line2D([], [], color=BLUE, lw=0, marker=">", ms=6, label="stopped at the limit")]
+    fig.tight_layout(rect=(0, 0, 1, 1 - (.75 if invented else .4) / fig.get_figheight())); fig.legend(handles=H, loc="upper center", ncol=4, frameon=False, fontsize=9.5, bbox_to_anchor=(.5, 1 - (.32 if invented else 0) / fig.get_figheight()))
+    if invented: fig.text(.5, 1 - .08 / fig.get_figheight(), "INVENTED DATA, NOT A MEASUREMENT", ha="center", va="top", fontsize=13, fontweight="bold", color="#b3261e")
+    fig.savefig(fn, dpi=160, facecolor="white"); plt.close(fig)
+
+
+def main(fn):
+    P = prediction()
+    try: pulls, inv = read(fn)
+    except ValueError as e: sys.exit(f"Please look at the table, {e}")
+    if not pulls: sys.exit("The table is empty.")
+    t = report(pulls, P, inv); print(t); b = os.path.splitext(fn)[0]; open(b + "_result.txt", "w").write(t + "\n"); chart(pulls, P, b + "_chart.png", inv); print(f"\nChart: {b}_chart.png")
+if __name__ == "__main__": main(sys.argv[1]) if len(sys.argv) == 2 else sys.exit(__doc__)

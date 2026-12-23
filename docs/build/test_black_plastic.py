@@ -12,8 +12,6 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 # older versions, records of what was, and the page that tells the story of the wrong number
 OLD = re.compile(r"^(kedge/(dist_|out|gs/|site/|round|pack_gs|pack_proto|pack_v(2\d|3[0-6])/)|base/out/|base/site/|base/spec/|originals/|docs/(LOG|test_runs/|review/|media/|README_)|knowledge/|review/|render/|base/pack/coupons/COUPON_TEST.pdf)")      # the last one: test pieces of the older base, "do not print anything from base/pack"
 STORY = "docs/next_version/faster_print/BLACK_PLASTIC"
-# made by the launcher team from base/tools/stages.py; the guide copies their sheets. Empty this list when their new sheets are merged.
-WAIT = ()
 TEMP = re.compile(r"(?<![\d.])(\d{2,3})\s*(?:°\s*|deg(?:rees)?\s*)?C\b")
 
 
@@ -60,8 +58,9 @@ def test_the_search_finds_the_old_words():
 
 @pytest.mark.parametrize("kind", ["md", "py", "html", "pdf"])
 def test_no_paper_dries_the_black_plastic_too_cold(kind):
-    bad = {f: b for f in papers() if f.endswith("." + kind) and not f.startswith(WAIT) for b in [too_cold(text(f))] if b}
+    bad = {f: b for f in papers() if f.endswith("." + kind) for b in [too_cold(text(f))] if b}
     assert not bad, bad
+
 
 
 @pytest.mark.parametrize("f", ["docs/build/src/04_printing.md", "docs/build/fix_it/tree_a.py", "base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf", STORY + ".md"])

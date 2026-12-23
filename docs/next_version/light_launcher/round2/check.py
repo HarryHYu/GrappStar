@@ -68,6 +68,13 @@ def run():
     g1 = [next((d for d in np.arange(0, 9, .25) if common(mv(sl, (d, 0, 0)), h) > .5), None) for h in hooks[0]]; free = [common(mv(sl, (d, 0, 0)), h) for d in (0, 2, 5, 12) for h in hooks[OPEN]]
     print("each hook stops the sled after", g1, "mm; hooks open let it pass:", max(free) < .5)
     if None in g1 or max(free) > .5: bad.append(("locks", g1, free))
+    # the red bar comes in and goes out: lifted 21 mm, then to the left, under the line that hangs from the scoop's peak to the front end of the rail
+    b0 = mesh(P.red_bar())
+    for s in (.60, .70):
+        sc = scoop(s); sc = mv(sc, (seat(sc, pu), 0, 0)); k = sc.vertices[sc.vertices[:, 0] > 20]; pk = k[k[:, 2].argmax()]; x = P.BAR_X[0]+8; z = pk[2]*(P.X1-x)/(P.X1-pk[0]); print(f"scoop {s}: line above the lifted bar {z-26-21:.0f} mm")
+        for d in ((0, 0, 7), (0, 0, 14), (0, 0, 21), (0, 40, 21), (0, 100, 21), (0, 200, 21)): test(f"bar moves {d}, scoop {s}", dict(bar=mv(b0, d)), {**F, "scoop": sc, "sled": sl})
+        if z-47 < 10: bad.append(("line too near the bar", s, z))
+    for d in (-.5, -.9): test(f"sled pulled back {d}", dict(sled=mv(sl, (d, 0, 0)), pusher=mv(pu, (d, 0, 0))), F)
     # assembly: the sled must slide on at the joint, over the rear rail half alone
     on = {n: F[n] for n in ("rail_rear", "block", "rear_foot")}; [test(f"sled slides on at the joint, {d}", dict(sled=mv(sl, (d, 0, 0))), on) for d in (20, 80, 130, 160, 185, 200)]
     # winch

@@ -10,8 +10,8 @@
  },
  "rail_front": {
   "number": 1,
-  "grams": 95.0,
-  "hours": 3.83,
+  "grams": 96.3,
+  "hours": 3.85,
   "height": 24,
   "bed_mm2": 11004,
   "hanging_mm2": 2286,
@@ -20,10 +20,10 @@
  "splice": {
   "number": 2,
   "grams": 4.8,
-  "hours": 0.38,
+  "hours": 0.39,
   "height": 7,
-  "bed_mm2": 117,
-  "hanging_mm2": 711,
+  "bed_mm2": 828,
+  "hanging_mm2": 0,
   "supports": false
  },
  "sled": {
@@ -64,11 +64,11 @@
  },
  "hook_pin": {
   "number": 1,
-  "grams": 2.4,
-  "hours": 0.14,
-  "height": 8,
-  "bed_mm2": 56,
-  "hanging_mm2": 207,
+  "grams": 2.1,
+  "hours": 0.13,
+  "height": 6,
+  "bed_mm2": 205,
+  "hanging_mm2": 6,
   "supports": false
  },
  "spring_pin": {
@@ -91,20 +91,20 @@
  },
  "red_bar": {
   "number": 1,
-  "grams": 33.1,
-  "hours": 1.55,
+  "grams": 30.2,
+  "hours": 1.33,
   "height": 8,
-  "bed_mm2": 3215,
+  "bed_mm2": 2943,
   "hanging_mm2": 0,
   "supports": false
  },
  "rear_foot": {
   "number": 1,
-  "grams": 44.9,
-  "hours": 2.18,
+  "grams": 52.9,
+  "hours": 2.35,
   "height": 44,
   "bed_mm2": 3497,
-  "hanging_mm2": 239,
+  "hanging_mm2": 0,
   "supports": false
  },
  "front_leg": {

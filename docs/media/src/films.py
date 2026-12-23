@@ -268,7 +268,7 @@ def h_build_dart():
                 if w == "knot": o.hide_render = g <= 0; k = max(g, 0.01); o.matrix_basis = Matrix.Translation(kn) @ Matrix.Diagonal((k, k, k, 1)) @ Matrix.Translation(-kn)
                 elif o.name.startswith("dart_span"): o.hide_render = g < 0.9
                 else: grown(o, g)
-        w = ease((t - (A - 1.6)) / (B_ + 1.6)); key.energy = e0 * (1.65 - 0.65 * w); cam_key(cam, tuple(c0 + (c1 - c0) * w), tuple(t0 + (t1 - t0) * w), l0 + (l1 - l0) * w, tuple(f0 + (f1 - f0) * w))
+        w = ease((t - (A - 1.6)) / (B_ + 1.6)); key.energy = e0 * (1.65 - 0.65 * w); wu = np.array((w, w, u)); cam_key(cam, tuple(c0 + (c1 - c0) * w), tuple(t0 + (t1 - t0) * wu), l0 + (l1 - l0) * w, tuple(f0 + (f1 - f0) * wu))                                                   # the aim sinks with the dart (u), not before it
     return fr
 
 

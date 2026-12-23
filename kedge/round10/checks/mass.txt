@@ -1,0 +1,18 @@
+printed 117.7 g {'PPA-CF': np.float64(81.0), 'PETG': np.float64(15.5), 'TPU': np.float64(6.9), 'PLA': np.float64(14.3)} | bought + extras 134.0 g | putty 0.0
+folded {'mass_g': 251.7, 'cg_mm': [81.93, 0.09, 1.24]}
+deployed {'mass_g': 251.7, 'cg_mm': [79.98, 0.09, -2.91]}
+leg_out {'mass_g': 251.7, 'cg_mm': [79.99, 0.09, 1.13]}
+  frame              PPA-CF  48.50 g   40.42 cm3
+  cover_belly        PETG     8.14 g    6.41 cm3
+  drill_leg_R_auger  PLA      7.16 g    5.78 cm3
+  drill_leg_L_auger  PLA      7.13 g    5.75 cm3
+  cover_top          PETG     6.73 g    5.30 cm3
+  nose               TPU      6.48 g    5.36 cm3
+  righting_leg       PPA-CF   4.92 g    4.10 cm3
+  drill_leg_L        PPA-CF   4.35 g    3.63 cm3
+  drill_leg_R        PPA-CF   4.35 g    3.63 cm3
+  tail_plate         PPA-CF   4.24 g    3.53 cm3
+  deck               PPA-CF   3.03 g    2.52 cm3
+  deck2              PPA-CF   2.91 g    2.42 cm3
+  leg_carrier        PPA-CF   2.68 g    2.23 cm3
+  coupler_L          PPA-CF   1.52 g    1.26 cm3

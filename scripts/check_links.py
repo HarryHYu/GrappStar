@@ -30,6 +30,8 @@ HISTORY = [
     ("knowledge/*", "old notes and plans, November"),
     ("review/*", "reviews of the November design"),
     ("docs/LOG.md", "log: each line describes its own day"),
+    ("docs/review/*", "reviews of one day; they name the reviewer's own working files"),
+    ("docs/test_runs/*", "record of one test run"),
     ("docs/README_dec2026_old.md", "old front page"),
     ("docs/README_sep2026.md", "old front page"),
     ("docs/build/README_draft.md", "old front page, draft"),

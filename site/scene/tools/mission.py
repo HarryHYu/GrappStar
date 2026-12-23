@@ -1,6 +1,6 @@
 """The course of the whole mission (joints, dart, rope) for the film scene, out of base/tools/system_sim.py, without its page and
 without its long clearance checks. The landing is one of the D51 search's runs in which the dart ends on its back, so that the
-leg has to turn it over (about one landing in seven; mostly one drill arm rolls it upright).
+leg has to turn it over (3 of 24 in the search with the corrected springs; mostly one drill arm rolls it upright).
 
     cd base; ../kedge/.venv/bin/python -W ignore ../site/scene/tools/mission.py WORK PICK.json OUT.json"""
 import json
@@ -13,6 +13,8 @@ sys.path.insert(0, BASE)
 
 
 def main(work, pick, out):
+    from landing import newest                                        # the speed out of the newest physics
+    newest()
     os.environ["SYSTEM_PICK"] = os.path.abspath(pick)
     from tools import system_sim as S
     M, B, D, line, ts, gt, bs = S.build(work, False, 0.05)

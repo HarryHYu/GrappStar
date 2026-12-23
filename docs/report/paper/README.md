@@ -9,12 +9,13 @@
 | TEACHER.md, .pdf | one page to hand to a science teacher |
 | QUESTION.md | three questions, and why we took number 1 |
 | PREREGISTRATION.md | the rules, fixed before the test |
-| RELATED_WORK.md | 28 sources that were opened, and 3 that were not |
+| RELATED_WORK.md | 34 sources that were opened, and 3 that were not |
 | VENUES.md | where it could go in 2027, and what they say about AI |
-| paper/paper.pdf | the paper with gaps, 4 pages (`paper.tex`, `refs.bib`, `make_paper.sh`) |
+| paper/paper.pdf | the paper with gaps, 5 pages (`paper.tex`, `refs.bib`, `make_paper.sh`) |
+| anchors_table.csv, anchors.png | force and own mass of 23 anchors measured by others, with links, and four of our designs (calculated) |
 | experiment/ | programs and pins |
 
-In `experiment/`: `pins/` eight STL files (made by `pins.py`), `draw.py` draws the lot, `analyse.py` makes every figure, table and number of the paper, `predict.py` the formulas, `power.py` the number of pulls, `simulate.py` and `test_analyse.py` check the analysis, `COLUMNS.md` explains the tables, `one_morning.py` does the draw and the sums of the short version, `check_print.py` slices the pins and does the strength sum, `design.py` holds all sizes in one place.
+In `experiment/`: `pins/` eight STL files (made by `pins.py`), `draw.py` draws the lot, `analyse.py` makes every figure, table and number of the paper, `predict.py` the formulas, `power.py` the number of pulls, `simulate.py` and `test_analyse.py` check the analysis, `COLUMNS.md` explains the tables, `one_morning.py` does the draw and the sums of the short version, `check_print.py` slices the pins and does the strength sum, `anchors_figure.py` draws anchors.png from the table and checks its units, `design.py` holds all sizes in one place.
 
 `invented/` and `invented_results/` hold made up numbers. They only show that the program works. Every figure says INVENTED. Never use them.
 

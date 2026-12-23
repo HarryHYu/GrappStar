@@ -25,21 +25,13 @@ The launcher throws the dart. Two or three long springs pull a sled forward alon
 | 4c_deck_small_and_tools.3mf | PLA | A = the extension for the hand crank; B = the dummy dart; C = the small deck tile; D = the plain loose ring; E = the loose ring with a nose; F = the safety bar (print it in red if you can); G = the square blocks (x2) | 0.2 mm, 100 % infill, no support | 10 h 55 min, 499 g |
 | 4d_side_left.3mf | PLA | A = the left side plate | 0.2 mm, 100 % infill, no support | 5 h 10 min, 234 g |
 | 4e_side_right.3mf | PLA | A = the right side plate | 0.2 mm, 100 % infill, no support | 4 h 55 min, 220 g |
-| 4f_moving_try.3mf | PLA | A = the big gear; B = the sled (long, with teeth); C = the yoke (the wide fork); D = the drive gear; E = the gear axle (with the square); F = the launch sleeve (with the six sided cup); G = the spring pins (x4) | 0.2 mm, 100 % infill, no support, brim 5 mm | 15 h 35 min, 461 g |
+| 4f_moving_try.3mf | PLA | A = the small keys for the bearings (x2); B = the big gear; C = the sled (long, with teeth); D = the yoke (the wide fork); E = the drive gear; F = the gear axle (with the square); G = the launch sleeve (with the six sided cup); H = the spring pins (x4) | 0.2 mm, 100 % infill, no support, brim 5 mm | 15 h 45 min, 462 g |
 | 4g_bumpers.3mf | TPU | A = the soft bumpers (x2) | 0.2 mm, 100 % infill, no support | 3 h 40 min, 46 g |
-| 4h_moving_final.3mf | PPA-CF | the same parts as on 4f, with the same letters | 0.2 mm, 100 % infill, no support, brim 5 mm | 19 h 5 min, 446 g |
+| 4h_moving_final.3mf | PPA-CF | the same parts as on 4f, with the same letters | 0.2 mm, 100 % infill, no support, brim 5 mm | 19 h 15 min, 447 g |
 
 Order: 4a to 4g first. With the PLA parts of 4f do every test WITHOUT springs. Then print 4h (the same parts in PPA-CF, dry the filament first), swap them in (take the launcher apart in the reverse order of the steps) and only then hang in the first spring. **No spring on the PLA parts of 4f**: the plain yoke could crack when the bumpers stop it. The new yoke needs 4 brass inserts: pull them out of the PLA yoke (a screw half way in, the hot iron on the brass, pull the screw with pliers) or take new ones.
 
-## Save plastic, if you like
-
-| Plate | 100 % infill | 30 % infill, pattern "cubic" | Weakest place, 30 % |
-|---|---|---|---|
-| 4a_deck_big | 564 g, 10 h 15 min | 6 walls: 300 g, 6 h 55 min | holds 1.9 times the load |
-| 4b_rails | 559 g, 18 h 5 min | 6 walls: 451 g, 15 h | holds 3.7 times the load |
-| 4c_deck_small_and_tools (only the small deck tile is lighter) | 499 g, 10 h 55 min | 6 walls: 439 g, 10 h 10 min | holds 2.3 times the load |
-
-Either works; the lower one saves 0.4 kg and 7 hours. (At 100 % the weakest place holds 2.1 times the load.) Not "gyroid": it saves the same plastic but takes longer than 100 %. **Everything else stays at 100 %:** the two side plates (their legs carry the blow of every shot), the gears, the sled, the yoke, the axle, the sleeve, the pins, the red bar, the crank extension, the square blocks, the dummy (its weight counts) and everything in PPA-CF.
+**Everything at 100 % infill**, also the big flat parts. An older sheet allowed 30 % for some: that sum was too good, do not use it.
 
 | ![](4a_deck_big.jpg "35 mm") | ![](4b_rails.jpg "35 mm") | ![](4c_deck_small_and_tools.jpg "35 mm") | ![](4d_side_left.jpg "35 mm") |
 |---|---|---|---|
@@ -51,12 +43,14 @@ Either works; the lower one saves 0.4 kg and 7 hours. (At 100 % the weakest plac
 
 ## Put it together
 
+![Step 2: the same small key (red) for both kinds of bearing. Only the side that looks at the steel ring changes.](key.jpg "105 mm")
+
 ![The launcher without the deck. The numbers are used in the steps.](explode.jpg "170 mm")
 
 **Every part has its screw.** Nothing in the launcher stays in place by a tight fit alone. A hole in the plan with no screw in it at the end means that one was forgotten.
 
 1. **Inserts.** 2 into the deck (the two 4 mm holes just behind the two low steps at the front edge), 2 into the rear end of the rear rail (2), 4 into the LEFT flanks of the two rails (2 and 3; the right flanks have smaller holes, the screws go straight in there), 4 into the underside of the yoke (12). Iron at about 220 C for PLA, 280 C for PPA-CF; slowly, straight, level with the surface.
-2. **Bearings into the gears.** Push one bearing into the big gear (4) and the other into the drive gear (6), the rib in the gear's seat into the slot on the bearing's outside. Each bearing grips in one direction only. Look at the open side with the bearing and hold the gear still. DRIVE GEAR: the inner ring must grip when you turn it clockwise. BIG GEAR: the inner ring must slip when you turn it clockwise and grip counter-clockwise. Wrong way round? Pull the bearing out and put it in the other way up.
+2. **Bearings into the gears.** A small loose key joins each bearing to its gear. Hold the wide nose of a key to the slot on the bearing's outside. It goes in: that side looks at the bearing. It does not go in: turn the key round, the narrow nose fits. Never the narrow nose in a wide slot. Lay the big gear (4) down with its open seat up, put the key into the pocket from inside, the right nose to the middle, and push the bearing in with your thumbs, its slot over the nose. The last bit goes a little harder: two small bumps press the key into the slot. The same with the drive gear (6). The bearing now keeps the key in. For the springs the keys must be the strong black ones. **Now look with a torch along the slot of each bearing:** plastic must fill it from side to side. A gap of more than half a millimetre means: no key, or the wrong nose. Each bearing grips in one direction only. Look at the open side with the bearing and hold the gear still. DRIVE GEAR: the inner ring must grip when you turn it clockwise. BIG GEAR: the inner ring must slip when you turn it clockwise and grip counter-clockwise. Wrong way round? Pull the bearing out and put it in the other way up.
 3. **Rails.** The big deck tile alone, without the small one, is your stand. Slide the foot of the right side plate (1, the one with the big SQUARE hole) back under the bridge on the tile until it stops, lower its front: the foot drops behind the low step. 1 screw at the front of the foot, and the plate stands by itself. Hold the rear rail (2) against the flat inner face of the plate, its square lugs in the square holes, 2 screws from outside. Then the front rail (3) in the same way, 2 screws. Turn each screw slowly and stop when the head touches: it cuts its thread in the plastic.
 4. **Big gear.** Hold it in the slot under the rail, bearing towards the right side plate. Push the gear axle (5) in from outside: its square goes into the plate, its rib into the slot in the bearing. 2 screws through its round flange into the plate: **never leave these out, this axle carries the brake that holds the drawn springs.** Seen from the left, the gear must now turn clockwise only.
 5. **Drive gear.** Its slot is just behind the big gear, bearing towards the right side plate again. Bring it up a little further back than its place, then push it forward into the teeth of the big gear. Hold it there and push the launch sleeve (7) in from outside, its rib in the slot of the bearing, until the cup is close to the plate. Turn the big gear until its long gap without teeth looks up into the rail.
@@ -104,13 +98,15 @@ When: the tests without springs are passed, and **before the first spring goes o
 2. The first spring goes on the RIGHT, away from the person at the crank. Its loop into the slot at the very front of the rail, the slot nearer to the rail. Push a pin (17) through from outside until its flat plate touches.
 3. Now lock the pin: 1 screw from above, right behind the pin's flat plate, down into the pin.
 4. Glove on. Pull the other loop back to the fork of the yoke with pliers (about 1 kg). Pin and screw the same way. Then thread a loop of the thin line (about 60 cm, a thick knot) through the whole spring and round both pins, loose: if the steel ever breaks, the line catches the pieces.
-5. **Stop here and go on to "A shot".** When five shots with one spring are good: the second spring goes on the left side in the same way. **Two springs are the normal case.** A third one only for a counted series of 5 to 10 shots: it loads the plastic above the rear feet the most. Do the 10 minute test again with every spring you add. The third one goes on the right again, outside the first one and on the same two pins: take the pins out, hang both loops into their slots, and push each pin through both.
+5. **Stop here and go on to "A shot".** When five shots with one spring are good: the second spring goes on the left side in the same way. **Two springs are the normal case.** A third one not before 20 good shots with two, and only for a counted series of 5 to 10 shots: it loads the plastic above the rear feet the most. Do the 10 minute test again with every spring you add. The third one goes on the right again, outside the first one and on the same two pins: take the pins out, hang both loops into their slots, and push each pin through both.
 
 ![One spring on the right side: a pin at each end, a screw from above right behind each flat plate.](spring.jpg "68 mm")
 
 ## The 10 minute test, once, before the first shot
 
 By hand only one thing holds the drawn spring: the one-way bearing in the big gear. So let it show that it holds, with nobody near.
+
+**First a pull test without springs.** Draw the sled half way with the crank and take the crank off. Hook a luggage scale to the yoke and pull it forward, along the rail, slowly, standing beside the rail and not in front of it: 5 kg before you use one spring, 10 kg before two, 15 kg before three. The sled may give up to 4 mm at the start, then it stands still. It slides: no springs, take the big gear out and look at the key and the rib.
 
 1. Everything as for a shot (read the next part first): free space, glasses, dummy in the half pipe, one spring.
 2. Draw until the front edge of the yoke is just past the first line. Red bar into the rear window. Mark the yoke's front edge on the rail with a thin pencil line.
@@ -125,7 +121,7 @@ Where: outside on grass, or a hall, in daylight. Free space in front: **20 m lon
 
 1. Glasses on. Look round: nobody in front. Look at the spring pins: every flat plate tight, every screw in. Stand a thick board or the side of a strong box upright between the springs and your face; your arm reaches round it.
 2. Sled at the front. Lay the dummy in the half pipe from above, its flat end against the yoke, its two side bumps over the edges.
-3. Stand on the LEFT, behind the crank, everybody else behind you. Now use the crank like a ratchet: handle to the front (it runs free that way), **push it DOWN** to its lowest point, bring it up at the front again, push it down again. Never push it over the top: there it would tip the launcher. With every push the dummy goes back by about 5 cm, together with the yoke.
+3. Stand on the LEFT, behind the crank, everybody else behind you. Now use the crank like a ratchet: handle to the front (it runs free that way), **push it DOWN** to its lowest point, bring it up at the front again, push it down again. Never push it over the top: there it would tip the launcher. **Never let go of the crank while springs are drawn.** Bring the handle up slowly with your hand until it turns light: now the brake holds. **It does not turn light?** The brake does not hold. Keep holding, do not bring it up. Push on, over the top and right round, until it shoots (the heavy crate must be on the board for that), then springs off. If you let go, the springs fall back 4 mm and hit the brake about three times as hard as they pull, and that is nearly all the brake can take. It slipped out of your hand once? Finish that shot with slow hands, springs off, take the gears out and look at the teeth, the two keys and the axle's rib before you draw again. With every push the dummy goes back by about 5 cm, together with the yoke.
 4. Count the pushes from the moment the dummy moves. The fourth push ends close to the first line, and in the fifth it flies, so go slowly now. Want to stop here? Front edge of the yoke just past the first line, red bar into the rear window. There is only ONE way to relax the springs: shoot the dummy. So never draw them when you could not shoot, and never leave them drawn for more than 10 minutes or in hot sun: the plastic gets soft.
 5. Red bar out. Call "Shot". Push on: it flies before this push is over. Your hand is low and far from the springs.
 6. Bar in, or sled at the front, before anybody goes near. Then measure from the front edge of the deck to where it first touched the ground.

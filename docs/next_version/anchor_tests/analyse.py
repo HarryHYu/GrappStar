@@ -12,7 +12,7 @@ PAIRS = (("long screw", "wide screw"), ("long screw", "thick stick"), ("dart's d
 # A plough must dig in first: the makers of the 2025 plough dragged it 60 cm before they measured. So ploughs are judged by "late", all others by "first".
 MAIN = {n: "late" if "plough" in n else "first" for n in PIECES}
 # Two more pieces from another team (docs/next_version/anchor_c, own plates and sheets), judged like a plough. Their predictions stand in their own files, made before any pull.
-SCOOPS = {"light scoop": "prediction_scoop.json", "one scoop": "prediction_one_scoop.json"}      # stop at 10 and 8 kg
+SCOOPS = {"light scoop": "prediction_scoop.json", "one scoop": "prediction_one_scoop.json"}      # where to stop stands in the files ("stop_at_kg")
 ALL = dict(PIECES, **{n: n.replace(" ", "_") for n in SCOOPS}); MAIN.update({n: "late" for n in SCOOPS})
 def prediction():
     """all prediction files in one, in newtons"""

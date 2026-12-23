@@ -1,4 +1,4 @@
-# KEDGE dart bench test (firmware v4.7, dart v37)
+# KEDGE dart bench test (firmware v4.8, dart v37)
 
 Goal: every motor turns the right way and stops on its own, both sensors work, the current limits are real numbers, the
 dart rights itself from its back and its sides, and one full anchor and release runs on soil. About 1 hour.
@@ -265,6 +265,10 @@ armed dart can start the auto sequence by itself after a knock.
 7. Righting from each flank. Same as 6 with the dart on its left flank, then its right flank (leaning on a pod):
    one `pods roll it` move, then the anchor. If it ends `FAULT` `NOT_UPRIGHT` (`not upright after 6 righting moves`),
    write down the tilt in the event and what the dart did; `RELEASE` folds the pods.
+8. Righting on a slope (new in v4.8). The same on a board 60 cm long with a doormat on it, one end 10 cm up (about 10 deg),
+   the dart on its flank, nose downhill, line loose: one `pods roll it` move, then `upright after 1 righting move` with a
+   tilt of about 10 to 18 deg. Press STOP there: the drills cannot go into a board. If it calls itself upright while it still leans on a pod, write
+   that down: it must never do that. (testkit T3 has the full test.)
 
 ## Step 10. Write the real thresholds
 
@@ -287,6 +291,8 @@ The four-motor arrays are in the order {deploy, leg (the `KICK` channel), drills
 | `impactG` | under the `peak_g` of a real landing (step 8 and the first shots), over 2 g | 3.5 |
 | `kickMaxMs` | leg fold time limit: 2 x leg swing time, at least 8000 | 15000 |
 | `rightedMaxDeg`, `rightTries` | righting (from the study sim): leave unless step 9.6 / 9.7 shows otherwise | 15, 6 |
+| `slopeMaxDeg`, `rollTurnDeg`, `rollHalf` | righting on a slope (v4.8, from the ground check simulation): leave unless step 9.8 shows otherwise | 30, 35, 0.47 |
+| `legStallMs` | how long the leg may push at its stall | 3000 |
 | `drillPairStallMa` | the drill pair stall itself (step 4.2); the deploy guard is 67 % of it (`drillGuardFrac`) | 700 |
 | `imuUpAxis`, `imuNoseAxis` | from step 7 (1 = x, 2 = y, 3 = z, minus for a minus axis) | 3, 0 (0 = nose not known: tilt check only) |
 | `battLowV`, `battCritV` | leave unless the BMS cuts out earlier than 6.4 V at rest | 6.8, 6.4 |

@@ -29,7 +29,7 @@ SETS = [
     dict(folder="1_NOW_first_builds", title="Envelope 1: now", when=["today"], pic="docs/build/today/garden_pieces.png",
          goal="At the end the plastic dart swings by hand" + (", the launcher works with a hand crank," if LAUNCHER_FILES_READY else "") + " and you have the first numbers from the garden." + ("" if LAUNCHER_FILES_READY else " The launcher comes next."),
          not_yet="No battery, no springs, no motor.",
-         files=[("TODAY", "docs/build/TODAY.pdf"), ("Does_one_drill_bite", "docs/next_version/drill_bite/BITE_TEST.pdf"), ("Photos_of_the_wiper_motor", "base/stages/0_measuring_card/0_measuring_card.pdf"), GARDEN, FORM,
+         files=[("For_a_parent", SAFE + "FOR_A_PARENT.pdf"), ("TODAY", "docs/build/TODAY.pdf"), ("Does_one_drill_bite", "docs/next_version/drill_bite/BITE_TEST.pdf"), ("Photos_of_the_wiper_motor", "base/stages/0_measuring_card/0_measuring_card.pdf"), GARDEN, FORM, ("Small_dart_plate_only_if_the_printer_is_free", "kedge/pack_v39/print_now/TRY_TODAY_small_plate.pdf", [], "NOW: only pieces 3 and 4 (1 and 2 need a battery cell: later, with an adult). Files: kedge/pack_v39/print_now"),
                 ("Dart_clean_and_try", K37 + "KEDGE_v37_after_the_print.pdf"), ("Dart_build_the_first_time", K37 + "KEDGE_v37_build_in_pictures.pdf", ["1 Battery contacts", "5 Sockets and capacitor"]),
                 ("For_an_adult_letter_to_the_police", SAFE + "LETTER_FIREARMS_REGISTRY.md")]),
     dict(folder="2_LATER_motor_side", title="Envelope 2: the motor", when=["BOOK_1 is finished: every box is ticked", "the photos of the motor are sent, and the new motor parts are back"], pic="base/stages/2_motor/img/test.jpg",
@@ -48,16 +48,21 @@ SETS = [
     dict(folder="6_IF_THE_DRILL_DID_NOT_BITE", title="Envelope 6: the drill did not bite", any=True, when=["it went in only sometimes: only with 300 g or 1 kg, or only in the dug bed. Read sheet 2", "it did not go in, not even with 1 kg, not even in the dug bed. Read sheet 3"],
          pic="docs/next_version/drill_bite/plate/ends.png", goal="Good to know before the big prints. At the end you know which drill end bites best, or which other shape holds.",
          not_yet="Print no strong black dart parts and no launcher plates before the chat says so.",
-         files=[("Three_doors", AFTER + "THREE_DOORS.pdf"), ("Plan_if_it_went_in_only_sometimes", AFTER + "PLAN_HALF.pdf"), ("Plan_if_it_did_not_go_in", AFTER + "PLAN_NO.pdf"), ("Four_new_drill_ends", "docs/next_version/drill_bite/plate/DRILL_ENDS_TEST.pdf"), GARDEN, FORM, ("The_light_scoop", "docs/next_version/anchor_c/TEST_SHEET.pdf")],
-         more="To print: DRILL_ENDS_1_with_knob_PLA (sheet 4), middle_plate_PLA (sheet 7). A plan says three drill ends? Print these four instead."),
+         files=[("Three_doors", AFTER + "THREE_DOORS.pdf"), ("Plan_if_it_went_in_only_sometimes", AFTER + "PLAN_HALF.pdf"), ("Plan_if_it_did_not_go_in", AFTER + "PLAN_NO.pdf"), ("Four_new_drill_ends", "docs/next_version/drill_bite/plate/DRILL_ENDS_TEST.pdf"), GARDEN, FORM, ("One_scoop_for_dry_sand", "docs/next_version/one_scoop/TEST_SHEET.pdf"), ("If_you_can_get_to_dry_sand", "docs/next_version/which_ground/SAND_DAY.pdf", ["Second day: one morning on sand"])],
+         more="To print: DRILL_ENDS_1_with_knob_PLA (sheet 4). A plan says three drill ends? Print these four instead. Only for dry sand (sheets 7 and 8): middle_scoop_PLA, 119 g, 4.4 hours. The small quick_scoop_PLA, 27 g, is for the ten drops only."),
 ]
 
 CSS = """@page{size:A4;margin:15mm 16mm}body{font:14pt/1.4 "Liberation Sans",Arial,sans-serif;color:#000;margin:0}h1{font-size:28pt;margin:0 0 4mm}h2{font-size:17pt;margin:6mm 0 2mm;border-top:1.5pt solid #000;padding-top:3mm}
 p{margin:0 0 2mm}.k{display:inline-block;width:5mm;height:5mm;border:1.4pt solid #000;margin-right:3mm;vertical-align:-.7mm}img{display:block;margin:4mm auto;max-width:100%;max-height:72mm}ol{margin:0;padding-left:8mm}li{margin:0 0 1.2mm}.w{border:2pt solid #000;padding:3mm 4mm}"""
 
 
-def name(i, f):
-    return f"{i}_{f[0]}" + (".html" if f[1].endswith(".html") else ".pdf")
+def name(i, f, n=0):
+    return f"{i:0{2 if n > 9 else 1}d}_{f[0]}" + (".html" if f[1].endswith(".html") else ".pdf")
+
+
+def first(i, n):
+    """The cover: always on top of the list, also when the sheets are 01, 02, 03."""
+    return ("00" if n > 9 else "0") + ("_OPEN_THIS_FIRST.pdf" if i == 0 else "_OPEN_THIS_WHEN.pdf")
 
 
 def letter(src, dst):
@@ -65,8 +70,24 @@ def letter(src, dst):
     MG.build_pdf(MG.clean(open(src, encoding="utf-8").read()), dst, "Letter to the police registry (draft)")
 
 
+def line_on_top(w, words):
+    """A line above the text of the first page. Written by hand: merge_page of pypdf gives its fonts a random name, so the file would differ every time."""
+    from pypdf.generic import DecodedStreamObject, DictionaryObject, NameObject
+    page = w.pages[0]
+    font = w._add_object(DictionaryObject({NameObject("/Type"): NameObject("/Font"), NameObject("/Subtype"): NameObject("/Type1"), NameObject("/BaseFont"): NameObject("/Helvetica-Bold")}))
+    res = page["/Resources"].get_object()
+    if "/Font" not in res:
+        res[NameObject("/Font")] = DictionaryObject()
+    res["/Font"].get_object()[NameObject("/LineOnTop")] = font
+    y = float(page.mediabox.height) - 14
+    t = words.replace("\\", "\\\\").replace("(", "\\(").replace(")", "\\)")
+    new = DecodedStreamObject()
+    new.set_data(b"q\n" + page.get_contents().get_data() + f"\nQ\nq 0 g BT /LineOnTop 9.6 Tf 39 {y:.2f} Td ({t}) Tj ET Q\n".encode("latin-1"))
+    page[NameObject("/Contents")] = w._add_object(new.flate_encode())
+
+
 def copy(f, dst):
-    """One sheet into the folder. f[2]: headings of pages that are left out. Gives the number of pages (0: a page for the phone)."""
+    """One sheet into the folder. f[2]: headings of pages that are left out. f[3]: a line on top of its first page. Gives the number of pages (0: a page for the phone)."""
     from pypdf import PdfReader, PdfWriter
     src = os.path.join(ROOT, f[1])
     if src.endswith(".html"):
@@ -82,6 +103,8 @@ def copy(f, dst):
                 gone.append(t[:30])
             else:
                 w.add_page(p)
+        if len(f) > 3:
+            line_on_top(w, f[3])
         assert len(gone) == len(f[2]), (f[1], "pages to leave out not found", gone)
         w.write(dst)
     else:
@@ -106,14 +129,18 @@ def cover(b, s, rows, dst):
     tmp = os.path.join(HERE, ".cover.html")
     with open(tmp, "w", encoding="utf-8") as f:
         f.write(h)
+    from pypdf import PdfReader
     q = b.new_page()
     q.goto("file://" + tmp)
-    q.pdf(path=dst, prefer_css_page_size=True, print_background=True)
-    no_time(dst)
+    for mm in (72, 60, 50, 40):                              # a long list: the picture gets smaller until all is on one page
+        q.add_style_tag(content=f"img{{max-height:{mm}mm!important}}")
+        q.pdf(path=dst, prefer_css_page_size=True, print_background=True)
+        if len(PdfReader(dst).pages) == 1:
+            break
     q.close()
     os.remove(tmp)
-    from pypdf import PdfReader
     assert len(PdfReader(dst).pages) == 1, (dst, "the cover must be one page")
+    no_time(dst)
 
 
 def main():
@@ -134,16 +161,16 @@ def main():
             if i == 0 and LAUNCHER_FILES_READY:
                 s["files"] += WAITING
             elif i == 0:
-                s["more"] = "The folder that starts with WAIT holds the launcher. Open it when somebody writes in the chat: the new files are there. The drill did not bite? Then open envelope 6."
+                s["more"] = "The folder that starts with WAIT holds the launcher. Open it when somebody writes in the chat: the new files are there. The drill did not bite? Then open envelope 6. Going to a beach these holidays? Take sheet 8 of envelope 6 along, and print its scoop before you go."
                 os.makedirs(os.path.join(d, WAIT))
                 for j, f in enumerate(WAITING, 1):
                     copy(f, os.path.join(d, WAIT, name(j, f)))
             rows = []
             for j, f in enumerate(s["files"], 1):
-                n = copy(f, os.path.join(d, name(j, f)))
+                n = copy(f, os.path.join(d, name(j, f, len(s["files"]))))
                 rows.append((f[0].replace("_", " "), say(n)))
                 total[s["folder"]] = total.get(s["folder"], 0) + n
-            cover(b, s, rows, os.path.join(d, "0_OPEN_THIS_FIRST.pdf" if i == 0 else "0_OPEN_THIS_WHEN.pdf"))
+            cover(b, s, rows, os.path.join(d, first(i, len(s["files"]))))
         b.close()
     lines = ["# The student's folder", "", "**Open folder 1. Leave the others closed until their first page says so.**", ""]
     lines += [f"- `{s['folder']}`: " + ("open it today" if i == 0 else "open it when " + (". Or when " if s.get("any") else ", and ").join(s["when"])) for i, s in enumerate(SETS)]

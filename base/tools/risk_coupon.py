@@ -1,5 +1,7 @@
 """Day-one risk coupons: small prints of the risky printed mechanisms of the base, made from the SAME geometry
 functions and numbers the subsystems use, so a pass on the coupon means a pass on the part.
+Archived designs only (D50): its bearing seat and key are older than D69 and do not fit the bearing of the data sheet. The fit test that counts is
+base/stages/1_fit_test.
 
 python -m tools.risk_coupon [PACKDIR]          (default base/pack/coupons, run from base/)
 
@@ -740,7 +742,7 @@ def settings_text():
     a, b = PROFILE["PLA"], PROFILE["PPA-CF"]
     return (f"PLA: 0.4 mm nozzle, 0.2 mm layers, {a['walls']} walls, {100 * a['infill']:.0f} % gyroid infill unless "
             f"noted, {a['top']} top and {a['bottom']} bottom layers, hole and XY compensation 0, no supports. "
-            f"PPA-CF: hardened steel nozzle (never brass), filament dried (80 C, 8 h) and fed from a dry box, 0.2 mm "
+            f"PPA-CF: hardened steel nozzle (never brass), filament dried (110 to 120 C, 12 h) and fed from a dry box, glue stick on the plate, 0.2 mm "
             f"layers, {b['walls']} walls, {100 * b['infill']:.0f} % gyroid infill, {b['top']} top and {b['bottom']} "
             f"bottom layers, hole and XY compensation 0, no supports. The 3MF files carry geometry only: set the "
             f"material and these settings in Bambu Studio.")

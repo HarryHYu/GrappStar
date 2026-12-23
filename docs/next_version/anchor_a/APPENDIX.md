@@ -150,3 +150,37 @@ Without the battery, like the rival, which uses the battery of its rover. Comput
 ## 8. Not checked
 
 Print settings and strength across the layers, the trigger parts in detail, wear of the nose, the way home into the launcher, the strength of 0.6 mm line, stones, roots, slopes, and a side view only for the digging. The steel nose file is a template for cutting, not for printing.
+
+## 9. Check of the joint scoop (team C, `one_scoop/`)
+
+`sums/check_joint.py`, results in `sums/check_joint.txt`. Weights, blade area and balance of my wide head and of the joint scoop are carried over correctly (balance within 8 mm of the drawing). Their published table comes out again within a few percent. With the thin skin error (section 2) mended, share of soils in which it digs in, their program with measured hardness, 30 soils each:
+
+| Front edge | Dry sand | Damp sand | Dug bed | Settled loam, lawn |
+|---|---|---|---|---|
+| 0.5 mm, as printed | 70 -> 67 % | 20 -> 3 % | 20 -> 0 % | 0 % |
+| 0.3 mm | 90 -> 90 % | 70 -> 23 % | 83 -> 17 % | 17 to 27 -> 0 % |
+| 0.2 mm, freshly filed | 97 -> 90 % | 87 -> 57 % | 100 -> 70 % | 83 to 90 -> 0 % |
+
+The mended rule (full lid from 50 mm of cover) is a guess. In my own sum, which leaves hardness out, it still digs in everywhere in the first three soils.
+
+## 10. Strength of the joint scoop (team C, version 749c27d, middle size)
+
+`sums/strength_joint.py`: the real shape as a full solid body, blade on springy soil, nothing clamped, falling free in the drops. `sums/strength_hand.py`: hand sums. Results: `sums/strength_joint.txt`. A test bar gives 9.9 MPa, by hand 10.0. Allowed across the layers: 25 MPa (team C's number, careful, guessed).
+
+| Case | Across the layers, MPa | Factor | Team C's beam sum |
+|---|---|---|---|
+| Digging, 8 kg | 11 | 2.3 | 4.6 |
+| Nose caught, 8 kg | 14 | 1.8 | 3.5 |
+| Nose caught, 15 degrees to the side, 8 kg | 14 | 1.8 | 2.0 |
+| 1 m drop on the hoop, ground gives 5 mm | 19, and 20 shear between the layers at the strut | 1.3 | 2.6 |
+| **1 m drop, nose lands flat, gives 5 mm** | **63** (hand sum 51 to 61) | **0.4: breaks** | not looked at |
+| the same, gives 15 mm | 34 | 0.7 | |
+| Quick piece, nose flat, gives 5 / 15 mm | 29 / 11 | 0.9 / 2.3 | |
+
+- **The pulls hold.** The arm gives way more than in the beam sum, and the worst place is where its web ends on the thin blade, but in firm enough ground the factor stays at 1.8 or more. In ground ten times softer a caught nose gives 23 MPa, factor 1.1, so there is no reserve. That case is counted hard, because the nose is held rigidly.
+- **The weak place is the thin front of the blade in a drop.** It is 3.5 mm thick at most and bends across the layers. Stress is about the same from the end of the web to 2 cm behind the nose. Three meshes give 62, 62 and 63 MPa.
+- **A rib to the nose does not help.** I tried 9 and 14 mm: the blade gets stiffer, the hit harder (142 instead of 100 N), 69 MPa where the rib ends.
+- **So:** drop only the quick piece, on ground loosened at least 5 cm deep, and look at the front of the blade after each drop. Do not drop the middle one.
+- **My own heads:** 15 degrees to the side at 8 kg gives 71 MPa in the arm of the wide head and 104 in the narrow one. They print flat, so the layers are not the problem, but PLA breaks at about 50. Pull them straight.
+
+Not checked: the real strength across the layers, holes, bad layers, repeated hits, how much sand really gives.

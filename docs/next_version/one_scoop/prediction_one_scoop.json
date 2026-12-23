@@ -2,63 +2,63 @@
  "piece": "one scoop",
  "file": "middle_scoop_PLA.3mf",
  "main_number": "kg_60_to_120cm",
- "stop_at_kg": 8,
+ "stop_at_kg": 7,
  "unit": "kg",
  "order": "[best, low, high]",
- "made": "before any pull, simulated with the measured garden hardness (one_scoop/predict.py)",
+ "made": "before any pull, simulated (one_scoop/predict.py) with published hardness of garden soils measured by others elsewhere (soil_hardness/HARDNESS.md), not in this garden",
  "first_5cm": {
   "dry sand": [
    0.3,
-   0.1,
-   0.7
+   0.2,
+   0.8
   ],
   "damp sand": [
-   1.1,
-   0.4,
-   2.3
+   0.8,
+   0.5,
+   1.5
   ],
   "dug bed": [
-   1.9,
-   1.0,
-   3.1
+   0.8,
+   0.5,
+   1.7
   ],
   "settled soil": [
-   0.7,
+   0.6,
    0.4,
-   2.9
+   1.0
   ],
   "firm lawn": [
-   1.0,
-   0.6,
-   7.0
+   0.7,
+   0.5,
+   1.1
   ]
  },
  "from_60_to_120cm": {
   "dry sand": [
    5.5,
    3.0,
-   8.0
+   7.0
   ],
   "damp sand": [
-   8.0,
-   0.3,
-   8.0
+   0.9,
+   0.4,
+   7.0
   ],
   "dug bed": [
-   8.0,
-   1.1,
-   8.0
+   0.8,
+   0.4,
+   7.0
   ],
   "settled soil": [
-   0.5,
+   0.4,
    0.3,
-   8.0
+   0.7
   ],
   "firm lawn": [
-   0.7,
-   0.4,
-   8.0
+   0.5,
+   0.3,
+   0.7
   ]
  },
- "note": "Dry sand 60 to 120 cm: judged from the sums of teams A and C together. A value of 8 means the stop was reached. It either digs in or skates, so the middle ones are often far from single pulls. Front edge filed to about 0.3 mm."
+ "note": "Dry sand 60 to 120 cm: judged from the sums of teams A and C together. A value of 7 means the stop was reached. It either digs in or skates, so the middle ones are often far from single pulls. Front edge filed to about 0.3 mm."
 }

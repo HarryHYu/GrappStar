@@ -7,7 +7,7 @@ def moves(p,T):
     play=np.degrees(p['clr']/lever); err=np.degrees(.2*2/lever)
     a=ours(p); M=0.; soft=0.
     for s in ('dry sand, loose','dry sand, middle','dry sand, firm','dug bed'):
-        r=pull(a,SOILS[s],1.2); ok=r['T']>10; q=r['stop'][ok]/r['T'][ok]; M=max(M,q.max(),key=abs) if len(q) else M; soft=min(soft,q.min())
+        r=pull(a,SOILS[s],1.2); ok=r['T']>10; q=r['stop'][ok]/r['T'][ok]; M=max(M,q.max(),key=abs) if len(q) else M; soft=min(soft,q.min()) if len(q) else soft
     x=np.linspace(0,p['Ls'],400); h=p['hs']+(p['he']-p['hs'])*x/p['Ls']; I=p['ta']*h**3/12
     lev=max(abs(M),abs(soft))*1000; P=T*lev/p['Ls']                      # force square to the arm at its end
     end=np.trapezoid(P*(p['Ls']-x)**2/(E_*I),x); arm_=np.degrees(end/p['Ls'])

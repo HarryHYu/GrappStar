@@ -110,7 +110,7 @@ class M:
         # the big gear with its long gap up in the rail, as step 5 of sheet 4 leaves it (turned 16 degrees on from its place at rest)
         self.sol["gap"] = dict(self.sol["home"])
         ax = np.array(self.rp(self.n["cd"], 0, 0))
-        for k in ("launch_big_gear", "launch_backstop"):
+        for k in ("launch_big_gear", "launch_backstop", "launch_key_backstop"):
             self.sol["gap"][k] = prim.place(self.sol["home"][k], tf.mul(tf.T(*ax), tf.R((0, 1, 0), 16.0), tf.T(*(-ax))))
         self.screws = {}
 
@@ -161,8 +161,8 @@ def steps(m):
     GB = ["motor_gearbox", "motor_white_wheel", "motor_wheel_pin"]
     JOINT = ["motor_disc", "motor_puck", "motor_shaft"]
     WI = ["winch_frame", "winch_finger_*", "winch_drum", "winch_collar", "winch_shaft", "winch_bushing"]
-    RAIL, BRG = ["launch_rail_rear", "launch_rail_front"], ["launch_big_gear", "launch_backstop"]
-    DRV = ["launch_drive_gear", "launch_sprag"]
+    RAIL, BRG = ["launch_rail_rear", "launch_rail_front"], ["launch_big_gear", "launch_backstop", "launch_key_backstop"]
+    DRV = ["launch_drive_gear", "launch_sprag", "launch_key_sprag"]
     SLED = ["launch_carriage", "launch_carriage_yoke"]
     KEYS, DECK, PINS = ["launch_winch_key_*"], ["frame_deck_*"], ["launch_pin_*"]
     CORE = RAIL + ["launch_side_r", "launch_gear_stub"] + BRG
@@ -206,7 +206,10 @@ def steps(m):
     add("3.7", "hand crank onto the six sided end", WI, [("crank_on_winch", y(-60))], g=rdown, held=WI)
     # stage 4
     add("4.1", "inserts: rails, yoke, deck", [], [], ins=["i foot 0", "i foot 1", "i rear 0", "i rear 1", *[f"i rail {u:g}" for us in D.SCR_U for u in us], *[f"i yoke {i}{sg:+d}" for i in (0, 1) for sg in (1, -1)]])
-    add("4.2", "bearings into the gears", ["launch_big_gear", "launch_drive_gear"], [("launch_backstop", y(-60)), ("launch_sprag", y(-60))], g=(0.0, 1.0, 0.0))
+    inward = lambda k: [((0, 0, 0), (0, 0, 1), 0.0, tuple(float(q) for q in -6.0 * np.asarray(m.world["home"][k])[:3, 0]))]       # out of the pocket, into the empty seat
+    add("4.2a", "loose keys into the pockets, from inside the seats", ["launch_big_gear", "launch_drive_gear"],
+        [(k, inward(k) + y(-60)) for k in ("launch_key_backstop", "launch_key_sprag")], g=(0.0, 1.0, 0.0))
+    add("4.2", "bearings into the gears", ["launch_big_gear", "launch_drive_gear", "launch_key_*"], [("launch_backstop", y(-60)), ("launch_sprag", y(-60))], g=(0.0, 1.0, 0.0))
     RS = [f"rail screw u {u:g} side -1" for us in D.SCR_U for u in us]
     LS = [f"rail screw u {u:g} side 1" for us in D.SCR_U for u in us]
     TILE = ["frame_deck_1"]                                                # the big deck tile alone is the stand until both side plates are on
@@ -539,7 +542,7 @@ def hold(m, s):
     new = [m.names(a) for a, _ in s["new"]]
     lying = [[n] for n in m.names(s["there"]) if n not in held]
     # bearings sit in their gears, the parts of one group stay together
-    for a, b in (("launch_backstop", "launch_big_gear"), ("launch_sprag", "launch_drive_gear"), ("launch_carriage_yoke", "launch_carriage")):
+    for a, b in (("launch_key_backstop", "launch_big_gear"), ("launch_key_sprag", "launch_drive_gear"), ("launch_backstop", "launch_big_gear"), ("launch_sprag", "launch_drive_gear"), ("launch_carriage_yoke", "launch_carriage")):
         if [a] in lying and [b] in lying:
             lying.remove([a]), lying.remove([b]), lying.append([b, a])
     groups = lying + new
@@ -605,8 +608,8 @@ def wrongs(m):
     return [
         ("one-way bearing the other way up in the big gear", ["launch_backstop"], rot(mid("launch_backstop"), own("launch_backstop", X_), 180), ["launch_big_gear", "launch_gear_stub"], None, "the test in step 2 of sheet 4 (which way it grips)"),
         ("one-way bearing the other way up in the drive gear", ["launch_sprag"], rot(mid("launch_sprag"), own("launch_sprag", X_), 180), ["launch_drive_gear", "launch_sleeve"], None, "the test in step 2 of sheet 4"),
-        ("big gear with its bearing to the left", ["launch_big_gear", "launch_backstop"], rot(np.array(m.rp(m.n["cd"], 0, 0)), Z_, 180), ["launch_gear_stub", "launch_rail_*", *PL], None, ""),
-        ("drive gear with its bearing to the left", ["launch_drive_gear", "launch_sprag"], rot(np.array(m.rp(0, 0, 0)), Z_, 180), ["launch_sleeve", "launch_rail_*", "launch_big_gear", *PL], None, ""),
+        ("big gear with its bearing to the left", ["launch_big_gear", "launch_backstop", "launch_key_backstop"], rot(np.array(m.rp(m.n["cd"], 0, 0)), Z_, 180), ["launch_gear_stub", "launch_rail_*", *PL], None, ""),
+        ("drive gear with its bearing to the left", ["launch_drive_gear", "launch_sprag", "launch_key_sprag"], rot(np.array(m.rp(0, 0, 0)), Z_, 180), ["launch_sleeve", "launch_rail_*", "launch_big_gear", *PL], None, ""),
         ("rear rail turned end for end on the right plate", ["launch_rail_rear"], rot(np.array(m.rp(-9.0, 0, D.W_LOC)), wv, 180), ["launch_side_r", "launch_side_l", "launch_rail_front"], None, ""),
         ("front rail turned end for end", ["launch_rail_front"], rot(np.array(m.rp(75.5, 0, D.W_LOC)), wv, 180), ["launch_side_r", "launch_side_l", "launch_rail_rear"], None, ""),
         ("plain ring and ring with a nose swapped: the nose ring on the axle", ["launch_spacer_drive"], tf.T(*swap), ["launch_big_gear", "launch_gear_stub", "launch_backstop", "launch_side_l"], None, "the left plate stands off"),

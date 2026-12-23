@@ -12,6 +12,7 @@ import re
 import shutil
 import subprocess
 import sys
+import time
 
 import pytest
 
@@ -64,7 +65,7 @@ NAME = re.compile(rf"(?<![\w/.-])((?:[\w.-]+/)*[\w-]+\.{EXT})\b(?!/)")
 FOLDER = re.compile(r"(?<![\w/.-])((?:docs|base|kedge|testkit|firmware|jetson)/[\w./-]*[\w])(?!\.\w)")
 CAPS = re.compile(r"\b((?:HOW_TO|BOOK|AFTER|TEST_DAY|EMERGENCY|BATTERY|KEDGE|START|TODAY|MOUNTING|WIRING|BENCH)_[A-Za-z0-9_]+)\b(?!\.)")
 PRINTS = re.compile(r"\b([1-6]_(?:launcher|motor|dart)_[A-Za-z0-9_]+)\b(?!\.)")
-LATER = {"my_pulls.csv", "testkit/results/RESULTS.md", "results/RESULTS.md", "kedge/.venv/bin/python"}      # they come into being when somebody runs a program
+LATER = {"my_pulls.csv", "sand_day.csv", "sand_short.csv", "testkit/results/RESULTS.md", "results/RESULTS.md", "kedge/.venv/bin/python"}      # they come into being when somebody runs a program
 
 
 def wrong_names(t):
@@ -286,6 +287,26 @@ def test_the_help_page_still_says_what_the_sheets_say():
     assert int(r.stdout) > 10
 
 
+def test_sheet_numbers_on_today_and_the_covers():
+    files = {s["folder"][0]: [f[0] for f in s["files"]] for s in MS.SETS}
+    t = text("docs/build/TODAY.pdf")
+    n = lambda w: files["1"].index(w) + 1
+    assert f"garden test, sheet {n('Garden_test')} in" in t and f"small dart plate, sheet {n('Small_dart_plate_only_if_the_printer_is_free')}" in t
+    assert f"sheets {n('For_a_parent')} and {n('For_an_adult_letter_to_the_police')}." in t
+    c = open(R("docs/build/make_student_set.py"), encoding="utf-8").read()
+    assert f"sheet {files['6'].index('If_you_can_get_to_dry_sand') + 1} of envelope 6" in c
+
+
+def test_the_page_for_a_parent_says_what_the_papers_say():
+    t, risk, zone = text("docs/safety/FOR_A_PARENT.pdf"), text("docs/safety/RISK_ASSESSMENT.md"), text("docs/safety/HAZARD_ANALYSIS.md")
+    for w in ("up to 8.5 joules", "over 100 times", "20 m long and 10 m wide", "Nothing has been fired", "No battery is in the dart", "call 000"):
+        assert w in t, w
+    assert "Up to 8.5 J: over 100 times" in risk and "20 m long and 10 m wide" in zone
+    ready = json.load(open(R("base/print_sets/ready/ready.json"), encoding="utf-8"))
+    h = sum(q["time_h"] for f, q in ready.items() if f.startswith("1_launcher_by_hand") or f.startswith("2_launcher_soft"))
+    assert f"{h:.0f} hours of printing" in t, h
+
+
 def test_no_old_words():
     for f in SHEETS:
         t = text(f)
@@ -294,6 +315,30 @@ def test_no_old_words():
 
 
 # ------------------------------------------------------------------------------------------------ 3. the folder
+def test_the_folder_is_the_same_when_it_is_made_twice(tmp_path, monkeypatch):
+    """A file with the build time in it differs every time, and then two branches clash in it."""
+    api = pytest.importorskip("playwright.sync_api", reason="the covers are made with playwright")
+    with api.sync_playwright() as pw:
+        if not (os.path.exists("/opt/pw-browsers/chromium") or os.path.exists(pw.chromium.executable_path)):
+            pytest.skip("no browser here")
+    made = []
+    for n in ("a", "b"):
+        monkeypatch.setattr(MS, "OUT", str(tmp_path / n))
+        t = time.time()
+        MS.main()
+        time.sleep(max(0, 1.1 - (time.time() - t)))              # a build time has whole seconds
+        made.append({os.path.relpath(os.path.join(d, q), MS.OUT): open(os.path.join(d, q), "rb").read() for d, _, c in os.walk(MS.OUT) for q in c})
+    assert made[0].keys() == made[1].keys() and len(made[0]) > 40
+    assert not [f for f in made[0] if made[0][f] != made[1][f]], "these files differ when they are made again"
+
+
+def test_no_build_time_in_what_the_browser_prints():
+    """The same without a browser: the covers and the TODAY pages in the repository carry the fixed date."""
+    for f in [os.path.relpath(os.path.join(d, q), ROOT) for d, _, c in os.walk(MS.OUT) for q in c if "_OPEN_THIS_" in q] + ["docs/build/TODAY.pdf", "docs/build/TODAY_2.pdf"]:
+        days = re.findall(rb"/(?:CreationDate|ModDate) \(D:(\d{14})", open(R(f), "rb").read())
+        assert days and set(days) == {b"20260101000000"}, (f, days)
+
+
 def test_the_folder_is_up_to_date():
     say = "run docs/build/make_student_set.py again: "
     for i, s in enumerate(MS.SETS):
@@ -303,14 +348,17 @@ def test_the_folder_is_up_to_date():
             files += MS.WAITING
         elif i == 0:
             extra = [os.path.join(MS.WAIT, MS.name(j, f)) for j, f in enumerate(MS.WAITING, 1)]
-        want = [("", None)] + [(MS.name(j, f), f) for j, f in enumerate(files, 1)] + [(e, MS.WAITING[j]) for j, e in enumerate(extra)]
+        want = [("", None)] + [(MS.name(j, f, len(files)), f) for j, f in enumerate(files, 1)] + [(e, MS.WAITING[j]) for j, e in enumerate(extra)]
         have = {os.path.relpath(os.path.join(a, q), d) for a, _, c in os.walk(d) for q in c}
-        assert have == {"0_OPEN_THIS_FIRST.pdf" if i == 0 else "0_OPEN_THIS_WHEN.pdf"} | {w for w, f in want if f}, say + s["folder"]
+        assert have == {MS.first(i, len(files))} | {w for w, f in want if f}, say + s["folder"]
         for w, f in want:
             if not f or f[1].endswith(".md"):
                 continue
             if len(f) > 2 and f[2]:
                 a = [t for t in pages(f[1]) if not any(h in t[:300] for h in f[2])]
                 assert a == pages(os.path.relpath(os.path.join(d, w), ROOT)), say + w
+            elif len(f) > 3:
+                t = pages(os.path.relpath(os.path.join(d, w), ROOT))[0]
+                assert f[3] in t and pages(f[1])[0][:200] in t, say + w
             else:
                 assert open(os.path.join(d, w), "rb").read() == open(R(f[1]), "rb").read(), say + w

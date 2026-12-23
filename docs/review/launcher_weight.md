@@ -4,7 +4,7 @@ State 23 Dec 2026, base D59, weaker springs (D61) where marked. **Everything her
 
 ## 0. The answer in short
 
-| | Launcher on the rover, without battery and computer | Pull it needs by itself, 30 degrees, dead wheels (0.673 x weight) |
+| | Launcher on the rover, without battery and computer | Pull it needs by itself, 30 degrees, freely rolling wheels (0.673 x weight) |
 |---|---|---|
 | Now, everything 100 % | 5.80 kg | 38 N |
 | A: slicer settings only | **5.08 kg** (-0.72 kg, -12 h of printing) | 34 N |

@@ -1,0 +1,192 @@
+{
+ "rail_rear": {
+  "number": 1,
+  "grams": 86.0,
+  "size": [
+   247,
+   52,
+   24
+  ],
+  "bodies": 1
+ },
+ "rail_front": {
+  "number": 1,
+  "grams": 98.6,
+  "size": [
+   247,
+   80,
+   24
+  ],
+  "bodies": 1
+ },
+ "splice": {
+  "number": 2,
+  "grams": 4.1,
+  "size": [
+   64,
+   4,
+   14
+  ],
+  "bodies": 1
+ },
+ "sled": {
+  "number": 1,
+  "grams": 38.5,
+  "size": [
+   90,
+   60,
+   28
+  ],
+  "bodies": 1
+ },
+ "pusher": {
+  "number": 1,
+  "grams": 16.8,
+  "size": [
+   54,
+   18,
+   27
+  ],
+  "bodies": 1
+ },
+ "hook_block": {
+  "number": 1,
+  "grams": 8.0,
+  "size": [
+   29,
+   52,
+   12
+  ],
+  "bodies": 1
+ },
+ "hook": {
+  "number": 2,
+  "grams": 6.8,
+  "size": [
+   38,
+   8,
+   45
+  ],
+  "bodies": 1
+ },
+ "spring_pin": {
+  "number": 1,
+  "grams": 4.8,
+  "size": [
+   15,
+   42,
+   16
+  ],
+  "bodies": 1
+ },
+ "bumper_TPU": {
+  "number": 2,
+  "grams": 3.5,
+  "size": [
+   24,
+   24,
+   12
+  ],
+  "bodies": 1
+ },
+ "red_bar": {
+  "number": 1,
+  "grams": 31.9,
+  "size": [
+   8,
+   176,
+   62
+  ],
+  "bodies": 1
+ },
+ "rear_foot": {
+  "number": 1,
+  "grams": 24.9,
+  "size": [
+   36,
+   80,
+   33
+  ],
+  "bodies": 1
+ },
+ "front_leg": {
+  "number": 1,
+  "grams": 72.7,
+  "size": [
+   24,
+   134,
+   228
+  ],
+  "bodies": 1
+ },
+ "winch_box": {
+  "number": 1,
+  "grams": 59.2,
+  "size": [
+   96,
+   32,
+   52
+  ],
+  "bodies": 1
+ },
+ "winch_cheek": {
+  "number": 1,
+  "grams": 15.7,
+  "size": [
+   68,
+   4,
+   52
+  ],
+  "bodies": 1
+ },
+ "drum": {
+  "number": 1,
+  "grams": 17.6,
+  "size": [
+   36,
+   52,
+   36
+  ],
+  "bodies": 1
+ },
+ "crank": {
+  "number": 1,
+  "grams": 12.4,
+  "size": [
+   50,
+   33,
+   20
+  ],
+  "bodies": 1
+ },
+ "pawl": {
+  "number": 1,
+  "grams": 1.8,
+  "size": [
+   25,
+   5,
+   25
+  ],
+  "bodies": 1
+ },
+ "line_tray": {
+  "number": 1,
+  "grams": 24.5,
+  "size": [
+   68,
+   62,
+   19
+  ],
+  "bodies": 1
+ },
+ "draw_handle": {
+  "number": 1,
+  "grams": 15.3,
+  "size": [
+   14,
+   90,
+   13
+  ],
+  "bodies": 1
+ }
+}

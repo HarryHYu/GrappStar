@@ -5,6 +5,9 @@ This sheet is the pin map and the checks. The soldering itself, joint by joint w
 through the dart, number 16 is the diode's own lead at the XIAO. The wire numbers below are its numbers. All are fitted on the first build; only the
 camera's three (20 to 22) may stay out.
 
+**Which body?** The plastic test body, printed so far, gets the two small motors only and **never a battery cell**. Its trays are not wired. Steps and a picture of
+how to tell it from a newer body: `docs/build/ELECTRONICS_BUILD.md` 4.0. The rest of this sheet waits for a newer body.
+
 **LEFT is your left when the NOSE POINTS AT YOU.** "Seen from the LEFT" = the nose is on your right.
 
 ## Rules for every step

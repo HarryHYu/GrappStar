@@ -1,0 +1,166 @@
+# The programs of the launcher, the dart and the rover's computer. Starts when a file in the folders below changes. See tests.yml.
+name: Tests of the programs
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [dart-v1, main]
+    paths:
+      - firmware/**
+      - jetson/**
+      - systest/**
+      - base/spec/**
+      - base/out/d51/physics/**
+      - kedge/fw/**
+      - .github/workflows/tests-programs.yml
+  pull_request:
+    paths:
+      - firmware/**
+      - jetson/**
+      - systest/**
+      - base/spec/**
+      - base/out/d51/physics/**
+      - kedge/fw/**
+      - .github/workflows/tests-programs.yml
+
+permissions:
+  contents: read
+
+# one run at a time for each branch: a run that has started is finished, and of the pushes that wait only the newest is tested
+concurrency:
+  group: programs-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  OMP_NUM_THREADS: "1"
+  PYTHONDONTWRITEBYTECODE: "1"
+  ROVER_PACKAGES: numpy==1.26.4 opencv-python-headless==4.11.0.86 pyserial==3.5 pytest==9.0.2     # the rover's computer has Python 3.10 and numpy 1
+  PLAYWRIGHT: playwright@1.63.0
+
+jobs:
+  launcher:
+    name: Launcher, program of its board
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          sparse-checkout: |
+            base/out/d51/physics
+            base/spec
+            firmware
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.10"
+      - run: sh firmware/base/test/run_tests.sh
+
+  dart:
+    name: Dart, program of its board
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          sparse-checkout: |
+            firmware
+            jetson
+            kedge/fw
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.10"
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "22"
+      - run: pip install -q $ROVER_PACKAGES
+      - name: A browser without a window, for the dart's own web page
+        run: |
+          npm install --no-save --no-audit --no-fund --prefix "$RUNNER_TEMP/browser" "$PLAYWRIGHT"
+          "$RUNNER_TEMP/browser/node_modules/.bin/playwright" install --with-deps --only-shell chromium
+          echo "NODE_PATH=$RUNNER_TEMP/browser/node_modules" >> "$GITHUB_ENV"
+      - run: sh firmware/dart/test/run_tests.sh
+
+  rover:
+    name: Rover's computer, ${{ matrix.name }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: missions
+            files: mission
+          - name: flight and pictures
+            files: flight lens mosaic realistic_flight sim_flight terrain terrain_flight
+          - name: talking to the launcher
+            files: comms_base drag_in learn
+          - name: arms of the dart half way
+            files: arms_halfway
+          - name: what the reviews found
+            files: base_308 review_round1 review2_findings review3_findings review4_findings review5_findings review6_findings rover_tips stop_too_late xcheck_findings
+          - name: all other files
+            files: ""
+    env:
+      # every name in the lists above; "all other files" takes the rest, so a new test file runs without a change here
+      NAMED: >-
+        mission flight lens mosaic realistic_flight sim_flight terrain terrain_flight comms_base drag_in learn arms_halfway
+        base_308 review_round1 review2_findings review3_findings review4_findings review5_findings review6_findings rover_tips stop_too_late xcheck_findings
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          sparse-checkout: |
+            base/out/d51/physics
+            base/spec
+            firmware
+            jetson
+            systest
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.10"
+      - run: pip install -q $ROVER_PACKAGES
+      - name: pytest, without the slow ones
+        env:
+          FILES: ${{ matrix.files }}
+        run: |
+          cd jetson
+          set --
+          if [ -n "$FILES" ]; then for f in $FILES; do set -- "$@" "tests/test_$f.py"; done
+          else for f in $NAMED; do set -- "$@" "--ignore=tests/test_$f.py"; done; fi
+          python3 -m pytest -q --durations=10 "$@"
+
+  rover-real:
+    name: Rover's computer, slow tests, ${{ matrix.name }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: a mission on the operator's page
+            which: tests/test_app_sim.py
+          - name: with the real board programs
+            which: --ignore=tests/test_app_sim.py
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          sparse-checkout: |
+            base/out/d51/physics
+            base/spec
+            firmware
+            jetson
+            systest
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.10"
+      - run: pip install -q $ROVER_PACKAGES
+      - name: Build the two simulated boards
+        run: |
+          make -s -C firmware/dart/sim
+          make -s -C jetson/tools/basesim
+      - name: pytest, only the slow ones
+        env:
+          WHICH: ${{ matrix.which }}
+        run: cd jetson && python3 -m pytest -q -m slow --durations=10 "$WHICH"

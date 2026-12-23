@@ -1,0 +1,16 @@
+A 10 pulls a shape, places drawn freely (rank test, report 11.2 and T2): chance to find a true ratio
+  scatter x1.25 x1.50 x2.00 x3.00
+  20 %      62 %   98 %  100 %  100 %
+  30 %      30 %   77 %  100 %  100 %
+  40 %      20 %   53 %   93 %  100 %
+B 10 rounds in pairs (t test on ln ratio, sd x sqrt 2)
+  20 %      60 %   98 %  100 %  100 %  95 % range: x/ 1.22
+  30 %      32 %   77 %  100 %  100 %  95 % range: x/ 1.35
+  40 %      20 %   53 %   93 %  100 %  95 % range: x/ 1.50
+C pulls a shape for 80 % (pairs) {(20, 1.25): 15, (20, 1.5): 7, (20, 2.0): 4, (20, 3.0): 3, (30, 1.25): 31, (30, 1.5): 11, (30, 2.0): 6, (30, 3.0): 4, (40, 1.25): 53, (40, 1.5): 18, (40, 2.0): 8, (40, 3.0): 5}
+D the big plan: 6 strips x 8 pairs. Shape effect changes from strip to strip by tau (they guess 0.05) and half to half (0.10); chance to see x1.25 | to see 0.81
+  scatter 25 %  tau 0.05: 82 | 77 %  tau 0.15: 56 | 52 %  tau 0.25: 34 | 31 %
+  scatter 30 %  tau 0.05: 71 | 67 %  tau 0.15: 51 | 46 %  tau 0.25: 32 | 29 %
+  scatter 40 %  tau 0.05: 53 | 48 %  tau 0.15: 40 | 36 %  tau 0.25: 27 | 25 %
+E number of strips for 80 % at x1.25 with tau 0.15: {25: 9, 30: 10, 40: 13}
+F yes / no tests: drills in 0 of 10 -> true rate up to 31 %; tell 30 % from 85 % (Fisher) with n each: 5 29 %; 8 51 %; 10 55 %; 15 78 %; 

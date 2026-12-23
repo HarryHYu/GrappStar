@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Try the numbers, GrappStar</title>
-<meta name="claude:search" content="An interactive calculator for GrappStar: pick the number of springs, the rail angle, the soil, a rover's mass, the slope and what its wheels still manage, and see the throw and the pull drawn to scale. It could also be found as a simulator, a playground or a what if tool. A field scene in side view with an orange rope.">
-<meta name="description" content="A small working model: choose springs, soil, the weight of a rover and a slope, and see how far the dart flies and whether the rope would get the rover out.">
+<meta name="claude:search" content="A question page for rover teams, would any of this help my robot, which answers with one of four ways or an honest no, and shows the pull needed against the hold. Below it an interactive calculator for GrappStar: pick the number of springs, the rail angle, the soil, a rover's mass, the slope and what its wheels still manage, and see the throw and the pull drawn to scale. It could also be found as a simulator, a playground or a what if tool. A field scene in side view with an orange rope.">
+<meta name="description" content="Would any of this help your robot? Pick its weight, the ground and the slope, and see what our sums say. Below it, a small working model of the launcher.">
 <meta name="theme-color" content="#141210">
 <link rel="icon" href="media/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/fonts.css">
@@ -22,9 +22,28 @@
   <div class="tow" aria-hidden="true"></div>
 </header>
 <main id="main">
+<section class="band sky ask" id="ask">
+  <div class="in"><div class="head" style="margin-bottom:22px"><h1>Would any of this help my robot?</h1>
+    <p class="lead">Tell us about your robot, and we say honestly what our sums say. Everything is calculated. Nothing on this page has been built or tested, except today's launcher in parts.</p></div></div>
+  <div class="tell"><svg class="draw" id="r-pic" viewBox="0 0 720 270" role="img" aria-label="Your robot"></svg><p id="r-say" aria-live="polite"></p></div>
+  <div class="in">
+    <div class="knobs">
+      <fieldset class="seg"><legend>Is it stuck already?</legend><div><label><input type="radio" name="r-state" id="r-state-stuck" value="stuck" checked><span>Stuck now</span></label><label><input type="radio" name="r-state" id="r-state-slip" value="slip"><span>Starts to slip</span></label><label><input type="radio" name="r-state" id="r-state-ahead" value="ahead"><span>Not yet</span></label></div></fieldset>
+      <fieldset class="seg wide2"><legend id="r-where">What ground is it stuck in?</legend><div><label><input type="radio" name="r-ground" id="r-ground-sand" value="sand" checked><span>Dry sand</span></label><label><input type="radio" name="r-ground" id="r-ground-damp" value="damp"><span>Damp sand</span></label><label><input type="radio" name="r-ground" id="r-ground-bed" value="bed"><span>Freshly dug</span></label><label><input type="radio" name="r-ground" id="r-ground-loam" value="loam"><span>Settled soil</span></label><label><input type="radio" name="r-ground" id="r-ground-lawn" value="lawn"><span>Lawn</span></label><label><input type="radio" name="r-ground" id="r-ground-hard" value="hard"><span>Hard ground</span></label></div></fieldset>
+      <label class="c" for="r-mass"><span>My robot weighs <output class="v" for="r-mass"></output></span><input id="r-mass" type="range" min="1" max="20" step="1" value="3"></label>
+      <label class="c" for="r-slope"><span>Uphill by <output class="v" for="r-slope"></output></span><input id="r-slope" type="range" min="0" max="15" step="1" value="0"></label>
+      <fieldset class="seg wide2"><legend>Its wheels, while the winch pulls</legend><div><label><input type="radio" name="r-wheels" id="r-wheels-turn" value="turn" checked><span>Turn slowly</span></label><label><input type="radio" name="r-wheels" id="r-wheels-locked" value="locked"><span>Are locked</span></label></div></fieldset>
+      <div><label class="c" for="r-share"><span>Pull to move it, as a share of its weight <output class="v" for="r-share"></output></span><input id="r-share" type="range" min="0" max="3" step="0.05" value="0.3"></label><button class="btn line" id="r-again" type="button" hidden>Back to our guess</button></div>
+    </div>
+    <div class="because"><div><h2>Pull against hold, calculated</h2><div class="holds" id="r-bars"></div><p id="r-why"></p></div>
+      <div><h2 id="r-head2">What decides it</h2><div id="r-more"></div></div></div>
+    <p class="small dim" style="margin-top:26px;max-width:52em">"On paper, yes" means that the anchor, the winch and the tipping leave half as much again in reserve. It is not a chance of anything real. The pull is the number that decides, and nobody has measured it: hang a scale on your stuck robot, pull level, and divide by its weight. Our sums end at 15 degrees. "Not yet" means loose dry sand ahead, and the anchor sits in the ground behind the robot.</p>
+  </div>
+</section>
+
 <section class="band sky toy" id="toy">
   <div class="in">
-    <div class="head" style="margin-bottom:26px"><h1>Would it get out?</h1>
+    <div class="head" style="margin-bottom:26px"><h2>The details: today's launcher</h2>
       <p class="lead">Set it up, then throw. These are the project's own formulas, the same ones the drawings rest on. Everything here is calculated. No throw and no pull has been tested. Whether the drills get into the ground is the big open question, so the page asks it first.</p></div>
   </div>
   <div class="field">

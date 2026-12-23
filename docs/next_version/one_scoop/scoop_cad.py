@@ -18,7 +18,7 @@ def parts(p):
     a=math.radians(p['ang']); d=np.array([math.cos(a),math.sin(a)]); n=np.array([-d[1],d[0]]); h=np.array([p['hinge'],0.]); e=h+d*p['Ls']; r=p['h1']/2
     k0,k1=h+d*p['web'],e
     low=lambda f:p['h0']+(p['h1']-p['h0'])*f
-    arm=Polygon([(-2,-1),(-2,p['h0']*.62),tuple(h+n*p['h0']*.55),tuple(e+n*r),tuple(e-n*r),tuple(k0-n*low(p['web']/p['Ls'])*.5),(p['web']*1.02,-1)]).union(Point(*e).buffer(r*1.15)).buffer(3).buffer(-3).difference(Point(*e).buffer(2.1))
+    arm=Polygon([(-2,-1),(-2,p['h0']*.62),tuple(h+n*p['h0']*.55),tuple(e+n*r),tuple(e-n*r),tuple(k0-n*low(p['web']/p['Ls'])*.5),(p['web']*1.02,-1)]).union(Point(*e).buffer(r*1.15)).buffer(3).buffer(-3).difference(Point(*e).buffer(min(2.1,r*.67)))
     # the arm gets thinner toward the line end: cut the thick plate with a long wedge
     big=[]
     for q,w in ((h-d*60,p['ts']),(h+d*p['web'],p['ts']),(e+d*30,p['tw'])): big.append([(q+n*k)[[0,1]].tolist()+[w/2] for k in (-200,200)])

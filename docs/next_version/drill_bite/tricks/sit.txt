@@ -1,0 +1,34 @@
+weight 2.50 N, balance point folded [82.29  1.36], arms down [80.14 -3.24]; hull x 0 to 160, z -21 to 22
+one drill. A levers, B work
+  on NOSE and points, tail in the air (as now): arms 17.5: no such pose
+  on NOSE and points, tail in the air (as now): arms 25.0: nose -5 deg, drill 20 deg to the ground, down A 0.59 B 0.59, ALONG A 0.20 B 0.20 N, arm motor 0.11 N m, weight 58 of 123 mm from the hull's support
+  on NOSE and points, tail in the air (as now): arms 30.0: nose -9 deg, drill 21 deg to the ground, down A 0.59 B 0.59, ALONG A 0.21 B 0.21 N, arm motor 0.11 N m, weight 56 of 120 mm from the hull's support
+  on NOSE and points, tail in the air (as now): arms 35.0: nose -13 deg, drill 22 deg to the ground, down A 0.59 B 0.59, ALONG A 0.22 B 0.22 N, arm motor 0.11 N m, weight 55 of 118 mm from the hull's support
+  on NOSE and points, tail in the air (as now): arms 40.0: nose -17 deg, drill 23 deg to the ground, down A 0.58 B 0.58, ALONG A 0.22 B 0.22 N, arm motor 0.11 N m, weight 53 of 114 mm from the hull's support
+  on NOSE and points, tail in the air (as now): arms 45.0: nose -22 deg, drill 23 deg to the ground, down A 0.56 B 0.56, ALONG A 0.22 B 0.22 N, arm motor 0.11 N m, weight 50 of 111 mm from the hull's support
+  on NOSE and points, tail in the air (as now): arms 49.8: nose -26 deg, drill 24 deg to the ground, down A 0.55 B 0.55, ALONG A 0.22 B 0.22 N, arm motor 0.10 N m, weight 47 of 107 mm from the hull's support
+  sitting on the TAIL and points, nose in the air: arms 17.5: no such pose
+  sitting on the TAIL and points, nose in the air: arms 25.0: nose +42 deg, drill 67 deg to the ground, down A 1.25 B 3.03, ALONG A 1.15 B 2.79 N, arm motor 0.10 N m, weight 42 of 17 mm from the hull's support
+  sitting on the TAIL and points, nose in the air: arms 30.0: nose +49 deg, drill 79 deg to the ground, down A 1.25 B 1.66, ALONG A 1.23 B 1.63 N, arm motor 0.05 N m, weight 34 of 26 mm from the hull's support
+  sitting on the TAIL and points, nose in the air: arms 35.0: nose +51 deg, drill 86 deg to the ground, down A 1.16 B 1.16, ALONG A 1.16 B 1.16 N, arm motor 0.02 N m, weight 32 of 35 mm from the hull's support
+  sitting on the TAIL and points, nose in the air: arms 40.0: nose +52 deg, drill 92 deg to the ground, down A 0.93 B 0.93, ALONG A 0.93 B 0.93 N, arm motor 0.01 N m, weight 32 of 44 mm from the hull's support
+  sitting on the TAIL and points, nose in the air: arms 45.0: nose +51 deg, drill 96 deg to the ground, down A 0.80 B 0.80, ALONG A 0.80 B 0.80 N, arm motor 0.02 N m, weight 34 of 53 mm from the hull's support
+  sitting on the TAIL and points, nose in the air: arms 49.8: nose +50 deg, drill 99 deg to the ground, down A 0.73 B 0.73, ALONG A 0.72 B 0.72 N, arm motor 0.02 N m, weight 36 of 61 mm from the hull's support
+tail sitting while it goes in (arms on the stops): depth along the drill -> push
+   points 0 mm deep: nose 50 deg up, drill 99 deg, along 0.72 N
+   points 5 mm deep: nose 45 deg up, drill 95 deg, along 0.84 N
+   points 10 mm deep: nose 40 deg up, drill 90 deg, along 0.96 N
+   points 15 mm deep: nose 36 deg up, drill 85 deg, along 1.08 N
+   points 20 mm deep: nose 31 deg up, drill 80 deg, along 1.20 N
+   points 30 mm deep: nose 20 deg up, drill 70 deg, along 1.18 N
+   points 40 mm deep: nose 9 deg up, drill 58 deg, along 1.07 N
+   points 46 mm deep: nose 0 deg up, drill 50 deg, along 0.96 N
+rope that tips it back from 'nose and points' (arms on the stops): pull needed when the points hold
+   arms 30: weight 63 mm in front of the points, rope 40 mm high: 4.0 N
+   arms 40: weight 62 mm in front of the points, rope 58 mm high: 2.7 N
+   arms 49.75: weight 60 mm in front of the points, rope 76 mm high: 2.0 N
+rope on 'nose and points':
+   arms 17.5: 
+   arms 30: 0 N: 0.21, 1 N: 0.47, 2 N: 1.03, 3 N: 1.60, 5 N: 2.64 (nose lifts)
+   arms 40: 0 N: 0.22, 1 N: 0.55, 2 N: 1.19, 3 N: 1.77 (nose lifts), 5 N: 2.63 (nose lifts)
+   arms 49.75: 0 N: 0.22, 1 N: 0.62, 2 N: 1.34, 3 N: 1.78 (nose lifts), 5 N: 2.63 (nose lifts)

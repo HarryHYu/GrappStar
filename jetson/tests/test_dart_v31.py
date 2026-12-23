@@ -233,6 +233,8 @@ def test_v43_righting_then_not_upright_offers_force_and_battery_critical(tmp_pat
         asked = []
 
         def ask(text, choices, **kw):
+            if "Pull" in choices:               # nobody at the rope? (test_rope_clear.py)
+                return "Pull"
             asked.append((text, choices))
             return "Force anchor"
         r.m.ask = ask
@@ -255,7 +257,7 @@ def test_v43_righting_then_not_upright_offers_force_and_battery_critical(tmp_pat
         r.dart.release()
         r.dart.wait_phase("IDLE", 10, want_seq="released")
         r.md.orient = "side"
-        r.m.ask = lambda text, choices, **kw: "Release and reshoot"
+        r.m.ask = lambda text, choices, **kw: "Pull" if "Pull" in choices else "Release and reshoot"
         assert r.m.anchor() == "Release and reshoot"
         r.md.orient, r.md.cannot_right = "upright", False
         r.md.batt = "critical"

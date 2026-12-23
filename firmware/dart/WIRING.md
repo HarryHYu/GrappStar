@@ -1,8 +1,9 @@
-# KEDGE dart wiring (firmware v4.6, dart v37)
+# KEDGE dart wiring (firmware v4.7, dart v37)
 
 This sheet is the pin map and the checks. The soldering itself, joint by joint with a picture of every pad, is in
-`docs/build/ELECTRONICS_BUILD.md` section 4. The wire list is `kedge/pack_v37/wire_cut_list.csv` (48 wires); the wire
-numbers below are its numbers.
+`docs/build/ELECTRONICS_BUILD.md` section 4. The wire list is `kedge/pack_v37/wire_cut_list.csv`: 48 wires, 47 of them laid
+through the dart, number 16 is the diode's own lead at the XIAO. The wire numbers below are its numbers. All are fitted on the first build; only the
+camera's three (20 to 22) may stay out.
 
 **LEFT is your left when the NOSE POINTS AT YOU.** "Seen from the LEFT" = the nose is on your right.
 
@@ -11,12 +12,15 @@ numbers below are its numbers.
 1. **Battery unplugged.** Pull the power loop plug (the ON switch in the tail) before you touch any wire, and leave it
    out until the step says so. The first XIAO died from wiring with the battery live.
 2. USB unplugged while you solder. Never have USB and the power loop plug in at the same time.
-3. Heat shrink on before you solder, not after. Keep the iron off the PLA.
+3. Heat shrink on before you solder, not after: on the pins of the two white sockets, the capacitor's legs, the diode and the drill motors' tabs.
+   Joints on a board get none. Keep the iron off the PLA.
 4. After each solder joint, tug the wire gently. It must not move.
+5. **The cells go in late**: after both decks are wired, metered and powered once on the bench supply. From then on the BMS and the 3-pin charge
+   socket are live, also with the power loop plug out: tape over both, and touch only the pads you are told to.
 
 ## Pins
 
-Pin map (firmware v4.6, dart v37):
+Pin map (firmware v4.7, dart v37):
 
 | XIAO pin | Goes to | What it drives |
 |---|---|---|
@@ -26,6 +30,7 @@ Pin map (firmware v4.6, dart v37):
 | D6 / D7 | nothing | (no foot on this dart; DRV#2 B stays empty) |
 | D4 / D5 | INA219 + BNO085 SDA / SCL (29 to 32) | the two sensors |
 | 3V3 | DRV#1 SLP, DRV#2 SLP, INA219 VCC, BNO085 VIN (23 to 26) | logic power |
+| GND | MP1584 OUT-, INA219 GND, capacitor - (17, 27, 48) | |
 | D10 | optional video switch (MOSFET gate) | nothing else; leave it empty on the first build |
 
 What the boards are: XIAO = the thumbnail-sized board with the USB-C socket (the computer). DRV#1 and DRV#2 = the two
@@ -65,29 +70,51 @@ Motors to drivers:
   are soldered to its legs **before** it goes into its cup; they hang out of the tail at the right until both decks are in.
 - Deck 2's sides: the deploy motor's wires 39, 40 lie on the RIGHT of the MP1584 (with wire 9), the leg motor's 41, 42 cross over in front of
   the deck and lie on its LEFT. Six wires do not fit on one side.
+- The other wires, from pad to pad:
+
+| Wire | From | To |
+|---|---|---|
+| 1 | Front spring (under cell 1's flat base) | BMS B- |
+| 2 | BM strip tab (the thin strip between the cells) | BMS BM |
+| 3 | Rear plate (at cell 2's button) | BMS B+ |
+| 4 | BMS B- | Charge socket pin 1 |
+| 5 | BMS BM | Charge socket pin 2 |
+| 6 | BMS B+ | Charge socket pin 3 |
+| 7 | BMS P+ | Power loop socket pin 1 |
+| 18 | MP1584 OUT+ | VTX 5V in |
+| 20 | VTX 5V in (same pad) | Camera + (red) |
+| 21 | VTX GND (same pad) | Camera - (black) |
+| 22 | Camera video (yellow) | VTX video in |
+| 27 | XIAO GND | INA219 GND |
+| 28 | INA219 GND | BNO085 GND |
+
 - 3-pin charge socket at the tail face, right: bench only, its pins are the bare cells.
+- **The pack must read 6.8 to 8.4 V** (3.4 to 4.2 V a cell). **Under 7.4 V: charge first.**
 - **INA219 marking.** The large resistor must read **R100** (0.1 ohm). R010 or R050 makes every current read 10 or 2
   times too low, and the motor stops would never trip: do not fit such a board.
 
 **Step B6. Battery unplugged. Find the SLP pad** (before wires 23 and 24). On each motor driver find the pad named SLP,
-nSLEEP or EEP. Meter on **ohms** (beep mode only catches a dead short): that pad to VM. **Under 50 ohms means it is tied
-to the motor supply on this board: do not connect 3V3 to it.** On the Pololu layout the board pulls SLP up through a
-large resistor, which is fine; there wires 23 and 24 may also be left out. On a generic board with a solder bridge from
-SLP to VCC, open the bridge first.
+nSLEEP or EEP. Meter on **ohms** (beep mode only catches a dead short): that pad to VM. **It must read 10 kilohm or more, or `OL`.
+Less means it is tied to the motor supply on this board: do not connect 3V3 to it.** On the Pololu layout the board pulls SLP up through a
+large resistor, which is fine; wires 23 and 24 are fitted all the same. On a generic board with a solder bridge from
+SLP to VCC, open the bridge first and measure again.
 
 ## Meter checks before the first power
 
-Battery unplugged (power loop plug out), USB unplugged. In the run sheet's order the cells are already in the dart now: keep the meter's
-probes off the BMS and off the 3-pin charge socket. Meter on beep:
+Battery unplugged (power loop plug out), USB unplugged. First on the bench, before the two decks get their first power, with no cell in the dart; then
+once more in the dart, after the last joints. **By then the cells are in and the BMS is live: keep the meter's
+probes off the BMS and off the 3-pin charge socket.** Everything below is measured at the pads of the boards (the motors' own tabs cannot be reached any more). Meter on beep:
 
-- Only after run sheet step 4.15, when the drill motors are soldered on: DRV#2 AOUT1 beeps to the RIGHT drill red and to the LEFT drill black. AOUT2 to the RIGHT drill black and LEFT drill red.
-- DRV#1 AOUT1 / AOUT2 beep to the deploy motor red / black, BOUT1 / BOUT2 to the leg motor red / black.
 - No beep between any AOUT pad and any BOUT pad. No beep between XIAO pins next to each other.
 - DRV#2 BOUT1, BOUT2 and XIAO D6, D7 beep to nothing.
 - DRV#1 GND beeps to DRV#2 GND and to both minus pads of the MP1584 (IN- and OUT-). DRV#1 VM beeps to DRV#2 VM.
 - VM to GND, 5V to GND, 3V3 to GND: a short chirp is a capacitor charging and is fine. A steady beep is a short: find it
   before power.
-- Meter on ohms: AOUT1 to AOUT2 and BOUT1 to BOUT2 read a few ohms or more (the motor), never 0.0.
+- Meter on ohms, only in the dart with the motors soldered on: DRV#1 AOUT1 to AOUT2 (the deploy motor) and BOUT1 to BOUT2 (the leg motor) read about 20 to 60 ohms.
+  After run sheet step 4.15 also DRV#2 AOUT1 to AOUT2: both drill motors side by side, about 5 to 20 ohms. Never 0.0, never `OL`.
+- By eye, after step 4.15: DRV#2 AOUT1 holds the RIGHT drill's red and the LEFT drill's black. AOUT2 holds the RIGHT drill's black and the LEFT drill's red.
+- Meter on volts, in the dart, loop plug still out: loop socket pin 1 (red probe) to MP1584 IN- (black): 6.8 to 8.4 V, no minus sign. 0 V: the BMS is asleep
+  (`docs/build/ELECTRONICS_BUILD.md` section 4.11).
 
 ## Optional: video power switch (firmware v4.1, skip it on the first build)
 
@@ -124,8 +151,8 @@ shafts, the two drill motors not connected yet (they come with step 4.15). (The 
 3. Antenna on the VTX (it can burn out without one). Unplug USB. Insert the power loop plug, a finger on the white socket (the tail
    cover holds it later, not yet; the same when you pull the plug). Nothing moves, nothing gets
    warm. Join WiFi `KEDGE`.
-4. Open `http://192.168.4.1`. The status must show `IDLE`, `INA219 ok`, `BNO085 ok`, rail about 7 to 8.4 V, and
-   `battery ok` (charge the cells if it says `low` or `critical`).
+4. Open `http://192.168.4.1`. The status must show `IDLE`, `INA219 ok`, `BNO085 ok`, rail 6.8 to 8.4 V, and
+   `battery ok` (under 7.4 V, or if it says `low` or `critical`: charge the cells first).
 5. Go on with BENCH_TEST.md. While the deploy motor runs keep a finger on top of it: the lid that holds it down is not on yet.
 
 ## Drill direction check

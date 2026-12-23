@@ -6,7 +6,8 @@ READY, ok, while the sled hangs there. So from the moment "fire" is sent until t
 clears or moves something is refused here. Only a typed sentence opens it. stop, estop, status, ping, get and set always go through.
 
 The lock is a small file, so it is still there after the program was closed, or the Jetson restarted. It works for this program's
-console and its single commands. The operator page has its own questions (mission._ask_look).
+console and its single commands. The operator page uses the same lock and file through guard(): there it opens after two answers
+(mission._ask_look), never with one tap.
 """
 from __future__ import annotations
 
@@ -16,6 +17,8 @@ import re
 import time
 from typing import Any, Optional
 
+from .base import BaseError
+
 FREE = ("ping", "status", "stop", "estop", "get", "set")
 FRONT = "i looked, the sled is at the front"
 LEVER = "i looked, the sled is at the front, the lever is broken"
@@ -24,7 +27,10 @@ HARD = "the line is hard"
 UNSEEN = ("no release seen", "fire cycle took too long")        # reasons of the base that say it plainly, also for a shot of another program
 HARD_HELP = """The sled hangs on the line. No button, no filament, no crank frees it. It can shoot at any moment.
 Everybody back, nobody in front. Yellow plug out.
-One adult, glasses on, behind the board, cuts the line BETWEEN DRUM AND RAIL, from behind, with side cutters.
+Dart gone? Do not cut. Everybody out, ask for help.
+Red bar in, and the sled's cross piece leans on it? Nobody pulls the bar, nobody cuts. Everybody back, ask for help.
+It does not lean on it: the adult takes the bar out BEFORE the cut, from behind, on the left. The dart stays in.
+Then: one adult, glasses on, behind the board, cuts the line BETWEEN DRUM AND RAIL, from behind, with side cutters.
 IT SHOOTS AT THAT MOMENT. Nobody else is near. This is the only tight line that is ever cut."""
 HELP = f"""NO SHOT SEEN. The sled may hang on the line, still drawn. Everybody behind the launcher, nobody in front.
 Touch nothing. Look from 2 m, from behind. Then type what you SAW, one of these:
@@ -52,7 +58,7 @@ class ShotLock:
     """Stands between the typed commands and BaseClient.cmd. c: the client (cmd, tel, add_evt_callback)."""
 
     def __init__(self, c: Any, path: Optional[str] = None):
-        self.c, self.path, self.why, self.seen = c, path or default_path(), "", False
+        self.c, self.path, self.why, self.seen = c, default_path() if path is None else path, "", False
         # why: locked, and the reason. seen: a person has looked, but the base still shows the old fault until "clear"
         if os.path.exists(self.path):
             self.why = "fire was sent and no shot was seen"
@@ -77,6 +83,8 @@ class ShotLock:
         self._write({"why": why})
 
     def _write(self, d: dict) -> None:
+        if not self.path:                       # the simulator: only as long as the program runs
+            return
         try:
             tmp = f"{self.path}.{os.getpid()}.tmp"
             with open(tmp, "w") as f:
@@ -115,6 +123,39 @@ class ShotLock:
         if r.get("ok") is False:
             self.open()                         # refused: nothing moved
         return r
+
+    def guard(self) -> "ShotLock":
+        """For the operator page: every command of this client, from a button or from the mission, goes through the lock. A refused one
+        raises BaseError NO_SHOT_SEEN and is not sent."""
+        raw = self.c.cmd
+
+        def cmd(name: str, *a: Any, **kw: Any) -> dict:
+            if name in FREE:
+                return raw(name, *a, **kw)
+            if self.why:
+                raise BaseError(name, "NO_SHOT_SEEN", {"why": self.why})
+            if name != "fire":
+                r = raw(name, *a, **kw)
+                if name == "clear" and self.seen and r.get("ok"):
+                    self.open()
+                return r
+            self.shut("fire was sent and no shot was seen")
+            try:
+                r = raw(name, *a, **kw)
+            except BaseError as e:
+                if e.err != "BASE_RESET":
+                    self.open()                 # refused: nothing moved
+                raise
+            if r.get("ok") is False:
+                self.open()
+            return r
+        self.c.cmd, self.c.shot_lock = cmd, self
+        return self
+
+    def saw_front(self) -> None:
+        """The page: a person said twice that the sled is at the front."""
+        self.why, self.seen = "", True
+        self._write({"seen": True, "said": FRONT})
 
     def looked(self, line: str) -> Optional[str]:
         """What to say to a typed sentence, None when the line is no such sentence. Opens the lock when the sentence is a right one."""

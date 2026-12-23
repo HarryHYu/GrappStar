@@ -17,7 +17,7 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 sys.path.insert(0, HERE)
-from looks import DART, BASE, MAT, tol_of  # noqa: E402
+from looks import DART, BASE, MAT, load, tol_of  # noqa: E402
 import boards  # noqa: E402
 
 
@@ -157,31 +157,31 @@ def main():
     ap.add_argument("--out", default=os.path.join(HERE, "..", "data"))
     ap.add_argument("--work", required=True, help="folder for the full files the other tools read (npz)")
     a = ap.parse_args()
-    D = json.load(open(a.data))
+    D = load(a.data)
     J = []
     for j in D["tracks"]["joints"]:
         J.append(dict(j, vals=unb64(j["v"], np.float32) if "v" in j else None))
     W0 = joint_mats(J, 0)
     jidx = {j["name"]: i for i, j in enumerate(J)}
-    A = json.load(open(os.path.join(ROOT, "base", "out", "d51", "asm.json")))
+    final = os.path.join(ROOT, "docs", "media", "src", "data", "final")   # the launcher's final shapes, the same as in the films
+    A = json.load(open(os.path.join(final, "base.json")))["parts"]
+    Z = np.load(os.path.join(final, "base_mesh.npz"))
     base = Block("launcher")
-    for p in A["parts"]:
-        n = p["name"]
+    for n, p in A.items():
         if n not in BASE:
             continue
         L = BASE[n]
-        z = np.load(os.path.join(ROOT, "base", "out", "d51", "meshes", n + ".npz"))
         ji = jidx[p["joint"]] if p["joint"] else 0
         M = (W0[ji] if p["joint"] else np.eye(4)) @ np.array(p["place"], float)
-        pd = np.array(p["print_tf"], float)[2, :3] @ np.linalg.inv(M[:3, :3]) if p.get("printed") else np.array([0, 0, 1.0])
+        pd = np.array(p["print_tf"], float)[2, :3] @ np.linalg.inv(M[:3, :3]) if p["print_tf"] else np.array([0, 0, 1.0])
         rec = dict(id=n, g=L["g"], j=ji, m=MAT[L["m"]], c=L["c"], pd=[round(float(x), 4) for x in pd])
-        base.add(rec, z["v"], z["f"], M, tol=L.get("tol", 0.03), cap=L.get("cap", 7000), crease=L.get("crease", 34.0))
+        base.add(rec, Z[n + "|v"], Z[n + "|f"], M, tol=L.get("tol", 0.03), cap=L.get("cap", 7000), crease=L.get("crease", 34.0))
     springs = []                                                        # the wire itself is drawn by the scene: only the two loops' places
     for k in "lrm":
-        pl = {e: next(p for p in A["parts"] if p["name"] == f"launch_spring_{k}_hook_{e}") for e in "ac"}
+        pl = {e: A[f"launch_spring_{k}_hook_{e}"] for e in "ac"}
         springs.append(dict(id=k, **{e: [round(float(x), 3) for x in (W0[jidx[pl[e]["joint"]]] @ np.array(pl[e]["place"], float))[:3, 3]] for e in "ac"}))
     if a.items:
-        it = json.load(open(a.items))
+        it = load(a.items)
         for s in it["items"]:
             z = it["mesh"][s["mesh"]]
             M = np.array(s["m"], float).reshape(3, 4)

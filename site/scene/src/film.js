@@ -8,7 +8,7 @@ export const CHAPTERS = [
   { id: 'draw', title: 'Draw the springs', len: 12, still: .72 },
   { id: 'shot', title: 'Shot', len: 9, still: .66 },
   { id: 'flight', title: 'Flight', len: 7, still: .45 },
-  { id: 'landing', title: 'Land and turn over', len: 11, still: .62 },
+  { id: 'landing', title: 'Land and turn over', len: 11, still: .57 },
   { id: 'drill', title: 'Drill in', len: 12, still: .74 },
   { id: 'pull', title: 'Pull', len: 12, still: .30 },
   { id: 'home', title: 'Let go and come home', len: 13, still: .93 },
@@ -35,6 +35,8 @@ export class Film {
     this.fwd = V(-1, 0, 0).applyQuaternion(this.seat.q);
     const land = { p: V(), q: new Quaternion() }; R.dartAt(e.deploy0, land.p, land.q); this.rest = land;
     const hit = { p: V(), q: new Quaternion() }; R.dartAt(e.impact, hit.p, hit.q); this.hit = hit;
+    { const q = x => this.toW(V(x, 0, 0).applyQuaternion(land.q).add(land.p)), a = q(155), b = q(16); this.bed = new Vector4(a.x, a.z, b.x, b.z); }
+    { const p = V(), q = new Quaternion(); R.dartAt(e.righting0, p, q); this.slid = this.toW(V(40, 0, 0).applyQuaternion(q).add(p)); }                 // where it lies after the slide
     this.restC = this.toW(V(80, 0, 0).applyQuaternion(land.q).add(land.p));                    // middle of the dart where it lies
     this.away_ = Object.fromEntries(PIECES.map(p => [p.id, p.way]));
     this.springAway = V(...this.away_.springs);
@@ -57,11 +59,46 @@ export class Film {
     const j = this.R.joints[joint ? this.R.byName[joint] : 0]; return this.toW(V(x, y, z).applyMatrix4(j.rest).applyMatrix4(j.world));
   }
 
+  // What a shot is about, seen from the camera c: the middle and half the size of it, in tangents of the angle. D the dart, C the
+  // calm middle of the landing, P the tip of the drill in front, A the launcher, R rail and sled, G the two big gears, W the winch
+  seen(f, c) {
+    const see = f.cam.see, s = f.s, q = [[0, 0, 0, 0], [0, 0, 0, 0]]; let i = 0; while (i < see.length - 2 && see[i + 1][0] <= s) i++;
+    const k = ss(see[i][0], see[i + 1][0], s), inv = c.matrixWorldInverse, v = V(), lim = 2.6 * Math.tan(f.cam.fov * Math.PI / 360);
+    const grow = (e, p) => { v.copy(p).applyMatrix4(inv); const z = Math.max(-v.z, .02), x = clamp(v.x / z, -lim, lim), y = clamp(v.y / z, -lim, lim); return [Math.min(e[0], x), Math.max(e[1], x), Math.min(e[2], y), Math.max(e[3], y)]; };
+    const none = [1e9, -1e9, 1e9, -1e9], darts = this.near(f).map(d => [d[0], d[1].reduce(grow, none)]);                     // the dart now, a little before and a little later: no jerks when it turns
+    for (const j of [0, 1]) {
+      const [, sets, fill] = see[i + j]; let e = none; for (const n of sets) if (n !== 'D') e = this.about(n, f, c).reduce(grow, e);
+      for (const [w, d] of sets.includes('D') ? darts : [[1, none]]) {
+        const x0 = Math.min(e[0], d[0]), x1 = Math.max(e[1], d[1]), y0 = Math.min(e[2], d[2]), y1 = Math.max(e[3], d[3]);
+        [(x0 + x1) / 2, (y0 + y1) / 2, (x1 - x0) / 2 / fill, (y1 - y0) / 2 / Math.min(fill, this.stage.rooms ? 2 : .96)].forEach((x, n) => { q[j][n] += w * x; });
+      }
+    }
+    return q[0].map((a, n) => lerp(a, q[1][n], k));
+  }
+  near(f) {
+    if (f.cam.near) return f.cam.near; const s = f.s, C = []; for (const x of [0, 160]) for (const y of [-20, 20]) for (const z of [-20, 22]) C.push([x, y, z]);
+    if (s < 2) return f.cam.near = [[1, C.map(c => this.dartW(...c))]];
+    const { a, b } = f.cam.shot, p = V(), q = new Quaternion(), o = [], n = 11; let sum = 0;
+    for (let i = 0; i < n; i++) {
+      const x = (i + 1) / (n + 1) * 2 - 1, w = (1 - x * x) ** 2, z = clamp(s + x * .06, Math.max(a, 2), b - 1e-4), c = Math.min(8, Math.floor(z)); this.R.dartAt(this.T[c](z - c), p, q);
+      o.push([w, C.map(k => this.toW(V(...k).applyQuaternion(q).add(p)))]); sum += w;
+    }
+    return f.cam.near = o.map(([w, k]) => [w / sum, k]);
+  }
+  about(n, f, c) {
+    const box = (lo, hi, fn) => { const o = []; for (const x of [lo[0], hi[0]]) for (const y of [lo[1], hi[1]]) for (const z of [lo[2], hi[2]]) o.push(fn(x, y, z)); return o; };
+    if (n === 'P') return ['L', 'R'].map(m => this.toW(V(106, 0, 0).applyMatrix4(this.R.joints[this.R.byName['dart_pod_' + m]].world)));
+    if (n === 'C') { const e = c.matrixWorld.elements, X = V(e[0], e[1], e[2]), Y = V(e[4], e[5], e[6]), r = .105; return [[1, 0], [-1, 0], [0, 1], [0, -.62]].map(([a, b]) => f.cam.calm.clone().addScaledVector(X, a * r).addScaledVector(Y, b * r)); }
+    const L = this.stage.machines.launcher, G = { G: ['big_gear', 'drive_gear'], R: ['rail', 'sled'], W: ['drum', 'collar', 'winch_gear'] }[n], B = (this.sets ||= {})[n] ||= L.parts.reduce((b, p) => { if (!G || G.includes(p.g)) for (let i = 0; i < 3; i++) { b[0][i] = Math.min(b[0][i], p.lo[i]); b[1][i] = Math.max(b[1][i], p.hi[i]); } return b; }, [[1e9, 1e9, 1e9], [-1e9, -1e9, -1e9]]);
+    return box(B[0], B[1], (x, y, z) => V(x, y, z).applyMatrix4(L.uRoot.value));
+  }
+
   // camera places. d: from the middle of the dart, b: from the foot of the launcher, w: on the field. p where it stands, l where it looks
   cut() {
     const r = this.restC, h = this.toW(this.hit.p);
     return [
-      { a: 0, b: 5.0, k: [
+      { a: 0, b: 5.0, see: [[0, 'D', .92], [.70, 'D', .88], [1.05, 'D', .68], [1.25, 'DA', 1.05], [1.45, 'A', 1.2], [1.62, 'DR', 1], [1.90, 'D', .54], [2.14, 'D', .54], [2.42, 'A', 1.22], [2.84, 'A', 1.22], [3.05, 'GD', .95], [3.40, 'GD', .95], [3.60, 'GDR', .95],
+        [3.80, 'DR', .95], [4.02, 'D', .72], [4.35, 'D', .74], [4.70, 'D', .62], [5.00, 'D', .62]], k: [
         { s: 0.00, d: [.110, .038, .290], l: [.002, -.004, 0], fov: 27, blur: .011 },
         { s: 0.45, d: [-.080, .028, .300], l: [.004, 0, 0], fov: 27, blur: .011 },
         { s: 0.85, d: [-.150, .065, .370], l: [0, .0, 0], fov: 30, blur: .008 },
@@ -71,8 +108,8 @@ export class Film {
         { s: 2.14, b: [.24, .59, .22], bl: [.045, .26, -.14], fov: 32, blur: .004 },
         { s: 2.45, b: [.36, .37, .40], bl: [.045, .235, -.14], fov: 31, blur: .004 },
         { s: 2.80, b: [.33, .35, .39], bl: [.025, .225, -.14], fov: 31, blur: .004 },
-        { s: 3.05, b: [.25, .28, .22], bl: [.080, .225, -.14], fov: 30, blur: .007 },
-        { s: 3.40, b: [.24, .29, .20], bl: [.085, .235, -.14], fov: 30, blur: .007 },
+        { s: 3.05, b: [.22, .29, .34], bl: [.080, .235, -.14], fov: 30, blur: .006 },
+        { s: 3.40, b: [.12, .26, .36], bl: [.085, .240, -.14], fov: 30, blur: .006 },
         { s: 3.60, b: [.42, .40, .46], bl: [.17, .34, -.14], fov: 36, blur: .004 },
         { s: 3.80, b: [.56, .47, .52], bl: [.36, .45, -.14], fov: 38, blur: .004 },
         { s: 4.05, d: [-.06, -.02, .46], l: [.05, .025, 0], fov: 36, blur: .006 },
@@ -80,33 +117,35 @@ export class Film {
         { s: 4.70, d: [.22, -.09, .58], l: [-.13, .0, 0], fov: 40, blur: .004 },
         { s: 5.00, d: [.34, -.02, .46], l: [-.03, .0, 0], fov: 37, blur: .006 },
       ] },
-      { a: 5.0, b: 6.02, k: [
-        { s: 5.00, w: [h.x + .46, .055, h.z + .36], wl: [h.x + .02, .10, h.z], fov: 36, blur: .006 },
-        { s: 5.22, w: [r.x + .34, .060, r.z + .36], wl: [r.x + .04, .035, r.z], fov: 34, blur: .008 },
-        { s: 5.55, w: [r.x + .22, .085, r.z + .34], wl: [r.x + .04, .050, r.z], fov: 34, blur: .008 },
-        { s: 6.02, w: [r.x - .08, .105, r.z + .34], wl: [r.x, .030, r.z], fov: 31, blur: .009 },
+      { a: 5.0, b: 6.02, see: [[5, 'C', .92], [5.80, 'C', .92], [6.02, 'D', .80]], k: [                                              // f: goes along with the dart, but calmly (mean over a little while), height over the ground
+        { s: 5.00, f: [.40, .055, .42], fl: [.04, .130, 0], fov: 36, blur: .006 },
+        { s: 5.16, f: [.34, .055, .42], fl: [.03, .100, 0], fov: 36, blur: .006 },
+        { s: 5.30, f: [.26, .070, .42], fl: [.00, .045, 0], fov: 33, blur: .007 },
+        { s: 5.44, f: [.20, .085, .40], fl: [.00, .040, 0], fov: 30, blur: .007 },
+        { s: 5.60, f: [.14, .080, .37], fl: [.00, .042, 0], fov: 27, blur: .008 },
+        { s: 6.02, f: [-.08, .105, .34], fl: [.00, .030, 0], fov: 31, blur: .009 },
       ] },
-      { a: 6.02, b: 7.0, soft: true, k: [
+      { a: 6.02, b: 7.0, soft: true, see: [[6.02, 'D', .80], [6.30, 'DP', .86], [6.85, 'DP', .90], [7, 'DP', .86]], k: [
         { s: 6.02, w: [r.x - .08, .105, r.z + .34], wl: [r.x, .030, r.z], fov: 31, blur: .009 },
         { s: 6.30, w: [r.x - .05, .050, r.z + .33], wl: [r.x - .005, .012, r.z], fov: 29, blur: .007 },
         { s: 6.85, w: [r.x - .03, .026, r.z + .30], wl: [r.x - .015, -.004, r.z], fov: 27, blur: .007 },
         { s: 7.00, w: [r.x - .02, .030, r.z + .32], wl: [r.x - .02, .004, r.z], fov: 28, blur: .007 },
       ] },
-      { a: 7.0, b: 7.42, k: [
+      { a: 7.0, b: 7.42, see: [[7, 'W', .85], [7.42, 'W', .85]], k: [
         { s: 7.00, b: [-.50, .30, .16], bl: [-.215, .095, -.112], fov: 27, blur: .010 },
         { s: 7.42, b: [-.40, .33, .11], bl: [-.215, .100, -.115], fov: 26, blur: .010 },
       ] },
-      { a: 7.42, b: 8.24, k: [
+      { a: 7.42, b: 8.24, see: [[7.42, 'D', .72], [7.62, 'D', .70], [7.94, 'DA', .95], [8.06, 'DA', .95], [8.24, 'D', .72]], k: [
         { s: 7.42, w: [r.x + .13, .070, r.z + .32], wl: [r.x - .01, .035, r.z], fov: 32, blur: .009 },
         { s: 7.62, w: [r.x + .32, .110, r.z + .40], wl: [r.x - .06, .060, r.z], fov: 34, blur: .007 },
-        { s: 7.98, w: [r.x + .62, .200, r.z + .44], wl: [r.x - .55, .115, r.z - .02], fov: 34, blur: .004, foc: [r.x, .03, r.z] },
+        { s: 7.98, w: [r.x + 3.10, .285, r.z + .52], wl: [r.x - .30, .115, r.z - .02], fov: 8, blur: .0015, foc: [r.x, .03, r.z] },
         { s: 8.24, w: [r.x + .36, .120, r.z + .36], wl: [r.x - .06, .045, r.z], fov: 32, blur: .008 },
       ] },
-      { a: 8.24, b: 8.50, k: [
+      { a: 8.24, b: 8.50, see: [[8.24, 'D', .72], [8.50, 'D', .60]], k: [
         { s: 8.24, d: [.18, .050, .34], l: [-.03, .004, 0], fov: 34, blur: .008 },
         { s: 8.50, d: [.34, .085, .42], l: [-.12, .020, 0], fov: 38, blur: .005 },
       ] },
-      { a: 8.50, b: 9, k: [
+      { a: 8.50, b: 9, see: [[8.50, 'A', 1], [8.64, 'AD', 1.06], [8.80, 'AD', 1.08], [9, 'A', 1.18]], k: [
         { s: 8.50, b: [.92, .15, .42], bl: [.30, .19, -.12], fov: 36, blur: .004 },
         { s: 8.76, b: [.66, .42, .50], bl: [.15, .28, -.13], fov: 34, blur: .005 },
         { s: 9.00, b: [.60, .44, .68], bl: [.055, .270, -.12], fov: 35, blur: .003 },
@@ -130,24 +169,27 @@ export class Film {
     R.pose(pose);
     if (s < 2) f.rope = this.slack(stage, s);
     // ---- the open side for the look at the gears
-    if (s > 2.26 && s < 3.80) f.open = lerp(62, 130.9, ss(2.26, 2.50, s) * (1 - ss(3.64, 3.80, s)));
+    if (s > 2.24 && s < 3.80) f.open = ss(2.24, 2.52, s) * (1 - ss(3.62, 3.80, s));
+    if (s > 2.82 && s < 3.80) f.side = ss(2.82, 3.02, s) * (1 - ss(3.62, 3.80, s));                                                  // the motor side goes too: nothing stands before the gear with the gap
     if (s > 2.3 && s < 3.6) f.small = 'dart';
     if (c === 4) { const v = ss(.02, .22, u) * (1 - ss(.80, .98, u)); f.pan = [.085 * v, .012 * v]; }
     if (c === 8 && u > .24 && u < .5) f.pan = [.018, 0];
     if (c === 0 || s < 1.2) { const w = Math.sin(clock * .42 + u * 4.2 - 1.2), k = 1 - ss(.95, 1.2, s); f.key = [-.62 * (1 - k) + 1.25 * w * k, .70 - .12 * k, .45 - .1 * k * w * w, .95 + .55 * k]; }                    // a light that runs along the dart
+    if (s > 4.8) { const k = ss(4.8, 5.02, s) * (1 - ss(7.0, 7.02, s)) + ss(7.40, 7.42, s) * (1 - ss(8.2, 8.3, s)); f.key = [lerp(-.62, -.50, k), lerp(.70, .62, k), lerp(.45, .72, k), lerp(.95, 2.3, k)]; f.keyCol = [lerp(.92, 1.08, k), lerp(.98, 1, k), lerp(1.08, .92, k)]; }  // the sun stands behind the dart: a white board in front throws light back
     this.camera(f, s);
     // ---- what happens on the ground
     const h = this.toW(this.hit.p), r = this.restC;
     if (s > 4.9) {
-      const k = clamp((t - e.impact) / .55), z0 = h.z, end = r.x + .08; const x1 = lerp(h.x, end, 1 - (1 - k) * (1 - k));
-      if (t > e.impact) { f.fx.scuff = new Vector4(h.x - .01, Math.max(x1 - .10, h.x), (z0 + r.z) / 2, k); f.dust = .34 * ss(0, .4, t - e.impact); }
-      if (t > e.impact && t < e.impact + 2.6 && c === 5) { const A = V(h.x, .004, h.z), B = V(end - .03, .004, r.z); f.fx.splash = { t: t - e.impact, from: A, to: B }; f.fx.dust = { t: t - e.impact, from: A, to: B, amt: .42, size: .045 }; }
+      const k = clamp((t - e.impact) / .55), S1 = this.slid, z0 = h.z, end = S1.x + .04; const x1 = lerp(h.x, end, 1 - (1 - k) * (1 - k));
+      if (t > e.impact) { f.fx.scuff = new Vector4(h.x - .01, Math.max(x1 - .06, h.x), (z0 + S1.z) / 2, k); f.dust = .34 * ss(0, .4, t - e.impact); }
+      if (t > e.impact && t < e.impact + 2.6 && c === 5) { const A = V(h.x, .004, h.z), B = V(end - .02, .004, S1.z); f.fx.splash = { t: t - e.impact, from: A, to: B }; f.fx.dust = { t: t - e.impact, from: A, to: B, amt: .42, size: .045 }; }
     }
+    if (t > e.righted - .5) { f.fx.bed = this.bed; f.fx.bedW = ss(e.righted - .5, e.deploy0 - 1, t); }
     if (c >= 6 && t >= e.drills0 - .4) this.drills(f, s, c, u, t);
     if (c === 7) f.dustL = .06;
     f.groundAt = f.cam.look; f.shadowAt = f.cam.look;
     f.shadowR = clamp(f.cam.pos.distanceTo(f.cam.look) * .95, .22, 3.2);
-    f.base = null; this.words(f, s, c, u, t);
+    f.base = null; if (s > 2.97 && s < 3.56) this.gap(f, s); this.words(f, s, c, u, t);
     return f;
   }
 
@@ -178,33 +220,53 @@ export class Film {
     }
   }
 
+  // the middle of the dart in the landing chapter, as a calm eye follows it
+  follow(s) {
+    const o = V(), p = V(), q = new Quaternion(), n = 11; for (let i = 0; i < n; i++) { const u = clamp(s - 5 + (i / (n - 1) - .5) * .16); this.R.dartAt(this.T[5](u), p, q); o.add(this.toW(V(80, 0, 0).applyQuaternion(q).add(p))); }
+    return o.multiplyScalar(1 / n);
+  }
+
   camera(f, s) {
     const sh = this.shots.find(q => s >= q.a && s < q.b) || this.shots[this.shots.length - 1], K = sh.k;
     let i = 0; while (i < K.length - 2 && K[i + 1].s <= s) i++;
     const D = this.dartW(80, 0, 0), B = this.baseW(0, 0, GZ), O = V(0, 0, 0);
-    const place = q => q.d ? [V(...q.d).add(D), V(...q.l).add(D)] : q.b ? [V(...q.b).add(B), V(...q.bl).add(B)] : [V(...q.w), V(...q.wl)];
+    const FC = K.some(q => q.f) ? this.follow(s) : null;
+    const place = q => q.f ? [V(FC.x + q.f[0], q.f[1], FC.z + q.f[2]), V(FC.x + q.fl[0], q.fl[1], FC.z + q.fl[2])] : q.d ? [V(...q.d).add(D), V(...q.l).add(D)] : q.b ? [V(...q.b).add(B), V(...q.bl).add(B)] : [V(...q.w), V(...q.wl)];
     const P = K.map((q, j) => Math.abs(j - i) < 3 ? place(q) : null);
     const her = g => { const a = K[i], b = K[i + 1], h = b.s - a.s, x = clamp((s - a.s) / h), x2 = x * x, x3 = x2 * x;
       const m = j => { if (j <= 0 || j >= K.length - 1) return 0; return (g(j + 1) - g(j - 1)) / (K[j + 1].s - K[j - 1].s); };
       return (2 * x3 - 3 * x2 + 1) * g(i) + (x3 - 2 * x2 + x) * h * m(i) + (3 * x2 - 2 * x3) * g(i + 1) + (x3 - x2) * h * m(i + 1); };
     const v3 = w => V(her(j => P[j][w].x), her(j => P[j][w].y), her(j => P[j][w].z));
     const c = f.cam; c.pos = v3(0); c.look = v3(1); c.fov = her(j => K[j].fov); c.blur = Math.max(0, her(j => K[j].blur)); c.roll = her(j => K[j].roll || 0); c.minY = .010;
+    c.see = sh.see; c.shot = sh; c.calm = FC;
     // a cut between two shots goes through a short dark moment
     const near = Math.min(...this.shots.slice(1).filter(q => !q.soft).map(q => Math.abs(s - q.a))); f.fade = .02 + .98 * ss(0, .014, near);
     if (K[i].foc || K[i + 1].foc) c.focusAt = null;
+  }
+
+  // nobody can stop in the dark moment of a cut
+  offCut(s) { for (const q of this.shots) if (q.a && !q.soft && Math.abs(s - q.a) < .014) return q.a + (s < q.a ? -.014 : .014); return s; }
+
+  // a drawn line where the big gear has no teeth for the sled, and on to its name. Behind the gap the gear has a full second ring for the small gear
+  gap(f, s) {
+    const at = (r, a) => this.baseW(68.6 + r * Math.cos(a), 129.5, 46.3 + r * Math.sin(a), 'launch_big_gear'), A = 1.80, B = 4.01, T = this.baseW(107, 129.5, -13), end = 1 - ss(3.50, 3.56, s), k = ss(2.97, 3.12, s) * end, l = ss(3.10, 3.18, s) * end;
+    const [a, b] = at(50, A).distanceTo(T) > at(50, B).distanceTo(T) ? [A, B] : [B, A], q = x => lerp(a, b, x), arc = [...Array(41).keys()].map(i => at(50, q(k * i / 40)));            // it grows from the rack towards the name
+    f.mark = k ? [arc, [at(46, a), at(54, a)]] : []; if (k > .99) f.mark.push([at(46, b), at(54, b)]); if (l) f.mark.push([at(54, b), at(54, b).lerp(T, l)]);
   }
 
   words(f, s, c, u, t) {
     const add = (id, text, at, a, b) => { if (s > a && s < b) f.labels.push({ id, text, at }); };
     add('pipe', 'half pipe', this.baseW(190, 140, 190, 'launch_carriage'), 1.55, 2.0);
     add('rope', 'rope', this.dartW(175, 0, 0), 1.62, 2.0);
-    add('gear', 'big gear with a gap', this.baseW(68, 131, 30), 2.42, 3.02);
-    add('gap', 'the gap: no teeth', this.baseW(68.5 - 46, 128, 46.2 + 17, 'launch_big_gear'), 2.95, 3.56);
-    add('spr', 'springs', this.baseW(110, 187, 160), 2.02, 3.0);
+    add('gear', 'big gear with a gap', this.baseW(84, 131, -15), 2.42, 3.02);
+    add('gap', 'the gap: no teeth', this.baseW(107, 129.5, -15), 3.15, 3.54);
+    add('spr', 'springs', this.baseW(110, s < 2.34 ? 78 : 187, 160), 2.02, 3.0);
     add('sled', 'sled', this.baseW(150, 131, 170, 'launch_carriage'), 2.05, 3.0);
-    add('leg', 'turning leg', this.toW(V(100, 0, 15).applyMatrix4(this.R.joints[this.R.byName.dart_leg].world)), 5.48, 5.92);
-    add('arm', 'drill arm', this.toW(V(20, 0, 0).applyMatrix4(this.R.joints[this.R.byName.dart_pod_L].world)), 6.08, 6.5);
-    add('screw', 'ground screw', this.toW(V(80, 0, 0).applyMatrix4(this.R.joints[this.R.byName.dart_pod_L].world)), 6.45, 6.95);
+add('leg', 'turning leg', this.toW(V(100, 0, 15).applyMatrix4(this.R.joints[this.R.byName.dart_leg].world)), c === 5 && t > this.ev.righting0 + .3 ? 5 : 9, 5.62);
+    if (c === 5) for (const n of 'LR') if (this.R.joints[this.R.byName['dart_pod_' + n]].val > 4 && t < this.ev.righted + 1) add('roll', 'drill arm', this.toW(V(60, 0, 0).applyMatrix4(this.R.joints[this.R.byName['dart_pod_' + n]].world)), 5.6, 5.9);
+    const pod = ['L', 'R'].map(n => q => this.toW(V(q, 0, 0).applyMatrix4(this.R.joints[this.R.byName['dart_pod_' + n]].world))).sort((a, b) => b(20).z - a(20).z)[0];                    // the arm on the side of the camera
+    add('arm', 'drill arm', pod(20), 6.08, 6.5);
+    add('screw', 'ground screw', pod(80), 6.45, 6.95);
     add('collar', 'sliding collar', this.baseW(-227, 100, -84, 'winch_collar'), 7.04, 7.40);
     add('drum', 'rope drum', this.baseW(-227, 135, -60), 7.04, 7.40);
   }
@@ -215,13 +277,13 @@ export class Film {
   free(n, stage, x) {
     const R = this.R, dart = n === 'dart', b = stage.orb, k = ss(0, 1, x);
     if (!b.touched && !stage.reduced && !stage.stilling && !stage.opts.manual) b.az += .0022; else if (b.vaz && !stage.opts.manual) { b.az += b.vaz *= .93; }
-    const f = { s: -1, t: 0, sun: V(-.35, .80, .50).normalize(), exposure: .92, sunCol: [1.35, 1.28, 1.20], fx: {}, dust: 0, dustL: 0, labels: [], gone: {}, cam: {}, world: false, table: true, show: { dart, launcher: !dart }, explode: x, rope: false, bloom: .06, vig: .9 };
+    const f = { s: -1, t: 0, sun: V(-.35, .80, .50).normalize(), exposure: .80, bloom: .026, sunCol: [1.35, 1.28, 1.20], fx: {}, dust: 0, dustL: 0, labels: [], gone: {}, cam: {}, world: false, table: true, show: { dart, launcher: !dart }, explode: x, rope: false, bloom: .06, vig: .9 };
     const lift = dart ? 120 + 75 * k : 0;
     R.pose({ t: 0, dart: { p: V(-80, 0, GZ + lift), q: new Quaternion() } });
     stage.setShift(k);
     const c = dart ? V(.004, .118 + .092 * k, 0) : V(-.02 + .03 * k, .19 + .10 * k, -.05 + .02 * k), rad = (dart ? lerp(.30, .60, k) : lerp(1.02, 1.72, k)) * b.zoom;
     f.lift = dart ? 0 : .085 * k;
-    f.cam = { look: c, pos: V(Math.sin(b.az) * Math.cos(b.el), Math.sin(b.el), Math.cos(b.az) * Math.cos(b.el)).multiplyScalar(rad).add(c), fov: 30, blur: lerp(.004, .0015, k), minY: .015, phone: .85 };
+    f.cam = { look: c, pos: V(Math.sin(b.az) * Math.cos(b.el), Math.sin(b.el), Math.cos(b.az) * Math.cos(b.el)).multiplyScalar(rad).add(c), fov: 30, blur: lerp(.004, .0015, k), minY: .015, need: dart ? lerp(.118, .188, k) * b.zoom : lerp(.33, .43, k) * b.zoom };
     f.shadowAt = c; f.shadowR = dart ? lerp(.22, .36, k) : lerp(.42, .75, k);
     this.tags(f, n, stage, x); return f;
   }

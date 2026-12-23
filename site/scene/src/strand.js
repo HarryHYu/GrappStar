@@ -25,7 +25,7 @@ export class Rope {
     this.pts = new Float32Array(ROPE_N * 4);
     this.tex = new DataTexture(this.pts, ROPE_N, 1, RGBAFormat, FloatType);
     this.tex.minFilter = this.tex.magFilter = NearestFilter;
-    const own = { uPts: { value: this.tex }, uR: { value: .00085 }, uPx: { value: .0004 }, uCol: { value: new Vector3(.80, .50, .035) } };
+    const own = { uPts: { value: this.tex }, uR: { value: .00085 }, uPx: { value: .0004 }, uCol: { value: new Vector3(.88, .455, .012) } };
     this.own = own;
     const mat = new ShaderMaterial({ glslVersion: GLSL3, uniforms: { ...shared, ...own },
       vertexShader: ROPE_V + `out vec3 vW, vN, vT; out vec2 vS; out float vR; void main(){ ${ROPE_MAIN} vW = w; vN = n; vT = t; vS = vec2(c.w, position.y); vR = r; gl_Position = projectionMatrix*viewMatrix*vec4(w, 1.); }`,
@@ -81,9 +81,30 @@ export class Spring {
       fragmentShader: `precision highp float; precision highp sampler2D; in vec3 vW, vN, vT; in float vIn; in vec2 vS; layout(location=0) out vec4 o; uniform float uGlow, uAlive; uniform vec4 uClip;
 ${NOISE}${LIGHT}${FOG}
 void main(){ if (dot(vW, uClip.xyz) > uClip.w) discard; vec3 v = normalize(cameraPosition-vW), n = normalize(vN); float ao = mix(.30, 1., smoothstep(-1., .7, vIn));
-  float l = vn2(vec2(vS.x*.15, vS.y*14.)); vec3 c = shade(vW, normalize(n+cross(n,normalize(vT))*(l-.5)*.12), n, v, vec3(.74,.74,.73)*(.85+.25*l), .26+.12*l, 1., vec3(.05), ao, n, sunVis(vW, n)*mix(.35,1.,ao), 0.)+keyLight(n, v, vec3(.74), .3, 1., vec3(.05), ao);
+  float l = vn2(vec2(vS.x*.15, vS.y*14.)); vec3 c = shade(vW, normalize(n+cross(n,normalize(vT))*(l-.5)*.12), n, v, vec3(.78,.78,.79)*(.86+.24*l), .21+.12*l, 1., vec3(.05), ao, n, sunVis(vW, n)*mix(.35,1.,ao), 0.)+keyLight(n, v, vec3(.74), .3, 1., vec3(.05), ao);
   float fr = pow(1.-clamp(dot(n, v), 0., 1.), 2.); o = vec4(haze(c*uAlive+uGlow*vec3(1.,.42,.08)*(.12+fr), vW), 1.); }` });
     this.mesh = new Mesh(Spring.geo, mat); this.mesh.frustumCulled = false;
     this.mesh.userData.depth = new ShaderMaterial({ glslVersion: GLSL3, uniforms: own, vertexShader: SPRING_V + `uniform mat4 uRoot; void main(){ ${SPRING_MAIN} r = uA+c*vec3(1.)-(c-X*dot(c,X))*.12+n*.25; gl_Position = projectionMatrix*viewMatrix*uRoot*vec4(r, 1.); }`, fragmentShader: 'precision highp float; out vec4 o; void main(){ o = vec4(1.); }' });
+  }
+}
+
+// a fine drawn line over the picture's things: strips of points in the world, always the same width on the screen
+export class Mark {
+  constructor(max = 96) {
+    const g = new BufferGeometry(); this.pos = new BufferAttribute(new Float32Array(max * 12), 3); this.off = new BufferAttribute(new Float32Array(max * 12), 3); this.max = max;
+    g.setAttribute('position', this.pos); g.setAttribute('to', this.off); const i = []; for (let k = 0; k < max; k++) i.push(4 * k, 4 * k + 1, 4 * k + 2, 4 * k + 2, 4 * k + 1, 4 * k + 3); g.setIndex(i);
+    this.own = { uSize: { value: new Vector3(1, 1, 2) } };                   // half the width and height of the picture, half the width of the line in the same measure
+    this.mesh = new Mesh(g, new ShaderMaterial({ glslVersion: GLSL3, uniforms: this.own, side: DoubleSide,
+      vertexShader: `in vec3 to; uniform vec3 uSize; void main(){ vec4 a = projectionMatrix*viewMatrix*vec4(position, 1.), b = projectionMatrix*viewMatrix*vec4(position+to, 1.);
+        vec2 d = normalize((b.xy/b.w-a.xy/a.w)*uSize.xy+1e-6), n = vec2(-d.y, d.x)*((gl_VertexID & 1) == 0 ? 1. : -1.), e = d*(gl_VertexID % 4 < 2 ? -.5 : .5); a.xy += (n+e)*uSize.z/uSize.xy*a.w; gl_Position = a; }`,
+      fragmentShader: 'precision highp float; layout(location=0) out vec4 o; void main(){ o = vec4(.95, .88, .74, 1.); }' }));
+    this.mesh.frustumCulled = false; this.mesh.visible = false;
+  }
+  set(strips) {
+    let k = 0; const P = this.pos.array, T = this.off.array;
+    for (const s of strips) for (let i = 0; i + 1 < s.length && k < this.max; i++, k++) for (let j = 0; j < 4; j++) {
+      const a = s[i], b = s[i + 1], p = j < 2 ? a : b, o = 12 * k + 3 * j; P[o] = p.x; P[o + 1] = p.y; P[o + 2] = p.z; T[o] = b.x - a.x; T[o + 1] = b.y - a.y; T[o + 2] = b.z - a.z;
+    }
+    this.mesh.geometry.setDrawRange(0, 6 * k); this.pos.needsUpdate = this.off.needsUpdate = true; this.mesh.visible = k > 0;
   }
 }

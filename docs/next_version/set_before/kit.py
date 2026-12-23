@@ -4,8 +4,9 @@ mm. Put together: z = up, ground at z = 0, screw axis at x = y = 0. Only screws 
 import numpy as np, trimesh, math, json, os
 HERE = os.path.dirname(os.path.abspath(__file__)); RHO = 1.24e-3
 # ---- screw ----
-DEEP, OUT, CORE, TIP, PITCH = 100., 11.5, 8.4, 1.4, 8.          # length in the ground, thread, core, thickness of the point, step per turn
-CONE, GROW = 48., (6., 34.)                                     # the core is full thick from here on; the thread grows slowly from .. to .. (mm from the point)
+DEEP, OUT, CORE, PITCH = 100., 11.5, 8.4, 8.          # length in the ground, thread, core, step per turn
+# two points (points.py): where the core has which radius, mm from the point; the thread grows slowly from .. to ..
+POINT = dict(short=((0, 14, 48, 100), (.7, 2.5, 4.2, 4.2), (6., 34.)), long=((0, 16, 68, 100), (.7, 2.1, 4.2, 4.2), (6., 46.)))
 CREST, ROOT = 1.3, 2.8                                          # thickness of the thread outside and at the core
 FLAT = 3.7                                                      # flat side, distance from the axis: it lies on this side in the printer
 FL_R, FL_T = 7., 2.5; NECK = 9.; HEX = 2*FLAT; HEX_L = 15.      # rim at the ground line; room for the eye; six sided head
@@ -36,24 +37,24 @@ def drop(r, a, b):
     a, b = np.array(a, float), np.array(b, float); d = b-a; L = np.linalg.norm(d); d /= L; s = np.cross([0, 0, 1], d); t = np.linspace(-math.pi/4*5, math.pi/4, 28); P = [s*r*math.cos(q)+np.array([0, 0, 1])*r*math.sin(q) for q in t]+[np.array([0, 0, r*1.25])+s*r*.17, np.array([0, 0, r*1.25])-s*r*.17]
     return trimesh.convex.convex_hull(np.array([a+p for p in P]+[b+p for p in P]))
 add = lambda *m: trimesh.boolean.union(list(m), engine="manifold"); cut = lambda a, *m: trimesh.boolean.difference([a, *m], engine="manifold"); both = lambda a, b: abs(trimesh.boolean.intersection([a, b], engine="manifold").volume)
-def core_r(s): return np.interp(s, [0, 14, CONE, DEEP], [TIP/2, 2.5, CORE/2, CORE/2])
-def screw():
+def core_r(s, point='short'): return np.interp(s, POINT[point][0], POINT[point][1])
+def screw(point='short'):
     """point at z = -100, upright. Right hand thread"""
     n = 96; s = np.arange(0, DEEP+.2, .25); f = np.arange(n)*2*np.pi/n; S, F = np.meshgrid(s, f, indexing="ij"); u = np.abs((S-PITCH*F/(2*np.pi)+PITCH/2) % PITCH-PITCH/2)
-    c = core_r(S); o = c+(OUT/2-c)*np.clip((S-GROW[0])/(GROW[1]-GROW[0]), 0, 1); w = np.clip((ROOT/2-u)/(ROOT/2-CREST/2), 0, 1); r = c+(o-c)*w
+    GROW = POINT[point][2]; c = core_r(S, point); o = c+(OUT/2-c)*np.clip((S-GROW[0])/(GROW[1]-GROW[0]), 0, 1); w = np.clip((ROOT/2-u)/(ROOT/2-CREST/2), 0, 1); r = c+(o-c)*w
     V = np.c_[(r*np.cos(F)).ravel(), (r*np.sin(F)).ravel(), (S-DEEP).ravel()]; k = len(s); i = np.arange((k-1)*n).reshape(k-1, n); j = np.roll(i, -1, 1); q = [np.c_[i.ravel(), j.ravel(), (j+n).ravel()], np.c_[i.ravel(), (j+n).ravel(), (i+n).ravel()]]
     a, b = len(V), len(V)+1; V = np.vstack([V, [0, 0, -DEEP], [0, 0, s[-1]-DEEP]]); e = np.arange(n); g = np.roll(e, -1); q += [np.c_[g, e, np.full(n, a)], np.c_[e+(k-1)*n, g+(k-1)*n, np.full(n, b)]]
     t = trimesh.Trimesh(V, np.vstack(q)); t.fix_normals()
     h = add(t, cyl(FL_R, -1.2, FL_T), cyl(CORE/2, FL_T-.5, Z_HEX), six(HEX, Z_HEX-.01, Z_TOP, math.pi/6))      # one of the six sides lies on the flat side (y = -FLAT)
     h = cut(h, box(-50, 50, -50, -FLAT, -DEEP-5, Z_TOP+5)); return cut(h, hole(TAP/2, (0, 6, Z_HEX+7.5), (0, -1.6, Z_HEX+7.5)))
-def screw_print():
-    m = screw(); m.apply_transform(trimesh.transformations.rotation_matrix(math.pi/2, [1, 0, 0])); m.apply_transform(trimesh.transformations.rotation_matrix(math.pi/2, [0, 0, 1])); m.apply_translation([0, 0, -m.bounds[0][2]])      # lies along y or x
+def screw_print(point='short'):
+    m = screw(point); n = 13 if point == 'short' else 20; e = 3*n-1.3; m.apply_transform(trimesh.transformations.rotation_matrix(math.pi/2, [1, 0, 0])); m.apply_transform(trimesh.transformations.rotation_matrix(math.pi/2, [0, 0, 1])); m.apply_translation([0, 0, -m.bounds[0][2]])      # lies along y or x
     m.apply_transform(trimesh.transformations.rotation_matrix(-math.pi/2, [0, 0, 1])) if m.extents[1] > m.extents[0] else None
     # stand under the thin end: walls 0.5 mm thin, grown on to the screw. They snap off
     x0 = m.bounds[0][0]; tip_low = np.abs(m.section(plane_origin=[x0+3, 0, 0], plane_normal=[1, 0, 0]).vertices[:, 1]).max() if m.section(plane_origin=[x0+3, 0, 0], plane_normal=[1, 0, 0]) else 0
     if tip_low > 3: m.apply_transform(trimesh.transformations.rotation_matrix(math.pi, [0, 0, 1])); x0 = m.bounds[0][0]
-    W = [box(x0+1.2+3*i, x0+1.7+3*i, -2.2, 2.2, 0, FLAT) for i in range(13)]+[box(x0+1.2, x0+37.7, -.6, .6, 0, .6), box(x0+1.2, x0+37.7, -3, 3, 0, .28)]
-    parts = [p for p in cut(add(*W), m).split(only_watertight=False) if p.bounds[0][2] < .01]; st = trimesh.util.concatenate(parts); m = add(m, st); return m, None
+    W = [box(x0+1.2+3*i, x0+1.7+3*i, -2.2, 2.2, 0, FLAT) for i in range(n)]+[box(x0+1.2, x0+e, -.6, .6, 0, .6), box(x0+1.2, x0+e, -3, 3, 0, .28)]
+    parts = [p for p in cut(add(*W), m).split(only_watertight=False) if p.bounds[0][2] < .01]; st = trimesh.util.concatenate(parts); m = add(m, st); m = max(m.split(only_watertight=False), key=lambda q: abs(q.volume)); return m, None      # without crumbs of the cut
 def eye():
     """lies on the rim of the screw, turns freely. Its lower face is z = 2.5"""
     h = NECK-1.; z = Z_NECK+.3; R = HEX/2/math.cos(math.pi/6)+.45; from_ = trimesh.convex.convex_hull(np.vstack([cyl(R+4.2, z, z+h).vertices, cyl(11, z, z+h, 25).vertices])); return cut(from_, cyl(R, z-1, z+h+1), cyl(6.8, z-1, z+h+1, 25))
@@ -89,14 +90,14 @@ def flat(m, up=None):
     if up is not None: m.apply_transform(trimesh.geometry.align_vectors(up, [0, 0, 1]))
     m.apply_translation(-m.bounds[0]); return m
 def printed():
-    s, st = screw_print(); both_ = s; both_.apply_translation(-both_.bounds[0]); r = rails()[1]; r = rail_cut(r, 1); r = flat(r, [0, -1, 0]); c, _ = coupler()
-    return dict(screw=both_, eye=flat(eye()), handle=flat(handle()), coupler=flat(c), rail=r, base=flat(base()), carriage=flat(carriage(), [0, 0, -1]), motor_floor=flat(floor()))
-COUNT = dict(screw=1, eye=1, handle=1, coupler=1, rail=2, base=1, carriage=1, motor_floor=1)
+    s, l = screw_print()[0], screw_print('long')[0]; [q.apply_translation(-q.bounds[0]) for q in (s, l)]; r = rails()[1]; r = rail_cut(r, 1); r = flat(r, [0, -1, 0]); c, _ = coupler()
+    return dict(screw=s, screw_long_point=l, eye=flat(eye()), handle=flat(handle()), coupler=flat(c), rail=r, base=flat(base()), carriage=flat(carriage(), [0, 0, -1]), motor_floor=flat(floor()))
+COUNT = dict(screw=2, screw_long_point=2, eye=1, handle=1, coupler=1, rail=2, base=1, carriage=1, motor_floor=1)
 def check():
     """overlap in mm3 of every pair, along the whole way. Nothing may touch"""
     bad, n = [], 0; S, E, H = screw(), eye(), handle(); C, _ = coupler(); B = base(); R = [rail_cut(r, s) for r, s in zip(rails(), (-1, 1))]
     def t(a, b, x, y): nonlocal n; n += 1; v = both(x, y); bad.append((a, b, round(v, 1))) if v > .5 else None
-    t("eye", "screw", E, S); t("handle", "screw", H, S); t("handle", "eye", H, E); t("base", "screw", B, S)
+    L_ = screw("long"); [t(n_, "long screw", q, L_) for n_, q in (("eye", E), ("handle", H), ("coupler", C), ("base", B))]; t("eye", "screw", E, S); t("handle", "screw", H, S); t("handle", "eye", H, E); t("base", "screw", B, S)
     for i, r in enumerate(R): t("rail", "base", r, B)
     for dz in np.linspace(0, WAY, 12):
         c, f, m, co, s = carriage(dz), floor(dz), motor(dz), C.copy(), S.copy(); co.apply_translation((0, 0, dz)); s.apply_translation((0, 0, dz)); k = f"at {dz:.0f}"

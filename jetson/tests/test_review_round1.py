@@ -95,6 +95,8 @@ def test_anchor_timeout_stops_dart_before_prompt(tmp_path):
     seen = {}
 
     def ask(text, choices, danger=False, timeout=None):
+        if "Pull" in choices:                   # nobody at the rope? (before the drills start)
+            return "Pull"
         seen["dart_stops_at_prompt"] = dart.stops
         raise RuntimeError("stop test here")
 

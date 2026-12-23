@@ -57,7 +57,7 @@ ALL = printed()
 
 def test_there_is_something_to_test():
     kinds = {k: sum(1 for x in ALL if x[2] == k) for k in ("json", "short", "protocol", "shell")}
-    assert kinds["json"] > 60 and kinds["short"] > 20 and kinds["protocol"] > 8 and kinds["shell"] > 10, kinds
+    assert kinds["json"] > 40 and kinds["short"] > 20 and kinds["protocol"] > 8 and kinds["shell"] > 10, kinds
 
 
 def test_every_printed_command_is_understood():

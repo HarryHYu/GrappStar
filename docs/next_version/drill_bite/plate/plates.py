@@ -43,4 +43,6 @@ def main(src):
     for (k, f), q in zip(F.items(), r): o["slicer_" + k] = q; o["bad_edges_" + k] = Q.bad_edges(f); print(k, q, "bad edges", o["bad_edges_" + k])
     o["slicer_knob_15_percent"] = r[2]; print("knob at 15 %", r[2])
     json.dump(o, open(HERE + "/checks.json", "w"), indent=1)
+    sys.path.insert(0, os.path.join(HERE, "..", "..", "faster_print")); from settings_inside import add
+    for f in F.values(): add(f, layer=Q.LAYER, brim=5)          # last: every setting inside the files
 if __name__ == "__main__": main(sys.argv[1])

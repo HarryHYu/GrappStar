@@ -52,5 +52,9 @@ X float fw_tilt() { return K->tiltDeg(); }
 X void fw_set(int which, float v) {   // only the knobs that a variant run changes; the defaults are the program's own
   Tuning& t = K->tu;
   switch (which) { case 0: t.legOutMaxMs = (uint32_t)v; break; case 1: t.rightTries = (int)v; break; case 2: t.rightedMaxDeg = v; break; case 3: t.rightAcceptDeg = v; break;
-    case 4: t.rollLevelDeg = v; break; case 5: t.legOutStallMa = v; break; case 6: t.legStallMs = (uint32_t)v; break; case 7: t.legOverDeg = v; break; case 8: t.rightInvDeg = v; break; case 9: t.legOverMs = (uint32_t)v; break; }
+    case 4: t.rollLevelDeg = v; break; case 5: t.legOutStallMa = v; break; case 6: t.legStallMs = (uint32_t)v; break; case 7: t.legOverDeg = v; break; case 8: t.rightInvDeg = v; break; case 9: t.legOverMs = (uint32_t)v; break;
+#ifdef V48   // the slope rule of version 4.8
+    case 10: t.slopeMaxDeg = v; break; case 11: t.rollTurnDeg = v; break; case 12: t.rollHalf = v; break; case 13: t.rollHoldMs = (uint32_t)v; break; case 14: t.rollRiseDeg = v; break;
+#endif
+  }
 }

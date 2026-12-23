@@ -51,12 +51,12 @@
 
 **Getting ready.** An adult is there. Glasses on, everybody behind the launcher. Block the rover's wheels, or it rolls when you pull.
 
-1. **The sled is still in front, the spring almost loose.** Lay the scoop on the sled, blunt end forward. Lay the line: loose in the tray, up over the front end of the rail, along its top, outside on the **right**, over the peak of the scoop to its line end. **Never through the triangle under a strut, never beside or under the rail.** From now on nobody goes in front.
+1. **The sled is still in front, the spring almost loose.** Lay the scoop on the sled, blunt end forward. Lay the line: loose in the tray, up over the front end of the rail, then **straight over the peak of the scoop** to its line end. No slack between scoop and front end, all loose line lies in the tray. **Never through the triangle under a strut, never beside or under the rail.** From now on nobody goes in front.
 2. **Pull sled and scoop back together** with the T handle, standing behind, 25 N. The sled lifts both hooks by itself and they fall in.
-3. **Do not let go yet.** Look at both noses: down in their windows? The other hand puts the **red bar into its holes in front of the scoop**, coming from the left, the line stays outside it. Now let the sled forward very slowly until the hooks hold.
+3. **Do not let go yet.** Look at both noses: down in their windows? The other hand, or better the adult, puts the **red bar into its holes in front of the scoop**, coming from the left, under the line. Now let the sled forward very slowly until the hooks hold.
 4. **Safety cord:** tie one end to the hole at the rear end of the rail, lead it through the hole in the pusher and back to the rear hole, tie it there tight with a bow. The bow's loose end is 3 m long. Take the cord of the T handle out.
 
-**The throw.** Red bar out, from the left side, arm never in front of the scoop. Everybody 3 m behind, glasses on, behind a board. Then **three pulls:** open the bow, hook one, hook two. Each hook has its own cord, and each hook alone holds the sled. Before that all cords lie slack.
+**The throw.** Red bar out: lift it 2 cm, then to the left, under the line. Arm never in front of the scoop. Everybody 3 m behind, glasses on, behind a board. Then **three pulls:** open the bow, hook one, hook two. Each hook has its own cord, and each hook alone holds the sled. Before that all cords lie slack.
 
 **Not throwing after all?** Red bar back in. T handle's cord on and hold it. Open the bow, somebody else lifts both hooks. Bar out, let the sled forward slowly, 25 N.
 
@@ -77,7 +77,7 @@ The sled stops on two soft rings, the scoop flies on, blunt end first. **A line 
 | Was | Now |
 |---|---|
 | Hooks did not snap in, they stopped the sled | a ramp under the nose. The sled lifts them 7 of 14 degrees and they fall in |
-| Only a hair of weight kept them shut, a cord could hold them open | a rubber band in a groove, round both hooks and the rail |
+| Only a hair of weight kept them shut, a cord could hold them open | a rubber band in a groove, round both hooks and the rail. Even a weak one (0.5 N) closes with 9 N mm, 3 m of cord pull with 0.7 |
 | The empty drawn sled stood there held by the hooks alone | scoop first, then draw. The red bar goes in once, while the hand still holds. The rear holes are gone |
 | Between "bar out" and the throw only the hooks held | safety cord with a bow, opened from 3 m |
 | Each hook hung on one short screw that could turn out | one printed 6 mm pin through everything, kept by a screw |
@@ -86,13 +86,14 @@ The sled stops on two soft rings, the scoop flies on, blunt end first. **A line 
 
 Before that I had found two myself: the spring pushed the hooks *open*, and the line pushed the pawl *out*. Both are pushed shut now.
 
-**The loose line** (`line_path.py`): a chain of small links that is pushed out of all parts, 12 slightly different layings each.
+**The loose line** (`line_path.py`): a chain of small links that is pushed out of all parts, 12 to 24 slightly different layings each.
 
 | Way | Hangs on something |
 |---|---|
-| My first idea: a notch beside the rail, on the right | **caught** on stops, rings and leg in 2 or 3 of 12. Thrown out |
-| Hanging down beside the rail | **caught** in some |
-| **Over the top, right of the red bar** | **0 of 12, both lengths** |
+| My first idea: a notch beside the rail | **caught** on stops, rings and leg in 2 or 3 of 12. Thrown out |
+| Hanging down beside the rail | **caught** in 17 of 24 |
+| **Straight over the top of scoop and bar** | **0 of 24** (long one: 0 of 8) |
+| The same, but the line has slipped over the edge of the rail | **caught** in 5 of 20 (attack team) |
 
 This sum knows no rubbing and no knots, and it does not see the line pinched between the sled and a ring. So it can only say no, never a sure yes. The one hour test is still needed.
 
@@ -133,9 +134,9 @@ Needed with wheels turning: 13 N and 22 N. So it does not tip in normal use. **A
 | Stop 80 cm before it, the line gets steep and lifts it | - 0.80 | - 0.80 |
 | **Way for the rover** | **0.76 m** | **0.32 m** |
 
-- **Needed: about 0.5 m** for a 50 cm rover, 3 or 5 kg: the front wheels out of their holes, then the rear wheels through the same holes (axles 30 cm apart, wheels 10 cm, guessed).
+- **Needed: about 0.5 to 0.6 m** for a 50 cm rover, 3 or 5 kg: the front wheels out of their holes, then the rear wheels through the same holes (axles 30 cm apart, wheels 10 cm, guessed).
 - **So: enough if all goes as expected, not enough after a short throw.** Pulling to 40 cm before the scoop gives 40 cm more, but there it holds only about two thirds.
-- **Smallest throw that is enough: 1.9 m. With 20 % in hand: 2.4 m.** That means 18 mm more draw (5.5 m/s instead of 5.0). It costs almost nothing in weight. I would do it, after the scoop has survived its drop test.
+- **Smallest throw that is enough: 1.9 to 2.0 m. With 20 % in hand: about 2.4 m.** That means 18 mm more draw (5.5 m/s instead of 5.0). It costs almost nothing in weight. I would do it, after the scoop has survived its drop test.
 - The scoop never holds in about 10 to 20 of 100 simulated sands, 36 of 100 in the harder sum for 5 kg. A longer throw does not help there.
 - 60 cm of digging, the older rule, would leave 0.56 m and 0.12 m.
 
@@ -157,7 +158,7 @@ Grams and hours from PrusaSlicer, 0.2 mm layers, 100 % full. Its hours run high,
 | Scoop, with coins | 69 or 104 | 2.8 or 3.6 |
 | **On the rover, by hand** | **655 or 690** | **about 23** |
 | Motor (maker), driver (guess) | 67 | |
-| Not on the rover: red bar, T handle | 49 | 1.7 |
+| Not on the rover: red bar, T handle | 46 | 1.5 |
 
 The long one is 33 g heavier and 1 hour more. Only the front rail half and the front leg differ (`print_long/`).
 

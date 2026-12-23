@@ -29,7 +29,7 @@ SETS = [
     dict(folder="1_NOW_first_builds", title="Envelope 1: now", when=["today"], pic="docs/build/today/garden_pieces.png",
          goal="At the end the plastic dart swings by hand" + (", the launcher works with a hand crank," if LAUNCHER_FILES_READY else "") + " and you have the first numbers from the garden." + ("" if LAUNCHER_FILES_READY else " The launcher comes next."),
          not_yet="No battery, no springs, no motor.",
-         files=[("For_a_parent", SAFE + "FOR_A_PARENT.pdf"), ("TODAY", "docs/build/TODAY.pdf"), ("Does_one_drill_bite", "docs/next_version/drill_bite/BITE_TEST.pdf"), ("Photos_of_the_wiper_motor", "base/stages/0_measuring_card/0_measuring_card.pdf"), GARDEN, FORM, ("Small_dart_plate_only_if_the_printer_is_free", "kedge/pack_v39/print_now/TRY_TODAY_small_plate.pdf", [], "NOW: only pieces 3 and 4 (1 and 2 need a battery cell: later, with an adult). Files: kedge/pack_v39/print_now"),
+         files=[("For_a_parent", SAFE + "FOR_A_PARENT.pdf"), ("TODAY", "docs/build/TODAY.pdf"), ("Small_tests_card_read_before_you_pull", SAFE + "SMALL_TESTS_CARD.pdf"), ("Does_one_drill_bite", "docs/next_version/drill_bite/BITE_TEST.pdf"), ("Photos_of_the_wiper_motor", "base/stages/0_measuring_card/0_measuring_card.pdf"), GARDEN, FORM, ("Small_dart_plate_only_if_the_printer_is_free", "kedge/pack_v39/print_now/TRY_TODAY_small_plate.pdf", [], "NOW: only pieces 3 and 4 (1 and 2 need a battery cell: later, with an adult). Files: kedge/pack_v39/print_now"),
                 ("Dart_clean_and_try", K37 + "KEDGE_v37_after_the_print.pdf"), ("Dart_build_the_first_time", K37 + "KEDGE_v37_build_in_pictures.pdf", ["1 Battery contacts", "5 Sockets and capacitor"]),
                 ("For_an_adult_letter_to_the_police", SAFE + "LETTER_FIREARMS_REGISTRY.md")]),
     dict(folder="2_LATER_motor_side", title="Envelope 2: the motor", when=["BOOK_1 is finished: every box is ticked", "the photos of the motor are sent, and the new motor parts are back"], pic="base/stages/2_motor/img/test.jpg",
@@ -159,8 +159,9 @@ def main():
             d = os.path.join(OUT, s["folder"])
             os.makedirs(d)
             if i == 0 and LAUNCHER_FILES_READY:
+                k = len(s["files"])
                 s["files"] += WAITING
-                s["more"] = "Sheets 1 to 10 first. The launcher starts with sheet 11. " + AFTER_COVER
+                s["more"] = f"Sheets 1 to {k} first. The launcher starts with sheet {k + 1}. " + AFTER_COVER
             elif i == 0:
                 s["more"] = "The folder that starts with WAIT holds the launcher. Open it when somebody writes in the chat: the new files are there. " + AFTER_COVER
                 os.makedirs(os.path.join(d, WAIT))

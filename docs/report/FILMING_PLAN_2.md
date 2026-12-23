@@ -1,6 +1,8 @@
 # Filming plan 2: real shots, one phone, one helper, until 5 January
 
-This replaces FILMING_PLAN.md. State of 24 December 2026: the plastic dart is printed, nothing of the launcher is printed, no soil test is done, nothing has been fired. So the first film shows **real tests on the ground, not a mission**.. The dates are guesses from the print times.
+This replaces FILMING_PLAN.md. State of 24 December 2026: the plastic dart is printed, nothing of the launcher is printed, no soil test is done, nothing has been fired. So the first film shows **real tests on the ground, not a mission**. The dates are guesses from the print times.
+
+**All spoken words in this plan are only a draft.** The competition wants the students' own words. Read a part once, put the paper away, say it your way. The words only show what fits into the time (2.4 words a second).
 
 **Old rules that no longer count:** three phones, a drone, 30 m of free ground, the old launcher parts. Now it is one phone, and the free zone for a shot is 15 m long and 10 m wide (20 m long on a hard floor with three springs), with everybody behind the launcher.
 
@@ -10,7 +12,7 @@ This replaces FILMING_PLAN.md. State of 24 December 2026: the plastic dart is pr
 - **Date slip in the first 3 seconds:** a card with date, shot number, try number and soil. Then the test **in one piece, without a cut**.
 - **Number in the picture:** the scale or ruler fills at least a sixth of the picture's width. Film 5 seconds and read it on the phone before you start.
 - **The helper** holds the card, watches safety and writes the form. Anybody may call "Stop".
-- **Never in the picture:** faces of people who did not say yes (under 18: a parent says yes), names, school badge, house number, street, letters, WiFi password. Listen to the sound too.
+- **Never in the picture:** faces of people who did not say yes (under 18: a parent says yes), names (except on the title card of the Diamond film), school badge, house number, street, letters, WiFi password. Listen to the sound too.
 - **Keep every try, also the bad ones.** File name: date, shot, try, for example `20261228_1_07`. Copy to a second place the same evening. Never cut a bad try out of a count: say "7 of 10".
 - **Safety comes before the picture.** Glasses on. Nobody in line with a cord or rope: stand at the side. Battery plug out before a hand goes near. Hair and sleeves away from drills. Daylight. An adult is there when a motor winds a rope, and always when a spring is on.
 
@@ -82,41 +84,58 @@ Allowed only for what cannot be filmed yet, never for something that failed. **L
 |---|---|---|
 | cut15 | the whole mission, 15 s | the idea at the beginning |
 | c_flight, d_righting, e_drills | flight, standing up, drills, 5 to 8 s | next to the real shots 2 to 4 |
-| f_pull, g_home | pull and way home, 6 to 8 s | Diamond only. Say that the rover is a stand-in |
+| f_pull, g_home | pull and way home, 6 to 8 s | only if there is time. Say that the rover is a stand-in |
+| a_draw, b_shot | the launcher draws and shoots, 6 s each | only in the version with shots 1 to 3 |
 | h_build_dart, k_glass | the dart's parts, 8 to 10 s | what is inside |
 
-## Cut A: Conrad, hand-in 8 January, 80 seconds
+## Cut A: Conrad, hand-in 8 January, 4 minutes 15
 
-**GAP, check first: length 60 to 90 seconds was told to us. The official page was not checked here** (also size, language, who may be seen).
+**The rules, from the project's notes:** 3 to 5 minutes, not one second over 5:00. A model must be seen (a sketch counts; we show the plastic dart). Hand in a working YouTube or Vimeo link, public or unlisted, **and** the MP4 file under 800 MB. Say what does not work yet and what the AI tool did.
 
-| Time (s) | Picture | Words, roughly |
+| Time | Picture | Draft words |
 |---|---|---|
-| 0 to 6 | shot 1: a piece comes out of the soil, scale in view | "This is our first real test. The scale tells the truth." |
-| 6 to 16 | cut15, labelled | "Our idea: a stuck rover throws an anchor and pulls itself out. This is a computer picture." |
-| 16 to 32 | shot 1: one pull in one piece, then the prediction beside the result | "We guessed __ kg. We measured __ kg." |
-| 32 to 44 | shot 2: the drill bites | "The dart is light. So its drill must pull itself in." |
-| 44 to 58 | shot 4, else shot 3 with "moved by hand" | "It can land on its back. The leg turns it over." |
-| 58 to 68 | shot 5 or 6, else more of shot 2 | "The launcher draws. No springs yet." |
-| 68 to 75 | the best failure | "This went wrong. We changed __." |
-| 75 to 80 | the dart in a hand, date slip | "Not fired yet. That comes next." |
+| 0:00 to 0:12 | shot 1: a piece comes out of the soil | "This is garden soil and this is a luggage scale. We pull until the ground lets go. A computer can only guess this number. We measure it." |
+| 0:12 to 0:37 | speaker; cut15 for 10 s, labelled | "A rover far away gets stuck in soft ground. Nobody can push it. Our idea is a small anchor on a rope. The rover throws it. The anchor stands up and drills into the soil. Then a winch pulls the rover out. This is a computer picture. We have not done a whole mission yet." |
+| 0:37 to 1:02 | the real plastic dart in the hand, leg and arms moved; k_glass for 8 s, labelled | "This is our model of the anchor. We call it the dart. It is sixteen centimetres long. This one is a plain plastic test print. A leg turns it over when it lands on its back. Two arms carry a drill each. Inside there is room for a battery and a small computer." |
+| 1:02 to 1:37 | shot 1: one whole pull, then the form with guess and result | "First question: how much does the soil hold? We printed test pieces and pulled them all the same way. We wrote down our guess before the first pull. For the long screw we guessed __ kilos. We measured __ kilos in the middle, the worst was __, the best __. That was in __ soil, __ pulls. Every pull counts, also the bad ones." |
+| 1:37 to 2:02 | shot 2: a drill bites, then one that does not | "Second question: does the drill pull itself in? The dart is light, so it cannot push hard. We pressed with 20, 150 and 300 grams. With __ grams it went in __ of 5 times. Here you see one that only scratches. That is why the rope has to pull gently while it drills." |
+| 2:02 to 2:32 | shot 4: standing up with the motor, in one piece. Else shot 3 | "Third question: can it get up? It may land on its back or on its side. We put it down and take our hands away. The leg swings over the nose and turns it onto its belly. It got up __ of __ times, on __ ground. On a computer it worked on smooth ground. Real grass is harder." |
+| 2:32 to 2:57 | shot 5: the launcher draws, the red bar goes in | "This is the launcher. We turn it by hand and there are no springs on it. The gear pulls the slide back and holds it. The red bar locks it. Before we put a spring on, the police must answer our letter, and an adult must be there." |
+| 2:57 to 3:27 | shot 6: board pulled by hand, then tipping | "We have no finished rover, so a wooden board does its job. With __ kilos on it, it needs a pull of __ kilos on __. The rope pulls high up, so it can tip onto its nose. That happened at __ kilos. Our launcher is about 6 kilos, by our sums. That is too heavy, and the next one must be much lighter." |
+| 3:27 to 3:45 | the best failure, whole | "This went wrong. We thought __. What really happened was __. So we changed __. Without the test we would not have seen it." |
+| 3:45 to 4:05 | speaker, dart and laptop on the table | "What does not work yet: nothing has been fired, and no rover was pulled free. An AI tool made most of the drawings, programs and sums. We set the goals, made the choices, printed, built and tested. We found mistakes in its work, like __." |
+| 4:05 to 4:15 | shot 1 or 2, date slip in view | "Next we test the whole dart in the soil. The ground decides, not the computer." |
 
-Computer picture: 10 of 80 seconds. Pictures ready on **5 January**, cut on 6, watched by the helper on 7, hand-in with a day to spare.
+Computer picture: 18 of 255 seconds.
 
-## Cut B: pitch video for Diamond, 15 January, 2 minutes
+**Only shots 1 to 3 are ready? Same times, change three parts:**
 
-**GAP: the length Diamond wants is NOT known here. 120 seconds is our guess.** The parts in brackets can go if it must be 60 to 90 seconds.
-
-| Time (s) | Picture | Words, roughly |
+| Time | Picture | Draft words |
 |---|---|---|
-| 0 to 10 | cut15, labelled | "A stuck rover far away has nobody to push it." |
-| 10 to 25 | speaker with the dart in the hand | who needs it, what others do today, what we do differently |
-| 25 to 50 | shots 1 and 2, with numbers | "Measured, in our garden, in __ soil." |
-| 50 to 65 | shot 4, else 3 | "__ of __ tries." |
-| (65 to 80) | shots 5 and 6 | the launcher on its board, what it needs to move |
-| (80 to 95) | the weak point: scale under the launcher, the failure | "Ours weighs about 6 kg. The next one has to weigh far less." |
-| 95 to 105 | f_pull, labelled | what a whole mission should look like |
-| 105 to 120 | speaker | what we ask for, and the next test with its date |
+| 2:02 to 2:32 | shot 3, the card "moved by hand" in view all the time | "Third question: can it get up? It may land on its back. Here we move the leg by hand, there is no motor running. The leg is long enough to turn the dart onto its belly. That is all this film shows. If the motor can do it too, we do not know yet. That is our next test." |
+| 2:32 to 2:57 | whatever launcher parts are printed, in the hand; a_draw and b_shot for 12 s, labelled | "The launcher is still in the printer. These parts are done. The rest is a computer picture: a gear pulls the springs back, then the dart flies. We have not fired anything. First the police must answer our letter, and an adult must be there." |
+| 2:57 to 3:27 | shot 1: long screw and wide screw, side by side | "One more thing from the garden. These two screws show the soil the same front. One goes 8 centimetres deep, the other 5 and a half. We guessed that the deep one holds more. In our soil it held __ kilos, the other one __. So for the next drill we choose __." |
 
-Computer picture: 20 of 120 seconds.
+Computer picture: 30 of 255 seconds.
+
+**Hand-in:** pictures ready on **5 January**, cut on 6. On 7 the helper watches it and checks: length under 5:00, file under 800 MB, link opens in a private window without a login. An adult puts it online.
+
+## Cut B: Diamond, written round, 15 January, 55 seconds
+
+**The rules, from the project's notes:** 60 seconds at most, one second over and the team is out. It must open without a login and show the names of the team members. **GAP: ask for the exact wording of the other rules, do not guess.**
+
+| Time | Picture | Draft words |
+|---|---|---|
+| 0:00 to 0:06 | shot 1: a piece comes out of the soil | "How hard can you pull before the ground lets go?" |
+| 0:06 to 0:16 | cut15, labelled | "A stuck rover throws an anchor, the anchor drills in, and a winch pulls it out. That is our idea, as a computer picture." |
+| 0:16 to 0:29 | shot 1: scale and result | "We test the real parts in the garden. We guessed __ kilos for this screw. We measured __, in __ soil, in __ pulls." |
+| 0:29 to 0:41 | shot 2, then shot 4 or 3 | "The drill has to pull itself in. It did __ of 5 times. A leg turns the anchor over when it lands wrong." |
+| 0:41 to 0:50 | speaker with the dart | "Nothing has been fired yet. Next we test the whole anchor in soil." |
+| 0:50 to 0:55 | card with the names of the team, large, 5 seconds | (no words, or the team says its names) |
+
+Computer picture: 10 of 55 seconds. Shot 3 has its card "moved by hand" in view. Look at the length of the finished file, not at the cutting program.
+
+**Pitch round:** only if we are chosen. One video of at most 5:00.
+Start from cut A, add who needs it and what we ask for, and use the newest tests.
 
 **Never say:** "the first in the world" or "the only one", "it works" without a count, "it holds" because the screen says anchored, a calculated number without the word "calculated". Fill a gap `__` only with a number from your own form. No number yet? Leave the sentence out.

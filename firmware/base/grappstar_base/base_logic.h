@@ -20,7 +20,7 @@
 
 namespace gb {
 
-#define GB_FW_VERSION "base-3.0.6"
+#define GB_FW_VERSION "base-3.0.7"
 
 enum Fault { F_NONE, F_STALL, F_OVERCURRENT, F_ANGLE_SENSOR, F_SWITCH_DISAGREE, F_BROWNOUT, F_BAD_STATE, F_DART_STUCK, F_CURRENT_SENSOR };
 static const char* const FAULT_NAME[] = {nullptr, "STALL", "OVERCURRENT", "ANGLE_SENSOR", "SWITCH_DISAGREE", "BROWNOUT",
@@ -153,7 +153,7 @@ struct Base {
   // the close-tow cap (config.h towDropM): the push on the carriage per N of tension, for a dart d metres ahead
   float lipPush(float d) const { return c.towLineGain - cosf(c.railDeg * (float)M_PI / 180.f + atanf(c.towDropM / fmaxf(d, 0.01f))); }
   float dartDistM() const { return lineKnown ? fmaxf(0.f, lineM - c.towCapLineM) : 0.f; }
-  float towPushN() const { return c.towPushMaxN * fminf(fmaxf(c.springs, 1.f) / P_PHYS_TOW_PUSH_SPRINGS, 1.f); }   // what the fitted springs hold
+  float towPushN() const { return c.towPushMaxN * fminf(fmaxf(c.springs, 1.f), P_PHYS_SPRINGS) / P_PHYS_TOW_PUSH_SPRINGS; }   // what the fitted springs hold
   float towCapN() const { return fminf(towPushN() / fmaxf(lipPush(dartDistM()), 1e-3f), c.limitMaxN); }
   // slowest line speed at a duty (0..1): an empty drum at 3/4 of the free speed (retrieve time limit)
   float lineMps(float duty) const {

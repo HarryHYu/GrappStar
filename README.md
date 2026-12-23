@@ -1,66 +1,149 @@
 # GrappStar
 
-A rover fires an anchor dart (KEDGE) on a rope. The dart films its flight, lands, turns itself upright with a leg, swings two drills down and screws
-itself into the ground. The rover pulls itself out against it, then the dart lets go and is wound home.
+GrappStar is a design for a rover that can pull itself out when its wheels spin. A launcher on the rover throws a small dart on a thin line; the dart should land,
+turn itself upright and screw two drills into the ground. The rover then winches itself toward the dart, the dart unscrews, and the line brings it home for the next throw.
 
-**Start with `docs/build/START_HERE.pdf`**: what to print first, what to test, what to send back.
+![The launcher with the dart in place, drawn by the computer. The rail stands at 34 degrees. One car wiper motor does all the work.](docs/report/fig/fig02_launcher.jpg)
 
-## The two machines
+> **Honest state, 24 December 2026: nothing has been fired or tested in soil yet.** Every number on this page is calculated. The launcher is not printed yet. A plastic test
+> build of the dart is being printed now. What is real so far: a plastic print of the dart before this one, motors running on a breadboard, and radio and cable tests of
+> the bare circuit boards.
 
-| | Dart (KEDGE v37) | Base (D55) |
+## How it works
+
+1. **Draw.** The wiper motor turns forward and pulls a sled back against one, two or three springs, in small steps.
+2. **Throw.** A person gives the order. A gear comes to a gap without teeth, the sled is free, and the springs throw the dart. The line runs out behind it.
+3. **Dig in.** A leg swings out and turns the dart upright. Then two arms swing down, and their drills screw into the ground. The drills turn opposite ways, so their twist cancels.
+4. **Pull.** The same motor turns backward and winds in the line. Once the dart's arms are all the way down they press on solid stops in its frame, so no small motor has to hold the load.
+5. **Come home.** The drills unscrew, the arms fold up, and the winch pulls the dart back into the launcher.
+
+![The three positions of the dart: folded as it flies, the leg turns it upright, drills down.](docs/report/fig/fig03_dart_steps.jpg)
+
+## The numbers
+
+None of these was measured on the present machine.
+
+| What | Value | Where it comes from |
 |---|---|---|
-| What it is | 160 mm long, 255 g, printed frame that carries all the load, covers that slide on, soft nose, 5 screws, no glue | one 12 V wiper motor for everything: turning forward it draws and fires the springs, turning backward it winds the rope |
-| Numbers | 75 N design pull; should hold about 4 kg in settled garden soil and half a kilogram in dry sand (calculated, a pull test decides) | about 2.0, 4.4 or 6.0 m with 1, 2 or 3 springs, rail fixed at 34 deg, pulls 50 N at most |
-| State, 22 Dec 2026 | finished and checked on the computer, test prints next | split into stages 0 to 5, each with its own print files and sheet |
-| Print files | `kedge/pack_v37` | `base/stages` |
-| How to build it | `KEDGE_v37_run_sheet.pdf` in the same folder | the PDF in each stage's folder |
-| What was guessed | end of `kedge/V37_PROGRESS.md` | `base/spec/ASSUMPTIONS.md` |
-| Program on its board | `firmware/dart` (v4.6) | `firmware/base` (base-3.0.3) |
+| Dart | 160 mm long, 255 g | calculated from the drawing |
+| Launcher with motor, battery, electronics and dart | about 6 kg, on a plate of 24 x 28 cm | calculated, the motor's weight is a guess |
+| Throw with 1, 2 or 3 springs, launcher on the rover | about 1.7, 3.5 or 4.8 m | calculated, the springs were never measured |
+| Energy with 3 springs | about 14.8 J in the springs, 6.8 J in the dart at 7.3 m/s | calculated |
+| Turns itself upright | in all of 125 different landings, on flat ground | simulated |
+| Time to drill in | 9 to 15 seconds | calculated |
+| Hold in settled, moist garden soil | about 38 N (4 kg on a luggage scale), likely 20 to 60 N | calculated |
+| Hold in a freshly dug garden bed | about 17 N, likely 10 to 28 N | calculated |
+| Hold in damp sand | about 14 N, likely 8 to 25 N | calculated |
+| Hold in dry sand | about 6 N, likely 3 to 14 N | calculated |
+| Hard dry ground, gravel | unknown, the drills may not go in | |
+| Pull limit in the program | 40 N normally, 50 N at most | set by us |
+| Pull that tips a 5 kg rover with a wheel base of 30 cm onto its nose | about 27 N | calculated |
 
-Nothing has to be bought. Nothing of this version has run on real parts yet: every number above comes from drawings and calculations.
+**What that means.** On a 30 degree slope with wheels that do not help at all, 38 N moves about 5 to 6 kg, rover and launcher together. The launcher alone weighs about that much.
+The line also pulls high up, 55 cm above the ground, so a light rover can fall onto its nose before the anchor lets go, and the program does not notice it
+([launcher and rover as one machine](docs/rover/ROVER_FIT.md)). So today this is a demonstrator and a measuring tool, not a rescue product. It can help a rover whose own wheels still do
+most of the work. The next version needs less weight and a stronger hold: [study of the next version](docs/next_version/NEXT_VERSION.md).
 
-## Look at it
+The sums and their weak points are in the [report](docs/report/GrappStar_Report.md). How the hold was worked out: [kedge/soil/SOIL_CHECK.md](kedge/soil/SOIL_CHECK.md).
 
-- Dart in 3D: https://claude.ai/artifact/Sqt8tF67veTYfxQjUFTZ5f
-- The whole mission on any computer, against a simulated base, dart and cameras: `cd jetson && python3 -m grappstar serve --sim`, then open
-  http://localhost:8080
+## Others did this before
 
-## Where things are
+- **Resettable Land Anchor Launcher (2025),** a university team working with NASA ([paper](https://doi.org/10.1109/ICRA55743.2025.11128100)). A spring launcher on a small rover
+  throws a 250 g plough on a line, and the rover winches itself along. They built it and **measured** about 75 N in dry beach sand, after 60 cm of dragging. In dry sand that is far better than our calculated 6 N.
+- **Remote Anchoring Module, Tethers Unlimited** ([US patent application 2017/0121927](https://patents.google.com/patent/US20170121927A1/en)). A launched anchor on a line that turns upright and drills itself in.
 
-| Path | What |
+This project puts the two ideas together in a small printed machine whose anchor screws itself out again and is wound home. More relatives are in section 2 of the
+[report](docs/report/GrappStar_Report.md). We searched the web, not a patent office, so there may be others.
+
+## Safety
+
+- **This is not a toy.** Three drawn springs hold about 15 J, and the dart has two sharp drills. A hit can blind somebody, and safety glasses do not stop it.
+- Nobody stands in front of the launcher, ever. Safety glasses for everybody from the moment a spring goes on. An adult is there for every shot. The real dart never flies without its line.
+- No pull with the winch on a rover before the tipping test on the [mounting sheet](docs/rover/MOUNTING_SHEET.pdf).
+- Once the springs are drawn there is no way back: only a shot empties the launcher.
+- **The law must be checked.** In some places a device that throws something with a spring can count as a weapon. Ask the responsible police office in writing before any spring goes on. We have not settled this ourselves.
+- Unplug the battery before you touch or move a wire. Never charge lithium cells without somebody in the room.
+- Read before the test day: [test day card](docs/safety/TEST_DAY_CARD.md), [emergency card](docs/safety/EMERGENCY_CARD.md), [battery card](docs/safety/BATTERY_CARD.md),
+  [risk assessment](docs/safety/RISK_ASSESSMENT.md) (a draft that an adult has to check) and [what can go wrong inside the machine](docs/safety/HAZARD_ANALYSIS.md).
+
+## What is in which folder
+
+| Folder | What |
 |---|---|
-| `docs/build/` | START_HERE, the electronics guide (every wire), the big build guide, first tests (`TEST_PLAN.md`), the rover's electrical system |
-| `docs/LOG.md` | what changed when, and why |
-| `kedge/` | the dart: generator `kedge_v37.py`, checks, print pack. `kedge/CLAUDE.md` is the full handover |
-| `base/spec/` | the base: every number in `params.py`, decisions in `DECISIONS.md` (now D53 to D55), mechanism in `D51.md` |
-| `base/cad/`, `base/tools/`, `base/physics/` | base parts, checks and print packs, flight and motor models |
-| `firmware/` | programs of the two boards, wiring, bench tests, tests that run on a PC |
-| `jetson/` | the rover's computer: video, aiming, mission, operator web page |
-| `systest/` | the real programs of all three run together against simulated machines |
-| `originals/`, `kedge/measurements.pdf` | source files and photos, untouched |
+| [docs/build](docs/build) | how to build it: begin with [START_HERE](docs/build/START_HERE.md); wiring; test plan |
+| [docs/report](docs/report) | the engineering report, with a source for its numbers |
+| [docs/safety](docs/safety), [docs/rover](docs/rover) | cards and forms for the test days; how the launcher stands on the rover, and when it falls over |
+| [docs/learn](docs/learn) | the whole machine explained, with every sum done by hand and questions to test yourself |
+| [docs/review](docs/review) | independent checks: the physics worked out a second time, and a reader who tried to follow the building sheets |
+| [docs/next_version](docs/next_version) | study of a lighter and stronger next version. Only on paper |
+| [docs/media](docs/media), [site](site) | sources of the pictures and films; a website, still being made |
+| [docs/classpack](docs/classpack) | sheets for a school lesson |
+| [testkit](testkit) | ten tests with things found at home, sheets to print, and a program that compares the results with the predictions |
+| [base](base) | the launcher. Printing files: [base/print_sets](base/print_sets) (few big plates) or [base/stages](base/stages) (small steps, each with a test). How it works: [base/spec/D51.md](base/spec/D51.md) |
+| [kedge](kedge) | the dart, called KEDGE. Printing files and building sheets: [kedge/pack_v37](kedge/pack_v37). Everything there with a lower number than 37 is an older dart |
+| [firmware](firmware) | the programs of the two small circuit boards, with wiring and bench tests |
+| [jetson](jetson) | the program of the rover's computer: cameras, aiming, the mission, the web page for the operator |
+| [systest](systest) | plays whole missions with all three programs against simulated machines |
+| [render](render) | an animation of an older version, made in November |
+| [review](review), [knowledge](knowledge), [originals](originals) | history: old reviews, plans and source files. They describe older machines and older hopes, not this one |
 
-## Rebuild and test
+**About the numbers in the names.** The present dart is v37. The present launcher is D61: that is the number of its latest change. Its idea (one motor, and the direction picks the job)
+is decision D51, so its files still carry "d51" in their names. What changed when: [docs/LOG.md](docs/LOG.md).
+
+## Build it
+
+You need a 3D printer with a bed of 256 mm, PLA, PPA-CF, PETG and TPU, a 12 V car wiper motor, pull springs, two one-way bearings and hobby electronics. The parts are worth about
+A$956 in shops. One kind of screw is used everywhere: M3 x 8.
+
+1. Read [docs/build/START_HERE.md](docs/build/START_HERE.md): what to print, in which order, and what to test before the next step.
+2. Dart: the sheet with pictures, [KEDGE_v37_build_in_pictures.pdf](kedge/pack_v37/KEDGE_v37_build_in_pictures.pdf).
+3. Launcher: [HOW_TO_BUILD_1_by_hand.pdf](base/print_sets/HOW_TO_BUILD_1_by_hand.pdf), turned by a hand crank, then [HOW_TO_BUILD_2_motor_side.pdf](base/print_sets/HOW_TO_BUILD_2_motor_side.pdf).
+4. Wires: [ELECTRONICS_BUILD.pdf](docs/build/ELECTRONICS_BUILD.pdf). Tests, from the table to the garden: [TEST_PLAN.md](docs/build/TEST_PLAN.md).
+5. Measure. Three tests need no machine at all, only a luggage scale, a wooden stick and a jar: [testkit](testkit/README.md).
+
+What was guessed because nobody could measure it yet: [the launcher's list](base/spec/ASSUMPTIONS.md), and for the dart the list near the end of [V37_PROGRESS.md](kedge/V37_PROGRESS.md).
+
+The whole repository is more than 5 GB, because the drawings of old versions are in it. These lines get only what a builder needs, about 100 MB:
 
 ```bash
-scripts/check_all.sh
+git clone --filter=blob:none --sparse <address of this page> grappstar
+cd grappstar
+git sparse-checkout set docs base/spec base/print_sets base/stages base/out/d51/physics kedge/pack_v37 kedge/soil kedge/fw firmware jetson systest scripts testkit
 ```
+
+## Try it without any hardware
 
 ```bash
-cd kedge && ./run_all37.sh
+cd jetson
+python3 -m pip install -r requirements.txt opencv-python-headless
+python3 -m grappstar serve --sim
 ```
 
-```bash
-cd base && JOBS=3 AUDIT_ARGS="--global-refine" bash run_all.sh d51
-```
+Open http://localhost:8080. You can play a whole mission on the operator's page, against a simulated launcher, dart and cameras.
 
-The dart takes about 65 minutes and up to 11 GB of memory. A changed number for the base goes into `base/spec/params.py`, for the dart's gaps into the table
-`FIT` in `kedge/kedge_v37.py`.
+## Run the tests
 
-## Rules
+| What | Command | Time |
+|---|---|---|
+| Program of the launcher | `sh firmware/base/test/run_tests.sh` | about 3 minutes |
+| Program of the dart | `sh firmware/dart/test/run_tests.sh` | a few minutes |
+| Program of the rover's computer | `cd jetson && python3 -m pytest -q` | about 15 minutes |
+| Whole missions, all three programs together | `sh systest/batch.sh 2` | about 40 minutes |
+| All of these and the drawing tools | `scripts/check_all.sh` | about 75 minutes |
 
-- Battery unplugged before any wire moves. On the dart never the ON plug and the USB cable together.
-- Nothing is fired without the rope tied on, and nobody stands in front of a drawn launcher.
-- Every change of a shape goes through the collision check before anybody prints it.
-- Only parts already in hand.
+The small copy above was tried with the upper two rows and with the simulator; the last row needs the whole repository. They need Linux or a Mac with Python 3 and a C++ compiler (g++), and take longer on a busy computer. On 23 December 23 of 23 simulated missions passed. The programs of the two boards have changed since then, so run them again. A passed test shows that the programs do what
+their tests ask. It does not show that the machine works.
 
-Older versions: `docs/README_dec2026_old.md` (bases D50 to D52), `docs/README_sep2026.md`, branch `archive/d50-final`.
+The drawings are programs too. `kedge/run_all37.sh` makes the dart again (about 65 minutes, up to 11 GB of memory), `bash base/run_all.sh d51` the launcher (about an hour). Both need the
+Python packages in `kedge/requirements.txt`. The launcher's sizes are in `base/spec/params.py`, the dart's gaps in the table `FIT` in `kedge/kedge_v37.py`.
+
+## How an AI tool was used
+
+Most of the drawings, programs, simulations, checks and texts were made with an AI tool, Claude, under the direction of a student. The student set the goals, chose between the designs,
+and does the printing, the wiring and the testing by hand. The reviews of the drawings were mostly made by the same tool, so they can share its blind spots. One example: two motors were
+drawn turned by a quarter turn. The computer's checks passed, and only photographs of the real motors showed the mistake. And the springs were counted too strong until the physics was worked out a second time from the start. That is why real tests count more here than any table.
+
+## Licence
+
+No licence has been chosen yet. Until there is one, normal copyright counts: you may look at it, but nobody has permission to copy, change or sell it. The 3D library three.js, in
+`kedge/vendor` and `base/tools/web/vendor`, belongs to its authors and keeps its own licence (MIT).

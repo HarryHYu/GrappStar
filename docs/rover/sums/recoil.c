@@ -40,7 +40,7 @@ int main(){
     double Fs=(F0+(Fp-F0)*s/S); 
     if(!left){double a=Fs*gain/mmov;vs+=a*dt;s+=vs*dt;f=-Fs*gain;if(s>=S){left=1;t_leave=t;vleave=vs;p_leave=(asin(-R[2][0])-pit);}}
     else{double fb=0;if(s>S){fb=kb*(s-S)*(vs>0?1.0:0.45);}double fr=(vs>0?1:-1)*0.05*Fs;double a=(Fs-fb-fr)/msl;
-      if(fabs(vs)<0.05&&s>S-0.002&&fabs(Fs-fb)<8){a=0;vs=0;f=0;}else{vs+=a*dt;s+=vs*dt;f=-msl*a;}}
+      double x_=s>S?s-S:0;if(fabs(vs)<0.05&&s>S-0.002&&0.45*kb*x_<=Fs*1.05&&kb*x_>=Fs*0.95){f=msl*vs/dt;a=0;vs=0;}else{vs+=a*dt;s+=vs*dt;f=-msl*a;}}
     V3 E,P,r;mv(R,e,E);for(int j=0;j<3;j++)P[j]=P0[j];mv(R,P,r);
     V3 Fv={f*E[0],f*E[1],f*E[2]},M;cross(r,Fv,M);for(int j=0;j<3;j++){F[j]+=Fv[j];T[j]+=M[j];}
    }

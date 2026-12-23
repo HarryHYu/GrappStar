@@ -28,8 +28,11 @@ MIN_SF = 1.5
 SKIN, CORE = 1.0, 0.10                    # low infill: 5 closed layers top and bottom, share of the 30 % inside that is counted
 INSERT_LOW_N = 480.0      # an insert in a plate with 30 % infill: it pulls on the ring of 4 walls, that ring on the closed layers above
 LOW_INFILL, LOW_PATTERN = "30 %", "cubic"
-LOW = {"4a": dict(parts=("frame_deck_1",), walls=6), "4b": dict(parts=("launch_rail_rear", "launch_rail_front"), walls=4), "4c": dict(parts=("frame_deck_2",), walls=6),
-       "4d": dict(parts=("launch_side_l",), walls=4), "4e": dict(parts=("launch_side_r",), walls=4)}      # plate: what may be lighter on it, number of walls
+LOW = {"4a": dict(parts=("frame_deck_1",), walls=6), "4b": dict(parts=("launch_rail_rear", "launch_rail_front"), walls=6), "4c": dict(parts=("frame_deck_2",), walls=6)}
+#       plate: what may be lighter on it, number of walls. D62: the two side plates (4d, 4e) are NOT here any more: their rear leg, never checked before, holds
+#       only 1.05 times the stop with 4 walls (finite element model, docs/review/launcher_weight.md)
+STOP_MIN_N = 640.0        # the bumpers' force if the soft plastic is stiffer in a fast blow than assumed: never check with less
+LEG_MPA_PER_N = 16.0 / 560.0   # peak stress in the rear leg of a solid side plate, just above the foot, for each N of the stop (finite element model)
 
 
 def wall(plate):
@@ -85,7 +88,8 @@ def rows(P, stop_n=560.0, pins_main_nm=10.16, tow_n=75.0):
     add(k, "bridge, outer wall (across the layers)", f"{up * a / L:.0f} N", up * a / L / (bw * to) + Mo / (bw * to ** 2 / 6), PLA_Z, plate="4a/4c", share=bend_share(bw, to, wall("4c"), wall("4c")))
     lever = D.TAB_X1 - xt
     he = D.TAB_H - 0.6
-    add(k, "tab of the foot under the bridge (along the layers)", f"{up:.0f} N at {lever:.0f} mm", up * lever / ((D.FOOT_Y1 - D.Y1W) * he ** 2 / 6), PLA_IN, plate="4d/4e", share=bend_share(D.FOOT_Y1 - D.Y1W, he, SKIN, wall("4d")))
+    add(k, "tab of the foot under the bridge (along the layers)", f"{up:.0f} N at {lever:.0f} mm", up * lever / ((D.FOOT_Y1 - D.Y1W) * he ** 2 / 6), PLA_IN)
+    add(k, "rear leg of the side plates, just above the foot (along the layers)", f"{stop_n / 2:.0f} N a side", LEG_MPA_PER_N * stop_n, PLA_IN)
     add(k, "low step in front of the feet (shear between layers)", f"{F[0] / 2:.0f} N a side", F[0] / 2 / ((D.STEP_X[1] - D.STEP_X[0]) * (D.FOOT_Y1 - D.Y1W)), PLA_Z / 2, plate="4a/4c",
         share=area_share(D.STEP_X[1] - D.STEP_X[0], D.FOOT_Y1 - D.Y1W, wall("4c"), wall("4c")))
     nl = 2 * len(D.DIA_U[0])
@@ -95,8 +99,7 @@ def rows(P, stop_n=560.0, pins_main_nm=10.16, tow_n=75.0):
     add(k, "ear of the front rail that catches the yoke (across the layers)", f"{stop_n / 2:.0f} N at {ea:.0f} mm", stop_n / 2 * ea / (eb * eh ** 2 / 6), PLA_Z,
         plate="4b", share=bend_share(eb, eh, wall("4b"), wall("4b")))
     T_back = 121.0 * 50.0                                                                  # the drawn springs on the big gear's teeth, N mm
-    add("3 springs drawn", "square hole of the gear axle in the right side plate (side pressure)", f"{T_back / 1000:.1f} N m", 3 * T_back / (D.PL_T * D.STUB_SQ ** 2), PLA_IN,
-        plate="4e", share=area_share(D.PL_T, 20.0, SKIN, wall("4e")))
+    add("3 springs drawn", "square hole of the gear axle in the right side plate (side pressure)", f"{T_back / 1000:.1f} N m", 3 * T_back / (D.PL_T * D.STUB_SQ ** 2), PLA_IN)
     # the red safety bar with the full pull of three springs on it, half on each side of the rail
     bw, bh = D.SAFE_U[1] - D.SAFE_U[0] - 2 * 0.4, D.SAFE_W[1] - D.SAFE_W[0] - 0.6
     arm = 0.5 * (75.0 - D.Y1W)                                                             # middle of the yoke's wing, from the wall
@@ -164,7 +167,7 @@ def inputs():
     if not os.path.exists(fn):
         return {}
     js = json.load(open(fn))
-    return dict(stop_n=js["stop"]["peak_force_n"], pins_main_nm=js["cock"]["shear_pin_nm"])
+    return dict(stop_n=max(STOP_MIN_N, js["stop"]["peak_force_n"]), pins_main_nm=js["cock"]["shear_pin_nm"])
 
 
 def main():

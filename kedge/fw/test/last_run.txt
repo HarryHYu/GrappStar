@@ -211,8 +211,8 @@ ok:   lowest speed: a free-running leg is not taken as stalled
 ok:   a key tapped in FLIGHT and its keyup stop (disarm=0) do not cancel auto on landing
 ok:   landed, then a manual motor runs: phase IDLE, not LANDED
 ok:   ...and LANDED again when it stops
-     stowed release: pods step 800 ms
-ok:   release with legs already stowed: the pods stop within 2.5 s, no leg step
+ok:   release right after a power-on, legs stowed: ends by itself, no leg step, and says to look at the pods
+ok:   ...the next release knows them folded: the pods stop within 2.5 s, no warning
 ok:   auto stopped in the middle of a righting flip and retried: leg folded first, righted again, anchored
 
 == coordinator review R1-B regressions
@@ -375,13 +375,13 @@ ok:   drills stopped by a stone with the tail up and the pods stuck: ends by its
 ok:   release after it: screws out, pods up, released
 
 == v4.6 (dart v37): the pods slipped on their motor at a hard landing (0, 8 or 16 deg, one side or both)
-ok:   slip 0 / 0 deg: 48 anchors and releases in 4 poses and 6 soils, pods down to at least 49 deg (second shot 49), tail 2.3
+ok:   slip 0 / 0 deg: 48 anchors and releases in 4 poses and 6 soils, pods down to at least 50 deg (second shot 50), tail 2.3
 ok:   slip 8 / 8 deg: 48 anchors and releases in 4 poses and 6 soils, pods down to at least 44 deg (second shot 36), tail 2.3
 ok:   slip 16 / 16 deg: 48 anchors and releases in 4 poses and 6 soils, pods down to at least 46 deg (second shot 36), tail 2.3
 ok:   slip 16 / 0 deg: 48 anchors and releases in 4 poses and 6 soils, pods down to at least 46 deg (second shot 46), tail 2.3
 ok:   slip 0 / 16 deg: 48 anchors and releases in 4 poses and 6 soils, pods down to at least 46 deg (second shot 46), tail 2.3
 ok:   slip 8 / 16 deg: 48 anchors and releases in 4 poses and 6 soils, pods down to at least 44 deg (second shot 36), tail 2.3
-ok:   slip 0 / 0 deg, folded by hand first: 48 anchors and releases in 4 poses and 6 soils, pods down to at least 49 deg (second shot 49), tail 2.3
+ok:   slip 0 / 0 deg, folded by hand first: 48 anchors and releases in 4 poses and 6 soils, pods down to at least 50 deg (second shot 50), tail 2.3
 ok:   slip 8 / 8 deg, folded by hand first: 48 anchors and releases in 4 poses and 6 soils, pods down to at least 36 deg (second shot 36), tail 2.3
 ok:   slip 16 / 16 deg, folded by hand first: 48 anchors and releases in 4 poses and 6 soils, pods down to at least 36 deg (second shot 36), tail 2.3
 ok:   slip 16 / 0 deg, folded by hand first: 48 anchors and releases in 4 poses and 6 soils, pods down to at least 46 deg (second shot 46), tail 2.3
@@ -396,7 +396,7 @@ ok:   after a pod roll from 30 deg the pods hold the tail up: not read as a slop
 ok:   after a pod roll from 90 deg the pods hold the tail up: not read as a slope, the drills go on until it is down (42 mm in)
 
 == v4.3 (dart v34): righting first, then pods + drills; no foot, no kick
-ok:   fw version kedge-dart-v4.6
+ok:   fw version kedge-dart-v4.7
 ok:   righting uses the study sim's policy numbers: belly down under 15 deg, 6 moves, flip until under 60 deg + 0.6 s, pods roll to under 10 deg
 ok:   belly up: /auto starts a leg flip (seq 'righting: leg out')
        1705 ms  righting 1: leg flip (tilt 175 deg)
@@ -435,9 +435,40 @@ ok:   a current spike at the landing (worms hit, all motors off) is no fault: th
 ok:   /auto?force=1 on its back: no righting, anchors as it lies
 ok:   BNO085 dropping out during a flip: the move goes on, no fault
 
+== arms_on_stops: said only when the arms are on their printed stops, and never a clean ANCHORED without it
+ok:   plain ground, 8.4 to 6.6 V, light to heavy tail: 72 of 72 anchors on the stops, said so, no warning
+ok:   soil that holds the arms: 372 anchors, 'on the stops' said down to 40 deg (the count is no better), every other one has a warning
+ok:   arms held at 30 deg: ANCHORED with pods_time_limit, not 'on the stops'
+ok:   ...and the release ends released, no false PODS_JAM
+ok:   an arm motor hot from milling (stalls at 155 mA, under the 160 mA line): no 'on the stops', a warning
+ok:   an arm motor hot from milling (stalls at 145 mA, under the 160 mA line): no 'on the stops', a warning
+ok:   after a power-on: null (nobody has looked)
+ok:   on the way down: false
+ok:   anchored: true
+ok:   ...still true after a STOP and a minute
+ok:   ...a pods key by hand: null
+ok:   ...folded by hand to the stop: false
+ok:   release: false from the first move up, false when released
+ok:   STOP on the way down: false
+ok:   anchored by hand with the keys 3 and 1: never true (null), and the phase is not ANCHORED
+ok:   /auto after a brownout (travel not known): the first stall ends the step, but null and a warning
+ok:   depth_limited while the drills finish: the arms are on their stops already, stays true
+ok:   depth_limited on the way down: false
+ok:   power cut while anchored, then power-on: null
+ok:   ...a release that stalls in the soil says to look, never 'done, legs stowed'
+ok:   ...a release that comes all the way up: clean
+
+== the leg flip at every battery voltage (speed and current from the study sim)
+ok:   belly up at 8.4 V: one leg flip of 6.8 s rights it, anchored, no fault
+ok:   belly up at 8.0 V: one leg flip of 7.8 s rights it, anchored, no fault
+ok:   belly up at 7.6 V: one leg flip of 9.1 s rights it, anchored, no fault
+ok:   belly up at 7.2 V: one leg flip of 11.1 s rights it, anchored, no fault
+ok:   belly up at 7.0 V: one leg flip of 12.6 s rights it, anchored, no fault
+ok:   belly up at 6.8 V: one leg flip of 14.5 s rights it, anchored, no fault
+
 == whole mission phases
 ok:   IDLE > ARMED > FLIGHT > ANCHORING > ANCHORED > RELEASING > IDLE
 longest event: "auto: anchored, but the tail is up (26 deg): drills not all in"
 ok:   every event line fits the sketch's queue (63 characters)
 
-364 checks, ALL PASS
+392 checks, ALL PASS

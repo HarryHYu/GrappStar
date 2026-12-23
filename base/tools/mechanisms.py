@@ -105,7 +105,7 @@ MECHS = [
     dict(key="launcher", title="Launcher: rail, carriage and springs", phase="cock",
          parts=["launch_rail_*", "launch_carriage", "launch_carriage_yoke", "launch_yoke_peg_*", "launch_anchor_pin_*",
                 "launch_spring_*", "launch_stop_*", "launch_guard_*", "launch_dart"],
-         job="Throws the dart: two extension springs (12.1 J stored) pull the carriage 241 mm along the rail.",
+         job="Throws the dart: two extension springs (9.9 J stored) pull the carriage 241 mm along the rail.",
          drive="Stored spring energy, loaded by the cock train.",
          when="COCK (springs stretched), FIRE (released), then stopped by the flexure stops.",
          how="The rail is printed in three pieces with splice straps. The carriage runs on shoes in the rail, holding "
@@ -203,7 +203,7 @@ MECHS_D51 = [
          drive="None (fixed).", when="Always.",
          how="The rail is two prints between two flat side plates: square lugs in square holes take the load, six screws only hold them "
              "together. The feet of the side plates hook under two bridges on the deck, one screw at the front of each.",
-         note="Distance on flat ground, with the line on, launcher on the ground: about 1.9 m with one spring, 4.3 m with two, 5.8 m with three."),
+         note="Distance on flat ground, with the line on, launcher on the ground: about 1.6 m with one spring, 3.4 m with two, 4.7 m with three."),
     dict(key="sensors", title="Contact levers", phase="approach",
          parts=["launch_sw_*", "winch_sw_*"],
          job="Three printed levers with two screws as contact: sled at the front, dart lying in the launcher, and six clicks per turn of the main gear.",

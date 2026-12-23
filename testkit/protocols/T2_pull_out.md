@@ -9,18 +9,18 @@
 ## You need
 - the dart with its rope, phone
 - luggage scale checked with T0
-- a stick with a mark at 40 cm, tape measure, the stick of T9
+- a stick with a mark at 40 cm, tape measure, the stick of T9, a strong stake, 5 m of cord
 - to compare: a plain anchor of the same mass, for example a small garden claw with coins taped on
 
 ## Safety
 - **Both arms fully down on their stops before anybody pulls harder than half a kilo.** Else the pull lands on the small gear of the arm motor. If that breaks, the dart cannot let go.
-- Stand beside the rope, not in line with it. Gloves for the rope, never near the drills. Plug out before you touch them.
+- Nobody in line with the rope: the dart can fly back along it. Glasses, gloves. Plug out before you touch the drills.
 
 ## Do it
 1. Once: the line pull test of the dart's run sheet, section 9 (4 kg for PLA). Every day: 5 stick pulls (T9) before and after.
 2. Drill the dart in, with the pull that worked best in T1. Measure how deep the drills are.
 3. **Look at both arms: fully down on their stops?** The page says "pods down". If not: no pull. Write "arms not down", RELEASE, fresh spot.
-4. Rope to the scale, hook at the 40 cm mark (as high as the winch), 3 m from the dart. Film scale and dart in one picture.
+4. Rope to the scale, hook at the 40 cm mark, 3 m from the dart. Cord from the scale round the stake, pull from 3 m to the side. Film scale and dart in one picture.
 5. Pull slowly, half a kilo more each second, in sand only 0.1 kg. No jerks.
 6. Stop when it lets go, when the nose is up more than 15 degrees, or at your limit. Write the highest number and what came first: nose up, or slid back flat.
 7. Press RELEASE. Does it come out by itself? Then a fresh spot, at least half a metre away.

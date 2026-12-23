@@ -214,6 +214,7 @@ static inline uint32_t NOWA() { return BASE + ET; }
 static uint64_t SEED = 0; static int EPI = 0; static bool VERBOSE = false, NOMINAL_EP = false;
 static long TICKS = 0, EP_TICKS = 0, CMDS = 0, EPISODES = 0, NOMINAL = 0; static double SIM_MS = 0;
 static long VIOL[13], VIOLN[13], CHECKS[13];   // VIOLN: violations inside nominal missions
+static uint32_t PLAIN = 0;   // longest limit of the pods step before milling, in the running step
 struct Stats { long launches = 0, impactLandings = 0, fallbackLandings = 0, autoByCmd = 0, autoByLanding = 0, anchored = 0, released = 0,
                nomAnch = 0, nomRighted = 0, tailUp = 0, nomRel = 0, nomRelJam = 0, stallStops = 0, pairPauses = 0, holdsCapped = 0, faults[F_NFAULT] = {}, maxRun[4] = {};
                long pushArmed = 0, pushMissed = 0, jsonStatus = 0, jsonLog = 0; float pushLongestMissed = 0;
@@ -452,6 +453,8 @@ static void checkAll(bool afterStop) {
     CHECKS[2]++;
     uint32_t seqLim = (anch ? K.tu.autoMaxMs : K.tu.releaseMaxMs) + 10;
     if (sq && !T.seqFlag && ET - T.seqT0 > seqLim) { T.seqFlag = true; violate(2, std::string("whole sequence ") + (anch ? "anchor" : "release"), "sequence running for %u ms (limit %u ms), seq '%s'", ET - T.seqT0, seqLim, seqName(K.seq)); }
+    // the pods step limit follows the rail voltage: the checks use the longest one of the running step
+    PLAIN = std::max(K.seq == D_DEPLOY ? PLAIN : 0u, K.plainMs());
     for (int m = 0; m < NMOT; m++) {
       int d = K.dir[m];
       if (d) {
@@ -460,7 +463,7 @@ static void checkAll(bool afterStop) {
         else start = T.lastDir[m] != d || T.lastSeq[m] != sq;
         if (start) { T.segDir[m] = d; T.segSeq[m] = sq; T.segStart[m] = ET; T.segIna[m] = false; T.segFlag[m] = false; T.hadSeg[m] = true; }
         if (K.inaOk) T.segIna[m] = true;
-        uint32_t lim = sq ? (m == KICK ? K.tu.kickMaxMs + 500 : m == DEPLOY ? (K.milled ? K.tu.deployMaxMs : K.seq == RT_PODS ? K.tu.rollMaxMs + 300 : K.tu.podsPlainMaxMs + 300) : K.tu.autoMaxMs) : (T.segIna[m] ? 8000u : 2000u);
+        uint32_t lim = sq ? (m == KICK ? (K.seq == RT_LEG_OUT ? K.tu.legOutMaxMs : K.tu.kickMaxMs) + 500 : m == DEPLOY ? (K.milled ? K.tu.deployMaxMs : K.seq == RT_PODS ? K.tu.rollMaxMs + 300 : PLAIN + 300) : K.tu.autoMaxMs) : (T.segIna[m] ? 8000u : 2000u);
         uint32_t run = ET - T.segStart[m];
         if (run > ST.maxRun[m]) ST.maxRun[m] = run;
         if (!T.segFlag[m] && run > lim + 15) {   // one jittered tick (up to 7 ms) plus the sample boundary
@@ -516,7 +519,7 @@ static void checkAll(bool afterStop) {
       // "more than the margin": the auger's change in each pause against the worm's stall margin over its line at this
       // rail (plant currents scale with rail / 7.6 V, the firmware line with rail / 8.0 V). Seed 5 ep 6167: 4 % of a
       // 464 mA dig (19 mA) against a 24 mA margin
-      float lineMa = m == DEPLOY && K.seq == D_DEPLOY ? K.tu.podsDownStallMa : K.tu.stallMa[m];
+      float lineMa = m == DEPLOY && K.seq == D_DEPLOY ? K.tu.podsDownStallMa : m == KICK && K.seq == RT_LEG_OUT ? K.tu.legOutStallMa : K.tu.stallMa[m];
       auto overMargin = [&](float c, float dig, float stall) { float mg = stall * P.railNow / 7.6f - lineMa * K.vScale(); return c > 0.05f || (c > 0 && c * dig > 0.5f * mg); };
       bool knownPods = m == DEPLOY && (K.seq == D_DEPLOY || K.seq == R_PODS) && overMargin(P.cDrill, P.drDig, P.dStall);
       if (knownPods) limit = K.tu.deployMaxMs + 500;
@@ -528,10 +531,10 @@ static void checkAll(bool afterStop) {
       // within 10 % of the line is outside it: coupling and noise can hide the stall. Still bounded by the step limit
       float plantStall = m == KICK ? P.kStall : m == DEPLOY ? P.dStall : P.drStall;
       bool knownLow = plantStall < 1.10f * lineMa;   // manual too (seed 2 ep 571: pods stall 161 vs line 150)
-      if (knownLow && !knownPods) limit = sq ? std::max(std::max(K.tu.kickMaxMs, K.tu.rollMaxMs), K.milled ? K.tu.deployMaxMs : K.tu.podsPlainMaxMs) + 500 : K.tu.manualMaxMs + 500;
+      if (knownLow && !knownPods) limit = sq ? std::max(std::max(std::max(K.tu.kickMaxMs, K.tu.legOutMaxMs), K.tu.rollMaxMs), K.milled ? K.tu.deployMaxMs : PLAIN) + 500 : K.tu.manualMaxMs + 500;
       // soil episodes with the pods travel unknown (no milling then): a pods stop reached between auger bursts is bounded by
       // the plain 6 s pods limit (documented with the pair-check limits)
-      if (m == DEPLOY && K.seq == D_DEPLOY && P.soilAt >= 0 && !K.deployKnown) limit = K.tu.podsPlainMaxMs + 500;
+      if (m == DEPLOY && K.seq == D_DEPLOY && P.soilAt >= 0 && !K.deployKnown) limit = PLAIN + 500;
       // soil, travel known: pods stuck in soil from the first reading (no rise, noisy readings under the line) are ended by
       // the 5 s no-progress rule (API.md known limit; seed 3 ep 5451)
       else if (m == DEPLOY && K.seq == D_DEPLOY && P.soilAt >= 0 && limit < K.tu.millNoProgressMs + 1500) limit = K.tu.millNoProgressMs + 1500;

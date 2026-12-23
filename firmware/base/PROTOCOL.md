@@ -1,6 +1,6 @@
 # GrappStar base station protocol (contract C1)
 
-Firmware `base-3.0.6` (`firmware/base/grappstar_base`), written for the one-motor base (`base/spec/D51.md`, winch D52,
+Firmware `base-3.0.7` (`firmware/base/grappstar_base`), written for the one-motor base (`base/spec/D51.md`, winch D52,
 motor drive D53, launcher D54). This file is the contract the Jetson program is written against. Section 10 lists what
 changed from `base-2.0.0`.
 
@@ -356,6 +356,10 @@ In the last case the only way out is a shot: `cock` (winds the line in), look at
 area with the line tied on, `arm`, `fire`. It may take up to two minutes until the shot.
 
 ## 10. Changes
+
+`base-3.0.7`: the numbers of the springs corrected to the maker's (4.0 N + 0.114 N for each mm, was 7.0 and 0.125): 4.8 m instead of 5.8 m, 5.0 A at the end of a
+draw instead of 5.6 A, and a lower pull limit while the dart is close: with two springs 27 N at 2 m and 35 N at 4 m. With three springs it is now half as much
+again (before, the third spring was not counted). `set springs` must therefore say how many are really fitted.
 
 `base-3.0.6`: both enable pins of the motor driver go low half a second after the motor was switched off, so a driver input that sticks cannot turn
 the motor at rest. The numbers for the 9 m of line that go on the drum (it was counted full, 12 m): `k_n_per_a` 16.6 at radius 27 (was 15.4 at 29).

@@ -3,7 +3,7 @@
 How the program in `jetson/` was tested, what was decided, what is still a guess. The documents to work with are README.md and
 `docs/`. Reports of earlier rounds (D50 base, dart v31 to v34, the vision worker) are in git history.
 
-It fits base firmware `base-3.0.4` and dart firmware `kedge-dart-v4.6`.
+It fits base firmware `base-3.0.7` and dart firmware `kedge-dart-v4.7`.
 
 On real hardware so far (11 to 13 Dec 2026): installed on the Orin Nano; the USB link to the bare base board, the WiFi link to
 the bare dart board and the video dongle work. No motor has moved and no real picture from the dart camera has been

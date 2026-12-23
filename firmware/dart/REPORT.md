@@ -1,10 +1,26 @@
-# Dart firmware report (kedge-dart-v4.6, dart v37, 22 Dec 2026)
+# Dart firmware report (kedge-dart-v4.7, dart v37, 23 Dec 2026)
 
 How it was tested, what was decided, what is still a guess. The documents to work with are README.md, WIRING.md,
 BENCH_TEST.md, API.md and FAILURE_MODES.md. Reports on older darts (v29 to v35) are in git history.
 
 On real hardware so far: v4.4 booted on the bare XIAO on 12 Dec 2026 and answered over its WiFi. No motor, sensor or battery
 has been driven by this firmware yet.
+
+## What is new in v4.7
+
+A second reader went through the whole program without knowing the first one's notes. What came out:
+
+- **The dart now says whether its arms stand on the printed stops** (`arms_on_stops`: yes, no, or not known). The dart holds
+  a hard pull only on the stops; before them the small gear of the arm motor would carry it. In the PC model some anchors in
+  firm soil ended at 27 to 32 deg without any warning. Now they always warn, and the launcher side pulls hard only on "yes".
+- **The leg has up to 20 s to lift the dart** (was 9 s). Below about 7.3 V nine seconds are too short, so a dart on its back
+  with a half empty battery would have given up. The arms also get longer when the battery is low.
+- **A sensor with an open wire no longer blocks the program.** The library kept writing for ever; the motor checks and the web
+  page stood still. It is now asked again every 2 s, at most three times each.
+- The web page greys out old data instead of showing it as if it were fresh.
+
+All tests pass on the PC, and both copies of the sketch compile for the XIAO ESP32-S3. Not tested on hardware. Known and left
+as it is: `/key?c=` looks only at the first letter of what it gets.
 
 ## What is new in v4.6
 

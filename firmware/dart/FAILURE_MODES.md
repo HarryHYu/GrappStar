@@ -15,13 +15,14 @@ A fault stays on (phase `FAULT`, everything off, disarmed) until `/stop`, `/auto
 | The wire pair to both drills is open | the drills alone in `drills finishing` | `NO_CURRENT` | as above. The pods are already down | logic |
 | **One** drill is dead or turns the wrong way | nothing: both share one wire pair and one reading | goes on; the anchor may end with `tail_up` | watch both screws before the first shot of the day (BENCH_TEST step 4): free current about half | no |
 | Pods wired the wrong way round | nothing (a stall at the wrong stop) | `ANCHORED`, warning `pods_time_limit` or `tail_up` | BENCH_TEST step 3 | logic |
-| Pods stuck while going down (stone, firm soil) | stall before 85 % of the swing | pushes in pulses while the drills cut; 5 s without progress ends the step with the warning `pods_time_limit` | look at the anchor before you pull | logic, fuzz, sim |
+| Pods stuck while going down (stone, firm soil) | stall before 85 % of the swing | pushes in pulses while the drills cut; 5 s without progress ends the step with the warning `pods_time_limit`; `arms_on_stops` is then false or null | pull gently: a hard pull loads the small gear of the arm motor, not the printed stops. Better: release and fire again | logic, fuzz, sim |
 | A pod slipped on its motor shaft in a hard landing (it hangs up to 16 deg low; the printed coupler's hole is worn on one side) | nothing at once; the way back up then takes longer than the way down did | goes on: the worn side only matters for folding. The count allows for it after the next release | hold `!` until the pods stop. If one stays low: print its coupler again (`coupler_L` / `coupler_R`, plate B) | logic, fuzz |
 | Screws do not bite: the tail stays in the air | tilt still over 5 deg when the drills are done | warning `tail_up` | release, damper or softer ground, gentle pull | logic, fuzz, sim |
-| Drills loaded over 67 % of their stall | drill pair read alone | stops there: `ANCHORED`, warning `depth_limited` (so they can still come out) | gentle pull test | logic, fuzz, sim |
+| Drills loaded over 67 % of their stall | drill pair read alone | stops there: `ANCHORED`, warning `depth_limited` (so they can still come out); `arms_on_stops` false when the arms were still on the way | gentle pull test | logic, fuzz, sim |
 | Drills stuck while unscrewing | stall | rocks them in and out up to 5 times, then fault `DRILL_JAM` | one more `/release`, then dig it out | logic, sim |
 | Pods held in the soil on the way up | stall before 60 % of the way back | pushes in pulses, 5 s without progress: fault `PODS_JAM` | if they are in fact folded: STOP, hold `!` until they stop by themselves | logic, fuzz |
 | Leg jammed | stall before 60 % of the way back | fault `KICK_JAM` | free it, then `@` until it stops | logic, sim |
+| Belly up with a low battery | the leg lifts slower (about 8 s at 8 V, 16 s at 6.6 V, calculated) | waits up to 20 s | charge soon | logic |
 | Leg slips and never arrives | 15 s | fault `KICK_TIMEOUT` | as above | logic |
 | Cannot be righted | tilt 20 deg or more after 6 moves | fault `NOT_UPRIGHT`, leg and pods folded | reel in, fire again | logic, fuzz |
 | All motors shorted or stalled at once | over 2000 mA for 10 ms | fault `OVERCURRENT` | plug out, look for a short | logic |
@@ -38,9 +39,9 @@ A fault stays on (phase `FAULT`, everything off, disarmed) until `/stop`, `/auto
 | INA219 VIN+ and VIN- swapped | negative current | treated as missing | swap the two | code |
 | INA219 with the wrong resistor (R010, R050) | nothing: all currents read too low, no motor ever "stalls" | nothing | read the marking (WIRING.md) | no |
 | BNO085 (tilt sensor) missing at power-on | no answer | `/arm` refused; the rest works; no righting; the drills always run the full 25 s | check wires 26, 28, 30, 32, power on again | sim |
-| BNO085 goes silent | 1 s without data | `imu_ok` false, asked again every 2 s. `/auto` waits up to 4 s for it, then anchors as the dart lies. An armed dart then cannot see its launch or landing | the Jetson does not fire while `imu_ok` is false; after a shot send `/auto` | logic, sim |
+| BNO085 goes silent, or a wire to it opens | 1 s without data | `imu_ok` false, asked again every 2 s (at most 3 tries each time, so the motor checks go on). `/auto` waits up to 4 s for it, then anchors as the dart lies. An armed dart then cannot see its launch or landing | the Jetson does not fire while `imu_ok` is false; after a shot send `/auto` | logic, sim |
 | BNO085 axes set wrong | nothing | may try to right a dart that lies well | BENCH_TEST steps 2 and 7 | no |
-| Sensor bus stuck | both sensors silent for 1 s | clocks the bus free and restarts it, at most every 3 s | if it stays: plug out, a wire is shorted | code |
+| Sensor bus stuck | both sensors silent for 1 s | clocks the bus free and restarts it, at most every 3 s. The page and STOP go on working | if it stays: plug out, a wire is shorted | code |
 
 ## Power
 
@@ -48,7 +49,7 @@ A fault stays on (phase `FAULT`, everything off, disarmed) until `/stop`, `/auto
 |---|---|---|---|---|
 | Battery low at rest | under 6.8 V `low`, under 6.4 V `critical` | critical: `/auto` refused, video off; `/release` always works | charge | logic, sim |
 | Battery sags under load, or the motor supply wire is off | rail under 5.6 V for 0.5 s while a motor runs | fault `LOW_RAIL` | charge, check wires 8 to 11 | logic, sim |
-| Short power cut (plug or cell contact bounces at the impact) | the reason for the restart | starts with all motors off; `BROWNOUT` or phase `IDLE` with a small `t_ms`; arm, step and flight log are lost | the Jetson treats this after a shot as "landed" and sends `/auto`. The big capacitor bridges short cuts (wires 47, 48) | sim, plug itself no |
+| Short power cut (plug or cell contact bounces at the impact) | the reason for the restart | starts with all motors off; `BROWNOUT` or phase `IDLE` with a small `t_ms`; arm, step and flight log are lost, `arms_on_stops` is null | the Jetson treats this after a shot as "landed" and sends `/auto`. The big capacitor bridges short cuts (wires 47, 48) | sim, plug itself no |
 | Protection board of the cells cuts off | nothing | everything goes dark, the worm gears hold | charge | no |
 | 5 V supply set too high | nothing | can destroy the XIAO, camera and transmitter | set 5.04 V before connecting anything | no |
 

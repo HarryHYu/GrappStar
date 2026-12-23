@@ -6,7 +6,7 @@ the wiper motor, the launch train with its lost motion and two one-way clutches,
 line and the dart, the three contacts, the battery, fault injection), ticks both every 5 ms in real time (or faster) and speaks the C1 JSON-lines
 protocol exactly like the USB port: one JSON object per line, replies, telemetry, events.
 
-It builds against the base-3.x firmware (`base/spec/D51.md` v3.0).
+It builds against the base-3.x firmware (`base/spec/D51.md`).
 
 ## Build
 

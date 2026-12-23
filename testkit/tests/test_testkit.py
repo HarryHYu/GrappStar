@@ -117,7 +117,7 @@ def test_model_numbers_still_stand_in_the_project():
     if not os.path.exists(p):
         pytest.skip("no physics file here")
     d = json.load(open(p, encoding="utf-8"))
-    assert [round(d[k]["at_34"]["v_muzzle"] if k else d["at_34"]["v_muzzle"], 2) for k in ("one_spring", "two_springs", "")] == [3.85, 6.07, 7.28]
+    assert [round(d[k]["at_34"]["v_muzzle"] if k else d["at_34"]["v_muzzle"], 2) for k in ("one_spring", "two_springs", "")] == [A.MODEL["speed"][n] for n in (1, 2, 3)]
     assert "16.6" in open(os.path.join(A.ROOT, "base", "spec", "D51.md"), encoding="utf-8").read()
 
 
@@ -401,6 +401,36 @@ def test_templates_page_and_schema_are_the_same():
     page = read("enter.html")
     assert json.dumps(SC, ensure_ascii=False, separators=(",", ":")) in page or all(f'"{c["name"]}"' in page for t in SC["tests"] for c in t["columns"])
     assert not re.search(r"(src|href)\s*=\s*[\"']?https?:|fetch\(|XMLHttp|@import", page)                      # really offline
+
+
+def test_the_page_is_built_from_its_sources():
+    sys.path.insert(0, os.path.join(KIT, "tools"))
+    import make_sheets as S
+    page = read("enter.html")
+    assert S.enter_html(SC) == page, "run tools/make_sheets.py"
+    assert page.index("<title>") < page.index('name="claude:search"') < page.index("<style>")
+    P = S.predictions()                                                            # what the page promises is what analyse.py promises
+    for k in ("pull_n", "stick_n", "speed", "range_rope", "range_free"):
+        assert P["MODEL"][k] == A.MODEL[k]
+
+
+def test_sums_of_the_page():
+    from shutil import which
+    if not which("node"):
+        pytest.skip("node is missing")
+    r = subprocess.run(["node", os.path.join(HERE, "enter_sums_test.js")], capture_output=True, text=True, env=dict(os.environ, PYTHON=sys.executable))
+    assert r.returncode == 0, r.stderr[-1500:]
+
+
+def test_check_code_names_a_changed_file(tmp_path):
+    rows = {"T9": [dict(date="2000-01-01", soil_no="1", soil_kind="bed_dug", stick_mm="20", deep_mm="100", limit_kg="20", nr=str(i), peak_kg="1." + str(i), stopped_by="moved", left_out="no", changed="", note="MADE UP", row_id=str(i)) for i in range(1, 4)]}
+    d = dict(kit="grappstar_testkit", check=A.check_code(rows), rows=rows)
+    put(tmp_path, "a.json", json.dumps(d))
+    assert not [n for n in A.analyse(str(tmp_path))[2] if "check code" in n]
+    rows["T9"][1].update(peak_kg="1.9", changed="2000-01-02 10:00 peak_kg was 1.2")
+    put(tmp_path, "a.json", json.dumps(d))
+    notes = A.analyse(str(tmp_path))[2]
+    assert [n for n in notes if "check code" in n] and [n for n in notes if "put right after it was saved, 2000-01-02 10:00 peak_kg was 1.2" in n]
 
 
 def test_committed_made_up_files_are_marked_and_fresh(made):

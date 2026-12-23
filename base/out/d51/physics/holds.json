@@ -92,12 +92,12 @@
    "case": "512 N stop",
    "what": "square lugs between rails and side plates (side pressure)",
    "load": "128 N each",
-   "value": 2.2,
+   "value": 3.4,
    "unit": "MPa",
    "allowed": 35.0,
-   "sf": 16.1,
+   "sf": 10.2,
    "plate": "4b",
-   "sf_low": 9.0,
+   "sf_low": 5.7,
    "need": 1.5
   },
   {

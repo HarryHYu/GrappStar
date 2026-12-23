@@ -4,8 +4,8 @@
    "file": "1_launcher_by_hand_PLA_1_of_7_with_brim.3mf",
    "material": "PLA",
    "brim": true,
-   "time_h": 11.55,
-   "grams": 377.3,
+   "time_h": 11.52,
+   "grams": 376.7,
    "parts": [
     "hand_crank",
     "launch_drive_gear",
@@ -58,8 +58,8 @@
    "file": "1_launcher_by_hand_PLA_5_of_7_with_brim.3mf",
    "material": "PLA",
    "brim": true,
-   "time_h": 15.52,
-   "grams": 567.5,
+   "time_h": 15.51,
+   "grams": 567.2,
    "parts": [
     "frame_deck_2",
     "launch_carriage_yoke",
@@ -84,8 +84,8 @@
    "file": "1_launcher_by_hand_PLA_7_of_7_with_brim.3mf",
    "material": "PLA",
    "brim": true,
-   "time_h": 13.05,
-   "grams": 520.0,
+   "time_h": 13.04,
+   "grams": 519.8,
    "parts": [
     "dummy_dart",
     "launch_rail_rear",
@@ -188,7 +188,7 @@
    "material": "PPA-CF",
    "brim": true,
    "time_h": 20.91,
-   "grams": 496.4,
+   "grams": 496.5,
    "parts": [
     "drum_shaft",
     "launch_carriage",

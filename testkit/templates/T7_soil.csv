@@ -1,1 +1,1 @@
-date,place,soil_no,soil_kind,nr,weather,jar_total_mm,jar_sand_mm,jar_silt_mm,tin_ml,tin_g,wet_g,dry_g,rod_mm,rod_g,drop_cm,rod1_mm,rod2_mm,rod3_mm,rod4_mm,rod5_mm,thumb,ribbon_mm,film,note,left_out,why_left_out,odd_ok,row_id
+date,place,soil_no,soil_kind,nr,weather,jar_total_mm,jar_sand_mm,jar_silt_mm,tin_ml,tin_g,wet_g,dry_g,rod_mm,rod_g,drop_cm,rod1_mm,rod2_mm,rod3_mm,rod4_mm,rod5_mm,thumb,ribbon_mm,film,note,left_out,why_left_out,odd_ok,row_id,who,entered,asked,changed

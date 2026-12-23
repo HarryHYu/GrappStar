@@ -1,3 +1,3 @@
-date,place,soil_no,soil_kind,nr,weather,jar_total_mm,jar_sand_mm,jar_silt_mm,tin_ml,tin_g,wet_g,dry_g,rod_mm,rod_g,drop_cm,rod1_mm,rod2_mm,rod3_mm,rod4_mm,rod5_mm,thumb,ribbon_mm,film,note,left_out,why_left_out,odd_ok,row_id
-2000-01-01,MADE UP,1,loam_settled,1,dry for 2 days,80,28,66,398,52,689,592,8,620,50,95,90,83,79,90,thumb_easy,30,,MADE UP,no,,,
-2000-01-01,MADE UP,2,sand_dry,2,dry for 2 days,80,76,79,410,52,702,692,8,620,50,65,48,58,60,64,loose,0,,MADE UP,no,,,
+date,place,soil_no,soil_kind,nr,weather,jar_total_mm,jar_sand_mm,jar_silt_mm,tin_ml,tin_g,wet_g,dry_g,rod_mm,rod_g,drop_cm,rod1_mm,rod2_mm,rod3_mm,rod4_mm,rod5_mm,thumb,ribbon_mm,film,note,left_out,why_left_out,odd_ok,row_id,who,entered,asked,changed
+2000-01-01,MADE UP,1,loam_settled,1,dry for 2 days,80,28,66,398,52,689,592,8,620,50,95,90,83,79,90,thumb_easy,30,,MADE UP,no,,,,,,,
+2000-01-01,MADE UP,2,sand_dry,2,dry for 2 days,80,76,79,410,52,702,692,8,620,50,65,48,58,60,64,loose,0,,MADE UP,no,,,,,,,

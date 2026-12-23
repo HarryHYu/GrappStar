@@ -1,7 +1,7 @@
 // The launcher's gears in side view. Outlines, tooth counts and angles are the real ones, only the speed is not:
 // the real draw takes about a minute and stops after each of its 24 steps to wind up loose rope.
 import L from './shapes-launcher.js';
-import { $, $$, calm, clamp, mix, smooth, whileSeen } from './site.js';
+import { $, $$, calm, clamp, dartSVG, mix, smooth, whileSeen } from './site.js';
 
 const DEG = Math.PI / 180;
 const DRAW = 424.8, LET = 431.9, TURN = 40 / 26 * 360;      // degrees of the small drive gear: full draw, the last tooth lets go, one turn of the big gear
@@ -13,28 +13,34 @@ const path = (k, a) => `<path d="${L[k]}" fill-rule="evenodd" ${a}/>`;
 
 export function mechanism(root) {
   const svg = $('svg', root), say = $('.say', root), buttons = $$('button[data-m]', root), c = L.c;
-  const cr = (k, r) => `<circle cx="${c[k][0]}" cy="${c[k][1]}" r="${r}" fill="#141210"/>`;
+  const along = (a, u) => [a * .82904 + u * -.55919, a * -.55919 - u * .82904];         // way along the rail and height over it, to the drawing
+  const P = (a, u) => along(a, u).map(v => v.toFixed(1)).join(' ');
   const wheel = (k, col) => g(k, c[k] || c.big, path(k, `fill="${col}"`) + '<circle r="4.5" fill="#141210"/>');
-  svg.innerHTML = `
-    ${path('deck', 'fill="#3a322c"')}${path('side', 'fill="none" stroke="#6b5e52" stroke-width="1.6"')}
-    ${path('stand', 'fill="#26211d" stroke="#4e443b"')}${path('rail', 'fill="#2b2521" stroke="#6b5e52"')}
-    <g data-g="sled">${path('sled', 'fill="#57493d"')}${path('yoke', 'fill="#6d5c4d"')}</g>
+  // the colours of the printed parts, the black ones a little lighter so that they show on black
+  const BLUE = '#1f6be0', GREY = '#8d9297', BLACK = '#41454c', line = 'stroke="#868c95" stroke-width="1"';
+  const dark = (k, id = k) => g(id, c[k] || c.big, path(k, `fill="${BLACK}" ${line}`) + '<circle r="4.5" fill="#141210"/>');
+  // the 13 missing teeth: a piece of a ring on the layer that touches the sled
+  const arc = (r, a) => `${(r * Math.cos(a * DEG)).toFixed(2)} ${(r * Math.sin(a * DEG)).toFixed(2)}`, gap = `<path data-gap d="M${arc(47.4, 144.5)}L${arc(53, 144.5)}A53 53 0 0 1 ${arc(53, 257)}L${arc(47.4, 257)}A47.4 47.4 0 0 0 ${arc(47.4, 144.5)}Z" fill="#ff6a1f"/>`;
+  svg.innerHTML = `<defs><linearGradient id="away" gradientUnits="userSpaceOnUse" x1="250" x2="352" y1="0" y2="0"><stop stop-color="#ff5a1f"/><stop offset="1" stop-color="#ff5a1f" stop-opacity="0"/></linearGradient></defs>
+    ${path('deck', `fill="${GREY}"`)}${path('side', `fill="${BLUE}" fill-opacity=".13" stroke="${BLUE}" stroke-width="1.6"`)}
+    ${path('stand', 'fill="#5d6166"')}${path('rail', 'fill="#6c7176" stroke="#a3a7ab" stroke-width="1"')}
+    ${path('gearbox', 'fill="#b9bdc2"')}${path('bumper', 'fill="#f56b13"')}
+    <g data-g="sled">${path('sled', `fill="${BLACK}" ${line}`)}${path('yoke', `fill="#2f3237" ${line}`)}</g>
     <path data-g="rope" fill="none" stroke="var(--rope)" stroke-width="3" stroke-linejoin="round"/>
-    <g data-g="dart">${path('dart', 'fill="#f0e2cd"')}</g>
+    <g data-g="dart"><g transform="translate(${P(234, 87)}) rotate(-34) scale(-1 1)">${dartSVG({ arm: 0, body: '#3a3e45', skin: '#5a6068', drill: '#ff6a2c', nose: '#ff6a2c', legc: '#6b717a', armc: '#3c4047' })}</g></g>
     <path data-g="spring" fill="none" stroke="#d9d2c6" stroke-width="2.6" stroke-linejoin="round"/>
     <circle cx="${c.launch_pin_gate_r[0]}" cy="${c.launch_pin_gate_r[1]}" r="6" fill="#d9d2c6"/>
-    <g class="t-launch">${g('big_full', c.big, path('big_full', 'fill="#7f7266"'))}${g('big_sector', c.big, path('big_sector', 'fill="#e6d8c3"') + '<circle r="5" fill="#141210"/>')}</g>
-    <g class="t-winch">${wheel('i1', '#b9693c')}${wheel('i2', '#b9693c')}${wheel('i3', '#b9693c')}${wheel('drum', '#8f5230')}${g('wgear', c.wgear, path('wgear', 'fill="#d98a58"'))}</g>
-    <g class="t-motor">${wheel('main', '#b08d3c')}${wheel('pinion', '#f0d489')}</g>
-    <g class="t-launch">${wheel('drive', '#e6d8c3')}</g>`;
+    <g class="t-launch">${g('big_full', c.big, path('big_full', 'fill="#292c31" stroke="#6b717a" stroke-width="1"'))}${g('big_sector', c.big, gap + path('big_sector', `fill="${BLACK}" ${line}`) + '<circle r="5" fill="#141210"/>')}</g>
+    <g class="t-winch">${wheel('i1', BLUE)}${wheel('i2', BLUE)}${wheel('i3', BLUE)}${dark('drum')}<circle cx="${c.drum[0]}" cy="${c.drum[1]}" r="${RD}" fill="none" stroke="#ff5a1f" stroke-width="4"/>${dark('wgear')}</g>
+    <g class="t-motor">${wheel('main', '#2f7bf0')}${dark('pinion')}</g>
+    <g class="t-launch">${dark('drive')}</g>`;
   const el = {};
   $$('[data-g]', svg).forEach(e => { el[e.dataset.g] = e; });
+  const hole = $('[data-gap]', svg);
   const turn = (id, deg) => el[id].firstElementChild.setAttribute('transform', `rotate(${deg.toFixed(2)})`);
 
   // the state. main: motor side; play: 0 to 36; drive: the draw; sled in mm drawn; out: way of the dart along the rail, null = lying in the launcher
   const s = { mode: 'stop', main: 0, play: 0, drive: 0, sled: 0, winch: 0, drum: 0, out: null, shot: 0, far: false };
-  const along = (a, u) => [a * .82904 + u * -.55919, a * -.55919 - u * .82904];
-  const P = (a, u) => along(a, u).map(v => v.toFixed(1)).join(' ');
 
   const draw = () => {
     turn('pinion', -s.main * 44 / 16); turn('main', s.main); turn('drive', s.drive);
@@ -51,6 +57,9 @@ export function mechanism(root) {
     const a0 = 63.25 - s.sled, a1 = 252.15, n = 26, q = [];
     for (let i = 0; i <= n; i++) q.push(P(mix(a0 + 12, a1 - 12, i / n), 74 + (i % 2 ? 7 : -7)));
     el.spring.setAttribute('d', `M${P(a0, 74)}L${q.join('L')}L${P(a1, 74)}`);
+    el.rope.setAttribute('stroke', s.far ? 'url(#away)' : 'var(--rope)');         // it fades before it reaches the words beside the picture
+    const now = s.drive % TURN;
+    hole.style.opacity = s.shot ? 1 : (.3 + .7 * smooth(now, DRAW - 150, DRAW - 20) * (1 - smooth(now, LET, LET + 60))).toFixed(2);
     svg.dataset.on = s.mode;
   };
 

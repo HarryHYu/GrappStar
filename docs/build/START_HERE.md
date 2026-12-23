@@ -94,6 +94,7 @@ All the base's guesses: `base/spec/ASSUMPTIONS.md`. All the dart's: the end of `
 | Launcher: the clean set of print files and the two building sheets | `base/print_sets` |
 | Launcher: the same in 24 small files, one folder for each stage; a picture of every file: `WHAT_IS_IN_EACH_FILE.pdf` | `base/stages` |
 | Wiring, with every wire's length and a picture of the pads | `docs/build/ELECTRONICS_BUILD.pdf` |
+| **Building it step by step in 3D**, dart and launcher, 69 steps, made for the phone next to you on the table | https://claude.ai/artifact/MuPtm1Wj6R8qgop6avRWrA |
 | Dart in 3D: turn it, take it apart, cut it open | https://claude.ai/artifact/Sqt8tF67veTYfxQjUFTZ5f |
 | The whole mission as a film: load, fire, land, dig in, pull, come home | https://claude.ai/artifact/1ViGrPqAX8p8bqLS6EPbs1 |
 | How the launcher works, seven small moving models | https://claude.ai/artifact/4FS4cuki8LGmEv3vkZhPgt |

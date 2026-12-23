@@ -51,7 +51,7 @@ def test_launcher_screws_and_inserts(data):
 def test_dart_list(data):
     ch = next(c for c in data["ch"] if c["id"] == "dart")
     assert (need(ch, "screws M3 x 8"), need(ch, "brass inserts")) == (5, 7)
-    assert kinds(new(ch)) == (5, 7)
+    assert kinds(new(ch)) == (5, 5)                # the other two sit unseen on the drill motors' threads (step "The drills, on the table")
 
 
 def test_steps_are_complete(data):

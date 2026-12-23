@@ -4400,6 +4400,11 @@ const CHAPTERS = [
 ];
 const GZ = -173, V = (x, y, z) => new Vector3(x, y, z);
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), lerp = (a, b, k) => a + (b - a) * k;
+// Where the sun stands: on the side of the camera wherever a machine is shown, low behind the dart where it lies on the ground.
+// [until, turn round (0 = along the flight, 90 = towards the camera's side), height], degrees. It jumps only at hard cuts; between the first two shots it wanders with the camera.
+const SUN = { left: [149, 25.7, 0], front: [19.5, 25, 0], back: [-50.2, 21, 1] };                                   // the third: 1 = a warm sun behind things, 0 = a clearer one before them
+const SKY = [[.95, 'left'], [5, 'front'], [7, 'back'], [7.42, 'left'], [8.24, 'front'], [9, 'front']];
+const sunDir = ([az, el]) => { const a = az * Math.PI / 180, e = el * Math.PI / 180; return new Vector3(Math.cos(a) * Math.cos(e), Math.sin(e), Math.sin(a) * Math.cos(e)); };
 const ss = (a, b, x) => { x = clamp((x - a) / (b - a)); return x * x * (3 - 2 * x); };
 const s5 = (a, b, x) => { x = clamp((x - a) / (b - a)); return x * x * x * (x * (6 * x - 15) + 10); };
 // straight pieces with rounded corners: [[u, value], ...]
@@ -4415,7 +4420,6 @@ function course(k, u) {
 class Film {
   constructor(stage) {
     this.stage = stage; const R = this.R = stage.rig, e = this.ev = stage.data.head.events;
-    this.sun = V(.60, .36, -.72).normalize();
     this.seat = { p: V(), q: new Quaternion() }; R.dartAt(0, this.seat.p, this.seat.q);
     this.fwd = V(-1, 0, 0).applyQuaternion(this.seat.q);
     const land = { p: V(), q: new Quaternion() }; R.dartAt(e.deploy0, land.p, land.q); this.rest = land;
@@ -4482,8 +4486,7 @@ class Film {
   cut() {
     const r = this.restC, h = this.toW(this.hit.p);
     return [
-      { a: 0, b: 5.0, see: [[0, 'D', .92], [.70, 'D', .88], [1.05, 'D', .68], [1.25, 'DA', 1.05], [1.45, 'A', 1.2], [1.62, 'DR', 1], [1.90, 'D', .54], [2.14, 'D', .54], [2.42, 'A', 1.22], [2.84, 'A', 1.22], [3.05, 'GD', .95], [3.40, 'GD', .95], [3.60, 'GDR', .95],
-        [3.80, 'DR', .95], [4.02, 'D', .72], [4.35, 'D', .74], [4.70, 'D', .62], [5.00, 'D', .62]], k: [
+      { a: 0, b: 3.92, see: [[0, 'D', .92], [.70, 'D', .88], [1.05, 'D', .68], [1.25, 'DA', 1.05], [1.45, 'A', 1.2], [1.62, 'DR', 1], [1.90, 'D', .54], [2.14, 'D', .54], [2.42, 'A', 1.22], [2.84, 'A', 1.22], [3.05, 'GD', .95], [3.40, 'GD', .95], [3.60, 'GDR', .95], [3.80, 'DR', .95], [3.92, 'DR', .95]], k: [
         { s: 0.00, d: [.110, .038, .290], l: [.002, -.004, 0], fov: 27, blur: .011 },
         { s: 0.45, d: [-.080, .028, .300], l: [.004, 0, 0], fov: 27, blur: .011 },
         { s: 0.85, d: [-.150, .065, .370], l: [0, .0, 0], fov: 30, blur: .008 },
@@ -4497,6 +4500,10 @@ class Film {
         { s: 3.40, b: [.12, .26, .36], bl: [.085, .240, -.14], fov: 30, blur: .006 },
         { s: 3.60, b: [.42, .40, .46], bl: [.17, .34, -.14], fov: 36, blur: .004 },
         { s: 3.80, b: [.56, .47, .52], bl: [.36, .45, -.14], fov: 38, blur: .004 },
+        { s: 3.92, b: [.58, .48, .54], bl: [.40, .47, -.14], fov: 39, blur: .004 },
+      ] },
+      { a: 3.92, b: 5.0, see: [[3.92, 'D', .72], [4.35, 'D', .74], [4.70, 'D', .62], [5.00, 'D', .62]], k: [
+        { s: 3.92, d: [-.10, -.02, .48], l: [.06, .025, 0], fov: 36, blur: .006 },
         { s: 4.05, d: [-.06, -.02, .46], l: [.05, .025, 0], fov: 36, blur: .006 },
         { s: 4.35, d: [.06, -.075, .40], l: [-.01, .010, 0], fov: 36, blur: .007 },
         { s: 4.70, d: [.22, -.09, .58], l: [-.13, .0, 0], fov: 40, blur: .004 },
@@ -4538,9 +4545,14 @@ class Film {
     ];
   }
 
+  sunAt(s) {
+    const i = SKY.findIndex(q => s < q[0]), a = SUN[SKY[i < 0 ? SKY.length - 1 : i][1]]; if (s < .95 || s > 1.25) return sunDir(a);
+    const k = ss(.95, 1.25, s), l = SUN.left; return sunDir([lerp(l[0], SUN.front[0], k), lerp(l[1], SUN.front[1], k)]);
+  }
+  low(s) { const q = SKY.find(q => s < q[0]) || SKY[SKY.length - 1]; return SUN[q[1]][2]; }
   at(s, stage) {
     s = clamp(s, 0, 8.9999); const c = Math.floor(s), u = s - c, e = this.ev, R = this.R, clock = stage.stilling || stage.reduced ? 0 : stage.clock;
-    const f = { s, sun: this.sun, exposure: 1.32, fx: {}, dust: 0, dustL: .03, fade: 1, labels: [], gone: {}, cam: {} };
+    const f = { s, sun: this.sunAt(s), sunCol: this.low(s) ? null : [3.55, 2.72, 1.92], exposure: this.low(s) ? 1.32 : 1.08, bloom: this.low(s) ? .05 : .034, key: this.low(s) ? null : [-.62, .70, .45, .30], fx: {}, dust: 0, dustL: .03, fade: 1, labels: [], gone: {}, cam: {} };
     const t = f.t = this.T[c](u), pose = { t };
     if (c === 2) pose.smooth = 1.9 * ss(.02, .15, u) * (1 - ss(.80, .95, u));
     // ---- the dart before the film starts: it floats in the evening light, then slides into the half pipe
@@ -4554,13 +4566,13 @@ class Film {
     R.pose(pose);
     if (s < 2) f.rope = this.slack(stage, s);
     // ---- the open side for the look at the gears
-    if (s > 2.24 && s < 3.80) f.open = ss(2.24, 2.52, s) * (1 - ss(3.62, 3.80, s));
-    if (s > 2.82 && s < 3.80) f.side = ss(2.82, 3.02, s) * (1 - ss(3.62, 3.80, s));                                                  // the motor side goes too: nothing stands before the gear with the gap
+    if (s > 2.24 && s < 3.92) f.open = ss(2.24, 2.52, s);                                                                           // shut again behind the hard cut to the flight, when nobody sees it
+    if (s > 2.78 && s < 3.92) f.side = ss(2.78, 3.0, s);                                                  // the motor side goes too: nothing stands before the gear with the gap
     if (s > 2.3 && s < 3.6) f.small = 'dart';
     if (c === 4) { const v = ss(.02, .22, u) * (1 - ss(.80, .98, u)); f.pan = [.085 * v, .012 * v]; }
     if (c === 8 && u > .24 && u < .5) f.pan = [.018, 0];
-    if (c === 0 || s < 1.2) { const w = Math.sin(clock * .42 + u * 4.2 - 1.2), k = 1 - ss(.95, 1.2, s); f.key = [-.62 * (1 - k) + 1.25 * w * k, .70 - .12 * k, .45 - .1 * k * w * w, .95 + .55 * k]; }                    // a light that runs along the dart
-    if (s > 4.8) { const k = ss(4.8, 5.02, s) * (1 - ss(7.0, 7.02, s)) + ss(7.40, 7.42, s) * (1 - ss(8.2, 8.3, s)); f.key = [lerp(-.62, -.50, k), lerp(.70, .62, k), lerp(.45, .72, k), lerp(.95, 2.3, k)]; f.keyCol = [lerp(.92, 1.08, k), lerp(.98, 1, k), lerp(1.08, .92, k)]; }  // the sun stands behind the dart: a white board in front throws light back
+    if (c === 0 || s < 1.2) { const w = Math.sin(clock * .42 + u * 4.2 - 1.2), k = 1 - ss(.95, 1.2, s); f.key = [-.62 * (1 - k) + 1.25 * w * k, .70 - .12 * k, .45 - .1 * k * w * w, .30 + .45 * k]; }                    // a light that runs along the dart
+    if (s >= 5 && s < 7) { const k = 1; f.key = [lerp(-.62, -.50, k), lerp(.70, .62, k), lerp(.45, .72, k), lerp(.95, 2.3, k)]; f.keyCol = [lerp(.92, 1.08, k), lerp(.98, 1, k), lerp(1.08, .92, k)]; }  // the sun stands behind the dart: a white board in front throws light back
     this.camera(f, s);
     // ---- what happens on the ground
     const h = this.toW(this.hit.p), r = this.restC;
@@ -4702,7 +4714,7 @@ float ign(vec2 p){ return fract(52.9829189*fract(dot(p, vec2(.06711056,.00583715
 
 const LIGHT = /* glsl */`
 #define PI 3.14159265
-uniform samplerCube uEnv; uniform float uEnvLod, uEnvGain;
+uniform samplerCube uEnv; uniform float uEnvLod, uEnvGain; uniform vec2 uEnvTurn;
 uniform vec3 uSunDir, uSunCol;
 uniform sampler2D uShadow; uniform mat4 uShadowM; uniform vec4 uShadowP;   // x texel, y half angle of the sun in shadow units, z bias, w on
 uniform float uPhase, uShadowTaps; uniform vec3 uKeyDir, uKeyCol;
@@ -4731,7 +4743,7 @@ float D_GGX(float nh, float a){ float a2 = a*a, d = nh*nh*(a2-1.)+1.; return a2/
 float V_SM(float nl, float nv, float a){ float a2 = a*a; return .5/(nl*sqrt(nv*nv*(1.-a2)+a2)+nv*sqrt(nl*nl*(1.-a2)+a2)+1e-5); }
 vec3 F_S(vec3 f0, float vh){ return f0+(clamp(f0.g*28., 0., 1.)-f0)*pow(1.-vh, 5.); }                      // matt soil and grass have next to no shine even at a flat angle
 vec2 dfg(float nv, float r){ vec4 x = r*vec4(-1.,-.0275,-.572,.022)+vec4(1.,.0425,1.04,-.04); float a = min(x.x*x.x, exp2(-9.28*nv))*x.x+x.y; return vec2(-1.04,1.04)*a+x.zw; }
-vec3 envAt(vec3 d, float rough){ float r = clamp(rough, 0., 1.); return textureLod(uEnv, vec3(d.x, d.y, d.z), uEnvLod*r*(2.-r)).rgb*uEnvGain; }
+vec3 envAt(vec3 d, float rough){ float r = clamp(rough, 0., 1.); return textureLod(uEnv, vec3(d.x*uEnvTurn.x-d.z*uEnvTurn.y, d.y, d.x*uEnvTurn.y+d.z*uEnvTurn.x), uEnvLod*r*(2.-r)).rgb*uEnvGain; }       // one baked sky, turned to where the sun of the shot stands
 
 // p, n, v in metres of the world; ao how open the place is; bent where the light comes from
 vec3 shade(vec3 p, vec3 n, vec3 ng, vec3 v, vec3 alb, float rough, float metal, vec3 f0d, float ao, vec3 bent, float vis, float wrap){
@@ -5174,6 +5186,7 @@ void main(){ vec3 d = normalize(vD); vec3 c = skyAt(d);
 ${disc ? 'if (uStudio < .5) { float s = dot(d, uSunDir); float q = 1.-s; c += vec3(1.,.74,.48)*(15.*exp(-q*15000.)+.95*exp(-q*1300.)+.30*exp(-q*130.)); } else c = mix(vec3(.020,.022,.026), vec3(.05,.055,.064), smoothstep(-.1,.5,d.y+.12*(d.x*uSunDir.x)))*.55;' : ''}
 o = vec4(c, 1.); }`;
 
+const BAKED = new Vector3(.60, .40, -.72).normalize();
 class Sky {
   constructor(renderer, shared) {
     this.r = renderer; this.shared = shared;
@@ -5185,14 +5198,16 @@ class Sky {
   bake(theme) {
     if (!this.env[theme]) {
       const p = new PMREMGenerator(this.r);
-      this.srcMat.uniforms.uStudio.value = theme === 'studio' ? 1 : 0;
+      this.srcMat.uniforms.uStudio.value = theme === 'studio' ? 1 : 0; this.at = Math.atan2(BAKED.z, BAKED.x); const now = this.shared.uSunDir.value.clone(); this.shared.uSunDir.value.copy(BAKED);
       this.env[theme] = p.fromScene(this.src, 0, .1, 100, { size: 256 });
-      p.dispose();
+      p.dispose(); this.shared.uSunDir.value.copy(now);
     }
     this.dome.material.uniforms.uStudio.value = theme === 'studio' ? 1 : 0;
     this.shared.uEnv.value = this.env[theme].texture;
     this.shared.uEnvLod.value = Math.log2(this.env[theme].width / 8);
   }
+  // the sun of a shot: the baked light turns with it, so every shot has its own sky for the price of one
+  turn(sun) { const a = this.dome.material.uniforms.uStudio.value ? 0 : this.at - Math.atan2(sun.z, sun.x); this.shared.uEnvTurn.value.set(Math.cos(a), Math.sin(a)); }
   dispose() { for (const e of Object.values(this.env)) e.dispose(); this.dome.geometry.dispose(); this.dome.material.dispose(); this.srcMat.dispose(); }
 }
 Object.assign(__out, { SKY, Sky });
@@ -5247,13 +5262,13 @@ precision highp float; precision highp sampler2D; precision highp sampler3D;
 centroid in vec3 vW, vRest, vObj; centroid in vec3 vN, vNo; flat in vec3 vPd, vPdW, vRdW, vRd; flat in vec4 vCol, vSur, vEx; centroid in float vA;
 layout(location=0) out vec4 outC;
 uniform sampler3D uField; uniform vec3 uFLo, uFSize; uniform float uFOn, uExp; uniform mat4 uRoot;
-uniform float uDust; uniform vec3 uDustCol; uniform vec4 uClip; uniform float uFine, uCutY; uniform vec2 uCutK;
+uniform float uDust; uniform vec3 uDustCol; uniform vec4 uClip; uniform float uFine; uniform vec2 uCutK;
 ${NOISE}${LIGHT}${FOG}
 void main(){
   if (dot(vW, uClip.xyz) > uClip.w) discard;
   if (vEx.z > 0. && vEx.z*1.02 > ign(gl_FragCoord.xy)) discard;                 // a part that fades out of the way
   vec3 v = normalize(cameraPosition-vW), ng = normalize(vN), n = ng, alb = vCol.rgb;
-  float burn = 0.; float K = vSur.w > 1.5 ? uCutK.y : uCutK.x; if (vSur.w > .5 && vObj.y < uCutY && K > 0.) { float e = K*1.2-.1-(vObj.x+265.)/510.-.10*(vn2(vObj.xz*.09)-.5); if (e > 0.) discard; burn = smoothstep(-.022, 0., e); }          // the near half burns away from the back to the front
+  if (vSur.w > .5 && vObj.y < (vSur.w > 1.5 ? uCutK.y : uCutK.x)) discard;                 // a straight cut that moves in from the side: what lies before it is gone, the open insides show the face of the cut
   if (!gl_FrontFacing) {                                                         // inside of a part that is cut open: the face of the cut
     if (vSur.w < .5) discard; vec3 cn = normalize(mat3(uRoot)*vec3(0.,-1.,0.)); float hatch = smoothstep(.40,.55, abs(fract((vObj.x+vObj.z)*.22)-.5)*2.);
     vec3 cc = mix(vec3(.70,.13,.015), vec3(.86,.24,.04), hatch)*.9; outC = vec4(haze(cc*(envAt(cn, 1.)*.9+uSunCol*.10)+cc*.05, vW), 1.); return; }
@@ -5324,7 +5339,7 @@ void main(){
   // ---- one part lit up, the others dim
   float fr = pow(1.-clamp(dot(ng, v), 0., 1.), 2.5);
   c = mix(c*vEx.y, c, 0.)+vEx.x*(vec3(1.,.42,.08)*(.10+1.1*fr));
-  outC = vec4(haze(c, vW)+burn*vec3(3.2,1.15,.22), 1.);
+  outC = vec4(haze(c, vW), 1.);
 }`;
 
 function solidMaterial(shared, own) {
@@ -5333,11 +5348,11 @@ function solidMaterial(shared, own) {
 }
 
 const DEPTH_VERT = PART_VERT + /* glsl */`
-out vec3 vY; uniform float uCutY; uniform vec2 uCutK;
+out float vY; uniform vec2 uCutK;
 void main(){ vec4 a = cell(0), b = cell(1), c = cell(2); vec4 r = vec4(position*uQ.w+uQ.xyz, 1.); vec3 o = vec3(dot(a, r), dot(b, r), dot(c, r));
-  vY = vec3(cell(4).w > .5 ? o.y-uCutY : 1., (o.x+265.)/510., cell(4).w > 1.5 ? uCutK.y : uCutK.x); if (cell(6).z > .5) { gl_Position = vec4(0., 0., 2., 1.); return; } gl_Position = projectionMatrix*viewMatrix*uRoot*vec4(o, 1.); }`;
+  vY = cell(4).w > .5 ? o.y-(cell(4).w > 1.5 ? uCutK.y : uCutK.x) : 1.; if (cell(6).z > .5) { gl_Position = vec4(0., 0., 2., 1.); return; } gl_Position = projectionMatrix*viewMatrix*uRoot*vec4(o, 1.); }`;
 function solidDepth(own) {
-  return new ShaderMaterial({ glslVersion: GLSL3, vertexShader: DEPTH_VERT, fragmentShader: 'precision highp float; in vec3 vY; out vec4 o; void main(){ if (vY.x < 0. && vY.y < vY.z*1.2-.1) discard; o = vec4(1.); }', uniforms: own, side: DoubleSide });
+  return new ShaderMaterial({ glslVersion: GLSL3, vertexShader: DEPTH_VERT, fragmentShader: 'precision highp float; in float vY; out vec4 o; void main(){ if (vY < 0.) discard; o = vec4(1.); }', uniforms: own, side: DoubleSide });
 }
 
 // ---- the clear covers: drawn after everything else, first the far wall, then the near one
@@ -5444,17 +5459,17 @@ const SPRING_MAIN = `vec3 X = uB-uA; float L = length(X); X /= L; vec3 Y = norma
 class Spring {
   constructor(shared, rootU) {
     if (!Spring.geo) Spring.geo = tube(TURNS * SEG + 2 * HOOK + 1, 4);
-    const own = this.own = { uA: { value: new Vector3() }, uB: { value: new Vector3() }, uUp: { value: new Vector3(0, 0, 1) }, uTurns: { value: TURNS }, uRoot: rootU, uGlow: { value: 0 }, uAlive: { value: 1 } };
+    const own = this.own = { uA: { value: new Vector3() }, uB: { value: new Vector3() }, uUp: { value: new Vector3(0, 0, 1) }, uTurns: { value: TURNS }, uRoot: rootU, uGlow: { value: 0 }, uAlive: { value: 1 }, uCutY: { value: -1e4 } };
     const mat = new ShaderMaterial({ glslVersion: GLSL3, uniforms: { ...shared, ...own },
-      vertexShader: SPRING_V + `uniform mat4 uRoot; out vec3 vW, vN, vT; out float vIn; out vec2 vS; void main(){ ${SPRING_MAIN} vec4 w = uRoot*vec4(r, 1.); vW = w.xyz; vN = normalize(mat3(uRoot)*n); vT = normalize(mat3(uRoot)*t);
+      vertexShader: SPRING_V + `uniform mat4 uRoot; out vec3 vW, vN, vT; out float vIn, vY; out vec2 vS; void main(){ ${SPRING_MAIN} vY = r.y; vec4 w = uRoot*vec4(r, 1.); vW = w.xyz; vN = normalize(mat3(uRoot)*n); vT = normalize(mat3(uRoot)*t);
         vec3 q = c-X*dot(c, X); vIn = dot(n, normalize(q+1e-4)); vS = vec2(position.x, position.y); gl_Position = projectionMatrix*viewMatrix*w; }`,
-      fragmentShader: `precision highp float; precision highp sampler2D; in vec3 vW, vN, vT; in float vIn; in vec2 vS; layout(location=0) out vec4 o; uniform float uGlow, uAlive; uniform vec4 uClip;
+      fragmentShader: `precision highp float; precision highp sampler2D; in vec3 vW, vN, vT; in float vIn, vY; in vec2 vS; layout(location=0) out vec4 o; uniform float uGlow, uAlive, uCutY; uniform vec4 uClip;
 ${NOISE}${LIGHT}${FOG}
-void main(){ if (dot(vW, uClip.xyz) > uClip.w) discard; vec3 v = normalize(cameraPosition-vW), n = normalize(vN); float ao = mix(.30, 1., smoothstep(-1., .7, vIn));
+void main(){ if (dot(vW, uClip.xyz) > uClip.w || vY < uCutY) discard; vec3 v = normalize(cameraPosition-vW), n = normalize(vN); float ao = mix(.30, 1., smoothstep(-1., .7, vIn));
   float l = vn2(vec2(vS.x*.15, vS.y*14.)); vec3 c = shade(vW, normalize(n+cross(n,normalize(vT))*(l-.5)*.12), n, v, vec3(.78,.78,.79)*(.86+.24*l), .21+.12*l, 1., vec3(.05), ao, n, sunVis(vW, n)*mix(.35,1.,ao), 0.)+keyLight(n, v, vec3(.74), .3, 1., vec3(.05), ao);
   float fr = pow(1.-clamp(dot(n, v), 0., 1.), 2.); o = vec4(haze(c*uAlive+uGlow*vec3(1.,.42,.08)*(.12+fr), vW), 1.); }` });
     this.mesh = new Mesh(Spring.geo, mat); this.mesh.frustumCulled = false;
-    this.mesh.userData.depth = new ShaderMaterial({ glslVersion: GLSL3, uniforms: own, vertexShader: SPRING_V + `uniform mat4 uRoot; void main(){ ${SPRING_MAIN} r = uA+c*vec3(1.)-(c-X*dot(c,X))*.12+n*.25; gl_Position = projectionMatrix*viewMatrix*uRoot*vec4(r, 1.); }`, fragmentShader: 'precision highp float; out vec4 o; void main(){ o = vec4(1.); }' });
+    this.mesh.userData.depth = new ShaderMaterial({ glslVersion: GLSL3, uniforms: own, vertexShader: SPRING_V + `uniform mat4 uRoot; out float vY; void main(){ ${SPRING_MAIN} vY = r.y; r = uA+c*vec3(1.)-(c-X*dot(c,X))*.12+n*.25; gl_Position = projectionMatrix*viewMatrix*uRoot*vec4(r, 1.); }`, fragmentShader: 'precision highp float; in float vY; uniform float uCutY; out vec4 o; void main(){ if (vY < uCutY) discard; o = vec4(1.); }' });
   }
 }
 
@@ -5823,7 +5838,7 @@ class Stage {
     this.tier = opts.quality ?? (this.phone ? 1 : 2);
     this.scene = new Scene(); this.cam = new PerspectiveCamera(35, 1, .02, 400);
     const S = this.shared = {
-      uEnv: U(null), uEnvLod: U(5), uEnvGain: U(1), uSunDir: U(new Vector3(.4, .25, -.8).normalize()), uSunCol: U(new Vector3(4.6, 3.05, 1.72)),
+      uEnv: U(null), uEnvLod: U(5), uEnvGain: U(1), uEnvTurn: U(new Vector2(1, 0)), uSunDir: U(new Vector3(.4, .25, -.8).normalize()), uSunCol: U(new Vector3(4.6, 3.05, 1.72)),
       uShadow: U(null), uShadowM: U(new Matrix4()), uShadowP: U(new Vector4(1 / 2048, 1, .0008, 0)), uPhase: U(0), uKeyDir: U(new Vector3(0, 1, 0)), uKeyCol: U(new Vector3()), uShadowTaps: U(8),
       uCap: U(Array.from({ length: 12 }, () => new Vector3(0, -99, 0))), uCapR: U(new Vector4()), uBoxA: U(new Vector4(0, 0, .001, .001)), uBoxB: U(new Vector4(0, .2, 0, 0)),
       uFogCol: U(new Vector3(.52, .50, .54)), uFogSun: U(new Vector3(1.5, .86, .45)), uFogD: U(.0055), uClip: U(new Vector4(0, 0, 0, 1)),
@@ -5873,7 +5888,7 @@ class Stage {
     let field = null; const f = b.field;
     if (f) { field = new Data3DTexture(new Uint8Array(data.get(name + '.f')), ...f.n); field.format = RGBAFormat; field.type = UnsignedByteType; field.minFilter = field.magFilter = LinearFilter; field.needsUpdate = true; }
     const own = { uPart: U(m.tex), uQ: U(new Vector4(...b.lo, b.s)), uRoot: U(new Matrix4()), uField: U(field), uFLo: U(new Vector3(...(f ? f.lo : [0, 0, 0])).addScalar(f ? -f.h * .5 : 0)),
-      uFSize: U(f ? new Vector3(...f.n).multiplyScalar(f.h) : new Vector3(1, 1, 1)), uFOn: U(f ? 1 : 0), uFine: U(f ? f.h * .75 : 1), uDust: U(0), uCutY: U(-1e4), uCutK: U(new Vector2()) };
+      uFSize: U(f ? new Vector3(...f.n).multiplyScalar(f.h) : new Vector3(1, 1, 1)), uFOn: U(f ? 1 : 0), uFine: U(f ? f.h * .75 : 1), uDust: U(0), uCutK: U(new Vector2(-1e4, -1e4)) };
     m.uRoot = own.uRoot; m.own = own;
     m.mesh = new Mesh(g, solidMaterial(shared, own)); m.mesh.frustumCulled = false; m.mesh.userData.depth = solidDepth(own); m.mesh.userData.depthGeo = m.sha;
     this.scene.add(m.mesh); m.meshes = [m.mesh]; if (m.outer !== undefined) g.setDrawRange(0, m.outer);
@@ -5915,7 +5930,7 @@ class Stage {
       const m = this.machines[n]; m.update();
       const on = f.show ? f.show[n] !== false : true; m.on = on; m.meshes.forEach(x => { x.visible = on; });
       m.fade(q => (f.gone && f.gone[q.g]) || (f.open && n === 'launcher' && wiped(q, f))); m.own.uDust.value = n === 'dart' ? f.dust || 0 : f.dustL || 0;
-      if (n === 'launcher') { const c = f.open; m.own.uCutY.value = c ? CUTY : -1e4; m.own.uCutK.value.set(c || 0, f.side || 0); if (!!c !== !!m.isCut) { m.isCut = !!c; m.cut(q => c && !/^[si]:/.test(q.id) && cutOf(q)); } }
+      if (n === 'launcher') { const c = f.open; m.own.uCutK.value.set(planeOf(1, f), planeOf(2, f)); if (!!c !== !!m.isCut) { m.isCut = !!c; m.cut(q => c && !/^[si]:/.test(q.id) && cutOf(q)); } }
       B2W(m.root, m.uRoot.value); if (f.lift) m.uRoot.value.elements[13] += f.lift;
       m.own.uFOn.value = (m.own.uField.value ? 1 : 0) * (1 - ease(f.explode || 0));
     }
@@ -5925,7 +5940,7 @@ class Stage {
       o.uA.value.set(...sp.def.a); o.uB.value.set(...sp.def.c);
       _m.multiplyMatrices(lm.rootInv, rail.world).multiply(rail.rest); o.uA.value.applyMatrix4(_m);
       _m.multiplyMatrices(lm.rootInv, sled.world).multiply(sled.rest); o.uB.value.applyMatrix4(_m);
-      o.uUp.value.set(-.56, 0, .83); sp.mesh.visible = lm.on && !(f.open > .56 && sp.def.id !== 'l');
+      o.uUp.value.set(-.56, 0, .83); sp.mesh.visible = lm.on; o.uCutY.value = planeOf(1, f);
       if (this.springShift) { const q = this.springShift; const k = sp.def.id === 'l' ? 1 : sp.def.id === 'r' ? -1 : -1.45; _v.set(q.x * x, q.y * x * k, q.z * x); o.uA.value.add(_v); o.uB.value.add(_v); }
     });
     S.uDust.value = f.dust || 0; this.table.visible = !!f.table;
@@ -5970,7 +5985,7 @@ class Stage {
     for (const n of ['dart', 'launcher']) { const m = this.machines[n]; m.mesh.geometry = m.full; if (!m.on || f.explode || this.modeName !== 'mission') continue; _sp.center.copy(m.ball.c).applyMatrix4(m.uRoot.value); _sp.radius = m.ball.r * (n === 'launcher' ? 1 : 1.3); const v = _fr.intersectsSphere(_sp), small = f.small === n; m.meshes.forEach(x => { x.visible = v; }); m.mesh.geometry = small || c.position.distanceTo(_sp.center) * c.fov / 34 > (n === 'dart' ? .7 : .95) * (this.tier < 2 ? .7 : 1) ? m.far : m.full; if (n === 'launcher') this.springs.forEach(q => { q.mesh.visible = q.mesh.visible && v; }); }
     const K = f.key || [-.62, .70, .45, .95]; S.uKeyDir.value.set(K[0], K[1], K[2]).applyQuaternion(c.quaternion).normalize(); S.uKeyCol.value.set(...(f.keyCol || [.92, .98, 1.08])).multiplyScalar(K[3]);
     // sun and its shadow box round what matters
-    S.uSunDir.value.copy(f.sun); S.uSunCol.value.set(...(f.sunCol || [4.4, 2.95, 1.70])); S.uClip.value.copy(f.clip || _noclip);
+    S.uSunDir.value.copy(f.sun); this.sky.turn(f.sun); S.uSunCol.value.set(...(f.sunCol || [4.4, 2.95, 1.70])); S.uClip.value.copy(f.clip || _noclip);
     const ctr = f.shadowAt || k.look, R = f.shadowR = (f.shadowR || .5) * clamp((T * back / T0) ** .7, 1, 1.5); this.sunBox(ctr, R, f.sun);
   }
   lens() {                                                                // the lens moved sideways: what stood in the middle now stands in the middle of the free part
@@ -6135,7 +6150,8 @@ const _fr = new Frustum(), _sp = new Sphere();
 const CUT = new Set(['rail', 'side_r', 'sled', 'yoke', 'axle', 'bumpers', 'levers', 'pins', 'sleeve', 'drive_gear']);         // what the cut through the launcher opens
 const SIDE = new Set(['motor_mount', 'motor_inside', 'pinion', 'fuse', 'motor', 'main_gear', 'idlers', 'idler_bar', 'stand', 'winch_gear']);          // the motor side, out of the way for the gear with the gap
 const cutOf = q => SIDE.has(q.g) || /winch_sw_index|third lever/.test(q.id) ? 2 : CUT.has(q.g) ? 1 : 0;
-const wiped = (q, f) => { const c = cutOf(q), k = c === 2 ? f.side || 0 : f.open; return c && (c === 2 && k === 1 || /^[si]:/.test(q.id) && (q.lo[1] + q.hi[1]) / 2 < CUTY + .2 && ((q.lo[0] + q.hi[0]) / 2 + 265) / 510 < k * 1.2 - .1) ? 1 : 0; };                                                              // a screw goes when its axis lies on the side that is taken away
+const planeOf = (c, f) => { const k = c === 2 ? f.side : f.open; return k ? c === 2 ? lerp(-74, 63, k) : lerp(14, CUTY, k) : -1e4; };                  // how far the straight cut has come in from the side
+const wiped = (q, f) => { const c = cutOf(q); return c && /^[si]:/.test(q.id) && (q.lo[1] + q.hi[1]) / 2 < planeOf(c, f) + .2 ? 1 : 0; };                                              // a screw goes when its axis lies on the side that is taken away
 const CUTY = 130.9, GZ = -173, _m = new Matrix4(), _m2 = new Matrix4(), _v = new Vector3(), _v2 = new Vector3(), _v3 = new Vector3(), _y = new Vector3(0, 1, 0), _noclip = new Vector4(0, 0, 0, 1), _r = new Float32Array(600);
 const TO = new Matrix4().set(.001, 0, 0, 0, 0, 0, .001, -GZ / 1000, 0, -.001, 0, 0, 0, 0, 0, 1);           // base frame (mm, z up) to the world (m, y up)
 function B2W(m, out) { return out.multiplyMatrices(TO, m); }

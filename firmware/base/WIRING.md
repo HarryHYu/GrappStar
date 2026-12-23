@@ -68,6 +68,8 @@ ESP32 power: USB from the Jetson (from the Mac on the bench)
 - **10 k pull-downs on R_EN and L_EN.** While the ESP32 resets or is being flashed its pins float, and a floating
   enable pin can let the motor twitch. Solder both on the UNDERSIDE of the board, from the EN pin's joint to the one GND pin's joint (on the top side the jumper
   plugs would no longer fit). BENCH_TEST.md step 10 checks them.
+- **RPWM and LPWM.** Battery out, ESP32 board not plugged in: measure ohms from RPWM to GND and from LPWM to GND at the driver. Anything under
+  about 100 k is fine. Open: solder a 10 k there too. At rest the program switches both enable pins off, so one stuck wire alone cannot turn the motor.
 - **VCC** to ESP32 3V3, **GND** to ESP32 GND.
 - **IS divider:** tie R_IS and L_IS together, a 1 k resistor to GPIO1, a 680 R resistor from GPIO1 to GND. The IS pin
   gives motor amps divided by 8500: at 20 A that is 2.35 mA, about 1.6 V at GPIO1. So `amps_per_volt` = 12.5 (the

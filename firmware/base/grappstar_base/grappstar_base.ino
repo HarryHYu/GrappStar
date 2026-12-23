@@ -46,7 +46,18 @@ void pwmWrite(int pin, int ch, int duty) { (void)pin; ledcWrite(ch, duty); }
 #endif
 
 // ---------------------------------------------------------------- hardware callbacks (called from the tick, mtx held)
+bool pwmOk = true;                                     // false: a PWM pin could not be set up, the bridge is never switched on
+bool bridgeOn = false; uint32_t bridgeT = 0;
+// The bridge is only on while the motor runs and 0.5 s after it (that brakes the motor). At rest both enable pins are low: then one stuck
+// or shorted PWM wire alone cannot turn the motor, and a drawn launcher cannot go off by it. Called by every tick, also with duty 0.
+void bridge(bool run) {
+  uint32_t now = millis();
+  if (run) bridgeT = now;
+  bool on = pwmOk && (run || (bridgeOn && now - bridgeT < 500));
+  if (on != bridgeOn) { digitalWrite(PIN_REN, on ? HIGH : LOW); digitalWrite(PIN_LEN, on ? HIGH : LOW); bridgeOn = on; }
+}
 void hwWiper(int dir, int duty) {                      // BTS7960: PWM one side, other side low; both low = brake
+  bridge(dir != 0);
   pwmWrite(PIN_RPWM, 0, dir > 0 ? duty : 0);
   pwmWrite(PIN_LPWM, 1, dir < 0 ? duty : 0);
 }
@@ -110,12 +121,11 @@ const char* resetName() {
   }
 }
 
-bool pwmOk = true;
 void setup() {
   set_arduino_panic_handler(onPanic, nullptr);
-  // motor safe before anything else: PWM low, enables low (10 k pull-downs hold them low during reset)
-  pwmOk &= pwmAttach(PIN_RPWM, 0); pwmOk &= pwmAttach(PIN_LPWM, 1); hwWiper(0, 0);
+  // motor safe before anything else: enables low (10 k pull-downs hold them low during reset), PWM low. hwWiper switches them on for a run
   pinMode(PIN_REN, OUTPUT); pinMode(PIN_LEN, OUTPUT); digitalWrite(PIN_REN, LOW); digitalWrite(PIN_LEN, LOW);
+  pwmOk &= pwmAttach(PIN_RPWM, 0); pwmOk &= pwmAttach(PIN_LPWM, 1); hwWiper(0, 0);
   for (int i = 0; i < N_SW_PINS; i++) pinMode(SW_PINS[i], INPUT_PULLUP);
   analogSetPinAttenuation(PIN_WIPER_IS, ADC_11db);
   analogSetPinAttenuation(PIN_VBAT, ADC_11db);
@@ -145,7 +155,6 @@ void setup() {
   gb::Saved rec; bool haveRec = prefs.getBytes("rec", &rec, sizeof rec) == sizeof rec;
   B.restore(haveRec ? &rec : nullptr);
 
-  if (pwmOk) { digitalWrite(PIN_REN, HIGH); digitalWrite(PIN_LEN, HIGH); }   // bridge enabled (PWM still 0); never with a failed PWM pin
   char hello[160];
   snprintf(hello, sizeof hello, "{\"evt\":\"HELLO\",\"fw\":\"%s\",\"reset\":\"%s\",\"pwm\":%s}", GB_FW_VERSION, resetName(),
            pwmOk ? "true" : "false");

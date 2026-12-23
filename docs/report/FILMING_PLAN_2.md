@@ -18,10 +18,10 @@ This replaces FILMING_PLAN.md. State of 24 December 2026: the plastic dart is pr
 
 ## The shots, in the order in which they become possible
 
-**0. The very first shot: one printed drill, turned into the soil by hand. Today.** No motor, no battery.
+**0. The very first shot: one printed drill, turned into the soil by hand. Today.** Sheet: BITE_TEST. No motor, no battery. What comes after it: the folder after_the_drill_test, one page for yes, half and no.
 
-- **Picture:** the plain plastic drill between two fingers, held at its thick end, leaning at 45 degrees on garden soil. Turn it the way it screws in, with a gentle push: 150 g, then 300 g, then 1 kg. Learn each push on the kitchen scale first. 5 turns, then let go.
-- **Phone:** on a stand, 40 cm to the side, close to the ground. 15 seconds a try, 5 tries for each push, fresh soil each time.
+- **Picture:** the plain plastic drill between two fingers, held at its thick end, leaning at 45 degrees on garden soil. Turn it the way it screws in, with a gentle push: 150 g, then 300 g, then 1 kg. Learn each push on the kitchen scale first. 10 slow turns, then 3 more without pushing.
+- **Phone:** on a stand, 40 cm to the side, close to the ground. 15 seconds a try, 3 tries for each push, fresh soil each time.
 - **Readable:** ruler upright beside the drill, push and soil on the card.
 - **Proves:** "In this soil, with this push, it goes in this deep." By hand only: the motor is shot 2.
 - **Failure:** it scratches, stops after a few millimetres, or falls over. **That may well happen in normal garden soil.** Two independent sums give anything from 0 to 50 % for it with a gentle pull, more in a freshly dug bed. Keep it: **this shot decides the story of the film**, see "Two stories".
@@ -58,7 +58,7 @@ This replaces FILMING_PLAN.md. State of 24 December 2026: the plastic dart is pr
 - **Proves:** "It got up by itself this many times out of this many, on this ground."
 - **Failure:** it lies there after 60 seconds, or the drills stop early. Do not help it. Keep it: a count without the bad tries is worth nothing.
 
-**5. The launcher draws, by hand, without springs. After about 76 hours of printing, so about 31 December or later.** Building sheet stage 4, test 1.
+**5. The launcher draws, by hand, without springs. After about 76 hours of printing. The launcher files are being repaired, so probably only after 8 January.** Building sheet stage 4, test 1.
 
 - **Picture:** a finger holds the sliding part at the front. The crank turns, the gear takes it, it goes back, stops half way and stays, then comes free. Then the red bar goes in.
 - **Phone:** 1 m to the left side, as high as the rail. 40 seconds, 3 times.

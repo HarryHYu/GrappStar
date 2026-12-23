@@ -74,7 +74,7 @@ This project puts known ideas together in a small printed machine whose anchor s
 - Once the springs are drawn there is no way back: only a shot empties the launcher.
 - **The law must be checked.** In some places a device that throws something with a spring can count as a weapon. Ask the responsible police office in writing before any spring goes on. We have not settled this ourselves.
 - Unplug the battery before you touch or move a wire. Never charge lithium cells without somebody in the room.
-- Read before the test day: [test day card](docs/safety/TEST_DAY_CARD.md), [emergency card](docs/safety/EMERGENCY_CARD.md), [battery card](docs/safety/BATTERY_CARD.md),
+- Read before the test day: test day cards for shots [by hand](docs/safety/TEST_DAY_CARD_HAND.md) and [with the motor](docs/safety/TEST_DAY_CARD_MOTOR.md), [emergency card](docs/safety/EMERGENCY_CARD.md), [battery card](docs/safety/BATTERY_CARD.md),
   [risk assessment](docs/safety/RISK_ASSESSMENT.md) (a draft that an adult has to check) and [what can go wrong inside the machine](docs/safety/HAZARD_ANALYSIS.md).
 
 ## What is in which folder

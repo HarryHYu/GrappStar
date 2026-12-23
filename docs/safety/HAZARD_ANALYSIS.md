@@ -1,6 +1,6 @@
 # Hazard analysis: launcher, rope and dart, from the printer to the shelf
 
-For an engineer, a parent, a teacher or an ethics board. State of 23 December 2026: launcher D65, base program 3.0.8, dart v37. **Every number is calculated or simulated. Nothing of this version has been fired, pulled or tested on soil.** The one page papers for the day itself are `RISK_ASSESSMENT`, `TEST_DAY_CARD`, `EMERGENCY_CARD` and `BATTERY_CARD`.
+For an engineer, a parent, a teacher or an ethics board. State of 23 December 2026: launcher D65, base program 3.0.8, dart v37. **Every number is calculated or simulated. Nothing of this version has been fired, pulled or tested on soil.** The one page papers for the day itself are `RISK_ASSESSMENT`, `TEST_DAY_CARD_HAND`, `TEST_DAY_CARD_MOTOR`, `EMERGENCY_CARD` and `BATTERY_CARD`.
 
 ## 1. What must be done before the first spring goes on
 
@@ -48,6 +48,9 @@ L = how likely, B = how bad, both 1 to 5, scale as in `RISK_ASSESSMENT`. "Now" i
 | Draw by hand | brake slips or a tooth goes: sled and dart fly while a hand is at the crank | 3 x 4 = 12 | first line and red bar, front clear, crank only pushed down | 10 minute brake test; board; one spring first (MUST) | 1 x 4 = 4 |
 | Draw by hand | spring breaks beside the person at the crank | 3 x 3 = 9 | line loop in each spring, glasses | board or box side between them (MUST) | 2 x 3 = 6 |
 | Draw by motor | lets go during the draw: wrong spring number or wrong current value set | 2 x 4 = 8 | front clear before `cock`; 25 small steps, limits, watchdog | say "it may go off by itself" on the card. Set and read back the spring number each session (MUST) | 1 x 4 = 4 |
+| Brake test finds a bad brake | the sled has crept onto the red bar and only the bar holds the springs. Calculated: 18, 37 or 55 N of pull on the bar are enough (1, 2, 3 springs), then it flies with a hand beside it | 3 x 4 = 12 | nothing until 24 December: the sheet said "shoot the dummy", so the bar came out first | "never pull the bar out first": push the crank until the yoke comes off the bar, keep pushing, then the bar out (BOOK_3, hand card) (MUST) | 1 x 4 = 4 |
+| No shot, the sled hangs on the line | the winch collar is jammed (dry or sandy grease), the drum does not let go of the line. The screen can say `READY`. The next hand at the filament or the crank releases it | 3 x 4 = 12 | drum check with a jog of 800 ms before the first draw and after every pull | no button any more. One adult, finger on the line from behind. Hard: cut the line from behind, it shoots at that moment (motor sheet, emergency card box 4 B). The program must refuse `cock` after a shot it has not seen (open) (MUST) | 1 x 4 = 4 |
+| Emergency shot by hand crank, motor side on | the drum is still coupled in 53 to 74 of 100 stops, the line then throws gears and crank round: fingers of the adult | 3 x 3 = 9 | nothing until 24 December | small gear a quarter turn first, never past its stop, then never bring the handle up again (motor sheet, steps 6 to 9) (MUST) | 1 x 3 = 3 |
 | Loaded, waiting | motor driver fault turns it forward: shot in 1 to 2 s | 2 x 4 = 8 | yellow plug, "treat as loaded" | string on the plug; plug out BEFORE anybody walks up; driver off at rest (MUST) | 1 x 4 = 4 |
 | Loaded, waiting | plastic creeps in the sun, brake seat gives | 2 x 4 = 8 | nothing in the papers | 10 minutes at most, shade (SHOULD) | 1 x 4 = 4 |
 | Shot | somebody in the zone is hit | 2 x 4 = 8 | nobody in front, 20 m clear, adult | 10 m wide, a watcher at the way in, 3 m behind (MUST) | 1 x 4 = 4 |
@@ -87,11 +90,12 @@ L = how likely, B = how bad, both 1 to 5, scale as in `RISK_ASSESSMENT`. "Now" i
 | Front contact and dart contact plugged in the wrong way round | not during a draw | the program does not notice it before the first shot. Test each lever by hand: `H` and `S` in the telemetry |
 | Current wire off, floating or noisy; battery reading 0 V or low | no | the same tests: 0 shots |
 | Power cut, or the computer lost | no | worm gear and brake hold it. It stays loaded |
+| Winch collar does not let go of the drum | **not at once** | Simulated with a collar that stays in: the draw looks normal and ends with `READY`, the sled falls 25 to 27 mm (one spring 67) into the line and hangs there. The line gets 1.8 to 2.6 J, the two filament pins hold about 0.4 to 1.6 J (guessed): often they break and a weak shot follows. No button brought the sled down (`docs/review/attack_launcher/ATTACK_LAUNCHER_2.md`). A jog of 800 ms and 10 cm of line pulled by hand show it before the draw |
 | Rope pulled by a stuck BACKWARD wire | not in the model | the model shows 150 N on the rope and no shot. By reasoning the sled could then hang on the rope alone and fly when the pins break. Same cure: plug out |
 
 To fire on purpose the program asks for two commands, a number that is valid for 3 seconds, and on the operator page two confirmations. That is good.
 
-**Faults that leave it drawn with a hand near it:** every stop, jam, dead battery or lost computer after the first step of a draw. There is no way to let the springs down. So the rule is always the same: plug out, red bar in, only then a hand. Before 169 mm of the draw no window is free for the bar: then no hand at all.
+**Faults that leave it drawn with a hand near it:** every stop, jam, dead battery or lost computer after the first step of a draw. There is no way to let the springs down. So the rule is always the same: plug out, red bar in, only then a hand. Before 169 mm of the draw no window is free for the bar: then no hand at all, ask for help. One exception: the adult's finger on the line from behind, and the cut there when the sled hangs on it.
 
 ## 5. The free zone
 

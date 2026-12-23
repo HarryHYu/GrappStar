@@ -2,7 +2,7 @@
 
 **Start one print. It runs all night.**
 
-**Only when somebody told you in the chat: the new launcher files are there.** Do not use older files, they are wrong.
+**Only when somebody told you in the chat: the new launcher files are there.** Do not use older files of by hand 1, by hand 2, by hand 6, black file 5 and the fit test: they are wrong.
 
 ### 1. Before bed: start the plate
 

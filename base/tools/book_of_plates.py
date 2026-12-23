@@ -53,7 +53,7 @@ T = dict(
                      ("Bend a soft finger by 5 mm, ten times.", "It comes back every time.", "The same."),
                      ("A small screw through the hole in each foot.", "Goes through by hand.", "Turn it through once.")],
               build=["Take the shaft out again.", "The two soft fingers onto the front wall inside the frame, **1 screw each**. They are the same. Stick the screw on the key with a dab of vaseline.",
-                     "End of the line from the drum's groove through the small hole into the big hole. Thick knot, pull it back into its pocket. Nothing may stick out.",
+                     "End of the line from the drum's groove through the small hole into the big hole. **One** figure of eight, pull it tight, then back into its pocket. The shaft must turn freely past it.",
                      "Put the winch together as before. **No vaseline where the soft fingers rub.**"],
               test=["Free drum: 1 m of line on it, frame held up with the two-hole wall down. 120 g pulls the line off, 30 g does not.",
                     "Wind on 5 m, glove on, turn beside turn.",
@@ -219,16 +219,16 @@ def plates():
                   "<li>Some parts have a thin skirt all round (sand colour in the pictures). Pull it off. Cut the rest with the knife flat along the part, away from your fingers.</li>"
                   "<li><b>Red edges</b> have to fit onto something. Go round them once with the knife held at a slant, until your nail feels no lip.</li><li>Scrape, file and sand nothing else. <b>Never the gear teeth.</b></li></ol>"
                   f"<p style='margin:5mm 0'>{img(P('lip', '').replace('lip_.jpg', 'lip.jpg'), 'big')}</p>"
-                  "<h2>Too tight?</h2><p>Red edge once more. Then turn the two parts in each other a few times.</p><p><b>Tight everywhere, or so loose that it moves by more than 1 mm: stop.</b> That is the printer or the drawing, not you. Do not file, do not change the size of the files.</p>"
+                  "<h2>Too tight?</h2><p>Red edge once more. Then turn the two parts in each other a few times.</p><p><b>Tight everywhere on plate 1?</b> That is the printer, not you. Do not file. In Bambu Studio, Quality, Precision: X-Y contour compensation <b>-0.05</b>, X-Y hole compensation <b>0.05</b>. Print only the round bearing plate again and try it. It fits: use the same two numbers for every plate. Still tight, or a part moves by more than 1 mm: <b>stop.</b></p>"
                   "<h2>One part is bad?</h2><p>Open the same file, delete the other parts, print only that one.</p>"))
     fit = "".join(f"<tr><td>{a}</td><td>{b}</td><td>{num[g]}</td></tr>" for a, b, g in (
         ("steel bearing in the drive gear", "in with your thumbs, no hammer", "bearing in drive gear"), ("round bearing plate in the frame", "in by hand, hardly any play", "round plate in frame"),
         ("shaft in the round bearing plate", "turns freely, a light wobble", "shaft in round plate"), ("drum on the shaft", "slides by itself, wobbles clearly", "drum on shaft"), ("collar on the coarse screw", "runs easily and rattles", "collar on screw")))
     pages.append(("r", f"<h1>How it should feel</h1><p>Plate 1 has every kind of gap that the launcher uses. If plate 1 feels like this, the others will too.</p><table><tr><th>On plate 1</th><th>Feels like this</th><th>Drawn gap on each side</th></tr>{fit}</table>"
                   f"<h2>Put this on the table before plate 1</h2><ul><li>sharp knife, ruler, bank card, kitchen scale, vaseline, sticky tape, scissors</li><li><b>{ns} small screws</b> (M3 x 8) and their key</li><li><b>{ni} brass inserts</b> and the soldering iron (from plate 6 on)</li>"
-                  "<li>the two steel one-way bearings: rings, 47 mm wide, 20 mm hole</li><li>9 m of the dart's line</li><li>for plate 2: a board about 18 mm thick, 2 wood screws, a full 2 litre bottle, a thick glove, two bags of rice, 30 g and 120 g</li>"
+                  "<li>the two steel one-way bearings: rings, 47 mm wide, 20 mm hole</li><li>9 m of the dart's line</li><li>for plate 2: a board about 18 mm thick and 12 cm wide or wider, 2 wood screws, a full 2 litre bottle, a thick glove, two bags of rice, 30 g and 120 g</li>"
                   "<li>for plate 6: heavy books</li><li>for plate 8: a board about 60 x 40 cm, 11 wood screws 3 x 20 mm, packing tape</li></ul>"
-                  "<p class=w><b>Hold one brass insert to the ruler today.</b> About 4 mm wide: good. About 5 mm wide: melt nothing in, send the number in the chat.</p>"
+                  "<p class=w><b>Melt no brass insert in before the answer to your photo of the five things is there.</b> About 4 mm wide is right. About 5 mm wide: melt nothing in.</p>"
                   "<p>Bearings not there yet? Do their checks later, but before you print plate 6.</p><p style='font-size:10pt'>All pictures are drawn by a computer. Times, weights and gaps are calculated. Nobody has printed these parts yet.</p>"))
     for i, k in enumerate(HAND, 1):
         t = T[k]
@@ -265,9 +265,9 @@ def springs():
     md = ["# The springs and the first shots", "",
           "**Open this book only when all four are true:**", "", "- BOOK_1 is finished: every box ticked, all tests without springs passed", "- the police have answered in writing and allow it", "- the strong black parts are printed (page 2 says how they go in)", "- an adult is beside you", "",
           box, "", "\n".join(keep).replace("## You need as well", "## You need") + "\n- 4 screws M3 x 8 for the four spring pins, and 4 brass inserts for the black yoke.", "", no, "", "## The red bar", "", "You know it from the last test of BOOK_1.", "", bar, ""]
-    for h in ("Changing to the strong black parts", "The first spring", "The 10 minute test, once, before the first shot", "A shot", "Send back"):
+    for h in ("Changing to the strong black parts", "The first spring", "The 10 minute test, once, before the first shot", "A shot", "A day in the garden", "Send back"):
         t = sec[h]
-        md += (["@@pagebreak"] if h.startswith("The 10 minute") else []) + [t.replace("in the reverse order of the steps", "in the reverse order of BOOK_1").replace("Do tests 1 and 2 of the winch and test 1 of the launcher once more", "Do all tests of BOOK_1 once more"), ""]
+        md += (["@@pagebreak"] if h.startswith(("The 10 minute", "A shot", "A day in")) else []) + [t.replace("in the reverse order of the steps", "in the reverse order of BOOK_1").replace("Do tests 1 and 2 of the winch and test 1 of the launcher once more", "Do all tests of BOOK_1 once more"), ""]
     t = "\n".join(md)
     t = re.sub(r"\n\| 1  ?(sled|ten turns|backstop|red bar)[^\n]*", "", t)            # these results belong to BOOK_1
     assert "\u2014" not in t and "\u2013" not in t

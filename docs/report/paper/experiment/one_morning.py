@@ -17,7 +17,7 @@ def save(rows, f, soil=""):
         for r in rows:
             for p in ((PEG, SCREW) if r["first"] == "peg" else (SCREW, PEG)): w.writerow({"soil": soil, "round": r["pair"], "piece": p, **r.get(p, {})})
 def pairs(f):
-    """complete rounds only. A round with a stone or a broken piece is left out as a whole; "limit" stays in with the limit"""
+    """complete rounds only. A round with a stone or a broken piece is left out as a whole; a round at the limit is counted, but not in the ratio"""
     R = {}
     for r in csv.DictReader(l for l in open(f, encoding="utf-8-sig") if l.strip() and not l.startswith("#")):
         if r["piece"] in (PEG, SCREW) and r["end"] in ("out", "limit") and r["kg_first_5cm"]:
@@ -26,8 +26,9 @@ def pairs(f):
     return [(v[PEG][0], v[SCREW][0], v[PEG][1] or v[SCREW][1]) for v in R.values() if len(v) == 2]
 def result(q):
     import numpy as np; from scipy import stats
+    lost = sum(c for *_, c in q); q = [r for r in q if not r[2]]                     # a round at the stop limit is not in the ratio, the rule of the garden pull test
     x = np.log([b / a for a, b, _ in q]); n = len(x); m, se = x.mean(), x.std(ddof=1) / n ** .5; t = stats.t.ppf(.975, n - 1); peg = np.log([a for a, _, _ in q])
-    return dict(n=n, ratio=np.exp(m), low=np.exp(m - t * se), high=np.exp(m + t * se), p=2 * stats.t.sf(abs(m) / se, n - 1), limit=sum(c for *_, c in q), each=np.exp(x), peg=np.exp(peg.mean()), scatter=peg.std(ddof=1))
+    return dict(n=n, ratio=np.exp(m), low=np.exp(m - t * se), high=np.exp(m + t * se), p=2 * stats.t.sf(abs(m) / se, n - 1), limit=lost, each=np.exp(x), peg=np.exp(peg.mean()), scatter=peg.std(ddof=1))
 def plan():
     import numpy as np; from scipy import stats
     rng = np.random.default_rng(3); print("scatter of one pull | pairs | typical 95 % range around the found ratio | chance to see a true 0.82 | 1.25 | 1.5 | 2.0   (second way: formula)")
@@ -42,13 +43,13 @@ def plan():
 def show(f_level, out, f_up=None):
     import numpy as np, matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
     inv = "INVENTED" in f_level + (f_up or "") or "INVENTED" in open(f_level).read(); q = pairs(f_level)
-    if len(q) < 5: sys.exit("Fewer than 5 complete rounds: no result.")
-    L = result(q); U = result(pairs(f_up)) if f_up and len(pairs(f_up)) > 1 else None; os.makedirs(out, exist_ok=True); I2 = "#666666"; f, a = plt.subplots(figsize=(5, 3.2)); y = np.arange(L["n"], 0, -1)
+    if sum(not r[2] for r in q) < 5: sys.exit("Fewer than 5 complete rounds: no result.")
+    L = result(q); U = result(pairs(f_up)) if f_up and sum(not r[2] for r in pairs(f_up)) > 1 else None; os.makedirs(out, exist_ok=True); I2 = "#666666"; f, a = plt.subplots(figsize=(5, 3.2)); y = np.arange(L["n"], 0, -1)
     a.axvline(1, color=I2, lw=1); a.scatter(L["each"], y, marker="^", s=30, color="#f47230", zorder=3); a.plot([L["low"], L["high"]], [-.6, -.6], color="#191919", lw=2); a.scatter([L["ratio"]], [-.6], marker="D", s=42, color="#191919", zorder=4)
     a.set_xscale("log"); lo, hi = min(L["each"].min(), .6) * .9, max(L["each"].max(), 1.6) * 1.1; a.set_xlim(lo, hi); t = [q for q in (.3, .5, .75, 1, 1.5, 2, 3, 4) if lo <= q <= hi]; a.set_xticks(t, [f"{q:g}" for q in t]); a.minorticks_off(); a.set_yticks([(L["n"] + 1) / 2, -.6], ["every round", "all (95 %)"]); a.tick_params(axis="y", length=0, colors=I2); a.tick_params(axis="x", colors=I2)
     a.set_xlabel("pull of screw / pull of peg, level", color=I2); a.spines[["top", "right", "left"]].set_visible(False); f.subplots_adjust(left=.17, right=.94, top=.97, bottom=.16)
     if inv: f.text(.55, .55, "INVENTED DATA", fontsize=28, color="#c1121f", alpha=.22, ha="center", va="center", rotation=22); f.text(.995, .5, "INVENTED numbers, only to test the program", fontsize=6.5, color="#c1121f", rotation=90, ha="right", va="center", weight="bold")
-    f.savefig(os.path.join(out, "one_morning.png"), dpi=200); T = ("INVENTED DATA, not a result.\n" if inv else "") + f"Pulled level, the screw held {L['ratio']:.2f} times the peg (95 % range {L['low']:.2f} to {L['high']:.2f}, {L['n']} rounds, {L['limit']} at the limit, p {L['p']:.3f}).\nMiddle pull of the peg {L['peg']*9.81:.0f} N. Scatter of the pegs {L['scatter']:.2f}.\n" + (f"Pulled up: {U['ratio']:.1f} times ({U['n']} pairs, {U['low']:.1f} to {U['high']:.1f}).\n" if U else ""); print(T); open(os.path.join(out, "one_morning.txt"), "w").write(T)
+    f.savefig(os.path.join(out, "one_morning.png"), dpi=200); T = ("INVENTED DATA, not a result.\n" if inv else "") + f"Pulled level, the screw held {L['ratio']:.2f} times the peg (95 % range {L['low']:.2f} to {L['high']:.2f}, {L['n']} rounds, {L['limit']} more at the limit, p {L['p']:.3f}).\nMiddle pull of the peg {L['peg']*9.81:.0f} N. Scatter of the pegs {L['scatter']:.2f}.\n" + (f"Pulled up: {U['ratio']:.1f} times ({U['n']} pairs, {U['low']:.1f} to {U['high']:.1f}).\n" if U else ""); print(T); open(os.path.join(out, "one_morning.txt"), "w").write(T)
 if __name__ == "__main__":
     a = sys.argv[1:] or [""]
     if a[0] == "draw" and len(a) == 7 and all(len(x) == 1 and x in "123456" for x in a[1:]):

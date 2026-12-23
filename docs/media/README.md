@@ -23,7 +23,7 @@ The launcher changed a little while the pictures were being made. Only i_build_l
 | launcher_studio.jpg | The launcher alone. |
 | dart_cutout.png, launcher_cutout.png | The dart and the launcher with no background, to put on a page or a poster. |
 
-## Films (folder film, no sound, 24 pictures a second)
+## Films (folder film, 24 pictures a second, with computed sound)
 
 | File | What it shows | Speed |
 |---|---|---|

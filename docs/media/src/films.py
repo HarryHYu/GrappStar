@@ -71,7 +71,7 @@ def turn_launcher():
     w = S.World(); t = w.m.ev["fire0"] - 0.05; w = S.World(-66.0, 125.0, S.GZ); L = D.Launcher(S.DATA); J = w.m.joints(t); J.pop("rover"); L.set(J, off=w.p((0, 0, 0))); d = D.Dart(); j = w.m.joints(t); d.pose(augL=j["dart_auger_L"], augR=j["dart_auger_R"], root=w.M(w.m.dart(t))); piv = bpy.data.objects.new("turn", None); bpy.context.scene.collection.objects.link(piv); L.root.parent = piv; d.root.parent = piv
     q = clean_rope(w.p(w.m.rope(t))); o = D.line_obj("rope", q, "LINE", 1.0) if len(q) > 2 else None
     if o: o.parent = piv
-    E.studio(0.0, 3.4, centre=(0, 0, 0.12)); E.camera((0.98, -1.12, 0.66), (0, 0, 0.145), 62, 16.0, focus=(0.08, -0.1, 0.2)); n = FILMS["turn_launcher"][1]
+    E.studio(0.0, 3.4, centre=(0, 0, 0.12), key=1.15, rim=1.1, glow=0); E.camera((0.0, -1.42, 0.60), (0, 0, 0.175), 50, 16.0, focus=(0.0, -0.15, 0.2)); n = FILMS["turn_launcher"][1]
     def fr(i): piv.rotation_euler = (0, 0, 2 * math.pi * i / n)
     return fr
 

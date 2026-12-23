@@ -30,12 +30,12 @@ def world(col=(0.01, 0.011, 0.013), strength=1.0):
 
 
 # ---------------------------------------------------------------------------------------------- studio
-def studio(floor_z=0.0, scale=1.0, dark=True, floor=True, centre=(0, 0, 0), key=1.0, rim=1.0, warm=(1.0, 0.93, 0.84), cool=(0.72, 0.85, 1.0)):
+def studio(floor_z=0.0, scale=1.0, dark=True, floor=True, centre=(0, 0, 0), key=1.0, rim=1.0, glow=1.0, warm=(1.0, 0.93, 0.84), cool=(0.72, 0.85, 1.0)):
     """dark table that mirrors a little, a big soft light above, two strips behind for the edge light. scale: size of the thing in metres / 0.16"""
     k = scale; c = Vector(centre); world((0.006, 0.0066, 0.008) if dark else (0.6, 0.62, 0.65), 1.0)
     if floor:
         n = N("floor"); p = n.obj(); g = n.noise(p, 60.0 / k, 4.0, 0.6); b = n.noise(p, 3.0 / k, 3.0, 0.6)
-        r = n.add(0.36, n.add(n.mul(n.sub(g, 0.5), 0.20), n.mul(n.sub(b, 0.5), 0.10))); m = n.finish(n.bsdf(base=(0.012, 0.0125, 0.014, 1) if dark else (0.7, 0.7, 0.7, 1), rough=r, spec=0.32, normal=n.bump(g, 0.00002 * k, 1.0)))
+        r = n.add(0.36, n.add(n.mul(n.sub(g, 0.5), 0.20), n.mul(n.sub(b, 0.5), 0.10))); m = n.finish(n.bsdf(base=((0.012, 0.0125, 0.014, 1) if glow else (0.045, 0.047, 0.052, 1)) if dark else (0.7, 0.7, 0.7, 1), rough=r, spec=0.32 if glow else 0.2, normal=n.bump(g, 0.00002 * k, 1.0)))
         # a round table top that sweeps up into a wall far behind, so that there is no edge
         r = [0.0, 0.4, 0.9, 1.6, 2.4] + [2.4 + 1.6 * math.sin(a) for a in np.linspace(0.1, math.pi / 2, 14)] + [4.0, 4.0]; z = [0.0] * 5 + [1.6 - 1.6 * math.cos(a) for a in np.linspace(0.1, math.pi / 2, 14)] + [3.0, 6.0]; m_ = 96; a_ = np.linspace(0, 2 * math.pi, m_, endpoint=False)
         V = [(q * k * math.cos(t), q * k * math.sin(t), h * k) for q, h in zip(r[1:], z[1:]) for t in a_] + [(0, 0, 0)]; F = [[j * m_ + i, j * m_ + (i + 1) % m_, (j + 1) * m_ + (i + 1) % m_, (j + 1) * m_ + i] for j in range(len(r) - 2) for i in range(m_)] + [[len(V) - 1, i, (i + 1) % m_] for i in range(m_)]
@@ -45,7 +45,9 @@ def studio(floor_z=0.0, scale=1.0, dark=True, floor=True, centre=(0, 0, 0), key=
     if floor:                                                                                          # the edge lights shine on the thing, only a little of them on the table
         for nm, keep in (("rim_l", 0.16), ("rim_r", 0.30)):
             a = bpy.data.objects[nm]; ln = bpy.data.collections.new(nm + "_not"); ln.objects.link(bpy.data.objects["floor"]); a.light_linking.receiver_collection = ln; ln.collection_objects[0].light_linking.link_state = "EXCLUDE"
-            b = a.copy(); b.data = a.data.copy(); b.data.energy *= keep; b.name = nm + "_table"; bpy.context.scene.collection.objects.link(b); l2 = bpy.data.collections.new(nm + "_only"); l2.objects.link(bpy.data.objects["floor"]); b.light_linking.receiver_collection = l2
+            
+            if not glow: continue
+            b = a.copy(); b.data = a.data.copy(); b.data.energy *= 2.4 * keep * glow; b.data.size_y *= 4; b.name = nm + "_table"; b.location = a.location + Vector((0, 0, a.data.size_y * 1.5)); bpy.context.scene.collection.objects.link(b); l2 = bpy.data.collections.new(nm + "_only"); l2.objects.link(bpy.data.objects["floor"]); b.light_linking.receiver_collection = l2
 
 
 # ---------------------------------------------------------------------------------------------- field

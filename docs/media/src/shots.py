@@ -116,7 +116,7 @@ def launcher_field(t, seed=5, hb=22.0, crumbs=42000, **kw):
 
 @shot
 def launcher():
-    w = World(); t = w.m.ev["fire0"] - 0.05; w, L, d, f = launcher_field(t); meadow(f, clear=0.60, dense=1.8); E.sun_sky(o("az", 312.0), o("el", 16.0), o("sun", 4.0), 1.0); E.camera(o("cam", (-1.10, -0.68, 0.345)), o("tgt", (0.0, -0.005, 0.222)), o("lens", 53.0), o("f", 8.0), focus=o("focus", (-0.12, -0.08, 0.2)))
+    w = World(); t = w.m.ev["fire0"] - 0.05; w, L, d, f = launcher_field(t); meadow(f, clear=0.60, dense=1.8); E.sun_sky(o("az", 312.0), o("el", 16.0), o("sun", 4.0), 1.0); E.camera(o("cam", (-1.10, -0.68, 0.345)), o("tgt", (0.0, -0.005, 0.222)), o("lens", 53.0), o("f", 7.0), focus=o("focus", (-0.12, -0.08, 0.2)))
 
 
 @shot
@@ -235,7 +235,7 @@ def launcher_cutout():
 def launcher_studio():
     w = World(); t = w.m.ev["fire0"] - 0.05; w = World(-66.0, 125.0, GZ); L = D.Launcher(DATA); J = w.m.joints(t); J.pop("rover"); L.set(J, off=w.p((0, 0, 0))); d = D.Dart(); j = w.m.joints(t); d.pose(root=w.M(w.m.dart(t))); q = w.p(w.m.rope(t)); q = np.array([p for i, p in enumerate(q) if i == 0 or np.linalg.norm(p - q[i - 1]) > 0.05])
     if len(q) > 2: D.line_obj("rope", q, "LINE", 1.0)
-    E.studio(0.0, 3.2, centre=(0, 0, 0.13), key=o("key", 1.0), rim=o("rim", 1.0)); E.camera(o("cam", (0.80, -1.05, 0.52)), o("tgt", (0.0, 0, 0.165)), o("lens", 62.0), o("f", 16.0), focus=(0.05, -0.1, 0.2))
+    E.studio(0.0, 3.2, centre=(0, 0, 0.13), key=o("key", 1.15), rim=o("rim", 1.1), glow=0); E.camera(o("cam", (-0.96, -0.86, 0.50)), o("tgt", (0.0, 0, 0.195)), o("lens", 47.0), o("f", 16.0), focus=(-0.08, -0.08, 0.2))
 
 
 def main():

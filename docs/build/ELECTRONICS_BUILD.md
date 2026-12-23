@@ -8,6 +8,9 @@ Step-by-step wiring, soldering, flashing, first power-on and bench tests for the
 3. **The rover side** (section 6): the Jetson Orin Nano, its power, the RC832 video receiver and USB capture for the
    dart camera, and the network links to the base and the dart.
 
+**Dart: which body do you have?** The body printed so far is the plastic test body. It gets the two small motors only and **never a battery cell**, and the two
+trays are not wired for it. Picture and steps: section 4.0. The rest of section 4 waits for a newer body.
+
 Electronics only. The printed parts have their own guides (`base/stages/` for the base, the run sheet in `kedge/pack_v38` for the dart).
 Where a step depends on a printed part, it names the page.
 
@@ -181,6 +184,39 @@ metal free; red lead in the **V** socket; volts chosen; one try on a loose batte
 
 **LEFT and RIGHT**: LEFT is the side on YOUR left when the NOSE POINTS AT YOU. Seen from behind it is the other way
 round. "Seen from the LEFT" means the nose points to your right. Every document and the page use this.
+
+### 4.0 First question: which body do you have?
+
+Hold the round cover of the tail in front of you, belly down. Look to the right of the narrow white socket's opening.
+
+![Which body do you have](electronics/which_body.png)
+
+| You see | Your body | What you do now |
+|---|---|---|
+| **no slot** on the right | **PLASTIC TEST BODY** (the big plate you have printed) | only the motors: section **4.0 A**. **Never a battery cell in this body:** a hard landing opens its battery contact, and its cells do not go in from above without force |
+| **a slot** beside the narrow socket | a newer body | stop. Its guide is not ready yet. Ask |
+| no tail cover yet, or not sure | stop | ask. Do not solder anything into a body before you know |
+
+**One thing, three names:** ON plug, loop plug, shorting plug. It is always the small white plug with 2 holes and a wire loop. It switches the dart on.
+
+**Do not wire the two trays for the plastic body.** Eight wires run through the windows of the upper tray. The boards could not move to newer trays
+without unsoldering them. You can do steps D1 to D4 at any time: they are done on the loose boards.
+
+#### 4.0 A. Plastic test body: the two small motors, without cells
+
+You need the helper converter at 8.0 V (D3) and about 1.5 hours (a guess). Nothing of this goes to waste: the motors with their wires move to the next body.
+
+1. **Step D5** for the two small motors: tabs, wires, one second of running each. Four pieces of the thinnest wire (28 AWG): 39 red 110 mm, 40 black 125 mm, 41 red 175 mm, 42 black 185 mm.
+2. Both motors into the body (run sheet steps 4.3 and 4.4; 4.3 also shortens the leg motor's shaft). A pen dot on the end of each shaft, so that you see it turn. Their four wires come out at the front on the right. **Nothing on the motor shafts:** no arms, no leg, no round shafts.
+3. A finger on top of the motor that lowers the drills: nothing holds it down yet.
+4. Which way do they turn? Helper converter, big battery out. Red clip on the motor's RED wire, black clip on its BLACK wire. Battery in for **one second**, battery out.
+   Look from the dart's LEFT side (nose to your right):
+   - wires 39 and 40: the shaft turns **anticlockwise**
+   - wires 41 and 42: the shaft turns **clockwise**
+   - the other way round: that motor's red and black are swapped. Swap the two number labels, solder nothing.
+5. Both flat sides of a shaft can now be turned up with short touches. Then clips off, tape on each of the four bare wire ends.
+
+**Stop here.** No cells, no ON plug, no battery board in this body. Lid, covers and nose may go on to try the fit.
 
 ### 4.1 How the dart is powered (read once)
 
@@ -446,7 +482,7 @@ unplug the LiPo and take its input leads off lead #1 (the dart buck gets its inp
 - Check: every motor turns smoothly; ohms across each motor's leads or tabs: worm N20 roughly 20 to 60 ohm, a drill motor
   roughly 10 to 40 ohm (brushed motors vary with rotor position; never 0.0, never `OL`).
 
-**D6. POWER OFF. The frame's own wires: contacts, BMS, sockets, capacitor (wires 1 to 8, 12, 47, 48).** No cell goes in here: the cells wait until D12, so
+**D6. POWER OFF. The frame's own wires: contacts, BMS, sockets, capacitor (wires 1 to 8, 12, 47, 48).** (**Plastic test body: not this step, see 4.0.**) No cell goes in here: the cells wait until D12, so
 nothing in the frame is live while you solder. A pad that takes two wires gets both at once.
 1. Contacts, run sheet step 4.1: 1 (black) on the front spring, 2 (white) on the outer end of the thin strip's tab (the strip sits between the cells;
    then **Kapton over the tab's face that will look at cell 1**), 3 (red) on the top edge of the rear plate, leaving flat to the left. Each goes out through the window in its wall to
@@ -537,7 +573,7 @@ Every line passes, or you do not go on. Look over every joint with the magnifier
 **D11. First power of the two decks alone, on the bench supply.** First measurements 1 to 8 of the card `BEFORE_THE_FIRST_BATTERY.pdf`, all ticked. Then section 4.8, part A, still in the racks. A mistake is easy to
 mend here, and only here you reach the video sender's button. Then LiPo out, clips off, and slide the racks off at the front end.
 
-**D12. Loop plug OUT, USB out, LiPo away. Now the cells, the two soft clamps and the voltage checks** (run sheet steps 4.7 and 4.8). Only now: both decks are wired, metered
+**D12. Loop plug OUT, USB out, LiPo away. Now the cells, the two soft clamps and the voltage checks** (run sheet steps 4.7 and 4.8). (**Plastic test body: never.**) Only now: both decks are wired, metered
 and were powered once.
 1. First the beep check of D6 once more, still without cells: spring to charge pin 1, strip to pin 2, rear plate to pin 3, and no beep between the three pins.
    Then each cell in your hand, volts: these are measurements 9 and 10 of the card `BEFORE_THE_FIRST_BATTERY.pdf`.

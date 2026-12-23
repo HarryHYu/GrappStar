@@ -1,4 +1,4 @@
-# Related work: 34 sources that were opened
+# Related work: 36 sources that were opened
 
 Opened on 23 and 24 December 2026 by the AI helper. **"Text"** means: the whole text was open, and the summary and the parts used here were read. It does not mean that every page was read. **"Summary"** means: only the page with the summary was open. Before you cite one, read it yourself. Several journals demand exactly that (VENUES.md).
 
@@ -83,7 +83,16 @@ What the two Chinese studies do is to make the question better, because they **p
 
 Both were seen only as a summary. Read them in full, with help for the Chinese, before you write that a gap exists.
 
+## The nearest study: threaded steel piles pulled level (added after the review)
+
+| No. | Source | Read | What it gives |
+|---|---|---|---|
+| 35 | Khidri 2022, [doctoral thesis, University of Alberta](https://ualberta.scholaris.ca/server/api/core/bitstreams/edbad43e-5cdd-4c9b-b28f-982c491eca91/content), chapter 5. Published in 2024 with Deng, [10.1007/s10706-024-02753-0](https://doi.org/10.1007/s10706-024-02753-0) (the publisher asked for a login) | text of the thesis | 46 steel piles, 76 to 114 mm, thread 1.2 to 1.3 times as wide as the shaft, pulled level at three sites |
+| 36 | Bai and others 2025, [Threaded and plain model piles](https://www.mdpi.com/2075-5309/15/19/3581) | text, the end as a summary | Pressed **down**: about 1.5 times as much as a plain pile of the same outside width |
+
+**Source 35 does not close the gap, but it must be cited.** Its formula used the shaft without the thread. On average it gave 19 % too little, 34 % too much and 16 % too little at the three sites. From this the author concludes that the effect of the thread is minimal. Three reasons why this does not answer our question: there was no plain pile beside the threaded ones. The errors are as large as the 18 % we look for. And the top 5 to 24 pile widths have **no thread at all**, while the author says that a level pull is held by about the top 10.
+
 ## Not opened, so not counted
 
-- **Broms 1964**, two papers, [10.1061/JSFEAQ.0000611](https://doi.org/10.1061/JSFEAQ.0000611) and [10.1061/JSFEAQ.0000614](https://doi.org/10.1061/JSFEAQ.0000614). The publisher refused us. Only the summaries were read, in an open catalogue (OpenAlex). They confirm the rule for sand: three times the passive earth pressure. The rule for clay in our code was not compared with the original. Copies on upload sites were left alone. Ask a library.
+- **Broms 1964**, two papers, [10.1061/JSFEAQ.0000611](https://doi.org/10.1061/JSFEAQ.0000611) and [10.1061/JSFEAQ.0000614](https://doi.org/10.1061/JSFEAQ.0000614). The publisher refused us. Only the summaries were read, in an open catalogue (OpenAlex). They confirm the rule for sand: three times the passive earth pressure. The rule for clay in our code grows from 3 to 9 times the cohesion. That is the rule of Matlock without its weight part, as printed in the report on road posts above. Broms uses 9 from a certain depth on. The paper now says so. Copies on upload sites were left alone. Ask a library.
 - McKyes and Ali 1977 (narrow blades): page refused.

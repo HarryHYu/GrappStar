@@ -71,11 +71,11 @@
  },
  "hook_pin": {
   "number": 1,
-  "grams": 2.3,
+  "grams": 1.9,
   "size": [
    18,
    55,
-   8
+   6
   ],
   "bodies": 1
  },
@@ -111,7 +111,7 @@
  },
  "rear_foot": {
   "number": 1,
-  "grams": 44.2,
+  "grams": 52.3,
   "size": [
    73,
    80,

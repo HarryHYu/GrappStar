@@ -1463,8 +1463,8 @@ const JUDGE = {
   T3(A, ctx, b) {
     const o = A.R.T3.filter(z => z.how === "placed")[0];
     if (!o) return null;
-    const c = o.upright, out = { n: c.n, more: [], stop: [], verdict: "", say: c.k + " of " + c.n + " got up. " + (c.n < 5 ? "Five from each side will tell more." : "So the true share lies between " + pct(c.wilson).replace(" to ", " and ") + " of 100.") + " In the program it was 170 of 170, on flat clean ground.",
-      facts: [["Got up", c.k + " of " + c.n], o.s && ["Middle time", kgf(o.s.median), "s"], o.anchored.n ? ["Drilled in", o.anchored.k + " of " + o.anchored.n] : null], row: [c.k + " of " + c.n, "170 of 170"] };
+    const c = o.upright, out = { n: c.n, more: [], stop: [], verdict: "", say: c.k + " of " + c.n + " got up. " + (c.n < 5 ? "Five from each side will tell more." : "So the true share lies between " + pct(c.wilson).replace(" to ", " and ") + " of 100.") + " In our computer simulation it was 1409 of 1410, on smooth ground up to 15 degrees.",
+      facts: [["Got up", c.k + " of " + c.n], o.s && ["Middle time", kgf(o.s.median), "s"], o.anchored.n ? ["Drilled in", o.anchored.k + " of " + o.anchored.n] : null], row: [c.k + " of " + c.n, "1409 of 1410"] };
     if (o.s) out.draw = () => strip([{ name: "Seconds until upright", pts: A.rows.T3.filter(q => q.left_out !== "yes" && q.how === "placed" && q.upright === "yes" && "upright_s" in q).map(q => ({ v: q.upright_s, fresh: freshOf(q), label: kgf(q.upright_s) + " s" })), mid: o.s.median, marks: [[P.MODEL.right_s[0], "program, middle"], [P.MODEL.right_s[1], "longest"]] }], { unit: "s", aria: "Seconds until upright" });
     if (b.left > 0 && b.mine.length % 6 === 0) out.more.push("6 more are done. Plug out and move the leg gently by hand. Loose on its motor? Two new small couplers, and start at line 1 again.");
     out.more.push("These were laid down by hand. They do not replace real landings.");

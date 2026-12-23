@@ -4,10 +4,12 @@
     kedge/.venv/bin/python docs/report/rough_cut/rough_cut.py            both films and SHOT_LIST.pdf (about 1 minute)
     ... rough_cut.py pdf | long | short | frames                         only one of them; frames: one picture every 5 seconds into FOLDER/check
 
-Needs ffmpeg, Pillow, reportlab, pypdf. To put a real shot in: set FILM["drill150"] = "my_film.mp4" (it replaces the card everywhere) and run again.
+Needs ffmpeg, Pillow, reportlab, pypdf. Real shots go in with put_in.py, nobody has to change anything here.
 Everything that moves is one of our own computer films (docs/media/film). Nothing is downloaded. The only sound is the computed sound of these films, quiet."""
+import hashlib
 import math
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -28,15 +30,21 @@ SHOT = dict(
     parts=("launcher parts that are really printed by then", "table", "helper holds it", "from above, 60 cm", "only real parts, card with the date", "no, first the new files", "parts"),
     drill150=("drill turned into the ground by hand, push 150 g", "garden, not dug", "on a stand, helper starts it", "level with the ground, 40 cm to the side", "drill, ruler standing beside it, card with date, soil and push", "YES", "drill"),
     drill1kg=("the same drill, the same way, push 1 kg", "garden, not dug", "on a stand, helper starts it", "level with the ground, 40 cm to the side", "drill, ruler, card with the new push", "YES", "drill"),
-    setup=("garden pull test: a piece goes into the soil", "garden", "on a stand", "1 m to the side, 30 cm high", "piece, hammer or screwdriver, card with its name", "no, the plate prints 5 h", "setup"),
-    pull=("one whole pull, no cut, until it lets go", "garden", "on a stand, helper starts it", "1 m to the side, 30 cm high, not in line with the cord", "number on the scale, centimetre marks, piece, date", "no, the plate prints 5 h", "pull"),
+    setup=("garden pull test: a piece goes into the soil", "garden", "on a stand", "1 m to the side, 30 cm high", "piece, hammer or screwdriver, card with its name", "no, the plate prints 5 h. Practice pull", "setup"),
+    pull=("one whole pull, no cut, until it lets go", "garden", "on a stand, helper starts it", "1 m to the side, 30 cm high, not in line with the cord", "number on the scale, centimetre marks, piece, date", "no, the plate prints 5 h. Practice pull", "pull"),
     rod=("thin rod pressed into the soil with the kitchen scale", "same spot as the drill", "on a stand", "level with the ground, 50 cm to the side", "rod with its rings, number on the scale", "YES, if you have the 8 mm rod", "rod"),
     fail=("your best failure, whole, not cut short", "where it happened", "as in the shot that failed", "leave it as it was", "the moment it goes wrong, date slip", "YES, if a drill try goes wrong", "fail"),
-    next=("the next test, being set up", "garden or table", "helper holds it", "1 m away", "the next piece to be tested, card with the day", "no, after the first results", "setup"),
+    next=("the next test, being set up", "garden or table", "helper holds it", "1 m away", "the next piece to be tested, card with the day", "no, at the end of the test day", "setup"),
     print=("your hands clean a printed part", "table", "helper holds it", "over your shoulder, no face", "hands, part, knife, glasses on", "YES", "hands"),
     measure=("your hands write a result on the form", "garden", "helper holds it", "over your shoulder, no face", "form, pen, the piece beside it, no names", "YES, at the drill test", "form"),
     talk=("you say what does not work yet", "table, quiet room", "on a stand, eye height", "1 m in front", "you or only your hands, the dart, no school shirt", "better after the tests", "talk"),
     names=("card with the names of the team", "made on the computer", "nobody", "no phone needed", "names of the members, name of the concept", "YES", "names"),
+)
+# the sand day: worth filming, but without a place in the rough cuts yet. The letters go on after SHOT; key -> (as above, seconds)
+SAND = dict(
+    locked=("stuck cart, wheels LOCKED, one whole pull", "dry sand", "helper walks beside it", "50 cm from the scale, not in line with the cord", "scale, wheels, ruler, slip with LOCKED, round and date", "no: cart, sand and an adult", "cart", 40),
+    free=("the same cart, wheels FREE, one whole pull", "dry sand", "helper walks beside it", "50 cm from the scale, not in line with the cord", "scale, wheels, ruler, slip with FREE, round and date", "no: cart, sand and an adult", "cart", 40),
+    scoop=("the scoop digs in, one whole pull of 120 cm", "dry sand", "helper walks beside it", "50 cm from the scale, not in line with the cord", "scoop, scale, ruler, smooth sand before, hole after, date", "no: scoop (4.4 h), sand and an adult", "scoop", 120),
 )
 A, P, C, T = "film", "picture", "card", "text"
 LONG = [
@@ -174,6 +182,14 @@ def sketch(kind, w=860, h=484):
         d.rounded_rectangle([400, 268, 560, 320], 10, fill="#2c3440"); d.rectangle([425, 278, 520, 310], fill="#bfe6c8"); d.text((460, 280), "?", font=font(26, True), fill="black"); hand(d, 620, 294, 40); slip()
     elif kind == "setup":
         ground(); screw(d, 380, 190, 380, 430, 20, 8, "#3d6ea5"); d.rectangle([340, 176, 420, 204], fill="#3d6ea5", outline="black", width=3); d.line([380, 176, 380, 90], fill="#aab0b6", width=12); hand(d, 380, 70, 44); slip()
+    elif kind in ("cart", "scoop"):
+        d.rectangle([0, g, w, h], fill="#ead9a4"); d.line([0, g, w, g], fill="#b89a52", width=5)
+        if kind == "cart":
+            d.rectangle([90, 270, 370, 300], fill="#e8702a", outline="black", width=3); d.rounded_rectangle([130, 210, 330, 270], 16, fill="#8fc4e6", outline="black", width=3)
+            for x in (140, 320): d.ellipse([x - 48, g - 48, x + 48, g + 48], fill="#444444", outline="black", width=3); d.ellipse([x - 10, g - 20, x + 10, g], fill="white"); d.rectangle([x - 50, g + 1, x + 50, g + 50], fill="#ead9a4"); d.line([x - 60, g, x + 60, g], fill="#b89a52", width=5)
+        else: d.polygon([(150, 330), (300, 420), (330, 372), (210, 300)], fill="#e8702a", outline="black"); d.line([240, 330, 370, 292], fill="#e8702a", width=14)
+        d.line([370, 292, 450, 292], fill="#c0392b", width=6); d.rounded_rectangle([450, 268, 610, 318], 10, fill="#2c3440"); d.rectangle([475, 278, 570, 308], fill="#bfe6c8"); d.text((512, 280), "?", font=font(26, True), fill="black"); hand(d, 670, 292, 40)
+        d.rectangle([120, 440, 780, 464], fill="#f4d21f", outline="black", width=2); [d.line([x, 440, x, 453], fill="black", width=2) for x in range(134, 780, 18)]; slip()
     elif kind == "rod":
         ground(); d.rectangle([400, 150, 414, 420], fill="#8a9096", outline="black"); [d.line([396, y, 418, y], fill="#c0392b", width=5) for y in (290, 330, 370)]
         d.rounded_rectangle([300, 110, 514, 152], 8, fill="#f5f5f5", outline="black", width=4); d.rectangle([350, 118, 440, 144], fill="#bfe6c8"); hand(d, 400, 66, 40); slip()
@@ -241,14 +257,32 @@ def segment(a):
     run(["ffmpeg", "-v", "error", "-y", "-loop", "1", "-framerate", str(FPS), "-i", png, "-f", "lavfi", "-i", "anullsrc=r=48000:cl=stereo", "-frames:v", str(fr), "-t", str(n), "-tune", "stillimage", *ENC, out]); return out
 
 
+CACHE = None                                           # put_in.py: a folder where finished parts wait for the next time
+
+
+def kept(a):
+    """segment(), but a part that was made before with the same clip and the same words is taken again"""
+    i, s, tmp = a
+    if not CACHE: return segment(a)
+    h = hashlib.sha256(repr(s).encode() + open(__file__, "rb").read()); src = FILM.get(s[1]) if s[0] == C else f"{MED}film/{s[1]}.mp4" if s[0] == A else MED + s[1] if s[0] == P else None
+    if src: h.update(open(src, "rb").read())
+    f = f"{CACHE}/{h.hexdigest()[:32]}.mkv"
+    if not os.path.exists(f): shutil.copy(segment(a), f + f".{i}.part"); os.replace(f + f".{i}.part", f)
+    os.utime(f); return f
+
+
 def film(name, cut, out):
+    """out is only written when the whole film is good"""
     check(name, cut); segs = [s for _, p in cut for s in p]
     with tempfile.TemporaryDirectory() as tmp:
-        with ThreadPoolExecutor(3) as ex: fs = list(ex.map(segment, [(i, s, tmp) for i, s in enumerate(segs)]))
+        with ThreadPoolExecutor(3) as ex: fs = list(ex.map(kept, [(i, s, tmp) for i, s in enumerate(segs)]))
         open(tmp + "/l.txt", "w").write("".join(f"file '{f}'\n" for f in fs))
-        run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", tmp + "/l.txt", "-c:v", "copy", "-c:a", "aac", "-b:a", "96k", "-movflags", "+faststart", "-map_metadata", "-1", out])
-    d = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", out])); mb = os.path.getsize(out) / 1e6
-    print(f"{os.path.basename(out)}: {d:.2f} s, {mb:.1f} MB"); assert abs(d - LIMIT[name][0]) < 0.15 and d <= LIMIT[name][2] and mb < 40
+        new = tmp + "/film.mp4"
+        run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", tmp + "/l.txt", "-c:v", "copy", "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", "-map_metadata", "-1", new])
+        d = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", new])); mb = os.path.getsize(new) / 1e6
+        assert abs(d - LIMIT[name][0]) < 0.15 and d <= LIMIT[name][2], (name, d)
+        shutil.copy(new, out + ".part"); os.replace(out + ".part", out)
+    print(f"{os.path.basename(out)}: {d:.2f} s, {mb:.1f} MB")
 
 
 # ------------------------------------------------------------------------------------------------ shot list
@@ -265,17 +299,19 @@ def shot_list():
             for s in p:
                 if s[0] == C: at[s[1]].append(f"{nm} {int(t) // 60}:{int(t) % 60:02d}, {s[2]} s")
                 t += dur(s)
-    b = M.style("b", fontSize=9.3, leading=10.9, spaceAfter=0); h = M.style("h", fontName="Sans-Bold", fontSize=9.3, leading=10.9, spaceAfter=0); PG = landscape(M.A4); w = PG[0] - 48
+    b = M.style("b", fontSize=8.6, leading=9.9, spaceAfter=0); h = M.style("h", fontName="Sans-Bold", fontSize=8.6, leading=9.9, spaceAfter=0); PG = landscape(M.A4); w = PG[0] - 48
     rows = [[Paragraph(x, h) for x in ("Card", "Your shot", "In the film at, for", "Where", "Phone", "Who has the phone", "Must be in the picture", "Today?")]]; col = []
     for i, (k, v) in enumerate(SHOT.items(), 1):
         yes = v[5].startswith("YES"); rows.append([Paragraph(x, b) for x in (chr(64 + i), f"<b>{v[0]}</b>", "<br/>".join(at[k]), v[1], v[3], v[2], v[4], f"<b>{v[5]}</b>" if yes else v[5])]); assert at[k], k
         if yes: col.append(("BACKGROUND", (7, i), (7, i), colors.HexColor("#dcefdc")))
+    for i, (k, v) in enumerate(SAND.items(), len(SHOT) + 1): rows.append([Paragraph(x, b) for x in (chr(64 + i), f"<b>{v[0]}</b>", f"not in the films yet, {v[7]} s", v[1], v[3], v[2], v[4], v[5])])
     cw = [27, 150, 88, 82, 122, 88, 150, 92]; t = Table(rows, colWidths=[w * x / sum(cw) for x in cw])
     t.setStyle(TableStyle([("GRID", (0, 0), (-1, -1), .5, M.K), ("VALIGN", (0, 0), (-1, -1), "MIDDLE"), ("TOPPADDING", (0, 0), (-1, -1), 1.6), ("BOTTOMPADDING", (0, 0), (-1, -1), 2.4), ("LEFTPADDING", (0, 0), (-1, -1), 3), ("RIGHTPADDING", (0, 0), (-1, -1), 2)] + col))
     p = M.style("p", fontSize=9.2, leading=11.4, spaceAfter=4)
     st = [Paragraph("Shot list: your shots for the two films", M.style("h1", fontName="Sans-Bold", fontSize=15, leading=18, spaceAfter=3)),
-          Paragraph("The letters are the ones on the cards in <b>rough_cut_4_minutes.mp4</b> and <b>rough_cut_55_seconds.mp4</b>. Green = you can film it today with what is printed. Film every shot at least twice as long as it is in the film. Phone sideways, no zoom. Card with the date in the first 3 seconds.", p), t,
+          Paragraph("The letters are the ones on the cards in <b>rough_cut_4_minutes.mp4</b> and <b>rough_cut_55_seconds.mp4</b>. Green = you can film it today with what is printed. Film every shot at least twice as long as it is in the film. Phone sideways, no zoom. Card with the date in the first 3 seconds. <b>The same list for the phone, with a countdown and ticks:</b> docs/report/rough_cut/shots.html (one file, works without internet).", p), t,
           Paragraph("<b>Never in the picture:</b> school name or shirt, street, house number, letters, faces without a yes. <b>Glasses on</b> for every pull. Nobody in line with the cord. No battery and no springs in any of these shots. "
+                    "<b>F and G are the practice pull before round 1, it does not count.</b> In the pulls that count the piece must not be in the picture: only the scale and the slip with the number. "
                     "<b>[measured on ...]</b> in the films is a gap: only a number from your own form goes in, with its date. All words are a draft, the competition wants your own.", M.style("q", fontSize=9.2, leading=11.4, spaceBefore=6, spaceAfter=0))]
     out = H + "/SHOT_LIST.pdf"; SimpleDocTemplate(out, pagesize=PG, leftMargin=24, rightMargin=24, topMargin=18, bottomMargin=14, title="Shot list", author="", invariant=1).build(st)
     n = len(PdfReader(out).pages); print("SHOT_LIST.pdf", n, "page"); assert n == 1

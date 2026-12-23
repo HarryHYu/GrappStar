@@ -216,4 +216,5 @@ def main():
     for n in P: o["pieces"][n]["grams_solid"] = R[n + " solid"]["grams"]
     o["slicer_solid"], o["slicer_long_screws_solid"] = R["whole plate solid"], R["two solid"]; print("SOLID", o["slicer_solid"], o["slicer_long_screws_solid"], {n: R[n + " solid"]["grams"] for n in P})
     print(json.dumps(o["slicer"], indent=1)); print({n: q["grams"] for n, q in o["pieces"].items()}, o["least_room_mm"], o["on_the_bed"]); json.dump(o, open(f"{HERE}/checks.json", "w"), indent=1)
+    sys.path.insert(0, os.path.join(ROOT, "docs/next_version/faster_print")); from settings_inside import add; add(fn, layer=LAYER, walls=WALLS, brim=5); add(f"{HERE}/{FILE2}", layer=LAYER, walls=WALLS, brim=8)      # last: solid, and every setting inside the files
 if __name__ == "__main__": main()

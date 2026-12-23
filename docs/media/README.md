@@ -49,6 +49,8 @@ The launcher changed a little while the pictures were being made. Only i_build_l
 | loop_shot.mp4, loop_shot_small.mp4 | The shot and the flight as a loop; the end fades into the start. Only there if it was made | as in b_shot and c_flight |
 | turn_dart.mp4, turn_launcher.mp4 | One full turn, for a loop | |
 
+The lists in `src/cut15.py`, `src/cut60.py` and `src/loop.py` are already those of the coming second cut, made of the films with a 2. The finished cut15, cut60 and loop_shot of 23 December, evening, are still the first cut, made of the films without a 2.
+
 In the second versions (names with a 2) the line is orange and drawn thicker than it is, so that you can see it against the sky at any distance. The real line is 1 mm thick. The trees, the soil and the wheel tracks are made up.
 
 d_righting shows one calculated landing. In that calculation the dart afterwards tips to one side again and one drill arm has to push it flat; that last bit is not in the film. In the landing used for the other films the dart does not need the leg. Both landings were calculated with a slightly faster shot than our newest numbers.

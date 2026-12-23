@@ -41,6 +41,15 @@ Of 100 sands and throws, both drag sums count half. The scoop drags until it hol
 | 0.5 | 5 kg | 54 (20) | 59 (25) | **64 (35)** | 65 (39) |
 | 0.8 | all | 0 | 0 | **0** | 0 |
 
+- **The second team's own sum** (`../../system_sum/how_far_own.py`, committed before they saw this page), 3 kg, 60 cm replaced by 50 cm:
+
+| Wheel share, 104 g scoop | 2.1 m | 2.4 m | 3.0 m | 3.6 m |
+|---|---|---|---|---|
+| 0.3, theirs / ours | 84 / 85 | 86 / 85 | 86 / 85 | 86 / 85 |
+| 0.5, theirs / ours | 77 / 79 | 81 / 79 | 82 / 81 | 82 / 81 |
+
+- **Where we differ:** in their sum 2.4 m is already almost as good as 3.0 m. They let the throw vary by 10 %, we take up to 20 % short, and only we count tipping and the line getting steeper. So 3.0 m is the careful choice, not a must.
+- **Not independent:** both use the same simulated sands and the same digging. If those are wrong, both are wrong.
 - **Light scoop, 69 g:** the same up to 3 kg at 0.3. Worse for 5 kg (73 at 3.0 m) and at 0.5 (67 for 3 kg).
 - **Other shape, 104 g:** steeper blades were tried. 33 degrees holds more in the good sands but skates in more of them: 80 for 3 kg at 0.3, 62 at 0.5. 37 degrees: about 50. **The present 28 degrees stays.**
 - **About 15 of 100 sands never hold it, at any throw.**

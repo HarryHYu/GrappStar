@@ -271,26 +271,26 @@ def on_rover(t, deg=0.0, seed=5):
 @shot
 def rover_hero():
     """the loaded launcher on the stand-in rover, going up a gentle slope in low sun"""
-    w = World(); w, L, d, f, rv = on_rover(w.m.ev["fire0"] - 0.05, deg=o("deg", 8.0)); meadow2(f, 0.75, 1.8); E.sun_sky(o("az", 232.0), o("el", 11.0), o("sun", 4.4), o("sky", 1.0)); E.camera(o("cam", (0.98, -1.20, 0.24)), o("tgt", (0.05, -0.07, 0.315)), o("lens", 46.0), o("f", 4.0), focus=o("focus", (0.10, -0.16, 0.30)))
+    w = World(); w, L, d, f, rv = on_rover(w.m.ev["fire0"] - 0.05, deg=o("deg", 8.0)); meadow2(f, 0.75, 1.8); E.sun_sky(o("az", 306.0), o("el", 11.0), o("sun", 4.4), o("sky", 1.0)); E.camera(o("cam", (-1.08, -1.12, 0.47)), o("tgt", (0.02, -0.05, 0.283)), o("lens", 43.0), o("f", 4.0), focus=o("focus", (0.0, -0.12, 0.32)))
 
 
 @shot
 def rover_shot():
     """the dart has just left, the line runs out behind it, seen from low beside the rover"""
     import outside2 as O2
-    w = World(); t = w.m.ev["sep"] + o("dt", 0.030); w, L, d, f, rv = on_rover(t); meadow2(f, 0.70, 1.8); E.sun_sky(o("az", 296.0), o("el", 15.0), o("sun", 4.4), 1.0); c = E.camera(o("cam", (-0.52, -0.98, 0.085)), o("tgt", (0.26, 0.0, 0.43)), o("lens", 27.0), o("f", 9.0), focus=o("focus", (0.15, -0.1, 0.45))); q = w.p(w.m.rope(t)); q = np.array([a for i, a in enumerate(q) if i == 0 or np.linalg.norm(a - q[i - 1]) > 0.05]); O2.Line2(c, 1.6).set(q, w.p(w.m.rope(t))[33])
+    w = World(); t = w.m.ev["sep"] + o("dt", 0.030); w, L, d, f, rv = on_rover(t); meadow2(f, 0.70, 1.8); E.sun_sky(o("az", 296.0), o("el", 15.0), o("sun", 4.4), 1.0); c = E.camera(o("cam", (-0.52, -0.98, 0.085)), o("tgt", (0.31, 0.0, 0.42)), o("lens", 31.0), o("f", 9.0), focus=o("focus", (0.15, -0.1, 0.45))); q = w.p(w.m.rope(t)); q = np.array([a for i, a in enumerate(q) if i == 0 or np.linalg.norm(a - q[i - 1]) > 0.05]); O2.Line2(c, 1.6).set(q, w.p(w.m.rope(t))[33])
 
 
 @shot
 def drill_macro():
     """one drill on its way into the soil, from very near"""
-    G.OPT["bevel_samples"] = 6; m = Mission(near=NEAR); e = m.ev; w = World(); q = np.linspace(e["deploy0"], e["anchored"], 900); g = np.array([m.joints(x)["dart_pod_L"] for x in q]); t = float(q[np.argmax(g >= o("pod", 33.0))]); w, d, X, j, t = anchored(t); en = entry(d, X, j["dart_pod_R"]); side = 1; a, b = drill_line(d, X, "R", j["dart_pod_R"]); c = np.array([*en[side], 0.0])
+    G.OPT["bevel_samples"] = 6; m = Mission(near=NEAR); e = m.ev; w = World(); q = np.linspace(e["deploy0"], e["anchored"], 900); g = np.array([m.joints(x)["dart_pod_L"] for x in q]); t = float(q[np.argmax(g >= o("pod", 22.0))]); w, d, X, j, t = anchored(t); en = entry(d, X, j["dart_pod_L"]); a, b = drill_line(d, X, "L", j["dart_pod_L"]); c = np.array([*en[0], 0.0])
     f = E.Field(3, near=(0.16, 0.13), step=0.0007, heaps=[(c[0], c[1], 0.012, 0.0045)], flat=[(-0.085, 0.045, -0.013, 0.013, -0.0012, 0.03)]); f.build(far=40.0); f.crumbs(90000, R=0.30, smin=0.0005, smax=0.0042, clear=[(-0.075, 0.07, -0.016, 0.016)], stones=260, straws=160); meadow2(f, 0.36, track=(0.03, 0.42)); d.set_dirt(0.10, 0.0, {k: 0.75 for k in ("drill_leg_L_auger", "drill_leg_R_auger")})
-    u = (a - b) / np.linalg.norm(a - b); r = np.random.default_rng(6); bpy.context.view_layer.update(); A = d.O["drill_leg_R_auger"]; k = len(A.data.vertices); v = np.empty(k * 3, np.float32); A.data.vertices.foreach_get("co", v); n = np.empty(k * 3, np.float32); A.data.vertices.foreach_get("normal", n); Q = np.array(A.matrix_world); v = v.reshape(-1, 3) @ Q[:3, :3].T + Q[:3, 3]; n = n.reshape(-1, 3) @ Q[:3, :3].T      # crumbs that lie on the thread
+    u = (a - b) / np.linalg.norm(a - b); r = np.random.default_rng(6); bpy.context.view_layer.update(); A = d.O["drill_leg_L_auger"]; k = len(A.data.vertices); v = np.empty(k * 3, np.float32); A.data.vertices.foreach_get("co", v); n = np.empty(k * 3, np.float32); A.data.vertices.foreach_get("normal", n); Q = np.array(A.matrix_world); v = v.reshape(-1, 3) @ Q[:3, :3].T + Q[:3, 3]; n = n.reshape(-1, 3) @ Q[:3, :3].T      # crumbs that lie on the thread
     s = (v - b / 1000) @ u; ok = np.flatnonzero((n[:, 2] > 0.55) & (s > 0) & (s < 0.050) & (v[:, 2] > 0.001)); i = r.choice(ok, int(o("bits", 130.0))) if len(ok) else np.zeros(0, int); sz = 0.00025 + 0.0011 * r.random(len(i)) ** 3; src = []; sm = E.soil_mat("crumb4", True)
     for z in range(6): vv, ff = E.ico(3, 240 + z, 0.24, 0.72); src.append(D.obj("t", D.mesh("t", vv, ff, sm, smooth=0), "ENV")); src[-1].data.shade_smooth()
     if len(i): E.scatter("bits", src, v[i] + n[i] * sz[:, None] * 0.5, r.uniform(0, 6.283, (len(i), 3)), sz, r.integers(0, 6, len(i)))
-    p = c + u * o("up", 12.0) / 1000 * np.array([1, 1, 1]); print("drill goes in at", c.round(4), "way up", u.round(2), "crumbs on it", len(i)); E.sun_sky(o("az", 236.0), o("el", 14.0), o("sun", 4.4), 1.0); E.camera(tuple(p + np.array(o("cam", (0.050, -0.165, 0.046)))), tuple(p + np.array(o("off", (0.0, 0.0, 0.002)))), o("lens", 90.0), o("f", 11.0), focus=tuple(p + np.array([0, -0.004, 0])))
+    p = c + u * o("up", 11.0) / 1000 * np.array([1, 1, 1]); print("drill goes in at", c.round(4), "way up", u.round(2), "crumbs on it", len(i)); E.sun_sky(o("az", 236.0), o("el", 14.0), o("sun", 4.4), 1.0); E.camera(tuple(p + np.array(o("cam", (-0.030, -0.160, 0.050)))), tuple(p + np.array(o("off", (0.0, 0.0, 0.002)))), o("lens", 90.0), o("f", 11.0), focus=tuple(p + np.array([0, -0.004, 0])))
 
 
 @shot
@@ -298,7 +298,7 @@ def launcher_night():
     """the launcher alone in the dark, two lights from behind"""
     w = World(); t = w.m.ev["fire0"] - 0.05; w = World(-66.0, 125.0, GZ); L = D.Launcher(DATA); J = w.m.joints(t); J.pop("rover"); L.set(J, off=w.p((0, 0, 0))); d = D.Dart(); j = w.m.joints(t); d.pose(root=w.M(w.m.dart(t))); q = w.p(w.m.rope(t)); q = np.array([p for i, p in enumerate(q) if i == 0 or np.linalg.norm(p - q[i - 1]) > 0.05])
     if len(q) > 2: D.line_obj("rope", q, "LINE", 1.0)
-    E.studio(0.0, 3.0, centre=(0, 0, 0.13), key=o("key", 0.10), rim=o("rim", 1.5), glow=0); bpy.data.objects["top"].data.energy *= o("top", 0.25); E.area("low", (-0.75, -1.15, 0.16), (0.0, 0.0, 0.2), (0.05, 0.9), o("low", 2.2), (1.0, 0.90, 0.78)); E.camera(o("cam", (-0.80, -1.00, 0.30)), o("tgt", (0.0, 0.0, 0.200)), o("lens", 50.0), o("f", 11.0), focus=(-0.06, -0.10, 0.2))
+    E.studio(0.0, 3.0, centre=(0, 0, 0.13), key=o("key", 0.06), rim=o("rim", 3.6), glow=0); bpy.data.objects["top"].data.energy *= o("top", 0.25); E.area("low", (-0.75, -1.15, 0.16), (0.0, 0.0, 0.2), (0.03, 1.1), o("low", 1.0), (1.0, 0.90, 0.78)); E.camera(o("cam", (-0.80, -1.00, 0.30)), o("tgt", (0.02, 0.0, 0.192)), o("lens", 55.0), o("f", 11.0), focus=(-0.06, -0.10, 0.2))
 
 
 def main():

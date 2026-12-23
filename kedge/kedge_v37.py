@@ -546,8 +546,8 @@ assert P["JAM_BORE"] - JAM_D >= 0.6 and P["NUT_AF"] + 0.35 > JAM_D + 1.0
 # fed in through one tangential hole in the hub. The pull goes hub -> wire -> bushing -> arm, never through the motor's gearbox (an N20
 # output shaft takes only a few N along its axis), and the hub still turns freely (the wire turns with it, sliding in the bushing's groove).
 LW_D, LW_C, LW_CA = P["LOCK_WIRE_D"], FIT["wire"], 0.10            # radial play each side (FIT wire), axial play each side
-LW_RB = 7.3                                                 # bushing groove bottom (round 11: 7.3, was 7.45: 1.1 of wall left at the can's round sides; a fixed number, so the drill's file does not wait for the measured shaft)
-LW_RH = LW_RB + LW_D + 2 * LW_C                             # hub groove top (r 8.6: 0.75 of hub wall over it, two clean lines; was 0.6)
+LW_RB = 7.45                                                # bushing groove bottom (1.25 of wall left at the can's round sides; round 11: a fixed number, so the drill's file does not wait for the measured shaft. Tried 7.3 for a thicker hub: the wire's bite in the hub fell from 0.30 to 0.15, for 4 % less stress: no)
+LW_RH = LW_RB + LW_D + 2 * LW_C                             # hub groove top (r 8.75: 0.6 of hub wall left over it)
 LW_RC = (LW_RB + LW_RH) / 2                                 # wire centre radius
 LW_XB = (BW1 + 0.05, BW1 + 0.05 + LW_D + 2 * LW_CA)         # bushing groove x (round the motor's terminal space)
 LW_XC = sum(LW_XB) / 2

@@ -38,7 +38,7 @@ PICTURES = [
 ]
 # Print round 11 (folder pack_v39): on top of round 10's words. Same rule: each old sentence stands exactly once.
 NEW11 = ("New in round 11: the battery cells sit against a hard wall at the nose end, and a <b>soft bridge</b> behind the rear metal plate pushes it after them, so a landing can not open the contact. A <b>soft ring</b> on each cell's button covers its rim. "
-         "The ON plug has a <b>key</b> that fits only its own socket and covers the charge socket. A <b>soft dummy</b> closes the camera's place for the first throws. The drills are printed in the black plastic too, their sleeve has a bevel and a thicker ring. The tail cover has a slot beside the 2-pin socket. All calculated, nothing tested.")
+         "The ON plug has a <b>key</b> that fits only its own socket and covers the charge socket. A <b>soft dummy</b> closes the camera's place for the first throws. The drills are printed in the black plastic too, their sleeve has a bevel inside. The tail cover has a slot beside the 2-pin socket. All calculated, nothing tested.")
 PRINT_11 = {"A_PPA-CF_real": "round11_strong_black_parts_PPA-CF", "C_PETG_case": "round11_covers_PETG", "D_TPU_nose_clamps": "round11_soft_parts_TPU", "E_PLA_augers": "round11_drills_black_PPA-CF_or_PLA", "K_PLA_key": "round11_key_PLA"}
 PULL80 = "80 N (8 kg) on the PPA-CF frame; hold 5 s. Why not more: the winch stalls at about 75 N, and at 150 N the post would see up to 24 MPa across its layers, more than the 20 it is allowed (calculated)."
 RUN11 = [

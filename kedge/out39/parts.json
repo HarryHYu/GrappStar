@@ -257,15 +257,15 @@
   ],
   "LOCK_WIRE": {
    "d": 1.0,
-   "r_centre": 7.95,
+   "r_centre": 8.1,
    "x": 10.65,
    "bushing_groove": [
-    7.3,
+    7.45,
     10.05,
     11.25
    ],
    "hub_groove": [
-    8.6,
+    8.75,
     9.925,
     11.375
    ],
@@ -1800,7 +1800,7 @@
     18.9,
     27.2
    ],
-   "volume_cm3": 3.64,
+   "volume_cm3": 3.65,
    "watertight": true,
    "nsolids": 1,
    "sgn": 1,
@@ -1837,7 +1837,7 @@
     18.7,
     18.7
    ],
-   "volume_cm3": 5.76,
+   "volume_cm3": 5.75,
    "watertight": true,
    "nsolids": 1,
    "material": "PPA-CF",
@@ -1954,8 +1954,8 @@
    "orient": null,
    "dims": [
     1.0,
-    16.9,
-    16.9
+    17.2,
+    17.2
    ],
    "volume_cm3": 0.04,
    "watertight": true,
@@ -2074,7 +2074,7 @@
     18.9,
     27.2
    ],
-   "volume_cm3": 3.64,
+   "volume_cm3": 3.65,
    "watertight": true,
    "nsolids": 1,
    "sgn": 1,
@@ -2111,7 +2111,7 @@
     18.7,
     18.7
    ],
-   "volume_cm3": 5.79,
+   "volume_cm3": 5.77,
    "watertight": true,
    "nsolids": 1,
    "material": "PPA-CF",
@@ -2228,8 +2228,8 @@
    "orient": null,
    "dims": [
     1.0,
-    16.9,
-    16.9
+    17.2,
+    17.2
    ],
    "volume_cm3": 0.04,
    "watertight": true,

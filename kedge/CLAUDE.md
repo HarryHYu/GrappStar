@@ -169,7 +169,7 @@ for the small test plate). Black parts still wait for the five sizes (`round10/c
 - CLAMP STOPS now start at |y| 9.5 (8.8 before: a cell going in from above hit them by 0.5; check37 now checks the way in of spring, bridge, both cells, plug with key, dummy).
 - SOFT RINGS (`cell_ring_1/2`, TPU 0.4) round both buttons, hole 8.0, a corner up and to the left between the solder joint and the cell.
 - KEY of the ON plug (`on_key`, PLA, never carbon filled): the plug's loop runs round its crossbar (no glue); a finger 9.1 long needs the slot that only the ON side of the tail cover has; a block covers the charge socket.
-- DRILLS: lock wire ring 0.15 further in (LW_RB fixed at 7.3, so the drill's file does not depend on FIT run), 0.75 of hub over it (0.6), 0.35 x 0.7 bevel inside the mouth. One file for PPA-CF (real pulls) and PLA (dry tries, up to 40 N). Thicker walls help little (0.6 to 0.9: 8 %): the plastic is the repair.
+- DRILLS: 0.35 x 0.7 bevel inside the mouth; LW_RB is a fixed number now (7.45), so the drill's file does not depend on FIT run. The ring over the lock wire's groove STAYS 0.6: no room outside (rail 1.0 there), and moving the groove 0.15 in halved the wire's bite in the hub (0.30 to 0.15, calc37) for 4 %. One file for PPA-CF (real pulls) and PLA (dry tries, up to 40 N). Thicker walls help little (0.6 to 0.9: 8 %): the plastic is the repair.
 - CAMERA DUMMY (TPU) for the first throws. Lens 3 mm back: NOT done, the camera would run into the leg motor holder's insert (x 21 to 25, top z -8.1, camera's underside z -9.7).
 - LAUNCHER CHECK at the true place: DART_DX=0 since round 11 (base D54). -8 left 8 mm of air at the pusher.
 

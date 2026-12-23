@@ -9,7 +9,7 @@
 | Print next | Do NOT print |
 |---|---|
 | **three drill ends:** `three_drill_ends_PLA.3mf`, 1.4 h, one hour to test | **the strong black dart parts** |
-| the flat scoop, middle size, about 1.7 h (folder anchor_c) | **all launcher plates:** a scoop needs its rope low, ours leaves at 55 cm |
+| only if you can get to dry sand: the scoop, one piece, `middle_scoop_PLA.3mf` (folder one_scoop), 4.4 h, 119 g | **all launcher plates:** a scoop needs its rope low, ours leaves at 55 cm |
 
 **Is an honest story still strong? We think yes, with three things in it.** 1. A guess written down first, and a test that could prove it wrong. 2. The reason, measured: the rod says __ kg, the dart has 0.16 kg for each drill. 3. **The strongest real test: the garden pull test, 50 pulls, five shapes, mixed order, prediction beside the result.** It needs no dart, no motor and no police answer. Say aloud: no mission, no shot, the dart does not hold. Hiding that is what would make it weak.
 
@@ -21,15 +21,15 @@
 |---|---|---|---|
 | 24 Dec | drill test, film it (shot 0); photos. An adult sends the letter to the police | 1.5 | garden plate, about 5 h; then white card, 1 h |
 | 25 to 26 Dec | rest | 0 | |
-| 27 Dec | other drill, second place, 10 tries at 1 kg; rod test there (NAIL_TEST) | 2 | three drill ends; scoop |
+| 27 Dec | other drill, second place, 10 tries at 1 kg; rod test there (NAIL_TEST) | 2 | three drill ends; scoop, 4.4 h |
 | 28 Dec | garden pull test, 30 pulls (shot 1) | 2 | |
 | 29 Dec | **write:** Conrad, how it works, 1.25 h. Type the numbers in, 0.5 h | 1.75 | |
 | 30 Dec | the last 20 pulls, 1 h. The new drill ends at 1 kg, 1 h | 2 | |
-| 31 Dec | **write:** how it works, again, 1 h. Scoop: put together, file the edge thin, 1 h | 2 | |
+| 31 Dec | **write:** how it works, again, 1 h. Scoop: file both front edges thin, 1 h | 2 | |
 | 1 Jan | free | 0 | |
 | 2 Jan | **write:** tests and progress, 2 h. Dart dry, leg by hand (shot 3), 2 h | 4 | |
-| 3 Jan | dig a bed. Scoop against the flat plough, 5 pulls each, mixed order, 60 cm long | 3 | |
-| 4 Jan | bonus: scoop in settled soil, nose pushed 3 cm in. Or reserve for rain | 3 | |
+| 3 Jan | dry sand in reach: the short sand test, 15 pulls (sheet SAND_DAY). No sand: plate and ploughs in a bed dug today | 3 | |
+| 4 Jan | reserve for rain, or for the sand test | 3 | |
 | 5 Jan | film what is missing, then cut the film | 4 | |
 | 6 Jan | read all answers aloud and rewrite, 3 h, all together; finish the film, 1 h. **6 pm: go or no go for Conrad** | 4 | |
 | 7 Jan | helper checks length and link; hand in and pay | 2 | |
@@ -41,6 +41,6 @@
 | 13 Jan | repair and hand in, all together | 3 | |
 | 14 to 15 Jan | reserve, 15 is the last day for Diamond | 1 | |
 
-**The bonus is a guess:** in our sum the scoop then bites in every settled soil (68 of 100 if the soil is twice as hard), without the push in only 8 of 100. Lay the arm down, pull slowly, stop at 5 kg.
+**Changed on 24 December:** the older scoop in two parts and its bonus test in settled soil are taken out. The new scoop is one piece and only for **dry sand**. Our own sums say it slides on lawn and settled soil. No dry sand in reach? Leave it out, nothing else waits for it.
 
 **The one thing that can still go wrong: the scoop fails too.** Nobody has pulled it yet. Never build the film on it: the 50 pulls carry the story.

@@ -221,9 +221,9 @@ jobs:
             base/tools
             docs/build
             docs/learn
-            docs/next_version/anchor_c
             docs/next_version/anchor_tests
             docs/next_version/drill_bite
+            docs/next_version/one_scoop
             docs/next_version/which_ground
             docs/report
             docs/rover

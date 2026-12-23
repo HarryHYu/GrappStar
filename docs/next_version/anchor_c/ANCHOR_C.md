@@ -1,5 +1,7 @@
 # Anchor C: a light scoop that the winch pulls into the ground
 
+**Replaced by [`one_scoop`](../one_scoop/ONE_SCOOP.md) on 24 December 2026.** This page stays as history: do not print from here.
+
 24 December 2026, third version. **Simulated and calculated. Nothing here was printed, thrown or pulled.** Every number is MEASURED (by others), CALCULATED or GUESSED. The first version had a mistake: its simulation began with the nose already 6 cm in the ground, and it left out how hard the soil is. In this third version the blade is flatter (25 degrees instead of 30), see section 5.
 
 **Read this first: a newer scoop made together with team A is in `../one_scoop`. Print that one first.** What changed after this page was written:

@@ -55,6 +55,7 @@ double tilt = 0, flankRest = 0, invRest = 175, rollFrom = -1; int side = 1; bool
 uint64_t lastAdvanceUs = 0;
 struct Knobs {
   bool inaDead = false, legAir = false, drillJam = false, kickJam = false, deployJam = false, imuDead = false;
+  bool imuGone = false, busStuck = false;
   double railV = 7.6, accelNoise = 0.02, soilAt = -1;   // soilAt: v4.1 soil, see soilStuck
   bool drillGearReverse = false;                // v32 as built: direct drive (a tip planetary would reverse the sleeves)
   uint32_t imuXferUs = 0;
@@ -217,7 +218,7 @@ ImuReport makeReport(uint8_t sensor, uint64_t t) {
 }
 void collect(Sensor& s, uint8_t id, uint64_t now, std::vector<ImuReport>& out) {
   if (!s.intervalUs) return;
-  if (!s.nextUs || K.imuDead) { s.nextUs = now + s.intervalUs; return; }
+  if (!s.nextUs || K.imuDead || K.imuGone) { s.nextUs = now + s.intervalUs; return; }
   int n = 0;
   while (s.nextUs <= now && n < 80) { out.push_back(makeReport(id, s.nextUs)); s.nextUs += s.intervalUs; n++; }
   if (s.nextUs <= now) s.nextUs = now + s.intervalUs;   // far behind (debugger pause): the chip drops reports too
@@ -238,7 +239,7 @@ void setPin(int gpio, int d) { Lock l(mu); advance(); pin(gpio) = d < 0 ? 0 : (d
 
 bool i2cProbe(uint8_t addr) {
   Lock l(mu);
-  return (addr == INA_ADDR && !K.inaDead) || (addr == BNO_ADDR && bnoPresent);
+  return (addr == INA_ADDR && !K.inaDead) || (addr == BNO_ADDR && bnoPresent && !K.imuGone);
 }
 bool i2cWrite(uint8_t addr, const uint8_t* d, int n) {
   Lock l(mu);
@@ -261,16 +262,18 @@ int i2cRead(uint8_t addr, uint8_t* d, int n) {
   return n;
 }
 
-bool imuPresent() { Lock l(mu); return bnoPresent; }
+bool imuPresent() { Lock l(mu); return bnoPresent && !K.imuGone; }
+bool imuAcks() { Lock l(mu); return bnoPresent && !K.imuGone && !K.busStuck; }
+bool busStuck() { Lock l(mu); return K.busStuck; }
 bool imuEnable(uint8_t sensor, uint32_t intervalUs) {
   Lock l(mu);
-  if (!bnoPresent || K.imuDead) return false;
+  if (!bnoPresent || K.imuDead || K.imuGone) return false;
   Sensor* s = sensor == 0x01 ? &accel : (sensor == 0x08 ? &grv : nullptr);
   if (!s) return false;
   s->intervalUs = intervalUs; s->nextUs = 0;
   return true;
 }
-bool imuTakeReset() { Lock l(mu); bool r = imuResetPending; imuResetPending = false; return r; }
+bool imuTakeReset() { Lock l(mu); if (K.imuGone) return false; bool r = imuResetPending; imuResetPending = false; return r; }
 // a trace that has finished hands its last (resting) gravity to the plant attitude (tilt off belly down, side by the
 // sign of the chip y component), so the leg and the pods can move the dart from there
 void adoptTraceEnd(uint64_t now) {
@@ -348,6 +351,8 @@ static bool parseBool(const std::string& v, bool& out) {
 //   rail_v=<volts>   motor rail voltage read by the INA219 (default 7.6)
 //   kick_pos=<0..3800>, deploy_pos=<0..1550>        put the leg / the pods somewhere
 //   imu_dead=0|1     BNO085 stops sending reports
+//   imu_gone=0|1     BNO085 off the bus (wire open, no power): no acknowledge. Back to 0 = it starts again after a reset
+//   bus_stuck=0|1    a data line held low: every I2C transfer fails after 20 ms
 //   bno_reset=1      BNO085 resets: all reports off until re-enabled, wasReset() true once
 //   imu_xfer_us=<us> simulated I2C time of each sh2_service() call that moves data (default 0)
 //   accel_noise=<m/s^2>  accelerometer noise amplitude (default 0.02)
@@ -369,6 +374,12 @@ bool setKnob(const std::string& key, const std::string& v, std::string& err) {
   }
   if (key == "ina_brownout") { inaPowerOn(); return true; }
   if (key == "imu_dead") { if (!parseBool(v, b)) { err = "imu_dead: want 0 or 1"; return false; } K.imuDead = b; return true; }
+  if (key == "bus_stuck") { if (!parseBool(v, b)) { err = "bus_stuck: want 0 or 1"; return false; } K.busStuck = b; return true; }
+  if (key == "imu_gone") {
+    if (!parseBool(v, b)) { err = "imu_gone: want 0 or 1"; return false; }
+    if (K.imuGone && !b) imuResetPending = true;
+    K.imuGone = b; accel = Sensor(); grv = Sensor(); fifo.clear(); return true;
+  }
   if (key == "bno_reset") { accel = Sensor(); grv = Sensor(); fifo.clear(); imuResetPending = true; return true; }
   if (!num) { err = "unknown knob or not a number: " + key + "=" + v; return false; }
   if (key == "rail_v") { K.railV = x; return true; }

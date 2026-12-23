@@ -1,0 +1,387 @@
+{
+ "dry sand": {
+  "short stick, 3 cm": {
+   "best": 0.2,
+   "low": 0.1,
+   "high": 0.9,
+   "hansen": [
+    0.1,
+    0.1,
+    0.7
+   ],
+   "leaning_formula": [
+    0.1,
+    0.1,
+    0.7
+   ]
+  },
+  "stick, 5 cm": {
+   "best": 0.7,
+   "low": 0.3,
+   "high": 2.5,
+   "hansen": [
+    0.3,
+    0.5,
+    1.9
+   ],
+   "leaning_formula": [
+    0.3,
+    0.5,
+    1.9
+   ]
+  },
+  "stick, 5 cm, leaning": {
+   "best": 0.6,
+   "low": 0.3,
+   "high": 2.3,
+   "hansen": [
+    0.3,
+    0.4,
+    1.8
+   ],
+   "leaning_formula": [
+    0.3,
+    0.4,
+    0.9
+   ]
+  },
+  "screw, 5 cm": {
+   "best": 1.2,
+   "low": 0.5,
+   "high": 3.3,
+   "hansen": [
+    0.5,
+    0.8,
+    2.5
+   ],
+   "leaning_formula": [
+    0.5,
+    0.8,
+    2.5
+   ]
+  },
+  "plough, 5 cm": {
+   "best": 2.7,
+   "low": 0.9,
+   "high": 9.5,
+   "hansen": [
+    1.2,
+    2.1,
+    7.3
+   ],
+   "leaning_formula": [
+    0.9,
+    1.8,
+    3.8
+   ]
+  }
+ },
+ "damp sand": {
+  "short stick, 3 cm": {
+   "best": 2.6,
+   "low": 0.6,
+   "high": 5.4,
+   "hansen": [
+    1.3,
+    2.6,
+    4.1
+   ],
+   "leaning_formula": [
+    1.3,
+    2.6,
+    4.1
+   ]
+  },
+  "stick, 5 cm": {
+   "best": 6.3,
+   "low": 1.3,
+   "high": 13.1,
+   "hansen": [
+    3.2,
+    6.3,
+    10.1
+   ],
+   "leaning_formula": [
+    3.2,
+    6.3,
+    10.1
+   ]
+  },
+  "stick, 5 cm, leaning": {
+   "best": 2.9,
+   "low": 1.2,
+   "high": 12.4,
+   "hansen": [
+    3.0,
+    6.0,
+    9.6
+   ],
+   "leaning_formula": [
+    1.9,
+    2.9,
+    4.5
+   ]
+  },
+  "screw, 5 cm": {
+   "best": 7.2,
+   "low": 2.1,
+   "high": 15.2,
+   "hansen": [
+    3.8,
+    7.2,
+    11.7
+   ],
+   "leaning_formula": [
+    3.8,
+    7.2,
+    11.7
+   ]
+  },
+  "plough, 5 cm": {
+   "best": 11.2,
+   "low": 7.1,
+   "high": 48.3,
+   "hansen": [
+    13.1,
+    23.8,
+    37.1
+   ],
+   "leaning_formula": [
+    7.1,
+    11.2,
+    22.6
+   ]
+  }
+ },
+ "dug bed": {
+  "short stick, 3 cm": {
+   "best": 2.6,
+   "low": 0.7,
+   "high": 5.1,
+   "hansen": [
+    1.5,
+    2.6,
+    3.9
+   ],
+   "leaning_formula": [
+    1.5,
+    2.6,
+    3.9
+   ]
+  },
+  "stick, 5 cm": {
+   "best": 6.0,
+   "low": 1.6,
+   "high": 11.9,
+   "hansen": [
+    3.5,
+    6.0,
+    9.1
+   ],
+   "leaning_formula": [
+    3.5,
+    6.0,
+    9.1
+   ]
+  },
+  "stick, 5 cm, leaning": {
+   "best": 3.3,
+   "low": 1.5,
+   "high": 11.4,
+   "hansen": [
+    3.3,
+    5.8,
+    8.8
+   ],
+   "leaning_formula": [
+    2.2,
+    3.3,
+    4.7
+   ]
+  },
+  "screw, 5 cm": {
+   "best": 7.0,
+   "low": 2.4,
+   "high": 13.9,
+   "hansen": [
+    3.9,
+    7.0,
+    10.7
+   ],
+   "leaning_formula": [
+    3.9,
+    7.0,
+    10.7
+   ]
+  },
+  "plough, 5 cm": {
+   "best": 11.7,
+   "low": 8.2,
+   "high": 42.6,
+   "hansen": [
+    13.6,
+    22.6,
+    32.8
+   ],
+   "leaning_formula": [
+    8.2,
+    11.7,
+    19.4
+   ]
+  }
+ },
+ "settled garden soil": {
+  "short stick, 3 cm": {
+   "best": 8.0,
+   "low": 1.9,
+   "high": 15.3,
+   "hansen": [
+    4.8,
+    8.0,
+    11.7
+   ],
+   "leaning_formula": [
+    4.8,
+    8.0,
+    11.7
+   ]
+  },
+  "stick, 5 cm": {
+   "best": 18.9,
+   "low": 3.9,
+   "high": 35.7,
+   "hansen": [
+    11.2,
+    18.9,
+    27.4
+   ],
+   "leaning_formula": [
+    11.2,
+    18.9,
+    27.4
+   ]
+  },
+  "stick, 5 cm, leaning": {
+   "best": 9.4,
+   "low": 3.8,
+   "high": 34.3,
+   "hansen": [
+    10.8,
+    18.1,
+    26.4
+   ],
+   "leaning_formula": [
+    6.6,
+    9.4,
+    13.4
+   ]
+  },
+  "screw, 5 cm": {
+   "best": 20.8,
+   "low": 5.7,
+   "high": 40.8,
+   "hansen": [
+    11.7,
+    20.8,
+    31.4
+   ],
+   "leaning_formula": [
+    11.7,
+    20.8,
+    31.4
+   ]
+  },
+  "plough, 5 cm": {
+   "best": 33.9,
+   "low": 23.7,
+   "high": 129.3,
+   "hansen": [
+    44.5,
+    69.3,
+    99.5
+   ],
+   "leaning_formula": [
+    23.7,
+    33.9,
+    59.6
+   ]
+  }
+ },
+ "firm lawn": {
+  "short stick, 3 cm": {
+   "best": 21.3,
+   "low": 4.3,
+   "high": 38.0,
+   "hansen": [
+    13.6,
+    21.3,
+    29.2
+   ],
+   "leaning_formula": [
+    13.6,
+    21.3,
+    29.2
+   ]
+  },
+  "stick, 5 cm": {
+   "best": 49.3,
+   "low": 8.9,
+   "high": 90.0,
+   "hansen": [
+    31.9,
+    49.3,
+    69.2
+   ],
+   "leaning_formula": [
+    31.9,
+    49.3,
+    69.2
+   ]
+  },
+  "stick, 5 cm, leaning": {
+   "best": 22.8,
+   "low": 8.7,
+   "high": 86.2,
+   "hansen": [
+    30.6,
+    47.5,
+    66.3
+   ],
+   "leaning_formula": [
+    17.2,
+    22.8,
+    33.4
+   ]
+  },
+  "screw, 5 cm": {
+   "best": 53.4,
+   "low": 12.1,
+   "high": 102.7,
+   "hansen": [
+    31.2,
+    53.4,
+    79.0
+   ],
+   "leaning_formula": [
+    31.2,
+    53.4,
+    79.0
+   ]
+  },
+  "plough, 5 cm": {
+   "best": 88.4,
+   "low": 61.6,
+   "high": 330.5,
+   "hansen": [
+    127.2,
+    174.7,
+    254.2
+   ],
+   "leaning_formula": [
+    61.6,
+    88.4,
+    155.8
+   ]
+  }
+ }
+}

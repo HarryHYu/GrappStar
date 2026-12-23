@@ -37,8 +37,9 @@ G = 9.81
 MODEL = dict(
     # the soil check of 23 December 2026: best estimate (None: no single value), low, high, in N. The older 49 and 17 N were inputs, not results
     pull_n=dict(loam_settled=(38.0, 20.0, 60.0), bed_dug=(17.0, 10.0, 28.0), sand_damp=(14.0, 8.0, 25.0), sand_dry=(6.0, 3.0, 14.0), lawn_hard=(None, 10.0, 60.0)),
-    stick_n=dict(loam_settled=(97.0, 64.0, 130.0), bed_dug=(32.0, 19.0, 45.0), sand_damp=(35.0, 22.0, 48.0), sand_dry=(8.0, 3.0, 14.0), lawn_hard=(240.0, 150.0, 340.0)),   # stick 20 mm, 100 mm deep
-    dart_per_stick=dict(loam_settled=(0.42, 0.34, 0.50), bed_dug=(0.54, 0.45, 0.63), sand_damp=(0.41, 0.33, 0.51), sand_dry=(0.8, 0.5, 1.3)),
+    # stick 20 mm, 100 mm deep: kedge/soil/stick.py. Widened on 24 December 2026, before any pull: the formulas differ by 4 times
+    stick_n=dict(loam_settled=(90.0, 21.0, 165.0), bed_dug=(31.0, 9.0, 55.0), sand_damp=(33.0, 9.0, 63.0), sand_dry=(7.0, 3.0, 16.0), lawn_hard=(230.0, 45.0, 420.0)),
+    dart_per_stick=dict(loam_settled=(0.42, 0.25, 1.5), bed_dug=(0.55, 0.25, 1.5), sand_damp=(0.42, 0.25, 1.5), sand_dry=(0.9, 0.25, 1.5)),      # wide on purpose: it does not predict the dart, SOIL_CHECK.md section 7
     k_n_mm=0.125, f0_n=7.0, free_mm=165.1,                          # base/spec/params.py SPRING, from the data sheet
     pre_mm=23.8, stroke_mm=240.9,                                   # base/physics/d51.py SPRING_PRE, STROKE
     sled_kg=0.1473, drum_kg=0.02934, line_n=0.423, spring_kg=0.0530, mu=0.30, dart_kg=0.2547,    # base/physics/d51.py hand_check, stroke_load
@@ -51,7 +52,7 @@ MODEL = dict(
 R_CORE, R_FULL, LINE_MM2 = 20.0, 27.0, 1.15                         # drum: core and full radius (mm), packed area of the rope (base/physics/d51.py)
 SOIL = dict(bed_dug="dug bed", loam_settled="settled moist soil", sand_dry="dry sand", sand_damp="damp sand", lawn_hard="hard lawn", ground_dry="dry hard ground", other="other soil")
 WRONG = dict(bed_dug=(None, 35.0), loam_settled=(20.0, None), sand_dry=(None, 16.0))        # what was fixed before the first pull: a mean below or above this says the sums are wrong
-STICK_WRONG = dict(bed_dug=(None, 70.0), loam_settled=(40.0, None))
+STICK_WRONG = dict(bed_dug=(None, 70.0), loam_settled=(20.0, None))
 # one drill in the hand, about 45 degrees, and the whole dart: share of tries that bite, low and high, by soil and push. Same soil check, section 7 and 4.3
 BITE = {("bed_dug", 20): (0, 0.5), ("bed_dug", 150): (0.8, 1), ("bed_dug", 300): (0.8, 1), ("lawn_hard", 20): (0, 0.1), ("lawn_hard", 150): (0.3, 0.7), ("lawn_hard", 300): (0.5, 1),
         ("ground_dry", 20): (0, 0.1), ("ground_dry", 150): (0, 0.1), ("ground_dry", 300): (0, 0.1),
@@ -405,7 +406,7 @@ def do_t9(rows, t0):
         for q in g:
             n, w, d = right_kg(t0, q["peak_kg"]) * G, q["stick_mm"], q["deep_mm"]
             q["ok"] = 15 <= w <= 32 and 70 <= d <= 130                     # further away the turning into 20 x 100 mm is only a guess
-            x.append(n * (20 / w) ** 0.6 * (100 / d) ** (2.0 if kind == "sand_dry" else 1.6))        # powers read off the formula that made the prediction
+            x.append(n * (20 / w) ** 0.6 * (100 / d) ** (2.25 if kind == "sand_dry" else 1.5))       # powers read off the formula that made the prediction (kedge/soil/stick.py)
             held.append(q["stopped_by"] == "limit")
         o = dict(soil_no=no, soil=kind, x=x, held=held, size=size(x), raw=size([right_kg(t0, q["peak_kg"]) * G for q in g]), usable=all(q["ok"] for q in g), date=dates(g),
                  stick=f"{np.mean([q['stick_mm'] for q in g]):.0f} mm thick, {np.mean([q['deep_mm'] for q in g]):.0f} mm deep")
@@ -824,11 +825,11 @@ def report(R, rows, notes, made_up, figs):
         o += ["The rod number is the energy of the drop divided by the depth and by the area of the rod. It compares soils, it is not the stickiness of the model.", ""]
     if R["T9"]:
         o += ["### T9 The stick", "", "Turned into a stick 20 mm thick and 100 mm deep, so that days and sticks can be compared.", ""]
-        o += table(["Soil", "Your stick", "Pulls", "Mean (N)", "SD (N)", "95 % of the mean (N)", "Smallest to largest (N)", "Predicted (N)", "Verdict", "So the dart should hold (N)"],
+        o += table(["Soil", "Your stick", "Pulls", "Mean (N)", "SD (N)", "95 % of the mean (N)", "Smallest to largest (N)", "Predicted (N)", "Verdict", "The dart may hold (N)"],
                    [[f"{a['soil_no']:.0f} {SOIL[a['soil']]}", a["stick"], a["size"]["n"], ("at least " if any(a["held"]) else "") + f3(a["size"]["mean"]), "" if any(a["held"]) or a["size"]["sd"] is None else f3(a["size"]["sd"]), "" if any(a["held"]) else ci(a["size"]),
                      f"{f3(a['size']['min'])} to {f3(a['size']['max'])}", f"{a['want'][1]:.0f} to {a['want'][2]:.0f}" if "want" in a else "", a.get("verdict", "" if a["usable"] else "stick too thin, thick, short or long to compare"),
                      f"{f3(a['dart'][1])} to {f3(a['dart'][2])}" if "dart" in a else ""] for a in R["T9"]])
-        o += [f"**Soil {a['soil_no']:.0f}, {SOIL[a['soil']]}: the soil here is not what the sums took. Do not trust their pull for this ground, trust T2.**" for a in R["T9"] if a.get("soil_wrong")] + [""]
+        o += [f"**Soil {a['soil_no']:.0f}, {SOIL[a['soil']]}: the soil here is not what the sums took. Do not trust their pull for this ground, trust T2.**" for a in R["T9"] if a.get("soil_wrong")] + ["The last column is wide because it is a quarter of the stick to one and a half times the stick. The stick compares soils and days. It does not predict the dart; only pulls with both in the same soil do.", ""]
     t = R["T1"]
     if t["hand"] or t["dart"]:
         o += ["### T1 The drills", ""]

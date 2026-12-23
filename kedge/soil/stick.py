@@ -1,64 +1,70 @@
-"""10. The stick test: an upright round stick pulled level at the ground. One method for sticks 10 to 20 mm thick and 50 to 300 mm deep, with checks on
-published pulls (sources in SOIL_CHECK.md, section 7). A stiff free stick: the soil presses in front above the turning point and behind below it.
-Three soil pressures: hansen (Brinch Hansen 1961), wedge (slope of the narrow blade wedge, capped by hansen), broms (3 Kp and 3 + z/2w, capped at 9).
-What the published pulls say: broms is too low in every ground with friction (2.6 to 5 times), right only for smooth glass beads and pure clay. wedge and
-hansen are the same for a stick. Measured / hansen: 0.7 to 2.6 in ground with cohesion, 0.9 to 3.4 in crushed stone, 1.6 in glass beads.
-DECISION: best = 0.85 x hansen, middle soil (0.85 is the factor of a road research report for real piles); dry sand 1.5 x hansen.
-Low end = broms, middle soil. High end = 1.3 x hansen, strong soil (90 %). So the range holds both formulas and the strongest tent peg.
+"""10. The stick test: an upright round stick pulled level at the ground. One method for sticks 10 to 20 mm thick and 50 to 300 mm deep, checked on
+published pulls (sources: SOIL_CHECK.md, section 7). A stiff free stick: the soil presses in front above the turning point and behind below it.
+Two soil pressures: hansen (Brinch Hansen 1961, cohesion and friction help each other) and broms (3 Kp and 3 + z/2w, capped at 9, friction does not help
+the cohesion). The smooth narrow blade wedge gives 8 to 14 % less than hansen for an upright stick in loam (argument "wedge").
+
+DECISION
+  best  = hansen, middle soil of the class. 20 test shafts in five soils with the same proportions as the stick: measured / hansen 0.8 to 1.4, average 1.0.
+          Dry sand 1.5 x hansen: there hansen is low (glass beads 1.0 to 1.6, crushed stone about 1.4 at these proportions).
+  low   = broms, middle soil. The same shafts show broms 2.9 to 3.5 times too low, so the low end is unlikely. It is kept because the top 10 cm of a
+          garden can be dry, cracked or loose, and because the older sums disagreed about exactly this.
+  high  = 1.3 x hansen, strong soil of the class (90 %).
 Needs numpy only:  python3 stick.py [quick]"""
 import json, math, sys, numpy as np
 from soil import R, wedge, hansen_K
-KN = 4448.2
-_B = np.radians(np.arange(8, 80, .25))
-def fast(d, w, ph, de, c, g):
-    """soil.wedge() for an upright stick, all slip angles at once"""
-    p = R(ph); b = _B[_B + p < math.pi / 2 - .02]; cb, k = 1 / np.tan(b), 1 / np.tan(b + p); r = d * cb
-    H = (g * d * r / 2 * (w + 2 * r / 3) + c * d * (1 + cb * k) * (w + r)) / (1 / math.tan(R(90 + de)) + k)
-    return float(H[H > 0].min())
+
+def _slope(z, w, ph, de, c, g):                                       # push of the soil per metre of depth from the blade wedge
+    d = .03 * w; a = max(z - d, 1e-5); return (wedge(z + d, w, 90, ph, de, c, g)[0] - wedge(a, w, 90, ph, de, c, g)[0]) / (z + d - a)
 def press(z, w, c, ph, g, f, de=0.):
     if f == "broms": kp = math.tan(R(45 + ph / 2)) ** 2; return (3 * kp * g * z * (ph > 1) + min(3 + .5 * z / w, 9) * c) * w
     k = hansen_K(ph, z / w); h = (k[0] * g * z + k[1] * c) * w
-    if f == "hansen": return h
-    d = .03 * w; a = max(z - d, 1e-5); return min(h, (fast(z + d, w, ph, de, c, g) - fast(a, w, ph, de, c, g)) / (z + d - a))
-def stick(L, w, c, ph, g, f="wedge", e=0., n=40, de=0.):
-    """largest level pull (N) from the balance of forces and turning moments; the pull acts e above the ground; c may be a function of the depth"""
-    z = (np.arange(n) + .5) * L / n; p = np.array([press(x, w, c(x) if callable(c) else c, ph, g, f, de) for x in z]) * L / n
+    return h if f == "hansen" else min(h, _slope(z, w, ph, de, c, g))
+def _p(L, w, c, ph, g, f, n, de=0.):
+    z = (np.arange(n) + .5) * L / n; return z, np.array([press(x, w, c(x) if callable(c) else c, ph, g, f, de) for x in z]) * L / n
+def stick(L, w, c, ph, g, f="hansen", e=0., n=40, de=0.):
+    """largest level pull (N) from the balance of forces and turning moments. L deep, w thick (m), c in Pa (or a function of the depth), g in N/m3, the pull acts e above the ground"""
+    z, p = _p(L, w, c, ph, g, f, n, de)
     P = np.r_[0, np.cumsum(p)]; M = np.r_[0, np.cumsum(p * (z + e))]; y = M - M[-1] / 2; i = int(np.searchsorted(y, 0)); t = -y[i - 1] / (y[i] - y[i - 1])
     return float(2 * (P[i - 1] + t * (P[i] - P[i - 1])) - P[-1])
-F3 = ("hansen", "wedge", "broms")
+def shove(L, w, c, ph, g, f): return float(_p(L, w, c, ph, g, f, 40)[1].sum())      # pushed along without turning
+
 # cohesion kPa, friction deg, weight kN/m3: the classes of ranges.py. Dry sand = its loose and its firm class together
 CL = {"sand_dry": [((0, 0), (30, 34), (14.5, 15.8)), ((0, .3), (35, 40), (15.8, 17))], "sand_damp": [((.5, 2), (32, 38), (16, 18))], "bed_dug": [((1, 3), (25, 31), (11, 14))],
       "loam_settled": [((3, 8), (27, 33), (14, 18))], "lawn_hard": [((8, 18), (28, 35), (15, 18))]}
+BEST, HIGH = dict(sand_dry=1.5), 1.3                                  # factors on hansen: best value (1 where nothing stands), high end
 def soils(k, n, seed=11):
     rng = np.random.default_rng(seed); u = lambda r: float(rng.uniform(*r)); o = []
-    for i in range(n): c, p, g = CL[k][i % len(CL[k])]; ph = u(p); o.append((u(c) * 1e3, ph, u(g) * 1e3, ph * u((0, .67))))
+    for i in range(n): c, p, g = CL[k][i % len(CL[k])]; o.append((u(c) * 1e3, u(p), u(g) * 1e3))
     return o
-BEST = dict(sand_dry=1.5)                                            # factor on hansen for the best value, 0.85 for all other grounds
-def spread(k, L, w, n=200, e=0.):
-    v = {f: np.array([stick(L, w, c, p, g, f, e, 24) for c, p, g, _ in soils(k, n)]) for f in ("hansen", "broms")}; q = lambda f, x: float(np.percentile(v[f], x))
-    return dict(best=BEST.get(k, .85) * q("hansen", 50), low=min(q("broms", 50), .7 * q("hansen", 10)), high=1.3 * q("hansen", 90), hansen=[q("hansen", x) for x in (10, 50, 90)], broms=[q("broms", x) for x in (10, 50, 90)])
+def spread(k, L, w, n=400, e=0.):
+    v = {f: [stick(L, w, c, p, g, f, e, 24) for c, p, g in soils(k, n)] for f in ("hansen", "broms")}; h, b = ([float(x) for x in np.percentile(v[f], (10, 50, 90))] for f in ("hansen", "broms"))
+    return dict(best=BEST.get(k, 1) * h[1], low=min(b[1], h[0]), high=HIGH * h[2], hansen=h, broms=b)
+
 def published():
-    r = []; inch, psf, pcf = .0254, 47.88, 157.09
-    def add(src, L, w, e, meas, c, ph, g): r.append((src, L / w, meas, [stick(L, w, c, ph, g, f, e) for f in F3]))
+    """name, measured N, hansen N, broms N"""
+    r, inch, lb, psf, pcf = [], .0254, 4.4482, 47.88, 157.09
+    def add(name, m, L, w, c, ph, g, e=0., fn=None): r.append((name, m, *((fn(L, w, c, ph, g, f) if fn else stick(L, w, c, ph, g, f, e, 60)) for f in ("hansen", "broms"))))
+    for s, w, g, ph, c, m in (("elastic silt", 8, 110, 31, 400, 3900), ("sandy lean clay", 8, 127, 34, 350, 4600), ("sandy silt to clay", 8, 122, 31, 350, 4500), ("silt to fat clay", 9, 114, 30, 200, 3700), ("sandy silt", 9, 110, 40, 150, 4650)):
+        add(f"shafts {w*25.4:.0f} x 1219 mm, pulled 1.2 m up, {s}, c {c*psf/1e3:.0f} phi {ph} (mean of about 4)", m * lb, 48 * inch, w * inch, c * psf, ph, g * pcf, 48 * inch)
     prof = lambda z: [3.0, 2.5, 1.5, 1.6, 1.9, 1.9, 1.9][min(6, int(z / inch / 6))] * 1000 * psf
-    add("post 178 thick, 965 deep, stiff clay, c 72 to 144 kPa, phi 0 (mean of wood and steel)", 38 * inch, 7 * inch, 21 * inch, 3.5 * KN, prof, 0, 123 * pcf)
-    for L, a, b in ((18, 1.32, 1.28), (24, 2.24, 1.46), (30, 2.74, 2.17), (38, 4.08, 5.54)):
-        add(f"post 178 thick, {L*25.4:.0f} deep, clay, c 24 kPa, phi 15 by slow shear test (mean of 2)", L * inch, 7 * inch, 21 * inch, (a + b) / 2 * KN, 504 * psf, 14.7, 126.9 * pcf)
-    for ph in (48, 55):
-        for L, a, b in ((18, 1.20, .86), (24, 2.71, 1.10), (30, 2.92, 2.51), (38, 5.47, 4.81)):
-            add(f"post 178 thick, {L*25.4:.0f} deep, crushed stone, phi {ph} (mean of 2)", L * inch, 7 * inch, 21 * inch, (a + b) / 2 * KN, 0, ph, 140 * pcf)
+    add("posts 178 x 965 mm, pulled 0.53 m up, stiff wet clay, strength 72 to 144 kPa (mean of 2)", 3500 * lb, 38 * inch, 7 * inch, prof, 0, 123 * pcf, 21 * inch)
+    for L, a, b in ((18, 1.32, 1.28), (24, 2.24, 1.46), (30, 2.74, 2.17), (38, 4.08, 5.54)): add(f"posts 178 x {L*25.4:.0f} mm, stiff wet clay, strength 52 kPa (mean of 2)", (a + b) / 2e-3 * lb, L * inch, 7 * inch, 7.57 * 6895, 0, 126.9 * pcf, 21 * inch)
+    for L, a, b in ((18, 1.20, .86), (24, 2.71, 1.10), (30, 2.92, 2.51), (38, 5.47, 4.81)): add(f"posts 178 x {L*25.4:.0f} mm, crushed stone, phi 48 to 55, middle (mean of 2)", (a + b) / 2e-3 * lb, L * inch, 7 * inch, 0, 51.5, 140 * pcf, 21 * inch)
+    for w, d in ((.019, .051), (.016, .0465), (.0047, .095)): add(f"rod {w*1e3:.1f} x {d*1e3:.0f} mm dragged through glass beads, phi 26", 2.43 * 2500 * 9.81 * w * d * d, d, w, 0, 26, 15e3, fn=shove)
+    add("blade 50 x 100 mm upright, c 10 phi 30, pushed along (their finite elements, not measured)", 660, .1, .05, 10e3, 30, 16e3, fn=shove)
     return r
 if __name__ == "__main__":
-    print("upright wedge check, new against soil.py: %.1f %.1f N" % (fast(.1, .02, 30, 10, 5e3, 16e3), wedge(.1, .02, 90, 30, 10, 5e3, 16e3)[0]))
-    print("\nmeasured / formula (over 1: the formula is too low)      depth/thickness, measured, hansen, wedge, broms")
-    for s, q, m, v in published(): print(f"  {s:88s} {q:4.1f} {m:7.0f} N  " + " ".join(f"{m/x:6.2f}" for x in v))
-    print("\ntent pegs, measured mean of 6, and each formula for the soil class (10 / 50 / 90 %), thickness 6.4 and 10 mm (not stated by the author)")
+    print("measured / formula. Over 1: the formula is too low".ljust(100) + "measured   hansen   broms")
+    for s, m, h, b in published(): print(f"  {s:98s}{m:8.0f} N {m/h:7.2f} {m/b:7.2f}")
+    print("\ntent pegs, mean of 6 pulls each. Soil values and thickness not stated by the author: soil class taken from the word used, thickness 6.4 and 10 mm")
     for k, L, m in (("loam_settled", .152, 83), ("loam_settled", .229, 243), ("sand_damp", .152, 32), ("sand_damp", .229, 108), ("sand_dry", .152, 32)):
-        for w in (.0064, .010): s = spread(k, L, w, 60); print(f"  {k:13s} {L*1e3:.0f} x {w*1e3:4.1f}: measured {m:4d} N; " + "; ".join(f"{f} " + "/".join(f"{x:.0f}" for x in s[f]) for f in ("hansen", "broms")), flush=True)
+        for w in (.0064, .010): s = spread(k, L, w, 100); print(f"  {k:13s} {L*1e3:.0f} x {w*1e3:4.1f} mm: measured {m:4d} N, method {s['best']:.0f} ({s['low']:.0f} to {s['high']:.0f})   broms {s['broms'][1]:.0f}")
+    s = [(c, p, g) for c, p, g in soils("loam_settled", 40)]; print("\nblade wedge / hansen for the 20 x 100 stick in 40 loams: %.2f to %.2f" % (lambda v: (min(v), max(v)))([stick(.1, .02, c, p, g, "wedge", 0, 24) / stick(.1, .02, c, p, g, "hansen", 0, 24) for c, p, g in s]))
     if "quick" in sys.argv: sys.exit()
     out = {}; print("\nTHE PREDICTION, N: best (low to high)")
     for k in CL:
-        for w, L, e in ((.02, .1, 0), (.01, .05, 0), (.01, .05, .007), (.01, .1, 0), (.02, .05, 0), (.015, .1, 0), (.02, .2, 0), (.02, .3, 0)):
-            s = spread(k, L, w, e=e); key = f"{k}_{w*1e3:.0f}x{L*1e3:.0f}" + ("_eye7" if e else ""); out[key] = {a: ([round(x, 1) for x in b] if isinstance(b, list) else round(b, 1)) for a, b in s.items()}
-            print(f"  {key:26s} {s['best']:6.1f} ({s['low']:.1f} to {s['high']:.1f})   hansen {s['hansen'][1]:.0f}, broms {s['broms'][1]:.0f}", flush=True)
+        for w, L in ((10, 50), (10, 100), (15, 100), (20, 50), (20, 100), (20, 150), (20, 200), (20, 300)):
+            s = spread(k, L / 1e3, w / 1e3); out[f"{k}_{w}x{L}"] = {a: ([round(x, 1) for x in b] if isinstance(b, list) else round(b, 1)) for a, b in s.items()}
+            print(f"  {k:13s} {w} x {L:3d} mm: {s['best']:7.1f} ({s['low']:.1f} to {s['high']:.1f})", flush=True)
+        t = lambda L, w: float(np.median([stick(L, w, c, p, g, "hansen", 0, 24) for c, p, g in soils(k, 100)])); print(f"     near 20 x 100 the pull grows with thickness ^ {math.log(t(.1, .028)/t(.1, .018))/math.log(28/18):.2f} and depth ^ {math.log(t(.13, .02)/t(.07, .02))/math.log(13/7):.2f}")
     json.dump(out, open("stick.json", "w"), indent=0)

@@ -1,0 +1,62 @@
+{
+ "stick, 5 cm (stick)": {
+  "highest_hold_firm_soil_N": 92,
+  "bending_mm": 19.9,
+  "stress_at_stop_MPa": 10.3,
+  "stress_at_100N_MPa": 20.6,
+  "allowed_MPa": 40.0,
+  "safety_at_stop": 3.9,
+  "safety_at_100N": 1.9,
+  "allowed_pull_N": 194
+ },
+ "stick, 5 cm, leaning (stick)": {
+  "highest_hold_firm_soil_N": 88,
+  "bending_mm": 21.1,
+  "stress_at_stop_MPa": 10.9,
+  "stress_at_100N_MPa": 21.8,
+  "allowed_MPa": 40.0,
+  "safety_at_stop": 3.7,
+  "safety_at_100N": 1.8,
+  "allowed_pull_N": 183
+ },
+ "screw, 5 cm (screw)": {
+  "highest_hold_firm_soil_N": 134,
+  "bending_mm": 19.4,
+  "stress_at_stop_MPa": 10.0,
+  "stress_at_100N_MPa": 20.0,
+  "allowed_MPa": 40.0,
+  "safety_at_stop": 4.0,
+  "safety_at_100N": 2.0,
+  "allowed_pull_N": 200
+ },
+ "short stick, 3 cm (short_stick)": {
+  "highest_hold_firm_soil_N": 39,
+  "bending_mm": 14.2,
+  "stress_at_stop_MPa": 7.4,
+  "stress_at_100N_MPa": 14.9,
+  "allowed_MPa": 40.0,
+  "safety_at_stop": 5.4,
+  "safety_at_100N": 2.7,
+  "allowed_pull_N": 269
+ },
+ "plough, 5 cm (blade)": {
+  "highest_hold_firm_soil_N": 345,
+  "bending_mm": 24.6,
+  "stress_at_stop_MPa": 8.4,
+  "stress_at_100N_MPa": 16.8,
+  "allowed_MPa": 40.0,
+  "safety_at_stop": 4.8,
+  "safety_at_100N": 2.4,
+  "allowed_pull_N": 238
+ },
+ "plough, 5 cm (foot)": {
+  "highest_hold_firm_soil_N": 345,
+  "bending_mm": 28.0,
+  "stress_at_stop_MPa": 2.9,
+  "stress_at_100N_MPa": 5.8,
+  "allowed_MPa": 15.0,
+  "safety_at_stop": 5.2,
+  "safety_at_100N": 2.6,
+  "allowed_pull_N": 260
+ }
+}

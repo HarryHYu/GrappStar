@@ -13,6 +13,7 @@ for L in (30, 41, 52):
     for nm, so in (("c 5", loam), ("c 8", S(8, 30, 17, .55, d=10)), ("c 12", S(12, 32, 17, .55, d=10))):
         r = hold(so, dict(DART, theta=th), 5, 6, full=True); arm = .10263 - L / 1e3 * .45
         F = r["front"] ; print(f"  {L} mm in ({th:.0f} deg), {nm}: pull {r['T']:.0f} N, moment {F*arm:.2f} N m = {F*arm/max(r['T'],.1)*1000:.0f} N mm per N of pull")
+# only the spread of the soils with one formula. The prediction for the stick, with the doubt about the formula, is in stick.py
 print("stick test: round stick 20 mm thick, 100 mm deep, pulled sideways at the ground; and the dart in the same soil")
 rng = np.random.default_rng(5); q = {}
 for cl in CL:

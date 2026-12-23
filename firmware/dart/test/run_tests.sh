@@ -37,7 +37,7 @@ for p in sorted(glob.glob("out/*.json")):
             ts = [s[0] for s in j["samples"]]
             assert ts == sorted(ts), "time order"
         else:
-            for k in ("phase", "fault", "seq", "armed", "landed", "current_mA", "rail_V", "roll", "pitch", "event", "t_launch_ms", "t_land_ms"):
+            for k in ("phase", "fault", "seq", "armed", "landed", "current_mA", "rail_V", "roll", "pitch", "event", "arms_on_stops", "t_launch_ms", "t_land_ms"):
                 assert k in j, "missing " + k
         print("json ok:", p)
     except Exception as e:

@@ -30,7 +30,7 @@ JETSON_CLIENT_DIR = os.path.normpath(os.path.join(HERE, "..", "..", "..", "kedge
 
 STATUS_FIELDS = ["fw", "t_ms", "phase", "fault", "rail_V", "current_mA", "peak_mA", "speed", "motors", "seq", "armed",
                  "auto_on_landing", "landed", "roll", "pitch", "accel_g", "ina_ok", "imu_ok", "t_launch_ms", "t_land_ms",
-                 "log_frozen", "reset", "event", "video", "batt", "batt_V", "orient", "tilt_deg"]
+                 "log_frozen", "reset", "event", "video", "batt", "batt_V", "orient", "tilt_deg", "arms_on_stops"]
 MOTORS = ["deploy", "kick", "drills", "foot"]
 
 
@@ -521,6 +521,61 @@ class SimTest(unittest.TestCase):
             self.sim_set(ground=-1)
             self.get("/stop")
             self.sim_set(kick_pos=0, deploy_pos=0)
+
+    def test_17_sensor_off_the_bus_never_blocks_the_dart(self):
+        """The BNO085 stops acknowledging (wire open, power dip). The library repeats a write to it for ever: from the tick
+        that would leave the motors on with no check, STOP unanswered, until the watchdog restarts the dart."""
+        self.get("/stop"); self.sim_set(kick_pos=0, deploy_pos=0); time.sleep(0.6)
+        trips = self.sim_state()["wdt_trips"]
+        try:
+            self.sim_set(imu_gone=1)
+            t0 = time.time(); slow = 0.0
+            while time.time() - t0 < 5.0:                    # the reports are asked for again every 2 s
+                t = time.time(); self.assertEqual(self.get("/key?c=3&ms=350")[0], 200); slow = max(slow, time.time() - t)
+                time.sleep(0.1)
+            t = time.time(); self.get("/stop"); slow = max(slow, time.time() - t)
+            s = self.get_status()
+            self.assertFalse(s["imu_ok"]); self.assertTrue(s["ina_ok"]); self.assertEqual(s["motors"]["drills"], 0)
+            self.assertLess(slow, 1.0, "every answer in time")
+            self.assertRefused("/arm?auto=0", "no IMU")
+            self.sim_set(imu_gone=0)
+            self.wait_for(lambda s: s["imu_ok"], 5.0, "imu_ok again after the chip came back", poll=0.2)
+            self.assertEqual(self.sim_state()["wdt_trips"], trips, "no watchdog reset")
+        finally:
+            self.sim_set(imu_gone=0); self.get("/stop")
+
+    def test_18_stuck_i2c_bus_leaves_the_web_server_alive(self):
+        """A data line held low: every transfer takes 20 ms and fails, so a tick is longer than its 5 ms period."""
+        self.get("/stop"); time.sleep(0.6)
+        trips = self.sim_state()["wdt_trips"]
+        try:
+            self.sim_set(bus_stuck=1)
+            t0 = time.time(); slow = 0.0; n = 0
+            while time.time() - t0 < 5.0:
+                t = time.time(); self.get_status(); slow = max(slow, time.time() - t); n += 1; time.sleep(0.05)
+            t = time.time(); self.assertEqual(self.get("/stop")[0], 200); slow = max(slow, time.time() - t)
+            self.assertLess(slow, 1.5, f"{n} answers, slowest {slow:.2f} s")
+            s = self.get_status(); self.assertFalse(s["ina_ok"]); self.assertFalse(s["imu_ok"])
+            self.assertEqual(self.sim_state()["wdt_trips"], trips, "no watchdog reset")
+        finally:
+            self.sim_set(bus_stuck=0)
+        self.wait_for(lambda s: s["ina_ok"] and s["imu_ok"], 5.0, "both sensors back", poll=0.2)
+
+    def test_19_arms_on_stops(self):
+        """arms_on_stops: null after a restart or a hand move, true after a clean anchor, false once the arms are folded."""
+        self.get("/stop"); self.sim_set(kick_pos=0, deploy_pos=0, pose=0); time.sleep(0.8)
+        self.assertEqual(self.get("/auto")[0], 200)
+        self.wait_for(lambda s: s["seq"].startswith("deploy"), 10.0, "deploy", poll=0.05)
+        self.assertIs(self.get_status()["arms_on_stops"], False)
+        s = self.wait_for(lambda s: s["phase"] in ("ANCHORED", "FAULT"), 45.0, "anchored", poll=0.3)
+        self.assertEqual((s["phase"], s["warnings"], s["arms_on_stops"]), ("ANCHORED", [], True), s)
+        self.get("/stop?disarm=0"); self.assertIs(self.get_status()["arms_on_stops"], True)
+        self.get("/release")
+        s = self.wait_for(lambda s: s["seq"] == "released", 40.0, "released", poll=0.3)
+        self.assertIs(s["arms_on_stops"], False, s)
+        time.sleep(0.6); self.assertEqual(self.get("/key?c=1&ms=350")[0], 200); time.sleep(0.2)
+        self.assertIsNone(self.get_status()["arms_on_stops"])
+        self.get("/stop"); self.sim_set(kick_pos=0, deploy_pos=0)
 
 
 if __name__ == "__main__":

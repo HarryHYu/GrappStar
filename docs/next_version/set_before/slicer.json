@@ -1,0 +1,113 @@
+{
+ "file": "set_before_kit_PLA.3mf",
+ "plastic": "PLA",
+ "parts": 10,
+ "moved_mm": 0.0,
+ "changed": [
+  "brim_type",
+  "layer_height",
+  "sparse_infill_density",
+  "sparse_infill_pattern",
+  "wall_loops"
+ ],
+ "program": "02.09.02.65",
+ "warnings": [
+  "It seems object handle has floating cantilever. Please re-orient the object or enable support generation.",
+  "It seems object screw_1 has floating regions. Please re-orient the object or enable support generation.",
+  "It seems object screw_2 has floating regions. Please re-orient the object or enable support generation."
+ ],
+ "log": [
+  "ZFiller: encounter idx from clip: 184",
+  "ZFiller: encounter idx from clip: 70"
+ ],
+ "moved_in_program_mm": 0.0,
+ "time_h": 5.24,
+ "grams": 185.64,
+ "filament": "PLA",
+ "printer": "Bambu Lab X2D",
+ "nozzle": "1",
+ "gcode_says": {
+  "printer_model": "Bambu Lab X2D",
+  "printer_settings_id": "Bambu Lab X2D 0.4 nozzle",
+  "print_settings_id": "0.20mm Standard @BBL X2D",
+  "filament_settings_id": "\"Generic PLA @BBL X2D 0.4 nozzle\"",
+  "filament_type": "PLA",
+  "nozzle_diameter": "0.4,0.4",
+  "layer_height": "0.28",
+  "sparse_infill_density": "100%",
+  "wall_loops": "4",
+  "brim_type": "no_brim",
+  "brim_width": "5",
+  "enable_support": "0",
+  "curr_bed_type": "Textured PEI Plate"
+ },
+ "filled": {
+  "carriage": 1.014,
+  "coupler": 0.999,
+  "eye": 1.008,
+  "foot": 1.016,
+  "handle": 1.012,
+  "motor_floor": 1.029,
+  "rail_1": 1.002,
+  "rail_2": 1.002,
+  "screw_1": 0.984,
+  "screw_2": 0.984
+ },
+ "supports": {},
+ "on_the_plate_mm2": {
+  "carriage": 3467.6,
+  "coupler": 132.5,
+  "eye": 505.9,
+  "foot": 5301.5,
+  "handle": 255.3,
+  "motor_floor": 389.8,
+  "rail_1": 1548.4,
+  "rail_2": 1525.9,
+  "screw_1": 589.2,
+  "screw_2": 589.2
+ },
+ "brim": {
+  "coupler": {
+   "wide": 4.89,
+   "to_other_part": 99.0,
+   "two_brims_on_top_of_each_other_mm2": 0.0,
+   "ring_there": 1.0
+  },
+  "rail_1": {
+   "wide": 4.94,
+   "to_other_part": 5.6,
+   "two_brims_on_top_of_each_other_mm2": 0.0,
+   "ring_there": 1.0
+  },
+  "rail_2": {
+   "wide": 4.96,
+   "to_other_part": 5.6,
+   "two_brims_on_top_of_each_other_mm2": 0.0,
+   "ring_there": 1.0
+  },
+  "screw_1": {
+   "wide": 5.02,
+   "to_other_part": 9.1,
+   "two_brims_on_top_of_each_other_mm2": 0.0,
+   "ring_there": 1.0
+  },
+  "screw_2": {
+   "wide": 5.02,
+   "to_other_part": 9.6,
+   "two_brims_on_top_of_each_other_mm2": 0.0,
+   "ring_there": 1.0
+  }
+ },
+ "notes": [],
+ "printed_box": [
+  7.1,
+  8.2,
+  245.9,
+  230.4
+ ],
+ "bad": [
+  "the program warns: It seems object handle has floating cantilever. Please re-orient the object or enable support generation.",
+  "the program warns: It seems object screw_1 has floating regions. Please re-orient the object or enable support generation.",
+  "the program warns: It seems object screw_2 has floating regions. Please re-orient the object or enable support generation."
+ ]
+}

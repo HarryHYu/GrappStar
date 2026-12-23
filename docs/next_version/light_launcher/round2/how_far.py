@@ -18,21 +18,21 @@ def curves():
     np.savez_compressed(f, **{k+"|"+s: v.astype("f4") for k, a in o.items() for s, v in a.items()}); return o
 ANG = lambda d: np.interp(math.degrees(math.atan2(.12, max(d, .02))), [0, 9, 17, 31, 45, 80], [1, .88, .8, .63, .41, .1])      # share of the hold left (anchor_c, line 12 cm high: 45, 32, 21 of 51 N at 0.8, 0.4, 0.2 m)
 BASE = {2: .20, 3: .24, 5: .30, 10: .40}                                                                                       # wheelbase, G (system_sum)
-def rescue(T, line, need, kg, way, hard=False):
+def rescue(T, line, need, kg, total, way, hard=False):
     """hard = my harsh case: scoop holds 0.75 of the sum, the line acts as if twice as steep, last 50 cm not used (all G)"""
     w = y = 0.; m = np.maximum.accumulate(T)*0+T
     while y < way:
         d = line-w-y
         if d < (.5 if hard else .10): return False
         a = math.atan2(.12, d)
-        if need > min(40., kg*9.81*BASE[kg]/2/(.12*math.cos(a)+.17*math.sin(a))): return False                                   # winch, tipping
+        if need > min(40., total*9.81*BASE[kg]/2/(.12*math.cos(a)+.17*math.sin(a))): return False                                   # winch, tipping
         if T[min(int(w*100), 250)]*(.75*ANG(d/2) if hard else ANG(d)) >= need: y += .01
         else: w += .01
     return True
 def chance(C, throw, spread, share, total, kg, way, hard=False):
     """half weight for each of the two sums; the throw is spread evenly between short and long"""
     need = share*9.81*total; o = []
-    for s in "CA": o.append(np.mean([rescue(T, throw*f-.18, need, kg, way, hard) for T in C[s] for f in spread]))
+    for s in "CA": o.append(np.mean([rescue(T, throw*f-.18, need, kg, total, way, hard) for T in C[s] for f in spread]))
     return np.mean(o), o
 if __name__ == "__main__":
     C = curves()
@@ -48,7 +48,7 @@ if __name__ == "__main__":
         print(f"{t:.1f} | {d:.0f} mm, {W0:.1f} J, {4+.114*(d+23.8):.0f} N | {v:.1f} m/s, {.052*v*v:.1f} J, {math.hypot(v, math.sqrt(2*9.81*.33)):.1f} | {lo:.1f} to {hi:.1f}, 69 g {r69:.1f} | {far:.1f} m, {vm:.1f} m/s | {41.6+(d-163)/10:.0f}, {36+(d-163)*.0891:.0f} | {mass:.0f}, {mass+67:.0f}")
     for k, g in (("104 g", 104), ("69 g", 69), ("104 g, 33 deg", 104)):
         print(f"\n{k}: of 100 simulated sands and throws, in how many does the rover get on?  plain 60 cm / plain 100 cm / harsh 60 cm.  Level, dry; motor and 80 g battery on top")
-        for share in (.2, .3, .5):
+        for share in (.2, .3, .5, .8):
             for kg in (2, 3, 5):
                 o = f"  share {share}, {kg} kg:"
                 for t, (d, mass, f) in ROW.items():

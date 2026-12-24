@@ -1603,6 +1603,7 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `ss_s` | Red page: Cord slack first. Then ask | docs/next_version/test_days/SAND_DAY_PLAN.md:52 | **Glasses on, both. Nobody in line with the cord, others 3 m away. Never wrap it round a hand. |
 |  |  | docs/safety/SMALL_TESTS_CARD.md:15 | before 10 or after 4 |
 |  |  | docs/safety/SMALL_TESTS_CARD.md:48 | **Confused, or cannot go on: 000** |
+|  |  | docs/build/thin/THIN_FOLDER.pdf page 11 | No pipe, no cable where we dig: the plans (byda.com.au) say so. |
 | `sd_deep` | Answer: Past 2 cm and still going is a yes | docs/next_version/drill_bite/BITE_TEST.md:19 | **YES** = past **2 cm** and still going. Go on to 40 turns all the same. |
 |  |  | docs/next_version/drill_bite/BITE_TEST.md:19 | **NO** = still under **1 cm** after 40 turns. |
 |  |  | docs/next_version/drill_bite/BITE_TEST.md:19 | Anything between: only write the mm. |
@@ -2291,7 +2292,7 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | docs/build/started_late/STARTED_LATE.md:12 | Diamond, small: one test, one clip |
 | `la_adult` | Answer: No adult, no garden and no sand | docs/build/started_late/STARTED_LATE.md:13 | Drill and red screw after 4 pm, with an adult. |
 |  |  | docs/build/started_late/STARTED_LATE.md:9 | Diamond with two tests |
-| `la_plans` | Answer: Nothing deeper than 5 cm | docs/build/started_late/STARTED_LATE.md:14 | Drill, at most 5 cm deep: enough for a yes. Sand, if its owner says yes and says: no pipe. |
-|  |  | docs/build/started_late/STARTED_LATE.md:10 | Diamond with one test or two |
+| `la_plans` | Answer: Nothing deeper than 5 cm | docs/build/started_late/STARTED_LATE.md:14 | Drill, at most 5 cm deep: enough for a yes. The dart, film, text. |
+|  |  | docs/build/started_late/STARTED_LATE.md:10 | Diamond with one test |
 | `la_print` | Answer: Do what needs no print, do not wait | docs/build/started_late/STARTED_LATE.md:15 | Drill and dart are printed already. Sand with a toy cart needs no print. |
 |  |  | docs/build/started_late/STARTED_LATE.md:10 | Diamond with one test or two |

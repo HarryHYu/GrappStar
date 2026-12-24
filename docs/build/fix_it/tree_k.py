@@ -114,3 +114,7 @@ N["st_dr"].update(q="Are you doing the ten drops of page 9, line B?", look=["Pag
 do("st_dry", "Not bitten: write N. In doubt: N.", "Only <b>line B</b> decides, laid down by hand. <b>8 or more Y: print the big scoop.</b> Fewer: do not print it, that saves 4.4 hours.", "3 N in line B: stop, 8 can not be reached any more.")
 N["st_dry"]["src"].append(("TF", "Only line B decides."))
 do("no_scale", N["no_scale"]["do"][0].replace("no drill, no nail", "no drill test"), *N["no_scale"]["do"][1:])
+
+# one day, five papers (docs/build/test_one_day.py): the sand is dug 20 cm deep, so it needs the cable plans too
+do("ss_s", N["ss_s"]["do"][0], N["ss_s"]["do"][1], "The owner said yes, and the cable plans (byda.com.au) say: no pipe, no cable. <b>No answer yet? No digging, no pull.</b>", *N["ss_s"]["do"][2:])
+N["ss_s"]["src"].append(("TF", "No pipe, no cable where we dig: the plans (byda.com.au) say so."))

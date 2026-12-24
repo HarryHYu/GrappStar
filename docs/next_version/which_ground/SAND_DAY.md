@@ -9,7 +9,7 @@
 
 | | What | Pulls | Time, guessed |
 |---|---|---|---|
-| **Morning 1** | only the cart: turned | 6 rounds of 1 = 6, and locked as the first and the last pull | about 2.5 hours, last pull at 10:00. Still fresh: one pull with a plain wooden stick |
+| **Morning 1** | only the cart: turned | 6 rounds of 1 = 6, and locked as the first and the last pull | about 3 hours, no new round after 9:30, at 10 finish the round and stop. Still fresh: one pull with a plain wooden stick |
 | **Morning 2** | the scoop, and the locked cart once in every round as yardstick. Then the ribs, if the rings are printed | 5 rounds of 2 = 10, then 5 pairs of short drives | up to 4.5 hours |
 
 > **Changed on 24 December 2026, before any pull:** one morning became two. **Why the locked cart comes again on morning 2:** the scoop is compared with the cart round by round, in the same sand. Another day has other sand.
@@ -61,9 +61,9 @@
 - The end value for locked wheels is the best known number here: it comes from the measured wheel. **The numbers for free wheels are only my judgement.** Nobody we know has measured it.
 - **We expect** with the printed cart: free wheels need a bit more than half (locked divided by free 1.8). The scoop about ties with locked wheels (1.1) and wins with free wheels (2.0).
 
-**On the sand:** the place, safety and care rules are the ones of the long version (sections 2 and 4). In short: ask the owner. **No pipe, no cable where we dig: the owner or byda.com.au says so. No answer yet: no pulls.** Look for glass, an adult is there, glasses on, nobody in line with the cord.
+**On the sand:** the place, safety and care rules are the ones of the long version (sections 2 and 4). In short: ask the owner. **No pipe, no cable where we dig: the plans (byda.com.au) say so. No answer yet: no pulls.** Look for glass, an adult is there, glasses on, nobody in line with the cord.
 
-**Printed pieces lie in the shade under a light towel, never on the sand, never in a closed bag. Before each pull hold the piece in your hand: it feels warm? Back into the shade until it does not. In every break take the bottles off the cart. Last pull at 10.** Nothing printed, no battery in a closed car. Why: at 40 degrees printed PLA has lost 25 to 40 % of its strength (measured by others), and a dark piece on dry sand gets there between 9 and 11 (calculated, paper PLA_IN_THE_SUN, folder faster_print/sun).
+**Printed pieces lie in the shade under a light towel, never on the sand, never in a closed bag. Before each pull hold the piece in your hand: it feels warm? Back into the shade until it does not. In every break take the bottles off the cart. No new round after 9:30, at 10 finish the round and stop.** Nothing printed, no battery in a closed car. Why: at 40 degrees printed PLA has lost 25 to 40 % of its strength (measured by others), and a dark piece on dry sand gets there between 9 and 11 (calculated, paper PLA_IN_THE_SUN, folder faster_print/sun).
 
 **Small towel over the middle of the cord, in every pull of both mornings.** It slows the cord if something lets go.
 
@@ -158,7 +158,7 @@ Tie one cord from both low front holes to one point 50 cm ahead: there the scale
 ## 2. Which place
 
 - **A beach above the tide line** (best: loose and firm sand lie side by side), **a sand volleyball court** or **a big sandpit**. Dry sand at least 18 cm deep: dig one hole and look.
-- **Ask who owns it, and ask for a yes. No pipe, no cable where we dig: the owner or byda.com.au says so. No answer yet: no pulls.** Not in dunes with plants, not where animals nest, not where others play or lie. Early in the morning is empty and cool.
+- **Ask who owns it, and ask for a yes. No pipe, no cable where we dig: the plans (byda.com.au) say so. No answer yet: no pulls.** Not in dunes with plants, not where animals nest, not where others play or lie. Early in the morning is empty and cool.
 - Rake through every lane with a stick first: **no glass, no wire.** Fill every hole and pick up every piece of plastic at the end.
 - Not in rain, storm or strong wind. Stay away from the water. Shade and a drink after every round.
 

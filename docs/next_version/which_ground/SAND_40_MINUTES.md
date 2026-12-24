@@ -6,7 +6,7 @@
 
 ## Some days before
 
-- [ ] An adult asks the owner, and for the cable plans at byda.com.au. **No pipe, no cable where we dig: the owner or byda.com.au says so. No answer yet: no pulls.**
+- [ ] An adult asks the owner, and for the cable plans at byda.com.au. **No pipe, no cable where we dig: the plans (byda.com.au) say so. No answer yet: no pulls.**
 - [ ] The evening before: page 11, with the same helper as tomorrow, **an adult.** Cart and load together 5 kg. **Leave the sticks tied on.** Helper's push from the table: ______ kg (no dry run: 0.7 and "guess"). 2 litres on the scale show ______ (about 2.0 kg). Lift them a little: the number must fall.
 - [ ] Bring: cart, load, pins, spare string, scale, 2 m of **your 1 mm line (no nylon, no elastic)**, small towel for the cord, light towel for shade, spade, ruler, phone and stand, this page, pages 2, 11 and 12, pen, **glasses for both**, closed shoes, hat, sun cream, water.
 
@@ -26,7 +26,7 @@
 
 ## Does this day count? Look here first
 
-**Three good T, two good L, and both L 2.1 kg or more** (less: the cart was hardly stuck, a guess of ours). Else say only: "The day did not count, because ..."
+**Three good T, two good L, and the film shows the sand up to the axles before every pull.** A low L is a result. Else say only: "The day did not count, because ..."
 
 ## What you may say. Use the line "Together"
 

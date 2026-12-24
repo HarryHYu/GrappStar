@@ -1,6 +1,6 @@
 # Sand days: two mornings
 
-**How much easier does a stuck 5 kg cart come out when its wheels can turn? Does the scoop hold? Do ribs help?** Two people, about 3 hours on morning 1, up to 4.5 on morning 2. Start at 6:00, last pull at 10:00. **The adult is the helper and reads page 4 of `SAND_DAY.pdf` first.** Too long? The ribs wait. Times are guesses. **In the hand:** `SAND_DAY.pdf`, page 1 on morning 1, page 5 on morning 2, and `RIB_RING.pdf`.
+**How much easier does a stuck 5 kg cart come out when its wheels can turn? Does the scoop hold? Do ribs help?** Two people, about 3 hours on morning 1, up to 4.5 on morning 2. Start at 6:00, no new round after 9:30, at 10 finish the round and stop. **The adult is the helper and reads page 4 of `SAND_DAY.pdf` first.** Too long? The ribs wait. Times are guesses. **In the hand:** `SAND_DAY.pdf`, page 1 on morning 1, page 5 on morning 2, and `RIB_RING.pdf`.
 
 | | What | Needs |
 |---|---|---|
@@ -17,7 +17,7 @@
 - [ ] **Sticks for turning the wheels** (page 3 of `SAND_DAY.pdf`): 4 straight ones, **32 cm long, 1 cm thick**, 2 cross sticks 30 cm. Then the dry run: **write the helper's push on the form before you drive.**
 - [ ] **Ribs: 8 screws M3 x 8,** besides the 4 in the cart. From the bags of dart (only 5) and launcher. Fewer than 8: no ribs, half a ring falls off. **All four rings on once at home,** then off again.
 - [ ] **Charge** both phones and the power bank. 10 GB free, film in 1080p, not 4K. **Make the cord** (picture): 2 m, a loop in each end.
-- [ ] Ask who owns the place, get a yes. Beach: ask the council, or look at the sign at the entrance. **No pipe, no cable where we dig: the owner or byda.com.au says so. No answer yet: no pulls.** No rain for some days.
+- [ ] Ask who owns the place, get a yes. Beach: ask the council, or look at the sign at the entrance. **No pipe, no cable where we dig: the plans (byda.com.au) say so. No answer yet: no pulls.** No rain for some days.
 
 ## Pack
 

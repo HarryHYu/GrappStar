@@ -5,7 +5,7 @@ and PIL then). To view the site nothing has to be run. Run it after every change
 import glob, hashlib, json, os, re, subprocess, sys, tempfile
 sys.dont_write_bytecode = True
 W = os.path.dirname(os.path.realpath(__file__)); S = os.path.dirname(W) + '/'; ROOT = os.path.dirname(os.path.dirname(W)) + '/'
-import bundle
+import bundle, tables
 
 # the paper sheets: name in the address (#sheet-NAME) : (its PDF in the repository, title, small picture on the build page)
 SHEETS = {
@@ -118,6 +118,7 @@ def page(name):
     body=re.sub(r'<!--pic (.*?)-->',pic,body); body=re.sub(r'<!--film (.*?)-->',film,body); body=re.sub(r'<!--loop ([\w-]+)( once)?-->',loop,body); body=re.sub(r'<!--wide (.*?)-->',wide,body); body=re.sub(r'<!--parts (.*?)-->',parts,body)
     body=re.sub(r'\{\{=(\w+)\}\}',lambda m:FACT[m.group(1)],body)
     body=re.sub(r'\{\{(.*?)\}\}',lambda m:next((f for f in m.group(1).split(',') if have(f)),m.group(1).split(',')[-1]),body)
+    body=tables.fill(body)
     cur=lambda n:' aria-current="page"' if n==name else ''
     nav=''.join(f'<li><a href="{n}.html"{cur(n)}>{t}</a></li>' for n,t in NAV)
     at=[f[0] for f in FLOW]; nx=FLOW[(at.index(name)+1)%len(FLOW)] if name in at else FLOW[at.index('proof')]   # a page outside the round leads to Proof
@@ -155,7 +156,7 @@ def page(name):
   <div class="cols">
     <div class="small dim m"><p>State of 23 December 2026. No complete machine exists yet, nothing of this version has been fired, and no drill of it has been in soil. Hollow figures on this site are calculated, solid ones are real.</p><p>Pictures are rendered from the drawings. Built with the help of AI.</p></div>
     <ul class="small">{''.join(f'<li><a href="{n}.html">{t}</a></li>' for n,t in NAV[:len(NAV)//2])}</ul>
-    <ul class="small">{''.join(f'<li><a href="{n}.html">{t}</a></li>' for n,t in NAV[len(NAV)//2:])}<li><a href="proof.html#made">How it was made</a></li><li><a href="story.html">How it got here</a></li></ul>
+    <ul class="small">{''.join(f'<li><a href="{n}.html">{t}</a></li>' for n,t in NAV[len(NAV)//2:])}<li><a href="proof.html#made">How it was made</a></li><li><a href="story.html">How it got here</a></li><li><a href="data.html">Open data</a></li></ul>
   </div>
 </footer>
 <script src="app/site.js" data-run="{meta.get('run','')}" defer onerror="document.documentElement.className='broken'"></script>

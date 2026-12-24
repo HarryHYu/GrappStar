@@ -81,6 +81,16 @@ def test_middle_stick_is_the_core_of_the_long_screw():
     a, b = trimesh.load(K + "/stl/middle_stick.stl"), trimesh.load(K + "/stl/long_screw.stl"); assert Q.UP["middle_stick"]["deep"] == Q.UP["long_screw"]["deep"]
     for d in range(Q.GROUND.__ceil__() + 5, int(Q.GROUND) + 45, 8):
         ra, rb = (np.hypot(*(v - m.bounds.mean(0)[:2]).T) for m in (a, b) for v in [m.section(plane_origin=[0, 0, m.bounds[1, 2] - d], plane_normal=[0, 0, 1]).vertices[:, :2]]); assert abs(ra.max() - rb.min()) < .5, (d, ra.max(), rb.min())
+def test_every_stick_and_screw_carries_its_name_and_the_stop_of_the_form():
+    import re, make_guide as M, pieces as Q; W = re.findall(r"<th>([^<]+)<br><small>stop (\d+)", M.form()); T = {n: int(k) for n, k in W}
+    assert set(Q.NAME) == set(Q.UP) - {"dart_drill"} and len(set(Q.NAME.values())) == 5
+    for n, k in A.PIECES.items(): assert T[n] == (Q.UP[k]["kg"] if k in Q.UP else 15), n
+def test_evening_chart(tmp_path):
+    """one page, and it stands on the prediction"""
+    from pypdf import PdfReader; p = PdfReader(K + "/EVENING_CHART.pdf").pages; assert len(p) == 1; t = p[0].extract_text()
+    for w in ("What the garden day will show", "stop 15", "stop 5", "stop 6", "MIDDLE", "10 or more of 12"): assert w in t, w
+    import evening_chart as E
+    for _, k, stop in E.MAIN + E.LATER: assert P["pieces"][k]["loam_settled"]["best"] / 9.81 < stop, k
 def test_extras_are_never_missed(tmp_path):
     p = A.read(table(tmp_path, [f"dug bed,{i},{n},{k},,out," for i in range(1, 6) for n, k in (("tent peg", 1), ("thick stick", 2))]))[0]; t = A.report(p, P, False); assert "tent peg: middle 1.00 kg" in t and "screw hole" not in t; assert "tent peg" not in A.report(p[1::2], P, False)
     assert P["pieces"]["tent_peg_bends_at_kg"] > 6 if "tent_peg_bends_at_kg" in P["pieces"] else P["tent_peg_bends_at_kg"] > 6
@@ -94,12 +104,19 @@ def test_drill_is_the_darts_drill():
         for m in (a, b):
             p = m.section(plane_origin=[0, 0, m.bounds[1, 2] - up], plane_normal=[0, 0, 1]).vertices; d = np.hypot(p[:, 0], p[:, 1]); d = d[d > 1.8]; r.append((d.min(), d.max()))
         assert abs(r[0][1] - r[1][1]) < .35 and abs(r[0][0] - r[1][0]) < .35, (up, r)
+def test_guide_has_four_pages_and_the_form_one():
+    from pypdf import PdfReader
+    p = [q.extract_text().strip()[:12] for q in PdfReader(K + "/GARDEN_PULL_TEST.pdf").pages]; assert len(p) == 4 and p[1].startswith("4.") and p[2].startswith("7.") and p[3].startswith("9."), p; assert len(PdfReader(K + "/PULL_FORM.pdf").pages) == 1
 def test_table_in_the_guide_is_the_prediction():
     import make_guide as M; t = open(K + "/GARDEN_PULL_TEST.md").read(); assert M.table() in t
 def test_files_are_whole_for_strict_programs():
     import glob, pieces as Q
     F = glob.glob(K + "/stl/*.stl") + glob.glob(K + "/*.3mf"); assert len(F) == 12
     for f in F: assert Q.bad_edges(f) == 0, f
+def test_the_file_was_opened_by_the_real_bambu_studio():
+    """checks.json holds what Bambu Studio said about exactly this file. Failed? python pieces.py bambu, then make_guide.py"""
+    import hashlib; b = json.load(open(K + "/checks.json"))["bambu_studio"]; import pieces as Q
+    assert b["sha256"] == hashlib.sha256(open(K + "/" + Q.FILE, "rb").read()).hexdigest(); assert set(b["pieces"]) == set(Q.PLACE) and not b["outside"] and not b["supports"] and not b["warnings"] and b["hours"] < 6
 def test_solid_print():
     c = json.load(open(K + "/checks.json"))
     for k in ("slicer_solid", "slicer_long_screws_solid"): assert not c[k]["supports"] and not c[k]["warnings"] and not c[k]["errors"]

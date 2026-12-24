@@ -2,25 +2,31 @@
 
 **A frame, not a text to hand in.** An AI helper wrote it. From our notes on two contests of January 2027: one wants the work to be the students' own and the use of AI cited, the other takes only concepts created by members of the team. So use the order of the parts, write **every sentence new**, and name the AI. Read the rules of your contest first. About 250 words is a usual length. Check that too.
 
-Fill the gaps from the page ENTER_PULLS.html or from `results.py`, never from memory. **No gap may be filled with a calculated or invented number.** Under 5 rounds: do not hand in a result.
+**Nothing has been measured, so this abstract is a plan.** It has no word that sounds like a result. Hand it in like this only where a plan is welcome.
 
 ---
 
-**Title:** Does a thread help? Level pull on a printed screw and a plain stick in garden soil
+**Title:** Does a thread help? A plan to pull a printed screw and a plain stick level out of garden soil
 
 **Author, school:** [NAME], [SCHOOL]
 
-Robots, tents and space tethers all need something that holds in the ground. A printed screw looks like a better anchor than a plain stick. But a rope often pulls level, and then the soil in front of the anchor does the work. We asked whether the thread still helps.
+A small robot that is stuck in soil can pull itself out if something in the ground holds its rope. But who gets stuck? In 25 public reports of stuck robots, 3 were in loose soil, 9 on hard things and 5 in mud. So we plan for a small part of the problem.
 
-We printed a stick and a screw with the same outside width (25 mm) and pushed them equally deep (80 mm) into [SOIL NAME] in one garden on [DATE]. In each of [NUMBER] rounds both were pulled level with a luggage scale, in fresh ground, and we drew lots which came first. We wrote down the highest pull in the first 5 cm. The question, the number of rounds and a calculated prediction were fixed before the first pull.
+Others have pulled small anchors. A thrown plough of 250 g held 75 N on average in dry beach sand. A plain tent stake of 14 g, set by hand, held 243 N in loam. Our own sums were wrong more than once: 49 N for our anchor became 38 N in settled soil, and that is still only calculated. So the next step is a test and not one more sum.
 
-The middle pull was [STICK, kg] for the stick and [SCREW, kg] for the screw. Round by round, the screw held [RATIO] times as much (95 % range [LOW] to [HIGH]). [NUMBER] rounds reached the stop limit and are not in this ratio. The prediction was 1.00 (0.63 to 1.15). Pulled straight up, the screw held more in [NUMBER] of [NUMBER] rounds.
+We ask whether a thread helps when the rope pulls level. A stick and a screw with the same outside width (25 mm) will be pushed or turned 80 mm deep into the soil of one garden. In each of 12 rounds both will be pulled level with a luggage scale, in fresh ground, and lots decide which comes first. We will write down the highest pull in the first 5 cm.
 
-[CHOOSE ONE: "This is a clear difference." / "This is no clear difference, which does not prove that both are equal."] The test covers one garden, one day and one size. It gives no number for a complete anchor. Next we will [NEXT STEP].
+The question, the number of rounds and our guess are fixed before the first pull. Our sum says that the screw holds 1.00 times as much as the stick (0.63 to 1.15). We will show every pull and the 95 % range, whatever comes out.
 
 **Use of AI:** [TOOL] was used for [WHAT]. [WHAT THE STUDENT DID].
 
 ---
+
+## After the test, and only then
+
+Fill the gaps from the page ENTER_PULLS.html or from `results.py`, never from memory. **No gap may be filled with a calculated or invented number.** Under 5 rounds: do not hand in a result. Change "will be" to what was really done, take "A plan to" out of the title, and put this in place of the last paragraph:
+
+> The middle pull was [STICK, kg] for the stick and [SCREW, kg] for the screw. Round by round, the screw held [RATIO] times as much (95 % range [LOW] to [HIGH], [NUMBER] rounds). [NUMBER] rounds reached the stop limit and are not in this ratio. Our sum had said 1.00 (0.63 to 1.15). Pulled straight up, the screw held more in [NUMBER] of [NUMBER] rounds. [CHOOSE ONE: "This is a clear difference." / "This is no clear difference, which does not prove that both are equal."] The test covers one garden, one day and one size. It gives no number for a complete anchor.
 
 ## Before you hand it in
 

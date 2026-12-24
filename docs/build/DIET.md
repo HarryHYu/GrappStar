@@ -7,11 +7,13 @@
 | 1, the first three days | 13 pages | 7 | 8 |
 | 2, after the drill test | 14 pages | 10 | 10 |
 | 3, dart, winch, sand | 25 pages | 15 | 15 |
-| 4, launcher and motor | 46 pages and one for the phone | 45 | only true doubles go |
+| 4, launcher and motor | 46 pages and one for the phone | 47 | only true doubles go |
 | 5, springs | 14 pages | 14 | only true doubles go |
 | 6, the real dart | 17 pages | 17 | only true doubles go |
 
 **Two zips.** From 24 December, 5 pm, he holds the small `First_week.zip`. The big `Print_these_next.zip` comes after 28 December. A sheet that lies whole in the small one can leave. A sheet that lies only in the big one leaves only when he does not need it before: so the two dart evenings stay in folder 3. `where()` says which zip.
+
+**24 December, later:** The winch evening (2 pages, sheet 7b) came into folder 3. For it BOOK_1 pages 4 and 5, the same winch, went to the other plates in folder 4.
 
 **Nothing was deleted.** Every paper still lies where it is made. **No number moved:** sheet 8 is still sheet 8, because the calendar and older papers name it. The cover of each folder says where a missing number is. The list with the reasons is `GONE` in `make_student_set.py`.
 

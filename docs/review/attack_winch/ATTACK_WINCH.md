@@ -22,7 +22,7 @@ A line round an upright stick, turned with a second stick (a Spanish windlass), 
 |---|---|---|---|
 | **P1** | the crank's screw met the hole in 2 of 6 positions | a hole in each of the shaft's six sides | fits in 6 of 6 |
 | **P2** | nothing held the crank on without its screw | **a springy tongue on the crank, 2.2 mm thick, 12 mm tall, clicks into a groove round the shaft.** It holds by shape, not by a tight fit. Off: pull its round end aside. It also puts the two screw holes in line | pulled outward it stands behind an edge 0.85 mm high. On: about 30 to 40 N of push. Bending 25 to 33 MPa of 40 |
-| **P3** | the collar went in the wrong way round | its smooth end is closed down to a ring: the coarse screw comes in only from the side with the teeth | the wrong way round the shaft stops about 14 mm short: he can not go on |
+| **P3** | the collar went in the wrong way round | its smooth end is closed down to a ring: the coarse screw comes in only from the side with the teeth | the wrong way round the shaft stops about 14 mm short: it cannot go on |
 | **P4** | round plate 0.20 mm of room, the first to jam | 0.30 mm | goes in with holes 0.3 too small and shafts 0.1 a side too thick |
 
 - **Building order again** with the new shapes: every step free, smallest gap on the way as before. The project's own building check: 236 checks OK.

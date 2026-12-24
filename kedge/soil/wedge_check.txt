@@ -1,0 +1,22 @@
+1. AGAINST THE PRINTED FORCES, N
+   depth  blade   figure   equations, paper's rule        least force              soil.wedge()
+   100 mm  90 deg    700     701 at 41 deg (+0 %)     698 at 40 deg (-0 %)     698 at 40 deg (-0 %)
+   100 mm  60 deg    290     286 at 65 deg (-1 %)     277 at 59 deg (-4 %)     277 at 59 deg (-4 %)
+   100 mm  45 deg    137     127 at 90 deg (-7 %)     127 at 90 deg (-7 %)     190 at 59 deg (+39 %)
+   200 mm  90 deg   2490    2490 at 42 deg (+0 %)    2475 at 41 deg (-1 %)    2475 at 41 deg (-1 %)
+   200 mm  60 deg   1020    1018 at 69 deg (-0 %)     974 at 62 deg (-4 %)     980 at 59 deg (-4 %)
+   200 mm  45 deg    450     272 at 90 deg (-40 %)     272 at 90 deg (-40 %)     701 at 59 deg (+56 %)
+
+2. ONE DRILL ALL THE WAY IN (46 mm deep, 16 mm wide, 49.75 deg), c 5 kPa, friction 28 deg, 16 kN/m3: soil.wedge() / any slip angle
+   friction on the drill  0 deg: 19.5 / 12.4 N
+   friction on the drill  5 deg: 23.3 / 22.3 N
+   friction on the drill 10 deg: 28.0 / 28.0 N
+   friction on the drill 19 deg: 39.7 / 39.7 N
+
+3. THE WHOLE DART, 200 random soils of each kind, N: 10 / 50 / 90 %, as published | any slip angle | how many of 200 soils move by more than 5 %
+   dry loose sand         3.1 /   3.8 /   4.8 |   3.0 /   3.8 /   4.8 | 1
+   dry firm sand          4.5 /   6.2 /   8.1 |   4.4 /   6.2 /   8.1 | 0
+   damp sand              9.7 /  13.6 /  19.2 |   9.7 /  13.6 /  19.2 | 0
+   dug loose bed         11.7 /  16.6 /  23.2 |  11.7 /  16.5 /  23.1 | 2
+   settled moist loam    26.1 /  38.5 /  53.4 |  26.1 /  38.5 /  53.3 | 0
+   firm or rooted lawn   58.7 /  84.6 / 114.7 |  58.7 /  84.6 / 114.6 | 0

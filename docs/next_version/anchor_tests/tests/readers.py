@@ -36,3 +36,26 @@ def kit(L):
     o, sc = [], {t["id"]: t for t in json.load(open(os.path.join(R, "testkit/schema.json"), encoding="utf-8"))["tests"]}
     for w, x in L: c = next(c for c in sc[w]["columns"] if c["name"] == x["_col"]); o.append(KIT_CELL(c, x[x["_col"]]))
     return o
+
+
+# ---- after 4 January
+sys.path[:0] = [os.path.join(R, "docs/report/measure_it")]
+def load(name, f): s = IU.spec_from_file_location(name, os.path.join(R, f)); m = IU.module_from_spec(s); s.loader.exec_module(m); return m
+EYE, SLIP, CLUB, SCORE = load("eye_read_", "jetson_smart/smart_rover/eye_read.py"), load("slip_read_", "jetson_smart/smart_rover/slip_read.py"), load("club_", "docs/report/measure_it/club.py"), load("score_", "docs/report/predictions/score.py")
+def rows(mod, **r):
+    try: return len(mod.check([r])) == 1
+    except mod.Bad: return False
+eye = lambda **k: rows(EYE, **{**dict(round="4", true_cm="30", came_cm="30", seconds="5", saw_percent="90", word="", light="100", counts="yes"), **k})
+slip = lambda **k: rows(SLIP, **{**dict(round="1", wheel_cm="60", came_cm="58", slip_percent="3", first_stuck_turn="", counts="yes", ruler_cm="57"), **k})
+def motor(t):
+    try: AT.own_test("motor", f"bag_g,past_level,ma,note\n82,yes yes yes,{q(t)},\n"); return True
+    except AT.Stop: return False
+def club(kg="4", mass="4"): f = lambda n: CLUB.read(n); return bool(file_(f, G.strip() + ",mass_kg\ndry sand,1,cart locked," + q(kg) + ",,out,," + q(mass) + "\n"))
+def table_check(t):
+    with tempfile.TemporaryDirectory() as d: open(os.path.join(d, "measured.csv"), "w").write("id,value,tries,note\nTABLE-bag-back," + q(t) + ",3,\n"); return "TABLE-bag-back" in SCORE.Data(os.path.join(d, "none"), d).hand
+WHEEL = r"""const fs=require('fs'),t=fs.readFileSync(process.argv[1],'utf8'),s=[...t.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m=>m[1]).find(x=>x.includes('addEventListener("input"'));
+console.log(JSON.stringify(JSON.parse(fs.readFileSync(0)).map(v=>{const E={};const el=i=>E[i]=E[i]||{value:v[i]||"",checked:false,textContent:"",innerHTML:"",className:"",addEventListener(){}};new Function('document',s)({getElementById:el});return E.out.className!=="n"})))"""
+def wheel_page(L): return json.loads(subprocess.run(["node", "-e", WHEEL, os.path.join(R, "docs/next_version/wheels_first/one_page/WHEELS_IN_SAND_calculator.html")], input=json.dumps(L), capture_output=True, text=True, check=True).stdout)
+def typed(show, *a):
+    """the number behind --turn or --height: does the program go on? It stops later for want of a screen, that is not our question"""
+    r = subprocess.run([sys.executable, "-c", "import sys, importlib.util as u, unittest.mock as m\nfor k in ('cv2', 'numpy'):\n    if u.find_spec(k) is None: sys.modules[k] = m.MagicMock()\nfrom smart_rover import demo; demo.screen_problem = lambda: 'WENT ON'; sys.exit(demo.main(sys.argv[2:], sys.argv[1]))", show, *a], cwd=os.path.join(R, "jetson_smart"), capture_output=True, text=True); return "WENT ON" in r.stdout

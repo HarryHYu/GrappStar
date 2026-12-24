@@ -7,7 +7,7 @@
 ## Three things nobody here had written down
 
 1. **Height and width count more than ribs.** Our printed cart's narrow wheel is loaded about 9 times as hard as the 15 x 5 cm one. By our rule it can't even drive on the level in loose dry sand with 3 kg.
-2. **Ribs dig faster, and win all the same.** Measured on one wheel at 60 % slip: with ribs it dug twice as deep and pushed up to 1.8 times as hard. Backing out works less often, but is needed much less often.
+2. **Ribs dig faster, and win all the same.** Measured on one wheel at 60 % slip: with ribs, slipping dug it in about twice as much (28 mm deep in all, smooth 17), but it pushed up to 1.8 times as hard. Backing out works less often, but is needed much less often.
 3. **So my "80 of 100 smooth, 14 with ribs" is only half the story.** That was the chance to back out once the rover *is* slipping.
 
 ## Help needed in 100 crossings, rovers of 2 / 3 / 5 kg, four wheels

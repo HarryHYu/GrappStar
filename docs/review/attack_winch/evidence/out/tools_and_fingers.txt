@@ -1,0 +1,27 @@
+direction 'to the rear' in the drum's frame [-1.  0.  0.]
+wall screw y -44.7 at [50.  28.6 95.3]
+   frame empty, driver shank 4 mm: straight room 120 mm 
+   frame empty, 6 mm: straight room 120 mm 
+   frame empty, 8 mm: straight room 0 mm ['frame']
+   winch complete, driver shank 4 mm: straight room 120 mm 
+   winch complete, 6 mm: straight room 120 mm 
+   winch complete, 8 mm: straight room 0 mm ['frame', 'soft finger collar']
+wall screw y 44.7 at [ 44.   28.6 184.7]
+   frame empty, driver shank 4 mm: straight room 120 mm 
+   frame empty, 6 mm: straight room 120 mm 
+   frame empty, 8 mm: straight room 120 mm 
+   winch complete, driver shank 4 mm: straight room 120 mm 
+   winch complete, 6 mm: straight room 120 mm 
+   winch complete, 8 mm: straight room 120 mm 
+soft fingers' screws, frame empty
+   collar, driver shank 4 mm: straight room 120 mm 
+   collar, 6 mm: straight room 120 mm 
+   collar, 8 mm: straight room 120 mm 
+   drum, driver shank 4 mm: straight room 120 mm 
+   drum, 6 mm: straight room 120 mm 
+   drum, 8 mm: straight room 120 mm 
+SOFT FINGERS the wrong way: turned round (foot's other side up) or upside down do they sit?
+SOFT FINGER, how far pressed: drum 54.0 mm3, collar 356.7 mm3
+way of drum and collar from behind and above with the soft fingers in place, overlap with them (they bend): [0.0, 0.0, 0.0, 28.7, 303.1]
+SPACE for a finger tip (12 mm) between drum's rim and round wall: 115.5 ; collar out and middle wall 0.3
+frame stands on its floor; lowest part besides the frame, up is -y: frame 38.1 others {'shaft': 17.0, 'drum': 31.5, 'plate': 24.0, 'collar': 23.0, 'soft finger drum': 32.5, 'soft finger collar': 32.5} crank circle radius 123 reaches 85.0 mm under the floor

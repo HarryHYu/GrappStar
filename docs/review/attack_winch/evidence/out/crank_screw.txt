@@ -1,0 +1,8 @@
+shaft: a thin rod from the outside to the middle is free at (z, angle): [(23.0, 0), (23.0, 180), (23.5, 0), (23.5, 5), (23.5, 175), (23.5, 180), (23.5, 185), (23.5, 355), (24.0, 0), (24.0, 5), (24.0, 175), (24.0, 180)] 22
+crank: a thin rod from the outside to the middle is free at (z, angle): [(24.5, 55), (25.0, 50), (25.0, 55), (25.0, 60), (25.5, 50), (25.5, 55), (25.5, 60), (26.0, 50), (26.0, 55), (26.0, 60), (26.0, 65), (26.5, 50)] 18
+  crank turned 0 deg on the six sides: fits True
+  crank turned 60 deg on the six sides: fits True
+  crank turned 120 deg on the six sides: fits True
+  crank turned 180 deg on the six sides: fits True
+  crank turned 240 deg on the six sides: fits True
+  crank turned 300 deg on the six sides: fits True

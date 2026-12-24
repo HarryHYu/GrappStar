@@ -17,7 +17,7 @@ LAB = {"mp_inp": "IN+ *", "mp_inm": "IN- *", "mp_outp": "OUT+ *", "mp_outm": "OU
 for d in "12":
     LAB.update({f"drv{d}_vm": "VIN", f"drv{d}_gnd": "GND", f"drv{d}_gnd2": "GND", f"drv{d}_a1": "AOUT1", f"drv{d}_a2": "AOUT2", f"drv{d}_b1": "BOUT1", f"drv{d}_b2": "BOUT2", f"drv{d}_slp": "SLP",
                 f"drv{d}_ai1": "AIN1", f"drv{d}_ai2": "AIN2", f"drv{d}_bi1": "BIN1", f"drv{d}_bi2": "BIN2"})
-ns = {}; exec(re.search(r"^def _row.*?(?=^# wire number)", open(f"{HERE}/wires37.py").read(), re.M | re.S).group(0), ns); PAD = ns["PAD"]
+ns = {"P": json.load(open(f"{OUT}/parts.json"))["P"], "np": __import__("numpy"), "X": {}}; exec(re.search(r"^def _row.*?(?=^# wire number)", open(f"{HERE}/wires37.py").read(), re.M | re.S).group(0), ns); PAD = ns["PAD"]
 ENDS = ast.literal_eval(re.search(r"^ENDS = (\{.*?\})\n", open(f"{HERE}/wires37.py").read(), re.M | re.S).group(1)); at = {}
 for n, e in ENDS.items():
     e = e.split()

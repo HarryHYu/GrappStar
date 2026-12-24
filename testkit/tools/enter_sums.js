@@ -121,6 +121,7 @@ function cleanRow(t, raw) {
     } else if (c.type === "number" || c.type === "whole") {
       const x = num(v);
       if (isNaN(x)) bad.push(c.label + ": not a number");
+      else if (c.gap && x > 0 && x < c.gap) bad.push(c.label + ": " + v + " is not possible");
       else if (("min" in c && x < c.min) || ("max" in c && x > c.max)) bad.push(c.label + ": " + v + " is not possible");
       else q[k] = x;
     } else if (c.type === "pick") {

@@ -197,3 +197,89 @@ def test_the_last_lines_name_real_files():
     tree = subprocess.run(["git", "-C", str(root), "ls-files"], capture_output=True, text=True).stdout.split("\n")
     assert len(names) == 4 and all(any(x == n or x.startswith(n + "/") for x in tree) and any(n == m or n.startswith(m + "/") for m in mac) for n in names)
     assert (root / "jetson_smart/start.py").exists() and (root / "jetson/FOR_THE_CLAUDE_ON_THE_JETSON.md").exists()
+
+
+def cut(d, what, how):
+    """the power went off: these files are empty, half, half and zeros, or gone"""
+    for f in what:
+        p, b = d / f, (d / f).read_bytes()
+        p.chmod(0o644)
+        p.unlink() if how == "gone" else p.write_bytes({"empty": b"", "half": b[:len(b) // 2], "zeros": b[:len(b) // 2] + bytes(len(b) - len(b) // 2)}[how])
+
+
+@pytest.fixture(scope="module")
+def two(hub, tmp_path_factory):
+    """A finished folder with his files in it, and a project that has gone on since."""
+    w = tmp_path_factory.mktemp("two")
+    src = w / "src"
+    sh(f"git clone -q -b dart-v1 file://{hub} {src}", w)
+    sh("git config uploadpack.allowFilter true && git config uploadpack.allowAnySHA1InWant true", src)
+    put(src, {f"jetson/p{i}.py": f"program {i}\n" * 60 for i in range(8)})
+    sh("git add -A && git commit -qm programs", src)
+    assert "DONE" in get(src, w / "GrappStar")
+    put(w / "GrappStar", {"jetson/settings.json": "HIS SETTINGS", "jetson/runs/r1/log": "HIS RUN"})
+    return w
+
+
+@pytest.mark.parametrize("newer", [False, True])
+@pytest.mark.parametrize("how", ["empty", "half", "zeros", "gone"])
+@pytest.mark.parametrize("what", [["jetson/p1.py", "jetson/p2.py"], [".git/config"], [".git/index"], [".git/HEAD"], [".git/refs/heads/dart-v1", ".git/refs/remotes/origin/dart-v1"], [".git/shallow"], [".git/get_done"]], ids=lambda w: w[0])
+def test_the_power_went_off(two, tmp_path, what, how, newer):
+    """One line, and all is there again: his settings in their place, the project's files whole."""
+    sh(f"cp -a {two}/. . && git -C GrappStar remote set-url origin file://{tmp_path}/src", tmp_path)
+    d, src = tmp_path / "GrappStar", tmp_path / "src"
+    if newer:
+        put(src, {"jetson/p1.py": "newer 1\n" * 90, "jetson/p9.py": "newer 9\n"})
+        sh("git add -A && git commit -qm newer", src)
+    cut(d, what, how)
+    o = get(src, d)
+    assert "DONE" in o, o
+    for f in ("p0.py", "p1.py", "p2.py", "p7.py"):
+        assert (d / "jetson" / f).read_bytes() == (src / "jetson" / f).read_bytes(), o
+    assert set(his(tmp_path)) == {"HIS SETTINGS", "HIS RUN"} and sh("git rev-parse HEAD", d) == sh("git rev-parse HEAD", src) and "DONE" in get(src, d)
+    if what != [".git/HEAD"] or how != "gone":
+        assert (d / "jetson/settings.json").read_text() == "HIS SETTINGS"
+
+
+def test_a_git_pull_was_broken_off(two, tmp_path):
+    """New files lie there already, git still believes in the old state: nobody's work, so no word about "a file was changed here"."""
+    sh(f"cp -a {two}/. . && git -C GrappStar remote set-url origin file://{tmp_path}/src", tmp_path)
+    d, src = tmp_path / "GrappStar", tmp_path / "src"
+    put(src, {"jetson/p1.py": "newer 1\n" * 90, "jetson/p9.py": "newer 9\n" * 9})
+    sh("git add -A && git commit -qm newer", src)
+    put(d, {"jetson/p1.py": "newer 1\n" * 90, "jetson/p9.py": "newer 9\n" * 4})
+    (d / ".git/index.lock").touch()
+    o = get(src, d)
+    assert "DONE" in o and (d / "jetson/p9.py").read_text() == "newer 9\n" * 9 and sh("git status --short -uno", d) == "", o
+
+
+def test_his_own_change_is_no_power_cut(two, tmp_path):
+    sh(f"cp -a {two}/. . && git -C GrappStar remote set-url origin file://{tmp_path}/src", tmp_path)
+    d, src = tmp_path / "GrappStar", tmp_path / "src"
+    put(src, {"jetson/p1.py": "newer 1\n"})
+    sh("git commit -qam newer", src)
+    put(d, {"jetson/p1.py": "HIS EDIT of p1\n"})
+    o = get(src, d)
+    assert "Type: mv" in o and (d / "jetson/p1.py").read_text() == "HIS EDIT of p1\n"
+
+
+def test_a_full_disk_is_named(two, tmp_path):
+    sh(f"cp -a {two}/. . && git -C GrappStar remote set-url origin file://{tmp_path}/src", tmp_path)
+    b = tmp_path / "bin"
+    b.mkdir()
+    (b / "df").write_text("#!/bin/sh\necho Filesystem 1024-blocks Used Available Capacity Mounted\necho x 100 99 2048 99% /\n")
+    (b / "df").chmod(0o755)
+    before = sh("find . -type f | sort | xargs md5sum", tmp_path / "GrappStar")
+    r = subprocess.run(["bash", str(GET), "jetson"], capture_output=True, text=True, env=dict(ENV, GRAPPSTAR_URL=f"file://{tmp_path}/src", GRAPPSTAR_DIR=str(tmp_path / "GrappStar"), HOME=str(tmp_path), PATH=f"{b}:{ENV['PATH']}"))
+    assert "the disk is full (2 MB free" in r.stdout and r.returncode == 1 and sh("find . -type f | grep -v get_pid | sort | xargs md5sum", tmp_path / "GrappStar") == before
+
+
+def test_the_number_of_a_dead_run_now_belongs_to_a_terminal(two, tmp_path):
+    """After a restart the same process number can be any other bash: that is not "already running"."""
+    sh(f"cp -a {two}/. . && git -C GrappStar remote set-url origin file://{tmp_path}/src", tmp_path)
+    p = subprocess.Popen(["bash", "-c", "sleep 60; true"])
+    try:
+        (tmp_path / "GrappStar/.git/get_pid").write_text(f"{p.pid}\n")
+        assert "DONE" in get(tmp_path / "src", tmp_path / "GrappStar")
+    finally:
+        p.kill()

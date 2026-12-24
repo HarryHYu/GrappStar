@@ -24,7 +24,7 @@
 | **Whole small rover, 4 wheels**, loose poppy seeds | about 14 N (1.4 kg), our sum from 350 g on one wheel | driven, only spinning | **minus 0.09** | [Science Robotics 2020](https://crablab.gatech.edu/pages/publications/pdf/2020-ScienceRoboticsCombined.pdf), figure 5 |
 | The same, moist sand | the same | driven, only spinning | minus 0.14 to 0.21 | the same, figure 6 |
 | Whole rover, 300 kg, moist sand | 2940 N | driven, only spinning | minus 0.22 | the same, figure 6 |
-| Whole rover, 400 kg, firm test soil | 3900 N | towed / driven | 0.05 / minus 0.25 to 0.27 | [Push-pull driving, 2015](https://www-robotics.jpl.nasa.gov/media/documents/JoT%20final%20-%20push-pull%20locomotion%20for%20extrication.pdf) |
+| Whole rover, 400 kg, firm test soil | 3900 N | towed / driven | 0.05 / minus 0.25 to 0.27 | [Push-pull driving, 2015](https://ntrs.nasa.gov/citations/20150000897) |
 
 Most values are read off figures: good to about 0.03. The single wheels carry 2.5 to 8.5 kg each, so a rover of 2 to 5 kg presses each wheel into the sand less than that. Two test soils are not beach sand.
 

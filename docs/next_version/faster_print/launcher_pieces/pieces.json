@@ -26,7 +26,7 @@
      17.6
     ]
    },
-   "high_at_stop": 8.0,
+   "high_at_stop": 7.8,
    "missing": [
     "bearing_key_1",
     "bearing_key_2",
@@ -101,7 +101,7 @@
     "hand_crank",
     "winch_frame"
    ],
-   "again": 340
+   "again": 339
   },
   {
    "plate": "2_launcher_soft_parts_TPU.3mf",
@@ -172,21 +172,21 @@
   {
    "plate": "1_launcher_by_hand_PLA_6b_big_gear.3mf",
    "label": "by hand 6b big gear",
-   "sign": "6a2e8e2cf2ea3260917f26f2880b0f853021d19f17f8d4a6cc4e2f37ea320a49",
+   "sign": "2ec118609850524e5efe1b21600b901a77c2fd20967f412dc75ddce04eb57b30",
    "plastic": "PLA",
-   "minutes": 263,
-   "grams": 152.5,
+   "minutes": 265,
+   "grams": 150.8,
    "whole": {
     "launch_big_gear": [
      100,
      28.6
     ]
    },
-   "high_at_stop": 12.8,
+   "high_at_stop": 12.6,
    "missing": [
     "launch_big_gear"
    ],
-   "again": 263
+   "again": 265
   },
   {
    "plate": "1_launcher_by_hand_PLA_4_of_7.3mf",
@@ -370,7 +370,7 @@
    "label": "by hand 2",
    "sign": "995998f81a2c76d3264b608db2d7f2adb7d0d085df3fb3a6ba776a8ead7c5734",
    "plastic": "PLA",
-   "minutes": 692,
+   "minutes": 693,
    "grams": 551.9,
    "whole": {
     "frame_deck_1": [
@@ -382,7 +382,7 @@
    "missing": [
     "frame_deck_1"
    ],
-   "again": 692
+   "again": 693
   },
   {
    "plate": "3_launcher_motor_side_PLA_2_of_4_with_brim.3mf",
@@ -418,7 +418,7 @@
    "label": "motor side 4a gears and main shaft",
    "sign": "eadf680c03f5ff8c6907055e08969f3aede65bcd9f48ceaeebbe1b0c944ca207",
    "plastic": "PLA",
-   "minutes": 297,
+   "minutes": 296,
    "grams": 163.1,
    "whole": {
     "drum_shaft": [
@@ -426,7 +426,7 @@
      97.0
     ],
     "frame_ebay_esp_clamp": [
-     30,
+     29,
      4.0
     ],
     "winch_gear": [
@@ -496,7 +496,7 @@
     "motor_plate",
     "winch_idler_2"
    ],
-   "again": 388
+   "again": 389
   },
   {
    "plate": "3_launcher_motor_side_PLA_3_of_4_with_brim.3mf",
@@ -539,7 +539,7 @@
    "label": "after motor photos PLA",
    "sign": "0f6efe3a25b2622ee5ee1be9335a936f7c8024d7756e38f512375253fb289953",
    "plastic": "PLA",
-   "minutes": 326,
+   "minutes": 325,
    "grams": 206.5,
    "whole": {
     "check_sheet": [
@@ -590,7 +590,7 @@
    "label": "strong parts black a sled and small parts",
    "sign": "1b6927fd2433ddfa924bc4dcd19c3dd9d9cfac1ec256e0507edffab39fe3ba1b",
    "plastic": "PPA-CF",
-   "minutes": 377,
+   "minutes": 376,
    "grams": 119.2,
    "whole": {
     "bearing_key_1": [
@@ -674,7 +674,7 @@
      144.4
     ]
    },
-   "high_at_stop": 39.4,
+   "high_at_stop": 39.2,
    "missing": [
     "winch_shaft"
    ],
@@ -685,7 +685,7 @@
    "label": "strong parts black c motor side",
    "sign": "a50f6b81cddb5ba8b78ccd3784cdb4f48439fd0fdc91690a91e7429ac972cfd9",
    "plastic": "PPA-CF",
-   "minutes": 341,
+   "minutes": 342,
    "grams": 119.7,
    "whole": {
     "drum_shaft": [
@@ -712,7 +712,7 @@
     "motor_shaft",
     "winch_gear"
    ],
-   "again": 341
+   "again": 342
   },
   {
    "plate": "6_motor_strong_parts_PPACF.3mf",
@@ -798,7 +798,7 @@
    "grams": 26.1
   },
   "launch_carriage": {
-   "minutes": 156,
+   "minutes": 155,
    "grams": 63.7
   },
   "launch_gear_stub": {
@@ -810,8 +810,8 @@
    "grams": 59.8
   },
   "launch_big_gear": {
-   "minutes": 263,
-   "grams": 152.5
+   "minutes": 265,
+   "grams": 150.8
   },
   "launch_side_r": {
    "minutes": 304,
@@ -854,7 +854,7 @@
    "grams": 327.0
   },
   "launch_carriage_yoke": {
-   "minutes": 220,
+   "minutes": 219,
    "grams": 79.7
   },
   "frame_deck_2": {
@@ -894,7 +894,7 @@
    "grams": 43.0
   },
   "frame_ebay": {
-   "minutes": 278,
+   "minutes": 277,
    "grams": 169.6
   },
   "frame_ebay_lid": {
@@ -914,7 +914,7 @@
    "grams": 23.9
   },
   "winch_idler_bar": {
-   "minutes": 80,
+   "minutes": 79,
    "grams": 51.1
   },
   "check_sheet": {
@@ -967,7 +967,7 @@
     "launch_carriage_yoke"
    ],
    "why": "two thin arms, they move most while it prints",
-   "minutes": 219,
+   "minutes": 220,
    "grams": 79.7,
    "sign": "248c8fd4a2f40fd7aa9d76d67aa459f9c977a2d16e31bf2957759f14be9a43f4"
   },

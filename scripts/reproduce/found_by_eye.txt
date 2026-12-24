@@ -1,0 +1,108 @@
+# Numbers that do not stand word for word in the files of sources.txt. words of the sentence | numbers | where it is. Every line was looked up by eye.
+tent stake of 14 g | 243 | anchors_table.csv, "Tent stake, loam": 243.3 N, 0.01389 kg, 229 mm deep
+tent stake of 14 g | 23 | the same line: 229 mm
+tent stake of 14 grams | 108 243 | anchors_table.csv: 107.6 N and 243.3 N
+about 50 mm | 50 | DART_NUMBERS.md: 49.6 mm
+in 0 of 100 places by one sum | 50 | DRILL_BITE.md, second line: "here 0 and about 50"
+STOP should stop every part | 5 100 0 234 | commit 321f4f67: "5 of about 100 pretend missions ... Afterwards 0 of 234"
+60 g on each side, the same sums give | 71 | COINS.md, table, last number of the line "120 g against the rear bar"
+A screw that holds in 80 of 100 | 80 | a true share put into the sum: 2 or 3 of 3 (0.896) x 8 or more of 10 (0.678) = 0.61, so 39 of 100 fail
+more than 90 of 100 soils | 90 | hold.txt: 38 N are held in 8 % and 6 % of the settled soils
+253 g (round 11) | 253 | 252.5 g, rounded up (DART_NUMBERS.md)
+Print time | 10 143 | sums of the plates: dart 6.64 + 1.64 + 0.62 + 1.28 = 10.2 h, launcher 73.3 + 4.1 + 34.2 + 5.6 + 21.0 + 4.7 = 142.9 h
+Plastic | 140 5.1 | sums of the plates: dart 99.6 + 15.6 + 7.1 + 18.6 = 141 g, launcher 2893 + 51 + 1315 + 212 + 496 + 127 = 5094 g
+0.241 m = 4.9 J | 0.241 | the stroke of 240.9 mm in d51.py
+5.5 m in 0.92 s | 0.92 | docs/review/peer_review/ANSWER.md, line 87
+The brake on the drum pulls | 0.255 0.92 4.7 | 255 g is the mass of the dart in the throw sums; 0.92 and 4.7: ANSWER.md, line 87
+253 to 255 g | 255 | mass_props.json of the printed version: 254.7 g
+about 75 N in sand | 75 | anchors_table.csv, "Thrown plough"
+95 % interval | 95 | the usual range, a word of statistics
+5.0 kilograms (49 N) | 49 | 5.0 kg x 9.81
+runs from about 130 | 130 | anchors_table.csv: 126 N for each kilogram, "Claw 22"
+One stake held 2.3 times | 2.3 | anchors_table.csv: 243.3 / 107.6 = 2.26
+0.84 for the small size | 0.84 0.79 0.75 | predictions.csv, soil left alone: 40.4 / 47.9 = 0.84, 47.9 / 60.8 = 0.79; Broms, mean of 0.79, 0.70, 0.79, 0.71 = 0.75
+to the power 0.60 or 0.84 | 0.84 0.60 | predictions.csv: from 12 to 24 mm Brinch Hansen 0.59 and 0.61, Broms 0.83 and 0.86
+axles 19.6 cm apart | 19.6 | docs/next_version/test_cart/README.md: 196 mm
+0.83 (0.66 to 0.96) | 0.83 0.66 0.96 | prediction.json, ratios, thick_stick/middle_stick, settled loam: 1.21 (1.04 to 1.52), turned over
+perhaps more than 500 | 500 | d51_physics.json, stiffest_tpu: 512 N
+Mass of the dart as flown | 0 3 | the number of the test and of the tries
+launched plough of 250 g | 250 | anchors_table.csv, "Thrown plough": 0.250 kg
+wedge of soil reaches about 0.09 m | 0.09 | experiment/predictions.json, reach_mm
+
+# ---- the number also stands by accident in another line of the named files. This is the right place
+corrected with 17 measurements | 17 | TURNING.md, "The measurements": the lines of the table, counted by eye
+along the drill about 0.2 N | 20 | 0.2 N is the weight of 20 g
+26 N with 3 kPa and 61 N | 28 4 26 3 61 8 | done again by eye with dart_hold.py, nose level, line 6 degrees up: 4.2, 25.7 and 61.1 N
+line is taken as rising by 6 degrees | 6 | dart_hold.py, rope_up=6.0
+falls by only 6 % | 28 1 | done again with dart_hold.py, c 5, 28 degrees: 37.2 N at 6 degrees, 35.2 N at 28 degrees
+43 mm high when folded | 43 | V37_LAUNCH_INTERFACE.md, line 17: z from -21 to 22
+Screws M3 x 8, brass inserts | 5 7 57 20 | hardware.json: 5 screws and 7 inserts; D51.md, line 184: 57 and 20
+good ground within 5 m | 5 | the longest calculated throw, 4.8 m
+by 50 degrees | 50 | dart_hold.py, theta 49.75
+a lean 50 degrees | 50 0 | dart_hold.py, theta 49.75
+from 24 to 265 mm | 4.0 24 265 | d51.py: opening force F0_n 4.0, stretch before the draw 23.8 mm, stroke 240.9 mm
+0.241 m = 4.9 J | 4.9 2 | the sum itself; the program gives 4.93 J
+1.8 m/s for each second | 1.8 5.5 2 | the sum itself; 5.49 m without line in d51_physics.json
+so 5.1 turns | 5.1 | 61 / 12
+about 60 turns a minute | 5.1 60 | second_sums/e_out.txt: free 62 turns a minute; 5.1 turns at 60 a minute
+We write 9 to 15 s | 9 15 | docs/review/second_sums.md, "Time to drill in"
+Earth on the arm stops | 1 4 | a sum: 1 mm at 14.7 mm from the axle turns the arm by 3.9 degrees
+holds only about 1 time in 7 | 1 7 | THROWN.md: 12 to 17 of 100
+should hold about 30 N | 30 | SYSTEM_SUM.md: 30 N
+holds about 30 N by our sums | 30 | SYSTEM_SUM.md: 30 N
+torpedo, 16 centimetres | 16 | 160 mm
+Two drills make 50 N | 50 | 2 x 25 N
+runs from about 130 | 17 500 | anchors_table.csv: 243.3 N / 0.01389 kg = 17516
+three upper points above 10 000 | 10 000 | anchors_table.csv: 17516, 11770 and 10206 N for each kilogram
+Of the 23 devices 17 | 23 17 | anchors_table.csv: 24 measured points, the tent stake twice; kind "boat anchor" 17 times
+about 0.8 of the pull of the full peg | 0.8 | PREREGISTRATION.md, line 14: 0.82
+gives the narrow stick about 0.83 | 0.83 | prediction.json, ratios, thick_stick/middle_stick: 1 / 1.21
+One turn of the thread is 8 | 8 12 | docs/report/paper/experiment/pins.py
+Places are 0.4 m apart | 0.4 | docs/report/paper/experiment/draw.py
+all 80 mm deep | 80 | GARDEN_PULL_TEST.md: 8 cm
+All stand 80 mm deep | 80 18 | GARDEN_PULL_TEST.md: 8 cm, and the point
+We stop at 15 kg | 15 | GARDEN_DAY.md: "One pull: at 15 kg"
+reached 15 kg is not in | 15 1 | GARDEN_DAY.md: "One pull: at 15 kg"
+60 pulls are what | 60 20 | 20 rounds of 3
+and at 15 kg | 15 | SAND_DAY.md, line 67: "Stop at 15 kg"
+A screw that holds in 80 of 100 | 39 | a true share of 0.8: 2 or 3 of 3 (0.896) x 8 or more of 10 (0.678) = 0.61, so 39 of 100 fail
+
+# ---- stands only in the report itself: the number of a row, of tries, of words, or a choice
+Spring force against stretch | 6 3 | tries, chosen here
+Distance with 1, 2, 3 springs | 1 2 3 10 0.1 | tries, chosen here; 0.1 m: the lower start, range 4.7 m in D51.md, line 86, against 4.8 m
+Speed with 1, 2, 3 springs | 1 2 3 10 240 | tries, chosen here
+Turns upright, loam and sand | 10 30 | tries, chosen here
+Drills go in, slack line | 15 | tries, chosen here
+3a and 3b in sand | 15 | tries, chosen here
+Pull in the first 5 cm | 10 | tries, chosen here
+The same, dry sand | 10 | tries, chosen here
+Unscrews and comes free | 6 | the number of the row
+Tow: time and distance | 7 5 | the number of the row, tries
+Steepest slope with | 8 5 | the number of the row, tries
+Line force from the motor | 9 6 5 | the number of the row, loads, tries
+Whole cycle without a hand | 10 20 | the number of the row, tries
+Damage | 11 20 | the number of the row, tries
+Finish the plastic dart | 4 10 | the number of the row; 10 degrees is chosen here
+Weigh the springs | 5 1 | the number of the row, a guess of the time
+one rule for all | 6 | the number of the row
+5 to 8 sentences | 5 8 | words for the student
+So do 15 | 15 | docs/review/peer_review/REVIEW.md, line 62: 15 tries give a chance of 78 %
+Our shares | 100 | a way of speaking
+On 23 and 24 December | 23 | a date
+a 50 kg rover needs | 50 | an example
+rover climbed a 17 degree slope | 17 15 | docs/next_version/moon_mars/MOON_MARS.md, line 10: 15 degrees alone and 17 with the plough
+one number that lies 2.5 times | 2.5 | the rule in docs/next_version/anchor_tests/first_numbers/from_phone.py
+Under 5 rounds there is no verdict | 5 | from_phone.py: "fewer than 5 rounds, no verdict"
+less than 1 % of the pulls | 1 | experiment/predictions.csv, over_limit: 0.5 % at most
+false alarms above 6 % | 6 | experiment/power.json: 0.0561 at most
+a design load above the 50 N the program allows | 75 | kedge/phys37/calc37.json: "75 N tow (design)"
+a design load above the 50 N the program allows | 50 | firmware/base/PROTOCOL.md, line 122: over 50 N the command is refused
+only 2 or 10 N | 2 10 | docs/next_version/drill_bite/hold_there/hold.txt, settled soil: 2.0 N by the first sum, 10 N by the second
+they reach by themselves: 2 or 10 N | 2 10 | docs/next_version/drill_bite/hold_there/hold.txt, settled soil: 2.0 N by the first sum, 10 N by the second
+1 kilogram is about 10 N | 1 10 | 1 kg x 9.81 m/s2
+by our sums 1 in 10 holds | 1 10 2.5 | docs/report/predictions/predictions.csv, FIRSTHOUR-900-holds: "At 0.9 kg only about 1 of 10 holds 2.5 kg"
+Our ranges, in kilograms: stick | 1.5 11 4 11.5 1.3 5.5 0.7 4.2 3 7 | docs/report/predictions/predictions.csv: GARDEN-thick_stick-settled_soil, SAND-locked, SAND-free, SAND-turned, SAND-scoop
+The neck above the ground is 12 mm long | 12 11 13.2 22 | docs/report/paper/experiment/design.py, line 15: NECK, NECK_D, HEX, HEX_L
+pulled in pairs by others scattered by about | 28 | docs/report/paper/garden_pulls/SOURCES.md, row 9 (road posts in Texas)
+two other laboratories needed less | 0.5 0.8 | docs/report/pull_to_weight/pull_to_weight.csv, lines 10 and 11: 0.51 to 0.68 and 0.71 to 0.82, rounded
+Two other laboratories found | 0.5 0.8 | docs/report/pull_to_weight/pull_to_weight.csv, lines 10 and 11: 0.51 to 0.68 and 0.71 to 0.82, rounded

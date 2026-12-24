@@ -12,23 +12,23 @@
 <link rel="stylesheet" href="css/edges.css">
 <link rel="stylesheet" href="css/site.css">
 
-<noscript><style>video[data-play],svg.draw:empty,body:not(.p-try) label.c,body:not(.p-try) .seg,.bench .open,.bench .told,.bench .pick,.again,.arrows,.stage,.pick.big{display:none!important}</style></noscript>
+<noscript><style>video[data-play],svg.draw:empty,body:not(.p-try) label.c,body:not(.p-try) .seg,.bench .open,.bench .told,.bench .pick,.again,.arrows,.stage,.pick.big,.cap .pick{display:none!important}[data-for][hidden]{display:block!important}</style></noscript>
 </head>
 <body class="p-proof" data-kg="6" data-ready="6.6">
 <a class="skip" href="#main">Skip to the text</a>
 <header class="bar">
   <a class="name" href="index.html">GrappStar</a>
   <button class="menu" type="button" aria-expanded="false" aria-controls="nav" onclick="var n=document.getElementById('nav'),o=n.classList.toggle('open');this.setAttribute('aria-expanded',o);this.textContent=o?'Close':'Menu'">Menu</button>
-  <nav id="nav" aria-label="Pages"><ul><li><a href="dart.html">Dart</a></li><li><a href="launcher.html">Launcher</a></li><li><a href="films.html">Films</a></li><li><a href="proof.html" aria-current="page">Proof</a></li><li><a href="why.html">Why</a></li><li><a href="build.html">Build</a></li><li><a href="next.html">Next</a></li><li><a href="try.html">Try it</a></li></ul></nav>
+  <nav id="nav" aria-label="Pages"><ul><li><a href="dart.html">Dart</a></li><li><a href="launcher.html">Launcher</a></li><li><a href="films.html">Films</a></li><li><a href="proof.html" aria-current="page">Proven?</a></li><li><a href="why.html">Why</a></li><li><a href="build.html">Build</a></li><li><a href="next.html">Next</a></li><li><a href="try.html">Try it</a></li></ul></nav>
   <div class="tow" aria-hidden="true"></div>
 </header>
 <main id="main">
 <section class="shot half" style="--at:66%">
   <img src="media/head-proof.webp" alt="Computer picture: the dart on bare soil from close by, its orange drill deep in the ground, the rope running off to the left" width="1920" height="1080" fetchpriority="high"><video class="bg" data-src="media/films/head-proof.mp4" data-small="media/films/head-proof_small.mp4" muted data-once playsinline preload="none" aria-hidden="true" tabindex="-1"></video><button class="btn hush" type="button" hidden>Pause</button>
   <div class="in"><h1>What is proven, and what is not</h1>
-    <p class="lead">Short version: a lot was calculated and simulated, a few things were measured on the bench, one full size dart was printed and its parts were tried for fit. Nothing of the present version has been fired, and no drill has been in soil.</p>
+    <p class="lead">Short version: a lot was calculated and simulated, a few things were measured on the bench, one full size dart was printed and its parts were tried for fit. Nothing has ever been fired, and no drill has been in soil.</p>
     <p class="key"><span><b class="calc">hollow</b>figures are calculated</span><span><b>solid</b>figures are real</span></p></div>
-  <p class="made">Computer picture, calculated, not filmed. About twice as fast as calculated</p>
+  <p class="made">Computer picture, calculated, not filmed. The good case, about twice as fast as calculated</p>
 </section>
 
 <section class="band topsoil ground">
@@ -59,15 +59,15 @@
   <div class="in">
     
     <div class="figs">
-      <div><div class="num calc"><span>23/23</span></div><p>whole missions in one run on 23 December, all three programs working together. The launcher's was version 3.0.8. All of them are in the list below.</p></div>
+      <div><div class="num calc"><span>23/23</span></div><p>whole missions in one run on 24 December, all three programs working together. The launcher's was version 3.0.8, the dart's 5.0. In 22 the dart came home, one stops on purpose. All of them are in the list below.</p></div>
       <div><div class="num calc"><span>7,600</span></div><p>shots in 497 simulated hours, with random orders, broken contacts and power cuts. That was the launcher's older program, 3.0.3. One of them left 15 mm of loose rope where 11.5 were allowed. That was the one miss of this search. It did not find everything, see below.</p></div>
       <div><div class="num calc"><span>37,036</span></div><p>positions of the launcher's 94 parts in the run of 23 December, looking for parts that touch. None do, after two repairs: a lever cut into the rail, and a wire loop of the dart rubbed on the sled. Some shapes changed after that run, so it has to be done again.</p></div>
     </div>
     <details class="fold"><summary>All 23 missions, from "All goes well" to "Motor runs on after every stop"</summary>
     <ol class="missions">
       <li>All goes well</li><li>All goes well, without the gentle pull while drilling</li><li>Pull never calibrated: the rover must refuse to tow</li><li>Very short, stiff rope</li><li>Motor jams while drawing</li>
-      <li class="p">Power cut early in the draw</li><li class="p">Power cut late in the draw</li><li class="p">Power cut between the order and the shot</li><li class="p">Power cut during the gentle pull</li><li class="p">Power cut during the test pull</li><li class="p">Power cut while the rope holds the rover</li><li class="p">Power cut while winding in</li>
-      <li>Drills jammed: the test pull must catch it</li><li>Dart drags at 20 N: the rover must notice</li><li>Rope catches on something on the way home</li><li>Cable pulled out during the tow</li><li>Cable drops out for a moment</li><li>Garbled messages between the computers</li>
+      <li class="p">Power cut early in the draw</li><li class="p">Power cut late in the draw</li><li class="p">Power cut between the order and the shot: nobody saw the shot, so it must stay locked</li><li class="p">Power cut during the gentle pull</li><li class="p">Power cut during the test pull</li><li class="p">Power cut while the rope holds the rover</li><li class="p">Power cut while winding in</li>
+      <li>Drills jammed: the dart must say that it is not sure</li><li>Dart drags at 20 N: the rover must notice</li><li>Rope catches on something on the way home</li><li>Cable pulled out during the tow</li><li>Cable drops out for a moment</li><li>Garbled messages between the computers</li>
       <li>Landed in water: fetch it and throw again</li><li>WiFi drops right after landing</li><li>Dart falls silent while drilling</li><li>Battery sags during the tow</li><li>Motor runs on after every stop</li>
     </ol></details>
     <h3 style="margin-top:clamp(56px,7vw,100px)">Then a second look found eleven weak places</h3>
@@ -171,8 +171,8 @@
   <a class="nextup" href="why.html"><span class="dim">The problem, the people who have it, and who came close before.</span><b>Who needs it</b></a>
   <div class="hole" aria-hidden="true"></div>
   <div class="cols">
-    <div class="small dim m"><p>State of 24 December 2026. No complete machine exists yet, nothing of this version has been fired, and no drill of it has been in soil. Hollow figures on this site are calculated, solid ones are real.</p><p>Pictures are rendered from the drawings. Built with the help of AI.</p></div>
-    <ul class="small"><li><a href="dart.html">Dart</a></li><li><a href="launcher.html">Launcher</a></li><li><a href="films.html">Films</a></li><li><a href="proof.html">Proof</a></li></ul>
+    <div class="small dim m"><p>State of 24 December 2026. No complete machine exists yet, nothing has ever been fired, and no drill has been in soil. Hollow figures on this site are calculated, solid ones are real.</p><p>Pictures are rendered from the drawings. An AI tool made most of the drawings, the programs and the sums.</p></div>
+    <ul class="small"><li><a href="dart.html">Dart</a></li><li><a href="launcher.html">Launcher</a></li><li><a href="films.html">Films</a></li><li><a href="proof.html">Proven?</a></li></ul>
     <ul class="small"><li><a href="why.html">Why</a></li><li><a href="build.html">Build</a></li><li><a href="next.html">Next</a></li><li><a href="try.html">Try it</a></li><li><a href="proof.html#made">How it was made</a></li><li><a href="story.html">How it got here</a></li><li><a href="data.html">Open data</a></li></ul>
   </div>
 </footer>

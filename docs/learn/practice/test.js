@@ -30,7 +30,7 @@ near(1.98, P.motor.gain_main, .005, 'first gears'); near(.65, P.reel.drive_effic
 near(10.16, P.cock.shear_pin_nm, .001, 'filament fuse');
 const post = Object.entries(K['stresses_75N_and_landing']).find(([k]) => k.startsWith('line tie post, the range'))[1];
 near(at('post'), post.sigma_pinned_MPa, .01, 'stress in the post'); near(20 / at('post'), post.SF_vs_20_interlayer_pinned, .01, 'factor of the post');
-near(75 * 197 / 75, K.stop_loads.v37['75N'].stop_N, .001, 'force on the step');
+near(75 * 198 / 75, K.stop_loads.v37['75N'].stop_N, .001, 'force on the step');
 const fit = read('docs/rover/ROVER_FIT.md');
 for (const m of [3, 5, 10, 15]) { const row = fit.match(new RegExp(`^\\| ${m} kg \\| (\\d+) \\| (\\d+) \\| (\\d+) \\|`, 'm')); [20, 30, 40].forEach((b, i) => near(at('tipping', { m, b }), +row[i + 1], .045, `tipping ${m} kg, ${b} cm`)); }
 near(at('slope'), 6 * 9.81 * (.5 + .2 * Math.sqrt(3) / 2), .001, 'slope, launcher alone'); near(at('slope', { m: 50 }), 330, .01, 'slope, 50 kg');

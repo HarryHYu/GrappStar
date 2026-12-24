@@ -37,11 +37,19 @@ def test_the_first_pages_say_the_same_order():
     day = lambda t, a, b: t[t.index(a):t.index(b, t.index(a))]
     first = lambda t, *w: [t.index(x) for x in w] == sorted(t.index(x) for x in w)
     assert first(day(thin, "Thu 24 Dec", "Sat 26 Dec"), "01a,", "02,") and "01a before 02" in day(thin, "Sat 26 Dec", "Sun 27 Dec") and "01a must lie ready tonight" in day(thin, "Sun 27 Dec", "Mon 28 Dec")
-    assert "13c" not in day(thin, "Mon 28 Dec", "Tue 29 Dec") and first(day(thin, "Tue 29 Dec", "Wed 30 Dec"), "13c", "then 12") and "10, bearing" in day(thin, "Sat 2 Jan", "3 to 5 Jan")
+    assert "13c" not in day(thin, "Mon 28 Dec", "Tue 29 Dec") and first(day(thin, "Tue 29 Dec", "Wed 30 Dec"), "13c", "then 12") and "bearing" not in thin and "bearing" not in od
     assert first(day(od, "Tue 29 Dec", "Wed 30 Dec"), "13c", "13a") and "13b" in day(od, "Wed 30 Dec", "Thu 31 Dec")
-    assert "01a must lie ready on Sunday evening, 27 December" in small and "Then it goes before 02" in small and "First 13c, Tuesday 29" in big
+    assert "01a must lie ready on Sunday evening, 27 December" in small and "Then it goes before 02" in small and first(big, "01a_garden", "02_small", "03_white", "13c_small", "12_four", "13a_cart", "13b_cart", "13d_big") and "13c_small_scoop_sharp.3mf Tuesday 29" in big
     c = {x["id"]: x["start"]["diamond"] for x in facts.CART}
     assert c["cart_deck"] == c["small_scoop_sharp"] == facts.CART[0]["start"]["both"] == "2026-12-29" and facts.CART[0]["id"] == "small_scoop_sharp" and c["cart_wheels"] == "2026-12-30"
+
+
+def test_how_much_must_be_on_the_roll():
+    """the same grams on the first page, on the phone page and in the sums; less on the roll never takes 01a away before another print"""
+    small = text("docs/next_version/faster_print/FIRST_WEEK.pdf"); a, b, c, d = T.steps()
+    assert a > b > c > d >= T.grams("1a") + T.SPOOL - 1 and T.rule() in small and f"minus {T.EMPTY} g" in small
+    phone = re.sub("<[^>]+>", "", " ".join(facts.ROLL[0]))
+    assert T.rule() in phone and f"take off {T.EMPTY} g" in phone and f"needs {T.cart()} g more" in phone
 
 
 def test_the_paper_is_up_to_date():

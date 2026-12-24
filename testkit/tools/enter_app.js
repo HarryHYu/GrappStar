@@ -296,6 +296,7 @@ function check(t, part, r) {
       const x = num(s); v[c.name] = x;
       if (isNaN(x)) stop[c.name] = "Only a number, please.";
       else if (c.type === "whole" && x !== Math.round(x)) stop[c.name] = "A whole number, please.";
+      else if (c.gap && x > 0 && x < c.gap) stop[c.name] = c.unit === "g" ? "In grams, please: " + s + " kg are " + +(x * 1000).toFixed(3) + " g." : "In millimetres, please: " + s + " cm are " + +(x * 10).toFixed(3) + " mm.";
       else if (("min" in c && x < c.min) || ("max" in c && x > c.max)) stop[c.name] = "Only " + c.min + " to " + c.max + " " + c.unit + " is possible.";
       else if (("usual_min" in c && x < c.usual_min) || ("usual_max" in c && x > c.usual_max)) odd[c.name] = "Unusual. We expected " + c.usual_min + " to " + c.usual_max + " " + c.unit + ".";
     }
@@ -330,6 +331,7 @@ function check(t, part, r) {
     const many = part === "repeat" ? againGoal([r.ground, num(r.push_g), num(r.lean_deg), r.turned || "right"], []) || 10 : 3; if (v.guess > many) stop.guess = "There are " + many + " tries. So 0 to " + many + ".";
     ["mm10", "mm20", "mm40"].reduce((a, k) => { if (v[k] === null || v[k] === undefined || isNaN(v[k])) return a; if (a !== null && v[k] < a) odd[k] = "Less deep than before? Look again."; return v[k]; }, null);
     if (v.mm10 !== null && !isNaN(v.mm10) && !String(r.mm40 || "").trim()) odd.mm40 = "Go on to 40 turns, also past 2 cm.";
+    if (r.going === "yes" && v.mm40 > 0 && v.mm40 < 10) odd.mm40 = "Millimetres? " + v.mm40 + " cm would be " + v.mm40 * 10 + ".";
     if (deepest(r) > P.SMALL.bite_yes_mm && !r.going) odd.going = "Was it still going deeper?";
     if (v.push_g > 1000) odd.push_g = "Never push harder than 1 kg.";
   }

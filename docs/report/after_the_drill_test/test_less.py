@@ -30,6 +30,6 @@ def test_facts_of_the_report():
 
 
 def test_pages():
-    import pymupdf
-    d = pymupdf.open(os.path.join(H, "LESS.pdf")); t = [re.sub(r"\s+", " ", p.get_text()) for p in d]; assert len(d) == 2 and "1. Only one garden morning" in t[0] and "2. Only the drill by hand" in t[0] and "3. Nothing tested" in t[1] and "##" not in "".join(t)
+    from pypdf import PdfReader
+    d = PdfReader(os.path.join(H, "LESS.pdf")).pages; t = [re.sub(r"\s+", " ", p.extract_text()) for p in d]; assert len(d) == 2 and "1. Only one garden morning" in t[0] and "2. Only the drill by hand" in t[0] and "3. Nothing tested" in t[1] and "##" not in "".join(t)
     assert "1.52" in t[0] and "29 to 100" in t[0] and "\u2014" not in T and "The sentences must be yours" in flat

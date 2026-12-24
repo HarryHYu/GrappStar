@@ -1,12 +1,12 @@
 # Launcher and rover as one machine
 
-State 23 Dec 2026, base D59, numbers of the launcher from params 1.11.0 (9 m of rope, 27 mm radius when full, 16.6 N per ampere). **The holding forces used here count only if the drills get in (open question).** **Every number here is calculated. Nothing has been fired, pulled or driven yet.** The holding force of the dart comes from `kedge/soil/SOIL_CHECK.md`. For the student there is one page: `MOUNTING_SHEET.pdf`.
+State 24 Dec 2026, base D59, all sums run again with the weaker springs (three springs: 7.2 m/s), numbers of the launcher from params 1.11.0 (9 m of rope, 27 mm radius when full, 16.6 N per ampere). **The holding forces used here count only if the drills get in (open question).** **Every number here is calculated. Nothing has been fired, pulled or driven yet.** The holding force of the dart comes from `kedge/soil/SOIL_CHECK.md`. For the student there is one page: `MOUNTING_SHEET.pdf`.
 
 ## 1. The answer in short
 
 | Question | Answer |
 |---|---|
-| Does the shot throw the rover over? | No, if the balance point is in the right place. A wheel hops 2 to 9 mm, the rover slides back 2 to 6 mm. |
+| Does the shot throw the rover over? | No, if the balance point is in the right place. On level ground a wheel hops 1 to 9 mm and the rover slides back 1 to 5 mm. On a 20 degree slope it is more: 13 mm for a 3 kg rover with three springs, 16 mm with the balance point as far back as allowed. |
 | Does the winch throw it over? | **Yes, it can.** The rope pulls 55 cm above the ground. A 5 kg rover with 30 cm wheel base tips forward at about 27 N. The program's limit is 40 N. |
 | Does the program notice? | **No.** The pull falls while the rover tips, so the limit is never reached and the winch goes on. About 5 to 8 seconds from "rear wheels lift" to "on its nose". |
 | What gives way first? | Dry sand and a dug bed: the dart. Settled moist soil: rovers under about 9 kg tip first. |
@@ -33,13 +33,13 @@ From the meshes, with bought parts from shop pages (motor 1.28 kg, not weighed).
 
 | State | kg | x | y | z | above the plate | behind the deck's front edge | right of the rope |
 |---|---|---|---|---|---|---|---|
-| empty, or reeling | 6.00 | -52 | 58 | -39 | 134 mm | 106 mm | 82 mm |
-| dart loaded | 6.25 | -47 | 62 | -31 | 142 mm | 101 mm | 78 mm |
-| drawn | 6.25 | -62 | 62 | -41 | 132 mm | 115 mm | 78 mm |
-| dart hangs from the nose | 6.25 | -40 | 62 | -32 | 141 mm | 94 mm | 78 mm |
+| empty, or reeling | 6.04 | -52 | 59 | -40 | 133 mm | 105 mm | 81 mm |
+| dart loaded | 6.29 | -47 | 62 | -32 | 141 mm | 100 mm | 78 mm |
+| drawn | 6.29 | -61 | 62 | -42 | 131 mm | 115 mm | 78 mm |
+| dart hangs from the nose | 6.29 | -40 | 62 | -33 | 140 mm | 93 mm | 78 mm |
 
-- With light or heavy bought parts: 5.5 to 6.4 kg. The battery is not in it.
-- Printed plastic is 3.87 kg of this. The plates that may be printed with 30 % filling save 0.7 kg.
+- With light or heavy bought parts: 5.6 to 6.5 kg. The battery is not in it.
+- Printed plastic is 3.91 kg of this. The plates that may be printed with 30 % filling save 0.7 kg.
 - The rope leaves at the sled's nose: **40 cm above the rover's plate, 18 cm in front of the deck**, 8 cm left of the deck's middle.
 
 ## 4. The shot
@@ -48,18 +48,20 @@ Own 3-D model: stiff rover, four springy wheels, friction, the sled hitting its 
 
 | Rover | 1 spring: hop / back | 2 springs | 3 springs | 3 springs, wheels free to roll: back |
 |---|---|---|---|---|
-| 3 kg | about 2 / 1.5 mm | 6 / 4 mm | 9 / 6 mm | 46 mm |
-| 5 kg | about 2 / 1.5 mm | 4 / 3 mm | 6 / 5 mm | 31 mm |
-| 10 kg | about 2 / 1.5 mm | 2 / 2.5 mm | 2.7 / 3.5 mm | 17 mm |
-| 15 kg | about 2 / 1.5 mm | 1.8 / 2 mm | 2.3 / 3 mm | 11 mm |
+| 3 kg | about 2 / 1 mm | 5 / 3 mm | 9 / 5 mm | 35 mm |
+| 5 kg | about 2 / 1 mm | 4 / 3 mm | 6 / 4 mm | 25 mm |
+| 10 kg | about 1.5 / 1 mm | 2.2 / 2 mm | 2.9 / 3 mm | 15 mm |
+| 15 kg | about 1.5 / 1 mm | 1.9 / 2 mm | 2.1 / 2.6 mm | 10 mm |
 
-- **The building sheet's 2, 4 and 6 kg on a loose launcher are right.** With them it hops 2 to 5 mm and slides 4 to 12 mm (friction 0.3). Without weight I get 8, 17 and 26 mm of hop; the sheet's "2 cm and 9 cm" is more careful.
+**On a 20 degree slope a light rover hops higher.** Three springs, deck in the middle: 3 kg 13 mm nose downhill and 10 mm uphill, 5 kg 6 and 8 mm, 10 kg 3 and 4 mm. With the balance point 12 cm ahead of the rear axle, nose uphill: 3 kg 13 to 16 mm, 5 kg 9 to 12 mm.
+
+- **The building sheet's 2, 4 and 6 kg on a loose launcher are right.** With them it hops 2 to 4 mm and slides 6 to 9 mm (friction 0.3). Without weight I get 9, 15 and 24 mm of hop; the sheet's "2 cm and 7 cm" is more careful.
 - **The launcher must not go as far back as possible.** With the balance point too close to the rear axle the rover falls over backward in the shot. Tested: 3 springs, nose 20 degrees uphill, plate 15 cm high:
 
 | Balance point ahead of the rear axle | 3 kg | 5 kg | 10 kg |
 |---|---|---|---|
 | 9 cm | falls back | falls back | stands |
-| 10.5 cm | falls back | stands, nose up 4 to 5 degrees | stands |
+| 10.5 cm | falls back | stands, nose up 2.5 to 3 degrees | stands |
 | **12 cm** | stands | stands | stands |
 
 12 cm holds for wheel bases 25, 30 and 35 cm. The margin is thin for a light rover or a higher plate. A rover with less than 25 cm wheel base can't have 12 cm behind and enough in front: only level ground and one spring.
@@ -73,8 +75,8 @@ Pull (N) that lifts the rear wheels. Level ground, straight ahead. The distance 
 | Rover | wheel base 20 cm | 30 cm | 40 cm | 30 cm, 20 degrees nose uphill | 30 cm, 20 degrees nose downhill |
 |---|---|---|---|---|---|
 | 3 kg | 14 | 22 | 30 | 32 | 9 |
-| 5 kg | 17 | 27 | 37 | 38 | 12 |
-| 10 kg | 26 | 40 | 54 | 54 | 22 |
+| 5 kg | 17 | 27 | 37 | 39 | 12 |
+| 10 kg | 26 | 40 | 55 | 54 | 22 |
 | 15 kg | 34 | 53 | 72 | 69 | 31 |
 
 Check by hand, 5 kg, 30 cm: weight 108 N x 0.142 m = 15.4 N m; rope lever 0.568 m; 27.1 N.
@@ -99,12 +101,12 @@ Needed pull (N), dart 4 m away, the wheels roll but give no push. A star: it tip
 |---|---|---|---|---|---|
 | 3 kg | 0 | 22 | 9 | 28* | 58* |
 | 3 kg | 10 | 28 | 25 | 44* | 74* |
-| 3 kg | 20 | 32 | 39* | 58* | 88* |
+| 3 kg | 20 | 32 | 40* | 58* | 88* |
 | 5 kg | 0 | 27 | 11 | 34* | 71* |
-| 5 kg | 10 | 33 | 30 | 53* | 90* |
-| 5 kg | 20 | 38 | 48* | 71* | 107* |
-| 10 kg | 0 | 40 | 16 | 49* | 103* |
-| 10 kg | 10 | 48 | 44 | 77* | 132* |
+| 5 kg | 10 | 33 | 30 | 53* | 91* |
+| 5 kg | 20 | 39 | 48* | 71* | 108* |
+| 10 kg | 0 | 40 | 16 | 50* | 104* |
+| 10 kg | 10 | 48 | 44 | 78* | 132* |
 | 10 kg | 20 | 54 | 70* | 103* | 156* |
 | 15 kg | 0 | 53 | 21 | 65* | 136* |
 | 15 kg | 10 | 62 | 57 | 102* | 173* |
@@ -160,7 +162,7 @@ In words: **slowly turning wheels about carry their own drag. They don't push th
 | Launcher in the middle | 29 N | 0.25 |
 | Front axle 9 cm ahead of the deck | 35 N | 0.31 |
 | The same, plate 10 cm high, not 15 | 39 N | 0.34 |
-| The same and 1 kg over the rear wheels | 45 N | 0.36 |
+| The same and 1 kg over the rear wheels | 45 N | 0.35 |
 | **Two wooden sticks 20 cm ahead of the front wheels** | **74 N** | **0.61** |
 | Launcher 0.7 kg lighter | 27 N | 0.25 (but 2 N less pull needed) |
 
@@ -234,10 +236,10 @@ The table counts with a drum radius of 25 mm (rope partly out). With the motor v
 | | 1 spring | 2 springs | 3 springs |
 |---|---|---|---|
 | Throw on the level | 1.7 m | 3.5 m | 4.8 m |
-| Throw 10 / 20 degrees uphill | 1.4 / 1.1 m | 3.0 / 2.6 m | 4.2 / 3.6 m |
-| Way it can be pulled with 15 N | 0 | 2.6 m | 4.3 m |
-| Way with 27 N | 0 | 1.3 m | 3.7 m |
-| Way with 40 N | 0 | 0 | 2.7 m |
+| Throw 10 / 20 degrees uphill | 1.4 / 1.1 m | 3.0 / 2.5 m | 4.2 / 3.5 m |
+| Way it can be pulled with 15 N | 0 | 2.6 m | 4.2 m |
+| Way with 27 N | 0 | 1.3 m | 3.6 m |
+| Way with 40 N | 0 | 0 | 2.6 m |
 
 The way ends early because the program lowers the pull when the dart is close (the rope would push the sled back). With one spring that leaves 14 N at 2 m, with two 27 N, with three 41 N. So one spring is for tests, two for a light pull, and **a real rescue needs three**. (New on 23 December: the springs are weaker than first thought, and the program now counts them one by one.)
 

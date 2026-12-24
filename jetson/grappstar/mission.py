@@ -168,7 +168,7 @@ EMERGENCY = ("The spring is drawn, and the sled may hang on the line: it can sho
              "READY. Do not touch it, treat it as loaded. Everybody back, nobody in front, yellow plug out. Take the EMERGENCY CARD, box 4 (docs/safety/EMERGENCY_CARD.pdf): the adult, one finger on the line. "
              "Red safety bar in only if the line gives way. This page does not shoot again")
 # before every pull of the winch after a shot: somebody who looked at the drills may still stand at the rope
-ROPE_Q = "The winch pulls the rope now. Is everybody 2 m away from the rope and behind the launcher?"
+ROPE_Q = "The winch pulls the rope now. Is everybody 3 m away from the rope, to the side, and behind the launcher?"
 DRILLS_PULL = "The drills go in, and the winch winds the rope in at the same time, up to 4 minutes. It can jerk. Nobody goes to the dart meanwhile."
 SHORT_LINE_M = 0.6          # about 0.3 m of the line lies inside the launcher: the dart is right in front of the rail then
 SEATED_Q = ("The launcher does not know whether the dart is still in it (it restarted while drawn, or a shot was stopped in the last moment). "
@@ -327,7 +327,7 @@ class MissionConfig:
     imu_axes: str = "x,y,z"         # BNO085 chip axes to dart body axes (BENCH_TEST.md step 7 finds this)
     dart_lens: Any = None           # vision.lens.DartLens of the dart camera (settings: dart_cam_calib, dart_hfov_deg)
     video_latency_s: float = 0.06   # dart video capture delay (settings dart_video_latency_s; learn latency measures it)
-    dart_rail_min_v: float = 6.6    # dart rail below this at rest: the dart refuses auto arming (API v4 battery low)
+    dart_rail_min_v: float = 7.0    # dart rail below this at rest: the dart refuses auto arming (dart 5.0; older: 6.6)
 
 
 @dataclass
@@ -1454,8 +1454,8 @@ class Mission:
                 if "already anchored" not in e.reason:
                     self.shot["arms_out"] = before          # nothing has moved
                 if e.reason.startswith("motors hot"):
-                    raise StepFailed(f"dart refused auto: {e.reason} (after a long milling deploy). Wait a minute, "
-                                     "then Retry", choices=["Retry", "Release and reshoot"])
+                    raise StepFailed(f"dart refused auto: {e.reason}. Its motors are hot: wait that long (a minute if it names no "
+                                     "time), then Retry", choices=["Retry", "Release and reshoot"])
                 elif e.reason.startswith("battery low"):
                     raise StepFailed(f"dart refused auto: {e.reason} (it keeps enough charge to let go)",
                                      choices=["Release and reshoot"])
@@ -1896,7 +1896,8 @@ class _DragIn:
         if self.state == "done":
             return
         drilling = bool(s) and s.get("phase") == "ANCHORING" and s.get("seq") in DRILL_SEQS
-        if not (drilling and m.cfg.drag_in and m.shot.get("rope_asked")):
+        # v5.0: with the leg out in front first the rope stays loose (a taut rope can slip the leg's six-sided piece)
+        if not (drilling and m.cfg.drag_in and m.shot.get("rope_asked") and not s.get("leg_front")):
             if self.state == "running":
                 self.end("no answer from the dart" if s is None else "switched off" if drilling else
                          f"dart {s.get('phase')}: {s.get('seq')}")

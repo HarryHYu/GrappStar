@@ -1,5 +1,5 @@
 {
- "created": "2026-12-23 22:51",
+ "created": "2026-12-24 09:05",
  "bed": [
   256.0,
   256.0,
@@ -570,13 +570,13 @@
     104.99,
     28.5
    ],
-   "volume_cm3": 123.95,
-   "mass_g": 154.9,
-   "model_mass_g": 154.94,
+   "volume_cm3": 122.52,
+   "mass_g": 153.2,
+   "model_mass_g": 153.15,
    "walls": null,
    "infill": 1.0,
-   "time_h": 7.08,
-   "overhang_mm2": 159.5,
+   "time_h": 7.0,
+   "overhang_mm2": 194.2,
    "supports": "no (short bridges only, sliced and looked at)",
    "orientation": "Rotated: the part's -z axis points up.",
    "notes": "Big gear m2.5: 27 of 40 teeth for the rack and a full ring of 40 for the small gear; the one-way bearing sits in its back",
@@ -639,14 +639,14 @@
     33.99,
     144.5
    ],
-   "volume_cm3": 57.59,
-   "mass_g": 72.0,
-   "model_mass_g": 71.98,
+   "volume_cm3": 56.56,
+   "mass_g": 70.7,
+   "model_mass_g": 70.7,
    "walls": null,
    "infill": 1.0,
-   "time_h": 4.2,
-   "overhang_mm2": 55.3,
-   "supports": "no",
+   "time_h": 4.15,
+   "overhang_mm2": 169.0,
+   "supports": "no (short bridges only, sliced and looked at)",
    "orientation": "Rotated: the part's -z axis points up.",
    "notes": "Winch shaft with a coarse screw on it; prints standing on its thick end with a brim, no support",
    "watertight": true,
@@ -668,7 +668,7 @@
    "walls": null,
    "infill": 1.0,
    "time_h": 3.19,
-   "overhang_mm2": 2554.2,
+   "overhang_mm2": 2565.4,
    "supports": "no (short bridges only, sliced and looked at)",
    "orientation": "Rotated: the part's +y axis points up.",
    "notes": "Sled: runs in the track, rack teeth underneath, round nose for the line in front; prints standing on its long side edge",
@@ -714,7 +714,7 @@
    "walls": null,
    "infill": 1.0,
    "time_h": 2.98,
-   "overhang_mm2": 40.1,
+   "overhang_mm2": 50.1,
    "supports": "no",
    "orientation": "As modelled, bottom face on the bed.",
    "notes": "Fixed axle of the big gear: the square sits in the right side plate, two M3 x 8 through the flange hold it; prints standing on its flange",
@@ -760,7 +760,7 @@
    "walls": null,
    "infill": 1.0,
    "time_h": 2.02,
-   "overhang_mm2": 18.7,
+   "overhang_mm2": 26.7,
    "supports": "no",
    "orientation": "Rotated: the part's -z axis points up.",
    "notes": "Line drum in one print, 6 teeth on its motor side; prints on its flat side, no support",
@@ -823,13 +823,13 @@
     46.0,
     23.0
    ],
-   "volume_cm3": 23.35,
-   "mass_g": 29.2,
-   "model_mass_g": 29.19,
+   "volume_cm3": 23.56,
+   "mass_g": 29.5,
+   "model_mass_g": 29.45,
    "walls": null,
    "infill": 1.0,
-   "time_h": 1.46,
-   "overhang_mm2": 0.0,
+   "time_h": 1.47,
+   "overhang_mm2": 0.1,
    "supports": "no",
    "orientation": "As modelled, bottom face on the bed.",
    "notes": "Screw collar: a big nut with 6 teeth on its face. Motor backward screws it into the drum, forward out of it",
@@ -852,7 +852,7 @@
    "walls": null,
    "infill": 1.0,
    "time_h": 1.32,
-   "overhang_mm2": 104.8,
+   "overhang_mm2": 139.5,
    "supports": "no (short bridges only, sliced and looked at)",
    "orientation": "Rotated: the part's -z axis points up.",
    "notes": "Small drive gear, 26 teeth, with the other one-way bearing",
@@ -938,9 +938,9 @@
     48.0,
     9.0
    ],
-   "volume_cm3": 6.11,
+   "volume_cm3": 6.04,
    "mass_g": 7.6,
-   "model_mass_g": 7.64,
+   "model_mass_g": 7.56,
    "walls": null,
    "infill": 1.0,
    "time_h": 0.4,
@@ -1584,7 +1584,7 @@
     {
      "name": "hand_crank",
      "qty": 1,
-     "volume_mm3": 55039.5,
+     "volume_mm3": 55798.7,
      "model": [
       "hand_crank"
      ]
@@ -1596,8 +1596,8 @@
    ],
    "build_items": 2,
    "solo": false,
-   "mass_g": 195.5,
-   "time_h": 5.82,
+   "mass_g": 196.4,
+   "time_h": 5.95,
    "brim": false
   },
   {
@@ -1609,7 +1609,7 @@
     {
      "name": "winch_shaft",
      "qty": 1,
-     "volume_mm3": 57585.7,
+     "volume_mm3": 56563.2,
      "model": [
       "winch_shaft"
      ]
@@ -1617,7 +1617,7 @@
     {
      "name": "winch_collar",
      "qty": 1,
-     "volume_mm3": 23348.7,
+     "volume_mm3": 23562.2,
      "model": [
       "winch_collar"
      ]
@@ -1633,7 +1633,7 @@
     {
      "name": "winch_bushing",
      "qty": 1,
-     "volume_mm3": 6109.4,
+     "volume_mm3": 6044.4,
      "model": [
       "winch_bushing"
      ]
@@ -1647,8 +1647,8 @@
    ],
    "build_items": 4,
    "solo": false,
-   "mass_g": 150.5,
-   "time_h": 4.2,
+   "mass_g": 149.4,
+   "time_h": 4.19,
    "brim": true
   },
   {
@@ -1685,7 +1685,7 @@
     {
      "name": "winch_shaft",
      "qty": 1,
-     "volume_mm3": 57585.7,
+     "volume_mm3": 56563.2,
      "model": [
       "winch_shaft"
      ]
@@ -1693,7 +1693,7 @@
     {
      "name": "winch_collar",
      "qty": 1,
-     "volume_mm3": 23348.7,
+     "volume_mm3": 23562.2,
      "model": [
       "winch_collar"
      ]
@@ -1709,7 +1709,7 @@
     {
      "name": "winch_bushing",
      "qty": 1,
-     "volume_mm3": 6109.4,
+     "volume_mm3": 6044.4,
      "model": [
       "winch_bushing"
      ]
@@ -1732,8 +1732,8 @@
    ],
    "build_items": 5,
    "solo": false,
-   "mass_g": 178.6,
-   "time_h": 6.86,
+   "mass_g": 177.6,
+   "time_h": 6.84,
    "brim": true
   },
   {
@@ -1790,7 +1790,7 @@
    "build_items": 2,
    "solo": false,
    "mass_g": 558.7,
-   "time_h": 18.04,
+   "time_h": 18.05,
    "brim": true
   },
   {
@@ -1945,7 +1945,7 @@
     {
      "name": "launch_big_gear",
      "qty": 1,
-     "volume_mm3": 123955.0,
+     "volume_mm3": 122522.5,
      "model": [
       "launch_big_gear"
      ]
@@ -2007,8 +2007,8 @@
    ],
    "build_items": 12,
    "solo": false,
-   "mass_g": 461.9,
-   "time_h": 15.7,
+   "mass_g": 460.2,
+   "time_h": 15.78,
    "brim": true
   },
   {
@@ -2061,7 +2061,7 @@
     {
      "name": "launch_big_gear",
      "qty": 1,
-     "volume_mm3": 123955.0,
+     "volume_mm3": 122522.5,
      "model": [
       "launch_big_gear"
      ]
@@ -2123,8 +2123,8 @@
    ],
    "build_items": 12,
    "solo": false,
-   "mass_g": 447.0,
-   "time_h": 19.2,
+   "mass_g": 445.4,
+   "time_h": 19.23,
    "brim": true
   },
   {
@@ -2292,16 +2292,16 @@
  "warnings": [],
  "totals": {
   "PLA": {
-   "mass_g": 4446.4,
-   "filament_m": 1490.81,
-   "time_h": 115.93,
+   "mass_g": 4444.5,
+   "filament_m": 1490.17,
+   "time_h": 116.14,
    "count": 65,
    "plates": 17
   },
   "PPA-CF": {
-   "mass_g": 894.8,
-   "filament_m": 297.61,
-   "time_h": 36.65,
+   "mass_g": 892.2,
+   "filament_m": 296.75,
+   "time_h": 36.66,
    "count": 29,
    "plates": 5
   },

@@ -26,7 +26,11 @@ Only five minutes? Read the summary of the [report](docs/report/GrappStar_Report
 
 ![The dart in the soil, its line tight, the launcher far behind it: a picture made by the computer, not a photograph](docs/media/hero.jpg)
 
-*Made by the computer from the real drawings, not a photograph. So the dart should hold in the soil. The far part of the line is drawn thicker than it is.*
+*Made by the computer from the real drawings, not a photograph. This is how the dart should hold, with both drills all the way in. By our sums they seldom get so far. The far part of the line is drawn thicker than it is.*
+
+![The same place, but the drills have only just bitten into the soil and the dart stands on them](docs/media/hero_settled.jpg)
+
+*The same picture as our sums expect it in settled garden soil: the points stop after about 1 cm, the dart stands on its drills and holds almost nothing. Whether that is true is the first thing we want to test.*
 
 ## How it should work
 
@@ -46,7 +50,7 @@ None of these five steps has been done with real parts.
 
 ## Films
 
-Computer pictures from the drawings, not camera films. The movements are calculated, and in real soil they may not happen.
+Computer pictures from the drawings, not camera films. The movements are calculated, and in real soil they may not happen. The drill film shows the good case: by our sums most tries stop far earlier.
 
 | Turning upright | Drilling in |
 |---|---|
@@ -79,7 +83,7 @@ None of these was measured on the present machine.
 **What the hold would mean.** On a 30 degree slope with wheels that roll freely but do not push, 38 N would move about 5 to 6 kg, rover and launcher together. The launcher alone would weigh about that much.
 The line would also pull high up, 55 cm above the ground, so by our sums a light rover can fall onto its nose before the anchor lets go, and the program does not notice it
 ([launcher and rover as one machine](docs/rover/ROVER_FIT.md)). So today this is a demonstrator and a measuring tool, not a rescue product. At best it could help a rover whose own wheels still do
-most of the work. The next version needs less weight and a stronger hold: [study of the next version](docs/next_version/NEXT_VERSION.md).
+most of the work. **Most likely none of our machines is worth building** for a 3 kg rover: in 58 of 100 imagined places, by guesses put into one sum ([which way](docs/next_version/which_way/README.md)). What would count for a next one: [what counts today](docs/next_version/README.md).
 
 The sums and their weak points are in the [report](docs/report/GrappStar_Report.md). How the hold was worked out: [kedge/soil/SOIL_CHECK.md](kedge/soil/SOIL_CHECK.md).
 
@@ -173,7 +177,7 @@ On Windows type `py` instead of `python3` and use the program Git Bash (not trie
 | Whole missions, all three programs together | `sh systest/batch.sh 2` | about 40 minutes |
 | All of these and the drawing tools | `scripts/check_all.sh` | about 75 minutes |
 
-The small copy from START_HERE (280 MB) was tried with the upper two rows and with the simulator; the last row needs the whole repository. They need Linux or a Mac with Python 3 and a C++ compiler (g++), and take longer on a busy computer. On 23 December 23 of 23 simulated missions passed. They ran with launcher program 3.0.8 and dart program 4.7. The dart has 4.9 now, so they must run again. A passed test shows that the programs do what
+The small copy from START_HERE (280 MB) was tried with the upper two rows and with the simulator; the last row needs the whole repository. They need Linux or a Mac with Python 3 and a C++ compiler (g++), and take longer on a busy computer. On 24 December 23 of 23 simulated missions passed, with launcher 3.0.8 and dart 5.0 ([table](systest/results/COMPARED.md)). New program: `python3 systest/again.py`. A passed test shows that the programs do what
 their tests ask. It does not show that the machine works.
 
 The drawings are programs too. `kedge/run_all37.sh` makes the dart again (about 65 minutes, up to 11 GB of memory), `bash base/run_all.sh d51` the launcher (about an hour). Both need the

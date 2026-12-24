@@ -753,20 +753,25 @@ RERUN = ("To change a number: on the Mac, after bash kedge/setup_mac.sh (from th
          "Claude session and let it change the numbers. Change one number at a time and reprint only that coupon.")
 
 
+def old_base():
+    from tools.coupon import OLD_BASE
+    return OLD_BASE
+
+
 def skip_note(skipped):
     return "" if not skipped else ("NOT IN THIS SET (a subsystem file changed; tools/risk_coupon.py needs an update): "
                                    + "; ".join(f"{d['key']} {d['title']} ({d['reason']})" for d in skipped) + ".")
 
 
 def sheet_md(cs, plates, skipped=()) -> str:
-    L = ["# Day-one risk coupons: test sheet", "",
+    L = ["# Day-one risk coupons: test sheet", "", "**" + old_base() + "**", "",
          "Print these before the big parts. Each coupon is made from the same geometry functions and numbers as the "
          "real part, so a pass here is a pass there. Let parts cool 10 minutes before testing. The fit coupon "
          "(tolerance tiles A to H, base/pack/fit_coupon/COUPON.md) is printed alongside.", "",
          "## Settings", "", settings_text(), "", "## If a coupon fails", "", RERUN, "",
          "## Plates", "", "| plate | material | objects |", "|---|---|---|"]
     if skipped:
-        L[4:4] = ["## Missing coupons", "", skip_note(skipped), ""]
+        L[6:6] = ["## Missing coupons", "", skip_note(skipped), ""]
     for pl in plates:
         L.append(f"| {pl['file']} | {pl['material']} | {pl['objects']} |")
     L += ["", "## Tests", ""]
@@ -794,7 +799,7 @@ def sheet_pdf(fn, cs, plates, fs=6.6, skipped=()):
     from reportlab.lib.units import mm
     from tools import pack
     st, Pp, tbl, note = pack.pdf_kit()
-    S = [Pp("Day-one risk coupons: test sheet", "H2"),
+    S = [Pp("Day-one risk coupons: test sheet", "H2"), Pp(old_base(), "H2"),
          Pp("Print before the big parts; every coupon uses the real part's geometry functions and numbers. Plates: "
             + ", ".join(f"{pl['file']} ({pl['objects']} objects)" for pl in plates)
             + "; the fit coupon is in base/pack/fit_coupon. " + settings_text(), "SM"),

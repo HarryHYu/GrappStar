@@ -23,7 +23,9 @@ table{border-collapse:collapse;width:100%;font-size:16px;table-layout:fixed}td{o
 <div id="sandtext" hidden><div class="lab">Which morning</div><div class="row" id="morn"></div>
 <p class="small" id="text1"></p>
 <p class="small" id="text2"></p>
-<div id="pushBox"><label for="push">Helper's push from the dry run, kg, once a day (0 to 3, our guess 0.7). Empty: the program takes 0.7</label><input id="push" class="big" inputmode="decimal" autocomplete="off"></div>
+<label for="top_two">2 litres of water showed, with the letters: 2.0 kg or 4.4 lb</label><input id="top_two" class="big" maxlength="20" autocomplete="off">
+<div id="pushBox"><label for="push">Helper's push from the dry run, kg, once a day (0 to 3, our guess 0.7). Empty: the program takes 0.7</label><input id="push" class="big" inputmode="decimal" autocomplete="off">
+<p class="small">Two more numbers of page 12, once a morning. Without them and the 2 litres there is no answer.</p><label for="top_cart">Cart and load, kg</label><input id="top_cart" class="big" maxlength="20" inputmode="decimal" autocomplete="off"><label for="top_dry">Sand dry down to, cm</label><input id="top_dry" class="big" maxlength="20" inputmode="decimal" autocomplete="off"></div>
 <p class="small">Type what the scale shows, the program adds the push. The test gets its own table, sand_short.csv. Its result comes from the program sand_short.py on a laptop, not from this page.</p></div>
 </details>
 <div id="half"></div>
@@ -42,7 +44,7 @@ table{border-collapse:collapse;width:100%;font-size:16px;table-layout:fixed}td{o
 <div id="msg" class="msg" role="alert" hidden></div>
 <button class="main" id="save">Save this pull</button><button type="button" id="cancel" hidden style="margin-top:8px">Clear the form</button>
 <button type="button" id="ground" style="margin-top:8px">Soil of this morning, once a day</button><div id="groundBox" hidden><label for="g1">Label on the closed jar</label><input id="g1" autocomplete="off"><label for="g2">Thin rod: mm thick, then five times the kg at 60 mm</label><input id="g2" autocomplete="off"><label for="g3">Weight of a litre in g, loose / cut out</label><input id="g3" autocomplete="off"><p class="small">It is written into the note of this pull.</p></div>
-<details id="odd"><summary>Stone, jerk, rain, or it only turned?</summary><p class="small">Cord slipped off, a jerk, the scale went off, or stopped by rain: tap stone and write the word in the note. Type the kilos all the same if you saw them: the result is checked with and without these pulls. The screw only turned on the spot? That is a result: pull it there, tap <b>out</b>, and write it in the note.</p></details>
+<details id="odd"><summary>Stone, jerk, rain, or it only turned?</summary><p class="small">Cord slipped off, a jerk, the scale went off, or stopped by rain: tap stone and write the word in the note. Type the kilos all the same if you saw them: the chat works it out with and without these pulls, and says so if the answer changes. The screw only turned on the spot? That is a result: pull it there, tap <b>out</b>, and write it in the note.</p></details>
 </form>
 <details id="sheet"><summary>Type a whole paper sheet in</summary><div id="sheetin"></div></details>
 <h2>Garden result</h2>
@@ -53,7 +55,7 @@ table{border-collapse:collapse;width:100%;font-size:16px;table-layout:fixed}td{o
 <p id="count"></p><div class="row"><button id="csv">Save the table</button><button id="csvup">Save the straight up table</button><button id="csvsand">Save the sand table</button><button id="copy">Copy the table</button><button id="load">Read a saved table</button></div><input type="file" id="file" accept=".csv,.txt,text/csv,text/plain" hidden>
 <textarea id="text" rows="6" readonly hidden aria-label="The table as text"></textarea>
 <details id="pastebox"><summary>Paste numbers back in</summary><p class="small">Paste the text of "all results" from another phone or another day. Nothing that is here gets lost.</p><textarea id="paste" rows="4" aria-label="Saved text"></textarea><button id="readgo" type="button">Read this text in</button></details>
-<p class="small">Every pull stays in, also a bad one: call it stone or broke. Then do the whole round again with the next new round number: after round 6 comes 7, and the second morning starts one later. Page 8 of the thin folder is different: there the round "again" keeps its old number, and day two stays 7 to 12. Type the number that stands on your form.</p>
+<p class="small">Every pull stays in, also a bad one: call it stone or broke. Then do the whole round again: on page 8 of the thin folder that is a row "again". It is round 16, then 17, on the second morning 18, then 19. Rounds 7 to 12 stay for the second garden morning, as they are printed. No film of a pull? Also stone, and "no film" in the note.</p>
 <table><thead><tr><th>Round</th><th>Piece</th><th>kg</th><th>End</th><th></th></tr></thead><tbody id="list"></tbody></table>
 <h2>Details</h2><p class="small">The full report, word for word as from analyse.py:</p><pre id="rep" style="white-space:pre-wrap;font:15px/1.45 Arial,sans-serif"></pre>
 <button id="practice">Practise with invented numbers</button>

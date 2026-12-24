@@ -44,6 +44,7 @@ class Data:
             if what in ("first", "second", "late"): return middle([(x, l) for _, x, l in by(A if what == "first" else B, sel["piece"])])
             if what == "turned": return middle([(x+s.push, l) for _, x, l in by(A, "cart turned")])
             if what == "ratio": c = lambda p: B if "scoop" in p or "plough" in p else A; a, b, off = by(c(sel["a"]), sel["a"]), by(c(sel["b"]), sel["b"]), (0, 0)
+            elif what == "free by turned": a, b, off = by(A, "cart free"), by(A, "cart turned"), (0, s.push)
             else: a, b, off = by(A, "cart half speed"), by(A, "cart turned"), (-.5, s.push)
             b = {k: (x, l) for k, x, l in b}; return middle([((x+off[0])/(b[k][0]+off[1]), False) for k, x, l in a if k in b and not l and not b[k][1] and b[k][0]+off[1] > 0])
         rows = [q for q in s.kit.get(src, []) if q["left_out"] != "yes"]

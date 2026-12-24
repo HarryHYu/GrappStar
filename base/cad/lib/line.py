@@ -1,4 +1,4 @@
-"""Dyneema line handling: eyes (Harry's v7 rule), a bell-mouthed fairlead, and a swept tube for showing or checking
+"""Dyneema line handling: eyes (the builder's v7 rule), a bell-mouthed fairlead, and a swept tube for showing or checking
 the tether path.
 
 v7 rule (originals/reel-handover.md): every eye is a plain round 4.4 hole coned out to 6.4 at both faces, no rings

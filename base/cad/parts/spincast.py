@@ -2,7 +2,7 @@
 (subsystem "spincast").
 
 D51 (base/spec/D51.md, DECISIONS D51, D51g): one wiper motor, the direction picks the job. FORWARD cocks and fires
-through sprag #1 (launch.py, D50 launch drive); BACKWARD reels. The reel is Harry's ground-station spincast
+through sprag #1 (launch.py, D50 launch drive); BACKWARD reels. The reel is the builder's ground-station spincast
 (kedge/gs/gs_gen.py: stationary spool, rotor with a pickup pin, friction drag disc, cover with the eye) and it sits ON
 THE DART AXIS (D51g, hard rule): the spool axis IS the rail axis at the fixed pitch, the reel hangs behind the rail's
 rear end on the reel frame, and the line leaves the cover eye straight along the dart axis to the pusher hole and the

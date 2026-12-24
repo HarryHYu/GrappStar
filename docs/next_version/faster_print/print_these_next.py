@@ -41,7 +41,7 @@ def wider(f, mm, names):
     q[k] = t.encode(); R.save(f, q)
 sha = lambda f: hashlib.sha256(open(f, "rb").read()).hexdigest()
 WORD = "zero one two three four five six seven eight nine ten eleven twelve".split()
-SHEETS = [("Small_dart_plate.pdf", "kedge/pack_v39/print_now/TRY_TODAY_small_plate.pdf"), ("Small_screw.pdf", N + "set_before/machine/FIRST_HOUR.pdf"), ("Wheel_test_do_this_first.pdf", N + "wheel_test/WHEEL_TEST_SHEET.pdf"), ("Scoop_test.pdf", N + "table_test/TABLE_TEST_SHEET.pdf")]          # the kitchen test is in none of the student's envelopes
+SHEETS = [("Small_dart_plate.pdf", "kedge/pack_v39/print_now/TRY_TODAY_small_plate.pdf"), ("Small_screw.pdf", N + "set_before/machine/FIRST_HOUR.pdf"), ("Wheel_test_do_this_first.pdf", N + "wheel_test/WHEEL_TEST_SHEET.pdf"), ("Scoop_test.pdf", N + "table_test/TABLE_TEST_SHEET.pdf"), ("What_it_should_look_like.pdf", N + "faster_print/look/WHAT_IT_SHOULD_LOOK_LIKE.pdf")]          # the kitchen test is in none of the student's envelopes
 TAG = "1a 1b 2 3 4 5 6 7 8 9 10 11a 11b 12 13 14".split()          # the garden plate and the winch come in two halves
 assert len(TAG) == len(L)
 def name(t, k): return ("0" + t if len(t.rstrip("ab")) == 1 else t) + f"_{k}.3mf"
@@ -65,7 +65,7 @@ def cards(P):
 # The times in WRONG were read out of the program's own slices of 1a and 1b (Z heights and remaining minutes), the rescue times by slicing the pieces alone.
 # Piece after piece (print_sequence "by object") was tried on the whole plate: Bambu Studio refuses, eight of the nine are taller than the 32.8 mm under the head's rod.
 WRONG_FOR = "a3d69fe91d35854eb562766705c3c7f3fc8e8144f57c3d54a49007a06cc42838"
-WRONG = f"""<h1>If a print goes wrong</h1><p class=t style="border:1.5pt solid #000;padding:1mm 2mm"><b>{R.RULE}</b> Look after 20 minutes, after 1 hour, then every hour. Nothing near the printer that burns, and it does not stand in the way out.</p><p class=t>Written for the first file, 01a, which ends after 2 h 50. Let the plate cool before you take pieces off.</p>
+WRONG = f"""<h1>If a print goes wrong</h1><p class=t style="border:1.5pt solid #000;padding:1mm 2mm"><b>{R.RULE}</b> Look after 20 minutes, after 1 hour, then every hour. Nothing near the printer that burns, and it does not stand in the way out.</p><p class=t>Written for the first file, 01a, which ends after 2 h 50. Let the plate cool before you take pieces off. <b>How it should look</b> after 20 minutes, after 1 hour and at the end: What_it_should_look_like in the folder sheets.</p>
 <table><tr><th>What</th><th>After 20 minutes: pieces 7 mm high</th><th>After 1 hour: pieces 3 cm high</th><th>At the end: 10 cm high</th></tr>
 <tr><td><b>The rim lifts</b></td><td>An edge curls up. Stop, wash the plate with dish soap, dry it, start again.</td><td>The piece stands firm? Let it run. It wobbles? Skip it.</td><td>A foot that is a little bent is fine. The stick must be straight.</td></tr>
 <tr><td><b>A stick falls over</b></td><td>Stop, wash the plate, start again.</td><td>One piece is gone or lies beside its place. The middle stick is the likeliest. Skip it.</td><td>The others are good. Print the missing one alone.</td></tr>
@@ -132,6 +132,7 @@ def quick():
     """without the real program: folder, list, page and zip belong together, nothing is older than its source. Returns the faults"""
     P = json.load(open(OUT + "/list.json"))["plates"]; S = said(); bad = []
     if sorted(S) != sorted(TAG): bad.append(f"the page names plates {sorted(S)}")
+    drawn = {q["tag"]: q["sha256"] for q in json.load(open(H + "/look/look.json"))}; bad += [p["file"] + ": the pictures of look/ are older, run look/make.py, then page" for p in P if not p["folder"] and drawn.get(p["tag"]) != p["sha256"]]
     with zipfile.ZipFile(ZIP) as z:
         if len(z.namelist()) != len(P) + 1 + len(SHEETS): bad.append("the zip has another number of files")
         for n, q in SHEETS:

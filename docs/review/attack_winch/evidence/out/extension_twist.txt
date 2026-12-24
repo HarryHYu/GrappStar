@@ -1,0 +1,6 @@
+cross section of the extension's six sided end            twist MPa   x 1.73 = pull MPa   factor of 15 MPa across the layers
+six sides, 17 mm, no groove (today)                         4.1            7.1                2.1
+groove all round to 7.25 (like the winch shaft)             6.6           11.5                1.3
+pocket in each of the six flats, down to 7.45               7.4           12.9                1.2
+pocket in two opposite flats, down to 7.45                  6.6           11.4                1.3
+one pocket                                                  6.2           10.8                1.4

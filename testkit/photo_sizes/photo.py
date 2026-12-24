@@ -6,6 +6,7 @@
     python3 photo.py things work/things.json                         small things on white A4 paper beside a ruler (one photo)
     python3 photo.py motor find  work/top.png work/left.png work/front.png --out work
     python3 photo.py motor solve work/points.json                    the open motor in the white card (base/tools/measure_photo.py does the work)
+    python3 photo.py motor solve work/points.json --write work/motor.json     the same, and the sizes in a file for base/tools/motor_day.py
 
 things.json (pixels are read off the zoomed pictures; 3 pixels wrong is fine for circles, take care with the ruler):
     {"photo": "work/five.png", "paper": [[x,y] x 4],                 corners of the A4 sheet, going round, the first two along a LONG side
@@ -292,8 +293,18 @@ def main(argv=None):
         for fn in a.rest[1:]:
             if fn.endswith((".jpg", ".jpeg", ".JPG", ".heic")):
                 raise SystemExit("clean the photos first: photo.py clean")
-        if a.rest[:1] == ["solve"] and "--write" not in a.rest:
-            report_motor(motor_sizes(json.load(open(a.rest[1], encoding="utf-8")))[0])
+        if a.rest[:1] == ["solve"]:
+            R = motor_sizes(json.load(open(a.rest[1], encoding="utf-8")))[0]
+            report_motor(R)
+            if "--write" not in a.rest:
+                return
+            print("\n(below: measure_photo.py's own words. Its \"sure to\" only says how well the points agree, the +- above is the honest one)")
+            card.main(a.rest)
+            fn = a.rest[a.rest.index("--write") + 1]                          # only there when nothing was missing
+            m = json.load(open(fn, encoding="utf-8"))
+            m["wheel_d"] = round(R["wheel"]["d"], 2)                           # measure_photo.py gives the middle of the teeth, this is over the tips
+            json.dump(m, open(fn, "w", encoding="utf-8"), indent=1)
+            print(f"wheel_d is {m['wheel_d']} over the tips of the teeth. Next, in base/: ../kedge/.venv/bin/python -m tools.motor_day {os.path.abspath(fn)}")
         else:
             card.main(a.rest)
 

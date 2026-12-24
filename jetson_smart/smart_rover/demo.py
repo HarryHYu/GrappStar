@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import argparse
 import glob
+import importlib
 import os
 import re
 import sys
@@ -445,7 +446,8 @@ def typed(t):
 def main(argv=None, show="demo"):
     from . import watch
     is_watch = show == "watch"
-    p = argparse.ArgumentParser(prog="python3 -m smart_rover " + show, description=watch.__doc__ if is_watch else __doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    text = watch.__doc__ if is_watch else importlib.import_module("." + show, __package__).__doc__ if show in ("ruler", "slip") else __doc__
+    p = argparse.ArgumentParser(prog="python3 -m smart_rover " + show, description=text, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--camera", help="number of the camera, or a video file (default: the first one that gives a picture)")
     p.add_argument("--height", type=typed, default=.40 if is_watch else .20, help="lens above the ground, m")
     p.add_argument("--pitch", type=float, default=15 if is_watch else 20, help="camera looks down by this many degrees")
@@ -570,7 +572,7 @@ def main(argv=None, show="demo"):
                 demo.key("stop")
             if k == ord("u"):
                 demo.key("undo")
-            if ord("1") <= k <= ord("8"):
+            if ord("0") <= k <= ord("8"):
                 demo.key(chr(k))
             if tick is not None and time.monotonic() - t0 > 2 and not tick.playing():
                 print("No sound comes out. Walk by the yellow dot on the screen: one blink = one second.")

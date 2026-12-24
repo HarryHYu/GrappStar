@@ -1,5 +1,7 @@
 # Set the anchor first: ten screws in one afternoon
 
+**Only when the first hour was unclear.** Start with the sheet of the first hour, `machine/FIRST_HOUR.pdf`: one screw, twelve tries by hand.
+
 **The idea:** a careful rover stops on firm ground, turns a small screw in, pulls on it as a test, drives on and pays out line. If it gets stuck, it winds itself back. **The question today:** how deep does a 10 cm screw go with the push of your rover, and does it hold 2.5 kg there? Everything below is calculated. Nobody has tried it.
 
 ![The kit for part 2](img/together.png)

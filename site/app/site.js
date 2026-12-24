@@ -399,7 +399,7 @@ for (const table of $$('table.open')) {
 });
 grappstar.def('js/data-sheets.js', (__out, __use, __load, fetch) => { 'use strict';
 // Made by src/build.py: the pages of the paper sheets, width and height in pixels.
-__out.default = {"know-your-machine":{"title":"Know your machine","pages":[[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500]],"from":"4287fe7a58f6"},"test-sheets":{"title":"Test sheets","pages":[[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500]],"from":"c2c9b948d766"},"mounting-sheet":{"title":"The launcher on the rover","pages":[[1060,1500],[1060,1500]],"from":"3259a7cf5a1a"},"test-day-card":{"title":"Test day card","pages":[[1061,1500]],"from":"285e1b7cab15"},"table-test":{"title":"Kitchen table test","pages":[[1060,1500]],"from":"65e92954405c"},"hazards":{"title":"What can go wrong","pages":[[1725,1220],[1725,1220],[1725,1220],[1725,1220],[1725,1220]],"from":"3b65e0dac6d5"},"wheels-in-sand":{"title":"Small wheels in dry sand","pages":[[1060,1500]],"from":"ae05db14bb29"},"is-it-normal":{"title":"Is my number normal?","pages":[[1060,1500]],"from":"8fe676a0071b"}};
+__out.default = {"know-your-machine":{"title":"Know your machine","pages":[[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500]],"from":"4287fe7a58f6"},"test-sheets":{"title":"Test sheets","pages":[[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500]],"from":"c2c9b948d766"},"mounting-sheet":{"title":"The launcher on the rover","pages":[[1060,1500],[1060,1500]],"from":"0b8078ac5590"},"test-day-card":{"title":"Test day card","pages":[[1061,1500]],"from":"285e1b7cab15"},"table-test":{"title":"Does the small scoop bite?","pages":[[1060,1500]],"from":"76e0c375d644"},"hazards":{"title":"What can go wrong","pages":[[1725,1220],[1725,1220],[1725,1220],[1725,1220],[1725,1220]],"from":"3b65e0dac6d5"},"wheels-in-sand":{"title":"Small wheels in dry sand","pages":[[1060,1500]],"from":"7d3018e25105"},"is-it-normal":{"title":"Is my number normal?","pages":[[1060,1500]],"from":"8fe676a0071b"}};
 });
 grappstar.def('js/data-throws.js', (__out, __use, __load, fetch) => { 'use strict';
 // Made with physics.js: 1, 2 and 3 springs, rail at 34 degrees. p = path of the dart, f = the rope every 0.04 s, all in metres.
@@ -944,9 +944,11 @@ const first = {
     ${words([[462, 64, '45 degrees'], [40, -76, 'push like 150 g,'], [40, -76 + big * 1.35, 'turn 40 times']])}${words([[40, 160, 'how deep?']], '#f7ead7')}`,
   'f-garden': () => `${floor(330, '#2a1a10')}<path d="M92 34h40V240l-20 26-20-26z" fill="#d3bfa6"/><path d="M570 34h22V240l-11 26-11-26z" fill="#d3bfa6"/><g transform="translate(300 0)"><path d="M-11 34h22V240L0 266l-11-26z" fill="var(--rope)"/><path d="${Array.from({ length: 6 }, (_, i) => `M-28 ${118 + i * 22}l56-12v8l-56 12z`).join('')}" fill="var(--rope)"/></g>
     <path d="M311 58H372" stroke="var(--rope-sky)" stroke-width="4"/>${scale(372, 58)}${words([[56, 306, 'thick stick'], [264, 306, 'screw'], [slim ? 496 : 516, 306, 'middle stick']], '#f7ead7')}`,
-  'f-table': () => `<path d="M0 210H500V236H0Z" fill="#8a6a48"/><path d="M44 130H496V204H44Z" fill="#fbf6ea"/><path d="M40 96V206H500V96" fill="none" stroke="#4c4138" stroke-width="8"/><g fill="#4c4138"><circle cx="170" cy="130" r="38"/><circle cx="320" cy="130" r="38"/><path d="M136 84H354V98H136Z"/></g><path d="M200 66h90v18h-90z" fill="var(--rope)"/>
-    <path d="M354 92L508 82Q532 82 532 104V226" fill="none" stroke="var(--rope-sky)" stroke-width="3"/><circle cx="510" cy="100" r="17" fill="#4c4138"/><path d="M500 226h68l-10 72h-48z" fill="var(--rope)"/>
-    ${words([[60, 190, 'salt'], [206, 52, 'coins'], [582, 256, 'pour salt'], [582, 256 + big * 1.25, 'slowly']])}`,
+  'f-table': () => `<path d="M0 210H500V236H0Z" fill="#8a6a48"/><path d="M44 130H496V204H44Z" fill="#fbf6ea"/><path d="M40 96V206H500V96" fill="none" stroke="#4c4138" stroke-width="8"/>
+    <g transform="translate(110 46) rotate(-14) scale(.62)" opacity=".4"><path d="M0 0L36-54L142-114L168-80Z" fill="var(--rope)" transform="translate(0 60)"/></g><path d="M178 60v40m-9-12l9 13 9-13" fill="none" stroke="${ink}" stroke-width="4"/>
+    <path d="M0 0L36-54L142-114L168-80Z" transform="translate(150 172) scale(-.62 .62) rotate(12) translate(-168 0)" fill="var(--rope)"/>
+    <path d="M250 122L508 82Q532 82 532 104V226" fill="none" stroke="var(--rope-sky)" stroke-width="3"/><circle cx="510" cy="100" r="17" fill="#4c4138"/><path d="M500 226h68l-10 72h-48z" fill="var(--rope)"/>
+    ${words([[60, 190, 'salt'], [206, 62, '30 cm'], [582, 256, 'cup of'], [582, 256 + big * 1.25, '50 g']])}`,
   'g-cart': () => `<g transform="translate(190 104) scale(.42)" color="#4c4138"><path d="M-300-300h360v150h-360z" fill="none" stroke="#4c4138" stroke-width="12"/><g transform="translate(0 30)">${rover()}</g></g>${floor(210, '#a87f4c')}
     ${pull(262, 56, 470).replaceAll('--rope', '--rope-sky')}${scale(482, 56)}${words([[60, 140, 'sunk to the axles'], [60, 140 + big * 1.3, 'wheels blocked, then free']], '#1d120a')}`,
 };
@@ -1470,6 +1472,7 @@ document.querySelectorAll('video[data-play]').forEach(v => {
 // the loop behind a page's head lies over the picture and shows itself once it runs
 const ready = fn => document.readyState === 'complete' ? fn() : addEventListener('load', fn, { once: true });      // the picture and the words first, then the film
 if (!still) ready(() => document.querySelectorAll('video[data-src]').forEach(v => {
+  if ('wide' in v.dataset && innerWidth <= 640) return;
   const hush = v.parentElement.querySelector('.hush');
   let held = false;
   v.addEventListener('playing', () => { v.classList.add('on'); hush.hidden = false; }, { once: true });
@@ -2007,5 +2010,27 @@ svg.innerHTML = `<g fill="currentColor">${data.map(([y, n], c) => {
     + `<text class="d" x="${x}" y="${322 - Math.ceil(n / cols) * 20 + 8}" font-size="28">${n}</text><text x="${x}" y="364" font-size="17">${y}</text>`;
 }).join('')}</g><path d="M0 339H640" stroke="currentColor" stroke-width="2"/>`;
 if (!calm) { svg.classList.add('wait'); whenNear(svg, () => svg.classList.remove('wait'), '-15%'); }
+
+// Where would it be a yes?  The sum of docs/report/where_is_it_a_yes/map.py: need = mass x gravity x share of the weight, level ground, wheels turning. check_physics.py compares the line.
+const YES = { share: [0, 0.3, 0.8], gravity: { Earth: 9.81, Mars: 3.71, Moon: 1.62 }, dart: { Earth: 6, Mars: 2.58, Moon: 1.84 } };
+{
+  const LOW = .5, HIGH = 50, at = kg => (Math.log(Math.max(LOW, Math.min(HIGH, kg)) / LOW) / Math.log(HIGH / LOW) * 100).toFixed(2) + '%', f = x => x < 9.95 ? x.toFixed(1) : x.toFixed(0);
+  const slider = $('#w-mass'), say = $('#w-say'), map = $('#w-map'), NAME = { Earth: 'Earth, dry sand', Mars: 'Mars, loose drift', Moon: 'Moon, soft spot' };
+  const show = () => {
+    const kg = LOW * (40 / LOW) ** (slider.value / 100), rover = kg < 10 ? Math.round(kg * 10) / 10 : Math.round(kg), set = +document.querySelector('input[name=w-set]:checked').value, all = rover + set;
+    $('output[for=w-mass]').textContent = `${rover} kg`; slider.setAttribute('aria-valuetext', `${rover} kg`); dispatchEvent(new Event('refill'));
+    const need = g => YES.share.map(r => all * g * r), yes = Object.keys(NAME).filter(w => YES.dart[w] >= need(YES.gravity[w])[2]), forty = Object.keys(NAME).filter(w => 40 >= need(YES.gravity[w])[2]), list = a => a.map(w => (w === 'Moon' ? 'the ' : '') + w).join(' and ').replace(/^(.*) and (.*) and /, '$1, $2 and ');
+    say.innerHTML = `Together ${f(all)} kg. ${yes.length ? `<b>Our dart would clearly be enough on ${list(yes)}.</b>` : '<b>Our dart is clearly enough nowhere.</b>'} ${forty.length ? `An anchor that holds 40 N: yes on ${list(forty)}.` : 'Not even an anchor that holds 40 N is.'}`;
+    map.innerHTML = Object.entries(NAME).map(([w, name]) => {
+      const g = YES.gravity[w], q = need(g);
+      return `<div class="world"><h3>${name}</h3><p class="small">Needs about ${f(q[1])} N, at worst ${f(q[2])}</p>` + [['Dart, ' + +YES.dart[w].toFixed(1) + ' N', YES.dart[w]], ['10 N', 10], ['20 N', 20], ['40 N', 40]].map(([label, p]) => {
+        const ok = p >= q[2];
+        return `<div class="reach"><span>${label}</span><div class="lane"><i class="sure" style="width:${at(p / g / YES.share[2])}"></i><i class="maybe" style="left:${at(p / g / YES.share[2])}"></i><i class="me" style="left:${at(all)}"></i></div><b>${ok ? 'yes' : 'perhaps'}</b></div>`;
+      }).join('') + '<div class="reach axis" aria-hidden="true"><span></span><div class="lane">' + [1, 5, 20].map(k => `<span style="left:${at(k)}">${k}${k === 20 ? ' kg' : ''}</span>`).join('') + '</div><b></b></div></div>';
+    }).join('');
+  };
+  $('#where').addEventListener('input', show);
+  show();
+}
 });
 grappstar.start();

@@ -31,6 +31,7 @@ document.querySelectorAll('video[data-play]').forEach(v => {
 // the loop behind a page's head lies over the picture and shows itself once it runs
 const ready = fn => document.readyState === 'complete' ? fn() : addEventListener('load', fn, { once: true });      // the picture and the words first, then the film
 if (!still) ready(() => document.querySelectorAll('video[data-src]').forEach(v => {
+  if ('wide' in v.dataset && innerWidth <= 640) return;
   const hush = v.parentElement.querySelector('.hush');
   let held = false;
   v.addEventListener('playing', () => { v.classList.add('on'); hush.hidden = false; }, { once: true });

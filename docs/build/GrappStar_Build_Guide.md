@@ -4,7 +4,7 @@ One guide from parts to first mission: print, wire, flash, calibrate, test. Ever
 wiring step starts with the battery unplugged.
 
 
-Built 2026-12-24 14:40 Sydney time from commit `3e1d8394`.
+Built 2026-12-24 14:57 Sydney time from commit `1456f9ae`.
 
 
 How to use it: read section 1 and 2 first, then work through the "Order of work" list in section 1. Where a section
@@ -291,7 +291,7 @@ Read this before any hands-on step.
   559 N. The base refuses it, but look yourself: dart or dummy in, tied to the line.
 - **Line under tension:** the motor's gearbox holds the line, also with the power off. During any pull (hand test or tow) stand beside or behind the rover, never in line
   with the dart, glasses on. To slacken it, release the dart or drive the rover toward the dart.
-  Calibrate the pull (firmware/base/CALIBRATION.md section 4) before any tow.
+  Calibrate the pull (firmware/base/CALIBRATION.md section 4) before any tow. The first real pull is on a strong post with the luggage scale in the rope, never on the dart, nobody in line with the rope: only the program keeps the pull low, the motor could pull several times as hard.
 - Chock or brake the rover during every shot and every pull test. When the rover itself is to be pulled: wheels free and turning slowly, tipping test done before (`docs/rover/MOUNTING_SHEET.pdf`), one person watches the rear wheels. Strap the LiPo down under a cover on the rover.
 - **Picking up a landed dart:** send dart STOP, check it reads IDLE (an armed dart can start anchoring when moved),
   then pull its loop plug before you touch it.
@@ -1485,7 +1485,8 @@ shafts, the two drill motors not connected yet (they come with step 4.15). (The 
 screw turns anticlockwise, the RIGHT screw clockwise**. Then both pull themselves into the ground. Each motor drives its
 screw directly, so the screw turns the way its motor does.
 
-- Both wrong: battery unplugged, swap the two thin wires at DRV#2 AIN1 and AIN2 (37, 38). Check again.
+- Both wrong: **first count the dimples** on the drills, one = left, two = right. A drill fits on the wrong arm too. Exchanged: change the drills, touch no wire.
+- Both wrong and the dimples right: battery unplugged, swap the two thin wires at DRV#2 AIN1 and AIN2 (37, 38). Check again.
 - Only one wrong: battery unplugged, swap that drill's own two wires at AOUT1 / AOUT2.
 
 The other two motors, seen from the LEFT: key `1` turns the deploy stub **anticlockwise** (the drills swing down), key

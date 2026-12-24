@@ -37,7 +37,7 @@ Added on 24 December, after the drawing had moved on to rounds 10 and 11. The re
 | How hard is too hard? | last time a piece snapped | 2 kg on the kitchen scale. A sum by hand: a lid tongue breaks at about 1 kg, the cap's finger at about 4.5 |
 | Nine tools lie on the plate | he looks for their place | a picture of all 30 pieces, grey: into a bag |
 
-**The three photos** (leg, corner, covers) stand where the drawing was changed without anyone having felt the old fit: the holes in the leg, the slope at the tail, the width of the covers. They do not replace the five sizes, but they come without measuring.
+**The three photos** (leg, corner, covers) stand where the drawing was changed without anyone having felt the old fit: the holes in the leg, the slope at the tail, the width of the covers. They come without measuring. The five sizes are asked for one by one, only when a photo is not enough (decided on 24 December).
 
 **The step numbers stay 1 to 12:** the thin folder prints them too. Page 1 has ten boxes, 7 and 8, 10 and 11 stand together.
 
@@ -72,6 +72,6 @@ Files: `front.py` draws page 1, `paths.py` moves the parts, `pictures.py` draws,
 
 [SECOND_EVENING.pdf](SECOND_EVENING.pdf): ten tries of about a minute each on the finished plastic dart, before the black one is printed. Page: `second_page.py`, numbers: `second.py`, `second.txt`.
 
-- **Why few sizes and many questions.** The dart's own program turns five sizes into gaps and reacts to 0.03 mm. A ruler reads to about 0.3. So a ruler number would change the drawing for nothing. "By thumb, filed, falls out" decides better. The five sizes stand at the bottom for a caliper.
+- **Why few sizes and many questions.** The dart's own program turns five sizes into gaps and reacts to 0.03 mm. A ruler reads to about 0.3. So a ruler number would change the drawing for nothing. "By thumb, filed, falls out" decides better. The five sizes stand at the bottom and stay empty until we ask for one.
 - **Calculated from the drawing:** points of the drills 46 mm below the table top (43 mm at 47 degrees, 49 at 52), the point can be pushed about 4 mm to and fro sideways, 117 g of plastic when full, about 125 with screws, brass, clips and card.
 - **My judgement, for the dart's owner to confirm:** the limits 8 mm, 43 to 49 mm, 110 g, and 2 kg at the paperclip (half of the 4 kg that plain plastic may take).

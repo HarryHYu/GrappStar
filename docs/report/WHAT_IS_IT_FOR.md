@@ -38,7 +38,7 @@ Sources opened on 23 and 24 December 2026.
 | Throw, launcher on the rover | 1.7, 3.5 or 4.8 m with 1, 2 or 3 springs | C |
 
 - **Low gravity helps only in some soils.** On Mars a rover weighs 0.38 of what it weighs here. In clean dry sand the hold of an anchor falls by about the same share, so little is won. In soil that sticks together, part of the hold stays, and then low gravity helps ([our sums](../next_version/moon_mars/MOON_MARS.md), C). Which soil lies in front of a stuck rover, we do not know.
-- **Rovers for other worlds are not all heavy.** The one that drove on Mars in 1997 had [10.5 kg](https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=MESURPR) (M). In loose sand there it would need about 12 N (0 to 31) with turning wheels and 46 N (31 to 81) with dead ones, without our launcher on it (C from G). We have no report that it was stuck like that. Our launcher alone has more than half its mass.
+- **Rovers for other worlds are not all heavy.** The one that drove on Mars in 1997 had about [10.5 kg](https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=MESURPR) (M). In loose sand there it would need about 12 N (0 to 31) with turning wheels and 46 N (31 to 81) with dead ones, without our launcher on it (C from G). We have no report that it was stuck like that. Our launcher alone has more than half its mass.
 - **The anchor must land in ground that holds.** Spirit's right wheels stood on firmer ground than its left ones (M). Whether the ground a few metres away would have held an anchor, we do not know.
 
 ## 3. What others do about it today

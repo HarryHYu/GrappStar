@@ -196,7 +196,7 @@ bl = ([("box", R.WARN_DRILLS + " " + R.WARN_WAIT),
  ("img", P["names"], 150, "The big plate, seen from the front of the printer. The six-sided pieces are all the same, two are spares. In the first build the only small tool you need is the small round post (step 18)."),
  ("h", "Left or right?"),
  ("imgs", [(P["LRa"], "Nose pointing at you, tubes away from you. The arm's flat finger hangs down on the side of the body."), (P["LRb"], "One small dimple is left, two are right. The threads also lean the other way.")], 174),
- ("p", "Arms, caps and drills are mirror images: a left one does not fit on the right. Write L and R on them with a pen now. The two round shafts are the same part, and so are the six-sided pieces."),
+ ("p", "Arms and caps are mirror images: a left one does not fit on the right. **The drills are mirror images too, but a drill fits on the wrong arm and nothing stops you:** count the small dimples. Write L and R on all of them with a pen now. The two round shafts are the same part, and so are the six-sided pieces."),
  # ------------------------------------------------------------------------------------------------ the steps
  *step(0, "Five brass inserts (first and third build)", [("0a", 112)], None,
        "**One on each side, where the hinge caps go.** There are two round pockets close together. The insert goes into the one nearer to the tail, the one with a deep hole in its floor. **Push it down until it is level with the floor of the pocket. That is 2 mm deeper than the outside of the body.** If it stands higher, the cap can never lie flat."),

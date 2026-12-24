@@ -51,16 +51,16 @@ CALCULATED, strict sum, dry sand, slides in x of 100. The hold counts only when 
 
 ## 3. A test of half an hour for each row, before the print of 4.4 hours
 
-**The small scoop,** `small_scoop_sharp_PLA.3mf` (42 minutes, 5 g, edge about 0.36 mm, no filing). Do it **after the [table test](../table_test/TABLE_TEST.md)**, with its things: the tin with 4.5 cm of salt or dry sand, the guide taped on the rim, the thread, a paper cup, the stool with a towel. Glasses on, no salt in the eyes. **Cup and salt together weigh 50 g.** Tape the tin to the table.
+**The small scoop,** `small_scoop_sharp_PLA.3mf` (42 minutes, 5 g, edge about 0.36 mm, no filing). **You need:** a tin, 30 x 14 x 5 cm inside, 4.5 cm of dry table salt or dry sand in it. Smooth thread, a round smooth pencil or stick taped across the rim (or the printed guide), a paper cup, kitchen scale, a die, coins, a stool with a towel. **Damp or lumpy salt says yes too easily:** spread it out to dry first, and look for a damp crust on top. Glasses on, no salt in the eyes. **Cup and salt together weigh 50 g.** Tape the tin to the table.
 
-1. Thread through the hole at the line end, over the guide, a loop at its other end for the cup. Stir and smooth the salt before every drop.
-2. A die says which side looks **down** when you let go: 1 nose, 2 flat blade, 3 hoop, 4 left side, 5 right side, 6 rear edge. Let it fall **from 30 cm above the salt,** close to the wall opposite the guide.
+1. Thread through the hole at the line end, over the stick, about 30 cm in all, a loop at its other end for the cup. Stir and smooth the salt before every drop.
+2. A die says which side looks **down** when you let go: 1 nose, 2 flat blade, 3 hoop, 4 left side, 5 right side, 6 rear edge. Let it fall **from 30 cm above the salt,** close to the wall far from the stick.
 3. Pull the thread down with two fingers, slowly, until the **scoop** has moved **10 cm,** or stops by itself.
-4. **Hang the cup on the loop, well above the stool. Let go gently, wait until it hangs still for a moment, and make a pen mark on the thread where it leaves the guide. Count slowly to ten.**
+4. **Hang the cup on the loop, well above the stool. Let go gently, wait until it hangs still for a moment, and make a pen mark on the thread at the stick. Count slowly to ten.**
 
-> **Bitten = the mark has moved less than a finger's width (1 cm).** It does not matter how the scoop looks, also on its side. Only upside down, hoop below, is never a bite. The cup runs away at once: not bitten. **In doubt: not bitten.**
+> **Bitten = the mark has moved less than a finger's width (1 cm), and stands still after the ten seconds.** Still creeping: not bitten. It does not matter how the scoop looks, also on its side. Only upside down, hoop below, is never a bite. The cup runs away at once: not bitten. **In doubt: not bitten.**
 
-It hits a wall, misses the tin, or its nose touches the wall by the guide: again, does not count. Write **1** for bitten, **U** for upside down, **S** for slid.
+It hits a wall, misses the tin, or its nose touches the wall by the stick: again, does not count. Write **1** for bitten, **U** for upside down, **S** for slid. **Three misses in one row: 8 of 10 can not be reached any more, go to the next row at once.**
 
 | | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | Bites, of 10 |
 |---|---|---|---|---|---|---|---|---|---|---|---|

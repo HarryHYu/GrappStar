@@ -32,7 +32,7 @@ Small numbers move by 3 or 4 when another 100 students play. Two numbers = our t
 
 **The drill decides, the rod only says why.** The 30 mm ring is also the one that may be used before the cable plans are there.
 
-**And the scale itself presses.** Scale and board weigh 0.4 to 0.9 kg (guess). That is more than the 0.25 kg limit of the thin nail: in soft soil it sinks in by itself, and all 18 of the soft places got the wrong answer. With a cup of water instead of the scale it is 3 of 18.
+**And the scale itself presses.** Scale and board weigh 0.4 to 0.9 kg (guess). That is more than the 0.25 kg limit of the thin nail: in soft soil it sinks in by itself, and all 18 of the soft places got the wrong answer. A cup of water instead of the scale would bring it to 3 of 18, but two fresh readers showed that nobody can build it from the words: a full cup on a board on one thin nail falls over. **Taken out again on the same day.** Now a 0 is read as "about 2 of 3", and the drill decides anyway.
 
 ## "25 grams": how does one know?
 
@@ -53,3 +53,15 @@ Not played here, they belong to another team. One thought: the same hand pulls a
 - Both sums of the drill may be wrong in the same way.
 
 Programs: `drill_hand.py`, `others.py`, `nail_says.py`, results in the `.txt` files with the same names.
+
+## Four fresh readers on pages 4, 5 and 6
+
+24 December 2026. Four programs, not people, each saw only the pages and an invented garden whose numbers lie just beside the limits: drill at 19 mm, rod at 2.9 kg, a stone, one try that differs. Two played before the repairs, two after. The gardens: settled soil with a thin nail, and a dug bed beside a hard lawn with a rod.
+
+- **All four came to the same right door, HALF, and all four knew what to do on Monday.** In the bed garden a student who calls the bed "ordinary ground" would get a wrong YES. The page now says "not dug".
+- **The nail sum: before, three answers from one row of numbers** (0.05, 0.67 and 0.77 kg), because the page did not say what to add and what to take off. Now it has boxes. Both readers after the repair got the numbers I get: 0.67 and 2.83 kg.
+- **The cup on the nail** could not be built from the words. It is gone.
+- **When does the bed come?** Page 4 and page 5 disagreed. Now: only when all tries with 1 kg stayed under 1 cm, or when 150 g never said yes in ordinary ground.
+- **"Your hand did it"** now says how close is too close (less than 1 cm), which ground, and which lines.
+
+The last few words were changed after the second pair had read, so nobody has played those yet: "half full = empty", the lines 1 and 2, and where the nail limits stand.

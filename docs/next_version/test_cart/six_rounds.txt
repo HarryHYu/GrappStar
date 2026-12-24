@@ -1,0 +1,40 @@
+A. WHAT BREAKS FIRST: kg on the scale, solid print. Stop 15 kg locked, 6 kg turned; we expect 5.0 kg locked (4 to 11.5)
+                                                     one wheel holds all            two share      four share
+                                                     new, cold / tired / tired, 40 deg
+  rim, one stone or root between two spokes             13 /   10 /    7                  21              41
+  rim, sand all along its front quarter                 29 /   23 /   15                  46              93
+  spoke beside the pin                                  43 /   35 /   22                  69             138
+  thin spoke, when the pin sits between two spokes       5 /    4 /    3                   8              17
+  locking pin                                           44 /   35 /   23                  71             141
+  axle                                                  77 /   61 /   40                 123             246
+  eye for the cord (all wheels)                         58 /   46 /   30
+  side push at the bottom of one wheel (wiggling it in): axle 14 kg, a spoke at the hub 8 kg
+  sticks tied to two thin spokes: a spoke breaks at 4.0 N m = 1.4 kg at the top of ONE stick. Normal turning needs 0.6 N m = 0.22 kg
+  rear wheels lift, dug in to the axles, 5 kg: 19 kg; 3.45 kg: 13 kg
+
+B. 5 KG OR LESS? Door = 0.492 of the weight: at 5 kg 2.46 kg, at 3.45 kg 1.70 kg. Four turned pulls, right / wrong / too close of 100
+  cart  5.00 kg                                              82 / 1 / 17
+  cart  5.00 kg, small rover needs 8 % more for its weight   82 / 1 / 17
+  cart  3.45 kg                                              82 / 1 / 17
+  cart 10.00 kg                                              82 / 1 / 17
+
+C. OTHER WHEELS: turned pull of the toy lies so many kg beside the printed cart's. Right / wrong / too close of 100
+  -0.8 kg   84 / 6 / 10
+  -0.4 kg   85 / 2 / 14
+  -0.2 kg   84 / 1 / 15
+  +0.0 kg   82 / 1 / 17
+  +0.2 kg   78 / 2 / 20
+  +0.4 kg   73 / 5 / 23
+  +0.8 kg   60 / 13 / 28
+  locked, best guess: printed 9.5 x 1.4 cm 5.0 kg; 8 x 1.4 cm 4.9; 12 x 1.4 cm 5.3; 10 x 3 cm 5.7; 5 x 2 cm 4.7; 15 x 4 cm 8.2
+  four stick ends beside locked wheels, 3.5 cm deep, 1.2 cm wide: 0.2 to 0.5 kg more on LOCKED, nothing on the door
+
+D. PINS AND STICKS. mm3 of overlap in the drawing, 0 = free. Front / rear wheel, right side
+  sticks off, pin in its hole (thick spoke level): 0 / 0
+  stick on the thick spoke, 10 o'clock: the pin goes in, but BETWEEN two spokes (wheel moved 1 / 0 degrees). Then the wheel rolls on by 13 / 17 degrees = 1.1 / 1.4 cm at the rim until it is held
+  stick on the two thin spokes, 10 o'clock: the pin goes in, but BETWEEN two spokes (wheel moved -2 / 0 degrees). Then the wheel rolls on by 0 / 1 degrees = 0.0 / 0.1 cm at the rim until it is held
+  stick on the thick spoke, pin in its HOLE: sticks lie level, front stick through rear stick 12400
+  stick on the two thin spokes, 11 o'clock, pin in its HOLE, pushed in and turned: 0 / 0
+  the same at 10 o'clock, stick 10.5 mm beside the middle of the wheel: 122 / 0
+  the same at 10 o'clock, stick 14 mm beside the middle of the wheel: 0 / 0
+  the same at 10 o'clock, stick 17 mm beside the middle of the wheel: 0 / 0

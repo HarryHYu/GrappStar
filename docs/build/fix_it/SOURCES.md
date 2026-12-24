@@ -1603,6 +1603,7 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `ss_s` | Red page: Cord slack first. Then ask | docs/next_version/test_days/SAND_DAY_PLAN.md:52 | **Glasses on, both. Nobody in line with the cord, others 3 m away. Never wrap it round a hand. |
 |  |  | docs/safety/SMALL_TESTS_CARD.md:15 | before 10 or after 4 |
 |  |  | docs/safety/SMALL_TESTS_CARD.md:48 | **Confused, or cannot go on: 000** |
+|  |  | docs/build/thin/THIN_FOLDER.pdf page 11 | No pipe, no cable where we dig: the plans (byda.com.au) say so. |
 | `sd_deep` | Answer: Past 2 cm and still going is a yes | docs/next_version/drill_bite/BITE_TEST.md:19 | **YES** = past **2 cm** and still going. Go on to 40 turns all the same. |
 |  |  | docs/next_version/drill_bite/BITE_TEST.md:19 | **NO** = still under **1 cm** after 40 turns. |
 |  |  | docs/next_version/drill_bite/BITE_TEST.md:19 | Anything between: only write the mm. |
@@ -1704,7 +1705,7 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | docs/next_version/table_test/TABLE_TEST_SHEET.pdf page 1 | Stop when the piece has moved 20 cm, when it runs away, or at 1 kg in the cup. |
 | `ss_w1` | Question: Dig in your trench: cart 12 cm deep, scoop 18 cm. Does all the sand run through your fingers? | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:31 | \| Runs through the fingers \| dry sand \| |
 |  |  | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:32 | \| A ball holds together, but falls apart when you poke it. No ribbon when you press it flat \| damp sand \| |
-| `ss_w1y` | Answer: This is dry sand. Go on | docs/next_version/test_days/SAND_DAY_PLAN.md:39 | stirs the trench (morning 2: fills the last hole, loosens the next lane 20 cm deep). |
+| `ss_w1y` | Answer: This is dry sand. Go on | docs/next_version/test_days/SAND_DAY_PLAN.md:39 | stirs the trench, cuts it with the ruler, it must run flat at once (morning 2: fills the last hole, loosens the next lane 20 cm deep). |
 |  |  | docs/next_version/which_ground/SAND_DAY.pdf page 1 | Dry since ______ days |
 | `ss_w1n` | Answer: Make a trench of dry sand | docs/next_version/which_ground/SAND_DAY.pdf page 5 | Dry sand 18 cm deep |
 |  |  | docs/next_version/which_ground/SAND_DAY.pdf page 1 | One trench of dry sand, 12 cm deep |
@@ -2295,5 +2296,5 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | docs/build/started_late/STARTED_LATE.md:13 | One small test more |
 | `la_plans` | Answer: No adult, no garden and no sand | docs/build/started_late/STARTED_LATE.md:14 | Drill and red screw after 4 pm, with an adult. |
 |  |  | docs/build/started_late/STARTED_LATE.md:9 | Diamond with two tests |
-| `la_print` | Answer: Nothing deeper than 5 cm | docs/build/started_late/STARTED_LATE.md:15 | Drill, at most 5 cm deep: enough for a yes. Sand, if its owner says yes and says: no pipe. |
-|  |  | docs/build/started_late/STARTED_LATE.md:10 | Diamond with one test or two |
+| `la_print` | Answer: Nothing deeper than 5 cm | docs/build/started_late/STARTED_LATE.md:15 | Drill, at most 5 cm deep: enough for a yes. The dart, film, text. |
+|  |  | docs/build/started_late/STARTED_LATE.md:10 | Diamond with one test |

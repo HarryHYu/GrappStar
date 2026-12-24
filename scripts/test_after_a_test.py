@@ -220,6 +220,13 @@ def test_a_trench_of_dry_sand_counts_and_says_what_is_under_it(tmp_path):
     s = look(tmp_path, shore(**{D: "12"})); assert "less than half: the door" in s and s.count(S_) >= 2 and "NOT READY" not in s, s
     s = look(tmp_path, shore(**{D: "9"})); assert "No answer for dry sand" in s and "one trench of dry sand, 12 cm deep" in s and "stays open" not in s, s
     assert "over damp sand" not in look(tmp_path, shore())
+def test_a_none_needs_sand_that_ran_flat(tmp_path):
+    """over 2.9 kg: a none only if every cut with the ruler ran flat. Under it the cut changes nothing"""
+    K = "every cut ran flat"; hard = [2.8, 2.4, 3.1, 2.6, 3.0, 2.5]; none = "not worth building"
+    s = look(tmp_path, shore(T=hard, **{K: "yes"})); assert none in s and "do not print it" in s and "too close to call" not in s, s
+    for v, w in (("no", "not every cut with the ruler ran flat"), ("not looked", "nobody wrote that every cut"), ("", "nobody wrote that every cut")):
+        s = look(tmp_path, shore(T=hard, **{K: v} if v else {})); assert w in s and "too close to call" in s and none not in s and "do not print it" not in s, (v, s)
+    for v in ("yes", "no"): assert "less than half: the door" in look(tmp_path, shore(**{K: v}))
 def test_the_wooden_stick_is_compared_with_our_guess(root, tmp_path):
     K = "plain stick 20 cm deep, kg"; M_ = lambda: open(root + "/docs/report/predictions/measured.csv").read(); before = own(root)
     c, o = go(root, give(tmp_path, "a.csv", shore(**{K: "2,6"})), "--day", "2027-01-02"); r = open(root + "/docs/report/predictions/RESULT.md").read(); assert c == 0 and "The wooden stick, one pull: we said 6 (2.5 to 6) kg, you measured 2.6. That fits." in o and "SAND-stick-beside,2.6,1," in M_() and "| SAND-stick-beside | 2.5 to 6 kg | 2.6 | 1 | right" in r, o

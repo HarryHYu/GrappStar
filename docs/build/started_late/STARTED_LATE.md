@@ -12,7 +12,7 @@ Any day is a good day to begin. Find your line. Your day is between two of them?
 | **Only two free mornings** | First: page 4, all lines, film two tries. Second: write, open the account, hand in. **Rule: no third thing.** About 6 hours. | all else | nothing | Diamond, small: one test, one clip |
 | **Only one free hour** | Drill done, plans there: loose page "One hour". **Rule: one piece.** | garden | 01a | One small test more |
 | **No adult is free in the morning** | Drill and red screw after 4 pm, with an adult. **Rule: no adult, no garden and no sand.** | garden, sand | 02 | Diamond with two tests |
-| **No cable plans came** | Drill, at most 5 cm deep: enough for a yes. Sand, if its owner says yes and says: no pipe. **Rule: nothing deeper than 5 cm.** | red screw, garden | nothing | Diamond with one test or two |
+| **No cable plans came** | Drill, at most 5 cm deep: enough for a yes. The dart, film, text. **Rule: nothing deeper than 5 cm.** | red screw, garden, sand | nothing | Diamond with one test |
 | **The printer is broken** | Drill and dart are printed already. Sand with a toy cart needs no print. **Rule: do what needs no print, do not wait.** | red screw, garden, big scoop | nothing | Diamond with one test or two |
 
 - **On your first day, whatever the date:** an adult sends the request at byda.com.au, you ask the owner of the sand.

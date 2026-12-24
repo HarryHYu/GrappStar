@@ -2,7 +2,7 @@
 
 **All numbers in the examples are invented. Nobody has pulled yet.** First the five steps of `SAND_EVENING.pdf`, then this page. **Middle one:** sort the numbers, take the one in the middle. Six numbers: sort them by size, add the two in the middle, divide by 2. Do not round: 2.05 is under 2.1. A pull that reached the stop number counts with that number (it means "or more").
 
-**Cart: Six are planned. Four count if the morning ended before the sixth** (10 o'clock, rain, something broke), never because it already looks clear. Three or fewer: no answer yet. **Scoop: all five.** A round that ended at the stop number counts. Pull the missing ones on the next dry morning, same place, new date beside them, and say in the report that it was another day. You can not go again? No answer: keep the rounds, write how many. **The scoop broke? No more rounds.** Send the numbers and a photo. **Damp sand higher up than 10 cm in the trench (scoop: 18 cm):** the whole morning again.
+**Cart: Six are planned. Four count if the morning ended before the sixth** (10 o'clock, rain, something broke), never because it already looks clear. Three or fewer: no answer yet. **Scoop: all five.** A round that ended at the stop number counts. Pull the missing ones on the next dry morning, same place, new date beside them. The report says so. You can not go again? No answer: keep the rounds, write how many. **The scoop broke? No more rounds.** Send the numbers and a photo. **Damp sand higher up than 10 cm in the trench (scoop: 18 cm):** the whole morning again.
 
 ## Morning 1, the cart: is a machine for a 3 kg rover possible at all?
 
@@ -12,7 +12,7 @@
 |---|---|---|
 | **Under 2.1 kg** | Still possible | Write the number down. Scoop morning stays, but only if the small scoop bit in 8 of 10 drops on the kitchen table. It did not, or you did not drop it: no big scoop. Print the big scoop on the day that page 1 of the thin folder says, not before |
 | **2.1 to 2.9 kg** | Too close to call. | The same as above |
-| **Over 2.9 kg** | By this cart in this sand, none of our machines is strong enough | **Do not print the big scoop,** no scoop morning. Write why. Then go on with film and report |
+| **Over 2.9 kg** | Every cut ran flat: by this cart in this sand, none of our machines is strong enough. Else too close to call | **Do not print the big scoop,** no scoop morning. Write why |
 
 **Example 1: the wheels alone get out.** Turned, on the scale: 0, 0, 0.3, 0, 0.2, 0. Middle one 0. Helper's push 0.6. Together **0.6 kg**. The two locked pulls needed 5.2 in the middle.
 
@@ -44,4 +44,4 @@
 
 ## Whatever comes out
 
-You can hand it in, a no as well: "We guessed 5.5 kg, we measured 0.4, and the film shows why." **Never change a guess afterwards, never leave out a bad round.** Photos of the filled pages to the chat: it checks the sums. The lines 2.1, 2.9 and 4.3 were written down before any pull. **They stay.**
+You can hand it in, a no as well. **Never change a guess afterwards, never leave out a bad round.** Photos of the filled pages to the chat: it checks the sums. The lines 2.1, 2.9 and 4.3 were written down before any pull. **They stay.**

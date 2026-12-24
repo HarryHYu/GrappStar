@@ -40,7 +40,7 @@ A piece that breaks gives no wrong number: the sheets write "broke" and do the r
 
 ## The rule, for every outdoor sheet
 
-**Printed pieces lie in the shade under a light towel, never on the sand, never in a closed bag. Before each pull hold the piece in your hand: it feels warm? Back into the shade until it does not. In every break take the bottles off the cart. Last pull at 10.**
+**Printed pieces lie in the shade under a light towel, never on the sand, never in a closed bag. Before each pull hold the piece in your hand: it feels warm? Back into the shade until it does not. In every break take the bottles off the cart. No new round after 9:30, at 10 finish the round and stop.**
 
 Why the hand: skin is about 33 degrees, so a piece that feels warm is above that.
 

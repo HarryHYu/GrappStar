@@ -1,6 +1,6 @@
 """The guesses made before the first test stay as they were (docs/report/predictions).  python -m pytest -q docs/build/test_predictions.py
 Red after a change on a test sheet?  Then its guess is not the one that was fixed.  Put the sheet back, or, if that test was not done yet, add a NEW line in collect.py with today's date and replaces="old id"."""
-import csv, os, subprocess, sys
+import statistics, csv, os, subprocess, sys
 import pytest
 HERE = os.path.dirname(os.path.abspath(__file__)); PR = os.path.join(HERE, "../report/predictions"); sys.path.insert(0, PR)
 collect = pytest.importorskip("collect"); score = pytest.importorskip("score")
@@ -51,7 +51,7 @@ def test_a_changed_or_missing_line_is_seen_and_a_new_line_is_allowed(tmp_path, m
 def test_judging():
     r = dict(low="2", high="6", reading="0.1", tries="3", best="4", good_if="more")
     say = lambda x, least=False, k=3: score.judge(r, x, least, k)[0]
-    assert [say(4), say(6.05), say(6.3), say(1.8), say(9, True), say(4, True), say(4, k=2), say(None)] == ["inside", "inside", "outside, more", "outside, less", "outside, more", "stopped too early to say", "too few tries", "not measured"]
+    assert [say(4), say(6.05), say(6.3), say(1.8), say(9, True), say(4, True), say(4, k=2), say(None, k=0), say(None)] == ["inside", "inside", "outside, more", "outside, less", "outside, more", "stopped too early to say", "too few tries", "not measured", "too few rounds"]
     assert score.tilt(r, 2) < 1 < score.tilt(r, 6) and score.tilt(dict(r, good_if="less"), 2) > 1
     assert score.middle([(1, False), (3, False), (9, False)]) == (3, False, 3) and score.middle([(3, True), (3, True), (2, False)])[1]
 
@@ -64,7 +64,7 @@ def test_pretend_run_reads_every_kind_of_file(tmp_path):
     t = (tmp_path/"RESULT.md").read_text(encoding="utf-8")
     assert "> **PRETEND." in t and t == open(os.path.join(PR, "pretend/RESULT.md"), encoding="utf-8").read()
     assert (tmp_path/"result.png").stat().st_size > 10000
-    turned = sorted(float(r["kg_first_5cm"]) for r in score.rows_of(os.path.join(PR, "pretend/sand_short.csv")) if r["piece"] == "cart turned")[2]
+    turned = statistics.median(float(r["kg_first_5cm"]) for r in score.rows_of(os.path.join(PR, "pretend/sand_short.csv")) if r["piece"] == "cart turned")
     assert abs(seen["SAND-turned"]["value"]-(turned+.7)) < 1e-9
 
 

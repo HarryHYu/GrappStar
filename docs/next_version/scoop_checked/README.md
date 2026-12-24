@@ -64,7 +64,7 @@ So up to 10 degrees nothing is lost, at 20 degrees 10 to 30 %. A line 12 cm abov
 
 3 kg rover, of 100 imagined places. Screw stays at 10.
 
-| Scoop | Thrown and laid out together | No machine |
+| Scoop | Laid out by hand (thrown is out, [THROWN](../scoop_tips/THROWN.md)) | No machine |
 |---|---|---|
 | **As it is, 30 N, slides in 15 of 100** | **31 to 32** | **58** |
 | **30 % less** | **17** | **73** |

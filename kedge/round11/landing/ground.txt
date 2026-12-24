@@ -1,0 +1,28 @@
+dart 253 g. Speed INTO the ground 3.1 m/s = fall from 0.5 m, 4.4 = 1 m, 5 = a throw of 7 m/s coming in at 45 degrees, 6.5 and 8 = the same steeper and faster. CALCULATED
+        ground          3.1 m/s: mm    N     g |  4.4 m/s: mm    N     g |  5.0 m/s: mm    N     g |  6.5 m/s: mm    N     g |  8.0 m/s: mm    N     g |
+nose    dug bed                 13   138    56 |          21   188    76 |          25   188    76 |          34   262   106 |          45   275   111 |
+nose    moist lawn               5   281   113 |           9   364   147 |          11   408   165 |          16   518   209 |          21   621   251 |
+nose    settled soil             3   474   191 |           5   561   226 |           7   611   247 |          10   754   304 |          13   909   367 |
+nose    dry hard                 2   851   343 |           3   947   382 |           4   998   403 |           6  1152   465 |           8  1336   539 |
+tail    dug bed                  7   194    78 |          14   219    88 |          17   226    91 |          26   245    99 |          37   246    99 |
+tail    moist lawn               3   533   215 |           5   634   256 |           6   640   258 |           9   658   266 |          13   726   293 |
+tail    settled soil             1   950   383 |           3  1071   432 |           3  1120   452 |           5  1272   514 |           7  1295   523 |
+tail    dry hard                 1  1803   728 |           1  1900   767 |           2  1958   790 |           3  2157   870 |           4  2371   957 |
+flank   dug bed                  9   240    97 |          14   328   132 |          16   379   153 |          20   805   325 |          23   882   356 |
+flank   moist lawn               5   517   209 |           7   709   286 |           8   768   310 |          10   811   327 |          13  1076   434 |
+flank   settled soil             3   809   326 |           5  1034   417 |           5  1148   463 |           7  1485   599 |           9  1593   643 |
+flank   dry hard                 2   854   345 |           3  1618   653 |           4  1744   704 |           5  2167   874 |           6  2578  1041 |
+belly   dug bed                  4   508   205 |           6   590   238 |           7   618   249 |          10   673   272 |          14   718   290 |
+belly   moist lawn               2  1138   459 |           3  1432   578 |           3  1544   623 |           4  1844   744 |           6  1968   794 |
+belly   settled soil             1  1802   727 |           2  2276   918 |           2  2476   999 |           3  2934  1184 |           4  3385  1366 |
+belly   dry hard                 1  2838  1145 |           1  3605  1455 |           1  3972  1603 |           2  4682  1889 |           2  5277  2130 |
+back    dug bed                  4   581   235 |           6   834   337 |           7   897   362 |           9  1041   420 |          12  1108   447 |
+back    moist lawn               2  1292   521 |           3  1616   652 |           4  1804   728 |           5  2300   928 |           6  2763  1115 |
+back    settled soil             2  2005   809 |           2  2584  1043 |           3  2843  1147 |           3  3408  1376 |           4  3874  1564 |
+back    dry hard                 2  2390   964 |           2  4010  1618 |           2  4560  1840 |           2  5366  2166 |           3  6198  2501 |
+
+flank, 5 m/s: who carries it (N), and the bending of the drill behind the end of the arm's neck (N mm)
+  dug bed       {'frame': 94.2, 'tail_plate': 11.7, 'nose': 21.2, 'cap_L': 47.6, 'righting_leg': 1.1, 'drill_leg_L': 21.1, 'drill_leg_L_auger': 182.1}  {'drill_leg_L_auger': [132.2, 4258], 'drill_leg_R_auger': [0.0, 0]}
+  moist lawn    {'frame': 4.1, 'cap_L': 158.8, 'drill_leg_L': 42.2, 'drill_leg_L_auger': 562.8}  {'drill_leg_L_auger': [396.5, 11863], 'drill_leg_R_auger': [0.0, 0]}
+  settled soil  {'cap_L': 317.2, 'drill_leg_L': 49.5, 'drill_leg_L_auger': 781.2}  {'drill_leg_L_auger': [483.8, 10316], 'drill_leg_R_auger': [0.0, 0]}
+  dry hard      {'cap_L': 568.5, 'drill_leg_L': 85.5, 'drill_leg_L_auger': 1090.0}  {'drill_leg_L_auger': [565.0, 8201], 'drill_leg_R_auger': [0.0, 0]}

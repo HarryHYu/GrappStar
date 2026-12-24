@@ -59,6 +59,7 @@ SETS = [
          files=[("BOOK_1_plates_2_to_8", PS + "BOOK_1_launcher_by_hand.pdf", BOOK_START, "Pages 6 to 19. The rules on pages 1 to 3 (envelope 3, sheet 7) count for every plate. No spring, no motor, no battery."), ("+Pieces_of_the_launcher", "docs/next_version/faster_print/launcher_pieces/LAUNCHER_PIECES.pdf", [], "Something broke, or a print stopped."), ("The_four_plates", PS + "AFTER_EACH_PLATE_motor_side.pdf"), ("Build_the_motor_side", PS + "HOW_TO_BUILD_2_motor_side.pdf"),
                 ("Battery_card", SAFE + "BATTERY_CARD.pdf"), ("Emergency_card", SAFE + "EMERGENCY_CARD.pdf"),
                 ("+The_Jetson_first_ten_minutes", "docs/build/JETSON_FIRST.pdf", [], "Belongs to evening A (sheet 6): do this page first."),
+                ("+How_well_does_the_webcam_see", "docs/build/EYE_TEST.pdf", [], "After sheet 5b. Your first own measurement."),
                 ("Electronics_evenings_when_it_rains", "docs/build/ELECTRONICS_BENCH.pdf", [], "Evening C: read the battery card (sheet 4) first. An adult is in the room."), ("+Flags_for_the_wires_of_the_evenings", "docs/build/wire_flags/FLAGS_evenings.pdf"), ("+Is_there_enough_wire", "docs/build/wire_flags/ENOUGH_WIRE.pdf"), ("Wire_the_launcher", "docs/build/wire_guide_launcher.html"),
                 ("+Flags_for_the_launcher_wires", "docs/build/wire_flags/FLAGS_launcher.pdf", [], "Cut out, fold round both ends of a wire, clear tape over it.")],
          more="A sheet that says HOW_TO_BUILD_2_motor_side means sheet 3, AFTER_EACH_PLATE means sheet 2. Sheet 5, the emergency card: an adult fills it in. From now on it lies beside the launcher, also for envelope 5."),
@@ -211,7 +212,7 @@ def main():
             cover(b, s, rows, os.path.join(d, first(i, wide(s))))
         b.close()
     shutil.copy(os.path.join(HERE, "thin", "THIN_FOLDER.pdf"), os.path.join(OUT, "0_THE_THIN_FOLDER.pdf")); shutil.copy(os.path.join(HERE, "thin", "ONLY_DIAMOND.pdf"), os.path.join(OUT, "0_ONLY_DIAMOND_one_more_page.pdf"))          # made by docs/build/thin/make.py
-    lines = ["# The student's folder", "", "**Print `0_THE_THIN_FOLDER.pdf`: 12 pages, all you need until 15 January.** Only Diamond, not Conrad? One more page: `0_ONLY_DIAMOND_one_more_page.pdf`. The six envelopes are for whoever wants to know more. Open envelope 1 first, leave the others closed until their first page says so.", ""]
+    lines = ["# The student's folder", "", "**Print `0_THE_THIN_FOLDER.pdf`: 12 pages, all you need until 15 January.** Only Diamond, not Conrad? One more sheet, two sides: `0_ONLY_DIAMOND_one_more_page.pdf`. The six envelopes are for whoever wants to know more. Open envelope 1 first, leave the others closed until their first page says so.", ""]
     lines += [f"- `{s['folder']}`: " + ("open it today" if i == 0 else "open it when " + (". Or when " if s.get("any") else ", and ").join(s["when"])) for i, s in enumerate(SETS)]
     lines += ["", "Made by `docs/build/make_student_set.py`. Change nothing here by hand.", ""]
     with open(os.path.join(OUT, "README.md"), "w", encoding="utf-8") as f:

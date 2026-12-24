@@ -90,7 +90,10 @@ def garden(seed, day, V, order="315264", **ink):
             w = E[end][i]; f.p.ring(w[0] - 2, w[1] - 1, w[2] + 2, w[3] + 1); f.T[f"{name} {n} end"] = dict(value=end, ask=how[2] if len(how) > 2 else None)
     return f
 def sand(seed, V, **ink):
-    f = Form("sand", THIN, 11, seed, **ink); kg, out, lim = (units(f.w, n, y0 - 4, y0 + 80) for y0 in [next(w for w in f.w if w[4] == "LOCKED")[1]] for n in ("kg", "out", "limit")); d = next(w for w in f.w if w[4] == "Date"); f.p.write(d[2] + 8, d[3] - 3, "10 Jan"); q = [w for w in f.w if w[4] == "cm" and 510 < w[1] < 565]; f.p.write(q[0][0] - 26, q[0][3] - 3, "9.5"); f.p.write(q[1][0] - 26, q[1][3] - 3, "1.4"); q = [w for w in f.w if w[4] == "load" and 510 < w[1] < 565][0]; f.p.write(q[2] + 6, q[3] - 3, "5.0")
+    f = Form("sand", THIN, 11, seed, **ink); kg, out, lim = (units(f.w, n, y0 - 4, y0 + 80) for y0 in [next(w for w in f.w if w[4] == "LOCKED")[1]] for n in ("kg", "out", "limit")); d = next(w for w in f.w if w[4] == "Date"); f.p.write(d[2] + 8, d[3] - 3, "10 Jan"); row = next(w for w in f.w if w[4] == "LOCKED")[1] - 60; W = [w for w in f.w if row < w[1] < row + 45]                 # the date line: each blank stands right of its words
+    for t, v in ((("litres", "showed"), "2.0"), (("and", "load"), "5.0"), (("Wheels",), "9.5"), (("one", "is"), "1.4")):
+        q = next(W[i + len(t) - 1] for i in range(len(W)) if tuple(w[4] for w in W[i:i + len(t)]) == t); f.p.write(q[2] + 6, q[3] - 3, v)
+    q = next(W[i] for i in range(1, len(W)) if W[i][4] == "cm" and W[i - 1][4] == "to"); f.p.write(q[0] - 28, q[3] - 3, "20")
     for i, k in enumerate(("locked", "free")):
         for r in range(6):
             v = V[k][r]; key = f"round {r+1} {k}"; j = 6 * i + r

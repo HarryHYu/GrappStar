@@ -4,7 +4,9 @@
 
 **Answer: no. Walk there and set it down by hand.** A throw reaches about 5 m. Whoever stands that near can nearly always walk round, or lay the rope on the rover itself. By hand the scoop lies right every time, and nothing breaks.
 
-| Of 100 tries, dry sand | Set down by hand | Thrown once | Thrown up to twice |
+> **Corrected on 24 December: the table was too kind to the throw.** It counted a scoop as standing on its nose even when it leaned over by 50 degrees. The [newer sum in 3D](../scoop_tips/THROWN.md) says: **laid down by hand it holds in 86 to 100 of 100, thrown once in 9 to 20.** The answer is the same, only clearer.
+
+| Of 100 tries, dry sand, **old sum** | Set down by hand | Thrown once | Thrown up to twice |
 |---|---|---|---|
 | Comes to stand on its nose while you pull | all, we assume | 85 (81 to 89) | 98 |
 | And the sand lets it bite (we count 85, one guess for all our sums) | **85** | **72** | **83** |

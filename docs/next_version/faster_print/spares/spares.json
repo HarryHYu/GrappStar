@@ -93,7 +93,7 @@
     "cap_L",
     "cap_R"
    ],
-   "minutes": 19,
+   "minutes": 20,
    "grams": 2.7,
    "support": [
     "cap_L",
@@ -121,11 +121,11 @@
     "cover_top"
    ],
    "minutes": 68,
-   "grams": 6.3,
+   "grams": 6.5,
    "support": [
     "cover_top"
    ],
-   "sign": "b51054079d3c13ddac651e2ca0584669b71d051254fce5b7f13b7fa53a1c7fd4",
+   "sign": "9ac6497ab82612d0ea0ec5423bf25ede4d5c3bea55853ea4ce5c515fe046a279",
    "longest_bridge_mm": {}
   },
   {
@@ -134,11 +134,11 @@
     "cover_belly"
    ],
    "minutes": 83,
-   "grams": 7.7,
+   "grams": 7.8,
    "support": [
     "cover_belly"
    ],
-   "sign": "d9476b0cc26282cfbac0d4b035123f0bc70d0a6503d0aaf90bdfdc34cfd17f94",
+   "sign": "5287c8c351f77e54be910a93bba1ecd4784b5b75445fb58321f4d7cef4a128aa",
    "longest_bridge_mm": {}
   },
   {

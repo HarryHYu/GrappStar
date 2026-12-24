@@ -1,0 +1,45 @@
+# The motor that sets a screw
+
+For the machine in [set_before](../../docs/next_version/set_before/machine/MACHINE.md), or **any other screw** turned by the spare drill motor. Its own little board, its own program. It shares nothing with the launcher or the dart, and does not open any WiFi.
+
+**Nothing here was ever on real parts.** The program was built for the XIAO ESP32S3 (no warnings, 9 % of its memory) and its rules run on a pretended motor.
+
+| File | What |
+|---|---|
+| [EVENING_D.pdf](EVENING_D.pdf) | one page: the motor turns both ways and stops by itself, on the table |
+| [WIRING.md](WIRING.md) | wires, drawing, supply, limits, counting |
+| `set_before/` | the program: `set_logic.h` (all rules), `set_before.ino` (pins) |
+| `tools/panel.py` | the window with the buttons to hold. `--pretend` tries it without any parts |
+| `test/run_tests.sh` | the tests. `run_tests.sh break` also breaks 15 rules on purpose, one by one |
+
+## What it does
+
+1. `ready`, then **hold** "screw in": right until 14 turns or the limit. Then it stands.
+2. The screw's head is free: `letgo`. Under 10 turns it refuses (hold "out again", or `letgo anyway`).
+3. **Hold** "lift": left until it is up again. It stands.
+4. Drive across. Stuck: **hold** "wind": left until the limit, or 60 turns.
+
+"On the table" (`table`) only turns right or left while held, with the same limits.
+
+## When it stops
+
+| Word | Why | After |
+|---|---|---|
+| BUTTON | you let go | at once |
+| SILENT | no "hold" arrives: cable, computer, window | 0.3 s |
+| LIMIT | current over the limit | 0.15 s. A blocked start: 0.6 s |
+| TURNS | all turns done | at once |
+| NO_COUNT | no turn counted: blocked, or contact dirty | 2 s |
+| NO_CURRENT | battery out, a wire off, the cut on the board forgotten | 0.6 s |
+| BAD_READING | another button, a word while it runs, more than 0.6 V on the long wire | at once |
+| TIME | 45 s for one press, 150 s for winding | |
+
+- **It never starts by itself.** After power on it is OFF. After every stop that was not your own, the button must be up once.
+- Settings (`set limit 0.19`, `turns`, `min`, `wind`, `ohm`) are forgotten at power off, on purpose.
+- **A hanging program** restarts after 1 s with the motor off. Until then the chip's own limit still works, the button does not: pull the battery.
+
+## Open
+
+- The pretended motor is only as good as its numbers: free and standing current were measured on a pair, speed and turning force never.
+- The drawing's team is changing the machine (a nut on the screw). `turns`, `min` and "lift" may change with it.
+- Sources: [driver chip](https://www.ti.com/lit/ds/symlink/drv8833.pdf) (10.8 V, 11.8 V, 0.2 V), [driver board](https://www.pololu.com/product/2130) (cut on the back).

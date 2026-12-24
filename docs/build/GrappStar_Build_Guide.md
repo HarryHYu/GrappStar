@@ -4,7 +4,7 @@ One guide from parts to first mission: print, wire, flash, calibrate, test. Ever
 wiring step starts with the battery unplugged.
 
 
-Built 2026-12-24 17:15 Sydney time from commit `64413625`.
+Built 2026-12-24 17:19 Sydney time from commit `a8c98294`.
 
 
 How to use it: read section 1 and 2 first, then work through the "Order of work" list in section 1. Where a section
@@ -1244,7 +1244,7 @@ It happens: empty battery, broken wire, a fault, or no shot after `fire`. Mostly
 8. Everybody behind the launcher. Bar out. (The yoke leans on the bar? Push the crank first until it comes off, keep pushing, then the bar out.) Push the handle down: it shoots. **Not shot? Read step 9 before you touch the handle again.**
 9. Not shot yet? **Never bring the handle up again:** that locks the drum, and the shot then throws the crank round. Pull the crank off, put it on again with the handle to the front, push down.
 
-**The line is hard.** No button helps. The bits of filament and the crank stay as they are. One question after the other, from the top:
+**The line is hard.** No button helps. The bits of filament and the crank stay as they are. **Line, winch, gears and motor hold the springs now: if one gives way it shoots by itself, at any moment.** So: everybody else back, nobody in front, the adult behind the board, glasses on, near only to do the next step. One question after the other, from the top:
 
 | Question | Yes | No |
 |---|---|---|

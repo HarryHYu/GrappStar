@@ -253,7 +253,7 @@ def test_the_evening_of_the_first_tests(tmp_path):
     """the drill and the drops: one answer, what to do tonight, our guesses and the student's own"""
     d = lambda mm, g: fill("drill", mm40=mm, going=g).replace("own guess, how many of 3 go in: ", "own guess, how many of 3 go in: 2")
     t = look(tmp_path, d([34, 28, 31, 6, 4, 5, 58, 60, 55, 24, 27, 22, 40, 44, 38, 61, 61, 61, 30, 33, 29], ["yes"] * 3 + ["no"] * 3 + ["yes"] * 15))
-    assert "ten flat with only 70 g" in t and "ten flat, 150 g" not in t and "TONIGHT" in t and "That is enough for today" in t
+    assert "ten flat with only 50 g" in t and "ten flat, 150 g" not in t and "TONIGHT" in t and "That is enough for today" in t
     assert "Your own guess on the page: 2 of 3 go in at 150 g. Past 2 cm it was 3 of 3." in t and "written down no guess" not in t and "we said 9 (4 to 61) mm, you measured 31" in t
     t = look(tmp_path, fill("drops", dropped=list("YNYYYYNYYY"))); assert "10 tries" in t and "Nothing to print today" in t and "TONIGHT" in t
     t = look(tmp_path, fill("drops", dropped=list("NNYN"), set_by_hand=list("NYNN"), by_hand_coins=list("YNNN"))); assert "Next: Do not print the big scoop." in t

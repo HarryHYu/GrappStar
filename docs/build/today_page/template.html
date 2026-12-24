@@ -138,7 +138,7 @@ function counts(l){if(size||fin||asking||told||!$("first").hidden)return;var t=t
 /* one line in the evening: what comes tomorrow; the kilos of this morning; no adult today */
 function evening(l){if(fin||asking||told||jump)return;var h=hour(new Date());
  if(today_("noadult")){var a=el("p","warn lead","<b>No adult today:</b> only jobs that you can do without one. ");var b=btn("tick","An adult is here now",function(){delete S.noadult;at=0;save();draw();top_()});b.id="adulthere";a.append(b);l.append(a)}
- if(h<17)return;if(today_("gday"))l.append(el("p","warn lead",D.kilos));if(today_("fday")){var fl=el("p","warn lead",D.films);fl.id="films";l.append(fl)}
+ if(h<17)return;if(today_("gday"))l.append(el("p","warn lead",D.kilos));if(today_("fday")){var fl=el("p","warn lead",D.films);fl.id="films";l.append(fl)}if(sy(new Date(),{weekday:"short"}).slice(0,3)=="Sun"&&!today_("saved")&&new Date()<dat("diamond")){var su=el("p","warn lead",D.sunday+" "),sb=btn("tick","Copied",function(){S.saved=iso(new Date());save();drawDo();top_()});sb.id="saved";su.id="sunday";su.append(sb);l.append(su)}
  if(D.tasks.some(function(t){return/^(garden|sand)/.test(t.id)&&open_(t)&&tomorrow(t)}))return;
  var n=iso(new Date(+new Date()+864e5)),ok=function(t){return t&&mine(t)&&!done("t:"+t.id)&&!(t.id!="drill"&&lateout(t.id))&&fits(t)&&!missing(t).length&&!(t.id=="drill"&&(S.door||rests()))&&!(nosand()&&/^(drops|sand)/.test(t.id))},A=D.plan.filter(function(p){return mine(p)&&p.days[0]<=n&&n<=p.days[1]&&p.job!="mail"}).map(function(p){return T["t:"+p.job]}).filter(ok),t=A[0]||[T["t:dart"],T["t:again"]].filter(ok)[0];
  var e=el("p","dim lead","<b>Tomorrow:</b> "+(t?t.t:"nothing fixed. A free day is fine")+".");e.id="tomorrow";l.append(e)}
@@ -227,8 +227,8 @@ function isLate(p){var n=new Date(),e=new Date(+n+p.min*6e4),h=hour(e);return h>
 function ready(p){var e=new Date(+new Date()+p.min*6e4),late=isLate(p);return"Started now it is ready about <b>"+clock(e)+"</b>."+(late?" <b>Not now:</b> start it in the morning, over 4 hours at 7. Somebody is at home and awake until it ends.":"")}
 function why(p){return after_(p.id)?"After the hand-in of Diamond. Nothing before it needs this":p.id=="spares_01a"?"After the first 01a and print 02":p.id=="four_drill_ends"&&(S.door=="half"||S.door=="no")?"From Tuesday 29 December. The garden pieces and their spares come first":p.wait}
 function now(p){if(done("p:"+p.id)||after_(p.id)||late()&&(D.late.prints.indexOf(p.id)<0||iso(new Date())>D.late.garden))return false;if(p.id=="spares_01a")return done("p:"+T01())&&done("p:small_screw_and_key")&&!done("t:garden2");if(p.id=="four_drill_ends")return iso(new Date())>="2026-12-29"&&(S.door=="half"||S.door=="no");return!p.wait}
-/* two zips: the first week, and all the rest */
-function zip(p){return D.zips[p.first?0:1]}
+/* three zips: the first week, all until 15 January, and what waits */
+function zip(p){return D.zips[p.first?0:/^after_15/.test(p.dir)?2:1]}
 function how(p){var o=el("div");if(p.id==T01()||p.id=="spares_01a"){var g=el("div","");g.dataset.roll=1;D.roll.slice(0,S.way=="diamond"?3:2).forEach(function(t){g.append(el("p","",t))});o.append(g)}o.append(el("p","",p.say),el("p","","<b>"+hm(p.min)+"</b>, "+p.g+" g, "+p.pl),el("p","",ready(p)));if(!p.newer)o.append(el("p","",D.printhow.replace("{f}",p.file).replace("{z}",zip(p).split("/").pop()).replace("{d}",!p.first&&p.dir?" (in the folder "+p.dir.split("/").join(", then ")+")":"")));var s=el("div","sheets");if(!p.newer)s.append(link(zip(p).split("/").pop(),zip(p)));if(p.newer)o.append(el("p","warn","Take this file, not the one in the print folder: a printed dummy battery or another piece is new in it."));s.append(link("The file: "+p.file,p.path));o.append(s,btn("done","Printed",function(){put("p:"+p.id,1)}));return o}
 function gone(p){return nosand()&&D.cart.some(function(x){return x.id==p.id})||/_scoop_sharp$/.test(p.id)&&noscoop()}
 /* the prints of the sand days, each in its time */

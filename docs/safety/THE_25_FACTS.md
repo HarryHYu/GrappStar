@@ -5,7 +5,7 @@ Made by [facts_25.py](facts_25.py). It reads the words of every text, program, w
 | | Fact | Right value | Stands in | An old one, in use | Old folders |
 |---|---|---|---|---|---|
 | 1 | Black plastic: drying | 110 to 120 °C, 12 hours, on the printer's bed. Never the kitchen oven | BLACK_PLASTIC.md, HOW_TO_OPEN_AND_PRINT.pdf | none found | 2 |
-| 2 | Black plastic: nozzle and bed | 290 and 100 °C (the maker allows 280 to 310 and 100 to 120) | BLACK_PLASTIC.md | `base/tools/pack.py` (launcher prints) | 7 |
+| 2 | Black plastic: nozzle and bed | 290 and 100 °C (the maker allows 280 to 310 and 100 to 120) | BLACK_PLASTIC.md | none found | 7 |
 | 3 | Black plastic: which nozzle | hardened steel, 0.4 mm, never brass | BLACK_PLASTIC.md, HOW_TO_OPEN_AND_PRINT.pdf | no old one known |  |
 | 4 | Black plastic: first layer | thin coat of glue stick, door closed | BLACK_PLASTIC.md, HOW_TO_OPEN_AND_PRINT.pdf | no old one known |  |
 | 5 | Black dart: supports | tree supports from the build plate only, 8 mm brim on frame and leg | BLACK_PLASTIC.md | no old one known |  |

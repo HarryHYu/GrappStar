@@ -58,3 +58,9 @@ def test_the_sand_file_becomes_the_table_of_the_paper():
     t = "# helper_push_kg=0.7\nsoil,round,piece,kg_first_5cm,kg_60_to_120cm,end,note\n" + "".join(f"dry sand,{r},cart locked,5.0,4.0,out,INVENTED\ndry sand,{r},cart free,2.5,1.8,out,INVENTED\ndry sand,{r},cart turned,1.0,,out,INVENTED\n" for r in range(1, 7))
     q = cart.from_sand(t, 5.0); assert len(q) == 12 and {r["note"] for r in q} == {"PRETEND"} and [r["place"] for r in q[:2]] == [1, 2] and [r["place"] for r in q[2:4]] == [3, 2]
     r = cart.analyse(q)["outdoor"]; assert r["n"] == 6 and r["ratio"][0] == pytest.approx(2) and r["blocked"][0] == pytest.approx(1)
+
+def test_too_few_rounds_still_gives_figures_and_says_so(tmp_path):
+    """rain after three rounds: the figures show what was pulled, not which was more, and the paper gets no number to compare"""
+    R = cart.analyse(rows(2, .1, carts=("outdoor",), n=3)); assert R["outdoor"]["n"] == 3 and len(R["outdoor"]["had"]) == 6 and "ratio" not in R["outdoor"]
+    f = tmp_path / "PRETEND_rain.csv"; cart.save(str(f), rows(2, .1, carts=("outdoor",), n=3)); cart.main(["analyse", str(f), str(tmp_path / "out")])
+    assert "noresult" in (tmp_path / "out" / "numbers.tex").read_text() and all((tmp_path / "out" / f"{n}.pdf").exists() for n in ("fig_pulls", "fig_ratio", "fig_end"))

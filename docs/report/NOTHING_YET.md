@@ -5,6 +5,7 @@ Made by `python3 docs/build/test_nothing_yet.py --write`. Change only the mark i
 Marks: **any** false after any first number. **drill, screw, garden, cart, scoop** false after that test. **program** the program changes it by itself. **stays** still true after the five January tests.
 
 - [any] `README.md` …bring it home for the next throw. > **Honest state, 24 December 2026: nothing has been thrown, drilled or pulled yet.** > - **Real:** a plastic test build of the dart, printed but no…
+- [any] `README.md` Nothing is tested yet.* ## How it should work None of these five steps has been done with real parts.
 - [stays] `README.md` calculated, the springs were never measured
 - [stays] `README.md` simulated with dart program 4.8, not tested with a real dart yet
 - [stays] `README.md` calculated by two sums from the same tool, never tested

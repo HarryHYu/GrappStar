@@ -159,6 +159,21 @@ add("SPRING-stiff", "T8_springs", "1", "Launcher spring: how many N for each mm 
 RR = N+"wheels_first/rib_ring/RIB_RING.md"; s = "smooth 0 to 4 cm, ribs 6 to 10"
 for id, q, b, l, h, c in (("smooth", "smooth wheels", 2, 0, 4, 50), ("ring", "with the printed ribs", 8, 6, 10, 45)): add(f"RIBS-{id}", "RIB_RING", "1", f"Test cart, 3 kg, on loose dry sand, its wheels turned by sticks from 10 to 2 o'clock, {q}: how far does it come?", "middle of 5 drives", "cm", b, l, h, c, "wheel rule, new", RR, s, "neither" if id == "smooth" else "more", "sheet, best = middle", .3, 5)
 add("RIBS-pairs", "RIB_RING", "1", "The same cart, smooth against ribs: in how many of 5 pairs do the ribs bring it farther?", "pairs", "of 5", 5, 5, 5, 70, "wheel rule, new", RR, "We expect ribs farther in 5 of 5", "more", "sheet", 0, 5)
+# ------------------------------------------------ the webcam as a ruler
+ET, ES = "docs/build/EYE_TEST.pdf", "EYE_TEST"; W3 = "jetson_smart/tools/ruler_sim.py, made wider"
+for id, q, m, u, b, l, h, c, sn, good, err, n in (
+    ("30cm", "Webcam pushed exactly 30 cm in 5 s over a pattern: how far does the program say?", "middle of 5 pushes", "cm", 32, 27, 37, 65, "middle 32 cm (27 to 37), highest", "neither", .1, 5),
+    ("spread", "The same five pushes: highest minus lowest?", "highest minus lowest", "cm", 2.5, .5, 6, 65, "lowest 2.5 cm (0.5 to 6)", "less", .1, 5),
+    ("10s", "The same 30 cm in 10 s: how far does the program say?", "middle of 3 pushes", "cm", 32, 26, 39, 60, "middle 32 cm (26 to 39)", "neither", .1, 3),
+    ("10s-stuck", "The same in 10 s: in how many of 3 pushes does it think STUCK although the camera moves?", "pushes", "of 3", 0, 0, 1, 60, "STUCK in 0 of 3 (0 to 1)", "less", 0, 3),
+    ("20s", "The same 30 cm in 20 s: how far does the program say?", "middle of 3 pushes", "cm", 32, 22, 42, 60, "middle 32 cm (22 to 42)", "neither", .1, 3),
+    ("20s-stuck", "The same in 20 s: in how many of 3 pushes does it think STUCK although the camera moves?", "pushes", "of 3", 3, 2, 3, 70, "STUCK in 3 of 3 (2 to 3)", "less", 0, 3),
+    ("cloth", "Plain cloth: how many of 3 pushes come out as good as on the pattern (to 3 cm)?", "pushes", "of 3", 3, 2, 3, 45, "3 of 3 (2 to 3)", "more", 0, 3),
+    ("table", "Bare table: how many of 3 pushes come out as good as on the pattern?", "pushes", "of 3", 1, 0, 2, 60, "1 of 3 (0 to 2)", "more", 0, 3),
+    ("carpet", "Carpet or door mat: how many of 3 pushes come out as good as on the pattern?", "pushes", "of 3", 3, 2, 3, 55, "3 of 3 (2 to 3)", "more", 0, 3),
+    ("dark", "Only the monitor gives light: how many of 3 pushes come out as good as with the lamp?", "pushes", "of 3", 0, 0, 1, 65, "0 of 3 (0 to 1)", "more", 0, 3),
+    ("still", "Webcam not touched for 10 s: how far does the program say?", "bigger one of 2", "cm", .3, 0, 1, 70, "not more than 0.3 cm (0 to 1)", "less", .1, 2)):
+    add(f"EYE-{id}", ES, "1", q, m, u, b, l, h, c, "drawn pushes" if id not in ("cloth", "table", "carpet", "dark") else "judgement, drawn floors are too easy", ET, sn, good, "sheet", err, n)
 # ================================================================================================
 @functools.lru_cache(None)
 def text(f):

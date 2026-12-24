@@ -43,6 +43,7 @@ The launcher changed a little while the pictures were being made. i_build_launch
 | b_shot2.mp4 | Second version of b_shot: the catch lets go and the dart leaves the launcher on the stand-in rover | about 35 times slower |
 | f_pull2.mp4 | Second version of f_pull, with the launcher on a stand-in rover. The line goes tight, then the launcher winds it in and the rover rolls 42 cm towards the dart, at about 11 cm a second. The winch is calculated to pull at only about 5. The ground is flat here | first slow motion, then about twice as fast as calculated |
 | g_home2.mp4 | Second version of g_home, seen from beside the rover: the drills turn back, the dart lets go and the winch pulls it home | faster |
+| e_drills2.mp4 | Second version of e_drills, in two parts: first the dart, the line and the stand-in rover far behind, then one drill from near by. The arms swing down, the drills turn and cut their way into the soil | 6 seconds in the film, about 11 seconds in the calculation: twice as fast |
 | g_home3.mp4 | Third version of g_home, in two parts. First near the dart: the drills turn back, crumbs of soil fly, the arms fold in, and the line drags the dart away and leaves a small furrow. Then beside the stand-in rover: the dart arrives, is lifted by its tail, hangs, goes over the roller and slides down into the rail | 8 seconds in the film, about 41 seconds in the calculation. The parts run about 3 to 6.5 times faster. Where the picture changes, about 3 seconds (60 cm of the way) are left out |
 | h_build_dart.mp4 | The dart goes together: 10 seconds. It ends in the first picture of turn_dart | |
 | i_build_launcher.mp4 | The launcher goes together: 12 seconds | |
@@ -61,6 +62,8 @@ The lists in `src/cut15.py`, `src/cut60.py` and `src/loop.py` are already those 
 In the newer versions (names with a 2 or a 3) the line is orange and drawn thicker than it is, so that you can see it against the sky at any distance. The real line is 1 mm thick. The trees, the soil and the wheel tracks are made up.
 
 In g_home3 the way of the dart comes from the calculation of the whole mission, but some things are drawn, not calculated. The last part, from the moment the tail goes up until the dart lies in the rail, is a drawn path in that calculation too: nobody has worked out how the dart swings or bumps there. The launcher stands 13.5 cm higher on the stand-in rover than in the calculation, so the dart hangs that much longer. The furrow and the flying crumbs are made up; how the real soil moves was not calculated.
+
+In e_drills2 the arms and the drills move as in the calculation of the whole mission. The soil is drawn: how high it comes up round the drills, and the few crumbs that jump, are made up.
 
 d_righting shows one calculated landing. In that calculation the dart afterwards tips to one side again and one drill arm has to push it flat; that last bit is not in the film. In the landing used for the other films the dart does not need the leg. Both landings were calculated with a slightly faster shot than our newest numbers.
 

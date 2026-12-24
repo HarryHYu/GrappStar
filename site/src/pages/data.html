@@ -1,0 +1,42 @@
+@title Stuck robots and small anchors
+@desc Two open tables: public reports of robots that got stuck, and small anchors that somebody measured, each line with its source, to sort, filter and download.
+@search Open data for robot teams: a table of public reports of stuck robots with ground, mass, how it ended and what would have helped, and a table of measured small anchors with mass, soil, direction, force and source. Both can be sorted, filtered and downloaded as CSV. It could also be found as a data set, a collection of cases or a reference list.
+@run js/data-page.js
+<section class="band topsoil">
+  <div class="in"><div class="head"><h1>Stuck robots and small anchors</h1>
+    <p class="lead">This is a collection, not a survey: <!--n cases--> public reports of robots that got stuck, and <!--n anchors--> anchors that somebody pulled and measured. It does not show how often anything happens.</p>
+    <p class="lead">We searched the web in English in December 2026, opened every page ourselves and wrote down what it says. What is our own judgement is marked as ours.</p>
+    <p class="lead">You found a mistake, or a case is missing? Tell the person who showed you this page, and give a link to a public source.</p>
+    <p style="margin-top:22px"><a href="#robots">The robots</a> &nbsp; <a href="#anchors">The anchors</a></p></div></div>
+</section>
+
+<section class="band loam ground" id="robots">
+  <div class="in one">
+    <div class="head"><h2>Robots that got stuck</h2>
+      <p class="lead"><!--n lost--> of the <!--n cases--> were never recovered. <span class="js">Press a bar to see only those lines.</span></p></div>
+    <ul class="bars" id="f-ground" aria-label="What the robots were stuck on, number of cases"></ul><noscript><p class="lead">Stuck on: <!--n ground-->.</p></noscript>
+    <div class="tools" hidden><label>Search<input type="search" id="q-stuck" autocomplete="off"></label><label>Stuck on<select id="p-ground" data-by="ground"><option value="">everything</option><option>hard things: rubble, rails, pipes, gratings</option><option>mud or soft wet soil</option><option>loose soil</option><option>snow or ice</option><option>under water in a field or mine</option><option>soft sea floor</option><option>forest plants and logs</option><option>not stated</option></select></label><label>How it ended<select id="p-end" data-by="end"><option value="">all</option><option>people at the machine</option><option>own drive</option><option>another robot</option><option>special equipment or digging</option><option>never, machine lost</option><option>source does not say</option></select></label></div>
+    <p class="count dim" role="status"></p>
+    <!--table stuck_robots-->
+    <p class="small dim" style="max-width:52em">War and reactor accidents are over-counted here, because newspapers write about them. Farms and pipe firms are under-counted. One line can hide many events. <!--n nomass--> reports give no mass. "Likely to have helped" was judged by one reader, once: likely means that the source itself shows it.</p>
+    <p class="get"><a class="btn hot" href="data/stuck_robots.csv" download="stuck_robots.csv">Download the table, CSV</a></p>
+    <details><summary>The same file as text, if the download is blocked</summary><!--file stuck_robots--></details>
+  </div>
+</section>
+
+<section class="band plastic" id="anchors">
+  <div class="in one">
+    <div class="head"><h2>Small anchors, measured</h2>
+      <p class="lead">How much force did it hold, and how heavy is the part in the ground? Every solid mark was measured by others. The hollow ones are our own designs. They are only calculated.</p></div>
+    <p class="marks"><span><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="5.500" fill="currentColor"/></svg>measured, pulled level</span><span><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M8 1L14.500 13H1.500Z" fill="currentColor"/></svg>measured, pulled up</span><span><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="5.500" fill="none" stroke="var(--rope)" stroke-width="2"/></svg>ours, calculated, never tested</span></p>
+    <svg class="draw scatter" id="f-force" role="img" aria-label="Force over own mass for <!--n anchors--> measured anchors and <!--n ours--> designs of ours. A tent stake of 14 g held 243 N in loam, a thrown plough of 250 g held 75 N in dry sand. All numbers are in the table below."></svg>
+    <p class="js" id="f-told" role="status">Touch a mark, or use the arrow keys, to read what it is.</p>
+    <p class="small dim" style="max-width:52em">Both scales go in steps of ten. On the dotted lines an anchor holds 10, 100 and 1000 times its own weight. A line through a mark runs from the lowest to the highest pull. A small arrow means at least: some pulls were stopped while the anchor still held. These tests were done in different ways, in different soils and at different depths, so two marks are not a fair race. The boat anchors of 1990 were tested by the maker of one of them. Tools, motors and launchers are not counted in the mass.</p>
+    <div class="tools" hidden><label>Search<input type="search" id="q-anchors" autocomplete="off"></label><label>Soil<select id="p-soil" data-by="soil"><option value="">every soil</option><option>loam</option><option>sandy soil</option><option>loose dry grains in a tank</option><option>tamped crushed granite</option><option>dry beach sand</option><option>loose Mars soil simulant</option><option>sandy lean clay</option><option>soft mud under water</option><option>sand under water</option><option>sandy sea bed under water</option><option>settled loam</option><option>dry sand</option></select></label><label>Pulled<select id="p-pull" data-by="pull"><option value="">level and up</option><option>level</option><option>up</option></select></label><label>Show<select id="p-state" data-by="state"><option value="">measured and ours</option><option value="measured">only measured</option><option value="calculated">only ours, calculated</option></select></label></div>
+    <p class="count dim" role="status"></p>
+    <!--table small_anchors-->
+    <p class="get"><a class="btn hot" href="data/small_anchors.csv" download="small_anchors.csv">Download the table, CSV</a></p>
+    <details><summary>The same file as text, if the download is blocked</summary><!--file small_anchors--></details>
+    <p class="small dim" style="max-width:52em;margin-top:26px">Each number belongs to the source beside it. We have not chosen a licence for our own words yet. In the files, every column is explained at the top, and what is our judgement says so.</p>
+  </div>
+</section>

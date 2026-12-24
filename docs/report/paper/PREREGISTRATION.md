@@ -1,4 +1,6 @@
-# The plan, fixed before the first pull
+# The plan for the pins, fixed before the first pull
+
+(The cart has its own plan: CART_PAPER_PROTOCOL.md.)
 
 Pattern for a pre registration. **Write it again in your own words** before you date and sign it. Some fairs do not allow a plan written by an AI (VENUES.md).
 

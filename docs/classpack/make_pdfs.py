@@ -11,7 +11,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); IMG = os.path.join(HERE, "img
 MM = 1 / 25.4
 # file, landscape, text size, table size, pages it must have
 PAPERS = [("TRIAL_WITH_FRIENDS", False, 10.4, 9.8, 2), ("TEACHER", False, 10.6, 9.9, 2), ("PUPIL", False, 11.2, 10.8, 2), ("BACKGROUND", False, 11.2, 10.4, 1),
-          ("BOTTLE_METHOD", False, 10.4, 10.0, 1)]
+          ("BOTTLE_METHOD", False, 10.2, 9.8, 1)]
 NAMES = {"stick, 5 cm": "stick", "screw, 5 cm": "screw", "plough, 5 cm": "plough", "stick, 5 cm, leaning": "leaning stick", "short stick, 3 cm": "short stick, 3 cm"}
 
 

@@ -27,7 +27,7 @@
 - **Safety glasses on**, also for everybody who watches. An adult knows what you do.
 - **Nobody else stands in line with the rope**, not in front and not behind. **The plough can jump out of the ground and fly at you:** keep the rope low, your face well above it, the rope at least 2 m long.
 - The stick lets go suddenly: sit down when you pull it. For the plough walk backwards slowly, one foot behind the other, nothing behind you to fall over.
-- Use a strong rope that does not stretch. Never pull with more than 20 kg.
+- Use a strong rope that does not stretch. Never pull with more than 15 kg.
 - Ask at home first: no cable, hose or pipe under that spot. Fill the holes afterwards.
 - Never put the big screw into a cordless drill. It twists the plastic off and can hurt your wrist.
 - The scale: pull slowly, somebody films the display from the side. Read the highest number from the film.
@@ -38,7 +38,7 @@
 
 1. Push or tap the stick in, upright. Lay its ring on the ground round it, hook hole towards you. Stop when the mark is level with the top of the ring. The marks 6, 11 and 16 mean 5, 10 and 15 cm deep.
 2. Hook the scale into the ring. Pull level along the ground until the stick tips over. Write the highest kg.
-3. **It still holds at 20 kg: stop and write "limit".** That counts as 20.
+3. **It still holds at 15 kg: stop and write "limit".** That counts as 15.
 4. 3 pulls for each depth, a new spot each time, half a metre from the last hole.
 
 | Depth | settled soil 1 | 2 | 3 | our guess, kg | dug bed 1 | 2 | 3 | our guess, kg |
@@ -76,7 +76,7 @@
 *Does it dig in, or does it skate on top?* About 1 weekend.
 
 1. Lay it on its flat bottom, point towards you. Rope through the eye, 2 m or longer, scale at the other end. Rope low, hand under your knee.
-2. Pull slowly for 1.2 metres: 60 cm to dig in, 60 cm to hold. Write the highest kg. **Digs in** = the point is under the ground and the kg go up. **Skates** = it slides on top. It holds 20 kg: stop and write "limit".
+2. Pull slowly for 1.2 metres: 60 cm to dig in, 60 cm to hold. Write the highest kg. **Digs in** = the point is under the ground and the kg go up. **Skates** = it slides on top. It holds 15 kg: stop and write "limit".
 3. Now pull straight up. It has to come out. Write that number too.
 4. First find the best angle in the garden, 2 pulls each. 15: ____ ____ kg, 25: ____ ____ kg, 35: ____ ____ kg. Then do all pulls with the best one: ____
 

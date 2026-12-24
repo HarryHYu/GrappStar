@@ -78,4 +78,5 @@ def main():
     json.dump(o, open(f"{HERE}/checks.json", "w"), indent=1)
     for n, q in o["parts"].items(): print(n, q)
     print({k: v for k, v in o.items() if k != "parts"})
-if __name__ == "__main__": main()
+if __name__ == "__main__":
+    main(); sys.path.insert(0, os.path.abspath(os.path.join(HERE, "../..", "faster_print"))); from settings_inside import add; add(f"{HERE}/{FILE}", layer=.12, walls=3, brim=3)      # last: every setting inside the file

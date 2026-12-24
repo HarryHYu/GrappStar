@@ -1,5 +1,5 @@
 // The front page: the mission film, tied to scrolling, and the drawing of the three throws.
-import { $, $$, clamp, smooth, calm } from './site.js';
+import { $, $$, clamp, smooth, calm, thin } from './site.js';
 import { startStage, nameTags } from './stage-loader.js';
 import { throwsChart } from './throws.js';
 import { holds } from './holds.js';
@@ -179,7 +179,9 @@ else {
     update();
     stage.whole.then(() => { whole = true; film.classList.add('whole'); live(); update(); }, flat);
   };
-  if (document.readyState === 'complete') begin(); else addEventListener('load', begin, { once: true });
+  // on a very slow line the pictures of the chapters tell the story, and the 3D film loads when somebody asks for the film
+  if (thin) plays.forEach(p => p.addEventListener('click', () => { if (!stage && !film.classList.contains('loading')) begin(); }));
+  else if (document.readyState === 'complete') begin(); else addEventListener('load', begin, { once: true });
 }
 throwsChart($('.throws'));
 holds($('#holds'), { rival: true });

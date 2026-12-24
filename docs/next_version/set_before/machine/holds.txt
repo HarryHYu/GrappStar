@@ -1,0 +1,46 @@
+1. PUSH.  Level / nose 15 deg uphill / downhill, N at which the rear wheels lift
+  2 kg + 0.45 kg: 9 / 10 / 7 N.  I use two thirds, level: 6 N
+  3 kg + 0.45 kg: 14 / 15 / 11 N.  I use two thirds, level: 9 N
+  5 kg + 0.45 kg: 22 / 24 / 19 N.  I use two thirds, level: 15 N
+2. TURNING.  The motor's reaction wants to turn the rover on the spot.  Rear wheels nearly off the ground, front wheels hold with friction 0.4
+  2 kg: the wheels hold 0.96 N m at the least, the motor gives 0.13 at the stop, 0.36 at stall.  Factor 2.7 at stall
+  3 kg: the wheels hold 1.62 N m at the least, the motor gives 0.13 at the stop, 0.36 at stall.  Factor 4.5 at stall
+  5 kg: the wheels hold 3.21 N m at the least, the motor gives 0.13 at the stop, 0.36 at stall.  Factor 8.9 at stall
+3. THE FEED TAKES FROM THE MOTOR, N m at 5 / 10 / 15 N of push
+  thread radius 11.4 mm, friction 0.2: 0.023 / 0.047 / 0.070
+  thread radius 11.4 mm, friction 0.35: 0.037 / 0.073 / 0.110
+
+PULLED ABOVE THE GROUND: share of the hold left when it stops at 100 / 80 / 60 / 40 mm: 92 % / 67 % / 46 % / 28 %
+
+4. DOES IT GET IN AND HOLD?  180 cases each (60 soils, three ways of counting), feed by thread, stop at 0.13 N m, two thirds of the push
+  middle depth (worst / best way of counting), share all the way in, rover lifts first, motor stands first | middle hold at that depth, line at the neck, N | share of cases that hold the level need x 1.5, wheel share 0.3 and 0.5
+  settled garden soil  short point, 2 kg:  37 mm ( 25 /  96), in  31 %, lifts  56 %, motor  15 % |    9 N | 0.3:  46 %, 0.5:  44 %
+  settled garden soil  short point, 3 kg:  71 mm ( 32 / 100), in  39 %, lifts  46 %, motor  17 % |   55 N | 0.3:  61 %, 0.5:  54 %
+  settled garden soil  short point, 5 kg:  83 mm ( 44 / 100), in  44 %, lifts  27 %, motor  31 % |   72 N | 0.3:  74 %, 0.5:  64 %
+  settled garden soil  long  point, 2 kg:  64 mm ( 34 / 100), in  36 %, lifts  53 %, motor  12 % |   41 N | 0.3:  66 %, 0.5:  60 %
+  settled garden soil  long  point, 3 kg:  90 mm ( 46 / 100), in  46 %, lifts  38 %, motor  17 % |   80 N | 0.3:  77 %, 0.5:  70 %
+  settled garden soil  long  point, 5 kg:  98 mm ( 62 / 100), in  51 %, lifts  17 %, motor  34 % |   83 N | 0.3:  85 %, 0.5:  78 %
+  dug bed              short point, 2 kg: 100 mm ( 46 / 100), in  75 %, lifts  25 %, motor   0 % |   29 N | 0.3:  77 %, 0.5:  69 %
+  dug bed              short point, 3 kg: 100 mm (100 / 100), in  87 %, lifts  13 %, motor   0 % |   32 N | 0.3:  84 %, 0.5:  69 %
+  dug bed              short point, 5 kg: 100 mm (100 / 100), in  95 %, lifts   4 %, motor   1 % |   35 N | 0.3:  81 %, 0.5:  47 %
+  dug bed              long  point, 2 kg: 100 mm ( 67 / 100), in  78 %, lifts  22 %, motor   0 % |   30 N | 0.3:  84 %, 0.5:  76 %
+  dug bed              long  point, 3 kg: 100 mm (100 / 100), in  89 %, lifts  11 %, motor   0 % |   33 N | 0.3:  88 %, 0.5:  72 %
+  dug bed              long  point, 5 kg: 100 mm (100 / 100), in  96 %, lifts   3 %, motor   1 % |   35 N | 0.3:  82 %, 0.5:  47 %
+  damp sand            short point, 2 kg: 100 mm (100 / 100), in  92 %, lifts   9 %, motor   0 % |   44 N | 0.3:  96 %, 0.5:  92 %
+  damp sand            short point, 3 kg: 100 mm (100 / 100), in  94 %, lifts   5 %, motor   1 % |   45 N | 0.3:  94 %, 0.5:  83 %
+  damp sand            short point, 5 kg: 100 mm (100 / 100), in  96 %, lifts   3 %, motor   1 % |   45 N | 0.3:  88 %, 0.5:  54 %
+  damp sand            long  point, 2 kg: 100 mm (100 / 100), in  94 %, lifts   6 %, motor   0 % |   45 N | 0.3:  98 %, 0.5:  93 %
+  damp sand            long  point, 3 kg: 100 mm (100 / 100), in  96 %, lifts   4 %, motor   0 % |   45 N | 0.3:  95 %, 0.5:  84 %
+  damp sand            long  point, 5 kg: 100 mm (100 / 100), in  98 %, lifts   2 %, motor   0 % |   47 N | 0.3:  89 %, 0.5:  54 %
+  lawn                 short point, 2 kg:  26 mm ( 20 /  57), in   7 %, lifts  66 %, motor  27 % |    7 N | 0.3:  43 %, 0.5:  37 %
+  lawn                 short point, 3 kg:  49 mm ( 26 /  78), in  13 %, lifts  49 %, motor  38 % |   52 N | 0.3:  58 %, 0.5:  52 %
+  lawn                 short point, 5 kg:  57 mm ( 36 /  80), in  13 %, lifts  31 %, motor  56 % |   70 N | 0.3:  69 %, 0.5:  55 %
+  lawn                 long  point, 2 kg:  45 mm ( 28 /  76), in  14 %, lifts  57 %, motor  31 % |   32 N | 0.3:  61 %, 0.5:  57 %
+  lawn                 long  point, 3 kg:  66 mm ( 39 /  87), in  18 %, lifts  41 %, motor  43 % |   99 N | 0.3:  80 %, 0.5:  71 %
+  lawn                 long  point, 5 kg:  69 mm ( 52 /  90), in  19 %, lifts  17 %, motor  66 % |  106 N | 0.3:  89 %, 0.5:  80 %
+  dry sand             short point, 2 kg: 100 mm (100 / 100), in  78 %, lifts  24 %, motor   0 % |    5 N | 0.3:   0 %, 0.5:   0 %
+  dry sand             short point, 3 kg: 100 mm (100 / 100), in  88 %, lifts  13 %, motor   0 % |    5 N | 0.3:   0 %, 0.5:   0 %
+  dry sand             short point, 5 kg: 100 mm (100 / 100), in  93 %, lifts   7 %, motor   0 % |    6 N | 0.3:   0 %, 0.5:   0 %
+  dry sand             long  point, 2 kg: 100 mm (100 / 100), in  82 %, lifts  19 %, motor   0 % |    5 N | 0.3:   0 %, 0.5:   0 %
+  dry sand             long  point, 3 kg: 100 mm (100 / 100), in  92 %, lifts   9 %, motor   0 % |    5 N | 0.3:   0 %, 0.5:   0 %
+  dry sand             long  point, 5 kg: 100 mm (100 / 100), in  94 %, lifts   6 %, motor   0 % |    6 N | 0.3:   0 %, 0.5:   0 %

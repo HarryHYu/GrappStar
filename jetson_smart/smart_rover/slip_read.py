@@ -1,0 +1,98 @@
+"""Reads the table of the sheet SLIP_EVENING and says what came out.   python3 -m smart_rover slip --read [FILE]
+
+Needs only Python itself: check(rows), words(rows) = (the one sentence, more sentences), guesses(rows) = {id: (value, tries)}. The rules stood here on 24 December 2026, before the first run.
+A column ruler_cm may be typed in from the paper: how far the cart came by the ruler."""
+import csv
+import glob
+import os
+import statistics as st
+
+NEED, STUCK = 3, 70
+
+
+class Bad(Exception):
+    """one sentence that says what is wrong with the table"""
+
+
+def check(rows):
+    if not rows or not {"round", "wheel_cm", "came_cm", "slip_percent", "counts"} <= set(rows[0]):
+        raise Bad("This is not a table of the slip evening: the columns round, wheel_cm, came_cm, slip_percent and counts are missing.")
+    out = []
+    for i, r in enumerate(rows, 1):
+        if (r["counts"] or "yes").strip().lower() == "no" or not (r["came_cm"] or "").strip():
+            continue
+        try:
+            q = dict(round=r["round"].strip(), wheel=float(r["wheel_cm"]), cm=float(r["came_cm"]), slip=float(r["slip_percent"]), stuck=bool((r.get("first_stuck_turn") or "").strip()), ruler=float(r["ruler_cm"]) if r.get("ruler_cm") else None)
+        except ValueError:
+            raise Bad("Run %d: a number is no number. Look at the paper again." % i)
+        if q["round"] not in ("1", "2", "3", "4"):
+            raise Bad("Run %d: round %s does not exist. There are 1 to 4." % (i, q["round"]))
+        if q["wheel"] <= 0 or not -200 <= q["slip"] <= 300:
+            raise Bad("Run %d: a slip of %g percent cannot be. Look at the paper again." % (i, q["slip"]))
+        out.append(q)
+    return out
+
+
+def of(rows, k):
+    return [q for q in rows if q["round"] == k]
+
+
+def words(rows):
+    a, b, c = (of(rows, k) for k in "123")
+    if len(a) < NEED or len(b) < NEED:
+        one = "Not finished: %d of 3 free runs and %d of 3 against the stop." % (min(3, len(a)), min(3, len(b)))
+    else:
+        one = ("The wheel turned and the cart was held: the program said STUCK in %d of %d runs. With a free way it said STUCK in %d of %d, and saw %.0f %% slip in the middle."
+               % (sum(q["stuck"] for q in b), len(b), sum(q["stuck"] for q in a), len(a), st.median([q["slip"] for q in a])))
+    more = []
+    if c:
+        more.append("Stopped on the way: STUCK in %d of %d runs, the cart came %s cm by camera." % (sum(q["stuck"] for q in c), len(c), ", ".join("%.0f" % q["cm"] for q in c)))
+    d = [abs(q["cm"] - q["ruler"]) for q in a + c if q["ruler"] is not None]
+    more.append("Camera and ruler differ by at most %.1f cm in %d runs." % (max(d), len(d)) if d else "The numbers of the ruler stand only on the paper: send a photo.")
+    more.append("Here the program was told how far the wheel turned, on a flat table in good light. This does not say that it saves a rover.")
+    return one, more
+
+
+def guesses(rows):
+    o, (a, b, c) = {}, (of(rows, k) for k in "123")
+    if len(a) >= NEED:
+        o["SLIP-free"] = (round(st.median([q["slip"] for q in a]), 1), len(a))
+    if len(b) >= NEED:
+        o["SLIP-held"] = (sum(q["stuck"] for q in b[:3]), 3)
+    d = [abs(q["cm"] - q["ruler"]) for q in a + c if q["ruler"] is not None]
+    if len(d) >= 6:
+        o["SLIP-ruler"] = (round(max(d), 1), len(d))
+    return o
+
+
+def newest(folder="~/eye_test"):
+    f = sorted(glob.glob(os.path.join(os.path.expanduser(folder), "slip_????-??-??_*.csv")))
+    return [x for x in f if os.path.basename(x)[:15] == os.path.basename(f[-1])[:15]]
+
+
+def main(files):
+    files, rows = files or newest(), []
+    if not files:
+        print("There is no table yet in the folder eye_test. First the runs.")
+        return 2
+    try:
+        for fn in files:
+            with open(fn, encoding="utf-8-sig", newline="") as f:
+                rows += check(list(csv.DictReader(x for x in f if x.strip() and not x.startswith("#"))))
+        one, more = words(rows)
+    except (Bad, OSError, KeyError, UnicodeDecodeError) as e:
+        print(e if isinstance(e, Bad) else "I can't read %s. Look at its name." % fn)
+        return 2
+    print(one)
+    for s in more:
+        print("- " + s)
+    if guesses(rows):
+        print("\nFor docs/report/predictions/measured.csv:")
+        for k, (v, n) in guesses(rows).items():
+            print("%s,%g,%d,SLIP_EVENING" % (k, v, n))
+    return 0
+
+
+if __name__ == "__main__":
+    import sys
+    sys.exit(main(sys.argv[1:]))

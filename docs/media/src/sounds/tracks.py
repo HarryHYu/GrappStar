@@ -18,7 +18,7 @@ from .lib import SR, add, body, click, coil, conv, creak, db, env, hp, hump, kno
 TAIL = 1.0
 WORM = 50                      # teeth of the white wheel: not measured yet, wheels of this size (55 mm) have 40 to 60
 RATIO, POLES, PINION = 150.0, 6, 10          # gear motor of a drill, 12 V, 100 turns a minute: 1:150 on a 15000 motor (common; not measured), pushes for each turn, teeth of its first gear
-OUT = ("a_draw", "b_shot", "c_flight", "d_righting", "e_drills", "f_pull", "g_home", "o_scoop_cut", "p_drill_cut", "r_two_grounds", "s_lay_scoop")
+OUT = ("a_draw", "b_shot", "c_flight", "d_righting", "e_drills", "f_pull", "g_home", "o_scoop_cut", "p_drill_cut", "r_two_grounds", "s_lay_scoop", "u_turned_pull")
 _NOW = {}                      # first version of a film -> the version that is being made (f_pull -> f_pull2)
 BEST = dict(a_draw="c", b_shot="c", e_drills="b")                                      # the variant that is used; sound.py compare shows all three
 
@@ -306,6 +306,21 @@ def s_lay_scoop(kind=None):
     D.log = [(T0, "set down"), (T1, "leans back"), (T2, "down again"), (T3, "cord tight"), (T4, "sand holds")]; return D
 
 
+def u_turned_pull(kind=None):
+    """the two pins come out of the plastic; the cord gets tight; four seconds long the sticks go round: wood and twine creak, sand rubs and runs under the wheels, a little water moves in the bottles; then it stands still"""
+    D = Desk("u_turned_pull"); n, t, r = D.n, D.t, D.r; d = np.load(os.path.join(C.SRC, "data", "turn_film.npz")); T = {k: float(v) for k, v in zip(d["names"], d["times"])}; u = np.interp(t, np.arange(len(d["turn"])) / C.FPS, d["turn"]); v = np.abs(speed(u, 0.05)); v = v / v.max(); T0, T1, T2, T3 = T["pin1"] + 0.28, T["pin2"] + 0.28, T["tight"], T["stop"] - 0.02
+    B = unit(mix((unit(body(*plate(0.176, 0.232, 0.004, "PLA", 20, r, 0.10))), 1.0), (unit(body(*plate(0.03, 0.009, 0.008, "PLA", 10, r, 0.09))), 0.6))); W = unit(body(*plate(0.32, 0.010, 0.010, "PLA", 12, r, 0.12))); near = np.interp(t, [T["near"] - 0.02, T["near"] + 0.02], [0.6, 1.0]); quiet = 1 - 0.7 * sum(np.exp(-((t - b - 0.02) / 0.10) ** 2) for b in (T0, T1, T2, T3))
+    for b, a in ((T["pin1"] + 0.05, T0), (T["pin2"] + 0.05, T1)): D.run(lp(hp(r.standard_normal(n), 900), 5200) * smooth(np.interp(t, [b, b + 0.06, a - 0.02, a], [0, 1, 0.8, 0]), 0.01), -37, 0.1); D.put(a, knock(0.0006, B, r, 0.35), -12, 0.1); D.put(a + 0.03, knock(0.0004, B, r, 0.5), -21, 0.1)          # it rubs in its hole and comes free
+    D.run(lp(hp(r.standard_normal(n), 1200), 5200) * smooth(np.interp(t, [T2 - 0.45, T2 - 0.06, T2 + 0.02], [0, 1, 0]), 0.02), -38, 0.3); D.put(T2, knock(0.0009, B, r, 0.3), -14, 0.1)
+    D.run2((quiet * near)[:, None] * soil(smooth(520 * v * np.exp(0.40 * slow(n, 0.09, r) + 0.30 * slow(n, 0.3, r)), 0.01), r, 0.08, 0.0, 0.30, 1.2, 0.9, 0.55), -21); D.run(D.noise(lambda f, q: hump(f, 2400.0, 9, 8)) * smooth(v * near, 0.03) * quiet, -30)          # dry sand under four wheels
+    b = T["go"] + 0.35
+    while b < T3 - 0.2: D.put(b, creak(r.uniform(0.07, 0.16), r, r.uniform(45, 80), r.uniform(60, 110), W), r.uniform(-30, -24), r.uniform(-0.25, 0.25)); b += r.uniform(0.35, 0.75)          # wood in its twine
+    b = T["go"] + 0.5
+    while b < T3 + 0.7: D.put(b, thump(r.uniform(190, 330), r.uniform(0.05, 0.10), r, 0.4), r.uniform(-36, -30), r.uniform(-0.2, 0.2)); b += r.uniform(0.25, 0.6)                                    # water in the bottles
+    D.put(T3, thump(100, 0.14, r, 0.5), -15); D.put(T3, knock(0.0010, B, r, 0.3), -14); put_soil(D, T3, soil(np.interp(np.arange(int(0.8 * SR)) / SR, [0, 0.03, 0.3, 0.8], [200, 100, 14, 2]), r, 0.05, 0.1, 0.3, 1.2, 0.3, 0.2), -26)
+    D.log = [(T0, "pin out"), (T1, "second pin out"), (T2, "cord tight"), (T3, "sand holds")]; return D
+
+
 def p_drill_cut(kind=None):
     """as e_drills: motors, thread, soil and the stop; then the line comes up off the ground and gets tight, and the soil takes the load"""
     D = Desk("p_drill_cut"); F, n, t, r = D.F, D.n, D.t, D.r; c = F.m.dart(F.e["anchored"]) @ [75, 0, 0, 1]; F.o = (c[0] - 25.0, c[1], C.GZ); into = drills(D, "b"); pod = F.J("dart_pod_L", t); vp = np.abs(speed(pod, 0.03)); H = hull(); arm_motor(D, 95.0 * smooth(np.clip(vp / 6.0, 0, 1.6) ** 0.5 * (vp > 0.8), 0.04), -33); T0, T1 = F.env["TIGHT"]
@@ -446,13 +461,13 @@ def i_build_launcher(kind=None): return building("i_build_launcher")
 def turn_dart(kind=None): return Desk("turn_dart")
 def turn_launcher(kind=None): return Desk("turn_launcher")
 FILMS = {f.__name__: f for f in (turn_dart, turn_launcher, a_draw, b_shot, c_flight, d_righting, e_drills, f_pull, g_home, h_build_dart, i_build_launcher, j_gears, k_glass, m_glass_launcher)}
-LATER = {f.__name__: f for f in (d_righting2, g_home3, o_scoop_cut, p_drill_cut, r_two_grounds, s_lay_scoop)}          # later versions of a film that show something else, so they have sounds of their own; all others are made like the first version
+LATER = {f.__name__: f for f in (d_righting2, g_home3, o_scoop_cut, p_drill_cut, r_two_grounds, s_lay_scoop, u_turned_pull)}          # later versions of a film that show something else, so they have sounds of their own; all others are made like the first version
 
 
 # ------------------------------------------------------------------------------------------------ the finished track of one film
 AIR, ROOM, TURN = -47.0, -58.0, -46.0          # wind and room under the sounds, and the room alone in the two films that run in a circle, dB
-LUFS = dict(a_draw=-18, b_shot=-19, c_flight=-21, d_righting=-22, e_drills=-19, f_pull=-20, g_home=-20, h_build_dart=-23, i_build_launcher=-22, j_gears=-20, k_glass=-25, m_glass_launcher=-23, o_scoop_cut=-21, p_drill_cut=-19, r_two_grounds=-21, s_lay_scoop=-21)
-START = dict(a_draw=3.0, b_shot=14.0, c_flight=23.0, d_righting=31.0, e_drills=42.0, f_pull=52.0, g_home=62.0, o_scoop_cut=70.0, p_drill_cut=42.0, r_two_grounds=31.0, s_lay_scoop=14.0)          # which piece of the one bed of air a film takes
+LUFS = dict(a_draw=-18, b_shot=-19, c_flight=-21, d_righting=-22, e_drills=-19, f_pull=-20, g_home=-20, h_build_dart=-23, i_build_launcher=-22, j_gears=-20, k_glass=-25, m_glass_launcher=-23, o_scoop_cut=-21, p_drill_cut=-19, r_two_grounds=-21, s_lay_scoop=-21, u_turned_pull=-21)
+START = dict(a_draw=3.0, b_shot=14.0, c_flight=23.0, d_righting=31.0, e_drills=42.0, f_pull=52.0, g_home=62.0, o_scoop_cut=70.0, p_drill_cut=42.0, r_two_grounds=31.0, s_lay_scoop=14.0, u_turned_pull=23.0)          # which piece of the one bed of air a film takes
 CIRCLE = ("m_glass_launcher",)          # films with sounds that run in a circle
 _AIR = {}
 

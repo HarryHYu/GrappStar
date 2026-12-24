@@ -211,3 +211,7 @@ def scene(tall, cam_key, OPT):
         else: v = (s - T["d"]) / (T["end"] - T["d"]); pos, tgt, lens = ((-0.44 + 0.03 * v, -0.62, 0.30), (0.03, -0.04, 0.10), 42) if not tall else ((-0.50 + 0.03 * v, -0.66, 0.46), (0.04, -0.03, 0.15), 38)
         cam_key(cam, k("cam", pos), k("tgt", tgt), float(OPT.get("lens", lens)), k("focus", (tgt[0], -0.10, 0.08)))
     return fr
+
+
+if __name__ == "__main__":                                         # python turnedpull.py: writes the times and the turn for the sound (sounds/tracks.py), after every change of T or turn()
+    np.savez_compressed(os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "turn_film.npz"), names=np.array(list(T)), times=np.array(list(T.values())), turn=np.array([turn(i / FPS) for i in range(int(T["end"] * FPS) + 1)], np.float32))

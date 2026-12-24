@@ -1,0 +1,133 @@
+{
+ "files": {
+  "kedge/pack_v37/3_dart_test_build_PLA.3mf": {
+   "sha256": "ef709677dd566c6c17b0e44b58ac8ba35a7061e5079db4f0b9e8b302542ebda0",
+   "support_g": 7.5,
+   "pieces": [
+    "cap_L",
+    "cap_R",
+    "cover_belly",
+    "cover_top",
+    "drill_leg_L",
+    "drill_leg_L_auger",
+    "drill_leg_R",
+    "drill_leg_R_auger",
+    "frame",
+    "hatch",
+    "leg_carrier",
+    "righting_leg"
+   ]
+  },
+  "kedge/pack_v39/3_dart_test_build_PLA.3mf": {
+   "sha256": "af554e81e5ec330087468c28ef0807d46952f01a461829358328a396bf5a48cc",
+   "support_g": 6.2,
+   "pieces": [
+    "cap_L",
+    "cap_R",
+    "cover_belly",
+    "cover_top",
+    "drill_leg_L",
+    "drill_leg_L_auger",
+    "drill_leg_R",
+    "drill_leg_R_auger",
+    "frame",
+    "hatch",
+    "leg_carrier",
+    "righting_leg"
+   ]
+  },
+  "kedge/pack_v39/1_dart_fit_test_PLA.3mf": {
+   "sha256": "6dbb7cd95b6821bdbb8579e2b4c5432b6cb6b839f7fbe5ec05abb76a9cd92202",
+   "support_g": 1.9,
+   "pieces": [
+    "coupon_G_ring_2",
+    "coupon_G_stub_1",
+    "coupon_G_stub_2",
+    "coupon_bar_A_B_C",
+    "coupon_bar_D_can_tube",
+    "coupon_bar_M_socket"
+   ]
+  },
+  "kedge/pack_v39/WAIT_for_the_five_sizes/ready/round11_drills_PLA_only_for_dry_tries.3mf": {
+   "sha256": "60098489d6a71458b102b0df5f0bf948082833f048d37dc24c83dca46857eb54",
+   "support_g": 0.1,
+   "pieces": [
+    "drill_leg_L_auger",
+    "drill_leg_R_auger"
+   ]
+  },
+  "kedge/pack_v39/WAIT_for_the_five_sizes/ready/round11_drills_PPA-CF.3mf": {
+   "sha256": "3d649a0128fa0c9f459e3ee5dfb297f3191400fffcd150e362704127189d3690",
+   "support_g": 0.1,
+   "pieces": [
+    "drill_leg_L_auger",
+    "drill_leg_R_auger"
+   ]
+  },
+  "kedge/pack_v39/WAIT_for_the_five_sizes/ready/round11_strong_black_parts_PPA-CF.3mf": {
+   "sha256": "9ed6f894a03c3a8de7fefb4fae951175bf29e177a7efe25aa83718ce5e2ec5ac",
+   "support_g": 5.9,
+   "pieces": [
+    "cap_L",
+    "cap_R",
+    "drill_leg_L",
+    "drill_leg_R",
+    "frame",
+    "leg_carrier",
+    "righting_leg"
+   ]
+  },
+  "kedge/pack_v39/WAIT_for_the_five_sizes/ready/round11_covers_PETG.3mf": {
+   "sha256": "7bebc93fba356e3da14a7766f5b0c7a9a44e3796d0a27b9a123434c9e6ea76f2",
+   "support_g": 0.2,
+   "pieces": [
+    "cover_belly",
+    "cover_top",
+    "hatch"
+   ]
+  }
+ },
+ "numbers": {
+  "drill_leg_L_auger": {
+   "thin": 0.6,
+   "support_g": 0.62
+  },
+  "righting_leg": {
+   "thin": 1.2,
+   "support_g": 0.22,
+   "neck": 3.2,
+   "N": "0.9 kg"
+  },
+  "frame": {
+   "thin": 0.6,
+   "support_g": 5.33,
+   "tab": 1.2,
+   "tab_N": 11.3,
+   "deep": 38
+  },
+  "cover_belly": {
+   "thin": 0.7,
+   "support_g": 0.08
+  },
+  "cover_top": {
+   "thin": 0.7,
+   "support_g": 0.04
+  },
+  "hatch": {
+   "thin": 0.9,
+   "support_g": 0.05
+  },
+  "drill_leg_L": {
+   "thin": 1.4,
+   "support_g": 0.37
+  },
+  "leg_carrier": {
+   "thin": 1.0,
+   "support_g": 0.02
+  },
+  "cap_L": {
+   "thin": 1.4,
+   "support_g": 0.02
+  }
+ }
+}

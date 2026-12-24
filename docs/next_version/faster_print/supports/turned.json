@@ -1,0 +1,344 @@
+{
+ "frame": {
+  "as now": {
+   "support_g": 5.12,
+   "support_up_to_mm": 39.8,
+   "minutes": 170,
+   "high_mm": 41.6
+  },
+  "upside down": {
+   "support_g": 12.2,
+   "support_up_to_mm": 40.2,
+   "minutes": 203,
+   "high_mm": 41.6
+  },
+  "on its back": {
+   "support_g": 24.06,
+   "support_up_to_mm": 42.6,
+   "minutes": 264,
+   "high_mm": 52.6
+  },
+  "on its front": {
+   "support_g": 24.47,
+   "support_up_to_mm": 42.6,
+   "minutes": 267,
+   "high_mm": 52.6
+  },
+  "left end down": {
+   "support_g": 22.58,
+   "support_up_to_mm": 137.2,
+   "minutes": 236,
+   "high_mm": 141.0
+  },
+  "right end down": {
+   "support_g": 24.94,
+   "support_up_to_mm": 136.2,
+   "minutes": 241,
+   "high_mm": 141.0
+  }
+ },
+ "righting_leg": {
+  "as now": {
+   "support_g": 0.24,
+   "support_up_to_mm": 2.8,
+   "minutes": 26,
+   "high_mm": 12.1
+  },
+  "upside down": {
+   "support_g": 3.01,
+   "support_up_to_mm": 10.6,
+   "minutes": 38,
+   "high_mm": 12.1
+  },
+  "on its back": {
+   "support_g": 3.48,
+   "support_up_to_mm": 25.8,
+   "minutes": 47,
+   "high_mm": 36.4
+  },
+  "on its front": {
+   "support_g": 3.48,
+   "support_up_to_mm": 26.0,
+   "minutes": 47,
+   "high_mm": 36.4
+  },
+  "left end down": {
+   "support_g": 5.45,
+   "support_up_to_mm": 126.0,
+   "minutes": 77,
+   "high_mm": 130.5
+  },
+  "right end down": {
+   "support_g": 5.1,
+   "support_up_to_mm": 127.8,
+   "minutes": 87,
+   "high_mm": 130.5
+  }
+ },
+ "cover_top": {
+  "as now": {
+   "support_g": 0.04,
+   "support_up_to_mm": 3.8,
+   "minutes": 68,
+   "high_mm": 93.9
+  },
+  "upside down": {
+   "support_g": 2.34,
+   "support_up_to_mm": 92.4,
+   "minutes": 72,
+   "high_mm": 93.9
+  },
+  "on its back": {
+   "support_g": 3.57,
+   "support_up_to_mm": 20.6,
+   "minutes": 46,
+   "high_mm": 26.0
+  },
+  "on its front": {
+   "support_g": 3.42,
+   "support_up_to_mm": 20.6,
+   "minutes": 46,
+   "high_mm": 26.0
+  },
+  "left end down": {
+   "support_g": 2.89,
+   "support_up_to_mm": 6.8,
+   "minutes": 46,
+   "high_mm": 8.5
+  },
+  "right end down": {
+   "support_g": 2.08,
+   "support_up_to_mm": 5.2,
+   "minutes": 40,
+   "high_mm": 8.5
+  }
+ },
+ "cover_belly": {
+  "as now": {
+   "support_g": 0.08,
+   "support_up_to_mm": 7.2,
+   "minutes": 82,
+   "high_mm": 135.7
+  },
+  "upside down": {
+   "support_g": 0.03,
+   "support_up_to_mm": 1.6,
+   "minutes": 84,
+   "high_mm": 135.7
+  },
+  "on its back": {
+   "support_g": 2.86,
+   "support_up_to_mm": 21.2,
+   "minutes": 41,
+   "high_mm": 26.0
+  },
+  "on its front": {
+   "support_g": 2.73,
+   "support_up_to_mm": 21.2,
+   "minutes": 40,
+   "high_mm": 26.0
+  },
+  "left end down": {
+   "support_g": 2.11,
+   "support_up_to_mm": 3.0,
+   "minutes": 44,
+   "high_mm": 8.0
+  },
+  "right end down": {
+   "support_g": 5.21,
+   "support_up_to_mm": 6.6,
+   "minutes": 63,
+   "high_mm": 8.0
+  }
+ },
+ "hatch": {
+  "as now": {
+   "support_g": 0.05,
+   "support_up_to_mm": 1.0,
+   "minutes": 9,
+   "high_mm": 2.4
+  },
+  "upside down": {
+   "support_g": 0.18,
+   "support_up_to_mm": 1.2,
+   "minutes": 9,
+   "high_mm": 2.4
+  },
+  "on its back": {
+   "support_g": 0.15,
+   "support_up_to_mm": 16.2,
+   "minutes": 13,
+   "high_mm": 21.9
+  },
+  "on its front": {
+   "support_g": 0.13,
+   "support_up_to_mm": 16.2,
+   "minutes": 13,
+   "high_mm": 21.9
+  },
+  "left end down": {
+   "support_g": 0.11,
+   "support_up_to_mm": 6.8,
+   "minutes": 13,
+   "high_mm": 24.6
+  },
+  "right end down": {
+   "support_g": 0.25,
+   "support_up_to_mm": 9.2,
+   "minutes": 14,
+   "high_mm": 24.6
+  }
+ },
+ "leg_carrier": {
+  "as now": {
+   "support_g": 0.02,
+   "support_up_to_mm": 1.6,
+   "minutes": 25,
+   "high_mm": 26.5
+  },
+  "upside down": {
+   "support_g": 0.51,
+   "support_up_to_mm": 25.2,
+   "minutes": 27,
+   "high_mm": 26.5
+  },
+  "on its back": {
+   "support_g": 0.83,
+   "support_up_to_mm": 12.6,
+   "minutes": 20,
+   "high_mm": 15.0
+  },
+  "on its front": {
+   "support_g": 0.83,
+   "support_up_to_mm": 12.6,
+   "minutes": 20,
+   "high_mm": 15.0
+  },
+  "left end down": {
+   "support_g": 0.44,
+   "support_up_to_mm": 6.0,
+   "minutes": 21,
+   "high_mm": 19.2
+  },
+  "right end down": {
+   "support_g": 0.0,
+   "support_up_to_mm": 0.0,
+   "minutes": 18,
+   "high_mm": 19.2
+  }
+ },
+ "cap_L": {
+  "as now": {
+   "support_g": 0.02,
+   "support_up_to_mm": 1.0,
+   "minutes": 14,
+   "high_mm": 17.2
+  },
+  "upside down": {
+   "support_g": 0.81,
+   "support_up_to_mm": 15.8,
+   "minutes": 19,
+   "high_mm": 17.3
+  },
+  "on its back": {
+   "support_g": 0.31,
+   "support_up_to_mm": 7.6,
+   "minutes": 17,
+   "high_mm": 14.8
+  },
+  "on its front": {
+   "support_g": 0.2,
+   "support_up_to_mm": 3.0,
+   "minutes": 16,
+   "high_mm": 14.8
+  },
+  "left end down": {
+   "support_g": 0.1,
+   "support_up_to_mm": 3.0,
+   "minutes": 17,
+   "high_mm": 26.8
+  },
+  "right end down": {
+   "support_g": 0.52,
+   "support_up_to_mm": 19.6,
+   "minutes": 20,
+   "high_mm": 26.8
+  }
+ },
+ "drill_leg_L": {
+  "as now": {
+   "support_g": 0.31,
+   "support_up_to_mm": 15.6,
+   "minutes": 24,
+   "high_mm": 18.9
+  },
+  "upside down": {
+   "support_g": 0.77,
+   "support_up_to_mm": 15.2,
+   "minutes": 26,
+   "high_mm": 18.9
+  },
+  "on its back": {
+   "support_g": 0.82,
+   "support_up_to_mm": 15.4,
+   "minutes": 29,
+   "high_mm": 27.2
+  },
+  "on its front": {
+   "support_g": 1.06,
+   "support_up_to_mm": 23.8,
+   "minutes": 30,
+   "high_mm": 27.2
+  },
+  "left end down": {
+   "support_g": 1.13,
+   "support_up_to_mm": 19.0,
+   "minutes": 36,
+   "high_mm": 34.0
+  },
+  "right end down": {
+   "support_g": 1.25,
+   "support_up_to_mm": 30.6,
+   "minutes": 36,
+   "high_mm": 34.0
+  }
+ },
+ "drill_leg_L_auger": {
+  "as now": {
+   "support_g": 0.01,
+   "support_up_to_mm": 2.4,
+   "minutes": 66,
+   "high_mm": 97.9
+  },
+  "upside down": {
+   "support_g": 2.45,
+   "support_up_to_mm": 96.6,
+   "minutes": 75,
+   "high_mm": 97.9
+  },
+  "on its back": {
+   "support_g": 1.28,
+   "support_up_to_mm": 17.2,
+   "minutes": 37,
+   "high_mm": 18.7
+  },
+  "on its front": {
+   "support_g": 1.21,
+   "support_up_to_mm": 17.2,
+   "minutes": 36,
+   "high_mm": 18.7
+  },
+  "left end down": {
+   "support_g": 1.26,
+   "support_up_to_mm": 17.2,
+   "minutes": 37,
+   "high_mm": 18.7
+  },
+  "right end down": {
+   "support_g": 1.26,
+   "support_up_to_mm": 17.2,
+   "minutes": 37,
+   "high_mm": 18.7
+  }
+ }
+}

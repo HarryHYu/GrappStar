@@ -12,8 +12,8 @@ FR = os.environ.get("GS_FRAMES") or os.path.join(os.path.expanduser("~"), "gs_re
 FPS = 24
 FILMS = {}
 heaps = []                                                    # where the ground itself changes
-EV = dict(turn_dart=0.0, turn_launcher=0.0, a_draw=0.5, b_shot=0.5, c_flight=0.6, b_shot2=0.5, c_flight2=0.6, j_gears=0.9, k_glass=0.0, m_glass_launcher=0.2, g_home3=0.9)
-POSTER = dict(turn_dart=0, turn_launcher=0, a_draw=150, b_shot=100, c_flight=60, d_righting=120, e_drills=150, f_pull=120, g_home=60, h_build_dart=165, i_build_launcher=280, j_gears=96, k_glass=70, m_glass_launcher=72, f_pull2=110, g_home2=120, g_home3=88, b_shot2=100, c_flight2=60, h_build_dart2=165, i_build_launcher2=280)                                                   # which frame is shown before the film runs (else the middle one)
+EV = dict(turn_dart=0.0, turn_launcher=0.0, a_draw=0.5, b_shot=0.5, c_flight=0.6, b_shot2=0.5, c_flight2=0.6, j_gears=0.9, k_glass=0.0, m_glass_launcher=0.2, g_home3=0.9, e_drills2=0.9, d_righting2=0.9, a_draw2=0.5, o_scoop_cut=0.4)
+POSTER = dict(turn_dart=0, turn_launcher=0, a_draw=150, b_shot=100, c_flight=60, d_righting=120, e_drills=150, f_pull=120, g_home=60, h_build_dart=165, i_build_launcher=280, j_gears=96, k_glass=70, m_glass_launcher=72, f_pull2=110, g_home2=120, g_home3=88, e_drills2=110, d_righting2=96, a_draw2=120, b_shot2=100, c_flight2=60, h_build_dart2=165, i_build_launcher2=280, o_scoop_cut=108)                                                   # which frame is shown before the film runs (else the middle one)
 OPT = S.OPT
 
 
@@ -34,8 +34,9 @@ def tmap(pts):
 
 class Landing:
     """a computed landing on the back that needs the leg (base/out/system/landing/sim_pick_d51_cap.json): poses of the dart, mm, ground at 0"""
-    def __init__(s):
-        d = json.load(open(os.path.join(D.REPO, "base/out/system/landing/sim_pick_d51_cap.json"))); c = {k: i for i, k in enumerate(d["cols"])}; s.A = np.array([[r[c[k]] for k in ("t", "px", "py", "pz", "qw", "qx", "qy", "qz", "leg_deg", "podL_deg", "podR_deg")] for r in d["rows"]], float); s.cg = d["meta"]["hull"]["cgX"]
+    def __init__(s, file=None):
+        """file: another landing, written by export_landing.mjs"""
+        d = json.load(open(file or os.path.join(D.REPO, "base/out/system/landing/sim_pick_d51_cap.json"))); c = {k: i for i, k in enumerate(d["cols"])}; s.A = np.array([[r[c[k]] for k in ("t", "px", "py", "pz", "qw", "qx", "qy", "qz", "leg_deg", "podL_deg", "podR_deg")] for r in d["rows"]], float); s.cg = d["meta"]["hull"]["cgX"]
         for i in range(1, len(s.A)):
             if s.A[i, 4:8] @ s.A[i - 1, 4:8] < 0: s.A[i, 4:8] *= -1
 
@@ -138,6 +139,28 @@ class Heaps:
         for o, v, near, dz in s.sets: w = v.copy(); w[near, 2] -= (1 - u) * dz; o.data.vertices.foreach_set("co", w.ravel()); o.data.update()
         a = s.a.copy(); m = len(a) - s.extra() if s.extra() else len(a); a[m:] *= np.clip(u * 1.6 - np.linspace(0, 0.6, len(a) - m), 0, 1); s.sc.data.foreach_set("value", a); s.moist.data.foreach_set("value", s.q * u)
     def extra(s): return int(getattr(s.f, "extra_n", 0))
+
+
+class HeapsOne(Heaps):
+    """the same, but every heap has its own time: the drill cuts its way forward while the arm swings down, so the soil comes up first at the back"""
+    def __init__(s, f, own, more=()):
+        """own: the heaps that grow; all the others are there from the beginning; more: other loose things on the ground"""
+        s.f = f; s.sets = []; s.last = None; keep = [q for q in f.heaps if q not in own]; hp = f.heaps; s.extra_ = None
+        for n in ("ground", "crumbs", "stones", "straw") + tuple(more):
+            o = bpy.data.objects.get(n)
+            if o is None: continue
+            v = np.empty(len(o.data.vertices) * 3, np.float32); o.data.vertices.foreach_get("co", v); v = v.reshape(-1, 3); dist = np.array([np.hypot(v[:, 0] - a, v[:, 1] - b) / r for a, b, r, h in own]); near = dist.min(0) < 2.6; x, y = v[near, :2].T; f.heaps = keep; z0 = f.z(x, y, n == "ground"); D_ = []
+            for q in own: f.heaps = keep + [q]; D_.append(f.z(x, y, n == "ground") - z0)
+            f.heaps = hp; s.sets.append((o, v, near, np.array(D_)))
+            if n == "crumbs": s.sc = o.data.attributes["scl"]; a = np.empty(len(v), np.float32); s.sc.data.foreach_get("value", a); m = len(a) - int(getattr(f, "extra_n", 0)); s.extra_ = (a, m, dist[:, m:].argmin(0), np.linspace(0, 0.6, len(a) - m))
+            if n == "ground": s.moist = o.data.attributes["moist"]; q = np.empty(len(v), np.float32); s.moist.data.foreach_get("value", q); s.q = q; s.wet = np.exp(-dist[:, near] ** 2); s.wn = near
+    def set(s, u):
+        """u: how far every heap has grown, 0 to 1"""
+        u = np.asarray(u, float)
+        if s.last is not None and np.abs(u - s.last).max() < 1e-4: return
+        s.last = u
+        for o, v, near, dz in s.sets: w = v.copy(); w[near, 2] -= ((1 - u)[:, None] * dz).sum(0); o.data.vertices.foreach_set("co", w.ravel()); o.data.update()
+        a, m, of, late = s.extra_; a = a.copy(); a[m:] *= np.clip(u[of] * 1.6 - late, 0, 1); s.sc.data.foreach_set("value", a); q = s.q.copy(); q[s.wn] *= np.clip((u[:, None] * s.wet).sum(0) / np.maximum(s.wet.sum(0), 1e-6), 0, 1); s.moist.data.foreach_set("value", q.astype(np.float32))
 
 
 @film(7.0, still=(1.0, 1.08, 0.5, 0.55))
@@ -611,7 +634,126 @@ def g_home3():
 def up_(s, a, b): return ease((s - a) / (b - a))
 
 
+def turning(col, name, poses, set_):
+    """which objects of a machine stand still in all these poses: they belong to the background. The others keep moving"""
+    first = None; mv = set(); obs = [o for o in bpy.data.collections[col].objects if o.type == "MESH"]
+    for q in poses:
+        set_(q); bpy.context.view_layer.update(); m = {o.name: np.array(o.matrix_world) for o in obs}
+        if first is None: first = m
+        else: mv |= {k for k in m if np.abs(m[k] - first[k]).max() > 2e-5}
+    for o in obs:
+        if o.name in mv or o.name.startswith("dart_span"): o.pop("static", None)
+        else: o["static"] = 1
+    return mv
+
+
+@film(6.0, blur=True, still="shots")
+def e_drills2():
+    """both arms swing down, the drills turn and go into the soil, which comes up round them. The body lies still, the line lies slack behind it, far away stands the rover"""
+    m = Mission(near=S.NEAR); e = m.ev; t0, t1 = e["deploy0"], e["anchored"]; CAMS = (((0.33, -0.33, 0.175), (-0.15, -0.045, 0.045), 27), ((0.060, -0.215, 0.080), (0.001, -0.020, 0.0170), 39)); CUT = 32; c = CUT / FPS; x0 = (S.NEAR - 6216.888) / 1000; full = m.joints(t1)["dart_pod_L"]
+    tm = tmap([(0, t0 - 0.03), (0.12, t0), (5.7, t1), (6.0, t1 + 0.3)]); ang = lambda s: m.joints(tm(s))["dart_pod_L"]
+    G.rope(col=CORD); w, d, X, j, t = S.anchored(t1); at = lambda side, g: S.entry(d, X, max(g, 19.0))[side]; own = [(*(at(k, g) - (0.002, 0)), 0.018, h) for g, h in ((21, 0.0042), (26, 0.0050)) for k in (0, 1)]; f, en = S.field_anchor(d, X, 50.0, seed=3, more=own + list(O2.NOSE)); own = own + list(f.heaps[:4])
+    f.crumbs(46000, R=0.62, clear=[(-0.075, 0.07, -0.016, 0.016)], track=(0.0, 0.35, 20000)); O2.nose_clods(f); py = (O2.MIDY - w.o[1]) / 1000; O2.soft_ground(f, x0, py, x0 + 0.092, x0 - 1.1, x0 + 1.35); _meadow2(f, 0.36, track=(0.03, 0.42), h=11.0)
+    L, rv = _on_rover(w, t1); J_ = m.joints(t1); rx = J_.pop("rover"); L.set(J_, off=w.p((rx, 0, O2.LIFT))); rv.set(np.array([rx, 0, S.GZ]) - w.o, 0.0); E.sun_sky(float(OPT.get("az", 292.0)), float(OPT.get("el", 17.0)), 4.4, 1.0)
+    if "cam" in OPT: CAMS = (CAMS[0], (_opt("cam", ""), _opt("tgt", ""), float(OPT["lens"])))
+    cs = [E.camera(a, b, c, k, focus=v) for (a, b, c), k, v in zip(CAMS, (16.0, float(OPT.get("f", 16))), ((0.0, -0.03, 0.03), (-0.01, -0.034, 0.012)))]; q = w.p(O2.rope_up(m, t1, 0.0)); [O2.Line2(c).set(clean_rope(q), q[33], name=n) for c, n in zip(cs, ("rope_a", "rope_b"))]; lines = [o for o in bpy.data.objects if o.name.startswith("rope_")]
+    H = HeapsOne(f, own, ("clods", "clods3")); A = [d.g[k] for k in ("podL", "podR", "augL", "augR")]; when = [(19, 26)] * 2 + [(23, 33)] * 2 + [(30, 48)] * 4
+    def dart(s): j = m.joints(tm(s)); d.pose(leg=j["dart_leg"], podL=j["dart_pod_L"], podR=j["dart_pod_R"], augL=j["dart_auger_L"], augR=j["dart_auger_R"], root=X)
+    turning("DART", "dart", (0.0, 2.0, 5.0), dart); fall = O2.Falling(d, f, en, (0.95, 5.5), ride=0, jump=450, up=(0.25, 0.75), place=lambda k, s: at(k, ang(s)))
+    sh = Shots([(0, CUT - 1, float(OPT.get("gridA", 1.5)), ((0.0, 0.475, 0.46, 0.95), (1.36, 0.57, 0.53, 0.70)), "last"), (CUT, 143, float(OPT.get("gridB", 0.96)), ((1.33, 0.49, 0.5, 0.98), (6.0, 0.475, 0.51, 0.90)), "last")])
+    for c_ in ("BASE", "LINE"):
+        for o in bpy.data.collections[c_].objects:
+            o["static"] = 1
+    fall.set(6.0); fall.size[np.linalg.norm((fall.all[0] - np.array([q[0] for q in fall.J]))[:, :2], axis=1) > 0.026] = 0.0; fall.set(6.0); done = fall.all          # without the few that would fly far
+    def fr(i):
+        s = i / FPS; p = sh.part(i); bpy.context.scene.camera = cs[p]; g = ang(s); k = min(1.0, max(0.0, (g - 17) / 26)); blurred(A, i, dart, s); bpy.context.scene.frame_set(i + 10); fall.set(s); H.set([ease((g - a) / (b - a)) for a, b in when]); d.set_dirt(0.10, 0.0, {q: 0.10 + 0.65 * k for q in ("drill_leg_L_auger", "drill_leg_R_auger")})
+        for o in lines: o.hide_render = o.name[:6] != ("rope_a", "rope_b")[p]
+    def changed(i):
+        """groups of points round what is not as in the background picture; from near by the body hides the far drill"""
+        bpy.context.view_layer.update(); g = ang(i / FPS); up = lambda P: P[P[:, 2] > -0.006]; ob = [o for o in moving() if o.name.startswith("dart")]; G_ = [up(np.vstack([points(o) for o in ob if side in o.name])) for side in (("_L", "_R") if i < CUT else ("_L",))]
+        for (a, b, q, _), u in zip(own, H.last):
+            if u < 0.999 and (i < CUT or b < 0): G_.append(np.array([(a + x, b + y, z) for x in (-1.3 * q, 1.3 * q) for y in (-1.3 * q, 1.3 * q) for z in (0, 0.010)]))
+        (P, n), (P1, n1) = fall.all, done; c = (np.abs(P - P1).max(1) > 2e-4) | (np.abs(n - n1) > 1e-6); c &= ((n > 0) | (n1 > 0)) & ((i < CUT) | (P1[:, 1] < 0)); P = np.vstack([P[c], P1[c]]); o = np.array(cs[sh.part(i)].location); P = o + (P - o) * ((o[2] + 0.004) / np.maximum(o[2] - P[:, 2], 1e-3))[:, None]; return G_ + ([P] if c.any() else []), None          # flying crumbs without the box for their long thin shadows
+    fr.shots, fr.changed = sh, changed; return fr
+
+
+@film(6.0, blur=True, still="shots")
+def d_righting2():
+    """the dart lands, jumps and lies on its back; the leg pushes it over, the two arms turn it upright. A landing worked out with the dart's own program 4.8 (export_landing.mjs), at 40 frames
+    a second of film for the fall and faster for the rest. Drawn, not calculated: the crumbs and the line, which lies loose"""
+    m = Mission(near=S.NEAR); t1 = m.ev["anchored"]; x0 = (S.NEAR - 6216.888) / 1000; CUT = 40; c = CUT / FPS; CAMS = (((0.46, -0.52, 0.23), (-0.075, 0.02, 0.088), 37), ((0.27, -0.42, 0.155), (-0.012, 0.012, 0.032), 40)); H = Landing(os.path.join(S.DATA, "landing_v48.json"))
+    tm = tmap([(0, -0.05), (0.10, 0.0), (1.55, 0.70), (1.6666, 0.80), (1.6667, 1.56), (1.75, 1.66), (2.85, 3.90), (3.80, 5.00), (4.40, 7.60), (4.50, 8.45), (5.40, 9.70), (6.0, 10.2)])
+    G.rope(col=CORD); w, d, X, j, t = S.anchored(t1); f = E.Field(3, near=(0.5, 0.42), flat=[(-0.11, 0.09, -0.09, 0.09, 0.0022, 0.07)]); f.build(); f.crumbs(46000, R=0.62, clear=[(-0.05, 0.05, -0.04, 0.04)], track=(0.0, 0.35, 20000)); py = (O2.MIDY - w.o[1]) / 1000; O2.soft_ground(f, x0, py, x0 + 0.092, x0 - 1.1, x0 + 1.35); _meadow2(f, 0.36, track=(0.03, 0.42), h=11.0)
+    L, rv = _on_rover(w, t1); J_ = m.joints(t1); rx = J_.pop("rover"); L.set(J_, off=w.p((rx, 0, O2.LIFT))); rv.set(np.array([rx, 0, S.GZ]) - w.o, 0.0); E.sun_sky(float(OPT.get("az", 292.0)), float(OPT.get("el", 17.0)), 4.4, 1.0); d.set_dirt(0.12)
+    S0 = T((-12.0, -75.0, 0)); v0 = 6.8 * (H.at(0.0)[0][:3, :3] @ [-1000.0, 0, 0]); full = w.p(O2.rope_up(m, t1, 0.0)); tie = np.linalg.inv(X) @ [*full[-1], 1.0]
+    def pose(t):
+        """before the first pose of the calculation: the same speed, backwards"""
+        Y, lg, pl, pr = H.at(max(t, 0.0)); Y = S0 @ Y
+        if t < 0: Y[:3, 3] += v0 * t - np.array([0, 0, 4905.0 * t * t])
+        return Y, max(lg, 0.0), max(pl, 0.0), max(pr, 0.0)
+    def dart(s): Y, lg, pl, pr = pose(tm(s)); d.pose(leg=lg, podL=pl, podR=pr, root=Y)
+    lip = full[33]; end = lambda t: (pose(t)[0] @ tie)[:3]; rest = end(1.2)
+    def bed(p):
+        """how high the line lies at every one of its points: on top of the lumps, not in the gaps between them (mm)"""
+        g = f.z(p[:, 0] / 1000, p[:, 1] / 1000) * 1000; L_ = np.r_[0, np.cumsum(np.linalg.norm(np.diff(p[:, :2], axis=0), axis=1))]; q = np.arange(0, L_[-1] + 4, 4.0); v = np.interp(q, L_, g); v = np.max([np.roll(v, k) for k in range(-4, 5)], 0); v = np.convolve(np.pad(v, 5, "edge"), np.hanning(13)[1:-1] / np.hanning(13).sum(), "valid"); return np.interp(L_, q, v) + 3.4
+    def cord(t):
+        """the line in mm from the reel to the dart: it comes down out of the air and lies on the ground in soft bends; when the dart moves, the last bit goes with it"""
+        b = end(t) if t < 0.8 else rest; u = 1 - np.linspace(1, 0, 900) ** 1.8; k = np.clip((t - 0.02) / 0.5, 0, 1); p = lip + u[:, None] * (b - lip); h = max(620.0 - 4905.0 * max(t + 0.02, 0.0) ** 2, -620.0); p[:, 2] += 4 * u * (1 - u) * h; p[:, 1] += k * 4 * u * (1 - u) * (38 * np.sin(9.0 * u + 0.6) + 22 * np.sin(23.0 * u))
+        p[:, 2] = np.maximum(p[:, 2], np.minimum(bed(p), np.linalg.norm(p - b, axis=1) * 0.5 + b[2])); return p
+    lie = cord(1.2); n0 = int(np.flatnonzero(np.linalg.norm(lie - rest, axis=1) > 330.0)[-1])
+    def last(t):
+        """the last bit of the line, from the place where it lies still to the dart"""
+        Y = pose(t)[0]; b = end(t); a = lie[n0]; ta = lie[n0] - lie[n0 - 3]; ta = ta / np.linalg.norm(ta) * 330.0; tb = Y[:3, :3] @ [-1.0, 0, 0] * 260.0; u = np.linspace(0, 1, 70)[:, None]; p = a * (2 * u ** 3 - 3 * u * u + 1) + ta * (u ** 3 - 2 * u * u + u) + b * (3 * u * u - 2 * u ** 3) + tb * (u ** 3 - u * u)
+        g = bed(p); q = np.linalg.norm(p - b, axis=1); p[:, 2] = np.maximum(np.minimum(g, b[2] + q * 0.5), b[2] - q * 0.55); p[-1] = b; return p
+    if "cam" in OPT: CAMS = tuple((_opt("cam", ""), _opt("tgt", ""), float(OPT["lens"])) if k == int(OPT.get("which", 1)) else c for k, c in enumerate(CAMS))
+    cs = [E.camera(a, b, c, k, focus=v) for (a, b, c), k, v in zip(CAMS, (14.0, 14.0), ((0.0, 0.0, 0.05), (0.02, -0.02, 0.03)))]; far = O2.Line2(cs[1]); far.set(clean_rope(np.vstack([full[:33], lie[:n0 + 1]])), lip, name="cord_far"); far.o["static"] = 1; lines = [O2.Line2(c) for c in cs]
+    falls = [O2.Falling(d, f, [q], when, seed=88 + k, ride=0, jump=n, up=up) for k, (q, when, n, up) in enumerate((((0.052, -0.076), (0.004, 0.030), 260, (0.35, 1.25)), ((0.030, 0.092), (0.33, 0.42), 150, (0.20, 0.75)), ((-0.035, 0.078), (0.50, 0.58), 130, (0.15, 0.60))))]
+    sh = Shots([(0, CUT - 1, float(OPT.get("gridA", 1.12)), ((0.0, 0.50, 0.48, 0.95), (1.7, 0.53, 0.53, 0.84))), (CUT, 143, float(OPT.get("gridB", 1.12)), ((1.66, 0.5, 0.5, 0.96), (6.0, 0.5, 0.52, 0.88)), "last")])
+    A = [d.root] + [d.g[k] for k in ("leg", "podL", "podR", "axle")]; turning("DART", "dart", (0.2, 1.0, 3.5, 5.0), dart)
+    for o in bpy.data.collections["BASE"].objects: o["static"] = 1
+    for q in falls: q.set(9.0); q.done = q.all; q.o["static"] = 1
+    def fr(i):
+        s = i / FPS; p = sh.part(i); t = tm(s); bpy.context.scene.camera = cs[p]; edge = lambda q: min(max(q, 0.0), CUT / FPS - 0.001) if p == 0 else max(q, CUT / FPS); blurred(A, i, lambda q: dart(edge(q)), s); bpy.context.scene.frame_set(i + 10); [q.set(t) for q in falls]
+        q = clean_rope(np.vstack([full[:33], cord(t)]) if p == 0 else last(t)); lines[p].set(q, lip if p == 0 else None); far.o.hide_render = p == 0; fr.rope = q
+    def changed(i):
+        """groups of points round what is not as in the background picture"""
+        bpy.context.view_layer.update(); G_ = [np.vstack([points(o) for o in moving() if o.name.startswith("dart")])]
+        for q in falls:
+            (P, n), (P1, n1) = q.all, q.done; c = (np.abs(P - P1).max(1) > 2e-4) | (np.abs(n - n1) > 1e-6); c &= (n > 0) | (sh.part(i) > 0) | (n1 > 0)
+            if sh.part(i) == 0: c = n > 0
+            if c.any(): G_.append(P[c])
+        return G_, fr.rope * 0.001
+    fr.shots, fr.changed = sh, changed; return fr
+
+
+@film(6.0, blur=True, still="shots")
+def a_draw2():
+    """on the stand-in rover: the crank turns once round, pushes the sled back and stretches the springs until the hook holds it. In truth it takes three quarters of a minute"""
+    G.rope(col=CORD); w = S.World(-66.0, 144.5, S.GZ - O2.LIFT); m = w.m; e = m.ev; t0 = e["cock0"]; cm = ((-0.50, -1.10, 0.520), (0.0, 0.0, 0.350), 40); px, py = 0.066, (O2.MIDY - 144.5) / 1000; L = D.Launcher(S.DATA); rv = O2.Rover(); g = np.array([66.0, -144.5, 0.0]); rv.set(g, 0.0); d = D.Dart(inside=True, wires=True)
+    tm = tmap([(0, t0 - 0.25), (0.25, t0), (5.55, e["cocked"]), (6.0, e["cocked"] + 0.4)]); f = E.Field(5, near=(0.55, 0.55), step=0.003); f.build(); f.crumbs(42000, R=1.0, smax=0.011, stones=900, straws=600); O2.soft_ground(f, px, py, px + 0.092, px - 1.1, px + 1.35); _meadow2(f, 0.60, 1.7); E.sun_sky(float(OPT.get("az", 292.0)), float(OPT.get("el", 17.0)), 4.4, 1.0)
+    if "cam" in OPT: cm = (_opt("cam", ""), _opt("tgt", ""), float(OPT["lens"]))
+    cam = E.camera(cm[0], cm[1], cm[2], float(OPT.get("f", 9)), focus=_opt("focus", "0.0,-0.10,0.36")); rp = O2.Line2(cam, 2.2); q = w.p(m.rope(e["cocked"])); q0 = w.p(m.rope(t0)); print("the line moves by %.2f mm" % np.abs(q - q0).max())
+    def base(t): J = m.joints(t); J.pop("rover"); L.set(J, off=w.p((0, 0, 0)))
+    def dart(t): j = m.joints(t); d.pose(augL=j["dart_auger_L"], augR=j["dart_auger_R"], root=w.M(m.dart(t)))
+    ts = np.linspace(t0, e["cocked"], 9); print("turning:", sorted(turning("BASE", "base", ts, base))); print("dart:", sorted(turning("DART", "dart", ts, dart)))
+    sh = Shots([(0, 143, float(OPT.get("gridA", 1.15)), ((0.0, 0.50, 0.50, 0.97), (6.0, 0.475, 0.49, 0.76)))])
+    def fr(i): s = i / FPS; A = [o for o in L.O.values() if "static" not in o]; blurred(A, i, lambda q: base(tm(q)), s); dart(tm(s)); bpy.context.scene.frame_set(i + 10); q = clean_rope(w.p(m.rope(tm(s)))); rp.set(q, w.p(m.rope(tm(s)))[33]); fr.rope = q
+    def changed(i): bpy.context.view_layer.update(); return [points(o) for o in moving() if not o.name.startswith("rope")], fr.rope * 0.001
+    fr.shots, fr.changed = sh, changed; return fr
+
+
 # ----------------------------------------------------------------
+@film(6.0)
+def o_scoop_cut():
+    """dry sand cut open along the middle of the scoop: the line pulls it to the left, it tips, bites, digs itself in until the sand holds it; then the sand that holds it glows a little"""
+    import scoopcut as K
+    tm = tmap([(0, 0), (0.60, 0), (1.45, 14), (1.95, 60), (4.40, 455), (4.82, 495), (5.00, 507), (6.0, 507)]); GLOW = (5.15, 5.65); way = lambda s: float(np.mean([tm(s + q) for q in np.linspace(-0.16, 0.16, 17)])) / 1000          # film second -> way of the pull, mm (data/scoop_cut.npz); sounds/tracks.py reads these times
+    d = K.Data(OPT.get("data")); sand = K.Sand(d); sc = K.Scoop(d); line = K.Cord(d, CORD); K.behind(); E.sun_sky(float(OPT.get("az", 306.0)), float(OPT.get("el", 27.0)), 4.4, 1.0); cam = E.camera((-0.2, -1.5, 0.2), (-0.2, 0, 0), 70, 5.6, (-0.2, 0, 0)); high = float(OPT.get("high", 0.20))
+    def fr(i):
+        s = i / FPS; p = way(s); u = ease((s - 0.7) / 4.4); x, w = -0.17 - 0.33 * u, 0.76 - 0.10 * ease((s - 0.8) / 4.8); z = 0.004 + 0.012 * (1 - u); y = -w * 70 / 36.0; cam_key(cam, (x, y, z + high), (x, 0.0, z), 70, (x, 0.0, z)); sand.set(p, 2.2 * ease((s - GLOW[0]) / (GLOW[1] - GLOW[0]))); sc.set(p); line.set(p, 1 - ease((s - 0.12) / 0.5), sand)
+    return fr
+
+
 def project(cam, p, W, H):
     """metres -> pixels from the top left"""
     q = (np.array(cam.matrix_world.inverted()) @ np.c_[p, np.ones(len(p))].T).T; q = q[q[:, 2] < -0.02]; z = -q[:, 2]; k = cam.data.lens / cam.data.sensor_width * W; return np.c_[W / 2 + k * q[:, 0] / z, H / 2 - k * q[:, 1] / z]
@@ -720,7 +862,7 @@ def main():
             at = y + 1
         if at != n: sys.exit(f"frames {at}..{n - 1} of {a[1]} are missing")
         print("all", n, "frames are there"); return
-    pos = [q for q in a[1:] if "=" not in q]; w, h, spp = (int(pos[0]), int(pos[1]), int(pos[2])) if len(pos) >= 3 else (1920, 1080, 24 if name.startswith('turn') or name == 'c_flight2' else 18)
+    pos = [q for q in a[1:] if "=" not in q]; w, h, spp = (int(pos[0]), int(pos[1]), int(pos[2])) if len(pos) >= 3 else (1920, 1080, 24 if name.startswith('turn') or name == 'c_flight2' else 9 if name == 'o_scoop_cut' else 18)
     for q in a[1:]:
         if "=" in q: k, v = q.split("=", 1); OPT[k] = v
     f, n, blur, still = FILMS[name]; out = OPT.get("dir") or os.path.join(FR, name); os.makedirs(out, exist_ok=True); fl = [int(x) for x in OPT["frames"].split(",")] if "frames" in OPT else list(range(int(OPT.get("from", 0)), min(n, int(OPT.get("to", n - 1)) + 1))); todo = [i for i in fl if not os.path.exists(f"{out}/{i:04d}.png")]

@@ -4,9 +4,9 @@ import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt; from 
 from matplotlib.collections import PolyCollection
 HERE = os.path.dirname(os.path.abspath(__file__)); IMG = HERE + "/img/"; plt.rcParams["font.family"] = "Liberation Sans"
 import pieces as Q
-NAMES = dict(thick_stick="thick stick", long_screw="long screw", wide_screw="wide screw", thin_stick="thin stick", dart_drill="dart's drill", plate="plate", flat_plough="flat plough", folded_plough="folded plough")
+NAMES = dict(thick_stick="thick stick", long_screw="long screw", wide_screw="wide screw", middle_stick="middle stick", thin_stick="thin stick", dart_drill="dart's drill", plate="plate", flat_plough="flat plough", folded_plough="folded plough")
 BLUE, GREEN, GOLD = np.array([95, 143, 196]) / 255, np.array([106, 168, 79]) / 255, np.array([215, 154, 43]) / 255
-COL = dict(thick_stick=BLUE, long_screw=BLUE, wide_screw=BLUE, thin_stick=GREEN, dart_drill=GREEN, plate=GOLD, flat_plough=GOLD, folded_plough=GOLD)
+COL = dict(thick_stick=BLUE, long_screw=BLUE, wide_screw=BLUE, middle_stick=np.array([140, 140, 145]) / 255, thin_stick=GREEN, dart_drill=GREEN, plate=GOLD, flat_plough=GOLD, folded_plough=GOLD)
 def cam(az, el):
     a, e = math.radians(az), math.radians(el); f = -np.array([math.cos(e) * math.cos(a), math.cos(e) * math.sin(a), math.sin(e)]); r = np.cross(f, [0, 0, 1]); r /= np.linalg.norm(r); return np.array([r, np.cross(r, f), -f])
 def draw(ax, m, col, az=-60, el=18, at=(0, 0), T=None):
@@ -22,7 +22,7 @@ def ready(n):
     return load(n)
 
 def all_pieces():
-    fig, ax = plt.subplots(figsize=(12, 5.2)); x = 0
+    fig, ax = plt.subplots(figsize=(13.2, 5.2)); x = 0
     for n in NAMES:
         m = ready(n); T = DOWN if n in Q.UP else np.eye(3) if n != "folded_plough" else np.array([[1, 0, 0], [0, 0, 1], [0, -1, 0]]) @ np.eye(3)
         az, el = (-60, 14) if n in Q.UP else (-50, 32); lo, hi = draw(ax, m, COL[n], az, el, (0, 0), T); ax.collections[-1].remove()
@@ -55,7 +55,7 @@ def finish(fig, ax, name, x, y): ax.set_xlim(*x); ax.set_ylim(*y); ax.set_aspect
 def how_upright():
     fig, ax = plt.subplots(figsize=(9, 3.6)); ground(ax, -76, 420, 95); piece(ax, "long_screw", (0, Q.GROUND), DOWN); e = Q.GROUND - Q.CORD
     ax.plot([9, 190], [e, 13], color=INK, lw=1.8); ax.plot([-10, 9], [e, e], color=INK, lw=2.4); scale_and_board(ax, 190, 13)
-    note(ax, "cord in the groove, just above the ground", (95, 62), (12, e + 1)); note(ax, "ground line", (-44, 16), (-10, 0)); note(ax, "8 cm deep\n(wide screw 5.5, small ones 6.5)", (92, -62), (5, -72), ha="center"); note(ax, "about 1 m of cord\n(drawn shorter)", (125, 32), (140, 11)); note(ax, "luggage scale", (205, 46), (221, 23))
+    note(ax, "cord in the groove, just above the ground", (95, 62), (12, e + 1)); note(ax, "ground line", (-44, 16), (-10, 0)); note(ax, "8 cm deep\n(wide screw 5.5, small ones 6.5)", (92, -62), (5, -72), ha="center"); note(ax, "2 m of cord\n(drawn shorter)", (125, 32), (140, 11)); note(ax, "luggage scale", (205, 46), (221, 23))
     note(ax, "pull level:\n1 cm every 2 seconds", (300, 48)); note(ax, "board with centimetre marks", (270, -22), (290, 3)); finish(fig, ax, "how_upright.png", (-78, 385), (-95, 72))
 def how_plate():
     fig, ax = plt.subplots(figsize=(9, 3.3)); ground(ax, -80, 420, 95); a = Q.PLATE["side"]
@@ -70,6 +70,6 @@ def how_plough():
 def long_screws():
     fig, ax = plt.subplots(figsize=(9, 2.5)); T = np.array([[0, 0, 1], [0, 1, 0], [-1, 0, 0]])
     for i, n in enumerate(("long_screw_right", "long_screw_left")): draw(ax, load(n), BLUE, -90, 0, (0, -34 * i), T); ax.text(-18, -34 * i, ("right", "left")[i], ha="right", va="center", fontsize=12)
-    for d in (30, 60, 90, 120, 170): x = Q.GROUND + 170 - d; ax.plot([x, x], [-48, 12], color="#8a5a2b", lw=1, ls=(0, (4, 3))); ax.text(x, 14, f"{d} mm", ha="center", va="bottom", fontsize=8.5, color="#8a5a2b")
+    for d in (30, 60, 90, 120, 170): x = 23. + 170 - d; ax.plot([x, x], [-48, 12], color="#8a5a2b", lw=1, ls=(0, (4, 3))); ax.text(x, 14, f"{d} mm", ha="center", va="bottom", fontsize=8.5, color="#8a5a2b")
     finish(fig, ax, "long_screws.png", (-50, 205), (-50, 32))
 if __name__ == "__main__": long_screws(); all_pieces(); plate_picture(); how_upright(); how_plate(); how_plough()

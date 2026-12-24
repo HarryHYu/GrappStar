@@ -1,0 +1,98 @@
+"""python -m pytest -q docs/next_version/anchor_tests/first_numbers      Every number is made up."""
+import os, re, subprocess, sys
+import pytest
+H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H)
+import from_phone as F, small_tests as M
+T = F.kit_program(); words = lambda s: re.sub(r"[\s*_<>|]+", " ", re.sub(r"</?b>", "", s)).strip()
+def paper(name, text): return M.from_paper("\n".join([",".join(M.HEADS[name])] + text), T)
+def sheet(f):
+    if f.endswith(".pdf"): return words(subprocess.run(["pdftotext", os.path.join(M.REPO, f), "-"], capture_output=True, text=True, check=True).stdout) + " " + words(subprocess.run(["pdftotext", "-layout", os.path.join(M.REPO, f), "-"], capture_output=True, text=True, check=True).stdout)
+    return words(open(os.path.join(M.REPO, f), encoding="utf-8").read())
+@pytest.mark.parametrize("k", M.RULES)
+def test_the_rule_stands_on_the_sheet(k):
+    f, w = M.RULES[k]
+    if not os.path.exists(os.path.join(M.REPO, f)): pytest.skip("sheet not in this checkout")
+    t = sheet(f); assert words(w) in t, (f, w)
+def test_every_rule_is_used():
+    s = open(H + "/small_tests.py").read(); assert not [k for k in M.RULES if s.count(f'"{k}"') < 1]
+
+def drill(right=30, wrong=5, flat=28, bed=40, kg=45, go="yes", w=True, m40=True):
+    L = []; line = lambda g, p, l, way, d: f"{g},{p},{l},{way},{d // 2},{d * 3 // 4},{d if m40 else ''},{go if d > 20 else ''}"
+    for d in (0, 1, 2): L += [line("ordinary", 150, 45, "right", right + d), line("ordinary", 150, 20, "right", flat + d), line("ordinary", 1000, 45, "right", kg + d), line("bed", 1000, 45, "right", max(kg, 1) + d), line("bed", 150, 45, "right", bed), line("bed", 150, 20, "right", bed)] + ([line("ordinary", 150, 45, "wrong", wrong + d)] if w else [])
+    return paper("drill", L)[0]["sentence"]
+def test_drill():
+    assert "Plan YES" in drill() and "ten more tries" in drill(); assert "does not count yet" in drill(w=False) and "WRONG way" in drill(w=False); assert "Your hand pushed it in" in drill(wrong=24)
+    assert "Your hand" in drill(right=30, wrong=21) and "Plan YES" in drill(right=30, wrong=20)                                            # exactly 1 cm deeper counts
+    assert "Plan HALF, road A" in drill(right=12) and "Plan HALF, road B" in drill(right=12, bed=12); assert "Plan NO" in drill(right=4, flat=3, kg=5, bed=5); assert "Plan HALF" in drill(flat=8)
+    with pytest.raises(M.Bad, match="still going"): paper("drill", ["ordinary,150,45,right,5,25,,"])
+    with pytest.raises(M.Bad, match="less deep"): paper("drill", ["ordinary,150,45,right,15,5,,"])
+def test_drill_ten_more():
+    base = M.from_paper("part," + ",".join(M.HEADS["drill"]) + ",note\n" + "\n".join(f"first,ordinary,150,{l},{w},10,20,{d},{'yes' if d > 20 else ''}," for l, w, d in ((45, "right", 40), (20, "right", 40), (45, "wrong", 5)) for _ in range(3)) + "\n" + "\n".join(f"repeat,ordinary,150,{l},right,10,12,{40 if i < k else 12},{'yes' if i < k else ''}," for l, k in ((45, 8), (20, 4)) for i in range(10)), T)[0]; assert "less than 5 times" in base["sentence"] and "Plan HALF" in base["sentence"]
+
+def hour(a, b, c, h, ten=(), press=.9, hole="no", turn=80, key="off", line="loose"):
+    L = [f"{i + 1},{(.6, .9, 1.5)[i % 3]},no,4,{turn},{line},{key},{(a, b, c)[i % 3][i // 3]}" for i in range(9)] + [f"{10 + i},.9,yes,10,{turn},loose,off,{x}" for i, x in enumerate(h)] + [f"{13 + i},{press},{hole},4,80,loose,off,{x}" for i, x in enumerate(ten)]; return paper("first_hour", L)[0]
+def test_first_hour():
+    lo, no = (.3, .4, .5), (.5, .7, 1.)
+    s = lambda *a, **k: hour(*a, **k)["sentence"]; assert "3 kg rover: set ten more" in s(lo, (2.6, "3+", 1), lo, no); assert "2 kg rover: set ten more" in s((1.8, 1.9, .2), no, lo, no)
+    assert "can set this screw" in s(lo, (2.6, 3, 1), lo, no, [2.5] * 8 + [1] * 2) and "Only 7 of 10" in s(lo, (2.6, 3, 1), lo, no, [2.5] * 7 + [1] * 3) and "5 of the ten more" in s(lo, (2.6, 3, 1), lo, no, [2.5] * 5)
+    assert "with a hole 2 of 3" in s(lo, no, lo, (3, 3, 1)) and "worth a drawing" in s(lo, no, lo, (3, 3, 1), [3] * 8 + [1] * 2, hole="yes") and "not worth" in s(lo, no, lo, (3, 3, 1), [3] * 7 + [1] * 3, hole="yes")
+    assert "cannot set this screw in this soil, and with the hole" in s(lo, no, lo, no) and "wheel test first" in s(lo, (1.6, 2, 1), lo, no) and "no rule for that" in s(lo, (1, 2, 2.6), lo, no); assert "Not all 12" in s(lo, no, lo, no[:2])
+    r = hour(lo, no, lo, no, turn=250, key="stuck"); t = " ".join(r["notes"]); assert "more than 200 g to turn in 12" in t and "stuck 9 times" in t; assert "Plan" not in r["sentence"] and "1.5" in hour((.1, .1, .1), no, (3, 3, 3), no)["notes"][2] and "drop the small screw" in hour((.1, .1, .1), no, (3, 3, 3), no)["sentence"]      # a pass at 1.5 kg helps no rover of 2 or 3 kg
+
+def test_drops():
+    s = lambda k, n=10: paper("drops", [f"{i + 1},{'yes' if i < k else 'no'}" for i in range(n)])[0]["sentence"]; assert "dead" in s(5) and "ten more" in s(6) and "ten more" in s(7) and "passed" in s(8) and "go on to ten" in s(4, 6)
+    two = lambda a, b, n=10: paper("drops", [f"{i + 1},{'yes' if i < a or 10 <= i < 10 + b else 'no'}" for i in range(10 + n)])[0]["sentence"]; assert "passed" in two(7, 8) and "dead" in two(7, 7) and "passed" in two(6, 9) and "dead" in two(6, 8) and "4 of the ten more" in two(7, 4, 4)
+def test_scoop_pulls():
+    s = lambda v, e="out": paper("scoop_pulls", [f"{i + 1},{x},{e}" for i, x in enumerate(v)])[0]["sentence"]; assert "dead" in s([4, 4, 4, 4, 5]) and "stays in the race" in s([4.3] * 5) and "go on to five" in s([5] * 4)
+    r = paper("scoop_pulls", ["1,0,out", "2,0,out", "3,0,out", "4,7,limit", "5,7,limit"])[0]["sentence"]; assert "no rule for that" in r
+def test_wheel_outside_has_six_rounds():
+    s = lambda b, n=6: paper("wheel", [f"outside,{i + 1},{b[i % len(b)]},2.5,5" for i in range(n)])[0]["sentence"]
+    assert "twice as strong" in s([5]) and "half as strong again" in s([4]) and "In between" in s([3]) and "twice as strong" in s([5, 5, 5, 5, 5, 2]) and "In between" in s([5, 5, 2]) and "we were wrong" in s([2]) and "3 of 6" in s([5], 3) and "rule for 6" in s([5], 8)
+def test_wheel():
+    s = lambda b, t=100, n=8, w="table", c=240: paper("wheel", [f"{w},{i + 1},{b[i % len(b)]},{t},{c}" for i in range(n)])[0]; assert "twice as strong" in s([200])["sentence"] and s([150])["sentence"] == "Turning wheels really help." and "does not help much" in s([110])["sentence"]
+    assert "eight more rounds" in s([150, 150, 150, 80])["sentence"] and "Not shown: either" in s([300, 300, 300, 90])["sentence"] and "do all eight" in s([200], n=7)["sentence"]; assert "0.42" in " ".join(s([200])["notes"]) and "2 and 3 kg" in " ".join(s([200])["notes"])
+    with pytest.raises(M.Bad): paper("wheel", ["outside,1,5,2.5,"])
+    two = paper("wheel", [f"table,{i},300,200,240" for i in range(1, 9)] + [f"outside,{i},5,1.5,5" for i in range(1, 7)]); assert len(two) == 2 and "believe the big one" in " ".join(two[1]["notes"])
+def test_sand(tmp_path):
+    def s(lock, free, scoop, turn=None): f = tmp_path / "s.csv"; f.write_text("soil,round,piece,kg_first_5cm,kg_60_to_120cm,end,note\n" + "".join(f"dry sand,{i},cart locked,{lock},4,out,\ndry sand,{i},cart free,{free},1,out,\ndry sand,{i},one scoop,,{scoop},out,\n" + (f"dry sand,{i},cart turned,{turn},,out,\n" if turn is not None else "") for i in range(1, 6))); return {q["test"]: q["sentence"] for q in M.sand(str(f))}
+    a = s(5, 2.4, 5.5, 1); assert "twice as strong" in a["Sand day: free wheels"] and "half as strong again" in s(5, 2.9, 5.5)["Sand day: free wheels"] and "In between" in s(5, 3.6, 5.5)["Sand day: free wheels"] and "first rule" in a["Sand day: free wheels"] and "clearly more" in a["Sand day: the scoop against the cart with free wheels"] and "In between" in a["Sand day: the scoop against the cart with locked wheels"] and "stays open" in a["Sand day: wheels turned by a helper"]
+    assert "too close" in s(5, 2.4, 5.5, 1.8)["Sand day: wheels turned by a helper"] and "closed" in s(5, 2.4, 5.5, 2.6)["Sand day: wheels turned by a helper"] and "do not help" in s(4, 4.2, 5)["Sand day: free wheels"]
+def test_half_speed(tmp_path):
+    def s(h, t=1): f = tmp_path / "s.csv"; f.write_text("soil,round,piece,kg_first_5cm,kg_60_to_120cm,end,note\n" + "".join(f"dry sand,{i},cart half speed,{h},{h},out,\ndry sand,{i},cart turned,{t},,out,\n" for i in range(1, 6))); return {q["test"]: q["sentence"] for q in M.sand(str(f))}["Sand day: wheels turned too slowly"]
+    assert "must run faster" in s(4) and "does not matter" in s(2) and "In between" in s(2.5)
+def cup(g, screw=None, n=5, how="dug", mat="salt"): return M.cup(T.do_s1([dict(material=mat, shape="scoop", extra="none", cup_g=float(g), how=how, left_out="no", date="2026-12-28")] * n + ([dict(material=mat, shape="scoop", extra="screw", cup_g=float(screw), how="slid" if screw < 25 else "dug", left_out="no", date="2026-12-28")] * 5 if screw else []))[0])["sentence"]
+def test_table():
+    assert "about 5 kg" in cup(160) and "weaker" in cup(75) and "idea is dead" in cup(45) and "tape the small screw" in cup(20, how="slid") and "do not print it" in cup(20, 20, how="slid") and "may be printed" in cup(20, 90, how="slid") and "3 of 5" in cup(160, n=3); assert "weaker" in cup(96, mat="sand")
+def test_three_screws():
+    def s(short, long=(), **r): return M.set_before(dict(tips=[dict(tip="short", x=list(short))] + ([dict(tip="long", x=list(long))] if long else []), **r))["sentence"]
+    five, three = {}, dict(rover="3", push=.9, mark=2.5)
+    assert "passed for such a rover" in s((4, 4.5, 1)) and s((2.6, 3.1, 1.4)).endswith("not passed, stop here.") and "finish the three" in s((4, 4)) and "not passed" in s((1, 1, 1), (3, 3, 3))      # 2.5 kg is no pass for the 5 kg rover
+    assert "2 of 3 held the 2.5 kg that a 3 kg rover" in s((2.6, 1.4, 3.1), **three) and "three more with the long point" in s((1, 1, 3), **three) and "use the long point" in s((1, 1, 3), (2.6, 2.7, 3), **three) and "with the long point 2 of 3" in s((1, 1, 3), (2.6, 2.7, 1), **three) and "1.8 kg that a 2 kg rover" in s((1.8, 1.9, 1), rover="2", push=.6, mark=1.8)
+def test_winch():
+    s = lambda k, n, v: M.winch(dict(verdict=v, kinds=[dict(kind="free", good=dict(k=k, n=n))]))["sentence"]; assert "it works" in s(4, 5, "works") and "under 4 of 5" in s(3, 5, "open") and "hand pushes" in s(5, 5, "cure") and "go on to five" in s(2, 3, "few")
+def test_wrong_lines_are_named_and_the_forms_are_empty(tmp_path):
+    k, r, said = M.table("drop,nose_down\n1,yes\n2,perhaps\n3,no,1\n"); assert len(r) == 1 and "Line 3" in said[0] and "too many commas" in said[1]
+    for n in M.HEADS:
+        t = open(f"{H}/paper/{n}.csv").read(); assert M.kind(t) == n and M.table(t)[1:] == ([], [])
+    old = {n: open(f"{H}/paper/{n}.csv").read() for n in M.HEADS}; M.write_paper(); assert old == {n: open(f"{H}/paper/{n}.csv").read() for n in M.HEADS}
+def test_one_command(tmp_path):
+    a, b = tmp_path / "drops.csv", tmp_path / "my_wheel.csv"; a.write_text("drop,nose_down,note\n" + "".join(f"{i},yes,PRETEND\n" for i in range(10))); b.write_text(",".join(M.HEADS["wheel"]) + "\n" + "".join(f"table,{i},200,100,240\n" for i in range(8)))
+    r = subprocess.run([sys.executable, H + "/from_phone.py", a, b], capture_output=True, text=True); assert not r.returncode, r.stderr; assert "PRETEND: The nose" in r.stdout and "Turning wheels really help" in r.stdout and "Rule: TEST_SHEET.pdf" in r.stdout; assert "PRETEND" in (tmp_path / "small_tests_ready/PRETEND_SMALL_TESTS.html").read_text()
+    a.write_text("drop,nose_down\n1,perhaps\n"); r = subprocess.run([sys.executable, H + "/from_phone.py", a], capture_output=True, text=True); assert r.returncode and "Traceback" not in r.stderr and "perhaps" in r.stderr
+def test_wrong_way_on_paper_joins_the_phone(tmp_path):
+    import glob; f = tmp_path / "drill.csv"; f.write_text("ground,push_g,lean_deg,way,mm10,mm20,mm40,going,note\n" + "".join(f"ordinary,150,45,wrong,4,5,{6 + i},,PRETEND\n" for i in range(3))); k = glob.glob(H + "/pretend/PRETEND_GrappStar*.txt")[0]
+    r = subprocess.run([sys.executable, H + "/from_phone.py", f, k, "--out", tmp_path / "o"], capture_output=True, text=True); assert not r.returncode, r.stderr; assert "Plan YES" in r.stdout and "right way 29 mm, wrong way 7 mm" in r.stdout and r.stdout.count("THE DRILL BY HAND") == 1
+
+def test_the_new_boxes_of_the_kit():
+    """first hour, drops, wheels and three screws typed into the other page: 300 made-up tables get the same verdict here and in testkit/analyse.py"""
+    import random; r = random.Random(3); seen = set()
+    says = dict(S5=dict(few="Not all 12", ten="ten more", go="can set this screw", cannot="cannot set this screw in this soil.", hole="is worth a drawing", nohole="not worth a drawing", drop="A rover of 3 kg cannot", wheel="do the wheel test first", mixed="no rule"), S6=dict(few="go on to ten", dead="dead", again="ten more", passed="passed"),
+                S7=dict(few="rounds are complete", over="rounds are complete", low="does not help much", two="twice as strong", helps="Turning wheels really help.", more="eight more rounds", open="scatter too much"), S3=dict(few="finish the three", slide="passed for", slide_long="use the long point", long="three more with the long point", stop="stop here"))
+    for i in range(300):
+        c = dict(soil_no=1., soil_kind="loam_settled", date="2000-01-01", left_out="no"); mid = r.choice((1, 1.6, 2, 2.6, 3)); kg = lambda: round(min(3, max(.1, r.gauss(mid, .6))), 1); L = [(p, h) for p, h in ((.6, "no"), (.9, "no"), (1.5, "no"), (.9, "yes")) for _ in range(r.choice((3, 3, 3, 13, 5)) - (r.random() < .05))]
+        S5 = [dict(c, press_kg=p, hole=h, nr=float(n), depth_cm=5., line="loose", key="off", turning_g=60., peak_kg=kg(), ended="moved") for n, (p, h) in enumerate(L)]; q = r.choice((.4, .65, .75, .9)); S6 = [dict(c, nr=float(n), nose="yes" if r.random() < q else "no") for n in range(r.choice((7, 10, 14, 20)))]; f = r.choice((1, 1.3, 1.5, 2.2))
+        S7 = [dict(c, material="salt", friction_g=85., round=float(n), nr=float(n), wheels=w, cup_g=round(150 * (f if w == "blocked" else 1) * r.gauss(1, .2))) for n in range(r.choice((6, 8, 8, 16))) for w in ("blocked", "turning")]; rov = r.choice("235"); S3 = [dict(c, rover_kg=rov, tip=t, nr=float(n), depth_cm=5., peak_kg=kg() + (rov == "5"), ended="moved") for t in ("short", "long")[:r.choice((1, 2))] for n in range(3)]
+        rows = dict(S5=S5, S6=S6, S7=S7); R = dict(S1=[], S4=[], S3=T.do_s3(S3, {}), S5=T.do_s5(S5, {}), S6=T.do_s6(S6), S7=T.do_s7(S7)); o = M.from_kit(R, rows, T); assert len(o) == 4
+        for k, a, v in zip(("S5", "S6", "S7", "S3"), o, (R["S5"][0]["next"], R["S6"]["verdict"], R["S7"][0]["verdict"], R["S3"][0]["next"])): seen.add((k, v)); assert says[k][v] in a["sentence"], (k, v, a["sentence"], a["notes"])
+        assert f"share, turning: {R['S7'][0]['share']:.2f}" in "".join(o[2]["notes"]) or R["S7"][0]["verdict"] == "few"
+    assert len(seen) >= 18, sorted(seen)

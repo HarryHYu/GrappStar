@@ -1,0 +1,20 @@
+drum: 5 m of 1 mm line need 8 layers, outside 12.7 mm (flange 12.2)
+pull at the line, motor stopped at 0.13 N m, losses in rollers and bearings 33 %: 0.0 m wound 14 N, 0.5 m wound 12 N, 1.1 m wound 11 N, 1.7 m wound 10 N, 2.4 m wound 9 N, 3.2 m wound 8 N, 4.1 m wound 8 N, 5.0 m wound 7 N, 6.0 m wound 7 N
+time to wind 1 m at 60 turns a minute, small drum: 26 s
+2 kg: need 7 N at a wheel share of 0.3, 12 at 0.5.  Pulled backward, line 134 mm high, 14 cm behind the rear wheels: tips at 18 N level, 16 N with the line 10 deg down
+3 kg: need 10 N at a wheel share of 0.3, 17 at 0.5.  Pulled backward, line 134 mm high, 14 cm behind the rear wheels: tips at 31 N level, 27 N with the line 10 deg down
+5 kg: need 16 N at a wheel share of 0.3, 27 at 0.5.  Pulled backward, line 134 mm high, 14 cm behind the rear wheels: tips at 61 N level, 52 N with the line 10 deg down
+  factor   1.9  ground screw: neck, 25 N where the line sits, stopped 40 mm too early: 21 of 40
+  factor   2.0  shaft screws, N m they hold (friction 0.15, 300 N each) against 0.13: 0.13 of 0.26
+  factor   2.3  journal of the drum, 25 N, hollow for the steel shaft: 11 of 25
+  factor   3.9  arm of the upper roller, line 25 N twice: 6.4 of 25
+  factor   4.7  ground screw: neck twisted at the motor's stall: 4.3 of 20
+  factor   6.8  spindle: test pull 25 N at its lower end, bends at the nut: 3.7 of 25
+  factor   6.9  tower on its 4 screws: test pull 25 N at the ground, 15 cm lower: 5.8 of 40
+  factor  14.5  lips of the T slot, pull 20 N up (screw out of the ground): 1.7 of 25
+  factor  17.7  T head pressed in its slot at stall: 2.3 of 40
+  factor  33.3  teeth of the drum at stall: 1.2 of 40
+  factor 136.4  spindle: wall over the head, push of 22 N: 0.18 of 25
+  factor 656.9  nut: thread flanks, push of 22 N: 0.061 of 40
+tilt: play 0.3 mm in the nut over 20 mm lets the spindle's lower end move 3.4 mm to each side
+motor: 13.8 turns down, 14.3 up, at 60 a minute about 15 s each

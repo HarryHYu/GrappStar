@@ -51,7 +51,7 @@ intrinsics (`calib/intrinsics.json`). Found there:
 12. Re-learn on your own footage
 13. How well the dart vision works (synthetic tests)
 
-Command summary:
+## Command summary
 
 | Command | What it does |
 |---|---|
@@ -95,7 +95,7 @@ On the Jetson:
 
 ```bash
 cd ~
-GIT_LFS_SKIP_SMUDGE=1 git clone https://github.com/HarryHYu/GrappStar.git
+GIT_LFS_SKIP_SMUDGE=1 git clone <address of this project> GrappStar
 cd GrappStar
 git checkout dart-v1
 cd jetson
@@ -578,22 +578,22 @@ The mission steps, in order (the page highlights the current one; `base/spec/D51
 |---|---|---|
 | PREFLIGHT | links, faults, dart seated, battery, videos, a target set | fix what it lists, then Retry; then confirm "Base may move" |
 | AIM | the rail is fixed at 34 degrees; the page says how far to turn the rover and how far to drive it so the target is at the landing range | turn and place the rover, press Rover in place |
-| COCK | the base draws the launcher in about 25 small steps and winds the loose line in after each one, about a minute | confirm Cock |
+| COCK | the base draws the launcher in 24 small steps and winds the loose line in after each one, about a minute | confirm Cock |
 | ARM | the dart's landing detector is armed (it only records; you decide on anchoring) | |
 | FIRE | two confirmations; the base winds the line tight once more, and about 10 seconds later the dart flies | look at the line from 2 m away (closer only with the red safety bar in, in the window just in front of the yoke). Bar out, everyone behind the launcher: Fire, then FIRE NOW |
 | FLIGHT | waits for the dart to say LANDED (or the dart video to go still) | |
 | LANDING_ZONE | landing report, map, verdict; the base is told how much line is out | Anchor, or Retrieve and reshoot |
-| ANCHOR | the dart rights itself if it is not belly down (righting leg from its back, pods from a flank), then the pods go down with the drills turning while the base winds the line in gently. Then the dart says whether it is in the ground (dart program 4.9) | **In the ground:** nothing to do. **NOT SURE** (with the reason): Release and reshoot (best), or Pull gently, at most 5 N until the next shot. A dart with an older program counts as not sure. **NOT in the ground:** Release and reshoot, or Use a hand anchor (the dart comes home and the mission ends). If it cannot right itself (NOT_UPRIGHT), Release and reshoot or Force anchor from the camera picture |
-| CHECK | a test pull (15 N, or 5 N when not sure) that counts only if the pull was really felt and the line stands still. Under 8 N the base winds in gently instead of towing, because a low tow limit is reached by the motor's own start | if it fails: Release and reshoot, or Retry (the dart lets go, anchors again and is checked again). After two failures the page says that the ground is probably too hard |
-| TOW | wind in up to the tow limit and hold; with the dart close the base lowers the limit, because the line then pushes the carriage back (about 0.3 m of the line lies inside the launcher. With three springs 40 N only from 2.3 m of line, 50 N from 3.8 m. With two springs 25 N at 2 m and 34 N at 4 m. So the page must know how many springs are really fitted). Never more than two thirds of the tipping pull, 15 N without the tipping test | Start pulling, then turn the wheels slowly while the line winds in, not faster than the line (about 5 cm each second). At each hold: Take up slack or Rover free. One person watches only the rear wheels. They lift: STOP |
+| ANCHOR | the dart rights itself if it is not belly down (righting leg from its back, pods from a flank), then the pods go down with the drills turning while the base winds the line in gently. Then the dart says whether it is in the ground (dart program 4.9) | first answer "The winch pulls the rope now. Is everybody 2 m away from the rope and behind the launcher?" **Pull** starts it, **Wait** keeps everything still and asks again, no answer is no yes. From then on nobody goes to the dart. **In the ground:** nothing to do. **NOT SURE** (with the reason): Release and reshoot (best), or Pull gently, at most 5 N until the next shot. A dart with an older program counts as not sure. **NOT in the ground:** Release and reshoot, or Use a hand anchor (the dart comes home and the mission ends). If it cannot right itself (NOT_UPRIGHT), Release and reshoot or Force anchor from the camera picture |
+| CHECK | a test pull (15 N, or 5 N when not sure) that counts only if the pull was really felt and the line stands still. At 12 N or less the base winds in gently instead of towing, because a low tow limit is reached by the motor's own start | the same question again: **Pull** or **Wait**. If it fails: Release and reshoot, or Retry (the dart lets go, anchors again and is checked again). After two failures the page says that the ground is probably too hard |
+| TOW | wind in up to the tow limit and hold; with the dart close the base lowers the limit, because the line then pushes the carriage back (how much it allows: `firmware/base/PROTOCOL.md`, "Close-tow cap"). So the page must know how many springs are really fitted. Never more than two thirds of the tipping pull, 15 N without the tipping test | Start pulling, then turn the wheels slowly while the line winds in, not faster than the line (about 5 cm each second). At each hold: Take up slack or Rover free. One person watches only the rear wheels. They lift: STOP |
 | RELEASE | base stops (the gearbox holds the line), then the dart unscrews and folds (about 12 s, in firm ground up to 3 minutes) | if it is not sure that its arms are up (`pods_time_limit`), the next step asks you to go and look |
-| RETRIEVE | the base reels the dart home at full speed down to 1.5 m, then slowly until it seats tail first in the carriage | if the dart did not say that its arms are folded: walk to it, lift it out and lay it down free, then it comes home with 5 N at most |
+| RETRIEVE | the base reels the dart home at full speed down to 1.5 m, then slowly until it seats tail first in the carriage | if the dart did not say that its arms are folded: walk to it, lift it out and lay it down free, then it comes home with 5 N at most. Before every pull home the same question: **Pull** or **Wait** |
 | DONE | mission over; the log folder is shown. A mission that never held the rover ends as ABORTED, not DONE | |
 
 A NO GO verdict comes before the anchor: the dart is not anchored, so it comes straight home by RETRIEVE, and the
 next shot starts at AIM.
 
-If you abort after COCK and before FIRE, the launcher stays drawn and the red **LAUNCHER LOADED** line shows. Red safety bar in before anyone goes near. Press
+If you abort after COCK and before FIRE, the launcher stays drawn and the red **LAUNCHER LOADED** line shows. Yellow plug out, then the red safety bar in, before anyone goes near. Press
 **Recover dart** and fire into a clear area with the tether on, or Start a new mission.
 
 Dry mission in sim, step by step:
@@ -662,7 +662,7 @@ Before the first real launch:
 | No `/dev/grappstar-base` | base serial not saved yet, rules not installed, cable in the UART port, charge-only cable, or a different USB ID | `ls /dev/ttyACM* /dev/ttyUSB*`, `lsusb` (expect 303a:1001). Use the DevKitC port marked USB and a data cable. With only the base plugged in, rerun `bash setup/install.sh --no-apt`, answer `y`, and replug (step 4). If lsusb shows another ID, edit `setup/99-grappstar.rules` |
 | Only `/dev/grappstar-base-uart` | cable in the UART/COM port | move it to the port marked USB |
 | "The dart probably flew", base fault `SWITCH_DISAGREE` after a STOP | a STOP less than about 0.2 s before the shot can come too late | go and look, from 2 m away first, and treat the launcher as loaded until you see it empty. Then **Recover dart** and answer what you saw. Is the dart still in it: press nothing, take the emergency card, box 4 |
-| The console says `LOCKED` and "NO SHOT SEEN" | a `fire` was sent and the launcher never said `RESET` with ok. The sled may hang on the tight line, about 20 cm back; after `clear` and `cock` the launcher would even say READY | keep away, look from 2 m, from behind. Then type what you saw: `i looked, the sled is at the front`, or `i looked, the sled is on the gear, the line is soft`, or `the line is hard`. `stop` and `status` always work. In a terminal: `python3 -m grappstar base looked "i looked, the sled is at the front"`. The lock is the file `jetson/shot_not_seen.json`: never delete it by hand. The operator page has the same lock and the same file |
+| The console says `LOCKED` and "NO SHOT SEEN" | a `fire` was sent and the launcher never said `RESET` with ok. The sled may hang on the tight line, about 20 cm back; after `clear` and `cock` the launcher would even say READY | keep away, look from 2 m, from behind. Then type what you saw: `i looked, the sled is at the front`, or `the line is hard`, or `i looked, the sled is on the gear, the line is soft` and after that `i looked from 2 m, the red bar is in`. Only these two together let the console empty a loaded launcher. No red bar in: it stays locked, do not touch it, treat it as loaded, `docs/safety/EMERGENCY_CARD.pdf`. `stop` and `status` always work. In a terminal: `python3 -m grappstar base looked "i looked, the sled is at the front"`. The lock is the file `jetson/shot_not_seen.json`: never delete it by hand. The operator page has the same lock and the same file |
 | A typed command is "not a command" or "not complete" | a typing mistake: nothing was sent | the answer shows the right spelling. `cal seated`, `set springs 1`, `get free_a`, all others `name=value`, like `jog dir=-1 ms=500` |
 | The operator page refuses every move after a shot | the same lock: `fire` was sent and nobody saw the shot end. A STOP during the shot locks as well | look from 2 m, from behind. Press **Recover dart**. "I looked: the sled is at the front" is asked twice, then it goes on. "Dart is still in it" ends with the emergency card, box 4: the page never offers another shot. The line gives way and the motor works: close the page's program and use the console, it asks for the typed sentence |
 | "GO AND LOOK AT THE LAUNCHER" | the launcher does not know whether its spring is drawn: a stuck contact at the front, no shot seen, or the two motor wires swapped | look from 2 m away first, treat it as loaded. Then **Recover dart** and answer what you see. **Clear fault** does not help here, on purpose |

@@ -2,7 +2,7 @@
 
 | Word | Meaning here |
 |---|---|
-| 3S, 2S | Battery cells in series: 3S LiPo = 3 cells, 9.9 to 12.6 V in use; 2S 18350 = 2 cells, 6.0 to 8.4 V |
+| 3S, 2S | Battery cells in series: 3S LiPo = 3 cells, 9.9 to 12.6 V in use; 2S 18350 = the dart's 2 cells, 7.4 to 8.4 V before use (under 7.4 V: charge first; all numbers in the electronics guide, section 4.1) |
 | AF | Across flats: the spanner size of a nut or hex (M3 nut 5.5 AF) |
 | AWG | Wire size: smaller number = thicker wire. 14 AWG for the wiper, 22 to 28 AWG for signals |
 | Backlash | The small free play between two gears in mesh |

@@ -1,0 +1,26 @@
+{
+ "1a 20 min": {
+  "height_mm": 7.5,
+  "same_outline_percent": 98.4
+ },
+ "1a 60 min": {
+  "height_mm": 31.0,
+  "same_outline_percent": 98.8
+ },
+ "1a end": {
+  "height_mm": 101.6,
+  "same_outline_percent": 99.2
+ },
+ "5 20 min": {
+  "height_mm": 12.2,
+  "same_outline_percent": 98.2
+ },
+ "5 60 min": {
+  "height_mm": 60.4,
+  "same_outline_percent": 99.2
+ },
+ "5 end": {
+  "height_mm": 102.4,
+  "same_outline_percent": 99.3
+ }
+}

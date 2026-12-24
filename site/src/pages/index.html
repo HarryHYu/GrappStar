@@ -2,13 +2,13 @@
 @desc A small dart on a rope and the launcher that throws it, meant to let a stuck rover pull itself out. Designed and simulated, first parts in print, not yet fired.
 @search The home page of GrappStar, a student engineering project: a rover throws an anchor dart on a rope, the dart screws itself into the ground and the rover winches itself out. Scrolling plays the whole mission as a 3D film. It looks like a cut through the ground, with low sun, soil and an orange rope. Also a product story page or an interactive explainer.
 @run js/home.js
-@head <noscript><style>.film{display:block!important;margin:0!important}.film>.stick{display:none!important}.film .still{display:block!important;width:100%}.film .chaps>li{height:auto!important;padding:0!important}.film .cap{position:static!important;max-width:none!important;margin:0!important;padding:26px 6vw 46px}.film .first{height:auto!important}.film .first .under{margin-top:26px}.film .end{display:none}.film [data-play]{display:none}</style></noscript>
+@head <noscript><style>.film{display:block!important;margin:0!important}.film>.stick{display:none!important}.film .still{display:block!important;width:100%}.film .chaps>li{height:auto!important;padding:0!important}.film .cap{position:static!important;max-width:none!important;margin:0!important;padding:26px 6vw 46px}.film .first{height:auto!important}.film .chaps>li:first-child .first{padding:26px 6vw 46px!important}.film .first .under{margin-top:26px}.film .end{display:none}.film [data-play]{display:none}</style></noscript>
 <section class="film" id="film" aria-label="The mission, step by step">
   <div class="stick">
     <picture><source media="(max-aspect-ratio:3/4)" srcset="media/film-hero-tall.webp" width="780" height="1688"><img class="poster" src="media/film-hero.webp" alt="" width="1920" height="1080" fetchpriority="high"></picture>
     <canvas aria-hidden="true"></canvas>
     <div class="labels" aria-hidden="true"></div>
-    <div class="gauge" aria-hidden="true"><svg viewBox="0 0 120 68"><path d="M10 60a50 50 0 0 1 100 0"/><path class="t" d="M10 60h9M24.6 24.6l6.4 6.4M60 10v9M95.4 24.6l-6.4 6.4M110 60h-9"/><path class="n" d="M58 60l2-44 2 44z"/><circle cx="60" cy="60" r="4.5"/></svg><b class="num calc">0 N</b><span>pull in the rope, calculated</span></div>
+    <div class="gauge" aria-hidden="true"><svg viewBox="0 0 120 68"><path d="M10 60a50 50 0 0 1 100 0"/><path class="t" d="M10 60h9M24.6 24.6l6.4 6.4M60 10v9M95.4 24.6l-6.4 6.4M110 60h-9"/><path class="n" d="M58 60l2-44 2 44z"/><circle cx="60" cy="60" r="4.5"/></svg><b class="num calc">0 N</b><span>pull this rover needs, calculated</span></div>
     <button class="btn line play" type="button" data-play hidden>Play the film</button>
     <button class="btn line hear" type="button" aria-pressed="false" hidden>Sound: off</button>
     <div class="knots"><ol></ol></div>
@@ -39,13 +39,13 @@
     <li id="landing"><img class="still" src="media/film-landing.webp" alt="The dart on the ground, its leg swung out" loading="lazy"><div class="cap">
       <h2>It lands any way up, then stands up</h2>
       <p>A sensor feels how the dart lies. A long leg swings out, pushes against the ground and rolls it on to its belly.</p>
-      <p class="fact">Upright in all 125 different landings of the simulation</p>
-      <p class="why">On flat, clean ground inside a program. The real count will be lower.</p></div></li>
+      <p class="fact">In our computer simulation it stands up on smooth ground, level or sloping by up to 15 degrees</p>
+      <p class="why">After 1409 of 1410 simulated landings. On clods, in furrows and on steep slopes it fails more often. Not tested with a real dart yet.</p></div></li>
     <li id="drill"><img class="still" src="media/film-drill.webp" alt="Two drills screwed into the soil" loading="lazy"><div class="cap">
       <h2>Two drills swing down and screw in</h2>
       <p>They turn opposite ways, so their twist cancels. The winch pulls very gently meanwhile, because the tips bite better that way.</p>
       <p class="fact">Tips 46.5 mm deep in 9 to 15 seconds, calculated</p>
-      <p class="why">Whether they bite in real soil is the biggest open question of the project. Two independent sums give anything from 0 to 50 % for ordinary garden soil with a gentle pull. A ten minute test by hand decides it.</p></div></li>
+      <p class="why">Whether they bite in real soil is the biggest open question of the project. By two sums they start in only about 15 to 25 of 100 settled garden soils, with a gentle pull. A twenty minute test by hand decides it.</p></div></li>
     <li id="pull"><img class="still" src="media/film-pull.webp" alt="The rover on a slope, its rope tight to the dart in the ground further up" loading="lazy"><div class="cap">
       <h2>The winch pulls, the dart should hold</h2>
       <p>The harder the rope pulls, the harder the drill arms press on solid stops, like a tent peg that leans away from the tent.</p>
@@ -112,7 +112,7 @@
       <li><a href="launcher.html"><b>The launcher</b><span>One wiper motor, two jobs. Turn the gears yourself and watch the gap come round.</span></a></li>
       <li><a href="proof.html"><b>Proof</b><span>What was checked, what broke on the way, and the empty table that waits for the field.</span></a></li>
       <li><a href="build.html"><b>Build</b><span>Every print file in order, what the parts cost, and the rules that keep eyes and fingers whole.</span></a></li>
-      <li><a href="try.html"><b>Try it</b><span>Choose springs, soil, rover and slope. See whether it would get out.</span></a></li>
+      <li><a href="try.html"><b>Try it</b><span>Would any of this help your robot? Tell us its weight, its ground and the slope.</span></a></li>
     </ul>
   </div>
 </section>

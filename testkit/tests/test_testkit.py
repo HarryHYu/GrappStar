@@ -254,7 +254,7 @@ def test_dart_against_plough_for_both_numbers(made):
     assert c["sand_dry"][1]["more_n"]["diff"] > 0 > c["sand_dry"][2]["more_n"]["diff"]
     text = A.report(R, rows, notes, up, [])[0]
     for words in ("Number 2, up to 120 cm (main question 1): ", "Number 2, up to 120 cm (main question 2): the plough holds more", "Number 1, before 5 cm: the dart holds more", "What it means:", "What it does not mean:", "share the top place", "share the last place",
-                  "says nothing about the published plough", "Two main questions were chosen before the first pull", "**Main question 2 has no answer yet:** dry sand, dart against light scoop."):
+                  "says nothing about the published plough", "Two main questions were chosen before the first pull", "**Main question 2 has no answer yet:** dry sand, dart against one scoop."):
         assert words in text, words
     assert text.count("(main question 1)") == 1 and text.count("(main question 2)") == 1 and "Main question 1 has no answer yet" not in text
 
@@ -268,7 +268,7 @@ def test_the_second_main_question_dry_sand_with_the_scoop(tmp_path):
     c = {q["other"]: q["numbers"][1]["winner"] for q in R["T2"]["compare"]}
     assert not notes and c == {"plough": "other", "scoop": "dart"}
     assert text.count("(main question 2)") == 2 and "Main question 2 has no answer" not in text
-    assert "Main question 1 has no answer yet:** settled moist soil, dart against printed plough" in text and "Dart against light scoop" in text
+    assert "Main question 1 has no answer yet:** settled moist soil, dart against printed plough" in text and "Dart against one scoop" in text
     assert set(A.MAIN) == {("loam_settled", "low rope", "plough", 2), ("sand_dry", "low rope", "plough", 2), ("sand_dry", "low rope", "scoop", 2)}
     for t in (read("README.md"), read("protocols", "T2_pull_out.md")):
         assert "24 December 2026" in t and "whatever comes out" in t and "loose dry sand" in t
@@ -448,9 +448,148 @@ def test_check_code_names_a_changed_file(tmp_path):
     assert [n for n in notes if "check code" in n] and [n for n in notes if "put right after it was saved, 2000-01-02 10:00 peak_kg was 1.2" in n]
 
 
+# ---- the small tests
+def small(tmp_path, tid, rows):
+    json.dump(dict(kit="grappstar_testkit", rows={tid: [dict(dict(date="2000-01-01", nr=str(i + 1), left_out="no", row_id=str(i)), **r) for i, r in enumerate(rows)]}), open(tmp_path / "x.json", "w"))
+    return A.analyse(str(tmp_path))[0][tid]
+
+
+def cups(shape, g, how="dug", material="salt", extra="none"):
+    return [dict(material=material, tin_l="30", tin_w="20", tin_d="5", shape=shape, extra=extra, guess="100", cup_g=str(x), how=how) for x in g]
+
+
+@pytest.mark.parametrize("g, how, material, want", [((150, 160), "dug", "salt", "few"), ((150, 160, 170), "dug", "salt", "digs"), ((40, 45, 50), "dug", "salt", "weak"), ((10, 12, 15), "dug", "salt", "slides"),
+                                                    ((90, 95, 99), "slid", "salt", "slides"), ((65, 65, 65), "dug", "sand", "weak"), ((50, 50, 50), "dug", "sugar", "digs")])
+def test_verdicts_of_the_kitchen_table(tmp_path, g, how, material, want):
+    assert small(tmp_path, "S1", cups("scoop", g, how, material))[0]["shapes"][0]["verdict"] == want
+
+
+def test_the_kitchen_table_calculates_up(tmp_path):
+    a = small(tmp_path, "S1", cups("scoop", (180, 192, 200), material="sand") + cups("small", (80, 80, 80), material="sand") + cups("plough", (96, 96, 96), material="sand"))[0]
+    assert a["big_kg"] == near(192 / 1.2 / 30) and a["cubed"] == near(2.4) and a["plough_over"] == near(0.5)
+    assert small(tmp_path, "S1", cups("scoop", (180, 192, 200), material="rice"))[0]["big_kg"] is None
+
+
+def bites(ground, push, lean, depths, part="first"):
+    return [dict(part=part, dents="two", ground=ground, push_g=str(push), lean_deg=str(lean), guess="1", mm10="0", mm40=str(d), going="yes" if d > 20 else "") for d in depths]
+
+
+@pytest.mark.parametrize("a, flat, one, bed, door", [((30, 30, 3), (30, 30, 3), (30,) * 3, (30,) * 3, "yes"), ((30, 3, 3), (30,) * 3, (30,) * 3, (30,) * 3, "half"), ((3,) * 3, (3,) * 3, (3,) * 3, (3,) * 3, "no"),
+                                                     ((3,) * 3, (3,) * 3, (3,) * 3, (3, 3, 10), "half"), ((3,) * 3, (3,) * 3, (3,) * 3, (3, 3), "few"), ((30,) * 3, (30,) * 2, (30,) * 3, (30,) * 3, "few"), ((30,) * 3, (30,) * 3, (3,) * 3, (3,) * 3, "check")])
+def test_the_three_doors(tmp_path, a, flat, one, bed, door):
+    assert small(tmp_path, "S2", [dict(q, turned="wrong") for q in bites("ordinary", 150, 45, (2, 3, 4))] + bites("ordinary", 150, 45, a) + bites("ordinary", 150, 20, flat) + bites("ordinary", 1000, 45, one) + bites("bed", 1000, 45, bed))["door"] == door
+
+
+@pytest.mark.parametrize("wrong, door", [((), "few"), ((25, 26, 27), "hand"), ((19, 20, 21), "yes"), ((3, 3), "few")])
+def test_a_yes_needs_the_thread_and_not_the_hand(tmp_path, wrong, door):
+    r = bites("ordinary", 150, 45, (30,) * 3) + bites("ordinary", 150, 20, (30,) * 3) + bites("ordinary", 1000, 45, (30,) * 3) + bites("bed", 1000, 45, (30,) * 3) + [dict(q, turned="wrong") for q in bites("ordinary", 150, 45, wrong)]
+    assert small(tmp_path, "S2", r)["door"] == door
+
+
+def test_spoiled_tries_are_counted_the_other_way_too(tmp_path):
+    ok, bad = cups("scoop", (150, 160, 170)), [dict(q, left_out="yes", why_left_out="x", spoiled_when="after") for q in cups("scoop", (5, 6, 7, 8), "slid")]
+    early = [dict(cups("scoop", ("",))[0], how="", left_out="yes", why_left_out="slipped", spoiled_when="before")]
+    small(tmp_path, "S1", ok + bad + early)
+    R, rows, notes, up = A.analyse(str(tmp_path))
+    assert R["ends"] == {"without": {"S1|salt|scoop|none": "digs"}, "with": {"S1|salt|scoop|none": "slides"}} and A.changed_by_spoiled(R["ends"]) == ["S1|salt|scoop|none"]
+    text = A.report(R, rows, notes, up, [])[0]
+    assert "**5 spoiled tries, 4 of them marked after the number was seen**" in text and "OPEN" in text and not any("NOT USED" in n for n in notes)
+    small(tmp_path, "S1", ok + early)
+    assert "No answer changes" in A.report(*A.analyse(str(tmp_path)), [])[0]
+
+
+def test_a_drill_that_stopped_past_2_cm_is_no_yes():
+    assert [A.bite_of(q) for q in (dict(mm10=25.0, going="yes"), dict(mm10=25.0, going="no"), dict(mm10=20.0, mm20=20.0, mm40=20.0, going="yes"), dict(mm10=3.0), dict(mm10=3.0, mm20=4.0, mm40=9.0))] == ["yes", "between", "between", "between", "no"]
+
+
+@pytest.mark.parametrize("short, long, want", [((3, 3), (), "few"), ((3, 2.5, 1), (), "slide"), ((3, 2.4, 1), (), "long"), ((1, 1, 1), (3, 3, 2.5), "slide_long"), ((1, 1, 1), (3, 3, 2.4), "stop")])
+def test_the_small_screw(tmp_path, short, long, want):
+    rows = [dict(soil_no="1", soil_kind="loam_settled", rover_kg="3", tip=t, guess="3", depth_cm="8", stopped="stood", peak_kg=str(x), ended="moved") for t, l in (("short", short), ("long", long)) for x in l]
+    assert small(tmp_path, "S3", rows)[0]["next"] == want
+
+
+@pytest.mark.parametrize("rover, short, long, want", [("5", (3, 3, 3), (), "stop"), ("5", (4, 4.5, 1), (), "slide"), ("", (3, 3, 3), (), "stop"), ("5", (3, 3, 3), (3, 3, 3), "stop"), ("2", (1.8, 1.9, 0), (), "slide"), ("2", (1, 1, 1), (1.8, 1.8, 2), "slide_long")])
+def test_push_and_mark_of_the_small_screw_belong_together(tmp_path, rover, short, long, want):
+    """1.5 kg of push is a 5 kg rover, and that one has to be held with 4 kg, not with 2.5"""
+    rows = [dict(soil_no="1", soil_kind="loam_settled", rover_kg=rover, tip=t, guess="3", depth_cm="8", stopped="stood", peak_kg=str(x), ended="moved") for t, l in (("short", short), ("long", long)) for x in l]
+    assert small(tmp_path, "S3", rows)[0]["next"] == want
+
+
+def hour(**k):
+    return [dict(soil_no="1", soil_kind="loam_settled", press_kg=p, hole=h, nr=str(i + 1), guess="3", depth_cm="4", line="loose", turning_g="90", key="off", peak_kg=str(x), ended="moved") for (p, h), l in ((("0.6", "no"), k["a"]), (("0.9", "no"), k["b"]), (("1.5", "no"), (1, 1, 1)), (("0.9", "yes"), k["c"])) for i, x in enumerate(l)]
+
+
+@pytest.mark.parametrize("a, b, c, want", [((0, 0, 0), (0, 0), (3, 3, 3), "few"), ((0, 0, 0), (2.5, 3, 0), (0, 0, 0), "ten"), ((1.8, 2, 0), (0, 0, 0), (0, 0, 0), "ten"), ((0, 0, 0), (3,) * 11 + (0, 0), (0, 0, 0), "go"), ((0, 0, 0), (3,) * 10 + (0, 0, 0), (0, 0, 0), "cannot"),
+                                           ((0, 0, 0), (0, 0, 0), (3, 3, 0), "ten"), ((0, 0, 0), (0, 0, 0), (3,) * 11 + (0, 0), "hole"), ((0, 0, 0), (0, 0, 0), (3,) * 9 + (0,) * 4, "nohole"), ((0, 0, 0), (1, 1, 2), (0, 0, 3), "drop"), ((0, 0, 0), (1.5, 2.4, 0), (0, 0, 0), "wheel"), ((0, 0, 0), (0, 2, 3), (0, 0, 0), "mixed")])
+def test_the_first_hour(tmp_path, a, b, c, want):
+    assert small(tmp_path, "S5", hour(a=a, b=b, c=c))[0]["next"] == want
+
+
+@pytest.mark.parametrize("yes, n, want", [(9, 9, "few"), (5, 10, "dead"), (6, 10, "again"), (7, 10, "again"), (8, 10, "passed")])
+def test_the_ten_drops(tmp_path, yes, n, want):
+    assert small(tmp_path, "S6", [dict(ground="sand", nr=str(i + 1), guess="6", nose="yes" if i < yes else "no") for i in range(n)])["verdict"] == want
+
+
+@pytest.mark.parametrize("ratio, want", [((2,) * 7, "few"), ((2.1,) * 7 + (0.9,), "two"), ((1.5,) * 8, "helps"), ((1.1,) * 8, "low"), ((1.4,) * 5 + (0.9,) * 3, "more"), (((1.4,) * 5 + (0.9,) * 3) * 2, "open"), ((2,) * 5 + (0.9,) * 3, "open")])
+def test_the_wheel_test(tmp_path, ratio, want):
+    rows = [dict(material="salt", friction_g="85", wheels=k, round=str(i + 1), nr=str(i + 1), guess="9", cup_g=str(round(100 * (x if k == "blocked" else 1)))) for i, x in enumerate(ratio) for k in ("turning", "blocked")]
+    a = small(tmp_path, "S7", rows)[0]
+    assert a["verdict"] == want and a["share"] == near(100 / (185 * 1.7 ** 0.5))
+
+
+@pytest.mark.parametrize("a, b, want", [(7, 8, "passed"), (7, 7, "dead"), (6, 9, "passed"), (6, 8, "dead")])
+def test_twenty_drops(tmp_path, a, b, want):
+    assert small(tmp_path, "S6", [dict(ground="sand", nr=str(i + 1), guess="6", nose="yes" if i < a or 10 <= i < 10 + b else "no") for i in range(20)])["verdict"] == want
+
+
+def test_a_spoiled_pull_takes_its_whole_round_with_it(tmp_path):
+    rows = [dict(material="salt", wheels=k, round=str(i), nr=str(i), guess="9", cup_g="200" if k == "blocked" else "100") for i in range(1, 9) for k in ("turning", "blocked")]
+    rows[0].update(left_out="yes", why_left_out="x", spoiled_when="after")
+    assert small(tmp_path, "S7", rows)[0]["verdict"] == "few" and small(tmp_path, "S7", rows + [dict(r, round="9", left_out="") for r in rows[2:4]])[0]["used"] == 8
+
+
+@pytest.mark.parametrize("tied, free, want", [((0,), ((50, 2),) * 4, "few"), ((0,), ((50, 2),) * 4 + ((10, 2),), "works"), ((0,), ((50, 2),) * 3 + ((50, 12), (10, 0)), "open"), ((0,), ((40, 9),) * 2 + ((39, 0),) * 3, "fails"),
+                                              ((3,), ((50, 2),) * 5, "cure"), ((3, 1), ((50, 2),) * 5, "works"), ((0,), ((50, 2),) * 8 + ((0, 0),) * 2, "works")])
+def test_the_winch_rescue(tmp_path, tied, free, want):
+    rows = [dict(soil_no="1", soil_kind="bed_dug", kind=k, guess="2", peak_kg="1.5", cart_cm=str(c), slip_cm=str(s), gave="nothing") for k, c, s in [("tied", c, 0) for c in tied] + [("free", c, s) for c, s in free]]
+    assert small(tmp_path, "S4", rows)[0]["verdict"] == want
+
+
+def test_the_text_comes_back_from_a_chat(tmp_path):
+    kit = dict(kit="grappstar_testkit", rows=dict(S1=[dict(r, row_id=str(i), note='a "{" in it') for i, r in enumerate(cups("scoop", (150, 160, 170)))], S9=[dict(nr="1")]))
+    kit["check"] = A.check_code(kit["rows"])
+    put(tmp_path, "chat.txt", "Hello {you}, my numbers:\n```json\n" + json.dumps(kit, indent=1) + "\n```\nIs that good?")
+    put(tmp_path, "words.txt", "no numbers here")
+    R, rows, notes, _ = A.analyse(str(tmp_path))
+    assert R["S1"][0]["shapes"][0]["verdict"] == "digs" and not any("check code" in n for n in notes) and any("S9" in n and "NOT READ" in n for n in notes)
+
+
+def test_small_predictions_are_those_of_the_sheets():
+    d = os.path.join(KIT, "..", "docs", "next_version")
+    if not os.path.isdir(d):
+        pytest.skip("only the test kit is here")
+    p = json.load(open(os.path.join(d, "table_test", "prediction_table.json"), encoding="utf-8"))
+    for k, n in dict(scoop="scoop", plough="plough", plate="plate", block="block with 50 g of coins", small="small scoop", flat="flat scoop").items():
+        assert list(A.SMALL["cup"][k]) == p[n]
+    assert [A.SMALL["grains"][k] for k in ("sand", "sugar", "rice")] == [p["other_materials_times"][k] for k in ("dry sand", "sugar", "rice")]
+    b = open(os.path.join(d, "drill_bite", "BITE_TEST.md"), encoding="utf-8").read()
+    on_sheet = re.findall(r"\| (\d to \d of 3) \|", b)
+    assert b.index("| **Ordinary ground**") < b.index("| **Bed,**") and len(on_sheet) == 7          # the sheet starts with ordinary ground, the list in analyse.py with the bed
+    # since 24 December the sheet has three tries turned the WRONG way in place of ordinary ground at 300 g; analyse.py still knows that push, the phone page shows that line only when somebody typed it
+    assert re.search(r"\| 150 g, \*\*WRONG way\*\* \|.*\| 0 of 3 \|", b)
+    bite = [f"{x} to {y} of 3" for x, y in A.SMALL["bite"].values()]
+    assert bite[:4] + [bite[4]] + bite[6:] == on_sheet[3:] + on_sheet[:3]
+    h = open(os.path.join(d, "set_before", "machine", "FIRST_HOUR.md"), encoding="utf-8").read()
+    assert all(f"{k[:3]} kg {v} cm" in h.replace("goes ", "").replace(" deep", "") for k, v in A.SMALL["hour_depth_cm"].items() if v) and "2 of 3** at 0.9 kg hold **2.5 kg**" in h and "8 of 10 hold it: go on" in h and "Stop at 3 kg" in h and "200 g is the limit" in h
+    s = open(os.path.join(d, "set_before", "TEST_SHEET.md"), encoding="utf-8").read()
+    assert "0.6 kg for a 2 kg rover, 0.9 kg for 3 kg, 1.5 kg for 5 kg" in s and "For 2 kg it is 1.8 kg. A 5 kg rover would need 4 kg" in s and "2.5 kg: passed" in s and "0.4 (0 to 1.5) / 0.9 (0.2 to 3+)" in s and "1.0 (0.2 to 5) / 2.4 (0.6 to 3+)" in s
+    q = open(os.path.join(d, "one_scoop", "make_sheet.py"), encoding="utf-8").read()
+    assert "7 of 10" in q and "8 or more: passed. 5 or fewer: dead.</b> 6 or 7: ten more drops, and 15 of all 20 must be a yes. Fewer: dead." in q
+
+
 def test_committed_made_up_files_are_marked_and_fresh(made):
     names = sorted(os.listdir(os.path.join(HERE, "made_up")))
-    assert len(names) == 10 and all(n.startswith("MADE_UP_") for n in names)
+    assert len(names) == 17 and all(n.startswith("MADE_UP_") for n in names)
     for n in names:
         assert read("tests", "made_up", n) == open(os.path.join(made[0], n), encoding="utf-8").read()
         assert all("MADE UP" in l for l in read("tests", "made_up", n).splitlines()[1:])

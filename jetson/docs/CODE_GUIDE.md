@@ -182,7 +182,7 @@ drive the rover.
 | FLIGHT | line out | `/status` | the dart says LANDED, or the video goes still | if nothing: Dart is down, or Abort |
 | LANDING_ZONE | `set line_m` | `/flightlog` | the analysis (section 6) | **Anchor** or **Retrieve and reshoot** |
 | ANCHOR | `creep` while the dart says `deploy + drills` or `drills finishing` | `/auto` | ANCHORED (up to 260 s) | `ground` not_in: Release and reshoot, or Use a hand anchor; not_sure or `arms_on_stops` not true: Release and reshoot, or Pull gently (5 N) |
-| CHECK | `tow` to 15 N; under 8 N `creep` until it says `tension` | | `LIMIT` (or `CREEP` `tension`), then 2 s of hold, line still | failed: Release and reshoot, or Retry (release, anchor, check again) |
+| CHECK | `tow` to 15 N; at 12 N or less `creep` until it says `tension` | | `LIMIT` (or `CREEP` `tension`), then 2 s of hold, line still | failed: Release and reshoot, or Retry (release, anchor, check again) |
 | TOW | `tow` to the tow limit, `stop` between rounds | `moving` watched | `LIMIT` each round; stops at once when the dart says that its anchor moves | **Start pulling** or **Let the dart go**; each round: **Take up slack**, **Rover free**, Abort; less than 0.6 m of line left: who came to whom, then it lets go |
 | RELEASE | `stop` | `/release` | "released" (up to 180 s) | |
 | RETRIEVE | `retrieve` | | `SEATED` | |

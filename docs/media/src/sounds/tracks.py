@@ -6,6 +6,8 @@ and the picture: a motor shown 8 times faster is played about 3 times higher, no
 camera with a microphone is made audible.
 
 Loudness inside a film is written down in dB, like on a mixing desk: put() for one event (its peak), run() for something that goes on (its loud parts, 20 ms)."""
+import os
+
 import numpy as np
 from scipy.ndimage import gaussian_filter1d
 from scipy.signal import find_peaks
@@ -15,7 +17,7 @@ from .lib import SR, add, body, click, coil, conv, creak, db, env, hp, hump, kno
 TAIL = 1.0
 WORM = 50                      # teeth of the white wheel: not measured yet, wheels of this size (55 mm) have 40 to 60
 RATIO, POLES, PINION = 150.0, 6, 10          # gear motor of a drill, 12 V, 100 turns a minute: 1:150 on a 15000 motor (common; not measured), pushes for each turn, teeth of its first gear
-OUT = ("a_draw", "b_shot", "c_flight", "d_righting", "e_drills", "f_pull", "g_home")
+OUT = ("a_draw", "b_shot", "c_flight", "d_righting", "e_drills", "f_pull", "g_home", "o_scoop_cut")
 _NOW = {}                      # first version of a film -> the version that is being made (f_pull -> f_pull2)
 BEST = dict(a_draw="c", b_shot="c", e_drills="b")                                      # the variant that is used; sound.py compare shows all three
 
@@ -135,20 +137,26 @@ def burst(r, crumbs, die, sec=0.3, **k): j = np.arange(int(sec * SR)) / SR; retu
 def put_soil(D, at, Y, d): add(D.X, at, Y * (db(d) / (np.abs(Y).max() + 1e-9)))
 
 
-def d_righting(kind=None):
-    """comes in at 7 m/s, hits the soil, tumbles, lies on its back; the leg pushes, soil gives way under it, the dart falls over, rocks twice, the leg folds back"""
-    D = Desk("d_righting"); F, n, t, r = D.F, D.n, D.t, D.r; G = C.Landing(); tm = F.tm(t); at = lambda x: np.interp(tm, G.t, x); rate = np.gradient(tm) * SR; H = hull(); slip = np.zeros(n); on = np.zeros(n)
+def d_righting(kind=None, name="d_righting", G=None, T=dict(air=0.05, on=1.30, dig=(1.40, 1.42, 5.45), strain=[1.3, 1.5, 5.3, 5.7, 6.3, 6.4, 8.5], end=8.7)):
+    """comes in at 7 m/s, hits the soil, tumbles, lies on its back; the leg pushes, soil gives way under it, the dart falls over, rocks twice, the leg folds back. T: moments of the landing G, s"""
+    D = Desk(name); F, n, t, r = D.F, D.n, D.t, D.r; G = G or C.Landing(); tm = F.tm(t); at = lambda x: np.interp(tm, G.t, x); rate = np.gradient(tm) * SR; H = hull(); slip = np.zeros(n); on = np.zeros(n)
     for k in ("nose", "tail"): c = 1 / (1 + np.exp((at(G.h[k]) - 0.006) / 0.0015)); slip += c * at(G.slip[k]); on = np.maximum(on, c)
     q = 900 * np.clip(slip * np.clip(rate, 0, 1.3) ** 0.6, 0, 3.0) ** 0.75 * np.clip(at(gaussian_filter1d(G.push, 0.8)) / 9.81 * on, 0, 6) ** 0.5; D.run2(soil(smooth(q, 0.004), r, 0.45, 0.0, 0.22, 2.0, 0.35, 0.4), -23)          # the hull slides and rolls on the soil
     pk, _ = find_peaks(G.push, height=38, distance=6); last = -1.0
     for i, a in zip(pk, np.interp(G.t[pk], F.pts[:, 1], F.pts[:, 0])):                      # every blow of the ground, louder with the speed that is lost
-        if G.t[i] > 8.7 or a - last < 0.03: continue
+        if G.t[i] > T["end"] or a - last < 0.03: continue
         g = min(G.push[i] / 260.0, 1.5); d = 9 * np.log10(g); last = a; a -= 0.002; D.put(a, thump(r.uniform(88, 118), 0.15 + 0.05 * min(g, 1), r, 0.6), -17 + d); D.put(a, knock(0.0010 - 0.0004 * min(g, 1), H, r, 0.3), -15 + d, r.uniform(-0.2, 0.2)); put_soil(D, a, burst(r, 1700, 0.040, wet=0.42, spread=0.35, big=1.8, rub=0.3, low=0.2), -15 + 0.8 * d)
         if g > 0.25: D.mark(a, "blow")
     # the leg motor: a small worm gear motor inside the dart
-    leg = at(G.leg); vl = np.abs(speed(leg, 0.03)); run = smooth(np.clip(np.where(t > F.at(1.30), vl, 0) / 14.0, 0, 3.4) ** 0.55 * (vl > 4), 0.03); strain = np.interp(tm, [1.3, 1.5, 5.3, 5.7, 6.3, 6.4, 8.5], [0.5, 1.0, 1.0, 0.25, 0.25, 0.35, 0.35]); w = 132.0 * run * (1 - 0.14 * strain); D.run(lp(conv(motor(w, r, POLES, 1, 132.0, tone=1.1, hiss=0.5) + 0.35 * motor(w, r, 23, 1, 132.0, tone=0, hiss=0), L.n20_case()), 3600, 1), -30, 0.05)
-    a, b = F.at(1.42), float(t[np.nonzero(leg > 1.2)[0][-1]]); q = ((tm > 1.40) & (tm < 5.45)) * 70 * np.exp(1.3 * slow(n, 0.10, r) - 0.4) * np.clip(vl / 14.0, 0, 1.5); D.run2(soil(smooth(q, 0.02), r, 0.55, -0.1, 0.12, 1.7, 0.9, 0.3), -24); put_soil(D, a, burst(r, 900, 0.04, wet=0.5, pan=-0.1, spread=0.12, big=1.9, rub=0.3, low=0.6), -21); D.mark(a, "leg in the soil")
-    y, s = click((0.130, 0.036, 0.006), "PPA-CF", H, r, 0.8); D.put(b, y, -12, 0.05, s); D.mark(b, "leg folded"); D.run(rush(np.where(tm < 0.05, at(G.v), 0), r, 380.0), -24, -0.25); return D
+    leg = at(G.leg); vl = np.abs(speed(leg, 0.03)); run = smooth(np.clip(np.where(t > F.at(T["on"]), vl, 0) / 14.0, 0, 3.4) ** 0.55 * (vl > 4), 0.03); strain = np.interp(tm, T["strain"], [0.5, 1.0, 1.0, 0.25, 0.25, 0.35, 0.35]); w = 132.0 * run * (1 - 0.14 * strain); D.run(lp(conv(motor(w, r, POLES, 1, 132.0, tone=1.1, hiss=0.5) + 0.35 * motor(w, r, 23, 1, 132.0, tone=0, hiss=0), L.n20_case()), 3600, 1), -30, 0.05)
+    a, b = F.at(T["dig"][1]), float(t[np.nonzero(leg > 1.2)[0][-1]]); q = ((tm > T["dig"][0]) & (tm < T["dig"][2])) * 70 * np.exp(1.3 * slow(n, 0.10, r) - 0.4) * np.clip(vl / 14.0, 0, 1.5); D.run2(soil(smooth(q, 0.02), r, 0.55, -0.1, 0.12, 1.7, 0.9, 0.3), -24); put_soil(D, a, burst(r, 900, 0.04, wet=0.5, pan=-0.1, spread=0.12, big=1.9, rub=0.3, low=0.6), -21); D.mark(a, "leg in the soil")
+    y, s = click((0.130, 0.036, 0.006), "PPA-CF", H, r, 0.8); D.put(b, y, -12, 0.05, s); D.mark(b, "leg folded"); D.run(rush(np.where(tm < T["air"], at(G.v), 0), r, 380.0), -24, -0.25); return D
+
+
+def d_righting2(kind=None):
+    """the landing worked out with the dart's program 4.8: the same sounds at its own moments, and after the leg the two arms, which turn the dart upright"""
+    G = C.Landing(os.path.join(C.SRC, "data", "landing_v48.json")); D = d_righting(kind, "d_righting2", G, dict(air=0.004, on=1.63, dig=(1.66, 1.68, 4.45), strain=[1.55, 1.75, 4.15, 4.45, 5.2, 5.3, 7.6], end=10.0)); F, t, r = D.F, D.t, D.r; pod = np.interp(F.tm(t), G.t, G.pod); vp = np.abs(speed(pod, 0.03)) * (F.tm(t) > 8.3); H = hull()
+    arm_motor(D, 95.0 * smooth(np.clip(vp / 9.0, 0, 1.6) ** 0.5 * (vp > 0.8), 0.04), -31); a, b = F.at(8.5), F.at(9.68); y, s = click((0.034, 0.019, 0.012), "PPA-CF", H, r, 0.7); D.put(a, y, -20, 0, s); D.put(b, knock(0.0014, H, r), -21); D.mark(a, "arms push"); D.mark(b, "upright"); return D
 
 
 # ------------------------------------------------------------------------------------------------ e the drills
@@ -161,7 +169,7 @@ def drill_in(F, t, side):
     for i, (b, c) in enumerate(zip(tm, a)):
         M = F.m.dart(b); g = np.radians(c); p = (M @ [50.0, y, 11.0, 1])[:3]; e = (M @ [50.0 + 102.6 * np.cos(g), y, 11.0 - 102.6 * np.sin(g), 1])[:3]; hz, tz = p[2] - C.GZ, e[2] - C.GZ - 6.0; S[i] = 0 if tz >= 0 else min(94.0, 102.6 * tz / (tz - hz))
         if i == len(q) // 2: P = scene(e, F.o)
-    return np.interp(t, q, S), F.pan(P)[0]
+    return np.interp(t, q, S), F.pan(P, F.env["c"] if F.name == "e_drills2" else 0.0)[0]          # e_drills2 shows the drill from near by
 
 
 def drills(D, kind="b", high=1.0, back=False, d_motor=-30.0, d_soil=-13.0):
@@ -263,6 +271,23 @@ def g_home3(kind=None):
     D.put(touch, knock(0.0012, mix((H, 1.0), (B["rail"], 0.4)), r, 0.3), -17, at(touch)); D.put(lies, knock(0.0008, mix((H, 1.0), (B["rail"], 0.9)), r, 0.3), -11, at(lies)); D.put(lies + 0.045, knock(0.0006, mix((H, 0.7), (B["rail"], 1.0)), r, 0.3), -17, at(lies))
     D.run(conv(D.noise(lambda f, q: hump(f, 800.0, 8, 8)), H) * smooth(np.clip(slide / 0.5, 0, 1.3) * np.interp(t, [touch, touch + 0.02, lies, lies + 0.02, seat, seat + 0.01], [0, 0.45, 0.45, 1, 1, 0]), 0.008), -31, px); y, z = click((0.141, 0.052, 0.006), "PPA-CF", mix((B["rail"], 1.0), (H, 0.8)), r, 0.8); D.put(seat, y, -8, at(seat), z)
     D.log = [(T0, "drills turn back"), (sits, "dart sits down"), (home, "arms folded"), (R0, "winch pulls"), (c, "second camera"), (lift, "tail goes up"), (hang, "dart hangs"), (touch, "dart at the roller"), (lies, "dart in the rail"), (seat, "dart seated")]; return D
+
+
+def o_scoop_cut(kind=None):
+    """the line comes up out of the sand and is tight, the scoop tips and its nose bites; then dry sand runs and rubs, deeper and louder the harder the line pulls, the line's note climbs with the calculated force;
+    it stops, the last grains trickle, plastic and line creak under the load"""
+    D = Desk("o_scoop_cut"); F, n, t, r = D.F, D.n, D.t, D.r; d = np.load(os.path.join(C.SRC, "data", "scoop_cut.npz")); P = d["path"].astype(float); q = np.arange(n // 240 + 2) / 200.0; w = np.array([np.mean([F.tm(a + b) for b in np.linspace(-0.16, 0.16, 17)]) for a in q]) / 1000          # as in the recipe: the times are rounded off
+    at = lambda k: np.interp(t, q, np.interp(w, P[:, 0], P[:, k])); x, z, a, ten = at(1), at(2), at(3), at(4); end = float(P[-1, 0]); v = np.abs(speed(np.interp(t, q, w), 0.03)); turn = np.abs(speed(np.degrees(a), 0.03)); T1, T2, T3 = float(F.pts[1, 0]), F.at(12.0), F.at(1000 * end - 2)
+    B = unit(mix((unit(body(*plate(0.137, 0.150, 0.0035, "PLA", 20, r, 0.10))), 1.0), (unit(body(*plate(0.215, 0.019, 0.0105, "PLA", 12, r, 0.09))), 0.7))); deep = np.clip(ten / 50.0, 0, 1); px = np.clip(-0.25 + 0.0 * t, -1, 1)
+    D.run(hp(string(smooth(0.5 / 1.3 * np.sqrt(np.maximum(ten, 0.6) / 0.00062), 0.03), 0.0025 * np.abs(r.standard_normal(n)) * (t > T1) * (0.15 + deep) * np.interp(t, [T3, T3 + 0.7], [1, 0.12]), r, 30, 0.6, 8.0), 200), -35, -0.4)
+    D.run(lp(hp(r.standard_normal(n), 1200), 5200) * smooth(np.interp(t, [T1 - 0.45, T1 - 0.08, T1 + 0.02], [0, 1, 0]), 0.02), -36, -0.4); D.put(T1, knock(0.0010, B, r, 0.3), -12, -0.1); D.put(T2, thump(120, 0.12, r, 0.7), -12, 0.1); D.put(T2, knock(0.0008, B, r, 0.3), -13, 0.1)          # the line lifts out of the sand; tight; the nose goes in
+    quiet = 1 - 0.75 * sum(np.exp(-((t - b - 0.02) / 0.10) ** 2) for b in (T1, T2, T3))          # the sand steps back for a moment where something happens
+    D.run2(quiet[:, None] * soil(smooth(5 * turn * (t < T2 + 0.6) + 2600 * v * (0.25 + deep) * np.exp(0.40 * slow(n, 0.09, r) + 0.25 * slow(n, 0.3, r)), 0.01), r, 0.08, 0.0, 0.30, 1.2, 0.9, 0.55), -19); D.run(D.noise(lambda f, q: hump(f, 2600.0, 9, 8)) * smooth(v * (0.3 + deep), 0.03) * quiet, -27)          # dry sand: many small light grains, a hiss over them
+    b = T2 + 0.5
+    while b < T3: D.put(b, knock(r.uniform(0.0004, 0.0010), B, r, 0.4), r.uniform(-34, -27), r.uniform(-0.2, 0.2)); b += r.uniform(0.12, 0.40)          # single stones on the blade
+    for b in (T3 - 0.55, T3 - 0.30, T3 + 0.42): D.put(b, creak(r.uniform(0.08, 0.15), r, r.uniform(38, 60), r.uniform(60, 100), B), r.uniform(-28, -23), r.uniform(-0.2, 0.2))
+    D.put(T3, thump(88, 0.18, r, 0.5), -12); D.put(T3, knock(0.0012, B, r, 0.3), -11); put_soil(D, T3, soil(np.interp(np.arange(int(1.1 * SR)) / SR, [0, 0.03, 0.4, 1.1], [300, 160, 24, 2]), r, 0.05, 0.1, 0.3, 1.2, 0.3, 0.2), -25)
+    D.log = [(T1, "line tight"), (T2, "nose bites"), (T3, "sand holds")]; return D
 
 
 # ------------------------------------------------------------------------------------------------ h, i the two machines go together
@@ -381,13 +406,13 @@ def i_build_launcher(kind=None): return building("i_build_launcher")
 def turn_dart(kind=None): return Desk("turn_dart")
 def turn_launcher(kind=None): return Desk("turn_launcher")
 FILMS = {f.__name__: f for f in (turn_dart, turn_launcher, a_draw, b_shot, c_flight, d_righting, e_drills, f_pull, g_home, h_build_dart, i_build_launcher, j_gears, k_glass, m_glass_launcher)}
-LATER = {f.__name__: f for f in (g_home3,)}          # later versions of a film that show something else, so they have sounds of their own; all others are made like the first version
+LATER = {f.__name__: f for f in (d_righting2, g_home3, o_scoop_cut)}          # later versions of a film that show something else, so they have sounds of their own; all others are made like the first version
 
 
 # ------------------------------------------------------------------------------------------------ the finished track of one film
 AIR, ROOM, TURN = -47.0, -58.0, -46.0          # wind and room under the sounds, and the room alone in the two films that run in a circle, dB
-LUFS = dict(a_draw=-18, b_shot=-19, c_flight=-21, d_righting=-22, e_drills=-19, f_pull=-20, g_home=-20, h_build_dart=-23, i_build_launcher=-22, j_gears=-20, k_glass=-25, m_glass_launcher=-23)
-START = dict(a_draw=3.0, b_shot=14.0, c_flight=23.0, d_righting=31.0, e_drills=42.0, f_pull=52.0, g_home=62.0)          # which piece of the one bed of air a film takes
+LUFS = dict(a_draw=-18, b_shot=-19, c_flight=-21, d_righting=-22, e_drills=-19, f_pull=-20, g_home=-20, h_build_dart=-23, i_build_launcher=-22, j_gears=-20, k_glass=-25, m_glass_launcher=-23, o_scoop_cut=-21)
+START = dict(a_draw=3.0, b_shot=14.0, c_flight=23.0, d_righting=31.0, e_drills=42.0, f_pull=52.0, g_home=62.0, o_scoop_cut=70.0)          # which piece of the one bed of air a film takes
 CIRCLE = ("m_glass_launcher",)          # films with sounds that run in a circle
 _AIR = {}
 

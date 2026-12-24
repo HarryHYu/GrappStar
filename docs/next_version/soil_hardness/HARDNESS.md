@@ -9,7 +9,9 @@
 - **The fork still wins in the garden, but by less, and only with its hammer.** Fully in: dug bed 37 to 73 %, settled loam 5 to 52 %. Mostly it stops part way. In dry sand it no longer wins: 6 N, like today's dart.
 - **This is a sum, not a test.** Test T1 part A (one drill, your hand, a kitchen scale) can prove it wrong in 45 minutes. Do that before you change anything.
 
-**Correction, later the same day.** A second team checked this page. It agrees on the push a drill has, but finds my zeros too strict, because turning helps more than I assumed when the drill moves slowly. Both numbers for one of today's drills passing 20 mm with about 150 g of push (rope pulled gently): dug bed 0 to 38 % (mine), 75 to 98 % (their sum); settled loam 0 % (mine), 41 to 62 % (theirs). I accept the reason, but the only test behind it is in sand. **So read table 2 as the low case. The first 2 cm are an open question, not a no.** Details: `../drill_bite/DRILL_BITE.md`, section 5.
+**Newest, 24 December: `../drill_bite/turning/TURNING.md`.** With turning measured by others and 1 to 2 N on the rope, one drill passes 2 cm in 39 to 81 of 100 dug beds and 15 to 24 of 100 settled soils. About 5 cm deep: 1 to 8 of 100 settled soils. What it holds where it stops: `../drill_bite/hold_there/HOLD_THERE.md`.
+
+**Correction, 23 December.** A second team checked this page. It agrees on the push a drill has, but finds my zeros too strict, because turning helps more than I assumed when the drill moves slowly. Both numbers for one of today's drills passing 20 mm with about 150 g of push (rope pulled gently): dug bed 0 to 38 % (mine), 75 to 98 % (their sum); settled loam 0 % (mine), 41 to 62 % (theirs). I accept the reason, but the only test behind it is in sand. **So read table 2 as the low case. The first 2 cm are an open question, not a no.** Details: `../drill_bite/DRILL_BITE.md`, section 5.
 
 ## 2. What others measured (table 1)
 
@@ -55,7 +57,8 @@ What moves, in plain words:
 
 ## 4. What to do
 
-1. **T1 part A first**, and add two pushes: 500 g and 1 kg. My prediction for one drill (`t1a.txt`), share of tries that bite and go on: **dug bed** 0 to 35 % at 150 g, 0 to 78 % at 300 g, 38 to 100 % at 1 kg. **Settled loam** none at 150 g, 0 to 3 % at 300 g, 0 to 92 % at 1 kg. **Damp sand** 40 to 100 % at 150 g. The wide ranges are the two open doubts, and this test closes them. **If it bites in settled loam at 150 g, this whole page is too strict.**
+0. **Before all this, since 24 December: one drill by hand**, no motor (`../drill_bite/BITE_TEST.pdf`). It answers the same question in 20 minutes.
+1. **Then T1 part A**, and add two pushes: 500 g and 1 kg. My prediction for one drill (`t1a.txt`), share of tries that bite and go on: **dug bed** 0 to 35 % at 150 g, 0 to 78 % at 300 g, 38 to 100 % at 1 kg. **Settled loam** none at 150 g, 0 to 3 % at 300 g, 0 to 92 % at 1 kg. **Damp sand** 40 to 100 % at 150 g. The wide ranges are the two open doubts, and this test closes them. **If it bites in settled loam at 150 g, this whole page is too strict.**
 2. **The rod test** (`NAIL_TEST.md`, one page) on the same spots, then `predict.py`. It extends T7, it is not a new kind of test.
 3. For a first show with today's dart: damp sand, or a bed dug the same day, where the 8 mm rod needs under 0.5 kg.
 

@@ -4,7 +4,7 @@ Read this page before a judge says it. **Every number of ours is calculated, not
 
 ## Why it could be useless
 
-**Before everything else: the drills may not get in.** Calculated, never tested. The hold counts only if the drills get into the ground, and the first 2 cm are the open question: two independent sums give anything from 0 to 50 % for ordinary garden soil with a gentle pull, more in a freshly dug bed or damp sand. A ten minute test by hand decides it.
+**Before everything else: the drills may not get in.** Calculated, never tested. The hold counts only if the drills get into the ground, and the first 2 cm are the open question: by two sums the drill passes them in about 15 to 25 of 100 settled garden soils with a gentle pull, in 40 to 80 of 100 freshly dug beds and in over 90 of 100 damp sands. The 38 N are for drills about 5 cm deep. Where they really stop, only 6 to 8 of 100 settled soils hold that much, 14 to 42 if the top 2 cm are firm. (Corrected on 24 December with turning tests by others.) A twenty minute test by hand decides it.
 
 1. **It eats its own pull.** Launcher, battery and dart weigh 6.6 kg. With freely rolling wheels they need 44 N for themselves on 30 degrees. Settled garden soil should give 38 N. From about 24 degrees on, the set uses up everything it can pull. In a dug bed that starts at 4 degrees, in dry sand on level ground.
 2. **It holds best where rovers do not get stuck.** Firm, moist soil gives 38 N if the drills get in (open question), and wheels work there. Loose, dry sand gives about 6 N, and wheels fail there.
@@ -33,7 +33,7 @@ Read this page before a judge says it. **Every number of ours is calculated, not
 | "Show me one number you measured on this machine." | None yet. Scale, soil, stick and springs can be measured now, without any machine. |
 | "Six kilos, to pull four?" | True. Say it first. |
 | "Why not throw the plough?" | Perhaps that is right. Both are being compared for the next version. |
-| "It drills with the push of 20 grams?" | About 150 with a gentle pull on the line. Whether that is enough is the biggest doubt. One drill in the hand answers it in ten minutes. |
+| "It drills with the push of 20 grams?" | About 150 with a gentle pull on the line. Whether that is enough is the biggest doubt. One drill in the hand answers it in twenty minutes. |
 | "616 checks, 23 missions?" | They test programs, not the machine. The same AI tool wrote the programs and the checks. Do not begin with them. |
 | "Is the idea new?" | No. A patent of 1974 has a rocket thrown anchor that rights itself, so that an armoured vehicle can winch itself out. An application of 2017 has one that drills itself in. |
 | "What did you do yourself?" | Only you can answer this. Have dates and things to show. |

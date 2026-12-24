@@ -31,8 +31,14 @@ for (const r of new Set(Object.values(N).map(n => n.risk).filter(Boolean))) {
 // a loaded launcher: nobody gets to a shot, by motor or by crank, before the question whether the sled hangs on the tight rope (ATTACK_LAUNCHER_2, section 1)
 { const seen = new Set(), q = [T.start, T.danger], block = ['ld_line']; while (q.length) { const i = q.pop(); if (seen.has(i) || block.includes(i)) continue; seen.add(i); q.push(...out(N[i])) }
   for (const i of ['ld_shoot', 'ld_hand', 'ld_cut', 'ld_bar', 'ld_hang']) ok(N[i] && !seen.has(i), `${i}: a way to the shot without looking at the rope`);
-  ok(N.ld_line.no == 'ld_hang' && N.ld_line.dk == 'ask_s' && N.ld_hang.yes == 'ld_cut' && N.ld_hang.no == 'ask_s' && N.ld_hang.dk == 'ask_s', 'hard must lead to the cut only with the dart in it, not sure to asking');
+  ok(N.ld_shoot.still == 'ld_again' && N.ld_again.no == 'ld_hang' && N.ld_again.dk == 'ask_s' && N.ld_bar2.no == 'ask_s', 'after a second missing shot: the rope first, then the crank'); ok(N.ld_line.no == 'ld_hang' && N.ld_line.dk == 'ask_s' && N.ld_hang.yes == 'ld_cut' && N.ld_hang.no == 'ask_s' && N.ld_hang.dk == 'ask_s', 'hard must lead to the cut only with the dart in it, not sure to asking');
   const cut = N.ld_cut.do, bar = cut.findIndex(x => /leans on the bar\? Never pull it, never cut/.test(x)), snip = cut.findIndex(x => /between drum and rail/.test(x)); ok(bar >= 0 && snip > bar, 'ld_cut: the rule for the red bar must stand before the cut') }
+// the brake: the 10 minute test only after the pull test, and nobody is told to let go of the crank
+ok(N.lb1.yes == 'lbp' && N.lbp.yes == 'lbp1' && ['no', 'dk'].every(a => N.lbp[a] != 'lbp1') && /5 kg.*10 kg.*15 kg/.test(N.lbp.look.join(' ')), 'the pull test must come before the 10 minute test');
+for (const [i, n] of Object.entries(N)) ok(!/(^|[(:.] ?)let go of the crank/i.test((n.do || []).join(' ')), `${i}: tells somebody to let go of the crank`);
+// the start asks for the day, four doors, and every small test hangs behind the first one
+ok(N.home.t == 'What are you doing today?' && N.home.items.length == 4 && N.home.items[0].go == 'm_small', 'start: four doors, small tests first');
+for (const m of ['m_sdrill', 'm_spull', 'm_ssand', 'm_stab', 'm_sprt', 'm_scam', 'm_eve', 'm_ee','m_winch','m_om','m_r11','m_hc','m_fb','m_wd']) ok(N[m] && T.faults.filter(x => N[m].items.some(y => y.go == x.go && y.t == x.t)).length >= 4, `${m}: fewer than four faults`);
 for (const x of T.faults) ok(N[x.go], 'fault without a page: ' + x.t); ok(new Set(T.faults.map(x => x.t)).size >= 40, 'fewer than 40 faults');
 ok(fs.statSync(f).size < 8e6, 'over 8 MB'); const bare = H.replace(/id="(tree|pics)">[\s\S]*?<\/script>/g, ''); ok(!/<(link|iframe|img[^>]+src="http|script[^>]+src)/i.test(bare) && !/(src|href)=["']?(https?:)?\/\//i.test(H), 'outside link'); ok(!/fetch\(|XMLHttp|import\(/.test(bare), 'loads something');
 stop();

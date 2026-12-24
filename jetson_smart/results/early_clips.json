@@ -1,0 +1,374 @@
+{
+ "table": {
+  "slip grows in 1.5 s": {
+   "clips": 12,
+   "warned before the stop": 12,
+   "at least 2 s before": 0,
+   "median s before": 0.25,
+   "warned before the digging began": 0,
+   "STUCK said": 12
+  },
+  "slip grows in 3 s": {
+   "clips": 12,
+   "warned before the stop": 12,
+   "at least 2 s before": 0,
+   "median s before": 1.3,
+   "warned before the digging began": 0,
+   "STUCK said": 12
+  },
+  "slip grows in 5 s": {
+   "clips": 12,
+   "warned before the stop": 12,
+   "at least 2 s before": 12,
+   "median s before": 2.7,
+   "warned before the digging began": 0,
+   "STUCK said": 12
+  },
+  "slip grows in 7 s": {
+   "clips": 12,
+   "warned before the stop": 12,
+   "at least 2 s before": 12,
+   "median s before": 3.05,
+   "warned before the digging began": 0,
+   "STUCK said": 12
+  }
+ },
+ "rows": [
+  {
+   "grow": 1.5,
+   "air": "calm",
+   "warn before stop": 0.3,
+   "too early": false,
+   "stuck after stop": 3.1
+  },
+  {
+   "grow": 3,
+   "air": "calm",
+   "warn before stop": 1.3,
+   "too early": false,
+   "stuck after stop": 2.7
+  },
+  {
+   "grow": 5,
+   "air": "calm",
+   "warn before stop": 2.7,
+   "too early": false,
+   "stuck after stop": 2.2
+  },
+  {
+   "grow": 7,
+   "air": "calm",
+   "warn before stop": 3.0,
+   "too early": false,
+   "stuck after stop": 2.2
+  },
+  {
+   "grow": 1.5,
+   "air": "shake",
+   "warn before stop": 0.2,
+   "too early": false,
+   "stuck after stop": 3.0
+  },
+  {
+   "grow": 3,
+   "air": "shake",
+   "warn before stop": 1.3,
+   "too early": false,
+   "stuck after stop": 2.8
+  },
+  {
+   "grow": 5,
+   "air": "shake",
+   "warn before stop": 2.8,
+   "too early": false,
+   "stuck after stop": 2.5
+  },
+  {
+   "grow": 7,
+   "air": "shake",
+   "warn before stop": 3.1,
+   "too early": false,
+   "stuck after stop": 2.1
+  },
+  {
+   "grow": 1.5,
+   "air": "dust",
+   "warn before stop": 0.3,
+   "too early": false,
+   "stuck after stop": 3.3
+  },
+  {
+   "grow": 3,
+   "air": "dust",
+   "warn before stop": 1.3,
+   "too early": false,
+   "stuck after stop": 2.7
+  },
+  {
+   "grow": 5,
+   "air": "dust",
+   "warn before stop": 2.7,
+   "too early": false,
+   "stuck after stop": 2.2
+  },
+  {
+   "grow": 7,
+   "air": "dust",
+   "warn before stop": 3.0,
+   "too early": false,
+   "stuck after stop": 1.4
+  },
+  {
+   "grow": 1.5,
+   "air": "shake and dust",
+   "warn before stop": 0.3,
+   "too early": false,
+   "stuck after stop": 2.9
+  },
+  {
+   "grow": 3,
+   "air": "shake and dust",
+   "warn before stop": 1.2,
+   "too early": false,
+   "stuck after stop": 2.8
+  },
+  {
+   "grow": 5,
+   "air": "shake and dust",
+   "warn before stop": 2.6,
+   "too early": false,
+   "stuck after stop": 2.3
+  },
+  {
+   "grow": 7,
+   "air": "shake and dust",
+   "warn before stop": 3.0,
+   "too early": false,
+   "stuck after stop": 1.5
+  },
+  {
+   "grow": 1.5,
+   "air": "calm",
+   "warn before stop": 0.2,
+   "too early": false,
+   "stuck after stop": 2.9
+  },
+  {
+   "grow": 3,
+   "air": "calm",
+   "warn before stop": 1.3,
+   "too early": false,
+   "stuck after stop": 2.8
+  },
+  {
+   "grow": 5,
+   "air": "calm",
+   "warn before stop": 2.7,
+   "too early": false,
+   "stuck after stop": 2.3
+  },
+  {
+   "grow": 7,
+   "air": "calm",
+   "warn before stop": 3.1,
+   "too early": false,
+   "stuck after stop": 2.1
+  },
+  {
+   "grow": 1.5,
+   "air": "shake",
+   "warn before stop": 0.2,
+   "too early": false,
+   "stuck after stop": 2.9
+  },
+  {
+   "grow": 3,
+   "air": "shake",
+   "warn before stop": 1.3,
+   "too early": false,
+   "stuck after stop": 2.5
+  },
+  {
+   "grow": 5,
+   "air": "shake",
+   "warn before stop": 2.6,
+   "too early": false,
+   "stuck after stop": 2.1
+  },
+  {
+   "grow": 7,
+   "air": "shake",
+   "warn before stop": 2.9,
+   "too early": false,
+   "stuck after stop": 2.0
+  },
+  {
+   "grow": 1.5,
+   "air": "dust",
+   "warn before stop": 0.3,
+   "too early": false,
+   "stuck after stop": 3.0
+  },
+  {
+   "grow": 3,
+   "air": "dust",
+   "warn before stop": 1.2,
+   "too early": false,
+   "stuck after stop": 2.8
+  },
+  {
+   "grow": 5,
+   "air": "dust",
+   "warn before stop": 2.7,
+   "too early": false,
+   "stuck after stop": 2.5
+  },
+  {
+   "grow": 7,
+   "air": "dust",
+   "warn before stop": 4.2,
+   "too early": false,
+   "stuck after stop": 2.3
+  },
+  {
+   "grow": 1.5,
+   "air": "shake and dust",
+   "warn before stop": 0.3,
+   "too early": false,
+   "stuck after stop": 2.8
+  },
+  {
+   "grow": 3,
+   "air": "shake and dust",
+   "warn before stop": 1.4,
+   "too early": false,
+   "stuck after stop": 2.7
+  },
+  {
+   "grow": 5,
+   "air": "shake and dust",
+   "warn before stop": 2.7,
+   "too early": false,
+   "stuck after stop": 2.1
+  },
+  {
+   "grow": 7,
+   "air": "shake and dust",
+   "warn before stop": 3.1,
+   "too early": false,
+   "stuck after stop": 1.9
+  },
+  {
+   "grow": 1.5,
+   "air": "calm",
+   "warn before stop": 0.2,
+   "too early": false,
+   "stuck after stop": 3.3
+  },
+  {
+   "grow": 3,
+   "air": "calm",
+   "warn before stop": 1.2,
+   "too early": false,
+   "stuck after stop": 2.9
+  },
+  {
+   "grow": 5,
+   "air": "calm",
+   "warn before stop": 2.7,
+   "too early": false,
+   "stuck after stop": 2.3
+  },
+  {
+   "grow": 7,
+   "air": "calm",
+   "warn before stop": 3.1,
+   "too early": false,
+   "stuck after stop": 1.8
+  },
+  {
+   "grow": 1.5,
+   "air": "shake",
+   "warn before stop": 0.3,
+   "too early": false,
+   "stuck after stop": 3.2
+  },
+  {
+   "grow": 3,
+   "air": "shake",
+   "warn before stop": 1.3,
+   "too early": false,
+   "stuck after stop": 2.6
+  },
+  {
+   "grow": 5,
+   "air": "shake",
+   "warn before stop": 2.6,
+   "too early": false,
+   "stuck after stop": 2.6
+  },
+  {
+   "grow": 7,
+   "air": "shake",
+   "warn before stop": 3.9,
+   "too early": false,
+   "stuck after stop": 1.3
+  },
+  {
+   "grow": 1.5,
+   "air": "dust",
+   "warn before stop": 0.2,
+   "too early": false,
+   "stuck after stop": 3.3
+  },
+  {
+   "grow": 3,
+   "air": "dust",
+   "warn before stop": 1.2,
+   "too early": false,
+   "stuck after stop": 2.6
+  },
+  {
+   "grow": 5,
+   "air": "dust",
+   "warn before stop": 2.7,
+   "too early": false,
+   "stuck after stop": 2.5
+  },
+  {
+   "grow": 7,
+   "air": "dust",
+   "warn before stop": 3.0,
+   "too early": false,
+   "stuck after stop": 2.2
+  },
+  {
+   "grow": 1.5,
+   "air": "shake and dust",
+   "warn before stop": 0.2,
+   "too early": false,
+   "stuck after stop": 3.3
+  },
+  {
+   "grow": 3,
+   "air": "shake and dust",
+   "warn before stop": 1.2,
+   "too early": false,
+   "stuck after stop": 2.7
+  },
+  {
+   "grow": 5,
+   "air": "shake and dust",
+   "warn before stop": 2.7,
+   "too early": false,
+   "stuck after stop": 2.1
+  },
+  {
+   "grow": 7,
+   "air": "shake and dust",
+   "warn before stop": 2.9,
+   "too early": false,
+   "stuck after stop": 1.6
+  }
+ ]
+}

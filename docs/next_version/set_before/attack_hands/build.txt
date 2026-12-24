@@ -1,0 +1,53 @@
+goes      iron: insert in the spindle's collar 
+goes      iron: insert in the spindle's collar 
+goes      iron: insert in the base, side block 
+goes      iron: insert in the base, side block 
+goes      iron: insert in the base, side block 
+goes      iron: insert in the base, side block 
+NOT       iron: insert in the base, lower roller {'itself': 84.1}
+goes      iron: insert in the tower, upper roller 
+goes      iron: insert in the motor box, finger 
+goes      drum on the spindle, from above 
+goes      motor box over the journal, from above 
+goes      motor from above 
+goes      shaft screw + 
+goes      shaft screw - 
+goes      lid from above 
+goes      lid screw 
+goes      lid screw 
+NOT       finger from the front {'drum': (4.5, 0)}
+goes      finger screw 
+goes      tower to the rover, screw z 14 side -1, tower EMPTY 
+NOT       tower to the rover, screw z 27 side -1, tower EMPTY {('screw', 'tower'): (2.8, 28), ('driver', 'tower'): 1.2}
+goes      tower to the rover, screw z 14 side +1, tower EMPTY 
+NOT       tower to the rover, screw z 27 side +1, tower EMPTY {('screw', 'tower'): (2.8, 28), ('driver', 'tower'): 1.2}
+goes      whole unit into the tower, from above 
+goes      base from below (spindle turned by hand) 
+goes      base screw 
+goes      base screw 
+goes      base screw 
+goes      base screw 
+NOT       REPAIR: rover screw z 14 side -1 when all is built {('screw', 'base'): (86.9, 20), ('driver', 'base'): 658.4}
+NOT       REPAIR: rover screw z 27 side -1 when all is built {('screw', 'spindle'): (1.0, 16), ('screw', 'tower'): (2.8, 28), ('driver', 'tower'): 1.2, ('driver', 'base'): 8.7}
+NOT       REPAIR: rover screw z 14 side +1 when all is built {('screw', 'base'): (92.4, 16), ('driver', 'base'): 1447.5}
+NOT       REPAIR: rover screw z 27 side +1 when all is built {('screw', 'spindle'): (2.0, 16), ('screw', 'tower'): (2.8, 28), ('driver', 'tower'): 1.2, ('driver', 'base'): 9.5}
+goes      upper roller from the side 
+goes      upper roller's screw 
+NOT       lower roller, along its axis {'base': (312.5, 32)}
+NOT       lower roller, from above then sideways {'base': (4.3, 6)}
+NOT       lower roller's screw, screwdriver {('screw', 'base'): (18.7, 32), ('driver', 'base'): 27.5}
+goes      lower roller's screw, short L key 
+goes      peg of the rubber band 
+goes      peg of the rubber band 
+goes      ground screw into the slot, two turns down 
+goes      REPAIR: shaft screw +1 from the front, spindle 0 up 
+NOT       REPAIR: shaft screw -1 from the front, spindle 0 up {('driver', 'base'): 42.0, ('driver', 'roller_low'): 260.1}
+goes      REPAIR: shaft screw +1 from the front, spindle 30 up 
+goes      REPAIR: shaft screw -1 from the front, spindle 30 up 
+goes      REPAIR: shaft screw +1 from the front, spindle 60 up 
+goes      REPAIR: shaft screw -1 from the front, spindle 60 up 
+goes      REPAIR: shaft screw +1 from the front, spindle 110 up 
+goes      REPAIR: shaft screw -1 from the front, spindle 110 up 
+goes      REPAIR: motor out upward, lid off 
+goes      REPAIR: lid screw in the tower 
+goes      REPAIR: lid screw in the tower 

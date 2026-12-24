@@ -15,7 +15,7 @@ Simulation only. Every current limit and every holding force is a **guess** unti
   `drills_free`. The motion sensor cannot see a tip that slides over flat ground, so the drill current is the proof against that.
 - **Rover program** (`jetson/`): `not_in` is never pulled (shoot again, or "Use a hand anchor"). `not_sure`, and any dart program
   older than 4.9, gets 5 N at most. "Tow anyway" is gone. A check counts only if the pull was really felt and the line stands still.
-  Under 8 N the base winds in gently (`creep`) and does not tow. "Retry" after a failed check lets go, anchors and checks again.
+  At 12 N or less the base winds in gently (`creep`) and does not tow. "Retry" after a failed check lets go, anchors and checks again.
   A moving anchor offers only "shoot again". After two failures the page names the ground. A mission that never held ends
   ABORTED, not DONE, and "Release and reshoot" at the check now really shoots again.
 

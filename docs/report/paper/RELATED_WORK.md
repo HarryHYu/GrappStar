@@ -1,4 +1,4 @@
-# Related work: 28 sources that were opened
+# Related work: 37 sources that were opened
 
 Opened on 23 and 24 December 2026 by the AI helper. **"Text"** means: the whole text was open, and the summary and the parts used here were read. It does not mean that every page was read. **"Summary"** means: only the page with the summary was open. Before you cite one, read it yourself. Several journals demand exactly that (VENUES.md).
 
@@ -49,6 +49,21 @@ Opened on 23 and 24 December 2026 by the AI helper. **"Text"** means: the whole 
 | 22 | Shaharear and others 2023, [Rotating helical penetrator](https://par.nsf.gov/servlets/purl/10468702) | text | Printed screw shaped bodies pushed into beads and sand: turning lowers the push |
 | 23 | Tucker and Sychterz 2024, [Shell-like deployable anchors](https://par.nsf.gov/servlets/purl/10582124) | text | Printed anchors with flaps that open in sand when turned: opening tests and pull tests on single flaps |
 
+## Force and own mass of anchors, for the figure
+
+These six give numbers for `anchors_table.csv` (sources 20 and 21 and the web article on tent stakes are in it too). Two are tests by a magazine, one is a test by a maker of anchors, one is a student report. None of the four was checked by a journal.
+
+| No. | Source | Read | What it gives |
+|---|---|---|---|
+| 29 | Li, Tolley, Gravish 2025, [Soft robotic anchors](https://gravishlab.ucsd.edu/PDF/RoboSoft_2025.pdf) | text | A 26.8 g robot digs 300 mm into loose grains and holds 35 N upward |
+| 30 | Student team, University of Idaho 1994, [Lunar and Martian anchor](https://ntrs.nasa.gov/api/citations/19950006277/downloads/19950006277.pdf) | text | A 213 g screw auger held about 2200 N upward from 30 cm in tamped crushed granite (read off their graph) |
+| 31 | Asfaw and others 2023, [Percussion driven earth anchors](https://www.mdpi.com/2076-3417/13/4/2132) | text | 9, 14 and 17 kN from 3 m deep in sandy lean clay. The mass, 1.1 kg, is in the [maker's catalogue](https://cdn11.bigcommerce.com/s-11cqjpjngs/content/files/DuckbillCatalog.pdf) |
+| 32 | NAV-X 1990, [Sandy bottom anchor tests](https://www.ussailing.org/wp-content/uploads/2018/03/Sand_Anchor_Test_1990.pdf) | text | Ten boat anchors, weighed, with every single pull. Run by the maker of four of them |
+| 33 | Practical Sailor 2000, [Fifteen anchors in sand](https://www.practical-sailor.com/?p=5109) | text | Averages for five boat anchors that we could use |
+| 34 | Practical Sailor 2016, [Small versus large anchors](https://www.practical-sailor.com/sails-rigging-deckgear/small-versus-large-anchors) | text | The same boat anchor in two sizes in soft mud |
+
+Looked for and not usable, because force and own mass were not in one place: snow anchors, ground anchors for vehicles, screw pegs for tents and aircraft.
+
 ## Soil
 
 | # | Source | Opened | What they measured |
@@ -68,7 +83,24 @@ What the two Chinese studies do is to make the question better, because they **p
 
 Both were seen only as a summary. Read them in full, with help for the Chinese, before you write that a gap exists.
 
+## The nearest study: threaded steel piles pulled level (added after the review)
+
+| No. | Source | Read | What it gives |
+|---|---|---|---|
+| 35 | Khidri 2022, [doctoral thesis, University of Alberta](https://ualberta.scholaris.ca/server/api/core/bitstreams/edbad43e-5cdd-4c9b-b28f-982c491eca91/content), chapter 5. Published in 2024 with Deng, [10.1007/s10706-024-02753-0](https://doi.org/10.1007/s10706-024-02753-0) (the publisher asked for a login) | text of the thesis | 46 steel piles, 76 to 114 mm, thread 1.2 to 1.3 times as wide as the shaft, pulled level at three sites |
+| 36 | Bai and others 2025, [Threaded and plain model piles](https://www.mdpi.com/2075-5309/15/19/3581) | text, the end as a summary | Pressed **down**: about 1.5 times as much as a plain pile of the same outside width |
+
+**Source 35 does not close the gap, but it must be cited.** Its formula used the shaft without the thread. On average it gave 19 % too little, 34 % too much and 16 % too little at the three sites. From this the author concludes that the effect of the thread is minimal. Three reasons why this does not answer our question: there was no plain pile beside the threaded ones. The errors are as large as the 18 % we look for. And the top 5 to 24 pile widths have **no thread at all**, while the author says that a level pull is held by about the top 10.
+
+## The pull that is needed
+
+| # | Source | Opened | What they measured |
+|---|---|---|---|
+| 37 | Fujiwara and others 2020, [Locked wheels in dry sand](https://www.springerprofessional.de/estimation-of-resistance-force-at-steady-state-sinkage-for-cylin/18527786) | text | Single locked wheels of 17 to 35 cm: 0.84 to 0.97 of the load on them, read off the figures |
+
+The sources about carts and wheels, and those we could not open, stand in CART_PAPER_PROTOCOL.md.
+
 ## Not opened, so not counted
 
-- **Broms 1964**, two papers, [10.1061/JSFEAQ.0000611](https://doi.org/10.1061/JSFEAQ.0000611) and [10.1061/JSFEAQ.0000614](https://doi.org/10.1061/JSFEAQ.0000614). The publisher refused us. Only the summaries were read, in an open catalogue (OpenAlex). They confirm the rule for sand: three times the passive earth pressure. The rule for clay in our code was not compared with the original. Copies on upload sites were left alone. Ask a library.
+- **Broms 1964**, two papers, [10.1061/JSFEAQ.0000611](https://doi.org/10.1061/JSFEAQ.0000611) and [10.1061/JSFEAQ.0000614](https://doi.org/10.1061/JSFEAQ.0000614). The publisher refused us. Only the summaries were read, in an open catalogue (OpenAlex). They confirm the rule for sand: three times the passive earth pressure. The rule for clay in our code grows from 3 to 9 times the cohesion. That is the rule of Matlock without its weight part, as printed in the report on road posts above. Broms uses 9 from a certain depth on. The paper now says so. Copies on upload sites were left alone. Ask a library.
 - McKyes and Ali 1977 (narrow blades): page refused.

@@ -51,7 +51,7 @@ FRAMEWORK_DEFAULT = dict(
     deck_corner_r=8.0,
     deck_pocket=36.0,       # top-side lightening pocket size (square, 6 mm ribs)
     deck_pocket_depth=0.0,  # pocket depth (0 = solid deck: with 40 % infill pockets save almost nothing, they add walls)
-    rover_bolt="M3",        # rover fixing: M3 x 25 SHCS + nyloc (Harry drills 3.4 mm through the rover plate)
+    rover_bolt="M3",        # rover fixing: M3 x 25 SHCS + nyloc (the builder drills 3.4 mm through the rover plate)
     rover_hole_pitch=60.0,  # perimeter hole pitch (max), corners always get one
     motor_side=-1,          # cheek that carries the wiper motor (-1 = right, looking forward)
     foot_w=18.0,            # cheek foot flange width (outboard)

@@ -1,0 +1,67 @@
+{
+ "file": "8_sticks_PLA.3mf",
+ "folder": "../../../docs/classpack/classroom",
+ "cut_from": "",
+ "plastic": "PLA",
+ "parts": 8,
+ "moved_mm": 0.0,
+ "changed": [
+  "brim_type",
+  "sparse_infill_density",
+  "wall_loops"
+ ],
+ "program": "02.09.02.65",
+ "warnings": [],
+ "log": [],
+ "moved_in_program_mm": 0.0,
+ "time_h": 2.62,
+ "grams": 82.9,
+ "filament": "PLA",
+ "printer": "Bambu Lab X2D",
+ "nozzle": "1",
+ "gcode_says": {
+  "printer_model": "Bambu Lab X2D",
+  "printer_settings_id": "Bambu Lab X2D 0.4 nozzle",
+  "print_settings_id": "0.20mm Standard @BBL X2D",
+  "filament_settings_id": "\"Generic PLA @BBL X2D 0.4 nozzle\"",
+  "filament_type": "PLA",
+  "nozzle_diameter": "0.4,0.4",
+  "layer_height": "0.2",
+  "sparse_infill_density": "20%",
+  "wall_loops": "6",
+  "brim_type": "no_brim",
+  "brim_width": "5",
+  "enable_support": "0",
+  "curr_bed_type": "Textured PEI Plate"
+ },
+ "filled": {
+  "stick_1": 0.745,
+  "stick_2": 0.745,
+  "stick_3": 0.745,
+  "stick_4": 0.745,
+  "stick_5": 0.745,
+  "stick_6": 0.745,
+  "stick_7": 0.745,
+  "stick_8": 0.745
+ },
+ "supports": {},
+ "on_the_plate_mm2": {
+  "stick_1": 592.5,
+  "stick_2": 592.5,
+  "stick_3": 592.5,
+  "stick_4": 592.5,
+  "stick_5": 589.8,
+  "stick_6": 589.8,
+  "stick_7": 589.8,
+  "stick_8": 589.8
+ },
+ "brim": {},
+ "notes": [],
+ "printed_box": [
+  44.2,
+  22.2,
+  211.8,
+  233.8
+ ],
+ "bad": []
+}

@@ -35,11 +35,11 @@
           <label><input type="radio" name="rake" id="rake-new" value="new" checked><span>Toward the rover, now</span></label>
           <label><input type="radio" name="rake" id="rake-old" value="old"><span>Away from it, November</span></label></div></fieldset>
       </div>
-      <dl class="reads">
+      <div><dl class="reads">
         <div><dt>On each stop</dt><dd id="r-stop" class="calc">79 N</dd></div>
         <div><dt>On the small arm motor</dt><dd id="r-motor" class="calc">0.00 N m</dd></div>
-        <p class="small dim">Calculated and simulated. The motor can give about 0.21 N m, so it must never carry the pull.</p>
       </dl>
+      <p class="small dim">Calculated and simulated. The motor can give about 0.21 N m, so it must never carry the pull.</p></div>
     </div>
   </div>
 </section>
@@ -66,11 +66,11 @@
       <p>The ring shows 80 random landings in the simulator, with the dart in the middle, seen end on. Each mark sits at the angle where it came to rest. The further out, the longer it took. All 80 stood up, and so did 45 more from set positions and on sand. Runs that only repeated another one are not counted.</p>
       <p class="say told" aria-live="polite">Point at a mark, or tap it, and the dart in the middle does it.</p>
       <button class="btn again" type="button">Another landing</button>
-      <p class="small dim" style="margin-top:20px">Flat, clean ground inside a program. Stones, grass and slopes were left out, so the real count will be lower.</p>
+      <p class="small dim" style="margin-top:20px">The ring shows flat, clean ground. A newer simulation has slopes too: on smooth ground, level or sloping by up to 15 degrees, the dart got up after 1409 of 1410 landings. On clods, in furrows and on steep slopes it failed more often. None of this was tested with a real dart yet, and the real count will be lower.</p>
     </div>
-    <svg class="draw" viewBox="-180 -176 360 352" role="img" aria-label="Round chart of 80 simulated landings. Belly landings are upright after about 4 seconds, landings on the back take up to 17 seconds."></svg>
+    <svg class="draw" viewBox="-180 -176 360 352" role="img" aria-label="Round chart of 80 simulated landings on flat ground. Belly landings are upright after about 4 seconds, landings on the back take up to 17 seconds."></svg>
   </div>
-  <!--film d_righting|The dart lands on its back, a long leg swings out and rolls it on to its belly|One landing of many. It runs slower than calculated, the turning a little faster.-->
+  <!--film d_righting|The dart hits the soil with its nose, tumbles and lies on its back. A long leg pushes it over, then both drill arms turn it upright|One landing of many. The landing runs at half speed, the leg and the arms up to twice as fast as calculated.-->
 </section>
 
 <section class="band clay ground g3">
@@ -79,7 +79,7 @@
       <p class="lead">The arms swing round a hinge, so no motor can push a drill along its own length. Only the weight of the dart does that, and the dart is light.</p>
       <p>A gentle pull on the rope helps, because the tips point back toward the rover. So the winch pulls softly while the dart drills. Pull too hard, and the tips skate over the ground.</p>
       <p>Very hard ground is no help: it holds more, but the drills would stop before they are all the way in.</p>
-      <p>Is that enough to start a printed drill in real soil? <b>Two separate sums from December do not agree.</b> For ordinary garden soil and a gentle pull, one says that the drills stop after about 4 mm. The other says that up to every second one gets in. Both see better chances in a freshly dug bed and in damp sand. They use the hardness of 170 garden plots that others measured.</p>
+      <p>Is that enough to start a printed drill in real soil? <b>In settled garden soil mostly not, by two sums from December.</b> With a gentle pull the drills stop after 4 to 11 mm there, and only 15 to 26 of 100 such soils let them past 2 cm. In a freshly dug bed it is 40 to 81 of 100, in damp sand 94 or more. The sums use the hardness of 170 garden plots and tests with turning tips, all measured by others.</p>
       <p>These are sums, not tests. One drill turned by hand can answer it in one afternoon. That is why it is the first test on the list.</p></div>
     <table class="bite"><caption>Push on each drill tip, calculated by hand</caption>
       <thead><tr><th scope="col">Pull on the rope</th><th scope="col">Push on each tip</th></tr></thead>
@@ -91,7 +91,7 @@
       </tbody></table>
   </div>
   <!--pic media/photo-earth.webp|Close up: an orange drill with crumbs of earth on its thread, its point in brown clods, the dark body of the dart behind it|The first two centimetres are the open question. Rendered from the drawings, not a photograph.-->
-  <!--film e_drills|Both drills swing down and screw themselves into cut-open soil|The way it should go, about twice as fast as calculated. In real soil nobody has seen it yet.-->
+  <!--film e_drills|First the dart with its rope and the rover far behind, then one drill from close by: the arm swings down and the drill cuts its way into the soil|The way it should go, about twice as fast as calculated. In real soil nobody has seen it yet.-->
 </section>
 
 <section class="cut">
@@ -121,6 +121,7 @@
         <li><b>A camera in the nose</b> with its own video sender, so the rover sees where the dart is going to land.</li>
         <li><b>Two lithium cells</b> and two bent paperclips. The clips lock the drills, so that they cannot screw themselves off. Two more clips are tools for the bench.</li>
       </ul>
+      <div><figure class="long"><img src="media/cut-dart.webp" alt="The dart from the front: an orange nose with a small camera, a black body, one orange drill along each side" width="1400" height="690" loading="lazy" decoding="async"><figcaption>160 mm long. Computer picture from the drawings, not a photograph</figcaption></figure>
       <table>
         <caption>By the drawing, version 37 of the dart. Not weighed yet.</caption>
         <tbody>
@@ -132,6 +133,7 @@
           <tr><th scope="row">Print time</th><td class="r">10.2 hours</td></tr>
           <tr><th scope="row">Strong parts</th><td class="r">nylon with carbon fibre</td></tr>
         </tbody></table>
+      </div>
     </div>
   </div>
 </section>

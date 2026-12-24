@@ -1,45 +1,42 @@
 # Plan HALF: it goes in, but only sometimes
 
-**Test not done by 27 December (rain, frost, no time)? Take Plan HALF, road B, and do the test in the first dry hour.**
+**Good, "sometimes" is an answer, and a useful one: it says where the drill stops working.** It is not a small yes and not a small no. It stays HALF, whatever the next tries say.
 
-**This is your plan if** neither YES nor NO fits: only with 300 g or 1 kg, only in the dug bed, not on the "flat" line, or it stops between 1 and 2 cm.
+**This is your plan if** neither YES nor NO fits: only with 300 g or 1 kg, only in the dug bed, not on the "flat" line, or it stops between 1 and 2 cm. Also if the WRONG way went as deep (your hand did it), or if three tries said yes and then fewer than 5 of 10. Test not done when the calendar says "choose your door"? Work with this plan and do the test in the first dry hour.
 
-**What is true now.** The thread works, the push is missing. The dart can give about 160 g on each drill (calculated). **So do not say the 38 N for settled soil** without "if it gets in".
+| Which "sometimes" is yours? Take the first line that fits | Say this to an adult, with your numbers |
+|---|---|
+| the WRONG way went as deep | "My hand pushed it in, not the thread." |
+| 150 g, ordinary ground: leaning yes, flat no | "It goes in when I hold it steep. The dart lies flat, and flat it does not go in." |
+| 150 g: only in the dug bed | "It goes in in dug soil, not in the garden as it is." |
+| only with 300 g or 1 kg | "It goes in only when I push harder than the dart can." |
+| never past 2 cm, but over 1 cm | "It starts and then it stops." |
 
-**First question: in the DUG BED at 150 g, at least 2 of 3 yes at 45 degrees and 2 of 3 flat?** Then road A. Otherwise, or without a test, road B.
+**After each of them: "So the anchor does not work yet. Now we measure why. We build nothing on it."**
+
+**What is true now, if it was not your hand.** The thread works, the push is missing. The dart can give about 160 g on each drill (calculated). Do not say the 38 N any more. A yes in the dug bed is a yes for dug soil only.
+
+| In the calendar | What you do behind this door | Have ready |
+|---|---|---|
+| The drill again | the lowest push that said yes, 10 times, in the ground where it said yes; **after the first 5 each time once only pressed, not turned** (last page of `BITE_TEST`, 6 minutes). No yes at all? Then 1 kg in the bed. Your hand did it? 150 g, 5 times the right way and 5 times the WRONG way, and let a water bottle push (print 05_drill_guide). After that the rod test in both grounds (NAIL_TEST): the "why". Bed not tried yet? That comes first: cable plans there and an adult shows the place, else a bucket of loose garden soil | a nail 4 mm thick, point filed flat; board |
+| Garden, first morning | garden pull test, rounds 1 to 6: 18 pulls | garden plate, spare stick and spare screw |
+| Garden, second morning | garden pull test, rounds 7 to 12: 18 pulls, 1.5 h. Rain: one day later | second form |
+| The four drill ends | **in the morning, before the writing:** later it is too hot. Ordinary ground, 150 g. In round 1 all four under 1 cm? Write it down, then start again with 300 g, and if needed with 1 kg. 5 rounds with the push where one gets in | the four ends; one form for each push |
+| Clean the plastic dart | leg by hand. The dart is the model in the film | |
+| Sand day | dry sand in reach: morning 1, only the cart. No sand: a free day | pram or toy truck with 5 kg, or the printed cart, 8 h |
+| Only with hours left over | the small screw (envelope 1, sheet 10). Or garden pull test, rounds 16 to 20: 20 pulls, 1.5 h | `01b_garden_other_six`, 2 h 56, and `PULL_FORM` page 2 |
+| After both hand-ins, not in the calendar | Only now choose a road. **In the DUG BED at 150 g, at least 2 of 3 yes at 45 degrees and 2 of 3 flat?** **Road A:** the plastic dart turns over with one motor on a cable (ONE_MOTOR), then the black dart, only for dug soil. **No battery cell ever goes into the plastic dart**. Else **road B:** the dart gets no wires. One motor turns the best new end (T1 part A) | battery card read, an adult beside you |
 
 | Print next | Do NOT print |
 |---|---|
-| **three drill ends:** `three_drill_ends_PLA.3mf` in this folder, 1.4 h, 21 g. Today's end, the thin core, the two cutting lips. Two sums say the thin core gets in better | **the strong black dart parts:** they have today's drill |
-| road B, only if you can get to dry sand: the scoop, one piece, `middle_scoop_PLA.3mf` (folder one_scoop), 4.4 h, 119 g | **launcher plates:** the next anchor may need another launcher. After 8 January the winch (plate 1) at most |
+| **four drill ends:** `DRILL_ENDS_1_with_knob_PLA.3mf`, 1.9 h, 58 g | **the strong black dart parts:** they have today's drill |
+| the key test (50 minutes): it is in the film, shot C | **launcher plates, also the winch, before both hand-ins:** the next anchor may need another launcher |
+| after both hand-ins, only with dry sand in reach and only if the small scoop dug into the salt (sheet 11): `middle_scoop_PLA.3mf` (folder one_scoop), 4.4 h, 119 g | a second drill of the old kind |
 
-**The story.** Conrad: "In a dug bed it went in __ of __ times, in ordinary ground __ of __. We measured why: the ground pushes back with __ kilos on a thin rod. We drew a new end: __ of __." Diamond: "Our drill only went into soft soil. We measured why, and tested a new end." **Tell it also if the new end is not better.** "Changed" only if the new one is in the picture.
-
-**Next film shot:** the three ends side by side, same push, same ground, order drawn from a cup.
-
-| Day | What you do | Hours | Printer |
-|---|---|---|---|
-| 24 Dec | drill test, film it (shot 0); photos. An adult sends the letter to the police | 1.5 | garden plate, about 5 h; then white card, 1 h |
-| 25 to 26 Dec | rest | 0 | |
-| 27 Dec | the lowest push that said yes, 10 times; rod test in both grounds (NAIL_TEST): the "why" | 2 | three drill ends, 1.4 h |
-| 28 Dec | three ends, 150 g in ordinary ground, 5 tries each, depth after 10, 20, 40 turns. Time left: 300 g | 2 | |
-| 29 Dec | **write:** Conrad, how it works, 1.25 h. Type the numbers in, 0.5 h | 1.75 | road B: scoop, 4.4 h |
-| 30 Dec | garden pull test, 30 pulls (shot 1) | 2 | |
-| 31 Dec | **write:** how it works, again, 1 h. 15 more pulls, 1 h | 2 | soft parts, 40 min |
-| 1 Jan | free | 0 | |
-| 2 Jan | **write:** tests and progress, 2 h. Dart dry, leg by hand (shot 3), 2 h | 4 | |
-| 3 to 4 Jan | **A:** wire the dart, bench test. **B:** no wiring: the best end with a motor (shot 2), then, with dry sand in reach, the sand test. 3 h a day are enough for B | 4 | |
-| 5 Jan | A: until 3 pm the dart in a bed dug today (shot 4), else shot 3. Then cut the film | 4 | |
-| 6 Jan | read all answers aloud and rewrite, 3 h, all together; finish the film, 1 h. **6 pm: go or no go for Conrad** | 4 | |
-| 7 Jan | helper checks length and link; hand in and pay | 2 | |
-| 8 Jan | reserve, last day for Conrad | 1 | |
-| 9 Jan | free | 0 | |
-| 10 Jan | A: pull the drilled-in dart, stop at 4 kg (T2). B: the best end in a third ground, or the scoop in dry sand | 3 | |
-| 11 Jan | **write:** Diamond, the story with the numbers | 3.5 | |
-| 12 Jan | Diamond film, 55 seconds, and final reading | 4 | |
-| 13 Jan | repair and hand in, all together | 3 | |
-| 14 to 15 Jan | reserve, 15 is the last day for Diamond | 1 | |
-
-**Changed on 24 December:** the older scoop in two parts and its bonus test in settled soil are taken out. The new scoop is one piece and only for **dry sand**. Our own sums say it slides on lawn and settled soil. No dry sand in reach? Leave it out, nothing else waits for it.
+**The story.** Conrad: "In a dug bed it went in __ of __ times, in ordinary ground __ of __. We measured why: the ground pushes back with __ kilos on a thin rod. Then we tried new ends: __ of __." Diamond: "Our drill only went in where __. We measured why, and tried a new end." **Always both numbers, where it went in and where not.** Tell it also if the new end is not better. The new ends were drawn by the AI tool: say "we tried", not "we drew".
 
 **The one thing that can still go wrong: the bed changes.** Dug today it is soft, after a week or rain it is another soil. Dig on the same day, and show both grounds in the film, never only the good one.
+
+**The film: all shots A to N are possible.** Shot D: 150 g, ordinary ground. Shot E: the same drill the way that worked for you, bed or more push. Shot I: a try that stopped. Shot J: the ends side by side, same push, same ground, order drawn from a cup. True: "It went in here, and not there." Not true: "it goes in", "it does not go in", "we changed it" before a new end got deeper.
+
+**Where the sheets are.** Rod test (NAIL_TEST): sheet 5 here. Garden pull test: sheets 6 to 9 here. Safety card for all of them: envelope 1, sheet 3. New drill ends: sheet 10 here. Salt test: sheet 11 here. Sand test: envelope 3, sheets 8 and 9. Dart dry and leg by hand: envelope 3, sheets 1 and 2. Drill with its motor (T1) and ONE_MOTOR: envelope 6, sheets 3 and 4. **Any battery: first the battery card (envelope 4, sheet 4), an adult beside you. Never a battery cell in the plastic dart.** Print files: `Print_these_next.zip`. **The dates are in your calendar page: https://claude.ai/artifact/KvsHZYmqf85m4P4q1DJeeL . The calendar's day counts.** No calendar at hand? The order in the table holds.

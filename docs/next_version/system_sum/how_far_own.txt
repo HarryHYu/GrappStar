@@ -1,0 +1,19 @@
+share of throws that free the rover by 0.5 m, %, sum C / sum A; last column: never holds in this sand, however far
+2 kg, wheel share 0.3, reserve x1.0: need  8.4 N | 2.1 m:  93 /  79 | 2.4 m:  93 /  82 | 3.0 m:  93 /  82 | 3.6 m:  93 /  82 | never 7 / 18
+2 kg, wheel share 0.3, reserve x1.5: need 12.5 N | 2.1 m:  89 /  77 | 2.4 m:  90 /  81 | 3.0 m:  90 /  82 | 3.6 m:  90 /  82 | never 10 / 18
+2 kg, wheel share 0.5, reserve x1.0: need 13.9 N | 2.1 m:  89 /  77 | 2.4 m:  90 /  81 | 3.0 m:  90 /  82 | 3.6 m:  90 /  82 | never 10 / 18
+2 kg, wheel share 0.5, reserve x1.5: need 20.9 N | 2.1 m:  88 /  66 | 2.4 m:  90 /  72 | 3.0 m:  90 /  73 | 3.6 m:  90 /  73 | never 10 / 27
+2 kg, wheel share 0.7, reserve x1.0: need 19.5 N | 2.1 m:  88 /  66 | 2.4 m:  90 /  72 | 3.0 m:  90 /  73 | 3.6 m:  90 /  73 | never 10 / 27
+2 kg, wheel share 0.7, reserve x1.5: need 29.3 N | 2.1 m:  78 /  38 | 2.4 m:  88 /  45 | 3.0 m:  90 /  45 | 3.6 m:  90 /  45 | never 10 / 55
+3 kg, wheel share 0.3, reserve x1.0: need 11.3 N | 2.1 m:  89 /  78 | 2.4 m:  90 /  82 | 3.0 m:  90 /  82 | 3.6 m:  90 /  82 | never 10 / 18
+3 kg, wheel share 0.3, reserve x1.5: need 17.0 N | 2.1 m:  89 /  67 | 2.4 m:  90 /  72 | 3.0 m:  90 /  73 | 3.6 m:  90 /  73 | never 10 / 27
+3 kg, wheel share 0.5, reserve x1.0: need 18.8 N | 2.1 m:  88 /  66 | 2.4 m:  90 /  72 | 3.0 m:  90 /  73 | 3.6 m:  90 /  73 | never 10 / 27
+3 kg, wheel share 0.5, reserve x1.5: need 28.3 N | 2.1 m:  81 /  38 | 2.4 m:  89 /  45 | 3.0 m:  90 /  45 | 3.6 m:  90 /  45 | never 10 / 55
+3 kg, wheel share 0.7, reserve x1.0: need 26.4 N | 2.1 m:  84 /  39 | 2.4 m:  89 /  45 | 3.0 m:  90 /  45 | 3.6 m:  90 /  45 | never 10 / 55
+3 kg, wheel share 0.7, reserve x1.5: need 39.6 N | 2.1 m:  29 /  31 | 2.4 m:  40 /  43 | 3.0 m:  47 /  45 | 3.6 m:  48 /  45 | never 52 / 55
+5 kg, wheel share 0.3, reserve x1.0: need 17.2 N | 2.1 m:  89 /  67 | 2.4 m:  90 /  72 | 3.0 m:  90 /  73 | 3.6 m:  90 /  73 | never 10 / 27
+5 kg, wheel share 0.3, reserve x1.5: need 25.8 N | 2.1 m:  85 /  39 | 2.4 m:  90 /  45 | 3.0 m:  90 /  45 | 3.6 m:  90 /  45 | never 10 / 55
+5 kg, wheel share 0.5, reserve x1.0: need 28.6 N | 2.1 m:  80 /  38 | 2.4 m:  89 /  45 | 3.0 m:  90 /  45 | 3.6 m:  90 /  45 | never 10 / 55
+5 kg, wheel share 0.5, reserve x1.5: need 43.0 N | 2.1 m:  23 /  27 | 2.4 m:  30 /  42 | 3.0 m:  35 /  45 | 3.6 m:  35 /  45 | never 65 / 55
+5 kg, wheel share 0.7, reserve x1.0: need 40.1 N | 2.1 m:  27 /  30 | 2.4 m:  37 /  43 | 3.0 m:  44 /  45 | 3.6 m:  45 /  45 | never 55 / 55
+5 kg, wheel share 0.7, reserve x1.5: need 60.2 N | 2.1 m:   3 /   7 | 2.4 m:   6 /  24 | 3.0 m:   7 /  36 | 3.6 m:   7 /  36 | never 93 / 64

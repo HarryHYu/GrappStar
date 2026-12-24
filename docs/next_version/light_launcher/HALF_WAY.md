@@ -31,7 +31,7 @@
 
 | | Do | Machine | Useful for |
 |---|---|---|---|
-| 1 | `1_launcher_by_hand_PLA_1_of_7` (the winch with its crank) and the two soft fingers | 11.5 h + 0.5 h | A, B and C |
+| 1 | `1_launcher_by_hand_PLA_1a` and `1b` (the winch with its crank) and the two soft fingers | 11.5 h + 0.5 h | A, B and C |
 | 2 | Winch sheet, tests 1 to 4. **One extra test:** 2 litre bottle on the line, collar in, turn the crank slowly the other way with a firm grip. Does the bottle sink slowly, and does the drum come free only when the line is slack? | | a first sign if B can unload safely |
 | 3 | Photos of the wiper motor on the measuring card | 1 h | A and B |
 | 4 | Garden and scale tests with the dart, then write the hand-ins | | 8 and 15 January |

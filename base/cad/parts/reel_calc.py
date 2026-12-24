@@ -2,7 +2,7 @@
 
 Owner: worker cad-reel. Everything the reel CAD, the firmware and the physics worker need from the reel lives here:
 capstan wraps (Euler-Eytelwein), storage reel pack, spin-up and overrun at launch, slip clutch preload, gear train
-speeds and torques, wrap and unwrap schedules, cup holding torque from Harry's v7 line geometry.
+speeds and torques, wrap and unwrap schedules, cup holding torque from the builder's v7 line geometry.
 
 Units: mm, N, N m, s, rad unless a name says otherwise. Run `python3 reel_calc.py` for the summary table.
 Shared numbers come from params (P.REEL, P.LINE, P.WIPER, ...) when the spec defines them; DEFAULTS below are the
@@ -15,7 +15,7 @@ import math
 DEFAULTS = dict(
     # line
     line_d=1.0, line_len_m=20.0, line_lam_g_m=0.60, line_break_n=667.0,
-    # capstan (Harry v7: dia 40 x 40 body, base flange cone 23 -> 20 over 3)
+    # capstan (the builder v7: dia 40 x 40 body, base flange cone 23 -> 20 over 3)
     cap_r=20.0, cap_len=40.0, cap_flange_r=23.0, cap_flange_h=3.0,
     wraps=7, mu_min=0.10, mu_lo=0.15, mu_hi=0.25,
     # storage reel
@@ -169,7 +169,7 @@ def rocker(d, E=2100.0, b=None):
 
 
 def rocker_section(d, y_load=-48.7, t=3.0, t_leg=5.5, y_leg=-30.0, E=5000.0, n=4000):
-    """Rocker spring with its real section (review 2), PPA-CF printed flat (E about 5 GPa: Harry has no PETG): pin at R Y 37, trim screws on the clutch stack at Y 0, load at
+    """Rocker spring with its real section (review 2), PPA-CF printed flat (E about 5 GPa: the builder has no PETG): pin at R Y 37, trim screws on the clutch stack at Y 0, load at
     y_load on the stiff leg. Plate t (top 10 wide, ring r 14.5 with the S hole r 6, trim bosses r 4 x 6 thick at
     Y 0, 15 wide below), leg 10 wide x t_leg below y_leg. Unit-load integration of M^2 / EI.
     Returns the input stroke at y_load for the LAUNCH -> REEL preload change, the push forces and the peak stress."""

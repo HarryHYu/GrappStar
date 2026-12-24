@@ -1,36 +1,45 @@
-# Today: start the first big plate
+# The launcher starts: 50 minutes first
 
-**Start one print. It runs all night.**
+**When the printer is free, after the garden plate. A very small print. The winch, two big prints, waits until both competitions are handed in.**
 
-**Only when somebody told you in the chat: the new launcher files are there.** Do not use older files of by hand 1, by hand 2, by hand 6, black file 5 and the fit test: they are wrong.
+Drill test said NO? Then not yet: read your plan in envelope 2. **Launcher files from before 24 December (evening) are wrong: throw them away.**
 
-### 1. Before bed: start the plate
+### 1. First: try the keys
 
-![The seven parts of the first plate](today/first_plate.jpg)
+![The four pieces of the key test](today/try_keys.jpg)
 
-File: `base/print_sets/ready/1_launcher_by_hand_PLA_1_of_7_with_brim.3mf`
+File: `base/print_sets/ready/0_try_the_keys_first_PLA_with_brim.3mf`. Drag it into Bambu Studio, **Open as project**, change nothing, slice, print. PLA, about **50 minutes and 20 g**.
 
-Drag it into Bambu Studio. Choose **Open as project**. Change nothing. Slice. It must say about **10 h 40 and 364 g**. Is there 100 g more than that on the roll? Print.
+Then the sheet `Try_the_keys` with one steel bearing (47 mm wide, 20 mm hole). **All three good? Go on.** Not: stop, send a photo.
 
-Another number: do not print, send a photo of the screen.
+### 2. What the two small keys are for
 
-### 2. Put these on the table for tomorrow
+![Turn the key until one nose fits the slot of the steel bearing](today/keys.jpg)
 
-A sharp knife, the key for the small screws, 3 small screws (M3 x 8), vaseline, a ruler, a bank card, the kitchen scale, and the two steel rings (47 mm wide, 20 mm hole).
+Each one joins a steel bearing to its gear. Without it the gear does not turn along. One nose is wide, one is narrow: use the one that fits the slot. Tiny, so do not lose them.
 
-### 3. Tomorrow: the winch in your hand
+### 3. After both hand-ins, two mornings: the winch
 
-![The finished winch lifts a bottle. That is the goal of this week](today/winch_test.jpg)
+![The nine parts of the first plate](today/first_plate.jpg)
 
-Let the plate get cold. Then open `BOOK_1_launcher_by_hand` at page 4: clean, check, build, test.
+First: `base/print_sets/ready/1_launcher_by_hand_PLA_1a_winch_turning_parts.3mf`, about **4 h 20 and 148 g**. Then `1_launcher_by_hand_PLA_1b_winch_frame_and_crank.3mf`, about **6 h 35 and 218 g**. **Open as project**, change nothing, slice.
 
-At the end you turn a crank and the drum turns along. Turn back, and the drum is free.
+PLA. **Stop only when it is more than a quarter off,** then send a photo. (Roll says Bambu PLA Basic? Choose that: up to a third less time.) Is there 100 g more than that on the roll? Print.
+
+**Somebody is at home and awake until it ends. Big prints start at 7 in the morning. Smoke alarm in the room. An adult knows about it.**
+
+### 4. The day after: the winch in your hand
+
+![The finished winch lifts a bottle. That is the goal](today/winch_test.jpg)
+
+Let the plate get cold. Open `BOOK_1_launcher_by_hand` at page 4: clean, check, build, test. You turn a crank and the drum turns along. Turn back, and the drum is free.
 
 ### Done?
 
-- [ ] Plate is printing
-- [ ] Tools on the table
+- [ ] Keys printed
+- [ ] All three good
+- [ ] Winch, both prints
 
-**Then stop.** The next plate starts only when all checks of this one are ticked.
+**Then stop.** Before both hand-ins only the keys, your hands stay with the tests. Plates 2 to 7 come after the winch. No spring goes on: first the police answer in writing, and an adult is there.
 
-Time and weight are calculated. The pictures are made by a computer.
+Times and weights are calculated. The pictures are drawn by a computer.

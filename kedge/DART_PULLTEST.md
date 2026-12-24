@@ -24,7 +24,7 @@ This test has its own sheet: [`testkit/protocols/T1_drill_bite.md`](../testkit/p
 
 1. Same as 1b, but hold the line about 1 m behind the dart, low, and pull gently toward you the whole time the drills run: about
    200 to 300 g on the luggage scale (it feels like almost nothing). Follow the dart as it creeps back, keep the line just tight.
-2. Repeat at about 500 g and about 1 kg.
+2. Repeat once at about 500 g. **Never more:** until both arms are down on their stops, the pull lands on the small gear of the arm motor.
 
 | Soil | Pull (g) | Went in? (how deep, mm) | Seconds | Dart crept back (mm) | Notes |
 |---|---|---|---|---|---|
@@ -53,7 +53,7 @@ arm motor carries nothing. **That is only true when the arms are all the way dow
 ## The stick test first (2 minutes, no dart needed)
 
 It tells you how strong your soil is today, compared with another place or another day. Push a round stick, 20 mm thick, 100 mm deep into the ground, upright. Hook the scale to it
-right at the ground and pull sideways, slowly, until it moves. Three times in fresh spots.
+right at the ground and pull sideways, slowly, until it moves. Five times in fresh spots, half a metre apart (sheet T9).
 
 | Ground | The stick should give about | It can be anything from |
 |---|---|---|
@@ -69,7 +69,7 @@ much. After five pulls with the stick and five with the dart in the same soil yo
 
 - Luggage scale, 0 to 50 kg (reads in kg: N = kg x 9.8). A phone to film the scale and the dart.
 - The same Dyneema line the rover uses, a 2 m piece, tied round the printed post inside the tail as on the run sheet (steps 4.18, 4.19).
-- The line pull test at the end of run sheet section 9 done first (40 N on a PLA frame, 150 N on PPA-CF). On a PLA frame stop test 2 at 4 kg.
+- The line pull test at the end of run sheet section 9 done first (40 N on a PLA frame, 80 N on PPA-CF; not 150 N any more: the winch stalls at about 75 N, and 150 N could start a crack you do not see, up to 24 MPa across the layers with 20 allowed, calculated). On a PLA frame stop test 2 at 4 kg.
 - A tent peg or a stake to tie the far end of a guide line to, a tape measure, gloves.
 - The dart charged, the pods and leg fitted, WiFi on (the web page shows its pitch, the "b" key on Serial too).
 
@@ -79,10 +79,11 @@ much. After five pulls with the stick and five with the dart in the same soil yo
 2. Lay the dart on its belly, pull the power loop plug in, run the auto sequence from the web page (or keys 1 then 3:
    pods down, drills in; pull the line gently as in test 1c if that worked better) until both drills stop. Check that both augers
    are in about 40 mm.
+2b. **Does the tail point to the pull, within about 20 degrees?** A rope 30 degrees to the side leaves only 57 to 65 % of the hold (calculated, docs/review/attack_dart). Write the angle down with every pull.
 2a. **Look at both arms from the side: are they all the way down, resting on their printed stops?** If the web page said that the
    drills stopped early, or the arms look half way, do not pull harder than 0.5 kg. Then the pull lands on the small gear of the
    arm motor and can break it, and the dart cannot let go any more. Fold it up and try a softer or wetter spot.
-3. In a row: dart, line, scale, a second cord. Lead the cord round a strong stake 3 m behind the dart (not more than about 30 degrees to the side: before the drills hold, a sideways pull of 0.3 kg can roll the dart), and pull it from 3 m
+3. In a row: dart, line, scale, a second cord. Lead the cord round a strong stake 2 m behind the scale, the scale 4 m from the dart (not more than about 30 degrees to the side: before the drills hold, a sideways pull of 0.3 kg can roll the dart), and pull it from 3 m
    to the side of the row. **Nobody stands in line with the dart:** when it lets go, it flies back along the line, sharp drills and all. The scale hangs between dart and stake, so rubbing at the stake does not change what it shows. Glasses on. Gloves on only after the drills have stopped. Film the scale. Hold the scale about 40 cm above the
    ground: the pull then rises a little, as in real use (the rover's rope starts about 55 cm up, that is the same slope from 4 m away).
 
@@ -94,7 +95,7 @@ much. After five pulls with the stick and five with the dart in the same soil yo
    - the nose lifts more than about 15 degrees (the web page pitch, or by eye: the nose clearly off the ground), or
    - the scale reaches 8 kg (about 80 N; 4 kg on a PLA frame): stop there, that is past the stops' design load (75 N).
 6. Pull the line slack. Look at the pods: both should still be at their deploy stops, the caps tight, nothing cracked.
-7. Repeat 3 times in new spots in the same soil. Then the other soil.
+7. Repeat 10 times in new spots in the same soil (3 give only a first look). Then the other soil. The full sheet is `testkit/protocols/T2_pull_out.pdf`.
 
 ## Write down (one line per pull)
 

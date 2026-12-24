@@ -1,0 +1,92 @@
+{
+ "ground": {
+  "number": 1,
+  "grams": 8.2,
+  "hours_prusa": 0.64,
+  "hours": 0.47,
+  "height": 11,
+  "hanging_mm2": 135,
+  "supports": true
+ },
+ "spindle": {
+  "number": 1,
+  "grams": 63.9,
+  "hours_prusa": 4.12,
+  "hours": 3.05,
+  "height": 183,
+  "hanging_mm2": 250,
+  "supports": false
+ },
+ "drum": {
+  "number": 1,
+  "grams": 5.2,
+  "hours_prusa": 0.56,
+  "hours": 0.41,
+  "height": 26,
+  "hanging_mm2": 1,
+  "supports": false
+ },
+ "base": {
+  "number": 1,
+  "grams": 56.8,
+  "hours_prusa": 2.33,
+  "hours": 1.72,
+  "height": 22,
+  "hanging_mm2": 80,
+  "supports": false
+ },
+ "tower": {
+  "number": 1,
+  "grams": 119.9,
+  "hours_prusa": 5.3,
+  "hours": 3.92,
+  "height": 67,
+  "hanging_mm2": 252,
+  "supports": false
+ },
+ "carriage": {
+  "number": 1,
+  "grams": 23.5,
+  "hours_prusa": 1.6,
+  "hours": 1.18,
+  "height": 31,
+  "hanging_mm2": 48,
+  "supports": false
+ },
+ "lid": {
+  "number": 1,
+  "grams": 4.1,
+  "hours_prusa": 0.3,
+  "hours": 0.22,
+  "height": 9,
+  "hanging_mm2": 31,
+  "supports": false
+ },
+ "roller": {
+  "number": 2,
+  "grams": 1.1,
+  "hours_prusa": 0.11,
+  "hours": 0.08,
+  "height": 5,
+  "hanging_mm2": 0,
+  "supports": false
+ },
+ "finger_TPU": {
+  "number": 1,
+  "grams": 0.8,
+  "hours_prusa": 0.14,
+  "hours": 0.11,
+  "height": 10,
+  "hanging_mm2": 11,
+  "supports": false
+ },
+ "key": {
+  "number": 1,
+  "grams": 14.3,
+  "hours_prusa": 0.62,
+  "hours": 0.46,
+  "height": 14,
+  "hanging_mm2": 202,
+  "supports": false
+ }
+}

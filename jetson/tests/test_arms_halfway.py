@@ -152,7 +152,7 @@ def test_wind_in_is_soft_while_the_arms_swing_down(make):
     r = make(loose_m=5.0, drill_s=12.0)
     m = r.run(120)
     assert m.state == "DONE", m.error
-    creeps = [o for o in r.sent if o.get("cmd") == "creep"]
+    creeps = [o for o in r.sent if o.get("cmd") == "creep" and o["step"] == "ANCHOR"]   # not the check's
     assert creeps[0]["slack_m"] > 0.5 and creeps[0]["max_n"] == 4.0          # the motor's run-up, no drill in the ground yet
     assert [o["max_n"] for o in creeps[1:] if "max_n" in o] == [2.5]         # then the soft limit, to the end
 
@@ -292,7 +292,7 @@ def test_dart_restarts_during_the_tow(make):
     m = r.run(120)
     assert m.state == "DONE", m.error
     p = pulls(r, "TOW")
-    assert len(p) == 2 and max(n for s, n in p) <= 5.0, p
+    assert len(p) >= 2 and max(n for s, n in p) <= 5.0, p      # a gentle round may take several wind-ins
 
 
 def test_dart_restarts_while_it_anchors(make):

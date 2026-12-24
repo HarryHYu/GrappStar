@@ -4,10 +4,10 @@
 
 ## 1. The answer first
 
-- **As a hammer, yes.** 6.6 J (255 g at 7.2 m/s) drive a 10 mm spike about **70 mm into settled garden soil** and 50 mm under grass. The drills of today's dart stop there after about 4 mm. In a dug bed and in sand the spike goes in to its end (85 mm).
+- **As a hammer, yes.** 6.6 J (255 g at 7.2 m/s) drive a 10 mm spike about **70 mm into settled garden soil** and 50 mm under grass. The drills of today's dart mostly stop there after 4 to 11 mm. In a dug bed and in sand the spike goes in to its end (85 mm).
 - **As an anchor, no, not alone.** The dart lands leaning back toward the rover. That is the worst lean: the pull draws the spike out like a nail. At 45 degrees the best shapes hold only **about 12 to 15 N** in settled soil (6 to 22). Upright the same blade would hold 39 N (11 to 92).
-- **So the landing solves the start, not the hold.** The fork of team B needs about 85 mm before its threads pull by themselves. Slim points without thread would get most of the way there. That is the best use of these 6 J.
-- **Throw steeper.** Landing at 75 degrees instead of 45 gives the blade 18 N instead of 11 N at the same depth.
+- **So the landing solves the start, not the hold.** The fork (the two long screws, `anchor_b`) needs about 85 mm before its threads pull by themselves. Slim points without thread would get most of the way there. That is the best use of these 6 J.
+- **Throw steeper.** Landing at 75 degrees instead of 45 gives the blade 18 N instead of 11 N at the same depth, 59 mm. (At 45 degrees it goes about 5 % deeper by itself, that makes the 12 N in part 3.)
 - **Dry sand: forget it.** The spike goes in deep, holds 1 to 6 N, and at 45 degrees it falls over.
 - **The drop test costs one plate (under 3 hours) and an afternoon.** It can prove both halves wrong.
 
@@ -26,7 +26,7 @@
 - **Speed hardly counts, energy does.** A hammer probe dropped from 20, 40 and 60 cm needed 3.62, 3.72 and 3.84 J for each cm in the same pasture, no real difference (MEASURED [1]). I add 12 % for each factor 10 in speed (5 to 20 %, a guess).
 - **Rubbing on the sides:** 2.5 % of the hardness on every bit of side (1 to 5 %, a guess). For thin long spikes that is a big part.
 - **Check in sand:** a printed dart with a wooden spike went 110 and 160 mm deep in two sands from 1.5 m. From 3.7 m it went about 1.3 to 1.8 times as deep (MEASURED [2], partly read off a figure). My sum says 1.4 times. Its weight is not given, so only this ratio can be checked.
-- **A second sum:** team C wrote its own program for its scoop with the same energy rule (`anchor_c/landing.py`). It also finds that the landing gets the nose in: 36 mm in settled loam and 25 mm under a lawn with 1.5 J in the soil (calculated, softer ground assumed than here).
+- **A second sum:** team C wrote its own program for its scoop with the same energy rule (`anchor_c/landing.py`). It also finds that the landing gets the nose in: 36 mm in settled loam and 25 mm under a lawn with 1.5 J in the soil (calculated, softer ground assumed than here). In does not mean that it then bites, see part 3.
 - **Lighter anchors** with 2.5 J (130 g): 10 mm spike 39 mm in settled soil, 28 mm under grass.
 
 **When it goes wrong.** *Glancing off:* the points have half angles of 15 to 30 degrees, so at 40 degrees and more they bite. That is a rule of thumb; roots, a dry crust and stones can still throw it off. *Turning while it enters:* by my rough sum under 1 degree in 3 ms. *It does not arrive point first:* then most of this page is void. It needs a tail. *Falling over afterwards* at 45 degrees: the weight pushes with 1.8 N. Settled soil can take 4 N, a dug bed 1.6, dry sand 0.4. So in loose ground it tips.
@@ -49,7 +49,7 @@
 - **Flukes are out:** they open only after sliding back about 22 mm, and those are the best 22 mm.
 - **Two ways** for the leaning spike: soil wedge and pile formula of Broms, with smooth sides. Upright: the project's stick method (`kedge/soil/stick.py`), so the wide range is the same as there.
 
-**Against the others, settled soil:** today's dart about 1 N that can be used (its drills stay out). Fork with hammer 21 to 68 N (`anchor_b`, corrected in HARDNESS.md). Scoop of team C 334 N in its simulation, but only if its nose gets in, which nobody knows. Under grass: fork 45 to 73 N, blade at 45 degrees 17 N. **The spike alone is far weaker than fork and scoop. Its strong side is the start: on paper it simply goes in.**
+**Against the others, settled soil:** today's dart about 1 N that can be used (its drills stay out). Fork with hammer 21 to 68 N (`anchor_b`, corrected in HARDNESS.md). Scoop of team C 334 N in its first simulation, but only if it bites. Team C has since corrected that: after a landing it bites in 30 % of its simulated settled soils, in none if the soil is twice as hard (nearer to published garden values), and never in a lawn. Under grass: fork 45 to 73 N, blade at 45 degrees 17 N. **The spike alone is weaker than a fork that gets in or a scoop that bites. Its strong side is the start: on paper it simply goes in.**
 
 ## 4. Does the plastic survive?
 

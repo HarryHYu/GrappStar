@@ -1,16 +1,16 @@
 # For a science teacher: one page
 
-**What it is.** A student builds a small robot that throws an anchor into the ground and pulls itself along a rope. Nobody has measured what such an anchor holds. This is a small, separate test about one part of it: **pulled level, does a printed screw hold more than a plain peg of the same outside width and depth?** It needs a printer, a luggage scale and a garden. Nothing is thrown or shot in it.
+**What it is.** A student works on a small robot that throws an anchor and pulls itself out of sand. Nothing of it has been tested, and some of its own sums were wrong. Of 25 public reports of stuck robots only 3 were in loose soil. So two small tests come before any machine. **Test A, the cart:** how hard must you pull a small cart out of dry sand, wheels locked and free? 28 pulls, one evening and one morning (CART_PAPER_PROTOCOL.pdf). **Test B, the pins,** is this page: **pulled level, does a printed screw hold like a full peg of its outside width, or only like a thin peg of its core?** It needs a printer, a luggage scale and a garden. Nothing is thrown or shot in it.
 
-**Why it is a real question.** For a pull straight up, screws are well studied. For a level pull, the studies we opened that make this comparison take a screw and a bare shaft of the same *inner* width, so the screw was also the wider one. Two simple ideas give two different answers: a ratio of 1 or of about 0.8. We may have missed a study.
+**Why it is a real question.** For a pull straight up, screws are well studied. For a level pull, the studies we opened that make this comparison take a screw and a bare shaft of the same *inner* width, so the screw was also the wider one. Two simple ideas give two different answers: the screw holds like a full peg, or like a peg as thin as its core, about 0.8 of that. We may have missed a study.
 
-**Two sizes**
+**Two sizes of test B**
 
 | | One morning | Big plan |
 |---|---|---|
-| Pulls | 30 | 120 on 6 strips of ground, plus 8 to try out |
-| Time (guess) | 3 to 4 hours, two people | about nine days |
-| What it can say | one garden, one morning, one size, a wide range | two sizes, two depths, dug and undug soil, a narrower range |
+| Pulls | 30 | 120 to 168 on 10 to 14 small strips of ground, plus 8 to try out |
+| Time (guess) | 3 to 4 hours, two people | about ten days |
+| What it can say | one garden, one morning, one size, a wide range | two sizes, one depth, dug and undug soil, full and thin pegs beside each screw |
 
 **Where it stands.** Plan, sheets and programs are ready. **Nothing has been measured.** Every number so far is calculated or guessed.
 

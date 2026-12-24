@@ -11,7 +11,8 @@
 <link rel="stylesheet" href="css/fonts.css">
 <link rel="stylesheet" href="css/edges.css">
 <link rel="stylesheet" href="css/site.css">
-<noscript><style>.film{display:block!important;margin:0!important}.film>.stick{display:none!important}.film .still{display:block!important;width:100%}.film .chaps>li{height:auto!important;padding:0!important}.film .cap{position:static!important;max-width:none!important;margin:0!important;padding:26px 6vw 46px}.film .first{height:auto!important}.film .first .under{margin-top:26px}.film .end{display:none}.film [data-play]{display:none}</style></noscript>
+<noscript><style>.film{display:block!important;margin:0!important}.film>.stick{display:none!important}.film .still{display:block!important;width:100%}.film .chaps>li{height:auto!important;padding:0!important}.film .cap{position:static!important;max-width:none!important;margin:0!important;padding:26px 6vw 46px}.film .first{height:auto!important}.film .chaps>li:first-child .first{padding:26px 6vw 46px!important}.film .first .under{margin-top:26px}.film .end{display:none}.film [data-play]{display:none}</style></noscript>
+<noscript><style>video[data-play],svg.draw:empty,body:not(.p-try) label.c,body:not(.p-try) .seg,.bench .open,.bench .told,.bench .pick,.again,.arrows,.stage,.pick.big{display:none!important}</style></noscript>
 </head>
 <body class="p-index" data-kg="6" data-ready="6.6">
 <a class="skip" href="#main">Skip to the text</a>
@@ -27,7 +28,7 @@
     <picture><source media="(max-aspect-ratio:3/4)" srcset="media/film-hero-tall.webp" width="780" height="1688"><img class="poster" src="media/film-hero.webp" alt="" width="1920" height="1080" fetchpriority="high"></picture>
     <canvas aria-hidden="true"></canvas>
     <div class="labels" aria-hidden="true"></div>
-    <div class="gauge" aria-hidden="true"><svg viewBox="0 0 120 68"><path d="M10 60a50 50 0 0 1 100 0"/><path class="t" d="M10 60h9M24.6 24.6l6.4 6.4M60 10v9M95.4 24.6l-6.4 6.4M110 60h-9"/><path class="n" d="M58 60l2-44 2 44z"/><circle cx="60" cy="60" r="4.5"/></svg><b class="num calc">0 N</b><span>pull in the rope, calculated</span></div>
+    <div class="gauge" aria-hidden="true"><svg viewBox="0 0 120 68"><path d="M10 60a50 50 0 0 1 100 0"/><path class="t" d="M10 60h9M24.6 24.6l6.4 6.4M60 10v9M95.4 24.6l-6.4 6.4M110 60h-9"/><path class="n" d="M58 60l2-44 2 44z"/><circle cx="60" cy="60" r="4.5"/></svg><b class="num calc">0 N</b><span>pull this rover needs, calculated</span></div>
     <button class="btn line play" type="button" data-play hidden>Play the film</button>
     <button class="btn line hear" type="button" aria-pressed="false" hidden>Sound: off</button>
     <div class="knots"><ol></ol></div>
@@ -58,13 +59,13 @@
     <li id="landing"><img class="still" src="media/film-landing.webp" alt="The dart on the ground, its leg swung out" loading="lazy"><div class="cap">
       <h2>It lands any way up, then stands up</h2>
       <p>A sensor feels how the dart lies. A long leg swings out, pushes against the ground and rolls it on to its belly.</p>
-      <p class="fact">Upright in all 125 different landings of the simulation</p>
-      <p class="why">On flat, clean ground inside a program. The real count will be lower.</p></div></li>
+      <p class="fact">In our computer simulation it stands up on smooth ground, level or sloping by up to 15 degrees</p>
+      <p class="why">After 1409 of 1410 simulated landings. On clods, in furrows and on steep slopes it fails more often. Not tested with a real dart yet.</p></div></li>
     <li id="drill"><img class="still" src="media/film-drill.webp" alt="Two drills screwed into the soil" loading="lazy"><div class="cap">
       <h2>Two drills swing down and screw in</h2>
       <p>They turn opposite ways, so their twist cancels. The winch pulls very gently meanwhile, because the tips bite better that way.</p>
       <p class="fact">Tips 46.5 mm deep in 9 to 15 seconds, calculated</p>
-      <p class="why">Whether they bite in real soil is the biggest open question of the project. Two independent sums give anything from 0 to 50 % for ordinary garden soil with a gentle pull. A ten minute test by hand decides it.</p></div></li>
+      <p class="why">Whether they bite in real soil is the biggest open question of the project. By two sums they start in only about 15 to 25 of 100 settled garden soils, with a gentle pull. A twenty minute test by hand decides it.</p></div></li>
     <li id="pull"><img class="still" src="media/film-pull.webp" alt="The rover on a slope, its rope tight to the dart in the ground further up" loading="lazy"><div class="cap">
       <h2>The winch pulls, the dart should hold</h2>
       <p>The harder the rope pulls, the harder the drill arms press on solid stops, like a tent peg that leans away from the tent.</p>
@@ -87,14 +88,14 @@
   <p class="made">Rendered from the drawings, not a photograph</p>
 </section>
 
-<section class="wide plastic"><video data-play data-poster="media/films/k_glass.jpg" muted loop playsinline controls preload="none" width="1280" height="720" aria-label="The dart turns and its shell becomes clear like glass: two battery cells, small boards and four motors inside, then the leg and the drill arms move"><source src="media/films/k_glass.mp4" type="video/mp4"></video><div class="say3"><h2>Four motors fit in there</h2><p>Two turn the drills, one swings both arms down, one swings the leg. Round them sit two battery cells, a small computer, a motion sensor and a camera that looks out through the nose. In the film the leg and the arms move faster than calculated. <span class="dim">Computer picture, calculated, not filmed.</span></p></div></section>
+<section class="wide plastic"><video data-play data-poster="media/films/k_glass.jpg" muted loop playsinline controls preload="none" width="1280" height="720" aria-label="The dart turns and its shell becomes clear like glass: two battery cells, small boards and four motors inside, then the leg and the drill arms move"><source src="media/films/k_glass.mp4" type="video/mp4"></video><noscript><a href="media/films/k_glass.mp4"><img src="media/films/k_glass.jpg" alt="Play the film: The dart turns and its shell becomes clear like glass: two battery cells, small boards and four motors inside, then the leg and the drill arms move" width="1280" height="720" loading="lazy" style="width:100%"></a></noscript><div class="say3"><h2>Four motors fit in there</h2><p>Two turn the drills, one swings both arms down, one swings the leg. Round them sit two battery cells, a small computer, a motion sensor and a camera that looks out through the nose. In the film the leg and the arms move faster than calculated. <span class="dim">Computer picture from a calculation. Not filmed, not a test.</span></p></div></section>
 
 <section class="band sky" id="numbers">
   <div class="in">
     <div class="head"><h2>Three springs, three distances</h2>
       <p class="lead">Drawn to scale from the project's own throw model: springs, sled, drum, rope and air. The springs were never weighed, so the real throws will differ.</p></div>
   </div>
-  <svg class="draw throws" role="img" aria-label="Side view to scale of a rover and three calculated throws: 1.7 metres with one spring, 3.5 with two and 4.8 with three. The highest point is 1.25 metres."></svg>
+  <svg class="draw throws" role="img" aria-label="Side view to scale of a rover and three calculated throws: 1.7 metres with one spring, 3.5 with two and 4.8 with three. The highest point is 1.25 metres."></svg><noscript><p class="capn">This drawing needs JavaScript. It shows: Side view to scale of a rover and three calculated throws: 1.7 metres with one spring, 3.5 with two and 4.8 with three. The highest point is 1.25 metres.</p></noscript>
 </section>
 
 <section class="band topsoil ground">
@@ -102,7 +103,7 @@
     <div class="head"><h2>Hollow figures are calculated. Solid ones are real.</h2>
       <p class="lead">Every test that gets done will fill one in. Most of ours are still hollow, and we would rather show that than hide it.</p></div>
     <h3 style="margin-bottom:20px">What the ground should hold, on a luggage scale</h3>
-    <div class="holds" id="holds"></div>
+    <div class="holds" id="holds"><noscript><ul><li>Settled, moist garden soil: about 38 N, somewhere between 20 and 60</li><li>Freshly dug garden bed: about 17 N, somewhere between 10 and 28</li><li>Damp sand: about 14 N, somewhere between 8 and 25</li><li>Dry sand: about 6 N, somewhere between 3 and 14</li></ul></noscript></div>
     <p class="capn" style="margin:18px 0 0"><b>Calculated, never tested. The hold counts only if the drills get into the ground,</b> and that is the open question. Hollow bars show how unsure we are, the tick is the best guess. In dry sand a simple plough is far better than our dart, once it has been dragged about 60 cm to dig itself in. In settled soil we do not know yet, and that is the experiment.</p>
     <div class="figs" style="margin-top:clamp(50px,6vw,90px)">
       <div><div class="num calc"><span data-roll>23/23</span></div><p><b>Whole missions in the simulator</b>, with the real programs, power cuts, a jammed drill and a lost radio link.</p></div>
@@ -131,7 +132,7 @@
       <li><a href="launcher.html"><b>The launcher</b><span>One wiper motor, two jobs. Turn the gears yourself and watch the gap come round.</span></a></li>
       <li><a href="proof.html"><b>Proof</b><span>What was checked, what broke on the way, and the empty table that waits for the field.</span></a></li>
       <li><a href="build.html"><b>Build</b><span>Every print file in order, what the parts cost, and the rules that keep eyes and fingers whole.</span></a></li>
-      <li><a href="try.html"><b>Try it</b><span>Choose springs, soil, rover and slope. See whether it would get out.</span></a></li>
+      <li><a href="try.html"><b>Try it</b><span>Would any of this help your robot? Tell us its weight, its ground and the slope.</span></a></li>
     </ul>
   </div>
 </section>
@@ -140,12 +141,12 @@
   <a class="nextup" href="dart.html"><span class="dim">160 mm long, 255 g, and it has to stand up by itself.</span><b>The dart</b></a>
   <div class="hole" aria-hidden="true"></div>
   <div class="cols">
-    <div class="small dim m"><p>State of 23 December 2026. No complete machine exists yet, nothing of this version has been fired, and no drill of it has been in soil. Hollow figures on this site are calculated, solid ones are real.</p><p>Pictures are rendered from the drawings. Built with the help of AI.</p></div>
+    <div class="small dim m"><p>State of 24 December 2026. No complete machine exists yet, nothing of this version has been fired, and no drill of it has been in soil. Hollow figures on this site are calculated, solid ones are real.</p><p>Pictures are rendered from the drawings. Built with the help of AI.</p></div>
     <ul class="small"><li><a href="dart.html">Dart</a></li><li><a href="launcher.html">Launcher</a></li><li><a href="films.html">Films</a></li><li><a href="proof.html">Proof</a></li></ul>
-    <ul class="small"><li><a href="why.html">Why</a></li><li><a href="build.html">Build</a></li><li><a href="next.html">Next</a></li><li><a href="try.html">Try it</a></li><li><a href="proof.html#made">How it was made</a></li><li><a href="story.html">How it got here</a></li></ul>
+    <ul class="small"><li><a href="why.html">Why</a></li><li><a href="build.html">Build</a></li><li><a href="next.html">Next</a></li><li><a href="try.html">Try it</a></li><li><a href="proof.html#made">How it was made</a></li><li><a href="story.html">How it got here</a></li><li><a href="data.html">Open data</a></li></ul>
   </div>
 </footer>
-<script src="app/site.js" data-run="js/home.js" defer></script>
+<script src="app/site.js" data-run="js/home.js" defer onerror="document.documentElement.className='broken'"></script>
 
 </body>
 </html>

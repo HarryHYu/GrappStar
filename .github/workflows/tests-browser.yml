@@ -1,0 +1,132 @@
+# The test kit's page, the practice page and the morning page in a real browser, and all phone pages: how soon they work, and the 3D pages by finger. Starts when a file in the folders below changes. See tests.yml.
+name: Tests in a browser
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [dart-v1, main]
+    paths:
+      - testkit/**
+      - docs/learn/**
+      - docs/next_version/anchor_tests/results/**
+      - docs/build/today_page/**
+      - docs/build/fix_it/**
+      - docs/build/wire_guide_launcher.html
+      - docs/report/rough_cut/shots.html
+      - base/print_sets/BUILD_IN_3D.html
+      - kedge/pub39/**
+      - site/*.html
+      - site/app/**
+      - site/css/**
+      - scripts/phone_budget_test.js
+      - scripts/touch_3d_test.js
+      - base/out/d51/physics/**
+      - .github/workflows/tests-browser.yml
+  pull_request:
+    paths:
+      - testkit/**
+      - docs/learn/**
+      - docs/next_version/anchor_tests/results/**
+      - docs/build/today_page/**
+      - docs/build/fix_it/**
+      - docs/build/wire_guide_launcher.html
+      - docs/report/rough_cut/shots.html
+      - base/print_sets/BUILD_IN_3D.html
+      - kedge/pub39/**
+      - site/*.html
+      - site/app/**
+      - site/css/**
+      - scripts/phone_budget_test.js
+      - scripts/touch_3d_test.js
+      - base/out/d51/physics/**
+      - .github/workflows/tests-browser.yml
+
+permissions:
+  contents: read
+
+# one run at a time for each branch: a run that has started is finished, and of the pushes that wait only the newest is tested
+concurrency:
+  group: browser-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  OMP_NUM_THREADS: "1"
+  PYTHONDONTWRITEBYTECODE: "1"
+  DESK_PACKAGES: numpy==2.5.5 scipy==1.18.1 shapely==2.2.0 trimesh==5.2.0 manifold3d==3.5.4 matplotlib==3.11.2 reportlab==5.1.3 pytest==9.1.1
+  PLAYWRIGHT: playwright@1.63.0
+
+jobs:
+  browser:
+    name: Test kit and practice page in a real browser
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          sparse-checkout: |
+            base/out/d51/physics
+            docs/build/today_page
+            docs/learn
+            docs/next_version/anchor_tests/results
+            testkit
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "22"
+      - run: pip install -q $DESK_PACKAGES
+      - name: A browser without a window
+        run: |
+          npm install --no-save --no-audit --no-fund --prefix "$RUNNER_TEMP/browser" "$PLAYWRIGHT"
+          "$RUNNER_TEMP/browser/node_modules/.bin/playwright" install --with-deps --only-shell chromium
+          echo "NODE_PATH=$RUNNER_TEMP/browser/node_modules" >> "$GITHUB_ENV"
+      - run: node testkit/tests/enter_app_test.js
+      - run: node testkit/tests/enter_page_test.js
+        if: ${{ !cancelled() }}      # also when a step before it is red
+      - run: node testkit/tests/small_tests_test.js
+      - run: node testkit/tests/kill_test.js
+        if: ${{ !cancelled() }}
+      - run: node docs/next_version/anchor_tests/results/kill_test.js
+        if: ${{ !cancelled() }}
+      - run: node docs/learn/practice/browser_test.js
+        if: ${{ !cancelled() }}
+      - run: node docs/build/today_page/test_page.js      # the student's morning page, about 25 s
+        if: ${{ !cancelled() }}
+
+  phone:
+    name: Phone pages, first button within 5 seconds, 3D pages by finger
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          sparse-checkout-cone-mode: false      # single files: the folders round them are big
+          sparse-checkout: |
+            /scripts/phone_budget_test.js
+            /scripts/touch_3d_test.js
+            /base/print_sets/BUILD_IN_3D.html
+            /base/tools/web/
+            /docs/build/fix_it/fix_it.html
+            /docs/build/today_page/today.html
+            /docs/build/wire_guide_launcher.html
+            /docs/learn/judges/
+            /docs/learn/practice/
+            /docs/next_version/anchor_tests/results/
+            /docs/report/rough_cut/shots.html
+            /kedge/pub39/
+            /site/
+            /testkit/enter.html
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "22"
+      - name: A browser without a window
+        run: |
+          npm install --no-save --no-audit --no-fund --prefix "$RUNNER_TEMP/browser" "$PLAYWRIGHT"
+          "$RUNNER_TEMP/browser/node_modules/.bin/playwright" install --with-deps --only-shell chromium
+          echo "NODE_PATH=$RUNNER_TEMP/browser/node_modules" >> "$GITHUB_ENV"
+      - run: node scripts/phone_budget_test.js        # about 1 minute, simulated: slow phone, slow line
+      - run: node scripts/touch_3d_test.js            # about 1 minute
+        if: ${{ !cancelled() }}

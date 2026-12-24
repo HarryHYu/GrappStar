@@ -58,15 +58,19 @@ def pick_points(g, n=320, rows=6, cols=8, q=0.01):
     return np.concatenate(out) if out else np.zeros((0, 2), np.float32)
 
 
-def solve(cam, a, b, seed=0, lateral_sigma=0.01):
+def solve(cam, a, b, seed=0, lateral_sigma=0.01, low=0.0):
     """a, b: the same points in two pictures (pixels). Returns (x, cov, inliers on the ground, rms px) with x = forward m, sideways m,
-    three small turns about the rover's axes (right, forward, up) in rad. Camera points are taken half way: good to second order."""
+    three small turns about the rover's axes (right, forward, up) in rad. Camera points are taken half way: good to second order.
+    low: only points under this picture line (pixels), or more than 30 degrees down, count as ground. On a slope far trees slip under the
+    calculated horizon and would pass for ground that does not move (found on real pictures, REAL_SLIP.md)."""
     ra, rb = rays(cam, a), rays(cam, b)
     m, d = (ra + rb) / 2, rb - ra
     R = cam.rotation()
     dz = m @ R[2]
     rho = np.where(dz < -0.02, -dz / cam.height_m, 0.0)          # 1 / distance on the flat ground; far away above the horizon
-    ground = dz < -0.02
+    ground = (dz < -0.02) & (((np.asarray(a)[:, 1] > low) | (dz < -0.5)) if low else True)
+    use = ground | (dz >= -0.02)                                  # what lies between is neither surely near nor surely far
+    whole, ra, rb, m, d, dz, rho, ground = use, ra[use], rb[use], m[use], d[use], dz[use], rho[use], ground[use]
     x, y = m[:, 0], m[:, 1]
     o = np.zeros_like(x)
     T = np.stack([np.stack([-rho, o, x * rho], 1), np.stack([o, -rho, y * rho], 1)], 1)           # picture speed for a moving camera
@@ -104,15 +108,20 @@ def solve(cam, a, b, seed=0, lateral_sigma=0.01):
     inl = (e < 1.5) & ground
     rms = float(np.sqrt(np.mean(e[inl] ** 2))) if inl.any() else 9.0
     cov = np.linalg.inv(N) * max(rms, 0.15) ** 2
-    return bx, cov, inl, rms
+    back = np.zeros(len(whole), bool)                             # the answer for all points that came in
+    back[np.flatnonzero(whole)[inl]] = True
+    return bx, cov, back, rms
 
 
 class MotionEye:
     """Feed it pictures, it gives the motion since the last one it used."""
 
-    def __init__(self, cam, width: int = 640, min_ground: int = 20, max_gap_s: float = 0.7):
+    def __init__(self, cam, width: int = 640, min_ground: int = 20, max_gap_s: float = 0.7, lowest: float = 0.667):
+        """lowest: the ground is looked for only under this part of the picture, with more contrast and more points. 0 = everywhere, as before"""
         self.width, self.min_ground, self.max_gap = width, min_ground, max_gap_s
-        self.cam0, self.cam = cam, None
+        self.cam0, self.cam, self.lowest = cam, None, lowest
+        self.contrast = cv2.createCLAHE(3.0, (8, 8)) if lowest else None
+        self.plain = None
         self.g = self.t = None
         self.track = None                # (points before, points now, on the ground and agreeing) of the last good look, for drawing
 
@@ -129,24 +138,31 @@ class MotionEye:
         if img is None:
             return Motion(why="no picture")
         g = self._small(img)
+        plain0, self.plain, plain = self.plain, g, g              # the picture as it is: to judge light and life
+        g = self.contrast.apply(g) if self.contrast is not None else g
         g0, t0, self.g, self.t = self.g, self.t, g, t
         if g0 is None or g0.shape != g.shape:
             return Motion(why="first picture")
         dt = t - t0
         if not 0 < dt <= self.max_gap:
             return Motion(why="gap in the video")
-        if g.std() < 6 or g.mean() < 12:
-            return Motion(why="too dark or nothing to see")
-        if float(np.mean(cv2.absdiff(g0, g))) < 0.02:
+        if plain.std() < 6 or plain.mean() < 12:
+            return Motion(why="too bright" if plain.mean() > 200 else "too dark or nothing to see")
+        if float(np.mean(cv2.absdiff(plain0, plain))) < 0.02:
             return Motion(why="the picture is frozen")          # a living camera always has a little noise
-        p, q, good = follow(g0, g, pick_points(g0))
+        pts, line = pick_points(g0), self.lowest * g.shape[0]
+        if self.lowest:
+            more = pick_points(g0[int(line):], 240, 3, 8)
+            pts = np.concatenate([pts[pts[:, 1] < line], more + np.float32([0, int(line)]) if len(more) else more])
+        p, q, good = follow(g0, g, pts) if len(pts) else (pts, pts, np.zeros(0, bool))
         if good.sum() < 25:
             return Motion(why="too few points to follow")
-        s = solve(self.cam, p[good], q[good])
+        s = solve(self.cam, p[good], q[good], low=line)
         if s is None or s[2].sum() < self.min_ground:
             return Motion(why="too few points on the ground")
         x, cov, inl, _ = s
-        ground_seen = (rays(self.cam, p[good]) @ self.cam.rotation()[2] < -0.02).sum()
+        dz = rays(self.cam, p[good]) @ self.cam.rotation()[2]
+        ground_seen = ((dz < -0.02) & ((p[good][:, 1] > line) | (dz < -0.5) | (not self.lowest))).sum()
         if inl.sum() < 0.35 * ground_seen:
             return Motion(why="the points on the ground do not agree")
         self.track = (p[good], q[good], inl)

@@ -1,0 +1,25 @@
+5 kg with a jerk of 3: 147 N, 37 N a wheel; worst case two wheels carry all: 74 N
+PLA breaks at about 50 MPa along its layers, 25 allowed across them (careful, guessed)
+  axle, bending at the deck                                        4.9 MPa of 50: factor 10.2
+  wheel rim between two spokes, one wheel's share                 14.5 MPa of 50: factor  3.4
+  wheel rim, double share                                         29.1 MPa of 50: factor  1.7
+  spoke pressed                                                    1.8 MPa of 50: factor 28.1
+  locking pin, pull of 70 N, two wheels hold it: 59 N              4.0 MPa of 50: factor 12.4
+  locking pin, pull of 70 N, ONE wheel holds it: 119 N             8.1 MPa of 50: factor  6.2
+  locking pin, jerk 210 N, two wheels hold it: 178 N              12.1 MPa of 50: factor  4.1
+  spoke from the hub to the pin, ONE wheel holds 70 N              8.3 MPa of 50: factor  6.1
+  frame round the pin, one side wall takes all, ONE wheel          5.7 MPa of 50: factor  8.8
+  hole in the ear pressed by the pin                               1.5 MPa of 50: factor 33.7
+  spine behind the eye, 70 N                                       8.8 MPa of 50: factor  5.7
+  eye, 70 N from 30 degrees to the side, across the layers         1.8 MPa of 25: factor 14.1
+  spine behind the eye, 210 N                                     26.3 MPa of 50: factor  1.9
+  eye, 210 N from 30 degrees to the side, across the layers        5.3 MPa of 25: factor  4.7
+  deck between the axles, jerk of 3, in the windows               14.6 MPa of 50: factor  3.4
+deck sags 0.9 mm under 5 kg
+
+Tipping over the front wheels, hard ground, level pull at the eye:
+  2 kg: rear wheels lift at 38 N = 3.9 kg on the scale
+  3 kg: rear wheels lift at 58 N = 5.9 kg on the scale
+  5 kg: rear wheels lift at 96 N = 9.8 kg on the scale
+  dug in to the axles the eye is 2.5 mm above the sand and the wheels push 24 mm below it: 5 kg lifts at 183 N, 2 kg at 73 N
+  sideways, bottles on it (weight point about 125 mm high): falls at a slope of 38 degrees

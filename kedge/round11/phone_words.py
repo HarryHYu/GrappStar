@@ -23,6 +23,6 @@ BUTTONS = re.findall(r"\['.','([^']+)'\]", INO)                      # motor but
 AUTO, RELEASE, STOP = (next(b for b in BUTTONS if b.startswith(w)) for w in ("AUTO", "RELEASE", "STOP"))
 MOTOR = next(b for b in BUTTONS if b.endswith("down"))
 WHY = re.findall(r'say\(G_\w+, "([^"]+)"\)', LOGIC)
-VERSION = one(r"KEDGE v(4\.\d+)")
+VERSION = one(r'#define KEDGE_FW_NUMBER "(\d+\.\d+)"', LOGIC)       # the one place the number stands
 if __name__ == "__main__":
     for k in ("VERSION", "PHASE", "GOOD_LONG", "GOOD", "ARMS", "ARMS_BAD", "NOT_SURE", "NOT_IN", "AUTO", "RELEASE", "STOP", "MOTOR", "WHY"): print(f"{k:10s}", globals()[k])

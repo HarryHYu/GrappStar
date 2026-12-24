@@ -33,3 +33,19 @@ There is no ratchet: the crank spins back when it is let go. BOOK_1 page 7 says 
 ## Not checked
 
 The knot at the scale's handle, how the string holds instead of the wood screws, friction at the edge (GUESSED 0.15 with tape, 0.30 bare), whether a scale swings much.
+
+## The page and its fresh reader
+
+[WINCH_EVENING](../../../build/winch_evening/WINCH_EVENING.pdf), two pages, in a shorter order than BOOK_1: line and soft fingers first, so nothing comes apart again (MEASURED free, lines p.7.4a and b in `out.txt`). A fresh reader (a program, no person) built it on paper from the page alone. **First answer: no,** it stopped at three places. All twelve findings are repaired, not read a second time:
+
+| Worst first | Repair |
+|---|---|
+| Collar tried with its smooth side first: does not go on, "still stuck: stop" | teeth first. In BOOK_1 page 4 too |
+| "One big step of line off the drum", but nothing was wound on (my copying fault) | wind it on first |
+| Where does the board lie, and which edge is where? | along the front edge, right end past the right corner, winch left, crank in front |
+| How does a smooth bottle hang on a hook? | string loop round its neck, under the ring |
+| The hand is on the crank, nobody reads the scale | a second person reads |
+| "The ring at its end" was taken for the wide ring at the thick end | the step where the coarse screw meets the thick round part |
+| Crank off, but how; screwdriver too thick; which wall; which way to turn the shaft | said |
+
+I found one more myself: my first picture had the winch in the air beside the table. It stands on the table.

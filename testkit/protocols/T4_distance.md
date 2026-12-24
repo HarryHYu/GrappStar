@@ -24,7 +24,7 @@
 3. Shoot as the first building sheet says ("A shot").
 4. Find the **first** touch, not where it stops. Measure from the front edge of the deck along the string. Then sideways from the string: right is plus, left is minus.
 5. Write if the nose touched first, and if anything cracked.
-6. 10 shots without touching the crate, the board or the springs in between. Film each one: the same shots give the speed (T5).
+6. 10 shots without touching the crate, the board or the springs in between. Film each one: the same shots give the speed (T5). **With the motor: after 5 shots it rests 30 minutes,** then the other 5.
 
 ## How many, and why
 - 10 a setting: the mean is known to about 0.7 of the scatter, and the scatter itself only roughly.

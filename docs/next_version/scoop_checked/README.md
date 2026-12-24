@@ -43,6 +43,8 @@ Highest pull so far, N, middle and 10 to 90 %. Filed edge, line level.
 
 So up to 10 degrees nothing is lost, at 20 degrees 10 to 30 %. A line 12 cm above the ground is at 10 degrees when the scoop is 70 cm away.
 
+> **Added on 24 December:** the sums had to foresee 25 lines that others measured ([exam](../../../kedge/soil/SOIL_CHECK.md), part 7b). Pulled level they are rather too low than too high, so the hold stays. **Pulled steeply up, sum C is 2 to 4 times too hopeful: do not trust the table above beyond 10 degrees, keep the line low.**
+
 ## The front edge, by the second sum
 
 | Edge | 0.2 mm | **0.3 mm** | 0.4 mm | 0.5 mm, as printed | 0.7 mm |

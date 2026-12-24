@@ -28,7 +28,7 @@ The string rubs on the pen, so the anchor feels less than the bottle weighs. How
 
 - Take the string off the anchor and tie it to a scale that lies on the soil. One person holds the scale firmly down. Then hang the full bottle on the other end.
 - Let the bottle sink slowly, a few centimetres, and read the scale while it moves.
-- **Edge number = reading / weight of the bottle.** Expect 0.6 to 0.9.
+- **Edge number = reading / weight of the bottle**: the share of the pull that gets past the edge. Expect 0.6 to 0.9.
 
 **Pull on the anchor in kg = weight of the bottle in kg x edge number.** Example: the bottle weighs 0.80 kg, the edge number is 0.7. The anchor felt 0.56 kg.
 

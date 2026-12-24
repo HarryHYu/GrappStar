@@ -12,6 +12,8 @@ const ASK_FIRST = [1, 0, 2, 3, 4, 5];                      // which pair the pic
 const STOP = {"thick stick": 15, "long screw": 15, "wide screw": 15, "middle stick": 15, "thin stick": 5, "dart's drill": 5, "plate": 15, "flat plough": 15, "folded plough": 15, "tent peg": 6, "stick in screw hole": 15, ...SET.scoops};
 const SAME_STOP = {"dart's drill/thin stick": 5};
 const late = n => SET.late.includes(n);
+const T985 = [0, 21.205, 5.643, 3.896, 3.298, 3.003, 2.829, 2.715, 2.634, 2.574, 2.527, 2.491, 2.461, 2.436, 2.415, 2.397, 2.382, 2.368, 2.356, 2.346, 2.336, 2.328, 2.320, 2.313, 2.307, 2.301, 2.296, 2.291, 2.286, 2.282, 2.278];      // 97 % range
+const TWO_STEPS = ["long screw/thick stick", "long screw/middle stick"], STEP1 = 40, level = (a, b) => TWO_STEPS.includes(a + "/" + b) ? 97 : 95;      // looked at twice, see ../analyse.py
 const T975 = [0, 12.71, 4.303, 3.182, 2.776, 2.571, 2.447, 2.365, 2.306, 2.262, 2.228, 2.201, 2.179, 2.160, 2.145, 2.131, 2.120, 2.110, 2.101, 2.093, 2.086, 2.080, 2.074, 2.069, 2.064, 2.060, 2.056, 2.052, 2.048, 2.045, 2.042];
 const good = p => p.end === "out" || p.end === "limit";
 // two places like Python: an exact half goes to the even digit
@@ -59,11 +61,16 @@ function verdict(g, q) {
   if (mid.some(p => p.end === "limit")) return m >= lo ? "at the limit, cannot be judged from above" : "at the limit, the limit was too low to judge";
   return m < lo ? "SUMS WRONG: holds less than predicted" : "inside the predicted range";
 }
+function twoSteps(pulls) {
+  const first = pulls.filter(p => p.round <= STEP1); if (first.length === pulls.length) return [pulls, false];
+  const [t, m] = TWO_STEPS.map(q => compare(first, ...q.split("/"))), done = (m.low ?? 0) > 1 || (t.high ?? 9) < 1; return [done ? first : pulls, done];
+}
 function compare(pulls, a, b) {
+  if (level(a, b) === 97) pulls = twoSteps(pulls)[0];
   const D = n => new Map(pulls.filter(p => p.piece === n && good(p)).map(p => [p.round, p])), A = D(a), B = D(b), R = [...A.keys()].filter(r => B.has(r)).sort((x, y) => x - y), top = SAME_STOP[a + "/" + b] ?? 99;
   const ok = R.filter(r => A.get(r).end === "out" && B.get(r).end === "out" && Math.max(A.get(r).kg, B.get(r).kg) < top && A.get(r).kg > 0 && B.get(r).kg > 0), lost = R.length - ok.length;
   if (ok.length < ENOUGH) return {rounds: ok.length, lost};
-  const d = ok.map(r => Math.log(A.get(r).kg / B.get(r).kg)), n = d.length, m = d.reduce((x, y) => x + y, 0) / n, s = Math.sqrt(d.reduce((x, y) => x + (y - m) ** 2, 0) / (n - 1)), w = T975[Math.min(n - 1, 30)] * s / Math.sqrt(n);
+  const d = ok.map(r => Math.log(A.get(r).kg / B.get(r).kg)), n = d.length, m = d.reduce((x, y) => x + y, 0) / n, s = Math.sqrt(d.reduce((x, y) => x + (y - m) ** 2, 0) / (n - 1)), w = (level(a, b) === 97 ? T985 : T975)[Math.min(n - 1, 30)] * s / Math.sqrt(n);
   return {rounds: n, lost, ratio: Math.exp(m), low: Math.exp(m - w), high: Math.exp(m + w), scatter: s / Math.SQRT2};
 }
 const soilsOf = pulls => Object.keys(SOILS).filter(s => pulls.some(p => p.soil === s));
@@ -78,6 +85,7 @@ function report(pulls, P, invented) {
       if (scoop(n) && g.length) o.push(`    ${n}, every pull in kg: ${k.sort((x, y) => x - y).map(f2).join(", ")}. It digs in or it skates: if these fall into two groups, the middle one says little.`); }
     for (const a of ["flat plough", "folded plough"]) for (const b of ["long screw", "plate"]) { const X = [a, b].map(n => here.filter(p => p.piece === n && good(p))); if (Math.min(X[0].length, X[1].length) < ENOUGH) continue; const m = (x, k) => f2(median(x.map(p => p[k] || 0)));
       o.push(`  ${a} against ${b}, both numbers: first 5 cm ${m(X[0], "first")} against ${m(X[1], "first")} kg, after 60 cm ${m(X[0], "late")} against ${m(X[1], "late")} kg (0 = it had come out). Say both, never only one.`); }
+    if (twoSteps(here)[1]) o.push("  Rounds 1 to 12 had decided. The rounds from 41 on are not used for the long screw against the two sticks.");
     for (const [a, b] of PAIRS) { const c = compare(here, a, b); if (!("ratio" in c)) continue; const q = P.ratios[`${PIECES[a]}/${PIECES[b]}`][SOILS[s]];
       o.push(`  ${a} / ${b}: ${f2(c.ratio)} times (true value between ${f2(c.low)} and ${f2(c.high)}, ${c.rounds} rounds), ${c.low > 1 || c.high < 1 ? "a clear difference" : "no clear difference (not a proof that they are equal)"}. Predicted ${f2(q.best)} (${f2(q.low)} to ${f2(q.high)}): ${c.low > q.high || c.high < q.low ? "SUMS WRONG here" : "fits"}.` + (c.lost ? ` ${c.lost} rounds ended at a limit and are missing here: look at them by hand.` : "")); }
   }
@@ -87,13 +95,13 @@ function report(pulls, P, invented) {
 // ---- what the picture shows, and the three sentences. The same dictionary comes out of results.py ----
 function choose(here) { const c = ASK_FIRST.map(i => PAIRS[i]); return c.find(([a, b]) => "ratio" in compare(here, a, b)) || c[0]; }
 function model(pulls, P, invented, soil, pair) {
-  const here = pulls.filter(p => p.soil === soil), [a, b] = pair || choose(here), c = compare(here, a, b), q = P.ratios[`${PIECES[a]}/${PIECES[b]}`][SOILS[soil]], rows = [];
+  const all = pulls.filter(p => p.soil === soil), [a, b] = pair || choose(all), here = level(a, b) === 97 ? twoSteps(all)[0] : all, c = compare(here, a, b), q = P.ratios[`${PIECES[a]}/${PIECES[b]}`][SOILS[soil]], rows = [];
   for (const n in ALL) { const g = here.filter(p => p.piece === n && good(p)).sort((x, y) => x.round - y.round), r = P.pieces[ALL[n]][SOILS[soil]]; if (!g.length) continue; const enough = g.length >= ENOUGH;
     rows.push({piece: n, dots: g.map(p => [f2(p.kg), p.end]), pulls: g.length, middle: enough ? f2(median(g.map(p => p.kg))) : null, label: enough ? `middle ${f2(median(g.map(p => p.kg)))} kg` : "too few for a middle", band: [f2(r.low / G), f2(r.high / G)], best: f2(r.best / G)}); }
   const has = n => rows.find(r => r.piece === n), done = "ratio" in c, clear = done && (c.low > 1 || c.high < 1), S = [];
   if (done) {
     S.push(`In ${soil}, pulled level, the ${a} held ${f2(c.ratio)} times as much as the ${b} (${c.rounds} rounds, middle pulls ${has(a).middle} and ${has(b).middle} kg).`);
-    S.push(`The true value probably lies between ${f2(c.low)} and ${f2(c.high)} (95 % range): ${clear ? "a clear difference" : "no clear difference, and that is no proof that they are equal"}. Predicted before the test: ${f2(q.best)} (${f2(q.low)} to ${f2(q.high)}).${c.lost ? ` ${c.lost} more rounds ended at a stop number and are not in this ratio.` : ""}`);
+    S.push(`The true value probably lies between ${f2(c.low)} and ${f2(c.high)} (${level(a, b)} % range): ${clear ? "a clear difference" : "no clear difference, and that is no proof that they are equal"}. Predicted before the test: ${f2(q.best)} (${f2(q.low)} to ${f2(q.high)}).${c.lost ? ` ${c.lost} more rounds ended at a stop number and are not in this ratio.` : ""}`);
   } else if (!pair && !c.rounds && !c.lost) {                      // nothing was pulled as a pair: say the middles, compare nothing
     const m = rows.filter(r => r.middle);
     S.push(m.length ? `In ${soil}, pulled level, the middle pulls were: ${m.map(r => `${r.piece} ${r.middle} kg (${r.pulls} pulls)`).join(", ")}.` : `In ${soil} no piece has ${ENOUGH} pulls yet.`);
@@ -103,7 +111,7 @@ function model(pulls, P, invented, soil, pair) {
     S.push(`That is too few to say which one holds more: under ${ENOUGH} rounds there is no verdict.`);
   }
   S.push("It does not show what happens in another garden, on another day or with another size, and it is no number for the whole dart.");
-  return {invented, soil, pair: [a, b], rows, ratio: done ? [f2(c.ratio), f2(c.low), f2(c.high)] : null, rounds: c.rounds, line: done ? `${a} / ${b}: ${f2(c.ratio)} times (95 % range ${f2(c.low)} to ${f2(c.high)}, ${c.rounds} rounds)` : !pair && !c.rounds && !c.lost ? "None of the four planned pairs was pulled: no verdict" : `${a} / ${b}: ${c.rounds} complete rounds, no verdict under ${ENOUGH}`, sentences: S};
+  return {invented, soil, pair: [a, b], rows, ratio: done ? [f2(c.ratio), f2(c.low), f2(c.high)] : null, rounds: c.rounds, line: done ? `${a} / ${b}: ${f2(c.ratio)} times (${level(a, b)} % range ${f2(c.low)} to ${f2(c.high)}, ${c.rounds} rounds)` : !pair && !c.rounds && !c.lost ? "None of the four planned pairs was pulled: no verdict" : `${a} / ${b}: ${c.rounds} complete rounds, no verdict under ${ENOUGH}`, sentences: S};
 }
 // straight up: only counted, never judged (3 rounds)
 function upLine(pulls) {

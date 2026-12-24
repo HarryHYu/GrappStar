@@ -6,7 +6,8 @@ You come in with a filled form. **Nothing here has been measured yet. The exampl
 2. Choose the soil and the pieces of your rounds. The page starts with settled soil and thick stick, long screw, middle stick. Only two pieces today? Tap the third away.
 3. Type the kg, press the return key. The page goes to the next piece and the next round by itself. "Out" is set already, tap **limit**, **stone** or **broke** if it was that. After stone or broke it goes on with a new round. The order of typing does not matter.
 4. It stops impossible numbers. It asks once about strange ones, for example 40 instead of 4.0.
-5. Rounds 13 to 15: tap **straight up**. They get their own table.
+5. The program says "not decided" after round 12? Type 41 as the round on the third morning. The page goes on to 48 by itself.
+   Rounds 13 to 15: tap **straight up**. They get their own table.
 6. **Send all results** (or **Save all results as a file**) when you are done: one tap, one text file with everything. Send it to yourself. At the top the page says how many pulls are kept, and how many have not left the phone yet. Every key is kept at once: the phone may lock, the browser may throw the page away, the page may be open twice. A pull that was typed only half waits for you. Still, a phone can be lost.
 7. Something typed wrong? **Change** it: the old number stays visible beside it and in the note. **Remove** is only for a line typed by mistake.
 
@@ -21,6 +22,7 @@ Try **Practise with invented numbers** first. Your own numbers are not touched.
 - **Grey band:** the prediction, made before any pull. **Dots:** one for each pull. **Open triangle:** you stopped at the limit. **Black line:** the middle pull.
 - **Three sentences:** what was seen, how sure, what it does not show. Use all three together.
 - **Under 5 complete rounds there is no verdict** and no middle line.
+- **Do not stop early because it looks clear.** The answer counts after round 12, and once more after round 48 if you needed it. That is why the range for the long screw against the two sticks is a 97 % range.
 - The ratio is worked out round by round. So it is not exactly one middle divided by the other.
 - A round in which one piece reached its stop number is not in the ratio. The page says how many there were. Look at them by hand.
 

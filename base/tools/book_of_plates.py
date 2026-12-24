@@ -224,7 +224,7 @@ def plates():
     pages = [("", f"<h1>The launcher by hand: plate by plate</h1><p>Eight plates. Some are cut into two or three smaller prints. When all prints of a plate are done: two pages, <b>clean and check</b> on the left, <b>build and test</b> on the right.</p>"
               f"<p class=w><b>{RP.RULE}</b></p>"
               "<p class=w><b>No spring goes on in this book. No motor, no battery.</b></p>"
-              "<p><b>Before plate 1:</b> 0_try_the_keys_first_PLA_with_brim, 50 minutes, 20 g. The keys fit, <b>and the police have answered?</b> Then plate 1.</p>"
+              "<p><b>Before plate 1:</b> the police have answered? Then 0_try_the_keys_first_PLA_with_brim, 50 minutes, 20 g. The keys fit? Then plate 1.</p>"
               f"<table class=o><tr><th></th><th>No.</th><th>File, in the folder ready</th><th>Time</th><th>Weight</th><th>Page</th></tr>{row}</table>"
               f"<p style='margin-top:2.5mm'><b>Print in this order, not by the numbers in the names.</b> {hours:.0f} hours in all, no print longer than {math.ceil(longest)} hours. How to open a file: HOW_TO_OPEN_AND_PRINT. The program says another time or weight? <b>Stop only when it is more than a quarter off.</b></p>"
               "<p>The folder base/stages has the same launcher in many small files. <b>Follow this book.</b> Use the small files only to test one piece, or to print one part again.</p>"

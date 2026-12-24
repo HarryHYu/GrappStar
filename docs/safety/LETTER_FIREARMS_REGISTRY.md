@@ -16,7 +16,7 @@ What it is:
 - **What it throws:** an anchor of about 255 g and 160 mm length with a soft nose, two small motor driven soil drills with sharp tips, and a folding leg. It is tied to a line. [For the first tests with the hand crank a plastic dummy of the same weight, without drills, would be thrown without the line.]
 - **How hard:** calculated, not measured, at most about 8 metres per second and 9 joules in the air, landing 2 to 7 metres away. These numbers and the 18 joules are the worst case on purpose. The likely ones are lower: 15 joules in the springs, 6.7 in the air, 4.8 metres.
 - **Where:** private land only, with the owner's permission, an adult present for every shot, and a marked empty zone of 20 by 10 metres.
-- **State on [date, check it again on the day this is sent]:** two plastic test prints of the anchor exist, an earlier and the present one, to be put together and tested in soil. No part of the launcher is printed, except perhaps a small piece that tests if a steel bearing fits. Nothing has been fired. [Springs in the house? Say so.]
+- **State on [date, check it again on the day this is sent]:** two plastic test prints of the anchor exist, an earlier and the present one, to be put together and tested in soil. Plain pieces that test the soil (sticks, screws, drill points, scoops) are printed and moved by hand. A third, stronger anchor with its motors may be printed from the middle of January. No part of the launcher is printed. Nothing has been fired. [Springs in the house? Say so.]
 
 My questions:
 

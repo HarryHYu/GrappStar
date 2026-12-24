@@ -126,8 +126,8 @@ def test_left_out(quick, capsys):
     out, inn, _ = quick; f = lambda n: (out / p.NAME[n]).read_text(); clip(inn / "A.mp4", sec=9); clip(inn / "C.mp4", sec=9); w = inn / "WORDS.txt"; go = lambda t: (w.write_text(t), r.FILM.clear(), p.main(str(inn)), capsys.readouterr().out)[2:]
     code, t = go("leave out = \n"); assert code == 0 and "'parts'" in f("long") and "Left out" not in t                                          # an empty line changes nothing
     code, t = go("leave out = c and F\n"); say = (out / "SAY_long.txt").read_text(); assert code == 0 and "C.mp4 is not used" in t and "Left out, with their words: C, F." in t and "\n  C " not in t and "\n  F " not in t
-    for a in ("launcher parts", "how many"): assert a not in f("long")
-    assert "only the parts in the clip" not in say and "Shapes" not in say and "Pulled slowly" in say and "[number] kg, on [day]" in say
+    for a in ("these test pieces", "how many"): assert a not in f("long")
+    assert "these test pieces" not in say and "Shapes" not in say and "Pulled slowly" in say and "[number] kg, on [day]" in say
     old = f("long"); code, t = go("leave out = CFG\n"); assert code == 1 and "opening = hand" in t and "last good film" in t and f("long") == old          # the short film: too many computer pictures
     code, t = go("Leave_out = C, F, G\nopening = hand\n"); assert code == 0 and "Long screw" not in f("long") and "It held" not in f("short") and "kg, on" not in (out / "SAY_short.txt").read_text() and "Measured: [number] kg" not in (out / "SAY_long.txt").read_text()
     code, t = go("leave out = B C D E F G I\nopening = hand\n"); assert code == 1 and "at least 3:00" in t and "seconds are missing" in t and "G (26 s, one whole pull" in t

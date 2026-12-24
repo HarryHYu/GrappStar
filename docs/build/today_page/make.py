@@ -5,8 +5,9 @@ The sentences are in facts.py, each with the words of its paper; the program sto
 import ast, base64, datetime, glob, hashlib, io, json, os, re, subprocess, sys, tempfile
 from PIL import Image, ImageChops
 H = os.path.dirname(os.path.abspath(__file__)); R = os.path.abspath(H + "/../../.."); FP = "docs/next_version/faster_print/"; NOW = "kedge/pack_v39/print_now/ready"
-sys.path[:0] = [H, os.path.join(H, "../fix_it")]
+sys.path[:0] = [H, os.path.join(H, "../fix_it"), os.path.join(H, "..")]
 import facts
+from make_student_set import where
 CUT = ("gbt", "m_fit", "fit_ask")           # here the short help ends and the big help page goes on
 used = {}                                   # every picture file and its fingerprint, for the test
 
@@ -45,8 +46,8 @@ def sheet(k):
     if "/" in k: need(os.path.exists(f"{R}/{k}"), "no paper " + k); return [facts.NAMES[k], k]
     f = [x for x in sorted(glob.glob(f"{R}/docs/student/*/*")) if k in os.path.basename(x)]
     need(len(f) == 1, f"docs/student has {len(f)} sheets called {k}")
-    n, name = re.match(r"(\d+b?)_(.*)\.\w+$", os.path.basename(f[0])).groups(); e = os.path.basename(os.path.dirname(f[0])).split("_")[0]
-    return [f"Envelope {e}, sheet {n if "b" in n else int(n)}: {name.replace('_', ' ')}", os.path.relpath(f[0], R)]
+    n, name = re.match(r"(\d+b?)_(.*)\.\w+$", os.path.basename(f[0])).groups()
+    return [f"{name.replace('_', ' ')} (folder {os.path.basename(os.path.dirname(f[0]))}, file {n})", os.path.relpath(f[0], R)]
 
 def prints():
     P = json.load(open(f"{R}/{FP}print_these_next/list.json"))["plates"]
@@ -111,7 +112,14 @@ def news():
     for n in N: need(len(n["t"]) <= 90 and n["t"].count(".") <= 2, "news.json: one short sentence: " + n["t"]); need(datetime.datetime.fromisoformat(n["at"]) <= now + datetime.timedelta(hours=3), "news.json: from the future: " + n["t"])
     N.sort(key=lambda n: datetime.datetime.fromisoformat(n["at"]), reverse=True); return [dict(at=n["at"], t=n["t"], link=sheet(n["link"]) if n["link"] else None) for n in N[:3]]
 
-def build_page(pictures=True):
+def fill(o):
+    """@(Name) in a sentence = where that sheet lies, folder and file as on the disk. Asked from make_student_set.py, so a new number there changes the page"""
+    if isinstance(o, str): return re.sub(r"@\((\w+)\)", lambda m: where(m[1], zip_first=False), o)
+    return {k: fill(v) for k, v in o.items()} if isinstance(o, dict) else [fill(v) for v in o] if isinstance(o, list) else tuple(fill(v) for v in o) if isinstance(o, tuple) else o
+
+def build_page(pictures=True): return fill(_page(pictures))
+
+def _page(pictures=True):
     global pic, shrink
     keep = pic, shrink
     if not pictures: pic = lambda f, size=0: used.setdefault(f, hashlib.sha256(open(f"{R}/{f}", "rb").read()).hexdigest()[:16]) and ["", 1, 1]; shrink = lambda *a, **k: ["", 1, 1]

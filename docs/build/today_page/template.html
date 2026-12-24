@@ -38,7 +38,7 @@ details{border-top:1px solid var(--line)}summary{padding:13px 0;min-height:48px;
 <details id="did"><summary><span>What have I done?<small id="ndid"></small></span></summary><div id="dones"></div></details></div>
 <section id="help" hidden><h2 id="hh">Something broke?</h2><div id="walk"></div></section></main>
 <footer class="dim"><h2>About this page</h2><p id="foot"></p><p id="keep"></p><button class="tick" id="clear">Take all ticks away</button></footer>
-<p class="warn" id="nojs">No list here? Open envelope 1, sheet 2.</p>
+<p class="warn" id="nojs">No list here? Open the sheet TODAY: folder 1_NOW_the_first_three_days, file 02_TODAY.</p>
 <script type="application/json" id="data">/*DATA*/</script>
 <script>
 "use strict";(function(){
@@ -141,7 +141,7 @@ function drawDo(){
  var i=btn("tick","Rain, or 35 degrees: only inside",function(){inside=!inside;at=0;drawDo()});i.id="inside";i.setAttribute("aria-pressed",inside);
  if(fin){l.append(finish());return}if(asking){l.append(askcard());return}
  open1().forEach(function(j){var b=btn("first1","<b>One answer is missing:</b> "+T["t:"+j].t,function(){asking=j;drawDo();top_()});b.dataset.missing=j;l.append(b)});
- if(S.door){var d=D.doors.filter(function(d){return d.id==S.door})[0],p=el("p","dim","The drill test: <b>"+d.t.toLowerCase()+"</b>. ");p.append(link("Your plan: "+d.plan[0].split(":")[0].toLowerCase(),d.plan[1]));p.id="plan";l.append(p)}
+ if(S.door){var d=D.doors.filter(function(d){return d.id==S.door})[0],p=el("p","dim","The drill test: <b>"+d.t.toLowerCase()+"</b>. ");p.append(link("Your plan: "+d.plan[0],d.plan[1]));p.id="plan";l.append(p)}
  var M=T["t:mail"];if(size!="10"&&open_(M)&&!jump){var m=btn("first1","<b>First, ten minutes:</b> "+M.t,function(){jump="mail";drawDo();top_()});m.append(el("small","","STOP: "+M.stop1));m.dataset.jump="mail";l.append(m)}
  var P=queue().filter(function(p){return!isLate(p)})[0];function free(){if(P&&!jump){var pr=btn("next2","Is the printer free? "+P.t+", "+hm(P.min)+", ready about "+clock(new Date(+new Date()+P.min*6e4)),function(){$("print").open=true;$("print").scrollIntoView({block:"start"})});pr.id="free";pr.append(el("small","","Only when somebody is at home and awake until then"));l.append(pr)}}
  /* until the garden pieces are printed the printer comes before the job */

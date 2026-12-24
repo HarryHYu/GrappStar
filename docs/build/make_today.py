@@ -15,7 +15,8 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
-sys.path.insert(0, os.path.join(ROOT, "base"))
+sys.path[:0] = [os.path.join(ROOT, "base"), HERE]
+from make_student_set import where          # noqa: E402   how a sheet is named: folder and file
 from tools.ready_to_print import RULE          # noqa: E402   the rule for every print, the same words on all sheets
 PLATE = "1_launcher_by_hand_PLA_1_of_7_with_brim"
 CARD = "base/stages/0_measuring_card/measuring_card.3mf"
@@ -49,7 +50,7 @@ def words():
     now = dict(
         title="Today: one drill, one print, five photos",
         lead="First: one printed drill in the garden, 20 minutes, by hand. Then start a print.",
-        lead2="First read sheet 3, the safety card, and sign sheet 4. No battery, no springs, no soldering. **The launcher waits: envelope 3.**",
+        lead2=f"First read sheet 3, the safety card, and sign sheet 4. No battery, no springs, no soldering. **The launcher waits: {where('3')}.**",
         jobs=[("Now: does one drill bite?", ("bite.png", "Which way to turn the drill"),
                ["Take one of the two big pointed screws of the plastic dart you printed, a kitchen scale, cardboard, a ruler, a phone. **Where? An adult shows a spot without cables or pipes, or use a bucket of garden soil.**",
                 "Point on the ground, drill leaning about 45 degrees. Push a little (150 g) and turn slowly, up to 40 turns (two dents on the thick end: turn right, one: left). Film it. **Past 2 cm and still going: ONE yes of 3.** Never push harder than 1 kg. Sheets 5 and 6."]),
@@ -66,14 +67,14 @@ def words():
                  "Then steel cover and screws in the card, the fourth photo, from above. If the white wheel lifts out easily, a fifth: the wheel upside down in the card."]])],
         done=["Drill test", "Garden plate", "Photo of five things", "White card", "Four photos"],
         end=["**Send the film and all photos in the chat. Then stop.** Job 4 can wait until tomorrow.",
-             "Drill test done? Envelope 2 says how it goes on. For an adult today: sheets 1 and 8."],
+             f"Drill test done? Your plan: {where('2')}. For an adult today: sheets 1 and 8."],
         small="Printing times are calculated. The pictures are drawn by a computer.")
     f = json.load(open(os.path.join(ROOT, "base/print_sets/ready/ready.json"), encoding="utf-8"))[KEYS + ".3mf"]
     t1, g1 = f"{10 * round(f['time_h'] * 6)} minutes", f"{f['grams']:.0f} g"
     two = dict(
         title="The launcher starts: 50 minutes first",
         lead="When the printer is free, after the garden plate. A very small print. The winch, two big prints, waits until both competitions are handed in.",
-        lead2="Drill test said NO? Then not yet: read your plan in envelope 2. **Launcher files from before 24 December (evening) are wrong: throw them away.**",
+        lead2=f"Drill test said NO? Then not yet: read your plan, {where('2')}. **Launcher files from before 24 December (evening) are wrong: throw them away.**",
         jobs=[("First: try the keys", ("try_keys.jpg", "The four pieces of the key test"),
                [f"File: `base/print_sets/ready/{KEYS}.3mf`. Drag it into Bambu Studio, **Open as project**, change nothing, slice, print. PLA, about **{t1} and {g1}**.",
                 "Then the sheet `Try_the_keys` with one steel bearing (47 mm wide, 20 mm hole). **All three good? Go on.** Not: stop, send a photo."]),

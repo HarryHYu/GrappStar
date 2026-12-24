@@ -59,8 +59,11 @@ def right(t, k, a):
     if k == 'scoop': T = t['Ss'] > 5 * t['Ls']
     return np.where(a == YES, T, ~T)
 
-def play(t, o, plan=CALENDAR, mornings=None, drop=(), smart=False):
-    """the month. plan = what is done on which morning, in this order. A lost morning is lost, the next one takes the same job. smart: is it too wet for the sand, the next garden job is done instead"""
+HOME, TRIP = .15, .40                                                              # G: a planned morning at home / a planned trip to the sand does not happen, for whatever reason
+BOTH = ((HOME, (A,)), (HOME, (A, B)), (HOME, (C, D)), (HOME, (C, D)), (TRIP, (E,)))                                    # calendar for both competitions: drill and first hour, 26 or 27 Dec, garden 28 and 29 Dec, sand morning 1 on 10 Jan
+DIAMOND = BOTH[:4] + ((TRIP, (E,)), (TRIP, (E, F_)))                                                                  # only Diamond: sand on 2 or 3 Jan, and on 9 or 10 Jan. Two days to choose from count as one trip
+def play(t, o, plan=CALENDAR, mornings=None, drop=(), smart=False, dates=None):
+    """the month. plan = what is done on which morning, in this order. A lost morning is lost, the next one takes the same job. smart: is it too wet for the sand, the next garden job is done instead. dates: a real calendar instead, for each morning (chance that it fails, jobs in the order in which they are taken)"""
     v, n = t['v'], t['n']; r = np.random.default_rng(77); M = v['mornings'] if mornings is None else mornings; plan = [tuple(j for j in m if j not in drop) for m in plan]; plan = [m for m in plan if m]; done = {j: np.zeros(n, bool) for j in HOURS}; rounds = np.zeros((n, 2), int); hours = np.zeros(n); used = np.zeros(n, int)
     def wanted(m):
         w = np.zeros(n, bool)
@@ -70,7 +73,8 @@ def play(t, o, plan=CALENDAR, mornings=None, drop=(), smart=False):
             elif j == 'garden2': w |= done['garden1'] & ~done['garden2']
             else: w |= ~done[j]
         return w
-    for _ in range(M):
+    for day in range(len(dates) if dates else M):
+        if dates: v = dict(v, skip=0., rain=dates[day][0], rain_sand=dates[day][0]); plan = dates[day][1]
         lost, wet = r.random(n) < v['skip'], r.random(n); trouble = r.random(n); free = ~lost
         for m in plan:
             go = free & wanted(m); sand = m[0].startswith('sand'); dry = wet >= (v['rain_sand'] if sand else v['rain']); ok = go & dry
@@ -138,6 +142,8 @@ if __name__ == '__main__':
     print('\nIF ONE OF OUR GUESSES IS WRONG: right / wrong machine answers, right answers of six (calendar | sand before garden)'); out['sens'] = {}
     for k, kw in (('as it is', {}), ('no rain at all', dict(rain=0., rain_sand=0.)), ('rain takes half of the mornings', dict(rain=.5, rain_sand=.6)), ('nobody ever skips', dict(skip=0.)), ('3 of 10 mornings skipped', dict(skip=.3)), ('pulls scatter by 20 %', dict(pull=.2)), ('pulls scatter by 45 %', dict(pull=.45)), ('sand differs twice as much from place to place', dict(site=.4)), ('sand mornings fail twice as often', dict(short=.2, scoop_broke=.2)), ('badly wrong in half of all truths', dict(wrong=.5))):
         kw = dict(kw); w = kw.pop('wrong', None); q = truth(50000, 31, wrong=w, **kw); u = tests(q); v = [months(q, u, plan=p) for p in (CALENDAR, SANDFIRST)]; out['sens'][k] = [(*x['J']['machine'], x['right']) for x in v]; print(f'   {k:48s} ' + '  |  '.join(f'{x[0]:3.0f} / {x[1]:2.0f}  {x[2]:.1f}' for x in out['sens'][k]))
+    print('\nTHE TWO REAL CALENDARS (15 of 100 mornings at home fail, 40 of 100 trips to the sand)'); out['calendars'] = {}
+    for k, d in (('both competitions, one sand morning on 10 January', BOTH), ('only Diamond, sand on 2 or 3 and on 9 or 10 January', DIAMOND)): x = months(t, o, dates=d); out['calendars'][k.split(',')[0]] = x; show(x, k)
     print('\nHOW MANY MORNINGS: right answers of six, wrong, right machine, wrong machine (calendar | sand before garden)'); out['many'] = {}
     for k in (2, 3, 4, 5, 6, 8, 10, 12): v = [months(t, o, plan=p, mornings=k) for p in (CALENDAR, SANDFIRST)]; out['many'][k] = [(x['right'], x['wrong'], *x['J']['machine']) for x in v]; print(f'   {k:2d} mornings: ' + '  |  '.join(f'{x[0]:.1f} {x[1]:.2f}  {x[2]:3.0f} {x[3]:3.0f}' for x in out['many'][k]))
     clean = lambda x: {k: clean(v) for k, v in x.items() if k != 'block'} if isinstance(x, dict) else x; json.dump(clean(out), open(os.path.join(H, 'january.json'), 'w'), indent=0)

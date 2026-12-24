@@ -153,6 +153,30 @@ IF ONE OF OUR GUESSES IS WRONG: right / wrong machine answers, right answers of 
    sand mornings fail twice as often                 29 /  4  3.3  |   54 /  9  3.7
    badly wrong in half of all truths                 34 /  5  3.5  |   62 / 11  4.0
 
+THE TWO REAL CALENDARS (15 of 100 mornings at home fail, 40 of 100 trips to the sand)
+
+both competitions, one sand morning on 10 January
+                                                                    right  wrong  no clear answer
+   Does the drill get in? (plan YES, HALF or NO)                      94      3      3
+   Can a 3 kg rover set the small screw?                              76      2     22
+   Does the thread count? (garden)                                    25      1     74
+   Do free wheels help? (sand 1)                                      36      1     63
+   Do turned wheels need under half of the weight? (sand 1)           44      1     55
+   Does the scoop hold more than the locked cart needs? (sand 2)       0      0    100
+   Which machine, or none? (all together)                             14      1     84
+   Of the first six questions: 2.8 clear and right, 0.08 clear and wrong. No clear answer to any of the six: 1. At least one wrong one: 7. Outside 9 h on 4.0 mornings
+
+only Diamond, sand on 2 or 3 and on 9 or 10 January
+                                                                    right  wrong  no clear answer
+   Does the drill get in? (plan YES, HALF or NO)                      94      3      3
+   Can a 3 kg rover set the small screw?                              76      2     22
+   Does the thread count? (garden)                                    25      1     74
+   Do free wheels help? (sand 1)                                      53      1     46
+   Do turned wheels need under half of the weight? (sand 1)           65      1     34
+   Does the scoop hold more than the locked cart needs? (sand 2)      17      2     81
+   Which machine, or none? (all together)                             31      4     65
+   Of the first six questions: 3.3 clear and right, 0.11 clear and wrong. No clear answer to any of the six: 0. At least one wrong one: 10. Outside 11 h on 4.6 mornings
+
 HOW MANY MORNINGS: right answers of six, wrong, right machine, wrong machine (calendar | sand before garden)
     2 mornings: 1.5 0.05    0   0  |  1.5 0.05    0   0
     3 mornings: 1.7 0.06    0   0  |  2.0 0.06    7   1

@@ -7,8 +7,10 @@
 ## Short answer
 
 1. **The month nearly always teaches something, but in the order of the calendar it seldom answers the big question.** Which machine, or none? A clear and right answer in 33 of 100 months, a wrong one in 5, **none in 62.**
-2. **Do the two sand mornings before the two garden mornings: 59 right, 10 wrong, 30 without an answer.** Same tests, same hours.
+2. **With 8 equal mornings it is better to do the two sand mornings before the two garden mornings: 59 right, 10 wrong, 30 without an answer.** Same tests, same hours.
 3. **Most for each hour: the drill by hand** for a sure answer, **the first hour with the small screw** for the choice of the machine.
+
+**The two real calendars** (garden stays on 28 and 29 December; guessed: 15 of 100 mornings at home and 40 of 100 trips to the sand do not happen): with both competitions and one sand morning on 10 January the machine question ends 14 / 1 / 84 (right, wrong, open), with only Diamond and sand on 2 or 3 and on 9 or 10 January 31 / 4 / 65.
 
 ## How the month ends, of 100 months
 
@@ -43,7 +45,7 @@
 
 - **The third garden morning: nothing is lost.** In this month it is hardly ever reached (5 of 100).
 - **Dug bed and ten more tries of the drill: do not give them a morning of their own.** Without them the drill's plan is still right in 94 instead of 97. The saved morning brings 5 to 12 more right answers about the machine. **What the count does not see:** the bed also chooses between road A and road B. So do it at the end of another day, or last.
-- **The garden mornings** add nothing to the choice of the machine. They are the garden paper and film shots. Keep them, but after the sand.
+- **The garden mornings** add nothing to the choice of the machine. They are the garden paper and film shots, so they stay.
 - **Never drop** the small screw or a sand morning: each costs 13 to 41 right machine answers.
 
 ## Only three mornings are free?
@@ -61,5 +63,5 @@ Rain and skipping still take one of the three. Then:
 
 - **"Sand first" won in each of the nine changed games** (no rain, twice the rain, more scatter, more broken pieces, more errors of ours). Without any rain the gain is small: 69 instead of 65. **The gain comes from the bad days.** What stands last is what gets lost.
 - **Checked against older programs:** the shares of garden and small screw agree with `two_steps.py` and `one_rule.py`.
-- **The game does not know:** hand-in dates and film days (perhaps the reason why the garden comes first), how far away the sand is, that the cart needs 8 hours of printing first (a pram works too), tired arms, and that rain comes several days in a row.
+- **The game does not know:** hand-in dates and film days. The garden comes first in the real calendar because it needs one print of 3 hours and no trip, the cart 8 hours of printing and dry sand (a pram works too). It also does not know tired arms, and that rain comes several days in a row.
 - **The weakest guesses:** 8 mornings, the rain, and "badly wrong in 1 of 4". All numbers: [january.txt](january.txt).

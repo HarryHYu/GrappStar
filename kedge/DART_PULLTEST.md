@@ -109,7 +109,7 @@ much. After five pulls with the stick and five with the dart in the same soil yo
 - Take the lowest peak in a soil and set the reel's tension limit to about 80 percent of it (reel firmware: `l<N>`,
   for example `l30` for 30 N). Over the D51 base's 50 N cap there is nothing to change.
 - If the result is below the range in the table, look at the stick test first: is the soil just weak? If the stick was near its middle value
-  and the dart was far below its own, check how deep the drills went (about 46 mm is all the way) and send the video.
+  and the dart was far below its own, check how deep the drills went (about 50 mm is all the way, 46 mm for the plastic dart) and send the video.
 - 35 N or more in a dug bed, or 16 N or more in dry sand: the calculation is too careful. Good news, write it down.
 - If anything on the pods cracked or a cap loosened, stop and send photos before pulling again.
 

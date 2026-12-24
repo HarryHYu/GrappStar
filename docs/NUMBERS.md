@@ -2,7 +2,7 @@
 
 Made by `docs/build/machine_numbers.py`. **Change nothing here by hand.** Each number is read from the one file named beside it, and a test stops when that file says something else.
 
-**None of them was measured on our machine.** The numbers of the soil and sand tests stand in [TEST_NUMBERS.md](build/TEST_NUMBERS.md).
+**None of them was measured on our machine.** The numbers of the soil and sand tests stand in [TEST_NUMBERS.md](build/TEST_NUMBERS.md), more numbers of the dart in [DART_NUMBERS.md](build/DART_NUMBERS.md).
 
 | What | Number | How we know it | Comes from | Since |
 |---|---|---|---|---|

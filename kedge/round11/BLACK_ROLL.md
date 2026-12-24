@@ -14,6 +14,8 @@
 | All of it, with the wiper motor's parts too | 849 g | **no, 359 g short** | **no, 109 g short** |
 | Everything black, not one reprint | 769 g | **no, 279 g short** | **no, 29 g short** |
 
+**The same sums as in WHICH_BLACK.** Its 605 g are dart, reprints and the launcher worked by hand; the 728 g here also hold the motor side, 123 g.
+
 **So: dart first,** and its black parts in three goes ([WHICH_BLACK_DART](WHICH_BLACK_DART.md)), the next only when the one before fits: a wrong size then costs 8 g, not 81. Then weigh the roll again before every launcher print, and start only when it holds the grams of that print and 20 g more. **One plate fails: what is still possible?** [WHICH_BLACK](../../docs/next_version/faster_print/black_roll/WHICH_BLACK.md).
 
 ## The dart, print by print

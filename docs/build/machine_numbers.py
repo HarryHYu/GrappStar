@@ -105,7 +105,7 @@ def owner(f): return next((o for a, o in OWNERS if f.startswith(a)), "front page
 def table():
     o = ["# The numbers of the machine, in one list", "",
          "Made by `docs/build/machine_numbers.py`. **Change nothing here by hand.** Each number is read from the one file named beside it, and a test stops when that file says something else.",
-         "", "**None of them was measured on our machine.** The numbers of the soil and sand tests stand in [TEST_NUMBERS.md](build/TEST_NUMBERS.md).", "",
+         "", "**None of them was measured on our machine.** The numbers of the soil and sand tests stand in [TEST_NUMBERS.md](build/TEST_NUMBERS.md), more numbers of the dart in [DART_NUMBERS.md](build/DART_NUMBERS.md).", "",
          "| What | Number | How we know it | Comes from | Since |", "|---|---|---|---|---|"]
     o += [f"| {what} | **{val}** | {kind} | [{os.path.basename(f)}]({os.path.relpath(f, 'docs')}) | {since} |" for what, val, kind, f, _, since in NUMBERS]
     o += ["", "\"Since\" is the day the number came into that file in this form.", "", "## Old numbers", "", "You find one of these in a paper, and it does not say \"old\"? Then the paper is behind.", "", "| Old | Today |", "|---|---|",

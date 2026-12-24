@@ -1,0 +1,22 @@
+low / middle / high of 10, 50, 90 of 100
+(1) ground gives way down to, cm under the surface
+  locked: 6.4 / 7.2 / 8.2 | deeper than 10 cm in 0, than 12 in 0, than 18 in 0 of 100
+  turned: 7.5 / 9.2 / 11.1 | deeper than 10 cm in 30, than 12 in 3, than 18 in 0 of 100
+  wedge at the surface: in front and to the side 8.7 / 9.0 / 9.3 cm, with a curved base up to 15
+  the formula's own pulls, only to see the size: locked 3.9 / 4.5 / 5.3 kg, turned 0.0 / 0.1 / 1.5 kg
+(2, 3) change against deep dry loose sand, kg (locked | turned)
+  floor damp at 10 cm                              0.0 / 0.0 / 0.0 (+0 %) | 0.0 / 0.0 / 0.0
+  floor damp at 12 cm                              0.0 / 0.0 / 0.0 (+0 %) | 0.0 / 0.0 / 0.0
+  damp stirred in, stickiness 50 Pa                0.2 / 0.3 / 0.4 (+6 %) | 0.0 / 0.2 / 0.4
+  damp stirred in, 100 Pa                          0.4 / 0.5 / 0.7 (+12 %) | 0.0 / 0.5 / 0.7
+  damp stirred in, 200 Pa                          0.8 / 1.1 / 1.4 (+24 %) | 0.0 / 1.0 / 1.5
+  damp stirred in, 400 Pa                          1.6 / 2.2 / 2.9 (+48 %) | 0.6 / 2.0 / 3.0
+  not stirred, settled: 3 degrees and 4 % heavier  0.6 / 0.8 / 0.9 (+17 %) | 0.0 / 0.3 / 0.6
+  dry fill all the same, 1 degree looser           -0.2 / -0.2 / -0.2 (-4 %) | -0.1 / -0.0 / 0.0
+(4) limits 2.1 and 2.9: of 100 mornings possible / too close / none, if the trench adds a bias to the turned pull
+  bias -0.4 kg:  truth 1.7:  86 / 11 /  3   truth 2.5:  35 / 51 / 14   truth 3.0:   4 / 56 / 40
+  bias -0.2 kg:  truth 1.7:  80 / 15 /  4   truth 2.5:  18 / 60 / 21   truth 3.0:   1 / 42 / 56
+  bias +0.0 kg:  truth 1.7:  70 / 24 /  7   truth 2.5:   8 / 59 / 33   truth 3.0:   0 / 27 / 73
+  bias +0.2 kg:  truth 1.7:  53 / 37 / 10   truth 2.5:   2 / 50 / 48   truth 3.0:   0 / 15 / 85
+  bias +0.4 kg:  truth 1.7:  35 / 51 / 14   truth 2.5:   0 / 34 / 65   truth 3.0:   0 /  7 / 93
+  bias +0.7 kg:  truth 1.7:  12 / 61 / 26   truth 2.5:   0 / 15 / 85   truth 3.0:   0 /  1 / 99

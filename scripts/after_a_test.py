@@ -13,6 +13,7 @@ It never writes your competition text. It gives you facts and questions, the wor
 Options: --replace   the new file counts, also where it has other numbers than the one I have
          --pdf       makes the PDF of the report as well (some seconds)
          --day 2027-01-03   the day of the test, if the file does not know it
+         --ground two       the garden table holds two grounds and it was really another one. A slip of the finger: --ground "settled soil"
          --empty NAME       prints the empty table for a filled PAPER page (drill, garden, sand, sand_long, scoop_morning, salt, drops, motor). For a photo: docs/build/WHEN_A_PHOTO_COMES.md
 Needs: python3 -m pip install numpy scipy matplotlib pillow"""
 import argparse, contextlib, csv, datetime, glob, hashlib, html, io, json, os, re, shutil, statistics as st, subprocess, sys, tempfile
@@ -453,9 +454,11 @@ def facts(P, day):
         text = open(P.garden, encoding="utf-8").read(); q, m = G["Q"]; w = lambda c: f"{c['ratio']:.2f} times (range {c['low']:.2f} to {c['high']:.2f})" if "ratio" in c else "no number yet"; early = next((x for x in G["said"] if x.startswith("There are only")), None); kind = G["kind"]; D = re.findall(r"\d{4}-\d\d-\d\d", (re.search(r"^#\s*typed on (.*)$", text, re.M) or [0, ""])[1])
         head = "No answer yet: the plan says 12 rounds, and only then we look." if early else dict(yes="The screw held clearly more than a stick as thick as its core.", no="The screw held clearly less than a stick of its full width.", between="The screw held more than its core alone, but less than a stick of its full width.", stop="No clear difference in this ground. That does not mean that they are equal.", muddle="Not decided. That does not mean that they are equal.")[kind]
         nxt = early or ("Eight more rounds on another day, numbers 41 to 48. Then once more, and that is the last answer." if kind == "muddle" and G["step"] == 1 else "The pulling is finished. Nobody pulls another round of these three, however nearly good it looks. Next in the calendar: the first sand morning.")
-        soil = next((p.split(",")[0] for p in text.splitlines() if re.match(r"[a-z ]+,\d+,", p)), "settled soil").replace(" ", "_"); ld = [x for x in G["said"] if "left out" in x.lower()]
-        rounds = len({p.split(",")[1] for p in text.splitlines() if re.match(r"[a-z ]+,\d+,", p)})
+        grounds = {p["soil"] for p in F.clean(text)[0]}; lines = [p.split(",") for p in text.splitlines() if re.match(r"[a-z ]+,\d+,", p)]; lines = [p for p in lines if p[0] in grounds] or lines      # with two grounds only the one that this answer is about
+        soil = next((p[0] for p in lines), "settled soil").replace(" ", "_"); ld = [x for x in G["said"] if "left out" in x.lower()]
+        rounds = len({p[1] for p in lines})
         usable = [p for p in F.clean(text)[0] if p["piece"] in F.THREE]; ours = sorted(p["kg"] for p in usable); lo, hi = span(P, usable); mid_ = st.median(ours); fit = f"Your pulls lie between {r1(ours[0])} and {r1(ours[-1])} kg. We guessed {r1(lo)} to {upto(hi)} kg" + (". That is normal." if lo <= mid_ <= hi else f". That is {'higher' if mid_ > hi else 'lower'} than we thought. Look before the next round: " + ("does the scale show lb? 2 litres of water must show 2.0" if mid_ > hi else "did the cord run level, was each piece in down to its ring") + ".") if hi else f"Your pulls lie between {r1(ours[0])} and {r1(ours[-1])} kg."
+        fit = " ".join([x for x in G["said"] if x.startswith("Two grounds")] + [fit])
         noted = [f"round {q['round']}, {q['piece']}: {w}" for q in F.clean(text)[0] for w in [", ".join(x.strip() for x in re.split("[,;]", re.sub(r"\b(slip|no\.?)\s*\d+\b|[\w-]+\.(mp4|mov)\b|\b(films?|asked)\b:?", "", q["note"], flags=re.I)) if re.search("[A-Za-z]{2}", x) and not re.match(r"\s*(scale showed|again\s*$)", x, re.I))] if w]
         o.append(dict(key="garden", noted=noted, early=bool(early), rounds=rounds, fit=fit, ours=ours, span=(lo, hi), may=[f"We pulled three printed pieces level out of our garden by hand, with a luggage scale: {len(ours)} pulls that count, {rounds} rounds. In every round each piece once: a long screw, a stick as wide as the screw, and a thinner stick as wide as the screw's core.", f"The highest number on the scale in each pull lay between {r1(ours[0])} and {r1(ours[-1])} kg." + (f" That is inside what was calculated before, {r1(lo)} to {upto(hi)} kg, but do not call that a good guess: the range was too wide to test anything." if hi and lo <= mid_ <= hi else f" Calculated before: {r1(lo)} to {upto(hi)} kg." if hi else "")] + ([] if early else [f"The screw held {c['ratio']:.2f} times as much as {w_}: {F.SAYS[c['says']]}. The true value lies most likely between {c['low']:.2f} and {c['high']:.2f}." if "ratio" in c else f"Against {w_}: too few rounds for an answer." for c, w_ in ((q, "the stick of its own width"), (m, "the thinner stick"))] + ["The middle one of all pulls, printed pieces 8 cm deep, pulled by hand: " + ", ".join(f"{n_} {r1(st.median(v_))} kg" for n_, k_ in (("screw", "long screw"), ("wide stick", "thick stick"), ("thin stick", "middle stick")) for v_ in [[p["kg"] for p in usable if p["piece"] == k_]] if v_) + "."]), maynot="which piece holds more, \"times as much\", or \"a clear difference\": that comes after round 12" if early else "", later=early and "We compare after round 12, not earlier.", title="The garden pulls", day=" and ".join(nice(d) for d in sorted(set(D))[:3]) or when("garden"), n=re.search(r"(\d+) usable pulls", G["may"][0])[0], lost=0, bad=ld, out=f"{rounds} of 12 rounds are in the table. Whoever looks early is fooled by luck, so I do not show the comparison yet. {fit}" if early else f"The long screw against a stick as wide as itself: {w(q)}. Against a stick as thick as its core: {w(m)}.", means=head, guess=((f"GARDEN-long_screw_by_thick_stick-{soil}", "Screw against the wide stick"), (f"GARDEN-long_screw_by_middle_stick-{soil}", "Against the narrow one")), next=nxt, rules=["GARDEN_PULL_TEST.md: 97 % range after 12 rounds, from half way on once more after 8 more"], open=bool(early) or kind == "muddle" and G["step"] == 1, page=glob.glob(os.path.join(G["out"], "*RESULT.html"))[0], report=G))
     if os.path.exists(P.sand):
@@ -631,7 +634,12 @@ def back(P, d, force=False):
     shutil.rmtree(d); [os.rmdir(x) for x in (P.undo, P.raw, os.path.join(P.root, "docs/report/garden"), P.out) if os.path.isdir(x) and not os.listdir(x)]; return j.get("names", [])
 
 
-def run(files, root, look=False, replace=False, day=None):
+def settle(P, ground):
+    """the answer about two grounds goes into the kept table, so that it is asked once"""
+    if not ground: return False
+    if not os.path.exists(P.garden): raise Stop("--ground is only for the garden pulls, and there are none.")
+    a = open(P.garden, encoding="utf-8").read(); b = F.answer_ground(a, ground); open(P.garden, "w", encoding="utf-8").write(b); return a != b
+def run(files, root, look=False, replace=False, day=None, ground=None):
     """does everything, gives back the text for the screen"""
     programs(); P = Places(root); nobody_said = not day; day = day or datetime.date.today().isoformat(); o, new, said, why = [], [], [], None
     if not re.fullmatch(r"\d{4}-\d\d-\d\d", day): raise Stop("Write the day like this: --day 2027-01-03")
@@ -653,7 +661,8 @@ def run(files, root, look=False, replace=False, day=None):
                     if os.path.exists(a): shutil.copy(a, b)
             for k, t in new: keep(Q, k, t, replace)
             stamp_days(Q)
-            try: L = facts(Q, day)
+            try: settle(Q, ground); L = facts(Q, day)
+            except F.Ask as e: raise Stop(str(e)) from e
             except (F.Stop, M.Bad, ValueError) as e: raise Stop(f"I could not read these numbers: {e}\nNothing was changed.") from e
             tag = "INVENTED: " if why else ""
         o = ([f"THESE NUMBERS ARE INVENTED ({why}).", "I only show what the sentences would look like. Nothing was kept, nothing was written, and that stays so. Is it a real test, and such a word only stands in one of your notes? Then change that note on the phone page and save once more."] if why else ["Only a look. Nothing was kept, nothing was written.", ""] + lines3(L)) + show(L, tag) + ([] if why else letters(L)) + small(said)
@@ -661,12 +670,13 @@ def run(files, root, look=False, replace=False, day=None):
     try: d = remember(P)
     except OSError as e: raise Stop(f"I may not write into {P.root} ({e.strerror}). Nothing was changed.")
     try:
-        if any([keep(P, k, t, replace) for k, t in new]): stamp_days(P); L = facts(P, day); plan, trouble = write(P, L); close(P, d, [os.path.basename(f) for f in files])
+        if any([keep(P, k, t, replace) for k, t in new] + [settle(P, ground)]): stamp_days(P); L = facts(P, day); plan, trouble = write(P, L); close(P, d, [os.path.basename(f) for f in files])
         else:
             L = facts(P, day); back(P, d); return "\n".join(["I HAVE THESE NUMBERS ALREADY. Nothing was changed. Here are the sentences again."] + show(L))
     except BaseException as e:                                                 # half a run is worse than none
         back(P, d, True)
         if isinstance(e, (Stop, KeyboardInterrupt)): raise
+        if isinstance(e, F.Ask): raise Stop(f"{e}\nNothing was kept yet.") from e
         if isinstance(e, (F.Stop, M.Bad, ValueError)): raise Stop(f"I could not read these numbers: {e}\nNothing was changed.") from e
         raise Stop(f"Something went wrong in the program, not in your test ({type(e).__name__}: {e}). Nothing was changed. Send this line and your file to the chat.") from e
     M_ = [q for q in L if q["key"] in mine]; about = dict(garden="garden (?:test|pull|morning)|stick", drill="drill", hour="screw", sand1="stuck cart|the cart|wheel test|wheels that turn", sand2="scoop"); word = "|".join(about.get(k, "test") for k in mine); still = [i for i, l in enumerate(open(P.report, encoding="utf-8").read().splitlines(), 1) if SAID_BEFORE.search(l) and re.search(word, l, re.I)]
@@ -683,12 +693,12 @@ def undo(root):
     if not N_: raise Stop("There is nothing to take back.")
     n = back(P, os.path.join(P.undo, str(N_[-1]))); return f"Taken back: {', '.join(n) or 'the last run'}. Everything is as it was before. Your own file is untouched." + (" Did you draw the page \"Is my number normal?\" already? Then draw it once more: " + NORMAL + "." if sha(P.garden) != pulls else "") + (f" {len(N_) - 1} older run{'s' if len(N_) > 2 else ''} could be taken back too." if len(N_) > 1 else "")
 def main(argv=None):
-    a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); a.add_argument("files", nargs="*"); a.add_argument("--undo", action="store_true"); a.add_argument("--look", action="store_true"); a.add_argument("--replace", action="store_true"); a.add_argument("--pdf", action="store_true"); a.add_argument("--day"); a.add_argument("--empty", choices=sorted(EMPTY)); a.add_argument("--root", default=CODE, help=argparse.SUPPRESS); o = a.parse_args(argv)
+    a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); a.add_argument("files", nargs="*"); a.add_argument("--undo", action="store_true"); a.add_argument("--look", action="store_true"); a.add_argument("--replace", action="store_true"); a.add_argument("--pdf", action="store_true"); a.add_argument("--day"); a.add_argument("--ground"); a.add_argument("--empty", choices=sorted(EMPTY)); a.add_argument("--root", default=CODE, help=argparse.SUPPRESS); o = a.parse_args(argv)
     try:
         if o.undo: print(undo(o.root) + ("" if o.pdf else " The PDF of the report was made with --pdf? Then once more: python3 docs/report/make_report.py --pdf-only")); return 0
         if o.empty: print(EMPTY[o.empty], end=""); return 0
         if not o.files: print(__doc__); return 2
-        print(run(o.files, os.path.abspath(o.root), o.look, o.replace, o.day))
+        print(run(o.files, os.path.abspath(o.root), o.look, o.replace, o.day, o.ground))
         if o.pdf and not o.look: made = os.path.join(o.root, "docs/report/GrappStar_Report.pdf"); old = os.path.getmtime(made) if os.path.exists(made) else 0; r = subprocess.run([sys.executable, os.path.join(o.root, "docs/report/make_report.py"), "--pdf-only"], capture_output=True, text=True); print("The PDF of the report is new." if not r.returncode else "The PDF of the report is new, but one of the other papers was not made: " if os.path.exists(made) and os.path.getmtime(made) > old else "The PDF could not be made: " + (r.stderr.strip().splitlines() or ["no reason given"])[-1])
         return 0
     except Stop as e: print("STOP. " + str(e)); return 1

@@ -123,6 +123,8 @@ add("HOOK-hits", "ROPE_HOOK", "1", "Hook on a 2 m stick, hung on the bar by a pe
 # ------------------------------------------------ bucket day
 BD = N+"test_days/BUCKET_DAY.md"; s = "| **Our guess** | **1.3** (0.7 to 2.3) | **1.7** (0.8 to 2.7) | **0.9** (0.5 to 1.7) | 1.2 times (0.9 to 1.9) | 1.7 times (1.2 to 2.6) |"
 for n, b, l, h, c in (("thick stick", 1.3, .7, 2.3, 60), ("long screw", 1.7, .8, 2.7, 60), ("middle stick", .9, .5, 1.7, 60)): add(f"BUCKET-{n}".replace(" ", "_"), "BUCKET_DAY", "1", f"Planter with filled and tamped garden soil: how hard can you pull the {n} straight up?", "middle of 6 pulls", "kg", b, l, h, c, "sticking sum", BD, s, err=.1, tries=6)
+BL = "docs/report/is_it_normal/BLOCK_PULL.pdf"
+for n, b, l, h, c in (("damp sand", .8, .4, 1.2, 45), ("dug bed", 1.2, .7, 1.7, 55), ("settled soil", 2.9, 1.7, 4.2, 50), ("firm lawn", 5, 4.2, 5, 60)): add(f"BLOCK-{n}".replace(" ", "_"), "BLOCK_PULL", "1", f"{n.capitalize()}: how hard can you pull a block of soil 7 x 7 x 3 cm sideways off the ground?" + (" 5 = we stopped" if h == 5 else ""), "middle of 3 good blocks", "kg", b, l, h, c, "stickiness of the class", BL, f"{n} {b:g} ({l:g} to {h:g}", "neither", err=.1, tries=3)
 for n, b, l, h, c in (("thick stick", 1.2, .9, 1.9, 55), ("middle stick", 1.7, 1.2, 2.6, 60)): add(f"BUCKET-long_screw_by_{n}".replace(" ", "_"), "BUCKET_DAY", "1", f"The same, straight up: how many times does the long screw hold what the {n} holds?", "one divided by the other, round by round, middle", "times", b, l, h, c, "sticking sum", BD, s, "neither", err=0, tries=6)
 # ------------------------------------------------ one motor
 O = "docs/build/one_motor/ONE_MOTOR.pdf"; p = "dart motor sum"

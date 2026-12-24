@@ -254,3 +254,7 @@ dc796a729e47 BUCKET-middle_stick
 34c6d710c567 RIBS-smooth
 0247f9852279 RIBS-ring
 0724a857788b RIBS-pairs
+1cc6790ff322 BLOCK-damp_sand
+7df5ed6e1695 BLOCK-dug_bed
+7b26d601f7d6 BLOCK-settled_soil
+4a3f9bfdd0a0 BLOCK-firm_lawn

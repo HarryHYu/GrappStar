@@ -1,16 +1,60 @@
 # The page for the morning
 
-[`today.html`](today.html): one phone page, everything inside, works offline and without storage. What can I do with ten minutes, two hours, a whole day? What do I print next? What must wait? What is due when? Something broke?
+[`today.html`](today.html): one phone page, everything inside, works offline and without storage, under 0.4 MB. The first question, once: **Conrad too, or only Diamond?** (kept, can be changed under "What is due when"). Then: how much time do you have? Then **one job**: what to take and to do. At the foot, always in view: one red line when to stop, one line what to write down and where, and Done. The long rules stand behind two taps. Below it: the next print, the dates, what must wait, what is done.
 
 **Never change today.html by hand.** `python3 make.py` makes it again. A copy that lies somewhere else needs full links to the sheets: `python3 make.py --base URL FILE`, URL = the address of the top folder of this repository.
 
 | File | What |
 |---|---|
-| `facts.py` | the sentences, each with the exact words of its paper. The program stops when a paper no longer says them |
-| `dates.json` | the ends of the two competitions. **The only facts typed by hand:** the clock times stand in no paper of the repository, they come from the project's calendar page. The days are compared with `FILMING_PLAN_2.md` |
+| `facts.py` | the sentences (`TASKS` = the jobs, `CARDS` = take, stop, write down, adult), each with the exact words of its paper. The program stops when a paper no longer says them |
+| `dates.json` | the days of both ways (`plan`), each with the words of the thin folder (page 1) or of `ONLY_DIAMOND.pdf` (23 January stands on the page Only Diamond, second sand morning), and the ends of the two competitions. **The only facts typed by hand:** the clock times stand in no paper of the repository, they come from the project's calendar page. The days are compared with `FILMING_PLAN_2.md` |
+| `news.json` | "New since you were here", by hand: date, one sentence, a sheet. At most the three newest are shown, nothing on the first visit, gone after "Seen" |
 | `make.py` | reads names, minutes, grams and pictures of the prints from `print_these_next`, sheet numbers from `docs/student`, short answers from `docs/build/fix_it` |
 | `template.html` | the page itself |
 | `test_today_page.py` | fails when a fact, a print, a sheet number, a picture or the help page is newer than the page |
 | `test_page.js` | the page in a browser: 390 and 320 px, dark and light, contrast, ticks, dates, every answer of the short help |
 
+**Links of a copy online.** A phone shows only the source text of a page on GitHub. So give the links of the published pages: `--help-page LINK`, `--pull-page LINK` (Garden pull test), `--measure-page LINK` (Garden tests, `testkit/enter.html`). Without the second one the page says "the link is in your calendar page", without the third one it only names the paper sheet.
+
+**What decides which job comes.** The size, then the clock (garden and sand mornings only from 4 to 8, other outside jobs from 6 to 10 and 16 to 20, a drill in a bucket of soil always), then the button "only inside". A job that needs an adult the whole time shows no steps before somebody says "Yes, and stays". Then the day in `dates.json`: the job of today comes first. With Conrad the mail to the organiser is the first job until it is ticked (a small box above longer jobs). In the last three days Diamond comes before everything.
+
 Chosen here, not from a paper: which job counts as ten minutes, two hours or a day, and the order inside. "Late" means a print that would end after 10 pm: the safety sheet wants somebody awake. The page warns when it is more than two days old. The answer of the drill test changes which jobs and prints are shown.
+
+## Does a stranger start the right job? (24 December 2026)
+
+Fresh helpers (language programs, no people) played the student with only this page on a simulated phone. The days and the right answers were written down before anybody walked. Time = all words on the screen at 4 words a second, plus 1.5 s for each tap. Five days: 26 December with 20 minutes, 28 December 5:45 with a friend but no adult, 31 December tired, 2 January rain, 9 January after Conrad.
+
+| | Before | After repair 1, same days | After repair 1, five new days | After repair 2, same days |
+|---|---|---|---|---|
+| Right job | 4 of 5 | 5 of 5 | 5 of 5 | 5 of 5 |
+| **Decided within 30 s** | **0 of 5** | **0 of 5** | **0 of 5** | **0 of 5** |
+| Decided after, middle value | 148 s | 69 s | 138 s | 161 s |
+| Right job on the screen after the first tap or before it | 3 of 5 | 4 of 5 | 3 of 5 | 4 of 5 |
+
+**The 30 seconds are not reached.** After the first tap the job and its whole first screen are read in about 40 to 50 s; many then look at other jobs before they decide. The 161 s hold two students who did or read other small jobs first. What did get better: 14 of 15 could say what to take, when to stop and where the result goes, for the job they chose (the one with a print found nothing to write down). Before, one of five could.
+
+Five students for each number is little, and a person reads differently. **No student has tried it.** Changes after the last walk (red button always in view, new names of the time buttons, the dart's three photos) were not walked again.
+
+### Both ways (24 December, later): ten more strangers
+
+Days 24, 27, 30 December, 2 and 9 January, five with "only Diamond", five with Conrad. The right answers were written down before.
+
+| | Only Diamond | Conrad too |
+|---|---|---|
+| Right job | 5 of 5 | 5 of 5 |
+| Knew the stop number and where the result goes | 5 of 5 | 5 of 5 |
+| Decided after, middle value | 107 s | 93 s |
+
+Several of them sent some taps without reading in between, so the times are too short rather than too long. They found: the drill job opened the help of the garden pieces (cord, screwdriver, turn right), the printer button and the print list named two prints, nobody was told how to do the ten drill tries, the printed cart needs two days before the sand and stood behind a fold. All repaired, **not walked again.** No student has tried the page.
+
+### The drill job to the end (24 December, later)
+
+Fifteen fresh strangers got a story, pages 2, 4, 5 and 6 of the thin folder and made up results. The right answers were fixed before.
+
+| | Three buttons (10 strangers) | Questions of page 5, one at a time (5 new ones, only the hard cases) |
+|---|---|---|
+| Right answer at "Finished?" | 8 of 10. One corrected itself, one kept "it did not go in" although the loose soil was missing | 5 of 5 |
+| Knew what to send and where | 8 of 10 (photo of page 4 and the film, into the chat; two did not know about the film) | 5 of 5 |
+| Read on the phone that nothing is lost | 0 of the 5 with "it did not go in" | 5 of 5 |
+
+Repaired on the way: "stop at 5 cm without cable plans" stood behind a tap; the nail was sent into a bucket; for "the wrong way round went as deep" the page named the wrong next test. `FIN` in `facts.py` holds the questions, `test_page.js` checks every way against the rule of page 5, written there a second time. The last small repairs (go on now, door names, pressed tries) were not walked. No student has tried the page.

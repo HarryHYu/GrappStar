@@ -13,7 +13,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.realpath(__file__)))
 PAGES = {                                                       # short name : file
     'fix': 'docs/build/fix_it/fix_it.html', 'enter': 'testkit/enter.html', 'pulls': 'docs/next_version/anchor_tests/results/ENTER_PULLS.html',
     'wires': 'docs/build/wire_guide_launcher.html', 'practice': 'docs/learn/practice/index.html', 'judges': 'docs/learn/judges/judges.html',
-    **{'site_' + n: f'site/{n}.html' for n in ('index', 'next', 'try', 'data', 'films')},
+    **{'site_' + n: f'site/{n}.html' for n in ('index', 'next', 'try', 'data', 'films', 'why', 'launcher')},
     'shots': 'docs/report/rough_cut/shots.html', 'build3d': 'base/print_sets/BUILD_IN_3D.html', 'viewer': 'kedge/pub39/index.html', 'today': 'docs/build/today_page/today.html',
 }
 KEYBOARD = 336                                                  # height of an iPhone's keyboard with its bar, px

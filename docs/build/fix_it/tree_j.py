@@ -46,3 +46,5 @@ item("m_om", "The fuse in the battery lead is blown", "t_fuse", "ee_fu")
 rename("m_dart", "Garden test: the dart did not do its job", "Garden test: trouble with the dart or its rope")
 item("m_laun", "The rope is caught on a root or a stone", "t_field", "gr_s")
 N["pw1y"]["do"][2] = "Dummy dart too light: print it again, else the distances are wrong. A launcher part too light: do not use it, print it again."
+# the student's morning page shows this page for a burning printer too
+N["x_fire"]["do"][1] = "<b>Call 000.</b> Say what burns: a lithium battery, or the 3D printer."

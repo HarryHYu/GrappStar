@@ -1,6 +1,6 @@
 # Before the first black print (PPA-CF)
 
-**Print one small piece first: `black/FIRST_BLACK_PIECE_PPACF_with_brim.3mf`, 44 minutes, 10 g. Do not print the strong black dart parts yet: your five measurements must be in and round 11 of the dart must be out.** Hours are calculated by Bambu Studio 02.09.02.65. Nothing black has been printed.
+**Print one small piece first: `black/FIRST_BLACK_PIECE_PPACF_with_brim.3mf`, 44 minutes, 10 g. Do not print the strong black dart parts yet: your three photos of the dart evening must be answered and round 11 of the dart must be out.** Hours are calculated by Bambu Studio 02.09.02.65. Nothing black has been printed.
 
 ## 1. What our files say, and what the maker says
 
@@ -49,6 +49,8 @@ It is one piece of the launcher's own fit test, with the same settings as the bi
 | Push it into the steel one-way bearing, rib in the slot | in by hand, grips one way, turns the other | scrape the two sides of the rib, never its top. Still tight: do not force it. Send a photo, one number is changed |
 
 All good: next the launcher's black plate, but only when its plain parts have passed their tests. The floating spot in the fit test 1b is repaired in the newer file.
+
+**A big S on every black piece of the launcher,** with a light pen, as soon as it is clean: the plain one has the same shape. No S: never with springs. **New dart files with your five sizes** come in a folder with the date in its name. No date: old, do not print.
 
 ## 4. Is time or money lost?
 

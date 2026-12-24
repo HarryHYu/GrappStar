@@ -2,6 +2,7 @@
 import os
 import signal
 import sys
+import time
 import traceback
 
 START = "python3 ~/GrappStar/jetson_smart/start.py"               # works from any folder; "python3 -m smart_rover" only from one
@@ -10,8 +11,10 @@ HELP = """The warning "digging in" is NOT to be relied on. On real recordings of
 
 python3 -m smart_rover check     what can this machine do?
 python3 -m smart_rover demo      the desk demo: MOVING, STUCK, CANNOT TELL
+python3 -m smart_rover box       the black box: keeps the last 30 seconds of the camera, SPACE saves them
 python3 -m smart_rover rescue    the same, and what it would tell the motors: OFF, then slowly back
 python3 -m smart_rover probe     try the ground: 15 cm asked, how far did it come?
+python3 -m smart_rover ruler     the camera as a ruler: push it 30 cm, how far did it see it come? (sheet EYE_TEST)
 python3 -m smart_rover watch     a person with one button: when would you set the screw? It writes down the times
 python3 -m smart_rover digin --film x.mp4     how fast does a wheel dig in? Read from a film from the side
 python3 -m smart_rover --camera 0 --slope 2     what does it say about a spot on the lawn? (all choices: --help)""".replace("python3 -m smart_rover", START)
@@ -27,20 +30,55 @@ def _stopped(*_):
     os._exit(130)
 
 
+def load(name):
+    """None when the part loads, else the error. A numpy that is too new writes 40 lines of English to the Terminal: they are kept away."""
+    if sys.modules.get(name) is not None:
+        return None
+    sys.stderr.flush()
+    keep, null = os.dup(2), os.open(os.devnull, os.O_WRONLY)
+    os.dup2(null, 2)
+    try:
+        __import__(name)
+        return None
+    except Exception as e:
+        return e
+    finally:
+        sys.stderr.flush()
+        os.dup2(keep, 2)
+        os.close(keep)
+        os.close(null)
+
+
+def without_opencv(error, own="/usr/bin/python3"):
+    """OpenCV does not load: the sentence with the thing to do. own = the Python that came with the computer"""
+    if os.path.realpath(sys.executable) != os.path.realpath(own) and os.path.exists(own):
+        code = "import os\nd=os.open(os.devnull,2)\nos.dup2(d,1);os.dup2(d,2)\nimport numpy, cv2\ncv2.VideoCapture"
+        pid, p, st, t0 = os.spawnv(os.P_NOWAIT, own, [own, "-c", code]), 0, 1, time.time()
+        while not p and time.time() - t0 < 60:
+            p, st = os.waitpid(pid, os.WNOHANG)
+            time.sleep(.05)
+        if not p:
+            os.kill(pid, signal.SIGKILL)
+            os.waitpid(pid, 0)
+        elif st == 0:
+            return "This is not the Jetson's own Python. Type %s in place of python3, the rest stays." % own
+    import numpy
+    if int(numpy.__version__.split(".")[0]) >= 2 and "No module named 'cv2'" not in str(error):
+        return ("The part numpy is too new for this OpenCV (%s). Type: python3 -m pip uninstall -y numpy   Then start me again. "
+                "Still this line? Type: bash ~/GrappStar/jetson/setup/install.sh" % numpy.__version__)
+    return ("The part OpenCV is missing or broken. On the Jetson, with internet, type: bash ~/GrappStar/jetson/setup/install.sh   Then start me again. "
+            "(Another computer: python3 -m pip install opencv-python)")
+
+
 def missing():
     """None, or the sentence that says which part is missing and how to get it."""
     if sys.version_info < (3, 8):
         return "This Python is too old (%d.%d). Type python3.8 or python3.10 in place of python3." % sys.version_info[:2]
-    try:
-        import numpy  # noqa: F401
-    except Exception:
+    if load("numpy"):
         return "The part numpy is missing. Type: sudo apt install python3-numpy"
-    try:
-        import cv2
-        cv2.VideoCapture
-    except Exception:
-        return ("The part OpenCV is missing or does not fit to numpy. On the Jetson type: bash ~/GrappStar/jetson/setup/install.sh "
-                "(another computer: python3 -m pip install opencv-python)")
+    bad = load("cv2")
+    if bad or not hasattr(sys.modules["cv2"], "VideoCapture"):
+        return without_opencv(bad)
     try:
         import smart_rover  # noqa: F401
         from grappstar.vision.target import CameraModel  # noqa: F401
@@ -57,22 +95,24 @@ def main(argv):
     if not argv or what in ("help", "-h"):
         say(HELP)
         return 0
-    if what not in ("check", "demo", "rescue", "probe", "watch", "digin") and not what.startswith("-"):
+    if what not in ("check", "demo", "rescue", "probe", "ruler", "watch", "digin", "box") and not what.startswith("-"):
         say("I don't know the word \"%s\". These work:\n%s" % (what, HELP))
         return 2
     try:
         if what == "check":
             from smart_rover.check import main as go
         else:
-            if what in ("demo", "rescue", "probe", "watch") and not {"--read", "--help", "-h"} & set(argv):
+            if what in ("demo", "rescue", "probe", "ruler", "watch") and not {"--read", "--help", "-h"} & set(argv):
                 say("One moment, the picture comes in up to 20 seconds. To end it: click into the picture, then press q.")
             m = missing()
             if m:
                 say(m)
                 return 2
-            if what == "digin":
+            if what == "box":
+                from smart_rover.box import main as go
+            elif what == "digin":
                 from smart_rover.digin import main as go
-            elif what in ("demo", "rescue", "probe", "watch"):
+            elif what in ("demo", "rescue", "probe", "ruler", "watch"):
                 from smart_rover.demo import main as show
 
                 def go(a):
@@ -80,7 +120,7 @@ def main(argv):
             else:
                 from smart_rover.desk import main as go
         signal.signal(signal.SIGINT, old if callable(old) else signal.default_int_handler)
-        r = go(argv[1:] if what in ("check", "demo", "rescue", "probe", "watch", "digin") else argv)
+        r = go(argv[1:] if what in ("check", "demo", "rescue", "probe", "ruler", "watch", "digin", "box") else argv)
         return r if isinstance(r, int) else 0
     except KeyboardInterrupt:
         say("Stopped.")

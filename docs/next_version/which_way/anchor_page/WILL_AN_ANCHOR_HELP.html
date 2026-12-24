@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Will an anchor free my rover?</title>
+<style>
+body{font:16px/1.35 system-ui,Arial,sans-serif;color:#111;background:#fff;margin:0 auto;padding:10px 12px;max-width:480px}h1{font-size:20px;line-height:1.2;margin:0}p{margin:6px 0}
+.big{font-size:17px;font-weight:bold;border:3px solid #111;border-radius:8px;padding:6px 10px;margin:8px 0;background:#fff3c4}
+.in{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px}.in label{display:block;font-size:14px}.w{grid-column:1/3}input,select{font:inherit;box-sizing:border-box;width:100%;padding:6px;border:2px solid #555;border-radius:6px;background:#fff;color:#111}
+#head{border:3px solid #111;border-radius:8px;padding:8px 10px;margin:10px 0;background:#e6eef7}#head b{font-size:19px;line-height:1.2;display:block}
+.row{margin:9px 0}.row div:first-child{display:flex;justify-content:space-between;gap:8px;align-items:baseline}.v{font-weight:bold;font-size:14px;white-space:nowrap}.t{position:relative;height:18px;background:#f1f1f1;margin:2px 0;overflow:hidden}.t i{position:absolute;top:0;bottom:0;background:#b9cde4}.t u{position:absolute;top:4px;height:10px;border-radius:3px;min-width:3px}.t s{position:absolute;top:1px;bottom:1px;width:3px;background:#111}
+.yes u,b.yes{background:#1d7d3c}.open u,b.open{background:#7a7a7a}.no u,b.no{background:#c0392b}.yes .v{color:#14602c}.no .v{color:#a32a1e}.open .v,.none .v,.have .v{color:#444}
+h2{font-size:16px;margin:12px 0 0;border-top:2px solid #111;padding-top:5px}.s{font-size:14px;color:#333;margin:2px 0}.k{display:inline-block;width:14px;height:10px;vertical-align:0}</style></head><body>
+<h1>Will an anchor free my rover?</h1>
+<p class="big">Calculated. Nothing measured yet.</p>
+<form id="f" class="in" onsubmit="return false">
+<label>Rover, kg <input id="m" inputmode="decimal" value="3" autocomplete="off"></label><label>Number of wheels <input id="k" inputmode="numeric" value="4" autocomplete="off"></label>
+<label>Wheel height, cm <input id="d" inputmode="decimal" value="10" autocomplete="off"></label><label>Wheel width, cm <input id="w" inputmode="decimal" value="5" autocomplete="off"></label>
+<label>Wheels <select id="r"><option value="0">smooth</option><option value="1">with ribs</option></select></label><label>Ground <select id="g"><option value="dry">dry sand</option><option value="damp">damp sand</option><option value="bed">freshly dug bed</option><option value="settled">settled soil</option><option value="lawn">lawn</option></select></label>
+<label class="w">How is it stuck? <select id="h"><option value="level">wheels slip, not dug in</option><option value="half" selected>wheels sunk to their middle</option><option value="belly">belly lies on the ground</option></select></label></form>
+<div id="head" aria-live="polite">This page needs JavaScript.</div>
+<div id="out"></div>
+<script>
+/* made by make_page.py, every number is read from its place in the project. Do not edit */
+const D = {"sand": 14700.0, "fits": [["root", 0.23618, 0.39733, 0.44832, 0.13456], ["log", 0.08851, 0.24485, 0.30727, 0.07835], ["root", 0.33394, 0.47237, 0.56149, 0.25168], ["log", 0.07731, 0.21591, 0.3126, 0.10316]], "grip": [0.385, 0.479, 0.587], "brake": {"dry": 1.0, "damp": 0.65, "bed": 1.3}, "ribs_measured": 0.09, "drag": [0.12, 0.97], "own": [0.09, 0.35], "roll": [0.05, 0.1, 0.2], "dead": [[2, 0.92, 1.58, 3.0], [5, 0.8, 1.3, 2.3], [10, 0.8, 1.2, 2.1], [30, 0.8, 1.0, 1.8], [60, 0.8, 1.0, 1.8]], "small": 0.45, "winch": 2.14067, "launcher": 6.6, "hand": 15.0, "none": [[2, 60.468], [3, 58.097], [5, 76.363], [10, 87.922], [20, 93.84]], "ways": {"scoop": {"dry": [3.0, 5.5, 7.0], "damp": [0.30581, 1.01937, 4.07747], "bed": [0.30581, 0.91743, 4.79103], "settled": [0, 0, 0], "lawn": [0, 0, 0]}, "screw": {"dry": [0.30581, 0.50968, 1.01937], "damp": [0.50968, null, 2.24261], "bed": [1.00804, 2.62968, 3.0], "settled": [0.6, 2.4, 3.0], "lawn": null}, "dart": {"dry": [0.30581, 0.61162, 1.42712], "damp": [0.81549, 1.42712, 3.8736], "bed": [0.20387, 1.73293, 4.48522], "settled": [0.10194, 1.01937, 6.11621], "lawn": [1.01937, null, 6.11621]}, "stick": {"dry": [0.30581, 0.71356, 1.63099], "damp": [0.91743, 3.36391, 6.42202], "bed": [0.91743, 3.16004, 5.60652], "settled": [2.14067, 9.17431, 16.81957], "lawn": [4.58716, 23.44546, 42.81346]}}}, G = 9.81;
+function push(c, h, w, rib, kg) { const load = kg * G / (D.sand * w / 1000 * (h / 1000) ** 2), s = rib ? c[2] + (c[3] - c[2]) * .02 / .07 : c[1]; return s - c[4] * (c[0] === "root" ? Math.sqrt(load) : Math.log(load)); }
+function on(g, p, rib) { const a = D.grip, A = rib ? a[1] + (a[2] - a[1]) * .02 / .07 : a[0]; return A - (A - p) * D.brake[g]; }
+function share(kg, k) { const t = D.dead, m = Math.min(Math.max(kg, t[0][0]), t[t.length - 1][0]); for (let i = 1; i < t.length; i++) if (m <= t[i][0]) { const a = t[i - 1], b = t[i], q = Math.log(m / a[0]) / Math.log(b[0] / a[0]); return a[k + 1] + q * (b[k + 1] - a[k + 1]); } }
+/* kg, number of wheels, wheel height and width in mm, ribs, level / half / belly, ground. All pulls in kg on a luggage scale: low, best guess, high */
+function answer(kg, n, h, w, rib, how, ground) {
+  const loose = ground in D.brake, own = loose ? D.fits.map(c => Math.max(0, on(ground, push(c, h, w, rib, kg / n), rib))) : D.own, lo = Math.min(...own), hi = Math.max(...own); let s = null;
+  if (how === "level") s = [0, Math.max(0, D.roll[1] - (lo + hi) / 2), Math.max(0, D.roll[2] - lo)];
+  if (how === "half") { const v = []; for (let i = 0; i < 50; i++) { const o = lo + (hi - lo) * (i + .5) / 50, f = Math.max(D.drag[0], o); for (let j = 0; j < 50; j++) v.push(Math.max(f + (D.drag[1] - f) * (j + .5) / 50 - o, .001)); } v.sort((a, b) => a - b); s = [v[250], v[1250], v[2250]]; }
+  const need = top => [0, 1, 2].map(k => (s ? s[k] : share(kg + top, k)) * (kg + top)), judge = (x, q) => !x ? "none" : x[0] >= q[2] ? "yes" : x[2] < q[0] || x[2] === 0 ? "no" : "open", ways = {};
+  let r = null; if (loose) if (how === "belly") r = [0, 0, 0]; else if (rib) r = "have"; else { const g = D.fits.map(c => on(ground, push(c, h, w, true, kg / n), true) - on(ground, push(c, h, w, false, kg / n), false)).sort((a, b) => a - b); r = [Math.min(D.ribs_measured, g[0]) * kg, g[1] * kg, g[3] * kg]; }
+  const put = (name, x, top, winch) => { const q = need(top), y = winch && x ? x.map(v => v === null ? v : Math.min(v, winch)) : x; ways[name] = { hold: x, use: y, need: q, says: x === "have" ? "have" : judge(y, q) }; };
+  put("friend", [D.hand, D.hand, D.hand], 0); put("ribs", r, 0); for (const k of ["scoop", "screw", "stick"]) put(k, D.ways[k][ground], D.small, D.winch); put("dart", D.ways.dart[ground], D.launcher);
+  return { need: need(0), ways };
+}
+if (typeof document !== "undefined") {
+  const $ = i => document.getElementById(i), num = i => { const s = $(i).value.trim().replace(",", "."); return /^\d*\.?\d+$|^\d+\.$/.test(s) ? parseFloat(s) : NaN; }, f = x => x >= 10 ? x.toFixed(0) : x < .05 ? "0" : x.toFixed(1), rng = v => f(v[0]) + " to " + f(v[2]) + " kg";
+  const NAME = { friend: "Pull or lift by hand", ribs: "Ribs on the wheels", scoop: "Scoop, a blade on a line", screw: "Small plastic screw", stick: "Stick, 10 cm deep", dart: "Our thrown dart" },
+    SAY = { yes: "enough, we think", open: "nobody knows", no: "too weak", none: "not calculated", have: "you have them" };
+  const show = () => {
+    const h = num("d"), w = num("w"), m = num("m"), k = num("k"), how = $("h").value, g = $("g").value, H = $("head"), O = $("out"), bad = t => { H.textContent = t; O.innerHTML = ""; };
+    if (!(m >= .5 && m <= 30)) return bad("Rover: a number from 0.5 to 30 kg."); if (!(k >= 2 && k <= 12 && k % 1 === 0)) return bad("Number of wheels: 2 to 12.");
+    if (!(h >= 4 && h <= 40)) return bad("Wheel height: a number from 4 to 40 cm."); if (!(w >= .5 && w <= 30)) return bad("Wheel width: a number from 0.5 to 30 cm.");
+    const a = answer(m, k, h * 10, w * 10, $("r").value === "1", how, g), W = a.ways, ok = ["ribs", "scoop", "screw", "stick", "dart"].filter(x => W[x].says === "yes"), near = D.none.slice().sort((x, y) => Math.abs(Math.log(x[0] / m)) - Math.abs(Math.log(y[0] / m)))[0];
+    const alone = ok.length ? "Enough by our sums, if it was set before: " + ok.map(x => NAME[x].split(",")[0].toLowerCase()).join(", ") + "." : "<strong>No anchor of ours is clearly enough.</strong>";
+    const now = how === "belly" ? "Right now: stop the wheels, they only dig." : "Right now: stop the wheels, then one short, slow try straight back. It does not move? Stop again.";
+    H.innerHTML = (how === "level" ? "<b>Probably no machine needed.</b><p>" + now + "</p>" :
+      "<b>" + (W.friend.says === "yes" ? "Can somebody walk to it? Then no machine needed." : "One person may not be strong enough.") + "</b><p>" + now + "</p><p>" + (W.friend.says === "yes" ? "Still stuck: lift it out or pull by hand. " : "") + "Nobody can go? " + alone + "</p>") +
+      "<p>It needs a pull of <strong>" + rng(a.need) + "</strong>, best guess " + f(a.need[1]) + ", " + (how === "belly" ? "the wheels can't help." : "while its wheels turn slowly.") + (g === "dry" ? "" : " <strong>That is the number for dry sand.</strong> For this ground we have none.") + "</p>";
+    const max = Math.max(4, a.need[2] * 1.5), pc = x => Math.min(100, x / max * 100);
+    O.innerHTML = '<p class="s"><span class="k" style="background:#b9cde4"></span> pull it needs, <span class="k" style="background:#1d7d3c"></span> <span class="k" style="background:#7a7a7a"></span> <span class="k" style="background:#c0392b"></span> what the help gives, black line = best guess. <strong>Good: the coloured bar lies right of the blue one.</strong> Grey: they overlap. The bars end at ' + f(max) + ' kg, as on a luggage scale.</p>' +
+      ["friend", "ribs", "scoop", "screw", "stick", "dart"].map(x => { const q = W[x], v = Array.isArray(q.use) ? q.use : null, less = v && q.hold[2] > v[2];
+        const title = { friend: "Somebody can walk to it", scoop: "Set by hand before, the rover winds itself out", dart: "Nobody can walk to it" }[x];
+        const note = { friend: D.hand + " kg by hand is the most we allow in our own tests" + (D.hand > max ? ", far off to the right." : "."), ribs: v && v[2] ? "To put them on, you must lift the rover out." : how === "belly" ? "The wheels carry nothing now." : "", scoop: v && v[2] ? "" : "It does not dig in here.", screw: "", stick: "Wood, 2 cm thick.", dart: "It is thrown by a machine of " + D.launcher + " kg on the rover. With that it needs " + rng(q.need) + "." }[x];
+        return (title ? "<h2>" + title + "</h2>" : "") + '<div class="row ' + q.says + '"><div><span>' + NAME[x] + '</span><span class="v">' + SAY[q.says] + '</span></div>' + (v ? '<div class="t"><i style="left:' + pc(q.need[0]) + "%;width:" + Math.max(.8, pc(q.need[2]) - pc(q.need[0])) + '%"></i><u style="left:' + Math.min(99, pc(v[0])) + "%;width:" + (pc(v[2]) - pc(v[0])) + '%"></u>' + (v[1] !== null && v[1] < max && v[2] > v[0] ? '<s style="left:' + pc(v[1]) + '%"></s>' : "") + "</div>" : "") +
+          '<p class="s">' + (v && v[2] ? (x === "friend" ? "" : less ? "Holds " + rng(q.hold) + ", but our small winch pulls only " + f(D.winch) + " kg. " : rng(v) + ". ") : "") + note + "</p></div>"; }).join("") +
+      '<p class="s"><strong>How often is no machine the answer?</strong> In our big sum with guessed places: ' + Math.round(near[1]) + " of 100 for a rover of " + near[0] + ' kg' + (near[0] === m ? "" : ", the nearest we have") + '. It is not made for your ground. Scoop, screw and dart were never tried in the ground.</p><p class="s">Level ground only. Uphill it needs more. Done with the help of an AI tool, checked by no expert.</p>';
+  };
+  $("f").addEventListener("input", show); show();
+}
+</script></body></html>

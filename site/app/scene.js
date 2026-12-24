@@ -4597,7 +4597,7 @@ class Film {
       const q = new Quaternion().setFromAxisAngle(V(0, 0, 1), Math.PI + yaw).multiply(new Quaternion().setFromAxisAngle(V(1, 0, 0), -.34 + .17 * Math.sin(clock * .61 + 1) + .5 * u * (c === 0 ? 1 : 1))).multiply(new Quaternion().setFromAxisAngle(V(0, 1, 0), .10 + .04 * Math.sin(clock * .9)));
       const mid = V(760, 140, 300), p = V(-80, 0, 0).applyQuaternion(q).add(mid);
       p.z += 6 * Math.sin(clock * .785 + .4); p.lerp(home, k); q.slerp(this.seat.q, k); pose.dart = { p, q };
-      pose.values = { dart_auger_R: 360 * s5(.35, 1.75, clock), dart_auger_L: 360 * s5(4.6, 6.2, clock % 8) };
+      pose.values = { dart_auger_R: 360 * s5(.35, 1.75, clock), dart_auger_L: -360 * s5(4.6, 6.2, clock % 8) };
       // the wheels turn and find nothing to hold on to: the rover sinks in, the soil flies
       const d = this.dug = ss(.52, 1.0, s); f.rover.dug = lerp(.30, 1, d); f.rover.y = .014 * (1 - d); f.rover.spin = stage.wheel || 0; R.lift += 14 * (1 - d);
       if (s > .50 && s < 1.12) f.fx.spray = { t: stage.stilling || stage.reduced ? 3.3 : stage.clock, amt: this.digging(s), x: 0 };
@@ -4730,7 +4730,7 @@ class Film {
     if (s >= 3.80 && s < 4.90) for (let m = 1; m < 5; m++) f.labels.push({ id: 'm' + m, text: m + ' m', along: [V(.105 + m, .02, -.75), V(.105 + m, .02, -6.8)] });
     add('pipe', 'half pipe', this.baseW(190, 140, 190, 'launch_carriage'), 1.55, 2.0);
     add('rope', 'rope', this.dartW(175, 0, 0), 1.62, 2.0);
-    add('gear', 'big gear with a gap', this.baseW(84, 131, -15), 2.42, 3.02);
+    add('gear', 'big gear', this.baseW(84, 131, -15), 2.42, 3.02);
     add('gap', 'the gap: no teeth', this.baseW(107, 129.5, -15), 3.15, 3.46);
     add('spr', 'springs', this.baseW(110, s < 2.34 ? 78 : 187, 160), 2.02, 3.0);
     add('sled', 'sled', this.baseW(150, 131, 170, 'launch_carriage'), 2.05, 3.0);
@@ -5092,6 +5092,9 @@ class Rig {
       return { name: j.name, parent: j.parent, kind: j.kind, axis: V(...j.axis), pre, col: j.t, c: j.c || 0, val: 0, world: new Matrix4(), rest: new Matrix4(), delta: new Matrix4() };
     });
     this.byName = Object.fromEntries(this.joints.map((j, i) => [j.name, i]));
+    // The stored course can still turn the drills as for an older dart, whose threads were the other way round. Going in, the left drill (left-hand thread) turns
+    // anticlockwise seen towards its tip, the right one clockwise. If the data is right nothing changes. docs/media/src/check_drill_hand.py reads the threads from the drawing
+    for (const [n, want] of [['dart_auger_L', -1], ['dart_auger_R', 1]]) { const e = h.events, j = this.joints[this.byName[n]]; j.sign = (this.value(n, e.anchored) - this.value(n, e.drills0)) * want < 0 ? -1 : 1; }
     this.dartRoot = this.byName.dart_root;
     this.dart = { p: V(0, 0, 0), q: new Quaternion() };
     this.rover = 0; this.lift = 0;
@@ -5146,7 +5149,7 @@ class Rig {
           v /= 7;
         } else { const a = this.jv[i * this.jc + j.col], b = this.jv[(i + 1) * this.jc + j.col]; v = (a + (b - a) * f) / 100; }
       }
-      j.val = v;
+      j.val = s.values && j.name in s.values ? v : v * (j.sign || 1);
     }
     if (s.dart) { this.dart.p.copy(s.dart.p); this.dart.q.copy(s.dart.q); } else this.dartAt(s.t, this.dart.p, this.dart.q);
     for (const j of this.joints) {
@@ -6264,7 +6267,7 @@ class Stage {
   roomAt(s) {
     const L = this.rooms; if (!L) return [0, 0, this.w, this.h];                                        // [free part of the first chapter, of the others, of a picture without words, of the last one]
     const c = Math.min(CHAPTERS.length - 1, Math.floor(s)), u = s - c, [i, o] = this.text[c], k = (c ? ease((u - i + .09) / .09) : 1) * (1 - ease((u - o) / .10));
-    const free = L[2] || L[1], end = L[3] && c === CHAPTERS.length - 1 ? ease((u - .70) / .16) : 0;
+    const free = (c && L[2]) || L[1], end = L[3] && c === CHAPTERS.length - 1 ? ease((u - .70) / .16) : 0;
     return free.map((x, n) => lerp(lerp(x, L[c ? 1 : 0][n], k), L[3] ? L[3][n] : x, end));
   }
   sunBox(ctr, R, dir) {

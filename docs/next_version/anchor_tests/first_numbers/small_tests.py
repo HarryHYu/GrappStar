@@ -4,16 +4,19 @@ Tests without a box on a phone page have a table in paper/, to copy and fill in:
 import csv, os, re, statistics as st, sys
 H = os.path.dirname(os.path.abspath(__file__)); N = os.path.abspath(os.path.join(H, "..", "..")); REPO = os.path.abspath(os.path.join(N, "..", ".."))
 BITE, YES, HALF, NO, HOUR, SET, TABLE, WHEEL, WHEELMD, SCOOP, SAND, WINCH = "docs/next_version/drill_bite/BITE_TEST.md", *(f"docs/report/after_the_drill_test/PLAN_{x}.md" for x in ("YES", "HALF", "NO")), "docs/next_version/set_before/machine/FIRST_HOUR.md", "docs/next_version/set_before/TEST_SHEET.md", "docs/next_version/table_test/TABLE_TEST_SHEET.pdf", "docs/next_version/wheel_test/WHEEL_TEST_SHEET.pdf", "docs/next_version/wheel_test/WHEEL_TEST.md", "docs/next_version/one_scoop/TEST_SHEET.pdf", "docs/next_version/which_ground/SAND_DAY.md", "docs/next_version/winch_rescue/WINCH_RESCUE.pdf"
+RIBS, DIGS = "docs/next_version/wheels_first/rib_ring/RIB_RING.pdf", "docs/next_version/which_way/DOES_IT_DIG_IN.md"
 RULES = dict(
     bite_yes=(YES, "at least 2 of 3 tries were a yes (past 2 cm and still going), and at least 2 of 3 on the \"flat\" line"), bite_way=(BITE, "A yes counts only if the right way got 1 cm deeper than the wrong way."),
     bite_half=(HALF, "neither YES nor NO fits"), bite_no=(NO, "every try stayed under 1 cm after 40 turns, in ordinary ground and in the dug bed"), bite_ten=(YES, "Repeat both 10 times"), bite_five=(YES, "Under 5 of 10? Plan HALF."),
     hour_yes=(HOUR, "ten more sticks with that push. 8 of 10 hold it: go on. Fewer: a rover of that size cannot set this screw in this soil"), hour_two=(HOUR, "2 of 3 at 0.9 kg hold 2.5 kg (3 kg rover), or 2 of 3 at 0.6 kg hold 1.8 kg (2 kg rover)"), hour_no=(HOUR, "0 or 1 of 3, and most pulls at 0.9 kg under 1.5 kg"), hour_mid=(HOUR, "0 or 1 of 3, but most pulls at 0.9 kg lie between 1.5 and 2.5 kg"),
     hour_hole=(HOUR, "ten more with the hole. 8 of 10: \"hole first\" is worth a drawing"), hour_nohole=(HOUR, "drop the small screw, and this machine with it"), hour_key=(HOUR, "The key sticks or the line winds up more than once in 12"), hour_turn=(HOUR, "It needs more than 200 g to turn"), hour_stone=(HOUR, "A stone counts as it is"),
-    set_short=(SET, "2 of 3 hold 2.5 kg: passed, print the slide. That is the mark for a 3 kg rover."), set_push=(SET, "0.6 kg for a 2 kg rover, 0.9 kg for 3 kg, 1.5 kg for 5 kg"), set_five=(SET, "A 5 kg rover would need 4 kg, and only the short point may be pulled that far."),
+    set_short=(SET, "2 of 3 hold 2.5 kg: passed, print the slide. That is the mark for a 3 kg rover."), set_long=(SET, "If not: three more with the long point, and now all 3 must hold it, because it is a second chance."), set_push=(SET, "0.6 kg for a 2 kg rover, 0.9 kg for 3 kg, 1.5 kg for 5 kg"), set_five=(SET, "A 5 kg rover would need 4 kg, and only the short point may be pulled that far."),
     cup_digs=(TABLE, "The shape works in loose dry grains."), cup_weak=(TABLE, "60 to 90 g: it works, but weaker than we think."), cup_slides=(TABLE, "Tape a small screw (0.6 g) to the line end and try 5 more"), cup_still=(TABLE, "Do not print it."), cup_dead=(TABLE, "It digs too little to be worth it. The idea is dead."),
     wheel_yes=(WHEEL, "Turning wheels really help."), wheel_no=(WHEEL, "Not shown. Either it helps little, or the pulls scatter too much."), wheel_two=(WHEEL, "First rule of every rescue."), wheel_low=(WHEEL, "Turning does not help much. We were wrong"), wheel_more=(WHEELMD, "do eight more rounds on another day"), wheel_over=(WHEEL, "Nothing drawn so far is enough."),
-    drops_dead=(SCOOP, "5 or fewer: dead."), drops_ten=(SCOOP, "6 or 7: ten more drops, and 15 of all 20 must be a yes. Fewer: dead."), drops_eight=(SCOOP, "8 or more: passed."), drops_ok=(SCOOP, "Then, if it passes: middle_scoop_PLA.3mf"), pulls_dead=(SCOOP, "Under 4.3 kg on average: dead"),
+    drops_dead=(SCOOP, "5 or fewer: dead."), drops_ten=(SCOOP, "6 or 7: ten more drops, and 15 of all 20 must be a yes. Fewer: dead."), drops_eight=(SCOOP, "8 or more: passed."), drops_ok=(SCOOP, "8 of 10 bite? Then: middle_scoop_sharp_PLA.3mf"), pulls_dead=(SCOOP, "Under 4.3 kg on average: dead"),
     sand_free=(SAND, "over 1 in at least 5 of 6 rounds and 1.5 or more in the middle one"), sand_freeno=(SAND, "Over 1 in 2 rounds or fewer = it does not help, and we were wrong."), sand_slow=(SAND, "Yes = wheels that a motor turns slowly come out easier than wheels that only roll."), sand_scoop=(SAND, "yes = over 1 in all 5 and 1.5 or more in the middle one"), sand_half=(SAND, "over 1 in all 5 and 1.5 or more in the middle one = the wheels must run faster than the line comes in."), sand_turn=(SAND, "Between 2.1 and 2.9 it is too close to call."),
+    ribs_yes=(RIBS, "We expect ribs farther in 5 of 5. If so, they help this cart."), ribs_sign=(RIBS, "3 of 3: a good sign, no proof."), ribs_no=(RIBS, "Not farther: we were wrong."), ribs_easy=(RIBS, "too easy, let the cart drag a full half litre bottle and start again."),
+    bites_a=(DIGS, "This is a strong yes. Fewer: do B."), bites_b=(DIGS, "It bites, it only does not land well. Fewer: do C."), bites_c=(DIGS, "you may print the big one, but it is a weak yes."), bites_no=(DIGS, "Fewer: do not print it."),
     winch=(WINCH, "It works when it comes out (40 cm) in 4 of 5 tries and the anchor slipped less than 10 cm."))
 class Bad(Exception): pass
 def one(name, sentence, *rules, notes=()): return dict(test=name, sentence=sentence, rules=[f"{os.path.basename(RULES[r][0])}: \"{RULES[r][1]}\"" for r in rules], notes=list(notes))
@@ -64,12 +67,16 @@ def first_hour(rows):
     first = "A rover of 3 kg cannot set this screw in this soil" if low >= 2 else "At 0.9 kg most pulls lie between 1.5 and 2.5 kg, so do the wheel test first" if mid >= 2 else "At 0.9 kg the three pulls lie in three different classes, and the sheet has no rule for that"
     return one(name, first + ", and with the hole only " + f"{hole[0]} of 3 held: drop the small screw, and this machine with it.", "hour_no" if low >= 2 else "hour_mid", "hour_nohole", *R, notes=notes)
 def set_before(a):
-    """the phone's box "small screw by hand" belongs to another sheet: three screws. The page has everybody press with 1.5 kg, and that is a 5 kg rover: its mark is 4 kg, not 2.5"""
-    t = {q["tip"]: q["x"] for q in a["tips"]}; s, l = t.get("short", []), t.get("long", []); name = "Three small screws by hand, pressed with 1.5 kg"; k, low = sum(x >= 4 for x in s), sum(x >= 2.5 for x in s)
-    notes = ["The phone page asks for a push of 1.5 kg, all that a 5 kg rover can give. A rover of 2 or 3 kg presses less: for that do the first hour with its twelve tries."] + ([f"Pulls: {', '.join(f'{x:.1f}' for x in s)} kg."] if s else []) + (["The long point may only be pulled to 3 kg, so it cannot show the 4 kg of a 5 kg rover."] if l else [])
-    if len(s) < 3: return one(name, "Fewer than 3 screws with the short point: finish the three first.", "set_short", "set_push", notes=notes)
-    if many(k, len(s)): return one(name, f"{k} of {len(s)} held the 4 kg that a 5 kg rover needs: passed for such a rover, print the slide.", "set_five", "set_push", notes=notes)
-    return one(name, f"Only {k} of {len(s)} held the 4 kg that a 5 kg rover needs: not passed" + (f" ({low} held 2.5 kg, but that is the mark for a 3 kg rover, and it cannot press so hard)." if many(low, len(s)) else "."), "set_five", "set_short", "set_push", notes=notes)
+    """three small screws by hand. The push and the mark belong to one rover: 0.6 kg and 1.8 for 2 kg, 0.9 and 2.5 for 3 kg, 1.5 and 4 for 5 kg. An older table without a rover was pressed with 1.5 kg"""
+    r, push, mark = str(a.get("rover", "5")), a.get("push", 1.5), a.get("mark", 4); t = {q["tip"]: q["x"] for q in a["tips"]}; s, l = t.get("short", []), t.get("long", []); name = f"Three small screws by hand, pressed with {push:g} kg"; R = ("set_five" if r == "5" else "set_short", "set_push")
+    k, low = sum(x >= mark for x in s), sum(x >= mark for x in l); notes = [f"{w} point: {', '.join(f'{x:.1f}' for x in v)} kg." for w, v in (("Short", s), ("Long", l)) if v] + (["The long point may only be pulled to 3 kg, so it cannot show the 4 kg of a 5 kg rover."] if l and mark > 3 else [])
+    if len(s) < 3: return one(name, "Fewer than 3 screws with the short point: finish the three first.", *R, notes=notes)
+    if many(k, len(s)): return one(name, f"{k} of {len(s)} held the {mark:g} kg that a {r} kg rover needs: passed for such a rover, print the slide.", *R, notes=notes)
+    no = f"Only {k} of {len(s)} held the {mark:g} kg that a {r} kg rover needs: "
+    if mark > 3: return one(name, no + "not passed, stop here.", *R, notes=notes)
+    if len(l) < 3: return one(name, no + "three more with the long point, and now all 3 must hold it.", *R, "set_long", notes=notes)
+    if low == len(l): return one(name, f"The short point did not pass, but all {low} with the long point held {mark:g} kg: passed for a {r} kg rover, print the slide and use the long point.", *R, "set_long", notes=notes)
+    return one(name, no + f"and with the long point {low} of {len(l)}, where all must hold: not passed, stop here.", *R, "set_long", notes=notes)
 
 
 # ------------------------------------------------------------------------------------------------ table, drops, scoop, wheels, winch, sand
@@ -94,6 +101,31 @@ def drops(rows):
         if len(rows) < 20: return one(name, f"{k} of 10: " + ("do ten more drops, 15 of all 20 must be a yes." if len(rows) == 10 else f"go on, {len(rows) - 10} of the ten more drops are done."), "drops_ten")
         a = sum(r["yes"] for r in rows[:20]); return one(name, f"The nose came down first in {a} of 20: " + ("passed, print the big scoop for the pulls." if a >= 15 else "15 were needed, this scoop is dead, do not print the big one."), "drops_ten", *(["drops_ok"] if a >= 15 else []))
     return one(name, f"The nose came down first in {k} of 10: passed, print the big scoop for the pulls.", "drops_eight", "drops_ok")
+def ribs(a):
+    """smooth wheels against ribs, the cart turned by hand with sticks. The verdict is the one of testkit/analyse.py"""
+    n, k = a["n"], a["wins"]; name = "Ribs on the wheels"; notes = [f"Middle way: smooth {a['smooth']['size']['median']:g} cm, with ribs {a['ribs']['size']['median']:g} cm."] if n else []
+    if a["verdict"] == "few": return one(name, f"{n} of 5 pairs are done: go on, at least to three.", "ribs_sign", notes=notes)
+    if a["verdict"] == "easy": return one(name, "Both come 8 cm or more: too easy. Let the cart drag a full half litre bottle and start again.", "ribs_easy", notes=notes)
+    if a["verdict"] == "helps": return one(name, f"With ribs the cart came farther in {k} of {n} pairs: they help this cart.", "ribs_yes", notes=notes)
+    if a["verdict"] == "sign": return one(name, f"With ribs the cart came farther in {k} of {n} pairs: a good sign, no proof. Five pairs give the answer.", "ribs_sign", notes=notes)
+    if a["verdict"] == "wrong": return one(name, f"With ribs the cart came farther in only {k} of {n} pairs: we were wrong.", "ribs_no", notes=notes)
+    return one(name, f"With ribs the cart came farther in {k} of {n} pairs, not in all: the sheet has no rule for that, tell the chat.", "ribs_yes", notes=notes)
+def bites(a):
+    """the small scoop, does it bite: row A (dropped) decides, then B (by hand), then C (by hand, with coins). The verdict is the one of testkit/analyse.py"""
+    L = {q["start"]: q for q in a["lines"]}; name = f"Does the small scoop bite, {a['material']}"; way = dict(air30="dropped from 30 cm", hand="set down by hand", coins="set down by hand with 8 g of coins", air100="dropped from 1 m"); R = dict(air30="bites_a", hand="bites_b", coins="bites_c")[a["row"]]
+    notes = ["Bitten: " + ", ".join(f"{way[k]} {L[k]['yes']} of {min(L[k]['n'], 10)}" for k in way if k in L) + "."] + (["The drops from 1 m decide nothing."] if "air100" in L else [])
+    if a["next"] == "few": n = L.get(a["row"], {}).get("n", 0); return one(name, ("" if a["row"] == "air30" else "Not decided: ") + (f"{n} of 10 tries are done: " if n else "now ") + f"{'go on to ten' if n else 'ten tries'}, {way[a['row']]}.", dict(air30="bites_a", hand="bites_a", coins="bites_b")[a["row"]], notes=notes)
+    k = L[a["row"]]["yes"]
+    if a["next"] == "strong": return one(name, f"It bit in {k} of 10 drops: a strong yes, print the big scoop.", R, notes=notes)
+    if a["next"] == "lies": return one(name, f"Set down by hand it bit in {k} of 10: it bites, it only does not land well. Print the big scoop.", R, notes=notes)
+    if a["next"] == "weak": return one(name, f"With coins it bit in {k} of 10: a weak yes, you may print the big scoop.", R, notes=notes)
+    return one(name, f"Also with coins it bit in only {k} of 10: do not print the big scoop.", "bites_no", notes=notes)
+def kit_guesses(R):
+    """S8 and S9 of the phone page for the list of guesses: {id: (value, tries)}. Only whole tests: five pairs, ten tries"""
+    a, o = R.get("S8", {}), {}
+    if a.get("n", 0) >= 5: o = {"RIBS-smooth": (a["smooth"]["size"]["median"], a["n"]), "RIBS-ring": (a["ribs"]["size"]["median"], a["n"]), "RIBS-pairs": (a["wins"], a["n"])}
+    L = {q["start"]: q for q in next((b["lines"] for b in R.get("S9", [])), [])}
+    return o | {i: (L[k]["yes"], 10) for k, i in (("air30", "DIGIN-SCOOP-30cm-2"), ("air100", "DIGIN-SCOOP-1m-2")) if L.get(k, {}).get("n", 0) >= 10}
 def scoop_pulls(rows):
     v = [r["late"] for r in rows]; name = "The big scoop pulled in dry sand"
     if len(v) < 5: return one(name, f"{len(v)} of 5 pulls are done: go on to five.", "pulls_dead")
@@ -101,7 +133,7 @@ def scoop_pulls(rows):
     if m < 4.3 and not lim: return one(name, f"On average {m:.1f} kg, under 4.3: this scoop is dead, the best plough we know holds more for each gram.", "pulls_dead", notes=notes)
     if m < 4.3: return one(name, f"On average at least {m:.1f} kg, but {lim} of the pulls were stopped at the limit: the sheet has no rule for that, send the numbers to the chat.", "pulls_dead", notes=notes)
     return one(name, f"On average {m:.1f} kg, not under 4.3: the scoop stays in the race.", "pulls_dead", notes=notes)
-def wheel(rows, where):
+def wheel(rows, where, again=False):
     """rows: blocked, turning in g of the full cup (table) or kg (outside); weight = what the cart weighs (table: 240 with a thread of 85 g)"""
     n = len(rows); name = "The wheel test " + ("at the table" if where == "table" else "outside")
     out = where == "outside"; plan = 6 if out else 8                                                                            # outside the sand day counts: 6 rounds, its own mark
@@ -115,7 +147,7 @@ def wheel(rows, where):
         return one(name, "In between: six rounds can show a factor of about 2, not a small one. No rounds are added.", "sand_free", "sand_freeno", *over, notes=notes)
     if m < 1.2: return one(name, "Turning the wheels does not help much: we were wrong, and our page about the whole machine gets new numbers.", "wheel_low", *(["wheel_no"] if k < 7 else []), *over, notes=notes)
     if k >= 7: return one(name, "Turning wheels really help" + (", as much as an anchor twice as strong: \"let the wheels turn\" becomes the first rule of every rescue." if m >= 2 else "."), "wheel_yes", *(["wheel_two"] if m >= 2 else []), *over, notes=notes)
-    if m <= 1.6: return one(name, "Not shown yet: do eight more rounds on another day.", "wheel_no", "wheel_more", *over, notes=notes)
+    if m <= 1.6 and not again: return one(name, "Not shown yet: do eight more rounds on another day.", "wheel_no", "wheel_more", *over, notes=notes)
     return one(name, "Not shown: either it helps little, or the pulls scatter too much.", "wheel_no", *over, notes=notes)
 def winch(a):
     f = next((q for q in a["kinds"] if q["kind"] == "free"), None); k, n = (f["good"]["k"], f["good"]["n"]) if f else (0, 0); name = "The hand winch and the stuck cart"
@@ -201,6 +233,19 @@ def from_kit(R, rows, T, drill=()):
     """R, rows: results and good lines of testkit/analyse.py. drill: more tries from paper, for example the ones turned the wrong way"""
     o = [cup(a) for a in R["S1"]]; r2 = [r for r in rows.get("S2", []) if r.get("left_out") != "yes"]
     if r2: o.append(bite([dict(r, way=r.get("turned", "right")) for r in r2] + list(drill), T))
+    good = lambda k: sorted((r for r in rows.get(k, []) if r.get("left_out") != "yes"), key=lambda r: r.get("nr", 0))
+    for a in R.get("S5", []):                                                   # the kilos of the kit are already put right with the scale check: they stand in its lines, in the order of nr
+        x = {q["key"]: list(q["x"]) for q in a["lines"]}; mine = [r for r in good("S5") if r["soil_no"] == a["soil_no"] and r["soil_kind"] == a["soil"]]
+        o.append(first_hour([dict(press_g=round(float(r["press_kg"]) * 1000), hole=r["hole"] == "yes", depth_cm=r["depth_cm"], turning_g=r.get("turning_g"), line=r["line"], key=r["key"], peak_kg=x[f"{float(r['press_kg']):g}|{r['hole']}"].pop(0)) for r in mine]))
+    if R.get("S6", {}).get("n"): o.append(drops([dict(yes=r["nose"] == "yes") for r in good("S6")]))
+    for a in R.get("S7", []):
+        by = {}; [by.setdefault(r["round"], {}).update({r["wheels"]: r["cup_g"], "f": r.get("friction_g", 85)}) for r in good("S7") if r["material"] == a["material"]]
+        bad = {r.get("round") for r in rows["S7"] if r.get("left_out") == "yes" and r.get("material") == a["material"]}; full = [by[k] for k in sorted(by) if k not in bad and "blocked" in by[k] and "turning" in by[k]]; use = [r for r in full if max(r["blocked"], r["turning"]) < 650 and r["turning"] > 0]; q = wheel([dict(blocked=r["blocked"], turning=r["turning"], weight=185 * (use[0]["f"] / 50) ** .5) for r in use[:8]], "table", len(full) >= 16); q["test"] += f", {a['material']}"
+        if len(use) < len(full): q["notes"].append(f"{len(full) - len(use)} rounds with 650 g or more are left out of the division, please tell the chat.")
+        if len(use) > 8: q["notes"].append(f"Only the first 8 of {len(use)} whole rounds are read here: the sheet has no rule for all of them together.")
+        o.append(q)
+    if R.get("S8", {}).get("n"): o.append(ribs(R["S8"]))                       # S8 and S9: only once the test kit knows them
+    o += [bites(a) for a in R.get("S9", [])]
     return o + [set_before(a) for a in R["S3"]] + [winch(a) for a in R["S4"]]
 def write_paper():
     P = lambda n: open(os.path.join(H, "paper", n + ".csv"), "w", encoding="utf-8")

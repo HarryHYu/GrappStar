@@ -1,4 +1,4 @@
-"""WHAT_IT_SHOULD_LOOK_LIKE.pdf: the state of prints 01a to 10 after 20 minutes, 1 hour, half way and at the end, drawn from the real program's own G-code.
+"""WHAT_IT_SHOULD_LOOK_LIKE.pdf: the state of prints 01a to 10 (there is no 04) after 20 minutes, 1 hour, half way and at the end, drawn from the real program's own G-code.
    python make.py          slices the files again (BAMBU_STUDIO, BAMBU_WORK as in ../print_these_next.py), draws, writes look.json and the PDF. After that: python ../print_these_next.py page
    python make.py check    compares pictures with the ORIGINAL shape cut off at the same height (another way to the same outline), writes check.json"""
 import sys, os, json, base64, io, shutil, subprocess, tempfile; H = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [H, os.path.join(H, "..")]
@@ -9,10 +9,9 @@ SAY = {"1a": ("After 20 minutes each piece has a round valley. It becomes the ho
  "1b": ("Small gaps in the first layers: that is writing on the underside. One plough stands on a thin foot, you cut it off later. The flat plough has a post in the middle.", "The two thin sticks shake when the nozzle passes, or lean. A corner of the plate curls up."),
  "2": ("The screw lies on its back and looks like a saw at first. A thin stand under it holds it, you break it off later. The key has a slot in front.", "The narrow tip of the screw comes off the plate. Threads hang in the slot of the key."),
  "3": ("After 20 minutes only the first layer, one corner is still open. The card stays very thin: 1.2 mm at the end. It has no rim.", "A corner curls up: the photos need a flat card. Holes that are closed or full of threads."),
- "4": ("You can look into the wheels and see a grid. The top closes it later. The scoops have thin arms that lean over the air. Wheels, plates and cart have no rim.", "An arm of a scoop is missing or hangs down. A scoop moves with the nozzle. Skip it, the cart is still good."),
  "5": ("Three arms grow out of the tube and lean over the air. Their underside is a little rough. The numbers on the rod stand on their head.", "The rod leans or shakes. An arm hangs down in loops."),
  "6": ("Only the key and the dummy battery have a rim. The tail cover has cut-outs and steps on one side. In the last part only the box and the dummy battery grow.", "The small key is gone from its place. A corner of the box curls up."),
- "7": ("Fine hairs between the pieces: soft plastic does that. The two bridges stand on edge, on a very small foot. The flat rings are finished early.", "A bridge lies down or is bent. A thick lump hangs on the nozzle."),
+ "7": ("Fine hairs between the pieces: soft plastic does that. The two bridges stand on edge, on a very small foot. The three flat rings and the small collar are finished early.", "A bridge lies down or is bent. A thick lump hangs on the nozzle."),
  "8": ("The nose gets wider towards the top, its underside is a little rough. It has a notch on one side. Fine hairs. No rims.", "The nose moves with the nozzle. Holes in its wall. The two flat clamps slide away."),
  "9": ("Fine hairs, also inside the rings. The roof over the hole in a block hangs a little. The two fingers are finished half way. No rims.", "Walls with holes or missing layers: the roll may be damp. A foot comes off the plate."),
  "10": ("Two very small pieces with a wide rim: they are the keys. The big ring is hollow. The holes in the middle are open to the plate.", "A small key is gone or sticks to the nozzle. The ring is no longer round.")}
@@ -55,7 +54,7 @@ def check():
                 for a in s[np.asarray(G.tri_verts)]: d.polygon([tuple(c) for c in a], fill=1)
             m = np.asarray(m); out[f'{tag} {"end" if t > 1e8 else str(t) + " min"}'] = dict(height_mm=round(float(z), 1), same_outline_percent=round(100 * float((m & laid).sum() / (m | laid).sum()), 1))
     json.dump(out, open(H + "/check.json", "w"), indent=1); print(out); assert min(q["same_outline_percent"] for q in out.values()) > 95
-P = [p for p in json.load(open(B.OUT + "/list.json"))["plates"] if not p["folder"]]
+P = [p for p in json.load(open(B.OUT + "/list.json"))["plates"] if p["tag"] in SAY]; P.sort(key=lambda p: list(SAY).index(p["tag"]))
 if __name__ == "__main__":
     if sys.argv[1:] == ["check"]: check(); sys.exit()
     from concurrent.futures import ProcessPoolExecutor

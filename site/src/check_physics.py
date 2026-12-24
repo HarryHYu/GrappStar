@@ -2,7 +2,7 @@
 """Does js/physics.js say the same as the project's own sums? Writes nothing. Needs node and a Python with numpy.
 
     python3 site/src/check_physics.py            compares
-    python3 site/src/check_physics.py --write    first writes the numbers of "Would any of this help my robot?" into js/physics.js
+    python3 site/src/check_physics.py --write    first writes the numbers for scoops, screws and winches into js/physics.js
 
 1. 24 throws (one to three springs, brake 0.25 to 1.5 N, rail 20 to 50 degrees) against base/physics/d51.py
 2. the program's pull limit near the launcher against base/out/d51/physics/d51_physics.json (tow_push)
@@ -81,7 +81,7 @@ print(f'first 2 cm: {count} numbers compared with the sums, {len(bad)} different
 for k, v in g['ends'].items(): print(f'  {k:5s} rope 0 to 3 N:', ' '.join(v))
 ok = ok and not bad
 
-# ---- 6. "Would any of this help my robot?": its numbers are written out of the reports and their programs, never typed
+# ---- 6. scoops, screws and winches on the page Next: the numbers are written out of the reports and their programs, never typed
 sys.path[:0] = [DOCS + '/next_version/system_sum', DOCS + '/next_version/which_ground']
 import limits as LI, system as SY, pull as PU  # noqa: E402
 def one(pattern, file, what, group=1):
@@ -142,32 +142,10 @@ src = open(JSF, encoding='utf8').read()
 a_, b_ = src.index('// HELP-BEGIN\n') + 14, src.index('\n// HELP-END')
 if '--write' in sys.argv:
     open(JSF, 'w', encoding='utf8').write(src[:a_] + line_ + src[b_:])
-    print('js/physics.js: the numbers for the robot question written. Now run build.py')
+    print('js/physics.js: the numbers for scoops, screws and winches written. Now run build.py')
 elif src[a_:b_] != line_:
     sys.exit('DIFFERENT: the reports have other numbers than js/physics.js. Run  python3 site/src/check_physics.py --write  then site/src/build.py, and read the pages again')
-JS = """import { limitOf, advise, HELP } from %s;
-const d = JSON.parse(process.argv[1]);
-const lim = d.lim.map(([mass, slope, extra, hold, line, winch]) => { const r = limitOf({ mass, slope, extra, hold, line, winch }); return [r.share, r.by]; });
-const set = d.set.map(([mass, hold, up]) => limitOf({ mass, slope: up ? 15 : 0, extra: HELP.set.mass, winch: HELP.set.winch, hold, up: -up }).share);
-const cases = d.cases.map(o => { const a = advise(o); return { way: a.way, verdict: a.verdict, limit: a.limit, need: a.need, hold: a.hold, by: a.by, free: a.free && a.free.way, turns: a.turns }; });
-console.log(JSON.stringify({ lim, set, cases }));""" % json.dumps('file://' + JSF)
 LJ = json.load(open(DOCS + '/next_version/system_sum/limits.json'))
-Q = lambda mass, slope=0, locked=False, stuck=True, ground='sand', share=None: dict(mass=mass, slope=slope, locked=locked, stuck=stuck, ground=ground, share=share)
-CASES = [('3 kg stuck in dry sand, level', Q(3), 'throw', 'yes'), ('the same 15 degrees uphill', Q(3, 15), 'none', 'no'), ('5 kg with locked wheels', Q(5, locked=True), 'none', 'no'), ('17 kg', Q(17), 'none', 'no'),
-         ('2 kg, not stuck yet, settled soil behind', Q(2, stuck=False, ground='loam'), 'none', 'no'), ('3 kg, the same', Q(3, stuck=False, ground='loam'), 'none', 'no'), ('3 kg, not stuck yet, a dug bed behind', Q(3, stuck=False, ground='bed'), 'screw', 'open'), ('3 kg on a lawn', Q(3, ground='lawn'), 'none', 'no'), ('3 kg, not stuck yet, lawn behind', Q(3, stuck=False, ground='lawn'), 'none', 'no'),
-         ('3 kg stuck in settled soil', Q(3, ground='loam'), 'today', 'open'), ('3 kg, measured 0.5', Q(3, share=.5), 'throw', 'yes'), ('3 kg, measured 0.6', Q(3, share=.6), 'throw', 'open'), ('3 kg, measured 0.9', Q(3, share=.9), 'none', 'no')]
-sets = [(m, h, up, LJ['before'][f'{h} {w}'][k]) for h in (7, 15, 25, 52) for w, up in (('level', 0), ('stuck driving up', 1)) for k, m in enumerate((2, 3, 5))]
-R6 = json.loads(subprocess.run(['node', '--input-type=module', '-e', JS, json.dumps(dict(lim=[(m, sl, SETS[n][0], SETS[n][1][1], *SETS[n][2:4]) for n, sl, m, *_ in LJ['limits']], set=[s[:3] for s in sets], cases=[c[1] for c in CASES]))], capture_output=True, text=True, check=True).stdout)
-bad6 = []
-for l, q in zip(LJ['limits'], R6['lim'], strict=True):                      # the sum of the page against the sum of the report
-    if abs(q[0] - l[3]) > .006 or q[1] != dict(anchor='hold').get(l[4], l[4]): bad6.append(f'{l[:3]}: page {q}, report {l[3:5]}')
-for s, q in zip(sets, R6['set'], strict=True):
-    if abs(q - s[3]) > .006: bad6.append(f'set before {s[:3]}: page {q:.2f}, report {s[3]}')
-for (name, _, way, verdict), q in zip(CASES, R6['cases'], strict=True):
-    if (q['way'], q['verdict']) != (way, verdict): bad6.append(f'{name}: page says {q["way"]}, {q["verdict"]}, not {way}, {verdict}')
-print(f'my robot: {len(LJ["limits"])} limits of the system sum, {len(sets)} of "set before" and {len(CASES)} questions, {len(bad6)} different', *bad6, sep='\n  ')
-if '-v' in sys.argv: print(json.dumps(HELP)); [print(' ', c[0], q) for c, q in zip(CASES, R6['cases'])]
-ok = ok and not bad6
 
 # ---- 7. "How late is too late?": the sinking wheel. Its numbers come out of the program of the report, a line in js/next-page.js like HELP
 import importlib.util  # noqa: E402
@@ -210,12 +188,12 @@ NEXT = [
     ('55 N, somewhere between 30 and 90', ONE, 'best guess 55 N, range 30 to 90 N'), ('0.87, 0.62 and 0.39 of the weight', SYS, r'now the winch is the limit \| 0\.87 / 0\.62 / 0\.39'), ('60 to 120 cm to reach its highest pull', ONE, 'between 60 and 120 cm'),
     ('held 75 N, measured', ONE, r'Rival, measured: 75 N'), ('It needs 0.5 to 0.6 m to climb out', LL, r'0\.5 to 0\.6 m are needed'), ('0.5 to 0.6 m to climb out of its own hole', SYS, r'Only out of its own hole \(0\.6 m\)'), 
     ('A second team found mistakes in this drawing', LL, r'An attack by another team.* found real faults'), ('The hooks are mended on paper', LL, 'Hooks did not snap in, they stopped the sled'), ('the way the line is laid is changed on paper', LL, r'straight over the peak of the scoop'),
-    ('a small cart of 185 g', WHEEL, r'\*\*185 g\*\*'), ('eight times with blocked wheels', WHEEL, 'eight rounds, each with one blocked and one turning pull'), ('5.0 kg blocked', WHEEL, r'= 5\.0 kg'), ('2.8 kg free', WHEEL, r'= 2\.8 kg'),
+    ('Under 8 of 10 each time, the big scoop is not printed', 'next_version/which_way/DOES_IT_DIG_IN.md', 'Fewer: do not print it'), ('Wheels blocked 5 kg 4 to 11.5', WHEEL, r'= 5\.0 kg'), ('Wheels turn freely 2.8 kg 1.3 to 5.5', WHEEL, r'= 2\.8 kg'),
     ('more than 0.8 times the weight', SYS, 'more than 0.8 times the weight, stop both ways for sand'),
     ('Dragged 120 cm', CART, 'Pull 120 cm'), ('holds 2.5 kg in 8 of 10 pulls after 66 cm', FAR, 'the scoop holds 2.5 kg in 8 of 10 pulls after 66 cm'), ('under 0.35 of the weight', FAR, 'Wheel share under 0.35 in the test'), ('not the next machine to build', FAR, 'no thrown scoop as the next machine'), ('under 4.3 kg', ONE, 'under 4.3 kg in dry sand'), ('a set of about 2 kg', SYS, r'goal is 2 kg and 150 N'),
     ('a 25 cm screw and a plough of 500 g', NV, 'Print a 25 cm screw')]
 page = re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', open(SITE + '/next.html', encoding='utf8').read().replace('&nbsp;', ' ')))
-page = page[page.index('How late is too late?'):page.index('Three years, if the soil agrees')]
+page = page[page.index('What we test first'):page.index('Three years, if the soil agrees')]
 wrong = []
 for words, file, there in NEXT:
     if words not in page: wrong.append('not on the page: ' + words)
@@ -256,7 +234,7 @@ cells = [re.findall(r'<td class="(\w)">([\w.]+)</td>', r) for r in re.findall(r'
 def boxes(start, slope):
     out = [(q[3]) for q in LJ['limits'] if q[0].startswith(start) and q[1] == slope]
     return paint(out)
-def paint(out): return [('n', 'no') if v < 0 else ('y' if v >= HELP['turning'][1] else 'o', f'{v:.2f}') for v in out]
+def paint(out): return [('n', 'no') if v < 0 else ('y' if v >= HELP['turning'][2] else 'o', f'{v:.2f}') for v in out]
 light = lambda slope: paint([round(LI.lim(m, HELP['light']['mass'], HELP['thrown'][1], HELP['light']['line'], HELP['light']['winch'], slope)[0], 2) for m in SY.ROV])   # the 3.0 m launcher: the report's own sum with its new mass
 for got, right in zip(cells, (boxes('today', 0), light(0), light(15)), strict=True):
     if got != right: wrong.append(f'table: page {got}, report {right}')
@@ -295,12 +273,23 @@ for w in (f'{n8[0]} public reports of robots that got stuck, and {n8[1]} anchors
 g8 = {k: sum(r['ground_group'].startswith(k) for r in S1) for k in ('loose', 'hard', 'mud')}
 if f'We read {n8[0]} public reports of stuck robots. Only {g8["loose"]} of them were in loose soil. {g8["hard"]} were caught on hard things like rails, pipes and rubble, and {g8["mud"]} were in mud' not in flat(open(SITE + '/why.html', encoding='utf8').read()): bad8.append('why.html counts the stuck robots in another way')
 if len(re.findall('<tbody ', pg)) != len(S1) + len(S3): bad8.append('the page has another number of lines')
-# the three answers of "Try it" for a browser without JavaScript
-plain = json.loads(subprocess.run(['node', '--input-type=module', '-e', f'import {{advise}} from "file://{JSF}"; const q = {{mass: 3, slope: 0, locked: false, ground: "sand"}}; console.log(JSON.stringify([true, false].map(stuck => advise({{...q, stuck}})).map(a => [a.way, a.verdict, a.limit.toFixed(2)])))'], capture_output=True, text=True, check=True).stdout)
+# "Try it": the page has the numbers and the sum of the project's own page, and its words for a browser without JavaScript say the same for 3 kg, 4 smooth wheels of 10 x 5 cm, sunk to their middle in dry sand
+own = re.search(r'const D = .*?(?=if \(typeof document)', read('next_version/which_way/anchor_page/WILL_AN_ANCHOR_HELP.html'), re.S)[0].strip()
+if own not in open(SITE + '/js/data-anchor.js', encoding='utf8').read(): bad8.append('js/data-anchor.js is not the sum of WILL_AN_ANCHOR_HELP.html any more, run build.py')
+plain = json.loads(subprocess.run(['node', '--input-type=module', '-e', f'import {{answer}} from "file://{SITE}/js/data-anchor.js"; const w = answer(3, 4, 100, 50, false, "half", "dry").ways; console.log(JSON.stringify(Object.fromEntries(Object.entries(w).map(([k, v]) => [k, v.says]))))'], capture_output=True, text=True, check=True).stdout)
 t8 = open(SITE + '/try.html', encoding='utf8').read(); t8 = flat(t8[t8.index('id="plain"'):t8.index('More numbers are on')])
-for (way, verdict, limit), want, words in zip(plain, ('throw', 'lay'), ('throw a scoop with the light launcher', 'lay out a scoop by hand before you drive in'), strict=True):
-    if (way, verdict) != (want, 'yes') or f'{words}. It works while the pull stays under {limit} of the weight' not in t8: bad8.append(f'Try it without JavaScript: the page calculates {way}, {verdict}, {limit}')
-print(f'open data: {len(S1)} robots, {len(S3)} anchors, both files and 2 plain answers, {len(bad8)} different', *bad8, sep='\n  ')
+if plain != dict(friend='yes', ribs='open', scoop='open', screw='open', stick='open', dart='open') or 'Then no machine is needed' not in t8 or 'No anchor of ours is clearly enough. Whether the scoop, the screw, the stick or our dart would do it, nobody knows.' not in t8: bad8.append(f'Try it without JavaScript: the sum says {plain}')
+print(f'open data: {len(S1)} robots, {len(S3)} anchors, both files and the plain answer of Try it, {len(bad8)} different', *bad8, sep='\n  ')
 ok = ok and not bad8
+# ---- 9. "Where would it be a yes?" on the page Why: the shares, the gravity and the holds of docs/report/where_is_it_a_yes/map.py, and what WHAT_IS_IT_FOR.md counts
+sys.path.insert(0, DOCS + '/report/where_is_it_a_yes')
+import map as MP  # noqa: E402
+line9 = 'const YES = ' + f"{{ share: {json.dumps([int(x) if x == int(x) else x for x in MP.TURN])}, gravity: {{ {', '.join(f'{w}: {g}' for w, g in MP.G.items())} }}, dart: {{ {', '.join(f'{w}: {h[0]}' for w, h in MP.HOLD['our dart'].items())} }} }};"
+bad9 = [] if line9 in open(SITE + '/js/why-page.js', encoding='utf8').read() else [f'js/why-page.js must say: {line9}']
+if '**The count: nine times no, once not needed, twice it cannot be told. In none would our pull clearly have mattered.**' not in read('report/WHAT_IS_IT_FOR.md'): bad9.append('WHAT_IS_IT_FOR.md counts in another way')
+if 'Nine times no. Once it was not needed. Twice nobody can tell.' not in flat(open(SITE + '/why.html', encoding='utf8').read()): bad9.append('why.html does not give the count of the twelve machines')
+if not math.isclose(MP.limit(40, 9.81, 0, 2, True), 40 / 9.81 / MP.TURN[2], rel_tol=1e-6): bad9.append('map.py works in another way')
+print(f'where would it be a yes: {len(bad9)} different', *bad9, sep='\n  ')
+ok = ok and not bad9
 print('all agree' if ok else 'DIFFERENT')
 sys.exit(not ok)

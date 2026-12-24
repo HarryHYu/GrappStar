@@ -1,6 +1,6 @@
 # Pull it there: what does the drill hold where it stopped?
 
-**The back side of the drill test, about 10 more minutes (a guess). Do it in the same garden visit.** We found nobody who has measured this for a small drill. **You need:** the drill, the luggage scale, 1 m of cord that does not stretch, ruler, phone, glasses.
+**The back side of the drill test, about 10 more minutes (a guess). Do it in the same garden visit.** We found nobody who has measured this for a small drill. **You need:** the drill, the luggage scale, 1 m of cord that does not stretch, ruler, phone, glasses. **No luggage scale?** The thin stick of PULL_WITHOUT_A_SCALE, folder docs/build/HAVE_IT. Not built yet? Do the drill test without this page.
 
 ![Cord, drill and scale](pull_there/pull.png)
 
@@ -10,7 +10,7 @@
 4. Pull **level, low and slowly,** about 5 seconds. Film the scale. Write the **highest** number.
 5. **Stop at 3 kg,** or when the drill has moved 2 cm. Write what happened. Then a new spot.
 
-**Time left?** Do the same after the 3 tries with 1 kg. There the drill should sit deeper, and that tells the most.
+**Did it stop before 5 cm at 150 g? Then this is not extra:** do the same after the 3 tries with 1 kg. There the drill should sit deeper, and that tells the most.
 
 | Try | Depth, mm | Highest, kg | What happened | Point whole? |
 |---|---|---|---|---|

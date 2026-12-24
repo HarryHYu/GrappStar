@@ -279,8 +279,8 @@ def test_the_help_page_still_says_what_the_sheets_say():
 
 
 def test_sheet_numbers_on_today_and_the_covers():
-    files = {s["folder"][0]: [f[0] for f in s["files"]] for s in MS.SETS}
-    n = lambda e, w: files[e].index(w) + 1
+    files = {s["folder"][0]: {f[0]: i for i, b, f in MS.number(s["files"])} for s in MS.SETS}
+    n = lambda e, w: files[e][w]
     t = text("docs/build/TODAY.pdf")
     c = {s["folder"][0]: " ".join([s["goal"], s["not_yet"], s.get("more", ""), *s["when"]]) for s in MS.SETS}
     top = {f[0]: f[3] for s in MS.SETS for f in s["files"] if len(f) > 3}
@@ -288,7 +288,7 @@ def test_sheet_numbers_on_today_and_the_covers():
     says = [(t, [f"First read sheet {card}, the safety card, and sign sheet {n('1', 'Sign_this_before_the_drill_test')}.", f"Sheets {n('1', 'Does_one_drill_bite')} and {n('1', 'Pull_it_before_you_take_it_out')}.", f"(sheet {n('1', 'Print_this_first')})", f"sheet {n('1', 'Small_screw_for_a_free_hour')}, is for a free hour",
                  f"sheets {n('1', 'For_a_parent')} and {n('1', 'For_an_adult_letter_to_the_police')}.", "The launcher waits: envelope 3", "Envelope 2 says how it goes on"]),
             (c["1"], [f"Today: sheets 2 to {n('1', 'Photos_of_the_wiper_motor')}.", f"sheets {n('1', 'For_a_parent')} and {n('1', 'For_an_adult_letter_to_the_police')}."]),
-            (c["2"], [f"envelope 1, sheet {n('1', 'Does_one_drill_bite')})", "sheet 2, 3 or 4", f"(sheet {n('2', 'Four_new_drill_ends')})", f"in a tin (sheet {n('2', 'Salt_test_before_the_big_scoop')})", f"(envelope 1, sheet {card})"]),
+            (c["2"], [f"envelope 1, sheet {n('1', 'Does_one_drill_bite')})", "sheet 2, 3 or 4", f"(sheet {n('2', 'Four_new_drill_ends')})", f"Sheet {n('2', 'Salt_test_before_the_big_scoop')}: free evenings only", f"(envelope 3, sheet {n('3', 'Ten_drops_of_the_small_scoop')})", f"(envelope 1, sheet {card})"]),
             (c["3"], [f"only sheet {n('3', 'Start_the_launcher')}", f"sheets {n('3', 'Start_the_launcher')} to {n('3', 'BOOK_1_rules_and_plate_1')} alone", f"sheets {n('3', 'Sand_test_two_mornings')} and {n('3', 'Sand_days_step_by_step')}, with the safety card (envelope 1, sheet {card})"]),
             (c["4"], [f"Sheets {n('4', 'The_four_plates')}, {n('4', 'Build_the_motor_side')} and {n('4', 'Wire_the_launcher')} only when", f"read sheet {bat} first", f"Sheet {emer}, the emergency card", "open envelope 5"]),
             (c["5"], [f"emergency card (envelope 4, sheet {emer})"]),
@@ -340,7 +340,7 @@ def test_no_sheet_twice_and_not_too_many():
             for i in keep:
                 assert (f[1], i) not in seen, (f[1], "page", i + 1, "lies in envelope", seen[(f[1], i)], "and", e)
                 seen[(f[1], i)] = e
-    assert count["1"] <= 12 and count["2"] <= 16 and count["3"] <= 20, count
+    assert count["1"] <= 15 and count["2"] <= 16 and count["3"] <= 27, count      # 27: four of them are the pictures of the supports
 
 
 def test_envelope_1_is_the_first_three_days_and_nothing_else():
@@ -348,7 +348,7 @@ def test_envelope_1_is_the_first_three_days_and_nothing_else():
     for f in ("docs/safety/FOR_A_PARENT.pdf", "docs/safety/SMALL_TESTS_CARD.pdf", "docs/build/TODAY.pdf", "docs/next_version/soil_hardness/NAIL_TEST.pdf"):
         assert len(PdfReader(R(f)).pages) == 1, (f, "must stay one page")
     assert "Never push harder than 1 kg" in PdfReader(R("docs/next_version/drill_bite/BITE_TEST.pdf")).pages[0].extract_text().replace("\n", " "), "the safety line of the drill sheet belongs on page 1"
-    assert len(MS.SETS) == 6 and len(MS.SETS[0]["files"]) <= 10
+    assert len(MS.SETS) == 6 and len(MS.SETS[0]["files"]) <= 12
     days = " ".join(text(f"docs/report/after_the_drill_test/PLAN_{n}.pdf") for n in ("YES", "HALF", "NO"))
     assert days.count("NAIL_TEST") >= 3 and any("NAIL_TEST" in f[1] for f in MS.SETS[1]["files"])
 
@@ -434,9 +434,9 @@ def test_the_folder_is_up_to_date():
     for i, s in enumerate(MS.SETS):
         d = os.path.join(MS.OUT, s["folder"])
         files = s["files"]
-        want = [("", None)] + [(MS.name(j, f, len(files)), f) for j, f in enumerate(files, 1)]
+        want = [("", None)] + MS.names(s)
         have = {os.path.relpath(os.path.join(a, q), d) for a, _, c in os.walk(d) for q in c}
-        assert have == {MS.first(i, len(files))} | {w for w, f in want if f}, say + s["folder"]
+        assert have == {MS.first(i, MS.wide(s))} | {w for w, f in want if f}, say + s["folder"]
         for w, f in want:
             if not f or f[1].endswith(".md"):
                 continue

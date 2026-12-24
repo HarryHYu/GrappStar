@@ -15,8 +15,8 @@
    {
     "name": "After 1 hour",
     "minute": 60,
-    "mm": 30.7,
-    "layer": 110,
+    "mm": 31.0,
+    "layer": 111,
     "layers": 363
    },
    {
@@ -51,15 +51,15 @@
    {
     "name": "After 1 hour",
     "minute": 60,
-    "mm": 10.6,
-    "layer": 38,
+    "mm": 10.8,
+    "layer": 39,
     "layers": 308
    },
    {
     "name": "Half way",
     "minute": 89,
-    "mm": 26.8,
-    "layer": 96,
+    "mm": 27.1,
+    "layer": 97,
     "layers": 308
    },
    {
@@ -197,26 +197,26 @@
  {
   "tag": "6",
   "file": "06_small_dart_plate_hard.3mf",
-  "sha256": "d069fb034feeeea0bea348c1fe0bbf76d7935e539bd13a638edda1a708f2c6d2",
+  "sha256": "ff7ccc62c0daa81a1998d9bf8cb3341f3d10d91060a9b8609ca29003a9f1a104",
   "first_line_min": 5,
   "states": [
    {
     "name": "After 20 minutes",
     "minute": 20,
-    "mm": 2.6,
-    "layer": 13,
+    "mm": 2.4,
+    "layer": 12,
     "layers": 184
    },
    {
     "name": "Half way",
-    "minute": 28,
-    "mm": 5.4,
-    "layer": 27,
+    "minute": 29,
+    "mm": 4.8,
+    "layer": 24,
     "layers": 184
    },
    {
     "name": "At the end",
-    "minute": 55,
+    "minute": 58,
     "mm": 36.8,
     "layer": 184,
     "layers": 184
@@ -307,7 +307,7 @@
   "tag": "10",
   "file": "10_bearing_pieces.3mf",
   "sha256": "4c6c889855a9b796ac9b6f73d540f43bada0ec8cb0aeb233eaed5fa930f1f9ba",
-  "first_line_min": 6,
+  "first_line_min": 5,
   "states": [
    {
     "name": "After 20 minutes",

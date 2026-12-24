@@ -130,19 +130,19 @@ def own_test(kind, text):
             if not (r["hour_kg"] or r["end"]): continue
             if not r["hour_pull"].isdigit() or int(r["hour_pull"]) not in G_.HOUR or r["hour_pull"] in seen_: raise Stop(f"Line {i}: the pulls of the one hour are called 81, 82 and so on, each number once. Nothing was kept.")
             if r["ground"].lower() not in G_.SOILS: raise Stop(f"Line {i}: the ground \"{r['ground']}\" must be one of: {', '.join(G_.SOILS)}. Nothing was kept.")
-            e_ = (r["end"] or "out").lower(); e_ = "stone" if e_ in ("other", "slipped", "broke") else e_
+            e_ = (r["end"] or "out").lower(); e_ = "limit" if e_.replace(" ", "") == "15kg" else e_; e_ = "stone" if e_ in ("other", "slipped", "broke") else e_
             if e_ not in ("out", "limit", "stone"): raise Stop(f"Line {i}: end must be out, limit, broke, stone or other. Nothing was kept.")
             k_ = number(i, r, "hour_kg", .05, 15.75, "kg, the page says stop at 15. Pounds? Divide by 2.2")
             if e_ != "stone" and k_ is None: raise Stop(f"Line {i}: the kilos are empty. No film: end \"stone\" and \"no film\" in the note. Nothing was kept.")
-            seen_.add(r["hour_pull"]); p_.append(dict(soil=r["ground"].lower(), kg=k_, end=e_))
+            seen_.add(r["hour_pull"]); p_.append(dict(soil=r["ground"].lower(), kg=k_, end=e_, why=f"pull {r['hour_pull']}: {(r.get('note') or '').strip() or (r['end'] or '').lower()}"))
         g_ = list(dict.fromkeys(p["soil"] for p in p_)); 
         if len(g_) != 1: raise Stop("The one hour is one ground. There are " + (", ".join(g_) or "no pulls") + " in this table. Nothing was kept.")
         ok_ = [p["kg"] for p in p_ if p["end"] != "stone"]; w_ = G_.hour_words(p_); few = len(ok_) < G_.HOUR_LEAST; t95 = {5: 2.776, 6: 2.571, 7: 2.447, 8: 2.365, 9: 2.306, 10: 2.262, 11: 2.228, 12: 2.201, 13: 2.179, 14: 2.160, 15: 2.145}; import math
         lim_ = G_.HOUR_LIMIT.get(g_[0]); at15 = sum(p["end"] == "limit" for p in p_)
         if not few: ln = [math.log(x) for x in ok_]; mean = st.mean(ln); half = t95[len(ln)] * st.stdev(ln) / len(ln) ** .5; rng = f"typical pull {r1(math.exp(mean))} kg" + (f", at least, because {at15} ended at the 15 kg stop" if at15 else f", true value most likely between {r1(math.exp(mean - half))} and {r1(math.exp(mean + half))} kg")
-        return dict(test="One hour in the garden, the thick stick", sentence=w_, rules=["ONE_HOUR.pdf: \"All over the limit, all under it, or not decided.\""], notes=[f"{len(ok_)} pulls count, {len(p_) - len(ok_)} left out." + ("" if few else f" {rng[0].upper() + rng[1:]}.")], few=few,
+        return dict(test="One hour in the garden, the thick stick", sentence=w_, rules=["ONE_HOUR.pdf: \"All over the limit, all under it, or not decided.\""], notes=[f"{len(ok_)} pulls count, {len(p_) - len(ok_)} left out" + ("" if len(ok_) == len(p_) else " (" + "; ".join(p["why"] for p in p_ if p["end"] == "stone") + ")") + "." + ("" if few else f" {rng[0].upper() + rng[1:]}.")], few=few,
                     later=f"Our two sums for {g_[0]}: {lim_[1]:g} kg and {lim_[2]:g} kg. We did not say which one is right." if lim_ else "We had no sum with a limit for this ground.",
-                    extra=dict(n=f"{len(ok_)} pulls", next="These pulls never count in the twelve rounds. The two garden mornings start with round 1.", may=[f"We pulled one printed stick, 25 mm wide and 8 cm deep, level out of one garden by hand, on one day, in {g_[0]}: {len(ok_)} pulls count, {len(p_) - len(ok_)} left out."] + ([] if few else [f"The pulls lay between {r1(min(ok_))} and {r1(max(ok_))} kg, {rng}.", w_]), maynot="" if not few else "any answer: fewer than five pulls count"))
+                    extra=dict(job="onehour", bad=[p["why"] for p in p_ if p["end"] == "stone"], n=f"{len(ok_)} pulls that count, {len(p_)} were made", next=(f"A second hour in the same ground goes on with slip {max(int(x) for x in seen_) + 1}, by the same rule. " if few else "") + "These pulls stand alone. They never count in the big garden test with its twelve rounds.", may=[f"We pulled one printed stick, 25 mm wide and 8 cm deep, level out of one garden by hand, on one day, in {g_[0]}: {len(ok_)} pulls count, {len(p_) - len(ok_)} left out."] + ([] if few else [f"The pulls lay between {r1(min(ok_))} and {r1(max(ok_))} kg, {rng}.", w_]), maynot="" if not few else "any answer: fewer than five pulls count"))
     page = lambda *x: [f'{"ONE_MOTOR.pdf" if kind == "motor" else "THIN_FOLDER.pdf, page 9"}: "{y}"' for y in x]; said_ = {}; say = lambda n, s, rules, notes: dict(test=n, sentence=s, rules=page(*rules), notes=notes, **said_)
     if kind == "bites":
         def ticks(c):

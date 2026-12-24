@@ -2,7 +2,7 @@
 
 Made by `build.py`: it looks for the quoted words in the paper and stops when they are gone. Line = line of the text file, page = page of the sheet.
 
-902 pages: 36 choices, 331 questions, 84 red pages, 451 answers. 198 fault buttons.
+905 pages: 36 choices, 331 questions, 84 red pages, 454 answers. 201 fault buttons.
 
 All numbers in these papers are CALCULATED or taken from data sheets unless the paper says measured. Nothing here has been tried on a finished machine.
 
@@ -179,6 +179,8 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | The cup or the thread sticks, or runs away (Kitchen table: what happens?) | `st_th` |
 | The sand is wet (Sand day: what happens?) | `ss_w1` |
 | Locked wheels turn when we pull (Sand day: what happens?) | `ss_l1` |
+| Our wheels turned too slowly, or stopped (Sand day: what happens?) | `ss_slow` |
+| When do the locking pins come out? (Sand day: what happens?) | `ss_pin` |
 | The scale is at its stop number (Sand day: what happens?) | `ss_max` |
 | The big cart tips forward (Sand day: what happens?) | `ss_tip` |
 | The scoop only slides on the sand (Sand day: what happens?) | `ss_sl` |
@@ -210,6 +212,7 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | The lid will not go down (The plastic dart tonight: what is wrong?) | `ev_d1` |
 | A round shaft falls out (The plastic dart tonight: what is wrong?) | `ev_r1` |
 | The screw goes no deeper (The small screw: what happens?) | `fs_d1` |
+| The small screw only turns on the spot (The small screw: what happens?) | `fs_sp` |
 | The key does not go over the head of the screw (The small screw: what happens?) | `fs_k` |
 | The key sticks and does not slide off (The small screw: what happens?) | `fs_st` |
 | The line winds round the screw (The small screw: what happens?) | `fs_w` |
@@ -1553,7 +1556,7 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | docs/next_version/which_ground/SAND_DAY.pdf page 1 | Dry since ______ days |
 | `ss_w1n` | Answer: Not today, or in another place | docs/next_version/which_ground/SAND_DAY.pdf page 1 | sand 18 cm deep |
 |  |  | docs/next_version/test_days/SAND_DAY_PLAN.md:14 | Dry sand: no rain for some days. |
-|  |  | docs/next_version/wheel_test/WHEEL_TEST_SHEET.pdf page 2 | Sand: dry / a little damp |
+|  |  | docs/next_version/which_ground/SAND_DAY.pdf page 1 | Dry since ______ days |
 | `ss_l1` | Question: Are all four pins in as far as they go, levers up? | docs/next_version/test_cart/BUILD_SHEET.pdf page 1 | Hold the pin with its lever to the middle and push it in as far as it goes. |
 |  |  | docs/next_version/which_ground/SAND_DAY.pdf page 1 | wheels LOCKED (pins in or tied) |
 | `ss_l1n` | Answer: Pins in, levers up. The whole round again | docs/next_version/test_cart/BUILD_SHEET.pdf page 1 | Turn the lever up. The pin now cannot fall out. |
@@ -1564,6 +1567,9 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `ss_l2n` | Answer: The pin is not all the way in, or it is damaged | docs/next_version/test_cart/README.md:42 | \| Locking pin, pull of 70 N held by **one** wheel \| 8.1 MPa \| 6 \| |
 |  |  | docs/next_version/test_cart/README.md:55 | The rounded sides of pins and axles print a little rough. Scrape them if they do not go in. |
 |  |  | docs/next_version/which_ground/SAND_DAY.pdf page 1 | Another cart: cord to tie them |
+| `ss_slow` | Answer: Write slow beside the number | git:origin/helper/launcher-fix:docs/next_version/test_days/SAND_DAY_PLAN.md:47 | **Turn the wheels a little faster than you pull:** |
+|  |  | docs/next_version/which_ground/SAND_DAY.pdf page 1 | the sticks from 10 to 2 o'clock |
+| `ss_pin` | Answer: Pins in while you dig, always | git:origin/helper/launcher-fix:docs/next_version/test_days/SAND_DAY_PLAN.md:47 | **All pins in while you dig,** also for "free": only then pull them out. |
 | `ss_max` | Answer: Stop. That is a result: write limit | docs/next_version/test_days/SAND_DAY_PLAN.md:45 | **One pull: cart at 15 kg, but 6 kg with turned wheels (the helper is near), scoop at 7 kg,** |
 |  |  | docs/safety/SMALL_TESTS_CARD.md:30 | hard ground **3.5, 5.5, 9 kg**. In sand: 2 kg cart **6 kg**, 5 kg cart **15 kg** |
 |  |  | docs/safety/SMALL_TESTS_CARD.md:7 | Stopping is a result. |
@@ -1704,6 +1710,8 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `fs_dn` | Answer: Learn the push once more, then go on | docs/next_version/set_before/machine/FIRST_HOUR.md:13 | Do it again before each try. **Never press harder to get it in.** |
 | `fs_d2` | Answer: This is what we expect. Measure the depth | docs/next_version/set_before/machine/FIRST_HOUR.md:5 | 0.6 kg goes 2.4 cm deep, 0.9 kg 3.6 cm, 1.5 kg 5.2 cm |
 |  |  | docs/next_version/set_before/machine/FIRST_HOUR.md:21 | **Pull at the depth it reached.** Scale into the line, level, slowly. |
+| `fs_sp` | Answer: That is a result. It counts | docs/next_version/set_before/machine/FIRST_HOUR.md:18 | **Stop when it goes no deeper** in two turns |
+|  |  | docs/next_version/set_before/machine/FIRST_HOUR.md:15 | Every stick is one try, in that order, and stays in the table. |
 | `fs_k` | Answer: Scrape the roof of the slot flat | docs/next_version/set_before/machine/FIRST_HOUR.md:7 | If not, scrape the roof of the slot flat with a knife. |
 |  |  | docs/next_version/set_before/machine/FIRST_HOUR.md:7 | Break the thin stand off the screw, file the point sharp. |
 | `fs_st` | Answer: Write stuck. That is a result | docs/next_version/set_before/machine/FIRST_HOUR.md:20 | **Let go:** pull the key gently toward its open side. Does it slide off by itself? |

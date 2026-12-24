@@ -25,6 +25,7 @@ States: *idea* = text and sums. *Drawn* = the shape exists. *Printable* = a prin
 | Which holes are left in our proofs? | [PROOF_HOLES](proof_holes/PROOF_HOLES.md) | list | nothing |
 | How does the whole garden day run, minute by minute? | [GARDEN_DAY](test_days/GARDEN_DAY.md) | ready | read it the evening before, both (envelope 2) |
 | Do 18 pulls fit into one morning, and what goes wrong? | [SLOW_MOTION](anchor_tests/SLOW_MOTION.md) | played on paper, all guesses | nothing. The repairs are in the sheets |
+| What do I do with my hands in the first round? | [STRIP](anchor_tests/strip/STRIP.pdf), 12 pictures on one page | ready | take it into the garden with GARDEN_DAY |
 | Which drill end bites better? | [DRILL_ENDS_TEST](drill_bite/plate/DRILL_ENDS_TEST.md) | printable, 1.9 h | only after HALF or NO (envelope 2) |
 | What does the drill test decide? | [THREE_DOORS](../report/after_the_drill_test/THREE_DOORS.pdf) and one of three plans | ready | **read after the drill test** (envelope 2) |
 

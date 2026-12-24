@@ -1,0 +1,34 @@
+40 N cool    3.5 min: motor + 13; plate where the cover touches + 0.0 now, + 1.9 at most in the hour after; hole's wall + 20 by 0.47 W of rubbing, 3 mm deeper + 10
+40 N cool   10.0 min: motor + 32; plate where the cover touches + 0.5 now, + 5.3 at most in the hour after; hole's wall + 31 by 0.47 W of rubbing, 3 mm deeper + 20
+40 N middle  3.5 min: motor + 17; plate where the cover touches + 0.0 now, + 4.3 at most in the hour after; hole's wall + 22 by 0.58 W of rubbing, 3 mm deeper + 11
+40 N middle 10.0 min: motor + 43; plate where the cover touches + 2.1 now, +12.1 at most in the hour after; hole's wall + 35 by 0.58 W of rubbing, 3 mm deeper + 23
+40 N warm    3.5 min: motor + 24; plate where the cover touches + 0.4 now, + 9.8 at most in the hour after; hole's wall + 33 by 0.97 W of rubbing, 3 mm deeper + 18
+40 N warm   10.0 min: motor + 62; plate where the cover touches + 8.5 now, +27.9 at most in the hour after; hole's wall + 52 by 0.97 W of rubbing, 3 mm deeper + 35
+50 N cool    3.5 min: motor + 15; plate where the cover touches + 0.0 now, + 2.1 at most in the hour after; hole's wall + 23 by 0.53 W of rubbing, 3 mm deeper + 11
+50 N cool   10.0 min: motor + 37; plate where the cover touches + 0.6 now, + 6.1 at most in the hour after; hole's wall + 36 by 0.53 W of rubbing, 3 mm deeper + 23
+50 N middle  3.5 min: motor + 19; plate where the cover touches + 0.0 now, + 4.9 at most in the hour after; hole's wall + 26 by 0.67 W of rubbing, 3 mm deeper + 13
+50 N middle 10.0 min: motor + 49; plate where the cover touches + 2.4 now, +13.8 at most in the hour after; hole's wall + 40 by 0.67 W of rubbing, 3 mm deeper + 26
+50 N warm    3.5 min: motor + 27; plate where the cover touches + 0.4 now, +11.2 at most in the hour after; hole's wall + 38 by 1.11 W of rubbing, 3 mm deeper + 21
+50 N warm   10.0 min: motor + 71; plate where the cover touches + 9.7 now, +31.8 at most in the hour after; hole's wall + 59 by 1.11 W of rubbing, 3 mm deeper + 40
+motor held 27 K over the air for 4 hours, cool  : plate at the cover +9, its front +5
+motor held 60 K over the air for 4 hours, cool  : plate at the cover +20, its front +12
+motor held 27 K over the air for 4 hours, middle: plate at the cover +14, its front +10
+motor held 60 K over the air for 4 hours, middle: plate at the cover +30, its front +21
+motor held 27 K over the air for 4 hours, warm  : plate at the cover +19, its front +15
+motor held 60 K over the air for 4 hours, warm  : plate at the cover +42, its front +33
+the hole again and again: seconds of pull at 50 N, minutes of rest, 8 times: hottest wall of the last round
+  cool    50 s pull,  1 min rest: +18
+  cool    50 s pull,  3 min rest: +14
+  cool    50 s pull,  5 min rest: +13
+  cool   210 s pull,  5 min rest: +24
+  cool   210 s pull, 10 min rest: +22
+  middle  50 s pull,  1 min rest: +22
+  middle  50 s pull,  3 min rest: +17
+  middle  50 s pull,  5 min rest: +15
+  middle 210 s pull,  5 min rest: +28
+  middle 210 s pull, 10 min rest: +26
+  warm    50 s pull,  1 min rest: +34
+  warm    50 s pull,  3 min rest: +26
+  warm    50 s pull,  5 min rest: +23
+  warm   210 s pull,  5 min rest: +45
+  warm   210 s pull, 10 min rest: +40

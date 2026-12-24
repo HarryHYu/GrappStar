@@ -1,0 +1,15 @@
+litres on a square metre (= mm) -> wet down to, cm; hours to go in once the top is wet
+  sand 10 l:   7 to  31 cm, 0.3 to 0 h   20 l:  13 to  62 cm, 0.7 to 1 h   30 l:  20 to  92 cm, 1.0 to 2 h   40 l:  27 to 123 cm, 1.3 to 2 h
+  loam 10 l:   4 to   8 cm, 0.5 to 1 h   20 l:   8 to  15 cm, 1.0 to 2 h   30 l:  11 to  23 cm, 1.5 to 3 h   40 l:  15 to  31 cm, 2.0 to 4 h
+  clay 10 l:   3 to   4 cm, 2.0 to 10 h   20 l:   5 to   9 cm, 4.0 to 20 h   30 l:   8 to  13 cm, 6.0 to 30 h   40 l:  11 to  18 cm, 8.0 to 40 h
+needed: pieces go 8 cm deep, the soil they push on goes a little deeper, so 15 cm (my choice)
+  sand  15 cm: 5 to 22 l on a square metre
+  loam  15 cm: 20 to 39 l on a square metre
+  clay  15 cm: 34 to 56 l on a square metre
+  pull field 2.0 x 1.6 m with 30 cm more all round: 5.72 square metres, at 30 l: 172 l = 17.2 cans of 10 l
+  drill or small screw, one spot 50 x 50 cm: 0.25 square metres, at 30 l: 8 l = 0.8 cans of 10 l
+  rod or drill, row of ten spots, 2.2 x 0.4 m: 0.88 square metres, at 30 l: 26 l = 2.6 cans of 10 l
+
+dry hard ground, 2 to 5 MPa (project's own estimate) against 1 MPa settled and moist: kg to press a piece straight in, no hammer
+  thick stick 25 mm: only the first 1 cm of the point 1 MPa 15 kg, 2 MPa 31 kg, 5 MPa 77 kg; to 8 cm 1 MPa 50 kg, 2 MPa 100 kg, 5 MPa 250 kg
+  middle stick 18 mm: only the first 1 cm of the point 1 MPa 8 kg, 2 MPa 16 kg, 5 MPa 40 kg; to 8 cm 1 MPa 26 kg, 2 MPa 52 kg, 5 MPa 130 kg

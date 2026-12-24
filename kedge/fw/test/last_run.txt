@@ -375,25 +375,25 @@ ok:   drills stopped by a stone with the tail up and the pods stuck: ends by its
 ok:   release after it: screws out, pods up, released
 
 == v4.6 (dart v37): the pods slipped on their motor at a hard landing (0, 8 or 16 deg, one side or both)
-ok:   slip 0 / 0 deg: 48 anchors and releases in 4 poses and 6 soils, pods down to at least 43 deg (second shot 43), tail 2.3
-ok:   slip 8 / 8 deg: 48 anchors and releases in 4 poses and 6 soils, pods down to at least 43 deg (second shot 37), tail 2.3
-ok:   slip 16 / 16 deg: 48 anchors and releases in 4 poses and 6 soils, pods down to at least 43 deg (second shot 37), tail 2.3
-ok:   slip 16 / 0 deg: 48 anchors and releases in 4 poses and 6 soils, pods down to at least 43 deg (second shot 43), tail 2.3
-ok:   slip 0 / 16 deg: 48 anchors and releases in 4 poses and 6 soils, pods down to at least 43 deg (second shot 43), tail 2.3
-ok:   slip 8 / 16 deg: 48 anchors and releases in 4 poses and 6 soils, pods down to at least 43 deg (second shot 37), tail 2.3
-ok:   slip 0 / 0 deg, folded by hand first: 48 anchors and releases in 4 poses and 6 soils, pods down to at least 43 deg (second shot 43), tail 2.3
-ok:   slip 8 / 8 deg, folded by hand first: 48 anchors and releases in 4 poses and 6 soils, pods down to at least 37 deg (second shot 37), tail 2.3
-ok:   slip 16 / 16 deg, folded by hand first: 48 anchors and releases in 4 poses and 6 soils, pods down to at least 37 deg (second shot 37), tail 2.3
-ok:   slip 16 / 0 deg, folded by hand first: 48 anchors and releases in 4 poses and 6 soils, pods down to at least 43 deg (second shot 43), tail 2.3
-ok:   slip 0 / 16 deg, folded by hand first: 48 anchors and releases in 4 poses and 6 soils, pods down to at least 43 deg (second shot 43), tail 2.3
-ok:   slip 8 / 16 deg, folded by hand first: 48 anchors and releases in 4 poses and 6 soils, pods down to at least 37 deg (second shot 37), tail 2.3
+ok:   slip 0 / 0 deg: 48 anchors and releases in 4 poses and 6 soils, pods down to at least 43 deg (second shot 43), tail 0.0
+ok:   slip 8 / 8 deg: 48 anchors and releases in 4 poses and 6 soils, pods down to at least 43 deg (second shot 37), tail 0.0
+ok:   slip 16 / 16 deg: 48 anchors and releases in 4 poses and 6 soils, pods down to at least 43 deg (second shot 37), tail 0.0
+ok:   slip 16 / 0 deg: 48 anchors and releases in 4 poses and 6 soils, pods down to at least 43 deg (second shot 43), tail 0.0
+ok:   slip 0 / 16 deg: 48 anchors and releases in 4 poses and 6 soils, pods down to at least 43 deg (second shot 43), tail 0.0
+ok:   slip 8 / 16 deg: 48 anchors and releases in 4 poses and 6 soils, pods down to at least 43 deg (second shot 37), tail 0.0
+ok:   slip 0 / 0 deg, folded by hand first: 48 anchors and releases in 4 poses and 6 soils, pods down to at least 43 deg (second shot 43), tail 0.0
+ok:   slip 8 / 8 deg, folded by hand first: 48 anchors and releases in 4 poses and 6 soils, pods down to at least 37 deg (second shot 37), tail 0.0
+ok:   slip 16 / 16 deg, folded by hand first: 48 anchors and releases in 4 poses and 6 soils, pods down to at least 37 deg (second shot 37), tail 0.0
+ok:   slip 16 / 0 deg, folded by hand first: 48 anchors and releases in 4 poses and 6 soils, pods down to at least 43 deg (second shot 43), tail 0.0
+ok:   slip 0 / 16 deg, folded by hand first: 48 anchors and releases in 4 poses and 6 soils, pods down to at least 43 deg (second shot 43), tail 0.0
+ok:   slip 8 / 16 deg, folded by hand first: 48 anchors and releases in 4 poses and 6 soils, pods down to at least 37 deg (second shot 37), tail 0.0
 ok:   release after a 16 deg slip: the motor stops 16 deg behind its old zero and the count says so
 ok:   ...so soil that holds the pods at 24 deg in the next shot is not taken for the down stop
 ok:   both slipped, ! held: the pods come fully up
 ok:   one slipped, ! held: the good pod stops the motor, the other one stays hanging 16 deg (new couplers)
 ok:   a pod roll that failed: folding measures the slip too
-ok:   after a pod roll from 30 deg the pods hold the tail up: not read as a slope, the drills go on until it is down (45 mm in)
-ok:   after a pod roll from 90 deg the pods hold the tail up: not read as a slope, the drills go on until it is down (45 mm in)
+ok:   after a pod roll from 30 deg the pods hold the tail up: not read as a slope, the drills go on until it is down (49 mm in)
+ok:   after a pod roll from 90 deg the pods hold the tail up: not read as a slope, the drills go on until it is down (49 mm in)
 
 == v4.3 (dart v34): righting first, then pods + drills; no foot, no kick
 ok:   fw version kedge-dart-v4.9
@@ -497,7 +497,11 @@ ok:   IDLE > ARMED > FLIGHT > ANCHORING > ANCHORED > RELEASING > IDLE
 
 == v4.9: ANCHORED has to be earned (hard ground)
 ok:   before an anchor: ground null
-ok:   normal soil: in the ground
+ok:   normal soil: in the ground, not pulled yet
+ok:   has not turned while drilling: in
+ok:   turned 18 deg while drilling: not sure
+ok:   arms pushed out by hand before: they are not taken for surely down
+ok:   0.7 s of flat tilt while the dart tips onto its tail: the drills go on, not 'tail down'
 ok:   drills turning free with the tail up: ANCHORED (arms out), but not in
 ok:   tips slide, tail stays down, drills free: not in, warning drills_free (4.8 said a clean ANCHORED)
 ok:   depth limit with the tail down: not sure
@@ -509,4 +513,4 @@ ok:   after a release: ground null again
 longest event: "auto: anchored, but the tail is up (28 deg): drills not all in"
 ok:   every event line fits the sketch's queue (63 characters)
 
-426 checks, ALL PASS
+430 checks, ALL PASS

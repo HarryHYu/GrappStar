@@ -19,6 +19,8 @@ The launcher changed a little while the pictures were being made. i_build_launch
 | flight.jpg | The dart in the air, seen from the front, the line behind it and the launcher on the ground below. The camera flies along, so the field is blurred. The far part of the line is drawn thicker so that you can still see it. |
 | drills.jpg | The dart in the soil from the side, with its leg swung over. |
 | dart_studio.jpg | The dart alone, folded the way it flies. |
+| dart_table.jpg | Every piece of the plastic dart on a workbench, with the tools of one evening. Scene: `src/dart_table.py`. Nothing on the table is a photo. |
+| table_test.jpg, table_test_tall.jpg | The small cart in a tin of salt, a paper cup pulls it. |
 | dart_exploded.jpg | The dart taken apart. The wires are left out. |
 | dart_cut.jpg | The dart cut open along the middle. The orange faces are where the shell is cut; the parts inside are whole. The drill on the near side is left out. The wires follow the paths worked out in the drawing: 47 of the 48; one very short one is missing. |
 | rover_hero.jpg | The loaded launcher on a stand-in rover, on a gentle slope of 8 degrees in low sun. The rover is not our design. |

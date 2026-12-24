@@ -2,7 +2,7 @@
 
 *A visitor? This page is for the student who builds it. Yours is the [front page](../../README.md).*
 
-**Today: open the folder [`docs/student`](../student), in it envelope 1, and read sheet 2, [`TODAY`](TODAY.pdf). All sheets you need lie in that folder. This page is for looking things up.**
+**Today: open [`docs/student`](../student), in it folder `1_NOW_the_first_three_days`, file `02_TODAY` ([the same page](TODAY.pdf)). All sheets you need lie in that folder. This page is for looking things up.**
 
 **Get the files, one line.** On the Mac, in the Terminal (about 280 MB, 2 minutes on a line of 20 Mbit per second):
 
@@ -37,7 +37,7 @@ Wait for the word DONE. The files are then in the folder `GrappStar` in your hom
 | black file 5c | later, with the motor. **Not needed before the first spring** |
 | after motor photos, black file 6 | wait for the photos of the motor |
 
-[`TODAY_2.pdf`](TODAY_2.pdf) starts the launcher: first the key test, then the winch in two prints. **Files of the launcher from before 24 December 2026 (evening) do not fit the steel bearings: throw them away.** What you do before 8 January stands in your plan after the drill test (envelope 2).
+[`TODAY_2.pdf`](TODAY_2.pdf) starts the launcher: first the key test, then the winch in two prints. **Files of the launcher from before 24 December 2026 (evening) do not fit the steel bearings: throw them away.** What you do before 8 January stands in your plan after the drill test (folder `2_AFTER_THE_DRILL_TEST`).
 
 State of 24 December 2026. The big plate of the dart is printed. No machine part has to be bought. The short version of this page, with ticks and pictures for the phone: [GrappStar today](https://claude.ai/artifact/S2bbqVftDPjXAJat3d7cAq).
 
@@ -136,14 +136,14 @@ All the base's guesses: [`base/spec/ASSUMPTIONS.md`](../../base/spec/ASSUMPTIONS
 
 | What | Where |
 |---|---|
-| **Every sheet in the order of use**, six envelopes: open only number 1 | [`docs/student`](../student) |
+| **Every sheet in the order of use**, six folders: open only `1_NOW_the_first_three_days` | [`docs/student`](../student) |
 | Which paper about the next version counts today | [`docs/next_version/README.md`](../next_version/README.md) |
 | Dart: print files, fit test sheet, building steps in pictures, run sheet (the same steps with all the details) | [`kedge/pack_v37`](../../kedge/pack_v37) |
 | Launcher: the clean set of print files and the books | [`base/print_sets`](../../base/print_sets) |
 | Launcher: the same in 24 small files, one folder for each stage; a picture of every file: [`WHAT_IS_IN_EACH_FILE.pdf`](../../base/stages/WHAT_IS_IN_EACH_FILE.pdf) | [`base/stages`](../../base/stages) |
 | Wiring, with every wire's length and a picture of the pads | [`docs/build/ELECTRONICS_BUILD.pdf`](ELECTRONICS_BUILD.pdf); every dart wire at its true length, to cut on: [`KEDGE_round10_wire_cutting_sheet.pdf`](../../kedge/pack_v38/KEDGE_round10_wire_cutting_sheet.pdf) |
 | **Building it step by step in 3D**, dart and launcher, 69 steps, made for the phone next to you on the table | [open it](https://claude.ai/artifact/MuPtm1Wj6R8qgop6avRWrA) |
-| **Three small electronics evenings** without dart and launcher: camera, small board, first solder joints | [`ELECTRONICS_BENCH.pdf`](ELECTRONICS_BENCH.pdf), also in envelope 4 |
+| **Three small electronics evenings** without dart and launcher: camera, small board, first solder joints | [`ELECTRONICS_BENCH.pdf`](ELECTRONICS_BENCH.pdf), also in folder `4_LATER_motor_side`, file `6_Electronics_evenings_when_it_rains` |
 | Practise first: solder joints, meter, wires, on the screen | [open it](https://claude.ai/artifact/9Y5CgCco9NP8KcFaSdmUcc) |
 | **Practise with the real iron, on the board that is already dead:** 8 joints, then the three that go wrong most often. Before the first dart board | [`PRACTICE_JOINTS.pdf`](practice_joints/PRACTICE_JOINTS.pdf), 2 pages |
 | Wire the dart, one wire a page, with a test for each | [open it](https://claude.ai/artifact/FuGN2Fn2k51Vdsd3LozFMX) |

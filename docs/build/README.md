@@ -7,7 +7,7 @@
 | You want | Open |
 |---|---|
 | today's sheet | [TODAY.pdf](TODAY.pdf), later [TODAY_2.pdf](TODAY_2.pdf) |
-| the thin folder: the few pages you really need | [thin](thin/README.md) |
+| the thin folder: the few pages you really need | [thin](thin/README.md). How sheets are named for the student: [ENVELOPE_WORDS](ENVELOPE_WORDS.md) |
 | what you have at home already | [HAVE_IT](HAVE_IT/README.md) |
 | the plastic dart in one evening | [DART_ONE_EVENING.pdf](dart_one_evening/DART_ONE_EVENING.pdf), then [SECOND_EVENING.pdf](dart_one_evening/SECOND_EVENING.pdf). [Played through once](dart_one_evening/REHEARSAL.md) |
 | the black dart | [evening by evening](black_dart_evenings/README.md) |
@@ -20,4 +20,4 @@
 | what must be measured | [MEASURE_LIST.md](MEASURE_LIST.md), the form: [MEASURE_RESULTS.pdf](MEASURE_RESULTS.pdf) |
 | everything in one book, 104 pages | [GrappStar_Build_Guide.pdf](GrappStar_Build_Guide.pdf). Its text is made from `src`, START_HERE, TEST_PLAN, SYSTEM_ELECTRICAL and MEASURE_LIST: change those, not the book |
 
-For whoever answers the student: [what one sentence from the student means](answers/README.md), [when a photo comes](WHEN_A_PHOTO_COMES.md), [when the Jetson says something odd](WHEN_THE_JETSON_SAYS_SOMETHING.md), [the morning page](today_page/README.md), [why the project is so big](REPO_SIZE.md).
+For whoever answers the student: [what one sentence from the student means](answers/README.md), [when a photo comes](WHEN_A_PHOTO_COMES.md), [when the Jetson says something odd](WHEN_THE_JETSON_SAYS_SOMETHING.md), [the page for the Claude on his Jetson](FOR_THE_CLAUDE_ON_THE_JETSON.md), [the morning page](today_page/README.md), [why the project is so big](REPO_SIZE.md).

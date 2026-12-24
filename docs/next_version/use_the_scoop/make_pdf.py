@@ -13,7 +13,7 @@ html = f"""<meta charset=utf-8><style>@page{{size:A4;margin:9mm 12mm}}body{{font
 <h1>Use the scoop: laid by hand, before the crossing</h1>
 <p class=box>For <b>loose dry sand, at least 18 cm deep where the scoop lies</b>, a 2 or 3 kg rover, level ground. <b>Everything is calculated, nobody has done it.</b> Do the sand day first. Scoop: the one of the sand day (file middle_scoop_sharp_PLA, 118 g, 140 g with coins). You carry it, so its weight does not matter.</p>
 <div class=g>{pics}</div>
-<p><b>Before you go:</b> nothing to file, only knock the blobs off both front edges. <b>They should be about as thick as three sheets of paper.</b> Do not make the middle rib thinner. An old scoop with a 0.5 mm edge slides on top in 6 of 10 sands (by one sum).</p><h2>Two people, under 3 minutes if it digs in at once (guessed). One is the adult</h2>
+<p><b>Before you go:</b> nothing to file, only pull threads and blobs off both front edges. <b>They should be about as thick as three sheets of paper.</b> Do not make the middle rib thinner. An old scoop with a 0.5 mm edge slides on top in 6 of 10 sands (by one sum).</p><h2>Two people, under 3 minutes if it digs in at once (guessed). One is the adult</h2>
 <table><tr><th style="width:11%">Clock</th><th>A, at the scoop</th><th>B, at the scale and the rover</th></tr>
 <tr><td>before</td><td>searches the way for glass and wire, marks the soft place</td><td>checks the scale: 2 litres of water show 2.0 kg. Pen mark on the rover's line, 0.8 m from its hook</td></tr>
 <tr><td>0:00</td><td>lays the scoop (1), stands aside</td><td>hooks in 2 m of cord and the scale, crouches</td></tr>
@@ -37,7 +37,7 @@ html = f"""<meta charset=utf-8><style>@page{{size:A4;margin:9mm 12mm}}body{{font
 <table><tr><th style="width:46%">Result</th><th>Then</th></tr>
 <tr><td><b>8 or more of 10</b> reach 2.5 kg, and the second pull moves them less than 5 cm</td><td>next: the whole drill with the 3 kg test cart and the hand winch (its own sheet, its own stop rules)</td></tr>
 <tr><td>It reaches 2.5 kg but slides on in the second pull</td><td>the hand pull proves nothing. Do not trust it before a crossing</td></tr>
-<tr><td>6 or 7 of 10</td><td>look at the edge, file off dents from below, ten more on another day. Count all twenty: 16 must reach it</td></tr>
+<tr><td>6 or 7 of 10</td><td>look at the edge and write down dents, ten more on another day. Count all twenty: 16 must reach it</td></tr>
 <tr><td>5 or fewer</td><td>this scoop is not for your sand</td></tr>
 <tr><td>From hip height it holds 2 kg or more</td><td>good news: our rule "never lift the line" is too strict. Tell us</td></tr></table>
 <p>Smaller scoop (104 g with coins): stop at 2.5 kg too, never over 4 kg. It should reach 2.5 kg in only about 7 of 10.</p>"""

@@ -457,7 +457,7 @@ def test_the_folder_is_up_to_date():
 
 
 # ---- sheets are called by folder and file (or by their place in the zip), never "envelope 4". Papers that still say it, with who repairs them. The list may only get shorter
-STILL = {"docs/build/today_page/today.html": "helper/fix-it", "docs/build/thin/THIN_FOLDER.pdf": "helper/attack-beginner", "docs/build/thin/ONLY_DIAMOND.pdf": "helper/attack-beginner"}
+STILL = {"docs/build/thin/THIN_FOLDER.pdf": "helper/attack-beginner", "docs/build/thin/ONLY_DIAMOND.pdf": "helper/attack-beginner"}
 READS = sorted({f[1] for s in MS.SETS for f in s["files"]} | set(STILL) | {"docs/build/fix_it/fix_it.html", "docs/build/START_HERE.pdf", "docs/build/GrappStar_Build_Guide.pdf", "docs/next_version/faster_print/print_these_next/00_READ_THIS_FIRST.pdf"})
 
 

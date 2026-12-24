@@ -21,7 +21,7 @@ One line per fault: page | width | what is wrong | how sure | say or do it bette
 
 ## Checked and fine
 
-All 24 film elements looked at in detail loaded without error; no broken picture, no console error, no sideways scrolling at either width.
+All 28 films (at each width) loaded without error (loading was checked, not the whole playback); no broken picture, no console error, no sideways scrolling at either width.
 Play the film, Skip to the numbers, Menu, Throw, All 20 parts, All 33 parts, Another landing, the tip direction switch, Forward,
 the two "+" lists, the proof slider and the paper sheets (also by #sheet- link) work. No screen-high empty gap. No spelling mistake found.
 Not checked: sound itself, dragging the 3D models, real phones, Safari.

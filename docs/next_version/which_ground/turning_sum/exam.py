@@ -13,7 +13,7 @@ H = os.path.dirname(os.path.abspath(__file__))
 # soil = kc, kphi (N, m), n, cohesion Pa, friction angle, K m
 TOYOURA = (0, 5e6, 1.7, 0, 38, .03)          # table 2 of A. The unit of kphi is unclear there: 5e6 makes our old sum repeat all three sinking curves of THEIR sum (figure 10), not their measurements
 LAB = {
- "A two wheeled test cart, Toyoura sand, 11.6 / 20.2 / 32.7 cm": dict(link="Sutoh, Yusa, Nagatani, Yoshida: Traveling Performance Evaluation for Planetary Rovers on Weak Soil, figure 8, tables 1 and 2", soil=TOYOURA, load=29.4, runs=[
+ "A two wheeled test cart, Toyoura sand, 11.6 / 20.2 / 32.7 cm": dict(link="Sutoh, Yusa, Nagatani, Yoshida: Traveling Performance Evaluation for Planetary Rovers on Weak Soil, 2010, https://k-nagatani.org/pdf/2010-iSAIRAS-STO-online.pdf, figure 8, tables 1 and 2", soil=TOYOURA, load=29.4, runs=[
     dict(r=.058, b=.1, rib=.005, pull={.20: 2.05, .305: 3.07, .465: 4.1, .61: 5.1, .74: 6.1}), dict(r=.101, b=.1, rib=.009, pull={.17: 5.1, .23: 6.1, .32: 7.1, .50: 8.1, .60: 9.1, .73: 10.06}),
     dict(r=.1635, b=.1, rib=.015, pull={.155: 8.1, .22: 9.1, .32: 10.06})]),
  "B smooth wheel 26 cm, builder's sand": dict(link="arXiv 1901.10667, figures 11 and 12, tables 1 and 2", soil=(-2.05e4, 3.13e6, 1.0, 1500, 34, .015), load=130., runs=[      # K 0.015: the authors' second value; they call the shear box value 0.0006 unrealistic

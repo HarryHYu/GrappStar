@@ -31,9 +31,10 @@ Made by `docs/build/test_same_numbers.py` from its list. **Change nothing here b
 | Drill test, turns by hand at most | **40 turns** | BITE_TEST.md, TODAY.md, TODAY.pdf, DRILL_ENDS_TEST.pdf, PLAN_NO.md, THREE_DOORS.pdf |
 | The same with the motor | **40 seconds** | T1_drill_bite.md, T1_drill_bite.pdf, enter_words.js, enter_app.js, TEST_PLAN.md, KEDGE_round10_run_sheet.pdf |
 | Push the dart can give one drill, tested first | **150 g** | BITE_TEST.md, TODAY.md, DRILL_ENDS_TEST.pdf, PLAN_YES.md |
-| Drills past 2 cm, leg out, rope loose: settled soil | **9 / 21 of 100** | testkit/README.md, README.md, AGAINST.md, KNOW_YOUR_MACHINE.md, HARDNESS.md, HOW_WE_WORKED.md, GrappStar_Report.md, WHAT_THE_TESTS_MUST_ANSWER.md, WHAT_MAKES_A_YES.md |
-| The same in a freshly dug bed | **31 / 71 of 100** | testkit/README.md, README.md, AGAINST.md, HARDNESS.md |
-| The same in damp sand | **86 / 100 of 100** | testkit/README.md, README.md, AGAINST.md |
+| Black dart past 2 cm: moist garden soil, lawns, all the way in (one sentence, the same words) | **10 / 30 / 4 / 11 / 0 / 1 of 100** | README.md, testkit/README.md, AGAINST.md, KNOW_YOUR_MACHINE.md, HARDNESS.md, WHAT_THE_TESTS_MUST_ANSWER.md, WHAT_IS_IT_FOR.md, WHICH_SUM_WINS.md, LEG_OUT_PROGRAM.md |
+| The first two sums alone, settled moist garden soil | **9 / 21 of 100** | WHAT_MAKES_A_YES.md, LEG_OUT_PROGRAM.md, HOW_WE_WORKED.md |
+| Black dart past 2 cm in a freshly dug bed | **31 / 71 of 100** | README.md, testkit/README.md, AGAINST.md, HARDNESS.md |
+| The same in damp sand | **86 / 100 of 100** | README.md, testkit/README.md, AGAINST.md |
 | Flat line of the drill test | **20 degrees** | BITE_TEST.md, T1_drill_bite.md, enter_words.js |
 | Time of the drill test by hand | **20 minutes** | BITE_TEST.md, TODAY.md, START_HERE.md, FOR_A_PARENT.md, testkit/README.md, README.md, index.html, GrappStar_Report.md, KNOW_YOUR_MACHINE.md |
 | Pull on the rope while the dart drills | **200 / 300 g** | T1_drill_bite.md, DART_PULLTEST.md, START_HERE.md, TEST_PLAN.md, enter_words.js |

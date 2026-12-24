@@ -34,7 +34,7 @@ PLA, about **5 h 40 and 205 g**. More than a quarter off? Stop, send a photo.
 
 ![The motor lies in the card](today/motor_in_card.jpg)
 
-File: `02_white_card.3mf` in the same zip. White PLA, 1 hour. More: sheet 5.
+File: `03_white_card.3mf` in the same zip. White PLA, 1 hour. More: sheet 5.
 
 1. Unplug the wiper motor. Steel cover off, keep its screws. Wipe the grease off the top edge and off the white wheel.
 2. Lay the motor in the card, open side up. The four big corner holes stay free.

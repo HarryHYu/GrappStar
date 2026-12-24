@@ -29,6 +29,7 @@ def words():
     m = 5 * round(r["time_h"] * 12)
     t, g = f"{m // 60} h {m % 60:02d}", f"{r['grams']:.0f} g"
     count = "zero one two three four five six seven eight nine ten eleven twelve".split()[r["parts"]]
+    zipped = {p["source"]: p["file"] for p in json.load(open(os.path.join(ROOT, "docs/next_version/faster_print/print_these_next/list.json"), encoding="utf-8"))["plates"]}          # the numbers in the zip move, so the names are read
     nx = json.load(open(os.path.join(ROOT, "docs/next_version/faster_print/print_these_next/list.json"), encoding="utf-8"))["plates"][0]          # the garden plate as the real program slices it
     assert nx["source"] == GARDEN, nx
     if hashlib.sha256(open(os.path.join(ROOT, GARDEN), "rb").read()).hexdigest() != nx["source_sha256"]:          # the plate is newer than the list: the slicer of its own team counts until print_these_next.py make has run
@@ -49,13 +50,13 @@ def words():
                 "Point on the ground, drill leaning about 45 degrees. Push a little (150 g on the kitchen scale) and turn slowly, up to 40 turns (two dents on the thick end: turn right, one: left). Film it, ruler beside it. **Past 2 cm and still going: yes.** Never push harder than 1 kg.",
                 "The table is on sheet 4, `BITE_TEST`. Start with ordinary ground, 150 g."]),
               ("Print the garden plate", ("garden_pieces.png", "The nine pieces for the garden test"),
-               ["File: `01_garden_pieces.3mf` in `docs/next_version/faster_print/Print_these_next.zip`, nine pieces (sheet 7). **Open as project**, change nothing, slice, print.",
+               [f"File: `{zipped[GARDEN]}` in `docs/next_version/faster_print/Print_these_next.zip`, nine pieces (sheet 7). **Open as project**, change nothing, slice, print.",
                 f"PLA, about **{gt} and {gg}**. More than a quarter off? Stop, send a photo."]),
               ("While it prints: one photo, five things, one ruler", ("five_things.svg", "Five things and a ruler on white paper"),
                [["White paper on the table. Lay on it: the steel ring bearing, two screws, two brass inserts, the small computer board, the motor driver.",
                  "Put a ruler beside them.", "Phone straight above, 40 cm high. One photo. You measure nothing."]]),
               ("After the plate: white card, four motor photos", ("motor_in_card.jpg", "The motor lies in the card"),
-               ["File: `02_white_card.3mf` in the same zip. White PLA, 1 hour. More: sheet 5.", ["Unplug the wiper motor. Steel cover off, keep its screws. Wipe the grease off the top edge and off the white wheel.",
+               [f"File: `{zipped[CARD]}` in the same zip. White PLA, 1 hour. More: sheet 5.", ["Unplug the wiper motor. Steel cover off, keep its screws. Wipe the grease off the top edge and off the white wheel.",
                  "Lay the motor in the card, open side up. The four big corner holes stay free.",
                  "Photos from 40 cm, no flash, the whole card in the picture: from above, from the left, from the front. Do not move anything in between.",
                  "Then steel cover and screws in the card, the fourth photo, from above. If the white wheel lifts out easily, a fifth: the wheel upside down in the card."]])],

@@ -13,7 +13,7 @@
 | Print next | Do NOT print |
 |---|---|
 | **four drill ends:** `DRILL_ENDS_1_with_knob_PLA.3mf`, 1.9 h, 58 g. Today's end, the thin core, the two cutting lips, the wire. Two sums say the thin core gets in better | **the strong black dart parts:** they have today's drill |
-| road B, only if you can get to dry sand: **first the salt test** (sheet 9), its pieces are in 03_wheels_and_scoops, 3.4 h. The small scoop digs in? Then the big scoop, one piece, `middle_scoop_PLA.3mf` (folder one_scoop), 4.4 h, 119 g | **launcher plates 2 to 7:** the next anchor may need another launcher. On free nights the key test (50 minutes) and plate 1 (the winch) at most |
+| road B, only if you can get to dry sand: **first the salt test** (sheet 9), its pieces are in wheels_and_scoops, 3.4 h. The small scoop digs in? Then the big scoop, one piece, `middle_scoop_PLA.3mf` (folder one_scoop), 4.4 h, 119 g | **launcher plates 2 to 7:** the next anchor may need another launcher. On free nights the key test (50 minutes) and plate 1 (the winch) at most |
 
 **The story.** Conrad: "In a dug bed it went in __ of __ times, in ordinary ground __ of __. We measured why: the ground pushes back with __ kilos on a thin rod. We drew a new end: __ of __." Diamond: "Our drill only went into soft soil. We measured why, and tested a new end." **Tell it also if the new end is not better.** "Changed" only if the new one is in the picture.
 

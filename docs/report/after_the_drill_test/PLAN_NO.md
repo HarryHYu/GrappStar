@@ -11,7 +11,7 @@
 | Print next | Do NOT print |
 |---|---|
 | **four drill ends:** `DRILL_ENDS_1_with_knob_PLA.3mf`, 1.9 h, one hour to test | **the strong black dart parts** |
-| only if you can get to dry sand: **first the salt test** (sheet 9), its pieces are in 03_wheels_and_scoops, 3.4 h. The small scoop digs in? Then the big scoop, one piece, `middle_scoop_PLA.3mf` (folder one_scoop), 4.4 h, 119 g | **all launcher plates:** a scoop needs its rope low, ours leaves at 55 cm |
+| only if you can get to dry sand: **first the salt test** (sheet 9), its pieces are in wheels_and_scoops, 3.4 h. The small scoop digs in? Then the big scoop, one piece, `middle_scoop_PLA.3mf` (folder one_scoop), 4.4 h, 119 g | **all launcher plates:** a scoop needs its rope low, ours leaves at 55 cm |
 
 **Is an honest story still strong? We think yes, with three things in it.** 1. A guess written down first, and a test that could prove it wrong. 2. The reason, measured: the rod says __ kg, the dart has 0.16 kg for each drill. 3. **The strongest real test: the garden pull test, 58 pulls, six shapes, mixed order, prediction beside the result.** 38 of them come on the two garden mornings, the other 20 only with hours left over. It needs no dart, no motor and no police answer. Say aloud: no mission, no shot, the dart does not hold. Hiding that is what would make it weak.
 

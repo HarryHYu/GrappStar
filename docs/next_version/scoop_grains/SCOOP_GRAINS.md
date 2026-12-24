@@ -94,7 +94,7 @@ The idea was: kitchen scale under a tin of dry sand, press the scoop's nose stra
 
 **One look costs nothing, though.** Set the scoop on its nose and line end on loose dry sand, hold it upright without pressing, and measure how deep the nose sinks by its own weight. My guess before anybody tried: **15 to 25 mm.** If it stays under 5 mm, the sand pushes back much more than we think.
 
-**And hold it until the cord is tight.** On hard ground its balance point lies about 8 mm behind the nose, so by itself it falls over backwards (calculated from the drawing). Loose sand may hold it, I am not sure.
+**It does not stay standing when you let go:** it leans back, with the coins even in loose sand. What to do: [FALL_BACK](FALL_BACK.md).
 
 ## What decides now
 

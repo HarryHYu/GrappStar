@@ -43,7 +43,7 @@
 
 Two questions hide in this one, and the sums mostly fight about the first:
 
-- **How deep?** One drill in the hand, all the way in at 150 g: in 24 of 100 gardens by sum A, 40 by sum B. (The dart itself has only about 50 g on each drill. In settled, moist garden soil the black dart gets past 2 cm in roughly 10 to 30 of 100 places by three sums, in lawns in 4 to 11, in dry ground hardly ever, and all the way in in 0 or 1. Nothing is tested.) **Stops before 2 cm: the 38 N are out for this garden.**
+- **How deep?** One drill in the hand, all the way in at 150 g: in 24 of 100 gardens by sum A, 40 by sum B. (The dart itself has only about 25 g today, about 50 g at best, with its leg out in front, on each drill. In settled, moist garden soil the black dart gets past 2 cm in roughly 10 to 30 of 100 places by three sums, in lawns in 4 to 11, in dry ground hardly ever, and all the way in in 0 or 1. Nothing is tested.) **Stops before 2 cm: the 38 N are out for this garden.**
 - **How much does it hold there?** The dart should hold 2 to 6 times what one drill holds at 5 cm. **One drill under 0.3 kg: the dart stays under 20 N, so 38 is out. Over 1 kg: the dart reaches about 20 N or more, so 38 is still in the race.** Between: open.
 - **The gap:** at 150 g the drill will probably stop too early. Then nobody tests the hold at 5 cm at all. The pulls after 1 kg of push would do it, there the drill gets all the way in in 84 (A) or 98 (B) of 100. But the sheet asks for them only under "Time left?".
 - **Smallest change,** `docs/next_version/drill_bite/PULL_IT_THERE.md`: "**Time left?** Do the same" becomes "**Did it stop before 5 cm at 150 g? Then this is not extra:** do the same".

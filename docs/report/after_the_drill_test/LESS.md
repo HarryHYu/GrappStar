@@ -29,7 +29,7 @@
 |---|---|
 | In how many tries it went in, at which push, in which ground, how many mm | "The anchor works", "the dart drills in" |
 | If the WRONG way went as deep. That shows if the thread did it, or your hand | How much the dart holds. The pull numbers are for one drill, by hand |
-| What push the dart has at the start, by our sum: about 50 g on each drill, not 150 | "In soil". A bucket of loose soil is not a lawn |
+| What push the dart has at the start, on each drill: about 25 g today, about 50 g at best, with its leg out in front (calculated). Not 150 | "In soil". A bucket of loose soil is not a lawn |
 
 **How sure** (calculated: so often it may really go in at that place)
 

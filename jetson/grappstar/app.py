@@ -8,6 +8,7 @@ Nothing here blocks or crashes when a device is missing: links retry in the back
 from __future__ import annotations
 
 import json
+import logging
 import os
 import threading
 import time
@@ -19,11 +20,16 @@ from .comms.base import BaseClient, BaseDisconnected, BaseError, BaseTimeout, ba
 from .comms.shot_lock import ShotLock
 from .comms.dart import Dart, DartError, DartPoller
 from .jlog import JLog
-from .mission import STEPS, UNSEEN_TEXT, Mission, MissionConfig, arms_down, dart_seated, fold_unsure, folded, placement, look_first, base_err_text, tip_cap_n
+from .mission import MOTOR_STEPS, PHONE_GONE, STEPS, UNSEEN_TEXT, Mission, MissionConfig, arms_down, dart_seated, fold_unsure, folded, placement, look_first, base_err_text, tip_cap_n
 from .rover import OperatorRover, RoverDrive
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 JETSON_DIR = os.path.dirname(HERE)
+log = logging.getLogger("grappstar.app")
+GONE_S = 2.5            # s without a word from the page of the operator: it is gone (the page asks about 3 times a second)
+AFTER_STOP_S = 10.0     # s after a STOP in which a dart that works again is stopped again: a start command came late or twice
+GONE_TEXT = ("the phone that pressed the last button was gone (locked, no WiFi or battery), so all motors were stopped. The gearbox holds the line. "
+             "Look at the machine first")
 
 
 @dataclass
@@ -89,6 +95,10 @@ class App:
         self.cams: Dict[str, Any] = {}
         self.cam_model = None
         self.terrain_model = None
+        self.stop_t = self.moved_t = self._gone_t = 0.0
+        self.pages: Dict[str, tuple] = {}   # page id: (when it asked last, somebody sees it)
+        self.operator: Optional[str] = None  # the page that pressed the last button that moves something
+        self._watch_end = threading.Event()
 
     @property
     def bal(self) -> Ballistics:
@@ -112,6 +122,7 @@ class App:
         self.base.on_line = self._base_line
         self.base.start()
         self.dart_poller = DartPoller(self.dart).start()
+        self.watch_start()
         self._load_dart_lens()
         self.base_status: dict = {}
         threading.Thread(target=self._poll_base_status, name="base-status", daemon=True).start()
@@ -190,6 +201,7 @@ class App:
                                     buffer_s=2, quality=False, max_fps=c.rover_fps)
 
     def stop(self) -> None:
+        self.watch_stop()
         if self.mission:
             self.mission.abort("app stop")
             if self.mission.thread:
@@ -302,6 +314,7 @@ class App:
                        "tip_pull_n": self.cfg.mission.tip_pull_n,
                        "pull_max_n": min(self.cfg.mission.tow_limit_n, tip_cap_n(self.cfg.mission)),
                        "expected_m": round(self._expected_m(), 2), "springs": self.bal.springs, "drag_in": bool(self.cfg.mission.drag_in),
+                       "phone_gone": self.cfg.mission.phone_gone,
                        "cam_uncalibrated": bool(getattr(self.cam_model, "uncalibrated", True))},
         }
 
@@ -407,11 +420,23 @@ class App:
         ok = self.mission.answer(prompt_id, choice, text=text)
         return {"ok": ok, "msg": "ok" if ok else "that prompt is no longer open"}
 
+    def _halt(self) -> tuple:
+        """Stop both motors at the same time: a launcher that answers late must not hold up the dart's stop, nor the other way round."""
+        d = []
+        t = threading.Thread(target=lambda: d.append(self.dart.safe_stop(fast=True)), daemon=True)
+        t.start()
+        ok_b = self.base.safe_stop()
+        t.join(1.0)
+        return ok_b, bool(d and d[0])
+
     def act_stop(self) -> dict:
+        self.stop_t = time.time()
+        crossed = self.mission.cancel_now() if self.mission else False
+        ok_b, ok_d = self._halt()
         if self.mission:
             self.mission.abort("operator STOP")
-        ok_b = self.base.safe_stop()           # base first: it is the dangerous one, and it answers fast
-        ok_d = self.dart.safe_stop(fast=True)
+        if crossed:                            # a motion command was on its way: it may have come after the stop
+            ok_b = self.base.safe_stop()
         log = self.mlog or self.syslog
         log.warn(f"STOP: base {'ok' if ok_b else 'NO REPLY'}, dart {'ok' if ok_d else 'NO REPLY'}")
         msg = "Launcher stopped" if ok_b else "STOP NOT CONFIRMED by the launcher (NO REPLY): sending it again. Pull the yellow plug by its string"
@@ -419,15 +444,91 @@ class App:
         return {"ok": ok_b, "base": ok_b, "dart": ok_d, "msg": msg}
 
     def act_estop(self) -> dict:
-        if self.mission:
-            self.mission.abort("operator ESTOP", base_stop=False)   # the mission must not stop after the estop
-        try:
-            self.base.estop(timeout=0.5)       # base first, never delayed by a slow dart link
-            r = {"ok": True, "msg": "ESTOP: wiper off"}
-        except Exception as e:
-            r = {"ok": False, "msg": f"ESTOP not acknowledged: {e}"}
+        self.stop_t = time.time()
+        crossed = self.mission.cancel_now(base_stop=False) if self.mission else False      # the mission must not stop after the estop
         threading.Thread(target=self.dart.safe_stop, kwargs={"fast": True}, daemon=True).start()
-        return r
+
+        def send() -> dict:
+            try:
+                self.base.estop(timeout=0.5)       # never delayed by a slow dart link
+                return {"ok": True, "msg": "ESTOP: wiper off"}
+            except Exception as e:
+                return {"ok": False, "msg": f"ESTOP not acknowledged: {e}"}
+        r = send()
+        if self.mission:
+            self.mission.abort("operator ESTOP", base_stop=False)
+        return send() if crossed else r         # crossed: a motion command was on its way, once more after it
+
+    # ------------------------------------------------ the watch: what must happen without anybody pressing
+    def page_seen(self, page: str, there: bool = True) -> None:
+        """A page asked for the status. there=False: it says itself that nobody sees it (phone locked, another tab in front)."""
+        self.pages[page] = (time.monotonic(), there)
+        if len(self.pages) > 200:
+            for k in sorted(self.pages, key=lambda k: self.pages[k][0])[:100]:
+                self.pages.pop(k, None)
+
+    def operator_gone(self) -> bool:
+        """The page that pressed the last button that moves something is silent or hidden. Other open pages do not count: nobody may sit there."""
+        if self.operator is None:
+            return False
+        t, there = self.pages.get(self.operator, (0.0, False))
+        return not there or time.monotonic() - t > GONE_S
+
+    def watch_start(self) -> None:
+        threading.Thread(target=self._watch, name="watch", daemon=True).start()
+
+    def watch_stop(self) -> None:
+        self._watch_end.set()
+
+    def _watch(self) -> None:
+        again_t = 0.0
+        new_b = new_d = True                    # this program has just started
+        while not self._watch_end.wait(0.05):
+            try:
+                tel, d, m = self.base.tel or {}, self.dart.last or {}, self.mission
+                run = bool(m and m.running())
+                b_moves = tel.get("state") not in (None, "IDLE", "READY", "HOLD", "FAULT", "JOG") and time.time() - self.base.tel_t < 1.0
+                d_moves = d.get("phase") in ("ANCHORING", "RELEASING") and time.time() - self.dart.last_t < 1.0
+                # 1. a program that has just started has not started any motor: the one before died in the middle, maybe with a STOP in its hands
+                if tel and new_b:
+                    new_b = False
+                    if b_moves and not run and not self.moved_t:
+                        self.syslog.warn("the launcher was moving when this program started: stopped")
+                        self.base.safe_stop()
+                if d and new_d:
+                    new_d = False
+                    if d_moves and not run:
+                        self.syslog.warn("the dart was working when this program started: stopped")
+                        self.dart.safe_stop(fast=True)
+                # 2. a command that reached the dart after the STOP (late or twice): stop it again
+                if (d_moves and time.time() - self.stop_t < AFTER_STOP_S and self.dart.last_t > self.stop_t + 0.05
+                        and (not run or m.cancel.is_set()) and not self.dart.stop_owed):
+                    self.dart.safe_stop(fast=True)
+                # ... and while a start command is still on its way to the dart: one stop could overtake it, so again and again until it is over
+                if run and m.cancel.is_set() and m.dart_crossed and time.monotonic() - again_t > 0.2:
+                    again_t = time.monotonic()
+                    threading.Thread(target=self.dart.safe_stop, kwargs={"fast": True}, daemon=True).start()
+                # 3. the phone is gone
+                self._phone_gone(m if run else None, b_moves and tel.get("phase") != "RESETTING", d_moves)
+            except Exception:
+                log.exception("watch")
+
+    def _phone_gone(self, m: Optional[Mission], b_moves: bool, d_moves: bool) -> None:
+        if self.cfg.mission.phone_gone != "stop" or not self.operator_gone():
+            return
+        busy = bool(m and m.step in MOTOR_STEPS and m.prompt is None and not m.away and not m.cancel.is_set()
+                    and (self.base.tel or {}).get("phase") != "RESETTING")      # the run back to rest ends by itself in a safe state
+        if not (busy or b_moves or d_moves) or time.monotonic() - self._gone_t < 0.5:
+            return
+        self._gone_t = time.monotonic()
+        if m:
+            m.pause(GONE_TEXT)
+        (self.mlog or self.syslog).warn(GONE_TEXT)
+        self._halt()
+        if m:                                   # a motion command that was on its way
+            with m.fire_lock:
+                pass
+            self.base.safe_stop()
 
     def act_abort(self) -> dict:
         return self.act_stop()
@@ -442,6 +543,7 @@ class App:
         """Cock (base cock): about a minute of small moves, then COCKED and READY. The spring stays drawn until a shot."""
         if self._busy():
             return {"ok": False, "msg": "mission running"}
+        self.moved_t = time.time()
         self.base.cock()
         return {"ok": True, "msg": "cocking: about a minute of small moves, then READY. Treat it as loaded from now on"}
 
@@ -449,6 +551,7 @@ class App:
         """Reel the dart home into the carriage (base retrieve; needs the launcher at rest)."""
         if self._busy():
             return {"ok": False, "msg": "mission running"}
+        self.moved_t = time.time()
         c = self.cfg.mission
         max_n = min(c.retrieve_limit_n, tip_cap_n(c))
         if self._arms_maybe_out():
@@ -479,6 +582,7 @@ class App:
                or bool(m and (m.dart_anchored or m.shot.get("arms_out"))))
         if int(dir) < 0 and out and not folded(d) and not arms_down(d):         # a jog pulls with up to 10 N
             return {"ok": False, "msg": "the dart's arms may stand half way: a pull could break their motor. Use Recover dart"}
+        self.moved_t = time.time()
         self.base.jog(int(dir), min(int(ms), 1500))
         return {"ok": True, "msg": "jog"}
 
@@ -501,6 +605,11 @@ class App:
         if key == "drag_in":                # allowed at any time: switching it off ends a running wind-in
             self.cfg.mission.drag_in = val in (True, 1, "1", "true", "on")
             return {"ok": True, "msg": f"gentle wind-in while drilling: {'on' if self.cfg.mission.drag_in else 'off'}"}
+        if key == "phone_gone":
+            if val not in PHONE_GONE:
+                return {"ok": False, "msg": "phone_gone: stop or go_on"}
+            self.cfg.mission.phone_gone = val
+            return {"ok": True, "msg": f"phone goes away: {PHONE_GONE[val][0]}"}
         if key not in limits:
             return {"ok": False, "msg": f"unknown setting {key} (base settings: use the CLI)"}
         if self._busy() and key not in ("tow_limit_n", "tip_pull_n"):

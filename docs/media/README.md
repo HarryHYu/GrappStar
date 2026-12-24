@@ -20,6 +20,8 @@ The launcher changed a little while the pictures were being made. i_build_launch
 | drills.jpg | The dart in the soil from the side, with its leg swung over. |
 | dart_studio.jpg | The dart alone, folded the way it flies. |
 | dart_table.jpg | Every piece of the plastic dart on a workbench, with the tools of one evening. Scene: `src/dart_table.py`. Nothing on the table is a photo. |
+| ribs.jpg, ribs_tall.jpg | Why wheels get ribs: left a smooth wheel that has dug itself in, right the same wheel with the ring of ribs. Wheel, axle and ring are the print files; hole, heap and track are drawn as we imagine them. **Not tested.** Scene: `src/ribs.py`. |
+| garden_pull.jpg | A garden pull: stick, cord, scale. Drawn, the scale's display is blank on purpose. |
 | table_test.jpg, table_test_tall.jpg | The small cart in a tin of salt, a paper cup pulls it. |
 | dart_exploded.jpg | The dart taken apart. The wires are left out. |
 | dart_cut.jpg | The dart cut open along the middle. The orange faces are where the shell is cut; the parts inside are whole. The drill on the near side is left out. The wires follow the paths worked out in the drawing: 47 of the 48; one very short one is missing. |

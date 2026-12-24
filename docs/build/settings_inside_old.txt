@@ -32,5 +32,4 @@ kedge/pack_v37/1_dart_fit_test_soft_pieces_TPU.3mf
 kedge/pack_v37/2_dart_drills_PLA.3mf
 kedge/pack_v37/3_dart_soft_parts_TPU.3mf
 kedge/pack_v37/3_dart_test_build_PLA.3mf
-kedge/pack_v37/4_dart_real_black_parts_PPA-CF.3mf
 kedge/pack_v37/5_dart_real_covers_PETG.3mf

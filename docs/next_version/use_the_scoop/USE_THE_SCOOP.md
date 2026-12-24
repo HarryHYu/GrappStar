@@ -42,7 +42,7 @@ This is not a new machine. It is a way to use the scoop of the [sand day](../whi
 
 ## Before you go
 
-**Print:** first `small_scoop_sharp_PLA.3mf` (42 minutes) and its [ten drops](../which_way/DOES_IT_DIG_IN.pdf). 8 of 10 bite: then `middle_scoop_sharp_PLA.3mf` (4.4 hours), both in the folder [scoop_edge](../scoop_edge/EDGE.md). **Nothing to file,** only knock off the blobs. The front edge should be about as thick as three sheets of paper. Do not make the middle rib thinner: it carries the nose. By our strictest sum the old 0.5 mm edge slides on top in 62 of 100 sands, the new one of 0.32 mm in 3.
+**Print:** first `small_scoop_sharp_PLA.3mf` (42 minutes) and its [ten drops](../which_way/DOES_IT_DIG_IN.pdf). 8 of 10 bite: then `middle_scoop_sharp_PLA.3mf` (4.4 hours), both in the folder [scoop_edge](../scoop_edge/EDGE.md). **Nothing to file,** only pull off threads and blobs. The front edge should be about as thick as three sheets of paper. Do not make the middle rib thinner: it carries the nose. By our strictest sum the old 0.5 mm edge slides on top in 62 of 100 sands, the new one of 0.32 mm in 3.
 
 ## What could be wrong
 

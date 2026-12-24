@@ -10,8 +10,8 @@
 
 <img src="img/plate.png" width="215" align="right" style="float:right;margin:0 0 4pt 8pt" alt="The plate">
 
-- **First: 01a_garden_first_three.3mf** (thick stick, long screw, middle stick), about **2.9 hours, 110 g**. It is all you need for both garden mornings. **Print it twice:** without spares one crack ends the day.
-- **Later: 01b_garden_other_six.3mf**, about **2.9 hours, 95 g**. All in one instead: GARDEN_PULL_TEST_plate_PLA.3mf (picture), it should say about **{{HSOLID}} hours and {{GSOLID}} g**.
+- **First: 01a_garden_first_three.3mf** (thick stick, long screw, middle stick), about **2 h 52, 110 g**. It is all you need for both garden mornings. **Print it twice:** without spares one crack ends the day.
+- **Later: 01b_garden_other_six.3mf**, about **2 h 58, 95 g**. All in one instead: GARDEN_PULL_TEST_plate_PLA.3mf (picture), it should say about **{{HSOLID}} hours and {{GSOLID}} g**.
 - **Every setting is inside.** Drag the file into Bambu Studio, choose **Open as project**, change nothing, turn nothing.
 - Inside are: plain PLA, 0.4 nozzle, layers **0.28 mm**, **4 walls**, 100 % full, **brim 5 mm**, **no supports**, textured plate (another plate? choose yours).
 - Faster, but weaker: **15 % grid** for all nine pieces, that is **{{HOURS}} hours and {{GRAMS}} g**. The stop numbers stay the same. Never mix the two in one test.
@@ -61,11 +61,11 @@ Luggage scale (none: PULL_WITHOUT_A_SCALE), two phones (one films, one ticks), p
 
 ## 5. In which order, and how many
 
-- **One round = every piece of that list once**, all in the same corner of the garden, in an order drawn by lot, so drying soil or tired arms help no piece. Rounds 1 to 12 with a die: 1 = thick, long, middle; 2 = thick, middle, long; 3 = long, thick, middle; 4 = long, middle, thick; 5 = middle, thick, long; 6 = middle, long, thick. Later rounds: names on slips, from a cup. Always **fresh ground**, 40 cm from any hole and footprint.
+- **One round = every piece of that list once**, all in the same corner of the garden, in the order printed on the page of the day (GARDEN_DAY): each of the six orders once a morning, so drying soil or tired arms help no piece. Rounds 41 to 48 begin again with the order of round 1. Later rounds, other pieces: names on slips, from a cup. Always **fresh ground**, 40 cm from any hole and footprint.
 - **Rounds 1 to 12: thick stick, long screw, middle stick.** 36 pulls on two mornings: rounds 1 to 6 on day one, 7 to 12 on day two, about 1.5 hours of pulling each (a guess: 4 to 5 minutes a pull). **Never split a round.** Summer: done by 10. Step by step: GARDEN_DAY.pdf. Question: does the thread count, or only the core?
 - **In the last two rounds (11 and 12) one pull more, "stick in screw hole":** turn the long screw into fresh ground and out again, press the thick stick into that hole, pull.
 - Rounds 13 to 15, if you want them: thick stick and long screw **straight up**, cord through the hole in the head. We expect the screw a little ahead, not surely. A **second form, "straight up" at the top**.
-- **After round 12 the program works out the 97 % range of both ratios.** Yes, no or between: finished. **Not decided and under half way = stop, answer: no clear difference in this ground. From half way on: rounds 41 to 48, thick stick, long screw, middle stick,** 24 pulls on a third morning. The phone page says which. Fresh ground beside the first patch, order from the die, the same reader without the form. After round 48 nobody pulls another one.
+- **After round 12 the program works out the 97 % range of both ratios.** Yes, no or between: finished. **Not decided and under half way = stop, answer: no clear difference in this ground. From half way on: rounds 41 to 48, thick stick, long screw, middle stick,** 24 pulls on a third morning. The phone page says which. Fresh ground beside the first patch, the printed order, the same reader without the form. After round 48 nobody pulls another one.
 - **Hours left? Rounds 16 to 25: long screw, wide screw, thin stick, dart's drill.** 40 pulls. Question: does the long screw hold more than the wide one? Same front, but 8 cm deep against 5.5. **Stop thin stick and drill both at 5 kg**, else the drill can only lose. Only two hours? Rounds 16 to 20, 20 pulls. Decide that before you start.
 - **Have a steel tent peg or a big nail at home (4 to 8 mm thick)?** Hammer it in 8 cm deep, upright, once in each of rounds 16 to 20. Cord right at the ground, **stop at 6 kg**, more can bend it. **Later, rounds 26 to 30 or more:** plate and ploughs, best in sand.
 - Stone, or a piece broke: the **whole round** again, new number. Keep both, the film reader decides.

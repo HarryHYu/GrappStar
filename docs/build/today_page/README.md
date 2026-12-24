@@ -65,3 +65,15 @@ Repaired on the way: "stop at 5 cm without cable plans" stood behind a tap; the 
 - "I did a job. Tell the page": a list of all open jobs, today's first. Five of five fresh readers had found no way to report a sand morning after 8 o'clock; two of two did afterwards. See the README of `fix_it`.
 - Before 15 January there is no second sand morning without the scoop: the ribs come after the hand-in.
 
+### The day of a NO (24 December, later)
+
+`facts.NO`: three lines and a button, alone on the page, before the question for the time. Tired fresh readers (language programs, no people) opened the page the day after. **Round 1, card behind the time question: 1 of 3 saw it, after about 4 minutes; the other two did not know what happens now. Round 2, card first: 3 of 3 said after 64 to 79 seconds "the project is not dead" and named what never to do.** They also found that the button led back to the time question: repaired. **Round 3: 2 of 2, after about 150 seconds with the next job opened.** They asked: "what if I turned it the wrong way?" Now the page says that nothing is decided then (not walked again). Still open for all: "page 4" and "Conrad: go or no go" mean little to somebody who has no paper beside the phone.
+
+"Something broke" now also has: The drill did not go in, It broke when I took the supports off, The camera is not seen. The box "First: print 01a" is hidden while it is open. Every print card says where the file is and that it is opened on the computer.
+
+### Six days with only this page (24 December, evening)
+
+One fresh reader (a language program, no person) had nothing but the phone page and lived from Thursday 24 to Tuesday 29 December, then the same days with one accident a day. **Ten changes, no more words on the page than before:** 1 "request sent" and "plans are here" are two ticks (one tick had opened the garden without plans), the letter to the police stands alone with its reason. 2 The evening before names its sheet, with a link. 3 "Page is old": no answer, go on. 4 Prints can be told under "I did a job or a print". 5 Done can be taken back. 6 A result says "What now?" instead of a door. 7 What a yes is stands before the drill test. 8 The four drill points begin with the push of the own answer. 9, 10 "The scale is broken" and "The adult has to go" have a page.
+
+Not repaired: "page 4" and "sheet 10" need paper, the reader had none; "Rain" is far down; the page forgets the questions of the drill test when it is closed half way; the salt drops ask for a print the day before. These changes have not been walked again.
+

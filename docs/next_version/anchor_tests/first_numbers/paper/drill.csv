@@ -1,4 +1,4 @@
-# way: right or wrong. going: yes or no, was it still going deeper after 2 cm? part: first or repeat (the ten more: leaning with 150 g, flat with 70 g). A stone: write it in the note, then do that try again.
+# way: right or wrong. going: yes or no, was it still going deeper after 2 cm? part: first or repeat (the ten more: leaning with 150 g, flat with 50 g). A stone: write it in the note, then do that try again.
 part,ground,push_g,lean_deg,way,mm10,mm20,mm40,going,note
 first,ordinary,150,45,right,,,,,
 first,ordinary,150,45,right,,,,,

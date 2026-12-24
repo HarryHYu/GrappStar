@@ -21,11 +21,11 @@ import make_student_set as MS  # noqa: E402
 PROJECT = "a later evening at the table with the computer beside it, the paper names its folder in the project"
 BLACK = "only with the black dart: its papers come with its print files"
 NOT_IN_HAND = {
-    "BENCH_TEST": PROJECT, "CALIBRATION": PROJECT, "ELECTRONICS_BUILD": PROJECT, "WIRING": PROJECT, "README": PROJECT, "EVENING_D": PROJECT, "PRESS_TEST": PROJECT, "2_motor": PROJECT,
+    "BENCH_TEST": PROJECT, "CALIBRATION": PROJECT, "ELECTRONICS_BUILD": PROJECT, "WIRING": PROJECT, "README": PROJECT, "PRESS_TEST": PROJECT, "2_motor": PROJECT,
     "HOW_TO_OPEN_AND_PRINT": "lies beside the launcher's print files, base/print_sets/ready",
     "BLACK_CARD": "for the evening when the black roll is dried, the paper names its folder",
     "KEDGE_v37_build_in_pictures": "only more about a step of the dart evening, the paper names its folder",
-    "KEDGE_round11_build_in_pictures": BLACK, "KEDGE_round11_what_is_in_each_file": BLACK, "HARNESS_CHECK": BLACK, "T3_righting": BLACK,
+    "KEDGE_round11_build_in_pictures": BLACK, "KEDGE_round11_what_is_in_each_file": BLACK, "HARNESS_CHECK": BLACK, "FIRST_TEN_SECONDS": BLACK, "T3_righting": BLACK,
     "ENTER_PULLS": "the phone page Garden pull test, its link is in the calendar page",
     "TEST_SHEET": "a later test, the short point of the small red screw; its first hour is the sheet Small_screw, which he holds",
     "WHICH_WAY": "why the scoop is tested, nothing to do in it", "START_HERE": "named only as a paper that was corrected",

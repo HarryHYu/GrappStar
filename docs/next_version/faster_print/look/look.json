@@ -3,13 +3,13 @@
   "tag": "1a",
   "file": "01a_garden_first_three.3mf",
   "sha256": "2a4775d684ece6670dd375cd05b53b8d1f518530a5d733ecdbba5293aba3197c",
-  "first_line_min": 6,
+  "first_line_min": 5,
   "states": [
    {
     "name": "After 20 minutes",
     "minute": 20,
-    "mm": 6.6,
-    "layer": 24,
+    "mm": 6.9,
+    "layer": 25,
     "layers": 363
    },
    {
@@ -51,15 +51,15 @@
    {
     "name": "After 1 hour",
     "minute": 60,
-    "mm": 10.6,
-    "layer": 38,
+    "mm": 10.8,
+    "layer": 39,
     "layers": 308
    },
    {
     "name": "Half way",
     "minute": 89,
-    "mm": 26.8,
-    "layer": 96,
+    "mm": 27.1,
+    "layer": 97,
     "layers": 308
    },
    {
@@ -138,8 +138,8 @@
    {
     "name": "Half way",
     "minute": 43,
-    "mm": 38.6,
-    "layer": 138,
+    "mm": 38.8,
+    "layer": 139,
     "layers": 366
    },
    {
@@ -271,7 +271,7 @@
   "tag": "10",
   "file": "10_bearing_pieces.3mf",
   "sha256": "4c6c889855a9b796ac9b6f73d540f43bada0ec8cb0aeb233eaed5fa930f1f9ba",
-  "first_line_min": 6,
+  "first_line_min": 5,
   "states": [
    {
     "name": "After 20 minutes",

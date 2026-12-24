@@ -6,7 +6,7 @@
 
 ## Today: three things, about an hour for you
 
-1. **Show a spot** without pipes or cables. The first test, 20 minutes by hand: a printed drill is turned 5 cm deep into the soil. No spot? A bucket of soil.
+1. **Show a spot** without pipes or cables. The first test, 20 minutes by hand (all twelve tries: 1 to 2 hours): a printed drill is turned 5 cm deep into the soil. No spot? A bucket of soil.
 2. **Pipes and cables:** send a request at byda.com.au **today, 24 December**: Monday 28 is a public holiday, the plans take some days, and nothing goes deeper than 5 cm before. Until you know what lies there: only buckets of soil, and the garden waits.
 3. **Read the letter to the police** (folder `docs/student/1_NOW_the_first_three_days`, file `08_For_an_adult_letter_to_the_police`). It asks if such a launcher is allowed and if its parts may be kept. You sign it. Unsure? Ask a lawyer first. Fill in the letter to the police and send it. This week is soon enough.
 
@@ -15,7 +15,7 @@
 <!-- widths 25 47 28 -->
 | Day (if it moves: the calendar page) | What happens | The adult |
 |---|---|---|
-| **Thu 24 Dec, after 4** | One plastic drill, turned by hand, with film and form 1 to 2 hours | shows the spot. **No plans yet: 5 cm at most** |
+| **Thu 24 Dec, after 4** | One plastic drill, turned by hand, up to 2 hours with film and form | shows the spot. **No plans yet: 5 cm at most** |
 | **Sat 26 Dec** | The small red screw, 1 hour. Only with the plans: a rod goes 10 cm deep | **there all the time** |
 | **Sun 27 Dec** | The drill again, in a bed one spade deep | shows the spot. **No plans yet? Only a bucket** |
 | **Mon 28, Tue 29 Dec,** from 6:00 | Garden: 18 pulls a morning with a cord and a luggage scale, up to 15 kg. Glasses on, nobody in line with the cord, a towel over it | **there all the time, 3 hours.** Evening: somebody reads the films, 45 minutes |

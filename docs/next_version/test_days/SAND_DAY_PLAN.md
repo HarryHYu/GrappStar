@@ -16,7 +16,7 @@
 - [ ] **Try the scale:** lift the bottle a little. **The number must fall.** It stays? Hold function off. **One pull on the kitchen floor, filmed. Stop at 9 kg:** at about 10 the cart tips. 
 - [ ] **Sticks for turning the wheels** (page 3 of `SAND_DAY.pdf`): 4 straight ones, **32 cm long, 1 cm thick**, 2 cross sticks 30 cm. Then the dry run: **write the helper's push on the form before you drive.**
 - [ ] **Ribs: 8 screws M3 x 8,** besides the 4 in the cart. From the bags of dart (only 5) and launcher. Fewer than 8: no ribs, half a ring falls off. **All four rings on once at home,** then off again.
-- [ ] **Charge** both phones and the power bank. 5 GB free. **Make the cord** (picture): 2 m, a loop in each end.
+- [ ] **Charge** both phones and the power bank. 10 GB free, film in 1080p, not 4K. **Make the cord** (picture): 2 m, a loop in each end.
 - [ ] Ask who owns the place, get a yes. Beach: ask the council, or look at the sign at the entrance. **No pipe, no cable where we dig: the owner or byda.com.au says so. No answer yet: no pulls.** No rain for some days.
 
 ## Pack

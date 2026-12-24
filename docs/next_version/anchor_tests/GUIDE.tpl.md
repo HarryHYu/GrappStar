@@ -45,7 +45,7 @@ Luggage scale, two phones (one films, one ticks), power bank. **Cord: your 1 mm 
 
 **Sticks and screws.** Push a stick in by hand until it stands upright, then hammer it down to the ring, wood on top. Turn the screws clockwise with the screwdriver through the head, until a pencil just fits under the head (7 mm). Do not wobble or turn back.
 
-<img src="img/how_upright.png" width="245" alt="A screw in the ground, the cord in its groove, the scale on a board">
+<img src="img/how_upright.png" width="228" alt="A screw in the ground, the cord in its groove, the scale on a board">
 
 **Plate.** Push the spade 8 cm straight down and rock it once. Thread the cord through both holes. Put the plate in, flat against the side you will pull to. Lay the cord in the slit. Tread the gap shut, the same way each time.
 
@@ -89,7 +89,7 @@ Luggage scale, two phones (one films, one ticks), power bank. **Cord: your 1 mm 
 - The tent peg is no fair partner, it is thin and steel. It is the honest control: others measured 243 N for a 14 g peg in loam, 108 N in sandy soil, but 23 cm deep, not 8.
 - In dry sand the two small pieces are too weak for most luggage scales. Leave them out there.
 
-**Sharper: one piece divided by another, in the same soil.** Weak or strong soil cancels out here, so this is the better test of the sums.
+**Sharper: one piece divided by another, in the same soil.** Weak or strong soil cancels out, so it is the better test.
 
 {{RATIOS}}
 

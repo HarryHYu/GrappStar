@@ -5,8 +5,10 @@ from PIL import Image, ImageDraw, ImageFont, ImageEnhance
 HERE = os.path.dirname(os.path.abspath(__file__)); MEDIA = os.path.abspath(os.path.join(HERE, ".."))
 F = sys.argv[1] if len(sys.argv) > 1 else os.path.join(MEDIA, "film"); HERO = sys.argv[2] if len(sys.argv) > 2 else os.path.join(MEDIA, "hero.jpg"); OUT = sys.argv[3] if len(sys.argv) > 3 else os.path.join(MEDIA, "film", "cut15.mp4")
 #        film         first frame, number of frames (24 a second)
-CUTS = [("a_draw", 92, 32), ("b_shot2", 62, 54), ("c_flight2", 12, 40), ("d_righting", 104, 48), ("e_drills", 34, 40), ("f_pull2", 26, 40), ("g_home3", 148, 44)]
+CUTS = [("a_draw2", 106, 28), ("b_shot2", 62, 52), ("c_flight2", 12, 38), ("d_righting2", 3, 22), ("d_righting2", 64, 22), ("d_righting2", 108, 24), ("e_drills2", 62, 34), ("f_pull2", 28, 36), ("g_home3", 150, 42)]          # the landing in three short pieces: down, over, upright
 END, FADE, TEXT = 72, 10, ("Designed and simulated.", "Nothing has been fired yet.")          # 298 + 72 - 10 = 360 frames = 15 s
+MISS = [n for n in dict.fromkeys(c[0] for c in CUTS) if not os.path.exists(os.path.join(F, n + ".mp4"))]
+if MISS: sys.exit("not joined yet: " + ", ".join(MISS) + ". The old film stays as it is.")
 
 
 def card(d):

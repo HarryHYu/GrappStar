@@ -42,12 +42,15 @@ if __name__ == "__main__":
     key = tm(S.key(), "k"); key.export(OUT + "/_key_dart.stl"); loop = back(m3.Manifold.batch_boolean([mf(tm(s, "l")) for s in S.plug_loop().solids()], m3.OpType.Add)); loop.export(OUT + "/_loop_dart.stl")
     cover = back(part("tail_plate") - mf(tm(S.cover_cut(155, 161), "c"))); cover.export(OUT + "/_cover_dart.stl")
     P = dict(battery_box=tm(bxs, "b"), soft_bridge=tm(S.bridge(xf), "br"), soft_ring=tm(S.disc(q["tip"] - S.BTN), "d"), camera_dummy=tm(S.lens_dummy(), "du"), on_key=key, tail_cover=cover)
+    # a printed cell for all tries: no bare battery near a meter or a probe. Stands on its flat end, both edges a little bevelled; 36.87 long over the button like the real one
+    lat = [(0, 0), (8.9, 0), (9.3, .4), (9.3, 35.75), (8.9, 36.15), (3, 36.15), (3, 36.87), (0, 36.87)]; P["dummy_cell"] = back(m3.Manifold.revolve(m3.CrossSection([lat]), 128))
     for n, m in P.items(): assert m.is_watertight and m.body_count == 1, (n, m.is_watertight, m.body_count)
     # ---- in the box: cell, washer, plate, bridge as squeezed, spring
     cell = m3.Manifold.cylinder(36.15, 9.33, 9.33, 96).rotate((0, 90, 0)).translate((q["xs"], 0, S.ZC)) + m3.Manifold.cylinder(.72, 3, 3, 64).rotate((0, 90, 0)).translate((q["xs"] + 36.15, 0, S.ZC))
     xb = xf - (S.BR["leg"] - S.SQ + S.BR["leaf"] + S.BR["ridge"]); plate = m3.Manifold.cylinder(S.PLATE_T, 4.5, 4.5, 64).rotate((0, 90, 0)).translate((xb - S.PLATE_T, 0, S.ZC))
-    brs = mf(tm(S.bridge(xf, S.SQ), "bs")); wash = mf(P["soft_ring"]); B = mf(P["battery_box"]); I = dict(cell=cell, plate=plate, bridge=brs, washer=wash, box=B)
+    dc = mf(P["dummy_cell"]).rotate((0, 90, 0)).translate((q["xs"], 0, S.ZC)); brs = mf(tm(S.bridge(xf, S.SQ), "bs")); wash = mf(P["soft_ring"]); B = mf(P["battery_box"]); I = dict(cell=cell, plate=plate, bridge=brs, washer=wash, box=B)
     R["battery box, overlaps mm3 (all 0 wanted)"] = {f"{a} | {b}": vol(I[a], I[b]) for a, b in itertools.combinations(I, 2) if vol(I[a], I[b]) > .01}
+    R["printed cell in the box: overlap with box, plate, bridge, ring mm3"] = [vol(dc, o) for o in (B, plate, brs, wash)]; R["printed cell from above, pushed 0.4 to the tail"] = max(vol((dc + wash).translate((.4, 0, float(h))), B) for h in np.arange(0, 22, .5))
     R["least air mm: plate to the cell without its button"] = gap(plate, m3.Manifold.cylinder(36.15, 9.33, 9.33, 96).rotate((0, 90, 0)).translate((q["xs"], 0, S.ZC)))
     R["cell and washer from above, pushed 0.4 to the tail, box only"] = max(vol((cell + wash).translate((.4, 0, float(h))), B) for h in np.arange(0, 22, .5))
     # ---- key in the dart of round 9 with the new cover
@@ -67,7 +70,7 @@ if __name__ == "__main__":
     if NEW: P = {}
     # ---- lay them down as they print
     T = trimesh.transformations.rotation_matrix; X, Y = [1, 0, 0], [0, 1, 0]
-    TURN = dict(battery_box=None, soft_bridge=None, soft_ring=T(np.pi / 2, Y), camera_dummy=T(np.pi / 2, Y) @ np.eye(4), on_key=None, tail_cover=T(-np.pi / 2, Y))
+    TURN = dict(battery_box=None, dummy_cell=None, soft_bridge=None, soft_ring=T(np.pi / 2, Y), camera_dummy=T(np.pi / 2, Y) @ np.eye(4), on_key=None, tail_cover=T(-np.pi / 2, Y))
     TURN["camera_dummy"] = T(-np.pi / 2, Y) @ np.diag([1, 1, 1, 1.]); TURN["camera_dummy"] = T(np.pi / 2, Y)
     for n, m in P.items():
         m = m.copy(); 
@@ -76,4 +79,5 @@ if __name__ == "__main__":
     json.dump(R, open(OUT + "/checks.json", "w"), indent=1); print(json.dumps(R, indent=1))
     bad = list(R["battery box, overlaps mm3 (all 0 wanted)"]) + [k for k, v in R["key seated: overlap mm3 / least air mm"].items() if v[0] > .02] + list(R["tail cover: overlaps with the dart mm3"]) + [k for k, v in R["camera dummy: overlap mm3 / least air mm"].items() if v[0] > .02]
     bad += [k for k, v in R.items() if k.startswith("wrong socket") and v < 4.5] + [k for v in [R[next(k for k in R if "against the launcher" in k)]] for k, q in v.items() if q[0] > .02 or q[1] < .15]
+    bad += [k for k in R if k.startswith("printed cell") and np.max(R[k]) > .02]
     print("KEY AND SMALL PIECES", "CLEAN" if not bad else "NOT CLEAN %s" % bad); sys.exit(1 if bad else 0)

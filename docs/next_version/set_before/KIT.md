@@ -47,7 +47,7 @@ The screw prints lying on a narrow flat side, so the layers run along it. The fl
 ## The sums (`sums.py`, results in `sums.txt`)
 
 - **Push:** full bottle and carriage 15.8 N. A 5 kg rover can give 23 N before its rear wheels lift, two thirds of that is 15.
-- **Turning: 12 V, stop at 0.13 N m, that is about 0.25 A** (0.21 to 0.28, depending on how good the gears are). Settled soil needs 0.074 N m, plus 0.010 for rubbing at the motor floor. Lawn needs 0.16: too much.
+- **Turning: stop at 0.13 N m.** By these sums that is about 0.25 A (0.21 to 0.28, depending on how good the gears are), by the electronics team's 0.19 A (0.16 to 0.25). Nobody has measured it: **evening D does, by lifting a water bottle** (`firmware/set_before/EVENING_D.pdf`). Its board runs at 8.0 V and stops at 0.19 A. Settled soil needs 0.074 N m, plus 0.010 for rubbing at the motor floor. Lawn needs 0.16: too much.
 - **Why 0.13 and not 0.087:** 0.087 was two thirds of the stall on the small battery of the dart. At 12 V the stall is 0.26 to 0.36 N m and 0.52 A, worked out from the current measured at 8 V. So 0.13 is under half of it.
 - **Which breaks first?** Not the plastic screw: at 0.13 N m it is twisted with at most 9 MPa (long point, jammed near its end), at the largest stall with 25. PLA gives way at roughly 30. **The two small screws on the motor shaft slip first,** at about 0.26. How much the gears of the motor can take is not known: we have no data sheet. So never let it stand still under power.
 - **Getting in,** with the measured hardness of `soil_hardness/HARDNESS.md`: see the table above. Dug bed 90 to 100 % all the way in. With the old stop at 0.087 settled soil had only 3 to 23 %.
@@ -62,5 +62,5 @@ The screw prints lying on a narrow flat side, so the layers run along it. The fl
 - The two small screws on the shaft: 0.26 N m of grip is a guess with friction 0.15. They may mark the thread of the motor shaft a little.
 - If the screw stops half way, the cord round it at the ground is a makeshift. It can slip up the thread.
 - A printed point gets blunt. File it again after every three screws.
-- The turning force of this motor was never measured, only its current. Nothing in the kit switches off by itself: the meter and the finger on the switch are the limit.
+- The turning force of this motor was never measured, only its current. The kit itself switches nothing off: the board of evening D does.
 - A real rover would also have to turn the screw out again with the motor. This kit does that by hand.

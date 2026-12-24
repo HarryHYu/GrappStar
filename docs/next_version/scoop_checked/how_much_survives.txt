@@ -1,0 +1,19 @@
+as it is, 30 N                   10 /  16 /  16 /  58 scoop together 31.4 | truth strong enough 77, right when it says scoop 99
+30 % less                        10 /   9 /   8 /  73 scoop together 17.0 | truth strong enough 64, right when it says scoop 98
+30 % less, more scatter .55      10 /   9 /   9 /  71 scoop together 18.6 | truth strong enough 62, right when it says scoop 99
+half                             10 /   3 /   3 /  83 scoop together 6.7 | truth strong enough 49, right when it says scoop 97
+30 % more                        10 /  20 /  20 /  49 scoop together 40.3 | truth strong enough 82, right when it says scoop 100
+skates 30 of 100, 30 N           10 /  13 /  13 /  64 scoop together 25.9 | truth strong enough 65, right when it says scoop 99
+skates 30, 21 N                  10 /   7 /   7 /  76 scoop together 14.0 | truth strong enough 54, right when it says scoop 98
+2 kg 30 N   5 /  17 /  17 /  60
+5 kg 30 N   0 /  12 /  12 /  76
+2 kg 21 N   5 /   9 /  10 /  76
+5 kg 21 N   0 /   6 /   6 /  87
+
+the three sums of the hold, each taken as the truth: skates in x of 100, holds y when it digs (104 g, 66 cm).  The sheet pulls the 140 g scoop
+  old sum C  test with 140 g, door 43 N         10 /  23 /  22 /  45 | right when it says scoop: 96 of 100
+  old sum C  test with 104 g itself, door 25 N  10 /  24 /  24 /  41 | right when it says scoop: 100 of 100
+  old sum A  test with 140 g, door 43 N         10 /  17 /  17 /  56 | right when it says scoop: 83 of 100
+  old sum A  test with 104 g itself, door 25 N  10 /  15 /  15 /  59 | right when it says scoop: 99 of 100
+  blind sum  test with 140 g, door 43 N         10 /  25 /  25 /  39 | right when it says scoop: 63 of 100
+  blind sum  test with 104 g itself, door 25 N  10 /  15 /  15 /  60 | right when it says scoop: 100 of 100

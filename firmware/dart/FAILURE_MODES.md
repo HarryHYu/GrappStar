@@ -30,7 +30,7 @@ A fault stays on (phase `FAULT`, everything off, disarmed) until `/stop`, `/auto
 | Cannot be righted | tilt 20 deg or more after 6 moves | fault `NOT_UPRIGHT`, leg and pods folded | reel in, fire again | logic, fuzz |
 | All motors shorted or stalled at once | over 2000 mA for 10 ms | fault `OVERCURRENT` | plug out, look for a short | logic |
 | A driver chip gets too hot | only a missing current (no wire from its fault pin) | `NO_CURRENT`, or a step that ends early | wait, then try again | no |
-| 3V3 wired to an SLP pad that is tied to the battery on that board | nothing: it destroys the XIAO | nothing | the ohm check, WIRING.md step B6 | no |
+| 3V3 wired to an SLP pad that is tied to the battery on that board | nothing: it destroys the XIAO | nothing | the ohm check, WIRING.md "Find the SLP pad" | no |
 
 ## Sensors
 

@@ -10,6 +10,7 @@
 | 3 | the 13 pages of building pictures | DART_ONE_EVENING shows the same steps in 12 pictures, in a better order. The long sheet has the same step numbers |
 | 3 | BOOK_1, pages 6 to 19 | plates 2 to 8 come after the first hand-in: moved to envelope 4, first sheet |
 | 3 | how to open a print file | said on "Tonight print this" and on the launcher's start page |
+| 1 | "If a print goes wrong" | in the zip beside the file, made room for PULL_IT_THERE. Envelope 1 stays at 12 pages |
 | 5 | emergency card | lies in envelope 4, where the first motor runs. The cover of envelope 5 has a box for it |
 | 5 | risk form, page 2 (small tests) | for the adult, not for a shot |
 | 6 | building pictures and run sheet of round 10, 29 pages | nobody may print or build it now. Round 11 brings its own sheets |

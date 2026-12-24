@@ -14,8 +14,8 @@
  "warnings": [],
  "log": [],
  "moved_in_program_mm": 0.0,
- "time_h": 1.43,
- "grams": 28.56,
+ "time_h": 1.61,
+ "grams": 31.94,
  "filament": "PLA",
  "printer": "Bambu Lab X2D",
  "nozzle": "1",
@@ -39,18 +39,18 @@
   "flat_scoop": 0.969,
   "guide": 0.995,
   "plate": 1.028,
-  "plough": 0.959,
+  "plough": 0.957,
   "scoop": 0.972,
   "small_scoop": 0.961
  },
  "supports": {},
  "on_the_plate_mm2": {
   "block": 1509.9,
-  "flat_scoop": 118.0,
+  "flat_scoop": 117.7,
   "guide": 237.3,
   "plate": 786.0,
-  "plough": 41.9,
-  "scoop": 117.6,
+  "plough": 77.9,
+  "scoop": 117.9,
   "small_scoop": 71.2
  },
  "brim": {
@@ -61,7 +61,7 @@
    "ring_there": 1.0
   },
   "plough": {
-   "wide": 4.07,
+   "wide": 4.13,
    "to_other_part": 99.0,
    "two_brims_on_top_of_each_other_mm2": 0.0,
    "ring_there": 1.0
@@ -83,7 +83,7 @@
  "printed_box": [
   60.9,
   67.7,
-  195.1,
+  215.3,
   192.0
  ],
  "bad": []

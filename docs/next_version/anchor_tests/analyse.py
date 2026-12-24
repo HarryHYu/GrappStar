@@ -3,17 +3,20 @@ Reads a table like empty_table.csv, prints the results in words, writes my_pulls
 The prediction comes from prediction.json, made before any pull. Do not change that file afterwards."""
 import csv, json, math, os, statistics as st, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); G = 9.81
-PIECES = {"thick stick": "thick_stick", "long screw": "long_screw", "wide screw": "wide_screw", "thin stick": "thin_stick", "dart's drill": "dart_drill", "plate": "plate", "flat plough": "flat_plough", "folded plough": "folded_plough"}
+PIECES = {"thick stick": "thick_stick", "long screw": "long_screw", "wide screw": "wide_screw", "middle stick": "middle_stick", "thin stick": "thin_stick", "dart's drill": "dart_drill", "plate": "plate", "flat plough": "flat_plough", "folded plough": "folded_plough"}
 SOILS = {"dry sand": "sand_dry", "damp sand": "sand_damp", "dug bed": "bed_dug", "settled soil": "loam_settled", "firm lawn": "lawn_hard"}
 ENDS = ("out", "limit", "broke", "stone")
 PLOUGH_AGAINST = ("long screw", "plate")
-PAIRS = (("long screw", "wide screw"), ("long screw", "thick stick"), ("dart's drill", "thin stick"), ("thick stick", "thin stick"))
+PAIRS = (("long screw", "wide screw"), ("long screw", "thick stick"), ("dart's drill", "thin stick"), ("thick stick", "thin stick"), ("long screw", "middle stick"), ("thick stick", "middle stick"))
 # Two numbers for every pull: "first" = highest pull in the first 5 cm, "late" = highest pull between 60 and 120 cm of way (0 = it came out before that).
 # A plough must dig in first: the makers of the 2025 plough dragged it 60 cm before they measured. So ploughs are judged by "late", all others by "first".
 MAIN = {n: "late" if "plough" in n else "first" for n in PIECES}
 # Two more pieces from another team (docs/next_version/anchor_c, own plates and sheets), judged like a plough. Their predictions stand in their own files, made before any pull.
 SCOOPS = {"light scoop": "prediction_scoop.json", "one scoop": "prediction_one_scoop.json"}      # where to stop stands in the files ("stop_at_kg")
-ALL = dict(PIECES, **{n: n.replace(" ", "_") for n in SCOOPS}); MAIN.update({n: "late" for n in SCOOPS})
+# Two extras that spoil nothing when they are missing: a steel tent peg or big nail from the house, and the thick stick in a hole that the long screw has made.
+EXTRAS = {"tent peg": "tent_peg", "stick in screw hole": "stick_in_hole"}
+MAIN.update({n: "first" for n in EXTRAS})
+ALL = dict(PIECES, **EXTRAS, **{n: n.replace(" ", "_") for n in SCOOPS}); MAIN.update({n: "late" for n in SCOOPS})
 def prediction():
     """all prediction files in one, in newtons"""
     P = json.load(open(HERE + "/prediction.json"))

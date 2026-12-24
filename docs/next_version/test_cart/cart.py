@@ -21,12 +21,12 @@ def deck():
     o = [box(-LONG/2, LONG/2, -HALF, HALF, TOP-T, TOP)]+[box(-LONG/2, LONG/2, s*HALF-(3.2 if s > 0 else 0), s*HALF+(0 if s > 0 else 3.2), BELLY, TOP-1) for s in (-1, 1)]+[box(x-1.5, x+1.5, -HALF, HALF, BELLY, TOP-1) for x in (-LONG/2+1.5, -48, 0, 48, LONG/2-1.5)]
     for sx in (-1, 1):
         a, q = (sx*XA, R), (sx*(XA-PR), R); p = unary_union([Point(*a).buffer(11), Point(*q).buffer(11), rect(min(a[0], q[0]), R-10, max(a[0], q[0]), R+10), rect(*sorted((q[0], q[0]-sx*13.5))[:1], R-11, sorted((q[0], q[0]-sx*13.5))[1], R+5), rect(min(a[0]+sx*11, q[0]-sx*13.5), R, max(a[0]+sx*11, q[0]-sx*13.5), TOP-1)]).buffer(0)
-        p = p.difference(Point(*a).buffer(AX/2+.15, 48)).difference(affinity.translate(ear_hole(sx), *q))
+        p = p.difference(Point(*a).buffer(AX/2+.3, 48)).difference(affinity.translate(ear_hole(sx), *q))
         for sy in (-1, 1): o.append(up_y(p, *sorted((sy*HALF, sy*(HALF-EAR)))))
     o += [up_y(unary_union([Point(*TIE).buffer(10), rect(TIE[0]-10, TIE[1], LONG/2, TOP-1), Polygon([(TIE[0]-9, TIE[1]-4), (TIE[0], TIE[1]), (LONG/2-1, TOP-1), (62, TOP-1), (66, BELLY)])]), -5, 5), box(0, LONG/2-1, -2, 2, BELLY, TOP-1)]      # eye for the cord on a spine that runs back to the middle rib
     o.append(up_y(unary_union([Point(LONG/2-4, 51).buffer(4, 24), rect(LONG/2-8, 51, LONG/2, TOP-1)]), 4, 20))      # round lip for the line of the hand winch, lowest point 47 mm above the ground
     h = []
-    for sx in (-1, 1): h += [up_y(affinity.translate(Point(0, 0).buffer(AX/2+.15, 48), sx*XA, R), *y) for y in ((74, 99), (-99, -74))]+[ up_y(affinity.translate(ear_hole(sx), sx*(XA-PR), R), 74, 99), up_y(affinity.translate(ear_hole(sx), sx*(XA-PR), R), -99, -74)]
+    for sx in (-1, 1): h += [up_y(affinity.translate(Point(0, 0).buffer(AX/2+.3, 48), sx*XA, R), *y) for y in ((74, 99), (-99, -74))]+[ up_y(affinity.translate(ear_hole(sx), sx*(XA-PR), R), 74, 99), up_y(affinity.translate(ear_hole(sx), sx*(XA-PR), R), -99, -74)]
     c = h+[hole(4, (TIE[0], -20, TIE[1]), (TIE[0], 20, TIE[1]))]
     for x0, x1 in ((-LONG/2+10, -54), (-42, -6), (6, 42), (54, LONG/2-10)):
         if x1-x0 > 30:

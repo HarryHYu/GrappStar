@@ -5,7 +5,7 @@ const [, , IN, OUT] = process.argv, W = 1200, H = 800;
 const COL = { rail: '#8397a9', splice: '#5f7386', sled: '#e08a2b', pusher: '#f0b060', hook: '#c8372d', hook_block: '#5f7386', spring: '#333333', bumper: '#222222', rear_foot: '#5f7386', front_leg: '#6f8396', winch_box: '#3b7dc4', winch_cheek: '#6ba3dd',
   drum: '#c9a227', crank: '#e08a2b', pawl: '#2f9e6b', line_tray: '#9cc3e6', scoop: '#ff5a1f', deck: '#9a8f80', base: '#7d8a96', carriage: '#2f6f9f', motor_floor: '#7fb2d6', motor: '#222222', coupler: '#c9a227', screw: '#ff5a1f', bottle: '#a9cfe2' };
 /* eye: where the camera looks from, at: the middle, high: height of the picture in mm */
-const VIEW = { screw: { eye: [.28, -1.5, .42], at: [0, 0, 42], high: 330, cut: true }, scoop: { eye: [.9, -1.5, .8], at: [92, 0, 62], high: 262 }, launcher: { eye: [.62, -1.5, .75], at: [232, 0, 105], high: 385, floor: -8 } };
+const VIEW = { screw: { eye: [.28, -1.5, .42], at: [0, 0, 42], high: 330, cut: true }, scoop: { eye: [.9, -1.5, .8], at: [92, 0, 62], high: 262 }, launcher: { eye: [.62, -1.5, .75], at: [252, 0, 110], high: 412, floor: -8 } };
 const draw = ({ data, COL, VIEW, W, H }) => {
   const key = n => Object.keys(COL).filter(k => n.startsWith(k)).sort((a, b) => b.length - a.length)[0], T = THREE;
   const r = new T.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); r.setSize(W, H); r.setPixelRatio(2); r.shadowMap.enabled = true; r.shadowMap.type = T.PCFSoftShadowMap; r.outputEncoding = T.sRGBEncoding;

@@ -12,7 +12,7 @@ from typing import Optional
 
 from .camera_motion import Motion
 
-WORDS = "You are beginning to dig in. Stop. Drive back the way you came."
+WORDS = "You are beginning to dig in. Stop. Drive back slowly, the way you came. If it does not move, stop again."
 
 
 @dataclass
@@ -25,10 +25,10 @@ class EarlyConfig:
     lost: float = .42                # warn when this part of the usual way is gone
     sure: float = 2.0                # and the loss is this many times its own uncertainty
     lost_growing: float = .28        # less is enough when the loss has been growing all the time
+    sudden: float = .70              # nearly everything gone in the last few looks: warn at once
+    sudden_looks: int = 3
     again_s: float = .25             # it must stay so for this long
     settle_s: float = 1.0            # after a new order (start, stop, turn) nothing is said
-    first_guess: float = .9          # before anything is known: usual way / ordered way
-    first_lost: float = .70
     min_speed: float = .05
     clear: float = .25               # the warning goes off when less than this is lost,
     longest_s: float = 4.0           # or after this long: by then the rover is stuck (the other judge says so) or drives in a new way
@@ -89,22 +89,24 @@ class DigInWatch:
                 q.clear()                                        # the bad seconds must not count as usual
             return Early(self.warn, lost)
         if not past or span < c.need_s or len(past) < 6:
-            usual, noise, limit = c.first_guess, .3, c.first_lost
-        else:
-            usual = _mid(past)
-            noise = 1.48 * _mid([abs(x - usual) for x in past]) + .03
-            limit = c.lost
+            return Early(False, why="I must see it drive for some seconds first")          # stuck from the start: that is for the other judge
+        usual = _mid(past)
+        noise = 1.48 * _mid([abs(x - usual) for x in past]) + .03
         if usual < .1:                                           # it hardly moved before either: that is for the other judge
             return Early(self.warn, why="it did not move before")
         lost = 1 - fast / usual
         unsure = noise / usual / math.sqrt(len(now))
         grow = False
-        if limit == c.lost:
-            m = [x for s, x in q if t - 2 * c.now_s < s <= t - c.now_s]
-            if len(m) >= 3:
-                before = 1 - sum(m) / len(m) / usual
-                grow = lost - before > .12 and before > .06
-        if (lost > limit or grow and lost > c.lost_growing) and lost > c.sure * unsure:
+        m = [x for s, x in q if t - 2 * c.now_s < s <= t - c.now_s]
+        if len(m) >= 3:
+            before = 1 - sum(m) / len(m) / usual
+            grow = lost - before > .12 and before > .06
+        last = [x for _, x in list(q)[-c.sudden_looks:]]
+        gone = 1 - sum(last) / len(last) / usual
+        if max(last) < .5 * usual and gone > c.sudden and gone > c.sure * noise / usual / math.sqrt(len(last)):
+            self.warn, self.usual, self.t_warn = True, usual, t
+            return Early(True, gone)
+        if (lost > c.lost or grow and lost > c.lost_growing) and lost > c.sure * unsure:
             self.since = t if self.since is None else self.since
             if t - self.since >= c.again_s:
                 self.warn, self.usual, self.t_warn = True, usual, t

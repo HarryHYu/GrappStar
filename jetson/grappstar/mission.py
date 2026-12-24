@@ -136,7 +136,7 @@ AT_FRONT = "I looked: the sled is at the front"          # the only answer that 
 AT_FRONT_Q = ("Say it a second time. You saw with your own eyes, from 2 m away: the sled touches the two soft rings at the front, and the springs "
               "hang loose? If that is wrong, the next move can shoot.")
 EMERGENCY = ("The spring is drawn, and the sled may hang on the line: it can shoot at any moment. Press no button, also when the screen says "
-             "READY. Everybody back, nobody in front, yellow plug out. Take the EMERGENCY CARD, box 4: the adult, one finger on the line. "
+             "READY. Do not touch it, treat it as loaded. Everybody back, nobody in front, yellow plug out. Take the EMERGENCY CARD, box 4 (docs/safety/EMERGENCY_CARD.pdf): the adult, one finger on the line. "
              "Red safety bar in only if the line gives way. This page does not shoot again")
 # before every pull of the winch after a shot: somebody who looked at the drills may still stand at the rope
 ROPE_Q = "The winch pulls the rope now. Is everybody 2 m away from the rope and behind the launcher?"
@@ -175,7 +175,7 @@ def _dot(msg: str) -> str:
 def base_err_text(e: BaseError) -> str:
     """Plain words for the refusals of the base that a person has to repair, "" for the others."""
     if e.err == "NO_SHOT_SEEN":
-        return ("Not sent. The launcher was told to shoot, and nobody saw the shot end. The spring may still be drawn. Go and look, from 2 m away. "
+        return ("Not sent. The launcher was told to shoot, and nobody saw the shot end. Do not touch it, treat it as loaded (docs/safety/EMERGENCY_CARD.pdf). Look from 2 m away. "
                 "Then press Recover dart: it asks what you saw")
     if e.err == "CURRENT_SENSOR":
         return ("The motor stands still, but the launcher reads that it draws current. A wire of the small current board is loose, or its "
@@ -647,7 +647,7 @@ class Mission:
         if not kind:
             return
         if kind == "wires":
-            raise Aborted(f"{text} Nobody in front of the rail, red safety bar in. Switch the motor power off and swap the two motor "
+            raise Aborted(f"{text} Nobody in front of the rail. Yellow plug out, then the red safety bar in. Then swap the two motor "
                           "wires. Then press Recover dart")
         gone = kind != "front"
         drawn = "Dart is still in it" if gone else "It is drawn"
@@ -1053,7 +1053,7 @@ class Mission:
             self.ask(SEATED_Q, ["Dart is in and tied on", "Abort"], danger=True)
             self.go.cal_seated()
         while True:
-            self.ask(f"FIRE? The dart lands about {self.expected_range():.1f} m out. Go near only with the red safety bar in. "
+            self.ask(f"FIRE? The dart lands about {self.expected_range():.1f} m out. Go near only with the yellow plug out and the red safety bar in. "
                      "Look from 2 m away and check:\n1. RED BAR OUT\n2. area clear\n3. tether on, line free\n"
                      "4. everyone behind the launcher", ["Fire", "Abort"], danger=True)
             try:

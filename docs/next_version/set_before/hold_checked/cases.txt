@@ -1,0 +1,57 @@
+measured / formula, over 1 = the formula is too low
+                                                                    measured   high    low   m/high  m/low
+  dry sand                 wood 50 x 50, 250 deep, line 225 up, shp        41      42     37    0.98   1.11
+  dry sand                 wood 50 x 50, 250 deep, line 225 up, shd        37      36     34    1.03   1.10
+  dry sand                 wood 50 x 50, 250 deep, line 225 up, shd        37      33     32    1.13   1.16
+  dry sand                 wood 50 x 50, 250 deep, line 50 up, slp         62      61     58    1.02   1.07
+  dry sand                 wood 50 x 50, 250 deep, line 50 up, sld         81      76     66    1.07   1.23
+  dry sand                 wood 50 x 50, 500 deep, line 225 up, lhp       255     297    204    0.86   1.25
+  dry sand                 wood 50 x 50, 500 deep, line 225 up, lhp       263     267    193    0.98   1.36
+  dry sand                 wood 50 x 50, 500 deep, line 225 up, lhd       338     314    211    1.08   1.60
+  dry sand                 wood 50 x 50, 500 deep, line 225 up, lhd       317     317    212    1.00   1.50
+  dry sand                 wood 50 x 50, 500 deep, line 50 up, llp        343     335    252    1.02   1.36
+  dry sand                 wood 50 x 50, 500 deep, line 50 up, llp        386     372    270    1.04   1.43
+  dry sand                 wood 50 x 50, 500 deep, line 50 up, lld        432     451    307    0.96   1.40
+  dry sand                 wood 50 x 50, 500 deep, line 50 up, lld        437     459    304    0.95   1.44
+  dry sand                 wood 50 x 50, 250 deep, line 225 up, shp        98      70     50    1.39   1.97
+  dry sand                 wood 50 x 50, 250 deep, line 225 up, shd       100      71     50    1.41   2.01
+  dry sand                 wood 50 x 50, 250 deep, line 50 up, slp        135     113     83    1.20   1.63
+  dry sand                 wood 50 x 50, 250 deep, line 50 up, sld        160     127     88    1.26   1.81
+  dry sand                 wood 50 x 50, 500 deep, line 225 up, lhp       589     479    266    1.23   2.21
+  dry sand                 wood 50 x 50, 500 deep, line 225 up, lhp       492     484    268    1.02   1.84
+  dry sand                 wood 50 x 50, 500 deep, line 225 up, lhd       579     506    274    1.14   2.11
+  dry sand                 wood 50 x 50, 500 deep, line 225 up, lhd       525     489    269    1.07   1.95
+  dry sand                 wood 50 x 50, 500 deep, line 50 up, llp        706     644    368    1.10   1.92
+  dry sand                 wood 50 x 50, 500 deep, line 50 up, llp        692     650    368    1.06   1.88
+  dry sand                 wood 50 x 50, 500 deep, line 50 up, lld        768     682    379    1.13   2.03
+  dry sand                 wood 50 x 50, 500 deep, line 50 up, lld        720     657    371    1.10   1.94
+  dry sand, pipe           pipe 16 mm, 144 deep, medium dense               8       7      5    1.15   1.45
+  dry sand, pipe           pipe 16 mm, 144 deep, dense                     18      11      7    1.64   2.64
+  dry sand, pipe           pipe 16 mm, 216 deep, medium dense              24      19     13    1.29   1.88
+  dry sand, pipe           pipe 16 mm, 216 deep, dense                     41      33     17    1.24   2.37
+  sticky and rubbing       tine 25 mm wide, 51 deep, 123 cm/s             151      75     17    2.03   9.05
+  sticky and rubbing       tine 25 mm wide, 102 deep, 69 cm/s             268     230     50    1.17   5.34
+  sticky and rubbing       tine 25 mm wide, 152 deep, 5 cm/s              442     447     99    0.99   4.46
+  sticky and rubbing       tine 51 mm wide, 51 deep, 5 cm/s               110     111     33    1.00   3.37
+  sticky and rubbing       tine 51 mm wide, 102 deep, 121 cm/s            485     327     96    1.49   5.03
+  sticky and rubbing       tine 76 mm wide, 152 deep, 33 cm/s             886     780    276    1.14   3.22
+  sticky and rubbing       tine 102 mm wide, 102 deep, 5 cm/s             516     487    187    1.06   2.76
+  soaked clay, pulled fast rod 6.35 mm, 146 deep, line 19 up              112      82     77    1.36   1.45
+  soaked clay, pulled fast rod 6.35 mm, 140 deep, line 25 up              112      74     69    1.52   1.63
+  soaked clay, pulled fast rod 6.35 mm, 132 deep, line 34 up               94      64     59    1.47   1.59
+  sticky and rubbing       shaft 203 mm, 1219 deep, elastic silt, mean of 4   17348   21263   6053    0.82   2.87
+  sticky and rubbing       shaft 203 mm, 1219 deep, sandy lean clay, mean of 4   20462   24151   6501    0.85   3.15
+  sticky and rubbing       shaft 203 mm, 1219 deep, sandy silt to clay, mean of 4   20017   19223   5950    1.04   3.36
+  sticky and rubbing       shaft 229 mm, 1219 deep, silt to fat clay, mean of 4   16458   12029   4905    1.37   3.36
+  sticky and rubbing       shaft 229 mm, 1219 deep, sandy silt, mean of 4   20684   20779   5942    1.00   3.48
+
+GROUP: number, middle of measured/high (scatter as factor), measured/low (scatter)
+  dry sand                   25   high 1.08 (x/ 1.12)   low 1.57 (x/ 1.26)
+  dry sand, pipe              4   high 1.32 (x/ 1.16)   low 2.03 (x/ 1.30)
+  sticky and rubbing         12   high 1.12 (x/ 1.29)   low 3.88 (x/ 1.40)
+  soaked clay, pulled fast    3   high 1.45 (x/ 1.06)   low 1.56 (x/ 1.06)
+  tines alone: [2.03, 1.17, 0.99, 1.0, 1.49, 1.14, 1.06] low [9.05, 5.34, 4.46, 3.37, 5.03, 3.22, 2.76]
+
+LINE HIGH AGAINST LOW, Christensen, 250 mm deep, 225 against 50 mm up, same sand to 0.7 degrees: measured 0.67 ; plain lever sum (high formula): 0.59
+SPIRAL AGAINST PIPE of the same outside width (Jugdernamjil, figure 7): [0.67, 0.54, 0.92, 0.54]
+STAKE 35 x 22 mm, 300 deep, dry sandy clay loam, pulled 45 degrees up: 2390 N, so 1690 N level. High formula, 35 wide, 30 degrees, line 0 to 100 up, needs c of [16, 23] kPa; low formula [86, 126]

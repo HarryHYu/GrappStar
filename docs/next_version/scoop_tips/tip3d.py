@@ -8,7 +8,7 @@ import os, sys, math; H = os.path.dirname(os.path.abspath(__file__)); sys.path.i
 import numpy as np, trimesh, scoop_cad as SC; from numba import njit
 G = 9.81
 @njit(cache=True, fastmath=True)
-def soil(V, C, N, A, E, EN, X, R, k, g, K0, mu, q0, q1, cut, shape, F):
+def soil(V, C, N, A, E, EN, X, R, k, g, K0, mu, q0, q1, cut, shape, F, lam=0.):
     """force and moment (about X) of the sand on the body that moves with V = (v, w)"""
     F[:] = 0.
     for i in range(len(C)+len(E)):
@@ -24,6 +24,7 @@ def soil(V, C, N, A, E, EN, X, R, k, g, K0, mu, q0, q1, cut, shape, F):
         else:
             a = vn/s/.1; Kn = (.37+(.25-.37)*n2 if n2 > 0 else .37+(1-.37)*(-n2)**shape)*k
             p = z*(K0*g+(Kn-K0*g)*min(1., a)) if a > 0 else z*K0*g*max(0., 1+a)
+            if vn > 0: p += lam*g/G*vn*vn*min(1., z/.005)          # sand that must be pushed out of the way fast: only for a landing
             p *= A[i]; t0 = v0-vn*n0; t1 = v1-vn*n1; t2 = v2-vn*n2; q = mu*p/math.sqrt(t0*t0+t1*t1+t2*t2+1e-5)
             f0 = -p*n0-q*t0; f1 = -p*n1-q*t1; f2 = -p*n2-q*t2
         F[0] += f0; F[1] += f1; F[2] += f2; F[3] += r1*f2-r2*f1; F[4] += r2*f0-r0*f2; F[5] += r0*f1-r1*f0
@@ -35,14 +36,14 @@ KL = 2000.          # N/m, the line
 @njit(cache=True)
 def res(y, C, N, A, E, EN, X, R, eye, M, IB, hand, dt, sp, F, o, V0):
     """y = v, w at the end of the step. Weight + sand + line - mass x change of speed = 0. Line: spring, it can only pull"""
-    X2 = X+y[:3]*dt; R2 = rot(y[3:6]*dt)@R; soil(y, C, N, A, E, EN, X2, R2, sp[0], sp[1], sp[2], sp[3], sp[4], sp[5], sp[6], sp[7], F)
+    X2 = X+y[:3]*dt; R2 = rot(y[3:6]*dt)@R; soil(y, C, N, A, E, EN, X2, R2, sp[0], sp[1], sp[2], sp[3], sp[4], sp[5], sp[6], sp[7], F, sp[8])
     r = R2@eye; l = hand[:3]-X2-r; L = math.sqrt(l[0]**2+l[1]**2+l[2]**2); u = l/L; s = L-hand[3]; T = KL*.5*(s+math.sqrt(s*s+1e-8))
     F[0] += T*u[0]; F[1] += T*u[1]; F[2] += T*u[2]-M*G; F[3] += T*(r[1]*u[2]-r[2]*u[1]); F[4] += T*(r[2]*u[0]-r[0]*u[2]); F[5] += T*(r[0]*u[1]-r[1]*u[0])
     o[:3] = F[:3]-M*(y[:3]-V0[:3])/dt; o[3:6] = (F[3:6]-R2@(IB@(R2.T@(y[3:6]-V0[3:6])))/dt)/.05; return T
 @njit(cache=True)
-def pull(C, N, A, E, EN, X, R, eye, M, IB, sp, dt, U, n0, n, dist, tip):
+def pull(C, N, A, E, EN, X, R, eye, M, IB, sp, dt, U, n0, n, dist, tip, y0=np.zeros(6)):
     """n0 steps of coming to rest, then the hand walks. -> way of the hand, T, roll, nose depth, eye height, balance error"""
-    log = np.zeros((n0+n, 6)); y = np.zeros(6); F = np.zeros(6); o = np.zeros(6); o2 = np.zeros(6); J = np.zeros((6, 6)); e = X+R@eye; hand = np.array([e[0]+dist, e[1], .01, 9.])
+    log = np.zeros((n0+n, 6)); y = y0.copy(); F = np.zeros(6); o = np.zeros(6); o2 = np.zeros(6); J = np.zeros((6, 6)); e = X+R@eye; hand = np.array([e[0]+dist, e[1], .01, 9.])
     for i in range(n0+n):
         if i == n0: e = X+R@eye; hand[0] = e[0]+dist; hand[1] = e[1]; hand[3] = math.sqrt(dist**2+(e[2]-.01)**2)
         if i >= n0: hand[0] += U*dt
@@ -71,14 +72,15 @@ def body(p, extra=(), size=9.):
     e.append((np.array([L, 0, -p["edge"]/2])-c)/1e3); en.append([1, 0, 0, p["edge"]*p["nose"]*1e-6])
     q2 = m.copy(); q2.density = SC.RHO; d = q2.center_mass-c; I = q2.moment_inertia+g*((d@d)*np.eye(3)-np.outer(d, d))
     for w_, x in W[1:]: d = np.array(x)-c; I = I+w_*((d@d)*np.eye(3)-np.outer(d, d))
+    if p.get("two"): e += list((mirror(p, np.array(e)*1e3+c)-c)/1e3); en += [[*mirror(p, [q_[:3]], 0.)[0], q_[3]] for q_ in en]
     o = lambda a: np.ascontiguousarray(np.array(a, float))
-    return dict(C=o((cc-c)/1e3), N=o(nn_), A=o(aa*1e-6), E=o(e), EN=o(en), eye=o((SC.eye(p)-c)/1e3), tip=o((np.array([L, 0, 0])-c)/1e3), M=M/1e3, IB=o(I*1e-9), com=c, verts=o((m.vertices-c)/1e3), h1=p["h1"]/1e3, L=L/1e3)
+    return dict(C=o((cc-c)/1e3), N=o(nn_), A=o(aa*1e-6), E=o(e), EN=o(en), eye=o((SC.eye(p)-c)/1e3), tip=o((np.array([L, 0, 0])-c)/1e3), tip2=o((mirror(p, [[L, 0, 0]])[0]-c)/1e3), M=M/1e3, IB=o(I*1e-9), com=c, verts=o((m.vertices-c)/1e3), h1=p["h1"]/1e3, L=L/1e3)
 def start(b, roll, sink=.002):
     """nose and line end on the ground, turned by `roll` degrees round that line, then `sink` deep at its deepest point"""
     th = lambda t: trimesh.transformations.rotation_matrix(t, [0, 1, 0])[:3, :3]; t = math.atan2((b["eye"]-b["tip"])[2]-b["h1"]/2, (b["eye"]-b["tip"])[0]); R = trimesh.transformations.rotation_matrix(math.radians(roll), [1, 0, 0])[:3, :3]@th(t)
     X = np.array([0, 0, -sink-(b["verts"]@R.T)[:, 2].min()]); return X, R
 def go(b, so, roll, way=.8, cut=.4, k=None, mu=.45, dt=.002, U=.2, shape=1., sink=.001, dist=2., rest=.2):
-    ga, phi, c, q0, q1, x = so; k = STR if k is None else k; X, R = start(b, roll, sink); sp = np.array([k, ga, .5, mu, q0, q1, cut, shape])
+    ga, phi, c, q0, q1, x = so; k = STR if k is None else k; X, R = start(b, roll, sink); sp = np.array([k, ga, .5, mu, q0, q1, cut, shape, 0.])
     return pull(b["C"], b["N"], b["A"], b["E"], b["EN"], X, R, b["eye"], b["M"], b["IB"], sp, dt, U, int(rest/dt), int(way/U/dt), dist, b["tip"])
 STR = 3e5         # N/m3, pressing down, loose to firm dry grains of others 2 to 5e5 (same paper)
 def sands(n=24, seed=1):
@@ -86,6 +88,9 @@ def sands(n=24, seed=1):
     u = np.random.default_rng(seed).random((n, 3)); f = lambda a, b, x: a+(b-a)*x
     return [((f(14.5, 17, x[0])*1e3, 0, 0., .05e6*f(.6, 1.4, x[0]), .25e6*f(.6, 1.4, x[0]), x[2]), 1.2e5*(5/1.2)**x[0], f(.35, .55, x[1])) for x in u]
 def mm(s): return s/.8125
+def mirror(p, v, way=1.):
+    """points (or directions, way=0) mirrored at the plane of the arm's axis"""
+    t = math.radians(p["ang"]); n = np.array([-math.sin(t), 0, math.cos(t)]); v = np.asarray(v, float); h = np.array([p["hinge"], 0, 0])*way; return v-2*((v-h)@n)[:, None]*n
 def union(a): return trimesh.boolean.union(a, engine="manifold")
 def mesh(p):
     """scoop_cad's piece with the changes: vee (degrees, + = both sides higher than the middle), fin (mm down at the rear corners), wing (mm wider at the rear)"""
@@ -97,6 +102,8 @@ def mesh(p):
         f = math.radians(p["hoop"]+p["lean"]); hz = p["hoopz"]/math.cos(math.radians(p["hoop"])); ap = np.array([hz*math.cos(f), 0, hz*math.sin(f)]); r_ = p["bar"]/2; c_ = w-r_-.5
         hoop = [SC.bar((-back*a*c_-3*math.cos(f), k*c_, a*c_+.5), ap+np.array([0, -k, 0]), r_) for k in (1, -1)]+([h[2]] if p["strut"] else [])
         m_ = p["rim"]; rim = [SC.hull([(x-back*a*abs(y), k*y, z+a*abs(y)) for y in (0, w-1) for x, z in ((-2, -.5), (-2, m_*.8), (m_*.6, m_*.8), (m_*1.6, -.2))]) for k in (1, -1)]; m = union([*H, A, *hoop, *rim])
+    elif p.get("two"):          # a second blade, mirrored at the line of the arm; no hoop, no wrong side
+        b, A, h = SC.parts(p); m = union([b, A, h[-1], SC.hull(mirror(p, b.vertices)), SC.hull(mirror(p, h[-1].vertices))])
     else: m = SC.solid(p)
     X = []
     for k in (1, -1):

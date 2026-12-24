@@ -65,6 +65,9 @@ async function bench(root, mode) {
     if (b) pick.scrollTo({ left: b.offsetLeft - (pick.clientWidth - b.offsetWidth) / 2, top: b.offsetTop - (pick.clientHeight - b.offsetHeight) / 2, behavior: calm ? 'auto' : 'smooth' });
     tags();
   };
+  // the row of names goes on to the right: an arrow says so until its end is reached
+  const edge = () => pick.classList.toggle('end', pick.scrollLeft + pick.clientWidth > pick.scrollWidth - 8);
+  pick.addEventListener('scroll', edge, { passive: true }); new ResizeObserver(edge).observe(pick); edge();
   pick.addEventListener('click', e => {
     const b = e.target.closest('button');
     if (!b) return;
@@ -112,7 +115,7 @@ async function bench(root, mode) {
   const fail = () => {
     root.classList.add('off');
     const img = $('.poster', root), v = document.createElement('video');
-    Object.assign(v, { src: img.dataset.film, muted: true, loop: true, playsInline: true, controls: true, autoplay: !calm, poster: img.src, className: 'poster' });
+    Object.assign(v, { preload: calm || thin ? 'none' : 'auto', autoplay: !calm && !thin, src: img.dataset.film, muted: true, loop: true, playsInline: true, controls: true, poster: img.src, className: 'poster' });
     v.setAttribute('aria-label', img.alt + ', turning');
     v.addEventListener('error', () => v.replaceWith(img), { once: true });
     img.replaceWith(v);
@@ -574,16 +577,16 @@ const update = () => {
   if (i < 0) i = last;
   const t = clamp((L - spots[i].a) / spots[i].h), [a, b] = PLAN[i].text, on = (i ? smooth(t, a, a + FADE) : 1) * (1 - smooth(t, b - FADE, b));
   caps.forEach((c, k) => {
-    const o = k === i ? on : 0;
-    c.style.setProperty('--o', o.toFixed(3));
+    const o = k === i && on > .5 ? 1 : 0;               // the words are there or not: whoever stops scrolling half way never reads half a caption
+    c.style.setProperty('--o', o);
     c.style.visibility = o < .01 ? 'hidden' : '';
   });
   const over = i === last ? smooth(t, .86, .93) : 0;
   end.style.setProperty('--o', over.toFixed(3));
   end.style.visibility = over < .01 ? 'hidden' : '';
   side.classList.toggle('gone', over > .3);
-  film.style.setProperty('--h', (i ? 0 : on).toFixed(3));
-  film.style.setProperty('--v', (i ? on : 0).toFixed(3));
+  film.style.setProperty('--h', i || on < .5 ? 0 : 1);
+  film.style.setProperty('--v', i && on > .5 ? 1 : 0);
   place = i + t;
   stage?.setScroll(i, t);
   knots.style.setProperty('--f', clamp((i + t) / last).toFixed(4));
@@ -1476,7 +1479,8 @@ document.querySelectorAll('video[data-play]').forEach(v => {
   if (!still) new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? v.ended || v.play().catch(() => {}) : v.pause()), { threshold: .4 }).observe(v);
 });
 // the loop behind a page's head lies over the picture and shows itself once it runs
-if (!still) document.querySelectorAll('video[data-src]').forEach(v => {
+const ready = fn => document.readyState === 'complete' ? fn() : addEventListener('load', fn, { once: true });      // the picture and the words first, then the film
+if (!still) ready(() => document.querySelectorAll('video[data-src]').forEach(v => {
   const hush = v.parentElement.querySelector('.hush');
   let held = false;
   v.addEventListener('playing', () => { v.classList.add('on'); hush.hidden = false; }, { once: true });
@@ -1491,7 +1495,7 @@ if (!still) document.querySelectorAll('video[data-src]').forEach(v => {
     if (!v.src) v.src = v.dataset.small && innerWidth * devicePixelRatio < 1300 ? v.dataset.small : v.dataset.src;
     if (!held && !v.ended) v.play().catch(() => {});
   })).observe(v);
-});
+}));
 
 function whileSeen(el, on, off) {
   const io = new IntersectionObserver(es => { for (const e of es) (e.isIntersecting ? on : off)(); });
@@ -1537,7 +1541,7 @@ function dartSVG({ arm = 49.75, leg = 0, body = 'currentColor', skin = body, dri
     const dec = (m[2].split('.')[1] || '').length, val = +m[2].replace(/,/g, ''), t0 = performance.now(), len = 1100;
     el.style.minWidth = el.offsetWidth + 'px'; el.style.display = 'inline-block';
     const step = now => {
-      const t = clamp((now - t0) / len), s = 1 - Math.exp(-5.2 * t) * Math.cos(5.4 * t) * (1 - t);
+      const t = clamp((now - t0) / len), s = 1 - (1 - t) ** 4;                 // never past the number: a figure that is too high for a moment is a wrong figure
       el.textContent = t < 1 ? m[1] + (val * s).toLocaleString('en-AU', { minimumFractionDigits: dec, maximumFractionDigits: dec }) + m[3] : end;
       if (t < 1) requestAnimationFrame(step);
     };

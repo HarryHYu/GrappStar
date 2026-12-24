@@ -84,7 +84,7 @@ def film(m):
     n,alt,note=(m.group(1).split('|')+['',''])[:3]
     if not film_there(n): return ''
     once='' if n=='cut15' else ' loop'
-    return (f'<figure class="late reel"><video data-play data-poster="{poster(n)}" muted{once} playsinline controls preload="none" width="1280" height="720" aria-label="{alt}">'
+    return (f'<figure class="late reel"><video data-play data-poster="{poster(n)}"{f' poster="{poster(n)}"' if n=='cut15' else ''} muted{once} playsinline controls preload="none" width="1280" height="720" aria-label="{alt}">'
             f'<source src="media/films/{n}.mp4" type="video/mp4"></video><figcaption><b>Computer picture, calculated, not filmed.</b> <span class="dim">{note}</span></figcaption></figure>')
 def wide(m):
     n,alt,title,text=(m.group(1).split('|')+['',''])[:4]
@@ -154,7 +154,7 @@ def page(name):
   <a class="nextup" href="{nx[0]}.html"><span class="dim">{ftxt}</span><b>{nx[1]}</b></a>
   <div class="hole" aria-hidden="true"></div>
   <div class="cols">
-    <div class="small dim m"><p>State of 23 December 2026. No complete machine exists yet, nothing of this version has been fired, and no drill of it has been in soil. Hollow figures on this site are calculated, solid ones are real.</p><p>Pictures are rendered from the drawings. Built with the help of AI.</p></div>
+    <div class="small dim m"><p>State of 24 December 2026. No complete machine exists yet, nothing of this version has been fired, and no drill of it has been in soil. Hollow figures on this site are calculated, solid ones are real.</p><p>Pictures are rendered from the drawings. Built with the help of AI.</p></div>
     <ul class="small">{''.join(f'<li><a href="{n}.html">{t}</a></li>' for n,t in NAV[:len(NAV)//2])}</ul>
     <ul class="small">{''.join(f'<li><a href="{n}.html">{t}</a></li>' for n,t in NAV[len(NAV)//2:])}<li><a href="proof.html#made">How it was made</a></li><li><a href="story.html">How it got here</a></li><li><a href="data.html">Open data</a></li></ul>
   </div>

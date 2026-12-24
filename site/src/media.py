@@ -110,6 +110,8 @@ for name, (film, box, circle) in HEADS.items():
     im = Image.open(png).convert('RGB')
     if im.width < 1600:
         im = im.resize((1600, 900), Image.LANCZOS)
-    im.save(f'{OUT}/{name}.webp', quality=82, method=6)
+    for q in range(82, 58, -4):                                             # the first picture of a page: at most 100 KB, so that it is there within 3 s on a slow line
+        im.save(f'{OUT}/{name}.webp', quality=q, method=6)
+        if os.path.getsize(f'{OUT}/{name}.webp') < 100_000: break
     os.remove(png)
     print(f'{OUT}/{name}.webp', im.size, os.path.getsize(f'{OUT}/{name}.webp') // 1024, 'KB', flush=True)

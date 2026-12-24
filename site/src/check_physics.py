@@ -304,6 +304,8 @@ for i, r in enumerate(S3):
 n8 = [len(S1), sum(r['state'] == 'measured' for r in S3), sum(r['freed_group'].startswith('never') for r in S1), sum('not stated' in r['mass_kg'] for r in S1)]
 for w in (f'{n8[0]} public reports of robots that got stuck, and {n8[1]} anchors that somebody', f'{n8[2]} of the {n8[0]} were never recovered', f'{n8[3]} reports give no mass', 'A tent stake of 14 g held 243 N in loam, a thrown plough of 250 g held 75 N'):
     if w not in flat(pg) + pg: bad8.append('not on the data page: ' + w)
+g8 = {k: sum(r['ground_group'].startswith(k) for r in S1) for k in ('loose', 'hard', 'mud')}
+if f'We read {n8[0]} public reports of stuck robots. Only {g8["loose"]} of them were in loose soil. {g8["hard"]} were caught on hard things like rails, pipes and rubble, and {g8["mud"]} were in mud' not in flat(open(SITE + '/why.html', encoding='utf8').read()): bad8.append('why.html counts the stuck robots in another way')
 if len(re.findall('<tbody ', pg)) != len(S1) + len(S3): bad8.append('the page has another number of lines')
 # the three answers of "Try it" for a browser without JavaScript
 plain = json.loads(subprocess.run(['node', '--input-type=module', '-e', f'import {{advise}} from "file://{JSF}"; const q = {{mass: 3, slope: 0, locked: false, ground: "sand"}}; console.log(JSON.stringify([true, false].map(stuck => advise({{...q, stuck}})).map(a => [a.way, a.verdict, a.limit.toFixed(2)])))'], capture_output=True, text=True, check=True).stdout)

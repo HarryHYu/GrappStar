@@ -5,7 +5,8 @@
 #   bash get.sh mac         print files, sheets and programs for the Mac
 #
 # Type the same line again after a break: it goes on where it stopped. Type it again later: it brings the newest files.
-# It never throws away a file you changed. The folder is GrappStar in your home folder.
+# It never throws away a file you changed or work you committed: when they are in the way it stops, or lays a copy beside the folder
+# (tried with 17 kinds of old folders: scripts/test_get.py). The folder is GrappStar in your home folder.
 # For tests only: GRAPPSTAR_DIR, GRAPPSTAR_URL and GRAPPSTAR_BRANCH change the folder, the address and the branch.
 
 JETSON="jetson jetson_smart firmware scripts"
@@ -44,6 +45,37 @@ packets() {
 }
 packet() { g -c fetch.negotiationAlgorithm=noop fetch -q origin --no-tags --no-write-fetch-head --filter=blob:none --stdin <.git/get_packet; }
 
+# a name beside the folder that is still free
+free() { local f="${dir}_$1"; while [ -e "$f" ]; do f="${f}er"; done; printf '%s' "$f"; }
+
+# own work is in the way: say so, change nothing, one line to type
+mine() { stop "$1 Nothing was changed. Type: mv $dir $(free mine)   Then the same line again. Your own files are then in the folder $(basename "$(free mine)")."; }
+
+# files in an old folder that the project does not know, or that were changed; at most a dozen names
+own_files() {
+  local t; t="$(mktemp)" && rm -f "$t"
+  ( cd "$1" && if git rev-parse -q --verify HEAD >/dev/null; then
+      GIT_INDEX_FILE="$t" git read-tree HEAD 2>/dev/null
+      { GIT_INDEX_FILE="$t" git ls-files -o --directory; export GIT_INDEX_FILE="$t"; $(command -v timeout >/dev/null && echo timeout 120) git update-index -q --refresh >/dev/null; GIT_INDEX_FILE="$t" git diff-files --name-only --diff-filter=M; } 2>/dev/null
+    else ls -A | grep -vx .git; fi ) | sort -u | head -n 12
+  rm -f "$t" "$t.lock"
+}
+
+# before all files are written again: whatever is on the disk and is no known version of the project goes into a folder beside it
+keep_yours() {
+  local to n=0 p
+  to="$(free yours)"
+  for p in "$ref" HEAD "$old"; do [ -n "$p" ] && git ls-tree -r "$p" 2>/dev/null; done | cut -c 13-52 >.git/get_known
+  git -c core.quotePath=false ls-tree -r --name-only "$ref" -- $folders | while IFS= read -r p; do [ -f "$p" ] && [ -s "$p" ] && printf '%s\n' "$p"; done >.git/get_here
+  git hash-object --no-filters --stdin-paths <.git/get_here | paste - .git/get_here | awk 'NR==FNR { k[$1]; next } !($1 in k)' .git/get_known - | cut -c 42- >.git/get_yours
+  while IFS= read -r p; do
+    mkdir -p "$to/$(dirname "$p")" && cp -p "$p" "$to/$p" || stop "I cannot lay your file $p aside. Nothing was changed."
+    n=$((n + 1))
+  done <.git/get_yours
+  rm -f .git/get_known .git/get_here .git/get_yours
+  [ $n = 0 ] || say "   $n files here were not the project's own. Copies of them are now in $to."
+}
+
 # writes all files as they are in the newest state, only for a folder in which nobody has changed anything yet
 fresh() { GIT_LFS_SKIP_SMUDGE=1 g read-tree --reset -u HEAD; }
 
@@ -76,12 +108,14 @@ main() {
     stop "there is already a folder $dir that did not come from here. Give it another name, then type the same line again."
   fi
 
-  # an older try to get the whole project, not finished: it goes aside, nothing in it is deleted
-  if [ -e "$dir/.git" ] && [ ! -e "$dir/.git/get_not_done" ] && [ "$(git -C "$dir" config core.sparseCheckout)" != true ]; then
-    if [ -z "$(git -C "$dir" ls-files | head -n 1)" ] || [ "$(git -C "$dir" ls-files -d | grep -c .)" -gt 100 ]; then
-      f="${dir}_old"; while [ -e "$f" ]; do f="${f}er"; done
-      mv "$dir" "$f" || stop "I cannot rename the folder $dir."
-      say "An older try was not finished. It now lies in $f. Look into it: is nothing of yours in it? Then you may delete it."
+  # an older try that was not finished (Ctrl C, "checkout failed"), or a git folder of somebody else: it goes aside, nothing in it is changed or deleted
+  local aside=""
+  if [ -e "$dir/.git" ] && [ ! -e "$dir/.git/get_not_done" ] && [ -n "$(ls -A "$dir" | grep -vx .git)$(git -C "$dir" rev-parse -q --verify HEAD)" ]; then
+    if [ -z "$(git -C "$dir" ls-files | head -n 1)" ] || ! git -C "$dir" rev-parse -q --verify HEAD >/dev/null || { [ "$(git -C "$dir" config core.sparseCheckout)" != true ] && [ "$(git -C "$dir" ls-files -d | grep -c .)" -gt 100 ]; }; then
+      aside="$(free old)"
+      mv "$dir" "$aside" || stop "I cannot rename the folder $dir."
+      say "An older try was not finished. It now lies in $aside. Nothing in it was changed. Do not delete it: your own files are in there."
+      own_files "$aside" | sed 's/^/     /'
     fi
   fi
 
@@ -114,8 +148,12 @@ main() {
   # new: nothing of yours can be in it, because it never was complete
   new=no
   { [ -e .git/get_not_done ] || ! git rev-parse -q --verify HEAD >/dev/null; } && new=yes
+  if [ $new = no ] && [ "$(git symbolic-ref -q --short HEAD)" != "$branch" ]; then
+    mine "this folder is on another branch, an old one or your own."
+  fi
   if [ $new = no ] && [ "$(git config core.sparseCheckout)" != true ]; then
-    say "   This is a copy of the whole project. It stays as it is and only gets the newest files."
+    say "   This is a copy of the whole project. It stays as it is and only gets the newest files. That can take long."
+    say "   Rather a small new one? Hold Ctrl, tap C. Type: mv $dir $(free mine)   Then the same line again."
     folders=""
   fi
   [ $new = yes ] && : >.git/get_not_done
@@ -126,9 +164,6 @@ main() {
   else
     try g fetch -q --no-tags origin "+refs/heads/$branch:$ref"
   fi
-  if [ $new = no ] && [ "$(git symbolic-ref -q --short HEAD)" != "$branch" ]; then
-    stop "this folder is on another branch. Type: cd $dir && git checkout $branch   Then the same line again."
-  fi
 
   say "2 of 3  The files ..."
   for f in $folders; do packets "$ref:$f" "$f"; done
@@ -137,19 +172,26 @@ main() {
     git update-ref "refs/heads/$branch" "$ref"
     git config "branch.$branch.remote" origin
     git config "branch.$branch.merge" "refs/heads/$branch"
+    keep_yours
     cone $folders
     try fresh
   else
     if [ "$(git rev-parse HEAD)" != "$(git rev-parse "$ref")" ]; then
       if [ "$(git rev-parse HEAD)" = "$old" ]; then
+        # git would write over a file of yours that has the name of a new one
+        for f in $(git diff --name-only --no-renames --diff-filter=A HEAD "$ref" -- $folders | tr ' ' '?'); do
+          [ -e "$f" ] && mine "your own file $f has the name of a new file of the project."
+        done
         # nothing changed here: then a break in the middle of writing can be repaired by writing all of it again
         [ -n "$folders" ] && git diff --quiet HEAD -- 2>/dev/null && : >.git/get_not_done
         GIT_LFS_SKIP_SMUDGE=1 g reset -q --keep "$ref"
       else
+        # work was committed here and the newest state does not have it
+        git merge-base --is-ancestor HEAD "$ref" 2>/dev/null || git merge-base --is-ancestor "$ref" HEAD 2>/dev/null || mine "somebody saved own work in this folder (git commit), and there are newer files too."
         GIT_LFS_SKIP_SMUDGE=1 g merge -q --ff-only "$ref"
       fi || {
         [ -e .git/get_not_done ] && stop "the line broke. Type the same line again, it goes on from here."
-        stop "a file was changed here, and the newest files touch it too. Type: cd $dir && git stash   Then the same line again."
+        mine "a file was changed here, and the newest files touch it too."
       }
     fi
     for f in $folders; do
@@ -162,7 +204,13 @@ main() {
   say "3 of 3  Check ..."
   [ "$(lost)" = 0 ] || stop "$(lost) files are not there yet. Type the same line again."
   for f in $folders; do [ -d "$f" ] || stop "the folder $f is not there. Type the same line again."; done
-  [ -n "$folders" ] && git rev-parse HEAD >.git/get_done
+  # only the project's own state is remembered as "nothing of yours in it": never a state with own commits
+  if [ -n "$folders" ] && [ "$(git rev-parse HEAD)" = "$(git rev-parse "$ref")" ]; then git rev-parse HEAD >.git/get_done; else rm -f .git/get_done; fi
+  if [ -n "$aside" ]; then                                   # the settings of the operator page and the lens come along
+    ( cd "$aside" && ls jetson/settings.json jetson/calib/*.local.json 2>/dev/null ) | while IFS= read -r f; do
+      [ -e "$f" ] || { mkdir -p "$(dirname "$f")"; cp -p "$aside/$f" "$f" && say "   Your $f came along."; }
+    done
+  fi
   rm -f .git/get_not_done .git/get_packet
   say ""
   say "DONE. Everything is in $dir, state of $(git log -1 --format=%cd --date=format:'%d %B %Y, %H:%M')."

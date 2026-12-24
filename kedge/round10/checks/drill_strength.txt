@@ -1,14 +1,14 @@
 today
    40 N on the dart                 at x 47: core 9.47, bending 506 N mm, plastic alone 6.1 MPa, with the steel shaft inside 3.6 MPa (layers of PLA hold about 15)
    40 N on the dart                 at x 60: core 8.39, bending 246 N mm, plastic alone 4.3 MPa, with the steel shaft inside 2.0 MPa (layers of PLA hold about 15)
-   75 N on the dart (winch stall)   at x 47: core 9.47, bending 948 N mm, plastic alone 11.5 MPa, with the steel shaft inside 6.7 MPa (layers of PLA hold about 15)
-   75 N on the dart (winch stall)   at x 60: core 8.39, bending 461 N mm, plastic alone 8.1 MPa, with the steel shaft inside 3.7 MPa (layers of PLA hold about 15)
+   75 N on the dart (design pull)   at x 47: core 9.47, bending 948 N mm, plastic alone 11.5 MPa, with the steel shaft inside 6.7 MPa (layers of PLA hold about 15)
+   75 N on the dart (design pull)   at x 60: core 8.39, bending 461 N mm, plastic alone 8.1 MPa, with the steel shaft inside 3.7 MPa (layers of PLA hold about 15)
    thread height 3.3 at the top to 5.0 at the point
    the most torque the software allows, 0.122 N m, on the edge of the thread: 15 N in all; root shear over one turn, 0.6 to 3 thick: under 0.3 MPa
 next round
    40 N on the dart                 at x 47: core 9.48, bending 546 N mm, plastic alone 6.6 MPa, with the steel shaft inside 3.9 MPa (layers of PLA hold about 15)
    40 N on the dart                 at x 60: core 8.49, bending 286 N mm, plastic alone 4.8 MPa, with the steel shaft inside 2.3 MPa (layers of PLA hold about 15)
-   75 N on the dart (winch stall)   at x 47: core 9.48, bending 1023 N mm, plastic alone 12.4 MPa, with the steel shaft inside 7.2 MPa (layers of PLA hold about 15)
-   75 N on the dart (winch stall)   at x 60: core 8.49, bending 536 N mm, plastic alone 9.1 MPa, with the steel shaft inside 4.3 MPa (layers of PLA hold about 15)
+   75 N on the dart (design pull)   at x 47: core 9.48, bending 1023 N mm, plastic alone 12.4 MPa, with the steel shaft inside 7.2 MPa (layers of PLA hold about 15)
+   75 N on the dart (design pull)   at x 60: core 8.49, bending 536 N mm, plastic alone 9.1 MPa, with the steel shaft inside 4.3 MPa (layers of PLA hold about 15)
    thread height 1.8 at the top to 3.5 at the point
    the most torque the software allows, 0.122 N m, on the edge of the thread: 19 N in all; root shear over one turn, 0.6 to 3 thick: under 0.3 MPa

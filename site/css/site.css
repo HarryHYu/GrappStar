@@ -738,3 +738,9 @@ table.guess{margin:18px 0 14px;font-size:16px}.guess caption{padding-bottom:4px}
 .way .range{top:0;bottom:0;border:1.5px solid currentColor;background:repeating-linear-gradient(115deg,color-mix(in srgb,currentColor 38%,transparent) 0 2px,#0000 2px 9px)}.way .gives{top:8px;height:14px;border-radius:2px;background:#6d675f}.way .best{top:3px;height:24px;width:4px;translate:-50%;background:currentColor}
 .way[data-v=yes] .gives{background:#2f7d4d}.way[data-v=no] .gives{background:#b9442a}.way p:first-child span{font-weight:700}
 .p-next .ways figure{margin:16px 0}
+
+/* ---------- where would it be a yes: three worlds, one scale of weight */
+.yes-knobs{padding-top:0}#w-say{min-height:3.2em}.worlds{display:grid;gap:26px clamp(24px,3vw,48px);margin-top:18px}@media(min-width:1000px){.worlds{grid-template-columns:repeat(3,minmax(0,1fr))}}.world h3{margin:0;font-size:clamp(19px,1.7vw,24px)}.world p{margin:4px 0 10px}
+.reach{display:grid;grid-template-columns:5.6em minmax(0,1fr) 4.4em;gap:10px;align-items:center;margin:6px 0;font-size:15px}.reach:nth-of-type(1){margin-bottom:12px}.reach .lane{position:relative;height:26px;overflow:hidden}.reach .lane i{position:absolute;top:0;bottom:0}.reach .sure{left:0;background:#2f7d4d}.reach .maybe{right:0;background:repeating-linear-gradient(115deg,color-mix(in srgb,currentColor 34%,transparent) 0 2px,#0000 2px 9px);border:1.5px solid color-mix(in srgb,currentColor 40%,transparent)}.reach .me{width:5px;translate:-50%;background:var(--rope)}
+.reach.axis{margin:0}.reach.axis .lane{height:20px;overflow:visible}.reach.axis .lane span{position:absolute;translate:-50%;white-space:nowrap}
+.reach>span{white-space:nowrap}#w-say{margin-top:22px}@media(max-width:640px){.wideonly{display:none}}

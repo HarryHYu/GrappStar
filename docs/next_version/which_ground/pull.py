@@ -7,7 +7,7 @@ G = 9.81; MASS = (2, 5, 10, 30, 60)
 LOCKED = ((.77, 6.95, 2.0), (1.32, 10.85, 2.8), (1.71, 14.65, 3.4), (2.48, 23.6, 4.5))
 # dug in to the axles, share of the weight low / best / high: PULL_SECOND_OPINION.md (calculated; small rovers need more for each kg). 60 kg: same as 30, guessed
 DEAD = {2: (.92, 1.58, 3.0), 5: (.8, 1.3, 2.3), 10: (.8, 1.2, 2.1), 30: (.8, 1.0, 1.8), 60: (.8, 1.0, 1.8)}
-TURN = (0.0, .3, .8)                                     # mostly judgement
+TURN = (0.0, .3, .8)                                     # mostly judgement. Careful: 0.6, two numbers of others, docs/report/PULL_TO_WEIGHT.md and careful.py
 def share(m, k):
     """dead wheels, between the masses of the table"""
     ms = sorted(DEAD); m = min(max(m, ms[0]), ms[-1])

@@ -48,6 +48,61 @@ Small numbers: three readers each, one invented hand, and set 2 is not the same 
 
 **One fresh reader** with only the page, on the pounds evening: 1.4 minutes, 18 of 18 numbers right, one message with two questions. One of them was not on the page: were the numbers perhaps changed to kg already? It is there now, with six smaller repairs. That last version was not played again.
 
+## The evening after the first sand morning, played with invented photos
+
+`make_photos.py FOLDER --sand clear` (or `no_easier`, `trap`) draws four photos of the long page "Sand test, morning 1", 18 pulls, and a message.
+
+| Morning | What the command says |
+|---|---|
+| Clear | locked 1.0, free 0.5, turned 0.3 times its weight, each with our guess beside it, ready for the letter. The scoop morning stays |
+| Turned wheels no easier | 0.7 times: a light anchor is most likely not worth building. No scoop is printed |
+| Trap: damp below 5 cm, helper's push forgotten, one round not whole, 16 kg over the stop, scale in pounds | no result, no number for the letter, the whole morning again on dry sand |
+
+| What went wrong before | Now |
+|---|---|
+| Three whole rounds of six already gave the middle of each kind, and so the comparison | nothing before the sixth round, neither in the report nor in the list of our guesses |
+| **The helper's push was missing: 0.7 kg were added, and nobody was told that it is a guess** | said each time, and the number is "NOT READY" for the letter. It can still be measured at home |
+| Damp sand counted as dry sand | the line "dry and loose down to". Under 18 cm: no result |
+| 17 kg were taken although the page says stop at 15 | asked back |
+| The locked pull of a round without a free one fell out without a word | it is counted and the missing pull is named |
+| "Times its weight" was worked out nowhere | "Numbers for the letter", only complete ones say measured |
+
+**One fresh reader** with only the page, on the trap evening: 1.2 minutes, all 30 boxes right, five questions in one message, no trap taken. They found one more hidden guess (the push, in the damp case) and unclear places. Repaired after that, not played again.
+
+**Asked for, and on the sand page since the same day:** a box "Cart and load ____ kg" (all "times its weight" hang on it), "Dry down to ____ cm" beside "loose down to", "2 litres show ____ kg / lb", and more than 3 mm between the two strokes in "how it ended": a ring that touches a stroke looks like a b for broke.
+
+## Page 9, and the days that go well
+
+**The new page 9** (three lines of Y and N), one fresh reader, two photos: 0.8 minutes, all boxes right. The trap: try 7 lay on its hoop, the student wrote Y. With that Y the command says "print the big scoop", 4.4 hours. The reader asked, typed N by the page's own rule, and said: not yet, line C comes next. Repaired afterwards: "tap Done" no longer comes for an unfinished test, and our guess (6 of 10) is no longer denied.
+
+**Two garden mornings and the first sand morning in a row**, believable invented numbers. What did not fit together:
+
+| Found | Now |
+|---|---|
+| The same comparison stood there as 1.25 and as 1.26 (two ways to take the middle) | one number, 1.25, also in the list of our guesses |
+| Our guess ended at 11.0 on one page and at 11.2 on the other | 11 |
+| 5.25 became 5.2, and "0.9 on the scale plus 0.8" was called 1.8 | rounded as at school, 5.3. The sum is written out: 0.95 + 0.8 = 1.75 |
+| Two garden days, only the first one named | both days |
+| The numbers for the letter stood there twice | once |
+| Five sections before a student finds what to write | the first page is "One page to write from": facts, our guesses, sentences that may not be written, the plan. The details begin on page two |
+
+## Does the page lead a tired writer to a false sentence?
+
+A fresh reader played a tired student and wrote 100 words from the page alone, once for an invented good week, once for a bad one (drill no, scoop slid). Then a second reader with the repaired page. The drafts are thrown away, no student uses them.
+
+| What the tired writer wrote | What led there | Now |
+|---|---|---|
+| "a rover can pull itself out with a drill anchor" | the page never said what is asked, and that it is not answered | both stand at the top |
+| "the screw is stronger than what the cart needs" | 7.8 kg and 5.3 kg, both in kg, two different grounds | forbidden, right beside the numbers |
+| "our idea failed" and "our plan can go on" | "Plan NO" and "Plan YES" without a word | one sentence says what it means and what not |
+| "a 3 kg rover could be pulled out by a small anchor" | "the door stays open" | "that only means that we go on testing: no anchor has pulled this cart" |
+| "our dart cannot anchor in this soil" | the page said so itself | "one drill, turned by hand. The dart was not tried" |
+| "just as calculated" | a range from 1.1 to 11 kg | "too wide to test anything" |
+| "when the wheels turned" | "turned slowly by a helper" | "turned by a helper with sticks, only the first 4 cm" |
+| the ratio of 0.8 read backwards | "free wheels needed 0.8 times as much" | "turned wheels needed MORE pull. We had guessed the opposite" |
+
+**The finding: a ban works when it stands beside its number, and a verdict needs its limit in the same sentence.** A list of bans at the end was passed over. Two readers, language programs, no tired student. After the second one the page was repaired once more and not tried again.
+
 ## Boxes that make reading hard: a list for the owners of the pages
 
 ![Four places where the form itself causes the trouble](narrow_boxes.png)
@@ -61,5 +116,7 @@ Small numbers: three readers each, one invented hand, and set 2 is not the same 
 | 5 | Thin folder, 4 and 9 | no line for the day at the table (page 4 only inside the box of the guess, for one day) | "Date ____" above each table |
 | 6 | Thin folder, 12 | the "kg" of "Cart and load" falls into the next line | a shorter date line |
 | 7 | Thin folder, 8 and 12 | no place for what the scale shows with 2 litres | "2 litres showed ____ kg / lb" beside the date |
+
+**Repaired by the owners on the same day** (the picture shows the old pages): 14 mm lines and a printed point on page 4, wider lines on page 8, a date at each table, one row for "Cart and load", six boxes on the motor page. Page 9 is now only the drops, with Y and N. The six boxes of the motor page stand 5 mm apart now. Still open: "2 litres showed" on pages 8 and 12.
 
 The forms of the test kit were looked at too: units and day are printed, the boxes are wide enough. Nothing changed there.

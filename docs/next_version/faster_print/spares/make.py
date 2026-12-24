@@ -6,6 +6,7 @@ import numpy as np, draw as D; from attack import R, ROOT, cut; from sign import
 SRC = "kedge/pack_v37/3_dart_test_build_PLA.3mf"; OUT = H + "/ready"; PDF = H + "/SPARE_PIECES.pdf"
 SMALL = ["hatch", "leg_coupler_L", "leg_coupler_R", "leg_coupler_spare_1", "leg_coupler_spare_2", "coupler_L", "coupler_R", "deck2", "deck", "leg_carrier", "cap_L", "cap_R", "tail_plate"]
 HELD = {"leg_carrier", "cap_L", "cap_R", "cover_top", "cover_belly", "righting_leg", "drill_leg_L", "drill_leg_R", "drill_leg_L_auger", "drill_leg_R_auger"}          # these keep their support: it carries a seat of a screw, a hook in the air, a tube
+WIDE = {"cover_top", "cover_belly"}          # 94 and 136 mm high on a thin edge: rim 12 mm instead of 8, it is cut off anyway
 RIM = {"cover_top", "cover_belly", "righting_leg", "drill_leg_L_auger", "drill_leg_R_auger"}          # as on the big plate
 # file, pieces, title, what to do when it broke, look
 L = [("lid", ["hatch"], "Lid", "A thin tongue gone: <b>tape over the lid, build on.</b> New one only if it falls off."),
@@ -33,17 +34,17 @@ def put(P, names):
 def one(l):
     k, names, *_ = l; P = {n: (v, t) for n, v, t in R.read(os.path.join(ROOT, SRC))}; q = put(P, names); held = [n for n in names if n in HELD]; f = f"{OUT}/{k}.3mf"
     old = (sign(f), open(f, "rb").read()) if os.path.exists(f) else None
-    R.write(f, q, R.Job(f, "PLA", [n for n in names if n in RIM] or None, supports="tree" if held else "", support_only=held or None), R.picture(q, R.COLOUR["PLA"]))
+    R.write(f, q, R.Job(f, "PLA", [n for n in names if n in RIM] or None, supports="tree" if held else "", support_only=held or None, brim_mm=12. if set(names) <= WIDE else 8.), R.picture(q, R.COLOUR["PLA"]))
     if old and old[0] == sign(f): open(f, "wb").write(old[1])
     r = cut(f); assert not r.get("stopped") and not r["warnings"] and r["outside"] == "false" and r["support"] == bool(held), (k, r); return dict(file=k + ".3mf", pieces=names, minutes=round(r["h"] * 60), grams=r["g"], support=held, sign=sign(f), longest_bridge_mm=r["longest_bridge"])
 def page(J):
     P = {n: (v, t) for n, v, t in R.read(os.path.join(ROOT, SRC))}; c = ""
     for l, r in zip(L, J["files"]):
         q = put(P, l[1]); v = np.concatenate([a for _, a, _ in q]); o = np.cumsum([0] + [len(a) for _, a, _ in q]); t = np.concatenate([b + s for (_, _, b), s in zip(q, o)]); big = max(np.ptp(v, axis=0)); im, _ = D.draw(v, t, None, D.camera(25, 32), px=min(14, 620 / big), pad=2); b = io.BytesIO(); im.quantize(48).save(b, "PNG", optimize=True)
-        s = "Support: take it off as the sheet Take the supports off shows." if r["support"] else "No support."; s = "Support only in the holder and the caps." if l[0].startswith("all") else s
+        s = "Support: see Take_the_supports_off, folder sheets." if r["support"] else "No support in this file."; s = "Support only in the holder and the caps." if l[0].startswith("all") else s
         g = f'{r["grams"]:.0f}' if r["grams"] >= 1 else f'{r["grams"]:.1f}'; c += f'<div class=c><img src="data:image/png;base64,{base64.b64encode(b.getvalue()).decode()}"><div><h2>{l[2]}</h2><p class=n>{l[0]}, {r["minutes"]} minutes, {g} g</p><p>{l[3]}</p><p class=s>{s}</p></div></div>'
     h = f'''<!DOCTYPE html><meta charset=utf-8><title>Spare pieces for the plastic dart</title><style>@page{{size:A4;margin:9mm 10mm 7mm}}*{{box-sizing:border-box;margin:0}}body{{font-family:Arial,"Liberation Sans";color:#000;font-size:9.4pt;line-height:1.22}}h1{{font-size:18pt}}.g{{display:grid;grid-template-columns:1fr 1fr;gap:0 6mm;margin-top:2mm}}.c{{display:grid;grid-template-columns:30mm 1fr;gap:2.5mm;border-top:.8pt solid #000;padding:1.6mm 0;min-height:29.5mm;align-items:center}}.c img{{width:30mm;max-height:26mm;object-fit:contain}}h2{{font-size:11.5pt;line-height:1.1}}.n{{font-weight:bold;margin:.4mm 0}}.s{{font-size:8.6pt}}.b{{border:1.2pt solid #000;padding:1.5mm 2.5mm;margin-top:2mm}}.t{{font-size:10pt;margin-top:1mm}}</style>
-<h1>This broke? Print this file</h1><p class=t>For the plastic dart that is printed. The files lie in the folder <b>spare_dart_pieces</b>. Drag one into Bambu Studio, <b>Open as project</b>, change nothing, slice, print. Normal plastic (PLA). <b>Most breaks need no new print:</b> read the line first.</p>
+<h1>This broke? Print this file</h1><p class=t>For the big plate with all pieces of the plastic dart, the one you have printed. The files lie in the folder <b>spare_dart_pieces</b>. Drag one into Bambu Studio, <b>Open as project</b>, change nothing, slice, print. Normal plastic (PLA). <b>Most breaks need no new print:</b> read the line first.</p>
 <div class=g>{c}</div><div class=b><p><b>No new print needed:</b> one small tab under the belly gone, build on. A crack in the body, in a long lip or in the front block: stop, photo of the broken face, keep the piece.</p><p><b>One piece of a pair?</b> Click the piece you do not need, press Delete, then slice.</p><p><b>Can they be made stronger?</b> Not without a new drawing: they are solid already, and the thin tongues already lie the strong way. Another plastic shrinks another way and may not fit. Broken in the same place twice? Tell us, then the next dart gets it thicker.</p><p>{J["rule"]}</p></div>'''
     with tempfile.TemporaryDirectory() as d:
         open(d + "/a.html", "w", encoding="utf-8").write(h); subprocess.run(["google-chrome", "--headless", "--no-sandbox", "--disable-gpu", "--no-pdf-header-footer", f"--print-to-pdf={PDF}", d + "/a.html"], check=True, capture_output=True)

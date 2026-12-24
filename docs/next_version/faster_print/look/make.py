@@ -1,17 +1,16 @@
-"""WHAT_IT_SHOULD_LOOK_LIKE.pdf: the state of prints 01a to 10 after 20 minutes, 1 hour, half way and at the end, drawn from the real program's own G-code.
+"""WHAT_IT_SHOULD_LOOK_LIKE.pdf: the state of prints 01a to 10 (there is no 04) after 20 minutes, 1 hour, half way and at the end, drawn from the real program's own G-code.
    python make.py          slices the files again (BAMBU_STUDIO, BAMBU_WORK as in ../print_these_next.py), draws, writes look.json and the PDF. After that: python ../print_these_next.py page
    python make.py check    compares pictures with the ORIGINAL shape cut off at the same height (another way to the same outline), writes check.json"""
 import sys, os, json, base64, io, shutil, subprocess, tempfile; H = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [H, os.path.join(H, "..")]
-import numpy as np, state as T, print_these_next as B; from attack import R
+import numpy as np, state as T, first_layer, print_these_next as B; from attack import R
 PDF = H + "/WHAT_IT_SHOULD_LOOK_LIKE.pdf"
 # tag: normal, not normal
 SAY = {"1a": ("After 20 minutes each piece has a round valley. It becomes the hole for the rope. The rims are wide and very thin.", "A piece lies on its side. The rim or a foot curls up. A step sideways in all three pieces."),
  "1b": ("Small gaps in the first layers: that is writing on the underside. One plough stands on a thin foot, you cut it off later. The flat plough has a post in the middle.", "The two thin sticks shake when the nozzle passes, or lean. A corner of the plate curls up."),
  "2": ("The screw lies on its back and looks like a saw at first. A thin stand under it holds it, you break it off later. The key has a slot in front.", "The narrow tip of the screw comes off the plate. Threads hang in the slot of the key."),
  "3": ("After 20 minutes only the first layer, one corner is still open. The card stays very thin: 1.2 mm at the end. It has no rim.", "A corner curls up: the photos need a flat card. Holes that are closed or full of threads."),
- "4": ("You can look into the wheels and see a grid. The top closes it later. The scoops have thin arms that lean over the air. Wheels, plates and cart have no rim.", "An arm of a scoop is missing or hangs down. A scoop moves with the nozzle. Skip it, the cart is still good."),
  "5": ("Three arms grow out of the tube and lean over the air. Their underside is a little rough. The numbers on the rod stand on their head.", "The rod leans or shakes. An arm hangs down in loops."),
- "6": ("Only the key and the dummy battery have a rim. The tail cover has cut-outs and steps on one side. In the last part only the box and the dummy battery grow.", "The small key is gone from its place. A corner of the box curls up."),
+ "6": ("Only the two small keys and the dummy battery have a rim. The tail cover has cut-outs and steps on one side. In the last part only the box and the dummy battery grow.", "A small key is gone from its place. A corner of the box curls up."),
  "7": ("Fine hairs between the pieces: soft plastic does that. The two bridges stand on edge, on a very small foot. The three flat rings and the small collar are finished early.", "A bridge lies down or is bent. A thick lump hangs on the nozzle."),
  "8": ("The nose gets wider towards the top, its underside is a little rough. It has a notch on one side. Fine hairs. No rims.", "The nose moves with the nozzle. Holes in its wall. The two flat clamps slide away."),
  "9": ("Fine hairs, also inside the rings. The roof over the hole in a block hangs a little. The two fingers are finished half way. No rims.", "Walls with holes or missing layers: the roll may be damp. A foot comes off the plate."),
@@ -29,13 +28,14 @@ def one(p):
 def page(D):
     css = '''@page{size:A4;margin:8mm 9mm 7mm}*{box-sizing:border-box;margin:0}body{font-family:"Liberation Sans",Arial;color:#000;font-size:10pt;line-height:1.25}.p{break-after:page}.p:last-child{break-after:auto}h1{font-size:16pt}h2{font-size:13pt;border-top:1pt solid #000;padding-top:1.5mm;margin-top:2.5mm}
     .i{font-size:9.4pt;margin-top:1mm}.r{display:grid;gap:3mm;margin:2mm 0;align-items:end}.r img{width:100%;max-height:50mm;object-fit:contain;object-position:bottom;display:block;border:.5pt solid #bbb}.k{font-size:9.6pt;margin-top:1mm}.n{margin-top:1mm}.f{font:8pt "Liberation Mono",monospace}'''
-    top = '<h1>What it should look like</h1><p class=i>Seen through the front door, a little from above. Grey is the rim. <b>Compare the height or the layer number on the screen, not the clock:</b> your printer may be faster or slower than the calculation. In the first 5 minutes or more it only heats and measures. A short line of plastic at the front edge of the plate is normal. Drawn by a program from the sliced files, nothing here has been printed yet. Something wrong? "If a print goes wrong" is page 3 of 00_READ_THIS_FIRST.</p>'
+    top = '<h1>What it should look like</h1><p class=i>Seen through the front door, a little from above. Grey is the rim. <b>Compare the height or the layer number on the screen, not the clock:</b> your printer may be faster or slower than the calculation. In the first 5 minutes or more it only heats and measures. A short line of plastic at the front edge of the plate is normal. Drawn by a program from the sliced files, nothing here has been printed yet. Numbers 11 to 14 are not in it. <b>The first layer, good and bad: last page.</b> Something wrong? "If a print goes wrong" is page 3 of 00_READ_THIS_FIRST.</p>'
     h = f"<!DOCTYPE html><meta charset=utf-8><title>What it should look like</title><style>{css}</style>"
     for a in range(0, len(D), 3):
         h += f"<div class=p>{top}"
         for r, im in D[a:a + 3]:
             title = B.L[B.TAG.index(r["tag"])][3].format(n=B.WORD[next(p for p in P if p["tag"] == r["tag"])["parts"]]); title = title[0].upper() + title[1:]; k = len(im)
             h += f'<h2>{r["tag"]}. {title} <span class=f>{r["file"]}</span></h2><div class=r style="grid-template-columns:repeat({k},1fr){";width:75%" if k == 2 else ""}">' + "".join(f'<div><img src="data:image/png;base64,{i}"><p class=k><b>{s["name"]}</b><br>minute {s["minute"]}, <b>{s["mm"]:g} mm</b> high<br>layer {s["layer"]} of {s["layers"]}</p></div>' for i, s in zip(im, r["states"])) + f'</div><p class=n><b>Normal:</b> {SAY[r["tag"]][0]}</p><p class=n><b>Not normal:</b> {SAY[r["tag"]][1]}</p>'
+        if a + 3 >= len(D): h += first_layer.html()
         h += "</div>"
     with tempfile.TemporaryDirectory() as d:
         open(d + "/a.html", "w", encoding="utf-8").write(h); subprocess.run(["google-chrome", "--headless", "--no-sandbox", "--disable-gpu", "--no-pdf-header-footer", f"--print-to-pdf={PDF}", d + "/a.html"], check=True, capture_output=True)
@@ -55,7 +55,7 @@ def check():
                 for a in s[np.asarray(G.tri_verts)]: d.polygon([tuple(c) for c in a], fill=1)
             m = np.asarray(m); out[f'{tag} {"end" if t > 1e8 else str(t) + " min"}'] = dict(height_mm=round(float(z), 1), same_outline_percent=round(100 * float((m & laid).sum() / (m | laid).sum()), 1))
     json.dump(out, open(H + "/check.json", "w"), indent=1); print(out); assert min(q["same_outline_percent"] for q in out.values()) > 95
-P = [p for p in json.load(open(B.OUT + "/list.json"))["plates"] if not p["folder"]]
+P = [p for p in json.load(open(B.OUT + "/list.json"))["plates"] if p["tag"] in SAY]; P.sort(key=lambda p: list(SAY).index(p["tag"]))
 if __name__ == "__main__":
     if sys.argv[1:] == ["check"]: check(); sys.exit()
     from concurrent.futures import ProcessPoolExecutor

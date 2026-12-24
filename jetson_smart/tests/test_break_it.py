@@ -151,6 +151,49 @@ def noisy(img, n, s=2, seed=0):
     return [np.clip(img + r.normal(0, s, img.shape), 0, 255).astype(np.uint8) for _ in range(n)]
 
 
+def test_camera_group(monkeypatch, capsys):
+    """/dev/video0 is there, but the user is not in the group video"""
+    monkeypatch.setattr(demo, "found", lambda: [0, 1])
+    monkeypatch.setattr(demo, "users", lambda i: [])
+    real = os.access
+    monkeypatch.setattr(demo.os, "access", lambda p, m: False if str(p).startswith("/dev/video") else real(p, m))
+    there = os.path.exists
+    monkeypatch.setattr(demo.os.path, "exists", lambda p: True if str(p).startswith("/dev/video") else there(p))
+    word, lines = demo.why_none(None)
+    assert word == "NOT ALLOWED" and "sudo adduser $USER video" in lines[1] and "Restart the Jetson" in lines[2]
+    assert "adduser" in check.try_camera() and "Restart the Jetson" in check.try_camera()
+
+
+def test_numpy_too_new_is_one_sentence():
+    """OpenCV built for numpy 1 with numpy 2: a page of English on the screen, seen with OpenCV 4.8.0 and numpy 2.2.6"""
+    first = ("import sys, os\nimport numpy\nnumpy.__version__ = '2.2.6'\nclass H:\n    def find_spec(s, n, *a):\n        if n == 'cv2':\n"
+             "            os.write(2, b'Traceback: A module that was compiled using NumPy 1.x\\n' * 40); raise ImportError('numpy.core.multiarray failed to import')\nsys.meta_path.insert(0, H())\n")
+    for a in (["demo"], ["check"]):
+        c, o, e = run(a, first=first)
+        plain(o, e)
+        assert "pip uninstall -y numpy" in o and "NumPy 1.x" not in e and c in (1, 2)
+
+
+def test_another_python(tmp_path):
+    """an Anaconda or venv Python without OpenCV, while the computer's own has it"""
+    own = tmp_path / "python3"
+    own.write_text("#!/bin/sh\nexit 0\n")
+    own.chmod(0o755)
+    assert f"Type {own} in place of python3" in entrance.without_opencv(ImportError("No module named 'cv2'"), str(own))
+    own.write_text("#!/bin/sh\nexit 1\n")
+    assert "install.sh" in entrance.without_opencv(ImportError("No module named 'cv2'"), str(own))
+
+
+def test_the_terminal_says_what_to_do(monkeypatch, capsys):
+    monkeypatch.setattr(demo, "screen_problem", lambda: None)
+    monkeypatch.setattr(demo, "found", lambda: [])
+    for f in ("namedWindow", "resizeWindow", "setWindowProperty", "imshow", "destroyAllWindows"):
+        monkeypatch.setattr(demo.cv2, f, lambda *a: None)
+    monkeypatch.setattr(demo.cv2, "waitKey", lambda n: time.sleep(.01) or -1)
+    demo.main(["--seconds", "1.5"])
+    assert "Pull the webcam's USB plug" in capsys.readouterr().out
+
+
 def test_dark_room():
     d = see(noisy(IMG // 30, 30))
     assert d.word == "CANNOT TELL" and "light" in d.why
@@ -309,3 +352,28 @@ def test_memory(tmp_path):
     f.write_text("MemTotal: 8388608 kB\nMemAvailable: 4194304 kB\n")
     assert check.memory_gb(str(f)) == (4.0, 8.0)
     assert check.memory_gb(str(tmp_path / "none")) is None
+
+
+def test_heat(monkeypatch, tmp_path, capsys):
+    def zones(**k):
+        for i, (n, t) in enumerate(k.items()):
+            d = tmp_path / f"thermal_zone{i}"
+            d.mkdir(exist_ok=True)
+            (d / "type").write_text(n.replace("_", "-") + "\n")
+            (d / "temp").write_text(t)
+        return check.chip_c(str(tmp_path))
+    assert check.chip_c(str(tmp_path / "none")) is None
+    assert zones(cpu_thermal="52000", tj_thermal="53500", cv0_thermal="", PMIC_Die="100000") == 53.5      # a sleeping part and the power chip do not count
+    for c, ok, word in ((53.5, True, "54 degrees"), (88.0, None, "nothing on it")):
+        monkeypatch.setattr(check, "chip_c", lambda: c)
+        monkeypatch.setattr(check, "look_ms", lambda: 20)
+        monkeypatch.setattr(demo, "screen_problem", lambda: None)
+        monkeypatch.setattr(demo, "found", lambda: [])
+        line = [q for q in check.report() if q[1] == "Speed"][0]
+        assert line[0] is ok and word in line[2]
+    monkeypatch.setattr(check, "chip_c", lambda: 97.0)
+    for f in ("namedWindow", "resizeWindow", "setWindowProperty", "imshow", "destroyAllWindows"):
+        monkeypatch.setattr(demo.cv2, f, lambda *a: None)
+    monkeypatch.setattr(demo.cv2, "waitKey", lambda n: time.sleep(.01) or -1)
+    demo.main(["--seconds", ".5"])
+    assert capsys.readouterr().out.count("The Jetson is hot: 97 degrees") == 1

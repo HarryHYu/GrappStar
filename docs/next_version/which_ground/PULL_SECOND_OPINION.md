@@ -31,7 +31,7 @@ I found **no** measured pull for a small rover sunk to its axles. This is the ga
 - **Model:** each bit of the rim feels a push from the sand that grows with depth (`own_pull.py`, "resistive force theory"). The wheel may climb out while it is pulled. The strength of the sand is GUESSED on the soft side; published values run from 0.35 (light poppy seeds) to 2 N/cm3 (quartz sand).
 - **By hand**, a wall of sand in front of each wheel plus rubbing: 100 to 122 N for 10 kg. The model says 116 N. They agree.
 - **Tested on the locked wheel above, the model comes out too low** (8 to 11 N against 22). So for dead wheels the truth is more likely above my best guess than below.
-- **For turning wheels the model is no use alone:** it says the rover drives out by itself. A stuck rover has just shown that it does not. So I took 0 to 0.8 times the weight, best 0.3.
+- **For turning wheels the model is no use alone:** it says the rover drives out by itself. A stuck rover has just shown that it does not. So I took 0 to 0.8 times the weight, best 0.3. *Added on 24 December: careful 0.6, two numbers of others, [PULL_TO_WEIGHT](../../report/PULL_TO_WEIGHT.md).*
 - Six wheels need up to 1.4 times more to start, about the same once it moves. A wheel 10 cm across instead of 15 cm: 81 N. One of 20 cm: 252 N, because the axle, and so the hole, is deeper.
 
 ## Where we agree and where not

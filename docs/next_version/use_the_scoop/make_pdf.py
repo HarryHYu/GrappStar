@@ -1,7 +1,7 @@
 """USE_THE_SCOOP.pdf: page 1 how, page 2 form.  python make_pdf.py  (needs Chromium)"""
 import os, subprocess, tempfile
 H = os.path.dirname(os.path.abspath(__file__)); CH = os.environ.get("CHROMIUM", "/opt/pw-browsers/chromium")
-CAP = ["<b>Lay it down,</b> never drop it. Nose and line end on the sand, nose toward the soft place, 2.2 m before it.",
+CAP = ["<b>Lay it down,</b> never drop it. Nose and line end on the sand, <b>both sides equally high,</b> nose toward the soft place, 2.2 m before it.",
  "<b>Pull it in by hand,</b> low and slow, until the scale shows 2.5 kg. It digs in within 20 to 45 cm.",
  "<b>Now it sits.</b> It holds only while the line is flat. Never step over or lift the line.",
  "<b>Hook in the rover.</b> Its line leaves at the back, low, in the middle. Rear 0.8 m or more from the scoop.",

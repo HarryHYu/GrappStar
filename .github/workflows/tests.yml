@@ -63,6 +63,7 @@ jobs:
             /base/stages/
             /base/tools/
             /docs/build/
+            /docs/business/src/
             /docs/learn/
             /docs/next_version/
             /docs/report/
@@ -71,6 +72,7 @@ jobs:
             /docs/student/
             /firmware/
             /kedge/out37/mass_props.json
+            /kedge/round11/first_pull/
             /kedge/pack_v37/
             /kedge/pack_v38/
             /kedge/pack_v39/

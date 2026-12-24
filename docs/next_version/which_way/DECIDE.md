@@ -29,6 +29,8 @@ One page for the owner of a small rover: [DECIDE.pdf](DECIDE.pdf). 24 December 2
 
 **The ends of 3 and the ends of 4 to 6 count different things:** crossings there, imagined places here. Do not add or compare them.
 
+**Careful: all shares of 100 stand on a middle of about 0.4 of the weight for turning wheels.** Two numbers of others say about 0.6 ([PULL_TO_WEIGHT](../../report/PULL_TO_WEIGHT.md)). Then "no machine" comes out in 80 of 100 at 3 kg and not in 58, the scoop in 15 and not in 32, the small screw in 5 and not in 10. At 5 kg it is 98 and not 76 (last lines of [one_rule.txt](one_rule.txt)). The order of the questions stays.
+
 **Weak points:** the order of the questions is one person's judgement. "Over about 3 kg" is a line drawn through a slope: 58 of 100 at 3 kg, 76 at 5. Nobody outside the project has tried the page. **Best check: give it to somebody with a small rover and watch where they stop reading.**
 
 Made by `make_decide.py`, text of end 3 in `decide_wheels.json`.

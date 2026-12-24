@@ -34,9 +34,9 @@ def left(m, new):
 if __name__ == "__main__":
     ask, note, m = look(sys.argv[1:])
     if ask: print("ASK THE STUDENT FIRST. Words to send:\n"); [print(" -", t) for t in ask]; sys.exit(2)
-    r = subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "../round10/checks/fits_from_test.py")]+[f"{k}={m[k]}" for k in D]+[f"hole_taken_off={m['filed']}"], capture_output=True, text=True); print(r.stdout)
-    if r.returncode: print(r.stderr); sys.exit(2)
+    r = subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "../round10/checks/fits_from_test.py"), "sure"]+[f"{k}={m[k]}" for k in D]+[f"hole_taken_off={m['filed']}"], capture_output=True, text=True); print(r.stdout)
+    if r.returncode not in (0, 3): print(r.stderr); sys.exit(2)
     new = dict(cover_side=.15, deck1_side=.20, leg_hex=.06, run=.40); new.update({l.split()[0]: float(l.split()[1]) for l in r.stdout.splitlines() if l.split() and l.split()[0] in new}); g = left(m, new)
     print("What is really left on each side after the change (drawing minus print error; the drawing wants 0.15 and 0.20):"); [print(f"   {k:7s}{v:5.2f} mm  {'good' if v >= .10 else 'tight, it will need filing' if v >= .03 else 'IT WILL NOT GO IN'}") for k, v in g.items()]
     if min(g.values()) < .03: print("\nSTOP. The table cannot take up this much. Do not start the chain. Words to send:\n - Your printer makes this plastic too wide for our parts. Please print the small fit test (1_dart_fit_test_PLA) and tell me what slides. We look at the printer first (flow, first layer)."); sys.exit(3)
-    new = {k: v for k, v in new.items() if v != dict(cover_side=.15, deck1_side=.20, leg_hex=.06, run=.40)[k]}; print("\nGO ON:  export KOV_FIT='%s'   then WHEN_THE_FIVE_SIZES_COME.md, step 3" % json.dumps(new))
+    new = {k: v for k, v in new.items() if v != dict(cover_side=.15, deck1_side=.20, leg_hex=.06, run=.40)[k]}; print("\nGO ON, copy both lines, then WHEN_THE_FIVE_SIZES_COME.md, step 2:\n  export KOV_FIT='%s'\n  export FIVE_SIZES='%s'" % (json.dumps(new), " ".join(f"{k}={m[k]}" for k in (*D, "filed"))))

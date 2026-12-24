@@ -1,0 +1,29 @@
+weight of the printed pieces with the soft nose: 123 g
+   {'frame': 50.6, 'drill_leg_R_auger': 8.5, 'drill_leg_L_auger': 8.5, 'cover_belly': 8.0, 'nose': 6.6, 'cover_top': 6.6, 'righting_leg': 5.1, 'drill_leg_R': 4.6}
+drill box [ 58.7  13.6   1.6 152.6  32.3  20.4] arm box [42.1 13.4 -6.8 76.2 32.3 20.3]
+arm turns about [50.0, 23.0, 11.0] y
+DRILL: tip 103 mm from the pivot
+  bent sideways by a finger at the tip (layers across the drill, 15 N/mm2):
+      3 mm from the tip:   3.6 mm2, section    1.0 mm3, breaks at   4.9 N
+      5 mm from the tip:  10.8 mm2, section    3.7 mm3, breaks at  11.0 N
+      8 mm from the tip:  25.8 mm2, section   15.2 mm3, breaks at  28.5 N
+     12 mm from the tip:  50.4 mm2, section   51.1 mm3, breaks at  63.8 N
+     20 mm from the tip:  80.1 mm2, section  105.8 mm3, breaks at  79.3 N
+     30 mm from the tip:  83.2 mm2, section  105.5 mm3, breaks at  52.7 N
+     40 mm from the tip:  87.2 mm2, section  116.2 mm3, breaks at  43.6 N
+     50 mm from the tip:  92.3 mm2, section  121.6 mm3, breaks at  36.5 N
+     60 mm from the tip:  94.4 mm2, section  168.6 mm3, breaks at  42.2 N
+     70 mm from the tip:  66.2 mm2, section  271.9 mm3, breaks at  58.3 N
+  thin sleeve over the paperclip: ring r 9.05, wall 0.61: section 157 mm3, 86 mm from the tip: 27 N, with the notch of the groove (factor 1.5 to 2, GUESSED) 14 to 18 N
+  arm pushed on past its stop: stop horn reaches 40 N/mm2 at 274 N on the stop, 14.6 mm from the pivot: 39 N at the tip
+LEG box [ 27.4 -18.2   8.9 157.9  18.2  21. ] turns about [33.0, 0.0, 14.5]
+  cut at 90 mm from the hinge: 13.4 mm2, 5.5 mm3: held at the hinge stop, pushed at the wide end: 6.3 N
+  cut at 92 mm from the hinge: 13.2 mm2, 5.4 mm3: held at the hinge stop, pushed at the wide end: 6.5 N
+  cut at 94 mm from the hinge: 13.2 mm2, 5.4 mm3: held at the hinge stop, pushed at the wide end: 6.9 N
+  cut at 88 mm from the hinge: 14.3 mm2, 6.6 mm3: held at the hinge stop, pushed at the wide end: 7.2 N
+FALL 1 m: 4.4 m/s, 1.21 J with 123 g
+  soft nose, 5 mm of give (G): about 483 N at the peak
+  edge of the body, 1 mm of give (G): about 2417 N at the peak
+  on a folded towel, 15 mm of give (G): about 161 N at the peak
+  bending can hold at most 242 mJ per cm3 / 9 of the volume (bar with one end held): leg 111 mJ, one drill 26 mJ of the 1209 mJ
+ROPE POST in PLA 93 N (attack_dart11/evidence/loads.py), the sheets allow 40 N

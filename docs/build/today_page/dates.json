@@ -26,7 +26,7 @@
    "handin": "2027-01-13"
   }
  ],
- "plan_note": "The days of the thin folder, page 1 (paper thin), and of ONLY_DIAMOND.pdf (paper diamond), with the words that stand beside the day. way: both = Conrad too, diamond = only Diamond, none = both ways. The calendar page counts if it says another day. paper null: the word of the project of 24 December, see README.md, in no paper yet.",
+ "plan_note": "The days of the thin folder, page 1 (paper thin), and of ONLY_DIAMOND.pdf (paper diamond), with the words that stand beside the day. way: both = Conrad too, diamond = only Diamond, none = both ways. The calendar page counts if it says another day.",
  "plan": [
   {
    "job": "mail",
@@ -228,7 +228,8 @@
     "2027-01-04",
     "2027-01-10"
    ],
-   "paper": null
+   "paper": "diamond",
+   "q": "open the team's account with an"
   }
  ]
 }

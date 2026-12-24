@@ -2,6 +2,20 @@
 
 **Today: open the folder [`docs/student`](../student), in it envelope 1, and read sheet 2, [`TODAY`](TODAY.pdf). All sheets you need lie in that folder. This page is for looking things up.**
 
+**Get the files, one line.** On the Mac, in the Terminal (about 280 MB, 2 minutes on a line of 20 Mbit per second):
+
+```
+curl -fsSL https://raw.githubusercontent.com/HarryHYu/GrappStar/dart-v1/scripts/get.sh | bash -s mac
+```
+
+On the Jetson, in its Terminal (about 10 MB):
+
+```
+wget -nv -O- https://raw.githubusercontent.com/HarryHYu/GrappStar/dart-v1/scripts/get.sh | bash -s jetson
+```
+
+Wait for the word DONE. The files are then in the folder `GrappStar` in your home folder. **The internet broke, or you closed the window? Type the same line again**, it goes on where it stopped. **Newest files later? The same line again.** It overwrites nothing that you changed.
+
 **Which plate may be printed?**
 
 **The easy way: one folder with the next prints in order, plain names, every setting inside:** [`Print_these_next.zip`](../next_version/faster_print/Print_these_next.zip). The page in front shows each one with time and weight. What must wait lies in the folder "wait", with the reason in its name.

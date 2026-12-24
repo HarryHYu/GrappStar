@@ -88,7 +88,7 @@ def test_limit(tmp_path):
     t = change(Y, 1, "thick stick", L(1, "thick stick", 15, "limit")); r = go(tmp_path, t); assert r["Q"][0]["lost"] == 1 and r["Q"][0]["rounds"] == 11 and "1 ended at the 15 kg stop" in r["may"][4]
     said(go(tmp_path, change(Y, 1, "thick stick", L(1, "thick stick", 7, "limit"))), 'it says "limit", but only 7.00 kg')
 def test_one_day_only(tmp_path):
-    t = "\n".join(l for l in Y.splitlines() if not re.match(r"settled soil,(\d+)", l) or int(l.split(",")[1]) < 5); r = go(tmp_path, t); assert r["kind"] == "muddle" and "too few for an answer" in r["may"][1] and "Fewer than 5" in r["text"]
+    t = "\n".join(l for l in Y.splitlines() if not re.match(r"settled soil,(\d+)", l) or int(l.split(",")[1]) < 5); r = go(tmp_path, t); assert r["kind"] == "muddle" and "too few for an answer" in r["may"][1] and "only 4 rounds so far" in r["text"]
 def test_rubbish_stops_in_plain_words(tmp_path):
     for t in ("", "hello", "soil;round;piece\nx;1;y"):
         with pytest.raises(F.Stop, match="Please save|no usable"): go(tmp_path, t)
@@ -101,12 +101,12 @@ def play(*a): return subprocess.run([sys.executable, H + "/from_phone.py", *map(
 def test_the_text_file_of_the_other_page(tmp_path):
     """written by the real page (make_pretend_kit.js), with the name the page gives it"""
     import shutil; f = tmp_path / os.path.basename(KIT).replace("PRETEND_", ""); assert re.fullmatch(r"GrappStar_tests_\d{4}-\d\d-\d\d\.txt", f.name); shutil.copy(KIT, f); r = play(f); assert not r.returncode, r.stderr
-    assert "PRETEND: 58 tries used" in r.stdout and "ENTER_PULLS.html" in r.stdout; o = tmp_path / ("PRETEND_" + f.stem + "_ready"); n = os.listdir(o); assert "PRETEND_RESULTS.md" in n and "PRETEND_T9_stick.png" in n and all(x.startswith("PRETEND_") for x in n); t = (o / "PRETEND_RESULTS.md").read_text(); assert "(PRETEND_T9_stick.png)" in t and t.startswith("**PRETEND")
+    assert "PRETEND: 96 tries used" in r.stdout and "ENTER_PULLS.html" in r.stdout; o = tmp_path / ("PRETEND_" + f.stem + "_ready"); n = os.listdir(o); assert "PRETEND_RESULTS.md" in n and "PRETEND_T9_stick.png" in n and all(x.startswith("PRETEND_") for x in n); t = (o / "PRETEND_RESULTS.md").read_text(); assert "(PRETEND_T9_stick.png)" in t and t.startswith("**PRETEND")
     f.write_text(re.sub("PRETEND|MADE UP", "", f.read_text())); assert F.run_kit(str(f), str(tmp_path / "x"))["fake"]
     with pytest.raises(F.Stop, match="made up"): F.run_kit(str(f), str(tmp_path / "x"), True, str(tmp_path))
 def test_all_files_at_once_in_any_order(tmp_path):
     sand = tmp_path / "sand_short.csv"; sand.write_text("soil,round,piece,kg_first_5cm,kg_60_to_120cm,end,note\ndry sand,1,cart locked,5,4,out,PRETEND\n"); up = tmp_path / "my_pulls_up.csv"; up.write_text("soil,round,piece,kg_first_5cm,kg_60_to_120cm,end,note\n" + L(13, "thick stick", 1) + "\n" + L(13, "long screw", 3) + "\n"); g = tmp_path / "my_pulls.csv"; g.write_text(Y)
-    r = play(up, sand, KIT, g, "--out", tmp_path / "o"); assert not r.returncode, r.stderr; assert "in 1 of 1 rounds" in r.stdout and "No round is complete yet" in r.stdout and "58 tries used" in r.stdout and "clearly more than a stick as thick" in r.stdout
+    r = play(up, sand, KIT, g, "--out", tmp_path / "o"); assert not r.returncode, r.stderr; assert "in 1 of 1 rounds" in r.stdout and "No round is complete yet" in r.stdout and "96 tries used" in r.stdout and "clearly more than a stick as thick" in r.stdout
     r = play(up); assert r.returncode and "only the pulls straight up" in r.stderr; h = tmp_path / "my_pulls (1).csv"; h.write_text(Y); r = play(g, h); assert r.returncode and "only the newest one" in r.stderr; r = play(tmp_path / "nothing.csv"); assert "cannot find the file" in r.stderr
 def test_real_numbers_of_the_other_page_fill_the_results_table(tmp_path):
     """the made-up tables of the test kit without their mark, in the form of the phone's text file, into a copy of the report"""

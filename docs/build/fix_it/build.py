@@ -111,6 +111,8 @@ def main():
         for g in [x["go"] for x in n["items"]] if n["k"] == "m" else [n[a] for a in ("yes", "no", "dk", "go", "still") if n.get(a)]:
             if g not in first and first[i] < DEEP: first[g] = first[i] + 1; q.append(g)
     N0 = {i: N[i] for i in ["home", *first]}; z = {n.get("pic") for n in N0.values()} | {x["pic"] for n in N0.values() for x in n.get("items", [])}
+    note = H + "/../../../scripts/copy_note.html"         # the sentence that all phone pages share
+    if os.path.exists(note) and open(note, encoding="utf-8").read().strip() not in open(H + "/page.html", encoding="utf-8").read(): raise SystemExit("page.html: take the sentence of scripts/copy_note.html again")
     t = open(H + "/page.html", encoding="utf-8").read().replace("/*FIRST*/", js(dict(start="home", danger="danger", size={k: size[k] for k in sorted(z - {None})}, nodes=N0))).replace("/*TREE*/", js(dict(start="home", danger="danger", faults=faults(N, FA), same=same(), size=size, nodes=N))).replace("/*PICS*/", js(P))
     open(H + "/fix_it.html", "w", encoding="utf-8").write(t)
     # which questions belong to which fault: the first menu entry that leads there

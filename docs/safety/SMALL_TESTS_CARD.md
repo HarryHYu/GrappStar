@@ -26,7 +26,7 @@ For the tests **without springs and without the launcher**. **Three things are n
 | Garden, the two fork screws | **1.5 kg**, with steel rods **4 kg** | the same |
 | Ten centimetre screw | **5 kg**, long point **3 kg** | the same, and hair or a finger at the turning screw |
 | Sand, cart | **15 kg**, 2 kg cart **6 kg**, a helper turns the wheels: **6 kg** | **not small:** cord flies, you fall backwards |
-| Sand, scoop and the small 15 g plough | scoop **7 kg**, plough **3 kg** | the scoop jumps out of the sand toward you |
+| Sand, scoop, stick, small plough | scoop **7 kg**, plough **3 kg**, stick **6 kg** | scoop or stick jumps toward you |
 | Printed cart of 2, 3, 5 kg | hard ground **3.5, 5.5, 9 kg**. In sand: 2 kg cart **6 kg**, 5 kg cart **15 kg** | it tips forward and the bottles fall |
 | Kitchen table | grams only | salt in the eyes |
 | Hand winch on a cart | **5 kg**, pencil holds the crank only up to **3 kg** | crank hits your knuckles when you let go, cart tips |

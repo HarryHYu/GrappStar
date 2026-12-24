@@ -1,7 +1,7 @@
 """Puts core.js, app.js, the pieces and the predictions into one file: python3 build.py -> ENTER_PULLS.html (and pieces.json for the test).
 Pieces, their stop numbers and all predictions come from ../analyse.py and its files. A new scoop there? Only run this again."""
 import json, os, re, sys
-H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.dirname(H)); import analyse as A
+H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.dirname(H)); import garden_analyse as A
 R = lambda f: open(os.path.join(H, f), encoding="utf-8").read()
 def order(kinds, n):
     """the printed order of the cart's pulls, round by round: out of SAND_DAY.md, as long as it is not there out of the thin folder's page 12"""

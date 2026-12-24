@@ -22,6 +22,9 @@ export async function bench(root, mode) {
     if (b) pick.scrollTo({ left: b.offsetLeft - (pick.clientWidth - b.offsetWidth) / 2, top: b.offsetTop - (pick.clientHeight - b.offsetHeight) / 2, behavior: calm ? 'auto' : 'smooth' });
     tags();
   };
+  // the row of names goes on to the right: an arrow says so until its end is reached
+  const edge = () => pick.classList.toggle('end', pick.scrollLeft + pick.clientWidth > pick.scrollWidth - 8);
+  pick.addEventListener('scroll', edge, { passive: true }); new ResizeObserver(edge).observe(pick); edge();
   pick.addEventListener('click', e => {
     const b = e.target.closest('button');
     if (!b) return;
@@ -69,7 +72,7 @@ export async function bench(root, mode) {
   const fail = () => {
     root.classList.add('off');
     const img = $('.poster', root), v = document.createElement('video');
-    Object.assign(v, { src: img.dataset.film, muted: true, loop: true, playsInline: true, controls: true, autoplay: !calm, poster: img.src, className: 'poster' });
+    Object.assign(v, { preload: calm || thin ? 'none' : 'auto', autoplay: !calm && !thin, src: img.dataset.film, muted: true, loop: true, playsInline: true, controls: true, poster: img.src, className: 'poster' });
     v.setAttribute('aria-label', img.alt + ', turning');
     v.addEventListener('error', () => v.replaceWith(img), { once: true });
     img.replaceWith(v);

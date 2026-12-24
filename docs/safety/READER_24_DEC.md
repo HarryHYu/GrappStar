@@ -2,6 +2,8 @@
 
 Everything the student does with their hands until 15 January, read by somebody looking for accidents. Read on paper only: nothing was built, printed, soldered or pulled. "Likely" and "costs" are **my judgement**. No springs, no shooting, no launcher programs: others read those. No other team's file was changed. The one page for the wall is [SAFE_THIS_WEEK.pdf](SAFE_THIS_WEEK.pdf).
 
+**State, same day, later.** The quotes below are the papers **before** the repair. All ten contradictions are repaired and every one-line sentence stands in its paper. Row 9 is solved better: the open box gets a printed dummy, no real cell. Rows 23 and 25 need nothing. Row 24 is solved by the print team: the black parts are three shorter prints. The battery sentences come from [EVERY_BATTERY_MOMENT.md](EVERY_BATTERY_MOMENT.md). `docs/build/test_safety_words.py` stops when a loser comes back, or when a page names a battery beside metal without a safe sentence.
+
 **In short.** The garden and sand papers are good. The weak places are indoors: a printer that runs while everybody sleeps, a battery and an iron in papers whose cover says they are not there. The third is a steel rod knocked 10 cm into the ground with only "ask first".
 
 ## 1. The rows, worst first

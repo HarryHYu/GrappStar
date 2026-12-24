@@ -15,8 +15,8 @@ Read this before any hands-on step.
   concrete, a LiPo bag), never unattended and never overnight. Recharge when the pack reads 3.6 V per cell at rest
   (10.8 V); never run it below 3.3 V per cell under load (9.9 V).
 - LiPo storage: if it will sit for more than a few days, use the B6 "storage" mode (3.8 V per cell), keep it in a
-  LiPo bag or metal box, away from heat (never in a hot car). A puffed, dented or hot pack: stop, put it outside on
-  concrete, then to battery recycling. Never puncture or short one.
+  LiPo bag or metal box, away from heat (never in a hot car). **Hot, hissing, smelling, smoking or getting bigger: do not touch it, do not carry it, everybody out, door closed, 000.** Only a pack
+  that is found puffed or dented **and cold** goes outside on concrete, then to battery recycling. Never puncture or short one.
 - 18350 cells: never let both cells touch metal at the same time. Charge out of the dart in the XTAR MC2, or through
   the tail balance socket with the loop plug out: on the B6 choose Li-ion (LiIo) 2S balance, 1.0 A or less (not the
   LiPo 3S program). Step by step: `docs/build/ELECTRONICS_BUILD.pdf` section 4.10, and the `BATTERY_CARD.pdf` in `docs/safety`. Check each cell's

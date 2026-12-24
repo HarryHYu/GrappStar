@@ -128,16 +128,23 @@ int main(int argc, char** argv) {
     Bench b = fresh("wheel"); b.m.contactOff = true; b.load = [](double t) { return 0.01 * std::max(0.0, t); }; b.press("right"); b.until(60000); OK(b.L.why == S_LIMIT);
     printf("wheel, harder and harder: stop at %.3f N m\n", 0.01 * b.turned);
   }
+  { // table without the turn contact: runs, stops at the limit for every chip, and a higher limit is not allowed there
+    Bench b = fresh("nocount"); b.m.contactOff = true; b.press("right"); b.ms(8000); OK(b.L.move == M_RIGHT); b.up(); b.ms(400); b.press("left"); b.ms(8000); OK(b.L.move == M_LEFT);
+    for (double tr : {0.16, 0.20, 0.24}) { Bench q = fresh("nocount"); q.m.contactOff = true; q.m.trip = tr; q.load = [](double) { return 9.0; }; q.press("right"); OK(q.until(9000) < 700 && q.L.why == S_LIMIT); }
+    Bench c; c.say("set limit 0.20"); OK(c.say("nocount").rfind("NO the limit", 0) == 0 && c.L.step == OFF);
+    Bench d = fresh("nocount"); d.say("set limit 0.24"); d.ms(400); d.press("right"); d.ms(500); OK(d.L.step == OFF && d.L.move == M_NONE);     // raising it afterwards leaves the table
+    Bench e = fresh("nocount"); e.say("table"); e.ms(400); e.m.contactOff = true; e.press("right"); e.until(9000); OK(e.L.why == S_NO_COUNT);
+  }
   { // chance: 3000 lives with any lines, loads, faults. Rules that must hold in every millisecond
     std::mt19937 g(24); auto R = [&](int k) { return (int)(g() % k); };
-    const char* ws[] = {"wheel", "set wheel 0.15", "ready", "table", "letgo", "letgo anyway", "off", "stop", "status", "set limit 0.24", "set turns 3", "set limit 0.05", "hold in", "hold out", "hold lift", "hold wind", "hold right", "hold left", "", "zz", "hold"};
+    const char* ws[] = {"nocount", "wheel", "set wheel 0.15", "ready", "table", "letgo", "letgo anyway", "off", "stop", "status", "set limit 0.24", "set turns 3", "set limit 0.05", "hold in", "hold out", "hold lift", "hold wind", "hold right", "hold left", "", "zz", "hold"};
     long ran = 0; int stops[9] = {0};
     for (int life = 0; life < lives; life++) {
       Logic L; Motor m; m.trip = .16 + .01 * R(9); Upper U; uint32_t now = g(), lastHold = now, upSince = now; bool sent = false; std::string held; double wall = R(3) ? 99 : R(12), slope = R(20) * .002; uint32_t overT = 0; double w0 = m.ang;
       int nextEv = 400 + R(3000); { char o[200]; const char* w[] = {"ready", "table", "wheel"}; int q = R(3); L.line(w[q], now, o, sizeof o); const char* b[] = {"in", "right", "left"}; held = q ? b[1 + R(2)] : b[0]; }
       for (int k = 0; k < 9000; k++) {
         now++; Move before = L.move; bool holdNow = false; char o[200];
-        if (k >= nextEv) { nextEv = k + 20 + R(3000); int q = R(5); if (q == 0) held = ""; else if (q == 1) { const char* b[] = {"in", "out", "lift", "wind", "right", "left"}; held = b[R(6)]; } else if (q == 2 && R(2)) { const char* w = ws[R(21)]; L.line(w, now, o, sizeof o); if (!strncmp(w, "hold ", 5)) { holdNow = true; } } else { m.wireOff = !R(8); m.contactOff = !R(8); } }
+        if (k >= nextEv) { nextEv = k + 20 + R(3000); int q = R(5); if (q == 0) held = ""; else if (q == 1) { const char* b[] = {"in", "out", "lift", "wind", "right", "left"}; held = b[R(6)]; } else if (q == 2 && R(2)) { const char* w = ws[R(22)]; L.line(w, now, o, sizeof o); if (!strncmp(w, "hold ", 5)) { holdNow = true; } } else { m.wireOff = !R(8); m.contactOff = !R(8); } }
         if (!held.empty() && k % 100 == 0) { L.line(("hold " + held).c_str(), now, o, sizeof o); holdNow = true; }
         if (holdNow) { lastHold = now; sent = true; }
         double t = fabs(m.ang - w0) / 2 / M_PI, ld = t > wall ? 9 : slope * t;

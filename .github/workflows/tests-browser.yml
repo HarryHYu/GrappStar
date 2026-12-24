@@ -8,12 +8,14 @@ on:
     paths:
       - testkit/**
       - docs/learn/**
+      - docs/next_version/anchor_tests/results/**
       - base/out/d51/physics/**
       - .github/workflows/tests-browser.yml
   pull_request:
     paths:
       - testkit/**
       - docs/learn/**
+      - docs/next_version/anchor_tests/results/**
       - base/out/d51/physics/**
       - .github/workflows/tests-browser.yml
 
@@ -42,6 +44,7 @@ jobs:
           sparse-checkout: |
             base/out/d51/physics
             docs/learn
+            docs/next_version/anchor_tests/results
             testkit
           persist-credentials: false
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
@@ -61,6 +64,8 @@ jobs:
         if: ${{ !cancelled() }}      # also when a step before it is red
       - run: node testkit/tests/small_tests_test.js
       - run: node testkit/tests/kill_test.js
+        if: ${{ !cancelled() }}
+      - run: node docs/next_version/anchor_tests/results/kill_test.js
         if: ${{ !cancelled() }}
       - run: node docs/learn/practice/browser_test.js
         if: ${{ !cancelled() }}

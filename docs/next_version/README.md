@@ -16,6 +16,7 @@ States: *idea* = text and sums. *Drawn* = the shape exists. *Printable* = a prin
 | What is dangerous in the small tests, and all stop kilos? | [SMALL_TESTS_CARD](../safety/SMALL_TESTS_CARD.md) | ready | **read before the first pull** (envelope 1) |
 | How hard is the ground? | [NAIL_TEST](soil_hardness/NAIL_TEST.md), sums in [HARDNESS](soil_hardness/HARDNESS.md) | needs no print | **test** (envelope 2) |
 | Can the program help the drills without a new part? | [THREE_TRICKS](drill_bite/tricks/THREE_TRICKS.md), sums in [DETAILS](drill_bite/tricks/DETAILS.md) | idea | nothing yet. Drill test first |
+| Does a drill hold at the depth it reached? | [PULL_IT_THERE](drill_bite/PULL_IT_THERE.md) (**test, together with the drill test,** envelope 1), sums in [HOLD_THERE](drill_bite/hold_there/HOLD_THERE.md) | sums | nothing |
 | What happens in the hole, second by second? | [LIFE_OF_THE_HOLE](drill_bite/timeline/LIFE_OF_THE_HOLE.md). It corrects THREE_TRICKS: a steady rope helps more than turning longer | idea | nothing |
 | Which garden piece breaks first, and how do I see it? | [HANDS](anchor_tests/hands/HANDS.md) | calculated | nothing. The stops on the pieces count |
 | How much does turning help in real earth? | [TURNING](drill_bite/turning/TURNING.md) | sums and other people's measurements | nothing |
@@ -35,6 +36,8 @@ States: *idea* = text and sums. *Drawn* = the shape exists. *Printable* = a prin
 | How much pull does a stuck cart need, and does the scoop beat it? | [SAND_DAY](which_ground/SAND_DAY.md), page 1 | printable (the same scoop) | test only with dry sand in reach (envelope 2) |
 | After how many turns can a rover not back out any more? | [POINT_OF_NO_RETURN](who_gets_stuck/point_of_no_return/POINT_OF_NO_RETURN.md), sheet [TURN_TEST](who_gets_stuck/point_of_no_return/TURN_TEST.pdf) | needs a cart and dry sand | nothing yet |
 | Can a rover get out with its own wheels? | [OWN_WHEELS](who_gets_stuck/own_wheels/OWN_WHEELS.md) | sums, and a 30 minute test | nothing yet |
+| Can the scoop be laid by hand before a crossing? | [USE_THE_SCOOP](use_the_scoop/USE_THE_SCOOP.md) | calculated | nothing yet |
+| Only ten minutes today? | [TEN_MINUTES](test_days/TEN_MINUTES.pdf), six small things, why these: [README](test_days/TEN_MINUTES_README.md) | ready, not tried | **do one, any day** |
 | How does the sand day run, minute by minute? | [SAND_DAY_PLAN](test_days/SAND_DAY_PLAN.md), one plan for the sand test **and** the [hand winch](winch_rescue/WINCH_RESCUE.pdf). What went wrong when both days were played through: [REHEARSAL](test_days/REHEARSAL.md) | ready | read before the sand day |
 | How much easier does a rover come out when its wheels turn? | [WHEEL_TEST](wheel_test/WHEEL_TEST.md), small, on the table. Its plate also holds the pieces of the salt test: 3.2 h for both | printable | nothing yet |
 | No toy cart at home for the sand test? | [BUILD_SHEET](test_cart/BUILD_SHEET.md), numbers in its [README](test_cart/README.md), in your hands: [HANDS](test_cart/HANDS.md) | printable, 8 h | print only if the sand day is fixed and no cart is there |
@@ -83,6 +86,23 @@ States: *idea* = text and sums. *Drawn* = the shape exists. *Printable* = a prin
 | How is the strong black dart built, evening by evening? | [BLACK_DART_EVENINGS](../build/black_dart_evenings/README.md) | nothing printed yet | nothing yet: first the plastic dart |
 | The report | [GrappStar_Report](../report/GrappStar_Report.md) | draft | later: say it in your own words |
 | A paper for scientists | [paper](../report/paper/README.md) | draft | nothing |
+
+## In no envelope: print it when you need it
+
+Every sheet of the envelopes was asked: who holds it, when, and what happens if it is missing? These went out. The list with the reasons and all safety sentences: [ENVELOPES_CUT](../review/attack_beginner/ENVELOPES_CUT.md).
+
+| Sheet | Where | When you need it |
+|---|---|---|
+| All print files on one page, with time and weight | [PRINT_THESE_NEXT](faster_print/PRINT_THESE_NEXT.pdf), page 2, also in the zip | at the computer |
+| What to do when a print goes wrong | [PRINT_THESE_NEXT](faster_print/PRINT_THESE_NEXT.pdf), page 3, also in the zip | when a print looks odd |
+| The drill test with a bottle that pushes | [BITE_TEST](drill_bite/BITE_TEST.pdf), pages 2 and 3 | only if you print the drill guide |
+| Garden test: all predictions, and what the numbers prove | [GARDEN_PULL_TEST](anchor_tests/GARDEN_PULL_TEST.pdf), page 3 | after the last garden morning |
+| Garden form for the other six pieces | [PULL_FORM](anchor_tests/PULL_FORM.pdf), page 2 | only for a third garden day |
+| One scoop, ten drops and five pulls | [TEST_SHEET](one_scoop/TEST_SHEET.pdf) | not for the sand mornings |
+| The dart, every building step as a picture | [KEDGE_v37_build_in_pictures](../../kedge/pack_v37/KEDGE_v37_build_in_pictures.pdf) | when a picture of DART_ONE_EVENING is not enough: same step numbers |
+| How to open a print file | [HOW_TO_OPEN_AND_PRINT](../../base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf) | at the computer |
+| Risk form for the small tests | [RISK_ASSESSMENT](../safety/RISK_ASSESSMENT.pdf), page 2 | for the adult, if somebody asks for it |
+| The real dart, building pictures and run sheet of round 10 | [pictures](../../kedge/pack_v38/KEDGE_round10_build_in_pictures.pdf), [run sheet](../../kedge/pack_v38/KEDGE_round10_run_sheet.pdf) | not now. The sheets of round 11 come with its print files |
 
 ## Older papers, kept as history
 

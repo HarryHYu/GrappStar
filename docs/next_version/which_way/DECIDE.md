@@ -11,14 +11,14 @@ One page for the owner of a small rover: [DECIDE.pdf](DECIDE.pdf). 24 December 2
 | 2 Stop when the wheels slip | likely enough in all 3 loose soil cases, 6 of all 25 | judged by one person from reports of others | [WHAT_WOULD_HELP](../who_gets_stuck/what_would_help/WHAT_WOULD_HELP.md) | |
 | | about one turn is already too much, less with ribs | calculated twice, the sums do not agree (0.1 to 6 turns) | [POINT_OF_NO_RETURN](../who_gets_stuck/point_of_no_return/POINT_OF_NO_RETURN.md) | [TURN_TEST](../who_gets_stuck/point_of_no_return/TURN_TEST.pdf) |
 | 3 Bigger wheels with ribs | ribs lift the push from 0.19 to 0.31 (10 mm) and 0.35 (15 mm) of the load | measured by others on one 31 cm wheel, read off a figure | [paper](https://vigir.missouri.edu/~gdesouza/Research/Conference_CDs/IEEE_IROS_2013/media/files/0376.pdf) | |
-| | help needed in under 1 against 89 of 100 crossings. They would weigh about 490 g and print 16 to 17 h (told by the team, their page is not merged yet) | calculated once with a rule fitted to measured wheels. How steep and soft a crossing is: guessed. The 89 is stretched beyond all measurements | [WHICH_WHEEL](../../../jetson_smart/WHICH_WHEEL.md), smart rover team | [DIG_IN](../../../jetson_smart/DIG_IN.md) |
+| | help needed in under 1 of 100 crossings against about half (42 to 84) with narrow smooth wheels. They would weigh about 490 g and print 16 to 17 h (told by the team, their page is not merged yet) | calculated once with a rule fitted to measured wheels. How steep and soft a crossing is: guessed. Attacked and fitted again to 18 measurements; the half is still stretched | [WHICH_WHEEL](../../../jetson_smart/WHICH_WHEEL.md), smart rover team; [WHEELS_FIRST](../wheels_first/WHEELS_FIRST.md) | [DIG_IN](../../../jetson_smart/DIG_IN.md) |
 | | with ribs a slipping wheel stood 28 mm deep, a smooth one 17 | measured, the same paper | | |
 | 4 Nothing we know helps | "no machine" in 76 / 88 / 94 of 100 at 5 / 10 / 20 kg, 98 with blocked wheels at 3 kg | calculated twice, from guesses | [one_rule.txt](one_rule.txt), [today.txt](today.txt), [BREAK_IT](BREAK_IT.md) | sand test, morning 1 |
 | | up to 5 degrees uphill | calculated once | [USE_THE_SCOOP](../use_the_scoop/USE_THE_SCOOP.md) | |
 | | a second rover | calculated once from guessed grip: 0.6 of the stuck one's weight (0 to 2) | WHAT_WOULD_HELP, 4.2 | |
 | 5 Lay out a scoop | 32 of 100, 17 with 30 % less hold | calculated twice, from guesses | [scoop_checked](../scoop_checked/README.md) | sand test, morning 2 |
 | | about 30 N when it digs in | three sums agree within a factor of 1.6 | the same | |
-| | whether it digs in | open: it slides in 5, 18 or 47 of 100 sands (104 g) | the same | |
+| | whether it digs in | with a front edge filed to 0.3 mm it slides in 4, 5 or 18 of 100 sands (104 g). As printed, 0.5 mm, in 78 by one sum | the same | |
 | | a 250 g plough of others held 75 N | measured by others | [paper](https://aschepelmann.github.io/papers/ICRA2025.pdf) | |
 | 6 Small screw, set before | 10 of 100 in settled soil, 18 in a dug bed, 3 kg rover | calculated twice, from guesses | [one_rule.txt](one_rule.txt) | [first hour](../set_before/machine/FIRST_HOUR.md) |
 | | turning leaves about half of the push | measured by others | [TURNING](../drill_bite/turning/TURNING.md) | |

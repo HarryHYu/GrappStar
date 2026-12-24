@@ -9,7 +9,7 @@ import rough_cut as r
 
 H = os.path.dirname(os.path.abspath(__file__)); PACE, GAP, HEAD = 140 / 60, 0.35, 0.3
 SAY = {"[day]": 3, "[what is different]": 5, "[number]": 2, "[your next test]": 3, "[your words]": 6, "[why, 5 words]": 5, "[names]": 5}      # how many words such a gap needs when it is spoken
-LONG = {"1.rover_hero": "Rovers get stuck in soft ground. Nobody can push them.", "1.c_flight2": "Our idea is a small anchor on a rope.", "1.e_drills": "It drills in, a winch pulls. This is simulated.",
+LONG = {"1.rover_hero": "Rovers get stuck in soft ground. Nobody can push them.", "1.c_flight2": "Our idea is a small anchor on a rope.", "1.e_drills2": "It drills in, a winch pulls. This is simulated.",
         "2.hand": "This is our model, the dart. It is sixteen centimetres long. It is a plain plastic test print from our own printer.",
         "2.k_glass": "This is an animation of the inside: two batteries, a small computer and four motors.",
         "2.leg": "The dart can land on its back. Then this leg turns it over. Here I move it by hand, no motor is running.",
@@ -35,7 +35,7 @@ LONG = {"1.rover_hero": "Rovers get stuck in soft ground. Nobody can push them."
         "5.what_works": "This map is for dry sand: what works for which rover. It is calculated, not tested."}
 LONG["1.g_home3"] = LONG["1.rover_hero"]
 SHORT = {"1.rover_hero": "Rovers get stuck. Nobody can push them.", "1.g_home3": "Rovers get stuck. Nobody can push them.", "1.hand": "This is an anchor for stuck rovers.", "1.t1": "A rover is stuck. Who pulls it?",
-         "1.c_flight2": "GrappStar throws an anchor on a rope.", "1.e_drills": "It drills in, a winch pulls. This is simulated.", "2.hand": "This is our model, for rovers where nobody can go.", "2.leg": "This leg turns it over. Here I move it by hand.",
+         "1.c_flight2": "GrappStar throws an anchor on a rope.", "1.e_drills2": "It drills in, a winch pulls. This is simulated.", "2.hand": "This is our model, for rovers where nobody can go.", "2.leg": "This leg turns it over. Here I move it by hand.",
          "3.drill150": "Does the drill pull itself in? I push with only one hundred and fifty grams.", "3.pull": "How much does the soil hold? I pull until it lets go.",
          "3.t1": "It held [number] kilos, [day].", "4.fail": "This failed: [why, 5 words].", "5.t1": "Nothing fired yet. Next: [your next test].", "6.t1": "We print and test, an AI tool calculated.", "6.names": "We are [names]."}
 

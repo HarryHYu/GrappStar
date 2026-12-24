@@ -56,7 +56,7 @@ LONG = [
     ("The problem", [
         (P, "rover_hero.jpg", 5, "A rover can get stuck in soft ground. Nobody can push it."),
         (A, "c_flight2", 0, 5, "Our idea: it throws a small anchor on a rope."),
-        (A, "e_drills", 1, 5, "The anchor drills itself in. Then a winch pulls.")]),
+        (A, "e_drills2", 0, 5, "The anchor drills itself in. Then a winch pulls.")]),
     ("What we built", [
         (T, 3, "What we built"),
         (C, "hand", 12, "This is our model of the anchor, a plain plastic test print. We call it the dart. It is 16 cm long."),
@@ -113,7 +113,7 @@ SHORT_REST = [
 
 
 def short_cut(opening="rover"):
-    o, _, model = OPENING[opening]; return [("The problem", [*o, (A, "e_drills", 1.5, 5, "It drills in. A winch pulls the rover out.")]), ("What we built", [model])] + [(t, list(p)) for t, p in SHORT_REST]
+    o, _, model = OPENING[opening]; return [("The problem", [*o, (A, "e_drills2", 0, 5, "It drills in. A winch pulls the rover out.")]), ("What we built", [model])] + [(t, list(p)) for t, p in SHORT_REST]
 
 
 def long_cut(clips=()):

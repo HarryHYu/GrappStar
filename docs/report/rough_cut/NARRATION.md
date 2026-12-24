@@ -80,8 +80,8 @@ These seconds are for the rough films. With your clips in it a film can get long
 
 | Start | What you say | What is seen |
 |---|---|---|
-| 0:00.3 | Rovers get stuck. | computer animation |
-| 0:01.9 | Nobody can push them. | computer animation |
+| 0:00.3 | Rovers get stuck. | computer picture |
+| 0:01.9 | Nobody can push them. | computer picture |
 | 0:04.3 | GrappStar throws an anchor on a rope. | computer animation |
 | 0:08.3 | It drills in, a winch pulls. | computer animation |
 | 0:11.2 | This is simulated. | computer animation |

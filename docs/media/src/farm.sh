@@ -42,7 +42,8 @@ case "${1:-}" in
   still) setup; N="$2"; shift 2; DW=2880; DH=1620; [ "$N" = hero_tall ] && { DW=1620; DH=2880; }; case "$N" in *cutout) py "$HERE/shots.py" "$N" "$MEDIA/$N.png" ${1:-2400} ${2:-1800} ${3:-128} threads="$TH" cut=1 ;;
          *) mkdir -p "$W/still"; py "$HERE/shots.py" "$N" "$W/still/$N.png" ${1:-$DW} ${2:-$DH} ${3:-128} threads="$TH"; $FF -i "$W/still/$N.png" -pix_fmt yuvj444p -q:v 2 "$MEDIA/$N.jpg"; ls -la "$MEDIA/$N.jpg" ;; esac ;;
   join) setup; N="$2"; L="$W/join_$N.txt"; ls "$FILM/parts/$N"_[0-9]*.mp4 | sort | sed "s/^/file '/; s/$/'/" > "$L"; cat "$L"; py "$HERE/films.py" checkparts "$N" "$FILM/parts"
-        if [ -f "$HERE/data/line_$N.npz" ]; then line "$N" "$L"; else final "-f concat -safe 0 -i $L" "$N"; fi ;;
+        if [ -f "$HERE/data/line_$N.npz" ]; then line "$N" "$L"
+        elif grep -q "$N=" "$HERE/treetops.py"; then O="$W/trees/$N"; rm -rf "$O"; py "$HERE/treetops.py" "$N" "$O"; final "-framerate 24 -i $O/%04d.png" "$N"; rm -rf "$O"; else final "-f concat -safe 0 -i $L" "$N"; fi ;;
   line) setup; N="$2"; if ffprobe -v error -show_entries format_tags=comment -of csv=p=0 "$FILM/$N.mp4" | grep -q "line against the sky"; then echo "$N: done already"; else line "$N" "$FILM/$N.mp4"; fi ;;
   cut15) setup; py "$HERE/cut15.py"; ls -la "$FILM/cut15.mp4" ;;
   cut60) setup; py "$HERE/cut60.py" ;;

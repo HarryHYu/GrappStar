@@ -46,9 +46,9 @@ It installs its packages into `.reproduce/`, not into your computer. It works on
 
 219 jobs, no test failed. 72 calculations gave the saved numbers, 28 have nothing saved to compare with, 4 gave other numbers, 3 could not run (two need a slicer, one needs OpenCV).
 
-In the long report, the short report and the papers 103 pieces of text were built again out of new results. These did not come out the same:
+In the long report, the short report and the papers 103 pieces of text were built again out of new results. Three did not come out the same. The reports are corrected since then, and with the same results all pieces agree now:
 
-| It says | The program says now | Why |
+| It said | The program says now | Why |
 |---|---|---|
 | upright after 1409 of 1410 landings (short report: 639 of 640 on slopes) | 1410 of 1410 (640 of 640) | one landing on a 12 degree slope slides away on one computer and stands on another. Such a landing hangs on the last digits |
 | rover program: 579 fast and 29 slow tests; dart program: 416 checks | 701 and 32; 430 | tests were added later, all pass |

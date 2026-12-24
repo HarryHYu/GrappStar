@@ -2,7 +2,8 @@
     python scoop_edge.py OUT.png W H SAMPLES [key=value ...]        (cam=x,y,z tgt=x,y,z lens= f= az= el= sun= ev= threads=)
     wide:  python scoop_edge.py wide.png 3840 2160 128
     tall:  python scoop_edge.py tall.png 2160 3840 128
-The scoop is the printed file docs/next_version/scoop_edge/middle_scoop_sharp.stl, its coins and the cord's angle as in beach.py (data/scoop_cut.npz).
+The scoop is the printed file docs/next_version/scoop_edge/middle_scoop_sharp.stl, the cord's angle as in beach.py (data/scoop_cut.npz). No coins: the print
+has no holder for them (SAND_DAY.md tapes 10 g near the nose and 5 g on each side of the line end; THROWN.md's 120 g on the blade are an extra, also taped).
 DRAWN, NOT TESTED: how the scoop sits, the sand in front of it and on the blade, every grain and lump. Nothing was printed or pulled; do not read numbers off this picture.
 Metres. The pull goes toward -x, the nose stands at x = 0."""
 import os, sys, math, time
@@ -87,18 +88,16 @@ def grains(heap):
         th = r.uniform(0, 6.283, n); d = rad * r.random(n) ** 0.85; x, y = centre[0] + d * np.cos(th), centre[1] + d * np.sin(th)
         keep = ~((np.abs(y) < 0.070) & (x > XC + 0.006) & (x < 0.12) & (sz > 0.0016))               # nothing big shows through the blade
         x, y, sz = x[keep], y[keep], sz[keep]; return np.c_[x, y, height(x, y) + sz * r.uniform(*sink, len(x))], sz
-    place("grains", *round_(200000, (0.0, 0.0), 0.55, (-0.3, 0.4), size(200000, 0.0004, 0.0012, 3.4)), pal, 1)
-    place("grains_far", *round_(60000, (0.2, 0.0), 2.4, (-0.4, 0.2), size(60000, 0.0008, 0.0022, 3.4)), pal, 1)
-    place("lumps", *round_(650, (0.0, 0.0), 0.36, (-0.5, 0.05), size(650, 0.0016, 0.0050, 3.2)), pal[:4], 2)
-    place("crumbled", *round_(700, (XC - 0.012, 0.0), 0.065, (-0.1, 0.55), size(700, 0.0009, 0.0032, 3.0)), pal[:4], 2)
+    place("grains", *round_(450000, (0.0, 0.0), 0.55, (-0.3, 0.4), size(450000, 0.0002, 0.0006, 3.4)), pal, 1)
+    place("grains_far", *round_(120000, (0.2, 0.0), 2.4, (-0.4, 0.2), size(120000, 0.0004, 0.0011, 3.4)), pal, 1)
+    place("lumps", *round_(1600, (0.0, 0.0), 0.36, (-0.5, 0.05), size(1600, 0.0008, 0.0025, 3.2)), pal[:4], 2)
+    place("crumbled", *round_(2200, (XC - 0.012, 0.0), 0.065, (-0.1, 0.55), size(2200, 0.00045, 0.0016, 3.0)), pal[:4], 2)
     place("shells", *round_(130, (0.0, 0.0), 0.9, (-0.2, 0.05), size(130, 0.002, 0.0065, 2.6)), ("#d8cdbb", "#c3ab93", "#8b7e6e"), 1)
-    n = 9000; i = r.integers(0, len(heap), n); sz = size(n, 0.0004, 0.0015, 3.2); place("on_heap", heap[i] + r.normal(0, 0.0009, (n, 3)) + np.c_[np.zeros(n), np.zeros(n), sz * 0.3], sz, pal, 2)
+    n = 30000; i = r.integers(0, len(heap), n); sz = size(n, 0.0002, 0.00075, 3.2); place("on_heap", heap[i] + r.normal(0, 0.0009, (n, 3)) + np.c_[np.zeros(n), np.zeros(n), sz * 0.3], sz, pal, 2)
 
 
 def scoop_and_cord():
     V, f = B.scoop_mesh(); a = math.radians(14.0); parts = [obj("scoop", mesh("scoop", world(V), f, G.tpu("scoop", "#ff6a13"), smooth=30), "SCOOP")]
-    cv, cf = B.data.d["coins_v"].astype(float), B.data.d["coins_f"]; coin = G.metal("coin", (0.78, 0.60, 0.34, 1), 0.34, 0.2, (0, 0, 0), dirt=False, scale=0.1)
-    for side in (1, -1): parts.append(obj("coins", mesh("coins", world(cv * [1, side, 1]), cf if side < 0 else cf[:, ::-1], coin, smooth=30), "SCOOP"))
     for q in parts: q["print_up"] = (-math.cos(a), 0.0, math.sin(a)); q["dirt"] = 0.0; q["dirt_z"] = -1.0
     m = G.rope("cord", B.CORD); P = EYE + Q * np.linspace(0.006, 1.6, 600)[:, None]; D.line_obj("rope", P * 1000, "SCOOP", 1.5, m=m)
     w = 0.0052; pts = ((0, 0), (0, -w), (0.0035, -w - 0.0003), (0.0065, -w * 0.7), (0.009, 0), (0.0065, w * 0.7), (0.0035, w + 0.0003), (0, w), (0, 0)); D.line_obj("loop", D.smooth_path(np.array([EYE + Q * x + np.array([0, 1.0, 0]) * y for x, y in pts]) * 1000, 6), "SCOOP", 1.35, m=m)

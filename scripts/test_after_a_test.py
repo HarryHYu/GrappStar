@@ -185,7 +185,7 @@ def beach(T=CART["T"], k=1, skip=(), top="", **head):
     return top + t
 def test_the_first_sand_morning(root, tmp_path):
     c, t = go(root, give(tmp_path, "a.csv", beach()), "--day", "2027-01-02"); f = open(root + "/docs/report/measured/FACTS.md").read(); assert c == 0
-    for w in ("Locked wheels: 5.3 kg, 1.04 times its weight. Measured, 6 pulls. Guessed before: 5.0 kg, 1.00 times.", "Wheels that roll freely: 2.8 kg, 0.55 times", "Wheels turned by a helper with sticks, only the first 4 cm: 1.8 kg, 0.35 times its weight. Measured, 6 pulls, with the helper's own push of 0.8 kg added"): assert w in t and w in f, w
+    for w in ("Locked wheels: 5.3 kg, 1.04 times its weight. Measured, 6 pulls. Guessed before: 4.3 kg, 0.86 times.", "Wheels that roll freely: 2.8 kg, 0.55 times", "Wheels turned by a helper with sticks, only the first 4 cm: 1.8 kg, 0.35 times its weight. Measured, 6 pulls, with the helper's own push of 0.8 kg added"): assert w in t and w in f, w
     assert "0.95 kg on the scale and the helper's push of 0.8 kg, together 1.75" in t and "less than half: the door" in t and "the scoop on sand morning 2" in t and "NOT READY" not in t
 def shore(rounds=6, free=(), top="", form="sand_long", skip=(), T=CART["T"], **head):
     """sand morning 1 as it is printed since the evening of 24 December: TURNED in every round, LOCKED first and last. beach() is the older page, it must still be read"""
@@ -297,7 +297,7 @@ def test_odd_numbers_are_named_and_stay(root, tmp_path):
 def test_guessed_measured_inside(root, tmp_path):
     """the small table fills itself, and has no word about good or bad"""
     go(root, give(tmp_path, "a.csv", beach()), "--day", "2027-01-02"); f = open(root + "/docs/report/measured/FACTS.md").read(); h = open(root + "/docs/report/measured/FACTS.html").read(); L = [l for l in f.splitlines() if l.startswith("| ") and l.endswith(("yes |", "no |", "open |"))]
-    assert len(L) >= 5 and any("wheels locked" in l and "5 (4 to 11.5) kg | 5.3 | yes |" in l for l in L) and "<th>Inside?</th>" in h and "right" not in "".join(L).lower() and "wrong" not in "".join(L).lower()
+    assert len(L) >= 5 and any("wheels locked" in l and "4.3 (2.5 to 11.5) kg | 5.3 | yes |" in l for l in L) and "<th>Inside?</th>" in h and "right" not in "".join(L).lower() and "wrong" not in "".join(L).lower()
     go(root, "--undo"); go(root, give(tmp_path, "b.csv", beach(helper_push_kg="not measured")), "--day", "2027-01-02"); assert "helper's push not measured | open |" in open(root + "/docs/report/measured/FACTS.md").read()
 def test_the_evening_of_the_first_tests(tmp_path):
     """the drill and the drops: one answer, what to do tonight, our guesses and the student's own"""

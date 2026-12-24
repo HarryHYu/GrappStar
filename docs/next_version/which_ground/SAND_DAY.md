@@ -32,6 +32,8 @@
 2. Does our scoop hold more than the cart needs?
 
 > **Corrected on 24 December, before any pull.** The first version said that the cart needs 3.1 / 4.1 / 6.6 kg (wheels of 5 / 10 / 15 cm). **Withdrawn:** it rested on one car pulled out with a jerk. A laboratory dragged one locked wheel through dry sand and needed 0.84 to 0.97 times its weight [measured, paper](https://link.springer.com/article/10.1186/s40648-020-00183-0). So a cart with locked wheels needs more than I said, and it must be dragged further than 5 cm.
+>
+> **Corrected once more on 24 December, before any pull and before anybody signed:** two other laboratories needed less for a locked wheel, 0.71 to 0.82 and 0.51 to 0.68 ([table](../../report/pull_to_weight/README.md), lines 9 to 11). So our guess for the locked cart goes from 5.0 (4 to 11.5) to **4.3 (2.5 to 11.5) kg**. A low locked pull is a result, not a mistake ([result](locked_from_half.txt), [sum](locked_from_half.py)).
 
 **First the small one: `../scoop_edge/small_scoop_sharp_PLA.3mf`, 42 minutes. Ten drops from 30 cm into salt or dry sand, [one page](../which_way/DOES_IT_DIG_IN.pdf). 8 of 10 bite, or as that page says: then the big one.**
 
@@ -53,15 +55,15 @@
 
 | | Highest pull | At the end of the way |
 |---|---|---|
-| Wheels **locked**, printed cart (wheels 9.5 cm high, 1.4 cm wide) | **5 (4 to 11.5)** | 4.5 (3.5 to 6) |
-| Wheels **locked**, cart from the house, wheels 10 cm high, 3 cm wide | 5.7 (4 to 11.5) | 4.5 (3.5 to 6) |
+| Wheels **locked**, printed cart (wheels 9.5 cm high, 1.4 cm wide) | **4.3 (2.5 to 11.5)** | 3.8 (2.5 to 6) |
+| Wheels **locked**, cart from the house, wheels 10 cm high, 3 cm wide | 5.0 (2.5 to 11.5) | 3.8 (2.5 to 6) |
 | Wheels **free** | **2.8 (1.3 to 5.5)** | 2 (0.5 to 4) |
 | Scoop, 60 to 120 cm | **5.5 (3 to 7)** | |
 
-- **Why two numbers** (24 December, before any pull): for 3 cm wide wheels we said 5.7 kg. The printed cart has 1.4 cm wide wheels and pushes less sand, so the guess is about 5.0 kg (4 to 11.5). The old number stays beside it. For free wheels we first said 2.5 (1 to 5), at the end 1 (0.3 to 2.5), for wheels 10 cm high. The newer sum was made for the printed cart itself and gives 2.8 and 2 (`../wheel_test/predict.txt`). Since 24 December both sheets say that, still before any pull.
-- Locked with 5 cm wheels 4.7, with 15 cm wheels 8.2: a wheel dug in to its axle pushes a wall of sand, and a bigger one stands deeper. In the laboratory, where each wheel sank only as deep as it wanted, a bigger wheel needed a little *less*. So wheel size is not settled. Measure yours and write it down.
-- The end value for locked wheels is the best known number here: it comes from the measured wheel. **The numbers for free wheels are only my judgement.** Nobody we know has measured it.
-- **We expect** with the printed cart: free wheels need a bit more than half (locked divided by free 1.8). The scoop about ties with locked wheels (1.1) and wins with free wheels (2.0).
+- **Why two numbers** (24 December, before any pull): for 3 cm wide wheels we say 5.0 kg. The printed cart has 1.4 cm wide wheels and pushes less sand, so the guess is about 4.3 kg (2.5 to 11.5). Until the correction above it was 5.7 and 5.0. The old number stays beside it. For free wheels we first said 2.5 (1 to 5), at the end 1 (0.3 to 2.5), for wheels 10 cm high. The newer sum was made for the printed cart itself and gives 2.8 and 2 (`../wheel_test/predict.txt`). Since 24 December both sheets say that, still before any pull.
+- Locked with 5 cm wheels 4.0, with 15 cm wheels 7.5: a wheel dug in to its axle pushes a wall of sand, and a bigger one stands deeper. In the laboratory, where each wheel sank only as deep as it wanted, a bigger wheel needed a little *less*. So wheel size is not settled. Measure yours and write it down.
+- The end value for locked wheels comes from the measured wheels, 0.5 to 0.97 of the weight in three laboratories. **The numbers for free wheels are only my judgement.** Nobody we know has measured it.
+- **We expect** with the printed cart: free wheels need about two thirds (locked divided by free 1.5). The scoop is a little better than locked wheels (1.3) and wins with free wheels (2.0).
 
 **On the sand:** the place, safety and care rules are the ones of the long version (sections 2 and 4). In short: ask the owner. **No pipe, no cable where we dig: the owner or byda.com.au says so. No answer yet: no pulls.** Look for glass, an adult is there, glasses on, nobody in line with the cord.
 
@@ -82,7 +84,7 @@
 | Kg | 1 | 2 | 3 | 4 | 5 | 6 | our guess |
 |---|---|---|---|---|---|---|---|
 | **order, morning 1** | L, T | T | T | T | T | T, L | |
-| locked, highest / end | / | - | - | - | - | / | 5 / 4.5 (printed cart; from the house, wheels 3 cm wide: 5.7) |
+| locked, highest / end | / | - | - | - | - | / | 4.3 / 3.8 (printed cart; from the house, wheels 3 cm wide: 5.0) |
 | plain stick 20 cm, one pull at the end | | - | - | - | - | - | 2.4 |
 | free, highest / end (another day) | / | / | / | / | / | / | 2.8 / 2 |
 | turned, highest on the scale | | | | | | | 1.0 (0 to 3.5) |
@@ -105,18 +107,18 @@
 - **Two numbers, both from the film:** the highest up to 4 cm, and the highest up to 10 cm. **Only the first is compared with "turned",** because that one also ends at 4 cm. A pull still rises on longer ways.
 - **The hand holds back here.** The sand wants to turn the wheels faster than the helper lets them. So the scale shows too much, by about 0.3 kg (0 to 0.5, calculated once, `../which_way/wheels_while.py`). The dry run does not measure this: there the hand pushes. The program takes off 0.5, the careful side.
 - **Our guess, on the scale:** up to 4 cm **3.5 kg (2 to 7)**, up to 10 cm **4.5 kg (2.5 to 8)**. Stop at 6 kg: write 6 and "limit".
-- **What it can show:** too slow is much worse than fast enough. **What it cannot show:** whether half speed is better than locked. 4.5 and 5.0 look the same.
+- **What it can show:** too slow is much worse than fast enough. **What it cannot show:** whether half speed is better than locked. 4.5 and 4.3 look the same.
 - Not the same as the mark "slow": that is a *turned* pull that went wrong.
 
 **What the numbers decide** (highest pulls, divided round by round). **The two rules with "free" count only where free was pulled in four rounds or more. Morning 1 does not plan that any more:**
-- **Locked divided by free:** over 1 in at least 5 of 6 rounds and 1.5 or more in the middle one = turning wheels help as much as an anchor half as strong again. Then "let the wheels turn" becomes the first rule of every rescue. 2 or more: as much as one twice as strong. (The mark was 2 until 24 December, before any pull. Our own guess is 1.8. The first rule would have called that a yes in only 25 of 100 mornings, today's rule does in 78.) Over 1 in 2 rounds or fewer = it does not help, and we were wrong.
+- **Locked divided by free:** over 1 in at least 5 of 6 rounds and 1.5 or more in the middle one = turning wheels help as much as an anchor half as strong again. Then "let the wheels turn" becomes the first rule of every rescue. 2 or more: as much as one twice as strong. (The mark was 2 until 24 December, before any pull. Our own guess was 1.8, and today's rule calls that a yes in 78 of 100 mornings. It is 1.5 now: then only in 50.) Over 1 in 2 rounds or fewer = it does not help, and we were wrong.
 - **Free divided by turned** (the helper's push added): the same rule. Yes = wheels that a motor turns slowly come out easier than wheels that only roll. We expect 1.6 (0.8 to 3.2), a judgement, and see it in only about 61 of 100 mornings.
 - **No, with only four rounds: over 1 in 1 or fewer,** not 2 (added 24 December, before any pull: 2 of 4 would be a wrong no too often).
 - **Only 4 or 5 rounds can be divided** (one ended at the limit: it counts as pulled)? Then all of them must be over 1.
 - **Cart: Six are planned. Four count if the morning ended before the sixth** (10 o'clock, rain, something broke), never because it already looks clear. Three or fewer: no answer, the rounds are kept. **Scoop: all five.** (Made clear on 24 December, before any pull. **Changed the same day, still before any pull: four, not five.** Three readers got 5, 4 and 4 rounds done on paper. By our sums four rounds judge the machine as well as six, and a wrong yes for free wheels comes in 2 of 100 mornings, not 1: [four_rounds.txt](four_rounds.txt).)
 - **Scoop divided by locked, both on morning 2:** yes = over 1 in all 5 and 1.5 or more in the middle one. No = over 1 in 2 or fewer. In between: just about.
 - **Half speed divided by turned, on that other day, 5 rounds** (both up to 4 cm, corrected for the hands): over 1 in all 5 and 1.5 or more in the middle one = the wheels must run faster than the line comes in. Over 1 in 2 or fewer = it does not matter. We expect 1.8, and with that five rounds say a clear yes in only 5 to 8 of 10 cases.
-- **End value of the locked cart under 0.7 times its weight** (3.5 kg): then the laboratory number does not fit your sand.
+- **End value of the locked cart under 0.5 times its weight** (2.5 kg): then none of the three laboratories fits your sand.
 
 **Free is not the same as driven.** A rover turns its wheels with motors. That should help more than free wheels if they turn slowly, and it can dig the rover deeper if they spin. That is why the wheels are also turned by hand here, but only for the first 4 cm.
 
@@ -189,7 +191,7 @@ In kg on the scale, loose dry sand: best guess (likely range).
 
 | Cart 2 kg | Cart 5 kg | Cart 10 kg | One scoop | Flat plough |
 |---|---|---|---|---|
-| 2.1 (1.6 to 6) | 4.8 (4 to 11.5) | 9.3 (8 to 21) | 5.5 (3 to 7) | 0.4 (0 to 1) |
+| 1.8 (1 to 6) | 4.1 (2.5 to 11.5) | 7.9 (5 to 21) | 5.5 (3 to 7) | 0.4 (0 to 1) |
 
 *Withdrawn on 24 December, before any pull: 1.5, 3.2 and 6.2 kg for the cart. They were too low for wheels that do not turn.*
 
@@ -197,15 +199,15 @@ In kg on the scale, loose dry sand: best guess (likely range).
 
 | | Cart 2 kg | Cart 5 kg | Cart 10 kg |
 |---|---|---|---|
-| **One scoop, 119 g** | **2.6** (0.5 to 4.4) | **1.1** (0.3 to 1.8) | **0.6** (0.1 to 0.9) |
-| Flat plough, 14 to 17 g | 0.2 (0 to 0.6) | 0.1 (0 to 0.2) | 0 (0 to 0.1) |
+| **One scoop, 119 g** | **3.1** (0.5 to 7) | **1.3** (0.3 to 2.8) | **0.7** (0.1 to 1.4) |
+| Flat plough, 14 to 17 g | 0.2 (0 to 1) | 0.1 (0 to 0.4) | 0.1 (0 to 0.2) |
 
 - **So we expect:** the scoop frees the 2 kg cart, about ties with 5 kg and loses against 10 kg, because the wheels of this cart never turn. The 10 kg cart may reach the 15 kg stop: write "limit". The small plough loses everywhere.
 - **Firm sand: no number.** The sums say it either bites or skates. If it skates there in 3 of 5 rounds, the anchor needs a chosen landing place.
 - **It counts as a yes** if the scoop wins in all 5 rounds and the middle ratio is 1.5 or more. **No** if it wins in 2 or fewer. In between: just about, not enough to rely on.
 - **Our sums are wrong** if the middle of 5 pulls lies outside its range.
 
-With wheels that do not turn, a small rover in dry sand needs roughly 0.7 to 1.2 times its weight. One wheel alone was measured at 0.9 (Fujiwara 2020). A whole small rover: nobody, as far as we found. Cart: 0.9 kg for each kg (measured on one locked wheel that had sunk 2 to 4.5 cm) plus half of the extra wall of sand in front of four narrow wheels dug in to the axle. The range is the one of [PULL_SECOND_OPINION.md](PULL_SECOND_OPINION.md). The scoop and plough numbers are the ones of their own teams. The scoop was changed on 24 December, before any pull: the new one-piece scoop instead of the older two-part one (3.4 kg, 0.6 to 5). Its stop is 7 kg.
+With wheels that do not turn, a small rover in dry sand needs roughly 0.5 to 1.2 times its weight. One wheel alone was measured at 0.9, 0.77 and 0.6 in three laboratories. A whole small rover: nobody, as far as we found. Cart: 0.76 kg for each kg (the mean of the three, wheels that had sunk 2 to 4.5 cm) plus half of the extra wall of sand in front of four narrow wheels dug in to the axle. The range is the one of [PULL_SECOND_OPINION.md](PULL_SECOND_OPINION.md), its low end taken down to 0.5 of the weight. The scoop and plough numbers are the ones of their own teams. The scoop was changed on 24 December, before any pull: the new one-piece scoop instead of the older two-part one (3.4 kg, 0.6 to 5). Its stop is 7 kg.
 
 ## 6. If there is time: the same track pull (10 pulls, about 30 minutes)
 

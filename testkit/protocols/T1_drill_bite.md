@@ -8,7 +8,7 @@
 
 ## You need
 - drill, motor, arm (dart pictures, step 14)
-- the small supply board set to 8.0 V, on the wire with the 10 A fuse, **never bare cells**
+- the motor lead at 8.0 V (sheet MOTOR_LEAD), **never bare cells**. A helper holds its plug
 - kitchen scale, ruler, pen, phone
 - garden bed, dry sand
 - part B: the dart, its rope, luggage scale
@@ -22,7 +22,7 @@
 ## Do it
 1. **A. One drill.** Motor turning the way that screws INTO the ground. If not, swap its two wires.
 2. Motor off, press the tip on the kitchen scale until it shows 20 g, then 150 g, then 300 g. Learn how each feels.
-3. In the soil: lean the drill to about 45 degrees, tip on the ground, motor on, push as you learned. **Yes** means: past 2 cm and still going, within 40 seconds, with the same push. Else no. Write the seconds. Let it go on until it stops by itself, then measure how deep it is.
+3. In the soil: lean the drill to about 45 degrees, tip on the ground, motor on, push as you learned. **Yes** means: past 2 cm and still going, within 40 seconds, with the same push. Else no. Write the seconds. Let it go on until it stands still. **Plug out in 2 seconds,** then measure how deep it is.
 4. 5 tries for each push, each in a fresh spot 10 cm away. Then 5 more at 20 degrees with 150 g, nearly flat as in the real dart. Then the next soil.
 5. **B. The whole dart.** Belly down, rope slack, press AUTO. Write the depth of the less deep drill, the seconds, and how far the dart crept back. **Yes** means: both drills 40 mm deep, tail flat, both arms down on their stops, the page says ANCHORED.
 6. The same with a gentle pull: stand 1 m behind the dart, hold the scale low, keep it at 200 to 300 g all the time.

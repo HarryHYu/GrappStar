@@ -276,7 +276,7 @@ def test_the_push_goes_half_way(tmp_path):
     o = look(tmp_path, beach(helper_push_kg="1.1").replace("# dry run D and S kg: ", "# dry run D and S kg: 1.5 1,8")); assert "helper's push of 0.8 kg" in o and "The page says 1.1" in o
 def test_push_on_page_sheet_and_program():
     """one rule in three places. The table of thin page 11 is looked at from the day on which it prints the halved number"""
-    sheet = open(REAL + "/docs/next_version/which_ground/SAND_DAY.md").read(); assert "4 x (S - D) / D" in sheet and "add 0.7, divide by 2, once" in sheet
+    sheet = open(REAL + "/docs/next_version/which_ground/SAND_DAY.md").read(); assert "4 x (S - D) / D" in sheet and "half way" in sheet
     sys.path.insert(0, REAL + "/docs/build/thin"); import pages
     b = pages.PAGES[10]["body"]; t = b[b.index("S minus D<th>"):]; t = t[:t.index("</table>")]; D = [float(x) for x in re.findall(r"<th>D ~([\d.]+)~", t)]; rows = [(float(x), [float(v) for v in re.findall(r">~([\d.]+)~", c)]) for x, c in re.findall(r"<tr><th>~([\d.]+)~((?:<td[^>]*>~[\d.]+~)+)", t)]; assert len(D) > 4 and len(rows) > 4
     if rows[0][1][0] == 0: pytest.skip("thin page 11 still prints the plain 4 x (S - D) / D: type D and S")

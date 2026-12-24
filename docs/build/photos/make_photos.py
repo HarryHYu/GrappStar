@@ -49,6 +49,7 @@ def photo(im, seed, angle, blur, shadow, finger=None, dark=1.):
     q = q.filter(ImageFilter.GaussianBlur(blur)); o = np.asarray(q, float) + r.normal(0, 5, (HH, W, 1)) + r.normal(0, 2.5, (HH, W, 3)); return Image.fromarray(np.clip(o, 0, 255).astype("uint8"))
 
 
+def BOX(): return json.load(open(os.path.join(H, "boxes.json")))
 # ---------------------------------------------------------------- the forms: where the blanks are, found by the printed units
 def units(words, name, y0=0, y1=999): return sorted([w for w in words if w[4] == name and y0 < w[1] < y1], key=lambda w: (round(w[1] / 6), w[0]))
 class Form:
@@ -80,7 +81,7 @@ def drill(seed, V, kg=(), bed=True, top=None, **ink):
         if c and top: f.p.write(u[0] - 50, u[3] - 3, a, 9.5); f.p.write(u[0] - 24, u[3] - 3, b, 9.5); f.T[f"{L[i]} try {t+1} kg"] = dict(value=f"{a}.{b}", ask=None)        # the page prints the point
         else: f.put(f"{L[i]} try {t+1} kg", u, v[0], *v[1:])
     return f
-sys.path.insert(0, os.path.join(ROOT, "docs/next_version/anchor_tests")); sys.path.insert(0, os.path.join(ROOT, "docs/next_version/which_ground")); from garden_order import ORDER as GO; from sand_short import ORDER as SO          # the printed orders
+sys.path.insert(0, os.path.join(ROOT, "docs/next_version/anchor_tests")); sys.path.insert(0, os.path.join(ROOT, "docs/next_version/which_ground")); from garden_order import ORDER as GO         # the printed orders
 G.setdefault("T", (.6, [[(.02, .97), (.58, 1)], [(.3, .98), (.28, 0)]])); G.setdefault("L", (.5, [[(.1, 1), (.08, .02), (.48, .04)]])); G.setdefault("M", (.7, [[(.05, 0), (.1, 1), (.34, .4), (.6, 1), (.64, 0)]]))
 def garden(seed, day, V, **ink):
     f = Form("garden", THIN, 7, seed, **ink); y0 = next(w for w in f.w if w[4] == "Round")[3]; y1 = next(w for w in f.w if w[4] == "again")[1] + 60; no, kg = units(f.w, "no.", y0, y1), units(f.w, "kg", y0, y1); E = {n: units(f.w, n, y0, y1) for n in ("out", "limit", "broke", "stone", "other")}; d = next(w for w in f.w if w[4] == "Date"); f.p.write(d[2] + 6, d[3] - 3, "28 Dec" if day == 1 else "29 Dec"); q = [w for w in f.w if w[4] == ("one" if day == 1 else "two") and abs(w[1] - d[1]) < 4][0]; f.p.ring(q[0] - 22, q[1] - 2, q[2] + 3, q[3] + 2); q = [w for w in f.w if w[4] == "settled"][0]; f.p.ring(q[0] - 3, q[1] - 2, q[2] + 26, q[3] + 2); f.T["day"] = dict(value=day, ask=None); f.T["soil"] = dict(value="settled soil", ask=None)
@@ -99,19 +100,17 @@ def garden(seed, day, V, **ink):
             w = E[end][i]; f.p.ring(w[0] - 2, w[1] - 1, w[2] + 2, w[3] + 1); f.T[f"{name} {n} end"] = dict(value=end, ask=how[2] if len(how) > 2 else None)
     return f
 def sand(seed, V, **ink):
-    f = Form("sand", THIN, 11, seed, **ink); d = next(w for w in f.w if w[4] == "Date"); f.p.write(d[2] + 8, d[3] - 3, "10 Jan"); W = [w for w in f.w if d[1] - 4 < w[1] < d[1] + 45]; top = next(w for w in f.w if w[4] == "Highest" and w[1] > d[1])[1]; C = sorted((w for w in f.w if w[4] in ("L", "F", "T") and w[0] > 150 and top < w[1] < top + 130), key=lambda w: (round(w[1] / 9), w[0])); assert len(C) == 18; at = lambda k, r: C[6 * SO[r + 1].index(k[0].upper()) + r]                 # the date line: each blank stands right of its words
-    for t, v in ((("litres", "showed"), "2.0"), (("and", "load"), "5.0"), (("Wheels",), "9.5"), (("high,",), "1.4")):
-        q = next(W[i + len(t) - 1] for i in range(len(W)) if tuple(w[4] for w in W[i:i + len(t)]) == t); f.p.write(q[2] + 6, q[3] - 3, v)
-    q = next(W[i] for i in range(1, len(W)) if W[i][4] == "cm" and W[i - 1][4] == "to"); f.p.write(q[0] - 28, q[3] - 3, "20")
+    B = BOX(); f = Form("sand", THIN, B["p12.date"][0] - 1, seed, **ink); kg = [(B[f"p12.{k}.{r}"][1] + 30, 0, 0, B[f"p12.{k}.{r}"][4] + 1.5) for k in ("locked", "free") for r in range(1, 7)]       # where a box stands: boxes.json, made by boxes.py out of the page itself
+    for k, v in dict(date="10 Jan", litres="2.0", load="5.0", dry="20", high="9.5", wide="1.4").items(): f.p.write(B["p12." + k][1] + 2, B["p12." + k][4] - 1.5, v)
     for i, k in enumerate(("locked", "free")):
         for r in range(6):
-            v = V[k][r]; key = f"round {r+1} {k}"; c = at(k, r); u = (c[2] + 32, c[1], c[2] + 32, c[3])
+            v = V[k][r]; key = f"round {r+1} {k}"; j = 6 * i + r
             if v is None: f.T[key + " kg"] = dict(value=None, ask="empty box in a round that was pulled"); continue
             text, end, *how = v
-            if how and how[0] == "fixed": f.fixed(key + " kg", u, how[1], text)
-            else: f.put(key + " kg", u, text, how[1] if len(how) > 1 else None, how[0] if how else None)
+            if how and how[0] == "fixed": f.fixed(key + " kg", kg[j], how[1], text)
+            else: f.put(key + " kg", kg[j], text, how[1] if len(how) > 1 else None, how[0] if how else None)
             f.T[key + " end"] = dict(value=end, ask=None)
-            if end == "limit": f.p.write(c[2] + 6, c[3] - 11, "limit", 7)
+            if end == "limit": f.p.write(kg[j][0] - 3, kg[j][3] - 2, "limit", 7.5)
     return f
 def salt(seed, V=None, drops=None, **ink):
     """V: 16 numbers for the table of the long sheet "Wheel test 1". drops: up to three lines of Y and N for page 9"""

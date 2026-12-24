@@ -7,7 +7,7 @@ H = os.path.dirname(os.path.abspath(__file__)); R = H + "/../.."
 START_G, WASTE_G = 3, 10          # GUESSED: line and cleaning at each start; end of the roll that can not be used
 D = [  # what, prints, grams, hours each
     ("First small black piece (peel test)", 1, 10.0, 0.72), ("Go 1: leg, six-sided pieces, round shafts", 1, 8.4, .85), ("Go 2: arms, caps, trays, tail cover, motor holder", 1, 23.0, 1.72), ("Go 3, last: the body", 1, 49.7, 3.56),
-    ("Two drills for the bucket test", 1, 12.8, 1.13), ("Two drills for the dart", 1, 12.8, 1.13), ("Spare leg", 1, 5.1, 0.64)]
+    ("Two drills: first the bucket, then the dart", 1, 12.8, 1.13), ("Two more drills, the spare pair", 1, 12.8, 1.13), ("Spare leg", 1, 5.1, 0.64)]
 X = [("Body once more (longest print, corners can lift)", 1, 49.7, 3.56), ("Leg once more (its ring is the weakest if the roll is damp)", 1, 5.1, 0.64), ("Two drills once more, if one breaks in the bucket", 1, 12.8, 1.13)]
 PARTS = [("body", 49.7), ("both arms", 8.6), ("two trays, tail cover, motor holder, caps, round shafts, six-sided pieces with 2 spares", 17.7), ("leg", 5.1)]
 j = json.load(open(R + "/base/print_sets/ready/ready.json")); g = lambda n: (j[n]["grams"], j[n]["time_h"])

@@ -1129,7 +1129,15 @@ int main() {
   auto said = [&](const char* g, const char* why) { std::string st = statusJson(); return st.find(std::string("\"ground\":\"") + g + "\"") != std::string::npos && st.find(why) != std::string::npos; };
   { fresh(); CHECK(statusJson().find("\"ground\":null") != std::string::npos, "before an anchor: ground null"); }
   { fresh(); P.ground = true; K.startAuto(NOW); run(60000);
-    CHECK(K.seq == DONE && said("in", "\"ground_why\":\"\""), "normal soil: in the ground"); }
+    CHECK(K.seq == DONE && said("in", "arms down, not pulled yet"), "normal soil: in the ground, not pulled yet"); }
+  { fresh(); K.gDepOk = true; K.gDep[0] = 0; K.gDep[1] = 0; K.gDep[2] = 1; setGrav(0, 0, 9.81f); run(500); K.soilPeak = 500; K.soilLoadMs = 5000; K.armsOnStops = 1; K.seq = DONE; K.judge(NOW);
+    CHECK(said("in", "not pulled yet"), "has not turned while drilling: in");
+    K.gDep[1] = 0.309f; K.gDep[2] = 0.951f; K.judge(NOW); CHECK(said("not_sure", "moved while drilling"), "turned 18 deg while drilling: not sure"); }
+  { fresh(); K.key('1', 300, NOW); run(1000); P.ground = true; K.startAuto(NOW); run(60000);
+    CHECK(K.seq == DONE && K.armsOnStops != 1 && said("not_sure", "arms may not be all the way down"), "arms pushed out by hand before: they are not taken for surely down"); }
+  { fresh(); P.ground = true; P.biteAt = 0xFFFFFFFF; K.startAuto(NOW); while (K.seq != D_AFTER && NOW < 20000) run(5); run(6000);
+    setGrav(0, 0, 9.81f); run(700); setGrav(0, 6.3f, 7.5f); run(300);
+    CHECK(K.seq == D_AFTER && P.mdir[DRILLS] == 1, "0.7 s of flat tilt while the dart tips onto its tail: the drills go on, not 'tail down'"); }
   { fresh(); P.ground = true; P.biteAt = 0xFFFFFFFF; P.drillFree = true; K.startAuto(NOW); run(60000);
     CHECK(K.seq == DONE && ph() == "ANCHORED" && said("not_in", "turned freely"), "drills turning free with the tail up: ANCHORED (arms out), but not in"); }
   { fresh(); P.drillFree = true; K.startAuto(NOW); run(60000);

@@ -626,8 +626,8 @@
   },
   "4f_moving_try": {
    "material": "PLA",
-   "time_h": 15.7,
-   "grams": 461.9,
+   "time_h": 15.78,
+   "grams": 460.2,
    "infill": "100 %",
    "layer": "0.2 mm",
    "brim": true,
@@ -652,7 +652,7 @@
     {
      "name": "launch_big_gear",
      "qty": 1,
-     "volume_mm3": 123955.0,
+     "volume_mm3": 122522.5,
      "model": [
       "launch_big_gear"
      ]
@@ -725,8 +725,8 @@
   },
   "4h_moving_final": {
    "material": "PPA-CF",
-   "time_h": 19.2,
-   "grams": 447.0,
+   "time_h": 19.23,
+   "grams": 445.4,
    "infill": "100 %",
    "layer": "0.2 mm",
    "brim": true,
@@ -751,7 +751,7 @@
     {
      "name": "launch_big_gear",
      "qty": 1,
-     "volume_mm3": 123955.0,
+     "volume_mm3": 122522.5,
      "model": [
       "launch_big_gear"
      ]

@@ -434,12 +434,20 @@ def was_closed(before, now):
     return before[0] >= 0 > now[0] or before[1] >= 1 > now[1]
 
 
+def typed(t):
+    """a number behind a word like --turn: a comma is a point"""
+    t = t.strip().replace(",", ".")
+    if not re.fullmatch(r"[+-]?(\d*\.?\d+|\d+\.)", t):
+        raise ValueError(t)
+    return float(t)
+
+
 def main(argv=None, show="demo"):
     from . import watch
     is_watch = show == "watch"
     p = argparse.ArgumentParser(prog="python3 -m smart_rover " + show, description=watch.__doc__ if is_watch else __doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--camera", help="number of the camera, or a video file (default: the first one that gives a picture)")
-    p.add_argument("--height", type=float, default=.40 if is_watch else .20, help="lens above the ground, m")
+    p.add_argument("--height", type=typed, default=.40 if is_watch else .20, help="lens above the ground, m")
     p.add_argument("--pitch", type=float, default=15 if is_watch else 20, help="camera looks down by this many degrees")
     p.add_argument("--window", action="store_true", help="a window, not the whole screen")
     p.add_argument("--save", help="also write the screen into this video file (.mp4 or .avi; only an .avi can still be opened after a power cut)")
@@ -449,12 +457,12 @@ def main(argv=None, show="demo"):
         p.add_argument("--speed", type=float, default=.2, help="walking speed, m/s")
         p.add_argument("--quiet", action="store_true", help="no clicks from the speaker")
     if show == "slip":
-        p.add_argument("--turn", type=float, default=7.5, help="string for one full turn of the stick, cm: measure ten turns and divide by ten")
+        p.add_argument("--turn", type=typed, default=7.5, help="string for one full turn of the stick, cm: measure ten turns and divide by ten")
         p.add_argument("--hand", action="store_true", help="only the books and two lines, no stick: your hand pushes 30 cm, then lets go")
-        p.add_argument("--factor", type=float, default=1, help="30 divided by the middle number of round 1 of the ruler")
+        p.add_argument("--factor", type=typed, default=1, help="30 divided by the middle number of round 1 of the ruler")
         p.add_argument("--read", nargs="*", metavar="FILE", help="read the tables of the last day, or these files. No camera needed")
     if show == "ruler":
-        p.add_argument("--way", type=float, default=30, help="how far you push, cm")
+        p.add_argument("--way", type=typed, default=30, help="how far you push, cm")
         p.add_argument("--read", nargs="*", metavar="FILE", help="read the tables of the last day, or these files. No camera needed")
     a = p.parse_args(argv)
     if show == "slip" and a.read is not None:
@@ -468,8 +476,8 @@ def main(argv=None, show="demo"):
         return 2
     if is_watch and a.read:
         return watch.read(a.read, a.speed)
-    if show == "slip" and not (1 <= a.turn <= 100 and .5 <= a.factor <= 2) or show == "ruler" and not 5 <= a.way <= 1000:
-        print("--turn must be 1 to 100, --way 5 to 1000 (centimetres), --factor 0.5 to 2. Measure again.")
+    if show == "slip" and not (3 <= a.turn <= 30 and .5 <= a.factor <= 2) or show == "ruler" and not 5 <= a.way <= 1000:
+        print("--turn must be 3 to 30 (ONE turn, not ten), --way 5 to 1000 (centimetres), --factor 0.5 to 2. Measure again.")
         return 2
     if a.camera is not None and number(a.camera) is None:
         if not os.path.isfile(a.camera):

@@ -69,14 +69,24 @@
   "rim": 2.3,
   "start_and_end": 0.0
  },
- "tall": {
-  "file": "base/print_sets/ready/5_launcher_strong_parts_PPACF_b_tall_parts.3mf",
-  "sha256": "51d82d7a971bd21ec90259a0d1307a4e73a7645687337dbc2185565c6aedb048",
+ "yoke": {
+  "file": "base/print_sets/ready/5_launcher_strong_parts_PPACF_b1_yoke_and_sleeve.3mf",
+  "sha256": "942b520f1ced08eb6ea8af79c1bbe53cdb0ea6af9ec032fd514e2c7720ddba73",
   "program": "02.09.02.65",
   "infill": "100%",
-  "parts": 217.4,
+  "parts": 127.8,
   "supports": 0.0,
-  "rim": 1.6,
+  "rim": 1.1,
+  "start_and_end": 0.0
+ },
+ "shaft": {
+  "file": "base/print_sets/ready/5_launcher_strong_parts_PPACF_b2_winch_shaft_and_collar.3mf",
+  "sha256": "2214c3f93f80f16cd0b42aacd53cae1ba96224ef71a9332917a8c9a48ed32e56",
+  "program": "02.09.02.65",
+  "infill": "100%",
+  "parts": 89.6,
+  "supports": 0.0,
+  "rim": 0.4,
   "start_and_end": 0.0
  },
  "motor": {
@@ -97,36 +107,6 @@
   "parts": 117.9,
   "supports": 0.0,
   "rim": 0.0,
-  "start_and_end": 0.0
- },
- "tall_yoke_sleeve": {
-  "file": "base/print_sets/ready/5_launcher_strong_parts_PPACF_b_tall_parts.3mf",
-  "sha256": "51d82d7a971bd21ec90259a0d1307a4e73a7645687337dbc2185565c6aedb048",
-  "program": "02.09.02.65",
-  "infill": "100%",
-  "parts": 127.8,
-  "supports": 0.0,
-  "rim": 1.1,
-  "start_and_end": 0.0
- },
- "tall_shaft_collar": {
-  "file": "base/print_sets/ready/5_launcher_strong_parts_PPACF_b_tall_parts.3mf",
-  "sha256": "51d82d7a971bd21ec90259a0d1307a4e73a7645687337dbc2185565c6aedb048",
-  "program": "02.09.02.65",
-  "infill": "100%",
-  "parts": 89.6,
-  "supports": 0.0,
-  "rim": 0.4,
-  "start_and_end": 0.0
- },
- "tall_again": {
-  "file": "base/print_sets/ready/5_launcher_strong_parts_PPACF_b_tall_parts.3mf",
-  "sha256": "51d82d7a971bd21ec90259a0d1307a4e73a7645687337dbc2185565c6aedb048",
-  "program": "02.09.02.65",
-  "infill": "100%",
-  "parts": 135.9,
-  "supports": 0.0,
-  "rim": 1.0,
   "start_and_end": 0.0
  }
 }

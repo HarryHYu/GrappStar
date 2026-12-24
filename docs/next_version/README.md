@@ -29,6 +29,8 @@ States: *idea* = text and sums. *Drawn* = the shape exists. *Printable* = a prin
 | How much does turning help in real earth? | [TURNING](drill_bite/turning/TURNING.md) | sums and other people's measurements | nothing |
 | How much does the dart hold at the depth it reaches, beside a peg and a scoop? | [HOLD_THERE](drill_bite/hold_there/HOLD_THERE.md) | sums and other people's measurements | nothing |
 | What makes stick and screw hold more surely, with nothing new? | [FREE_TRICKS](anchor_tests/FREE_TRICKS.md) | calculated, pair factors from others | after round 12: two on one cord, 25 cm apart |
+| Must the cord between two sticks be tight? Do two scoops help? | [SLACK](anchor_tests/SLACK.md) | calculated from guessed curves | tie after hammering, finger test |
+| Do two sticks really hold more than one? | [ONE_OR_TWO](anchor_tests/ONE_OR_TWO.md), [half a page to print](anchor_tests/ONE_OR_TWO.pdf) | ready | rounds 71 to 77, only after round 12 |
 | How do I see on the evening what came out? | [EVENING_CHART](anchor_tests/EVENING_CHART.pdf), a page for a pencil | ready | fill in after each garden morning (folder `2_AFTER_THE_DRILL_TEST`) |
 | Which holes are left in our proofs? | [PROOF_HOLES](proof_holes/PROOF_HOLES.md) | list | nothing |
 | How does the whole garden day run, minute by minute? | [GARDEN_DAY](test_days/GARDEN_DAY.md) | ready | read it the evening before, both (folder `2_AFTER_THE_DRILL_TEST`) |
@@ -61,6 +63,7 @@ States: *idea* = text and sums. *Drawn* = the shape exists. *Printable* = a prin
 | In which order do the test mornings give an answer most often? | [JANUARY](which_way/JANUARY.md), one page | played 1,000 times, chances guessed | follows the calendar, sand early if the days are free |
 | Where do rovers get stuck, how much pull? | [WHICH_GROUND](which_ground/WHICH_GROUND.md), checked in [PULL_SECOND_OPINION](which_ground/PULL_SECOND_OPINION.md) | sums and sources | nothing |
 | Can a sum say the pull when the wheels turn? No, it failed its exam | [turning_sum](which_ground/turning_sum/README.md) | sums and sources | nothing |
+| Only 40 minutes at the beach: which five pulls? | [SAND_40_MINUTES](which_ground/SAND_40_MINUTES.md) | one page, chances calculated ([five_pulls.txt](which_ground/five_pulls.txt)) | gives a hint, never an answer |
 | What do the sand answers mean, and what next? | [SAND_ANSWERS](which_ground/SAND_ANSWERS.md) | one page, examples invented | after each sand morning |
 | Will the pull with turned wheels give the right answer? | [TURNED_DECIDES](which_ground/TURNED_DECIDES.md) | played 20,000 times, guesses | half way for the helper's push, decided |
 | Smaller scoops, scoops that may land? | [SMALLEST](one_scoop/SMALLEST.md), [NOSE](one_scoop/NOSE.md) | printable | nothing yet |
@@ -71,6 +74,7 @@ States: *idea* = text and sums. *Drawn* = the shape exists. *Printable* = a prin
 | Does so light a scoop dig in at all? | [DOES_IT_DIG_IN](which_way/DOES_IT_DIG_IN.md), test on one page: [PDF](which_way/DOES_IT_DIG_IN.pdf) | sums and measurements by others | print `small_scoop_sharp` (42 min), 10 drops from 30 cm, before the big scoop is printed |
 | Why does the scoop tip onto one side, and what helps? | [TIPS](scoop_tips/TIPS.md) | sum in 3D | tape coins on the blade: row E of the ten drops |
 | Where exactly do the coins go on the scoop? | [COINS](scoop_tips/COINS.md) | sum in 3D, picture | 60 g on each side, the same coins left and right, against the rear bar |
+| What brings the scoop with coins under 70 of 100? | [COINS_ATTACK](scoop_tips/COINS_ATTACK.md) | sum in 3D | lay it in line with the cord, keep the hand low |
 | How often does a thrown scoop hold? | [THROWN](scoop_tips/THROWN.md) | sum in 3D from the landing on | nothing to throw: rows A and E of the ten drops ask the same |
 | Can a person just throw the scoop on a cord? | [THROWN_BY_HAND](scoop_drop/THROWN_BY_HAND.md) | simulated landings, sums | nothing. Answer: no, walk there and set it down |
 | How does the scoop's edge get thin without a file? | [EDGE](scoop_edge/EDGE.md), one page: [PDF](scoop_edge/EDGE.pdf) | read from the print path, sums | three new print files; old ones stay |

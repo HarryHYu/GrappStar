@@ -3,7 +3,7 @@ import csv, os
 F = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../../../base/out/d51/BOM.csv")
 G = {"Fitting the car motor": "motor_plate motor_cover motor_disc motor_pinion motor_puck motor_shaft",
      "Gears that share one motor with the winch": "drum_coupler winch_bracket winch_idler_1 winch_idler_2 winch_idler_3 winch_idler_bar winch_gear winch_sw_index",
-     "Gears that draw the sled": "launch_big_gear launch_drive_gear launch_gear_stub launch_sleeve drum_shaft launch_spacer_big launch_spacer_drive",
+     "Gears that draw the sled": "launch_big_gear launch_drive_gear launch_gear_stub launch_sleeve drum_shaft launch_spacer_big launch_spacer_drive launch_key_sprag launch_key_backstop",
      "The winch itself": "winch_frame winch_bushing winch_collar winch_drum winch_shaft winch_finger_collar winch_finger_drum launch_winch_key_l launch_winch_key_r",
      "Rail, side plates": "launch_rail_front launch_rail_rear launch_side_l launch_side_r",
      "Sled, pins, bumpers, contacts": "launch_carriage launch_carriage_yoke launch_pin_gate_l launch_pin_gate_r launch_pin_yoke_l launch_pin_yoke_r launch_bumper_l launch_bumper_r launch_sw_home launch_sw_seated",

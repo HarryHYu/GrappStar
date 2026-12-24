@@ -569,7 +569,7 @@ def do_s2(rows):
     for (part, ground, push, lean, turned), g in groups(use(rows), "part", "ground", "push_g", "lean_deg", "turned").items():
         b, key = [bite_of(q) for q in g], f"{ground}|{push:.0f}|{lean:.0f}" + ("|wrong" if turned == "wrong" else "")
         w = S["bite"].get(key)
-        L[part, key] = dict(part=part, ground=ground, push=push, lean=lean, turned=turned, n=len(g), yes=b.count("yes"), no=b.count("no"), moist=sum(q.get("wet") in MOIST for q in g), dry=sum(q.get("wet") == "dry" for q in g), deep=size([max(q.get(k, 0) for k in ("mm10", "mm20", "mm40")) for q in g]), want=w,
+        L[part, key] = dict(part=part, ground=ground, push=push, lean=lean, turned=turned, n=len(g), yes=b.count("yes"), no=b.count("no"), moist=sum(q.get("wet") in MOIST for q in g), dry=sum(q.get("wet") == "dry" for q in g), deep=size([max(q.get(k, 0) for k in ("mm10", "mm20", "mm40")) for q in g]), pull=[q["pull_kg"] for q in g if "pull_kg" in q], want=w,
                             guess=next((q["guess"] for q in g if "guess" in q), None))
         out["lines"].append(L[part, key])
     done = lambda k: k in L and L[k]["n"] >= S["few"]
@@ -717,7 +717,7 @@ def do_s8(rows):
     five = [w[r] for r in list(w)[:S["rib_n"]]]
     n, wins = len(five), sum(p["ribs"] > p["smooth"] for p in five)
     o = dict(n=n, wins=wins, date=dates(g) if g else "", **{k: dict(size=size([p[k] for p in five]) if five else None, guess=next((q["guess"] for q in g if q["wheels"] == k and "guess" in q), None)) for k in ("smooth", "ribs")})
-    o["verdict"] = "few" if n < S["rib_sign"] else "easy" if min(o[k]["size"]["median"] for k in ("smooth", "ribs")) >= S["rib_easy_cm"] else ("helps" if n >= S["rib_n"] else "sign") if wins == n else "wrong" if 2 * wins <= n else "open"
+    o["verdict"] = "few" if n < S["rib_sign"] else "easy" if min(o[k]["size"]["median"] for k in ("smooth", "ribs")) >= S["rib_easy_cm"] else "few" if n < S["rib_n"] else "helps" if wins == n else "wrong" if 2 * wins <= n else "open"
     return o
 
 
@@ -1268,6 +1268,7 @@ def small_report(R):
         o += ["### S2 One drill, turned by hand", "", f"**{DOOR[b['door']]}.**" + ({"A": " Road A.", "B": " Road B.", "open": " Road A or B: the dug bed is not finished."}.get(b["road"], "")), ""]
         o += table(["Round", "Ground", "Push (g)", "Degrees", "Yes", "Under 1 cm", "Middle depth (mm)", "Own guess", "Predicted yes of 3"],
                    [["three tries" if q["part"] == "first" else "ten more", q["ground"] + (", wrong way" if q["turned"] == "wrong" else ""), f"{q['push']:.0f}", f"{q['lean']:.0f}", f"{q['yes']} of {q['n']}", q["no"], f"{q['deep']['median']:.0f}", "" if q["guess"] is None else f"{q['guess']:g}", f"{q['want'][0]} to {q['want'][1]}" if q["want"] else ""] for q in b["lines"]])
+        o += [f"- Pulled where it stopped, {q['ground']}, {q['push']:.0f} g: {', '.join(f'{x:g}' for x in q['pull'])} kg on the scale. One drill, not the dart." for q in b["lines"] if q["pull"]]
         o += (["- " + b["more"]] if b["more"] else []) + [""]
     for a in R["S3"]:
         o += [f"### S3 Three small screws by hand, soil {a['soil_no']:.0f}, {SOIL[a['soil']]}, for a rover of {a['rover']} kg", "", f"Pressed with {a['push']:g} kg, all that this rover can give. It has to hold {a['mark']:g} kg.", ""]
@@ -1286,7 +1287,7 @@ WHEELS = dict(few="Fewer than eight whole rounds yet.", over="Rounds with 650 g 
               more="Not shown. Do eight more rounds on another day.", open="Not shown. Either it helps little, or the pulls scatter too much.")
 
 
-RIBS = dict(few="Fewer than three pairs.", sign="A good sign, no proof: five pairs are planned.", helps="They help this cart.", wrong="Not farther: we were wrong.", easy="Both come 8 cm or more: too easy. Let the cart drag a full half litre bottle and start again.", open="Farther in most pairs, not in all. The sheet has no rule for that.")
+RIBS = dict(helps="They help this cart.", wrong="Not farther: we were wrong.", easy="Both come 8 cm or more: too easy. Let the cart drag a full half litre bottle and start again.", open="Farther in most pairs, not in all. The sheet has no rule for that.")
 STARTS = dict(air30="A, from 30 cm", hand="B, set down by hand", coins="C, by hand with 8 g of coins", coins30="E, from 30 cm with 8 g of coins (does not decide the print)", air100="from 1 m (decides nothing)")
 TIPS = dict(yes="Weight stops the tipping: the big one gets 120 g of coins, flat on top of the blade, half on each side of the arm.", no="Weight alone does not stop the tipping.")
 BITES = dict(few="Not decided: the next line is not finished. It ends at 8 bites or at 3 misses.", strong="A strong yes: print the big one.", lies="It bites, it only does not land well. Print the big one.", weak="A weak yes: you may print the big one.", no="Do not print the big one.")
@@ -1304,12 +1305,15 @@ def winch_report(R):
         o += ["### S6 The small scoop, dropped from 1 m", "", f"- The nose came down first in {a['k']} of {a['n']}" + ("" if a["guess"] is None else f" (own guess {a['guess']:g} of 10, predicted 7 of 10)") + ". " + DROPS[a["verdict"]], ""]
     for a in R["S7"]:
         o += [f"### S7 The wheel test at the table, {a['material']}", ""]
+        if a["verdict"] == "few":                                       # before the planned number nothing shows a tendency
+            o += [f"- {a['rounds']} of {SMALL['wheel_n']} rounds, go on, the answer comes after round {SMALL['wheel_n']}.", ""]
+            continue
         if a["used"]:
             o += [f"- Blocked was higher in {a['wins']} of {a['used']} rounds. Middle of blocked divided by turning: {a['middle']:.2f} (predicted 2.0, 1.2 to 3.5). Wheel share, turning: {a['share']:.2f}."]
         o += ["- " + WHEELS[a["verdict"]], ""]
     if R["S8"]["n"]:
         a = R["S8"]
-        o += ["### S8 Ribs on the wheels", "", f"- Ribs came farther in {a['wins']} of {a['n']} pairs. Middle: smooth {a['smooth']['size']['median']:.1f} cm (predicted 0 to 4), ribs {a['ribs']['size']['median']:.1f} cm (predicted 6 to 10). " + RIBS[a["verdict"]], ""]
+        o += ["### S8 Ribs on the wheels", "", f"- {a['n']} of {SMALL['rib_n']} pairs, go on, the answer comes after pair {SMALL['rib_n']}." if a["verdict"] == "few" else f"- Ribs came farther in {a['wins']} of {a['n']} pairs. Middle: smooth {a['smooth']['size']['median']:.1f} cm (predicted 0 to 4), ribs {a['ribs']['size']['median']:.1f} cm (predicted 6 to 10). " + RIBS[a["verdict"]], ""]
     for a in R["S9"]:
         o += [f"### S9 Does the small scoop bite? {a['material']}", ""] + [f"- {STARTS[q['start']]}: {q['say']}" + ("" if q["guess"] is None else f" (own guess {q['guess']:g} of 10)") + "." for q in a["lines"]] + ["- " + BITES[a["next"]]] + (["- " + TIPS[a["tips"]]] if a["tips"] else []) + [""]
     for a in R["S4"]:

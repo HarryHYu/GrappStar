@@ -15,6 +15,8 @@ SHEETS = {
     'test-day-card': ('docs/safety/TEST_DAY_CARD_HAND.pdf', 'Test day card', 'day'),
     'table-test': ('docs/next_version/table_test/TABLE_TEST_SHEET.pdf', 'Kitchen table test', 'weekend'),
     'hazards': ('docs/safety/HAZARD_ANALYSIS.pdf', 'What can go wrong', 'hazard'),
+    'wheels-in-sand': ('docs/next_version/wheels_first/one_page/WHEELS_IN_SAND.pdf', 'Small wheels in dry sand', ''),      # no small picture: a link in the text opens it
+    'is-it-normal': ('docs/report/is_it_normal/IS_IT_NORMAL.pdf', 'Is my number normal?', ''),
 }
 LONG, QUALITY, STACK = 1500, 52, 4                                                  # height of an upright page in pixels, WebP quality
 
@@ -29,7 +31,7 @@ def sheet_pages():
         if not os.path.exists(ROOT + pdf):                                # the site alone, without the project round it
             new[name] = was; continue
         mark = hashlib.sha256(open(ROOT + pdf, 'rb').read()).hexdigest()[:12]
-        if was.get('from') == mark and len(made) == -(-len(was['pages']) // STACK) and os.path.exists(f'{S}media/paper-{thumb}.webp'):
+        if was.get('from') == mark and len(made) == -(-len(was['pages']) // STACK) and (not thumb or os.path.exists(f'{S}media/paper-{thumb}.webp')):
             new[name] = dict(was, title=title); continue
         from PIL import Image
         for f in made: os.remove(f)
@@ -39,7 +41,7 @@ def sheet_pages():
             for i, f in enumerate(sorted(glob.glob(tmp + '/p*.png'))):
                 im = Image.open(f).convert('RGB')
                 k = LONG / im.height if im.height >= im.width else LONG * 1.15 / im.width   # a sheet that lies on its side
-                if i == 0:
+                if i == 0 and thumb:
                     t = max(424 / im.width, 600 / im.height)              # the small picture shows its left part
                     im.resize((round(im.width * t), round(im.height * t)), Image.LANCZOS).crop((0, 0, 424, 600)).save(f'{S}media/paper-{thumb}.webp', quality=80, method=6)
                 im = im.resize((round(im.width * k), round(im.height * k)), Image.LANCZOS)

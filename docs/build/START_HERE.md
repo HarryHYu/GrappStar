@@ -1,6 +1,22 @@
 # Start here
 
+*A visitor? This page is for the student who builds it. Yours is the [front page](../../README.md).*
+
 **Today: open the folder [`docs/student`](../student), in it envelope 1, and read sheet 2, [`TODAY`](TODAY.pdf). All sheets you need lie in that folder. This page is for looking things up.**
+
+**Get the files, one line.** On the Mac, in the Terminal (about 280 MB, 2 minutes on a line of 20 Mbit per second):
+
+```
+curl -fsSL https://raw.githubusercontent.com/HarryHYu/GrappStar/dart-v1/scripts/get.sh | bash -s mac
+```
+
+On the Jetson, in its Terminal (about 10 MB):
+
+```
+wget -nv -O- https://raw.githubusercontent.com/HarryHYu/GrappStar/dart-v1/scripts/get.sh | bash -s jetson
+```
+
+Wait for the word DONE. The files are then in the folder `GrappStar` in your home folder. **The internet broke, or you closed the window? Type the same line again**, it goes on where it stopped. **Newest files later? The same line again.** It overwrites nothing that you changed.
 
 **Which plate may be printed?**
 
@@ -49,7 +65,7 @@ Look at the table above first: it says when. All files in the folder `ready` ope
 
 **The dart's fit test was skipped.** That is fine for a plastic test build. If parts are too tight or too loose, write down which ones; the numbers are then changed before the strong plastic is printed. [`1_dart_fit_test_PLA.3mf`](../../kedge/pack_v37/1_dart_fit_test_PLA.3mf) (3 h 30) still shows the right gaps if you want them sooner.
 
-**The dart's drills can catch.** New on 23 December: on the way out a drill's thread can touch the body's rear corner. File both corners to a slope before you try the arms, the cleaning sheet shows where. The next version has this slope in its drawing, longer drills and a coarser thread. It passed all checks on 23 December and waits for your five measurements, which set its gaps. So **do not print the strong black dart yet**, and never put the new drills on the first plastic body: they only fit the new one.
+**The dart's drills can catch.** New on 23 December: on the way out a drill's thread can touch the body's rear corner. File both corners to a slope before you try the arms, the cleaning sheet shows where. The next version has this slope in its drawing, longer drills and a coarser thread. It passed all checks on 23 December and waits for your three photos of the dart evening, which decide its gaps. So **do not print the strong black dart yet**, and never put the new drills on the first plastic body: they only fit the new one.
 
 **Settings for the big dart plate.** Tree supports, *on build plate only*, and an 8 mm brim on six parts: the frame, both covers, the leg and the two drills (orange in the picture of the file).
 In Bambu Studio: click these six parts with Ctrl (Mac: Cmd) held, then Others, Brim type "Outer brim only", width 8. Do not press "arrange": everything is already in its place.
@@ -77,7 +93,7 @@ tube and the groove round it (the paperclip runs there). Trim the brim of both c
 
 ## 3. Not yet
 
-- No strong plastic (PPA-CF) for the big parts before the plain ones fit. The first black print is one small piece of 44 minutes, after drying the roll for 12 hours: [the page about the black plastic](../next_version/faster_print/BLACK_PLASTIC.pdf). The strong black dart waits for the five measurements and for round 11.
+- No strong plastic (PPA-CF) for the big parts before the plain ones fit. The first black print is one small piece of 44 minutes, after drying the roll for 12 hours: [the page about the black plastic](../next_version/faster_print/BLACK_PLASTIC.pdf). The strong black dart waits for your three photos and for round 11.
 - The file "after motor photos" waits for the photos.
 - No springs before the launcher has passed its tests without them, and before the answer to the letter. Nothing is ever fired without the line tied on, except the dummy in BOOK_3.
 - An adult is there for the ten minute brake test and for every shot. The two test day cards (by hand, with the motor), the emergency card and the risk form in [`docs/safety`](../safety) are one page each: print them.

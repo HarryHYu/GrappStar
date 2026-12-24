@@ -94,3 +94,39 @@ def test_the_printed_sheets_are_as_new_as_the_lists():
             for k, e in ((l, a or w["a"]), (r, b or w["b"])):
                 s = flat(w["no"] + w["col"] + k + e[0] + e[1]); i = got.find(s, at); assert i >= 0, (key, s); at = i
     assert "\u2014" not in t
+
+
+# ------------------------------------------------------------------ ENOUGH_WIRE.pdf
+def test_metres_are_the_sums_of_the_lists():
+    import enough as N
+    m = N.metres(); dart = {}
+    for r in csv.DictReader(open(os.path.join(ROOT, "kedge/pack_v39/wire_cut_list.csv"), encoding="utf-8")): dart[(r["gauge"], r["colour"])] = dart.get((r["gauge"], r["colour"]), 0) + int(r["cut length mm"])
+    assert {k: round(v * 1000 / 1.15) for k, v in m["Dart, new body"].items()} == dart
+    assert round(m["Evening D"][("28 AWG", "green")], 3) == round(3.76 * 1.15, 3) and round(m["Evening C"][("22 AWG", "red")], 3) == .345 and ("22 AWG", "red") not in m["Evening D"]
+    thin = sum(v for (g, _), v in m["Launcher"].items() if g == "26 AWG") / 1.15; said_ = float(re.search(r"\| Thin wire \(26 AWG\) \| about ([\d.]+) m \|", read("docs/build/ELECTRONICS_BUILD.md"))[1]); assert abs(thin - said_) < .4
+    assert N.num(1.001) == "1.05" and N.num(.35) == "0.35"
+
+
+def test_thickness_table_names_the_right_wires():
+    import enough as N
+    nums = lambda t: {str(n) for a, b in re.findall(r"(\d+)(?: to (\d+))?", t) for n in range(int(a), int(b or a) + 1)}
+    said_ = {}
+    for r in N.RULES[1:]:
+        m = re.search(r"dart ([\d, to]+)", r[2])
+        if m: said_[f"{r[1]} AWG"] = nums(m[1])
+    want = {g: {n for n, w in D.items() if w["gauge"] == g} for g in ("22 AWG", "24 AWG", "26 AWG")}; assert said_ == want
+    assert {w["gauge"] for n, w in D.items() if 39 <= int(n) <= 46} == {"28 AWG"} and E["D-6"]["gauge"] == E["D-7"]["gauge"] == "26 AWG" and L["P3 +"]["gauge"] == "14 AWG"
+
+
+def test_heat_against_a_sum_by_hand():
+    import enough as N
+    assert abs(N.AREA(14) - 2.08) < .01 and abs(N.AREA(28) - .0810) < .0005
+    # 1 m of 28 AWG: 0.0810 mm2, 0.212 ohm, 0.725 g of copper, 385 J for each kg and degree; 2 A for 10 s = 8.5 J
+    assert abs(N.heat(28, 2) - 8.5 / (0.000725 * 385)) < 1
+
+
+@pytest.mark.skipif(not shutil.which("pdftotext"), reason="no pdftotext")
+def test_the_enough_page_is_new():
+    import enough as N
+    t = re.sub(r"\s+", "", subprocess.run(["pdftotext", "-raw", f"{H}/ENOUGH_WIRE.pdf", "-"], capture_output=True, text=True).stdout)
+    for r in N.table()[1:]: assert re.sub(r"\s|<[^>]+>", "", r[2]) in t, r

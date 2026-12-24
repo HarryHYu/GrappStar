@@ -38,8 +38,8 @@ if __name__ == "__main__":
         return y
     def lab(x, y, t, px, py): c.setLineWidth(.5); c.setFont("A", 8); w = pdfmetrics.stringWidth(t, "A", 8) / mm; c.drawString(x * mm, y * mm, t); c.line((x + (w + .8 if px > x + w else -.8 if px < x else w / 2)) * mm, (y + (1 if px > x + w or px < x else (-.8 if py < y else 3))) * mm, px * mm, py * mm); c.circle(px * mm, py * mm, .45 * mm, fill=1)
     txt(14, 285, 180, ["*Small plate: try it on your plastic test dart. No battery cell anywhere"], 14)
-    txt(14, 278, 184, ["Two files in the folder ready: hard pieces with the dummy cell (PLA, about 54 minutes, 23 g) and soft pieces (TPU, 24 minutes, 4 g). Open each as a project, change nothing: all settings are inside. No need to wait for your five measurements. All calculated, nothing printed yet: please write down what does not fit."])
-    c.setLineWidth(.4); [c.line(14 * mm, y * mm, 196 * mm, y * mm) for y in (267.5, 177, 105)]
+    txt(14, 278, 184, ["Two files in the folder ready: hard pieces with the dummy cell (PLA, about 58 minutes, 23 g) and soft pieces (TPU, 24 minutes, 4 g). Open each as a project, change nothing: all settings are inside. No need to wait for your five measurements. All calculated, nothing printed yet: please write down what does not fit."])
+    c.setLineWidth(.4); [c.line(14 * mm, y * mm, 196 * mm, y * mm) for y in (267.5, 177, 109.5)]
     # 1
     txt(14, 262.5, 180, ["*1. The open box, with the soft bridge. Use the printed DUMMY, never a real battery cell"], 11); pic("a", 14, 256, 60); pic("b", 14, 206.5, 58)
     lab(16, 257.5, "battery spring", 18.5, 249); lab(56, 257.5, "soft bridge", 71, 238); lab(14, 178.6, "nose end: hard wall", 19.4, 184); lab(52, 178.6, "bridge, squeezed", 68, 189)
@@ -52,16 +52,16 @@ if __name__ == "__main__":
     # 2
     txt(14, 172, 80, ["*2. The soft ring"], 11); pic("c", 14, 168, 31)
     txt(48, 166, 50, ["Thin, with one corner. Later one goes on the button of each cell. It covers the rim, because the rim is minus. The corner points up, to the side where the battery board is. One of the three is a spare."], 8.8, 3.85)
-    txt(14, 136, 84, ["*Right when", "the button stands through the hole and a little above the ring: lay a strip of card on the button (nothing metal), you see light over the ring.", "Try it on the dummy. On a real cell only later, in the finished dart: brown tape ring first, soft ring on top."], 8.8, 3.85)
+    txt(14, 136, 84, ["*Right when", "the button stands through the hole and a little above the ring: lay a strip of card on the button (nothing metal), you see light over the ring.", "Try it on the dummy. On a real cell only later, in the strong black dart: brown tape ring first, soft ring on top."], 8.8, 3.85)
     # 3
     txt(108, 172, 88, ["*3. The soft dummy for the camera's place"], 11); pic("g", 108, 168, 31.5); lab(147, 163, "dummy (orange)", 118, 155)
     txt(147, 157, 49, ["A soft block with a round knob. It closes the hole in the nose for the first throws: no earth goes in, nothing hits the lens."], 8.8, 3.85)
     txt(108, 132, 88, ["No soft nose printed yet? Leave this out. Pull the soft nose off. Knob first into the nose, open end to the body, nose back on. The camera stays at home.", "*Right when", "the nose snaps on as before, and you can not push the knob in more than a millimetre."], 8.8, 3.85)
     # 4
-    txt(14, 100, 180, ["*4. The key for the ON plug, and the new tail cover"], 11); pic("d", 16, 95, 40); lab(56, 91, "wire loop", 41, 80)
-    pic("e", 14, 55, 36); pic("f", 54, 55, 36); lab(14, 57.5, "slot, beside the small socket", 40.5, 32); lab(58, 57.5, "key pushed in", 72, 34)
-    txt(98, 95, 99, ["Why: the ON plug is small enough to go into the charge socket beside it. There it would short a bare cell. With this key it stops before it gets in.",
-      "*NO CELLS in the dart for this.", "1. Put the new tail cover on your test dart, keep the old one. Its opening has a slot beside the small socket.", "2. Cut the ON plug's wire loop once. One end goes under the crossbar in the middle of the key, one over it. Heat shrink on, solder the ends together behind it (an adult is there), shrink. Then the key can not come off.",
-      "3. Push it in: the plug into the small socket, the thin finger into the slot, the big block over the charge socket.", "*Right when", "a. it goes in by hand until the plug clicks, and comes out when you pull the key. Tight? A few strokes with a file on the flat side of the finger, not on its end.",
-      "b. at the charge socket it stops, turned any way, before the plug goes in. Only with the NEW cover: on the old one it can get in. It goes in there? Do not use it, tell me.", "No sockets yet? Then only try the finger in the slot and the block in the opening."], 8.8, 3.85)
-    c.setFont("A", 8); c.drawString(14 * mm, 9 * mm, "The box, the new cover and both dummies are for trying. The real dart gets the wall and the pocket built in."); c.save(); print(pdf)
+    txt(14, 105, 180, ["*4. The key for the ON plug, and the new tail cover"], 11); pic("d", 16, 100, 40); lab(56, 96, "wire loop", 41, 85)
+    pic("e", 14, 62, 36); pic("f", 54, 62, 36); lab(14, 64.5, "slot, beside the small socket", 40.5, 39); lab(58, 64.5, "key pushed in", 72, 41)
+    txt(98, 100, 99, ["Why: the ON plug is small enough to go into the charge socket beside it. There it would short a bare cell. With this key it stops before it gets in.",
+      "*NO CELLS in the dart for this, not now and not later: this is the plastic dart, also with the new cover on.", "1. Put the new tail cover on your test dart, keep the old one. Its opening has a slot beside the small socket.", "2. Cut the ON plug's wire loop once. One end goes under the crossbar in the middle of the key, one over it. Heat shrink on, solder the ends together behind it (an adult is there), shrink. Then the key can not come off.",
+      "3. Push it in: the plug into the small socket, the thin finger into the slot, the big block over the charge socket.", "*Right when", "a. it goes in by hand until the plug clicks, and comes out when you pull the key. Tight? A few strokes with a file on the flat side of the finger, not on its end. The finger is thin (1.2 mm): bent or broken, throw the key away, take the second one.",
+      "b. at the charge socket it stops, turned any way, before the plug goes in. Only with the NEW cover: on the old one it can get in. It goes in there? Do not use it, tell me.", "No sockets yet? Try only finger and block. Ready: old cover back on, the cover marked TEST and the keys into a bag."], 8.8, 3.85)
+    c.setFont("A", 8); c.drawString(14 * mm, 6 * mm, "The box, the new cover and both dummies are for trying. The real dart gets the wall and the pocket built in."); c.save(); print(pdf)

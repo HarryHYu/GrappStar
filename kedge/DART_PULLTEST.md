@@ -69,7 +69,7 @@ much. After five pulls with the stick and five with the dart in the same soil yo
 
 - Luggage scale, 0 to 50 kg (reads in kg: N = kg x 9.8). A phone to film the scale and the dart.
 - The same Dyneema line the rover uses, a 2 m piece, tied round the printed post inside the tail as on the run sheet (steps 4.18, 4.19).
-- The line pull test at the end of run sheet section 9 done first (40 N on a PLA frame, 80 N on PPA-CF; not 150 N any more: the winch stalls at about 75 N, and 150 N could start a crack you do not see, up to 24 MPa across the layers with 20 allowed, calculated). On a PLA frame stop test 2 at 4 kg.
+- The line pull test at the end of run sheet section 9 done first (40 N on a PLA frame, 80 N on PPA-CF; not 150 N any more: that could start a crack you do not see, up to 24 MPa across the layers with 20 allowed, calculated). The winch itself could pull harder than 80 N: only its program stops it, at 40 N, never over 50 N. **So the first real pull of the winch is never on the dart: a strong post, the luggage scale in the rope, nobody in line with the rope**. On a PLA frame stop test 2 at 4 kg.
 - A tent peg or a stake to tie the far end of a guide line to, a tape measure, gloves.
 - The dart charged, the pods and leg fitted, WiFi on (the web page shows its pitch, the "b" key on Serial too).
 
@@ -90,6 +90,8 @@ much. After five pulls with the stick and five with the dart in the same soil yo
 ## Pull
 
 4. Start the phone video. Pull slowly and steadily, so the reading climbs about 5 N (0.5 kg) a second. Do not jerk.
+4b. **Does only one drill hold?** Before the pull: tape a thin straight stick, 40 cm, on the dart's back, end level with the tail. Push a peg into the ground beside its tip. **Stop for 2 seconds at 1.5 kg (dry sand 0.5 kg) and measure how far the tip went sideways.**
+   Under 1 cm: go on. **Over 1 cm: only one drill holds, the one the tip moved away from. Do not pull harder,** write it down, new spot. One drill alone at 4 kg can break its thin sleeve (simulated and calculated, `round11/ONE_DRILL_ALONE.md`).
 5. Watch the dart's nose. Stop at the first of these and note the scale reading (most scales hold the peak):
    - the dart slides back (the tail moves toward you). **It may slide 3 to 5 cm once, with one small jerk, before it holds** (simulated): note the scale, then go on pulling. Slides on, or slides a second time: stop, or
    - the nose lifts more than about 15 degrees (the web page pitch, or by eye: the nose clearly off the ground), or
@@ -99,8 +101,8 @@ much. After five pulls with the stick and five with the dart in the same soil yo
 
 ## Write down (one line per pull)
 
-| Soil | Pull | Peak (kg) | Peak (N = kg x 9.8) | What stopped it (slid / nose up / 80 N) | Auger depth before (mm) | Notes |
-|---|---|---|---|---|---|---|
+| Soil | Pull | Peak (kg) | Peak (N = kg x 9.8) | What stopped it (slid / nose up / 80 N) | Auger depth before (mm) | Stick at 1.5 kg: sideways (mm), to which side | Notes |
+|---|---|---|---|---|---|---|---|
 
 ## What to do with the result
 

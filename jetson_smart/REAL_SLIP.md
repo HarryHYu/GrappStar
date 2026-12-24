@@ -16,7 +16,7 @@ State 24 December 2026. **Until today the warning had seen only made-up dig-ins.
 
 - 51 of 60 drives used: 45 km. Nine left out: six have no satellite path, in three the clocks don't fit.
 - **In three drives the satellite clock is wrong by 18 seconds.** Without correcting that I would have counted long "stuck" times that never happened.
-- A dig-in here: wheels turn forward, the robot came along well, then at least 85 % of the way is lost for half a second or more.
+- A dig-in here: wheels turn forward, the robot came along well, then at least 85 % of the way is lost for half a second or more. **This misses one place, the worst:** on 15 April 2025 the driver went back earlier, and the robot never got out. How long a driver may spin: [HOW_LONG_SPIN.md](HOW_LONG_SPIN.md).
 
 ## How often in time? (true speed in place of the camera, with our camera's usual scatter)
 

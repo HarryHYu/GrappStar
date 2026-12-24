@@ -2,7 +2,7 @@
 Without --base the links to the sheets are relative (the file lies in the repository). With it they start with URL, for a copy that lies somewhere else.
 Read by this program, never typed: names, minutes, grams and pictures of the prints, the numbers of the sheets in docs/student, the answers of the help page.
 The sentences are in facts.py, each with the words of its paper; the program stops when a paper no longer says them. Only dates.json is typed."""
-import ast, base64, glob, hashlib, io, json, os, re, subprocess, sys, tempfile
+import ast, base64, datetime, glob, hashlib, io, json, os, re, subprocess, sys, tempfile
 from PIL import Image, ImageChops
 H = os.path.dirname(os.path.abspath(__file__)); R = os.path.abspath(H + "/../../.."); FP = "docs/next_version/faster_print/"; NOW = "kedge/pack_v39/print_now/ready"
 sys.path[:0] = [H, os.path.join(H, "../fix_it")]
@@ -45,8 +45,8 @@ def sheet(k):
     if "/" in k: need(os.path.exists(f"{R}/{k}"), "no paper " + k); return [facts.NAMES[k], k]
     f = [x for x in sorted(glob.glob(f"{R}/docs/student/*/*")) if k in os.path.basename(x)]
     need(len(f) == 1, f"docs/student has {len(f)} sheets called {k}")
-    n, name = re.match(r"(\d+)_(.*)\.\w+$", os.path.basename(f[0])).groups(); e = os.path.basename(os.path.dirname(f[0])).split("_")[0]
-    return [f"Envelope {e}, sheet {int(n)}: {name.replace('_', ' ')}", os.path.relpath(f[0], R)]
+    n, name = re.match(r"(\d+b?)_(.*)\.\w+$", os.path.basename(f[0])).groups(); e = os.path.basename(os.path.dirname(f[0])).split("_")[0]
+    return [f"Envelope {e}, sheet {n if "b" in n else int(n)}: {name.replace('_', ' ')}", os.path.relpath(f[0], R)]
 
 def prints():
     P = json.load(open(f"{R}/{FP}print_these_next/list.json"))["plates"]
@@ -59,7 +59,7 @@ def prints():
         subprocess.run(["pdfimages", "-png", f"{R}/{FP}PRINT_THESE_NEXT.pdf", t + "/i"], check=True); I = sorted(glob.glob(t + "/i-*.png"))
         need(len(I) == len(P) + 1, f"PRINT_THESE_NEXT.pdf has {len(I)} pictures for {len(P)} prints"); used[FP + "PRINT_THESE_NEXT.pdf"] = hashlib.sha256(open(f"{R}/{FP}PRINT_THESE_NEXT.pdf", "rb").read()).hexdigest()[:16]
         for i, p in enumerate(P):
-            k = re.sub(r"^\d+[ab]?_|\.3mf$", "", p["file"]); need(k in W, f"no words for the print {k}"); w = W[k]
+            k = re.sub(r"^\d+[a-e]?_|\.3mf$", "", p["file"]); need(k in W, f"no words for the print {k}"); w = W[k]
             t_, say = (x.format(n=num[p["parts"]], both="", bearing="") if x else "" for x in (w[3], w[5])); say = say.replace(" Both files together .", "")
             need(re.sub(r"\s", "", t_[1:]) in re.sub(r"\s", "", subprocess.run(["pdftotext", "-raw", f"{R}/{FP}PRINT_THESE_NEXT.pdf", "-"], capture_output=True, text=True).stdout), f"the print page does not know: {t_}")
             why = p["folder"].split("/")[-1].replace("_", " ")
@@ -74,7 +74,7 @@ def dart_prints():
     """the dart team's folder print_now holds nothing that the print list does not know"""
     known = {"round11_dummy_cell_alone_PLA.3mf", "round11_key_PLA.3mf", "round11_soft_parts_TPU.3mf", "round11_try_today_hard_pieces_PLA.3mf", "round11_try_today_soft_pieces_TPU.3mf"}          # key and soft parts are inside prints 6, 7 and 8
     new = {os.path.basename(f) for f in glob.glob(f"{R}/{NOW}/*.3mf")} - known; need(not new, f"new in {NOW}, not on the page yet: {sorted(new)}")
-    P = {re.sub(r"^\d+[ab]?_|\.3mf$", "", p["file"]): p["file"] for p in json.load(open(f"{R}/{FP}print_these_next/list.json"))["plates"]}
+    P = {re.sub(r"^\d+[a-e]?_|\.3mf$", "", p["file"]): os.path.join(p["folder"], p["file"]) for p in json.load(open(f"{R}/{FP}print_these_next/list.json"))["plates"]}
     old = []
     for a, b in (("small_dart_plate_hard", "round11_try_today_hard_pieces_PLA"), ("small_dart_plate_soft", "round11_try_today_soft_pieces_TPU")):
         if len(shapes(f"{R}/{FP}print_these_next/{P[a]}")) != len(shapes(f"{R}/{NOW}/{b}.3mf")): old.append(a)
@@ -106,24 +106,29 @@ def help_():
         q += [n[a] for a in ("yes", "no", "dk", "still") if n.get(a)]
     return dict(first=E, nodes=o)
 
+def news():
+    N = json.load(open(H + "/news.json", encoding="utf-8"))["news"]; now = datetime.datetime.now(datetime.timezone.utc)
+    for n in N: need(len(n["t"]) <= 90 and n["t"].count(".") <= 2, "news.json: one short sentence: " + n["t"]); need(datetime.datetime.fromisoformat(n["at"]) <= now + datetime.timedelta(hours=3), "news.json: from the future: " + n["t"])
+    N.sort(key=lambda n: datetime.datetime.fromisoformat(n["at"]), reverse=True); return [dict(at=n["at"], t=n["t"], link=sheet(n["link"]) if n["link"] else None) for n in N[:3]]
+
 def build_page(pictures=True):
     global pic, shrink
     keep = pic, shrink
     if not pictures: pic = lambda f, size=0: used.setdefault(f, hashlib.sha256(open(f"{R}/{f}", "rb").read()).hexdigest()[:16]) and ["", 1, 1]; shrink = lambda *a, **k: ["", 1, 1]
     try:
-        C = facts.CARDS; need({x["id"] for x in [facts.DRILL, *facts.TASKS]} == set(C), "facts.CARDS and the jobs are not the same"); need(all(c.get(k) for c in C.values() for k in ("take", "stop", "put")), "a job without take, stop or put")
-        check([dict(t=k, src=c["src"]) for k, c in C.items()] + [dict(t="chat", src=facts.CHAT[1]), dict(t="out", src=facts.OUT[1]), dict(t="am", src=facts.AM[1])]); check([facts.DRILL, *facts.DOORS, *facts.TASKS, *facts.NOT_YET, dict(t="outside", src=facts.OUTSIDE)]); old = dart_prints()
-        D = json.load(open(H + "/dates.json"))["dates"]; film = open(f"{R}/docs/report/FILMING_PLAN_2.md", encoding="utf-8").read()
+        C = facts.CARDS; need({x["id"] for x in [facts.DRILL, *facts.TASKS]} == set(C), "facts.CARDS and the jobs are not the same"); need(all(c.get(k) for c in C.values() for k in ("take", "stop", "put")), "a job without take, stop or put"); need(set(facts.LINE) == set(C), "facts.LINE and the jobs are not the same")
+        check([dict(t=k, src=c["src"]) for k, c in C.items()] + [dict(t="chat", src=facts.CHAT[1]), dict(t="out", src=facts.OUT[1]), dict(t="am", src=facts.AM[1]), dict(t="the one line", src=facts.LINE_SRC), dict(t="cart", src=facts.CART_SRC), dict(t="first", src=facts.FIRST[1]), dict(t="send", src=facts.FIN_SEND[1]), *(dict(t="finished " + k, src=n["src"]) for k, n in facts.FIN.items()), *(dict(t=f"answer {k} {x['t'] if 't' in x else ''}", src=x["src"]) for k, n in facts.ASK.items() for x in [n, *n["a"]]), dict(t="only ribs", src=facts.RIBS["src"])]); check([facts.DRILL, *facts.DOORS, *facts.TASKS, *facts.NOT_YET, dict(t="outside", src=facts.OUTSIDE)]); old = dart_prints()
+        J = json.load(open(H + "/dates.json")); D = J["dates"]; check([dict(t=p["job"], src=[(dict(thin=facts.TH, diamond=facts.OD)[p["paper"]], p["q"])]) for p in J["plan"] if p["paper"]]); need({p["job"] for p in J["plan"]} <= set(C), "dates.json plans a job that is not there"); film = open(f"{R}/docs/report/FILMING_PLAN_2.md", encoding="utf-8").read()
         for d in D: need(not d["paper"] or d["paper"] in film, f"FILMING_PLAN_2.md does not say: {d['paper']}")
-        P = prints(); [p.update(newest(p)) for p in P if p["id"] in old]; ids = {p["id"] for p in P}; X = []
+        P = prints(); need({c["id"] for c in facts.CART} <= {p["id"] for p in P}, "a print of the sand days is gone from the print list"); need({p["id"] for p in P if "sand" in (p["wait"] or "")} <= {c["id"] for c in facts.CART}, "a new print for the sand days: say in facts.CART when it is due"); [p.update(newest(p)) for p in P if p["id"] in old]; ids = {p["id"] for p in P}; X = []
         for x in [facts.DRILL, *facts.TASKS]:
-            y = {k: v for k, v in {**C[x["id"]], **x}.items() if k not in ("src", "sheet", "sheet2", "pic")}
+            y = {k: v for k, v in {**C[x["id"]], **x}.items() if k not in ("src", "sheet", "sheet2", "sheet3", "pic")}
             y["needs"] = [n if n[0] == "t" else "p:" + next((i for i in ids if n[2:] in i), "") for n in x.get("needs", [])]; need("p:" not in y["needs"], f"{x['t']}: its print is gone")
-            y["sheets"] = [sheet(x[k]) for k in ("sheet", "sheet2") if x.get(k)]
+            l = facts.LINE[x["id"]]; y["stop1"], y["put1"] = l[:2]; y["sheets"] = [[f"Thin folder, page {l[2]}", f"{facts.FOLDER}#page={l[2]}"]] * bool(l[2]) + ([["The page Only Diamond", facts.OD]] if x["id"] == "sand2" else []) + [sheet(x[k]) for k in ("sheet3", "sheet", "sheet2") if x.get(k)]
             if x.get("pic"): y["pic"] = pic(x["pic"])
             X.append(y)
-        return dict(drill=X[0], tasks=X[1:], doors=[{**{k: v for k, v in d.items() if k != "src"}, "plan": sheet(d["plan"])} for d in facts.DOORS], chat=facts.CHAT[0], out=facts.OUT[0], am=facts.AM[0], spot=facts.SPOT, pages=dict(pull="docs/next_version/anchor_tests/results/ENTER_PULLS.html", measure="testkit/enter.html"), prints=P, wait=[{k: v for k, v in n.items() if k != "src"} for n in facts.NOT_YET],
-                    dates=[{k: v for k, v in d.items() if k != "paper"} for d in D], help=help_(), how="base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf", helppage="docs/build/fix_it/fix_it.html", used=dict(sorted(used.items())))
+        return dict(drill=X[0], tasks=X[1:], doors=[{**{k: v for k, v in d.items() if k != "src"}, "plan": sheet(d["plan"])} for d in facts.DOORS], first=facts.FIRST[0], chat=facts.CHAT[0], out=facts.OUT[0], am=facts.AM[0], spot=facts.SPOT, pages=dict(pull="docs/next_version/anchor_tests/results/ENTER_PULLS.html", measure="testkit/enter.html"), prints=P, wait=[{k: v for k, v in n.items() if k != "src"} for n in facts.NOT_YET],
+                    dates=[{k: v for k, v in d.items() if k != "paper"} for d in D], plan=[{k: v for k, v in p.items() if k in ("job", "days", "way")} for p in J["plan"]], fin={k: {a: b for a, b in n.items() if a != "src"} for k, n in facts.FIN.items()}, send=facts.FIN_SEND[0], ask={k: dict(q=n["q"], look=n["look"], a=[{a: b for a, b in x.items() if a != "src"} for x in n["a"]]) for k, n in facts.ASK.items()}, ribs={k: v for k, v in facts.RIBS.items() if k != "src"}, cart=facts.CART, news=news(), help=help_(), how="base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf", helppage="docs/build/fix_it/fix_it.html", used=dict(sorted(used.items())))
     finally: pic, shrink = keep
 
 def main():

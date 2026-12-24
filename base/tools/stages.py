@@ -307,6 +307,7 @@ def _tape_picture(fn):
 def stage2():
     from cad.parts import motor as MO, rig as RG, drum as DR, hardware as HW
     P = _P()
+    MO.must_fit(P)
     d = dirs("2_motor")
     img = lambda n: os.path.join(d, "img", n)
     parts = {p.name: p for p in MO.parts(P)}
@@ -659,7 +660,7 @@ def stage4():
         ("b", [f"{st['screws']} screws M3 x 8 and {st['inserts']} brass inserts M3.",
                "The two one-way bearings (47 mm wide steel rings, 20 mm hole).",
                "The winch and the hand crank from stage 3. Tape the line's end to the drum: this stage works without the line.",
-               "The springs, a thick glove, vaseline, and 2 m of the thin line of the dart (three loops of about 60 cm: one for each spring, it catches a spring that breaks).",
+               "The springs, a thick glove, vaseline, and 2.5 m of the thin line of the dart (three pieces of 70 cm, one for each spring: it catches a spring that breaks).",
                "Tools: soldering iron, the key or screwdriver for the M3 screws, a screwdriver for the wood screws, pliers, side cutters.",
                "A board about 60 x 40 cm, 11 wood screws 3 mm thick and 20 to 25 mm long, a crate of water or something else heavy to stand on the board. Or none of that: see **No board, no screws** below.",
                "A big cardboard box with a blanket in it, a tape measure, sticky tape (red if you have it: once round the handle of the red bar), safety glasses for everybody."]),
@@ -727,18 +728,19 @@ def stage4():
         ("box", "**No spring on the plain plastic parts.** The sled, the yoke, the gear axle and the launch sleeve in plain PLA are only for the tests without springs. The first spring too "
                 "goes on only when the strong black parts are in (see **Changing to the strong black parts** above)."),
         ("p", "**Not yet?** In New South Wales nobody has checked yet whether this launcher needs a licence or a permit. An adult asks the police Firearms Registry in writing and waits for the answer. Everything up to here works without springs."),
-        ("n", ["Safety glasses on. Springs go on and come off only with the sled at the FRONT. Without a spring the sled slides back by itself: a second person holds the yoke against the bumpers, or a strip of strong tape does.",
-               "The first spring goes on the RIGHT, away from the person at the crank. Its loop into the slot at the very front of the rail, the slot nearer to the rail. Push a pin (17) through from outside until its flat plate touches.",
+        ("p", "**1. Before any spring: the pull test.** No spring is on, not even one: later too, take them off for it. Draw the sled half way with the crank and take the crank off. Hook a luggage scale to the yoke and pull it forward, along the rail, slowly, standing beside the rail and not in front of it: 5 kg before you use one spring, 10 kg before two, 15 kg before three. The sled may give up to 4 mm at the start, then it stands still. It slides: no springs, take the big gear out and look at the key and the rib. It gives more than 4 mm: the tape on the UNDERSIDE of the axle\'s rib is missing or worn, put on new tape (step 4)."),
+        ("p", "**2. The spring.** Put it on at the marked place of \"A shot\", in daylight, not the evening before. Three people: one at the crank, the adult, one who only watches the front. One is missing: no spring goes on."),
+        ("n", ["**Safety glasses on, everybody.** Springs go on and come off only with the sled at the FRONT. Without a spring the sled slides back by itself: a second person holds the yoke against the bumpers, or a strip of strong tape does. **On the table, before the spring goes on:** the thin line through the whole spring, a small loop tied at each end, **48 cm from loop to loop.** Shorter, and it stops the sled in the middle of the draw.",
+               "The first spring goes on the RIGHT, away from the person at the crank. Its loop into the slot at the very front of the rail, the slot nearer to the rail. Push a pin (17) through from outside, through the line's loop too, until its flat plate touches.",
                "Now lock the pin: 1 screw from above, right behind the pin's flat plate, down into the pin.",
-               "Glove on. Pull the other loop back to the fork of the yoke with pliers (about 1 kg). Pin and screw the same way. Then thread a loop of the thin line (about 60 cm, a thick knot) through the whole spring and round both pins, loose: if the steel ever breaks, the line catches the pieces.",
-               "**Stop here. First do the 10 minute test (the next part), once. Only when it is good go on to \"A shot\".** When five shots with one spring are good: the second spring goes on the left side in the same way. **Two springs are the normal case.** A third one not before 20 good shots with two, and only for a counted series of 5 to 10 shots: it loads the plastic above the rear feet the most. **Do the 10 minute test again with every spring you add.** The third one goes on the right again, outside the first one and on the same two pins: take the pins out, hang both loops into their slots, and push each pin through both."]),
+               "Glove on. **Face beside the launcher, never over the spring or in front of it:** if it slips out of the pliers it snaps to the front. Pull the other loop back to the fork of the yoke with pliers (about 1 kg). Pin through both loops, screw, the same way. The line hangs loose: if the steel ever breaks, the line catches the pieces.",
+               "**Stop here. Nobody draws yet.** Read \"A shot\" aloud, then do the 10 minute test (the next part), once. ** Only when it is good go on to \"A shot\".** When five shots with one spring are good: the second spring goes on the left side in the same way. **Two springs are the normal case.** A third one not before 20 good shots with two, and only for a counted series of 5 to 10 shots: it loads the plastic above the rear feet the most. **Do the 10 minute test again with every spring you add.** The third one goes on the right again, outside the first one and on the same two pins: take the pins out, hang both loops into their slots, and push each pin through both."]),
         ("img", img("spring.jpg"), 130, "One spring on the right side: a pin at each end, a screw from above right behind each flat plate."),
         ("h", "The 10 minute test, once, before the first shot"),
         ("p", "By hand only one thing holds the drawn spring: the one-way bearing in the big gear. So let it show that it holds, with nobody near."),
-        ("p", "**First a pull test without springs.** Draw the sled half way with the crank and take the crank off. Hook a luggage scale to the yoke and pull it forward, along the rail, slowly, standing beside the rail and not in front of it: 5 kg before you use one spring, 10 kg before two, 15 kg before three. The sled may give up to 4 mm at the start, then it stands still. It slides: no springs, take the big gear out and look at the key and the rib. It gives more than 4 mm: the tape on the UNDERSIDE of the axle\'s rib is missing or worn, put on new tape (step 4)."),
-        ("n", ["Everything as for a shot (read the next part first): free space, glasses, dummy in the half pipe, one spring.",
-               "Draw until the front edge of the yoke is just past the first line. Red bar into the rear window. Mark the yoke's front edge on the rail with a thin pencil line.",
-               "Everybody goes back 3 m, behind the launcher, for 10 minutes.",
+        ("n", ["Everything as for a shot (steps 1 to 4 of \"A shot\" say how to draw): free space, glasses, dummy in the half pipe, one spring.",
+               "Draw until the front edge of the yoke is just past the first line. Handle light? Red bar into the rear window, from the left, only by its handle, no finger in the window. Mark the yoke's front edge on the rail with a thin pencil line.",
+               "Everybody goes back 3 m, behind the launcher, for 10 minutes. One of you watches that nobody walks in front.",
                "Come back from behind and look at the pencil line. **The yoke has moved less than 1 mm: good.** Bar out and shoot the dummy. **It has moved more, or it creaks: the brake is bad, and the yoke may lean on the red bar. Then only the bar holds the springs. Never pull the bar out first.** Everybody stays behind. The adult at the crank brings the handle up at the front and pushes it down slowly until the yoke comes off the bar, and KEEPS PUSHING. The other hand takes the bar out (a little forward, then pull). Push on: it shoots. Springs off, send a photo, do not draw it again."]),
         ("h", "A shot"),
         ("p", "Print the two cards from `docs/safety` first and keep them beside you: `TEST_DAY_CARD_HAND` and `EMERGENCY_CARD` (an adult fills in the address and the phone numbers)."),
@@ -750,7 +752,7 @@ def stage4():
                "there it would tip the launcher. **Never let go of the crank while springs are drawn.** Bring the handle up slowly with your hand until it turns light: now the brake holds. **It does not turn light?** The brake does not hold. Keep holding, do not bring it up. Push on, over the top and right round, until it shoots (the heavy crate must be on the board for that), then springs off. If you let go, the springs fall back 4 mm and hit the brake about three times as hard as they pull, and that is nearly all the brake can take. It slipped out of your hand once? Finish that shot with slow hands, springs off, take the gears out and look at the teeth, the two keys and the axle's rib before you draw again. With every push the dummy goes back by about 5 cm, together with the yoke.",
                "Count the pushes from the moment the dummy moves. The fourth push ends close to the first line, and in the fifth it flies, so go slowly now. Want to stop here? Front edge of the yoke just past the first line, red bar into the rear window. There is "
                "only ONE way to relax the springs: shoot the dummy. So never draw them when you could not shoot, and never leave them drawn for more than 10 minutes or in hot sun: the plastic gets soft.",
-               "Red bar out. Call \"Shot\". Push on: it flies before this push is over. Your hand is low and far from the springs.",
+               "**Look once more: nobody in front.** Red bar out. Call \"Shot\". Push on: it flies before this push is over. Your hand is low and far from the springs. **It does not fly, the crank breaks, the dummy falls out?** Handle up until it is light, then hands off: emergency card, box 4.",
                "Bar in, or sled at the front, before anybody goes near. Then measure from the front edge of the deck to where it first touched the ground."]),
         ("t", [["Springs", "Moving parts", "Should fly (no line)", "Good if between", "Shots"],
                ["1 (right)", "PPA-CF (4h)", f"{a[1][1]:.1f} m", "1.3 and 2.6 m", "5"],
@@ -770,7 +772,7 @@ def stage4():
         ("h", "Send back"),
         ("t", [["Test", "Result"], ["1  sled slides by its own weight", "everywhere / tight at"], ["1  ten turns without springs", "all / what happened"], ["1  backstop holds", "always / slipped"],
                ["1  red bar goes in and holds", "yes / no"], ["Number of springs you have", ""], ["Distances, 5 shots each: with 1 spring", ""], ["with 2 springs", ""], ["with 3 springs", ""], ["Cracks, loose screws, worn places", ""]], [80, 94]),
-        ("p", "**Passed** when every shot is in the range of the table, nothing cracked and nothing came loose. Take the springs off (sled at the front) before you put the launcher away. Never leave it in a car in the sun: the plastic gets soft and warps without looking broken. It happened? No spring goes on, all tests without springs once more."),
+        ("p", "**Passed** when every shot is in the range of the table, nothing cracked and nothing came loose. **Springs off before you put the launcher away:** sled at the front, glasses, glove, face beside it. Hold the rear loop with the pliers, rear screw and pin out, let the loop go slowly to the front, then the front pin. Never leave it in a car in the sun: the plastic gets soft and warps without looking broken. It happened? No spring goes on, all tests without springs once more."),
     ]
     K.sheet(os.path.join(d, "4_launcher.pdf"), "Stage 4: the launcher", bl)
     return res

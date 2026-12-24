@@ -121,6 +121,7 @@ def demote(md, base_level, src_dir):
         if not in_code:
             line = re.sub(r"!\[([^\]]*)\]\((?!http)([^)]+)\)",
                           lambda mm: f"![{mm.group(1)}]({rel(os.path.join(src_dir, mm.group(2)))})", line)
+            line = re.sub(r"\[([^\]]+)\]\((?!http)[^)\s]*#[^)\s]*\)", r"\1", line)      # a link to a heading means nothing inside the guide: only its words stay
         out.append(line)
     return "\n".join(out)
 
@@ -194,9 +195,9 @@ DART_FILES = {                             # file of kedge/pack_v38 -> when
     "1_dart_fit_test_PLA": "only if parts of the plastic dart did not fit: it shows which gaps your printer needs",
     "1_dart_fit_test_socket_piece_only_PLA": "only if the holes for the white plug sockets were wrong",
     "1_dart_fit_test_soft_pieces_TPU": "together with the fit test",
-    "round10_strong_black_parts_PPA-CF": "**not yet**: the five measurements of the plastic dart come first, they set its gaps",
+    "round10_strong_black_parts_PPA-CF": "**not yet**: the three photos of the plastic dart come first, they decide its gaps",
     "round10_covers_PETG": "**not yet**: together with the strong black parts",
-    "round10_drills_PLA": "**not yet**: after the drill test in the garden and the five measurements",
+    "round10_drills_PLA": "**not yet**: after the drill test in the garden and the three photos",
 }
 
 
@@ -211,8 +212,8 @@ def printlist_dart():
              ("tree, build plate only" if p.get("plate_reachable_mm2", 0) > 25 else "none") + (f", brim {p['brim_mm']} mm" if p.get("brim_mm") else ""))      # the same rule as supports() in kedge/round37.py
             for n, p in d.get("parts", {}).items()]
     files = {os.path.basename(p)[:-4]: rel(p) for p in glob.glob(os.path.join(ROOT, pack, "**", "*.3mf"), recursive=True)}
-    s = ("**Do not print the strong black dart yet, nor its covers and drills.** They wait for five measurements of the plastic dart "
-         "(`kedge/pack_v37/KEDGE_v37_after_the_print.pdf`) and lie in the folder `WAIT_for_the_five_sizes`. \"Start here\" says what is next.\n\n"
+    s = ("**Do not print the strong black dart yet, nor its covers and drills.** They wait for the three photos of the plastic dart "
+         "(`docs/build/dart_one_evening/DART_ONE_EVENING.pdf`; a size only when a photo is not enough) and lie in the folder `WAIT_for_the_five_sizes`. \"Start here\" says what is next.\n\n"
          f"The dart's print files (in `{pack}`; `KEDGE_round10_what_is_in_each_file.pdf` in that folder shows each one):\n\n")
     s += _table([(f"`{f}.3mf`", DART_FILES.get(f, "ask first")) for f in sorted(files, key=lambda f: list(DART_FILES).index(f) if f in DART_FILES else 99)], ["File", "Print it now?"])
     s += "\nWhat is in them (look up the size or the supports of one part here, nothing to set):\n\n"
@@ -730,7 +731,7 @@ def build_pdf(md, out=None, doc_title=TITLE):
                 story.append(p)
             i += 1
             continue
-        if s == "@@toc":
+        if s in ("@@toc", "<!-- contents -->"):          # the second one is not seen on GitHub
             flush()
             story.append(toc)
             i += 1

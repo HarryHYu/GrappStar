@@ -3,27 +3,27 @@
   "tag": "1a",
   "file": "01a_garden_first_three.3mf",
   "sha256": "2a4775d684ece6670dd375cd05b53b8d1f518530a5d733ecdbba5293aba3197c",
-  "first_line_min": 5,
+  "first_line_min": 6,
   "states": [
    {
     "name": "After 20 minutes",
     "minute": 20,
-    "mm": 7.5,
-    "layer": 27,
+    "mm": 6.6,
+    "layer": 24,
     "layers": 363
    },
    {
     "name": "After 1 hour",
     "minute": 60,
-    "mm": 30.7,
-    "layer": 110,
+    "mm": 30.4,
+    "layer": 109,
     "layers": 363
    },
    {
     "name": "Half way",
     "minute": 86,
-    "mm": 45.3,
-    "layer": 162,
+    "mm": 44.7,
+    "layer": 160,
     "layers": 363
    },
    {
@@ -38,7 +38,7 @@
  {
   "tag": "1b",
   "file": "01b_garden_other_six.3mf",
-  "sha256": "224362be76c707064a357d10b4d303b80478b89f5f1aa3a7a04f95f08b06be05",
+  "sha256": "09d786c7946e6067f510a9b2d27bc68f23db895d4f73942e2d05e5016288fb10",
   "first_line_min": 5,
   "states": [
    {
@@ -123,45 +123,9 @@
   ]
  },
  {
-  "tag": "4",
-  "file": "04_wheels_and_scoops.3mf",
-  "sha256": "99592e3d787db9bbf7f911aa646dcd216c7e5e9b88c23717be868200345f50ae",
-  "first_line_min": 5,
-  "states": [
-   {
-    "name": "After 20 minutes",
-    "minute": 20,
-    "mm": 0.4,
-    "layer": 2,
-    "layers": 334
-   },
-   {
-    "name": "After 1 hour",
-    "minute": 60,
-    "mm": 3.1,
-    "layer": 13,
-    "layers": 334
-   },
-   {
-    "name": "Half way",
-    "minute": 102,
-    "mm": 9.6,
-    "layer": 40,
-    "layers": 334
-   },
-   {
-    "name": "At the end",
-    "minute": 205,
-    "mm": 80.1,
-    "layer": 334,
-    "layers": 334
-   }
-  ]
- },
- {
   "tag": "5",
   "file": "05_drill_guide.3mf",
-  "sha256": "b8c321a9062cdc91dcd2b21d93f9fec0bbc19dbfed28c79d89497361b80f8178",
+  "sha256": "34ccbcb1b3bd6d1b2302b231e4d44159ae2afa7ebdeb831ee456227ed7076f84",
   "first_line_min": 5,
   "states": [
    {
@@ -174,8 +138,8 @@
    {
     "name": "Half way",
     "minute": 43,
-    "mm": 38.8,
-    "layer": 139,
+    "mm": 38.6,
+    "layer": 138,
     "layers": 366
    },
    {
@@ -197,26 +161,26 @@
  {
   "tag": "6",
   "file": "06_small_dart_plate_hard.3mf",
-  "sha256": "d069fb034feeeea0bea348c1fe0bbf76d7935e539bd13a638edda1a708f2c6d2",
+  "sha256": "ff7ccc62c0daa81a1998d9bf8cb3341f3d10d91060a9b8609ca29003a9f1a104",
   "first_line_min": 5,
   "states": [
    {
     "name": "After 20 minutes",
     "minute": 20,
-    "mm": 2.6,
-    "layer": 13,
+    "mm": 2.4,
+    "layer": 12,
     "layers": 184
    },
    {
     "name": "Half way",
-    "minute": 28,
-    "mm": 5.4,
-    "layer": 27,
+    "minute": 29,
+    "mm": 4.8,
+    "layer": 24,
     "layers": 184
    },
    {
     "name": "At the end",
-    "minute": 55,
+    "minute": 58,
     "mm": 36.8,
     "layer": 184,
     "layers": 184

@@ -1,4 +1,4 @@
-"""the arms' stops at 75 N (the winch at stall) by a hand sum on the real arm outline.   python stop_sum.py
+"""the arms' stops at 75 N (the design pull, not the winch's stall) by a hand sum on the real arm outline.   python stop_sum.py
 The rope pulls the dart back, the ground pushes the drills' tips forward: each arm wants to swing past 50 deg and leans with its horn on the body."""
 import sys, os, math, numpy as np, trimesh
 from shapely.geometry import LineString

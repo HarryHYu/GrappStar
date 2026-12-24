@@ -26,7 +26,7 @@ One picture for each print file of the dart, seen from the front of the printer.
 
 ## round11 key PLA
 
-![The key of the ON plug. A bright colour, never the black plastic: it has carbon in it and sits beside live pins. **PLA**, no supports, 5 min, 0 g.](../pictures/3_dart_key_of_the_ON_plug_PLA.jpg "72 mm")
+![The key of the ON plug, twice: one is the spare. A bright colour, never the black plastic: it has carbon in it and sits beside live pins. **PLA**, no supports, 5 min, 1 g.](../pictures/3_dart_key_of_the_ON_plug_PLA.jpg "120 mm")
 
 ## round11 soft parts TPU
 
@@ -34,7 +34,7 @@ One picture for each print file of the dart, seen from the front of the printer.
 
 ## 3 dart test build PLA
 
-![The whole dart with the new body and the new drills in cheap PLA. You do not have to print it: it is there if you want to try the new shapes in plastic first. The orange parts need a brim. **PLA**, tree supports, build plate only, 8 mm brim on the six orange parts, 9 h 20, 145 g.](../pictures/3_dart_test_build_PLA.jpg "148 mm")
+![The whole dart with the new body and the new drills in cheap PLA. You do not have to print it: it is there if you want to try the new shapes in plastic first. **Never a battery cell in it, although it looks like the real one.** The orange parts need a brim. **PLA**, tree supports, build plate only, 8 mm brim on the six orange parts, 9 h 20, 145 g.](../pictures/3_dart_test_build_PLA.jpg "148 mm")
 
 ## round11 strong black parts PPA-CF
 

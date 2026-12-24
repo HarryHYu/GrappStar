@@ -33,14 +33,14 @@ No internet. **Next:** WiFi, top right corner. Then the arrow key up, Enter. No 
 **2.** `ERROR: cannot verify raw.githubusercontent.com's certificate, issued by ...` (begins like this, the rest differs)
 Nearly always the clock of the Jetson is wrong after a long time without power. **Next:** `date` . Wrong day? Wait 5 minutes on the WiFi, then the long line again. Never add `--no-check-certificate`.
 
-**3.** `STOP: this folder is on another branch. Type: cd /home/NAME/GrappStar && git checkout dart-v1   Then the same line again.` (exact)
-An old copy of the project. The line it names works, but loads several GB. **Next, better:** `mv -T ~/GrappStar ~/GrappStar_aside` and then the long line again: 10 MB, nothing is lost.
+**3.** `STOP: this folder is on another branch, an old one or your own. Nothing was changed. Type: mv /home/NAME/GrappStar /home/NAME/GrappStar_mine   Then the same line again. Your own files are then in the folder GrappStar_mine.` (exact)
+An old copy of the project. **Next:** the `mv` line it names, then the long line again: 10 MB, nothing is lost. (Before 24 December, 5 a.m. UTC, it named `git checkout dart-v1` instead: that works, but loads several GB.)
 
-**4.** `STOP: a file was changed here, and the newest files touch it too. Type: cd /home/NAME/GrappStar && git stash   Then the same line again.` (exact)
-**Next:** exactly that line. It puts the change aside, it does not delete it. It comes back with `git stash pop`.
+**4.** `STOP: a file was changed here, and the newest files touch it too. Nothing was changed. Type: mv ...` (exact), or `STOP: somebody saved own work in this folder (git commit), and there are newer files too.`, or `STOP: your own file ... has the name of a new file of the project.`
+He, or a Claude on his Jetson, changed something there. **Next:** exactly the `mv` line. The whole folder goes aside with all his work, and he gets a new one. Then ask what was changed, and carry it over one file at a time. Our printed page still says `git stash` for the first of the three: that works too, `git stash pop` brings the change back.
 
-**5.** `An older try was not finished. It now lies in /home/NAME/GrappStar_old. Look into it: is nothing of yours in it? Then you may delete it.` (exact)
-Not a fault. Leave the folder, delete nothing. **Next:** go on when it says DONE.
+**5.** `An older try was not finished. It now lies in /home/NAME/GrappStar_old. Nothing in it was changed. Do not delete it: your own files are in there.` and up to 12 names (exact)
+Not a fault: the big copy that he broke off. The names are his own files, and perhaps one half-written file of ours. His settings of the operator page and of the lens come along by themselves. **Next:** go on when it says DONE. A Claude on his Jetson must now work in the new folder. `... files here were not the project's own. Copies of them are now in ...`: the same idea, also not a fault.
 
 **6.** `python3: can't open file '/home/NAME/GrappStar/jetson_smart/start.py': [Errno 2] No such file or directory` (exact)
 The files are not there, or a letter is wrong. **Next:** `ls ~/GrappStar` . It shows `jetson_smart`? Then it was a typing mistake. It does not: the long line of step 2.
@@ -97,7 +97,7 @@ Its relative: `dpkg was interrupted, you must manually run 'sudo dpkg --configur
 
 The first own measurement: [EYE_TEST.pdf](EYE_TEST.pdf), 40 minutes, nothing to solder or to buy. He sends one sentence and a photo. Never ask him to repeat a push because its number looks odd.
 
-After it: [EYE_MEANS.pdf](EYE_MEANS.pdf) says what the numbers are good for (three rows, first that fits), then the second evening [SLIP_EVENING.pdf](SLIP_EVENING.pdf): a stick turns, the cart stands, the screen says STUCK. Two people, 2 hours. His factor is 30 divided by the middle number of round 1.
+Only after his first numbers: [EYE_MEANS.pdf](EYE_MEANS.pdf) says what the numbers are good for (three rows, first that fits), then the second evening [SLIP_EVENING.pdf](SLIP_EVENING.pdf): a stick turns, the cart stands, the screen says STUCK. Two people, 2 hours. His factor is 30 divided by the middle number of round 1.
 
 ## It is none of these
 

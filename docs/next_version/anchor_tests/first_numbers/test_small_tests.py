@@ -16,16 +16,21 @@ def test_the_rule_stands_on_the_sheet(k):
 def test_every_rule_is_used():
     s = open(H + "/small_tests.py").read(); assert not [k for k in M.RULES if s.count(f'"{k}"') < 1]
 
-def drill(right=30, wrong=5, flat=28, bed=40, kg=45, go="yes", w=True, m40=True):
-    L = []; line = lambda g, p, l, way, d: f"{g},{p},{l},{way},{d // 2},{d * 3 // 4},{d if m40 else ''},{go if d > 20 else ''}"
+def drill(right=30, wrong=5, flat=28, bed=40, kg=45, go="yes", w=True, m40=True, wet="moist"):
+    L = []; line = lambda g, p, l, way, d: f"{g},{p},{l},{way},{d // 2},{d * 3 // 4},{d if m40 else ''},{go if d > 20 else ''},{wet}"
     for d in (0, 1, 2): L += [line("ordinary", 150, 45, "right", right + d), line("ordinary", 150, 20, "right", flat + d), line("ordinary", 1000, 45, "right", kg + d), line("bed", 1000, 45, "right", max(kg, 1) + d), line("bed", 150, 45, "right", bed), line("bed", 150, 20, "right", bed)] + ([line("ordinary", 150, 45, "wrong", wrong + d)] if w else [])
-    return paper("drill", L)[0]["sentence"]
+    return M.from_paper("\n".join([",".join(M.HEADS["drill"]) + ",wet"] + L), T)[0]["sentence"]
 def test_drill():
     assert "Plan YES" in drill() and "ten more tries" in drill(); assert "does not count yet" in drill(w=False) and "WRONG way" in drill(w=False); assert "Your hand pushed it in" in drill(wrong=24)
     assert "Your hand" in drill(right=30, wrong=21) and "Plan YES" in drill(right=30, wrong=20)                                            # exactly 1 cm deeper counts
     assert "Plan HALF, road A" in drill(right=12) and "Plan HALF, road B" in drill(right=12, bed=12); assert "Plan NO" in drill(right=4, flat=3, kg=5, bed=5); assert "Plan HALF" in drill(flat=8)
     with pytest.raises(M.Bad, match="still going"): paper("drill", ["ordinary,150,45,right,5,25,,"])
     with pytest.raises(M.Bad, match="less deep"): paper("drill", ["ordinary,150,45,right,15,5,,"])
+def test_dry_or_moist_goes_to_the_test_kit():
+    """the word beside the drill lines reaches the test kit, which decides about dry ground (no door NO from dry ground alone)"""
+    head = ",".join(M.HEADS["drill"]) + ",wet\n"; read = lambda w: M.table(head + f"ordinary,1000,45,right,2,3,4,,{w}")
+    assert [read(w)[1][0]["wet"] for w in ("dry", "Moist", "wet", "soaked", "watered", "")] == ["dry", "moist", "soaked", "soaked", "watered", ""]; assert not read("rainy")[1] and "wet" in read("rainy")[2][0]
+    assert M.table(",".join(M.HEADS["drill"]) + "\nordinary,1000,45,right,2,3,4,")[1][0]["wet"] == ""                       # an old table without the column is still read
 def test_drill_ten_more():
     base = M.from_paper("part," + ",".join(M.HEADS["drill"]) + ",note\n" + "\n".join(f"first,ordinary,150,{l},{w},10,20,{d},{'yes' if d > 20 else ''}," for l, w, d in ((45, "right", 40), (20, "right", 40), (45, "wrong", 5)) for _ in range(3)) + "\n" + "\n".join(f"repeat,ordinary,150,{l},right,10,12,{40 if i < k else 12},{'yes' if i < k else ''}," for l, k in ((45, 8), (20, 4)) for i in range(10)), T)[0]; assert "less than 5 times" in base["sentence"] and "Plan HALF" in base["sentence"]
 

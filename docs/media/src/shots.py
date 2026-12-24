@@ -10,7 +10,7 @@ from mission import DATA
 NEAR = 1105.0                                                   # mm: the launcher stands this much nearer than in the mission data (range 4.83 m with the newest springs, base/out/d51/physics)
 GZ = -173.0                                                     # the ground in the base's frame (mm)
 SHOTS = {}
-EV = dict(hero=0.9, hero_tall=0.9, drills=0.9, launcher=0.5, launcher_tall=0.5, launcher_motor=0.5, winch=0.5, flight=0.6, dart_exploded=0.05, dart_cut=0.35, dart_cutout=0.2, launcher_cutout=0.1, rover_hero=0.6, rover_shot=0.6, cart_sand=0.0, cart_sand_tall=0.0, drill_macro=0.8, launcher_night=0.3, sticks=0.8, sticks_tall=0.8, table_test=0.0, table_test_tall=0.0, drill_tip=1.2, drill_tip_tall=1.2, gear_disc=0.0, gear_disc_tall=0.0, hero_settled=0.9, hero_settled_tall=0.9)      # exposure in stops
+EV = dict(hero=0.9, hero_tall=0.9, drills=0.9, launcher=0.5, launcher_tall=0.5, launcher_motor=0.5, winch=0.5, flight=0.6, dart_exploded=0.05, dart_cut=0.35, dart_cutout=0.2, launcher_cutout=0.1, rover_hero=0.6, rover_shot=0.6, cart_sand=0.0, cart_sand_tall=0.0, drill_macro=0.8, launcher_night=0.3, sticks=0.8, sticks_tall=0.8, table_test=0.0, table_test_tall=0.0, garden_evening=0.0, garden_evening_tall=0.0, drill_tip=1.2, drill_tip_tall=1.2, gear_disc=0.0, gear_disc_tall=0.0, hero_settled=0.9, hero_settled_tall=0.9)      # exposure in stops
 OPT = {}
 
 
@@ -470,6 +470,129 @@ def hero_settled_tall():
     """upright, the view of hero_tall"""
     for k, v in (("cam", "0.497,-0.152,0.175"), ("tgt", "-0.485,0.035,0.114"), ("lens", "44")): OPT.setdefault(k, v)
     hero_settled()
+
+
+# ------------------------------------------------------------------------------------------------ one evening before the garden
+def luggage_scale(bx, BT, HZ):
+    """a luggage scale lying on a board at height BT, its hook (outermost point at bx, wire at HZ) toward -x, its screen blank"""
+    # the hook lies on the board: an eye, a shank, the bend
+    steel = M("zinc"); arc = [(bx + 7 - 7 * math.sin(q), 7 * math.cos(q), HZ) for q in np.linspace(0, math.pi, 24)]                        # shank, bend round its outermost point at (bx, 0), tip
+    path = np.array([(bx + 30, 0, HZ), (bx + 23, 1.5, HZ), (bx + 16, 6, HZ)] + arc + [(bx + 12, -7, HZ), (bx + 19, -6.4, HZ)], float); v, f = D.tube(D.resample(path, 1.0), 1.8, 14); D.obj("hook", D.mesh("hook", v * D.MM, f, steel, smooth=60), "BASE")
+    e = np.linspace(0, 2 * math.pi, 40); v, f = D.tube(np.c_[bx + 34.5 + 4.5 * np.cos(e), 4.5 * np.sin(e), np.full(40, HZ)], 1.6, 10); D.obj("eye", D.mesh("eye", v * D.MM, f, steel, smooth=60), "BASE")
+    web = G.plain("webbing", (0.012, 0.012, 0.014, 1), 0.8, 0.3, tex=5.0, sheen=0.3); xa, xb = bx + 37.0, bx + 66.0
+    V = [(x, y, z + dz) for x, z in ((xa, HZ), (xa + 9, HZ + 0.4), (xb, BT + 11.0)) for y, dz in ((-7, -0.8), (7, -0.8), (7, 0.8), (-7, 0.8))]; F = [[0, 1, 2, 3]] + [[s * 4 + j, s * 4 + 4 + j, s * 4 + 4 + (j + 1) % 4, s * 4 + (j + 1) % 4] for s in range(2) for j in range(4)] + [[11, 10, 9, 8]]; D.obj("strap", D.mesh("strap", np.array(V) * D.MM, F, web, smooth=30), "BASE")
+    # the scale, flat on the board, its screen blank
+    sc = D.Build(); shell = G.plain("scale_shell", (0.020, 0.021, 0.024, 1), 0.33, 0.5, bev=0.001); sx0 = bx + 62.0
+    sc.box((sx0, -21, BT + 0.02), (sx0 + 104, 21, BT + 22), shell, 7.0, 4); sc.box((sx0 + 22, -15.5, BT + 21.8), (sx0 + 78, 15.5, BT + 22.5), G.plain("bezel", (0.30, 0.31, 0.32, 1), 0.3, metal_=0.8), 0.3, 2)
+    sc.box((sx0 + 25, -13, BT + 22.3), (sx0 + 75, 13, BT + 22.8), G.plain("lcd_blank", "#8d9d86", 0.12, 0.6, tex=0.0), 0.2, 1); sc.cyl((sx0 + 91, 0, BT + 21.5), (sx0 + 91, 0, BT + 23.6), 6.0, G.plain("button", (0.05, 0.05, 0.055, 1), 0.45)); sc.make("scale", "BASE")
+    e = np.linspace(-math.pi * 0.5, math.pi * 0.5, 30); v, f = D.tube(D.resample(np.r_[[[sx0 + 101, -13, BT + 3.0]], np.c_[sx0 + 126 + 15 * np.cos(e), 13 * np.sin(e), np.full(30, BT + 3.0)], [[sx0 + 101, 13, BT + 3.0]]], 2.0), 3.0, 12); D.obj("handle", D.mesh("handle", v * D.MM, f, web, smooth=60), "BASE")
+
+
+def plank_mat():
+    n = N("plank_b"); p = n.mm(); q = n.vm("MULTIPLY", p, (0.12, 1.0, 1.0)); a = n.noise(q, 0.12, 4.0, 0.65); f = n.noise(n.vm("MULTIPLY", p, (0.04, 1.0, 1.0)), 1.1, 3.0, 0.6)
+    c = n.ramp(n.add(n.mul(a, 0.65), n.mul(f, 0.4)), [(0.38, srgb("#a88558")), (0.52, srgb("#c9a773")), (0.66, srgb("#e0c595"))])
+    return n.finish(n.bsdf(base=c, rough=0.7, spec=0.3, normal=n.bump(f, 0.00012, 0.8)))
+
+
+def lying_piece(name, col, at, yaw, neck, top):
+    """a printed test piece (true size, from its print file) lying on the table as it comes to rest, the head's face covered (no names or numbers), a cord tied round the neck. at: middle of it (mm); returns the matrix"""
+    a = np.fromfile(os.path.join(D.REPO, "docs", "next_version", "anchor_tests", "stl", name + ".stl"), np.dtype([("n", "<f4", 3), ("v", "<f4", (3, 3)), ("a", "<u2")]), offset=84)
+    v, i = np.unique(a["v"].reshape(-1, 3), axis=0, return_inverse=True); v = v.astype(float); com = a["v"].reshape(-1, 3).mean(0)
+    def rest(deg): R_ = np.array(Matrix.Rotation(math.radians(90 + deg), 3, "Y")); w = v @ R_.T; return float((R_ @ com)[2] - w[:, 2].min())
+    tilt = min(np.linspace(-9, 9, 73), key=rest); X = np.eye(4); X[:3, :3] = np.array(Matrix.Rotation(math.radians(yaw), 3, "Z") @ Matrix.Rotation(math.radians(90 + tilt), 3, "Y"))
+    X[:3, 3] = (at[0], at[1], 0) - X[:3, :3] @ np.array([0, 0, 50.0]); X[2, 3] -= (v @ X[:3, :3].T + X[:3, 3])[:, 2].min()
+    place = lambda q: np.asarray(q, float) @ X[:3, :3].T + X[:3, 3]
+    D.obj(name, D.mesh(name, place(v) * D.MM, i.reshape(-1, 3), col, smooth=35), "ENV")
+    b = D.Build(); b.cyl(place((0, 0, -0.04)), place((0, 0, 0.85)), top, col, seg=96); b.make("cap", "ENV")
+    return place
+
+
+def loose_cord(place, neck, coil, seed):
+    """round the neck, a knot, and the rest of the cord in a loose coil beside the piece, ending in an eye"""
+    r = np.random.default_rng(seed); line = G.rope(col=CORD); a = np.linspace(0, 2 * math.pi, 120); R_ = neck + 0.55
+    ring = place(np.c_[R_ * np.cos(a), R_ * np.sin(a), np.full(120, 16.5) + 0.0 * a]); ring[:, 2] = np.maximum(ring[:, 2], 0.55); D.line_obj("tie", ring, "ENV", 1.1, m=line)
+    k = ring[np.argmax(ring[:, 1])]; b = D.Build(); b.ball(tuple(k), 1.7, line, sc=(1.4, 1.1, 1.0)); b.make("knot", "ENV")
+    cx, cy, cr = coil; t = np.linspace(0, 1, 500); th = math.atan2(k[1] - cy, k[0] - cx) + t * 2 * math.pi * 3.2; rad = cr * (1 + 0.10 * np.sin(th * 1.37 + seed) - 0.12 * t)
+    q = np.c_[cx + rad * np.cos(th), cy + rad * np.sin(th) * 0.72, 0.6 + 1.1 * t]; lead = np.linspace(0, 1, 60)[:, None]; mid = (k + q[0]) / 2 + [r.uniform(-6, 6), 6.0, 0]; mid[2] = 0.8
+    head = (1 - lead) ** 2 * k + 2 * lead * (1 - lead) * mid + lead ** 2 * q[0]; head[:, 2] = np.maximum(head[:, 2], 0.6)
+    end = q[-1]; d_ = q[-1] - q[-8]; d_ /= np.linalg.norm(d_); n_ = np.array([-d_[1], d_[0], 0]); e = np.linspace(0, 2 * math.pi, 60)[:, None]; eye = end + d_ * 8.0 - np.cos(e) * 8.0 * d_ + np.sin(e) * 4.0 * n_
+    D.line_obj("cord", np.r_[head, q, eye], "ENV", 1.1, m=line)
+
+
+def sheet_of_paper(cx, cy, yaw, z0, seed, lines=True):
+    """a sheet that was folded once, on it only scribbled lines and a little sketch nobody can read"""
+    r = np.random.default_rng(seed); X = Matrix.Rotation(math.radians(yaw), 3, "Z"); R_ = np.array(X); W_, H_ = 105.0, 148.0
+    crease = lambda u, v: z0 + 0.35 + 3.2 * np.clip(1 - np.abs(v - 6.0) / 30.0, 0, 1) ** 2 + 0.5 * np.clip(u / W_ * 2, 0, 1) ** 3
+    u, v = np.meshgrid(np.linspace(-W_ / 2, W_ / 2, 40), np.linspace(-H_ / 2, H_ / 2, 60)); P = lambda a, b, dz=0.0: np.c_[np.ravel(a), np.ravel(b), np.zeros(np.size(a))] @ R_.T + np.c_[np.full(np.size(a), cx), np.full(np.size(a), cy), np.ravel(crease(a, b)) + dz]
+    i = (np.arange(59)[:, None] * 40 + np.arange(39)[None]).ravel(); F = [[q, q + 1, q + 41, q + 40] for q in i]
+    D.obj("sheet", D.mesh("sheet", P(u, v) * D.MM, F, G.plain("paper_s", (0.72, 0.70, 0.63, 1), 0.85, 0.15, tex=5.0, bev=0.0), smooth=50), "ENV")
+    if not lines: return
+    ink = G.plain("ink_s", (0.025, 0.03, 0.08, 1), 0.5, bev=0.0)
+    def stroke(a, b): v_, f_ = D.tube(P(a, b, 0.12), 0.28, 5); D.obj("ink", D.mesh("ink", v_ * D.MM, f_, ink, smooth=60), "ENV")
+    for k in range(9):                                                                              # wavy strokes with gaps, like words from far away but no letters
+        y = 58 - k * 9.5 - r.uniform(0, 2); x = -42.0
+        while x < 20 + r.uniform(0, 24):
+            L = r.uniform(5, 14); a = np.linspace(x, x + L, 40); stroke(a, y + 0.9 * np.sin(a * r.uniform(1.4, 2.6) + r.uniform(0, 6)) * r.uniform(0.4, 1.0)); x += L + r.uniform(2.5, 5)
+    t = np.linspace(0, 1, 60); stroke(-30 + 50 * t, -48 + 3 * np.sin(t * 9)); stroke(-30 + 3 * np.sin(t * 7), -48 - 18 * t); e = np.linspace(0, 6.6, 70); stroke(22 + 9 * np.cos(e), -56 + 6 * np.sin(e))
+
+
+def evening_table(tall):
+    mm = D.MM; blue = G.pla("pla_blue_e", "#2f5f9e", 0.42); grey = G.pla("pla_grey_e", "#73767b", 0.42)
+    b = D.Build(); b.box((-700, -520, -30), (700, 420, 0), wood_mat(), 3.0, 3); b.make("table", "ENV")
+    b = D.Build(); b.box((-3000, -2500, -780), (3000, 2500, -760), G.plain("floor_e", "#3a2c22", 0.7), 0.0); b.box((-3000, 1000, -760), (3000, 1040, 1500), G.plain("wall_e", "#b9a184", 0.85, 0.2), 0.0); b.make("room", "ENV")
+    L = dict(pieces=(((-112.0, -62.0), 6.0), ((14.0, -70.0), -4.0), ((132.0, -58.0), 8.0)), coils=((-106.0, -16.0, 21.0), (14.0, -22.0, 19.0), (124.0, -12.0, 20.0)), scale=(-52.0, 62.0, 4.0), sheets=((-148.0, 68.0, 14.0), (-128.0, 58.0, -6.0)), pen=(-104.0, 46.0, 38.0), tape=(-206.0, 8.0), mug=(-48.0, 156.0))
+    if tall: L = dict(pieces=(((-12.0, -18.0), 8.0), ((10.0, -88.0), -6.0), ((-6.0, -158.0), 10.0)), coils=((-78.0, 6.0, 19.0), (-70.0, -92.0, 18.0), (72.0, -140.0, 19.0)), scale=(-100.0, 72.0, -3.0), sheets=((62.0, -250.0, 16.0), (48.0, -262.0, -5.0)), pen=(52.0, -268.0, 62.0), tape=(-62.0, -240.0), mug=(30.0, 208.0))
+    for k, ((name, col, neck, top), (at, yaw), coil) in enumerate(zip((("thick_stick", blue, 11.5, 11.4), ("long_screw", blue, 12.0, 11.4), ("middle_stick", grey, 9.0, 8.4)), L["pieces"], L["coils"])):
+        loose_cord(lying_piece(name, col, at, yaw, neck, top), neck, coil, 3 + k)
+    # the board with the luggage scale on it, its screen blank
+    sx, sy, syaw = L["scale"]; BT, HZ = 12.0, 14.8; M_ = Matrix.Translation((sx * mm, sy * mm, 0)) @ Matrix.Rotation(math.radians(syaw), 4, "Z")
+    def board_and_scale():
+        luggage_scale(0.0, BT, HZ); b = D.Build(); b.box((-18, -46, 0.0), (214, 46, BT), plank_mat(), 2.0, 3); b.make("board", "ENV")
+    moved(board_and_scale, M_)
+    (x1, y1, a1), (x2, y2, a2) = L["sheets"]; sheet_of_paper(x1, y1, a1, 0.0, 21, lines=False); sheet_of_paper(x2, y2, a2, 1.2, 22)
+    # a pen
+    px, py, pa = L["pen"]; d_ = np.array([math.cos(math.radians(pa)), math.sin(math.radians(pa)), 0]); c = np.array([px, py, 10.2]); body = G.plain("pen_body", "#1d1f23", 0.25, 0.5, coat=0.5); trim = M("zinc")
+    b = D.Build(); b.cyl(c - d_ * 55, c + d_ * 40, 4.4, body); b.cyl(c + d_ * 40, c + d_ * 52, 4.4, trim, r2=2.4); b.cyl(c + d_ * 52, c + d_ * 60, 2.4, trim, r2=0.5); b.cyl(c - d_ * 66, c - d_ * 55, 4.9, G.plain("pen_cap", "#a3271f", 0.3, coat=0.4)); b.make("pen", "ENV")
+    # a roll of masking tape, lying flat
+    tx, ty = L["tape"]; mask = G.plain("mask_e", (0.66, 0.52, 0.28, 1), 0.7, 0.3, tex=7.0); core = G.plain("core_e", "#7a5a3a", 0.8, 0.15, tex=4.0)
+    loft("tape_roll", [circle((tx, ty), r_, z) for r_, z in ((30, 1.0), (31, 0.2), (46, 0.2), (47.5, 1.8), (47.5, 22.2), (46, 23.8), (31, 23.8), (30, 23.0))], mask, loop=True, smooth=40)
+    loft("tape_core", [circle((tx, ty), r_, z) for r_, z in ((26.5, 0.0), (29.9, 0.0), (29.9, 24.0), (26.5, 24.0))], core, loop=True, smooth=30)
+    a = np.linspace(-0.2, 0.9, 30); tail = np.c_[tx + 47.6 * np.cos(a), ty + 47.6 * np.sin(a)]; loft("tape_tail", [np.c_[tail[:, 0] + q * np.linspace(0, 1, 30) ** 2 * 7, tail[:, 1], np.full(30, z)] for q, z in ((1, 2.0), (1, 22.0))], mask, smooth=60)
+    # the phone in a mug: its back, with the camera, looks at the pieces
+    mx, my = L["mug"]; glaze = G.plain("mug_e", "#2f5d62", 0.18, 0.5, coat=0.4)
+    loft("mug", [circle((mx, my), r_, z) for r_, z in ((1, 1.5), (33, 0), (38, 4), (40, 92), (38.5, 95), (36.5, 92), (35, 8), (1, 7))], glaze, cap0=True, cap1=True, smooth=40)
+    cord_mug = [(mx + 38, my, 76), (mx + 58, my, 70), (mx + 62, my, 48), (mx + 54, my, 28), (mx + 37, my, 22)]; v_, f_ = D.tube(D.smooth_path(np.array(cord_mug, float), 8), 5.0, 12); D.obj("mug_handle", D.mesh("mug_handle", v_ * mm, f_, glaze, smooth=50), "ENV")
+    lean = math.radians(10.0); O_ = np.array([mx, my - 16.0, 8.0]); up = np.array([0, math.sin(lean), math.cos(lean)]); fw = np.array([0, -math.cos(lean), math.sin(lean)]); side = np.array([1.0, 0, 0])
+    def slab(x0, x1, h0, h1, d0, d1, m, rad, name):
+        q = rounded(x0, x1, h0, h1, rad, 8); rings = [np.array([O_ + side * x + up * h + fw * d for x, h in q]) for d in (d0, d1)]; return loft(name, rings, m, cap0=True, cap1=True, smooth=40)
+    slab(-37, 37, 0, 152, -4.0, 4.0, G.plain("phone", "#23262b", 0.22, 0.5, coat=0.6, metal_=0.3), 11, "phone")
+    slab(-31, -5, 118, 146, 4.0, 5.4, G.plain("bump", "#15171a", 0.3, 0.5, coat=0.4), 7, "bump")
+    for hx, hy in ((-24.0, 139.0), (-24.0, 125.0), (-12.0, 132.0)):
+        c = O_ + side * hx + up * hy + fw * 5.4; b = D.Build(); b.cyl(c, c + fw * 1.2, 5.6, M("zinc"), seg=40); b.cyl(c + fw * 1.0, c + fw * 1.5, 4.4, G.glass_lens(), seg=40); b.make("lens", "ENV")
+    # warm lamp in the evening, a little cool light left from the window
+    E.world((0.055, 0.045, 0.042), 1.0)
+    E.area("lamp", (-0.42, -0.08, 0.55), (-0.02, 0.0, 0.0), 0.16, o("lamp", 5.2), (1.0, 0.76, 0.52))
+    E.area("bounce", (0.1, -0.6, 0.7), (0.0, 0.0, 0.0), 0.9, o("bounce", 1.3), (1.0, 0.88, 0.74))
+    E.area("window", (0.75, 0.35, 0.3), (0.0, 0.05, 0.0), 0.5, o("cool", 1.8), (0.55, 0.68, 1.0))
+    E.area("wall_lamp", (-0.5, 0.45, 0.65), (0.1, 1.0, 0.1), 0.3, o("wall", 9.0), (1.0, 0.68, 0.40))
+
+
+@shot
+def garden_evening():
+    """one evening before the garden: the three printed pieces with their cords, the board, the luggage scale (blank), tape, scribbled sheets, a pen, the phone in a mug that will film it. No people"""
+    evening_table(False); E.camera(o("cam", (0.02, -0.56, 0.45)), o("tgt", (-0.012, 0.038, 0.048)), o("lens", 45.0), o("f", 7.0), focus=o("focus", (0.0, -0.05, 0.012)))
+
+
+@shot
+def garden_evening_tall():
+    """the same things laid out for an upright picture: the phone above, the pieces in the middle"""
+    evening_table(True); E.camera(o("cam", (0.02, -0.66, 0.66)), o("tgt", (-0.004, -0.010, 0.022)), o("lens", 59.0), o("f", 8.0), focus=o("focus", (0.0, -0.08, 0.012)))
+
+
+def moved(make, M_):
+    """run make(), then move everything it added by M_"""
+    before = set(bpy.data.objects); make()
+    for q in set(bpy.data.objects) - before: q.matrix_world = M_ @ q.matrix_world
 
 
 # ------------------------------------------------------------------------------------------------ cut open

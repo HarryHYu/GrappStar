@@ -10,9 +10,9 @@
 |---|---|---|---|
 | Dart, nothing goes wrong | 135 g | yes, 355 g left | yes, 605 g left |
 | **Dart, with the three reprints** | 215 g | yes, 275 g left | yes, 525 g left |
-| The same, and the launcher's fit test and strong parts | 728 g | **no, 238 g short** | yes, 12 g left |
-| All of it, with the wiper motor's parts too | 849 g | **no, 359 g short** | **no, 109 g short** |
-| Everything black, not one reprint | 769 g | **no, 279 g short** | **no, 29 g short** |
+| The same, and the launcher's fit test and strong parts | 731 g | **no, 241 g short** | yes, 9 g left |
+| All of it, with the wiper motor's parts too | 852 g | **no, 362 g short** | **no, 112 g short** |
+| Everything black, not one reprint | 772 g | **no, 282 g short** | **no, 32 g short** |
 
 **So: dart first,** and its black parts in three goes ([WHICH_BLACK_DART](WHICH_BLACK_DART.md)), the next only when the one before fits: a wrong size then costs 8 g, not 81. Then weigh the roll again before every launcher print, and start only when it holds the grams of that print and 20 g more. **One plate fails: what is still possible?** [WHICH_BLACK](../../docs/next_version/faster_print/black_roll/WHICH_BLACK.md).
 
@@ -20,14 +20,14 @@
 
 | Print | Plastic | Printer |
 |---|---|---|
-| First small black piece (peel test) | 10 g | 0 h 44 |
+| First small black piece (peel test) | 10 g | 0 h 43 |
 | Go 1: leg, six-sided pieces, round shafts | 8 g | 0 h 51 |
 | Go 2: arms, caps, trays, tail cover, motor holder | 23 g | 1 h 44 |
-| Go 3, last: the body | 50 g | 3 h 34 |
+| Go 3, last: the body | 50 g | 3 h 33 |
 | Two drills: first the bucket, then the dart | 13 g | 1 h 08 |
 | Two more drills, the spare pair | 13 g | 1 h 08 |
 | **Together, 9.1 hours, with 3 g for each start** | **135 g** | **9 h 07** |
-| Body once more (longest print, corners can lift) | 50 g | 3 h 34 |
+| Body once more (longest print, corners can lift) | 50 g | 3 h 33 |
 | Go 1 once more (the leg's ring is the weakest if the roll is damp) | 8 g | 0 h 51 |
 | Two drills once more, if one breaks in the bucket | 13 g | 1 h 08 |
 | **With these reprints** | **215 g** | **14 h 39** |
@@ -41,11 +41,12 @@ The three goes, 81 g: body 50 g, both arms 9 g, two trays, tail cover, motor hol
 | Print | Plastic | Printer |
 |---|---|---|
 | Launcher's black fit test | 43 g | 2 h 27 |
-| Launcher: sled and small parts | 119 g | 6 h 17 |
-| Launcher: tall parts | 219 g | 10 h 25 |
+| Launcher: sled and small parts | 119 g | 6 h 16 |
+| Launcher: yoke and sleeve | 129 g | 6 h 30 |
+| Launcher: winch shaft and collar | 90 g | 4 h 11 |
 | Launcher: motor side | 120 g | 5 h 41 |
 | Launcher: three parts on the wiper motor | 118 g | 5 h 18 |
-| **Together, with 3 g for each start** | **634 g** | **30 h 09** |
+| **Together, with 3 g for each start** | **637 g** | **30 h 24** |
 
 ## How much is on your roll?
 

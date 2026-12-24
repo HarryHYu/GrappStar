@@ -129,6 +129,7 @@ Every sheet of the student's folder was asked: who holds it, when, and what happ
 | Garden test: all predictions, and what the numbers prove | [GARDEN_PULL_TEST](anchor_tests/GARDEN_PULL_TEST.pdf), page 3 | after the last garden morning |
 | Garden form for the other six pieces | [PULL_FORM](anchor_tests/PULL_FORM.pdf), page 2 | only for a third garden day |
 | One scoop, ten drops and five pulls | [TEST_SHEET](one_scoop/TEST_SHEET.pdf) | not for the sand mornings |
+| **Left the folder on 24 December, the diet:** TODAY, three doors, garden test, evening chart, first garden round in pictures, salt test for a free evening | [TODAY](../build/TODAY.pdf), [THREE_DOORS](../report/after_the_drill_test/THREE_DOORS.pdf), [GARDEN_PULL_TEST](anchor_tests/GARDEN_PULL_TEST.pdf), [EVENING_CHART](anchor_tests/EVENING_CHART.pdf), [STRIP](anchor_tests/strip/STRIP.pdf), [TABLE_TEST_SHEET](table_test/TABLE_TEST_SHEET.pdf) | you do not need them. Why, sheet by sheet: [DIET](../build/DIET.md) |
 | The dart, every building step as a picture | [KEDGE_v37_build_in_pictures](../../kedge/pack_v37/KEDGE_v37_build_in_pictures.pdf) | when a picture of DART_ONE_EVENING is not enough: same step numbers |
 | How to open a print file | [HOW_TO_OPEN_AND_PRINT](../../base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf) | at the computer |
 | Risk form for the small tests | [RISK_ASSESSMENT](../safety/RISK_ASSESSMENT.pdf), page 2 | for the adult, if somebody asks for it |

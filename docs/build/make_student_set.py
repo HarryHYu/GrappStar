@@ -30,34 +30,34 @@ SETS = [
     dict(folder="1_NOW_the_first_three_days", title="Folder 1: the first three days", when=["today"], pic="docs/build/today/garden_pieces.png",
          goal="At the end you know if one drill bites, the pieces for the garden test are printed, and the motor has its photos.", not_yet="No battery, no springs, no launcher.",
          files=[("For_a_parent", SAFE + "FOR_A_PARENT.pdf"), ("+Have_it", "docs/build/HAVE_IT/HAVE_IT.pdf"), ("TODAY", "docs/build/TODAY.pdf"), ("Small_tests_card_read_before_you_pull", SAFE + "SMALL_TESTS_CARD.pdf"), ("Sign_this_before_the_drill_test", "docs/next_version/drill_bite/expect/EXPECT.pdf"),
-                ("Does_one_drill_bite", "docs/next_version/drill_bite/BITE_TEST.pdf", ["The same test with the printed guide", "With the guide: what changes"], "This page is enough. Pages 2 and 3, a printed guide, are left out here."), ("Pull_it_before_you_take_it_out", "docs/next_version/drill_bite/PULL_IT_THERE.pdf"), ("+No_luggage_scale_a_stick_shows_the_kilos", "docs/build/HAVE_IT/PULL_WITHOUT_A_SCALE.pdf"), ("Photos_of_the_wiper_motor", "base/stages/0_measuring_card/0_measuring_card.pdf"),
+                ("Does_one_drill_bite", "docs/next_version/drill_bite/BITE_TEST.pdf", ["The same test with the printed guide", "With the guide: what changes"], "This page is enough. Pages 2 and 3, a printed guide, are left out here."), ("Pull_it_before_you_take_it_out", "docs/next_version/drill_bite/PULL_IT_THERE.pdf"), ("+No_luggage_scale_a_stick_shows_the_kilos", "docs/build/HAVE_IT/PULL_WITHOUT_A_SCALE.pdf"), ("Photos_of_the_wiper_motor", "base/stages/0_measuring_card/0_measuring_card.pdf", ["The gearbox of your wiper motor has never been measured"], "How to take photos 1 to 4: thin folder, page 10. This page: the fifth photo and the questions."),
                 ("For_an_adult_letter_to_the_police", SAFE + "LETTER_FIREARMS_REGISTRY.md"),
                 ("Print_this_first", "docs/next_version/faster_print/PRINT_THESE_NEXT.pdf", ["Print these next In this order", "If a print goes wrong"]),
                 ("Small_screw_for_a_free_hour", "docs/next_version/set_before/machine/FIRST_HOUR.pdf")],
-         more="Today: sheets 2 to 7. For an adult: sheets 1 and 8. The drill test is done? Open @(2), your plan is in there. It names the step for everything else, also for the garden test."),
+         more="Today: sheets 3, 5 and 7. Before the drill touches the ground: sign EXPECT (the zip, folder sheets). For an adult: sheets 1 and 8. The drill test is done? Open @(2), your plan is in there. It names the step for everything else, also for the garden test."),
     dict(folder="2_AFTER_THE_DRILL_TEST", title="Folder 2: after the drill test", when=["the drill test (@(Does_one_drill_bite)) is done"], pic="docs/next_version/drill_bite/plate/ends.png",
-         goal="Sheet 1 shows three doors. Take the one that fits your result, then read only that plan: sheet 2, 3 or 4. The dates are in your calendar page: https://claude.ai/artifact/KvsHZYmqf85m4P4q1DJeeL . Print it from there, 2 pages, and lay it on top.",
+         goal="Page 5 of the thin folder shows three doors. Take the one that fits your result, then read only that plan: sheet 2, 3 or 4. The dates are in your calendar page: https://claude.ai/artifact/KvsHZYmqf85m4P4q1DJeeL . Print it from there, 2 pages, and lay it on top.",
          not_yet="Print no strong black dart parts. Launcher plates only as your plan says. The safety card (@(Small_tests_card_read_before_you_pull)) comes along to every test.",
          files=[("Three_doors", AFTER + "THREE_DOORS.pdf"), ("Plan_YES_it_bites", AFTER + "PLAN_YES.pdf"), ("Plan_HALF_only_sometimes", AFTER + "PLAN_HALF.pdf"), ("Plan_NO_it_does_not", AFTER + "PLAN_NO.pdf"), ("How_hard_is_the_ground", "docs/next_version/soil_hardness/NAIL_TEST.pdf"),
-                ("Garden_test", "docs/next_version/anchor_tests/GARDEN_PULL_TEST.pdf", ["7. The prediction", "9. One more hour"], "The form is sheet 7, the day step by step sheet 8, the chart for the evening sheet 9 (it also shows our guesses)."),
-                ("Garden_test_form", "docs/next_version/anchor_tests/PULL_FORM.pdf", ["Pull form 2: all other pieces"], "Print it twice: one for each morning. The other six pieces have their own form: PULL_FORM, page 2."), ("Garden_day_step_by_step", "docs/next_version/test_days/GARDEN_DAY.pdf"), ("Evening_chart_for_the_garden_test", "docs/next_version/anchor_tests/EVENING_CHART.pdf"),
+                ("Garden_test", "docs/next_version/anchor_tests/GARDEN_PULL_TEST.pdf", ["7. The prediction", "9. One more hour"]),
+                ("Garden_test_form", "docs/next_version/anchor_tests/PULL_FORM.pdf", ["Pull form 2: all other pieces"], "Print it twice: one for each morning. The other six pieces have their own form: PULL_FORM, page 2."), ("Garden_day_step_by_step", "docs/next_version/test_days/GARDEN_DAY.pdf", [], "Never hammer the screw, turn it clockwise, never back. Wood on the stick, never steel. A steel tent peg: stop at 6 kg."), ("Evening_chart_for_the_garden_test", "docs/next_version/anchor_tests/EVENING_CHART.pdf"),
                 ("Four_new_drill_ends", "docs/next_version/drill_bite/plate/DRILL_ENDS_TEST.pdf", [], "Door NO: start with 1 kg, never more. Door HALF: start with 150 g. Round 1 all under 1 cm? Then 300 g."),
-                ("Salt_test_before_the_big_scoop", "docs/next_version/table_test/TABLE_TEST_SHEET.pdf", [], "For a free evening. Not in the zip any more. Its pieces: docs/next_version/wheel_test/table_plate_common_PLA.3mf, 3.4 h, with a small cart."),
-                ("First_garden_round_in_pictures", "docs/next_version/anchor_tests/strip/STRIP.pdf", [], "Belongs to sheet 8.")],
-         more="HALF or NO, print: the four_drill_ends (sheet 10). Dry sand in reach? First the ten drops (@(Ten_drops_of_the_small_scoop)), then maybe the big scoop. Sheet 11: free evenings only.",
+                ("Salt_test_before_the_big_scoop", "docs/next_version/table_test/TABLE_TEST_SHEET.pdf"),
+                ("First_garden_round_in_pictures", "docs/next_version/anchor_tests/strip/STRIP.pdf")],
+         more="HALF or NO, print: the four_drill_ends (sheet 10). Dry sand in reach? First the ten drops (@(Ten_drops_of_the_small_scoop)), then maybe the big scoop.",
          bad_week=[("Rain all week?", "The drill in a bucket of garden soil under a roof (it counts as a dug bed), ten drops in salt, dart by hand (@(The_dart_in_one_evening)). First dry morning: garden test."),
                    ("Only two free hours this week?", "The drill, then the rod, then choose your door. Keep the garden morning whole, about 3 hours, for another day.")]),
     dict(folder="3_NEXT_dart_and_winch", short_numbers=True, title="Folder 3: the dart, the winch, the sand", any=True, when=["your plan says so (about 2 January)", "the printer has nothing to do: then only sheet 5, its first job, a print of 50 minutes"], pic="base/stages/3_winch_by_hand/img/bench.jpg",
          goal="At the end the plastic dart swings by hand, the winch turns with a crank, and you know how hard a stuck cart holds in sand.", not_yet="No battery, no springs, no motor. Never a battery cell in the plastic dart: both round cells stay in a plastic box, tape over each button, until @(6). The drill test said NO? Then leave sheets 5 to 7 alone.",
-         files=[("The_dart_in_one_evening", "docs/build/dart_one_evening/DART_ONE_EVENING.pdf"), ("Dart_clean_and_try", K37 + "KEDGE_v37_after_the_print.pdf"), ("Second_evening_ask_the_dart", "docs/build/dart_one_evening/SECOND_EVENING.pdf"),
-                ("Small_dart_plate_only_if_the_printer_is_free", "kedge/pack_v39/print_now/TRY_TODAY_small_plate.pdf", [], "All four parts can be tried now: a printed dummy takes the place of the battery. Files: kedge/pack_v39/print_now"),
+         files=[("The_dart_in_one_evening", "docs/build/dart_one_evening/DART_ONE_EVENING.pdf"), ("Dart_clean_and_try", K37 + "KEDGE_v37_after_the_print.pdf", ["This sheet is for the big plate with all the hard plastic parts", "The body, belly up", "The ends that stood on the bed", "The tail of the body, right way up"], "Too tight or too loose? The table helps. The five measurements in part 6: not needed any more, three photos are enough."), ("Second_evening_ask_the_dart", "docs/build/dart_one_evening/SECOND_EVENING.pdf"),
+                ("Small_dart_plate_only_if_the_printer_is_free", "kedge/pack_v39/print_now/TRY_TODAY_small_plate.pdf"),
                 ("Start_the_launcher", "docs/build/TODAY_2.pdf"), ("Try_the_keys", PS + "TRY_THE_KEYS_FIRST.pdf"), ("BOOK_1_rules_and_plate_1", PS + "BOOK_1_launcher_by_hand.pdf", BOOK_REST, "Pages 1 to 5: the rules and plate 1. Pages 6 to 19: @(BOOK_1_plates_2_to_8)."),
                 ("Sand_test_two_mornings", "docs/next_version/which_ground/SAND_DAY.pdf", ["Second day: one morning on sand", "The long test: what the numbers mean"], "Morning 1: this page and the page on turning the wheels. Morning 2: the last page. The long test is left out."),
                 ("Sand_days_step_by_step", "docs/next_version/test_days/SAND_DAY_PLAN.pdf"),
-                ("Take_the_supports_off_break_nothing", "docs/next_version/faster_print/supports/TAKE_THE_SUPPORTS_OFF.pdf", [], "Before sheet 1: red is support, blue is the piece, and where to hold each piece."),
-                ("Ribs_for_the_wheels", "docs/next_version/wheels_first/rib_ring/RIB_RING.pdf", [], "Second sand morning, after the scoop, in place of the winch."),
-                ("Ten_drops_of_the_small_scoop", "docs/next_version/which_way/DOES_IT_DIG_IN.pdf", [], "At home, before the big scoop is printed.")],
-         more="Pieces not cleaned yet? Sheet 10 first, then sheet 1. Only with dry sand in reach: sheets 8 and 9, with the safety card (@(Small_tests_card_read_before_you_pull)). The second sand morning also needs sheet 11."),
+                ("Take_the_supports_off_break_nothing", "docs/next_version/faster_print/supports/TAKE_THE_SUPPORTS_OFF.pdf"),
+                ("Ribs_for_the_wheels", "docs/next_version/wheels_first/rib_ring/RIB_RING.pdf"),
+                ("Ten_drops_of_the_small_scoop", "docs/next_version/which_way/DOES_IT_DIG_IN.pdf")],
+         more="The dart: @(Take_the_supports_off_break_nothing). Then The_dart_in_one_evening, then Second_evening_ask_the_dart, same place. Only with dry sand in reach: sheets 8 and 9, with the safety card (@(Small_tests_card_read_before_you_pull)). The second sand morning also needs @(Ribs_for_the_wheels)."),
     dict(folder="4_LATER_motor_side", title="Folder 4: the launcher, then its motor", when=["plate 1 of BOOK_1 works in your hand", "your competitions are handed in, both (only Diamond: Diamond)"], pic="base/stages/2_motor/img/test.jpg",
          goal="At the end the launcher works by hand. Then the motor draws and lets go with two rubber bands.",
          not_yet="Sheets 2, 3 and 7 only when every box of BOOK_1 is ticked and the new motor parts are back. Any battery: read sheet 4 first, an adult is at home and awake. Stop after test 3. Tests 4 to 6 need springs: open @(5) first.",
@@ -78,6 +78,21 @@ SETS = [
          files=[("The_black_dart_evening_by_evening", "docs/build/black_dart_evenings/BLACK_DART_EVENINGS.pdf"), ("+Flags_for_the_dart_wires", "docs/build/wire_flags/FLAGS_dart.pdf"), ("+First_drops_of_the_black_dart", "docs/build/first_drops/FIRST_DROPS.pdf", [], "Evening 7. Never the plastic dart."), ("Before_the_first_battery", "docs/build/BEFORE_THE_FIRST_BATTERY.pdf"), ("One_drill_in_the_soil", TK + "T1_drill_bite.pdf", [], "Part A: one drill with its motor. Part B only with the strong black dart: never a battery cell in the plastic one."),
                 ("One_motor_turns_the_plastic_dart", "docs/build/one_motor/ONE_MOTOR.pdf"), ("+First_real_pull_of_the_black_dart", "kedge/round11/first_pull/FIRST_REAL_PULL.pdf", [], "After the drops and after evening 12. It comes before sheet 5."), ("Pull_the_dart_out", TK + "T2_pull_out.pdf"), ("Launcher_on_the_rover", "docs/rover/MOUNTING_SHEET.pdf"), ("+Rover_stuck_a_card_to_take_along", "docs/next_version/which_way/STUCK_CARD.pdf")]),
 ]
+
+# The diet, 24 December 2026: sheets that stay in the list with their number (other papers and the calendar say "sheet 8") but lie in this folder no more. name: (where it is now, why).
+# "zip": the same sheet, whole, lies in Print_these_next.zip, which the student holds. The papers themselves stay where they are made. Table, sheet by sheet: docs/build/DIET.md.
+# test_student_set.py looks that no stop number and no "never" of these sheets is lost.
+THIN = "the thin folder, page "
+GONE = {
+    "TODAY": (THIN + "1", "pages 1, 4 and 10 say all of it: what to print, the drill, both photo jobs"),
+    "Sign_this_before_the_drill_test": ("zip", "the same sheet"), "Pull_it_before_you_take_it_out": ("zip", "the same sheet, and the form is on page 4 of the thin folder"),
+    "No_luggage_scale_a_stick_shows_the_kilos": ("zip", "the same sheet"), "Print_this_first": ("the zip, file 00_READ_THIS_FIRST", "it is page 1 of the file on top of the zip"), "Small_screw_for_a_free_hour": ("zip", "the same sheet"),
+    "Three_doors": (THIN + "5", "the same three doors"), "Garden_test": (THIN + "7", "for the two mornings the garden day sheet and pages 7 and 8 say all of it. Its other six pieces are for a third day that nobody has planned"),
+    "Evening_chart_for_the_garden_test": ("the phone page Garden pull test", "the page draws the same chart with our guesses"), "Salt_test_before_the_big_scoop": ("not needed", "it decides nothing: the ten drops do"),
+    "First_garden_round_in_pictures": ("folder 2_AFTER_THE_DRILL_TEST, file 08_Garden_day_step_by_step", "the same round in words"),
+    "The_dart_in_one_evening": ("zip", "the same sheet"), "Second_evening_ask_the_dart": ("zip", "the same sheet"), "Small_dart_plate_only_if_the_printer_is_free": ("zip", "the same sheet"),
+    "Take_the_supports_off_break_nothing": ("zip", "the same sheet"), "Ribs_for_the_wheels": ("zip", "the same sheet"), "Ten_drops_of_the_small_scoop": ("zip", "the same sheet"),
+}
 
 CSS = """@page{size:A4;margin:15mm 16mm}body{font:14pt/1.4 "Liberation Sans",Arial,sans-serif;color:#000;margin:0}h1{font-size:28pt;margin:0 0 4mm}h2{font-size:17pt;margin:6mm 0 2mm;border-top:1.5pt solid #000;padding-top:3mm}
 p{margin:0 0 2mm}.k{display:inline-block;width:5mm;height:5mm;border:1.4pt solid #000;margin-right:3mm;vertical-align:-.7mm}img{display:block;margin:4mm auto;max-width:100%;max-height:72mm}ol{margin:0;padding-left:8mm}li{margin:0 0 1.2mm}.w{border:2pt solid #000;padding:3mm 4mm}"""
@@ -100,8 +115,20 @@ def wide(s):
 
 
 def names(s):
-    """[(name in the folder, sheet)] of one folder"""
-    return [(name(i, f, wide(s), b), f) for i, b, f in number(s["files"])]
+    """[(name in the folder, sheet)] of one folder, without the sheets that went out (GONE)"""
+    return [(name(i, f, wide(s), b), f) for i, b, f in number(s["files"]) if f[0] not in GONE]
+
+
+def missing(s):
+    """[(place, ["4 EXPECT", ..])]: where the numbers are that this folder leaves out"""
+    o = {}
+    for i, b, f in number(s["files"]):
+        if f[0] in GONE:
+            w = where(f[0])
+            z = re.match(r"the zip, folder sheets, file (\S+)", w)
+            p, t = ("In the zip, folder sheets", f"{i}{b} is {z[1]}") if z else ("Elsewhere", f"{i}{b}: {w}".replace(f"folder {s['folder']}, file ", "here, "))
+            o.setdefault(p, []).append(t)
+    return sorted(o.items(), reverse=True)          # the zip first
 
 
 def name(i, f, n=0, b=""):
@@ -132,12 +159,31 @@ def where(w, zip_first=True):
     w: the name in SETS without number, or a folder's number. Stops when it is not there."""
     if w in "123456":
         return "folder " + SETS[int(w) - 1]["folder"]
+    if w in GONE:
+        f = next(f for s in SETS for _, _, f in number(s["files"]) if f[0] == w)
+        if GONE[w][0] != "zip":
+            return GONE[w][0]
+        return f"the zip, folder sheets, file {in_zip()[f[1]]}"          # KeyError: it left the zip too, then it must come back into the folder
     for s in SETS:
         for n, f in names(s):
             if f[0] == w:
                 z = in_zip().get(f[1]) if zip_first and not (len(f) > 2 and f[2]) else None
                 return f"the zip, folder sheets, file {z}" if z else f"folder {s['folder']}, file {os.path.splitext(n)[0]}"
     raise KeyError(f"no sheet is called {w}")
+
+
+def place(w):
+    """[words, path] of a sheet, also of one that left the folder: for pages with links (the phone page)"""
+    f = next(f for s in SETS for _, _, f in number(s["files"]) if f[0] == w)
+    if w not in GONE:
+        return [where(w, zip_first=False), next(f"docs/student/{s['folder']}/{n}" for s in SETS for n, q in names(s) if q[0] == w)]
+    g = GONE[w][0]
+    if g == "zip":
+        return [where(w), f"docs/next_version/faster_print/print_these_next/sheets/{in_zip()[f[1]]}.pdf"]
+    if g.startswith(THIN):
+        return [g, "docs/student/0_THE_THIN_FOLDER.pdf#page=" + g[len(THIN):]]
+    m = re.match(r"folder (\S+), file \d+[a-c]?_(\w+)", g)
+    return place(m[2]) if m else [g, f[1]]
 
 
 def fill(t):
@@ -148,6 +194,7 @@ def words(t):
     """the numbers and folders in a text written by hand, as they are today. A name that is not in SETS stops it."""
     def new(m):
         f = re.fullmatch(r"folder (\w+), file (\d+[a-c]?_)(\w+)", where(m[5], zip_first=False))
+        assert f and m[5] not in GONE, f"{m[5]} lies in no folder any more. Write: {where(m[5])}"
         return m[1] + f[1] + m[3] + f[2] + f[3]
     return re.sub(NAMED, new, t)
 
@@ -224,7 +271,9 @@ def cover(b, s, rows, dst):
     h = f"<!DOCTYPE html><html lang=en><meta charset=utf-8><title>{x(s['title'])}</title><style>{CSS}</style><h1>{x(s['title'])}</h1>"
     h += "<p><b>Open it today.</b></p>" if s["when"] == ["today"] else f"<p><b>Open this when{' one of these is true' * bool(s.get('any'))}:</b></p>" + "".join(f"<p><i class=k></i>{x(w)}</p>" for w in s["when"])
     h += f"<img src='file://{os.path.join(ROOT, s['pic'])}'><p>{x(s['goal'])}</p><p class=w><b>{x(s['not_yet'])}</b></p><h2>Inside, in this order</h2><ol>"
-    h += "".join(f"<li>{x(n)}, {p}</li>" if k.isdigit() else f"<div><b>{k}.</b> {x(n)}, {p}</div>" for n, p, k in rows) + "</ol>" + (f"<p style='margin-top:3mm'>{x(s['more'])}</p>" if s.get("more") else "") + "".join(f"<p><b>{x(a)}</b> {x(b)}</p>" for a, b in s.get("bad_week", []))
+    h += "".join(f"<li value={k}>{x(n)}, {p}</li>" if k.isdigit() else f"<div><b>{k}.</b> {x(n)}, {p}</div>" for n, p, k in rows) + "</ol>" + (f"<p style='margin-top:3mm'>{x(s['more'])}</p>" if s.get("more") else "") + "".join(f"<p><b>{x(a)}</b> {x(b)}</p>" for a, b in s.get("bad_week", []))
+    if missing(s):
+        h += "<p style='margin-top:3mm'><b>A number is not here?</b> " + " ".join(f"<b>{x(p)}:</b> {x('; '.join(t))}." for p, t in missing(s)) + "</p>"
     tmp = os.path.join(HERE, ".cover.html")
     with open(tmp, "w", encoding="utf-8") as f:
         f.write(h)

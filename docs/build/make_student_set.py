@@ -75,8 +75,8 @@ SETS = [
     dict(folder="6_LATER_the_real_dart_and_the_rover", title="Folder 6: the real dart, then the rover", when=["the ten answers about the plastic dart (@(Second_evening_ask_the_dart)) are sent", "the drill went in at least 5 of 10 times leaning, and 5 of 10 flat", "round 11 no longer says WAIT: new print files are back. Sheets 3 and 4 need only the plastic dart: after both hand-ins"], pic="docs/media/dart_exploded.jpg",
          goal="At the end the dart has its wires, drills itself in, and you know how hard you can pull. Its building and wiring sheets come with the new print files, sheet 1 names them.",
          not_yet="Do not print the black parts before all boxes are ticked. Never a battery cell in the plastic dart. Any battery: first the battery card (@(Battery_card)), an adult at home. No pull on the rover before the tipping test (sheet 6).", more="Sheets 3 and 5 name T0, T7, T9 and MOTOR_LEAD: they are not in this folder. T0, T7, T9 lie in testkit/protocols of the project, MOTOR_LEAD.pdf in docs/build.",
-         files=[("The_black_dart_evening_by_evening", "docs/build/black_dart_evenings/BLACK_DART_EVENINGS.pdf"), ("+Flags_for_the_dart_wires", "docs/build/wire_flags/FLAGS_dart.pdf"), ("Before_the_first_battery", "docs/build/BEFORE_THE_FIRST_BATTERY.pdf"), ("One_drill_in_the_soil", TK + "T1_drill_bite.pdf", [], "Part A: one drill with its motor. Part B only with the strong black dart: never a battery cell in the plastic one."),
-                ("One_motor_turns_the_plastic_dart", "docs/build/one_motor/ONE_MOTOR.pdf"), ("Pull_the_dart_out", TK + "T2_pull_out.pdf"), ("Launcher_on_the_rover", "docs/rover/MOUNTING_SHEET.pdf"), ("+Rover_stuck_a_card_to_take_along", "docs/next_version/which_way/STUCK_CARD.pdf")]),
+         files=[("The_black_dart_evening_by_evening", "docs/build/black_dart_evenings/BLACK_DART_EVENINGS.pdf"), ("+Flags_for_the_dart_wires", "docs/build/wire_flags/FLAGS_dart.pdf"), ("+First_drops_of_the_black_dart", "docs/build/first_drops/FIRST_DROPS.pdf", [], "Evening 7. Never the plastic dart."), ("Before_the_first_battery", "docs/build/BEFORE_THE_FIRST_BATTERY.pdf"), ("One_drill_in_the_soil", TK + "T1_drill_bite.pdf", [], "Part A: one drill with its motor. Part B only with the strong black dart: never a battery cell in the plastic one."),
+                ("One_motor_turns_the_plastic_dart", "docs/build/one_motor/ONE_MOTOR.pdf"), ("+First_real_pull_of_the_black_dart", "kedge/round11/first_pull/FIRST_REAL_PULL.pdf", [], "After the drops and after evening 12. It comes before sheet 5."), ("Pull_the_dart_out", TK + "T2_pull_out.pdf"), ("Launcher_on_the_rover", "docs/rover/MOUNTING_SHEET.pdf"), ("+Rover_stuck_a_card_to_take_along", "docs/next_version/which_way/STUCK_CARD.pdf")]),
 ]
 
 CSS = """@page{size:A4;margin:15mm 16mm}body{font:14pt/1.4 "Liberation Sans",Arial,sans-serif;color:#000;margin:0}h1{font-size:28pt;margin:0 0 4mm}h2{font-size:17pt;margin:6mm 0 2mm;border-top:1.5pt solid #000;padding-top:3mm}
@@ -122,7 +122,8 @@ def in_zip():
     """{source: name} of the sheets that lie in Print_these_next.zip, folder sheets (from the list in print_these_next.py, nothing is started there)"""
     import ast
     t = open(os.path.join(ROOT, "docs/next_version/faster_print/print_these_next.py"), encoding="utf-8").read()
-    v = eval(compile(ast.Expression(ast.parse(re.search(r"(?m)^SHEETS = (\[.*\])$", t)[1], mode="eval").body), "SHEETS", "eval"), {"N": "docs/next_version/"})          # our own file: a list of names
+    node = next(q.value for q in ast.walk(ast.parse(t)) if isinstance(q, ast.Assign) and getattr(q.targets[0], "id", "") == "SHEETS")
+    v = eval(compile(ast.Expression(node), "SHEETS", "eval"), {"N": "docs/next_version/"})          # our own file: a list of names
     return {q: os.path.splitext(n)[0] for n, q in v}
 
 

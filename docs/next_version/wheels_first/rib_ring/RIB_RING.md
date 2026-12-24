@@ -15,9 +15,9 @@
 | Wheel 1 | | | | |
 | Wheel 2 | | | | |
 
-**Our cart's wheels** come from `cart_2_wheels_PLA.3mf` (not the little wheels of plate 04 for the salt tray). Their ring is `rib_cart_4_wheels_PLA.3mf`: 4.0 h, 115 g.
+**Our cart's wheels** are print 13b in the print folder (not the little wheels of plate 04 for the salt tray). Their ring is print 13e, made from `rib_cart_4_wheels_PLA.3mf`: 4.0 h, 115 g.
 
-The four ready files fit only their own sizes (table in `README.md`). For yours: `python3 plate.py HEIGHT WIDTH soft` (or `hard`). **Print one ring first,** try it, then the others: delete the other rings in Bambu Studio before you slice.
+The four ready files fit only their own sizes. Another wheel? Write its height, its width and soft or hard into the chat, then we make the file (with Python: `plate.py HEIGHT WIDTH soft`). **Print one ring first,** try it, then the others: delete the other rings in Bambu Studio before you slice.
 
 ## No printer? Cord, about 20 minutes
 

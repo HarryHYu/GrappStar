@@ -140,3 +140,11 @@ So taking out whole old folders would break at least two programs. Taking out on
 | 38 | 15.9 | 15.7 | `base/out/d51/pack/grappstar_d51_print_pack.zip` | yes | `base/tools/d51_pack.py` |
 | 39 | 15.7 | 15.5 | `base/out/d51/pack/grappstar_d51_print_pack.zip` | only in the history | `base/tools/d51_pack.py` |
 | 40 | 15.4 | 15.4 | `docs/media/film/cut60.mp4` | yes | `docs/media/src/cut60.py` |
+
+## get.sh on a Mac: what was tried and what was not
+
+Nobody of us has a Mac. Tried on Linux with the Mac's bash 3.2.57 (built from its source), the awk that macOS uses, and busybox in place of the GNU tools: the whole real download for the Mac, and all tests of `scripts/test_get.py` (`GET_PATH=FOLDER`). The options of xargs, pgrep, ps, cp and paste were compared with the FreeBSD manuals.
+
+**Changed for the Mac:** no `mktemp` without a name, everything byte by byte (`LC_ALL=C`), files of the Finder (`.DS_Store`) are not "somebody's files", folder names with a blank stand in quotes.
+
+**Never tried on a real Mac:** the window of `xcode-select --install`, `ps` and `pgrep` of macOS itself, Apple's own git, a disk that does not tell big from small letters (the project has no two files that differ only there), the `open` lines at the end, and pasting the line into zsh.

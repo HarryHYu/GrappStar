@@ -37,7 +37,7 @@
 - **By hand sum** it should turn 21 degrees, until the holding drill lies in line with the rope. In the simulation it is less, because the holding drill presses the belly on the ground and that rubs.
 
 ## Without a sensor: a stick
-A thin, light, straight stick (a few grams), 40 cm, on the dart's back beside the leg, two strips of tape. Its end is level with the tail, so 24 cm stand out over the nose. A peg in the ground beside its tip. Pull slowly to 1.5 kg, in dry sand 0.5 kg, and hold.
+A thin, light, straight stick (a few grams), 40 cm, on the dart's back beside the leg, two strips of tape. Its end is level with the tail, so 24 cm stand out over the nose. Tape it on after the drilling. A peg in the ground 3 cm beside its tip. Pull slowly to 1.5 kg, in dry sand 0.5 kg, and hold.
 
 | Tip moves sideways (simulated) | Smallest | Middle | Largest |
 |---|---|---|---|

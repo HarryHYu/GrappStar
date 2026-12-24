@@ -93,4 +93,4 @@ The page has a test: the cart drives itself with the sticks of morning 1, smooth
 
 ## Files
 
-`rib_ring.py` draws, `plate.py` makes and slices the print files, `check.py` does the sums ([check.txt](check.txt)), `draw.py` the pictures. `stl/`: one piece of each size. `no_printer.py`: cord, ties, matches. This ring replaces the glued one in the folder above (`ribs_ring_95mm_PLA.stl`).
+`rib_ring.py` draws, `plate.py` makes and slices the print files, `check.py` does the sums ([check.txt](check.txt)), `draw.py` the pictures, `make_page.py` the page. `stl/`: one piece of each size. `no_printer.py`: cord, ties, matches. This ring replaces the glued one in the folder above (`ribs_ring_95mm_PLA.stl`).

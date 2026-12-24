@@ -36,7 +36,7 @@
 - **Mostly yes at 150 g:** the drills can get in. **A yes counts only if the right way got 1 cm deeper than the wrong way.** Else your hand pushed it in, not the thread. (Dry sand: both go in.)
 - **Bed, yes only at 300 g:** a gamble. **Only at 1 kg:** the push is missing. **No even at 1 kg:** this tip does not work in this soil.
 
-**Careful:** glasses on, garden glove on the other hand, the point is sharp, keep the other hand out of its way. 6 to 10 in the morning or after 4, hat, water. Never push harder than 1 kg. Not where cables or pipes lie. Stone hit? Do that try again. *We expect: calculated. One garden is mostly all yes or all no. Sign `expect/EXPECT.pdf` first.*
+**Careful:** glasses on, garden glove on the other hand, the point is sharp, keep the other hand out of its way. 6 to 10 in the morning or after 4, hat, water. Never push harder than 1 kg. Not where cables or pipes lie. Stone hit? Do that try again. *We expect: calculated. One garden is mostly all yes or all no. Sign `EXPECT.pdf` first.*
 
 <div class="pb"></div>
 
@@ -46,7 +46,7 @@
 
 ![The guide upright and leaning](guide/guide.png)
 
-**Print** `guide/DRILL_GUIDE_PLA.3mf`: plain PLA, 0.28 mm layers, 100 % full, brim 5 mm, no supports, about 1.5 hours, 40 g. Two parts, already lying the right way round.
+**Print** `05_drill_guide.3mf` from the print folder: plain PLA, 0.28 mm layers, 100 % full, brim 8 mm, no supports, about 1.5 hours, 40 g. Two parts, already lying the right way round.
 
 **You also need:** the drill with **two** small dents (it turns right), a half litre bottle with its cap, two M3 x 8 screws, one brass insert, a new pencil, a kitchen scale.
 

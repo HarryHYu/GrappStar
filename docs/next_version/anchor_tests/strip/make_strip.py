@@ -8,12 +8,12 @@ plt.rcParams.update({"font.family": "Liberation Sans", "pdf.fonttype": 42})
 K, D, M, L, W = "#111111", "#4a4a4a", "#8c8c8c", "#dcdcdc", "white"; W0, H0 = 100., 74.
 TITLE = "The first round in 12 pictures"
 TOP = ("**First one practice pull:** thick stick, twig P, slip P. It does not count. Film it with the piece in the picture, then play it: can you read the number, the ruler and the slip? "
-       "**Then round 1, three pulls.** The die gives the order: 1 = thick, long, middle; 2 = thick, middle, long; 3 = long, thick, middle; 4 = long, middle, thick; 5 = middle, thick, long; 6 = middle, long, thick. "
+       "**Then round 1, three pulls.** The order is printed on the form. Round 1: thick, long, middle. "
        "For each piece do picture 5 **or** 6, then 7 to 11, at a new twig, with a new slip: 1, 2, 3.")
 END = ("**Stone, broke, slipped, a jerk, scale off?** The whole round again, new twigs, new slips. Never split a round. **Stop the day:** rain, thunder, somebody hurt, dizzy or too tired, strangers or children near. **No adult, no pull.** More: the sheet Garden day step by step. Planned, nobody has done it yet.")
 CAP = ["**Some days before.** An adult looks up pipes and cables (byda.com.au), then shows the spot.",
        "**Two evenings before.** Dry 8 cm down? Water it: 30 litres a square metre, 17 cans or a hose.",
-       "**30 short twigs, flat, 40 cm apart.** Take one away: the piece goes in right there. Begin in the far row. Walk round the field.",
+       "**32 short twigs, flat, 40 cm apart.** Take one away: the piece goes in right there. Begin in the far row. Walk round the field.",
        "**Glasses on, everybody.** Closed shoes. Student: gloves, soil hands. Adult: clean hands, for phones, slips, pen.",
        "**Only the sticks:** push in, then tap on soft wood **down to the upper ring.** Nobody else near. **A clack?** Stop, look: crack or white line at the hole = broke.",
        "**Only the screw, never hammer it:** press a little, turn clockwise, never back, until a pencil just fits under the head.",
@@ -49,12 +49,12 @@ def p2(a):
     for i, x in enumerate((67, 71, 75, 79, 84)): line(a, [x, x + 3 + i * .6], [55 - i, 22 + 2 * (i % 2)], 1, D, ls=(0, (3, 2.4)))
     say(a, 32, 51, "9 x 10 l", 9, b=True, c=W); arrow(a, (4, 7), (96, 7), 1, s=8, st="<|-|>"); say(a, 50, 11.5, "3 m", b=True)
 def p3(a):
-    X, Y = [14 + 11 * i for i in range(6)], [26 + 10 * j for j in range(5)]; box(a, 7, 20, 69, 53, L, "none", 0, 0)
+    X, Y = [12 + 8.4 * i for i in range(8)], [32 + 11 * j for j in range(4)]; box(a, 7, 20, 69, 53, L, "none", 0, 0)
     for x in X:
         pass
     for x in X:
         for y in Y: line(a, [x - 2.4, x + 2.4], [y - .7, y + .7], 2.4, D)
-    for j in range(3): a.add_patch(Circle((X[j], Y[4]), 3.6, fc="none", ec=K, lw=1.6, zorder=5))
+    for j in range(3): a.add_patch(Circle((X[j], Y[3]), 3.6, fc="none", ec=K, lw=1.6, zorder=5))
     arrow(a, (X[2], 31.5), (X[3], 31.5), 1, s=6, st="<|-|>"); say(a, X[2] + 5.5, 35.8 - 1, "40", 7, b=True, bbox=dict(fc=L, ec="none", pad=.2)); arrow(a, (79.5, 26), (79.5, 36), 1, s=6, st="<|-|>"); say(a, 82, 31, "40 cm", ha="left", b=True)
     say(a, 80, 66, "far row,\nround 1", ha="left"); box(a, X[2] - 3.5, 1.5, 7, 16, W, K, .9, 4); box(a, X[2] - 2, 11, 4, 5, D, K, .7, 5); line(a, [X[2], X[2]], [16, 63], 1, K, 4); say(a, X[2] - 5, 9, "board", ha="right"); say(a, X[2] - 5, 3.8, "near side", 7, ha="right"); a.add_patch(Ellipse((48, 9), 7, 13, fc=M, ec=K, lw=.9, zorder=5)); a.add_patch(Circle((48, 9), 2.8, fc=W, ec=K, lw=.9, zorder=6)); line(a, [X[2] + 2, 45], [8, 9], 2.4, D, 5); say(a, 54, 12, "you kneel\nbeside it", 7, ha="left"); a.add_patch(Circle((X[5], Y[0]), 3.6, fc=W, ec=K, lw=1.2, zorder=5)); say(a, X[5], Y[0], "P", 8, b=True)
     line(a, [74, 97, 97], [6, 6, 56], 1.2, K); arrow(a, (97, 50), (97, 59), 1.2, s=10); say(a, 88, 47, "walk\nround", 7)

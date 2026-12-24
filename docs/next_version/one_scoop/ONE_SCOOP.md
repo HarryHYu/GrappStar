@@ -6,7 +6,7 @@
 
 <img src="img/scoop.png" width="720" alt="The scoop ready to dig, and how it prints">
 
-- **One printed piece, no supports, nothing to buy.** 119 g by the slicer, about 140 g with coins. The rival plough weighs 250 g. The first drawing had 71 g, but its arm could break (section 4), so this one is thicker.
+- **One printed piece, no supports, nothing to buy.** 119 g by the slicer, about 140 g with its small coins, about 260 g with the 120 g on the blade that the sand morning uses ([COINS](../scoop_tips/COINS.md)). The rival plough weighs 250 g. The first drawing had 71 g, but its arm could break (section 4), so this one is thicker.
 - **Dry sand, highest pull between 60 and 120 cm: best guess 55 N, range 30 to 90 N.** Rival, measured: 75 N (58 to 90). For each gram that is only about 1.3 times as much, and the ranges overlap. It is not stronger.
 - **It lands with its nose down in about 70 of 100 simulated drops** from 1 m. The test stops the idea at 5 of 10 or fewer.
 - **The front edge decides the rest.** In dry sand it digs in 78 % as printed (0.5 mm) and 95 % when filed to 0.2 mm. In a dug bed: 0 % as printed, 85 % only with a fresh 0.2 mm edge, and PLA wears.

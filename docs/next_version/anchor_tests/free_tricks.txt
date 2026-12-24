@@ -1,0 +1,36 @@
+1. TWO ONE BEHIND THE OTHER, both 25 mm thick, 8 cm deep. Together against one, before the loss for uneven sharing (x 0.85, guessed)
+    5 cm apart =  2.0 thicknesses: Utah curves 1.04, French pair 1.52, we count 0.88
+   10 cm apart =  4.0 thicknesses: Utah curves 1.58, French pair 1.82, we count 1.34
+   15 cm apart =  6.0 thicknesses: Utah curves 1.90, French pair 1.93, we count 1.61
+   20 cm apart =  8.0 thicknesses: Utah curves 2.00, French pair 2.00, we count 1.70
+   25 cm apart = 10.0 thicknesses: Utah curves 2.00, French pair 2.00, we count 1.70
+   the soil that one piece 8 cm deep lifts in front of it reaches 11 to 22 cm, middle 15 (wedge sum)
+
+2. HOW SURE, in kg. 'planned' = the best guess for one. 90 = the number that is held in 90 of 100 grounds of that kind. 25 cm apart
+   thick stick  dry sand      one: 90 =  0.22, holds the planned  0.46 in  50 of 100 | two: 90 =  0.41, holds it in  83
+   thick stick  damp sand     one: 90 =  1.06, holds the planned  2.15 in  50 of 100 | two: 90 =  1.97, holds it in  85
+   thick stick  dug bed       one: 90 =  1.09, holds the planned  2.06 in  50 of 100 | two: 90 =  2.02, holds it in  89
+   thick stick  settled soil  one: 90 =  3.36, holds the planned  6.21 in  50 of 100 | two: 90 =  6.23, holds it in  90
+   thick stick  firm lawn     one: 90 =  8.97, holds the planned 16.02 in  50 of 100 | two: 90 = 16.64, holds it in  92
+   long screw   dry sand      one: 90 =  0.20, holds the planned  0.46 in  46 of 100 | two: 90 =  0.36, holds it in  74
+   long screw   damp sand     one: 90 =  0.97, holds the planned  2.15 in  44 of 100 | two: 90 =  1.81, holds it in  82
+   long screw   dug bed       one: 90 =  0.97, holds the planned  2.06 in  42 of 100 | two: 90 =  1.83, holds it in  84
+   long screw   settled soil  one: 90 =  3.04, holds the planned  6.21 in  42 of 100 | two: 90 =  5.69, holds it in  85
+   long screw   firm lawn     one: 90 =  8.20, holds the planned 16.02 in  42 of 100 | two: 90 = 15.26, holds it in  87
+
+   a steel tent peg 6 mm thick behind the thick stick adds (its own best guess / the stick's)
+   dry sand 45 %, damp sand 56 %, dug bed 50 %, settled soil 52 %, firm lawn 51 %
+
+3. DEPTH AND CORD, thick stick, hold against the plan (8 cm deep, cord 5 mm up)
+   1 cm not driven home (7 cm deep, cord 15 mm up)     62 to  68 %
+   2 cm not driven home (6 cm deep, cord 25 mm up)     36 to  44 %
+   cord slipped 2 cm up                                75 to  76 %
+   cord right at the ground                           108 to 109 %
+   top 2 cm are loose crumbs that hold nothing         63 to  82 %
+
+4. LEANING, 15 degrees, measured by others: head to the pull 1.13 to 1.52, head away from it 0.70 to 0.95
+   our wedge sum has the same direction, and more: -15 deg 0.53, -5 deg 0.79, 5 deg 1.32, 15 deg 2.66   (+ = head to the pull)
+
+5. CORD STEEPER, 60 instead of 45 degrees up, measured by others: 21 to 81 % lost, middle 38
+
+6. GROUND, thick stick, best guess in kg: dry sand 0.4, damp sand 2.0, dug bed 1.9, settled soil 5.8, firm lawn 15.5

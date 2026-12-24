@@ -8,7 +8,7 @@
 | Printing | **143 h** (131 with lighter deck and rails) | **about 60 h** (guess 52 to 70) | about 50 h |
 | Mass | 6.0 kg (5.1) | **about 3.2 kg** | about 1.5 kg |
 | Printed parts | 49 | about 32, 13 of them exist | about 28, 9 of them exist |
-| Throw, 3 springs, 252 g dart | 4.8 m | about the same: same springs, same draw | about the same |
+| Throw, 3 springs, 253 g dart | 4.8 m | about the same: same springs, same draw | about the same |
 | Line leaves at | 55 cm | about 15 cm (guess), when the barrel is down | does not tow |
 | Motor for the draw | 2.0 N m | 2.3 to 3.2 N m, that is 38 to 53 % of a **guessed** 6 N m | about 3 N m by hand |
 | Two separate actions | yes | yes: free the drum, then lift the hook. Each alone holds the sled | yes, by hand |

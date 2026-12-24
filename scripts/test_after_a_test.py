@@ -540,3 +540,10 @@ def test_the_state_for_a_new_chat(root, tmp_path):
     assert go(root, give(tmp_path, *I.one("drill", "yes", mark="")))[0] == 0; s = X.state(root, "2027-01-16"); assert "- Nothing" not in s and "The drill by hand" in s and "Plan YES" in s and s.count("(over)") == 3
     t = open(REAL + "/docs/build/NEW_CHAT.md", encoding="utf-8").read(); assert len(t) < 9000 and "- 24 Dec 2026: " in s and "@" not in t and not re.search(r"\bHarry\b", t) and "docs/build/NEW_CHAT.md" in open(REAL + "/CLAUDE.md").read()
     for f in re.findall(r"`((?:docs|scripts)/[^` ]+)`", t): assert os.path.exists(REAL + "/" + f), f
+def test_numbers_that_a_photo_gives_wrong(root, tmp_path):
+    """340 for 34, centimetres for mm: refused. One try or pull far from the others: said, never taken out, and silent when nothing is odd"""
+    H = "part,ground,push_g,lean_deg,way,mm10,mm20,mm40,going,pull_kg,note,wet\n"; L = [("150,45,right", (34, 28, 31)), ("150,45,wrong", (5, 6, 4)), ("1000,45,right", (52, 48, 55)), ("150,20,right", (24, 9, 26))]; T_ = lambda ch={}: H + "".join(f"first,ordinary,{k},,,{ch.get((i, j), x)},{'yes' if x > 20 else 'no'},,,moist\n" for i, (k, v) in enumerate(L) for j, x in enumerate(v))
+    say = lambda t: go(root, "--look", give(tmp_path, "t.csv", t))[1]
+    assert "far from" not in say(T_()) and "340 mm cannot be" in stop(root, "--look", give(tmp_path, "t.csv", T_({(0, 0): 340}))) and "Centimetres?" in stop(root, "--look", give(tmp_path, "t.csv", T_({(2, 0): 5.2}))); s = say(T_({(1, 1): 66})); assert "the WRONG way, ordinary ground, try 2: 66 mm, far from the other 2" in s and "It stays in" in s
+    g = X.EMPTY["garden"].replace("two litres showed: ", "two litres showed: 2.0 kg"); V = iter([6.1, 7.6, 4.7, 1.2, 4.4, 5.8, 4.9, 6.3, 7.9, 5.7, 4.2, 7.1, 7.4, 6.6, 4.8, 4.3, 7.7, 6.0]); f = lambda z: "\n".join(",".join(c[:3] + [str(z(next(V)))] + ["", "out"] + c[6:]) if (c := l.split(","))[0] == "settled soil" else l for l in g.split("\n")); a = say(f(lambda x: x))
+    assert "Round 2, long screw: 1.2 kg, far from the other pulls" in a and "slip 4" in a and "18 pulls are in and count" in a

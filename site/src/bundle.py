@@ -10,8 +10,10 @@ Knows only the import and export lines used here, and stops with an error at any
 import base64, glob, hashlib, os, re, urllib.parse
 
 S = os.path.dirname(os.path.dirname(os.path.realpath(__file__))) + '/'
+X = os.path.dirname(S[:-1]) + '/site_sources/'                        # the 3D scene and its data lie outside of site/: no visitor loads them, only app/ is made of them
+put = lambda name: (X if name.startswith('scene/') else S) + name
 PIECE = 330_000                                                          # bytes of data in one file, before it is text
-SCENE = ['scene/vendor/three.min.js'] + sorted(f[len(S):] for f in glob.glob(S + 'scene/src/*.js')) + ['scene/data/files.js', 'scene/stage.js']
+SCENE = ['scene/vendor/three.min.js'] + sorted(f[len(X):] for f in glob.glob(X + 'scene/src/*.js')) + ['scene/data/files.js', 'scene/stage.js']
 DATA = ['scene.json', 'scene.bin', 'launcher.bin']
 
 LOADER = r'''(() => {
@@ -91,7 +93,7 @@ def more(line):
 
 
 def convert(name, given):
-    src = open(S + name).read()
+    src = open(put(name)).read()
     where = os.path.dirname(name)
     path = lambda p: os.path.normpath(os.path.join(where, p))
     want = []
@@ -134,7 +136,7 @@ def files():
     js = sorted(f[len(S):] for f in glob.glob(S + 'js/*.js'))
     parts, pieces = {}, []
     for f in DATA:
-        b = open(S + 'scene/data/' + f, 'rb').read()
+        b = open(X + 'scene/data/' + f, 'rb').read()
         parts[f] = []
         for o in range(0, len(b), PIECE):
             parts[f].append(len(pieces))
@@ -147,12 +149,12 @@ def files():
             want += [(n, t, x) for t, xs in w for x in xs]
         if head:
             head += f"grappstar.parts = {str(parts).replace(chr(39), chr(34))};\n"
-        made[target] = '// Made by site/src/bundle.py. Change the sources in js/ and scene/ and run site/src/build.py.\n' + head + ''.join(body) + foot
+        made[target] = '// Made by site/src/bundle.py. Change the sources in js/ and site_sources/scene/ and run site/src/build.py.\n' + head + ''.join(body) + foot
     for n, t, x in want:
         assert x in given.get(t, ()), f'{n} wants {x} from {t}'
     for i, p in enumerate(pieces):
         made[f'app/scene-{i:02d}.js'] = f"grappstar.piece({i}, '{p}');\n"
-    made['app/sound.js'] = 'grappstar.sounds = {' + ','.join(f"{n}:'{base64.b64encode(open(f, 'rb').read()).decode()}'" for n, f in [('bang', S + 'media/sound/shot.mp3')] + [(os.path.basename(f)[:-4], f) for f in sorted(glob.glob(S + 'scene/sound/*.mp3'))]) + '};\n'
+    made['app/sound.js'] = 'grappstar.sounds = {' + ','.join(f"{n}:'{base64.b64encode(open(f, 'rb').read()).decode()}'" for n, f in [('bang', S + 'media/sound/shot.mp3')] + [(os.path.basename(f)[:-4], f) for f in sorted(glob.glob(X + 'scene/sound/*.mp3'))]) + '};\n'
     made['css/edges.css'] = '/* Made by site/src/bundle.py from src/edges */\n:root{' + ';'.join(
         f'--edge{i}:url("data:image/svg+xml,{urllib.parse.quote(re.sub(r"\s+", " ", open(f"{S}src/edges/edge{i}.svg").read()).strip(), safe="~()*!. ,:;=/<>@&+$-_")}")' for i in (1, 2, 3)).replace('<', '%3C').replace('>', '%3E') + '}\n'
     return made

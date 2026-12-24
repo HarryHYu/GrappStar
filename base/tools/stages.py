@@ -529,7 +529,7 @@ def stage3():
             "Push the shaft (5) in through the big round opening, six sided end first: through the drum, then turn it so that the collar climbs onto the coarse screw, "
             "then through both walls until the six sided end sticks out on the other side.",
             "Round bearing plate (6) over the thick end of the shaft, its small peg into the hole in the wall, 1 screw M3 x 8 straight into the plastic. Stop when the head touches.",
-            "Hand crank (7) onto the six sided end. Turn it slowly: nothing may scrape.",
+            "Push the hand crank (7), handle outward, onto the six sided end until its tongue clicks: any of the six sides. Off again: pull the round end of the tongue away from the crank. Turn it slowly: nothing may scrape.",
         ]),
         ("h", "Test 1: in and out"),
         ("p", f"Look at the crank from its side. Turn it counter-clockwise: after a seventh of a turn, at most {most:.1f} of a turn when two teeth meet tip on tip, the collar has walked into the drum and the drum turns "
@@ -569,7 +569,7 @@ def _stage3_pictures(P, img):
     col = {k: asm(P).parts[k].color for k in A}
     w_d = n["w_d"]
     Y0 = n["Y0"]
-    crank = prim.place(D.crank_solid(P), tf.mul(tf.T(W.U_D, W.GEAR_HUB_Y0 - 0.5 + 12.5 - Y0, w_d), tf.Rx(90), tf.Rz(-55)))
+    crank = prim.place(D.crank_solid(P), tf.mul(tf.T(W.U_D, W.CRANK_FACE - Y0, w_d), tf.Rx(90), tf.Rz(-60)))
     off = {"winch_frame": (0, 0, 0), "winch_finger_drum": (120, -10, 60), "winch_finger_collar": (120, -10, 60), "winch_collar": (0, -6, 72), "winch_drum": (0, 12, 72),
            "winch_shaft": (0, 175, 0), "winch_bushing": (0, 62, 0)}
     ms = [(k, A[k].translate(o), col[k]) for k, o in off.items()] + [("crank", crank.translate((0, -45, 0)), "#d97a00")]

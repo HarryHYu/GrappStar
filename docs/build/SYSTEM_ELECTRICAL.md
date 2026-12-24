@@ -59,7 +59,7 @@ Why it is laid out this way:
 | S4 | Jetson USB-A | Kiyo X | | its own USB plug | |
 | L1 | ESP32 pins | BTS7960 RPWM, LPWM, R_EN, L_EN, IS, VCC, GND | 26 to 28 AWG | Dupont jumpers | Pins in firmware/base/WIRING.md (GPIO 4, 5, 6, 7, IS on 1) |
 | L4 | ESP32 pins | SW_HOME (GPIO21), SW_SEATED (GPIO41), SW_INDEX (GPIO40) | 26 AWG twisted pair | plug at the ESP32; at the contact the bare end goes once round the screw, under its head | One wire to the pin, the other to GND |
-| L6 | BTS7960 B+ | ESP32 battery pin through the 100 k / 22 k divider | 26 AWG | solder the 100 k resistor right at the B+ screw (in heat shrink), so the long wire only carries the divided voltage; the 22 k goes from the pin to GND at the ESP32 | 12.6 V reads 2.27 V at the pin |
+| L6 | BTS7960 B+ | ESP32 battery pin through the 100 k / 22 k divider | 26 AWG | solder the 100 k resistor right at the B+ screw (in heat shrink), so the long wire only carries the divided voltage; the 22 k sits on the small hole board, from the row of GPIO2 to the row of GND | 12.6 V reads 2.27 V at the pin |
 
 Gauges assume runs under 0.5 m. 14 AWG carries what the motor takes when it is blocked (12 A by the present guess, the 20 A fuse ends it); 18 AWG is fine for the Jetson (about 2.5 A at
 10 V); 22 AWG is fine for the RC832 (about 0.2 A).

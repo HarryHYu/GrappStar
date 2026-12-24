@@ -53,7 +53,7 @@ def three_doors():
             ("The same evening", "Look at your pull numbers. 5 cm deep and under 0.2 kg: it goes in but does not hold. Still YES, but no black dart for this soil.",
              "Write one line: \"It goes in with __ g in __ ground. It does not with __ g in __ ground.\"",
              "Look again: turned the right way (two dents on the thick end: right, one: left)? Point whole? If not: those tries do not count, do them again."),
-            ("Print next", "Spares for the garden, 2.2 h. Then the key test, 50 min.", "Spares for the garden, 2.2 h. Then the four drill ends, 1.9 h, and the key test, 50 min.", "Spares for the garden, 2.2 h. Then the four drill ends, 1.9 h."),
+            ("Print next", "Spares for the garden, 2.9 h. Then the key test, 50 min.", "Spares for the garden, 2.9 h. Then the four drill ends, 1.9 h, and the key test, 50 min.", "Spares for the garden, 2.9 h. Then the four drill ends, 1.9 h."),
             ("Do NOT", "No motor, no battery, no winch, no black parts before both hand-ins.", "The same as YES. And do not call it a yes.", "Print nothing of the launcher, no black parts. Wire nothing."),
             ("What the film says", "\"One drill, turned by hand, went in __ of 10 times.\"<br/>Not: \"The anchor works.\"", "\"It went in here, __ of __ times, and not there, __ of __.\"<br/>Always both.", "\"It did not go in, 0 of __ times. We measured why.\"<br/>Leave out shot C."),
             ("Read now", "Plan YES, sheet 2", "Plan HALF, sheet 3", "Plan NO, sheet 4")]

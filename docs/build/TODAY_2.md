@@ -22,7 +22,7 @@ Each one joins a steel bearing to its gear. Without it the gear does not turn al
 
 ![The nine parts of the first plate](today/first_plate.jpg)
 
-First: `base/print_sets/ready/1_launcher_by_hand_PLA_1a_winch_turning_parts.3mf`, about **4 h 20 and 148 g**. Then `1_launcher_by_hand_PLA_1b_winch_frame_and_crank.3mf`, about **6 h 35 and 218 g**. **Open as project**, change nothing, slice.
+First: `base/print_sets/ready/1_launcher_by_hand_PLA_1a_winch_turning_parts.3mf`, about **4 h 20 and 146 g**. Then `1_launcher_by_hand_PLA_1b_winch_frame_and_crank.3mf`, about **6 h 40 and 219 g**. **Open as project**, change nothing, slice.
 
 PLA. **Stop only when it is more than a quarter off,** then send a photo. (Roll says Bambu PLA Basic? Choose that: up to a third less time.) Is there 100 g more than that on the roll? Print.
 

@@ -10,6 +10,7 @@ HELP = """The warning "digging in" is NOT to be relied on. On real recordings of
 
 python3 -m smart_rover check     what can this machine do?
 python3 -m smart_rover demo      the desk demo: MOVING, STUCK, CANNOT TELL
+python3 -m smart_rover box       the black box: keeps the last 30 seconds of the camera, SPACE saves them
 python3 -m smart_rover rescue    the same, and what it would tell the motors: OFF, then slowly back
 python3 -m smart_rover probe     try the ground: 15 cm asked, how far did it come?
 python3 -m smart_rover watch     a person with one button: when would you set the screw? It writes down the times
@@ -57,7 +58,7 @@ def main(argv):
     if not argv or what in ("help", "-h"):
         say(HELP)
         return 0
-    if what not in ("check", "demo", "rescue", "probe", "watch", "digin") and not what.startswith("-"):
+    if what not in ("check", "demo", "rescue", "probe", "watch", "digin", "box") and not what.startswith("-"):
         say("I don't know the word \"%s\". These work:\n%s" % (what, HELP))
         return 2
     try:
@@ -70,7 +71,9 @@ def main(argv):
             if m:
                 say(m)
                 return 2
-            if what == "digin":
+            if what == "box":
+                from smart_rover.box import main as go
+            elif what == "digin":
                 from smart_rover.digin import main as go
             elif what in ("demo", "rescue", "probe", "watch"):
                 from smart_rover.demo import main as show
@@ -80,7 +83,7 @@ def main(argv):
             else:
                 from smart_rover.desk import main as go
         signal.signal(signal.SIGINT, old if callable(old) else signal.default_int_handler)
-        r = go(argv[1:] if what in ("check", "demo", "rescue", "probe", "watch", "digin") else argv)
+        r = go(argv[1:] if what in ("check", "demo", "rescue", "probe", "watch", "digin", "box") else argv)
         return r if isinstance(r, int) else 0
     except KeyboardInterrupt:
         say("Stopped.")

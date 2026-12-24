@@ -58,7 +58,7 @@ By everything we know today, in this order:
 1. **Good wheels.** By our sums a robot of 3 kilograms on ribbed wheels, 15 centimetres high and 5 wide, needs help in at most about 1 of 100 crossings of dry sand. On narrow, smooth wheels it needs help in about half of them. Ribs do much of it, but it takes many: tests by others show that 6 bring little and 24 a lot.
 2. **Stop early.** By our sums it can be too late after a tenth of a turn of its wheels, or after a few. We tried our camera warning on other people's films: it came in time in 1 of 8 cases at best.
 3. **A person,** wherever a person can walk. 
-4. **Slowly turning wheels and a light pull together.** The pull: a scoop, a small shovel that should dig in. Laid straight by hand, by our sums it then holds in 10 to 100 of 100 (edge, sand). Thrown, by our sums, it holds only about 1 time in 7. When it digs in, it should hold about 30 N. Nobody has tested that yet.
+4. **Slowly turning wheels and a light pull together.** The pull: a scoop, a small shovel that should dig in. Laid straight by hand, by our sums it then holds in 10 to 100 of 100, we plan with 85 (71 to 100 with 120 g of coins taped on the blade). Thrown, by our sums, it holds only about 1 time in 7. When it digs in, it should hold about 30 N. Nobody has tested that yet.
 5. **A small screw, set before the crossing.** The robot turns it into firm ground, drives on, and winds itself back if it gets stuck. By our sums a robot of 3 kilograms gets it only 2 to 4 centimetres deep.
 6. **Not our present machine.** As drawn it would weigh about 6 kilograms, and its line would pull so high up that a small robot would tip over.
 

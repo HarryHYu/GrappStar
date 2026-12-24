@@ -8,9 +8,9 @@ def grow(s, d, dz=.25):
     return m3.Manifold.batch_boolean(out, m3.OpType.Add)
 def cutz(s, a, b): return s ^ m3.Manifold.cube((400, 400, b-a)).translate((-200, -200, a))
 fr, sh, dr, pl, ci, ck = (S[k] for k in ("frame", "shaft", "drum", "plate", "cin", "crank"))
-ck = min((Rz(ck, a) for a in (-5, 5)), key=lambda s: ov(s, grow(cutz(sh, 21, 31), .2, 1.)))      # its flats exactly along the shaft's
+ck = m["D"].crank_solid(m["P"], bent=1.6).rotate((180, 0, 0)).translate((0, 0, float(W.CRANK_FACE)))
 J = {"collar on the coarse screw": (cutz(sh, 99, 113), ci, "turn"), "shaft in the drum": (cutz(sh, 117, 145), dr, ""), "shaft in the round plate": (cutz(sh, 156, 163.5), pl, ""), "shaft in the wall at the crank": (cutz(sh, 49.5, 54.5), fr, ""), "shaft in the middle wall": (cutz(sh, 85.5, 90.8), fr, ""),
-     "round plate's ring in the frame": (cutz(pl, 155.6, 161.4) , fr, ""), "peg of the round plate": (cutz(pl, 158.6, 161.2) - m3.Manifold.cylinder(300, 19.5, 19.5, 96), fr, ""), "crank on the six sides": (cutz(sh, 21, 31), ck, "turn"), "shaft's collar through the round opening": (cutz(sh, 147, 150).translate((0, 0, 10)), fr, "")}
+     "round plate's ring in the frame": (cutz(pl, 155.6, 161.4) , fr, ""), "peg of the round plate": (cutz(pl, 158.6, 161.2) - m3.Manifold.cylinder(300, 19.5, 19.5, 96), fr, ""), "crank on the six sides": (cutz(sh, 20.8, 26.4), ck, "turn"), "shaft's collar through the round opening": (cutz(sh, 147, 150).translate((0, 0, 10)), fr, "")}
 sh_ = [(0, 0)]+[(r*math.cos(t), r*math.sin(t)) for r in (.05, .1, .2) for t in np.arange(0, 6.2, .785)]
 def job(k):
     inn, out, t = J[k]

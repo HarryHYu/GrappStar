@@ -29,7 +29,7 @@ Every kind of piece was sliced in six positions ([turned.json](turned.json), ver
 |---|---|---|
 | holder of the leg motor | 0.02 g of support, 25 min | lying on its right end: **no support, 18 min** |
 
-It is not urgent: the pad is tiny. The layers would then run another way through the holder, so its strength and the fit of the motor have to be looked at first. That is for whoever draws the dart. No print file was changed.
+It is not urgent: the pad is tiny. Checked since: the holder stays strong enough, but the motor's round pocket would hang over while printing. So it stays upright for now: [HOLDER_TURNED](../../../../kedge/round11/HOLDER_TURNED.md). No print file was changed.
 
 The better answer for the body is in the drawing: short tabs that end in a slope need no sheet under them.
 

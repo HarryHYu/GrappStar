@@ -82,7 +82,7 @@ Cart wheel, 3 kg, dry sand. CALCULATED with the same rule (`no_printer.py`). The
 | Printed ring | 5 mm | 5 (5 to 26) | 100 % | 25 / 24 | |
 
 - **Cord first.** It is the only one that may give half. It needs a wheel with holes or spokes.
-- **Never only a few:** measured by others, 6 low ribs slipped more than none (`RIBS.md`).
+- **Never only a few:** measured by others, 6 low ribs brought little, 24 a lot (`RIBS.md`).
 - Cord wound *along* the rim, like on a reel, gives no ribs. Sticks tied across are higher, but we see no way to hold 24 of them in 20 minutes.
 
 ## Try it with our cart

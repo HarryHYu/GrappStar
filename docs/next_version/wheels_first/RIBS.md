@@ -5,7 +5,7 @@
 ## The answer
 
 - **A printed ring with 24 ribs is the cheapest thing we know that could keep a small rover from getting stuck in dry sand.** On paper the narrow cart wheel goes from 53 to about 8 of 100 crossings with help. How sure? 8 is the middle, the range is **8 to 46**. A wider ring, 3 cm, comes to about 2 (1 to 6).
-- **Few ribs can be worse than none.** MEASURED: at 8 degrees a wheel with 6 low ribs slipped 42 %, the smooth one 22 %, the one with 24 ribs 11 %.
+- **A few ribs bring little, 24 bring a lot.** MEASURED at 12 degrees: a smooth wheel slipped 84 %, with 6 low ribs 75 %, with 12 59 %, with 24 34 %. (Corrected on 24 December: this line said "few ribs can be worse than none", from the points at 8 degrees. There the six rib runs scatter from 16 to 49 %, too wide to say that.)
 - **Yes, this makes our own anchor even less needed.**
 
 ## What to print

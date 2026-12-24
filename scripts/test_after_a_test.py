@@ -41,6 +41,12 @@ def test_as_if_real(root, tmp_path, t, k):
     assert ("Your plan now: docs/report/after_the_drill_test/PLAN_" + WANT[t, k][5:] in text) == (t == "drill"); assert os.path.exists(root + "/docs/report/predictions/RESULT.md") and "Traceback" not in text and "did not run" not in text; mid = own(root)
     c, again = go(root, f); assert c == 0 and "I HAVE THESE NUMBERS ALREADY" in again and own(root) == mid
     c, u = go(root, "--undo"); assert c == 0 and "Taken back" in u and own(root) == before; assert "nothing to take back" in stop(root, "--undo")
+def test_garden_names_the_two_commands_for_is_my_number_normal(root, tmp_path):
+    """named, not run: only after real garden pulls, and both programs exist and read the very table that is kept"""
+    page = REAL + "/docs/report/is_it_normal/"; before = tree(page); c, t = go(root, give(tmp_path, *I.one("drill", "yes", mark=""))); assert c == 0 and "is_it_normal" not in t
+    f = give(tmp_path, *I.one("garden", "yes", mark="")); c, t = go(root, f); assert c == 0 and all(q in t.splitlines() for q in ("    " + n for n in X.NORMAL)); assert all(os.path.exists(os.path.join(REAL, n.split()[1])) for n in X.NORMAL)
+    sys.path.insert(0, page); import picture; own_, fake = picture.mine(root + "/docs/report/predictions/my_pulls.csv"); assert len(own_) == 3 and not fake and picture.PRED.endswith("docs/report/predictions/")
+    c, t = go(root, "--undo"); assert c == 0 and "draw it once more" in t; c, t = go(root, "--undo"); assert c == 0 and "draw it once more" not in t; assert "is_it_normal" not in X.run([give(tmp_path, *I.one("garden", "yes"))], root) and tree(page) == before
 def test_a_whole_month(root, tmp_path):
     before, states = own(root), []
     for t in I.TESTS:

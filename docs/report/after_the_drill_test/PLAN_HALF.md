@@ -29,7 +29,7 @@
 
 | Print next | Do NOT print |
 |---|---|
-| **four drill ends:** `DRILL_ENDS_1_with_knob_PLA.3mf`, 1.9 h, 58 g | **the strong black dart parts:** they have today's drill |
+| **four drill ends:** `DRILL_ENDS_1_with_knob_PLA.3mf`, 1.9 h, 58 g (in the zip: `12_four_drill_ends`) | **the strong black dart parts:** they have today's drill |
 | the key test (50 minutes): it is in the film, shot C | **launcher plates, also the winch, before both hand-ins:** the next anchor may need another launcher |
 | after both hand-ins, only with dry sand in reach and only if the small sharp scoop (42 min) bit in 8 of 10 drops (envelope 3, sheet 12): `middle_scoop_sharp_PLA.3mf` (folder scoop_edge), 4.4 h, 118 g | a second drill of the old kind |
 

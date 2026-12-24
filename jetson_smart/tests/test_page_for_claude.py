@@ -20,7 +20,7 @@ def test_every_line_can_be_typed():
 def test_the_limits_are_those_of_the_programs():
     assert PRACTICE == "0" and "Key 0, practice" in EVENING and STILL == "5" and "Key 5, do not touch" in EVENING
     assert eye_read.NEED["1"] == 5 and "Five pushes" in EVENING and eye_read.NEED["5"] == 2 and "Twice." in EVENING
-    assert slip.TURNS * 4 == 32 and "click 32" in EVENING and 14 <= 4 * slip_read.EARLY <= 15 and slip_read.NEED == 3 and "Three runs" in EVENING
+    assert slip.TURNS * 4 == 32 and "click 32" in EVENING and 14 <= 4 * slip_read.EARLY <= 15 and slip_read.NEED == 3 and "Three runs" in EVENING and "Every fourth click is higher" in EVENING
 
 
 def test_steps_and_no_forbidden_things():

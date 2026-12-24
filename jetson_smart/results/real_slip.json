@@ -962,5 +962,293 @@
    "its speed / true speed": 0.9,
    "warned, seconds before the stop": {}
   }
+ ],
+ "real pictures, as it was": [
+  {
+   "drive": "blue_2025-03-10-16-59",
+   "part": "untouched",
+   "pictures": 34,
+   "motion seen": 24,
+   "speed right": 18,
+   "moving": 26,
+   "far too slow": 7,
+   "warned, seconds before the stop": {}
+  },
+  {
+   "drive": "magenta_2024-11-28-12-31",
+   "part": "untouched",
+   "pictures": 60,
+   "motion seen": 24,
+   "speed right": 8,
+   "moving": 48,
+   "far too slow": 9,
+   "warned, seconds before the stop": {}
+  },
+  {
+   "drive": "magenta_2025-01-10-11-05",
+   "part": "untouched",
+   "pictures": 57,
+   "motion seen": 33,
+   "speed right": 22,
+   "moving": 43,
+   "far too slow": 8,
+   "warned, seconds before the stop": {}
+  },
+  {
+   "drive": "magenta_2025-01-10-11-05",
+   "part": "untouched",
+   "pictures": 57,
+   "motion seen": 48,
+   "speed right": 43,
+   "moving": 46,
+   "far too slow": 2,
+   "warned, seconds before the stop": {}
+  },
+  {
+   "drive": "magenta_2025-01-30-15-03",
+   "part": "chosen on",
+   "pictures": 56,
+   "motion seen": 45,
+   "speed right": 13,
+   "moving": 40,
+   "far too slow": 26,
+   "warned, seconds before the stop": {}
+  },
+  {
+   "drive": "magenta_2025-01-30-15-03",
+   "part": "chosen on",
+   "pictures": 59,
+   "motion seen": 39,
+   "speed right": 27,
+   "moving": 28,
+   "far too slow": 8,
+   "warned, seconds before the stop": {}
+  },
+  {
+   "drive": "magenta_2025-03-14-10-27",
+   "part": "chosen on",
+   "pictures": 60,
+   "motion seen": 32,
+   "speed right": 9,
+   "moving": 43,
+   "far too slow": 23,
+   "warned, seconds before the stop": {}
+  },
+  {
+   "drive": "magenta_2025-10-14-14-15",
+   "part": "untouched",
+   "pictures": 34,
+   "motion seen": 1,
+   "speed right": 1,
+   "moving": 22,
+   "far too slow": 0,
+   "warned, seconds before the stop": {}
+  },
+  {
+   "drive": "magenta_2025-11-03-20-32",
+   "part": "untouched",
+   "pictures": 29,
+   "motion seen": 16,
+   "speed right": 13,
+   "moving": 16,
+   "far too slow": 0,
+   "warned, seconds before the stop": {}
+  },
+  {
+   "drive": "orange_2025-03-14-09-07",
+   "part": "untouched",
+   "pictures": 60,
+   "motion seen": 59,
+   "speed right": 59,
+   "moving": 23,
+   "far too slow": 0,
+   "warned, seconds before the stop": {
+    "wheel speed known": 2.3,
+    "only the order known": -1.3
+   }
+  },
+  {
+   "drive": "yellow_2024-11-28-09-44",
+   "part": "untouched",
+   "pictures": 60,
+   "motion seen": 43,
+   "speed right": 24,
+   "moving": 48,
+   "far too slow": 7,
+   "warned, seconds before the stop": {}
+  },
+  {
+   "sum of": "chosen on",
+   "pictures": 175,
+   "motion seen": 116,
+   "speed right": 49,
+   "moving": 111,
+   "far too slow": 57,
+   "in time": {
+    "wheel speed known": 0,
+    "only the order known": 0
+   },
+   "dig-ins": 3
+  },
+  {
+   "sum of": "untouched",
+   "pictures": 391,
+   "motion seen": 248,
+   "speed right": 188,
+   "moving": 272,
+   "far too slow": 33,
+   "in time": {
+    "wheel speed known": 1.0,
+    "only the order known": 0.0
+   },
+   "dig-ins": 8
+  }
+ ],
+ "real pictures, ground only in the lowest third": [
+  {
+   "drive": "blue_2025-03-10-16-59",
+   "part": "untouched",
+   "pictures": 34,
+   "motion seen": 16,
+   "speed right": 16,
+   "moving": 26,
+   "far too slow": 0,
+   "warned, seconds before the stop": {}
+  },
+  {
+   "drive": "magenta_2024-11-28-12-31",
+   "part": "untouched",
+   "pictures": 60,
+   "motion seen": 11,
+   "speed right": 9,
+   "moving": 48,
+   "far too slow": 0,
+   "warned, seconds before the stop": {}
+  },
+  {
+   "drive": "magenta_2025-01-10-11-05",
+   "part": "untouched",
+   "pictures": 57,
+   "motion seen": 28,
+   "speed right": 27,
+   "moving": 43,
+   "far too slow": 1,
+   "warned, seconds before the stop": {
+    "wheel speed known": -0.7,
+    "only the order known": -1.1
+   }
+  },
+  {
+   "drive": "magenta_2025-01-10-11-05",
+   "part": "untouched",
+   "pictures": 57,
+   "motion seen": 42,
+   "speed right": 42,
+   "moving": 46,
+   "far too slow": 0,
+   "warned, seconds before the stop": {}
+  },
+  {
+   "drive": "magenta_2025-01-30-15-03",
+   "part": "chosen on",
+   "pictures": 56,
+   "motion seen": 33,
+   "speed right": 30,
+   "moving": 40,
+   "far too slow": 2,
+   "warned, seconds before the stop": {
+    "wheel speed known": 1.0,
+    "only the order known": 1.0
+   }
+  },
+  {
+   "drive": "magenta_2025-01-30-15-03",
+   "part": "chosen on",
+   "pictures": 59,
+   "motion seen": 29,
+   "speed right": 27,
+   "moving": 28,
+   "far too slow": 0,
+   "warned, seconds before the stop": {}
+  },
+  {
+   "drive": "magenta_2025-03-14-10-27",
+   "part": "chosen on",
+   "pictures": 60,
+   "motion seen": 45,
+   "speed right": 33,
+   "moving": 43,
+   "far too slow": 12,
+   "warned, seconds before the stop": {}
+  },
+  {
+   "drive": "magenta_2025-10-14-14-15",
+   "part": "untouched",
+   "pictures": 34,
+   "motion seen": 4,
+   "speed right": 3,
+   "moving": 22,
+   "far too slow": 0,
+   "warned, seconds before the stop": {}
+  },
+  {
+   "drive": "magenta_2025-11-03-20-32",
+   "part": "untouched",
+   "pictures": 29,
+   "motion seen": 16,
+   "speed right": 13,
+   "moving": 16,
+   "far too slow": 0,
+   "warned, seconds before the stop": {}
+  },
+  {
+   "drive": "orange_2025-03-14-09-07",
+   "part": "untouched",
+   "pictures": 60,
+   "motion seen": 59,
+   "speed right": 59,
+   "moving": 23,
+   "far too slow": 0,
+   "warned, seconds before the stop": {
+    "wheel speed known": 2.1,
+    "only the order known": -1.7
+   }
+  },
+  {
+   "drive": "yellow_2024-11-28-09-44",
+   "part": "untouched",
+   "pictures": 60,
+   "motion seen": 18,
+   "speed right": 15,
+   "moving": 48,
+   "far too slow": 1,
+   "warned, seconds before the stop": {}
+  },
+  {
+   "sum of": "chosen on",
+   "pictures": 175,
+   "motion seen": 107,
+   "speed right": 90,
+   "moving": 111,
+   "far too slow": 14,
+   "in time": {
+    "wheel speed known": 1.0,
+    "only the order known": 1.0
+   },
+   "dig-ins": 3
+  },
+  {
+   "sum of": "untouched",
+   "pictures": 391,
+   "motion seen": 194,
+   "speed right": 184,
+   "moving": 272,
+   "far too slow": 2,
+   "in time": {
+    "wheel speed known": 1.0,
+    "only the order known": 0.0
+   },
+   "dig-ins": 8
+  }
  ]
 }

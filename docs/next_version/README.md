@@ -69,6 +69,7 @@ States: *idea* = text and sums. *Drawn* = the shape exists. *Printable* = a prin
 | Will the pull with turned wheels give the right answer? | [TURNED_DECIDES](which_ground/TURNED_DECIDES.md) | played 20,000 times, guesses | half way for the helper's push, decided |
 | Smaller scoops, scoops that may land? | [SMALLEST](one_scoop/SMALLEST.md), [NOSE](one_scoop/NOSE.md) | printable | nothing yet |
 | Does the scoop dig in, grain by grain? | [SCOOP_GRAINS](scoop_grains/SCOOP_GRAINS.md) | sum failed its check, stopped before our scoop | nothing: the pull on sand morning 2 decides |
+| Was the grain sum wrong because of our own program? | [SECOND_PROGRAM](scoop_grains/SECOND_PROGRAM.md) | no: a second program misses by the same 46 %. Round balls with one friction number are the reason | nothing |
 | My small rover may get stuck. What should I do? | [DECIDE](which_way/DECIDE.md), one page with seven questions: [PDF](which_way/DECIDE.pdf) | ready, calculated and guessed | read it once. It says which test would change which answer |
 | How is the scoop used without any launcher? | [USE_THE_SCOOP](use_the_scoop/USE_THE_SCOOP.md), one page and a form | ready, calculated | nothing yet. Read it after the second sand morning |
 | Does a second, blind program agree on the scoop? | [SCOOP_IN_WORDS](scoop_checked/SCOOP_IN_WORDS.md), result in its [README](scoop_checked/README.md) | sums | nothing. Answer: about 30 N when it digs in, but it may only slide on top |

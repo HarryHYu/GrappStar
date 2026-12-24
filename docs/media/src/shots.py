@@ -334,4 +334,5 @@ def main():
 
 
 import shot_mornings; shot_mornings.register(globals())                     # two_mornings and two_mornings_tall
+import shot_winchbench; shot_winchbench.register(globals())                 # winch_bench
 if __name__ == "__main__": main()

@@ -1,0 +1,24 @@
+holds, of 100: loosened / skin, kind count / skin, strict count, with edge 0.32 mm | the same with edge 0.40 mm | middle pull in loosened sand against 'as it should be, no coins'
+   as it should be                               99 /  98 / 100 | 100 /  99 / 100 | 0.94
+   one heap 1 cm further out                     99 /  98 / 100 |  87 /  99 /  88 | 0.93
+   one heap 1 cm forward                        100 /  99 / 100 | 100 /  99 / 100 | 0.95
+   both heaps 1 cm forward                      100 /  99 / 100 | 100 /  99 / 100 | 0.96
+   one stack (18 g) lost after 5 cm              99 /  97 / 100 | 100 /  99 / 100 | 0.93
+   one stack lost before the pull                95 /  98 /  99 |  68 /  99 /  48 | 0.85
+   one whole heap lost after 5 cm                77 /  97 /  63 |  51 /  99 /  18 | 0.69
+   tape gone, all coins lost after 5 cm          99 /  98 /  86 | 100 /  99 /  11 | 0.91
+   tape gone, all coins lost after 20 cm         98 /  96 / 100 | 100 /  98 / 100 | 0.89
+   cord 5 degrees sideways                       99 /  97 /  98 |  97 /  99 /  53 | 0.91
+   cord 10 degrees sideways                      99 /  96 /  53 |  50 /  99 /  27 | 0.84
+   cord 20 degrees sideways                      99 /  96 /  39 |  68 /  97 /  14 | 0.86
+   cord 5 degrees up                             88 /  84 / 100 |  92 /  89 / 100 | 0.78
+   cord 10 degrees up                            69 /  68 /  97 |  72 /  69 /  99 | 0.63
+   cord 15 degrees up                            46 /  45 /  75 |  49 /  47 /  80 | 0.47
+   cord 10 deg to the other side                 99 /  97 /  57 |  57 /  99 /  34 | 0.86
+   ripples 2 cm high, 15 cm long, across        100 /  96 /  99 |  98 /  98 /  95 | 0.93
+   ripples 2 cm high, 30 cm long, across        100 /  97 / 100 | 100 / 100 / 100 | 0.97
+   ripples 1 cm high, 8 cm long, across         100 /  99 / 100 | 100 /  99 /  93 | 0.97
+   NO COINS, as it should be                    100 /  99 /  85 |  92 /  99 /  10 | 1.00
+   NO COINS, cord 10 degrees sideways           100 /  99 /  85 |  89 /  99 /  11 | 0.99
+   NO COINS, cord 15 degrees up                  53 /  52 /  73 |  46 /  52 /   0 | 0.53
+   NO COINS, ripples 2 cm high, 15 cm long       99 /  99 /  71 |  71 / 100 /   5 | 0.90

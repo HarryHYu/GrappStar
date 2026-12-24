@@ -1,0 +1,883 @@
+{
+ "GARDEN_PULL_TEST_plate_PLA.3mf": {
+  "settings_from": "file",
+  "h": 5.12,
+  "g": 185.0,
+  "outside": "false",
+  "warnings": [],
+  "longest_bridge": {
+   "wide_screw": 8.2,
+   "long_screw": 8.2,
+   "thick_stick": 8.2,
+   "dart_drill": 6.9,
+   "thin_stick": 6.1,
+   "plate": 12.1,
+   "flat_plough": 9.6,
+   "folded_plough": 4.4
+  },
+  "overhang_wall_mm": {},
+  "support": false,
+  "brim": true,
+  "printed_box": [
+   54.0,
+   16.2,
+   188.4,
+   188.0
+  ]
+ },
+ "LONG_SCREW_TEST_plate_PLA.3mf": {
+  "settings_from": "file",
+  "h": 2.21,
+  "g": 36.3,
+  "outside": "false",
+  "warnings": [],
+  "longest_bridge": {
+   "long_screw_left": 6.4,
+   "long_screw_right": 6.9
+  },
+  "overhang_wall_mm": {},
+  "support": false,
+  "brim": true,
+  "printed_box": [
+   86.2,
+   109.2,
+   169.8,
+   146.8
+  ]
+ },
+ "set_before_1_by_hand_PLA.3mf": {
+  "settings_from": "file",
+  "h": 1.22,
+  "g": 33.3,
+  "outside": "false",
+  "warnings": [],
+  "longest_bridge": {
+   "handle": 4.9
+  },
+  "overhang_wall_mm": {},
+  "support": false,
+  "brim": true,
+  "printed_box": [
+   60.2,
+   61.8,
+   190.7,
+   195.9
+  ]
+ },
+ "set_before_1b_long_point_PLA.3mf": {
+  "settings_from": "file",
+  "h": 0.77,
+  "g": 15.2,
+  "outside": "false",
+  "warnings": [],
+  "longest_bridge": {},
+  "overhang_wall_mm": {},
+  "support": false,
+  "brim": true,
+  "printed_box": [
+   96.6,
+   61.8,
+   147.4,
+   195.9
+  ]
+ },
+ "set_before_2_slide_PLA.3mf": {
+  "settings_from": "file",
+  "h": 3.01,
+  "g": 100.8,
+  "outside": "false",
+  "warnings": [],
+  "longest_bridge": {
+   "rail_2": 4.9,
+   "rail_1": 4.9,
+   "coupler": 10.6
+  },
+  "overhang_wall_mm": {},
+  "support": false,
+  "brim": true,
+  "printed_box": [
+   9.6,
+   12.2,
+   244.4,
+   183.6
+  ]
+ },
+ "quick_scoop_PLA.3mf": {
+  "settings_from": "file",
+  "h": 1.35,
+  "g": 27.0,
+  "outside": "false",
+  "warnings": [],
+  "longest_bridge": {
+   "quick_scoop": 4.6
+  },
+  "overhang_wall_mm": {},
+  "support": false,
+  "brim": true,
+  "printed_box": [
+   92.2,
+   77.6,
+   163.8,
+   178.4
+  ]
+ },
+ "middle_scoop_PLA.3mf": {
+  "settings_from": "file",
+  "h": 4.42,
+  "g": 119.1,
+  "outside": "false",
+  "warnings": [],
+  "longest_bridge": {
+   "middle_scoop": 5.4
+  },
+  "overhang_wall_mm": {},
+  "support": false,
+  "brim": true,
+  "printed_box": [
+   66.4,
+   46.1,
+   189.5,
+   209.9
+  ]
+ },
+ "DRILL_ENDS_1_with_knob_PLA.3mf": {
+  "settings_from": "file",
+  "h": 1.87,
+  "g": 55.6,
+  "outside": "false",
+  "warnings": [],
+  "longest_bridge": {
+   "lips_knob": 6.0,
+   "wire_knob": 7.9,
+   "thin_knob": 8.1,
+   "today_knob": 8.1
+  },
+  "overhang_wall_mm": {},
+  "support": false,
+  "brim": true,
+  "printed_box": [
+   73.5,
+   83.5,
+   156.5,
+   185.5
+  ]
+ },
+ "DRILL_ENDS_2_real_hub_PLA.3mf": {
+  "settings_from": "file",
+  "h": 1.33,
+  "g": 28.1,
+  "outside": "false",
+  "warnings": [],
+  "longest_bridge": {
+   "lips_hub": 1.5,
+   "wire_hub": 1.5,
+   "thin_hub": 0.9,
+   "today_hub": 3.1
+  },
+  "overhang_wall_mm": {},
+  "support": false,
+  "brim": true,
+  "printed_box": [
+   76.5,
+   86.5,
+   153.5,
+   185.5
+  ]
+ },
+ "FIRST_BLACK_PIECE_PPACF_with_brim.3mf": {
+  "settings_from": "file",
+  "h": 0.73,
+  "g": 10.0,
+  "outside": "false",
+  "warnings": [],
+  "longest_bridge": {},
+  "overhang_wall_mm": {},
+  "support": false,
+  "brim": true,
+  "printed_box": [
+   106.5,
+   106.5,
+   149.5,
+   149.5
+  ]
+ },
+ "measuring_card.3mf": {
+  "settings_from": "sheet",
+  "used": [
+   "PLA",
+   0.2,
+   4,
+   100,
+   0
+  ],
+  "h": 0.93,
+  "g": 23.0,
+  "outside": "false",
+  "warnings": [],
+  "longest_bridge": {},
+  "overhang_wall_mm": {},
+  "support": false,
+  "brim": false,
+  "printed_box": [
+   13.7,
+   28.7,
+   242.3,
+   227.3
+  ]
+ },
+ "pack_v37 3_dart_soft_parts_TPU.3mf": {
+  "settings_from": "sheet",
+  "used": [
+   "TPU",
+   0.2,
+   4,
+   100,
+   0
+  ],
+  "h": 0.67,
+  "g": 7.0,
+  "outside": "false",
+  "warnings": [],
+  "longest_bridge": {},
+  "overhang_wall_mm": {},
+  "support": false,
+  "brim": false,
+  "printed_box": [
+   0.2,
+   0.2,
+   94.2,
+   41.2
+  ]
+ },
+ "3_dart_soft_parts_TPU.3mf": {
+  "settings_from": "file",
+  "h": 0.67,
+  "g": 7.0,
+  "outside": "false",
+  "warnings": [],
+  "longest_bridge": {},
+  "overhang_wall_mm": {},
+  "support": false,
+  "brim": false,
+  "printed_box": [
+   81.2,
+   107.2,
+   175.2,
+   148.2
+  ]
+ },
+ "round11_try_today_hard_pieces_PLA.3mf": {
+  "settings_from": "sheet",
+  "used": [
+   "PLA",
+   0.2,
+   4,
+   100,
+   0
+  ],
+  "h": 0.61,
+  "g": 10.3,
+  "outside": "false",
+  "warnings": [],
+  "longest_bridge": {
+   "tail_cover_3": 4.9
+  },
+  "overhang_wall_mm": {},
+  "support": false,
+  "brim": false,
+  "printed_box": [
+   90.2,
+   100.2,
+   160.3,
+   171.7
+  ]
+ },
+ "round11_try_today_soft_pieces_TPU.3mf": {
+  "settings_from": "sheet",
+  "used": [
+   "TPU",
+   0.2,
+   4,
+   100,
+   3
+  ],
+  "h": 0.43,
+  "g": 3.8,
+  "outside": "false",
+  "warnings": [],
+  "longest_bridge": {
+   "camera_dummy_6": 6.3
+  },
+  "overhang_wall_mm": {},
+  "support": false,
+  "brim": true,
+  "printed_box": [
+   87.4,
+   97.4,
+   158.8,
+   146.8
+  ]
+ },
+ "0_try_the_keys_first_PLA_with_brim.3mf": {
+  "settings_from": "file",
+  "h": 0.78,
+  "g": 19.8,
+  "outside": "false",
+  "warnings": [],
+  "longest_bridge": {
+   "key_try_ring": 12.7
+  },
+  "overhang_wall_mm": {},
+  "support": false,
+  "brim": true,
+  "printed_box": [
+   77.8,
+   78.8,
+   178.2,
+   177.2
+  ]
+ },
+ "1_launcher_by_hand_PLA_1_of_7_with_brim.3mf": {
+  "settings_from": "file",
+  "h": 10.8,
+  "g": 365.5,
+  "outside": "false",
+  "warnings": [],
+  "longest_bridge": {
+   "winch_frame": 22.7,
+   "hand_crank": 5.5,
+   "winch_drum": 6.0,
+   "launch_drive_gear": 12.7,
+   "winch_shaft": 4.7
+  },
+  "overhang_wall_mm": {
+   "winch_frame": 234
+  },
+  "support": false,
+  "brim": true,
+  "printed_box": [
+   9.8,
+   10.0,
+   245.7,
+   245.5
+  ]
+ },
+ "1_launcher_by_hand_PLA_2_of_7.3mf": {
+  "settings_from": "file",
+  "h": 11.54,
+  "g": 551.9,
+  "outside": "false",
+  "warnings": [],
+  "longest_bridge": {
+   "frame_deck_1": 25.9
+  },
+  "overhang_wall_mm": {
+   "frame_deck_1": 384
+  },
+  "support": false,
+  "brim": false,
+  "printed_box": [
+   8.8,
+   14.8,
+   247.2,
+   241.2
+  ]
+ },
+ "1_launcher_by_hand_PLA_3_of_7.3mf": {
+  "settings_from": "file",
+  "h": 5.8,
+  "g": 241.5,
+  "outside": "false",
+  "warnings": [],
+  "longest_bridge": {
+   "launch_side_l": 5.4
+  },
+  "overhang_wall_mm": {},
+  "support": false,
+  "brim": false,
+  "printed_box": [
+   8.0,
+   7.5,
+   248.1,
+   248.5
+  ]
+ },
+ "1_launcher_by_hand_PLA_4_of_7.3mf": {
+  "settings_from": "file",
+  "h": 5.76,
+  "g": 241.8,
+  "outside": "false",
+  "warnings": [],
+  "longest_bridge": {
+   "launch_side_r": 5.4
+  },
+  "overhang_wall_mm": {},
+  "support": false,
+  "brim": false,
+  "printed_box": [
+   7.5,
+   7.9,
+   248.5,
+   248.1
+  ]
+ },
+ "1_launcher_by_hand_PLA_5_of_7_with_brim.3mf": {
+  "settings_from": "file",
+  "h": 14.78,
+  "g": 549.2,
+  "outside": "false",
+  "warnings": [],
+  "longest_bridge": {
+   "launch_carriage_yoke": 6.5,
+   "launch_rail_front": 5.4,
+   "frame_deck_2": 25.9
+  },
+  "overhang_wall_mm": {
+   "frame_deck_2": 221
+  },
+  "support": false,
+  "brim": true,
+  "printed_box": [
+   9.3,
+   9.3,
+   240.3,
+   247.2
+  ]
+ },
+ "1_launcher_by_hand_PLA_6_of_7_with_brim.3mf": {
+  "settings_from": "file",
+  "h": 10.6,
+  "g": 355.5,
+  "outside": "false",
+  "warnings": [
+   "It seems object launch_carriage has floating cantilever. Please re-orient the object or enable support generation."
+  ],
+  "longest_bridge": {
+   "launch_gear_stub": 6.5,
+   "crank_extension": 7.6,
+   "launch_carriage": 15.3,
+   "launch_big_gear": 12.7,
+   "launch_sleeve": 4.9
+  },
+  "overhang_wall_mm": {
+   "launch_carriage": 1803
+  },
+  "support": false,
+  "brim": true,
+  "printed_box": [
+   15.3,
+   23.4,
+   240.2,
+   232.6
+  ]
+ },
+ "1_launcher_by_hand_PLA_7_of_7_with_brim.3mf": {
+  "settings_from": "file",
+  "h": 12.76,
+  "g": 504.8,
+  "outside": "false",
+  "warnings": [],
+  "longest_bridge": {
+   "launch_rail_rear": 22.7,
+   "dummy_dart": 3.7
+  },
+  "overhang_wall_mm": {
+   "launch_rail_rear": 364
+  },
+  "support": false,
+  "brim": true,
+  "printed_box": [
+   46.5,
+   52.0,
+   209.5,
+   204.0
+  ]
+ },
+ "2_launcher_soft_parts_TPU.3mf": {
+  "settings_from": "file",
+  "h": 3.92,
+  "g": 50.8,
+  "outside": "false",
+  "warnings": [],
+  "longest_bridge": {
+   "soft_finger_2": 5.5,
+   "soft_finger_1": 5.5,
+   "bumper_2": 17.3,
+   "bumper_1": 17.3
+  },
+  "overhang_wall_mm": {},
+  "support": false,
+  "brim": false,
+  "printed_box": [
+   85.9,
+   82.2,
+   170.1,
+   173.8
+  ]
+ },
+ "3_launcher_motor_side_PLA_1_of_4_with_brim.3mf": {
+  "settings_from": "file",
+  "h": 7.78,
+  "g": 319.3,
+  "outside": "false",
+  "warnings": [],
+  "longest_bridge": {
+   "motor_plate": 5.5
+  },
+  "overhang_wall_mm": {},
+  "support": false,
+  "brim": true,
+  "printed_box": [
+   6.8,
+   7.3,
+   249.2,
+   248.7
+  ]
+ },
+ "3_launcher_motor_side_PLA_2_of_4_with_brim.3mf": {
+  "settings_from": "file",
+  "h": 7.62,
+  "g": 313.3,
+  "outside": "false",
+  "warnings": [],
+  "longest_bridge": {
+   "lever_3": 6.7,
+   "winch_bracket": 5.8,
+   "motor_shaft": 4.6
+  },
+  "overhang_wall_mm": {},
+  "support": false,
+  "brim": true,
+  "printed_box": [
+   12.9,
+   11.6,
+   243.1,
+   244.4
+  ]
+ },
+ "3_launcher_motor_side_PLA_3_of_4_with_brim.3mf": {
+  "settings_from": "file",
+  "h": 8.57,
+  "g": 313.8,
+  "outside": "false",
+  "warnings": [],
+  "longest_bridge": {
+   "lever_1": 6.8,
+   "lever_2": 6.5,
+   "motor_pinion": 4.7
+  },
+  "overhang_wall_mm": {},
+  "support": false,
+  "brim": true,
+  "printed_box": [
+   27.7,
+   20.9,
+   228.8,
+   235.1
+  ]
+ },
+ "3_launcher_motor_side_PLA_4_of_4_with_brim.3mf": {
+  "settings_from": "file",
+  "h": 9.46,
+  "g": 332.7,
+  "outside": "false",
+  "warnings": [],
+  "longest_bridge": {
+   "frame_ebay": 10.7,
+   "winch_gear": 5.3
+  },
+  "overhang_wall_mm": {
+   "frame_ebay": 556
+  },
+  "support": false,
+  "brim": true,
+  "printed_box": [
+   17.3,
+   16.0,
+   238.2,
+   239.5
+  ]
+ },
+ "4_launcher_after_motor_photos_PLA.3mf": {
+  "settings_from": "file",
+  "h": 5.42,
+  "g": 206.5,
+  "outside": "false",
+  "warnings": [],
+  "longest_bridge": {
+   "motor_cover": 9.4,
+   "test_arm": 5.3
+  },
+  "overhang_wall_mm": {
+   "motor_cover": 253
+  },
+  "support": false,
+  "brim": false,
+  "printed_box": [
+   32.8,
+   34.2,
+   223.1,
+   221.8
+  ]
+ },
+ "5_launcher_strong_parts_PPACF_with_brim.3mf": {
+  "settings_from": "file",
+  "h": 21.79,
+  "g": 458.9,
+  "outside": "false",
+  "warnings": [
+   "It seems object launch_carriage has floating cantilever. Please re-orient the object or enable support generation."
+  ],
+  "longest_bridge": {
+   "launch_gear_stub": 6.2,
+   "launch_carriage_yoke": 6.5,
+   "launch_carriage": 15.3,
+   "motor_pinion": 4.7,
+   "winch_gear": 5.3,
+   "launch_sleeve": 4.9,
+   "motor_shaft": 4.6,
+   "winch_shaft": 4.7
+  },
+  "overhang_wall_mm": {
+   "launch_carriage": 1803
+  },
+  "support": false,
+  "brim": true,
+  "printed_box": [
+   1.8,
+   1.4,
+   250.2,
+   252.5
+  ]
+ },
+ "6_motor_strong_parts_PPACF.3mf": {
+  "settings_from": "file",
+  "h": 5.31,
+  "g": 118.0,
+  "outside": "false",
+  "warnings": [],
+  "longest_bridge": {
+   "motor_cover": 9.4
+  },
+  "overhang_wall_mm": {
+   "motor_cover": 253
+  },
+  "support": false,
+  "brim": false,
+  "printed_box": [
+   71.2,
+   64.8,
+   184.8,
+   191.2
+  ]
+ },
+ "cart_1_deck_PLA.3mf": {
+  "settings_from": "file",
+  "h": 3.62,
+  "g": 136.1,
+  "outside": "false",
+  "warnings": [],
+  "longest_bridge": {
+   "deck": 15.4
+  },
+  "overhang_wall_mm": {
+   "deck": 909
+  },
+  "support": false,
+  "brim": false,
+  "printed_box": [
+   10.2,
+   40.2,
+   241.8,
+   215.8
+  ]
+ },
+ "cart_2_wheels_PLA.3mf": {
+  "settings_from": "file",
+  "h": 4.36,
+  "g": 165.4,
+  "outside": "false",
+  "warnings": [],
+  "longest_bridge": {},
+  "overhang_wall_mm": {},
+  "support": false,
+  "brim": false,
+  "printed_box": [
+   10.2,
+   6.2,
+   248.7,
+   239.8
+  ]
+ },
+ "table_plate_common_PLA.3mf": {
+  "settings_from": "file",
+  "h": 3.21,
+  "g": 79.0,
+  "outside": "false",
+  "warnings": [],
+  "longest_bridge": {
+   "cart_frame": 59.5,
+   "cart_wheel_4": 35.2,
+   "cart_wheel_3": 35.2,
+   "cart_wheel_2": 35.2,
+   "cart_wheel_1": 35.2,
+   "small_scoop": 0.6,
+   "flat_scoop": 1.2,
+   "scoop": 1.5,
+   "plough": 1.6
+  },
+  "overhang_wall_mm": {},
+  "support": false,
+  "brim": true,
+  "printed_box": [
+   37.2,
+   14.2,
+   217.8,
+   237.8
+  ]
+ },
+ "table_test_plate_PLA.3mf": {
+  "settings_from": "file",
+  "h": 1.43,
+  "g": 28.6,
+  "outside": "false",
+  "warnings": [],
+  "longest_bridge": {
+   "small_scoop": 0.6,
+   "flat_scoop": 1.2,
+   "scoop": 1.5,
+   "plough": 1.6
+  },
+  "overhang_wall_mm": {},
+  "support": false,
+  "brim": true,
+  "printed_box": [
+   60.9,
+   67.7,
+   195.1,
+   192.0
+  ]
+ },
+ "TABLE_TEST_plate_PLA.3mf": {
+  "settings_from": "file",
+  "h": 4.26,
+  "g": 99.2,
+  "outside": "false",
+  "warnings": [],
+  "longest_bridge": {
+   "mini_dart": 2.6,
+   "crank": 2.7,
+   "wheel_stand": 4.3
+  },
+  "overhang_wall_mm": {},
+  "support": false,
+  "brim": true,
+  "printed_box": [
+   11.4,
+   1.4,
+   225.6,
+   180.7
+  ]
+ },
+ "DRILL_GUIDE_PLA.3mf": {
+  "settings_from": "sheet",
+  "used": [
+   "PLA",
+   0.28,
+   4,
+   100,
+   5
+  ],
+  "h": 1.43,
+  "g": 38.5,
+  "outside": "false",
+  "warnings": [],
+  "longest_bridge": {
+   "rod": 6.8,
+   "stand": 4.9
+  },
+  "overhang_wall_mm": {
+   "rod": 367
+  },
+  "support": false,
+  "brim": true,
+  "printed_box": [
+   44.8,
+   46.8,
+   175.2,
+   183.2
+  ]
+ },
+ "winch_rescue_PLA.3mf": {
+  "settings_from": "file",
+  "h": 1.88,
+  "g": 54.6,
+  "outside": "false",
+  "warnings": [],
+  "longest_bridge": {
+   "rescue_crank": 5.5,
+   "rescue_foot": 6.7
+  },
+  "overhang_wall_mm": {},
+  "support": false,
+  "brim": true,
+  "printed_box": [
+   13.0,
+   103.8,
+   243.0,
+   152.2
+  ]
+ },
+ "DROP_TEST_plate_PLA.3mf": {
+  "settings_from": "file",
+  "h": 3.12,
+  "g": 104.3,
+  "outside": "false",
+  "warnings": [
+   "It seems object spike_barbs has floating regions. Please re-orient the object or enable support generation."
+  ],
+  "longest_bridge": {
+   "shim_8": 22.1,
+   "shim_8b": 22.1,
+   "blade": 31.9,
+   "top_bar": 15.2,
+   "shim_bladeb": 22.1,
+   "shim_blade": 22.1,
+   "spike_barbs": 23.4,
+   "spike_8": 23.4,
+   "body": 33.1,
+   "spike_10": 23.4,
+   "spike_14": 23.6
+  },
+  "overhang_wall_mm": {},
+  "support": false,
+  "brim": true,
+  "printed_box": [
+   13.3,
+   9.3,
+   245.7,
+   239.2
+  ]
+ },
+ "WEEKEND_TEST_all_parts_PLA.3mf": {
+  "settings_from": "file",
+  "h": 11.96,
+  "g": 381.4,
+  "outside": "false",
+  "warnings": [],
+  "longest_bridge": {
+   "plough": 7.0,
+   "plough_arm": 7.1,
+   "handle": 7.6
+  },
+  "overhang_wall_mm": {},
+  "support": false,
+  "brim": false,
+  "printed_box": [
+   6.6,
+   6.5,
+   248.3,
+   248.3
+  ]
+ }
+}

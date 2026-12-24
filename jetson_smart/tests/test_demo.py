@@ -34,6 +34,7 @@ def test_push_stop_cover():
     assert words[0] == "LOOK"
     assert words[49] == "MOVING" and "MOVING" not in words[:15]
     assert words[95] == "STUCK"
+    assert "DIGGING IN" in words[50:95]                  # the earlier warning, on the way from MOVING to STUCK
     assert words[-1] == "CANNOT TELL" and "dark" in d.why
 
 

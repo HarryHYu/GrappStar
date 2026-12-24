@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>Your shots</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}html{color-scheme:light;-webkit-text-size-adjust:100%}body{margin:0;background:#fff;color:#000;font:18px/1.38 Arial,"Liberation Sans",Helvetica,sans-serif}
+main{max-width:560px;margin:0 auto;padding:14px 14px 60px}h1{font-size:27px;line-height:1.15;margin:0 0 8px}h2{font-size:24px;margin:30px 0 10px;border-bottom:4px solid #000;padding-bottom:4px}h3{font-size:21px;line-height:1.2;margin:0 0 8px}p{margin:0 0 10px}
+button,input,textarea{font:inherit;color:#000}button{min-height:52px;border:3px solid #000;border-radius:12px;background:#fff;font-weight:700;padding:8px 14px;touch-action:manipulation}button:active{background:#ddd}:focus-visible{outline:4px solid #1f5fbf;outline-offset:2px}
+.tick{display:flex;align-items:center;gap:12px;min-height:50px;padding:4px 0;cursor:pointer}.tick input{-webkit-appearance:none;appearance:none;width:34px;height:34px;margin:0;flex:none;border:4px solid #000;border-radius:7px;background:#fff;display:grid;place-content:center}.tick input:checked{background:#000}.tick input:checked::after{content:"";width:9px;height:18px;border:solid #fff;border-width:0 5px 5px 0;transform:translateY(-2px) rotate(45deg)}
+#ready{border:3px solid #000;border-radius:12px;padding:10px 14px;margin:0 0 14px}#count{font-size:25px;font-weight:700;line-height:1.2;margin:0 0 8px}
+.card{border:3px solid #000;border-radius:14px;padding:12px;margin:0 0 18px}.card img{width:100%;height:auto;display:block;border-radius:6px;margin:0 0 10px}.head{display:flex;justify-content:space-between;font-weight:700;font-size:19px;margin:0 0 6px}
+dl{margin:0 0 8px}dt{font-weight:700;margin-top:6px}dd{margin:0}.why{font-weight:700;margin:8px 0 0}.note{font-weight:700}
+.go{display:block;width:132px;height:132px;border-radius:50%;margin:14px auto;background:#000;color:#fff;font-size:22px;line-height:1.15;padding:0}.go:active{background:#444}
+.take{display:flex;align-items:center;gap:10px;margin:6px 0 10px}.take b{flex:1}.take output{min-width:44px;text-align:center;font-size:26px;font-weight:700}.take button{width:58px;font-size:26px;padding:0}
+textarea{width:100%;border:3px solid #000;border-radius:10px;padding:10px;background:#fff;display:block}label.n{font-weight:700;display:block;margin:0 0 4px}
+.off{border-color:#8a8a8a;background:#ededed;color:#4a4a4a}.off img{filter:grayscale(1);opacity:.45}.ok{border-width:6px}.ok .head::after{content:"done";order:3;border:3px solid #000;border-radius:8px;padding:0 8px;margin-left:8px}
+#run{position:fixed;inset:0;background:#fff;display:none;flex-direction:column;align-items:center;justify-content:space-between;padding:24px 16px 32px;text-align:center;z-index:9}#run.on{display:flex}#big{font-size:min(52vw,280px);line-height:1;font-weight:700;font-variant-numeric:tabular-nums}#say{font-size:26px;font-weight:700;min-height:74px}#run button{width:100%;max-width:400px;min-height:84px;font-size:26px}#run.film{background:#000;color:#fff}
+#warn{border:3px solid #000;padding:10px;font-weight:700;display:none;margin:0 0 12px}.wide{width:100%;margin:0 0 12px}
+</style></head><body><main>
+<h1>Your shots for the two films</h1>
+<div id="warn" role="alert"></div>
+<section id="ready"><p id="count" aria-live="polite"></p><p>What is ready? Tick it.</p><div id="flags"></div></section>
+<p><b>Use the helper's phone for this page.</b> The other phone films. Only one phone? Read the card first, then film.</p>
+<p><b>In every shot:</b> phone sideways, no zoom. Card with the date in the first 3 seconds. Glasses on for every pull, nobody in line with the cord.</p>
+<p><b>Never in the picture:</b> school name or shirt, street, house number, letters, faces without a yes.</p>
+<label class="tick"><input type="checkbox" id="sound"><span>Beep at start and end</span></label>
+<div id="list"></div>
+<h2>At the end: copy this</h2>
+<p>All takes, notes and what is missing. Write no names into the notes.</p>
+<p>Name each clip by its letter and take, for example D_take2.mov. <b>Send me the clips and this text in the chat, the film comes back.</b></p>
+<button class="wide" id="copy">Copy the text</button><p id="copied" aria-live="polite"></p>
+<label class="n" for="text">The text</label><textarea id="text" rows="12" readonly></textarea>
+<p style="margin-top:26px"><button class="wide" id="clear">Delete everything on this phone</button></p>
+</main>
+<div id="run" role="dialog" aria-modal="true" aria-label="Countdown"><div id="say" aria-live="assertive"></div><div id="big"></div><button id="stop">Stop</button></div>
+<script>
+"use strict";
+const SHOTS=/*SHOTS*/[],FLAGS=/*FLAGS*/[],KEY="own_shots_1";
+const $=i=>document.getElementById(i);let store=true,S=load();
+function fresh(){return{flags:{dart:true},sound:true,shots:{}}}
+function load(){let s=fresh();try{const r=localStorage.getItem(KEY);if(r){const p=JSON.parse(r);if(p&&typeof p==="object"&&!Array.isArray(p)){
+ if(p.flags&&typeof p.flags==="object")s.flags=Object.fromEntries(FLAGS.map(f=>[f.key,p.flags[f.key]===true]));s.sound=p.sound!==false;
+ if(p.shots&&typeof p.shots==="object")for(const q of SHOTS){const o=p.shots[q.id];if(o&&typeof o==="object")s.shots[q.id]={take:Math.min(99,Math.max(0,Math.floor(Number(o.take))||0)),done:o.done===true,note:typeof o.note==="string"?o.note.slice(0,500):""}}}}
+ localStorage.setItem(KEY+"_test","1");localStorage.removeItem(KEY+"_test")}catch(e){try{localStorage.getItem(KEY)}catch(x){store=false}}return s}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){store=false}
+ if(!store){$("warn").textContent="This phone does not keep your ticks here. Copy the text at the end before you close the page.";$("warn").style.display="block"}}
+const of=id=>S.shots[id]||(S.shots[id]={take:0,done:false,note:""});
+const missing=q=>q.needs.filter(n=>!S.flags[n]);
+const why=q=>missing(q).map(n=>FLAGS.find(f=>f.key===n).reason).join(" ");
+function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e}
+function build(){
+ for(const f of FLAGS){const l=el("label","tick"),i=el("input");i.type="checkbox";i.id="f_"+f.key;i.checked=!!S.flags[f.key];i.onchange=()=>{S.flags[f.key]=i.checked;save();paint()};l.append(i,el("span","",f.text));$("flags").append(l)}
+ $("sound").checked=S.sound;$("sound").onchange=()=>{S.sound=$("sound").checked;save()};
+ let place="";
+ for(const q of SHOTS){if(q.place!==place){place=q.place;$("list").append(el("h2","",place))}
+  const c=el("section","card");c.id="c_"+q.id;const h=el("div","head");h.append(el("span","","Shot "+q.id),el("span","",q.secs+" seconds"));const im=el("img");im.src=q.img;im.alt="Drawing of what the phone sees: "+q.see;im.width=860;im.height=484;
+  const dl=el("dl");for(const[a,b]of[["Where",q.where],["Phone",q.phone],["Who has the phone",q.who],["In the picture",q.see]])dl.append(el("dt","",a),el("dd","",b));
+  c.append(h,el("h3","",q.title),im,dl);if(q.note)c.append(el("p","note",q.note));const w=el("p","why");w.id="w_"+q.id;
+  const box=el("div");box.id="b_"+q.id;const go=el("button","go",q.film?"Start 3, 2, 1":"Made on a computer");go.setAttribute("aria-label",q.film?"Start the countdown for shot "+q.id:"No countdown");go.onclick=()=>start(q);if(!q.film)go.style.display="none";
+  const t=el("div","take"),m=el("button","","-"),p=el("button","","+"),o=el("output");o.id="t_"+q.id;m.setAttribute("aria-label","Take number down, shot "+q.id);p.setAttribute("aria-label","Take number up, shot "+q.id);
+  const step=d=>{const s=of(q.id);s.take=Math.min(99,Math.max(0,s.take+d));save();paint()};m.onclick=()=>step(-1);p.onclick=()=>step(1);t.append(el("b","","Take number"),m,o,p);
+  const l=el("label","tick"),d=el("input");d.type="checkbox";d.id="d_"+q.id;d.onchange=()=>{const s=of(q.id);s.done=d.checked;if(s.done&&!s.take)s.take=1;save();paint()};l.append(d,el("b","","Done, this take is good"));
+  const nl=el("label","n","Note"),n=el("textarea");n.id="n_"+q.id;nl.htmlFor=n.id;n.rows=2;n.maxLength=500;n.placeholder="from 12 = the good part starts at second 12 of the clip";n.value=of(q.id).note;n.oninput=()=>{of(q.id).note=n.value;save();$("text").value=text()};
+  box.append(go,t,l,nl,n);c.append(w,box);$("list").append(c)}
+}
+function paint(){let can=0,done=0;
+ for(const q of SHOTS){const s=of(q.id),ok=!missing(q).length;can+=ok;done+=s.done;$("c_"+q.id).className="card"+(ok?"":" off")+(s.done?" ok":"");
+  $("w_"+q.id).textContent=ok?"":"Not yet. "+why(q);$("b_"+q.id).hidden=!ok&&!s.done&&!s.take&&!s.note;$("b_"+q.id).querySelector(".go").disabled=!ok;$("t_"+q.id).textContent=s.take;$("d_"+q.id).checked=s.done}
+ $("count").textContent="Today you can film "+can+" of "+SHOTS.length+". Done: "+done+".";$("text").value=text()}
+function text(){const line=q=>{const s=of(q.id);return"Shot "+q.id+", "+q.title+": "+(s.done?"done, take "+s.take:s.take?s.take+(s.take===1?" take":" takes")+", none good yet":"no take")+(s.note.trim()?". Note: "+s.note.trim().replace(/\s+/g," "):"")};
+ const d=SHOTS.filter(q=>of(q.id).done),r=SHOTS.filter(q=>!of(q.id).done),n=r.filter(q=>!missing(q).length),l=r.filter(q=>missing(q).length),sec=(h,a,f)=>a.length?[h,...a.map(f),""]:[];
+ return["My shots, "+d.length+" of "+SHOTS.length+" done","Ready: "+(FLAGS.filter(f=>S.flags[f.key]).map(f=>f.text.toLowerCase()).join(", ")||"nothing"),"",...sec("DONE",d,line),...sec("MISSING, can be filmed now",n,line),...sec("MISSING, not possible yet",l,q=>line(q)+". "+why(q))].join("\n").trim()}
+let ac=null,tick=null,lock=null;
+function beep(f,s){if(!S.sound)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state==="suspended")ac.resume();const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.12,t+.02);g.gain.setValueAtTime(.12,t+s-.04);g.gain.linearRampToValueAtTime(0,t+s);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+s)}catch(e){}}
+function start(q){end();if(S.sound)try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(e){}
+ try{navigator.wakeLock&&navigator.wakeLock.request("screen").then(l=>{tick?lock=l:l.release()}).catch(()=>{})}catch(e){}
+ const t0=Date.now(),on=t0+3000,off=on+q.secs*1000;let film=false;$("run").className="on";$("stop").textContent="Stop";
+ const f=()=>{const n=Date.now();if(n<on){$("say").textContent="Shot "+q.id+". Get ready.";$("big").textContent=Math.ceil((on-n)/1000)}
+  else if(n<off){if(!film){film=true;$("run").className="on film";$("say").textContent="Filming";beep(880,.18)}$("big").textContent=Math.ceil((off-n)/1000)}
+  else{clearInterval(tick);tick=null;beep(587,.45);const s=of(q.id);s.take=Math.min(99,s.take+1);save();paint();$("run").className="on";$("big").textContent="0";$("say").textContent="Enough for the film. Is a test still running? Then film on to its end.";$("stop").textContent="Back to the card"}};
+ tick=setInterval(f,100);f();$("stop").focus()}
+function end(){clearInterval(tick);tick=null;$("run").className="";if(lock){lock.release().catch(()=>{});lock=null}}
+$("stop").onclick=end;addEventListener("keydown",e=>{if(e.key==="Escape")end()});
+$("copy").onclick=async()=>{const t=$("text");t.value=text();let ok=false;try{await navigator.clipboard.writeText(t.value);ok=true}catch(e){t.focus();t.select();t.setSelectionRange(0,t.value.length);try{ok=document.execCommand("copy")}catch(x){}}$("copied").textContent=ok?"Copied.":"Press long on the text below and choose Copy."};
+let sure=0;$("clear").onclick=()=>{const b=$("clear");if(Date.now()-sure>5000){sure=Date.now();b.textContent="Sure? Tap once more";setTimeout(()=>{b.textContent="Delete everything on this phone"},5000);return}sure=0;S=fresh();save();for(const q of SHOTS)$("n_"+q.id).value="";for(const f of FLAGS)$("f_"+f.key).checked=!!S.flags[f.key];$("sound").checked=true;b.textContent="Delete everything on this phone";paint();scrollTo(0,0)};
+build();save();paint();
+</script></body></html>

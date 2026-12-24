@@ -1,0 +1,10 @@
+3 kg rover, of 100: screw / thrown / laid out / no machine
+  as it is                                                         9 /  16 /  16 /  58
+  1 false: the rover presses with 1.5 kg                          27 /  11 /  11 /  50
+  2 false: soil as in a dug bed, the screw goes deep              17 /  14 /  14 /  55
+  3 false: the screw passes everywhere                            69 /   0 /   0 /  31
+    (the other way: it passes nowhere)                             0 /  19 /  19 /  63
+  4 false: turned wheels need under 0.15                          13 /  24 /  24 /  39
+    (the other way: they need as much as blocked ones)             0 /   1 /   1 /  98
+  5 false: the scoop never holds                                   9 /   0 /   0 /  91
+    (the other way: it always holds, 60 N in the middle)           9 /  29 /  29 /  34

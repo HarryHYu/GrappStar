@@ -161,12 +161,12 @@ def track_z(f, x, y, px, py, front, rough=0.55, parts=False):
     return (h + lie, g + lie) if parts else h + (g - h) * e + lie
 
 
-def soft_ground(f, px, py, front, x0, x1, half=0.50, step=0.004, clods=9000, seed=41):
-    """fine ground round the rover, laid over the coarse one, and loose clods on it"""
+def soft_ground(f, px, py, front, x0, x1, half=0.50, step=0.004, clods=9000, seed=41, tuck=False):
+    """fine ground round the rover, laid over the coarse one, and loose clods on it. tuck: its edge goes under the coarse ground, so that no gap can be seen from a low camera"""
     g = bpy.data.objects["ground"]; v = np.empty(len(g.data.vertices) * 3, np.float32); g.data.vertices.foreach_get("co", v); v = v.reshape(-1, 3).astype(float); X = np.unique(v[:, 0]); n = len(X); Yv = v[::n, 1]; Z = v[:, 2].reshape(-1, n); X = v[:n, 0]
     x, y = np.arange(x0, x1, step), np.arange(py - half, py + half, step); gx, gy = np.meshgrid(x, y); i = np.clip(np.searchsorted(X, gx) - 1, 0, n - 2); j = np.clip(np.searchsorted(Yv, gy) - 1, 0, len(Yv) - 2); a, b = (gx - X[i]) / (X[i + 1] - X[i]), (gy - Yv[j]) / (Yv[j + 1] - Yv[j])
-    co = (Z[j, i] * (1 - a) + Z[j, i + 1] * a) * (1 - b) + (Z[j + 1, i] * (1 - a) + Z[j + 1, i + 1] * a) * b; e = np.minimum(np.minimum(gx - x0, x1 - gx), np.minimum(gy - py + half, py + half - gy)); w = np.clip(e / 0.14, 0, 1); w = w * w * (3 - 2 * w); fa, fb = track_z(f, gx, gy, px, py, front, parts=True); h = co + 0.0015 + (fa - co) * w; dz = (fb - fa) * w
-    ix = np.array([0 < k < n - 1 and X[k - 1] >= x0 and X[k + 1] <= x1 for k in range(n)]); iy = np.array([0 < k < len(Yv) - 1 and Yv[k - 1] >= py - half and Yv[k + 1] <= py + half for k in range(len(Yv))]); Z = Z.copy(); Z[np.ix_(iy, ix)] -= 0.09; v[:, 2] = Z.ravel(); g.data.vertices.foreach_set("co", v.astype(np.float32).ravel()); g.data.update()
+    co = (Z[j, i] * (1 - a) + Z[j, i + 1] * a) * (1 - b) + (Z[j + 1, i] * (1 - a) + Z[j + 1, i + 1] * a) * b; e = np.minimum(np.minimum(gx - x0, x1 - gx), np.minimum(gy - py + half, py + half - gy)); w = np.clip(e / 0.14, 0, 1); w = w * w * (3 - 2 * w); fa, fb = track_z(f, gx, gy, px, py, front, parts=True); h = co + (0.0015 if not tuck else -0.009 + 0.0105 * np.clip(e / 0.05, 0, 1)) + (fa - co) * w; dz = (fb - fa) * w
+    t_ = 0.05 if tuck else 0.0; ix = np.array([0 < k < n - 1 and X[k - 1] >= x0 + t_ and X[k + 1] <= x1 - t_ for k in range(n)]); iy = np.array([0 < k < len(Yv) - 1 and Yv[k - 1] >= py - half + t_ and Yv[k + 1] <= py + half - t_ for k in range(len(Yv))]); Z = Z.copy(); Z[np.ix_(iy, ix)] -= 0.09; v[:, 2] = Z.ravel(); g.data.vertices.foreach_set("co", v.astype(np.float32).ravel()); g.data.update()
     m, k = len(x), len(y); q = np.arange(k - 1)[:, None] * m + np.arange(m - 1)[None]; me = mesh("ground2", np.c_[gx.ravel(), gy.ravel(), (h + dz * np.clip((front - gx) / 0.03, 0, 1)).ravel()], np.stack([q, q + 1, q + m + 1, q + m], -1).reshape(-1, 4), g.data.materials[0], smooth=0); me.shade_smooth(); t = sum(np.exp(-((np.abs(gy - py - s * TRACK / 1000)) / 0.03) ** 2) for s in (-1, 1)) * (gx < front); me.attributes.new("moist", "FLOAT", "POINT").data.foreach_set("value", (0.55 * t).ravel().astype(np.float32)); go = obj("ground2", me, "ENV")
     r = np.random.default_rng(seed); u = r.random(clods); p = -1.8; sz = (0.0022 ** p + u * (0.013 ** p - 0.0022 ** p)) ** (1 / p); a, b = r.uniform(x0 + 0.05, x1 - 0.05, clods), r.uniform(py - half + 0.05, py + half - 0.05, clods); q = np.minimum(np.abs(b - py - TRACK / 1000), np.abs(b - py + TRACK / 1000)); keep = ~((q < 0.030) & (a < front + 0.02) & (sz > 0.003)); a, b, sz = a[keep], b[keep], sz[keep]
     s2 = []; sm = E.soil_mat("crumb2", True)
@@ -210,6 +210,120 @@ class Line2:
             i = np.r_[i, min(i[-1] + 1, len(q) - 1)] if i[-1] < len(q) - 1 else i
             v, f = D.braid(q[i], 1.0) if near[i[0]] and len(i) > 4 else D.tube(q[i], 0.5 * np.maximum(dia[i], 1.0), 8); V.append(v); F.append(f + n); n += len(v)
         s.o = obj(name, mesh(name, np.vstack(V) * 0.001, np.vstack(F), G.rope(), smooth=80), "LINE")
+
+
+# ---------------------------------------------------------------------------------------------- the way home over the soil, up to the rail that stands higher on the rover
+class Way(E.Field):
+    """a field in which the long waves along one way are taken out, so that a body drawn along it at height 0 lies in the soil and does not float. way: points (x, y) in metres, x falling"""
+    def __init__(s, *a, way=None, high=0.0026, **kw):
+        s.wx = None; super().__init__(*a, **kw); w = np.asarray(way, float); w = w[np.argsort(w[:, 0])]; X = np.arange(w[0, 0] - 0.3, w[-1, 0] + 0.3, 0.004); Y = np.interp(X, w[:, 0], w[:, 1]); h = np.mean([E.Field.z(s, X, Y + d, False) for d in np.linspace(-0.018, 0.018, 7)], 0)
+        k = np.exp(-(np.arange(-30, 31) * 0.004 / 0.045) ** 2 / 2); k /= k.sum(); s.wS = np.convolve(np.pad(h, 30, mode="edge"), k, "valid") - high; s.wx, s.wy = X, Y
+    def z(s, x, y, micro=True):
+        h = super().z(x, y, micro)
+        if s.wx is None: return h
+        x, y = np.asarray(x, float), np.asarray(y, float); d = np.abs(y - np.interp(x, s.wx, s.wy)); w = np.clip(1 - (d - 0.035) / 0.10, 0, 1); w = w * w * (3 - 2 * w); e = np.clip((-0.075 - x) / 0.09, 0, 1) * np.clip((x - s.wx[0] - 0.05) / 0.15, 0, 1); w = w * e * e * (3 - 2 * e); lie = s.lie(x, y) if hasattr(s, "lie") else 0.0
+        return lie + (h - lie - np.interp(x, s.wx, s.wS)) * w + (h - lie) * (1 - w)
+
+
+class Trail:
+    """the furrow that the dart leaves: the soil is pressed down to the underside of the body, a little of it goes up at both sides, loose crumbs lie there. Drawn, not calculated"""
+    def __init__(s, f, half, zb, R, start, holes=(), seed=77, n=5200):
+        """half(x): half the width of what touches the soil there (m); zb: height of the body's lowest line (m); R: its radius; start: the furrow begins here (x); holes: places of the drills (x, y)"""
+        s.f, s.half, s.zb, s.R, s.start, s.holes = f, half, zb, R, start, holes; s.sets = []; r = np.random.default_rng(seed); x0 = f.wx[0] + 0.25; k = r.integers(0, 2, n) * 2 - 1; x = r.uniform(x0, start, n); q = half(x); y = np.interp(x, f.wx, f.wy) + k * (q * 0.95 + np.abs(r.normal(0, 0.0075, n))); u = r.random(n); p = -1.7; sz = (0.0007 ** p + u * (0.0044 ** p - 0.0007 ** p)) ** (1 / p); sm = E.soil_mat("crumb5", True); src = []
+        for i in range(8): v, g = E.ico(2, 400 + i, 0.24, 0.72); src.append(obj("w", mesh("w", v, g, sm, smooth=0), "ENV")); src[-1].data.shade_smooth()
+        E.scatter("berm", src, np.c_[x, y, f.z(x, y) + 0.0052 * np.exp(-((np.abs(y - np.interp(x, f.wx, f.wy)) - q - 0.0065) / 0.006) ** 2) + sz * r.uniform(-0.1, 0.4, n)], r.uniform(0, 6.283, (n, 3)) * [0.2, 0.2, 1], sz, r.integers(0, 8, n))
+        for nm in ("ground", "ground2", "berm", "crumbs", "clods", "clods2", "clods3", "stones", "straw"):
+            o = bpy.data.objects.get(nm)
+            if o is None: continue
+            v = np.empty(len(o.data.vertices) * 3, np.float32); o.data.vertices.foreach_get("co", v); v = v.reshape(-1, 3); d = v[:, 1] - np.interp(v[:, 0], f.wx, f.wy); i = (np.abs(d) < 0.06) & (v[:, 0] < start + 0.03) & (v[:, 0] > x0 - 0.05)
+            for a, b in holes: i |= np.hypot(v[:, 0] - a, v[:, 1] - b) < 0.035
+            i = np.flatnonzero(i); q = dict(o=o, v=v.copy(), i=i, d=np.abs(d[i]), x=v[i, 0].astype(float), z=v[i, 2].astype(float), hole=sum((np.exp(-(np.hypot(v[i, 0] - a, v[i, 1] - b) / 0.0085) ** 2) for a, b in holes), np.zeros(len(i))), ground=nm.startswith("ground"), berm=nm == "berm")
+            if q["ground"]: at = o.data.attributes["moist"]
+            else: at = o.data.attributes["scl"]
+            w = np.empty(len(v), np.float32); at.data.foreach_get("value", w); q["at"], q["w"] = at, w; q["low"] = q["z"] < -0.05; s.sets.append(q)
+        s.noise = lambda x, y: f._s(f.b, x, y, f.dx)
+    def set(s, front, hole=0.0):
+        """front: the furrow reaches from the start as far as this x (m); hole: 0..1, how far the holes of the drills are open"""
+        for q in s.sets:
+            x, d, z = q["x"], q["d"], q["z"]; u = np.clip((x - front) / 0.016, 0, 1) * np.clip((s.start - x) / 0.02, 0, 1); u = u * u * (3 - 2 * u); w = s.half(x); g = s.zb + s.R - np.sqrt(np.maximum(s.R ** 2 - np.minimum(d, 0.98 * s.R) ** 2, 0)); g = np.where(d < s.R * 0.9, g, 1.0); inside = d < w * 1.35
+            if q["ground"]:
+                yy = q["v"][q["i"], 1]; n = s.noise(x, yy); f_ = lambda a, b: s.f._s(s.f.a, a, b, s.f.dx); new = np.where(d < w * 1.5, np.minimum(z, g + 0.0004 * n), z) + 0.0050 * np.exp(-((d - w - 0.0075) / 0.0075) ** 2) * np.clip(0.8 + 0.4 * f_(x, yy), 0.15, 1.5); new = z + (new - z) * u - hole * 0.013 * q["hole"]; new = np.where(q["low"], z, new); v = q["v"].copy(); v[q["i"], 2] = new; q["o"].data.vertices.foreach_set("co", v.ravel()); m = q["w"].copy(); m[q["i"]] = np.clip(m[q["i"]] + 0.85 * u * np.exp(-(d / (w * 1.15)) ** 4) + 0.5 * hole * q["hole"], 0, 1); q["at"].data.foreach_set("value", m); q["o"].data.update()
+            else:
+                a = q["w"].copy(); k = a[q["i"]]; v = q["v"].copy()
+                if q["berm"]: a[q["i"]] = k * u
+                else: big = k > 0.0016; a[q["i"]] = np.where(inside, k * np.where(big, 1 - u, 1.0), k); v[q["i"], 2] = np.where(inside, z + (np.minimum(z, s.zb) - z) * u, z) - hole * 0.012 * q["hole"]
+                q["at"].data.foreach_set("value", a); q["o"].data.vertices.foreach_set("co", v.ravel()); q["o"].data.update()
+    def seen(s, front, back):
+        """points round the piece of the furrow between front and back (m)"""
+        x = np.linspace(min(front, back) - 0.02, back + 0.02, 24); y = np.interp(x, s.f.wx, s.f.wy); P = [np.c_[x, y + a, np.full(24, b)] for a in (-0.034, 0.034) for b in (0.0, 0.008)]; return np.vstack(P)
+
+
+class Falling:
+    """crumbs that ride on the drills until they fall off, and crumbs that jump out of the holes. Drawn, not calculated: only the fall itself follows gravity, in the time of the film"""
+    def __init__(s, d, f, entry, when, seed=88, ride=150, jump=150, up=(0.25, 0.85), place=None):
+        """entry: places of the two drills (m), when: (first, last) second of the film, ride: crumbs on each drill, jump: crumbs out of each hole, up: how fast they jump (m/s), place(hole, second): where the hole is by then, if it wanders"""
+        s.d, s.f, r = d, f, np.random.default_rng(seed); s.ride = []; src = []; sm = E.soil_mat("crumb6", True); t0, t1 = when; J = []
+        for i in range(6): v, g = E.ico(3, 440 + i, 0.24, 0.72); src.append(obj("k", mesh("k", v, g, sm, smooth=0), "ENV")); src[-1].data.shade_smooth()
+        for sd in "LR":
+            A = d.O[f"drill_leg_{sd}_auger"]; v = np.empty(len(A.data.vertices) * 3, np.float32); A.data.vertices.foreach_get("co", v); v = v.reshape(-1, 3); n = np.empty(v.size, np.float32); A.data.vertices.foreach_get("normal", n); n = n.reshape(-1, 3); rad = np.hypot(v[:, 1], v[:, 2]); ok = np.flatnonzero((np.abs(n[:, 0]) > 0.35) & (rad > 0.003) & (v[:, 0] > 0.036)); i = r.choice(ok, ride); z = 0.0006 + 0.0028 * r.random(ride) ** 1.8
+            for a, q in zip(i, z): s.ride.append((A, v[a] + n[a] * q * 0.45, q, r.uniform(t0 + 0.25 * (t1 - t0), t1 + 0.12)))
+        for side, (a, b) in enumerate(entry):
+            for _ in range(jump): w = r.uniform(0, 6.283); h = r.uniform(0.05, 0.42) * up[1] / 0.85; J.append((np.array([a + 0.010 * math.cos(w), b + 0.010 * math.sin(w), 0.0]), np.array([h * math.cos(w) * 0.55, h * math.sin(w) * 0.55, r.uniform(*up) * (0.45 + 0.55 * r.random())]), 0.0007 + 0.0034 * r.random() ** 2.2, r.uniform(t0, t1 * 0.93)))
+            if place: J[-jump:] = [(p + np.r_[np.array(place(side, t)) - (a, b), 0.0], v, z, t) for p, v, z, t in J[-jump:]]
+        s.J = J; m = len(s.ride) + len(J); s.size = np.array([q[2] for q in s.ride] + [q[2] for q in J]); s.off = [None] * len(s.ride); s.kick = [np.r_[r.normal(0, 0.05, 2), r.uniform(-0.02, 0.10)] for _ in s.ride]; s.o = E.scatter("kick", src, np.zeros((m, 3)), r.uniform(0, 6.283, (m, 3)), np.zeros(m), r.integers(0, 6, m), "LINE"); s.at = s.o.data.attributes["scl"]
+    def _drop(s, p, v, t):
+        """from p with the speed v, t seconds later; it stays where it meets the ground"""
+        q = p + v * t + np.array([0, 0, -4.905]) * t * t; g = float(s.f.z(q[0], q[1])); 
+        if q[2] > g or t <= 0: return q
+        a, b = 0.0, t
+        for _ in range(18):
+            c = (a + b) / 2; q = p + v * c + np.array([0, 0, -4.905]) * c * c
+            if q[2] > float(s.f.z(q[0], q[1])): a = c
+            else: b = c
+        return q
+    def learn(s, pose):
+        """where every riding crumb falls off. pose(t): puts the dart where it is at second t of the film"""
+        for k in np.argsort([q[3] for q in s.ride]): A, p, z, t = s.ride[k]; pose(t); bpy.context.view_layer.update(); s.off[k] = np.array(A.matrix_world @ bpy_vec(p))
+    def set(s, t):
+        n = len(s.ride); P = np.zeros((n + len(s.J), 3)); a = s.size.copy(); bpy.context.view_layer.update(); W = {}
+        for k, (A, p, z, to) in enumerate(s.ride):
+            if t < to: M_ = W.setdefault(A.name, np.array(A.matrix_world)); P[k] = M_[:3, :3] @ p + M_[:3, 3]
+            else: P[k] = s._drop(s.off[k], s.kick[k], t - to)
+        for k, (p, v, z, to) in enumerate(s.J):
+            if t < to: a[n + k] = 0.0; P[n + k] = p; continue
+            q = p.copy(); q[2] = float(s.f.z(p[0], p[1])) + 0.001; P[n + k] = s._drop(q, v, t - to)
+        s.all = P, a; s.P = P[a > 0]; s.o.data.vertices.foreach_set("co", P.astype(np.float32).ravel()); s.at.data.foreach_set("value", a.astype(np.float32)); s.o.data.update()
+
+
+def bpy_vec(p):
+    from mathutils import Vector
+    return Vector([float(q) for q in p])
+
+
+class Higher:
+    """the way home with the launcher LIFT higher than in the mission data. The rule of the data is kept (base/tools/system_sim.py, _approach_path: a drawn way, no simulation): the tail goes up in a
+    straight line to the point under the roller while the nose stays on the ground; then the dart hangs. Here it hangs LIFT longer; from the roller on everything is as in the data, LIFT higher"""
+    END = np.array([163.5, 1.5, -3.0, 1.0])                                      # the line's end in the dart's frame (mm)
+    def __init__(s, m):
+        s.m, e = m, m.ev; T_ = np.arange(e["approach0"], e["seated"], 0.05); up = np.array([m.dart(t)[2, 0] for t in T_]); s.t1, s.t2 = float(T_[np.argmax(up > 0.99995)]), float(T_[len(up) - 1 - np.argmax(up[::-1] > 0.99995)]); s.z1, s.z2 = m.dart(s.t1)[2, 3], m.dart(s.t2)[2, 3]; s.lift0 = float(T_[np.argmax(up > 0.01)])
+        q = np.arange(e["reel0"], s.t1, 0.25); s.ta = q; r = [m.rope(t) for t in q]; s.ang = np.maximum.accumulate(np.array([math.atan2(a[33, 2] - a[-1, 2], a[-1, 0] - a[33, 0]) for a in r])); s.len0 = s.length(e["reel0"], True) - s.length(e["reel0"], False); s.rate = {k: (m.joints(122.0)[k] - m.joints(120.0)[k]) / 2.0 for k in m.J}; v = (s.length(120.0, False) - s.length(122.0, False)) / 2.0; s.rate = {k: a / v for k, a in s.rate.items() if abs(a) > 1.0}
+    def up(s, t):
+        """how much higher than in the data the dart is at that moment (mm)"""
+        return LIFT * float(np.clip((s.m.dart(t)[2, 3] - s.z1) / (s.z2 - s.z1), 0, 1)) if s.t1 < t < s.t2 else LIFT if t >= s.t2 else 0.0
+    def dart(s, t): X = s.m.dart(t).copy(); X[2, 3] += s.up(t); return X
+    def length(s, t, high):
+        """free line between the roller and the dart (mm)"""
+        r = s.m.rope(t); a = r[33] + [0, 0, LIFT if high else 0]; b = (s.dart(t) if high else s.m.dart(t)) @ s.END; return float(np.linalg.norm(b[:3] - a))
+    def joints(s, t):
+        """the winch turns as much more as the line is longer"""
+        J = s.m.joints(t); more = s.len0 - (s.length(t, True) - s.length(t, False) if t < s.t2 else 0.0) if t > s.m.ev["reel0"] else 0.0
+        for k, a in s.rate.items(): J[k] += a * more
+        return J
+    def rope(s, t):
+        if t > s.m.ev["seated"] - 0.085: t = s.m.ev["seated"] + 0.05                   # two records of the data just before this moment show another line for 0.03 s: left out
+        if t >= s.t2: return s.m.rope(t) + [0, 0, LIFT]
+        if t <= s.m.ev["reel0"]: q = rope_up(s.m, t); return q
+        r = s.m.rope(t); q = r + [0, 0, LIFT]; b = (s.dart(t) @ s.END)[:3]; a = math.atan2(q[33, 2] - b[2], b[0] - q[33, 0]); k = s.m.rope(float(np.interp(a, s.ang, s.ta))) if a < s.ang[-1] else r; k = k if a < s.ang[-1] else s.m.rope(float(s.ta[-1])); dx = s.m.joints(t)["rover"] - s.m.joints(float(s.ta[-1]))["rover"]; q[25:34] = k[25:34] + [dx, 0, LIFT]; u = np.linspace(0, 1, len(q) - 33)[:, None]; q[33:] = q[33] * (1 - u) + b * u; return q
 
 
 def write_json(path): json.dump(dict(what="stand-in rover of the films, same as site/scene/src/rover.js; millimetres, x forward, 0 is under the launcher's main shaft", deck=DECK, deck_x=[-344, 158], deck_y=[MIDY - 158, MIDY + 158], body_x=[-352, 196], wheel_radius=R_, wheel_width=52, axles=AXLES, half_track=TRACK, middle_y=MIDY), open(path, "w"), indent=1)

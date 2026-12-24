@@ -14,7 +14,7 @@
 | Brim | file 5: 8 mm. File 6: none | recommends one against lifting corners [3] | file 6 is a risk, look at its first layers |
 | Inside | 100 % full | "avoid a fill rate above 50%" [3], against warping | our choice for strength. So glue, brim and a closed door matter more |
 | Supports | none | | right, these parts need none |
-| **Drying (our sheets until 23 Dec)** | **70 or 80 °C, 8 hours** | **oven 100 to 140 °C, 8 to 12 h, or heatbed 110 to 120 °C, 10 to 12 h** [4] | **wrong, too cold** |
+| **Drying (our sheets until 23 Dec)** | **70 or 80 °C, 8 hours** | **a drying oven (not the kitchen oven) 100 to 140 °C, 8 to 12 h, or the printer's heatbed 110 to 120 °C, 10 to 12 h** [4] | **wrong, too cold** |
 
 **The dart's black files hold no settings at all**, only shapes. The same goes for the launcher's black fit test (1b). Opened as they are, they print with whatever was set last. Round 11 should come as a ready file: tree supports from the build plate only, "Don't support bridges" on, 8 mm brim on frame and leg. That rule is fine: the longest bridge in the round 10 parts is 13 mm, the maker gives about 40 mm.
 
@@ -37,7 +37,7 @@
 
 ## 3. The first piece: the short plug with a rib
 
-It is one piece of the launcher's own fit test, with the same settings as the big black plates. The small round 11 plate is plain and soft plastic, so it does not test this. Heating up may come on top of the 44 minutes.
+It is one piece of the launcher's own fit test, with the same settings as the big black plates. The small round 11 plate is plain and soft plastic, so it does not test this. Heating up may come on top of the 44 minutes. **New on 24 December: the older file of this piece had a rib that is too wide for the real bearing. Throw it away and use the one that lies here now.** Its low rib fits both kinds of bearing.
 
 | Look at | Good | If not |
 |---|---|---|
@@ -45,9 +45,9 @@ It is one piece of the launcher's own fit test, with the same settings as the bi
 | Bottom | flat, brim held all round | wash, glue, door closed |
 | Weight without brim | about 10 g | much lighter: plastic did not flow, stop |
 | Try to snap or peel it by hand, gloves on | nothing opens between the layers | dry again; if it stays, send a photo |
-| Push it into the steel one-way bearing, rib in the slot | in by hand, grips one way, turns the other | do not file. Send a photo, one number is changed |
+| Push it into the steel one-way bearing, rib in the slot | in by hand, grips one way, turns the other | scrape the two sides of the rib, never its top. Still tight: do not force it. Send a photo, one number is changed |
 
-All good: next the launcher's black plate, but only when its plain parts have passed their tests. From the fit test 1b do **not** print the piece with the teeth: the program says it has a floating spot.
+All good: next the launcher's black plate, but only when its plain parts have passed their tests. The floating spot in the fit test 1b is repaired in the newer file.
 
 ## 4. Is time or money lost?
 
@@ -59,7 +59,7 @@ A little time, no plastic. "Generic PPA-CF" allows 6.5 mm³ a second, the maker'
 | Motor parts, file 6 | 5.3 h | 4.6 h | 118 |
 | Dart, round 10 (only to compare) | 5.5 h | 5.2 h | about 81 |
 
-So if the label says **Bambu PPA-CF**, choose that name for the filament: 3.5 hours less for files 5 and 6 together. Otherwise leave it. The money goes in a failed plate: file 5 is 458 g on one plate. That is why the 10 g piece comes first.
+So if the label says **Bambu PPA-CF**, choose that name for the filament: about 3.4 hours less for files 5 and 6 together. Otherwise leave it. The money goes in a failed plate: file 5 is 458 g on one plate. That is why the 10 g piece comes first.
 
 ## Corrected on 23 December
 

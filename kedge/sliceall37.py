@@ -4,9 +4,9 @@ import sys, os, json, glob, re, subprocess, tempfile
 from concurrent.futures import ThreadPoolExecutor
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "base"))
 from tools import stage_kit as K
-from platenames37 import files, path
+from platenames37 import files, BRIM, path
 PK = sys.argv[1]; o = {}; bad = []
-SUP = {"0", "A", "C", "E", "T"}; BRIM = {"A": 8, "C": 8, "T": 8, "E": 5}
+SUP = {"0", "A", "C", "E", "T"}
 JOBS = sorted(files(PK)) + (["E_PLA_augers|PPA-CF"] if "K_PLA_key" in files(PK) else [])      # round 11: the drills in both plastics
 def one(n):
     n, _, m2 = n.partition("|"); f = path(PK, n); t = n.split("_")[0]

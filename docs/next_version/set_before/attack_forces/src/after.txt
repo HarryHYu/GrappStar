@@ -1,0 +1,13 @@
+window while the open side looks back, +-30 degrees and +-45, and the speed the rover needs to be 14 mm further in it
+  64 turns a minute: 0.16 s, 90 mm/s | 0.23 s, 60 mm/s
+  20 turns a minute: 0.50 s, 28 mm/s | 0.75 s, 19 mm/s
+  10 turns a minute: 1.00 s, 14 mm/s | 1.50 s, 9 mm/s
+  5 turns a minute: 2.00 s, 7 mm/s | 3.00 s, 5 mm/s
+leaning screw 5 degrees: play allows 4.6 along the way out, 2.6 across, so the soil must turn the screw by the rest or the edges bite
+  dug garden bed: moment the soil can hold about 0.4 N m, edges pressed with up to 31 N, rubbing 2 x 0.4 x that = 25 N (upper end; it needs the whole soil to give)
+  settled moist garden soil: moment the soil can hold about 1.4 N m, edges pressed with up to 108 N, rubbing 2 x 0.4 x that = 86 N (upper end; it needs the whole soil to give)
+  firm lawn: moment the soil can hold about 3.0 N m, edges pressed with up to 227 N, rubbing 2 x 0.4 x that = 182 N (upper end; it needs the whole soil to give)
+a tight line touches the turning edge of the spindle from 40 mm of 110 mm on
+current: if 0.26 N m stands for 0.35 A (8 V), 0.13 N m is 0.19 A and 0.25 A is 0.18 N m; if 0.36 stands for 0.35 A: 0.15 A and 0.25 N m
+key test: 0.13 N m on the hand key (38 mm arm) is 349 g on a scale at one end; 0.25 is 671 g
+feed at 10 N, friction 0.3: theirs (r 9, 30 deg) 0.046 drawn (r 11.45, 45 deg) 0.064

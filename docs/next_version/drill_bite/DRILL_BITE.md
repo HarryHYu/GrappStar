@@ -1,5 +1,7 @@
 # How does a drill get in with almost no push?
 
+*24 December: the turning gain below was guessed. `turning/TURNING.md` has it from tests by others. For today's drill that gives 29 and 62 of 100 settled soils at 150 g by hand (here 0 and about 50), so inside the range below. The other drill ends are not worked out again.*
+
 23 December 2026. **All calculated, nothing printed or tested.** Hardness ranges from `../soil_hardness`. Every range here holds two open doubts: does the thread carry the soil of the core up, and is hard soil also stickier.
 
 ## 1. The answer first
@@ -90,10 +92,32 @@ My sum also says how many get 40 mm in (`bite.txt`): at 300 g in settled loam a 
 - Files in `stl/`, a left and a right one each. For part A one hand is enough, take the **right** one. Print them standing on the hub, point up, brim 5 mm, 100 % full, PLA, like today's drill. Hub, nut pocket and lock wire hole are untouched. Weight 6.2 g each.
 - **e:** cut 58 mm of 1 mm steel wire (the drawing needs 54). Push it through the small hole near the end until both sides stick out the same. Put the winding tool on the end, lay both ends into its two grooves with pliers, screw the tool out forward. Cut the ends at a slant with side cutters. Spring wire is better than a paperclip. Glasses on, the cut ends fly.
 
-## 7. What was checked, what not
+## 7. Three points in three soils: a ranking, not a promise
+
+Push along **one** turning drill to pass the first 20 mm, in grams: middle (10 % to 90 % of random soils). TODAY is here the drill already printed (16 mm wide), GIMLET is c, FISH TAIL is d. **Way 1** = my balance of forces. **Way 2** = the second team's sum, rebuilt. The same random soil was used for all three points, so the order can be counted (`rank.py`).
+
+| | | TODAY | GIMLET | FISH TAIL |
+|---|---|---|---|---|
+| Dug soil | way 1 | 353 (177 to 707) | **192** (95 to 363) | **170** (66 to 389) |
+| | way 2 | 57 (1 to 214) | **52** (3 to 165) | 96 (39 to 228) |
+| Settled, moist | way 1 | 930 (488 to 1705) | **501** (269 to 868) | **448** (177 to 966) |
+| | way 2 | 150 (2 to 518) | **134** (7 to 397) | 246 (107 to 540) |
+| Dry, hard | way 1 | 4200 (2300 to 7500) | **2200** (1240 to 3700) | **1800** (750 to 3800) |
+| | way 2 | 740 (10 to 2500) | **660** (30 to 1900) | 1200 (550 to 2600) |
+
+**Ranking: 1. gimlet, 2. and 3. open.**
+
+- **Both ways agree:** the soil matters far more than the point. Dry hard ground needs about 5 times the push of settled moist ground. The gimlet is never clearly worse than today's point: in way 1 it needs less in all soils, in way 2 less in 43 to 61 %, more in 8 to 27 %, else equal.
+- **They disagree on the fish tail.** Way 1 puts it level with the gimlet, and first if the soil rides up the thread. Way 2 puts it last: needs more than today's in 71 to 81 % of soils, because that sum gives nothing for cutting.
+- **They disagree on the size by about 6 times.** So use the order, not the grams.
+- **Most doubtful:** dry hard soil. Its hardness (2 to 5 MPa) is this project's own estimate and nobody measured it here.
+
+The printed guide for this test (stand, turning rod, bottle as weight) is in `guide/`, how to use it is on pages 2 and 3 of `BITE_TEST`.
+
+## 8. What was checked, what not
 
 - Checked: all files closed and in one piece, the part above the last 40 mm the same as today, the steel shaft free, the wire free of the plastic, same length (106.6 mm) and same width (13 mm) as today, so folding should be unchanged. The program's result for today's end agrees with the earlier one in `../soil_hardness` (300 g in a bed: 2 to 82 % here, 0 to 78 % there, with the older, thicker drill).
 - Not checked: the whole dart's collision run with the new ends, printing, the winding tool in the hand. On the dart the drill does not start at 45 degrees, it touches the ground at only about 18 degrees. That can be better or worse, no sum here covers it.
 - Guessed: thread form in soft ground, how much turning helps, the width of a printed edge (0.5 mm).
 
-**Files:** `bite.py` (my sum), `second.py` (both sums at 20 mm; for today's end it gives their published shares within 2 points of 100), `search.py` (how fast the thread should grow), `tips.py` (drawings and checks), `breaks.py`, `pictures.py`; the `.txt` files are their last output.
+**Files:** `bite.py` (my sum), `second.py` (both sums at 20 mm; for today's end it gives their published shares within 2 points of 100), `rank.py` (section 7), `search.py` (how fast the thread should grow), `tips.py` (drawings and checks), `breaks.py`, `pictures.py`; the `.txt` files are their last output.

@@ -19,5 +19,5 @@ print("4 how far in: overlap of nose and window edge in height:", "nose reaches 
 for up in (0, .4, .8, 1.5, 2, 3):
     H = rot(h, math.degrees(up/26.6), PIN); d = next((d for d in np.arange(0, 12, .25) if (sl.translate((float(d), 0, 0)) ^ H).volume() > .5), None); print(f"   nose {up} mm too high (dirt under it, bad print): sled stops after {d} mm")
 print("5 the screw that is the pin: seat y 25, 8 long: reaches y 17. Hook from y 11.7 to 20, outer holder 21 to 26, inner holder 7.4 to 11")
-F = 34.2; print(f"   it never reaches the inner holder. So it stands out from ONE side: {F*(23-15.85):.0f} N mm, steel {F*(23-15.85)/(math.pi*2.4**3/32):.0f} MPa (fine); only {20-17} mm of it in the insert")
+F = F_SP; print(f"   it never reaches the inner holder. So it stands out from ONE side: {F*(23-15.85):.0f} N mm, steel {F*(23-15.85)/(math.pi*2.4**3/32):.0f} MPa (fine); only {20-17} mm of it in the insert")
 print("6 cord: force at z 40 to open one loaded hook, rubbing 0.2 / 0.3 / 0.5:", [round(F*(3.0+u*26.7)/33.5, 1) for u in (.2, .3, .5)], "N")

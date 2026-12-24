@@ -136,7 +136,7 @@ class MotionEye:
         if not 0 < dt <= self.max_gap:
             return Motion(why="gap in the video")
         if g.std() < 6 or g.mean() < 12:
-            return Motion(why="too dark or nothing to see")
+            return Motion(why="too bright" if g.mean() > 200 else "too dark or nothing to see")
         if float(np.mean(cv2.absdiff(g0, g))) < 0.02:
             return Motion(why="the picture is frozen")          # a living camera always has a little noise
         p, q, good = follow(g0, g, pick_points(g0))

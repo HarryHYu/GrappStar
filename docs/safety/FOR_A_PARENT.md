@@ -9,8 +9,8 @@ Everything here comes from the project's own papers. State of 24 December 2026.
 <!-- widths 17 83 -->
 | You may ask | The honest answer |
 |---|---|
-| **Is it dangerous now?** | A little, like other tool work. Envelope 1 has no battery, no springs and no motor. It has a sharp knife, a soldering iron, sharp drill points, and a cord pulled by hand with up to 15 kg: glasses on, nobody in line with the cord. |
-| **Is it dangerous later?** | **Yes, with springs.** The dart flies with up to 8.5 joules, over 100 times what a hard toy dart may have. It can blind an eye, and safety glasses do not stop it. One broken part can let it go off by itself. Only one thing protects people: **nobody is in front.** 20 m long and 10 m wide stay empty, from the first push until the launcher is seen to be empty. |
+| **Is it dangerous now?** | A little, like other tool work. Envelopes 1 to 3 have no battery in use, no springs and no motor. They have a sharp knife, a soldering iron, sharp drill points, and a cord pulled by hand with up to 15 kg: glasses on, nobody in line with the cord. |
+| **Is it dangerous later?** | **Yes, with springs.** The dart flies with up to 8.5 joules (the careful sum; the likely one is 6.7), over 100 times what a hard toy dart may have. It can blind an eye, and safety glasses do not stop it. One broken part can let it go off by itself. Only one thing protects people: **nobody is in front.** 20 m long and 10 m wide stay empty, from the first push until the launcher is seen to be empty. |
 | **And the batteries?** | They come later. Lithium batteries can burn, also when nothing is switched on. Smoke or fire: everybody out, close the door, call 000. |
 | **Is it allowed?** | **We do not know.** It may count as a firearm or a weapon in New South Wales. An adult asks the police Firearms Registry in writing, also whether the parts may be made and kept at home. The letter is in this folder. No spring goes on before they have answered in writing and allow it. |
 | **What does it cost?** | All parts together about A$956 in shops, from our own price list. The papers do not say how much of that is already bought: ask. |
@@ -22,7 +22,7 @@ Everything here comes from the project's own papers. State of 24 December 2026.
 | When | What |
 |---|---|
 | **Now** | Fill in the letter to the police and send it. Say which ground may be used: no pipes or cables below. |
-| **At a test on sand** | Be there all the time. |
+| **At a test on sand, at any pull over 5 kg, and when a motor turns the small screw** | Be there all the time. |
 | **Whenever a battery is charging** | Be at home and awake. Somebody awake stays in the room. Never at night. |
 | **Before the first spring** | Read the police's answer. Check and sign the risk form. Fill in the emergency card. Find private ground, 20 x 10 m, and the owner's yes. |
 | **At every shot, and at the 10 minute brake test** | Be there from start to end. You keep the four spring pins: without them nobody can load it. Look round and say "Clear". Anybody may shout "Stop". |
@@ -34,4 +34,4 @@ Everything here comes from the project's own papers. State of 24 December 2026.
 - If the drills get into real soil at all. Our sums disagree. The first test, 20 minutes by hand, shows it.
 - If the launcher works and stays safe as calculated. The real springs, the brake and the electronics are not tested yet.
 
-**You can say yes in steps.** Yes to envelope 1 is not a yes to springs. More to read: the hazard analysis (HAZARD_ANALYSIS in docs/safety, 4 pages) and the risk form (envelope 3).
+**You can say yes in steps.** Yes to envelopes 1 to 3 is not a yes to springs. More to read: the hazard analysis (HAZARD_ANALYSIS in docs/safety, 5 pages) and the risk form (envelope 5).

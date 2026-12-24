@@ -2,9 +2,11 @@
 
 > The new drills only fit the new body. Do not put them on the first plastic body. Do not print the black parts and the covers before the five measurements are in.
 
-**These files are new in round 11, in the folder WAIT_for_the_five_sizes:** round11_strong_black_parts_PPA-CF, round11_covers_PETG, round11_soft_parts_TPU, round11_drills_black_PPA-CF_or_PLA, round11_key_PLA. The other files are only here to have the set complete.
+**These three files are new in round 11. They lie in the folder WAIT_for_the_five_sizes and wait there:** round11_strong_black_parts_PPA-CF, round11_covers_PETG, round11_drills_black_PPA-CF_or_PLA. The other files are only here to have the set complete.
 
-One picture for each print file of the dart, seen from the front of the printer. The number in front of the name is the order. Everything at 0.2 mm layers and 100 % infill.
+**The order:** measure the first plastic dart, send the five sizes, wait for the answer. Then the drills, the strong black parts and the covers. **The soft parts and the key are new and do not wait:** folder print_now. The fit test is the same as before.
+
+One picture for each print file of the dart, seen from the front of the printer. Everything at 0.2 mm layers and 100 % infill.
 
 ## 1 dart fit test PLA
 
@@ -32,11 +34,11 @@ One picture for each print file of the dart, seen from the front of the printer.
 
 ## 3 dart test build PLA
 
-![The whole dart with the new body and the new drills in cheap PLA. You do not have to print it: it is there if you want to try the new shapes in plastic first. The orange parts need a brim. **PLA**, tree supports, build plate only, 8 mm brim on the six orange parts, 9 h 20, 145 g.](../pictures/3_dart_test_build_PLA.jpg "105 mm")
+![The whole dart with the new body and the new drills in cheap PLA. You do not have to print it: it is there if you want to try the new shapes in plastic first. The orange parts need a brim. **PLA**, tree supports, build plate only, 8 mm brim on the six orange parts, 9 h 20, 145 g.](../pictures/3_dart_test_build_PLA.jpg "148 mm")
 
 ## round11 strong black parts PPA-CF
 
-![The strong black parts, all on one plate. Only after the five measurements are in. **PPA-CF**, tree supports, build plate only, Don't support bridges on, 8 mm brim on the two orange parts, dry filament, 6 h 30, 99 g.](../pictures/4_dart_real_black_parts_PPA-CF.jpg "103 mm")
+![The strong black parts, all on one plate. Only after the five measurements are in. **PPA-CF**, tree supports, build plate only, Don't support bridges on, 8 mm brim on the two orange parts, dry filament, 6 h 30, 99 g.](../pictures/4_dart_real_black_parts_PPA-CF.jpg "165 mm")
 
 ## round11 covers PETG
 

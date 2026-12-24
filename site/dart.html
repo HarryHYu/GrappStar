@@ -12,6 +12,7 @@
 <link rel="stylesheet" href="css/edges.css">
 <link rel="stylesheet" href="css/site.css">
 
+<noscript><style>video[data-play],svg.draw:empty,body:not(.p-try) label.c,body:not(.p-try) .seg,.bench .open,.bench .told,.bench .pick,.again,.arrows,.stage,.pick.big{display:none!important}</style></noscript>
 </head>
 <body class="p-dart" data-kg="6" data-ready="6.6">
 <a class="skip" href="#main">Skip to the text</a>
@@ -45,26 +46,26 @@
   <div class="in">
     <div class="head"><h2>It holds like a tent peg</h2>
       <p class="lead">A peg leans away from the tent, so the rope drives it in deeper. The drills lean the same way. When the rope pulls the dart back, the soil pushes the drill arms further open, and there they meet a solid stop in the frame.</p></div>
-    <svg class="draw" viewBox="-60 -40 330 122" role="img" aria-label="The dart in the ground, seen from the side. The pull runs from the rope to a post in the tail, through the frame to a stop near the front, and down the drill arm into the soil."></svg>
+    <svg class="draw" viewBox="-60 -40 330 122" role="img" aria-label="The dart in the ground, seen from the side. The pull runs from the rope to a post in the tail, through the frame to a stop near the front, and down the drill arm into the soil."></svg><noscript><p class="capn">This drawing needs JavaScript. It shows: The dart in the ground, seen from the side. The pull runs from the rope to a post in the tail, through the frame to a stop near the front, and down the drill arm into the soil.</p></noscript>
     <div class="two even" style="margin-top:26px">
       <div>
         <label class="c" for="pull"><span>Pull on the rope <output class="v" id="pull-out" for="pull">30 N</output></span><input id="pull" type="range" min="0" max="75" step="1" value="30"></label>
-        <div class="holds mini" id="holds"></div>
+        <div class="holds mini" id="holds"><noscript><ul><li>Settled, moist garden soil: about 38 N, somewhere between 20 and 60</li><li>Freshly dug garden bed: about 17 N, somewhere between 10 and 28</li><li>Damp sand: about 14 N, somewhere between 8 and 25</li><li>Dry sand: about 6 N, somewhere between 3 and 14</li></ul></noscript></div>
         <p class="say told" aria-live="polite"></p>
         <fieldset class="seg"><legend>Which way the tips point</legend><div>
           <label><input type="radio" name="rake" id="rake-new" value="new" checked><span>Toward the rover, now</span></label>
           <label><input type="radio" name="rake" id="rake-old" value="old"><span>Away from it, November</span></label></div></fieldset>
       </div>
-      <dl class="reads">
+      <div><dl class="reads">
         <div><dt>On each stop</dt><dd id="r-stop" class="calc">79 N</dd></div>
         <div><dt>On the small arm motor</dt><dd id="r-motor" class="calc">0.00 N m</dd></div>
-        <p class="small dim">Calculated and simulated. The motor can give about 0.21 N m, so it must never carry the pull.</p>
       </dl>
+      <p class="small dim">Calculated and simulated. The motor can give about 0.21 N m, so it must never carry the pull.</p></div>
     </div>
   </div>
 </section>
 
-<section class="wide plastic"><video data-play data-poster="media/films/h_build_dart.jpg" muted loop playsinline controls preload="none" width="1280" height="720" aria-label="The dart goes together part by part: frame, motors, cells, boards, wires, drills, covers and last the nose"><source src="media/films/h_build_dart.mp4" type="video/mp4"></video><div class="say3"><h2>One piece carries everything</h2><p>Early darts sent the pull through a shell of two halves, some screws and a back plate. Now one print of nylon with carbon fibre does it alone. It is the first part in this film. The covers, the nose and the trays carry nothing. <span class="dim">Computer picture, calculated, not filmed.</span></p></div></section>
+<section class="wide plastic"><video data-play data-poster="media/films/h_build_dart.jpg" muted loop playsinline controls preload="none" width="1280" height="720" aria-label="The dart goes together part by part: frame, motors, cells, boards, wires, drills, covers and last the nose"><source src="media/films/h_build_dart.mp4" type="video/mp4"></video><noscript><a href="media/films/h_build_dart.mp4"><img src="media/films/h_build_dart.jpg" alt="Play the film: The dart goes together part by part: frame, motors, cells, boards, wires, drills, covers and last the nose" width="1280" height="720" loading="lazy" style="width:100%"></a></noscript><div class="say3"><h2>One piece carries everything</h2><p>Early darts sent the pull through a shell of two halves, some screws and a back plate. Now one print of nylon with carbon fibre does it alone. It is the first part in this film. The covers, the nose and the trays carry nothing. <span class="dim">Computer picture, calculated, not filmed.</span></p></div></section>
 <section class="band plastic under">
   <div class="in">
     
@@ -86,11 +87,11 @@
       <p>The ring shows 80 random landings in the simulator, with the dart in the middle, seen end on. Each mark sits at the angle where it came to rest. The further out, the longer it took. All 80 stood up, and so did 45 more from set positions and on sand. Runs that only repeated another one are not counted.</p>
       <p class="say told" aria-live="polite">Point at a mark, or tap it, and the dart in the middle does it.</p>
       <button class="btn again" type="button">Another landing</button>
-      <p class="small dim" style="margin-top:20px">Flat, clean ground inside a program. Stones, grass and slopes were left out, so the real count will be lower.</p>
+      <p class="small dim" style="margin-top:20px">The ring shows flat, clean ground. A newer simulation has slopes too: on smooth ground, level or sloping by up to 15 degrees, the dart got up after 1409 of 1410 landings. On clods, in furrows and on steep slopes it failed more often. None of this was tested with a real dart yet, and the real count will be lower.</p>
     </div>
-    <svg class="draw" viewBox="-180 -176 360 352" role="img" aria-label="Round chart of 80 simulated landings. Belly landings are upright after about 4 seconds, landings on the back take up to 17 seconds."></svg>
+    <svg class="draw" viewBox="-180 -176 360 352" role="img" aria-label="Round chart of 80 simulated landings on flat ground. Belly landings are upright after about 4 seconds, landings on the back take up to 17 seconds."></svg><noscript><p class="capn">This drawing needs JavaScript. It shows: Round chart of 80 simulated landings on flat ground. Belly landings are upright after about 4 seconds, landings on the back take up to 17 seconds.</p></noscript>
   </div>
-  <figure class="late reel"><video data-play data-poster="media/films/d_righting.jpg" muted loop playsinline controls preload="none" width="1280" height="720" aria-label="The dart lands on its back, a long leg swings out and rolls it on to its belly"><source src="media/films/d_righting.mp4" type="video/mp4"></video><figcaption><b>Computer picture, calculated, not filmed.</b> <span class="dim">One landing of many. It runs slower than calculated, the turning a little faster.</span></figcaption></figure>
+  <figure class="late reel"><video data-play data-poster="media/films/d_righting.jpg" muted loop playsinline controls preload="none" width="1280" height="720" aria-label="The dart lands on its back, a long leg swings out and rolls it on to its belly"><source src="media/films/d_righting.mp4" type="video/mp4"></video><noscript><a href="media/films/d_righting.mp4"><img src="media/films/d_righting.jpg" alt="Play the film: The dart lands on its back, a long leg swings out and rolls it on to its belly" width="1280" height="720" loading="lazy" style="width:100%"></a></noscript><figcaption><b>Computer picture, calculated, not filmed.</b> <span class="dim">One landing of many. It runs slower than calculated, the turning a little faster.</span></figcaption></figure>
 </section>
 
 <section class="band clay ground g3">
@@ -99,7 +100,7 @@
       <p class="lead">The arms swing round a hinge, so no motor can push a drill along its own length. Only the weight of the dart does that, and the dart is light.</p>
       <p>A gentle pull on the rope helps, because the tips point back toward the rover. So the winch pulls softly while the dart drills. Pull too hard, and the tips skate over the ground.</p>
       <p>Very hard ground is no help: it holds more, but the drills would stop before they are all the way in.</p>
-      <p>Is that enough to start a printed drill in real soil? <b>Two separate sums from December do not agree.</b> For ordinary garden soil and a gentle pull, one says that the drills stop after about 4 mm. The other says that up to every second one gets in. Both see better chances in a freshly dug bed and in damp sand. They use the hardness of 170 garden plots that others measured.</p>
+      <p>Is that enough to start a printed drill in real soil? <b>In settled garden soil mostly not, by two sums from December.</b> With a gentle pull the drills stop after 4 to 11 mm there, and only 15 to 26 of 100 such soils let them past 2 cm. In a freshly dug bed it is 40 to 81 of 100, in damp sand 94 or more. The sums use the hardness of 170 garden plots and tests with turning tips, all measured by others.</p>
       <p>These are sums, not tests. One drill turned by hand can answer it in one afternoon. That is why it is the first test on the list.</p></div>
     <table class="bite"><caption>Push on each drill tip, calculated by hand</caption>
       <thead><tr><th scope="col">Pull on the rope</th><th scope="col">Push on each tip</th></tr></thead>
@@ -111,7 +112,7 @@
       </tbody></table>
   </div>
   <figure class="late"><img src="media/photo-earth.webp" alt="Close up: an orange drill with crumbs of earth on its thread, its point in brown clods, the dark body of the dart behind it" width="1800" height="1012" loading="lazy" decoding="async"><figcaption>The first two centimetres are the open question. Rendered from the drawings, not a photograph.</figcaption></figure>
-  <figure class="late reel"><video data-play data-poster="media/films/e_drills.jpg" muted loop playsinline controls preload="none" width="1280" height="720" aria-label="Both drills swing down and screw themselves into cut-open soil"><source src="media/films/e_drills.mp4" type="video/mp4"></video><figcaption><b>Computer picture, calculated, not filmed.</b> <span class="dim">The way it should go, about twice as fast as calculated. In real soil nobody has seen it yet.</span></figcaption></figure>
+  <figure class="late reel"><video data-play data-poster="media/films/e_drills.jpg" muted loop playsinline controls preload="none" width="1280" height="720" aria-label="Both drills swing down and screw themselves into cut-open soil"><source src="media/films/e_drills.mp4" type="video/mp4"></video><noscript><a href="media/films/e_drills.mp4"><img src="media/films/e_drills.jpg" alt="Play the film: Both drills swing down and screw themselves into cut-open soil" width="1280" height="720" loading="lazy" style="width:100%"></a></noscript><figcaption><b>Computer picture, calculated, not filmed.</b> <span class="dim">The way it should go, about twice as fast as calculated. In real soil nobody has seen it yet.</span></figcaption></figure>
 </section>
 
 <section class="cut">
@@ -131,7 +132,7 @@
 
 <section class="band topsoil ground">
   <div class="in">
-    <figure class="late reel"><video data-play data-poster="media/films/k_glass.jpg" muted loop playsinline controls preload="none" width="1280" height="720" aria-label="The dart turns and its shell becomes clear like glass, inside are two batteries, circuit boards with wires and four motors, then the leg and the drills move"><source src="media/films/k_glass.mp4" type="video/mp4"></video><figcaption><b>Computer picture, calculated, not filmed.</b> <span class="dim">The shell turned to glass. The leg and the arms move faster than calculated.</span></figcaption></figure>
+    <figure class="late reel"><video data-play data-poster="media/films/k_glass.jpg" muted loop playsinline controls preload="none" width="1280" height="720" aria-label="The dart turns and its shell becomes clear like glass, inside are two batteries, circuit boards with wires and four motors, then the leg and the drills move"><source src="media/films/k_glass.mp4" type="video/mp4"></video><noscript><a href="media/films/k_glass.mp4"><img src="media/films/k_glass.jpg" alt="Play the film: The dart turns and its shell becomes clear like glass, inside are two batteries, circuit boards with wires and four motors, then the leg and the drills move" width="1280" height="720" loading="lazy" style="width:100%"></a></noscript><figcaption><b>Computer picture, calculated, not filmed.</b> <span class="dim">The shell turned to glass. The leg and the arms move faster than calculated.</span></figcaption></figure>
     <div class="two even">
       <ul class="rows">
         <li><b>Two drills</b>, printed screws with the motor inside. They turn opposite ways, about 60 turns a minute on the dart's own battery. Down in 9 to 15 seconds, if the soil lets them.</li>
@@ -162,10 +163,10 @@
   <div class="cols">
     <div class="small dim m"><p>State of 23 December 2026. No complete machine exists yet, nothing of this version has been fired, and no drill of it has been in soil. Hollow figures on this site are calculated, solid ones are real.</p><p>Pictures are rendered from the drawings. Built with the help of AI.</p></div>
     <ul class="small"><li><a href="dart.html">Dart</a></li><li><a href="launcher.html">Launcher</a></li><li><a href="films.html">Films</a></li><li><a href="proof.html">Proof</a></li></ul>
-    <ul class="small"><li><a href="why.html">Why</a></li><li><a href="build.html">Build</a></li><li><a href="next.html">Next</a></li><li><a href="try.html">Try it</a></li><li><a href="proof.html#made">How it was made</a></li><li><a href="story.html">How it got here</a></li></ul>
+    <ul class="small"><li><a href="why.html">Why</a></li><li><a href="build.html">Build</a></li><li><a href="next.html">Next</a></li><li><a href="try.html">Try it</a></li><li><a href="proof.html#made">How it was made</a></li><li><a href="story.html">How it got here</a></li><li><a href="data.html">Open data</a></li></ul>
   </div>
 </footer>
-<script src="app/site.js" data-run="js/dart-page.js" defer></script>
+<script src="app/site.js" data-run="js/dart-page.js" defer onerror="document.documentElement.className='broken'"></script>
 
 </body>
 </html>

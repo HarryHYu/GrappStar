@@ -1,0 +1,226 @@
+{
+ "GARDEN_PULL_TEST_plate_PLA.3mf": {
+  "thick_stick": {
+   "high": 103,
+   "moves_mm": 0.03
+  },
+  "long_screw": {
+   "high": 103,
+   "moves_mm": 0.07
+  },
+  "wide_screw": {
+   "high": 78,
+   "moves_mm": 0.03
+  },
+  "thin_stick": {
+   "high": 88,
+   "moves_mm": 0.16
+  },
+  "dart_drill": {
+   "high": 88,
+   "moves_mm": 0.6
+  },
+  "folded_plough": {
+   "high": 70,
+   "moves_mm": 0.07
+  }
+ },
+ "LONG_SCREW_TEST_plate_PLA.3mf": {
+  "long_screw_right": {
+   "high": 193,
+   "moves_mm": 9.85
+  },
+  "long_screw_left": {
+   "high": 193,
+   "moves_mm": 9.85
+  }
+ },
+ "set_before_2_slide_PLA.3mf": {
+  "coupler": {
+   "high": 70,
+   "moves_mm": 0.05
+  }
+ },
+ "quick_scoop_PLA.3mf": {
+  "quick_scoop": {
+   "high": 133,
+   "moves_mm": 0.61
+  }
+ },
+ "middle_scoop_PLA.3mf": {
+  "middle_scoop": {
+   "high": 230,
+   "moves_mm": 0.42
+  }
+ },
+ "DRILL_ENDS_1_with_knob_PLA.3mf": {
+  "today_knob": {
+   "high": 86,
+   "moves_mm": 0.46
+  },
+  "thin_knob": {
+   "high": 86,
+   "moves_mm": 0.96
+  },
+  "lips_knob": {
+   "high": 86,
+   "moves_mm": 0.59
+  },
+  "wire_knob": {
+   "high": 75,
+   "moves_mm": 0.26
+  }
+ },
+ "DRILL_ENDS_2_real_hub_PLA.3mf": {
+  "today_hub": {
+   "high": 98,
+   "moves_mm": 0.57
+  },
+  "thin_hub": {
+   "high": 98,
+   "moves_mm": 1.1
+  },
+  "lips_hub": {
+   "high": 98,
+   "moves_mm": 0.72
+  },
+  "wire_hub": {
+   "high": 88,
+   "moves_mm": 0.35
+  }
+ },
+ "1_launcher_by_hand_PLA_1_of_7_with_brim.3mf": {
+  "hand_crank": {
+   "high": 75,
+   "moves_mm": 0.01
+  },
+  "winch_frame": {
+   "high": 82,
+   "moves_mm": 0.0
+  },
+  "winch_shaft": {
+   "high": 144,
+   "moves_mm": 0.08
+  }
+ },
+ "1_launcher_by_hand_PLA_5_of_7_with_brim.3mf": {
+  "launch_carriage_yoke": {
+   "high": 140,
+   "moves_mm": 0.11
+  },
+  "launch_rail_front": {
+   "high": 224,
+   "moves_mm": 0.04
+  }
+ },
+ "1_launcher_by_hand_PLA_6_of_7_with_brim.3mf": {
+  "launch_gear_stub": {
+   "high": 80,
+   "moves_mm": 0.01
+  },
+  "launch_sleeve": {
+   "high": 106,
+   "moves_mm": 0.02
+  }
+ },
+ "1_launcher_by_hand_PLA_7_of_7_with_brim.3mf": {
+  "dummy_dart": {
+   "high": 160,
+   "moves_mm": 0.01
+  },
+  "launch_rail_rear": {
+   "high": 213,
+   "moves_mm": 0.04
+  }
+ },
+ "3_launcher_motor_side_PLA_3_of_4_with_brim.3mf": {
+  "drum_coupler": {
+   "high": 60,
+   "moves_mm": 0.0
+  }
+ },
+ "3_launcher_motor_side_PLA_4_of_4_with_brim.3mf": {
+  "drum_shaft": {
+   "high": 97,
+   "moves_mm": 0.03
+  }
+ },
+ "5_launcher_strong_parts_PPACF_with_brim.3mf": {
+  "drum_shaft": {
+   "high": 97,
+   "moves_mm": 0.02
+  },
+  "launch_carriage_yoke": {
+   "high": 140,
+   "moves_mm": 0.07
+  },
+  "launch_gear_stub": {
+   "high": 80,
+   "moves_mm": 0.01
+  },
+  "launch_sleeve": {
+   "high": 106,
+   "moves_mm": 0.01
+  },
+  "winch_shaft": {
+   "high": 144,
+   "moves_mm": 0.04
+  }
+ },
+ "table_plate_common_PLA.3mf": {
+  "scoop": {
+   "high": 71,
+   "moves_mm": 0.89
+  },
+  "small_scoop": {
+   "high": 51,
+   "moves_mm": 1.06
+  },
+  "flat_scoop": {
+   "high": 67,
+   "moves_mm": 0.58
+  },
+  "plough": {
+   "high": 80,
+   "moves_mm": 4.66
+  }
+ },
+ "TABLE_TEST_plate_PLA.3mf": {
+  "screw": {
+   "high": 59,
+   "moves_mm": 1.91
+  }
+ },
+ "DRILL_GUIDE_PLA.3mf": {
+  "stand": {
+   "high": 84,
+   "moves_mm": 0.01
+  },
+  "rod": {
+   "high": 102,
+   "moves_mm": 0.13
+  }
+ },
+ "winch_rescue_PLA.3mf": {
+  "rescue_crank": {
+   "high": 50,
+   "moves_mm": 0.01
+  }
+ },
+ "DROP_TEST_plate_PLA.3mf": {
+  "body": {
+   "high": 90,
+   "moves_mm": 0.01
+  }
+ },
+ "WEEKEND_TEST_all_parts_PLA.3mf": {
+  "handle": {
+   "high": 54,
+   "moves_mm": 0.0
+  },
+  "plough": {
+   "high": 110,
+   "moves_mm": 0.03
+  }
+ }
+}

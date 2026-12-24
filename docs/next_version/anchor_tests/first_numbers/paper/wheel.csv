@@ -1,0 +1,18 @@
+# table: grams of the full cup; cart_weight 240, or 219 / 262 when the other cup of the thread check was 70 / 100 g. outside: highest kg; cart_weight = kg of the cart with its load
+where,round,blocked,turning,cart_weight,note
+table,1,,,240,
+table,2,,,240,
+table,3,,,240,
+table,4,,,240,
+table,5,,,240,
+table,6,,,240,
+table,7,,,240,
+table,8,,,240,
+outside,1,,,5,
+outside,2,,,5,
+outside,3,,,5,
+outside,4,,,5,
+outside,5,,,5,
+outside,6,,,5,
+outside,7,,,5,
+outside,8,,,5,

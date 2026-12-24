@@ -38,7 +38,7 @@ One picture for each print file of the dart, seen from the front of the printer.
 
 ## round11 strong black parts PPA-CF
 
-![The strong black parts, all on one plate. Only after the five measurements are in. **PPA-CF**, tree supports, build plate only, Don't support bridges on, 8 mm brim on the two orange parts, dry filament, 6 h 30, 99 g.](../pictures/4_dart_real_black_parts_PPA-CF.jpg "165 mm")
+![The strong black parts, all on one plate. Only after the five measurements are in. **PPA-CF**, tree supports, build plate only, Don't support bridges on, 8 mm brim on the two orange parts, dry filament, 6 h 35, 99 g.](../pictures/4_dart_real_black_parts_PPA-CF.jpg "165 mm")
 
 ## round11 covers PETG
 

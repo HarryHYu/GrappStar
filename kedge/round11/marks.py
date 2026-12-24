@@ -8,7 +8,7 @@ DEEP, TRAY = 0.4, 0.2
 def letter(c, h, w=1.0):
     """outline of one letter, h high, strokes w wide, its middle at 0, 0"""
     a, b = h / 2 - w / 2, .32 * h; bow = lambda cx, cy, rx, ry, t0, t1: [(cx + rx * math.cos(t), cy + ry * math.sin(t)) for t in np.radians(np.linspace(t0, t1, 15))]
-    S = {"L": [[(-b, a), (-b, -a), (b, -a)]], "1": [[(0, a), (0, -a)]], "T": [[(-b, a), (b, a)], [(0, a), (0, -a)]], "E": [[(b, a), (-b, a), (-b, -a), (b, -a)], [(-b, 0), (.7 * b, 0)]],
+    S = {"L": [[(-b, a), (-b, -a), (b, -a)]], "S": [[*bow(0, a / 2, b, a / 2, 25, 270), *bow(0, -a / 2, b, a / 2, 90, -155)]], "1": [[(0, a), (0, -a)]], "T": [[(-b, a), (b, a)], [(0, a), (0, -a)]], "E": [[(b, a), (-b, a), (-b, -a), (b, -a)], [(-b, 0), (.7 * b, 0)]],
          "R": [[(-b, -a), (-b, a), *bow(b - a / 2, a / 2, a / 2, a / 2, 90, -90), (-b, 0)], [(b - a / 2, 0), (b, -a)]], "D": [[(-b, -a), (-b, a), *bow(b - a, 0, a, a, 90, -90), (-b, -a)]],
          "U": [[(-b, a), (-b, b - a), *bow(0, b - a, b, b, 180, 360), (b, a)]], "M": [[(-1.2 * b, -a), (-1.2 * b, a), (0, -.2 * a), (1.2 * b, a), (1.2 * b, -a)]], "Y": [[(-b, a), (0, 0), (b, a)], [(0, 0), (0, -a)]]}[c]
     return unary_union([LineString(s).buffer(w / 2, 6) for s in S])

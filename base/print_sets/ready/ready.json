@@ -878,8 +878,8 @@
    "Detected missing Voronoi vertex, input polygons will be rotated back and forth."
   ],
   "moved_in_program_mm": 0.0,
-  "time_h": 10.6,
-  "grams": 355.47,
+  "time_h": 10.62,
+  "grams": 355.45,
   "filament": "PLA",
   "printer": "Bambu Lab X2D",
   "nozzle": "1",
@@ -954,7 +954,7 @@
   ],
   "bad": [],
   "prusaslicer": {
-   "time_h": 11.5,
+   "time_h": 11.53,
    "grams": 367.8
   }
  },
@@ -980,8 +980,8 @@
    "Detected missing Voronoi vertex, input polygons will be rotated back and forth."
   ],
   "moved_in_program_mm": 0.0,
-  "time_h": 6.29,
-  "grams": 202.94,
+  "time_h": 6.3,
+  "grams": 202.92,
   "filament": "PLA",
   "printer": "Bambu Lab X2D",
   "nozzle": "1",
@@ -2070,8 +2070,8 @@
   ],
   "log": [],
   "moved_in_program_mm": 0.0,
-  "time_h": 6.26,
-  "grams": 119.24,
+  "time_h": 6.27,
+  "grams": 119.22,
   "filament": "PPA-CF",
   "printer": "Bambu Lab X2D",
   "nozzle": "1",
@@ -2365,8 +2365,8 @@
   ],
   "log": [],
   "moved_in_program_mm": 0.0,
-  "time_h": 21.8,
-  "grams": 457.92,
+  "time_h": 21.79,
+  "grams": 457.9,
   "filament": "PPA-CF",
   "printer": "Bambu Lab X2D",
   "nozzle": "1",
@@ -2529,8 +2529,8 @@
   ],
   "bad": [],
   "prusaslicer": {
-   "time_h": 21.0,
-   "grams": 496.6
+   "time_h": 21.02,
+   "grams": 496.5
   }
  },
  "6_motor_strong_parts_PPACF.3mf": {

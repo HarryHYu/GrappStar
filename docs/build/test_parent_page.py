@@ -23,7 +23,7 @@ PAPERS = {S + "SAFE_THIS_WEEK.md": r".", S + "SMALL_TESTS_CARD.md": WORDS + r"|\
 SAME = [("the highest pull, kg", S + "SMALL_TESTS_CARD.md", r"both big screws, plate, ploughs \| (\d+) kg", r"up to (\d+) kg"),
         ("an adult is there from, kg", S + "SMALL_TESTS_CARD.md", r"An adult is there for pulls over (\d+) kg", r"No pull over (\d+) kg without an adult"),
         ("garden starts at", T + "GARDEN_DAY.md", r"Start at (\d+:\d\d)", r"from (\d+:\d\d) \| Garden"), ("sand starts at", T + "SAND_DAY_PLAN.md", r"start at (\d+:\d\d)", r"from (\d+:\d\d) \| Sand"),
-        ("pulls on a garden morning", T + "GARDEN_DAY.md", r"Day one: rounds 1 to 6, (\d+) pulls", r"Garden: (\d+) pulls"), ("pulls on the first sand morning", T + "SAND_DAY_PLAN.md", r"6 rounds, (\d+) pulls", r"a stuck cart, (\d+) pulls"),
+        ("pulls on a garden morning", T + "GARDEN_DAY.md", r"Day one: rounds 1 to 6, (\d+) pulls", r"Garden: (\d+) pulls"), ("pulls on the first sand morning", T + "SAND_DAY_PLAN.md", r"locked as first and last pull, (\d+) pulls", r"a stuck cart, (\d+) pulls"),
         ("big prints start at", S + "SAFE_THIS_WEEK.md", r"Big plates start at (\d+)", r"Big prints start at (\d+)"), ("the drill test goes down, cm", S + "SAFE_THIS_WEEK.md", r"The drill test \((\d+) cm\)", r"turned (\d+) cm deep"),
         ("Conrad ends", "docs/report/FILMING_PLAN_2.md", r"Conrad, hand-in (\d+) January", r"pay on (\d+) January", 1), ("Diamond ends", "docs/report/FILMING_PLAN_2.md", r"Diamond, written round, (\d+) January", r"Diamond[^.|]*? on (\d+) January", 2)]
 NEVER = [r"no spring and no shot\. Later only if the police have allowed it in writing", r"at home and awake until it ends", r"only with you in the room", r"call 000", r"byda\.com\.au"]

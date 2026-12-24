@@ -11,7 +11,7 @@ Marks: **any** false after any first number. **drill, screw, garden, cart, scoop
 - [drill] `README.md` Nothing is tested.
 - [stays] `README.md` …Windows type `py` instead of `python3` and use the program Git Bash (not tried on Windows).…
 - [any] `docs/report/GrappStar_Report.md` A design study of a small rover recovery system, before field tests.
-- [stays] `docs/report/GrappStar_Report.md` No shot has been fired with the present design.
+- [stays] `docs/report/GrappStar_Report.md` No shot has ever been fired.
 - [drill] `docs/report/GrappStar_Report.md` No drill of the dart has been in soil.
 - [stays] `docs/report/GrappStar_Report.md` So every number for distance, turning upright and holding force in this report comes from a calculation or a simulation.
 - [stays] `docs/report/GrappStar_Report.md` These are guesses, not measured chances.

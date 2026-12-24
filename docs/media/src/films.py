@@ -757,14 +757,14 @@ def o_scoop_cut():
 @film(6.0, blur=True)
 def p_drill_cut():
     """garden soil cut open along the near drill: the dart lies on the ground, the arms swing down, the drills turn in until they are all the way in, the line gets tight, and the wedge of soil
-    that would have to be pushed out is tinted. Arm angle and turns from the mission's data; the left drill has a left-hand thread, so it turns the other way round than in that data"""
+    that would have to be pushed out is tinted. Arm angle and turns from the mission's data"""
     import drillcut as K, scoopcut
-    m = Mission(near=S.NEAR); e = m.ev; tm = tmap([(0, e["deploy0"] - 0.05), (0.35, e["deploy0"]), (4.15, e["anchored"]), (6.0, e["anchored"] + 0.01)]); TIGHT, GLOW = (4.30, 4.70), (4.85, 5.35); arm = lambda s: m.joints(tm(s))["dart_pod_L"]; turn = lambda s: -abs(m.joints(tm(s))["dart_auger_L"])          # sounds read these times
+    m = Mission(near=S.NEAR); e = m.ev; tm = tmap([(0, e["deploy0"] - 0.05), (0.35, e["deploy0"]), (4.15, e["anchored"]), (6.0, e["anchored"] + 0.01)]); TIGHT, GLOW = (4.30, 4.70), (4.85, 5.35); arm = lambda s: m.joints(tm(s))["dart_pod_L"]; turn = lambda s: m.joints(tm(s))["dart_auger_L"]          # sounds read these times
     G.rope(col=CORD); d = D.Dart(dirt=0.10); soil = K.Soil(); line = K.Cord(soil, CORD); ride = K.Riders(soil, arm, turn, next(q / 50 for q in range(300) if arm(q / 50) > 19.0), 4.1); scoopcut.behind(); E.sun_sky(float(OPT.get("az", 306.0)), float(OPT.get("el", 27.0)), 4.4, 1.0); cam = E.camera((-0.01, -0.6, 0.08), (-0.01, 0, 0), 70, 13.0, (-0.01, K.CUT, 0)); A = [d.g[k] for k in ("podL", "podR", "augL", "augR")]
     def dart(s): a, b = arm(max(s, 0)), turn(max(s, 0)); d.pose(podL=a, podR=a, augL=b, augR=-b, root=K.ROOT)
     def fr(i):
         s = i / FPS; u = ease((s - 0.3) / 4.2); w = 0.330 - 0.085 * u; x, z = 0.004 - 0.016 * u, -0.004 - 0.008 * u; y = K.CUT - w * 70 / 36; cam_key(cam, (x, y, z + 0.075), (x, K.CUT, z), 70, (x, K.CUT, z)); g = arm(s); k = min(1.0, max(0.0, (g - 17) / 26)); blurred(A, i, dart, s); bpy.context.scene.frame_set(i + 10)
-        soil.set(g, 0.55 * ease((s - GLOW[0]) / (GLOW[1] - GLOW[0]))); ride.set(s); line.set(1 - ease((s - TIGHT[0]) / (TIGHT[1] - TIGHT[0])), g); d.set_dirt(0.10, 0.0, {q: 0.10 + 0.45 * k for q in ("drill_leg_L_auger", "drill_leg_R_auger")})
+        soil.set(g, 0.85 * ease((s - GLOW[0]) / (GLOW[1] - GLOW[0]))); ride.set(s); line.set(1 - ease((s - TIGHT[0]) / (TIGHT[1] - TIGHT[0])), g); d.set_dirt(0.10, 0.0, {q: 0.10 + 0.45 * k for q in ("drill_leg_L_auger", "drill_leg_R_auger")})
     return fr
 
 

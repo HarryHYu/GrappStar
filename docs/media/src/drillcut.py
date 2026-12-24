@@ -23,7 +23,8 @@ def material(name, kind):
     if kind == "grain": c = n.node("ShaderNodeAttribute", attribute_type="INSTANCER", attribute_name="tone").outputs["Color"]; g = n.node("ShaderNodeAttribute", attribute_type="INSTANCER", attribute_name="glow").outputs["Fac"]; q = n.noise(n.obj(), 2.2, 3.0, 0.7); c = n.mix(n.mul(n.remap(q, 0.35, 0.7), 0.4), c, srgb("#3b2a1c")); nrm = n.bump(q, 0.15, 0.7)
     else:
         c = n.attr("tone", "Color"); g = n.attr("glow"); p = n.vm("SCALE", n.geo().outputs["Position"], scale=1000.0); f = n.voro(p, 1.1, "F1"); q = n.noise(p, 0.8, 4.0, 0.72); c = n.mix(n.mul(n.remap(q, 0.35, 0.7), 0.45), c, srgb("#3f2d1e")); nrm = n.bump(n.add(n.mul(f, -0.8), q), 0.0006, 0.9)
-    b = n.bsdf(base=c, rough=0.9, spec=0.22, normal=nrm, emit=(1.0, 0.33, 0.035, 1)); s = n.node("ShaderNodeValue"); s.name = "GLOW"; s.outputs[0].default_value = 0.0; n.put(b.inputs["Emission Strength"], n.mul(g, s.outputs[0])); return n.finish(b)
+    s = n.node("ShaderNodeValue"); s.name = "GLOW"; s.outputs[0].default_value = 0.0; t = n.mul(g, s.outputs[0]); c = n.mix(t, c, n.mix(1.0, n.mix(0.55, c, (0.30, 0.30, 0.30, 1)), (3.6, 1.15, 0.16, 1), "MULTIPLY"))          # the tint: the soil's own light and dark stays in it
+    b = n.bsdf(base=c, rough=0.9, spec=0.22, normal=nrm, emit=(1.0, 0.33, 0.035, 1)); n.put(b.inputs["Emission Strength"], n.mul(t, 0.10)); return n.finish(b)
 
 
 PAL = [("#6b4d34", 0.013), ("#7c5a3c", 0.012), ("#5d4330", 0.009), ("#8e6a47", 0.014), ("#74543a", 0.010), ("#a37d55", 0.016), ("#8a6746", 0.03)]
@@ -78,11 +79,11 @@ class Soil:
 
     def wedge(s, x, z):
         """the soil that has to be pushed out: between the drill, the slip line that rises from the tip, and the ground"""
-        x, z = np.asarray(x, float), np.asarray(z, float); a = way(FULL); front = (x - PIV[0]) * a[1] - (z - PIV[1]) * a[0]; k = math.tan(math.radians(SLIP)); slip = (z - TIP[1]) + k * (x - TIP[0]); return ((slip > 0) & (front > 0) & (z > TIP[1])).astype(float)
+        x, z = np.asarray(x, float), np.asarray(z, float); a = way(FULL); front = (x - PIV[0]) * a[1] - (z - PIV[1]) * a[0]; k = math.tan(math.radians(SLIP)); slip = (z - TIP[1]) + k * (x - TIP[0]); return ((slip > 0) & (front > 0) & (z > TIP[1])) * (1 - 0.75 * ss(-0.010, 0.003, z))          # it fades towards the ground under the dart
 
     def over(s, x, y):
         """the same wedge seen on the ground; it gets wider towards the drills: side = sqrt(cot b^2 + 2 cot a cot b) x depth, as in the formula"""
-        ca, cb = 1 / math.tan(math.radians(FULL)), 1 / math.tan(math.radians(SLIP)); side = -TIP[1] * math.sqrt(cb ** 2 + 2 * ca * cb); u = (x - OUT[0]) / (ENTRY[0] - OUT[0]); return ((u > 0) & (u < 1) & (np.abs(y) < 0.031 + side * np.clip(u, 0, 1))).astype(float)
+        ca, cb = 1 / math.tan(math.radians(FULL)), 1 / math.tan(math.radians(SLIP)); side = -TIP[1] * math.sqrt(cb ** 2 + 2 * ca * cb); u = (x - OUT[0]) / (ENTRY[0] - OUT[0]); return 0.25 * ((u > 0) & (u < 1) & (np.abs(y) < 0.031 + side * np.clip(u, 0, 1)))
 
     def lift(s, x, y, deg):
         """how high the ground has come up over the two slots"""
@@ -102,14 +103,14 @@ class Soil:
 
 class Riders:
     """crumbs that come out of the ground in the groove of the thread, ride up a little and fall off beside the drill. They sit in the groove: for every turn 12 mm along the drill"""
-    def __init__(s, soil, deg, turn, t0, t1, n=1100):
+    def __init__(s, soil, deg, turn, t0, t1, n=1700):
         """deg, turn: arm angle and drill angle (degrees, below 0) at a film second"""
-        r = np.random.default_rng(77); s.soil, s.deg, s.turn = soil, deg, turn; s.b = np.sort(r.uniform(t0, t1, n)); s.phi = r.uniform(-0.1, 1.45, n); s.size = 0.0004 + 0.0013 * r.random(n) ** 2.2; s.long = r.uniform(0.002, 0.017, n); s.o = Stones("riders", n, soil.m[0], r); s.o.tone(np.clip(np.array([rgb(h) for h in ("#6b4d34", "#7c5a3c", "#8e6a47")])[r.integers(0, 3, n)] * r.uniform(0.75, 1.25, n)[:, None], 0, 0.9)); s.n = n
+        r = np.random.default_rng(77); s.soil, s.deg, s.turn = soil, deg, turn; s.b = np.sort(r.uniform(t0, t1, n)); s.phi = r.uniform(-0.1, 1.45, n); s.size = 0.00045 + 0.0014 * r.random(n) ** 1.8; s.long = r.uniform(0.002, 0.017, n); s.o = Stones("riders", n, soil.m[0], r); s.o.tone(np.clip(np.array([rgb(h) for h in ("#6b4d34", "#7c5a3c", "#8e6a47")])[r.integers(0, 3, n)] * r.uniform(0.75, 1.25, n)[:, None], 0, 0.9)); s.n = n
         s.lx, s.ly, s.hop = r.normal(0.002, 0.007, n), -np.abs(r.normal(0, 0.006, n)) , r.uniform(0.001, 0.006, n); s.side = r.random(n) < 0.5
         s.s0 = np.empty(n)
         for i, b in enumerate(s.b): e = PIV[1] / math.sin(math.radians(deg(b))) * 1000; c = 8.03 - 12 * (s.phi[i] - math.radians(turn(b))) / (2 * math.pi); s.s0[i] = c + 12 * math.ceil((e - c) / 12)          # the groove just under the ground
     def at(s, i, t):
-        a = s.deg(t); q = s.s0[i] + 12 * math.radians(s.turn(t) - s.turn(s.b[i])) / (2 * math.pi); w = way(a); up = np.array([-w[1], w[0]]) * -1.0; up = up if up[1] > 0 else -up; core = 4.0 + 0.9 * s.size[i] * 1000; p = PIV + q / 1000 * w + up * core / 1000 * math.sin(s.phi[i]); return q, np.array([p[0], CUT - core / 1000 * math.cos(s.phi[i]), p[1]])
+        a = s.deg(t); q = s.s0[i] + 12 * math.radians(s.turn(t) - s.turn(s.b[i])) / (2 * math.pi); w = way(a); up = np.array([-w[1], w[0]]) * -1.0; up = up if up[1] > 0 else -up; ft = 102.6 - q; core = 3.0 + 0.042 * (ft - 14.5) + 0.35 * max(0.0, ft - 57.5) + 0.55 * s.size[i] * 1000; p = PIV + q / 1000 * w + up * core / 1000 * math.sin(s.phi[i]); return q, np.array([p[0], CUT - core / 1000 * math.cos(s.phi[i]), p[1]])
     def set(s, t):
         P, S_ = np.zeros((s.n, 3)), np.zeros(s.n)
         for i in range(s.n):

@@ -57,10 +57,8 @@ OLD = re.compile(r"^(kedge/(dist_|out|gs/|site/|round\d/|round10|pack_gs|pack_pr
 # tests, lists of old values and the report of an old finding quote them on purpose
 QUOTES = re.compile(r"(^|/)test_[^/]*\.py$|^docs/build/machine_numbers\.py$|^docs/safety/(facts_25\.py|THE_25_FACTS\.md|three_rules/)|^scripts/reproduce/|DRY_GROUND|^docs/safety/(HAZARD_ANALYSIS|READER_)|BLACK_PLASTIC")
 # known old values in files of other sessions, told on 24 December: (fact, file) -> owner. A repaired one may be taken out of the list
-ROPE, ZONE, HOT, DART = FACTS[18][0], FACTS[19][0], FACTS[1][0], FACTS[13][0]
-WAIT = {(ROPE, "jetson/README.md"): "rover program", (ROPE, "jetson/grappstar/cli.py"): "rover program", (ROPE, "jetson/grappstar/desk.py"): "rover program", (ROPE, "jetson/grappstar/mission.py"): "rover program",
-        (ROPE, "jetson/grappstar/ui/static/index.html"): "rover program", (ROPE, B + "GrappStar_Build_Guide.md"): "follows the rover program", (ROPE, B + "GrappStar_Build_Guide.pdf"): "follows the rover program",
-        (HOT, "base/tools/pack.py"): "launcher prints"}
+HOT = FACTS[1][0]
+WAIT = {(HOT, "base/tools/pack.py"): "launcher prints"}
 
 
 def flat(t):

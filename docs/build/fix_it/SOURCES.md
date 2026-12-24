@@ -794,7 +794,7 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | docs/build/ELECTRONICS_BUILD.md:835 | \| Pack reads 0 V or one cell 0 V at the charge socket \| |
 | `c3` | Question: Is the program LiPo, BALANCE, 3S, 5.2 A or less? | docs/safety/BATTERY_CARD.md:8 | LiPo, BALANCE, 3S, 5.2 A or less. White plug in as well |
 | `c3n` | Answer: Stop. Set the right program | docs/safety/BATTERY_CARD.md:8 | LiPo, BALANCE, 3S, 5.2 A or less. White plug in as well |
-| `c32` | Question: Is the whole pack at 9.0 volts or more? | docs/build/ELECTRONICS_BUILD.md:1298 | Under 9.0 V at rest: do not recharge it. |
+| `c32` | Question: Is the whole pack at 9.0 volts or more? | docs/build/ELECTRONICS_BUILD.md:1299 | Under 9.0 V at rest: do not recharge it. |
 | `c32n` | Answer: It was run flat. Do not charge it | docs/safety/BATTERY_CARD.md:43 | Swollen, dented, wet or run flat, but cold |
 |  |  | docs/safety/BATTERY_CARD.md:43 | Do not charge it and do not use it. |
 | `c32y` | Answer: The pack is good. Plug everything in again | docs/safety/BATTERY_CARD.md:10 | \| Full \| 12.6 V \| 8.2 to 8.4 V \| |
@@ -1077,7 +1077,7 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `lr1n` | Answer: Clean the channel and the long edge of the sled | base/print_sets/BOOK_1_launcher_by_hand.pdf page 8 | until your nail feels no step |
 |  |  | base/stages/4_launcher/img/4_launcher.md:68 | A thin film of vaseline on the |
 |  |  | base/print_sets/BOOK_1_launcher_by_hand.pdf page 8 | The card does not go under. |
-| `lq1` | Question: Do you push it in from the LEFT, just in front of the cross piece? | docs/build/ELECTRONICS_BUILD.md:1319 | With the sled at the front there is no such place |
+| `lq1` | Question: Do you push it in from the LEFT, just in front of the cross piece? | docs/build/ELECTRONICS_BUILD.md:1320 | With the sled at the front there is no such place |
 | `lq1n` | Answer: From the left, in front of the cross piece | base/print_sets/BOOK_3_springs_and_shots.pdf page 2 | into the front window from 169 mm on |
 |  |  | firmware/base/BENCH_TEST.md:57 | never one behind it. |
 | `lq2` | Answer: Try it without springs | base/stages/4_launcher/img/4_launcher.md:85 | Hold it against the front edge of the window while it goes in |
@@ -1237,7 +1237,7 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `bu2` | Question: Does this cable carry data? | docs/build/src/13_troubleshooting.md:11 | charge-only USB cable; cable in the socket marked UART |
 | `bu2n` | Answer: Take a data cable | docs/build/src/13_troubleshooting.md:11 | data cable in the socket marked USB |
 | `bu3` | Question: Hold BOOT, tap RST, let go of BOOT. Is there a new port now? | firmware/base/README.md:25 | hold the BOOT button, tap RST, |
-| `bu3n` | Answer: Try another cable and another computer | docs/build/ELECTRONICS_BUILD.md:1109 | socket marked USB, data cable, settings in 5.7 |
+| `bu3n` | Answer: Try another cable and another computer | docs/build/ELECTRONICS_BUILD.md:1110 | socket marked USB, data cable, settings in 5.7 |
 | `bu4` | Question: Load the program. Does it write lines all the time now? | firmware/base/README.md:23 | **ESP32S3 Dev Module** |
 |  |  | firmware/base/README.md:33 | running by ten times a second |
 | `bu4y` | Answer: It works | firmware/base/README.md:33 | the base takes that for a drawn launcher, on purpose |
@@ -1265,7 +1265,7 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | firmware/base/WIRING.md:58 | Never connect the motor's green wire |
 | `bm5` | Question: Are the four plug wires at the driver firm? | firmware/base/WIRING.md:112 | R_EN GPIO6, L_EN GPIO7, VCC 3V3, GND to ESP32 GND |
 | `bm5n` | Answer: Push them on, then tape | firmware/base/WIRING.md:112 | RPWM GPIO4, LPWM GPIO5, R_EN GPIO6, L_EN GPIO7, VCC 3V3, GND to ESP32 GND |
-|  |  | docs/build/ELECTRONICS_BUILD.md:1032 | they shake loose on a rover |
+|  |  | docs/build/ELECTRONICS_BUILD.md:1033 | they shake loose on a rover |
 | `bm6` | Answer: Does the driver give volts to the motor? | firmware/base/BENCH_TEST.md:31 | meter between M+ and M- during a jog |
 | `bw1` | Answer: Swap the two motor wires | firmware/base/BENCH_TEST.md:31 | battery out, swap the two motor wires at M+ and M- |
 |  |  | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 10 | FORWARD: the top of the main gear |
@@ -1276,7 +1276,7 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `bf2` | Question: Does B+ beep steadily to B- on the driver? | firmware/base/WIRING.md:127 | **B+ to B- must NOT beep.** |
 | `bf2y` | Answer: Short at the driver | firmware/base/WIRING.md:120 | The BTS7960 has no protection against a reversed battery. |
 |  |  | firmware/base/WIRING.md:132 | no bare strand touching its neighbour |
-| `bf3` | Question: Does M+ or M- beep to B+ or B-, both ways round? | docs/build/ELECTRONICS_BUILD.md:1052 | M+ to B+ and M+ to B-: no steady beep both ways round |
+| `bf3` | Question: Does M+ or M- beep to B+ or B-, both ways round? | docs/build/ELECTRONICS_BUILD.md:1053 | M+ to B+ and M+ to B-: no steady beep both ways round |
 | `bf3y` | Answer: Take the motor wires off and measure again | docs/safety/EMERGENCY_CARD.md:15 | Do not use it again before the motor driver is changed or checked. |
 |  |  | firmware/base/WIRING.md:121 | from each wire to the motor's bare metal `OL` |
 | `bf4` | Answer: No short: the motor was blocked | docs/build/src/13_troubleshooting.md:18 | stall into a hard stop, or a short in the motor wires |
@@ -1288,39 +1288,39 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `bq2` | Answer: The driver board gets hot | firmware/base/WIRING.md:132 | Every motor and power screw terminal tight, no bare strand touching its neighbour. |
 |  |  | firmware/base/WIRING.md:138 | If anything is hot, smells or the motor moves on its own: unplug the battery at once. |
 | `bk1` | Question: Are the two 10 k resistors under the driver there? | firmware/base/WIRING.md:131 | R_EN to GND and L_EN to GND about 10 k. |
-| `bk1n` | Answer: Solder them in. No spring before that | docs/build/ELECTRONICS_BUILD.md:1010 | a 10 k from R_EN to GND and a 10 k from L_EN |
-|  |  | docs/build/ELECTRONICS_BUILD.md:1117 | \| Motor twitches while the ESP32 restarts or is flashed \| 10 k pull-downs missing \| B3 \| |
+| `bk1n` | Answer: Solder them in. No spring before that | docs/build/ELECTRONICS_BUILD.md:1011 | a 10 k from R_EN to GND and a 10 k from L_EN |
+|  |  | docs/build/ELECTRONICS_BUILD.md:1118 | \| Motor twitches while the ESP32 restarts or is flashed \| 10 k pull-downs missing \| B3 \| |
 | `bk2` | Answer: Then stop. The driver may be broken | firmware/base/BENCH_TEST.md:37 | the motor stops at once, stays off |
 |  |  | docs/safety/EMERGENCY_CARD.md:15 | Do not use it again before the motor driver is changed or checked. |
 | `br1` | Question: Does GND of the small computer beep to GND of the driver? | docs/build/src/13_troubleshooting.md:14 | the GND wire between ESP32 and BTS7960; short USB cable |
-| `br1n` | Answer: The black ground wire is loose | docs/build/ELECTRONICS_BUILD.md:1120 | B- screw or the GND wire L1-6 loose |
-|  |  | docs/build/ELECTRONICS_BUILD.md:1120 | never run with B- off |
+| `br1n` | Answer: The black ground wire is loose | docs/build/ELECTRONICS_BUILD.md:1121 | B- screw or the GND wire L1-6 loose |
+|  |  | docs/build/ELECTRONICS_BUILD.md:1121 | never run with B- off |
 | `br2` | Answer: USB cable and battery | docs/build/src/13_troubleshooting.md:14 | short USB cable; look for `BROWNOUT` |
 |  |  | docs/safety/BATTERY_CARD.md:11 | \| Charge again at \| 10.8 V (3.6 V a cell, resting) \| 7.2 V \| |
-| `bh_h` | Question: Press the lever. Does it beep, and stop when you let go? | docs/build/ELECTRONICS_BUILD.md:1065 | each lever pressed: its GPIO beeps to GND; let go: it does not |
+| `bh_h` | Question: Press the lever. Does it beep, and stop when you let go? | docs/build/ELECTRONICS_BUILD.md:1066 | each lever pressed: its GPIO beeps to GND; let go: it does not |
 | `bh_hy` | Answer: The lever is good | firmware/base/WIRING.md:96 | \| `SW_HOME`, right lever on the rail \| 21 \| `H` \| |
 |  |  | firmware/base/WIRING.md:97 | \| `SW_SEATED`, left lever on the rail \| 41 \| `S` \| |
 |  |  | firmware/base/WIRING.md:98 | \| `SW_INDEX`, lever on the gear stand \| 40 \| `I` \| |
-| `bh_h2` | Question: Does it beep ALL the time? | docs/build/ELECTRONICS_BUILD.md:1119 | \| A contact always reads closed \| its two screws touch, or a wire is pinched \| |
-| `bh_ha` | Answer: The two screw heads touch | docs/build/ELECTRONICS_BUILD.md:1119 | the screw heads must stand a little less than 1 mm apart; bend the lever |
+| `bh_h2` | Question: Does it beep ALL the time? | docs/build/ELECTRONICS_BUILD.md:1120 | \| A contact always reads closed \| its two screws touch, or a wire is pinched \| |
+| `bh_ha` | Answer: The two screw heads touch | docs/build/ELECTRONICS_BUILD.md:1120 | the screw heads must stand a little less than 1 mm apart; bend the lever |
 |  |  | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 11 | stuck closed, the base believes a dart is there and shoots empty |
 | `bh_hn` | Answer: The two screw heads never touch, or a wire is off | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 7 | The wire must be caught under the head. |
 |  |  | firmware/base/BENCH_TEST.md:71 | bend or clean the contact; the screws must part again by themselves |
-| `bh_s` | Question: Press the lever. Does it beep, and stop when you let go? | docs/build/ELECTRONICS_BUILD.md:1065 | each lever pressed: its GPIO beeps to GND; let go: it does not |
+| `bh_s` | Question: Press the lever. Does it beep, and stop when you let go? | docs/build/ELECTRONICS_BUILD.md:1066 | each lever pressed: its GPIO beeps to GND; let go: it does not |
 | `bh_sy` | Answer: The lever is good | firmware/base/WIRING.md:96 | \| `SW_HOME`, right lever on the rail \| 21 \| `H` \| |
 |  |  | firmware/base/WIRING.md:97 | \| `SW_SEATED`, left lever on the rail \| 41 \| `S` \| |
 |  |  | firmware/base/WIRING.md:98 | \| `SW_INDEX`, lever on the gear stand \| 40 \| `I` \| |
-| `bh_s2` | Question: Does it beep ALL the time? | docs/build/ELECTRONICS_BUILD.md:1119 | \| A contact always reads closed \| its two screws touch, or a wire is pinched \| |
-| `bh_sa` | Answer: The two screw heads touch | docs/build/ELECTRONICS_BUILD.md:1119 | the screw heads must stand a little less than 1 mm apart; bend the lever |
+| `bh_s2` | Question: Does it beep ALL the time? | docs/build/ELECTRONICS_BUILD.md:1120 | \| A contact always reads closed \| its two screws touch, or a wire is pinched \| |
+| `bh_sa` | Answer: The two screw heads touch | docs/build/ELECTRONICS_BUILD.md:1120 | the screw heads must stand a little less than 1 mm apart; bend the lever |
 |  |  | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 11 | stuck closed, the base believes a dart is there and shoots empty |
 | `bh_sn` | Answer: The two screw heads never touch, or a wire is off | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 7 | The wire must be caught under the head. |
 |  |  | firmware/base/BENCH_TEST.md:71 | bend or clean the contact; the screws must part again by themselves |
-| `bh_i` | Question: Press the lever. Does it beep, and stop when you let go? | docs/build/ELECTRONICS_BUILD.md:1065 | each lever pressed: its GPIO beeps to GND; let go: it does not |
+| `bh_i` | Question: Press the lever. Does it beep, and stop when you let go? | docs/build/ELECTRONICS_BUILD.md:1066 | each lever pressed: its GPIO beeps to GND; let go: it does not |
 | `bh_iy` | Answer: The lever is good | firmware/base/WIRING.md:96 | \| `SW_HOME`, right lever on the rail \| 21 \| `H` \| |
 |  |  | firmware/base/WIRING.md:97 | \| `SW_SEATED`, left lever on the rail \| 41 \| `S` \| |
 |  |  | firmware/base/WIRING.md:98 | \| `SW_INDEX`, lever on the gear stand \| 40 \| `I` \| |
-| `bh_i2` | Question: Does it beep ALL the time? | docs/build/ELECTRONICS_BUILD.md:1119 | \| A contact always reads closed \| its two screws touch, or a wire is pinched \| |
-| `bh_ia` | Answer: The two screw heads touch | docs/build/ELECTRONICS_BUILD.md:1119 | the screw heads must stand a little less than 1 mm apart; bend the lever |
+| `bh_i2` | Question: Does it beep ALL the time? | docs/build/ELECTRONICS_BUILD.md:1120 | \| A contact always reads closed \| its two screws touch, or a wire is pinched \| |
+| `bh_ia` | Answer: The two screw heads touch | docs/build/ELECTRONICS_BUILD.md:1120 | the screw heads must stand a little less than 1 mm apart; bend the lever |
 |  |  | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 11 | stuck closed, the base believes a dart is there and shoots empty |
 | `bh_in` | Answer: The two screw heads never touch, or a wire is off | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 7 | The wire must be caught under the head. |
 |  |  | firmware/base/BENCH_TEST.md:71 | bend or clean the contact; the screws must part again by themselves |
@@ -1400,8 +1400,8 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | firmware/base/PROTOCOL.md:83 | `ms` (default 300, at most 1500) |
 | `v_hold` | Answer: The winch holds a tight rope | firmware/base/PROTOCOL.md:65 | \| `HOLDING` \| a tow holds the line |
 |  |  | docs/safety/EMERGENCY_CARD.md:19 | Loosen it by driving the rover towards the dart |
-| `u_ang` | Question: Is the motor bare on the table, without the gears? | docs/build/ELECTRONICS_BUILD.md:1116 | \| `FAULT` `ANGLE_SENSOR` with the bare motor \| right: no bump has pressed the contact on GPIO40 for 100 degrees \| |
-| `u_angy` | Answer: This is right | docs/build/ELECTRONICS_BUILD.md:1116 | touch the GPIO40 wire to GND, `clear` |
+| `u_ang` | Question: Is the motor bare on the table, without the gears? | docs/build/ELECTRONICS_BUILD.md:1117 | \| `FAULT` `ANGLE_SENSOR` with the bare motor \| right: no bump has pressed the contact on GPIO40 for 100 degrees \| |
+| `u_angy` | Answer: This is right | docs/build/ELECTRONICS_BUILD.md:1117 | touch the GPIO40 wire to GND, `clear` |
 | `u_brown` | Answer: The battery is too weak | firmware/base/PROTOCOL.md:268 | \| `BROWNOUT` \| "battery sagged under load" |
 |  |  | docs/safety/BATTERY_CARD.md:12 | \| Never below \| 9.9 V while working \| 6.0 V \| |
 | `u_ns` | Answer: It did not feel a spring | docs/build/src/13_troubleshooting.md:21 | `springs` not set for what is fitted (rubber bands 0, one spring 1), a broken pin |
@@ -1412,14 +1412,14 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `u_stuckn` | Answer: The dart hangs on something on its way home | firmware/base/PROTOCOL.md:270 | "final approach: no SW_SEATED in N s" |
 |  |  | docs/build/src/02_safety.md:65 | then pull its loop plug before you touch it |
 | `g_look` | Red page: Dart home, lever does not tell it | docs/safety/TEST_DAY_CARD_MOTOR.md:28 | Now look from 3 m behind: is the sled at the FRONT? |
-| `j1` | Question: Does the round plug show the battery's volts? | docs/build/ELECTRONICS_BUILD.md:1196 | meter red probe in the centre hole, black on the sleeve |
-| `j1n` | Answer: The 10 A fuse, or the plug wired wrong | docs/build/ELECTRONICS_BUILD.md:1276 | barrel polarity or size, 10 A fuse, input range |
-|  |  | docs/build/ELECTRONICS_BUILD.md:1193 | red to the centre wire, black to the |
-| `j1y` | Answer: Power is there. Look at the computer | docs/build/ELECTRONICS_BUILD.md:1222 | the Jetson boots (green LED) |
-|  |  | docs/build/ELECTRONICS_BUILD.md:1317 | still to be read off the labels (MEASURE_LIST D1, D2) |
+| `j1` | Question: Does the round plug show the battery's volts? | docs/build/ELECTRONICS_BUILD.md:1197 | meter red probe in the centre hole, black on the sleeve |
+| `j1n` | Answer: The 10 A fuse, or the plug wired wrong | docs/build/ELECTRONICS_BUILD.md:1277 | barrel polarity or size, 10 A fuse, input range |
+|  |  | docs/build/ELECTRONICS_BUILD.md:1194 | red to the centre wire, black to the |
+| `j1y` | Answer: Power is there. Look at the computer | docs/build/ELECTRONICS_BUILD.md:1223 | the Jetson boots (green LED) |
+|  |  | docs/build/ELECTRONICS_BUILD.md:1318 | still to be read off the labels (MEASURE_LIST D1, D2) |
 | `j2` | Answer: The battery sags | docs/build/src/13_troubleshooting.md:41 | Battery low, or voltage dip |
-|  |  | docs/build/ELECTRONICS_BUILD.md:1277 | charge (3.6 V per cell at rest is the latest); tight barrel |
-|  |  | docs/build/ELECTRONICS_BUILD.md:1130 | The Jetson branch is separate from the wiper |
+|  |  | docs/build/ELECTRONICS_BUILD.md:1278 | charge (3.6 V per cell at rest is the latest); tight barrel |
+|  |  | docs/build/ELECTRONICS_BUILD.md:1131 | The Jetson branch is separate from the wiper |
 | `j3` | Question: Type: ls /dev/ttyACM*  Does a name come? | jetson/README.md:200 | expect /dev/ttyACM0 |
 | `j3n` | Answer: Cable or socket | jetson/README.md:662 | Use the DevKitC port marked USB and a data cable |
 |  |  | jetson/README.md:199 | expect a line with 303a:1001 (Espressif) |
@@ -1444,8 +1444,8 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `j7b` | Answer: The three wires of the camera | kedge/pack_v39/wire_cut_list.csv:23 | Camera video (yellow),VTX video in |
 |  |  | kedge/pack_v39/KEDGE_round11_run_sheet.pdf page 2 | Only the camera's three wires (20 to 22) may stay |
 | `j7c` | Question: Does the receiver on the rover have a light on? | jetson/README.md:678 | check the yellow video cable and RC832 power |
-| `j7cn` | Answer: The receiver has no power | docs/build/ELECTRONICS_BUILD.md:1200 | 1 A inline fuse right at the tap |
-|  |  | docs/build/ELECTRONICS_BUILD.md:1201 | RC832 label first. |
+| `j7cn` | Answer: The receiver has no power | docs/build/ELECTRONICS_BUILD.md:1201 | 1 A inline fuse right at the tap |
+|  |  | docs/build/ELECTRONICS_BUILD.md:1202 | RC832 label first. |
 | `j7d` | Answer: Cable, then program | jetson/README.md:247 | Connect the RC832 video out (yellow) to the dongle's |
 |  |  | jetson/README.md:277 | If the picture is black or you see JPEG errors with one, try the other. |
 | `j8` | Question: Does it say busy? | jetson/README.md:676 | \| Camera "busy" or will not open \| |

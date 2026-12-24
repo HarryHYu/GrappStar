@@ -36,4 +36,4 @@ The simplest thing that works, in this order: drive back, throw a scoop, helper 
 
 The [wheel test](../../wheel_test/WHEEL_TEST.md). If freely turning wheels need under 0.35 of the weight, "throw a scoop" stays from 2 to 5 kg and gets a real colour. From 0.35 to 0.5 it shrinks to 2 and 3 kg, up to 0.7 to 2 kg. Above that it is gone from the level row.
 
-**Short versions,** level sand only, from 2 kg up: `what_works.png` (film, 1920 x 1080) and `map-ways.webp` (website, readable on a phone). `small.py` makes both.
+**Short versions,** level sand only, from 2 kg up: `what_works.png` (film, 1920 x 1080) and `map-ways.webp` (website, readable on a phone). `small.py` makes both. Since 24 December both say under "Throw a scoop" that it holds after only 12 to 17 of 100 throws (the 104 g scoop of the light launcher; the 140 g one: 9 to 20, but it is too fragile to be thrown). The website does not show `map-ways.webp` any more.

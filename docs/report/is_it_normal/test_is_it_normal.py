@@ -20,3 +20,13 @@ def test_page():
     for r in M.rows():
         for c in r: assert re.sub("<.*?>", "", c) in t, c
     for x in (t, T): assert "\u2014" not in x and "\u2013" not in x
+def test_two_outliers():
+    import outliers as Z; t = open(H + "/TWO_OUTLIERS.md", encoding="utf-8").read(); q = {n: (a, b) for n, a, b in Z.table()}; r = lambda v: f"{v:.1f}" if v < 11 else f"{v:.0f}"
+    assert f"**{q['as in our guess'][0]:.1f} kg** | **{q['as in our guess'][1]:.1f} kg**" in t and f"**{r(q['stickiness gone'][0])}** | **{r(q['stickiness gone'][1])}**" in t
+    a, b = q["stickiness half"], q["stickiness double"]; assert f"{r(a[0])} / {r(b[0])} | {r(a[1])} / {r(b[1])}" in t; assert f"{r(q['top 2 cm hold nothing'][0])} | {r(q['top 2 cm hold nothing'][1])}" in t
+    s = Z.spike(); assert s[-1] < 4 and round(s[len(s) // 2], 1) == .8; v = Z.fields().values(); assert (round(min(v)), round(max(v))) == (24, 66); assert "\u2014" not in t
+def test_block_pull():
+    import make_block as K; p = pypdf.PdfReader(H + "/BLOCK_PULL.pdf"); t = re.sub(r"\s+", " ", p.pages[0].extract_text()); assert len(p.pages) == 1 and "\u2014" not in t
+    L = {r["id"]: r for r in csv.DictReader(open(X.PRED + "predictions.csv", encoding="utf-8"))}
+    for s in K.CLASS: g = K.guess(s); r = L["BLOCK-" + s.replace(" ", "_")]; assert tuple(float(r[k]) for k in ("best", "low", "high")) == g and f"{s} {g[0]:g} ({g[1]:g} to {g[2]:g}" in t
+    for c in (1.25, 5.5, 13): assert abs(K.kg(c) * 2 - c) < .6                                                    # the rule "kg x 2" is good enough

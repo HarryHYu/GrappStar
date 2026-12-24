@@ -620,7 +620,7 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `dw3n` | Answer: The program is not on it | firmware/dart/README.md:22 | File > Open `firmware/dart/kedge_dart/kedge_dart.ino` |
 | `dg1` | Question: Is the phone in the WiFi KEDGE? | firmware/dart/README.md:43 | join WiFi `KEDGE`, password `grappstar` |
 | `dg1n` | Answer: Join KEDGE and stay there | firmware/dart/README.md:43 | ("no internet" is normal) |
-|  |  | jetson/README.md:678 | tell it to stay connected; turn off mobile data switching |
+|  |  | jetson/README.md:680 | tell it to stay connected; turn off mobile data switching |
 | `dg2` | Question: Did you type the address with http, not https? | firmware/dart/README.md:43 | Open `http://192.168.4.1` |
 | `dg2n` | Answer: Type exactly this | firmware/dart/README.md:43 | Open `http://192.168.4.1` |
 | `dg3` | Question: Is another phone or computer open on the dart too? | firmware/dart/FAILURE_MODES.md:67 | one phone on the dart at a time |
@@ -1420,43 +1420,43 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `j2` | Answer: The battery sags | docs/build/src/13_troubleshooting.md:41 | Battery low, or voltage dip |
 |  |  | docs/build/ELECTRONICS_BUILD.md:1279 | charge (3.6 V per cell at rest is the latest); tight barrel |
 |  |  | docs/build/ELECTRONICS_BUILD.md:1132 | The Jetson branch is separate from the wiper |
-| `j3` | Question: Type: ls /dev/ttyACM*  Does a name come? | jetson/README.md:197 | expect /dev/ttyACM0 |
-| `j3n` | Answer: Cable or socket | jetson/README.md:659 | Use the DevKitC port marked USB and a data cable |
-|  |  | jetson/README.md:196 | expect a line with 303a:1001 (Espressif) |
-| `j3y` | Answer: Teach it which board is the launcher | jetson/README.md:206 | It prints `ESP32-S3 board on /dev/ttyACM0, serial ...` |
-|  |  | jetson/README.md:218 | `/dev/grappstar-base -> ttyACM0` means it worked |
-|  |  | jetson/README.md:671 | Stop the service (`sudo systemctl stop grappstar`) |
-| `j4` | Question: Does your phone see the WiFi KEDGE beside the dart? | jetson/README.md:676 | Jetson not on KEDGE, dart off, or out of range |
-| `j4y` | Answer: Bring the rover computer into KEDGE | jetson/README.md:361 | bash setup/field.sh field |
-|  |  | jetson/README.md:676 | `nmcli connection up kedge`, power the dart, move closer |
-| `j5` | Question: Is the phone in the same WiFi as the rover computer? | jetson/README.md:677 | phone on a different network, wrong address, or serve not running |
-| `j5n` | Answer: Join KEDGE with the phone | jetson/README.md:678 | tell it to stay connected; turn off mobile data switching |
-| `j5y` | Answer: Address and program | jetson/README.md:677 | Find the address with `hostname -I` |
-|  |  | jetson/README.md:380 | Open `http://192.168.4.x:8080` |
-|  |  | jetson/README.md:682 | \| Port 8080 already in use \| |
-| `j6` | Question: Is the small antenna on the video sender in the dart? | jetson/README.md:674 | RC832 channel does not match the VTX, antenna missing, dart off or too far |
-| `j6n` | Answer: Antennas on first | jetson/README.md:242 | a VTX powered without an antenna can burn out |
-| `j6y` | Answer: Go through the channels | jetson/README.md:275 | press the button to step through channels until |
-|  |  | jetson/README.md:278 | some snow and dropouts are normal |
+| `j3` | Question: Type: ls /dev/ttyACM*  Does a name come? | jetson/README.md:199 | expect /dev/ttyACM0 |
+| `j3n` | Answer: Cable or socket | jetson/README.md:661 | Use the DevKitC port marked USB and a data cable |
+|  |  | jetson/README.md:198 | expect a line with 303a:1001 (Espressif) |
+| `j3y` | Answer: Teach it which board is the launcher | jetson/README.md:208 | It prints `ESP32-S3 board on /dev/ttyACM0, serial ...` |
+|  |  | jetson/README.md:220 | `/dev/grappstar-base -> ttyACM0` means it worked |
+|  |  | jetson/README.md:673 | Stop the service (`sudo systemctl stop grappstar`) |
+| `j4` | Question: Does your phone see the WiFi KEDGE beside the dart? | jetson/README.md:678 | Jetson not on KEDGE, dart off, or out of range |
+| `j4y` | Answer: Bring the rover computer into KEDGE | jetson/README.md:363 | bash setup/field.sh field |
+|  |  | jetson/README.md:678 | `nmcli connection up kedge`, power the dart, move closer |
+| `j5` | Question: Is the phone in the same WiFi as the rover computer? | jetson/README.md:679 | phone on a different network, wrong address, or serve not running |
+| `j5n` | Answer: Join KEDGE with the phone | jetson/README.md:680 | tell it to stay connected; turn off mobile data switching |
+| `j5y` | Answer: Address and program | jetson/README.md:679 | Find the address with `hostname -I` |
+|  |  | jetson/README.md:382 | Open `http://192.168.4.x:8080` |
+|  |  | jetson/README.md:684 | \| Port 8080 already in use \| |
+| `j6` | Question: Is the small antenna on the video sender in the dart? | jetson/README.md:676 | RC832 channel does not match the VTX, antenna missing, dart off or too far |
+| `j6n` | Answer: Antennas on first | jetson/README.md:244 | a VTX powered without an antenna can burn out |
+| `j6y` | Answer: Go through the channels | jetson/README.md:277 | press the button to step through channels until |
+|  |  | jetson/README.md:280 | some snow and dropouts are normal |
 | `j7` | Question: Does the video sender get 5 volts? | docs/build/ELECTRONICS_BUILD.md:842 | meter VTX 5 V; re-check 20 to 22; step the RC832 channels |
 | `j7n` | Answer: Wire 18 or 19 is open | kedge/pack_v39/wire_cut_list.csv:19 | MP1584 OUT+,VTX 5V in |
 |  |  | kedge/pack_v39/wire_cut_list.csv:20 | MP1584 OUT-,VTX GND |
 | `j7b` | Answer: The three wires of the camera | kedge/pack_v39/wire_cut_list.csv:23 | Camera video (yellow),VTX video in |
 |  |  | kedge/pack_v39/KEDGE_round11_run_sheet.pdf page 2 | Only the camera's three wires (20 to 22) may stay |
-| `j7c` | Question: Does the receiver on the rover have a light on? | jetson/README.md:675 | check the yellow video cable and RC832 power |
+| `j7c` | Question: Does the receiver on the rover have a light on? | jetson/README.md:677 | check the yellow video cable and RC832 power |
 | `j7cn` | Answer: The receiver has no power | docs/build/ELECTRONICS_BUILD.md:1202 | 1 A inline fuse right at the tap |
 |  |  | docs/build/ELECTRONICS_BUILD.md:1203 | RC832 label first. |
-| `j7d` | Answer: Cable, then program | jetson/README.md:244 | Connect the RC832 video out (yellow) to the dongle's |
-|  |  | jetson/README.md:274 | If the picture is black or you see JPEG errors with one, try the other. |
-| `j8` | Question: Does it say busy? | jetson/README.md:673 | \| Camera "busy" or will not open \| |
-| `j8y` | Answer: Another program has the camera | jetson/README.md:673 | `sudo fuser /dev/video*` shows who holds it |
-| `j8n` | Answer: Say which picture format it should take | jetson/README.md:270 | python3 -m grappstar serve --fourcc YUYV |
+| `j7d` | Answer: Cable, then program | jetson/README.md:246 | Connect the RC832 video out (yellow) to the dongle's |
+|  |  | jetson/README.md:276 | If the picture is black or you see JPEG errors with one, try the other. |
+| `j8` | Question: Does it say busy? | jetson/README.md:675 | \| Camera "busy" or will not open \| |
+| `j8y` | Answer: Another program has the camera | jetson/README.md:675 | `sudo fuser /dev/video*` shows who holds it |
+| `j8n` | Answer: Say which picture format it should take | jetson/README.md:272 | python3 -m grappstar serve --fourcc YUYV |
 |  |  | jetson/README.md:60 | python3 -m grappstar cameras |
-| `j9` | Answer: It sits in the dart's WiFi. That has no internet | jetson/README.md:362 | back to the home WiFi (remembers which one |
-|  |  | jetson/README.md:323 | `nmcli connection up ` |
-| `j10` | Question: Is it: Permission denied? | jetson/README.md:669 | \| `Permission denied` on the serial port or camera \| |
-| `j10y` | Answer: Join the right groups | jetson/README.md:669 | `bash setup/install.sh --no-apt`, then log out and in (or reboot) |
-| `j10n` | Answer: It is running already | jetson/README.md:682 | Or use `--port 8081` |
+| `j9` | Answer: It sits in the dart's WiFi. That has no internet | jetson/README.md:364 | back to the home WiFi (remembers which one |
+|  |  | jetson/README.md:325 | `nmcli connection up ` |
+| `j10` | Question: Is it: Permission denied? | jetson/README.md:671 | \| `Permission denied` on the serial port or camera \| |
+| `j10y` | Answer: Join the right groups | jetson/README.md:671 | `bash setup/install.sh --no-apt`, then log out and in (or reboot) |
+| `j10n` | Answer: It is running already | jetson/README.md:684 | Or use `--port 8081` |
 | `gu1` | Question: Was the rope loose? | kedge/sim_righting/ground_check/REPORT.md:58 | **The line must be loose.** Pull of 1 newton: 20 of 20. With 2 or 3 newtons: 0 of 40 |
 | `gu1n` | Answer: Give it loose rope and try again | kedge/sim_righting/ground_check/REPORT.md:58 | **The line must be loose.** |
 |  |  | kedge/DART_PULLTEST.md:25 | pull gently toward you the whole time the drills run |
@@ -1528,28 +1528,28 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | firmware/dart/FAILURE_MODES.md:72 | disarms and starts |
 | `gn3` | Answer: It restarted at the landing | firmware/dart/FAILURE_MODES.md:55 | Short power cut (plug or cell contact bounces at the impact) |
 |  |  | docs/safety/BATTERY_CARD.md:30 | After a hard landing look at the round cells. |
-| `gw1` | Question: Are you closer than 5 m to the dart? | jetson/README.md:676 | power the dart, move closer |
+| `gw1` | Question: Are you closer than 5 m to the dart? | jetson/README.md:678 | power the dart, move closer |
 | `gw1n` | Answer: Walk closer, from the side | firmware/dart/FAILURE_MODES.md:66 | **carries on to the end by itself**, with all its limits |
 | `gw1y` | Answer: Wait 10 seconds, then look again | firmware/dart/BENCH_TEST.md:97 | the page comes back within about 10 s |
 |  |  | docs/build/ELECTRONICS_BUILD.md:127 | and only then pick the dart up. An armed dart |
 | `g_norel` | Red page: Rope loose first. Nobody in line with it | docs/safety/EMERGENCY_CARD.md:19 | Stop the motor. The rope stays tight without power. Nobody in line with the rope. |
 |  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:32 | Stand 3 m to the side, glasses on, nobody below the rover. |
 | `gl1` | Question: Press RELEASE. Do you hear the drills turn? | firmware/dart/BENCH_TEST.md:260 | the drills unscrew for about 6 s, the pods go up |
-|  |  | jetson/README.md:586 | in firm ground up to 3 minutes |
+|  |  | jetson/README.md:588 | in firm ground up to 3 minutes |
 | `gl2` | Answer: Wait for the word released | firmware/dart/FAILURE_MODES.md:22 | rocks them in and out up to 5 times |
 |  |  | firmware/dart/FAILURE_MODES.md:22 | one more `/release`, then dig it out |
 | `gl3` | Question: Is the page still there? | firmware/dart/FAILURE_MODES.md:53 | `/release` always works |
 | `g_dig` | Answer: Dig it out | firmware/dart/FAILURE_MODES.md:22 | one more `/release`, then dig it out |
 |  |  | docs/build/src/02_safety.md:74 | Hold the dart by the body, never near an arm or the leg. |
 | `gt_s` | Red page: STOP. Hold the rover | docs/rover/MOUNTING_SHEET.pdf page 2 | Rear wheels lift: STOP, hold the rover, roll it forward by hand. |
-|  |  | jetson/README.md:630 | The line stays tight then |
+|  |  | jetson/README.md:632 | The line stays tight then |
 | `gt1` | Question: Did you do the tipping test? | docs/rover/MOUNTING_SHEET.pdf page 2 | Pull slowly until the rear wheels just lift. Read the scale. |
 | `gt1n` | Answer: Do it before the winch pulls again | docs/rover/MOUNTING_SHEET.pdf page 2 | times and take the lowest |
 |  |  | docs/rover/MOUNTING_SHEET.pdf page 2 | The program doesn't notice tipping. |
-|  |  | jetson/README.md:627 | scale in kg: times 10 |
+|  |  | jetson/README.md:629 | scale in kg: times 10 |
 | `gt2` | Answer: Make it harder to tip | docs/rover/MOUNTING_SHEET.pdf page 2 | Let them reach 20 cm ahead of the front wheels |
 |  |  | branch helper/brief: NUMBERS.md:25 | launcher midway between the axles or up to 3 cm behind |
-|  |  | jetson/README.md:585 | not faster than the line |
+|  |  | jetson/README.md:587 | not faster than the line |
 | `gr_s` | Red page: STOP. Nobody in line with the rope | docs/safety/EMERGENCY_CARD.md:19 | Never cut it: the dart is OUT there, and the rope flies back at you. |
 |  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:32 | Stand 3 m to the side, glasses on, nobody below the rover. |
 | `gr1` | Question: Is it caught at the rover: wheel, corner, or beside the launcher's nose? | docs/rover/MOUNTING_SHEET.pdf page 2 | Rope runs straight ahead, at most 30 degrees to the side. |
@@ -1576,7 +1576,7 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | docs/next_version/drill_bite/BITE_TEST.md:15 | New spot for every try, 10 cm from the last one. |
 | `sd4` | Question: Is it still under 1 cm deep after 40 turns? | docs/next_version/drill_bite/BITE_TEST.md:19 | **NO** = still under **1 cm** after 40 turns. |
 | `sd4y` | Answer: This is a NO. A NO is a result | docs/next_version/drill_bite/BITE_TEST.md:15 | Write how deep the point is after **10, 20 and 40 turns** |
-|  |  | testkit/tools/enter_words.js:280 | In mm along the drill. Not in at all is 0. |
+|  |  | testkit/tools/enter_words.js:303 | In mm along the drill. Not in at all is 0. |
 |  |  | docs/next_version/drill_bite/BITE_TEST.md:3 | Two teams of sums disagree about the first 2 cm. You decide it. |
 | `sd4n` | Answer: It goes in a little. Write only the mm | docs/next_version/drill_bite/BITE_TEST.md:19 | **YES** = past **2 cm** and still going. Go on to 40 turns all the same. |
 |  |  | docs/next_version/drill_bite/BITE_TEST.md:19 | Anything between: only write the mm. |
@@ -1717,9 +1717,9 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | docs/next_version/faster_print/PRINT_THESE_NEXT.pdf page 2 | Time or grams more than a quarter off? Stop, send a photo. |
 | `sr_timen` | Answer: Close enough. Print | docs/next_version/faster_print/PRINT_THESE_NEXT.pdf page 2 | Times are calculated, none of these plates has been printed yet. |
 | `sc_no` | Answer: Plug out, other socket, other programs closed | docs/build/ELECTRONICS_BENCH.pdf page 2 | Plug out, count to 5, into another USB socket. Straight into the Jetson, not through a hub. |
-|  |  | jetson_smart/smart_rover/demo.py:305 | CAMERA BUSY |
+|  |  | jetson_smart/smart_rover/demo.py:314 | CAMERA BUSY |
 |  |  | jetson_smart/DESK_PLAN.md:7 | Close the operator page if it is open. |
-|  |  | jetson_smart/smart_rover/demo.py:301 | I keep looking. q ends. |
+|  |  | jetson_smart/smart_rover/demo.py:307 | I keep looking. q ends. |
 | `sc_wr` | Answer: Tell it another camera number | jetson_smart/DESK_PLAN.md:41 | `python3 start.py demo --camera 1` (or 0, 2) |
 |  |  | docs/build/ELECTRONICS_BENCH.pdf page 2 | One webcam can give two lines. That is normal. |
 |  |  | docs/build/ELECTRONICS_BENCH.pdf page 2 | python3 -m grappstar cameras |
@@ -1742,7 +1742,7 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | jetson_smart/DESK_PLAN.md:44 | type it on the Jetson's own screen, not over ssh |
 |  |  | jetson_smart/start.py:1 | start.py demo     (or: check) |
 | `sc_end` | Answer: Photo of the screen. Enough for today | docs/build/ELECTRONICS_BENCH.pdf page 2 | Or when the same fault comes back three times: photo of the |
-|  |  | jetson_smart/smart_rover/__main__.py:97 | smart_rover_problem.txt |
+|  |  | jetson_smart/smart_rover/__main__.py:128 | smart_rover_problem.txt |
 | `ev_s1` | Question: Can you see the floor of the deep square hole near the nose? | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 2 | the deep hole goes 38 mm down |
 |  |  | docs/build/dart_one_evening/REHEARSAL.md:12 | Support sits 38 mm deep in a hole of 15 x 19 mm and 27 mm deep in each drill |
 | `ev_s1n` | Answer: Pull it out in small pieces | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 2 | Glasses on. Cut away from the hand that |
@@ -2162,20 +2162,20 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `fb_warm` | Question: Look, do not touch. Is the cell hot, or does it hiss, smell, smoke or get bigger? | firmware/dart/power/FIRST_TEN_MINUTES.pdf page 1 | Hot, hissing or smelling: do not touch, |
 | `fb_warmn` | Answer: Out with it, with a wooden stick, onto concrete | firmware/dart/power/FIRST_TEN_MINUTES.pdf page 1 | Only warm: out, onto concrete, with the wooden stick. |
 |  |  | firmware/dart/power/FIRST_TEN_MINUTES.pdf page 1 | first, tape over its button at once, then cell 1. |
-| `wd_dig` | Question: Is it long grass that moves in the wind? | docs/review/attack_smart_rover/WEBCAM_PAGE.md:23 | **DIGGING IN** on long grass in wind |
-| `wd_grass` | Answer: Stop and look at a wheel | docs/review/attack_smart_rover/WEBCAM_PAGE.md:23 | Stop and look at a wheel. |
-|  |  | docs/review/attack_smart_rover/WEBCAM_PAGE.md:23 | The grass moves, not the rover. |
-| `wd_sand` | Answer: Believe it. Stop the wheels at once | docs/review/attack_smart_rover/WEBCAM_PAGE.md:22 | Believe it. **Stop the wheels at once.** Then look, then drive back the way you came |
-| `wd_st` | Answer: Wheels off | docs/review/attack_smart_rover/WEBCAM_PAGE.md:26 | Stop. More turning only digs deeper |
-| `wd_ct` | Answer: Stop. The camera cannot see the ground | docs/review/attack_smart_rover/WEBCAM_PAGE.md:25 | Stop. Clean the lens, more light, wait |
-|  |  | docs/review/attack_smart_rover/WEBCAM_PAGE.md:10 | as long as you can see the ground |
-| `wd_no` | Answer: That can happen | docs/review/attack_smart_rover/WEBCAM_PAGE.md:24 | Proves nothing. If a rover digs in within 1.5 seconds, the warning comes too late |
-|  |  | docs/review/attack_smart_rover/WEBCAM_PAGE.md:30 | stop the wheels as soon as the rover slows down |
-| `wd_sp` | Answer: Measure height and angle, type them in | docs/review/attack_smart_rover/WEBCAM_PAGE.md:9 | 10 degrees wrong, and the speed on the screen is 0.7 or 1.6 times the real one. The warning still works then. |
-| `wd_mt` | Answer: 40 cm high, looking forward, 10 degrees down | docs/review/attack_smart_rover/WEBCAM_PAGE.md:7 | **About 40 cm above the ground, looking forward and 10 degrees down.** |
-|  |  | docs/review/attack_smart_rover/WEBCAM_PAGE.md:8 | it must not swing |
-|  |  | docs/review/attack_smart_rover/WEBCAM_PAGE.md:7 | at 25 cm and 30 degrees the program was blind half of the time |
-| `wd_test` | Answer: Do not trust it today | docs/review/attack_smart_rover/WEBCAM_PAGE.md:15 | Drive 20 seconds on firm ground: the screen must say **MOVING** all the time. |
-|  |  | docs/review/attack_smart_rover/WEBCAM_PAGE.md:16 | Do not trust it today. |
+| `wd_dig` | Question: Is it long grass that moves in the wind? | docs/review/attack_smart_rover/WEBCAM_PAGE.md:25 | **DIGGING IN** on long grass in wind |
+| `wd_grass` | Answer: Stop and look at a wheel | docs/review/attack_smart_rover/WEBCAM_PAGE.md:25 | Stop and look at a wheel. |
+|  |  | docs/review/attack_smart_rover/WEBCAM_PAGE.md:25 | The grass moves, not the rover. |
+| `wd_sand` | Answer: Believe it. Stop the wheels at once | docs/review/attack_smart_rover/WEBCAM_PAGE.md:24 | Believe it. **Stop the wheels at once.** Then look, then drive back the way you came |
+| `wd_st` | Answer: Wheels off | docs/review/attack_smart_rover/WEBCAM_PAGE.md:28 | Stop. More turning only digs deeper |
+| `wd_ct` | Answer: Stop. The camera cannot see the ground | docs/review/attack_smart_rover/WEBCAM_PAGE.md:27 | Stop. Clean the lens, more light, wait |
+|  |  | docs/review/attack_smart_rover/WEBCAM_PAGE.md:12 | as long as you can see the ground |
+| `wd_no` | Answer: That can happen | docs/review/attack_smart_rover/WEBCAM_PAGE.md:26 | Proves nothing. If a rover digs in within 1.5 seconds, the warning comes too late |
+|  |  | docs/review/attack_smart_rover/WEBCAM_PAGE.md:32 | stop the wheels as soon as the rover slows down |
+| `wd_sp` | Answer: Measure height and angle, type them in | docs/review/attack_smart_rover/WEBCAM_PAGE.md:11 | 10 degrees wrong, and the speed on the screen is 0.7 or 1.6 times the real one. The warning still works then. |
+| `wd_mt` | Answer: 40 cm high, looking forward, 10 degrees down | docs/review/attack_smart_rover/WEBCAM_PAGE.md:9 | **About 40 cm above the ground, looking forward and 10 degrees down.** |
+|  |  | docs/review/attack_smart_rover/WEBCAM_PAGE.md:10 | it must not swing |
+|  |  | docs/review/attack_smart_rover/WEBCAM_PAGE.md:9 | at 25 cm and 30 degrees the program was blind half of the time |
+| `wd_test` | Answer: Do not trust it today | docs/review/attack_smart_rover/WEBCAM_PAGE.md:17 | Drive 20 seconds on firm ground: the screen must say **MOVING** all the time. |
+|  |  | docs/review/attack_smart_rover/WEBCAM_PAGE.md:18 | Do not trust it today. |
 | `ev_d0` | Question: Is a motor already inside the dart? | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:243 | **Do not swing them by hand any more, that breaks the gears.** |
 | `ev_g0` | Question: Is a motor already inside the dart? | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:243 | **Do not swing them by hand any more, that breaks the gears.** |

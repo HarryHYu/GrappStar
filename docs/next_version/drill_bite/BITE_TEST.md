@@ -31,9 +31,9 @@
 
 10, 20, 40 are the turns. "Ordinary" = not dug, no thick grass. Date, moist or dry: ________ Dents: ___ Broken? ___
 
-**What it means.** 150 g is about the most the dart can give each drill, with a gentle pull on the rope.
+**What it means.** 150 g is more than the dart has at the start (about 50 g).
 
-- **Mostly yes at 150 g:** the drills can get in. **A yes counts only if the right way got 1 cm deeper than the wrong way.** Else your hand pushed it in, not the thread. (Dry sand: both go in.)
+- **Mostly yes at 150 g:** the thread works. **A yes counts only if the right way got 1 cm deeper than the wrong way.** Compare after 40 turns: the **middle** of the 3 tries in line 1 with the middle of the 3 WRONG ones. Else your hand pushed it in, not the thread. (Dry sand: both go in.)
 - **Bed, yes only at 300 g:** a gamble. **Only at 1 kg:** the push is missing. **No even at 1 kg:** this tip does not work in this soil.
 
 **Careful:** glasses on, garden glove on the other hand, the point is sharp, keep the other hand out of its way. 6 to 10 in the morning or after 4, hat, water. Never push harder than 1 kg. Not where cables or pipes lie. Stone hit? Do that try again. *We expect: calculated. One garden is mostly all yes or all no. Sign `EXPECT.pdf` first.*

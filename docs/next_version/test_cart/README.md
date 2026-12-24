@@ -9,7 +9,7 @@ The page to print is [BUILD_SHEET.pdf](BUILD_SHEET.pdf). ![The cart](img/cart.pn
 | | |
 |---|---|
 | Length, width over the axles | 291 mm, 219 mm |
-| Wheels | 95 mm high, 14 mm wide, smooth, on printed axles 11.6 mm thick, 0.35 mm of play all round |
+| Wheels | 95 mm high, 14 mm wide, smooth, on printed axles 11.6 mm thick, 0.35 mm of play all round (0.3 mm where the axle sits in the deck) |
 | Front axle to rear axle | 196 mm |
 | Belly | flat, 50 mm above hard ground, 2.5 mm above the axle line. Dug in to the axles it is just free. **The four ears (each 10 mm thick) reach 13.5 mm lower, the eye for the cord 10 mm lower. They do dip into the sand** |
 | Hole for the cord | 50 mm above hard ground, in the middle of the front |
@@ -23,9 +23,9 @@ Bambu Studio 2.9.2.65, PLA, layers 0.28 mm, 4 walls, 100 % full, no supports, no
 
 | File | Time | Plastic |
 |---|---|---|
-| `cart_1_deck_PLA.3mf` | 3.63 h | 136 g |
+| `cart_1_deck_PLA.3mf` | 3.62 h | 136 g |
 | `cart_2_wheels_PLA.3mf` | 4.35 h | 165 g |
-| **Together** | **7.98 h** | **302 g** |
+| **Together** | **7.97 h** | **302 g** |
 
 ![Parts](img/parts.png)
 

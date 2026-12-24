@@ -15,7 +15,7 @@ MD = f"""# Drop test: does the landing drive a spike in, and does it hold?
 - **The point can go through a foot or a skull.** Nobody inside 3 m when the body hangs. The adult holds the cord, the student calls "clear", only then let go.
 - **Never drop it by hand, never throw it, never without the two strings.** Never walk or reach under it. Before you work at the frame, let the body down to the ground.
 - **No climbing.** Throw a rope over the branch from the ground and pull the top bar up. No good branch? Take 1.5 m and more coins (table below).
-- Glasses and closed shoes for both. Cork or a tennis ball on the point when you carry it. No small children, no pets. Not where pipes or cables lie.
+- Glasses and closed shoes for both. Cork or a tennis ball on the point when you carry it. No small children, no pets. The cable plans are there and an adult shows the spot.
 - Break a spike: collect the pieces. Pull with the scale to 5 kg at most, stand to the side.
 
 ## 1. Print and put together

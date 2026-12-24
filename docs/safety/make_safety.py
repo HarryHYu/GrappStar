@@ -28,9 +28,9 @@ from reportlab.platypus import Image, PageBreak, Paragraph, SimpleDocTemplate, S
 rl_config.canvas_basefontname = "Sans"     # no font in the PDF that is not embedded
 HERE = os.path.dirname(os.path.abspath(__file__))
 # file, landscape, text size, table size, True = one page only, a number = so many pages
-PAPERS = [("FOR_A_PARENT", False, 10.0, 9.6, True), ("RISK_ASSESSMENT", True, 8.8, 8.3, 2), ("TEST_DAY_CARD_HAND", False, 9.4, 8.9, True), ("TEST_DAY_CARD_MOTOR", False, 8.9, 8.5, True),
+PAPERS = [("FOR_A_PARENT", False, 10.0, 9.6, True), ("RISK_ASSESSMENT", True, 8.6, 8.1, 2), ("TEST_DAY_CARD_HAND", False, 9.4, 8.9, True), ("TEST_DAY_CARD_MOTOR", False, 8.9, 8.5, True),
           ("EMERGENCY_CARD", False, 9.8, 9.4, True), ("BATTERY_CARD", False, 11.0, 10.4, True),
-          ("SMALL_TESTS_CARD", False, 9.7, 9.2, True),
+          ("SMALL_TESTS_CARD", False, 9.5, 9.0, True),
           ("HAZARD_ANALYSIS", True, 8.3, 7.1, False)]
 K = colors.black
 

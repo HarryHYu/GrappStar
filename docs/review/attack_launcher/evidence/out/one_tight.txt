@@ -1,0 +1,39 @@
+fat part -> neighbour: overlap in mm3 that no small shift takes away, at 0.15 / 0.30 a side (under 1: goes together)
+winch_bushing          -> winch_frame                 0.0     48.5
+winch_frame            -> winch_bushing              15.6     49.0
+winch_bushing          -> winch_shaft                 0.0      0.0
+winch_shaft            -> winch_bushing               0.0      0.0
+winch_shaft            -> winch_frame                 0.0      0.0
+winch_frame            -> winch_shaft                 0.0      0.0
+winch_drum             -> winch_shaft                 0.0      1.1
+launch_gear_stub       -> launch_side_r               0.0     92.7
+launch_side_r          -> launch_gear_stub            0.0     89.7
+winch_shaft            -> winch_drum                  0.0      1.2
+launch_side_l          -> launch_gear_stub            0.0     61.6
+launch_gear_stub       -> launch_side_l               0.0     63.4
+launch_winch_key_r     -> winch_frame                 0.0      0.0
+launch_side_r          -> launch_sleeve               0.0     37.3
+launch_winch_key_r     -> launch_rail_rear            0.0     12.9
+winch_frame            -> launch_winch_key_r          0.0      0.0
+launch_rail_rear       -> launch_winch_key_r          0.0     13.2
+launch_sleeve          -> launch_side_r               0.0     38.0
+launch_rail_front      -> launch_carriage             0.0    101.7
+launch_carriage        -> launch_rail_front           0.0     89.1
+launch_carriage        -> launch_carriage_yoke        3.0     34.1
+launch_rail_rear       -> launch_side_r              20.1     39.2
+launch_side_r          -> launch_rail_rear            0.0     41.2
+launch_rail_front      -> launch_side_r              20.7     40.7
+launch_pin_yoke_l      -> launch_carriage_yoke        4.8     14.1
+launch_side_r          -> launch_rail_front           0.0     41.2
+launch_pin_gate_l      -> launch_rail_front           6.3     18.3
+launch_carriage_yoke   -> launch_carriage             0.0     11.6
+launch_rail_front      -> launch_pin_gate_l           7.3     21.7
+frame_deck_1           -> frame_deck_2                0.0     41.4
+frame_deck_2           -> frame_deck_1                0.0     41.4
+launch_side_l          -> frame_deck_1                0.0      0.0   (drawn overlap 35: pressed or screwed)
+frame_deck_1           -> launch_side_l               0.0      0.0   (drawn overlap 35: pressed or screwed)
+launch_side_r          -> frame_deck_1                0.0      0.0   (drawn overlap 35: pressed or screwed)
+frame_deck_1           -> launch_side_r               0.0      0.0   (drawn overlap 35: pressed or screwed)
+launch_side_r          -> frame_deck_2                0.0      0.0
+frame_deck_2           -> launch_side_r               0.0      0.0
+launch_carriage_yoke   -> launch_pin_yoke_l           5.6     17.0

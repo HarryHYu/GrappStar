@@ -22,8 +22,8 @@ const crumbs = (n, w, up) => Array.from({ length: n + 1 }, (_, i) => `${(i / n *
 // everything that follows from the settings
 const setUp = () => {
   const w = svg.clientWidth; if (!w) return false;
-  const springs = +pickOf('springs'), soil = pickOf('soil'), mass = val('k-mass'), slope = val('k-slope'), wheel = val('k-wheels'), pitch = val('k-pitch'), soft = val('k-rope');
-  out('k-mass', mass + ' kg'); out('k-slope', slope + '°'); out('k-wheels', wheel < 0 ? 'nothing' : wheel + '°'); out('k-pitch', pitch + '°'); out('k-rope', soft ? `${soft} N, like ${soft * 100} g` : 'nothing, it hangs loose');
+  const springs = +pickOf('springs'), soil = pickOf('soil'), mass = val('k-mass'), slope = val('k-slope'), wheel = val('k-wheels'), pitch = val('k-pitch'), leg = pickOf('leg');
+  out('k-mass', mass + ' kg'); out('k-slope', slope + '°'); out('k-wheels', wheel < 0 ? 'nothing' : wheel + '°'); out('k-pitch', pitch + '°');
   const k2 = springs + '/' + pitch;
   if (k2 !== key) { key = k2; shot = shoot({ springs, pitch }); }
   const alone = wheel < 0 ? null : wheel, need = pullNeeded({ mass, slope, wheelsAlone: alone }), G = SOILS[soil], hold = G.hold, tips = tipsAt({ mass, slope });
@@ -38,7 +38,7 @@ const setUp = () => {
   // what happens at the end of the rope, in the same order as the verdict
   const end = !hold ? 'home' : !tips ? 'back' : need <= 0 ? 'alone' : need > tips && tips < G.hi ? 'nose' : need > prog && need <= G.hi ? 'stuck' : need > tips * 2 / 3 && need <= G.hi ? 'stuck'
     : need <= G.lo ? 'drive' : need > safe && need <= hold ? 'stuck' : need <= hold ? 'drive' : 'plough';
-  S = { w, springs, soil, mass, slope, alone, need, G, hold, tips, range, prog, safe, slim, H, base, wa, wb, k, XMIN, XMAX, aa, deg: aa * 180 / Math.PI, flat, kr, ox: wa, end, soft, B: bite({ soil, pull: soft }), col: ground[soil] };
+  S = { w, springs, soil, mass, slope, alone, need, G, hold, tips, range, prog, safe, slim, H, base, wa, wb, k, XMIN, XMAX, aa, deg: aa * 180 / Math.PI, flat, kr, ox: wa, end, leg, B: bite({ soil, leg }), col: ground[soil] };
   return true;
 };
 
@@ -133,20 +133,19 @@ const scale = () => {
 };
 
 // the first 2 cm: the push a drill has against the push it needs, by both sums, and how many of ten soils let it in
-const TOP = 6, nice = n => n < 10 ? String(+n.toFixed(1)) : n.toFixed(0), span = ([a, b]) => `${nice(a)} to ${nice(b)} N`, tens = s => Math.round(s / 10);
+const TOP = 6, nice = n => n < 10 ? String(+n.toFixed(1)) : n.toFixed(0), span = ([a, b]) => `${nice(a)} to ${nice(b)} N`, tens = s => Math.round(s / 10), both = (a, b) => a === b ? String(a) : `${Math.min(a, b)} to ${Math.max(a, b)}`;
 const TELL = { in: 'It probably gets in', open: 'Open question', out: 'It probably stays out' };
 const meter = (fill = 1) => {
   const { B, G } = S, pc = n => Math.min(100, n / TOP * 100).toFixed(2) + '%', p = B.push.map(n => n * fill);
   const need = (t, s) => `<div class="hrow"><b>${t} <span>${s ? s.need[1] < .05 ? 'almost none' : span(s.need) : 'no number'}</span></b><div class="lane">${s ? `<i class="range${s.need[1] > TOP ? ' on' : ''}" style="left:${pc(s.need[0])};width:${pc(Math.min(s.need[1], TOP) - s.need[0])}"></i>` : ''}</div></div>`;
-  $('.push', box).innerHTML = `<div class="hrow"><b>Each drill can push <span>${S.soft ? span(B.push) : 'about 0.2 N'}</span></b><div class="lane"><i class="has" style="width:${pc(p[1])}"></i><i class="has sure" style="width:${pc(p[0])}"></i></div></div>${need('It needs, first sum', B.one)}${need('It needs, second sum', B.two)}
+  $('.push', box).innerHTML = `<div class="hrow"><b>Each drill can push <span>${span(B.push)}</span></b><div class="lane"><i class="has" style="width:${pc(p[1])}"></i><i class="has sure" style="width:${pc(p[0])}"></i></div></div>${need('It needs, first sum', B.one)}${need('It needs, second sum', B.two)}
     <div class="hrow axis" aria-hidden="true"><b></b><div class="lane">${[0, 2, 4, 6].map(k => `<span style="left:${pc(k)}">${k}${k === TOP ? ' N' : ''}</span>`).join('')}</div></div>`;
-  const row = (t, s) => `<div class="ten"><span>${t}</span><span class="dots" aria-hidden="true">${Array.from({ length: 10 }, (_, i) => `<i${i < tens(s.share) ? ' class="y"' : ''}></i>`).join('')}</span><b>${tens(s.share)} of 10</b></div>`;
-  $('.fate', box).innerHTML = fill < 1 ? '<h3>Does it get in?</h3>' : `<h3>${TELL[B.end]}</h3>` + (B.one ? `<p>Ten soils like ${G.short}: how many let a drill past 2 cm?</p>${row('First sum', B.one)}${row('Second sum', B.two)}` : '<p>Neither sum covers hard, dry ground. It is harder than a lawn, and in a lawn the drills already mostly fail with a loose rope. So we count it as a no.</p>');
+  const row = (t, s) => `<div class="ten"><span>${t}</span><span class="dots" aria-hidden="true">${Array.from({ length: 10 }, (_, i) => `<i${i < tens(s.past) ? ' class="y"' : ''}></i>`).join('')}</span><b>${s.past} of 100</b></div>`;
+  $('.fate', box).innerHTML = fill < 1 ? '<h3>Does it get in?</h3>' : `<h3>${TELL[B.end]}</h3>` + (B.one ? `<p>In how many of 100 places like ${G.short} do the drills get past 2 cm?</p>${row('First sum', B.one)}${row('Second sum', B.two)}<p class="dim" style="margin-top:12px">All the way in: ${both(B.one.all, B.two.all)} of 100.</p>` : '<p>Neither sum covers hard, dry ground. It is harder than a lawn, and in a lawn the drills already mostly fail. So we count it as a no.</p>');
 };
 const decided = () => {
-  const { B, G, soft } = S, w = soft ? `With ${soft} N on the rope` : 'With a loose rope';
-  return `<b>${TELL[B.end]}.</b> ` + (!B.one ? 'The drills scrape over hard, dry ground.' : B.end === 'in' ? `${w} both sums let the drills start in ${G.short} at least every second time.` : B.end === 'out' ? `${w} both sums say the drills mostly scrape over ${G.short}.${soft < 1 ? ' Pull a little harder while it drills.' : soft > 1 ? ' Pull more softly, about 1 N: a harder pull drags it away.' : ''}`
-    : `${w} the drills get past 2 cm in ${tens(B.one.share)} of 10 soils like ${G.short} by one sum, and in ${tens(B.two.share)} by the other.`) + ' Calculated, never tested.';
+  const { B, G, leg } = S;
+  return `<b>${TELL[B.end]}.</b> ` + (B.one ? `${leg === 'out' ? 'With the leg out in front' : 'With the program as it is today'} the drills get past 2 cm in ${both(B.lo, B.hi)} of 100 places like ${G.short}, by our two sums.` : 'The drills scrape over hard, dry ground.') + ' Calculated, never tested.';
 };
 
 const ready = { f: 0, arm: 0, tight: 0, go: 0 };
@@ -184,7 +183,7 @@ const play = () => {
   if (calm) { rest(); return seeMeter(); }
   box.hidden = pull.hidden = gauge.hidden = true; button.textContent = 'Throwing';
   const n = shot.path.length - 1, FLY = n * .02 / .8, BITE = FLY + .25, PRESS = BITE + 1.1, LEN = PRESS + 1.5, end = REST[S.B.end];
-  film(LEN, [[0, 'It flies.'], [BITE, 'It is down. The drill arms swing out.'], [PRESS, S.soft ? 'The drills turn, and the rope pulls softly.' : 'The drills turn. Only the weight of the dart helps.']], t => {
+  film(LEN, [[0, 'It flies.'], [BITE, 'It is down. The drill arms swing out.'], [PRESS, S.leg === 'out' ? 'The long leg puts more weight on the drills, and they turn.' : 'The drills turn. Only the weight of the dart helps.']], t => {
     const p = clamp((t - PRESS) / 1.3);
     pose({ f: Math.max(.01, Math.min(t / .02 * .8, n)), arm: t < PRESS ? clamp((t - BITE) / 1) * REST.out : mix(REST.out, end, p) + Math.sin(t * 55) * .012 });
     if (t >= PRESS) { const first = box.hidden; box.hidden = false; meter(Math.min(.999, p)); if (first) seeMeter(); }

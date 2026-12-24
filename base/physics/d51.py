@@ -215,6 +215,9 @@ def strength(T_line):
         vm = math.sqrt(sig ** 2 + 3 * tau ** 2)
         sh = dict(torsion_mpa=round(tau, 2), bend_mpa=round(sig, 2), von_mises_mpa=round(vm, 2),
                   sf=round(allow["ppa_z"] / vm, 1), note="d19.8 at the gear wall; printed standing: bending across layers")
+        # the six sided end inside the winch gear is thinner than the round part and carries the whole twist (found 24 Dec 2026; the table in D51.md had only the round part)
+        tau6 = Td_nmm / 944.0        # mm3, 16.8 mm across, measured: cut through the print mesh: docs/review/attack_launcher/evidence/shaft_twist.py
+        sh["hex_torsion_mpa"], sh["hex_sf"] = round(tau6, 2), round(allow["ppa_z"] / 2 / tau6, 1)          # shear between the layers: half of the pull across them
         Ft = Td_nmm / RP_DRUM
         gears_ = {}
         for nm, z, b in (("drum_gear_20t", 20, 12.0), ("row_26t", 26, 12.0), ("bus_30t", 30, 12.0)):
@@ -463,7 +466,7 @@ def main(argv=None):
     A("Strength of the winch (allowed: PPA-CF 80 MPa along the layers, 30 across, gear teeth 25; PLA 40 and 15, gear teeth 15, once 40):")
     for nm, c in (("50 N tow and half as much again", st["tow_75n"]), ("the pins break", st["pin_slip"])):
         A(f"- {nm}: drum torque {c['drum_torque_nm']} N m (line {c['line_n_full']:.0f} N, full drum). Dogs {c['dogs']['bend_mpa']} MPa (factor {c['dogs']['sf']}), screw "
-          f"{c['screw']['flank_mpa']} MPa ({c['screw']['sf']}), shaft {c['shaft']['von_mises_mpa']} MPa ({c['shaft']['sf']}), 20 teeth gear {c['gears']['drum_gear_20t']['lewis_mpa']} MPa "
+          f"{c['screw']['flank_mpa']} MPa ({c['screw']['sf']}), shaft {c['shaft']['von_mises_mpa']} MPa ({c['shaft']['sf']}), its thinner six sided end {c['shaft']['hex_torsion_mpa']} MPa ({c['shaft']['hex_sf']}), 20 teeth gear {c['gears']['drum_gear_20t']['lewis_mpa']} MPa "
           f"({c['gears']['drum_gear_20t']['sf']}), row of 26 teeth {c['gears']['row_26t']['lewis_mpa']} MPa ({c['gears']['row_26t']['sf']}), 30 teeth ring {c['gears']['bus_30t']['lewis_mpa']} MPa ({c['gears']['bus_30t']['sf']}), post of a gear of the row {c['idler_pin']['bend_mpa']} MPa ({c['idler_pin']['sf']}).")
     A(f"- Launch sleeve's hex cup when the pins break: {st['sleeve_hex']['contact_mpa']} MPa. Winch frame: its two screws pull with {st['tow_75n']['frame']['screw_n']:.0f} N each at the tow, {st['pin_slip']['frame']['screw_n']:.0f} N when the pins break "
       f"(an M3 insert holds about 600 N or more in PLA); its walls {st['pin_slip']['frame']['wall_mpa']} MPa.")

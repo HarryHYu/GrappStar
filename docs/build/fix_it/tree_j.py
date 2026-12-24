@@ -94,3 +94,17 @@ E("sup_br", "That happens. Keep both bits", [
 N["sup_br"].update(sl="Which part was it?")
 item("m_print", "It broke when I took the supports off", "d16", "sup_br", 3)
 N["ev_k"]["t"] = "What broke?"
+
+# six days with only the phone page: two accidents that had no page
+E("no_scale", "What works without a scale", [
+    "<b>Kitchen scale broken:</b> no drill, no nail. Without it nobody knows the push.",
+    "<b>Luggage scale broken:</b> build one from a round stick, thread and water bottles. Sheet <b>PULL_WITHOUT_A_SCALE</b>, in First_week.zip, folder sheets. It needs a kitchen scale and an hour.",
+    "Both broken: today a print, photos, or put the plastic dart together."],
+    [("BI", "one drill, a kitchen scale"), ("PWS", "Pull on the middle of a stick and it bends"), ("PWS", "30 minutes to build, 30 to mark.")], pic="s_screw", still="ask")
+E("no_adult", "Stop now. No pull and no dig without the adult", [
+    "Cord slack, then off. Hands away. A piece in the ground stays there.",
+    "Write down what you have and <b>stopped</b> beside the round.",
+    "Another day, with the adult: the <b>whole round</b> again, new number. Both rounds stay on paper."],
+    [("GY", "**Only one person came?** No pulls today."), ("GY", "do the whole round again with a new number. **Both rounds go to the reader.**")], kind="stop", pic="s_cord", still="ask")
+item("m_small", "The scale is broken", "s_screw", "no_scale")
+item("m_small", "The adult has to go", "s_cord", "no_adult")

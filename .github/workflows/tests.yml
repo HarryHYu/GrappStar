@@ -63,6 +63,7 @@ jobs:
             /base/stages/
             /base/tools/
             /docs/build/
+            /docs/business/
             /docs/learn/
             /docs/next_version/
             /docs/report/
@@ -75,6 +76,7 @@ jobs:
             /kedge/pack_v38/
             /kedge/pack_v39/
             /kedge/phys37/
+            /kedge/round11/first_pull/
             /testkit/
             /jetson/
             /docs/**/*.csv

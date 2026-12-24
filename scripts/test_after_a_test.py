@@ -107,6 +107,7 @@ def test_the_real_folders_are_clean():
 def fill(name, **cells):
     """the empty table with numbers in it: column = [one value for each line]"""
     L = X.EMPTY[name].splitlines(); h = next(i for i, l in enumerate(L) if not l.startswith("#")); head = L[h].split(","); o = L[:h + 1]
+    if name in ("garden", "sand"): L[h + 1:] = sorted((re.sub(r",no\. \d+$", ",", l) for l in L[h + 1:]), key=lambda l: (int(l.split(",")[1]), ("thick stick", "long screw", "middle stick", "cart locked", "cart free", "cart turned").index(l.split(",")[2])))        # here the numbers come piece by piece
     for i, l in enumerate(L[h + 1:]):
         c = l.split(",")
         for k, v in cells.items():
@@ -280,10 +281,12 @@ def test_push_on_page_sheet_and_program():
     """one rule in three places. The table of thin page 11 is looked at from the day on which it prints the halved number"""
     sheet = open(REAL + "/docs/next_version/which_ground/SAND_DAY.md").read(); assert "4 x (S - D) / D" in sheet and "half way" in sheet
     sys.path.insert(0, REAL + "/docs/build/thin"); import pages
-    b = pages.PAGES[10]["body"]; t = b[b.index("S minus D<th>"):]; t = t[:t.index("</table>")]; D = [float(x) for x in re.findall(r"<th>D ~([\d.]+)~", t)]; rows = [(float(x), [float(v) for v in re.findall(r">~([\d.]+)~", c)]) for x, c in re.findall(r"<tr><th>~([\d.]+)~((?:<td[^>]*>~[\d.]+~)+)", t)]; assert len(D) > 4 and len(rows) > 4
+    b = pages.PAGES[10]["body"]; t = b[b.index("S minus D<th>"):]; t = t[:t.index("</table>")]; D = [float(x) for x in re.findall(r"<th>D ~([\d.]+)~", t)]; rows = [(float(x), [None if v == "again" else float(v) for v in re.findall(r"<td[^>]*>~?([\w.]+)~?", c)]) for x, c in re.findall(r"<tr><th>~([\d.]+)~((?:<td[^>]*>~?[\w.]+~?)+)", t)]; assert len(D) > 4 and len(rows) > 4 and all(len(v) == len(D) for _, v in rows)
     if rows[0][1][0] == 0: pytest.skip("thin page 11 still prints the plain 4 x (S - D) / D: type D and S")
     for x, v in rows:
-        for d, w in zip(D, v): assert abs(X.halfway(4 * x / d) - w) < .101 and abs((4 * x / d + .7) / 2 - w) < .051, (x, d, w)
+        for d, w in zip(D, v):
+            if w is None: assert 4 * x / d > 1.3, (x, d); continue          # "again": the helper pushes the cart, no number
+            assert 4 * x / d < 1.35 and abs(X.halfway(4 * x / d) - w) < .101 and abs((4 * x / d + .7) / 2 - w) < .051, (x, d, w)
 def test_the_letter_is_ready_or_says_why_not(tmp_path):
     """each line of the letter: ready to copy, or NOT READY in front with the reason"""
     def lines(t): o = look(tmp_path, t); return [l[2:] for l in o[o.index("NUMBERS FOR THE LETTER"):].split("\n\n")[0].splitlines()[1:]]
@@ -377,3 +380,10 @@ def test_letters_behind_a_number_and_reasons_of_the_form(root, tmp_path):
 def test_nobody_turned_the_wheels(root, tmp_path):
     c, o = go(root, give(tmp_path, "s.csv", "\n".join(l for l in beach().splitlines() if "cart turned" not in l) + "\n"), "--day", "2027-01-02"); f = open(root + "/docs/report/measured/FACTS.md").read()
     assert c == 0 and "stays open" in o.split("\n\n")[0] and "Nobody turned the wheels" in f and "A helper turned them" not in f and "NOT READY: turned wheels were not pulled" in o
+
+def test_the_empty_tables_go_as_the_boxes_go(tmp_path):
+    """page 8 and page 12: line by line the same piece, round and slip as box by box on the printed page"""
+    subprocess.run(["pdftotext", "-layout", REAL + "/docs/build/thin/THIN_FOLDER.pdf", str(tmp_path / "t.txt")], check=True); P = open(tmp_path / "t.txt").read().split("\f"); W = dict(THICK="thick stick", LONG="long screw", MIDDLE="middle stick")
+    boxes = [(W[a], int(b), int(c)) for a, b, c in re.findall(r"(THICK|LONG|MIDDLE)\s+no\. (\d+)/(\d+)", P[7])]; assert len(boxes) == 18
+    for name, k, more in (("garden", 1, 0), ("garden_two", 2, 6)): T_ = [l.split(",") for l in X.EMPTY[name].splitlines() if l.startswith("settled")]; assert [(c[2], int(c[6][4:])) for c in T_] == [(b[0], b[k]) for b in sorted(boxes, key=lambda b: b[1])] and [int(c[1]) for c in T_] == [r + more for r in range(1, 7) for _ in range(3)]
+    o = [re.search(rf"{n} pull((?:\s+[LFT])+)\s*$", P[11], re.M)[1].split() for n in ("first", "second", "third")]; T_ = [l.split(",")[2][5].upper() for l in X.EMPTY["sand"].splitlines() if l.startswith("dry sand")]; assert T_ == [x for m in zip(*o) for x in m] and len(T_) == 18

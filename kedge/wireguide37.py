@@ -776,7 +776,7 @@ def which_body(new):
     """the first question, ELECTRONICS_BUILD 4.0"""
     a = "Do not go on. This page is for the body <b>with</b> the slot. For yours only the two small motors: ELECTRONICS_BUILD, section 4.0 A." if new else "Go on, up to the page &quot;Motor test&quot;. There this body ends: only the two small motors go in. " + PLASTIC
     b = "Right. This page is for your body." if new else "Do not go on. This page is for the body <b>without</b> the slot. Open the guide of round 11 (folder kedge/pack_v39)."
-    if new: b = "Right, <b>if the big body is the strong black one</b> (file round11_strong_black_parts_PPA-CF). Any other plastic is the test body, also with this cover: the small plate has one with a slot. " + PLASTIC
+    if new: b = "Right, <b>if the big body is the strong black one</b> (file round11_black_3_LAST_the_body_PPA-CF). Any other plastic is the test body, also with this cover: the small plate has one with a slot. " + PLASTIC
     return sec("First question: which body do you have?", "html", ["<p>Look at the round cover at the tail, from behind, belly down. The red ring shows the place.</p>",
         f'<div style="display:flex;gap:14px;flex-wrap:wrap"><div style="flex:1 1 150px">{cover_svg(False)}<p><b>No slot: the plastic test body.</b> {a}</p></div><div style="flex:1 1 150px">{cover_svg(True)}<p><b>{"A slot, and strong black plastic: the new body" if new else "A slot: the new body (round 11)."}{" (round 11)." if new else ""}</b> {b}</p></div></div>', "<p>No tail cover yet, or not sure? Stop and ask.</p>"])
 def stop_pages(D):

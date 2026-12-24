@@ -114,6 +114,12 @@ let no = 0, checks = 0; const ok = (x, w) => { checks++; assert(x, w); }, is = (
 
   ok(/^Stop at 5.5 kg/.test(await txt(p, "#kilos"))); await fill(p, "S4", pull("tied", [[0, 0]]).concat(pull("locked", [[0, 0]]).map(r => Object.assign(r, { peak_kg: "5.5" }))), { soil_no: "1", soil_kind: "sand_dry" }); ok(/Over 5.5 kg, did not move/.test(await txt(p, "#app")));
 
+  /* ---- 6c. wet fingers, one hand, screen on, no net */
+  await p.evaluate(() => { data = empty(); Object.assign(same("S2"), { dents: "two" }); data.ready.S2first = "x"; at = { s: "home" }; render(); }); await p.tap("#go_S2"); await p.tap("#go"); await number(p, 2); ok(await has(p, "#back2")); const r2 = await p.$eval("#back2", e => { const r = e.getBoundingClientRect(); return [r.width, r.height, r.top / innerHeight]; }); ok(r2[0] >= 44 && r2[1] >= 44 && r2[2] > 0.8, "no way back for the thumb");
+  await p.tap("#back2"); ok(/Your own guess/.test(await txt(p, "#app"))); await number(p, ""); await p.tap("#go"); await number(p, 25); await p.tap("[data-v=yes]"); await fits(p, "back below"); await shot(p, "back_below");
+  const had = await p.evaluate(() => rows("S2").length); await p.evaluate(() => { tapGap = 5000; }); const at_ = await p.$eval("#save", e => { const r = e.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; }); await p.touchscreen.tap(...at_); await p.touchscreen.tap(...at_); is(await p.evaluate(() => at.s), "test", "a double tap on save jumps over the result"); is(await p.evaluate(() => rows("S2").length), had + 1, "saved twice"); await p.evaluate(() => { tapGap = 0; }); await p.tap("#go"); is(await p.evaluate(() => at.s), "try");
+  ok(!/https?:\/\/(?!www\.w3\.org)/.test(fs.readFileSync(path.join(KIT, "enter.html"), "utf8").replace(/<meta[^>]*>/g, "")), "the page wants the net");
+
   /* ---- 7. everything out, through a chat, and in again: on another phone and in analyse.py */
   const rowsAll = { S1: cup("scoop", [150, 160, 170]).concat(cup("flat", [10, 12, 9], "slid")), S2: all([Y, Y, Y, Y]), S3: screw("short", [2.5, 3, 1]) };
   const json = await p.evaluate(r => { data = empty(); Object.keys(r).forEach(t => { data.rows[t] = r[t].map((x, i) => Object.assign({ date: "2000-01-01", place: "MADE UP, a \"{\" in it", nr: String(i + 1), left_out: "no", row_id: t + i }, x)); }); at = { s: "sheet" }; render(); return everything(); }, rowsAll);

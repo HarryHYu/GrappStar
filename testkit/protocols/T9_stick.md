@@ -13,9 +13,10 @@
 - ruler, phone
 
 ## Safety
-- Pull with your legs apart: the stick lets go suddenly.
-- Nobody behind you, no wall behind you.
-- Glasses on. Never over 20 kg.
+- Legs apart, nobody and no wall behind you: the stick lets go suddenly.
+- Glasses on. Never over 15 kg. Adult over 5 kg.
+- Nobody in line with the cord. No nylon. A small towel over it.
+- An adult knows: no pipe or cable there.
 
 ## Do it
 1. Measure how thick the stick is and write it down.
@@ -23,7 +24,7 @@
 3. Push or tap it in, upright, to the ring. It wobbles? Take a new spot.
 4. Lay a loop of cord round it right at the ground, and hang the scale into the loop.
 5. Pull level, along the ground, slowly: half a kilo more each second. In sand slower, 0.1 kg each second.
-6. Stop when the stick tips over. Write the highest number. It still holds at 20 kg: stop, write "limit".
+6. Stop when the stick tips over. Write the highest number. It still holds at 15 kg: stop, write "limit".
 7. 10 pulls in each soil. On a day with the dart: 5 before the first dart pull and 5 after the last one.
 
 ## How many, and why
@@ -36,6 +37,7 @@
 - The cord sits high on the stick. 2 cm higher already gives a smaller number.
 - You wiggle the stick on the way in: the hole gets wide.
 - A pull upwards and not level.
+- Note it and go on: a dug bed over 7 kg, or settled soil under 2 kg. Then the soil is not what our calculation expected.
 
 ## Photos and film
 - The scale in the picture during the pull.
@@ -43,7 +45,7 @@
 
 ## Stop when
 - The stick cracks or bends: take a new one, note it.
-- A dug bed gives over 7 kg, or settled soil under 2 kg: write it down and go on. Then the soil here is not what the sums took.
+- 15 kg. Never more.
 
 <!-- below: made by tools/make_sheets.py, do not edit -->
 

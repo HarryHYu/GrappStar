@@ -323,7 +323,7 @@
     {"name": "soil_kind", "label": "Which soil", "unit": "", "type": "pick", "scope": "same", "choices": [["bed_dug", "dug bed: loose, dug not long ago"], ["loam_settled", "settled soil: moist, not dug for months"], ["sand_dry", "dry sand: runs through the fingers"], ["sand_damp", "damp sand: a ball of it holds"], ["lawn_hard", "hard lawn: firm, full of roots"], ["ground_dry", "dry hard ground or gravel"], ["other", "other, see note"]], "required": true},
     {"name": "stick_mm", "label": "Stick: thickness", "unit": "mm", "type": "number", "scope": "same", "min": 5, "max": 60, "usual_min": 18, "usual_max": 28, "required": true},
     {"name": "deep_mm", "label": "Stick: how deep in the ground", "unit": "mm", "type": "number", "scope": "same", "min": 30, "max": 400, "usual_min": 95, "usual_max": 105, "required": true, "default": "100"},
-    {"name": "limit_kg", "label": "Your limit", "unit": "kg", "type": "number", "scope": "same", "min": 1, "max": 40, "usual_min": 10, "usual_max": 20, "required": true, "default": "20"},
+    {"name": "limit_kg", "label": "Your limit", "unit": "kg", "type": "number", "scope": "same", "min": 1, "max": 40, "usual_min": 10, "usual_max": 15, "required": true, "default": "15"},
     {"name": "nr", "label": "Number of this try", "unit": "", "type": "whole", "scope": "try", "min": 1, "max": 999, "required": true},
     {"name": "peak_kg", "label": "Highest number on the scale", "unit": "kg", "type": "number", "scope": "try", "min": 0, "max": 45, "usual_min": 0.2, "usual_max": 20.5, "required": true},
     {"name": "stopped_by", "label": "What ended the pull", "unit": "", "type": "pick", "scope": "try", "choices": [["moved", "the stick tipped over"], ["limit", "it held, I stopped at the limit"]], "required": true},

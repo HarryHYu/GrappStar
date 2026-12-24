@@ -171,7 +171,7 @@ def t3():
         s.line((x, 15.5 - (x - 57) * 0.283), (x - 1.8, 13.8 - (x - 57) * 0.283), w=0.2)
     s.dart(68.5, 16.3, -15.8, 0.85, flip=True)
     s.text(68.5, 5, "6 back, nose down", anchor="middle")
-    s.text(1, 58, "Seen from the tail. Dark: the drills. Grey: the leg.", size=2.9)
+    s.text(1, 58, "From the tail (6: from the side). Dark: drills. Grey: leg.", size=2.9)
     return s
 
 
@@ -188,7 +188,7 @@ def t4():
     s.line((20, 13), (20, 23), dash=True, w=0.25)
     s.text(41, 9, "distance to the first touch", anchor="middle")
     s.arrow((69, 31), (69, 26), both=True, head=1.4); s.text(75.5, 25.6, "side"); s.line((69.6, 28.5), (75, 26.6), w=0.2)
-    s.text(1, 51.5, "Everybody behind the launcher."); s.text(1, 3.5, "Free: 15 m ahead, 10 m wide.")
+    s.text(1, 51.5, "Everybody behind the launcher."); s.text(1, 3.5, "Free: 20 m ahead, 10 m wide.")
     s.circle(3.4, 42, 1.3, fill="0"); s.text(6, 41, "you, left and behind")
     return s
 

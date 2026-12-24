@@ -46,6 +46,8 @@ In this order. The times are guesses, nobody has done the tests yet.
 
 - **Your guess comes first.** Before the first try of every kind the page asks what you think. Only then it shows our prediction. In T2 and T9 the prediction still stands there from the start, as before.
 - A number outside the expected range is asked once. If it is true, press again.
+- Dirty or wet hands: the screen stays on during a try where the phone allows it, a double tap does not press the next screen, and Back is also at the bottom for the thumb. **None of this was tried on a real phone.**
+- No net in the garden: open the page at home and leave it open. As a file it needs no net at all.
 - Is the phone locked in the middle of a number? It is still there when you come back.
 - The limits between "digs", "digs too little" and "slides" are guesses. They stand in `SMALL` of `analyse.py`, beside the predictions.
 - The sand test with the cart has its own page, `docs/next_version/anchor_tests/results/ENTER_PULLS.html`.
@@ -58,7 +60,7 @@ In this order. The times are guesses, nobody has done the tests yet.
 | settled moist soil | 38 N, likely 20 to 60 N (3.9 kg) | 90 N, likely 21 to 165 N |
 | dry sand | 6 N, likely 3 to 14 N (0.6 kg) | 7 N, likely 3 to 16 N |
 | damp sand | 14 N, likely 8 to 25 N (1.4 kg) | 33 N, likely 9 to 63 N |
-| hard lawn | no single number, 10 to 60 N, the drills may stop half way | 230 N, likely 45 to 420 N (stop at 20 kg) |
+| hard lawn | no single number, 10 to 60 N, the drills may stop half way | 230 N, likely 45 to 420 N (stop at 15 kg) |
 | dry hard ground, gravel | no number, the drills may not bite | no number |
 
 **Calculated, never tested. The hold counts only if the drills get into the ground, and the first 2 cm are the open question: two independent sums give anything from 0 to 50 % for ordinary garden soil with a gentle pull, more in a freshly dug bed or damp sand. A test of 20 minutes by hand decides it.** (`docs/next_version/soil_hardness/HARDNESS.md` and `docs/review/attack_dart/SOIL_SECOND_OPINION.md`.) So T1 comes before T2. In T2 a dart that does not get in counts as 0, also in the main question.

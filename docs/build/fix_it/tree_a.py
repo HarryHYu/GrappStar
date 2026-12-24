@@ -50,7 +50,7 @@ E("x_fire", "Do not touch it. Everybody out. Call 000", [
 S("x_drawn", "Everybody behind the launcher. Nobody in front", [
     "Nobody goes near. Nobody walks in front, also not later.", "Press STOP. Pull the yellow plug by its string.", "<b>After that: no button, no hand.</b> The screen can say READY although the sled only hangs on the line.",
     "It stays loaded without power. There is no way to let it down gently: only a shot empties it.", "An adult and one more person must be here. Never alone.", "Safety glasses on."],
-    "ld_line", [("TM", "The screen can say READY although the sled only hangs on the line."), ("CE", "Two people. Yellow plug out, everybody back, nobody in front."), ("SF", "A drawn launcher cannot be let down again."), ("TM", "Red bar in from the left, in the window just in front of the sled")], "spring", btn="Plug is out. We all stand behind", pic="l_who")
+    "ld_line", [("TM", "The screen can say READY although the sled only hangs on the line."), ("CE", "Two people. Yellow plug out, everybody back, nobody in front."), ("SF", "A drawn launcher cannot be let down again."), ("CE", "Red bar in from the left, in the window just in front of the sled")], "spring", btn="Plug is out. We all stand behind", pic="l_who")
 E("x_run", "Everybody back, behind the launcher, at once", [
     "If it turns forward it will shoot: after about 1 second when it is drawn, after about 7 seconds when the sled is at the front. Then again and again.",
     "Pull the string of the yellow plug.", "No string? Wait until it has <b>just shot</b>. Then go in from behind and pull the yellow plug.",
@@ -76,7 +76,7 @@ E("xs2", "Take all springs off. No more shots today", ["Yellow plug out. Glasses
     "Lay the springs side by side. Throw out every spring that is longer than the others.", "Put a loop of thin rope through each new spring, round both pins: it catches the pieces."],
     [("CE", "Throw out every spring that is longer than the others."), ("H2", "1 screw from above at each end, pull both pins out to the side"), ("B3", "if the steel ever breaks, the line catches the pieces")], pic="l_spring", kind="stop", risk="spring")
 E("x_rope", "Stop the motor. The rope stays tight without power", ["Press STOP.", "Nobody stands in line with the rope. The dart can fly back along it.", "Loosen the rope: drive the rover towards the dart, or press RELEASE on the dart's page.",
-    "Never cut it: the dart is out there, and the rope flies back at you."], [("CE", "Never cut it: the dart is OUT there, and the rope flies back at you."), ("CE", "Loosen it by driving the rover towards the dart or by releasing the dart in the app")], kind="stop", pic="t_field", still="g_norel")
+    "Never cut it: the dart is out there, and the rope flies back at you."], [("CE", "Never cut it: the dart is OUT there, and the rope flies back at you."), ("CE", "Loosen it by driving the rover towards the dart or press RELEASE on the dart's web page")], kind="stop", pic="t_field", still="g_norel")
 
 # drawn launcher: the one way out, shared by every launcher path. First of all: does the gear hold the sled, or only the line?
 Q("ld_line", "Does the line between drum and rail give way about 1 cm?", ["Only the adult, from behind, glasses on. One finger on the line, nothing else.", "<b>Yes:</b> it is soft. The gear holds the sled.", "<b>No:</b> it is hard like a guitar string. The sled hangs on the line.", "No line on it? Answer Yes. No adult there? Answer: I don't know."],

@@ -72,6 +72,21 @@ function keepHalf() {
 function takeHalf() { const h = data.half; if (!h || h.s !== at.s || h.id !== at.id || h.part !== (at.part || "") || h.row !== (at.row || "")) return null; data.half = null; return h.v; }
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") keepHalf(); });
 window.addEventListener("pagehide", keepHalf);
+/* a wet finger taps twice: the second tap must not press what the next screen shows at the same place. Test programs tap faster than any finger, for them it is off */
+let tapGap = navigator.webdriver ? 0 : 400, lastTap = { t: 0, x: 0, y: 0, n: 0 }, screenNo = 0;
+document.addEventListener("click", e => {
+  const now_ = Date.now(), twice = e.detail > 0 && now_ - lastTap.t < tapGap && Math.abs(e.clientX - lastTap.x) < 40 && Math.abs(e.clientY - lastTap.y) < 40 && lastTap.n !== screenNo;
+  if (twice) { e.preventDefault(); e.stopPropagation(); return; }
+  if (e.detail > 0) lastTap = { t: now_, x: e.clientX, y: e.clientY, n: screenNo };
+}, true);
+/* during a try the hands are dirty: the screen stays on, where the phone allows it */
+let awake = null;
+function stayAwake() {
+  const want = at.s === "try" && document.visibilityState === "visible";
+  if (!want) { if (awake) { const a = awake; awake = null; a.then(l => l && l.release()).catch(() => {}); } return; }
+  if (!awake) try { const a = awake = navigator.wakeLock.request("screen").then(l => { l.addEventListener("release", () => { if (awake === a) awake = null; }); return l; }, () => { if (awake === a) awake = null; return null; }); } catch (e) { awake = null; }
+}
+document.addEventListener("visibilitychange", stayAwake);
 window.addEventListener("beforeunload", e => { if (!canStore && touched.size && !practice()) { e.preventDefault(); e.returnValue = ""; } });
 
 let LAST = null;                                                        /* the newest sums, for the scale and the phone clock in the lists */
@@ -694,7 +709,8 @@ function render(keep) {
   document.body.classList.toggle("practice", practice());
   $app.textContent = ""; $act.textContent = ""; $bar.textContent = "";
   const y = window.scrollY;
-  SCREENS[at.s]();
+  SCREENS[at.s](); screenNo++; stayAwake();
+  if (at.s === "try" && data.draft && data.draft.i > 0 && $act.querySelector("#go,#save")) $act.firstChild.prepend(btn("", () => $("back").click(), { "class": "side", id: "back2", "aria-label": "Back" }, icon("back")));      /* for the thumb */
   if (!keep) window.scrollTo(0, 0); else window.scrollTo(0, y);
   const h = $app.querySelector("h1"), f = $app.querySelector("[data-focus]");
   if (f) f.focus({ preventScroll: true }); else if (h && !keep && at.s !== "home") { h.tabIndex = -1; h.focus({ preventScroll: true }); }
@@ -725,6 +741,7 @@ const SCREENS = {
     const n = total(), A = ana(), T2 = board2(), done2 = T2.reduce((a, s) => a + s.b.done, 0), goal2 = T2.reduce((a, s) => a + s.b.goal, 0);
     put(notKept());
     if (canStore && !practice() && n) put(el("p", { "class": "look", id: "tonight", text: "These numbers live only on this phone. A private window forgets them when you close it, and some phones empty the browser after some days. Press Copy tonight" + (touched.size ? ": " + plural(touched.size, "tries") + " not copied yet." : ".") }));
+    if (/^http/.test(location.protocol) && !FRAMED) put(el("p", { "class": "sm", id: "nonet", text: "No net in the garden? Open this page at home and leave it open. Loading it again needs the net. Your numbers stay on the phone." }));
     put(el("h1", { text: n ? plural(n, "tries") + " measured." : practice() ? "Practice as much as you like." : "Nothing is measured yet. Your number is what is missing." }));
     const d = data.draft;
     if (d && TESTS[d.id]) put(btn("Go on with your " + one(cfg(d.id, d.part).unit) + ": " + TESTS[d.id].name, () => go("try", { id: d.id, part: d.part }), { "class": "main", id: "resume", style: "flex:none" }));

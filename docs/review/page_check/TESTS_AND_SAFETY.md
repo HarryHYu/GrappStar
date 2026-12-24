@@ -1,6 +1,6 @@
 # Page check: test sheets, sled, safety, classpack, rover
 
-47 pages looked at as pictures (pdftoppm -r 90), 24 December 2026. Nothing was repaired. No long dash was found (searched in the text of the PDFs).
+47 pages looked at as pictures (pdftoppm -r 90), 24 December 2026. Nothing was repaired in that check. **What was done about it stands at the end.** No long dash was found (searched in the text of the PDFs).
 How sure: **sure** (seen on the page), **likely**, **unsure** (needs someone who knows the intent). Within each part the worst comes first.
 
 ## Safety and contradictions
@@ -64,3 +64,19 @@ How sure: **sure** (seen on the page), **likely**, **unsure** (needs someone who
 ## Checked and found in order
 
 No text cut off, overlapping or running off a page. The named files I looked up exist; the run sheet above is not named by file. Stop weights of T2 and T6, the soil guesses of T9, T2 and SLED, and the classpack numbers agree with each other.
+
+## What was done, 24 December 2026
+
+Every point was looked up in its source. **Repaired, except the lines below.** Each changed paper was made again.
+
+- **One order everywhere, with the motor:** STOP, yellow plug out with the string, look from behind, then (only if the sled is not at the front) emergency card box 4, then the red bar, then a hand. Changed: MOTOR card, risk form, T4, SLED step 7, bench test, build guide, commands sheet, report, one message of the rover program, the fix-it page's quotes. The emergency card and the building books already said it. The HAND card has no plug.
+- **Mounting sheet, tipping test:** now without any spring. A tight cord holds the sled, as on the test sled.
+- **T9 stops at 15 kg now, not 20,** like the garden pulls. In hard lawn most pulls will end at the limit. The prediction is unchanged.
+
+Not done, and why:
+
+- **T9 against the 25 mm printed stick:** same limit now, but the small tests card has no line for the wooden stick. T9 carries the rules itself.
+- **Labels in the pictures of SLED:** still about 5.7 point. Larger pictures make a fourth page, and new pictures need the CAD program, which did not run here. Only "15 m" was changed to "20 m" in the picture of step 7.
+- **Labels in the drawings of the mounting sheet:** larger (about 6 point), not large.
+- **MOTOR card, diagram:** larger words, but not the full page width: the card has to stay on one page.
+- **Pull of the scoop in T2 ("about 70 g", folder anchor_c):** found on the way, not changed. The scoop of today is in `one_scoop` and weighs about 140 g with coins. That is part of a test plan that was fixed before the first pull, so somebody has to decide it.

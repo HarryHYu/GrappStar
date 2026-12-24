@@ -584,7 +584,7 @@ Three drawn springs hold 15 J, and the dart flies with about 6.7 J at 7.2 m/s [S
 4. The first shots use one spring and a dummy, turned by hand, with no motor and no electronics, and only once the loaded parts are the strong PPA-CF ones.
 5. The red bar fits only in the last part of the draw, from 169 mm on. Before that nobody reaches in.
 6. The line stays tied on for every shot. One exception: the plastic dummy in the first shots with the hand crank.
-7. Without power: bar in, battery off, take out the two filament pins, then empty the launcher forward with the crank [S11].
+7. Without power: yellow plug and battery out, then the bar in, take out the two filament pins, then empty the launcher forward with the crank [S11].
 8. The yellow plug in the motor's battery wire, outside the box, is the emergency switch: it is pulled out by a string 3 m long [S14]. The 20 A fuse in the same wire does not blow when the motor is stuck [S31].
 9. Hands stay clear of the drills and of a line under tension.
 10. Lithium cells are charged on something that cannot burn, with somebody in the room.

@@ -8,7 +8,7 @@ Step-by-step wiring, soldering, flashing, first power-on and bench tests for the
 3. **The rover side** (section 6): the Jetson Orin Nano, its power, the RC832 video receiver and USB capture for the
    dart camera, and the network links to the base and the dart.
 
-**Dart: which body do you have?** Only the **strong black body** (printed from `round11_strong_black_parts_PPA-CF`) ever gets battery cells. Every other body is the plastic test body: it gets the
+**Dart: which body do you have?** Only the **strong black body** (printed from `round11_black_3_LAST_the_body_PPA-CF`) ever gets battery cells. Every other body is the plastic test body: it gets the
 two small motors only and **never a battery cell**. The slot in the tail cover is no proof: the small plate has a cover with a slot for the plastic body too. Section 4.0.
 
 Electronics only. The printed parts have their own guides (`base/stages/` for the base, the run sheet in `kedge/pack_v38` for the dart).
@@ -187,7 +187,7 @@ round. "Seen from the LEFT" means the nose points to your right. Every document 
 
 ### 4.0 First question: which body do you have?
 
-**First the plastic, then the slot.** Which file was the big body printed from? Only `round11_strong_black_parts_PPA-CF` (rough, black, PPA-CF) makes the body that may get cells. Then hold the round cover of the tail in front of you, belly down, and look to the right of the narrow white socket's opening.
+**First the plastic, then the slot.** Which file was the big body printed from? Only `round11_black_3_LAST_the_body_PPA-CF` (rough, black, PPA-CF) makes the body that may get cells. Then hold the round cover of the tail in front of you, belly down, and look to the right of the narrow white socket's opening.
 
 **A slot alone proves nothing:** the new cover from the small plate has it, and it fits on the plastic body. The file 3_dart_test_build_PLA has it too.
 

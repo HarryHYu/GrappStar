@@ -29,6 +29,7 @@ def bite(rows, T):
     good = [r for r in rows if r.get("way") != "wrong"]; wrong = [r for r in rows if r.get("way") == "wrong" and r["ground"] == "ordinary"]; o = T.do_s2([dict(r, left_out="", turned="right") for r in good] + [dict(part="first", ground="ordinary", push_g=150, lean_deg=45, mm40=0, left_out="", turned="wrong")] * 3); door = o["door"]; notes = []      # the door without the question of the wrong way, that one is asked below
     deep = lambda R: st.median(r["mm40"] for r in R) if len(R) >= 3 and all(r.get("mm40") is not None for r in R) else None
     a = deep([r for r in good if r["ground"] == "ordinary" and r["push_g"] == 150 and r["lean_deg"] == 45 and r.get("part") == "first"]); b = deep(wrong); name = "The drill by hand"
+    again = T.do_s2([dict(r, left_out="", turned=r.get("way") or "right") for r in rows]).get("more", ""); notes += [again] if again else []                                    # the second visit, in the words of the test kit
     if door == "yes":
         if b is None: return one(name, "The drill goes in at 150 g, but this yes does not count yet: do the three tries turned the WRONG way, on ordinary ground with 150 g, and read again.", "bite_yes", "bite_way", notes=notes)
         if a is None: return one(name, "The drill goes in at 150 g, but the depth after 40 turns is missing, so I cannot compare it with the wrong way: go on to 40 turns in every try.", "bite_yes", "bite_way", notes=notes)
@@ -38,6 +39,8 @@ def bite(rows, T):
     if o["again"] == "fell" and o.get("start") == "missing": return one(name, "The push is missing at the start: flat with 50 g, which is about what the dart has there, it went in less than 5 of 10 times. Plan HALF.", "bite_five", "bite_start", notes=notes)
     if o["again"] == "fell": return one(name, "In the ten more tries it went in less than 5 times on one of the two lines: Plan HALF.", "bite_five", notes=notes)
     if door == "half": return one(name, "The thread works, but the push of the dart is not enough here: Plan HALF" + {"A": ", road A.", "B": ", road B.", "open": ". Finish the dug bed, it decides between road A and B." if any(q["ground"] == "bed" for q in o["lines"]) else "."}.get(o["road"], "."), "bite_half", notes=notes)
+    if door == "dry": return one(name, "Too dry to say. Water one spot (one can, two evenings before) and try again. 1 kg did not get this drill in, but both grounds were dry, and that is no door NO.", "bite_no", notes=notes)
+    if door == "ask": return one(name, "Not decided: 1 kg did not get this drill in, but nobody wrote down if the ground was dry or moist. Ask the student. A NO counts only if the drill was also tried in moist or watered ground.", "bite_no", notes=notes)
     if door == "no": return one(name, "Not even 1 kg of push gets this drill in, also not in the dug bed: Plan NO. First check that you turned the right way and that the point is whole, then try the other drill in a second place.", "bite_no", notes=notes)
     if door == "check": return one(name, "These numbers do not fit together (in at 150 g, never at 1 kg): look at the lines again before you choose a plan.", "bite_yes", "bite_no", notes=notes)
     return one(name, "Not enough tries for a plan yet: finish three tries on every line of ordinary ground. The dug bed only if every try with 1 kg stayed under 1 cm.", "bite_yes", "bite_no", notes=notes)

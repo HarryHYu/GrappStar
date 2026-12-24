@@ -21,9 +21,12 @@ PAGE = f"""<h1>What the webcam result means for a rover</h1>
        "A long way. Small faults add up: 1 cm in 30 is 3 m in 100 m."])}
 <p><b>Why slip is the right question:</b> a stuck rover turns its wheels and does not come. Wheels alone cannot tell, a camera alone cannot tell. The two together can. <b>NASA learned it the hard way:</b> on Mars the wheels of the rover Opportunity turned as far as 50 metres while it only dug itself into a ripple of sand. It took 39 Mars days to get out. After that it made a "slip check" on sand: a step of 20 cm, and the camera measures if it really came. Too little: stop. (Maimone, Cheng, Matthies, "Two Years of Visual Odometry on the Mars Exploration Rovers", robotics.jpl.nasa.gov)</p>
 <p><b>What stays true with row A too:</b> on 8 real recordings of a big stuck robot our webcam program alone, without the real wheel way, noticed none in time.</p>
-<h2>2. Next: the evening that everybody understands</h2>
-<p>Page "Slip, live": a stick turns, the cart stands, and the screen says STUCK. Only things from the house, and good for the film. For rows A and B. In row B only the word STUCK counts, not the percent.</p>
-<h2>3. After it, another day: a real 2 metres</h2>
+<h2>2. Next, 15 minutes, alone: your hand is the wheel and the sand (rows A and B)</h2>
+<p>Books, coin mark and the two lines stay as they are. Books at line 1, then:</p>
+<pre>{GO} slip</pre>
+<p>Key {c("4")}, then {c("SPACE")}: 3 seconds, then one click each second. Push the books 2 cm at each click. <b>At line 2 (15 or 16 clicks) hands off.</b> The clicks go on, as if a wheel turned on in sand. Good: green ROLLS while you push, red STUCK one to two and a half turns (4 to 10 clicks) after your stop. Three runs, write down: STUCK came in {B} of 3. In row B only the words count, not the percent.</p>
+<p><b>3 of 3:</b> the evening "Slip, live" (two people, 2 hours, a stick, a string and a cart) is worth it, and good for the film. <b>Less:</b> send the table first, the evening can wait. This shows only that the eye sees a stop in time: here the clicks pretend to be the wheel.</p>
+<h2>3. After the evening, another day: a real 2 metres</h2>
 <p>Webcam on the small cart, lens 20 cm up, coin and cross as before. 2.7 m of ground, tape measure beside it, somebody carries the cable. Pull slowly by a string, 2 m in about 20 s. Indoors:</p>
 <pre>{GO} ruler --way 200</pre>
 <p><b>Outside no mains plug, no Jetson, no monitor:</b> webcam into the Mac, film with QuickTime (File, New Movie Recording, choose the webcam). Stand still 3 s, pull, stand still 3 s. One film for each pull. By USB stick into the Jetson's home folder. Choose the ground (key {c("1")}, {c("2")} or {c("3")}), press {c("SPACE")} while it still stands, and again when it stands:</p>
@@ -36,4 +39,4 @@ PAGE = f"""<h1>What the webcam result means for a rover</h1>
 <p class="stop"><b>What you may say:</b> "I pushed 30 cm five times, the camera said ... to ... cm, so I use it for ... ." Take the words of your row. <b>What you may not say:</b> that it works on sand, before the 2 metres on sand.</p>"""
 
 if __name__ == "__main__":
-    build(OUT, "What the webcam result means", PAGE, "docs/build/make_eye_means.py", "10.6pt", "2mm", ".b{display:inline-block;width:15mm;border-bottom:.3mm solid #000;text-decoration:none;margin-right:2mm}td{line-height:1.3}")
+    build(OUT, "What the webcam result means", PAGE, "docs/build/make_eye_means.py", "9.8pt", "2mm", ".b{display:inline-block;width:15mm;border-bottom:.3mm solid #000;text-decoration:none;margin-right:2mm}td{line-height:1.3}")

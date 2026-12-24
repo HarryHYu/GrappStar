@@ -121,3 +121,27 @@ def test_page_and_clear_button(tmp_path):
     d = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "grappstar")
     js, desk = open(os.path.join(d, "ui", "static", "app.js")).read(), open(os.path.join(d, "desk.py")).read()
     assert "THE DART PROBABLY FLEW. Go and look." in js and "THE DART PROBABLY FLEW" in desk
+
+
+@pytest.mark.parametrize("cmd, step", [("auto", "ANCHOR"), ("release", "RELEASE")])
+def test_stop_that_overtakes_a_dart_command_still_stops_the_dart(tmp_path, cmd, step):
+    """STOP and the mission talk to the dart in two threads. The STOP that came just before /auto left the dart anchoring by itself (found 24 December 2026)."""
+    r = Rig(tmp_path, drill_s=60 if cmd == "auto" else 3.4)
+    real, sent = getattr(r.dart, cmd), []
+
+    def late(*a, **k):
+        if not sent:                                    # what App.act_stop does, while the command is on its way
+            r.m.abort("operator STOP")
+            r.base.safe_stop()
+            assert r.dart.safe_stop(fast=True)
+        sent.append(real(*a, **k))
+        return sent[-1]
+
+    setattr(r.dart, cmd, late)
+    try:
+        r.run()
+        assert len(sent) == 1 and r.m.state == "ABORTED" and r.m.step == step
+        assert r.md.phase not in ("ANCHORING", "RELEASING")
+        assert not r.mb.moving()
+    finally:
+        r.close()

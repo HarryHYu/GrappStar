@@ -79,6 +79,11 @@ def test_the_table_for_the_helpers_push(m):
     for x in PR.XS: assert f"{float(x):.1f} " + " ".join(PR.box(x, d) for d in PR.DS) in re.sub(r"\s+", " ", p3), x
 
 
+def test_the_sand_answers_page_says_what_the_program_says():
+    """the invented examples of SAND_ANSWERS, judged by the program for the real pulls, and still one page"""
+    import pypdf; d = R + "/docs/next_version/which_ground/"; load("sand_answers", d + "sand_answers.py").check(); assert len(pypdf.PdfReader(d + "SAND_ANSWERS.pdf").pages) == 1
+
+
 def test_the_garden_order_is_printed_once_and_the_same():
     """nobody throws a die: the boxes of page 8 stand in the order of garden_order.py, the slips run on, each order once a morning"""
     M = load("garden_order", R + "/docs/next_version/anchor_tests/garden_order.py"); b = pages.PAGES[7]["body"]; c = re.findall(r"<b>(THICK|LONG|MIDDLE)</b> no\. ~(\d+)~/~(\d+)~", b); D = dict(T="THICK", L="LONG", M="MIDDLE")

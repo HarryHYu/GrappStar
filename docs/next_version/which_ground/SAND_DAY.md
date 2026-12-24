@@ -119,7 +119,7 @@ Two versions. **Do the short one, on two mornings. The long one is for another d
 
 **Take home one closed jar of the loosened sand** (at least a litre): weighed, dried and weighed again it says how damp and how tightly packed the sand was.
 
-**The evening of morning 1:** [SAND_EVENING.pdf](SAND_EVENING.pdf), five steps, 25 minutes (a guess). What somebody from field robotics would ask afterwards: [ASKED_BACK.md](ASKED_BACK.md).
+**The evening of morning 1:** [SAND_EVENING.pdf](SAND_EVENING.pdf), five steps, 25 minutes (a guess). **What the answers mean and what to do the next day, with three invented examples:** [SAND_ANSWERS.pdf](SAND_ANSWERS.pdf). What somebody from field robotics would ask afterwards: [ASKED_BACK.md](ASKED_BACK.md).
 
 **At home, if you type it in yourself:** 28 lines into `sand_short.csv`, columns as in section 8. Rounds of morning 2 get the numbers 7 to 11. Pieces: `cart locked`, `cart free`, `cart turned` (one number only), `cart half speed` (only on another day; first number up to 4 cm, second up to 10 cm), `one scoop`. Above the table one line with the helper's push: `# helper_push_kg=0.7`. For the cart the first number is the highest and the second the end value. Then `python3 sand_short.py sand_short.csv` for the printed cart, or `python3 sand_short.py sand_short.csv 10` for a cart from the house (10 = its wheel in cm). It draws the picture and answers the questions. **The paper form counts.** You may type it in on the phone page [ENTER_PULLS.html](../anchor_tests/results/ENTER_PULLS.html), under "sand test". It asks for the same things and saves `sand_short.csv`.
 

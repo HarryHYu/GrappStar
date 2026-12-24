@@ -4,5 +4,5 @@ h1{font-size:16pt;margin:0 0 3pt}h2{font-size:12pt;margin:6pt 0 1pt}
 p{margin:2pt 0}ul,ol{margin:2pt 0;padding-left:15pt}li{margin:.8pt 0}
 table{border-collapse:collapse;margin:3pt 0;font-size:8.4pt;line-height:1.2;width:100%}td,th{border:.6pt solid #000;padding:2.2pt 4pt;text-align:left;font-weight:normal}th{background:#eee;font-weight:bold}
 table td:not(:first-child):empty{min-width:9mm}
-img{display:block;margin:2pt auto;max-width:100%}img[alt^="All"]{width:86mm}tr,h2{page-break-inside:avoid}h2{page-break-after:avoid}
+img{display:block;margin:2pt auto;max-width:100%}img[alt^="All"]{width:82mm}tr,h2{page-break-inside:avoid}h2{page-break-after:avoid}
 h2#test-1-the-stick{page-break-before:always}

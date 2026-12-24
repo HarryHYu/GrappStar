@@ -126,7 +126,8 @@ async function sand(f, p) {
   assert.deepStrictEqual(js, py.results.T2.compare.map(c => [c.other, c.numbers[1].winner])); assert.strictEqual(js.length, 2);
   assert.deepStrictEqual(await f.evaluate(() => [...new Set(data.rows.T2.filter(r => r.stopped_by === "moved_120").map(r => String(r.slide_mm)))]), ["1200"], "a pull over 120 cm is not written down as 1200 mm");
   /* begun before the scoop was in the plan: the drawn order stays, the scoop comes at the end */
-  const late = await f.evaluate(() => { const k = Object.keys(data.plan)[0]; data.plan[k] = { order: Array.from({ length: 20 }, (_, i) => i % 2), names: ["Dart", "Plough"] }; return plan("T2", "", board("T2", "")).order; });
+  const late = await f.evaluate(() => { KEPT = { read: () => null, write: () => {} };      /* the store of an older page: it does not know the newer plan */
+    const k = Object.keys(data.plan)[0]; data.plan[k] = { order: Array.from({ length: 20 }, (_, i) => i % 2), names: ["Dart", "Plough"] }; return plan("T2", "", board("T2", "")).order; });
   assert(late.length === 30 && late.slice(20).every(i => i === 2) && late[1] === 1, "an old order is lost");
 }
 /* what the page shows against what analyse.py says about the text that was copied out */

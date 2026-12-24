@@ -9,6 +9,7 @@ settled garden soil, 2880 cases
   short point, 20 kg rover :  44 (34 to 68) mm, in   4 % |   7 (2 to 26) N, 25 N in  11 %
   short point, hand        :  36 (26 to 100) mm, in  10 % |  10 (2 to 49) N, 25 N in  21 %
   short point, hand 0.9    :  26 (18 to 36) mm, in   1 % |   4 (0 to 15) N, 25 N in   4 %
+  short point, hand 0.6    :  18 (12 to 26) mm, in   0 % |   0 (0 to 7) N, 25 N in   1 %
   short point, ten         :  38 (28 to 82) mm, in   7 % |  12 (3 to 49) N, 25 N in  26 %
   long  point, 2 kg rover  :  26 (16 to 40) mm, in   1 % |   1 (0 to 7) N, 25 N in   3 %
   long  point, 3 kg rover  :  36 (24 to 56) mm, in   2 % |   3 (0 to 19) N, 25 N in   7 %
@@ -17,6 +18,7 @@ settled garden soil, 2880 cases
   long  point, 20 kg rover :  60 (46 to 86) mm, in   7 % |  18 (6 to 49) N, 25 N in  35 %
   long  point, hand        :  52 (36 to 100) mm, in  18 % |  24 (6 to 49) N, 25 N in  48 %
   long  point, hand 0.9    :  36 (24 to 56) mm, in   4 % |   9 (2 to 40) N, 25 N in  19 %
+  long  point, hand 0.6    :  24 (16 to 38) mm, in   2 % |   3 (0 to 18) N, 25 N in   6 %
   long  point, ten         :  54 (38 to 100) mm, in  13 % |  27 (7 to 49) N, 25 N in  53 %
 
 the same, turning helps as in stiff clay, 1440 cases
@@ -28,6 +30,7 @@ the same, turning helps as in stiff clay, 1440 cases
   short point, 20 kg rover :  48 (38 to 88) mm, in   8 % |  10 (3 to 45) N, 25 N in  21 %
   short point, hand        :  40 (30 to 100) mm, in  21 % |  14 (3 to 49) N, 25 N in  33 %
   short point, hand 0.9    :  28 (20 to 40) mm, in   4 % |   5 (0 to 21) N, 25 N in   8 %
+  short point, hand 0.6    :  20 (12 to 28) mm, in   1 % |   0 (0 to 9) N, 25 N in   2 %
   short point, ten         :  42 (30 to 100) mm, in  13 % |  17 (4 to 49) N, 25 N in  37 %
   long  point, 2 kg rover  :  28 (18 to 48) mm, in   2 % |   1 (0 to 11) N, 25 N in   5 %
   long  point, 3 kg rover  :  40 (26 to 66) mm, in   5 % |   5 (1 to 41) N, 25 N in  14 %
@@ -36,6 +39,7 @@ the same, turning helps as in stiff clay, 1440 cases
   long  point, 20 kg rover :  64 (50 to 100) mm, in  13 % |  24 (8 to 49) N, 25 N in  48 %
   long  point, hand        :  58 (40 to 100) mm, in  31 % |  32 (8 to 49) N, 25 N in  58 %
   long  point, hand 0.9    :  40 (26 to 68) mm, in  10 % |  13 (2 to 49) N, 25 N in  29 %
+  long  point, hand 0.6    :  28 (18 to 46) mm, in   4 % |   5 (0 to 26) N, 25 N in  10 %
   long  point, ten         :  62 (42 to 100) mm, in  23 % |  37 (9 to 49) N, 25 N in  63 %
 
 the same, turning helps little, 1440 cases
@@ -47,6 +51,7 @@ the same, turning helps little, 1440 cases
   short point, 20 kg rover :  40 (32 to 52) mm, in   0 % |   5 (1 to 15) N, 25 N in   2 %
   short point, hand        :  32 (24 to 44) mm, in   2 % |   8 (1 to 26) N, 25 N in  10 %
   short point, hand 0.9    :  24 (16 to 32) mm, in   0 % |   2 (0 to 11) N, 25 N in   2 %
+  short point, hand 0.6    :  16 (12 to 22) mm, in   0 % |   0 (0 to 5) N, 25 N in   0 %
   short point, ten         :  34 (26 to 46) mm, in   2 % |   9 (2 to 31) N, 25 N in  13 %
   long  point, 2 kg rover  :  24 (16 to 34) mm, in   0 % |   1 (0 to 4) N, 25 N in   0 %
   long  point, 3 kg rover  :  32 (24 to 46) mm, in   0 % |   2 (0 to 10) N, 25 N in   2 %
@@ -55,6 +60,7 @@ the same, turning helps little, 1440 cases
   long  point, 20 kg rover :  54 (44 to 68) mm, in   1 % |  13 (4 to 34) N, 25 N in  20 %
   long  point, hand        :  46 (34 to 64) mm, in   5 % |  18 (5 to 49) N, 25 N in  36 %
   long  point, hand 0.9    :  32 (22 to 46) mm, in   1 % |   7 (1 to 27) N, 25 N in  11 %
+  long  point, hand 0.6    :  22 (16 to 32) mm, in   0 % |   2 (0 to 12) N, 25 N in   3 %
   long  point, ten         :  48 (36 to 66) mm, in   5 % |  20 (6 to 49) N, 25 N in  40 %
 
 dug bed, 1440 cases
@@ -66,6 +72,7 @@ dug bed, 1440 cases
   short point, 20 kg rover : 100 (76 to 100) mm, in  85 % |  25 (10 to 49) N, 25 N in  51 %
   short point, hand        : 100 (48 to 100) mm, in  81 % |  24 (7 to 49) N, 25 N in  48 %
   short point, hand 0.9    :  50 (36 to 100) mm, in  42 % |  10 (2 to 44) N, 25 N in  26 %
+  short point, hand 0.6    :  38 (26 to 100) mm, in  14 % |   4 (1 to 24) N, 25 N in   9 %
   short point, ten         : 100 (54 to 100) mm, in  84 % |  25 (8 to 49) N, 25 N in  50 %
   long  point, 2 kg rover  :  54 (36 to 100) mm, in  23 % |   5 (1 to 32) N, 25 N in  16 %
   long  point, 3 kg rover  :  94 (48 to 100) mm, in  50 % |  13 (2 to 49) N, 25 N in  31 %
@@ -74,4 +81,5 @@ dug bed, 1440 cases
   long  point, 20 kg rover : 100 (96 to 100) mm, in  89 % |  27 (11 to 49) N, 25 N in  55 %
   long  point, hand        : 100 (68 to 100) mm, in  86 % |  26 (10 to 49) N, 25 N in  52 %
   long  point, hand 0.9    :  87 (48 to 100) mm, in  50 % |  17 (4 to 49) N, 25 N in  35 %
+  long  point, hand 0.6    :  52 (36 to 100) mm, in  21 % |   8 (2 to 33) N, 25 N in  17 %
   long  point, ten         : 100 (78 to 100) mm, in  88 % |  27 (11 to 49) N, 25 N in  54 %

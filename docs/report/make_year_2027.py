@@ -28,12 +28,12 @@ WAYS = [
   ("18 April", "The plastic dart, laid down by hand, has been drilled in and pulled 10 times beside the plough, stopping at 4 kg."),
   ("18 July", "Report and logbook are written in your own words and lie with the adult who hands them in."),
   ("About 10 November", "Report and logbook from July, checked once more, are in the national fair. (Day guessed: in 2026 it was 11 November.)")]),
- ("B. The drill fails, the 10 cm screw holds", "Question: does a rover that sets its anchor first need less push and get more hold?", [
-  ("7 March", "Ten screws have been turned in with 1.5 kg of push, and depth and pull of each stand in the table."),
+ ("B. The drill fails, the 10 cm screw holds", "Question: how deep does a small screw get with the push of a small rover, and does it hold more there than a plain stick, equally deep?", [
+  ("7 March", "Ten screws have been turned in with 0.9 kg of push, all a 3 kg rover can give, and depth and pull of each stand in the table."),
   ("18 April", "The same ten in a second soil, next to ten plain sticks of the same size, order drawn from a cup."),
   ("18 July", "Report and logbook are written in your own words and lie with the adult who hands them in."),
   ("10 December", "The paper about screw and stick is with the journal, good or bad.")]),
- ("C. Neither holds: the data are the result", "Question: why did our sums say yes when the soil said no?", [
+ ("C. Neither holds: the data are the result", "Question: where do our sums and the soil disagree, and which guess was wrong?", [
   ("7 March", "The soil is measured with a rod at every place where something failed, and every failure is in one table."),
   ("18 April", "A second person has repeated 20 of the tries without knowing the prediction, and the two tables are compared."),
   ("18 July", "The report shows sum beside measurement for each piece and says which guess was wrong."),
@@ -63,7 +63,7 @@ p{{margin:0 0 1.3mm}}table{{border-collapse:collapse;width:100%;margin:0 0 1.6mm
 <h2>3. Three ways, chosen by the tests of December and January</h2>
 <p>Choose on 5 February and do not change after 7 March. The three ways share the July date. In every way the July report goes to the state awards.</p>
 {"".join(map(way, WAYS))}
-<p><b>Between two ways?</b> Take the lower one. A is only A if the drill got in at least 5 times out of 10 with 150 g of push in ordinary ground. B is only B if two of three screws held 2.5 kg.</p>
+<p><b>Between two ways?</b> Take the lower one. A is only A if the drill got in at least 5 times out of 10 with 150 g of push in ordinary ground. B is only B if the screw passed the sheet of its first hour.</p>
 <p><b>No springs in any way.</b> The answer of the police registry is open. None of the dates above needs a shot.</p>
 <h2>4. One thing to stop</h2>
 <div class="box"><b>Stop drawing new versions.</b> No new part is drawn until the last one has been in the ground. The newest dart drawing carries the number 38, and by the project's files nothing has ever been pulled out of real soil. One wet morning with a luggage scale now adds more than another version.</div>

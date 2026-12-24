@@ -151,3 +151,22 @@ The sheet has two sides now, with larger letters. A fifth fresh reader played it
 
 - **Behind door YES stands page 6, and it catches them.** 5 of 10 leaning and 5 of 10 flat with 50 g: of 100 wrong YES 0 to 8 stay YES. Is the hand so bad that 50 g become 100: 14 to 20. Do they become 150: 62 ([push_page6.txt](push_page6.txt)). So the damage is a wrong sentence for one day, as long as page 6 is done.
 - **Old line above, "2 to 6 flips": too kind.** With the published hand it is 13 of 100 for both sums, nearly all a wrong YES.
+
+**What we did: half a page, [PRESS_AFTER](PRESS_AFTER.md), and nothing in the folder.** After each of the six tries press the spare drill on the scale and only write the grams. Only if page 5 then says YES: each yes with more than 180 g is done again ([push_light.txt](push_light.txt)).
+
+| | True HALF looks YES, A / B | True YES looks HALF, A / B | More tries |
+|---|---|---|---|
+| Page 4 as it is | 17 / 24 | 3 / 3 | 0 |
+| **The half page** | **3 / 5** | 11 / 10 | none in 62 / 36 of 100 gardens, else about 5 |
+| Learns nothing from the number | 8 / 12 | 8 / 6 | the same, else about 8 |
+| The pressing after is 25 % off | 4 / 7 | 10 / 8 | the same, else about 5 |
+
+It turns some true YES into HALF. That is the cheaper mistake: after a HALF nothing new is built.
+
+**The other tricks:**
+
+- **A springy ruler with a stop that touches at 150 g.** Two fresh readers could not build it surely from the words, had one hand too few, and saw the ruler slip off the turning end. Held flat, the thick end is about 2 cm above the ground. Dropped.
+- **A weight on the drill** is the steadiest push, and upright or at 45 degrees we have it: `Drill_guide`, printed, with a bottle. **It cannot do the line "flat":** at 20 degrees only a third of the weight points along the drill, and rubbing in a cardboard trough takes nearly all of that (rubbing 0.3: 6 % is left). Door YES needs the flat line.
+- **A box of soil on the kitchen scale** shows the push while you turn (105 g on the scale is 150 g along a drill at 45 degrees). It is already in `Drill_test`. Good for the bucket and the bed, not for ground that was never dug.
+- **A second person watching** cannot see grams. They can read the scale and write.
+- **What the half page does not see:** the push while the drill turns. It asks the finger's memory, a few seconds later.

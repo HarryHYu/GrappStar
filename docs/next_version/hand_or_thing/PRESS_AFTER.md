@@ -1,25 +1,26 @@
 # Did my hand really push 150 g?
 
-**Extra half page for page 4. Only for the lines "150 g, leaning" and "150 g, flat", not for WRONG way, not for 1 kg.** Nobody has tried it.
+**Extra half page for page 4, ordinary ground.** Only for the two lines "150 g, leaning" and "150 g, flat". Nobody has tried it yet.
 
-**Why?** People who push from memory mostly push too hard. Then the drill goes in because of your hand, and you write YES for a thread that is only a HALF.
+**Why?** From memory, people mostly push too hard. Then the drill goes in because of your hand, and a HALF looks like a YES.
 
-**Before you start:** the scale with the cardboard stands beside your knee, on something flat. The spare drill lies next to it.
+**Get ready:** scale and cardboard on something flat beside you, at zero. The spare drill lies in a box next to it. It is only for pressing.
 
-1. Press the scale before the try, eyes shut, then look, as on page 4. Do the try.
-2. **The 40 turns are done? Leave the drill in the ground. At once, before ruler and cord:** take the spare drill, eyes shut, press its point on the cardboard as hard as you pushed just now, look. Write the grams.
-3. Then the mm, "going" and the pull, as on page 4.
-4. Look here if the try counts:
+**After each of these six tries,** when you stop turning, at once, before ruler and cord: leave the drill in the ground. Take the spare drill, set its point on the cardboard, other hand away. Eyes shut, press as hard as you pushed just now, look. Write the grams here. Then go on with page 4: mm, "going", pull.
 
-| The try was | You pressed | Then |
-|---|---|---|
-| a yes | **over 180 g** | does not count: once more, 10 cm beside it |
-| not a yes | **under 120 g** | does not count: once more, 10 cm beside it |
-| all else | | it counts |
+| Grams, pressed after | try 1 | try 2 | try 3 |
+|---|---|---|---|
+| 150 g, leaning | | | |
+| 150 g, flat | | | |
 
-The third repeat of the same try counts, whatever you pressed. Cross out what does not count, do not rub it out.
+**Now page 5. Not YES? You are finished here.** The door stays as it is.
 
-| Grams after the try | try 1 | again | again | again | try 2 | again | again | again | try 3 | again | again | again |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 150 g, leaning | | | | | | | | | | | | |
-| 150 g, flat | | | | | | | | | | | | |
+**Page 5 says YES?** Look at every try that was a yes. **181 g or more: that yes does not count.** Do this try again, 10 cm beside it, same drill, no pull needed, and press after it again:
+
+| Again | which try? | mm | going? | grams after | which try? | mm | going? | grams after |
+|---|---|---|---|---|---|---|---|---|
+| 1st time | | | | | | | | |
+| 2nd time, only if again a yes with 181 g or more | | | | | | | | |
+| 3rd time, the same. This one counts, whatever the grams | | | | | | | | |
+
+More than two such tries? Go on below or on the back. Then look at page 5 once more, with the new mm and yes or no in place of the old ones. **That is your door.** No cable plans: still stop at 5 cm.

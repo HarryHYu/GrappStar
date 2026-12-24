@@ -28,7 +28,7 @@ P = {
 }
 GAME = (.25, .355, .67, .472)
 # drawings cut out of a page: (sheet, page, piece)
-PAGES = {"u_c": ("docs/build/ELECTRONICS_BENCH.pdf", 4, (.14, .225, .86, .332)), "u_d": ("firmware/set_before/EVENING_D.pdf", 1, (.05, .552, .95, .835))}
+PAGES = {"u_c": ("docs/build/ELECTRONICS_BENCH.pdf", 4, (.14, .236, .86, .334)), "u_d": ("firmware/set_before/EVENING_D.pdf", 1, (.05, .62, .95, .894))}
 def main():
     with tempfile.TemporaryDirectory() as t:
         for k, f in PDF.items():

@@ -44,6 +44,8 @@ In this order. The times are guesses, nobody has done the tests yet.
 | S3 | The small screw by hand: does it hold 2.5 kg? | `docs/next_version/set_before/TEST_SHEET.pdf`, part 1 | print the slide, try the long point, or stop |
 | S4 | Does the hand winch pull the stuck cart out? | `docs/next_version/winch_rescue/WINCH_RESCUE.pdf` | it works, it does not, five more pulls, or first cure the hand that pushes the cart |
 
+- **S2 has three tries turned the wrong way.** Door YES counts only if the right way gets at least 1 cm deeper: else the hand did it, not the thread. The paper sheet has no lines for them yet. **S3:** the long point is a second chance, so all 3 have to hold.
+- **When something goes wrong** (cord slips, two numbers, rain, a screw that turns on the spot): one short rule each stands on the page of the test.
 - **Your guess comes first.** Before the first try of every kind the page asks what you think. Only then it shows our prediction. The same in T2 and T9.
 - A number outside the expected range is asked once. If it is true, press again.
 - Dirty or wet hands: the screen stays on during a try where the phone allows it, a double tap does not press the next screen, and Back is also at the bottom for the thumb. **None of this was tried on a real phone.**
@@ -134,7 +136,7 @@ Open `enter.html` on the phone or on a laptop. Choose a test, press the big butt
 
 - **Dart against plough:** the page draws the order by lot, in small groups with two of each. It keeps that order. It shows only the next one, so nobody can pick. Every try gets its own spot.
 - **After every try** you see all your numbers beside the prediction, how many are still missing, and one plain sentence. The sums are the same as in `analyse.py`. A test holds one against the other.
-- **Nothing can be deleted.** A spoiled try gets a reason, stays in the list and is not counted. A typing mistake can be put right. The old number stays beside the new one, with day and time.
+- **Nothing can be deleted.** A spoiled try gets a reason, stays in the list and is not counted. The page writes down if it was marked before or after the number was seen. **Every answer is worked out with and without the spoiled tries. If they disagree, page and program say "open".** A typing mistake can be put right. The old number stays beside the new one, with day and time.
 - **Results** is one sheet with everything measured so far: photograph it, or copy it as text for the logbook. The check code belongs to exactly these numbers. Write it into the logbook. `analyse.py` works it out again and says so if somebody changed the file.
 - **Paste it into a chat** if you like. Both the page and `analyse.py` find the numbers again, also with words round them. For `analyse.py` save the chat text as a .txt file in `data/`.
 - **Copy** gives everything as one text (JSON) or one test as a table (CSV). Do that every evening and put it into `data/`. Two phones? Put both texts into `data/`, or read one into the other.

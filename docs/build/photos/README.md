@@ -149,6 +149,17 @@ On 24 December 2026, invented data only: about 25 made-up mornings straight thro
 
 These last repairs were tried with tables, not with photos again.
 
+## The evening after the first garden morning, typed on the phone page
+
+24 December 2026, invented numbers, the real page [ENTER_PULLS.html](../../next_version/anchor_tests/results/ENTER_PULLS.html) played by a program (evening_test.js), its files given to the command. A comma for a point, grams, two slips swapped, a pull at the 15 kg stop, a void round, the page closed in the middle, the file sent twice. **No answer came too early. What broke, repaired with tests:**
+
+- A void round of day one was typed as round 7. On day two the box for round 7 was full, and typing over it threw a good round away without a word. Rounds done again are now 16 and up.
+- Boxes with grams or a forgotten point were not kept, and the command then said "pull more rounds". Now the page says which boxes are not kept, and the command names what is missing, to look up the same evening.
+- 15 kg typed as "out": now both ask if the pull was stopped there.
+- A number corrected on the phone was refused by the command. Now it is taken, the old one stands beside it.
+- The same file twice gave no next step. Now the three lines come once more.
+- **Two swapped slips: no sum finds them.** Tried with made-up gardens: at 28 % scatter an alarm finds about a quarter of them and rings falsely nearly as often. So the command prints the kilos by slip number, and two people read them against the strip.
+
 ## Boxes that make reading hard: a list for the owners of the pages
 
 ![Four places where the form itself causes the trouble](narrow_boxes.png)

@@ -46,11 +46,11 @@ def whole_rounds(pulls):
     return sum(r not in lost and len(q) >= need and (not main or "long screw" in q and going <= set(q)) for r, q in R.items()), len(lost), max(min(R) - 1, 0)
 def begun(pulls):
     """(how many of the 12 planned rounds were pulled, whole or not; are all of them pulled; whole rounds for the stick that has the fewest). ONE ground, rounds 1 to 40.
-    A round done again as 13 or 14 stands for a planned one that nobody has a film of, but never for the last one: the twelfth must be there"""
+    A round done again (16, 17) stands for a planned one that has no line at all, but only for one that is over: the twelfth must be there"""
     P = [p for p in pulls if p["piece"] in MAIN3 and p["round"] <= STEP1]; D = {n: {p["round"] for p in P if p["piece"] == n and p["end"] in ("out", "limit")} for n in MAIN3}; R = sorted({p["round"] for p in P})
     if not D["long screw"] or not (D["thick stick"] or D["middle stick"]): return 0, False, 0
-    late = {p["piece"] for p in P if p["round"] in R[-4:]}; k = [len(D["long screw"] & D[n]) for n in ("thick stick", "middle stick") if D[n] and n in late]; n = sum(r < R[0] + PLANNED for r in R)
-    return min(n, PLANNED), len(R) >= PLANNED and R[0] + PLANNED - 1 in R, min(k, default=0)
+    late = {p["piece"] for p in P if p["round"] in R[-4:]}; k = [len(D["long screw"] & D[n]) for n in ("thick stick", "middle stick") if D[n] and n in late]; N = [r for r in R if r < R[0] + PLANNED]; n = len(N) + min(N[-1] - N[0] + 1 - len(N), len(R) - len(N))
+    return n, n >= PLANNED, min(k, default=0)
 def rounds_words(whole, planned=PLANNED, ended=False, spoiled=0, gap=0):
     """the one sentence before the planned number of rounds, the same on every page and in every program. Empty when the number is reached"""
     if whole >= planned: return ""

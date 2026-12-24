@@ -366,7 +366,7 @@ def test_one_page_twice_never_counts_twice(root, tmp_path):
     b = beach(); rows = "".join(l + "\n" for l in b.splitlines() if l.startswith("dry sand")); seven = lambda k: re.sub(r"^dry sand,(\d+),([^,]+),([\d.]+)", lambda m: f"dry sand,{int(m[1]) + 6},{m[2]},{float(m[3]) + k:.1f}", rows, flags=re.M)
     c, o = G(b + seven(0)); assert c and "exactly the same kilos" in o; c, o = G(b + seven(.3)); assert c and "Sand morning 1 has six" in o
 def test_no_answer_before_the_planned_rounds(root, tmp_path):
-    """12 whole rounds in the same ground, 6 with the cart, 5 with the scoop. Before that the same sentence everywhere, no kilos, no list of our guesses, and no tendency"""
+    """12 rounds, 8 of them whole, in the same ground, 6 with the cart, 5 with the scoop. Before that the same sentence everywhere, no kilos, no list of our guesses, and no tendency"""
     R = lambda: open(root + "/docs/report/predictions/RESULT.md").read() if os.path.exists(root + "/docs/report/predictions/RESULT.md") else ""; W = X.F.A.rounds_words if hasattr(X, "F") else __import__("garden_analyse").rounds_words
     bad = r"\d kg|\d times|clearly|middle one|more in \d|between \d"; G = lambda t, *a: go(root, give(tmp_path, "g.csv", t), "--day", "2026-12-28", *a)
     c, o = G(TOP + pulled() + pulled(7, .2, rounds=range(5))); facts = open(root + "/docs/report/measured/FACTS.md").read(); book = open(root + "/docs/report/measured/LOGBOOK_FACTS.html").read()
@@ -395,15 +395,34 @@ def test_no_fit_while_a_line_of_the_drill_page_is_empty(root, tmp_path):
     for t in (o, open(m + "FACTS.md").read(), open(m + "LOGBOOK_FACTS.html").read(), open(p).read() if os.path.exists(p) else ""): assert "That fits" not in t and "we said" not in t and "EXPECT-ordinary" not in t and "Inside?" not in t
     assert c == 0 and "Still empty: 150 g flat (3 tries). We compare when every line is full." in o, o
     c, o = go(root, give(tmp_path, "b.csv", f([3, 4, 3])), "--day", "2026-12-26", "--replace"); assert c == 0 and "we said" in o and "EXPECT-ordinary" in open(p).read()
+@pytest.mark.skipif(not shutil.which("node") or subprocess.run(["node", "-e", "require('playwright')"], capture_output=True, env=dict(os.environ, NODE_PATH=subprocess.run(["npm", "root", "-g"], capture_output=True, text=True).stdout.strip() if shutil.which("npm") else "")).returncode != 0, reason="needs node and playwright")
+def test_the_evening_typed_on_the_phone_page(tmp_path):
+    """the slips that really happen, from the page to the three lines: always one next step, never an answer too early"""
+    e = subprocess.run(["node", REAL + "/docs/next_version/anchor_tests/results/evening_test.js", str(tmp_path)], capture_output=True, text=True, env=dict(os.environ, NODE_PATH=subprocess.run(["npm", "root", "-g"], capture_output=True, text=True).stdout.strip())); assert e.returncode == 0, e.stderr[-1500:]
+    make = getattr(root, "__wrapped__", None) or root._get_wrapped_function(); n = [0]
+    def play(*L):
+        n[0] += 1; (tmp_path / str(n[0])).mkdir(); r = make(tmp_path / str(n[0])); o = []
+        for f in L: c, t = go(r, str(tmp_path / (f + ".txt"))); assert c == 0, t; i = t.index("FOR THE STUDENT"); o.append(t[i:].splitlines()[1:4]); assert o[-1][2].startswith("Next") and (f == "void_two" or not re.search(r"\d times|clearly|\d kg \(", " ".join(o[-1])))
+        return o
+    second = "Next: the second garden morning, rounds 7 to 12, on the patch beside it. On the morning page tap Done"; six = "6 of 12 rounds, go on, the answer comes after round 12."
+    a, b = play("comma", "comma"); assert a == b and a[1] == six and a[2].startswith(second)                                                                           # sent twice: the same lines once more
+    a, = play("holes"); assert a[1].startswith("5 of 12") or a[1].startswith("4 of 12"); assert "round 3, no kilos at all; round 2, the long screw" in a[2] and "Forgotten: type it in" in a[2] and "Do not tap Done" in a[2]
+    a, b = play("swapped", "corrected"); assert "Did you stop there? Then write \"limit\"" in a[2] and b[1] == six and b[2].startswith(second)                              # corrected on the phone: nobody is asked for --replace
+    a, b = play("void_one", "void_two"); assert a[1] == six + " 1 spoiled." and a[2].startswith(second) and "held clearly more" in b[1] and "12 whole rounds" in b[0]
+    a, = play("void_sheet"); assert a[1] == six and a[2].startswith(second)
+    a, b = play("half", "whole"); assert a[1].startswith("3 of 12") and "from round 4 on" in a[2] and b[1] == six and b[2].startswith(second)
+def test_the_strip_is_read_against_the_slip_numbers(root, tmp_path):
+    """no sum finds two swapped slips, two people do: kilos by slip number, as on the strip, no piece named"""
+    c, o = go(root, give(tmp_path, "g.csv", TOP + pulled())); t = o[o.index("TWO MINUTES, TWO PEOPLE"):].split("\n\n")[0]; assert "1: 6.2, 2: 7.9, 3: 4.6, 4: 7.3, 5: 4.4, 6: 5.8," in t and "18: 5.9" in t and not re.search("screw|stick", t)
 def test_spoiled_rounds_are_not_whole_rounds(root, tmp_path):
     """an answer always says how many rounds are whole; a round done again on the next morning takes the place of the spoiled one"""
     G = lambda t, d: go(root, give(tmp_path, "g.csv", t), "--day", d); lost = {(1, "long screw"): "stone", (2, "thick stick"): "other", (3, "middle stick"): "broke"}
-    c, o = G(TOP + pulled(end=lost), "2026-12-28"); assert c == 0 and "6 of 12 rounds, go on, the answer comes after round 12. 3 spoiled." in o and "3 were left out" in o and "Only 3 of the 6 rounds are whole" in o and "Round 1 to 3: a pull is missing or spoiled" in o
+    c, o = G(TOP + pulled(end=lost), "2026-12-28"); assert c == 0 and "6 of 12 rounds, go on, the answer comes after round 12. 3 spoiled." in o and "3 were left out" in o and "Only 3 of the 6 rounds are whole" in o and "3 rounds are not whole: do them once more in the rows \"again\" of page 8, if there is time" in o
     c, o = G(TOP + pulled(7, .2), "2026-12-29"); assert c == 0 and "only 9 of 12 rounds are whole: always say that beside the answer" in o and "Second garden morning" in o and "go on" not in o.split("WHAT I DID")[0], o
     c, o = G(TOP + pulled(more=.1, note="again", rounds=range(3)), "2026-12-29"); assert c == 0 and "36 pulls count, 12 rounds" in o and "are whole: always" not in o, o
 def test_a_third_morning_when_fewer_than_eight_are_whole(root, tmp_path):
     lost = {(r, "long screw"): "stone" for r in (1, 2, 3, 4, 5)}; c, o = go(root, give(tmp_path, "g.csv", TOP + pulled(end=lost) + pulled(7, .2)), "--day", "2026-12-29"); three = o.split("THE GARDEN")[0]
-    assert c == 0 and "only 7 are whole. At least 8 are needed: 1 more on a third morning" in o and "Call them 13, 14 and so on" in three and "Do not tap Done" in three and "times" not in three, o
+    assert c == 0 and "only 7 are whole. At least 8 are needed: 1 more on a third morning" in o and "a third morning in the same ground: 1 more round, in the rows \"again\" of page 8" in three and "Do not tap Done" in three and "times" not in three, o
 def test_a_scale_that_comes_back_in_pounds(root, tmp_path):
     c, o = go(root, give(tmp_path, "g.csv", TOP + pulled(more=-2) + pulled(7, -1.8, rounds=range(3)) + pulled(7, -1.8, rounds=range(3, 6), by=2.205)), "--day", "2026-12-29"); f = open(root + "/docs/report/measured/FACTS.md").read(); assert c == 0 and "rounds 10 to 12: every piece about 2.2 times" in o and "kilos of this test are not ready" in f and "The middle one of all pulls" not in f
     t = beach()

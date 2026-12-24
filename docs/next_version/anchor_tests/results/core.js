@@ -73,7 +73,7 @@ function wholeRounds(pulls) {                                     // one ground,
 function begun(pulls) {                                           // [how many of the 12 planned rounds were pulled, all of them?, whole rounds for the stick that has the fewest]. See begun() in ../garden_analyse.py
   const Q = pulls.filter(p => T_MAIN.includes(p.piece) && p.round <= STEP1), D = n => new Set(Q.filter(p => p.piece === n && good(p)).map(p => p.round)), L = D("long screw"), T = ["thick stick", "middle stick"].filter(n => D(n).size); if (!L.size || !T.length) return [0, false, 0];
   const R = [...new Set(Q.map(p => p.round))].sort((a, b) => a - b), end = R.slice(-4), late = new Set(Q.filter(p => end.includes(p.round)).map(p => p.piece)), k = T.filter(n => late.has(n)).map(n => [...D(n)].filter(r => L.has(r)).length);
-  return [Math.min(R.filter(r => r < R[0] + PLANNED).length, PLANNED), R.length >= PLANNED && R.includes(R[0] + PLANNED - 1), k.length ? Math.min(...k) : 0];
+  const N = R.filter(r => r < R[0] + PLANNED), n = N.length + Math.min(N[N.length - 1] - N[0] + 1 - N.length, R.length - N.length); return [n, n >= PLANNED, k.length ? Math.min(...k) : 0];
 }
 function roundsWords(whole, planned = PLANNED, ended = false, spoiled = 0, gap = 0) {
   if (whole >= planned) return ""; if (ended) return `Ended after ${whole} of ${planned}: no answer, ${whole} round${whole === 1 ? "" : "s"} kept.`;

@@ -750,7 +750,7 @@ def o_scoop_cut():
     tm = tmap([(0, 0), (0.80, 0), (1.75, 14), (2.30, 60), (5.10, 455), (5.60, 495), (5.80, 507), (7.0, 507)]); GLOW = (5.95, 6.5); way = lambda s: float(np.mean([tm(s + q) for q in np.linspace(-0.16, 0.16, 17)])) / 1000          # film second -> way of the pull, mm (data/scoop_cut.npz); sounds/tracks.py reads these times
     d = K.Data(OPT.get("data")); sand = K.Sand(d); sc = K.Scoop(d); line = K.Cord(d, CORD); K.behind(); E.sun_sky(float(OPT.get("az", 306.0)), float(OPT.get("el", 27.0)), 4.4, 1.0); cam = E.camera((-0.2, -1.5, 0.2), (-0.2, 0, 0), 70, 5.6, (-0.2, 0, 0)); high = float(OPT.get("high", 0.20))
     def fr(i):
-        s = i / FPS; p = way(s); u = ease((s - 0.9) / 5.0); x, w = -0.17 - 0.33 * u, 0.76 - 0.10 * ease((s - 1.0) / 5.6); z = 0.004 + 0.012 * (1 - u); y = -w * 70 / 36.0; cam_key(cam, (x, y, z + high), (x, 0.0, z), 70, (x, 0.0, z)); sand.set(p, 1.3 * ease((s - GLOW[0]) / (GLOW[1] - GLOW[0]))); sc.set(p); line.set(p, 1 - ease((s - 0.25) / 0.6), sand)
+        s = i / FPS; p = way(s); u = ease((s - 0.9) / 5.0); x, w = -0.17 - 0.33 * u, 0.76 - 0.10 * ease((s - 1.0) / 5.6); z = 0.004 + 0.012 * (1 - u); y = -w * 70 / 36.0; cam_key(cam, (x, y, z + high), (x, 0.0, z), 70, (x, 0.0, z)); sand.set(p, 2.2 * ease((s - GLOW[0]) / (GLOW[1] - GLOW[0]))); sc.set(p); line.set(p, 1 - ease((s - 0.25) / 0.6), sand)
     return fr
 
 
@@ -862,7 +862,7 @@ def main():
             at = y + 1
         if at != n: sys.exit(f"frames {at}..{n - 1} of {a[1]} are missing")
         print("all", n, "frames are there"); return
-    pos = [q for q in a[1:] if "=" not in q]; w, h, spp = (int(pos[0]), int(pos[1]), int(pos[2])) if len(pos) >= 3 else (1920, 1080, 24 if name.startswith('turn') or name == 'c_flight2' else 18)
+    pos = [q for q in a[1:] if "=" not in q]; w, h, spp = (int(pos[0]), int(pos[1]), int(pos[2])) if len(pos) >= 3 else (1920, 1080, 24 if name.startswith('turn') or name == 'c_flight2' else 9 if name == 'o_scoop_cut' else 18)
     for q in a[1:]:
         if "=" in q: k, v = q.split("=", 1); OPT[k] = v
     f, n, blur, still = FILMS[name]; out = OPT.get("dir") or os.path.join(FR, name); os.makedirs(out, exist_ok=True); fl = [int(x) for x in OPT["frames"].split(",")] if "frames" in OPT else list(range(int(OPT.get("from", 0)), min(n, int(OPT.get("to", n - 1)) + 1))); todo = [i for i in fl if not os.path.exists(f"{out}/{i:04d}.png")]

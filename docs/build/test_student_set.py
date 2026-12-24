@@ -487,3 +487,12 @@ def test_every_folder_and_file_that_a_paper_names_is_there():
         assert os.path.exists(os.path.join(z, name + ".pdf")), name
     with pytest.raises(KeyError):
         MS.where("No_such_sheet")
+
+
+def test_the_evenings_page_stays_three_pages_and_names_the_two_dart_papers_like_the_folder():
+    import os, subprocess
+    p = os.path.join(os.path.dirname(os.path.abspath(__file__)), "black_dart_evenings", "BLACK_DART_EVENINGS.pdf")
+    assert "Pages:           3\n" in subprocess.run(["pdfinfo", p], capture_output=True, text=True, check=True).stdout
+    t = " ".join(subprocess.run(["pdftotext", p, "-"], capture_output=True, text=True, check=True).stdout.split())
+    for w in ("sheet 1c, First drops of the black dart", "sheet 4b, First real pull of the black dart"):
+        assert w in t, w

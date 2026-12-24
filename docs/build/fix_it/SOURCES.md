@@ -328,7 +328,7 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `ps4` | Question: Is it a part of the launcher? | base/print_sets/BOOK_1_launcher_by_hand.pdf page 2 | there are no supports |
 | `ps4y` | Answer: The settings were changed. Print the ready file | base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf page 1 | Never "Import geometry only": that throws the settings away. |
 |  |  | docs/build/src/04_printing.md:11 | \| Base \| none, on no plate \| |
-| `ps4n` | Answer: Print it again with less support | kedge/pack_v38/KEDGE_round10_run_sheet.pdf page 11 | "Don't support bridges" on: then the |
+| `ps4n` | Answer: Print it again with less support | kedge/pack_v38/KEDGE_round10_run_sheet.pdf page 12 | "Don't support bridges" on: then the |
 | `pb1` | Question: Did you dry the roll just before printing? | docs/build/src/04_printing.md:20 | on the printer's heatbed at 110 to 120 C for 12 hours |
 | `pb1e` | Answer: Dry the roll: 12 hours at 110 to 120 °C | docs/build/src/04_printing.md:20 | under its cardboard box, turned over after 6 hours |
 |  |  | docs/build/src/04_printing.md:21 | Never in a kitchen oven. Wet filament prints weak. |
@@ -687,7 +687,7 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `mk1y` | Answer: Two new small six sided pieces | kedge/pack_v38/KEDGE_round10_run_sheet.pdf page 10 | are meant to slip on the motor's shaft and save the motor |
 |  |  | kedge/pack_v38/img/KEDGE_round10_build_in_pictures.md:246 | Turn that screw 3 or 4 turns into the six-sided piece. |
 |  |  | kedge/pack_v38/img/KEDGE_round10_build_in_pictures.md:48 | two are spares |
-| `mk1n` | Answer: That is right | kedge/pack_v38/KEDGE_round10_run_sheet.pdf page 5 | hold key @ until it lies down |
+| `mk1n` | Answer: That is right | kedge/pack_v38/KEDGE_round10_run_sheet.pdf page 6 | hold key @ until it lies down |
 | `mw1` | Question: Is it the drill on the arm, or the arm on the body? | kedge/pack_v37/KEDGE_v37_after_the_print.pdf page 4 | Each drill on its arm, left on left, right on right. |
 | `mw2` | Question: Is the play more than about half a millimetre? | kedge/pack_v37/KEDGE_v37_after_the_print.pdf page 5 | Up to 0.4 is right |
 |  |  | kedge/pack_v38/KEDGE_round10_run_sheet.pdf page 5 | it moves about 0.5 mm and stops |

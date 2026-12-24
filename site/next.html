@@ -65,6 +65,25 @@
   </div>
 </section>
 
+<section class="band loam ground g3 sinks" id="late">
+  <div class="in">
+    <div class="head"><h2>How late is too late?</h2>
+      <p class="lead">A wheel that spins on the spot in dry sand digs itself in. After how many turns can the rover not back out any more? We made two sums, and they do not agree. Turn the wheel and look.</p></div>
+    <div class="knobs">
+      <fieldset class="seg"><legend>The wheel, 10 x 5 cm</legend><div><label><input type="radio" name="l-wheel" id="l-ribbed" value="ribbed" checked><span>With ribs</span></label><label><input type="radio" name="l-wheel" id="l-smooth" value="smooth"><span>Smooth</span></label></div></fieldset>
+      <fieldset class="seg wide2"><legend>From the first slip to standing still it takes</legend><div><label><input type="radio" name="l-grow" id="l-fast" value="fast" checked><span>1 to 2 s</span></label><label><input type="radio" name="l-grow" id="l-mid" value="mid"><span>2 to 4 s</span></label><label><input type="radio" name="l-grow" id="l-slow" value="slow"><span>4 to 8 s</span></label></div></fieldset>
+    </div>
+    <p class="made2"><b>Calculated by us, two ways. Nothing in this drawing is measured by us.</b></p>
+    <div class="spin"><figure><svg class="draw" viewBox="-110 -106 220 172" role="img" aria-label="The wheel in the sand by sum 1"></svg><figcaption><h3>Sum 1</h3><p class="dim">counts the hardest moment on the way out</p><p class="deep"></p><p class="can"></p></figcaption></figure>
+      <figure><svg class="draw" viewBox="-110 -106 220 172" role="img" aria-label="The wheel in the sand by sum 2"></svg><figcaption><h3>Sum 2</h3><p class="dim">spreads the work over the whole way out</p><p class="deep"></p><p class="can"></p></figcaption></figure></div>
+    <label class="c" for="l-turn"><span>Turn the wheel <output class="v" for="l-turn"></output></span><input id="l-turn" type="range" min="-2" max="5" step="0.05" value="0.5"></label>
+    <div class="when"></div>
+    <button class="btn line" id="l-spin" type="button" hidden>Spin it at real speed</button>
+    <p class="lead" id="l-say" aria-live="polite"></p>
+    <p class="small dim" style="max-width:52em">A light rover of 2 kg with a motor that can push with 0.3 times its weight, at 0.2 m/s. Shaded: from the lowest to the highest result. The line in it is the best guess. The truth should lie between the two sums. Both begin when the rover stands still, and neither counts what the wheel digs while it still creeps. The webcam times are middle values from made-up digging, laid over the camera noise of real drives. It has no wheel sensor, and it has never watched a rover that really got stuck. One real small rover, tested by others, stood still for good after about 3.5 turns. And driving slowly helps more than a faster warning: a quarter of the speed gives four times the time.</p>
+  </div>
+</section>
+
 <section class="band plastic goals">
   <div class="in">
     <div class="head"><h2>Today's launcher is a test machine</h2>
@@ -81,17 +100,17 @@
       <thead><tr><th scope="col">Rover, without launcher</th><th scope="col">2 kg</th><th scope="col">3 kg</th><th scope="col">5 kg</th><th scope="col">10 kg</th></tr></thead>
       <tbody>
         <tr><th scope="row">Today's launcher with the small scoop</th><td class="o">0.13</td><td class="o">0.16</td><td class="o">0.18</td><td class="o">0.13</td></tr>
-        <tr><th scope="row">The light launcher with the same scoop</th><td class="y">0.72</td><td class="y">0.53</td><td class="y">0.35</td><td class="o">0.19</td></tr>
-        <tr><th scope="row">The same, 15 degrees uphill</th><td class="o">0.21</td><td class="o">0.09</td><td class="n">no</td><td class="n">no</td></tr>
+        <tr><th scope="row">The light launcher with the same scoop</th><td class="y">0.71</td><td class="y">0.53</td><td class="y">0.35</td><td class="o">0.19</td></tr>
+        <tr><th scope="row">The same, 15 degrees uphill</th><td class="o">0.20</td><td class="o">0.08</td><td class="n">no</td><td class="n">no</td></tr>
       </tbody></table>
-    <figure class="late"><img src="media/map-ways.webp" alt="Map: which way works for which rover, by weight and by the pull it needs" width="1560" height="1104" loading="lazy" decoding="async"><figcaption>Calculated, not tested</figcaption></figure>
+    <figure class="late"><img src="media/map-ways.webp" alt="Level dry sand, nobody near, rover of 2 to 20 kg. Not stuck yet: drive back. Stuck, wheels turn: throw a scoop up to 5 kg, a helper rover above that; both rest on a guess. Stuck with locked wheels: nothing of ours." width="1080" height="1180" loading="lazy" decoding="async"><figcaption>Calculated, not tested</figcaption></figure>
     <p class="small dim" style="max-width:52em">Green: more than our guess of 0.3. Yellow: less than our guess. No: not even with wheels that cost nothing. With its own drills today's launcher is far below all of this. This is only about force. How far a rover gets is another question, see way 3. <a href="try.html">Ask about your own robot</a></p>
   </div>
 </section>
 
 <section class="band sky idea" id="turn">
   <div class="in head"><h2>Three ways to do better</h2>
-    <p class="lead">Each one is a drawing with its sums. None of them is built. The first throws nothing at all, and the picture shows how it would work.</p></div>
+    <p class="lead">Each one is a drawing with its sums. None of them is built. They stand in the order in which we would build them. The first throws nothing at all, and the picture shows how it would work.</p></div>
   <svg class="draw ahead" role="img" aria-label="Side view: a rover turns an anchor screw into firm ground, tests it with a pull, drives on into loose sand, gets stuck and winds itself back"></svg>
 </section>
 <section class="band loam ground g2">
@@ -100,7 +119,7 @@
     <div class="ways">
       <article><img src="media/next-ways.webp" alt="Drawing: a small orange screw goes 10 cm into the soil under a slide with a motor, pressed down by a water bottle" width="1200" height="2400" loading="lazy" style="object-position:0 0">
         <h3>1. Set a screw first</h3>
-        <p>For soil that sticks together. The robot stops on firm ground, turns a 10 cm screw in, pulls on it as a test, and only then drives into the soft part with the line running out. If it gets stuck, it winds itself back. The whole set might weigh 0.45 kg. That is a guess.</p>
+        <p><b>This is the next one to build,</b> if its hand test is good. </p><p>For soil that sticks together. The robot stops on firm ground, turns a 10 cm screw in, pulls on it as a test, and only then drives into the soft part with the line running out. If it gets stuck, it winds itself back. The whole set might weigh 0.45 kg. That is a guess.</p>
         <p class="dim"><b>Its weak side.</b> It helps only a robot that set it in time, and it brings the robot back, not across. In settled garden soil the motor should turn the screw all the way in 1 to 6 times out of 10. What it holds there is anybody's guess: our sums say 1 to 10 kg. The small motor we have gives the winch about 21 N, or 31 at 12 volts, enough for a robot of 2 or 3 kg. The picture is the garden kit that tests the screw.</p></article>
       <article><img src="media/next-ways.webp" alt="Drawing: an orange scoop, a pointed blade with a long arm and a hoop, stands on its nose and the end of its arm" width="1200" height="2400" loading="lazy" style="object-position:0 50%">
         <h3>2. Lay out a scoop first</h3>
@@ -108,8 +127,9 @@
         <p class="dim"><b>Its weak side.</b> It has to slip 60 to 120 cm to reach its highest pull. It is for dry sand only, never for a lawn or settled soil. Its edge must be filed thin, and plastic wears. A person has to lay it down, how a rover could do that is not drawn. A plough thrown by others held 75 N, measured, so ours is not stronger.</p></article>
       <article><img src="media/next-ways.webp" alt="Drawing: a light launcher, a sloping rail with an orange scoop at its low end and a small winch at the front edge of the deck" width="1200" height="2400" loading="lazy" style="object-position:0 100%">
         <h3>3. Throw the scoop</h3>
-        <p>For a rover that is already stuck. This light launcher has one spring, and its line leaves from a winch at the front edge, low down. Worked by hand it comes to 0.70 kg as drawn. It throws slowly, so that the scoop has a chance to survive the landing: about 2.1 m far, somewhere between 1.7 and 2.5.</p>
-        <p class="dim"><b>Its weak side.</b> Little way is left. The scoop needs about 40 cm to dig in, and the winch must stop 80 cm before it, or the steep line lifts it out. That leaves the rover 0.76&nbsp;m if all goes well, and 0.32&nbsp;m after a short throw. It needs 0.5 to 0.6 m to climb out of its own hole. The scoop that can be thrown is a small one of 104 g. It holds about 30 N, and anything from 0 to 55 is possible. With a motor and a battery it weighs about 0.84&nbsp;kg, just over the goal. A stone can break the scoop. The deck must be 36 cm long. And no spring goes in before the police registry has answered.</p>
+        <p><b>The idea this project began with, but not the next machine to build.</b> A screw set before the crossing is lighter, throws nothing, and can be tested by its own pull.</p>
+        <p>The throw has one strong point: it is for a rover that is already stuck, with nobody near. This light launcher has one spring, and its line leaves from a winch at the front edge, low down. Worked by hand it comes to 0.72 kg as drawn. It throws slowly, about 3.0 m far, somewhere between 2.4 and 3.5.</p>
+        <p class="dim"><b>Its weak side.</b> The scoop needs 40 to 66 cm to dig in, and the winch must stop 80 cm before it, or the steep line lifts it out. That leaves the rover 1.6&nbsp;m if all goes well, and 0.76&nbsp;m after a short throw and slow digging. It needs 0.5 to 0.6 m to climb out of its own hole. The scoop that can be thrown is a small one of 104 g. It holds about 30 N, and anything from 0 to 55 is possible. With a motor and a battery it weighs about 0.87&nbsp;kg, over the goal. A stone or firm sand can break the scoop. The deck must be 40 cm long. And no spring goes in before the police registry has answered.</p>
         <p><b>A second team found mistakes in this drawing. The hooks are mended on paper, and the way the line is laid is changed on paper. None of it has been tried.</b></p></article>
     </div>
     <p class="lead m" style="margin-top:clamp(30px,4vw,56px)">The best rescue is none: notice it early and stop. And while a rover is still being designed, bigger wheels or tracks are the better answer.</p>
@@ -125,7 +145,7 @@
     <div class="goal"><svg class="draw" id="g-turn" viewBox="0 0 700 430" role="img" aria-label="A printed screw 10 cm long is turned into the soil and then pulled sideways with a luggage scale."></svg>
       <div><h3>Ten screws: which way comes first?</h3><p>The 10 cm screw goes into garden soil with 1.5 kg of push, ten times, always in a new spot. Then it is pulled level at the depth it reached. The first three, by hand, take 30 minutes and 1.2 hours of printing.</p><p class="dim">If 8 of 10 hold 2.5 kg, way 1 is built first. We are about 65 percent sure of that order. If half of them hold under 1 kg, the small screw is out.</p></div></div>
     <div class="goal"><svg class="draw" id="g-plough" viewBox="0 0 700 430" role="img" aria-label="A scoop is dragged 1.2 metres through dry sand on a low line and digs itself in."></svg>
-      <div><h3>One scoop: is the throw worth it?</h3><p>Dragged 120 cm through dry sand on a low line. It counts with its highest pull.</p><p class="dim">If it holds 50 N in 8 of 10 pulls and the letter about the spring is answered with yes, way 3 is worth building. If it averages under 4.3 kg, this scoop is dead, and the plough of the others is the better choice.</p></div></div>
+      <div><h3>One scoop: is the throw worth it?</h3><p>Dragged 120 cm through dry sand on a low line. It counts with its highest pull.</p><p class="dim">Way 3 is worth building only if the scoop holds 2.5 kg in 8 of 10 pulls after 66 cm, turning wheels need under 0.35 of the weight, and the letter about the spring is answered with yes. If its highest pull averages under 4.3 kg, the plough of the others is the better choice.</p></div></div>
     <p class="lead m" style="margin-top:clamp(26px,3vw,44px)">So the screws decide between setting and throwing, and the cart decides whether sand is possible at all. If everything fails, we say so and publish the data. A clear no is a good result.</p>
     <p class="dim" style="margin-top:18px;max-width:46em">A robot of 17 to 20 kg is another job. It needs a set of about 2 kg and 125 to 145 N on a 30 degree slope, with wheels that roll freely. Its own tests, a broom handle, a 25 cm screw and a plough of 500 g, wait until the small ones are done.</p>
   </div>

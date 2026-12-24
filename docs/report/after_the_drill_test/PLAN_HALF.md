@@ -22,16 +22,16 @@
 | 24 Dec | drill test, film it (shot 0); photos. An adult sends the letter to the police | 1.5 | garden plate, about 5 h; then white card, 1 h |
 | 25 to 26 Dec | rest | 0 | |
 | 27 Dec | the lowest push that said yes, 10 times; rod test in both grounds (NAIL_TEST): the "why" | 2 | four drill ends, 1.9 h |
-| 28 Dec | the ends, 150 g in ordinary ground, 5 tries each, depth after 10, 20, 40 turns. Time left: 300 g | 2 | |
-| 29 Dec | **write:** Conrad, how it works, 1.25 h. Type the numbers in, 0.5 h | 1.75 | road B: scoop, 4.4 h |
-| 30 Dec | garden pull test, rounds 1 to 12: 36 pulls (shot 1) | 2 | |
-| 31 Dec | **write:** how it works, again, 1 h. Rounds 16 to 20: 20 pulls, 1 h | 2 | soft parts, 40 min |
+| 28 Dec | garden pull test, day one, rounds 1 to 6: 18 pulls (shot 1) | 2 | |
+| 29 Dec | garden pull test, day two, rounds 7 to 12: 18 pulls, 1.5 h. Type the numbers in, 0.5 h | 2 | road B: scoop, 4.4 h |
+| 30 Dec | the ends, 150 g in ordinary ground, 5 tries each, depth after 10, 20, 40 turns. Time left: 300 g. **Rain on 28 or 29: the garden test comes today** | 2 | |
+| 31 Dec | **write:** Conrad, how it works | 2 | soft parts, 40 min |
 | 1 Jan | free | 0 | |
 | 2 Jan | **write:** tests and progress, 2 h. Dart dry, leg by hand (shot 3), 2 h | 4 | |
 | 3 to 4 Jan | **A:** wire the dart, bench test. **B:** no wiring: the best end with a motor (shot 2), then, with dry sand in reach, the sand test. 3 h a day are enough for B | 4 | |
 | 5 Jan | A: until 3 pm the dart in a bed dug today (shot 4), else shot 3. Then cut the film | 4 | |
 | 6 Jan | read all answers aloud and rewrite, 3 h, all together; finish the film, 1 h. **6 pm: go or no go for Conrad** | 4 | |
-| 7 Jan | helper checks length and link; hand in and pay | 2 | |
+| 7 Jan | helper checks length and link; hand in and pay, 2 h. Then garden pull test, rounds 16 to 20: 20 pulls, 1.5 h | 3.5 | |
 | 8 Jan | reserve, last day for Conrad | 1 | |
 | 9 Jan | free | 0 | |
 | 10 Jan | A: pull the drilled-in dart, stop at 4 kg (T2). B: the best end in a third ground, or the scoop in dry sand | 3 | |

@@ -92,7 +92,7 @@ The report was written new, not patched: **16 pages instead of 22,** 11 of them 
 
 **Small points about the report.** 2: the range for 27 of 30 is out, the sheet has it. 8: of the files only the price list is still private, and it is marked. 9: the claim stays as narrow as you ask, in section 2 only, not in the summary. 10: the student's own part is still a gap. Nobody but the student can fill it.
 
-**Where I do not agree.** "Reject for a journal" is right today. But the report is not only a design study any more: a list of eleven own errors, with how each was found, is a result too, and it needs no field test. A school journal may want exactly that.
+**Where I do not agree.** "Reject for a journal" is right today. But the report is not only a design study any more: a list of twelve own errors, with how each was found, is a result too, and it needs no field test. A school journal may want exactly that.
 
 **New in the report since you read it:** 25 cases of stuck robots with only 3 in loose soil; noticing the slip early comes before any anchor; the light launcher's scoop holds about 30 N, not 55, and its own team no longer wants to build it next; your system page in its third version, with the map; the wheel test as second test; the picture of force against own mass, with the 14 g tent stake that beats all our drawings.
 

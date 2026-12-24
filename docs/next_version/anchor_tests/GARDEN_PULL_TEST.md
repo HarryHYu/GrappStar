@@ -62,14 +62,14 @@ Luggage scale, two phones (one films, one ticks), power bank. **Cord: your 1 mm 
 
 ## 5. In which order, and how many
 
-- **One round = every piece of that list once**, all in the same corner of the garden. The order is drawn by lot, new for every round, so drying soil or tired arms do not help one piece. Rounds 1 to 12 with a die: 1 = thick, long, middle; 2 = thick, middle, long; 3 = long, thick, middle; 4 = long, middle, thick; 5 = middle, thick, long; 6 = middle, long, thick. Later rounds: names on slips, from a cup. Always **fresh ground**, 40 cm from any hole and footprint.
-- **Morning, rounds 1 to 12: thick stick, long screw, middle stick.** 36 pulls, about 3 hours (a guess: 4 to 5 minutes a pull). Summer: start at 6, done by 10. Question: does the thread count, or only the core? Thick stick and screw also count for `ONE_MORNING.md`.
+- **One round = every piece of that list once**, all in the same corner of the garden, in an order drawn by lot, so drying soil or tired arms help no piece. Rounds 1 to 12 with a die: 1 = thick, long, middle; 2 = thick, middle, long; 3 = long, thick, middle; 4 = long, middle, thick; 5 = middle, thick, long; 6 = middle, long, thick. Later rounds: names on slips, from a cup. Always **fresh ground**, 40 cm from any hole and footprint.
+- **Rounds 1 to 12: thick stick, long screw, middle stick.** 36 pulls on two mornings: rounds 1 to 6 on day one, 7 to 12 on day two, about 1.5 hours of pulling each (a guess: 4 to 5 minutes a pull). **Never split a round.** Summer: done by 10. Step by step: GARDEN_DAY.pdf. Question: does the thread count, or only the core?
 - **In rounds 11 and 12 one pull more, "stick in screw hole":** turn the long screw into fresh ground and out again, press the thick stick into that hole, pull.
 - Rounds 13 to 15, if you want them: thick stick and long screw **straight up**, cord through the hole in the head. The screw must win here. **Separate table**, never the one for level pulls.
-- **Another day, rounds 16 to 25: long screw, wide screw, thin stick, dart's drill.** 40 pulls. Question: does the long screw hold more than the wide one? Same front, but 8 cm deep against 5.5. **Stop thin stick and drill both at 5 kg**, else the drill can only lose. Only two hours? Rounds 16 to 20, 20 pulls. Decide that before you start.
-- **Have a steel tent peg or a big nail at home (4 to 8 mm thick)?** Hammer it in 8 cm deep, upright, once in each of rounds 16 to 20. Cord right at the ground, **stop at 6 kg**, more can bend it. No peg: leave it out, nothing is missing.
-- **A third day, rounds 26 to 30 or more:** plate and ploughs, best in sand.
-- Stone or broken piece: do the **whole round** again in new ground, with a new round number.
+- **A third day, rounds 16 to 25: long screw, wide screw, thin stick, dart's drill.** 40 pulls. Question: does the long screw hold more than the wide one? Same front, but 8 cm deep against 5.5. **Stop thin stick and drill both at 5 kg**, else the drill can only lose. Only two hours? Rounds 16 to 20, 20 pulls. Decide that before you start.
+- **Have a steel tent peg or a big nail at home (4 to 8 mm thick)?** Hammer it in 8 cm deep, upright, once in each of rounds 16 to 20. Cord right at the ground, **stop at 6 kg**, more can bend it. No peg? Leave it out.
+- **Later, rounds 26 to 30 or more:** plate and ploughs, best in sand.
+- Stone or broken piece: the **whole round** again, new ground, new round number.
 
 ## 6. Safety, and when to stop
 
@@ -123,7 +123,7 @@ Luggage scale, two phones (one films, one ticks), power bank. **Cord: your 1 mm 
 - The long screw clearly beats the thick stick. The sums say that a thread is worth at most its full width against a level pull. **Clearly under the thick stick and level with the middle one: then only the core counts.** The same question for the dart's drill and the thin stick.
 - The plate holds less than the thick stick. The sums say about 4 to 6 times more, because it cannot tip over. Do not change the prediction afterwards.
 
-**What the rounds can show.** Road posts pulled twice in the same soil by others differed so much that one pull scatters by 28 %. Then you need 20 rounds to see a difference of 30 %. With 20 % scatter, my guess for one small patch, it takes 12 rounds. Thick against middle stick should differ by only 20 %: 12 rounds find that in about half of the tries. The two pulls in the screw hole show only a big effect, about 1.5 to 1.8 times. Fewer than 5 rounds: no verdict.
+**What the rounds can show.** Road posts pulled twice in the same soil by others differed so much that one pull scatters by 28 %. Then you need 20 rounds to see a difference of 30 %. With 20 % scatter, my guess for one small patch, it takes 12 rounds. Thick against middle stick should differ by only 20 %: 12 rounds find that in about 1 of 3 tries, 1 of 2 if your pulls scatter little. The two pulls in the screw hole show only a big effect, about 1.5 to 1.8 times. Fewer than 5 rounds: no verdict.
 
 ## 8. From the form to the chart
 

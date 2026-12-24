@@ -115,7 +115,7 @@ function result() {
   const p = parsed("level"), so = soilsOf(p.filter(good)); $("res").hidden = !so.length; $("rep").textContent = p.length ? report(p, P, flagged()) : "No pulls yet."; if (!so.length) { $("rs").replaceChildren(); $("rp").replaceChildren(); M = null; return; }
   const s0 = so.includes($("rs").value) ? $("rs").value : so.includes(S.soil) ? S.soil : so[0]; $("rs").replaceChildren(...so.map(s => new Option(s, s, false, s === s0)));
   const pr = auto ? null : PAIRS.find(x => x.join("/") === $("rp").value); M = model(p, P, flagged(), s0, pr); $("rp").replaceChildren(...PAIRS.map(x => new Option(x.join(" / "), x.join("/"), false, x.join() === M.pair.join())));
-  $("chart").innerHTML = svg(M, "page"); $("say").replaceChildren(...M.sentences.map(t => { const l = document.createElement("li"); l.textContent = t; return l; })); $("up").textContent = upLine(parsed("up")) || "";
+  $("chart").innerHTML = svg(M, "page"); $("say").replaceChildren(...M.sentences.map(t => { const l = document.createElement("li"); l.textContent = t; return l; })); const ns = nextStep(p.filter(q => q.soil === s0)); $("nextstep").hidden = !ns; $("nextstep").textContent = ns || ""; $("up").textContent = upLine(parsed("up")) || "";
 }
 $("rs").onchange = () => { auto = true; result(); }; $("rp").onchange = () => { auto = false; result(); };
 const pre = () => flagged() ? "INVENTED_" : "", today = () => { const d = new Date(), p = n => String(n).padStart(2, "0"); return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`; };

@@ -74,7 +74,23 @@ def two_steps(pulls):
     """(the pulls that count for the two questions, was step 2 left out?). If rounds 1 to 40 alone say yes, no or between, the rounds from 41 on are not used"""
     first = [p for p in pulls if p["round"] <= STEP1]
     if len(first) == len(pulls): return pulls, False
-    t, m = (compare(first, *q) for q in TWO_STEPS); done = m.get("low", 0) > 1 or t.get("high", 9) < 1; return (first if done else pulls), done
+    t, m = (compare(first, *q) for q in TWO_STEPS); done = m.get("low", 0) > 1 or t.get("high", 9) < 1 or not goes_on(t, m)[0]; return (first if done else pulls), done
+def goes_on(t, m):
+    """not decided after 12 rounds: is it half way or more to an answer? (long screw against thick stick, against middle stick) -> yes or no, the two products in words. The rule: docs/report/paper/garden_pulls"""
+    a, b = m["ratio"] * m["low"] if "low" in m else None, t["ratio"] * t["high"] if "high" in t else None; w = [f"long screw / {n}: {c['ratio']:.2f} x {c[k]:.2f} = {p:.3f}, {'1 or more' if p >= 1 else 'under 1'}" if n[0] == "m" else f"long screw / {n}: {c['ratio']:.2f} x {c[k]:.2f} = {p:.3f}, {'1 or less' if p <= 1 else 'over 1'}" for n, c, k, p in (("middle stick", m, "low", a), ("thick stick", t, "high", b)) if p is not None]
+    return a is not None and a >= 1 or b is not None and b <= 1, "; ".join(w)
+def next_step(pulls):
+    """one line: go on, finished, stop, or eight more rounds. Nothing if the long screw was not pulled against a stick"""
+    main = [p for p in pulls if p["piece"] in ("thick stick", "long screw", "middle stick")]; kinds = {p["piece"] for p in main if p["round"] <= 15}
+    if "long screw" not in kinds or len(kinds) < 2: return None
+    first = [p for p in main if p["round"] <= STEP1]; top = max(p["round"] for p in first if p["round"] <= 15); good = lambda P: ("between" if t.get("high", 9) < 1 < m.get("low", 0) else "yes" if m.get("low", 0) > 1 else "no" if t.get("high", 9) < 1 else "") if (t := compare(P, *TWO_STEPS[0], steps=False)) and (m := compare(P, *TWO_STEPS[1], steps=False)) else ""
+    if top < 12: return f"Next: round {top} of 12. The answer counts after round 12: go on, also if it looks clear now."
+    if k := good(first): return f"Next: nothing. 12 rounds gave the answer: {ANSWER[k]} Finished."
+    on, w = goes_on(*(compare(first, *q, steps=False) for q in TWO_STEPS)); more = {p["round"] for p in main if p["round"] > STEP1 and p["end"] in ("out", "limit")}
+    if not on: return f"Next: stop. Not decided and under half way ({w or 'too few usable rounds'}). The answer: no clear difference in this ground."
+    if len(more) < 8: return f"Next: 8 more rounds on another day, numbers 41 to 48, {len(more)} are there. Not decided, but half way or more ({w})."
+    return f"Next: nothing. This was the last look: {ANSWER[good(main)] if good(main) else 'not decided. That is an answer too.'}"
+ANSWER = {"yes": "the long screw held clearly more than the middle stick.", "no": "the long screw held clearly less than the thick stick.", "between": "the long screw held more than the middle stick and less than the thick stick."}
 def compare(pulls, a, b, steps=True):
     """A / B, round by round in the same soil: mean ratio and the range in which the true one lies with 97 % (the two questions) or 95 % (all other pairs), t test on the logs"""
     if steps and (a, b) in TWO_STEPS: pulls = two_steps(pulls)[0]
@@ -102,7 +118,8 @@ def report(pulls, P, invented):
                 if min(map(len, X)) < ENOUGH: continue
                 m = lambda x, k: f"{st.median(p[k] or 0 for p in x):.2f}"
                 o.append(f"  {a} against {b}, both numbers: first 5 cm {m(X[0], 'first')} against {m(X[1], 'first')} kg, after 60 cm {m(X[0], 'late')} against {m(X[1], 'late')} kg (0 = it had come out). Say both, never only one.")
-        if two_steps(here)[1]: o.append("  Rounds 1 to 12 had decided. The rounds from 41 on are not used for the long screw against the two sticks.")
+        if next_step(here): o.append("  " + next_step(here))
+        if two_steps(here)[1]: o.append("  Rounds 1 to 12 had ended the test. The rounds from 41 on are not used for the long screw against the two sticks.")
         for a, b in PAIRS:
             c = compare(here, a, b)
             if "ratio" not in c: continue

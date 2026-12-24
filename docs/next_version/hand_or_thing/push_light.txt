@@ -1,10 +1,16 @@
-SUM A  page 4 as it is                          true HALF looks YES  17 | true YES looks HALF   3 | extra tries: none in 100 of 100 gardens, else 0.0
-SUM A  light rule                               true HALF looks YES   3 | true YES looks HALF  11 | extra tries: none in  62 of 100 gardens, else 5.3
-SUM A  light rule, learns nothing               true HALF looks YES   8 | true YES looks HALF   8 | extra tries: none in  62 of 100 gardens, else 7.6
-SUM A  light rule, pressing after 25 % off      true HALF looks YES   4 | true YES looks HALF  10 | extra tries: none in  62 of 100 gardens, else 5.2
-SUM A  yes over 180 g = not a yes, no repeats   true HALF looks YES   0 | true YES looks HALF  81 | extra tries: none in 100 of 100 gardens, else 0.0
-SUM B  page 4 as it is                          true HALF looks YES  24 | true YES looks HALF   3 | extra tries: none in 100 of 100 gardens, else 0.0
-SUM B  light rule                               true HALF looks YES   5 | true YES looks HALF  10 | extra tries: none in  36 of 100 gardens, else 5.3
-SUM B  light rule, learns nothing               true HALF looks YES  12 | true YES looks HALF   6 | extra tries: none in  36 of 100 gardens, else 7.6
-SUM B  light rule, pressing after 25 % off      true HALF looks YES   7 | true YES looks HALF   8 | extra tries: none in  36 of 100 gardens, else 5.2
-SUM B  yes over 180 g = not a yes, no repeats   true HALF looks YES   0 | true YES looks HALF  87 | extra tries: none in 100 of 100 gardens, else 0.0
+SUM A  page 4 as it is                              true HALF looks YES  17 | true YES looks HALF   3 | extra tries: none in 100 of 100 gardens, else 0.0
+SUM A  light rule                                   true HALF looks YES   3 | true YES looks HALF  11 | extra tries: none in  62 of 100 gardens, else 5.3
+SUM A  light rule, learns nothing                   true HALF looks YES   8 | true YES looks HALF   8 | extra tries: none in  62 of 100 gardens, else 7.6
+SUM A  light rule, pressing after 25 % off          true HALF looks YES   4 | true YES looks HALF  10 | extra tries: none in  62 of 100 gardens, else 5.2
+SUM A  light rule, 3rd time still over 180: no yes  true HALF looks YES   3 | true YES looks HALF  14 | extra tries: none in  62 of 100 gardens, else 5.3
+SUM A  the same, learns nothing                     true HALF looks YES   3 | true YES looks HALF  37 | extra tries: none in  62 of 100 gardens, else 7.6
+SUM A  the same, pressing after 25 % off            true HALF looks YES   3 | true YES looks HALF  14 | extra tries: none in  62 of 100 gardens, else 5.2
+SUM A  yes over 180 g = not a yes, no repeats       true HALF looks YES   0 | true YES looks HALF  81 | extra tries: none in 100 of 100 gardens, else 0.0
+SUM B  page 4 as it is                              true HALF looks YES  24 | true YES looks HALF   3 | extra tries: none in 100 of 100 gardens, else 0.0
+SUM B  light rule                                   true HALF looks YES   5 | true YES looks HALF  10 | extra tries: none in  36 of 100 gardens, else 5.3
+SUM B  light rule, learns nothing                   true HALF looks YES  12 | true YES looks HALF   6 | extra tries: none in  36 of 100 gardens, else 7.6
+SUM B  light rule, pressing after 25 % off          true HALF looks YES   7 | true YES looks HALF   8 | extra tries: none in  36 of 100 gardens, else 5.2
+SUM B  light rule, 3rd time still over 180: no yes  true HALF looks YES   5 | true YES looks HALF  11 | extra tries: none in  36 of 100 gardens, else 5.3
+SUM B  the same, learns nothing                     true HALF looks YES   4 | true YES looks HALF  35 | extra tries: none in  36 of 100 gardens, else 7.6
+SUM B  the same, pressing after 25 % off            true HALF looks YES   6 | true YES looks HALF  10 | extra tries: none in  36 of 100 gardens, else 5.2
+SUM B  yes over 180 g = not a yes, no repeats       true HALF looks YES   0 | true YES looks HALF  87 | extra tries: none in 100 of 100 gardens, else 0.0

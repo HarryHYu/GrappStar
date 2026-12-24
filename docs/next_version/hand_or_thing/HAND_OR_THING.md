@@ -150,18 +150,18 @@ The sheet has two sides now, with larger letters. A fifth fresh reader played it
 | A bottle or weight presses | 1 / 3 | 5 / 2 |
 
 - **Behind door YES stands page 6, and it catches them.** 5 of 10 leaning and 5 of 10 flat with 50 g: of 100 wrong YES 0 to 8 stay YES. Is the hand so bad that 50 g become 100: 14 to 20. Do they become 150: 62 ([push_page6.txt](push_page6.txt)). So the damage is a wrong sentence for one day, as long as page 6 is done.
-- **Old line above, "2 to 6 flips": too kind.** With the published hand it is 13 of 100 for both sums, nearly all a wrong YES.
+- **The line in the first table, "2 to 6", was too kind.** With the published hand it is 13 of 100 for both sums, nearly all a wrong YES.
 
-**What we did: half a page, [PRESS_AFTER](PRESS_AFTER.md), and nothing in the folder.** After each of the six tries press the spare drill on the scale and only write the grams. Only if page 5 then says YES: each yes with more than 180 g is done again ([push_light.txt](push_light.txt)).
+**What we did: half a page, [PRESS_AFTER](PRESS_AFTER.md), and nothing in the folder.** After each of the six tries press the spare drill on the scale and only write the grams. Only if page 5 then says YES: each yes with more than 180 g is done again, softer; still over 180 g the third time: no yes ([push_light.txt](push_light.txt)).
 
 | | True HALF looks YES, A / B | True YES looks HALF, A / B | More tries |
 |---|---|---|---|
 | Page 4 as it is | 17 / 24 | 3 / 3 | 0 |
-| **The half page** | **3 / 5** | 11 / 10 | none in 62 / 36 of 100 gardens, else about 5 |
-| Learns nothing from the number | 8 / 12 | 8 / 6 | the same, else about 8 |
-| The pressing after is 25 % off | 4 / 7 | 10 / 8 | the same, else about 5 |
+| **The half page** | **3 / 5** | 14 / 11 | none in 62 / 36 of 100 gardens, else about 5 |
+| Learns nothing from the number | 3 / 4 | **37 / 35** | the same, else about 8 |
+| The pressing after is 25 % off | 3 / 6 | 14 / 10 | the same, else about 5 |
 
-It turns some true YES into HALF. That is the cheaper mistake: after a HALF nothing new is built.
+It turns some true YES into HALF, many if the hand does not get softer, so the sheet says "push softer now". That is the cheaper mistake: after a HALF nothing new is built.
 
 **The other tricks:**
 
@@ -170,3 +170,7 @@ It turns some true YES into HALF. That is the cheaper mistake: after a HALF noth
 - **A box of soil on the kitchen scale** shows the push while you turn (105 g on the scale is 150 g along a drill at 45 degrees). It is already in `Drill_test`. Good for the bucket and the bed, not for ground that was never dug.
 - **A second person watching** cannot see grams. They can read the scale and write.
 - **What the half page does not see:** the push while the drill turns. It asks the finger's memory, a few seconds later.
+
+**Four fresh readers, programs, invented gardens.** The first two played a longer version that repeated every bad try: both the same door and the same counted tries, but 5 extra tries, one guess 35 to 60 minutes. Hence the light version. The next two played that: both YES before, HALF after, as meant, 15 and 20 extra minutes (their guess). **One found how to cheat it:** "the third time counts, whatever the grams" lets a strong hand keep its YES. Now a third yes over 180 g is no yes, somebody else reads the grams, and it says to push softer. Nobody has read these last words yet. Both would do the six presses; the repeats "grumbling", because they can only take a YES away.
+
+**One doubt for page 6,** found by both: flat yes but leaning no is HALF, and "the lowest push with 2 of 3 yes, 10 times leaning" then names 150 g by the flat line and 1 kg by the leaning ones. The half page says: the leaning lines count.

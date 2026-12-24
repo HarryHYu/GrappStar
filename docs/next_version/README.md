@@ -102,6 +102,7 @@ Every sheet of the envelopes was asked: who holds it, when, and what happens if 
 | All print files on one page, with time and weight | [PRINT_THESE_NEXT](faster_print/PRINT_THESE_NEXT.pdf), page 2, also in the zip | at the computer |
 | What a print looks like after 20 minutes, 1 hour, half way, at the end | [WHAT_IT_SHOULD_LOOK_LIKE](faster_print/look/WHAT_IT_SHOULD_LOOK_LIKE.pdf), also in the zip | next to the printer |
 | What to do when a print goes wrong | [PRINT_THESE_NEXT](faster_print/PRINT_THESE_NEXT.pdf), page 3, also in the zip | when a print looks odd |
+| Take the supports off the dart without breaking it | [TAKE_THE_SUPPORTS_OFF](faster_print/supports/TAKE_THE_SUPPORTS_OFF.pdf), reasons in the [README](faster_print/supports/README.md) | before you clean the big dart plate, glasses on |
 | Which piece falls over first, hot days, which roll | [PRINT_RISKS](faster_print/risks/PRINT_RISKS.md) | before a print, only if you want to know why |
 | The drill test with a bottle that pushes | [BITE_TEST](drill_bite/BITE_TEST.pdf), pages 2 and 3 | only if you print the drill guide |
 | Garden test: all predictions, and what the numbers prove | [GARDEN_PULL_TEST](anchor_tests/GARDEN_PULL_TEST.pdf), page 3 | after the last garden morning |

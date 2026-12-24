@@ -40,6 +40,8 @@ def check(rows):
             raise Bad("Push %d: round %s does not exist. There are 1 to 8." % (i, q["round"]))
         if not -100 <= q["cm"] <= 200:
             raise Bad("Push %d: %g cm cannot be. Look at the paper again." % (i, q["cm"]))
+        if (r.get("true_cm") or "30").strip() not in ("30", "0"):
+            raise Bad("These are pushes of %s cm. This rule is only for the page with 30 cm." % r["true_cm"].strip())
         out.append(q)
     return out
 
@@ -56,12 +58,11 @@ def words(rows):
     """(the one sentence, more sentences)"""
     a = of(rows, "1")
     if len(a) < NEED["1"]:
-        one = "Round 1 is not finished: %d of 5 pushes. Without it the other rounds say nothing." % len(a)
-    else:
-        c = [q["cm"] for q in a]
-        n = sum(map(right, a))
-        one = "The ruler said 30 cm, the webcam said %.1f cm (middle of %d pushes, %.1f to %.1f); %d of %d were right to 3 cm." % (st.median(c), len(c), min(c), max(c), n, len(c))
-    more, ref = [], st.median([q["cm"] for q in a]) if len(a) >= NEED["1"] else 30.0
+        return "Round 1 is not finished: %d of 5 pushes. Without it the other rounds say nothing." % len(a), []
+    c = [q["cm"] for q in a]
+    n = sum(map(right, a))
+    one = "The ruler said 30 cm, the webcam said %.1f cm (middle of %d pushes, %.1f to %.1f); %d of %d were right to 3 cm." % (st.median(c), len(c), min(c), max(c), n, len(c))
+    more, ref = [], st.median([q["cm"] for q in a])
     for k in "234678":
         q = of(rows, k)
         if q:
@@ -74,6 +75,8 @@ def words(rows):
     q = of(rows, "5")
     if q:
         more.append("Not touched for 10 s: it said %s cm." % " and ".join("%.1f" % x["cm"] for x in q))
+    low = sum(q["saw"] < SAW for q in a)
+    more.append("Round 1: it saw the ground at least 80 % of the time in " + ("every push." if not low else "%d of %d pushes." % (len(a) - low, len(a))))
     more.append("This says what the camera sees on a table. It does not say that it notices a stuck rover: on 8 real recordings of a big robot the webcam alone noticed none in time.")
     return one, more
 
@@ -81,7 +84,9 @@ def words(rows):
 def guesses(rows):
     """{id in predictions.csv: (value, tries)}, only for rounds that are finished"""
     o, a = {}, of(rows, "1")
-    ref = st.median([q["cm"] for q in a]) if len(a) >= NEED["1"] else None
+    if len(a) < NEED["1"]:
+        return o                                         # open boxes: nothing goes into the list of guesses yet
+    ref = st.median([q["cm"] for q in a])
 
     def put(id, k, f):
         q = of(rows, k)
@@ -94,8 +99,7 @@ def guesses(rows):
     put("20s", "3", lambda q: st.median([x["cm"] for x in q]))
     put("20s-stuck", "3", lambda q: sum(x["word"] == "STUCK" for x in q[:3]))
     for id, k in (("cloth", "6"), ("table", "7"), ("carpet", "8"), ("dark", "4")):
-        if ref is not None:
-            put(id, k, lambda q: sum(right(x, ref) for x in q[:3]))
+        put(id, k, lambda q: sum(right(x, ref) for x in q[:3]))
     put("still", "5", lambda q: max(abs(x["cm"]) for x in q))
     return o
 
@@ -106,8 +110,15 @@ def newest(folder="~/eye_test"):
     return [x for x in f if os.path.basename(x)[:14] == os.path.basename(f[-1])[:14]]
 
 
+EMPTY = ("# Typed from a photo of the page EYE_TEST. day like 2026-12-26. word: STUCK where an S stands behind the number, else empty. light: only round 4. A box nobody can read stays empty\n"
+         "day,clock,push,round,true_cm,came_cm,seconds,saw_percent,word,light,counts\n" + "".join("%s,,%d,%s,%s,,,,,,yes\n" % ("", i, k, "0" if k == "5" else "30") for i, k in enumerate([k for k in NAMES for _ in range(NEED[k])], 1)))
+
+
 def main(files):
     rows = []
+    if files == ["--empty"]:
+        print(EMPTY, end="")
+        return 0
     files = files or newest()
     if not files:
         print("There is no table yet in the folder eye_test. First the pushes.")
@@ -128,3 +139,8 @@ def main(files):
         for k, (v, n) in g.items():
             print("%s,%g,%d,EYE_TEST" % (k, v, n))
     return 0
+
+
+if __name__ == "__main__":                                # without a camera, without OpenCV: python3 eye_read.py --empty > typed.csv, fill in, python3 eye_read.py typed.csv
+    import sys
+    sys.exit(main(sys.argv[1:]))

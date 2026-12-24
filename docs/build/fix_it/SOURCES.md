@@ -2017,7 +2017,7 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `om_bag` | Question: Is everything right with the bag, and does it still not go above level? | docs/build/one_motor/ONE_MOTOR.pdf page 1 | 82 g. Hang it in |
 |  |  | docs/build/one_motor/ONE_MOTOR.pdf page 1 | 10 cm from the middle |
 |  |  | docs/build/one_motor/ONE_MOTOR.pdf page 1 | Stands still for one second: take the clip away. |
-| `om_bagy` | Answer: STOP. Cut nothing. That is a real result | docs/build/one_motor/ONE_MOTOR.pdf page 1 | STOP: 82 g fails once or more. |
+| `om_bagy` | Answer: STOP. Cut nothing. That is a real result | docs/build/one_motor/ONE_MOTOR.pdf page 1 | STOP: two or more fail. |
 |  |  | docs/build/one_motor/ONE_MOTOR.pdf page 1 | Cut nothing. Write down the most grams |
 |  |  | docs/build/one_motor/ONE_MOTOR.pdf page 1 | 214 g is only for knowing. We expect that it just does not go up. |
 | `om_bagn` | Answer: Put it right, then three tries | docs/build/one_motor/ONE_MOTOR.pdf page 1 | string included: 82 g |

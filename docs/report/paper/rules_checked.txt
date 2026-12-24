@@ -4,11 +4,11 @@ Small screw, first hour: 2 of 3, then 8 of 10                                  0
   the same with its three ways to pass (0.9 kg, 0.6 kg, hole)                  0        5       38       68       93
 Small screw, test sheet: 2 of 3 or long point 3 of 3, then 8 of 10             0        3       33       64       92
 Drill: 2 of 3 twice (45 degrees, flat), then 5 of 10 twice                     0       10       56       79       94
-One motor: 3 of 3                                                              3       12       34       51       73
-  the same, two motors get a chance                                            5       23       57       76       93
-  mended: one failure of three, then three more, all must go                   3       17       49       71       91
-Scoop dropped: 7 of 10                                                         1       17       65       88       99
-  mended: 8 of 10; 6 or 7, then ten more, 15 of 20                             0        6       51       85       99
+One motor: 3 of 3, or one failure and then 3 of 3 more                         3       17       49       71       91
+  the same, two motors get a chance                                            6       31       74       92       99
+  until 24 December: 3 of 3 only                                               3       12       34       51       73
+Scoop dropped: 8 of 10; 6 or 7, then ten more, 15 of 20                        0        6       51       85       99
+  until 24 December: 7 of 10                                                   1       17       65       88       99
 Hand winch: 4 of 5                                                             3       19       53       74       92
 
 DIVIDED TESTS. Of 100 times: yes / in between / no, at a scatter of 20 | 30 | 40 %
@@ -19,7 +19,7 @@ Sand day, all 5 rounds over 1 and the middle one 1.5 or more
    true ratio 1.8 (our guess, locked / free, half speed) 82 / 18 / 0 | 57 / 43 / 1 | 39 / 58 / 3
    true ratio 2.0                                     94 / 6 / 0 | 72 / 28 / 0 | 52 / 47 / 1
    true ratio 2.9 (our guess, locked / turned)        100 / 0 / 0 | 97 / 3 / 0 | 85 / 15 / 0
-Sand day, locked / free: all 5 and the middle one 2 or more
+Until 24 December, locked / free: all 5 and the middle one 2 or more
    true ratio 1.0 (no difference)                     0 / 50 / 50 | 0 / 50 / 50 | 0 / 50 / 50
    true ratio 1.1 (our guess, scoop / locked)         0 / 74 / 26 | 0 / 66 / 34 | 1 / 62 / 38
    true ratio 1.5                                     2 / 97 / 0 | 6 / 90 / 4 | 8 / 83 / 9

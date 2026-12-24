@@ -18,16 +18,43 @@ def faults(L=None):
                 elif x in old: bad.append(f"{r['id']}: prediction {x} was replaced by a newer line")
         if len(r["say"]) != 3 or not r["not_"]: bad.append(r["id"] + ": three ways to say it, and what it does not mean")
     return bad
+HEAD = """# The student writes: what now?
+
+**For the assistant in the chat, not for the student.** Made by `make.py` from `rows.py`, never change it by hand. `python3 docs/build/answers/answers.py "drill did not go in"` shows the three lines that fit best. On 24 December 2026 nothing had been measured. What is measured since then stands in FACTS.md, folder docs/report/measured. No such file: nothing.
+
+## How to answer
+
+1. **Danger first.** Battery, smoke, blood, a foot, a cut cable: only that answer, nothing else, no test talk.
+2. **At most three short lines, 45 words in all.** Line 1 answers what was asked. Line 2 is the next step. Line 3 is the question. The papers explain the rest.
+3. **One question mark at most.** Two things open? Ask the one that can turn the answer round (first the push, the letters on the scale, the ground), the other one next time. Nothing open: no question.
+4. **Never say a number the student did not say,** and never choose between two readings (14 or 19: ask). Never change pounds, ounces or newtons yourself: ask for the letters. The command changes lb and N; ounces: the kitchen scale must be switched to g. Never work out a middle or a ratio for them.
+5. **A verdict comes only from the command,** when the form is complete. Before that say only what is missing, not "it looks good", not "that is a no". A door (YES, HALF, NO) too.
+6. **You do not know it? Say so.** What was done, what a letter says, the weather, the rules of a competition: ask or look, do not guess.
+7. **"Not decided" is not "no".** We expected many of the bad results. No blame.
+8. **The sentences for the competition are the student's.** Give facts and questions, no text.
+
+## Which command
+
+| What came | Do |
+|---|---|
+| Photo of a form, or numbers typed into the chat | `docs/build/WHEN_A_PHOTO_COMES.md`. `python3 scripts/after_a_test.py --empty NAME > TYPED` (drill, drill_again, drill_watered, drops, garden, garden_two, salt, sand, scoop_morning, motor), fill in only what was said, `--look TYPED`, ask, then without `--look` |
+| A file or the whole copied text of the phone page | save it as it is, `python3 scripts/after_a_test.py FILE` |
+| A few loose numbers in a sentence | no command. Ask for the photo of the form |
+| Another day than today | `--day 2026-12-28`. Another ground: `--ground "settled soil"` |
+| The program says STOP | read its line to the student in plain words. `--replace` only when they say that the new number is the right one. `--undo` takes the last run back |
+
+## The days (Sydney time)
+
+- **24 Dec** cable plans asked for, mail to the Conrad organiser. **26** small red screw. **27** drill again, door. **28, 29** garden. **30** ten drops. **2 Jan** dart. **3 to 5 Jan** film. **10 Jan** sand. A day lost: page 1 of the thin folder.
+- **Conrad:** 6 Jan 18:00 go or no go, hand in 7 Jan, ends 8 Jan 16:59. **Diamond:** hand in 13 Jan, ends **15 Jan 09:00 in the morning.** Handed in = the page says submitted, with a screenshot.
+- **Little time?** First the drill (page 4), then one garden morning after the other. For Conrad our own list asks for two real tests. `docs/report/after_the_drill_test/LESS.md` says what may be said with less.
+- **Doors, all in ordinary ground:** YES = 150 g, at least 2 of 3 leaning and 2 of 3 flat, and 1 cm deeper than the wrong way. NO = every try with 1 kg under 1 cm there and in a dug bed, one of them moist. All else HALF. An empty line: no door.
+"""
 def text():
-    f = lambda s: (s or "").replace("|", "/").replace("\n", " "); o = ["# The student sends one sentence: what now?", "",
-        "**For the assistant that reads it, not for the student.** Made by `make.py` from `rows.py`. Quick way: `python3 docs/build/answers/answers.py \"drill did not go in\"` shows the three lines that fit best.", "",
-        "1. **Danger first.** Battery, smoke, blood: only that answer, nothing else.", "2. **One question back at most,** the one in the line. Then the next step, in the same message.", "3. **Write the number down as it was said.** Into the file `measured.csv` in `docs/report/predictions/`: `id,value,tries,note`. Garden pulls, sand and the test kit have their own files (`docs/report/predictions/README.md`). Never change a guess.",
-        "4. **\"Not decided\" is not \"no\".** A bad result is a result. Say what was measured and what is only calculated.", "5. **No blame.** We expected many of the \"bad\" answers. Say so.", "",
-        "`{g}` = the ground: dry_sand, damp_sand, dug_bed, settled_soil or firm_lawn. On 24 December 2026 none of these tests had been done."]
-    g = None
+    f = lambda s: (s or "").replace("|", "/").replace("\n", " "); o = [HEAD.rstrip()]; g = None
     for r in rows.ROWS:
-        if r["group"] != g: g = r["group"]; o += ["", f"## {g}", "", "| May say | Means | Ask back | Next, and what to send | Fills | Do NOT conclude |", "|---|---|---|---|---|---|"]
-        o.append("| " + " | ".join([f"**{r['id']}**<br>" + "<br>".join(f"\"{f(s)}\"" for s in r["say"]), f(r["means"]), f(r["ask"]) or "nothing", f(r["nxt"]) + "<br>" + ", ".join(f"[{os.path.basename(x)}]({os.path.relpath(R + '/' + x, H)})" for x in r["files"]), "<br>".join(f"`{i}`" for i in r["fills"]) or "no line", f(r["not_"])]) + " |")
+        if r["group"] != g: g = r["group"]; o += ["", f"## {g}", "", "| May say | Means | Ask back | Next, and what to send | Do NOT |", "|---|---|---|---|---|"]
+        o.append("| " + " | ".join([f"**{r['id']}** " + " / ".join(f(s) for s in r["say"]), f(r["means"]), f(r["ask"]) or "nothing", f(r["nxt"]) + " " + ", ".join(f"`{os.path.basename(x)}`" for x in r["files"]), f(r["not_"])]) + " |")
     return "\n".join(o) + "\n"
 if __name__ == "__main__":
     b = faults()

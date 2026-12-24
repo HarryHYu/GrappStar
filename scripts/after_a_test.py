@@ -438,7 +438,7 @@ def keep(P, kind, text, replace):
     f = {"garden": P.garden, "sand": P.sand, "up": P.up}.get(kind) or os.path.join(P.raw, kind.split(":")[1] + ".csv")
     if kind == "garden":
         high = [p for p in pulls_of(text) if p[2] in F.THREE and p[3] and p[3] > 15.75 and not any(f",{p[1]},{p[2]}," in l and "sure" in l.lower() for l in text.splitlines())]
-        if high: raise Stop(f"Round {high[0][1]}, {high[0][2]}: {high[0][3]:g} kg" + (f", and {len(high) - 1} more" if len(high) > 1 else "") + ", but the page says stop at 15. Which letters stand beside the number in the film? Pounds: write the number as it was shown and lb behind it (17.2 lb), I change it. Newtons: 60 N. In every pull that shows them. It really was so? Write \"sure\" into the note. Nothing was changed.")
+        if high: raise Stop(f"Round {high[0][1]}, {high[0][2]}: {high[0][3]:g} kg" + (f", and {len(high) - 1} more" if len(high) > 1 else "") + ", but the page says stop at 15. Which letters stand beside the number in the film" + F.film(high[0][1], high[0][2]) + "? Pounds: write the number as it was shown and lb behind it (17.2 lb), I change it. Newtons: 60 N. In every pull that shows them. It really was so? Write \"sure\" into the note. Nothing was changed.")
     if kind == "garden": text = own_numbers(text, open(f, encoding="utf-8").read() if os.path.exists(f) else "")[0]
     if kind == "sand": text = re.sub(r"^#[ \t]*no more rounds.*$", "# ended: dry sand", text, flags=re.M | re.I)
     if kind in ("garden", "sand"): twice(text)

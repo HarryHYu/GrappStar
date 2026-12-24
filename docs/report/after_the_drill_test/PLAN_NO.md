@@ -26,7 +26,7 @@
 
 **For the competitions, in your own words.** The facts you now have: how often it did not go in, what you measured to find out why, what the pieces in the garden held. Ask yourself: what would you have built if you had not tested first? Not "we changed it" before something new has held.
 
-**The film.** You already have the best part: the drill that stopped is shots D, E and I. Shot H, the rod on the scale, only if you did the nail (it is not in the plan any more). Shot J: the four new ends. **Shot C asks for printed launcher parts. You have none: leave it out.** Write "leave out = C" when you send the clips: it goes, with its sentence. Both films end with a gap for your next test, in your own words.
+**The film.** You already have the best part: the drill that stopped is shots D, E and I. Shot H, the rod on the scale, only if you did the nail (it is not in the plan any more). Shot J: the four new ends. Shot C: the test pieces for the garden in one row. Both films end with a gap for your next test, in your own words.
 
 **Only one of the two fits, garden or sand?** Then sand: it decides if any machine is worth building. The garden does not say anything about that ([WHAT_IS_EACH_TEST_WORTH](../WHAT_IS_EACH_TEST_WORTH.md)). Want to know **why** the drill goes in or not? The nail on the kitchen scale, sheet `05_How_hard_is_the_ground`: about 45 minutes, not in the plan any more.
 

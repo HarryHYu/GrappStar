@@ -31,7 +31,7 @@
 | Print next | Do NOT print |
 |---|---|
 | **four drill ends:** `DRILL_ENDS_1_with_knob_PLA.3mf`, 1.9 h, 58 g (in the big zip: `12_four_drill_ends`) | **the strong black dart parts:** they have today's drill |
-| the key test (50 minutes): it is in the film, shot C | **launcher plates, also the winch, before both hand-ins:** the next anchor may need another launcher |
+| spares for the garden | **anything of the launcher, also the small key test and the winch:** first the police answer and both hand-ins. And the next anchor may need another launcher |
 | after both hand-ins, only with dry sand in reach and only if the small sharp scoop (42 min) bit in 8 of 10 tries, laid down by hand (the big zip that comes later, folder sheets, file Ten_drops): `middle_scoop_sharp_PLA.3mf` (folder scoop_edge), 4.4 h, 118 g | a second drill of the old kind |
 
 **For the competitions, in your own words.** The facts you now have: how often it went in where the bed was dug, how often in ordinary ground, what the new ends did. **Always both numbers, where it went in and where not.** Tell it also if the new end is not better. The new ends were drawn by the AI tool: say "we tried", not "we drew".

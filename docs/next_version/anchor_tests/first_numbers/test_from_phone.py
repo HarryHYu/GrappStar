@@ -168,3 +168,9 @@ def test_the_range_is_97_percent_and_the_other_pairs_keep_95(tmp_path):
 def test_the_other_program_takes_the_same_rounds(tmp_path):
     f = tmp_path / "INVENTED_x.csv"
     for scr, n in ((lambda r: 1.4 if r < 41 else .5, 12), (lambda r: NEAR(r), 20), (lambda r: 1., 12)): f.write_text(garden([*ONE, *TWO_], scr)); p, _ = F.A.read(str(f)); assert F.A.compare(p, "long screw", "thick stick")["rounds"] == n and ("41 on are not used" in F.A.report(p, F.A.prediction(), True)) == (n == 12)
+def test_look_at_the_film_says_which_film(tmp_path):
+    """the slip is said aloud in the film and printed on page 8. Round 2, long screw is slip 4, the middle stick of round 8 slip 23"""
+    from garden_order import ORDER, film
+    assert film(2, "long screw") == " (its film: slip 4)" and film(8, "middle stick") == " (its film: slip 23)" and film(16, "long screw") == "" == film(1, "plate") and "slip 52" in film(16, "long screw", "again, slip 52")
+    N = dict(T="thick stick", L="long screw", M="middle stick"); K = dict(T=6, L=5, M=4); L = [f"settled soil,{r},{N[c]},{1.2 if (r, c) == (2, 'L') else K[c] + r / 20:.2f},0,{'limit' if (r, c) == (3, 'T') else 'out'},MADE UP" for r in range(1, 7) for c in ORDER[r]]
+    said = " ".join(F.clean("soil,round,piece,kg_first_5cm,kg_60_to_120cm,end,note\n" + "\n".join(L))[2]); assert "(its film: slip 4)" in said and "Please look at the film (its film: slip 8)." in said, said

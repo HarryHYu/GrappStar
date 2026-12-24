@@ -20,14 +20,14 @@
 
 | Print next | Do NOT print, and what it waits for |
 |---|---|
-| on free days, start at 7 in the morning, somebody at home and awake: the key test (50 minutes). After both hand-ins the two winch prints (4 h 23 and 6 h 37) | **launcher plates 2 to 7 before Conrad is handed in:** 61 h of printing. You build them after Diamond. No spring before the police answer |
+| nothing new: only spares for the garden | **anything of the launcher before the police have answered**, also the small key test and the winch. Yes from the police, and both competitions handed in? First the key test (50 minutes), then the two winch prints (4 h 23 and 6 h 37), started at 7 in the morning. Plates 2 to 7 are another 61 h |
 | the dart's soft parts (nose, battery clamps), 40 min: any time later, nothing waits for them | **the strong black dart parts:** first the drill has got in with its motor (T1 part A), the plastic dart has turned over with one motor (ONE_MOTOR), and your three photos of the dart evening are there (you measure nothing; only if a photo is not enough we ask for one size at a time) |
 
 **You want the whole dart now?** By our own guess the black dart gets up by itself at the beginning of February at the earliest, more likely in March, after about 27 hours of your work. Nothing you start before both hand-ins makes it ready for a film. It only takes hours from the tests that count.
 
 **For the competitions, in your own words.** The facts you now have: how often it went in, with how much push, how much it held. Ask yourself: what did we not know before, and what did the soil answer? Never "the anchor works": one drill in a hand is not an anchor.
 
-**The film** needs no motor: shots A to N are enough. Shot C shows only what is really printed, the four keys are enough. Shot I, your best failure: a stone, a broken piece, a wrong guess. None at all? Leave it out and say so.
+**The film** needs no motor: shots A to N are enough. Shot C: the test pieces for the garden in one row, only what is really printed. Shot I, your best failure: a stone, a broken piece, a wrong guess. None at all? Leave it out and say so.
 
 **Only one of the two fits, garden or sand?** Then sand: it decides if any machine is worth building. The garden does not say anything about that ([WHAT_IS_EACH_TEST_WORTH](../WHAT_IS_EACH_TEST_WORTH.md)). Want to know **why** the drill goes in or not? The nail on the kitchen scale, sheet `05_How_hard_is_the_ground`: about 45 minutes, not in the plan any more.
 

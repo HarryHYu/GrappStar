@@ -136,7 +136,7 @@ Too much for one weekend? Leave out the side rows of T2 first, then T3. Never do
 ## Safety that counts for every test
 
 - **Both arms of the dart fully down on their stops before anybody pulls harder than half a kilo.** Else the pull lands on the small gear of the arm motor.
-- The scoop: the same limit as the dart, and never over 7 kg, also when the strong dart gets 8.
+- The scoop: the same limit as the dart, and never over 7 kg.
 - PLA dart: never over 4 kg. Strong dart: never over 4 kg too, with its drills in the ground: the drill's sleeve is thin. The plough gets the same limit as the dart.
 - Never stand in line with a rope that is pulled. In T2 the cord goes round a stake and you pull from the side. Glasses for springs and sticks.
 - No spring on the launcher before the written answer about the law and an adult beside you.

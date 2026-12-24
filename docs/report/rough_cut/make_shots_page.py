@@ -18,12 +18,12 @@ FLAGS = [dict(key="dart", text="Dart printed", reason="The dart has to be printe
          dict(key="scoop", text="Scoop printed (4.4 hours)", reason="The scoop has to be printed first, 4.4 hours."),
          dict(key="salt", text="Small sharp scoop printed (42 minutes), tin and salt there", reason="You need the small sharp scoop (42 minutes), a tin and 2.5 kg of salt."),
          dict(key="sand", text="Dry sand to go to, with an adult", reason="You need a place with deep dry sand, an owner who says yes, and an adult."),
-         dict(key="parts", text="Launcher parts printed", reason="No launcher part is printed yet. Print the repaired parts first.")]
+         dict(key="parts", text="Test pieces printed (files 01a and 02)", reason="Print 01a and 02 first.")]
 NEEDS = dict(hand=["dart"], leg=["dart", "dry"], parts=["parts"], drill150=["dart"], drill1kg=["dart"], setup=["plate"], pull=["plate"], rod=["rod"], fail=["drill"],
              next=["drill"], print=["dart"], measure=["dart"], talk=["drill"], names=[], locked=["cart", "sand"], free=["cart", "sand"], scoop=["scoop", "sand"], table=["salt"])
 SPARE = "It comes into the long film by itself when the clip is there."
 PRACTICE = "This is the practice pull before round 1. It does not count. In the pulls that count the piece must NOT be in the picture."
-NOTE = dict(parts="No launcher part printed, or door NO? Leave this one out. Write with your clips: leave out = C", measure="At the drill test, or after round 5 of the garden test.", next="At the end of the test day.", drill150="Up to 40 slow turns. Film the whole try.", drill1kg="Never push harder than 1 kg.", fail="It went well? Then wait for the next test.", setup=PRACTICE + " Hammer: glasses on.", pull=PRACTICE + " 5 cm take 10 seconds: film on to its end. Stop at the number on the piece.", print="Cut away from your hand.",
+NOTE = dict(parts="Only what is really printed. No part of the launcher: it waits for the police.", measure="At the drill test, or after round 5 of the garden test.", next="At the end of the test day.", drill150="Up to 40 slow turns. Film the whole try.", drill1kg="Never push harder than 1 kg.", fail="It went well? Then wait for the next test.", setup=PRACTICE + " Hammer: glasses on.", pull=PRACTICE + " 5 cm take 10 seconds: film on to its end. Stop at the number on the piece.", print="Cut away from your hand.",
             locked="Pull 40 cm or more, 1 cm a second. Stop at 15 kg. " + SPARE, free="Dig in just as deep as before. Stop at 15 kg. O and P only work together. " + SPARE, table="Lay it down by hand, pull the thread, hang the cup on. No salt in the eyes. " + SPARE, scoop="Pull 1 cm a second. Stop at 7 kg. Lay it down, never throw it. " + SPARE)
 PLACES = [("At the table", ["print", "hand", "parts", "talk", "names", "table"]), ("In the garden", ["drill150", "drill1kg", "rod", "leg", "setup", "pull", "measure", "fail", "next"]), ("On the sand", ["locked", "free", "scoop"])]
 

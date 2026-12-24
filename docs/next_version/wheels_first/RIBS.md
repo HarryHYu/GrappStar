@@ -23,9 +23,11 @@
 - **Why 24:** MEASURED twice. With ribs of 6 to 11 % of the radius more ribs helped up to 24, with the lowest ones up to 48 ([2012, figure 11](https://publications.ri.cmu.edu/storage/publications/pub_files/2012/10/SkoniecznyIROS2012.pdf)). With 5 mm ribs on a 15 cm wheel 24 were better than 12, and 48 not better than 24 ([2012, figure 5](https://www.jstage.jst.go.jp/article/jsmermd/2012/0/2012__1A2-L06_1/_article/-char/en)). The rule of the first paper gives 18 to 35 for our case, depending on the slip.
 - **Check first:** the rover needs 1 cm more height at every wheel. **The motor must turn harder.** On a hard floor ribs rattle.
 
-**One test ring** for our printed cart wheel (9.5 x 1.4 cm): [ribs_ring_95mm_PLA.stl](ribs_ring_95mm_PLA.stl), 24 ribs of 5 mm, 108.6 mm over the ribs, 13.5 g if printed full. It slides on with 0.2 mm of play all round and is held with glue. **Drawn only: not sliced, not printed.** Other sizes: `ring(D, width)` in `ribs.py`. Print one, see if it fits, then the other three.
+**The ring to print is the one with screws:** [RIB_RING](rib_ring/RIB_RING.pdf), for our cart 4.0 h, 115 g, 8 screws M3 x 8. No glue, comes off again. It is tested on the second sand morning, in place of the hand winch ([SAND_DAY_PLAN](../test_days/SAND_DAY_PLAN.pdf)).
 
-**No printer?** Glue 24 match sticks or pieces of a drinking straw across the wheel. [A NASA classroom activity](https://www.nasa.gov/stem-content/gaining-traction-on-mars-hands-on-activity/) lets pupils do nearly this with straws and toothpicks in play sand.
+Older, kept as history: **one glued ring** for our printed cart wheel (9.5 x 1.4 cm): [ribs_ring_95mm_PLA.stl](ribs_ring_95mm_PLA.stl), 24 ribs of 5 mm, 108.6 mm over the ribs, 13.5 g if printed full. It slides on with 0.2 mm of play all round and is held with glue. **Drawn only: not sliced, not printed.** Other sizes: `ring(D, width)` in `ribs.py`. Print one, see if it fits, then the other three.
+
+**No printer?** Cord wound round the rim first, see the box on [RIB_RING](rib_ring/RIB_RING.pdf). Or glue 24 match sticks or pieces of a drinking straw across the wheel. [A NASA classroom activity](https://www.nasa.gov/stem-content/gaining-traction-on-mars-hands-on-activity/) lets pupils do nearly this with straws and toothpicks in play sand.
 
 ## What the rule says
 

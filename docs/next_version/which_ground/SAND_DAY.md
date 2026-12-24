@@ -7,7 +7,7 @@ Two versions. **Do the short one, on two mornings. The long one is for another d
 | | What | Pulls | Time, guessed |
 |---|---|---|---|
 | **Morning 1** | only the cart: locked, free, turned | 6 rounds of 3 = 18 | 3 to 3.5 hours |
-| **Morning 2** | the scoop, and the locked cart once in every round as yardstick. Then the hand winch, if it is printed | 5 rounds of 2 = 10, then 5 tries | 3 to 3.5 hours |
+| **Morning 2** | the scoop, and the locked cart once in every round as yardstick. Then the ribs, if the rings are printed | 5 rounds of 2 = 10, then 5 pairs of short drives | up to 4.5 hours |
 
 > **Changed on 24 December 2026, before any pull:** one morning became two. **Why the locked cart comes again on morning 2:** the scoop is compared with the cart round by round, in the same sand. Another day has other sand.
 
@@ -18,7 +18,7 @@ Two versions. **Do the short one, on two mornings. The long one is for another d
 
 > **Added on 23 December 2026, before any pull: wheels TURNED by a helper.** A rover drives its wheels. Freely turning ones judge it too hard: they put it on the right side of the door in only 63 of 100 cases, turned ones in 89 (our guesses).
 
-**The plan of the day** (packing list, times, who does what): [SAND_DAY_PLAN.pdf](../test_days/SAND_DAY_PLAN.pdf). This page explains the test. **One plan since 24 December:** page 2 of the wheel test (blocked and turning, 8 rounds, the same 5 kg cart) asked the same as these pulls and is gone. The hand winch ([WINCH_RESCUE](../winch_rescue/WINCH_RESCUE.pdf)) comes on morning 2, after the scoop, also when no scoop is printed.
+**The plan of the day** (packing list, times, who does what): [SAND_DAY_PLAN.pdf](../test_days/SAND_DAY_PLAN.pdf). This page explains the test. **One plan since 24 December:** page 2 of the wheel test (blocked and turning, 8 rounds, the same 5 kg cart) asked the same as these pulls and is gone. On morning 2, after the scoop, come [ribs on the wheels](../wheels_first/rib_ring/RIB_RING.pdf), also when no scoop is printed. They took the place of the [hand winch](../winch_rescue/WINCH_RESCUE.pdf) on 24 December, before any pull. The winch is for another day.
 
 **Two questions, in loose dry sand:**
 1. **How much easier does a stuck 5 kg cart come out when its wheels can turn?** This is the most useful question of the morning.

@@ -22,7 +22,7 @@ def main():
         w = csv.writer(f, lineterminator="\n"); f.write("# PRETEND, invented by pretend.py\n# helper_push_kg=0.7\n"); w.writerow(head)
         for r in range(1, 7): [w.writerow(["dry sand", r, p, a, b, e, T]) for p, a, b, e in (("cart locked", round(near(6), 1), 4.4, "out"), ("cart free", round(near(3.4), 1), 1.8, "out"), ("cart turned", round(near(.8), 1), "", "out"))]
         for r in range(7, 12): [w.writerow(["dry sand", r, p, a, b, e, T]) for p, a, b, e in (("one scoop", .4, round(near(3.9), 1), "out"), ("cart locked", round(near(6), 1), 4.3, "out"))]
-    want = ("WHEEL-table-", "WHEELCHECK-", "DIGIN-", "ONEMOTOR-", "FIRSTHOUR-", "TURN-", "SCOOPDROP-", "HOOK-")
+    want = ("WHEEL-table-", "WHEELCHECK-", "DIGIN-", "ONEMOTOR-", "FIRSTHOUR-", "TURN-", "SCOOPDROP-", "HOOK-", "RIBS-")
     with open(OUT+"/measured.csv", "w", newline="") as f:
         w = csv.writer(f, lineterminator="\n"); w.writerow(["id", "value", "tries", "note"]); seen = {}
         L = collect.lines(); old = {r['replaces'] for r in L}

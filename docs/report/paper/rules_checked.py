@@ -21,9 +21,10 @@ COUNTED = [("Small screw, first hour: 2 of 3, then 8 of 10", first_hour), ("  th
 # ---- divided: (yes, in between, no) of 100
 def rounds(ratio, sd, n=5, mark=1.5, yes=5, no=2):
     r = np.random.default_rng(SEED); q = ratio * np.exp(sd * 2 ** .5 * r.standard_normal((TRIES, n))); w, m = (q > 1).sum(1), np.median(q, 1); y = (w >= yes) & (m >= mark); o = (w <= no) & ~y; return [100 * float(v.mean()) for v in (y, ~y & ~o, o)]
+CART = dict(n=6, mark=1.5, yes=5, no=2)                                                                                         # sand morning 1 since 24 December: 6 rounds, one may go the other way
 def table_wheels(ratio, sd): return rounds(ratio, sd, 8, 1.2, 7, 6)                                                              # 7 of 8 and a middle of 1.2 or more, else "not shown"
-def door(true, sd, low=2.1, high=2.9, n=5):
-    """turned wheels, middle of five, the helper's push guessed with 0.25 kg of error: under 2.1 open, over 2.9 closed"""
+def door(true, sd, low=2.1, high=2.9, n=6):
+    """turned wheels, middle of six, the helper's push guessed with 0.25 kg of error: under 2.1 open, over 2.9 closed"""
     r = np.random.default_rng(SEED); m = np.median(true * np.exp(sd * r.standard_normal((TRIES, n))), 1) + .25 * r.standard_normal(TRIES); return [100 * float(v.mean()) for v in (m < low, (m >= low) & (m <= high), m > high)]
 def scoop_average(true, sd, mark=4.3, n=5): r = np.random.default_rng(SEED); return 100 * float((np.minimum(true * np.exp(sd * r.standard_normal((TRIES, n))), 7).mean(1) >= mark).mean())
 if __name__ == "__main__":
@@ -31,8 +32,8 @@ if __name__ == "__main__":
     for n, f in COUNTED: print(f"{n:72s} " + "  ".join(f"{100*f(p):7.0f}" for p in (.3, .5, .7, .8, .9)))
     S = (.2, .3, .4); show = lambda f: " | ".join(" / ".join(f"{v:.0f}" for v in f(s)) for s in S)
     print("\nDIVIDED TESTS. Of 100 times: yes / in between / no, at a scatter of 20 | 30 | 40 %")
-    for n, k in (("Sand day, all 5 rounds over 1 and the middle one 1.5 or more", dict(mark=1.5)), ("Until 24 December, locked / free: all 5 and the middle one 2 or more", dict(mark=2.))):
-        print(n); [print(f"   true ratio {q:3.1f}{w:36s} {show(lambda s: rounds(q, s, **k))}") for q, w in ((1., " (no difference)"), (1.1, " (our guess, scoop / locked)"), (1.5, ""), (1.8, " (our guess, locked / free, half speed)"), (2., ""), (2.9, " (our guess, locked / turned)"))]
+    for n, k in (("Sand morning 1, cart: 5 of 6 rounds over 1 and the middle one 1.5 or more", CART), ("Sand morning 2, scoop: all 5 rounds over 1 and the middle one 1.5 or more", dict(mark=1.5)), ("Until 24 December, locked / free: all 5 and the middle one 2 or more", dict(mark=2.))):
+        print(n); [print(f"   true ratio {q:3.1f}{w:36s} {show(lambda s: rounds(q, s, **k))}") for q, w in ((1., " (no difference)"), (1.1, " (our guess, scoop / locked)"), (1.5, ""), (1.6, " (our guess, free / turned)"), (1.8, " (our guess, locked / free)"), (2., ""), (2.9, " (our guess, locked / turned)"))]
     print("Wheel test, 7 of 8 rounds and the middle one 1.2 or more. No = not shown"); [print(f"   true ratio {q:3.1f}{'':36s} {show(lambda s: (lambda v: (v[0], v[1] + v[2]))(table_wheels(q, s)))}") for q in (1., 1.3, 1.6, 1.8, 2.)]
     print("Turned wheels, door at 2.5 kg: open (under 2.1) / too close / closed (over 2.9)"); [print(f"   true {t:.1f} kg{w:34s} {show(lambda s: door(t, s))}") for t, w in ((1.7, " (our guess)"), (2.5, " (exactly the door)"), (3.3, ""), (4., ""))]
     print("Big scoop, average of 5 pulls 4.3 kg or more"); [print(f"   true {t:.1f} kg{w:34s} " + " | ".join(f"{scoop_average(t, s):.0f}" for s in S)) for t, w in ((2.5, ""), (3.4, " (the older scoop)"), (4.3, " (exactly the mark)"), (5.5, " (our guess)"))]

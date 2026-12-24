@@ -7,8 +7,8 @@ For us, not for the reader. 24 December 2026. MEASURED = by others. CALCULATED =
 | Table of slopes, colours | CALCULATED | `sums.py` part 2, the lower of the two forms (root, logarithm) fitted to all 18 wheels, rounded to 5 degrees. Red under 2.5, green over 7.5 degrees |
 | Framed fields | our choice | wheel 10 cm or higher, 1.5 kg or more on it, number L inside the tested range |
 | 0.9 / 2.7 and 6.5 / 11, "over 7.5 nobody has tested" | CALCULATED | `sums.py` part 1 |
-| Ribs: 10 to 15 and 11 to 17 degrees | MEASURED | push 0.18 to 0.27, [Tohoku 2012](https://www.jstage.jst.go.jp/article/jsmermd/2012/0/2012__1A2-L06_1/_article/-char/en); 0.19 to 0.31, [Harbin 2013](https://vigir.missouri.edu/~gdesouza/Research/Conference_CDs/IEEE_IROS_2013/media/files/0376.pdf). `sums.py` part 3 |
-| Height and width | MEASURED | nine wheels, [Tohoku 2010](https://k-nagatani.org/pdf/2010-iSAIRAS-STO-online.pdf). The ribs grew with the wheel (5 and 9 mm). `sums.py` part 3 |
+| Ribs: 10 to 15 and 11 to 17 degrees | push MEASURED, degrees CALCULATED from it | push 0.18 to 0.27, [Tohoku 2012](https://www.jstage.jst.go.jp/article/jsmermd/2012/0/2012__1A2-L06_1/_article/-char/en); 0.19 to 0.31, [Harbin 2013](https://vigir.missouri.edu/~gdesouza/Research/Conference_CDs/IEEE_IROS_2013/media/files/0376.pdf). `sums.py` part 3 |
+| Height and width | push MEASURED, degrees CALCULATED | nine wheels, [Tohoku 2010](https://k-nagatani.org/pdf/2010-iSAIRAS-STO-online.pdf). The ribs grew with the wheel (5 and 9 mm). `sums.py` part 3 |
 | 16, 25, 41, 66 of 100 cm | MEASURED | Tohoku 2012, figure 5a at 12 degrees: slip 84, 75, 59, 34 %, read off again on 24 December. 48 ribs: 39 % |
 | 24 ribs are enough | MEASURED twice | the same, and [Skonieczny 2012](https://publications.ri.cmu.edu/storage/publications/pub_files/2012/10/SkoniecznyIROS2012.pdf), figure 11: 24 enough for 10 and 13 mm ribs, **not for 6 mm ones on a 23 cm wheel (under 3 %), there 48 were better** |
 | 5 % high, cord half as much | GUESSED | [RIBS.md](../RIBS.md), [rib_ring](../rib_ring/README.md) |

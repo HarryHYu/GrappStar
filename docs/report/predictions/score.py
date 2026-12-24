@@ -9,12 +9,12 @@ import csv, math, os, re, statistics as st, sys
 H = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(H+"/../../.."); sys.path[:0] = [H, ROOT+"/testkit"]
 sys.path.append(ROOT+"/docs/next_version/anchor_tests"); import garden_analyse as garden, collect
 THREE, PLAN, CART = ("thick stick", "long screw", "middle stick"), 12, ("cart locked", "cart free", "cart turned")
-def early(t, src, pieces, soil):
-    """before the planned number of whole rounds nothing is compared: 12 in the same garden ground, 6 with the cart in the sand, 5 with the scoop"""
+def early(t, src, pieces, soil, over=False):
+    """before the planned number of whole rounds nothing is compared: 12 in the same garden ground, 6 with the cart in the sand (5 when the morning was over, line "# ended: dry sand"), 5 with the scoop"""
     ok = lambda r: (r["end"] or "").strip().lower() in ("out", "limit"); P = [dict(round=int(r["round"]), piece=r["piece"].strip().lower(), end=(r["end"] or "").strip().lower()) for r in t if (r["round"] or "").strip().isdigit() and (soil is None or r["soil"].strip().lower() == soil) and (r["end"] or "").strip()]
     if src == "garden": return bool(set(pieces) & set(THREE)) and garden.whole_rounds(P)[0] < PLAN
     if not set(pieces) <= {*CART, "one scoop"}: return False
-    kinds = {"one scoop", "cart locked"} if "one scoop" in pieces else {p["piece"] for p in P} & set(CART); there = [{p["round"] for p in P if p["piece"] == k and ok(p)} for k in kinds]; return not there or len(set.intersection(*there)) < (5 if "one scoop" in pieces else 6)
+    kinds = {"one scoop", "cart locked"} if "one scoop" in pieces else {p["piece"] for p in P} & set(CART); there = [{p["round"] for p in P if p["piece"] == k and ok(p)} for k in kinds]; return not there or len(set.intersection(*there)) < (5 if "one scoop" in pieces or over else 6)
 F = lambda s: float(s) if s not in ("", None) else None
 n3 = lambda x: "-" if x is None else f"{x:.3g}" if abs(x) < 1000 else f"{x:.0f}"
 def rows_of(p): return list(csv.DictReader(l for l in open(p, encoding="utf-8-sig") if l.strip() and not l.startswith("#")))
@@ -36,7 +36,7 @@ class Data:
         for nm, at in (("my_pulls.csv", "garden"), ("sand_short.csv", "sand")):
             p = folder+"/"+nm
             if os.path.exists(p): setattr(s, at, rows_of(p)); s.pretend |= "PRETEND" in open(p, encoding="utf-8-sig").read()
-        p = folder+"/sand_short.csv"; m = re.search(r"helper_push_kg=\s*([\d.,]+)", open(p, encoding="utf-8-sig").read()) if os.path.exists(p) else None; s.push = num(m[1].rstrip(",.")) if m else .7
+        p = folder+"/sand_short.csv"; m = re.search(r"helper_push_kg=\s*([\d.,]+)", open(p, encoding="utf-8-sig").read()) if os.path.exists(p) else None; s.over = os.path.exists(p) and bool(re.search(r"^#\s*ended:\s*dry sand", open(p, encoding="utf-8-sig").read(), re.M | re.I)); s.push = num(m[1].rstrip(",.")) if m else .7
         p = folder+"/measured.csv"
         if os.path.exists(p): s.hand = {r["id"].strip(): r for r in rows_of(p) if num(r["value"]) is not None}; s.pretend |= "PRETEND" in open(p, encoding="utf-8-sig").read()
     def get(s, r):
@@ -48,7 +48,7 @@ class Data:
             t = s.garden if src == "garden" else s.sand; soil = sel.get("soil")
             if not t: return None, False, 0
             pieces = [sel[k] for k in ("piece", "a", "b") if k in sel] or ["cart turned"] + ["cart free"]*(what == "free by turned"); mine = [r for r in t if r["piece"].strip().lower() in pieces and (soil is None or r["soil"].strip().lower() == soil)]
-            if mine and early(t, src, pieces, soil): return None, False, len({r["round"] for r in mine})
+            if mine and early(t, src, pieces, soil, s.over): return None, False, len({r["round"] for r in mine})
             by = lambda c, p: pulls(t, c, p, soil); A, B = "kg_first_5cm", "kg_60_to_120cm"
             if what in ("first", "second", "late"): return middle([(x, l) for _, x, l in by(A if what == "first" else B, sel["piece"])])
             if what == "turned": return middle([(x+s.push, l) for _, x, l in by(A, "cart turned")])

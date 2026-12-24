@@ -1,6 +1,6 @@
 # The winch alone, turned by hand, pulls a stuck cart
 
-24 December 2026. **Everything is calculated or measured in the drawing. Nothing has been printed, pulled or tried.** Sheet for the test: [WINCH_RESCUE.pdf](WINCH_RESCUE.pdf). Sums: `sums.py`, `sums.txt`. Shapes: `parts.py`.
+24 December 2026. **Everything is calculated or measured in the drawing. Nothing has been printed, pulled or tried.** Sheet for the test, two sides: [WINCH_RESCUE.pdf](WINCH_RESCUE.pdf). It is part 2 of the [sand day](../test_days/SAND_DAY_PLAN.pdf). On 24 December, before any pull, two rows went out: locked wheels (the sand test of the same morning asks that) and the screw or scoop as anchor (another day). The old guesses stay below. Sums: `sums.py`, `sums.txt`. Shapes: `parts.py`.
 
 ![The winch on a cart](img/cart.jpg)
 
@@ -20,7 +20,7 @@
 | On plate 1 but **not needed**: drive gear 27 g, two keys 1 g, long crank 68 g | 96 g |
 | A plate with only the needed parts and the two new ones | about 9 h (GUESSED from the weight), so little is saved |
 
-**The ratchet does not hold, because there is none.** The collar only joins the drum to the shaft when the crank winds. Let go of a tight crank and it spins back, at 3 to 10 m/s (rough). Cure: a pencil through a hole in the new crank leans on the winch's wall.
+**The ratchet does not hold, because there is none.** The collar only joins the drum to the shaft when the crank winds. Let go of a tight crank and it spins back, at 3 to 10 m/s (rough). **The pencil is only for a pause, only up to 3 kg.** It meets the winch's wall only when the arm points level to the back (in the shapes it is free for 246 of 360 degrees). Put in elsewhere, the crank first comes back by up to 96 mm of line. It carries a load laid on slowly, but a running crank snaps it (0.1 to 1 J against about 0.004 J, sums in [the attack](../../review/attack_winch_rescue/ATTACK_WINCH_RESCUE.md)).
 
 **Why a short crank.** The long arm (110 mm) needs the drum's axis 13 cm above the ground. On a low cart it is about 10. The new arm is 60 mm.
 
@@ -38,7 +38,7 @@ Friction and the pencil's strength (40 MPa) are GUESSED. One turn brings 14 cm o
 
 **The hand is the weak point.** The handle turns 14 cm beside the middle. Pulling it **up** with 12 N lifts one side of a 3 kg cart, with 20 N of a 5 kg one. So the other hand must press the cart down. Pull 0 on the sheet, the line tied to the cart itself, shows whether the hand pushes the cart along.
 
-**Stop at 5.5 kg (54 N)** on the scale for a cart of 3 kg: on hard ground it tips at about 61 N. The 70 N in the table are for the winch, not for this cart. With 3.5 kg in all it tips at 72 N, then 6.5 kg.
+**Stop at 5 kg (49 N)** on the scale for a cart of 3 kg: on hard ground it tips at about 61 N (6.2 kg), and a pull by hand jumps by more than half a kilo. The 70 N in the table are for the winch, not for this cart. With 3.5 kg in all it tips at 72 N, but keep the stop at 5 kg.
 
 **Tipping.** Weight in the middle, line 47 mm high: the rear wheels lift at 61 N (3 kg). With the line 70 mm high it would be 41 N, from the launcher's height 5 N.
 
@@ -48,6 +48,8 @@ Friction and the pencil's strength (40 MPa) are GUESSED. One turn brings 14 cm o
 |---|---|---|
 | Wheels free, dug in | 15 (6 to 29) | 25 (10 to 49) |
 | Wheels locked | 34 (24 to 68) | 56 (39 to 113) |
+
+> **Changed on 24 December, before any pull: the cart sinks only 2.5 cm, not to its axles.** Dug in to the axles (4.75 cm) the crank's handle dips 20 mm into the sand, measured in the shapes, and the line runs in the sand's surface. A board under the winch does not help: the line then cuts into the winch's floor. New guess for 3 kg at 2.5 cm: wheels free 1 kg (0.3 to 2), locked 2.7 (2 to 4.5). Locked comes from a [measured wheel that had sunk 2 to 4.5 cm](../which_ground/WHICH_GROUND.md), free is a judgement. The table above stays for a cart dug in to the axles.
 
 | Anchor set by hand | Dry sand | Dug bed | Settled soil | From |
 |---|---|---|---|---|
@@ -72,3 +74,5 @@ Friction and the pencil's strength (40 MPa) are GUESSED. One turn brings 14 cm o
 ## Not known
 
 The need with free wheels, the soil, the friction, how the line lies when nobody guides it, whether the soft fingers are needed (the finger on the collar does their work here), and whether a wet sandy line wears the drum.
+
+**What fails first, how it shows, play and a fall from the table:** [HANDS.md](HANDS.md).

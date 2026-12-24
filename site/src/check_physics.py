@@ -7,11 +7,11 @@
 1. 24 throws (one to three springs, brake 0.25 to 1.5 N, rail 20 to 50 degrees) against base/physics/d51.py
 2. the program's pull limit near the launcher against base/out/d51/physics/d51_physics.json (tow_push)
 3. 12 tipping cases against the table in docs/rover/ROVER_FIT.md, part 5 (rounded to 1 N there)
-4. the first 2 cm of the drills: every number read out of docs/next_version/soil_hardness (HARDNESS.md, books.txt) and
-   docs/review/attack_dart (SOIL_SECOND_OPINION.md, evidence/*.txt), and the outcomes that follow from them
+4. the first 2 cm of the drills: every number read out of docs/next_version/drill_bite/turning/expect.json (both sums, corrected) and
+   docs/review/attack_dart/SOIL_SECOND_OPINION.md (the push), and the outcomes that follow from them
 5. the page "What comes next": every number on it, with the sentence of the report it comes from
 """
-import ast, json, math, os, re, subprocess, sys
+import json, math, os, re, subprocess, sys
 
 sys.dont_write_bytecode = True
 os.environ['GRAPPSTAR_BUILD'] = 'D51'
@@ -54,26 +54,9 @@ def row(text, head, file='a report'):
     for l in text.splitlines():
         if l.replace('*', '').startswith('| ' + head): return [c.strip(' *') for c in l.strip('| ').split('|')][1:]
     sys.exit(f'DIFFERENT: {file} has no row that begins with "{head}" any more. Look what it is called now, then change site/src/check_physics.py')
-hard, books, second = read('next_version/soil_hardness/HARDNESS.md'), read('next_version/soil_hardness/books.txt'), read('review/attack_dart/SOIL_SECOND_OPINION.md')
-own, comp = read('review/attack_dart/evidence/bite_own.txt'), read('review/attack_dart/evidence/bite_compare.txt')
-want, soils = {}, dict(sand='dry sand', damp='damp sand', bed='dug bed', loam='settled loam')
-table2 = hard[hard.index('table 2)'):]
-need1, slack1, g300 = (row(table2, h) for h in ("Today's dart:", 'both drills in, rope slack', 'both drills in, 300 g'))
-for i, (k, name) in enumerate(soils.items()):
-    # 200 g is only in books.txt: lowest strict and highest kind of the two runs with the hardness from the books
-    runs = [b[b.index(name):][:1500] for b in books.split('== ') if b.startswith('BOOKS')]
-    g200 = [[float(re.search(kind + r'\s+dart both drills in: slack \d+ %, 200 g (\d+) %', b)[1]) for b in runs] for kind in ('strict', 'kind')]
-    one = [nums(slack1[i]), [min(g200[0]), max(g200[1])], nums(g300[i])]
-    one = [[v[0], v[-1]] for v in one]
-    sec = second[second.index('**Share of soils'):]
-    line = row(sec, name.capitalize())
-    share = [100. if 'nearly all' in c else nums(c)[0] for c in line[:2]]
-    mine = ast.literal_eval(re.search('^' + name + ' ({.*})$', own, re.M)[1])
-    spread, at1 = [mine['need'][0], mine['need'][2]], [mine['share']['1 N']]
-    part = re.search('  ' + name + r' q .*?my turning help.*?push needed \[(.*?)\] N; gets in ({.*?})', comp, re.S)
-    if part:
-        lo, _, hi = nums(part[1].replace('. ', '.0 ')); spread = [min(spread[0], lo), max(spread[1], hi)]; at1.append(ast.literal_eval(part[2])['1 N'])
-    want[k] = dict(need1=nums(need1[i]), one=one, need2=spread, share=[share[0], sum(at1) / len(at1), share[1]])
+second, expect = read('review/attack_dart/SOIL_SECOND_OPINION.md'), json.loads(read('next_version/drill_bite/turning/expect.json'))
+want = {k: {t: dict(need=[expect[f'dart|{name}|{w}|0|True']['need'][i] for i in (0, 2)], share=[expect[f'dart|{name}|{w}|{p}|True']['past20'] for p in range(4)]) for t, w in (('one', 'first'), ('two', 'second'))}
+        for k, name in dict(sand='dry sand', damp='damp sand', bed='dug bed', loam='settled loam').items()}
 push2 = [nums(c) for c in row(second, 'Along the drill, leg folded')]
 JS = """import { BITE, PUSH, bite } from %s;
 const ends = {}; for (const soil of ['loam', 'bed', 'damp', 'sand', 'hard']) ends[soil] = [0, .5, 1, 1.5, 2, 2.5, 3].map(pull => bite({ soil, pull }).end);
@@ -86,55 +69,72 @@ def same(what, a, b, tol):
         count += 1
         if abs(x - y) > tol: bad.append(f'{what}: page {x}, report {y}')
 for k, w in want.items():
-    b = g['BITE'][k]
-    same(k + ' need, first sum', b['one']['need'], w['need1'], 0)
-    same(k + ' share low, first sum', b['one']['lo'], [v[0] for v in w['one']], 0)
-    same(k + ' share high, first sum', b['one']['hi'], [v[1] for v in w['one']], 0)
-    same(k + ' need, second sum', b['two']['need'], w['need2'], 0.06)      # rounded to 0.1 N on the page
-    same(k + ' share, second sum', b['two']['share'], w['share'], 0.6)
+    for t, n in (('one', 'first'), ('two', 'second')):
+        same(f'{k} need, {n} sum', g['BITE'][k][t]['need'], w[t]['need'], 0.06)      # rounded to 0.1 N on the page
+        same(f'{k} share, {n} sum', g['BITE'][k][t]['share'], w[t]['share'], 0.6)
 same('push low', g['PUSH']['lo'], [v[0] for v in push2], 0)
 same('push high', g['PUSH']['hi'], [v[1] for v in push2], 0)
 for got, first in zip(g['at'], (0.2, 1.15, 1.6)):                          # the first report's own push must lie inside the band
     count += 1
     if not got[0] <= first <= got[1]: bad.append(f'push {first} of the first report is outside {got}')
-print(f'first 2 cm: {count} numbers compared with the two reports, {len(bad)} different', *bad, sep='\n  ')
+print(f'first 2 cm: {count} numbers compared with the sums, {len(bad)} different', *bad, sep='\n  ')
 for k, v in g['ends'].items(): print(f'  {k:5s} rope 0 to 3 N:', ' '.join(v))
 ok = ok and not bad
 
 # ---- 6. "Would any of this help my robot?": its numbers are written out of the reports and their programs, never typed
 sys.path[:0] = [DOCS + '/next_version/system_sum', DOCS + '/next_version/which_ground']
-import system as SY, pull as PU  # noqa: E402
+import limits as LI, system as SY, pull as PU  # noqa: E402
 def one(pattern, file, what, group=1):
     m = re.search(pattern, read(file))
     if not m: sys.exit(f'DIFFERENT: {file} does not say any more {what}. Look there, then change site/src/check_physics.py')
     return float(m[group])
-LLR, SM, NO, KI = 'next_version/light_launcher/round2/ROUND2.md', 'next_version/SYSTEM_SUM.md', 'next_version/one_scoop/NOSE.md', 'next_version/system_sum/reached_harsh.txt'
+LLR, FAR, SM, NO, KI = 'next_version/light_launcher/round2/ROUND2.md', 'next_version/light_launcher/round2/HOW_FAR.md', 'next_version/SYSTEM_SUM.md', 'next_version/one_scoop/NOSE.md', 'next_version/system_sum/reached_harsh.txt'
 wet = {n: r for n, _, r in PU.CASES}
 ro = lambda x: round(float(x), 4)
-light = nums(row(read(LLR), 'On the rover, by hand', LLR)[0])[-1] + nums(row(read(LLR), 'Motor (maker), driver', LLR)[0])[0]
-keel = row(read(NO)[read(NO).index('Which front costs the least hold'):], 'Keel 1.5 x thicker', NO)      # the scoop that may be thrown: sum C and sum A
-two = sorted(nums(keel[k])[0] for k in (2, 3))
-top = SY.ANCH['scoop'][0]
+SETS = {n: s for n, *s in LI.SETS}
+def machine(start):
+    """one machine of docs/next_version/system_sum/limits.py: kg on top, hold N (low, middle, high), line cm, winch N"""
+    for n, s in SETS.items():
+        if n.startswith(start): return s
+    sys.exit(f'DIFFERENT: limits.py has no machine that begins with "{start}" any more: {list(SETS)}')
+LS, TD = machine('light, short throw'), machine('today')
+far3 = lambda head: nums(row(read(FAR), head, FAR)[2])[0]                      # the third column is the drawn launcher, 3.0 m
+if '**3.0 m**' not in next(l for l in read(FAR).splitlines() if l.startswith('| |')): sys.exit(f'DIFFERENT: the drawn throw in {FAR} is not 3.0 m any more')
+b = re.search(r'140 g scoop \((\d+) N, (\d+) to (\d+)\) is in no row', read(SM))
+if not b: sys.exit(f'DIFFERENT: {SM} does not say any more what the 140 g scoop holds')
+big = [float(b[k]) for k in (2, 1, 3)]
+WW, CA = 'next_version/who_gets_stuck/what_would_help/WHAT_WOULD_HELP.md', 'next_version/who_gets_stuck/CASES.md'
+helps = lambda head: [int(nums(c)[0]) for c in row(read(WW), head, WW)[:2]]
+slip5 = nums(row(read(WW), 'Just starting to slip, not dug in', WW)[0])       # N for 5 kg: best, low, high
+stuck25 = {k: int(nums(row(read(CA), n, CA)[0])[0]) for k, n in dict(hard='hard things', mud='mud or soft wet soil', loose='loose soil', snow='snow or ice', water='under water', sea='soft sea floor', wood='forest plants', unknown='not stated').items()}
+WAY = 'next_version/which_way/places.txt'
 def screw(name):
-    """docs/next_version/system_sum/reached_harsh.txt, the kit at 12 V: hold in the harsh sum, in the lower and in the higher way of getting in; chances on the level"""
+    """docs/next_version/which_way/places.txt: what the screw with the long point (the better one) holds at the depth to which a rover of 2, 3 and 5 kg can press it. low, middle, high in N"""
+    part = read(WAY)[re.search('^' + name + r', \d+ cases', read(WAY), re.M).start():].split('\n\n')[0]
+    q = [re.search(rf'long  point, {m} kg rover *: .*\| +(\d+) \((\d+) to (\d+)\) N', part) for m in (2, 3, 5)]
+    if not all(q): sys.exit(f'DIFFERENT: {WAY} is written in another way for {name}')
+    return dict(m=[2, 3, 5], low=[float(x[2]) for x in q], best=[float(x[1]) for x in q], high=[float(x[3]) for x in q])
+def older_screw(name):
+    """damp sand is not in places.txt yet: docs/next_version/system_sum/reached_harsh.txt, from before turning was found to help less"""
     part = read(KI)[read(KI).index(name + ' | same, motor at 12 V'):].split('\n')[1:4]
-    q = [re.search(r'(\d+) kg: .*hold (\d+) / (\d+) N, harsh (\d+) / (\d+) N; level \w+ \((0\.\d+|1\.00) to (0\.\d+|1\.00), harsh (0\.\d+|1\.00)\)', l) for l in part]
+    q = [re.search(r'(\d+) kg: .*hold (\d+) / (\d+) N, harsh (\d+) / (\d+) N; level', l) for l in part]
     if not all(q): sys.exit(f'DIFFERENT: {KI} is written in another way for {name}')
-    f = lambda k: [float(m[k]) for m in q]
-    return dict(m=f(1), low=[min(a, b) for a, b in zip(f(4), f(5))], best=[min(a, b) for a, b in zip(f(2), f(3))], high=[max(a, b) for a, b in zip(f(2), f(3))], two=f(6), harsh=f(8))
+    return dict(m=[int(x[1]) for x in q], low=[min(float(x[4]), float(x[5])) for x in q], best=[min(float(x[2]), float(x[3])) for x in q], high=[max(float(x[2]), float(x[3])) for x in q])
 HELP = dict(
     rover=dict(m=list(SY.ROV), base=[SY.BASE[m] for m in SY.ROV], wheel=[SY.WH[m] for m in SY.ROV]),
     turning=list(SY.R('turning', 5)), locked=dict(m=sorted(SY.D), r=[list(SY.D[m]) for m in sorted(SY.D)]),
     firmRoll=list(wet['Firm wet grass, wheels roll, 20 deg uphill']), firmLocked=list(wet['Firm wet grass, wheels DEAD, 20 deg uphill']),
-    uphill=dict(deg=max(SY.SL), f=list(SY.SL[max(SY.SL)])),
-    scoop=list(top), thrown=[0, ro(sum(two) / 2), ro(sum(two) / 2 * top[2] / top[1])], thrownTwo=two,
-    light=dict(mass=ro(light / 1000 + one(r'battery (0\.\d+)', 'next_version/system_sum/compare.txt', 'what the battery weighs')), line=one(r'Tipping,\*\* line (\d+) cm high', LLR, 'how high the line leaves'), winch=one(r'its gears allow about (\d+) N', LLR, 'what the winch motor may pull'),
-               deck=nums(row(read(LLR), 'Deck must be', LLR)[0])[0], way=[nums(row(read(LLR), 'Way for the rover', LLR)[k])[0] for k in (1, 0)], wayNeeded=one(r'Needed: about (0\.\d+)', LLR, 'how much way is needed')),
-    set=dict(mass=one(r'set of (0\.\d+) kg \(GUESSED\)', SM, 'what the set weighs'), winch=one(r'31 and \*\*(\d+) N\*\*', SM, 'what the small winch pulls')),
+    uphill=dict(deg=15, f=LI.lim.__defaults__[-1]), reserve=LI.lim.__defaults__[1],
+scoop=big, thrown=list(LS[1]),
+    # line and winch: limits.py. Mass, deck and way: the 3.0 m launcher, which limits.py does not have yet. way = after a short throw and slow digging, and when all goes well
+    light=dict(mass=nums(row(read(FAR), 'Extra mass on the rover', FAR)[0])[0], line=LS[2], winch=LS[3], deck=nums(row(read(LLR), 'Deck must be', LLR)[0])[0], way=[far3('Way left: short throw'), far3('Way left: expected throw')], wayNeeded=one(r'Needed: (0\.\d+) to 0\.6 m', FAR, 'how much way is needed')),
+    set=dict(mass=LI.before.__defaults__[0], winch=LI.before.__defaults__[1]), pass_=one(r'\*\*(\d+) N, the pass mark of the hand test\*\*', SM, 'what the screw has to hold'),
     wiper=dict(mass=one(r'set about (\d\.\d) kg, (\d+) N\)', SM, 'what the set with the wiper motor weighs'), winch=one(r'set about (\d\.\d) kg, (\d+) N\)', SM, 'what the wiper winch pulls', 2)),
-    screw=dict(loam=screw('settled loam'), bed=screw('dug bed'), damp=screw('damp sand')), lawnTurn=one(r'needs (0\.\d+) N m, twice', SM, 'what a lawn needs to turn the screw'),
-    lift=one(r'one person for every (\d+) kg', '../site/src/pages/why.html', 'how much one person lifts'), today=dict(mass=one(r'launcher_ready_kg = (\d\.\d)', '../site/src/facts.txt', 'the weight of the launcher'), line=one(r'line leaves the launcher about (\d+) cm above', 'report/GrappStar_Report.md', 'how high the line leaves today')),
+    screw=dict(loam=screw('settled garden soil'), bed=screw('dug bed'), damp=older_screw('damp sand')), lawnTurn=one(r'needs (0\.\d+) N m, twice', SM, 'what a lawn needs to turn the screw'),
+    lift=one(r'one person for every (\d+) kg', '../site/src/pages/why.html', 'how much one person lifts'), slip=[round(x / 5 / 9.81, 2) for x in (slip5[1], slip5[0], slip5[2])], drive=one(r'pushed itself with (\d+) to 27 % of its weight', WW, 'what the wheels can give') / 100, cases=dict(all=sum(stuck25.values()), early=helps('Notice slipping early'), scoop=helps('Scoop'), second=helps('Second robot')), stuck=stuck25,
+    today=dict(mass=one(r'launcher_ready_kg = (\d\.\d)', '../site/src/facts.txt', 'the weight of the launcher'), line=one(r'line leaves (\d+) cm above the ground', 'report/GrappStar_Report.md', 'how high the line leaves today')),
     second=[round(49 * x) for x in (.1, .2, .35)] if '= [5, 10, 17] N' in read('next_version/system_sum/compare.txt') else sys.exit('DIFFERENT: compare.txt has another second rover'))
+HELP['pass'] = HELP.pop('pass_')
 line_ = 'export const HELP = ' + json.dumps(HELP, separators=(',', ':')).replace('"', "'") + ';'
 line_ = re.sub(r"'(\w+)':", r'\1:', line_)
 JSF = SITE + '/js/physics.js'
@@ -145,57 +145,77 @@ if '--write' in sys.argv:
     print('js/physics.js: the numbers for the robot question written. Now run build.py')
 elif src[a_:b_] != line_:
     sys.exit('DIFFERENT: the reports have other numbers than js/physics.js. Run  python3 site/src/check_physics.py --write  then site/src/build.py, and read the pages again')
-JS = """import { rescue, advise, HELP } from %s;
+JS = """import { limitOf, advise, HELP } from %s;
 const d = JSON.parse(process.argv[1]);
-const sys = d.sys.map(([extra, line, winch, slope, locked, mass]) => { const r = rescue({ mass, extra, slope, locked, ground: 'sand', hold: HELP.scoop, line, winch }); return [r.verdict, Math.round(r.need[1]), r.chance]; });
-const table = [0, 15].map(slope => [2, 3, 5, 10].map(mass => { const a = advise({ mass, slope, locked: false, stuck: true, ground: 'sand' }); return a.verdict; }));
-const set = {}; for (const ground of ['loam', 'bed', 'damp', 'sand']) set[ground] = [0, 15].map(slope => [2, 3, 5].map(mass => advise({ mass, slope, locked: false, stuck: false, ground }).verdict));
-const cases = d.cases.map(o => { const a = advise(o); return { way: a.way, verdict: a.verdict, need: a.need, hold: a.hold, free: a.free && a.free.way, why: a.why, turns: a.turns }; });
-console.log(JSON.stringify({ sys, table, set, cases }));""" % json.dumps('file://' + JSF)
-SYS = json.load(open(DOCS + '/next_version/system_sum/compare.json'))
-MACH = {'today: launcher 6.0 + battery, scoop': (6.4, 55, 40), 'light launcher 0.51 + battery 0.08, scoop': (.59, 12, 43)}
-sysrows = [r for r in SYS if r[0] in MACH]
-CASES = [('3 kg stuck in dry sand, level', dict(mass=3, slope=0, locked=False, stuck=True, ground='sand'), 'throw', 'yes'), ('the same 15 degrees uphill', dict(mass=3, slope=15, locked=False, stuck=True, ground='sand'), 'throw', 'open'),
-         ('5 kg with locked wheels', dict(mass=5, slope=0, locked=True, stuck=True, ground='sand'), 'none', 'no'), ('17 kg', dict(mass=17, slope=0, locked=False, stuck=True, ground='sand'), 'none', 'no'),
-         ('2 kg, not stuck yet, firm soil behind', dict(mass=2, slope=0, locked=False, stuck=False, ground='loam'), 'screw', 'open'), ('3 kg on a lawn', dict(mass=3, slope=0, locked=False, stuck=True, ground='lawn'), 'none', 'no'),
-         ('3 kg, not stuck yet, lawn behind', dict(mass=3, slope=0, locked=False, stuck=False, ground='lawn'), 'none', 'no'), ('3 kg stuck in settled soil', dict(mass=3, slope=0, locked=False, stuck=True, ground='loam'), 'today', 'open')]
-R6 = json.loads(subprocess.run(['node', '--input-type=module', '-e', JS, json.dumps(dict(sys=[(MACH[r[0]][0] + SY.ANCH['scoop'][1], *MACH[r[0]][1:], r[1], r[2] == 'dead', r[3]) for r in sysrows], cases=[c[1] for c in CASES]))], capture_output=True, text=True, check=True).stdout)
+const lim = d.lim.map(([mass, slope, extra, hold, line, winch]) => { const r = limitOf({ mass, slope, extra, hold, line, winch }); return [r.share, r.by]; });
+const set = d.set.map(([mass, hold, up]) => limitOf({ mass, slope: up ? 15 : 0, extra: HELP.set.mass, winch: HELP.set.winch, hold, up: -up }).share);
+const cases = d.cases.map(o => { const a = advise(o); return { way: a.way, verdict: a.verdict, limit: a.limit, need: a.need, hold: a.hold, by: a.by, free: a.free && a.free.way, turns: a.turns }; });
+console.log(JSON.stringify({ lim, set, cases }));""" % json.dumps('file://' + JSF)
+LJ = json.load(open(DOCS + '/next_version/system_sum/limits.json'))
+Q = lambda mass, slope=0, locked=False, stuck=True, ground='sand', share=None: dict(mass=mass, slope=slope, locked=locked, stuck=stuck, ground=ground, share=share)
+CASES = [('3 kg stuck in dry sand, level', Q(3), 'throw', 'yes'), ('the same 15 degrees uphill', Q(3, 15), 'none', 'no'), ('5 kg with locked wheels', Q(5, locked=True), 'none', 'no'), ('17 kg', Q(17), 'none', 'no'),
+         ('2 kg, not stuck yet, settled soil behind', Q(2, stuck=False, ground='loam'), 'none', 'no'), ('3 kg, the same', Q(3, stuck=False, ground='loam'), 'none', 'no'), ('3 kg, not stuck yet, a dug bed behind', Q(3, stuck=False, ground='bed'), 'screw', 'open'), ('3 kg on a lawn', Q(3, ground='lawn'), 'none', 'no'), ('3 kg, not stuck yet, lawn behind', Q(3, stuck=False, ground='lawn'), 'none', 'no'),
+         ('3 kg stuck in settled soil', Q(3, ground='loam'), 'today', 'open'), ('3 kg, measured 0.5', Q(3, share=.5), 'throw', 'yes'), ('3 kg, measured 0.6', Q(3, share=.6), 'throw', 'open'), ('3 kg, measured 0.9', Q(3, share=.9), 'none', 'no')]
+sets = [(m, h, up, LJ['before'][f'{h} {w}'][k]) for h in (7, 15, 25, 52) for w, up in (('level', 0), ('stuck driving up', 1)) for k, m in enumerate((2, 3, 5))]
+R6 = json.loads(subprocess.run(['node', '--input-type=module', '-e', JS, json.dumps(dict(lim=[(m, sl, SETS[n][0], SETS[n][1][1], *SETS[n][2:4]) for n, sl, m, *_ in LJ['limits']], set=[s[:3] for s in sets], cases=[c[1] for c in CASES]))], capture_output=True, text=True, check=True).stdout)
 bad6 = []
-for r, q in zip(sysrows, R6['sys'], strict=True):                          # the sum of the page against the sum of the report, with the report's own inputs
-    v = dict(NO='no', open='open', green='yes')[r[4]]
-    if q[0] != v or abs(q[1] - r[5]) > 1 or abs(q[2] - r[7]) > .02: bad6.append(f'{r[:4]}: page {q}, report {v, r[5], r[7]}')
-for k, head in dict(loam='Screw 11.5 x 100 mm of the kit, settled garden soil', bed='Same screw, dug bed', damp='Same screw, damp sand', sand='Scoop, dry sand,').items():
-    cells6 = row(read(SM)[read(SM).index('Same table, set of 0.45 kg'):], head, SM)[1:3]
-    for c, got in zip(cells6, R6['set'][k], strict=True):
-        yes = [2, 3, 5] if 'yes: all' in c else [int(x) for x in re.findall(r'\d+', c.split('.')[0])] if c.startswith('yes') else []
-        right = ['yes' if m in yes else 'open' for m in (2, 3, 5)]
-        if got != right: bad6.append(f'set first, {k}: page {got}, report {right}')
+for l, q in zip(LJ['limits'], R6['lim'], strict=True):                      # the sum of the page against the sum of the report
+    if abs(q[0] - l[3]) > .006 or q[1] != dict(anchor='hold').get(l[4], l[4]): bad6.append(f'{l[:3]}: page {q}, report {l[3:5]}')
+for s, q in zip(sets, R6['set'], strict=True):
+    if abs(q - s[3]) > .006: bad6.append(f'set before {s[:3]}: page {q:.2f}, report {s[3]}')
 for (name, _, way, verdict), q in zip(CASES, R6['cases'], strict=True):
     if (q['way'], q['verdict']) != (way, verdict): bad6.append(f'{name}: page says {q["way"]}, {q["verdict"]}, not {way}, {verdict}')
-print(f'my robot: {len(sysrows)} cases of the system sum, 24 of "set before" and {len(CASES)} questions, {len(bad6)} different', *bad6, sep='\n  ')
-if '-v' in sys.argv: print(json.dumps(HELP)); [print(' ', c[0], q) for c, q in zip(CASES, R6['cases'])]; print(R6['table'])
+print(f'my robot: {len(LJ["limits"])} limits of the system sum, {len(sets)} of "set before" and {len(CASES)} questions, {len(bad6)} different', *bad6, sep='\n  ')
+if '-v' in sys.argv: print(json.dumps(HELP)); [print(' ', c[0], q) for c, q in zip(CASES, R6['cases'])]
 ok = ok and not bad6
+
+# ---- 7. "How late is too late?": the sinking wheel. Its numbers come out of the program of the report, a line in js/next-page.js like HELP
+import importlib.util  # noqa: E402
+PN, CAM = 'next_version/who_gets_stuck/point_of_no_return', '../jetson_smart/WEBCAM_ALONE.md'
+spec = importlib.util.spec_from_file_location('spin', f'{DOCS}/{PN}/src/dig.py'); SP = importlib.util.module_from_spec(spec); spec.loader.exec_module(SP)
+WR, WB = SP.WHEELS['wide 100 x 50']; LOAD, NS = 5., (0, .05, .1, .15, .25, .35, .5, .75, 1, 1.5, 2, 3, 4, 5)
+DIG = dict(n=NS, r=WR * 1000, v=one(r'At (0\.\d+) m/s a 95 mm wheel', PN + '/POINT_OF_NO_RETURN.md', 'how fast the rover drives'))
+SJ = json.load(open(f'{DOCS}/{PN}/src/dig.json')); bad7 = []
+for q in ('smooth', 'ribbed'):                                             # for each number of turns: lowest, best, highest sinkage in mm
+    SP.surf(q); z0 = [SP.dig1(LOAD, WR, WB, 0, s) for s in SP.STIFF]
+    one_ = [[SP.cap(SP.dig1(LOAD, WR, WB, n, s), WR) for s in SP.STIFF] for n in NS]
+    two_ = [[SP.cap(SP.dig2(LOAD, WR, WB, n, d, z), WR) if n else z for d, z in zip(SP.LAYER[q], z0)] for n in NS]
+    nr = SP.no_return(WR, WB, LOAD); mm = lambda t: [[round(x * 1000, 1) for x in r] for r in t]
+    DIG[q] = dict(z=[mm(one_), mm(two_)], late=[[round(x, 2) for x in sorted(nr[k])] for k in (1, 2)])
+    ref = SJ[f'{q}|wide 100 x 50|5']
+    if any(abs(a - b) > 1e-6 for r in ref['rows'] for k, t in (('z1', one_), ('z2', two_)) for a, b in zip(r[k], t[NS.index(r['N'])])) or any(abs(a - b) > 1e-6 for k in '12' for a, b in zip(ref['nr'][k], nr[int(k)])): bad7.append(f'{q}: dig.json is older than dig.py')
+cam = {k: [nums(c)[0] for c in row(read(CAM), t, CAM)[:6]] for k, t in dict(fast='1 to 2 s', mid='2 to 4 s', slow='4 to 8 s').items()}
+DIG['cam'] = {k: dict(runs=int(c[0]), before=int(c[1]), two=int(c[2]), warn=c[3], stuck=round(c[5] - c[3], 1)) for k, c in cam.items()}   # seconds: warned before the stop, said STUCK after it
+dl = re.sub(r"'(\w+)':", r'\1:', 'const DIG = ' + json.dumps(DIG, separators=(',', ':')).replace('"', "'") + ';')
+NPF = SITE + '/js/next-page.js'; src = open(NPF, encoding='utf8').read(); a_, b_ = src.index('// DIG-BEGIN\n') + 13, src.index('\n// DIG-END')
+if '--write' in sys.argv: open(NPF, 'w', encoding='utf8').write(src[:a_] + dl + src[b_:]); print('js/next-page.js: the numbers for the sinking wheel written')
+elif src[a_:b_] != dl: sys.exit('DIFFERENT: the sinking wheel has other numbers than its reports. Run  python3 site/src/check_physics.py --write  then site/src/build.py, and read the page again')
+print(f'sinking wheel: {len(NS)} depths for 2 wheels and 2 sums, 3 webcam rows, {len(bad7)} different', *bad7, sep='\n  ')
+ok = ok and not bad7
 
 # ---- 5. the page "What comes next". (words on the page, report, words or pattern in the report)
 NV, LL, ONE, SET, SYS, ROVER = 'next_version/NEXT_VERSION.md', 'next_version/light_launcher/round2/ROUND2.md', 'next_version/one_scoop/ONE_SCOOP.md', 'next_version/set_before/KIT.md', 'next_version/SYSTEM_SUM.md', 'rover/ROVER_FIT.md'
+WHEEL, HOUR, WHY9 = 'next_version/wheel_test/WHEEL_TEST.md', 'next_version/set_before/machine/FIRST_HOUR.md', 'next_version/which_way/README.md'
 SHEET, CART, TIP, SUMS = 'next_version/set_before/TEST_SHEET.md', 'next_version/which_ground/SAND_DAY.md', 'next_version/one_scoop/NOSE.md', 'next_version/system_sum/compare.txt'
 NEXT = [
+    ('a quarter of the speed gives four times the time', PN + '/POINT_OF_NO_RETURN.md', 'A quarter of the speed gives four times the time'), ('stood still for good after about 3.5 turns', PN + '/POINT_OF_NO_RETURN.md', r'stopped for good after about 3\.5 turns'),
+    ('push with 0.3 times its weight', PN + '/POINT_OF_NO_RETURN.md', r'a motor that can push 0\.3 times the weight'), ('made-up digging', CAM, 'with a made-up digging in laid over it'), ('no wheel sensor', CAM, 'No wheel sensor'),
+    ('A rover of 3 kg can press with only 0.9 kg', HOUR, r'\*\*0\.9 kg\*\* \(3 kg rover\)'), ('46 minutes of printing', HOUR, '46 minutes, 21 g'), ('last three go into a hole knocked in first', HOUR, 'Tries 10 to 12: hole first'), ('2 of the first 3 hold 2.5 kg and then 8 of 10 more', WHY9, r'2 of the first 3, then 8 of 10 more'), ('in 15 of 100 places', WHY9, 'the ten as well in 15'), ('a small rover cannot knock one', WHY9, 'a small rover cannot knock a hole'),
     ('about 6 N there', 'report/GrappStar_Report.md', r'How hard in dry sand\? \| about 6 N'), ('even a rover of 2 kg would need 25 N', SUMS, r'today: launcher[^\n]*\n\s+0 deg turning 2 kg NO \(25 N'),
     ('0.8 kg at most', SYS, r'\*\*0\.8 kg at most\*\*'), ('For rovers up to 5 kg in sand', SYS, 'For rovers up to 5 kg on level sand'), ('A line at most 12 cm', SYS, r'\*\*12 cm at most\*\* above the sand'),
     ('55 cm above the ground', ROVER, '55 cm above the ground'), ('at about 27 N, one of 3 kg at 22', ROVER, r'\| 3 kg \| 14 \| 22 \|.*\n\| 5 kg \| 17 \| 27 \|'), ('holds 50 N in dry sand', SYS, r'\*\*50 N\*\* on level dry sand'),
-    ('With locked wheels every machine we have or have drawn fails', SYS, 'With dead wheels every machine we have or have drawn fails'), ('at least 80 percent', SYS, 'at least 80 %'), ('with half as much again in reserve', SYS, 'holds 1.5 times the need'),
-    ('0.3 times its weight', SYS, '0.3 times the weight'), ('0 to 0.8', SYS, r'judgement \(0 to 0\.8\)'),
-    ('a 10 cm screw', SET, '11.5 x 100 mm'), ('0.45 kg', SYS, r'0\.45 kg \(GUESSED\)'), ('about 21 N, or 31 at 12 volts', SYS, 'The winch then gives 31 instead of 21 N'),
-    ('a robot of 2 or 3 kg', SYS, 'For 2 and 3 kg'), ('only about 4 N', SYS, 'Screw in dry sand, 4 N'), ('one printed piece of 119 g, about 140 with coins', ONE, '119 g by the slicer, about 140 g with coins'),
-    ('55 N, somewhere between 30 and 90', ONE, 'best guess 55 N, range 30 to 90 N'), ('any rover in the table on level sand', SYS, r'Scoop, dry sand,\*\* 55 N \(30 to 90\), pulled tight first \| turning \| yes: all'), ('60 to 120 cm to reach its highest pull', ONE, 'between 60 and 120 cm'),
-    ('held 75 N, measured', ONE, r'Rival, measured: 75 N'), ('It needs 0.5 to 0.6 m to climb out', LL, r'Needed: about 0\.5'), ('0.5 to 0.6 m to climb out of its own hole', SYS, r'Only out of its own hole \(0\.6 m\)'), ('In 10 to 20 of 100 simulated sands', LL, 'never holds in about 10 to 20 of 100 simulated sands'),
+    ('With locked wheels every machine we have or have drawn fails', SYS, 'With dead wheels every machine we have or have drawn fails'), ('with half as much again in reserve', SYS, 'the anchor holds 1.5 times the need'),
+    ('For slowly turning wheels we guess 0.3', SYS, 'for wheels that turn slowly: 0.3 times the weight'), ('anything from 0 to 0.8', SYS, r'judgement \(0 to 0\.8\)'), ('It holds about 30 N, and anything from 0 to 55 is possible', SYS, r'about 30 N\. The whole range is 0 to 55'),
+    ('a 10 cm screw', SET, '11.5 x 100 mm'), ('0.45 kg', SYS, r'0\.45 kg \(GUESSED\)'), ('only about 4 N', SYS, 'Screw in dry sand, 4 N'), ('one printed piece of 119 g, about 140 with coins', ONE, '119 g by the slicer, about 140 g with coins'),
+    ('55 N, somewhere between 30 and 90', ONE, 'best guess 55 N, range 30 to 90 N'), ('0.87, 0.62 and 0.39 of the weight', SYS, r'now the winch is the limit \| 0\.87 / 0\.62 / 0\.39'), ('60 to 120 cm to reach its highest pull', ONE, 'between 60 and 120 cm'),
+    ('held 75 N, measured', ONE, r'Rival, measured: 75 N'), ('It needs 0.5 to 0.6 m to climb out', LL, r'0\.5 to 0\.6 m are needed'), ('0.5 to 0.6 m to climb out of its own hole', SYS, r'Only out of its own hole \(0\.6 m\)'), 
     ('A second team found mistakes in this drawing', LL, r'An attack by another team.* found real faults'), ('The hooks are mended on paper', LL, 'Hooks did not snap in, they stopped the sled'), ('the way the line is laid is changed on paper', LL, r'straight over the peak of the scoop'),
-    ('A cart of 5 kg', CART, 'stuck 5 kg cart'), ('Five times with the wheels tied', CART, 'Five rounds'), ('5.7 kg tied', CART, r'\*\*5\.7 \(4 to 11\.5\)\*\*'), ('2.5 kg free', CART, r'\*\*2\.5 \(1 to 5\)\*\*'), ('more than 0.8 times the weight', SYS, 'more than 0.8 times the weight, stop both ways for sand'),
-    ('1.5 kg of push', SHEET, 'press with 1.5 kg'), ('by hand, take 30 minutes', SHEET, 'Part 1, by hand, 30 minutes'), ('1.2 hours of printing', SHEET, r'1_by_hand_PLA\.3mf` \(1\.2 hours'), ('8 of 10 hold 2.5 kg', SHEET, '8 of 10 hold 2.5 kg'), ('half of them hold under 1 kg', SHEET, 'half of them hold under 1 kg'),
-    ('about 65 percent sure', SYS, '65 % sure'), ('Dragged 120 cm', CART, 'Pull 120 cm'), ('holds 50 N in 8 of 10 pulls', SYS, 'holds 50 N in 8 of 10 pulls'), ('under 4.3 kg', ONE, 'under 4.3 kg in dry sand'), ('a set of about 2 kg', SYS, r'goal is 2 kg and 150 N'),
+    ('a small cart of 185 g', WHEEL, r'\*\*185 g\*\*'), ('eight times with blocked wheels', WHEEL, 'eight rounds, each with one blocked and one turning pull'), ('5.0 kg blocked', WHEEL, r'= 5\.0 kg'), ('2.8 kg free', WHEEL, r'= 2\.8 kg'),
+    ('more than 0.8 times the weight', SYS, 'more than 0.8 times the weight, stop both ways for sand'),
+    ('Dragged 120 cm', CART, 'Pull 120 cm'), ('holds 2.5 kg in 8 of 10 pulls after 66 cm', FAR, 'the scoop holds 2.5 kg in 8 of 10 pulls after 66 cm'), ('under 0.35 of the weight', FAR, 'Wheel share under 0.35 in the test'), ('not the next machine to build', FAR, 'no thrown scoop as the next machine'), ('under 4.3 kg', ONE, 'under 4.3 kg in dry sand'), ('a set of about 2 kg', SYS, r'goal is 2 kg and 150 N'),
     ('a 25 cm screw and a plough of 500 g', NV, 'Print a 25 cm screw')]
 page = re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', open(SITE + '/next.html', encoding='utf8').read().replace('&nbsp;', ' ')))
-page = page[page.index("Today's launcher is a test machine"):page.index('Three years, if the soil agrees')]
+page = page[page.index('How late is too late?'):page.index('Three years, if the soil agrees')]
 wrong = []
 for words, file, there in NEXT:
     if words not in page: wrong.append('not on the page: ' + words)
@@ -206,24 +226,81 @@ if f'{need[0]} to {need[1]} N' not in page: wrong.append(f'big robot: {need}')
 def cell(head, n=0): return nums(row(read(LL), head, LL)[n])
 hand, motor, (far, near, wide), deck = cell('On the rover, by hand')[-1], cell('Motor (maker), driver')[0], cell('Lands, line on')[:3], cell('Deck must be')[0]
 battery = float(re.search(r'battery (0\.\d+)', read(SUMS))[1])
-way, short = cell('Way for the rover')[0], cell('Way for the rover', 1)[0]
-dig, stop = (cell(h)[-1] for h in ('Scoop digs in', 'Stop 80 cm before it'))
-for words in (f'{hand / 1000:.2f} kg as drawn', f'about {far:g} m far, somewhere between {near:g} and {wide:g}', f'The deck must be {deck:g} cm long', f'about {(hand + motor) / 1000 + battery:.2f} kg, just over the goal',
-              f'needs about {100 * dig:.0f} cm to dig in', f'must stop {100 * stop:.0f} cm before it', f'leaves the rover {way:g} m if all goes well, and {short:g} m after a short throw'):
+short, way = HELP['light']['way']
+dig, slow, stop = one(r'expected throw, digging (\d+) cm', FAR, 'how the scoop digs in'), one(r'short throw, digging (\d+) cm', FAR, 'how slowly the scoop may dig in'), 100 * one(r'minus (0\.\d+) m rest', FAR, 'where the winch must stop')
+if abs(hand / 1000 + motor / 1000 + battery - HELP['light']['mass']) > .006: wrong.append(f"light launcher: {hand} + {motor} g + battery is not {HELP['light']['mass']} kg")
+for w in (f'{way:g} m if all goes as expected, {short:g} m after a short throw and slow digging',):
+    if w not in read(LL): wrong.append(f'{LL} and {FAR} do not agree on the way: {w}')
+for words in (f'{hand / 1000:.2f} kg as drawn', f'about {far:.1f} m far, somewhere between {near:g} and {wide:g}', f'The deck must be {deck:g} cm long', f'about {(hand + motor) / 1000 + battery:.2f} kg, over the goal',
+              f'needs {dig:.0f} to {slow:.0f} cm to dig in', f'must stop {stop:.0f} cm before it', f'leaves the rover {way:g} m if all goes well, and {short:g} m after a short throw and slow digging'):
     if words not in page: wrong.append(f'the light launcher changed in {LL}. The page should now say: "{words}"')
-deep, _, holds = row(read(SHEET), 'Settled soil,** motor, short point'.replace('*', ''), SHEET)[:3]
-for words in (deep.replace(' of 10', ' times out of 10'), holds):
-    if words not in page: wrong.append(f'the screw changed in {SHEET}. The page should now say: "{words}"')
-# the table: read out of the system sum. Our own dart: need against the hold of its drills in dry sand, highest guess
-cells = [re.findall(r'<td class="\w">(\w+)</td>', r) for r in re.findall(r'<tr>(.*?)</tr>', open(SITE + '/next.html', encoding='utf8').read()[open(SITE + '/next.html', encoding='utf8').read().index('class="fit"'):], re.S)[1:5]]
-def verdicts(machine, line):
-    if machine not in read(SUMS): sys.exit(f'DIFFERENT: {SUMS} has no machine "{machine}" any more, the table of the page cannot be compared')
-    return [dict(NO='no', open='open', green='yes')[w] for w in re.findall(r'\d+ kg (NO|open|green)', next(l for l in read(SUMS)[read(SUMS).index(machine):].splitlines() if line in l))]
-now_need = [int(n) for n in re.findall(r'\d+ kg \w+ \((\d+) N', next(l for l in read(SUMS)[read(SUMS).index('today:'):].splitlines() if '0 deg turning' in l))]
-drills = max(nums(re.search(r'How hard in dry sand\? \| about 6 N, (3 to 14) N', read('report/GrappStar_Report.md'))[1]))
-for got, right in zip(cells, (['no' if n > drills else 'open' for n in now_need], verdicts('today:', ' 0 deg turning'), *R6['table']), strict=True):
+# the small screw: one line of the test sheet for each push, short / long point; and which way wins, out of the newest column of the decision
+R9 = [[nums(p) for p in c.replace('3+', '3').split(' / ')] for c in row(read(SHEET), '0.9 kg, by hand', SHEET)[:4]]
+W9 = [nums(row(read(WHY9), n, WHY9)[k])[0] for k in (0, 2) for n in ('Screw, set before', 'Scoop, thrown after', 'Scoop, laid out', 'No machine')]
+for words in (f'stops after about {R9[1][0][0]:g} cm and holds about {R9[2][0][0]:g} kg there, somewhere between {R9[2][0][1]:g} and {R9[2][0][2]:g}', f'With a longer point it is {R9[1][1][0]:g} cm and {R9[2][1][0]:g} kg',
+              f'In {W9[7]:.0f} of them the answer was that no machine is worth building, in {W9[5] + W9[6]:.0f} a scoop, and in {W9[4]:.0f} the screw', f'On 23 December the screw was still in front, with {W9[0]:.0f}'):
+    if words not in page: wrong.append(f'the screw or the decision changed in {SHEET} or {WHY9}. The page should now say: "{words}"')
+# who really gets stuck: the bars and the words
+whole = re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', open(SITE + '/next.html', encoding='utf8').read().replace('&nbsp;', ' ')))
+rows25 = {k: int(n) for n, k in re.findall(r'<li style="--n:(\d+)" data-k="(\w+)">', open(SITE + '/next.html', encoding='utf8').read())}
+if rows25 != stuck25: wrong.append(f'who gets stuck: page {rows25}, report {stuck25}')
+e, m_ = HELP['cases']['early']
+for words, there in ((f"We read {HELP['cases']['all']} public reports", r'Who has the problem\? 25 robots that got stuck'), ('None of them fits our anchor', r'None of the 25 fits our anchor'), ('40, 104 and 470 kg', r'weigh 40 kg, 104 kg and 470 kg'),
+                     ('5 machines were never recovered', r'5 of the 25 machines were lost for good'), ('Nobody in these reports asks for an anchor that is thrown', 'Nobody in these pages asks for an anchor that is thrown'), (f'would probably have helped in {e} of the 25 cases, and perhaps in {m_} more', None)):
+    if words not in whole: wrong.append('not on the page: ' + words)
+    if there and not re.search(there, read(CA)): wrong.append(f'not in {CA}: {there}')
+if HELP['cases']['scoop'] != [0, 0] or 'A scoop like ours in none.' not in whole: wrong.append(f"the scoop would have helped in {HELP['cases']['scoop']} cases")
+# the table: every box out of the system sum, and its colour
+html = open(SITE + '/next.html', encoding='utf8').read()
+cells = [re.findall(r'<td class="(\w)">([\w.]+)</td>', r) for r in re.findall(r'<tr>(.*?)</tr>', html[html.index('class="fit"'):], re.S)[1:4]]
+def boxes(start, slope):
+    out = [(q[3]) for q in LJ['limits'] if q[0].startswith(start) and q[1] == slope]
+    return paint(out)
+def paint(out): return [('n', 'no') if v < 0 else ('y' if v >= HELP['turning'][1] else 'o', f'{v:.2f}') for v in out]
+light = lambda slope: paint([round(LI.lim(m, HELP['light']['mass'], HELP['thrown'][1], HELP['light']['line'], HELP['light']['winch'], slope)[0], 2) for m in SY.ROV])   # the 3.0 m launcher: the report's own sum with its new mass
+for got, right in zip(cells, (boxes('today', 0), light(0), light(15)), strict=True):
     if got != right: wrong.append(f'table: page {got}, report {right}')
-print(f'What comes next: {len(NEXT)} sentences, 16 cells of the table and 10 other numbers compared with the reports, {len(wrong)} different', *wrong, sep='\n  ')
+print(f'What comes next: {len(NEXT)} sentences, 12 cells of the table and 10 other numbers compared with the reports, {len(wrong)} different', *wrong, sep='\n  ')
 ok = ok and not wrong
+# ---- 8. the open data page: every line and every figure against the project's own lists; the page's own reader against Python's
+import html as H_, tables as TB  # noqa: E402
+bad8, pg, DP = [], open(SITE + '/data.html', encoding='utf8').read(), 'file://' + SITE + '/js/csv.js'
+raw = {n: H_.unescape(re.search(rf'id="raw-{n}"[^>]*>\n(.*?)</textarea>', pg, re.S)[1]) for n in TB.SOURCES}
+seen = json.loads(subprocess.run(['node', '--input-type=module', '-e', f'import {{readCSV}} from "{DP}"; let t = ""; for await (const c of process.stdin) t += c; console.log(JSON.stringify(Object.values(JSON.parse(t)).map(readCSV)))'], input=json.dumps(raw), capture_output=True, text=True, check=True).stdout)
+cs = lambda f: list(csv8.DictReader(open(DOCS + '/' + f, encoding='utf8', newline='')))
+import csv as csv8  # noqa: E402
+S1, S2, S3 = cs('next_version/who_gets_stuck/cases.csv'), cs('next_version/who_gets_stuck/what_would_help/helps.csv'), cs('report/paper/anchors_table.csv')
+for (n, text), rows, src in zip(raw.items(), seen, (S1, S3), strict=True):
+    if text != open(f'{SITE}/data/{n}.csv', encoding='utf8').read(): bad8.append(f'{n}: the text in the page is not the file')
+    if len(rows) != len(src) or any(q[k] != v for q, r in zip(rows, src) for k, v in r.items()): bad8.append(f'{n}: the file is not the list of the project, run build.py')
+for q, r in zip(seen[0], S2, strict=True):
+    if any(q['ours: ' + k] != v for k, v in r.items() if k not in ('no', 'who', 'ground_group', 'mass_group')): bad8.append(f'case {r["no"]}: our judgement differs')
+flat = lambda t: re.sub(r'\s+', ' ', H_.unescape(re.sub(r'<[^>]+>', ' ', t)))
+def body8(i):
+    m = re.search(rf'<tbody id="{i}"(.*?)</tbody>', pg, re.S)
+    if not m: bad8.append('no line ' + i); return '', ''
+    return m[1], flat(m[1])
+for r, h in zip(S1, S2):
+    t, w = body8('case-' + r['no'])
+    if any(x not in w for x in (r['who'], r['what_happened'], r['ground'], r['cost'], r['how_free'], r['place_in_source'], h['why'])) or any(H_.escape(u) not in t for u in r['link'].split(' ; ')) or f'data-ground="{r["ground_group"]}"' not in t or f'data-end="{r["freed_group"]}"' not in t: bad8.append(f'case {r["no"]} is not on the page as in the list')
+    kg = re.search(r'data-kg="([^"]*)"', t)[1]
+    if (kg == '') != ('not stated' in r['mass_kg']) or not r['mass_kg'].replace('about ', '').startswith(kg): bad8.append(f'case {r["no"]}: mass {kg}, list {r["mass_kg"]}')
+for i, r in enumerate(S3):
+    t, w = body8(f'anchor-{i + 1}')
+    d = dict(re.findall(r'data-([a-z]+)="([^"]*)"', t))
+    if any(x not in w for x in (r['name'], r['soil'], r['mass_as_printed'], r['note'].rstrip('.'))) or float(d['kg']) != float(r['own_mass_kg']) or float(d['force']) != float(r['force_N']) or d['state'] != r['state'] or (r['state'] == 'measured' and H_.escape(r['link']) not in t): bad8.append(f'{r["name"]} is not on the page as in the list')
+n8 = [len(S1), sum(r['state'] == 'measured' for r in S3), sum(r['freed_group'].startswith('never') for r in S1), sum('not stated' in r['mass_kg'] for r in S1)]
+for w in (f'{n8[0]} public reports of robots that got stuck, and {n8[1]} anchors that somebody', f'{n8[2]} of the {n8[0]} were never recovered', f'{n8[3]} reports give no mass', 'A tent stake of 14 g held 243 N in loam, a thrown plough of 250 g held 75 N'):
+    if w not in flat(pg) + pg: bad8.append('not on the data page: ' + w)
+g8 = {k: sum(r['ground_group'].startswith(k) for r in S1) for k in ('loose', 'hard', 'mud')}
+if f'We read {n8[0]} public reports of stuck robots. Only {g8["loose"]} of them were in loose soil. {g8["hard"]} were caught on hard things like rails, pipes and rubble, and {g8["mud"]} were in mud' not in flat(open(SITE + '/why.html', encoding='utf8').read()): bad8.append('why.html counts the stuck robots in another way')
+if len(re.findall('<tbody ', pg)) != len(S1) + len(S3): bad8.append('the page has another number of lines')
+# the three answers of "Try it" for a browser without JavaScript
+plain = json.loads(subprocess.run(['node', '--input-type=module', '-e', f'import {{advise}} from "file://{JSF}"; const q = {{mass: 3, slope: 0, locked: false, ground: "sand"}}; console.log(JSON.stringify([true, false].map(stuck => advise({{...q, stuck}})).map(a => [a.way, a.verdict, a.limit.toFixed(2)])))'], capture_output=True, text=True, check=True).stdout)
+t8 = open(SITE + '/try.html', encoding='utf8').read(); t8 = flat(t8[t8.index('id="plain"'):t8.index('More numbers are on')])
+for (way, verdict, limit), want, words in zip(plain, ('throw', 'lay'), ('throw a scoop with the light launcher', 'lay out a scoop by hand before you drive in'), strict=True):
+    if (way, verdict) != (want, 'yes') or f'{words}. It works while the pull stays under {limit} of the weight' not in t8: bad8.append(f'Try it without JavaScript: the page calculates {way}, {verdict}, {limit}')
+print(f'open data: {len(S1)} robots, {len(S3)} anchors, both files and 2 plain answers, {len(bad8)} different', *bad8, sep='\n  ')
+ok = ok and not bad8
 print('all agree' if ok else 'DIFFERENT')
 sys.exit(not ok)

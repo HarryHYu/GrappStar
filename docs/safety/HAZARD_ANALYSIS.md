@@ -1,6 +1,6 @@
 # Hazard analysis: launcher, rope and dart, from the printer to the shelf
 
-For an engineer, a parent, a teacher or an ethics board. State of 23 December 2026: launcher D65, base program 3.0.8, dart v37. **Every number is calculated or simulated. Nothing of this version has been fired, pulled or tested on soil.** The one page papers for the day itself are `RISK_ASSESSMENT`, `TEST_DAY_CARD_HAND`, `TEST_DAY_CARD_MOTOR`, `EMERGENCY_CARD` and `BATTERY_CARD`. For the small tests without springs: `SMALL_TESTS_CARD` and part 3b.
+For an engineer, a parent, a teacher or an ethics board. State of 24 December 2026: launcher D65, base program 3.0.8, dart v37. **Every number is calculated or simulated. Nothing of this version has been fired, pulled or tested on soil.** The one page papers for the day itself are `RISK_ASSESSMENT`, `TEST_DAY_CARD_HAND`, `TEST_DAY_CARD_MOTOR`, `EMERGENCY_CARD` and `BATTERY_CARD`. For the small tests without springs: `SMALL_TESTS_CARD` and part 3b.
 
 ## 1. What must be done before the first spring goes on
 
@@ -12,7 +12,7 @@ Points 1 to 4 and 7 stand in the building sheets since 23 December. Doing them i
 4. **MUST. The free zone.** The free zone is 20 m long and 10 m wide, on every ground. 15 m is enough only if a solid end closes it over the whole width: a brick wall, an earth bank or a closed wooden fence, at least 2 m high, with no window and nobody behind it. See part 5. (Until 24 December 2026 it said 15 m on grass. An older building sheet said 4 m of width.)
 5. **MUST. The emergency card is filled in and printed.** Before this file no paper for the test day had an emergency number, first aid, a fire plan, or a rule for "it did not fly".
 6. **MUST. Program base-3.0.8 or newer on the launcher's computer board**, and two rules for people: after any shot that the program did not report, STOP, plug out, go and look from behind before any new command; and nobody works alone at a drawn launcher. In base-3.0.4 one flickering or dead contact at the front could lead to an unwanted or an empty shot, and a second reviewer found more such ways in base-3.0.6 (part 4).
-7. **SHOULD. A time limit and shade.** Nothing said how long it may stay drawn. PLA gets soft from about 60 C, a dark part in summer sun comes near that. Limit: 10 minutes, in the shade.
+7. **SHOULD. A time limit and shade.** Nothing said how long it may stay drawn. PLA gets soft from about 55 to 60 C, a dark part in summer sun comes near that. Limit: 10 minutes, in the shade.
 8. **DONE in the program (base-3.0.5, 23 December), still to be tested on the board: motor driver off when nothing runs.** Both enable wires go low 0.5 s after each stop and high again only for a run (BENCH_TEST step 10c). So one stuck input alone can no longer fire it; a driver that is broken inside still can, that is why the string stays a MUST. Still to do: measure the ohms from RPWM to GND and from LPWM to GND at the driver: open means fit 10 k there as well.
 
 ## 2. How much energy, and what it does to an eye
@@ -47,7 +47,7 @@ L = how likely, B = how bad, both 1 to 5, scale as in `RISK_ASSESSMENT`. "Now" i
 | Battery in | short: wire burns, over 100 A | 3 x 3 = 9 | fuses 20 A and 10 A, beep check, order of plugs | rings and watch off, tape on loose ends (SHOULD) | 2 x 2 = 4 |
 | Draw by hand | brake slips or a tooth goes: sled and dart fly while a hand is at the crank | 3 x 4 = 12 | first line and red bar, front clear, crank only pushed down | 10 minute brake test; board; one spring first (MUST) | 1 x 4 = 4 |
 | Draw by hand | spring breaks beside the person at the crank | 3 x 3 = 9 | line loop in each spring, glasses | board or box side between them (MUST) | 2 x 3 = 6 |
-| Draw by motor | lets go during the draw: wrong spring number or wrong current value set | 2 x 4 = 8 | front clear before `cock`; 25 small steps, limits, watchdog | say "it may go off by itself" on the card. Set and read back the spring number each session (MUST) | 1 x 4 = 4 |
+| Draw by motor | lets go during the draw: wrong spring number or wrong current value set | 2 x 4 = 8 | front clear before `cock`; 24 small steps, limits, watchdog | say "it may go off by itself" on the card. Set and read back the spring number each session (MUST) | 1 x 4 = 4 |
 | Brake test finds a bad brake | the sled has crept onto the red bar and only the bar holds the springs. Calculated: 18, 37 or 55 N of pull on the bar are enough (1, 2, 3 springs), then it flies with a hand beside it | 3 x 4 = 12 | nothing until 24 December: the sheet said "shoot the dummy", so the bar came out first | "never pull the bar out first": push the crank until the yoke comes off the bar, keep pushing, then the bar out (BOOK_3, hand card) (MUST) | 1 x 4 = 4 |
 | No shot, the sled hangs on the line | the winch collar is jammed (dry or sandy grease), the drum does not let go of the line. The screen can say `READY`. The next hand at the filament or the crank releases it | 3 x 4 = 12 | drum check with a jog of 800 ms before the first draw and after every pull | no button any more. One adult, finger on the line from behind. Hard: red bar out first (the yoke leans on it: never pull it, never cut, ask for help), then cut the line from behind, it shoots at that moment (motor sheet, emergency card box 4 B). The program must refuse `cock` after a shot it has not seen (open) (MUST) | 1 x 4 = 4 |
 | Emergency shot by hand crank, motor side on | the drum is still coupled in 53 to 74 of 100 stops, the line then throws gears and crank round: fingers of the adult | 3 x 3 = 9 | nothing until 24 December | small gear a quarter turn first, never past its stop, then never bring the handle up again (motor sheet, steps 6 to 9) (MUST) | 1 x 3 = 3 |
@@ -87,7 +87,7 @@ Added on 24 December 2026. None of these tests was in this file before. They nee
 | Sand, the place | glass, needles, somebody falls into a hole | 2 x 2 = 4 | rake first, fill every hole, ask the owner | gloves. Beach: ask the council, keep away from the water | 1 x 2 = 2 |
 | Garden and sand, sun and heat | sunburn, heatstroke. Garden plan: about 3 hours of pulling, sand 1 to 3 hours | 3 x 3 = 9 | sand sheet: hat, water, shade. Garden sheet: nothing | before 10 or after 4, a drink every half hour, stop when dizzy, confused: 000 (MUST) | 1 x 3 = 3 |
 | Kitchen table (`table_test`) | salt in the eyes, sharp small edges | 2 x 1 = 2 | both are in the sheet | nothing | 2 x 1 = 2 |
-| Hand winch on a cart | crank turns back, finger between line and drum, tight line, cart tips | not rated | its sheet is being written | nobody does it before the sheet is there and this row has numbers (MUST) | |
+| Hand winch on a cart (`winch_rescue`) | no ratchet: the crank comes back at 3 to 10 m/s when a hand lets go, 0.1 to 1 J, a hard knock on the knuckles. The 3 kg cart tips at 6 kg | 3 x 2 = 6 | "never let go", glove, face away from the line, 7 kg | stop at 5 kg. The pencil is only for parking, up to 3 kg, never to catch a running crank. Glasses, a second person reads the scale (MUST) | 2 x 2 = 4 |
 
 ## 4. Can one single fault fire it?
 
@@ -128,7 +128,7 @@ A simple sum: ballistics without air drag and without the rope (the case that go
 | 2 | 4.4 m, 4.9 m | 7.0 m | 10.0 m | 14.2 m | 3.3 m |
 | 3 | 5.9 m, 6.7 m | 9.9 m | 14.1 m | 20.3 m | 4.6 m |
 
-With the weaker springs of the maker's list three springs should land at 4.8 m (rope on) or 5.5 m (no rope), and 999 of 1000 stop within 11.3 m on grass and 16.2 m on a hard floor. The zone is not made smaller for that.
+With the weaker springs of the maker's list one spring should land at 1.6 m (rope on) or 1.8 m (no rope), as test sheet T4 says. Three springs should land at 4.8 m (rope on) or 5.5 m (no rope), and 999 of 1000 stop within 11.3 m on grass and 16.2 m on a hard floor. The zone is not made smaller for that.
 
 **The free zone is 20 m long and 10 m wide, on every ground. 15 m is enough only if a solid end closes it over the whole width: a brick wall, an earth bank or a closed wooden fence, at least 2 m high, with no window and nobody behind it.** On grass 15 m would cover 999 of 1000 throws of this sum, but not our own worst case below, and the spreads are guesses. The sides need 5 m each. With 4 m of width, 4 of 100 throws with 3 springs end outside on grass and 11 of 100 on a hard floor. With the rope tied to the drum it cannot go beyond its 9 m. Worst case by hand (25 % more speed, 47 degrees): lands at 10.9 m, stops at about 16 m.
 

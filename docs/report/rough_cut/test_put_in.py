@@ -69,7 +69,7 @@ def test_the_right_seconds(tmp_path):
 
 
 def test_names(): 
-    for n, w in {"A.mov": ("A", None, 0), "K_take2.mp4": ("K", 2, 0), "k 3.MOV": ("K", 3, 0), "shot D take 1.mov": ("D", 1, 0), "B (2).mov": ("B", 2, 0), "C-t4_turn180.mov": ("C", 4, 180), "IMG_1234.MOV": None, "best.mov": None, "R.mov": None, "P_take2.mov": ("P", 2, 0), "A_take123.mov": None}.items(): assert p.name_of(n) == w, n
+    for n, w in {"A.mov": ("A", None, 0), "K_take2.mp4": ("K", 2, 0), "k 3.MOV": ("K", 3, 0), "shot D take 1.mov": ("D", 1, 0), "B (2).mov": ("B", 2, 0), "C-t4_turn180.mov": ("C", 4, 180), "IMG_1234.MOV": None, "best.mov": None, "S.mov": None, "P_take2.mov": ("P", 2, 0), "A_take123.mov": None}.items(): assert p.name_of(n) == w, n
 
 
 TEXT = "My shots, 2 of 14 done\n\nDONE\nShot D, Drill turned: done, take 1. Note: from 5\nShot E, The same: done, take 3\nShot A, The plastic dart: 2 takes, none good yet\n"
@@ -80,23 +80,24 @@ def test_takes(tmp_path):
     (tmp_path / "H.mov").write_bytes(b"not a film"); (tmp_path / "._D.mov").write_bytes(b"x"); (tmp_path / "IMG_1.mov").write_bytes(b"x")
     pick, say = p.choose(str(tmp_path)); assert pick["D"]["file"] == "D_take2.mp4" and any("No text" in s for s in say)      # no text: the highest take
     (tmp_path / "shots.txt").write_text(TEXT); pick, say = p.choose(str(tmp_path)); t = " ".join(say)
-    assert pick["D"]["file"] == "D_take1.mp4" and pick["D"]["from"] == 5 and pick["A"]["file"] == "A_take2.mp4" and set(pick) == {"A", "D", "G"} and "shot O has no place" in t and "marked take 3" in t and "H.mov" in t and "IMG_1" in t and "._D" not in t
+    assert pick["D"]["file"] == "D_take1.mp4" and pick["D"]["from"] == 5 and pick["A"]["file"] == "A_take2.mp4" and set(pick) == {"A", "D", "G", "O"} and "marked take 3" in t and "H.mov" in t and "IMG_1" in t and "._D" not in t
 
 
 @pytest.fixture
 def quick(tmp_path, monkeypatch):
     """the whole way with a stand-in for the slow building of the film"""
-    out, inn = tmp_path / "films", tmp_path / "in"; inn.mkdir(); monkeypatch.setattr(p, "OUT", str(out)); monkeypatch.setattr(r, "FILM", {}); monkeypatch.setattr(r, "LONG", [(t, list(q)) for t, q in r.LONG]); monkeypatch.setattr(r, "SHORT", [(t, list(q)) for t, q in r.SHORT])
-    monkeypatch.setattr(r, "film", lambda n, c, o: open(o, "w").write(n + str(sorted(r.FILM)))); monkeypatch.setattr(cf, "show", lambda f, k: True); return out, inn, monkeypatch
+    out, inn = tmp_path / "films", tmp_path / "in"; inn.mkdir(); monkeypatch.setattr(p, "OUT", str(out)); monkeypatch.setattr(r, "FILM", {});
+    def fake(n, c, o, voice=None): r.check(n, c); open(o, "w").write(n + str(sorted(r.FILM)) + str(c)); open(o.replace(".mp4", ".srt"), "w").write(r.srt(c))
+    monkeypatch.setattr(r, "film", fake); monkeypatch.setattr(cf, "show", lambda f, k: True); return out, inn, monkeypatch
 
 
 def test_bad_folders_do_not_touch_the_last_film(quick, capsys):
     out, inn, mp = quick; clip(inn / "D.mp4", sec=9); assert p.main(str(inn)) == 0; f = out / p.NAME["long"]; old = f.read_text(); assert "drill150" in old
-    t = capsys.readouterr().out; assert "1 of 14" in t and "still to film" in t and "\n  A " in t and "\n  D " not in t
+    t = capsys.readouterr().out; assert "1 shots are in" in t and "still to film" in t and "\n  A " in t and "\n  D " not in t
     e = inn / "empty"; e.mkdir(); assert p.main(str(e)) == 1; (e / "A.mov").write_bytes(os.urandom(5000)); (e / "notes.docx").write_text("x"); assert p.main(str(e)) == 1 and p.main(str(e / "nothing")) == 2 and f.read_text() == old
     mp.setattr(cf, "show", lambda *a: False); assert p.main(str(inn)) == 1 and f.read_text() == old                               # breaks a rule
-    mp.setattr(r, "film", lambda *a: sys.exit("ffmpeg died")); assert p.main(str(inn)) == 1 and f.read_text() == old; assert "last good film is still there" in capsys.readouterr().out
-    assert sorted(x.name for x in out.iterdir()) == sorted([*p.NAME.values(), "parts"])                                                          # nothing half made is left
+    mp.setattr(r, "film", lambda *a, **k: sys.exit("ffmpeg died")); assert p.main(str(inn)) == 1 and f.read_text() == old; assert "last good film is still there" in capsys.readouterr().out
+    assert sorted(x.name for x in out.iterdir()) == sorted([*p.NAME.values(), "parts", "SAY_long.txt", "SAY_short.txt", *[x.replace(".mp4", ".srt") for x in p.NAME.values()]])                                                          # nothing half made is left
 
 
 def test_cut_off_clip_is_not_taken(quick):
@@ -105,21 +106,57 @@ def test_cut_off_clip_is_not_taken(quick):
 
 def test_film_before_is_kept_and_picture_works(quick):
     out, inn, _ = quick; clip(inn / "D.mp4", sec=9); p.main(str(inn)); Image.new("RGB", (800, 600), RED).save(inn / "N.png"); r.FILM.clear(); assert p.main(str(inn)) == 0
-    assert "names" in (out / p.NAME["short"]).read_text() and "names" not in (out / p.NAME["short"].replace(".mp4", "_before.mp4")).read_text()
+    assert "'names'" in (out / p.NAME["short"]).read_text().split("]")[0] and "'names'" not in (out / p.NAME["short"].replace(".mp4", "_before.mp4")).read_text().split("]")[0]
 
 
-def test_words(quick, capsys):
-    out, inn, _ = quick; n = len(p.gaps()); assert p.words(str(inn))[1] == n; w = inn / "WORDS.txt"; t = w.read_text(); assert sum(l.endswith(" = ") for l in t.splitlines()) == n
-    i = next(i for i, g in enumerate(p.gaps(), 1) if g[4].startswith("At 150")); w.write_text(t.replace(f"\n{i} = ", f"\n{i} = At 150 g: 4 mm, 27 December / At 1 kg: 31 mm, 27 December").replace(f"\n{i + 1} = ", f"\n{i + 1} = " + "word " * 90))
-    say, left = p.words(str(inn)); assert left == n - 1 and any("nobody can read" in s for s in say) and any(r.cap(s) == "At 150 g: 4 mm, 27 December\nAt 1 kg: 31 mm, 27 December" for _, q in r.LONG for s in q)
-    p.words(str(inn)); assert "4 mm" in w.read_text()                                                                                # his file is never written again
+def test_words(quick):
+    out, inn, _ = quick; new = lambda ks=(): dict(long=r.long_cut(ks), short=r.short_cut()); c = new(); g = p.gaps(c); assert p.words(str(inn), c)[1] == len(g); w = inn / "WORDS.txt"; t = w.read_text(); assert sum(l.endswith(" = ") for l in t.splitlines()) == len(g) + 2
+    w.write_text(t.replace("long.3.t1 = ", "long.3.t1 = At 150 g: 4 mm, 27 December / At 1 kg: 31 mm, 27 December").replace("long.3.t2 = ", "long.3.t2 = " + "word " * 90)); c = new(); say, left = p.words(str(inn), c)
+    has = lambda c: any(r.cap(s) == "At 150 g: 4 mm, 27 December\nAt 1 kg: 31 mm, 27 December" for _, q in c["long"] for s in q); assert left == len(g) - 1 and "too much to read" in say[0] and has(c)
+    before = w.read_text(); c = new(("table", "locked", "free")); say, left = p.words(str(inn), c); assert w.read_text().startswith(before) and "long.3.x_small = " in w.read_text() and "New gaps" in say[0] and has(c)      # other shots came in: his words stay where they belong
 
 
-def test_voice(tmp_path):
-    f = tmp_path / "short.mp4"; ff("-f", "lavfi", "-i", "color=red:s=320x180:r=24:d=55", "-f", "lavfi", "-i", "anullsrc=r=48000:cl=stereo", "-t", 55, "-c:v", "libx264", "-preset", "ultrafast", "-c:a", "aac", f)
-    assert p.speak(str(tmp_path), "short", str(f)) == ([], False); (tmp_path / "Voice short.m4a").write_bytes(b"x"); assert not p.speak(str(tmp_path), "short", str(f))[1]; os.remove(tmp_path / "Voice short.m4a")
-    ff("-f", "lavfi", "-i", "sine=300:duration=70", "-af", "volume=0.3", tmp_path / "voice_short.m4a"); say, has = p.speak(str(tmp_path), "short", str(f)); assert has and "cut off" in say[1]
-    assert abs(p.probe(str(f))["d"] - 55) < 0.1 and -20 < cf.loud(str(f))[0] < -14 and p.voice_of("voice_short.m4a") == "short" and p.voice_of("A.mov") is None
+def test_extra_shots_and_opening(quick, capsys):
+    out, inn, _ = quick; f = lambda n: (out / p.NAME[n]).read_text(); clip(inn / "A.mp4", sec=9); clip(inn / "O.mp4", sec=9); (inn / "WORDS.txt").write_text("opening = hand\n"); assert p.main(str(inn)) == 0
+    assert "only work together" in capsys.readouterr().out and "stuck cart in dry sand" not in f("long") and "an anchor for stuck rovers" in f("short")
+    clip(inn / "P.mp4", sec=9); clip(inn / "R.mp4", sec=9); r.FILM.clear(); assert p.main(str(inn)) == 0 and "stuck cart in dry sand" in f("long") and "tin of salt" in f("long") and "tin of salt" in (out / "SAY_long.txt").read_text()
+
+
+def test_left_out(quick, capsys):
+    out, inn, _ = quick; f = lambda n: (out / p.NAME[n]).read_text(); clip(inn / "A.mp4", sec=9); clip(inn / "C.mp4", sec=9); w = inn / "WORDS.txt"; go = lambda t: (w.write_text(t), r.FILM.clear(), p.main(str(inn)), capsys.readouterr().out)[2:]
+    code, t = go("leave out = \n"); assert code == 0 and "'parts'" in f("long") and "Left out" not in t                                          # an empty line changes nothing
+    code, t = go("leave out = c and F\n"); say = (out / "SAY_long.txt").read_text(); assert code == 0 and "C.mp4 is not used" in t and "Left out, with their words: C, F." in t and "\n  C " not in t and "\n  F " not in t
+    for a in ("launcher parts", "how many"): assert a not in f("long")
+    assert "These parts are real" not in say and "shapes" not in say and "I pull slowly" in say and "[number] kilos, on [day]" in say
+    old = f("long"); code, t = go("leave out = CFG\n"); assert code == 1 and "opening = hand" in t and "last good film" in t and f("long") == old          # the short film: too many computer pictures
+    code, t = go("Leave_out = C, F, G\nopening = hand\n"); assert code == 0 and "Long screw" not in f("long") and "It held" not in f("short") and "kilos" not in (out / "SAY_short.txt").read_text() and "measured [number] kilos" not in (out / "SAY_long.txt").read_text()
+    code, t = go("leave out = B C D E F G I\nopening = hand\n"); assert code == 1 and "at least 3:00" in t and "seconds are missing" in t and "G (26 s, one whole pull" in t
+    code, t = go("leave out = A, M, N, O, S, C\n"); assert code == 0 and "A stays" in t and "M stays" in t and "N stays" in t and "O only comes in" in t and "do not know S" in t and "'hand'" in f("long")
+
+
+def test_words_stay_with_their_place_when_shots_go(quick):
+    out, inn, _ = quick; (inn / "WORDS.txt").write_text("long.3.t2 = Long screw / measured: 5 kg, 28 December\nlong.3.t1 = WRONG\n"); c = dict(long=r.leave_out(r.long_cut(), ["drill150", "drill1kg"]), short=r.short_cut()); p.words(str(inn), c)
+    assert "5 kg, 28 December" in str(c["long"]) and "WRONG" not in str(c["long"]) and "What failed" not in str(r.leave_out(r.long_cut(), ["fail"]))      # a chapter without a shot goes too
+
+
+def test_no_film_promises_what_a_door_does_not_have():
+    t = str([r.LONG, r.SHORT_REST, na.LONG, na.SHORT]); assert "whole anchor in soil" not in t and "five shapes" not in t and t.count("[your next test]") == 4
+
+
+def band(fn, hz, at, n): return r.level(fn, f"atrim={at}:{at + n},bandpass=f={hz}:width_type=q:w=8")[0]
+
+
+def test_loud_and_voice_on_top(tmp_path, monkeypatch):
+    own = clip(tmp_path / "D.mp4", sec=6); monkeypatch.setattr(r, "FILM", {"drill150": own}); monkeypatch.setattr(r, "check", lambda *a: None); cut = [("What we measured", [(r.C, "drill150", 6, "One."), (r.T, 5, "Two."), (r.C, "drill150", 6, "Three.")])]
+    o = tmp_path / "a.mp4"; r.film("short", cut, str(o)); i, peak = r.level(str(o)); assert abs(i + 16) < 1 and peak < -0.5 and o.with_suffix(".srt").read_text().count("-->") == 3
+    v = tmp_path / "voice_short.m4a"; ff("-f", "lavfi", "-i", "sine=1500:duration=8", "-af", "volume=0.05", v); assert p.voice(str(tmp_path), "short", 17)[0] == str(v); r.film("short", cut, str(o), voice=str(v)); i, peak = r.level(str(o)); assert abs(i + 16) < 1.5 and peak < -0.5
+    assert band(str(o), 1500, 1, 4) - band(str(o), 440, 1, 4) > 10 and band(str(o), 440, 12, 4) - band(str(o), 440, 1, 4) > 8                      # the voice is on top; the rest comes back when nobody speaks
+    assert "cut off" in p.voice(str(tmp_path), "short", 5)[1][1]; v.write_bytes(b"x"); assert p.voice(str(tmp_path), "short", 17)[0] is None
+
+
+def test_every_film_we_can_build():
+    for n, c in [("long", r.long_cut()), ("long", r.long_cut(r.EXTRA)), *(("short", r.short_cut(k)) for k in r.OPENING)]: r.check(n, c); r.srt(c); assert na.say(c, n).count("\n") > 10
+    assert all(sum(r.dur(s) for s in q) == 8 for q, _, _ in r.OPENING.values()) and r.seconds(r.short_cut()) == 55
 
 
 def test_check_finds_what_is_wrong(tmp_path):
@@ -129,6 +166,6 @@ def test_check_finds_what_is_wrong(tmp_path):
 
 
 def test_spoken_text_fits():
-    for cut, w in ((r.LONG, na.LONG), (r.SHORT, na.SHORT)):
+    for cut, w in ((r.long_cut(), na.LONG), (r.short_cut(), na.SHORT)):
         q = na.plan(cut, w); assert all(a[0] + a[1] <= b[0] for a, b in zip(q, q[1:]))
-    with pytest.raises(AssertionError): na.plan(r.SHORT, {**na.SHORT, 0: "word " * 30 + "."})
+    with pytest.raises(AssertionError): na.plan(r.short_cut(), {**na.SHORT, "2.hand": "word " * 30 + "."})

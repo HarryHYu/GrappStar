@@ -1,34 +1,30 @@
-# Today: one drill, two prints, five photos
+# Today: one drill, one print, five photos
 
 **First: one printed drill in the garden, 20 minutes, by hand. Then start a print.**
 
-No battery, no springs, no soldering. **The launcher waits: envelope 3.**
+First read sheet 3, the safety card, and sign sheet 4. No battery, no springs, no soldering. **The launcher waits: envelope 3.**
 
 ### 1. Now: does one drill bite?
 
 ![Which way to turn the drill](today/bite.png)
 
-Take one printed drill of the dart, a ruler, a phone. No motor.
+Take one of the two big pointed screws of the plastic dart you printed, a kitchen scale, cardboard, a ruler, a phone. **Where? An adult shows a spot without cables or pipes, or use a bucket of garden soil.**
 
-Point on the ground, drill leaning about 45 degrees. Push a little (150 g, learn it on the kitchen scale) and turn slowly, up to 40 turns (two dents: right, one dent: left). Film it with the ruler beside it. **Past 2 cm and still going: yes.** Never push harder than 1 kg.
-
-The sheet with the table: `docs/next_version/drill_bite/BITE_TEST.pdf`
+Point on the ground, drill leaning about 45 degrees. Push a little (150 g) and turn slowly, up to 40 turns (two dents on the thick end: turn right, one: left). Film it. **Past 2 cm and still going: ONE yes of 3.** Never push harder than 1 kg. Sheets 5 and 6.
 
 ### 2. Print the garden plate
 
-![The eight pieces for the garden test](today/garden_pieces.png)
+![The nine pieces for the garden test](today/garden_pieces.png)
 
-File: `docs/next_version/anchor_tests/GARDEN_PULL_TEST_plate_PLA.3mf`
+File: `01a_garden_first_three.3mf` in `docs/next_version/faster_print/Print_these_next.zip` (sheet 9). PLA, 2 h 52, 110 g. **Open as project**, change nothing, slice, print.
 
-Drag it into Bambu Studio and choose **Open as project**. All settings are inside: turn nothing, change nothing. Check: plain PLA, inside 100 %. Print.
-
-About 5 hours and 185 g. (15 % grid also works: 3.7 hours, 121 g.)
+Next: the same file once more, spares for the garden. Then `02_small_screw_and_key.3mf`, 46 minutes: its test, sheet 10, is for a free hour. `01b_garden_other_six.3mf` can wait.
 
 ### 3. While it prints: one photo, five things, one ruler
 
 ![Five things and a ruler on white paper](today/five_things.svg)
 
-1. White paper on the table. Lay on it: the steel ring bearing, two screws, two brass inserts, the small computer board, the motor driver.
+1. White paper on the table. Lay on it: the steel ring bearing, two screws, two brass inserts, the small computer board, the motor driver. **One is missing? Photo without it, and write which.**
 2. Put a ruler beside them.
 3. Phone straight above, 40 cm high. One photo. You measure nothing.
 
@@ -36,9 +32,9 @@ About 5 hours and 185 g. (15 % grid also works: 3.7 hours, 121 g.)
 
 ![The motor lies in the card](today/motor_in_card.jpg)
 
-File: `base/stages/0_measuring_card/measuring_card.3mf`. White PLA, 0.2 mm, no supports, 1 hour.
+File: `03_white_card.3mf` in the same zip. White PLA, 1 hour. More: sheet 7.
 
-1. Unplug the motor. Steel cover off, keep its screws. Wipe the grease off the top edge and off the white wheel.
+1. Unplug the wiper motor. Steel cover off, keep its screws. Wipe the grease off the top edge and off the white wheel.
 2. Lay the motor in the card, open side up. The four big corner holes stay free.
 3. Photos from 40 cm, no flash, the whole card in the picture: from above, from the left, from the front. Do not move anything in between.
 4. Then steel cover and screws in the card, the fourth photo, from above. If the white wheel lifts out easily, a fifth: the wheel upside down in the card.
@@ -53,8 +49,6 @@ File: `base/stages/0_measuring_card/measuring_card.3mf`. White PLA, 0.2 mm, no s
 
 **Send the film and all photos in the chat. Then stop.** Job 4 can wait until tomorrow.
 
-Next dry afternoon: the garden test, sheet 6 in this folder. Read sheet 3 first. Adult: sheets 1 and 9.
-
-Drill test done? Envelope 2 says how it goes on.
+Drill test done? Envelope 2 says how it goes on. For an adult today: sheets 1 and 8.
 
 Printing times are calculated. The pictures are drawn by a computer.

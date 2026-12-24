@@ -200,4 +200,5 @@ def main(P, what=("one", "fits", "strength", "plate", "slice")):
     if "slice" in what: save("sliced, PLA, 0.2 mm layers, 6 walls, 100 %, no supports", slice_it(os.path.join(HERE, FILE)))
 
 
-if __name__ == "__main__": main(Q.make(), sys.argv[1:] or ("one", "fits", "strength", "plate", "slice"))
+if __name__ == "__main__":
+    main(Q.make(), sys.argv[1:] or ("one", "fits", "strength", "plate", "slice")); sys.path.insert(0, os.path.abspath(os.path.join(HERE, "..", "faster_print"))); from settings_inside import add; add(os.path.join(HERE, FILE), walls=6)      # last: every setting inside the file

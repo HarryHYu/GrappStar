@@ -1,0 +1,7 @@
+arm [212.0, 16.0, 9.0] mm, 17 g, both halves alike: its own weight does not count (middle of the weight 0.000 mm off)
+hub 9 mm on 9.5 mm of free shaft; its hole carries 0.22 N m (no rubbing) to 0.46 (with); arm bends with 1.8 MPa at 0.21 N m, plastic holds 40
+ 60 g at 10 cm = 0.059 N m; current with a motor of 0.21 N m: 67 mA, with one of 0.10: 115 mA; quarter turn upward about 3 s
+ 82 g at 10 cm = 0.080 N m; current with a motor of 0.21 N m: 83 mA, with one of 0.10: 149 mA; quarter turn upward about 3 s
+150 g at 10 cm = 0.147 N m; current with a motor of 0.21 N m: 133 mA, with one of 0.10: blocked; quarter turn upward about 6 s
+214 g at 10 cm = 0.210 N m; current with a motor of 0.21 N m: 180 mA, with one of 0.10: blocked; quarter turn upward about 96 s
+hole for the string 3 mm wide: the string hangs up to 1.5 mm off, error 1.5 %; scale 1 g in 82: 1.2 %; bag swinging: wait

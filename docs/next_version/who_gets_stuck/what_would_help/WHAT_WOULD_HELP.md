@@ -88,7 +88,7 @@ All forces are **calculated** unless marked. Low, best and high values in bracke
 - **Line length:** none. **Mass on the robot:** 0 g if camera and computer are there anyway.
 - **What fails:** false alarms (the snow team fought with them, mostly in turns), a blind camera, ground that is just as soft behind, a drop or a gap, a broken track. And on our rover **a person drives, not the computer**: it can only warn, and the person's reaction costs time too.
 
-**What could test it:** the webcam and the desk demo in `jetson_smart/DESK_PLAN.md`; then any toy or bare chassis in a sandpit, filmed from the side with a ruler beside the wheel. Question: how many wheel turns pass between "it slips" and "it can not back out"? We found no page that gives this number for a small rover in sand.
+**What could test it:** the webcam and the desk demo in `jetson_smart/DESK_PLAN.md`; then any toy or bare chassis in a sandpit, filmed from the side with a ruler beside the wheel. Question: how many wheel turns pass between "it slips" and "it can not back out"? We found no page that gives this number for a small rover in sand. Sums and a 30 minute test: [point of no return](../point_of_no_return/POINT_OF_NO_RETURN.md).
 
 ### 4.2 A second small robot with a hook or rope
 
@@ -115,7 +115,7 @@ All forces are **calculated** unless marked. Low, best and high values in bracke
 - **Case 2 shows it.** For 40 kg on 28 degrees, the steepest part in that report: about 219 (202 to 254) N at the start of slipping, 288 (184 to 461) N dug in with turning wheels, 531 (461 to 808) N dug in with dead wheels. Their winch held 500 N in the workshop. By these sums it was strong enough early, and at its limit once the wheels no longer helped. How deep the wheels were and how steep it was at that spot is not told, so this is only a fit, not a proof.
 - **Corners eat the pull.** Friction 0.3 (0.2 to 0.5, guessed):
 
-| The rope goes round corners | A pull at the far end grows by |
+| The rope goes round corners | You must pull this many times harder |
 |---|---|
 | straight | 1 |
 | 90 degrees in all | 1.6 (1.4 to 2.2) |

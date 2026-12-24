@@ -4,14 +4,14 @@ Writes beside the table: my_pulls_slide.png, my_pulls_A4.png, my_pulls_phone.png
 Reading, sums and rules come from ../analyse.py, unchanged. The predictions come from the prediction files beside it, made before any pull."""
 import argparse, json, os, statistics as st, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.dirname(HERE))
-from analyse import ALL, G, PIECES, SOILS, PAIRS, MAIN, SCOOPS, ENOUGH, compare, prediction, read, report
-P = prediction(); ASK_FIRST = (1, 0, 2, 3); f2 = lambda x: f"{x:.2f}"
+from analyse import ALL, G, PIECES, SOILS, PAIRS, MAIN, SCOOPS, ENOUGH, compare, level, next_step, two_steps, prediction, read, report
+P = prediction(); ASK_FIRST = (1, 0, 2, 3, 4, 5); f2 = lambda x: f"{x:.2f}"
 good = lambda p: p["end"] in ("out", "limit")
 
 
 def model(pulls, invented, soil, pair=None):
     here = [p for p in pulls if p["soil"] == soil]; order = [PAIRS[i] for i in ASK_FIRST]
-    a, b = pair or next((x for x in order if "ratio" in compare(here, *x)), order[0]); c = compare(here, a, b); q = P["ratios"][f"{PIECES[a]}/{PIECES[b]}"][SOILS[soil]]; rows = []
+    a, b = pair or next((x for x in order if "ratio" in compare(here, *x)), order[0]); here = two_steps(here)[0] if level(a, b) == 97 else here; c = compare(here, a, b); q = P["ratios"][f"{PIECES[a]}/{PIECES[b]}"][SOILS[soil]]; rows = []
     for n in ALL:
         g = sorted((p for p in here if p["piece"] == n and good(p)), key=lambda p: p["round"]); r = P["pieces"][ALL[n]][SOILS[soil]]
         if not g: continue
@@ -21,13 +21,13 @@ def model(pulls, invented, soil, pair=None):
     if done:
         clear = c["low"] > 1 or c["high"] < 1
         S = [f"In {soil}, pulled level, the {a} held {f2(c['ratio'])} times as much as the {b} ({c['rounds']} rounds, middle pulls {mid[a]} and {mid[b]} kg).",
-             f"The true value probably lies between {f2(c['low'])} and {f2(c['high'])} (95 % range): {'a clear difference' if clear else 'no clear difference, and that is no proof that they are equal'}. Predicted before the test: {f2(q['best'])} ({f2(q['low'])} to {f2(q['high'])})." + (f" {c['lost']} more rounds ended at a stop number and are not in this ratio." if c["lost"] else "")]
+             f"The true value probably lies between {f2(c['low'])} and {f2(c['high'])} ({level(a, b)} % range): {'a clear difference' if clear else 'no clear difference, and that is no proof that they are equal'}. Predicted before the test: {f2(q['best'])} ({f2(q['low'])} to {f2(q['high'])})." + (f" {c['lost']} more rounds ended at a stop number and are not in this ratio." if c["lost"] else "")]
     elif alone:                                              # nothing was pulled as a pair: say the middles, compare nothing
         m = [x for x in rows if x["middle"]]; S = [f"In {soil}, pulled level, the middle pulls were: " + ", ".join(f"{x['piece']} {x['middle']} kg ({x['pulls']} pulls)" for x in m) + "." if m else f"In {soil} no piece has {ENOUGH} pulls yet.", "None of the four planned pairs was pulled, so there is no verdict on which one holds more." + (" A scoop digs in or skates: look at the dots, not only at the middle." if any(x["piece"] in SCOOPS for x in m) else "")]
     else:
         S = [f"In {soil} there are {c['rounds']} complete rounds of {a} and {b} so far" + (f", and {c['lost']} that ended at a stop number" if c["lost"] else "") + ".", f"That is too few to say which one holds more: under {ENOUGH} rounds there is no verdict."]
     S.append("It does not show what happens in another garden, on another day or with another size, and it is no number for the whole dart.")
-    line = f"{a} / {b}: {f2(c['ratio'])} times (95 % range {f2(c['low'])} to {f2(c['high'])}, {c['rounds']} rounds)" if done else "None of the four planned pairs was pulled: no verdict" if alone else f"{a} / {b}: {c['rounds']} complete rounds, no verdict under {ENOUGH}"
+    line = f"{a} / {b}: {f2(c['ratio'])} times ({level(a, b)} % range {f2(c['low'])} to {f2(c['high'])}, {c['rounds']} rounds)" if done else "None of the four planned pairs was pulled: no verdict" if alone else f"{a} / {b}: {c['rounds']} complete rounds, no verdict under {ENOUGH}"
     return dict(invented=invented, soil=soil, pair=[a, b], rows=rows, ratio=[f2(c[k]) for k in ("ratio", "low", "high")] if done else None, rounds=c["rounds"], line=line, sentences=S)
 
 
@@ -79,7 +79,7 @@ def main():
     base = os.path.splitext(o.table)[0]; t = ["INVENTED DATA, NOT A MEASUREMENT\n"] if inv or inv2 else []
     for m in M:
         for z in SIZES: picture(m, z, f"{base}{'_' + m['soil'].replace(' ', '_') if len(M) > 1 else ''}_{z}.png")
-        t.append("\n".join(f"{i}. {s}" for i, s in enumerate(m["sentences"], 1)) + "\n")
+        t.append("\n".join(f"{i}. {s}" for i, s in enumerate(m["sentences"], 1)) + "\n"); n = next_step([p for p in pulls if p["soil"] == m["soil"]]); t += [n + "\n"] if n else []
     if o.up and up_line(up): t.append(up_line(up) + "\n")
     t = "\n".join(t); open(base + "_sentences.txt", "w").write(t); print(t)
 if __name__ == "__main__": main()

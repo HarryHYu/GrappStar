@@ -1,0 +1,16 @@
+settled garden soil: cohesion, kPa (10 / 50 / 90) [ 5.8 11.3 21.5]  left when kneaded 0.74
+  as in deeper.py                            middle 11.3 kg | holds 1.5 kg 100, 1.8 kg  99, 2.5 kg  94 of 100 | with a stone in 1 of 5 holes, 2.5 kg  75
+  + scatter of the formula (0.22)            middle 10.9 kg | holds 1.5 kg 100, 1.8 kg  98, 2.5 kg  95 of 100 | with a stone in 1 of 5 holes, 2.5 kg  76
+  soil keeps 0.7 of its stickiness           middle  7.9 kg | holds 1.5 kg  96, 1.8 kg  93, 2.5 kg  88 of 100 | with a stone in 1 of 5 holes, 2.5 kg  70
+  soil keeps 0.5                             middle  5.7 kg | holds 1.5 kg  90, 1.8 kg  88, 2.5 kg  81 of 100 | with a stone in 1 of 5 holes, 2.5 kg  65
+  soil keeps 0.3                             middle  3.5 kg | holds 1.5 kg  83, 1.8 kg  80, 2.5 kg  66 of 100 | with a stone in 1 of 5 holes, 2.5 kg  53
+  0.5, and the top 1 cm carries nothing      middle  4.2 kg | holds 1.5 kg  83, 1.8 kg  81, 2.5 kg  73 of 100 | with a stone in 1 of 5 holes, 2.5 kg  58
+  0.3, and the top 2 cm carries nothing      middle  1.8 kg | holds 1.5 kg  60, 1.8 kg  50, 2.5 kg  31 of 100 | with a stone in 1 of 5 holes, 2.5 kg  25
+dug bed: cohesion, kPa (10 / 50 / 90) [2.1 4.2 8.6]  left when kneaded 0.74
+  as in deeper.py                            middle  3.9 kg | holds 1.5 kg  97, 1.8 kg  94, 2.5 kg  80 of 100 | with a stone in 1 of 5 holes, 2.5 kg  64
+  + scatter of the formula (0.22)            middle  3.8 kg | holds 1.5 kg  96, 1.8 kg  90, 2.5 kg  77 of 100 | with a stone in 1 of 5 holes, 2.5 kg  62
+  soil keeps 0.7 of its stickiness           middle  2.7 kg | holds 1.5 kg  86, 1.8 kg  76, 2.5 kg  56 of 100 | with a stone in 1 of 5 holes, 2.5 kg  45
+  soil keeps 0.5                             middle  2.0 kg | holds 1.5 kg  68, 1.8 kg  58, 2.5 kg  35 of 100 | with a stone in 1 of 5 holes, 2.5 kg  28
+  soil keeps 0.3                             middle  1.2 kg | holds 1.5 kg  38, 1.8 kg  27, 2.5 kg  11 of 100 | with a stone in 1 of 5 holes, 2.5 kg   9
+  0.5, and the top 1 cm carries nothing      middle  1.5 kg | holds 1.5 kg  48, 1.8 kg  37, 2.5 kg  20 of 100 | with a stone in 1 of 5 holes, 2.5 kg  16
+  0.3, and the top 2 cm carries nothing      middle  0.7 kg | holds 1.5 kg   6, 1.8 kg   3, 2.5 kg   1 of 100 | with a stone in 1 of 5 holes, 2.5 kg   0

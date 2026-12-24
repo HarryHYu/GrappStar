@@ -1,5 +1,5 @@
 // The front page: the mission film, tied to scrolling, and the drawing of the three throws.
-import { $, $$, clamp, smooth, calm } from './site.js';
+import { $, $$, clamp, smooth, calm, thin } from './site.js';
 import { startStage, nameTags } from './stage-loader.js';
 import { throwsChart } from './throws.js';
 import { holds } from './holds.js';
@@ -91,16 +91,16 @@ const update = () => {
   if (i < 0) i = last;
   const t = clamp((L - spots[i].a) / spots[i].h), [a, b] = PLAN[i].text, on = (i ? smooth(t, a, a + FADE) : 1) * (1 - smooth(t, b - FADE, b));
   caps.forEach((c, k) => {
-    const o = k === i ? on : 0;
-    c.style.setProperty('--o', o.toFixed(3));
+    const o = k === i && on > .5 ? 1 : 0;               // the words are there or not: whoever stops scrolling half way never reads half a caption
+    c.style.setProperty('--o', o);
     c.style.visibility = o < .01 ? 'hidden' : '';
   });
   const over = i === last ? smooth(t, .86, .93) : 0;
   end.style.setProperty('--o', over.toFixed(3));
   end.style.visibility = over < .01 ? 'hidden' : '';
   side.classList.toggle('gone', over > .3);
-  film.style.setProperty('--h', (i ? 0 : on).toFixed(3));
-  film.style.setProperty('--v', (i ? on : 0).toFixed(3));
+  film.style.setProperty('--h', i || on < .5 ? 0 : 1);
+  film.style.setProperty('--v', i && on > .5 ? 1 : 0);
   place = i + t;
   stage?.setScroll(i, t);
   knots.style.setProperty('--f', clamp((i + t) / last).toFixed(4));
@@ -163,7 +163,7 @@ else {
   measure();
   update();
   addEventListener('scroll', ask, { passive: true });
-  new ResizeObserver(() => { measure(); ask(); }).observe(document.body);
+  new ResizeObserver(() => requestAnimationFrame(() => { measure(); ask(); })).observe(document.body);
   // the picture first, then the film: the scene starts to load when the page itself is complete
   const free = l => gauge.classList.contains('on') && l.x > gauge.offsetLeft - 130 && l.x < gauge.offsetLeft + gauge.offsetWidth && l.y < gauge.offsetTop + gauge.offsetHeight + 14 ? false       // not under the needle
     : l.id !== 'rover' && place - now < PLAN[Math.max(0, now)].text[1] && place - now > PLAN[Math.max(0, now)].text[0] - .04
@@ -179,7 +179,9 @@ else {
     update();
     stage.whole.then(() => { whole = true; film.classList.add('whole'); live(); update(); }, flat);
   };
-  if (document.readyState === 'complete') begin(); else addEventListener('load', begin, { once: true });
+  // on a very slow line the pictures of the chapters tell the story, and the 3D film loads when somebody asks for the film
+  if (thin) plays.forEach(p => p.addEventListener('click', () => { if (!stage && !film.classList.contains('loading')) begin(); }));
+  else if (document.readyState === 'complete') begin(); else addEventListener('load', begin, { once: true });
 }
 throwsChart($('.throws'));
 holds($('#holds'), { rival: true });

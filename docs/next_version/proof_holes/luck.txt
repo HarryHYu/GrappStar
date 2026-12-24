@@ -1,0 +1,9 @@
+2 of 3 passes, if the true share is 0.2 / 0.3 / 0.4 / 0.5: [10, 22, 35, 50] of 100
+with a second chance (long point), same share: [20, 39, 58, 75] ; second chance needs 3 of 3: [11, 24, 39, 56]
+one try says yes: [20, 30, 40, 50]
+8 of 10 AND 9 of 10 AND 9 of 10, true shares all 0.8 / 0.9 / 0.95: [10, 50, 83] of 100
+3 of 3 'screw wins' by luck alone: 12.5 of 100
+12 rounds, scatter 20% a pull: the ratio screw / stick is known to a factor of 1.17 up and down; core only (0.83) told from full thread (1.0) in 63 of 100
+12 rounds, scatter 28% a pull: the ratio screw / stick is known to a factor of 1.25 up and down; core only (0.83) told from full thread (1.0) in 37 of 100
+three numbers thrown away at will: best 9 of 12 rounds, true ratio 1, scatter 20 %:
+   middle ratio becomes 1.12

@@ -319,6 +319,26 @@ FIRST = dict(hand=("winch_frame", "winch_drum", "winch_collar", "winch_shaft", "
 # on the first plate: the whole winch and the first bearing seat. It can be built and tried while the rest prints, and it shows whether the gaps are right
 
 
+def push_together(pls, k):
+    """The packer does not know that the brim needs room at the edge too. places_<set>.json (made by tools.tighten_plate from the packed plate) moves the parts so
+    that the whole brim ends MARGIN before the edge of the bed. Stops when the packed plate is no longer the one it was made for."""
+    fn = os.path.join(OUT, f"places_{k}.json")
+    if os.path.exists(fn):
+        P = json.load(open(fn))
+        assert len(pls) == 1 and sorted(P) == sorted(n for n, *_ in pls[0].placed), f"{fn} does not belong to these parts: run tools.tighten_plate again"
+        new = []
+        for n, it, s in pls[0].placed:
+            a, dx, dy, cx, cy = P[n]
+            lo, hi = prim.bbox(s)
+            assert lo[0] - 1 < cx < hi[0] + 1 and lo[1] - 1 < cy < hi[1] + 1, (n, "was packed at another place: run tools.tighten_plate again")
+            new.append((n, it, s.translate((-cx, -cy, 0)).rotate((0, 0, float(a))).translate((cx + dx, cy + dy, 0))))
+        pls[0].placed = new
+        lo, hi = np.min([prim.bbox(s)[0] for *_, s in new], axis=0)[:2], np.max([prim.bbox(s)[1] for *_, s in new], axis=0)[:2]
+        edge = MARGIN + (BRIM if pls[0].with_brim else 0)
+        assert lo.min() >= edge - 0.01 and hi.max() <= K.BED - edge + 0.01, (lo, hi)
+    return pls
+
+
 def plan(only=None, tries=None):
     out = {}
     for k, its in groups().items():
@@ -328,7 +348,7 @@ def plan(only=None, tries=None):
         f = [i for i in its if i.name in FIRST.get(k, ())]
         a = pack(f, brim, 12, nm, mat) if f else []
         b = pack([i for i in its if i not in f], brim, tries or TRIES[k], nm, mat)
-        out[k] = a + b
+        out[k] = push_together(a + b, k)
         if a:
             for i, p in enumerate(out[k]):
                 p.name = f"{nm}_{i + 1}_of_{len(out[k])}" + ("_with_brim" if p.with_brim else "")
@@ -364,12 +384,13 @@ def make(only=None):
 
 
 # ------------------------------------------------------------------------------------------------ one sheet per set, without the plate codes of the stages
-PLAIN = [("The numbers are used in the steps; the letters below only show where each part lies on its plate.", "The numbers are used in the steps."),
+PLAIN = [("The files: 4h and 3d; the black parts of the motor side are 2e and 5e, for later.", "The files: 5_launcher_strong_parts_PPACF_a_sled_and_small_parts and 5_launcher_strong_parts_PPACF_b_tall_parts. The third black file, c_motor_side, is for the motor: **not needed before the first spring**."),
+         ("The numbers are used in the steps; the letters below only show where each part lies on its plate.", "The numbers are used in the steps."),
          ("| 1 (right) | PPA-CF (4h) |", "| 1 (right) | the strong black parts |"), ("| 2 | PPA-CF (4h) |", "| 2 | the strong black parts |"),
          ("| 3, if you have a third one | PPA-CF (4h) |", "| 3, if you have a third one | the strong black parts |"),
          ("Stages 1 to 4 are passed, and the final parts are in the machine: 2e, 3d and 4h, all in PPA-CF.", "The launcher works by hand and the motor has passed its own test. The strong black parts must be in before any spring goes on."),
          ("The winch and the hand crank from stage 3.", "The winch and the hand crank from part A."), ("the winch from stage 3", "the winch from part A"),
-         ("Iron at about 220 C for PLA, 280 C for PPA-CF", "Iron at about 220 C for PLA, 280 C for the black parts"),
+         ("Iron at about 220 °C for PLA, 280 °C for PPA-CF", "Iron at about 220 °C for PLA, 280 °C for the black parts"),
          ("the small gear from stage 2", "the small gear from part A"), ("(as in stage 2)", "(as in part A)"), ("from stage 4", "from BOOK_3"), ("Winch gear from stage 3", "Winch gear"),
          ("goes back as in stage 4", "goes back as in BOOK_1"), ("as in stage 4", "as in BOOK_3"),
          ("did in stages 3 and 4", "did in BOOK_1"), ("This stage joins", "This part joins"), ("In this stage only", "On this sheet only"), ("In this stage", "On this sheet"), ("This stage shows", "This part shows"),
@@ -392,8 +413,15 @@ def _stage_md(name, title):
     s = "".join(x for x in sec if not x.startswith(("## Print", "## Save plastic")))
     s = re.sub(r"(?m)^# .*$", "# " + title, s, count=1)
     s = re.sub(r"\]\((?!/|http)([^ )]+)", lambda m: "](" + os.path.join(d, m.group(1)), s)
+    from tools.stages import WHICH
+    assert name.startswith(("0", "1")) or s.count(WHICH[1]) == 1, (name, "the line which set to follow has changed")
+    s = s.replace(WHICH[1] + "\n\n", "")
     for a, b in PLAIN:
         s = s.replace(a, b)
+    if name == "5_all_together":                             # the emergency list: the whole of it on one page
+        h = "\n## It is drawn and the motor does not run any more\n"
+        assert s.count(h) == 1, "the emergency list has another heading"
+        s = s.replace(h, "\n@@pagebreak\n" + h)
     for a, b in STAND if name == "4_launcher" else ():
         assert s.count(a) == 1, ("the text about the stand has changed", a)
         s = s.replace(a, b)
@@ -414,6 +442,7 @@ def howto():
     import make_guide as MG
     from cad.parts import hardware as HW
     from spec import params as P
+    from tools.ready_to_print import RULE, prints
     res = json.load(open(os.path.join(OUT, "sets.json")))
     f = os.path.join(OUT, "ready", "ready.json")
     ready = json.load(open(f)) if os.path.exists(f) else {}
@@ -421,17 +450,19 @@ def howto():
     pic = lambda f: os.path.join(OUT, "pictures", f.replace(".3mf", ".jpg"))
     for g in GUIDES:
         n = [r for k in g["sets"] for r in res[k]]
-        md = [f"# {g['title']}", "", g["about"], "", "**Print the files in the folder \"ready\":** they open in Bambu Studio with every setting inside. The sheet HOW_TO_OPEN_AND_PRINT shows how.", "",
-              "**The best order is 2, 4, 1, 3.** What to clean and try after every plate is on AFTER_EACH_PLATE_motor_side. \"Send\" and \"send a photo\" always mean: in the chat.", "",
+        md = [f"# {g['title']}", "", g["about"], "", "**Print the files in the folder \"ready\":** they open in Bambu Studio with every setting inside. The sheet HOW_TO_OPEN_AND_PRINT shows how.", "", f"**{RULE}**", "",
+              "**The best order is 2, 4a, 4b, 1, 3.** The pictures show the whole plates: 4a and 4b together are plate 4. What to clean and try after every plate is on AFTER_EACH_PLATE_motor_side. \"Send\" and \"send a photo\" always mean: in the chat.", "",
               "| File | Plastic | Time | Weight |", "|---|---|---|---|"]
         for r in n:
-            b = ready.get(r["file"], r)                       # what the real Bambu Studio says, else the old slicer
-            m = 5 * round(b["time_h"] * 12)
-            md.append(f"| {r['file'].replace('.3mf', '')} | {r['material']} | {m // 60} h {m % 60:02d} | {b['grams']:.0f} g |")
+            for q in prints(r["file"][:-4]):                      # a long plate is printed as two or three smaller files
+                b = ready.get(q + ".3mf", r)                      # what the real Bambu Studio says, else the old slicer
+                m = 5 * round(b["time_h"] * 12)
+                md.append(f"| {q} | {r['material']} | {m // 60} h {m % 60:02d} | {b['grams']:.0f} g |")
         ns, ni = (sum(by[k][w] for k, *_ in g["stages"]) for w in ("screws", "inserts"))
-        md += ["", f"Count first: **{ns} screws M3 x 8 and {ni} brass inserts** for this sheet. (The whole launcher with its motor side: {tot['screws']} screws, {tot['inserts'] - HW.COUPON_INSERTS} inserts.)", "",
+        md += ["", f"Count first: **{ns} screws M3 x 8 and {ni} brass inserts** for this sheet. (The finished launcher with its motor side: {tot['screws']} screws, {tot['inserts'] - HW.COUPON_INSERTS} inserts. With the fit test and new inserts in the parts that are printed twice: {tot['inserts_all_new']} inserts.)", "",
+               "The folder base/stages has the same parts in many small files. **Follow this sheet.** Use the small files only to test one piece, or to print one part again.", "",
                "Do not scale or turn anything. If one part comes out bad, print only that one again: delete the others in the slicer.", ""]
-        w, k = (55, 3) if len(n) == 5 else (75, 2)            # five pictures fit on the first page in rows of three
+        w, k = 84, 2                                          # two in a row: the names on them must be readable
         for i in range(0, len(n), k):
             two = n[i:i + k]
             md += ["| " + " | ".join(f"![]({pic(r['file'])} \"{w} mm\")" for r in two) + " |", "|" + "---|" * len(two), "| " + " | ".join(r["file"].replace(".3mf", "") for r in two) + " |", ""]
@@ -465,13 +496,13 @@ def try_keys():
     import tempfile
     d = tempfile.mkdtemp()
     K.sheet(os.path.join(d, "TRY_THE_KEYS_FIRST.pdf"), "Try the keys first: 50 minutes", [
-        ("p", "Print **0_try_the_keys_first_PLA_with_brim** (folder \"ready\", 50 minutes, 20 g) before the first long plate. You need one of the two steel one-way bearings. Take the skirt off all four pieces."),
+        ("p", "Print **0_try_the_keys_first_PLA_with_brim** (folder \"ready\", 50 minutes, 20 g) before the first long plate. You need one of the two steel one-way bearings (a heavy ring, 47 mm wide). **Not found? Do not print this and not plate 1: tell us.** Nothing in the house replaces it. Take the brim (the thin rim) off all four pieces."),
         ("n", ["**Key.** Hold the wide nose of a key to the slot on the outside of the bearing. It goes in: use that side. It does not: turn the key round, the narrow nose fits. Neither fits, or there is no slot: stop, send a photo with a ruler.",
                "**Ring.** Key into the pocket from inside, that nose to the middle. Push the bearing in with your thumbs, its slot over the nose. It goes in by hand, the last bit a little harder, and the bearing cannot turn in the ring.",
                "**Plug.** Push it into the hole of the bearing, its rib in the slot. By hand. Hold the ring and turn the plug: one way it slips, the other way it grips."]),
         ("p", "**All three good:** print plate 1. **Too tight:** file the two broad sides of the key or the two sides of the rib, never a nose and never the top of the rib. Still tight: do not print plate 1, send a photo."),
         ("p", "**Write down:** wide or narrow nose. The second bearing is probably the same, try it too."),
-        ("img", key, 120, "The same key (red) for both kinds of bearing."), ("img", crop, 90, "What is on the plate.")])
+        ("img", key, 150, "The same key (red) for both kinds of bearing."), ("img", crop, 90, "What is on the plate.")])
     shutil.copy(os.path.join(d, "TRY_THE_KEYS_FIRST.pdf"), OUT)
 
 

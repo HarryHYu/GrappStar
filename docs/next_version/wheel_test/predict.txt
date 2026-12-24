@@ -38,3 +38,9 @@ My values for 5 kg:  highest, share | kg                       later, still movi
   turning freely     0.55 (0.25 to 1.1) | 2.8 (1.3 to 5.5)     0.4  (0.1 to 0.8)   | 2 (0.5 to 4)
   blocked / free     1.8  (1.1 to 3.2)
 SAND_DAY.md had said before, for 10 cm wheels: blocked 5.7 (4 to 11.5), free 2.5 (1 to 5). Both stay on the sheet. The table cart (wide wheels, lightly loaded) should show the larger ratio, 2.0.
+
+--- PREDICTION FOR WHEELS TURNED BY HAND, added 23 December 2026 before any pull and before the sheet ---
+Outdoor cart, 5 kg, all four wheels turned with sticks, rim 2.5 times as fast as the cart, first 4 cm.
+Judgement 0.33 of the weight (0.14 to 0.84), so 1.7 kg (0.7 to 4.2). The helper pushes about 0.7 kg himself, so the scale shows 1.0 kg (0 to 3.5).
+The sand sum alone says that it drives out by itself (-0.3 to -0.6 of the weight). I do not believe it: a stuck rover has just shown that it does not. If the scale shows 0 in most rounds, the sum was right and I was wrong.
+Turned divided by free: 0.6 (0.3 to 1.1).

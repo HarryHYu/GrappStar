@@ -1,5 +1,5 @@
 // The close-up of one machine: turn it, take it apart, tap a part or its name. The names are in the page itself (build.py).
-import { $, $$, calm, clamp } from './site.js';
+import { $, $$, calm, clamp, thin, whenNear } from './site.js';
 import { startStage } from './stage-loader.js';
 
 export async function bench(root, mode) {
@@ -22,6 +22,9 @@ export async function bench(root, mode) {
     if (b) pick.scrollTo({ left: b.offsetLeft - (pick.clientWidth - b.offsetWidth) / 2, top: b.offsetTop - (pick.clientHeight - b.offsetHeight) / 2, behavior: calm ? 'auto' : 'smooth' });
     tags();
   };
+  // the row of names goes on to the right: an arrow says so until its end is reached
+  const edge = () => pick.classList.toggle('end', pick.scrollLeft + pick.clientWidth > pick.scrollWidth - 8);
+  pick.addEventListener('scroll', edge, { passive: true }); new ResizeObserver(edge).observe(pick); edge();
   pick.addEventListener('click', e => {
     const b = e.target.closest('button');
     if (!b) return;
@@ -69,7 +72,7 @@ export async function bench(root, mode) {
   const fail = () => {
     root.classList.add('off');
     const img = $('.poster', root), v = document.createElement('video');
-    Object.assign(v, { src: img.dataset.film, muted: true, loop: true, playsInline: true, controls: true, autoplay: !calm, poster: img.src, className: 'poster' });
+    Object.assign(v, { preload: calm || thin ? 'none' : 'auto', autoplay: !calm && !thin, src: img.dataset.film, muted: true, loop: true, playsInline: true, controls: true, poster: img.src, className: 'poster' });
     v.setAttribute('aria-label', img.alt + ', turning');
     v.addEventListener('error', () => v.replaceWith(img), { once: true });
     img.replaceWith(v);
@@ -77,7 +80,17 @@ export async function bench(root, mode) {
     told.textContent = 'A film instead of the 3D model, because this browser cannot show it. The names still say what each part does.';
   };
 
-  stage = await startStage(canvas, { fail, onLabel: tags, theme: 'studio', onProgress() {} });
+  // the 3D model is 4 MB: it loads when it comes on the screen, on a very slow line when somebody touches it
+  let asked = false;
+  await new Promise(ok => {
+    const go = () => { asked = true; ok(); };
+    if (thin) for (const ev of ['pointerdown', 'click', 'input']) root.addEventListener(ev, go, { once: true });
+    else whenNear(root, ok, '-12%');
+  });
+  let first = told.innerHTML;
+  const wait = p => { if (!asked || told.innerHTML !== first) return; told.textContent = `The 3D model is loading: ${Math.round(p * 100)} %`; first = told.innerHTML; };
+  stage = await startStage(canvas, { fail, onLabel: tags, theme: 'studio', onProgress: wait });
+  if (stage && asked && told.innerHTML === first) told.innerHTML = idle;
   if (!stage) return null;
   stage.mode(mode);
   stage.orbit(true);

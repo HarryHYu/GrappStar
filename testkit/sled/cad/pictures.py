@@ -196,7 +196,7 @@ def p6():
 def p7():
     ms = sled(springs="r", dart=True) + [ground(-420, 1050)] + [bottle(185, -10, BT)]
     q = J["world"]["home"]
-    shoot("7_spring", ms, [("only ONE spring", tuple(np.mean([(M[n + "|v"] @ np.array(q[n])[:3, :3].T + np.array(q[n])[:3, 3]).mean(0) for n in J["rows"] if n.startswith("launch_spring_r")], axis=0)), (420, 60)), ("dart, tied to the rope", (150, 140, 200), (960, 60)), ("nobody in front:\n15 m long, 10 m wide", (900, 60, GR - 3), (1080, 620)), ("everybody behind", (-400, 0, GR - 3), (40, 760))], (230, 40, -10), 2450, -62, 18, h=850)
+    shoot("7_spring", ms, [("only ONE spring", tuple(np.mean([(M[n + "|v"] @ np.array(q[n])[:3, :3].T + np.array(q[n])[:3, 3]).mean(0) for n in J["rows"] if n.startswith("launch_spring_r")], axis=0)), (420, 60)), ("dart, tied to the rope", (150, 140, 200), (960, 60)), ("nobody in front:\n20 m long, 10 m wide", (900, 60, GR - 3), (1080, 620)), ("everybody behind", (-400, 0, GR - 3), (40, 760))], (230, 40, -10), 2450, -62, 18, h=850)
 
 
 if __name__ == "__main__":

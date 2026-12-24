@@ -10,13 +10,13 @@ What it is for: a small rover that is stuck in soft ground throws an anchor on a
 
 What it is:
 
-- A sled on a rail, about [length] cm long, bolted to the deck of the rover. With motor, battery and anchor it weighs about 6.6 kg (calculated). It has no grip, no stock, no sights and no closed barrel: the anchor lies in an open half pipe on the sled.
+- A sled on a rail, at most about 44 cm long (from the drawing), bolted to the deck of the rover. With motor, battery and anchor it weighs about 6.6 kg (calculated). It has no grip, no stock, no sights and no closed barrel: the anchor lies in an open half pipe on the sled.
 - One to three steel extension springs pull the sled forward, up to about 120 newtons and 18 joules together. No explosive, no gas, no rubber or elastic band.
 - **How it is released:** a gear draws the sled back and has a gap in its teeth. When the gear is turned on past that point, by an electric motor on a command from a computer or by a hand crank, the sled flies forward. There is no trigger to pull with a finger. A printed safety bar can be pushed through the rail to block the sled.
 - **What it throws:** an anchor of about 255 g and 160 mm length with a soft nose, two small motor driven soil drills with sharp tips, and a folding leg. It is tied to a line. [For the first tests with the hand crank a plastic dummy of the same weight, without drills, would be thrown without the line.]
-- **How hard:** calculated, not measured, at most about 8 metres per second and 9 joules in the air, landing 2 to 7 metres away.
+- **How hard:** calculated, not measured, at most about 8 metres per second and 9 joules in the air, landing 2 to 7 metres away. These numbers and the 18 joules are the worst case on purpose. The likely ones are lower: 15 joules in the springs, 6.7 in the air, 4.8 metres.
 - **Where:** private land only, with the owner's permission, an adult present for every shot, and a marked empty zone of 20 by 10 metres.
-- **State on [date, check it again on the day this is sent]:** a plastic test print of an earlier anchor exists, and the next one is being printed. No part of the launcher is printed. It has never been assembled and never been fired.
+- **State on [date, check it again on the day this is sent]:** a plastic test print of an earlier anchor exists, and one of the present anchor, not put together yet. No part of the launcher is printed. It has never been assembled and never been fired.
 
 My questions:
 
@@ -26,6 +26,7 @@ My questions:
 4. If either Act applies: which licence, permit, exemption or change of the design would make it lawful for a student under 18 with an adult in charge? Who would have to hold it, and is a permit needed to MAKE it?
 5. Until you answer: may the finished parts be kept at home in New South Wales, not assembled and with the springs kept apart? Does it matter whether they are assembled?
 6. May it be carried by car to private land or to a school, and shown at a school or a competition without springs?
+7. May the drawings and print files stand on the internet for everybody to read, as they do now [change this if the project is private by then]? May the finished launcher be lent to a school, given away or sold?
 
 If this is not your area, please tell me who can answer. Please name the version of the Acts your answer is based on.
 
@@ -33,4 +34,4 @@ Thank you for your help.
 
 [Name of the adult, address, phone, date]
 
-Attached: drawing with sizes, photo, risk assessment (draft)
+Attached: [docs/safety/RISK_ASSESSMENT.pdf, a draft. docs/media/launcher_studio.jpg, a picture drawn by a computer. We have no drawing with all sizes and no photo, because nothing is built. Leave out what you do not want to send.]

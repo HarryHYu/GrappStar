@@ -1,5 +1,7 @@
 # Printing the launcher faster
 
+> **24 December 2026, evening: the plates F1, F2 and F3 below are replaced** by the smaller prints in [base/print_sets/ready](../../../base/print_sets/ready). Why and in which order: [PRINT_DOCTOR.pdf](doctor/PRINT_DOCTOR.pdf). The hours for PLA Basic and the sums below stay.
+
 **Before: 105 hours (72 for the by hand part, 33 for the motor side). After: 82 hours with every part still full, if your roll is Bambu PLA Basic. With any other PLA it stays 105, or 103 with one lighter part.** Hours are calculated by Bambu Studio 02.09.02.65, nothing has been printed. PLA parts only.
 
 ## What I found

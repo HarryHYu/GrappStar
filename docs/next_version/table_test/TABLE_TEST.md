@@ -2,8 +2,9 @@
 
 **Nothing here has been pulled yet.** All forces are CALCULATED or GUESSED, written down before any test (`prediction_table.json`).
 
-- Print: `table_test_plate_PLA.3mf`, seven pieces, 1.43 h, 28.6 g, 100 % infill, no supports (slicer).
-- Do: `TABLE_TEST_SHEET.pdf`, one page.
+- Print: `table_test_plate_PLA.3mf`, seven pieces, 1.6 h, 32 g, 100 % infill, no supports (slicer). The thin post beside the plough's long arm only helps to print it: snap it off, file the three stubs flat.
+- Do: `TABLE_TEST_SHEET.pdf`, one page. Type the numbers into `testkit/enter.html`: it draws the order and judges at once.
+- Guess first, then look at the sheet: our predictions stand on it.
 - The scoop is 0.25 of full drawing size, which is 0.31 of the big middle scoop. Half size is not possible at home: it needs about 60 cm of way and 30 litres or more of sand.
 
 ## 1. Scaling law and its limits

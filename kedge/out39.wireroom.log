@@ -1,0 +1,11 @@
+{'x': 40.0, 'free_mm2': 171.4, 'largest_free_mm2': 112.8, 'wires': 5, 'bundle_mm2': 11.2, 'ok': True}
+{'x': 52.0, 'free_mm2': 348.5, 'largest_free_mm2': 200.1, 'wires': 7, 'bundle_mm2': 15.7, 'ok': True}
+{'x': 64.0, 'free_mm2': 339.3, 'largest_free_mm2': 339.0, 'wires': 13, 'bundle_mm2': 41.6, 'ok': True}
+{'x': 76.0, 'free_mm2': 258.8, 'largest_free_mm2': 219.2, 'wires': 16, 'bundle_mm2': 48.6, 'ok': True}
+{'x': 88.0, 'free_mm2': 274.9, 'largest_free_mm2': 236.5, 'wires': 16, 'bundle_mm2': 48.6, 'ok': True}
+{'x': 100.0, 'free_mm2': 347.2, 'largest_free_mm2': 310.8, 'wires': 19, 'bundle_mm2': 56.4, 'ok': True}
+{'x': 112.0, 'free_mm2': 284.1, 'largest_free_mm2': 249.9, 'wires': 22, 'bundle_mm2': 71.1, 'ok': True}
+{'x': 124.0, 'free_mm2': 290.8, 'largest_free_mm2': 277.0, 'wires': 23, 'bundle_mm2': 69.4, 'ok': True}
+{'x': 136.0, 'free_mm2': 462.4, 'largest_free_mm2': 448.8, 'wires': 19, 'bundle_mm2': 56.1, 'ok': True}
+{'x': 148.0, 'free_mm2': 513.9, 'largest_free_mm2': 494.2, 'wires': 7, 'bundle_mm2': 25.7, 'ok': True}
+WIRE ROOM OK | min free/need 4.0

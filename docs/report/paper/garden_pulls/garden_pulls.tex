@@ -1,0 +1,141 @@
+\documentclass[conference,10pt]{IEEEtran}
+\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}
+\usepackage{graphicx,booktabs,xcolor,amsmath,url,microtype,adjustbox}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\gap}[1]{\textcolor[HTML]{B00020}{\textbf{[MEASURE: #1]}}}
+\newcommand{\todo}[1]{\textcolor[HTML]{B00020}{\textbf{[STUDENT: #1]}}}
+\newcommand{\pretend}[1]{\textcolor[HTML]{B00020}{\textbf{#1 (PRETEND)}}}
+% every measured number has a name. fill.py fills them in; until then they are gaps
+\newcommand{\nUse}{\gap{pulls}}\newcommand{\nFull}{\gap{rounds}}\newcommand{\nLim}{\gap{pulls}}\newcommand{\nOut}{\gap{pulls}}\newcommand{\soil}{\gap{soil}}
+\newcommand{\rThick}{\gap{ratio}}\newcommand{\cThick}{\gap{range}}\newcommand{\nThick}{\gap{rounds}}\newcommand{\sThick}{\gap{clear or not}}
+\newcommand{\rMid}{\gap{ratio}}\newcommand{\cMid}{\gap{range}}\newcommand{\nMid}{\gap{rounds}}\newcommand{\sMid}{\gap{clear or not}}
+\newcommand{\step}{\gap{1 or 2}}\newcommand{\rScat}{\gap{scatter}}\newcommand{\kind}{none}
+\newcommand{\tabmiddle}{Thick stick & 6.1 (1.5 to 11) & & & \\ Long screw & 6.1 (1.1 to 11) & & & \\ Middle stick & 5.0 (1.2 to 9.4) & & & \\}
+\newcommand{\tabrounds}{1 & & & \\ 2 & & & \\ 3 & & & \\ 4 & & & \\ 5 & & & \\ 6 & & & \\\midrule 7 & & & \\ 8 & & & \\ 9 & & & \\ 10 & & & \\ 11 & & & \\ 12 & & & \\\midrule 41 to 48 & \multicolumn{3}{l}{only from half way on} \\}
+\newif\iffilled\IfFileExists{\resultsdir/numbers.tex}{\filledtrue\input{\resultsdir/numbers.tex}}{}
+% a paragraph of the discussion: all of them in the empty paper, only the right one in the filled paper
+\newcommand{\this}{}\newcommand{\branch}[3]{\renewcommand{\this}{#1}\ifx\kind\this #3\par\else\iffilled\else\textbf{#2} \emph{#3}\par\fi\fi}
+\begin{document}
+\title{Does the Thread Count? A Printed Screw and Two Plain Sticks, Pulled Level out of One Garden}
+\author{\IEEEauthorblockN{\todo{name}}\IEEEauthorblockA{\todo{school}}}
+\maketitle
+\noindent\fcolorbox[HTML]{B00020}{FFF5F5}{\parbox{0.95\linewidth}{\small\textbf{\iffilled Filled by the program, not finished.\else Registered plan. Nothing has been pulled.\fi} Red text marks what is missing. This text was drafted by an AI tool. It must not be handed in like this: the student reads the sources, does the test and writes every sentence new.\\[2pt] Fixed on: \rule{2.1cm}{.4pt} \ Signed, student: \rule{2.1cm}{.4pt}\\[2pt] Seen by, adult: \rule{2.1cm}{.4pt} \ Dice: \rule{2.4cm}{.4pt}}}\vspace{4pt}
+
+\begin{abstract}
+A small robot that is stuck in soft ground could pull itself out if a pin in the ground held its rope. The rope pulls level. Then it is an open question what counts on a printed ground screw: its whole width, or only its core. This is the plan of a small test in one garden. A screw 25\,mm wide with a core of 18\,mm will be pulled level beside a plain stick 25\,mm wide and a plain stick 18\,mm wide, all 80\,mm deep. Twelve rounds of three pulls are planned on two mornings, in an order thrown with a die. Only if they do not decide but come at least half way to a clear answer, eight more rounds follow on one more day, and then the test ends. A person who does not know the piece will read the scale from film and decide which pulls count. A classic formula gives the narrow stick about 0.83 of the pull of the wide one. That is a small difference, and even twenty rounds may not be enough to see it. We will report both ratios with their 97\,\% ranges, whatever they are.
+\iffilled{} The screw, turned in, held \rThick{} times the pull of the wide stick (\cThick, \nThick{} rounds) and \rMid{} times that of the narrow one (\cMid, \nMid{} rounds), both hammered in.\else{} \todo{after the test, and only then: one sentence with the two ratios, their ranges and the number of rounds}\fi
+\end{abstract}
+
+\section{The question}
+Wheels need the ground to push against. In loose ground they can dig themselves in, and a light robot may then need something in the ground to pull on. Of 25 public reports of stuck robots that we read, only 3 were in loose soil~\cite{cases}. So this is one small part of the problem.
+
+A screw is a tempting anchor, because a motor can turn it in and out again. But a thread is known for the pull \emph{upward}, and a robot's rope pulls \emph{level}. We ask: \textbf{pulled level out of garden soil, does a small printed screw hold like a stick as wide as the whole screw, or like a stick as thick as its core?}
+
+\section{What others measured}
+\textbf{More metal, more hold.} Model screws with 33\,mm plates on a 13.8\,mm shaft held more level pull in clay than the bare shaft~\cite{prasad}. Fins added 32 to 207\,\% to model piles in sand~\cite{qin}. In both tests the winner was also the wider pile. So they do not say whether the shape helped or only the width.
+
+\textbf{Whole width or core?} Pressed \emph{down}, a threaded pile breaks the soil outside its thread~\cite{wang}, and a small one carried about 1.5 times as much as a plain pile of the same outside width~\cite{bai}. That speaks for the whole width. Pulled \emph{level} in sand, a pile with one deep plate can be calculated like its bare shaft~\cite{hu}. That speaks for the core. The nearest study pulled 46 threaded steel piles level at three sites and calls the effect of the thread minimal, but no plain pile stood beside them~\cite{khidri}.
+
+\textbf{The way in matters too.} Wooden stakes driven straight down held about twice as much as stakes driven at a slant. The authors blame the soil that is broken up on the way in~\cite{smiley}. Turning and hammering disturb the soil in different ways, so this belongs to our question as well.
+
+\textbf{Pulls scatter.} The same stakes, pulled up at a slant, scattered by 33 to 42\,\% in five of six groups, and by 75\,\% in the sixth. Road posts pulled twice in prepared soil differed by about 28\,\%, by our own sum from the printed pairs~\cite{tti}.
+
+We did not find a level pull of a small screw beside a stick of its full width \emph{and} a stick of its core. We searched in English only. \todo{search again before you write this sentence}
+
+\section{Our sums, made before the test}
+The formula of Brinch Hansen adds up the push of the soil along a stiff pin. Wooden model piles in dry sand agreed with it~\cite{hansen}. With guessed values for settled garden soil it gives the wide stick 6.1\,kg and the narrow stick 5.0\,kg. A second formula gives about a quarter of that. Set against 66 pulls that others measured, the first one fits within about 1.5 times, and the second gives far too little in garden soil. But the soil values are guesses, so the range is wide: 1.5 to 11\,kg for the wide stick. The ratio is a sharper one, because strong or weak soil cancels out: narrow through wide 0.83 (0.66 to 0.96).
+
+Three answers are possible. (A) The soil between the threads moves with the screw: it holds like the wide stick. (B) The thread cuts through: it holds like the narrow stick. (C) Something else happens, for example because the screw is turned in and the sticks are hammered in.
+
+\textbf{Our sums have been wrong before.} For weeks a computer model of this project gave 49\,N for another anchor. Somebody had typed that force in. Worked out from the soil it is 38\,N, and that is not tested either.
+
+\begin{figure*}[t]\centering\adjincludegraphics[trim={0 0 {.612\width} 0},clip,height=3.9cm]{../../../next_version/anchor_tests/img/pieces.png}\hfill\includegraphics[height=3.9cm]{../../../next_version/anchor_tests/img/how_upright.png}
+\caption{Left: pieces of the garden plate. This paper uses three of them: thick stick, long screw and the grey middle stick. Right: one pull. Drawings, not photos. \todo{replace the right one by a photo with a ruler}}\label{fig:setup}\end{figure*}
+
+\section{The test}
+\textbf{Pieces.} Three pieces are printed in PLA, 100\,\% full, 0.28\,mm layers, 4 walls: the thick stick (25\,mm), the long screw (25\,mm outside, 18\,mm core, one turn every 10\,mm) and the middle stick (18\,mm). All stand 80\,mm deep, the last 18\,mm is the point. \gap{real widths, with a caliper}
+
+\textbf{Ground.} One patch in one garden, moist, not dug for months. We write down the thumb test, the days since rain, and a jar test for sand and fine soil. \gap{soil, sand share, days since rain, date}
+
+\textbf{One pull.} The sticks are hammered in with a block of wood. The screw is turned in clockwise and never turned back. A loop of cord lies in the groove 5\,mm above the ground. A luggage scale is pulled level along a board, 1\,cm every 2 seconds. The result is the highest number in the first 5\,cm. We stop at 15\,kg.
+
+\textbf{Rounds.} One round is each piece once, in an order thrown with a die, every pull in fresh ground 40\,cm from any hole. Rounds 1 to 6 are pulled on day one, 7 to 12 on day two. A round is never split between two days. If step 1 of the analysis does not decide but comes at least half way, rounds 41 to 48 are pulled on one more day, on fresh ground beside the first, by the same rules. In rounds 11 and 12 the thick stick is also pulled once out of a hole that the screw has made. Two such pulls show only a very large effect, so they are only described.
+
+\textbf{Who decides.} The film shows the scale and a slip with a number, not the piece. A person without the form reads all films in the order of the slips and writes down the kilos, and ``counts'', ``jerk'' or ``stone''. Only then is the form opened. Nobody takes a pull out because its number looks odd. After a stone, a jerk or something broken the round is done again with a new number, and both are reported.
+
+\textbf{Scale.} Two litres of water must show about 2.0\,kg before, between and after. \gap{the three readings}
+
+\section{The analysis, fixed in advance}
+For every round we take $\ln(\text{screw}/\text{stick})$, once for each stick. From the mean $m$ and the standard deviation $s$ of $n$ rounds, the ratio is $e^{m}$ and its 97\,\% range $e^{m\pm t\,s/\sqrt n}$, with $t=2.491$ for 12 rounds and $2.346$ for 20. Under 5 rounds there is no verdict. A round in which one of the two pieces reached 15\,kg is not in that ratio, but it is counted aloud. ``Clearly more'' means that the whole range lies above 1, ``clearly less'' that it lies below 1.
+
+
+\textbf{Step 1,} after 12 rounds: is the answer yes, no or between? Then the test is finished. \textbf{Is it ``not decided''?} Then two products, which anybody can work out from the printed ranges, say how near it came. Middle stick: the ratio times the \emph{low} end of its range. Thick stick: the ratio times the \emph{high} end. The first is 1 or more, or the second is 1 or less: the test came at least \textbf{half way}. \textbf{Under half way after round 12 = stop, answer: no clear difference in this ground.} \textbf{Step 2,} only from half way on: eight more rounds, and the same sum once more over all 20. That is the last answer, also if it is ``not decided''. Nobody pulls a round after that. Whoever looks twice is fooled more often by luck. With 95\,\% ranges two equal pieces would look different in 8 of 100 gardens. With 97\,\% it is at most 5: a wrong yes in 2 or 3, a wrong no in 2 or 3. Stopping early can only take such cases away.
+\begin{itemize}
+\item \textbf{Clear yes:} the screw holds clearly more than the middle stick. The thread adds something to the core.
+\item \textbf{Clear no:} it holds clearly less than the thick stick, and not clearly more than the middle one.
+\item \textbf{Between:} clearly more than the middle stick and clearly less than the thick one.
+\item \textbf{Not decided:} anything else after step 2. Under half way after step 1 it is called ``no clear difference in this ground''.
+\end{itemize}
+If the answer hangs on one number that lies 2.5 times above or below its neighbours, it counts as not decided. We never write that two pieces hold ``the same''. The program was written and tried with invented numbers before the test. Anything found by looking around later is called ``found afterwards''.
+
+\textbf{What the two steps can show.} Table~\ref{tab:power} comes from invented gardens. \textbf{If one pull scatters by 28\,\%, half of the gardens still end undecided,} and at 40\,\% about 7 of 10. We stop at 20 rounds all the same: 60 pulls are what two people can do well on three mornings.
+
+\begin{table}[t]\centering\caption{Of 100 invented gardens, both steps together. (A) or (B) is true, with our calculated difference of 1.21.}\label{tab:power}\small
+\begin{tabular}{@{}lccc@{}}\toprule Scatter of one pull & 20\,\% & 28\,\% & 40\,\%\\\midrule
+Right answer & 74 & 46 & 25\\ Not decided at the end & 24 & 52 & 73\\ Need step 2 & 42 & 48 & 43\\ Found in 80 of 100 gardens: & 1.23 & 1.33 & 1.51\\[-1pt] \quad a ratio of at least & & & \\ Ratio known after 20 rounds & 1.16 & 1.23 & 1.35\\[-1pt] \quad to a factor of & & & \\\bottomrule\end{tabular}\end{table}
+
+\section{Results}
+\nUse{} pulls were used, from \nFull{} rounds with all three pieces, in \soil. Left out: \nOut. Stopped at 15\,kg: \nLim. The answer came after step \step. Single pulls of the thick stick scattered by \rScat{} within a day. Table~\ref{tab:rounds} and Fig.~\ref{fig:all} show every pull.
+
+\begin{table}[t]\centering\caption{Middle pull in kg. Guess: calculated before the test, for settled soil.}\label{tab:middle}\small
+\begin{tabular}{@{}lcccc@{}}\toprule Piece & Our guess & Day one & Day two & Step 2\\\midrule \tabmiddle\bottomrule\end{tabular}\end{table}
+
+\begin{table}[t]\centering\caption{Every pull in kg. L = stopped at 15\,kg, x = left out.}\label{tab:rounds}\small
+\begin{tabular}{@{}lp{1.5cm}p{1.5cm}p{1.6cm}@{}}\toprule Round & Thick stick & Long screw & Middle stick\\\midrule \tabrounds\bottomrule\end{tabular}\end{table}
+
+\begin{figure*}[t]\centering\iffilled\includegraphics[width=0.95\textwidth]{\resultsdir/figure.png}\else\fcolorbox[HTML]{B00020}{FFFFFF}{\parbox[c][2.6cm][c]{0.93\textwidth}{\centering\gap{figure, drawn by the fixed program}}}\fi
+\caption{Left: every pull. Right: the long screw against the two sticks, with the 97\,\% range. Grey: calculated before the test.}\label{fig:all}\end{figure*}
+
+\textbf{Screw and thick stick.} The long screw, turned in, held \rThick{} times as much as the thick stick, hammered in (97\,\% range \cThick, \nThick{} rounds): \sThick.
+
+\textbf{Screw and middle stick.} It held \rMid{} times as much as the middle stick, hammered in (\cMid, \nMid{} rounds): \sMid.
+
+\section{What it means}
+\iffilled\else\todo{Write this only after the test. The program keeps the one paragraph that fits. Say it in your own words.}\par\fi
+\branch{yes}{If clear yes.}{In this garden the screw held more than a stick as thick as its core. So something around the core adds hold, also in a level pull. It may be the thread, or the way in: the screw was turned in and the sticks were hammered in, and this test cannot separate the two. The comparison with the thick stick says how much of the full width is reached. A next test would press the narrow stick into a hole made by a screw.}
+\branch{no}{If clear no.}{In this garden the screw held less than a plain stick as wide as itself. For a rope that pulls level, a thread then costs hold instead of adding it. The screw keeps one advantage that we did not measure here: a motor can turn it in and out. Who wants the most hold for a given hole should hammer in a plain stick.}
+\branch{between}{If between.}{The screw held more than its core alone and less than a stick of its full width. So a part of the thread counts. Give the two ranges and no rule.}
+\branch{stop}{If under half way after round 12.}{We saw no clear difference in this ground, and stopped after round 12 as the plan says. This is not a proof that the pieces are equal. The ranges say what is ruled out. Eight more rounds would have decided in only 6 of 100 such gardens, by our sums.}
+\branch{muddle}{If not decided after step 2.}{We could not tell the screw from one of the two sticks. This is not a proof that they are equal. The ranges say what is ruled out. A screw that holds 1.5 times as much as the thick stick would have shown itself in nearly every such garden, if one pull scatters by 40\,\% or less. Table~\ref{tab:power} says how large a difference our 20 rounds could find. No round is added now. The larger plan with ten strips exists~\cite{bigplan}.}
+
+\textbf{Against our sums.} \todo{after the test: which of the kilos in Table~\ref{tab:middle} lie outside the calculated range? Which of the two formulas is closer? Say it also if both are wrong}
+
+\section{Limits}
+One garden, two or three mornings, one size, one depth. The sticks were hammered in and the screw was turned in, so a difference is a difference between \emph{anchors as they are used}, not between shapes. The person who pulls sees the piece; only the reading is blind. The pieces are plastic. A luggage scale is slow, and the pull is one slow pull, not a jerk. Three pieces give two comparisons from the same screw, so the two answers hang together. The soil values in our sums are guesses. Nothing here is a result for sand, for a slope, for the Moon, or for a robot. \gap{what went wrong on the day}
+
+\section{Safety and ethics}
+Everybody wears glasses. Nobody stands in line with the cord, and nobody wraps it round a hand. An adult is there for pulls over 5\,kg and has asked about cables and pipes. All holes are filled. No people or animals are studied. \todo{true? change it if not}
+
+\section*{Who did what}
+\todo{each author with the roles of the journal, for example: idea, plan, pulls, reading of films, analysis, writing. The adult who helps}
+
+\section*{Use of AI tools}
+A large part of this first text, the plan, the search for sources, the drawings of the pieces and the program for the analysis came from an AI helper (\todo{name and version}). It measured nothing. \todo{list what you did yourself, and what you changed} No AI tool is an author.
+
+\section*{Data and program}
+\todo{link to all pulls, films, the dated plan and the program}
+
+\begin{thebibliography}{99}\footnotesize
+\bibitem{cases} \todo{link to the list of 25 reports, with the data}
+\bibitem{prasad} Y. V. S. N. Prasad and others, ``Lateral capacity of helical piles in clays,'' \emph{J. Geotech. Eng.}, vol. 122, no. 11, 1996, doi:10.1061/(ASCE)0733-9410(1996)122:11(938). \url{https://www.osti.gov/biblio/404477}
+\bibitem{qin} H. Qin, C. Y. Hung, H. Wang, and J. Zhang, ``Response of laterally loaded finned piles in sand,'' \emph{Acta Geotech.}, vol. 19, pp. 1765--1786, 2024, doi:10.1007/s11440-023-01992-4.
+\bibitem{wang} S. Wang, Z. Feng, J. Tang, and Z. Zhao, ``Experimental study on bearing mechanism of screw cast-in-place piles under vertical loads,'' \emph{Chin. J. Geotech. Eng.}, vol. 43, no. 2, pp. 383--389, 2021, in Chinese, doi:10.11779/CJGE202102019.
+\bibitem{bai} F. Bai, Y. Lu, and J. Yang, ``Multi-scale investigation on bearing capacity and load-transfer mechanism of screw pile group via model tests and DEM simulation,'' \emph{Buildings}, vol. 15, art. 3581, 2025, doi:10.3390/buildings15193581.
+\bibitem{hu} W. Hu et al., ``Experimental and theoretical researches on horizontal bearing mechanism of single screw anchor pile,'' \emph{Chin. J. Geotech. Eng.}, vol. 42, no. 1, pp. 158--167, 2020, in Chinese, doi:10.11779/CJGE202001018.
+\bibitem{khidri} M. Khidri, ``Field investigation and numerical modelling of micro screw piles under axial and lateral loadings,'' Ph.D. dissertation, Univ. Alberta, 2022, ch. 5.
+\bibitem{smiley} E. T. Smiley, E. LeBrun, and E. Gilbert, ``Evaluation of extraction force for wooden guy anchors,'' \emph{J. Arboric.}, vol. 29, no. 5, p. 295, 2003. \url{https://auf.isa-arbor.com/content/isa/29/5/295.full.pdf}
+\bibitem{tti} Texas Transportation Institute, reports 343-1 (1983) and 405-1, on highway guardrail posts. \url{https://library.ctr.utexas.edu/hostedPDFs/tti/343-1.pdf}
+\bibitem{hansen} J. Brinch Hansen, ``The ultimate resistance of rigid piles against transversal forces,'' and N. H. Christensen, ``Model tests with transversally loaded rigid piles in sand,'' \emph{Danish Geotech. Inst. Bull.} 12, 1961. \url{https://www.geo.dk/media/1390/geodgibulletinno12.pdf}
+\bibitem{bigplan} \todo{link to the larger plan with ten strips, if you want to cite it}
+\end{thebibliography}
+\end{document}

@@ -9,13 +9,18 @@ Outputs: docs/build/GrappStar_Build_Guide.md, docs/build/GrappStar_Build_Guide.p
 
 The section texts live in docs/build/src/NN_*.md. Lines in them that start with '@' are directives:
   @include <repo path> [optional]   insert that file (headings pushed down under the current section)
+     ... number 9                    its headings "0.", "7b." become "9.0", "9.7b", also where its text says "section 7"
+     ... without A; B                leave out the sections with these headings; one line says so
   @image <repo path> <caption>      insert a picture (PNG or JPG)
   @includeglob <glob> [first]       insert every file (or the first) matching the glob
   @imageglob <glob> <caption>       insert every picture matching the glob
   @exists <repo path>               a 'present' note, or the placeholder
   @ballistics                       range numbers from base/out/ballistics.json
-  @csv <repo path>                  insert a CSV file as a table
-  @printlist base | dart            print tables from base/stages/plates.json and kedge/pack_v37
+  @csv <repo path> [without a, b]   insert a CSV file as a table, without these columns
+  @printlist base | dart            print tables from base/stages/plates.json and kedge/pack_v38
+  @bom                              every printed part and screw of the base (base/out/d51/BOM.md) in plain words
+  @ranges                           how far it should fly, one table (base/tools/stages.py and the physics)
+  @towcap                           how hard the winch may pull while the dart is close (worked out as the program does)
   @stage <folder>                   the sheet of a test stage of the base (base/stages/<folder>), as a section
   @assumed                          numbers still assumed in base/spec/params.py
   @status                           which source files exist right now
@@ -26,6 +31,7 @@ import csv
 import datetime
 import glob
 import json
+import math
 import os
 import re
 import runpy
@@ -106,6 +112,8 @@ def demote(md, base_level, src_dir):
     for line in md.splitlines():
         if line.strip().startswith("```"):
             in_code = not in_code
+        if line.strip() == "---" and not in_code:      # a line across the page in the file: nothing in the guide
+            continue
         m = None if in_code else re.match(r"^(#+)\s+(.*)$", line)
         if m:
             lvl = min(6, len(m.group(1)) - top + base_level)
@@ -118,15 +126,50 @@ def demote(md, base_level, src_dir):
 
 
 # ----------------------------------------------------------------------------------------------- directives
+def leave_out(md, heads, path):
+    """The text without the sections that have these headings (each with everything under it)."""
+    out, skip, in_code, left = [], 0, False, set(heads)
+    for line in md.splitlines():
+        if line.strip().startswith("```"):
+            in_code = not in_code
+        m = None if in_code else re.match(r"^(#+)\s+(.*?)\s*$", line)
+        if m and skip and len(m.group(1)) <= skip:
+            skip = 0
+        if m and not skip and m.group(2) in heads:
+            skip = len(m.group(1))
+            left.discard(m.group(2))
+        if not skip:
+            out.append(line)
+    assert not left, f"{path} has no heading {sorted(left)}: look at the @include line in docs/build/src"
+    return "\n".join(out)
+
+
+def renumber(md, n):
+    """A file with its own numbers 0 to 13 inside section n: "## 7b. Lens" becomes "9.7b Lens", and so does every "section 7b" that means
+    this file (not one behind the name of another file)."""
+    md = re.sub(r"(?m)^(##) (\d+b?)\. ", rf"\1 {n}.\2 ", md)
+    return re.sub(r"(?<!\.md` )(?<!\.md )\b(sections?) (\d+b?)\b(?!\.\d)", rf"\1 {n}.\2", md)
+
+
 def d_include(args, level):
-    path = args[0]
+    path, rest = args[0], " ".join(args[1:])
     optional = "optional" in args[1:]
     full = os.path.join(ROOT, path)
     if not os.path.exists(full):
         return "" if optional else placeholder(path, who_writes(path))
     with open(full, encoding="utf-8") as f:
         md = f.read()
-    return f"\n*From `{path}`:*\n\n" + demote(md, level + 1, os.path.dirname(full)) + "\n"
+    without = re.search(r"\bwithout (.+)$", rest)
+    note = ""
+    if without:
+        heads = [h.strip() for h in without.group(1).split(";")]
+        md = leave_out(md, heads, path)
+        plain = [re.sub(r"^\d+b?\. ", "", h) for h in heads if h != "Contents"]
+        note = f"\nLeft out here, you do not need it to build ({path} has it): {'; '.join(plain)}.\n" if plain else ""
+    number = re.search(r"\bnumber (\d+)\b", rest)
+    if number:
+        md = renumber(md, number.group(1))
+    return f"\n*From `{path}`:*\n\n" + demote(md, level + 1, os.path.dirname(full)) + "\n" + note
 
 
 def d_image(args, level):
@@ -145,18 +188,35 @@ def _table(rows, header):
     return s
 
 
+DART_FILES = {                             # file of kedge/pack_v38 -> when
+    "3_dart_test_build_PLA": "the whole dart in plastic. **Printed already**, the version before this one (`kedge/pack_v37`). Print this one only when you are told to",
+    "3_dart_soft_parts_TPU": "yes: the rubbery nose and two battery clamps",
+    "1_dart_fit_test_PLA": "only if parts of the plastic dart did not fit: it shows which gaps your printer needs",
+    "1_dart_fit_test_socket_piece_only_PLA": "only if the holes for the white plug sockets were wrong",
+    "1_dart_fit_test_soft_pieces_TPU": "together with the fit test",
+    "round10_strong_black_parts_PPA-CF": "**not yet**: the five measurements of the plastic dart come first, they set its gaps",
+    "round10_covers_PETG": "**not yet**: together with the strong black parts",
+    "round10_drills_PLA": "**not yet**: after the drill test in the garden and the five measurements",
+}
+
+
 def printlist_dart():
-    rep = os.path.join(ROOT, "kedge/pack_v37/print_report.json")
+    """The dart's files with a word on when, and its parts (kedge/pack_v38: the newest checked version)."""
+    pack = "kedge/pack_v38"
+    rep = os.path.join(ROOT, pack, "print_report.json")
     if not os.path.exists(rep):
-        return placeholder("kedge/pack_v37/print_report.json", "dart v37 pack")
+        return placeholder(pack + "/print_report.json", "dart v37 pack")
     d = json.load(open(rep))
-    rows = [(n, p.get("material", ""), " x ".join(f"{v:.0f}" for v in p.get("size_mm", [])), p.get("grams", ""), p.get("supports", ""))
+    rows = [(n, p.get("material", ""), " x ".join(f"{v:.0f}" for v in p.get("size_mm", [])), p.get("grams", ""),
+             ("tree, build plate only" if p.get("plate_reachable_mm2", 0) > 25 else "none") + (f", brim {p['brim_mm']} mm" if p.get("brim_mm") else ""))      # the same rule as supports() in kedge/round37.py
             for n, p in d.get("parts", {}).items()]
-    plates = sorted(glob.glob(os.path.join(ROOT, "kedge/pack_v37/*.3mf")))
-    s = "The dart's print files (in `kedge/pack_v37/`; `KEDGE_v37_what_is_in_each_file.pdf` shows each one). The number is the order: 1 fit test, 2 drills, 3 test build in PLA, 4 to 6 the real dart:\n\n"
-    s += "".join(f"- `{rel(p)}`\n" for p in plates) + "\n"
-    s += _table(rows, ["Dart part", "Material", "Size on bed mm", "Grams", "Supports"])
-    s += "\nSettings and print poses: run sheet sections 0 and 1. Everything at 100 % infill.\n"
+    files = {os.path.basename(p)[:-4]: rel(p) for p in glob.glob(os.path.join(ROOT, pack, "**", "*.3mf"), recursive=True)}
+    s = ("**Do not print the strong black dart yet, nor its covers and drills.** They wait for five measurements of the plastic dart "
+         "(`kedge/pack_v37/KEDGE_v37_after_the_print.pdf`) and lie in the folder `WAIT_for_the_five_sizes`. \"Start here\" says what is next.\n\n"
+         f"The dart's print files (in `{pack}`; `KEDGE_round10_what_is_in_each_file.pdf` in that folder shows each one):\n\n")
+    s += _table([(f"`{f}.3mf`", DART_FILES.get(f, "ask first")) for f in sorted(files, key=lambda f: list(DART_FILES).index(f) if f in DART_FILES else 99)], ["File", "Print it now?"])
+    s += "\nWhat is in them (look up the size or the supports of one part here, nothing to set):\n\n"
+    s += _table(rows, ["Dart part", "Material", "Size on bed mm", "g", "Supports"])
     return s
 
 
@@ -165,7 +225,7 @@ WAIT = {                                   # plates that are not printed at once
     "1b_fit_test_PPACF": "a few small pieces: the first print in PPA-CF",
     "2c_check_sheet": "after the photos of the motor", "2d_cover_and_disc": "after the photos of the motor",
     "2e_final_set": "when the PLA set of stage 2 fits", "3b_winch_try": "for the first tests of stage 3", "3d_winch_final": "when the PLA set of stage 3 works",
-    "4f_moving_try": "for the tests up to one spring", "4h_moving_final": "before the second spring",
+    "4f_moving_try": "for the tests WITHOUT springs. No spring ever goes on these plain plastic parts", "4h_moving_final": "before the FIRST spring",
 }
 
 
@@ -205,6 +265,7 @@ def d_stage(args, level):
     if not os.path.exists(os.path.join(ROOT, path)):
         return placeholder(path, "cad (base/tools/stages.py)")
     md = demote(open(os.path.join(ROOT, path), encoding="utf-8").read(), level + 1, os.path.join(ROOT, os.path.dirname(path)))
+    md = re.sub(r"(?m)^(#+ It is drawn and the motor does not run any more)$", r"@@pagebreak\n\n\1", md)      # the emergency list: the whole of it on one page
     head, _, rest = md.partition("\n")
     return f"\n{head}\n\nFiles: `base/stages/{n}`. The same text to print: `{n}.pdf` in that folder.\n{rest}\n"
 
@@ -263,12 +324,74 @@ def d_ballistics(args, level):
             f"degrees{v}. These numbers change after the spring and wiper measurements; rebuild the guide.")
 
 
+BOM_WORDS = [                              # words of the drawing -> plain words, only in this guide (the file is made by base/tools/bom.py)
+    (r" \(D\d+\)", ""),
+    (r"Main gear, one print on its big gear: 44T m2\.5 from the motor unit, SW_INDEX cam, 30T m2\.5 to the winch, hex socket",
+     "Main gear, one print: 44 teeth towards the motor, six bumps for the contact lever, 30 teeth towards the winch, a six sided hole"),
+    (r"the main gear's d26 stub", "the round stub that the main gear turns on"),
+    (r"plain bearing d20\.5 for the shaft\. FOLLOWS THE MOTOR: reprint when it is measured", "a plain round hole for the shaft. Print it again when the motor is measured"),
+    (r"FOLLOWS THE MOTOR: reprint when it is measured", "Print it again when the motor is measured"),
+    (r"Shaft d20 with its flange", "Shaft, 20 mm thick, with its flange"),
+    (r"Pinion 16T m2\.5, prints gear down; held by the filament pins", "Small gear on the motor, 16 teeth, prints gear down; held by the two bits of filament"),
+    (r"Big gear m2\.5: ", "Big gear: "),
+]
+
+
+def d_bom(args, level):
+    """BOM.md of the base with plain words for the words of the drawing."""
+    path = "base/out/d51/BOM.md"
+    out = d_include([path], level)
+    for a, b in BOM_WORDS:
+        out = re.sub(a, b, out)
+    return out
+
+
+def read_defines(path):
+    """{'P_PHYS_LIP_DROP_M': 0.566, ...}: the numbers the program is built with."""
+    txt = open(os.path.join(ROOT, path), encoding="utf-8").read()
+    return {k: float(v) for k, v in re.findall(r"(?m)^#define\s+(P_\w+)\s+(-?[\d.]+)f?\s*$", txt)}
+
+
+def tow_cap(springs, dart_m):
+    """Highest pull (N) the base allows while the dart is this far in front (None: it does not know). The same sum as towCapN() in
+    firmware/base/grappstar_base/base_logic.h."""
+    p = read_defines("firmware/base/grappstar_base/params_gen.h")
+    a = math.radians(p["P_D51_RAIL_DEG"]) + math.atan(p["P_PHYS_LIP_DROP_M"] / max(dart_m or 0, 0.01))
+    push = p["P_PHYS_TOW_PUSH_MAX_N"] * min(max(springs, 1), p["P_PHYS_SPRINGS"]) / p["P_PHYS_TOW_PUSH_SPRINGS"]
+    return min(push / max(p["P_PHYS_LINE_GAIN"] - math.cos(a), 1e-3), p["P_D51_TENSION_TOW_LIMIT_MAX_N"])
+
+
+def d_towcap(args, level):
+    if not exists("firmware/base/grappstar_base/params_gen.h"):
+        return placeholder("firmware/base/grappstar_base/params_gen.h", "fw-base")
+    rows = [("not known" if m is None else f"{m:g} m", *(f"{tow_cap(n, m):.0f} N" for n in (3, 2, 1))) for m in (None, 0.5, 1, 2, 3, 4, 5)]
+    return "\n" + _table(rows, ["The dart lies in front of the launcher", "three springs", "two springs", "one spring"])
+
+
+def d_ranges(args, level):
+    """How far the dummy or the dart should fly, all numbers in one table: on the floor from base/tools/stages.py (RANGE_FLOOR), on the rover
+    from the physics (RANGE_NOTE.md)."""
+    note = first_table_after("base/out/d51/physics/RANGE_NOTE.md", r"^Dart KEDGE")
+    st = os.path.join(ROOT, "base/tools/stages.py")
+    m = re.search(r"(?m)^RANGE_FLOOR = (\{.*?\})", open(st, encoding="utf-8").read()) if os.path.exists(st) else None
+    if not note or not m:
+        return placeholder("base/out/d51/physics/RANGE_NOTE.md", "physics")
+    floor = eval(m.group(1), {"__builtins__": {}})
+    rover = {int(c[0]): c for c in ([x.strip() for x in l.strip().strip("|").split("|")] for l in note.splitlines()[2:])}
+    rows = [(n, f"{floor[n][1]:.1f} m", f"{floor[n][0]:.1f} m", f"{float(rover[n][3]):.1f} m", f"{float(rover[n][2]):.1f}", f"{float(rover[n][5]):.1f} m") for n in sorted(floor)]
+    return "\n" + _table(rows, ["Springs", "on the floor, without the line (stage 4)", "on the floor, tied to the line (stage 5)", "on the rover, tied to the line", "speed, m/s", "highest point"])
+
+
 def d_csv(args, level):
     path = args[0]
     full = os.path.join(ROOT, path)
     if not os.path.exists(full):
         return placeholder(path, who_writes(path))
     rows = [r for r in csv.reader(open(full, encoding="utf-8")) if r]
+    drop = {c.strip(" ,") for c in args[2:]} if args[1:2] == ["without"] else set()
+    assert drop <= set(rows[0]), (path, drop)
+    keep = [i for i, c in enumerate(rows[0]) if c not in drop]
+    rows = [[r[i] if i < len(r) else "" for i in keep] for r in rows]
     return f"\n*From `{path}`:*\n\n" + _table(rows[1:], rows[0])
 
 
@@ -309,7 +432,7 @@ def d_date(args, level):
     return f"\nBuilt {now.strftime('%Y-%m-%d %H:%M')} Sydney time from commit `{commit}`.\n"
 
 
-DIRECTIVES = {"include": d_include, "ballistics": d_ballistics, "exists": d_exists, "includeglob": d_includeglob, "imageglob": d_imageglob, "csv": d_csv, "image": d_image, "printlist": d_printlist, "stage": d_stage, "assumed": d_assumed,
+DIRECTIVES = {"include": d_include, "ballistics": d_ballistics, "exists": d_exists, "includeglob": d_includeglob, "imageglob": d_imageglob, "csv": d_csv, "bom": d_bom, "ranges": d_ranges, "towcap": d_towcap, "image": d_image, "printlist": d_printlist, "stage": d_stage, "assumed": d_assumed,
               "status": d_status, "date": d_date}
 
 
@@ -454,6 +577,17 @@ def build_pdf(md, out=None, doc_title=TITLE):
                 if not getattr(f, "_outline_only", False):
                     self.notify("TOCEntry", (lvl, f.getPlainText(), self.page, key))
 
+    FOLD = "\u2028"
+
+    def fold(cmd, n=34):
+        """A command without blanks, cut behind its commas into lines of about n characters."""
+        out = [""]
+        for bit in re.findall(r"[^,]+,?", cmd):
+            if out[-1] and len(out[-1]) + len(bit) > n:
+                out.append("")
+            out[-1] += bit
+        return FOLD.join(out)
+
     def table_flow(rows):
         ncol = max(len(r) for r in rows)
         rows = [r + [""] * (ncol - len(r)) for r in rows]
@@ -464,8 +598,11 @@ def build_pdf(md, out=None, doc_title=TITLE):
         # never narrower than the longest word in the column (about 0.55 em per character at 8 pt)
         def wmin(c):
             words = [q for q in plain(c).split(" ") if q] or [""]
-            return max(len(w) for w in words) * (5.0 if "`" in c else 4.6) + 8
+            return max(max(len(w) * (5.0 if "`" in c else 4.6), pdfmetrics.stringWidth(w, "Sans-Bold", 8)) for w in words) + 8
         mins = [max(wmin(r[i]) for r in rows) for i in range(ncol)]
+        if sum(mins) > W:                          # a long command would push the table off the paper: print it on two or three lines
+            rows = [[re.sub(r"`([^` ]{35,})`", lambda m: "`" + fold(m.group(1)) + "`", c) for c in r] for r in rows]
+            mins = [max(wmin(r[i].replace(FOLD, " ")) for r in rows) for i in range(ncol)]
         tot = sum(lens)
         widths = [W * l / tot for l in lens]
         for _ in range(5):
@@ -483,11 +620,14 @@ def build_pdf(md, out=None, doc_title=TITLE):
                     widths[i] -= (widths[i] - mins[i]) * f
             for i in short:
                 widths[i] = mins[i]
-        data = [[Paragraph(inline(c), small_b if ri == 0 else small) for c in r] for ri, r in enumerate(rows)]
+        if sum(widths) > W:
+            widths = [w * W / sum(widths) for w in widths]
+        rows = [r if any(r) else ["\u00a0" + FOLD + "\u00a0"] + r[1:] for r in rows]      # a row to write in: high enough for a pen
+        data = [[Paragraph(inline(c).replace(FOLD, "<br/>"), small_b if ri == 0 else small) for c in r] for ri, r in enumerate(rows)]
         t = Table(data, colWidths=widths, repeatRows=1)
         t.setStyle(TableStyle([("FONTNAME", (0, 0), (-1, -1), "Sans"), ("GRID", (0, 0), (-1, -1), 0.4, k), ("VALIGN", (0, 0), (-1, -1), "TOP"),
                                ("LEFTPADDING", (0, 0), (-1, -1), 3), ("RIGHTPADDING", (0, 0), (-1, -1), 3),
-                               ("TOPPADDING", (0, 0), (-1, -1), 2), ("BOTTOMPADDING", (0, 0), (-1, -1), 2)]))
+                               ("TOPPADDING", (0, 0), (-1, -1), 2), ("BOTTOMPADDING", (0, 0), (-1, -1), 2)] + ([("NOSPLIT", (0, 0), (-1, -1))] if len(rows) <= 4 else [])))
         return t
 
     PIC = re.compile(r'^!\[([^\]]*)\]\((\S+?)(?: "(\d+) mm")?\)$')       # a title such as "96 mm" is the width on paper
@@ -525,6 +665,13 @@ def build_pdf(md, out=None, doc_title=TITLE):
             pic.keepWithNext = 1                   # heading, picture and caption stay together (one flat group: nested ones split again)
             return [pic, Paragraph(inline(caption), small) if caption else Spacer(1, 1), Spacer(1, 4)]
         maxh = 200 * mm
+        if re.search(r"electronics/\w+_[a-e]\.png$", path):
+            # a part of a wiring diagram (make_electronics.parts, 150 dpi, 14 pt letters): upright, letters never over 10.5 pt, caption kept with it
+            s = min(W / iw, 200 * mm / ih, 72 / 150 * 0.75)
+            pic = Image(full, width=iw * s, height=ih * s)
+            cap = Paragraph("<b>%s</b>" % inline(caption), body)
+            cap.keepWithNext = 1
+            return [cap, pic, Spacer(1, 8)]
         if iw > 1.6 * ih and iw > 1500:
             # wide diagram: turn it a quarter turn and give it a page of its own
             from PIL import Image as PILImage
@@ -577,6 +724,7 @@ def build_pdf(md, out=None, doc_title=TITLE):
                 if lvl == 1:
                     story.append(PageBreak())
                 p = Paragraph(inline(txt), hs[lvl])
+                p._head = True
                 if lvl <= 2:
                     p._toc = lvl
                 story.append(p)
@@ -603,7 +751,7 @@ def build_pdf(md, out=None, doc_title=TITLE):
             rows = []
             while i < len(lines) and lines[i].strip().startswith("|"):
                 r = lines[i].strip()
-                if not re.match(r"^\|[\s:|-]+\|$", r):
+                if not re.match(r"^\|(?=.*-)[\s:|-]+\|$", r):      # the line under the head of a table (a row of empty cells is a row to write in)
                     rows.append([c.strip() for c in r.strip("|").split("|")])
                 i += 1
             if rows:
@@ -643,6 +791,23 @@ def build_pdf(md, out=None, doc_title=TITLE):
         para.append(s)
         i += 1
     flush()
+
+    # A heading stays with the START of a long table under it: a table that needs more than a page was moved to the next page as a whole, and its
+    # heading stood alone over an empty page.
+    from reportlab.platypus import CondPageBreak
+    room = A4[1] - 32 * mm - 12
+    n = len(story) - 1
+    while n > 0:
+        if isinstance(story[n], Table) and story[n].wrap(W, 10 ** 6)[1] > room:
+            j = n
+            while j > 0 and isinstance(story[j - 1], Paragraph) and getattr(story[j - 1], "_head", False):
+                j -= 1
+                story[j].keepWithNext = 0
+            if j < n:
+                need = sum(p.wrap(W, 10 ** 6)[1] + p.style.spaceBefore + p.style.spaceAfter for p in story[j:n]) + sum(story[n]._rowHeights[:4])
+                story.insert(j, CondPageBreak(min(need, room)))
+                n = j
+        n -= 1
 
     tmp = out or (OUT_PDF + ".main.pdf")
     doc = Doc(tmp)
@@ -744,7 +909,7 @@ Never: the motor's green wire connected; a plug pulled with the battery in (only
 
 {dart_pins or placeholder("firmware/dart/WIRING.md", "fw-dart")}
 
-Power: 2 x 18350 in series (2S, 6.0 to 8.4 V), OTOTEC BMS, JST-XH loop plug = ON switch, then MP1584 IN+ and from that pad
+Power: 2 x 18350 in series (**7.4 to 8.4 V before use, under 7.4 V charge first**; all numbers: `docs/build/ELECTRONICS_BUILD.pdf` 4.1, charging 4.10), OTOTEC BMS, JST-XH loop plug = ON switch, then MP1584 IN+ and from that pad
 on to INA219 VIN+; INA219 VIN- is the motor rail to DRV#1 VIN and DRV#2 VIN (no buck for the motors). MP1584 at 5.04 V:
 OUT+ through a Schottky diode (stripe toward the XIAO) to XIAO 5V, and to the VTX and camera. Capacitor from XIAO 5V
 (long leg) to XIAO GND (striped leg). Ground: BMS P- to MP1584 IN-; from MP1584 OUT- to both drivers, the XIAO and the VTX
@@ -765,9 +930,9 @@ On the Jetson, in `~/GrappStar/jetson`. One program on the base port at a time. 
 
 **Stop:** 1. `stop` or `estop` (or STOP on the operator page). 2. Pull lead #2's XT60 (motor off). 3. Main battery.
 Cutting power does NOT release a drawn launcher or a tight line, and there is no way to let it down: a drawn launcher is emptied by
-firing it. **Before walking up:** `stop`, lead #2 out, `phase` REST and `H` closed, line loose, dart IDLE or its loop
-plug out. Never fire without the dart and the tether. Stand beside, never in line with, a towing line. **Red safety bar:** in
-before anyone goes near a drawn launcher (into the window just in front of the yoke; none is free: nobody goes near), out before `fire`; it stops the sled, not the dart, so nobody in front.
+firing it. **Before walking up:** `stop`, lead #2 out, `phase` REST and `H` closed (the contact at the front of the rail is pressed), line loose, dart IDLE or its loop
+plug out. Never fire without the dart and the tether. Stand beside, never in line with, a towing line. **Red safety bar:** `stop`, lead #2 out, then the bar in
+before anyone goes near a drawn launcher (into the free window just in front of the sled, the part that slides and carries the dart; none is free: nobody goes near), out before `fire`; it stops the sled, not the dart, so nobody in front.
 
 ## Jetson
 
@@ -798,7 +963,7 @@ before anyone goes near a drawn launcher (into the window just in front of the y
 | `{"cmd":"retrieve","duty":0.3}` | reel in, then the slow approach until the dart seats (SW_SEATED) |
 | `{"cmd":"jog","dir":-1,"ms":300}` | short move; `dir` 1 forward (draws), -1 backward (winds), up to 1500 ms |
 | `{"cmd":"cal","what":"free"}` / `"current"` / `"seated"` | teach it: free running current, zero current, the dart is in (firmware/base/CALIBRATION.md) |
-| `{"cmd":"cal","what":"rest"}` | "the carriage is really at the front", after a wrong count |
+| `{"cmd":"cal","what":"rest"}` | "the sled is really at the front", after a wrong count |
 | `{"cmd":"set","key":"limit_n","val":40}` | set a stored value (here the tow limit); `get` reads it |
 
 ## Dart keys (WiFi KEDGE, password grappstar, http://192.168.4.1, or Serial 115200)
@@ -814,9 +979,14 @@ before anyone goes near a drawn launcher (into the window just in front of the y
 """
     start_md = open(os.path.join(HERE, "START_HERE.md"), encoding="utf-8").read()
     start_md = re.sub(r"\[(`[^`]+`)\]\((?!http)[^)]*\)", r"\1", start_md)          # links to files of the project: only the name on paper
-    codes = [(t, u) for t, u in re.findall(r"(?m)^\| \**([^|*]+?)\**(?:,[^|]*)? \| \[open it\]\((https?://[^)]+)\)", start_md) if t.startswith(("Building it", "Wire the", "Garden test"))]
-    assert len(codes) == 4, codes
-    start_md += "\n**Point the phone's camera at a square, it opens the page:**\n\n| " + " | ".join(f"![]({square_code(u)} \"26 mm\")" for _, u in codes) + " |\n|" + "---|" * 4 + "\n| " + " | ".join(t for t, _ in codes) + " |\n"
+    codes = [(re.split(r"[:,]", t)[0], u) for t, u in re.findall(r"(?m)^\| \**([^|*]+?)\**(?:,[^|]*)? \| \[open it\]\((https?://[^)]+)\)", start_md)]
+    assert len(codes) == start_md.count("| [open it](") >= 9, codes          # on paper nothing opens: every such row has its square
+    for i, (_, u) in enumerate(codes, 1):
+        start_md = start_md.replace(f"| [open it]({u})", f"| [open it]({u}), square {i}")
+    start_md += "\n**Point the phone's camera at a square, it opens the page:**\n"
+    for k in range(0, len(codes), 5):
+        row = codes[k:k + 5]
+        start_md += "\n| " + " | ".join(f"![]({square_code(u)} \"24 mm\")" for _, u in row) + " |\n|" + "---|" * len(row) + "\n| " + " | ".join(f"{k + i}. {t}" for i, (t, _) in enumerate(row, 1)) + " |\n"
     for name, md, title in (("START_HERE.pdf", start_md, "GrappStar: start here"),
                             ("Wiring_Cheat_Sheet_Base.pdf", base_md, "Base ESP32-S3 wiring"),
                             ("Wiring_Cheat_Sheet_Dart.pdf", dart_md, "Dart XIAO wiring"),

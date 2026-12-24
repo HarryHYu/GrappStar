@@ -6,10 +6,10 @@
 <title>GrappStar garden tests</title>
 <meta name="claude:search" content="A phone page for the garden tests of the GrappStar dart and launcher. It leads through every pull, drop and shot one by one, keeps each number with its date, and shows at once how it compares with the prediction that was fixed beforehand. Nothing has been measured yet, so it starts empty, and invented numbers stay in a separate practice mode.">
 <style>
-:root{color-scheme:light;--mark:#c93f06;--band:#d9d9d9;--line:#000;--pad:16px}
+:root{color-scheme:light;--mark:#9a3000;--band:#d9d9d9;--line:#000;--pad:16px}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-html{-webkit-text-size-adjust:100%}
+html{-webkit-text-size-adjust:100%;overscroll-behavior:none}
 body{margin:0;background:#fff;color:#000;font:18px/1.42 "Helvetica Neue",Arial,"Liberation Sans",sans-serif;display:flex;flex-direction:column;min-height:100vh;min-height:100dvh;overflow-wrap:break-word}
 h1,h2,h3{line-height:1.16;margin:0;letter-spacing:-.012em;text-wrap:balance}
 h1{font-size:29px;font-weight:800}
@@ -48,14 +48,16 @@ main>*,main>textarea,.d>textarea{flex:none}
 .practice #flag{position:sticky;top:0;z-index:4;height:58px;display:flex;align-items:center;gap:10px;justify-content:space-between;padding:4px 8px 4px var(--pad);background:repeating-linear-gradient(135deg,#fff 0 12px,#cfcfcf 12px 24px);border-bottom:2px solid #000}
 .practice #bar{top:58px}
 #flag b{background:#fff;padding:3px 8px;line-height:1.25}
-#flag button{min-height:46px;font-weight:700;flex:none}
-.practice{--mark:#666}
+#flag button{min-height:48px;font-weight:700;flex:none}
+.practice{--mark:#555}
 /* ---- blocks */
 .sm{font-size:16px}
 .big{font-size:23px;line-height:1.3;font-weight:700;letter-spacing:-.008em;text-wrap:pretty}
 .stop{border:3px solid #000;border-radius:8px;padding:10px 12px;font-weight:700}
 .stop::before{content:"Stop";display:inline-block;background:#000;color:#fff;font-weight:800;padding:0 8px;margin-right:8px;border-radius:3px}
 .stop.look::before{content:"Look"}
+.kilos{background:#000;color:#fff;padding:8px 12px;margin:0;border-radius:6px}
+.soon{padding:10px 0;display:grid}.soon .s{font-size:16px}.door{color:#000;font-weight:800;text-underline-offset:4px;text-decoration-thickness:2px;min-height:48px;display:inline-flex;align-items:center}
 .safe{border-left:8px solid #000;padding:2px 0 2px 12px;display:grid;gap:6px;list-style:none;font-weight:700}
 .steps{list-style:none;counter-reset:s;display:grid;gap:12px}
 .steps li{counter-increment:s;padding-left:42px;position:relative;min-height:30px}
@@ -147,13 +149,13 @@ details>.d{display:grid;gap:16px;padding:2px 0 20px}
 .f .help{font-size:16px}
 .in{display:flex;align-items:center;gap:8px}
 .in input,.in select,textarea{flex:1 1 0;min-width:0;width:100%;height:56px;padding:6px 12px;border:2px solid #000;border-radius:8px;background:#fff;font-size:20px;-webkit-appearance:none;appearance:none}
-.in select{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%23000' stroke-width='2.5'/%3E%3C/svg%3E") no-repeat right 14px center;padding-right:38px;text-overflow:ellipsis}
+.in select{overflow:hidden;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%23000' stroke-width='2.5'/%3E%3C/svg%3E") no-repeat right 14px center;padding-right:38px;text-overflow:ellipsis}
 .in .u{min-width:34px}
 .in .sign{flex:none;text-align:center}
 .bad input,.bad select{border-width:4px}
 .msg{font-weight:700}
 .msg::before{content:"!";display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#000;color:#fff;font-weight:800;margin-right:8px}
-textarea{height:220px;font:15px/1.4 ui-monospace,Menlo,Consolas,"Liberation Mono",monospace;padding:10px;white-space:pre;overflow:auto}
+textarea{height:220px;font:16px/1.4 ui-monospace,Menlo,Consolas,"Liberation Mono",monospace;padding:10px;white-space:pre;overflow:auto}
 /* ---- the evidence sheet */
 .sheet{display:grid;gap:14px}
 .sheet table{border-collapse:collapse;width:100%}

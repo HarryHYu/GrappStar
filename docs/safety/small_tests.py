@@ -29,7 +29,8 @@ def rows():
     small = find(g, r"Stop thin stick and drill both at ([\d.]+) kg")
     nail = find(g, r"Without a nail stop at ([\d.]+) kg")
     fork, rods = find(g, r"Pull level, 1 cm every 2 seconds\. Stop at ([\d.]+) kg"), find(g, r"Then you may pull to ([\d.]+) kg")
-    cart, scoop, flat = find(s, r"stop at ([\d.]+) kg for the cart, ([\d.]+) kg for the scoop [^,]*, ([\d.]+) kg for the flat plough")
+    cart, two, scoop, flat = find(s, r"stop at ([\d.]+) kg for the cart \(([\d.]+) kg for the 2 kg cart[^)]*\), ([\d.]+) kg for the scoop \([^)]*\), ([\d.]+) kg for the flat plough")
+    turned = find(s, r"Stop at ([\d.]+) kg, because the helper is near")
     short, long = find(k, r"Pull with ([\d.]+) kg at most, with the long point ([\d.]+) kg")
     push = find(d, r"Never push harder than ([\d.]+) kg")
     r = [("Drill by hand", f"push **{push} kg**, no pulling", "the sharp point in your other hand"),
@@ -37,8 +38,8 @@ def rows():
          ("Garden, thin stick and dart's drill", f"**{small} kg**, drill without a nail **{nail} kg**", "the piece snaps, a splinter"),
          ("Garden, the two fork screws", f"**{fork} kg**, with steel rods **{rods} kg**", "the same"),
          ("Ten centimetre screw", f"**{short} kg**, long point **{long} kg**", "the same, and hair or a finger at the turning screw"),
-         ("Sand, cart", f"**{cart} kg**", "**not small:** cord flies, you fall backwards"),
-         ("Sand, scoop and flat plough", f"scoop **{scoop} kg**, plough **{flat} kg**", "the scoop jumps out of the sand toward you"),
+         ("Sand, cart", f"**{cart} kg**, 2 kg cart **{two} kg**, a helper turns the wheels: **{turned} kg**", "**not small:** cord flies, you fall backwards"),
+         ("Sand, scoop and the small 15 g plough", f"scoop **{scoop} kg**, plough **{flat} kg**", "the scoop jumps out of the sand toward you"),
          ("Kitchen table", "grams only", "salt in the eyes")]
     if os.path.exists(os.path.join(N, "test_cart/BUILD_SHEET.md")):
         c = "test_cart/BUILD_SHEET.md"
@@ -47,8 +48,14 @@ def rows():
         hard = None if old else find(c, r"on hard ground at ([\d.]+) kg \(2 kg cart\), ([\d.]+) \(3 kg\), ([\d.]+) \(5 kg\)")
         light = None if old else find(c, r"The 2 kg cart in sand: ([\d.]+) kg")
         r.insert(7, ("Printed cart of 2, 3, 5 kg", f"**{sand} kg**" if old else f"hard ground **{hard[0]}, {hard[1]}, {hard[2]} kg**. In sand: 2 kg cart **{light} kg**, 5 kg cart **{sand} kg**", "it tips forward and the bottles fall"))
-    sheet = os.path.isdir(os.path.join(N, "winch_rescue"))
-    r.append(("Hand winch on a cart", "**read its own sheet**" if sheet else "**no sheet yet: do not do it**", "crank turns back, finger at the drum, tight line"))
+    w = "winch_rescue/parts.py"                                 # the words of its sheet stand in this program
+    if not os.path.exists(os.path.join(N, w)):
+        stop = "**no sheet yet: do not do it**"
+    elif "only up to" not in open(os.path.join(N, w), encoding="utf-8").read():      # first edition: 7 kg, and the pencil trusted at every pull (docs/review/attack_winch_rescue)
+        stop = "**not yet: its sheet is being changed**"
+    else:
+        stop = f"**{find(w, r'(?i)stop at ([0-9.]+) kg on the scale')} kg**, pencil holds the crank only up to **{find(w, r'only up to ([0-9.]+) kg')} kg**"
+    r.append(("Hand winch on a cart", stop, "crank hits your knuckles when you let go, cart tips"))
     return r
 
 

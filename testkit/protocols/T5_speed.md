@@ -25,7 +25,7 @@
 ## How many, and why
 - The same 10 shots as T4. So every distance has its own speed.
 - 6 marks and not 2: one picture more or less then matters only a little.
-- The program works out the speed along the ground, then divides by the cosine of the angle of the rail. Gravity does not change the speed along the ground, so it does not disturb this.
+- The program works out the speed along the ground, then divides by the cosine of the angle of the rail (you do not have to). Gravity does not change the speed along the ground, so it does not disturb this.
 
 ## What spoils it
 - The stick is nearer to the phone than the dart. 10 cm at 3 m makes the speed 3 % wrong.

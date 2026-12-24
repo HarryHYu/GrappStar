@@ -1,0 +1,6 @@
+{
+ "yes": ["A thread always helps.", "Screws are better anchors than sticks. (We compared one size, turned in against hammered in.)", "Our dart will hold a rover. (The dart was not in this test.)", "It works in other gardens, in sand or on the Moon.", "We proved it."],
+ "between": ["The whole thread counts.", "Only the core counts.", "Our dart will hold a rover. (The dart was not in this test.)", "It works in other gardens, in sand or on the Moon.", "We proved it."],
+ "no": ["Threads are useless. (They let a screw be turned in, and straight up they may still hold more.)", "The screw holds the same as a stick as thick as its core. (No clear difference is not the same.)", "Our dart cannot hold a rover. (The dart was not in this test.)", "It would be the same in other gardens, in sand or on the Moon.", "The screw was bad, so we leave this out."],
+ "muddle": ["The screw and the sticks hold the same. (We could not tell them apart, that is all.)", "The screw was a little better, or nearly better.", "With more pulls it would have come out clear.", "Without the bad rounds the screw wins.", "The test failed. (It answered: the difference is too small for our rounds, or the ground too uneven.)"]
+}

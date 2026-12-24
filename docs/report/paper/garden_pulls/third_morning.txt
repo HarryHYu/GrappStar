@@ -1,0 +1,28 @@
+Undecided after 12 rounds. Of 100 such gardens, 8 more rounds
+                            decide   decide right   (gardens of 100 that get here)
+whole width counts     20 %     58    56            52
+whole width counts     28 %     32    31            74
+whole width counts     40 %     16    15            85
+half way               20 %     32     -            74
+half way               28 %     17     -            85
+half way               40 %     10     -            90
+only the core counts   20 %     58    57            52
+only the core counts   28 %     32    31            74
+only the core counts   40 %     16    15            85
+
+How near did step 1 come? 1 = the range just touches 1. Share of the undecided gardens | the third morning decides
+   0.00 to 0.25:  11 | 1
+   0.25 to 0.50:  27 | 8
+   0.50 to 0.75:  34 | 29
+   0.75 to 1.00:  27 | 56
+   under half way: 38 | 6
+   half way or more: 62 | 41   of all decisions of a third morning 92 of 100 lie here
+Scatter of one pull seen in step 1. Share | decides
+   0 to 24 %:  29 | 45
+   24 to 34 %:  35 | 26
+   34 to 99 %:  36 | 14
+
+What the third morning buys without a decision: the ratio is known to a factor of (12 / 20 rounds)
+   scatter 20 %: 1.23 / 1.16
+   scatter 28 %: 1.33 / 1.23
+   scatter 40 %: 1.50 / 1.35

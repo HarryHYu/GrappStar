@@ -86,7 +86,7 @@ YES and NO mean the same as on page 1. Write the numbers as you read them, take 
 
 **The last line, "Long turn", asks if patience helps:** go on to 90 turns. 5 mm or more deeper between turn 40 and 90: the dart should simply drill longer. No change: it needs more push. *Written before any try: past 2 cm in 21 % of tries after 40 turns and 28 % after 90 (first team), or in 63 % and 69 % (second team). Corrected twice before any try; the first version said 0 and 0, or 62 and 76 %.*
 
-**The second drill day: 5 times only press.** Is it the turning, or just the push? After each of the first 5 leaning tries, 10 cm beside it: the same drill, the same push, the same lean, as long as the turning took (about 1 minute), but **do not turn.** Write the depth. About 6 minutes (a guess).
+**The second drill day: 5 times only press.** Is it the turning, or just the push? After each of the first 5 leaning tries, 10 cm beside it: the same drill, the same push, the same lean, as long as the turning took (about 1 minute), but **do not turn.** Write the depth. All five together: 6 more minutes, a guess.
 
 | Pair | 1 | 2 | 3 | 4 | 5 |
 |---|---|---|---|---|---|

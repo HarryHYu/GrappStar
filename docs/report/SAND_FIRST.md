@@ -9,10 +9,10 @@
 | | Garden | Sand |
 |---|---|---|
 | Permission | your own garden, cable plans from byda.com.au (Monday 28 is a holiday) | a yes to digging from the owner. Beach: the council, and offices may be shut until January (a guess). A sign forbids digging: no |
-| Ground | watered two evenings before | dry sand 18 cm deep, no rain the days before |
+| Ground | watered two evenings before | dry sand on top, to fill one trench 12 cm deep. After rain the top must be dry again |
 | Things | print 01a, 3 hours | **a toy or pram with four smooth wheels: no print.** A printed cart can not be ready before 31 December |
 | Evening before | page 7, 1.5 hours | page 11, 2 hours, with the same adult |
-| Adult | two mornings of about 3 hours | one morning, up to 4 hours |
+| Adult | two mornings of about 3 hours | one morning, up to 4.5 hours |
 
 ## What comes out
 
@@ -20,13 +20,15 @@ Of 100 plays, garden first / **sand first:**
 
 | | As we guess (a yes for sand by the 28th: 20 of 100) | The yes and the toy are there on the 28th | No yes before 10 January |
 |---|---|---|---|
-| Sand done before Conrad, 7 January | 0 / **17** | 0 / **92** | 0 / 0 |
-| Garden whole, 12 rounds, before Conrad | 60 / **54** | 60 / **30** | 60 / 60 |
-| Neither has an answer before Conrad | 40 / **35** | 40 / **8** | 40 / 40 |
-| Sand done before Diamond, 13 January | 25 / **34** | 47 / **96** | 25 / 25 |
-| Both done before Diamond | 15 / **19** | 28 / **48** | 15 / 15 |
+| Sand done before Conrad, 7 January | 0 / **16** | 0 / **90** | 0 / 0 |
+| Garden whole, 12 rounds, before Conrad | 60 / **54** | 60 / **29** | 60 / 60 |
+| Neither has an answer before Conrad | 40 / **35** | 40 / **10** | 40 / 40 |
+| Sand done before Diamond, 13 January | 24 / **33** | 44 / **94** | 24 / 24 |
+| Both done before Diamond | 14 / **18** | 26 / **46** | 14 / 14 |
 
 The garden may use 28 and 29 December and 2 and 3 January. Then the plastic dart moves to an evening.
+
+**These chances need the trench.** Until the evening of 24 December the pages asked for sand that is dry 18 cm deep. A beach in Sydney is hardly ever that: with sun, a sum gives 7 cm after a week without rain and 15 cm after four ([IS_THE_SAND_DRY](../next_version/which_ground/IS_THE_SAND_DRY.md)), and 12 days of an average January have rain. With that rule the sand column would be close to nothing in every case. With one trench, 12 cm deep, filled with the dry top sand from around it, only rain in the night or in the morning takes the day: we count 12 of 31. The trench costs 20 to 40 minutes (a guess). **The second morning, with the scoop, still needs 18 cm: do not plan on it.**
 
 ## What it costs the paper and Conrad
 

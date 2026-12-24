@@ -36,12 +36,12 @@ SETS = [
          files=[("Three_doors", AFTER + "THREE_DOORS.pdf"), ("Plan_YES_it_bites", AFTER + "PLAN_YES.pdf"), ("Plan_HALF_only_sometimes", AFTER + "PLAN_HALF.pdf"), ("Plan_NO_it_does_not", AFTER + "PLAN_NO.pdf"), ("How_hard_is_the_ground", "docs/next_version/soil_hardness/NAIL_TEST.pdf"),
                 ("Garden_test", "docs/next_version/anchor_tests/GARDEN_PULL_TEST.pdf", ["7. The prediction", "9. One more hour"], "The form is sheet 7, the day step by step sheet 8, the chart for the evening sheet 9 (it also shows our guesses)."),
                 ("Garden_test_form", "docs/next_version/anchor_tests/PULL_FORM.pdf", ["Pull form 2: all other pieces"], "Print it twice: one for each morning. The other six pieces have their own form: PULL_FORM, page 2."), ("Garden_day_step_by_step", "docs/next_version/test_days/GARDEN_DAY.pdf"), ("Evening_chart_for_the_garden_test", "docs/next_version/anchor_tests/EVENING_CHART.pdf"),
-                ("Four_new_drill_ends", "docs/next_version/drill_bite/plate/DRILL_ENDS_TEST.pdf", [], "Door NO: start with 1 kg, never more. Door HALF: start with 150 g."),
+                ("Four_new_drill_ends", "docs/next_version/drill_bite/plate/DRILL_ENDS_TEST.pdf", [], "Door NO: start with 1 kg, never more. Door HALF: start with 150 g. Round 1 all under 1 cm? Then 300 g."),
                 ("Salt_test_before_the_big_scoop", "docs/next_version/table_test/TABLE_TEST_SHEET.pdf", [], "The file with wheels_and_scoops in its name (zip, 3.4 h, with a small cart) holds the same pieces.")],
          more="HALF or NO, print: the four_drill_ends (sheet 10). Dry sand in reach? First the salt test in a tin (sheet 11). The small scoop digs in: print middle_scoop_PLA, 119 g, 4.4 hours. It only slides: do not. The sand test is in envelope 3.",
          bad_week=[("Rain all week?", "The drill in a bucket of garden soil under a roof (it counts as a dug bed), salt test, dart by hand (envelope 3, sheet 1). First dry morning: garden test."),
                    ("Only two free hours this week?", "The drill, then the rod, then choose your door. Keep the garden morning whole, about 3 hours, for another day.")]),
-    dict(folder="3_NEXT_dart_and_winch", title="Envelope 3: the dart, the winch, the sand", any=True, when=["your plan says so (about 2 January)", "the printer has nothing to do: then only sheet 5, a print of 50 minutes"], pic="base/stages/3_winch_by_hand/img/bench.jpg",
+    dict(folder="3_NEXT_dart_and_winch", title="Envelope 3: the dart, the winch, the sand", any=True, when=["your plan says so (about 2 January)", "the printer has nothing to do: then only sheet 5, its first job, a print of 50 minutes"], pic="base/stages/3_winch_by_hand/img/bench.jpg",
          goal="At the end the plastic dart swings by hand, the winch turns with a crank, and you know how hard a stuck cart holds in sand.", not_yet="No battery, no springs, no motor. Never a battery cell in the plastic dart: both round cells stay in a plastic box, tape over each button, until envelope 6. The drill test said NO? Then leave sheets 5 to 7 alone.",
          files=[("The_dart_in_one_evening", "docs/build/dart_one_evening/DART_ONE_EVENING.pdf"), ("Dart_clean_and_try", K37 + "KEDGE_v37_after_the_print.pdf"), ("Second_evening_ask_the_dart", "docs/build/dart_one_evening/SECOND_EVENING.pdf"),
                 ("Small_dart_plate_only_if_the_printer_is_free", "kedge/pack_v39/print_now/TRY_TODAY_small_plate.pdf", [], "All four parts can be tried now: a printed dummy takes the place of the battery. Files: kedge/pack_v39/print_now"),
@@ -183,7 +183,8 @@ def main():
                 total[s["folder"]] = total.get(s["folder"], 0) + n
             cover(b, s, rows, os.path.join(d, first(i, len(s["files"]))))
         b.close()
-    lines = ["# The student's folder", "", "**Open folder 1. Leave the others closed until their first page says so.**", ""]
+    shutil.copy(os.path.join(HERE, "thin", "THIN_FOLDER.pdf"), os.path.join(OUT, "0_THE_THIN_FOLDER.pdf"))          # made by docs/build/thin/make.py
+    lines = ["# The student's folder", "", "**Print `0_THE_THIN_FOLDER.pdf`: 12 pages, all you need until 15 January.** The six envelopes are for whoever wants to know more. Open envelope 1 first, leave the others closed until their first page says so.", ""]
     lines += [f"- `{s['folder']}`: " + ("open it today" if i == 0 else "open it when " + (". Or when " if s.get("any") else ", and ").join(s["when"])) for i, s in enumerate(SETS)]
     lines += ["", "Made by `docs/build/make_student_set.py`. Change nothing here by hand.", ""]
     with open(os.path.join(OUT, "README.md"), "w", encoding="utf-8") as f:

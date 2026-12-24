@@ -23,7 +23,7 @@ State 24 December 2026. The program knows only what the wheels are **told** to d
 
 It compares **now** (0.8 s) with **just before** (10 s): how far does the rover come for the same order? It warns when 42 % of the usual way is gone, 28 % if the loss keeps growing, and at once (3 looks) when more than 70 % is gone. So half of the way lost already counts. Grass that always slips a little is "usual" and no alarm. Speeds in wrong units don't matter either. It must have seen the rover drive for about 4 s first; stuck from the start is for the STUCK judge. In code: `smart_rover/early.py`; the desk demo shows it as **DIGGING IN** (orange).
 
-**Tested on real dig-ins of a big robot (`REAL_SLIP.md`): in time in 7 of 18, with real pictures in 1 of 8. The table below is made up and too kind.**
+**Tested on real dig-ins of a big robot (`REAL_SLIP.md`): in time in 7 of 18, with real pictures in 1 of 8, also after a repair of the camera part. With the webcam alone in none of those 8. The table below is made up and too kind.**
 
 **Can it give 2 seconds? Only when the rover digs in slowly.** Real camera noise from drives that were not used for choosing the limits, with a made-up digging in laid over it. "Stop" means less than 5 % of the way is left. Webcam alone:
 
@@ -38,7 +38,7 @@ It compares **now** (0.8 s) with **just before** (10 s): how far does the rover 
 - **Why not sooner:** a loss must first be seen. If everything is over in 3 s, nobody can warn 2 s ahead without crying at every bump. More sensitive settings gave half a second more and about five times as many false alarms on rough ground.
 - **The centimetres are few,** because the rover is already slow by then: 12 cm, not 40.
 - **How fast our rover digs in, nobody knows.** That decides everything. **Measure it in 30 minutes with one wheel in a tin of salt: `DIG_IN.md`.** With a toy car on sand: `FILM_IT.md`.
-- With a wheel sensor the warning comes no sooner. A tilt sensor was not tried.
+- In these made-up runs a wheel sensor brought the warning no sooner. On real dig-ins it did help: `REAL_SLIP.md`, and how to get one: `WHEEL_COUNT.md`. A tilt sensor was not tried.
 
 **False alarms in normal driving:**
 

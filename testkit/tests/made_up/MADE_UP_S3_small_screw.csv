@@ -1,7 +1,7 @@
-date,place,soil_no,soil_kind,tip,nr,guess,depth_cm,stopped,peak_kg,ended,film,note,left_out,why_left_out,spoiled_when,odd_ok,row_id,who,entered,asked,changed
-2000-01-01,MADE UP,1,loam_settled,short,1,4,6,stood,1.8,moved,,MADE UP,no,,,,,,,,
-2000-01-01,MADE UP,1,loam_settled,short,2,4,10,in,3.1,moved,,MADE UP,no,,,,,,,,
-2000-01-01,MADE UP,1,loam_settled,short,3,4,5,hole,0.9,moved,,MADE UP,no,,,,,,,,
-2000-01-01,MADE UP,1,loam_settled,long,1,4,10,in,3.0,limit,,MADE UP,no,,,,,,,,
-2000-01-01,MADE UP,1,loam_settled,long,2,4,9,stood,2.8,moved,,MADE UP,no,,,,,,,,
-2000-01-01,MADE UP,1,loam_settled,long,3,4,10,in,2.7,snapped,,MADE UP,no,,,,,,,,
+date,place,soil_no,soil_kind,rover_kg,tip,nr,guess,depth_cm,stopped,peak_kg,ended,film,note,left_out,why_left_out,spoiled_when,odd_ok,row_id,who,entered,asked,changed
+2000-01-01,MADE UP,1,loam_settled,3,short,1,4,6,stood,1.8,moved,,MADE UP,no,,,,,,,,
+2000-01-01,MADE UP,1,loam_settled,3,short,2,4,10,in,3.1,moved,,MADE UP,no,,,,,,,,
+2000-01-01,MADE UP,1,loam_settled,3,short,3,4,5,hole,0.9,moved,,MADE UP,no,,,,,,,,
+2000-01-01,MADE UP,1,loam_settled,3,long,1,4,10,in,3.0,limit,,MADE UP,no,,,,,,,,
+2000-01-01,MADE UP,1,loam_settled,3,long,2,4,9,stood,2.8,moved,,MADE UP,no,,,,,,,,
+2000-01-01,MADE UP,1,loam_settled,3,long,3,4,10,in,2.7,snapped,,MADE UP,no,,,,,,,,

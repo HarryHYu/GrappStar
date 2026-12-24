@@ -2,7 +2,7 @@
 
 Made by `build.py`: it looks for the quoted words in the paper and stops when they are gone. Line = line of the text file, page = page of the sheet.
 
-905 pages: 36 choices, 331 questions, 84 red pages, 454 answers. 201 fault buttons.
+940 pages: 37 choices, 339 questions, 85 red pages, 479 answers. 220 fault buttons.
 
 All numbers in these papers are CALCULATED or taken from data sheets unless the paper says measured. Nothing here has been tried on a finished machine.
 
@@ -228,6 +228,25 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | The two drill points are not at the same height (The second evening: which answer is not good?) | `e2_pt` |
 | The whole dart weighs too little (The second evening: which answer is not good?) | `e2_wt` |
 | It cracks when we pull the rope (The second evening: which answer is not good?) | `e2_rp` |
+| Something got warm or smelled (Electronics evening: what do you see?) | `ee_hot` |
+| The computer shows no port for the small board (Electronics evening: what do you see?) | `ee_p1` |
+| Is this the wrong USB cable? (Electronics evening: what do you see?) | `ee_cab` |
+| Only one red lamp lights on the small board (Electronics evening: what do you see?) | `ee_red` |
+| The small board says MISSING or I2C bus stuck (Electronics evening: what do you see?) | `ee_mis` |
+| The meter shows 0 volts (Electronics evening: what do you see?) | `ee_v0` |
+| The meter shows a minus sign (Electronics evening: what do you see?) | `ee_min` |
+| It beeps where it should be silent (Electronics evening: what do you see?) | `ee_be` |
+| It is silent where it should beep (Electronics evening: what do you see?) | `ee_si` |
+| The battery will not charge (Electronics evening: what do you see?) | `sc1` |
+| The small screw does not give 8 volts (Electronics evening: what do you see?) | `ee_8` |
+| 8 volts are there, but the motor stands still (Electronics evening: what do you see?) | `ee_mot` |
+| The motor turns the other way (Electronics evening: what do you see?) | `ee_rev` |
+| The solder is dull, a ball, or comes off (Electronics evening: what do you see?) | `ee_sol` |
+| The fuse in the battery lead is blown (Electronics evening: what do you see?) | `ee_fu` |
+| The window says: no current (Electronics evening: what do you see?) | `ee_nc` |
+| The window says: no turn was counted (Electronics evening: what do you see?) | `ee_nt` |
+| It says too hard, but the motor is free (Electronics evening: what do you see?) | `ee_th` |
+| The motor turns on after I let go (Electronics evening: what do you see?) | `ee_on` |
 
 ## Page by page
 
@@ -271,7 +290,9 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `ld_nobar` | Red page: No bar. No hand goes near the rail | firmware/base/BENCH_TEST.md:60 | No window is free in front of the yoke: nobody goes near.** Do not force the bar, do not turn the crank for it. |
 | `ld_mot` | Question: Does the big motor still work? | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 10 | Try to find the fault. If the motor runs again |
 | `ld_motn` | Question: Does the big motor still work? | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 10 | No window is free there: no hand goes near. Everybody out, ask for help in the chat. |
-| `ld_shoot` | Answer: Empty it with one shot, by motor | firmware/base/BENCH_TEST.md:150 | Bar out, area clear, dart or dummy in the launcher and tied to the line. `clear`, `cock`. |
+| `ld_shoot` | Answer: Empty it with one shot, by motor | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 10 | the rover computer is locked, and only its console opens it. Type two lines while the bar is still IN: i looked, the sled is on the gear, the line is soft, then i looked from 2 m, the red bar is in. Then bar out, everybody away, shoot. |
+|  |  | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 10 | Never pull it out: leave it, everybody back, ask for help.) Nothing flew again: no second try with clear and cock. Plug out, wait 2 minutes, then feel the line again first, as in step 2. |
+|  |  | firmware/base/BENCH_TEST.md:150 | Bar out, area clear, dart or dummy in the launcher and tied to the line. `clear`, `cock`. |
 |  |  | docs/build/src/02_safety.md:56 | Never shoot an empty launcher with springs on. |
 |  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:21 | sometimes up to 2 minutes |
 |  |  | docs/safety/TEST_DAY_CARD_HAND.md:23 | The yoke leans on the red bar? Never pull the bar out first. |
@@ -1489,9 +1510,10 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `sp_t3` | Question: Does your thumb go several cm into this ground? | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:37 | \| Only a fingernail marks it, or it is full of stones \| do not test here \| |
 | `sp_t3n` | Answer: Do not test here | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:37 | \| Only a fingernail marks it, or it is full of stones \| do not test here \| |
 |  |  | docs/next_version/test_days/GARDEN_DAY.md:9 | **Water the ground** if it is dry: 10 litres a square metre |
-| `sp_t4` | Answer: Nobody knows why. Stop and write to the chat | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:72 | Stone, or a piece broke: the **whole round** again, new number. Keep both, the film reader decides. |
+| `sp_t4` | Answer: That is a result. It counts | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:72 | Stone, or a piece broke: the **whole round** again, new number. Keep both, the film reader decides. |
+|  |  | docs/next_version/test_days/GARDEN_DAY.md:44 | Never leave a pull out because its number looks odd. |
 | `sp_cord` | Answer: Loop into the groove, then the whole round again | docs/report/paper/ONE_MORNING.md:11 | Cord in the groove, scale flat on the board. Pull **level**, 1 cm every 2 seconds. |
-|  |  | docs/next_version/test_days/GARDEN_DAY.md:44 | Broke, stopped, or perhaps a stone: write it down, photo of the hole, do the whole round again with a new number. **Both rounds go to the reader.** |
+|  |  | docs/next_version/test_days/GARDEN_DAY.md:44 | Broke, stopped (rain), cord slipped off, or perhaps a stone: write that word down, photo of the hole, do the whole round again with a new number. **Both rounds go to the reader.** |
 |  |  | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:80 | when the cord frays |
 | `sp_o1` | Question: Was it all the way in, upright, in fresh ground? | docs/report/paper/ONE_MORNING.md:9 | New ground for every pull, 40 cm from every old hole and footprint. |
 |  |  | docs/report/paper/ONE_MORNING.md:10 | down to its ring |
@@ -1510,7 +1532,7 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:19 | There you **stop pulling**. |
 | `sp_j1` | Question: Hang up a bottle and lift it a little. Does the number fall again? | docs/next_version/test_days/GARDEN_DAY.md:12 | The number must fall again. It stays? Switch the hold function off. |
 |  |  | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:26 | hang up 2 litres of water in a bag, it should show about 2.0 kg |
-| `sp_j1n` | Answer: Switch the hold function off | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:61 | Take them from the film, the scale's hold function often locks too early. |
+| `sp_j1n` | Answer: Switch the hold function off | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:61 | Take them from the film, the scale's hold function can lock too early. |
 |  |  | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:26 | Then lay the scale flat and set it to zero. |
 | `sp_j2` | Question: Do you pull slowly and evenly, one centimetre every two ticks? | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:59 | Slide the scale along the board, **one centimetre every two ticks**. For the ploughs one centimetre every tick. Never jerk. |
 | `sp_j2n` | Answer: Slower, with a ticking clock | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:59 | Turn on a ticking clock app (60 ticks a minute). |
@@ -1767,3 +1789,64 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | docs/build/dart_one_evening/SECOND_EVENING.pdf page 1 | under 110 g: gaps |
 | `e2_rp` | Answer: Stop at once. Write the kg | docs/build/dart_one_evening/SECOND_EVENING.pdf page 1 | back, slowly to 4 kg, not more. |
 |  |  | docs/build/dart_one_evening/SECOND_EVENING.pdf page 1 | thicker post for the rope |
+| `ee_s` | Red page: Battery out first. Then the USB cable | docs/build/ELECTRONICS_BENCH.pdf page 4 | Stop at once, battery out, when it smells or smokes |
+|  |  | firmware/set_before/EVENING_D.pdf page 1 | Battery out first, then USB. |
+| `ee_hot` | Question: Was it the big flat battery that got warm or thick? | docs/build/ELECTRONICS_BENCH.pdf page 4 | or when the battery is warm or puffed up. Puffed up: outside, on stone, tell the adult. |
+| `ee_hotb` | Answer: Outside, on stone. Tell the adult | docs/build/ELECTRONICS_BENCH.pdf page 4 | Puffed up: outside, on stone, tell the adult. |
+|  |  | docs/safety/BATTERY_CARD.md:43 | Do not charge it and do not use it. |
+|  |  | docs/safety/BATTERY_CARD.md:44 | Do not touch it. Everybody out, close the door, call 000. |
+| `ee_hotn` | Answer: Let it get cold. Find it before any power | docs/build/ELECTRONICS_BENCH.pdf page 4 | Stop at once, battery out, when it smells or smokes, when the converter is too hot to touch |
+|  |  | firmware/set_before/EVENING_D.pdf page 1 | Battery out at once when it smells, when the motor or the driver gets too hot to touch |
+| `ee_cab` | Answer: Try it with a phone | docs/build/ELECTRONICS_BUILD.md:805 | charge-only cable; XIAO not in boot mode |
+|  |  | docs/build/ELECTRONICS_BENCH.pdf page 3 | USB-C cable that carries |
+| `ee_p1` | Question: Did you test this cable with a phone? | docs/build/ELECTRONICS_BUILD.md:805 | charge-only cable; XIAO not in boot mode |
+|  |  | docs/build/ELECTRONICS_BENCH.pdf page 3 | USB-C cable that carries |
+| `ee_p2` | Question: Hold B, tap R, let go of B. Is there a port now? | firmware/dart/README.md:26 | No port, or an error: hold the tiny **B** button on the XIAO, tap **R**, let go of B |
+|  |  | docs/build/ELECTRONICS_BENCH.pdf page 3 | ls /dev/ttyACM* |
+| `ee_p2y` | Answer: Good. Load the program now | firmware/dart/README.md:26 | upload again, then tap R once |
+|  |  | docs/build/ELECTRONICS_BENCH.pdf page 3 | Good: Hard resetting via RTS pin. |
+| `ee_p2n` | Answer: Another socket, another board, another computer | firmware/dart/README.md:60 | another cable or socket |
+| `ee_red` | Answer: A lamp only says: there is power | firmware/set_before/EVENING_D.pdf page 1 | 5V and 3V3 of the XIAO stay empty. |
+| `ee_mis` | Answer: Right for a bare board | docs/build/ELECTRONICS_BENCH.pdf page 3 | Right for a bare board: it looks for its sensors |
+|  |  | docs/build/ELECTRONICS_BENCH.pdf page 3 | INA219 MISSING, BNO085 MISSING (the two sensors, right tonight) |
+| `ee_v0` | Question: Is the meter set to volts, with the red wire in the socket marked V? | docs/build/ELECTRONICS_BENCH.pdf page 4 | Meter on volts, red on E, black on F, nothing else there. |
+| `ee_v0n` | Answer: Set the meter first | docs/build/ELECTRONICS_BENCH.pdf page 4 | Meter on volts, red on E, black on F, nothing else there. |
+|  |  | docs/build/ELECTRONICS_BUILD.md:181 | volts chosen; one try on a loose battery |
+| `ee_v1` | Question: Clip the meter to A and B, battery in, read, battery out. Does it show 11 to 12.6? | docs/build/ELECTRONICS_BENCH.pdf page 4 | clip the meter to A and B, battery in, read, battery out. |
+|  |  | docs/build/ELECTRONICS_BENCH.pdf page 4 | 11.1 to 12.6, no |
+| `ee_v1y` | Answer: Then it is a joint at the small board | docs/build/ELECTRONICS_BENCH.pdf page 4 | 11 to 12? Then it is a joint at the converter. |
+|  |  | docs/build/ELECTRONICS_BENCH.pdf page 4 | Read the printed names, on your board they can sit in other corners than in the |
+| `ee_v1n` | Answer: A clip slipped, or the fuse is gone | docs/build/ELECTRONICS_BENCH.pdf page 4 | Nothing? A clip has slipped, or the fuse is gone |
+| `ee_min` | Answer: Red and black are swapped somewhere | docs/build/ELECTRONICS_BENCH.pdf page 4 | red and black are swapped somewhere. Follow each wire with the finger, A to E, B to F. |
+|  |  | docs/build/ELECTRONICS_BENCH.pdf page 4 | minus sign: the lead is turned |
+| `ee_be` | Question: All power out. Is it one short chirp and then silence? | docs/build/ELECTRONICS_BENCH.pdf page 4 | silent, or one short |
+|  |  | docs/build/ELECTRONICS_BENCH.pdf page 4 | a steady beep: solder touches |
+| `ee_bey` | Answer: That is right | docs/build/ELECTRONICS_BENCH.pdf page 4 | silent, or one short |
+| `ee_ben` | Answer: Something touches. No power until it is silent | docs/build/ELECTRONICS_BENCH.pdf page 4 | a steady beep: solder touches |
+|  |  | docs/build/ELECTRONICS_BENCH.pdf page 4 | where it should not |
+| `ee_si` | Answer: The joint is not through. Heat it again | docs/build/ELECTRONICS_BENCH.pdf page 4 | silent: joint not through, heat it |
+|  |  | docs/build/ELECTRONICS_BENCH.pdf page 4 | Iron on wire and ring, count 1, solder in, count 2, solder away, iron away. |
+| `ee_sol` | Answer: Good is shiny, like a small cone | docs/build/ELECTRONICS_BENCH.pdf page 4 | Good: shiny, like a small cone. Dull or like |
+|  |  | docs/build/ELECTRONICS_BENCH.pdf page 4 | Under 3 seconds each. Pull gently on each wire. |
+| `ee_8` | Question: Does the number change while you turn the small screw? | docs/build/ELECTRONICS_BENCH.pdf page 4 | Turn the small screw slowly until the meter says 8.0. It can take many turns, mostly to the left. |
+| `ee_8y` | Answer: Go on slowly to 8.0 | docs/build/ELECTRONICS_BENCH.pdf page 4 | Battery out. Write 8.0 V on tape and stick it on. |
+| `ee_8n` | Answer: Battery out. Do not use it above 10 volts | docs/build/ELECTRONICS_BENCH.pdf page 4 | when the meter will not go below |
+|  |  | docs/build/ELECTRONICS_BENCH.pdf page 4 | 10 V at E and F |
+| `ee_mot` | Question: Battery out, motor off the clips. Tips on its two tabs, meter on ohms: about 20 to 60? | docs/build/ELECTRONICS_BENCH.pdf page 4 | about 20 to 60 |
+|  |  | docs/build/ELECTRONICS_BENCH.pdf page 4 | are the clips on bare metal of the tabs? Ohms again (step 3). |
+| `ee_moty` | Answer: The motor is good. It is a clip | docs/build/ELECTRONICS_BENCH.pdf page 4 | Fingers away. Battery |
+|  |  | docs/build/ELECTRONICS_BENCH.pdf page 4 | in for one second, out. Good: the shaft turns slowly. |
+| `ee_motn` | Answer: Take another spare motor | docs/build/ELECTRONICS_BENCH.pdf page 4 | 0.0, or OL: another motor |
+|  |  | docs/build/ELECTRONICS_BENCH.pdf page 4 | Still nothing: another spare motor. |
+| `ee_rev` | Answer: Swap two wires. That is all | docs/build/ELECTRONICS_BENCH.pdf page 4 | Swap the two clips, again one second: it turns the other way. |
+|  |  | firmware/set_before/EVENING_D.pdf page 1 | other way round: battery out, swap wires 6 and 7. |
+| `ee_fu` | Answer: First find the short, then a new fuse | docs/build/ELECTRONICS_BENCH.pdf page 4 | (find the short before a new one goes in) |
+|  |  | firmware/base/BENCH_TEST.md:160 | never fit a bigger fuse |
+| `ee_nc` | Answer: Battery out. Three places to look | firmware/set_before/EVENING_D.pdf page 1 | battery empty, a clip off, wire 6 or 7 off, or the cut at AISEN is missing |
+|  |  | firmware/set_before/EVENING_D.pdf page 1 | 0.0: cut forgotten. OL: wire 8 is |
+| `ee_nt` | Answer: Bend the two spring wires and rub them bright | firmware/set_before/EVENING_D.pdf page 1 | spring wires do not touch, or are dirty: rub them bright |
+|  |  | firmware/set_before/EVENING_D.pdf page 1 | beeps twice a turn |
+| `ee_th` | Answer: Measure the long wire 8 | firmware/set_before/EVENING_D.pdf page 1 | wire 8 is too long or has a bad joint. Measure it again |
+|  |  | firmware/set_before/EVENING_D.pdf page 1 | 3.76 m of thin |
+| `ee_on` | Answer: Battery out at once. Not again tonight | firmware/set_before/EVENING_D.pdf page 1 | or when the motor turns on after you let go |
+|  |  | firmware/set_before/README.md:41 | pull the battery |

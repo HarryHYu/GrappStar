@@ -24,6 +24,8 @@ P = {
     "v_key": ("docs/next_version/set_before/machine/img/first_hour.png", 0), "d_bite": ("docs/next_version/drill_bite/img/bite.png", 0),
 }
 GAME = (.25, .425, .67, .537)
+# drawings cut out of a page: (sheet, page, piece)
+PAGES = {"u_c": ("docs/build/ELECTRONICS_BENCH.pdf", 4, (.07, .2, .84, .305)), "u_d": ("firmware/set_before/EVENING_D.pdf", 1, (.27, .19, .74, .355))}
 def main():
     with tempfile.TemporaryDirectory() as t:
         for k, f in PDF.items():
@@ -38,4 +40,9 @@ def main():
             m = Image.open(p).convert("RGBA"); b = Image.new("RGBA", m.size, "white"); b.alpha_composite(m); m = b.convert("RGB")
             if c: m = m.crop((int(c[0] * m.width), int(c[1] * m.height), int(c[2] * m.width), int(c[3] * m.height)))
             m.thumbnail((900, 900)); m.save(f"{OUT}/{n}.jpg", quality=62, optimize=True, progressive=True)
-if __name__ == "__main__": main()
+def pages():
+    for n, (f, p, b) in PAGES.items():
+        with tempfile.TemporaryDirectory() as t:
+            subprocess.run(["pdftoppm", "-r", "170", "-f", str(p), "-l", str(p), "-png", "-singlefile", f"{R}/{f}", t + "/p"], check=True); m = Image.open(t + "/p.png").convert("RGB")
+        m = m.crop((int(b[0] * m.width), int(b[1] * m.height), int(b[2] * m.width), int(b[3] * m.height))); m.thumbnail((900, 900)); m.save(f"{OUT}/{n}.jpg", quality=70, optimize=True, progressive=True)
+if __name__ == "__main__": main(); pages()

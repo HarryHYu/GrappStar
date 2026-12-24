@@ -39,7 +39,6 @@
 | light_launcher | `LIGHT_LAUNCHER.md` and `PLAN_B.md` do not mention ROUND2. They differ in spring (rubber, two steel, one steel), hinge and motor (91 g, 47 g) |
 | light_launcher | `HALF_WAY.md`: 11.5 h for plate 1, the slicer now says 10 h 45. (Its 143 h for the whole launcher is right: 142 h from ready.json. The 105 h in FASTER leave out the soft and black parts and the parts after the motor photos) |
 | light_launcher | Tipping of a 5 kg rover with the line at 12 cm: 54 N in LIGHT_LAUNCHER, 63 N in ROUND2, other rover sizes assumed |
-| table_test | Its sheet says "Still slides: do not print the big one". SAND_DAY and TEST_SHEET print the big scoop without it. The map now says: the salt test first, if somebody does it |
 | table_test, moon_mars | Two different tests are both called TABLE_TEST |
 | drill_bite | `DRILL_BITE.md` line 12: "print all four and test them the same day". DRILL_ENDS_TEST: first the drill you already have |
 | faster_print | `PRINT_THESE_NEXT.pdf` numbers the prints 1 to 10. The soft launcher parts (number 6, 3.9 h) stand in no plan before 8 January, the soft dart parts (number 5) come on 27 December only after a YES. The map says: the envelopes decide when |

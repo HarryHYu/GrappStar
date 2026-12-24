@@ -71,7 +71,7 @@ WORDS = {
     # small tests
     ("The drill skates away over the ground", "sd1"): ["drill slides around", "drill slips", "skids", "wont stay in one place", "keeps sliding away"], ("The drill only scratches, it does not go in", "sd1"): ["only scratches", "wont go in", "drill not going in", "turning and turning nothing happens", "no hole"],
     "sd_br": ["tip broke", "tip snapped off", "drill broke", "point snapped"], "sd_cl": ["drill clogged", "mud on the drill", "dirt stuck in the drill", "full of dirt", "drill full of clay"], "sd_dir": ["which way to turn", "which way do i twist", "left or right", "clockwise or not", "what direction"],
-    "sp_t1": ["screw just spins", "only spinning", "spins in the ground", "goes round and round", "screw not going in"], "sp_cord": ["string comes off", "cord slipped", "loop came off", "string slides off", "rope came off the stick", "knot came undone"], "sp_o1": ["came straight out", "popped out", "pulled out easily", "no force needed", "comes out too easy"],
+    "sp_t1": ["screw just spins", "only spinning", "spins in the ground", "goes round and round", "screw not going in"], "sp_cord": ["string comes off", "cord slipped", "loop came off", "string slides off", "rope came off the stick", "knot came undone"], "sp_o1": ["came straight out", "popped out", "poped out", "barely tugged it", "pulled out easily", "no force needed", "comes out too easy"],
     "sp_wh": ["plastic went white", "white mark", "stick cracked", "stick snapped", "piece broke while pulling", "starting to crack"], "sp_j1": ["number keeps changing", "number wont hold still", "number frozen", "scale stuck", "scale broken", "cant read the scale"], "sp_st": ["hit a rock", "hit something hard", "stones everywhere", "root in the way"],
     "sp_two": ["different numbers", "we dont agree", "he read something else", "which number is right"], "sp_rain": ["raining", "pissin down", "pissing down", "pouring", "bucketing down", "started raining", "ground got wet", "storm", "thunder"],
     "st_salt": ["salt clumps", "clumpy salt", "salt lumps", "salt hard", "salt sticking"], "st_cart": ["cart fell over", "wagon falls over", "toy cart crooked", "little cart tips", "cart wont stand"], "st_sc1": ["scoop doesnt dig", "scoop slides", "scoop stays on top"], "st_th": ["thread stuck", "thread came off", "cup fell", "it went too fast"],
@@ -85,6 +85,10 @@ WORDS = {
     "ev_c1": ["paperclip wont go in", "wire doesnt fit", "wire doesnt fit through the hole", "wire wont go in", "clip wont go through", "paperclip stuck", "paper clip"], "ev_g1": ["leg jammed", "leg wont swing", "leg stuck", "leg wont move"], "ev_t1": ["everything is tight",  "everything too tight", "wont slide in", "too tight", "tray stuck", "tray wont go in", "cover wont go on", "parts dont fit"],
     "ev_e1": ["drill hits the corner", "drill scrapes the body"], "ev_d1": ["lid wont close", "lid wont go down", "top wont shut"], "ev_r1": ["shaft falls out", "round bit keeps falling out", "shaft slides out"],
     # the small screw, tonight's print
+    "ee_hot": ["board gets warm", "board hot", "smells burnt", "something smells", "chip too hot"], "ee_p1": ["no port", "port not showing", "computer doesnt see the board", "board not found"], "ee_cab": ["wrong cable", "cable only charges", "is it the cable"], "ee_red": ["red light on the board", "just one red led", "one red lamp", "red light nothing else"],
+    "ee_mis": ["ina219 missing", "bno085 missing", "i2c bus stuck", "sensor missing bare board"], "ee_v0": ["meter shows 0", "multimeter says zero", "no volts", "0 volts", "reads nothing"], "ee_min": ["minus on the meter", "negative volts", "negative number"], "ee_be": ["beeps everywhere", "keeps beeping", "beeps all the time", "beeps when it shouldnt"], "ee_si": ["doesnt beep", "no beep"],
+    "ee_8": ["cant get 8 volts", "voltage wont go down", "little screw does nothing", "turning the screw nothing changes"], "ee_mot": ["motor wont spin on the bench", "motor dead with 8 volts", "clipped it on motor doesnt move"], "ee_rev": ["motor spins backwards", "wrong way round motor"], "ee_sol": ["solder wont stick", "solder blob", "solder ball", "wire came off", "bad solder", "soldering looks bad"],
+    "ee_fu": ["blew the fuse", "fuse popped", "little fuse gone"], "ee_nc": ["no current"], "ee_nt": ["no turn counted", "doesnt count the turns", "turns stay at 0"], "ee_th": ["too hard but its free", "stops for no reason"], "ee_on": ["motor keeps running after i let go", "wont stop when i release"],
     "fs_sp": ["screw just spins", "spins on the spot", "only digs a hole", "goes round and round"], "ss_slow": ["turned too slow", "wheels too slow", "stopped halfway turning"], "ss_pin": ["when do i take the pins out", "pins in or out"],
     "fs_d1": ["screw wont go deeper", "screw stops going in", "small screw stuck halfway", "screw not going down"], "fs_k": ["key wont fit", "key doesnt fit on the screw", "slot too small"], "fs_st": ["key stuck", "allen key jammed", "key wont come off", "cant get the key off"], "fs_w": ["line wraps round", "string wraps round the screw", "string winding up"],
     "fs_h": ["screw too hard to turn", "takes too much force", "really stiff to turn"], "fs_o": ["screw came right out", "screw doesnt hold", "screw pulled out easy"], "fs_r": ["screw hit a stone", "rock under the screw"], "fs_b": ["screw snapped", "screw broke", "red screw bent", "screw cracked"],
@@ -144,6 +148,8 @@ gear gears cog cogs tooth teeth
 winch reel spool drum
 deeper further down
 light led leds lights lamp
+meter multimeter tester
+solder soldering soldered
 swapped mixed wrong backwards reversed
 number numbers reading
 uneven crooked level height

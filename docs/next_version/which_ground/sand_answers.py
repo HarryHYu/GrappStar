@@ -1,6 +1,6 @@
 """SAND_ANSWERS.md to one A4 page, after checking its invented examples with the program that judges the real pulls (sand_short.py).
 python sand_answers.py   (needs markdown and Chromium)"""
-import os, re, statistics as st, subprocess, sys, tempfile, markdown
+import os, re, statistics as st, subprocess, sys, tempfile          # markdown only where the page is built: the checks run without it
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H); import sand_short as W
 T = open(H+"/SAND_ANSWERS.md", encoding="utf-8").read(); num = lambda s: [float(x) for x in re.findall(r"\d+(?:\.\d+)?", s)]
 def pulls(t, rounds, kinds, head=""):
@@ -17,5 +17,6 @@ def check():
     S = open(H+"/SAND_DAY.md", encoding="utf-8").read(); P5 = open(H+"/make_sand_pdf.py", encoding="utf-8").read(); assert "Between 2.1 and 2.9 it is too close to call" in S and "Fewer than 5: no answer" in S and "4.3 kg or more</b> = the scoop stays in the race" in P5
 if __name__ == "__main__":
     check(); css = "@page{size:A4;margin:10mm 13mm}body{font:10pt/1.27 'Liberation Sans',Arial;margin:0;color:#000}h1{font-size:17pt;margin:0 0 3pt}h2{font-size:12.5pt;margin:7pt 0 2pt}p{margin:3pt 0}ul{margin:1pt 0;padding-left:14pt}li{margin:1.5pt 0}table{border-collapse:collapse;width:100%;margin:3pt 0;font-size:10pt}td,th{border:1px solid #000;padding:2pt 5pt;text-align:left;vertical-align:top}th{background:#eee}td:first-child{white-space:nowrap}code{font:9.2pt 'Liberation Mono',monospace}"
+    import markdown
     with tempfile.NamedTemporaryFile("w", suffix=".html", delete=False) as f: f.write(f"<meta charset=utf-8><style>{css}</style>" + markdown.markdown(T, extensions=["tables"]))
     subprocess.run([W.os.environ.get("CHROMIUM", "/opt/pw-browsers/chromium"), "--headless", "--no-sandbox", "--no-pdf-header-footer", "--print-to-pdf="+H+"/SAND_ANSWERS.pdf", f.name], check=True, stderr=subprocess.DEVNULL, timeout=60); os.unlink(f.name)

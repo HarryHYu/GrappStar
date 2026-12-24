@@ -91,3 +91,20 @@ item("m_print", "A corner lifts while it still prints", "k_brim", "rp_rim", 1, F
 do("pl_brim", "<b>Wash the printer's plate first:</b> water and dish soap. Do not touch it again.", *[x for x in N["pl_brim"]["do"] if "Launcher" in x or "Dart" in x], "Do not press Arrange.")
 do("sp_cord", "The loop goes round the piece <b>in its groove</b>, right at the ground. Pull <b>level</b>, scale flat on the board.", "Cord fluffy or half cut? Take the other one.",
    "Write <b>slipped</b> beside the number (phone page: tap <b>stone</b>, write it in the note).", "Whole round again in new ground, with a new number. Both rounds go to the reader.")
+
+# ---- after a fourth reader (10 of 10 found): the word that matters most stands in the heading
+N["sp_lb"]["t"] = "lb is fine. Stop at 33 lb"
+do("sp_lb", "33 lb is 15 kg. Write <b>lb</b> beside every number, circle <b>lb</b> on the form.", *N["sp_lb"]["do"][1:2], "Do not change the unit in the middle of a round. Do not work it out in your head.", N["sp_lb"]["do"][3])
+N["sp_half"]["t"] = "Cord off, glove on. Dig out every bit"
+do("sp_half", "The broken edge is sharp. Dig beside it with the garden trowel, not on it.", *N["sp_half"]["do"][1:])
+N["sd_br"]["t"] = "Glove on. Take the sharp point out of the ground"
+do("sd_br", "Dig beside it with a trowel, not deeper than the drill was. Not found? Mark the place, tell the adult.", *N["sd_br"]["do"][1:])
+N["nb"]["t"] = "Cord slack. They stay 3 m away. Then tell them"
+N["nb"].update(sl="Something else")
+do("nb", N["nb"]["do"][0], "Never in line with the cord. Glasses are only on you two.", *N["nb"]["do"][2:])
+do("f_white", "<b>Never clear the data of the browser:</b> your ticks and numbers live there.", *N["f_white"]["do"][:3])
+do("rp_rim1", "<b>Let the plate get cold</b> before you take pieces off. The nozzle stays hot: hands away.", "Wash the plate with dish soap, dry it, no fingers on it.", "Open the file again as project and print. This cost only 20 minutes.")
+N["rp_rim1"]["src"].append(("RF", "Let the plate cool before you take pieces off."))
+do("sd4y", "<b>Do not push harder to make it a yes.</b> The next line of the sheet has more push.", "Write the mm after 10, 20 and 40 turns. Not in at all is <b>0</b>. Skated away: 0, and <b>skated</b> beside it.",
+   "Lawn, or dry like powder? Go to bare soil. Water one spot (one can, two evenings before) and try again.", "All lines done? Then tap <b>What next</b>.")
+N["sd4y"]["src"].append(("DG", "Water one spot (one can, two evenings before) and try again."))

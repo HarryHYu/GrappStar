@@ -1608,9 +1608,10 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `sd4y` | Answer: This is a NO. A NO is a result | docs/next_version/drill_bite/BITE_TEST.md:15 | Write how deep the point is after **10, 20 and 40 turns** |
 |  |  | testkit/tools/enter_words.js:305 | In mm along the drill. Not in at all is 0. |
 |  |  | docs/next_version/drill_bite/BITE_TEST.md:3 | Two teams of sums disagree about the first 2 cm. You decide it. |
+|  |  | docs/next_version/dry_ground/DRY_GROUND.md:23 | Water one spot (one can, two evenings before) and try again. |
 | `sd4n` | Answer: It goes in a little. Write only the mm | docs/next_version/drill_bite/BITE_TEST.md:19 | **YES** = past **2 cm** and still going. Go on to 40 turns all the same. |
 |  |  | docs/next_version/drill_bite/BITE_TEST.md:19 | Anything between: only write the mm. |
-| `sd_br` | Answer: Do not go on with a broken point | docs/report/after_the_drill_test/PLAN_NO.md:11 | Point not broken? Then the other drill, in a second place. |
+| `sd_br` | Answer: Glove on. Take the sharp point out of the ground | docs/report/after_the_drill_test/PLAN_NO.md:11 | Point not broken? Then the other drill, in a second place. |
 |  |  | docs/next_version/drill_bite/BITE_TEST.md:39 | Stone hit? Do that try again. |
 |  |  | docs/next_version/drill_bite/BITE_TEST.md:83 | Point broken? ____ |
 | `sd_cl` | Answer: Clean it before every try | docs/next_version/test_days/REHEARSAL.md:54 | take out and clean 0.7 |
@@ -1878,6 +1879,7 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `rp_rim` | Question: Is it still in the first 20 minutes? | docs/next_version/faster_print/print_these_next/00_READ_THIS_FIRST.pdf page 3 | Look after 20 minutes, after 1 hour, then every hour. |
 | `rp_rim1` | Answer: Stop, wash the plate, start again | docs/next_version/faster_print/print_these_next/00_READ_THIS_FIRST.pdf page 3 | wash the plate with dish |
 |  |  | docs/next_version/faster_print/print_these_next/00_READ_THIS_FIRST.pdf page 3 | soap, dry it, start again. |
+|  |  | docs/next_version/faster_print/print_these_next/00_READ_THIS_FIRST.pdf page 3 | Let the plate cool before you take pieces off. |
 | `rp_rim2` | Question: Does the piece still stand firm? | docs/next_version/faster_print/print_these_next/00_READ_THIS_FIRST.pdf page 3 | The piece stands firm? Let it run. |
 | `rp_rim3` | Answer: Let it run | docs/next_version/faster_print/print_these_next/00_READ_THIS_FIRST.pdf page 3 | The piece stands firm? Let it run. |
 |  |  | docs/next_version/faster_print/print_these_next/00_READ_THIS_FIRST.pdf page 3 | A foot that is a little bent is fine. |
@@ -2247,15 +2249,15 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | docs/next_version/faster_print/print_these_next/sheets/PULL_WITHOUT_A_SCALE.pdf page 1 | 30 minutes to build, 30 to mark. |
 | `no_adult` | Answer: Stop now. No pull and no dig without the adult | docs/next_version/test_days/GARDEN_DAY.md:28 | **Only one person came?** No pulls today. |
 |  |  | docs/next_version/test_days/GARDEN_DAY.md:74 | do the whole round again with a new number. **Both rounds go to the reader.** |
-| `sp_lb` | Answer: Pounds are fine. Write lb beside every number | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:25 | hang up 2 litres of water in a bag, it should show about 2.0 kg |
+| `sp_lb` | Answer: lb is fine. Stop at 33 lb | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:25 | hang up 2 litres of water in a bag, it should show about 2.0 kg |
 |  |  | docs/next_version/test_days/GARDEN_DAY.md:71 | **One pull: at 15 kg** |
 | `sp_nof` | Answer: This pull has no number. Do the whole round again | docs/next_version/test_days/GARDEN_DAY.md:62 | the kilos of this pull are lost. |
 |  |  | docs/next_version/test_days/GARDEN_DAY.md:62 | Write "scale" and do the whole round again. |
 |  |  | docs/next_version/test_days/GARDEN_DAY.md:49 | Plays the film: can you read every number? The slip and the ruler too? |
-| `sp_half` | Answer: Cord off first. Then dig out every bit | docs/next_version/test_days/GARDEN_DAY.md:65 | **A piece breaks:** cord slack, write "broke", dig out every bit, photo. |
+| `sp_half` | Answer: Cord off, glove on. Dig out every bit | docs/next_version/test_days/GARDEN_DAY.md:65 | **A piece breaks:** cord slack, write "broke", dig out every bit, photo. |
 |  |  | docs/next_version/test_days/GARDEN_DAY.md:65 | No spare left: the day ends here. |
 |  |  | docs/safety/SMALL_TESTS_CARD.md:50 | fill every hole, take every piece of plastic home |
-| `nb` | Answer: Cord slack. Then tell them in one sentence | docs/next_version/test_days/GARDEN_DAY.md:75 | everybody else 3 m away |
+| `nb` | Answer: Cord slack. They stay 3 m away. Then tell them | docs/next_version/test_days/GARDEN_DAY.md:75 | everybody else 3 m away |
 |  |  | docs/next_version/test_days/GARDEN_DAY.md:72 | or when strangers or children walk in |
 | `f_zip` | Answer: Unpack the zip first, then open the file inside | base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf page 1 | Drag the file onto the window of Bambu Studio. If it asks what to do, choose Open as |
 | `f_white` | Answer: Wait ten seconds. Then load it once more | scripts/copy_note.html:1 | This copy may not work here. Use the link from the chat, or a laptop. |

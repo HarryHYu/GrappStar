@@ -200,6 +200,6 @@ RIBS = dict(t="Ribs on the wheels, if you like", time="about an hour in the sand
 # the second print of the garden pieces: offered after print 02, until the second garden morning
 SPARES = dict(t="01a once more: your spares", say="Thick stick, long screw, middle stick again. A piece cracks in the garden? Then you go on. No time? You may go without. One crack ends the day.", src=[(TH, "01a again: spares"), (TH, "Without spares one crack ends the day, but you may go."), (SY, "with three full 1.5 litre bottles"), (SY, "Try the four locking pins.")])
 # without the cable plans, on top of every job that goes into the ground
-NOPLANS = ("No cable plans yet: the drill only 5 cm deep, the nail only to the 30 mm ring. Or a bucket of soil.", [(TH, "No cable plans yet: at 5 cm stop, that is enough and a yes."), (PAR, "Until you know what lies there: only buckets of soil, and the garden waits.")])
+NOPLANS = ("No cable plans yet: the drill only 5 cm deep, the nail only to the 30 mm ring. Or a bucket of soil.", [(TH, "No cable plans yet: at 5 cm stop, that is enough and a yes."), (PAR, "Until they are there: the drill 5 cm at most, all else in a bucket of soil, and the garden waits.")])
 # the evening of a garden morning
 KILOS = ("<b>Tonight: the kilos.</b> Somebody without the form reads the films. Then the kilos go on the form and into the phone page.", [(G, "**The kilos stay empty until the evening.**")])

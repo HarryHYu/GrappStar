@@ -32,11 +32,10 @@ SHARED = [
     ("door: the scoop holds at least, kg", (4.3,), 0, [(SHORT, rf"scoop holds less than {X} kilograms"), (WAY, rf"Scoop under {X} kg"), (SCOOP, rf"averages under {X} kg in dry sand")]),
     ("door: the small screw holds, kg", (2.5,), 0, [(SHORT, rf"screw does not hold {X} kilograms"), (WAY, rf"2 of 3 hold {X} kg"), (SCREW, rf"2 of 3 hold {X} kg: passed"), (SCREW, rf"all 3 must hold {X} kg")]),
     ("push on the screw like a rover of 3 kg, kg", (.9,), 0, [(SHORT, rf"robot can, {X} kilograms"), (WAY, rf"rover, {X} for 3 kg")]),
-    ("push on the screw for a rover of 2, 3, 5 kg, kg", (.6, .9, 1.5), 0, [(WAY, rf"{X} kg for a 2 kg rover, {X} for 3 kg, {X} for 5 kg"), (SCREW, rf"{X} kg for a 2 kg rover, {X} kg for 3 kg, {X} kg for 5 kg")]),
+    ("push on the screw for a rover of 2, 3, 5 kg, kg", (.6, .9, 1.5), 0, [(WAY, rf"{X} kg for a 2 kg rover, {X} for 3 kg, {X} for 5 kg"), (SCREW, rf"{X} kg for a 2 kg rover, {X} kg for 3 kg, {X} kg for 5 kg"), (HOUR, rf"{X} kg is all a 2 kg rover can give, {X} a 3 kg rover, {X} a 5 kg rover")]),
     ("guess, depth of the small screw, cm", (2, 4), 0, [(SHORT, rf"gets it only {X} to {X} centimetres deep"), (SHORT, rf"How deep\? {X} to {X} cm"), (WAY, rf"We guess {X} to {X} cm"), (REPORT, rf"gets it only {X} to {X} cm into settled soil")]),
     ("print of the screws of the test sheet, g", (33,), 0, [(WAY, rf"Print 1\.2 h, {X} g"), (SCREW, rf"by_hand_PLA\.3mf \(1\.2 hours, {X} g")]),
     ("print of the screw of the first hour, minutes, g", (46, 21), 0, [(PRINT, rf"One small screw and a key .{{0,60}}? {X} minutes, {X} g"), (HOUR, rf"plate_PLA\.3mf, {X} minutes, {X} g")]),
-    ("push in the first hour, g, like a rover of kg", (900, 3), 0, [(HOUR, rf"until it shows {X} g\. That is all a {X} kg rover can give")]),
     ("print of the garden pieces, g", (205,), 0, [(PRINT, rf"5\.6 hours, {X} g"), (GARDEN, rf"about 5\.7 hours and {X} g")]),
     ("print of the garden pieces, hours", (5.65,), .1, [(PRINT, rf"about {X} hours, 205 g"), (GARDEN, rf"about {X} hours and 205 g")]),
 ]

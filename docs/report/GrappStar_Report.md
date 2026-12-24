@@ -16,7 +16,7 @@ Engineering report. A design study of a small rover recovery system, before fiel
 |---|---|---|
 | How far does it fly? | 1.7, 3.5 and 4.8 m with 1, 2 and 3 springs | the springs were never weighed |
 | Does it turn upright? | on smooth ground, level or sloping by up to 15 degrees: after 1409 of 1410 simulated landings | in the same simulation only 45 of 60 on bumps of 20 mm and 42 of 90 in furrows |
-| Do the drills get in? | open: two sums give 0 and 50 % for settled garden soil | nobody has tried one drill yet |
+| Do the drills get in? | mostly not in settled garden soil: 15 to 24 of 100 soils by two sums, more in a dug bed and in sand | nobody has tried one drill yet |
 | How hard in settled, moist garden soil? | about 38 N, 20 to 60 N is likely, only if the drills get in | the weight of 4 kg, no more |
 | How hard in dry sand? | about 6 N, 3 to 14 N is likely, calculated, only if the drills get in | a plough of the same mass was **measured** at 75 N by others |
 | Does the rover stay on its wheels? | a 5 kg rover tips onto its nose at 27 N | the line leaves 55 cm above the ground |
@@ -112,7 +112,7 @@ On 23 and 24 December several further runs of the AI tool were told to attack th
 |---|---|---|---|
 | Three springs store 18.1 J, the dart flies 5.8 m | **14.8 J and 4.8 m** | second sums from the start: our spring law did not fit the maker's own two limits [S38] | check an input against its source before the sum |
 | The dart holds 49 N in loam and 17 N in dry sand | **38 N and 6 N**, with wide ranges | somebody had typed 25 N and 7 N for each drill into the simulation. It gave them back [S30] | a simulation cannot find out what you tell it |
-| The drills go in | **open.** 0 % by one sum, 50 % by another, in settled soil | the hardness of real garden soil, measured by others, is 2 to 5 times what we had guessed [S32] [S33] | the first 2 cm decide everything |
+| The drills go in | **open, mostly no in settled soil:** past 2 cm in 15 and 24 of 100 soils by two sums. First they said 0 and 50 | real garden soil, measured by others, is 2 to 5 times as hard as we had guessed [S32] [S33]. Then we used turning tests by others [S50] | the first 2 cm decide everything |
 | It turns upright in all 170 runs | on slopes of 10 to 15 degrees only 414 of 880, with program 4.7 | a simulation with the dart's real program on slopes and rough ground [S35] | flat ground proves little |
 | The drills need 5.5 s | 9 to 15 s, a careful guess | the motor's speed was the one at 12 V, the dart has 7.4 V [S38] | |
 | A stuck 10 kg rover needs 56 N | **about 118 N with locked wheels,** about 30 N if they turn slowly | two teams found the same mistake: the old number came from one car pulled out with a jerk [S34] | the wheels matter more than the anchor |
@@ -153,16 +153,17 @@ Program 4.7 compared its tilt with level ground. On a slope the arms had already
 
 ### 7.3 Do the drills bite?
 
-This is the largest doubt. Only the weight of the dart pushes a drill, and along the drill that is about 0.2 N, the weight of 20 g. A gentle pull of 3 N on the line raises it to 1.3 to 1.8 N. Both sums agree on this push. They do not agree on what it can do:
+This is the largest doubt. Only the weight of the dart pushes a drill, and along the drill that is about 0.2 N, the weight of 20 g. A gentle pull of 3 N on the line raises it to 1.3 to 1.8 N. Both sums agree on this push. **More than about 1 N at the start is not useful, because the dart then slides away.** On 24 December both sums were corrected with 17 measurements by others of how much turning helps [S50]. Now they say, for 90 seconds with 1 N, later 2 N, on the line:
 
-| Ground, 3 N on the line | First sum: both drills get in | Second sum: one drill gets past 20 mm. **Partly judged,** range in brackets |
-|---|---|---|
-| lawn | 0 % | 30 % (0 to 60) |
-| settled loam | 0 % | 50 % (5 to 85) |
-| dug bed | 0 to 35 % | 85 % (40 to 100) |
-| damp sand | 42 to 93 % | 95 % (60 to 100) |
+| Ground | First sum: past 2 cm | all the way in | Second sum: past 2 cm | all the way in |
+|---|---|---|---|---|
+| lawn | 10 % | 0 % | 6 % | 0 % |
+| settled loam | **15 %** | 0 % | **24 %** | 1 % |
+| dug bed | 39 % | 21 % | 81 % | 13 % |
+| damp sand | 100 % | 69 % | 93 % | 29 % |
+| dry sand | 100 % | 46 % | 100 % | 31 % |
 
-The difference is how much the turning helps, and nobody we found has measured that in loam. **Read the right column as an opinion with a sum behind it, not as a chance.** Every holding force in this report is true only if the drills get in. One change of the program is worth trying, by our sums: a **steady** pull on the line instead of pulses. 1 N as soon as the arms are down, 2 N only when the drills are 2 cm in. Earlier, 2 N can drag the dart away [S49]. Turning longer helps little.
+Before that they said 0 and 50 % for settled loam. A turning cone kept 10 to 50 % of its push in those tests. Nobody we found has measured a small turning screw in garden soil. If loam behaves like stiff clay, 62 to 72 of 100 pass 2 cm. **Read the table as an opinion with a sum behind it, not as a chance.** Every holding force in this report is true only if the drills get in, **and the 38 N need both drills about 5 cm deep. In settled soil only 1 and 8 of 100 get there, by the two sums.** One change of the program is worth trying, by our sums: a **steady** pull on the line instead of pulses. 1 N as soon as the arms are down, 2 N only when the drills are 2 cm in. Earlier, 2 N can drag the dart away [S49]. Turning longer helps little.
 
 ### 7.4 How hard does the dart hold?
 
@@ -203,7 +204,7 @@ Two next machines are drawn, none is built.
 - **A light launcher** [S41] throws a scoop of 104 g for 3.0 m with one steel spring. It weighs about 0.8 kg and pulls 12 cm above the sand. The scoop holds about 30 N by our sums, not 55, and in 1 to 4 of 10 simulated sands it slips. With that it frees a rover of 2, 3 or 5 kg on the level only if turning wheels need less than 0.72, 0.53 or 0.35 of the weight. At 5 kg that is hardly more than our guess of 0.3. On a slope of 15 degrees it is not enough.
 - **A screw that the rover sets before it drives in** throws nothing. It is lighter, and its own pull tests it before the rover takes a risk. It helps only a rover that has set it, and it can only pull it back. The weak point is the depth: by our newest sums a rover of 3 kg gets it only 2 to 4 cm into settled soil [S50].
 
-**The likeliest answer is: none of them.** We put our guesses for a rover of 3 kg into one sum. In 54 of 100 imagined places no machine of ours is worth building, in 36 it is the scoop, half of them only laid out by hand, and in 10 the screw [S50]. One day earlier the screw was in front with 41. Then we found measurements by others which show that turning helps a screw into soil less than we had thought. A person with a rope is better wherever a person can stand. That speaks against the idea this project began with, so it belongs into this report.
+**The likeliest answer is: none of them.** We put our guesses for a rover of 3 kg into one sum. In 54 of 100 imagined places no machine of ours is worth building, in 36 it is the scoop, half of them only laid out by hand, and in 10 the screw [S51]. One day earlier the screw was in front with 41. Then we found measurements by others which show that turning helps a screw into soil less than we had thought. A person with a rope is better wherever a person can stand. That speaks against the idea this project began with, so it belongs into this report.
 
 **On the Moon** none of the garden numbers may be used. The dart would weigh 0.4 N there, and nothing would push its drills in.
 
@@ -344,7 +345,7 @@ This has to be said plainly. **Most of the drawings, the programs, the simulatio
 |---|---|---|
 | Throw [S12] | spring force, friction, sled, drum that spins up, gravity, air, drag and weight of the line | spring from a data sheet; friction 0.30; brake on the drum; wind |
 | Turning upright [S35] | rigid bodies, motor limits, the dart's real program, slopes, bumps, stones, furrows | grass, roots, sticky clay; soil that gives way under the body |
-| Drill entry [S5] [S32] [S33] | balance of forces by hand, hardness of soil measured by others | how much turning helps in loam |
+| Drill entry [S5] [S32] [S33] [S50] | balance of forces by hand, hardness of soil measured by others | how much turning helps in loam |
 | Holding force [S30] | wedge of soil, balance of the whole dart | real soil, layers, water, damage done by drilling |
 | Strength [S4] [S12] | hand formulas and some finite element sums | print faults, ageing, heat, repeated load |
 
@@ -385,7 +386,7 @@ The numbers 0 to 11 are those of the test kit (`testkit`). "Model says" was fill
 | 2a, 2b | Turns upright, loam and sand | from real landings, also on a slope of 10 degrees | 30 | nearly always on smooth ground |
 | 2c | Time to turn upright | video | same shots | median 8.8 s, simulation only |
 | 3a | Drills go in, slack line, loam | depth with a ruler, seconds | 15 | may skate |
-| 3b | Drills go in, 300 g pull, loam | same | 15 | two sums: 0 and 50 % |
+| 3b | Drills go in, 300 g pull, loam | same | 15 | past 2 cm, 1 to 2 N: 15 and 24 % |
 | 3c | 3a and 3b in sand | same | 15 and 15 | mostly yes |
 | 4a | Pull at the first slip, settled moist loam | luggage scale, fresh spot each time, **real frame only** | 10 | 38 N, likely 20 to 60 N (dug bed 17 N) |
 | 4b | Pull at the first slip, dry sand | same, plastic frame is enough | 10 | 6 N, likely 3 to 14 N |
@@ -476,7 +477,8 @@ Paths start at the top of the project folder. S29 is a private note of the team 
 | S47 | `docs/next_version/wheel_test/WHEEL_TEST.md` | the wheel test |
 | S48 | `jetson_smart/WEBCAM_ALONE.md` | early warning with the camera alone, simulated |
 | S49 | `docs/next_version/drill_bite/timeline/LIFE_OF_THE_HOLE.md`, `docs/next_version/drill_bite/tricks/THREE_TRICKS.md` | the drill hole second by second, tricks for the drills |
-| S50 | `docs/next_version/which_way/README.md`, `docs/next_version/drill_bite/turning/TURNING.md` | which machine is worth building, by our guesses; how much turning helps |
+| S50 | `docs/next_version/drill_bite/turning/TURNING.md` | how much turning helps, measured by others; the corrected depths |
+| S51 | `docs/next_version/which_way/README.md` | which machine is worth building, by our guesses |
 
 ## Appendix E. References
 

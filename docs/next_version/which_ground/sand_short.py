@@ -18,7 +18,7 @@ def locked(d_cm, b_cm, m):
 def prediction():
     P = {"note": "[best, low, high] in kg on the scale, dry loose sand, before any pull. 5 kg cart, 4 wheels, dug in to the axle", "made": "24 Dec 2026, third version",
          "withdrawn": "first version of 24 Dec, cart with locked wheels 5 / 10 / 15 cm: 3.1 / 4.1 / 6.6. Too low: it rested on one jerked car", "one scoop": [5.5, 3.0, 7.0], "scoop stop": 7, "changed": "scoop stop and upper end 8 -> 7 kg, for strength, before any pull",
-         "cart free": [2.5, 1.0, 5.0], "end locked": [4.5, 3.5, 6.0], "end free": [1.0, .3, 2.5], "free wheels": "judgement, no measurement", "cart turned": [1.7, .7, 4.2], "helper push": PUSH, "turned": "added 23 Dec 2026, before any pull. With the helper's push added; on the scale 1.0 (0 to 3.5)"}
+         "cart free": [2.8, 1.3, 5.5], "cart free, first guess": [2.5, 1.0, 5.0], "end locked": [4.5, 3.5, 6.0], "end free": [2.0, .5, 4.0], "why free changed": "24 Dec 2026, before any pull: the newer sum of ../wheel_test/predict.txt is for the printed cart", "free wheels": "judgement, no measurement", "cart turned": [1.7, .7, 4.2], "helper push": PUSH, "turned": "added 23 Dec 2026, before any pull. With the helper's push added; on the scale 1.0 (0 to 3.5)"}
     for d, b in WIDTH.items(): P[f"cart locked {d} cm"] = [round(locked(d, b, 5), 1), 4.0, 11.5]
     d, b = PRINTED["wheel_cm"], PRINTED["wheel_width_cm"]; old, c = P["cart locked 10 cm"], [round(locked(d, b, 5), 1), 4.0, 11.5]; P["cart locked printed"] = c
     P["why two numbers"] = f"24 Dec 2026, before any pull: for {WIDTH[10]:g} cm wide wheels we said {old[0]} kg; the printed cart has {b:g} cm wide wheels, so the guess is about {c[0]} kg ({c[1]:g} to {c[2]:g})"

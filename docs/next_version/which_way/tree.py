@@ -20,9 +20,13 @@ IN = dict(
 #         hours of the student (sheets, all guesses), print hours, grams of plastic, what
 COST = dict(drill=(1.5, 0, 0, 'one drill turned in by hand, 24 tries'), screw=(1.0, 1.2, 33, 'small screw by hand, 3 pulls'), table=(3.0, 3.2, 79, 'small cart and small scoops at the table'),
             sand=(5.0, 12.4, 419, 'sand day: 5 kg cart, scoop'), turned=(1.0, 0, 0, 'same day: 8 pulls more, a second person turns the wheels'), sand_turned=(6.0, 12.4, 419, 'the same sand day and wheels turned by hand'), home=(4.5, 0, 0, 'sand day with a pram or toy from home, no scoop, no printing'), sand_cart=(4.5, 8.0, 301, 'sand day, cart only'), ten=(2.5, 3.8, 116, 'ten screws with the motor'), garden=(4.0, 3.7, 121, 'garden pulls: screw against stick'), letter=(1.0, 0, 0, 'letter, an adult sends it'))
-def world(n=N, seed=7, kg=3., **ch):
+def world(n=N, seed=7, kg=3., wheels='guess', drag=(.12, .97), own=(.09, .35), **ch):
     r = np.random.default_rng(seed); v = {k: x[0] for k, x in IN.items()}; v.update(ch); w = {}
     w['free'] = v['free']*np.exp(v['free_sd']*r.standard_normal(n)); w['driven'] = w['free']*r.uniform(*v['driven'], n)
+    if wheels == 'measured':   # WHEELS_MEASURED.md: whole drag of a dug-in rover between shallow rolling and blocked, minus what turning wheels push by themselves
+        u = np.random.default_rng(seed+900); o = u.uniform(*own, n); lo = np.maximum(drag[0], o); w['free'] = lo+(drag[1]-lo)*u.random(n); w['driven'] = np.maximum(w['free']-o, 1e-3)   # a stuck rover drags with more than its wheels push, otherwise it is not stuck
+    if wheels == 'blocked': u = np.random.default_rng(seed+900); w['free'] = w['driven'] = u.uniform(.71, .97, n)
+    if wheels == 'dragged along': u = np.random.default_rng(seed+900); w['free'] = u.uniform(*drag, n); w['driven'] = u.uniform(.27, .37, n)
     k = r.random(n) < v['kind']; w['kind'] = k; w['screw'] = np.where(k, v['screw_kind'], v['screw_harsh'])*np.exp(v['screw_sd']*r.standard_normal(n))
     sk = r.random(n) < v['skate']; w['skate'] = sk; w['scoop'] = np.where(sk, 3., v['scoop']*np.exp(v['scoop_sd']*r.standard_normal(n))); need = lambda top: w['driven']*G*(kg+top)
     w['T_screw'] = np.minimum(w['screw'], v['screw_winch']) >= need(v['top_screw']); w['T_scoop'] = np.minimum(w['scoop'], v['launcher_winch']) >= need(v['top_scoop'])

@@ -10,7 +10,7 @@ from mission import DATA
 NEAR = 1105.0                                                   # mm: the launcher stands this much nearer than in the mission data (range 4.83 m with the newest springs, base/out/d51/physics)
 GZ = -173.0                                                     # the ground in the base's frame (mm)
 SHOTS = {}
-EV = dict(hero=0.9, hero_tall=0.9, drills=0.9, launcher=0.5, launcher_motor=0.5, winch=0.5, flight=0.6, dart_exploded=0.05, dart_cut=0.35, dart_cutout=0.2, launcher_cutout=0.1, rover_hero=0.6, rover_shot=0.6, drill_macro=0.8, launcher_night=0.3, garden_pull=0.45, garden_pull_tall=0.45, first_drop=0.85, first_drop_tall=0.85)      # exposure in stops
+EV = dict(hero=0.9, hero_tall=0.9, drills=0.9, launcher=0.5, launcher_motor=0.5, winch=0.5, flight=0.6, dart_exploded=0.05, dart_cut=0.35, dart_cutout=0.2, launcher_cutout=0.1, rover_hero=0.6, rover_shot=0.6, drill_macro=0.8, launcher_night=0.3, garden_pull=0.45, garden_pull_tall=0.45, garden_test=0.45, garden_test_tall=0.45, first_drop=0.85, first_drop_tall=0.85)      # exposure in stops
 OPT = {}
 
 
@@ -357,6 +357,20 @@ def slip_with_pencil(at, yaw):
     for q in objs: q.matrix_world = Matrix.Translation(at) @ Matrix.Rotation(yaw, 4, "Z")
 
 
+def luggage_scale(bx, BT, HZ):
+    """a luggage scale lying on a board at height BT, its hook (outermost point at bx, wire at HZ) toward -x, its screen blank"""
+    # the hook lies on the board: an eye, a shank, the bend
+    steel = M("zinc"); arc = [(bx + 7 - 7 * math.sin(q), 7 * math.cos(q), HZ) for q in np.linspace(0, math.pi, 24)]                        # shank, bend round its outermost point at (bx, 0), tip
+    path = np.array([(bx + 30, 0, HZ), (bx + 23, 1.5, HZ), (bx + 16, 6, HZ)] + arc + [(bx + 12, -7, HZ), (bx + 19, -6.4, HZ)], float); v, f = D.tube(D.resample(path, 1.0), 1.8, 14); D.obj("hook", D.mesh("hook", v * D.MM, f, steel, smooth=60), "BASE")
+    e = np.linspace(0, 2 * math.pi, 40); v, f = D.tube(np.c_[bx + 34.5 + 4.5 * np.cos(e), 4.5 * np.sin(e), np.full(40, HZ)], 1.6, 10); D.obj("eye", D.mesh("eye", v * D.MM, f, steel, smooth=60), "BASE")
+    web = G.plain("webbing", (0.012, 0.012, 0.014, 1), 0.8, 0.3, tex=5.0, sheen=0.3); xa, xb = bx + 37.0, bx + 66.0
+    V = [(x, y, z + dz) for x, z in ((xa, HZ), (xa + 9, HZ + 0.4), (xb, BT + 11.0)) for y, dz in ((-7, -0.8), (7, -0.8), (7, 0.8), (-7, 0.8))]; F = [[0, 1, 2, 3]] + [[s * 4 + j, s * 4 + 4 + j, s * 4 + 4 + (j + 1) % 4, s * 4 + (j + 1) % 4] for s in range(2) for j in range(4)] + [[11, 10, 9, 8]]; D.obj("strap", D.mesh("strap", np.array(V) * D.MM, F, web, smooth=30), "BASE")
+    # the scale, flat on the board, its screen blank
+    sc = D.Build(); shell = G.plain("scale_shell", (0.020, 0.021, 0.024, 1), 0.33, 0.5, bev=0.001); sx0 = bx + 62.0
+    sc.box((sx0, -21, BT + 0.02), (sx0 + 104, 21, BT + 22), shell, 7.0, 4); sc.box((sx0 + 22, -15.5, BT + 21.8), (sx0 + 78, 15.5, BT + 22.5), G.plain("bezel", (0.30, 0.31, 0.32, 1), 0.3, metal_=0.8), 0.3, 2)
+    sc.box((sx0 + 25, -13, BT + 22.3), (sx0 + 75, 13, BT + 22.8), G.plain("lcd_blank", "#8d9d86", 0.12, 0.6, tex=0.0), 0.2, 1); sc.cyl((sx0 + 91, 0, BT + 21.5), (sx0 + 91, 0, BT + 23.6), 6.0, G.plain("button", (0.05, 0.05, 0.055, 1), 0.45)); sc.make("scale", "BASE")
+    e = np.linspace(-math.pi * 0.5, math.pi * 0.5, 30); v, f = D.tube(D.resample(np.r_[[[sx0 + 101, -13, BT + 3.0]], np.c_[sx0 + 126 + 15 * np.cos(e), 13 * np.sin(e), np.full(30, BT + 3.0)], [[sx0 + 101, 13, BT + 3.0]]], 2.0), 3.0, 12); D.obj("handle", D.mesh("handle", v * D.MM, f, web, smooth=60), "BASE")
+
 @shot
 def garden_pull():
     """the first real test, set up: one screw in settled soil, the cord level to a luggage scale on a board; two more pieces behind at their twigs. All mm."""
@@ -378,17 +392,7 @@ def garden_pull():
     kn = D.Build()
     for x, z in ((kx, CZ), (hx, HZ)): kn.ball((x, 0, z), 1.3, line, sc=(1.5, 1.0, 1.0))
     kn.make("knots", "BASE")
-    # the hook lies on the board: an eye, a shank, the bend
-    steel = M("zinc"); arc = [(bx + 7 - 7 * math.sin(q), 7 * math.cos(q), HZ) for q in np.linspace(0, math.pi, 24)]                        # shank, bend round its outermost point at (bx, 0), tip
-    path = np.array([(bx + 30, 0, HZ), (bx + 23, 1.5, HZ), (bx + 16, 6, HZ)] + arc + [(bx + 12, -7, HZ), (bx + 19, -6.4, HZ)], float); v, f = D.tube(D.resample(path, 1.0), 1.8, 14); D.obj("hook", D.mesh("hook", v * D.MM, f, steel, smooth=60), "BASE")
-    e = np.linspace(0, 2 * math.pi, 40); v, f = D.tube(np.c_[bx + 34.5 + 4.5 * np.cos(e), 4.5 * np.sin(e), np.full(40, HZ)], 1.6, 10); D.obj("eye", D.mesh("eye", v * D.MM, f, steel, smooth=60), "BASE")
-    web = G.plain("webbing", (0.012, 0.012, 0.014, 1), 0.8, 0.3, tex=5.0, sheen=0.3); xa, xb = bx + 37.0, bx + 66.0
-    V = [(x, y, z + dz) for x, z in ((xa, HZ), (xa + 9, HZ + 0.4), (xb, BT + 11.0)) for y, dz in ((-7, -0.8), (7, -0.8), (7, 0.8), (-7, 0.8))]; F = [[0, 1, 2, 3]] + [[s * 4 + j, s * 4 + 4 + j, s * 4 + 4 + (j + 1) % 4, s * 4 + (j + 1) % 4] for s in range(2) for j in range(4)] + [[11, 10, 9, 8]]; D.obj("strap", D.mesh("strap", np.array(V) * D.MM, F, web, smooth=30), "BASE")
-    # the scale, flat on the board, its screen blank
-    sc = D.Build(); shell = G.plain("scale_shell", (0.020, 0.021, 0.024, 1), 0.33, 0.5, bev=0.001); sx0 = bx + 62.0
-    sc.box((sx0, -21, BT + 0.02), (sx0 + 104, 21, BT + 22), shell, 7.0, 4); sc.box((sx0 + 22, -15.5, BT + 21.8), (sx0 + 78, 15.5, BT + 22.5), G.plain("bezel", (0.30, 0.31, 0.32, 1), 0.3, metal_=0.8), 0.3, 2)
-    sc.box((sx0 + 25, -13, BT + 22.3), (sx0 + 75, 13, BT + 22.8), G.plain("lcd_blank", "#8d9d86", 0.12, 0.6, tex=0.0), 0.2, 1); sc.cyl((sx0 + 91, 0, BT + 21.5), (sx0 + 91, 0, BT + 23.6), 6.0, G.plain("button", (0.05, 0.05, 0.055, 1), 0.45)); sc.make("scale", "BASE")
-    e = np.linspace(-math.pi * 0.5, math.pi * 0.5, 30); v, f = D.tube(D.resample(np.r_[[[sx0 + 101, -13, BT + 3.0]], np.c_[sx0 + 126 + 15 * np.cos(e), 13 * np.sin(e), np.full(30, BT + 3.0)], [[sx0 + 101, 13, BT + 3.0]]], 2.0), 3.0, 12); D.obj("handle", D.mesh("handle", v * D.MM, f, web, smooth=60), "BASE")
+    luggage_scale(bx, BT, HZ)
     # board, ruler taped to it (marks only, no figures), slip
     b = D.Build(); b.box((258, -58, -7), (640, 52, BT), wood_mat(), 2.0, 3); b.make("board", "BASE")
     r = D.Build(); ry0, ry1 = -52.0, -28.0; r.box((300, ry0, BT), (610, ry1, BT + 1.2), G.plain("ruler", "#e6c647", 0.3, coat=0.3), 0.3, 1); ink = G.plain("ink", (0.01, 0.01, 0.01, 1), 0.5)
@@ -457,6 +461,60 @@ def first_drop():
 def first_drop_tall():
     """the same, upright"""
     OPT["tall"] = "1"; first_drop()
+
+
+def moved(make, M_):
+    """run make(), then move everything it added by M_"""
+    before = set(bpy.data.objects); make()
+    for q in set(bpy.data.objects) - before: q.matrix_world = M_ @ q.matrix_world
+
+
+@shot
+def garden_test():
+    """what the garden test asks: thick stick, long screw, middle stick in settled soil, 40 cm apart, each with its own cord; one luggage scale in front, on whose hook one cord is pulled at a time"""
+    tall = bool(OPT.get("tall")); BT, HZ, CZ, bx = 8.0, 10.8, 5.0, 290.0; line = G.rope(col=CORD)
+    blue = G.pla("pla_blue", "#2f5f9e", 0.42); grey = G.pla("pla_grey", "#73767b", 0.42); H = np.array([0.0, -360.0])                    # the hook's outermost point (world, mm)
+    pieces = (("thick_stick", blue, -400.0, 10.0, 11.4), ("long_screw", blue, 0.0, 9.0, 11.4), ("middle_stick", grey, 400.0, 7.5, 8.4))          # name, plastic, x, radius of the neck, of the head's top
+    S = Matrix.Translation((0, H[1] / 1000, 0)) @ Matrix.Rotation(-math.pi / 2, 4, "Z") @ Matrix.Translation((-bx / 1000, 0, 0)); cap = D.Build(); paths = []
+    for name, m, x, neck, top in pieces:
+        stl_piece(name, m, x / 1000, 0.0, o("yaw", 0.5)); cap.cyl((x, 0, 20.7), (x, 0, 21.53), top, m, seg=96)
+        u = (H - [x, 0]) / np.linalg.norm(H - [x, 0]); r = neck + 0.5; a0 = math.atan2(u[1], u[0]); a = np.linspace(0, 2 * math.pi, 140)
+        D.line_obj("loop_" + name, np.c_[x + r * np.cos(a), r * np.sin(a), np.full(140, CZ)], "BASE", 1.0, m=line); k = np.array([x, 0]) + u * (neck + 4.5)
+        for sg in (-1, 1): D.line_obj("end_" + name, np.array([[x + r * math.cos(a0 + sg * 0.5), r * math.sin(a0 + sg * 0.5), CZ], [*(np.array([x, 0]) + u * (neck + 2.3) + sg * 1.6 * np.array([-u[1], u[0]])), CZ], [*k, CZ]]), "BASE", 1.0, m=line)
+        kn = D.Build(); kn.ball((k[0], k[1], CZ), 1.4, line); kn.make("knot_" + name, "BASE")
+        if name == "long_screw":                                                                # this one is on the hook, level and taut
+            e = H + [0, 14.0]; t = np.linspace(0, 1, 70)[:, None]; q = k + (e - k) * t; paths.append(np.c_[q, CZ + (HZ - CZ) * t[:, 0]]); D.line_obj("cord_" + name, paths[-1], "BASE", 1.0, m=line)
+            a = np.linspace(0.12, 2 * math.pi - 0.12, 40); D.line_obj("hook_loop", np.r_[[[0, e[1], HZ]], np.c_[0.6 * np.sin(a / 2), H[1] - 2.35 * np.cos(a), HZ + 2.35 * np.sin(a)], [[0, e[1], HZ]]], "BASE", 1.0, m=line)
+        else:                                                                                   # waiting its turn: slack over the soil, up onto the board, its loop beside the hook
+            sd = math.copysign(1, x); end = H + [sd * 44.0, 16.0]; edge = np.array([sd * 70.0, H[1] + 34.0]); mid = (k + edge) / 2 + [sd * 10.0, -42.0]
+            t = np.linspace(0, 1, 90)[:, None]; q = (1 - t) ** 2 * k + 2 * t * (1 - t) * mid + t ** 2 * edge; z = 0.9 + (CZ - 0.9) * np.clip(1 - t[:, 0] * 14, 0, 1) + (BT + 0.55 - 0.9) * np.clip((t[:, 0] - 0.93) / 0.07, 0, 1)
+            paths.append(np.c_[q, z]); D.line_obj("cord_" + name, np.r_[paths[-1], [[*((edge + end) / 2 + [0, -6]), BT + 0.55], [*end, BT + 0.55]]], "BASE", 1.0, m=line)
+            a = np.linspace(0, 2 * math.pi, 60); d_ = (end - edge) / np.linalg.norm(end - edge); c = end + d_ * 9.0; n_ = np.array([-d_[1], d_[0]]); q = c - np.cos(a)[:, None] * 9.0 * d_ + np.sin(a)[:, None] * 5.0 * n_
+            D.line_obj("eye_" + name, np.c_[q, np.full(60, BT + 0.55)], "BASE", 1.0, m=line); kn = D.Build(); kn.ball((end[0], end[1], BT + 0.9), 1.4, line); kn.make("knot_eye_" + name, "BASE")
+    cap.make("head_caps", "BASE")
+
+    def board_and_scale():
+        luggage_scale(bx, BT, HZ); b = D.Build(); b.box((258, -82, -7), (500, 82, BT), wood_mat(), 2.0, 3); b.make("board", "BASE")
+    moved(board_and_scale, S)
+    cz = lambda x: CZ + (HZ - CZ) * np.clip((np.asarray(x, float) - 14.0) / (346.0 - 14.0), 0, 1)
+    moved(lambda: towel(130.0, 200.0, 74.0, cz), Matrix.Rotation(-math.pi / 2, 4, "Z"))                          # over the middle of the cord that is pulled
+    f = Settled(11, near=(3.2, 1.8) if tall else (1.0, 0.8), step=0.0028 if tall else 0.0019, rough=0.9); f.work = [(-0.087, 0.087, -0.574, -0.325, 0.08), (-0.085, 0.085, -0.21, -0.12, 0.15)] + [(x / 1000 - 0.022, x / 1000 + 0.022, -0.022, 0.022, 0.1) for _, _, x, _, _ in pieces] + [(x / 1000 - 0.008, x / 1000 + 0.008, y / 1000 - 0.008, y / 1000 + 0.008, 0.3) for q in paths for x, y, _ in q[::5]]; f.build()
+    clear = [(-0.092, 0.092, -0.625, -0.318), (-0.088, 0.088, -0.215, -0.115)] + [(x / 1000 - 0.018, x / 1000 + 0.018, -0.018, 0.018) for _, _, x, _, _ in pieces]
+    for q in paths: clear += [(x / 1000 - 0.009, x / 1000 + 0.009, y / 1000 - 0.009, y / 1000 + 0.009) for x, y, _ in q[::6]]
+    f.crumbs(int(o("crumbs", 90000)), R=1.0, smin=0.0006, smax=0.0052, clear=clear, stones=420, straws=420)
+    def tufts(x, y): n_ = f._s(f.a2, x * 7, y * 7, 0.02); d = np.maximum(y - 0.20, np.abs(x) - 0.68); return np.clip(d / 0.14 + 0.35 * n_, 0, 1) * 0.9
+    f.grass(5200, (-1.4, 1.4, -1.0, 1.4), tufts, 0.042, 30, 21, "grass_near"); f.grass(11000, (-6, 6, -6, 6), lambda x, y: (np.hypot(x, y) > 1.5) * 0.85, 0.055, 26, 22, "grass_mid", 0.7, 1.4, 0.03, 0.0024); f.grass(14000, (-14, 14, -14, 14), lambda x, y: (np.maximum(abs(x), abs(y)) > 5.6) * 0.9, 0.07, 16, 23, "grass_far", 0.9, 1.6, 0.07, 0.006)
+    import outside2 as O2
+    E.far_grass(13.0, 330.0); O2.field_haze(430.0); O2.woods(h=11.0, haze=430.0)
+    E.sun_sky(o("az", 215.0), o("el", 17.0), o("sun", 4.4), o("sky", 1.1))
+    cam, tgt, lens = ((-2.05, -0.31, 0.80), (0.0, -0.27, 0.19), 58.0) if tall else ((-0.93, -0.69, 0.37), (-0.05, -0.18, -0.02), 39.0)
+    E.camera(o("cam", cam), o("tgt", tgt), o("lens", lens), o("f", 11.0), focus=o("focus", (0.0, -0.14, 0.02)))
+
+
+@shot
+def garden_test_tall():
+    """the same, upright: seen from one end of the row"""
+    OPT["tall"] = "1"; garden_test()
 
 
 def main():

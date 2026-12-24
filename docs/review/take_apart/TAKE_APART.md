@@ -2,7 +2,7 @@
 
 24 December 2026. Every joint of the launcher by hand, its winch, the motor side and the dart. **MEASURED** = in the drawing's solids, **CALCULATED** = own sum, **GUESSED** = judgement. Nothing was printed or taken apart. How HARD a part sits no drawing can say.
 
-**Answer.** Everything comes apart, nothing is glued, and **no shape has to change now.** Every way out is free, also with everything round it that is still there. New here is the question whether a hand or a tool gets hold of the part. For 6 parts no finger does, and the pages did not say what to do instead. They do now.
+**Answer.** Everything comes apart, nothing is glued, and **no shape has to change now.** Every way out is free, also with everything round it that is still there. New here is the question whether a hand or a tool gets hold of the part. For some parts no finger does, and the pages did not say what to do instead. They do now.
 
 How it was tried: the book backwards (`launcher.py` with `base/tools/build_check.py`; for the dart the ways of `kedge/check37.py`), and at every part some hundred places for a finger tip, a pencil, a small screwdriver, pliers (`grips.py`). All lines: `out_launcher.txt`, `out_dart.txt`.
 
@@ -10,7 +10,7 @@ How it was tried: the book backwards (`launcher.py` with `base/tools/build_check
 
 | | Where | What happens | Repair |
 |---|---|---|---|
-| **1 MUST** | dart, the leg | **It lies flush in the body, no finger and no blade gets under it** (MEASURED, both darts). The sheet said "lift it straight up". He would lever at the clear cover or bend the arms | turn the dart over, it falls into the hand (it is loose there: 0.1 to 0.2 mm, MEASURED) |
+| **1 MUST** | dart, the leg | **It lies flush in the body, no finger gets under it** (MEASURED, both darts). A thin blade does, but only at the two ears near the nose and at the edge of the clear cover. The sheet said "lift it straight up". He would lever at the clear cover or bend the arms | turn the dart over, it falls into the hand (it is loose there: 0.1 to 0.2 mm, MEASURED) |
 | **2 MUST** | dart, holder of the leg motor | "One screw, pull it down." Only one place gives a hold: the open slot at the nose end of its foot (MEASURED) | "hook a small screwdriver into the open slot and lever" |
 | **3 SHOULD** | BOOK_1 p. 17 | "Crank off when you put it away": **the crank's screw goes out and in every time, straight in plastic.** The most used thread of all | only the screw at the extension; both come off together. That thread is in the sleeve, black later, and it has a second hole on the other side: turn the extension half a turn when the first is worn |
 | **4 SHOULD** | BOOK_1 p. 4 | The round plate's screw was to go in and out three times only as a test. Together with the building that is 6 times in one small hole | once |

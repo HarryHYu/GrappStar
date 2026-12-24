@@ -6,3 +6,64 @@
           pod cap left (screw out): pull fingers 27, pull pliers 43, lever driver 87
           six-sided piece left: lever driver 20
           pod cap right (screw out): pull fingers 6, pull pliers 31, lever driver 81
+          six-sided piece right: push driver 39, lever driver 18
+          leg: lever driver 27
+          arm with its drill, left: pull fingers 39, pull pliers 79, lever driver 83
+          arm with its drill, right: push driver 1, pull fingers 28, pull pliers 53, lever driver 83
+          tail cover (2 screws out): push driver 18, pull fingers 2, pull pliers 5, lever driver 65
+          belly cover: push driver 95, lever driver 95
+          top cover: push driver 7, pull fingers 1, pull pliers 54, lever driver 177
+          leg motor's holder (screw out): lever driver 42
+          lid, 4 mm back, then up: push driver 26, pull pliers 54, lever driver 187
+          round shaft left: pull fingers 52, pull pliers 133, lever driver 179
+          round shaft right: push pencil 1, push driver 101, hook finger 80, pull fingers 46, pull pliers 104, lever driver 173
+          upper tray: hook finger 5, pull pliers 227, lever driver 200
+          lower tray: lever driver 200
+          soft clamp 1: hook finger 200, lever driver 200
+          soft clamp 2: hook finger 200, lever driver 200
+          cell 1: push driver 48, lever driver 200
+          cell 2: push driver 48, lever driver 200
+          soft bridge with its plate: pull pliers 17, lever driver 54
+          spring's soft collar: lever driver 200
+          camera dummy (nose off): pull fingers 88, pull pliers 103
+          drill off its arm, paperclip out: pull fingers 116, pull pliers 108, lever driver 200
+
+== out39, with everything inside (third build)
+          ON plug with its key: pull pliers 9, lever driver 101
+          rope: pull pliers 1, lever driver 115
+          soft nose: lever driver 64
+          pod cap left (screw out): pull fingers 27, pull pliers 43, lever driver 87
+          six-sided piece left: lever driver 20
+          pod cap right (screw out): pull fingers 6, pull pliers 31, lever driver 81
+          six-sided piece right: lever driver 18
+          leg: lever driver 27
+          arm with its drill, left: pull fingers 32, pull pliers 45, lever driver 73
+          arm with its drill, right: push driver 1, pull fingers 22, pull pliers 35, lever driver 83
+          wires: push pencil 2, push driver 11, hook finger 6, lever driver 20
+          tail cover (2 screws out): pull fingers 2, lever driver 63
+          belly cover: push driver 95, lever driver 95
+          top cover: push driver 7, pull fingers 1, lever driver 177
+          leg motor's holder (screw out): push driver 3, lever driver 32
+          lid, 4 mm back, then up: push driver 26, lever driver 187
+          round shaft left: pull fingers 52, pull pliers 133, lever driver 110
+          round shaft right: pull fingers 46, pull pliers 104, lever driver 106
+          arm motor: push finger 9, push pencil 35, push driver 69, hook finger 35, pull fingers 2, lever driver 131
+          upper tray: lever driver 189
+          lower tray: lever driver 130
+          soft clamp 1: lever driver 146
+          soft clamp 2: lever driver 149
+          cell 1: push driver 43, lever driver 127
+          cell 2: push driver 54, lever driver 128
+          middle strip: pull pliers 7, lever driver 200
+          soft bridge with its plate: lever driver 66
+FEW GRIPS spring: NOTHING GETS THERE
+          spring's soft collar: lever driver 200
+          charge socket: lever driver 6
+          plug socket: lever driver 6
+          battery board: lever driver 110
+          capacitor: pull pliers 24, lever driver 1
+          camera dummy (nose off): pull fingers 88, pull pliers 103
+          drill off its arm, paperclip out: pull fingers 100, pull pliers 87, lever driver 110
+          paperclip, its tail first: lever driver 200
+          drill motor out of the arm's front: pull fingers 76, pull pliers 90, lever driver 22
+          leg motor out of its holder: pull fingers 58, pull pliers 155, lever driver 98

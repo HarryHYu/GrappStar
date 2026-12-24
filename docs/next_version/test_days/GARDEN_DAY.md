@@ -13,7 +13,7 @@
 - [ ] **Throw the die** eight times, once for each round and two in reserve: 1 = thick, long, middle; 2 = thick, middle, long; 3 = long, thick, middle; 4 = long, middle, thick; 5 = middle, thick, long; 6 = middle, long, thick. Write the order small beside each round on the form.
 - [ ] **Slips:** write 1 to 30 big on 30 slips, and P for practice. Day two goes on with the next free number and needs about 20 more: never the same number twice.
 - [ ] **Phones:** charge both and the power bank. 5 GB free on the one that films. On the other a ticking clock app (60 ticks a minute), try it, screen set to stay on.
-- [ ] **Phone page:** open `ENTER_PULLS.html` once on the phone or laptop you will type on. Nothing happens? Take the other one.
+- [ ] **Phone page:** open the page "Garden pull test" (the link is in your calendar page) once on the phone you will type on. It is the file `ENTER_PULLS.html`. Nothing happens? Take a laptop.
 - [ ] **Try the scale:** hang up a bottle, then lift it a little. The number must fall again. It stays? Switch the hold function off. Leave it lying: after how many minutes does it switch itself off? New battery in it? Nothing printed and nothing with a battery stays in a closed car.
 - [ ] **Make the cord** (picture): 2 m, a loop in each end. Make two. Tape a ruler on the board.
 

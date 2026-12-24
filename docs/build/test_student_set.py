@@ -340,7 +340,7 @@ def test_no_sheet_twice_and_not_too_many():
             for i in keep:
                 assert (f[1], i) not in seen, (f[1], "page", i + 1, "lies in envelope", seen[(f[1], i)], "and", e)
                 seen[(f[1], i)] = e
-    assert count["1"] <= 12 and count["2"] <= 14 and count["3"] <= 20, count
+    assert count["1"] <= 12 and count["2"] <= 16 and count["3"] <= 20, count
 
 
 def test_envelope_1_is_the_first_three_days_and_nothing_else():

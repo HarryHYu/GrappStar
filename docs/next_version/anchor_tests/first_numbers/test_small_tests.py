@@ -64,7 +64,10 @@ def cup(g, screw=None, n=5, how="dug", mat="salt"): return M.cup(T.do_s1([dict(m
 def test_table():
     assert "about 5 kg" in cup(160) and "weaker" in cup(75) and "idea is dead" in cup(45) and "tape the small screw" in cup(20, how="slid") and "do not print it" in cup(20, 20, how="slid") and "may be printed" in cup(20, 90, how="slid") and "3 of 5" in cup(160, n=3); assert "weaker" in cup(96, mat="sand")
 def test_three_screws():
-    s = lambda short, long=(): M.set_before(dict(tips=[dict(tip="short", x=list(short))] + ([dict(tip="long", x=list(long))] if long else [])))["sentence"]; assert "passed for such a rover" in s((4, 4.5, 1)) and "not passed (2 held 2.5 kg" in s((2.6, 3.1, 1.4)) and s((1, 1, 4)).endswith("not passed.") and "finish the three" in s((4, 4)) and "not passed" in s((1, 1, 1), (3, 3, 3))      # 2.5 kg is no pass for the 5 kg rover whose push the page asks for
+    def s(short, long=(), **r): return M.set_before(dict(tips=[dict(tip="short", x=list(short))] + ([dict(tip="long", x=list(long))] if long else []), **r))["sentence"]
+    five, three = {}, dict(rover="3", push=.9, mark=2.5)
+    assert "passed for such a rover" in s((4, 4.5, 1)) and s((2.6, 3.1, 1.4)).endswith("not passed, stop here.") and "finish the three" in s((4, 4)) and "not passed" in s((1, 1, 1), (3, 3, 3))      # 2.5 kg is no pass for the 5 kg rover
+    assert "2 of 3 held the 2.5 kg that a 3 kg rover" in s((2.6, 1.4, 3.1), **three) and "three more with the long point" in s((1, 1, 3), **three) and "use the long point" in s((1, 1, 3), (2.6, 2.7, 3), **three) and "with the long point 2 of 3" in s((1, 1, 3), (2.6, 2.7, 1), **three) and "1.8 kg that a 2 kg rover" in s((1.8, 1.9, 1), rover="2", push=.6, mark=1.8)
 def test_winch():
     s = lambda k, n, v: M.winch(dict(verdict=v, kinds=[dict(kind="free", good=dict(k=k, n=n))]))["sentence"]; assert "it works" in s(4, 5, "works") and "under 4 of 5" in s(3, 5, "open") and "hand pushes" in s(5, 5, "cure") and "go on to five" in s(2, 3, "few")
 def test_wrong_lines_are_named_and_the_forms_are_empty(tmp_path):
@@ -79,3 +82,17 @@ def test_one_command(tmp_path):
 def test_wrong_way_on_paper_joins_the_phone(tmp_path):
     import glob; f = tmp_path / "drill.csv"; f.write_text("ground,push_g,lean_deg,way,mm10,mm20,mm40,going,note\n" + "".join(f"ordinary,150,45,wrong,4,5,{6 + i},,PRETEND\n" for i in range(3))); k = glob.glob(H + "/pretend/PRETEND_GrappStar*.txt")[0]
     r = subprocess.run([sys.executable, H + "/from_phone.py", f, k, "--out", tmp_path / "o"], capture_output=True, text=True); assert not r.returncode, r.stderr; assert "Plan YES" in r.stdout and "right way 29 mm, wrong way 7 mm" in r.stdout and r.stdout.count("THE DRILL BY HAND") == 1
+
+def test_the_new_boxes_of_the_kit():
+    """first hour, drops, wheels and three screws typed into the other page: 300 made-up tables get the same verdict here and in testkit/analyse.py"""
+    import random; r = random.Random(3); seen = set()
+    says = dict(S5=dict(few="Not all 12", ten="ten more", go="can set this screw", cannot="cannot set this screw in this soil.", hole="is worth a drawing", nohole="not worth a drawing", drop="A rover of 3 kg cannot", wheel="do the wheel test first", mixed="no rule"), S6=dict(few="go on to ten", dead="dead", again="ten more", passed="passed"),
+                S7=dict(few="rounds are complete", over="rounds are complete", low="does not help much", two="twice as strong", helps="Turning wheels really help.", more="eight more rounds", open="scatter too much"), S3=dict(few="finish the three", slide="passed for", slide_long="use the long point", long="three more with the long point", stop="stop here"))
+    for i in range(300):
+        c = dict(soil_no=1., soil_kind="loam_settled", date="2000-01-01", left_out="no"); mid = r.choice((1, 1.6, 2, 2.6, 3)); kg = lambda: round(min(3, max(.1, r.gauss(mid, .6))), 1); L = [(p, h) for p, h in ((.6, "no"), (.9, "no"), (1.5, "no"), (.9, "yes")) for _ in range(r.choice((3, 3, 3, 13, 5)) - (r.random() < .05))]
+        S5 = [dict(c, press_kg=p, hole=h, nr=float(n), depth_cm=5., line="loose", key="off", turning_g=60., peak_kg=kg(), ended="moved") for n, (p, h) in enumerate(L)]; q = r.choice((.4, .65, .75, .9)); S6 = [dict(c, nr=float(n), nose="yes" if r.random() < q else "no") for n in range(r.choice((7, 10, 14, 20)))]; f = r.choice((1, 1.3, 1.5, 2.2))
+        S7 = [dict(c, material="salt", friction_g=85., round=float(n), nr=float(n), wheels=w, cup_g=round(150 * (f if w == "blocked" else 1) * r.gauss(1, .2))) for n in range(r.choice((6, 8, 8, 16))) for w in ("blocked", "turning")]; rov = r.choice("235"); S3 = [dict(c, rover_kg=rov, tip=t, nr=float(n), depth_cm=5., peak_kg=kg() + (rov == "5"), ended="moved") for t in ("short", "long")[:r.choice((1, 2))] for n in range(3)]
+        rows = dict(S5=S5, S6=S6, S7=S7); R = dict(S1=[], S4=[], S3=T.do_s3(S3, {}), S5=T.do_s5(S5, {}), S6=T.do_s6(S6), S7=T.do_s7(S7)); o = M.from_kit(R, rows, T); assert len(o) == 4
+        for k, a, v in zip(("S5", "S6", "S7", "S3"), o, (R["S5"][0]["next"], R["S6"]["verdict"], R["S7"][0]["verdict"], R["S3"][0]["next"])): seen.add((k, v)); assert says[k][v] in a["sentence"], (k, v, a["sentence"], a["notes"])
+        assert f"share, turning: {R['S7'][0]['share']:.2f}" in "".join(o[2]["notes"]) or R["S7"][0]["verdict"] == "few"
+    assert len(seen) >= 18, sorted(seen)

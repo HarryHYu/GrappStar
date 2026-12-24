@@ -61,6 +61,7 @@
 - [The NO week: the drill did not bite, day by day](attack_beginner/THE_NO_WEEK.md)
 - [Wednesday 30 December at the kitchen table, played by three readers](attack_beginner/THE_SALT_EVENING.md)
 - [Does it decide anything? The plan until 15 January, way "only Diamond"](attack_beginner/DOES_IT_DECIDE.md)
+- [The sand morning, played by a careful and a lazy reader](attack_beginner/THE_SAND_MORNING.md)
 - [The smallest set of sheets](attack_beginner/SHEETS.md)
 - [Envelopes 1 to 6: what went out, and where every safety sentence stands now](attack_beginner/ENVELOPES_CUT.md)
 - [Papers that contradicted each other](attack_beginner/WHICH_PAPER_COUNTS.md)

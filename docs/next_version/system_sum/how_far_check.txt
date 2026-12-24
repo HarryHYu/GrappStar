@@ -13,4 +13,4 @@ TIPPING, N at which the rear lifts, line level: theirs (rover alone, 12 cm) | wh
   3 kg: 29 | 38 | 70 | 50 || need at share 0.3 / 0.5 / 0.8: [11, 19, 30]
   5 kg: 61 | 72 | 144 | 101 || need at share 0.3 / 0.5 / 0.8: [17, 29, 46]
 way left, throw - 0.18 - 0.8 - digging:  {2.1: (0.72, 0.06), 2.4: (1.02, 0.26), 3.0: (1.62, 0.76), 3.6: (2.22, 1.16)}
-all together 0.54 | mass 0.866
+all together, 3 kg, share 0.3 and 0.5, of 100, from ../scoop_tips/missions.py (old, too kind: 54): {'104 g': ([9, 13], [9, 13]), '104 g + 75 g of coins on the blade': ([27, 40], [25, 37]), '104 g as a flat V + 75 g at the nose': ([53, 66], [49, 61]), 'by hand': 76} | mass 0.866

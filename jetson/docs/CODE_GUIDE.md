@@ -181,8 +181,8 @@ drive the rover.
 | FIRE | `arm` (token, 3 s), `fire token` | | `FIRED` (about 10 s) | **Fire**, then **FIRE NOW** |
 | FLIGHT | line out | `/status` | the dart says LANDED, or the video goes still | if nothing: Dart is down, or Abort |
 | LANDING_ZONE | `set line_m` | `/flightlog` | the analysis (section 6) | **Anchor** or **Retrieve and reshoot** |
-| ANCHOR | `creep` while the dart says `deploy + drills` or `drills finishing` | `/auto` | ANCHORED (up to 260 s) | warnings: Tow anyway, or Release and reshoot; `arms_on_stops` not true: Release and reshoot, or Pull gently (5 N) |
-| CHECK | `tow` to 15 N | | `LIMIT`, then 2 s of hold | failed: Release and reshoot |
+| ANCHOR | `creep` while the dart says `deploy + drills` or `drills finishing` | `/auto` | ANCHORED (up to 260 s) | `ground` not_in: Release and reshoot, or Use a hand anchor; not_sure or `arms_on_stops` not true: Release and reshoot, or Pull gently (5 N) |
+| CHECK | `tow` to 15 N; under 8 N `creep` until it says `tension` | | `LIMIT` (or `CREEP` `tension`), then 2 s of hold, line still | failed: Release and reshoot, or Retry (release, anchor, check again) |
 | TOW | `tow` to the tow limit, `stop` between rounds | `moving` watched | `LIMIT` each round; stops at once when the dart says that its anchor moves | **Start pulling** or **Let the dart go**; each round: **Take up slack**, **Rover free**, Abort; less than 0.6 m of line left: who came to whom, then it lets go |
 | RELEASE | `stop` | `/release` | "released" (up to 180 s) | |
 | RETRIEVE | `retrieve` | | `SEATED` | |
@@ -383,7 +383,7 @@ Full contract: [`firmware/base/PROTOCOL.md`](../../firmware/base/PROTOCOL.md). J
 
 ### 7.2 Dart: contract C2 (comms/dart.py)
 
-Full contract: [`firmware/dart/API.md`](../../firmware/dart/API.md) (firmware `kedge-dart-v4.8`, dart v37).
+Full contract: [`firmware/dart/API.md`](../../firmware/dart/API.md) (firmware `kedge-dart-v4.9`, dart v37).
 
 - **Link**: the dart is a WiFi access point, SSID `KEDGE`, password `grappstar`, `http://192.168.4.1`, plain HTTP GET.
   It serves one request at a time: 1 s timeouts, never poll `/status` faster than 5 Hz in total (the client spaces

@@ -290,6 +290,8 @@ class Rig:
     # -------------------------------------------------------------- start
     def start(self) -> None:
         sc = self.sc
+        # "no shot seen" lock (jetson/grappstar/comms/shot_lock.py): one file per run, never the real one beside the program
+        os.environ["GRAPPSTAR_SHOT_LOCK"] = os.path.join(self.dir, "shot_not_seen.json")
         self.base = BaseProc(self.dir, self.speed, sc.hello_delay)
         self.base.start(fresh=True)
         t0 = time.time()                       # wait for BOOT (60 ms): earlier cal/set lines are lost
@@ -660,6 +662,13 @@ class Scenario:
     def answer(self, rig: Rig, step: str, text: str, choices: List[str]) -> str:
         if "failed" in text.lower() or "FAULT" in text:
             time.sleep(2.0)                   # the operator reads the fault and looks at the base first
+        # "go and look": the operator says what the plant really shows, never what would be convenient
+        if "I looked: the sled is at the front" in choices or "Yes, I saw it myself" in choices:
+            home = bool(rig.base.get().get("home"))
+            rig.note("info", msg=f"operator looks: sled at the front = {home}")
+            if "Yes, I saw it myself" in choices:
+                return "Yes, I saw it myself" if home else "No, I am not sure"
+            return "I looked: the sled is at the front" if home else choices[1]
         for sub, ans in self.policy.items():
             if sub in text:
                 if callable(ans):
@@ -1048,7 +1057,6 @@ def in_state(state, step, pred=lambda p: True, delay=0.0):
 POWER_CUTS = {   # name: (what, when)
     "power_cock": ("early in the cock", in_state("COCK", "COCK", delay=1.0)),
     "power_cock_late": ("late in the cock (spring over half drawn)", in_state("COCK", "COCK", lambda p: float(p.get("cockPh") or 0) > 250)),
-    "power_fire": ("between the fire command and the shot", in_state("FIRE", "FIRE", delay=0.5)),
     "power_creep": ("in the gentle wind-in", in_state("CREEP", "ANCHOR", delay=1.0)),
     "power_tow": ("in the check pull", in_state("TOW", "CHECK", delay=1.0)),
     "power_hold": ("while the tow holds", in_state(("TOW", "HOLD"), "TOW", lambda p: float(p.get("tension") or 0) > 10)),
@@ -1066,24 +1074,42 @@ for _name, (_what, _when) in POWER_CUTS.items():
                         ("base restarted and the Jetson saw it", c_reset_seen)]))
 
 
+def c_stays_locked(rig, res):
+    """Nobody saw the shot: the program says that the spring is drawn, ends, and nothing has moved."""
+    ok = (res["mission_state"] == "ABORTED" and "spring is drawn" in str(res["error"]) and res["plant"].get("shots", 0) == 0
+          and not res["plant"].get("home") and os.path.exists(os.path.join(rig.dir, "shot_not_seen.json")))
+    return ok, f"{res['mission_state']}, shots {res['plant'].get('shots')}, home {res['plant'].get('home')}: {str(res['error'])[:150]}"
+
+
+sc(Scenario("power_fire", "power loss between the fire command and the shot: nobody saw the shot, so the launcher stays locked; "
+            "a person looks, sees the spring still drawn, and the page does not shoot again",
+            triggers=[("kill the base between the fire command and the shot", in_state("FIRE", "FIRE", delay=0.5),
+                       lambda r: r.restart_base(2.0))],
+            retry_max=4, timeout_s=600,
+            checks=[("locked, drawn, nothing moved", c_stays_locked), ("no dry fire", c_no_dry),
+                    ("tow limit respected", c_tow_limit), ("base restarted and the Jetson saw it", c_reset_seen)]))
+
+
 def unjam_dart_retry(rig, text, choices):
     """Operator frees the dart drills by hand (manual keys / clears the stone), then Retry."""
     rig.dart.get("/sim/set?drill_jam=0")
     rig.anchor_ok = True
+    rig.base.set(slipN=0)                    # freed, the drills go in properly the next time: it holds
     rig.note("info", msg="operator: dart drills freed")
     return "Retry"
 
 
-sc(Scenario("dart_never_anchors", "the dart's drills are jammed: /auto still says ANCHORED (stall = stone), the dart does not hold; "
-            "the check pull must catch it, release (jammed: operator frees it) and bring it home",
+sc(Scenario("dart_never_anchors", "the dart's drills are jammed: ANCHORED (arms out) but it says it is NOT SURE it is in the "
+            "ground; shoot again, the release jams (operator frees it), the second shot holds",
             dart_setup=["drill_jam=1"], slip_n=6.0, timeout_s=700, expect_faults=True,
-            policy={"did not anchor": "Release and reshoot", "refused auto": "Release and reshoot",
-                    "dragging": "Release and reshoot", "did not hold": "Release and reshoot", "slipping": "Release and reshoot",
+            policy={"pull gently": "Release and reshoot", "NOT in the ground": "Release and reshoot",
+                    "did not anchor": "Release and reshoot", "refused auto": "Release and reshoot",
                     "release did not finish": unjam_dart_retry},
-            checks=[("mission DONE (dart retrieved after the failed check)", c_done),
-                    ("check pull caught the non-holding anchor", lambda r, res: (any(("dragging" in p["text"] or "did not hold" in p["text"] or "home during the check" in p["text"])
-                                                                                 for p in res["prompts"]), [p["text"][:80] for p in res["prompts"] if "failed" in p["text"]])),
-                    ("no TOW before the failed check is resolved", lambda r, res: ("TOW" not in res["steps"] or ("RELEASE" in res["steps"] and res["steps"].index("RELEASE") < res["steps"].index("TOW")), res["steps"])),
+            checks=[("mission DONE (after a second, good shot)", c_done),
+                    ("the operator was told it is not sure", lambda r, res: (any("NOT SURE it is in the ground" in p["text"] for p in res["prompts"]),
+                                                                           [p["text"][:90] for p in res["prompts"] if p["step"] == "ANCHOR"])),
+                    ("no pull before the second shot", lambda r, res: (res["plant"].get("shots", 0) == 2 and "CHECK" in res["steps"]
+                                                                      and res["steps"].index("CHECK") > len(res["steps"]) - 1 - res["steps"][::-1].index("FIRE"), res["steps"])),
                     ("seated", c_seated), ("launcher at rest, no fault", c_rest), ("no dry fire", c_no_dry)]))
 
 sc(Scenario("dart_drags20", "the dart drags at 20 N (above the 15 N check pull): the check passes, the tow must find the dart "

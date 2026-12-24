@@ -16,7 +16,7 @@ from grappstar.mission import MissionConfig
 from mission_harness import Rig, ScriptRover
 
 GENTLY = "Pull gently (5 N at most)"
-QUESTION = "The dart holds, but"
+QUESTION = "or pull gently"            # asked when the dart is not surely in, or its arms not surely down
 FIRMWARE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "firmware", "dart")
 
 
@@ -41,7 +41,7 @@ def make(tmp_path):
 def pulls(r, *steps):
     """(step, max_n) of every pull on an anchored dart, or in the steps named."""
     return [(o["step"], o["max_n"]) for o in r.sent
-            if o.get("cmd") in ("tow", "reel", "retrieve") and o["step"] in (steps or ("CHECK", "TOW"))]
+            if o.get("cmd") in ("tow", "reel", "retrieve", "creep") and "max_n" in o and o["step"] in (steps or ("CHECK", "TOW"))]
 
 
 def asked(r, sub):
@@ -64,7 +64,7 @@ def test_no_full_pull_and_a_new_shot_ends_it(make, warning):
     assert m.state == "DONE", m.error
     assert choices == [["Release and reshoot", GENTLY, "Abort"]]
     text = asked(r, QUESTION)[0][0]
-    assert warning in text and "break its gear" in text and "let go" in text
+    assert "NOT SURE" in text and "half way" in text and "break their gear" in text and "shoot again" in text
     assert m.reshoots == 1 and r.steps().count("FIRE") == 2
     assert "pull_cap_n" not in m.shot                # the cap ended with the next shot
     p = pulls(r)
@@ -103,25 +103,18 @@ def test_gently_means_5_n_for_the_whole_shot(make, warning):
     assert [s for s, n in p].count("CHECK") == 2 and [s for s, n in p].count("TOW") >= 3, p
     assert max(n for s, n in p) <= 5.0, p
     assert m.shot["pull_cap_n"] == 5.0 and len(asked(r, QUESTION)) == 1
-    assert "a stone" in asked(r, QUESTION)[0][0]     # the other warning is explained too
 
 
-@pytest.mark.parametrize("warning", ["tail_up", "drills_stalled", "depth_limited"])
-def test_other_warnings_as_before(make, warning):
-    """depth_limited while the drills finish: the arms are down already, arms_on_stops stays true. Then no cap."""
+@pytest.mark.parametrize("warning", ["drills_stalled", "depth_limited"])
+def test_arms_down_but_not_sure_is_gentle(make, warning):
+    """Arms on their stops, but the dart is not sure it is in the ground: no "tow anyway", 5 N at most."""
     r = make()
     r.md.warn_anchor = [warning]
-    choices = []
-
-    def look(p):
-        choices.append(list(p.choices))
-        return "Tow anyway"
-    r.policy["WITH WARNINGS"] = look
+    r.policy[QUESTION] = GENTLY
     m = r.run(120)
     assert m.state == "DONE", m.error
-    assert choices == [["Tow anyway", "Release and reshoot", "Abort"]] and not asked(r, QUESTION)
-    p = pulls(r)
-    assert ("CHECK", 15.0) in p and max(n for s, n in p if s == "TOW") > 20
+    assert len(asked(r, QUESTION)) == 1 and not asked(r, "Tow anyway")
+    assert max(n for s, n in pulls(r)) <= 5.0, pulls(r)
 
 
 def test_a_retry_that_finds_the_dart_anchored_asks_too(make):
@@ -151,7 +144,7 @@ def test_no_gentle_pull_without_a_calibrated_base(make):
     r.policy[QUESTION] = GENTLY
     m = r.run(120)
     assert not pulls(r) and any("not calibrated" in t for t, _ in r.answers)
-    assert m.state == "DONE" and "RETRIEVE" in r.steps()
+    assert m.state == "ABORTED" and "RETRIEVE" in r.steps()
 
 
 def test_wind_in_is_soft_while_the_arms_swing_down(make):
@@ -263,7 +256,7 @@ def test_no_true_no_pull_over_5_n(make, case):
     m = r.run(120)
     assert m.state == "DONE", m.error
     text = asked(r, QUESTION)[0][0]
-    assert ("too old" in text) == (case == "old program") and ("cannot say" in text) == (case == "null")
+    assert ("too old" in text) == (case == "old program") and ("cannot say" in text) == (case != "false")
     p = pulls(r)
     assert "CHECK" in [s for s, n in p] and max(n for s, n in p) <= 5.0, p
 
@@ -450,14 +443,3 @@ def test_real_dart_program_after_a_brownout(fold_first, arms):
     finally:
         p.terminate()
         p.wait(5)
-
-
-def test_a_tail_in_the_air_is_not_called_holding(make):
-    """Hard ground: arms half way AND tail_up. The question must not tell the student that the dart holds."""
-    r = make()
-    r.md.warn_anchor, r.md.arms_end = ["depth_limited", "tail_up"], False
-    r.policy["may not hold"] = GENTLY
-    m = r.run(120)
-    assert m.state == "DONE", m.error
-    assert not asked(r, QUESTION) and "probably not in the ground" in asked(r, "may not hold")[0][0]
-    assert max(n for s, n in pulls(r)) <= 5.0

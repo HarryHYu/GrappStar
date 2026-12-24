@@ -398,7 +398,7 @@ The numbers 0 to 11 are those of the test kit (`testkit`). "Model says" was fill
 | 2a, 2b | Turns upright, loam and sand | from real landings, also on a slope of 10 degrees | 30 | nearly always on smooth ground |
 | 2c | Time to turn upright | video | same shots | median 8.8 s, simulation only |
 | 3a | Drills go in, slack line, loam | depth with a ruler, seconds | 15 | may skate |
-| 3b | Drills go in, 300 g pull, loam | same, also with 100 g, then 200 g | 15 | with 100, then 200 g past 2 cm: 15 and 24 %. With 300 g it may slide |
+| 3b | Drills go in, 300 g pull, loam | same, also with 100 g, then 200 g | 15 | with 100, then 200 g past 2 cm: 15 and 24 % (a pull the winch cannot hold so gently; without one 9 and 21 %). With 300 g it may slide |
 | 3c | 3a and 3b in sand | same | 15 and 15 | mostly yes |
 | 4a | Pull in the first 5 cm and highest up to 120 cm, settled moist loam | luggage scale, fresh spot each time, **write down the depth** | 10 | first 5 cm: 2 or 10 N at the depth reached; 38 N, likely 20 to 60 N, all the way in |
 | 4b | The same, dry sand | same, plastic frame is enough | 10 | 6 N, likely 3 to 14 N |

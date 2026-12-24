@@ -17,4 +17,4 @@
 | The year 2027 | [YEAR_2027.pdf](YEAR_2027.pdf), how it was made: [README](YEAR_2027_README.md) |
 | Two older pages, now short, that point to the sheet above | [PULL_TO_WEIGHT.md](PULL_TO_WEIGHT.md), [WHERE_IS_IT_A_YES.md](WHERE_IS_IT_A_YES.md) |
 | Which sentences did strangers stumble over? | [STRANGER_SENTENCES.md](STRANGER_SENTENCES.md) |
-| The film | [FILMING_PLAN_2.md](FILMING_PLAN_2.md), a first cut: [rough_cut](rough_cut) |
+| The film | [FILMING_PLAN_2.md](FILMING_PLAN_2.md), a first cut: [rough_cut](rough_cut), from the phone into the film: [PHONE_TO_FILM.pdf](rough_cut/PHONE_TO_FILM.pdf) |

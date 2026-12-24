@@ -95,12 +95,12 @@ OPTIONAL = [                                           # (chapter, clips it need
     ("What we measured", ("locked", "free"), [(C, "locked", 8, "A stuck cart in dry sand. Its wheels are locked."), (C, "free", 8, "The same cart, dug in just as deep. Now the wheels can turn."), (T, 7, "Locked: [highest kg, measured on ...]\nFree: [highest kg, measured on ...]")]),
     ("What we measured", ("scoop",), [(C, "scoop", 8, "This scoop is one idea for the next anchor. Does it dig in?")]),
 ]
-RED = "g_home3" if os.path.exists(MED + "film/g_home3.mp4") else None      # the stuck rover, when it is ready
+RED = "stuck_rover" if os.path.exists(MED + "film/stuck_rover.mp4") else None      # if somebody makes one. g_home3 is the way home of the dart, no rover is stuck in it
 STUCK = (A, RED, 0, 4, "A rover can get stuck. Nobody can push it.") if RED else (P, "rover_hero.jpg", 4, "A rover can get stuck. Nobody can push it.")
 THROW = (A, "c_flight2", 0.5, 4, "GrappStar throws an anchor on a rope.")
 MODEL, LEG = (C, "hand", 6, "Our model of the anchor, for rovers where nobody can go."), (C, "leg", 6, "It can land wrong. The leg turns it over, here by hand.")
 OPENING = dict(                                        # three ways to begin the short film, 8 seconds each: (parts, the reason, what comes at 0:13)
-    rover=([STUCK, THROW], "Problem first, answer second. Weak: it begins with a computer picture, and this rover is not really stuck yet. A film of a stuck one is being made and takes this place.", MODEL),
+    rover=([STUCK, THROW], "Problem first, answer second. Weak: it begins with a computer picture, and this rover is not really stuck. We have no film of a stuck one.", MODEL),
     hand=([(C, "hand", 4, "This is an anchor for stuck rovers."), THROW], "A real thing in a real hand. It shows at once that something was built. Our pick, as soon as shot A is filmed. Weak: the problem is only one word.", LEG),
     words=([(T, 4, "A rover is stuck.\nWho pulls it out?"), THROW], "A question makes people wait for the answer, also without sound. Weak: four seconds without a picture.", MODEL))
 SHORT_REST = [

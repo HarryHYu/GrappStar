@@ -30,7 +30,7 @@ Only five minutes? Read the summary of the [report](docs/report/GrappStar_Report
 
 ![The same place, but the drills have only just bitten into the soil and the dart stands on them](docs/media/hero_settled.jpg)
 
-*The same picture as our sums expect it in settled garden soil: the points stop after about 1 cm, the dart stands on its drills and holds almost nothing. Whether that is true is the first thing we test. Nothing is tested yet.*
+*The same picture as our sums expect it in settled garden soil: the points stop after about 1 cm, the dart stands on its drills and holds almost nothing. Whether that is true is the first thing we want to test.*
 
 ## How it should work
 
@@ -177,7 +177,7 @@ On Windows type `py` instead of `python3` and use the program Git Bash (not trie
 | Whole missions, all three programs together | `sh systest/batch.sh 2` | about 40 minutes |
 | All of these and the drawing tools | `scripts/check_all.sh` | about 75 minutes |
 
-The small copy from START_HERE (280 MB) was tried with the upper two rows and with the simulator; the last row needs the whole repository. They need Linux or a Mac with Python 3 and a C++ compiler (g++), and take longer on a busy computer. On 23 December 23 of 23 simulated missions passed. They ran with launcher program 3.0.8 and dart program 4.7. The dart has 4.9 now, so they must run again. A passed test shows that the programs do what
+The small copy from START_HERE (280 MB) was tried with the upper two rows and with the simulator; the last row needs the whole repository. They need Linux or a Mac with Python 3 and a C++ compiler (g++), and take longer on a busy computer. On 24 December 23 of 23 simulated missions passed, with launcher 3.0.8 and dart 5.0 ([table](systest/results/COMPARED.md)). New program: `python3 systest/again.py`. A passed test shows that the programs do what
 their tests ask. It does not show that the machine works.
 
 The drawings are programs too. `kedge/run_all37.sh` makes the dart again (about 65 minutes, up to 11 GB of memory), `bash base/run_all.sh d51` the launcher (about an hour). Both need the

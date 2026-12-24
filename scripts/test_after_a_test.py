@@ -157,7 +157,7 @@ def test_the_evening_after_the_first_garden_morning(root, tmp_path):
     """six rounds: safe, normal, no answer, and nowhere a word about which piece holds more, not in the report either"""
     c, t = go(root, give(tmp_path, "a.csv", eve(note='"slip 2; wobbled, garden_0412.mp4"')), "--day", "2026-12-28"); L = t.splitlines(); assert c == 0 and L[0].startswith("FOR THE STUDENT") and len([l for l in L[1:L.index("")]]) == 3
     assert "6 of 12 rounds" in L[1] and "4.3 and 8.4 kg" in L[2] and "That is normal" in L[2] and X.DONE["garden1"] in L[3] and "Ask what the scale" not in t
-    f = open(root + "/docs/report/measured/FACTS.md").read(); assert "18 pulls that count, 6 rounds" in f and "**Not yet:** which piece holds more" in f and "long screw: wobbled. The pull stays in" in f
+    f = open(root + "/docs/report/measured/FACTS.md").read(); assert "18 pulls that count, 6 rounds" in f and "**Not yet:** which piece holds more" in f and "Round 1, long screw: \"slip 2; wobbled, garden_0412.mp4\"" in open(root + "/docs/report/measured/LOGBOOK_FACTS.html").read()
     assert "Garden test: the first real numbers" not in report(root) and not os.path.exists(root + "/docs/report/measured/garden.html") and X.NORMAL not in t
     c, u = go(root, "--undo"); assert c == 0 and not os.path.exists(root + "/docs/report/measured")
 def test_a_scale_in_pounds(root, tmp_path):

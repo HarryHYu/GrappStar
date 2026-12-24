@@ -31,6 +31,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 PAPERS = [("FOR_A_PARENT", False, 10.0, 9.6, True), ("RISK_ASSESSMENT", True, 8.6, 8.1, 2), ("TEST_DAY_CARD_HAND", False, 9.4, 8.9, True), ("TEST_DAY_CARD_MOTOR", False, 8.9, 8.5, True),
           ("EMERGENCY_CARD", False, 9.8, 9.4, True), ("BATTERY_CARD", False, 11.0, 10.4, True),
           ("SMALL_TESTS_CARD", False, 9.5, 9.0, True),
+          ("WINCH_FOR_A_PARENT", False, 10.4, 10.0, True),
           ("HAZARD_ANALYSIS", True, 8.3, 7.1, False)]
 K = colors.black
 

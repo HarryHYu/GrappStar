@@ -63,13 +63,13 @@
 - **Still in at 15 kg:** hands slowly back, cord slack, then off. **Screw:** turn it back (anticlockwise) with two fingers of each hand. **Stick:** push the head round in a circle, not harder than the pull was, then lift straight up, both hands on the screwdriver through the head, your face beside it, never twist: the head cracks. Does not come? Water into the gap, 5 minutes, the circle again. Last: a trowel 10 cm beside it. (Calculated, not tried.)
 - **A clack while you hammer:** stop, look at the head. Crack or white line at the hole: broke. No crack, but it goes no deeper: stone. No crack and it goes on: go on.
 - **A piece breaks:** cord slack, write "broke", dig out every bit, photo. Take the spare. Leave the rest of this round, start a whole new one, in the same order. Only the new three count. No spare left: the day ends here.
-- **A round again:** new slips, new places, the same order, "void" at the old one. On the phone page it gets the next round number.
+- **A round again:** new slips, new places, the same order, "void" at the old one. It is called 13, then 14, 15.
 - **It is 9:15?** Start no new round. Half a day is fine: three rounds today, the others on another morning. Never split a round.
 
 ## Stop
 
 - **One pull: at 15 kg** (sticks and screw), when plastic cracks or turns white, when the cord frays.
-- **The day:** after the rounds of that day, good or bad. Finish the round you have begun. **Stop at once, also in the middle of a round:** in a thunderstorm or rain, when a piece breaks and no spare is left, when somebody is hurt, dizzy or too tired, or when strangers or children walk in. No answer before 12 whole rounds in the same ground.
+- **The day:** after the rounds of that day, good or bad. Finish the round you have begun. **Stop at once, also in the middle of a round:** in a thunderstorm or rain, when a piece breaks and no spare is left, when somebody is hurt, dizzy or too tired, or when strangers or children walk in. The answer comes after 12 rounds, not earlier. At least 8 of them whole. Same ground.
 - **After rain** the ground is another ground. Wait until it feels like before (thumb test), then begin with a whole new round and fill in the water line on a new form.
 - Broke, stopped (rain), cord slipped off, or perhaps a stone: write that word down, photo of the hole, do the whole round again with a new number. **Both rounds go to the reader.** A jerk you felt yourself: the same. Never leave a pull out because its number looks odd.
 - **Glasses on, both. Nobody in line with the cord, nobody leans over the piece. Never wrap the cord round a hand. Hammer: nobody else within reach.** Who films stands beside the cord, everybody else 3 m away.

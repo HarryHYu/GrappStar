@@ -398,9 +398,12 @@ def test_no_fit_while_a_line_of_the_drill_page_is_empty(root, tmp_path):
 def test_spoiled_rounds_are_not_whole_rounds(root, tmp_path):
     """an answer always says how many rounds are whole; a round done again on the next morning takes the place of the spoiled one"""
     G = lambda t, d: go(root, give(tmp_path, "g.csv", t), "--day", d); lost = {(1, "long screw"): "stone", (2, "thick stick"): "other", (3, "middle stick"): "broke"}
-    c, o = G(TOP + pulled(end=lost), "2026-12-28"); assert c == 0 and "3 of 12 rounds, go on, the answer comes after round 12. 3 spoiled." in o and "3 were left out" in o and "Only 3 of the 6 rounds are whole" in o and "Round 1 to 3: a pull is missing or spoiled" in o
-    c, o = G(TOP + pulled(7, .2), "2026-12-29"); assert c == 0 and "9 of 12 rounds, go on" in o and "times" not in o.split("WHAT I DID")[0]
+    c, o = G(TOP + pulled(end=lost), "2026-12-28"); assert c == 0 and "6 of 12 rounds, go on, the answer comes after round 12. 3 spoiled." in o and "3 were left out" in o and "Only 3 of the 6 rounds are whole" in o and "Round 1 to 3: a pull is missing or spoiled" in o
+    c, o = G(TOP + pulled(7, .2), "2026-12-29"); assert c == 0 and "only 9 of 12 rounds are whole: always say that beside the answer" in o and "Second garden morning" in o and "go on" not in o.split("WHAT I DID")[0], o
     c, o = G(TOP + pulled(more=.1, note="again", rounds=range(3)), "2026-12-29"); assert c == 0 and "36 pulls count, 12 rounds" in o and "are whole: always" not in o, o
+def test_a_third_morning_when_fewer_than_eight_are_whole(root, tmp_path):
+    lost = {(r, "long screw"): "stone" for r in (1, 2, 3, 4, 5)}; c, o = go(root, give(tmp_path, "g.csv", TOP + pulled(end=lost) + pulled(7, .2)), "--day", "2026-12-29"); three = o.split("THE GARDEN")[0]
+    assert c == 0 and "only 7 are whole. At least 8 are needed: 1 more on a third morning" in o and "Call them 13, 14 and so on" in three and "Do not tap Done" in three and "times" not in three, o
 def test_a_scale_that_comes_back_in_pounds(root, tmp_path):
     c, o = go(root, give(tmp_path, "g.csv", TOP + pulled(more=-2) + pulled(7, -1.8, rounds=range(3)) + pulled(7, -1.8, rounds=range(3, 6), by=2.205)), "--day", "2026-12-29"); f = open(root + "/docs/report/measured/FACTS.md").read(); assert c == 0 and "rounds 10 to 12: every piece about 2.2 times" in o and "kilos of this test are not ready" in f and "The middle one of all pulls" not in f
     t = beach()
@@ -427,7 +430,7 @@ def test_letters_behind_a_number_and_reasons_of_the_form(root, tmp_path):
     G = lambda t: go(root, give(tmp_path, "g.csv", t), "--day", "2026-12-28"); end = {(1, "long screw"): "stone", (3, "middle stick"): "other"}; top = "# note: letters of round 4 unknown\n" + TOP
     c, o = G(top + pulled(end=end, rounds=range(4)) + pulled(rounds=range(4, 6), by=2.20462)); assert c and "stop at 15" in o and "17.2 lb" in o
     t = top + pulled(end=end, rounds=range(4), note="slip 7") + re.sub(r"^([^,]*,\d+,[^,]*,[\d.]+),", r"\1 lb,", pulled(rounds=range(4, 6), by=2.20462), flags=re.M) + pulled(more=.1, rounds=range(1), note="again; slip 19")
-    c, o = G(t); f, h = (open(root + "/docs/report/measured/" + n).read() for n in ("FACTS.md", "LOGBOOK_FACTS.html")); assert c == 0 and "that is 7.80 kg" in o and "5 of 12 rounds, go on" in o and "come back in" not in o
+    c, o = G(t); f, h = (open(root + "/docs/report/measured/" + n).read() for n in ("FACTS.md", "LOGBOOK_FACTS.html")); assert c == 0 and "that is 7.80 kg" in o and "6 of 12 rounds, go on" in o and "come back in" not in o
     assert "Written on the form: letters of round 4 unknown" in f and "letters of round 4 unknown" in h and "the cord slipped off" not in f + h and "the whole round was done again" in f and '"other" on the form: the scale went off or the cord slipped' in f
 def test_nobody_turned_the_wheels(root, tmp_path):
     c, o = go(root, give(tmp_path, "s.csv", "\n".join(l for l in beach().splitlines() if "cart turned" not in l) + "\n"), "--day", "2027-01-02"); f = open(root + "/docs/report/measured/FACTS.md").read()

@@ -132,7 +132,7 @@ The program was tried again after that, the photos were not read again.
 On 24 December 2026, invented data only: about 25 made-up mornings straight through the command, and three photos (one garden page taken twice, one sand page) read by one fresh reader, a language program. **Silent mistakes, now stopped or said aloud, each with a test:**
 
 - One garden page typed as day one and once more as day two: "12 rounds, the screw held clearly more, finished", from 6 rounds. The same in the sand: "more in 12 of 12 rounds".
-- "6 of 12 rounds" when only one of them was whole. Now whole rounds are counted, also beside every answer.
+- "6 of 12 rounds" when only one of them was whole. Now the whole rounds stand beside every answer.
 - A round done again on the second morning threw out six good pulls.
 - The scale came back in pounds in the middle: nobody noticed. Now it asks, `17.2 lb` may stand in a box, and no kilo goes into the letter before that.
 - The helper's push or the weight of the cart, measured a day later: "I have these numbers already", and the number was lost.

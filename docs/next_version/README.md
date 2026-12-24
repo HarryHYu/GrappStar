@@ -31,7 +31,7 @@ States: *idea* = text and sums. *Drawn* = the shape exists. *Printable* = a prin
 | What makes stick and screw hold more surely, with nothing new? | [FREE_TRICKS](anchor_tests/FREE_TRICKS.md) | calculated, pair factors from others | after round 12: two on one cord, 25 cm apart |
 | Must the cord between two sticks be tight? Do two scoops help? | [SLACK](anchor_tests/SLACK.md) | calculated from guessed curves | tie after hammering, finger test |
 | Do two sticks really hold more than one? | [ONE_OR_TWO](anchor_tests/ONE_OR_TWO.md), [half a page to print](anchor_tests/ONE_OR_TWO.pdf) | ready | rounds 71 to 77, only after round 12 |
-| How do I see on the evening what came out? | [EVENING_CHART](anchor_tests/EVENING_CHART.pdf), a page for a pencil | ready | fill in after 12 whole rounds, not after day one (folder `2_AFTER_THE_DRILL_TEST`) |
+| How do I see on the evening what came out? | [EVENING_CHART](anchor_tests/EVENING_CHART.pdf), a page for a pencil | ready | fill in after 12 rounds, at least 8 whole, not after day one (folder `2_AFTER_THE_DRILL_TEST`) |
 | Which holes are left in our proofs? | [PROOF_HOLES](proof_holes/PROOF_HOLES.md) | list | nothing |
 | How does the whole garden day run, minute by minute? | [GARDEN_DAY](test_days/GARDEN_DAY.md) | ready | read it the evening before, both (folder `2_AFTER_THE_DRILL_TEST`) |
 | The garden has to wait. What can I test in a planter on the terrace? | [BUCKET_DAY](test_days/BUCKET_DAY.md), the sums: [bucket](test_days/bucket/README.md) | ready, nobody has done it | only if the garden has to wait. It does not replace a garden morning |
@@ -109,6 +109,7 @@ States: *idea* = text and sums. *Drawn* = the shape exists. *Printable* = a prin
 | The first black print | [BLACK_PLASTIC](faster_print/BLACK_PLASTIC.md) | printable, 44 min | later (folder `5_LATER_springs_and_shots`) |
 | Which launcher parts must be black, is one roll enough? | [WHICH_BLACK](faster_print/black_roll/WHICH_BLACK.md), the dart: [BLACK_ROLL](../../kedge/round11/BLACK_ROLL.md) | answered: all black. Calculated | before the first black launcher print |
 | Do printed pieces get weak in the January sun? | [PLA_IN_THE_SUN](faster_print/sun/PLA_IN_THE_SUN.md) | calculated, strength measured by others | before a sand or garden day |
+| Does every piece lie ready the evening before, also when a print fails? | [TEN_DAYS](faster_print/ten_days/TEN_DAYS.md): 24 December to 2 January, hour by hour, grams left on the roll | played on paper, nothing printed | before the first print |
 | What if a long launcher print fails, and is there enough plastic? | [PRINT_DOCTOR](faster_print/doctor/PRINT_DOCTOR.pdf), six long plates cut into smaller prints; the reasons: [DOCTOR](faster_print/doctor/DOCTOR.md) | printable, not printed yet | later, with the launcher (from folder `3_NEXT_dart_and_winch` on) |
 | Does anybody need this? | [CASES](who_gets_stuck/CASES.md): 25 stuck robots, only 3 in loose soil. One page: [WHO_GETS_STUCK](who_gets_stuck/WHO_GETS_STUCK.pdf) | read from public pages | nothing. Read before you talk to judges |
 | What would have helped these 25 robots? | [WHAT_WOULD_HELP](who_gets_stuck/what_would_help/WHAT_WOULD_HELP.md) | one person's judgement | nothing. A question to think about, not a plan |

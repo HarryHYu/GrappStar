@@ -480,6 +480,15 @@ def test_the_three_doors(tmp_path, a, flat, one, bed, door):
     assert small(tmp_path, "S2", [dict(q, turned="wrong") for q in bites("ordinary", 150, 45, (2, 3, 4))] + bites("ordinary", 150, 45, a) + bites("ordinary", 150, 20, flat) + bites("ordinary", 1000, 45, one) + bites("bed", 1000, 45, bed))["door"] == door
 
 
+def test_no_half_while_a_line_of_ordinary_ground_is_open(tmp_path):
+    """page 5 of the thin folder, in this order: YES, NO, a line of ordinary ground still empty: no door yet, else HALF"""
+    wrong = lambda d: [dict(q, turned="wrong") for q in bites("ordinary", 150, 45, (d,) * 3)]; say = lambda *L: small(tmp_path, "S2", sum(L, []))["door"]; a, b, c = (lambda d: bites("ordinary", 150, 45, (d,) * 3)), (lambda d: bites("ordinary", 150, 20, (d,) * 3)), (lambda d: bites("ordinary", 1000, 45, (d,) * 3))
+    assert say(a(30), b(30), wrong(3)) == "yes" and say(c(3), bites("bed", 1000, 45, (3,) * 3)) == "no"                       # these two do not wait for the rest
+    H = [a(12), b(12), c(30), wrong(3)]; assert say(*H) == "half"
+    for k in range(4): assert say(*[q[:2] if i == k else q for i, q in enumerate(H)]) == "few", k
+    assert say(a(30), b(30), wrong(28)) == "few" and say(a(30), b(30), c(30), wrong(28)) == "hand"
+
+
 @pytest.mark.parametrize("ordinary, bed, door", [("dry", "dry", "dry"), ("", "", "ask"), ("dry", "moist", "no"), ("watered", "dry", "no")])
 def test_no_door_no_from_dry_ground_alone(tmp_path, ordinary, bed, door):
     r = [dict(q, turned="wrong") for q in bites("ordinary", 150, 45, (2, 3, 4))] + [q for push, lean in ((150, 45), (150, 20), (1000, 45)) for q in bites("ordinary", push, lean, (3,) * 3, wet=ordinary)]

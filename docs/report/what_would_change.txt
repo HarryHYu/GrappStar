@@ -1,0 +1,19 @@
+3 kg rover, of 100 imagined places: screw set first / scoop / no machine
+  as it is                  10 /  32 /  58
+  cart turned 0.5 kg        15 /  46 /  39
+  cart turned 1.0 kg        15 /  46 /  39
+  cart turned 1.5 kg        15 /  46 /  40
+  cart turned 2.0 kg        13 /  40 /  47
+  cart turned 2.5 kg        10 /  31 /  60
+  cart turned 3.0 kg         7 /  23 /  69
+  cart turned 4.0 kg         6 /  18 /  76
+  scoop 0.0 kg              10 /   0 /  90
+  scoop 4.0 kg              10 /   0 /  90
+  scoop 4.3 kg              10 /   0 /  90
+  scoop 4.5 kg              10 /  58 /  32
+  scoop 6.0 kg              10 /  58 /  32
+  scoop 8.0 kg              10 /  58 /  32
+  screw passes              68 /   0 /  32
+  screw fails                0 /  37 /  63
+none falls under 50 when the turned cart needs less than: 2.15 kg
+none falls under 50 when the scoop holds at least: 4.4 kg

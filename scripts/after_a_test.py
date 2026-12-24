@@ -50,7 +50,7 @@ EMPTY = dict(
     drops="# Page 9. Y = yes, N = no, empty = not done. A dropped, B laid down by hand, C by hand with coins\ndrop,dropped,set_by_hand,by_hand_coins,note\n" + "".join(f"{i},,,,\n" for i in range(1, 11)),
     eye="# EYE_TEST. Better: the table that the program itself wrote (folder eye_test on the small computer). Only the paper there? Day into every line, like 2026-12-27. word: STUCK where an S stands behind the number\nday,clock,push,round,true_cm,came_cm,seconds,saw_percent,word,light,counts\n" + "".join(f",,{i},{r},{0 if r == 5 else 30},,,,,,yes\n" for i, r in enumerate((r for r, n in enumerate((5, 3, 3, 3, 2, 3, 3, 3), 1) for _ in range(n)), 1)),
     motor="# One motor, step 0. past_level: one word for each try in its row, like: yes yes no\nbag_g,past_level,ma,note\n" + "".join(f"{g},,,\n" for g in (0, 60, 82, 150, 214)))
-OWN = dict(bites=("drop", "dropped", "set_by_hand", "by_hand_coins"), motor=("bag_g", "past_level", "ma"), eye=("day", "clock", "push", "round", "true_cm", "came_cm"))
+OWN = dict(bites=("drop", "dropped", "set_by_hand"), motor=("bag_g", "past_level", "ma"), eye=("day", "clock", "push", "round", "true_cm", "came_cm"))
 def paper_rows(text):
     """(names of the columns, [(line, row)]), comma or semicolon"""
     L = [(i, l) for i, l in enumerate(text.splitlines(), 1) if l.strip() and not l.lstrip().startswith("#")]
@@ -93,18 +93,20 @@ def own_test(kind, text):
     if not any(r.get(c) for _, r in R for c in OWN[kind][1:]): raise Stop("This is an empty table: there is no try in it.")
     page = lambda *x: [f'{"ONE_MOTOR.pdf" if kind == "motor" else "THIN_FOLDER.pdf, page 9"}: "{y}"' for y in x]; said_ = {}; say = lambda n, s, rules, notes: dict(test=n, sentence=s, rules=page(*rules), notes=notes, **said_)
     if kind == "bites":
-        name, T_ = "Does the small scoop bite?", {}
-        for c, n in (("dropped", "A, dropped"), ("set_by_hand", "B, laid down by hand"), ("by_hand_coins", "C, by hand with coins")):
-            v = [{"y": 1, "yes": 1, "n": 0, "no": 0}.get(r[c].lower()) if r[c] else "" for _, r in R]; v = [x for x in v if x != ""][:10]
-            if None in v: raise Stop("In the table of the drops every box is Y, N or empty. Nothing was kept.")
-            T_[c] = (n, sum(v), len(v), "yes" if sum(v) >= 8 else "no" if len(v) - sum(v) >= 3 else "open" if v else "")
-        if T_["dropped"][2]: said_["later"] = f"We said 6 of 10 when it is dropped, it was {T_['dropped'][1]} of {T_['dropped'][2]}."
-        a, b, c = (T_[k][3] for k in ("dropped", "set_by_hand", "by_hand_coins")); out = [" ".join(f"{n}: {k} Y of {m}." for n, k, m, w in T_.values() if w)]; yes, no = "8 or more Y in A or in B: Print the big scoop", "Fewer than 8 in all three: Do not print it."
-        said_["may"] = ["We tried if a small printed scoop bites into " + "salt or sand, on the table. Yes = pulled with 50 g it held: it moved less than 1 cm."] + ["Yes in " + ", ".join(f"{k} of {m} tries {w_}" for w_, k, m in ((w_, T_[c_][1], T_[c_][2]) for c_, w_ in (("dropped", "when dropped from 30 cm"), ("set_by_hand", "when laid down by hand"), ("by_hand_coins", "when laid down with coins on it"))) if m) + ". The mark was 8 of 10 in one of these ways, and 3 times no ends a way early."]
-        if a == "yes" or b == "yes": return say(name, "Yes: the big scoop may be printed, after both competitions. Only Diamond? That page names the days.", [yes], out)
-        if c == "yes" and a == b == "no": return say(name, "A weak yes: print the big scoop only if the printer has nothing else to do.", ["8 or more only in C: A weak yes."], out)
-        if a == b == c == "no": return say(name, "No: do not print the big scoop. That is a result too, it saves 4.4 hours and a morning.", [no], out)
-        k = "dropped" if a in ("", "open") else "set_by_hand" if b in ("", "open") else "by_hand_coins"; return say(name, f"Not decided: line {T_[k][0]}, " + (f"has {T_[k][1]} Y and {T_[k][2] - T_[k][1]} N. Go on until 8 Y or 3 N." if T_[k][3] else "comes next. Go on until 8 Y or 3 N."), ["8 Y in the same line: stop, you are done. 3 N in the same line: go to the next line."], out)
+        def ticks(c):
+            for i, r in R:
+                if r[c].lower() not in ("yes", "y", "no", "n", ""): raise Stop(f"Line {i}: \"{r[c]}\" must be Y, N or empty. Nothing was kept.")
+            return [r[c].lower() in ("yes", "y") for _, r in R if r[c]][:10]
+        W = {c: ticks(c) for c in ("dropped", "set_by_hand", "by_hand_coins") if c in R[0][1]}; way = dict(dropped="dropped", set_by_hand="laid down by hand", by_hand_coins="by hand with 8 g of coins"); name = "Does the small scoop bite?"; full, over = "8 Y in the same line: stop, you are done.", "3 N in the same line: 8 can not be reached any more, go to the next line."
+        if W.get("dropped"): said_["later"] = f"We said 6 of 10 when it is dropped, it was {sum(W['dropped'])} of {len(W['dropped'])}."
+        said_["may"] = ["We tried if a small printed scoop bites into salt or sand, on the table. Yes = pulled with 50 g it held: it moved less than 1 cm.", "Yes in " + ", ".join(f"{sum(v)} of {len(v)} tries {w_}" for c, w_ in (("dropped", "when dropped from 30 cm"), ("set_by_hand", "when laid down by hand"), ("by_hand_coins", "when laid down with coins on it")) for v in [W.get(c)] if v) + ". The mark was 8 of 10 in one of these ways. 3 times no ends a way early."]
+        out = ["It had bitten: " + ", ".join(f"{way[c]} {sum(v)} of {len(v)}" for c, v in W.items() if v) + "."]; miss = lambda v: "1 miss" if len(v) - sum(v) == 1 else f"{len(v) - sum(v)} misses"; before = ""
+        for c in way:                                                          # line A, then B, then C. A line is over at 8 yes or 3 no
+            v = W.get(c, []); y = f"{sum(v)} of {len(v)}" + (" so far, that is enough" if len(v) < 10 else "")
+            if sum(v) >= 8: return say(name, f"{y}. A weak yes: print the big scoop only if the printer has nothing else to do." if c == "by_hand_coins" else f"{y}. Yes: the big scoop may be printed, after both competitions.", ["A weak yes. Print it only if the printer has nothing else to do." if c == "by_hand_coins" else full], out)
+            if len(v) - sum(v) < 3: return say(name, "Not decided: " + (f"{way[c]}, {sum(v)} bitten, {miss(v)}. Go on until 8 Y or 3 N." if v else f"{before}, 8 of 10 cannot be reached. Now line {'B' if c == 'set_by_hand' else 'C'}, {way[c]}." if before else "line A comes first, dropped."), [over], out)
+            before = miss(v)
+        return say(name, f"No: do not print the big scoop. Also with coins {before}, 8 of 10 cannot be reached.", ["Do not print it. That is a result too: it saves 4.4 hours and a morning."], out)
     q = {r["bag_g"]: ([{"yes": 1, "y": 1, "no": 0, "n": 0}.get(x) for x in r["past_level"].lower().split()], number(i, r, "ma", 10, 400, "mA")) for i, r in R}
     if any(x is None for t, _ in q.values() for x in t): raise Stop("past_level must be yes or no for each try, like: yes yes no. Nothing was kept.")
     t, ma = q.get("82", ([], None)); a, b = t[:3], t[3:6]; go, name = "82 g goes past level in 3 of 3 tries.", "One motor, step 0"; out = ["Past level: " + ", ".join(f"{'no bag' if g == '0' else g + ' g'} {sum(x)} of {len(x)}" for g, (x, _) in q.items() if x) + "."] + ([f"{ma:g} mA at 82 g. By the formula of the page that is {12.6 / (ma - 23):.2f} N m."] if ma and ma > 30 else [])
@@ -415,7 +417,7 @@ def facts(P, day):
         if os.path.exists(os.path.join(P.raw, n + ".csv")): rest.append(own_test(n, open(os.path.join(P.raw, n + ".csv"), encoding="utf-8").read()))
     unfinished = lambda q: q.get("few") or bool(re.search(r"rounds are complete|are done: |Not finished|Not decided:|Fewer than three pairs|next row is not finished", q["sentence"]))
     for q in rest:
-        if q["test"].startswith("Does the small scoop bite") and q.get("may") and not unfinished(q): q["extra"] = dict(may=q["may"] + ["So by the rule: " + q["sentence"].split(" Only Diamond?")[0]], maynot="", bites=q["sentence"].startswith("Yes"))
+        if q["test"].startswith("Does the small scoop bite") and q.get("may") and not unfinished(q): q["extra"] = dict(may=q["may"] + ["So by the rule: " + q["sentence"].split(" Only Diamond?")[0]], maynot="", bites="Yes: the big scoop" in q["sentence"])
     for q in rest: o.append(dict(dict(key=q.get("key", "other"), later=q.get("later"), title=q["test"], day=q.get("day") or days_of([r for k in ("S1", "S3", "S4", "S6", "S7", "S8", "S9") for r in use(k)]) or when("other"), n="the numbers of this test", lost=0, bad=[], out=re.sub(r': (\w+): "" is not a number', r": the box \1 is empty", " ".join(q["notes"][:2])) or "The numbers stand in the file.", means=q["sentence"], guess=q.get("guess") or next((g for n, g in GUESSED.items() if q["test"].startswith(n)), ()), next=(f"No result yet. Finish it, then send me a photo of the page again. The rule after that stands in {q['rules'][0].split(':')[0]}." if unfinished(q) else "What the sheet says after this result. Its rule: " + q["rules"][0]), rules=q["rules"], open=unfinished(q)), **q.get("extra", {})))
     for k in sorted(k for k in rows if k[0] == "T" and use(k)): o.append(dict(key="other", title=f"Test {k} of the test kit", day=days_of(use(k)), n=f"{len(use(k))} tries", lost=lost(k), bad=bad(k), out="Its numbers go into table 11.4 of the report, line by line.", means="The test kit's own program judges it: python3 testkit/analyse.py", guess=(), next=f"Look at the sheet {k} in testkit/protocols.", rules=[], open=False))
     none, o = [q for q in o if q["n"].startswith("0 ")], [q for q in o if not q["n"].startswith("0 ")]; why = [b for q in none for b in q["bad"]] or [re.sub(r"^(\w\d) \([^)]*, line (\d+)\)", r"\1, try \2", n) for n in notes]

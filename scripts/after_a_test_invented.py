@@ -30,7 +30,7 @@ def sand(k, morning, seed=5, mark=MARK):
     r = random.Random(seed); z = lambda v: round(v * r.uniform(.9, 1.1), 1); o = ["# two litres showed: 2.0 kg", "# helper_push_kg=0.7", "# cart and load kg: 5", "# dry and loose down to cm: 20", HEAD]
     if morning == 1:
         free, turned = dict(yes=(2.5, .6), no=(5.6, 4.6), muddle=(3.9, 1.8))[k]
-        for i in range(1, 7): o += [f"dry sand,{i},cart locked,{z(5)},{round(z(4) * .9, 1)},out,{mark}", f"dry sand,{i},cart turned,{z(turned)},,out,{mark}"]
+        for i in range(1, 7): o += [f"dry sand,{i},cart locked,{z(5)},{round(z(4) * .9, 1)},out,{mark}"] * (i in (1, 6)) + [f"dry sand,{i},cart turned,{z(turned)},,out,{mark}"]
         o += [f"dry sand,{i},cart free,{z(free)},{round(free * .7, 1)},out,{mark}" for i in (1, 2, 3)]          # the extra pulls at the end
     else:
         s = dict(yes=6.6, no=2.4, muddle=5.6)[k]; c = dict(yes=3.6, no=5.2, muddle=4.8)[k]

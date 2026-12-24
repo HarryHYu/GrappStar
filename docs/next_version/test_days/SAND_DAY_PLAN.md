@@ -4,7 +4,7 @@
 
 | | What | Needs |
 |---|---|---|
-| **Morning 1** | Only the cart, **turned by the helper**: 6 rounds, and locked as first and last pull, **8 pulls**. Still time: 3 with free wheels. Turned decides about a machine for a 3 kg rover | the printed cart, or a pram or toy truck with 5 kg, 4 sticks, a helper |
+| **Morning 1** | Only the cart, **turned by the helper**: 6 rounds, and locked as first and last pull, **8 pulls**. Still fresh: one pull with a plain wooden stick. Turned decides about a machine for a 3 kg rover | the printed cart, or a pram or toy truck with 5 kg, 4 sticks, a helper |
 | Little time. **An adult is there all the same** | the same, four rounds count, **6 pulls** | the same |
 | **Morning 2** | Scoop, and the locked cart as yardstick in every round: 5 rounds, **10 pulls**. Then the ribs, **5 pairs of short drives**, smooth against ribs. (only Diamond: after 15 January) | cart, scoop, 4 rib rings. One of them not printed? Do the other |
 
@@ -23,7 +23,7 @@
 
 | For the pull | For the sand | To write and film | For you |
 |---|---|---|---|
-| **Forgotten most easily: the 4 locking pins, 3 full bottles 1.5 l, two full half litre bottles, strong tape, screwdriver.** Cart, string, scissors, 4 sticks 32 cm, 2 cross sticks 30 cm, **morning 2:** scoop, its coins, tape, **one wooden stick 2 cm thick, 40 cm long**, hammer, block of soft wood, 4 rib rings (8 halves), 10 screws M3 x 8 (2 spare) in a box, thin tool; 2 cords (your 1 mm line, or a cord that hardly stretches: **no nylon, no elastic**), small towel for the cord, **light towel for shade**, luggage scale | spade, rake or stick for glass, ruler, stick with marks at 40, 60 and 120 cm, brush, **dry empty jar with a lid, 1 litre** | form clipped on a hard board (wind), **safety card** (`SMALL_TESTS_CARD.pdf`), 2 pens, cards for the film (round and kind), 2 phones, a stand for one, power bank | **2 safety glasses**, closed shoes, gloves, hat, sun cream, drinking water, plasters, bag for all plastic and sandy things |
+| **Forgotten most easily: the 4 locking pins, 3 full bottles 1.5 l, two full half litre bottles, strong tape, screwdriver.** Cart, string, scissors, 4 sticks 32 cm, 2 cross sticks 30 cm, **one wooden stick 2 cm thick, 40 cm long**, hammer, block of soft wood, **morning 2:** scoop, its coins, tape, 4 rib rings (8 halves), 10 screws M3 x 8 (2 spare) in a box, thin tool; 2 cords (your 1 mm line, or a cord that hardly stretches: **no nylon, no elastic**), small towel for the cord, **light towel for shade**, luggage scale | spade, rake or stick for glass, ruler, stick with marks at 40, 60 and 120 cm, brush, **dry empty jar with a lid, 1 litre** | form clipped on a hard board (wind), **safety card** (`SMALL_TESTS_CARD.pdf`), 2 pens, cards for the film (round and kind), 2 phones, a stand for one, power bank | **2 safety glasses**, closed shoes, gloves, hat, sun cream, drinking water, plasters, bag for all plastic and sandy things |
 
 <img src="img/cord.png" alt="Cord, no knot to untie" style="width:28%">
 

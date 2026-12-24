@@ -14,11 +14,11 @@
 | **2.1 to 2.9 kg** | Too close to call. | The same as above |
 | **Over 2.9 kg** | By this cart in this sand, none of our machines is strong enough | **Do not print the big scoop,** no scoop morning. Write why. Then go on with film and report |
 
-**Example 1: the wheels alone get out.** Turned, on the scale: 0, 0, 0.3, 0, 0.2, 0. Middle one 0. Helper's push 0.6. Together **0.6 kg**. Locked wheels needed 5.2 in the middle, free ones 2.7 (three extra pulls).
+**Example 1: the wheels alone get out.** Turned, on the scale: 0, 0, 0.3, 0, 0.2, 0. Middle one 0. Helper's push 0.6. Together **0.6 kg**. The two locked pulls needed 5.2 in the middle.
 
 - **It means:** here the cart needed wheels that turn slowly much more than an anchor. **It does not mean** that every rover gets out by itself: you saw only the first 4 cm, and motors can spin too fast and dig in.
 - **The next day:** as in the first row. Watch the film of the easiest and the hardest round. Write: "A stuck 5 kg cart needed ___ kg with wheels turned slowly (helper's push added), and ___ kg with locked wheels."
-- **Three free pulls at the end?** Write only: "Three pulls with free wheels needed ___ kg, a hint." No yes and no no about rolling wheels: that needs four rounds or more.
+- **The wooden stick at the end?** One pull, a hint. 3 kg or more: a hammered stick may be enough for this cart when its wheels turn. **Do wheels that only roll help?** Not asked that morning. It needs a day of its own, six rounds of locked and free.
 
 ## Morning 2, the big scoop with all its coins, laid down by hand
 

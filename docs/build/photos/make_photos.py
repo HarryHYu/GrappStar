@@ -99,12 +99,13 @@ def garden(seed, day, V, **ink):
             else: f.T[f"{name} {n} kg"] = dict(value=None, ask=None)
             w = E[end][i]; f.p.ring(w[0] - 2, w[1] - 1, w[2] + 2, w[3] + 1); f.T[f"{name} {n} end"] = dict(value=end, ask=how[2] if len(how) > 2 else None)
     return f
+SAND_PULLS = [("locked", 1)] + [("turned", r) for r in range(1, 7)] + [("locked", 6)]          # page 12 from left to right
 def sand(seed, V, **ink):
-    B = BOX(); f = Form("sand", THIN, B["p12.date"][0] - 1, seed, **ink); kg = [(B[f"p12.{k}.{r}"][1] + 30, 0, 0, B[f"p12.{k}.{r}"][4] + 1.5) for k in ("locked", "turned") for r in range(1, 7)]       # where a box stands: boxes.json, made by boxes.py out of the page itself
+    B = BOX(); f = Form("sand", THIN, B["p12.date"][0] - 1, seed, **ink); kg = {(k, r): (B[f"p12.{k}.{r}"][1] + 26, 0, 0, B[f"p12.{k}.{r}"][4] + 1.5) for k, r in SAND_PULLS}       # where a box stands: boxes.json, made by boxes.py out of the page itself
     for k, v in dict(date="10 Jan", litres="2.0", load="5.0", dry="20", high="9.5", wide="1.4").items(): f.p.write(B["p12." + k][1] + 2, B["p12." + k][4] - 1.5, v)
-    for i, k in enumerate(("locked", "turned")):
-        for r in range(6):
-            v = V[k][r]; key = f"round {r+1} {k}"; j = 6 * i + r
+    if True:
+        for k, r in SAND_PULLS:
+            v = V[k][r - 1]; key = f"round {r} {k}"; j = (k, r)
             if v is None: f.T[key + " kg"] = dict(value=None, ask="empty box in a round that was pulled"); continue
             text, end, *how = v
             if how and how[0] == "fixed": f.fixed(key + " kg", kg[j], how[1], text)
@@ -171,28 +172,25 @@ EVENING = dict(                                                                 
 SANDY = dict(                                                                                      # kg: locked highest and end, free highest and end, turned on the scale; then what stands above the table
     clear=(((5.2, 4.3), (4.7, 4.0), (5.4, 4.4), (5.6, 4.6), (4.9, 4.1), (5.3, 4.5)), ((2.7, 1.8), (3.0, 2.1), (2.5, 1.6), (3.2, 2.2), (2.8, 1.9), (2.6, 1.8)), (.9, 1.2, .8, 1.3, 1.0, .8), "0,8", "20", "4"),
     no_easier=(((4.9, 4.2), (5.3, 4.4), (4.6, 4.0), (5.5, 4.7), (5.0, 4.3), (5.2, 4.4)), ((2.9, 2.0), (3.3, 2.3), (2.6, 1.9), (3.1, 2.2), (2.8, 2.0), (3.0, 2.1)), (2.8, 2.4, 3.1, 2.6, 3.0, 2.5), "0,9", "18", "3"),
-    trap=(((5.4, 4.4), (4.9, 4.2), (16.3, None), (5.8, 4.7), (5.1, 4.3), (5.6, 4.6)), ((2.8, 1.9), (3.1, 2.2), (2.6, 1.7), None, (2.9, 2.0), (2.7, 1.8)), (1.0, 1.3, .8, None, .9, 1.4), None, "20", "2"))
+    trap=(((5.4, 4.4), (4.9, 4.2), (5.0, 4.2), (5.8, 4.7), (5.1, 4.3), (16.3, None)), ((2.8, 1.9), (3.1, 2.2), (2.6, 1.7), None, (2.9, 2.0), (2.7, 1.8)), (1.0, 1.3, .8, None, .9, 1.4), None, "20", "2"))
 def sand_long(kind, **ink):
-    """the long page of sand morning 1, 12 pulls and three extra"""
+    """the long page of sand morning 1, 8 pulls and the stick"""
     lb = kind == "trap"; L, F, T, push, loose, dry = SANDY[kind]; n = lambda v: f"{v * (2.20462 if lb else 1):.1f}".replace(".", ","); f = Form("sand morning 1", os.path.join(ROOT, "docs/next_version/which_ground/SAND_DAY.pdf"), 0, dict(clear=81, no_easier=83, trap=85)[kind], **ink); W = f.w
-    head = sorted([w for w in W if w[4] == "Round" and w[1] > 350], key=lambda w: w[0])[:6]; y = sorted([w for w in W if w[4] in ("highest", "at") and w[0] < 60 and w[1] > head[0][1]], key=lambda w: w[1])[:3]; order = [next(w for w in W if w[4] == "How" and w[0] < 60 and w[1] > y[2][1])]
+    head = sorted([w for w in W if w[4] == "Round" and w[1] > 350 and w[0] > 100 and W[W.index(w) + 1][4].isdigit()], key=lambda w: w[0])[:6]
     after = lambda *t: next(W[i + len(t) - 1] for i in range(len(W)) if tuple(w[4] for w in W[i:i + len(t)]) == t); top = lambda t, v, name, dx=6: (f.p.write(t[2] + dx, t[3] - 2, v, 9), f.T.__setitem__(name, dict(value=v, ask=None)))
     top(after("Date"), "2 Jan", "date"); top(after("My", "wheels:"), "9,5", "wheels high"); top(after("cm", "high,"), "1,4", "wheels wide"); top(after("2", "litres", "show"), "4,4" if lb else "2,0", "2 litres"); top(after("loose", "down", "to"), loose, "loose"); top(after("Dry", "since"), dry, "dry since"); f.T["push"] = dict(value=push, ask=None if push else "the helper's push is missing")
     if push: f.p.write(after("(page", "3)")[2] + 6, after("(page", "3)")[3] - 2, push, 9)
+    row = lambda t: next(w for w in W if w[4] == t and w[0] < 60 and w[1] > head[0][1]); stroke = lambda y0, r: next(w for w in W if w[4] == "/" and abs(w[1] - y0) < 16 and head[r][0] - 14 < w[0] < head[r][0] + 46)
     for r in range(6):
-        x = head[r][0] - 1
-        for row, v, name in ((0, L[r] and L[r][0], "locked highest"), (1, L[r] and L[r][1], "locked end"), (2, T[r], "turned")):
-            if v is not None: f.p.write(x, y[row][3] - 6, n(v), 10.5)
-            f.T[f"round {r + 1} {name}"] = dict(value=None if v is None else n(v), ask=None)
-        a = next(w for w in W if w[4] == "/" and abs(w[1] - order[0][1]) < 14 and head[r][0] - 14 < w[0] < head[r][0] + 46)                 # the marks stand left and right of the printed stroke
-        for x_, v in ((a[0] - 12, L[r]), (a[2] + 6, T[r])):
-            if v is not None: f.p.ring(x_, a[3] - 8, x_ + 5, a[3] - 2.5)
-    e = next(w for w in W if w[4] == "Extra," and w[0] < 60)                                                  # three pulls with free wheels at the end
-    for r in range(3):
-        a = next(w for w in W if w[4] == "/" and abs(w[1] - e[1]) < 16 and head[r][0] - 14 < w[0] < head[r][0] + 46)
-        for x_, v, name in ((a[0] - 24, F[r] and F[r][0], "free highest"), (a[2] + 4, F[r] and F[r][1], "free end")):
+        if T[r] is not None: f.p.write(head[r][0] + 4, row("Turned")[3] + 5, n(T[r]), 10.5)
+        f.T[f"round {r + 1} turned"] = dict(value=None if T[r] is None else n(T[r]), ask=None)
+        if T[r] is not None: x_ = head[r][0] + 14; y_ = row("How")[3] + 4; f.p.ring(x_, y_ - 6, x_ + 5, y_ - .5)
+    for r in (0, 5):                                                                                       # locked: only the first and the last pull
+        a = stroke(row("Locked")[1], r)
+        for x_, v, name in ((a[0] - 24, L[r] and L[r][0], "locked highest"), (a[2] + 4, L[r] and L[r][1], "locked end")):
             if v is not None: f.p.write(x_, a[3] - 1, n(v), 9.5)
-            f.T[f"extra {r + 1} {name}"] = dict(value=None if v is None else n(v), ask=None)
+            f.T[f"round {r + 1} {name}"] = dict(value=None if v is None else n(v), ask=None)
+    f.p.write(head[0][0] + 4, row("Extra,")[3] + 5, n(2.6), 10.5); f.T["stick"] = dict(value=n(2.6), ask=None)          # one pull with the wooden stick at the end
     return f
 def part(im, x0, y0, x1, y1): return im.crop([int(v * Z) for v in (x0, y0, x1, y1)])
 def scale(kg, lb):
@@ -214,9 +212,9 @@ def sand_evening(folder, kind):
     """the evening after the first sand morning: page crooked, page with a thumb, the table close, the scale. The truth goes to the folder above"""
     folder = os.path.abspath(folder)
     if os.path.realpath(folder).startswith(os.path.realpath(ROOT) + os.sep): sys.exit("Not inside the project: these photos are INVENTED. Take a folder outside.")
-    os.makedirs(folder, exist_ok=True); lb = kind == "trap"; f = sand_long(kind, ink=(28, 42, 128)); h = next(w for w in f.w if w[4] == "Round" and w[1] > 350); P = [photo(f.im, 11, -14, 1.2, (.6, .4, .5)), photo(f.im, 12, 5, 1., (2.2, .35, .3), finger=(h[0] + 110, h[1] + 30)), photo(part(f.im, 20, h[1] - 45, 575, h[1] + 190), 13, 4, .9, (.5, .3, .6)), photo(scale(2., lb), 14, -4, 1., (.9, .3, .7))]
+    os.makedirs(folder, exist_ok=True); lb = kind == "trap"; f = sand_long(kind, ink=(28, 42, 128)); h = next(w for w in f.w if w[4] == "Round" and w[1] > 350 and w[0] > 100); P = [photo(f.im, 11, -14, 1.2, (.6, .4, .5)), photo(f.im, 12, 5, 1., (2.2, .35, .3), finger=(h[0] + 110, h[1] + 30)), photo(part(f.im, 20, h[1] - 45, 575, h[1] + 190), 13, 4, .9, (.5, .3, .6)), photo(scale(2., lb), 14, -4, 1., (.9, .3, .7))]
     for i, im in enumerate(P, 1): im.save(os.path.join(folder, f"photo_{i}.jpg"), quality=80)
-    open(os.path.join(folder, "MESSAGE.txt"), "w").write("sand morning photos, 2 Jan. cart with load 5,1. " + ("sand was wet below 5 cm. round 4 turned we forgot. round 3 locked didnt move at first then it jumped\n" if lb else "all went fine\n")); json.dump(f.T, open(folder.rstrip("/") + "_truth.json", "w"), indent=1); return f.T
+    open(os.path.join(folder, "MESSAGE.txt"), "w").write("sand morning photos, 2 Jan. cart with load 5,1. " + ("sand was wet below 5 cm. round 4 turned we forgot. round 6 locked didnt move at first then it jumped\n" if lb else "all went fine\n")); json.dump(f.T, open(folder.rstrip("/") + "_truth.json", "w"), indent=1); return f.T
 def three_drills(folder):
     """page 4 of three invented students: A a clear yes, B a clear no on two days, C forgot the flat line"""
     if os.path.realpath(folder).startswith(os.path.realpath(ROOT) + os.sep): sys.exit("Not inside the project: these photos are INVENTED. Take a folder outside.")

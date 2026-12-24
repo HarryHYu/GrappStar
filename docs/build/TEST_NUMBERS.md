@@ -6,7 +6,7 @@ Made by `docs/build/test_same_numbers.py` from its list. **Change nothing here b
 
 - **One free hour:** 1. the drill test by hand, 20 minutes (`BITE_TEST.pdf`). 2. the rod on the same spot, 30 minutes (`NAIL_TEST.pdf`): it says why. 3. start the garden plate and the soil jar, 10 minutes.
 - **One free afternoon:** 1. the drill test, if it is not done. 2. garden test, rounds 1 to 6: thick stick, long screw, middle stick, 18 pulls. Rounds 7 to 12 on the next free afternoon. In summer do it in the early morning instead.
-- **One free day:** 1. drill test and rod in both grounds. 2. garden test, rounds 1 to 6, early in the morning. Rounds 7 to 12 the next day, 16 to 25 later: tired arms spoil them. 3. only with dry sand in reach: the short sand test, 18 pulls, about 3.5 hours, so on its own day. Without sand: plate and ploughs in a bed dug that day.
+- **One free day:** 1. drill test and rod in both grounds. 2. garden test, rounds 1 to 6, early in the morning. Rounds 7 to 12 the next day, 16 to 25 later: tired arms spoil them. 3. only with dry sand in reach: the short sand test, 8 pulls, about 3 hours, so on its own day. Without sand: plate and ploughs in a bed dug that day.
 
 ## The same everywhere
 
@@ -63,7 +63,7 @@ Made by `docs/build/test_same_numbers.py` from its list. **Change nothing here b
 | Stop: thick stick in a screw hole | **15 kg** | PULL_FORM.pdf, core.js |
 | Morning with the two pulls in a screw hole, and short afternoon together | **58 pulls** | PLAN_NO.md, THREE_DOORS.pdf |
 | Pulls with the dart and with the plough in each soil | **10** | T2_pull_out.md, DART_PULLTEST.md, enter_words.js, GrappStar_Report.md |
-| Sand test, short, morning 1: rounds, pulls | **6 / 8** | SAND_DAY.md, SAND_DAY_PLAN.md |
+| Sand test, short, morning 1: rounds, pulls | **8 / 6 / 6** | SAND_DAY.md |
 | Garden plate at 15 % inside: hours, weight | **4 / 132 h, g** | GARDEN_PULL_TEST.md, GARDEN_PULL_TEST.pdf, ONE_MORNING.md |
 | Plate of the one scoop: hours, weight | **4.4 / 118 h, g** | one_scoop/TEST_SHEET.pdf, SAND_DAY.md, ONE_SCOOP.md, PLAN_HALF.md, PLAN_NO.md |
 | Small scoop for the drops: weight | **27 g** | one_scoop/TEST_SHEET.pdf, ONE_SCOOP.md, SAND_DAY.md |

@@ -287,7 +287,7 @@ def springs():
     for h in ("Changing to the strong black parts", "The first spring", "The 10 minute test, once, before the first shot", "A shot", "A day in the garden", "Send back"):
         t = sec[h]
         assert not h.startswith("Changing") or all(f in t for f in RP.prints("5_launcher_strong_parts_PPACF_with_brim")[:2]) and "not needed before the first spring" in t, "the names of the black files have changed"
-        md += (["@@pagebreak"] if h.startswith(("The 10 minute", "A shot", "A day in")) else []) + [t.replace("put on new tape (step 4)", "put on new tape (part Changing to the strong black parts)").replace("in the reverse order of the steps", "in the reverse order of BOOK_1").replace("Do tests 1 and 2 of the winch and test 1 of the launcher once more", "Do all tests of BOOK_1 once more"), ""]
+        md += (["@@pagebreak"] if h.startswith(("A shot", "A day in")) else []) + [t.replace("put on new tape (step 4)", "put on new tape (part Changing to the strong black parts)").replace("in the reverse order of the steps", "in the reverse order of BOOK_1").replace("Do tests 1 and 2 of the winch and test 1 of the launcher once more", "Do all tests of BOOK_1 once more"), ""]
     t = "\n".join(md)
     t = re.sub(r" \((?:17|18)\)", "", t).replace("a pin through from outside", "a spring pin through from outside")      # the numbers of the parts belong to BOOK_1's picture
     t = re.sub(r"\n\| 1  ?(sled|ten turns|backstop|red bar)[^\n]*", "", t)            # these results belong to BOOK_1

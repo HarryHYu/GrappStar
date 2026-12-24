@@ -24,8 +24,8 @@
 | Go 1: leg, six-sided pieces, round shafts | 8 g | 0 h 51 |
 | Go 2: arms, caps, trays, tail cover, motor holder | 23 g | 1 h 43 |
 | Go 3, last: the body | 50 g | 3 h 34 |
-| Two drills for the bucket test | 13 g | 1 h 08 |
-| Two drills for the dart | 13 g | 1 h 08 |
+| Two drills: first the bucket, then the dart | 13 g | 1 h 08 |
+| Two more drills, the spare pair | 13 g | 1 h 08 |
 | Spare leg | 5 g | 0 h 38 |
 | **Together, 9.8 hours, with 3 g for each start** | **143 g** | **9 h 45** |
 | Body once more (longest print, corners can lift) | 50 g | 3 h 34 |

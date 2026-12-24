@@ -4,7 +4,7 @@
 # The long tests stand in three other files. They only start when something in the folders changes that they read:
 #   tests-programs.yml   the programs of the launcher, the dart and the rover's computer     about 10 minutes
 #   tests-missions.yml   the 23 whole missions, all three programs together                  about 15 minutes
-#   tests-browser.yml    test kit and practice page in a real browser                        about 5 minutes
+#   tests-browser.yml    test kit, practice page and all phone pages in a real browser        about 5 minutes
 # Start one by hand, on the newest files:   gh workflow run tests-missions.yml --ref dart-v1
 # The button "Run workflow" on the Actions page only shows when these files are also on the project's default branch.
 #
@@ -54,6 +54,7 @@ jobs:
             !/docs/*/
             /kedge/*
             !/kedge/*/
+            /scripts/copy_note.html
             /base/cad/
             /base/out/d51/physics/
             /base/print_sets/

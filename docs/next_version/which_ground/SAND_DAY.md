@@ -134,7 +134,7 @@ Times are from slicing programs. The second is scaled from another program, at w
 
 Tie one cord from both low front holes to one point 50 cm ahead: there the scale hooks in. Load with water bottles until **cart and load together** weigh 2, 5 and 10 kg. A very heavy board: leave out the 2 kg.
 
-**Take along:** luggage scale, phone, 5 m of cord (your 1 mm line, or one of which 2 m get less than 2 cm longer at 5 kg, no nylon), ruler, stick with marks at 5, 60 and 120 cm, small spade, water bottles, tape, slips of paper and a cup, pen, the page, glasses and closed shoes for both, hat, sun cream, drinking water.
+**Take along:** luggage scale (none: PULL_WITHOUT_A_SCALE, folder docs/build/HAVE_IT), phone, 5 m of cord (your 1 mm line, or one of which 2 m get less than 2 cm longer at 5 kg, no nylon), ruler, stick with marks at 5, 60 and 120 cm, small spade, water bottles, tape, slips of paper and a cup, pen, the page, glasses and closed shoes for both, hat, sun cream, drinking water.
 
 ## 2. Which place
 

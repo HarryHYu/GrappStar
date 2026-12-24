@@ -26,7 +26,7 @@ One picture for each print file of the dart, seen from the front of the printer.
 
 ## round11 key PLA
 
-![The key of the ON plug. A bright colour, never the black plastic: it has carbon in it and sits beside live pins. **PLA**, no supports, 5 min, 0 g.](../pictures/3_dart_key_of_the_ON_plug_PLA.jpg "72 mm")
+![The key of the ON plug, twice: one is the spare. A bright colour, never the black plastic: it has carbon in it and sits beside live pins. **PLA**, no supports, 5 min, 1 g.](../pictures/3_dart_key_of_the_ON_plug_PLA.jpg "120 mm")
 
 ## round11 soft parts TPU
 

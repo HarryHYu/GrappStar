@@ -68,13 +68,13 @@
  "inputs": {
   "v37 bought x1.0": {
    "source": "/home/user/GrappStar/kedge/out39",
-   "mass_g": 252.5,
+   "mass_g": 252.6,
    "cg_mm": [
-    81.73,
-    0.08,
+    81.72,
+    0.09,
     1.16
    ],
-   "Iyy_kgm2": 0.0004221,
+   "Iyy_kgm2": 0.0004222,
    "Izz_kgm2": 0.0004338,
    "tie": {
     "kind": "point",
@@ -84,14 +84,14 @@
   },
   "v37 bought x aft": {
    "source": "/home/user/GrappStar/kedge/out39",
-   "mass_g": 249.6,
+   "mass_g": 249.7,
    "cg_mm": [
-    82.82,
+    82.81,
     0.09,
     1.08
    ],
-   "Iyy_kgm2": 0.0004254,
-   "Izz_kgm2": 0.0004363,
+   "Iyy_kgm2": 0.0004255,
+   "Izz_kgm2": 0.0004364,
    "tie": {
     "kind": "point",
     "x": 160.0,
@@ -100,13 +100,13 @@
   },
   "v37 bought z up": {
    "source": "/home/user/GrappStar/kedge/out39",
-   "mass_g": 252.1,
+   "mass_g": 252.2,
    "cg_mm": [
-    81.42,
+    81.41,
     0.08,
     1.52
    ],
-   "Iyy_kgm2": 0.000423,
+   "Iyy_kgm2": 0.0004231,
    "Izz_kgm2": 0.0004363,
    "tie": {
     "kind": "point",
@@ -208,7 +208,7 @@
     "t_flight_s": 0.403,
     "v_impact": 3.14,
     "path_deg_down": 49.8,
-    "body_pitch_at_impact_deg": -40.0,
+    "body_pitch_at_impact_deg": -39.9,
     "aoa_impact_deg": -10.1,
     "aoa_peak_after_0p15s_deg": 18.7,
     "aoa_max_deg": 18.7,
@@ -240,8 +240,8 @@
     "path_deg_down": 49.8,
     "body_pitch_at_impact_deg": -48.9,
     "aoa_impact_deg": -1.2,
-    "aoa_peak_after_0p15s_deg": 16.6,
-    "aoa_max_deg": 16.6,
+    "aoa_peak_after_0p15s_deg": 16.5,
+    "aoa_max_deg": 16.5,
     "nose_first": true,
     "yaw_sideslip_impact_deg": -1.4,
     "yaw_sideslip_peak_after_0p15s_deg": 4.8,
@@ -311,7 +311,7 @@
    "rail 20 deg, 5 deg + 1 rad/s nose up": {
     "range_m": 1.3,
     "t_flight_s": 0.507,
-    "v_impact": 2.87,
+    "v_impact": 2.88,
     "path_deg_down": 60.2,
     "body_pitch_at_impact_deg": -59.5,
     "aoa_impact_deg": -1.0,
@@ -401,7 +401,7 @@
    "rail 20 deg, tip-off 1.38 rad/s nose up": {
     "range_m": 1.3,
     "t_flight_s": 0.507,
-    "v_impact": 2.87,
+    "v_impact": 2.88,
     "path_deg_down": 60.2,
     "body_pitch_at_impact_deg": -56.0,
     "aoa_impact_deg": -4.5,
@@ -433,7 +433,7 @@
     "t_flight_s": 0.507,
     "v_impact": 2.87,
     "path_deg_down": 60.2,
-    "body_pitch_at_impact_deg": -62.6,
+    "body_pitch_at_impact_deg": -62.5,
     "aoa_impact_deg": 2.1,
     "aoa_peak_after_0p15s_deg": 19.3,
     "aoa_max_deg": 19.3,
@@ -463,7 +463,7 @@
     "t_flight_s": 0.507,
     "v_impact": 2.88,
     "path_deg_down": 60.2,
-    "body_pitch_at_impact_deg": -63.2,
+    "body_pitch_at_impact_deg": -63.1,
     "aoa_impact_deg": 2.7,
     "aoa_peak_after_0p15s_deg": 9.1,
     "aoa_max_deg": 9.1,
@@ -522,7 +522,7 @@
     "range_m": 1.21,
     "t_flight_s": 0.658,
     "v_impact": 2.71,
-    "path_deg_down": 75.3,
+    "path_deg_down": 75.2,
     "body_pitch_at_impact_deg": -79.5,
     "aoa_impact_deg": 4.1,
     "aoa_peak_after_0p15s_deg": 6.1,
@@ -582,7 +582,7 @@
     "range_m": 1.21,
     "t_flight_s": 0.658,
     "v_impact": 2.71,
-    "path_deg_down": 75.3,
+    "path_deg_down": 75.2,
     "body_pitch_at_impact_deg": -76.2,
     "aoa_impact_deg": 0.8,
     "aoa_peak_after_0p15s_deg": 8.5,
@@ -648,10 +648,10 @@
     "aoa_peak_after_0p15s_deg": 16.1,
     "aoa_max_deg": 16.1,
     "nose_first": true,
-    "yaw_sideslip_impact_deg": -6.8,
-    "yaw_sideslip_peak_after_0p15s_deg": 6.8,
-    "yaw_sideslip_max_deg": 6.8,
-    "yaw_nose_first": true
+    "yaw_sideslip_impact_deg": 178.5,
+    "yaw_sideslip_peak_after_0p15s_deg": 179.9,
+    "yaw_sideslip_max_deg": 179.9,
+    "yaw_nose_first": false
    },
    "rail 47 deg, 5 deg + 1 rad/s nose down": {
     "range_m": 0.93,
@@ -659,14 +659,14 @@
     "v_impact": 2.69,
     "path_deg_down": 84.4,
     "body_pitch_at_impact_deg": -93.1,
-    "aoa_impact_deg": 8.7,
+    "aoa_impact_deg": 8.6,
     "aoa_peak_after_0p15s_deg": 19.0,
     "aoa_max_deg": 19.0,
     "nose_first": true,
-    "yaw_sideslip_impact_deg": 6.8,
-    "yaw_sideslip_peak_after_0p15s_deg": 6.8,
-    "yaw_sideslip_max_deg": 6.8,
-    "yaw_nose_first": true
+    "yaw_sideslip_impact_deg": -178.5,
+    "yaw_sideslip_peak_after_0p15s_deg": 179.9,
+    "yaw_sideslip_max_deg": 179.9,
+    "yaw_nose_first": false
    },
    "rail 47 deg, tip-off 0.4 rad/s nose up": {
     "range_m": 0.93,
@@ -678,10 +678,10 @@
     "aoa_peak_after_0p15s_deg": 14.7,
     "aoa_max_deg": 14.7,
     "nose_first": true,
-    "yaw_sideslip_impact_deg": 0.1,
-    "yaw_sideslip_peak_after_0p15s_deg": 1.4,
-    "yaw_sideslip_max_deg": 1.4,
-    "yaw_nose_first": true
+    "yaw_sideslip_impact_deg": -179.9,
+    "yaw_sideslip_peak_after_0p15s_deg": 179.9,
+    "yaw_sideslip_max_deg": 179.9,
+    "yaw_nose_first": false
    },
    "rail 47 deg, tip-off 0.4 rad/s nose down": {
     "range_m": 0.93,
@@ -693,10 +693,10 @@
     "aoa_peak_after_0p15s_deg": 17.3,
     "aoa_max_deg": 17.3,
     "nose_first": true,
-    "yaw_sideslip_impact_deg": -0.1,
-    "yaw_sideslip_peak_after_0p15s_deg": 1.4,
-    "yaw_sideslip_max_deg": 1.4,
-    "yaw_nose_first": true
+    "yaw_sideslip_impact_deg": 179.9,
+    "yaw_sideslip_peak_after_0p15s_deg": 179.9,
+    "yaw_sideslip_max_deg": 179.9,
+    "yaw_nose_first": false
    },
    "rail 47 deg, tip-off 11.9 deg nose up": {
     "range_m": 0.93,
@@ -708,10 +708,10 @@
     "aoa_peak_after_0p15s_deg": 23.4,
     "aoa_max_deg": 23.4,
     "nose_first": true,
-    "yaw_sideslip_impact_deg": 162.3,
-    "yaw_sideslip_peak_after_0p15s_deg": 173.5,
-    "yaw_sideslip_max_deg": 173.5,
-    "yaw_nose_first": false
+    "yaw_sideslip_impact_deg": -17.7,
+    "yaw_sideslip_peak_after_0p15s_deg": 17.7,
+    "yaw_sideslip_max_deg": 17.7,
+    "yaw_nose_first": true
    },
    "rail 47 deg, tip-off 11.9 deg nose down": {
     "range_m": 0.93,
@@ -723,10 +723,10 @@
     "aoa_peak_after_0p15s_deg": 19.4,
     "aoa_max_deg": 19.4,
     "nose_first": true,
-    "yaw_sideslip_impact_deg": -162.3,
-    "yaw_sideslip_peak_after_0p15s_deg": 173.5,
-    "yaw_sideslip_max_deg": 173.5,
-    "yaw_nose_first": false
+    "yaw_sideslip_impact_deg": 17.7,
+    "yaw_sideslip_peak_after_0p15s_deg": 17.7,
+    "yaw_sideslip_max_deg": 17.7,
+    "yaw_nose_first": true
    },
    "rail 47 deg, tip-off 1.38 rad/s nose up": {
     "range_m": 0.93,
@@ -738,10 +738,10 @@
     "aoa_peak_after_0p15s_deg": 11.8,
     "aoa_max_deg": 11.8,
     "nose_first": true,
-    "yaw_sideslip_impact_deg": 0.5,
-    "yaw_sideslip_peak_after_0p15s_deg": 4.8,
-    "yaw_sideslip_max_deg": 4.8,
-    "yaw_nose_first": true
+    "yaw_sideslip_impact_deg": -179.5,
+    "yaw_sideslip_peak_after_0p15s_deg": 179.5,
+    "yaw_sideslip_max_deg": 179.5,
+    "yaw_nose_first": false
    },
    "rail 47 deg, tip-off 1.38 rad/s nose down": {
     "range_m": 0.93,
@@ -753,10 +753,10 @@
     "aoa_peak_after_0p15s_deg": 20.5,
     "aoa_max_deg": 20.5,
     "nose_first": true,
-    "yaw_sideslip_impact_deg": -0.5,
-    "yaw_sideslip_peak_after_0p15s_deg": 4.8,
-    "yaw_sideslip_max_deg": 4.8,
-    "yaw_nose_first": true
+    "yaw_sideslip_impact_deg": 179.5,
+    "yaw_sideslip_peak_after_0p15s_deg": 179.5,
+    "yaw_sideslip_max_deg": 179.5,
+    "yaw_nose_first": false
    },
    "rail 47 deg, 11.9 deg + 1 rad/s nose up": {
     "range_m": 0.93,
@@ -768,10 +768,10 @@
     "aoa_peak_after_0p15s_deg": 21.7,
     "aoa_max_deg": 21.7,
     "nose_first": true,
-    "yaw_sideslip_impact_deg": 162.8,
-    "yaw_sideslip_peak_after_0p15s_deg": 176.3,
-    "yaw_sideslip_max_deg": 176.3,
-    "yaw_nose_first": false
+    "yaw_sideslip_impact_deg": -17.2,
+    "yaw_sideslip_peak_after_0p15s_deg": 17.2,
+    "yaw_sideslip_max_deg": 17.2,
+    "yaw_nose_first": true
    },
    "rail 47 deg, 11.9 deg + 1 rad/s nose down": {
     "range_m": 0.93,
@@ -783,10 +783,10 @@
     "aoa_peak_after_0p15s_deg": 21.9,
     "aoa_max_deg": 21.9,
     "nose_first": true,
-    "yaw_sideslip_impact_deg": -162.8,
-    "yaw_sideslip_peak_after_0p15s_deg": 176.3,
-    "yaw_sideslip_max_deg": 176.3,
-    "yaw_nose_first": false
+    "yaw_sideslip_impact_deg": 17.2,
+    "yaw_sideslip_peak_after_0p15s_deg": 17.2,
+    "yaw_sideslip_max_deg": 17.2,
+    "yaw_nose_first": true
    },
    "rail 47 deg, 5 deg + 2 rad/s nose down": {
     "range_m": 0.93,
@@ -798,27 +798,28 @@
     "aoa_peak_after_0p15s_deg": 22.4,
     "aoa_max_deg": 22.4,
     "nose_first": true,
-    "yaw_sideslip_impact_deg": -173.3,
-    "yaw_sideslip_peak_after_0p15s_deg": 180.0,
-    "yaw_sideslip_max_deg": 180.0,
-    "yaw_nose_first": false
+    "yaw_sideslip_impact_deg": 6.7,
+    "yaw_sideslip_peak_after_0p15s_deg": 8.4,
+    "yaw_sideslip_max_deg": 8.6,
+    "yaw_nose_first": true
    },
    "summary": {
     "nose_first_every_case": false,
     "not_nose_first": [
-     "rail 47 deg, tip-off 11.9 deg nose up",
-     "rail 47 deg, tip-off 11.9 deg nose down",
-     "rail 47 deg, 11.9 deg + 1 rad/s nose up",
-     "rail 47 deg, 11.9 deg + 1 rad/s nose down",
-     "rail 47 deg, 5 deg + 2 rad/s nose down"
+     "rail 47 deg, 5 deg + 1 rad/s nose up",
+     "rail 47 deg, 5 deg + 1 rad/s nose down",
+     "rail 47 deg, tip-off 0.4 rad/s nose up",
+     "rail 47 deg, tip-off 0.4 rad/s nose down",
+     "rail 47 deg, tip-off 1.38 rad/s nose up",
+     "rail 47 deg, tip-off 1.38 rad/s nose down"
     ],
     "worst_aoa_after_0p15s_deg": [
      23.4,
      "rail 47, tip-off 11.9 deg nose up"
     ],
     "worst_sideslip_deg": [
-     180.0,
-     "rail 47, 5 deg + 2 rad/s nose down"
+     179.9,
+     "rail 47, 5 deg + 1 rad/s nose up"
     ],
     "rail34_aoa_peak_impact_range": {
      "5 deg + 1 rad/s nose up": [
@@ -1197,7 +1198,7 @@
     "v_impact": 4.71,
     "path_deg_down": 42.1,
     "body_pitch_at_impact_deg": -61.1,
-    "aoa_impact_deg": 18.8,
+    "aoa_impact_deg": 18.7,
     "aoa_peak_after_0p15s_deg": 31.4,
     "aoa_max_deg": 31.4,
     "nose_first": true,
@@ -1211,7 +1212,7 @@
     "t_flight_s": 0.481,
     "v_impact": 4.71,
     "path_deg_down": 41.7,
-    "body_pitch_at_impact_deg": -39.8,
+    "body_pitch_at_impact_deg": -39.7,
     "aoa_impact_deg": -2.2,
     "aoa_peak_after_0p15s_deg": 12.3,
     "aoa_max_deg": 12.3,
@@ -1242,9 +1243,9 @@
     "v_impact": 4.68,
     "path_deg_down": 51.6,
     "body_pitch_at_impact_deg": -91.9,
-    "aoa_impact_deg": 40.1,
-    "aoa_peak_after_0p15s_deg": 40.1,
-    "aoa_max_deg": 40.1,
+    "aoa_impact_deg": 40.0,
+    "aoa_peak_after_0p15s_deg": 40.0,
+    "aoa_max_deg": 40.0,
     "nose_first": true,
     "yaw_sideslip_impact_deg": 9.5,
     "yaw_sideslip_peak_after_0p15s_deg": 10.3,
@@ -1361,7 +1362,7 @@
     "t_flight_s": 0.632,
     "v_impact": 4.67,
     "path_deg_down": 51.7,
-    "body_pitch_at_impact_deg": -96.3,
+    "body_pitch_at_impact_deg": -96.2,
     "aoa_impact_deg": 44.3,
     "aoa_peak_after_0p15s_deg": 44.3,
     "aoa_max_deg": 44.3,
@@ -1376,7 +1377,7 @@
     "t_flight_s": 0.627,
     "v_impact": 4.67,
     "path_deg_down": 51.1,
-    "body_pitch_at_impact_deg": -67.6,
+    "body_pitch_at_impact_deg": -67.5,
     "aoa_impact_deg": 16.3,
     "aoa_peak_after_0p15s_deg": 16.8,
     "aoa_max_deg": 16.8,
@@ -1586,8 +1587,8 @@
     ],
     "rail34_aoa_peak_impact_range": {
      "5 deg + 1 rad/s nose up": [
-      40.1,
-      40.1,
+      40.0,
+      40.0,
       2.02
      ],
      "5 deg + 1 rad/s nose down": [
@@ -1705,7 +1706,7 @@
     "t_flight_s": 0.45,
     "v_impact": 4.9,
     "path_deg_down": 33.4,
-    "body_pitch_at_impact_deg": -30.7,
+    "body_pitch_at_impact_deg": -30.6,
     "aoa_impact_deg": -3.0,
     "aoa_peak_after_0p15s_deg": 9.6,
     "aoa_max_deg": 9.6,
@@ -1793,7 +1794,7 @@
    "rail 10 deg, 11.9 deg + 1 rad/s nose up": {
     "range_m": 2.41,
     "t_flight_s": 0.45,
-    "v_impact": 4.89,
+    "v_impact": 4.9,
     "path_deg_down": 33.4,
     "body_pitch_at_impact_deg": -23.3,
     "aoa_impact_deg": -10.3,
@@ -1854,7 +1855,7 @@
     "range_m": 2.85,
     "t_flight_s": 0.622,
     "v_impact": 4.22,
-    "path_deg_down": 45.9,
+    "path_deg_down": 45.8,
     "body_pitch_at_impact_deg": -49.1,
     "aoa_impact_deg": 3.0,
     "aoa_peak_after_0p15s_deg": 5.5,
@@ -1869,7 +1870,7 @@
     "range_m": 2.85,
     "t_flight_s": 0.622,
     "v_impact": 4.22,
-    "path_deg_down": 45.9,
+    "path_deg_down": 45.8,
     "body_pitch_at_impact_deg": -55.5,
     "aoa_impact_deg": 9.4,
     "aoa_peak_after_0p15s_deg": 9.4,
@@ -1900,7 +1901,7 @@
     "t_flight_s": 0.622,
     "v_impact": 4.22,
     "path_deg_down": 45.9,
-    "body_pitch_at_impact_deg": -62.7,
+    "body_pitch_at_impact_deg": -62.6,
     "aoa_impact_deg": 16.5,
     "aoa_peak_after_0p15s_deg": 17.8,
     "aoa_max_deg": 17.8,
@@ -1929,7 +1930,7 @@
     "range_m": 2.85,
     "t_flight_s": 0.622,
     "v_impact": 4.22,
-    "path_deg_down": 45.9,
+    "path_deg_down": 45.8,
     "body_pitch_at_impact_deg": -57.7,
     "aoa_impact_deg": 11.6,
     "aoa_peak_after_0p15s_deg": 12.1,
@@ -2061,7 +2062,7 @@
     "yaw_nose_first": true
    },
    "rail 34 deg, tip-off 11.9 deg nose up": {
-    "range_m": 2.85,
+    "range_m": 2.86,
     "t_flight_s": 0.861,
     "v_impact": 3.68,
     "path_deg_down": 66.7,
@@ -2095,7 +2096,7 @@
     "t_flight_s": 0.861,
     "v_impact": 3.68,
     "path_deg_down": 66.7,
-    "body_pitch_at_impact_deg": -62.2,
+    "body_pitch_at_impact_deg": -62.1,
     "aoa_impact_deg": -4.7,
     "aoa_peak_after_0p15s_deg": 13.4,
     "aoa_max_deg": 13.4,
@@ -2109,7 +2110,7 @@
     "range_m": 2.86,
     "t_flight_s": 0.861,
     "v_impact": 3.68,
-    "path_deg_down": 66.7,
+    "path_deg_down": 66.6,
     "body_pitch_at_impact_deg": -71.0,
     "aoa_impact_deg": 4.2,
     "aoa_peak_after_0p15s_deg": 6.9,
@@ -2196,7 +2197,7 @@
     "yaw_nose_first": true
    },
    "rail 47 deg, tip-off 0.4 rad/s nose up": {
-    "range_m": 2.3,
+    "range_m": 2.31,
     "t_flight_s": 1.069,
     "v_impact": 3.6,
     "path_deg_down": 81.3,
@@ -2274,7 +2275,7 @@
     "range_m": 2.31,
     "t_flight_s": 1.069,
     "v_impact": 3.6,
-    "path_deg_down": 81.3,
+    "path_deg_down": 81.2,
     "body_pitch_at_impact_deg": -85.3,
     "aoa_impact_deg": 4.0,
     "aoa_peak_after_0p15s_deg": 8.6,
@@ -2288,9 +2289,9 @@
    "rail 47 deg, 11.9 deg + 1 rad/s nose up": {
     "range_m": 2.3,
     "t_flight_s": 1.069,
-    "v_impact": 3.59,
-    "path_deg_down": 81.4,
-    "body_pitch_at_impact_deg": -89.6,
+    "v_impact": 3.6,
+    "path_deg_down": 81.3,
+    "body_pitch_at_impact_deg": -89.5,
     "aoa_impact_deg": 8.2,
     "aoa_peak_after_0p15s_deg": 22.3,
     "aoa_max_deg": 22.3,
@@ -2365,7 +2366,7 @@
      "tip-off 11.9 deg nose up": [
       18.5,
       -0.3,
-      2.85
+      2.86
      ],
      "tip-off 11.9 deg nose down": [
       13.4,
@@ -2477,7 +2478,7 @@
     "t_flight_s": 0.44,
     "v_impact": 6.89,
     "path_deg_down": 25.9,
-    "body_pitch_at_impact_deg": -26.5,
+    "body_pitch_at_impact_deg": -26.4,
     "aoa_impact_deg": 0.4,
     "aoa_peak_after_0p15s_deg": 7.7,
     "aoa_max_deg": 7.7,
@@ -2732,7 +2733,7 @@
     "t_flight_s": 0.616,
     "v_impact": 6.75,
     "path_deg_down": 32.3,
-    "body_pitch_at_impact_deg": -32.1,
+    "body_pitch_at_impact_deg": -32.0,
     "aoa_impact_deg": -0.5,
     "aoa_peak_after_0p15s_deg": 5.8,
     "aoa_max_deg": 11.9,
@@ -2790,7 +2791,7 @@
    "rail 34 deg, tip-off 0.4 rad/s nose up": {
     "range_m": 4.52,
     "t_flight_s": 0.876,
-    "v_impact": 6.59,
+    "v_impact": 6.6,
     "path_deg_down": 45.0,
     "body_pitch_at_impact_deg": -70.1,
     "aoa_impact_deg": 25.0,
@@ -2808,9 +2809,9 @@
     "v_impact": 6.59,
     "path_deg_down": 44.5,
     "body_pitch_at_impact_deg": -63.4,
-    "aoa_impact_deg": 18.8,
-    "aoa_peak_after_0p15s_deg": 18.8,
-    "aoa_max_deg": 18.8,
+    "aoa_impact_deg": 18.7,
+    "aoa_peak_after_0p15s_deg": 18.7,
+    "aoa_max_deg": 18.7,
     "nose_first": true,
     "yaw_sideslip_impact_deg": -3.6,
     "yaw_sideslip_peak_after_0p15s_deg": 4.1,
@@ -2893,7 +2894,7 @@
     "yaw_nose_first": true
    },
    "rail 34 deg, 11.9 deg + 1 rad/s nose down": {
-    "range_m": 4.51,
+    "range_m": 4.52,
     "t_flight_s": 0.871,
     "v_impact": 6.61,
     "path_deg_down": 44.4,
@@ -3047,7 +3048,7 @@
     "t_flight_s": 1.084,
     "v_impact": 6.56,
     "path_deg_down": 57.3,
-    "body_pitch_at_impact_deg": -60.7,
+    "body_pitch_at_impact_deg": -60.6,
     "aoa_impact_deg": 3.3,
     "aoa_peak_after_0p15s_deg": 25.5,
     "aoa_max_deg": 25.5,
@@ -3115,8 +3116,8 @@
       4.52
      ],
      "tip-off 0.4 rad/s nose down": [
-      18.8,
-      18.8,
+      18.7,
+      18.7,
       4.5
      ],
      "tip-off 11.9 deg nose up": [
@@ -3147,7 +3148,7 @@
      "11.9 deg + 1 rad/s nose down": [
       17.4,
       17.4,
-      4.51
+      4.52
      ],
      "5 deg + 2 rad/s nose down": [
       9.4,
@@ -3290,7 +3291,7 @@
     "yaw_nose_first": true
    },
    "rail 10 deg, tip-off 1.38 rad/s nose down": {
-    "range_m": 3.12,
+    "range_m": 3.13,
     "t_flight_s": 0.476,
     "v_impact": 5.89,
     "path_deg_down": 28.5,
@@ -3413,7 +3414,7 @@
     "range_m": 3.85,
     "t_flight_s": 0.689,
     "v_impact": 4.96,
-    "path_deg_down": 42.0,
+    "path_deg_down": 41.9,
     "body_pitch_at_impact_deg": -46.8,
     "aoa_impact_deg": 4.7,
     "aoa_peak_after_0p15s_deg": 17.2,
@@ -3530,10 +3531,10 @@
     "yaw_nose_first": true
    },
    "rail 34 deg, 5 deg + 1 rad/s nose down": {
-    "range_m": 3.97,
+    "range_m": 3.98,
     "t_flight_s": 0.98,
     "v_impact": 4.24,
-    "path_deg_down": 64.4,
+    "path_deg_down": 64.3,
     "body_pitch_at_impact_deg": -66.2,
     "aoa_impact_deg": 1.7,
     "aoa_peak_after_0p15s_deg": 6.0,
@@ -3547,7 +3548,7 @@
    "rail 34 deg, tip-off 0.4 rad/s nose up": {
     "range_m": 3.97,
     "t_flight_s": 0.98,
-    "v_impact": 4.23,
+    "v_impact": 4.24,
     "path_deg_down": 64.4,
     "body_pitch_at_impact_deg": -71.9,
     "aoa_impact_deg": 7.4,
@@ -3595,7 +3596,7 @@
     "v_impact": 4.22,
     "path_deg_down": 64.1,
     "body_pitch_at_impact_deg": -61.0,
-    "aoa_impact_deg": -3.2,
+    "aoa_impact_deg": -3.3,
     "aoa_peak_after_0p15s_deg": 12.7,
     "aoa_max_deg": 12.7,
     "nose_first": true,
@@ -3626,8 +3627,8 @@
     "path_deg_down": 64.4,
     "body_pitch_at_impact_deg": -69.8,
     "aoa_impact_deg": 5.3,
-    "aoa_peak_after_0p15s_deg": 6.4,
-    "aoa_max_deg": 6.4,
+    "aoa_peak_after_0p15s_deg": 6.3,
+    "aoa_max_deg": 6.3,
     "nose_first": true,
     "yaw_sideslip_impact_deg": -0.4,
     "yaw_sideslip_peak_after_0p15s_deg": 4.8,
@@ -3638,7 +3639,7 @@
     "range_m": 3.96,
     "t_flight_s": 0.98,
     "v_impact": 4.23,
-    "path_deg_down": 64.5,
+    "path_deg_down": 64.4,
     "body_pitch_at_impact_deg": -82.2,
     "aoa_impact_deg": 17.6,
     "aoa_peak_after_0p15s_deg": 18.3,
@@ -3650,9 +3651,9 @@
     "yaw_nose_first": true
    },
    "rail 34 deg, 11.9 deg + 1 rad/s nose down": {
-    "range_m": 3.96,
+    "range_m": 3.97,
     "t_flight_s": 0.975,
-    "v_impact": 4.22,
+    "v_impact": 4.23,
     "path_deg_down": 64.1,
     "body_pitch_at_impact_deg": -60.1,
     "aoa_impact_deg": -4.1,
@@ -3682,10 +3683,10 @@
    "rail 47 deg, 5 deg + 1 rad/s nose up": {
     "range_m": 3.24,
     "t_flight_s": 1.23,
-    "v_impact": 4.11,
+    "v_impact": 4.12,
     "path_deg_down": 80.4,
     "body_pitch_at_impact_deg": -77.3,
-    "aoa_impact_deg": -3.1,
+    "aoa_impact_deg": -3.2,
     "aoa_peak_after_0p15s_deg": 13.0,
     "aoa_max_deg": 13.0,
     "nose_first": true,
@@ -3742,7 +3743,7 @@
    "rail 47 deg, tip-off 11.9 deg nose up": {
     "range_m": 3.23,
     "t_flight_s": 1.23,
-    "v_impact": 4.11,
+    "v_impact": 4.12,
     "path_deg_down": 80.4,
     "body_pitch_at_impact_deg": -79.0,
     "aoa_impact_deg": -1.5,
@@ -3759,7 +3760,7 @@
     "t_flight_s": 1.225,
     "v_impact": 4.1,
     "path_deg_down": 80.3,
-    "body_pitch_at_impact_deg": -83.7,
+    "body_pitch_at_impact_deg": -83.6,
     "aoa_impact_deg": 3.3,
     "aoa_peak_after_0p15s_deg": 14.8,
     "aoa_max_deg": 14.8,
@@ -3772,7 +3773,7 @@
    "rail 47 deg, tip-off 1.38 rad/s nose up": {
     "range_m": 3.24,
     "t_flight_s": 1.23,
-    "v_impact": 4.11,
+    "v_impact": 4.12,
     "path_deg_down": 80.4,
     "body_pitch_at_impact_deg": -76.9,
     "aoa_impact_deg": -3.6,
@@ -3864,7 +3865,7 @@
      "5 deg + 1 rad/s nose down": [
       6.0,
       1.7,
-      3.97
+      3.98
      ],
      "tip-off 0.4 rad/s nose up": [
       8.9,
@@ -3883,7 +3884,7 @@
      ],
      "tip-off 11.9 deg nose down": [
       12.7,
-      -3.2,
+      -3.3,
       3.96
      ],
      "tip-off 1.38 rad/s nose up": [
@@ -3892,7 +3893,7 @@
       3.97
      ],
      "tip-off 1.38 rad/s nose down": [
-      6.4,
+      6.3,
       5.3,
       3.97
      ],
@@ -3904,7 +3905,7 @@
      "11.9 deg + 1 rad/s nose down": [
       12.2,
       -4.1,
-      3.96
+      3.97
      ],
      "5 deg + 2 rad/s nose down": [
       7.7,
@@ -3962,8 +3963,8 @@
     "v_impact": 8.04,
     "path_deg_down": 22.9,
     "body_pitch_at_impact_deg": -26.7,
-    "aoa_impact_deg": 3.7,
-    "aoa_peak_after_0p15s_deg": 3.7,
+    "aoa_impact_deg": 3.6,
+    "aoa_peak_after_0p15s_deg": 3.6,
     "aoa_max_deg": 5.0,
     "nose_first": true,
     "yaw_sideslip_impact_deg": 5.9,
@@ -4021,7 +4022,7 @@
     "t_flight_s": 0.471,
     "v_impact": 8.03,
     "path_deg_down": 22.6,
-    "body_pitch_at_impact_deg": -14.3,
+    "body_pitch_at_impact_deg": -14.2,
     "aoa_impact_deg": -8.5,
     "aoa_peak_after_0p15s_deg": 9.5,
     "aoa_max_deg": 11.9,
@@ -4052,9 +4053,9 @@
     "v_impact": 8.04,
     "path_deg_down": 22.9,
     "body_pitch_at_impact_deg": -32.6,
-    "aoa_impact_deg": 9.6,
-    "aoa_peak_after_0p15s_deg": 9.6,
-    "aoa_max_deg": 9.6,
+    "aoa_impact_deg": 9.5,
+    "aoa_peak_after_0p15s_deg": 9.5,
+    "aoa_max_deg": 9.5,
     "nose_first": true,
     "yaw_sideslip_impact_deg": 11.6,
     "yaw_sideslip_peak_after_0p15s_deg": 15.7,
@@ -4317,12 +4318,12 @@
     "yaw_nose_first": true
    },
    "rail 34 deg, tip-off 0.4 rad/s nose down": {
-    "range_m": 6.16,
+    "range_m": 6.17,
     "t_flight_s": 1.001,
     "v_impact": 7.6,
     "path_deg_down": 42.9,
     "body_pitch_at_impact_deg": -57.4,
-    "aoa_impact_deg": 14.4,
+    "aoa_impact_deg": 14.3,
     "aoa_peak_after_0p15s_deg": 14.7,
     "aoa_max_deg": 14.7,
     "nose_first": true,
@@ -4371,7 +4372,7 @@
     "aoa_peak_after_0p15s_deg": 30.2,
     "aoa_max_deg": 30.2,
     "nose_first": true,
-    "yaw_sideslip_impact_deg": 12.5,
+    "yaw_sideslip_impact_deg": 12.4,
     "yaw_sideslip_peak_after_0p15s_deg": 15.7,
     "yaw_sideslip_max_deg": 15.7,
     "yaw_nose_first": true
@@ -4454,7 +4455,7 @@
    "rail 47 deg, 5 deg + 1 rad/s nose down": {
     "range_m": 6.14,
     "t_flight_s": 1.251,
-    "v_impact": 7.54,
+    "v_impact": 7.55,
     "path_deg_down": 55.6,
     "body_pitch_at_impact_deg": -73.7,
     "aoa_impact_deg": 18.0,
@@ -4486,7 +4487,7 @@
     "t_flight_s": 1.256,
     "v_impact": 7.57,
     "path_deg_down": 55.7,
-    "body_pitch_at_impact_deg": -66.7,
+    "body_pitch_at_impact_deg": -66.6,
     "aoa_impact_deg": 10.8,
     "aoa_peak_after_0p15s_deg": 13.4,
     "aoa_max_deg": 13.4,
@@ -4531,7 +4532,7 @@
     "t_flight_s": 1.261,
     "v_impact": 7.55,
     "path_deg_down": 56.2,
-    "body_pitch_at_impact_deg": -53.1,
+    "body_pitch_at_impact_deg": -53.0,
     "aoa_impact_deg": -3.3,
     "aoa_peak_after_0p15s_deg": 24.9,
     "aoa_max_deg": 24.9,
@@ -4561,7 +4562,7 @@
     "t_flight_s": 1.261,
     "v_impact": 7.55,
     "path_deg_down": 56.1,
-    "body_pitch_at_impact_deg": -50.5,
+    "body_pitch_at_impact_deg": -50.4,
     "aoa_impact_deg": -5.8,
     "aoa_peak_after_0p15s_deg": 22.7,
     "aoa_max_deg": 22.7,
@@ -4577,7 +4578,7 @@
     "v_impact": 7.54,
     "path_deg_down": 55.7,
     "body_pitch_at_impact_deg": -77.1,
-    "aoa_impact_deg": 21.4,
+    "aoa_impact_deg": 21.3,
     "aoa_peak_after_0p15s_deg": 23.8,
     "aoa_max_deg": 23.8,
     "nose_first": true,
@@ -4630,8 +4631,8 @@
      ],
      "tip-off 0.4 rad/s nose down": [
       14.7,
-      14.4,
-      6.16
+      14.3,
+      6.17
      ],
      "tip-off 11.9 deg nose up": [
       20.2,
@@ -4834,9 +4835,9 @@
     "yaw_nose_first": true
    },
    "rail 10 deg, 11.9 deg + 1 rad/s nose down": {
-    "range_m": 3.89,
+    "range_m": 3.9,
     "t_flight_s": 0.507,
-    "v_impact": 6.82,
+    "v_impact": 6.83,
     "path_deg_down": 25.7,
     "body_pitch_at_impact_deg": -27.2,
     "aoa_impact_deg": 1.4,
@@ -4854,7 +4855,7 @@
     "v_impact": 6.83,
     "path_deg_down": 25.6,
     "body_pitch_at_impact_deg": -31.8,
-    "aoa_impact_deg": 6.0,
+    "aoa_impact_deg": 5.9,
     "aoa_peak_after_0p15s_deg": 6.9,
     "aoa_max_deg": 7.1,
     "nose_first": true,
@@ -4897,7 +4898,7 @@
     "range_m": 4.93,
     "t_flight_s": 0.752,
     "v_impact": 5.68,
-    "path_deg_down": 38.9,
+    "path_deg_down": 38.8,
     "body_pitch_at_impact_deg": -42.0,
     "aoa_impact_deg": 2.9,
     "aoa_peak_after_0p15s_deg": 8.5,
@@ -4926,8 +4927,8 @@
    "rail 20 deg, tip-off 11.9 deg nose up": {
     "range_m": 4.92,
     "t_flight_s": 0.752,
-    "v_impact": 5.67,
-    "path_deg_down": 39.0,
+    "v_impact": 5.68,
+    "path_deg_down": 38.9,
     "body_pitch_at_impact_deg": -32.7,
     "aoa_impact_deg": -6.4,
     "aoa_peak_after_0p15s_deg": 17.3,
@@ -4941,7 +4942,7 @@
    "rail 20 deg, tip-off 11.9 deg nose down": {
     "range_m": 4.93,
     "t_flight_s": 0.752,
-    "v_impact": 5.68,
+    "v_impact": 5.69,
     "path_deg_down": 38.8,
     "body_pitch_at_impact_deg": -50.6,
     "aoa_impact_deg": 11.6,
@@ -5032,7 +5033,7 @@
     "range_m": 5.18,
     "t_flight_s": 1.095,
     "v_impact": 4.76,
-    "path_deg_down": 62.9,
+    "path_deg_down": 62.8,
     "body_pitch_at_impact_deg": -67.8,
     "aoa_impact_deg": 4.8,
     "aoa_peak_after_0p15s_deg": 12.4,
@@ -5076,7 +5077,7 @@
    "rail 34 deg, tip-off 0.4 rad/s nose down": {
     "range_m": 5.19,
     "t_flight_s": 1.095,
-    "v_impact": 4.76,
+    "v_impact": 4.77,
     "path_deg_down": 62.8,
     "body_pitch_at_impact_deg": -66.2,
     "aoa_impact_deg": 3.3,
@@ -5089,7 +5090,7 @@
     "yaw_nose_first": true
    },
    "rail 34 deg, tip-off 11.9 deg nose up": {
-    "range_m": 5.17,
+    "range_m": 5.18,
     "t_flight_s": 1.095,
     "v_impact": 4.76,
     "path_deg_down": 62.9,
@@ -5166,7 +5167,7 @@
    "rail 34 deg, 11.9 deg + 1 rad/s nose down": {
     "range_m": 5.18,
     "t_flight_s": 1.09,
-    "v_impact": 4.75,
+    "v_impact": 4.76,
     "path_deg_down": 62.5,
     "body_pitch_at_impact_deg": -69.1,
     "aoa_impact_deg": 6.5,
@@ -5209,7 +5210,7 @@
     "yaw_nose_first": true
    },
    "rail 47 deg, 5 deg + 1 rad/s nose down": {
-    "range_m": 4.26,
+    "range_m": 4.27,
     "t_flight_s": 1.381,
     "v_impact": 4.6,
     "path_deg_down": 79.7,
@@ -5227,7 +5228,7 @@
     "range_m": 4.26,
     "t_flight_s": 1.381,
     "v_impact": 4.6,
-    "path_deg_down": 79.8,
+    "path_deg_down": 79.7,
     "body_pitch_at_impact_deg": -86.6,
     "aoa_impact_deg": 6.8,
     "aoa_peak_after_0p15s_deg": 7.6,
@@ -5260,8 +5261,8 @@
     "path_deg_down": 79.8,
     "body_pitch_at_impact_deg": -93.9,
     "aoa_impact_deg": 14.0,
-    "aoa_peak_after_0p15s_deg": 16.8,
-    "aoa_max_deg": 16.8,
+    "aoa_peak_after_0p15s_deg": 16.7,
+    "aoa_max_deg": 16.7,
     "nose_first": true,
     "yaw_sideslip_impact_deg": 9.5,
     "yaw_sideslip_peak_after_0p15s_deg": 11.3,
@@ -5286,7 +5287,7 @@
    "rail 47 deg, tip-off 1.38 rad/s nose up": {
     "range_m": 4.26,
     "t_flight_s": 1.381,
-    "v_impact": 4.59,
+    "v_impact": 4.6,
     "path_deg_down": 79.8,
     "body_pitch_at_impact_deg": -88.5,
     "aoa_impact_deg": 8.7,
@@ -5299,7 +5300,7 @@
     "yaw_nose_first": true
    },
    "rail 47 deg, tip-off 1.38 rad/s nose down": {
-    "range_m": 4.26,
+    "range_m": 4.27,
     "t_flight_s": 1.381,
     "v_impact": 4.6,
     "path_deg_down": 79.7,
@@ -5348,7 +5349,7 @@
     "t_flight_s": 1.381,
     "v_impact": 4.6,
     "path_deg_down": 79.7,
-    "body_pitch_at_impact_deg": -78.8,
+    "body_pitch_at_impact_deg": -78.7,
     "aoa_impact_deg": -1.0,
     "aoa_peak_after_0p15s_deg": 9.7,
     "aoa_max_deg": 9.7,
@@ -5393,7 +5394,7 @@
      "tip-off 11.9 deg nose up": [
       16.9,
       -0.4,
-      5.17
+      5.18
      ],
      "tip-off 11.9 deg nose down": [
       11.8,
@@ -5471,7 +5472,7 @@
     "yaw_nose_first": true
    },
    "rail 10 deg, 5 deg + 1 rad/s nose down": {
-    "range_m": 4.42,
+    "range_m": 4.43,
     "t_flight_s": 0.497,
     "v_impact": 9.12,
     "path_deg_down": 20.5,
@@ -5551,11 +5552,11 @@
     "v_impact": 9.05,
     "path_deg_down": 20.3,
     "body_pitch_at_impact_deg": -6.3,
-    "aoa_impact_deg": -14.2,
+    "aoa_impact_deg": -14.1,
     "aoa_peak_after_0p15s_deg": 25.8,
     "aoa_max_deg": 25.8,
     "nose_first": true,
-    "yaw_sideslip_impact_deg": -15.3,
+    "yaw_sideslip_impact_deg": -15.2,
     "yaw_sideslip_peak_after_0p15s_deg": 18.5,
     "yaw_sideslip_max_deg": 18.5,
     "yaw_nose_first": true
@@ -5596,7 +5597,7 @@
     "v_impact": 9.13,
     "path_deg_down": 20.7,
     "body_pitch_at_impact_deg": -25.8,
-    "aoa_impact_deg": 5.0,
+    "aoa_impact_deg": 4.9,
     "aoa_peak_after_0p15s_deg": 10.5,
     "aoa_max_deg": 11.9,
     "nose_first": true,
@@ -5610,7 +5611,7 @@
     "t_flight_s": 0.492,
     "v_impact": 9.11,
     "path_deg_down": 20.8,
-    "body_pitch_at_impact_deg": -38.4,
+    "body_pitch_at_impact_deg": -38.3,
     "aoa_impact_deg": 17.4,
     "aoa_peak_after_0p15s_deg": 18.4,
     "aoa_max_deg": 18.4,
@@ -5720,7 +5721,7 @@
     "aoa_peak_after_0p15s_deg": 25.4,
     "aoa_max_deg": 25.4,
     "nose_first": true,
-    "yaw_sideslip_impact_deg": 2.1,
+    "yaw_sideslip_impact_deg": 2.2,
     "yaw_sideslip_peak_after_0p15s_deg": 18.5,
     "yaw_sideslip_max_deg": 18.5,
     "yaw_nose_first": true
@@ -5735,7 +5736,7 @@
     "aoa_peak_after_0p15s_deg": 11.1,
     "aoa_max_deg": 11.1,
     "nose_first": true,
-    "yaw_sideslip_impact_deg": -0.2,
+    "yaw_sideslip_impact_deg": -0.3,
     "yaw_sideslip_peak_after_0p15s_deg": 18.5,
     "yaw_sideslip_max_deg": 18.5,
     "yaw_nose_first": true
@@ -5942,8 +5943,8 @@
     "path_deg_down": 41.3,
     "body_pitch_at_impact_deg": -45.6,
     "aoa_impact_deg": 4.1,
-    "aoa_peak_after_0p15s_deg": 16.6,
-    "aoa_max_deg": 16.6,
+    "aoa_peak_after_0p15s_deg": 16.5,
+    "aoa_max_deg": 16.5,
     "nose_first": true,
     "yaw_sideslip_impact_deg": -19.1,
     "yaw_sideslip_peak_after_0p15s_deg": 27.0,
@@ -5955,7 +5956,7 @@
     "t_flight_s": 1.428,
     "v_impact": 8.48,
     "path_deg_down": 55.4,
-    "body_pitch_at_impact_deg": -50.7,
+    "body_pitch_at_impact_deg": -50.6,
     "aoa_impact_deg": -4.9,
     "aoa_peak_after_0p15s_deg": 20.0,
     "aoa_max_deg": 20.0,
@@ -6000,7 +6001,7 @@
     "t_flight_s": 1.422,
     "v_impact": 8.51,
     "path_deg_down": 55.1,
-    "body_pitch_at_impact_deg": -65.2,
+    "body_pitch_at_impact_deg": -65.1,
     "aoa_impact_deg": 9.9,
     "aoa_peak_after_0p15s_deg": 10.4,
     "aoa_max_deg": 10.4,
@@ -6013,7 +6014,7 @@
    "rail 47 deg, tip-off 11.9 deg nose up": {
     "range_m": 7.96,
     "t_flight_s": 1.428,
-    "v_impact": 8.5,
+    "v_impact": 8.51,
     "path_deg_down": 55.3,
     "body_pitch_at_impact_deg": -59.0,
     "aoa_impact_deg": 3.6,
@@ -6030,7 +6031,7 @@
     "t_flight_s": 1.422,
     "v_impact": 8.51,
     "path_deg_down": 55.3,
-    "body_pitch_at_impact_deg": -64.0,
+    "body_pitch_at_impact_deg": -63.9,
     "aoa_impact_deg": 8.5,
     "aoa_peak_after_0p15s_deg": 18.3,
     "aoa_max_deg": 18.3,
@@ -6060,12 +6061,12 @@
     "t_flight_s": 1.417,
     "v_impact": 8.5,
     "path_deg_down": 55.0,
-    "body_pitch_at_impact_deg": -74.8,
+    "body_pitch_at_impact_deg": -74.7,
     "aoa_impact_deg": 19.6,
     "aoa_peak_after_0p15s_deg": 19.6,
     "aoa_max_deg": 19.6,
     "nose_first": true,
-    "yaw_sideslip_impact_deg": 0.6,
+    "yaw_sideslip_impact_deg": 0.7,
     "yaw_sideslip_peak_after_0p15s_deg": 18.5,
     "yaw_sideslip_max_deg": 18.5,
     "yaw_nose_first": true
@@ -6178,7 +6179,7 @@
       7.97
      ],
      "5 deg + 2 rad/s nose down": [
-      16.6,
+      16.5,
       4.1,
       7.93
      ]
@@ -6193,7 +6194,7 @@
      "planform_centroid_x_mm": 84.8,
      "static_margin_10deg_cal": -0.76,
      "aero_dMdalpha_at_7ms_Nm_per_rad": 0.0081,
-     "tow_dMdalpha_Nm_per_rad": -0.11577,
+     "tow_dMdalpha_Nm_per_rad": -0.11578,
      "tow_arm_mm": 77.2,
      "neutral_speed_m_s": 26.46
     },
@@ -6206,7 +6207,7 @@
      "planform_centroid_x_mm": 83.3,
      "static_margin_10deg_cal": -0.78,
      "aero_dMdalpha_at_7ms_Nm_per_rad": 0.0081,
-     "tow_dMdalpha_Nm_per_rad": -0.11577,
+     "tow_dMdalpha_Nm_per_rad": -0.11578,
      "tow_arm_mm": 77.2,
      "neutral_speed_m_s": 26.46
     },
@@ -6262,7 +6263,7 @@
     "t_flight_s": 0.476,
     "v_impact": 5.85,
     "path_deg_down": 28.6,
-    "body_pitch_at_impact_deg": -29.0,
+    "body_pitch_at_impact_deg": -28.9,
     "aoa_impact_deg": 0.1,
     "aoa_peak_after_0p15s_deg": 6.8,
     "aoa_max_deg": 6.8,
@@ -6275,7 +6276,7 @@
    "rail 10 deg, tip-off 11.9 deg nose up": {
     "range_m": 3.11,
     "t_flight_s": 0.476,
-    "v_impact": 5.84,
+    "v_impact": 5.85,
     "path_deg_down": 28.6,
     "body_pitch_at_impact_deg": -24.6,
     "aoa_impact_deg": -4.2,
@@ -6350,7 +6351,7 @@
    "rail 10 deg, 11.9 deg + 1 rad/s nose down": {
     "range_m": 3.12,
     "t_flight_s": 0.476,
-    "v_impact": 5.85,
+    "v_impact": 5.86,
     "path_deg_down": 28.7,
     "body_pitch_at_impact_deg": -33.8,
     "aoa_impact_deg": 4.9,
@@ -6366,7 +6367,7 @@
     "range_m": 3.12,
     "t_flight_s": 0.476,
     "v_impact": 5.86,
-    "path_deg_down": 28.7,
+    "path_deg_down": 28.6,
     "body_pitch_at_impact_deg": -35.3,
     "aoa_impact_deg": 6.4,
     "aoa_peak_after_0p15s_deg": 6.6,
@@ -6458,7 +6459,7 @@
     "v_impact": 4.93,
     "path_deg_down": 41.6,
     "body_pitch_at_impact_deg": -48.9,
-    "aoa_impact_deg": 7.1,
+    "aoa_impact_deg": 7.0,
     "aoa_peak_after_0p15s_deg": 12.0,
     "aoa_max_deg": 12.0,
     "nose_first": true,
@@ -6470,7 +6471,7 @@
    "rail 20 deg, tip-off 1.38 rad/s nose up": {
     "range_m": 3.84,
     "t_flight_s": 0.689,
-    "v_impact": 4.92,
+    "v_impact": 4.93,
     "path_deg_down": 42.1,
     "body_pitch_at_impact_deg": -53.7,
     "aoa_impact_deg": 11.4,
@@ -6532,7 +6533,7 @@
     "t_flight_s": 0.684,
     "v_impact": 4.93,
     "path_deg_down": 41.6,
-    "body_pitch_at_impact_deg": -42.6,
+    "body_pitch_at_impact_deg": -42.5,
     "aoa_impact_deg": 0.7,
     "aoa_peak_after_0p15s_deg": 6.7,
     "aoa_max_deg": 6.7,
@@ -6577,7 +6578,7 @@
     "t_flight_s": 0.98,
     "v_impact": 4.19,
     "path_deg_down": 64.7,
-    "body_pitch_at_impact_deg": -71.7,
+    "body_pitch_at_impact_deg": -71.6,
     "aoa_impact_deg": 6.8,
     "aoa_peak_after_0p15s_deg": 9.0,
     "aoa_max_deg": 9.0,
@@ -6588,7 +6589,7 @@
     "yaw_nose_first": true
    },
    "rail 34 deg, tip-off 0.4 rad/s nose down": {
-    "range_m": 3.94,
+    "range_m": 3.95,
     "t_flight_s": 0.98,
     "v_impact": 4.19,
     "path_deg_down": 64.7,
@@ -6618,7 +6619,7 @@
     "yaw_nose_first": true
    },
    "rail 34 deg, tip-off 11.9 deg nose down": {
-    "range_m": 3.94,
+    "range_m": 3.95,
     "t_flight_s": 0.98,
     "v_impact": 4.19,
     "path_deg_down": 64.7,
@@ -6636,9 +6637,9 @@
     "range_m": 3.94,
     "t_flight_s": 0.98,
     "v_impact": 4.19,
-    "path_deg_down": 64.8,
+    "path_deg_down": 64.7,
     "body_pitch_at_impact_deg": -72.2,
-    "aoa_impact_deg": 7.3,
+    "aoa_impact_deg": 7.2,
     "aoa_peak_after_0p15s_deg": 12.0,
     "aoa_max_deg": 12.0,
     "nose_first": true,
@@ -6653,7 +6654,7 @@
     "v_impact": 4.19,
     "path_deg_down": 64.7,
     "body_pitch_at_impact_deg": -70.5,
-    "aoa_impact_deg": 5.7,
+    "aoa_impact_deg": 5.6,
     "aoa_peak_after_0p15s_deg": 6.3,
     "aoa_max_deg": 6.3,
     "nose_first": true,
@@ -6663,7 +6664,7 @@
     "yaw_nose_first": true
    },
    "rail 34 deg, 11.9 deg + 1 rad/s nose up": {
-    "range_m": 3.93,
+    "range_m": 3.94,
     "t_flight_s": 0.98,
     "v_impact": 4.18,
     "path_deg_down": 64.8,
@@ -6678,16 +6679,16 @@
     "yaw_nose_first": true
    },
    "rail 34 deg, 11.9 deg + 1 rad/s nose down": {
-    "range_m": 3.95,
-    "t_flight_s": 0.98,
-    "v_impact": 4.19,
-    "path_deg_down": 64.7,
-    "body_pitch_at_impact_deg": -60.6,
-    "aoa_impact_deg": -4.3,
+    "range_m": 3.94,
+    "t_flight_s": 0.975,
+    "v_impact": 4.18,
+    "path_deg_down": 64.4,
+    "body_pitch_at_impact_deg": -60.2,
+    "aoa_impact_deg": -4.4,
     "aoa_peak_after_0p15s_deg": 12.2,
     "aoa_max_deg": 12.2,
     "nose_first": true,
-    "yaw_sideslip_impact_deg": -9.8,
+    "yaw_sideslip_impact_deg": -9.4,
     "yaw_sideslip_peak_after_0p15s_deg": 11.9,
     "yaw_sideslip_max_deg": 12.4,
     "yaw_nose_first": true
@@ -6710,7 +6711,7 @@
    "rail 47 deg, 5 deg + 1 rad/s nose up": {
     "range_m": 3.2,
     "t_flight_s": 1.23,
-    "v_impact": 4.06,
+    "v_impact": 4.07,
     "path_deg_down": 80.7,
     "body_pitch_at_impact_deg": -76.6,
     "aoa_impact_deg": -4.2,
@@ -6770,7 +6771,7 @@
    "rail 47 deg, tip-off 11.9 deg nose up": {
     "range_m": 3.2,
     "t_flight_s": 1.23,
-    "v_impact": 4.06,
+    "v_impact": 4.07,
     "path_deg_down": 80.7,
     "body_pitch_at_impact_deg": -76.9,
     "aoa_impact_deg": -3.9,
@@ -6800,7 +6801,7 @@
    "rail 47 deg, tip-off 1.38 rad/s nose up": {
     "range_m": 3.2,
     "t_flight_s": 1.23,
-    "v_impact": 4.06,
+    "v_impact": 4.07,
     "path_deg_down": 80.7,
     "body_pitch_at_impact_deg": -77.2,
     "aoa_impact_deg": -3.6,
@@ -6902,7 +6903,7 @@
      "tip-off 0.4 rad/s nose down": [
       6.9,
       6.3,
-      3.94
+      3.95
      ],
      "tip-off 11.9 deg nose up": [
       17.1,
@@ -6912,27 +6913,27 @@
      "tip-off 11.9 deg nose down": [
       12.8,
       -3.7,
-      3.94
+      3.95
      ],
      "tip-off 1.38 rad/s nose up": [
       12.0,
-      7.3,
+      7.2,
       3.94
      ],
      "tip-off 1.38 rad/s nose down": [
       6.3,
-      5.7,
+      5.6,
       3.95
      ],
      "11.9 deg + 1 rad/s nose up": [
       18.3,
       16.9,
-      3.93
+      3.94
      ],
      "11.9 deg + 1 rad/s nose down": [
       12.2,
-      -4.3,
-      3.95
+      -4.4,
+      3.94
      ],
      "5 deg + 2 rad/s nose down": [
       7.7,
@@ -6989,7 +6990,7 @@
     "t_flight_s": 0.471,
     "v_impact": 8.03,
     "path_deg_down": 22.9,
-    "body_pitch_at_impact_deg": -26.8,
+    "body_pitch_at_impact_deg": -26.7,
     "aoa_impact_deg": 3.7,
     "aoa_peak_after_0p15s_deg": 3.7,
     "aoa_max_deg": 5.0,
@@ -7245,9 +7246,9 @@
     "v_impact": 7.82,
     "path_deg_down": 30.0,
     "body_pitch_at_impact_deg": -39.0,
-    "aoa_impact_deg": 8.9,
-    "aoa_peak_after_0p15s_deg": 8.9,
-    "aoa_max_deg": 8.9,
+    "aoa_impact_deg": 8.8,
+    "aoa_peak_after_0p15s_deg": 8.8,
+    "aoa_max_deg": 8.8,
     "nose_first": true,
     "yaw_sideslip_impact_deg": -1.8,
     "yaw_sideslip_peak_after_0p15s_deg": 16.2,
@@ -7274,7 +7275,7 @@
     "t_flight_s": 0.689,
     "v_impact": 7.83,
     "path_deg_down": 29.9,
-    "body_pitch_at_impact_deg": -30.1,
+    "body_pitch_at_impact_deg": -30.0,
     "aoa_impact_deg": 0.0,
     "aoa_peak_after_0p15s_deg": 8.5,
     "aoa_max_deg": 11.9,
@@ -7425,7 +7426,7 @@
     "v_impact": 7.54,
     "path_deg_down": 44.0,
     "body_pitch_at_impact_deg": -62.3,
-    "aoa_impact_deg": 18.2,
+    "aoa_impact_deg": 18.1,
     "aoa_peak_after_0p15s_deg": 29.3,
     "aoa_max_deg": 29.3,
     "nose_first": true,
@@ -7515,7 +7516,7 @@
     "v_impact": 7.56,
     "path_deg_down": 55.8,
     "body_pitch_at_impact_deg": -67.8,
-    "aoa_impact_deg": 11.9,
+    "aoa_impact_deg": 11.8,
     "aoa_peak_after_0p15s_deg": 14.2,
     "aoa_max_deg": 14.2,
     "nose_first": true,
@@ -7543,7 +7544,7 @@
     "range_m": 6.12,
     "t_flight_s": 1.251,
     "v_impact": 7.51,
-    "path_deg_down": 55.9,
+    "path_deg_down": 55.8,
     "body_pitch_at_impact_deg": -72.1,
     "aoa_impact_deg": 16.2,
     "aoa_peak_after_0p15s_deg": 23.6,
@@ -7609,7 +7610,7 @@
     "aoa_peak_after_0p15s_deg": 24.5,
     "aoa_max_deg": 24.5,
     "nose_first": true,
-    "yaw_sideslip_impact_deg": 7.4,
+    "yaw_sideslip_impact_deg": 7.5,
     "yaw_sideslip_peak_after_0p15s_deg": 17.0,
     "yaw_sideslip_max_deg": 17.0,
     "yaw_nose_first": true
@@ -7683,7 +7684,7 @@
      ],
      "11.9 deg + 1 rad/s nose up": [
       29.3,
-      18.2,
+      18.1,
       6.15
      ],
      "11.9 deg + 1 rad/s nose down": [
@@ -7707,7 +7708,7 @@
      "planform_centroid_x_mm": 84.8,
      "static_margin_10deg_cal": -0.73,
      "aero_dMdalpha_at_7ms_Nm_per_rad": 0.00781,
-     "tow_dMdalpha_Nm_per_rad": -0.11787,
+     "tow_dMdalpha_Nm_per_rad": -0.11788,
      "tow_arm_mm": 78.6,
      "neutral_speed_m_s": 27.2
     },
@@ -7720,7 +7721,7 @@
      "planform_centroid_x_mm": 83.3,
      "static_margin_10deg_cal": -0.75,
      "aero_dMdalpha_at_7ms_Nm_per_rad": 0.00781,
-     "tow_dMdalpha_Nm_per_rad": -0.11787,
+     "tow_dMdalpha_Nm_per_rad": -0.11788,
      "tow_arm_mm": 78.6,
      "neutral_speed_m_s": 27.2
     },
@@ -7909,7 +7910,7 @@
    "rail 20 deg, 5 deg + 1 rad/s nose down": {
     "range_m": 3.84,
     "t_flight_s": 0.684,
-    "v_impact": 4.96,
+    "v_impact": 4.97,
     "path_deg_down": 41.4,
     "body_pitch_at_impact_deg": -46.1,
     "aoa_impact_deg": 4.4,
@@ -7956,7 +7957,7 @@
     "t_flight_s": 0.689,
     "v_impact": 4.96,
     "path_deg_down": 42.0,
-    "body_pitch_at_impact_deg": -46.9,
+    "body_pitch_at_impact_deg": -46.8,
     "aoa_impact_deg": 4.7,
     "aoa_peak_after_0p15s_deg": 17.7,
     "aoa_max_deg": 17.7,
@@ -7971,7 +7972,7 @@
     "t_flight_s": 0.684,
     "v_impact": 4.96,
     "path_deg_down": 41.4,
-    "body_pitch_at_impact_deg": -50.1,
+    "body_pitch_at_impact_deg": -50.0,
     "aoa_impact_deg": 8.4,
     "aoa_peak_after_0p15s_deg": 12.1,
     "aoa_max_deg": 12.1,
@@ -7999,8 +8000,8 @@
    "rail 20 deg, tip-off 1.38 rad/s nose down": {
     "range_m": 3.84,
     "t_flight_s": 0.684,
-    "v_impact": 4.96,
-    "path_deg_down": 41.5,
+    "v_impact": 4.97,
+    "path_deg_down": 41.4,
     "body_pitch_at_impact_deg": -44.2,
     "aoa_impact_deg": 2.6,
     "aoa_peak_after_0p15s_deg": 6.6,
@@ -8057,10 +8058,10 @@
     "yaw_nose_first": true
    },
    "rail 34 deg, 5 deg + 1 rad/s nose up": {
-    "range_m": 3.96,
+    "range_m": 3.97,
     "t_flight_s": 0.98,
     "v_impact": 4.23,
-    "path_deg_down": 64.5,
+    "path_deg_down": 64.4,
     "body_pitch_at_impact_deg": -77.2,
     "aoa_impact_deg": 12.6,
     "aoa_peak_after_0p15s_deg": 13.6,
@@ -8106,7 +8107,7 @@
     "t_flight_s": 0.98,
     "v_impact": 4.23,
     "path_deg_down": 64.4,
-    "body_pitch_at_impact_deg": -71.6,
+    "body_pitch_at_impact_deg": -71.5,
     "aoa_impact_deg": 7.0,
     "aoa_peak_after_0p15s_deg": 7.2,
     "aoa_max_deg": 7.2,
@@ -8119,7 +8120,7 @@
    "rail 34 deg, tip-off 11.9 deg nose up": {
     "range_m": 3.96,
     "t_flight_s": 0.98,
-    "v_impact": 4.22,
+    "v_impact": 4.23,
     "path_deg_down": 64.5,
     "body_pitch_at_impact_deg": -81.7,
     "aoa_impact_deg": 17.0,
@@ -8181,7 +8182,7 @@
     "t_flight_s": 0.98,
     "v_impact": 4.22,
     "path_deg_down": 64.5,
-    "body_pitch_at_impact_deg": -82.8,
+    "body_pitch_at_impact_deg": -82.7,
     "aoa_impact_deg": 18.1,
     "aoa_peak_after_0p15s_deg": 18.7,
     "aoa_max_deg": 18.7,
@@ -8211,7 +8212,7 @@
     "t_flight_s": 0.975,
     "v_impact": 4.22,
     "path_deg_down": 64.1,
-    "body_pitch_at_impact_deg": -65.5,
+    "body_pitch_at_impact_deg": -65.4,
     "aoa_impact_deg": 1.2,
     "aoa_peak_after_0p15s_deg": 7.8,
     "aoa_max_deg": 7.8,
@@ -8237,7 +8238,7 @@
     "yaw_nose_first": true
    },
    "rail 47 deg, 5 deg + 1 rad/s nose down": {
-    "range_m": 3.23,
+    "range_m": 3.24,
     "t_flight_s": 1.225,
     "v_impact": 4.09,
     "path_deg_down": 80.3,
@@ -8252,7 +8253,7 @@
     "yaw_nose_first": true
    },
    "rail 47 deg, tip-off 0.4 rad/s nose up": {
-    "range_m": 3.23,
+    "range_m": 3.24,
     "t_flight_s": 1.23,
     "v_impact": 4.11,
     "path_deg_down": 80.4,
@@ -8285,8 +8286,8 @@
     "range_m": 3.23,
     "t_flight_s": 1.23,
     "v_impact": 4.11,
-    "path_deg_down": 80.5,
-    "body_pitch_at_impact_deg": -79.6,
+    "path_deg_down": 80.4,
+    "body_pitch_at_impact_deg": -79.5,
     "aoa_impact_deg": -1.0,
     "aoa_peak_after_0p15s_deg": 17.0,
     "aoa_max_deg": 17.0,
@@ -8301,7 +8302,7 @@
     "t_flight_s": 1.225,
     "v_impact": 4.09,
     "path_deg_down": 80.4,
-    "body_pitch_at_impact_deg": -83.7,
+    "body_pitch_at_impact_deg": -83.6,
     "aoa_impact_deg": 3.3,
     "aoa_peak_after_0p15s_deg": 14.8,
     "aoa_max_deg": 14.8,
@@ -8374,7 +8375,7 @@
    "rail 47 deg, 5 deg + 2 rad/s nose down": {
     "range_m": 3.24,
     "t_flight_s": 1.225,
-    "v_impact": 4.09,
+    "v_impact": 4.1,
     "path_deg_down": 80.3,
     "body_pitch_at_impact_deg": -88.3,
     "aoa_impact_deg": 7.9,
@@ -8401,7 +8402,7 @@
      "5 deg + 1 rad/s nose up": [
       13.6,
       12.6,
-      3.96
+      3.97
      ],
      "5 deg + 1 rad/s nose down": [
       6.0,
@@ -8466,7 +8467,7 @@
      "aero_dMdalpha_at_7ms_Nm_per_rad": 0.00781,
      "tow_dMdalpha_Nm_per_rad": -0.01965,
      "tow_arm_mm": 78.6,
-     "neutral_speed_m_s": 11.1
+     "neutral_speed_m_s": 11.11
     },
     "tow_arm_mm": 78.6
    },
@@ -8479,7 +8480,7 @@
      "aero_dMdalpha_at_7ms_Nm_per_rad": 0.00781,
      "tow_dMdalpha_Nm_per_rad": -0.01965,
      "tow_arm_mm": 78.6,
-     "neutral_speed_m_s": 11.1
+     "neutral_speed_m_s": 11.11
     },
     "tow_arm_mm": 78.6
    },
@@ -8790,7 +8791,7 @@
     "path_deg_down": 29.9,
     "body_pitch_at_impact_deg": -31.1,
     "aoa_impact_deg": 1.1,
-    "aoa_peak_after_0p15s_deg": 8.5,
+    "aoa_peak_after_0p15s_deg": 8.4,
     "aoa_max_deg": 11.9,
     "nose_first": true,
     "yaw_sideslip_impact_deg": -12.1,
@@ -8893,7 +8894,7 @@
     "t_flight_s": 1.001,
     "v_impact": 7.6,
     "path_deg_down": 42.9,
-    "body_pitch_at_impact_deg": -66.0,
+    "body_pitch_at_impact_deg": -65.9,
     "aoa_impact_deg": 22.9,
     "aoa_peak_after_0p15s_deg": 22.9,
     "aoa_max_deg": 22.9,
@@ -8953,7 +8954,7 @@
     "t_flight_s": 0.996,
     "v_impact": 7.61,
     "path_deg_down": 42.5,
-    "body_pitch_at_impact_deg": -59.0,
+    "body_pitch_at_impact_deg": -58.9,
     "aoa_impact_deg": 16.3,
     "aoa_peak_after_0p15s_deg": 16.3,
     "aoa_max_deg": 16.3,
@@ -9072,7 +9073,7 @@
     "range_m": 6.11,
     "t_flight_s": 1.261,
     "v_impact": 7.55,
-    "path_deg_down": 56.3,
+    "path_deg_down": 56.2,
     "body_pitch_at_impact_deg": -53.0,
     "aoa_impact_deg": -3.4,
     "aoa_peak_after_0p15s_deg": 24.9,

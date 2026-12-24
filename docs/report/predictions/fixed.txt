@@ -271,3 +271,9 @@ aa16b5a26f84 EYE-table
 49bc1354d8af EYE-carpet
 d0b2fc5e9ed4 EYE-dark
 220e39c69458 EYE-still
+3faec8520a3b AGAIN-flat-70-A
+36ef1a65256f AGAIN-flat-70-B
+929aa2f75c08 AGAIN-flat-70-start
+4bff113f7706 DIGIN-3D-A
+8ed913f46fa5 DIGIN-3D-E
+80516a453b98 SAND-turned-others

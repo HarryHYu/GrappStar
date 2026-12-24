@@ -7,7 +7,7 @@
 | Question | Open |
 |---|---|
 | How did it get to this shape, and what went wrong? | [HOW_IT_GOT_HERE.md](HOW_IT_GOT_HERE.md) |
-| What is it for? Where would it be a yes? | [WHAT_IS_IT_FOR.md](WHAT_IS_IT_FOR.md), [WHERE_IS_IT_A_YES.md](WHERE_IS_IT_A_YES.md) |
+| What is it for? How hard must one pull? | [WHAT_IS_IT_FOR.md](WHAT_IS_IT_FOR.md), [HOW_HARD_TO_PULL.pdf](HOW_HARD_TO_PULL.pdf) (one sheet; [sources](HOW_HARD_SOURCES.md)), [NEWTONS_PER_GRAM.md](NEWTONS_PER_GRAM.md) (which anchors hold most for their weight) |
 | What must the tests answer? | [what only tests can say](WHAT_THE_TESTS_MUST_ANSWER.md) |
 | What did we guess before the first test? | [predictions](predictions/README.md), and a guess about a calculation: [which sum wins](predictions/WHICH_SUM_WINS.md) |
 | What happens after the drill test? | [yes](after_the_drill_test/PLAN_YES.md), [half](after_the_drill_test/PLAN_HALF.md), [no](after_the_drill_test/PLAN_NO.md) |
@@ -15,5 +15,6 @@
 | Which small papers could come out of it? | [paper](paper/README.md): [plan](paper/PLAN.md), [question](paper/QUESTION.md), [rules fixed before](paper/PREREGISTRATION.md), [one morning](paper/ONE_MORNING.md), [for the teacher](paper/TEACHER.md), [garden pulls](paper/garden_pulls/README.md) |
 | How was it worked, with an AI tool? | [HOW_WE_WORKED.md](how_we_worked/HOW_WE_WORKED.md), [LOGBOOK.md](logbook/LOGBOOK.md) |
 | The year 2027 | [YEAR_2027.pdf](YEAR_2027.pdf), how it was made: [README](YEAR_2027_README.md) |
+| Two older pages, now short, that point to the sheet above | [PULL_TO_WEIGHT.md](PULL_TO_WEIGHT.md), [WHERE_IS_IT_A_YES.md](WHERE_IS_IT_A_YES.md) |
 | Which sentences did strangers stumble over? | [STRANGER_SENTENCES.md](STRANGER_SENTENCES.md) |
 | The film | [FILMING_PLAN_2.md](FILMING_PLAN_2.md), a first cut: [rough_cut](rough_cut) |

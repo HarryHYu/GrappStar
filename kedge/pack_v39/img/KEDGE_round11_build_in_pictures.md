@@ -121,7 +121,7 @@ No picture: this is soldering, the run sheet and the wiring guide show it. The t
 
 **Why only now:** from here on the battery board and the 3-pin socket are live, even with the loop plug out, and one small computer already died because it was wired with the battery on.
 
-**Loop plug out, bench supply unplugged and taken away. USB out.** **7:** first a ring of Kapton tape round the button of each cell, over the whole rim: the rim is minus. Cell 1 (front), flat end to the spring. Then a soft ring on each button, its corner up and to the left. Then the thin metal strip. Cell 2, button to the rear plate: push the plate back with it, then press the front end down. **8:** the two soft clamps: hold each one 1 mm toward the cell, push it down between cell and wall, then outward under the lip into its seat. **Right when** nothing rattles. Then the voltage check (run sheet).
+**Loop plug out, bench supply unplugged and taken away. USB out.** **Only in the strong black body, never a battery cell in a plastic (PLA) one.** **7:** first a ring of Kapton tape round the button of each cell, over the whole rim: the rim is minus. Cell 1 (front), flat end to the spring. Then a soft ring on each button, its corner up and to the left. Then the thin metal strip. Cell 2, button to the rear plate: push the plate back with it, then press the front end down. **8:** the two soft clamps: hold each one 1 mm toward the cell, push it down between cell and wall, then outward under the lip into its seat. **Right when** nothing rattles. Then the voltage check (run sheet).
 
 **Charging:** only as in docs/build/ELECTRONICS_BUILD.pdf, section 4.10, and on docs/safety/BATTERY_CARD.pdf. The 3-pin socket is the bare cells, with no fuse: two of its pins joined can start a fire.
 

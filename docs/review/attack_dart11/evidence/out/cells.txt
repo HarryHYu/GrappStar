@@ -1,0 +1,41 @@
+collar: drawing 59.49 mm3, print file [np.float64(59.49)]
+
+1. COLLAR PUT IN EVERY WAY (lowered from above into its pocket in the real body). Overlap where it should end, mm3; and how high it stops, mm
+   right                              0.00   stops  0.0 above its place
+   upside down                       20.14   stops 10.6 above its place
+   front to back                     11.82   stops  5.2 above its place
+   front to back and upside down     20.14   stops  5.2 above its place
+   lying on its side, corner up       4.73   stops  9.2 above its place
+   on its other side                 18.87   stops  7.6 above its place
+
+2. COLLAR PRINTED BADLY
+   0.0 a side too fat: hole 6.0, 0.8 thick, overlap with its pocket   0.00 mm3; stands 0.00 mm in front of the hard wall
+   0.1 a side too fat: hole 5.8, 1.0 thick, overlap with its pocket   0.00 mm3; stands 0.05 mm in front of the hard wall
+   0.2 a side too fat: hole 5.6, 1.2 thick, overlap with its pocket   0.41 mm3; stands 0.15 mm in front of the hard wall
+   0.3 a side too fat: hole 5.4, 1.4 thick, overlap with its pocket   2.28 mm3; stands 0.25 mm in front of the hard wall
+   0.4 a side too fat: hole 5.2, 1.6 thick, overlap with its pocket   5.39 mm3; stands 0.35 mm in front of the hard wall
+   a warped one (corner up by w) stands w in front of the wall until the cell presses it flat: 0.8 mm TPU, a few newtons
+
+3. CELL BACKWARDS: way from the spring's metal to the rim. Spring's end fills the hole, cell and collar pushed apart as far as they can
+   hole 6.0, bare rim from 8.0 mm on (the drawing's guess): sideways +0.53 mm
+   hole 6.0, rim from 7.0 on, a narrow button: sideways +0.03 mm
+   hole 6.4, bare rim from 8.0 mm on (the drawing's guess): sideways +0.33 mm
+   hole 6.4, rim from 7.0 on, a narrow button: sideways -0.17 mm  -> it can touch, if the end comes 0.7 past the collar
+   hole 6.8, bare rim from 8.0 mm on (the drawing's guess): sideways +0.13 mm
+   hole 6.8, rim from 7.0 on, a narrow button: sideways -0.37 mm  -> it can touch, if the end comes 0.7 past the collar
+   collar forgotten, spring the right way round: its wide coils (9 mm) reach the rim (from 8 mm on) by 0.77 mm sideways; they must come as far forward as the button's top less 0.72
+
+4. HOW MUCH THE SOFT BRIDGE IS SQUEEZED
+   bay, hard wall to the floor of the rear pocket 77.04; bridge new 3.50 + plate 0.5 + cell 36.87 + strip 0.3 + cell 36.87 = 78.04; legs are flat after 1.8
+   as drawn                                   squeezed +1.00 mm, about  8.5 N 
+   both cells 0.5 longer                      squeezed +2.00 mm, about 15.3 N   -> DOES NOT GO IN (legs flat after 1.8)
+   one cell 0.5 longer                        squeezed +1.50 mm, about 12.8 N 
+   both cells 0.5 longer, thick plate 0.8     squeezed +2.30 mm, about 15.3 N   -> DOES NOT GO IN (legs flat after 1.8)
+   both cells 0.5 shorter                     squeezed +0.00 mm, about  0.0 N   -> contact can open at a landing (needs 0.3)
+   both 0.35 shorter                          squeezed +0.30 mm, about  2.5 N 
+   thin plate 0.3, walls 0.2 off              squeezed +0.60 mm, about  5.1 N 
+   walls 0.4 off (bay longer)                 squeezed +0.60 mm, about  5.1 N 
+   bridge stays 0.3 flat (tired)              squeezed +0.70 mm, about  6.0 N 
+   bridge stays 0.5 flat                      squeezed +0.50 mm, about  4.2 N 
+   bridge 0.5 flat, walls 0.2, plate 0.3      squeezed +0.10 mm, about  0.8 N   -> contact can open at a landing (needs 0.3)
+   (needs 0.3: the team's own model, kedge/round11/checks/cells_compare.txt: 0.3 opens in 0 of 162 landings, 0.1 in 47, 0.2 of gap in 162)

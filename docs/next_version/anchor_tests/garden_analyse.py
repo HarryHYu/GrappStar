@@ -2,6 +2,7 @@
 Reads a table like empty_table.csv, prints the results in words, writes my_pulls_chart.png and my_pulls_result.txt beside it.
 The prediction comes from prediction.json, made before any pull. Do not change that file afterwards."""
 import csv, json, math, os, re, statistics as st, sys
+sys.path.append(os.path.dirname(os.path.abspath(__file__))); import number_limits as limits          # what is possible at all: limits.json, the same for paper, phone and laptop
 HERE = os.path.dirname(os.path.abspath(__file__)); G = 9.81
 PIECES = {"thick stick": "thick_stick", "long screw": "long_screw", "wide screw": "wide_screw", "middle stick": "middle_stick", "thin stick": "thin_stick", "dart's drill": "dart_drill", "plate": "plate", "flat plough": "flat_plough", "folded plough": "folded_plough"}
 SOILS = {"dry sand": "sand_dry", "damp sand": "sand_damp", "dug bed": "bed_dug", "settled soil": "loam_settled", "firm lawn": "lawn_hard"}
@@ -78,17 +79,16 @@ def read(fn):
         if end not in ENDS: bad(f"end '{end}' is not one of: {', '.join(ENDS)}")
         v = {}
         for k, c in (("first", "kg_first_5cm"), ("late", "kg_60_to_120cm")):
-            try: v[k] = float(r[c].replace(",", ".")) if r.get(c) else None
-            except ValueError: bad(f"'{r[c]}' is not a number")
-            if v[k] is not None and not 0 <= v[k] <= 20: bad("kg must be between 0 and 20")
+            v[k] = limits.number(r[c]) if r.get(c) else None
+            if r.get(c) and (w := limits.why("garden_kg", r[c])): bad(w)
         if end in ("out", "limit"):
             if v["first"] is None: bad("the number for the first 5 cm is missing")
             if MAIN[piece] == "first" and v["first"] == 0: bad("kg must be over 0")
             if MAIN[piece] == "late" and v["late"] is None:
                 if end == "limit": v["late"] = v["first"]          # held at the limit before it had gone 60 cm
                 else: bad("a plough needs the number for 60 to 120 cm (0 if it came out before)")
-        try: rnd = int(r.get("round", ""))
-        except ValueError: bad("the round must be a whole number")
+        if w := limits.why("round", r.get("round", "")) if r.get("round", "").isdigit() else "the round must be a whole number": bad(w)
+        rnd = int(r["round"])
         if any((rnd, soil, piece) == (p["round"], p["soil"], p["piece"]) and end in ("out", "limit") and p["end"] in ("out", "limit") for p in out): bad(f"{piece} is there twice in round {rnd}")
         out.append(dict(round=rnd, soil=soil, piece=piece, kg=v[MAIN[piece]], first=v["first"], late=v["late"], end=end, note=r.get("note", "")))
     return out, invented

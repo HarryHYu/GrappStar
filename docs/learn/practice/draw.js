@@ -73,10 +73,10 @@ const LIVE = {
     svg: s => { const old = s.o === 'old', w = 2 + s.F / 60 * 6, A = deg(49.75), on = r => [50 + r * Math.cos(A), -11 + r * Math.sin(A)], P = q => q.map(n => n.toFixed(1)).join(' ');
       const back = !old ? [44, 58, 72].map(r => { const q = on(r); return arr(q[0] + 16 + 6 + s.F * .5, q[1], q[0] + 14, q[1], 'inv-l'); }).join('') : [22, 34].map(y => arr(140 + s.F * .5, y + 8, 116 - y * .4, y + 8, 'inv-l')).join('');
       return [190, ground(108, 90) + `<g transform="translate(48 86)">` + (old ? `<path class="skin" d="${DART.old.body}"/><path class="leg" d="${DART.old.leg}"/><path class="screw" d="${DART.old.drills}"/><path class="body" d="${DART.old.arms}"/>` : dart({ arm: 49.75 }))
-        + (s.F ? back : '') + `<path class="rope" style="stroke-width:${w}" d="M${old ? 150 : 156} 2L300 -34"/><path class="flow" style="stroke-width:${w}" d="${old ? `M150 2L131 -11L84 40` : `M156 2L50 -11L${P(on(14.7))}L${P(on(66))}`}"/>`
-        + (old ? `<circle class="alarm" cx="131" cy="-11" r="${7 + s.F / 9}"/>` : `<circle class="ok" cx="${on(14.7)[0].toFixed(1)}" cy="${on(14.7)[1].toFixed(1)}" r="6"/>`) + '</g>' + txt(332, 24, 'to the rover', { a: 'end' }) + txt(332, 182, 'soil pushes back', { a: 'end', c: 'onsoil' })]; },
+        + (s.F ? back : '') + `<path class="rope" style="stroke-width:${w}" d="M${old ? 150 : 156} 2L300 -34"/><path class="flow" style="stroke-width:${w}" d="${old ? `M150 2L131 -11L84 40` : `M156 2L50 -11L${P(on(14.6))}L${P(on(66))}`}"/>`
+        + (old ? `<circle class="alarm" cx="131" cy="-11" r="${7 + s.F / 9}"/>` : `<circle class="ok" cx="${on(14.6)[0].toFixed(1)}" cy="${on(14.6)[1].toFixed(1)}" r="6"/>`) + '</g>' + txt(332, 24, 'to the rover', { a: 'end' }) + txt(332, 182, 'soil pushes back', { a: 'end', c: 'onsoil' })]; },
     say: s => s.o === 'old' ? (s.F * .9 / 49 > .21 ? `Red ring: the arm motor has to hold ${(s.F * .9 / 49).toFixed(1)} N m. It can give about 0.2.` : 'Tips forward: the pull wants to fold the arms shut. Only the small motor holds against it.')
-      : s.F ? `The pull goes from the post to the axle, over the hard step into the drill. The motor carries 0 N m, the step about ${Math.round(s.F * 197 / 75)} N.` : 'No pull. The arms rest on their steps.' },
+      : s.F ? `The pull goes from the post to the axle, over the hard step into the drill. The motor carries 0 N m, the step about ${Math.round(s.F * 198 / 75)} N.` : 'No pull. The arms rest on their steps.' },
 
   gap: { ctl: [{ k: 'a', label: 'The gear turns', min: 0, max: 100, step: 1, unit: '%', v: 30 }],
     svg: s => { const f = s.a / 100, end = .9, on = f < end, d = on ? f / end : 0, x = 236 - d * 128, turn = -Math.PI / 2 + .06 - (f / end) * 27 / 40 * 2 * Math.PI;

@@ -39,7 +39,7 @@ P = lambda title, body, more, img="": PAGES.append(dict(title=title, body=body, 
 IMG = lambda f, mm: f"<img src='{f}' style='max-height:{mm}mm'>"
 
 P("Start here: all you need until ~15~ January", """
-<p class=w><b>First: print ~01a~</b> ([[gplate]] h [[gplatem]], somebody awake; after ~7~ pm ~02~ instead), <b>then write to the organiser</b>. <b>Today, at home or away: an adult sends a request for your garden at byda.com.au.</b> Opening the page is not enough. No plans on Sunday evening: no garden on Monday, take the next morning.</p>
+<p class=w><b>First, today, at home or away: an adult sends a request for your garden at byda.com.au.</b> Opening the page is not enough. No plans on Sunday evening: no garden on Monday, take the next morning. <b>Then print ~01a~</b> ([[gplate]] h [[gplatem]], somebody awake; after ~7~ pm ~02~ instead), <b>then write to the organiser</b>.</p>
 <p><b>Read today: pages ~1~, ~2~, ~4~, ~10~. Page ~3~: a parent, today.</b> Sat [[bed1]]: ~7~. Sun [[bed2]]: ~5~, ~6~, ~8~. Tue [[g2]]: ~9~. Fri ~8~ Jan: ~11~, ~12~.</p>
 <table class="plan days"><tr><th>Day<th>You do<th>Page<th>Printer. ~01a~, ~02~, ~03~: First_week.zip. Others: Print_these_next.zip
 <tr><td>Thu ~24~ Dec<td><b>~1~. Write to the Conrad organiser, a parent in copy: how much AI help is allowed, and how do we say it?</b> No yes by [[go]] Jan = no Conrad. ~2~. One photo, five things. ~3~. After [[pm]], with an adult: <b>drill, ordinary ground</b><td>~10~, ~4~<td><b>~01a~,</b> garden pieces, [[gplate]] h [[gplatem]], then <b>~02~,</b> small screw and key, [[m02]] min. After ~7~ pm: ~01a~ on Friday

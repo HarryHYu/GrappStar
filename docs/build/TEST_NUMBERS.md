@@ -80,10 +80,11 @@ Made by `docs/build/test_same_numbers.py` from its list. **Change nothing here b
 | Dart hold at the depth the drills reach by themselves, settled soil, two sums | **2 / 10 N** | GrappStar_Report.md, SHORT_REPORT.md, paper.tex |
 | Dart hold with the drills all the way in: settled soil, dry sand (calculated) | **38 / 6 N** | GrappStar_Report.md, SHORT_REPORT.md, paper.tex |
 | Imagined places, 3 kg rover: no machine, scoop, small screw | **58 / 32 / 10 of 100** | GrappStar_Report.md, SHORT_REPORT.md, WHAT_WOULD_CHANGE_THE_ANSWER.md |
-| What turns the answer: turned cart under | **2.15 kg** | WHAT_WOULD_CHANGE_THE_ANSWER.md, what_would_change.txt |
+| What turns the answer: turned cart under | **2.5 kg** | WHAT_WOULD_CHANGE_THE_ANSWER.md, what_would_change.txt |
 | What turns the answer: scoop holds at least | **4.4 kg** | WHAT_WOULD_CHANGE_THE_ANSWER.md, what_would_change.txt |
-| Small screw passes: screw, none | **68 / 32 of 100** | WHAT_WOULD_CHANGE_THE_ANSWER.md, what_would_change.txt |
-| Small screw fails: none, scoop | **63 / 37 of 100** | WHAT_WOULD_CHANGE_THE_ANSWER.md |
+| One number alone, no machine: cart good / not good | **39 / 100 of 100** | WHAT_WOULD_CHANGE_THE_ANSWER.md |
+| One number alone, no machine: scoop good / not good | **32 / 90 of 100** | WHAT_WOULD_CHANGE_THE_ANSWER.md |
+| One number alone, no machine: screw passes / fails | **32 / 63 of 100** | WHAT_WOULD_CHANGE_THE_ANSWER.md |
 
 ## Different on purpose, or still to be decided
 

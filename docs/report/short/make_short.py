@@ -43,14 +43,14 @@ def figure():
     for n in ("Regular", "Bold"): fm.fontManager.addfont(f"/usr/share/fonts/truetype/liberation/LiberationSans-{n}.ttf")
     plt.rcParams.update({"font.family": "Liberation Sans", "font.size": 10.5}); f = facts(); v = lambda t: [float(x) for x in t]
     rows = [("NEEDED", None, 0), ("wheels locked", [G * x for x in v(f["locked"])], 0), ("wheels free", [G * x for x in v(f["free"])], 0), ("wheels turned slowly", [G * x for x in v(f["turned"])], 0), ("HOLDS", None, 0), ("our dart", v(f["sand"]), 0), ("our light scoop, if it digs in", v(f["scoop"]), 0),
-            ("plough thrown by others", [float(f["plough"][k]) for k in ("force_N", "low_N", "high_N")], 1), ("tent stake, by hand*", [float(f["stake"]["force_N"])] * 3, 1)]
+            ("plough thrown by others", [float(f["plough"][k]) for k in ("force_N", "low_N", "high_N")], 1), ("tent stake, by hand, 23 cm deep", [float(f["stake"]["force_N"])] * 3, 1)]
     fig, a = plt.subplots(figsize=(6.9, 3.0)); y = 0
     for n, q, m in rows:
         if q is None: a.text(-2, y, n, fontweight="bold", ha="right", va="center"); y -= .85; continue
-        a.plot(q[1:], [y, y], color=".72", lw=8, solid_capstyle="butt", zorder=1); a.plot([q[0]], [y], "o", ms=9, color="black", mfc="black" if m else "white", mew=1.6, zorder=3); a.text(-2, y, n, ha="right", va="center"); a.text(max(q) + 3, y, f"{q[0]:.0f} N", va="center"); y -= .85
-    a.set_xlim(0, 130); a.set_ylim(y + .3, .55); a.set_yticks([]); a.set_xticks(range(0, 121, 20)); a.set_xlabel("newtons (10 newtons: about the weight of a litre of water)"); a.xaxis.grid(True, color=".88"); a.set_axisbelow(True)
+        a.plot(q[1:], [y, y], color=".72", lw=8, solid_capstyle="butt", zorder=1); a.plot([q[0]], [y], "o", ms=9, color="black", mfc="black" if m else "white", mew=1.6, zorder=3); a.text(-2, y, n, ha="right", va="center"); a.text(max(q) + 3, y, f"{q[0]:.0f} N" + (f" ({min(q):.0f} to {max(q):.0f})" if max(q) > min(q) else ""), va="center"); y -= .85
+    a.set_xlim(0, 165); a.set_ylim(y + .3, .55); a.set_yticks([]); a.set_xticks(range(0, 121, 20)); a.set_xlabel("newtons (10 newtons: about the weight of a litre of water)"); a.xaxis.grid(True, color=".88"); a.set_axisbelow(True)
     for s in ("top", "right", "left"): a.spines[s].set_visible(False)
-    a.text(130, .0, "* in sandy soil, 23 cm deep", ha="right", va="center", fontsize=9); fig.subplots_adjust(left=.27, right=.985, top=.99, bottom=.16); fig.savefig(os.path.join(H, "fig_short.png"), dpi=220); plt.close(fig)
+    fig.subplots_adjust(left=.27, right=.985, top=.99, bottom=.16); fig.savefig(os.path.join(H, "fig_short.png"), dpi=220); plt.close(fig)
 def pictures():
     from PIL import Image
     for src, name, box, width in (("docs/media/rover_shot.jpg", "pic_shot.jpg", (.0, .12, .86, .9), 1700), ("docs/media/dart_studio.jpg", "pic_dart.jpg", (.09, .1, .88, .84), 1000), ("docs/next_version/test_cart/img/cart.png", "pic_cart.jpg", (0, .1, .515, .98), 865)):
@@ -69,7 +69,7 @@ def pdf(md):
     def flow(b):
         if b.startswith("# "): return [Paragraph(il(b[2:]), TT)]
         if b.startswith("## "): return [Paragraph(il(b[3:]), HH)]
-        if b.startswith("@@STUDENT"): return [Table([[Paragraph("<b>THE STUDENT WRITES THIS PART.</b> " + il(b[10:]), TB)], [Spacer(1, (24, 36, 9)[box.pop(0)] * mm)]], colWidths=[W], style=[("BOX", (0, 0), (-1, -1), 1.1, C.black, None, (4, 3)), ("LEFTPADDING", (0, 0), (-1, -1), 6), ("TOPPADDING", (0, 0), (-1, -1), 5), ("NOSPLIT", (0, 0), (-1, -1))]), Spacer(1, 8)]
+        if b.startswith("@@STUDENT"): return [Table([[Paragraph("<b>THE STUDENT WRITES THIS PART.</b> " + il(b[10:]), TB)], [Spacer(1, (18, 24, 5)[box.pop(0)] * mm)]], colWidths=[W], style=[("BOX", (0, 0), (-1, -1), 1.1, C.black, None, (4, 3)), ("LEFTPADDING", (0, 0), (-1, -1), 6), ("TOPPADDING", (0, 0), (-1, -1), 5), ("NOSPLIT", (0, 0), (-1, -1))]), Spacer(1, 8)]
         if b.startswith("|"):
             R = [[c.strip() for c in l.strip("|").split("|")] for l in b.split("\n") if not re.match(r"^\|[-| ]+\|$", l)]
             return [Table([[Paragraph(("<b>%s</b>" if k == 0 else "%s") % il(c).replace("____", "<u>" + "&nbsp;" * 9 + "</u>"), TB) for c in r] for k, r in enumerate(R)], colWidths=[W * x for x in (.49, .19, .20, .12)], style=[("GRID", (0, 0), (-1, -1), .5, C.black), ("VALIGN", (0, 0), (-1, -1), "MIDDLE"), ("TOPPADDING", (0, 0), (-1, -1), 5), ("BOTTOMPADDING", (0, 0), (-1, -1), 5)]), Spacer(1, 8)]
@@ -79,7 +79,7 @@ def pdf(md):
         m = re.match(r'!\[(.*?)\]\((\S+) "(full|right)"\)$', blocks[i])
         if m and m.group(3) == "full":
             before = [st.pop(-2), st.pop(-1)] if m.group(2) == "fig_short.png" else []          # its heading and first line stay with the figure
-            st.append(KeepTogether(before + [img(m.group(2), W * (.84 if m.group(2) == "fig_short.png" else 1)), Spacer(1, 3), Paragraph(il(m.group(1)), K)]))
+            st.append(KeepTogether(before + [img(m.group(2), W * (.80 if m.group(2) == "fig_short.png" else 1)), Spacer(1, 3), Paragraph(il(m.group(1)), K)]))
         elif m:                                       # picture on the right, the next block of text on its left
             w = (.25 if "cart" in m.group(2) else .40) * W; right = [img(m.group(2), w - 8), Spacer(1, 3), Paragraph(il(m.group(1)), K)]; i += 1
             if blocks[i].startswith("|"): st.pop() if False else None; intro = st.pop(); st.append(Table([[intro, right]], colWidths=[W - w, w], style=[("VALIGN", (0, 0), (-1, -1), "TOP"), ("LEFTPADDING", (0, 0), (0, 0), 0), ("RIGHTPADDING", (1, 0), (1, 0), 0)])); st += flow(blocks[i])

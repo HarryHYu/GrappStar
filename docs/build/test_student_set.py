@@ -289,11 +289,11 @@ def test_sheet_numbers_on_today_and_the_covers():
                  f"sheets {n('1', 'For_a_parent')} and {n('1', 'For_an_adult_letter_to_the_police')}.", "The launcher waits: " + MS.where("3"), "Your plan: " + MS.where("2")]),
             (c["1"], [f"Today: sheets {card}, {n('1', 'Does_one_drill_bite')} and {n('1', 'Photos_of_the_wiper_motor')}.", f"sheets {n('1', 'For_a_parent')} and {n('1', 'For_an_adult_letter_to_the_police')}."]),
             (c["2"], [MS.where("Does_one_drill_bite"), "sheet 2, 3 or 4", "Page 5 of the thin folder", f"(sheet {n('2', 'Four_new_drill_ends')})", MS.where("Ten_drops_of_the_small_scoop"), MS.where("Small_tests_card_read_before_you_pull")]),
-            (c["3"], [f"only sheet {n('3', 'Start_the_launcher')}", f"sheets {n('3', 'Start_the_launcher')} to {n('3', 'BOOK_1_rules_and_plate_1')} alone", f"sheets {n('3', 'Sand_test_two_mornings')} and {n('3', 'Sand_days_step_by_step')}, with the safety card ({MS.where('Small_tests_card_read_before_you_pull')})"]),
+            (c["3"], [f"only sheet {n('3', 'Start_the_launcher')}", f"sheets {n('3', 'Start_the_launcher')} to {n('3', 'BOOK_1_the_rules')} alone", f"sheets {n('3', 'Sand_test_two_mornings')} and {n('3', 'Sand_days_step_by_step')}, with the safety card ({MS.where('Small_tests_card_read_before_you_pull')})"]),
             (c["4"], [f"Sheets {n('4', 'The_four_plates')}, {n('4', 'Build_the_motor_side')} and {n('4', 'Wire_the_launcher')} only when", f"read sheet {bat} first", f"Sheet {emer}, the emergency card", "open " + MS.where("5")]),
             (c["5"], [f"emergency card ({MS.where('Emergency_card')})"]),
             (c["6"], [f"({MS.where('Second_evening_ask_the_dart')})", f"battery card ({MS.where('Battery_card')})", f"tipping test (sheet {n('6', 'Launcher_on_the_rover')})"]),
-            (top["Electronics_evenings_when_it_rains"], [f"battery card (sheet {bat}) first"]), (top["BOOK_1_plates_2_to_8"], [MS.where("BOOK_1_rules_and_plate_1")])]
+            (top["Electronics_evenings_when_it_rains"], [f"battery card (sheet {bat}) first"]), (top["BOOK_1_plates_1_to_8"], [MS.where("BOOK_1_the_rules")])]
     f = lambda w: MS.where(w, zip_first=False)
     short = lambda w: f(w).split("file ")[1]
     for p in ("YES", "HALF", "NO"):          # the plans say in which folder a sheet lies

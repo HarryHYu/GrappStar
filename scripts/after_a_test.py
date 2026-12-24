@@ -85,14 +85,17 @@ def number(i, r, c, lo, hi, unit):
     """a number off a paper page, or None for an empty box. One that cannot be is asked back, never repaired"""
     t = r.get(c, "").replace(",", ".")
     if not t: return None
-    try: v = float(t)
-    except ValueError: raise Stop(f"Line {i}: \"{r[c]}\" is not a number. Look at the photo again, or ask. Nothing was kept.")
+    v = float(t) if re.fullmatch(r"[+-]?(\d*\.?\d+|\d+\.)", t) else None
+    if v is None: raise Stop(f"Line {i}: \"{r[c]}\" is not a number. Look at the photo again, or ask. Nothing was kept.")
     if not lo <= v <= hi: raise Stop(f"Line {i}: {t} {unit} cannot be. On this page it lies between {lo:g} and {hi:g}. Do not repair it yourself: ask the student what the scale showed. Nothing was kept.")
     return v
+def LIM(key):
+    """(from, to), out of the one table for paper, phone and laptop"""
+    c = json.load(open(os.path.join(CODE, "docs/next_version/anchor_tests/limits.json"), encoding="utf-8"))["numbers"][key]; return c["min"], c["max"]
 def possible(kind, text):
     """typed numbers that cannot be, for the tables that the older programs take without a word"""
-    if kind == "drill": [number(i, r, "pull_kg", 0, 3.5, "kg") for i, r in paper_rows(text)[1]]
-    if kind == "wheel": [number(i, r, c, 5, 700, "g") for i, r in paper_rows(text)[1] for c in ("blocked", "turning") if r.get("where") == "table" and "over" not in r.get(c, "")]
+    if kind == "drill": [number(i, r, "pull_kg", *LIM("drill_pull_kg"), "kg") for i, r in paper_rows(text)[1]]
+    if kind == "wheel": [number(i, r, c, *LIM("wheel_cup_g"), "g") for i, r in paper_rows(text)[1] for c in ("blocked", "turning") if r.get("where") == "table" and "over" not in r.get(c, "")]
 SEES = dict(eye=("eye_read", "push", "the eye test"), slip=("slip_read", "run", "the slip evening"))
 def seen(kind, text):
     """(the program with the rules, [(day, its pushes or runs)]) for the two webcam tables. The rules stand in jetson_smart/smart_rover/eye_read.py and slip_read.py. Every day stands alone"""
@@ -597,7 +600,7 @@ def strange(W, text, one, kinds, kg_):
 def held(f):
     """the kilos of the paper page: how much a drill held when it was pulled at 5 cm. A fact only, the page has no yes or no for it before 5 cm"""
     if not os.path.exists(f): return ""
-    v = {p: [x for x in (number(i, r, "pull_kg", 0, 3.5, "kg") for i, r in paper_rows(open(f, encoding="utf-8").read())[1] if (r.get("ground"), r.get("push_g"), r.get("lean_deg"), r.get("way") or "right") == ("ordinary", p, "45", "right")) if x is not None] for p in ("150", "1000")}
+    v = {p: [x for x in (number(i, r, "pull_kg", *LIM("drill_pull_kg"), "kg") for i, r in paper_rows(open(f, encoding="utf-8").read())[1] if (r.get("ground"), r.get("push_g"), r.get("lean_deg"), r.get("way") or "right") == ("ordinary", p, "45", "right")) if x is not None] for p in ("150", "1000")}
     return "".join(f" Pulled there, it held {', '.join(f'{x:g}' for x in w)} kg ({n})." for w, n in ((v["150"], "150 g"), (v["1000"], "1 kg")) if w)
 def out_of(n, k): return f" {k} more {'was' if k == 1 else 'were'} left out, with the reason in the file." if k else ""
 def facts(P, day):

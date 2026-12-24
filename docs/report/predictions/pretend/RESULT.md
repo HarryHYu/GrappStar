@@ -2,10 +2,10 @@
 
 > **PRETEND. These numbers are invented to try the program. Nobody has measured them.**
 
-**54 of 66 questions: our guess was right. That is 82 of 100. Before the tests we said 60 of 100.** "Right" means that the measured middle lies in the range we wrote down. We had 82 guesses for these 66 questions. Two guesses about the same pulls count as one question, and as right only when both were right.
+**55 of 67 questions: our guess was right. That is 82 of 100. Before the tests we said 60 of 100.** "Right" means that the measured middle lies in the range we wrote down. We had 82 guesses for these 67 questions. Two guesses about the same pulls count as one question, and as right only when both were right.
 
 - **Every sheet counted once** (many lines of one sheet come from one garden, so they are right or wrong together): 86 of 100, we said 61. **We were not sure enough.** Our ranges could have been narrower.
-- 10 of these ranges were so wide (10 times or more from end to end) that being right there is easy. Without them: 80 of 100, we said 59.
+- 10 of these ranges were so wide (10 times or more from end to end) that being right there is easy. Without them: 81 of 100, we said 59.
 - Not judged: 206 not measured, 0 with too few tries, 0 where you stopped at the limit before the pull could show who is right.
 
 ![Picture](result.png)
@@ -38,7 +38,7 @@
 | judgement, two sums disagree | 2 | 2 | about right (only 2 lines, says little) |
 | 3D scoop sum | 4 | 4 | about right |
 
-**Where two sums disagreed:** drill sum: the first was nearer 2 times, the second 0 times. digging sum: the first was nearer 5 times, the second 0 times. 3D scoop sum: the first was nearer 1 times, the second 0 times.
+**Where two sums disagreed:** drill sum: the first was nearer 2 times, the second 0 times. digging sum: the first was nearer 5 times, the second 0 times.
 
 ## The guesses that were wrong, worst first
 
@@ -141,8 +141,8 @@
 | DIGIN-3D-A | 0 to 6 of 10 | 1 | 10 | right |
 | DIGIN-3D-E | 7 to 10 of 10 | 8 | 10 | right |
 | SAND-turned-others | 2.3 to 4.5 kg | 1.45 | 6 | **wrong** |
-| DIGIN-3D-B | 5 to 10 of 10 | 7 | 10 | right |
 | DIGIN-3D-C | 8 to 10 of 10 | 9 | 10 | right |
 | SAND-scoop-coins | 3 to 7 kg | 4.3 | 5 | right |
+| DIGIN-3D-B-2 | 6 to 10 of 10 | 8 | 10 | right |
 
 **What this cannot say:** one garden, one sand, one pair of hands. A wrong guess is a result, not a failure. Write down what we should change in the sum, and why.

@@ -88,7 +88,7 @@ On 24 December 2026 every word in a film was read again: calculated, printed, me
 | rough_cut_4_minutes.mp4 | 5 to 15 | Our idea: it throws a small anchor on a rope. The anchor drills itself in. Then a winch pulls. | The idea: a small anchor, thrown on a rope. It should drill in, then a winch should pull |
 | rough_cut_4_minutes.mp4 | 15 to 18 | What we built | What is printed, what is drawn |
 | rough_cut_4_minutes.mp4 | 38 to 58 | Then the leg turns it over. The launcher: springs throw the dart, the winch winds the rope in. | The leg should turn it over. The launcher, a drawing: springs should throw, a winch should pull |
-| rough_cut_4_minutes.mp4 | 167 to 175, the picture what_works.png | Throw a scoop | Throw a scoop: holds 1 time in 7, by our sums. The picture itself has to be drawn again |
+| rough_cut_4_minutes.mp4 | 167 to 175, the picture what_works.png | Throw a scoop | Throw a scoop, by our sums it holds after only 12 to 17 of 100 throws. The picture is drawn again since 24 December, the film still shows the old one |
 | rough_cut_4_minutes.mp4 | 195 to 205 | We set the goals, made the choices, printed the parts and built them. | By hand: printing, cleaning and fitting the parts |
 | rough_cut_55_seconds.mp4 | 4 to 13 | GrappStar throws an anchor on a rope. It drills in. A winch pulls the rover out. | The idea: an anchor, thrown on a rope. It should drill in, and a winch should pull |
 | rough_cut_55_seconds.mp4 | 47 to 51 | We print and test. An AI tool drew and calculated. | By hand: printing, tests. AI tool: drawings, sums. |

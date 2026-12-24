@@ -454,7 +454,7 @@ def chart_pulls():
     kept = p("docs/report/predictions/my_pulls.csv")
     own, fake = picture.mine(kept) if os.path.exists(kept) else ({}, False)
     picture.draw(own, fake, os.path.join(FIG, "fig18_pulls.png"), rows=1, report=True)
-    return "fig18_pulls.png"
+    return os.path.join(FIG, "fig18_pulls.png")   # a full path, so that the "wrote" line names the right place
 
 
 def build_figures():

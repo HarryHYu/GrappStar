@@ -1,0 +1,9 @@
+# helper_push_kg=0
+# kg_first_5cm = highest kg. kg_60_to_120cm = kg at the end, only for cart locked. end = out, limit, stone or broke. cart locked = your rover, wheels do not turn. cart turned = wheels turn. The rover, wheels and sand: only in the first line.
+soil,round,piece,kg_first_5cm,kg_60_to_120cm,end,note,first_in_round,mass_kg,wheel_count,wheel_height_cm,wheel_width_cm,ribs,rim_cm_in_4_s,belly_free,dry_down_to_cm,sand_kg_per_litre,year
+dry sand,1,cart locked,,,,,,,,,,,,,,,
+dry sand,1,cart turned,,,,,,,,,,,,,,,
+dry sand,2,cart locked,,,,,,,,,,,,,,,
+dry sand,2,cart turned,,,,,,,,,,,,,,,
+dry sand,3,cart locked,,,,,,,,,,,,,,,
+dry sand,3,cart turned,,,,,,,,,,,,,,,

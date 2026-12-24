@@ -95,4 +95,17 @@ Level loose ground, wheels turning, **with a set of 0.8 kg on top** (C from G). 
 **What the table shows:** only A was both reported stuck in sand and light enough for a yes, and only with the anchor of another team. That was a test on Earth. G and H never drove, so they could not get stuck. Nine rovers that we picked are not a survey.
 **A tenth, the closest:** the 2025 team's own small rover stopped on a 17 degree slope of sand made like Moon soil, threw its plough and winched itself up (M). It was a slope in a laboratory, not a hole, and alone it managed 15 degrees. They do not give the rover's mass.
 
+## 6. What a soil laboratory would say against the first page
+
+**1. "Dividing by the weight does not make two rovers alike."** The sand that a wheel must push away grows with its depth times its depth times its width. A big wheel sunk to its middle pushes far more sand than a small one under the same weight. So one share for all rovers is wrong.
+*Our answer:* true, and our own sum says so. The same 5 kg rover with dead wheels needs 0.9 of its weight on wheels of 10 cm, 1.2 on 12 cm, 2.2 on 15 cm, and 1.7 on six wheels of 12 cm (C). Our 1.3 (0.8 to 2.3) is for four wheels of about 12 cm. The first page asks only for the weight, because that is the one number everybody knows. [MEASURE_IT](MEASURE_IT.md) asks for the wheels too, and a result may only be laid beside the guess for its own size.
+
+**2. "You do not say which sand, and dug in by hand is not dug in by wheels."** Pull depends on how tightly the grains are packed, how rough and how damp they are, and a spade does not make the same bed twice. A rover that got stuck has thrown sand behind its wheels and often lies on its belly. You press it down, fill the holes and keep the belly free.
+*Our answer:* true. In our sum the strength of the grains alone moves the pull of dead wheels from 0.9 to 1.7 of the weight (C). We can not give one number for "sand". Whether hand digging makes it easier or harder, we do not know: no sand in front of the wheel helps, a belly on the ground does not. We chose the way that can be done twice alike, and we write down what one litre of the loose sand weighs. A laboratory would measure the strength of the bed too. The next step would be one more pull after the rover has dug itself in.
+
+**3. "Your range is no range, and your evidence is a mixture."** Rules for tanks in mud, two cars pulled with a jerk and single wheels that were never dug in do not add up to a number for a 5 kg rover. For turning wheels everything depends on how fast the rim runs against the ground.
+*Our answer:* true. 0 to 0.8 is a judgement, not a calculated chance that the truth lies inside. The 17 numbers only show that our guess is not absurd. Between a wheel that turns 20 % too slowly and one that turns 20 % too fast lies about half of its load, measured on one wheel. So the speed of the rim is the most important thing to write down. That is why MEASURE_IT asks for a mark on the rim and a film with a ruler.
+
+**What would make us give up the numbers:** in dry sand, wheels in to the axles, middle of the pulls: dead wheels outside the range for that weight and wheel size, or turning wheels over 0.8.
+
 *Sums: [map.py](where_is_it_a_yes/map.py), all numbers: [numbers.txt](where_is_it_a_yes/numbers.txt). The need comes from [WHICH_GROUND.md](../next_version/which_ground/WHICH_GROUND.md). No reserve is included. Not in the map: rope angle, tipping over, a throw that is too short. See also [What is it for?](WHAT_IS_IT_FOR.md)*

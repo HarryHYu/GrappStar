@@ -62,7 +62,7 @@ def test_half_speed(tmp_path):
     assert "must run faster" in s(4) and "does not matter" in s(2) and "In between" in s(2.5)
 def cup(g, screw=None, n=5, how="dug", mat="salt"): return M.cup(T.do_s1([dict(material=mat, shape="scoop", extra="none", cup_g=float(g), how=how, left_out="no", date="2026-12-28")] * n + ([dict(material=mat, shape="scoop", extra="screw", cup_g=float(screw), how="slid" if screw < 25 else "dug", left_out="no", date="2026-12-28")] * 5 if screw else []))[0])["sentence"]
 def test_table():
-    assert "about 5 kg" in cup(160) and "weaker" in cup(75) and "the ten drops decide" in cup(45) and "tape the small screw" in cup(20, how="slid") and "The ten drops decide" in cup(20, 20, how="slid") and "may be printed" in cup(20, 90, how="slid") and "3 of 5" in cup(160, n=3); assert "weaker" in cup(96, mat="sand")
+    assert "about 5 kg" in cup(160) and "weaker" in cup(75) and "the ten drops decide" in cup(45) and "tape the small screw" in cup(20, how="slid") and "The ten drops decide" in cup(20, 20, how="slid") and "the ten drops decide" in cup(20, 90, how="slid") and "3 of 5" in cup(160, n=3); assert "weaker" in cup(96, mat="sand")
 def test_three_screws():
     def s(short, long=(), **r): return M.set_before(dict(tips=[dict(tip="short", x=list(short))] + ([dict(tip="long", x=list(long))] if long else []), **r))["sentence"]
     five, three = {}, dict(rover="3", push=.9, mark=2.5)

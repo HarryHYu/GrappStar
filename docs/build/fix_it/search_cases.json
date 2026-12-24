@@ -33,7 +33,7 @@
 ["salt is all clumpy", ["st_salt"]],
 ["cart fell over", ["st_cart", "ss_tip"]],
 ["sand is too wet", ["ss_w1"]],
-["scoop doesnt dig", ["st_sc1", "ss_sl"]],
+["scoop doesnt dig", ["st_dr", "ss_sl"]],
 ["which way do i twist it", ["sd_dir"]],
 ["i cut my hand", ["x_hurt"]],
 ["usb not recognised", ["du1", "bu1"]],

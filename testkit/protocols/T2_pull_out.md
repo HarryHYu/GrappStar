@@ -2,7 +2,7 @@
 
 **Why:** can the dart hold a rover? Does it beat a plough of the same weight? Not measured yet.
 
-**Now?** Partly, with the plastic (PLA) dart after T1 part B. **Its limit is 4 kg.** Worked out, never tested: dry sand 0.6 kg (0.3 to 1.4), damp sand 1.4 kg (0.8 to 2.5), dug bed 1.7 kg (1 to 2.9): PLA can give the whole answer. Settled moist soil 3.9 kg (2 to 6): about half of the pulls will end at the limit, the rest needs the strong black dart (limit 8 kg).
+**Now?** Only after T1 part B, which wants the black dart: the plastic dart of the first evenings never gets a cell. **Its limit is 4 kg.** Worked out, never tested: dry sand 0.6 kg (0.3 to 1.4), damp sand 1.4 kg (0.8 to 2.5), dug bed 1.7 kg (1 to 2.9). Settled moist soil 3.9 kg (2 to 6): about half of the pulls will end at the limit, the rest needs the strong black dart (limit 8 kg).
 
 ![Sketch](sketches/T2.svg)
 

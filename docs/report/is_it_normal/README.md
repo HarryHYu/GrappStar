@@ -8,11 +8,14 @@ After two garden mornings there are about 36 pulls. This folder shows them besid
 |---|---|
 | **IS_IT_NORMAL.pdf** | one page for the evening after the garden |
 | where_numbers_land.png | the whole picture: pulled level and straight up, dry grains and soil that sticks |
+| **BLOCK_PULL.pdf** | one page: a small test in the garden for how sticky the soil is |
+| TWO_OUTLIERS.md | why our damp sand is so weak and our lawn so strong |
 | pulls_of_others.csv | every pull we read, with page or table, link, repeats, and why it is not in the picture |
 | picture.py, make_page.py | draw both again with your own middle pulls |
+| outliers.py, make_block.py | the sums and the page of the block pull |
 | collect.py | how the table was put together. Its three hand read tables are not kept here |
 
-**After a test:** first `python3 scripts/after_a_test.py FILE`. Then `python docs/report/is_it_normal/picture.py` and `python docs/report/is_it_normal/make_page.py`. They read the table that the first command keeps. Invented numbers get a red stamp and never replace the real files.
+**After a test:** `python3 scripts/after_a_test.py FILE`. It draws the picture into the folder of the measured facts: before round 12 all pulls together, the pieces not told apart (whoever looks early is fooled by luck), after it with the middle pull of each piece. The page to print with your pulls: `python3 docs/report/is_it_normal/make_page.py`, only after round 12. Invented numbers get a red stamp and never replace the real files.
 
 ![Where would our numbers land?](where_numbers_land.png)
 
@@ -59,7 +62,7 @@ One line can be the mean of several pulls. Numbers from a figure are read by eye
 | bucket, straight up: 5.5 to 7.4 | 6.6 to 36 in stamped, moist granite | the two sticks lie a little below, the long screw inside |
 | plate, ploughs, dart | nothing on this scale | cannot be judged |
 
-**The firm lawn guess is the one we trust least.** No source measured a lawn with roots, so it is not shown to be wrong either.
+**Why? One assumption decides both: how sticky the soil is.** [TWO_OUTLIERS.md](TWO_OUTLIERS.md) changes one thing at a time. The spike stands just as high in dry sand, so it says little about damp sand. Seven measured fields were as sticky as our lawn, so the lawn guess is not shown to be wrong. No source measured a lawn with roots.
 
 **We found no mistake in our own sums.** So no guess was changed and no new line was added. After the first pull nobody changes one.
 

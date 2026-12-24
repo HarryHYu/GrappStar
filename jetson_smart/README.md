@@ -1,5 +1,9 @@
 # The rover's thinking part
 
+- **What lies here:** programs for the rover's computer with a webcam: does it move, is it digging in?
+- **What is old:** nothing, all of December 2026.
+- **Where to begin:** [HOW_TO.md](HOW_TO.md), five minutes, with a Jetson and a webcam. Without them read [REAL_SLIP.md](REAL_SLIP.md).
+
 **First, about the warning "digging in": don't rely on it.** On real recordings of a big robot that really got stuck, with real pictures, it came in time in **1 of 8** cases. With the true speed in place of the camera: 10 of 18. On dig-ins that we made up ourselves it looked much better: slow ones (4 to 8 seconds) were warned at least 2 seconds ahead in 58 of 66 runs. Fast ones (1 to 2 seconds) in none of 71. **Believe the real ones.** Everything about it: [REAL_SLIP.md](REAL_SLIP.md).
 
 It looks, counts and suggests. It can't throw, pull or drive, and it never ran on our rover.
@@ -9,6 +13,7 @@ It looks, counts and suggests. It can't throw, pull or drive, and it never ran o
 | see something in 5 minutes, with a webcam on the table | [HOW_TO.md](HOW_TO.md) |
 | **keep a film of the moment when it got stuck** (this works on real recordings) | [BLACK_BOX.md](BLACK_BOX.md) |
 | know what it can and can't do | [SMART_ROVER.md](SMART_ROVER.md) |
+| know how long the wheels may spin before you go back | [HOW_LONG_SPIN.pdf](HOW_LONG_SPIN.pdf) |
 | know how good the warning is | [REAL_SLIP.md](REAL_SLIP.md), then [WEBCAM_ALONE.md](WEBCAM_ALONE.md) |
 | count wheel turns without buying anything | [WHEEL_COUNT.pdf](WHEEL_COUNT.pdf) |
 | choose a wheel for sand | [WHICH_WHEEL.md](WHICH_WHEEL.md), [WHEEL_CHECK.pdf](WHEEL_CHECK.pdf), [BIG_WHEEL.md](BIG_WHEEL.md) |

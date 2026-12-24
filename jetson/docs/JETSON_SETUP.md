@@ -277,18 +277,14 @@ python3 setup/check_env.py                     # lists WiFi links, KEDGE signal,
 ### 6.1 Get the code
 
 ```bash
-cd ~
-GIT_LFS_SKIP_SMUDGE=1 git clone <repository URL> GrappStar
-cd GrappStar
-git checkout dart-v1
-cd jetson
+wget -nv -O- https://raw.githubusercontent.com/HarryHYu/GrappStar/dart-v1/scripts/get.sh | bash -s jetson
+cd ~/GrappStar/jetson
 ```
 
-- `<repository URL>` is the GrappStar GitHub repository address, the same one the Mac uses (on the Mac:
-  `git remote get-url origin` inside your checkout). A private repository asks for your GitHub user name and a
-  personal access token as the password.
-- `GIT_LFS_SKIP_SMUDGE=1` skips the large photo and CAD files the Jetson does not need.
-- `dart-v1` is the branch this guide was written against. Use `main` once the work is merged there.
+- The first line gets only what the Jetson needs: the folders `jetson`, `jetson_smart`, `firmware` and `scripts`, about 10 MB.
+  Wait for the word DONE.
+- The internet broke? Type the same line again. It goes on where it stopped.
+- An older try that was not finished is renamed to `GrappStar_old`. Nothing in it is deleted.
 
 ### 6.2 Install
 
@@ -574,19 +570,17 @@ on the Mac) and delete old folders now and then (`df -h /` shows free space).
 
 ```bash
 sudo systemctl stop grappstar         # only if the service is installed
-cd ~/GrappStar
-git status                            # must say "nothing to commit"; see below if not
-git pull
-cd jetson
+wget -nv -O- https://raw.githubusercontent.com/HarryHYu/GrappStar/dart-v1/scripts/get.sh | bash -s jetson
+cd ~/GrappStar/jetson
 bash setup/install.sh --no-apt        # only if requirements.txt or setup/ changed (safe to run anyway)
 python3 -m grappstar selftest         # quick check
 sudo systemctl start grappstar        # or: python3 -m grappstar serve
 ```
 
-- The Jetson needs internet for `git pull`: switch to home WiFi or Ethernet first (section 5.1).
-- `settings.json`, `calib/` files you made (`calib/*.local.json`), and `runs/` are not touched by a pull.
+- The Jetson needs internet for the long line: switch to home WiFi or Ethernet first (section 5.1).
+- `settings.json`, `calib/` files you made (`calib/*.local.json`), and `runs/` are not touched by it.
   `settings.json` and `runs/` are in `.gitignore`.
-- If `git status` lists files you changed on the Jetson by accident, `git stash` puts them aside before the pull.
+- It says that a file was changed here? `cd ~/GrappStar && git stash` puts your changes aside, then the long line again.
 - If the firmware on the base or the dart changed in the same update, flash it too (firmware/base/README.md,
   firmware/dart/README.md): the Jetson code follows the firmware protocol of the same commit.
 

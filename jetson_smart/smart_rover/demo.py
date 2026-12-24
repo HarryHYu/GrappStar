@@ -1,7 +1,10 @@
 """The desk demo: big arrows and one big word.   python3 -m smart_rover demo
 
 The program PRETENDS that the rover's wheels turn. Push the camera: MOVING. Stop pushing: STUCK. Cover it: CANNOT TELL.
-Keys: q or Esc ends, f full screen on and off."""
+Keys: q or Esc ends, f full screen on and off.
+
+"rescue" in place of "demo" shows also what the program would tell the motors: forward, OFF when it digs in, then slowly back.
+The motors are pretended. More keys there: space begins again, s = stop."""
 from __future__ import annotations
 
 import argparse
@@ -15,6 +18,7 @@ import time
 import cv2
 import numpy as np
 
+from .backout import ASK, BACK, DRIVE, FREE, STOPPED, BackOut, PretendMotors
 from .camera_motion import MotionEye
 from .desk import camera
 from .early import DigInWatch
@@ -51,6 +55,8 @@ PLAIN = {"too dark or nothing to see": "too dark, or no pattern: switch a light 
 class Demo:
     """One picture in, one finished screen out. No window and no camera in here, so it can be tested."""
 
+    percent = True
+
     def __init__(self, height=.20, pitch=20.0):
         self.height, self.pitch = height, pitch
         self.size = None
@@ -85,7 +91,14 @@ class Demo:
         if self.word == "CANNOT TELL" and a.state != "cannot tell" and m.ok:        # it sees again, but has not decided yet
             self.word = "LOOK"
         self.p, self.m = a.p, m
+        self.after(t, m)
         return self.draw(img, m, a.p)
+
+    def after(self, t, m):
+        """room for the show with the motors"""
+
+    def key(self, k):
+        pass
 
     def draw(self, img, m, p):
         out = np.zeros((H, W, 3), np.uint8)
@@ -108,14 +121,64 @@ class Demo:
                     continue
                 cv2.arrowedLine(out, a, b, (0, 0, 0), 9, cv2.LINE_AA, tipLength=.3)
                 cv2.arrowedLine(out, a, b, (0, 225, 255) if ground else (200, 200, 200), 4, cv2.LINE_AA, tipLength=.3)
-        col = {"MOVING": GREEN, "STUCK": RED, "DIGGING IN": AMBER, "CANNOT TELL": GREY}.get(self.word, BLUE)
+        col = {"MOVING": GREEN, "STUCK": RED, "DIGGING IN": AMBER, "BACKING OFF": BLUE, "FREE": GREEN, "GIVE UP": RED, "CANNOT TELL": GREY}.get(self.word, BLUE)
         out[H - BAND:] = col
-        words(out, self.word, 40, H - 82, 125, right=W - 330 if self.word != "CANNOT TELL" else W - 40)
+        percent = self.percent and self.word != "CANNOT TELL"
+        words(out, self.word, 40, H - 82, 125, right=W - 330 if percent else W - 40)
         small = self.why if self.why else f"the wheels pretend to turn, the camera sees {100 * abs(m.v) if m.ok else 0:.0f} cm/s"
         words(out, small, 44, H - 26, 26)
-        if self.word != "CANNOT TELL":
+        if percent:
             words(out, f"{100 * p:.0f} %", W - 290, H - 120, 62)
             words(out, "chance of stuck", W - 290, H - 82, 20)
+        return out
+
+
+class Rescue(Demo):
+    """The same, and the program gives orders to pretended motors: off when it digs in, then slowly back."""
+    percent = False
+    REST = 7.0                                           # s after the end until it begins again by itself
+
+    def reset(self):
+        super().reset()
+        self.motors = PretendMotors()
+        self.out, self.t_end, self.moved = BackOut(self.motors), None, False
+        self.said = self.motors.words
+
+    def after(self, t, m):
+        s = self.out.update(t, WANT, 0.0, m)
+        blind = self.word == "CANNOT TELL"
+        if s.state == DRIVE:
+            self.moved = self.moved or self.word == "MOVING"
+            if not blind:
+                self.word = "MOVING" if self.word in ("MOVING", "DIGGING IN") else "PUSH ME"
+                self.why = "" if self.word == "MOVING" else "push the camera slowly forward over the cloth"
+        else:
+            self.word = {STOPPED: "DIGGING IN", ASK: "LOOK BEHIND", BACK: "BACKING OFF", FREE: "FREE"}.get(s.state, "GIVE UP")
+            self.why = s.say + (" Pull the camera slowly back." if s.state == BACK else "")
+            if s.state in (FREE,) or self.word == "GIVE UP":
+                self.t_end = t if self.t_end is None else self.t_end
+                if t - self.t_end > self.REST:
+                    self.key("again")
+        self.said = self.motors.words
+
+    def key(self, k):
+        if k == "again":
+            self.reset_show()
+        elif k == "stop":
+            self.out.stop()
+
+    def reset_show(self):
+        self.out.again()
+        self.t_end = None
+        self.judge = StuckJudge(self.judge.c, prior=.4)
+        self.early = DigInWatch()
+        self.word, self.why = "PUSH ME", ""
+
+    def draw(self, img, m, p):
+        out = super().draw(img, m, p)
+        cv2.rectangle(out, (0, 0), (W, 92), (25, 25, 25), -1)
+        words(out, self.said, 40, 68, 50, {"MOTORS OFF": (110, 110, 255), "MOTORS FORWARD": (120, 235, 120)}.get(self.said, (255, 190, 90)), right=W - 260)
+        words(out, "(pretended)", W - 235, 62, 26, (190, 190, 190))
         return out
 
 
@@ -288,8 +351,8 @@ class Source:
 NAME = "GrappStar desk demo"
 
 
-def main(argv=None):
-    p = argparse.ArgumentParser(prog="python3 -m smart_rover demo", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+def main(argv=None, rescue=False):
+    p = argparse.ArgumentParser(prog="python3 -m smart_rover " + ("rescue" if rescue else "demo"), description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--camera", help="number of the camera, or a video file (default: the first one that gives a picture)")
     p.add_argument("--height", type=float, default=.20, help="lens above the blanket, m")
     p.add_argument("--pitch", type=float, default=20, help="camera looks down by this many degrees")
@@ -317,7 +380,7 @@ def main(argv=None):
     cv2.resizeWindow(NAME, W, H)
     full = not a.window
     cv2.setWindowProperty(NAME, cv2.WND_PROP_FULLSCREEN, cv2.WINDOW_FULLSCREEN if full else cv2.WINDOW_NORMAL)
-    src, demo, last, t0, film, said = Source(a.camera), Demo(a.height, a.pitch), 0, time.time(), None, ""
+    src, demo, last, t0, film, said = Source(a.camera), (Rescue if rescue else Demo)(a.height, a.pitch), 0, time.time(), None, ""
     fresh = time.time()
     screen = message("ONE MOMENT", ["looking for the camera"], BLUE)
     try:
@@ -327,7 +390,7 @@ def main(argv=None):
                 last, fresh = n, time.time()
                 screen = demo.step(img, t)
                 if src.note:
-                    words(screen, src.note, 30, 50, 28, (0, 225, 255))
+                    words(screen, src.note, 30, 130 if rescue else 50, 28, (0, 225, 255))
                 word = demo.word
             elif src.state == "ended":
                 break
@@ -357,6 +420,10 @@ def main(argv=None):
             k = cv2.waitKey(15) & 0xFF
             if k in (ord("q"), 27):
                 break
+            if k == ord(" "):
+                demo.key("again")
+            if k == ord("s"):
+                demo.key("stop")
             if k == ord("f"):
                 full = not full
                 cv2.setWindowProperty(NAME, cv2.WND_PROP_FULLSCREEN, cv2.WINDOW_FULLSCREEN if full else cv2.WINDOW_NORMAL)

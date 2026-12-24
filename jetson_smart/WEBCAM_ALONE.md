@@ -21,21 +21,21 @@ State 24 December 2026. The program knows only what the wheels are **told** to d
 
 ## 2. The earlier warning: "You are beginning to dig in. Stop. Drive back the way you came."
 
-It compares **now** (0.8 s) with **just before** (10 s): how far does the rover come for the same order? It warns when 42 % of the usual way is gone, or 28 % if the loss keeps growing. Grass that always slips a little is "usual" and no alarm. Speeds in wrong units don't matter either. It only warns the person who drives and never takes the wheel. In code: `smart_rover/early.py`; the desk demo shows it as **DIGGING IN** (orange).
+It compares **now** (0.8 s) with **just before** (10 s): how far does the rover come for the same order? It warns when 42 % of the usual way is gone, 28 % if the loss keeps growing, and at once (3 looks) when more than 70 % is gone. So half of the way lost already counts. Grass that always slips a little is "usual" and no alarm. Speeds in wrong units don't matter either. It must have seen the rover drive for about 4 s first; stuck from the start is for the STUCK judge. In code: `smart_rover/early.py`; the desk demo shows it as **DIGGING IN** (orange).
 
 **Can it give 2 seconds? Only when the rover digs in slowly.** Real camera noise from drives that were not used for choosing the limits, with a made-up digging in laid over it. "Stop" means less than 5 % of the way is left. Webcam alone:
 
 | The slip grows from normal to everything in | Runs | Warned before the stop | At least 2 s before | Typical | Way left at 0.2 m/s | Before the word STUCK |
 |---|---|---|---|---|---|---|
-| 1 to 2 s | 71 | 27 | **0** | 0 s | 0 cm | 3.2 s |
-| 2 to 4 s | 72 | 71 | **2** | 0.9 s | 2 cm | 3.7 s |
-| 4 to 8 s | 66 | 65 | **58** | 2.6 s | 12 cm | 5.0 s |
+| 1 to 2 s | 71 | 59 | **0** | 0.2 s | 0 cm | 3.4 s |
+| 2 to 4 s | 72 | 71 | **2** | 0.9 s | 2 cm | 3.8 s |
+| 4 to 8 s | 66 | 66 | **58** | 2.6 s | 12 cm | 5.0 s |
 
 48 whole clips with pictures say the same: 2 s reached in 24 of 24 when it takes 5 or 7 s, in 0 of 24 when it takes 1.5 or 3 s.
 
 - **Why not sooner:** a loss must first be seen. If everything is over in 3 s, nobody can warn 2 s ahead without crying at every bump. More sensitive settings gave half a second more and about five times as many false alarms on rough ground.
 - **The centimetres are few,** because the rover is already slow by then: 12 cm, not 40.
-- **How fast our rover digs in, nobody knows.** That decides everything. Film it once: wheels turning, from the first slip to the stop, and count the seconds.
+- **How fast our rover digs in, nobody knows.** That decides everything. Film it: `FILM_IT.md`.
 - With a wheel sensor the warning comes no sooner. A tilt sensor was not tried.
 
 **False alarms in normal driving:**
@@ -47,10 +47,41 @@ It compares **now** (0.8 s) with **just before** (10 s): how far does the rover 
 
 So on rough gravel expect a false warning every two minutes or so. It says "stop" for nothing then, which costs time but does no harm.
 
-## 3. Do it again
+## 3. Is that before the point of no return?
+
+The paper [point of no return](../docs/next_version/who_gets_stuck/point_of_no_return/POINT_OF_NO_RETURN.md) says how much a 95 mm wheel may still turn on the spot: 1.2 turns if smooth (36 cm of rim), 0.17 turns with ribs (5 cm). **Calculated there, with very wide ranges, never tested; its other sum says there is no time at all.** Against that, my warning at 10 looks a second (9 of 10 simulated runs were at least this quick), plus 0.25 s for camera and motor or 1 s for a person (guesses):
+
+| Speed | Wheel | Left when the wheels suddenly spin fully | My warning needs | In time if the program stops the wheels? | If a person does? | If the slip grows in 2 s? (rim used, program stops) |
+|---|---|---|---|---|---|---|
+| 0.05 m/s | smooth | 7.2 s | 0.4 s | **yes** | **yes** | yes (5 of 36 cm) |
+| 0.05 m/s | ribbed | 1.0 s | 0.4 s | **yes** | no | only just (4.9 of 5.1 cm) |
+| 0.10 m/s | smooth | 3.6 s | 0.3 s | **yes** | **yes** | yes (10 of 36 cm) |
+| 0.10 m/s | ribbed | 0.5 s | 0.3 s | no, by a hair | no | no (10 of 5 cm) |
+| 0.20 m/s | smooth | 1.8 s | 0.3 s | **yes** | **yes** | yes (19 of 36 cm) |
+| 0.20 m/s | ribbed | 0.25 s | 0.3 s | **no** | no | no (19 of 5 cm) |
+| 0.30 m/s | smooth | 1.2 s | 0.3 s | **yes** | no, by a hair | yes (28 of 36 cm) |
+| 0.30 m/s | ribbed | 0.2 s | 0.3 s | **no** | no | no (28 of 5 cm) |
+
+- **Speed on sand:** smooth wheels up to **0.2 m/s**, ribbed wheels at most **0.05 m/s**, and there only if the program itself stops the wheels.
+- **A person is too slow for ribbed wheels** at any of these speeds.
+- **What it did to the limits:** the 42 % stayed. New is the "at once" rule: for a sudden stop the warning used to need 0.75 s, now 0.3 s, with no more false alarms on the tuning drives.
+- **Slower is harder to see:** at 0.05 m/s there were 10 false warnings in 600 simulated runs, at 0.1 m/s 1, faster none.
+- The warning for the snow robot (17 field events) came 2.9 s and 1.8 m before the stop on average, 1.0 s and 0.4 m in the worst. It was measured; ours is simulated.
+
+## 4. What the program does then
+
+`smart_rover/backout.py`: wheels **off at once**, wait 1 s, back off at 0.05 m/s along the same curve, watch with the same webcam whether it comes, and **give up after half a wheel turn for nothing** with one sentence. When the camera goes blind it stops too.
+
+- It works only with **pretended motors**. A real drive needs its own small class. Then the program asks a person before every move backwards, because the webcam does not see behind.
+- How to back off best (speed, tries, rocking) is a `Rule` that can be exchanged. **The one inside is a guess** until the sums are there.
+- Half a turn is less than the 1.2 turns of smooth wheels, but more than the 0.17 of ribbed ones.
+- See it on a table: `python3 start.py rescue`. Push the camera: MOVING. Shake it on the spot: DIGGING IN, MOTORS OFF. Pull it slowly back: FREE. Don't: GIVE UP.
+
+## 5. Do it again
 
 ```bash
 python3 -m smart_rover.sim.early_trials            # section 2, seconds
+python3 -m smart_rover.sim.time_left               # section 3, seconds
 python3 -m smart_rover.sim.slip_clips --n 4        # section 1 on drawn ground, some minutes
 python3 -m smart_rover.sim.slip_clips --dig --n 16 # whole clips for section 2
 ```

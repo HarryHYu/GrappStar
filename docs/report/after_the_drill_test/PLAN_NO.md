@@ -30,7 +30,7 @@
 | 31 Dec | **write:** how it works, again, 1 h. The salt test, 1 h | 2 | scoop, 4.4 h, if the small one dug in |
 | 1 Jan | free | 0 | |
 | 2 Jan | **write:** tests and progress, 2 h. Dart dry, leg by hand (shot 3), 2 h | 4 | |
-| 3 Jan | dry sand in reach: file the scoop thin, then the sand test, 15 pulls (SAND_DAY). No sand: rounds 16 to 20, then plate and ploughs in a bed dug today | 3 | |
+| 3 Jan | dry sand in reach: file the scoop thin, then the sand test (SAND_DAY), 20 pulls, almost 4 hours: finish it on 4 January. No sand: rounds 16 to 20, then plate and ploughs in a bed dug today | 3 | |
 | 4 Jan | reserve for rain, or for the sand test | 3 | |
 | 5 Jan | film what is missing, then cut the film | 4 | |
 | 6 Jan | read all answers aloud and rewrite, 3 h, all together; finish the film, 1 h. **6 pm: go or no go for Conrad** | 4 | |

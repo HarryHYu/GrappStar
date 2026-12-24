@@ -234,7 +234,8 @@ def throw(plt):
     from matplotlib.patches import Rectangle
     fig, ax = plt.subplots(figsize=(130 * MM, 47 * MM))
     fig.subplots_adjust(.095, .20, .99, .98)
-    v, h, g, m, th = 8.13, .47, 9.81, .255, math.radians(34)
+    d = json.load(open(os.path.join(ROOT, "base/out/d51/physics/d51_physics.json"), encoding="utf-8"))      # speed and brake from the simulation, never typed here
+    v, h, g, m, th = d["at_34"]["v_muzzle"], .47, 9.81, d["cad"]["dart_kg"], math.radians(34)
 
     def path(F):
         x, y, vx, vy, P = 0, h, v * math.cos(th), v * math.sin(th), []
@@ -245,13 +246,13 @@ def throw(plt):
             vy -= (g + F / m * vy / s) * 1e-3
             x, y = x + vx * 1e-3, y + vy * 1e-3
         return P
-    a, b = path(0), path(.42)
+    a, b = path(0), path(d["spin_up"]["drag_n"])
     ax.plot(*zip(*a), color=K, lw=1.1, ls="--"), ax.plot(*zip(*b), color=A, lw=2)
     ax.plot([0, 7.6], [0, 0], color=K, lw=1)
     ax.plot([-.35, 0], [h - .35 * math.tan(th), h], color=K, lw=4)
     ax.annotate("", xy=(0, h), xytext=(0, 0), arrowprops=dict(arrowstyle="<->", lw=.8, shrinkA=0, shrinkB=0)), ax.text(.06, .16, "0.47 m", fontsize=8.5)
     ax.plot([0, 1.1], [h, h], color=K, lw=.6), ax.text(.62, h + .09, "34°", fontsize=8.5)
-    ax.text(5.25, 1.24, "without the line: 6.9 m", fontsize=8.5), ax.text(2.55, .58, "with the line braking: 6 m", fontsize=8.5, color=A)
+    ax.text(4.35, 1.05, f"without the line: {a[-1][0]:.1f} m", fontsize=8.5), ax.text(1.25, .62, f"with the line braking: {b[-1][0]:.1f} m", fontsize=8.5, color=A)
     ax.set_xlim(-.45, 7.6), ax.set_ylim(-.02, 1.75), ax.set_aspect("equal"), ax.set_xlabel("distance (m)"), ax.set_ylabel("height (m)")
     for s in ("top", "right", "bottom"):
         ax.spines[s].set_visible(False)

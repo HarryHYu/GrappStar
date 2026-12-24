@@ -17,6 +17,8 @@ table_right      0.8          G  chance that the small scoop at the table does t
 letter           0.5          G  chance that the police registry says yes
 screw_winch      21.0         P  N, winch of the set, one spare motor
 launcher_winch   30.0         P  N, motor still to buy
+hand             0.05         P  error of the helper on the sticks after the correction, share of the weight (wheel_test/turned.py: 0.2 kg of 5)
+house            0.25         G  toy or pram from home stands for the rover: other wheels, log
 garden_right     0.75         G  chance that the long screw of the garden test shows which kind of sum is right
 top_screw        0.45         G  kg on the rover
 top_scoop        0.87         P  kg on the rover

@@ -10,7 +10,7 @@ from mission import DATA
 NEAR = 1105.0                                                   # mm: the launcher stands this much nearer than in the mission data (range 4.83 m with the newest springs, base/out/d51/physics)
 GZ = -173.0                                                     # the ground in the base's frame (mm)
 SHOTS = {}
-EV = dict(hero=0.9, hero_tall=0.9, drills=0.9, launcher=0.5, launcher_tall=0.5, launcher_motor=0.5, winch=0.5, flight=0.6, dart_exploded=0.05, dart_cut=0.35, dart_cutout=0.2, launcher_cutout=0.1, rover_hero=0.6, rover_shot=0.6, cart_sand=0.0, cart_sand_tall=0.0, drill_macro=0.8, launcher_night=0.3, sticks=0.8, sticks_tall=0.8, table_test=0.0, table_test_tall=0.0, garden_evening=0.0, garden_evening_tall=0.0, drill_tip=1.2, drill_tip_tall=1.2, gear_disc=0.0, gear_disc_tall=0.0, hero_settled=0.9, hero_settled_tall=0.9)      # exposure in stops
+EV = dict(hero=0.9, hero_tall=0.9, drills=0.9, launcher=0.5, launcher_tall=0.5, launcher_motor=0.5, winch=0.5, flight=0.6, dart_exploded=0.05, dart_cut=0.35, dart_cutout=0.2, launcher_cutout=0.1, rover_hero=0.6, rover_shot=0.6, cart_sand=0.0, cart_sand_tall=0.0, drill_macro=0.8, launcher_night=0.3, sticks=0.8, sticks_tall=0.8, table_test=0.0, table_test_tall=0.0, sand_trench=0.3, sand_trench_tall=0.3, garden_evening=0.0, garden_evening_tall=0.0, drill_tip=1.2, drill_tip_tall=1.2, gear_disc=0.0, gear_disc_tall=0.0, hero_settled=0.9, hero_settled_tall=0.9)      # exposure in stops
 OPT = {}
 
 
@@ -593,6 +593,102 @@ def moved(make, M_):
     """run make(), then move everything it added by M_"""
     before = set(bpy.data.objects); make()
     for q in set(bpy.data.objects) - before: q.matrix_world = M_ @ q.matrix_world
+
+
+# ------------------------------------------------------------------------------------------------ the sand trench on a beach (drawn, not tried)
+def sand_trench_scene(tall):
+    """mm, z = 0: the levelled sand. A trench 1200 x 500 (12 cm deep, so only its top is seen): filled with pale dry sand, round it the damp rim, beside it the dark sand that was left over"""
+    mm = D.MM; rng = np.random.default_rng(8); HX, HY = 600.0, 250.0
+    heap = (790.0, 170.0) if not tall else (800.0, 215.0); ruler_x = 210.0
+    fa = E.fft_noise(1024, 1024, 0.004, 2.8, 0.03, 0.9, 5); fb = E.fft_noise(1024, 1024, 0.0015, 2.0, 0.005, 0.05, 6); F_ = E.Field(5, near=(0.1, 0.1), step=0.004)
+    nz = lambda g, x, y, step: F_._s(g, x / 1000, y / 1000, step)
+    def out(x, y):                                                                                  # distance outside the trench's outline (negative inside), its edge a little uneven
+        dx, dy = np.abs(x) - HX, np.abs(y) - HY; d = np.hypot(np.maximum(dx, 0), np.maximum(dy, 0)) + np.minimum(np.maximum(dx, dy), 0); return d + 7.0 * nz(fb, x * 0.6, y * 0.6, 0.0015) + 6.0 * nz(fa, x * 2.0, y * 2.0, 0.004)
+    def z(x, y):
+        x, y = np.asarray(x, float), np.asarray(y, float); d = out(x, y); beach = 7.0 * nz(fa, x * 0.45, y * 0.45, 0.004) + 3.0 * nz(fa, x * 1.3 + 700, y * 1.3, 0.004) + 0.8 * nz(fb, x, y, 0.0015)
+        fill = 0.35 * nz(fb, x, y, 0.0015) + np.where(x > ruler_x + 8, 3.2 * nz(fa, x * 3.0, y * 3.0, 0.004) + 1.6 * nz(fb, x * 0.5 + 300, y * 0.5, 0.0015), 0.0)          # cut flat behind the ruler, still rough in front of it
+        ridge = 15.0 * np.exp(-((x - ruler_x - 20 - 4 * nz(fb, y, x, 0.0015)) / 13.0) ** 2) * np.clip((HY + 10 - np.abs(y)) / 30, 0, 1)
+        w = np.clip((d + 8) / 40.0, 0, 1); h = (fill + ridge) * (1 - w) + beach * w + 5.0 * np.exp(-((d - 32) / 22.0) ** 2)
+        r = np.hypot(x - heap[0], y - heap[1]) / 170.0; lump = nz(fb, x * 1.4, y * 1.4, 0.0015)
+        return h + 105.0 * np.clip(1 - r * (1 + 0.10 * lump), 0, 1) ** 1.15 + 3.5 * lump * (r < 1)
+    def moist(x, y):
+        d = out(x, y); rim = np.clip((d + 6) / 14, 0, 1) * np.clip((112 + 30 * nz(fa, x * 3.3, y * 3.3, 0.004) - d) / 35, 0, 1)
+        r = np.hypot(x - heap[0], y - heap[1]) / 170.0; return np.clip(np.maximum(rim, np.clip((1.12 + 0.18 * nz(fb, x, y, 0.0015) - r) / 0.2, 0, 1)), 0, 1)
+    X = E.graded(0, 3.5, 1900, 40000, 1.06); Y = E.graded(0, 3.5, 1700, 40000, 1.06); gx, gy = np.meshgrid(X, Y); v = np.c_[gx.ravel(), gy.ravel(), z(gx, gy).ravel()]; n, m = len(X), len(Y); i = np.arange(m - 1)[:, None] * n + np.arange(n - 1)[None]
+    me = D.mesh("beach", v * mm, np.stack([i, i + 1, i + n + 1, i + n], -1).reshape(-1, 4), sand_mat("beach_sand"), smooth=0); me.shade_smooth(); me.attributes.new("moist", "FLOAT", "POINT").data.foreach_set("value", moist(v[:, 0], v[:, 1]).astype(np.float32)); D.obj("beach", me, "ENV")
+    # grains, and clods of damp sand on the heap and the rim
+    def lay(name, m_, x, y, sz, sink=(-0.1, 0.5)):
+        src = []
+        for k in range(6): vv, ff = E.ico(2, 420 + k, 0.22, 0.75, 2.0); q = D.obj("g", D.mesh("g", vv, ff, m_, smooth=0), "ENV"); q.data.shade_smooth(); src.append(q)
+        k = len(x); E.scatter(name, src, np.c_[x, y, z(x, y) + sz * rng.uniform(*sink, k)] * mm, rng.uniform(0, 6.283, (k, 3)) * [0.3, 0.3, 1], sz * mm, rng.integers(0, 6, k))
+    pale = sand_mat("pale_grain", True); damp = G.plain("damp_grain", (0.17, 0.11, 0.058, 1), 0.7, 0.3, tex=3.0, bev=0.0)
+    k = 150000; x, y = rng.uniform(-1100, 1100, k), rng.uniform(-850, 750, k); keep = (moist(x, y) < 0.3) & ~((np.abs(y) < HY) & (x > -HX) & (x < ruler_x)); lay("grains", pale, x[keep], y[keep], 0.6 + 1.4 * rng.random(keep.sum()) ** 3)
+    k = 500; x, y = rng.uniform(-1500, 1500, k), rng.uniform(-1100, 1200, k); keep = out(x, y) > 90; lay("pebbles", E.stone_mat(), x[keep], y[keep], 2.0 + 7.0 * rng.random(keep.sum()) ** 5, (0.0, 0.3))
+    th = rng.uniform(0, 6.283, 2600); rad = 205 * rng.random(2600) ** 0.7; lay("clods", damp, heap[0] + rad * np.cos(th), heap[1] + rad * np.sin(th), 1.2 + 6.0 * rng.random(2600) ** 6)
+    x = rng.uniform(-HX - 90, HX + 90, 9000); y = rng.uniform(-HY - 90, HY + 90, 9000); d = out(x, y); keep = (d > 4) & (d < 90); lay("crumbs_rim", damp, x[keep], y[keep], 0.8 + 2.6 * rng.random(keep.sum()) ** 4)
+    # the ruler: on its long edge across the fill, leaning on the little ridge it has pushed up; marks only
+    wood = G.plain("ruler_w", "#d8b36a", 0.5, 0.35, coat=0.2, tex=4.0); ink = G.plain("ruler_ink", (0.012, 0.01, 0.008, 1), 0.5)
+    def ruler():
+        b = D.Build(); b.box((-3, -310, 0), (3, 310, 58), wood, 0.8); b.make("ruler", "ENV"); b = D.Build()
+        for k in range(121): yy = -300 + 5 * k; L = 16 if k % 20 == 0 else 11 if k % 2 == 0 else 6.5; b.box((2.9, yy - 0.9, 58 - 1.5 * L), (3.3, yy + 0.9, 57.4), ink, 0.05, 1); b.box((-3.3, yy - 0.9, 58 - 1.5 * L), (-2.9, yy + 0.9, 57.4), ink, 0.05, 1)
+        b.make("marks", "ENV")
+    moved(ruler, Matrix.Translation(((ruler_x + 0.0) * mm, 0.0, -5.0 * mm)) @ Matrix.Rotation(math.radians(-30.0), 4, "Y"))
+    # the spade, lying beside the trench, the red tape 10 cm above its edge
+    steel = G.metal("spade_steel", (0.33, 0.34, 0.35, 1), 0.36, 1.2, (1, 0, 0), dirt=False); ash = G.plain("ash_wood", "#b9854e", 0.45, 0.35, coat=0.2, tex=5.0); red = G.plain("red_tape", "#c3121c", 0.38, 0.5, coat=0.3)
+    def spade():                                                                                    # along +x, the edge at x = 0
+        def sec(x, hw, t=0.0):
+            yy = np.linspace(-hw, hw, 17); zz = 13.0 * (yy / 95.0) ** 2; return np.r_[np.c_[np.full(17, x), yy, zz + 2.2 + t], np.c_[np.full(17, x), yy[::-1], zz[::-1] - 2.2 - t]]
+        loft("blade", [sec(0, 84, -1.7), sec(12, 88, -0.4), sec(100, 92), sec(200, 94), sec(262, 94), sec(276, 70), sec(288, 34)], steel, cap0=True, cap1=True, smooth=40)
+        loft("tape_red", [sec(x_, hw, 1.1) for x_, hw in ((89, 92.6), (111, 93.1))], red, cap0=True, cap1=True, smooth=40)
+        b = D.Build(); b.cyl((270, 0, 8), (380, 0, 20), 22.0, steel, r2=19.0, seg=40); b.cyl((370, 0, 19), (880, 0, 24), 17.5, ash, seg=40); b.cyl((880, -70, 24), (880, 70, 24), 17.0, ash, seg=32); b.make("shaft", "ENV")
+    at, yaw = ((110.0, -470.0), 6.0) if not tall else ((-640.0, -365.0), 0.0)
+    moved(spade, Matrix.Translation((at[0] * mm, at[1] * mm, max(float(z(at[0] + a_, at[1] + b_)) for a_ in range(0, 301, 25) for b_ in range(-90, 91, 30)) * mm + 0.001)) @ Matrix.Rotation(math.radians(yaw), 4, "Z"))
+    # the small cart of docs/next_version/test_cart with two bottles of water tied on, beside the trench
+    (cx, cy), cyaw = ((-455.0, -500.0), 16.0) if not tall else ((-790.0, 55.0), -24.0)
+    M_ = Matrix.Translation((cx * mm, cy * mm, (float(z(cx, cy)) - 7.0) * mm)) @ Matrix.Rotation(math.radians(cyaw), 4, "Z")
+    root = cart([G.pla("cartdeck", "#3f6f9a", 0.46), G.pla("cartwheel", "#3a3e45", 0.42), G.pla("cartaxle", "#d8a020", 0.42), G.pla("cartpin", "#c9481f", 0.42)]); root.matrix_world = M_
+    water = clear_mat("water", 1.22, (0.93, 0.98, 0.985, 1), 0.008, (0.86, 0.91, 0.93, 1)); water.node_tree.nodes["Principled BSDF"].inputs["Specular IOR Level"].default_value = 0.22; pet = pet_mat(); cap = G.plain("cap", "#2a66b8", 0.35, coat=0.1)
+    zc = 60.0 + 44.2; centres = [(-44.3, zc), (44.3, zc)]
+    def load():
+        for k, ((by, bz), dx) in enumerate(zip(centres, (2.0, -5.0))): bottle(np.array([dx - 6.0, by, bz]), k * 1.9, water, cap, pet)
+        string = G.rope("twine", "#e3d6b4"); [tie(t, 60.0, centres, string, -1) for t in TIES]
+    moved(load, M_)
+    # a towel with two cloth hats and a water bottle
+    (tx, ty), tyaw = ((-640.0, 500.0), 9.0) if not tall else ((980.0, -150.0), -76.0)
+    tz = max(float(z(tx + a, ty + b)) for a in range(-230, 231, 46) for b in range(-150, 151, 50)) + 3.0
+    def cloth(name, col, col2=None):
+        n = N(name); p = n.mm(); g = n.noise(p, 0.8, 3.0, 0.75); big = n.noise(p, 0.03, 3.0, 0.6); c = n.mix(n.mul(big, 0.4), srgb(col), tuple(q * 0.6 for q in srgb(col)[:3]) + (1,))
+        if col2: q = n.sep(n.obj()); c = n.mix(n.math("GREATER_THAN", n.math("FRACT", n.mul(q[0], 11.0)), 0.72), c, srgb(col2))
+        return n.finish(n.bsdf(base=c, rough=0.95, spec=0.08, sheen=0.6, normal=n.bump(g, 0.0012, 1.0)))
+    def towel_():
+        u, v_ = np.meshgrid(np.linspace(-240, 240, 97), np.linspace(-160, 160, 65)); h = 3.0 + 3.5 * np.sin(u / 47 + v_ / 90) * np.sin(v_ / 31 - u / 140) + 1.5 * np.sin(u / 19) * np.clip((np.abs(v_) - 110) / 50, 0, 1)
+        V = np.c_[(u + 5 * np.sin(v_ / 40)).ravel(), (v_ + 5 * np.sin(u / 55)).ravel(), h.ravel()]; i = (np.arange(64)[:, None] * 97 + np.arange(96)[None]).ravel(); F = [[a, a + 1, a + 98, a + 97] for a in i]
+        D.obj("towel_b", D.mesh("towel_b", V * mm, F, cloth("towel_cloth", "#2f6f86", "#e8e0cc"), smooth=60), "ENV")
+    def hat(name, col):
+        m_ = cloth(name, col); rings = []
+        for r_, h in ((142, 6), (138, 10), (106, 25), (90, 34), (87, 62), (80, 80), (62, 91), (35, 97), (3, 99)): a = np.linspace(0, 2 * math.pi, 72, endpoint=False); wob = 1 + (0.035 * np.sin(3 * a + 1) if r_ > 100 else 0); rings.append(np.c_[r_ * wob * np.cos(a), r_ * wob * np.sin(a), h + (5 * np.sin(2 * a) if r_ > 100 else 0) * np.ones(72)])
+        loft(name, rings, m_, cap1=True, smooth=55); band = cloth(name + "_band", "#2b2b30"); loft(name + "_b", [circle((0, 0), r_, h) for r_, h in ((90.6, 34), (89.4, 47))], band, smooth=50)
+    T_ = Matrix.Translation((tx * mm, ty * mm, tz * mm)) @ Matrix.Rotation(math.radians(tyaw), 4, "Z")
+    moved(towel_, T_)
+    moved(lambda: hat("hat_a", "#c9b48a"), T_ @ Matrix.Translation((-0.105, 0.042, 0.004)) @ Matrix.Rotation(0.06, 4, "X"))
+    moved(lambda: hat("hat_b", "#a34a34"), T_ @ Matrix.Translation((0.140, 0.072, 0.006)) @ Matrix.Rotation(-0.09, 4, "Y"))
+    moved(lambda: bottle(np.array([0.0, 0.0, 0.0]), 0.7, water, cap, pet), T_ @ Matrix.Translation((0.045, -0.150, 0.047)) @ Matrix.Rotation(math.radians(5.0), 4, "Z"))
+    # the sea far off, a low morning sun
+    sea = G.plain("sea", "#2e5a70", 0.16, 0.6, tex=40.0); b = D.Build(); b.box((-600000, 16000, -40), (600000, 39000, 6), sea, 0.0); b.make("sea", "ENV")
+    E.sun_sky(o("az", 205.0 if not tall else 250.0), o("el", 12.0), o("sun", 4.4), o("sky", 1.0))
+    c = bpy.context.scene.cycles; c.max_bounces, c.transmission_bounces, c.glossy_bounces = 14, 14, 8
+
+
+@shot
+def sand_trench():
+    """early morning on an open beach: the trench filled with dry sand and being levelled with a ruler. Drawn, not tried"""
+    sand_trench_scene(False); E.camera(o("cam", (0.55, -1.95, 1.22)), o("tgt", (0.02, -0.01, -0.05)), o("lens", 45.0), o("f", 9.0), focus=o("focus", (0.0, -0.3, 0.0)))
+
+
+@shot
+def sand_trench_tall():
+    """the same upright: looking along the trench"""
+    sand_trench_scene(True); E.camera(o("cam", (-1.95, -0.62, 1.55)), o("tgt", (0.02, -0.02, -0.02)), o("lens", 44.0), o("f", 9.0), focus=o("focus", (-0.2, -0.1, 0.0)))
 
 
 # ------------------------------------------------------------------------------------------------ cut open

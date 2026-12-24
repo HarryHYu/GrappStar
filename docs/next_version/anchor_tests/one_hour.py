@@ -1,6 +1,7 @@
 """One free hour in the garden, one adult: what is worth pulling?   python3 one_hour.py > one_hour.txt   (about a minute, fixed seeds)
 CALCULATED from guesses, INVENTED gardens. Nobody has pulled a piece yet.
-Clock: twigs, slips and water are done the day before. 60 minutes = 8 for scale, board and phones, 5 for the practice pull, 5 for filling holes and packing, the rest for pulls. One pull takes 4.5 to 7.5 minutes (three readers who played the garden mornings on paper), one in 12 is spoiled.
+Clock: everything else is done the day before, pulls begin at minute 10 to 13, no new pull after minute 50. One pull takes 4.5 to 8 minutes and half to one more until the next (two readers who played this page with a clock, three who played the garden mornings), one in 10 is spoiled. All guessed.
+The first page had a practice pull and the scale check in the hour: the quick reader got 5 good pulls, the slow one, helper ten minutes late, only 3. So both went out of the hour.
 One pull = true value x e^(scatter x normal random number)."""
 import math
 import numpy as np
@@ -10,10 +11,10 @@ PLAN, LEAST, G = 7, 5, 9.81                                     # seven pulls ar
 def side(kg, limit):
     """the rule for a pencil: all pulls on one side of the limit"""
     n = len(kg); up = sum(x > limit for x in kg); return "few" if n < LEAST else "high" if up == n else "low" if not up else "open"
-def clock(N=100000, seed=2):
+def clock(N=100000, seed=2, late=0., slow=0., first=11.5):
     """of 100 hours: at least so many good pulls are done"""
-    r = np.random.default_rng(seed); got = np.zeros(N, int); t = np.full(N, 13.); 
-    for _ in range(PLAN): d = r.uniform(4.5, 7.5, N); go = t + d <= 55; t = np.where(go, t + d, 99.); got += go & (r.random(N) > 1 / 12)
+    r = np.random.default_rng(seed); got = np.zeros(N, int); t = r.uniform(first - 1.5, first + 1.5, N) + late
+    for _ in range(PLAN): d = r.uniform(4.5 + slow, 8, N); go = t <= 50; t = np.where(go, t + d + r.uniform(.5, 1, N), 99.); got += go & (r.random(N) > 1 / 10)
     return {k: 100 * float((got >= k).mean()) for k in (4, 5, 6, 7)}, got
 def sums(soil, wide=1., n=400, seed=5, piece="thick_stick"):
     """kg by our two sums, in the grounds that we call by this name. wide = 2: the strength of the ground may also be half or double"""
@@ -33,6 +34,7 @@ def ratio(true, sd, n, two=False, N=40000, seed=9):
     return (100 * float(up.mean()), 100 * float(dn.mean())) if true > 1 else (0., 100 * float((up | dn).mean()))
 if __name__ == "__main__":
     print("CALCULATED, invented gardens. Nothing was measured.\n"); C, got = clock(); print("1. HOW MANY PULLS FIT. Of 100 hours, at least so many good pulls: " + ", ".join(f"{k}: {v:.0f}" for k, v in C.items()))
+    for n_, a_ in (("a slow pair, 6 to 8 minutes a pull", dict(slow=1.5)), ("the adult 10 minutes late, everything laid out", dict(late=3.)), ("the adult 10 minutes late and slow", dict(late=3., slow=1.5)), ("the adult 20 minutes late", dict(late=13.)), ("nothing done the day before", dict(late=20.))): print(f"   {n_:50s}" + ", ".join(f"{k}: {v:.0f}" for k, v in clock(**a_)[0].items()))
     print("\n2. COMPARING TWO PIECES. Half of the pulls for each. Of 100 gardens: clear and right / clear and wrong. One pull scatters by 20, 28, 40 %")
     for t, w in ((1.21, "our own guess, thick against middle stick, screw against middle stick"), (1.4, ""), (1.7, "screw against middle stick straight up, guess"), (1., "no difference")):
         for n, two, name in ((3, 0, "one hour, 3 pairs"), (4, 0, "one hour, 4 pairs"), (6, 1, "one morning, 6 rounds"), (12, 1, "two mornings, 12 rounds, first look")): print(f"   true {t:.2f}, {name:36s}" + "   ".join("%3.0f / %3.1f" % ratio(t, sd, n, two) for sd in (.2, .28, .4)) + (f"   {w}" if n == 3 else ""))

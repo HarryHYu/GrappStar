@@ -33,6 +33,10 @@ Measured in the meshes of the drawing (geom.py).
 | Rope leaves the dart | 18 mm above the ground, 3 to 8 degrees upward |
 | Drill motor | stall 0.13 to 0.18 N m (worked out from current, never measured), 100 turns a minute at 12 V |
 
+![One drill from the side with its sizes, the wedge of soil it pushes up, and the rope](wedge.png)
+
+*Drawn to scale from the table, loam with cohesion 5 kPa and friction angle 28 degrees, the drill a third as rough as the soil. The slip angle is the one that gives the smallest force. Calculated, not seen in soil.*
+
 ## 3. Holding force
 
 ### 3.1 How it fails
@@ -41,7 +45,7 @@ The drills lean like a chisel. The rope pulls the dart back, and each drill push
 
 ### 3.2 Formulas
 
-Wedge in front of a narrow leaning blade, after [McKyes and Ali 1977](https://doi.org/10.1016/0022-4898(77)90001-5), written from memory and checked against published curves:
+Wedge in front of a narrow leaning blade, after [McKyes and Ali 1977](https://doi.org/10.1016/0022-4898(77)90001-5), written from memory. **Checked on 24 December:** the paper itself is closed to us, but its equations are printed in an [open thesis](https://theses.hal.science/tel-00563690v1/file/ABO_ALKHEER.pdf) (pages 15 and 16), and they are the same. [Six forces](https://library.csbe-scgab.ca/docs/journal/31/31_2_135_ocr.pdf) that others worked out with the paper's method: four within 1 %, one within 7 %. The sixth (blade at 45 degrees, 200 mm deep) misses by 40 %: there the slip angle runs into its end, as the authors say. **One difference:** `soil.py` looks for b only up to b + phi = 89 degrees. It matters only for a nearly smooth drill (one drill alone: 19.5 N, should be 12.4) and for smooth plates at 45 degrees (up to 10 % too much). In the 200 random soils of 3.4 no middle value moves by more than 0.1 N ([wedge_check.txt](wedge_check.txt)):
 
 ```
 H = (W + C) / ( cot(a + d) + cot(b + phi) )
@@ -82,16 +86,20 @@ The last three rows of formulas (cone, shallow anchor, Brinch Hansen) are textbo
 | Settled moist loam | 3 to 8 | 27 to 33 | 14 to 18 | 26 / 38 / 53 N |
 | Firm lawn, **if** fully drilled in | 8 to 18 | 28 to 35 | 15 to 18 | 59 / 85 / 115 N |
 
+**Moist means a day or two after rain.** After long rain 25 N, in a dry summer perhaps over 100, but then the drills do not get in: [wet and dry](../../docs/next_version/drill_bite/hold_there/wet_dry.txt).
+
 In loam the force follows cohesion almost one to one. In sand it follows depth. The ranges in section 1 are wider, because the formulas are not exact.
 
 Where the soil values come from: sandy loams 1.4 to 4.8 kPa and one at 13.8 kPa, dry sand 1.0 to 1.3 kPa ([table of field soils, ESA report](https://sci.esa.int/documents/33745/35957/1567254263502-14_LutzRichter.pdf)). Firm field soil under the loose top layer: 9.7 to 16.8 kPa ([seven Danish soils](https://dcapub.au.dk/pub/S_beretning_2176_1991.pdf)). The class limits are my choice between these.
 
 ### 3.5 Do the formulas meet real tests?
 
-| Test by others | Measured | My formulas | Reading |
+The first two rows are sums by others, not tests.
+
+| Compared with | They got | My formulas | Reading |
 |---|---|---|---|
 | Finite elements and McKyes for a 50 mm blade in c 10 kPa soil, 60 degrees, 100 deep ([Chi and Kushwaha 1989](https://library.csbe-scgab.ca/docs/journal/31/31_2_135_ocr.pdf)) | 290 / 290 N (calculated by them) | 277 N | good |
-| Same blade at 45 degrees | 230 / 140 N | 190 N | good |
+| Same blade at 45 degrees | 230 / 140 N (calculated by them) | 190 N | between their two |
 | Rod 16 mm in glass beads at 46 mm depth ([Albert 1999 fit](https://www.barabasi.com/media/pub_imports/files/59.pdf)) | 2.1 N | 1.8 to 4.3 N | within a factor of 2 |
 | Leaning 21 mm spike in dry beach sand, 150 deep ([spike anchor, 2022](https://arxiv.org/pdf/2205.00840)) | 300 N | 50 to 200 N | **formula low, 1.5 times or more**; a second small spike helped them |
 | Tent peg 152 long, sideways, loamy ([Backpacking Light](https://backpackinglight.com/how-do-tent-stakes-interact-with-soils-to-create-holding-power/)) | 83 N | 77 to 104 N for a middle loam, 16 to 197 N with the full range (section 7) | fits, but thickness and soil were not stated |
@@ -104,6 +112,8 @@ The spikes are why I give dry sand up to 14 N and not 8 N. The peg thickness was
 A useful comparison: a 250 g **plough** anchor thrown by a rover held up to about 75 N in dry beach sand, but only after it was dragged 60 cm to bury itself ([ICRA 2025](https://aschepelmann.github.io/papers/ICRA2025.pdf)). In dry sand a plough that digs deeper beats a short screw. A 300 g root type anchor held 119 N upward, with roots 45 cm deep ([2025](https://arxiv.org/pdf/2511.10901)). Depth is what pays.
 
 ## 4. Going in
+
+> **Newer than this section, 24 December:** the table below looks only at the turning force. If the point gets into the ground at all was summed later, with hardness measured by others: in settled garden soil the drills get all the way in in 0 or 1 of 100 places. What the dart holds at the depth it really reaches: [HOLD_THERE](../../docs/next_version/drill_bite/hold_there/HOLD_THERE.md). So "fully in" below means only: the motor would be strong enough.
 
 ### 4.1 Torque
 

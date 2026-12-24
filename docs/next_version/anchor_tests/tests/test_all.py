@@ -175,3 +175,8 @@ def test_no_answer_before_twelve_whole_rounds(tmp_path):
     t, p, f = say(R("dug bed", 1, 11) + R("dug bed", 12, 12, "limit"), "# ended: dug bed\n"); assert "Finished after 12 rounds" in t and "Ended" not in t and A.whole_rounds(p)[0] == 12 and A.chart(p, P, str(tmp_path / "yes.png"), False) is True
     assert A.rounds_words(4, 6) == "4 of 6 rounds, go on, the answer comes after round 6." and A.rounds_words(6, 6) == "" == A.rounds_words(13)
     t = say([f"dry sand,{i},one scoop,1,{i},out," for i in (7, 8, 9, 10)])[0]; assert "4 of 5 rounds, go on, the answer comes after round 5." in t
+def test_one_term_makes_the_low_sum_low():
+    """two_sums.py: only the cohesion factor, and the tines of others that fit the low sum"""
+    import two_sums as T
+    low, high, one, weight = (T.stick(T.terms(a, b), 15) for a, b in (("low", "low"), ("high", "high"), ("low", "high"), ("high", "low"))); assert high > 3 * low and abs(one / high - 1) < .05 and abs(weight / low - 1) < .1
+    for w, m in T.TINE["newton"].items(): assert .8 < m[1] / T.tine(w, "broms") < 1.4 and m[2] / T.tine(w, "hansen") < .4

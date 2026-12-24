@@ -22,7 +22,7 @@ Changes = of 100 imagined months, in so many we would do something else after th
 | Small red screw | sheet Small_screw | 73 | Which machine? None | 17 | 0.14 |
 | Dry run with the sticks | 11 | 45 | The word on page 12, against writing 0.7 | 10 | 0.14 |
 | Big scoop, sand morning 2 | sand sheet | 240 | Which machine? None | 53 | 0.13 |
-| **Stuck cart, sand morning 1** (8 pulls) | 11, 12 | 285 | Which machine? None | **59** | 0.13 |
+| **Stuck cart, sand morning 1** (8 pulls) | 11, 12 | 315 | Which machine? None | **59** | 0.11 |
 | Ribs on the cart | sand sheet | 60 | Ribs on real wheels? Yes | 10 | 0.10 |
 | Broomstick evening | sheet Slip_evening | 120 | Show it in a film? Yes | 20 G | 0.10 |
 | Springs with water bottles | sheet T8 | 75 | Throw one spring away? No | 5 G | 0.04 |

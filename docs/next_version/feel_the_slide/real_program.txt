@@ -1,0 +1,6 @@
+The dart's real program, 1500 pulls of each kind. In time = before 5 cm, 3.3 s. All calculated, soil and rope guessed
+switch                                    false, of 100 good pulls         flat and even              in jerks         nose comes up     turns to one side
+off (today)                                                   45.6      0 in time, never      1 in time, never     54 in time, 2.2 s      0 in time, never
+off, rope still for the first 1.5 s                            1.9      0 in time, never      2 in time, never     87 in time, 1.4 s      0 in time, never
+on (proposal)                                                  0.0      0 in time, never      0 in time, never     83 in time, 1.8 s     85 in time, 1.6 s
+on, rope still for the first 1.5 s                             0.0      0 in time, never      0 in time, never     83 in time, 1.8 s     85 in time, 1.6 s

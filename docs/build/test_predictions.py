@@ -73,6 +73,49 @@ def test_nothing_measured_nothing_written(tmp_path):
     assert not (tmp_path/"out"/"RESULT.md").exists()
 
 
+def test_what_the_weeks_can_answer():
+    t = open(os.path.join(PR, "WHAT_IS_TESTED.md"), encoding="utf-8").read(); L = collect.lines(); old = collect.OLD_()
+    assert t == collect.table() and collect.whole() in t
+    assert not any(collect.page(r) for r in L if r["id"] in old)
+    for k, v in collect.PAGE.items(): assert any(collect.page(r) == str(k) for r in L), k
+    r = next(r for r in L if not collect.page(r) and r["id"] not in old); was = collect.whole(); keep = collect.page
+    try: collect.page = lambda q: "4" if q["id"] == r["id"] else keep(q); assert collect.whole() != was          # nobody can say afterwards that a line did not count
+    finally: collect.page = keep
+
+
+def one(id, ok): r = next(r for r in collect.lines() if r["id"] == id); return dict(r, ok=ok)
+
+
+def test_good_or_only_wide():
+    A, B = "EXPECT-ordinary-150-A", "EXPECT-ordinary-150-B"; q, = score.once([one(A, True), one(B, False)])
+    assert q["ok"] == .5 and q["chance"] == 80
+    d, = score.once([one("DIGIN-SCOOP-30cm-2", True), one("DIGIN-3D-A", True)]); assert d["several"] == 2
+    ids = ["GARDEN-long_screw_by_thick_stick-settled_soil", "GARDEN-long_screw_by_middle_stick-settled_soil", "GARDEN-thick_stick_by_middle_stick-settled_soil", "SAND-two-locked_by_turned", "SAND-last_by_first", "DOOR-yes", "FIRSTHOUR-900-depth", "SAND-turned", "FIRSTHOUR-600-depth", "BITE-ordinary-1000"]
+    say = lambda ok: score.fair_words(score.once([one(i, ok) for i in ids]))
+    assert "**Better than blind.**" in say(True) and "not sure enough" in say(True) and "too sure" in say(False) and "Not shown to be better" in say(False)
+    wide = score.fair(score.once([one("EXPECT-ordinary-150-A", True)])); assert .85 < wide["blind"] < 1          # 4 to 61 mm on a ruler of 61 mm: easy
+    assert "Too early to say" in score.fair_words(score.once([one(ids[0], True)]))
+
+
+def test_a_pull_that_ends_where_the_range_ends():
+    r = one("DRILLPULL-1000", 0); assert score.judge(r, 3, True, 3)[0] == "inside" and score.judge(dict(r, question="", measured=""), 3, True, 3)[0] == "stopped too early to say"
+
+
+def test_sand_morning_of_page_12(tmp_path):
+    head = "# helper_push_kg=0.7\nsoil,round,piece,kg_first_5cm,kg_60_to_120cm,end,note\n"; p = lambda r, k, x: f"dry sand,{r},cart {k},{x},,out,\n"
+    say = lambda t: (tmp_path/"sand_short.csv").write_text(t) and {q["id"]: q for q in score.score(score.Data(str(tmp_path/"no"), str(tmp_path)))}
+    o = say(head+p(1, "locked", 4)+"".join(p(i, "turned", 1.3) for i in range(1, 7))+p(6, "locked", 5))
+    assert o["SAND-two-locked"]["value"] == 4.5 and o["SAND-two-locked_by_turned"]["value"] == 2.25 and o["SAND-last_by_first"]["value"] == 1.25 and o["SAND-under-A"]["ok"] and not o["SAND-under-B"]["ok"]
+    o = say(head+p(1, "locked", 4)+"".join(p(i, "turned", 1.3) for i in range(1, 4))); assert not any(q["judged"] for k, q in o.items() if k.startswith("SAND-") and k != "SAND-push")          # three rounds: nobody looks yet
+
+
+def test_a_drill_test_of_that_day_does_not_count_for_the_newest_lines(tmp_path):
+    import csv; src = score.rows_of(os.path.join(PR, "pretend/testkit/PRETEND_S2.csv"))[:3]; kit = tmp_path/"kit"; kit.mkdir()
+    for day, n in (("2026-12-24", False), ("2026-12-26", True)):
+        with open(kit/"PRETEND_S2.csv", "w", newline="") as f: w = csv.DictWriter(f, list(src[0])); w.writeheader(); w.writerows(dict(r, date=day, lean_deg=20) for r in src)
+        o = {q["id"]: q for q in score.score(score.Data(str(kit), str(tmp_path)))}; assert (o["FLAT-ordinary-150-A"]["value"] is not None) == n
+
+
 def test_the_page_carries_the_mark_of_the_list():
     pypdf = pytest.importorskip("pypdf"); r = pypdf.PdfReader(os.path.join(PR, "PREDICTIONS.pdf")); t = " ".join(p.extract_text() for p in r.pages)
     assert len(r.pages) == 1 and collect.whole() in t.replace(" ", "")+t

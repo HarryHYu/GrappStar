@@ -1,0 +1,56 @@
+CALCULATED. High sum = as in all our papers, low sum = the same programs with the other pressure of the soil.
+
+1. WHICH MACHINE IS WORTH BUILDING, of 100 imagined places: small screw / scoop laid out by hand / none
+   high sum, as printed     2 kg             5 /  34 /  60    the first three screws pass in 10
+   high sum, as printed     3 kg            10 /  32 /  58    the first three screws pass in 20
+   high sum, as printed     5 kg             0 /  24 /  76    the first three screws pass in 0
+   high sum, as printed     3 kg, dug bed   18 /  28 /  55    the first three screws pass in 35
+   low sum                  2 kg             0 /  37 /  63    the first three screws pass in 1
+   low sum                  3 kg             0 /  37 /  63    the first three screws pass in 1
+   low sum                  5 kg             0 /  24 /  76    the first three screws pass in 0
+   low sum                  3 kg, dug bed    0 /  37 /  63    the first three screws pass in 0
+   half of the places each  2 kg             3 /  36 /  62    the first three screws pass in 6
+   half of the places each  3 kg             5 /  34 /  60    the first three screws pass in 11
+   half of the places each  5 kg             0 /  24 /  76    the first three screws pass in 0
+   half of the places each  3 kg, dug bed    9 /  32 /  59    the first three screws pass in 18
+
+2. FIRST HOUR, long point, 0.9 kg of push, cord at the ground, settled soil: middle hold, places that hold 2.5 kg
+   high sum: 1.0 kg, 20 of 100
+   low sum: 0.2 kg, 1 of 100
+
+3. HOLE FIRST, 0.9 kg of push: middle hold, holds 2.5 kg
+   settled loam  wall as strong as before                 high sum: 11.1 kg,  94 of 100
+   settled loam  wall as strong as before                 low  sum:  1.9 kg,  33 of 100
+   settled loam  half of the stickiness, top 1 cm lost    high sum:  4.8 kg,  77 of 100
+   settled loam  half of the stickiness, top 1 cm lost    low  sum:  0.9 kg,   2 of 100
+   dug bed       wall as strong as before                 high sum:  3.9 kg,  80 of 100
+   dug bed       wall as strong as before                 low  sum:  0.8 kg,   1 of 100
+   dug bed       half of the stickiness, top 1 cm lost    high sum:  1.7 kg,  27 of 100
+   dug bed       half of the stickiness, top 1 cm lost    low  sum:  0.4 kg,   0 of 100
+
+4. ONE DRILL PULLED WHERE IT STOPPED, kg at 2 / 3 / 5 / 6 cm, middle garden
+   settled loam  high sum: loose top 0.0 / 0.1 / 0.6 / 0.9   firm top 0.6 / 1.4 / 3.1 / 4.4
+   dug bed       high sum: loose top 0.0 / 0.0 / 0.2 / 0.3   firm top 0.2 / 0.4 / 0.9 / 1.4
+   settled loam  low  sum: loose top 0.0 / 0.0 / 0.1 / 0.2   firm top 0.2 / 0.3 / 0.7 / 0.8
+   dug bed       low  sum: loose top 0.0 / 0.0 / 0.1 / 0.1   firm top 0.1 / 0.1 / 0.2 / 0.3
+
+5. STAKE SET BY HAND, 20 cm deep, middle soil, kg, high / low sum
+    6 mm, sand_damp       5.0 /  1.0
+    6 mm, bed_dug         3.5 /  1.0
+    6 mm, loam_settled   11.0 /  2.3
+   20 mm, sand_damp      10.0 /  2.9
+   20 mm, bed_dug         8.2 /  2.6
+   20 mm, loam_settled   24.5 /  5.6
+
+6. THE DART, all the way in, one middle settled soil, N: sum we used 44, low sum (Broms) 43, high sum upright 178
+
+7. THE DART WHERE IT STOPS, second sum, N, middle (8 of 10 soils); beside it a steel peg 10 mm thick, 10 cm deep
+   settled loam  high sum: 10 (1 to 36); peg 102
+   dug bed       high sum: 18 (3 to 44); peg 33
+   settled loam  low  sum: 3 (1 to 25); peg 17
+   dug bed       low  sum: 15 (2 to 33); peg 6
+
+8. MEASURED BY OTHERS in soil that sticks and rubs, divided by our sums. 1 = fits
+   tines 25 to 102 mm wide, 5 to 15 cm deep, 7 kinds (Swick 1984): high sum 1.0 to 2.0, low sum 2.8 to 9.1
+   shafts 20 cm thick, 1.2 m deep, 20 in 5 soils (Helmers 1997): high sum 0.8 to 1.4, low sum 2.9 to 3.5
+   tines 10 and 51 mm wide, 15 cm deep, 2 kinds, 3 strengths (Manuwa and Ademosun 2007): high sum 0.2 to 0.4, low sum 0.9 to 2.0

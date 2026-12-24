@@ -1,0 +1,18 @@
+CALCULATED. Our guesses were fixed before this and do not change.
+
+1. THICK STICK, SETTLED SOIL, kg
+   low sum (Broms)                                               1.5
+   high sum (Hansen)                                             5.8
+   low sum, only the cohesion factor from the high one           5.8
+   low sum, only the weight term from the high one               1.5
+   high sum, the cohesion factor worked out without friction     1.8
+   Cohesion factor for a stick 25 mm wide, at 1, 4, 8 cm: low 3.2, 3.8, 4.6; high with 30 degrees of friction 11, 21, 30
+
+2. UPRIGHT STEEL TINES, 15 cm DEEP, PULLED SIDEWAYS, MEASURED BY OTHERS, newtons (soft, middle, firm)
+   10 mm wide: measured 127, 160, 290. High sum 741, low sum 148. Measured through high 0.17 to 0.39, through low 0.86 to 1.96
+   51 mm wide: measured 515, 580, 640. High sum 2000, low sum 465. Measured through high 0.26 to 0.32, through low 1.11 to 1.38
+
+3. TENT STAKES, 6 INCH, MEASURED BY OTHERS: loamy 18.7 lb = 83 N, sandy 7.1 lb = 32 N. Our sums, 14 cm deep (GUESSED), 6 to 10 mm thick (GUESSED), high / low
+   settled soil 6 mm: 62 / 12 N   8 mm: 75 / 15 N   10 mm: 86 / 18 N
+   dug bed      6 mm: 20 / 5 N   8 mm: 24 / 7 N   10 mm: 28 / 8 N
+   damp sand    6 mm: 26 / 5 N   8 mm: 30 / 6 N   10 mm: 34 / 8 N

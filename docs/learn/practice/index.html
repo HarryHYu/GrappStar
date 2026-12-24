@@ -709,7 +709,7 @@ const QUESTIONS = [
     nudge: 'What came out when all guesses went into one sum? Say the answer first.',
     pts: ['Most likely not. That is our own answer.',
       'For a stuck 3 kg rover: in 58 of 100 imagined places no machine of ours is worth building.',
-      'In 32 it is a scoop that a person lays down by hand before the crossing. In 10 it is a small screw.',
+      'In 32 it is a scoop that a person lays down by hand before the crossing. In 10 it is a small screw, in none if our lower sum for soil is right.',
       'Nothing that is thrown is among them.',
       'These are guesses pushed through a sum. The garden and the sand decide.'],
     f: ['Then what was the work good for?', 'This needs your own words. A fact that can help: more than 200 guesses were written down before the first test, so every test can prove you wrong.'],
@@ -1503,6 +1503,7 @@ function askPage(q) {
       h('h2', 'Then they ask: ' + q.f[0]), h('p', 'Say your answer out loud again.'), h('button.b', { onclick: e => { follow.hidden = false; e.target.hidden = true; } }, 'Check my answer'), follow,
       h('div.trap', h('b', 'The trap. '), q.trap),
       h('p.quiet', typeof q.read === 'number' ? `To read again: part ${q.read} of the study guide.` : `To read again: ${q.read}.`),
+      /university/.test(q.q + q.pts) ? h('p.quiet', 'The university team of 2025: ', h('a', { href: 'https://doi.org/10.1109/ICRA55743.2025.11128100', rel: 'noopener', style: 'display:inline-block;padding:13px 0' }, 'their paper, ICRA 2025, pages 13443 to 13449'), '.') : null,
       h('h2', 'When should it come back?'), chips, next].filter(Boolean);
   };
   const left = h('div.stack', h('p.who', q.who), h('h1', q.q), nudge, tools, own, open);

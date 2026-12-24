@@ -263,7 +263,7 @@ textarea { display: block; width: 100%; min-height: 58px; margin-top: 6px; paddi
  "f": [["", "Wheels first. Broad wheels with ribs help more than any of these machines, by the sums", "c"],
        ["0.8 kg", "at most, for a machine on a rover of up to 5 kg", "c"],
        ["12 cm", "above the sand, or lower: there the line has to leave, so that the rover does not tip", "c"],
-       ["58 of 100", "imagined places where no machine is worth building at all, for a rover of 3 kg", "c"]],
+       ["58 of 100", "imagined places, rover of 3 kg: no machine is worth building. In about half of them one might still have held", "c"]],
  "x": "Do not say \"just bigger\". And do not hide that the best answer may be to build nothing.", "s": ["docs/report/GrappStar_Report.md 8", "docs/next_version/which_way/README.md"]},
 {"id": "e-motor", "j": "e", "q": "One motor draws, shoots and winds. How can that work?",
  "f": [["", "Forward: a big gear pulls the springs back. A gap in its teeth lets them go", ""],
@@ -377,8 +377,8 @@ textarea { display: block; width: 100%; min-height: 58px; margin-top: 6px; paddi
  "x": "Do not start with the simulation. Start with what you held in your hands.", "own": ["soil", "other"], "s": ["docs/report/GrappStar_Report.md 10"]},
 {"id": "i-product", "j": "i", "q": "When will this rescue a real robot?",
  "f": [["", "Most likely never in this form. That comes from guesses put into one sum", ""],
-       ["58 of 100", "imagined places with a stuck rover of 3 kg: no machine is worth building", "c"],
-       ["32", "of these places: a scoop that a person lays down by hand before. In 10 a small screw. Nothing is thrown", "c"],
+       ["58 of 100", "imagined places, rover of 3 kg: no machine is worth building. In about half of them one might still have held", "c"],
+       ["32", "of these places: a scoop that a person lays down by hand before. In 10 a small screw, in none by the lower soil sum. Nothing is thrown", "c"],
        ["", "What could change it: the sand mornings, the drill and the small screw", ""]],
  "x": "Do not name a date for a product. Name the next test and its date.", "s": ["docs/report/GrappStar_Report.md 8", "docs/next_version/which_way/README.md"]},
 {"id": "i-team", "j": "i", "q": "Why should this team succeed?",
@@ -500,7 +500,7 @@ textarea { display: block; width: 100%; min-height: 58px; margin-top: 6px; paddi
   ["Our program said 49 newtons", "38 N", "settled, moist garden soil, likely 20 to 60 N, drills all the way in. The 49 had been put in", "c"],
   ["In dry sand theirs is better", "75 N", "the university plough in dry beach sand. The drills: 6 N, calculated", "m"],
   ["Screw or plough? We pull both", "", "How many pulls you have done so far, also if it is none", "o"],
-  ["Today it rescues nobody", "58 of 100", "imagined places with a stuck rover of 3 kg: no machine is worth building", "c"],
+  ["Today it rescues nobody", "58 of 100", "imagined places, rover of 3 kg: no machine is worth building. In about half of them one might still have held", "c"],
   ["How it could pay for itself", "", "Who has said yes so far, also if it is nobody", "o"],
   ["Who we are", "", "One thing that each of you made", "o"],
   ["What the prize pays for", "", "The next step and its date. No shot before the police have answered", "o"]
@@ -701,6 +701,7 @@ function facts() {
     h('div', { class: 'had-to' }, h('h2', null, 'What had to be in it'), h('ul', null, mine.map(k => h('li', { class: 'fact mine' }, h('p', null, B.own[k][0]), h('p', { class: 'v' }, S.own[k].trim()))), q.f.map(factRow)),
       h('div', { class: 'trap' }, h('h2', null, 'The trap'), h('p', null, q.x)),
       h('p', { class: 'quiet src' }, 'Notes, not a speech: say it in your own words. Where it stands: ' + q.s.map(where).join(', and ') + '.'),
+      q.f.some(f => /university/.test(f[1])) ? h('p', { class: 'quiet src' }, 'The university team of 2025: their paper, ICRA 2025, pages 13443 to 13449. To find it, type: doi 10.1109/ICRA55743.2025.11128100') : null,
       q.own ? h('div', { class: 'own' }, h('h2', null, 'Your own numbers'), h('p', { class: 'quiet' }, 'Tested or asked since? Write it here. It is saved on this phone, and next time it leads the list above.'), q.own.map(field)) : null),
     h('div', { class: 'marks', role: 'group', 'aria-label': 'How was your answer?' }, Object.entries(MARKS).map(([m, name]) => h('button', { type: 'button', 'data-m': m, on: () => give(m) }, dot(m), name)))));
 }

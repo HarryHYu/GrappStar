@@ -4,6 +4,8 @@
 
 **Nothing has been measured, so this abstract is a plan.** It has no word that sounds like a result. Hand it in like this only where a plan is welcome.
 
+**Note on one fact, for the students.** The frame says "A thrown plough of 250 g held 75 N". In [the paper](https://doi.org/10.1109/ICRA55743.2025.11128100) the plough is made for throwing, but this number came from pulls: it was dragged 60 cm through dry beach sand, then pulled on for up to 60 cm more, and the highest force counts. Say it in your own words. More: [OTHERS_WORK](../../../report/OTHERS_WORK.md).
+
 ---
 
 **Title:** Does a thread help? A plan to pull a printed screw and a plain stick level out of garden soil

@@ -1,22 +1,22 @@
 needed, hours: Diamond core 16, short 11; Conrad 20, short 15
 start          hours for work until Diamond / Conrad   of 100: core  short core | more: red screw  sand  garden whole (half) | Conrad possible, with the whole dart / short
 27 December        41 /  26                         100       100   |            100     25        99 (1)     |   54 / 54
-30 December        34 /  19                         100       100   |            100     24        84 (10)     |    5 / 15
-2 January          26 /  12                         100       100   |             97     21        18 (11)     |    0 / 0
-5 January          19 /   5                          95       100   |             49      3         0 (0)     |    0 / 0
+30 December        34 /  19                         100       100   |            100     24        83 (10)     |    5 / 15
+2 January          26 /  12                         100       100   |             97     20        18 (11)     |    0 / 0
+5 January          19 /   5                          95       100   |             49      2         0 (0)     |    0 / 0
 8 January          12 /   0                           0        73   |              4      0         0 (0)     |    0 / 0
 
 the same, no cable plans at all
 27 December    core 100, short 100, sand 25, screw and garden 0
 30 December    core 100, short 100, sand 25, screw and garden 0
-2 January      core 100, short 100, sand 23, screw and garden 0
-5 January      core 95, short 100, sand 3, screw and garden 0
+2 January      core 100, short 100, sand 22, screw and garden 0
+5 January      core 95, short 100, sand 2, screw and garden 0
 8 January      core 0, short 74, sand 0, screw and garden 0
 
 two hours a day and not three
-27 December    core 100, short 100, screw 100, sand 23, garden 50, Conrad short 52
-30 December    core 100, short 100, screw 96, sand 16, garden 1, Conrad short 1
-2 January      core 85, short 100, screw 65, sand 1, garden 0, Conrad short 0
+27 December    core 100, short 100, screw 100, sand 22, garden 50, Conrad short 52
+30 December    core 100, short 100, screw 96, sand 14, garden 1, Conrad short 1
+2 January      core 85, short 100, screw 66, sand 0, garden 0, Conrad short 0
 5 January      core 1, short 92, screw 34, sand 0, garden 0, Conrad short 0
 8 January      core 0, short 0, screw 0, sand 0, garden 0, Conrad short 0
 

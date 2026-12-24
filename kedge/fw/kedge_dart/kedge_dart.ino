@@ -324,7 +324,7 @@ if(j.restarted_in_flight)return 'It restarted in flight: look at it, then STOP, 
 if(j.link_stopped)return 'It stopped because the WiFi was lost. Stay close, then press AUTO or RELEASE.';
 if(!j.ina_ok||!j.imu_ok)return 'A sensor is missing: do not shoot. Pull the plug and check the wires.';
 if(j.armed)return 'ARMED for the shot: do not touch it. Stay back.';
-if(j.phase==='ANCHORED')return j.ground==='in'&&j.arms_on_stops?'Arms are down. Nobody by the rope, then pull gently and watch. 4 kg (40 N) at most.':j.ground==='not_in'?'NOT in the ground: press RELEASE and shoot somewhere else.':'Not sure it holds: pull only gently by hand, or press RELEASE.';
+if(j.phase==='ANCHORED')return j.arms_on_stops&&j.ground==='in'?'Arms are down. Nobody by the rope, then pull gently and watch. 4 kg (40 N) at most.':j.ground==='not_in'?'NOT in the ground: press RELEASE and shoot somewhere else.':'Not sure it holds: pull only gently by hand, or press RELEASE.';
 if(q==='released')return w.includes('pods_time_limit')||w.includes('leg_jam')?'Released, but LOOK: arms and leg folded? If not, press RELEASE again.':'Released: now you can pull it home.';
 if(j.rest_s)return 'Drill motors hot: wait '+j.rest_s+' s before AUTO. RELEASE works.';
 if(j.batt==='critical')return 'Battery empty: RELEASE if it is in the ground, then charge it.';

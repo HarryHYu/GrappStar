@@ -1,6 +1,11 @@
 CALCULATED, invented gardens. Nothing was measured.
 
-1. HOW MANY PULLS FIT. Of 100 hours, at least so many good pulls: 4: 99, 5: 95, 6: 74, 7: 27
+1. HOW MANY PULLS FIT. Of 100 hours, at least so many good pulls: 4: 98, 5: 87, 6: 52, 7: 4
+   a slow pair, 6 to 8 minutes a pull                4: 95, 5: 72, 6: 23, 7: 0
+   the adult 10 minutes late, everything laid out    4: 96, 5: 76, 6: 31, 7: 0
+   the adult 10 minutes late and slow                4: 92, 5: 60, 6: 1, 7: 0
+   the adult 20 minutes late                         4: 69, 5: 8, 6: 0, 7: 0
+   nothing done the day before                       4: 7, 5: 0, 6: 0, 7: 0
 
 2. COMPARING TWO PIECES. Half of the pulls for each. Of 100 gardens: clear and right / clear and wrong. One pull scatters by 20, 28, 40 %
    true 1.21, one hour, 3 pairs                    11 / 0.2     8 / 0.5     6 / 0.9   our own guess, thick against middle stick, screw against middle stick
@@ -26,15 +31,15 @@ CALCULATED, invented gardens. Nothing was measured.
    firm lawn     high sum  16.4 (8.3 to 27.8)   low sum   3.5 (2.3 to 4.9)   limit 6.4
 
    Settled soil, limit 2.7 kg. Of 100 hours: right / wrong / open / too few pulls
-   the ground is as strong as we assume        scatter 20 %: high sum true  91 /  0.0 /   4 /   5   low sum true  78 /  0.0 /  17 /   5
-   the ground is as strong as we assume        scatter 28 %: high sum true  86 /  0.0 /   9 /   5   low sum true  65 /  0.0 /  30 /   5
-   the ground is as strong as we assume        scatter 40 %: high sum true  76 /  0.0 /  19 /   5   low sum true  48 /  0.1 /  46 /   5
-   the ground may be half or twice as strong   scatter 20 %: high sum true  82 /  1.1 /  12 /   5   low sum true  69 /  4.2 /  21 /   5
-   the ground may be half or twice as strong   scatter 28 %: high sum true  76 /  0.7 /  18 /   5   low sum true  61 /  2.7 /  31 /   5
-   the ground may be half or twice as strong   scatter 40 %: high sum true  67 /  0.5 /  27 /   5   low sum true  50 /  1.6 /  43 /   5
-   the truth is 2.1 kg, near the limit, 28 %: high 0, low 23, open 72, too few 5
-   the truth is 2.7 kg, on the limit, 28 %: high 1, low 2, open 92, too few 5
-   the truth is 3.3 kg, near the limit, 28 %: high 22, low 0, open 72, too few 5
+   the ground is as strong as we assume        scatter 20 %: high sum true  84 /  0.0 /   4 /  13   low sum true  72 /  0.0 /  15 /  13
+   the ground is as strong as we assume        scatter 28 %: high sum true  80 /  0.0 /   8 /  13   low sum true  61 /  0.0 /  26 /  13
+   the ground is as strong as we assume        scatter 40 %: high sum true  71 /  0.0 /  17 /  13   low sum true  47 /  0.0 /  41 /  13
+   the ground may be half or twice as strong   scatter 20 %: high sum true  76 /  0.9 /  11 /  13   low sum true  64 /  4.2 /  19 /  13
+   the ground may be half or twice as strong   scatter 28 %: high sum true  71 /  0.7 /  16 /  13   low sum true  57 /  2.9 /  27 /  13
+   the ground may be half or twice as strong   scatter 40 %: high sum true  63 /  0.5 /  24 /  13   low sum true  47 /  1.4 /  39 /  13
+   the truth is 2.1 kg, near the limit, 28 %: high 0, low 23, open 64, too few 13
+   the truth is 2.7 kg, on the limit, 28 %: high 2, low 2, open 83, too few 13
+   the truth is 3.3 kg, near the limit, 28 %: high 23, low 0, open 65, too few 13
 
 4. HOW WELL IS THE HOLD OF ONE PIECE KNOWN (95 % range, divided and multiplied by), 20 / 28 / 40 %
    5 pulls: 1.28 / 1.42 / 1.64

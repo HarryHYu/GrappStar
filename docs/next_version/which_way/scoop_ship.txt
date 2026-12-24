@@ -1,5 +1,5 @@
-blade outline cm2 | own mass g | g for each cm2 (ship: big one / 24^3)
-  ship       64 |   629 |  9.8
+blade outline cm2 | own mass g | g for each cm2 (ship: 350 g with its instruments, newer paper)
+  ship       64 |   350 |  5.4
   plough    112 |   250 |  2.2
   104 g      92 |   104 |  1.1
   140 g     123 |   141 |  1.1

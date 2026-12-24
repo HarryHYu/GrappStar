@@ -465,7 +465,7 @@ def test_no_old_words():
     for f in SHEETS:
         t = text(f)
         assert not re.search("\u2014", t), (f, "long dash")
-        assert not re.search(r"print_now|HOW_TO_BUILD_1|AFTER_EACH_PLATE(?!_motor)|TEST_DAY_CARD(?!_HAND|_MOTOR)", t), f
+        assert not re.search(r"(?<!pack_v39/)print_now|HOW_TO_BUILD_1|AFTER_EACH_PLATE(?!_motor)|TEST_DAY_CARD(?!_HAND|_MOTOR)", t), f          # print_now of round 11 (soft parts, key) is the right folder, the older one is not
 
 
 # ------------------------------------------------------------------------------------------------ 3. the folder

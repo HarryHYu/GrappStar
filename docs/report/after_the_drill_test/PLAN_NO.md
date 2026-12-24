@@ -2,14 +2,14 @@
 
 **Good, now you know something nobody has measured before: how this drill does in your ground.** The dart was drawn on a guess about the soil. You tested the guess.
 
-**Is it really this door?** This is your plan if at **1 kg** every try stayed under 1 cm after 40 turns, in ordinary ground **and** in the dug bed. Only ordinary ground tried so far? **Then you have no door yet.** Do the first line of the table, then choose. The bed says yes, or the drill stops between 1 and 2 cm? Plan HALF.
+**Is it really this door?** This is your plan if at **1 kg** every try stayed under 1 cm after 40 turns, in ordinary ground **and** in the dug bed. **NO counts only if the drill was also tried in moist or watered ground.** Both dry, or nobody wrote it down: no door yet. **Too dry to say. Water one spot (one can, two evenings before) and try again.** Only ordinary ground tried so far? **Then you have no door yet.** Do the first line of the table, then choose. The bed says yes, or the drill stops between 1 and 2 cm? Plan HALF.
 
 **What is true now, if it stays a no.** This drill does not get into your soil, not even with six times the push the dart has. **So the dart as it is cannot anchor here.** A motor, stronger plastic or a better program does not change that. Do not say the 38 N any more. **Wire nothing: there will be no working whole dart for the two competitions.** The garden mornings, the writing, both films and handing in stay as they are.
 
 | In the calendar | What you do behind this door | Have ready |
 |---|---|---|
 | The drill again | First check: right way round (two dents: right, one dent: left)? Point not broken? Then the other drill, in a second place. Dig a bed there, one spade deep: **only when the cable plans are there and an adult shows the place.** No plans yet? A bucket of loose garden soil is your bed. **At 1 kg: 5 tries beside the bed, 5 in it.** Then the rod test there (NAIL_TEST). Beside the 5 tries in the bed: 5 times only press, do not turn (last page of `BITE_TEST`, 6 minutes). Now choose your door | spade; a nail 4 mm thick, point filed flat; board. Then print: four drill ends, 1.9 h |
-| Garden, first morning | garden pull test, rounds 1 to 6: 18 pulls. Your ground is hard: water it the evening before. The thumb makes no dent, only a fingernail does? Take another place, softer, and write that down | garden plate, spare stick and spare screw |
+| Garden, first morning | garden pull test, rounds 1 to 6: 18 pulls. Your ground is hard: water it two evenings before (GARDEN_DAY). The thumb makes no dent, only a fingernail does? No pulls. Water, or another place, and write that down | garden plate, spare stick and spare screw |
 | Garden, second morning | garden pull test, rounds 7 to 12: 18 pulls, 1.5 h. Rain: one day later | second form |
 | The small screw | all 12 tries. The last three make a hole first: perhaps that is what your ground needs (a guess) | First_week.zip, folder sheets, file Small_screw |
 | The four drill ends (only Diamond: after the hand-in) | **start with 1 kg,** 5 rounds, 1 h. One goes in? Then 5 tries with 150 g: the dart has no more. None goes in? Write that, it is an answer too | the four ends |

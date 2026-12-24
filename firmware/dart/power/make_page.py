@@ -22,39 +22,39 @@ def said(row, start):
 
 
 PAGE = f"""<h1>The first ten minutes with a battery</h1>
-<p class="big">For step D15: the black dart, open, its own two cells in it. <b>Not before 8 January. Never in the plastic dart.</b> The numbers are calculated, nobody has seen them yet. Write yours beside them.</p>
+<p>For step D15: the black dart, open, its own two cells in it. <b>Not before 8 January. Never in the plastic dart.</b> The numbers are calculated, nobody has seen them yet. Two people, about 10 minutes.</p>
 <p class="stop"><b>{said(9, "Hot, hissing")}</b></p>
-<p><b>Only when</b> all twelve lines of BEFORE_THE_FIRST_BATTERY are ticked. An adult is in the room. USB cable out, both antennas on, the dart on tile or concrete. A wooden stick lies there, and a phone on the WiFi KEDGE. One hand stays near the plug. The meter said before: ______ V (7.4 to 8.4).</p>
-{rows(["Minute", "Do", "All is right when", "Mine"],
-      ["<b>0</b>", "ON plug in. Hands away", "<b>nothing moves,</b> no spark, no smell. A small lamp may be on or dark, it proves nothing", ""],
-      ["<b>0 to 1</b>", "hand <b>near</b> each board, not on it", "nothing gets warm in 30 seconds. KEDGE appears after about 10 seconds", ""],
-      ["<b>1</b>", f"open {c('192.168.4.1')}", "IDLE. INA219 ok. BNO085 ok. battery ok", ""],
-      ["<b>2</b>", "read <b>rail</b>", "0 to 0.2 V lower than the meter said. Current 0 to 5 mA: it counts only motors", "____ V"],
-      ["<b>3</b>", "tilt the dart slowly", "roll or pitch follows your hand", ""],
-      ["<b>4 to 5</b>", "wait, look, smell", "video sender warm: normal. 5 V board a little warm. <b>Cells cold</b>", ""],
-      ["<b>6 to 8</b>", f"a finger on the pods motor. Key {c('1')} for 1 second, later key {c('2')}", "it turns, and stops when you let go. 20 to 30 mA. Which way: BENCH_TEST, steps 3 and 5", "___ mA"],
+<p><b>You</b> hold the dart and the <b>ON plug</b>: the small white plug with a loop of wire. Plug in = on, plug out = off. &nbsp; <b>The adult</b> reads each line aloud, looks and smells, and has a phone to call 000. The way to the door is free. &nbsp; <b>Start only when</b> all twelve lines of the card BEFORE_THE_FIRST_BATTERY are ticked, the USB cable is out, both antennas are on, the dart lies on tile or concrete. A wooden stick lies beside it. The meter said: ______ V (7.4 to 8.4).</p>
+{rows(["Minute", "Do", "All is right when", "Yours"],
+      ["<b>0</b>", "ON plug in, then hands off", "<b>nothing moves,</b> no spark, no smell. Small lamps on or dark: both are fine", ""],
+      ["<b>0 to 1</b>", "hand <b>near</b> each board, not on it", "nothing gets warm in 30 seconds", ""],
+      ["<b>1</b>", f"your phone: WiFi KEDGE, password {c('grappstar')}. It says no internet: stay. Open {c('http://192.168.4.1')}", "the page looks like this:<pre>IDLE   idle\nrail 8.2 V  0 mA (peak 0) ...\nINA219 ok  BNO085 ok\nbattery ok 8.2 V  upright ...</pre>", ""],
+      ["<b>2</b>", "read the number after <b>rail</b>", "0 to 0.2 V lower than the meter said", "____ V"],
+      ["<b>3</b>", "tilt the dart slowly", "the numbers after roll and pitch follow", ""],
+      ["<b>4, 5</b>", "wait. Hand near everything again", "video sender (the board with the antenna): warm is normal. 5 volt board: a little warm. <b>Cells: cold</b>", ""],
+      ["<b>6 to 8</b>", "finger on top of the pods motor. On the page hold <b>pods down</b> for 1 second. Then <b>leg out</b>, 1 second", "one motor shaft turns, and stops when you let go. 20 to 30 mA while it turns. Which way it must turn: BENCH_TEST, steps 3 and 5", "___ mA"],
       ["<b>9</b>", "read <b>rail</b> again", "less than 0.2 V lower than in minute 2", "____ V"],
-      ["<b>10</b>", "hold the white socket, plug out", "page: NO ANSWER. Cells still cold", ""])}
-<h2>A wrong picture</h2>
-{rows(["You see", "It means", "Do"],
-      ["<b>something moves by itself</b>", "a motor order on a wrong pad", "<b>plug out.</b> Wire check again"],
-      ["<b>everything dark</b>", "the battery board sleeps, or a contact is open", f"plug out. Wake it as in step D14: <b>{said(30, 'Tape over')}</b>"],
-      ["<b>dark, then back, again and again</b>", "a contact opens for a moment: spring, strip, plate or plug", "plug out. Do not fly it"],
-      ["<b>rail 0.3 V lower or more</b>", "a weak contact, or the meter was read long ago", "plug out, meter again. Same: look at the contacts"],
-      ["<b>INA219 or BNO085 MISSING</b>", "a sensor wire. Both: one that they share. On and off: a loose one", "plug out. Wires 25 to 32"],
-      ["<b>battery low or critical</b>", "cells empty, nothing broken", "plug out, charge"],
-      ["<b>key pressed, 0 mA, nothing turns</b>", "motor wire open, or its driver sleeps", "plug out. Wires 23, 24, 39 to 42"],
-      ["<b>NO ANSWER, but it was good</b>", "the phone left the WiFi, or the dart restarted", "join KEDGE again. Still nothing: plug out"])}
-<h2>Pull the plug at once when</h2>
-<ul><li>a <b>board, wire or motor</b> gets hot, or a motor turns and STOP does not stop it, or you are not sure. Pulling it breaks nothing.</li>
-<li><b>Not when a cell hisses, smells or is hot.</b> Then nobody reaches for the plug: everybody out, 000.</li></ul>
-<p><b>A cell got warm:</b> {said(34, "Only warm")} <b>Cells must come out:</b> {said(28, "Cells out only")}</p>"""
+      ["<b>10</b>", "two fingers hold the white socket, the other hand pulls the ON plug", "the page says NO ANSWER. Cells still cold. Done", ""])}
+<h2>It looks different</h2>
+<p><b>Cells cold? Then always the ON plug out first,</b> and look here. No wire is touched while the plug is in. Wire numbers: see the wiring guide.</p>
+{rows(["You see", "It means", "Then"],
+      ["<b>something moves by itself</b>", "a motor wire on a wrong pad", "do the wire check again"],
+      ["<b>all dark, no KEDGE after 1 minute</b>", "the battery board sleeps, or a contact is open", f"wake it, step D14. <b>{said(30, 'Tape over')}</b>"],
+      ["<b>the page goes and comes back</b>", "a contact opens for a moment: spring, strip, plate or ON plug", "press the plug home by hand, the rear cell with the wooden stick. Not cured: do not fly it"],
+      ["<b>rail 0.3 V lower, or more</b>", "a weak contact", "meter again, then look at the contacts"],
+      ["<b>MISSING</b>", "a sensor wire is loose or off", "wires 25 to 32"],
+      ["<b>battery low, critical</b>", "cells empty, nothing is broken", "charge them"],
+      ["<b>0 mA, no motor turns</b>", "a motor wire is off, or its board sleeps", "wires 23, 24, 39 to 42"])}
+<h2>When to pull the plug</h2>
+<ul><li><b>At once:</b> a board, wire or motor gets hot. A motor runs on after STOP. Or you are not sure: pulling it breaks nothing.</li>
+<li><b>Not when a cell is hot, hisses or smells.</b> Then nobody reaches for the plug: everybody out, 000.</li></ul>
+<p><b>A cell got warm:</b> {said(34, "Only warm")} <b>Taking them out:</b> {said(28, "Cells out only")}</p>"""
 
 
 def build():
-    css = CSS + ".page{padding-top:7mm!important}h1{font-size:17pt!important}td:first-child{min-width:15mm}td:last-child{min-width:17mm}"
+    css = CSS + ".page{padding-top:7mm!important}h1{font-size:17pt!important}td:first-child{min-width:15mm}td:last-child{min-width:16mm}td pre{margin:0;font-size:8.6pt;line-height:1.2;border:0;padding:0;background:none}"
     html = ('<!DOCTYPE html><html lang="en"><meta charset="utf-8"><title>The first ten minutes with a battery</title><style>' + css + '</style><body>'
-            f'<section class="page" style="--f:9.9pt;--g:1.6mm;--p:15mm">{PAGE}<div class="foot"><span>The first ten minutes with a battery</span><span>firmware/dart/power, sums in POWER.md</span></div></section></body></html>')
+            f'<section class="page" style="--f:9.9pt;--g:1.7mm;--p:15mm">{PAGE}<div class="foot"><span>The first ten minutes with a battery</span><span>firmware/dart/power, sums in POWER.md</span></div></section></body></html>')
     assert "\u2014" not in html and "\u2013" not in html
     js = """const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage();await p.goto('file://'+process.argv[2]);
 const r=await p.evaluate(()=>[...document.querySelectorAll('.page')].map(s=>Math.round((s.querySelector('.foot').getBoundingClientRect().top-Math.max(...[...s.children].filter(e=>e.className!='foot').map(e=>e.getBoundingClientRect().bottom)))*25.4/96)));

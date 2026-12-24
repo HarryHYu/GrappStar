@@ -24,8 +24,8 @@ BOOK_REST = ["2. The soft parts", "2. Build and test", "3. Big gear", "3. Build 
 SETS = [
     dict(folder="1_NOW_the_first_three_days", title="Envelope 1: the first three days", when=["today"], pic="docs/build/today/garden_pieces.png",
          goal="At the end you know if one drill bites, the pieces for the garden test are printed, and the motor has its photos.", not_yet="No battery, no springs, no launcher.",
-         files=[("For_a_parent", SAFE + "FOR_A_PARENT.pdf"), ("TODAY", "docs/build/TODAY.pdf"), ("Small_tests_card_read_before_you_pull", SAFE + "SMALL_TESTS_CARD.pdf"), ("Sign_this_before_the_drill_test", "docs/next_version/drill_bite/expect/EXPECT.pdf"),
-                ("Does_one_drill_bite", "docs/next_version/drill_bite/BITE_TEST.pdf", ["The same test with the printed guide", "With the guide: what changes"], "This page is enough. Pages 2 and 3, a printed guide, are left out here."), ("Pull_it_before_you_take_it_out", "docs/next_version/drill_bite/PULL_IT_THERE.pdf"), ("Photos_of_the_wiper_motor", "base/stages/0_measuring_card/0_measuring_card.pdf"),
+         files=[("For_a_parent", SAFE + "FOR_A_PARENT.pdf"), ("+Have_it", "docs/build/HAVE_IT/HAVE_IT.pdf"), ("TODAY", "docs/build/TODAY.pdf"), ("Small_tests_card_read_before_you_pull", SAFE + "SMALL_TESTS_CARD.pdf"), ("Sign_this_before_the_drill_test", "docs/next_version/drill_bite/expect/EXPECT.pdf"),
+                ("Does_one_drill_bite", "docs/next_version/drill_bite/BITE_TEST.pdf", ["The same test with the printed guide", "With the guide: what changes"], "This page is enough. Pages 2 and 3, a printed guide, are left out here."), ("Pull_it_before_you_take_it_out", "docs/next_version/drill_bite/PULL_IT_THERE.pdf"), ("+No_luggage_scale_a_stick_shows_the_kilos", "docs/build/HAVE_IT/PULL_WITHOUT_A_SCALE.pdf"), ("Photos_of_the_wiper_motor", "base/stages/0_measuring_card/0_measuring_card.pdf"),
                 ("For_an_adult_letter_to_the_police", SAFE + "LETTER_FIREARMS_REGISTRY.md"),
                 ("Print_this_first", "docs/next_version/faster_print/PRINT_THESE_NEXT.pdf", ["Print these next In this order", "If a print goes wrong", "These wait They lie"]),
                 ("Small_screw_for_a_free_hour", "docs/next_version/set_before/machine/FIRST_HOUR.pdf")],
@@ -74,13 +74,28 @@ CSS = """@page{size:A4;margin:15mm 16mm}body{font:14pt/1.4 "Liberation Sans",Ari
 p{margin:0 0 2mm}.k{display:inline-block;width:5mm;height:5mm;border:1.4pt solid #000;margin-right:3mm;vertical-align:-.7mm}img{display:block;margin:4mm auto;max-width:100%;max-height:72mm}ol{margin:0;padding-left:8mm}li{margin:0 0 1.2mm}.w{border:2pt solid #000;padding:3mm 4mm}"""
 
 
+def number(files):
+    """[(number, letter, sheet)]. A + before the name: a sheet that came later. It is called 1b behind sheet 1, so that no other number moves: calendar, thin folder and many sheets say "sheet 3"."""
+    o, i = [], 0
+    for f in files:
+        i += not f[0].startswith("+")
+        o.append((i, "b" * f[0].startswith("+"), (f[0].lstrip("+"), *f[1:])))
+    return o
+
+
 def wide(s):
     """envelope 3 keeps its short numbers 1 to 9 (links on the phone pages point to them), also with sheets 10 and 11"""
-    return min(len(s["files"]), 9) if s.get("short_numbers") else len(s["files"])
+    n = number(s["files"])[-1][0]
+    return min(n, 9) if s.get("short_numbers") else n
 
 
-def name(i, f, n=0):
-    return f"{i:0{2 if n > 9 else 1}d}_{f[0]}" + (".html" if f[1].endswith(".html") else ".pdf")
+def names(s):
+    """[(name in the folder, sheet)] of one envelope"""
+    return [(name(i, f, wide(s), b), f) for i, b, f in number(s["files"])]
+
+
+def name(i, f, n=0, b=""):
+    return f"{i:0{2 if n > 9 else 1}d}{b}_{f[0]}" + (".html" if f[1].endswith(".html") else ".pdf")
 
 
 def first(i, n):
@@ -148,7 +163,7 @@ def cover(b, s, rows, dst):
     h = f"<!DOCTYPE html><html lang=en><meta charset=utf-8><title>{x(s['title'])}</title><style>{CSS}</style><h1>{x(s['title'])}</h1>"
     h += "<p><b>Open it today.</b></p>" if s["when"] == ["today"] else f"<p><b>Open this when{' one of these is true' * bool(s.get('any'))}:</b></p>" + "".join(f"<p><i class=k></i>{x(w)}</p>" for w in s["when"])
     h += f"<img src='file://{os.path.join(ROOT, s['pic'])}'><p>{x(s['goal'])}</p><p class=w><b>{x(s['not_yet'])}</b></p><h2>Inside, in this order</h2><ol>"
-    h += "".join(f"<li>{x(n)}, {p}</li>" for n, p in rows) + "</ol>" + (f"<p style='margin-top:3mm'>{x(s['more'])}</p>" if s.get("more") else "") + "".join(f"<p><b>{x(a)}</b> {x(b)}</p>" for a, b in s.get("bad_week", []))
+    h += "".join(f"<li>{x(n)}, {p}</li>" if k.isdigit() else f"<div><b>{k}.</b> {x(n)}, {p}</div>" for n, p, k in rows) + "</ol>" + (f"<p style='margin-top:3mm'>{x(s['more'])}</p>" if s.get("more") else "") + "".join(f"<p><b>{x(a)}</b> {x(b)}</p>" for a, b in s.get("bad_week", []))
     tmp = os.path.join(HERE, ".cover.html")
     with open(tmp, "w", encoding="utf-8") as f:
         f.write(h)
@@ -185,9 +200,9 @@ def main():
             d = os.path.join(OUT, s["folder"])
             os.makedirs(d)
             rows = []
-            for j, f in enumerate(s["files"], 1):
-                n = copy(f, os.path.join(d, name(j, f, wide(s))))
-                rows.append((f[0].replace("_", " "), say(n)))
+            for w, f in names(s):
+                n = copy(f, os.path.join(d, w))
+                rows.append((f[0].replace("_", " "), say(n), w.split("_")[0].lstrip("0")))
                 total[s["folder"]] = total.get(s["folder"], 0) + n
             cover(b, s, rows, os.path.join(d, first(i, wide(s))))
         b.close()

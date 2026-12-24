@@ -279,8 +279,8 @@ def test_the_help_page_still_says_what_the_sheets_say():
 
 
 def test_sheet_numbers_on_today_and_the_covers():
-    files = {s["folder"][0]: [f[0] for f in s["files"]] for s in MS.SETS}
-    n = lambda e, w: files[e].index(w) + 1
+    files = {s["folder"][0]: {f[0]: i for i, b, f in MS.number(s["files"])} for s in MS.SETS}
+    n = lambda e, w: files[e][w]
     t = text("docs/build/TODAY.pdf")
     c = {s["folder"][0]: " ".join([s["goal"], s["not_yet"], s.get("more", ""), *s["when"]]) for s in MS.SETS}
     top = {f[0]: f[3] for s in MS.SETS for f in s["files"] if len(f) > 3}
@@ -340,7 +340,7 @@ def test_no_sheet_twice_and_not_too_many():
             for i in keep:
                 assert (f[1], i) not in seen, (f[1], "page", i + 1, "lies in envelope", seen[(f[1], i)], "and", e)
                 seen[(f[1], i)] = e
-    assert count["1"] <= 13 and count["2"] <= 16 and count["3"] <= 27, count      # 27: four of them are the pictures of the supports
+    assert count["1"] <= 15 and count["2"] <= 16 and count["3"] <= 27, count      # 27: four of them are the pictures of the supports
 
 
 def test_envelope_1_is_the_first_three_days_and_nothing_else():
@@ -348,7 +348,7 @@ def test_envelope_1_is_the_first_three_days_and_nothing_else():
     for f in ("docs/safety/FOR_A_PARENT.pdf", "docs/safety/SMALL_TESTS_CARD.pdf", "docs/build/TODAY.pdf", "docs/next_version/soil_hardness/NAIL_TEST.pdf"):
         assert len(PdfReader(R(f)).pages) == 1, (f, "must stay one page")
     assert "Never push harder than 1 kg" in PdfReader(R("docs/next_version/drill_bite/BITE_TEST.pdf")).pages[0].extract_text().replace("\n", " "), "the safety line of the drill sheet belongs on page 1"
-    assert len(MS.SETS) == 6 and len(MS.SETS[0]["files"]) <= 10
+    assert len(MS.SETS) == 6 and len(MS.SETS[0]["files"]) <= 12
     days = " ".join(text(f"docs/report/after_the_drill_test/PLAN_{n}.pdf") for n in ("YES", "HALF", "NO"))
     assert days.count("NAIL_TEST") >= 3 and any("NAIL_TEST" in f[1] for f in MS.SETS[1]["files"])
 
@@ -434,7 +434,7 @@ def test_the_folder_is_up_to_date():
     for i, s in enumerate(MS.SETS):
         d = os.path.join(MS.OUT, s["folder"])
         files = s["files"]
-        want = [("", None)] + [(MS.name(j, f, MS.wide(s)), f) for j, f in enumerate(files, 1)]
+        want = [("", None)] + MS.names(s)
         have = {os.path.relpath(os.path.join(a, q), d) for a, _, c in os.walk(d) for q in c}
         assert have == {MS.first(i, MS.wide(s))} | {w for w, f in want if f}, say + s["folder"]
         for w, f in want:

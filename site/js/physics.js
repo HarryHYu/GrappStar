@@ -189,24 +189,24 @@ export function programPull({ springs, dist, rail = 34 }) {
 
 // Do the drills get into the ground at all? Two teams worked it out separately and do not agree. Nothing here is measured.
 // PUSH: what one drill has along its own length, in N, for a pull on the rope of 0, 1 and 3 N (second sum; the first says 0.2 and 1.6).
-// need: the push one drill needs, in N. share: how many of 100 such soils let it in, middle values, at a rope pull of `at` N.
-// one = docs/next_version/soil_hardness/HARDNESS.md, table 2 and books.txt (both drills all the way in; 0, 200 and 300 g on the rope)
-// two = docs/review/attack_dart/SOIL_SECOND_OPINION.md and its evidence (one drill past the first 20 mm). At 1 N: middle of its two runs.
-// Hard, dry ground was in neither sum. It counts as a no, because in firm lawn, which is softer, both already say "mostly not" with a slack rope.
+// need: the push one drill needs for its first 2 cm in 90 seconds, in N, 8 of 10 soils. share: in how many of 100 such soils it gets past 2 cm, at a rope pull of `at` N.
+// Both sums are read from docs/next_version/drill_bite/turning/expect.json (corrected on 24 December: how much turning helps was measured by others).
+// A pull that drags the dart away counts as let go. That is why a harder pull does not help more.
+// Hard, dry ground counts as a no: in firm lawn both sums already say "mostly not" at every pull.
 export const PUSH = { at: [0, 1, 3], lo: [.17, .3, 1.3], hi: [.25, .7, 1.8] };
-const AT1 = [0, 1.96, 2.94], AT2 = [0, 1, 3];
+export const AT = [0, 1, 2, 3];
 export const BITE = {
-  loam: { one: { need: [5, 30], at: AT1, lo: [0, 0, 0], hi: [0, 0, 0] }, two: { need: [.1, 6], at: AT2, share: [10, 22, 50] } },
-  bed:  { one: { need: [1.9, 11], at: AT1, lo: [0, 0, 0], hi: [0, 7, 35] }, two: { need: [0, 2.5], at: AT2, share: [30, 53, 85] } },
-  damp: { one: { need: [0, 2.2], at: AT1, lo: [8, 28, 42], hi: [80, 88, 93] }, two: { need: [0, .7], at: AT2, share: [50, 81, 95] } },
-  sand: { one: { need: [.5, 2.2], at: AT1, lo: [2, 23, 38], hi: [27, 68, 80] }, two: { need: [0, .1], at: AT2, share: [100, 100, 100] } },
+  loam: { one: { need: [0.8, 7.1], share: [3, 15, 6, 3] }, two: { need: [0.1, 3.1], share: [16, 26, 25, 16] } },
+  bed:  { one: { need: [0.3, 2.9], share: [15, 40, 16, 15] }, two: { need: [0, 1], share: [46, 81, 61, 46] } },
+  damp: { one: { need: [0, 0], share: [100, 100, 100, 100] }, two: { need: [0, 0.7], share: [71, 94, 71, 71] } },
+  sand: { one: { need: [0, 0.2], share: [97, 100, 97, 97] }, two: { need: [0, 0.2], share: [99, 100, 99, 99] } },
 };
 const along = (x, xs, ys) => { let i = 1; while (i < xs.length - 1 && x > xs[i]) i++; const t = Math.max(0, Math.min(1, (x - xs[i - 1]) / (xs[i] - xs[i - 1]))); return ys[i - 1] + (ys[i] - ys[i - 1]) * t; };
 export const YES = 50, NO = 20;                              // both sums at least YES: it probably gets in. Both at most NO: it probably stays out. Our choice.
 export function bite({ soil, pull }) {
   const push = [along(pull, PUSH.at, PUSH.lo), along(pull, PUSH.at, PUSH.hi)], b = BITE[soil];
   if (!b) return { push, end: 'out' };
-  const one = (along(pull, b.one.at, b.one.lo) + along(pull, b.one.at, b.one.hi)) / 2, two = along(pull, b.two.at, b.two.share);
+  const one = along(pull, AT, b.one.share), two = along(pull, AT, b.two.share);
   return { push, one: { need: b.one.need, share: one }, two: { need: b.two.need, share: two }, end: Math.min(one, two) >= YES ? 'in' : Math.max(one, two) <= NO ? 'out' : 'open' };
 }
 

@@ -115,7 +115,7 @@ All forces are **calculated** unless marked. Low, best and high values in bracke
 - **Case 2 shows it.** For 40 kg on 28 degrees, the steepest part in that report: about 219 (202 to 254) N at the start of slipping, 288 (184 to 461) N dug in with turning wheels, 531 (461 to 808) N dug in with dead wheels. Their winch held 500 N in the workshop. By these sums it was strong enough early, and at its limit once the wheels no longer helped. How deep the wheels were and how steep it was at that spot is not told, so this is only a fit, not a proof.
 - **Corners eat the pull.** Friction 0.3 (0.2 to 0.5, guessed):
 
-| The rope goes round corners | A pull at the far end grows by |
+| The rope goes round corners | You must pull this many times harder |
 |---|---|
 | straight | 1 |
 | 90 degrees in all | 1.6 (1.4 to 2.2) |

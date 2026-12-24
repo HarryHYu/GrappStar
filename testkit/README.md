@@ -44,11 +44,14 @@ In this order. The times are guesses, nobody has done the tests yet.
 | S3 | The small screw by hand: does it hold 2.5 kg? | `docs/next_version/set_before/TEST_SHEET.pdf`, part 1 | print the slide, try the long point, or stop |
 | S4 | Does the hand winch pull the stuck cart out? | `docs/next_version/winch_rescue/WINCH_RESCUE.pdf` | it works, it does not, five more pulls, or first cure the hand that pushes the cart |
 
+- **S2 has three tries turned the wrong way.** Door YES counts only if the right way gets at least 1 cm deeper: else the hand did it, not the thread. The paper sheet has no lines for them yet. **S3:** the long point is a second chance, so all 3 have to hold.
+- **When something goes wrong** (cord slips, two numbers, rain, a screw that turns on the spot): one short rule each stands on the page of the test.
 - **Your guess comes first.** Before the first try of every kind the page asks what you think. Only then it shows our prediction. The same in T2 and T9.
 - A number outside the expected range is asked once. If it is true, press again.
 - Dirty or wet hands: the screen stays on during a try where the phone allows it, a double tap does not press the next screen, and Back is also at the bottom for the thumb. **None of this was tried on a real phone.**
 - No net in the garden: open the page at home and leave it open. As a file it needs no net at all.
-- Is the phone locked in the middle of a number? It is still there when you come back.
+- **Nothing gets lost** when the phone locks, throws the page away, or two pages are open: every key is kept at once, half tries too, and a running clock goes on. A number that was put right on one page is not written over by the other. Tested by killing the page 60 times in a computer browser, **not on a real phone**.
+- **Send all results** on the first page: one tap, one text file for reading and for the program. Where a phone cannot send, it saves the file or copies the text.
 - The limits between "digs", "digs too little" and "slides" are guesses. They stand in `SMALL` of `analyse.py`, beside the predictions.
 - The sand test with the cart has its own page, `docs/next_version/anchor_tests/results/ENTER_PULLS.html`.
 
@@ -63,7 +66,7 @@ In this order. The times are guesses, nobody has done the tests yet.
 | hard lawn | no single number, 10 to 60 N, the drills may stop half way | 230 N, likely 45 to 420 N (stop at 15 kg) |
 | dry hard ground, gravel | no number, the drills may not bite | no number |
 
-**Calculated, never tested. The hold counts only if the drills get into the ground, and the first 2 cm are the open question: two independent sums give anything from 0 to 50 % for ordinary garden soil with a gentle pull, more in a freshly dug bed or damp sand. A test of 20 minutes by hand decides it.** (`docs/next_version/soil_hardness/HARDNESS.md` and `docs/review/attack_dart/SOIL_SECOND_OPINION.md`.) So T1 comes before T2. In T2 a dart that does not get in counts as 0, also in the main question.
+**Calculated, never tested. The hold counts only if the drills get into the ground, and the first 2 cm are the open question: by two sums the drill passes them in about 15 to 25 of 100 settled garden soils with a gentle pull, in 40 to 80 of 100 freshly dug beds and in over 90 of 100 damp sands. The 38 N are for drills about 5 cm deep. Where they really stop, only 6 to 8 of 100 settled soils hold that much, 14 to 42 if the top 2 cm are firm. (Corrected on 24 December with turning tests by others.) A test of 20 minutes by hand decides it.** (`docs/next_version/soil_hardness/HARDNESS.md` and `docs/review/attack_dart/SOIL_SECOND_OPINION.md`.) So T1 comes before T2. In T2 a dart that does not get in counts as 0, also in the main question.
 
 These results would prove the sums wrong: a dug bed over 35 N, settled soil under 20 N, dry sand 16 N or more. `analyse.py` says so by itself. A wrong prediction is a good result too. Do not change the prediction afterwards.
 
@@ -133,11 +136,11 @@ Open `enter.html` on the phone or on a laptop. Choose a test, press the big butt
 
 - **Dart against plough:** the page draws the order by lot, in small groups with two of each. It keeps that order. It shows only the next one, so nobody can pick. Every try gets its own spot.
 - **After every try** you see all your numbers beside the prediction, how many are still missing, and one plain sentence. The sums are the same as in `analyse.py`. A test holds one against the other.
-- **Nothing can be deleted.** A spoiled try gets a reason, stays in the list and is not counted. A typing mistake can be put right. The old number stays beside the new one, with day and time.
+- **Nothing can be deleted.** A spoiled try gets a reason, stays in the list and is not counted. The page writes down if it was marked before or after the number was seen. **Every answer is worked out with and without the spoiled tries. If they disagree, page and program say "open".** A typing mistake can be put right. The old number stays beside the new one, with day and time.
 - **Results** is one sheet with everything measured so far: photograph it, or copy it as text for the logbook. The check code belongs to exactly these numbers. Write it into the logbook. `analyse.py` works it out again and says so if somebody changed the file.
 - **Paste it into a chat** if you like. Both the page and `analyse.py` find the numbers again, also with words round them. For `analyse.py` save the chat text as a .txt file in `data/`.
 - **Copy** gives everything as one text (JSON) or one test as a table (CSV). Do that every evening and put it into `data/`. Two phones? Put both texts into `data/`, or read one into the other.
-- **Practice** has its own numbers. They are only in the memory of the page, they cannot be copied, and they are gone when you end it.
+- **Practice** has its own numbers. They stay up to three hours if the phone throws the page away. They cannot be copied, and they are gone when you end it.
 
 The numbers stay in that browser. If the page cannot keep them, it says so at the top: then copy before you close it. On an iPhone a page opened from the Files app may show up but not work. Then use a laptop, or open the page from a website.
 
@@ -169,6 +172,7 @@ cd testkit && ../kedge/.venv/bin/python -m pytest -q tests
 node testkit/tests/enter_sums_test.js          the sums of the page against analyse.py
 node testkit/tests/enter_app_test.js           two whole T2 and T9 as on a phone, and in a locked frame
 node testkit/tests/enter_page_test.js          all other steps, wrong numbers, files
+node testkit/tests/kill_test.js                kills the page at 60 random presses, two pages, clock, sending, contrast and size of buttons
 node testkit/tests/small_tests_test.js         the small tests S1 to S4: every verdict, the phone locked, the way through a chat
 ```
 

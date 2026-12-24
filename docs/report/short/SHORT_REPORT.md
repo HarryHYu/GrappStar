@@ -44,7 +44,7 @@ Some of the best numbers are not ours. They come from people who really pulled.
 - A plain tent stake of 14 grams, set by hand, held **108 N** in sandy soil and 243 N in firmer garden soil. That is more than anything we have drawn. But it needs a person who pushes it in.
 - A wheel that is locked and dragged through dry sand needs nearly its whole weight as pull: 0.84 to 0.97 of it.
 
-The last number changed our view. A robot whose wheels are locked is very hard to free, for any small anchor. If the wheels roll freely, it may need half as much, and if something turns them slowly while the rope pulls, about a third. **May:** that is our judgement. We have found nobody who measured it on a robot that is dug in.
+The last number changed our view. A robot whose wheels are locked is very hard to free, for any small anchor. If the wheels roll freely, it may need a bit more than half as much, and if something turns them slowly while the rope pulls, about a third. **May:** that is our judgement. We have found nobody who measured it on a robot that is dug in.
 
 Who gets stuck at all? We read 25 public reports. Only 3 of those robots were in loose soil. Most hung on pipes, rails and rubble, or sat in mud. Our anchor would have helped none of the 25.
 
@@ -58,7 +58,7 @@ By everything we know today, in this order:
 4. **A small screw, set before the crossing.** The robot turns it into firm ground, drives on and pays out line. If it gets stuck, it winds itself back. For one day this was our favourite. But by newer sums a robot of 3 kilograms gets it only 2 to 4 centimetres deep.
 5. **Not our present machine.** It weighs about 6 kilograms, and its line pulls from so high up that a small robot would fall on its nose first.
 
-We put all our guesses for a robot of 3 kilograms into one sum. In 54 of 100 imagined places no machine of ours is worth building, in 36 it is the scoop, in 10 the screw. For heavier robots it looks worse. That is not the answer we hoped for. But we found it before the launcher was built.
+We put all our guesses for a robot of 3 kilograms into one sum. In 58 of 100 imagined places no machine of ours is worth building, in 32 it is the scoop, in 10 the screw. For heavier robots it looks worse. That is not the answer we hoped for. But we found it before the launcher was built.
 
 ## What will be measured in January
 
@@ -68,10 +68,10 @@ No more drawing until these boxes are full. Our guess stands beside each box, wr
 
 | Test | Our guess | Measured | Date |
 |---|---|---|---|
-| **One drill of the dart, turned into the garden by hand,** pushed with 150 grams. Does it pull itself in? | 0 to 2 of 3 tries | ____ of ____ | |
+| **One drill of the dart, turned into the garden by hand,** pushed with 150 grams. Does it pull itself in? | 0 to 3 of 3 tries | ____ of ____ | |
 | **The small screw, turned in by hand,** pushed like a 3 kilogram robot can, 0.9 kilograms. How deep? | 2 to 4 cm | ____ cm | |
 | **A cart of 5 kilograms, sunk in dry sand.** Pull with locked wheels | 5.0 kilograms | ____ kg | |
-| The same cart, wheels free | 2.5 kilograms | ____ kg | |
+| The same cart, wheels free | 2.8 kilograms | ____ kg | |
 | The same cart, a helper turns the wheels | 1.7 kilograms | ____ kg | |
 | **A heavier scoop, 140 grams, laid out by hand** in the same sand | 5.5 kilograms | ____ kg | |
 

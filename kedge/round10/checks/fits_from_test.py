@@ -19,5 +19,6 @@ old=dict(cover_side=0.15,deck1_side=0.20,leg_hex=0.06,run=0.40)
 for k in new: print("%-11s %.2f %s"%(k,new[k],"(as in the file)" if new[k]==old[k] else "<- change (file: %.2f)"%old[k]))
 over=[k for k,h in (("cover_side",.40),("deck1_side",.25),("leg_hex",.15),("run",.60)) if new[k]>=h]
 if over: print("AT ITS LIMIT, the printer is off by more than the parts can take, print the test pieces again first:",", ".join(over))
+print("\nThe drills, the key, the soft pieces and the camera dummy do not depend on these numbers.")
 print("\nto try it without touching the file:  KOV_FIT='%s' python kedge_v37.py OUT"%json.dumps({k:v for k,v in new.items() if v!=old[k]}))
 print("The test print is grey plastic. Black nylon comes out a little different: print the small pin and the leg's end in black first, and try them.")

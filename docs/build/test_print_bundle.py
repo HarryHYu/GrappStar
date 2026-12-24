@@ -19,8 +19,8 @@ def test_folder_page_and_zip_belong_together():
 
 def test_the_check_finds_a_wrong_number(monkeypatch):
     real = B.said()
-    monkeypatch.setattr(B, "said", lambda: {**real, 1: (real[1][0] + 20, real[1][1])})
-    assert any("01_" in q for q in B.quick())
+    monkeypatch.setattr(B, "said", lambda: {**real, "1a": (real["1a"][0] + 20, real["1a"][1])})
+    assert any("01a_" in q for q in B.quick())
 
 
 def test_what_must_wait_lies_in_the_wait_folder():

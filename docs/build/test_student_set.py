@@ -286,19 +286,21 @@ def test_sheet_numbers_on_today_and_the_covers():
     top = {f[0]: f[3] for s in MS.SETS for f in s["files"] if len(f) > 3}
     card, bat, emer = n("1", "Small_tests_card_read_before_you_pull"), n("4", "Battery_card"), n("4", "Emergency_card")
     says = [(t, [f"First read sheet {card}, the safety card, and sign sheet {n('1', 'Sign_this_before_the_drill_test')}.", f"Sheets {n('1', 'Does_one_drill_bite')} and {n('1', 'Pull_it_before_you_take_it_out')}.", f"(sheet {n('1', 'Print_this_first')})", f"sheet {n('1', 'Small_screw_for_a_free_hour')}, is for a free hour",
-                 f"sheets {n('1', 'For_a_parent')} and {n('1', 'For_an_adult_letter_to_the_police')}.", "The launcher waits: envelope 3", "Envelope 2 says how it goes on"]),
+                 f"sheets {n('1', 'For_a_parent')} and {n('1', 'For_an_adult_letter_to_the_police')}.", "The launcher waits: " + MS.where("3"), "Your plan: " + MS.where("2")]),
             (c["1"], [f"Today: sheets 2 to {n('1', 'Photos_of_the_wiper_motor')}.", f"sheets {n('1', 'For_a_parent')} and {n('1', 'For_an_adult_letter_to_the_police')}."]),
-            (c["2"], [f"envelope 1, sheet {n('1', 'Does_one_drill_bite')})", "sheet 2, 3 or 4", f"(sheet {n('2', 'Four_new_drill_ends')})", f"Sheet {n('2', 'Salt_test_before_the_big_scoop')}: free evenings only", f"(envelope 3, sheet {n('3', 'Ten_drops_of_the_small_scoop')})", f"(envelope 1, sheet {card})"]),
-            (c["3"], [f"only sheet {n('3', 'Start_the_launcher')}", f"sheets {n('3', 'Start_the_launcher')} to {n('3', 'BOOK_1_rules_and_plate_1')} alone", f"sheets {n('3', 'Sand_test_two_mornings')} and {n('3', 'Sand_days_step_by_step')}, with the safety card (envelope 1, sheet {card})"]),
-            (c["4"], [f"Sheets {n('4', 'The_four_plates')}, {n('4', 'Build_the_motor_side')} and {n('4', 'Wire_the_launcher')} only when", f"read sheet {bat} first", f"Sheet {emer}, the emergency card", "open envelope 5"]),
-            (c["5"], [f"emergency card (envelope 4, sheet {emer})"]),
-            (c["6"], [f"(envelope 3, sheet {n('3', 'Second_evening_ask_the_dart')})", f"battery card (envelope 4, sheet {bat})", f"tipping test (sheet {n('6', 'Launcher_on_the_rover')})"]),
+            (c["2"], [MS.where("Does_one_drill_bite"), "sheet 2, 3 or 4", f"(sheet {n('2', 'Four_new_drill_ends')})", f"Sheet {n('2', 'Salt_test_before_the_big_scoop')}: free evenings only", MS.where("Ten_drops_of_the_small_scoop"), MS.where("Small_tests_card_read_before_you_pull")]),
+            (c["3"], [f"only sheet {n('3', 'Start_the_launcher')}", f"sheets {n('3', 'Start_the_launcher')} to {n('3', 'BOOK_1_rules_and_plate_1')} alone", f"sheets {n('3', 'Sand_test_two_mornings')} and {n('3', 'Sand_days_step_by_step')}, with the safety card ({MS.where('Small_tests_card_read_before_you_pull')})"]),
+            (c["4"], [f"Sheets {n('4', 'The_four_plates')}, {n('4', 'Build_the_motor_side')} and {n('4', 'Wire_the_launcher')} only when", f"read sheet {bat} first", f"Sheet {emer}, the emergency card", "open " + MS.where("5")]),
+            (c["5"], [f"emergency card ({MS.where('Emergency_card')})"]),
+            (c["6"], [f"({MS.where('Second_evening_ask_the_dart')})", f"battery card ({MS.where('Battery_card')})", f"tipping test (sheet {n('6', 'Launcher_on_the_rover')})"]),
             (top["Garden_test"], [f"form is sheet {n('2', 'Garden_test_form')},", f"step by step sheet {n('2', 'Garden_day_step_by_step')},", f"for the evening sheet {n('2', 'Evening_chart_for_the_garden_test')} "]),
-            (top["Electronics_evenings_when_it_rains"], [f"battery card (sheet {bat}) first"]), (top["BOOK_1_plates_2_to_8"], [f"(envelope 3, sheet {n('3', 'BOOK_1_rules_and_plate_1')})"])]
-    for p in ("YES", "HALF", "NO"):          # the plans say in which envelope a sheet lies
-        w = [f"(NAIL_TEST): sheet {n('2', 'How_hard_is_the_ground')} here", f"sheets {n('2', 'Garden_test')} to {n('2', 'Evening_chart_for_the_garden_test')} here", f"envelope 1, sheet {card}.", f"envelope 3, sheets {n('3', 'The_dart_in_one_evening')} and {n('3', 'Dart_clean_and_try')}."]
-        w += [] if p == "YES" else [f"drill ends: sheet {n('2', 'Four_new_drill_ends')} here", f"Salt test: sheet {n('2', 'Salt_test_before_the_big_scoop')} here", f"envelope 3, sheets {n('3', 'Sand_test_two_mornings')} and {n('3', 'Sand_days_step_by_step')}."]
-        w += [] if p == "NO" else [f"ONE_MOTOR: envelope 6, sheets {n('6', 'One_drill_in_the_soil')} and {n('6', 'One_motor_turns_the_plastic_dart')}.", f"battery card (envelope 4, sheet {bat})", "No battery cell ever goes into the plastic dart"]
+            (top["Electronics_evenings_when_it_rains"], [f"battery card (sheet {bat}) first"]), (top["BOOK_1_plates_2_to_8"], [MS.where("BOOK_1_rules_and_plate_1")])]
+    f = lambda w: MS.where(w, zip_first=False)
+    short = lambda w: f(w).split("file ")[1]
+    for p in ("YES", "HALF", "NO"):          # the plans say in which folder a sheet lies
+        w = [f"rod test {short('How_hard_is_the_ground')}", f"{short('Garden_test')} to 09", f"for all of them: {f('Small_tests_card_read_before_you_pull')}", f"{f('The_dart_in_one_evening')} and {short('Dart_clean_and_try')}", f"{f('Sand_test_two_mornings')} and {short('Sand_days_step_by_step')}"]
+        w += [] if p == "YES" else [f"drill ends {short('Four_new_drill_ends')}", f"Salt test {short('Salt_test_before_the_big_scoop')}"]
+        w += [] if p == "NO" else [f"ONE_MOTOR: {f('One_drill_in_the_soil')} and {short('One_motor_turns_the_plastic_dart')}", f"battery card ({f('Battery_card')})", "No battery cell ever goes into the plastic dart"]
         says.append((text(f"docs/report/after_the_drill_test/PLAN_{p}.pdf"), w))
     bad = [(x[:40], w) for x, ws in says for w in ws if w not in x]
     assert not bad, bad
@@ -319,7 +321,7 @@ SAFETY = [("1", "Never push harder than 1 kg"), ("1", "Stop at 3 kg"), ("1", "An
           ("2", "Glasses on"), ("2", "An adult is there for every pull above 5 kg"), ("2", "Never wrap the cord round your hand"), ("2", "Stop the pull"), ("2", "Never a battery cell in the plastic dart"), ("2", "Stop at 4.5 kg"), ("2", "No nylon"),
           ("3", "Never a battery cell in the plastic dart"), ("3", "never swing arms or leg by hand, that breaks the gears"), ("3", "never a hammer"), ("3", "about 5 mm wide, melt none"), ("3", "No spring goes on in this book"), ("3", "away from your fingers"), ("3", "Never drop or throw"), ("3", "Stop at 15 kg"), ("3", "Stop at 6 kg"), ("3", "An adult is there"),
           ("4", "an adult is at home and awake"), ("4", "CALL 000"), ("4", "Never USB and battery on the same board"), ("4", "count for every plate"), ("4", "Tests 4 to 6 need springs"),
-          ("5", "the police have answered in writing"), ("5", "Nobody in front"), ("5", "20 m long and 10 m wide"), ("5", "The adult keeps the four spring pins"), ("5", "Never let go of the crank"), ("5", "emergency card (envelope 4"), ("5", "Risk assessment: spring launcher"),
+          ("5", "the police have answered in writing"), ("5", "Nobody in front"), ("5", "20 m long and 10 m wide"), ("5", "The adult keeps the four spring pins"), ("5", "Never let go of the crank"), ("5", "emergency card (folder 4"), ("5", "Risk assessment: spring launcher"),
           ("6", "Never a battery cell in the plastic dart"), ("6", "first the battery card"), ("6", "The two bare ends never touch"), ("6", "No battery cell and no board in the dart"), ("6", "No pull on the rover before the tipping test"), ("6", "All twelve ticked"), ("6", "No gloves, no long hair"), ("6", "Battery out before you touch the drill")]
 
 
@@ -452,3 +454,36 @@ def test_the_folder_is_up_to_date():
                 assert f[3] in t and pages(f[1])[0][:200] in t, say + w
             else:
                 assert open(os.path.join(d, w), "rb").read() == open(R(f[1]), "rb").read(), say + w
+
+
+# ---- sheets are called by folder and file (or by their place in the zip), never "envelope 4". Papers that still say it, with who repairs them. The list may only get shorter
+STILL = {"docs/build/today_page/today.html": "helper/fix-it", "docs/build/thin/THIN_FOLDER.pdf": "helper/attack-beginner", "docs/build/thin/ONLY_DIAMOND.pdf": "helper/attack-beginner"}
+READS = sorted({f[1] for s in MS.SETS for f in s["files"]} | set(STILL) | {"docs/build/fix_it/fix_it.html", "docs/build/START_HERE.pdf", "docs/build/GrappStar_Build_Guide.pdf", "docs/next_version/faster_print/print_these_next/00_READ_THIS_FIRST.pdf"})
+
+
+@pytest.mark.parametrize("f", [f for f in READS if os.path.exists(R(f))])
+def test_no_paper_says_envelope(f):
+    said = re.findall(r".{0,40}\benvelopes?\b.{0,30}", " ".join(text(f).split()), re.I)
+    said = [q for q in said if not re.search(r"stamp|post|letter in an envelope", q, re.I)]
+    assert bool(said) == (f in STILL), (f, said[:3]) if said else (f, "is repaired: take it out of STILL")
+
+
+def test_the_covers_do_not_say_envelope():
+    t = " ".join(" ".join([s["title"], s["goal"], s["not_yet"], s.get("more", ""), *s["when"], *(b for _, b in s["bad_week"]), *(f[3] for f in s["files"] if len(f) > 3)]) for s in MS.SETS)
+    assert "nvelope" not in t and "@(" not in t
+
+
+def test_every_folder_and_file_that_a_paper_names_is_there():
+    """in the papers written by hand, and in all that is made from where()"""
+    have = {s["folder"]: {os.path.splitext(n)[0] for n, _ in MS.names(s)} for s in MS.SETS}
+    n = 0
+    for f in [f for f in READS if os.path.exists(R(f))] + MS.HAND:
+        for m in re.finditer(MS.NAMED, " ".join(text(f).split())):
+            assert m[4] + m[5] in have[m[2]], (f, m[0], "run: make_student_set.py words")
+            n += 1
+    assert n
+    z = os.path.dirname(R("docs/next_version/faster_print/print_these_next/sheets/x"))
+    for src, name in MS.in_zip().items():
+        assert os.path.exists(os.path.join(z, name + ".pdf")), name
+    with pytest.raises(KeyError):
+        MS.where("No_such_sheet")

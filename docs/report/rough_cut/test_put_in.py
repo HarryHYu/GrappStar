@@ -39,7 +39,7 @@ SHAPES = {   # name: (how it is made, corners expected, width / height expected)
 
 
 def one(fn, letter="E", tmp=None, note="", **k):
-    x = dict(file=os.path.basename(fn), path=str(fn), take=None, turn=k.get("turn", 0), **p.probe(str(fn))); x["from"] = p.second(note); return p.ready(letter, x, str(tmp), p.filters())
+    x = dict(file=os.path.basename(fn), path=str(fn), take=None, turn=k.get("turn", 0), **p.probe(str(fn))); x["from"] = p.second(note); return p.ready(letter, x, str(tmp))
 
 
 @pytest.fixture(scope="module")

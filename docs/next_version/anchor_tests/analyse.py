@@ -80,17 +80,28 @@ def goes_on(t, m):
     a, b = m["ratio"] * m["low"] if "low" in m else None, t["ratio"] * t["high"] if "high" in t else None; w = [f"long screw / {n}: {c['ratio']:.2f} x {c[k]:.2f} = {p:.3f}, {'1 or more' if p >= 1 else 'under 1'}" if n[0] == "m" else f"long screw / {n}: {c['ratio']:.2f} x {c[k]:.2f} = {p:.3f}, {'1 or less' if p <= 1 else 'over 1'}" for n, c, k, p in (("middle stick", m, "low", a), ("thick stick", t, "high", b)) if p is not None]
     return a is not None and a >= 1 or b is not None and b <= 1, "; ".join(w)
 def next_step(pulls):
-    """one line: go on, finished, stop, or eight more rounds. Nothing if the long screw was not pulled against a stick"""
+    """the answer first, in plain words, then a second line with the sums ("Why: "). Go on, finished, stop, or eight more rounds. Nothing if the long screw was not pulled against a stick"""
     main = [p for p in pulls if p["piece"] in ("thick stick", "long screw", "middle stick")]; kinds = {p["piece"] for p in main if p["round"] <= 15}
     if "long screw" not in kinds or len(kinds) < 2: return None
-    first = [p for p in main if p["round"] <= STEP1]; top = max(p["round"] for p in first if p["round"] <= 15); good = lambda P: ("between" if t.get("high", 9) < 1 < m.get("low", 0) else "yes" if m.get("low", 0) > 1 else "no" if t.get("high", 9) < 1 else "") if (t := compare(P, *TWO_STEPS[0], steps=False)) and (m := compare(P, *TWO_STEPS[1], steps=False)) else ""
-    if top < 12: return f"Next: round {top} of 12. The answer counts after round 12: go on, also if it looks clear now."
-    if k := good(first): return f"Next: nothing. 12 rounds gave the answer: {ANSWER[k]} Finished."
+    first = [p for p in main if p["round"] <= STEP1]; top = max(p["round"] for p in first); good = lambda P: ("between" if t.get("high", 9) < 1 < m.get("low", 0) else "yes" if m.get("low", 0) > 1 else "no" if t.get("high", 9) < 1 else "") if (t := compare(P, *TWO_STEPS[0], steps=False)) and (m := compare(P, *TWO_STEPS[1], steps=False)) else ""
+    kept = {(p["round"], p["piece"]) for p in first if p["end"] in ("out", "limit")}; here = {p["round"] for p in first}; lost = {p["round"] for p in first if (p["round"], p["piece"]) not in kept}; whole = sum(any((r, n) in kept for n in ("thick stick", "middle stick")) and (r, "long screw") in kept for r in here - lost); gap = min(here) - 1      # rounds are counted, not read off the highest number: a spoiled one is done again, and a second phone has only its own
+    if whole < 12 and top == max(p["round"] for p in main): return f"Go on: {whole} of 12 rounds are whole{f', {len(lost)} spoiled' if lost else ''}.{f' Round 1 is' if gap == 1 else f' Rounds 1 to {gap} are' if gap else ''}{' missing here: on another phone, or typed as another ground?' if gap else ''} The answer comes after 12, also if it looks clear now."
+    if k := good(first): return f"{answer(k, first)} Finished after 12 rounds, no more pulls needed.\nWhy: {sums(first)}."
     on, w = goes_on(*(compare(first, *q, steps=False) for q in TWO_STEPS)); more = {p["round"] for p in main if p["round"] > STEP1 and p["end"] in ("out", "limit")}
-    if not on: return f"Next: stop. Not decided and under half way ({w or 'too few usable rounds'}). The answer: no clear difference in this ground."
-    if len(more) < 8: return f"Next: 8 more rounds on another day, numbers 41 to 48 ({len(more)} done). Not decided, but half way or more ({w})."
-    return f"Next: nothing. This was the last look: {ANSWER[good(main)] if good(main) else 'not decided. That is an answer too.'}"
-ANSWER = {"yes": "the long screw held clearly more than the middle stick.", "no": "the long screw held clearly less than the thick stick.", "between": "the long screw held more than the middle stick and less than the thick stick."}
+    if not on: return f"No clear winner in this ground. {answer('', first)}Stop here, more rounds would hardly change it.\nWhy: not decided and under half way. {w or 'Too few usable rounds'}."
+    if len(more) < 8: return f"Not clear yet, but close: 8 more rounds on another day, numbers 41 to 48 ({len(more)} done).\nWhy: not decided, but half way or more. {w}."
+    k = good(main); return f"{answer(k, main) if k else 'No clear winner in this ground, also after 20 rounds. That is an answer too. ' + answer('', main).strip()} Finished, this was the last look.\nWhy: {sums(main)}."
+ANSWER = {"yes": "The screw thread helps.", "no": "Take the thick stick, not the screw.", "between": "The screw thread helps, but a thick stick holds more."}
+def held(c, n):
+    """how much more or less, and in how many rounds. floor(x + .5) rounds as the page does"""
+    p = math.floor((c["ratio"] - 1) * 100 + .5); k = c["wins"] if p >= 0 else c["below"]
+    return f"{f'about {p} % more than' if p > 0 else f'about {-p} % less than' if p < 0 else 'as much as'} the {n} ({'higher' if p >= 0 else 'lower'} in {k} of {c['rounds']} rounds)"
+def answer(k, P):
+    t, m = (compare(P, *q, steps=False) for q in TWO_STEPS)
+    if k == "yes" and t.get("low", 0) > 1: return f"Use the long screw. It held {held(m, 'middle stick')} and {held(t, 'thick stick')}."
+    L = [(c, n) for c, n, w in ((m, "middle stick", ("yes", "between", "")), (t, "thick stick", ("no", "between", ""))) if k in w and "ratio" in c]
+    return (ANSWER[k] + " " if k else "") + (f"The long screw held {' and '.join(held(c, n) for c, n in L)}." if L else "") + ("" if k or not L else " ")
+def sums(P): return "; ".join(f"long screw / {n}: {c['ratio']:.2f} times, true value between {c['low']:.2f} and {c['high']:.2f} (97 of 100)" for c, n in zip((compare(P, *q, steps=False) for q in TWO_STEPS[::-1]), ("middle stick", "thick stick")) if "ratio" in c) or "too few usable rounds"
 def compare(pulls, a, b, steps=True):
     """A / B, round by round in the same soil: mean ratio and the range in which the true one lies with 97 % (the two questions) or 95 % (all other pairs), t test on the logs"""
     if steps and (a, b) in TWO_STEPS: pulls = two_steps(pulls)[0]
@@ -98,7 +109,7 @@ def compare(pulls, a, b, steps=True):
     top = SAME_STOP.get((a, b), 99); ok = [r for r in R if A[r]["end"] == B[r]["end"] == "out" and max(A[r]["kg"], B[r]["kg"]) < top and A[r]["kg"] > 0 and B[r]["kg"] > 0]; lost = len(R) - len(ok)
     if len(ok) < ENOUGH: return dict(rounds=len(ok), lost=lost)
     d = [math.log(A[r]["kg"] / B[r]["kg"]) for r in ok]; n = len(d); m, s = st.mean(d), st.stdev(d); w = (T985 if (a, b) in TWO_STEPS else T975)[min(n - 1, 30)] * s / math.sqrt(n)
-    return dict(rounds=n, lost=lost, ratio=math.exp(m), low=math.exp(m - w), high=math.exp(m + w), scatter=s / math.sqrt(2))
+    return dict(rounds=n, lost=lost, wins=sum(x > 0 for x in d), below=sum(x < 0 for x in d), ratio=math.exp(m), low=math.exp(m - w), high=math.exp(m + w), scatter=s / math.sqrt(2))
 
 
 def report(pulls, P, invented):
@@ -118,7 +129,7 @@ def report(pulls, P, invented):
                 if min(map(len, X)) < ENOUGH: continue
                 m = lambda x, k: f"{st.median(p[k] or 0 for p in x):.2f}"
                 o.append(f"  {a} against {b}, both numbers: first 5 cm {m(X[0], 'first')} against {m(X[1], 'first')} kg, after 60 cm {m(X[0], 'late')} against {m(X[1], 'late')} kg (0 = it had come out). Say both, never only one.")
-        if next_step(here): o.append("  " + next_step(here))
+        if next_step(here): o.append("  " + next_step(here).replace("\n", "\n  "))
         if two_steps(here)[1]: o.append("  Rounds 1 to 12 had ended the test. The rounds from 41 on are not used for the long screw against the two sticks.")
         for a, b in PAIRS:
             c = compare(here, a, b)

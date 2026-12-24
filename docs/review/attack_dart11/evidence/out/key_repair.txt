@@ -1,0 +1,35 @@
+finger y 8.35 to 9.55, 1.20 thick: overlap on its way 0.00 mm3, least air 0.20 mm, breaks at 5 N sideways
+finger y 8.35 to 9.90, 1.55 thick: overlap on its way 0.31 mm3, least air 0.00 mm, breaks at 8 N sideways
+finger y 8.35 to 10.30, 1.95 thick: overlap on its way 2.75 mm3, least air 0.00 mm, breaks at 13 N sideways
+finger y 7.90 to 9.55, 1.65 thick: overlap on its way 2.26 mm3, least air 0.00 mm, breaks at 10 N sideways
+finger y 7.90 to 9.90, 2.00 thick: overlap on its way 2.56 mm3, least air 0.00 mm, breaks at 14 N sideways
+finger y 7.90 to 10.30, 2.40 thick: overlap on its way 5.01 mm3, least air 0.00 mm, breaks at 20 N sideways
+finger y 7.60 to 9.55, 1.95 thick: overlap on its way 6.77 mm3, least air 0.00 mm, breaks at 13 N sideways
+finger y 7.60 to 9.90, 2.30 thick: overlap on its way 7.08 mm3, least air 0.00 mm, breaks at 19 N sideways
+finger y 7.60 to 10.30, 2.70 thick: overlap on its way 9.52 mm3, least air 0.00 mm, breaks at 26 N sideways
+finger y 7.30 to 9.55, 2.25 thick: overlap on its way 11.28 mm3, least air 0.00 mm, breaks at 18 N sideways
+finger y 7.30 to 9.90, 2.60 thick: overlap on its way 11.59 mm3, least air 0.00 mm, breaks at 24 N sideways
+finger y 7.30 to 10.30, 3.00 thick: overlap on its way 14.04 mm3, least air 0.00 mm, breaks at 32 N sideways
+finger y 7.10 to 9.55, 2.45 thick: overlap on its way 14.23 mm3, least air 0.00 mm, breaks at 21 N sideways
+finger y 7.10 to 9.90, 2.80 thick: overlap on its way 14.54 mm3, least air 0.00 mm, breaks at 28 N sideways
+finger y 7.10 to 10.30, 3.20 thick: overlap on its way 16.99 mm3, least air 0.00 mm, breaks at 36 N sideways
+
+thicker only at the root, from x0 to the plate:
+   x0 152.50, y0 7.10: overlap 9.75, air 0.00
+   x0 152.50, y0 7.60: overlap 4.65, air 0.00
+   x0 152.50, y0 8.00: overlap 0.52, air 0.00
+   x0 153.50, y0 7.10: overlap 6.95, air 0.00
+   x0 153.50, y0 7.60: overlap 3.32, air 0.00
+   x0 153.50, y0 8.00: overlap 0.37, air 0.00
+   x0 154.50, y0 7.10: overlap 4.14, air 0.00
+   x0 154.50, y0 7.60: overlap 1.99, air 0.00
+   x0 154.50, y0 8.00: overlap 0.22, air 0.00
+   x0 155.50, y0 7.10: overlap 1.34, air 0.00
+   x0 155.50, y0 7.60: overlap 0.66, air 0.00
+   x0 155.50, y0 8.00: overlap 0.07, air 0.00
+   x0 156.50, y0 7.10: overlap 0.00, air 0.20
+   x0 156.50, y0 7.60: overlap 0.00, air 0.20
+   x0 156.50, y0 8.00: overlap 0.00, air 0.20
+   x0 157.05, y0 7.10: overlap 0.00, air 0.20
+   x0 157.05, y0 7.60: overlap 0.00, air 0.20
+   x0 157.05, y0 8.00: overlap 0.00, air 0.20

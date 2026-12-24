@@ -68,6 +68,8 @@ States: *idea* = text and sums. *Drawn* = the shape exists. *Printable* = a prin
 | Question | The paper that counts | State | What the student does |
 |---|---|---|---|
 | **One machine worth building, or none?** | [WHICH_WAY](which_way/README.md), one page: [PDF](which_way/WHICH_WAY.pdf). The sum in words: [RULES](which_way/RULES.md). What would prove it wrong: [BREAK_IT](which_way/BREAK_IT.md). Wheels measured by others: [WHEELS_MEASURED](which_way/WHEELS_MEASURED.md). Measured while they pull: [WHEELS_WHILE_PULLING](which_way/WHEELS_WHILE_PULLING.md) | guesses pushed through a sum | nothing. It says which test decides most: small screw, then sand day |
+| My rover is stuck, what now? | [STUCK_CARD](which_way/STUCK_CARD.pdf), paper card, two on one page. Sources and test: [README](which_way/stuck_card/README.md) | calculated, read by six invented readers, never used outside | print it, one into the bag |
+| Will an anchor free my rover? | [the page for a phone](which_way/anchor_page/WILL_AN_ANCHOR_HELP.html), where its numbers come from: [README](which_way/anchor_page/README.md) | calculated from guesses, tested against the sources at 30 places | nothing. Try your rover in it |
 | **How does January end, and in which order are the tests best?** | [JANUARY](which_way/JANUARY.md), one page: [PDF](which_way/JANUARY.pdf) | a game on paper, calculated from guesses | nothing. The two real calendars are in it |
 | Which system for a rover of 2 to 10 kg? | [SYSTEM_SUM](SYSTEM_SUM.md), as a picture: [map](system_sum/map/README.md) | idea | nothing |
 | Which system for a robot of 17 kg, and **in which order are all tests done?** | [NEXT_VERSION](NEXT_VERSION.md), section 7. What is a guess in it: [CHECK](CHECK.md) | idea | nothing |
@@ -111,6 +113,8 @@ Every sheet of the envelopes was asked: who holds it, when, and what happens if 
 | What a print looks like after 20 minutes, 1 hour, half way, at the end | [WHAT_IT_SHOULD_LOOK_LIKE](faster_print/look/WHAT_IT_SHOULD_LOOK_LIKE.pdf), also in the zip | next to the printer |
 | What to do when a print goes wrong | [PRINT_THESE_NEXT](faster_print/PRINT_THESE_NEXT.pdf), page 3, also in the zip | when a print looks odd |
 | Take the supports off the dart without breaking it | [TAKE_THE_SUPPORTS_OFF](faster_print/supports/TAKE_THE_SUPPORTS_OFF.pdf), reasons in the [README](faster_print/supports/README.md) | before you clean the big dart plate, glasses on |
+| A piece of the plastic dart broke: print it again, or build on? | [SPARE_PIECES](faster_print/spares/SPARE_PIECES.pdf), also in the zip, folder spare_dart_pieces | when something snapped |
+| One piece of the launcher broke, or a long print stopped half way | [LAUNCHER_PIECES](faster_print/launcher_pieces/LAUNCHER_PIECES.pdf), any single piece: [README](faster_print/launcher_pieces/README.md) | when it happens |
 | Which piece falls over first, hot days, which roll | [PRINT_RISKS](faster_print/risks/PRINT_RISKS.md) | before a print, only if you want to know why |
 | The drill test with a bottle that pushes | [BITE_TEST](drill_bite/BITE_TEST.pdf), pages 2 and 3 | only if you print the drill guide |
 | Garden test: all predictions, and what the numbers prove | [GARDEN_PULL_TEST](anchor_tests/GARDEN_PULL_TEST.pdf), page 3 | after the last garden morning |

@@ -26,3 +26,15 @@ Do it again: `node scripts/phone_budget_test.js --table FILE`. It goes red above
 | Website, try | 1.4 | 5 |
 | Website, data | 1.4 | 5 |
 | Website, story | 1.5 | 5 |
+
+## What a phone loads before anybody touches the page
+
+MEASURED in Chromium at 390 x 844, 24 December 2026, packed as a web host does, about 4 seconds on a fast line. The three heaviest things now wait:
+
+| What | Before | Now | When it loads |
+|---|---|---|---|
+| Films page, the one minute film (3.1 MB) | 5.5 MB | 2.4 MB | when somebody presses play |
+| Front page, the 3D film (3.9 MB) | 4.2 MB | 0.4 MB | with the first touch or scroll |
+| Dart page, the 3D model (3.9 MB) | 4.7 MB | 0.8 MB | when somebody scrolls to it |
+
+Not changed: help page 3.1 MB, Build it in 3D 2.7 MB (one file each, their buttons work long before the end), dart viewer 1.6 MB. All others are under 1 MB. On a computer the 3D film still loads at once.

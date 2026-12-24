@@ -24,6 +24,13 @@ def test_all_48_fields_as_on_the_sheet():
 def test_nothing_from_outside(): assert not re.search(r"https?:|//\w+\.|src=|@import|url\(|fetch|XMLHttp|cookie|localStorage|beacon", T)
 
 
+def browser():
+    """is there a browser for node on this machine? (GitHub's fast tests have none)"""
+    try: return subprocess.run(["node", "-e", "require('playwright')"], capture_output=True, env={**os.environ, "NODE_PATH": subprocess.check_output(["npm", "root", "-g"], text=True).strip()}).returncode == 0
+    except OSError: return False
+
+
+@pytest.mark.skipif(not browser(), reason="no browser on this machine")
 def test_on_a_small_phone():
     out = json.loads(node("""const {chromium}=require('playwright');(async()=>{const b=await chromium.launch(),c=await b.newContext({viewport:{width:320,height:568},offline:true}),p=await c.newPage(),e=[];p.on('pageerror',x=>e.push(''+x));
 await p.goto('file://%s');const r={};r.wide=await p.evaluate(()=>document.documentElement.scrollWidth);r.high=await p.evaluate(()=>document.documentElement.scrollHeight);r.first=await p.innerText('#out');

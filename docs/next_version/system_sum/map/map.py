@@ -29,7 +29,7 @@ for k, m in enumerate(M): a.text(k+.5, -.12, f'{m} kg', ha='center', va='top', f
 a.text(4, -.48, 'mass of the rover', ha='center', va='top', fontsize=11, color=SOFT)
 f.text(.035, .197, 'How sure?', fontsize=12, weight='bold', color=INK); l = f.add_axes([.125, .185, .84, .036]); l.set_xlim(0, 100); l.set_ylim(0, 1); l.axis('off')
 for x, k in zip((0, 24, 54, 77), SURE): l.add_patch(Rectangle((x, .1), 3.4, .8, fc=SURE[k][0], ec='#2370cd', lw=1.1, ls=(0, (4, 3)) if k == 'guess' else '-')); l.text(x+4.2, .5, SURE[k][2], va='center', fontsize=12, color=INK)
-for y, h, t in ((.137, 'What we can do:', 'on paper, free a rover of 2 to 5 kg, dug in on level sand, wheels turning, with a thrown scoop. It slips in 1 to 4 of 10 simulated sands.'),
+for y, h, t in ((.137, 'What we can do:', 'on paper, free a rover of 2 to 5 kg, dug in on level sand, wheels turning, with a thrown scoop. We guess that it slides in 15 of 100.'),
                 (.100, 'What we cannot:', 'free any rover with dead wheels, or one dug in on a slope. Today\'s dart (about 6 N) and a small screw (4 N) hold too little in dry sand.'),
                 (.063, 'The one test:', 'pull a stuck cart with blocked and with turning wheels. It would replace the guess in both rows "dug in, wheels turn".')): f.text(.035, y, h, fontsize=12, weight='bold', color=INK); f.text(.168, y, t, fontsize=11.6, color=INK)
 f.text(.035, .022, '"15° uphill": the way out leads up. Downhill is easier than level. Helper: another rover on firm ground, with a rope. Half as much again in reserve. The scoop\'s launcher is drawn, not built.', fontsize=9, color=SOFT)

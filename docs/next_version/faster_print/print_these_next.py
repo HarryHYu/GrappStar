@@ -18,7 +18,7 @@ L = [("garden_first_three", "", GP + THREE, "{n} pieces for the garden", "Now, f
      ("garden_other_six", "", GP + SIX, "{n} more for the garden", "Can wait, for a third garden day", "Wide screw, thin stick, the dart's drill, a plate, two ploughs. The garden sheet shows all nine on one plate: they are the same. Both files together {both}.", "Cut off the brim and the thin foot under the folded plough.", dict(layer=.28, brim=8)),
      ("small_screw_and_key", "", N + "set_before/machine/FIRST_HOUR_plate_PLA.3mf", "One small screw and a key", "Now. For one hour in the garden", "Does a small screw hold in your garden? You turn it in with the key, then pull with a luggage scale.", "Break the thin stand off, file the point sharp. The head must slide into the key: if not, scrape the slot flat. Then the sheet Small screw in the folder sheets.", None),
      ("white_card", "", "base/stages/0_measuring_card/measuring_card.3mf", "White card", "Now. Take the <b>white</b> roll", "The open wiper motor lies in it while you take photos. The photos measure the motor.", "It lies flat on the table, no corner curls up. The lines are easy to see.", dict(plastic="PLA")),
-     ("wheels_and_scoops", "", N + "wheel_test/table_plate_common_PLA.3mf", "Small cart, scoops and plough", "Now. For one evening at the kitchen table", "For a box of salt. Does a stuck rover get out more easily when its wheels turn?", "Brims off. Snap the post off the plough's arm, file the stubs flat. Then the sheets Wheel test and Scoop test.", None),
+     ("wheels_and_scoops", "", N + "wheel_test/table_plate_common_PLA.3mf", "Small cart, scoops and plough", "Can wait. For a free evening", "For a box of salt. Does a stuck rover get out more easily when its wheels turn?", "Brims off. Snap the post off the plough's arm, file the stubs flat. Then the sheets Wheel test and Scoop test.", None),
      ("drill_guide", "", N + "drill_bite/guide/DRILL_GUIDE_PLA.3mf", "Guide for the drill, {n} parts", "Now. It helps with the drill test", "A bottle of water pushes the drill instead of your hand, a tube keeps it straight. So every try gets the same push.", "The rod slides through the tube and turns easily. How to build it: page 2 of the sheet Does one drill bite.", dict(layer=.28, brim=8, again=True)),
      ("small_dart_plate_hard", "", DART + "round11_try_today_hard_pieces_PLA.3mf", "Small dart plate, hard", "Now. Fits in well after 1a", "An open box, a dummy battery, a key for the ON plug, a small tail cover. <b>Never a real battery in the open box.</b>", "Cut the rims off flush, clean the slots. Then the sheet Small dart plate. Printed it before, without a dummy? Ask for one in the chat.", dict(plastic="PLA")),
      ("small_dart_plate_soft", "", DART + "round11_try_today_soft_pieces_TPU.3mf", "Small dart plate, soft", "Right after number 6, with the soft roll", "Soft bridge, soft rings, a soft collar, a soft dummy for the camera.", "The two small bridges stand on a tiny foot. Both there and not bent? Brim off, strings off.", dict(plastic="TPU", brim=3)),
@@ -46,6 +46,9 @@ def wider(f, mm, names):
 sha = lambda f: hashlib.sha256(open(f, "rb").read()).hexdigest()
 WORD = "zero one two three four five six seven eight nine ten eleven twelve".split()
 SHEETS = [("Small_dart_plate.pdf", "kedge/pack_v39/print_now/TRY_TODAY_small_plate.pdf"), ("Small_screw.pdf", N + "set_before/machine/FIRST_HOUR.pdf"), ("Wheel_test_do_this_first.pdf", N + "wheel_test/WHEEL_TEST_SHEET.pdf"), ("Scoop_test.pdf", N + "table_test/TABLE_TEST_SHEET.pdf"), ("What_it_should_look_like.pdf", N + "faster_print/look/WHAT_IT_SHOULD_LOOK_LIKE.pdf")]          # the kitchen test is in none of the student's envelopes
+def spares():
+    """the folder spare_dart_pieces: made by spares/make.py, one page and the ready files, not in the order list"""
+    d = os.path.join(H, "spares"); return [("spare_dart_pieces/00_THIS_BROKE.pdf", d + "/SPARE_PIECES.pdf")] + [("spare_dart_pieces/" + q["file"], f"{d}/ready/{q['file']}") for q in json.load(open(d + "/spares.json"))["files"]]
 TAG = "1a 1b 2 3 4 5 6 7 8 9 10 11a 11b 12 13a 13b 13c 13d 13e 14".split()          # the garden plate and the winch come in two halves
 assert len(TAG) == len(L)
 def name(t, k): return ("0" + t if len(t.rstrip("abcde")) == 1 else t) + f"_{k}.3mf"
@@ -79,7 +82,8 @@ WRONG = f"""<h1>If a print goes wrong</h1><p class=t style="border:1.5pt solid #
 <p class=t><b>Skip</b> means: stop one piece, the others go on. Look for "Skip Objects" on the printer's screen or in the phone app. We could not check it on your printer. Not there? Pause and ask in the chat.</p>
 <p class=t><b>Print only what is missing:</b> open the file again, click each piece you do not need, press Delete, slice. One piece of 01a takes 1 h to 1 h 20. All three are ready only in the last minutes: a print that stops before leaves nothing whole.</p>
 <p class=t><b>File 01b, six pieces:</b> the same signs. The dart's drill and the thin stick fall most easily. Stopped early? The small plate is whole after 45 minutes, the flat plough after 2 hours, the other four in the last ten minutes. The first garden day does not need any of them.</p>
-<p class=t><b>The other files:</b> the same five signs. Up to 90 minutes: just print it again. Longer: print the failed piece alone. Fine hairs on the soft plastic are normal.</p>"""
+<p class=t><b>The other files:</b> the same five signs. Up to 90 minutes: just print it again. Longer: print the failed piece alone. Fine hairs on the soft plastic are normal.</p>
+<p class=t><b>A piece of the plastic dart broke?</b> Look in the folder <b>spare_dart_pieces</b>, at 00_THIS_BROKE first: most breaks need no new print.</p>"""
 def order(P):
     """the one list of what comes when; hours of everything in 'now' from the slicer's minutes"""
     now = [p for p in P if not p["folder"] and p["tag"] != "1b"]; h = (sum(p["minutes"] for p in now) + P[0]["minutes"]) / 60; m = {p["tag"]: p["minutes"] / 60 for p in P}
@@ -131,7 +135,7 @@ def paper(P):
     os.makedirs(OUT + "/sheets", exist_ok=True); [shutil.copyfile(os.path.join(ROOT, f), f"{OUT}/sheets/{n}") for n, f in SHEETS]
     shutil.copyfile(f"{OUT}/{PAGE}", H + "/PRINT_THESE_NEXT.pdf")
     with zipfile.ZipFile(ZIP, "w", zipfile.ZIP_DEFLATED) as z:
-        for a, f in [(PAGE, f"{OUT}/{PAGE}")] + [("sheets/" + n, f"{OUT}/sheets/{n}") for n, _ in SHEETS] + [(os.path.join(p["folder"], p["file"]), file(p)) for p in P]: z.writestr(zipfile.ZipInfo("Print these next/" + a, (2026, 12, 24, 0, 0, 0)), open(f, "rb").read(), zipfile.ZIP_DEFLATED)
+        for a, f in [(PAGE, f"{OUT}/{PAGE}")] + [("sheets/" + n, f"{OUT}/sheets/{n}") for n, _ in SHEETS] + [(os.path.join(p["folder"], p["file"]), file(p)) for p in P] + spares(): z.writestr(zipfile.ZipInfo("Print these next/" + a, (2026, 12, 24, 0, 0, 0)), open(f, "rb").read(), zipfile.ZIP_DEFLATED)
 
 def said():
     """minutes and grams of every plate as the page says them, read out of the PDF"""
@@ -144,7 +148,9 @@ def quick():
     if sorted(S) != sorted(TAG): bad.append(f"the page names plates {sorted(S)}")
     drawn = {q["tag"]: q["sha256"] for q in json.load(open(H + "/look/look.json"))}; bad += [p["file"] + ": the pictures of look/ are older, run look/make.py, then page" for p in P if not p["folder"] and drawn.get(p["tag"]) != p["sha256"]]
     with zipfile.ZipFile(ZIP) as z:
-        if len(z.namelist()) != len(P) + 1 + len(SHEETS): bad.append("the zip has another number of files")
+        if len(z.namelist()) != len(P) + 1 + len(SHEETS) + len(spares()): bad.append("the zip has another number of files")
+        for n, q in spares():
+            if z.read("Print these next/" + n) != open(q, "rb").read(): bad.append(n + ": the spare piece has changed, run page again")
         for n, q in SHEETS:
             if z.read("Print these next/sheets/" + n) != open(os.path.join(ROOT, q), "rb").read(): bad.append(n + ": the sheet has changed, run make again")
         for p in P:

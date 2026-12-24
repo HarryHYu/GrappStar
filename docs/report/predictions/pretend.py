@@ -25,7 +25,9 @@ def main():
     want = ("WHEEL-table-", "WHEELCHECK-", "DIGIN-", "ONEMOTOR-", "FIRSTHOUR-", "TURN-", "SCOOPDROP-", "HOOK-")
     with open(OUT+"/measured.csv", "w", newline="") as f:
         w = csv.writer(f, lineterminator="\n"); w.writerow(["id", "value", "tries", "note"]); seen = {}
-        for r in collect.lines():
+        L = collect.lines(); old = {r['replaces'] for r in L}
+        for r in L:
+            if r['id'] in old: continue
             if not r["id"].startswith(want): continue
             key = r["id"].rsplit("-sum", 1)[0]
             if key not in seen: b = float(r["best"]); seen[key] = round(near(b, .35), 2) if r["unit"] not in ("of 3", "of 5", "of 6", "of 10", "yes or no") else max(0, min(round(b+R.choice((-2, -1, 0, 0, 0))), int(r["unit"].split()[-1]) if r["unit"][0] == "o" else 1))

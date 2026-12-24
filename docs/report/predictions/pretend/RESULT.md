@@ -2,10 +2,10 @@
 
 > **PRETEND. These numbers are invented to try the program. Nobody has measured them.**
 
-**57 of 72 guesses were right: 79 of 100. Before the tests we said 61 of 100.** "Right" means that the measured middle lies in the range we wrote down.
+**56 of 72 guesses were right: 78 of 100. Before the tests we said 61 of 100.** "Right" means that the measured middle lies in the range we wrote down.
 
-- **Every sheet counted once** (many lines of one sheet come from one garden, so they are right or wrong together): 83 of 100, we said 63. **We were not sure enough.** Our ranges could have been narrower.
-- 7 of these ranges were so wide (10 times or more from end to end) that being right there is easy. Without them: 77 of 100, we said 59.
+- **Every sheet counted once** (many lines of one sheet come from one garden, so they are right or wrong together): 82 of 100, we said 62. **We were not sure enough.** Our ranges could have been narrower.
+- 7 of these ranges were so wide (10 times or more from end to end) that being right there is easy. Without them: 75 of 100, we said 59.
 - Not judged: 159 not measured, 0 with too few tries, 0 where you stopped at the limit before the pull could show who is right.
 
 ![Picture](result.png)
@@ -19,8 +19,8 @@
 | digging sum 2 | 5 | 0 | **too kind:** things were 4.8 times worse than it said |
 | drill sum B | 5 | 1 | **too kind:** things were 2.7 times worse than it said |
 | wheel rule | 4 | 2 | **too kind:** things were 1.6 times worse than it said |
+| dart motor sum | 6 | 3 | about right |
 | both drill sums | 3 | 2 | **too kind:** things were 1.7 times worse than it said (only 2 lines, says little) |
-| dart motor sum | 6 | 4 | about right |
 | drill sum A | 5 | 4 | **too kind:** things were 2.1 times worse than it said |
 | stick formula | 6 | 6 | **too dark:** things were 1.3 times better than it said |
 | screw sum | 7 | 7 | about right |
@@ -54,6 +54,7 @@
 | Kitchen table: in how many of 5 rounds does the WIDE wheel come farther than the plain one? (WHEEL_CHECK) | 4 to 5 of 5 | **3** | 1.3 times under the low end |
 | Kitchen table: in how many of 5 rounds does the wheel with MATCHES come farther than the taped one? (WHEEL_CHECK) | 4 to 5 of 5 | **3** | 1.3 times under the low end |
 | Highest current with 82 g? (ONE_MOTOR) | 75 to 149 mA | **58.6** | 1.3 times under the low end |
+| Plastic dart on its back, one motor: seconds until it lies on its belly? (new guess of 24 December, before the test) (ONE_MOTOR) | 4 to 5 s | **3.37** | 1.2 times under the low end |
 | Highest current with 60 g? (ONE_MOTOR) | 60 to 115 mA | **129** | 1.1 times the top end |
 
 ## All that were judged
@@ -127,10 +128,10 @@
 | ONEMOTOR-214g | 0 to 0 yes or no | 0 | 1 | right |
 | ONEMOTOR-60g-mA | 60 to 115 mA | 129 | 3 | **wrong** |
 | ONEMOTOR-82g-mA | 75 to 149 mA | 58.6 | 3 | **wrong** |
-| ONEMOTOR-seconds | 3 to 8 s | 3.13 | 3 | right |
 | ONEMOTOR-belly | 5 to 6 of 6 | 6 | 6 | right |
 | SHOT-far-1-yes | 1.2 to 1.84 m | 1.41 | 6 | right |
 | SHOT-far-2-yes | 2.55 to 3.91 m | 2.79 | 6 | right |
 | SHOT-far-3-yes | 3.53 to 5.4 m | 3.6 | 6 | right |
+| ONEMOTOR-seconds-2 | 4 to 5 s | 3.37 | 3 | **wrong** |
 
 **What this cannot say:** one garden, one sand, one pair of hands. A wrong guess is a result, not a failure. Write down what we should change in the sum, and why.

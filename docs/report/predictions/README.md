@@ -1,6 +1,6 @@
 # All guesses before the first test
 
-24 December 2026. **Nothing has been tested.** This folder holds every guess that stands on a test sheet, so that the sums can be judged afterwards. **231 guesses from 25 sheets.**
+24 December 2026. **Nothing has been tested.** This folder holds every guess that stands on a test sheet, so that the sums can be judged afterwards. **231 guesses from 25 sheets,** and one older guess that was replaced.
 
 **Student, do this once, before the first test:** print [PREDICTIONS.pdf](PREDICTIONS.pdf), read it, sign it with date and time. 5 minutes. **One minute more makes it stronger:** take a photo of the signed page.
 
@@ -31,6 +31,7 @@ One line for each guess: the day it was fixed, the sheet, the question in plain 
 
 - `collect.py --check` and `docs/build/test_predictions.py` go red when a sheet says another guess than its line, when a line was changed, or when one is missing.
 - **A new guess before its test is allowed:** a new line in `collect.py` with its own date and `replaces="old id"`. The old line stays. Then `python collect.py` and `python make_page.py`.
+- **It has happened once already,** on the first evening: the one motor sheet went from 3 to 8 seconds to 4 to 5, before any test. The check saw it. Both lines stand in the list, only the new one counts.
 - The whole list has a mark of ten signs. It stands on the page you sign. One changed number, and the mark is another one.
 - **That is no lock.** Somebody who changes list, marks and page together is not caught by the program, only by your signed paper and by the dates in git.
 

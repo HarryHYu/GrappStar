@@ -109,6 +109,7 @@ add("ONEMOTOR-214g", "ONE_MOTOR", "1", "Leg motor and 214 g, one try: does it go
 add("ONEMOTOR-60g-mA", "ONE_MOTOR", "1", "Highest current with 60 g?", "highest of 3 tries", "mA", 67, 60, 115, 55, p, O, "67, weak motor 115", "less", "sheet, lower end today", 3)
 add("ONEMOTOR-82g-mA", "ONE_MOTOR", "1", "Highest current with 82 g?", "highest of 3 tries", "mA", 83, 75, 149, 55, p, O, "83, weak motor 149", "less", "sheet, lower end today", 3)
 add("ONEMOTOR-seconds", "ONE_MOTOR", "2", "Plastic dart on its back, one motor: seconds until it lies on its belly?", "middle of the tries that worked", "s", 4, 3, 8, 60, p, O, "We expect 3 to 8 seconds", "less", "sheet, best from the same sheet", .5)
+add("ONEMOTOR-seconds-2", "ONE_MOTOR", "2", "Plastic dart on its back, one motor: seconds until it lies on its belly? (new guess of 24 December, before the test)", "middle of the tries that worked", "s", 4.3, 4, 5, 45, p, O, "We expect 4 to 5 seconds (over 6: a weak motor)", "less", "sheet, best from flip.txt", .3, rep="ONEMOTOR-seconds")
 add("ONEMOTOR-belly", "ONE_MOTOR", "2", "The same on floor and short grass: how many of 6 tries end on the belly?", "tries", "of 6", 6, 5, 6, 60, p, O, "a yes every time on floor, carpet and short grass", rng="today", tries=6)
 # ------------------------------------------------ the dart and the launcher
 R = "testkit/README.md"

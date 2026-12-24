@@ -3,7 +3,7 @@ site_sources/scene/tools/mission.py) into the finished mission page base/out/sys
 change, the parts stay.      python base/tools/mission_page_springs.py
 
 tools.system_sim still flies its page from base/out/system/landing/pick_d51.json, a landing found with the older, stronger
-springs. After that program has run, start this one again, or let tools.system_landing find a new landing first."""
+springs, and calls this one at its end as long as that is so."""
 import base64
 import gzip
 import json

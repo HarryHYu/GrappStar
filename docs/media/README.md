@@ -15,7 +15,7 @@ The launcher changed a little while the pictures were being made. turn_launcher 
 | File | What it shows |
 |---|---|
 | hero.jpg | How it should look: the dart in the soil, both drills in, the line tight. By our sums the drills mostly do not get in so far. The launcher stands a few metres away, out of focus. The far part of the line is drawn thicker so that you can still see it. |
-| hero_settled.jpg | The same scene as our sums expect it in settled soil: the drills stop after about 1 cm and the dart stands on them. It holds almost nothing there. The far part of the line is drawn thicker. |
+| hero_settled.jpg, hero_settled_tall.jpg | The same scene as our sums expect it in settled soil: the drills stop after about 1 cm and the dart stands on them. It holds almost nothing there. The far part of the line is drawn thicker. |
 | hero_tall.jpg | The same scene as a tall picture, for phones. Here too the far part of the line is drawn thicker. |
 | launcher.jpg | The launcher with its springs stretched, the dart in its half pipe. Not printed yet. |
 | launcher_tall.jpg | The same launcher as a tall picture, for phones. Not printed yet. |

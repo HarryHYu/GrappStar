@@ -1,15 +1,16 @@
 # You begin later? What still fits
 
-Any day is a good day to begin. **First, on every line:** an adult asks for cable plans at byda.com.au (free, takes days). **Then the drill by hand, page 4 of the thin folder,** with an adult, at most 5 cm deep until the plans are there. Now find your day, or the next later one. Is one of the last four lines true too? What it takes away, stays away, printing too.
+Any day is a good day to begin. **First, on every line:** an adult asks for cable plans at byda.com.au (free, takes days). **Then the drill by hand, page 4 of the thin folder,** with an adult, at most 5 cm deep until the plans are there. Now find your day, or the next later one. Is one of the last five lines true too? What it takes away, stays away, printing too.
 
 | You begin | Do this, in this order | Falls away | Print | Honest to hand in |
 |---|---|---|---|---|
-| **27 December** | Thursday's row of page 1 today, all of it. Then page 1 day by day. **Rule: the drill first.** About 41 hours. | nothing yet | 01a, 02 | Diamond. Conrad: write the letter today. It still fits in about 54 of 100 cases |
+| **27 December** | Thursday's row of page 1 today, all of it. Then page 1 day by day. **Rule: the drill first.** About 41 hours. | nothing yet | 01a, 02 | Diamond. Conrad: letter today, fits in about 54 of 100 cases |
 | **30 December** | Drill, red screw, dart, film, text. Then sand or garden. **Rule: the one that is allowed first.** About 34 hours. | salt, drill ends | 02, 01a | Diamond. Conrad hardly, 5 to 15 of 100: better no letter |
-| **2 January** | Drill, dart, film, text. **Rule: the red screw as soon as the cable plans are there.** About 26 hours. | Conrad, garden, salt. Sand too, unless its owner says yes now | 02 | Diamond with two tests |
+| **2 January** | Drill, dart, film, text. **Rule: the red screw as soon as the cable plans are there.** About 26 hours. | Conrad, garden, salt. Sand, if no yes by now | 02 | Diamond with two tests |
 | **5 January** | Drill, dart, film, text. **Rule: the red screw only when film and text are safe.** About 19 hours. | Conrad, garden, salt, sand | 02 | Diamond with one test or two |
 | **8 January** | Drill today or tomorrow. Film, text. Of the dart only the leg, with tape. **Rule: one test, told well.** About 12 hours. | all else | nothing | Diamond with one test. About 73 of 100 get it done |
 | **Only two free mornings** | First: page 4, ordinary ground, film two tries. Second: write, open the account, hand in the same day. **Rule: no third thing.** About 6 hours. | all else | nothing | Diamond, small: one test, one clip |
+| **Only one free hour** | Drill done, plans there: loose page "One hour". **Rule: one piece.** | garden | 01a | One small test more |
 | **No adult is free in the morning** | Drill and red screw after 4 pm, with an adult. **Rule: no adult, no garden and no sand.** | garden, sand | 02 | Diamond with two tests |
 | **No cable plans yet** | Drill to 5 cm: past 2 cm and still going = it goes in. Sand, if its owner says yes and says: no pipe. **Rule: nothing deeper than 5 cm.** | red screw, garden | 02, for later | Diamond with one test or two |
 | **The printer is broken** | Drill and dart are printed already. Take the supports off. Sand with a toy cart needs no print. **Rule: do what needs no print, do not wait.** | red screw, garden, big scoop | nothing | Diamond with one test or two |

@@ -97,7 +97,7 @@ async function against(f, p, tag) {
       await pull(f, q); await fits(f, "T2 check"); if (i === 1 && tag) await shot(p, tag + "_T2_check" + soil);
       await f.tap("#save"); await fits(f, "T2 result " + soil + "/" + i);
       if (tag && (i === 0 || i === 6 || i === 19)) await shot(p, tag + "_T2_soil" + soil + "_after" + (i + 1), i === 19);
-      if (i === 12) assert(/so far|too early/i.test(await text(f, "#versus")), "names a winner before all pulls are done");
+      if (i === 12) assert(/^Dart against plough: 13 of 20 pulls, go on, the answer comes after pull 20\.$/.test(await text(f, "#versus")) && !(await has(f, "svg[aria-label^='Pulls of']")), "names a winner before all pulls are done");
     }
     for (let b = 0; b < 20; b += 4) assert.strictEqual(order[soil].slice(b, b + 4).filter(a => a === "dart").length, 2, "a block of four is not two and two");
     assert(/number 1 is still missing for 1 pull|number 1 still/i.test(await text(f, "#app")) || soil === 2, "the missing number 1 is not shown");

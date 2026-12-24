@@ -2,7 +2,7 @@
 
 Made by `docs/build/machine_numbers.py`. **Change nothing here by hand.** Each number is read from the one file named beside it, and a test stops when that file says something else.
 
-**None of them was measured on our machine.** The numbers of the soil and sand tests stand in [TEST_NUMBERS.md](build/TEST_NUMBERS.md).
+**None of them was measured on our machine.** The numbers of the soil and sand tests stand in [TEST_NUMBERS.md](build/TEST_NUMBERS.md), more numbers of the dart in [DART_NUMBERS.md](build/DART_NUMBERS.md).
 
 | What | Number | How we know it | Comes from | Since |
 |---|---|---|---|---|
@@ -27,7 +27,7 @@ Made by `docs/build/machine_numbers.py`. **Change nothing here by hand.** Each n
 | Hold in dry sand, all the way in | **6 N (3 to 14)** | calculated | [SOIL_CHECK.md](../kedge/soil/SOIL_CHECK.md) | 23 Dec 2026 |
 | Hold in settled soil at the depth it really reaches | **2 or 10 N, by two sums** | calculated | [HOLD_THERE.md](next_version/drill_bite/hold_there/HOLD_THERE.md) | 24 Dec 2026 |
 | Time to drill in | **9 to 15 seconds** | calculated | [second_sums.md](review/second_sums.md) | 23 Dec 2026 |
-| Stands up on smooth ground, up to 15 degrees | **1409 of 1410 landings** | simulated | [REPORT.md](../kedge/sim_righting/ground_check/REPORT.md) | 23 Dec 2026 |
+| Stands up on smooth ground, up to 15 degrees | **1409 or 1410 of 1410 landings** | simulated | [REPORT.md](../kedge/sim_righting/ground_check/REPORT.md) | 23 Dec 2026 |
 | Pull that tips a 5 kg rover, wheels 30 cm apart | **about 27 N** | calculated | [ROVER_FIT.md](rover/ROVER_FIT.md) | 23 Dec 2026 |
 | The rope leaves the rover | **55 cm above the ground** | calculated, the rover's height is guessed | [ROVER_FIT.md](rover/ROVER_FIT.md) | 23 Dec 2026 |
 | Pull for a rover dug in to its axles, wheels dead | **1.3 times its weight (0.8 to 2.3)** | calculated from guesses | [HOW_HARD_SOURCES.md](report/HOW_HARD_SOURCES.md) | 24 Dec 2026 |
@@ -52,7 +52,9 @@ You find one of these in a paper, and it does not say "old"? Then the paper is b
 | "the winch stalls at about 75 N" | only the program keeps the pull low |
 | rope test 150 N | 80 N |
 | strong dart, drills in the ground: stop at 8 kg | 4 kg. Only the test of the rope's post still goes to 8 kg: a hand holds the body, the drills carry nothing |
-| stands up in all 170, or all 125 landings | 1409 of 1410 on smooth ground, less on rough ground |
+| stands up in all 170, or all 125 landings | 1409 or 1410 of 1410 on smooth ground, less on rough ground |
 | the small cart in salt, print 04 | left the plan |
 | a thrown scoop frees the rover in about half of the missions, 54 of 100 | 9 to 13 of 100 with today's light scoop |
 | of the scoop's 32 places 16 are for throwing | none, all 32 are laid down by hand |
+| a scoop laid down by hand holds in 86 to 100 of 100 | 10 to 100 of 100, we plan with 85 |
+| the drills get past 2 cm in 9 to 21 of 100 settled garden soils | roughly 10 to 30 of 100 places, settled and moist, by three sums |

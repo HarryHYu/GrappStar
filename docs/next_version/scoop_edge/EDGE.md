@@ -47,6 +47,16 @@
 - **The lamp.** Turn the edge under a lamp. A thick edge shows a bright line all the way along. A thin one shows almost none.
 - **Not the soap.** 0.3 and 0.5 mm look nearly the same in soap.
 
+## What does a real printer make of it, and should he sharpen it?
+
+*Added on 24 December.*
+
+- **The 0.32 mm is read from the print path** for the X2D with its 0.4 nozzle and this file. **What really comes out nobody has measured,** and we found no published measurement for a single line of 0.35 mm. If the line gets 0.05 mm wider: about 0.37. A blob: 0.4 and more.
+- **That difference counts only without coins:** by the strict sum the 140 g scoop holds in 86 of 100 with 0.32 mm, 40 with 0.36, 10 with 0.40. **With 120 g of coins on the blade it is 100 with all three** ([COINS](../scoop_tips/COINS.md)). So the coins replace the file.
+- **New scoop: do not sharpen.** A few strokes round the edge easily, and then no two scoops are alike.
+- **Only if the photo shows more than 4 sheets of paper and you want to pull without coins:** the steps for the old scoop above, 10 strokes on each side, then a new photo. About two minutes (a guess). Write "sanded" on the form. Try it on the small scoop first.
+- **How do you see that it is sharp enough? Only the photo beside 3 sheets of paper.** No thumbnail, no finger: they can not tell 0.3 from 0.4 mm, and a thin edge scratches. Cutting paper with it says nothing either, a soft edge of 0.3 mm does not cut.
+
 ## How long does it last?
 
 | | Edge 0.5, old | Edge 0.32, new |

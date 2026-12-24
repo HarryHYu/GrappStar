@@ -72,12 +72,20 @@ jobs:
             /docs/student/
             /firmware/
             /kedge/out37/mass_props.json
+            /kedge/out37/parts.json
+            /kedge/out37/drill_leg_L_auger.npz
+            /kedge/out39/parts.json
+            /kedge/out39/mass_props.json
+            /kedge/out39/drill_leg_L_auger.npz
+            /kedge/round11/checks/
             /kedge/pack_v37/
             /kedge/pack_v38/
             /kedge/pack_v39/
             /kedge/phys37/
             /kedge/round11/first_pull/
             /testkit/
+            /site/*.html
+            /site/data/
             /jetson/
             /docs/**/*.csv
             /docs/**/*.json
@@ -131,6 +139,7 @@ jobs:
           sparse-checkout: |
             /*
             !/*/
+            /docs/report/free_with_programs/
             /jetson/
             /jetson_smart/
             /scripts/

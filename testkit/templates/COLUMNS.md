@@ -361,6 +361,7 @@ Words like `slid` have to be typed as they stand here.
 | `mm20` | Depth after 20 turns | mm | 0 to 150 |
 | `mm40` | Depth after 40 turns | mm | 0 to 150 |
 | `going` | Was it still going deeper? |  | `yes` yes, or it is all the way in, `no` no, it stopped or only digs a hole |
+| `pull_kg` | Pulled there: the highest number | kg | 0 to 3.5 |
 | `film` | Name of the film or photo, only the name |  | words |
 | `note` | Note |  | words |
 | `left_out` | Leave this try out of the sums? |  | `no`, `yes` |

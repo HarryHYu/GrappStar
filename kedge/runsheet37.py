@@ -57,7 +57,7 @@ ST = {k: i + 1 for i, k in enumerate(["contacts", "tabs", "legn20", "deployn20",
 E += [p("The dart, round %s: build day run sheet" % R.rnd(PK) if TEN else "KEDGE dart v37: build day run sheet", H1)] + ([box(f"<b>{R.WARN_DRILLS}</b><br/><b>{R.WARN_WAIT}</b>")] if TEN else [])
 E += [
       p(f"Dart: one PPA-CF frame carries every load; translucent PETG covers slide on from the tail; TPU nose. 160 mm long, {2 * 32.4:.1f} mm wide with the pods folded. "
-        f"Mass about {fo['mass_g']:.0f} g with the bought parts, no putty (everything printed at 100 %). Righting leg 0 to {P['LEG_DEG']:.0f}°, drill pods 0 to {P['DEPLOY_DEG']}°. "
+        f"Mass about {int(fo['mass_g'] + .5)} g with the bought parts, no putty (everything printed at 100 %). Righting leg 0 to {P['LEG_DEG']:.0f}°, drill pods 0 to {P['DEPLOY_DEG']}°. "
         + (R.new(PK) + " " if TEN else "v37 was made after your first test print: more clearance everywhere, the line round a post printed in the frame (threaded from outside through a U tunnel), the motors held by screws or their shafts, "
         "trays that seat firmly without a click, a nose that snaps on, no glue anywhere, and everything comes apart again (section 5). ") + "Every part was checked on the 3D model "
         "(nothing touches, the pods, the leg and the drill leads swing clear at 1° steps, the hard stops catch them, every slide in this sheet's order goes in and out clear). <b>Nothing of this version is tested yet: every number here is calculated.</b>"),

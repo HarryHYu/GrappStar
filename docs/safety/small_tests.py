@@ -39,7 +39,7 @@ def rows():
          ("Garden, thick stick, both big screws, plate, ploughs", f"**{' or '.join(top)} kg**", "**not small:** piece or cord flies, you fall backwards"),
          ("Garden, thin stick and dart's drill", f"**{small} kg**, drill without a nail **{nail} kg**", "the piece snaps, a splinter"),
          ("Garden, the two fork screws", f"**{fork} kg**, with steel rods **{rods} kg**", "the same"),
-         ("Ten centimetre screw", f"**{short} kg**, long point **{long} kg**", "the same, and hair or a finger at the turning screw"),
+         ("Small red screw (10 cm)", f"**{long} kg**, later, short point on the TEST_SHEET: **{short} kg**", "the same, and hair or a finger at the turning screw"),
          ("Sand, cart", f"**{cart} kg**, 2 kg cart **{two} kg**, a helper turns the wheels: **{turned} kg**", "**not small:** cord flies, you fall backwards"),
          ("Sand, scoop, stick, small plough", f"scoop **{scoop} kg**, plough **{flat} kg**, stick **{wood} kg**", "scoop or stick jumps toward you"),
          ("Kitchen table", "grams only", "salt in the eyes")]

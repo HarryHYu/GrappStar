@@ -81,6 +81,7 @@ def figures(R, out, fake):
             for x in np.linspace(.3, .78, 1 if fig.get_figwidth() < 4 else 2): fig.text(x if fig.get_figwidth() > 4 else .64, .55, "PRETEND", fontsize=30, color="#B00020", alpha=.28, rotation=18, ha="center", va="center", weight="bold")
             fig.text(.995, .995, "PRETEND DATA. Nobody pulled this.", color="#B00020", ha="right", va="top", fontsize=8, weight="bold")
         for e in ("pdf", "png"): fig.savefig(os.path.join(out, f"{n}.{e}"), dpi=200)
+        if fake: __import__("sys").path.insert(0, __import__("os").path.join(__import__("os").path.dirname(__import__("os").path.abspath(__file__)), "../../../../testkit")); from stamp import stamp; stamp(os.path.join(out, f"{n}.png"), "PRETEND")
         plt.close(fig)
     def log(ax, t, y=True): a = ax.yaxis if y else ax.xaxis; (ax.set_yscale if y else ax.set_xscale)("log"); a.set_major_locator(FixedLocator(t)); a.set_minor_locator(NullLocator()); a.set_major_formatter(FuncFormatter(lambda v, _: f"{v:g}"))
     C = [c for c in R if "ratio" in R[c]]

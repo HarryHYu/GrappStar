@@ -408,6 +408,7 @@
     {"name": "mm20", "label": "Depth after 20 turns", "unit": "mm", "type": "number", "scope": "try", "min": 0, "max": 150, "usual_min": 0, "usual_max": 94},
     {"name": "mm40", "label": "Depth after 40 turns", "unit": "mm", "type": "number", "scope": "try", "min": 0, "max": 150, "usual_min": 0, "usual_max": 94},
     {"name": "going", "label": "Was it still going deeper?", "unit": "", "type": "pick", "scope": "try", "choices": [["yes", "yes, or it is all the way in"], ["no", "no, it stopped or only digs a hole"]]},
+    {"name": "pull_kg", "label": "Pulled there: the highest number", "unit": "kg", "type": "number", "scope": "try", "min": 0, "max": 3.5, "usual_min": 0, "usual_max": 3, "help": "Only where page 4 has a box for kg. It may stay empty."},
     {"name": "film", "label": "Name of the film or photo, only the name", "unit": "", "type": "text", "scope": "try"},
     {"name": "note", "label": "Note", "unit": "", "type": "text", "scope": "try"},
     {"name": "left_out", "label": "Leave this try out of the sums?", "unit": "", "type": "pick", "scope": "try", "choices": [["no", "no"], ["yes", "yes"]], "default": "no", "help": "Only for a mistake in the test itself, never because the number looks bad."},

@@ -26,7 +26,7 @@ def check(md):
     PAGE = "docs/next_version/which_way/make_page.py"; shallow = g(PAGE, r"We guess (\d to \d) cm"); door_wheels = g(PAGE, r"turned by hand need under <b>half the weight</b>: (\d\.\d) kg"); door_scoop = g(PAGE, r"Scoop under <b>(\d\.\d) kg</b>"); push = g(PAGE, r"rover, (0\.9) for 3 kg")
     say = [f"about {f['loam'][0]} N in settled garden soil, and only about {f['sand'][0]} N in dry sand", f"no further than {mm} millimetres, and no harder than {N} N", f"gave {7 + .125 * float(mm):.1f} N at {mm} millimetres",
            f"store {d['at_34']['energy_j']:.1f} joules, not {g(SUM2, r'Energy, one / three springs .*? 6.0 / (.{4}) J')}", f"should fly {d['at_34']['range_m']:.1f} metres, not {g(SUM2, r'Distance, stated springs [^/]*/[^/]*/ (.{3}) m')}",
-           f"only after {old[0]} of {old[1]} landings", f"Now it is {old[2]} of {old[3]}", {.75: "one of four landings still fails"}[int(bump[0]) / int(bump[1])],
+           f"only after {old[0]} of {old[1]} landings", f"Now it is {old[2]} or {old[3]} of {old[3]}", {.75: "one of four landings still fails"}[int(bump[0]) / int(bump[1])],
            f"it held **{float(f['plough']['force_N']):.0f} N** on average", f"tent stake of {1000 * float(f['stake']['own_mass_kg']):.0f} grams", f"held **{float(f['stake']['force_N']):.0f} N** in sandy soil and {float(f['stake_loam']['force_N']):.0f} N",
            "%s to %s of it" % g("docs/next_version/which_ground/WHICH_GROUND.md", r"needed (0\.84) to (0\.97) times|(?:cost\*? )(\d+) to (\d+) %")[:2] if re.search(r"needed 0\.84 to 0\.97 times", T("docs/next_version/which_ground/WHICH_GROUND.md")) else "%s to %s of it" % g("docs/next_version/which_ground/SAND_DAY.md", r"needed (0\.84) to (0\.97) times"),
            f"We read {g(CASES, r'^# Who has the problem. (.d+) robots'.replace('.d+', chr(92) + 'd+'))} public reports. Only {g(CASES, r'loose soil . (.d+) .'.replace('.d+', chr(92) + 'd+'))} of those", "Our anchor would have helped none of the 25" if "None of the 25 fits our anchor" in T(CASES) else "?",
@@ -69,7 +69,7 @@ def pdf(md):
     def flow(b):
         if b.startswith("# "): return [Paragraph(il(b[2:]), TT)]
         if b.startswith("## "): return [Paragraph(il(b[3:]), HH)]
-        if b.startswith("@@STUDENT"): return [Table([[Paragraph("<b>THE STUDENT WRITES THIS PART.</b> " + il(b[10:]), TB)], [Spacer(1, (24, 36, 34)[box.pop(0)] * mm)]], colWidths=[W], style=[("BOX", (0, 0), (-1, -1), 1.1, C.black, None, (4, 3)), ("LEFTPADDING", (0, 0), (-1, -1), 6), ("TOPPADDING", (0, 0), (-1, -1), 5), ("NOSPLIT", (0, 0), (-1, -1))]), Spacer(1, 8)]
+        if b.startswith("@@STUDENT"): return [Table([[Paragraph("<b>THE STUDENT WRITES THIS PART.</b> " + il(b[10:]), TB)], [Spacer(1, (24, 36, 15)[box.pop(0)] * mm)]], colWidths=[W], style=[("BOX", (0, 0), (-1, -1), 1.1, C.black, None, (4, 3)), ("LEFTPADDING", (0, 0), (-1, -1), 6), ("TOPPADDING", (0, 0), (-1, -1), 5), ("NOSPLIT", (0, 0), (-1, -1))]), Spacer(1, 8)]
         if b.startswith("|"):
             R = [[c.strip() for c in l.strip("|").split("|")] for l in b.split("\n") if not re.match(r"^\|[-| ]+\|$", l)]
             return [Table([[Paragraph(("<b>%s</b>" if k == 0 else "%s") % il(c).replace("____", "<u>" + "&nbsp;" * 9 + "</u>"), TB) for c in r] for k, r in enumerate(R)], colWidths=[W * x for x in (.49, .19, .20, .12)], style=[("GRID", (0, 0), (-1, -1), .5, C.black), ("VALIGN", (0, 0), (-1, -1), "MIDDLE"), ("TOPPADDING", (0, 0), (-1, -1), 5), ("BOTTOMPADDING", (0, 0), (-1, -1), 5)]), Spacer(1, 8)]
@@ -79,9 +79,9 @@ def pdf(md):
         m = re.match(r'!\[(.*?)\]\((\S+) "(full|right)"\)$', blocks[i])
         if m and m.group(3) == "full":
             before = [st.pop(-2), st.pop(-1)] if m.group(2) == "fig_short.png" else []          # its heading and first line stay with the figure
-            st.append(KeepTogether(before + [img(m.group(2), W), Spacer(1, 3), Paragraph(il(m.group(1)), K)]))
+            st.append(KeepTogether(before + [img(m.group(2), W * (.84 if m.group(2) == "fig_short.png" else 1)), Spacer(1, 3), Paragraph(il(m.group(1)), K)]))
         elif m:                                       # picture on the right, the next block of text on its left
-            w = (.33 if "cart" in m.group(2) else .40) * W; right = [img(m.group(2), w - 8), Spacer(1, 3), Paragraph(il(m.group(1)), K)]; i += 1
+            w = (.25 if "cart" in m.group(2) else .40) * W; right = [img(m.group(2), w - 8), Spacer(1, 3), Paragraph(il(m.group(1)), K)]; i += 1
             if blocks[i].startswith("|"): st.pop() if False else None; intro = st.pop(); st.append(Table([[intro, right]], colWidths=[W - w, w], style=[("VALIGN", (0, 0), (-1, -1), "TOP"), ("LEFTPADDING", (0, 0), (0, 0), 0), ("RIGHTPADDING", (1, 0), (1, 0), 0)])); st += flow(blocks[i])
             else: st.append(Table([[flow(blocks[i]) + flow(blocks[i + 1]), right]], colWidths=[W - w, w], style=[("VALIGN", (0, 0), (-1, -1), "TOP"), ("LEFTPADDING", (0, 0), (0, 0), 0), ("RIGHTPADDING", (1, 0), (1, 0), 0), ("TOPPADDING", (0, 0), (-1, -1), 0)])); i += 1
         else: st += flow(blocks[i])

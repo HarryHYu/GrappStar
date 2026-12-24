@@ -1,7 +1,7 @@
 # GrappStar
 
 GrappStar is a student's design for a rover that is meant to pull itself out when its wheels spin. A launcher on the rover throws a small dart on a thin line; the dart should land,
-turn itself upright and screw two drills into the ground. The rover then winches itself toward the dart, the dart unscrews, and the line brings it home for the next throw.
+turn itself upright and screw two drills into the ground. The rover should then winch itself toward the dart, the dart unscrew, and the line bring it home for the next throw.
 
 > **Honest state, 24 December 2026: nothing has been thrown, drilled or pulled yet.** Every number on this page is calculated ([the list](docs/NUMBERS.md)). The launcher is not printed yet. A plastic test
 > build of the dart is printed, but not put together. What is real so far: a plastic print of the dart before this one, motors running on a breadboard, and radio and cable tests of
@@ -33,7 +33,7 @@ None of these five steps has been done with real parts.
 
 1. **Draw.** The wiper motor turns forward and pulls a sled back against one, two or three springs, in small steps.
 2. **Throw.** A person gives the order. A gear comes to a gap without teeth, the sled is free, and the springs throw the dart. The line runs out behind it.
-3. **Dig in.** A leg swings out and turns the dart upright. Then two arms swing down, and their drills screw into the ground. The drills turn opposite ways, so their twist cancels.
+3. **Dig in.** A leg should swing out and turn the dart upright. Then two arms should swing down, and their drills screw into the ground. The drills turn opposite ways, so that their twist cancels.
 4. **Pull.** The same motor turns backward and winds in the line. Once the dart's arms are all the way down they press on solid stops in its frame, so no small motor has to hold the load.
 5. **Come home.** The drills unscrew, the arms fold up, and the winch pulls the dart back into the launcher.
 
@@ -63,7 +63,7 @@ None of these was measured on the present machine.
 | Launcher with motor and electronics | about 6 kg, with battery and dart about 6.6 kg, on a plate of 24 x 28 cm | calculated, the motor's weight is a guess |
 | Throw with 1, 2 or 3 springs, launcher on the rover | about 1.7, 3.5 or 4.8 m | calculated, the springs were never measured |
 | Energy with 3 springs | about 14.8 J in the springs, 6.7 J in the dart at 7.2 m/s | calculated |
-| Turns itself upright | on smooth ground, level or sloping by up to 15 degrees: after 1409 of 1410 landings. On 20 degrees: 207 of 240. On clods, in furrows and against walls it fails more often | simulated with dart program 4.8, not tested with a real dart yet |
+| Turns itself upright | on smooth ground, level or sloping by up to 15 degrees: after 1409 of 1410 landings (1410 on some computers). On 20 degrees: 207 of 240. On clods, in furrows and against walls it fails more often | simulated with dart program 4.8, not tested with a real dart yet |
 | Time to drill in | 9 to 15 seconds | calculated |
 | Hold in settled, moist garden soil | about 38 N (4 kg on a luggage scale), likely 20 to 60 N, **only with the drills all the way in**. At the depth they are expected to reach: 2 or 10 N | calculated by two sums from the same tool, never tested |
 | Hold in a freshly dug garden bed | about 17 N, likely 10 to 28 N | calculated, only if the drills get in (open question) |
@@ -75,9 +75,9 @@ None of these was measured on the present machine.
 
 **First the drills must get in.** Calculated, never tested. The hold counts only if the drills get into the ground, and the first 2 cm are the open question. In settled, moist garden soil the black dart gets past 2 cm in roughly 10 to 30 of 100 places by three sums, in lawns in 4 to 11, in dry ground hardly ever, and all the way in in 0 or 1. Nothing is tested. In freshly dug beds it is 31 to 71 of 100, in damp sands 86 to 100, by two sums. All with the leg out in front and the rope loose. The program does not swing the leg out yet: with it as it is, 2 to 8 of 100 settled soils. The 38 N are for drills about 5 cm deep. Where they really stop, even with a gentle pull while drilling, only 6 to 8 of 100 settled soils hold that much, 14 to 42 if the top 2 cm are firm. (Corrected on 24 December with turning tests by others.) A test of 20 minutes by hand decides it.
 
-**What the hold would mean.** On a 30 degree slope with wheels that roll freely but do not push, 38 N moves about 5 to 6 kg, rover and launcher together. The launcher alone weighs about that much.
-The line also pulls high up, 55 cm above the ground, so a light rover can fall onto its nose before the anchor lets go, and the program does not notice it
-([launcher and rover as one machine](docs/rover/ROVER_FIT.md)). So today this is a demonstrator and a measuring tool, not a rescue product. It can help a rover whose own wheels still do
+**What the hold would mean.** On a 30 degree slope with wheels that roll freely but do not push, 38 N would move about 5 to 6 kg, rover and launcher together. The launcher alone would weigh about that much.
+The line would also pull high up, 55 cm above the ground, so by our sums a light rover can fall onto its nose before the anchor lets go, and the program does not notice it
+([launcher and rover as one machine](docs/rover/ROVER_FIT.md)). So today this is a demonstrator and a measuring tool, not a rescue product. At best it could help a rover whose own wheels still do
 most of the work. The next version needs less weight and a stronger hold: [study of the next version](docs/next_version/NEXT_VERSION.md).
 
 The sums and their weak points are in the [report](docs/report/GrappStar_Report.md). How the hold was worked out: [kedge/soil/SOIL_CHECK.md](kedge/soil/SOIL_CHECK.md).
@@ -91,12 +91,12 @@ The sums and their weak points are in the [report](docs/report/GrappStar_Report.
 
 So the basic idea is not new.
 
-This project puts known ideas together in a small printed machine whose anchor screws itself out again and is wound home. More relatives, also ways out of the sand that need no anchor, are in section 2 of the
+This project puts known ideas together in the drawing of a small printed machine whose anchor should screw itself out again and be wound home. More relatives, also ways out of the sand that need no anchor, are in section 2 of the
 [report](docs/report/GrappStar_Report.md). We searched the web, not a patent office, so there may be others.
 
 ## Safety
 
-- **This is not a toy.** Three drawn springs hold about 15 J, and the dart has two sharp drills. A hit can blind somebody, and safety glasses do not stop it.
+- **This is not a toy.** By our sums three drawn springs hold about 15 J, and the dart has two sharp drills. A hit can blind somebody, and safety glasses do not stop it.
 - Nobody stands in front of the launcher, ever. Safety glasses for everybody from the moment a spring goes on. An adult is there for every shot. The real dart never flies without its line.
 - No pull with the winch on a rover before the tipping test on the [mounting sheet](docs/rover/MOUNTING_SHEET.pdf).
 - Once the springs are drawn there is no way back: only a shot empties the launcher.
@@ -119,6 +119,7 @@ This project puts known ideas together in a small printed machine whose anchor s
 | [docs/media](docs/media), [site](site) | sources of the pictures and films; a website, still being made |
 | [docs/classpack](docs/classpack) | sheets for a school lesson |
 | [testkit](testkit) | ten tests with things found at home, sheets to print, and a program that compares the results with the predictions |
+| [REPRODUCE.md](REPRODUCE.md) | one command that runs the sums and the program tests again, about half an hour, and says for each: same, differs, or can not run here |
 | [base](base) | the launcher. Print files with every setting inside: [base/print_sets/ready](base/print_sets/ready). The same launcher in small steps, each with a test: [base/stages](base/stages). How it works: [base/spec/D51.md](base/spec/D51.md) |
 | [kedge](kedge) | the dart, called KEDGE. Print files and building sheets of the present one: [kedge/pack_v37](kedge/pack_v37). Lower numbers are older darts. 38 and 39 are the next print rounds, 10 and 11: not printed yet |
 | [firmware](firmware) | the programs of the two small circuit boards, with wiring and bench tests |

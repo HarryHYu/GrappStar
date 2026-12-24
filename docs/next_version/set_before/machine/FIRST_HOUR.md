@@ -8,7 +8,7 @@
 
 ![The key on the screw](img/first_hour.png)
 
-**You need:** 2 m of your 1 mm line, luggage scale (none: the thin stick of PULL_WITHOUT_A_SCALE, folder docs/build/HAVE_IT, and leave step 3, the turning, out), ruler, kitchen scale, glasses. For the last three tries a hammer and a steel rod or old screwdriver, 6 mm thick. An adult is there. **No cable, no pipe:** An adult has opened byda.com.au and shows the spot, 1 m away from any likely line. Glasses on, glove on the hand that holds the rod. From 6 to 10 in the morning or after 4, hat, water. Nobody in line with the pull. **Stop at 3 kg:** the plastic can snap.
+**You need:** 2 m of your 1 mm line, luggage scale (none: the thin stick of PULL_WITHOUT_A_SCALE, folder docs/build/HAVE_IT, and leave step 3, the turning, out), ruler, kitchen scale, glasses. For the last three tries a hammer and a steel rod or old screwdriver, 6 mm thick. An adult is there. **No cable, no pipe:** The cable plans are there (byda.com.au) and an adult shows the spot, 1 m away from any likely line. Glasses on, glove on the hand that holds the rod. From 6 to 10 in the morning or after 4, hat, water. Nobody in line with the pull. **Stop at 3 kg:** the plastic can snap. Nothing printed, no battery in a closed car.
 
 **Learn three pushes:** press the key on the kitchen scale until it shows **0.6 kg** (all a 2 kg rover can give), **0.9 kg** (3 kg rover), **1.5 kg** (5 kg rover). Do it again before each try. **Never press harder to get it in.**
 

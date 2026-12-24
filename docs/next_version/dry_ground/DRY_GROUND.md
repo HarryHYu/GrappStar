@@ -37,7 +37,7 @@
 
 1 litre on a square metre is 1 mm of rain. Speeds and stored water: FAO ([infiltration](https://www.fao.org/4/s8684e/s8684e0a.htm), [water in soil](https://www.fao.org/4/r4082e/r4082e03.htm)). The depths are my sum (`water.py`), with a guess for how much drier than "empty" a January surface is. Dry soil takes the first water faster. Sand has drained after a few hours, clay after 2 to 3 days.
 
-For 15 cm of wet soil: 30 litres for loam, up to 55 for clay. The pull field with its edge is about 6 square metres: 17 cans, better a hose, about a quarter of an hour of water. One drill spot of 50 x 50 cm: one can.
+For 15 cm of wet soil: 30 litres for loam, up to 55 for clay. The pull field, 32 places with 20 cm of edge, is about 5 square metres: 16 cans, better a hose, about a quarter of an hour of water. One drill spot of 50 x 50 cm: one can.
 
 > **Is the ground dry? Water it two evenings before, not one.** 30 litres on each square metre, in three goes of 10, one hour apart. It stands or runs off? Wait, then go on. One can of 10 litres is enough for a drill spot of 50 x 50 cm. Lay an old sheet over it against the sun. An adult looks up the local water rules first.
 > **The spade decides, not the litres.** Before the test cut one hole beside the field: dark and moist down to 15 cm? Go. Lighter and hard below? Once more 10 litres, and wait another day.
@@ -60,7 +60,7 @@ Why its own ground: watered soil is wet above and dry below, and nobody knows if
 
 ## 4. Dry, moist or wet? Two minutes, no tool
 
-> Dig 8 cm deep with a trowel or a spoon. Take a handful from the bottom of the hole.
+> Dig 8 cm deep with a trowel or a spoon. No cable plans yet: only 5 cm. Take a handful from the bottom of the hole.
 > **1. Squeeze it** hard for 5 seconds. Open your hand, poke the lump once.
 > **2. One drop of water** beside it, on the same soil.
 >

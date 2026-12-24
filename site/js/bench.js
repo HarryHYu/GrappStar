@@ -85,7 +85,7 @@ export async function bench(root, mode) {
   await new Promise(ok => {
     const go = () => { asked = true; ok(); };
     if (thin) for (const ev of ['pointerdown', 'click', 'input']) root.addEventListener(ev, go, { once: true });
-    else whenNear(root, ok, '-12%');
+    else whenNear(root, ok, matchMedia('(pointer:coarse)').matches ? '-40%' : '-12%');         // on a phone not before somebody scrolls to it
   });
   let first = told.innerHTML;
   const wait = p => { if (!asked || told.innerHTML !== first) return; told.textContent = `The 3D model is loading: ${Math.round(p * 100)} %`; first = told.innerHTML; };

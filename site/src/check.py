@@ -73,6 +73,16 @@ if len(every)>=250: print('too many files',len(every))
 for f in pages:
     t=open(S+f).read()
     for m in re.findall(r'<script[^>]*type="module"[^>]*src="[^"]*"',t): print(f,'a module from a file does not load in a frame',m)
+def whole(f):                                                              # a film cut off while it was made has no index ("moov"), or its last block is too long
+    b=open(f,'rb').read(); i=0; seen=set()
+    while i+8<=len(b):
+        n=int.from_bytes(b[i:i+4],'big'); seen.add(b[i+4:i+8])
+        if n==1: n=int.from_bytes(b[i+8:i+16],'big')
+        if n<8 or i+n>len(b): return False
+        i+=n
+    return {b'moov',b'mdat'}<=seen and i==len(b)
+for q in every:
+    if q.endswith('.mp4') and (not whole(q) or '.new' in q): print('film is not whole',q)
 for q in glob.glob(S+'js/*.js')+glob.glob(S+'scene/*.js')+glob.glob(S+'scene/src/*.js'):
     t=re.sub(r'/\*.*?\*/|//[^\n]*','',open(q).read(),flags=re.S)
     for m in re.findall(r'\b(?:alert|confirm|prompt|print|eval)\(|window\.open|pushState|replaceState|new Worker|document\.cookie|localStorage|sessionStorage|clipboard',t): print(q[len(S):],'not possible in a frame:',m)

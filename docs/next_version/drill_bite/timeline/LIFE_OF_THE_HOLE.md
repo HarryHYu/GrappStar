@@ -13,7 +13,7 @@
 - **Settled garden soil: mostly no.** 4 and 11 mm. Past 2 cm: 15 and 24 of 100. All the way in: 0 and 1 of 100.
 - **The rope helps most.** Settled soil, 90 seconds: from 3 to 15 and from 14 to 24 of 100. Dug bed: from 15 to 39 and from 48 to 81.
 - **More time helps some.** 90 seconds and not 25: 0 to 16 more soils in 100, most in damp sand and a dug bed.
-- **Hold with the rope plan** (sum for a dart that lies flat; tail up it holds less). It passes 10 N in 37 and 64 of 100 dug beds, 10 and 12 of 100 settled soils, 94 and 86 of 100 damp sands. **38 N in settled soil: 1 and 8 of 100.** 20 N in a bed or damp sand: 2 of 100 at most.
+- **Hold where it stops** (first / second sum, middle): settled soil 2 / 10 N, dug bed 2 / 18, damp sand 14 / 14, dry sand 5 / 8. The dashed lines in the picture are for a dart that lies flat, so they are too kind for a drill that stops early. Better sum and comparison: `../hold_there/HOLD_THERE.md`.
 - **Battery:** 2 to 14 mWh for the middle hole, 44 at most. It does not matter.
 
 ## The best order of events

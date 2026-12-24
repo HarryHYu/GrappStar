@@ -24,6 +24,7 @@ Words like `slid` have to be typed as they stand here.
 | `note` | Note |  | words |
 | `left_out` | Leave this try out of the sums? |  | `no`, `yes` |
 | `why_left_out` | Why left out |  | words |
+| `spoiled_when` | Marked as spoiled before or after the number was seen, the page writes this by itself |  | leave empty |
 | `odd_ok` | Strange number, looked at twice, the page writes this by itself |  | leave empty |
 | `row_id` | the page writes this by itself |  | leave empty |
 | `who` | Initials of who typed it in |  | words |
@@ -53,6 +54,7 @@ Words like `slid` have to be typed as they stand here.
 | `note` | Note |  | words |
 | `left_out` | Leave this try out of the sums? |  | `no`, `yes` |
 | `why_left_out` | Why left out |  | words |
+| `spoiled_when` | Marked as spoiled before or after the number was seen, the page writes this by itself |  | leave empty |
 | `odd_ok` | Strange number, looked at twice, the page writes this by itself |  | leave empty |
 | `row_id` | the page writes this by itself |  | leave empty |
 | `who` | Initials of who typed it in |  | words |
@@ -85,6 +87,7 @@ Words like `slid` have to be typed as they stand here.
 | `note` | Note |  | words |
 | `left_out` | Leave this try out of the sums? |  | `no`, `yes` |
 | `why_left_out` | Why left out |  | words |
+| `spoiled_when` | Marked as spoiled before or after the number was seen, the page writes this by itself |  | leave empty |
 | `odd_ok` | Strange number, looked at twice, the page writes this by itself |  | leave empty |
 | `row_id` | the page writes this by itself |  | leave empty |
 | `who` | Initials of who typed it in |  | words |
@@ -113,6 +116,7 @@ Words like `slid` have to be typed as they stand here.
 | `note` | Note |  | words |
 | `left_out` | Leave this try out of the sums? |  | `no`, `yes` |
 | `why_left_out` | Why left out |  | words |
+| `spoiled_when` | Marked as spoiled before or after the number was seen, the page writes this by itself |  | leave empty |
 | `odd_ok` | Strange number, looked at twice, the page writes this by itself |  | leave empty |
 | `row_id` | the page writes this by itself |  | leave empty |
 | `who` | Initials of who typed it in |  | words |
@@ -141,6 +145,7 @@ Words like `slid` have to be typed as they stand here.
 | `note` | Note |  | words |
 | `left_out` | Leave this try out of the sums? |  | `no`, `yes` |
 | `why_left_out` | Why left out |  | words |
+| `spoiled_when` | Marked as spoiled before or after the number was seen, the page writes this by itself |  | leave empty |
 | `odd_ok` | Strange number, looked at twice, the page writes this by itself |  | leave empty |
 | `row_id` | the page writes this by itself |  | leave empty |
 | `who` | Initials of who typed it in |  | words |
@@ -170,6 +175,7 @@ Words like `slid` have to be typed as they stand here.
 | `note` | Note |  | words |
 | `left_out` | Leave this try out of the sums? |  | `no`, `yes` |
 | `why_left_out` | Why left out |  | words |
+| `spoiled_when` | Marked as spoiled before or after the number was seen, the page writes this by itself |  | leave empty |
 | `odd_ok` | Strange number, looked at twice, the page writes this by itself |  | leave empty |
 | `row_id` | the page writes this by itself |  | leave empty |
 | `who` | Initials of who typed it in |  | words |
@@ -198,6 +204,7 @@ Words like `slid` have to be typed as they stand here.
 | `note` | Note |  | words |
 | `left_out` | Leave this try out of the sums? |  | `no`, `yes` |
 | `why_left_out` | Why left out |  | words |
+| `spoiled_when` | Marked as spoiled before or after the number was seen, the page writes this by itself |  | leave empty |
 | `odd_ok` | Strange number, looked at twice, the page writes this by itself |  | leave empty |
 | `row_id` | the page writes this by itself |  | leave empty |
 | `who` | Initials of who typed it in |  | words |
@@ -236,6 +243,7 @@ Words like `slid` have to be typed as they stand here.
 | `note` | Note |  | words |
 | `left_out` | Leave this try out of the sums? |  | `no`, `yes` |
 | `why_left_out` | Why left out |  | words |
+| `spoiled_when` | Marked as spoiled before or after the number was seen, the page writes this by itself |  | leave empty |
 | `odd_ok` | Strange number, looked at twice, the page writes this by itself |  | leave empty |
 | `row_id` | the page writes this by itself |  | leave empty |
 | `who` | Initials of who typed it in |  | words |
@@ -269,6 +277,7 @@ Words like `slid` have to be typed as they stand here.
 | `note` | Note |  | words |
 | `left_out` | Leave this try out of the sums? |  | `no`, `yes` |
 | `why_left_out` | Why left out |  | words |
+| `spoiled_when` | Marked as spoiled before or after the number was seen, the page writes this by itself |  | leave empty |
 | `odd_ok` | Strange number, looked at twice, the page writes this by itself |  | leave empty |
 | `row_id` | the page writes this by itself |  | leave empty |
 | `who` | Initials of who typed it in |  | words |
@@ -295,6 +304,7 @@ Words like `slid` have to be typed as they stand here.
 | `note` | Note |  | words |
 | `left_out` | Leave this try out of the sums? |  | `no`, `yes` |
 | `why_left_out` | Why left out |  | words |
+| `spoiled_when` | Marked as spoiled before or after the number was seen, the page writes this by itself |  | leave empty |
 | `odd_ok` | Strange number, looked at twice, the page writes this by itself |  | leave empty |
 | `row_id` | the page writes this by itself |  | leave empty |
 | `who` | Initials of who typed it in |  | words |
@@ -323,6 +333,7 @@ Words like `slid` have to be typed as they stand here.
 | `note` | Note |  | words |
 | `left_out` | Leave this try out of the sums? |  | `no`, `yes` |
 | `why_left_out` | Why left out |  | words |
+| `spoiled_when` | Marked as spoiled before or after the number was seen, the page writes this by itself |  | leave empty |
 | `odd_ok` | Strange number, looked at twice, the page writes this by itself |  | leave empty |
 | `row_id` | the page writes this by itself |  | leave empty |
 | `who` | Initials of who typed it in |  | words |
@@ -340,6 +351,7 @@ Words like `slid` have to be typed as they stand here.
 | `wet` | The ground today |  | `dry`, `moist`, `soaked` soaking wet |
 | `dents` * | Dents on the thick end |  | `two` two: turn right, `one` one: turn left |
 | `ground` * | Which ground |  | `bed` bed, just dug, `ordinary` ordinary ground: not dug, no thick grass |
+| `turned` | Turned which way |  | `right` the way it bites, as the dents say, `wrong` the wrong way, on purpose |
 | `push_g` * | Push of your hand | g | 0 to 3000 |
 | `lean_deg` * | Drill against the ground, 0 is flat | deg | 0 to 90 |
 | `nr` * | Number of this try |  | 1 to 999 |
@@ -352,6 +364,7 @@ Words like `slid` have to be typed as they stand here.
 | `note` | Note |  | words |
 | `left_out` | Leave this try out of the sums? |  | `no`, `yes` |
 | `why_left_out` | Why left out |  | words |
+| `spoiled_when` | Marked as spoiled before or after the number was seen, the page writes this by itself |  | leave empty |
 | `odd_ok` | Strange number, looked at twice, the page writes this by itself |  | leave empty |
 | `row_id` | the page writes this by itself |  | leave empty |
 | `who` | Initials of who typed it in |  | words |
@@ -378,6 +391,7 @@ Words like `slid` have to be typed as they stand here.
 | `note` | Note |  | words |
 | `left_out` | Leave this try out of the sums? |  | `no`, `yes` |
 | `why_left_out` | Why left out |  | words |
+| `spoiled_when` | Marked as spoiled before or after the number was seen, the page writes this by itself |  | leave empty |
 | `odd_ok` | Strange number, looked at twice, the page writes this by itself |  | leave empty |
 | `row_id` | the page writes this by itself |  | leave empty |
 | `who` | Initials of who typed it in |  | words |
@@ -404,6 +418,7 @@ Words like `slid` have to be typed as they stand here.
 | `note` | Note |  | words |
 | `left_out` | Leave this try out of the sums? |  | `no`, `yes` |
 | `why_left_out` | Why left out |  | words |
+| `spoiled_when` | Marked as spoiled before or after the number was seen, the page writes this by itself |  | leave empty |
 | `odd_ok` | Strange number, looked at twice, the page writes this by itself |  | leave empty |
 | `row_id` | the page writes this by itself |  | leave empty |
 | `who` | Initials of who typed it in |  | words |

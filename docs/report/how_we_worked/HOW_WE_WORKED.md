@@ -58,7 +58,7 @@
 | Springs counted with 18.1 joules. The maker's own numbers give 14.8, and a throw of 4.8 m, not 5.8 | second sums |
 | The launcher program could shoot without an order when one contact stuck: 112 of 610 simulated draws. After the repair 0 of 2,440 | a second model of the machine |
 | "Three small gears pull 11 % harder." They pull about 9 % less | AI tool, checking its own claim |
-| "Set a screw first" was the best machine on 23 December (41 of 100 imagined places). A day later it is last (9), and no machine at all is the likeliest answer (58) | AI tool, with measurements by others and a second program |
+| "Set a screw first" was the best machine on 23 December (41 of 100 imagined places). A day later it is last (10), and no machine at all is the likeliest answer (58) | AI tool, with measurements by others and a second program |
 
 [student writes: Did you find mistakes that are not in this list? How did you notice them?]
 

@@ -215,17 +215,17 @@ P4 = f"""<h1>C. The soldering: a motor turns through your own joints</h1>
 {fetch((IRON, "soldering iron", "350 °C, thin solder, stand, wet sponge or brass wool"), (HOLES, "no name", "a piece of hole board, 2 x 3 cm or more"), (MP, "MP1584", "voltage converter, 22 x 17 mm. Its name is tiny, on the black chip"),
        (LEAD, "10 A on the fuse", "lead with the yellow plug, 10 A fuse"), (BATT, "ZEEE, 3S, 11.1 V", "the flat battery"), (MOTOR, "often no name", "the <b>spare</b> small motor with the sideways shaft"),
        (METER, "V, ohm, beep", "the meter"), (CLIPS, "no name", "4 leads with clips on both ends"))}
-<p>Also: red and black wire (22 AWG), wire stripper, small screwdriver, tape, safety glasses. <b>No computer board on the table.</b></p>
+<p>Also: red and black wire (22 AWG), wire stripper, small screwdriver, tape, safety glasses. <b>No computer board on the table.</b> <b>First read the battery card, also for charging: by day, an adult awake.</b> Rings, watch and bracelet off. Tape on every bare end you are not using now. The fuse stays in the wire.</p>
 {circuit()}
 <h2>1. Four joints for practice (30 minutes, battery in another room)</h2>
 <p>Cut six wires, 10 cm: red A, C, E and black B, D, F. Bare 4 mm at each end. Into the hole board: C and E in two holes side by side, D and F in two other holes, at least 5 holes away. Solder each wire to its hole, then join C with E and D with F with a little more solder.
 Iron on wire and ring, count 1, solder in, count 2, solder away, iron away. <b>Good:</b> shiny, like a small cone. Dull or like a ball: heat it again.</p>
 <h2>2. Four joints on the converter (20 minutes)</h2>
-<p>A on <b>IN+</b>, B on <b>IN-</b>, C on <b>OUT+</b>, D on <b>OUT-</b>: go by the printed names. Under 3 seconds each. Pull gently on each wire.</p>
+<p>A on <b>IN+</b>, B on <b>IN-</b>, C on <b>OUT+</b>, D on <b>OUT-</b>. Read the printed names: on your board they can sit elsewhere. Under 3 seconds each. Pull gently.</p>
 <h2>3. The meter (10 minutes). Battery out, only the last row needs it for a moment</h2>
 {rows(["Meter", "Red and black tip on", "Good", "Not good: do not go on"],
       ["beep", "A and B, then E and F", "silent, or one short chirp", "a steady beep: solder touches where it should not"], ["beep", "C at the converter and E's free end, then D and F", "beep", "silent: joint not through, heat it again"],
-      ["ohms", "the motor's two tabs, or its two old wires", "about 20 to 60", "0.0, or OL: another motor"], ["volts", "<b>red meter lead in the socket V, never in 10 A.</b> The lead's bare ends taped down, 10 cm apart. Red on red, black on black, battery in, read, out", "11.1 to 12.6, <b>no minus sign</b>", "minus sign: do not use the lead"])}
+      ["ohms", "the motor's two tabs, or its two old wires", "about 20 to 60", "0.0, or OL: another motor"], ["volts", "meter's red wire in the socket <b>V</b>, never 10 A. The lead's bare ends taped down 10 cm apart. Red tip on red, black on black, battery in, read, out", "11.1 to 12.6, <b>no minus sign</b>", "minus sign: the lead is turned round. Do not use it"])}
 <h2>4. Set 8.0 volts (15 minutes)</h2>
 <p>Battery out. Clips: lead red to A, lead black to B. Meter on volts, red on E, black on F, nothing else there. No bare metal touches other bare metal. <b>Battery in.</b> Turn the small screw slowly until the meter says <b>8.0</b>. Many turns, mostly to the left. <b>Battery out.</b> Write 8.0 V on tape and stick it on.</p>
 <h2>5. The motor (10 minutes)</h2>
@@ -233,11 +233,11 @@ Iron on wire and ring, count 1, solder in, count 2, solder away, iron away. <b>G
 <p><b>A bench supply?</b> Then no battery, no steps 2 and 4: 8.0 V, at most 0.5 A, clip it to C and D, on for one second.</p>
 <h2>The three most likely faults</h2>
 {rows(["You see", "Battery out, then"],
-      ["<b>0 volts</b> at E and F", "clip the meter to A and B, battery in, read, battery out. Nothing: a clip slipped, or the fuse is gone (find the short first). 11 to 12: a joint at the converter."],
+      ["<b>0 volts</b> at E and F", "meter to A and B, battery in, read, out. Nothing? A clip slipped, or the fuse is gone (find the short first). 11 to 12? A joint at the converter."],
       ["<b>a minus sign</b> at E and F", "red and black are swapped somewhere. Follow each wire with the finger, A to E, B to F."],
-      ["<b>8.0 volts, but the motor stands still</b>", "clips on bare metal? Ohms again (step 3). Still nothing: another motor."])}
-<p class="stop"><b>Stop at once, battery out,</b> when a part smells, smokes or is too hot to touch, when E and F stay above 10 V, when the battery is warm. <b>The battery itself swells, hisses, smells or smokes: do not touch it, do not carry it. Everybody out, door closed, 000.</b>
-<b>Finished:</b> it has turned both ways. Battery out, lead off the battery, bare ends taped. It goes into its bag, away from beds and the way out. Iron off, wash hands.</p>"""
+      ["<b>8.0 volts, but the motor stands still</b>", "are the clips on bare metal of the tabs? Ohms again (step 3). Still nothing: another spare motor."])}
+<p class="stop"><b>Stop at once, battery out,</b> when a part smells, smokes or is too hot to touch, when E and F stay above 10 V, when the battery is warm. <b>The battery itself gets hot, swells, hisses, smells or smokes: do not touch it, do not carry it. Everybody out, door closed, 000.</b>
+<b>Finished:</b> it has turned both ways. Battery out, lead off, battery into its bag, away from bed and door. Bare ends taped, iron off, wash hands.</p>"""
 
 CSS = """@page{size:A4;margin:0}*{box-sizing:border-box}body{margin:0;font-family:'Liberation Sans';color:#000;background:#fff}
 .page{width:210mm;height:297mm;padding:9mm 12mm 11mm;position:relative;page-break-after:always;overflow:hidden;font-size:var(--f);line-height:1.27}.page:last-child{page-break-after:auto}
@@ -247,7 +247,7 @@ code{white-space:nowrap}pre,code{font-family:'Liberation Mono';font-size:.94em}p
 .fetch{display:flex;justify-content:space-between;gap:1.5mm;margin:1mm 0}.fetch div{flex:1;text-align:center;font-size:.86em;line-height:1.15}.fetch>div>b,.fetch>div>span{display:block}.pic{width:100%;max-height:var(--p);font-family:'Liberation Sans'}
 .wide{width:100%;height:33mm;font-family:'Liberation Sans'}.stop{border:.7mm solid #000;padding:1.2mm 2mm;margin-top:1.5mm}.foot{position:absolute;bottom:5mm;left:12mm;right:12mm;font-size:8pt;display:flex;justify-content:space-between}"""
 
-LOOK = [("9.2pt", "1mm", "17mm"), ("9.1pt", "1mm", "11.5mm"), ("9.8pt", "2.2mm", "15mm"), ("9.2pt", "1.3mm", "12.5mm")]
+LOOK = [("9.2pt", "1mm", "17mm"), ("9.1pt", "1mm", "11.5mm"), ("9.8pt", "2.2mm", "15mm"), ("9.1pt", "1mm", "11.5mm")]
 
 
 def build():

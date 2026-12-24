@@ -249,3 +249,10 @@ def test_guessed_measured_inside(root, tmp_path):
     go(root, give(tmp_path, "a.csv", beach()), "--day", "2027-01-02"); f = open(root + "/docs/report/measured/FACTS.md").read(); h = open(root + "/docs/report/measured/FACTS.html").read(); L = [l for l in f.splitlines() if l.startswith("| ") and l.endswith(("yes |", "no |", "open |"))]
     assert len(L) >= 5 and any("wheels locked" in l and "5 (4 to 11.5) kg | 5.3 | yes |" in l for l in L) and "<th>Inside?</th>" in h and "right" not in "".join(L).lower() and "wrong" not in "".join(L).lower()
     go(root, "--undo"); go(root, give(tmp_path, "b.csv", beach(helper_push_kg="")), "--day", "2027-01-02"); assert "helper's push not measured | open |" in open(root + "/docs/report/measured/FACTS.md").read()
+def test_two_grounds_are_asked_and_kept_apart(root, tmp_path):
+    t = re.sub(r"^settled soil,(\d+),", lambda m: ("dug bed," if int(m[1]) > 6 else "settled soil,") + m[1] + ",", I.one("garden", "yes", mark="")[1], flags=re.M); assert "dug bed,7," in t; f = give(tmp_path, "my_pulls.csv", t); before = own(root)
+    for k in (dict(look=True), {}):
+        with pytest.raises(X.Stop, match="slip of the finger"): X.run([f], root, **k)
+    assert own(root) == before; b = X.run([f], root, look=True, ground="two"); assert re.search(r"That is [67] of 12 rounds", b) and "Two grounds, asked and answered" in b, b; a = X.run([f], root, look=True, ground="settled soil"); assert "not finished" not in a
+    X.run([f], root, ground="settled soil"); s = open(X.Places(root).garden).read(); assert "asked and answered" in s and "dug bed" not in s
+    assert "ALREADY" in X.run([f], root, ground="settled soil") or "settled soil" in open(X.Places(root).garden).read()

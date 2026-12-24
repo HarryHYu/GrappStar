@@ -28,7 +28,7 @@ table{border-collapse:collapse;width:100%;font-size:16px;table-layout:fixed}td{o
 <div id="half"></div>
 <p id="lastpull" class="msg" role="status" hidden></p>
 <h2 id="next"></h2>
-<p class="small" id="newphone">Pulled some rounds already, on another phone or on paper? Then type the next round number, not 1.</p>
+<p class="small" id="newphone"></p><div id="oneground" class="msg" hidden></div>
 <form id="f" autocomplete="off" novalidate>
 <div id="whichBox"><div class="lab" id="whichl"></div><div class="row" id="which"></div></div>
 <div class="row"><div><label for="round">Round</label><input id="round" inputmode="numeric"></div><div><label for="piece">Piece</label><select id="piece"></select></div></div>
@@ -334,18 +334,28 @@ function nextPull() {                                             // the first p
 let picked = false;                                               // was the piece of this pull tapped, or is it only our first guess?
 function fresh() { editing = null; picked = false; did = null; sure = ""; end = "out"; const [n, p] = nextPull(); pieces(); $("round").value = n; $("piece").value = p; $("kg").value = $("late").value = $("note").value = ""; $("cancel").hidden = true; base = JSON.stringify(formNow()); draw(); awake(); }
 const WAYS = {level: "garden, level", up: "garden, straight up", sand: "sand test, cart and scoop"}, MORNS = {1: "morning 1: cart", 2: "morning 2: scoop"};
+const roundsIn = s => [...new Set(part("level").filter(r => r.soil === s && T3.includes(r.piece)).map(r => +r.round))].sort((a, b) => a - b), grounds = () => Object.keys(SOILS).filter(s => roundsIn(s).length);
+const spans = s => { const o = []; for (const r of roundsIn(s)) { const l = o[o.length - 1]; if (l && r === l[1] + 1) l[1] = r; else o.push([r, r]); } return (roundsIn(s).length === 1 ? "Round " : "Rounds ") + o.map(([a, b]) => a === b ? a : `${a} to ${b}`).join(", ") + (roundsIn(s).length === 1 ? " was" : " were"); };
+function oneGround() {                                            // two grounds, and no round number twice: it may have been a slip of the finger. Only the person who pulled can say
+  const g = grounds(), box = $("oneground"), all = g.flatMap(roundsIn); box.replaceChildren(); box.hidden = S.way !== "level" || g.length < 2 || new Set(all).size < all.length || g.length > 2; if (box.hidden) return;
+  const p = document.createElement("p"), d = document.createElement("div"); d.className = "row"; p.textContent = g.map(s => `${spans(s)} in ${s}`).join(". ") + ". Each ground counts alone. Was one of them only a slip of the finger? Then put all rounds together:";
+  for (const s of g) { const b = document.createElement("button"); b.type = "button"; b.textContent = `All in ${s}`; b.onclick = () => ask(`Every round was really pulled in ${s}? The old name stays beside the numbers.`, "Yes, it was a slip", () => { for (const r of part("level")) if (r.soil !== s && T3.concat("stick in screw hole").includes(r.piece)) { r.was = (r.was ? r.was + "; " : "") + `ground ${r.soil}`; r.soil = s; r.v = (r.v || 0) + 1; r.t = Date.now(); } S.soil = s; fresh(); keep(); }); d.append(b); } box.append(p, d);
+}
 const pieces = () => { const L = sand() ? Object.keys(SAND) : names; if ($("piece").options.length !== L.length) $("piece").replaceChildren(...L.map(n => new Option(n, n))); };
 const other = f => { aside(); f(); fresh(); keep(); say(""); told(""); };                                     // another test or morning
 function draw() {
   const typed = () => did && worth(formNow());                    // soil or pieces put right in the middle of a pull: the number stays
-  buttons("soil", Object.keys(SOILS), t => t === S.soil, t => { S.soil = t; if (typed()) draw(); else { aside(); fresh(); } keep(); }); buttons("way", Object.values(WAYS), t => t === WAYS[S.way], t => other(() => S.way = Object.keys(WAYS).find(k => WAYS[k] === t))); buttons("morn", Object.values(MORNS), t => t === MORNS[S.morn], t => other(() => S.morn = t === MORNS[2] ? 2 : 1));
+  buttons("soil", Object.keys(SOILS), t => t === S.soil, t => {
+    const go = () => { S.soil = t; if (typed()) draw(); else { aside(); fresh(); } keep(); }, old = grounds().filter(s => s !== t);          // the plan: the same ground on both mornings
+    if (S.way !== "level" || !old.length || grounds().includes(t)) return go(); ask(`${spans(old[0])} in ${old[0]}. The two mornings belong on the same ground, else each counts alone. Is it really another ground now?`, `Yes, ${t}`, go);
+  }); buttons("way", Object.values(WAYS), t => t === WAYS[S.way], t => other(() => S.way = Object.keys(WAYS).find(k => WAYS[k] === t))); buttons("morn", Object.values(MORNS), t => t === MORNS[S.morn], t => other(() => S.morn = t === MORNS[2] ? 2 : 1));
   $("garden").hidden = sand(); $("sandtext").hidden = !sand(); $("pushBox").hidden = S.morn === 2; if (!$("note").value.includes(GROUND)) { $("groundBox").hidden = true; ["g1", "g2", "g3"].forEach(k => $(k).value = ""); } $("ground").hidden = S.way !== "level" || part("level").some(r => (r.typed || today()) === today() && r.note.includes(GROUND)); $("text1").hidden = S.morn === 2; $("text2").hidden = S.morn !== 2; if (document.activeElement !== $("push")) $("push").value = S.push || "";
   buttons("set", names, t => S.set.includes(t), t => { const o = S.set.includes(t) ? S.set.filter(x => x !== t) : names.filter(x => x === t || S.set.includes(x)); if (o.length) S.set = o; if (typed()) draw(); else { aside(); fresh(); } keep(); }); buttons("end", ENDS, t => t === end, t => { end = t; sure = ""; form(); });
   $("setupsum").textContent = `${WAYS[S.way]}${sand() ? ", " + MORNS[S.morn] : `. ${S.soil}. ${S.set.join(", ")}`}. Change`; form(); list(); result(); store(); if ($("sheet").open && !$("sheet").contains(document.activeElement)) sheet();
 }
 function form() {
   const p = $("piece").value, n = $("round").value, bad = end === "stone" || end === "broke", has = kindsIn(n), miss = setFor(n).filter(x => !has.includes(x) || editing); [...$("end").children].forEach(b => b.setAttribute("aria-pressed", b.textContent === end));
-  $("newphone").hidden = !!part("level").length || S.way !== "level";
+  const before = roundsIn(S.soil).length && !part("level").some(r => (r.typed || today()) === today()), first = !part("level").length; $("newphone").hidden = S.way !== "level" || !first && !before; $("newphone").textContent = first ? "Pulled some rounds already, on another phone or on paper? Then type the next round number, not 1." : `A new morning. Pull in the same ground as last time: ${S.soil}. Only then all rounds count together.`; oneGround();
   $("next").textContent = (editing ? "Change: " : "Next: ") + `round ${n}, ${p}` + (S.way === "up" ? ", straight up" : ""); $("lateBox").hidden = sand() ? turned(p) : !late(p) || S.way === "up";
   $("whichBox").hidden = miss.length < 2; $("whichl").textContent = printed() ? `Printed order of round ${n}: ${setFor(n).map(k => k.slice(5)).join(", ")}` : `Which piece now? Your ${sand() ? "coin" : "die"} says it`; buttons("which", miss, t => t === p, t => { $("piece").value = t; picked = true; sure = ""; form(); });
   $("latel").textContent = sand() && half(p) ? "Highest kg up to 10 cm, never lower than the first" : sand() && cart(p) ? "Kg at the end of the way" : `Highest kg from 60 to 120 cm (0 if it ${sand() ? "only slid on top" : "came out before"})`; $("kgl").textContent = (sand() && !cart(p) ? "Highest kg in the first 5 cm, may stay empty" : sand() && turned(p) ? "Highest kg on the scale in the first 4 cm (0 if it rolled out by itself)" : sand() && half(p) ? "Highest kg up to 4 cm" : S.way === "up" || sand() ? "Highest kg" : "Highest kg in the first 5 cm") + (bad ? " (may stay empty)" : `. Stop at ${sand() ? SAND[p] : STOP[p]} kg`); $("save").textContent = editing ? "Save the change" : "Save this pull";

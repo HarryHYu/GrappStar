@@ -1576,7 +1576,7 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | docs/safety/SMALL_TESTS_CARD.md:6 | Glasses on. Nobody in line with a tight cord. |
 |  |  | docs/safety/SMALL_TESTS_CARD.md:13 | **No nylon, no elastic:** |
 |  |  | docs/safety/SMALL_TESTS_CARD.md:37 | Hang a small towel over the middle of the cord |
-| `ss_s` | Red page: Cord slack first. Then ask | docs/next_version/test_days/SAND_DAY_PLAN.md:53 | **Glasses on, both. Nobody in line with the cord. Never wrap it round a hand. |
+| `ss_s` | Red page: Cord slack first. Then ask | docs/next_version/test_days/SAND_DAY_PLAN.md:52 | **Glasses on, both. Nobody in line with the cord. Never wrap it round a hand. |
 |  |  | docs/safety/SMALL_TESTS_CARD.md:15 | before 10 or after 4 |
 |  |  | docs/safety/SMALL_TESTS_CARD.md:48 | **Confused, or cannot go on: 000** |
 | `sd_deep` | Answer: Past 2 cm and still going is a yes | docs/next_version/drill_bite/BITE_TEST.md:19 | **YES** = past **2 cm** and still going. Go on to 40 turns all the same. |
@@ -1678,33 +1678,33 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | docs/next_version/table_test/TABLE_TEST_SHEET.pdf page 1 | Stop when the piece has moved 20 cm, when it runs away, or at 1 kg in the cup. |
 | `ss_w1` | Question: Dig 18 cm deep. Does all the sand run through your fingers? | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:31 | \| Runs through the fingers \| dry sand \| |
 |  |  | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:32 | \| A ball holds together, but falls apart when you poke it. No ribbon when you press it flat \| damp sand \| |
-| `ss_w1y` | Answer: This is dry sand. Go on | docs/next_version/test_days/SAND_DAY_PLAN.md:40 | Loosens the next lane 20 cm deep and smooths it |
+| `ss_w1y` | Answer: This is dry sand. Go on | docs/next_version/test_days/SAND_DAY_PLAN.md:39 | Loosens the next lane 20 cm deep and smooths it |
 |  |  | docs/next_version/which_ground/SAND_DAY.pdf page 1 | Dry since ______ days |
 | `ss_w1n` | Answer: Not today, or in another place | docs/next_version/which_ground/SAND_DAY.pdf page 1 | sand 18 cm deep |
-|  |  | docs/next_version/test_days/SAND_DAY_PLAN.md:21 | Dry sand: no rain for some days. |
+|  |  | docs/next_version/test_days/SAND_DAY_PLAN.md:20 | No rain for some days. |
 |  |  | docs/next_version/which_ground/SAND_DAY.pdf page 1 | Dry since ______ days |
 | `ss_l1` | Question: Are all four pins in as far as they go, levers up? | docs/next_version/test_cart/BUILD_SHEET.pdf page 1 | Hold the pin with its lever to the middle and push it in as far as it goes. |
 |  |  | docs/next_version/which_ground/SAND_DAY.pdf page 1 | wheels LOCKED (pins in or tied) |
 | `ss_l1n` | Answer: Pins in, levers up. The whole round again | docs/next_version/test_cart/BUILD_SHEET.pdf page 1 | Turn the lever up. The pin now cannot fall out. |
-|  |  | docs/next_version/test_days/SAND_DAY_PLAN.md:52 | the whole round again |
+|  |  | docs/next_version/test_days/SAND_DAY_PLAN.md:51 | the whole round again |
 | `ss_l2` | Question: Does the rim move only 2 to 3 mm to and fro? | docs/next_version/test_cart/README.md:52 | a locked wheel moves 2 to 3 mm at its rim before it holds |
 |  |  | docs/next_version/test_cart/BUILD_SHEET.pdf page 1 | A locked wheel may wiggle a little |
 | `ss_l2y` | Answer: This is normal. The pull counts | docs/next_version/test_cart/BUILD_SHEET.pdf page 1 | A locked wheel may wiggle a little |
 | `ss_l2n` | Answer: The pin is not all the way in, or it is damaged | docs/next_version/test_cart/README.md:42 | \| Locking pin, pull of 70 N held by **one** wheel \| 8.1 MPa \| 6 \| |
 |  |  | docs/next_version/test_cart/README.md:55 | The rounded sides of pins and axles print a little rough. Scrape them if they do not go in. |
-|  |  | docs/next_version/which_ground/SAND_DAY.pdf page 1 | Another cart: cord to tie them |
-| `ss_slow` | Answer: Write slow beside the number | docs/next_version/test_days/SAND_DAY_PLAN.md:46 | **Turn the wheels a little faster than you pull:** |
+|  |  | docs/next_version/which_ground/SAND_DAY.pdf page 1 | Another cart: cord |
+| `ss_slow` | Answer: Write slow beside the number | docs/next_version/test_days/SAND_DAY_PLAN.md:45 | **Turn the wheels a little faster than you pull:** |
 |  |  | docs/next_version/which_ground/SAND_DAY.pdf page 1 | the sticks from 10 to 2 o'clock |
-| `ss_pin` | Answer: Pins in while you dig, always | docs/next_version/test_days/SAND_DAY_PLAN.md:46 | **All pins in while you dig,** also for "free": only then pull them out. |
-| `ss_max` | Answer: Stop. That is a result: write limit | docs/next_version/test_days/SAND_DAY_PLAN.md:50 | **One pull: cart at 15 kg, but 6 kg with turned wheels (the helper is near), scoop at 7 kg,** |
+| `ss_pin` | Answer: Pins in while you dig, always | docs/next_version/test_days/SAND_DAY_PLAN.md:45 | **All pins in while you dig,** also for "free": only then pull them out. |
+| `ss_max` | Answer: Stop. That is a result: write limit | docs/next_version/test_days/SAND_DAY_PLAN.md:49 | **One pull: cart at 15 kg, but 6 kg with turned wheels (the helper is near), scoop at 7 kg,** |
 |  |  | docs/safety/SMALL_TESTS_CARD.md:30 | hard ground **3.5, 5.5, 9 kg**. In sand: 2 kg cart **6 kg**, 5 kg cart **15 kg** |
 |  |  | docs/safety/SMALL_TESTS_CARD.md:7 | Stopping is a result. |
 | `ss_tip` | Answer: Stop the pull. Is it dug in deep enough? | docs/next_version/test_cart/BUILD_SHEET.pdf page 1 | on hard ground at 3.5 kg (2 kg cart), 5.5 (3 kg), 9 (5 kg). The 2 kg cart in sand: 6 kg. |
 |  |  | docs/next_version/test_cart/BUILD_SHEET.pdf page 1 | Tie the cord into the hole under the front edge. Pull level. |
 |  |  | docs/next_version/which_ground/SAND_DAY.pdf page 1 | or when the rear wheels lift |
-| `ss_sl` | Answer: It slides: write 0. That is a result | docs/next_version/test_days/SAND_DAY_PLAN.md:46 | It only slides: 0. |
+| `ss_sl` | Answer: It slides: write 0. That is a result | docs/next_version/test_days/SAND_DAY_PLAN.md:45 | It only slides: 0. |
 |  |  | docs/next_version/test_days/SAND_DAY_PLAN.md:14 | pull threads and blobs off the front edges, no filing. As thick as three sheets of paper? Tape on coins: 10 g near the nose, 5 g on each side of the line end. |
-|  |  | docs/next_version/test_days/SAND_DAY_PLAN.md:53 | Never drop or throw the scoop |
+|  |  | docs/next_version/test_days/SAND_DAY_PLAN.md:52 | Never drop or throw the scoop |
 | `sr_open` | Answer: Choose Open as project | base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf page 1 | Never "Import geometry only": that throws the settings away. |
 |  |  | base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf page 1 | Do not press Arrange or Auto orient, do not sync the filaments. |
 |  |  | base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf page 1 | The PLA roll says Bambu PLA Basic? |
@@ -2043,8 +2043,8 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | docs/next_version/which_ground/SAND_DAY.md:96 | from 11 to 1 o'clock, while the cart is pulled 10 cm in 10 seconds |
 |  |  | docs/next_version/which_ground/SAND_DAY.md:97 | the highest up to 4 cm, and the highest up to 10 cm |
 |  |  | docs/next_version/which_ground/SAND_DAY.md:99 | Stop at 6 kg: write 6 |
-| `ss_brk` | Answer: Stop the scoop rounds. Go on with the ribs | docs/next_version/test_days/SAND_DAY_PLAN.md:52 | **Scoop broken? No more rounds, only the ribs.** |
-|  |  | docs/next_version/test_days/SAND_DAY_PLAN.md:51 | Fewer than 5 full rounds: no answer. |
+| `ss_brk` | Answer: Stop the scoop rounds. Go on with the ribs | docs/next_version/test_days/SAND_DAY_PLAN.md:51 | **Scoop broken? No more rounds, only the ribs.** |
+|  |  | docs/next_version/test_days/SAND_DAY_PLAN.md:50 | Fewer than 5 full rounds: no answer. |
 | `om_s` | Red page: Black clip away. Then the battery out | docs/build/one_motor/ONE_MOTOR.pdf page 2 | Take it away: it stops. |
 |  |  | docs/build/one_motor/ONE_MOTOR.pdf page 1 | out before a hand goes to the motor or the dart. |
 |  |  | docs/build/one_motor/ONE_MOTOR.pdf page 1 | two bare ends never touch |
@@ -2105,7 +2105,7 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `pd_1` | Answer: One sheet knows every launcher print | docs/next_version/faster_print/doctor/PRINT_DOCTOR.pdf page 1 | Print doctor for the launcher |
 |  |  | docs/next_version/faster_print/doctor/PRINT_DOCTOR.pdf page 1 | look after 20 minutes, 1 hour, 2 hours |
 |  |  | docs/next_version/faster_print/doctor/PRINT_DOCTOR.pdf page 1 | What you can save |
-| `ss_st` | Answer: Write stone. The whole round again | docs/next_version/test_days/SAND_DAY_PLAN.md:52 | Stone or something broke: the whole round again. |
+| `ss_st` | Answer: Write stone. The whole round again | docs/next_version/test_days/SAND_DAY_PLAN.md:51 | Stone or something broke: the whole round again. |
 |  |  | docs/next_version/which_ground/SAND_DAY.pdf page 1 | s = stone |
 | `r1_cell` | Answer: No. Never a real cell in the open box | kedge/pack_v39/print_now/TRY_TODAY_small_plate.pdf page 1 | NO REAL CELL in this open box. |
 |  |  | kedge/pack_v39/print_now/TRY_TODAY_small_plate.pdf page 1 | No dummy printed? Leave part 1 out. |

@@ -9,12 +9,12 @@ SHOW = [("piece", "small piece"), ("go1", "dart go 1"), ("go2", "dart go 2"), ("
 line = lambda head, f: f"<tr><td><b>{head}</b></td>" + "".join(f"<td>{f(n, w)}</td>" for n, w in SHOW) + "</tr>"
 late = lambda n: n in ("motor", "wiper")
 plan = "<table class=s>" + line("In this order", lambda n, w: f"<b>{w}</b>") + line("Roll must hold", lambda n, w: f"{P.grams(n) + MORE:.0f} g") + line("It fails once: left over*", lambda n, w: "waits" if late(n) else f"{P.fails(n):.0f} g" if P.fails(n) >= 0 else f"<b>{-P.fails(n):.0f} g short</b>") + "</table>"
-top = f"""<h1>The black roll: dry it, then keep it dry</h1><p>Wet black plastic can look fine, and its layers still come apart. <b>Dry it before every print, 12 hours, on the printer's own hot bed.</b></p>
+top = f"""<h1>The black roll: dry it, then keep it dry</h1><p>Wet black plastic can look fine, and its layers still come apart. <b>Dry it 12 hours on the day before a black print, on the printer's own hot bed.</b> More: page BLACK_DRYING.</p>
 <table>{row(B, "<b>The spool.</b> The maker's cardboard spool may get this hot. Another brand: its label must say 120 °C or more. No label: ask first.")}
 {row(B, "<b>7 in the morning.</b> Plate empty, also under it. Printer's screen: Settings, Toolbox, Dry Filament. <b>110 to 120 °C, 12 hours.</b> Lay the roll flat on the plate, its cardboard box upside down over it, door closed, start.")}
 {row(B, "<b>1 in the afternoon.</b> Turn the roll over. Gloves, it is hot.")}
 {row(B, "<b>7 in the evening.</b> Let it cool 5 to 10 minutes. Now print the small black piece (44 minutes), or put the roll away at once.")}
-{row(B, "<b>Put away:</b> closed box or bag with drying bags in it. Write the date on it. Next print: dry it again.")}</table>
+{row(B, "<b>Put away:</b> closed box or bag with drying bags in it. Write the date on it. More than one day in the box: dry it again.")}</table>
 <div class=b><b>Never the kitchen oven or the microwave,</b> the maker says so. The filament box on the printer (AMS) does not get it dry, and this plastic must not run through it. Somebody is at home and awake all 12 hours, smoke alarm in the room.</div>
 <p><b>The judge is the small piece.</b> Glasses, gloves. Try to peel and snap it apart between the layers.</p>
 <table>{row(f"{B} nothing opens, no popping while it printed, dull black, about 10 g", "dry enough. On to dart go 1, if the other sheets say so")}{row(f"{B} it opens, or it popped, strings, bubbles", "dry 12 hours more, print it again. Opens again: stop, send a photo")}</table>

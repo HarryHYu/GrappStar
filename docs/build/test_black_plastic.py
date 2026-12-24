@@ -10,7 +10,7 @@ import pytest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 # older versions, records of what was, and the page that tells the story of the wrong number
-OLD = re.compile(r"^(kedge/(dist_|out|gs/|site/|round|pack_gs|pack_proto|pack_v(2\d|3[0-6])/)|base/out/|base/site/|base/spec/|originals/|docs/(LOG|test_runs/|review/|media/|README_)|knowledge/|review/|render/|base/pack/coupons/COUPON_TEST.pdf)")      # the last one: test pieces of the older base, "do not print anything from base/pack"
+OLD = re.compile(r"^(kedge/(dist_|out|gs/|site/|round|pack_gs|pack_proto|pack_v(2\d|3[0-6])/)|base/out/|base/site/|base/spec/|originals/|docs/(LOG|test_runs/|review/|media/|README_)|knowledge/|review/|render/)")
 STORY = "docs/next_version/faster_print/BLACK_PLASTIC"
 TEMP = re.compile(r"(?<![\d.])(\d{2,3})\s*(?:°\s*|deg(?:rees)?\s*)?C\b")
 
@@ -67,3 +67,16 @@ def test_no_paper_dries_the_black_plastic_too_cold(kind):
 def test_the_right_words_are_there(f):
     t = text(f)
     assert re.search(r"110 to 120 ?°? ?C", t) and "glue stick" in t and "itchen oven" in t, f
+
+
+def test_the_drying_page_says_what_our_other_papers_say():
+    """hours of the print files, the loads of three papers, the day no black part may be printed before"""
+    import datetime, sys
+    F = "docs/next_version/faster_print/"; sys.path.insert(0, os.path.join(ROOT, F, "black_roll")); import plan
+    t = text(F + "black/BLACK_DRYING.md"); assert t.replace("*", "") and "44 minutes" in t and round(plan.hours("piece") * 60) in (43, 44)
+    H = plan.hours; assert all(H(n) <= 15 for n, *_ in plan.ORDER) and H("go1") + H("go2") + 2 * H("drills") < 6 and "about 5 such pairs" in t          # 1: first piece, small dart goes. 2: body. 3: fit test, sled. 4: yoke. 5: shaft
+    assert "about 17 MPa" in text("kedge/round11/LEG_ROUND_12.md") and "13 to 20 MPa with both" in text("kedge/round11/checks/SLEEVE_OWN.md") and "badly dried" in text("kedge/round11/LEG_ROUND_12.md")
+    r = text("base/out/d51/physics/RANGE_NOTE.md"); assert "six sided end 2.15 MPa (7.0)" in r and "six sided end 7.18 MPa (2.1)" in r and "30 across" in r
+    for load, dry, wet in ((17, "1.8", None), (2.15 * 2, "7", "2.8"), (7.18 * 2, "2.1", None)):
+        assert f"{30 / load:.1f}".removesuffix(".0") == dry and f"{dry} times" in t and (12 / load < 1 if wet is None else f"{12 / load:.1f}" == wet and f"{wet} times" in t)
+    assert datetime.date(2027, 1, 16).weekday() == 5 and "16 January" in t and "BLACK_DRYING" in text(F + "BLACK_PLASTIC.md") and "BLACK_DRYING" in text(F + "black/BLACK_CARD.pdf")

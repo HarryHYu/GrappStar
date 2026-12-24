@@ -93,6 +93,8 @@ def test_ribs_and_bites_of_the_kit():
     if hasattr(T, "do_s8"):                                                     # the kit knows them: from its rows to the sentence
         row = lambda i, **k: dict(date="2000-01-01", left_out="no", nr=float(i), **k); S8 = [row(i, round=float(i), wheels=w, way_cm=c) for i in range(1, 6) for w, c in (("smooth", 2.), ("ribs", 7.))]; S9 = [row(i, material="salt", start=s, bite="yes" if i <= k else "slid") for s, k in (("air30", 6), ("hand", 9)) for i in range(1, 11)]
         R = dict(S1=[], S3=[], S4=[], S8=T.do_s8(S8), S9=T.do_s9(S9)); o = M.from_kit(R, dict(S8=S8, S9=S9), T); assert "they help this cart" in o[0]["sentence"] and "by hand it bit in 9 of 10" in o[1]["sentence"]
+        g = M.kit_guesses(R); assert g == {"RIBS-smooth": (2, 5), "RIBS-ring": (7, 5), "RIBS-pairs": (5, 5), "DIGIN-SCOOP-30cm-2": (6, 10)}
+    assert M.kit_guesses({}) == {}
 def test_the_new_boxes_of_the_kit():
     """first hour, drops, wheels and three screws typed into the other page: 300 made-up tables get the same verdict here and in testkit/analyse.py"""
     import random; r = random.Random(3); seen = set()

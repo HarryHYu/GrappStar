@@ -120,6 +120,12 @@ def bites(a):
     if a["next"] == "lies": return one(name, f"Set down by hand it bit in {k} of 10: it bites, it only does not land well. Print the big scoop.", R, notes=notes)
     if a["next"] == "weak": return one(name, f"With coins it bit in {k} of 10: a weak yes, you may print the big scoop.", R, notes=notes)
     return one(name, f"Also with coins it bit in only {k} of 10: do not print the big scoop.", "bites_no", notes=notes)
+def kit_guesses(R):
+    """S8 and S9 of the phone page for the list of guesses: {id: (value, tries)}. Only whole tests: five pairs, ten tries"""
+    a, o = R.get("S8", {}), {}
+    if a.get("n", 0) >= 5: o = {"RIBS-smooth": (a["smooth"]["size"]["median"], a["n"]), "RIBS-ring": (a["ribs"]["size"]["median"], a["n"]), "RIBS-pairs": (a["wins"], a["n"])}
+    L = {q["start"]: q for q in next((b["lines"] for b in R.get("S9", [])), [])}
+    return o | {i: (L[k]["yes"], 10) for k, i in (("air30", "DIGIN-SCOOP-30cm-2"), ("air100", "DIGIN-SCOOP-1m-2")) if L.get(k, {}).get("n", 0) >= 10}
 def scoop_pulls(rows):
     v = [r["late"] for r in rows]; name = "The big scoop pulled in dry sand"
     if len(v) < 5: return one(name, f"{len(v)} of 5 pulls are done: go on to five.", "pulls_dead")

@@ -21,7 +21,7 @@ def faults(L=None):
 def text():
     f = lambda s: (s or "").replace("|", "/").replace("\n", " "); o = ["# The student sends one sentence: what now?", "",
         "**For the assistant that reads it, not for the student.** Made by `make.py` from `rows.py`. Quick way: `python3 docs/build/answers/answers.py \"drill did not go in\"` shows the three lines that fit best.", "",
-        "1. **Danger first.** Battery, smoke, blood: only that answer, nothing else.", "2. **One question back at most,** the one in the line. Then the next step, in the same message.", "3. **Write the number down as it was said.** Into `docs/report/predictions/measured.csv`: `id,value,tries,note`. Garden pulls, sand and the test kit have their own files (`docs/report/predictions/README.md`). Never change a guess.",
+        "1. **Danger first.** Battery, smoke, blood: only that answer, nothing else.", "2. **One question back at most,** the one in the line. Then the next step, in the same message.", "3. **Write the number down as it was said.** Into the file `measured.csv` in `docs/report/predictions/`: `id,value,tries,note`. Garden pulls, sand and the test kit have their own files (`docs/report/predictions/README.md`). Never change a guess.",
         "4. **\"Not decided\" is not \"no\".** A bad result is a result. Say what was measured and what is only calculated.", "5. **No blame.** We expected many of the \"bad\" answers. Say so.", "",
         "`{g}` = the ground: dry_sand, damp_sand, dug_bed, settled_soil or firm_lawn. On 24 December 2026 none of these tests had been done."]
     g = None

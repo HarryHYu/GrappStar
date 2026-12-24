@@ -71,12 +71,12 @@ def rows_of(text):
 
 def kilos(t):
     """(kg or None, what to say). A unit that is written down is used, a missing one is never guessed"""
-    m = re.fullmatch(r"(\d*[.,]?\d+|\d+[.,])\s*(kg|kilo|kilos|n|newton|newtons|g|gram|grams)?\.?", t.strip().lower())
+    m = re.fullmatch(r"\+?(\d*[.,]?\d+|\d+[.,])\s*(kg|kilo|kilos|n|newton|newtons|g|gram|grams)?\.?", t.strip().lower())
     if not m: return None, f'"{t}" is not a number'
     v = float(m[1].replace(",", ".")); u = m[2] or ""
     if u.startswith("n"): return v / A.G, f"{t} are newtons, I used {v / A.G:.2f} kg"
     if u.startswith("g"): return v / 1000, f"{t} are grams, I used {v / 1000:.2f} kg"
-    if v > 20: return None, f"{t} kg cannot be: you stop at 15. If these are newtons, write \"{t} N\" in the table and start me again"
+    if v > A.limits.L["garden_kg"]["max"]: return None, f"{t} kg cannot be: you stop at 15. If these are newtons, write \"{t} N\" in the table and start me again"
     return v, None
 
 
@@ -90,7 +90,7 @@ def clean(text, up=False):
             new = NAMES.get(piece)
             if not new: said.append(f'{who}: I do not know a piece called "{r["piece"]}". Left out. The names are: {", ".join(THREE)}.'); continue
             said.append(f'{who}: "{r["piece"]}" read as {new}.'); piece = new
-        if not re.fullmatch(r"\d+", r["round"]): said.append(f'{who}: "{r["round"]}" is no round number. Left out.'); continue
+        if A.limits.why("round", r["round"]): said.append(f'{who}: "{r["round"]}" is no round number. Left out.'); continue
         if soil not in A.SOILS:
             if len(set(soils)) != 1: said.append(f'{who}: "{r["soil"]}" is none of our soils. Left out. The names are: {", ".join(A.SOILS)}.'); continue
             said.append(f"{who}: no known soil written. I took {soils[0]}, as in all other lines."); soil = soils[0]

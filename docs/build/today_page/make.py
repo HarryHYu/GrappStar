@@ -24,7 +24,7 @@ def check(X):
             elif not build.find(p, q): bad.append(f"{x.get('t')}: {p} does not say: {q}")
     need(not bad, "\n".join(bad))
 
-def shrink(im, size, q=58):
+def shrink(im, size, q=50):
     im = im.convert("RGBA"); w = Image.new("RGBA", im.size, "white"); w.alpha_composite(im); im = w.convert("RGB")
     bb = ImageChops.difference(im, Image.new("RGB", im.size, "white")).point(lambda v: 255 if v > 14 else 0).getbbox()
     if bb: im = im.crop((max(0, bb[0] - 8), max(0, bb[1] - 8), min(im.width, bb[2] + 8), min(im.height, bb[3] + 8)))
@@ -65,7 +65,7 @@ def prints():
             need(re.sub(r"\s", "", t_[1:]) in re.sub(r"\s", "", subprocess.run(["pdftotext", "-raw", f"{R}/{FP}PRINT_THESE_NEXT.pdf", "-"], capture_output=True, text=True).stdout), f"the print page does not know: {t_}")
             why = p["folder"].split("/")[-1].replace("_", " ")
             o.append(dict(id=k, tag=p["tag"], file=p["file"], path=FP + "print_these_next/" + (p["folder"] + "/" if p["folder"] else "") + p["file"], t=t_[0].upper() + t_[1:], say=say, min=p["minutes"], g=round(p["grams"]), pl={"PLA": "normal plastic (PLA)", "TPU": "soft plastic (TPU)"}.get(p["plastic"], "black plastic, dried first"),
-                          wait=why[:1].upper() + why[1:], dir=p["folder"], pic=shrink(Image.open(I[i + 1]), 300, 62)))
+                          wait=why[:1].upper() + why[1:], dir=p["folder"], pic=shrink(Image.open(I[i + 1]), 300, 52)))
     return o
 
 def shapes(f):
@@ -139,13 +139,17 @@ def _page(pictures=True):
                     dates=[{k: v for k, v in d.items() if k != "paper"} for d in D], plan=[{k: v for k, v in p.items() if k in ("job", "days", "way")} for p in J["plan"]], fin={k: {a: b for a, b in n.items() if a != "src"} for k, n in facts.FIN.items()}, send=facts.FIN_SEND[0], ask={k: dict(q=n["q"], look=n["look"], a=[{a: b for a, b in x.items() if a != "src"} for x in n["a"]]) for k, n in facts.ASK.items()}, printhow=facts.PRINTHOW[0], plans=facts.PLANS[0], water=facts.WATER[0], shallow=facts.NOPLANS[0], kilos=facts.KILOS[0], toodry=facts.TOODRY, spares={k: v for k, v in facts.SPARES.items() if k != "src"}, zips=[FP + "First_week.zip", FP + "Print_these_next.zip"], no={k: v for k, v in facts.NO.items() if k != "src"}, ribs={k: v for k, v in facts.RIBS.items() if k != "src"}, cart=facts.CART, news=news(), help=help_(), how="base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf", helppage="docs/build/fix_it/fix_it.html", used=dict(sorted(used.items())))
     finally: pic, shrink = keep
 
+def with_remember(t):
+    """the part for a phone that has forgotten everything: remember.js without its long comments"""
+    need(t.count("/*REMEMBER*/") == 1, "template.html without /*REMEMBER*/"); return t.replace("/*REMEMBER*/", re.sub(r"(?ms)^/\*.*?\*/\n", "", open(H + "/remember.js", encoding="utf-8").read()).strip())
+
 def main():
     base, out = (sys.argv[2].rstrip("/") + "/", sys.argv[3]) if "--base" in sys.argv else ("../../../", H + "/today.html")
     d = build_page(); d["made"] = subprocess.run(["git", "-C", R, "log", "-1", "--format=%cI"], capture_output=True, text=True, check=True).stdout.strip(); d["base"] = base
     if "--help-page" in sys.argv: d["helppage"] = sys.argv[sys.argv.index("--help-page") + 1]   # the help page online: on GitHub a phone shows only its source text
     # on GitHub a phone shows only the source text of a page: without a link the page is named, not linked
     for k in d["pages"]: d["pages"][k] = sys.argv[sys.argv.index(f"--{k}-page") + 1] if f"--{k}-page" in sys.argv else d["pages"][k] if base.startswith("..") else ""
-    t = open(H + "/template.html", encoding="utf-8").read(); need(t.count("/*DATA*/") == 1, "template.html without /*DATA*/")
+    t = with_remember(open(H + "/template.html", encoding="utf-8").read()); need(t.count("/*DATA*/") == 1, "template.html without /*DATA*/")
     note = H + "/../../../scripts/copy_note.html"; need(not os.path.exists(note) or open(note, encoding="utf-8").read().strip() in t, "template.html: take the sentence of scripts/copy_note.html again")
     t = t.replace("/*DATA*/", json.dumps(d, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")); open(out, "w", encoding="utf-8").write(t)
     print(f"{len(d['tasks']) + 1} things to do, {len(d['prints'])} prints, {len(d['wait'])} not yet, {len(d['help']['first'])} faults with {len(d['help']['nodes'])} pages, {len(t.encode()) / 1e6:.2f} MB: {out}"); need(len(t.encode()) < 4e5, "over 0.4 MB")

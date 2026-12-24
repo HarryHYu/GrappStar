@@ -3,7 +3,9 @@
    A forgotten page looked like the first day: "print 01a now" although it was printed, the drill test again although its door was known. So: nothing is offered before one question is answered, and all ticks fit into one line of text. */
 var FRAMED=(function(){try{return window.self!==window.top}catch(e){return true}})(),start=null,chosen={},clash=null,keepsay="";
 function ticks(){return Object.keys(S).filter(function(k){return/^[tp]:/.test(k)&&S[k]===1}).sort()}
-function blank(){return!S.back&&!S.way&&!S.door&&!S.part&&!S.fin&&!ticks().length&&!Object.keys(S).some(function(k){return/^a:/.test(k)})}
+function blank(){return!S.back&&!S.way&&!S.door&&!S.part&&!S.fin&&!ticks().length&&!Object.keys(S).some(function(k){return/^[ai]:/.test(k)||k=="req"})}
+/* on the 24th everybody is new: the big line of the first day stays first */
+function asks(){return blank()&&iso(new Date())>"2026-12-24"}
 /* what stands in the store now, perhaps written by a second open page. A page that saw nothing at its start never writes over it */
 function stored(){try{var x=JSON.parse(localStorage.getItem(KEY)||"null");return x&&typeof x=="object"&&!Array.isArray(x)?x:null}catch(e){return null}}
 function again(){var x=stored();if(x&&JSON.stringify(x)!=JSON.stringify(S)){S=x;return true}return false}
@@ -12,7 +14,7 @@ window.addEventListener("storage",function(e){if(e.key==KEY&&again()&&!fin&&!ask
 /* ---- the code: one line that a person can read too, and the chat. Names, not numbers, so that a newer page still knows them */
 function sum_(t){var h=7;t=t.replace(/[^a-z0-9]/gi,"").toLowerCase();for(var i=0;i<t.length;i++)h=(h*31+t.charCodeAt(i))%46649;return("00"+h.toString(36)).slice(-3)}
 function inner(){var o=[],a=Object.keys(S).filter(function(k){return/^a:/.test(k)}).sort();
- if(S.way)o.push("way "+S.way);if(S.door)o.push("drill "+S.door+(S.why&&S.why!=S.door?" "+S.why:""));if(S.part)o.push("part "+S.part);if(S.fin)o.push("half "+S.fin.join(" "));if(S.wet)o.push("wet "+S.wet);if(S.noread)o.push("read yes");
+ if(S.way)o.push("way "+S.way);if(S.door)o.push("drill "+S.door+(S.why&&S.why!=S.door?" "+S.why:""));if(S.part)o.push("part "+S.part);if(S.fin)o.push("half "+S.fin.join(" "));if(S.wet)o.push("wet "+S.wet);if(S.noread)o.push("read yes");if(S.late===0||S.late===1)o.push("late "+S.late);if(S.req)o.push("asked "+S.req);var g=Object.keys(S).filter(function(k){return/^i:p:/.test(k)}).sort();if(g.length)o.push("started "+g.map(function(k){return k.slice(4)+"="+S[k]}).join(" "));
  [["t:","done "],["p:","printed "]].forEach(function(x){var l=ticks().filter(function(k){return k.indexOf(x[0])==0}).map(function(k){return k.slice(2)});if(l.length)o.push(x[1]+l.join(" "))});
  if(a.length)o.push("said "+a.map(function(k){return k.slice(2)+"="+S[k]}).join(" "));return o.join("; ")}
 function code(){var t=inner();return"TODAY PAGE "+iso(new Date())+": "+t+"; end "+sum_(t)}
@@ -20,11 +22,11 @@ function code(){var t=inner();return"TODAY PAGE "+iso(new Date())+": "+t+"; end 
 function readcode(t){t=String(t).replace(/^\s*>+/gm," ").replace(/\s+/g," ");var m=t.match(/TODAY PAGE (\d{4}-\d\d-\d\d): (.*?); ?end ([a-z0-9]{3})(?![a-z0-9])/i);if(!m)return/TODAY PAGE/i.test(t)?{bad:1}:null;if(sum_(m[2])!=m[3].toLowerCase())return{bad:1};
  var o={at:m[1]},no=[];m[2].split(";").forEach(function(p){var w=p.trim().split(" "),k=w.shift();
   if(k=="way"&&/^(both|diamond)$/.test(w[0]))o.way=w[0];else if(k=="drill"&&D.doors.some(function(d){return d.id==w[0]})){o.door=w[0];o.why=w[1]&&D.fin[w[1]]?w[1]:w[0]}else if(k=="part"&&D.fin[w[0]])o.part=w[0];
-  else if(k=="half"&&w.every(function(x){return D.fin[x]}))o.fin=w;else if(k=="wet"&&/^\d{4}-\d\d-\d\d$/.test(w[0]))o.wet=w[0];else if(k=="read")o.noread=1;
+  else if(k=="half"&&w.every(function(x){return D.fin[x]}))o.fin=w;else if(k=="wet"&&/^\d{4}-\d\d-\d\d$/.test(w[0]))o.wet=w[0];else if(k=="read")o.noread=1;else if(k=="late"&&/^[01]$/.test(w[0]))o.late=+w[0];else if(k=="asked"&&/^\d{4}-\d\d-\d\d$/.test(w[0]))o.req=w[0];else if(k=="started")w.forEach(function(x){x=x.split("=");if(T["p:"+x[0]]&&/^[\w:+.-]{1,40}$/.test(x[1]||""))o["i:p:"+x[0]]=x[1]});
   else if(k=="done"||k=="printed")w.forEach(function(x){var id=(k=="done"?"t:":"p:")+x;if(T[id])o[id]=1;else no.push(x)});
   else if(k=="said")w.forEach(function(x){x=x.split("=");if(D.ask[x[0]]&&D.ask[x[0]].a.some(function(y){return y.k==x[1]}))o["a:"+x[0]]=x[1]})});o.no=no;return o}
 /* the ticks of both together. What is here stays; only two different answers of the drill test are asked */
-function take(o,door){var n=0;Object.keys(o).forEach(function(k){if(/^[tp]:/.test(k)&&!S[k]){S[k]=1;n++}else if(/^(a:.*|way|wet|noread)$/.test(k)&&!S[k])S[k]=o[k]});
+function take(o,door){var n=0;Object.keys(o).forEach(function(k){if(/^[tp]:/.test(k)&&!S[k]){S[k]=1;n++}else if(/^(a:.*|i:.*|way|wet|noread|req|late)$/.test(k)&&S[k]===undefined)S[k]=o[k]});
  var d=door||(S.door?null:o.door);if(d){S.door=d;S.why=d==o.door?o.why:d;delete S.part;delete S.fin}else if(!S.door){if(o.part&&!S.part)S.part=o.part;if(o.fin&&!S.fin)S.fin=o.fin}
  S.back=S.back||iso(new Date());save();return n}
 function readbox(box,after){var a=el("textarea");a.className="codein";a.rows=4;a.setAttribute("aria-label","Your code");var s=el("p","");s.setAttribute("role","status");s.className="codesay";
@@ -39,7 +41,7 @@ function codebox(lead){var c=el("div","codebox");if(lead)c.append(el("p","",lead
 function out_(){return!blank()&&inner()!=S.kept&&!!inner()}
 
 /* ---- the one question at the start */
-function started(){return!blank()&&!start}
+function started(){return!asks()&&!start}
 function planned(){var n=iso(new Date()),seen={},o=[];D.plan.filter(function(p){return p.days[0]<=n&&p.job!="drill"}).sort(function(a,b){return a.days[0]<b.days[0]?1:-1}).forEach(function(p){if(!seen[p.job]){seen[p.job]=1;o.push("t:"+p.job)}});["adult","plans"].forEach(function(j){if(!seen[j])o.push("t:"+j)});return o}
 function printed(){var n=iso(new Date()),c=D.cart.filter(function(x){return Math.min.apply(0,Object.keys(x.start).map(function(k){return+x.start[k].replace(/-/g,"")}))<=+n.replace(/-/g,"")}).map(function(x){return x.id});return D.prints.filter(function(p){return p.id!="spares_01a"&&(!p.wait||c.indexOf(p.id)>=0||p.id=="four_drill_ends"&&n>="2026-12-29")}).map(function(p){return"p:"+p.id})}
 /* what a done thing needs was done too: the second garden morning is not possible without the first, its print and the plans */
@@ -70,3 +72,5 @@ function drawKeep(){var o=$("dones"),old=$("mycode");if(old)old.remove();var c=e
  var u=$("undo");if(u&&out_()&&!$("copyhere")){var h=btn("tick","Copy my code",function(){copied(this,z)}),z=el("span","dim");h.id="copyhere";u.append(" ",h," ",z)}}
 /* every redraw of the job list takes the lines in it away: put them back */
 var drawDo0=drawDo;drawDo=function(){drawDo0();drawKeep()};
+/* the page may not call somebody a late starter before it has asked what is done */
+var lateset0=lateset;lateset=function(){if(started())lateset0()};

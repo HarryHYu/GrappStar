@@ -88,7 +88,7 @@ def test_limit(tmp_path):
     t = change(Y, 1, "thick stick", L(1, "thick stick", 15, "limit")); r = go(tmp_path, t); assert r["Q"][0]["lost"] == 1 and r["Q"][0]["rounds"] == 11 and "1 ended at the 15 kg stop" in r["may"][4]
     said(go(tmp_path, change(Y, 1, "thick stick", L(1, "thick stick", 7, "limit"))), 'it says "limit", but only 7.00 kg')
 def test_one_day_only(tmp_path):
-    t = "\n".join(l for l in Y.splitlines() if not re.match(r"settled soil,(\d+)", l) or int(l.split(",")[1]) < 5); r = go(tmp_path, t); assert r["kind"] == "muddle" and "too few for an answer" in r["may"][1] and "Fewer than 5" in r["text"]
+    t = "\n".join(l for l in Y.splitlines() if not re.match(r"settled soil,(\d+)", l) or int(l.split(",")[1]) < 5); r = go(tmp_path, t); assert r["kind"] == "muddle" and "too few for an answer" in r["may"][1] and "only 4 rounds so far" in r["text"]
 def test_rubbish_stops_in_plain_words(tmp_path):
     for t in ("", "hello", "soil;round;piece\nx;1;y"):
         with pytest.raises(F.Stop, match="Please save|no usable"): go(tmp_path, t)

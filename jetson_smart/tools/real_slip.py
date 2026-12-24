@@ -180,31 +180,43 @@ def tuned(name):
     return any(d in name for d in ("2024-11", "2025-01"))
 
 
-def with_pictures(folder, Q):
-    """the whole program on real pictures: camera 0.90 m high, 18.6 degrees down (their calibration), about 5 pictures a second"""
+TUNED_PICTURES = ("magenta_2025-01-30-15-03", "magenta_2025-03-14-10-27")        # the cure against far trees was chosen on these
+
+
+def with_pictures(folder, Q, lowest):
+    """the whole program on real pictures: camera 0.90 m high, 18.6 degrees down (their calibration), about 5 pictures a second
+    right: the speed is wrong by less than 0.1 m/s + 35 %. far too slow: less than 42 % of the true speed, where it is over 0.3 m/s"""
     import cv2
     from grappstar.vision.target import CameraModel
     from smart_rover.camera_motion import MotionEye
     out = []
     for f in sorted(os.listdir(folder)):
         n, stop = f.rsplit("_", 1)
-        q, eye = Q[n], MotionEye(CameraModel(738.06, 738.06, 936.5, 594.3, .90, 18.6, calib_size=(1920, 1200)).for_size(960, 600))
+        q, eye = Q[n], MotionEye(CameraModel(738.06, 738.06, 936.5, 594.3, .90, 18.6, calib_size=(1920, 1200)).for_size(960, 600), lowest=lowest)
         w = {"wheel speed known": DigInWatch(EarlyConfig(half_track_m=HALF)), "only the order known": DigInWatch(EarlyConfig(half_track_m=HALF))}
-        first, saw, k, pairs = {}, 0, 0, []
+        first, R = {}, []
         for g in sorted(os.listdir(os.path.join(folder, f))):
             t = int(g[:-4]) / 1e6 - q["abs0"]
             i = int(np.clip(round(t * HZ), 0, len(q["t"]) - 1))
             m = eye.update(cv2.imread(os.path.join(folder, f, g)), t)
-            saw, k = saw + m.ok, k + 1
-            if m.ok and q["v"][i] > .4:
-                pairs.append(m.v / q["v"][i])
+            true = q["v"][max(0, i - 1)] * np.sign(q["wheel"][i] + 1e-6)
+            R.append((m.ok, m.ok and abs(m.v - true) < .1 + .35 * abs(true), abs(true) > .3, m.ok and abs(true) > .3 and m.v / true < .42))
             for name, x in w.items():
                 o = (q["now_wheel"][i], q["now_turn"][i])
                 e = x.update(t, *(o if name[0] == "w" else (q["order"][i], o[1])), m, *(o if name[0] == "w" else ()))
                 if e.warn and name not in first:
                     first[name] = round(float(stop) - q["abs0"] - t, 1)
-        out.append({"drive": n, "pictures": k, "motion seen in": int(saw), "its speed / true speed": round(float(np.median(pairs)), 2) if pairs else None, "warned, seconds before the stop": first})
+        R = np.array(R)
+        out.append({"drive": n, "part": "chosen on" if n in TUNED_PICTURES else "untouched", "pictures": len(R), "motion seen": int(R[:, 0].sum()), "speed right": int(R[:, 1].sum()),
+                    "moving": int(R[:, 2].sum()), "far too slow": int(R[:, 3].sum()), "warned, seconds before the stop": first})
         print("  ", *out[-1].values(), sep=" | ")
+    for part in ("chosen on", "untouched"):
+        z = [x for x in out if x.get("part") == part]
+        k = {a: sum(x[a] for x in z) for a in ("pictures", "motion seen", "speed right", "moving", "far too slow")}
+        k["in time"] = {a: sum(x["warned, seconds before the stop"].get(a, -9) > 0 for x in z) for a in ("wheel speed known", "only the order known")}
+        k["dig-ins"] = len(z)
+        out.append({"sum of": part, **k})
+        print("   SUM", part, k)
     return out
 
 
@@ -212,6 +224,7 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument("folder")
     p.add_argument("--json")
+    p.add_argument("--pictures", action="store_true", help="only the part with the pictures")
     a = p.parse_args()
     Q = {}
     pics = os.path.join(a.folder, "pictures")
@@ -222,7 +235,7 @@ def main():
         if q is not None:
             Q[n] = q
     T = {}
-    for part, pick in (("all", lambda n: True), ("November to January", tuned), ("March to November, never tuned on", lambda n: not tuned(n))):
+    for part, pick in () if a.pictures else (("all", lambda n: True), ("November to January", tuned), ("March to November, never tuned on", lambda n: not tuned(n))):
         S = {n: q for n, q in Q.items() if pick(n)}
         old, new = EarlyConfig(half_track_m=HALF, memory_s=0), EarlyConfig(half_track_m=HALF)
         for name, x in (("as it was, wheel speed known", (old,)), ("as it was, only the order known", (old, True)), ("with memory, wheel speed known", (new,)),
@@ -230,10 +243,13 @@ def main():
                         ("half of the way lost, alone", (new, False, None, (0, .5))), ("half lost AND current 1.3 times the usual", (new, False, None, (1.3, .5)))):
             T[f"{part}: {name}"] = say(f"{part}: {name}", *judge(S, *x))
     if os.path.isdir(pics):
-        print("real pictures: drive | pictures | motion seen in | its speed / true speed | warned, seconds before the stop")
-        T["real pictures"] = with_pictures(pics, Q)
+        for name, low in (("as it was", 0.0), ("ground only in the lowest third", .667)):
+            print(f"real pictures, {name}: drive | part | pictures | motion seen | speed right | moving | far too slow | warned, seconds before the stop")
+            T["real pictures, " + name] = with_pictures(pics, Q, low)
     if a.json:
-        json.dump(T, open(a.json, "w"), indent=1)
+        if a.pictures and os.path.exists(a.json):
+            T = {**json.load(open(a.json)), **T}
+        json.dump(T, open(a.json, "w"), indent=1, default=float)
 
 
 if __name__ == "__main__":

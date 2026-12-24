@@ -5,7 +5,10 @@ import sys
 import traceback
 
 START = "python3 ~/GrappStar/jetson_smart/start.py"               # works from any folder; "python3 -m smart_rover" only from one
-HELP = """python3 -m smart_rover check     what can this machine do?
+HELP = """The warning "digging in" is NOT to be relied on. On real recordings of a big robot that got stuck, with pictures, it came in time in 1 of 8 cases.
+(On made-up dig-ins it looks much better. Details: REAL_SLIP.md)
+
+python3 -m smart_rover check     what can this machine do?
 python3 -m smart_rover demo      the desk demo: MOVING, STUCK, CANNOT TELL
 python3 -m smart_rover rescue    the same, and what it would tell the motors: OFF, then slowly back
 python3 -m smart_rover probe     try the ground: 15 cm asked, how far did it come?

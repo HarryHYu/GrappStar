@@ -52,6 +52,7 @@ States: *idea* = text and sums. *Drawn* = the shape exists. *Printable* = a prin
 | My small rover may get stuck. What should I do? | [DECIDE](which_way/DECIDE.md), one page with seven questions: [PDF](which_way/DECIDE.pdf) | ready, calculated and guessed | read it once. It says which test would change which answer |
 | How is the scoop used without any launcher? | [USE_THE_SCOOP](use_the_scoop/USE_THE_SCOOP.md), one page and a form | ready, calculated | nothing yet. Read it after the second sand morning |
 | Does a second, blind program agree on the scoop? | [SCOOP_IN_WORDS](scoop_checked/SCOOP_IN_WORDS.md), result in its [README](scoop_checked/README.md) | sums | nothing. Answer: about 30 N when it digs in, but it may only slide on top |
+| Does so light a scoop dig in at all? | [DOES_IT_DIG_IN](which_way/DOES_IT_DIG_IN.md), test on one page: [PDF](which_way/DOES_IT_DIG_IN.pdf) | sums and measurements by others | 20 drops of the small scoop, 15 minutes, before the big scoop is printed |
 | Does a measured anchor of the same size say the same as our scoop sums? | [SCOOP_AGAINST_A_SHIP](which_way/SCOOP_AGAINST_A_SHIP.md) | sums from two measured anchors | nothing. Answer: the hold stands, if it digs in |
 | A screw that the rover sets before it drives in? | [KIT](set_before/KIT.md), sheet [TEST_SHEET](set_before/TEST_SHEET.md) | printable, 1.2 h | nothing yet. Next in line after the sand test |
 | A fork with screws and a hammer? | [ANCHOR_B](anchor_b/ANCHOR_B.md), its numbers in [HARDNESS](soil_hardness/HARDNESS.md) | drawn | nothing |
@@ -62,7 +63,7 @@ States: *idea* = text and sums. *Drawn* = the shape exists. *Printable* = a prin
 | Question | The paper that counts | State | What the student does |
 |---|---|---|---|
 | **One machine worth building, or none?** | [WHICH_WAY](which_way/README.md), one page: [PDF](which_way/WHICH_WAY.pdf). The sum in words: [RULES](which_way/RULES.md). What would prove it wrong: [BREAK_IT](which_way/BREAK_IT.md). Wheels measured by others: [WHEELS_MEASURED](which_way/WHEELS_MEASURED.md). Measured while they pull: [WHEELS_WHILE_PULLING](which_way/WHEELS_WHILE_PULLING.md) | guesses pushed through a sum | nothing. It says which test decides most: small screw, then sand day |
-| **How does January end, and in which order are the tests best?** | [JANUARY](which_way/JANUARY.md), one page: [PDF](which_way/JANUARY.pdf) | a game on paper, calculated from guesses | read it before the calendar is fixed: sand before garden |
+| **How does January end, and in which order are the tests best?** | [JANUARY](which_way/JANUARY.md), one page: [PDF](which_way/JANUARY.pdf) | a game on paper, calculated from guesses | nothing. The two real calendars are in it |
 | Which system for a rover of 2 to 10 kg? | [SYSTEM_SUM](SYSTEM_SUM.md), as a picture: [map](system_sum/map/README.md) | idea | nothing |
 | Which system for a robot of 17 kg, and **in which order are all tests done?** | [NEXT_VERSION](NEXT_VERSION.md), section 7. What is a guess in it: [CHECK](CHECK.md) | idea | nothing |
 | How well does a small screw hold, compared with measured ones? | [hold_checked](set_before/hold_checked/README.md) | 44 pulls measured by others | nothing |

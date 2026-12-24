@@ -2,7 +2,7 @@
 
 Made by `build.py`: it looks for the quoted words in the paper and stops when they are gone. Line = line of the text file, page = page of the sheet.
 
-1011 pages: 40 choices, 349 questions, 87 red pages, 535 answers. 271 fault buttons.
+1046 pages: 43 choices, 353 questions, 89 red pages, 561 answers. 302 fault buttons.
 
 All numbers in these papers are CALCULATED or taken from data sheets unless the paper says measured. Nothing here has been tried on a finished machine.
 
@@ -109,7 +109,7 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | It shoots too short or too far (Launcher: what is wrong?) | `L13` |
 | The launcher jumps at the shot, or rocks (Launcher: what is wrong?) | `L14` |
 | Something cracked or turned white (Launcher: what is wrong?) | `L15` |
-| The computer does not find the launcher over USB (Launcher: motor, wires, screen) | `bu1` |
+| The computer does not find the launcher, or its text window stays empty (Launcher: motor, wires, screen) | `bu1` |
 | The motor hums or does not turn (Launcher: motor, wires, screen) | `B2` |
 | The motor turns the wrong way (Launcher: motor, wires, screen) | `B3` |
 | The motor turns one way only (Launcher: motor, wires, screen) | `B4` |
@@ -119,8 +119,8 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | The motor twitches when the computer starts (Launcher: motor, wires, screen) | `B8` |
 | The small computer restarts when the motor starts (Launcher: motor, wires, screen) | `B9` |
 | A green lever does not show on the screen (Launcher: motor, wires, screen) | `B10` |
-| The launcher refuses: a word in capitals (Launcher: motor, wires, screen) | `m_ref` |
-| The launcher stopped with FAULT (Launcher: motor, wires, screen) | `m_flt` |
+| It refuses a command and shows a word in capitals (Launcher: motor, wires, screen) | `m_ref` |
+| It stopped and shows a word in capitals (DART_STUCK, STALL ...) (Launcher: motor, wires, screen) | `m_flt` |
 | NOT_SEATED or SPRINGS_NEED_DART (The launcher refuses. Which word?) | `v_seat_s` |
 | NO_POWER (The launcher refuses. Which word?) | `V2` |
 | CURRENT_SENSOR (The launcher refuses. Which word?) | `V3` |
@@ -206,10 +206,10 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | A cap, a tongue or another part broke (The plastic dart tonight: what is wrong?) | `ev_k` |
 | Are left and right swapped? (The plastic dart tonight: what is wrong?) | `ev_l1` |
 | The paperclip will not go into the drill (The plastic dart tonight: what is wrong?) | `ev_c1` |
-| The leg jams or will not swing (The plastic dart tonight: what is wrong?) | `ev_g1` |
+| The leg jams or will not swing (The plastic dart tonight: what is wrong?) | `ev_g0` |
 | A part stops or is too tight (The plastic dart tonight: what is wrong?) | `ev_t1` |
 | A drill catches at the corner of the body (The plastic dart tonight: what is wrong?) | `ev_e1` |
-| The lid will not go down (The plastic dart tonight: what is wrong?) | `ev_d1` |
+| The lid will not go down (The plastic dart tonight: what is wrong?) | `ev_d0` |
 | A round shaft falls out (The plastic dart tonight: what is wrong?) | `ev_r1` |
 | The screw goes no deeper (The small screw: what happens?) | `fs_d1` |
 | The small screw only turns on the spot (The small screw: what happens?) | `fs_sp` |
@@ -298,6 +298,37 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | We have only one phone (Garden pulls: what happened?) | `sp_1ph` |
 | Only one person is here (Garden pulls: what happened?) | `sp_one` |
 | It is getting late (Garden pulls: what happened?) | `sp_late` |
+| It says LOOK HERE at a wire (Wire check with only the USB cable: what does it say?) | `hc_look` |
+| It says not yet (Wire check with only the USB cable: what does it say?) | `hc_ny` |
+| It says STOP (Wire check with only the USB cable: what does it say?) | `hc_stop` |
+| No port appears, or the small computer gets hot (Wire check with only the USB cable: what does it say?) | `hc_hot` |
+| It beeps in the four tests before USB (Wire check with only the USB cable: what does it say?) | `hc_beep` |
+| It says D10 is not empty (Wire check with only the USB cable: what does it say?) | `hc_d10` |
+| The tilt sensor is silent (Wire check with only the USB cable: what does it say?) | `hc_tilt` |
+| The bare board shows other wires than the sheet says (Wire check with only the USB cable: what does it say?) | `hc_bare` |
+| All lines are OK: may the battery go in? (Wire check with only the USB cable: what does it say?) | `hc_ok` |
+| Something on the dart moves by itself (First ten minutes with the dart's battery: what do you see?) | `fb_mv` |
+| Everything stays dark with the plug in (First ten minutes with the dart's battery: what do you see?) | `fb_dk` |
+| It goes dark and comes back again and again (First ten minutes with the dart's battery: what do you see?) | `fb_bl` |
+| The page shows fewer volts than the meter (First ten minutes with the dart's battery: what do you see?) | `fb_rl` |
+| The page says a sensor is MISSING (First ten minutes with the dart's battery: what do you see?) | `fb_ms` |
+| I press the key and nothing turns (First ten minutes with the dart's battery: what do you see?) | `fb_key` |
+| The page was there, now NO ANSWER (First ten minutes with the dart's battery: what do you see?) | `fb_na` |
+| The page says battery low (First ten minutes with the dart's battery: what do you see?) | `fb_lo` |
+| A battery cell got warm (First ten minutes with the dart's battery: what do you see?) | `fb_warm` |
+| The driving rover's screen says DIGGING IN (Webcam on the driving rover: what do you see?) | `wd_dig` |
+| The driving rover's screen says STUCK (Webcam on the driving rover: what do you see?) | `wd_st` |
+| The driving rover's screen says CANNOT TELL (Webcam on the driving rover: what do you see?) | `wd_ct` |
+| The rover dug itself in and there was no warning (Webcam on the driving rover: what do you see?) | `wd_no` |
+| The speed on the screen is wrong (Webcam on the driving rover: what do you see?) | `wd_sp` |
+| Where do I put the webcam on the rover? (Webcam on the driving rover: what do you see?) | `wd_mt` |
+| It fails the two minute test before the drive (Webcam on the driving rover: what do you see?) | `wd_test` |
+| The thin rim (brim) does not come off (What is wrong with the print?) | `sr_brim` |
+| Launcher: the steel ring does not go in (What is wrong with the print?) | `pg3` |
+| An arm wobbles sideways on its shaft (Dart: what is stuck, loose or wobbles?) | `e2_ar` |
+| A drill comes off its arm (The plastic dart tonight: what is wrong?) | `mo1` |
+| The fuse in the battery lead is blown (Dart with one motor on a cable: what do you see?) | `ee_fu` |
+| The rope is caught on a root or a stone (Launcher: what is wrong?) | `gr_s` |
 
 ## Page by page
 
@@ -1564,9 +1595,9 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `sp_t3n` | Answer: Do not test here | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:36 | \| Only a fingernail marks it, or it is full of stones \| do not test here \| |
 |  |  | docs/next_version/test_days/GARDEN_DAY.md:17 | **Water the ground** if it is dry: 10 litres a square metre |
 | `sp_t4` | Answer: That is a result. It counts | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:71 | Stone, or a piece broke: the **whole round** again, new number. Keep both, the film reader decides. |
-|  |  | docs/next_version/test_days/GARDEN_DAY.md:70 | Never leave a pull out because its number looks odd. |
+|  |  | docs/next_version/test_days/GARDEN_DAY.md:72 | Never leave a pull out because its number looks odd. |
 | `sp_cord` | Answer: Loop into the groove, then the whole round again | docs/report/paper/ONE_MORNING.md:11 | Cord in the groove, scale flat on the board. Pull **level**, 1 cm every 2 seconds. |
-|  |  | docs/next_version/test_days/GARDEN_DAY.md:70 | Broke, stopped (rain), cord slipped off, or perhaps a stone: write that word down, photo of the hole, do the whole round again with a new number. **Both rounds go to the reader.** |
+|  |  | docs/next_version/test_days/GARDEN_DAY.md:72 | Broke, stopped (rain), cord slipped off, or perhaps a stone: write that word down, photo of the hole, do the whole round again with a new number. **Both rounds go to the reader.** |
 |  |  | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:78 | when the cord frays |
 | `sp_o1` | Question: Was it all the way in, upright, in fresh ground? | docs/report/paper/ONE_MORNING.md:9 | New ground for every pull, 40 cm from every old hole and footprint. |
 |  |  | docs/report/paper/ONE_MORNING.md:10 | down to its ring |
@@ -1577,11 +1608,11 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `sp_o2y` | Answer: That is what we expect. Write it down | docs/report/paper/ONE_MORNING.md:13 | The number is the **highest one in the first 5 cm of way.** |
 |  |  | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:102 | In dry sand the two small pieces are too weak for most luggage scales. Leave them out there. |
 | `sp_o2n` | Answer: Perhaps our sums are wrong. That is a good result | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:3 | Proving them wrong is a good result too. |
-|  |  | docs/next_version/test_days/GARDEN_DAY.md:70 | Never leave a pull out because its number looks odd. |
+|  |  | docs/next_version/test_days/GARDEN_DAY.md:72 | Never leave a pull out because its number looks odd. |
 |  |  | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:122 | Do not change the prediction afterwards. |
 |  |  | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:124 | Fewer than 5 rounds: no verdict. |
 | `sp_wh` | Answer: Cord slack. This piece is finished | docs/safety/SMALL_TESTS_CARD.md:46 | **White plastic, a crack, a fraying cord, a strange sound:** cord slack, write down the kilos. |
-|  |  | docs/next_version/test_days/GARDEN_DAY.md:68 | when a piece breaks and no spare is left |
+|  |  | docs/next_version/test_days/GARDEN_DAY.md:70 | when a piece breaks and no spare is left |
 |  |  | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:18 | There you **stop pulling**. |
 | `sp_j1` | Question: Hang up a bottle and lift it a little. Does the number fall again? | docs/next_version/test_days/GARDEN_DAY.md:22 | The number must fall again. It stays? Switch the hold function off. |
 |  |  | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:25 | hang up 2 litres of water in a bag, it should show about 2.0 kg |
@@ -1589,18 +1620,18 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:25 | Then lay the scale flat and set it to zero. |
 | `sp_j2` | Question: Do you pull slowly and evenly, one centimetre every two ticks? | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:58 | Slide the scale along the board, **one centimetre every two ticks**. For the ploughs one centimetre every tick. Never jerk. |
 | `sp_j2n` | Answer: Slower, with a ticking clock | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:58 | Turn on a ticking clock app (60 ticks a minute). |
-|  |  | docs/next_version/test_days/GARDEN_DAY.md:43 | Plays the film: can you read every number? |
+|  |  | docs/next_version/test_days/GARDEN_DAY.md:47 | Plays the film: can you read every number? |
 | `sp_j2y` | Answer: A little jumping is normal. Take the highest number | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:60 | the highest one in the first 5 cm of way, and the highest one between 60 and 120 cm |
 | `sp_st` | Question: Are you sure that it is a stone or a root? | docs/safety/SMALL_TESTS_CARD.md:47 | **You hit something that is not a stone:** let go |
 | `sp_sty` | Answer: Write stone. The whole round again | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:71 | Stone, or a piece broke: the **whole round** again, new number. Keep both, the film reader decides. |
 |  |  | docs/report/paper/ONE_MORNING.md:12 | Write "out", "limit", "stone" or "broke" at once. |
 |  |  | docs/next_version/set_before/machine/FIRST_HOUR.md:15 | A stone counts as it is: the rover would have met it too. |
-| `sp_two` | Answer: The reader decides, not the memory | docs/next_version/test_days/GARDEN_DAY.md:52 | **The reader: somebody without the form** reads all films, in the order of the slips, and writes for each: kg, and counts / jerk / stone. **Only then open the form.** |
+| `sp_two` | Answer: The reader decides, not the memory | docs/next_version/test_days/GARDEN_DAY.md:56 | **The reader: somebody without the form** reads all films, in the order of the slips, and writes for each: kg, and counts / jerk / stone. **Only then open the form.** |
 |  |  | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:60 | who reads the film sees no form and does not know which one it is |
-| `sp_rain` | Answer: Stop at once. Do this round again another day | docs/next_version/test_days/GARDEN_DAY.md:68 | **Stop at once, also in the middle of a round:** in a thunderstorm or rain |
-|  |  | docs/next_version/test_days/GARDEN_DAY.md:70 | do the whole round again with a new number. **Both rounds go to the reader.** |
+| `sp_rain` | Answer: Stop at once. Do this round again another day | docs/next_version/test_days/GARDEN_DAY.md:70 | **Stop at once, also in the middle of a round:** in a thunderstorm or rain |
+|  |  | docs/next_version/test_days/GARDEN_DAY.md:72 | do the whole round again with a new number. **Both rounds go to the reader.** |
 |  |  | docs/next_version/test_days/GARDEN_DAY.md:3 | one sheet each day |
-|  |  | docs/next_version/test_days/GARDEN_DAY.md:42 | Day two: the patch beside it. |
+|  |  | docs/next_version/test_days/GARDEN_DAY.md:46 | Day two: the patch beside it. |
 | `st_salt` | Answer: Stir it down to the bottom before every pull | docs/next_version/table_test/TABLE_TEST_SHEET.pdf page 1 | stir with the fork down to the bottom, smooth it with the ruler, do not press or shake |
 |  |  | docs/next_version/table_test/TABLE_TEST_SHEET.pdf page 1 | dry salt can stick together in damp air |
 |  |  | docs/next_version/table_test/TABLE_TEST_SHEET.pdf page 1 | Dry sand: guesses times 1.2. Sugar: times 0.77. |
@@ -1710,7 +1741,7 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | jetson_smart/DESK_PLAN.md:44 | type it on the Jetson's own screen, not over ssh |
 |  |  | jetson_smart/start.py:1 | start.py demo     (or: check) |
 | `sc_end` | Answer: Photo of the screen. Enough for today | docs/build/ELECTRONICS_BENCH.pdf page 2 | Or when the same fault comes back three times: photo of the |
-|  |  | jetson_smart/smart_rover/__main__.py:91 | smart_rover_problem.txt |
+|  |  | jetson_smart/smart_rover/__main__.py:94 | smart_rover_problem.txt |
 | `ev_s1` | Question: Can you see the floor of the deep square hole near the nose? | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 1 | the deep hole goes 38 mm down |
 |  |  | docs/build/dart_one_evening/REHEARSAL.md:12 | Support sits 38 mm deep in a hole of 15 x 19 mm and 27 mm deep in each drill |
 | `ev_s1n` | Answer: Pull it out in small pieces | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 1 | Glasses on. Cut away from the hand that |
@@ -2074,9 +2105,76 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `r1_mix` | Answer: No. Old and new do not mix | kedge/pack_v39/KEDGE_round11_what_changed.pdf page 1 | drills do not fit the old body. |
 |  |  | kedge/pack_v39/KEDGE_round11_what_changed.pdf page 1 | One more slot beside the small socket. |
 |  |  | kedge/pack_v39/KEDGE_round11_what_changed.pdf page 1 | All motors, boards, screws, inserts and nuts. |
-| `sp_off` | Answer: The kilos of this pull are lost. The whole round again | docs/next_version/test_days/GARDEN_DAY.md:56 | the kilos of this pull are lost. Cord slack, scale on, wait for 0.0. |
-|  |  | docs/next_version/test_days/GARDEN_DAY.md:56 | Then switch it on last, just before you pull. |
-| `sp_num` | Answer: It gets the next new number, and new places | docs/next_version/test_days/GARDEN_DAY.md:60 | it gets the next new number, and new places. Then day one has 7 rounds and day two begins with round 8. |
-| `sp_1ph` | Answer: The phone films. The helper counts aloud | docs/next_version/test_days/GARDEN_DAY.md:61 | It films. The helper counts aloud "one and two and", tried against a clock before. |
-| `sp_one` | Answer: No pulls today | docs/next_version/test_days/GARDEN_DAY.md:62 | No pulls today. Alone you can do the jar, the twigs, the slips and the water. |
-| `sp_late` | Answer: After 9:15 no new round | docs/next_version/test_days/GARDEN_DAY.md:63 | Start no new round. Half a day is fine: three rounds today, the others on another morning. Never split a round. |
+| `sp_off` | Answer: The kilos of this pull are lost. The whole round again | docs/next_version/test_days/GARDEN_DAY.md:60 | the kilos of this pull are lost. Cord slack, scale on, wait for 0.0. |
+|  |  | docs/next_version/test_days/GARDEN_DAY.md:60 | Then switch it on last, just before you pull. |
+| `sp_num` | Answer: It gets the next new number, and new places | docs/next_version/test_days/GARDEN_DAY.md:64 | it gets the next new number, and new places. Then day one has 7 rounds and day two begins with round 8. |
+| `sp_1ph` | Answer: The phone films. The helper counts aloud | docs/next_version/test_days/GARDEN_DAY.md:27 | It films. The helper counts aloud "one and two and", tried against a clock before. |
+| `sp_one` | Answer: No pulls today | docs/next_version/test_days/GARDEN_DAY.md:28 | No pulls today. Alone you can do the jar, the twigs, the slips and the water. |
+| `sp_late` | Answer: After 9:15 no new round | docs/next_version/test_days/GARDEN_DAY.md:65 | Start no new round. Half a day is fine: three rounds today, the others on another morning. Never split a round. |
+| `hc_s` | Red page: USB cable out. ON plug out. No other battery | firmware/dart/harness_check/HARNESS_CHECK.pdf page 1 | ON plug out, bench battery away, USB out. |
+|  |  | firmware/dart/harness_check/HARNESS_CHECK.pdf page 1 | USB out, repair the top one only |
+| `hc_look` | Answer: Repair only the top one, then test again | firmware/dart/harness_check/HARNESS_CHECK.pdf page 1 | LOOK HERE: USB out, repair the top one only, test again. |
+|  |  | firmware/dart/harness_check/HARNESS_CHECK.pdf page 1 | this wire: solder both ends again |
+|  |  | firmware/dart/harness_check/HARNESS_CHECK.pdf page 1 | wires, blue 29 and green 31: |
+| `hc_ny` | Answer: Nothing to do yet | firmware/dart/harness_check/HARNESS_CHECK.pdf page 1 | not yet: comes by itself after another |
+|  |  | firmware/dart/harness_check/HARNESS_CHECK.pdf page 1 | first black 14, then test again |
+| `hc_stop` | Answer: USB out at once. Then read the sentence | firmware/dart/harness_check/harness_check/check_logic.h:141 | STOP. THE BATTERY IS ON. ON plug out, bench battery out, USB out. |
+|  |  | firmware/dart/harness_check/harness_check/check_logic.h:140 | the diode is the wrong way round. Its stripe belongs to the XIAO |
+|  |  | firmware/dart/harness_check/HARNESS_CHECK.pdf page 1 | that test first, really. It cannot see the motor supply then. |
+| `hc_hot` | Answer: USB out at once. There is a short | firmware/dart/harness_check/HARNESS_CHECK.pdf page 2 | USB out at once. That is a short on 5V or 3V3: the four beeps again |
+|  |  | docs/build/ELECTRONICS_BENCH.pdf page 3 | to touch within one minute is not: cable out, use the other board. |
+| `hc_beep` | Answer: No USB until it is right | firmware/dart/harness_check/HARNESS_CHECK.pdf page 1 | silent, a short |
+|  |  | firmware/dart/harness_check/HARNESS_CHECK.pdf page 1 | 5 volts would kill that pin |
+|  |  | firmware/dart/harness_check/HARNESS_CHECK.pdf page 1 | wrong way round it can burst: |
+| `hc_d10` | Answer: Try it on the bare board | firmware/dart/harness_check/HARNESS_CHECK.pdf page 2 | try the bare board. Says the same: the program does not work on this |
+|  |  | firmware/dart/harness_check/HARNESS_CHECK.pdf page 2 | board. Believe nothing it says, send the text |
+| `hc_tilt` | Answer: Beep four wires from board to board | firmware/dart/harness_check/HARNESS_CHECK.pdf page 2 | it can not always tell which one: beep 26, 28, 30 and 32 from board to board |
+| `hc_bare` | Answer: Stop here and send the text | firmware/dart/harness_check/HARNESS_CHECK.pdf page 1 | wires, blue 29 and green 31: |
+|  |  | firmware/dart/harness_check/HARNESS_CHECK.pdf page 1 | Anything else: stop, send the text. |
+| `hc_ok` | Answer: Not yet. That is only one half | firmware/dart/harness_check/HARNESS_CHECK.pdf page 2 | nothing wrong that it can see. It does not mean: everything is right. |
+|  |  | firmware/dart/harness_check/HARNESS_CHECK.pdf page 2 | No battery before both halves are ticked. |
+|  |  | firmware/dart/harness_check/HARNESS_CHECK.pdf page 1 | Afterwards load the dart |
+| `fb_s` | Red page: Cells cold? Then pull the ON plug | firmware/dart/power/FIRST_TEN_MINUTES.pdf page 1 | Then nobody reaches for the plug: everybody out, 000. |
+|  |  | firmware/dart/power/FIRST_TEN_MINUTES.pdf page 1 | pulling it breaks |
+|  |  | firmware/dart/power/FIRST_TEN_MINUTES.pdf page 1 | has a phone to call 000 |
+| `fb_mv` | Answer: A motor wire sits on a wrong point | firmware/dart/power/FIRST_TEN_MINUTES.pdf page 1 | a motor wire on a wrong pad |
+|  |  | firmware/dart/power/FIRST_TEN_MINUTES.pdf page 1 | do the wire check again |
+| `fb_dk` | Answer: The battery board sleeps, or a contact is open | firmware/dart/power/FIRST_TEN_MINUTES.pdf page 1 | the battery board sleeps, or a |
+|  |  | firmware/dart/power/FIRST_TEN_MINUTES.pdf page 1 | wake it, step D14. Tape over pins 2 and 3 first. |
+|  |  | firmware/dart/power/FIRST_TEN_MINUTES.pdf page 1 | No metal tool in the bay. |
+| `fb_bl` | Answer: A contact opens for a moment | firmware/dart/power/FIRST_TEN_MINUTES.pdf page 1 | a contact opens for a moment: |
+|  |  | firmware/dart/power/FIRST_TEN_MINUTES.pdf page 1 | press the plug home by hand, the rear cell with the wooden |
+|  |  | firmware/dart/power/FIRST_TEN_MINUTES.pdf page 1 | Not cured: do not fly it |
+|  |  | firmware/dart/power/POWER.md:11 | nothing needs to be bought and no wire changes |
+|  |  | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:7 | a **soft bridge** behind the rear metal plate pushes it after them |
+| `fb_rl` | Answer: Up to 0.2 volts less is right | firmware/dart/power/FIRST_TEN_MINUTES.pdf page 1 | 0 to 0.2 V lower than the meter said |
+|  |  | firmware/dart/power/FIRST_TEN_MINUTES.pdf page 1 | a weak contact |
+|  |  | firmware/dart/power/FIRST_TEN_MINUTES.pdf page 1 | meter again, then look at the contacts |
+| `fb_ms` | Answer: A thin sensor wire | firmware/dart/power/FIRST_TEN_MINUTES.pdf page 1 | a sensor wire is loose or off |
+|  |  | firmware/dart/power/FIRST_TEN_MINUTES.pdf page 1 | wires 25 to 32 |
+| `fb_key` | Answer: The motor wire is open, or its small board sleeps | firmware/dart/power/FIRST_TEN_MINUTES.pdf page 1 | a motor wire is off, or its board |
+|  |  | firmware/dart/power/FIRST_TEN_MINUTES.pdf page 1 | wires 23, 24, 39 to 42 |
+| `fb_na` | Answer: Join the WiFi KEDGE again | firmware/dart/power/FIRST_TEN_MINUTES.pdf page 1 | It says no internet: stay. |
+|  |  | firmware/dart/power/FIRST_TEN_MINUTES.pdf page 1 | the page says NO ANSWER. Cells still cold. |
+| `fb_lo` | Answer: The cells are empty. Nothing is broken | firmware/dart/power/FIRST_TEN_MINUTES.pdf page 1 | cells empty, nothing is broken |
+|  |  | firmware/dart/power/FIRST_TEN_MINUTES.pdf page 1 | (7.4 to 8.4) |
+| `fb_warm` | Question: Look, do not touch. Is the cell hot, or does it hiss, smell, smoke or get bigger? | firmware/dart/power/FIRST_TEN_MINUTES.pdf page 1 | Hot, hissing or smelling: do not touch, |
+| `fb_warmn` | Answer: Out with it, with a wooden stick, onto concrete | firmware/dart/power/FIRST_TEN_MINUTES.pdf page 1 | Only warm: out, onto concrete, with the wooden stick. |
+|  |  | firmware/dart/power/FIRST_TEN_MINUTES.pdf page 1 | first, tape over its button at once, then cell 1. |
+| `wd_dig` | Question: Is it long grass that moves in the wind? | docs/review/attack_smart_rover/WEBCAM_PAGE.md:23 | **DIGGING IN** on long grass in wind |
+| `wd_grass` | Answer: Stop and look at a wheel | docs/review/attack_smart_rover/WEBCAM_PAGE.md:23 | Stop and look at a wheel. |
+|  |  | docs/review/attack_smart_rover/WEBCAM_PAGE.md:23 | The grass moves, not the rover. |
+| `wd_sand` | Answer: Believe it. Stop the wheels at once | docs/review/attack_smart_rover/WEBCAM_PAGE.md:22 | Believe it. **Stop the wheels at once.** Then look, then drive back the way you came |
+| `wd_st` | Answer: Wheels off | docs/review/attack_smart_rover/WEBCAM_PAGE.md:26 | Stop. More turning only digs deeper |
+| `wd_ct` | Answer: Stop. The camera cannot see the ground | docs/review/attack_smart_rover/WEBCAM_PAGE.md:25 | Stop. Clean the lens, more light, wait |
+|  |  | docs/review/attack_smart_rover/WEBCAM_PAGE.md:10 | as long as you can see the ground |
+| `wd_no` | Answer: That can happen | docs/review/attack_smart_rover/WEBCAM_PAGE.md:24 | Proves nothing. If a rover digs in within 1.5 seconds, the warning comes too late |
+|  |  | docs/review/attack_smart_rover/WEBCAM_PAGE.md:30 | stop the wheels as soon as the rover slows down |
+| `wd_sp` | Answer: Measure height and angle, type them in | docs/review/attack_smart_rover/WEBCAM_PAGE.md:9 | 10 degrees wrong, and the speed on the screen is 0.7 or 1.6 times the real one. The warning still works then. |
+| `wd_mt` | Answer: 40 cm high, looking forward, 10 degrees down | docs/review/attack_smart_rover/WEBCAM_PAGE.md:7 | **About 40 cm above the ground, looking forward and 10 degrees down.** |
+|  |  | docs/review/attack_smart_rover/WEBCAM_PAGE.md:8 | it must not swing |
+|  |  | docs/review/attack_smart_rover/WEBCAM_PAGE.md:7 | at 25 cm and 30 degrees the program was blind half of the time |
+| `wd_test` | Answer: Do not trust it today | docs/review/attack_smart_rover/WEBCAM_PAGE.md:15 | Drive 20 seconds on firm ground: the screen must say **MOVING** all the time. |
+|  |  | docs/review/attack_smart_rover/WEBCAM_PAGE.md:16 | Do not trust it today. |
+| `ev_d0` | Question: Is a motor already inside the dart? | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:243 | **Do not swing them by hand any more, that breaks the gears.** |
+| `ev_g0` | Question: Is a motor already inside the dart? | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:243 | **Do not swing them by hand any more, that breaks the gears.** |

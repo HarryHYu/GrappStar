@@ -50,7 +50,7 @@ ROWS = [
  (8, "volts", "red clip", "black clip", "8.0, no minus", "clips touch nothing yet; then battery out"),
  ("B", "The frame, NO cell in it, ON plug out. BEFORE the cells go in (step D12). Only the NEW body (slot in the tail cover): the plastic test body never gets cells.", None),
  (9, "beep", "wide 1, 2, 3", "spring, strip, plate", "each its own", "1 spring, 2 strip, 3 plate. Other pairs: no beep"),
- (10, "volts", "cell's button", "cell's flat end", "3.7 to 4.2", "both cells the same within 0.05; tape rings on"),
+ (10, "volts", "cell's button", "cell's flat end", "3.7 to 4.2", "same within 0.05; tape ring first, on wood"),
  ("C", "Cells in, last joints done, ON plug still out. BEFORE the ON plug goes in (step D15). Volts only.", None),
  (11, "volts", "wide 2; then wide 3", "wide 1; then wide 2", "3.7 to 4.2 each", "minus or 0: that cell is the wrong way round"),
  (12, "volts", "narrow 1; then 2", "IN-", "7.4 to 8.4; then 0", "first 0: board asleep. Second not 0: stop"),

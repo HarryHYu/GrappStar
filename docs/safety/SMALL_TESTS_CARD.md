@@ -1,6 +1,6 @@
 # Small tests card: hands, soil, sand and kitchen table
 
-For the tests **without springs and without the launcher**. Most of them are as harmless as gardening. **Three things are not small:** the pulls with 15 kg, digging where a cable may lie, and hours in the January sun. Nothing here was tried yet, the numbers are calculated or judged.
+For the tests **without springs and without the launcher**. **Three things are not small:** the pulls with 15 kg, digging where a cable may lie, and hours in the January sun. Nothing here was tried yet, the numbers are calculated or judged.
 
 !! 1. An adult knows what lies under the ground, or you do not dig there.
 !! 2. Glasses on. Nobody in line with a tight cord. You stand beside it.
@@ -11,8 +11,8 @@ For the tests **without springs and without the launcher**. Most of them are as 
 - [ ] **Whose ground is it?** Own garden: ask at home. Park, sports ground, school, beach: ask the council or owner first and wait for a yes. No yes, no hole. Never in dunes, never among wild plants.
 - [ ] **What lies in it?** An adult asks for the plans at byda.com.au (free) some days before. They may not show the pipes and wires **inside** the garden. So also stay 1 m away from any line between meter, house, shed, tap, pool, sprinklers and garden lights. Not sure? Another place, or a big box of soil.
 - [ ] **Which cord?** Your 1 mm line, or a cord that hardly stretches: 2 m of it, pulled with 5 kg, gets less than 2 cm longer. **No nylon, no elastic:** at 15 kg nylon stores more than ten times as much as your line.
-- [ ] Closed shoes, gloves, hair tied back. Rake through sand for glass. Water, plaster, phone with you. An adult is there for pulls over 5 kg, for the motor and at the beach.
-- [ ] **Sun:** before 10 or after 4, hat, sleeves, sun cream, shade and a drink every half hour. In January the sun burns on cool days too.
+- [ ] **Never alone:** somebody is within calling distance. Closed shoes, gloves, hair tied back. Rake through sand for glass. Water, plaster, phone with you. An adult is there for pulls over 5 kg, for the motor and at the beach.
+- [ ] **Sun:** before 10 or after 4, hat, sleeves, sun cream, shade and a drink every half hour.
 
 ## The stop kilos
 
@@ -34,8 +34,8 @@ For the tests **without springs and without the launcher**. Most of them are as 
 
 ## During
 
-1. **Stop over 5 kg? Hang a small towel over the middle of the cord** before the pull. If something lets go, it slows the cord down. The same towel for every pull of that day, or the numbers do not compare.
-2. Scale in a gloved hand beside your body, never the cord round a hand. One foot back, nothing behind you. Pull with the arms, do not lean. Never jerk. Who films stands beside the scale, glasses on, never in line. Everybody else stays 3 m away.
+1. **Stop over 5 kg? Hang a small towel over the middle of the cord** before the pull. It slows a cord that lets go. The same towel for every pull of that day.
+2. Glove on, never the cord round a hand, never jerk, pull with the arms, not your weight. **Garden:** scale on its board, one knee down **beside** it, never behind it, head not over the cord. **Sand:** stand beside the cord, one foot back. Nothing behind you. Who films: beside the scale, glasses on. All others 3 m away. Never across a path.
 3. Bring your face near only when the cord is slack. That is also when you read the depth.
 4. Points: the other hand is never in front of them. Hammer: hold the stick low, first taps gentle, nobody within an arm and a hammer.
 5. Motor: only with a fuse. **It stands still: plug out in 2 seconds.** Plug out before a hand goes near.
@@ -47,4 +47,4 @@ For the tests **without springs and without the launcher**. Most of them are as 
 - **You hit something that is not a stone:** let go, leave the tool where it is, everybody away, tell an adult. Gas smell, sparks or a cut cable: far away, **000**.
 - **Dizzy, headache, sick:** shade, drink, finished for today. **Confused, or cannot go on: 000**, that can be heatstroke.
 - **Dirty deep cut or a point in the skin:** wash, cover, and ask a doctor the same day about tetanus. Something in the eye: do not rub, doctor.
-- Thunder, dusk, strangers or children in the lane, tired arms: stop. Fill every hole, take every piece of plastic home.
+- Thunder, dusk, strangers or children in the lane, tired arms: stop. Look before a hand goes into a hole, fill every hole, take every piece of plastic home.

@@ -17,7 +17,7 @@ sys.dont_write_bytecode = True; HERE = os.path.dirname(os.path.abspath(__file__)
 import numpy as np
 from sounds import cues as C, cuts as K, lib as L, measure as M, tracks as T
 SAME = dict(loop_dart="turn_dart", loop_dart_small="turn_dart", loop_shot_small="loop_shot"); LOOPS = ("turn_dart", "turn_launcher", "loop_shot") + T.CIRCLE; NAMES = list(T.FILMS) + ["cut15", "cut60", "loop_shot"]; SECOND = [n + "2" for n in T.FILMS if not n.startswith("turn")] + list(T.LATER); FILES = NAMES + SECOND + list(SAME)          # NAME2: second version of a film; its times come from its own recipe in films.py if it has one, else from the first
-SHARP = {"motor on", "sled moves", "collar in", "drum free", "release", "rubber stop", "second touch", "blow", "leg folded", "arms swing", "arms at the stop", "line tight", "arms folded", "winch pulls", "set down", "gear takes the sled", "gear rests", "tooth", "leg over", "dart at the roller", "dart in the rail", "dart seated"}          # moments that must be heard as a beginning
+SHARP = {"motor on", "sled moves", "collar in", "drum free", "release", "rubber stop", "second touch", "blow", "leg folded", "arms swing", "arms at the stop", "line tight", "arms folded", "winch pulls", "set down", "gear takes the sled", "gear rests", "tooth", "leg over", "dart at the roller", "dart in the rail", "dart seated", "nose bites", "sand holds"}          # moments that must be heard as a beginning
 
 
 def count(name): name = SAME.get(name, name); return C.cut(name)[1] if name in ("cut15", "cut60", "loop_shot") else C.frames(name)

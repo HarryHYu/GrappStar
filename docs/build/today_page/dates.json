@@ -1,0 +1,5 @@
+{"note": "The only facts typed by hand. The clock times stand in no paper of this repository: they are copied from the project's calendar page, 24 December 2026. All times are Sydney time (+11:00). test_today_page.py compares the days with FILMING_PLAN_2.md.",
+ "dates": [
+  {"id": "go", "t": "Conrad: go or no go", "at": "2027-01-06T18:00+11:00", "say": "Six questions, together with an adult. One bad answer means no.", "paper": null},
+  {"id": "conrad", "t": "Conrad ends", "at": "2027-01-08T16:59+11:00", "say": "Hand in one day earlier. The page must say submitted: take a screenshot.", "paper": "## Cut A: Conrad, hand-in 8 January"},
+  {"id": "diamond", "t": "Diamond ends", "at": "2027-01-15T09:00+11:00", "say": "In the morning! Hand in two days earlier. Take a screenshot.", "paper": "## Cut B: Diamond, written round, 15 January"}]}

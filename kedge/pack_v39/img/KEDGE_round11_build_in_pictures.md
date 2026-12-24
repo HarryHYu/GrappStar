@@ -2,7 +2,7 @@
 
 > The new drills only fit the new body. Do not put them on the first plastic body. Do not print the black parts and the covers before the five measurements are in.
 
-**This sheet is for print round 11** (the new black parts, covers and drills). The three builds below are something else: the three times you build a dart. The first and second build are for the first plastic dart with its own drills. The new parts are for the third build.
+**This sheet is for print round 11** (the new black parts, covers and drills). The three builds below are something else: the three times you build a dart. The first and second build are for the first plastic dart with its own drills. The new parts are for the third build. The pictures show the new body; into the first plastic body everything goes the same way.
 
 New in round 11: the battery cells sit against a hard wall at the nose end, and a **soft bridge** behind the rear metal plate pushes it after them, so a landing can not open the contact. A **soft ring** on each cell's button covers its rim. The ON plug has a **key** that fits only its own socket and covers the charge socket. A **soft dummy** closes the camera's place for the first throws. The drills are printed in the black plastic too, their sleeve has a bevel inside. The tail cover has a slot beside the 2-pin socket. All calculated, nothing tested. Since round 10: the thread of the drills is thinner (13 mm across, it was 16) and the drills are 4 mm longer. The body has a slope on both tail corners, so the drills swing out freely. The covers, the lower tray and the leg's six-sided holes have a little more room. The ceilings over the motors are raised, so less support has to come out. All other parts are the same as before.
 
@@ -67,7 +67,7 @@ Arms, caps and drills are mirror images: a left one does not fit on the right. W
 
 **First hold one insert to a ruler.** The holes are 4 mm wide, made for an insert about 4 mm wide and 5 mm long. **Is yours about 5 mm wide? Then melt nothing in, and send the number in the chat.** It can split the plastic. The holes are then drawn new.
 
-**How:** soldering iron at 220 C (280 C for the black parts of the third build). Stand the insert straight on the hole, put the iron into it and let it sink slowly, with almost no force. Then hold something flat and metal on it for 10 seconds; the flat head of a screw fits into the side pockets. **Right when** a screw goes in straight by hand and the insert does not turn. Keep the other two inserts cold, they belong to the drills (step 14, second build).
+**The iron burns:** hold only its handle, put it back in its stand each time, open a window, glasses on, an adult at home. **How:** soldering iron at 220 °C (280 °C for the black parts of the third build). Stand the insert straight on the hole, put the iron into it and let it sink slowly, with almost no force. Then hold something flat and metal on it for 10 seconds; the flat head of a screw fits into the side pockets. **Right when** a screw goes in straight by hand and the insert does not turn. Keep the other two inserts cold, they belong to the drills (step 14, second build).
 
 ## 1  Battery contacts, battery board, the body's own wires (third build)
 
@@ -79,9 +79,9 @@ Solder their wires on first. The spring goes into the round pocket in the front 
 
 **Tabs:** cut the two metal tabs on the back of both motors to about 2 mm and bend them flat, pointing outward, away from the little round bump in the middle. Uncut they stand in the way and the motor does not go into its pocket. Third build: solder a thin wire on each tab too, the wire leaving toward the bump.
 
-**Flat sides up:** each shaft has one flat side. It must look up when the motor stands with its box end up. You cannot turn these shafts by hand (never try with pliers, it breaks the gears). Hold two thin wires from one small round battery cell to the two tabs for a moment, again and again, until the flat side looks up. The two wires must never touch each other.
+**Flat sides up:** each shaft has one flat side. It must look up when the motor stands with its box end up. You cannot turn these shafts by hand (never try with pliers, it breaks the gears). Hold two thin wires from **one normal AA battery (1.5 V, as in a TV remote)** to the two tabs for a moment, again and again, until the flat side looks up. **Never use a battery cell of the dart or the big battery of the rover for this:** they can burn when the two wires touch. The AA battery is too weak to turn the motor? Then use the small helper converter, as in docs/build/ELECTRONICS_BUILD.pdf, section 4.0 A.
 
-**Gauge:** drop each motor into the motor gauge (the small open tower from the same plate), round end down, box end up. It must hang on its shaft, and a strip of paper must slide under it. If not: stop, cut nothing, send a photo in the chat.
+**Gauge:** drop each motor into the motor gauge (the small open tower from the same plate), round end down, box end up. It must hang on its shaft, and a strip of paper must slide under it. If not: stop, cut no shaft, send a photo in the chat.
 
 ## 3  Holder of the leg motor (all three builds)
 
@@ -93,7 +93,7 @@ Solder their wires on first. The spring goes into the round pocket in the front 
 
 Stand one roll in the holder. The foot with the screw hole points to the nose. Push the holder straight up into the deep square hole until the foot lies in its hollow. Then one screw up through the foot. **Right when** the holder does not wobble and you can see the end of the roll through the two side openings near the nose. **If it stops half way,** there is still support plastic in the hole.
 
-**Second and third build, the motor:** first cut both ends of its shaft shorter, so that 4.5 mm stands out of the box on each side. Tip to tip it is then 19 mm. You cannot undo this, so do the gauge in step 2 first. Small hacksaw, hold the shaft end in the pliers, never the motor, and keep the metal dust away from it. The motor stands in the holder with the shaft up, its flat side up. Third build: the two wires go out at the back of the holder and up the passage behind it.
+**Second and third build, the motor:** first cut both ends of its shaft shorter, so that 4.5 mm stands out of the box on each side. Tip to tip it is then 19 mm. You cannot undo this, so do the gauge in step 2 first. **Safety glasses on.** Small hacksaw, hold the shaft end in the pliers, never the motor, and keep the metal dust away from it. The motor stands in the holder with the shaft up, its flat side up. Third build: the two wires go out at the back of the holder and up the passage behind it.
 
 ## 4  The second motor pocket (all three builds)
 
@@ -121,7 +121,9 @@ No picture: this is soldering, the run sheet and the wiring guide show it. The t
 
 **Why only now:** from here on the battery board and the 3-pin socket are live, even with the loop plug out, and one small computer already died because it was wired with the battery on.
 
-**7:** first a ring of Kapton tape round the button of each cell, over the whole rim: the rim is minus. Cell 1 (front), flat end to the spring. Then a soft ring on each button, its corner up and to the left. Then the thin metal strip. Cell 2, button to the rear plate: push the plate back with it, then press the front end down. **8:** the two soft clamps: hold each one 1 mm toward the cell, push it down between cell and wall, then outward under the lip into its seat. **Right when** nothing rattles. Then the voltage check (run sheet).
+**Loop plug out, bench supply unplugged and taken away. USB out.** **7:** first a ring of Kapton tape round the button of each cell, over the whole rim: the rim is minus. Cell 1 (front), flat end to the spring. Then a soft ring on each button, its corner up and to the left. Then the thin metal strip. Cell 2, button to the rear plate: push the plate back with it, then press the front end down. **8:** the two soft clamps: hold each one 1 mm toward the cell, push it down between cell and wall, then outward under the lip into its seat. **Right when** nothing rattles. Then the voltage check (run sheet).
+
+**Charging:** only as in docs/build/ELECTRONICS_BUILD.pdf, section 4.10, and on docs/safety/BATTERY_CARD.pdf. The 3-pin socket is the bare cells, with no fuse: two of its pins joined can start a fire.
 
 ## 9  The two trays (first and third build)
 
@@ -171,7 +173,7 @@ Cut the motor's two metal tabs to about 2 mm and fold them flat. Third build: fi
 
 The drill lies back along the body, its point to the tail. Then the arm slides onto the round shaft, flat side on flat side. Then the hinge cap: its long finger points inward and goes into the open groove on the nose side, its two round feet go into the two pockets, its big round hole goes over the end of the shaft. One screw. **Right when** the cap lies flat on the body and the arm still swings. **If the cap does not lie flat:** the insert stands too high (step 0), or the round feet need a little filing.
 
-**Now the corner test (in every build):** turn the drill a little, swing the arm out by hand, back, turn a little more, swing again, once all the way round. The new body has a slope on both tail corners: the thread must not catch in any position. Does it catch? Then stop and look: a new drill on the first plastic body does that. In the second and third build the motors hold the arms: never swing them by hand. In the third build let the motor swing them (run sheet, section 9), a few times, with the drill turned a little further each time.
+**Now the corner test. First build: by hand. Second build: skip it. Third build: the motor swings the arms.** First build: turn the drill a little, swing the arm out by hand, back, turn a little more, swing again, once all the way round. The new body has a slope on both tail corners: the thread must not catch in any position. Does it catch? Then stop and look: a new drill on the first plastic body does that. As soon as the motors are in, they hold the arms: **never swing them by hand then.** In the third build the motor swings them (run sheet, section 9), a few times, the drill turned a little further each time, loop plug out while your hand is at the drill.
 
 ![Third build only: the drill's two wires.](../../out39/review/build/15b.jpg "104 mm")
 
@@ -193,7 +195,7 @@ The belly cover first (the smooth one), then the top cover (the one with the lon
 
 ![](../../out39/review/build/18.jpg "100 mm")
 
-Seen from above, cut open. You need thin rope, up to about 1.5 mm. No rope today? Leave it out, it can also go in later. It goes in at the left hole, round the thick post that is part of the body, and out at the right hole.
+Seen from above, cut open, the nose is at the top of the picture. **The dart's left is on your right here.** You need thin rope, up to about 1.5 mm. No rope today? Leave it out, it can also go in later. It goes in at the left hole, round the thick post that is part of the body, and out at the right hole.
 
 **How:** bend the third paperclip round the small round post into a half ring and cut the rest off. Lay the last 6 mm of the rope along the outside of the ring and wrap thin tape round both. Push the free end of the ring into the left hole and keep following the curve until it comes out on the right. Pull the rope through, about 15 cm. (The two printed rope needles do the same job, they are the spares.)
 
@@ -203,7 +205,7 @@ Seen from above, cut open. You need thin rope, up to about 1.5 mm. No rope today
 
 The two deep round pockets for the screw heads are outside, the big opening is at the bottom. Rope in? Both ends go through the slot in the middle first. The small tongues of the trays go into the cover. Two screws. **Right when** it lies flat all round. If not, a tray or a cover is not pushed in all the way.
 
-Then tie the rope to itself close behind the dart. On the test dart pull no more than 4 kg.
+Then tie the rope to itself close behind the dart, with a loop knot that does not slip (a bowline). On the test dart pull no more than 4 kg.
 
 ## 20  Righting leg (all three builds)
 
@@ -241,6 +243,8 @@ First throws: put the soft dummy into the camera's place, round knob into the ho
 **After the second build:** the motors now hold the arms and the leg. **Do not swing them by hand any more, that breaks the gears.** Check that everything closes as in the first build and that only the empty trays rattle.
 
 ## Taking it apart again
+
+**Third build: loop plug out first, USB out, the cap on the 3-pin socket. The cells stay live inside.** Then follow the run sheet, section 5: it has the wires too. The list here is for the first and second build.
 
 1. Rope: untie it and pull one end.
 2. Leg, one side after the other: cap off (one screw, pull it straight out). Turn that screw 3 or 4 turns into the six-sided piece. With a motor inside, stop when you feel the shaft. Pull the piece straight out with pliers.

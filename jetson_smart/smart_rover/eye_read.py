@@ -74,7 +74,7 @@ def words(rows):
             more.append(t + (". Not finished." if len(q) < NEED[k] else "."))
     q = of(rows, "5")
     if q:
-        more.append("Not touched for 10 s: it said %s cm." % " and ".join("%.1f" % x["cm"] for x in q))
+        more.append("Not touched for 10 s: it said %s cm." % " and ".join("%.1f" % (x["cm"] + 0) for x in q))
     low = sum(q["saw"] < SAW for q in a)
     more.append("Round 1: it saw the ground at least 80 % of the time in " + ("every push." if not low else "%d of %d pushes." % (len(a) - low, len(a))))
     more.append("This says what the camera sees on a table. It does not say that it notices a stuck rover: on 8 real recordings of a big robot the webcam alone noticed none in time.")

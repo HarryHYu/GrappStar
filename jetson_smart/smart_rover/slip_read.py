@@ -8,6 +8,7 @@ import os
 import statistics as st
 
 NEED, STUCK = 3, 70
+EARLY, SAW = 3.5, 80                                       # by hand: turns (of 4 clicks) before which the hand still pushes; percent of the time
 
 
 class Bad(Exception):
@@ -22,7 +23,7 @@ def check(rows):
         if (r["counts"] or "yes").strip().lower() == "no" or not (r["came_cm"] or "").strip():
             continue
         try:
-            q = dict(round=r["round"].strip(), wheel=float(r["wheel_cm"]), cm=float(r["came_cm"]), slip=float(r["slip_percent"]), stuck=bool((r.get("first_stuck_turn") or "").strip()), ruler=float(r["ruler_cm"]) if r.get("ruler_cm") else None)
+            q = dict(round=r["round"].strip(), wheel=float(r["wheel_cm"]), cm=float(r["came_cm"]), slip=float(r["slip_percent"]), stuck=bool((r.get("first_stuck_turn") or "").strip()), turn=float(r.get("first_stuck_turn") or 0), saw=float(r.get("saw_percent") or 100), hand=(r.get("hand") or "") == "yes", ruler=float(r["ruler_cm"]) if r.get("ruler_cm") else None)
         except ValueError:
             raise Bad("Run %d: a number is no number. Look at the paper again." % i)
         if q["round"] not in ("1", "2", "3", "4"):
@@ -37,7 +38,30 @@ def of(rows, k):
     return [q for q in rows if q["round"] == k]
 
 
+def good(q):
+    """by hand: STUCK came, not while the hand still pushed (14 clicks), and the camera saw the ground"""
+    return q["stuck"] and q["turn"] >= EARLY and q["saw"] >= SAW
+
+
+def by_hand(rows):
+    """the 15 minutes with the books (slip --hand): the best sentence is the plain count, of ALL runs"""
+    q = [x for x in rows if x["hand"]]
+    n, k = len(q), sum(map(good, q))
+    one = "By hand with the books: the program said STUCK in time in %d of %d runs." % (k, n) + ("" if n >= NEED else " Not finished: 3 runs are needed.")
+    more = ["The camera saw the books come %s cm (about 30 were pushed)." % ", ".join("%.0f" % x["cm"] for x in q)]
+    t = [4 * x["turn"] - 16 for x in q if good(x)]
+    if t:
+        more.append("STUCK came about %s clicks after line 2 (one click is one second)." % ", ".join("%.0f" % x for x in t))
+    for w, m in ((sum(x["stuck"] and x["turn"] < EARLY for x in q), "came while the hand still pushed"), (sum(not x["stuck"] for x in q), "did not come"), (sum(x["saw"] < SAW for x in q), "is not sure: the camera did not see the ground (more light)")):
+        if w:
+            more.append("In %d of %d runs STUCK %s." % (w, n, m))
+    more.append("The clicks pretended to be the wheel. This shows that the eye sees a stop, not that it saves a rover.")
+    return one, more
+
+
 def words(rows):
+    if any(x["hand"] for x in rows) and not [x for x in rows if x["round"] in "123"]:
+        return by_hand(rows)
     a, b, c = (of(rows, k) for k in "123")
     if len(a) < NEED or len(b) < NEED:
         one = "Not finished: %d of 3 free runs and %d of 3 against the stop." % (min(3, len(a)), min(3, len(b)))

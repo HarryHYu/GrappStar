@@ -147,7 +147,7 @@ def test_mission_does_not_take_a_stuck_lever_for_a_dart_at_home(rig):
         return ask0(q, choices, **k)
     rig.m.ask = ask
     m = rig.run(120)
-    assert m.state == "DONE", m.error
+    assert m.state != "DONE"                        # nothing was ever towed (the lever sticks again after every shot)
     assert seen and rig.world.dart == "seated"
 
 

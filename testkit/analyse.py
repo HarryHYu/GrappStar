@@ -1394,7 +1394,7 @@ def report(R, rows, notes, made_up, figs):
             m = g.get("want")
             if m:
                 if m["reach"] is not None:
-                    s.append(f"{sum(g['held'])} of {len(g['x'])} pulls ended at the limit of {m['reach']:.0f} N." + (f" The best estimate is {m['best']:.0f} N." if m["best"] else "") + " What the ground holds above the limit needs the strong dart.")
+                    s.append(f"{sum(g['held'])} of {len(g['x'])} pulls ended at the limit of {m['reach']:.0f} N." + (f" The best estimate is {m['best']:.0f} N." if m["best"] else "") + " What the ground holds above the limit is not known.")
                 if m["wrong"]:
                     s.append("**This was named before the first pull as the result that proves the sums wrong for this soil.** Correct the sums, then test again with new pulls.")
             if g["anchor"] == "dart" and g["nose"]["n"]:

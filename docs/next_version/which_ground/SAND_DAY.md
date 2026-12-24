@@ -28,7 +28,7 @@ Two versions. **Do the short one, on two mornings. The long one is for another d
 
 **First the small one: `../scoop_edge/small_scoop_sharp_PLA.3mf`, 42 minutes. Ten drops from 30 cm into salt or dry sand, [one page](../which_way/DOES_IT_DIG_IN.pdf). 8 of 10 bite, or as that page says: then the big one.**
 
-**The big one:** `../scoop_edge/middle_scoop_sharp_PLA.3mf`, 4.4 hours, **118 g**, about 140 g with coins. Its edge should come out thin enough, about 0.32 mm: no filing, only knock off the blobs, five light strokes on each side. Check: about as thick as [three sheets of paper](../scoop_edge/EDGE.md). Do not make the middle rib thinner: it carries the nose. (Changed on 24 December: before, this was the file `middle_scoop_PLA.3mf`, and you had to file.) Tape on 10 g of coins near the nose and 5 g on each side of the line end. **Does Bambu Studio say about 71 g? Then it is the old file. Do not print it:** its arm breaks when the cord pulls from the side (calculated by its team). The strong one is the file in that folder now. The `quick_scoop` (27 g) is only for the question how a scoop lands, not for this.
+**The big one:** `../scoop_edge/middle_scoop_sharp_PLA.3mf`, 4.4 hours, **118 g**, about 140 g with coins. Its edge should come out thin enough, about 0.32 mm: only pull off loose threads and blobs with scissors or tweezers. No filing, no sandpaper, no finger along the edge. Check: about as thick as [three sheets of paper](../scoop_edge/EDGE.md). Do not make the middle rib thinner: it carries the nose. (Changed on 24 December: before, this was the file `middle_scoop_PLA.3mf`, and you had to file.) Tape on 10 g of coins near the nose and 5 g on each side of the line end. **Does Bambu Studio say about 71 g? Then it is the old file. Do not print it:** its arm breaks when the cord pulls from the side (calculated by its team). The strong one is the file in that folder now. The `quick_scoop` (27 g) is only for the question how a scoop lands, not for this.
 
 **The cart comes from the house:**
 
@@ -61,21 +61,22 @@ Two versions. **Do the short one, on two mornings. The long one is for another d
 **Small towel over the middle of the cord, in every pull of both mornings.** It slows the cord if something lets go.
 
 1. Hang 2 litres of water on the scale: about 2.0 kg. **The number must fall again when you lift the water a little.** It stays? That is the hold function: switch it off, or you cannot read the pull at the end. Lay the scale flat and set it to zero. Loosen a lane 20 cm deep, smooth it.
-2. Draw the order of the three from a cup, new for each round.
+2. **Morning 1: the printed order.** L locked, F free, T turned. Round 1: L, F, T. Round 2: T, F, L. Round 3: F, L, T. Round 4: T, L, F. Round 5: L, F, T. Round 6: T, F, L. The sticks stay on from round 1 to 2, 3 to 4 and 5 to 6. Every two rounds mirror each other, so sand that slowly dries helps none of the three. (Changed on 24 December, before any pull: before, a cup of slips decided.) Morning 2: a coin.
 3. **Cart, wheels locked** (pins in, levers up): tie the cord on first, then wiggle it in to the axles, or dig slots and push the sand back. Pull level and slowly, 1 cm a second, **at least 40 cm far**. Two numbers: the **highest**, and the one **at the end** while it still moves. Stop at 15 kg.
 4. **Cart, wheels free:** turn each wheel once by hand to shake the sand out. **Put all four pins in, dig it in just as deep, and only then pull the pins out.** So both kinds get the same bed (24 December, taken over from the wheel test. Before, this page said pins out first). The same two numbers.
 5. **Scoop:** set it down on its nose and its line end, nose toward you, **straight: both sides equally high.** It tips onto one side while you pull: write T beside the number ([why](../scoop_tips/TIPS.md)). Cord 2 m: **your 1 mm line, or a cord of which 2 m get less than 2 cm longer at 5 kg. No nylon,** it snaps back. Low and level, never from the side: a line at 30 degrees costs about a third of the hold (simulated). Pull 120 cm, 1 cm a second. Highest kg between 60 and 120 cm. It only slides on top: write 0. **Stop at 7 kg.** Lay it down by hand, never drop or throw it: its nose can break (calculated).
-6. **Cart, wheels turned:** see "Wheels turned by hand" below. In every round of morning 1, order from the cup.
+6. **Cart, wheels turned:** see "Wheels turned by hand" below. In every round of morning 1, in the printed order.
 7. Morning 1 six rounds, morning 2 five. Fresh or freshly loosened sand each time. Then stop, good or bad. Fill the holes.
 
 | Kg | 1 | 2 | 3 | 4 | 5 | 6 | our guess |
 |---|---|---|---|---|---|---|---|
-| locked, highest / end | / | / | / | / | / | / | 5 / 4.5 |
+| **order, morning 1** | L, F, T | T, F, L | F, L, T | T, L, F | L, F, T | T, F, L | |
+| locked, highest / end | / | / | / | / | / | / | 5 / 4.5 (printed cart; from the house, wheels 3 cm wide: 5.7) |
 | free, highest / end | / | / | / | / | / | / | 2.8 / 2 |
 | turned, highest on the scale | | | | | | | 1.0 (0 to 3.5) |
 | morning 2 (rounds 7 to 11): scoop | | | | | | - | 5.5 |
 | morning 2: locked, highest / end | / | / | / | / | / | - | 5 / 4.5 |
-| each pull: which one in the round (1, 2, 3), and how it ended: out, limit, broke, stone | | | | | | | |
+| each pull: how it ended: out, limit, broke, stone | | | | | | | |
 
 ## Wheels turned by hand
 
@@ -134,7 +135,7 @@ Two versions. **Do the short one, on two mornings. The long one is for another d
 | `../scoop_edge/middle_scoop_sharp_PLA.3mf`, the one scoop, the same as on page one | as it is, no supports | 4.4 h, 118 g |
 | `stl/sand_day_plate.stl`: two cart sides and the flat plough | PLA, 0.28 mm layers, 3 walls, 10 % grid, brim 3 mm, no supports. Do not turn it | about 3.3 h, 142 g |
 
-Times are from slicing programs. The second is scaled from another program, at worst 4.4 h. Knock the blobs off the scoop's front edges. Tape on 10 g of coins near the nose and 5 g on each side of the line end.
+Times are from slicing programs. The second is scaled from another program, at worst 4.4 h. Pull threads and blobs off the scoop's front edges, no filing. Tape on 10 g of coins near the nose and 5 g on each side of the line end.
 
 **The cart:** lay a board or a flat box (about 25 x 30 cm) on the two sides, 20 cm apart. Tie cord through the three holes in each beam and round the board, tight. The wheels are fixed on purpose: a stuck rover with its motors off does not roll. ![The cart](img/cart.png)
 
@@ -153,7 +154,7 @@ Tie one cord from both low front holes to one point 50 cm ahead: there the scale
 
 ## 3. One round = 7 pulls. Five rounds = 35 pulls, about 3 hours
 
-Draw the order from the cup, new for each round. Every pull gets fresh or freshly loosened sand, 40 cm from the last one.
+**Long test only:** draw the order of the seven from a cup, new for each round. (Morning 1 has its printed order.) Every pull gets fresh or freshly loosened sand, 40 cm from the last one.
 
 1. **Cart with 2, 5 and 10 kg, loose sand (3 pulls).** Press and wiggle it down until the sand reaches the line through the wheels. If it will not go: dig two slots, set it in, push the sand back. Always the same way. Pull level and slowly, 1 cm a second, **at least 40 cm**. Write the **highest** number. (Corrected 24 December: 5 cm was too short, a locked wheel needs about 20 cm until the pull stops rising.)
 2. **Scoop and flat plough, loose sand (2 pulls).** Lay it down by hand, the scoop on its nose and line end, nose toward you. Never drop or throw it. Keep the cord at least 2 m and low. Pull 120 cm, 1 cm a second, never jerk. Write two numbers: the highest in the first 5 cm, and the highest between 60 and 120 cm. **It skates on top? The second number is 0,** and write "skated".

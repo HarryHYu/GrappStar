@@ -377,3 +377,12 @@ def test_heat(monkeypatch, tmp_path, capsys):
     monkeypatch.setattr(demo.cv2, "waitKey", lambda n: time.sleep(.01) or -1)
     demo.main(["--seconds", ".5"])
     assert capsys.readouterr().out.count("The Jetson is hot: 97 degrees") == 1
+
+
+def test_the_desk_test_does_not_fill_the_disk(tmp_path, capsys):
+    from smart_rover.desk import Folder
+    (tmp_path / "old.jpg").write_bytes(b"his")
+    f = Folder(str(tmp_path), keep=3)
+    for i in range(8):
+        f.add(f"{i}.jpg", IMG)
+    assert sorted(os.listdir(tmp_path)) == ["5.jpg", "6.jpg", "7.jpg", "newest.jpg", "old.jpg"] and capsys.readouterr().out.count("I keep only") == 1

@@ -476,7 +476,8 @@ class Desk:
             lines = [f"phase {fmt(d.get('phase'))}   {fmt(d.get('seq'))}   armed {fmt(d.get('armed'))}",
                      f"battery {fmt(d.get('batt_V'))} V ({fmt(d.get('batt'))})   {fmt(d.get('orient'))}   "
                      f"tilt {fmt(d.get('tilt_deg'))} deg",
-                     f"fault {fmt(d.get('fault'))}   warnings {', '.join(d.get('warnings') or []) or '-'}"]
+                     f"fault {fmt(d.get('fault'))}   warnings {', '.join(d.get('warnings') or []) or '-'}",
+                     f"in the ground: {fmt(d.get('ground'))} {d.get('ground_why') or ''}"]
             self.dart.configure(text="\n".join(lines), fg=BAD if d.get("fault") else FG)
 
         log = "\n".join(st.get("log", [])[-40:])

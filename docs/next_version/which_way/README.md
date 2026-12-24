@@ -71,6 +71,8 @@ The pull includes 0.45 kg of machine on top. The small winch gives 21 N, the lig
 
 **Hole first?** The newest table of the machine team says: a 6 mm hole knocked in before, and the screw goes nearly all the way in. [I attacked it](../set_before/hold_checked/hole_attack.txt). In settled soil it survives: even if knocking takes away half of the soil's stickiness and the top centimetre carries nothing, 73 of 100 hold 2.5 kg (94 without the damage). In a dug bed it does not: 20 of 100. Stones are not in it. **And a small rover cannot knock a hole:** it takes a hammer, so a person sets this screw. The last three tries of the first hour show if it is true.
 
+**What do the wheels do while the winch pulls?** That moves the answer most. The test, with the numbers written down before: [WHEELS_WHILE_PULLING.md](WHEELS_WHILE_PULLING.md). **For which job is the dart the best answer of all?** For pulling: none that we found. [WHERE_THE_DART.md](WHERE_THE_DART.md).
+
 **The whole sum in words:** [RULES.md](RULES.md). A second program, written blind from it, gives the same shares within 1.
 
 *From here on: the first three versions, with their old numbers. The wheel, screw and rover values below are replaced by RULES.md.*

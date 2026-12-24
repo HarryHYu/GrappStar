@@ -10,7 +10,7 @@
 
 - [ ] **Print:** the file `01a_garden_first_three.3mf`, 2 h 52, 110 g: **thick stick, long screw** and the grey **middle stick**, as thick as the core of the screw. **Print it a second time:** these are your spares, **without spares one crack ends the day.** Cut off the brim.
 - [ ] **Cables and pipes:** an adult gets the plans (byda.com.au) and shows the place, 1 m away from every likely line.
-- [ ] **Is the ground dry 8 cm down (no plans yet: look 5 cm deep)? Water it two evenings before:** 30 litres a square metre, in three goes, an hour apart. The field with its edge is about 6 square metres: a hose, or 17 cans. An adult looks up the water rules first. On the morning cut one hole beside the field: dark and moist down to 15 cm? Go. Else no pulls: 10 litres more, wait a day. **Watered is its own ground:** write it on the form, and **before day two the same water again, two evenings before,** else the two days have different ground.
+- [ ] **Is the ground dry 8 cm down (no plans yet: look 5 cm deep)? Water it two evenings before:** 30 litres a square metre, in three goes, an hour apart. The field of one day with its edge is about 5 square metres (3.2 x 1.6 m): a hose, or 16 cans. An adult looks up the water rules first. On the morning cut one hole beside the field: dark and moist down to 15 cm? Go. Else no pulls: 10 litres more, wait a day. **Watered is its own ground:** write it on the form, and **the field of day two gets the same water, two evenings before day two,** else the two days have different ground.
 - [ ] **Ask an adult for the whole morning,** and one more person for 60 minutes in the evening, to read the films. No adult: no pulls.
 
 ## The evening before

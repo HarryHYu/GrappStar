@@ -69,7 +69,7 @@ much. After five pulls with the stick and five with the dart in the same soil yo
 
 - Luggage scale, 0 to 50 kg (reads in kg: N = kg x 9.8). A phone to film the scale and the dart.
 - The same Dyneema line the rover uses, a 2 m piece, tied round the printed post inside the tail as on the run sheet (steps 4.18, 4.19).
-- The line pull test at the end of run sheet section 9 done first (40 N on a PLA frame, 80 N on PPA-CF; not 150 N any more: that could start a crack you do not see, up to 24 MPa across the layers with 20 allowed, calculated). The winch itself could pull harder than 80 N: only its program stops it, at 40 N, never over 50 N. **So the first real pull of the winch is never on the dart: a strong post, the luggage scale in the rope, nobody in line with the rope**. On a PLA frame stop test 2 at 4 kg.
+- The line pull test at the end of run sheet section 9 done first (40 N on a PLA frame, 80 N on PPA-CF; not 150 N any more: that could start a crack you do not see, up to 24 MPa across the layers with 20 allowed, calculated). The winch itself could pull harder than 80 N: only its program stops it, at 40 N, never over 50 N. **So the first real pull of the winch is never on the dart: a strong post, the luggage scale in the rope, nobody in line with the rope**. **With the drills in the ground the stop is 4 kg, on a PLA frame and on the black one.** The 80 N test is another thing: a hand holds the body, the rope pulls only on its post, and the drills carry nothing.
 - A tent peg or a stake to tie the far end of a guide line to, a tape measure, gloves.
 - The dart charged, the pods and leg fitted, WiFi on (the web page shows its pitch, the "b" key on Serial too).
 
@@ -80,7 +80,7 @@ much. After five pulls with the stick and five with the dart in the same soil yo
    pods down, drills in; pull the line gently as in test 1c if that worked better) until both drills stop. Check that both augers
    are in about 40 mm.
 2b. **Does the tail point to the pull, within about 20 degrees?** A rope 30 degrees to the side leaves only 57 to 65 % of the hold (calculated, docs/review/attack_dart). Write the angle down with every pull.
-2a. **Look at both arms from the side: are they all the way down, resting on their printed stops?** If the web page said that the
+2a. **Look at both arms from the side: are they all the way down, resting on their printed stops?** The web page must say `ANCHORED` and `arms on their stops`. If it said that the
    drills stopped early, or the arms look half way, do not pull harder than 0.5 kg. Then the pull lands on the small gear of the
    arm motor and can break it, and the dart cannot let go any more. Fold it up and try a softer or wetter spot.
 3. In a row: dart, line, scale, a second cord. Lead the cord round a strong stake 2 m behind the scale, the scale 4 m from the dart (not more than about 30 degrees to the side: before the drills hold, a sideways pull of 0.3 kg can roll the dart), and pull it from 3 m
@@ -90,18 +90,18 @@ much. After five pulls with the stick and five with the dart in the same soil yo
 ## Pull
 
 4. Start the phone video. Pull slowly and steadily, so the reading climbs about 5 N (0.5 kg) a second. Do not jerk.
-4b. **Does only one drill hold?** Before the pull: tape a thin straight stick, 40 cm, on the dart's back, end level with the tail. Push a peg into the ground beside its tip. **Stop for 2 seconds at 1.5 kg (dry sand 0.5 kg) and measure how far the tip went sideways.**
+4b. **Does only one drill hold?** After the drilling and with the power loop plug out: tape a thin straight stick, 40 cm, on the dart's back beside the leg, end level with the tail (not before: the tail lifts while it drills). Push a peg into the ground 3 cm beside its tip; closer, the tip leans on it and shows nothing. Film the gap, nobody kneels there while the rope is tight. **Stop for 2 seconds at 1.5 kg (dry sand 0.5 kg) and measure how far the tip went sideways.**
    Under 1 cm: go on. **Over 1 cm: only one drill holds, the one the tip moved away from. Do not pull harder,** write it down, new spot. One drill alone at 4 kg can break its thin sleeve (simulated and calculated, `round11/ONE_DRILL_ALONE.md`).
 5. Watch the dart's nose. Stop at the first of these and note the scale reading (most scales hold the peak):
    - the dart slides back (the tail moves toward you). **It may slide 3 to 5 cm once, with one small jerk, before it holds** (simulated): note the scale, then go on pulling. Slides on, or slides a second time: stop, or
    - the nose lifts more than about 15 degrees (the web page pitch, or by eye: the nose clearly off the ground), or
-   - the scale reaches 8 kg (about 80 N; 4 kg on a PLA frame): stop there, that is past the stops' design load (75 N).
+   - the scale reaches **4 kg (about 40 N), black or plastic dart**: stop there and write "held 4 kg". That is all the winch's program ever pulls. Above it the drill's thin sleeve can break (calculated: our limit of 20 MPa from 39 N on, `round11/checks/SLEEVE_OWN.md`). It was 8 kg here before.
 6. Pull the line slack. Look at the pods: both should still be at their deploy stops, the caps tight, nothing cracked.
-7. Repeat 10 times in new spots in the same soil (3 give only a first look). Then the other soil. The full sheet is `testkit/protocols/T2_pull_out.pdf`.
+7. Repeat 10 times in new spots in the same soil (3 give only a first look). Then the other soil. The full sheet is `testkit/protocols/T2_pull_out.pdf`. **The very first pull of the strong dart has its own page: `round11/first_pull/FIRST_REAL_PULL.pdf`.**
 
 ## Write down (one line per pull)
 
-| Soil | Pull | Peak (kg) | Peak (N = kg x 9.8) | What stopped it (slid / nose up / 80 N) | Auger depth before (mm) | Stick at 1.5 kg: sideways (mm), to which side | Notes |
+| Soil | Pull | Peak (kg) | Peak (N = kg x 9.8) | What stopped it (slid / nose up / held 4 kg) | Auger depth before (mm) | Stick at 1.5 kg: sideways (mm), to which side | Notes |
 |---|---|---|---|---|---|---|---|
 
 ## What to do with the result

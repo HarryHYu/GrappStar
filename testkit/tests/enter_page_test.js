@@ -117,7 +117,7 @@ const csvRows = f => { const [h, ...l] = fs.readFileSync(f, "utf8").trim().split
 
   /* 5. a browser that keeps nothing still works and says so */
   [ctx, p] = await phone(); await p.addInitScript(() => ["localStorage", "indexedDB"].forEach(k => Object.defineProperty(window, k, { get() { throw new Error("no"); } })));
-  await p.goto(PAGE); assert.match(await txt("#notkept"), /cannot keep anything here/); await fits("no storage"); await shot("no_storage");
+  await p.goto(PAGE); assert.match(await txt("#notkept"), /CANNOT KEEP YOUR NUMBERS/); await fits("no storage"); await shot("no_storage");
   assert.deepStrictEqual(errs, []);
   await b.close(); fs.rmSync(TMP, { recursive: true, force: true }); console.log("enter.html, all tests on a narrow phone: all good.");
 })().catch(e => { console.error(e); process.exit(1); });

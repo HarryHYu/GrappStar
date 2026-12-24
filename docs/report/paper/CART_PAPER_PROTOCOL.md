@@ -47,6 +47,8 @@ One **round** is one locked and one free pull. **Table:** one after the other. A
 
 ## 5. How many pulls
 
+> **Changed a second time on 24 December 2026, before any pull: the outside part is on no calendar any more.** Sand morning 1 now has rounds of locked and turned wheels. Free wheels come only as three pulls at the end, if there is time. That is no result here (under five rounds). So this paper stands on the table cart alone, or needs a sand morning of its own with locked and free in six rounds. What this page says about "outside" is for that morning.
+
 > **Changed on 24 December 2026, before any pull:** outside 6 rounds instead of 8. Every pull needs 60 to 90 litres of sand dug loose, and the sand day has 6 rounds of three kinds, 18 pulls.
 
 Chance to see the difference, **calculated two ways** (formula, and 40,000 invented tests each; they agree within 1 in 100):
@@ -100,7 +102,7 @@ Chance to see the difference, **calculated two ways** (formula, and 40,000 inven
 |---|---|
 | Teacher reads this page, library gets the closed reports | 1 week |
 | Table cart: print 3.2 h, then 16 pulls | 1 evening |
-| 5 kg cart: print 8 h, then sand morning 1 (18 pulls, 12 of them for this paper), with an adult | 1 morning |
+| 5 kg cart: print 8 h, then a sand morning of its own (12 pulls, locked and free), with an adult | 1 morning |
 | `python3 cart.py analyse my_pulls.csv real`, one error bar by hand | 1 hour |
 | Write every sentence yourself. Pattern: `cart_paper/cart_paper.pdf` | 2 to 3 weekends |
 

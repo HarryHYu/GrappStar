@@ -7,20 +7,20 @@ measured.csv is for tests without a file of their own:  id,value,tries,note     
 Writes RESULT.md, result.csv, result.png.  It only reads the guesses, it never changes them."""
 import csv, math, os, re, statistics as st, sys
 H = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(H+"/../../.."); sys.path[:0] = [H, ROOT+"/testkit"]
-sys.path.append(ROOT+"/docs/next_version/anchor_tests"); import garden_analyse as garden, collect, number_limits as limits
+sys.path.append(ROOT+"/docs/next_version/anchor_tests"); sys.path.append(ROOT+"/docs/next_version/which_ground"); import garden_analyse as garden, collect, sand_short, number_limits as limits
 THREE, PLAN, CART = ("thick stick", "long screw", "middle stick"), 12, ("cart locked", "cart free", "cart turned")
 def whole_cart(t, sel, what):
     """the cart in the sand: only its own whole rounds, not the locked cart beside the scoop and not what was left of a spoiled round"""
     if "one scoop" in sel.values() or "cart half speed" in sel.values() or what.startswith("half"): return t
     ok = lambda r: (r["end"] or "").strip().lower() in ("out", "limit"); by = {}; [by.setdefault(r["round"], {}).setdefault(r["piece"].strip().lower(), []).append(ok(r)) for r in t if (r["end"] or "").strip()]
-    cart = {n: {k: any(v) for k, v in q.items() if k in CART} for n, q in by.items() if "one scoop" not in q and set(q) & {"cart free", "cart turned"}}; kinds = {k for q in cart.values() for k in q}
-    return [r for r in t if r["piece"].strip().lower() not in CART or r["round"] in cart and all(cart[r["round"]].get(k) for k in kinds)]
+    cart = {n: {k: any(v) for k, v in q.items() if k in CART} for n, q in by.items() if "one scoop" not in q and set(q) & {"cart free", "cart turned"}}; kinds = sand_short.plan({k: {n for n, q in cart.items() if k in q} for k in CART})          # three FREE pulls at the end are no part of a round
+    return [r for r in t if r["piece"].strip().lower() not in CART or r["piece"].strip().lower() == "cart free" and "cart free" not in kinds or r["round"] in cart and all(cart[r["round"]].get(k) for k in kinds)]
 def early(t, src, pieces, soil, over=False):
-    """before the planned number of rounds nothing is compared: 12 pulled in the same garden ground, at least 8 of them whole, 6 with the cart in the sand (5 when the morning was over, line "# ended: dry sand"), 5 with the scoop"""
+    """before the planned number of rounds nothing is compared: 12 pulled in the same garden ground, at least 8 of them whole, 6 with the cart in the sand (4 when the morning was over, line "# ended: dry sand"), 5 with the scoop"""
     ok = lambda r: (r["end"] or "").strip().lower() in ("out", "limit"); P = [dict(round=int(r["round"]), piece=r["piece"].strip().lower(), end=(r["end"] or "").strip().lower()) for r in t if (r["round"] or "").strip().isdigit() and (soil is None or r["soil"].strip().lower() == soil) and (r["end"] or "").strip()]
     if src == "garden": return bool(set(pieces) & set(THREE)) and bool(garden.early(P))
     if not set(pieces) <= {*CART, "one scoop"}: return False
-    kinds = {"one scoop", "cart locked"} if "one scoop" in pieces else {p["piece"] for p in P} & set(CART); there = [{p["round"] for p in P if p["piece"] == k and ok(p)} for k in kinds]; return not there or len(set.intersection(*there)) < (5 if "one scoop" in pieces else 4 if over else 6)
+    kinds = {"one scoop", "cart locked"} if "one scoop" in pieces else set(sand_short.plan({k: {p["round"] for p in P if p["piece"] == k} for k in CART})); there = [{p["round"] for p in P if p["piece"] == k and ok(p)} for k in kinds]; return not there or len(set.intersection(*there)) < (5 if "one scoop" in pieces else 4 if over else 6)
 F = lambda s: float(s) if s not in ("", None) else None
 n3 = lambda x: "-" if x is None else f"{x:.3g}" if abs(x) < 1000 else f"{x:.0f}"
 def rows_of(p): return list(csv.DictReader(l for l in open(p, encoding="utf-8-sig") if l.strip() and not l.startswith("#")))
@@ -109,7 +109,7 @@ def score(data):
     rows = collect.lines(); old = {r["replaces"] for r in rows if r["replaces"]}; o = []
     for r in rows:
         if r["id"] in old: continue
-        x, least, k = data.get(r); w, f = judge(r, x, least, k); o.append(dict(r, value=x, n=k, word=w, times=f, ok=w == "inside", judged=w == "inside" or w.startswith("outside"), tilt=tilt(r, x) if x is not None and w != "too few tries" and not least else None))
+        x, least, k = data.get(r); w, f = judge(dict(r, tries=min(int(r["tries"]), 4)) if data.over and r["id"].startswith("SAND-") and "scoop" not in r["id"] and "free" not in r["id"] else r, x, least, k); o.append(dict(r, value=x, n=k, word=w, times=f, ok=w == "inside", judged=w == "inside" or w.startswith("outside"), tilt=tilt(r, x) if x is not None and w != "too few tries" and not least else None))
     return o
 def twins(o):
     """two sums, same question: which one was nearer?"""

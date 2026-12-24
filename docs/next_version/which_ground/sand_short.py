@@ -70,6 +70,11 @@ def ratio(rows, a, b):
 def enough(n):
     """in how many of n rounds a must be over b: one round may go the other way, but only from 6 rounds on"""
     return n if n < 6 else n-1
+OLD_ORDER = {1: "LFT", 2: "TFL", 3: "FLT", 4: "TLF", 5: "LFT", 6: "TFL"}          # page 12 until the morning of 24 December, FREE in every round
+def plan(there):
+    """which kinds make a round of the first morning whole. there = {piece: rounds}. LOCKED and TURNED; free wheels in rounds 1 to 3 only are the extra pulls at the end. Older tables with FREE in the later rounds too, or without TURNED, keep their own rule"""
+    k = [n for n in PIECES[:3] if there.get(n)]
+    return [n for n in k if n != "cart free"] if {"cart locked", "cart turned"} <= set(k) and {int(r) for r in there.get("cart free", ())} <= {1, 2, 3} else k
 CART4 = 4                                       # so many whole rounds of the cart count when the morning ended before the sixth: four_rounds.py
 def says(v, yes, need, least=5):
     if len(v) < least: return f"only {len(v)} complete rounds, no verdict"

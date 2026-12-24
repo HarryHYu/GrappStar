@@ -15,7 +15,7 @@
 
 > **Changed once more on 24 December 2026, before any pull: 6 rounds of 3 kinds instead of 5 rounds of 4.** "Half speed" waits for another day, and one round of the six may go the other way. Of 100 mornings on which our guess is true, the old rule missed the yes for "locked or free" in 45, the new one in 22, for the price of 1 wrong yes in 100 ([morning_design.py](morning_design.py)). Most of that comes from the one round that may fail, not from the sixth round. Seven rounds would take almost 4 hours and are not better.
 
-> **Nothing printed yet? Start today.** A pram or a toy truck with four wheels, a school bag with water bottles, 5 kg together. Do morning 1, 18 pulls. By our guesses this answers the first question nearly as well as the printed cart (right side of the door in 84 instead of 89 of 100 cases, `../which_way/tree.py`).
+> **Nothing printed yet? Start today.** A pram or a toy truck with four wheels, a school bag with water bottles, 5 kg together. Do morning 1, 12 pulls. By our guesses this answers the first question nearly as well as the printed cart (right side of the door in 84 instead of 89 of 100 cases, `../which_way/tree.py`).
 > **What you lose:** the second question (the scoop) completely, and that is most of the answer to "which machine". Also: tied wheels instead of pins, and wheels of another size than in our sums, so write their size down.
 
 > **Added on 23 December 2026, before any pull: wheels TURNED by a helper.** A rover drives its wheels. Freely turning ones judge it too hard: they put it on the right side of the door in only 63 of 100 cases, turned ones in 89 (our guesses).
@@ -95,7 +95,7 @@
 - **Prediction:** on the scale 1.0 kg (0 to 3.5), with the push added **1.7 kg (0.7 to 4.2)**. The middle one of six (the two in the middle, halved) **under 2.5 kg = the door to a machine for a 3 kg rover stays open** (`../which_way/`). Between 2.1 and 2.9 it is too close to call.
 - **What it does not show:** only the first 4 cm, not the whole way out.
 
-**Half speed: for another day, not in the 18 pulls** (guesses of 24 December 2026, before any pull). The same cart and sticks, pins out. The tops go only **from 11 to 1 o'clock, while the cart is pulled 10 cm in 10 seconds.** The rim runs 5 cm: half as fast as the cart. This is what happens when a rover's wheels turn too slowly for its winch.
+**Half speed: for another day, not in the 12 pulls** (guesses of 24 December 2026, before any pull). The same cart and sticks, pins out. The tops go only **from 11 to 1 o'clock, while the cart is pulled 10 cm in 10 seconds.** The rim runs 5 cm: half as fast as the cart. This is what happens when a rover's wheels turn too slowly for its winch.
 - **Two numbers, both from the film:** the highest up to 4 cm, and the highest up to 10 cm. **Only the first is compared with "turned",** because that one also ends at 4 cm. A pull still rises on longer ways.
 - **The hand holds back here.** The sand wants to turn the wheels faster than the helper lets them. So the scale shows too much, by about 0.3 kg (0 to 0.5, calculated once, `../which_way/wheels_while.py`). The dry run does not measure this: there the hand pushes. The program takes off 0.5, the careful side.
 - **Our guess, on the scale:** up to 4 cm **3.5 kg (2 to 7)**, up to 10 cm **4.5 kg (2.5 to 8)**. Stop at 6 kg: write 6 and "limit".

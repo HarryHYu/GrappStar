@@ -24,7 +24,7 @@
 | Garden, second morning | garden pull test, rounds 7 to 12: 18 pulls, 1.5 h. Rain: one day later | second form |
 | The four drill ends (only Diamond: after the hand-in) | **in the morning, before the writing:** later it is too hot. Ordinary ground, 150 g. In round 1 all four under 1 cm? Write it down, then start again with 300 g, and if needed with 1 kg. 5 rounds with the push where one gets in | the four ends; one form for each push |
 | Clean the plastic dart | leg by hand. The dart is the model in the film | |
-| Sand day | dry sand in reach: morning 1, only the cart: locked, free, turned. No sand: a free day | pram or toy truck with 5 kg, or the printed cart, 8 h |
+| Sand day | dry sand in reach: morning 1, only the cart: locked and turned. No sand: a free day | pram or toy truck with 5 kg, or the printed cart, 8 h |
 | Only with hours left over | the small screw (First_week.zip, folder sheets, file Small_screw). Or garden pull test, rounds 16 to 20: 20 pulls, 1.5 h | `01b_garden_other_six`, 2 h 56, and `PULL_FORM` page 2 |
 | After both hand-ins, not in the calendar | Only now choose a road. **In the DUG BED at 150 g, at least 2 of 3 yes at 45 degrees and 2 of 3 flat?** **Road A:** the plastic dart turns over with one motor on a cable (ONE_MOTOR), then the black dart, only for dug soil. **No battery cell ever goes into the plastic dart**. Else **road B:** the dart gets no wires. One motor turns the best new end (T1 part A) | battery card read, an adult beside you |
 

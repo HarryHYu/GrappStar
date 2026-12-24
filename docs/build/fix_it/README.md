@@ -5,7 +5,7 @@ Open **`fix_it.html`** in the browser. **On an iPhone open it from a website, or
 | File | What |
 |---|---|
 | `fix_it.html` | the page. Made by `build.py`, do not edit |
-| `tree_a.py`, `tree_b.py`, `tree_c.py` (small tests), `tree_d.py` (the plastic dart in one evening, small screw, tonight's print), `tree_e.py` (electronics evenings), `tree_f.py` (hand winch on the cart, two sand mornings), `tree_g.py` (one motor on a cable, print doctor), `tree_h.py` (small pieces of dart round 11) | the questions and answers, each with its source |
+| `tree_a.py`, `tree_b.py`, `tree_c.py` (small tests), `tree_d.py` (the plastic dart in one evening, small screw, tonight's print), `tree_e.py` (electronics evenings), `tree_f.py` (hand winch on the cart, two sand mornings), `tree_g.py` (one motor on a cable, print doctor), `tree_h.py` (small pieces of dart round 11), `tree_i.py` (wire check, first battery minutes, driving webcam) | the questions and answers, each with its source |
 | `page.html` | look and buttons |
 | `build.py` | `python3 build.py` makes page and `SOURCES.md`; `--pics` draws the pictures again (needs Pillow, pdftotext, pdfimages, node with Playwright, and the branch `helper/brief` fetched) |
 | `test_tree.js` | `node test_tree.js` walks every way: no dead ends, no circles, pictures there, a red page before every danger |

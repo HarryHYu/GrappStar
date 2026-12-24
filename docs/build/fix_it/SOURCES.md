@@ -2,7 +2,7 @@
 
 Made by `build.py`: it looks for the quoted words in the paper and stops when they are gone. Line = line of the text file, page = page of the sheet.
 
-1011 pages: 40 choices, 349 questions, 87 red pages, 535 answers. 271 fault buttons.
+1044 pages: 43 choices, 351 questions, 89 red pages, 561 answers. 296 fault buttons.
 
 All numbers in these papers are CALCULATED or taken from data sheets unless the paper says measured. Nothing here has been tried on a finished machine.
 
@@ -298,6 +298,31 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | We have only one phone (Garden pulls: what happened?) | `sp_1ph` |
 | Only one person is here (Garden pulls: what happened?) | `sp_one` |
 | It is getting late (Garden pulls: what happened?) | `sp_late` |
+| It says LOOK HERE at a wire (Wire check with only the USB cable: what does it say?) | `hc_look` |
+| It says not yet (Wire check with only the USB cable: what does it say?) | `hc_ny` |
+| It says STOP (Wire check with only the USB cable: what does it say?) | `hc_stop` |
+| No port appears, or the small computer gets hot (Wire check with only the USB cable: what does it say?) | `hc_hot` |
+| It beeps in the four tests before USB (Wire check with only the USB cable: what does it say?) | `hc_beep` |
+| It says D10 is not empty (Wire check with only the USB cable: what does it say?) | `hc_d10` |
+| The tilt sensor is silent (Wire check with only the USB cable: what does it say?) | `hc_tilt` |
+| The bare board shows other wires than the sheet says (Wire check with only the USB cable: what does it say?) | `hc_bare` |
+| All lines are OK: may the battery go in? (Wire check with only the USB cable: what does it say?) | `hc_ok` |
+| Something on the dart moves by itself (First ten minutes with the dart's battery: what do you see?) | `fb_mv` |
+| Everything stays dark with the plug in (First ten minutes with the dart's battery: what do you see?) | `fb_dk` |
+| It goes dark and comes back again and again (First ten minutes with the dart's battery: what do you see?) | `fb_bl` |
+| The page shows fewer volts than the meter (First ten minutes with the dart's battery: what do you see?) | `fb_rl` |
+| The page says a sensor is MISSING (First ten minutes with the dart's battery: what do you see?) | `fb_ms` |
+| I press the key and nothing turns (First ten minutes with the dart's battery: what do you see?) | `fb_key` |
+| The page was there, now NO ANSWER (First ten minutes with the dart's battery: what do you see?) | `fb_na` |
+| The page says battery low (First ten minutes with the dart's battery: what do you see?) | `fb_lo` |
+| A battery cell got warm (First ten minutes with the dart's battery: what do you see?) | `fb_warm` |
+| The driving rover's screen says DIGGING IN (Webcam on the driving rover: what do you see?) | `wd_dig` |
+| The driving rover's screen says STUCK (Webcam on the driving rover: what do you see?) | `wd_st` |
+| The driving rover's screen says CANNOT TELL (Webcam on the driving rover: what do you see?) | `wd_ct` |
+| The rover dug itself in and there was no warning (Webcam on the driving rover: what do you see?) | `wd_no` |
+| The speed on the screen is wrong (Webcam on the driving rover: what do you see?) | `wd_sp` |
+| Where do I put the webcam on the rover? (Webcam on the driving rover: what do you see?) | `wd_mt` |
+| It fails the two minute test before the drive (Webcam on the driving rover: what do you see?) | `wd_test` |
 
 ## Page by page
 
@@ -1700,11 +1725,11 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | jetson_smart/DESK_PLAN.md:36 | How often out of 10? |
 | `sc_r1n` | Answer: Push faster, or tilt the lens lower | jetson_smart/DESK_PLAN.md:43 | push faster, or tilt the camera lower. Other height? Add `--height 0.12` |
 |  |  | jetson_smart/DESK_PLAN.md:36 | did it ever say STUCK while you pushed? |
-| `sc_gu` | Answer: This is right when you did not pull it back | jetson_smart/WEBCAM_ALONE.md:87 | Pull it slowly back: FREE. Don't: GIVE UP. |
-|  |  | jetson_smart/WEBCAM_ALONE.md:80 | then off for good: "Call a person." |
-|  |  | jetson_smart/WEBCAM_ALONE.md:78 | for only **4 cm of rim** |
+| `sc_gu` | Answer: This is right when you did not pull it back | jetson_smart/WEBCAM_ALONE.md:89 | Pull it slowly back: FREE. Don't: GIVE UP. |
+|  |  | jetson_smart/WEBCAM_ALONE.md:82 | then off for good: "Call a person." |
+|  |  | jetson_smart/WEBCAM_ALONE.md:80 | for only **4 cm of rim** |
 | `sc_dig` | Answer: Normal when you slow down | jetson_smart/DESK_PLAN.md:29 | first **DIGGING IN** (orange), then **STUCK** after about 2 to 4 s |
-|  |  | jetson_smart/WEBCAM_ALONE.md:50 | expect a false warning every two minutes or so |
+|  |  | jetson_smart/WEBCAM_ALONE.md:52 | expect a false warning every two minutes or so |
 | `sc_ck` | Answer: Let it check itself | jetson_smart/smart_rover/check.py:96 | NOT READY yet. Look at the line%s with NO: %s |
 |  |  | jetson_smart/smart_rover/check.py:108 | One moment, this takes about 5 seconds. |
 |  |  | jetson_smart/DESK_PLAN.md:44 | type it on the Jetson's own screen, not over ssh |
@@ -2079,3 +2104,66 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `sp_1ph` | Answer: The phone films. The helper counts aloud | docs/next_version/test_days/GARDEN_DAY.md:54 | It films. The helper counts aloud "one and two and", tried against a clock before. |
 | `sp_one` | Answer: No pulls today | docs/next_version/test_days/GARDEN_DAY.md:55 | No pulls today. Alone you can do the jar, the twigs, the slips and the water. |
 | `sp_late` | Answer: After 9:15 no new round | docs/next_version/test_days/GARDEN_DAY.md:56 | Start no new round. Half a day is fine: three rounds today, the others on another morning. Never split a round. |
+| `hc_s` | Red page: USB cable out. ON plug out. No other battery | firmware/dart/harness_check/HARNESS_CHECK.pdf page 1 | ON plug out, bench battery away, USB out. |
+|  |  | firmware/dart/harness_check/HARNESS_CHECK.pdf page 1 | USB out, repair the top one only |
+| `hc_look` | Answer: Repair only the top one, then test again | firmware/dart/harness_check/HARNESS_CHECK.pdf page 1 | LOOK HERE: USB out, repair the top one only, test again. |
+|  |  | firmware/dart/harness_check/HARNESS_CHECK.pdf page 1 | this wire: solder both ends again |
+|  |  | firmware/dart/harness_check/HARNESS_CHECK.pdf page 1 | wires, blue 29 and green 31: |
+| `hc_ny` | Answer: Nothing to do yet | firmware/dart/harness_check/HARNESS_CHECK.pdf page 1 | not yet: comes by itself after another |
+|  |  | firmware/dart/harness_check/HARNESS_CHECK.pdf page 1 | first black 14, then test again |
+| `hc_stop` | Answer: USB out at once. Then read the sentence | firmware/dart/harness_check/harness_check/check_logic.h:141 | STOP. THE BATTERY IS ON. ON plug out, bench battery out, USB out. |
+|  |  | firmware/dart/harness_check/harness_check/check_logic.h:140 | the diode is the wrong way round. Its stripe belongs to the XIAO |
+|  |  | firmware/dart/harness_check/HARNESS_CHECK.pdf page 1 | that test first, really. It cannot see the motor supply then. |
+| `hc_hot` | Answer: USB out at once. There is a short | firmware/dart/harness_check/HARNESS_CHECK.pdf page 2 | USB out at once. That is a short on 5V or 3V3: the four beeps again |
+|  |  | docs/build/ELECTRONICS_BENCH.pdf page 3 | to touch within one minute is not: cable out, use the other board. |
+| `hc_beep` | Answer: No USB until it is right | firmware/dart/harness_check/HARNESS_CHECK.pdf page 1 | silent, a short |
+|  |  | firmware/dart/harness_check/HARNESS_CHECK.pdf page 1 | 5 volts would kill that pin |
+|  |  | firmware/dart/harness_check/HARNESS_CHECK.pdf page 1 | wrong way round it can burst: |
+| `hc_d10` | Answer: Try it on the bare board | firmware/dart/harness_check/HARNESS_CHECK.pdf page 2 | try the bare board. Says the same: the program does not work on this |
+|  |  | firmware/dart/harness_check/HARNESS_CHECK.pdf page 2 | board. Believe nothing it says, send the text |
+| `hc_tilt` | Answer: Beep four wires from board to board | firmware/dart/harness_check/HARNESS_CHECK.pdf page 2 | it can not always tell which one: beep 26, 28, 30 and 32 from board to board |
+| `hc_bare` | Answer: Stop here and send the text | firmware/dart/harness_check/HARNESS_CHECK.pdf page 1 | wires, blue 29 and green 31: |
+|  |  | firmware/dart/harness_check/HARNESS_CHECK.pdf page 1 | Anything else: stop, send the text. |
+| `hc_ok` | Answer: Not yet. That is only one half | firmware/dart/harness_check/HARNESS_CHECK.pdf page 2 | nothing wrong that it can see. It does not mean: everything is right. |
+|  |  | firmware/dart/harness_check/HARNESS_CHECK.pdf page 2 | No battery before both halves are ticked. |
+|  |  | firmware/dart/harness_check/HARNESS_CHECK.pdf page 1 | Afterwards load the dart |
+| `fb_s` | Red page: Pull the ON plug. Then ask | firmware/dart/power/FIRST_TEN_MINUTES.pdf page 1 | Then nobody reaches for the plug: everybody out, 000. |
+|  |  | firmware/dart/power/FIRST_TEN_MINUTES.pdf page 1 | Pulling it breaks |
+|  |  | firmware/dart/power/FIRST_TEN_MINUTES.pdf page 1 | An adult is in the room. |
+| `fb_mv` | Answer: A motor wire sits on a wrong point | firmware/dart/power/FIRST_TEN_MINUTES.pdf page 1 | a motor order on a wrong pad |
+|  |  | firmware/dart/power/FIRST_TEN_MINUTES.pdf page 1 | plug out. Wire check again |
+| `fb_dk` | Answer: The battery board sleeps, or a contact is open | firmware/dart/power/FIRST_TEN_MINUTES.pdf page 1 | the battery board sleeps, or a |
+|  |  | firmware/dart/power/FIRST_TEN_MINUTES.pdf page 1 | Wake it as in step D14: Tape over pins 2 and 3 first. |
+|  |  | firmware/dart/power/FIRST_TEN_MINUTES.pdf page 1 | No metal tool in the bay. |
+| `fb_bl` | Answer: A contact opens for a moment | firmware/dart/power/FIRST_TEN_MINUTES.pdf page 1 | a contact opens for a moment: |
+|  |  | firmware/dart/power/FIRST_TEN_MINUTES.pdf page 1 | spring, strip, plate or plug |
+|  |  | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:7 | a **soft bridge** behind the rear metal plate pushes it after them |
+| `fb_rl` | Answer: Up to 0.2 volts less is right | firmware/dart/power/FIRST_TEN_MINUTES.pdf page 1 | 0 to 0.2 V lower than the meter said. |
+|  |  | firmware/dart/power/FIRST_TEN_MINUTES.pdf page 1 | a weak contact, or the meter |
+|  |  | firmware/dart/power/FIRST_TEN_MINUTES.pdf page 1 | plug out, meter again. Same: look at the contacts |
+| `fb_ms` | Answer: A thin sensor wire | firmware/dart/power/FIRST_TEN_MINUTES.pdf page 1 | a sensor wire. Both: one that |
+|  |  | firmware/dart/power/FIRST_TEN_MINUTES.pdf page 1 | plug out. Wires 25 to 32 |
+| `fb_key` | Answer: The motor wire is open, or its small board sleeps | firmware/dart/power/FIRST_TEN_MINUTES.pdf page 1 | motor wire open, or its driver |
+|  |  | firmware/dart/power/FIRST_TEN_MINUTES.pdf page 1 | plug out. Wires 23, 24, 39 to 42 |
+| `fb_na` | Answer: Join the WiFi KEDGE again | firmware/dart/power/FIRST_TEN_MINUTES.pdf page 1 | join KEDGE again. Still nothing: plug out |
+|  |  | firmware/dart/power/FIRST_TEN_MINUTES.pdf page 1 | page: NO ANSWER. Cells still cold |
+| `fb_lo` | Answer: The cells are empty. Nothing is broken | firmware/dart/power/FIRST_TEN_MINUTES.pdf page 1 | cells empty, nothing broken |
+|  |  | firmware/dart/power/FIRST_TEN_MINUTES.pdf page 1 | (7.4 to 8.4) |
+| `fb_warm` | Question: Look, do not touch. Is the cell hot, or does it hiss, smell, smoke or get bigger? | firmware/dart/power/FIRST_TEN_MINUTES.pdf page 1 | Hot, hissing or smelling: do not touch, |
+| `fb_warmn` | Answer: Out with it, with a wooden stick, onto concrete | firmware/dart/power/FIRST_TEN_MINUTES.pdf page 1 | Only warm: out, onto concrete, with the wooden stick. |
+|  |  | firmware/dart/power/FIRST_TEN_MINUTES.pdf page 1 | first, tape over its button at once, then cell 1. |
+| `wd_dig` | Question: Is it long grass that moves in the wind? | docs/review/attack_smart_rover/WEBCAM_PAGE.md:23 | **DIGGING IN** on long grass in wind |
+| `wd_grass` | Answer: Stop and look at a wheel | docs/review/attack_smart_rover/WEBCAM_PAGE.md:23 | Stop and look at a wheel. |
+|  |  | docs/review/attack_smart_rover/WEBCAM_PAGE.md:23 | The grass moves, not the rover. |
+| `wd_sand` | Answer: Believe it. Stop the wheels at once | docs/review/attack_smart_rover/WEBCAM_PAGE.md:22 | Believe it. **Stop the wheels at once.** Then look, then drive back the way you came |
+| `wd_st` | Answer: Wheels off | docs/review/attack_smart_rover/WEBCAM_PAGE.md:26 | Stop. More turning only digs deeper |
+| `wd_ct` | Answer: Stop. The camera cannot see the ground | docs/review/attack_smart_rover/WEBCAM_PAGE.md:25 | Stop. Clean the lens, more light, wait |
+|  |  | docs/review/attack_smart_rover/WEBCAM_PAGE.md:10 | as long as you can see the ground |
+| `wd_no` | Answer: That can happen | docs/review/attack_smart_rover/WEBCAM_PAGE.md:24 | Proves nothing. If a rover digs in within 1.5 seconds, the warning comes too late |
+|  |  | docs/review/attack_smart_rover/WEBCAM_PAGE.md:30 | stop the wheels as soon as the rover slows down |
+| `wd_sp` | Answer: Measure height and angle, type them in | docs/review/attack_smart_rover/WEBCAM_PAGE.md:9 | 10 degrees wrong, and the speed on the screen is 0.7 or 1.6 times the real one. The warning still works then. |
+| `wd_mt` | Answer: 40 cm high, looking forward, 10 degrees down | docs/review/attack_smart_rover/WEBCAM_PAGE.md:7 | **About 40 cm above the ground, looking forward and 10 degrees down.** |
+|  |  | docs/review/attack_smart_rover/WEBCAM_PAGE.md:8 | it must not swing |
+|  |  | docs/review/attack_smart_rover/WEBCAM_PAGE.md:7 | at 25 cm and 30 degrees the program was blind half of the time |
+| `wd_test` | Answer: Do not trust it today | docs/review/attack_smart_rover/WEBCAM_PAGE.md:15 | Drive 20 seconds on firm ground: the screen must say **MOVING** all the time. |
+|  |  | docs/review/attack_smart_rover/WEBCAM_PAGE.md:16 | Do not trust it today. |

@@ -11,7 +11,7 @@ for nm, p in per.items():
 print("\n2. THE CHAIN, lowest first")
 C = [("soil lets go: dry sand / dug bed / settled soil", "3-14 / 10-28 / 20-60", "dart comes out, drills and all, back along the rope"),
      ("rover tips onto its nose, 3 / 5 / 10 / 15 kg, level, 30 cm between axles", "22 / 27 / 40 / 53", "rover falls forward, slowly. Rope goes slack"),
-     ("drill's sleeve over the paperclip, one drill alone / both", "32-48 / 64-96", "drill stays in the ground, dart without it flies back"),
+     ("drill's sleeve, 17 mm from its open end, one drill alone / both (SLEEVE_OWN.md)", "20-44 / 40-88", "drill stays in the ground, dart without it flies back"),
      ("bits of filament in the small gear, two (today)", f"{per['full drum (27 mm)']*k*M['pins']['2'][0]:.0f}-{empty:.0f}", "drum turns free, rope goes slack. Nothing flies: the GOOD fuse"),
      ("rope post in the dart, limit 124 (ends held firmly: 250)", "124-250", "dart stays in the ground, the bare rope end whips back"),
      ("arms' stop, black", "208", "never before the others"),
@@ -19,9 +19,9 @@ C = [("soil lets go: dry sand / dug bed / settled soil", "3-14 / 10-28 / 20-60",
      ("rope at its knot (667 N new; a knot leaves about 40 to 50 %, G)", "270-330", "never, as long as filament is in"),
      ("two screws of the winch frame, 247 N each at 251 N, insert holds 600", "about 560", "never"), ("motor plate, factor 6.7 at the filament's limit", "over 700", "never")]
 for a, b, c in C: print(f"   {b:22s} {a:78s} {c}")
-print("   sleeve and post: first number = the design limit (20 MPa across the layers), second = half as much again (G) or ends built in")
+print("   sleeve: 20 MPa to 30 MPa, the dart team's sum, the lower of two. Post: the design limit (20 MPa across the layers) to ends built in")
 print("\n3. WHAT FLIES, AND HOW FAST. Rope 9 m, energy as in HAZARD_ANALYSIS (0.6 J at 50 N, grows with the square)")
-for F, m, w in ((40, .253, "dart, soil lets go at the program's limit"), (60, .253, "dart, best soil"), (64, .239, "dart less one drill"), (96, .239, "dart less one drill"), (150, .253, "dart, hard root, program dead"), (200, .253, "dart, program dead")):
+for F, m, w in ((40, .253, "dart, soil lets go at the program's limit"), (60, .253, "dart, best soil"), (60, .239, "dart less one drill"), (88, .239, "dart less one drill"), (150, .253, "dart, hard root, program dead"), (200, .253, "dart, program dead")):
     E = .6*(F/50)**2; print(f"   {F:3d} N: {E:4.1f} J, {w:42s} {math.sqrt(2*E/m):4.1f} m/s")
 print("\n4. ONE BIT OF FILAMENT IN PLACE OF TWO: does it still do the work? Load on the small gear in N m, one bit holds 1.35 to 1.92")
 one = D["one_spring"]["cock"]["torque_nm_full"]/D["two_springs"]["cock"]["torque_nm_full"]*M["cases"]["two springs"]["T_pinion"]

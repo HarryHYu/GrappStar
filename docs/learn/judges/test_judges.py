@@ -22,7 +22,7 @@ COMMON = [
     ("6 N", "c", ["dry sand"]), ("3 to 14 N", "c", ["dry sand"]),
     ("75 N", "m", ["dry beach sand"]), ("60 cm", "", ["dragged"]), ("2025", "", ["university", "the rover of 2025"]),
     ("25 N", "p", ["typed into the simulation for each drill"]), ("49 N", "p", ["came back out", "stood in the papers", "was put in"]),
-    ("40 N", "d", ["normal limit"]), ("50 N", "d", ["at most", "program allows"]),
+    ("40 N", "d", ["normal limit", "limit in the winch program"]), ("50 N", "d", ["at most", "program allows", "never over 50 N"]),
     ("6 kg", "c", ["without battery and dart"]), ("3.9 kg", "c", ["printed parts alone"]), ("1.3 kg", "g", ["motor"]), ("255 g", "c", ["plastic, motors"]),
     ("5 to 6 kg", "c", ["30 degree slope with freely rolling wheels, launcher included"]), ("30 degree", "c", ["freely rolling wheels"]),
     ("2 kg", "z", ["launcher"]), ("2 to 3 times", "c", ["twice as deep"]), ("0.31 N m", "c", ["turning force"]), ("0.18 N m", "c", ["stalls"]),

@@ -45,7 +45,7 @@ NUMBERS = [
     ("Pull for a rover dug in to its axles, wheels dead", "1.3 times its weight (0.8 to 2.3)", C + " from guesses", "docs/report/HOW_HARD_SOURCES.md", r"Ours is 0\.8 to 2\.3, middle 1\.3 \(5 kg rover\)", "24 Dec 2026"),
     ("The same, wheels turning slowly", "0.3 times its weight (0 to 0.8)", C + " from guesses", "docs/report/HOW_HARD_SOURCES.md", r"Ours is 0 to 0\.8, middle 0\.3", "24 Dec 2026"),
     ("Thrown scoop, 104 g, dry sand: holds after", "12 to 17 of 100 throws", C, "docs/next_version/scoop_tips/THROWN.md", r"\(104 g\) holds after \*\*12 to 17 of 100 throws\*\*", "24 Dec 2026"),
-    ("Scoop laid down by hand, 140 g, dry sand: holds", "86 to 100 of 100", C, "docs/next_version/scoop_tips/THROWN.md", r"\| 140 g \| \*\*9 to 20\*\* \| 86 to 100 \|", "24 Dec 2026"),
+    ("Scoop laid down by hand, 140 g, dry sand: holds", "10 to 100 of 100, we plan with 85", C, "docs/next_version/scoop_tips/THROWN.md", r"\| 140 g \| \*\*9 to 20\*\* \| \*\*10 to 100, we plan with 85\*\*", "24 Dec 2026"),
     ("Missions with the thrown 104 g scoop, 3 kg rover", "9 to 13 of 100 free it", C + ", two of the four factors guessed", "docs/next_version/scoop_tips/missions.txt", r"0\.3 3 kg 9 to 13;.*0\.5 3 kg 9 to 13", "24 Dec 2026"),
     ("Of 100 imagined places, 3 kg rover", "no machine 58, scoop laid by hand 32, screw 10", C + " from guesses", "docs/next_version/which_way/README.md", r"most likely none: 58 of 100 imagined places\. A scoop comes next with 32[\s\S]*The small screw has 10", "24 Dec 2026"),
     ("Plough of a university team, dry sand", "75 N (58 to 90)", M, "README.md", r"\*\*measured\*\* 75 N on average \(five level pulls, 58 to 90 N", "2025"),

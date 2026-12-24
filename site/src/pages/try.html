@@ -41,7 +41,7 @@
   <div class="in">
     <div id="bite" hidden>
       <div>
-        <label class="c" for="k-rope"><span>Rope pulls while it drills <output class="v" for="k-rope"></output></span><input id="k-rope" type="range" min="0" max="3" step="0.5" value="1"></label>
+        <fieldset class="seg"><legend>The long leg while it drills</legend><div><label><input type="radio" name="leg" id="leg-out" value="out" checked><span>Out in front, 90 seconds</span></label><label><input type="radio" name="leg" id="leg-back" value="back"><span>Folded, 25 seconds, as today</span></label></div></fieldset>
         <div class="push"></div>
       </div>
       <div class="fate"></div>
@@ -72,8 +72,8 @@
       <p><b>The pull</b> is what the rope must carry to move the rover slowly:</p>
       <p class="formula">pull = mass x 9.81 x (sin slope + 0.2 x cos slope)</p>
       <p>minus whatever the wheels still manage. The 0.2 is a guess for wheels that roll freely through soft ground. Wheels held still by their gears need four to five times as much drag in dry sand.</p>
-      <p><b>The first 2 cm</b> decide whether there is any hold at all. No motor pushes the drills in. The dart's own weight gives each one 0.2 N, a soft pull on the rope up to about 1.8. The slider ends at 3 N, because then the nose starts to lift. Two sums made separately say what the ground needs. Since 24 December both use what other people measured about turning tips, and both count the same thing: a drill past 2 cm after 90 seconds. They still disagree about the soil itself. Past 2 cm is only the start: in settled garden soil the drills hardly ever get all the way in. Pull harder than about 1 N and the dart often slides away before it has bitten.</p>
-      <p>We say "probably gets in" if both sums give at least 5 of 10, and "probably stays out" if both give 2 or less. Everything else is an open question. A twenty minute test by hand decides it.</p>
+      <p><b>The first 2 cm</b> decide whether there is any hold at all. No motor pushes the drills in. The dart's own weight gives each one about 0.25 N, like 26 g resting on it. With the long leg out in front it is almost twice as much, 47 g. The dart's program does not swing the leg out yet, so you can pick both. A gentle pull on the rope would help a little more, but the winch cannot pull so gently. Two sums made separately say how often the drills get past 2 cm. Both use what other people measured about turning tips. They still disagree about the soil itself. "Settled garden soil" means moist soil here. A third sum, made later on its own, says 17 to 33 of 100 there, so all three together say roughly 10 to 30. In lawns it is 4 to 11, in dry ground hardly ever. Past 2 cm is only the start: in settled garden soil the drills get all the way in in 0 or 1 of 100 places.</p>
+      <p>We say "probably gets in" if both sums give at least 50 of 100, and "probably stays out" if both give less than 25. Everything else is an open question. A twenty minute test by hand decides it.</p>
       <p><b>The hold</b> is a range for each kind of ground, from a sum with a wedge of soil in front of two leaning drills. It ran with 200 random soils of each kind. <b>It counts only if the drills get into the ground,</b> so it stays hidden until you press "If it gets in: pull". This is the weakest part of the whole model. Only a luggage scale in the garden can settle it.</p>
       <p><b>The tipping</b> was found only on 23 December. The rope leaves the launcher 55 cm above the ground, so it also pulls the rover on to its nose. For a rover of 5 kg with the launcher on top that happens at about 27 N, for 10 kg at about 40. The sum here takes wheels 30 cm apart, front to back. A longer rover stands better, and two wooden sticks 20 cm ahead of the front wheels more than double the limit.</p>
       <p>The launcher weighs {{=launcher_weight}} empty and {{=launcher_ready}} with battery and dart, so the slider starts at 7.</p>

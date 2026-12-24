@@ -1,4 +1,4 @@
-"""Turn Harry's bench measurements into model parameters.
+"""Turn the builder's bench measurements into model parameters.
 
 Spring hang test (one spring, hooks included in the length):
   python calib.py spring 165.1 1.0:187 2.0:265.5 3.0:344

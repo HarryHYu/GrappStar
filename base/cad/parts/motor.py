@@ -1,6 +1,6 @@
 """D53: the motor end of the base (subsystem "motor"): the real wiper motor, driven off its WHITE WORM WHEEL.
 
-What Harry has (HANDOVER, photos): a 12 V wiper motor with the gearbox opened and the oscillating linkage taken out. The
+What the builder has (HANDOVER, photos): a 12 V wiper motor with the gearbox opened and the oscillating linkage taken out. The
 old output shaft does not turn any more; the white (nylon) worm wheel on its own steel pin inside the gearbox does.
 
 The chain (nothing bought, every link printed):

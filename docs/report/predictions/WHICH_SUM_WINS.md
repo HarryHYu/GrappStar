@@ -25,7 +25,7 @@
 |---|---|---|---|---|
 | 1 | Small scoop pulled through table salt | digs in, 123 g on the thread, or slides on top, 4 g (3 to 110) | **The first pull: does it dig in?** | **Yes** |
 | 2 | The dart in settled soil | 38 N if it is all the way in. Where it really stops: 2 or 10 N | **How deep one drill gets at 150 g, then one level pull on it at 5 cm or deeper** | **Nearly.** One sentence is missing |
-| 3 | 2 kg cart, wheels turned on the spot | 1.0 to 1.6 kg, or 0.2 to 0.4 kg | **The pull at 0 turns: 0.8 kg or more, or 0.4 kg or less** | The pull yes, **but the sheet judges it by the wrong sign** |
+| 3 | 2 kg cart, wheels turned on the spot | 1.0 to 1.6 kg, or 0.2 to 0.4 kg | **The pull at 0 turns: 0.8 kg or more, or 0.4 kg or less** | The pull yes. The sheet judged it by the wrong sign, **corrected on 24 December, before any test** |
 | 4 | One drill, ordinary ground, 150 g | 9 mm or 35 mm after 40 turns | **The depth after 10 turns, not after 40** | The box yes, the rule no |
 | 5 | Thick stick pulled sideways in settled soil | 6.1 kg or 1.5 kg | **The middle of the first pulls: over 3.2 kg or under 2.5 kg** | **Yes** |
 
@@ -50,9 +50,9 @@ Two questions hide in this one, and the sums mostly fight about the first:
 
 ### 3. Wheels turned on the spot
 
-- The sheet says: "It jumps at a quarter turn and then stays the same: sum 1 is better. It grows slowly: sum 2 is better." **That does not separate them.** From 0 to a quarter turn sum 1 grows 1.4 times and sum 2 also 1.4 times. After two turns it is 1.6 and 2.2 times. Three pulls with a luggage scale can hardly see that.
+- The first sheet said: "It jumps at a quarter turn and then stays the same: sum 1 is better. It grows slowly: sum 2 is better." **That does not separate them.** From 0 to a quarter turn sum 1 grows 1.4 times and sum 2 also 1.4 times. After two turns it is 1.6 and 2.2 times. Three pulls with a luggage scale can hardly see that.
 - **The height of the number does separate them.** At 0 turns sum 1 says 1.0 kg (0.8 to 1.3) and sum 2 says 0.2 kg (0.1 to 0.4). The ranges do not touch.
-- **Smallest change,** `docs/next_version/who_gets_stuck/point_of_no_return/TURN_TEST.pdf` and the same two points in `POINT_OF_NO_RETURN.md`: "**Look at 0 turns first. 0.8 kg or more: sum 1 is better. 0.4 kg or less: sum 2 is better. Between: neither.** Before it, pull the cart once over a smooth table and write that down: this is the friction of its own axles." If the table alone takes 0.1 kg, half of sum 2's number would be the axles.
+- **Changed by its owner on 24 December, before any test** (`docs/next_version/who_gets_stuck/point_of_no_return/TURN_TEST.pdf` and `POINT_OF_NO_RETURN.md`; the table pull is taken off before comparing). The proposal was: "**Look at 0 turns first. 0.8 kg or more: sum 1 is better. 0.4 kg or less: sum 2 is better. Between: neither.** Before it, pull the cart once over a smooth table and write that down: this is the friction of its own axles." If the table alone takes 0.1 kg, half of sum 2's number would be the axles.
 - **It also helps the way out test:** it uses the same two sums, but they are only 1.7 times apart there (1.0 or 0.6 kg), too close to decide it alone.
 
 ### 4. One drill at 150 g

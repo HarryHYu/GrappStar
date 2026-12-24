@@ -32,7 +32,7 @@ The sum behind the guesses gave only a third to a half of what a laboratory meas
 
 ## Is 16 pulls enough?
 
-Eight rounds, each with one blocked and one turning pull. Chance to see the difference, if it is really there (paired t test, `../../review/peer_review/sums/power.py`):
+At the table: eight rounds, each with one blocked and one turning pull. Chance to see the difference, if it is really there (paired t test, `../../review/peer_review/sums/power.py`):
 
 | Two equal pulls differ by about | True factor 1.3 | 1.6 | 2.0 |
 |---|---|---|---|
@@ -40,7 +40,17 @@ Eight rounds, each with one blocked and one turning pull. Chance to see the diff
 | 30 % | 33 % | 77 % | 98 % |
 | 40 % | 21 % | 53 % | 84 % |
 
-**So: good for a factor of 2, not for 1.3.** If the middle one lies between 1.2 and 1.6 and not 7 of 8 rounds agree, do eight more rounds on another day, decided *before* looking closer. Do not add single pulls.
+**So: good for a factor of 2, not for 1.3.** That is the table, eight rounds. **Outside there are five rounds** (sand day, morning 1), and they see less. The same sum:
+
+| Two equal pulls differ by about | True factor 1.3 | 1.6 | 2.0 |
+|---|---|---|---|
+| 20 % | 36 % | 79 % | 98 % |
+| 30 % | 19 % | 47 % | 78 % |
+| 40 % | 13 % | 30 % | 55 % |
+
+So five rounds find a factor of 2 in about 8 of 10 cases, our guess of 1.8 in 6 to 7, and miss 1.3 nearly always. "Not shown" outside does not mean "no difference". No rounds are added outside.
+
+At the table: if the middle one lies between 1.2 and 1.6 and not 7 of 8 rounds agree, do eight more rounds on another day, decided *before* looking closer. Do not add single pulls.
 
 ## What makes it fair
 

@@ -10,6 +10,7 @@ Nothing of the present dart and launcher has been measured yet. Every number in 
 | `protocols/T0...T9` | the same one by one, as PDF and as text |
 | S1 to S9 | the small tests. Only in `enter.html` and `analyse.py`. Their paper sheets stand elsewhere, see below |
 | `enter.html` | page for the phone, one file, no internet needed. It leads through every try, has the stopwatch, shows at once how your numbers compare with the prediction, and keeps everything |
+| `film_reader/` | a program that reads the kilos off the film of a pull, and the printed board for it (`FILM_BOARD.pdf`, page 2: how to). By eye stays the rule until 10 real films were compared. Tried only on made-up films: `RESULTS.md` there |
 | `templates/` | empty CSV tables, if you like a spreadsheet better. `COLUMNS.md` explains every column |
 | `data/` | here go the real numbers, and nothing else |
 | `analyse.py` | does the sums, compares with the prediction, fills tables 11.4 and 11.5 of the report, draws figures |

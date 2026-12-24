@@ -307,6 +307,7 @@ def _tape_picture(fn):
 def stage2():
     from cad.parts import motor as MO, rig as RG, drum as DR, hardware as HW
     P = _P()
+    MO.must_fit(P)
     d = dirs("2_motor")
     img = lambda n: os.path.join(d, "img", n)
     parts = {p.name: p for p in MO.parts(P)}

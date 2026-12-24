@@ -91,6 +91,8 @@ Two things learned in August that this kit works around:
 
 ## 1. Get the code
 
+Only the webcam demo, and never used Linux? One page is enough: `docs/build/JETSON_FIRST.pdf`.
+
 On the Jetson:
 
 ```bash

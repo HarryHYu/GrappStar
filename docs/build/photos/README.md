@@ -79,12 +79,29 @@ Small numbers: three readers each, one invented hand, and set 2 is not the same 
 
 | Found | Now |
 |---|---|
-| The same comparison stood there as 1.25 and as 1.26 (two ways to take the middle) | one number, 1.25. The list of our guesses still uses the middle round, 1.26, because its ranges were written for that |
+| The same comparison stood there as 1.25 and as 1.26 (two ways to take the middle) | one number, 1.25, also in the list of our guesses |
 | Our guess ended at 11.0 on one page and at 11.2 on the other | 11 |
 | 5.25 became 5.2, and "0.9 on the scale plus 0.8" was called 1.8 | rounded as at school, 5.3. The sum is written out: 0.95 + 0.8 = 1.75 |
 | Two garden days, only the first one named | both days |
 | The numbers for the letter stood there twice | once |
 | Five sections before a student finds what to write | the first page is "One page to write from": facts, our guesses, sentences that may not be written, the plan. The details begin on page two |
+
+## Does the page lead a tired writer to a false sentence?
+
+A fresh reader played a tired student and wrote 100 words from the page alone, once for an invented good week, once for a bad one (drill no, scoop slid). Then a second reader with the repaired page. The drafts are thrown away, no student uses them.
+
+| What the tired writer wrote | What led there | Now |
+|---|---|---|
+| "a rover can pull itself out with a drill anchor" | the page never said what is asked, and that it is not answered | both stand at the top |
+| "the screw is stronger than what the cart needs" | 7.8 kg and 5.3 kg, both in kg, two different grounds | forbidden, right beside the numbers |
+| "our idea failed" and "our plan can go on" | "Plan NO" and "Plan YES" without a word | one sentence says what it means and what not |
+| "a 3 kg rover could be pulled out by a small anchor" | "the door stays open" | "that only means that we go on testing: no anchor has pulled this cart" |
+| "our dart cannot anchor in this soil" | the page said so itself | "one drill, turned by hand. The dart was not tried" |
+| "just as calculated" | a range from 1.1 to 11 kg | "too wide to test anything" |
+| "when the wheels turned" | "turned slowly by a helper" | "turned by a helper with sticks, only the first 4 cm" |
+| the ratio of 0.8 read backwards | "free wheels needed 0.8 times as much" | "turned wheels needed MORE pull. We had guessed the opposite" |
+
+**The finding: a ban works when it stands beside its number, and a verdict needs its limit in the same sentence.** A list of bans at the end was passed over. Two readers, language programs, no tired student. After the second one the page was repaired once more and not tried again.
 
 ## Boxes that make reading hard: a list for the owners of the pages
 

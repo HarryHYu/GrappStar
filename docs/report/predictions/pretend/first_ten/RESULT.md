@@ -6,7 +6,7 @@
 
 - **Every sheet counted once** (many lines of one sheet come from one garden, so they are right or wrong together): 56 of 100, we said 64. That is about as sure as we should have been. With only 4 sheets this can still be luck.
 - 4 of these ranges were so wide (10 times or more from end to end) that being right there is easy. Without them: 67 of 100, we said 59.
-- Not judged: 293 not measured, 0 with too few tries, 0 where you stopped at the limit before the pull could show who is right.
+- Not judged: 294 not measured, 0 with too few tries, 0 where you stopped at the limit before the pull could show who is right.
 
 ## Good guesses, or only wide ones?
 

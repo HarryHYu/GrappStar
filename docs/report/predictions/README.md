@@ -1,6 +1,6 @@
 # All guesses before the first test
 
-24 December 2026. **Nothing has been tested.** This folder holds every guess that stands on a test sheet, so that the sums can be judged afterwards. **307 guesses,** and 17 older ones that were replaced. **Only 70 of them can be answered by the pages until 15 January.** The others are marked "not tested in these weeks" ([WHAT_IS_TESTED.md](WHAT_IS_TESTED.md)). That mark belongs to the mark of the list, so nobody can say afterwards "that one did not count".
+24 December 2026. **Nothing has been tested.** This folder holds every guess that stands on a test sheet, so that the sums can be judged afterwards. **308 guesses,** and 17 older ones that were replaced. **Only 70 of them can be answered by the pages until 15 January.** The others are marked "not tested in these weeks" ([WHAT_IS_TESTED.md](WHAT_IS_TESTED.md)). That mark belongs to the mark of the list, so nobody can say afterwards "that one did not count".
 
 **Student, do this once, best before the first test. 3 minutes, no printer:**
 
@@ -60,7 +60,7 @@ One line for each guess: the day it was fixed, the sheet, the question in plain 
 - **It does not prove that no test was done before.** No history can. Only the signed sheet with a witness speaks about that, and the dates on the test forms.
 - **It holds as long as the repository stays public and is not deleted.** We do not know how long GitHub keeps that page. The photo at an adult does not hang on it.
 - **Tested before signing?** The honest sentence: "guesses fixed on GitHub on 24 December with mark (ten signs), not signed before the test".
-- **The 19 newest lines** ([LAST_GUESSES.md](LAST_GUESSES.md)) were written on the evening of 24 December. A drill test on that day or before does not count for them. The program leaves them out by itself.
+- **The 20 newest lines** ([LAST_GUESSES.md](LAST_GUESSES.md)) were written on the evening of 24 December. A drill test on that day or before does not count for them. The program leaves them out by itself.
 
 ## The three we trust least
 

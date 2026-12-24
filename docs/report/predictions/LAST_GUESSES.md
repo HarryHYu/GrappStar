@@ -30,6 +30,7 @@
 | Locked, first and last pull | 4.3 (2.5 to 11.5) kg | 60 |
 | Locked divided by turned | 2.5 (1.5 to 5) times | 40 |
 | Last locked pull divided by the first | 1.0 (0.65 to 1.5) times | 75 |
+| Wooden stick beside the trench, dry on top, damp below | 6, that is where we stop (2.5 to 6) kg | 65 |
 | Turned, under 2.1 kg, our own guess | yes | 58 |
 | Turned, under 2.1 kg, if the numbers of others fit | no | 75 |
 
@@ -39,4 +40,5 @@
 - **Stick in the screw's hole:** the same, five asked, two on the page.
 - **Scoop, line B:** the old line says "9 of 10". But the page stops at 8 bites or 3 misses, so there is never an "of 10".
 - **The door:** the most important answer of all, and nobody had written down what we expect. Two sums say YES in 26 and in 47 of 100 gardens, and never NO.
+- **The wooden stick:** the old guess, 2.4 kg, is for loosened dry sand. Now the stick stands beside the trench, in sand that nobody stirred and that is damp below. There our sum says 10 kg (3 to 20) in damp sand, and the page stops at 6.
 - **The machine:** our own guess says "possible", the numbers of others say "no". Both stand here. One of the two will be wrong.

@@ -254,8 +254,8 @@ def again(text):
     return "\n".join(L), said
 STICK = "plain stick 20 cm deep, kg"                                                   # the one pull at the end of sand morning 1, a line above the table
 def stick_guess(P):
-    """the wooden stick for the list of our guesses. Damp sand is another ground: not compared"""
-    t = open(P.sand, encoding="utf-8").read() if os.path.exists(P.sand) else ""; v, d = head_(t, STICK), head_(t, "dry and loose down to cm"); return {} if v is None or d is not None and d < 18 else {"SAND-stick": (v, 1)}
+    """the wooden stick for the list of our guesses. On the cart morning it stands beside the trench: dry on top, damp below. On the scoop morning in loosened dry sand"""
+    t = open(P.sand, encoding="utf-8").read() if os.path.exists(P.sand) else ""; v, d = head_(t, STICK), head_(t, "dry and loose down to cm"); return {} if v is None else {"SAND-stick-beside": (v, 1)} if "one scoop" not in t.lower() else {} if d is not None and d < 18 else {"SAND-stick": (v, 1)}
 def head_(text, name):
     """the number behind "# name:" above a sand table, or None"""
     m = re.search(rf"^#[ \t]*{name}[ \t]*[:=][ \t]*([\d.,]+)", text, re.M | re.I); return float(m[1].strip(".,").replace(",", ".")) if m else None
@@ -557,7 +557,7 @@ def auto_guesses(P, S5, more=()):
         if v and i in ("900", "hole"): o[f"FIRSTHOUR-{i}-holds"] = (sum(r["peak_kg"] >= 2.5 for r in v), len(v))
     t = [r["turning_g"] for r in S5 if r["turning_g"] is not None]
     if t: o["FIRSTHOUR-turning"] = (st.median(t), len(t))
-    was = [l for l in open(P.hand, encoding="utf-8").read().splitlines() if l.strip() and "by after_a_test" not in l] if os.path.exists(P.hand) else ["id,value,tries,note"]; have = {l.split(",")[0] for l in was}; new = [f"{k},{round(v, 2):g},{n},{'at least: stopped there, ' if k == 'SAND-stick' and v >= 5.9 else ''}by after_a_test" for k, (v, n) in o.items() if k not in have]
+    was = [l for l in open(P.hand, encoding="utf-8").read().splitlines() if l.strip() and "by after_a_test" not in l] if os.path.exists(P.hand) else ["id,value,tries,note"]; have = {l.split(",")[0] for l in was}; new = [f"{k},{round(v, 2):g},{n},{'at least: stopped there, ' if k.startswith('SAND-stick') and v >= 5.9 else ''}by after_a_test" for k, (v, n) in o.items() if k not in have]
     if new or len(was) > 1: open(P.hand, "w", encoding="utf-8").write("\n".join(was + new) + "\n")
     elif os.path.exists(P.hand): os.remove(P.hand)
 def drill_guesses(P, rows, day="9"):
@@ -753,7 +753,7 @@ def facts(P, day):
             cart_ = f"Cart with its load: {kg_:g} kg." if weighed else "NOT READY: the cart was not weighed. Weigh it with the same load."
             t = m.get("cart turned"); half = t is not None and t >= kg_ / 2; near = t is not None and close_call(t, kg_); shut = half and not near
             base = dict(solo=solo, strip=sand_strip(text, "first"), key="sand1", title="Sand morning 1, the cart", day=when("sand1"), n=f"{len(one)} pulls, {n} whole rounds" + (" of 6, ended early" if five_ else ""), lost=0, bad=[], rules=rules(a, b, c), early=early, damp=damp, words=words)
-            guesses_ = (("SAND-locked-2", "Locked wheels"), ("SAND-turned", "Turned wheels"), ("SAND-stick", "The wooden stick, one pull")) if "cart free" not in main else (("SAND-locked_by_free-2", "Locked against free"), ("SAND-turned", "Turned wheels")) if t is not None else (("SAND-locked_by_free-2", "Locked against free"),)
+            guesses_ = (("SAND-two-locked", "Locked wheels, first and last pull"), ("SAND-turned", "Turned wheels"), ("SAND-stick-beside", "The wooden stick, one pull")) if "cart free" not in main else (("SAND-locked_by_free-2", "Locked against free"), ("SAND-turned", "Turned wheels")) if t is not None else (("SAND-locked_by_free-2", "Locked against free"),)
             base["odd"] = strange(W, text, one, kinds, kg_); base["odd"] = [re.sub(r" It stays in\. Without this round .*", " It stays in.", re.sub(r", but the middle one of the others is [\d.]+ kg, [^.]*?([\d.]+ times as much|this one is 0)", ", far from the others", x)) for x in base["odd"]] if early else base["odd"]          # no middle one and no "the answers stay" before round 6
             base["odd"] += [jumped] if jumped else []
             L_ = [p["kg"] for p in one if p["piece"] == "cart locked"]

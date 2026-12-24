@@ -234,9 +234,10 @@ for id, q, m, u, b, l, h, c, pr, sn, good, rd, tr in (
     ("under-A", "Sand morning 1: is the middle turned pull with the push under 2.1 kg? 0 = no, 1 = yes", "one answer", "yes or no", 1, 1, 1, 58, "judgement", "| Turned, under 2.1 kg, our own guess | yes | 58 |", "neither", "under", 4),
     ("under-B", "The same, if the numbers of others fit: under 2.1 kg? 0 = no, 1 = yes", "one answer", "yes or no", 0, 0, 0, 75, "two numbers of others", "| Turned, under 2.1 kg, if the numbers of others fit | no | 75 |", "neither", "under", 4)):
     last("SAND-"+id, "SAND_DAY", "1", q, m, u, b, l, h, c, pr, LG, sn, good, err=.1 if u == "kg" and id != "push" else 0, tries=tr, read=f"sand|{rd}|")
+last("SAND-stick-beside", "SAND_DAY", "5", "Wooden stick 2 cm thick, upright, hammered 20 cm deep beside the trench, dry sand on top and damp below: highest pull in the first 5 cm? 6 = we stopped", "one pull, stopped at 6", "kg", 6, 2.5, 6, 65, "stake sum", LG, "| Wooden stick beside the trench, dry on top, damp below | 6, that is where we stop (2.5 to 6) kg | 65 |", "more", err=.1, tries=1)
 # Which lines a test of the weeks until 15 January can answer, and on which page of the thin folder. Everything else: not tested in these weeks. It belongs to the mark of the list: nobody can say afterwards "that one did not count"
 PAGE = {4: "EXPECT-(ordinary-(150|1000)|bed-(150|1000)|wrongway)-|BITE-(wrongway|ordinary-1000|bed-1000)$|FLAT-|DRILLPULL-", 5: "DOOR-", 6: "PRESSONLY-|AGAIN-(flat-50|lean-150)", 8: "GARDEN-(thick_stick|long_screw|middle_stick|long_screw_by_thick_stick|long_screw_by_middle_stick|thick_stick_by_middle_stick)-(dug_bed|settled_soil|firm_lawn)$|GARDEN-half_way-middle|HOLE2-",
-        9: "SCOOP-B-yes|DIGIN-SCOOP-30cm-2|DIGIN-3D-[AC]$", 11: "SAND-push$", 12: "SAND-(turned|turned-others|two-locked|two-locked_by_turned|last_by_first|stick|under-[AB])$", "red screw": "FIRSTHOUR-"}
+        9: "SCOOP-B-yes|DIGIN-SCOOP-30cm-2|DIGIN-3D-[AC]$", 11: "SAND-push$", 12: "SAND-(turned|turned-others|two-locked|two-locked_by_turned|last_by_first|stick-beside|under-[AB])$", "red screw": "FIRSTHOUR-"}
 def page(r):
     """page of the thin folder where this line is tested before 15 January, or "" = not tested in these weeks"""
     return next((str(k) for k, v in PAGE.items() if re.match(v, r["id"])), "") if r["id"] not in OLD_() else ""

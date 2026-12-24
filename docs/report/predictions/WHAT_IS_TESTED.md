@@ -1,8 +1,8 @@
 # Which guesses can be answered before 15 January?
 
-Made by collect.py. Mark of the whole list: **58ee02d8b0**. Nothing has been tested.
+Made by collect.py. Mark of the whole list: **6a2d7b603b**. Nothing has been tested.
 
-**70 of 307 guesses stand on a page of the thin folder or on the sheet of the small red screw.** In the garden only one ground counts, so there it is a third of them.
+**70 of 308 guesses stand on a page of the thin folder or on the sheet of the small red screw.** In the garden only one ground counts, so there it is a third of them.
 
 | Where | Question | Guess | Sure, % |
 |---|---|---|---|
@@ -63,12 +63,12 @@ Made by collect.py. Mark of the whole list: **58ee02d8b0**. Nothing has been tes
 | page 11 | The evening before the sand: which push of the helper does the table on the page give? | 0.7 (0.5 to 0.9) kg | 65 |
 | page 12 | Stuck 5 kg cart, wheels turned by a helper, helper's push added: highest pull? | 1.7 (0.7 to 4.2) kg | 60 |
 | page 12 | If the numbers of others fit: stuck 5 kg cart, wheels turned by a helper, helper's push added: highest pull? | 3.0 (2.3 to 4.5) kg | 40 |
-| page 12 | Wooden stick 2 cm thick, upright, 20 cm deep in loosened dry sand, cord at the ground: highest pull in the first 5 cm? | 2.4 (1.1 to 6.6) kg | 70 |
 | page 12 | Sand morning 1, stuck 5 kg cart, wheels locked, only the first and the last pull: how hard? | 4.3 (2.5 to 11.5) kg | 60 |
 | page 12 | Sand morning 1: how many times more do locked wheels need than turned ones, helper's push added? | 2.5 (1.5 to 5) times | 40 |
 | page 12 | Sand morning 1: the last locked pull divided by the first. Is it still the same sand? | 1 (0.65 to 1.5) times | 75 |
 | page 12 | Sand morning 1: is the middle turned pull with the push under 2.1 kg? 0 = no, 1 = yes | 1 (1 to 1) yes or no | 58 |
 | page 12 | The same, if the numbers of others fit: under 2.1 kg? 0 = no, 1 = yes | 0 (0 to 0) yes or no | 75 |
+| page 12 | Wooden stick 2 cm thick, upright, hammered 20 cm deep beside the trench, dry sand on top and damp below: highest pull in the first 5 cm? 6 = we stopped | 6 (2.5 to 6) kg | 65 |
 | red screw | Red screw and hand key, 0.6 kg of push, settled soil: how deep? | 2.4 (1.6 to 3.8) cm | 60 |
 | red screw | Red screw and hand key, 0.9 kg of push, settled soil: how deep? | 3.6 (2.4 to 5.6) cm | 60 |
 | red screw | Red screw and hand key, 1.5 kg of push, settled soil: how deep? | 5.2 (3.6 to 10) cm | 60 |
@@ -87,7 +87,7 @@ They stay in the list for a later test. Until then they are neither right nor wr
 | BITE_TEST | 3 | BITE-bed-300, AGAIN-flat-90-second, HOLE-pairs |
 | GARDEN_PULL_TEST | 67 | GARDEN-thick_stick-dry_sand, GARDEN-thick_stick-damp_sand, GARDEN-long_screw-dry_sand, GARDEN-long_screw-damp_sand, GARDEN-wide_screw-dry_sand, GARDEN-wide_screw-damp_sand, GARDEN-wide_screw-dug_bed, GARDEN-wide_screw-settled_soil, GARDEN-wide_screw-firm_lawn, GARDEN-middle_stick-dry_sand, GARDEN-middle_stick-damp_sand, GARDEN-thin_stick-dry_sand, GARDEN-thin_stick-damp_sand, GARDEN-thin_stick-dug_bed, GARDEN-thin_stick-settled_soil, GARDEN-thin_stick-firm_lawn, GARDEN-darts_drill-dry_sand, GARDEN-darts_drill-damp_sand, GARDEN-darts_drill-dug_bed, GARDEN-darts_drill-settled_soil, GARDEN-darts_drill-firm_lawn, GARDEN-plate-dry_sand, GARDEN-plate-damp_sand, GARDEN-plate-dug_bed, GARDEN-plate-settled_soil, GARDEN-plate-firm_lawn, GARDEN-flat_plough-dry_sand, GARDEN-flat_plough-damp_sand, GARDEN-flat_plough-dug_bed, GARDEN-flat_plough-settled_soil, GARDEN-flat_plough-firm_lawn, GARDEN-folded_plough-dry_sand, GARDEN-folded_plough-damp_sand, GARDEN-folded_plough-dug_bed, GARDEN-folded_plough-settled_soil, GARDEN-folded_plough-firm_lawn, GARDEN-tent_peg-dry_sand, GARDEN-tent_peg-damp_sand, GARDEN-tent_peg-dug_bed, GARDEN-tent_peg-settled_soil, GARDEN-tent_peg-firm_lawn, GARDEN-stick_in_screw_hole-dry_sand, GARDEN-stick_in_screw_hole-damp_sand, GARDEN-stick_in_screw_hole-dug_bed, GARDEN-stick_in_screw_hole-settled_soil, GARDEN-stick_in_screw_hole-firm_lawn, GARDEN-long_screw_by_wide_screw-dry_sand, GARDEN-long_screw_by_wide_screw-damp_sand, GARDEN-long_screw_by_wide_screw-dug_bed, GARDEN-long_screw_by_wide_screw-settled_soil, GARDEN-long_screw_by_wide_screw-firm_lawn, GARDEN-long_screw_by_thick_stick-dry_sand, GARDEN-long_screw_by_thick_stick-damp_sand, GARDEN-darts_drill_by_thin_stick-dry_sand, GARDEN-darts_drill_by_thin_stick-damp_sand, GARDEN-darts_drill_by_thin_stick-dug_bed, GARDEN-darts_drill_by_thin_stick-settled_soil, GARDEN-darts_drill_by_thin_stick-firm_lawn, GARDEN-thick_stick_by_thin_stick-dry_sand, GARDEN-thick_stick_by_thin_stick-damp_sand, GARDEN-thick_stick_by_thin_stick-dug_bed, GARDEN-thick_stick_by_thin_stick-settled_soil, GARDEN-thick_stick_by_thin_stick-firm_lawn, GARDEN-long_screw_by_middle_stick-dry_sand, GARDEN-long_screw_by_middle_stick-damp_sand, GARDEN-thick_stick_by_middle_stick-dry_sand, GARDEN-thick_stick_by_middle_stick-damp_sand |
 | TEST_SHEET small screw | 14 | SCREW-hand-900-short-depth, SCREW-hand-900-short-pull, SCREW-hand-900-long-depth, SCREW-hand-900-long-pull, SCREW-hand-1500-short-depth, SCREW-hand-1500-short-pull, SCREW-hand-1500-long-depth, SCREW-hand-1500-long-pull, SCREW-motor-1500-short-depth, SCREW-motor-1500-short-pull, SCREW-motor-1500-long-depth, SCREW-motor-1500-long-pull, SCREW-motor-bed-depth, SCREW-motor-bed-pull |
-| SAND_DAY | 12 | SAND-free, SAND-free-end, SAND-half-4cm, SAND-half-10cm, SAND-half_by_turned, SAND-free_by_turned, SAND-scoop-coins, SAND-scoop-no-coins, SAND-locked-2, SAND-locked-end-2, SAND-locked_by_free-2, SAND-scoop_by_locked-2 |
+| SAND_DAY | 13 | SAND-free, SAND-free-end, SAND-half-4cm, SAND-half-10cm, SAND-half_by_turned, SAND-free_by_turned, SAND-stick, SAND-scoop-coins, SAND-scoop-no-coins, SAND-locked-2, SAND-locked-end-2, SAND-locked_by_free-2, SAND-scoop_by_locked-2 |
 | WHEEL_TEST | 7 | WHEEL5-locked, WHEEL5-locked-end, WHEEL5-free-old, WHEEL5-locked_by_free, WHEEL-table-locked, WHEEL-table-turning, WHEEL-table-ratio |
 | WINCH_RESCUE | 2 | WINCH-free, WINCH-works |
 | TABLE_TEST scoops | 7 | TABLE-scoop, TABLE-plough, TABLE-plate, TABLE-block, TABLE-small, TABLE-flat, TABLE-thread |

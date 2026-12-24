@@ -9,9 +9,9 @@ The door and ten tries, of 100 gardens (../../next_version/hand_or_thing/drill_h
 Sand, locked first and last (mean of the two) divided by the middle turned pull with the push: 20 / 50 / 80 of 100 mornings: 1.03 / 2.89 / 8.30 | from 1.5 to 5 in 37 of 100
 Last locked pull divided by the first, if the sand does not change: 10 / 50 / 90 of 100: 0.65 / 1.00 / 1.55
 Turned with the push, under 2.1 / 2.1 to 2.9 / over 2.9 kg, of 100: our guess 58 / 11 / 31 | with the numbers of others 25 / 22 / 53
-Scoring, pages of these weeks, garden = settled soil: 56 lines, 44 questions. Our percentages promise 29 right, a blind guess gets 21
-  after 10 questions the program can say 'better than blind' in 37 of 100, if our percentages are honest
-  after 20 questions the program can say 'better than blind' in 60 of 100, if our percentages are honest
-  after 30 questions the program can say 'better than blind' in 72 of 100, if our percentages are honest
+Scoring, pages of these weeks, garden = settled soil: 56 lines, 44 questions. Our percentages promise 29 right, a blind guess gets 20
+  after 10 questions the program can say 'better than blind' in 40 of 100, if our percentages are honest
+  after 20 questions the program can say 'better than blind' in 62 of 100, if our percentages are honest
+  after 30 questions the program can say 'better than blind' in 73 of 100, if our percentages are honest
   after 44 questions the program can say 'better than blind' in 88 of 100, if our percentages are honest
-  so wide that a blind guess is right in over 80 of 100: EXPECT-ordinary-150-A, AGAIN-flat-50-A, SAND-stick, FLAT-ordinary-150-A, DRILLPULL-1000
+  so wide that a blind guess is right in over 80 of 100: EXPECT-ordinary-150-A, AGAIN-flat-50-A, FLAT-ordinary-150-A, DRILLPULL-1000

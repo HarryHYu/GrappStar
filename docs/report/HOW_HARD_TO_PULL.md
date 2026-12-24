@@ -24,7 +24,7 @@ Another weight? 3 kg: about 1 or 2 kg turning, 4.5 kg not turning. 10 kg: 3 or 6
 
 # And what does that mean for a machine that pulls?
 
-**Ours of today frees nothing in dry sand.** It weighs 6.6 kg and its dart holds about 0.6 kg on the scale, enough for 0.8 kg in all. It must move itself too. A 5 kg rover would also tip over its nose at 2.7 kg of pull, because the rope leaves so high up. Two wooden sticks with flat shoes under it stop that, by our sums: 4 kg would then be allowed ([LOW_ROPE.md](../rover/LOW_ROPE.md)). They do not make the dart hold more.
+**By our sums ours of today frees nothing in dry sand.** As drawn it weighs 6.6 kg, and its dart should hold about 0.6 kg on the scale, enough for 0.8 kg in all. It must move itself too. A 5 kg rover would also tip over its nose at 2.7 kg of pull, because the rope would leave so high up. Two wooden sticks with flat shoes under it stop that, by our sums: 4 kg would then be allowed ([LOW_ROPE.md](../rover/LOW_ROPE.md)). They do not make the dart hold more.
 
 ![Map: which pull is enough for which mass](where_is_it_a_yes/map_short.png)
 

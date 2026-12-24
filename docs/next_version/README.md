@@ -25,6 +25,7 @@ States: *idea* = text and sums. *Drawn* = the shape exists. *Printable* = a prin
 | How do I see on the evening what came out? | [EVENING_CHART](anchor_tests/EVENING_CHART.pdf), a page for a pencil | ready | fill in after each garden morning (envelope 2) |
 | Which holes are left in our proofs? | [PROOF_HOLES](proof_holes/PROOF_HOLES.md) | list | nothing |
 | How does the whole garden day run, minute by minute? | [GARDEN_DAY](test_days/GARDEN_DAY.md) | ready | read it the evening before, both (envelope 2) |
+| The garden has to wait. What can I test in a planter on the terrace? | [BUCKET_DAY](test_days/BUCKET_DAY.md), the sums: [bucket](test_days/bucket/README.md) | ready, nobody has done it | only if the garden has to wait. It does not replace a garden morning |
 | Do 18 pulls fit into one morning, and what goes wrong? | [SLOW_MOTION](anchor_tests/SLOW_MOTION.md) | played on paper, all guesses | nothing. The repairs are in the sheets |
 | What do I do with my hands in the first round? | [STRIP](anchor_tests/strip/STRIP.pdf), 12 pictures on one page | ready | take it into the garden with GARDEN_DAY |
 | Which drill end bites better? | [DRILL_ENDS_TEST](drill_bite/plate/DRILL_ENDS_TEST.md) | printable, 1.9 h | only after HALF or NO (envelope 2) |

@@ -36,7 +36,7 @@ def ground(L0, n):
 
 def times(L0, n):
     """the moments the music is written to"""
-    at = {C.first_of(q[0]): (q[4], q[1], q[0]) for q in L0}; B = C.Film(at["b_shot"][2]); P = C.Film(at["f_pull"][2]); s = lambda f, x: (at[f][0] + x - at[f][1]) / C.FPS; rel, stop = B.at(B.e["release"]) * C.FPS, B.at(B.e["home"]) * C.FPS + 3; end = at["end"][0] / C.FPS
+    at = {C.first_of(q[0]): (q[4], q[1], q[0]) for q in reversed(L0)}; B = C.Film(at["b_shot"][2]); P = C.Film(at["f_pull"][2]); s = lambda f, x: (at[f][0] + x - at[f][1]) / C.FPS; rel, stop = B.at(B.e["release"]) * C.FPS, B.at(B.e["home"]) * C.FPS + 3; end = at["end"][0] / C.FPS
     return dict(start=0.0, drawn=s("b_shot", max(rel, at["b_shot"][1])), stop=s("b_shot", stop), sky=at["c_flight"][0] / C.FPS, ground=at["d_righting"][0] / C.FPS, drills=at["e_drills"][0] / C.FPS, pull=at["f_pull"][0] / C.FPS, tight=s("f_pull", P.at(P.e["tension40"]) * C.FPS), home=at["g_home"][0] / C.FPS if "g_home" in at else end, end=end, sec=n / SR)
 
 

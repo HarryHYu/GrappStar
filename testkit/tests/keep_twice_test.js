@@ -8,7 +8,7 @@ const PAGES = [
   { file: "docs/next_version/anchor_tests/results/ENTER_PULLS.html", key: "garden_pulls_v1", n: 3, type: p => p.evaluate(() => { $("kg").value = "5"; $("f").requestSubmit(); }), count: t => (t.rows || []).length, seen: p => p.evaluate(() => S.rows.length) },
   { file: "docs/learn/judges/judges.html", key: "judge-practice-1", n: 3, type: p => p.evaluate(() => { const o = Object.keys(B.own)[0]; S.own[o] = (S.own[o] || "") + "x"; save(); }), count: t => Math.max(0, ...Object.values(t.own || {}).map(x => x.length)), seen: p => p.evaluate(() => Math.max(0, ...Object.values(S.own).map(x => x.length))) },
   { file: "docs/learn/practice/index.html", key: "grappstar.practice.1", n: 3, type: p => p.evaluate(() => { const q = QUESTIONS[0].id; rec(q).own += "x"; save(); }), count: t => Math.max(0, ...Object.values(t.q || {}).map(x => (x.own || "").length)), seen: p => p.evaluate(() => (S.q[QUESTIONS[0].id] || { own: "" }).own.length) },
-  ...["docs/build/wire_guide_launcher.html", "docs/student/4_LATER_motor_side/6_Wire_the_launcher.html", "kedge/pack_v37/wire_guide.html", "kedge/pack_v38/wire_guide.html"].map(f => Object.assign({ file: f }, wire)),
+  ...["docs/build/wire_guide_launcher.html", "docs/student/4_LATER_motor_side/7_Wire_the_launcher.html", "kedge/pack_v37/wire_guide.html", "kedge/pack_v38/wire_guide.html"].map(f => Object.assign({ file: f }, wire)),
   { file: "base/print_sets/BUILD_IN_3D.html", key: "b3d", n: 2, text: true },
 ];
 const slow = p => p.waitForTimeout(120);

@@ -1,5 +1,12 @@
 {
  "battery box, overlaps mm3 (all 0 wanted)": {},
+ "printed cell in the box: overlap with box, plate, bridge, ring mm3": [
+  -0.0,
+  0.0,
+  0.0,
+  0.0
+ ],
+ "printed cell from above, pushed 0.4 to the tail": 0.0,
  "least air mm: plate to the cell without its button": 0.72,
  "cell and washer from above, pushed 0.4 to the tail, box only": 0.0,
  "key seated: overlap mm3 / least air mm": {
@@ -124,6 +131,15 @@
    ],
    3.46,
    897
+  ],
+  "dummy_cell": [
+   [
+    18.6,
+    18.6,
+    36.9
+   ],
+   9.83,
+   249
   ]
  }
 }

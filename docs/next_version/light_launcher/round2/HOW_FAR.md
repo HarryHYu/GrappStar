@@ -51,6 +51,8 @@ Of 100 sands and throws, both drag sums count half. The scoop drags until it hol
 | 0.5, 3 kg | 54 (45) | 72 (57) | **81 (68)** | 81 (68) |
 | 0.5, 5 kg | 44 (27) | 51 (33) | **68 (47)** | 68 (48) |
 
+- **Counted once more on 24 December with a new sum for a steep line** (`steep.py`, `steep.txt`, first team's drag sum only). A dug-in scoop keeps its whole hold up to 12 degrees, 0.83 at 17, 0.66 at 22, 0.43 at 31, a quarter at 45. Our older numbers came from a lighter scoop: too strict for flat lines, too kind for steep ones. **No answer changes.** Most places move by 3 or less. The biggest changes: 5 kg at 0.5, 3.0 m, harsh: 45, not 35. 2 kg at 0.5, 2.1 m, harsh: 61, not 69. So 2.1 m looks a little worse than before, 3.0 m a little better. The table above keeps the old numbers.
+- **Nearer than 40 cm to the scoop the rover should never come:** there the line is steeper than 17 degrees.
 - **So in both counts the gain ends at 3.0 m.** In the plain column of our count 2.4 m looks as good, because we let the rover come nearer to the scoop.
 - **The two teams are not independent on the digging:** both use the same simulated sands and the same guessed short throws. Only the way of counting differs.
 
@@ -95,4 +97,4 @@ The same for all four throws, only the numbers change. **The present draft descr
 - Wheel share over 0.7: drop it, whatever the throw. It might still work for 3 kg, but without any reserve.
 - The scoop's nose breaks in the drop test from 2.5 m on loose sand: drop it, or go back to 2.1 m for rovers up to 3 kg.
 
-**Sums:** `how_far.py`, results `how_far.txt`. **Signed:** light launcher team, yes. System team: yes, with its three corrections, which are in, and with the new wording of point 1. An earlier version said that set-before is better; both teams took that back on 24 December.
+**Sums:** `how_far.py`, results `how_far.txt`; steep line `steep.py`, `steep.txt`. **Signed:** light launcher team, yes. System team: yes, with its three corrections, which are in, and with the new wording of point 1. An earlier version said that set-before is better; both teams took that back on 24 December.

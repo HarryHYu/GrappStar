@@ -3,7 +3,7 @@ from tree_e import *
 C = "crank"; U = "pull"
 LEFT = ("WR", "never let go of a tight crank. It spins back and hits.")
 S("wi_s", "Hold the crank. Turn slowly back until the line is loose", ["The line is tight and you hold the crank? <b>Do not let go.</b> It has no ratchet: nothing holds it but your hand. It spins back and hits.", "Turn it slowly backward until the line hangs loose. The second person says <b>LOOSE</b>. Only now somebody goes to the anchor.", "It got away already? <b>Hand off, let it spin.</b> Do not grab it.", "Glasses on, both. Nobody in front of the cart, nobody behind it, nobody steps over the line."],
-  "m_winch", [LEFT, ("WR", "says LOOSE. Only now somebody goes to the"), ("WR", "It got away? Hand off, let it spin."), ("WR", "Two people and an adult, glasses on.")], C, btn="Line is loose, glasses are on", pic="s_wcart")
+  "m_winch", [LEFT, ("WR", "says LOOSE. Only now somebody goes to the"), ("WR", "It got away? Hand off, let it spin."), ("WR", "Two people, one of them an adult. Glasses on.")], C, btn="Line is loose, glasses are on", pic="s_wcart")
 M("m_winch", "Hand winch on the cart: what happens?", [
     ("*The winch crank got away and spun back", "s_wcart", "wi_go"), ("*The crank or my knuckles hit the sand", "s_wsand", "wi_deep"), ("*How deep may the cart sit in the sand?", "s_wsand", "wi_25"), ("*The scale shows 5 kg", "s_wsand", "wi_5"),
     ("*I need a break and the line is tight", "s_wpen", "wi_pau"), ("*The pencil snapped or slipped out", "s_wpen", "wi_pen"), ("*The cart tips or a rear wheel lifts", "s_wcart", "wi_tip"), ("*The anchor stick leans or slides", "s_wcart", "wi_anc"),

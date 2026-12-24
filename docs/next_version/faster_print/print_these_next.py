@@ -60,7 +60,7 @@ WRONG = f"""<h1>If a print goes wrong</h1><p class=t style="border:1.5pt solid #
 <table><tr><th>What</th><th>After 20 minutes: pieces 7 mm high</th><th>After 1 hour: pieces 3 cm high</th><th>At the end: 10 cm high</th></tr>
 <tr><td><b>The rim lifts</b></td><td>An edge curls up. Stop, wash the plate with dish soap, dry it, start again.</td><td>The piece stands firm? Let it run. It wobbles? Skip it.</td><td>A foot that is a little bent is fine. The stick must be straight.</td></tr>
 <tr><td><b>A stick falls over</b></td><td>Stop, wash the plate, start again.</td><td>One piece is gone or lies beside its place. The middle stick is the likeliest. Skip it.</td><td>The others are good. Print the missing one alone.</td></tr>
-<tr><td><b>Spaghetti</b>, loose threads in the air</td><td>Stop, clean the plate, start again.</td><td>Pause. Take the threads out with tweezers, <b>the nozzle is very hot</b>. Skip the piece they come from. All pieces? Stop.</td><td>Pieces without threads are good.</td></tr>
+<tr><td><b>Spaghetti</b>, loose threads in the air</td><td>Stop, clean the plate, start again.</td><td>Pause, wait until the head stands still. Only then take the threads out with tweezers: <b>the nozzle is very hot</b>. Skip the piece they come from. All pieces? Stop.</td><td>Pieces without threads are good.</td></tr>
 <tr><td><b>A step sideways</b>, in all pieces at the same height</td><td>Stop, start again.</td><td>Stop, start again. Nothing is whole yet.</td><td>Do not pull a stick or screw with a step: it is weak there. Print it again.</td></tr>
 <tr><td><b>A point snaps</b> when the rim comes off</td><td></td><td></td><td>Hold the thick end, never the thread. Cut the rim off in small bits, do not twist. Only the tip gone? File it sharp and write it down. Broken in the thread? Print that one again.</td></tr></table>
 <p class=t><b>Skip</b> means: stop one piece, the others go on. Look for "Skip Objects" on the printer's screen or in the phone app. We could not check it on your printer. Not there? Pause and ask in the chat.</p>
@@ -68,9 +68,9 @@ WRONG = f"""<h1>If a print goes wrong</h1><p class=t style="border:1.5pt solid #
 <p class=t><b>File 01b, six pieces:</b> the same signs. The dart's drill and the thin stick fall most easily. Stopped early? The small plate is whole after 45 minutes, the flat plough after 2 hours, the other four in the last ten minutes. The first garden day does not need any of them.</p>
 <p class=t><b>The other files:</b> the same five signs. Up to 90 minutes: just print it again. Longer: print the failed piece alone. Fine hairs on the soft plastic are normal.</p>"""
 def pages(P):
-    """page 1 in the shape of a phone: tonight's print in five lines. Then one sheet with the prints for now, one with those that wait"""
+    """page 1 in the shape of a phone: tonight's print in five lines. Then one sheet with the prints for now, one page about failed prints, one sheet with those that wait"""
     c = cards(P); a, b = P[0], P[1]; h = '<!DOCTYPE html><meta charset=utf-8><title>Print these next</title><style>*{box-sizing:border-box;margin:0}body{font-family:"Liberation Sans",Arial;color:#000}'
-    phone = h + f'''@page{{size:100mm 190mm;margin:6mm}}h1{{font-size:23pt;line-height:1.25}}img{{width:66mm;display:block;margin:0 auto}}p{{font-size:13.2pt;line-height:1.22;margin-top:2.6mm}}.f{{font:bold 13pt "Liberation Mono",monospace}}.s{{font-size:10.5pt;border-top:1pt solid #000;padding-top:2mm}}</style>
+    phone = h + f'''@page{{size:100mm 190mm;margin:6mm}}h1{{font-size:23pt;line-height:1.25}}img{{width:54mm;display:block;margin:0 auto}}p{{font-size:12.6pt;line-height:1.2;margin-top:2.3mm}}.f{{font:bold 13pt "Liberation Mono",monospace}}.s{{font-size:10pt;border-top:1pt solid #000;padding-top:2mm}}</style>
 <h1>Print this one first</h1><img src="data:image/png;base64,{a["picture"]}">
 <p><b>Which:</b> <span class=f>{a["file"]}</span></p><p><b>How long:</b> about {a["minutes"] / 60:.1f} hours, {a["grams"]:.0f} g of PLA.</p><p><b>What for:</b> {WORD[a["parts"]]} pieces to put into the ground and pull out with a luggage scale. Enough for the first garden day.</p>
 <p><b>How:</b> on the computer, unzip, drag the file into Bambu Studio, choose <b>Open as project</b>, change nothing, slice, print.</p><p><b>Stop</b> and send a photo when time or grams are more than a quarter off. Something looks wrong later? <b>Page 3.</b></p>
@@ -80,7 +80,7 @@ def pages(P):
     wait = "<h1>These wait</h1><p class=t>They lie in the folder <b>wait</b>. The name of each folder inside it says what they wait for. Opened and printed like the others.</p>"
     assert P[0]["source_sha256"] == WRONG_FOR, "the garden plate has changed: slice it, look at every time in WRONG again, then set WRONG_FOR to its new sha256"
     T = "<style>table{border-collapse:collapse;width:100%;margin:1mm 0 2mm}td,th{border:.6pt solid #000;padding:.8mm 1.3mm;text-align:left;vertical-align:top;font-size:8.4pt}th{background:#eee}td:first-child{width:27mm}</style>"
-    return [phone, A4.replace("%s", "42.4mm").replace("font-size:8.4pt;line-height:1.25", "font-size:8pt;line-height:1.2") + now + f"<div class=g>{c[False]}</div>", A4.replace("%s", "49mm") + T + WRONG + '<div style="height:3mm"></div>' + wait + f"<div class=g>{c[True]}</div>"]
+    return [phone, A4.replace("%s", "42.4mm").replace("font-size:8.4pt;line-height:1.25", "font-size:8pt;line-height:1.2") + now + f"<div class=g>{c[False]}</div>", A4.replace("%s", "49mm")  + T + WRONG, A4.replace("%s", "49mm") + wait + f"<div class=g>{c[True]}</div>"]
 
 def make():
     if os.path.isdir(OUT):                       # throw away only what this program made: files named in its own list
@@ -106,7 +106,8 @@ def paper(P):
     with tempfile.TemporaryDirectory() as d:
         for i, t in enumerate(pages(P)):
             open(f"{d}/{i}.html", "w", encoding="utf-8").write(t); subprocess.run(["google-chrome", "--headless", "--no-sandbox", "--disable-gpu", "--no-pdf-header-footer", f"--print-to-pdf={d}/{i}.pdf", f"{d}/{i}.html"], check=True, capture_output=True)
-        subprocess.run(["pdfunite", *[f"{d}/{i}.pdf" for i in range(3)], f"{OUT}/{PAGE}"], check=True)
+        for i in range(4): assert "Pages:           1\n" in subprocess.run(["pdfinfo", f"{d}/{i}.pdf"], capture_output=True, text=True).stdout, f"page {i + 1} runs over"
+        subprocess.run(["pdfunite", *[f"{d}/{i}.pdf" for i in range(4)], f"{OUT}/{PAGE}"], check=True)
     os.makedirs(OUT + "/sheets", exist_ok=True); [shutil.copyfile(os.path.join(ROOT, f), f"{OUT}/sheets/{n}") for n, f in SHEETS]
     shutil.copyfile(f"{OUT}/{PAGE}", H + "/PRINT_THESE_NEXT.pdf")
     with zipfile.ZipFile(ZIP, "w", zipfile.ZIP_DEFLATED) as z:

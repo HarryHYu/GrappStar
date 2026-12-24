@@ -359,7 +359,7 @@ def test_the_page_for_a_parent_says_what_the_papers_say():
         assert w in t, w
     assert "Up to 8.5 J: over 100 times" in risk and "20 m long and 10 m wide" in zone
     ready = json.load(open(R("base/print_sets/ready/ready.json"), encoding="utf-8"))
-    h = sum(q["time_h"] for f, q in ready.items() if f.startswith("1_launcher_by_hand") or f.startswith("2_launcher_soft"))
+    h = sum(q["time_h"] for f, q in ready.items() if f.startswith(("1_launcher_by_hand", "2_launcher_soft")) and q.get("folder", ".") == ".")          # the long plates hold the same parts once more
     assert f"{h:.0f} hours of printing" in t, h
 
 

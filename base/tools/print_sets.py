@@ -384,7 +384,7 @@ def make(only=None):
 
 
 # ------------------------------------------------------------------------------------------------ one sheet per set, without the plate codes of the stages
-PLAIN = [("The files: 4h and 3d; the black parts of the motor side are 2e and 5e, for later.", "The file: 5_launcher_strong_parts_PPACF_with_brim. (The black parts of the motor side are on it too: keep those for later.)"),
+PLAIN = [("The files: 4h and 3d; the black parts of the motor side are 2e and 5e, for later.", "The files: 5_launcher_strong_parts_PPACF_a_sled_and_small_parts and 5_launcher_strong_parts_PPACF_b_tall_parts. The third black file, c_motor_side, is for the motor: **not needed before the first spring**."),
          ("The numbers are used in the steps; the letters below only show where each part lies on its plate.", "The numbers are used in the steps."),
          ("| 1 (right) | PPA-CF (4h) |", "| 1 (right) | the strong black parts |"), ("| 2 | PPA-CF (4h) |", "| 2 | the strong black parts |"),
          ("| 3, if you have a third one | PPA-CF (4h) |", "| 3, if you have a third one | the strong black parts |"),

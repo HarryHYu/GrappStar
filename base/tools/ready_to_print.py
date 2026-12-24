@@ -681,7 +681,7 @@ def order(D):
 
 
 def sheet():
-    """One page for the student: four steps and what the program must say for every file. Numbers from ready.json, the last check."""
+    """Two sides for the student: four steps and what the program must say for every file. Numbers from ready.json, the last check."""
     from tools import stage_kit as K
     import shutil
     D = json.load(open(os.path.join(REPO, READY, "ready.json")))
@@ -694,7 +694,7 @@ def sheet():
         w = [x for x in r.get("warnings", []) if not any(k in x for k, _ in SEEN)]
         rows.append([nr[n], n.replace(".3mf", "") + (" **(wait)**" if w else ""), r["plastic"], h(r["time_h"]), f"{r['grams']:.0f} g"])
         wait += [n] if w else []
-    b = [("p", "Use the files in the folder **ready**: every setting is inside. You choose the roll and press print.")]
+    b = [("p", "Files in the folder **ready**: every setting is inside. You choose the roll and press print.")]
     if wait:
         b.append(("box", "Do not print the files marked **(wait)** yet: a small piece of one part starts in the air. Wait for the new file."))
     b.append(("box", f"**{RULE}**"))
@@ -705,8 +705,9 @@ def sheet():
                  "**Print.** Press **Print plate**, choose the printer, click the filament and pick the slot or spool with the right plastic. It must feed the **main nozzle**. Send."]),
           ("t", rows, [16, 98, 19, 20, 19], 8.5),
           ("p", "**Print in the order of the first column.** Before all: **0_try_the_keys_first** (50 min). **BOOK_1_launcher_by_hand** shows what to do after every plate."),
+          ("pb",),
           ("p", "**A yellow note that is fine:** \"launch_carriage has floating cantilever\". Any other note about a part that floats: do not print, send a photo of the screen."),
-          ("b", ["**Soft TPU:** not through the AMS, it is too soft: spool outside, main nozzle. The roll must be dry. (The AMS is the box that feeds the rolls.)",
+          ("b", ["**Soft TPU:** not through the AMS, it is too soft: spool outside, main nozzle. The roll must be dry. (AMS: the box that feeds the rolls.)",
                  "**Black PPA-CF:** only with a **hardened** nozzle, it grinds soft ones away. Not through the AMS, it breaks in the tube: spool outside, main nozzle. Dry the roll first, keep door and lid closed. "
                  "**Dry: 12 h on the heatbed at 110 to 120 °C**, not the kitchen oven. Thin coat of **glue stick** on the plate. First print the small piece of the page docs/next_version/faster_print/BLACK_PLASTIC.pdf. "
                  "The program shows a note that this plastic is brittle: that is normal.",

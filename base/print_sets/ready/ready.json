@@ -454,7 +454,8 @@
   "prusaslicer": {
    "time_h": 10.18,
    "grams": 564.1
-  }
+  },
+  "folder": "."
  },
  "1_launcher_by_hand_PLA_3_of_7.3mf": {
   "file": "1_launcher_by_hand_PLA_3_of_7.3mf",
@@ -522,7 +523,8 @@
   "prusaslicer": {
    "time_h": 5.65,
    "grams": 248.0
-  }
+  },
+  "folder": "."
  },
  "1_launcher_by_hand_PLA_4_of_7.3mf": {
   "file": "1_launcher_by_hand_PLA_4_of_7.3mf",
@@ -582,7 +584,8 @@
   "prusaslicer": {
    "time_h": 5.6,
    "grams": 248.2
-  }
+  },
+  "folder": "."
  },
  "1_launcher_by_hand_PLA_5_of_7_with_brim.3mf": {
   "file": "1_launcher_by_hand_PLA_5_of_7_with_brim.3mf",
@@ -1387,7 +1390,8 @@
   "prusaslicer": {
    "time_h": 4.12,
    "grams": 51.0
-  }
+  },
+  "folder": "."
  },
  "3_dart_soft_parts_TPU.3mf": {
   "file": "3_dart_soft_parts_TPU.3mf",
@@ -1444,7 +1448,8 @@
    148.2
   ],
   "bad": [],
-  "prusaslicer": {}
+  "prusaslicer": {},
+  "folder": "."
  },
  "3_launcher_motor_side_PLA_1_of_4_with_brim.3mf": {
   "file": "3_launcher_motor_side_PLA_1_of_4_with_brim.3mf",
@@ -2044,7 +2049,8 @@
   "prusaslicer": {
    "time_h": 5.6,
    "grams": 212.4
-  }
+  },
+  "folder": "."
  },
  "5_launcher_strong_parts_PPACF_a_sled_and_small_parts.3mf": {
   "file": "5_launcher_strong_parts_PPACF_a_sled_and_small_parts.3mf",
@@ -2066,7 +2072,7 @@
   ],
   "log": [],
   "moved_in_program_mm": 0.0,
-  "time_h": 6.24,
+  "time_h": 6.23,
   "grams": 119.31,
   "filament": "PPA-CF",
   "printer": "Bambu Lab X2D",
@@ -2272,7 +2278,7 @@
   "warnings": [],
   "log": [],
   "moved_in_program_mm": 0.0,
-  "time_h": 5.69,
+  "time_h": 5.68,
   "grams": 119.74,
   "filament": "PPA-CF",
   "printer": "Bambu Lab X2D",
@@ -2587,6 +2593,7 @@
   "prusaslicer": {
    "time_h": 4.68,
    "grams": 127.1
-  }
+  },
+  "folder": "."
  }
 }

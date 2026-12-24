@@ -38,7 +38,7 @@ details{border-top:1px solid var(--line)}summary{padding:13px 0;min-height:48px;
 <details id="did"><summary><span>What have I done?<small id="ndid"></small></span></summary><div id="dones"></div></details></div>
 <section id="help" hidden><h2 id="hh">Something broke?</h2><div id="walk"></div></section></main>
 <footer class="dim"><h2>About this page</h2><p id="foot"></p><p id="keep"></p><button class="tick" id="clear">Take all ticks away</button></footer>
-<p class="warn" id="nojs">No list here? Open the sheet TODAY: folder 1_NOW_the_first_three_days, file 02_TODAY.</p>
+<p class="warn" id="nojs">No list here? Open the thin folder, page 1.</p>
 <script type="application/json" id="data">/*DATA*/</script>
 <script>
 "use strict";(function(){
@@ -174,7 +174,9 @@ function ready(p){var e=new Date(+new Date()+p.min*6e4),late=isLate(p);return"St
 function launcher(p){return/bearing_pieces|soft_bumpers/.test(p.id)}
 function why(p){return after_(p.id)?"After the hand-in of Diamond. Nothing before it needs this":p.id=="spares_01a"?"After the first 01a and print 02":p.id=="four_drill_ends"&&(S.door=="half"||S.door=="no")?"From Tuesday 29 December. The garden pieces and their spares come first":/bearing_pieces/.test(p.id)&&!S.door?"After the drill test":launcher(p)&&!p.wait?"Not after your answer. The launcher waits until the anchor works":p.wait}
 function now(p){if(done("p:"+p.id)||after_(p.id))return false;if(p.id=="spares_01a")return done("p:"+T01())&&done("p:small_screw_and_key")&&!done("t:garden2");if(p.id=="four_drill_ends")return iso(new Date())>="2026-12-29"&&(S.door=="half"||S.door=="no");if(p.id=="bearing_pieces")return S.door=="yes"||S.door=="half";if(launcher(p)&&S.door=="no")return false;return!p.wait}
-function how(p){var o=el("div");o.append(el("p","",p.say),el("p","","<b>"+hm(p.min)+"</b>, "+p.g+" g, "+p.pl),el("p","",ready(p)));if(!p.newer)o.append(el("p","",D.printhow.replace("{f}",p.file)));var s=el("div","sheets");if(!p.newer)s.append(link("Print_these_next.zip",D.zip));if(p.newer)o.append(el("p","warn","Take this file, not the one in the print folder: a printed dummy battery or another piece is new in it."));s.append(link("The file: "+p.file,p.path));o.append(s,btn("done","Printed",function(){put("p:"+p.id,1)}));return o}
+/* two zips: the first week, and all the rest */
+function zip(p){return D.zips[p.first?0:1]}
+function how(p){var o=el("div");o.append(el("p","",p.say),el("p","","<b>"+hm(p.min)+"</b>, "+p.g+" g, "+p.pl),el("p","",ready(p)));if(!p.newer)o.append(el("p","",D.printhow.replace("{f}",p.file).replace("{z}",zip(p).split("/").pop()).replace("{d}",!p.first&&p.dir?" (in the folder "+p.dir.split("/").join(", then ")+")":"")));var s=el("div","sheets");if(!p.newer)s.append(link(zip(p).split("/").pop(),zip(p)));if(p.newer)o.append(el("p","warn","Take this file, not the one in the print folder: a printed dummy battery or another piece is new in it."));s.append(link("The file: "+p.file,p.path));o.append(s,btn("done","Printed",function(){put("p:"+p.id,1)}));return o}
 function gone(p){return/_scoop_sharp$/.test(p.id)&&noscoop()}
 /* the prints of the sand days, each in its time */
 function sandprints(){return D.cart.filter(function(x){x.p=D.prints.filter(function(p){return p.id==x.id})[0];return!done("p:"+x.id)&&iso(new Date())>=x.start[which()]&&!done("t:"+x.job)&&(!x.need||ans(x.need))&&!gone(x.p)})}

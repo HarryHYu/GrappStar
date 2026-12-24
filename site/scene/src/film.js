@@ -345,7 +345,7 @@ export class Film {
     if (s >= 3.80 && s < 4.90) for (let m = 1; m < 5; m++) f.labels.push({ id: 'm' + m, text: m + ' m', along: [V(.105 + m, .02, -.75), V(.105 + m, .02, -6.8)] });
     add('pipe', 'half pipe', this.baseW(190, 140, 190, 'launch_carriage'), 1.55, 2.0);
     add('rope', 'rope', this.dartW(175, 0, 0), 1.62, 2.0);
-    add('gear', 'big gear with a gap', this.baseW(84, 131, -15), 2.42, 3.02);
+    add('gear', 'big gear', this.baseW(84, 131, -15), 2.42, 3.02);
     add('gap', 'the gap: no teeth', this.baseW(107, 129.5, -15), 3.15, 3.46);
     add('spr', 'springs', this.baseW(110, s < 2.34 ? 78 : 187, 160), 2.02, 3.0);
     add('sled', 'sled', this.baseW(150, 131, 170, 'launch_carriage'), 2.05, 3.0);

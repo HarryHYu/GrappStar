@@ -15,7 +15,7 @@ LEFT is your left when the dart's NOSE POINTS AT YOU. "Seen from the LEFT" means
 ## Order of work
 
 1. The test build in PLA (`3_dart_test_build_PLA`, everything hard on one plate, printed already, and `3_dart_soft_parts_TPU`): put the whole dart together once without electronics and
-   write down the five measurements (`kedge/pack_v37/KEDGE_v37_after_the_print.pdf`). This plastic body gets only its two small motors and **never a battery cell**. Steps 3 to 9 are for the next body.
+   take the three photos of the dart evening (the sheet `docs/build/dart_one_evening/DART_ONE_EVENING.pdf`), one word with each: tight, good or loose. No measuring: only if a photo is not enough you are asked for one of the five sizes at a time. This plastic body gets only its two small motors and **never a battery cell**. Steps 3 to 9 are for the next body.
 2. Parts do not fit? Only then print the two fit test files (`1_dart_fit_test_PLA`, `1_dart_fit_test_soft_pieces_TPU`) and find your notch numbers (the fit test sheet, short form in run sheet section 0). The motor
    gauge first: it says whether the two right-angle motors fit.
 3. Flash the bare XIAO (section 8.2 of this guide), set the MP1584 to 5.04 V, prepare the motors (electronics guide, steps D1 to D5).

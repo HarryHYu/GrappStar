@@ -1,6 +1,6 @@
 # Before the first black print (PPA-CF)
 
-**Print one small piece first: `black/FIRST_BLACK_PIECE_PPACF_with_brim.3mf`, 44 minutes, 10 g. Do not print the strong black dart parts yet: your three photos of the dart evening must be answered and round 11 of the dart must be out.** Hours are calculated by Bambu Studio 02.09.02.65. Nothing black has been printed.
+**Print one small piece first: `black/FIRST_BLACK_PIECE_PPACF_with_brim.3mf`, 44 minutes, 10 g. Do not print the strong black dart parts yet: your three photos of the dart evening must be answered and round 11 of the dart must be out. Then they come in three goes, the body last, each go only when the one before fits.** Hours are calculated by Bambu Studio 02.09.02.65. Nothing black has been printed.
 
 ## 1. What our files say, and what the maker says
 
@@ -16,7 +16,7 @@
 | Supports | none | | right, these parts need none |
 | **Drying (our sheets until 23 Dec)** | **70 or 80 °C, 8 hours** | **a drying oven (not the kitchen oven) 100 to 140 °C, 8 to 12 h, or the printer's heatbed 110 to 120 °C, 10 to 12 h** [4] | **wrong, too cold** |
 
-**The dart's black files hold no settings at all**, only shapes. The same goes for the launcher's black fit test (1b). Opened as they are, they print with whatever was set last. Round 11 should come as a ready file: tree supports from the build plate only, "Don't support bridges" on, 8 mm brim on frame and leg. That rule is fine: the longest bridge in the round 10 parts is 13 mm, the maker gives about 40 mm.
+**The dart's older black files (round 10) hold no settings at all**, only shapes. Round 11 has three ready files with all settings inside: print only those. The same goes for the launcher's black fit test (1b). Opened as they are, they print with whatever was set last. Set in the ready files: tree supports from the build plate only, "Don't support bridges" on, 8 mm brim on frame and leg. That rule is fine: the longest bridge in the round 10 parts is 13 mm, the maker gives about 40 mm.
 
 **On one page to tick:** [BLACK_CARD.pdf](black/BLACK_CARD.pdf), top half: dry and keep the roll. Bottom half: the pulls before the first shot of the black dart.
 

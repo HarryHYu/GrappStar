@@ -102,17 +102,17 @@ How weak badly sticking layers make the black dart: `checks/layers.txt`. Which p
 
 **Green does not mean it fits.** Steps 1 to 7 look at the drawing. They were green for the fat printer too, whose tray would jam. Only step 8 knows the printer.
 
-**Black is not grey.** The numbers come from PLA. Black nylon comes out a little different. So the first black print is the small one (the leg's piece and the leg's end), tried by hand, before the big plate.
+**Black is not grey.** The numbers come from PLA. Black nylon comes out a little different. So the first black print is the small one (the leg's piece and the leg's end), tried by hand. **Three ready files, in this order: leg with small pieces, small parts, body last** (`GOES` in `kedge/round37.py`, cut out by `ready.py`).
 
 ## 5. Bring it home
 
 1. Ask the owner of the dart's files (dart session) to take the numbers into the `FIT` table of `kedge_v37.py`. Not `KOV_FIT` for ever: the next one who runs the chain would lose them.
-2. Copy only `pack_v39` back. **The new files have the same names as the old ones.** Take the old folder `WAIT_for_the_five_sizes` away and give the new one a name with the date, for example `PRINT_black_with_your_sizes_2027_01_20`. One wrong file costs 6.5 hours of printing.
+2. Copy only `pack_v39` back. **The new files have the same names as the old ones.** Take the old folder `WAIT_for_the_five_sizes` away and give the new one a name with the date, for example `PRINT_black_with_your_sizes_2027_01_20`. One wrong body costs 3 h 34 of printing and 50 g.
 3. Write the five numbers, the gaps and the date into a text file beside them.
 4. Tell the owners of `docs/student` which file is new.
 
 ## 6. What to answer the student
 
-> "Thank you, your numbers are good. Your printer makes the plastic about __ mm too wide. That is normal. I made the covers __ mm and the tray __ mm narrower. Now print only the small black piece first (45 minutes, dry roll). Does the small six-sided piece go into the leg by thumb? Yes: then the big black plate. No: tell me, do not file the black plastic yet."
+> "Thank you, your numbers are good. Your printer makes the plastic about __ mm too wide. That is normal. I made the covers __ mm and the tray __ mm narrower. Now print only the first black file, the leg with the small pieces (51 minutes, dry roll). Does a small six-sided piece go into the leg by thumb, and do the two round shafts turn in the plastic dart? Yes: then the second file. Everything in it fits too? Then the body. No: tell me, do not file the black plastic yet."
 
 Not before the hand-ins, and only when the other two gates are open (drill in the soil, `BLACK_DART_EVENINGS`).

@@ -10,8 +10,11 @@ H = os.path.dirname(os.path.abspath(__file__))
 THIN, OUT = os.path.join(H, "..", "thin", "THIN_FOLDER.pdf"), os.path.join(H, "boxes.json")
 # the words of the page in reading order, "_" is a blank line to write on: that is how the names are tied to the words
 LINE = "Date _ 2 litres showed _ kg / lb (circle it) Cart and load _ kg Dry down to _ cm Wheels _ cm high, _ cm wide"
-MACHINE = "TURNED, middle one _ + helper's push _ = _ kg."
-NAMES = ["date", "litres", "load", "dry", "high", "wide"] + [f"{k}.{r}" for k in ("locked", "free", "turned") for r in range(1, 7)] + ["middle", "push", "sum"]
+MACHINE = "T, middle one _ + helper's push _ = _ kg."
+TABLE = r"Highest kg, in this order round 1 round 2 round 3 round 4 round 5 round 6 first pull ((?:[LFT] ){6})second pull ((?:[LFT] ){6})third pull ((?:[LFT] ){6})L divided by F"
+KIND = dict(L="locked", F="free", T="turned")                                       # the letter printed in front of each line of the table
+TOP, BOTTOM = ["date", "litres", "load", "dry", "high", "wide"], ["middle", "push", "sum"]
+NAMES = TOP + [f"{k}.{r}" for k in KIND.values() for r in range(1, 7)] + BOTTOM
 
 
 class Moved(Exception):
@@ -45,8 +48,13 @@ def boxes(pdf=THIN):
     for want in (LINE, MACHINE):
         if " ".join(want.replace("_", " ").split()) not in words:
             raise Moved(f"page {n + 1} does not say in this order any more: {want}")
-    if not re.search(r"LOCKED .*FREE .*TURNED .*LOCKED divided by FREE", words[words.index("Highest kg. Order"):]):
-        raise Moved(f"the rows of the table on page {n + 1} are not LOCKED, FREE, TURNED any more")
+    t = re.search(TABLE, words)
+    if not t:
+        raise Moved(f"the table on page {n + 1} is not first, second, third pull with L, F or T in six rounds any more")
+    pulls = [g.split() for g in t.groups()]                                        # the order of pulling is another one in each round: read it from the page
+    if any(sorted(c) != ["F", "L", "T"] for c in zip(*pulls)):
+        raise Moved(f"a round in the table on page {n + 1} does not have L, F and T once each: {pulls}")
+    names = TOP + [f"{KIND[c]}.{i}" for row in pulls for i, c in enumerate(row, 1)] + BOTTOM
     rows = []                                                                      # reading order: lines of the page from top to bottom, each from left to right
     for b in sorted(found, key=lambda b: b[1]):
         if rows and b[1] - rows[-1][0][1] < 5:
@@ -56,7 +64,8 @@ def boxes(pdf=THIN):
     flat = [b for r in rows for b in sorted(r)]
     if len(flat) != len(NAMES) or [len(r) for r in rows][-4:] != [6, 6, 6, 3]:
         raise Moved(f"page {n + 1} has {len(flat)} blank lines, {len(NAMES)} have a name: {[len(r) for r in rows]}")
-    return {"p12." + k: [n + 1] + b for k, b in zip(NAMES, flat)}
+    B = dict(zip(names, flat))
+    return {"p12." + k: [n + 1] + B[k] for k in NAMES}
 
 
 if __name__ == "__main__":

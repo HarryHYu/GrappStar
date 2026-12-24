@@ -87,6 +87,14 @@ It hits a wall, misses the tin, or its nose touches the wall by the stick: again
 
 **Why 50 g** (CALCULATED, [hold10.txt](../scoop_drop/hold10.txt)): the guide eats some, about 25 to 38 g arrive. One sum gives a bitten scoop 84 to 96 g after 10 cm in salt, 98 to 112 g in sand. One that only slides holds 4 to 12 g with its little heap. **200 g would pull out every good one too.**
 
+**Row B is the test at home of "laid by hand it digs in"** (added on 24 December, before any drop; the printed sheet stays as it is).
+
+- The sum for the big one says [10 to 100 of 100, we plan with 85](../scoop_tips/THROWN.md#laid-by-hand-how-sure-is-that). For the small one in salt the same sum says: **row B 8 of 10 (5 to 10), row C 10 of 10 (8 to 10)** ([how_sure_small.txt](../scoop_tips/how_sure_small.txt)).
+- **Ten tries are enough to tell 86 from 50:** a scoop that bites 50 of 100 times gets 8 of 10 only in 5 of 100 tests, one that bites 86 of 100 times in 84 (CALCULATED). It can not tell 86 from 70: that one still passes in 38.
+- **The tin is big enough:** the sand it pushes reaches 1.9 times its depth in front and 1.2 times to each side. For a nose 18 to 29 mm deep that is 3.5 to 5.5 cm in front and 2 to 3.5 cm beside it. Smaller than 30 x 14 x 5 cm: the walls help it ([TABLE_TEST](../table_test/TABLE_TEST.md)).
+- **Salt or dry sand, not rice:** a grain of rice is far too big for this piece. Not a milk carton or a tin instead of the print: a carton gets soft and its edge is another one, a cut tin cuts hands.
+- **It can not show** what decides most for the big one: a hard surface against the front edge. Loose salt has none.
+
 **What a small one tells about a big one**
 
 - It is 3.25 times smaller than the 140 g scoop. In loose grains a true copy would weigh 4.1 g. Printed it weighs 5.3 g, so **for loose sand it needs no coins.**

@@ -71,3 +71,9 @@ Repaired on the way: "stop at 5 cm without cable plans" stood behind a tap; the 
 
 "Something broke" now also has: The drill did not go in, It broke when I took the supports off, The camera is not seen. The box "First: print 01a" is hidden while it is open. Every print card says where the file is and that it is opened on the computer.
 
+### Six days with only this page (24 December, evening)
+
+One fresh reader (a language program, no person) had nothing but the phone page and lived from Thursday 24 to Tuesday 29 December, then the same days with one accident a day. **Ten changes, no more words on the page than before:** 1 "request sent" and "plans are here" are two ticks (one tick had opened the garden without plans), the letter to the police stands alone with its reason. 2 The evening before names its sheet, with a link. 3 "Page is old": no answer, go on. 4 Prints can be told under "I did a job or a print". 5 Done can be taken back. 6 A result says "What now?" instead of a door. 7 What a yes is stands before the drill test. 8 The four drill points begin with the push of the own answer. 9, 10 "The scale is broken" and "The adult has to go" have a page.
+
+Not repaired: "page 4" and "sheet 10" need paper, the reader had none; "Rain" is far down; the page forgets the questions of the drill test when it is closed half way; the salt drops ask for a print the day before. These changes have not been walked again.
+

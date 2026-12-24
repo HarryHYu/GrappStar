@@ -277,3 +277,10 @@ d0b2fc5e9ed4 EYE-dark
 4bff113f7706 DIGIN-3D-A
 8ed913f46fa5 DIGIN-3D-E
 80516a453b98 SAND-turned-others
+ad77bbf06d97 SLIP-free
+c039e3029eea SLIP-held
+ff30f462ebcb SLIP-turns
+67f17ce2d241 SLIP-ruler
+92a5bcab6949 EYECART-carpet
+14e6de511849 EYECART-lawn
+3f0d4d6873c9 EYECART-sand

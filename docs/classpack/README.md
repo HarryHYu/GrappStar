@@ -14,6 +14,8 @@ A first draft of a lesson for schools: small plastic anchors that pupils push in
 2. Print `TRIAL_WITH_FRIENDS.pdf` and hold the trial. 45 minutes, one garden, three to five people.
 3. Sit down together: yes, no, or something better?
 
+**One box at the front of a class, 25 minutes?** See [one_box](one_box/README.md).
+
 **A whole class of 28, indoors, 50 minutes?** Then not these pages but the ones in [classroom](classroom/README.md): one question, 16 pieces, boxes of damp sand, a risk sheet.
 
 ## What is what

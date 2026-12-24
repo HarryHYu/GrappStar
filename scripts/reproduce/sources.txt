@@ -1,85 +1,124 @@
-# Source of each number of the reports that no program of scripts/run_all_checks.sh makes again. Written by hand.
-# words to look for in "section # sentence" (a regular expression) => kind and source. The first line that fits counts. No line fits: the marks S and R of the report count.
-paper: .*(?:4[9] N|38 N) => see the long report, sections 7.4 and 7.5
-paper: (?:What others|The question) => MEASURED by others, cited in the same sentence of the paper; the points of the figure: docs/report/paper/anchors_table.csv
-paper: (?:Our sums|top # .*(?:0\.8|gives)) => MADE by docs/next_version/anchor_tests/predict.py, docs/next_version/wheel_test/predict.py or docs/report/paper/experiment/predict.py, they run here; rounded by hand
-paper: .*(?:chance|of cases|invented|scatter|see a|decided in|difference of|ratio is|false alarms) => MADE by docs/report/paper/experiment/power.py, garden_pulls/two_steps.py or cart_paper/cart.py, they run here
-paper: .*(?:0\.\d+\\|cm\}|toprule|\d \d\d\d\d\b.*doi) => A SIZE OF A PICTURE OR TABLE
-paper: => PLAN of the test, fixed before it
-____ => GUESS written down before the test (S54)
-friction 0\.30 => GUESS or data sheet, an input of the sums (S12)
-dig-ins took under 2\.6|works in made-up clips => MADE by jetson_smart/tools/real_slip.py out of 45 km of recordings by others, not in the project (S55)
-with 28 degrees of friction|rising by 6 degrees|falls by only 6 %|once, with a jerk => MADE by kedge/soil/dart_hold.py (runs here) with other values put in by hand, or by the landing simulation (S30, S56)
-126 pulls => COUNTED while reading: S57 (docs/report/is_it_normal/pulls_of_others.csv)
-We count 15|lies between 40 and 74|only 17 of its 32|A printed ring of ribs => MADE by docs/next_version/which_way and wheels_first, they run here, some only with the word more; taken out of their tables by hand (S51, S58, S59)
-a smooth wheel lost 84 % => MEASURED by others: S59
-Garden pulls\. => PLAN of a test (S60)
-Read this first|Main question|Rules\.|Fix the number|\(5 to 8 sentences\) => A RULE OR A NAME, no result
-148 of 150 => MADE by jetson_smart/smart_rover/sim/slip_clips.py, needs free ground photos that are not in the project (S48)
-real pictures the warning|true speed it was 7 of 18 => MADE by jetson_smart/tools/real_slip.py out of 45 km of recordings by others, not in the project (S55)
-R1\]|75 at|Resettable|plough on a line|17 degree slope|Mass of launcher and winch|Hold in dry sand|How that number was made|In dry beach sand|The plough was measured => MEASURED by others: R1 (docs/report/paper/anchors_table.csv)
-tent stake => MEASURED by others: docs/report/paper/anchors_table.csv
-0\.84 (?:to|and) 0\.97 => MEASURED by others: R26
-How hard in dry sand => MEASURED by others: R1 (the 75 N); 3 to 14 N is a widened range, judged in S30
-Anchor \| plough => MEASURED by others: R1; the dart from its drawing (S3)
-Mars rover was once => MEASURED by others: S34
-A root-like device|A rocket thrown => MEASURED OR WRITTEN by others: R4, R25
-kept 10 to 50 %|with 17 measurements|18 measurements => MEASURED by others: S50 and S53
-public reports|caught on hard things|Those three weigh|An earlier list|loose soil|helped none => COUNTED while reading: S36 (25 reports), S34 (22 cases)
-worm motor at 8 V|drill motors at 8 V => MEASURED by the student: S23
-camera calibrated|joined by USB|board over WiFi => MEASURED by the student: S22
-18\.1|4[9] N|4[9] came|4[9] 17|170|5\.5 s|56 N|save 40 %|First they said 0 and 50|0 and 50 %|One day earlier|Two drills, 50 N|holds 55 N|each drill can hold 25|0\.7 instead => OLD number, withdrawn or shown only as history; see the project's history (git log)
-414 of 880|56 of 580 => MADE by kedge/sim_righting/ground_check/run_ground.mjs with program 4.7 and on all rough ground, over an hour, not run here (S35)
-median 8\.8 s => MADE by the same landing simulation, not read again here (S35)
-2 N of pull it fails => MADE by the same landing simulation, not run here (S35)
-112 of 610|112 in 610 => MADE once with the old launcher program 1.11, which is no longer in the folder; the same test with the program of today runs here (S40)
-2 of 300 => MADE once by the random search in firmware/base/test, settings changed by hand (firmware/base/REPORT.md)
-616 of 616.*shows => repeated from the table above it
-two sums for the small one => MADE by docs/next_version/one_scoop, runs here, but the choice of these two numbers out of its tables was made by hand (S41)
-holds about 30 N|scoop of 104 g|One of 104 grams|scoop holds 30 percent|1 to 4 of 10|lands|3\.0 m with one => MADE by docs/next_version/light_launcher/round2 and docs/next_version/which_way, they run here, some only with the word more; rounded by hand (S41, S51)
-slope of 15 degrees it is not enough|2, 3 or 5 kg on the level|At 5 kg that is hardly => weights chosen for the sum (S41, S43)
-at most 2 more soils|62 to 72|1 and 8 of 100|0\.2 N, the weight|1\.3 to 1\.8 N|More than about 1 N|can drag the dart|90 seconds with|steady pull => MADE by docs/next_version/drill_bite (timeline, turning, hold_there) and docs/review/attack_dart, they run here, some only with the word more; taken out of their tables by hand (S33, S49, S50)
-deep|drills about 5 cm => DRAWING, or a depth chosen for the sum (S3, S52)
-0\.3|0 to 0\.8|judged|0\.7 times => GUESS, the team's judgement (S34, S43)
-factor of about 1\.5 in loam => GUESS, judged from the comparison in S30
+# Source of each number of the reports that no program of scripts/run_all_checks.sh makes again.
+# words to look for (a regular expression) in "section # sentence", for a paper "paper: name section # sentence" => kind of number @ files where it stands
+# The first line that fits counts. ledger.py opens the files and looks for each number. A number that is not there word for word (mm turned into cm, a sum out of two
+# numbers, a line number) needs a line in found_by_eye.txt that says where it is. So a wrong source shows itself.
 
-6 N m, 4\.5 to 12|taken as 6 N m|friction 0\.30|assumed 0\.5 N|stickiness 3 to 8 => GUESS or data sheet, an input of the sums (S12, S30)
-F = 4\.0 N|24 to 265|302 millimetres, and no harder => DATA SHEET of the spring maker, and the law fitted to it (S38)
-\(6\.7 \+ 34\.2\)|In 0\.92 s|0\.92 s\.|On 255 g|5\.1 turns|60 turns a minute|We write 9|14\.7 mm|9 to 15 s => SUM TO DO BY HAND, written out in the report; 9 to 15 s is a guess
-W = g|C = c|r = z|McKyes => A FORMULA out of a book
-46 mm|line pulls 18 mm => DRAWING, an input of kedge/soil/dart_hold.py
-500|0\.78|up to 0\.14|1 mm leaves => MADE by the strength sums of the dart (S4, kedge/phys37), needs drawing programs, not run here
-weigh 0\.4 N => SUM TO DO BY HAND: 0.25 kg x 1.62 m/s2
-careful 8\.5|counts as loaded|free zone|1 mm line => A SAFETY RULE: docs/safety
-Print time|Plastic|202 printed => MADE by the slicing program for each plate (S10, S15), not run here
-Shop price => a list of the team: S29
-Mass, from the drawing|Mass of the dart => MADE by the drawing programs (S2), needs CAD; the sum of the second mass runs here
-Screws M3 => COUNTED in the drawing: S10, S11
-Size|160 mm|64\.7|16 mm wide|46\.5|by 50 degrees|34 degrees|16 centimetres|24 small steps|55 cm above|about 2\.9 kg|weighs about 6|sled back => DRAWING: S3, S11, S37
-hops less than 1 cm|30 cm between => MADE by docs/rover/sums, runs here (S31), or a length chosen for the sum
-stops at 40 N|40 to 50 N|never allows|limit of 50 N|limit of 8 kg|pulled with 4 kg|at least 39 N|frame in plain|0\.00 N m|about 10 N could => A LIMIT chosen for the program or the test, see base/spec/D51.md and docs/safety
-the scoop is out|the screw is out|2\.5 kg|Past 2 cm|Weigh|Finish the plastic|two days|A small cart|The wheel test => PLAN of a test (S45, S47)
-wheels locked|wheels free|turns the wheels|cart of 5|test cart|heavier scoop|in the garden by hand|into the garden by hand|turned in by hand|three|kilogram robot => GUESS written down before the test (S54) or the plan of the test
-Wilson|10 pulls|ten pulls|15 tries => MADE by testkit (the 28 %) and docs/review/peer_review/sums/power.py
-Appendix C => PLAN of the tests, or repeated from section 7
-200 random => A NUMBER CHOSEN for the sum (S30)
-bars show|0\.25 N => A RANGE CHOSEN for the sum (S12)
-crossings|3 kg into one sum|3 kg we put|3 kilograms|kilograms into one|robot of 3 => weights chosen for the sum; the answer is checked (S51, S53)
-Without line and air|\(3 kg rover\) => MADE by a program that runs here, see the entry beside it
-38 N|38 instead|about 6 N => repeated from section 7.4, checked there
-Program 4|program 4\.7|landings after|Simulated landings|slopes of up to|lie loose|Bumps => see S35; the count itself is checked above
-within 5 m|50 kg rover|4 small motors|2 or 3 kg tips|at most 0\.8 kg|must be light => JUDGEMENT drawn from the sums (S43)
-Does it turn upright|At 75 N each stop|Ground \| First sum|Pull in N, rover dug|For c 5 kPa|Launcher program 3|Rover program|same slopes => the slope, load or size put into the sum; the answer is checked
-On 23 and 24 December => A DATE
-rovers of 3, 5 and 10 kg tip first => MADE by docs/next_version/system_sum and docs/next_version/which_ground/careful.py, they run here, some only with the word more; taken out of their tables by hand (S31, S43)
-more than 90 of 100 soils => MADE by docs/next_version/drill_bite/hold_there/hold.py, runs here: 8 and 6 of 100 hold 38 N, so more than 90 do not
-So do 15|Our shares => A CHOICE, or a word about how to read the report
-Line post in the tail => the limits: base/spec/D51.md and S56; the factors are checked
-The brake on the drum pulls => SUM TO DO BY HAND, written out in the report
-96 pulls => COUNTED while reading: S57 (docs/report/is_it_normal/pulls_of_others.csv)
-6 bring little => MEASURED by others: S59
-other people's films => MADE by jetson_smart/tools/real_slip.py out of 45 km of recordings by others, not in the project (S55)
-how many of the ten held 39 N => A RULE of the test: the limit of the plastic frame
-Two drills make 50 N => OLD number, shown only as history
-1 time in 7|When it digs in => MADE by docs/next_version/scoop_tips and light_launcher, not in the standard run (word: more), taken out of their tables by hand (S41, S58)
-As drawn it would weigh => DRAWING: S3, S11, S37
+# ---- the papers
+paper: paper .*For weeks a|paper: paper .*holds 49 N => OLD number @ kedge/soil/SOIL_CHECK.md
+paper: paper What others.*(?:force for each kilogram|loam than in sandy|upper points|Of the 23 devices) => COUNTED in the table of the figure @ docs/report/paper/anchors_table.csv docs/report/paper/RELATED_WORK.md
+paper: (?:paper|cart) (?:What others|Limits # On a slope) => MEASURED by others @ docs/report/paper/RELATED_WORK.md docs/report/paper/anchors_table.csv docs/report/paper/cart_paper/cart_paper.tex
+paper: garden (?:What others|The question) => MEASURED by others @ docs/report/paper/garden_pulls/SOURCES.md docs/next_version/who_gets_stuck/CASES.md
+paper: paper (?:Our sums|top # .*(?:0\.8 of|formula)) => CALCULATED by experiment/predict.py, runs here @ docs/report/paper/PREREGISTRATION.md docs/report/paper/experiment/predictions.csv docs/report/paper/experiment/predict.py docs/report/paper/QUESTION.md kedge/soil/SOIL_CHECK.md
+paper: cart (?:Our sums) => CALCULATED by wheel_test/predict.py, runs here @ docs/next_version/wheel_test/predict.txt docs/next_version/wheel_test/WHEEL_TEST.md docs/report/paper/CART_PAPER_PROTOCOL.md
+paper: garden (?:Our sums|top # .*formula) => CALCULATED by anchor_tests/predict.py, runs here @ docs/next_version/anchor_tests/prediction.json docs/next_version/anchor_tests/GARDEN_PULL_TEST.md docs/report/paper/garden_pulls/README.md kedge/soil/SOIL_CHECK.md docs/report/paper/garden_pulls/SOURCES.md
+paper: paper .*(?:chance|of cases|invented|scatter|false alarms|less than 1 %|names each) => CALCULATED by experiment/power.py, runs here @ docs/report/paper/PREREGISTRATION.md docs/report/paper/experiment/power.json docs/report/paper/experiment/power.py
+paper: cart .*(?:of cases|scatter|\$t=) => CALCULATED by cart_paper/cart.py, runs here @ docs/report/paper/CART_PAPER_PROTOCOL.md docs/report/paper/cart_paper/power.txt docs/report/paper/cart_paper/cart.py
+paper: garden (?:The analysis|What it means|Results # .*verdict) => CALCULATED by garden_pulls/two_steps.py, runs here, or a rule fixed before the test @ docs/report/paper/garden_pulls/two_steps.txt docs/report/paper/garden_pulls/README.md docs/next_version/anchor_tests/GARDEN_PULL_TEST.md docs/report/paper/garden_pulls/two_steps.py docs/report/paper/garden_pulls/fill.py
+paper: paper => PLAN of the test, fixed before it @ docs/report/paper/PREREGISTRATION.md docs/report/paper/PLAN.md docs/report/paper/QUESTION.md docs/report/paper/experiment/COLUMNS.md
+paper: cart => PLAN of the test, fixed before it @ docs/report/paper/CART_PAPER_PROTOCOL.md docs/next_version/wheel_test/WHEEL_TEST.md docs/next_version/which_ground/SAND_DAY.md docs/next_version/wheel_test/make_sheet.py
+paper: garden => PLAN of the test, fixed before it @ docs/next_version/anchor_tests/GARDEN_PULL_TEST.md docs/next_version/test_days/GARDEN_DAY.md docs/report/paper/garden_pulls/README.md docs/report/paper/garden_pulls/fill.py
+
+# ---- the box of guesses at the end of the short report
+____ => GUESS written down before the test @ docs/report/predictions/predictions.csv docs/next_version/drill_bite/BITE_TEST.md docs/next_version/set_before/TEST_SHEET.md docs/next_version/which_ground/SAND_DAY.md docs/next_version/anchor_tests/GARDEN_PULL_TEST.md
+
+# ---- tests to come
+median 8\.8 s => CALCULATED by the landing simulation on flat ground with an older dart program, not run here @ kedge/sim_righting/v37_check/v37_righting_tow.json
+Mass of the dart as flown => READ off the drawing @ docs/build/DART_NUMBERS.md
+Appendix C => PLAN of the tests @ testkit/README.md testkit/protocols/*.md docs/build/TEST_PLAN.md
+into the garden by hand|garden by hand, 20 => PLAN of a test @ docs/next_version/drill_bite/BITE_TEST.md docs/next_version/drill_bite/LEG_OUT_PROGRAM.md
+small screw, turned in by hand|screw is out => PLAN of a test @ docs/next_version/set_before/TEST_SHEET.md docs/next_version/proof_holes/luck.txt
+Garden pulls\. => PLAN of a test @ docs/next_version/anchor_tests/GARDEN_PULL_TEST.md docs/report/paper/garden_pulls/two_steps.txt
+wheel test|cart of 5 kg|test cart|scoops are out|scoop is out => PLAN of a test @ docs/next_version/wheel_test/WHEEL_TEST.md docs/next_version/which_ground/SAND_DAY.md docs/next_version/which_way/README.md
+Finish the plastic|Weigh the springs|one rule for all|Main question|5 to 8 sentences|So do 15|Our shares|On 23 and 24 December|how many of the ten held => A RULE, A NAME OR A DATE, no result @ docs/review/peer_review/REVIEW.md docs/next_version/which_ground/SAND_DAY.md testkit/README.md testkit/protocols/*.md
+ten pulls each => CALCULATED by docs/review/peer_review/sums/power.py, runs here @ docs/review/peer_review/sums/power.txt docs/review/peer_review/REVIEW.md testkit/README.md
+
+# ---- measured by others, counted while reading
+at most 2 more soils|more soils in 100 => CALCULATED by drill_bite/turning/turned.py, runs here @ docs/next_version/drill_bite/timeline/LIFE_OF_THE_HOLE.md docs/next_version/drill_bite/turning/turned.txt
+stop at 60 cm|Printed plough => MEASURED by others (60 cm) and OUR RULE (120 cm) @ docs/review/attack_claims/ATTACK_CLAIMS.md docs/report/paper/RELATED_WORK.md
+Hold in dry sand|How hard in dry sand => MEASURED by others (plough), and our range for the dart @ docs/report/paper/anchors_table.csv docs/report/paper/RELATED_WORK.md kedge/soil/SOIL_CHECK.md
+plough on a line|17 degree slope|launcher and winch|How that number|In dry beach sand|The plough was measured|Anchor \| plough => MEASURED by others: R1; about 6 kg and 4 motors: our drawing @ docs/report/paper/anchors_table.csv docs/report/paper/RELATED_WORK.md docs/next_version/CHECK.md docs/next_version/light_launcher/LIGHT_LAUNCHER.md kedge/CLAUDE.md
+tent stake => MEASURED by others: R28 @ docs/report/paper/anchors_table.csv
+0\.84 (?:to|and) 0\.97|0\.84 to 0\.97 of it => MEASURED by others: R26 @ docs/next_version/which_ground/WHICH_GROUND.md
+A root-like device => MEASURED by others: R4 @ docs/report/paper/RELATED_WORK.md docs/report/paper/anchors_table.csv
+A rocket thrown => A DATE of a patent: R25 @ docs/report/GrappStar_Report.md
+with 17 measurements => MEASURED by others @ docs/next_version/drill_bite/turning/TURNING.md
+18 measurements => MEASURED by others (18), sizes of the wheels put into the sum @ docs/next_version/wheels_first/WHEELS_FIRST.md docs/next_version/wheels_first/wheels_first.txt
+smooth wheel lost|6 bring little => MEASURED by others @ docs/next_version/wheels_first/RIBS.md
+public reports|hard things|Those three weigh|loose soil|helped none => COUNTED while reading @ docs/next_version/who_gets_stuck/CASES.md
+96 pulls|126 pulls => COUNTED while reading @ docs/report/is_it_normal/README.md
+real pictures the warning|dig-ins took|other people's films => CALCULATED by jetson_smart/tools/real_slip.py out of recordings by others that are not in the project @ jetson_smart/REAL_SLIP.md
+at 8 V => MEASURED by the student @ kedge/CLAUDE.md
+camera calibrated|joined by USB|board over WiFi => MEASURED by the student @ docs/LOG.md
+
+# ---- section 6: what we got wrong
+in 0 of 100 places by one sum => OLD numbers (0 and 50), and the three sums of today @ docs/next_version/drill_bite/bite.txt docs/next_version/drill_bite/LEG_OUT_PROGRAM.md docs/review/attack_dart/SOIL_SECOND_OPINION.md docs/next_version/drill_bite/DRILL_BITE.md
+STOP that overtook => COUNTED once in pretend missions, by the rover team. The project has the test (jetson/tests/test_stop_too_late.py), the two counts stand only in the words of commit 321f4f67 @ jetson/tests/test_stop_too_late.py
+54 of 100|9 to 13 => CALCULATED by docs/next_version/scoop_tips @ docs/next_version/scoop_tips/THROWN.md docs/next_version/which_way/README.md docs/next_version/light_launcher/round2/HOW_FAR.md docs/next_version/light_launcher/round2/how_far.txt
+
+# ---- old numbers, shown as history
+18\.1 => OLD number @ docs/review/second_sums.md docs/review/second_sums/a_out.txt
+4[9] N|4[9] came|each drill can hold|make 50 N => OLD number @ kedge/soil/SOIL_CHECK.md
+First they said 0 and 50|past 2 cm in roughly 10 to 30 => OLD numbers (0 and 50), MEASURED by others (2 to 5 times), CALCULATED (lawns, all the way in) @ docs/next_version/soil_hardness/HARDNESS.md docs/review/attack_dart/SOIL_SECOND_OPINION.md docs/next_version/drill_bite/turning/TURNING.md docs/next_version/drill_bite/LEG_OUT_PROGRAM.md
+170|414 of 880|56 of 580|2 N of pull it fails|both drills at least 25|Program 4\.[78]|slopes of up to 15|8\.8 s => CALCULATED by the landing simulation, only a part of it runs here @ kedge/sim_righting/ground_check/REPORT.md kedge/V37_PROGRESS.md kedge/sim_righting/ground_check/ground_check.json
+5\.5 s => OLD number (5.5 s), now a careful guess @ docs/review/second_sums.md docs/review/second_sums/e_out.txt
+56 N => OLD number (56 N), about 30 N CALCULATED with the judged 0.3 @ docs/next_version/which_ground/WHICH_GROUND.md docs/next_version/which_ground/pull_check/table.txt
+save 40 % => OLD number, withdrawn @ docs/next_version/which_ground/PULL_SECOND_OPINION.md docs/review/attack_claims/ATTACK_CLAIMS.md docs/next_version/which_ground/WHICH_GROUND.md
+holds 55 N in dry sand => CALCULATED by one_scoop/nose.py and final.py, run here with the word more @ docs/next_version/one_scoop/NOSE.md docs/next_version/one_scoop/SMALLEST.md docs/next_version/light_launcher/round2/how_far.txt
+in front with 41 => OLD number @ docs/next_version/which_way/today.txt
+112 of 610|112 in 610 => CALCULATED once with the launcher program of that day, no longer in the folder @ docs/review/firmware_base.md
+2 of 300 => CALCULATED once with settings changed by hand @ firmware/base/REPORT.md
+
+# ---- drills and hold
+0\.2 N, the weight|1\.3 to 1\.8 N|More than about 1 N|more than about 1 N|90 seconds with|steady pull => CALCULATED @ docs/review/attack_dart/SOIL_SECOND_OPINION.md docs/next_version/drill_bite/turning/TURNING.md docs/next_version/drill_bite/LEG_OUT_PROGRAM.md docs/next_version/drill_bite/turning/start70.txt docs/next_version/drill_bite/timeline/LIFE_OF_THE_HOLE.md
+with 28 degrees of friction|rising by 6 degrees|only 6 % => CALCULATED with kedge/soil/dart_hold.py, other values put in by hand @ kedge/soil/dart_hold.py kedge/soil/SOIL_CHECK.md docs/report/WHAT_THE_TESTS_MUST_ANSWER.md
+once, with a jerk => CALCULATED by the tow simulation @ docs/test_runs/2026-12-24_dart_round11.md
+200 random soils => A NUMBER CHOSEN for the sum @ kedge/soil/ranges.py
+The 38 N are|it is 38 N => CALCULATED, section 7.4, runs here @ kedge/soil/SOIL_CHECK.md
+more than 90 of 100 soils => CALCULATED: 8 and 6 of 100 soils hold 38 N, so more than 90 do not @ docs/next_version/drill_bite/hold_there/hold.txt
+2\.3 to 0\.3 kg => CALCULATED by is_it_normal/outliers.py, runs here @ docs/report/is_it_normal/TWO_OUTLIERS.md docs/report/is_it_normal/README.md
+
+# ---- scoop, screw, wheels
+simulation, now in sand|Laid down by hand the heavier|Of 100 missions|1 time in 7 => CALCULATED by docs/next_version/scoop_tips @ docs/next_version/scoop_tips/THROWN.md docs/next_version/which_way/DOES_IT_DIG_IN.md docs/next_version/scoop_drop/THROWN_BY_HAND.md
+edge of 0\.5 mm => CHOSEN thickness, the answer is checked @ docs/next_version/scoop_edge/EDGE.md
+We count 15|between 40 and 74|17 of its 32|half of the 32 => CALCULATED by which_way, runs here @ docs/next_version/which_way/README.md docs/next_version/which_way/dig_in.txt docs/next_version/which_way/today.txt docs/next_version/which_way/DOES_IT_DIG_IN.md
+ring of ribs|Over 15 degrees => CALCULATED by wheels_first/ribs.py @ docs/next_version/wheels_first/RIBS.md docs/next_version/wheels_first/WHEELS_FIRST.md
+gets it only 2 to 4 => CALCULATED by which_way/places.py, runs here @ docs/next_version/set_before/TEST_SHEET.md docs/next_version/which_way/README.md docs/next_version/which_way/make_page.py
+on ribbed wheels => sizes put into the sum, the answer is checked @ docs/next_version/wheels_first/WHEELS_FIRST.md
+into one sum => size of the rover put into the sum @ docs/next_version/which_way/README.md
+throws a scoop|holds about 30 N by our sums|should hold about 30 N => CALCULATED by light_launcher/round2 and one_scoop @ docs/next_version/light_launcher/round2/ROUND2.md docs/next_version/light_launcher/round2/HOW_FAR.md docs/next_version/one_scoop/NOSE.md docs/next_version/SYSTEM_SUM.md
+2, 3 or 5 kg on the level|15 degrees it is not enough => sizes put into the sum, the answer is checked @ docs/next_version/system_sum/limits.txt docs/next_version/SYSTEM_SUM.md
+rovers of 3, 5 and 10 kg tip first => SUM BY HAND: tipping pull / (weight of rover and launcher), 21.9 N / (9 kg x 9.81) = 0.25 @ docs/rover/ROVER_FIT.md docs/rover/sums/tipover.json
+more than half of the weight => CALCULATED: the screw's pass mark of 25 N @ docs/next_version/SYSTEM_SUM.md docs/next_version/which_way/tree.txt docs/next_version/which_way/README.md
+0\.3 times the weight|0 to 0\.8|judged 0\.3 => GUESS, the team's judgement @ docs/next_version/which_ground/WHICH_GROUND.md docs/next_version/SYSTEM_SUM.md
+at most 0\.8 kg|within 5 m|50 kg rover => JUDGEMENT drawn from the sums @ docs/next_version/SYSTEM_SUM.md docs/next_version/which_ground/WHICH_GROUND.md
+
+In round 11 they are => READ off the drawing @ docs/build/DART_NUMBERS.md
+holds? in 10 to 100|in 10 to 100 of 100|coins taped => CALCULATED by docs/next_version/scoop_tips @ docs/next_version/scoop_tips/THROWN.md docs/next_version/scoop_tips/COINS.md
+would weigh about 0\.8 kg => READ off the drawing @ docs/next_version/light_launcher/round2/ROUND2.md docs/next_version/SYSTEM_SUM.md
+about 6 N in dry sand => CALCULATED, section 7.4, runs here @ kedge/soil/SOIL_CHECK.md
+hits? its bumpers|three drawn springs hold => CALCULATED by base/physics/d51.py, runs here @ base/out/d51/physics/d51_physics.json base/spec/D51.md
+
+# ---- drawing, limits, data sheets
+2\.9 of the 6 kg|weigh about 6 => READ off the drawing, most weighed by no one @ docs/next_version/light_launcher/LIGHT_LAUNCHER.md docs/rover/ROVER_FIT.md
+55 cm above => READ off the drawing @ docs/rover/ROVER_FIT.md
+30 cm between => LENGTH CHOSEN for the sum @ docs/rover/ROVER_FIT.md docs/rover/sums/tipover.py
+24 small steps|34 degrees => READ off the drawing @ base/spec/D51.md docs/review/second_sums.md
+Size \| => READ off the drawing @ kedge/V37_LAUNCH_INTERFACE.md kedge/V37_PROGRESS.md docs/build/DART_NUMBERS.md base/spec/D51.md docs/rover/ROVER_FIT.md
+160 mm|16 centimetres|by 50 degrees|16 mm wide|46\.5 mm => READ off the drawing @ kedge/soil/SOIL_CHECK.md kedge/V37_LAUNCH_INTERFACE.md kedge/V37_PROGRESS.md kedge/CLAUDE.md
+Mass, from the drawing|dart as flown => READ off the drawing @ kedge/out39/mass_props.json kedge/out37/mass_props.json docs/rover/ROVER_FIT.md
+Screws M3 => COUNTED in the drawing @ kedge/pack_v37/hardware.json base/spec/D51.md
+Print time|Plastic \| => MADE by the slicing program @ kedge/pack_v37/slices.json base/print_sets/sets.json docs/next_version/light_launcher/HALF_WAY.md
+202 printed => COUNTED and sliced once, launcher D50. Only in the branch archive/d50-final @ docs/learn/KNOW_YOUR_MACHINE.md docs/learn/practice/content.js docs/report/logbook/LOGBOOK.md
+Shop price => A LIST of the team, a private note (S29) that is not in the public copy @ docs/report/GrappStar_Report.md
+stops? at 40 N|40 to 50 N => LIMIT in the program @ base/spec/D51.md firmware/base/PROTOCOL.md docs/safety/HAZARD_ANALYSIS.md
+about 10 N could => CALCULATED strength @ docs/next_version/drill_bite/LEG_OUT_PROGRAM.md docs/review/attack_dart/ATTACK_DART.md kedge/DART_PULLTEST.md
+pulled with 4 kg|at least 39 N => LIMIT chosen for the test @ kedge/DART_PULLTEST.md testkit/README.md testkit/protocols/T2_pull_out.md
+Line post in the tail => LIMITS and a planned test @ docs/test_runs/2026-12-24_dart_round11.md base/spec/D51.md base/out/d51/physics/d51_physics.json
+0\.78 without|0\.14 of the|1 mm leaves => CALCULATED strength of the dart @ kedge/phys37/calc37.json kedge/V37_PROGRESS.md docs/review/attack_dart/ATTACK_DART.md docs/test_runs/2026-12-24_dart_round11.md kedge/sim_righting/ground_check/REPORT.md
+careful 8\.5|counts as loaded|free zone|1 mm line => A SAFETY RULE @ docs/safety/*.md
+bars show|assumed 0\.5 N|friction 0\.30|6 N m => GUESS, an input of the throw and the winch @ base/out/d51/physics/d51_physics.json base/out/d51/physics/RANGE_NOTE.md base/physics/d51.py base/spec/params.py
+F = 4\.0 N|302 millimetres => DATA SHEET of the spring maker, and the law fitted to it @ base/spec/params.py base/physics/d51.py docs/review/second_sums.md
+\(6\.7 \+ 34\.2\)|0\.92 s\.|5\.1 turns|60 turns a minute|We write 9|14\.7 mm|The brake on the drum pulls|weigh 0\.4 N => SUM TO DO BY HAND, written out in the report; its inputs @ base/out/d51/physics/d51_physics.json base/physics/d51.py docs/review/peer_review/sums/redo.txt docs/review/second_sums/e_out.txt kedge/soil/SOIL_CHECK.md kedge/phys37/calc37.json
+W = g|C = c|r = z|McKyes => A FORMULA out of a book @ kedge/soil/SOIL_CHECK.md
+stickiness 3 to 8|46 mm apart|line pulls 18 mm|For c 5 kPa => INPUT of the sum @ kedge/soil/SOIL_CHECK.md kedge/soil/dart_hold.py
+level or sloping by up to 15|At 75 N each stop|Ground \| First sum|rover dug in to the axles => slope, load or size put into the sum, the answer is checked @ kedge/sim_righting/ground_check/REPORT.md kedge/phys37/calc37.json docs/next_version/drill_bite/turning/TURNING.md docs/next_version/which_ground/pull_check/table.txt

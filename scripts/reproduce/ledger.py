@@ -200,13 +200,44 @@ SKIP = re.compile(r"\[[SR]\d+\]|\]\([^)]*\)|`[^`]*`|https?://\S+|\b(?:v|D|M|A)\d
 NUMBER = re.compile(r"(?<![\w.])\d[\d,]*(?:\.\d+)?(?![\w])")
 
 
-def source(sec, sentence, marks, f=""):
-    for l in open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "sources.txt"), encoding="utf8"):       # by hand: the first line that fits counts
+HERE = os.path.dirname(os.path.abspath(__file__))
+FILES = {}
+
+
+def read(root, name):
+    """the numbers that stand in a file (folder/*.md is allowed)"""
+    if name not in FILES:
+        hit = glob.glob(os.path.join(root, name)); FILES[name] = {w for h in hit for w in values(open(h, encoding="utf8", errors="ignore").read())} if hit else None
+    return FILES[name]
+
+
+def values(t):
+    t = re.sub(r"(?<=\d)[, ](?=\d\d\d(?!\d))", "", t.replace("\\,", "").replace("{,}", "")); return {f"{float(x):g}" for x in re.findall(r"(?<![\w.])\d+(?:\.\d+)?|(?<=[-_])\d+(?:\.\d+)?|(?<=\W)\.\d+", t)}
+
+
+def source(root, sec, sentence, f, numbers):
+    """(kind, files, numbers that do not stand in them)"""
+    name = {"paper.tex": "paper", "cart_paper.tex": "cart", "garden_pulls.tex": "garden"}.get(os.path.basename(f)); text = (f"paper: {name} " if name else "") + sec + " # " + sentence
+    for l in open(os.path.join(HERE, "sources.txt"), encoding="utf8"):       # by hand: the first line that fits counts
         if l.strip() and l[0] != "#":
-            words, why = l.rstrip("\n").split(" => ")
-            if re.search(words, ("paper: " if f.endswith(".tex") else "") + sec + " # " + sentence):
+            words, what = l.rstrip("\n").split(" => ", 1)
+            if re.search(words, text):
+                kind, _, files = what.partition(" @ "); files = files.split(); have = set()
+                for x in files:
+                    if read(root, x) is None:
+                        kind += f" (**{x} is not there**)"
+                    have |= read(root, x) or set()
+                return kind, files, [n for n in numbers if not values(n) <= have]
+    return "**no source found**", [], list(numbers)
+
+
+def by_eye(sentence, n):
+    """found_by_eye.txt: words of the sentence | number | where it is"""
+    for l in open(os.path.join(HERE, "found_by_eye.txt"), encoding="utf8"):
+        if l.strip() and l[0] != "#":
+            w, k, why = l.rstrip("\n").split(" | ", 2)
+            if n.strip(",") in k.split() and w in sentence:
                 return why
-    return marks or "**no source found**"
 
 
 def rest(md, covered):
@@ -270,17 +301,23 @@ def check(root, out, remade=()):
 
 def tex(t):
     t = re.sub(r"(?<!\\)%.*", "", t.split(r"\begin{document}")[-1].split(r"\begin{thebibliography}")[0]).replace("~", " ").replace("\\%", "%").replace("\\,", " ")
-    t = re.sub(r"\\(?:section|subsection)\*?\{([^}]*)\}", r"\n# \1\n", t); t = re.sub(r"\\(?:includegraphics|cite\w*|ref|label|vspace|hspace|bibliography\w*|setlength|input|url|href)\*?(?:\[[^\]]*\])?\{[^}]*\}(?:\{[^}]*\})?", " ", t)
+    t = re.sub(r"\\(?:section|subsection)\*?\{([^}]*)\}", r"\n\n# \1\n\n", t); t = re.sub(r"\\(?:includegraphics|cite\w*|ref|label|vspace|hspace|bibliography\w*|setlength|input|url|href)\*?(?:\[[^\]]*\])?\{[^}]*\}(?:\{[^}]*\})?", " ", t)
     t = re.sub(r"\\(?:begin|end)\{[^}]*\}(?:\[[^\]]*\]|\{[^}]*\})*|\\(?:rule|fig|parbox|resizebox|fcolorbox|adjincludegraphics)(?:\[[^\]]*\]|\{[^{}]*\})*|\d[\d.]*\\(?:line|text)width", " ", t)
     return re.sub(r"[ \t]+", " ", re.sub(r"(?<!\n)\n(?!\n|#)", " ", t))
 
 
-def page(left):
-    L = ["# Numbers that no program of scripts/run_all_checks.sh makes again\n\nMade by scripts/reproduce/ledger.py. S and R marks: appendix D and E of the report. Dates, headings, names of versions and numbers of sections are left out.\n"]
+def page(left, root):
+    total = found = eye = 0; body = []
     for f, v in left.items():
-        L.append(f"\n## {f}\n\n| Section | Numbers | Source | Where it stands |\n|---|---|---|---|")
-        L += [f"| {sec.replace('|', '/')[:32]} | {' '.join(n)} | {source(sec, s, m, f)} | {s.replace('|', '/').strip(' /')[:170]} |" for sec, s, n, m in v]
-    return "\n".join(L) + "\n"
+        body.append(f"\n## {f}\n\n| Section | Numbers | What kind | Where it stands | Sentence |\n|---|---|---|---|---|")
+        for sec, s, n, _ in v:
+            kind, files, miss = source(root, sec, s, f, n); notes = {x: by_eye(s, x) for x in n}; notes = {x: w for x, w in notes.items() if w or x in miss}; total += len(n); eye += sum(bool(x in notes and notes[x]) for x in n); found += sum(x not in notes for x in n)
+            why = "; ".join(f"{x}: {w}" if w else f"**{x}: not found**" for x, w in notes.items())
+            body.append(f"| {sec.replace('|', '/')[:32]} | {' '.join(n)} | {kind} | {', '.join(f'`{x}`' for x in files)}{'. ' + why if why else ''} | {s.replace('|', '/').strip(' /')[:170]} |")
+    head = ["# Numbers that no program of scripts/run_all_checks.sh makes again\n\nMade by scripts/reproduce/ledger.py out of sources.txt and found_by_eye.txt. Dates, headings, names of versions and numbers of sections are left out.\n",
+            f"{total} numbers. {found} stand in one of the named files, looked up by the program. {eye} were looked up by eye, with a note where they are. {total - found - eye} were not found.\n",
+            "The program only sees that the number stands somewhere in the file. A small number like 3 is easy to find by accident."]
+    return "\n".join(head + body) + "\n"
 
 
 if __name__ == "__main__":

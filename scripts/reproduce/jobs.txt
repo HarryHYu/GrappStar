@@ -296,3 +296,6 @@ pages |  300 | node:playwright | . | node docs/learn/practice/browser_test.js | 
 tests |  100 | - | . | {sums} site/src/check.py | -
 tests |  300 | - | . | {sums} site/src/check_physics.py | -
 tests |  100 | git file:.git | . | {sums} scripts/check_links.py . | -
+# ---- tests of the pages in a browser that need something before them: a folder to write to, or the website behind a small web server on port 8123
+pages |  400 | light node:playwright | . | node docs/next_version/anchor_tests/results/browser_test.js "$(mktemp -d)" | -
+pages |  900 | light node:playwright | . | {sums} -m http.server 8123 --bind 127.0.0.1 -d site >/dev/null 2>&1 & W=$!; sleep 2; R=0; for t in robot_question_test sound_button_test walk_test; do echo "== $t"; node docs/review/attack_claims/$t.js || R=1; done; for a in '["phone",360,740,0,0]' '["desk",1280,800,0,0]' '["frame",390,740,1,0]'; do node docs/review/attack_claims/try_page_test.js "$a" || R=1; done; kill $W; exit $R | -

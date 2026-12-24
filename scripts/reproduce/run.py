@@ -51,7 +51,7 @@ def more_tests(words):
             ds[:] = sorted(x for x in ds if x not in SKIP and x not in ("clean_copy", "reproduce"))
             for f in sorted(fs):
                 p = os.path.relpath(os.path.join(d, f), ROOT); py = re.fullmatch(r"test_\w+\.py", f); js = f.endswith(".js") and re.search(r"(^|_)test(_|\.)", f)
-                if not (py or js) or p in known or f"cd {os.path.dirname(p)} && {{sums}} {f}" in known or any(p.startswith(x) for x in TOGETHER) and py:
+                if not (py or js) or p in known or f"cd {os.path.dirname(p)} && {{sums}} {f}" in known or os.path.dirname(p) == "docs/review/attack_claims" and re.search(rf"\b{re.escape(f[:-3])}\b", known) or any(p.startswith(x) for x in TOGETHER) and py:
                     continue
                 needs = "pdftotext" if py else "light node:playwright" if "playwright" in open(os.path.join(ROOT, p), encoding="utf8").read() else "node"
                 j = dict(kind="pages" if "playwright" in needs else "tests", limit=900, needs=needs, dir=".", cmd=("{sums} -m pytest -q " if py else "node ") + p, compare="-")
@@ -272,7 +272,7 @@ def main():
                  + (f". In {sum(c[0] == 'reworded' for c in claims)} the words of the report are new, somebody has to change scripts/reproduce/ledger.py: " + "; ".join(c[3] for c in claims if c[0] == "reworded") if any(c[0] == "reworded" for c in claims) else "") + ".\n")
         L += ["| Report | It says | The program says now |\n|---|---|---|"] + [f"| {c[1]} | {c[2]} | {c[3]} |" for c in bad] if bad else []
         L.append(f"\nNumbers that no program here makes again, each with its source: {', '.join(f'{sum(len(x[2]) for x in v)} in {os.path.basename(f)}' for f, v in left.items())}. The list: .reproduce/NOT_REMADE.md\n")
-        open(os.path.join(OUT, "NOT_REMADE.md"), "w", encoding="utf8").write(ledger.page(left))
+        open(os.path.join(OUT, "NOT_REMADE.md"), "w", encoding="utf8").write(ledger.page(left, ROOT))
     for k, t in (("differs", "Ran, but other numbers than the saved ones"), ("failed", "Failed"), ("can not run here", "Can not run here because"), ("same", "Same"), ("ran", "Ran, nothing to compare"), ("passed", "Tests passed")):
         if count(k):
             L.append(f"\n## {t}\n\n| Job | Seconds | of them on the processor | Note |\n|---|---|---|---|\n" + "\n".join(f"| `{say(r).replace('|', '/')}` | {r['s']:.0f} | {r['cpu']:.0f} | {r['note'].replace('|', '/')} |" for r in count(k)))

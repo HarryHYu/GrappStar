@@ -209,6 +209,8 @@ def table(text):
             if "left out" in note or (k == "drill" and "stone" in note): said.append(f"Line {i}: left out, as the note says ({r['note']})."); continue      # the drill sheet: "Stone hit? Do that try again."
             if k == "drill":
                 q = dict(ground=word(r, "ground", "ordinary", "bed"), push_g=num(r, "push_g"), lean_deg=num(r, "lean_deg", hi=90), way=word(r, "way", "right", "wrong", ""), part=word(r, "part", "first", "repeat", "") or "first", going=word(r, "going", "yes", "no", ""))
+                w = word(r, "wet", "dry", "moist", "soaked", "watered", "")                                              # the ground, an own column. Without it a NO is only asked back
+                if w: q["wet"] = w
                 if q["push_g"] not in (50, 70, 90, 150, 300, 1000) or q["lean_deg"] not in (20, 45): raise Bad("the push is 50, 70, 90, 150, 300 or 1000 g, the drill leans 45 or 20 degrees")
                 q.update({m: v for m in ("mm10", "mm20", "mm40") for v in [num(r, m, True, hi=110)] if v is not None}); m = [q[a] for a in ("mm10", "mm20", "mm40") if a in q]
                 if not m or m != sorted(m): raise Bad("the depths are missing, or it got less deep")

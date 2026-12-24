@@ -20,10 +20,17 @@ def drill(right=30, wrong=5, flat=28, bed=40, kg=45, go="yes", w=True, m40=True)
     L = []; line = lambda g, p, l, way, d: f"{g},{p},{l},{way},{d // 2},{d * 3 // 4},{d if m40 else ''},{go if d > 20 else ''}"
     for d in (0, 1, 2): L += [line("ordinary", 150, 45, "right", right + d), line("ordinary", 150, 20, "right", flat + d), line("ordinary", 1000, 45, "right", kg + d), line("bed", 1000, 45, "right", max(kg, 1) + d), line("bed", 150, 45, "right", bed), line("bed", 150, 20, "right", bed)] + ([line("ordinary", 150, 45, "wrong", wrong + d)] if w else [])
     return paper("drill", L)[0]["sentence"]
+def test_a_no_needs_moist_ground():
+    """no door NO from dry ground alone. The paper table says it in a column wet, a table without it is asked back"""
+    def say(ordinary, bed):
+        L = [f"first,{g},{p},{l},{w},,,4,no,{x}" for g, p, l, w, x in (("ordinary", 150, 45, "right", ordinary), ("ordinary", 150, 20, "right", ordinary), ("ordinary", 150, 45, "wrong", ordinary), ("ordinary", 1000, 45, "right", ordinary), ("bed", 1000, 45, "right", bed)) for _ in range(3)]
+        return M.from_paper("part," + ",".join(M.HEADS["drill"]) + ",wet\n" + "\n".join(L), T)[0]["sentence"]
+    assert "Plan NO" in say("moist", "moist") and "Plan NO" in say("watered", "dry") and "Plan NO" in say("dry", "soaked"); assert "Too dry to say. Water one spot (one can, two evenings before) and try again." in say("dry", "dry"); assert "Not decided" in say("", "")
+    with pytest.raises(M.Bad, match="wet"): say("damp", "damp")
 def test_drill():
     assert "Plan YES" in drill() and "ten more tries" in drill(); assert "does not count yet" in drill(w=False) and "WRONG way" in drill(w=False); assert "Your hand pushed it in" in drill(wrong=24)
     assert "Your hand" in drill(right=30, wrong=21) and "Plan YES" in drill(right=30, wrong=20)                                            # exactly 1 cm deeper counts
-    assert "Plan HALF, road A" in drill(right=12) and "Plan HALF, road B" in drill(right=12, bed=12); assert "Plan NO" in drill(right=4, flat=3, kg=5, bed=5); assert "Plan HALF" in drill(flat=8)
+    assert "Plan HALF, road A" in drill(right=12) and "Plan HALF, road B" in drill(right=12, bed=12); assert "Not decided" in drill(right=4, flat=3, kg=5, bed=5); assert "Plan HALF" in drill(flat=8)
     with pytest.raises(M.Bad, match="still going"): paper("drill", ["ordinary,150,45,right,5,25,,"])
     with pytest.raises(M.Bad, match="less deep"): paper("drill", ["ordinary,150,45,right,15,5,,"])
 def test_drill_ten_more():

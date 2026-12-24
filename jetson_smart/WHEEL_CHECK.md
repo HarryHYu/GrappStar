@@ -15,6 +15,8 @@
 | **M** matches | glue 12 match sticks without heads across one wheel, all the same distance apart |
 | **W** wide | the plain wheel and the fourth one side by side on the shaft, one nut at each end |
 
+**Do the wheel test and `DIG_IN.md` before:** the matches stay on, and that wheel is then spoiled for them.
+
 **Always 47 g on the wheel,** ruler end held as high as the rim. So for each wheel its own packet of coins. Write T, P, M, W on the packets.
 
 ## Prepare, 10 minutes

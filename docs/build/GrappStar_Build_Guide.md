@@ -4,7 +4,7 @@ One guide from parts to first mission: print, wire, flash, calibrate, test. Ever
 wiring step starts with the battery unplugged.
 
 
-Built 2026-12-24 15:02 Sydney time from commit `42adf4ba`.
+Built 2026-12-24 16:31 Sydney time from commit `ce295b0d`.
 
 
 How to use it: read section 1 and 2 first, then work through the "Order of work" list in section 1. Where a section
@@ -19,7 +19,7 @@ guide after any change, from the repo folder: `kedge/.venv/bin/python docs/build
 
 *A visitor? This page is for the student who builds it. Yours is the [front page](../../README.md).*
 
-**Today: open the folder [`docs/student`](../student), in it envelope 1, and read sheet 2, [`TODAY`](TODAY.pdf). All sheets you need lie in that folder. This page is for looking things up.**
+**Today: open [`docs/student`](../student), in it folder `1_NOW_the_first_three_days`, file `02_TODAY` ([the same page](TODAY.pdf)). All sheets you need lie in that folder. This page is for looking things up.**
 
 **Get the files, one line.** On the Mac, in the Terminal (about 280 MB, 2 minutes on a line of 20 Mbit per second):
 
@@ -54,7 +54,7 @@ Wait for the word DONE. The files are then in the folder `GrappStar` in your hom
 | black file 5c | later, with the motor. **Not needed before the first spring** |
 | after motor photos, black file 6 | wait for the photos of the motor |
 
-[`TODAY_2.pdf`](TODAY_2.pdf) starts the launcher: first the key test, then the winch in two prints. **Files of the launcher from before 24 December 2026 (evening) do not fit the steel bearings: throw them away.** What you do before 8 January stands in your plan after the drill test (envelope 2).
+[`TODAY_2.pdf`](TODAY_2.pdf) starts the launcher: first the key test, then the winch in two prints. **Files of the launcher from before 24 December 2026 (evening) do not fit the steel bearings: throw them away.** What you do before 8 January stands in your plan after the drill test (folder `2_AFTER_THE_DRILL_TEST`).
 
 State of 24 December 2026. The big plate of the dart is printed. No machine part has to be bought. The short version of this page, with ticks and pictures for the phone: [GrappStar today](https://claude.ai/artifact/S2bbqVftDPjXAJat3d7cAq).
 
@@ -153,14 +153,14 @@ All the base's guesses: [`base/spec/ASSUMPTIONS.md`](../../base/spec/ASSUMPTIONS
 
 | What | Where |
 |---|---|
-| **Every sheet in the order of use**, six envelopes: open only number 1 | [`docs/student`](../student) |
+| **Every sheet in the order of use**, six folders: open only `1_NOW_the_first_three_days` | [`docs/student`](../student) |
 | Which paper about the next version counts today | [`docs/next_version/README.md`](../next_version/README.md) |
 | Dart: print files, fit test sheet, building steps in pictures, run sheet (the same steps with all the details) | [`kedge/pack_v37`](../../kedge/pack_v37) |
 | Launcher: the clean set of print files and the books | [`base/print_sets`](../../base/print_sets) |
 | Launcher: the same in 24 small files, one folder for each stage; a picture of every file: [`WHAT_IS_IN_EACH_FILE.pdf`](../../base/stages/WHAT_IS_IN_EACH_FILE.pdf) | [`base/stages`](../../base/stages) |
 | Wiring, with every wire's length and a picture of the pads | [`docs/build/ELECTRONICS_BUILD.pdf`](ELECTRONICS_BUILD.pdf); every dart wire at its true length, to cut on: [`KEDGE_round10_wire_cutting_sheet.pdf`](../../kedge/pack_v38/KEDGE_round10_wire_cutting_sheet.pdf) |
 | **Building it step by step in 3D**, dart and launcher, 69 steps, made for the phone next to you on the table | [open it](https://claude.ai/artifact/MuPtm1Wj6R8qgop6avRWrA) |
-| **Three small electronics evenings** without dart and launcher: camera, small board, first solder joints | [`ELECTRONICS_BENCH.pdf`](ELECTRONICS_BENCH.pdf), also in envelope 4 |
+| **Three small electronics evenings** without dart and launcher: camera, small board, first solder joints | [`ELECTRONICS_BENCH.pdf`](ELECTRONICS_BENCH.pdf), also in folder `4_LATER_motor_side`, file `6_Electronics_evenings_when_it_rains` |
 | Practise first: solder joints, meter, wires, on the screen | [open it](https://claude.ai/artifact/9Y5CgCco9NP8KcFaSdmUcc) |
 | **Practise with the real iron, on the board that is already dead:** 8 joints, then the three that go wrong most often. Before the first dart board | [`PRACTICE_JOINTS.pdf`](practice_joints/PRACTICE_JOINTS.pdf), 2 pages |
 | Wire the dart, one wire a page, with a test for each | [open it](https://claude.ai/artifact/FuGN2Fn2k51Vdsd3LozFMX) |
@@ -933,7 +933,8 @@ The launcher throws the dart. Two or three long springs pull a sled forward alon
 - 26 screws M3 x 8 and 12 brass inserts M3.
 - The two one-way bearings (47 mm wide steel rings, 20 mm hole).
 - The winch and the hand crank from stage 3. Tape the line's end to the drum: this stage works without the line.
-- The springs, a thick glove, vaseline, and 2 m of the thin line of the dart (three loops of about 60 cm: one for each spring, it catches a spring that breaks).
+- The springs, a thick glove, vaseline, and 2.5 m of the thin line of the dart (three pieces of 70 cm, one for each spring: it catches a spring that breaks).
+- A luggage scale that goes to 15 kg, thin packing tape, a full 2 litre bottle and a full 1 litre bottle in a strong bag (3 kg), a thick board or strong box as a shield and something heavy to lean it on.
 - Tools: soldering iron, the key or screwdriver for the M3 screws, a screwdriver for the wood screws, pliers, side cutters.
 - A board about 60 x 40 cm, 11 wood screws 3 mm thick and 20 to 25 mm long, a crate of water or something else heavy to stand on the board. Or none of that: see **No board, no screws** below.
 - A big cardboard box with a blanket in it, a tape measure, sticky tape (red if you have it: once round the handle of the red bar), safety glasses for everybody.
@@ -1026,11 +1027,17 @@ When: the tests without springs are passed, and **before the first spring goes o
 
 **Not yet?** In New South Wales nobody has checked yet whether this launcher needs a licence or a permit. An adult asks the police Firearms Registry in writing and waits for the answer. Everything up to here works without springs.
 
-1. Safety glasses on. Springs go on and come off only with the sled at the FRONT. Without a spring the sled slides back by itself: a second person holds the yoke against the bumpers, or a strip of strong tape does.
-2. The first spring goes on the RIGHT, away from the person at the crank. Its loop into the slot at the very front of the rail, the slot nearer to the rail. Push a pin (17) through from outside until its flat plate touches.
+**1. Before any spring: hang each one.** Nobody has measured these springs. Glasses on, the thin line through the spring and tied to bag and hook. Hang the spring on a strong hook, let the bag with 3 kg down slowly by hand, 5 cm over a cushion, face and feet away. Measure the spring with its hooks. **We counted on 39 cm. 36 to 42 cm: go on. Shorter than 36 cm: it is stronger than we counted. Nobody draws, send the number.** (30 cm would be half as strong again.) Longer than 42 cm: do not use this spring.
+
+**2. Before any spring: the pull test.** No spring is on, not even one: later too, take them off for it. Draw the sled half way with the crank and take the crank off. Hook a luggage scale to the yoke and pull it forward, along the rail, slowly, standing beside the rail and not in front of it: 5 kg before you use one spring, 10 kg before two, 15 kg before three. The sled may give up to 4 mm at the start, then it stands still. It slides: no springs, take the big gear out and look at the key and the rib. It gives more than 4 mm: the tape on the UNDERSIDE of the axle's rib is missing or worn, put on new tape (step 4). **Then the sled back to the front:** crank on, draw on until the sled comes free, push it to the front by hand.
+
+**3. The spring.** Put it on at the marked place of "A shot", in daylight, not the evening before. Three people: one at the crank, the adult, one who only watches the way in. One is missing: no spring goes on.
+
+1. **Safety glasses on, everybody.** Springs go on and come off only with the sled at the FRONT. Without a spring the sled slides back by itself: a second person holds the yoke against the bumpers, or a strip of strong tape does. **On the table, before the spring goes on:** the thin line through the whole spring, a small loop tied at each end, **48 cm from loop to loop.** Shorter, and it stops the sled in the middle of the draw.
+2. The first spring goes on the RIGHT, away from the person at the crank. Its loop into the slot at the very front of the rail, the slot nearer to the rail. Push a pin (17) through from outside, through the line's loop too, until its flat plate touches.
 3. Now lock the pin: 1 screw from above, right behind the pin's flat plate, down into the pin.
-4. Glove on. Pull the other loop back to the fork of the yoke with pliers (about 1 kg). Pin and screw the same way. Then thread a loop of the thin line (about 60 cm, a thick knot) through the whole spring and round both pins, loose: if the steel ever breaks, the line catches the pieces.
-5. **Stop here. First do the 10 minute test (the next part), once. Only when it is good go on to "A shot".** When five shots with one spring are good: the second spring goes on the left side in the same way. **Two springs are the normal case.** A third one not before 20 good shots with two, and only for a counted series of 5 to 10 shots: it loads the plastic above the rear feet the most. **Do the 10 minute test again with every spring you add.** The third one goes on the right again, outside the first one and on the same two pins: take the pins out, hang both loops into their slots, and push each pin through both.
+4. Glove on. **Face beside the launcher, never over the spring or in front of it:** if it slips out of the pliers it snaps to the front. First hang the line's loop in the fork with a bit of tape. Then pull the spring's loop back to the fork with pliers (about 1 kg), no finger in the fork. Pin through both loops, screw, the same way. The line hangs loose: if the steel ever breaks, the line catches the pieces.
+5. **Stop here. Nobody draws yet.** Read "A shot" aloud, then do the 10 minute test (the next part), once. ** Only when it is good go on to "A shot".** When five shots with one spring are good: the second spring goes on the left side in the same way. **Two springs are the normal case.** A third one not before 20 good shots with two, and only for a counted series of 5 to 10 shots: it loads the plastic above the rear feet the most. **Do the 10 minute test again with every spring you add.** The third one goes on the right again, outside the first one and on the same two pins: take the pins out, hang both loops into their slots, and push each pin through both.
 
 ![One spring on the right side: a pin at each end, a screw from above right behind each flat plate.](../../base/stages/4_launcher/img/spring.jpg "130 mm")
 
@@ -1038,12 +1045,10 @@ When: the tests without springs are passed, and **before the first spring goes o
 
 By hand only one thing holds the drawn spring: the one-way bearing in the big gear. So let it show that it holds, with nobody near.
 
-**First a pull test without springs.** Draw the sled half way with the crank and take the crank off. Hook a luggage scale to the yoke and pull it forward, along the rail, slowly, standing beside the rail and not in front of it: 5 kg before you use one spring, 10 kg before two, 15 kg before three. The sled may give up to 4 mm at the start, then it stands still. It slides: no springs, take the big gear out and look at the key and the rib. It gives more than 4 mm: the tape on the UNDERSIDE of the axle's rib is missing or worn, put on new tape (step 4).
-
-1. Everything as for a shot (read the next part first): free space, glasses, dummy in the half pipe, one spring.
-2. Draw until the front edge of the yoke is just past the first line. Red bar into the rear window. Mark the yoke's front edge on the rail with a thin pencil line.
-3. Everybody goes back 3 m, behind the launcher, for 10 minutes.
-4. Come back from behind and look at the pencil line. **The yoke has moved less than 1 mm: good.** Bar out and shoot the dummy. **It has moved more, or it creaks: the brake is bad, and the yoke may lean on the red bar. Then only the bar holds the springs. Never pull the bar out first.** Everybody stays behind. The adult at the crank brings the handle up at the front and pushes it down slowly until the yoke comes off the bar, and KEEPS PUSHING. The other hand takes the bar out (a little forward, then pull). Push on: it shoots. Springs off, send a photo, do not draw it again.
+1. Everything as for a shot (steps 1 to 4 of "A shot" say how to draw): free space, glasses, dummy in the half pipe, one spring.
+2. Draw until the front edge of the yoke is just past the first line. Handle light? One hand stays on the crank until the red bar is in: into the rear window, from the left, only by its handle, no finger in the window. Only now let go. Mark the yoke's front edge on the rail with a thin pencil line.
+3. Everybody goes back 3 m, behind the launcher, for 10 minutes. The adult and the one at the way in watch that nobody walks in front.
+4. Come back from behind and look at the pencil line. **The yoke has moved less than 1 mm: good.** Bar out and shoot the dummy. **It has moved more, or it creaks: the brake is bad, and the yoke may lean on the red bar. Then only the bar holds the springs. Never pull the bar out first.** Now the adult takes the crank, everybody else stays behind: brings the handle up at the front and pushes it down slowly until the yoke comes off the bar, and KEEPS PUSHING. The other hand takes the bar out (a little forward, then pull). Push on: it shoots. Springs off, send a photo, do not draw it again.
 
 ### A shot
 
@@ -1051,11 +1056,11 @@ Print the two cards from `docs/safety` first and keep them beside you: `TEST_DAY
 
 Where: outside on grass, or a hall, in daylight. Free space in front: **20 m long and 10 m wide** (5 m to each side), nobody in it. 15 m is enough only in front of a solid end: a brick wall, an earth bank or a closed fence, 2 m high, over the whole width, no window in it, nobody behind it. Launcher on its board on the ground, the heavy crate on the rear of the board. Put the box with the blanket where the dummy should land (table below), then look at the real distance and move it.
 
-1. Glasses on. Look round: nobody in front. Look at the spring pins: every flat plate tight, every screw in. Stand a thick board or the side of a strong box upright between the springs and your face; your arm reaches round it.
+1. Glasses on. Look round: nobody in front. Look at the spring pins: every flat plate tight, every screw in. Stand a thick board or the side of a strong box upright between the springs and your face, leaned on something heavy, nobody holds it; your arm reaches round it and you still see the first line.
 2. Sled at the front. Lay the dummy in the half pipe from above, its flat end against the yoke, its two side bumps over the edges.
 3. Stand on the LEFT, behind the crank, everybody else behind you. Now use the crank like a ratchet: handle to the front (it runs free that way), **push it DOWN** to its lowest point, bring it up at the front again, push it down again. Never push it over the top: there it would tip the launcher. **Never let go of the crank while springs are drawn.** Bring the handle up slowly with your hand until it turns light: now the brake holds. **It does not turn light?** The brake does not hold. Keep holding, do not bring it up. Push on, over the top and right round, until it shoots (the heavy crate must be on the board for that), then springs off. If you let go, the springs fall back 4 mm and hit the brake about three times as hard as they pull, and that is nearly all the brake can take. It slipped out of your hand once? Finish that shot with slow hands, springs off, take the gears out and look at the teeth, the two keys and the axle's rib before you draw again. With every push the dummy goes back by about 5 cm, together with the yoke.
 4. Count the pushes from the moment the dummy moves. The fourth push ends close to the first line, and in the fifth it flies, so go slowly now. Want to stop here? Front edge of the yoke just past the first line, red bar into the rear window. There is only ONE way to relax the springs: shoot the dummy. So never draw them when you could not shoot, and never leave them drawn for more than 10 minutes or in hot sun: the plastic gets soft.
-5. Red bar out. Call "Shot". Push on: it flies before this push is over. Your hand is low and far from the springs.
+5. The adult looks once more: nobody in front, and says "Clear". Red bar out. Call "Shot". Push on: it flies before this push is over. Your hand is low and far from the springs. **It does not fly, the crank breaks, the dummy falls out?** Handle up until it is light, then hands off: emergency card, box 4.
 6. Bar in, or sled at the front, before anybody goes near. Then measure from the front edge of the deck to where it first touched the ground.
 
 | Springs | Moving parts | Should fly (no line) | Good if between | Shots |
@@ -1066,7 +1071,7 @@ Where: outside on grass, or a hall, in daylight. Free space in front: **20 m lon
 
 These distances are calculated, nobody has measured them yet: the dummy without a line, the launcher on the ground. Later, tied to the line, it flies a little less far, because the drum brakes it.
 
-After every shot look at: **the inner corner above each rear foot** of the two side plates, the yoke's fork and lugs, the two ears of the front rail, the bumpers, the bridges on the deck, the screws, and the teeth of the sled. White lines, cracks or a gap that was not there before: stop and send a photo. A film from the side in slow motion with a ruler in the picture shows the speed (about 4, 6 and 7 m a second for 1, 2 and 3 springs).
+After every shot look at: **the inner corner above each rear foot** of the two side plates, the yoke's fork and lugs, the two ears of the front rail, the bumpers, the bridges on the deck, the screws, and the teeth of the sled. White lines, cracks or a gap that was not there before: stop and send a photo. **The thin line in each spring:** a bit of it hangs out at an end or between the turns? Sled at the front, pull it straight and push it back in before the next draw. A film from the side in slow motion with a ruler in the picture shows the speed (about 4, 6 and 7 m a second for 1, 2 and 3 springs).
 
 ### A day in the garden
 
@@ -1076,7 +1081,7 @@ After every shot look at: **the inner corner above each rear foot** of the two s
 - **Rain:** at the first drop shoot, or do not draw. Then a sheet over it. Never cover or carry a drawn launcher.
 - **Wet line:** wind it in slowly through a dry cloth, held with a glove, not near the drum. No shot before the test with 120 g and 30 g is good again.
 - **On the way:** springs and crank off, tape on line and gears. On arrival check all 8 screws of the side plates, both screws of the gear axle, and do the tests without springs.
-- **Crank:** everybody uses the right hand, the face stays away from the rail. Never alone: the first spring, the red bar out of a loaded launcher, watching the zone, and every emergency need two people.
+- **Crank:** everybody uses the right hand, the face stays away from the rail. Three people while a spring is on: one at the crank, the adult, one at the way in.
 
 ### Send back
 
@@ -1087,12 +1092,13 @@ After every shot look at: **the inner corner above each rear foot** of the two s
 | 1  backstop holds | always / slipped |
 | 1  red bar goes in and holds | yes / no |
 | Number of springs you have |  |
+| Hang test, 3 kg: length of each spring |  |
 | Distances, 5 shots each: with 1 spring |  |
 | with 2 springs |  |
 | with 3 springs |  |
 | Cracks, loose screws, worn places |  |
 
-**Passed** when every shot is in the range of the table, nothing cracked and nothing came loose. Take the springs off (sled at the front) before you put the launcher away. Never leave it in a car in the sun: the plastic gets soft and warps without looking broken. It happened? No spring goes on, all tests without springs once more.
+**Passed** when every shot is in the range of the table, nothing cracked and nothing came loose. **Springs off before you put the launcher away:** sled at the front, glasses, glove, face beside it. Hold the rear loop with the pliers, rear screw and pin out, let the loop go slowly to the front, then the front pin. Never leave it in a car in the sun: the plastic gets soft and warps without looking broken. It happened? No spring goes on, all tests without springs once more.
 
 
 
@@ -1917,6 +1923,13 @@ Phase `IDLE`, fields present. Or simply `curl http://192.168.4.1/status`.
 
 Bring back: the numbers from steps 1 to 5, 7 and 9. They go into `Tuning` and the REPORT.
 
+#### The "in the ground" limits (v4.9)
+
+The dart says "in the ground" from the drills' current. Its two numbers are guesses (`soilInMa` 250, `soilInMs` 1500 in `kedge_logic.h`).
+Before trusting them: run `/auto` in real soil and on a hard floor or a board, and write down `soil_mA`, `ground` and `ground_why` each
+time. The limit must lie between the two.
+
+
 
 # 7. Electronics and wiring (base and rover)
 
@@ -2332,7 +2345,7 @@ scan finds nothing: 0x40 and 0x4a only appear once the two sensors are wired.
 
 *From `firmware/dart/README.md`:*
 
-### KEDGE dart firmware v4.8 (dart v37, also runs v35 and v36)
+### KEDGE dart firmware v4.9 (dart v37, also runs v35 and v36)
 
 This is the program for the small computer in the dart (a Seeed XIAO ESP32S3, the thumbnail-sized board with the USB-C
 socket). After landing it turns the dart onto its belly if needed, drills it in, holds, lets go again when asked, records
@@ -2363,7 +2376,7 @@ the flight, and takes commands over WiFi.
 
 | Do | You should see | If not |
 |---|---|---|
-| Tools > Serial Monitor, 115200 baud, "No line ending", tap R | `KEDGE v4.8 (v37) ready. 1/! pods down/up  2/@ leg out/back  3/# drills in/out` | wrong port, or not 115200 |
+| Tools > Serial Monitor, 115200 baud, "No line ending", tap R | `KEDGE v4.9 (v37) ready. 1/! pods down/up  2/@ leg out/back  3/# drills in/out` | wrong port, or not 115200 |
 | type `z`, Enter | bare board: `0 device(s). Expect ...`. Wired dart: `I2C device at 0x40` (current sensor) and `0x4a` or `0x4b` (tilt sensor) | plug and USB out, check wires 25 to 32 |
 | type `b`, Enter (wired dart) | roll, pitch and about `1.00 g` when still | as above |
 | type `4`, Enter | `refused: no foot on this dart` | |
@@ -2454,6 +2467,8 @@ below 2 and do not pip install opencv-python (both broke things in August).
 *From `jetson/README.md`:*
 
 ## GrappStar rover software (Jetson)
+
+**State, December 2026:** installed and tried on the real Jetson with its webcam and with bare boards. A whole mission ran only against simulated machines. **Where to begin:** without a Jetson with the simulator, with one with section 9.1.
 
 This folder is the software that runs on the rover's Jetson Orin Nano. It talks to the base station (USB serial),
 the KEDGE dart (WiFi), and two cameras, and it serves the operator page in a web browser.
@@ -2772,7 +2787,7 @@ python3 -m grappstar dart release           # release sequence
 python3 -m grappstar dart flightlog         # download the last flight log
 ```
 
-Dart keys (firmware v4.8): `1` pods down, `!` pods up, `2` righting leg out (over the nose), `@` leg back (fold), `3` drills in,
+Dart keys (firmware v4.9): `1` pods down, `!` pods up, `2` righting leg out (over the nose), `@` leg back (fold), `3` drills in,
 `#` drills out. Quote the symbols in the shell, e.g. `dart key '!' --hold 1.0`. `4` and `$` do nothing: `no foot on this dart`.
 
 #### Tell the Jetson how the IMU sits in the dart
@@ -3019,12 +3034,12 @@ The mission steps, in order (the page highlights the current one; `base/spec/D51
 | FIRE | two confirmations; the base winds the line tight once more, and about 10 seconds later the dart flies | look at the line from 2 m away (closer only with the red safety bar in, in the window just in front of the yoke). Bar out, everyone behind the launcher: Fire, then FIRE NOW |
 | FLIGHT | waits for the dart to say LANDED (or the dart video to go still) | |
 | LANDING_ZONE | landing report, map, verdict; the base is told how much line is out | Anchor, or Retrieve and reshoot |
-| ANCHOR | the dart rights itself if it is not belly down (righting leg from its back, pods from a flank), then the pods go down with the drills turning while the base winds the line in gently | first answer "The winch pulls the rope now. Is everybody 2 m away from the rope and behind the launcher?" **Pull** starts it, **Wait** keeps everything still and asks again, no answer is no yes. From then on nobody goes to the dart. If it reports warnings (for example `tail_up`: the drills are not all the way in), choose Tow anyway or Release and reshoot. A pull over 5 N only when the dart says that its arms are all the way down (`arms_on_stops` true). If it does not (stopped half way, restarted, or a dart program before v4.7), only the small motor that folds the arms may be holding them, and a strong pull could break its gear, so that the dart can no longer let go. Choose Release and reshoot, or Pull gently: at most 5 N until the next shot. If it cannot right itself (NOT_UPRIGHT), Release and reshoot or Force anchor from the camera picture |
-| CHECK | a gentle test pull (15 N, or 5 N after Pull gently) must reach the check tension and hold it | the same question again: **Pull** or **Wait** |
+| ANCHOR | the dart rights itself if it is not belly down (righting leg from its back, pods from a flank), then the pods go down with the drills turning while the base winds the line in gently. Then the dart says whether it is in the ground (dart program 4.9) | first answer "The winch pulls the rope now. Is everybody 2 m away from the rope and behind the launcher?" **Pull** starts it, **Wait** keeps everything still and asks again, no answer is no yes. From then on nobody goes to the dart. **In the ground:** nothing to do. **NOT SURE** (with the reason): Release and reshoot (best), or Pull gently, at most 5 N until the next shot. A dart with an older program counts as not sure. **NOT in the ground:** Release and reshoot, or Use a hand anchor (the dart comes home and the mission ends). If it cannot right itself (NOT_UPRIGHT), Release and reshoot or Force anchor from the camera picture |
+| CHECK | a test pull (15 N, or 5 N when not sure) that counts only if the pull was really felt and the line stands still. At 12 N or less the base winds in gently instead of towing, because a low tow limit is reached by the motor's own start | the same question again: **Pull** or **Wait**. If it fails: Release and reshoot, or Retry (the dart lets go, anchors again and is checked again). After two failures the page says that the ground is probably too hard |
 | TOW | wind in up to the tow limit and hold; with the dart close the base lowers the limit, because the line then pushes the carriage back (how much it allows: `firmware/base/PROTOCOL.md`, "Close-tow cap"). So the page must know how many springs are really fitted. Never more than two thirds of the tipping pull, 15 N without the tipping test | Start pulling, then turn the wheels slowly while the line winds in, not faster than the line (about 5 cm each second). At each hold: Take up slack or Rover free. One person watches only the rear wheels. They lift: STOP |
 | RELEASE | base stops (the gearbox holds the line), then the dart unscrews and folds (about 12 s, in firm ground up to 3 minutes) | if it is not sure that its arms are up (`pods_time_limit`), the next step asks you to go and look |
 | RETRIEVE | the base reels the dart home at full speed down to 1.5 m, then slowly until it seats tail first in the carriage | if the dart did not say that its arms are folded: walk to it, lift it out and lay it down free, then it comes home with 5 N at most. Before every pull home the same question: **Pull** or **Wait** |
-| DONE | mission over; the log folder is shown | |
+| DONE | mission over; the log folder is shown. A mission that never held the rover ends as ABORTED, not DONE | |
 
 A NO GO verdict comes before the anchor: the dart is not anchored, so it comes straight home by RETRIEVE, and the
 next shot starts at AIM.
@@ -3208,24 +3223,25 @@ pull at the dart = k_n_per_a x (27 / radius of the line on the drum in mm) x (am
 
 The operator page refuses a tow until this is calibrated. You need: a luggage scale; a solid post (a tree, a fence post) about 5 m in front of
 the launcher; **something springy** that gives 5 to 15 cm when you pull it with 2.5 kg (a bungee cord, or strong rubber bands side by side:
-try it by hand first); two or three springs fitted, launcher empty, carriage at the front; safety glasses. Without the springy part the line
+try it by hand first); **no springs:** strong cord tied tight from the front spring pins to the pins on the fork, where the springs would sit (as in `docs/rover/MOUNTING_SHEET.pdf`, step 4), it
+holds the carriage at the front and nothing is loaded; launcher empty; a towel to lay over the line; safety glasses. Without the springy part the line
 goes tight with a jerk, and the numbers come out wrong. Do it with the launcher on its board and a heavy crate on it. Already on the rover?
 Then one person holds the rover from behind: 25 N at the rope can tip a small rover onto its nose.
 
 1. **Free current.** Section 3b once more, now that everything has run in.
 2. Free the drum: `set require_seated false`, `{"id":4,"cmd":"jog","dir":1,"ms":800}`, one time each time the drum has to be freed, never twice in a row.
    Look at the carriage after every jog: it must stand at the front against the soft bumpers. It has moved: no more jog, the launcher counts as
-   loaded, BENCH_TEST.md "When something binds". Pull about 5 m of line out. In a row: line, scale, springy part, post. Leave the line about 30 cm loose. Measure from the front of the launcher to the scale, for
+   loaded, BENCH_TEST.md "When something binds". **`stop` and yellow plug out before a hand goes to the line or the drum.** Pull about 5 m of line out. In a row: line, scale, springy part, post. Leave the line about 30 cm loose. Measure from the front of the launcher to the scale, for
    example 4.8 m: `{"id":5,"cmd":"set","key":"line_m","val":4.8}`.
-3. Stand beside the line, never in line with it. First a gentle one: `{"id":6,"cmd":"tow","max_n":10}`, wait for `LIMIT`. The scale should show about
+3. Towel over the line, 3 m to the side of it, nobody in line with it on either end: if something lets go, scale and rubber fly. Yellow plug in. First a gentle one: `{"id":6,"cmd":"tow","max_n":10}`, wait for `LIMIT`. The scale should show about
    1 kg. Over 2 kg the motor is much stronger than planned: `stop`, and send the numbers before you go on.
-4. Now the pull that counts. `stop`, free the drum, pull the line 30 cm loose again (hold it: it lets go with a jerk), set `line_m` again, then
+4. Now the pull that counts. `stop`, free the drum, yellow plug out, pull the line 30 cm loose again (hold it: it lets go with a jerk), set `line_m` again, then
    `{"id":7,"cmd":"tow","max_n":25}`. At `LIMIT` write down its `tension_n` and what the scale shows. The gearbox holds the line, so there is time.
 5. Step 4 three times, always from a loose line. Each time work out: scale in kg x 9.81 / `tension_n`. Take the middle one of the three.
 6. New value = old value x that number. Example: the scale shows 2.31 kg, `tension_n` 25.4: 2.31 x 9.81 / 25.4 = 0.89, and 16.6 x 0.89 = 14.8. `stop`, then
    `{"id":8,"cmd":"set","key":"k_n_per_a","val":14.8}` (your number, not this one).
 7. Check, again from a loose line: `{"id":9,"cmd":"tow","max_n":20}`. The scale should show 1.6 to 2.4 kg. If not: steps 4 to 6 once more.
-8. `stop`, free the drum, untie the scale, `set require_seated true`.
+8. `stop`, free the drum, yellow plug out, untie the scale, `set require_seated true`. **Take the cord off.** Two people look and say "cord off".
 
 `tension_offset_n` stays as it is.
 

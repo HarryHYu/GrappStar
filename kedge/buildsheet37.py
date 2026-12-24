@@ -77,6 +77,17 @@ P["0c"] = pic("0c", [], [(flip(M("frame")), (0, 0, 0), COL["frame"])] + [(flip(q
               [("one insert, on the floor of the hollow", (400, 40), tuple(flip(ins_near((23, 0, -12))).centroid + np.array([0, 0, 2.5]))), ("nose", (110, 420), (15, 0, 8))], w=800, h=700, size=32)
 P["1"] = pic("1", ["frame"], [("contacts_front_spring", (0, 0, 26)), ("contacts_rear_plate", (0, 0, 26)), *([("contact_bridge", (0, 0, 26)), ("spring_collar", (0, 0, 14))] if ELF else []), ("bms_2s", (0, -3, 30), NEW2)], (100, 0, 6), 300, 62, 38,
              [((61, 0, 34), (61, 0, 20)), ((138, 0, 34), (138, 0, 20))], [("plate on the soft bridge" if ELF else "plate (rear)", (260, 60), (138, 0, 22)), ("thin battery board, on edge", (600, 60), (88, 8, 27)), ("spring (front)", (960, 60), (61, 0, 22))])
+if ELF:                                                               # round 11: both ends of the battery bay close up, and the cells in their order
+    ORG = "#f0932b"
+    P["1f"] = pic("1f", ["frame"], [("contacts_front_spring", (0, 0, 22), "#8f979f"), ("spring_collar", (9, 0, 22))], (62, 0, 0), 92, 28, 38, [((68, -11, 24), (68, -11, 13))],
+                  [("spring, flat side to the wall", (330, 60), (59, 0, 17)), ("soft collar over its thin end", (860, 60), (69.6, 4, 16.5)), ("higher side up, longer corner to the left", (760, 700), (69.6, 8, 14.5))], w=1100, h=760, size=30)
+    P["1r"] = pic("1r", ["frame"], [("contact_bridge", (0, 0, 24)), ("contacts_rear_plate", (-9, 0, 24), "#8f979f")], (136, 0, 0), 92, 152, 40, [((131, -11, 24), (131, -11, 13))],
+                  [("soft bridge, legs to the wall", (330, 60), (136, 4, 19)), ("flat plate, between its raised edges", (800, 700), (127, 0, 15))], w=1100, h=760, size=30)
+    O_ = [("contacts_front_spring", -22, "#8f979f"), ("spring_collar", -16, NEW), ("cell_1", 0, "#7fb685"), ("cell_ring_1", 11, NEW), ("contacts_mid_strip", 19, "#8f979f"), ("cell_2", 29, "#9fcf8f"), ("cell_ring_2", 41, NEW), ("contacts_rear_plate", 49, "#8f979f"), ("contact_bridge", 58, NEW)]
+    at_ = lambda n: tuple(M(n).centroid + np.array([dict((a, b) for a, b, _ in O_)[n], 0, 0]))
+    P["7o"] = pic("7o", [], [(n, (d, 0, 0), c) for n, d, c in O_], (118, 0, -8), 330, 62, 24, [((40, 0, 22), (14, 0, 22))],
+                  [("NOSE this way", (1050, 130), (18, 0, 22)), ("spring", (1130, 330), at_("contacts_front_spring")), ("collar", (1120, 570), at_("spring_collar")), ("cell 1: FLAT end to the spring", (880, 700), (70, 9, -10)), ("soft ring", (690, 90), tuple(M("cell_ring_1").centroid + np.array([11, 0, 6]))),
+                   ("strip", (560, 180), tuple(M("contacts_mid_strip").centroid + np.array([19, 0, 6]))), ("cell 2: BUTTON to the plate", (440, 700), (150, 9, -10)), ("soft ring", (330, 230), tuple(M("cell_ring_2").centroid + np.array([41, 0, 6]))), ("plate", (120, 330), at_("contacts_rear_plate")), ("soft bridge", (120, 620), at_("contact_bridge"))], h=760, size=26)
 hold = ["leg_carrier", "n20_leg", "leg_shaft"]
 P["3"] = pic("3", IN, [("leg_carrier", (0, 0, -34)), ("n20_leg", (0, 0, -34), NEW2), ("leg_shaft", (0, 0, -34), "#8f979f"), (screw_near((23, 0, -14)), (0, 0, -52), "#8f979f")], (52, 0, -14), 270, 240, -14,
              [((45, 0, -44), (45, 0, -26))], [("holder with the motor", (260, 640), (33, 0, -40)), ("1 screw", (560, 700), (23, 0, -62)), ("nose", (160, 330), (15, 0, -5))])
@@ -136,6 +147,9 @@ sL, sR = screw_near((158, 14.85, 3.4)), screw_near((158, -14.85, 3.4))
 P["19"] = pic("19", IN + ["tow_line"], [("tail_plate", (24, 0, 0)), (sL, (46, 0, 0), "#8f979f"), (sR, (46, 0, 0), "#8f979f")], (158, 0, 0), 230, 34, 20, [((206, 0, 16), (190, 0, 16))],
               [("2 screws", (980, 560), tuple(sL.centroid + np.array([46, 0, 0]))), ("rope out of the middle slot", (280, 690), (190, 1.5, -3))])
 IN += ["tail_plate"]
+if ELF:
+    P["19k"] = pic("19k", [n for n in IN if n not in ("cover_top",)], [("on_key", (17, 0, 0), "#f2c200"), ("jst_plug", (17, 0, 0), "#d0021b")], (164, 1, -9), 105, 28, 22, [((186, 3, 0), (175, 3, 0))],
+                   [("thin finger into the slot", (900, 90), tuple(np.array([168, 9, -13]))), ("ON plug, its wire round the key", (820, 700), tuple(M("jst_plug").centroid + np.array([17, 0, 0]))), ("block: covers the charge socket", (270, 700), (175.4, -4, -12))], w=1100, h=760, size=28)
 P["20a"] = pic("20a", IN, [("righting_leg", (0, 0, 24))], (85, 0, 14), 340, 58, 34, [((60, 0, 60), (60, 0, 44))], [("the leg, from above", (900, 70), (70, 0, 44))])
 cp = M("leg_coupler_L")
 OFFL = [n for n in IN if n != "cap_L"]
@@ -192,8 +206,12 @@ bl = ([("box", R.WARN_DRILLS + " " + R.WARN_WAIT),
  ("p", "**Skip today:** 1, 2, 5, 6, 7, 8, 10, 11, 12 and 21. **How to take it apart again** is after step 22."),
  ("p", "**If a part stops:** push with your thumbs only, never with a hammer. Take it out again, look for the shiny spot, file a little there, try again. The table \"Too tight or too loose?\" in the cleaning sheet" + (" of the first plastic dart (KEDGE_v37_after_the_print)" if TEN else "") + " says where to file. "
        "**Screws:** stop as soon as the part lies flat. A screw must never pull a part into its place."),
+ *([("p", "**The black dart is first built DRY as well, exactly like this,** with the two card rolls and the rope. In that state come the bucket for each drill, the 8 kg on the rope and the first drops (run sheet section 9, page FIRST_DROPS). Then it comes apart once, and the third build starts.")] if ELF else []),
  ("h", "What is what"),
  ("img", P["names"], 150, "The big plate, seen from the front of the printer. The six-sided pieces are all the same, two are spares. In the first build the only small tool you need is the small round post (step 18)."),
+ *([("p", "**Third build: the parts come from five smaller files.** The black parts, the covers and the drills look as above. New, and only for the third build:"),
+      ("imgs", [(f"{PK}/pictures/3_dart_soft_parts_TPU.jpg", "The soft parts. The soft collar goes over the battery spring, the soft rings on the cells' buttons."), (f"{PK}/pictures/3_dart_key_of_the_ON_plug_PLA.jpg", "The key of the ON plug, printed twice: one is the spare.")], 174),
+      ("p", "**No metal tool near the spring or the cells**, only fingers and a wooden stick.")] if ELF else []),
  ("h", "Left or right?"),
  ("imgs", [(P["LRa"], "Nose pointing at you, tubes away from you. The arm's flat finger hangs down on the side of the body."), (P["LRb"], "One small dimple is left, two are right. The threads also lean the other way.")], 174),
  ("p", "Arms and caps are mirror images: a left one does not fit on the right. **The drills are mirror images too, but a drill fits on the wrong arm and nothing stops you:** count the small dimples. Write L and R on all of them with a pen now. The two round shafts are the same part, and so are the six-sided pieces."),
@@ -205,6 +223,7 @@ bl = ([("box", R.WARN_DRILLS + " " + R.WARN_WAIT),
  ("p", "**The iron burns:** hold only its handle, put it back in its stand each time, open a window, glasses on, an adult at home. **How:** soldering iron at 220 °C (280 °C for the black parts of the third build). Stand the insert straight on the hole, put the iron into it and let it sink slowly, with almost no force. Then hold something flat and metal on it for 10 seconds; the flat head of a screw fits into the side pockets. **Right when** a screw goes in straight by hand and the insert does not turn. Keep the other two inserts cold, they belong to the drills (step 14, second build)."),
  *step(1, "Battery contacts, battery board, the body's own wires (third build)", "1", 118,
        "Solder their wires on first. The spring goes to the front, the flat plate to the back, each drops into its rim from above. The thin battery board stands on edge at the left wall: let it down 3 mm further in, then move it out to the wall. The wires of the two white sockets go out through the square holes at the tail, the sockets are soldered on out there. **No battery cells yet.** They go in at step 7, keep their place in the middle free of wires."),
+ *([("imgs", [(P["1f"], "The front wall: spring and soft collar, both from above."), (P["1r"], "The rear wall: soft bridge first, then the flat plate.")], 174)] if ELF else []),
  ("h", "2  The two right-angle motors, on the table (second and third build)"),
  ("p", "**Tabs:** cut the two metal tabs on the back of both motors to about 2 mm and bend them flat, pointing outward, away from the little round bump in the middle. Uncut they stand in the way and the motor does not go into its pocket. Third build: solder a thin wire on each tab too, the wire leaving toward the bump."),
  ("p", "**Flat sides up:** each shaft has one flat side. It must look up when the motor stands with its box end up. You cannot turn these shafts by hand (never try with pliers, it breaks the gears). Hold two thin wires from **one normal AA battery (1.5 V, as in a TV remote)** to the two tabs for a moment, again and again, until the flat side looks up. **Never use a battery cell of the dart or the big battery of the rover for this:** they can burn when the two wires touch. The AA battery is too weak to turn the motor? Then use the small helper converter, as in docs/build/ELECTRONICS_BUILD.pdf, section 4.0 A."),
@@ -219,7 +238,7 @@ bl = ([("box", R.WARN_DRILLS + " " + R.WARN_WAIT),
  *step(5, "Sockets and capacitor (third build)", "5", 108, "Solder the capacitor's two wires on first and let them hang out of the tail on the right. The two white sockets go in from the tail, pins first, the side with the two slots toward the middle, until 1 mm still stands out."),
  ("h", "6  Wire the trays and test them on the table (third build)"),
  ("p", "No picture: this is soldering, the run sheet and the wiring guide show it. The two open frames (tray racks) hold the trays apart. Then the meter check, then the first power of the two trays alone, from the bench supply. **The bench supply and the battery cells are never connected at the same time.**"),
- *step("7, 8", "Battery cells and their soft clamps (third build)", "8", 112,
+ *step("7, 8", "Battery cells and their soft clamps (third build)", [("7o", 150), ("8", 100)] if ELF else "8", 112,
        "**Why only now:** from here on the battery board and the 3-pin socket are live, even with the loop plug out, and one small computer already died because it was wired with the battery on.",
        "**Loop plug out, bench supply unplugged and taken away. USB out.** **7:** cell 1 (front), flat end to the spring. Then the thin metal strip. Cell 2, button to the rear plate. **8:** the two soft clamps: hold each one 1 mm toward the cell, push it down between cell and wall, then outward under the lip into its seat. **Right when** nothing rattles. Then the voltage check (run sheet).",
        "**Charging:** only as in docs/build/ELECTRONICS_BUILD.pdf, section 4.10, and on docs/safety/BATTERY_CARD.pdf. The 3-pin socket is the bare cells, with no fuse: two of its pins joined can start a fire."),
@@ -252,6 +271,8 @@ bl = ([("box", R.WARN_DRILLS + " " + R.WARN_WAIT),
        "**How:** bend the third paperclip round the small round post into a half ring and cut the rest off. Lay the last 6 mm of the rope along the outside of the ring and wrap thin tape round both. Push the free end of the ring into the left hole and keep following the curve until it comes out on the right. Pull the rope through, about 15 cm. (The two printed rope needles do the same job, they are the spares.)"),
  *step(19, "Tail cover (all three builds)", "19", 118, "The two deep round pockets for the screw heads are outside, the big opening is at the bottom. Rope in? Both ends go through the slot in the middle first. The small tongues of the trays go into the cover. Two screws. **Right when** it lies flat all round. If not, a tray or a cover is not pushed in all the way.",
        "Then tie the rope to itself close behind the dart, with a loop knot that does not slip (a bowline). On the test dart pull no more than 4 kg."),
+ *([("img", P["19k"], 100, "Third build: the ON plug sits in its key. The key goes in only with the tail cover on."),
+      ("p", "**Key in: the dart is ON** and the charge socket is covered. So not now: only when the run sheet says so. Key out: the cap goes on the charge socket. **Look at the thin finger every time.** Bent or broken: throw the key away, take the spare.")] if ELF else []),
  *step(20, "Righting leg (all three builds)", "20a", 104, "Lay the leg down from above: the wide end over the tail, the two ears into the gaps at the front. The caps stay on for this."),
  ("img", P["20b"], 104, None),
  ("p", "**Now one side after the other.** Unscrew that hinge cap and pull it straight out; hold the arm, it stays on its shaft. Turn the same screw 3 or 4 turns into the small hole of a six-sided piece: now it is a handle. Push the piece straight in along the open groove, through the leg's ear, the end with the bigger hole first. "

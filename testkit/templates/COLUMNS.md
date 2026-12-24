@@ -74,10 +74,11 @@ Words like `slid` have to be typed as they stand here.
 | `leg` * | The dart's leg |  | `on` on, folded on its back, `off` taken off, `none` plough, scoop or plain anchor, has no leg |
 | `rope_height_cm` * | Height of the scale's hook above the ground | cm | 0 to 250 |
 | `rope_dist_cm` * | From the hook to the dart or plough, along the ground | cm | 50 to 1500 |
-| `limit_kg` * | Your limit: 4 for the PLA dart, 8 for the strong one, plough and scoop the same as the dart on that day | kg | 1 to 8 |
+| `limit_kg` * | Your limit: 4 for both darts, plough and scoop the same | kg | 1 to 4 |
 | `nr` * | Number of this try |  | 1 to 999 |
 | `guess` | Your own guess | kg | 0 to 100 |
 | `depth_mm` | Drills in the ground before the pull | mm | 0 to 150 |
+| `tip_side_mm` | Only the dart: how far the stick's tip went sideways at 1.5 kg, in dry sand at 0.5 kg | mm | 0 to 400 |
 | `peak5_kg` | Number 1: highest number before it had moved 5 cm | kg | 0 to 12 |
 | `peak_kg` | Number 2: highest number in the whole film, up to 120 cm | kg | 0 to 12 |
 | `stopped_by` * | What ended the pull |  | `nose_up` the nose came up first, then it let go, `slid` it slid back flat and came out, `moved_120` it had moved 120 cm, I stopped, `limit` it held, I stopped at the limit, `broke` something broke or slipped in the anchor, `arms_short` arms not fully down on their stops, no pull, `not_in` the drills never went in, no pull |
@@ -533,11 +534,11 @@ Words like `slid` have to be typed as they stand here.
 |---|---|---|---|
 | `date` * | Date |  | 2026-12-28 |
 | `place` | Place |  | words |
-| `material` * | What is in the tin? |  | `salt` table salt, `sand` dry sand, `sugar`, `rice` |
-| `start` * | How it starts |  | `air30` A. dropped from 30 cm, `hand` B. set down by hand, `coins` C. by hand, 8 g of coins on top, `air100` D. dropped from 1 m |
+| `material` * | What is in the tin? |  | `salt` table salt, `sand` dry sand, `sugar` |
+| `start` * | How it starts |  | `air30` A. dropped from 30 cm, `hand` B. laid down by hand, `coins` C. by hand, 8 g of coins on top, `coins30` E. dropped from 30 cm with the coins, only if A failed, `air100` dropped from 1 m, not asked any more |
 | `nr` * | Number of this try |  | 1 to 999 |
 | `guess` * | Your own guess, how many of 10 | bites | 0 to 10 |
-| `bite` * | Bitten? |  | `yes` bitten: the mark moved less than 1 cm, `upside` upside down, hoop below, `slid` it slid, or in doubt |
+| `bite` * | Bitten? |  | `yes` yes: mark under 1 cm, stands still, not on its hoop, `upside` no: it lies on its hoop, `slid` no: it slid, still creeps, or in doubt |
 | `film` | Name of the film or photo, only the name |  | words |
 | `note` | Note |  | words |
 | `left_out` | Leave this try out of the sums? |  | `no`, `yes` |

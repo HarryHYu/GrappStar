@@ -1,0 +1,1810 @@
+{
+"nose|dug bed|3.1": {
+"mm": 13.4,
+"N": 137.85,
+"g": 55.62940525567734,
+"share": {
+"nose": 127.9,
+"camera_dummy": 9.9
+},
+"drill": {}
+},
+"nose|dug bed|4.4": {
+"mm": 21.0,
+"N": 187.575,
+"g": 75.69594262483625,
+"share": {
+"frame": 3.7,
+"nose": 173.0,
+"camera_dummy": 9.9
+},
+"drill": {}
+},
+"nose|dug bed|5.0": {
+"mm": 24.8,
+"N": 187.9125,
+"g": 75.83214084227399,
+"share": {
+"frame": 3.9,
+"cover_belly": 1.1,
+"nose": 173.0,
+"camera_dummy": 9.9
+},
+"drill": {}
+},
+"nose|dug bed|6.5": {
+"mm": 34.300000000000004,
+"N": 262.2,
+"g": 105.81088181384547,
+"share": {
+"frame": 45.6,
+"cover_belly": 1.1,
+"nose": 173.0,
+"cap_L": 13.8,
+"cap_R": 13.5,
+"camera_dummy": 9.9,
+"righting_leg": 5.3
+},
+"drill": {}
+},
+"nose|dug bed|8.0": {
+"mm": 44.7,
+"N": 275.09999999999997,
+"g": 111.01668034702095,
+"share": {
+"frame": 54.0,
+"cover_belly": 1.1,
+"nose": 173.0,
+"cap_L": 14.1,
+"cap_R": 13.8,
+"camera_dummy": 9.9,
+"righting_leg": 5.4,
+"drill_leg_L": 1.9,
+"drill_leg_R": 1.9
+},
+"drill": {}
+},
+"nose|moist lawn|3.1": {
+"mm": 5.4,
+"N": 280.625,
+"g": 113.24629561026084,
+"share": {
+"nose": 247.5,
+"camera_dummy": 33.1
+},
+"drill": {}
+},
+"nose|moist lawn|4.4": {
+"mm": 9.3,
+"N": 363.5,
+"g": 146.69052455885904,
+"share": {
+"nose": 330.4,
+"camera_dummy": 33.1
+},
+"drill": {}
+},
+"nose|moist lawn|5.0": {
+"mm": 11.200000000000001,
+"N": 407.875,
+"g": 164.59806796270874,
+"share": {
+"nose": 374.8,
+"camera_dummy": 33.1
+},
+"drill": {}
+},
+"nose|moist lawn|6.5": {
+"mm": 15.9,
+"N": 518.0,
+"g": 209.03904187479773,
+"share": {
+"nose": 484.9,
+"camera_dummy": 33.1
+},
+"drill": {}
+},
+"nose|moist lawn|8.0": {
+"mm": 20.700000000000003,
+"N": 621.0,
+"g": 250.60472008542354,
+"share": {
+"frame": 11.1,
+"nose": 576.6,
+"camera_dummy": 33.1
+},
+"drill": {}
+},
+"nose|settled soil|3.1": {
+"mm": 3.1,
+"N": 473.5,
+"g": 191.0810546867118,
+"share": {
+"nose": 407.2,
+"camera_dummy": 66.2
+},
+"drill": {}
+},
+"nose|settled soil|4.4": {
+"mm": 5.4,
+"N": 561.25,
+"g": 226.4925912205217,
+"share": {
+"nose": 495.0,
+"camera_dummy": 66.2
+},
+"drill": {}
+},
+"nose|settled soil|5.0": {
+"mm": 6.7,
+"N": 611.25,
+"g": 246.67010491500022,
+"share": {
+"nose": 545.0,
+"camera_dummy": 66.2
+},
+"drill": {}
+},
+"nose|settled soil|6.5": {
+"mm": 9.9,
+"N": 754.25,
+"g": 304.37779408120883,
+"share": {
+"nose": 688.0,
+"camera_dummy": 66.2
+},
+"drill": {}
+},
+"nose|settled soil|8.0": {
+"mm": 13.200000000000001,
+"N": 908.75,
+"g": 366.7263113971475,
+"share": {
+"nose": 842.5,
+"camera_dummy": 66.2
+},
+"drill": {}
+},
+"nose|dry hard|3.1": {
+"mm": 1.7000000000000002,
+"N": 851.0,
+"g": 343.42128308002486,
+"share": {
+"nose": 718.5,
+"camera_dummy": 132.5
+},
+"drill": {}
+},
+"nose|dry hard|4.4": {
+"mm": 3.1,
+"N": 947.0,
+"g": 382.1621093734236,
+"share": {
+"nose": 814.5,
+"camera_dummy": 132.5
+},
+"drill": {}
+},
+"nose|dry hard|5.0": {
+"mm": 3.8000000000000003,
+"N": 998.5,
+"g": 402.94494847873653,
+"share": {
+"nose": 866.0,
+"camera_dummy": 132.5
+},
+"drill": {}
+},
+"nose|dry hard|6.5": {
+"mm": 5.800000000000001,
+"N": 1151.5,
+"g": 464.6881403838409,
+"share": {
+"nose": 1019.0,
+"camera_dummy": 132.5
+},
+"drill": {}
+},
+"nose|dry hard|8.0": {
+"mm": 8.0,
+"N": 1336.0,
+"g": 539.1431659164667,
+"share": {
+"nose": 1203.5,
+"camera_dummy": 132.5
+},
+"drill": {}
+},
+"tail|dug bed|3.1": {
+"mm": 7.4,
+"N": 194.4,
+"g": 78.45017324413257,
+"share": {
+"frame": 14.9,
+"tail_plate": 160.7,
+"cover_belly": 6.9,
+"righting_leg": 9.1,
+"drill_leg_L_auger": 1.3,
+"drill_leg_R_auger": 1.4
+},
+"drill": {}
+},
+"tail|dug bed|4.4": {
+"mm": 13.5,
+"N": 218.6625,
+"g": 88.2413117643783,
+"share": {
+"frame": 27.1,
+"tail_plate": 160.7,
+"cover_belly": 8.0,
+"righting_leg": 9.1,
+"drill_leg_L_auger": 6.9,
+"drill_leg_R_auger": 6.9
+},
+"drill": {}
+},
+"tail|dug bed|5.0": {
+"mm": 16.7,
+"N": 226.1625,
+"g": 91.26793881855006,
+"share": {
+"frame": 28.8,
+"tail_plate": 160.7,
+"cover_belly": 8.0,
+"righting_leg": 9.1,
+"drill_leg_L_auger": 9.8,
+"drill_leg_R_auger": 9.7
+},
+"drill": {}
+},
+"tail|dug bed|6.5": {
+"mm": 26.0,
+"N": 245.21249999999998,
+"g": 98.9555715361464,
+"share": {
+"frame": 30.2,
+"tail_plate": 160.7,
+"cover_belly": 8.0,
+"righting_leg": 9.1,
+"drill_leg_L_auger": 18.6,
+"drill_leg_R_auger": 18.6
+},
+"drill": {}
+},
+"tail|dug bed|8.0": {
+"mm": 37.300000000000004,
+"N": 246.0375,
+"g": 99.2885005121053,
+"share": {
+"frame": 30.2,
+"tail_plate": 160.7,
+"cover_belly": 8.0,
+"righting_leg": 9.1,
+"drill_leg_L_auger": 19.0,
+"drill_leg_R_auger": 19.1
+},
+"drill": {}
+},
+"tail|moist lawn|3.1": {
+"mm": 2.6,
+"N": 533.25,
+"g": 215.19318355161366,
+"share": {
+"tail_plate": 505.9,
+"righting_leg": 27.4
+},
+"drill": {}
+},
+"tail|moist lawn|4.4": {
+"mm": 4.800000000000001,
+"N": 634.375,
+"g": 256.0022049986965,
+"share": {
+"frame": 44.9,
+"tail_plate": 535.6,
+"cover_belly": 21.2,
+"righting_leg": 30.2,
+"drill_leg_L_auger": 1.2,
+"drill_leg_R_auger": 1.1
+},
+"drill": {}
+},
+"tail|moist lawn|5.0": {
+"mm": 5.9,
+"N": 639.75,
+"g": 258.17128772085294,
+"share": {
+"frame": 46.9,
+"tail_plate": 535.6,
+"cover_belly": 22.9,
+"righting_leg": 30.2,
+"drill_leg_L_auger": 2.0,
+"drill_leg_R_auger": 2.1
+},
+"drill": {}
+},
+"tail|moist lawn|6.5": {
+"mm": 9.3,
+"N": 658.5,
+"g": 265.7378553562824,
+"share": {
+"frame": 51.8,
+"tail_plate": 535.6,
+"cover_belly": 23.1,
+"righting_leg": 30.4,
+"drill_leg_L_auger": 8.8,
+"drill_leg_R_auger": 8.9
+},
+"drill": {}
+},
+"tail|moist lawn|8.0": {
+"mm": 13.3,
+"N": 726.125,
+"g": 293.02794262806464,
+"share": {
+"frame": 89.4,
+"tail_plate": 535.6,
+"cover_belly": 26.6,
+"righting_leg": 30.4,
+"drill_leg_L_auger": 22.1,
+"drill_leg_R_auger": 22.0
+},
+"drill": {}
+},
+"tail|settled soil|3.1": {
+"mm": 1.4000000000000001,
+"N": 950.25,
+"g": 383.4736477635647,
+"share": {
+"tail_plate": 950.2
+},
+"drill": {}
+},
+"tail|settled soil|4.4": {
+"mm": 2.7,
+"N": 1070.75,
+"g": 432.10145576725796,
+"share": {
+"tail_plate": 1014.2,
+"righting_leg": 56.5
+},
+"drill": {}
+},
+"tail|settled soil|5.0": {
+"mm": 3.3000000000000003,
+"N": 1119.5,
+"g": 451.7745316193746,
+"share": {
+"tail_plate": 1059.8,
+"righting_leg": 59.8
+},
+"drill": {}
+},
+"tail|settled soil|6.5": {
+"mm": 5.1000000000000005,
+"N": 1272.5,
+"g": 513.5177235244789,
+"share": {
+"frame": 91.5,
+"tail_plate": 1071.2,
+"cover_belly": 43.5,
+"righting_leg": 60.5,
+"drill_leg_L_auger": 2.8,
+"drill_leg_R_auger": 3.0
+},
+"drill": {}
+},
+"tail|settled soil|8.0": {
+"mm": 7.300000000000001,
+"N": 1295.0,
+"g": 522.5976046869943,
+"share": {
+"frame": 99.0,
+"tail_plate": 1071.2,
+"cover_belly": 46.2,
+"righting_leg": 60.8,
+"drill_leg_L_auger": 8.2,
+"drill_leg_R_auger": 9.5
+},
+"drill": {}
+},
+"tail|dry hard|3.1": {
+"mm": 0.8,
+"N": 1803.0,
+"g": 727.6011438228963,
+"share": {
+"tail_plate": 1803.0
+},
+"drill": {}
+},
+"tail|dry hard|4.4": {
+"mm": 1.4000000000000001,
+"N": 1900.5,
+"g": 766.9472955271294,
+"share": {
+"tail_plate": 1900.5
+},
+"drill": {}
+},
+"tail|dry hard|5.0": {
+"mm": 1.8,
+"N": 1958.5,
+"g": 790.3532114127246,
+"share": {
+"tail_plate": 1958.5
+},
+"drill": {}
+},
+"tail|dry hard|6.5": {
+"mm": 2.9000000000000004,
+"N": 2157.0,
+"g": 870.4579407798044,
+"share": {
+"tail_plate": 2039.5,
+"righting_leg": 117.5
+},
+"drill": {}
+},
+"tail|dry hard|8.0": {
+"mm": 4.1000000000000005,
+"N": 2371.0,
+"g": 956.8176993921726,
+"share": {
+"frame": 102.0,
+"tail_plate": 2142.5,
+"righting_leg": 120.5,
+"drill_leg_L_auger": 3.0,
+"drill_leg_R_auger": 3.0
+},
+"drill": {}
+},
+"flank|dug bed|3.1": {
+"mm": 8.8,
+"N": 239.73749999999998,
+"g": 96.74613378660099,
+"share": {
+"frame": 1.2,
+"cap_L": 47.6,
+"drill_leg_L": 12.7,
+"drill_leg_L_auger": 178.2
+},
+"drill": {
+"drill_leg_L_auger": [
+128.3,
+4039
+],
+"drill_leg_R_auger": [
+0.0,
+0
+]
+}
+},
+"flank|dug bed|4.4": {
+"mm": 13.5,
+"N": 327.7125,
+"g": 132.24846913203598,
+"share": {
+"frame": 69.0,
+"tail_plate": 7.9,
+"nose": 8.3,
+"cap_L": 47.6,
+"drill_leg_L": 12.7,
+"drill_leg_L_auger": 182.1
+},
+"drill": {
+"drill_leg_L_auger": [
+132.2,
+4258
+],
+"drill_leg_R_auger": [
+0.0,
+0
+]
+}
+},
+"flank|dug bed|5.0": {
+"mm": 15.5,
+"N": 379.05,
+"g": 152.96573131784183,
+"share": {
+"frame": 94.2,
+"tail_plate": 11.7,
+"nose": 21.2,
+"cap_L": 47.6,
+"righting_leg": 1.1,
+"drill_leg_L": 21.1,
+"drill_leg_L_auger": 182.1
+},
+"drill": {
+"drill_leg_L_auger": [
+132.2,
+4258
+],
+"drill_leg_R_auger": [
+0.0,
+0
+]
+}
+},
+"flank|dug bed|6.5": {
+"mm": 20.1,
+"N": 805.35,
+"g": 324.99921307696593,
+"share": {
+"frame": 417.9,
+"tail_plate": 17.9,
+"cover_top": 12.7,
+"cover_belly": 44.4,
+"nose": 57.5,
+"cap_L": 47.6,
+"righting_leg": 4.1,
+"drill_leg_L": 21.1,
+"drill_leg_L_auger": 182.1
+},
+"drill": {
+"drill_leg_L_auger": [
+132.2,
+4258
+],
+"drill_leg_R_auger": [
+0.0,
+0
+]
+}
+},
+"flank|dug bed|8.0": {
+"mm": 23.3,
+"N": 881.775,
+"g": 355.84054275897637,
+"share": {
+"frame": 417.9,
+"tail_plate": 19.4,
+"cover_top": 27.5,
+"cover_belly": 77.3,
+"nose": 77.8,
+"cap_L": 47.6,
+"righting_leg": 10.9,
+"drill_leg_L": 21.1,
+"drill_leg_L_auger": 182.1
+},
+"drill": {
+"drill_leg_L_auger": [
+132.2,
+4258
+],
+"drill_leg_R_auger": [
+0.0,
+0
+]
+}
+},
+"flank|moist lawn|3.1": {
+"mm": 4.6000000000000005,
+"N": 516.75,
+"g": 208.53460403243577,
+"share": {
+"cap_L": 157.5,
+"drill_leg_L": 23.6,
+"drill_leg_L_auger": 335.6
+},
+"drill": {
+"drill_leg_L_auger": [
+188.0,
+3395
+],
+"drill_leg_R_auger": [
+0.0,
+0
+]
+}
+},
+"flank|moist lawn|4.4": {
+"mm": 6.7,
+"N": 708.875,
+"g": 286.06670040346955,
+"share": {
+"frame": 3.9,
+"cap_L": 158.8,
+"drill_leg_L": 40.4,
+"drill_leg_L_auger": 505.9
+},
+"drill": {
+"drill_leg_L_auger": [
+348.4,
+9683
+],
+"drill_leg_R_auger": [
+0.0,
+0
+]
+}
+},
+"flank|moist lawn|5.0": {
+"mm": 7.6000000000000005,
+"N": 767.875,
+"g": 309.87616656295427,
+"share": {
+"frame": 4.1,
+"cap_L": 158.8,
+"drill_leg_L": 42.2,
+"drill_leg_L_auger": 562.8
+},
+"drill": {
+"drill_leg_L_auger": [
+396.5,
+11863
+],
+"drill_leg_R_auger": [
+0.0,
+0
+]
+}
+},
+"flank|moist lawn|6.5": {
+"mm": 10.4,
+"N": 811.125,
+"g": 327.32971590867817,
+"share": {
+"frame": 5.0,
+"cap_L": 158.8,
+"drill_leg_L": 42.4,
+"drill_leg_L_auger": 605.0
+},
+"drill": {
+"drill_leg_L_auger": [
+438.8,
+14089
+],
+"drill_leg_R_auger": [
+0.0,
+0
+]
+}
+},
+"flank|moist lawn|8.0": {
+"mm": 13.3,
+"N": 1076.25,
+"g": 434.32098227365066,
+"share": {
+"frame": 219.1,
+"tail_plate": 24.8,
+"nose": 24.2,
+"cap_L": 158.8,
+"drill_leg_L": 42.4,
+"drill_leg_L_auger": 607.0
+},
+"drill": {
+"drill_leg_L_auger": [
+440.8,
+14193
+],
+"drill_leg_R_auger": [
+0.0,
+0
+]
+}
+},
+"flank|settled soil|3.1": {
+"mm": 3.3000000000000003,
+"N": 809.0,
+"g": 326.47217157666284,
+"share": {
+"cap_L": 252.2,
+"drill_leg_L": 41.2,
+"drill_leg_L_auger": 515.5
+},
+"drill": {
+"drill_leg_L_auger": [
+253.5,
+3037
+],
+"drill_leg_R_auger": [
+0.0,
+0
+]
+}
+},
+"flank|settled soil|4.4": {
+"mm": 4.6000000000000005,
+"N": 1033.5,
+"g": 417.06920806487153,
+"share": {
+"cap_L": 315.0,
+"drill_leg_L": 47.2,
+"drill_leg_L_auger": 671.2
+},
+"drill": {
+"drill_leg_L_auger": [
+376.0,
+6789
+],
+"drill_leg_R_auger": [
+0.0,
+0
+]
+}
+},
+"flank|settled soil|5.0": {
+"mm": 5.300000000000001,
+"N": 1148.0,
+"g": 463.2757144252273,
+"share": {
+"cap_L": 317.2,
+"drill_leg_L": 49.5,
+"drill_leg_L_auger": 781.2
+},
+"drill": {
+"drill_leg_L_auger": [
+483.8,
+10316
+],
+"drill_leg_R_auger": [
+0.0,
+0
+]
+}
+},
+"flank|settled soil|6.5": {
+"mm": 7.0,
+"N": 1485.25,
+"g": 599.3730442944851,
+"share": {
+"frame": 8.0,
+"cap_L": 317.5,
+"drill_leg_L": 82.2,
+"drill_leg_L_auger": 1077.5
+},
+"drill": {
+"drill_leg_L_auger": [
+745.2,
+21268
+],
+"drill_leg_R_auger": [
+0.0,
+0
+]
+}
+},
+"flank|settled soil|8.0": {
+"mm": 8.700000000000001,
+"N": 1592.75,
+"g": 642.754698737614,
+"share": {
+"frame": 8.2,
+"cap_L": 317.5,
+"drill_leg_L": 84.8,
+"drill_leg_L_auger": 1182.2
+},
+"drill": {
+"drill_leg_L_auger": [
+849.8,
+26656
+],
+"drill_leg_R_auger": [
+0.0,
+0
+]
+}
+},
+"flank|dry hard|3.1": {
+"mm": 2.2,
+"N": 854.0,
+"g": 344.6319339016935,
+"share": {
+"drill_leg_L": 68.5,
+"drill_leg_L_auger": 785.5
+},
+"drill": {
+"drill_leg_L_auger": [
+348.0,
+2431
+],
+"drill_leg_R_auger": [
+0.0,
+0
+]
+}
+},
+"flank|dry hard|4.4": {
+"mm": 3.3000000000000003,
+"N": 1618.0,
+"g": 652.9443431533257,
+"share": {
+"cap_L": 504.5,
+"drill_leg_L": 82.5,
+"drill_leg_L_auger": 1031.0
+},
+"drill": {
+"drill_leg_L_auger": [
+507.0,
+6074
+],
+"drill_leg_R_auger": [
+0.0,
+0
+]
+}
+},
+"flank|dry hard|5.0": {
+"mm": 3.7,
+"N": 1744.0,
+"g": 703.7916776634116,
+"share": {
+"cap_L": 568.5,
+"drill_leg_L": 85.5,
+"drill_leg_L_auger": 1090.0
+},
+"drill": {
+"drill_leg_L_auger": [
+565.0,
+8201
+],
+"drill_leg_R_auger": [
+0.0,
+0
+]
+}
+},
+"flank|dry hard|6.5": {
+"mm": 4.9,
+"N": 2167.0,
+"g": 874.4934435187,
+"share": {
+"cap_L": 634.5,
+"drill_leg_L": 97.5,
+"drill_leg_L_auger": 1435.0
+},
+"drill": {
+"drill_leg_L_auger": [
+840.0,
+16327
+],
+"drill_leg_R_auger": [
+0.0,
+0
+]
+}
+},
+"flank|dry hard|8.0": {
+"mm": 6.0,
+"N": 2578.5,
+"g": 1040.5543812242583,
+"share": {
+"cap_L": 635.0,
+"drill_leg_L": 103.5,
+"drill_leg_L_auger": 1840.0
+},
+"drill": {
+"drill_leg_L_auger": [
+1210.0,
+29981
+],
+"drill_leg_R_auger": [
+0.0,
+0
+]
+}
+},
+"belly|dug bed|3.1": {
+"mm": 3.6,
+"N": 507.78749999999997,
+"g": 204.91778470270046,
+"share": {
+"tail_plate": 1.2,
+"cover_belly": 488.3,
+"nose": 17.3
+},
+"drill": {
+"drill_leg_L_auger": [
+0.0,
+0
+],
+"drill_leg_R_auger": [
+0.0,
+0
+]
+}
+},
+"belly|dug bed|4.4": {
+"mm": 5.800000000000001,
+"N": 590.475,
+"g": 238.28634797494436,
+"share": {
+"frame": 12.7,
+"tail_plate": 3.8,
+"cover_belly": 540.6,
+"nose": 33.4
+},
+"drill": {
+"drill_leg_L_auger": [
+0.0,
+0
+],
+"drill_leg_R_auger": [
+0.0,
+0
+]
+}
+},
+"belly|dug bed|5.0": {
+"mm": 7.0,
+"N": 618.1125,
+"g": 249.43946866956736,
+"share": {
+"frame": 29.1,
+"tail_plate": 5.2,
+"cover_belly": 540.6,
+"nose": 43.2
+},
+"drill": {
+"drill_leg_L_auger": [
+0.0,
+0
+],
+"drill_leg_R_auger": [
+0.0,
+0
+]
+}
+},
+"belly|dug bed|6.5": {
+"mm": 10.4,
+"N": 673.425,
+"g": 271.76084319408426,
+"share": {
+"frame": 49.7,
+"tail_plate": 11.7,
+"cover_belly": 540.6,
+"nose": 71.5
+},
+"drill": {
+"drill_leg_L_auger": [
+0.0,
+0
+],
+"drill_leg_R_auger": [
+0.0,
+0
+]
+}
+},
+"belly|dug bed|8.0": {
+"mm": 14.3,
+"N": 718.5,
+"g": 289.9508717896567,
+"share": {
+"frame": 65.1,
+"tail_plate": 22.3,
+"cover_belly": 540.6,
+"nose": 88.5,
+"drill_leg_L": 1.1,
+"drill_leg_R": 1.0
+},
+"drill": {
+"drill_leg_L_auger": [
+0.0,
+0
+],
+"drill_leg_R_auger": [
+0.0,
+0
+]
+}
+},
+"belly|moist lawn|3.1": {
+"mm": 1.6,
+"N": 1137.75,
+"g": 459.13932411785925,
+"share": {
+"cover_belly": 1119.6,
+"nose": 18.1
+},
+"drill": {
+"drill_leg_L_auger": [
+0.0,
+0
+],
+"drill_leg_R_auger": [
+0.0,
+0
+]
+}
+},
+"belly|moist lawn|4.4": {
+"mm": 2.6,
+"N": 1431.75,
+"g": 577.7831046413932,
+"share": {
+"frame": 1.5,
+"cover_belly": 1392.9,
+"nose": 36.8
+},
+"drill": {
+"drill_leg_L_auger": [
+0.0,
+0
+],
+"drill_leg_R_auger": [
+0.0,
+0
+]
+}
+},
+"belly|moist lawn|5.0": {
+"mm": 3.0,
+"N": 1543.875,
+"g": 623.0311791012612,
+"share": {
+"frame": 2.2,
+"tail_plate": 2.4,
+"cover_belly": 1494.6,
+"nose": 44.6
+},
+"drill": {
+"drill_leg_L_auger": [
+0.0,
+0
+],
+"drill_leg_R_auger": [
+0.0,
+0
+]
+}
+},
+"belly|moist lawn|6.5": {
+"mm": 4.3,
+"N": 1843.5,
+"g": 743.9449299154239,
+"share": {
+"frame": 3.2,
+"tail_plate": 5.9,
+"cover_belly": 1760.9,
+"nose": 73.5
+},
+"drill": {
+"drill_leg_L_auger": [
+0.0,
+0
+],
+"drill_leg_R_auger": [
+0.0,
+0
+]
+}
+},
+"belly|moist lawn|8.0": {
+"mm": 5.800000000000001,
+"N": 1968.25,
+"g": 794.2878265831479,
+"share": {
+"frame": 42.2,
+"tail_plate": 12.6,
+"cover_belly": 1801.9,
+"nose": 111.5
+},
+"drill": {
+"drill_leg_L_auger": [
+0.0,
+0
+],
+"drill_leg_R_auger": [
+0.0,
+0
+]
+}
+},
+"belly|settled soil|3.1": {
+"mm": 1.0,
+"N": 1802.5,
+"g": 727.3993686859516,
+"share": {
+"cover_belly": 1784.8,
+"nose": 17.8
+},
+"drill": {
+"drill_leg_L_auger": [
+0.0,
+0
+],
+"drill_leg_R_auger": [
+0.0,
+0
+]
+}
+},
+"belly|settled soil|4.4": {
+"mm": 1.6,
+"N": 2275.5,
+"g": 918.2786482357185,
+"share": {
+"cover_belly": 2239.2,
+"nose": 36.2
+},
+"drill": {
+"drill_leg_L_auger": [
+0.0,
+0
+],
+"drill_leg_R_auger": [
+0.0,
+0
+]
+}
+},
+"belly|settled soil|5.0": {
+"mm": 1.9000000000000001,
+"N": 2475.75,
+"g": 999.0895905821051,
+"share": {
+"cover_belly": 2429.2,
+"nose": 46.5
+},
+"drill": {
+"drill_leg_L_auger": [
+0.0,
+0
+],
+"drill_leg_R_auger": [
+0.0,
+0
+]
+}
+},
+"belly|settled soil|6.5": {
+"mm": 2.7,
+"N": 2934.0,
+"g": 1184.016503592001,
+"share": {
+"frame": 3.5,
+"tail_plate": 2.2,
+"cover_belly": 2851.8,
+"nose": 76.5
+},
+"drill": {
+"drill_leg_L_auger": [
+0.0,
+0
+],
+"drill_leg_R_auger": [
+0.0,
+0
+]
+}
+},
+"belly|settled soil|8.0": {
+"mm": 3.6,
+"N": 3385.25,
+"g": 1366.11856468467,
+"share": {
+"frame": 6.0,
+"tail_plate": 8.2,
+"cover_belly": 3255.5,
+"nose": 115.5
+},
+"drill": {
+"drill_leg_L_auger": [
+0.0,
+0
+],
+"drill_leg_R_auger": [
+0.0,
+0
+]
+}
+},
+"belly|dry hard|3.1": {
+"mm": 0.6000000000000001,
+"N": 2838.0,
+"g": 1145.2756772986022,
+"share": {
+"cover_belly": 2821.0,
+"nose": 17.0
+},
+"drill": {
+"drill_leg_L_auger": [
+0.0,
+0
+],
+"drill_leg_R_auger": [
+0.0,
+0
+]
+}
+},
+"belly|dry hard|4.4": {
+"mm": 1.0,
+"N": 3605.0,
+"g": 1454.7987373719031,
+"share": {
+"cover_belly": 3569.5,
+"nose": 35.5
+},
+"drill": {
+"drill_leg_L_auger": [
+0.0,
+0
+],
+"drill_leg_R_auger": [
+0.0,
+0
+]
+}
+},
+"belly|dry hard|5.0": {
+"mm": 1.2000000000000002,
+"N": 3972.0,
+"g": 1602.9016878893756,
+"share": {
+"cover_belly": 3924.0,
+"nose": 48.0
+},
+"drill": {
+"drill_leg_L_auger": [
+0.0,
+0
+],
+"drill_leg_R_auger": [
+0.0,
+0
+]
+}
+},
+"belly|dry hard|6.5": {
+"mm": 1.7000000000000002,
+"N": 4682.0,
+"g": 1889.4223823509708,
+"share": {
+"cover_belly": 4602.5,
+"nose": 79.5
+},
+"drill": {
+"drill_leg_L_auger": [
+0.0,
+0
+],
+"drill_leg_R_auger": [
+0.0,
+0
+]
+}
+},
+"belly|dry hard|8.0": {
+"mm": 2.2,
+"N": 5277.0,
+"g": 2129.5347953152655,
+"share": {
+"cover_belly": 5161.5,
+"nose": 115.5
+},
+"drill": {
+"drill_leg_L_auger": [
+0.0,
+0
+],
+"drill_leg_R_auger": [
+0.0,
+0
+]
+}
+},
+"back|dug bed|3.1": {
+"mm": 4.1000000000000005,
+"N": 581.175,
+"g": 234.53333042777135,
+"share": {
+"frame": 36.6,
+"tail_plate": 5.3,
+"cover_top": 192.0,
+"cap_L": 4.7,
+"cap_R": 4.8,
+"righting_leg": 190.6,
+"drill_leg_L": 11.7,
+"drill_leg_L_auger": 61.9,
+"drill_leg_R": 11.8,
+"drill_leg_R_auger": 61.8
+},
+"drill": {
+"drill_leg_L_auger": [
+27.8,
+198
+],
+"drill_leg_R_auger": [
+27.7,
+197
+]
+}
+},
+"back|dug bed|4.4": {
+"mm": 5.9,
+"N": 834.0749999999999,
+"g": 336.5911946944438,
+"share": {
+"frame": 77.1,
+"tail_plate": 8.0,
+"cover_top": 248.0,
+"hatch": 12.3,
+"cap_L": 22.2,
+"cap_R": 21.1,
+"righting_leg": 195.4,
+"drill_leg_L": 32.1,
+"drill_leg_L_auger": 93.0,
+"drill_leg_R": 32.1,
+"drill_leg_R_auger": 92.7
+},
+"drill": {
+"drill_leg_L_auger": [
+51.0,
+840
+],
+"drill_leg_R_auger": [
+50.7,
+828
+]
+}
+},
+"back|dug bed|5.0": {
+"mm": 6.7,
+"N": 897.4125,
+"g": 362.15106016692454,
+"share": {
+"frame": 84.9,
+"tail_plate": 8.8,
+"cover_top": 248.5,
+"hatch": 15.7,
+"nose": 3.0,
+"cap_L": 25.8,
+"cap_R": 24.4,
+"righting_leg": 196.9,
+"drill_leg_L": 32.4,
+"drill_leg_L_auger": 112.1,
+"drill_leg_R": 32.4,
+"drill_leg_R_auger": 112.3
+},
+"drill": {
+"drill_leg_L_auger": [
+67.5,
+1374
+],
+"drill_leg_R_auger": [
+67.7,
+1381
+]
+}
+},
+"back|dug bed|6.5": {
+"mm": 8.9,
+"N": 1041.4125,
+"g": 420.26229960702267,
+"share": {
+"frame": 100.2,
+"tail_plate": 10.7,
+"cover_top": 248.9,
+"hatch": 20.9,
+"nose": 17.8,
+"cap_L": 26.7,
+"cap_R": 25.2,
+"righting_leg": 199.8,
+"drill_leg_L": 33.0,
+"drill_leg_L_auger": 162.9,
+"drill_leg_R": 33.0,
+"drill_leg_R_auger": 162.2
+},
+"drill": {
+"drill_leg_L_auger": [
+114.5,
+3344
+],
+"drill_leg_R_auger": [
+113.7,
+3317
+]
+}
+},
+"back|dug bed|8.0": {
+"mm": 11.5,
+"N": 1108.125,
+"g": 447.1841472538807,
+"share": {
+"frame": 109.7,
+"tail_plate": 12.3,
+"cover_top": 248.9,
+"hatch": 20.9,
+"nose": 33.5,
+"cap_L": 27.0,
+"cap_R": 25.4,
+"righting_leg": 202.2,
+"drill_leg_L": 33.2,
+"drill_leg_L_auger": 181.1,
+"drill_leg_R": 33.1,
+"drill_leg_R_auger": 180.9
+},
+"drill": {
+"drill_leg_L_auger": [
+131.3,
+4191
+],
+"drill_leg_R_auger": [
+131.1,
+4192
+]
+}
+},
+"back|moist lawn|3.1": {
+"mm": 2.4000000000000004,
+"N": 1292.125,
+"g": 521.4373976495617,
+"share": {
+"frame": 121.8,
+"cover_top": 324.8,
+"righting_leg": 600.8,
+"drill_leg_L": 8.0,
+"drill_leg_L_auger": 114.1,
+"drill_leg_R": 8.4,
+"drill_leg_R_auger": 114.2
+},
+"drill": {
+"drill_leg_L_auger": [
+47.5,
+298
+],
+"drill_leg_R_auger": [
+48.0,
+298
+]
+}
+},
+"back|moist lawn|4.4": {
+"mm": 3.2,
+"N": 1616.5,
+"g": 652.3390177424914,
+"share": {
+"frame": 121.9,
+"tail_plate": 9.8,
+"cover_top": 482.5,
+"cap_L": 2.0,
+"cap_R": 2.4,
+"righting_leg": 622.6,
+"drill_leg_L": 25.1,
+"drill_leg_L_auger": 162.1,
+"drill_leg_R": 25.0,
+"drill_leg_R_auger": 163.1
+},
+"drill": {
+"drill_leg_L_auger": [
+70.2,
+469
+],
+"drill_leg_R_auger": [
+70.9,
+477
+]
+}
+},
+"back|moist lawn|5.0": {
+"mm": 3.7,
+"N": 1804.5,
+"g": 728.2064692337307,
+"share": {
+"frame": 121.9,
+"tail_plate": 14.4,
+"cover_top": 572.9,
+"cap_L": 9.8,
+"cap_R": 9.8,
+"righting_leg": 630.9,
+"drill_leg_L": 34.4,
+"drill_leg_L_auger": 188.1,
+"drill_leg_R": 34.4,
+"drill_leg_R_auger": 188.1
+},
+"drill": {
+"drill_leg_L_auger": [
+83.1,
+576
+],
+"drill_leg_R_auger": [
+83.4,
+579
+]
+}
+},
+"back|moist lawn|6.5": {
+"mm": 4.7,
+"N": 2300.375,
+"g": 928.3169612987217,
+"share": {
+"frame": 201.5,
+"tail_plate": 21.0,
+"cover_top": 724.4,
+"cap_L": 23.6,
+"cap_R": 23.6,
+"righting_leg": 642.1,
+"drill_leg_L": 90.8,
+"drill_leg_L_auger": 240.4,
+"drill_leg_R": 91.9,
+"drill_leg_R_auger": 241.1
+},
+"drill": {
+"drill_leg_L_auger": [
+114.2,
+1142
+],
+"drill_leg_R_auger": [
+114.6,
+1147
+]
+}
+},
+"back|moist lawn|8.0": {
+"mm": 5.800000000000001,
+"N": 2763.125,
+"g": 1115.0598505411206,
+"share": {
+"frame": 255.1,
+"tail_plate": 26.0,
+"cover_top": 826.1,
+"hatch": 39.0,
+"cap_L": 71.6,
+"cap_R": 69.6,
+"righting_leg": 650.5,
+"drill_leg_L": 106.9,
+"drill_leg_L_auger": 306.1,
+"drill_leg_R": 107.1,
+"drill_leg_R_auger": 305.0
+},
+"drill": {
+"drill_leg_L_auger": [
+166.2,
+2669
+],
+"drill_leg_R_auger": [
+165.0,
+2613
+]
+}
+},
+"back|settled soil|3.1": {
+"mm": 1.9000000000000001,
+"N": 2004.75,
+"g": 809.0174115801173,
+"share": {
+"frame": 237.0,
+"cover_top": 373.0,
+"righting_leg": 1115.5,
+"drill_leg_L": 8.5,
+"drill_leg_L_auger": 131.5,
+"drill_leg_R": 8.0,
+"drill_leg_R_auger": 131.2
+},
+"drill": {
+"drill_leg_L_auger": [
+53.0,
+311
+],
+"drill_leg_R_auger": [
+52.8,
+309
+]
+}
+},
+"back|settled soil|4.4": {
+"mm": 2.4000000000000004,
+"N": 2584.25,
+"g": 1042.8747952991234,
+"share": {
+"frame": 243.5,
+"cover_top": 649.5,
+"righting_leg": 1201.5,
+"drill_leg_L": 16.0,
+"drill_leg_L_auger": 228.2,
+"drill_leg_R": 16.8,
+"drill_leg_R_auger": 228.5
+},
+"drill": {
+"drill_leg_L_auger": [
+95.0,
+596
+],
+"drill_leg_R_auger": [
+96.0,
+595
+]
+}
+},
+"back|settled soil|5.0": {
+"mm": 2.7,
+"N": 2843.25,
+"g": 1147.3943162365224,
+"share": {
+"frame": 243.8,
+"tail_plate": 9.5,
+"cover_top": 782.8,
+"righting_leg": 1220.5,
+"drill_leg_L": 20.8,
+"drill_leg_L_auger": 272.2,
+"drill_leg_R": 20.8,
+"drill_leg_R_auger": 273.0
+},
+"drill": {
+"drill_leg_L_auger": [
+115.0,
+735
+],
+"drill_leg_R_auger": [
+116.0,
+746
+]
+}
+},
+"back|settled soil|6.5": {
+"mm": 3.4000000000000004,
+"N": 3408.5,
+"g": 1375.5011085526023,
+"share": {
+"frame": 243.8,
+"tail_plate": 22.8,
+"cover_top": 1049.0,
+"cap_L": 11.2,
+"cap_R": 10.8,
+"righting_leg": 1252.2,
+"drill_leg_L": 54.5,
+"drill_leg_L_auger": 355.2,
+"drill_leg_R": 54.2,
+"drill_leg_R_auger": 354.8
+},
+"drill": {
+"drill_leg_L_auger": [
+155.0,
+1050
+],
+"drill_leg_R_auger": [
+154.5,
+1043
+]
+}
+},
+"back|settled soil|8.0": {
+"mm": 4.1000000000000005,
+"N": 3874.5,
+"g": 1563.5555361851425,
+"share": {
+"frame": 243.8,
+"tail_plate": 35.5,
+"cover_top": 1280.0,
+"cap_L": 31.2,
+"cap_R": 31.8,
+"righting_leg": 1270.8,
+"drill_leg_L": 78.2,
+"drill_leg_L_auger": 412.5,
+"drill_leg_R": 78.8,
+"drill_leg_R_auger": 412.0
+},
+"drill": {
+"drill_leg_L_auger": [
+185.0,
+1317
+],
+"drill_leg_R_auger": [
+184.8,
+1313
+]
+}
+},
+"back|dry hard|3.1": {
+"mm": 1.5,
+"N": 2389.5,
+"g": 964.2833794591296,
+"share": {
+"frame": 466.0,
+"cover_top": 99.0,
+"righting_leg": 1824.5
+},
+"drill": {
+"drill_leg_L_auger": [
+0.0,
+0
+],
+"drill_leg_R_auger": [
+0.0,
+0
+]
+}
+},
+"back|dry hard|4.4": {
+"mm": 1.9000000000000001,
+"N": 4009.5,
+"g": 1618.0348231602345,
+"share": {
+"frame": 474.0,
+"cover_top": 746.0,
+"righting_leg": 2231.0,
+"drill_leg_L": 17.0,
+"drill_leg_L_auger": 263.0,
+"drill_leg_R": 16.0,
+"drill_leg_R_auger": 262.5
+},
+"drill": {
+"drill_leg_L_auger": [
+106.0,
+623
+],
+"drill_leg_R_auger": [
+105.5,
+618
+]
+}
+},
+"back|dry hard|5.0": {
+"mm": 2.1,
+"N": 4560.0,
+"g": 1840.1892489364432,
+"share": {
+"frame": 478.0,
+"cover_top": 987.5,
+"righting_leg": 2326.5,
+"drill_leg_L": 23.0,
+"drill_leg_L_auger": 361.5,
+"drill_leg_R": 23.0,
+"drill_leg_R_auger": 360.5
+},
+"drill": {
+"drill_leg_L_auger": [
+149.0,
+902
+],
+"drill_leg_R_auger": [
+147.0,
+886
+]
+}
+},
+"back|dry hard|6.5": {
+"mm": 2.5,
+"N": 5366.5,
+"g": 2165.6525448283824,
+"share": {
+"frame": 487.5,
+"tail_plate": 9.0,
+"cover_top": 1384.5,
+"righting_leg": 2416.5,
+"drill_leg_L": 36.0,
+"drill_leg_L_auger": 498.5,
+"drill_leg_R": 36.0,
+"drill_leg_R_auger": 498.5
+},
+"drill": {
+"drill_leg_L_auger": [
+207.5,
+1305
+],
+"drill_leg_R_auger": [
+208.0,
+1294
+]
+}
+},
+"back|dry hard|8.0": {
+"mm": 3.0,
+"N": 6198.5,
+"g": 2501.406372704505,
+"share": {
+"frame": 487.5,
+"tail_plate": 29.0,
+"cover_top": 1827.5,
+"righting_leg": 2477.5,
+"drill_leg_L": 75.0,
+"drill_leg_L_auger": 614.0,
+"drill_leg_R": 73.5,
+"drill_leg_R_auger": 614.5
+},
+"drill": {
+"drill_leg_L_auger": [
+264.5,
+1750
+],
+"drill_leg_R_auger": [
+264.5,
+1746
+]
+}
+}
+}

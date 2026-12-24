@@ -1,6 +1,6 @@
 # Test kit: real numbers in one weekend
 
-- **What lies here:** ten tests with sheets to print, and a program that compares your numbers with the predictions.
+- **What lies here:** ten tests with sheets to print, and a program that compares your numbers with the predictions. **Nobody has done these tests yet.**
 - **What is old:** nothing.
 - **Where to begin:** without any machine, with [the stick test](protocols/T9_stick.md); before it: [are scale and phone right?](protocols/T0_check_tools.md)
 
@@ -52,7 +52,7 @@ In this order. The times are guesses, nobody has done the tests yet.
 | S6 | How does the scoop land? Ten drops from 1 m | `docs/next_version/one_scoop/TEST_SHEET.pdf`, test 1 | passed, dead, or ten more |
 | S7 | Wheel test at the table | `docs/next_version/wheel_test/WHEEL_TEST_SHEET.pdf` | in whole rounds: turning helps, does not, or eight more |
 | S8 | Ribs on the wheels: does the cart come farther? | `docs/next_version/wheels_first/rib_ring/RIB_RING.pdf`, part 3 | in whole pairs: they help, a good sign, or we were wrong |
-| S9 | Does the small scoop bite? | `docs/next_version/which_way/DOES_IT_DIG_IN.pdf` | row A, then B, then C: print the big one or not |
+| S9 | Does the small scoop bite? | `docs/next_version/which_way/DOES_IT_DIG_IN.pdf` | line A, then B, then C: print the big one or not. A line ends at 8 bites or at 3 misses |
 
 - **S2 has three tries turned the wrong way,** like the paper sheet, and always goes on to 40 turns. Door YES counts only if the right way gets at least 1 cm deeper: else the hand did it, not the thread. **S3:** push and mark belong together: 0.6 kg and 1.8 kg for a 2 kg rover, 0.9 and 2.5 for 3 kg, 1.5 and 4 for 5 kg. A line without a rover counts as 5 kg, because the older page said 1.5 kg of push. The long point is a second chance, so all 3 have to hold.
 - **Only on paper:** the thin rod (How hard is the ground), pulling the drill where it stands, and the five pulls of the big scoop outside a sand morning.
@@ -137,7 +137,7 @@ Too much for one weekend? Leave out the side rows of T2 first, then T3. Never do
 
 - **Both arms of the dart fully down on their stops before anybody pulls harder than half a kilo.** Else the pull lands on the small gear of the arm motor.
 - The scoop: the same limit as the dart, and never over 7 kg, also when the strong dart gets 8.
-- PLA dart: never over 4 kg. Strong dart: never over 8 kg. The plough gets the same limit as the dart.
+- PLA dart: never over 4 kg. Strong dart: never over 4 kg too, with its drills in the ground: the drill's sleeve is thin. The plough gets the same limit as the dart.
 - Never stand in line with a rope that is pulled. In T2 the cord goes round a stake and you pull from the side. Glasses for springs and sticks.
 - No spring on the launcher before the written answer about the law and an adult beside you.
 

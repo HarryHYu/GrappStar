@@ -43,9 +43,19 @@ Every building step as a picture. **Orange and yellow** is what goes in now, the
 
 **If a part stops:** push with your thumbs only, never with a hammer. Take it out again, look for the shiny spot, file a little there, try again. The table "Too tight or too loose?" in the cleaning sheet of the first plastic dart (KEDGE_v37_after_the_print) says where to file. **Screws:** stop as soon as the part lies flat. A screw must never pull a part into its place.
 
+**The black dart is first built DRY as well, exactly like this,** with the two card rolls and the rope. In that state come the bucket for each drill, the 8 kg on the rope and the first drops (run sheet section 9, page FIRST_DROPS). Then it comes apart once, and the third build starts.
+
 ## What is what
 
 ![The big plate, seen from the front of the printer. The six-sided pieces are all the same, two are spares. In the first build the only small tool you need is the small round post (step 18).](../../out39/review/build/names.jpg "150 mm")
+
+**Third build: the parts come from five smaller files.** The black parts, the covers and the drills look as above. New, and only for the third build:
+
+| ![](../pictures/3_dart_soft_parts_TPU.jpg "85 mm") | ![](../pictures/3_dart_key_of_the_ON_plug_PLA.jpg "85 mm") |
+|---|---|
+| The soft parts. The soft collar goes over the battery spring, the soft rings on the cells' buttons. | The key of the ON plug, printed twice: one is the spare. |
+
+**No metal tool near the spring or the cells**, only fingers and a wooden stick.
 
 ## Left or right?
 
@@ -74,6 +84,10 @@ Arms and caps are mirror images: a left one does not fit on the right. **The dri
 ![](../../out39/review/build/1.jpg "118 mm")
 
 Solder their wires on first. The spring goes into the round pocket in the front wall, the soft collar over its thin end. The soft bridge goes into the pocket in the rear wall, legs to the wall, and the flat plate lies on it, between its raised edges. The thin battery board stands on edge at the left wall: let it down 3 mm further in, then move it out to the wall. The wires of the two white sockets go out through the square holes at the tail, the sockets are soldered on out there. **No battery cells yet.** They go in at step 7, keep their place in the middle free of wires.
+
+| ![](../../out39/review/build/1f.jpg "85 mm") | ![](../../out39/review/build/1r.jpg "85 mm") |
+|---|---|
+| The front wall: spring and soft collar, both from above. | The rear wall: soft bridge first, then the flat plate. |
 
 ## 2  The two right-angle motors, on the table (second and third build)
 
@@ -117,7 +131,9 @@ No picture: this is soldering, the run sheet and the wiring guide show it. The t
 
 ## 7, 8  Battery cells and their soft clamps (third build)
 
-![](../../out39/review/build/8.jpg "112 mm")
+![](../../out39/review/build/7o.jpg "150 mm")
+
+![](../../out39/review/build/8.jpg "100 mm")
 
 **Why only now:** from here on the battery board and the 3-pin socket are live, even with the loop plug out, and one small computer already died because it was wired with the battery on.
 
@@ -207,6 +223,10 @@ The two deep round pockets for the screw heads are outside, the big opening is a
 
 Then tie the rope to itself close behind the dart, with a loop knot that does not slip (a bowline). On the test dart pull no more than 4 kg.
 
+![Third build: the ON plug sits in its key. The key goes in only with the tail cover on.](../../out39/review/build/19k.jpg "100 mm")
+
+**Key in: the dart is ON** and the charge socket is covered. So not now: only when the run sheet says so. Key out: the cap goes on the charge socket. **Look at the thin finger every time.** Bent or broken: throw the key away, take the spare.
+
 ## 20  Righting leg (all three builds)
 
 ![](../../out39/review/build/20a.jpg "104 mm")
@@ -225,7 +245,7 @@ Unscrew the handle. Put the cap back on with the same screw: its long finger now
 
 ![](../../out39/review/build/21.jpg "108 mm")
 
-First throws: put the soft dummy into the camera's place, round knob into the hole of the nose. Print the soft parts first (3_dart_soft_parts_TPU, about 55 min). Got them? Then you can try the nose on the plastic dart too. Push it on until it clicks, a firm pull takes it off again.
+First throws: put the soft dummy into the camera's place, round knob into the hole of the nose. Print the soft parts first (round11_soft_parts_TPU in the folder print_now, about 55 min). Got them? Then you can try the nose on the plastic dart too. Push it on until it clicks, a firm pull takes it off again.
 
 ## 22  Done: what to check
 

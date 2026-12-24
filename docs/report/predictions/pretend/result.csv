@@ -15,9 +15,9 @@ BITE-bed-300,2,3,75,3,3,inside,1.0,PRETEND
 GARDEN-thick_stick-settled_soil,1.5,11.0,65,7.949999999999999,6,inside,1.0,PRETEND
 GARDEN-long_screw-settled_soil,1.1,11.0,60,5.9,6,inside,1.0,PRETEND
 GARDEN-middle_stick-settled_soil,1.2,9.4,65,7.550000000000001,6,inside,1.0,PRETEND
-GARDEN-long_screw_by_thick_stick-settled_soil,0.6,1.1,65,0.7573160173160173,6,inside,1.0,PRETEND
-GARDEN-long_screw_by_middle_stick-settled_soil,0.8,1.5,65,0.845486111111111,6,inside,1.0,PRETEND
-GARDEN-thick_stick_by_middle_stick-settled_soil,1.0,1.5,65,1.039820675105485,6,inside,1.0,PRETEND
+GARDEN-long_screw_by_thick_stick-settled_soil,0.6,1.1,65,0.7477201364094881,6,inside,1.0,PRETEND
+GARDEN-long_screw_by_middle_stick-settled_soil,0.8,1.5,65,0.7946723047774787,6,"outside, less",0.9933403809718484,PRETEND
+GARDEN-thick_stick_by_middle_stick-settled_soil,1.0,1.5,65,1.062793772805762,6,inside,1.0,PRETEND
 FIRSTHOUR-600-depth,1.6,3.8,60,2.18,3,inside,1.0,PRETEND
 FIRSTHOUR-900-depth,2.4,5.6,60,5.21,3,inside,1.0,PRETEND
 FIRSTHOUR-1500-depth,3.6,10,60,4.48,3,inside,1.0,PRETEND
@@ -76,3 +76,6 @@ RIBS-ring,6,10,45,4.45,5,"outside, less",0.7416666666666667,PRETEND
 RIBS-pairs,5,5,70,5.0,5,inside,1.0,PRETEND
 DIGIN-SCOOP-30cm-2,2,9,65,6.0,10,inside,1.0,PRETEND
 DIGIN-SCOOP-1m-2,2,9,65,6.0,10,inside,1.0,PRETEND
+DIGIN-3D-A,0,6,60,1.0,10,inside,1.0,PRETEND
+DIGIN-3D-E,7,10,60,10.0,10,inside,1.0,PRETEND
+SAND-turned-others,2.3,4.5,40,1.6,6,"outside, less",0.6956521739130436,PRETEND

@@ -183,7 +183,7 @@ NEXT = [
     ('0.8 kg at most', SYS, r'\*\*0\.8 kg at most\*\*'), ('For rovers up to 5 kg in sand', SYS, 'For rovers up to 5 kg on level sand'), ('A line at most 12 cm', SYS, r'\*\*12 cm at most\*\* above the sand'),
     ('55 cm above the ground', ROVER, '55 cm above the ground'), ('at about 27 N, one of 3 kg at 22', ROVER, r'\| 3 kg \| 14 \| 22 \|.*\n\| 5 kg \| 17 \| 27 \|'), ('holds 50 N in dry sand', SYS, r'\*\*50 N\*\* on level dry sand'),
     ('With locked wheels every machine we have or have drawn fails', SYS, 'With dead wheels every machine we have or have drawn fails'), ('with half as much again in reserve', SYS, 'the anchor holds 1.5 times the need'),
-    ('For slowly turning wheels we guess 0.3', SYS, 'for wheels that turn slowly: 0.3 times the weight'), ('anything from 0 to 0.8', SYS, r'judgement \(0 to 0\.8\)'), ('It holds about 30 N, and anything from 0 to 55 is possible', SYS, r'about 30 N\. The whole range is 0 to 55'),
+    ('For slowly turning wheels we guess 0.3', SYS, 'for wheels that turn slowly: 0.3 times the weight'), ('anything from 0 to 0.8', SYS, r'judgement \(0 to 0\.8\)'), ('it holds about 30 N, and anything from 0 to 55 is possible', SYS, r'about 30 N\. The whole range is 0 to 55'),
     ('a 10 cm screw', SET, '11.5 x 100 mm'), ('0.45 kg', SYS, r'0\.45 kg \(GUESSED\)'), ('only about 4 N', SYS, 'Screw in dry sand, 4 N'), ('one printed piece of 119 g, about 140 with coins', ONE, '119 g by the slicer, about 140 g with coins'),
     ('55 N, somewhere between 30 and 90', ONE, 'best guess 55 N, range 30 to 90 N'), ('0.87, 0.62 and 0.39 of the weight', SYS, r'now the winch is the limit \| 0\.87 / 0\.62 / 0\.39'), ('60 to 120 cm to reach its highest pull', ONE, 'between 60 and 120 cm'),
     ('held 75 N, measured', ONE, r'Rival, measured: 75 N'), ('It needs 0.5 to 0.6 m to climb out', LL, r'0\.5 to 0\.6 m are needed'), ('0.5 to 0.6 m to climb out of its own hole', SYS, r'Only out of its own hole \(0\.6 m\)'), 
@@ -194,6 +194,10 @@ NEXT = [
     ('a 25 cm screw and a plough of 500 g', NV, 'Print a 25 cm screw')]
 page = re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', open(SITE + '/next.html', encoding='utf8').read().replace('&nbsp;', ' ')))
 page = page[page.index('What we test first'):page.index('Three years, if the soil agrees')]
+if os.path.exists(DOCS + '/next_version/which_ground/careful.txt'): NEXT += [('are about 0.6. If that is right', 'report/HOW_HARD_SOURCES.md', r'0\.57 \(one jerk on a car that drove along\) and 0\.6 \(army rule, tracks up to the hub in mud')]
+if 'Thrown scoop, 104 g' in read('NUMBERS.md'):                          # comes with helper/attack-dart; after that the condition can go
+    TH = 'next_version/scoop_tips/THROWN.md'
+    NEXT += [('the light scoop holds after only 12 to 17 of 100 throws', TH, r'\*\*12 to 17 of 100 throws\*\*'), ('about 10 of 100 missions would free the rover', TH, r'\*\*9 to 13\*\* free the rover'), ('it digs in at least 86 times of 100', TH, 'in 86 to 100 of 100')]
 wrong = []
 for words, file, there in NEXT:
     if words not in page: wrong.append('not on the page: ' + words)
@@ -216,7 +220,7 @@ for words in (f'{hand / 1000:.2f} kg as drawn', f'about {far:.1f} m far, somewhe
 R9 = [[nums(p) for p in c.replace('3+', '3').split(' / ')] for c in row(read(SHEET), '0.9 kg, by hand', SHEET)[:4]]
 W9 = [nums(row(read(WHY9), n, WHY9)[k])[0] for k in (0, 2) for n in ('Screw, set before', 'Scoop, thrown after', 'Scoop, laid out', 'No machine')]
 for words in (f'stops after about {R9[1][0][0]:g} cm and holds about {R9[2][0][0]:g} kg there, somewhere between {R9[2][0][1]:g} and {R9[2][0][2]:g}', f'With a longer point it is {R9[1][1][0]:g} cm and {R9[2][1][0]:g} kg',
-              f'In {W9[7]:.0f} of them the answer was that no machine is worth building, in {W9[5] + W9[6]:.0f} a scoop, and in {W9[4]:.0f} the screw', f'On 23 December the screw was still in front, with {W9[0]:.0f}'):
+              f'In {W9[7]:.0f} of them the answer was that no machine is worth building, in {W9[5] + W9[6]:.0f} a scoop that a person lays out by hand first, and in {W9[4]:.0f} the screw', f'On 23 December the screw was still in front, with {W9[0]:.0f}'):
     if words not in page: wrong.append(f'the screw or the decision changed in {SHEET} or {WHY9}. The page should now say: "{words}"')
 # who really gets stuck: the bars and the words
 whole = re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', open(SITE + '/next.html', encoding='utf8').read().replace('&nbsp;', ' ')))
@@ -247,8 +251,8 @@ raw = {n: H_.unescape(re.search(rf'id="raw-{n}"[^>]*>\n(.*?)</textarea>', pg, re
 seen = json.loads(subprocess.run(['node', '--input-type=module', '-e', f'import {{readCSV}} from "{DP}"; let t = ""; for await (const c of process.stdin) t += c; console.log(JSON.stringify(Object.values(JSON.parse(t)).map(readCSV)))'], input=json.dumps(raw), capture_output=True, text=True, check=True).stdout)
 cs = lambda f: list(csv8.DictReader(open(DOCS + '/' + f, encoding='utf8', newline='')))
 import csv as csv8  # noqa: E402
-S1, S2, S3 = cs('next_version/who_gets_stuck/cases.csv'), cs('next_version/who_gets_stuck/what_would_help/helps.csv'), cs('report/paper/anchors_table.csv')
-for (n, text), rows, src in zip(raw.items(), seen, (S1, S3), strict=True):
+S1, S2, S3, S4 = cs('next_version/who_gets_stuck/cases.csv'), cs('next_version/who_gets_stuck/what_would_help/helps.csv'), cs('report/paper/anchors_table.csv'), cs('report/pull_to_weight/pull_to_weight.csv')
+for (n, text), rows, src in zip(raw.items(), seen, (S1, S3, S4), strict=True):
     if text != open(f'{SITE}/data/{n}.csv', encoding='utf8').read(): bad8.append(f'{n}: the text in the page is not the file')
     if len(rows) != len(src) or any(q[k] != v for q, r in zip(rows, src) for k, v in r.items()): bad8.append(f'{n}: the file is not the list of the project, run build.py')
 for q, r in zip(seen[0], S2, strict=True):
@@ -267,19 +271,25 @@ for i, r in enumerate(S3):
     t, w = body8(f'anchor-{i + 1}')
     d = dict(re.findall(r'data-([a-z]+)="([^"]*)"', t))
     if any(x not in w for x in (r['name'], r['soil'], r['mass_as_printed'], r['note'].rstrip('.'))) or float(d['kg']) != float(r['own_mass_kg']) or float(d['force']) != float(r['force_N']) or d['state'] != r['state'] or (r['state'] == 'measured' and H_.escape(r['link']) not in t): bad8.append(f'{r["name"]} is not on the page as in the list')
+for r in S4:
+    t, w = body8('pull-' + r['no'])
+    want = [r[k] for k in ('name', 'share', 'share_as_printed', 'soil', 'depth_as_printed', 'mass_as_printed', 'how_measured', 'who', 'place_in_source', 'wheels')] + [r['note'].rstrip('.')] + ([f"{r['low_share']} to {r['high_share']}"] if r['low_share'] else [])
+    if any(x and x not in w for x in want) or any(H_.escape(u) not in t for u in r['link'].split(' ; ')) or f'data-state="{r["state"]}"' not in t or f'data-stuck="{r["stuck"]}"' not in t: bad8.append(f'pull {r["no"]} is not on the page as in the list')
+for w in (f'{len(S4)} lines, {sum(r["state"] == "measured" for r in S4)} of them measured', 'A collection, not a survey. None of it is from us, and none is a small dug in rover.', f'{sum(r["stuck"] == "yes" for r in S4)} are about something that was stuck'):
+    if w not in flat(pg): bad8.append('not on the data page: ' + w)
 n8 = [len(S1), sum(r['state'] == 'measured' for r in S3), sum(r['freed_group'].startswith('never') for r in S1), sum('not stated' in r['mass_kg'] for r in S1)]
 for w in (f'{n8[0]} public reports of robots that got stuck, and {n8[1]} anchors that somebody', f'{n8[2]} of the {n8[0]} were never recovered', f'{n8[3]} reports give no mass', 'A tent stake of 14 g held 243 N in loam, a thrown plough of 250 g held 75 N'):
     if w not in flat(pg) + pg: bad8.append('not on the data page: ' + w)
 g8 = {k: sum(r['ground_group'].startswith(k) for r in S1) for k in ('loose', 'hard', 'mud')}
 if f'We read {n8[0]} public reports of stuck robots. Only {g8["loose"]} of them were in loose soil. {g8["hard"]} were caught on hard things like rails, pipes and rubble, and {g8["mud"]} were in mud' not in flat(open(SITE + '/why.html', encoding='utf8').read()): bad8.append('why.html counts the stuck robots in another way')
-if len(re.findall('<tbody ', pg)) != len(S1) + len(S3): bad8.append('the page has another number of lines')
+if len(re.findall('<tbody ', pg)) != len(S1) + len(S3) + len(S4): bad8.append('the page has another number of lines')
 # "Try it": the page has the numbers and the sum of the project's own page, and its words for a browser without JavaScript say the same for 3 kg, 4 smooth wheels of 10 x 5 cm, sunk to their middle in dry sand
 own = re.search(r'const D = .*?(?=if \(typeof document)', read('next_version/which_way/anchor_page/WILL_AN_ANCHOR_HELP.html'), re.S)[0].strip()
 if own not in open(SITE + '/js/data-anchor.js', encoding='utf8').read(): bad8.append('js/data-anchor.js is not the sum of WILL_AN_ANCHOR_HELP.html any more, run build.py')
 plain = json.loads(subprocess.run(['node', '--input-type=module', '-e', f'import {{answer}} from "file://{SITE}/js/data-anchor.js"; const w = answer(3, 4, 100, 50, false, "half", "dry").ways; console.log(JSON.stringify(Object.fromEntries(Object.entries(w).map(([k, v]) => [k, v.says]))))'], capture_output=True, text=True, check=True).stdout)
 t8 = open(SITE + '/try.html', encoding='utf8').read(); t8 = flat(t8[t8.index('id="plain"'):t8.index('More numbers are on')])
 if plain != dict(friend='yes', ribs='open', scoop='open', screw='open', stick='open', dart='open') or 'Then no machine is needed' not in t8 or 'No anchor of ours is clearly enough. Whether the scoop, the screw, the stick or our dart would do it, nobody knows.' not in t8: bad8.append(f'Try it without JavaScript: the sum says {plain}')
-print(f'open data: {len(S1)} robots, {len(S3)} anchors, both files and the plain answer of Try it, {len(bad8)} different', *bad8, sep='\n  ')
+print(f'open data: {len(S1)} robots, {len(S3)} anchors, {len(S4)} pulls, the three files and the plain answer of Try it, {len(bad8)} different', *bad8, sep='\n  ')
 ok = ok and not bad8
 # ---- 9. "Where would it be a yes?" on the page Why: the shares, the gravity and the holds of docs/report/where_is_it_a_yes/map.py, and what WHAT_IS_IT_FOR.md counts
 sys.path.insert(0, DOCS + '/report/where_is_it_a_yes')
@@ -289,7 +299,10 @@ bad9 = [] if line9 in open(SITE + '/js/why-page.js', encoding='utf8').read() els
 if '**The count: nine times no, once not needed, twice it cannot be told. In none would our pull clearly have mattered.**' not in read('report/WHAT_IS_IT_FOR.md'): bad9.append('WHAT_IS_IT_FOR.md counts in another way')
 if 'Nine times no. Once it was not needed. Twice nobody can tell.' not in flat(open(SITE + '/why.html', encoding='utf8').read()): bad9.append('why.html does not give the count of the twelve machines')
 if not math.isclose(MP.limit(40, 9.81, 0, 2, True), 40 / 9.81 / MP.TURN[2], rel_tol=1e-6): bad9.append('map.py works in another way')
-print(f'where would it be a yes: {len(bad9)} different', *bad9, sep='\n  ')
+hard, tryp = read('report/HOW_HARD_TO_PULL.md'), flat(open(SITE + '/try.html', encoding='utf8').read())
+if not re.search(r'\*\*1\.5 kg\*\*, careful \*\*3 kg\*\* \| 0 to 4 kg', hard) or not re.search(r'\*\*6\.5 kg\*\* \| 4 to 11\.5 kg', hard): bad9.append('HOW_HARD_TO_PULL.md has other numbers now, look at the top of try.html')
+if 'about 1.5 kg on a luggage scale, careful 3 kg.' not in tryp or 'A guess, nobody we found has measured it.' not in tryp: bad9.append('try.html does not say the first answer of HOW_HARD_TO_PULL.md')
+print(f'where would it be a yes, and how hard must I pull: {len(bad9)} different', *bad9, sep='\n  ')
 ok = ok and not bad9
 print('all agree' if ok else 'DIFFERENT')
 sys.exit(not ok)

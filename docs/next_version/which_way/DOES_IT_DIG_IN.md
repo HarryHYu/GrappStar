@@ -5,7 +5,7 @@
 ## The answer
 
 1. **In dry sand: probably yes, if the front edge is about 0.3 mm thin.** By our strictest sum it then slides in 0 to 2 of 100 sands. **With the 0.5 mm of the old print files the same sum says 63 to 77.** New: [print files whose edge comes out at about 0.32 mm](../scoop_edge/EDGE.md), no filing. There it slides in 3 to 10.
-2. **That sum is too strict.** A thrown plough of 250 g went under in **20 of 20** pulls, MEASURED. The sum lets it slide in 63 to 100 of 100, unless its edge is as thin as 0.5 mm. Weighed with this, our unfiled scoops slide in about 4 to 8 of 100.
+2. **That sum is too strict.** A plough of 250 g, made to be launched, went under in **20 of 20** pulls, MEASURED. (Pulls, not throws: how it lay before is not written.) The sum lets it slide in 63 to 100 of 100, unless its edge is as thin as 0.5 mm. Weighed with this, our unfiled scoops slide in about 4 to 8 of 100.
 3. **58 / 32 / 10 stays.** It already counts 15 of 100 slides. We keep 15, because nobody has measured so light a blade.
 4. **For a scoop laid out by hand the question can go away: press its nose 2 to 3 cm into the sand.** On the sand morning do **not** press: there we want to know if it bites alone.
 
@@ -51,32 +51,37 @@ CALCULATED, strict sum, dry sand, slides in x of 100. The hold counts only when 
 
 ## 3. A test of half an hour for each row, before the print of 4.4 hours
 
-**The small scoop,** `small_scoop_sharp_PLA.3mf` (42 minutes, 5 g, edge about 0.36 mm, no filing). Do it **after the [table test](../table_test/TABLE_TEST.md)**, with its things: the tin with 4.5 cm of salt or dry sand, the guide taped on the rim, the thread, a paper cup, the stool with a towel. Glasses on, no salt in the eyes. **Cup and salt together weigh 50 g.** Tape the tin to the table.
+**The small scoop,** print 13c, `small_scoop_sharp_PLA.3mf` (42 minutes, 5 g, edge about 0.36 mm, no filing). **You need:** a tin, 30 x 14 x 5 cm inside, 4.5 cm of dry table salt or dry sand in it. Smooth thread, a round smooth pencil or stick taped across the rim (or the printed guide), a paper cup, kitchen scale, a die, coins, a stool with a towel. **Damp or lumpy salt says yes too easily:** spread it out to dry first, and look for a damp crust on top. Glasses on, no salt in the eyes. **Cup and salt together weigh 50 g.** Tape the tin to the table.
 
-1. Thread through the hole at the line end, over the guide, a loop at its other end for the cup. Stir and smooth the salt before every drop.
-2. A die says which side looks **down** when you let go: 1 nose, 2 flat blade, 3 hoop, 4 left side, 5 right side, 6 rear edge. Let it fall **from 30 cm above the salt,** close to the wall opposite the guide.
+1. Thread through the hole at the line end, over the stick, about 30 cm in all, a loop at its other end for the cup. Stir and smooth the salt before every drop.
+2. A die says which side looks **down** when you let go: 1 nose, 2 flat blade, 3 hoop, 4 left side, 5 right side, 6 rear edge. Let it fall **from 30 cm above the salt,** close to the wall far from the stick.
 3. Pull the thread down with two fingers, slowly, until the **scoop** has moved **10 cm,** or stops by itself.
-4. **Hang the cup on the loop, well above the stool. Let go gently, wait until it hangs still for a moment, and make a pen mark on the thread where it leaves the guide. Count slowly to ten.**
+4. **Hang the cup on the loop, well above the stool. Let go gently, wait until it hangs still for a moment, and make a pen mark on the thread at the stick. Count slowly to ten.**
 
-> **Bitten = the mark has moved less than a finger's width (1 cm).** It does not matter how the scoop looks, also on its side. Only upside down, hoop below, is never a bite. The cup runs away at once: not bitten. **In doubt: not bitten.**
+> **Bitten = the mark has moved less than a finger's width (1 cm), and stands still after the ten seconds.** Still creeping: not bitten. It does not matter how the scoop looks, also on its side. Only upside down, hoop below, is never a bite. The cup runs away at once: not bitten. **In doubt: not bitten.**
 
-It hits a wall, misses the tin, or its nose touches the wall by the guide: again, does not count. Write **1** for bitten, **U** for upside down, **S** for slid.
+It hits a wall, misses the tin, or its nose touches the wall by the stick: again, does not count. Write **1** for bitten, **U** for upside down, **S** for slid.
 
-| | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | Bites, of 10 |
+| | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | Bites |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | **A.** From 30 cm | | | | | | | | | | | ___ |
 | **B.** Set down by hand at the far wall, blade below, nose 5 mm in, then steps 3 and 4 | | | | | | | | | | | ___ |
-| **C.** Like B, 8 g of coins taped on top of the blade, behind the edges | | | | | | | | | | | ___ |
-| **D.** From 1 m, only if you like | | | | | | | | | | | ___ |
+| **C.** Like B, 8 g of coins taped on top of the blade, behind the edges, same left and right | | | | | | | | | | | ___ |
+| **E.** From 30 cm again, with the coins: only if A failed | | | | | | | | | | | ___ |
 
-- **A: 8 or more: print the big one,** `middle_scoop_sharp_PLA.3mf`, 4.4 h, 118 g. This is a strong yes. Fewer: do B.
+
+**Stop early. 8 bites in a line: enough, you are done.** More tries cannot undo it. **3 misses in a line: over,** 8 of 10 cannot be reached any more, go to the next line.
+
+- **A: 8 or more: print the big one,** 13d, `middle_scoop_sharp_PLA.3mf`, 4.4 h, 118 g. This is a strong yes. Fewer: do B.
 - **B: 8 or more: print the big one.** It is laid down by hand on the sand morning too. It bites, it only does not land well. Fewer: do C.
 - **C: 8 or more: you may print the big one, but it is a weak yes.** The weight for each cm2 counts, and the big one has it. **Fewer: do not print it.**
-- **D decides nothing.** It is only about landing.
+- **E does not decide the print. It tells if weight stops the tipping:** 8 or more, after A failed: the big one gets 120 g of coins, flat on top of the blade, half on each side of the arm.
 
 **How often this is wrong** (CALCULATED): a scoop that bites half the time passes one row in 5 of 100 tests, and one of the three rows in 16. One that bites 85 of 100 times passes row A in 82, one with 95 in 99.
 
-**Our guess, before any try: 6 of 10 from 30 cm (2 to 9), 6 of 10 from 1 m (2 to 9).** Low, because our two older sums do not agree about this small piece, and because it must also land well. **For the new rule with the cup we keep the same guess: 6 of 10 (2 to 9).**
+**Our guess, before any try: 6 of 10 from 30 cm (2 to 9).** Low, because our two older sums do not agree about this small piece, and because it must also land well. **For the new rule with the cup we keep the same guess: 6 of 10 (2 to 9).**
+
+**A newer sum, in 3D, is less kind: row A 1 of 10 (0 to 6), row E 10 of 10 (7 to 10).** It says that the light scoop slides away on its side. If it is right, row A fails and the coins cure it. **Then the coins are the discovery, not a repair.**
 
 **Why the cup** (changed on 24 December, before any drop). The first rule was "nose and both front edges under the salt". Two fresh readers judged twelve described ends with it. They said the same in 11, but were less than 80 percent sure in about half: is a heap "under"? A dusting? Half an edge? When does one look? The cup asks only one thing. **Two other fresh readers judged twelve ends with the cup rule: the same in 12 of 12,** and only two of the ends made them unsure. All four read and imagined, nobody dropped anything.
 
@@ -109,6 +114,6 @@ It hits a wall, misses the tin, or its nose touches the wall by the guide: again
 
 - How thick the plough's edge is, nobody told us. I took 0.5 to 2 mm, all equally likely.
 - 20 of 20 is one kind of sand on one court. Counted as one sand or as twenty, the answer is nearly the same.
-- The strict sum has no heap and no furrow. The grain by grain sum of another team was asked and had not answered when this was written.
-- **New: it may lie over on one side.** All our digging sums look from the side and think it stands upright. In a simulation on hard ground ([leans.txt](../scoop_drop/leans.txt)) the pulled scoop tips by about 50 degrees onto one slanted edge, also when set down nearly straight. Pressing the nose into the sand should help, nobody has tried. The table test and the cup above see it.
+- The strict sum has no heap and no furrow. **Grain by grain: not calculated.** That program of another team failed its own check first (a plate pushed straight down came out 46 % too low), so it says nothing about any scoop, for or against.
+- **It may lie over on one side. Worked out since then: [TIPS](../scoop_tips/TIPS.md).** All our digging sums look from the side and think it stands upright. In a simulation on hard ground ([leans.txt](../scoop_drop/leans.txt)) the pulled scoop tips by about 50 degrees onto one slanted edge, also when set down nearly straight. Pressing the nose into the sand should help, nobody has tried. The table test and the cup above see it.
 - **Mistake on the way:** my first run said 50 of 100 for the filed 104 g scoop. I had left the blunt rib of the first, wrong description in. Seen because the older check says 4.

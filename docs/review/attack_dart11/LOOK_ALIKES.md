@@ -24,8 +24,8 @@
 | 16 | Soft collar / soft ring | no, other size (13 and 18 mm) | seen at once | size | none |
 | 17 | Key with crossbar / older small key with a thin tongue | the old one does not hold this plug right | charge socket not covered | crossbar | throw the old one away |
 | 18 | Small driver board 1 / 2 | the same board | wires on the wrong one: wrong motor turns | place on the tray | tape "1" and "2" |
-| 19 | Left side plate / right side plate of the launcher | not tried here | axle does not go in | right: one big **square** hole; left: two round ones | L and R in the drawing |
-| 20 | Plain ring / ring with a nose | not tried here | gear too loose or stiff | the nose, 2 mm | none |
+| 19 | Left side plate / right side plate of the launcher | **no, turned any way: 3500 mm³ and more in the way (MEASURED**, `../attack_launcher/wrong_way`) | axle does not go in, plate does not lie flat | right: one big **square** hole; left: two round ones | none needed |
+| 20 | Plain ring / ring with a nose | **ring with a nose on the axle: no, 870 mm³ in the way. Plain ring on the sleeve: yes, 0 (MEASURED)** | the ring with a nose is left over, so he sees it. Nose outward: 640 mm³, the left plate stays off | the nose, 2 mm | none |
 | 21 | Thick red wires B+ and M+, thick black B- and M- | yes | battery on the driver's output: can kill it | paper flags (`docs/build/wire_flags`) | flags on before the first screw |
 | 22 | Long launcher plate / its two or three smaller prints | the same parts | printed twice, 11 hours lost | names 1a, 1b | none |
 | 23 | New files with your five sizes / the old ones with the same names | yes | 6.5 hours of the wrong print | none | date in the folder's name (`WHEN_THE_FIVE_SIZES_COME`) |

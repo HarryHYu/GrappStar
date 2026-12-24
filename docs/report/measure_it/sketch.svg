@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 20 760 162" font-family="Liberation Sans,Arial,sans-serif" font-size="14" fill="#111">
+<rect x="0" y="118" width="760" height="60" fill="#ead9b0"/><path d="M0 118H110M182 118H290M362 118H760" fill="none" stroke="#8a6d2f" stroke-width="2"/>
+<rect x="110" y="36" width="250" height="46" rx="5" fill="#dfe6ee" stroke="#333" stroke-width="2"/><text x="235" y="62" text-anchor="middle">rover, weighed with everything on it</text>
+<g fill="#fff" stroke="#333" stroke-width="2.5"><circle cx="146" cy="118" r="36"/><circle cx="326" cy="118" r="36"/></g><g fill="#333"><circle cx="146" cy="118" r="5"/><circle cx="326" cy="118" r="5"/></g>
+<path d="M360 60H380V118" fill="none" stroke="#333" stroke-width="3"/><path d="M380 118H520" stroke="#c42020" stroke-width="3"/><rect x="520" y="104" width="62" height="28" rx="5" fill="#fff" stroke="#333" stroke-width="2"/><text x="551" y="123" text-anchor="middle">kg</text><path d="M582 118H690" stroke="#c42020" stroke-width="3"/><path d="M690 118l-14-7v14z" fill="#c42020"/>
+<text x="636" y="106" text-anchor="middle">level, slowly</text><path d="M405 128h72v18h-72z" fill="#fff" stroke="#333"/><path d="M414 128v7M423 128v7M432 128v11M441 128v7M450 128v7M459 128v11M468 128v7" stroke="#333"/><text x="441" y="164" text-anchor="middle">ruler</text>
+<path d="M30 118H92" stroke="#333" stroke-dasharray="4 3"/><path d="M182 82V92H290V82" fill="none" stroke="#333" stroke-width="2"/><text x="10" y="54">sand up to the</text><text x="10" y="71">middle of the</text><text x="10" y="88">wheel</text>
+<text x="235" y="140" text-anchor="middle">belly free of the sand</text><text x="470" y="50">photo from the side, ruler in it, no people</text></svg>

@@ -166,7 +166,7 @@ const pct = w => Math.round(100 * w[0]) + " to " + Math.round(100 * w[1]);
 function goalKeys(t, part) { return (t.series[part] || t.series[""])[0]; }
 function nextNr(t, part, v) {
   const by = (t.number_by || {})[part] || goalKeys(t, part);
-  const have = rows(t.id).filter(r => (r.part || "") === part && by.every(k => like(r[k], v[k]))).map(r => num(r.nr) || 0);
+  const have = rows(t.id).filter(r => (r.part || "") === part && !(t.id === "S9" && r.left_out === "yes") && by.every(k => like(r[k], v[k]))).map(r => num(r.nr) || 0);
   return String(have.length ? Math.max(...have) + 1 : 1);
 }
 const soilKey = (no, kind) => no + "|" + kind;
@@ -209,12 +209,18 @@ function board(id, part, ctx) {
   const goal = lines.reduce((a, l) => a + l.goal, 0), done = lines.reduce((a, l) => a + Math.min(l.goal, l.done.length), 0);
   return { lines, goal, done, left: goal - done, mine, v };
 }
+/* the drops of the small scoop: a line is over at 8 bitten or at 3 misses. The drops from 1 m are shown when there are some, never asked for */
+function biteGoal(start) { return mine => { const g = mine.filter(r => r.start === start && r.left_out !== "yes"), l = g.length ? (doS9(clean({ S9: g }).rows.S9)[0] || { lines: [] }).lines[0] : null; return start === "air100" || l && l.over ? g.length : P.SMALL.bite_n; }; }
+/* line E is offered when the print is decided and line A had failed */
+function lineE(good) { return doS9(clean({ S9: good }).rows.S9).some(o => o.next !== "few" && o.lines.some(l => l.start === "air30" && l.over && l.yes < P.SMALL.bite_pass)); }
+const ringText = (id, l) => { const n = l.done.length, y = l.done.filter(r => r.bite === "yes").length; return id !== "S9" ? Math.min(n, 999) + " of " + l.goal : l.set.start === "air100" ? plural(n, "tries") : n < l.goal ? y + " bitten, " + (n - y) + " not" : !n ? "" : y >= P.SMALL.bite_pass ? y + " bitten, enough" : n - y + " not bitten, over"; };
 /* lines of the small tests that are there only when they are needed. Tries that are already there always show */
 function extraLine(q, mine) {
   const good = mine.filter(r => r.left_out !== "yes"), of = (k, w) => good.filter(r => r[k] === w && (k !== "shape" || r.extra !== "screw"));
   if (mine.some(r => Object.keys(q[1]).every(k => like(r[k], q[1][k])))) return true;
   if (q[3] === "second") return same("S1")._more === "yes";
-  if (q[3] === "metre") return same("S9")._more === "yes";
+  if (q[3] === "metre") return false;
+  if (q[3] === "again") return same("S9")._more === "yes" && lineE(good);
   if (q[3] === "hand" || q[3] === "coins") return doS9(clean({ S9: good }).rows.S9).some(o => o.row === "coins" || o.row === q[3]);
   if (q[3] === "screw") { const g = of("shape", "scoop"); return g.length >= 5 && doS1(clean({ S1: good }).rows.S1).some(o => o.shapes.some(a => a.shape === "scoop" && a.extra === "none" && a.verdict === "slides")); }
   if (q[3] === "long") return of("tip", "short").length >= 3 && doS3(clean({ S3: good }).rows.S3, ana().R.T0).some(o => o.next === "long");
@@ -460,7 +466,7 @@ function rings(id, part, b, o) {
     const c = el("div", { "class": "c", role: "img", "aria-label": l.label + ": " + l.done.length + " of " + l.goal });
     l.done.forEach(r => { const k = kindOf(id, r), s = ring(k); used.add(k); const w = el("span", { "class": just && r.row_id === just ? "just" : null }, s); c.appendChild(w); });
     for (let i = l.done.length; i < l.goal; i++) c.appendChild(ring(null, next === l && i === l.done.length));
-    return el("div", { "class": "r" }, o && o.hero ? el("span", { "class": "sm", text: l.label }) : el("div", { "class": "l" }, el("span", { text: l.label }), el("span", { text: Math.min(l.done.length, 999) + " of " + l.goal })), c);
+    return el("div", { "class": "r" }, o && o.hero ? el("span", { "class": "sm", text: l.label }) : el("div", { "class": "l" }, el("span", { text: l.label }), el("span", { text: ringText(id, l) })), c);
   });
   const spoiled = b.mine.filter(r => r.left_out === "yes").length, key = KINDS[id];
   return el("div", { "class": "rings" + (o && o.hero ? " hero" : "") }, lines, !(o && o.hero) && (used.size > 1 || (used.size === 1 && !used.has("yes")) || spoiled) ? el("p", { "class": "key" }, key ? Object.keys(key).filter(k => used.has(k)).map(k => el("span", {}, ring(k), key[k])) : null, spoiled ? el("span", {}, ring("out"), spoiled + " spoiled, not counted") : null) : null);
@@ -504,8 +510,8 @@ const JUDGE = {
     out.row = [o.shapes.map(z => z.shape + (z.extra === "screw" ? " with screw" : "") + " " + f0(z.size.median) + (z.verdict === "digs" ? " digs" : z.verdict === "slides" ? " slides" : z.verdict === "weak" ? " weak" : z.verdict === "few" ? " (few)" : "")).join(", ") + ", in g", k && k.guess !== null ? "scoop " + f0(k.want[1]) + " to " + f0(k.want[2]) + " g" : "after your guess"];
     { const v = o.shapes.filter(z => z.verdict !== "held"); if (v.length > 1) out.more.push(out.all = "All pieces: " + v.map(z => name(z).toLowerCase() + " " + W[z.verdict]).join(", ") + "."); }
     if (k && k.verdict === "digs") out.more.push("The shape works in loose dry grains." + (o.big_kg !== null ? " By our sum the big scoop would hold about " + kgf(o.big_kg) + " kg in loose dry sand. That is no measurement: it can be half or double." : ""));
-    if (k && k.verdict === "weak") out.more.push("The scoop is not clearly better than the block. It digs too little to be worth it.");
-    if (k && k.verdict === "slides") out.more.push(sc && sc.verdict !== "few" ? (sc.verdict === "slides" ? "It slides also with the screw. The big one will most likely slide in loose sand too. Do not print it." : "With the screw it does not slide. The big scoop needs its coins at the line end.") : "The scoop is too light to bite. Tape a small screw (0.6 g) to its line end and do 5 more. The big one has coins there.");
+    if (k && k.verdict === "weak") out.more.push("The scoop is not clearly better than the block. It digs too little to be worth it. A bad sign. The ten drops decide.");
+    if (k && k.verdict === "slides") out.more.push(sc && sc.verdict !== "few" ? (sc.verdict === "slides" ? "It slides also with the screw. The big one will most likely slide in loose sand too. The ten drops decide, not this." : "With the screw it does not slide. The big scoop needs its coins at the line end.") : "The scoop is too light to bite. Tape a small screw (0.6 g) to its line end and do 5 more. The big one has coins there.");
     if (o.plough_over !== null && k.guess !== null) out.more.push(o.plough_over > S.plough_over ? "The plough holds " + o.plough_over.toFixed(1) + " times as much as the scoop. The rival's shape is better." : "The plough is not clearly better than the scoop.");
     if (o.cubed !== null) out.more.push("Scoop against small scoop: " + o.cubed.toFixed(1) + " times. " + (o.cubed >= S.cubed[1] && o.cubed <= S.cubed[2] ? "Force grows with length cubed, so we may calculate up." : o.cubed <= S.cubed[0] ? "We may not calculate up to the big one." : "That is not clear enough to calculate up."));
     const fl = by("flat"); if (fl && k && fl.verdict !== "few" && k.verdict !== "few" && k.verdict !== "slides") out.more.push(fl.verdict === "slides" ? "The flat scoop slides: 25 degrees is too flat." : "The flat scoop digs too: the angle does not matter much.");
@@ -521,12 +527,12 @@ const JUDGE = {
     const line_ = b.lines.filter(l => fitsRow("S2", part, l.set, last))[0], goal = part === "repeat" ? 10 : 3, ours = w => part === "repeat" ? Math.round(10 * w[0] / 3) + " to " + Math.round(10 * w[1] / 3) + " of 10" : w[0] + " to " + w[1] + " of 3";
     const road = { A: " Take road A: in the dug bed it goes in at 150 g.", B: " Take road B.", open: " Road A or B? Finish the dug bed at 150 g, also flat." }[o.road] || "", said = { yes: "Yes: past 2 cm and still going.", no: "No: under 1 cm after 40 turns.", between: "In between: " + deepest(last) + " mm." }[biteOf(last)];
     const out = { n: g.length, more: [], stop: [], facts: [], verdict: "", say: (line_ ? line_.label : "Other settings") + ". " + said + " So far " + q.yes + " of " + q.n + " went in. " + (q.want ? guessWords(q.guess, ours(q.want), "of " + goal) : q.guess !== null ? "You guessed " + q.guess + " of " + goal + ". We have no number for this one." : ""),
-      big: o.again === "fell" ? "Under 5 of 10. So it is door HALF. Read PLAN_HALF." + road : o.again === "held" && o.door === "yes" ? "Door YES, and it held ten times. Read PLAN_YES." : DOORS[o.door] + road, row: [(o.door === "few" ? "No door yet" : o.door === "check" ? "Look again" : o.door === "hand" ? "No door, the hand did it" : "Door " + o.door.toUpperCase()) + ", " + b.lines.map(l => l.done.filter(r => biteOf(r) === "yes").length).reduce((x, y) => x + y, 0) + " of " + g.length + " tries went in", ""] };
+      big: o.again === "fell" && o.start === "missing" ? "The push is missing at the start: flat with 50 g it went in under 5 of 10 times. So it is door HALF. Read PLAN_HALF." + road : o.again === "fell" ? "Under 5 of 10. So it is door HALF. Read PLAN_HALF." + road : o.again === "held" && o.door === "yes" ? "Door YES, and it held ten times. Read PLAN_YES." : DOORS[o.door] + road, row: [(o.door === "few" ? "No door yet" : o.door === "check" ? "Look again" : o.door === "hand" ? "No door, the hand did it" : "Door " + o.door.toUpperCase()) + ", " + b.lines.map(l => l.done.filter(r => biteOf(r) === "yes").length).reduce((x, y) => x + y, 0) + " of " + g.length + " tries went in", ""] };
     { const z = o.lines.filter(z => z.part === part && z.want && z.guess !== null && z.ground === "ordinary" && z.push === 150 && z.lean === 45)[0]; out.row[1] = z ? "150 g: " + ours(z.want) : "see the test"; }
     if (o.door === "few") out.more.push("The door needs three tries each in ordinary ground at 150 g, at 45 degrees and flat, and at 1 kg in both grounds. A YES also needs the three tries turned the wrong way.");
     if (o.thread === "pulls") out.more.push("Turned the right way it gets at least 1 cm deeper than the wrong way. So the thread does it, not only your hand.");
     if (o.thread === "hand" && o.door !== "hand") out.more.push("Turned the wrong way it gets nearly as deep. The thread does not help yet.");
-    if (o.door === "yes" && !o.again) out.more.push("Three tries are few. Repeat both lines at 150 g ten times when your calendar says \"The drill again\": choose \"Ten more\" at the top.");
+    if (o.door === "yes" && !o.again) out.more.push("Three tries are few. Ten more of each, leaning with 150 g and flat with only 50 g, when your calendar says \"The drill again\": choose \"Ten more\" at the top.");
     out.more.push("This does not say that the motor can do it, or how much the drill holds.");
     return out;
   },
@@ -576,10 +582,11 @@ const JUDGE = {
   },
   S9(A, ctx, b) {
     const S = P.SMALL, o = A.R.S9.filter(z => z.material === ctx.material)[0], g = b.mine.filter(r => r.left_out !== "yes"); if (!o || !g.length) return null;
-    const last = b.mine.filter(r => r.row_id === just && r.left_out !== "yes")[0] || g[g.length - 1], a = o.lines.filter(z => z.start === last.start)[0], name = k => b.lines.filter(l => l.set.start === k)[0].label, ten = z => z.yes + " of " + Math.min(z.n, 10), ours = /^air/.test(a.start), now_ = o.lines.filter(z => z.start === o.row)[0], letter = { air30: "A", hand: "B", coins: "C" }[o.row];
-    return { n: g.length, stop: [], verdict: "", facts: [], big: { few: o.row === "air30" ? "Go on to ten tries of row A." : "Row " + (o.row === "hand" ? "A" : "B") + " had under 8. Now row " + letter + ", " + (o.row === "hand" ? "set down by hand" : "with 8 g of coins") + ".", strong: "A strong yes: " + (now_ && ten(now_)) + ". Print the big one.", lies: "It bites, it only does not land well. Print the big one: it is laid down by hand on the sand morning too.", weak: "A weak yes. You may print the big one, it is heavier for each cm2.", no: "Under 8 in all three rows. Do not print the big one." }[o.next],
-      say: name(a.start) + ": " + ten(a) + " bitten" + (a.upside ? ", " + a.upside + " upside down" : "") + ". " + (a.guess === null ? "Type your own guess, then you see ours." : "You guessed " + a.guess + " of 10. " + (ours ? "We had predicted " + S.bite_guess[0] + " of 10 (" + S.bite_guess[1] + " to " + S.bite_guess[2] + ")." : "We have no number for this row.")),
-      more: ["Does it lean to one side when it has bitten? Then write L into the note.", "It cannot show damp sand, stones or a dry crust outside."].concat(o.lines.some(z => z.start === "air100") ? ["Row D decides nothing. It is only about landing."] : []), row: [o.lines.map(z => name(z.start).slice(0, 1) + " " + ten(z)).join(", ") + " bitten", o.lines.some(z => z.start === "air30" && z.guess !== null) ? "6 of 10 (2 to 9)" : "after your guess"] };
+    const last = b.mine.filter(r => r.row_id === just && r.left_out !== "yes")[0] || g[g.length - 1], at_ = k => o.lines.filter(z => z.start === k)[0], a = at_(last.start), name = k => b.lines.filter(l => l.set.start === k)[0].label, ours = /^air/.test(a.start), now_ = at_(o.row), letter = { air30: "A", hand: "B", coins: "C" }[o.row], miss = k => k + " not bitten", big = "Print the big one, middle_scoop_sharp_PLA in the folder scoop_edge, after both competitions.";
+    const enough = now_ && now_.yes + " of " + (now_.yes + now_.no) + (now_.n < S.bite_n ? " so far, that is enough. " : ". "), before = at_(o.row === "coins" ? "hand" : "air30");
+    return { n: g.length, stop: [], verdict: "", facts: [], big: { few: now_ ? "Line " + letter + ": " + now_.yes + " bitten, " + now_.no + " not. Go on." : before ? miss(before.no) + ": 8 of 10 cannot be reached. Next line: " + (o.row === "hand" ? "B, laid down by hand." : "C, by hand with 8 g of coins.") : "Line A comes first.", strong: enough + "A strong yes. " + big, lies: enough + "It bites, it only does not land well. " + big, weak: enough + "A weak yes. Print the big one only if the printer has nothing else to do.", no: "Also in line C " + (now_ && miss(now_.no)) + ". Do not print the big one. That is a result too: it saves 4.4 hours." }[o.next],
+      say: name(a.start).replace(/^([A-E])\. (.*)$/, "Line $1, $2") + ": " + (a.yes + " of " + (a.yes + a.no)) + " bitten" + (a.upside ? ", " + a.upside + " on its hoop" : "") + ". " + (a.guess === null ? "Type your own guess, then you see ours." : "You guessed " + a.guess + " of 10. " + (ours ? "We had guessed " + S.bite_guess[0] + " of 10 (" + S.bite_guess[1] + " to " + S.bite_guess[2] + ")." : "We have no number for this line.")),
+      more: (o.tips ? [o.tips === "yes" ? "Line E: weight stops the tipping. The big one gets 120 g of coins, flat on top of the blade, half on each side of the arm." : "Line E: weight alone does not stop the tipping."] : at_("coins30") ? ["Line E does not decide the print. It tells if weight stops the tipping."] : []).concat(["Film one try from the side: shot R.", "Does it lean to one side when it has bitten? Then write L into the note.", "It cannot show damp sand, stones or a dry crust outside."]).concat(at_("air100") ? ["The tries from 1 m decide nothing. They are only about landing."] : []), row: [o.lines.map(z => (z.start === "air100" ? "from 1 m" : name(z.start).slice(0, 1)) + " " + z.yes + " of " + (z.yes + z.no)).join(", ") + " bitten", o.lines.some(z => z.start === "air30" && z.guess !== null) ? "6 of 10 (2 to 9)" : "after your guess"] };
   },
   S7(A, ctx, b) {
     const S = P.SMALL, o = A.R.S7.filter(z => z.material === ctx.material)[0], g = b.mine.filter(r => r.left_out !== "yes"); if (!o || !g.length) return null;
@@ -787,7 +794,7 @@ function endsNow(A) { const k = checkCode(data.rows); if (ENDS.key !== k) ENDS =
 function judge(id, part, A, ctx, b) {
   b = b || board(id, part, ctx); const j = JUDGE[id](A, ctx, b, part), s = spoiledIn(b); if (!j || !s.length) return j;
   const E = endsNow(A), start = (id === "S1" ? ["S1", ctx.material] : id === "S2" ? ["S2"] : id === "T1" ? part === "dart" ? ["T1|dart", ctx.soil_kind] : ["T1|hand", num(ctx.soil_no), ctx.soil_kind] : id === "S6" || id === "S8" ? [id] : id === "S7" || id === "S9" ? [id, ctx.material] : [id, num(ctx.soil_no), ctx.soil_kind].concat(id === "S3" ? [ctx.rover_kg || "5"] : [])).join("|") + "|", none = v => !v || v === "few";
-  const turned = Object.keys(E.without).filter(k => k.indexOf(start) === 0 && !none(E.without[k]) && !none(E.with[k]) && E.without[k] !== E.with[k]), late = s.filter(r => r.spoiled_when !== "before").length, W = v => END_WORDS[v] || v;
+  const turned = Object.keys(E.without).filter(k => k.indexOf(start) === 0 && !none(E.without[k]) && !none(E.with[k]) && E.without[k] !== E.with[k]), late = s.filter(r => r.spoiled_when !== "before").length, W = v => id === "S9" && { weak: "a weak yes", no: "no" }[v] || END_WORDS[v] || v;
   const piece = k => id === "S1" ? cap(k.split("|")[2]) + (k.split("|")[3] === "screw" ? " with a screw" : "") + ": " : id === "T1" || id === "T2" ? k.split("|").pop() + ": " : "";
   const judged = Object.keys(E.without).some(k => k.indexOf(start) === 0);
   j.both = "Spoiled: " + s.length + ", " + (!late ? "before there was a number" : late === s.length ? "after the number was seen" : late + " of them after the number was seen") + ". " + (turned.length ? "With them the answer is another one: " + turned.map(k => piece(k) + "without them \"" + W(E.without[k]) + "\", with them \"" + W(E.with[k]) + "\"").join("; ") + "." : judged ? "With them the answer stays the same." : "They are in the list below.");
@@ -897,7 +904,8 @@ const SCREENS = {
       if (j.facts.filter(Boolean).length) put(facts(j.facts));
       if (j.miss) put(btn("Type in number 1 from the film", () => openMissing(b.mine.filter(r => r.left_out !== "yes" && kindOf("T2", r) === "half")[0]), { id: "missing", style: "text-align:center;font-weight:700" }));
       j.more.forEach(s => put(el("p", { text: s })));
-      if (b.left > 0) put(el("p", { id: "left" }, el("b", { text: (b.left === 1 ? "1 more " : b.left + " more ") + (b.left === 1 ? one(c.unit) : c.unit) + " to go." }), " All of them count, also the bad ones. Do not stop early because it looks good."));
+      if (id === "S9") put(el("p", { id: "left" }, el("b", { text: b.left > 0 ? "8 bitten in a line: enough. 3 not bitten: the line is over." : "Enough. You can stop." }), b.left > 0 ? " The page tells you when. Every try counts that is not spoiled." : " One more try could not change the answer. Now press Copy on the first page, so that the numbers are safe."));
+      else if (b.left > 0) put(el("p", { id: "left" }, el("b", { text: (b.left === 1 ? "1 more " : b.left + " more ") + (b.left === 1 ? one(c.unit) : c.unit) + " to go." }), " All of them count, also the bad ones. Do not stop early because it looks good."));
       else put(el("p", { id: "left" }, el("b", { text: "All " + b.goal + " " + c.unit + " are done." }), " Do not add more until it looks nicer. A new round on a new day is a new test."));
     } else {
       put(el("div", { "class": "grp" }, el("h1", { text: T.q }), el("p", { text: (c.now || T.now) + (T.time ? " About " + T.time.replace(/^about /, "") + "." : "") })));
@@ -907,7 +915,7 @@ const SCREENS = {
     }
     if (TROUBLE_AT[id]) put(more("When something goes wrong", false, el("ul", { "class": "do", id: "trouble", style: "font-size:18px" }, TROUBLE_AT[id].map(k => { const m = /^\*\*(.+?)\*\* ?(.*)$/.exec(TROUBLE[k]); return el("li", {}, el("b", { text: m[1] }), " " + m[2]); }))));
     if (practice() && (id === "T9" || id === "T2") && known && b.left > 0) put(btn("Invent the rest, to see how it looks", () => { inventRest(id, part); render(); }, { id: "invent", style: "text-align:center;font-weight:700" }));
-    if (id === "S9" && known && same(id)._more !== "yes" && b.lines[0].done.length >= 10) put(btn("Row D too: ten drops from 1 m, only if you like", () => { same(id)._more = "yes"; save(); render(); }, { id: "metre", style: "text-align:center;font-weight:700" }));
+    if (id === "S9" && known && same(id)._more !== "yes" && b.left <= 0 && !b.lines.some(l => l.set.start === "coins30") && lineE(b.mine.filter(r => r.left_out !== "yes"))) put(btn("Line E too, if you have half an hour: does weight stop it from tipping over?", () => { same(id)._more = "yes"; save(); render(); }, { id: "line_e", style: "text-align:center;font-weight:700" }));
     if (id === "S1" && known && same(id)._more !== "yes" && b.lines.slice(0, 4).every(l => l.done.length >= 5) && b.lines.every(l => l.set.shape !== "small")) put(btn("I have a second hour: small scoop and flat scoop too", () => { same(id)._more = "yes"; save(); render(); }, { id: "second", style: "text-align:center;font-weight:700" }));
     if (b.mine.length) put(tries(id, part, b));
     put(el("div", {}, more("How it is done", !b.mine.length, SKETCH[id] ? drawing(SKETCH[id]) : null, el("ol", { "class": "steps" }, c.steps.map(s => el("li", { text: s }))), safe(c.safe)),
@@ -938,7 +946,7 @@ const SCREENS = {
     const draft = Object.assign({}, v, at.v || takeHalf());
     at.v = draft;
     (c.setup || []).forEach(n => {
-      if (id === "T2" && n === "limit_kg") return put(el("div", { "class": "f", id: "box_limit_kg" }, el("div", { "class": "lab", text: "Which dart is it? The others get the same limit." }), el("div", { "class": "pick" }, [["4", "Plain PLA dart: 4 kg, never more"], ["8", "Strong black dart: 8 kg, never more"]].map(([k, w]) => btn(w, () => { draft.limit_kg = k; draft._limit = true; render(true); }, { "class": like(draft.limit_kg, k) && (draft._limit || data.ready[id]) ? "on" : null, "aria-pressed": like(draft.limit_kg, k) && (draft._limit || data.ready[id]) ? "true" : "false" })))));
+      if (id === "T2" && n === "limit_kg") return put(el("div", { "class": "f", id: "box_limit_kg" }, el("div", { "class": "lab", text: "The limit, for every anchor. Tap it." }), el("div", { "class": "pick" }, [["4", "4 kg, never more. The strong black dart too"]].map(([k, w]) => btn(w, () => { draft.limit_kg = k; draft._limit = true; render(true); }, { "class": like(draft.limit_kg, k) && (draft._limit || data.ready[id]) ? "on" : null, "aria-pressed": like(draft.limit_kg, k) && (draft._limit || data.ready[id]) ? "true" : "false" })))));
       put(field(t, part, Object.assign({}, col(t, n), n === "distance_cm" ? { scope: "same" } : {}), draft, res, () => { at.res = null; }));
     });
     act(mainBtn("Yes, that is right", () => {
@@ -946,7 +954,7 @@ const SCREENS = {
       (c.setup || []).forEach(n => { if (r.stop[n]) bad[n] = r.stop[n]; if (r.odd[n]) odd[n] = r.odd[n]; });
       if (id === "S3" && !draft.rover_kg) { bad.rover_kg = "Please choose. Push and mark hang on it."; delete odd.rover_kg; }
       if (id === "T2" && !draft._limit && !data.ready[id]) bad.limit_kg = "x";
-      if (Object.keys(bad).length || (Object.keys(odd).length && !at.res)) { at.res = { stop: bad, odd }; render(); const f = $app.querySelector(".bad") || $("box_limit_kg"); if (f) f.scrollIntoView({ block: "center" }); tell(bad.limit_kg === "x" ? "Which dart is it?" : "Look at the marked fields."); return; }
+      if (Object.keys(bad).length || (Object.keys(odd).length && !at.res)) { at.res = { stop: bad, odd }; render(); const f = $app.querySelector(".bad") || $("box_limit_kg"); if (f) f.scrollIntoView({ block: "center" }); tell(bad.limit_kg === "x" ? "Tap the limit first." : "Look at the marked fields."); return; }
       (c.setup || []).forEach(n => { const k = col(t, n); s[n] = (k.type === "number" || k.type === "whole") && draft[n] ? String(num(draft[n])) : draft[n] || ""; });
       data.ready[id + part] = now(); dropHalf(halfKey()); save(); begin(id, part);
     }));
@@ -1013,7 +1021,7 @@ function homeLine(id, A) {
   return j ? (contextKeys(id, p)[0] === "soil_no" ? soilName({ no: ctx.soil_no, kind: ctx.soil_kind }) + ". " : "") + j.say : T.q;
 }
 function open(id) { const T = TESTS[id]; at = { s: "home" }; go("test", { id, part: T.parts ? partOf(id) : "" }); }
-const nextName = (id, part, b, l) => id === "S8" ? "pair " + l.round + ", " + l.label.toLowerCase() : id === "S7" ? "round " + l.round + ", " + l.label.toLowerCase() : id === "S3" ? l.label.toLowerCase() + ", screw " + nextNr(test(id), "", Object.assign({}, b.v, l.set)) : id === "T2" ? "spot " + spotNr(b) + ", " + l.label.toLowerCase() : id === "T9" ? "pull " + nextNr(test(id), "", b.v) : id === "T3" ? POS[l.set.start] : b.lines.length === 1 ? one(cfg(id, part).unit) + " " + nextNr(test(id), part, b.v) : l.label;
+const nextName = (id, part, b, l) => id === "S8" ? "pair " + l.round + ", " + l.label.toLowerCase() : id === "S7" ? "round " + l.round + ", " + l.label.toLowerCase() : id === "S9" ? l.label + ", try " + nextNr(test(id), "", Object.assign({}, b.v, l.set)) : id === "S3" ? l.label.toLowerCase() + ", screw " + nextNr(test(id), "", Object.assign({}, b.v, l.set)) : id === "T2" ? "spot " + spotNr(b) + ", " + l.label.toLowerCase() : id === "T9" ? "pull " + nextNr(test(id), "", b.v) : id === "T3" ? POS[l.set.start] : b.lines.length === 1 ? one(cfg(id, part).unit) + " " + nextNr(test(id), part, b.v) : l.label;
 function titleOf(id, part, r) {
   const c = cfg(id, part), l = (c.rows || []).filter(q => fitsRow(id, part, q[1], r))[0], main = id === "T2" ? (r.anchor === "dart" ? "Dart " : r.anchor === "plough" ? "Plough " : r.anchor === "scoop" ? "Scoop " : "Plain anchor ") + r.nr + (r.leg === "off" ? ", leg off" : "") + (lowRope(id, r) ? "" : ", steep rope") : id === "T9" ? "Pull " + r.nr : id === "T4" ? "Shot " + r.nr : id === "T5" ? "Film " + r.nr : id === "S1" && !l ? cap(say(col(test(id), "shape"), r.shape)) + " " + r.nr : r.nr + ". " + (l ? l[0].replace(/^\d (?=on|lean)/, "") : one(c.unit));
   return main + valueOf(id, part, r);
@@ -1025,7 +1033,7 @@ function valueOf(id, part, r) {
 }
 function tries(id, part, b) {
   const t = test(id);
-  return el("section", { "class": "grp" }, el("h2", { text: "Every single one" }), el("ul", { "class": "list tries", id: "list" }, b.mine.slice().reverse().map(r => {
+  return el("section", { "class": "grp" }, el("h2", { text: "Every single one" }), el("p", { "class": "sm", text: "Tapped or typed it wrong? Tap the line." }), el("ul", { "class": "list tries", id: "list" }, b.mine.slice().reverse().map(r => {
     const out = r.left_out === "yes", s = [out ? "Spoiled: " + (r.why_left_out || "no reason") : "", ["T2", "T9"].includes(id) && r.stopped_by ? say(col(t, "stopped_by"), r.stopped_by) : "", id === "T2" && kindOf(id, r) === "half" && !out ? "number 1 still missing" : "", r.changed ? "put right later" : "", r.film ? "film " + r.film : "", r.note || ""].filter(Boolean).join(", ");
     return el("li", {}, btn("", () => go("row", { id, part, row: r.row_id }), { "class": out ? "out" : null, "data-row": r.row_id }, el("b", { text: titleOf(id, part, r) }), el("span", {}), el("span", { "class": "nr", text: (r.date && r.date !== today() ? nice(r.date) : (r.entered || "").slice(11)) }), s ? el("span", { "class": "s", style: "grid-column:1/-1", text: s }) : null));
   })));
@@ -1197,7 +1205,7 @@ function checkScreen(d) {
     act(mainBtn("Yes, save it", () => { const id = commit(d, r); just = id; at = { s: "test", id: d.id, part: d.part }; render(); buzz(40); }, { id: "save" }));
   }
 }
-const SHORTL = { S4peak_kg: "Highest pull", cart_cm: "The cart moved", slip_cm: "The anchor slipped", gave: "What gave way", S3peak_kg: "Highest pull", S3depth_cm: "Depth", S3stopped: "Why it stopped", S3ended: "The pull ended", guess: "Your guess", cup_g: "Full cup", how: "What it did", mm10: "After 10 turns", mm20: "After 20 turns", mm40: "After 40 turns", going: "Still going", T6distance_cm: "Rope wound in", peak_kg: "Highest number", peak5_kg: "Number 1, before 5 cm", stopped_by: "How it ended", slide_mm: "Moved at the end", went_in: "Went in", seconds: "Time", depth_mm: "Depth", came_free: "Came out by itself", true_kg: "True mass", shown_kg: "The scale shows", upright: "Upright", upright_s: "Time until upright", anchored: "Drilled in", anchored_s: "Time until drilled in", distance_cm: "First touch", side_cm: "Beside the string", amps: "Current", shown_n: "On the screen", scale_kg: "On the scale", load_kg: "Load", creep_mm: "Crept back", tip: "The tip" };
+const SHORTL = { S4peak_kg: "Highest pull", cart_cm: "The cart moved", slip_cm: "The anchor slipped", gave: "What gave way", S3peak_kg: "Highest pull", S3depth_cm: "Depth", S3stopped: "Why it stopped", S3ended: "The pull ended", guess: "Your guess", cup_g: "Full cup", how: "What it did", mm10: "After 10 turns", mm20: "After 20 turns", mm40: "After 40 turns", going: "Still going", T6distance_cm: "Rope wound in", peak_kg: "Highest number", peak5_kg: "Number 1, before 5 cm", stopped_by: "How it ended", slide_mm: "Moved at the end", went_in: "Went in", seconds: "Time", depth_mm: "Depth", tip_side_mm: "Stick's tip sideways", came_free: "Came out by itself", true_kg: "True mass", shown_kg: "The scale shows", upright: "Upright", upright_s: "Time until upright", anchored: "Drilled in", anchored_s: "Time until drilled in", distance_cm: "First touch", side_cm: "Beside the string", amps: "Current", shown_n: "On the screen", scale_kg: "On the scale", load_kg: "Load", creep_mm: "Crept back", tip: "The tip" };
 /* is there a result in this half try already? A depth before the pull, or the own guess, is none */
 const RESULTS = { S1: ["cup_g", "how"], S2: ["mm10", "mm20", "mm40", "going"], S3: ["stopped", "depth_cm", "ended", "peak_kg"], S4: ["peak_kg", "cart_cm", "slip_cm", "gave"], S5: ["depth_cm", "line", "turning_g", "key", "ended", "peak_kg"], S6: ["nose"], S7: ["cup_g"], S8: ["way_cm"], S9: ["bite"], T1: ["went_in", "seconds"], T2: ["stopped_by", "peak_kg", "peak5_kg", "slide_mm"], T3: ["upright"], T9: ["stopped_by", "peak_kg"] };
 const resultSeen = d => (RESULTS[d.id] || cols(test(d.id), d.part).filter(c => c.scope === "try" && ["nr", "guess"].indexOf(c.name) < 0 && c.type !== "text" && c.type !== "hidden").map(c => c.name)).some(k => String(d.v[k] || "") !== "");
@@ -1398,7 +1406,7 @@ function copyScreen() {
     put(el("p", { "class": "sm", text: "On the laptop put it into the folder testkit/data and run analyse.py. It works out the same sums again. Check code " }, el("b", { "class": "code", text: checkCode(data.rows) })));
   }
   const paste = el("textarea", { id: "paste", "aria-label": "Saved text", style: "height:120px", placeholder: "", spellcheck: "false" }), told2 = el("p", { id: "told2", role: "status", style: "font-weight:700" }), pick = el("input", { type: "file", accept: ".json,application/json,text/plain", id: "load", hidden: true });
-  const done = s => { const x = readIn(s); told2.textContent = x === null ? "This is not a text of this page." : x.n + " tries read in" + (x.old ? ", " + x.old + " were here already" : "") + "."; paste.value = ""; if (x && x.n) { const t = told2.textContent; render(true); $("told2").textContent = t; $("readin").open = true; } };
+  const done = s => { const x = readIn(s); told2.textContent = x === null ? (/^soil,round,piece/m.test(s) ? "These are the numbers of the other page, the Garden pull test. Read them in there: Paste numbers back in." : "This is not a text of this page.") : plural(x.n, "tries") + " read in" + (x.old ? ", " + x.old + " were here already" : "") + "."; paste.value = ""; if (x && x.n) { const t = told2.textContent; render(true); $("told2").textContent = t; $("readin").open = true; } };
   paste.addEventListener("paste", e => { const s = e.clipboardData && e.clipboardData.getData("text"); if (s && readable(s)) { e.preventDefault(); done(s); } });
   pick.addEventListener("change", () => { if (!pick.files[0]) return; const r = new FileReader(); r.onload = () => done(r.result); r.readAsText(pick.files[0]); });
   put(el("details", { id: "readin", open: !n && !canStore }, el("summary", { text: "Bring numbers back in" }), el("div", { "class": "d" }, el("p", { text: "Paste the text of \"Everything\" from another day or another phone. Nothing that is here gets lost." }), paste, btn("Read this text in", () => done(paste.value), { id: "readgo", style: "text-align:center;font-weight:700" }), FRAMED ? null : [pick, btn("Choose a file", () => pick.click(), { id: "choose", style: "text-align:center;font-weight:700" })], told2)));

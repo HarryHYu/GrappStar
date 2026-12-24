@@ -13,7 +13,8 @@ Made by `docs/build/test_same_numbers.py` from its list. **Change nothing here b
 | What | Number | Papers that say it |
 |---|---|---|
 | Stop: plastic (PLA) dart | **4 kg** | T2_pull_out.md, T2_pull_out.pdf, testkit/README.md, DART_PULLTEST.md, enter_words.js, GrappStar_Report.md |
-| Stop: strong black dart | **8 kg** | T2_pull_out.md, T2_pull_out.pdf, testkit/README.md, DART_PULLTEST.md, enter_words.js |
+| Stop: strong black dart, drills in the ground | **4 kg** | T2_pull_out.md, T2_pull_out.pdf, testkit/README.md, DART_PULLTEST.md, enter_words.js, round37.py, BLACK_CARD.pdf, FIRST_REAL_PULL.pdf |
+| Stick on the dart's back: one drill holds alone, tip sideways over | **1 cm** | T2_pull_out.md, T2_pull_out.pdf, DART_PULLTEST.md, enter_words.js, ONE_DRILL_ALONE.md, FIRST_REAL_PULL.pdf |
 | Stop while the dart's arms are not down on their stops | **0.5 kg** | T1_drill_bite.md, T2_pull_out.md, testkit/README.md, enter_words.js, DART_PULLTEST.md |
 | Stop: light scoop | **5 kg** | prediction_scoop.json, anchor_c/TEST_SHEET.pdf, HOW_TO.md, LIGHT_SET.md, ONE_SCOOP.md |
 | Stop: one scoop | **7 kg** | prediction_one_scoop.json, T2_pull_out.md, T2_pull_out.pdf, testkit/README.md, enter_words.js, one_scoop/TEST_SHEET.pdf, HOW_TO.md, SAND_DAY.md, SAND_DAY.pdf, ONE_SCOOP.md, sand_short.py |

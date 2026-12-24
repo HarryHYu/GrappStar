@@ -1,4 +1,4 @@
-// Made by site/src/bundle.py. Change the sources in js/ and scene/ and run site/src/build.py.
+// Made by site/src/bundle.py. Change the sources in js/ and site_sources/scene/ and run site/src/build.py.
 (() => {
   const here = new URL('.', document.currentScript.src).href, first = document.currentScript.dataset.run, defs = {}, made = {}, asked = {}, pieces = {};
   const G = self.grappstar = {
@@ -290,7 +290,7 @@ bench($('.bench'), 'dart');
 });
 grappstar.def('js/data-anchor.js', (__out, __use, __load, fetch) => { 'use strict';
 // Made by src/build.py out of docs/next_version/which_way/anchor_page/WILL_AN_ANCHOR_HELP.html. Do not edit.
-const D = {"sand": 14700.0, "fits": [["root", 0.23618, 0.39733, 0.44832, 0.13456], ["log", 0.08851, 0.24485, 0.30727, 0.07835], ["root", 0.33394, 0.47237, 0.56149, 0.25168], ["log", 0.07731, 0.21591, 0.3126, 0.10316]], "grip": [0.385, 0.479, 0.587], "brake": {"dry": 1.0, "damp": 0.65, "bed": 1.3}, "ribs_measured": 0.09, "drag": [0.12, 0.97], "own": [0.09, 0.35], "roll": [0.05, 0.1, 0.2], "dead": [[2, 0.92, 1.58, 3.0], [5, 0.8, 1.3, 2.3], [10, 0.8, 1.2, 2.1], [30, 0.8, 1.0, 1.8], [60, 0.8, 1.0, 1.8]], "small": 0.45, "winch": 2.14067, "launcher": 6.6, "hand": 15.0, "none": [[2, 60.468], [3, 58.097], [5, 76.363], [10, 87.922], [20, 93.84]], "ways": {"scoop": {"dry": [3.0, 5.5, 7.0], "damp": [0.30581, 1.01937, 4.07747], "bed": [0.30581, 0.91743, 4.79103], "settled": [0, 0, 0], "lawn": [0, 0, 0]}, "screw": {"dry": [0.30581, 0.50968, 1.01937], "damp": [0.50968, null, 2.24261], "bed": [1.00804, 2.62968, 3.0], "settled": [0.6, 2.4, 3.0], "lawn": null}, "dart": {"dry": [0.30581, 0.61162, 1.42712], "damp": [0.81549, 1.42712, 3.8736], "bed": [0.20387, 1.73293, 4.48522], "settled": [0.10194, 1.01937, 6.11621], "lawn": [1.01937, null, 6.11621]}, "stick": {"dry": [0.30581, 0.71356, 1.63099], "damp": [0.91743, 3.36391, 6.42202], "bed": [0.91743, 3.16004, 5.60652], "settled": [2.14067, 9.17431, 16.81957], "lawn": [4.58716, 23.44546, 42.81346]}}}, G = 9.81;
+const D = {"sand": 14700.0, "fits": [["root", 0.23618, 0.39733, 0.44832, 0.13456], ["log", 0.08851, 0.24485, 0.30727, 0.07835], ["root", 0.33394, 0.47237, 0.56149, 0.25168], ["log", 0.07731, 0.21591, 0.3126, 0.10316]], "grip": [0.385, 0.479, 0.587], "brake": {"dry": 1.0, "damp": 0.65, "bed": 1.3}, "ribs_measured": 0.09, "drag": [0.12, 0.97], "own": [0.09, 0.35], "roll": [0.05, 0.1, 0.2], "dead": [[2, 0.92, 1.58, 3.0], [5, 0.8, 1.3, 2.3], [10, 0.8, 1.2, 2.1], [30, 0.8, 1.0, 1.8], [60, 0.8, 1.0, 1.8]], "careful": 0.6, "small": 0.45, "winch": 2.14067, "launcher": 6.6, "hand": 15.0, "none": [[2, 60.468], [3, 58.097], [5, 76.363], [10, 87.922], [20, 93.84]], "ways": {"scoop": {"dry": [3.0, 5.5, 7.0], "damp": [0.30581, 1.01937, 4.07747], "bed": [0.30581, 0.91743, 4.79103], "settled": [0, 0, 0], "lawn": [0, 0, 0]}, "screw": {"dry": [0.30581, 0.50968, 1.01937], "damp": [0.50968, null, 2.24261], "bed": [1.00804, 2.62968, 3.0], "settled": [0.6, 2.4, 3.0], "lawn": null}, "dart": {"dry": [0.30581, 0.61162, 1.42712], "damp": [0.81549, 1.42712, 3.8736], "bed": [0.20387, 1.73293, 4.48522], "settled": [0.10194, 1.01937, 6.11621], "lawn": [1.01937, null, 6.11621]}, "stick": {"dry": [0.30581, 0.71356, 1.63099], "damp": [0.91743, 3.36391, 6.42202], "bed": [0.91743, 3.16004, 5.60652], "settled": [2.14067, 9.17431, 16.81957], "lawn": [4.58716, 23.44546, 42.81346]}}}, G = 9.81;
 function push(c, h, w, rib, kg) { const load = kg * G / (D.sand * w / 1000 * (h / 1000) ** 2), s = rib ? c[2] + (c[3] - c[2]) * .02 / .07 : c[1]; return s - c[4] * (c[0] === "root" ? Math.sqrt(load) : Math.log(load)); }
 function on(g, p, rib) { const a = D.grip, A = rib ? a[1] + (a[2] - a[1]) * .02 / .07 : a[0]; return A - (A - p) * D.brake[g]; }
 function share(kg, k) { const t = D.dead, m = Math.min(Math.max(kg, t[0][0]), t[t.length - 1][0]); for (let i = 1; i < t.length; i++) if (m <= t[i][0]) { const a = t[i - 1], b = t[i], q = Math.log(m / a[0]) / Math.log(b[0] / a[0]); return a[k + 1] + q * (b[k + 1] - a[k + 1]); } }
@@ -313,7 +313,7 @@ __out.default = [[140,13.0],[-45,5.0],[-66,4.8],[31,3.5],[-103,5.0],[80,8.9],[-1
 });
 grappstar.def('js/data-page.js', (__out, __use, __load, fetch) => { 'use strict';
 // The open data page. The tables stand in the page already; this sorts and filters them, opens a line,
-// and draws both figures out of the same text that can be downloaded.
+// and draws the figures out of the same text that can be downloaded.
 const { $, $$ } = __use('js/site.js');
 const { readCSV } = __use('js/csv.js');
 
@@ -332,7 +332,7 @@ for (const table of $$('table.open')) {
     knob.addEventListener('click', () => knob.setAttribute('aria-expanded', String(b.classList.toggle('on'))));
   }
   const order = () => {
-    const key = b => b.dataset[by], n = ['n', 'kg', 'force', 'times'].includes(by);
+    const key = b => b.dataset[by], n = ['n', 'kg', 'force', 'times', 'share'].includes(by);
     rows.sort((a, b) => {
       const x = key(a), y = key(b), own = a.classList.contains('ours') - b.classList.contains('ours');
       if (own) return own;                                           // calculated ones never mix with measured ones
@@ -350,7 +350,7 @@ for (const table of $$('table.open')) {
   };
   $$('thead th[data-by]', table).forEach(t => {
     const k = document.createElement('button'); k.type = 'button'; k.textContent = t.textContent; t.replaceChildren(k);
-    k.addEventListener('click', () => { up = by === t.dataset.by ? !up : !['kg', 'force', 'times'].includes(t.dataset.by); by = t.dataset.by; order(); });
+    k.addEventListener('click', () => { up = by === t.dataset.by ? !up : !['kg', 'force', 'times', 'share'].includes(t.dataset.by); by = t.dataset.by; order(); });
   });
   tools.addEventListener('input', sift);
   sift();
@@ -399,7 +399,7 @@ for (const table of $$('table.open')) {
 });
 grappstar.def('js/data-sheets.js', (__out, __use, __load, fetch) => { 'use strict';
 // Made by src/build.py: the pages of the paper sheets, width and height in pixels.
-__out.default = {"know-your-machine":{"title":"Know your machine","pages":[[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500]],"from":"4287fe7a58f6"},"test-sheets":{"title":"Test sheets","pages":[[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500]],"from":"c2c9b948d766"},"mounting-sheet":{"title":"The launcher on the rover","pages":[[1060,1500],[1060,1500]],"from":"0bf88ceb823f"},"test-day-card":{"title":"Test day card","pages":[[1061,1500]],"from":"285e1b7cab15"},"table-test":{"title":"Does the small scoop bite?","pages":[[1060,1500]],"from":"76e0c375d644"},"hazards":{"title":"What can go wrong","pages":[[1725,1220],[1725,1220],[1725,1220],[1725,1220],[1725,1220]],"from":"3b65e0dac6d5"},"wheels-in-sand":{"title":"Small wheels in dry sand","pages":[[1060,1500]],"from":"7d3018e25105"},"is-it-normal":{"title":"Is my number normal?","pages":[[1060,1500]],"from":"8fe676a0071b"}};
+__out.default = {"know-your-machine":{"title":"Know your machine","pages":[[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500]],"from":"4287fe7a58f6"},"test-sheets":{"title":"Test sheets","pages":[[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500]],"from":"765bac806e09"},"mounting-sheet":{"title":"The launcher on the rover","pages":[[1060,1500],[1060,1500]],"from":"0bf88ceb823f"},"test-day-card":{"title":"Test day card","pages":[[1061,1500]],"from":"5a4b383ad1e7"},"table-test":{"title":"Does the small scoop bite?","pages":[[1060,1500]],"from":"9e309cd58592"},"hazards":{"title":"What can go wrong","pages":[[1725,1220],[1725,1220],[1725,1220],[1725,1220],[1725,1220]],"from":"10ac00307b75"},"wheels-in-sand":{"title":"Small wheels in dry sand","pages":[[1060,1500]],"from":"7d3018e25105"},"how-hard":{"title":"How hard must I pull?","pages":[[1060,1500],[1060,1500]],"from":"c72e7b47996d"},"is-it-normal":{"title":"Is my number normal?","pages":[[1060,1500]],"from":"8fe676a0071b"}};
 });
 grappstar.def('js/data-throws.js', (__out, __use, __load, fetch) => { 'use strict';
 // Made with physics.js: 1, 2 and 3 springs, rail at 34 degrees. p = path of the dart, f = the rope every 0.04 s, all in metres.
@@ -871,7 +871,7 @@ $('#g-mass').innerHTML = `<g>${Array.from({ length: Math.ceil(now) }, (_, i) => 
   <path d="M0 204H560" stroke="#8a7a69" stroke-width="2"/><g font-size="17" color="#d3bfa6"><text x="4" y="230">today, about ${now} kg, ready to go</text><text x="340" y="230">goal, 0.8 kg</text></g>`;
 const pale = { body: '#e9dcc6', skin: '#5a4c40', nose: '#6b5e52', legc: '#8d7f70', armc: '#b8a68f' };
 // dry sand, N: lowest, best guess, highest. Drills: js/physics.js. Scoops: HELP in js/physics.js, out of docs/next_version/system_sum/limits.py
-bars($('#g-hold'), [['Today\'s drills, if they get in', SOILS.sand.lo, SOILS.sand.hold, SOILS.sand.hi], ['The small scoop, thrown', ...HELP.thrown], ['The big scoop, laid out', ...HELP.scoop]], { max: 100, ticks: [0, 25, 50, 75, 100] });
+bars($('#g-hold'), [['Today\'s drills, if they get in', SOILS.sand.lo, SOILS.sand.hold, SOILS.sand.hi], ['The small scoop, if it digs in (1 throw in&nbsp;7)', ...HELP.thrown], ['The big scoop, laid out', ...HELP.scoop]], { max: 100, ticks: [0, 25, 50, 75, 100] });
 
 const lean = 17 * Math.PI / 180, nx = 92 + 140 * Math.cos(lean) + 553 * Math.sin(lean), ny = 140 * Math.sin(lean) - 553 * Math.cos(lean);
 $('#g-low').innerHTML = `<path d="M-400 0H1040V70H-400Z" fill="#3b2a20"/><g opacity=".22">${machine()}</g><g class="lean">${machine()}</g>
@@ -1984,7 +1984,7 @@ change();
     const alone = ok.length ? `Enough by our sums, if it was set before: ${ok.map(k => NAME[k].split(',')[0].toLowerCase()).join(', ')}.` : '<b>No anchor of ours is clearly enough.</b>';
     $('#r-now').innerHTML = `<p><b>Right now:</b> ${o.how === 'belly' ? 'stop the wheels, they only dig.' : 'stop the wheels, then one short, slow try straight back. It does not move? Stop again.'}</p>`
       + (o.how === 'level' ? '' : `<p>${hand ? 'Still stuck? Lift it out or pull it by hand.' : 'Get a second person.'}</p><p><b>Nobody can go?</b> ${alone}</p>`)
-      + `<p>It needs a pull of <b>${rng(a.need)}</b>, best guess ${f(a.need[1])}, ${o.how === 'belly' ? 'and the wheels cannot help.' : 'while its wheels turn slowly.'}${o.ground === 'dry' ? '' : ' <b>That is the number for dry sand.</b> For this ground we have none.'}</p>`;
+      + `<p>It needs a pull of <b>${rng(a.need)}</b>, best guess ${f(a.need[1])}, ${o.how === 'belly' ? 'and the wheels cannot help.' : 'while its wheels turn slowly.'}${D.careful && o.how === 'half' ? ` Careful: about ${f(D.careful * o.mass)}, if two numbers of others are right.` : ''}${o.ground === 'dry' ? '' : ' <b>That is the number for dry sand.</b> For this ground we have none.'}</p>`;
     const max = Math.max(4, a.need[2] * 1.5), pc = x => Math.min(100, x / max * 100).toFixed(2) + '%';
     $('#r-ways').innerHTML = KEYS.map(k => {
       const q = W[k], v = Array.isArray(q.use) ? q.use : null, some = v && v[2] > 0, less = v && q.hold[2] > v[2];

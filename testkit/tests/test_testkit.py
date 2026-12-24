@@ -141,7 +141,7 @@ def test_safety_lines_are_on_the_sheets():
         t = read("protocols", f)
         assert "fully down on their stops" in t and "harder than half a kilo" in t and "small gear of the arm motor" in t, f
     t = read("protocols", "T2_pull_out.md")
-    for words in ("**Its limit is 4 kg.**", "4 kg on PLA, 8 kg on the strong dart. Never more.", "Nobody in line with the rope", "Cord from the scale round the stake", "Pull from 3 m to the side"):
+    for words in ("**Its limit is 4 kg.**", "4 kg on PLA, 4 kg on the strong dart. Never more.", "Nobody in line with the rope", "Cord from the scale round the stake", "Pull from 3 m to the side"):
         assert words in t, words
 
 
@@ -288,9 +288,9 @@ def test_all_limits_share_the_top_and_all_misses_share_zero(tmp_path):
 
 
 def test_different_limits_the_lower_one_counts(tmp_path):
-    dart, plough = [(4, 4, "limit", 20)] * 4, [(1, 7.9, "moved_120", 1200), (1, 5, "moved_120", 1200), (1, 4.2, "moved_120", 1200), (1, 3, "moved_120", 1200)]
-    two = compared(tmp_path, HEAD2 + lines("dart", dart) + lines("plough", plough, 8))[0]["T2"]["compare"][0]["numbers"][1]
-    assert two["top"] == near(4 * 9.81) and two["at_top"] == [4, 3]             # 7.9 kg is not better than a dart that was stopped at 4 kg
+    dart, plough = [(3, 3, "limit", 20)] * 4, [(1, 3.9, "moved_120", 1200), (1, 3.6, "moved_120", 1200), (1, 3.2, "moved_120", 1200), (1, 2, "moved_120", 1200)]
+    two = compared(tmp_path, HEAD2 + lines("dart", dart, 3) + lines("plough", plough, 4))[0]["T2"]["compare"][0]["numbers"][1]
+    assert two["top"] == near(3 * 9.81) and two["at_top"] == [4, 3]             # 3.9 kg is not better than a dart that was stopped at 3 kg
 
 
 def test_a_broken_dart_does_not_share_the_top(tmp_path):
@@ -560,6 +560,22 @@ def test_ribs(tmp_path, pairs, want):
 def test_does_the_small_scoop_bite(tmp_path, k, want):
     rows = [dict(material="salt", start=s, nr=str(i + 1), guess="5", bite="yes" if i < n else "slid") for s, n in k.items() for i in range(10)]
     assert small(tmp_path, "S9", rows)[0]["next"] == want
+
+
+@pytest.mark.parametrize("k, want, say", [(["y" * 8], "strong", "8 of 8 bitten so far, that is enough"), (["y" * 7], "few", "7 of 7 bitten so far, still open"), (["nnn"], "few", "0 of 3 bitten. 3 misses, 8 of 10 cannot be reached"), (["yyyynyyn"], "few", "6 of 8 bitten so far, still open"),
+                                          (["nyyyyyyyny"], "strong", "8 of 10 bitten"), (["nnn", "yyyyyyynny"], "lies", "8 of 10 bitten"), (["nnn", "nnyn", "yyyyyyyy"], "weak", "8 of 8 bitten so far, that is enough"), (["nnn", "nnn", "nn"], "few", "0 of 2 bitten so far, still open"), (["nnn"] * 3, "no", "0 of 3 bitten. 3 misses, 8 of 10 cannot be reached")])
+def test_a_line_of_drops_ends_early(tmp_path, k, want, say):
+    rows = [dict(material="salt", start=s, nr=str(i + 1), guess="5", bite="yes" if c == "y" else "slid") for s, l in zip(("air30", "hand", "coins"), k) for i, c in enumerate(l)]
+    a = small(tmp_path, "S9", rows)[0]
+    assert a["next"] == want and next(q["say"] for q in a["lines"] if q["start"] == a["row"] or len(k) == 1) == say
+
+
+def test_stopping_early_never_changes_the_answer():
+    """all 1024 rows of ten: cut off where the page says stop, the answer is that of all ten"""
+    for m in range(1024):
+        l = [dict(material="salt", start="air30", nr=i + 1, bite="yes" if m >> i & 1 else "slid", date="2000-01-01", left_out="no") for i in range(10)]
+        cut = next(n for n in range(1, 11) if A.do_s9(l[:n])[0]["lines"][0]["over"])
+        assert (A.do_s9(l[:cut])[0]["next"], A.do_s9(l[:cut])[0]["row"]) == (A.do_s9(l)[0]["next"], A.do_s9(l)[0]["row"])
 
 
 def test_a_spoiled_pull_takes_its_whole_round_with_it(tmp_path):

@@ -56,8 +56,9 @@ NOT_YET = [
     dict(t="The printer running while everybody sleeps", until="Only while somebody is at home and awake. Long prints start at 7 in the morning.", src=[(SAFE, "**Somebody is at home and awake until the print ends.** Big plates start at 7 in the morning.")]),
 ]
 # the help page: danger first, then the ten that are most likely this week. (page, words here)
+OPEN = "base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf"
 DANGER = [("x_fire", "It smokes, hisses, swells or burns"), ("x_hurt", "Somebody is hurt"), ("x_dig", "We hit a pipe or a cable")]
-BROKE = [("sd1", "The drill only slides over the ground"), ("sr_open", "The print program asks what to do with the file"), ("sp_t1", "A garden piece turns, but does not go in"), ("sp_o1", "The piece comes out at once"), ("sp_cord", "The cord slips off"), ("sp_wh", "A piece in the garden pull turns white or cracks"), ("ev_k", "A part of the plastic dart broke"),
+BROKE = [("sd_no", "The drill did not go in"), ("sd1", "The drill only slides over the ground"), ("sup_br", "It broke when I took the supports off"), ("sc_no", "The camera is not seen"), ("sr_open", "The print program asks what to do with the file"), ("sp_t1", "A garden piece turns, but does not go in"), ("sp_o1", "The piece comes out at once"), ("sp_cord", "The cord slips off"), ("sp_wh", "A piece in the garden pull turns white or cracks"), ("ev_k", "A part of the plastic dart broke"),
          ("sp_j1", "The number on the scale jumps"), ("sr_lay", "The print does not stick"), ("pf1", "Something fell over, or a ball of threads"), ("ev_t1", "A part of the dart is too tight")]
 OUTSIDE = [(SAFE, "**Outside from 6 to 10 in the morning, or after 4.** Hat, sleeves, sun cream, a drink every half hour. 35 °C or more: not today.")]
 
@@ -152,6 +153,13 @@ FIN = dict(
     half=dict(door="half", t="Only sometimes: it needs more push", say=["At the start the dart has only about 65 g for each drill. So the push is missing. That is a real answer: it says where the drill stops working."], src=[(TH, "start the dart has only"), (PH, "it says where the drill stops working.")]),
     bed=dict(door="half", t="Only sometimes: only in loose soil", say=["That is a real answer: it says where the drill stops working."], src=[(PH, "it says where the drill stops working.")]),
     no=dict(door="no", t="It did not go in. That is a result", say=["You tested a guess, that is what a test is for. Now you know something about your ground.", "The garden mornings, the films and handing in stay as they are. Next comes the other drill, then four new drill points."], src=[(TH, "guess, that is what a test"), (PN, "The garden mornings, the writing, both films and handing in stay as they are.")]))
+PRINTHOW = ("<b>On the computer, not on this phone:</b> open Print_these_next.zip and unzip it. Drag <b>{f}</b> into Bambu Studio. Choose Open as project, change nothing. Slice plate, then Print plate.", [("docs/build/TODAY.md", "`docs/next_version/faster_print/Print_these_next.zip`"), (OPEN, "Drag the file onto the window of Bambu Studio."), (OPEN, "Press Slice plate."), (OPEN, "Press Print plate")])
+# the first screen after a NO, before every job: three lines, then a button. The long job comes only after a tap
+NO = dict(t="Your drill did not go in. The project goes on.", say=["<b>That is a result.</b> The garden mornings (with other pieces), the films and handing in go on, also if the next try fails.",
+    "<b>Ten minutes now:</b> count the small dents on the thick end. Two dents: turn right, like a clock. One dent: turn left. Turned the other way, or the point broken? Nothing is decided yet. Write it on page 4 of your paper folder, then stop for today.",
+    "<b>Never</b> push harder than 1 kg to make it go in."],
+    go="The next try: the other drill", go2="1 to 2 hours, an adult shows the spot. Nobody knows yet if it goes in", rest="Not now. Show me something else",
+    src=[(PN, "**What is true now, if it stays a no.**"), (PN, "The garden mornings, the writing, both films and handing in stay as they are."), (PN, "right way round (two dents: right, one dent: left)? Point not broken?"), (PN, "Then the other drill, in a second place."), (T, "Never push harder than 1 kg")])
 FIN_SEND = ("<b>Send now, into the chat:</b> a photo of page 4 and the film. Empty boxes are fine.", [(T, "**Send the film and all photos in the chat.")])
 
 # answers of two more tests, asked after "Done". a = (key, words on the button, what it means, its words). scoop=0: the scoop falls away: no big scoop, the second sand morning is only the ribs. open=1: not finished, the job stays

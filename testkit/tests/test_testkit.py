@@ -141,7 +141,7 @@ def test_safety_lines_are_on_the_sheets():
         t = read("protocols", f)
         assert "fully down on their stops" in t and "harder than half a kilo" in t and "small gear of the arm motor" in t, f
     t = read("protocols", "T2_pull_out.md")
-    for words in ("**Its limit is 4 kg.**", "4 kg on PLA, 8 kg on the strong dart. Never more.", "Nobody in line with the rope", "Cord from the scale round the stake", "Pull from 3 m to the side"):
+    for words in ("**Its limit is 4 kg.**", "4 kg on PLA, 4 kg on the strong dart. Never more.", "Nobody in line with the rope", "Cord from the scale round the stake", "Pull from 3 m to the side"):
         assert words in t, words
 
 
@@ -288,9 +288,9 @@ def test_all_limits_share_the_top_and_all_misses_share_zero(tmp_path):
 
 
 def test_different_limits_the_lower_one_counts(tmp_path):
-    dart, plough = [(4, 4, "limit", 20)] * 4, [(1, 7.9, "moved_120", 1200), (1, 5, "moved_120", 1200), (1, 4.2, "moved_120", 1200), (1, 3, "moved_120", 1200)]
-    two = compared(tmp_path, HEAD2 + lines("dart", dart) + lines("plough", plough, 8))[0]["T2"]["compare"][0]["numbers"][1]
-    assert two["top"] == near(4 * 9.81) and two["at_top"] == [4, 3]             # 7.9 kg is not better than a dart that was stopped at 4 kg
+    dart, plough = [(3, 3, "limit", 20)] * 4, [(1, 3.9, "moved_120", 1200), (1, 3.6, "moved_120", 1200), (1, 3.2, "moved_120", 1200), (1, 2, "moved_120", 1200)]
+    two = compared(tmp_path, HEAD2 + lines("dart", dart, 3) + lines("plough", plough, 4))[0]["T2"]["compare"][0]["numbers"][1]
+    assert two["top"] == near(3 * 9.81) and two["at_top"] == [4, 3]             # 3.9 kg is not better than a dart that was stopped at 3 kg
 
 
 def test_a_broken_dart_does_not_share_the_top(tmp_path):

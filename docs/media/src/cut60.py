@@ -16,7 +16,7 @@ CUTS = [("hero.jpg", 0, 120, 1, ("A robot on soft ground", "has nothing to hold 
         ("f_pull2", 4, 138, 1, ("It holds about 38 N in settled, moist garden soil.", "Calculated (20 to 60 N). Never tested yet. The rover is a stand-in.")),
         ("g_home3", 16, 176, 1, ("The drills turn back and the line pulls it home.", "About 40 seconds, shown faster."))]
 # films that are not in this cut yet: their two lines of text, used the same way (first frame, frames, slower/faster, lines)
-MORE = {"o_scoop_cut": (0, 168, 1, ("The harder the line pulls, the deeper the scoop digs.", "Simulated, dry sand only, not tested."))}
+MORE = {"o_scoop_cut": (0, 144, 1, ("The harder the line pulls, the deeper the scoop digs.", "Simulated, dry sand only, not tested."))}
 END, FADE, TOTAL = 112, 9, 1584; END_TEXT = ("GrappStar", "Computer pictures. Calculated, not yet tested in soil.")
 font = lambda s: ImageFont.load_default(size=s)
 

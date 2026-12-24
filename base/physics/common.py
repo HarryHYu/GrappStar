@@ -315,7 +315,7 @@ class Params:
         pitch_deg=35.0,
         stop_pad_travel=0.015, # m travel of the compliant carriage stop (spec D6: at least 15 mm)
         muzzle_height=0.35,    # m above the ground at the muzzle (used only without the spec geometry below)
-        deck_h=0.15,           # m rover deck top above the ground (ASSUMED: Harry to confirm the rover)
+        deck_h=0.15,           # m rover deck top above the ground (ASSUMED: the builder to confirm the rover)
         pivot_h=None,          # m rail pivot (main axis) above the ground: deck_h + 0.165 from spec LAYOUT (set by spec_bridge)
         release_u=0.149,       # m dart CG along the rail from the pivot when it leaves the cradle (cad-launch NOTES: tail 75.6 at HOME + 79 to the CG)
         dart_w=0.085,          # m dart axis above the rail pivot line (cad-launch NOTES)

@@ -1703,10 +1703,10 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | docs/next_version/test_cart/BUILD_SHEET.pdf page 1 | Tie the cord into the hole under the front edge. Pull level. |
 |  |  | docs/next_version/which_ground/SAND_DAY.pdf page 1 | or when the rear wheels lift |
 | `ss_sl` | Answer: The scoop does not bite: look at four things | docs/next_version/scoop_tips/COINS.md:5 | **Tape 120 g of coins flat on top of the blade, 60 g on each side of the arm, in stacks of two, right against the bar at the rear edge. The same coins left and right.** |
-|  |  | docs/next_version/scoop_tips/COINS.md:38 | 4 g of difference do not matter, 10 g already do when all is bad, 20 g always. |
+|  |  | docs/next_version/scoop_tips/COINS.md:39 | **Uneven coins spoil it only when nobody holds it.** 4 g of difference never matter. |
 |  |  | docs/next_version/scoop_tips/COINS.md:11 | **No tape and no coin at the two front edges.** |
 |  |  | docs/next_version/scoop_tips/COINS.md:12 | The 10 g near the nose and the 5 g on each side of the line end stay. |
-|  |  | docs/next_version/scoop_tips/COINS.md:52 | **So do not sharpen, take coins.** |
+|  |  | docs/next_version/scoop_tips/COINS.md:54 | **So do not sharpen, take coins.** |
 |  |  | docs/next_version/test_days/SAND_DAY_PLAN.md:45 | It only slides: 0. |
 |  |  | docs/next_version/test_days/SAND_DAY_PLAN.md:52 | Never drop or throw the scoop |
 | `sr_open` | Answer: Choose Open as project | base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf page 1 | Never "Import geometry only": that throws the settings away. |

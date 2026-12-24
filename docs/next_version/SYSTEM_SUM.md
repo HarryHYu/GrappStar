@@ -129,7 +129,8 @@ Extra weight and chances are **my guesses**, for a 5 kg rover in dry sand. They 
 | **25 N, the pass mark of the hand test** | **0.69 / 0.49 / 0.31** | 0.95 / 0.75 / 0.57 | 0.19 / 0.06 / no |
 | 52 N and more: now the winch is the limit | 0.87 / 0.62 / 0.39 | 1.13 / 0.88 / 0.65 | 0.61 / 0.36 / 0.13 |
 
-- **The sums for the same screw in the same soil go from 7 to 95 N, because of one assumption. So no box says "yes".** The hand test picks the row, the wheel test the number.
+- **24 December: checked with 44 pulls measured by others ([hold_checked](set_before/hold_checked/README.md)).** Our high formula fits (1.1 times), the low one gives a quarter. All the way in, settled soil holds about 97 N (46 to 168), more than the plastic may bear. **Open is only how deep the screw gets.** The rows with 7 and 15 N now stand for a screw that stopped early, or for dry crumbly ground.
+- **So still no box says "yes".** The hand test picks the row, the wheel test the number.
 - Screw in dry sand, 4 N: almost useless. The 140 g scoop, **laid down by a person** and pulled tight first: about 55 N (30 to 90), so the last row.
 - With dead wheels: no, everywhere on the level.
 

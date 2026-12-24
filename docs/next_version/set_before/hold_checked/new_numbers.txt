@@ -1,0 +1,41 @@
+hold in N: middle (10 to 90 of 100 cases). neck = line at the head of the screw, as the machine pulls; ground = cord tied at the ground, as in the test sheet; last: soaked soil, neck
+  settled garden soil  short point 2 kg:  37 mm deep | neck   6 (0 to 122) | ground  18 (0 to 131) | 25 N or more: neck  43 %, ground  46 % | 1.5 x need at wheel share 0.3 / 0.5:  47 /  43 % | soaked   3 (0 to 62)
+  settled garden soil  short point 3 kg:  71 mm deep | neck  35 (1 to 116) | ground  46 (3 to 119) | 25 N or more: neck  53 %, ground  61 % | 1.5 x need at wheel share 0.3 / 0.5:  57 /  53 % | soaked  18 (0 to 59)
+  settled garden soil  short point 5 kg:  90 mm deep | neck  56 (4 to 128) | ground  61 (11 to 141) | 25 N or more: neck  69 %, ground  76 % | 1.5 x need at wheel share 0.3 / 0.5:  69 /  62 % | soaked  29 (2 to 65)
+  settled garden soil  long  point 2 kg:  64 mm deep | neck  26 (1 to 125) | ground  42 (3 to 135) | 25 N or more: neck  52 %, ground  60 % | 1.5 x need at wheel share 0.3 / 0.5:  59 /  54 % | soaked  13 (0 to 63)
+  settled garden soil  long  point 3 kg:  90 mm deep | neck  57 (3 to 132) | ground  65 (9 to 132) | 25 N or more: neck  64 %, ground  73 % | 1.5 x need at wheel share 0.3 / 0.5:  71 /  64 % | soaked  29 (2 to 67)
+  settled garden soil  long  point 5 kg: 100 mm deep | neck  76 (13 to 141) | ground  81 (24 to 146) | 25 N or more: neck  83 %, ground  89 % | 1.5 x need at wheel share 0.3 / 0.5:  84 /  68 % | soaked  39 (6 to 72)
+  dug bed              short point 2 kg: 100 mm deep | neck  21 (1 to 52) | ground  22 (4 to 52) | 25 N or more: neck  42 %, ground  42 % | 1.5 x need at wheel share 0.3 / 0.5:  72 /  61 % | soaked  11 (1 to 27)
+  dug bed              short point 3 kg: 100 mm deep | neck  25 (5 to 66) | ground  25 (8 to 66) | 25 N or more: neck  49 %, ground  49 % | 1.5 x need at wheel share 0.3 / 0.5:  73 /  49 % | soaked  13 (3 to 34)
+  dug bed              short point 5 kg: 100 mm deep | neck  28 (11 to 68) | ground  28 (11 to 68) | 25 N or more: neck  57 %, ground  57 % | 1.5 x need at wheel share 0.3 / 0.5:  60 /  30 % | soaked  14 (6 to 34)
+  dug bed              long  point 2 kg: 100 mm deep | neck  24 (3 to 64) | ground  24 (6 to 64) | 25 N or more: neck  47 %, ground  49 % | 1.5 x need at wheel share 0.3 / 0.5:  78 /  66 % | soaked  12 (2 to 32)
+  dug bed              long  point 3 kg: 100 mm deep | neck  26 (10 to 62) | ground  26 (10 to 64) | 25 N or more: neck  51 %, ground  52 % | 1.5 x need at wheel share 0.3 / 0.5:  77 /  51 % | soaked  13 (5 to 31)
+  dug bed              long  point 5 kg: 100 mm deep | neck  28 (13 to 60) | ground  28 (13 to 60) | 25 N or more: neck  56 %, ground  57 % | 1.5 x need at wheel share 0.3 / 0.5:  57 /  28 % | soaked  14 (7 to 31)
+  damp sand            short point 2 kg: 100 mm deep | neck  34 (13 to 117) | ground  34 (13 to 119) | 25 N or more: neck  67 %, ground  67 % | 1.5 x need at wheel share 0.3 / 0.5:  92 /  81 % | soaked  18 (7 to 59)
+  damp sand            short point 3 kg: 100 mm deep | neck  34 (15 to 109) | ground  34 (15 to 109) | 25 N or more: neck  66 %, ground  66 % | 1.5 x need at wheel share 0.3 / 0.5:  89 /  66 % | soaked  18 (8 to 56)
+  damp sand            short point 5 kg: 100 mm deep | neck  36 (14 to 108) | ground  36 (14 to 108) | 25 N or more: neck  69 %, ground  69 % | 1.5 x need at wheel share 0.3 / 0.5:  72 /  46 % | soaked  20 (7 to 55)
+  damp sand            long  point 2 kg: 100 mm deep | neck  35 (14 to 104) | ground  35 (16 to 104) | 25 N or more: neck  64 %, ground  64 % | 1.5 x need at wheel share 0.3 / 0.5:  94 /  82 % | soaked  19 (8 to 53)
+  damp sand            long  point 3 kg: 100 mm deep | neck  35 (14 to 95) | ground  36 (15 to 95) | 25 N or more: neck  66 %, ground  67 % | 1.5 x need at wheel share 0.3 / 0.5:  88 /  65 % | soaked  19 (8 to 49)
+  damp sand            long  point 5 kg: 100 mm deep | neck  38 (14 to 99) | ground  38 (15 to 99) | 25 N or more: neck  72 %, ground  73 % | 1.5 x need at wheel share 0.3 / 0.5:  73 /  48 % | soaked  20 (8 to 51)
+  lawn                 short point 2 kg:  26 mm deep | neck   3 (0 to 99) | ground  13 (0 to 124) | 25 N or more: neck  34 %, ground  41 % | 1.5 x need at wheel share 0.3 / 0.5:  38 /  35 % | soaked   2 (0 to 50)
+  lawn                 short point 3 kg:  49 mm deep | neck  28 (0 to 128) | ground  54 (0 to 151) | 25 N or more: neck  51 %, ground  62 % | 1.5 x need at wheel share 0.3 / 0.5:  55 /  51 % | soaked  14 (0 to 65)
+  lawn                 short point 5 kg:  61 mm deep | neck  47 (3 to 135) | ground  73 (11 to 168) | 25 N or more: neck  63 %, ground  77 % | 1.5 x need at wheel share 0.3 / 0.5:  63 /  53 % | soaked  24 (2 to 68)
+  lawn                 long  point 2 kg:  45 mm deep | neck  17 (0 to 139) | ground  42 (0 to 155) | 25 N or more: neck  47 %, ground  57 % | 1.5 x need at wheel share 0.3 / 0.5:  53 /  49 % | soaked   9 (0 to 70)
+  lawn                 long  point 3 kg:  66 mm deep | neck  66 (3 to 156) | ground  84 (11 to 191) | 25 N or more: neck  64 %, ground  74 % | 1.5 x need at wheel share 0.3 / 0.5:  70 /  64 % | soaked  33 (2 to 79)
+  lawn                 long  point 5 kg:  72 mm deep | neck  79 (10 to 164) | ground 101 (21 to 201) | 25 N or more: neck  82 %, ground  88 % | 1.5 x need at wheel share 0.3 / 0.5:  84 /  73 % | soaked  40 (5 to 83)
+  dry sand             short point 2 kg: 100 mm deep | neck   4 (1 to 8) | ground   4 (2 to 8) | 25 N or more: neck   0 %, ground   0 % | 1.5 x need at wheel share 0.3 / 0.5:   1 /   0 % | soaked   3 (1 to 6)
+  dry sand             short point 3 kg: 100 mm deep | neck   4 (2 to 9) | ground   4 (2 to 9) | 25 N or more: neck   0 %, ground   0 % | 1.5 x need at wheel share 0.3 / 0.5:   0 /   0 % | soaked   4 (2 to 7)
+  dry sand             short point 5 kg: 100 mm deep | neck   5 (3 to 8) | ground   5 (3 to 8) | 25 N or more: neck   0 %, ground   0 % | 1.5 x need at wheel share 0.3 / 0.5:   0 /   0 % | soaked   4 (2 to 6)
+  dry sand             long  point 2 kg: 100 mm deep | neck   4 (2 to 8) | ground   4 (3 to 8) | 25 N or more: neck   0 %, ground   0 % | 1.5 x need at wheel share 0.3 / 0.5:   2 /   0 % | soaked   4 (2 to 6)
+  dry sand             long  point 3 kg: 100 mm deep | neck   5 (2 to 9) | ground   5 (3 to 9) | 25 N or more: neck   0 %, ground   0 % | 1.5 x need at wheel share 0.3 / 0.5:   0 /   0 % | soaked   4 (2 to 6)
+  dry sand             long  point 5 kg: 100 mm deep | neck   5 (3 to 8) | ground   5 (3 to 8) | 25 N or more: neck   0 %, ground   0 % | 1.5 x need at wheel share 0.3 / 0.5:   0 /   0 % | soaked   4 (2 to 6)
+all the way in, 100 mm: {'settled garden soil': ' 97 (46 to 168)', 'dug bed': ' 29 (14 to 69)', 'damp sand': ' 34 (16 to 109)', 'lawn': '185 (89 to 335)', 'dry sand': '  5 (3 to 10)'}
+
+BAND of the hold, settled soil, line at the neck: how many times the upper end (90) is above the lower end (10) after ONE measurement
+  nothing                                                    x 201.2
+  pull the screw itself at the depth it reached, 3 times     x 1.6
+  pull a plain 10 mm stick, 10 cm deep, 3 times              x 121.2
+  only read how deep the screw goes, 3 times                 x 4.7
+  stickiness of the soil by a shear tool, good to 30 %       x 162.2
+  dig off the top 2 cm and look how loose it is              x 188.0
+  stick pull and depth                                       x 2.6

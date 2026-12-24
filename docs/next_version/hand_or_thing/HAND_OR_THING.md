@@ -65,3 +65,20 @@ Programs: `drill_hand.py`, `others.py`, `nail_says.py`, results in the `.txt` fi
 - **"Your hand did it"** now says how close is too close (less than 1 cm), which ground, and which lines.
 
 The last few words were changed after the second pair had read, so nobody has played those yet: "half full = empty", the lines 1 and 2, and where the nail limits stand.
+
+## An ordinary Saturday, and the small red screw
+
+24 December 2026, four more fresh readers, programs again, invented results. **Two played pages 4, 5 and 6** with rain, a dog, a friend who turns, a phone that dies, a page left at home, no cable plans, and a kitchen scale forgotten for four tries. Both took a right door, both sums were right, both knew Monday. New on page 4: a wrong start or a push that was not checked is done once more, like a stone.
+
+Left as it is, on purpose: it does not matter if a friend turns, and an unfilmed try counts. A yes in soil that is soaked is a yes for soaked soil only; "wet" is circled on page 4.
+
+**Two played the small screw's sheet** with three soils: settled soil, a bed dug yesterday, a hard dry lawn. Neither said "the machine works", but both noted that nothing on the sheet would have stopped them. What was wrong:
+
+- **It did not fit into an hour.** 12 tries take about 75 to 90 minutes, a guess. The three tries with 1.5 kg decide nothing: without them it is about 70.
+- **Two rows could give opposite orders:** "ten more sticks" and "drop this machine". Now there is an order for reading them. It is the order the program already uses.
+- **A yes in a dug bed** looked like a pass. Now the sheet says that it is another test.
+- **Safety:** nothing about a white line on the plastic, about a rod that hits something hard, or about the face over the line. Now there is.
+- **The numbers had no way home.** The list for photos did not know this page, and the program had no empty table for it. Both do now, and an invented page went through to the five sentences.
+- "3+" is where you stopped, not what it holds. The sheet has one sentence you may say and two you may not.
+
+The sheet has two sides now, with larger letters. A fifth fresh reader played it with all three soils and went the right way each time. Six smaller doubts of that reader are repaired since: the rod on something hard (no screw there), over 200 g, with or without a hole in the sentence, how the key and the line are counted, when the ground is too hard, a no in a dug bed. Nobody has read those last words yet.

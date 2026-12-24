@@ -4,7 +4,7 @@ One guide from parts to first mission: print, wire, flash, calibrate, test. Ever
 wiring step starts with the battery unplugged.
 
 
-Built 2026-12-24 17:37 Sydney time from commit `e69c66ed`.
+Built 2026-12-24 17:43 Sydney time from commit `4de3f6ef`.
 
 
 How to use it: read section 1 and 2 first, then work through the "Order of work" list in section 1. Where a section
@@ -796,7 +796,7 @@ Print 2a to 2d in PLA first. If everything fits and the test is passed, print 2e
 7. Slide the new cover over the shaft down onto the gearbox. It must lie on the gearbox's edge all round without being pressed. If it stands off, something under it is too high: stop and send a photo. Then put the old cover screws back, a little at a time, all round. The holes are deep, no finger gets in there: stick each screw on the tool with a dab of vaseline.
 8. You cannot turn the shaft by hand now: the motor's gearbox holds it, and that is right. But it must still wobble a little, and move up and down when you pull and push it: between 0.3 and 1 mm. More: take the cover off and put a thin ring on the shaft (0.4 or 0.8 mm). Nothing moves: do not switch on, loosen the screws and write it down, the cover then has to be thicker.
 9. Red and black wire, a green one taped off. Hands away, battery on for ONE second: the shaft turns evenly. It stops or grinds: battery off, cover off, look.
-10. Slide the motor plate (5) over the shaft onto the cover, flat side to the cover, foot down. Look at the end of the shaft: the long can must point to the RIGHT. (The screws also fit turned by a third, that is wrong.) 3 screws M3 x 8. (A plate from the older file has 6 holes: it is just as good, use every second one.)
+10. **Vaseline on the shaft and into the round hole of the motor plate:** dry, this hole gets hot when the winch pulls. Slide the motor plate (5) over the shaft onto the cover, flat side to the cover, foot down. Look at the end of the shaft: the long can must point to the RIGHT. (The screws also fit turned by a third, that is wrong.) 3 screws M3 x 8. (A plate from the older file has 6 holes: it is just as good, use every second one.)
 11. Screw the foot of the plate onto the board with the 4 wood screws, about in the middle of the board.
 
 ![Cut through the middle: the wheel (white) turns the disc (blue), the ring (yellow) and the shaft (dark).](../../base/stages/2_motor/img/section.jpg "96 mm")
@@ -1239,6 +1239,8 @@ The commands and what the screen must show are in firmware/base/BENCH_TEST.md. D
 **Before test 4:** same place, same free space (20 m long, 10 m wide) and same box with the blanket as in stage 4. Take the tape off the line, lead its end forward through the hole in the yoke and tie it to the dummy: through the hole in the flat end, a thick knot in the window; pull hard at it once. Before every shot the line must lie straight from the drum to the dummy, no loops. (The line keeps the dart straight in the air, so the real dart never flies without it.)
 
 **A look before every shot:** the spring pins, flat plate tight and every screw in. The LEFT contact lever stands free as long as the half pipe is empty (stuck closed, the base believes a dart is there and shoots empty). **The drum must run free. Test it before the first draw of a day and after every pull:** sled at the front, dart in, then type `{"id":4,"cmd":"jog","dir":1,"ms":800}`. **Once. Not longer and never a second time, or the gear takes the sled.** The sled must still stand at the front. STOP, yellow plug out. Now pull 10 cm of line off the drum by hand: it must run off easily. It does not: **no shot.** Grease the coarse screw and the ring at its end. **And before you wind in:** no loop of line hangs over the rim of the drum. If one does, yellow plug out, lay it back by hand.
+
+**When the winch pulls: 1 minute at most, then 3 minutes rest.** The shaft rubs in the hole of the motor plate, and plain plastic gets soft from about 54 degrees (calculated, never measured). Over 30 degrees in the shade: no pulls.
 
 Stop and send a photo when: the two bits of filament break (they should not, but see the 10 shots above), the current goes over 7 A, the motor gets too hot to touch, a gear jumps a tooth, or anything turns white or cracks. When the dummy flies well every time, use the real dart, first with one spring.
 

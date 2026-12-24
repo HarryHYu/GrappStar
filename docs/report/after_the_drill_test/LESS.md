@@ -6,21 +6,22 @@
 
 ## 1. Only one garden morning: 6 rounds, 18 pulls
 
+**First decide: do rounds 7 to 12 still come, even after the hand-in?** Then say only what was done, and look at no result. **They never come?** Tap "End the test here" on the phone page. It says "no answer, 6 rounds kept". That is the result.
+
 | Can be said | Can not be said |
 |---|---|
-| What each of the three pieces held: lowest, middle, highest kg, in this garden, on this day | That the thread helps, or that it does not. That answer was planned for 12 rounds |
-| If your guess and ours, both written down before, were near or far | "No difference", "the same", "in soil". It was one garden |
-| In how many of 6 rounds the screw won | Anything about the dart, the drills or a rover |
+| That 18 pulls were done, how, in which ground, and that 12 rounds were planned | That the thread helps, or that it does not. No winner, no ratio, no "it looks like" |
+| Only if the test is ended for good: the list of all 18 pulls in kg, each one, with "ended after 6 of 12, for lack of time" | "No difference", "the same", "in soil". It was one garden |
+| That the guesses were written down before | Anything about the dart, the drills or a rover |
 
-**How sure** (calculated, one pull scatters by 28 % as road posts of others did)
-- What one piece typically holds here: your number, divided and multiplied by **1.34.**
-- Screw against stick: divided and multiplied by **1.52,** with 12 rounds by 1.29. If one really holds 1.5 times as much, 6 rounds show it in **53 of 100** tests, 12 in 90.
-- All 6 rounds won by the same piece: luck does that in 3 of 100 tests. We guess that screw and thick stick hold about the same, so expect no clear winner.
-- Under 5 full rounds: no result, only pictures.
+**How sure, and why 6 are too few** (calculated, one pull scatters by 28 % as road posts of others did)
+- Screw against stick would be known only to a factor of **1.52** up or down, with 12 rounds 1.29. If one really holds 1.5 times as much, 6 rounds show it in **53 of 100** tests, 12 in 90.
+- One piece alone: its typical hold is known to a factor of **1.34** up or down, for this garden on this day.
+- All 6 rounds won by the same piece? Luck does that in 3 of 100 tests, and then you would be tempted to stop. That is why nobody looks before round 12.
 
-**One hour.** The films of the pulls show the scale, not the piece. So make one more pull **that does not count, with the piece in the picture** (shot G). An adult is there, glasses on, nobody in line with the cord, stop at 15 kg. No garden any more? Six dots for each piece by pencil on the evening chart, filmed over your shoulder (shot L).
+**One hour.** The films of the pulls show the scale, not the piece. So make one more pull **that does not count, with the piece in the picture** (shot G). An adult is there, glasses on, nobody in line with the cord, stop at 15 kg. No garden any more? Your hands with the three pieces and the form, kilos covered, filmed over your shoulder (shot L).
 
-**Questions for you:** What surprised you? What would rounds 7 to 12 decide? What did you do wrong in round 1?
+**Questions for you:** What went wrong in round 1, and what did you change? What would rounds 7 to 12 decide? How would you find the time?
 
 ## 2. Only the drill by hand
 

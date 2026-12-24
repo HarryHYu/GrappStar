@@ -7,10 +7,16 @@ rd = lambda f: open(os.path.join(D, f), encoding="utf-8").read(); T = rd("report
 
 
 def test_garden_numbers():
-    assert f"divided and multiplied by {L.factor(6, pair=False):.2f}" in flat and f"divided and multiplied by {L.factor(6):.2f}, with 12 rounds by {L.factor(12):.2f}" in flat
-    assert f"6 rounds show it in {L.sees(1.5, 6):.0f} of 100 tests, 12 in {L.sees(1.5, 12):.0f}" in flat and round(200 / 64) == 3 and "luck does that in 3 of 100" in flat
+    assert f"a factor of {L.factor(6):.2f} up or down, with 12 rounds {L.factor(12):.2f}" in flat and f"a factor of {L.factor(6, pair=False):.2f} up or down" in flat
+    assert f"6 rounds show it in {L.sees(1.5, 6):.0f} of 100 tests, 12 in {L.sees(1.5, 12):.0f}" in flat and round(200 / 64) == 3 and "Luck does that in 3 of 100" in flat
     assert L.sees(1.5, 12) == pytest.approx(88, abs=3) and L.factor(8) == pytest.approx(1.38, abs=.015)                       # ONE_MORNING.md, another program
     p = json.loads(rd("next_version/anchor_tests/prediction.json"))["pieces"]["thick_stick"]["loam_settled"]; assert [round(p[k] / 9.81, 1) for k in ("best", "low", "high")] == pytest.approx([6.1, 1.5, 11.2], abs=.06) and "6.1 kg, and the range is 1.5 to 11" in flat
+
+
+def test_no_tendency_before_round_12():
+    """the phone page and garden_analyse.py give no answer before 12 rounds: this page must not either"""
+    p = T[T.index("## 1."):T.index("## 2.")]; said = " ".join(l.split("|")[1] for l in p.splitlines() if l.startswith("|")); assert not re.search(r"middle|won|ratio|winner", said) and "Only if the test is ended for good" in said
+    assert "End the test here" in p and "End the test here" in rd("next_version/anchor_tests/results/app.js") and re.search(r"^PLANNED = 12\b", rd("next_version/anchor_tests/garden_analyse.py"), re.M)
 
 
 def test_drill_numbers():

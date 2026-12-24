@@ -28,7 +28,7 @@ from reportlab.platypus import Image, PageBreak, Paragraph, SimpleDocTemplate, S
 rl_config.canvas_basefontname = "Sans"     # no font in the PDF that is not embedded
 HERE = os.path.dirname(os.path.abspath(__file__))
 # file, landscape, text size, table size, True = one page only, a number = so many pages
-PAPERS = [("FOR_A_PARENT", False, 10.8, 10.6, True), ("RISK_ASSESSMENT", True, 9.0, 8.5, 2), ("TEST_DAY_CARD_HAND", False, 9.6, 9.1, True), ("TEST_DAY_CARD_MOTOR", False, 8.9, 8.5, True),
+PAPERS = [("FOR_A_PARENT", False, 10.7, 10.5, True), ("RISK_ASSESSMENT", True, 8.8, 8.3, 2), ("TEST_DAY_CARD_HAND", False, 9.6, 9.1, True), ("TEST_DAY_CARD_MOTOR", False, 8.9, 8.5, True),
           ("EMERGENCY_CARD", False, 10.7, 10.2, True), ("BATTERY_CARD", False, 11.0, 10.4, True),
           ("SMALL_TESTS_CARD", False, 9.7, 9.2, True),
           ("HAZARD_ANALYSIS", True, 8.3, 7.1, False)]
@@ -115,7 +115,7 @@ def make(name, land, fs, ts, one):
             data = [[Paragraph(inline(c), head if ri == 0 and not nohead else cell) for c in r] for ri, r in enumerate(rows)]
             t = Table(data, colWidths=[W * x / sum(ws) for x in ws], repeatRows=0 if nohead else 1)
             t.setStyle(TableStyle([("FONTNAME", (0, 0), (-1, -1), "Sans"), ("GRID", (0, 0), (-1, -1), .5, K), ("VALIGN", (0, 0), (-1, -1), "TOP"), ("LEFTPADDING", (0, 0), (-1, -1), 3),
-                                   ("RIGHTPADDING", (0, 0), (-1, -1), 3), ("TOPPADDING", (0, 0), (-1, -1), 5 if nohead and n == 3 else 1.6), ("BOTTOMPADDING", (0, 0), (-1, -1), 5 if nohead and n == 3 else 2)]))
+                                   ("RIGHTPADDING", (0, 0), (-1, -1), 3), ("TOPPADDING", (0, 0), (-1, -1), 6.5 if nohead and n == 3 else 1.6), ("BOTTOMPADDING", (0, 0), (-1, -1), 6.5 if nohead and n == 3 else 2)]))
             story += [t, Spacer(1, fs * .5)]
             widths = None
             continue

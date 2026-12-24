@@ -5,6 +5,7 @@
     python3 cart.py setup                 draws fig_setup, the only figure without data
     python3 cart.py empty                 writes my_pulls.csv with empty boxes and, for the table, the drawn order
     python3 cart.py analyse FILE OUT      figures, numbers.tex and RESULTS.txt from a table of pulls
+    python3 cart.py from-sand SAND OUT 5.0   makes that table from the file of the sand day (sand_short.csv); 5.0 = what cart and load weighed, kg
 A FILE with PRETEND in its name, or with the word in its notes, gets the word PRETEND on every figure and beside every number.
 Columns: cart, round, place (at the table 1 or 2, outside 1 to 3 in the printed order), kind (blocked, free), peak, end, weight (same unit as peak), thread (what the guide eats, 1 outside), limit (1 = stopped at the limit), left_out (reason or empty), note"""
 import csv, itertools, math, os, sys
@@ -122,11 +123,29 @@ def setup():
     fig.subplots_adjust(.01, .01, .99, .86, .04)
     for e in ("pdf", "png"): fig.savefig(os.path.join(H, f"fig_setup.{e}"), dpi=200)
 
+SHEET_ORDER = ("LFT", "TFL", "FLT", "TLF", "LFT", "TFL")            # the printed order of sand morning 1, rounds 1 to 6 (SAND_DAY, page 1): locked, free, turned
+
+def from_sand(text, weight):
+    """the locked and free pulls of the sand day as rows of the cart paper. Turned wheels are not part of its main claim"""
+    lines = [l for l in text.splitlines() if l.strip() and not l.startswith("#")]; fake = any(w in text.upper() for w in ("PRETEND", "INVENTED")); rows = []
+    for q in csv.DictReader(lines):
+        kind = {"cart locked": "blocked", "cart free": "free"}.get(q["piece"].strip().lower())
+        if not kind: continue
+        r, end = int(q["round"]), q["end"].strip().lower()
+        if r > len(SHEET_ORDER): continue                              # rounds 7 on are morning 2, with the scoop
+        place = SHEET_ORDER[r - 1].index("L" if kind == "blocked" else "F") + 1
+        rows.append(dict(cart="outdoor", round=r, place=place, kind=kind, peak=q["kg_first_5cm"], end=q["kg_60_to_120cm"], weight=weight, thread=1, limit=int(end == "limit"), left_out="" if end in ("out", "limit") else end, note="PRETEND" if fake else q.get("note", "")))
+    return rows
+
 def main(a):
     if a[:1] == ["power"]: t = power(); print(t); open(os.path.join(H, "power.txt"), "w").write(t + "\n")
     elif a[:1] == ["pretend"]: pretend()
     elif a[:1] == ["empty"]: empty()
     elif a[:1] == ["setup"]: setup()
+    elif a[:1] == ["from-sand"] and len(a) == 4:
+        rows = from_sand(open(a[1], encoding="utf-8-sig").read(), float(a[3].replace(",", ".")))
+        if os.path.exists(a[2]): sys.exit(f"{a[2]} is there already. It is not touched.")
+        save(a[2], rows); print(f"{len(rows)} pulls written to {a[2]}. The table pulls in salt are not on the sand sheet: add them by hand, or leave the table empty.")
     elif a[:1] == ["analyse"] and len(a) == 3:
         rows = list(csv.DictReader(open(a[1], encoding="utf-8"))); fake = "PRETEND" in os.path.basename(a[1]) + a[2].upper() or any("PRETEND" in r["note"].upper() for r in rows); R = analyse(rows); os.makedirs(a[2], exist_ok=True); figures(R, a[2], fake)
         w = "pretend" if fake else "raw"; T, O = [], ["PRETEND DATA. NOT MEASURED."] if fake else []; q = lambda v: f"{v[0]:.2f} ({v[1]:.2f} to {v[2]:.2f})"; put = lambda n, v: T.append(f"\\renewcommand{{\\{n}}}{{\\{w}{{{v}}}}}")

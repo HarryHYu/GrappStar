@@ -186,12 +186,12 @@ P3 = f"""<h1>B. The small board: one USB cable, nothing soldered</h1>
 <p>Pull the cable out of the Mac and put that end into the Jetson. On the Jetson, in the Terminal, the two lines. Then stay in the same window and press the keys, without Enter:</p>
 <pre>ls /dev/ttyACM*
 python3 -m serial.tools.miniterm /dev/ttyACM0 115200</pre>
-{rows(["Key", "It should answer"], [c("h"), "<i>KEDGE v4.9 (v37) ready.</i> and a list of keys (a higher number is fine)"], [c("z"), "<i>0 device(s). Expect 0x40 ...</i> Right: no sensor is connected"],
+{rows(["Key", "It should answer"], [c("h"), "<i>KEDGE v5.0 (v37) ready.</i> and a list of keys (a higher number is fine)"], [c("z"), "<i>0 device(s). Expect 0x40 ...</i> Right: no sensor is connected"],
       [c("4"), "<i>refused: no foot on this dart</i>"], ["none", "<i>I2C bus stuck: recovered</i> every 3 seconds. <b>Right</b> for a bare board: it looks for its sensors"])}
 <p>{c("Ctrl")} and {c("]")} together end it. Leave the cable in: it feeds the board. <b>Step 2 will not work, but the phone sees the WiFi KEDGE?</b> Then go on with step 3.</p>
 <h2>3. The phone (10 minutes)</h2>
 <p>WiFi <b>KEDGE</b>, password {c("grappstar")}. "No internet" is normal, stay on it. Open {c("http://192.168.4.1")}. <b>Good:</b> a dark page with buttons, <i>IDLE</i>, and <i>INA219 MISSING, BNO085 MISSING</i>
-(the two sensors, right tonight). Its heading says v4.9. Hold <b>pods down</b> for a second and let go: the last line says <i>keys released, motors stopped</i>. Nothing turns: there is no motor.</p>
+(the two sensors, right tonight). Its heading says v5.0. Hold <b>pods down</b> for a second and let go: the last line says <i>keys released, motors stopped</i>. Nothing turns: there is no motor.</p>
 <h2>4. The Jetson by WiFi (20 minutes)</h2>
 <p>On the Jetson again. "The dart" is your small board, its cable in means "switched on". One line, look at the answer, then the next line:</p>
 <pre>cd ~/GrappStar/jetson

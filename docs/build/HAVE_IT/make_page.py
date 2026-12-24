@@ -73,7 +73,7 @@ P2 = (group("The dart's boards",
             cell(BMS, "Battery board for two cells", "Long, thin, 2S and 8 A. It was ordered on 24 October. Did it come?", "a letter that nobody opened.", "Never put cells into the dart without it: it is what switches off a short.", "every battery evening of the dart", True),
             cell(TAPE, "Brown heat proof tape, shrink tube", "Kapton: thin, clear brown.", "3D printer box, phone repair kit.", "black electrical tape: one layer round a cell's button, or round a joint. Never clear tape or paper on a cell.", "nothing"))
       + group("The launcher by hand",
-              cell(WOOD, "Wood screws and a board", "13 screws. A board 12 cm wide for the winch, 60 x 40 cm for the launcher.", "furniture leftovers, an old shelf.", "strong string through the holes and round the board, for the winch only.", "launcher on its board"),
+              cell(WOOD, "Wood screws and a board", "13 screws. A board 20 cm wide for the winch, 60 x 40 cm for the launcher.", "furniture leftovers, an old shelf.", "strong string through the holes and round the board, for the winch only.", "launcher on its board"),
               cell(PULLSP, "Pull springs, 2 or 3", "All the same. Count them, do not hang them up yet.", "", "Never another spring: all sums are for this one. Two are enough.", "the first shot, after the police answer", True),
               cell(SPOOL, "Black roll: PPA-CF", "The label says PPA-CF or PA-CF. Keep it dry in its bag.", "", "No spring goes on parts of plain PLA. Until then all turns by hand.", "the first spring, the black dart", True))
       + group("The motor side",

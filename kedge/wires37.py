@@ -64,6 +64,8 @@ ENDS = {1: "spr bms_b_", 2: "mid bms_bm", 3: "plate bms_bp", 4: "bms_b_ chg1", 5
         27: "x_gnd via_d2R ina_gnd", 28: "ina_gnd bno_gnd", 29: "x_d4 ina_sda", 30: "ina_sda bno_sda", 31: "x_d5 via_d2L ina_scl", 32: "ina_scl bno_scl", 33: "x_d0 drv1_ai1", 34: "x_d1 drv1_ai2",
         35: "x_d2 drv1_bi1", 36: "x_d3 drv1_bi2", 37: "x_d8 drv2_ai1", 38: "x_d9 drv2_ai2", 39: "drv1_a1 dep_p", 40: "drv1_a2 dep_m", 41: "drv1_b1 leg_p", 42: "drv1_b2 leg_m",
         43: "drv2_a1 lpf_R lpr_R slot_R", 44: "drv2_a2 lpf_R2 lpr_R2 slot_R2", 45: "drv2_a1 lpf_L lpr_L slot_L", 46: "drv2_a2 lpf_L2 lpr_L2 slot_L2", 47: "cap_p x_5v", 48: "cap_m x_gnd"}
+if P.get("ROUND") == 11:                                                # round 11: spring in its pocket in the hard seat, plate on the soft bridge, strip behind the soft ring
+    PAD.update(spr=(58.3, 4.2, -5.0), plate=(136.6, 2.2, -3.8), mid=(98.05, 9.0, -2.6)); X.update(sprg=np.array([58.3, 4.0, -5.0]), plate=np.array([136.5, 3.0, -4.0]), mid=np.array([98.0, 0, -0.4]), mid_s=np.array([98.0, 9.0, -1.0]))
 # round 7 (review: wirepath37 found ways a hand cannot lay, e.g. frame wires between the decks, which slide in already wired): each wire's
 # way in the order of the run sheet. low = in the frame under deck 1 before the decks go in; front = from the frame up over the front bulkhead
 # onto deck 2's top, soldered last; tail = from the bay up behind both decks, soldered last; drill = on deck 2, out through the rail's slot;

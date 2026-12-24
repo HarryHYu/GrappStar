@@ -1,5 +1,7 @@
 # Stage 3: the winch by hand
 
+The folder base/print_sets has the same launcher in the fewest files. **To build it, follow base/print_sets** (BOOK_1 first). This sheet is for testing one piece at a time, or for printing one part again.
+
 The winch pulls the line in and also has to let it go in an instant when the dart flies. A collar on a coarse screw does both: turn the shaft one way and the collar walks into the drum's six teeth and takes it along, turn it the other way and the collar walks out again and the drum spins freely. This stage shows by hand that it works, without motor and without springs.
 
 ![All the parts in the order they go together. The numbers are used in the steps; the letters below only show where each part lies on its plate.](explode.jpg "114 mm")
@@ -15,9 +17,13 @@ The winch pulls the line in and also has to let it go in an instant when the dar
 
 Print 3a, 3b and 3c first and do all the tests with them. 3a and 3c are final parts. When everything works, print 3d (the same parts in PPA-CF, dry the filament first) and do tests 1 and 2 once more with them: these are the ones that stay in the machine.
 
-| ![](3a_frame_and_crank.jpg "42 mm") | ![](3b_winch_try.jpg "42 mm") | ![](3c_soft_fingers.jpg "42 mm") | ![](3d_winch_final.jpg "42 mm") |
-|---|---|---|---|
-| 3a_frame_and_crank | 3b_winch_try | 3c_soft_fingers | 3d_winch_final |
+| ![](3a_frame_and_crank.jpg "85 mm") | ![](3b_winch_try.jpg "85 mm") |
+|---|---|
+| 3a_frame_and_crank | 3b_winch_try |
+
+| ![](3c_soft_fingers.jpg "85 mm") | ![](3d_winch_final.jpg "85 mm") |
+|---|---|
+| 3c_soft_fingers | 3d_winch_final |
 
 ## You need as well
 

@@ -1,0 +1,96 @@
+
+== light 104 g, dry sand, 100 soils; pull in N, middle (10 to 90 %)
+  after  20 cm 3.0 (1.6 to 20.8)   highest so far 3.1 (1.6 to 20.8)   nose depth mm 27 (17 to 63)  blade angle 40 (21 to 46)  line end depth mm 1 (0 to 4)
+  after  40 cm 10.4 (1.6 to 38.6)   highest so far 10.4 (1.6 to 38.6)   nose depth mm 48 (17 to 91)  blade angle 29 (12 to 46)  line end depth mm 2 (0 to 18)
+  after  66 cm 39.4 (1.6 to 53.8)   highest so far 39.4 (1.6 to 53.8)   nose depth mm 87 (17 to 110)  blade angle 12 (7 to 46)  line end depth mm 15 (0 to 31)
+  after 120 cm 53.3 (1.6 to 70.5)   highest so far 53.3 (1.6 to 70.5)   nose depth mm 116 (17 to 127)  blade angle 6 (3 to 46)  line end depth mm 35 (0 to 44)
+  highest between 60 and 120 cm 53.3 (1.6 to 70.5)
+  never holds (highest < 5 N): 47 of 100;  steps without balance: 2 of 120000
+  line up  5 deg, % of the pull at 66 cm (52 soils over 5 N): highest in next 20 cm 108 (107 to 116), after 10 cm 103 (102 to 107), after 20 cm 108 (107 to 116)
+  line up 10 deg, % of the pull at 66 cm (52 soils over 5 N): highest in next 20 cm 102 (101 to 108), after 10 cm 98 (98 to 101), after 20 cm 102 (101 to 108)
+  line up 20 deg, % of the pull at 66 cm (52 soils over 5 N): highest in next 20 cm 96 (92 to 101), after 10 cm 87 (86 to 89), after 20 cm 84 (83 to 89)
+
+== middle 141 g, dry sand, 100 soils; pull in N, middle (10 to 90 %)
+  after  20 cm 25.5 (3.9 to 33.4)   highest so far 25.5 (3.9 to 33.4)   nose depth mm 66 (28 to 76)  blade angle 24 (20 to 42)  line end depth mm 3 (1 to 7)
+  after  40 cm 52.5 (4.5 to 63.7)   highest so far 52.5 (4.5 to 63.7)   nose depth mm 98 (31 to 106)  blade angle 14 (12 to 41)  line end depth mm 17 (1 to 22)
+  after  66 cm 75.6 (5.1 to 90.5)   highest so far 75.6 (5.1 to 90.5)   nose depth mm 121 (33 to 129)  blade angle 9 (8 to 40)  line end depth mm 32 (1 to 38)
+  after 120 cm 102.1 (63.3 to 124.7)   highest so far 102.1 (63.3 to 124.7)   nose depth mm 145 (89 to 151)  blade angle 5 (4 to 17)  line end depth mm 50 (14 to 55)
+  highest between 60 and 120 cm 102.1 (63.3 to 124.7)
+  never holds (highest < 5 N): 10 of 100;  steps without balance: 4 of 120000
+  line up  5 deg, % of the pull at 66 cm (90 soils over 5 N): highest in next 20 cm 109 (108 to 124), after 10 cm 104 (103 to 110), after 20 cm 109 (108 to 124)
+  line up 10 deg, % of the pull at 66 cm (90 soils over 5 N): highest in next 20 cm 103 (102 to 113), after 10 cm 99 (98 to 104), after 20 cm 103 (102 to 113)
+  line up 20 deg, % of the pull at 66 cm (90 soils over 5 N): highest in next 20 cm 96 (89 to 101), after 10 cm 88 (87 to 89), after 20 cm 86 (84 to 88)
+
+== rival 250 g, dry sand, 100 soils; pull in N, middle (10 to 90 %)
+  after  20 cm 7.7 (6.7 to 9.3)   highest so far 7.7 (6.7 to 9.3)   nose depth mm 19 (14 to 24)  blade angle 22 (21 to 23)  line end depth mm 0 (0 to 0)
+  after  40 cm 7.7 (6.7 to 9.6)   highest so far 7.7 (6.7 to 9.6)   nose depth mm 19 (14 to 25)  blade angle 22 (21 to 23)  line end depth mm 0 (0 to 0)
+  after  66 cm 7.7 (6.7 to 9.7)   highest so far 7.7 (6.7 to 9.7)   nose depth mm 19 (14 to 25)  blade angle 22 (21 to 23)  line end depth mm 0 (0 to 0)
+  after 120 cm 7.7 (6.7 to 9.8)   highest so far 7.7 (6.7 to 9.8)   nose depth mm 19 (14 to 25)  blade angle 22 (21 to 23)  line end depth mm 0 (0 to 0)
+  highest between 60 and 120 cm 7.7 (6.7 to 9.8)
+  never holds (highest < 5 N): 0 of 100;  steps without balance: 0 of 120000
+
+== light 104 g, damp sand, 100 soils; pull in N, middle (10 to 90 %)
+  after  20 cm 0.9 (0.8 to 1.4)   highest so far 0.9 (0.8 to 1.4)   nose depth mm 3 (1 to 6)  blade angle 53 (51 to 54)  line end depth mm 0 (0 to 0)
+  after  40 cm 0.9 (0.8 to 1.4)   highest so far 0.9 (0.8 to 1.4)   nose depth mm 3 (1 to 6)  blade angle 53 (51 to 54)  line end depth mm 0 (0 to 0)
+  after  66 cm 0.9 (0.8 to 1.4)   highest so far 0.9 (0.8 to 1.4)   nose depth mm 3 (1 to 6)  blade angle 53 (51 to 54)  line end depth mm 0 (0 to 0)
+  after 120 cm 0.9 (0.8 to 1.4)   highest so far 1.0 (0.8 to 1.5)   nose depth mm 3 (1 to 6)  blade angle 53 (51 to 54)  line end depth mm 0 (0 to 0)
+  highest between 60 and 120 cm 1.0 (0.8 to 1.5)
+  never holds (highest < 5 N): 100 of 100;  steps without balance: 0 of 120000
+
+== middle 141 g, damp sand, 100 soils; pull in N, middle (10 to 90 %)
+  after  20 cm 1.6 (1.2 to 2.9)   highest so far 1.6 (1.2 to 2.9)   nose depth mm 6 (4 to 11)  blade angle 52 (50 to 53)  line end depth mm 0 (0 to 0)
+  after  40 cm 1.6 (1.2 to 2.8)   highest so far 1.6 (1.2 to 2.9)   nose depth mm 6 (4 to 11)  blade angle 52 (50 to 53)  line end depth mm 0 (0 to 0)
+  after  66 cm 1.6 (1.2 to 2.9)   highest so far 1.6 (1.2 to 2.9)   nose depth mm 6 (4 to 11)  blade angle 52 (50 to 53)  line end depth mm 0 (0 to 0)
+  after 120 cm 1.6 (1.2 to 2.9)   highest so far 1.7 (1.3 to 2.9)   nose depth mm 6 (4 to 11)  blade angle 52 (50 to 53)  line end depth mm 0 (0 to 0)
+  highest between 60 and 120 cm 1.7 (1.3 to 2.9)
+  never holds (highest < 5 N): 100 of 100;  steps without balance: 0 of 120000
+
+== light 104 g, loose bed, 100 soils; pull in N, middle (10 to 90 %)
+  after  20 cm 0.8 (0.8 to 1.0)   highest so far 0.8 (0.8 to 1.0)   nose depth mm 1 (1 to 3)  blade angle 54 (53 to 54)  line end depth mm 0 (0 to 0)
+  after  40 cm 0.8 (0.8 to 1.0)   highest so far 0.8 (0.8 to 1.0)   nose depth mm 1 (1 to 3)  blade angle 54 (53 to 54)  line end depth mm 0 (0 to 0)
+  after  66 cm 0.8 (0.8 to 1.0)   highest so far 0.8 (0.8 to 1.0)   nose depth mm 1 (1 to 3)  blade angle 54 (53 to 54)  line end depth mm 0 (0 to 0)
+  after 120 cm 0.8 (0.8 to 1.0)   highest so far 0.9 (0.8 to 1.1)   nose depth mm 1 (1 to 3)  blade angle 54 (53 to 54)  line end depth mm 0 (0 to 0)
+  highest between 60 and 120 cm 0.9 (0.8 to 1.1)
+  never holds (highest < 5 N): 100 of 100;  steps without balance: 0 of 120000
+
+== middle 141 g, loose bed, 100 soils; pull in N, middle (10 to 90 %)
+  after  20 cm 1.3 (1.1 to 2.9)   highest so far 1.3 (1.1 to 2.9)   nose depth mm 4 (1 to 10)  blade angle 53 (50 to 54)  line end depth mm 0 (0 to 0)
+  after  40 cm 1.3 (1.1 to 2.9)   highest so far 1.3 (1.1 to 2.9)   nose depth mm 4 (1 to 10)  blade angle 53 (50 to 54)  line end depth mm 0 (0 to 0)
+  after  66 cm 1.3 (1.1 to 2.9)   highest so far 1.3 (1.1 to 2.9)   nose depth mm 4 (1 to 10)  blade angle 53 (50 to 54)  line end depth mm 0 (0 to 0)
+  after 120 cm 1.3 (1.1 to 2.9)   highest so far 1.3 (1.1 to 3.0)   nose depth mm 4 (1 to 10)  blade angle 53 (50 to 54)  line end depth mm 0 (0 to 0)
+  highest between 60 and 120 cm 1.3 (1.1 to 3.0)
+  never holds (highest < 5 N): 98 of 100;  steps without balance: 0 of 120000
+  line up  5 deg, % of the pull at 66 cm (2 soils over 5 N): highest in next 20 cm 97 (97 to 97), after 10 cm 96 (96 to 96), after 20 cm 96 (96 to 96)
+  line up 10 deg, % of the pull at 66 cm (2 soils over 5 N): highest in next 20 cm 96 (95 to 96), after 10 cm 61 (57 to 64), after 20 cm 60 (57 to 64)
+  line up 20 deg, % of the pull at 66 cm (2 soils over 5 N): highest in next 20 cm 77 (76 to 78), after 10 cm 46 (46 to 46), after 20 cm 46 (46 to 46)
+
+== free choices, light scoop, dry sand, 60 soils, pull after 66 cm; nose depth mm
+  base  17.3 (1.6 to 53.4)  depth 48 (18 to 110)
+  step 0.5 mm 17.2 (1.6 to 53.4)  depth 48 (18 to 110)
+  step 2 mm 17.7 (1.6 to 53.3)  depth 48 (18 to 110)
+  eps   0.03: 17.9 (1.6 to 67.4)  depth 48 (18 to 126)   |  0.3: 3.7 (1.6 to 31.3)  depth 29 (18 to 87)
+  side  0.0: 1.4 (1.2 to 8.7)  depth 21 (15 to 54)   |  1.5: 52.3 (2.0 to 68.3)  depth 110 (20 to 118)
+  arm   0.5: 17.1 (1.6 to 48.8)  depth 51 (18 to 120)   |  2.0: 11.9 (1.6 to 25.9)  depth 41 (18 to 67)
+  line  0.2: 34.4 (1.6 to 68.0)  depth 73 (18 to 144)   |  1.5: 16.1 (1.6 to 50.8)  depth 46 (18 to 104)
+  edge  0.5: 50.2 (40.0 to 63.3)  depth 107 (103 to 110)   |  2.0: 0.9 (0.8 to 1.4)  depth 8 (4 to 15)
+  keel  0.0: 54.2 (45.0 to 63.2)  depth 106 (94 to 112)   |  1.0: 1.4 (1.0 to 45.9)  depth 15 (10 to 107)
+  K0    0.4: 17.2 (1.6 to 52.7)  depth 48 (18 to 110)   |  1.0: 17.6 (1.6 to 57.8)  depth 48 (18 to 112)
+  bear  0.5: 17.3 (1.6 to 53.4)  depth 48 (18 to 110)   |  2.0: 17.3 (1.6 to 53.4)  depth 48 (18 to 110)
+  adh   0.0: 42.9 (1.7 to 56.0)  depth 97 (19 to 111)   |  1.0: 2.6 (1.6 to 50.3)  depth 26 (17 to 110)
+  mul   0.2: 16.8 (1.6 to 50.8)  depth 48 (18 to 110)   |  0.6: 17.8 (1.6 to 56.3)  depth 48 (18 to 110)
+  dr    0.6: 39.8 (1.6 to 49.6)  depth 88 (18 to 109)   |  0.7: 5.0 (1.6 to 56.1)  depth 31 (17 to 112)
+  rival with rod at 14 mm from rear, highest 60 to 120 cm 5.0 (4.6 to 7.0)
+
+== other reading of the hardness column: one value per soil, drawn between the ends, same at all depths (60 soils)
+  light 104 g, dry sand: after 66 cm 0.8 (0.7 to 34.6)  never holds 48 of 60
+  middle 141 g, dry sand: after 66 cm 1.4 (1.1 to 54.5)  never holds 45 of 60
+  light 104 g, damp sand: after 66 cm 0.7 (0.7 to 0.8)  never holds 60 of 60
+  middle 141 g, damp sand: after 66 cm 1.0 (1.0 to 1.0)  never holds 60 of 60
+  light 104 g, loose bed: after 66 cm 0.7 (0.7 to 0.8)  never holds 60 of 60
+  middle 141 g, loose bed: after 66 cm 1.0 (1.0 to 1.1)  never holds 60 of 60
+
+== hand check, dry sand, middle soil (15.75 kN/m3, 35 deg, 0.15 kPa), after 66 cm
+  light 104 g: depth 87 mm, angle 12, area 20 cm2: wedge 9.1 N x side factor 2.43 = 22.2; edge 7.6; face friction 4.3; sum 34.1 N; program 39.4 N
+  middle 141 g: depth 121 mm, angle 9, area 19 cm2: wedge 12.7 N x side factor 2.72 = 34.7; edge 12.1; face friction 8.8; sum 55.6 N; program 75.6 N
+
+time 27 s

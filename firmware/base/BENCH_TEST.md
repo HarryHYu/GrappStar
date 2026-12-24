@@ -72,7 +72,7 @@ send `cock` the launcher counts as loaded, and only a shot empties it.**
 | 2 | nothing: this was test 1 of part B of the second building sheet (`HOW_TO_BUILD_2_motor_side.pdf`), with the hand crank, before the two bits of filament went into the small gear. **Now the motor holds the gears: crank off, and it stays off** | | |
 | 3 | Carriage at the front (`H` on). Pull the USB cable and plug it in again | `"phase":"REST"` | `COCKED`: `H` is not closed |
 | 4 | battery in, `{"id":1,"cmd":"set","key":"require_seated","val":false}`, `{"id":2,"cmd":"jog","dir":-1,"ms":300}`, then **once** `{"id":3,"cmd":"jog","dir":1,"ms":500}`. Watch the gear with the six bumps next to the motor | the first moves its top edge a tooth to the rear, the second about two teeth **to the front of the launcher**. That is FORWARD. The six sided end on the left does not turn yet: there is play first | the other way round: battery out, swap the two motor wires at M+ and M- |
-| 5 | `{"id":4,"cmd":"set","key":"line_m","val":6}`, then `{"id":5,"cmd":"reel","duty":0.5,"max_n":50}`, count to three, `{"id":6,"cmd":"stop"}` | after about a tenth of a turn the drum turns and would wind line; `I` comes and goes; the big gear under the rail stands still | the big gear turns back: its one-way bearing sits the wrong way round. The drum stands still: "The drum does not wind" in `docs/build/src/13_troubleshooting.md` |
+| 5 | `{"id":4,"cmd":"set","key":"line_m","val":6}`, then `{"id":5,"cmd":"reel","duty":0.5,"max_n":50}`, count to three, `{"id":6,"cmd":"stop"}` | after about a tenth of a turn the drum turns and would wind line; `I` comes and goes; the big gear under the rail stands still | the big gear turns back: its one-way bearing sits the wrong way round. The drum stands still: "The drum does not wind" in section 13 of the build guide (`docs/build/GrappStar_Build_Guide.pdf`) |
 
 Then teach it the friction and the cam: **CALIBRATION.md section 3b** (five minutes, two metres of loose line on the drum). Without that a stiff mechanism
 feels like a tight line, and the first draw may stop with "line stays loose" or "spring felt, SW_HOME still closed (or cal free)".
@@ -118,11 +118,11 @@ For every shot:
 4. **Red safety bar out**, if it was in. Everybody behind the launcher, nobody in front. Only then the plug in again, if it was out.
 5. `arm`, `fire` with the number. After the shot wait for `RESET` before anyone goes near.
 
-| Springs | draw | highest `amps` in the draw (`peak_a` in `status`) | shot after `fire` | how far |
+| Springs | draw | highest `amps` in the draw (`peak_a` in `status`) | shot after `fire` | how far, base on the floor |
 |---|---|---|---|---|
-| 1 | about 60 s | about 3 | about 20 s, up to two minutes | 1.7 m |
-| 2 | about 60 s | about 4 | about 11 s | 3.5 m |
-| 3 | about 60 s | about 5 | about 11 s | 4.8 m |
+| 1 | about 60 s | about 3 | about 20 s, up to two minutes | 1.6 m |
+| 2 | about 60 s | about 4 | about 11 s | 3.4 m |
+| 3 | about 60 s | about 5 | about 11 s | 4.7 m |
 
 These numbers come from the simulation with a guessed motor: write your own beside them. Stop and send them if `peak_a` is
 over 7 with three springs, if the motor gets too hot to touch, or if anything creaks. A `FAULT` `OVERCURRENT` "wiper over 8.0 A"
@@ -138,7 +138,9 @@ in a draw means something binds or the springs are stronger than planned: do not
 | 4 | the pull: CALIBRATION.md section 4, before the first tow | |
 
 To pull line out by hand the drum must be free. It is free after a shot. After winding it is locked: `set require_seated false`, then
-`{"id":4,"cmd":"jog","dir":1,"ms":800}` frees it (still stiff: once more with `"ms":300`; not more, or the first tooth takes the carriage).
+`{"id":4,"cmd":"jog","dir":1,"ms":800}` frees it. **Once, never a second time:** the first tooth would take the carriage. After it the carriage
+must still stand at the front against the soft bumpers. It has moved: no more jog, the launcher counts as loaded, go on with
+"When something binds". The drum is still stiff: yellow plug out, a little more grease on the coarse screw and on the ring at its end.
 Then `set require_seated true` again.
 
 ## When something binds
@@ -149,7 +151,7 @@ first, into the window just in front of the yoke. No window is free in front of 
 
 1. Bar out, area clear, dart or dummy in the launcher and tied to the line. `clear`, `cock`. It carries on: `arm`, `fire`, now it is empty.
    (`arm` answers `NOT_SEATED` after a restart: look from 2 m away that the dart is in and tied on, then `cal seated`.)
-2. It stops at the same place again: battery out, and empty it by hand as the last page of the second building sheet says
+2. It stops at the same place again: battery out, and empty it by hand as the second building sheet says
    (`base/print_sets/HOW_TO_BUILD_2_motor_side.pdf`, "It is drawn and the motor does not run any more").
 3. Only now look for the cause: carriage at the front, battery out, springs off, and the two bits of filament out of the small gear, or
    the motor holds everything. Hand crank on the left end: counter-clockwise turns the launcher, clockwise the winch. Feel for the

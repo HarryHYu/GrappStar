@@ -31,6 +31,8 @@ M("home", "What are you doing today?", [
     ("The dart: building it or testing it", "d_drills", "m_dart"),
     ("The launcher or the rover computer", "l_whole", "m_lr")])
 M("m_dart", "The dart: what is wrong?", [
+    ("Building the plastic dart in one evening, no motors", "v_12", "m_eve"),
+    ("The second evening: ten small tries with it", "v_06", "m_ev2"),
     ("Light, WiFi, motors, battery", "b_boards", "m_elec"),
     ("Something is stuck, loose or wobbles", "d_drills", "m_mech"),
     ("Garden test: the dart did not do its job", "t_field", "m_gard")])
@@ -112,7 +114,7 @@ S("ld_in", "Red bar in, from the left", ["One adult goes, from behind, and stand
 S("ld_nobar", "No bar. No hand goes near the rail", ["No window is free: nobody touches the rail, the springs, the gears or the crank.", "Do not force the bar. Do not turn the crank to make room for it.", "Everybody stays 2 m away and behind."], "ld_motn",
     [("BB", "No window is free in front of the yoke: nobody goes near.** Do not force the bar, do not turn the crank for it.")], "spring", btn="Everybody stands back")
 Q("ld_mot", "Does the big motor still work?", ["No burnt smell, the 20 A fuse is whole, the screen still shows moving numbers.", "Turning by hand crank, without a motor? Then answer No."], "ld_shoot", "ld_hand", "ld_hand",
-    [("H2", "Try to find the fault. If the motor runs again: bar out, everybody away, shoot.")], pic="l_motor")
+    [("H2", "Try to find the fault. If the motor runs again")], pic="l_motor")
 Q("ld_motn", "Does the big motor still work?", ["No burnt smell, the 20 A fuse is whole, the screen still shows moving numbers.", "Turning by hand crank, without a motor? Then answer No.", "Without the red bar no hand may go near. Only the motor can empty it now."], "ld_shoot", "ask_s", "ask_s",
     [("H2", "No window is free there: no hand goes near. Everybody out, ask for help in the chat.")], pic="l_motor")
 E("ld_shoot", "Empty it with one shot, by motor", ["Look from 2 m: is the dart or the dummy in the launcher and tied to the rope? <b>Never shoot it empty.</b>", "The space in front is free: 20 m long, 10 m wide. Glasses on.",
@@ -178,7 +180,7 @@ Q("pl4", "Is the gap under a corner 2 mm or more?", ["Lay it on the table, print
 E("pl4e", "Print this part again", ["2 mm or more is too much, the screws cannot pull it flat.", "Wash the printer's plate first. Print only this part."], [("B1", "2 mm: print it again."), ("B1", "Open the same file, delete the other parts, print only that one.")], still="pl_brim")
 E("pl4o", "This is fine. Use it", "The screws pull it flat.", [("B1", "A little is fine.")], kind="ok")
 Q("pl5", "Was there a thin rim round the part, one layer thick?", "That rim is called brim. It holds the part down. Look at the edge of the part or at what is left on the plate.", "pl6", "pl_brim", "pl_brim",
-    [("B1", "Some parts have a thin skirt all round")], pic="p_brim")
+    [("B1", "Some parts have a thin rim all round")], pic="p_brim")
 E("pl_brim", "Print it again with a rim (brim) of 8 mm", ["<b>Launcher:</b> use the files with <code>with_brim</code> in their name, from the folder <code>ready</code>. The rim is in them.",
     "<b>Dart, first plastic one:</b> six parts need it: the body, both covers, the leg, both drills. Click them with Ctrl (Mac: Cmd), then Others, Brim type <b>Outer brim only</b>, width 8.",
     "Do not press Arrange. Wash the printer's plate."], [("SH", "an 8 mm brim on six parts: the frame, both covers, the leg and the two drills"), ("B1", "1_launcher_by_hand_PLA_1_of_7_with_brim")], pic="k_names")
@@ -248,7 +250,7 @@ E("ps4y", "The settings were changed. Print the ready file", ["The launcher need
 E("ps4n", "Print it again with less support", ["Dart, in the program: tree supports, <b>on build plate only</b>, and <b>Don't support bridges</b> on. Then the holes for the motors stay nearly free.", "Print only this part again."],
     [("R10", "\"Don't support bridges\" on: then the")])
 
-Q("pb1", "Did you dry the roll just before printing?", "Black strong plastic (PPA-CF) drinks water from the air. Dry means: 12 hours at 110 to 120 °C on the heatbed of the printer, then print at once.", "pb2", "pb1e", "pb1e", [("PR", "on the printer's heatbed at 110 to 120 C for 12 hours")], pic="l_blackset")
+Q("pb1", "Did you dry the roll just before printing?", "Black strong plastic (PPA-CF) drinks water from the air. Dry means: 12 hours at 110 to 120 °C on the heatbed of the printer, then print at once.", "pb2", "pb1e", "pb1e", [("PR", "on the printer's heatbed at 110 to 120 °C for 12 hours")], pic="l_blackset")
 E("pb1e", "Dry the roll: 12 hours at 110 to 120 °C", ["On the heatbed of the printer, under its cardboard box. After 6 hours turn it over, <b>with gloves, it is hot</b>. Other brand than Bambu: what its label says. Never the kitchen oven.", "Then wash the plate, thin coat of glue stick, spool outside, door and lid closed.", "Do not use a wet print for a part that holds a spring or the rope."],
     [("PR", "under its cardboard box, turned over after 6 hours"), ("PR", "Never in a kitchen oven. Wet filament prints weak."), ("PR", "then a thin coat of glue stick"), ("OP", "Dry the roll first, keep door and lid closed.")], still="pb2")
 Q("pb2", "Is the nozzle a hardened steel one, and the roll outside (not in the AMS)?", "This plastic grinds soft nozzles away and breaks in the tubes of the AMS (the box that changes rolls).", "pb3", "pb2e", "pb2e", [("OP", "only with a hardened nozzle, it grinds soft ones away. Not through the AMS, it")])
@@ -272,7 +274,7 @@ Q("pi1", "Put a cold insert on the ruler. Is it about 5 mm thick?", "Our holes a
 E("pi1y", "Stop. Do not melt it in", ["A 5 mm insert in a 4 mm hole can split the part.", "Dart and launcher: melt nothing in. Send the number with a photo and wait. The holes are then drawn new."], [("R10", "insert melted into a 4 mm hole can split the part"), ("P10", "Then melt nothing in, and send the number in the chat.")], kind="stop")
 Q("pi2", "Does the insert turn when you turn the screw?", "Screw in by hand, then turn a little more with the key.", "pi3", "pi4", "pi3", [("P10", "a screw goes in straight by hand and the insert does not turn")], pic="d0a")
 E("pi3", "Heat it once more and let it cool under metal", ["Iron 220 °C for normal plastic (PLA), 280 °C for the black one.", "Iron into the insert, let it sink slowly, almost no force, straight.", "Then hold something flat and metal on it for 10 seconds.", "It still turns: the hole is worn out. Photo, send it."],
-    [("P10", "soldering iron at 220 C (280 C for the black parts of the third build)"), ("P10", "hold something flat and metal on it for 10 seconds")], pic="d0a", still="ask")
+    [("P10", "soldering iron at 220 °C (280 °C for the black parts of the third build)"), ("P10", "hold something flat and metal on it for 10 seconds")], pic="d0a", still="ask")
 Q("pi4", "Does it stand higher than it should?", ["At the tail: level with the outside.", "At the two sides: level with the <b>floor of the pocket</b>, 2 mm deeper than the outside."], "pi5", "pi6", "pi6", [("P10", "That is 2 mm deeper than the outside of the body.")], pic="d0a")
 E("pi5", "Warm it again and push it deeper", ["Iron in, let it sink until it is level.", "Hold flat metal on it for 10 seconds. The head of a screw fits into the side pockets."], [("R10", "the head of an M3 screw fits into the side pockets")], pic="d0a", still="ask")
 E("pi6", "Crooked: soften it and set it straight", ["Screw halfway in, hot iron on the brass, set it straight with the screw. Too bad for that: pull it out the same way and take a new one.", "A screw must go in straight, by hand."], [("L4", "a screw half way in, the hot iron on the brass, pull the screw with pliers")], pic="d0b", still="ask")

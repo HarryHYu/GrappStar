@@ -1,0 +1,41 @@
+GrappStar garden tests, 2026-12-28 18:00
+10 tries, 0 spoiled, 0 put right later
+Check code of these numbers: 2175 872C
+MADE UP DATA. NOT MEASURED.
+Predictions fixed on 23 and 24 December 2026, before the first pull.
+
+T9 THE STICK TEST, SOIL 1, DUG BED
+Your 10 pulls hold 2.4 to 3.3 kg. We had predicted 0.9 to 5.6 kg. The sum is right for this ground.
+The stick compares soils and days. It cannot tell what the dart will hold.
+10 of 10 planned. Days: 2026-12-28
+Highest pull in kg as the scale showed it. + means it held to the limit.
+Settings: Stick, thickness: 20 mm. Stick, how deep in the ground: 100 mm. Your limit: 15 kg.
+2.4, 3.1, 2.8, 2.5, 3.2, 2.9, 2.6, 3.3, 3, 2.7
+
+Not measured yet: kitchen table test, the drill by hand, the small screw by hand, winch rescue, check scale and phone, the springs, the soil, the drills, dart against plough, getting up, the winch, the distance, the speed
+
+For the program, please do not change:
+
+{
+"kit": "grappstar_testkit",
+"version": 1,
+"saved": "2026-12-28T18:00:00.000Z",
+"check": "2175 872C",
+"plan": {},
+"ticks": {},
+"soils": [],
+"rows": {
+"T9": [
+{"date":"2026-12-28","place":"","soil_no":"1","soil_kind":"bed_dug","stick_mm":"20","deep_mm":"100","limit_kg":"15","nr":"1","guess":"","peak_kg":"2.4","stopped_by":"moved","film":"","note":"PRETEND, MADE UP","left_out":"no","why_left_out":"","odd_ok":"","row_id":"my7l16o0jm0","who":"","entered":"2026-12-28 18:00","asked":"","changed":""},
+{"date":"2026-12-28","place":"","soil_no":"1","soil_kind":"bed_dug","stick_mm":"20","deep_mm":"100","limit_kg":"15","nr":"2","guess":"","peak_kg":"3.1","stopped_by":"moved","film":"","note":"PRETEND, MADE UP","left_out":"no","why_left_out":"","odd_ok":"","row_id":"my7l16o0d7f","who":"","entered":"2026-12-28 18:00","asked":"","changed":""},
+{"date":"2026-12-28","place":"","soil_no":"1","soil_kind":"bed_dug","stick_mm":"20","deep_mm":"100","limit_kg":"15","nr":"3","guess":"","peak_kg":"2.8","stopped_by":"moved","film":"","note":"PRETEND, MADE UP","left_out":"no","why_left_out":"","odd_ok":"","row_id":"my7l16o0bjr","who":"","entered":"2026-12-28 18:00","asked":"","changed":""},
+{"date":"2026-12-28","place":"","soil_no":"1","soil_kind":"bed_dug","stick_mm":"20","deep_mm":"100","limit_kg":"15","nr":"4","guess":"","peak_kg":"2.5","stopped_by":"moved","film":"","note":"PRETEND, MADE UP","left_out":"no","why_left_out":"","odd_ok":"","row_id":"my7l16o0g0c","who":"","entered":"2026-12-28 18:00","asked":"","changed":""},
+{"date":"2026-12-28","place":"","soil_no":"1","soil_kind":"bed_dug","stick_mm":"20","deep_mm":"100","limit_kg":"15","nr":"5","guess":"","peak_kg":"3.2","stopped_by":"moved","film":"","note":"PRETEND, MADE UP","left_out":"no","why_left_out":"","odd_ok":"","row_id":"my7l16o0n3a","who":"","entered":"2026-12-28 18:00","asked":"","changed":""},
+{"date":"2026-12-28","place":"","soil_no":"1","soil_kind":"bed_dug","stick_mm":"20","deep_mm":"100","limit_kg":"15","nr":"6","guess":"","peak_kg":"2.9","stopped_by":"moved","film":"","note":"PRETEND, MADE UP","left_out":"no","why_left_out":"","odd_ok":"","row_id":"my7l16o0m5j","who":"","entered":"2026-12-28 18:00","asked":"","changed":""},
+{"date":"2026-12-28","place":"","soil_no":"1","soil_kind":"bed_dug","stick_mm":"20","deep_mm":"100","limit_kg":"15","nr":"7","guess":"","peak_kg":"2.6","stopped_by":"moved","film":"","note":"PRETEND, MADE UP","left_out":"no","why_left_out":"","odd_ok":"","row_id":"my7l16o029x","who":"","entered":"2026-12-28 18:00","asked":"","changed":""},
+{"date":"2026-12-28","place":"","soil_no":"1","soil_kind":"bed_dug","stick_mm":"20","deep_mm":"100","limit_kg":"15","nr":"8","guess":"","peak_kg":"3.3","stopped_by":"moved","film":"","note":"PRETEND, MADE UP","left_out":"no","why_left_out":"","odd_ok":"","row_id":"my7l16o0ad6","who":"","entered":"2026-12-28 18:00","asked":"","changed":""},
+{"date":"2026-12-28","place":"","soil_no":"1","soil_kind":"bed_dug","stick_mm":"20","deep_mm":"100","limit_kg":"15","nr":"9","guess":"","peak_kg":"3","stopped_by":"moved","film":"","note":"PRETEND, MADE UP","left_out":"no","why_left_out":"","odd_ok":"","row_id":"my7l16o0lw5","who":"","entered":"2026-12-28 18:00","asked":"","changed":""},
+{"date":"2026-12-28","place":"","soil_no":"1","soil_kind":"bed_dug","stick_mm":"20","deep_mm":"100","limit_kg":"15","nr":"10","guess":"","peak_kg":"2.7","stopped_by":"moved","film":"","note":"PRETEND, MADE UP","left_out":"no","why_left_out":"","odd_ok":"","row_id":"my7l16o0hh9","who":"","entered":"2026-12-28 18:00","asked":"","changed":""}
+]
+}
+}

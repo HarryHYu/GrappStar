@@ -1,0 +1,3438 @@
+{
+ "0_try_the_keys_first_PLA_with_brim.3mf": {
+  "min": 47,
+  "g": 19.77,
+  "plastic": "Generic PLA",
+  "brim": true,
+  "warnings": [],
+  "height_after": {
+   "20": 3.6,
+   "60": 22.0,
+   "120": 22.0,
+   "240": 22.0
+  },
+  "parts": {
+   "bearing_key_1": {
+    "whole_min": 39,
+    "high": 13.6,
+    "foot": [
+     5.9,
+     8.7
+    ],
+    "foot_mm2": 23,
+    "feet": 1,
+    "smallest_foot_mm2": 22.7,
+    "top_moves_mm": 0,
+    "first_layer_line": 0.5,
+    "size": [
+     7,
+     10,
+     14
+    ],
+    "g": 0.5,
+    "support_g": 0,
+    "g_at_half": 0.2
+   },
+   "bearing_key_2": {
+    "whole_min": 39,
+    "high": 13.6,
+    "foot": [
+     9.2,
+     5.0
+    ],
+    "foot_mm2": 23,
+    "feet": 1,
+    "smallest_foot_mm2": 22.7,
+    "top_moves_mm": 0,
+    "first_layer_line": 0.5,
+    "size": [
+     10,
+     6,
+     14
+    ],
+    "g": 0.5,
+    "support_g": 0,
+    "g_at_half": 0.2
+   },
+   "key_try_ring": {
+    "whole_min": 44,
+    "high": 17.5,
+    "foot": [
+     53.0,
+     53.0
+    ],
+    "foot_mm2": 1084,
+    "feet": 1,
+    "smallest_foot_mm2": 1084.1,
+    "top_moves_mm": 0,
+    "first_layer_line": 0.5,
+    "size": [
+     53,
+     53,
+     18
+    ],
+    "g": 10.5,
+    "support_g": 0,
+    "g_at_half": 4.1
+   },
+   "key_try_plug": {
+    "whole_min": 47,
+    "high": 22.0,
+    "foot": [
+     30.0,
+     30.0
+    ],
+    "foot_mm2": 594,
+    "feet": 1,
+    "smallest_foot_mm2": 593.8,
+    "top_moves_mm": 0,
+    "first_layer_line": 0.5,
+    "size": [
+     30,
+     30,
+     22
+    ],
+    "g": 7.4,
+    "support_g": 0,
+    "g_at_half": 3.1
+   }
+  }
+ },
+ "1_launcher_by_hand_PLA_1_of_7_with_brim.3mf": {
+  "min": 648,
+  "g": 365.54,
+  "plastic": "Generic PLA",
+  "brim": true,
+  "warnings": [],
+  "height_after": {
+   "20": 0.2,
+   "60": 1.6,
+   "120": 4.2,
+   "240": 10.2
+  },
+  "parts": {
+   "winch_bushing": {
+    "whole_min": 217,
+    "high": 9.0,
+    "foot": [
+     48.0,
+     48.0
+    ],
+    "foot_mm2": 1249,
+    "feet": 1,
+    "smallest_foot_mm2": 1248.9,
+    "top_moves_mm": 0,
+    "first_layer_line": 0.5,
+    "size": [
+     48,
+     48,
+     9
+    ],
+    "g": 7.5,
+    "support_g": 0,
+    "g_at_half": 7.5
+   },
+   "bearing_key_1": {
+    "whole_min": 291,
+    "high": 13.6,
+    "foot": [
+     9.2,
+     5.0
+    ],
+    "foot_mm2": 23,
+    "feet": 1,
+    "smallest_foot_mm2": 22.7,
+    "top_moves_mm": 0,
+    "first_layer_line": 0.5,
+    "size": [
+     10,
+     6,
+     14
+    ],
+    "g": 0.5,
+    "support_g": 0,
+    "g_at_half": 0.5
+   },
+   "bearing_key_2": {
+    "whole_min": 291,
+    "high": 13.6,
+    "foot": [
+     5.9,
+     8.7
+    ],
+    "foot_mm2": 23,
+    "feet": 1,
+    "smallest_foot_mm2": 22.7,
+    "top_moves_mm": 0,
+    "first_layer_line": 0.5,
+    "size": [
+     7,
+     10,
+     14
+    ],
+    "g": 0.5,
+    "support_g": 0,
+    "g_at_half": 0.5
+   },
+   "launch_drive_gear": {
+    "whole_min": 335,
+    "high": 17.5,
+    "foot": [
+     69.0,
+     68.6
+    ],
+    "foot_mm2": 1891,
+    "feet": 1,
+    "smallest_foot_mm2": 1891.2,
+    "top_moves_mm": 0,
+    "first_layer_line": 0.5,
+    "size": [
+     70,
+     70,
+     18
+    ],
+    "g": 26.3,
+    "support_g": 0,
+    "g_at_half": 25.5
+   },
+   "winch_collar": {
+    "whole_min": 379,
+    "high": 23.0,
+    "foot": [
+     44.2,
+     44.2
+    ],
+    "foot_mm2": 1106,
+    "feet": 1,
+    "smallest_foot_mm2": 1106.1,
+    "top_moves_mm": 0,
+    "first_layer_line": 0.5,
+    "size": [
+     46,
+     46,
+     23
+    ],
+    "g": 28.4,
+    "support_g": 0,
+    "g_at_half": 24.9
+   },
+   "winch_drum": {
+    "whole_min": 421,
+    "high": 30.5,
+    "foot": [
+     62.9,
+     62.9
+    ],
+    "foot_mm2": 2559,
+    "feet": 1,
+    "smallest_foot_mm2": 2559.4,
+    "top_moves_mm": 0.0,
+    "first_layer_line": 0.5,
+    "size": [
+     63,
+     63,
+     30
+    ],
+    "g": 39.7,
+    "support_g": 0,
+    "g_at_half": 21.2
+   },
+   "hand_crank": {
+    "whole_min": 593,
+    "high": 75.0,
+    "foot": [
+     40.0,
+     143.0
+    ],
+    "foot_mm2": 2848,
+    "feet": 1,
+    "smallest_foot_mm2": 2848.3,
+    "top_moves_mm": 0.01,
+    "first_layer_line": 0.5,
+    "size": [
+     40,
+     143,
+     75
+    ],
+    "g": 67.1,
+    "support_g": 0,
+    "g_at_half": 44.0
+   },
+   "winch_frame": {
+    "whole_min": 601,
+    "high": 82.0,
+    "foot": [
+     131.4,
+     80.1
+    ],
+    "foot_mm2": 2626,
+    "feet": 1,
+    "smallest_foot_mm2": 2625.8,
+    "top_moves_mm": 0.0,
+    "first_layer_line": 0.5,
+    "size": [
+     131,
+     118,
+     82
+    ],
+    "g": 122.7,
+    "support_g": 0,
+    "g_at_half": 44.0
+   },
+   "winch_shaft": {
+    "whole_min": 647,
+    "high": 144.5,
+    "foot": [
+     26.0,
+     26.0
+    ],
+    "foot_mm2": 531,
+    "feet": 1,
+    "smallest_foot_mm2": 530.7,
+    "top_moves_mm": 0.08,
+    "first_layer_line": 0.5,
+    "size": [
+     34,
+     34,
+     144
+    ],
+    "g": 69.6,
+    "support_g": 0,
+    "g_at_half": 13.0
+   }
+  }
+ },
+ "1_launcher_by_hand_PLA_2_of_7.3mf": {
+  "min": 693,
+  "g": 551.94,
+  "plastic": "Generic PLA",
+  "brim": false,
+  "warnings": [],
+  "height_after": {
+   "20": 0.2,
+   "60": 0.8,
+   "120": 1.4,
+   "240": 3.0
+  },
+  "parts": {
+   "frame_deck_1": {
+    "whole_min": 692,
+    "high": 36.0,
+    "foot": [
+     238.1,
+     226.1
+    ],
+    "foot_mm2": 53411,
+    "feet": 1,
+    "smallest_foot_mm2": 53410.9,
+    "top_moves_mm": 0.0,
+    "first_layer_line": 0.5,
+    "size": [
+     239,
+     227,
+     36
+    ],
+    "g": 551.9,
+    "support_g": 0,
+    "g_at_half": 275.6
+   }
+  }
+ },
+ "1_launcher_by_hand_PLA_3_of_7.3mf": {
+  "min": 348,
+  "g": 241.49,
+  "plastic": "Generic PLA",
+  "brim": false,
+  "warnings": [],
+  "height_after": {
+   "20": 0.4,
+   "60": 1.4,
+   "120": 3.0,
+   "240": 6.4
+  },
+  "parts": {
+   "spring_pin_1": {
+    "whole_min": 281,
+    "high": 7.3,
+    "foot": [
+     27.0,
+     37.7
+    ],
+    "foot_mm2": 204,
+    "feet": 1,
+    "smallest_foot_mm2": 203.6,
+    "top_moves_mm": 0,
+    "first_layer_line": 0.5,
+    "size": [
+     29,
+     40,
+     7
+    ],
+    "g": 2.5,
+    "support_g": 0,
+    "g_at_half": 1.6
+   },
+   "spring_pin_2": {
+    "whole_min": 281,
+    "high": 7.3,
+    "foot": [
+     18.7,
+     39.3
+    ],
+    "foot_mm2": 204,
+    "feet": 1,
+    "smallest_foot_mm2": 203.6,
+    "top_moves_mm": 0,
+    "first_layer_line": 0.5,
+    "size": [
+     21,
+     41,
+     7
+    ],
+    "g": 2.5,
+    "support_g": 0,
+    "g_at_half": 1.6
+   },
+   "spring_pin_3": {
+    "whole_min": 281,
+    "high": 7.3,
+    "foot": [
+     33.5,
+     33.5
+    ],
+    "foot_mm2": 204,
+    "feet": 1,
+    "smallest_foot_mm2": 203.6,
+    "top_moves_mm": 0,
+    "first_layer_line": 0.5,
+    "size": [
+     36,
+     36,
+     7
+    ],
+    "g": 2.4,
+    "support_g": 0,
+    "g_at_half": 1.6
+   },
+   "spring_pin_4": {
+    "whole_min": 281,
+    "high": 7.3,
+    "foot": [
+     39.3,
+     18.7
+    ],
+    "foot_mm2": 204,
+    "feet": 1,
+    "smallest_foot_mm2": 203.6,
+    "top_moves_mm": 0,
+    "first_layer_line": 0.5,
+    "size": [
+     41,
+     21,
+     7
+    ],
+    "g": 2.5,
+    "support_g": 0,
+    "g_at_half": 1.6
+   },
+   "square_block_1": {
+    "whole_min": 310,
+    "high": 9.0,
+    "foot": [
+     11.8,
+     11.8
+    ],
+    "foot_mm2": 139,
+    "feet": 1,
+    "smallest_foot_mm2": 139.2,
+    "top_moves_mm": 0,
+    "first_layer_line": 0.5,
+    "size": [
+     13,
+     13,
+     9
+    ],
+    "g": 1.8,
+    "support_g": 0,
+    "g_at_half": 0.9
+   },
+   "square_block_2": {
+    "whole_min": 310,
+    "high": 9.0,
+    "foot": [
+     11.8,
+     11.8
+    ],
+    "foot_mm2": 139,
+    "feet": 1,
+    "smallest_foot_mm2": 139.2,
+    "top_moves_mm": 0,
+    "first_layer_line": 0.5,
+    "size": [
+     13,
+     13,
+     9
+    ],
+    "g": 1.8,
+    "support_g": 0,
+    "g_at_half": 0.9
+   },
+   "launch_side_l": {
+    "whole_min": 347,
+    "high": 22.0,
+    "foot": [
+     240.6,
+     241.5
+    ],
+    "foot_mm2": 20663,
+    "feet": 1,
+    "smallest_foot_mm2": 20662.8,
+    "top_moves_mm": 0,
+    "first_layer_line": 0.5,
+    "size": [
+     241,
+     241,
+     22
+    ],
+    "g": 228.1,
+    "support_g": 0,
+    "g_at_half": 111.7
+   }
+  }
+ },
+ "1_launcher_by_hand_PLA_4_of_7.3mf": {
+  "min": 346,
+  "g": 241.83,
+  "plastic": "Generic PLA",
+  "brim": false,
+  "warnings": [],
+  "height_after": {
+   "20": 0.4,
+   "60": 1.4,
+   "120": 3.2,
+   "240": 6.4
+  },
+  "parts": {
+   "launch_spacer_big": {
+    "whole_min": 310,
+    "high": 9.0,
+    "foot": [
+     44.0,
+     44.0
+    ],
+    "foot_mm2": 1194,
+    "feet": 1,
+    "smallest_foot_mm2": 1193.6,
+    "top_moves_mm": 0,
+    "first_layer_line": 0.5,
+    "size": [
+     44,
+     44,
+     9
+    ],
+    "g": 13.1,
+    "support_g": 0,
+    "g_at_half": 6.4
+   },
+   "launch_spacer_drive": {
+    "whole_min": 319,
+    "high": 11.1,
+    "foot": [
+     44.0,
+     44.0
+    ],
+    "foot_mm2": 1194,
+    "feet": 1,
+    "smallest_foot_mm2": 1193.6,
+    "top_moves_mm": 0,
+    "first_layer_line": 0.5,
+    "size": [
+     44,
+     44,
+     11
+    ],
+    "g": 14.5,
+    "support_g": 0,
+    "g_at_half": 6.7
+   },
+   "launch_side_r": {
+    "whole_min": 345,
+    "high": 22.0,
+    "foot": [
+     241.5,
+     240.6
+    ],
+    "foot_mm2": 19660,
+    "feet": 1,
+    "smallest_foot_mm2": 19659.9,
+    "top_moves_mm": 0,
+    "first_layer_line": 0.5,
+    "size": [
+     241,
+     241,
+     22
+    ],
+    "g": 214.2,
+    "support_g": 0,
+    "g_at_half": 106.9
+   }
+  }
+ },
+ "1_launcher_by_hand_PLA_5_of_7_with_brim.3mf": {
+  "min": 887,
+  "g": 549.26,
+  "plastic": "Generic PLA",
+  "brim": true,
+  "warnings": [],
+  "height_after": {
+   "20": 0.2,
+   "60": 1.2,
+   "120": 3.0,
+   "240": 6.4
+  },
+  "parts": {
+   "frame_deck_2": {
+    "whole_min": 487,
+    "high": 36.0,
+    "foot": [
+     201.4,
+     201.4
+    ],
+    "foot_mm2": 12368,
+    "feet": 1,
+    "smallest_foot_mm2": 12368.4,
+    "top_moves_mm": 0.0,
+    "first_layer_line": 0.5,
+    "size": [
+     202,
+     202,
+     36
+    ],
+    "g": 141.3,
+    "support_g": 0,
+    "g_at_half": 129.5
+   },
+   "launch_carriage_yoke": {
+    "whole_min": 782,
+    "high": 140.0,
+    "foot": [
+     126.0,
+     126.0
+    ],
+    "foot_mm2": 4106,
+    "feet": 1,
+    "smallest_foot_mm2": 4105.7,
+    "top_moves_mm": 0.11,
+    "first_layer_line": 0.5,
+    "size": [
+     126,
+     126,
+     140
+    ],
+    "g": 78.8,
+    "support_g": 0,
+    "g_at_half": 58.1
+   },
+   "launch_rail_front": {
+    "whole_min": 887,
+    "high": 224.4,
+    "foot": [
+     122.7,
+     122.7
+    ],
+    "foot_mm2": 4979,
+    "feet": 1,
+    "smallest_foot_mm2": 4978.9,
+    "top_moves_mm": 0.04,
+    "first_layer_line": 0.5,
+    "size": [
+     129,
+     129,
+     224
+    ],
+    "g": 326.1,
+    "support_g": 0,
+    "g_at_half": 95.8
+   }
+  }
+ },
+ "1_launcher_by_hand_PLA_6_of_7_with_brim.3mf": {
+  "min": 636,
+  "g": 355.47,
+  "plastic": "Generic PLA",
+  "brim": true,
+  "warnings": [
+   "It seems object launch_carriage has floating cantilever. Please re-orient the object or enable support generation."
+  ],
+  "height_after": {
+   "20": 0.2,
+   "60": 1.8,
+   "120": 4.2,
+   "240": 10.6
+  },
+  "parts": {
+   "launch_big_gear": {
+    "whole_min": 495,
+    "high": 28.5,
+    "foot": [
+     104.0,
+     104.0
+    ],
+    "foot_mm2": 7103,
+    "feet": 1,
+    "smallest_foot_mm2": 7103.2,
+    "top_moves_mm": 0.0,
+    "first_layer_line": 0.5,
+    "size": [
+     105,
+     105,
+     28
+    ],
+    "g": 151.7,
+    "support_g": 0,
+    "g_at_half": 105.6
+   },
+   "launch_carriage": {
+    "whole_min": 568,
+    "high": 42.4,
+    "foot": [
+     196.7,
+     194.8
+    ],
+    "foot_mm2": 1763,
+    "feet": 1,
+    "smallest_foot_mm2": 1763.2,
+    "top_moves_mm": 0.01,
+    "first_layer_line": 0.5,
+    "size": [
+     197,
+     195,
+     42
+    ],
+    "g": 62.7,
+    "support_g": 0,
+    "g_at_half": 22.6
+   },
+   "crank_extension": {
+    "whole_min": 577,
+    "high": 46.6,
+    "foot": [
+     29.0,
+     29.0
+    ],
+    "foot_mm2": 298,
+    "feet": 1,
+    "smallest_foot_mm2": 297.9,
+    "top_moves_mm": 0.0,
+    "first_layer_line": 0.5,
+    "size": [
+     29,
+     29,
+     47
+    ],
+    "g": 25.9,
+    "support_g": 0,
+    "g_at_half": 7.2
+   },
+   "launch_gear_stub": {
+    "whole_min": 616,
+    "high": 80.5,
+    "foot": [
+     60.0,
+     60.0
+    ],
+    "foot_mm2": 2759,
+    "feet": 1,
+    "smallest_foot_mm2": 2758.9,
+    "top_moves_mm": 0.01,
+    "first_layer_line": 0.5,
+    "size": [
+     60,
+     60,
+     80
+    ],
+    "g": 52.9,
+    "support_g": 0,
+    "g_at_half": 24.2
+   },
+   "launch_sleeve": {
+    "whole_min": 635,
+    "high": 106.5,
+    "foot": [
+     48.0,
+     48.0
+    ],
+    "foot_mm2": 1304,
+    "feet": 1,
+    "smallest_foot_mm2": 1304.0,
+    "top_moves_mm": 0.02,
+    "first_layer_line": 0.5,
+    "size": [
+     48,
+     48,
+     106
+    ],
+    "g": 59.5,
+    "support_g": 0,
+    "g_at_half": 19.0
+   }
+  }
+ },
+ "1_launcher_by_hand_PLA_7_of_7_with_brim.3mf": {
+  "min": 765,
+  "g": 504.76,
+  "plastic": "Generic PLA",
+  "brim": true,
+  "warnings": [],
+  "height_after": {
+   "20": 0.6,
+   "60": 3.8,
+   "120": 8.8,
+   "240": 36.0
+  },
+  "parts": {
+   "safety_bar": {
+    "whole_min": 129,
+    "high": 9.4,
+    "foot": [
+     148.6,
+     137.6
+    ],
+    "foot_mm2": 3322,
+    "feet": 1,
+    "smallest_foot_mm2": 3322.2,
+    "top_moves_mm": 0,
+    "first_layer_line": 0.5,
+    "size": [
+     149,
+     138,
+     9
+    ],
+    "g": 38.0,
+    "support_g": 0,
+    "g_at_half": 38.0
+   },
+   "dummy_dart": {
+    "whole_min": 699,
+    "high": 160.0,
+    "foot": [
+     42.0,
+     42.0
+    ],
+    "foot_mm2": 1376,
+    "feet": 1,
+    "smallest_foot_mm2": 1376.2,
+    "top_moves_mm": 0.01,
+    "first_layer_line": 0.5,
+    "size": [
+     54,
+     54,
+     160
+    ],
+    "g": 249.6,
+    "support_g": 0,
+    "g_at_half": 114.7
+   },
+   "launch_rail_rear": {
+    "whole_min": 765,
+    "high": 212.8,
+    "foot": [
+     87.0,
+     87.0
+    ],
+    "foot_mm2": 2218,
+    "feet": 1,
+    "smallest_foot_mm2": 2218.5,
+    "top_moves_mm": 0.04,
+    "first_layer_line": 0.5,
+    "size": [
+     87,
+     87,
+     213
+    ],
+    "g": 215.4,
+    "support_g": 0,
+    "g_at_half": 98.9
+   }
+  }
+ },
+ "2_launcher_soft_parts_TPU.3mf": {
+  "min": 235,
+  "g": 50.8,
+  "plastic": "Generic TPU",
+  "brim": false,
+  "warnings": [],
+  "height_after": {
+   "20": 1.4,
+   "60": 4.4,
+   "120": 10.0,
+   "240": 23.0
+  },
+  "parts": {
+   "soft_finger_1": {
+    "whole_min": 112,
+    "high": 9.0,
+    "foot": [
+     31.6,
+     29.1
+    ],
+    "foot_mm2": 264,
+    "feet": 1,
+    "smallest_foot_mm2": 263.7,
+    "top_moves_mm": 0,
+    "first_layer_line": 0.5,
+    "size": [
+     32,
+     29,
+     9
+    ],
+    "g": 2.7,
+    "support_g": 0,
+    "g_at_half": 2.7
+   },
+   "soft_finger_2": {
+    "whole_min": 112,
+    "high": 9.0,
+    "foot": [
+     20.7,
+     39.2
+    ],
+    "foot_mm2": 264,
+    "feet": 1,
+    "smallest_foot_mm2": 263.7,
+    "top_moves_mm": 0,
+    "first_layer_line": 0.5,
+    "size": [
+     21,
+     39,
+     9
+    ],
+    "g": 2.7,
+    "support_g": 0,
+    "g_at_half": 2.7
+   },
+   "bumper_2": {
+    "whole_min": 233,
+    "high": 23.0,
+    "foot": [
+     63.0,
+     28.0
+    ],
+    "foot_mm2": 898,
+    "feet": 1,
+    "smallest_foot_mm2": 897.8,
+    "top_moves_mm": 0,
+    "first_layer_line": 0.5,
+    "size": [
+     63,
+     28,
+     23
+    ],
+    "g": 22.8,
+    "support_g": 0,
+    "g_at_half": 9.7
+   },
+   "bumper_1": {
+    "whole_min": 234,
+    "high": 23.0,
+    "foot": [
+     60.0,
+     60.0
+    ],
+    "foot_mm2": 898,
+    "feet": 1,
+    "smallest_foot_mm2": 897.8,
+    "top_moves_mm": 0,
+    "first_layer_line": 0.5,
+    "size": [
+     60,
+     60,
+     23
+    ],
+    "g": 22.7,
+    "support_g": 0,
+    "g_at_half": 9.7
+   }
+  }
+ },
+ "3_launcher_motor_side_PLA_1_of_4_with_brim.3mf": {
+  "min": 467,
+  "g": 319.32,
+  "plastic": "Generic PLA",
+  "brim": true,
+  "warnings": [],
+  "height_after": {
+   "20": 0.2,
+   "60": 1.0,
+   "120": 2.2,
+   "240": 5.4
+  },
+  "parts": {
+   "frame_ebay_lid": {
+    "whole_min": 194,
+    "high": 3.6,
+    "foot": [
+     119.3,
+     120.6
+    ],
+    "foot_mm2": 12636,
+    "feet": 1,
+    "smallest_foot_mm2": 12636.4,
+    "top_moves_mm": 0,
+    "first_layer_line": 0.5,
+    "size": [
+     119,
+     121,
+     4
+    ],
+    "g": 54.1,
+    "support_g": 0,
+    "g_at_half": 54.1
+   },
+   "winch_idler_2": {
+    "whole_min": 362,
+    "high": 12.0,
+    "foot": [
+     69.0,
+     68.6
+    ],
+    "foot_mm2": 2683,
+    "feet": 1,
+    "smallest_foot_mm2": 2682.7,
+    "top_moves_mm": 0,
+    "first_layer_line": 0.5,
+    "size": [
+     70,
+     70,
+     12
+    ],
+    "g": 42.4,
+    "support_g": 0,
+    "g_at_half": 17.6
+   },
+   "motor_plate": {
+    "whole_min": 467,
+    "high": 45.0,
+    "foot": [
+     138.0,
+     189.0
+    ],
+    "foot_mm2": 14520,
+    "feet": 1,
+    "smallest_foot_mm2": 14520.0,
+    "top_moves_mm": 0.0,
+    "first_layer_line": 0.5,
+    "size": [
+     138,
+     189,
+     45
+    ],
+    "g": 220.4,
+    "support_g": 0,
+    "g_at_half": 89.0
+   }
+  }
+ },
+ "3_launcher_motor_side_PLA_2_of_4_with_brim.3mf": {
+  "min": 457,
+  "g": 313.3,
+  "plastic": "Generic PLA",
+  "brim": true,
+  "warnings": [],
+  "height_after": {
+   "20": 0.2,
+   "60": 1.4,
+   "120": 3.4,
+   "240": 7.0
+  },
+  "parts": {
+   "lever_3": {
+    "whole_min": 277,
+    "high": 8.0,
+    "foot": [
+     37.8,
+     57.5
+    ],
+    "foot_mm2": 371,
+    "feet": 1,
+    "smallest_foot_mm2": 371.4,
+    "top_moves_mm": 0,
+    "first_layer_line": 0.5,
+    "size": [
+     38,
+     58,
+     8
+    ],
+    "g": 4.3,
+    "support_g": 0,
+    "g_at_half": 3.5
+   },
+   "winch_bracket": {
+    "whole_min": 446,
+    "high": 42.8,
+    "foot": [
+     215.9,
+     218.5
+    ],
+    "foot_mm2": 18612,
+    "feet": 1,
+    "smallest_foot_mm2": 18612.2,
+    "top_moves_mm": 0.0,
+    "first_layer_line": 0.5,
+    "size": [
+     216,
+     218,
+     43
+    ],
+    "g": 277.0,
+    "support_g": 0,
+    "g_at_half": 149.4
+   },
+   "motor_shaft": {
+    "whole_min": 456,
+    "high": 55.2,
+    "foot": [
+     45.8,
+     47.0
+    ],
+    "foot_mm2": 1505,
+    "feet": 1,
+    "smallest_foot_mm2": 1505.0,
+    "top_moves_mm": 0.01,
+    "first_layer_line": 0.5,
+    "size": [
+     47,
+     48,
+     55
+    ],
+    "g": 29.9,
+    "support_g": 0,
+    "g_at_half": 11.7
+   }
+  }
+ },
+ "3_launcher_motor_side_PLA_3_of_4_with_brim.3mf": {
+  "min": 515,
+  "g": 313.79,
+  "plastic": "Generic PLA",
+  "brim": true,
+  "warnings": [],
+  "height_after": {
+   "20": 0.2,
+   "60": 1.4,
+   "120": 3.4,
+   "240": 7.8
+  },
+  "parts": {
+   "winch_idler_bar": {
+    "whole_min": 230,
+    "high": 7.0,
+    "foot": [
+     171.1,
+     147.6
+    ],
+    "foot_mm2": 6138,
+    "feet": 1,
+    "smallest_foot_mm2": 6138.1,
+    "top_moves_mm": 0,
+    "first_layer_line": 0.5,
+    "size": [
+     171,
+     148,
+     7
+    ],
+    "g": 50.2,
+    "support_g": 0,
+    "g_at_half": 50.2
+   },
+   "lever_2": {
+    "whole_min": 243,
+    "high": 8.0,
+    "foot": [
+     57.5,
+     37.8
+    ],
+    "foot_mm2": 371,
+    "feet": 1,
+    "smallest_foot_mm2": 371.4,
+    "top_moves_mm": 0,
+    "first_layer_line": 0.5,
+    "size": [
+     58,
+     38,
+     8
+    ],
+    "g": 4.3,
+    "support_g": 0,
+    "g_at_half": 4.3
+   },
+   "lever_1": {
+    "whole_min": 244,
+    "high": 8.0,
+    "foot": [
+     63.3,
+     27.2
+    ],
+    "foot_mm2": 371,
+    "feet": 1,
+    "smallest_foot_mm2": 371.4,
+    "top_moves_mm": 0,
+    "first_layer_line": 0.5,
+    "size": [
+     63,
+     27,
+     8
+    ],
+    "g": 4.3,
+    "support_g": 0,
+    "g_at_half": 4.3
+   },
+   "motor_pinion": {
+    "whole_min": 370,
+    "high": 28.0,
+    "foot": [
+     43.7,
+     43.7
+    ],
+    "foot_mm2": 717,
+    "feet": 1,
+    "smallest_foot_mm2": 717.2,
+    "top_moves_mm": 0.0,
+    "first_layer_line": 0.5,
+    "size": [
+     45,
+     45,
+     28
+    ],
+    "g": 23.6,
+    "support_g": 0,
+    "g_at_half": 9.8
+   },
+   "drum_coupler": {
+    "whole_min": 514,
+    "high": 60.0,
+    "foot": [
+     114.0,
+     114.0
+    ],
+    "foot_mm2": 8412,
+    "feet": 1,
+    "smallest_foot_mm2": 8412.1,
+    "top_moves_mm": 0.0,
+    "first_layer_line": 0.5,
+    "size": [
+     115,
+     115,
+     60
+    ],
+    "g": 228.5,
+    "support_g": 0,
+    "g_at_half": 82.7
+   }
+  }
+ },
+ "3_launcher_motor_side_PLA_4_of_4_with_brim.3mf": {
+  "min": 568,
+  "g": 332.66,
+  "plastic": "Generic PLA",
+  "brim": true,
+  "warnings": [],
+  "height_after": {
+   "20": 0.2,
+   "60": 1.0,
+   "120": 2.4,
+   "240": 7.4
+  },
+  "parts": {
+   "frame_ebay_esp_clamp": {
+    "whole_min": 168,
+    "high": 4.0,
+    "foot": [
+     8.0,
+     42.0
+    ],
+    "foot_mm2": 327,
+    "feet": 1,
+    "smallest_foot_mm2": 327.0,
+    "top_moves_mm": 0,
+    "first_layer_line": 0.5,
+    "size": [
+     8,
+     42,
+     4
+    ],
+    "g": 1.6,
+    "support_g": 0,
+    "g_at_half": 1.6
+   },
+   "winch_idler_1": {
+    "whole_min": 338,
+    "high": 12.0,
+    "foot": [
+     69.0,
+     68.7
+    ],
+    "foot_mm2": 2683,
+    "feet": 1,
+    "smallest_foot_mm2": 2682.7,
+    "top_moves_mm": 0,
+    "first_layer_line": 0.5,
+    "size": [
+     70,
+     70,
+     12
+    ],
+    "g": 42.5,
+    "support_g": 0,
+    "g_at_half": 32.9
+   },
+   "winch_idler_3": {
+    "whole_min": 339,
+    "high": 12.0,
+    "foot": [
+     69.0,
+     68.6
+    ],
+    "foot_mm2": 2683,
+    "feet": 1,
+    "smallest_foot_mm2": 2682.7,
+    "top_moves_mm": 0,
+    "first_layer_line": 0.5,
+    "size": [
+     70,
+     70,
+     12
+    ],
+    "g": 42.4,
+    "support_g": 0,
+    "g_at_half": 32.5
+   },
+   "winch_gear": {
+    "whole_min": 432,
+    "high": 28.0,
+    "foot": [
+     54.0,
+     54.0
+    ],
+    "foot_mm2": 1500,
+    "feet": 1,
+    "smallest_foot_mm2": 1500.4,
+    "top_moves_mm": 0.0,
+    "first_layer_line": 0.5,
+    "size": [
+     55,
+     55,
+     28
+    ],
+    "g": 32.7,
+    "support_g": 0,
+    "g_at_half": 18.9
+   },
+   "frame_ebay": {
+    "whole_min": 538,
+    "high": 58.0,
+    "foot": [
+     135.0,
+     128.1
+    ],
+    "foot_mm2": 15532,
+    "feet": 1,
+    "smallest_foot_mm2": 15531.8,
+    "top_moves_mm": 0.0,
+    "first_layer_line": 0.5,
+    "size": [
+     135,
+     130,
+     58
+    ],
+    "g": 168.6,
+    "support_g": 0,
+    "g_at_half": 74.8
+   },
+   "drum_shaft": {
+    "whole_min": 567,
+    "high": 96.9,
+    "foot": [
+     22.0,
+     23.6
+    ],
+    "foot_mm2": 410,
+    "feet": 1,
+    "smallest_foot_mm2": 409.9,
+    "top_moves_mm": 0.03,
+    "first_layer_line": 0.51,
+    "size": [
+     22,
+     25,
+     97
+    ],
+    "g": 42.0,
+    "support_g": 0,
+    "g_at_half": 4.8
+   }
+  }
+ },
+ "4_launcher_after_motor_photos_PLA.3mf": {
+  "min": 325,
+  "g": 206.5,
+  "plastic": "Generic PLA",
+  "brim": false,
+  "warnings": [],
+  "height_after": {
+   "20": 0.4,
+   "60": 2.0,
+   "120": 5.0,
+   "240": 12.0
+  },
+  "parts": {
+   "ring_04": {
+    "whole_min": 18,
+    "high": 0.4,
+    "foot": [
+     36.0,
+     36.0
+    ],
+    "foot_mm2": 610,
+    "feet": 1,
+    "smallest_foot_mm2": 609.6,
+    "top_moves_mm": 0,
+    "first_layer_line": 0.5,
+    "size": [
+     36,
+     36,
+     0
+    ],
+    "g": 0.3,
+    "support_g": 0,
+    "g_at_half": 0.3
+   },
+   "ring_08": {
+    "whole_min": 33,
+    "high": 0.8,
+    "foot": [
+     36.0,
+     36.0
+    ],
+    "foot_mm2": 610,
+    "feet": 1,
+    "smallest_foot_mm2": 609.6,
+    "top_moves_mm": 0,
+    "first_layer_line": 0.5,
+    "size": [
+     36,
+     36,
+     1
+    ],
+    "g": 0.6,
+    "support_g": 0,
+    "g_at_half": 0.6
+   },
+   "check_sheet": {
+    "whole_min": 54,
+    "high": 1.6,
+    "foot": [
+     83.5,
+     80.9
+    ],
+    "foot_mm2": 2177,
+    "feet": 1,
+    "smallest_foot_mm2": 2176.6,
+    "top_moves_mm": 0,
+    "first_layer_line": 0.5,
+    "size": [
+     83,
+     81,
+     2
+    ],
+    "g": 4.2,
+    "support_g": 0,
+    "g_at_half": 4.2
+   },
+   "drill_guide": {
+    "whole_min": 227,
+    "high": 11.0,
+    "foot": [
+     15.0,
+     15.0
+    ],
+    "foot_mm2": 160,
+    "feet": 1,
+    "smallest_foot_mm2": 160.2,
+    "top_moves_mm": 0,
+    "first_layer_line": 0.5,
+    "size": [
+     15,
+     15,
+     11
+    ],
+    "g": 1.2,
+    "support_g": 0,
+    "g_at_half": 1.1
+   },
+   "motor_puck": {
+    "whole_min": 233,
+    "high": 11.6,
+    "foot": [
+     45.8,
+     47.0
+    ],
+    "foot_mm2": 1505,
+    "feet": 1,
+    "smallest_foot_mm2": 1505.0,
+    "top_moves_mm": 0,
+    "first_layer_line": 0.5,
+    "size": [
+     47,
+     48,
+     12
+    ],
+    "g": 12.7,
+    "support_g": 0,
+    "g_at_half": 11.7
+   },
+   "motor_disc": {
+    "whole_min": 256,
+    "high": 14.8,
+    "foot": [
+     47.0,
+     47.0
+    ],
+    "foot_mm2": 1622,
+    "feet": 1,
+    "smallest_foot_mm2": 1622.3,
+    "top_moves_mm": 0,
+    "first_layer_line": 0.5,
+    "size": [
+     48,
+     48,
+     15
+    ],
+    "g": 19.6,
+    "support_g": 0,
+    "g_at_half": 14.1
+   },
+   "motor_cover": {
+    "whole_min": 320,
+    "high": 25.5,
+    "foot": [
+     85.5,
+     80.3
+    ],
+    "foot_mm2": 4146,
+    "feet": 1,
+    "smallest_foot_mm2": 4146.2,
+    "top_moves_mm": 0.0,
+    "first_layer_line": 0.5,
+    "size": [
+     85,
+     80,
+     26
+    ],
+    "g": 95.3,
+    "support_g": 0,
+    "g_at_half": 35.8
+   },
+   "test_arm": {
+    "whole_min": 324,
+    "high": 28.0,
+    "foot": [
+     138.1,
+     138.1
+    ],
+    "foot_mm2": 4263,
+    "feet": 1,
+    "smallest_foot_mm2": 4262.9,
+    "top_moves_mm": 0.0,
+    "first_layer_line": 0.5,
+    "size": [
+     138,
+     138,
+     28
+    ],
+    "g": 72.6,
+    "support_g": 0,
+    "g_at_half": 36.8
+   }
+  }
+ },
+ "5_launcher_strong_parts_PPACF_with_brim.3mf": {
+  "min": 1308,
+  "g": 458.96,
+  "plastic": "Generic PPA-CF",
+  "brim": true,
+  "warnings": [
+   "It seems object launch_carriage has floating cantilever. Please re-orient the object or enable support generation."
+  ],
+  "height_after": {
+   "20": 0.2,
+   "60": 0.6,
+   "120": 1.6,
+   "240": 4.0
+  },
+  "parts": {
+   "spring_pin_1": {
+    "whole_min": 376,
+    "high": 7.3,
+    "foot": [
+     38.9,
+     14.3
+    ],
+    "foot_mm2": 204,
+    "feet": 1,
+    "smallest_foot_mm2": 203.6,
+    "top_moves_mm": 0,
+    "first_layer_line": 0.5,
+    "size": [
+     40,
+     14,
+     7
+    ],
+    "g": 2.3,
+    "support_g": 0,
+    "g_at_half": 2.3
+   },
+   "spring_pin_2": {
+    "whole_min": 381,
+    "high": 7.3,
+    "foot": [
+     38.7,
+     14.2
+    ],
+    "foot_mm2": 204,
+    "feet": 1,
+    "smallest_foot_mm2": 203.6,
+    "top_moves_mm": 0,
+    "first_layer_line": 0.5,
+    "size": [
+     40,
+     14,
+     7
+    ],
+    "g": 2.3,
+    "support_g": 0,
+    "g_at_half": 2.3
+   },
+   "spring_pin_3": {
+    "whole_min": 381,
+    "high": 7.3,
+    "foot": [
+     39.2,
+     15.5
+    ],
+    "foot_mm2": 204,
+    "feet": 1,
+    "smallest_foot_mm2": 203.6,
+    "top_moves_mm": 0,
+    "first_layer_line": 0.5,
+    "size": [
+     41,
+     18,
+     7
+    ],
+    "g": 2.3,
+    "support_g": 0,
+    "g_at_half": 2.3
+   },
+   "spring_pin_4": {
+    "whole_min": 381,
+    "high": 7.3,
+    "foot": [
+     39.0,
+     14.4
+    ],
+    "foot_mm2": 204,
+    "feet": 1,
+    "smallest_foot_mm2": 203.6,
+    "top_moves_mm": 0,
+    "first_layer_line": 0.5,
+    "size": [
+     40,
+     15,
+     7
+    ],
+    "g": 2.3,
+    "support_g": 0,
+    "g_at_half": 2.3
+   },
+   "bearing_key_2": {
+    "whole_min": 586,
+    "high": 13.6,
+    "foot": [
+     9.0,
+     5.4
+    ],
+    "foot_mm2": 23,
+    "feet": 1,
+    "smallest_foot_mm2": 22.7,
+    "top_moves_mm": 0,
+    "first_layer_line": 0.5,
+    "size": [
+     10,
+     6,
+     14
+    ],
+    "g": 0.5,
+    "support_g": 0,
+    "g_at_half": 0.5
+   },
+   "bearing_key_1": {
+    "whole_min": 591,
+    "high": 13.6,
+    "foot": [
+     5.0,
+     9.3
+    ],
+    "foot_mm2": 23,
+    "feet": 1,
+    "smallest_foot_mm2": 22.7,
+    "top_moves_mm": 0,
+    "first_layer_line": 0.5,
+    "size": [
+     6,
+     10,
+     14
+    ],
+    "g": 0.5,
+    "support_g": 0,
+    "g_at_half": 0.5
+   },
+   "winch_collar": {
+    "whole_min": 783,
+    "high": 23.0,
+    "foot": [
+     44.2,
+     44.2
+    ],
+    "foot_mm2": 1106,
+    "feet": 1,
+    "smallest_foot_mm2": 1106.1,
+    "top_moves_mm": 0,
+    "first_layer_line": 0.5,
+    "size": [
+     46,
+     46,
+     23
+    ],
+    "g": 26.3,
+    "support_g": 0,
+    "g_at_half": 22.1
+   },
+   "motor_pinion": {
+    "whole_min": 862,
+    "high": 28.0,
+    "foot": [
+     43.9,
+     43.9
+    ],
+    "foot_mm2": 717,
+    "feet": 1,
+    "smallest_foot_mm2": 717.2,
+    "top_moves_mm": 0.0,
+    "first_layer_line": 0.5,
+    "size": [
+     45,
+     45,
+     28
+    ],
+    "g": 21.8,
+    "support_g": 0,
+    "g_at_half": 14.3
+   },
+   "winch_gear": {
+    "whole_min": 863,
+    "high": 28.0,
+    "foot": [
+     54.0,
+     54.0
+    ],
+    "foot_mm2": 1500,
+    "feet": 1,
+    "smallest_foot_mm2": 1500.4,
+    "top_moves_mm": 0.0,
+    "first_layer_line": 0.5,
+    "size": [
+     55,
+     55,
+     28
+    ],
+    "g": 30.2,
+    "support_g": 0,
+    "g_at_half": 24.2
+   },
+   "launch_carriage": {
+    "whole_min": 1006,
+    "high": 42.4,
+    "foot": [
+     185.4,
+     205.4
+    ],
+    "foot_mm2": 1763,
+    "feet": 1,
+    "smallest_foot_mm2": 1763.2,
+    "top_moves_mm": 0.0,
+    "first_layer_line": 0.5,
+    "size": [
+     186,
+     205,
+     42
+    ],
+    "g": 58.0,
+    "support_g": 0,
+    "g_at_half": 22.5
+   },
+   "motor_shaft": {
+    "whole_min": 1082,
+    "high": 55.2,
+    "foot": [
+     47.0,
+     47.0
+    ],
+    "foot_mm2": 1505,
+    "feet": 1,
+    "smallest_foot_mm2": 1505.0,
+    "top_moves_mm": 0.0,
+    "first_layer_line": 0.5,
+    "size": [
+     48,
+     48,
+     55
+    ],
+    "g": 27.7,
+    "support_g": 0,
+    "g_at_half": 14.1
+   },
+   "launch_gear_stub": {
+    "whole_min": 1191,
+    "high": 80.5,
+    "foot": [
+     60.0,
+     60.0
+    ],
+    "foot_mm2": 2759,
+    "feet": 1,
+    "smallest_foot_mm2": 2758.9,
+    "top_moves_mm": 0.01,
+    "first_layer_line": 0.5,
+    "size": [
+     60,
+     60,
+     80
+    ],
+    "g": 48.9,
+    "support_g": 0,
+    "g_at_half": 22.8
+   },
+   "drum_shaft": {
+    "whole_min": 1231,
+    "high": 96.9,
+    "foot": [
+     23.6,
+     22.6
+    ],
+    "foot_mm2": 410,
+    "feet": 1,
+    "smallest_foot_mm2": 409.9,
+    "top_moves_mm": 0.02,
+    "first_layer_line": 0.5,
+    "size": [
+     25,
+     23,
+     97
+    ],
+    "g": 38.9,
+    "support_g": 0,
+    "g_at_half": 7.5
+   },
+   "launch_sleeve": {
+    "whole_min": 1252,
+    "high": 106.5,
+    "foot": [
+     48.0,
+     48.0
+    ],
+    "foot_mm2": 1304,
+    "feet": 1,
+    "smallest_foot_mm2": 1304.0,
+    "top_moves_mm": 0.01,
+    "first_layer_line": 0.5,
+    "size": [
+     48,
+     48,
+     106
+    ],
+    "g": 55.0,
+    "support_g": 0,
+    "g_at_half": 18.0
+   },
+   "launch_carriage_yoke": {
+    "whole_min": 1304,
+    "high": 140.0,
+    "foot": [
+     108.1,
+     138.1
+    ],
+    "foot_mm2": 4106,
+    "feet": 1,
+    "smallest_foot_mm2": 4105.7,
+    "top_moves_mm": 0.07,
+    "first_layer_line": 0.5,
+    "size": [
+     108,
+     138,
+     140
+    ],
+    "g": 72.8,
+    "support_g": 0,
+    "g_at_half": 51.5
+   },
+   "winch_shaft": {
+    "whole_min": 1307,
+    "high": 144.5,
+    "foot": [
+     26.0,
+     26.0
+    ],
+    "foot_mm2": 531,
+    "feet": 1,
+    "smallest_foot_mm2": 530.7,
+    "top_moves_mm": 0.05,
+    "first_layer_line": 0.5,
+    "size": [
+     34,
+     34,
+     144
+    ],
+    "g": 64.2,
+    "support_g": 0,
+    "g_at_half": 11.2
+   }
+  }
+ },
+ "6_motor_strong_parts_PPACF.3mf": {
+  "min": 319,
+  "g": 117.96,
+  "plastic": "Generic PPA-CF",
+  "brim": false,
+  "warnings": [],
+  "height_after": {
+   "20": 0.2,
+   "60": 2.0,
+   "120": 5.0,
+   "240": 14.2
+  },
+  "parts": {
+   "motor_puck": {
+    "whole_min": 222,
+    "high": 11.6,
+    "foot": [
+     47.0,
+     45.8
+    ],
+    "foot_mm2": 1505,
+    "feet": 1,
+    "smallest_foot_mm2": 1505.0,
+    "top_moves_mm": 0,
+    "first_layer_line": 0.5,
+    "size": [
+     48,
+     47,
+     12
+    ],
+    "g": 11.8,
+    "support_g": 0,
+    "g_at_half": 10.8
+   },
+   "motor_disc": {
+    "whole_min": 245,
+    "high": 14.8,
+    "foot": [
+     47.0,
+     47.0
+    ],
+    "foot_mm2": 1622,
+    "feet": 1,
+    "smallest_foot_mm2": 1622.3,
+    "top_moves_mm": 0,
+    "first_layer_line": 0.5,
+    "size": [
+     48,
+     48,
+     15
+    ],
+    "g": 18.1,
+    "support_g": 0,
+    "g_at_half": 12.9
+   },
+   "motor_cover": {
+    "whole_min": 318,
+    "high": 25.5,
+    "foot": [
+     81.7,
+     81.6
+    ],
+    "foot_mm2": 4146,
+    "feet": 1,
+    "smallest_foot_mm2": 4146.2,
+    "top_moves_mm": 0.0,
+    "first_layer_line": 0.5,
+    "size": [
+     82,
+     82,
+     26
+    ],
+    "g": 88.1,
+    "support_g": 0,
+    "g_at_half": 32.2
+   }
+  }
+ },
+ "round10_strong_black_parts_PPA-CF.3mf": {
+  "min": 334,
+  "g": 81.17,
+  "plastic": "Generic PPA-CF",
+  "brim": false,
+  "warnings": [
+   "Unsupported overhangs were detected."
+  ],
+  "height_after": {
+   "20": 0.2,
+   "60": 1.0,
+   "120": 4.2,
+   "240": 18.4
+  },
+  "parts": {
+   "deck2": {
+    "whole_min": 65,
+    "high": 1.2,
+    "foot": [
+     98.6,
+     21.7
+    ],
+    "foot_mm2": 2028,
+    "feet": 1,
+    "smallest_foot_mm2": 2028.0,
+    "top_moves_mm": 0,
+    "first_layer_line": 0.5,
+    "size": [
+     99,
+     22,
+     1
+    ],
+    "g": 2.7,
+    "support_g": 0,
+    "g_at_half": 2.7
+   },
+   "deck": {
+    "whole_min": 66,
+    "high": 1.2,
+    "foot": [
+     100.7,
+     21.9
+    ],
+    "foot_mm2": 2104,
+    "feet": 2,
+    "smallest_foot_mm2": 28.0,
+    "top_moves_mm": 0,
+    "first_layer_line": 0.5,
+    "size": [
+     101,
+     22,
+     1
+    ],
+    "g": 2.8,
+    "support_g": 0,
+    "g_at_half": 2.8
+   },
+   "tail_plate": {
+    "whole_min": 119,
+    "high": 4.0,
+    "foot": [
+     37.3,
+     40.8
+    ],
+    "foot_mm2": 936,
+    "feet": 1,
+    "smallest_foot_mm2": 936.2,
+    "top_moves_mm": 0,
+    "first_layer_line": 0.5,
+    "size": [
+     38,
+     42,
+     4
+    ],
+    "g": 4.0,
+    "support_g": 0,
+    "g_at_half": 4.0
+   },
+   "leg_coupler_L": {
+    "whole_min": 138,
+    "high": 5.5,
+    "foot": [
+     2.8,
+     6.1
+    ],
+    "foot_mm2": 17,
+    "feet": 1,
+    "smallest_foot_mm2": 16.9,
+    "top_moves_mm": 0,
+    "first_layer_line": 0.5,
+    "size": [
+     6,
+     6,
+     6
+    ],
+    "g": 0.1,
+    "support_g": 0,
+    "g_at_half": 0.1
+   },
+   "leg_coupler_R": {
+    "whole_min": 138,
+    "high": 5.5,
+    "foot": [
+     2.8,
+     6.1
+    ],
+    "foot_mm2": 17,
+    "feet": 1,
+    "smallest_foot_mm2": 16.9,
+    "top_moves_mm": 0,
+    "first_layer_line": 0.5,
+    "size": [
+     6,
+     6,
+     6
+    ],
+    "g": 0.1,
+    "support_g": 0,
+    "g_at_half": 0.1
+   },
+   "leg_coupler_spare_1": {
+    "whole_min": 138,
+    "high": 5.5,
+    "foot": [
+     2.8,
+     6.1
+    ],
+    "foot_mm2": 17,
+    "feet": 1,
+    "smallest_foot_mm2": 16.9,
+    "top_moves_mm": 0,
+    "first_layer_line": 0.5,
+    "size": [
+     6,
+     6,
+     6
+    ],
+    "g": 0.1,
+    "support_g": 0,
+    "g_at_half": 0.1
+   },
+   "leg_coupler_spare_2": {
+    "whole_min": 138,
+    "high": 5.5,
+    "foot": [
+     2.8,
+     6.1
+    ],
+    "foot_mm2": 17,
+    "feet": 1,
+    "smallest_foot_mm2": 16.9,
+    "top_moves_mm": 0,
+    "first_layer_line": 0.5,
+    "size": [
+     6,
+     6,
+     6
+    ],
+    "g": 0.1,
+    "support_g": 0,
+    "g_at_half": 0.1
+   },
+   "coupler_L": {
+    "whole_min": 167,
+    "high": 8.4,
+    "foot": [
+     4.8,
+     22.1
+    ],
+    "foot_mm2": 86,
+    "feet": 1,
+    "smallest_foot_mm2": 86.2,
+    "top_moves_mm": 0,
+    "first_layer_line": 0.5,
+    "size": [
+     9,
+     22,
+     8
+    ],
+    "g": 1.4,
+    "support_g": 0,
+    "g_at_half": 1.4
+   },
+   "coupler_R": {
+    "whole_min": 167,
+    "high": 8.4,
+    "foot": [
+     4.8,
+     22.1
+    ],
+    "foot_mm2": 86,
+    "feet": 1,
+    "smallest_foot_mm2": 86.2,
+    "top_moves_mm": 0,
+    "first_layer_line": 0.5,
+    "size": [
+     9,
+     22,
+     8
+    ],
+    "g": 1.4,
+    "support_g": 0,
+    "g_at_half": 1.4
+   },
+   "righting_leg": {
+    "whole_min": 196,
+    "high": 12.1,
+    "foot": [
+     116.3,
+     4.1
+    ],
+    "foot_mm2": 474,
+    "feet": 1,
+    "smallest_foot_mm2": 474.0,
+    "top_moves_mm": 0,
+    "first_layer_line": 0.5,
+    "size": [
+     131,
+     36,
+     12
+    ],
+    "g": 4.5,
+    "support_g": 0.2,
+    "g_at_half": 4.3
+   },
+   "cap_L": {
+    "whole_min": 232,
+    "high": 17.2,
+    "foot": [
+     25.4,
+     13.4
+    ],
+    "foot_mm2": 219,
+    "feet": 1,
+    "smallest_foot_mm2": 218.9,
+    "top_moves_mm": 0,
+    "first_layer_line": 0.5,
+    "size": [
+     27,
+     15,
+     17
+    ],
+    "g": 1.2,
+    "support_g": 0.0,
+    "g_at_half": 1.0
+   },
+   "cap_R": {
+    "whole_min": 232,
+    "high": 17.2,
+    "foot": [
+     25.4,
+     13.4
+    ],
+    "foot_mm2": 219,
+    "feet": 1,
+    "smallest_foot_mm2": 218.9,
+    "top_moves_mm": 0,
+    "first_layer_line": 0.5,
+    "size": [
+     27,
+     15,
+     17
+    ],
+    "g": 1.2,
+    "support_g": 0.0,
+    "g_at_half": 1.0
+   },
+   "drill_leg_L": {
+    "whole_min": 242,
+    "high": 18.9,
+    "foot": [
+     15.8,
+     25.3
+    ],
+    "foot_mm2": 162,
+    "feet": 1,
+    "smallest_foot_mm2": 161.6,
+    "top_moves_mm": 0,
+    "first_layer_line": 0.5,
+    "size": [
+     34,
+     27,
+     19
+    ],
+    "g": 4.0,
+    "support_g": 0.3,
+    "g_at_half": 2.2
+   },
+   "drill_leg_R": {
+    "whole_min": 242,
+    "high": 18.9,
+    "foot": [
+     15.8,
+     25.3
+    ],
+    "foot_mm2": 162,
+    "feet": 1,
+    "smallest_foot_mm2": 161.6,
+    "top_moves_mm": 0,
+    "first_layer_line": 0.5,
+    "size": [
+     34,
+     27,
+     19
+    ],
+    "g": 4.0,
+    "support_g": 0.3,
+    "g_at_half": 2.2
+   },
+   "leg_carrier": {
+    "whole_min": 288,
+    "high": 26.5,
+    "foot": [
+     19.2,
+     15.0
+    ],
+    "foot_mm2": 218,
+    "feet": 1,
+    "smallest_foot_mm2": 217.7,
+    "top_moves_mm": 0.0,
+    "first_layer_line": 0.51,
+    "size": [
+     19,
+     15,
+     27
+    ],
+    "g": 2.5,
+    "support_g": 0.0,
+    "g_at_half": 1.1
+   },
+   "frame": {
+    "whole_min": 333,
+    "high": 41.6,
+    "foot": [
+     115.5,
+     5.6
+    ],
+    "foot_mm2": 549,
+    "feet": 3,
+    "smallest_foot_mm2": 2.3,
+    "top_moves_mm": 0.0,
+    "first_layer_line": 0.5,
+    "size": [
+     141,
+     53,
+     42
+    ],
+    "g": 44.9,
+    "support_g": 4.7,
+    "g_at_half": 7.6
+   }
+  }
+ },
+ "1_launcher_by_hand_PLA_1a_winch_turning_parts.3mf": {
+  "min": 262,
+  "g": 147.58,
+  "plastic": "Generic PLA",
+  "brim": true,
+  "warnings": [],
+  "height_after": {
+   "20": 1.0,
+   "60": 6.2,
+   "120": 16.8,
+   "240": 115.4
+  },
+  "parts": {
+   "winch_bushing": {
+    "whole_min": 77,
+    "high": 9.0,
+    "foot": [
+     48.0,
+     48.0
+    ],
+    "foot_mm2": 1249,
+    "feet": 1,
+    "smallest_foot_mm2": 1248.9,
+    "top_moves_mm": 0,
+    "first_layer_line": 0.5,
+    "size": [
+     48,
+     48,
+     9
+    ],
+    "g": 7.5,
+    "support_g": 0,
+    "g_at_half": 7.5
+   },
+   "bearing_key_1": {
+    "whole_min": 102,
+    "high": 13.6,
+    "foot": [
+     9.2,
+     5.0
+    ],
+    "foot_mm2": 23,
+    "feet": 1,
+    "smallest_foot_mm2": 22.7,
+    "top_moves_mm": 0,
+    "first_layer_line": 0.5,
+    "size": [
+     10,
+     6,
+     14
+    ],
+    "g": 0.5,
+    "support_g": 0,
+    "g_at_half": 0.5
+   },
+   "bearing_key_2": {
+    "whole_min": 102,
+    "high": 13.6,
+    "foot": [
+     5.9,
+     8.7
+    ],
+    "foot_mm2": 23,
+    "feet": 1,
+    "smallest_foot_mm2": 22.7,
+    "top_moves_mm": 0,
+    "first_layer_line": 0.5,
+    "size": [
+     7,
+     10,
+     14
+    ],
+    "g": 0.5,
+    "support_g": 0,
+    "g_at_half": 0.5
+   },
+   "winch_collar": {
+    "whole_min": 154,
+    "high": 23.0,
+    "foot": [
+     44.2,
+     44.2
+    ],
+    "foot_mm2": 1106,
+    "feet": 1,
+    "smallest_foot_mm2": 1106.1,
+    "top_moves_mm": 0,
+    "first_layer_line": 0.5,
+    "size": [
+     46,
+     46,
+     23
+    ],
+    "g": 28.4,
+    "support_g": 0,
+    "g_at_half": 27.1
+   },
+   "winch_drum": {
+    "whole_min": 173,
+    "high": 30.5,
+    "foot": [
+     62.9,
+     62.9
+    ],
+    "foot_mm2": 2559,
+    "feet": 1,
+    "smallest_foot_mm2": 2559.4,
+    "top_moves_mm": 0.0,
+    "first_layer_line": 0.5,
+    "size": [
+     63,
+     63,
+     30
+    ],
+    "g": 39.7,
+    "support_g": 0,
+    "g_at_half": 24.2
+   },
+   "winch_shaft": {
+    "whole_min": 262,
+    "high": 144.5,
+    "foot": [
+     26.0,
+     26.0
+    ],
+    "foot_mm2": 531,
+    "feet": 1,
+    "smallest_foot_mm2": 530.7,
+    "top_moves_mm": 0.08,
+    "first_layer_line": 0.5,
+    "size": [
+     34,
+     34,
+     144
+    ],
+    "g": 69.6,
+    "support_g": 0,
+    "g_at_half": 14.6
+   }
+  }
+ },
+ "1_launcher_by_hand_PLA_1b_winch_frame_and_crank.3mf": {
+  "min": 397,
+  "g": 217.96,
+  "plastic": "Generic PLA",
+  "brim": true,
+  "warnings": [],
+  "height_after": {
+   "20": 0.4,
+   "60": 3.0,
+   "120": 7.2,
+   "240": 26.2
+  },
+  "parts": {
+   "launch_drive_gear": {
+    "whole_min": 213,
+    "high": 17.5,
+    "foot": [
+     69.0,
+     68.6
+    ],
+    "foot_mm2": 1891,
+    "feet": 1,
+    "smallest_foot_mm2": 1891.2,
+    "top_moves_mm": 0,
+    "first_layer_line": 0.5,
+    "size": [
+     70,
+     70,
+     18
+    ],
+    "g": 26.3,
+    "support_g": 0,
+    "g_at_half": 23.8
+   },
+   "hand_crank": {
+    "whole_min": 391,
+    "high": 75.0,
+    "foot": [
+     40.0,
+     143.0
+    ],
+    "foot_mm2": 2848,
+    "feet": 1,
+    "smallest_foot_mm2": 2848.3,
+    "top_moves_mm": 0.01,
+    "first_layer_line": 0.5,
+    "size": [
+     40,
+     143,
+     75
+    ],
+    "g": 67.1,
+    "support_g": 0,
+    "g_at_half": 43.2
+   },
+   "winch_frame": {
+    "whole_min": 396,
+    "high": 82.0,
+    "foot": [
+     131.4,
+     80.1
+    ],
+    "foot_mm2": 2626,
+    "feet": 1,
+    "smallest_foot_mm2": 2625.8,
+    "top_moves_mm": 0.0,
+    "first_layer_line": 0.5,
+    "size": [
+     131,
+     118,
+     82
+    ],
+    "g": 122.7,
+    "support_g": 0,
+    "g_at_half": 41.1
+   }
+  }
+ },
+ "1_launcher_by_hand_PLA_5a_front_rail.3mf": {
+  "min": 526,
+  "g": 327.04,
+  "plastic": "Generic PLA",
+  "brim": true,
+  "warnings": [],
+  "height_after": {
+   "20": 1.4,
+   "60": 6.4,
+   "120": 13.8,
+   "240": 78.8
+  },
+  "parts": {
+   "launch_rail_front": {
+    "whole_min": 526,
+    "high": 224.4,
+    "foot": [
+     122.7,
+     122.7
+    ],
+    "foot_mm2": 4979,
+    "feet": 1,
+    "smallest_foot_mm2": 4978.9,
+    "top_moves_mm": 0.04,
+    "first_layer_line": 0.5,
+    "size": [
+     129,
+     129,
+     224
+    ],
+    "g": 326.1,
+    "support_g": 0,
+    "g_at_half": 165.5
+   }
+  }
+ },
+ "1_launcher_by_hand_PLA_5b_wide_fork.3mf": {
+  "min": 220,
+  "g": 79.73,
+  "plastic": "Generic PLA",
+  "brim": true,
+  "warnings": [],
+  "height_after": {
+   "20": 1.6,
+   "60": 6.8,
+   "120": 15.0,
+   "240": 140.0
+  },
+  "parts": {
+   "launch_carriage_yoke": {
+    "whole_min": 219,
+    "high": 140.0,
+    "foot": [
+     126.0,
+     126.0
+    ],
+    "foot_mm2": 4106,
+    "feet": 1,
+    "smallest_foot_mm2": 4105.7,
+    "top_moves_mm": 0.11,
+    "first_layer_line": 0.5,
+    "size": [
+     126,
+     126,
+     140
+    ],
+    "g": 78.8,
+    "support_g": 0,
+    "g_at_half": 50.1
+   }
+  }
+ },
+ "1_launcher_by_hand_PLA_5c_small_deck_tile.3mf": {
+  "min": 199,
+  "g": 142.48,
+  "plastic": "Generic PLA",
+  "brim": true,
+  "warnings": [],
+  "height_after": {
+   "20": 0.6,
+   "60": 2.6,
+   "120": 5.8,
+   "240": 36.0
+  },
+  "parts": {
+   "frame_deck_2": {
+    "whole_min": 198,
+    "high": 36.0,
+    "foot": [
+     201.4,
+     201.4
+    ],
+    "foot_mm2": 12368,
+    "feet": 1,
+    "smallest_foot_mm2": 12368.4,
+    "top_moves_mm": 0.0,
+    "first_layer_line": 0.5,
+    "size": [
+     202,
+     202,
+     36
+    ],
+    "g": 141.3,
+    "support_g": 0,
+    "g_at_half": 68.7
+   }
+  }
+ },
+ "1_launcher_by_hand_PLA_6a_sled_and_axles.3mf": {
+  "min": 378,
+  "g": 202.94,
+  "plastic": "Generic PLA",
+  "brim": true,
+  "warnings": [
+   "It seems object launch_carriage has floating cantilever. Please re-orient the object or enable support generation."
+  ],
+  "height_after": {
+   "20": 0.8,
+   "60": 4.4,
+   "120": 12.4,
+   "240": 29.2
+  },
+  "parts": {
+   "launch_carriage": {
+    "whole_min": 310,
+    "high": 42.4,
+    "foot": [
+     196.7,
+     194.8
+    ],
+    "foot_mm2": 1763,
+    "feet": 1,
+    "smallest_foot_mm2": 1763.2,
+    "top_moves_mm": 0.01,
+    "first_layer_line": 0.5,
+    "size": [
+     197,
+     195,
+     42
+    ],
+    "g": 62.7,
+    "support_g": 0,
+    "g_at_half": 35.7
+   },
+   "crank_extension": {
+    "whole_min": 319,
+    "high": 46.6,
+    "foot": [
+     29.0,
+     29.0
+    ],
+    "foot_mm2": 298,
+    "feet": 1,
+    "smallest_foot_mm2": 297.9,
+    "top_moves_mm": 0.0,
+    "first_layer_line": 0.5,
+    "size": [
+     29,
+     29,
+     47
+    ],
+    "g": 25.9,
+    "support_g": 0,
+    "g_at_half": 11.7
+   },
+   "launch_gear_stub": {
+    "whole_min": 358,
+    "high": 80.5,
+    "foot": [
+     60.0,
+     60.0
+    ],
+    "foot_mm2": 2759,
+    "feet": 1,
+    "smallest_foot_mm2": 2758.9,
+    "top_moves_mm": 0.01,
+    "first_layer_line": 0.5,
+    "size": [
+     60,
+     60,
+     80
+    ],
+    "g": 52.9,
+    "support_g": 0,
+    "g_at_half": 28.2
+   },
+   "launch_sleeve": {
+    "whole_min": 377,
+    "high": 106.5,
+    "foot": [
+     48.0,
+     48.0
+    ],
+    "foot_mm2": 1304,
+    "feet": 1,
+    "smallest_foot_mm2": 1304.0,
+    "top_moves_mm": 0.02,
+    "first_layer_line": 0.5,
+    "size": [
+     48,
+     48,
+     106
+    ],
+    "g": 59.5,
+    "support_g": 0,
+    "g_at_half": 23.3
+   }
+  }
+ },
+ "1_launcher_by_hand_PLA_6b_big_gear.3mf": {
+  "min": 264,
+  "g": 152.53,
+  "plastic": "Generic PLA",
+  "brim": true,
+  "warnings": [],
+  "height_after": {
+   "20": 0.8,
+   "60": 3.8,
+   "120": 9.0,
+   "240": 22.8
+  },
+  "parts": {
+   "launch_big_gear": {
+    "whole_min": 263,
+    "high": 28.5,
+    "foot": [
+     104.0,
+     104.0
+    ],
+    "foot_mm2": 7103,
+    "feet": 1,
+    "smallest_foot_mm2": 7103.2,
+    "top_moves_mm": 0.0,
+    "first_layer_line": 0.5,
+    "size": [
+     105,
+     105,
+     28
+    ],
+    "g": 151.7,
+    "support_g": 0,
+    "g_at_half": 76.9
+   }
+  }
+ },
+ "1_launcher_by_hand_PLA_7a_rear_rail_and_red_bar.3mf": {
+  "min": 430,
+  "g": 254.89,
+  "plastic": "Generic PLA",
+  "brim": true,
+  "warnings": [],
+  "height_after": {
+   "20": 0.8,
+   "60": 4.8,
+   "120": 12.2,
+   "240": 82.6
+  },
+  "parts": {
+   "safety_bar": {
+    "whole_min": 107,
+    "high": 9.4,
+    "foot": [
+     148.6,
+     137.6
+    ],
+    "foot_mm2": 3322,
+    "feet": 1,
+    "smallest_foot_mm2": 3322.2,
+    "top_moves_mm": 0,
+    "first_layer_line": 0.5,
+    "size": [
+     149,
+     138,
+     9
+    ],
+    "g": 38.0,
+    "support_g": 0,
+    "g_at_half": 38.0
+   },
+   "launch_rail_rear": {
+    "whole_min": 430,
+    "high": 212.8,
+    "foot": [
+     87.0,
+     87.0
+    ],
+    "foot_mm2": 2218,
+    "feet": 1,
+    "smallest_foot_mm2": 2218.5,
+    "top_moves_mm": 0.04,
+    "first_layer_line": 0.5,
+    "size": [
+     87,
+     87,
+     213
+    ],
+    "g": 215.4,
+    "support_g": 0,
+    "g_at_half": 92.3
+   }
+  }
+ },
+ "1_launcher_by_hand_PLA_7b_dummy_dart.3mf": {
+  "min": 339,
+  "g": 249.87,
+  "plastic": "Generic PLA",
+  "brim": true,
+  "warnings": [],
+  "height_after": {
+   "20": 6.2,
+   "60": 26.2,
+   "120": 57.2,
+   "240": 102.6
+  },
+  "parts": {
+   "dummy_dart": {
+    "whole_min": 339,
+    "high": 160.0,
+    "foot": [
+     42.0,
+     42.0
+    ],
+    "foot_mm2": 1376,
+    "feet": 1,
+    "smallest_foot_mm2": 1376.2,
+    "top_moves_mm": 0.01,
+    "first_layer_line": 0.5,
+    "size": [
+     54,
+     54,
+     160
+    ],
+    "g": 249.6,
+    "support_g": 0,
+    "g_at_half": 121.3
+   }
+  }
+ },
+ "3_launcher_motor_side_PLA_4a_gears_and_main_shaft.3mf": {
+  "min": 296,
+  "g": 163.08,
+  "plastic": "Generic PLA",
+  "brim": true,
+  "warnings": [],
+  "height_after": {
+   "20": 0.4,
+   "60": 2.6,
+   "120": 6.2,
+   "240": 26.8
+  },
+  "parts": {
+   "frame_ebay_esp_clamp": {
+    "whole_min": 86,
+    "high": 4.0,
+    "foot": [
+     8.0,
+     42.0
+    ],
+    "foot_mm2": 327,
+    "feet": 1,
+    "smallest_foot_mm2": 327.0,
+    "top_moves_mm": 0,
+    "first_layer_line": 0.5,
+    "size": [
+     8,
+     42,
+     4
+    ],
+    "g": 1.6,
+    "support_g": 0,
+    "g_at_half": 1.6
+   },
+   "winch_idler_3": {
+    "whole_min": 213,
+    "high": 12.0,
+    "foot": [
+     69.0,
+     68.6
+    ],
+    "foot_mm2": 2683,
+    "feet": 1,
+    "smallest_foot_mm2": 2682.7,
+    "top_moves_mm": 0,
+    "first_layer_line": 0.5,
+    "size": [
+     70,
+     70,
+     12
+    ],
+    "g": 42.4,
+    "support_g": 0,
+    "g_at_half": 28.1
+   },
+   "winch_idler_1": {
+    "whole_min": 214,
+    "high": 12.0,
+    "foot": [
+     69.0,
+     68.7
+    ],
+    "foot_mm2": 2683,
+    "feet": 1,
+    "smallest_foot_mm2": 2682.7,
+    "top_moves_mm": 0,
+    "first_layer_line": 0.5,
+    "size": [
+     70,
+     70,
+     12
+    ],
+    "g": 42.5,
+    "support_g": 0,
+    "g_at_half": 27.6
+   },
+   "winch_gear": {
+    "whole_min": 243,
+    "high": 28.0,
+    "foot": [
+     54.0,
+     54.0
+    ],
+    "foot_mm2": 1500,
+    "feet": 1,
+    "smallest_foot_mm2": 1500.4,
+    "top_moves_mm": 0.0,
+    "first_layer_line": 0.5,
+    "size": [
+     55,
+     55,
+     28
+    ],
+    "g": 32.7,
+    "support_g": 0,
+    "g_at_half": 15.6
+   },
+   "drum_shaft": {
+    "whole_min": 296,
+    "high": 96.9,
+    "foot": [
+     22.0,
+     23.6
+    ],
+    "foot_mm2": 410,
+    "feet": 1,
+    "smallest_foot_mm2": 409.9,
+    "top_moves_mm": 0.03,
+    "first_layer_line": 0.51,
+    "size": [
+     22,
+     25,
+     97
+    ],
+    "g": 42.0,
+    "support_g": 0,
+    "g_at_half": 3.9
+   }
+  }
+ },
+ "3_launcher_motor_side_PLA_4b_electronics_box.3mf": {
+  "min": 277,
+  "g": 169.57,
+  "plastic": "Generic PLA",
+  "brim": true,
+  "warnings": [],
+  "height_after": {
+   "20": 0.4,
+   "60": 2.2,
+   "120": 10.0,
+   "240": 44.8
+  },
+  "parts": {
+   "frame_ebay": {
+    "whole_min": 277,
+    "high": 58.0,
+    "foot": [
+     135.0,
+     128.1
+    ],
+    "foot_mm2": 15532,
+    "feet": 1,
+    "smallest_foot_mm2": 15531.8,
+    "top_moves_mm": 0.0,
+    "first_layer_line": 0.5,
+    "size": [
+     135,
+     129,
+     58
+    ],
+    "g": 168.6,
+    "support_g": 0,
+    "g_at_half": 85.9
+   }
+  }
+ },
+ "5_launcher_strong_parts_PPACF_a_sled_and_small_parts.3mf": {
+  "min": 374,
+  "g": 119.31,
+  "plastic": "Generic PPA-CF",
+  "brim": true,
+  "warnings": [
+   "It seems object launch_carriage has floating cantilever. Please re-orient the object or enable support generation."
+  ],
+  "height_after": {
+   "20": 0.2,
+   "60": 2.2,
+   "120": 6.6,
+   "240": 23.0
+  },
+  "parts": {
+   "spring_pin_1": {
+    "whole_min": 126,
+    "high": 7.3,
+    "foot": [
+     38.9,
+     14.3
+    ],
+    "foot_mm2": 204,
+    "feet": 1,
+    "smallest_foot_mm2": 203.6,
+    "top_moves_mm": 0,
+    "first_layer_line": 0.5,
+    "size": [
+     40,
+     14,
+     7
+    ],
+    "g": 2.3,
+    "support_g": 0,
+    "g_at_half": 2.3
+   },
+   "spring_pin_2": {
+    "whole_min": 126,
+    "high": 7.3,
+    "foot": [
+     38.7,
+     14.2
+    ],
+    "foot_mm2": 204,
+    "feet": 1,
+    "smallest_foot_mm2": 203.6,
+    "top_moves_mm": 0,
+    "first_layer_line": 0.5,
+    "size": [
+     40,
+     14,
+     7
+    ],
+    "g": 2.3,
+    "support_g": 0,
+    "g_at_half": 2.3
+   },
+   "spring_pin_3": {
+    "whole_min": 127,
+    "high": 7.3,
+    "foot": [
+     39.2,
+     15.5
+    ],
+    "foot_mm2": 204,
+    "feet": 1,
+    "smallest_foot_mm2": 203.6,
+    "top_moves_mm": 0,
+    "first_layer_line": 0.5,
+    "size": [
+     41,
+     18,
+     7
+    ],
+    "g": 2.3,
+    "support_g": 0,
+    "g_at_half": 2.3
+   },
+   "spring_pin_4": {
+    "whole_min": 127,
+    "high": 7.3,
+    "foot": [
+     39.0,
+     14.4
+    ],
+    "foot_mm2": 204,
+    "feet": 1,
+    "smallest_foot_mm2": 203.6,
+    "top_moves_mm": 0,
+    "first_layer_line": 0.5,
+    "size": [
+     40,
+     15,
+     7
+    ],
+    "g": 2.3,
+    "support_g": 0,
+    "g_at_half": 2.3
+   },
+   "bearing_key_2": {
+    "whole_min": 169,
+    "high": 13.6,
+    "foot": [
+     9.0,
+     5.4
+    ],
+    "foot_mm2": 23,
+    "feet": 1,
+    "smallest_foot_mm2": 22.7,
+    "top_moves_mm": 0,
+    "first_layer_line": 0.5,
+    "size": [
+     10,
+     6,
+     14
+    ],
+    "g": 0.5,
+    "support_g": 0,
+    "g_at_half": 0.5
+   },
+   "bearing_key_1": {
+    "whole_min": 171,
+    "high": 13.6,
+    "foot": [
+     5.0,
+     9.3
+    ],
+    "foot_mm2": 23,
+    "feet": 1,
+    "smallest_foot_mm2": 22.7,
+    "top_moves_mm": 0,
+    "first_layer_line": 0.5,
+    "size": [
+     6,
+     10,
+     14
+    ],
+    "g": 0.5,
+    "support_g": 0,
+    "g_at_half": 0.5
+   },
+   "launch_carriage": {
+    "whole_min": 341,
+    "high": 42.4,
+    "foot": [
+     185.4,
+     205.4
+    ],
+    "foot_mm2": 1763,
+    "feet": 1,
+    "smallest_foot_mm2": 1763.2,
+    "top_moves_mm": 0.0,
+    "first_layer_line": 0.5,
+    "size": [
+     186,
+     205,
+     42
+    ],
+    "g": 58.0,
+    "support_g": 0,
+    "g_at_half": 21.7
+   },
+   "launch_gear_stub": {
+    "whole_min": 373,
+    "high": 80.5,
+    "foot": [
+     60.0,
+     60.0
+    ],
+    "foot_mm2": 2759,
+    "feet": 1,
+    "smallest_foot_mm2": 2758.9,
+    "top_moves_mm": 0.01,
+    "first_layer_line": 0.5,
+    "size": [
+     60,
+     60,
+     80
+    ],
+    "g": 48.9,
+    "support_g": 0,
+    "g_at_half": 22.6
+   }
+  }
+ },
+ "5_launcher_strong_parts_PPACF_b_tall_parts.3mf": {
+  "min": 627,
+  "g": 219.91,
+  "plastic": "Generic PPA-CF",
+  "brim": true,
+  "warnings": [],
+  "height_after": {
+   "20": 0.2,
+   "60": 1.8,
+   "120": 4.8,
+   "240": 11.4
+  },
+  "parts": {
+   "winch_collar": {
+    "whole_min": 353,
+    "high": 23.0,
+    "foot": [
+     44.2,
+     44.2
+    ],
+    "foot_mm2": 1106,
+    "feet": 1,
+    "smallest_foot_mm2": 1106.1,
+    "top_moves_mm": 0,
+    "first_layer_line": 0.5,
+    "size": [
+     46,
+     46,
+     23
+    ],
+    "g": 26.3,
+    "support_g": 0,
+    "g_at_half": 22.4
+   },
+   "launch_sleeve": {
+    "whole_min": 571,
+    "high": 106.5,
+    "foot": [
+     48.0,
+     48.0
+    ],
+    "foot_mm2": 1304,
+    "feet": 1,
+    "smallest_foot_mm2": 1304.0,
+    "top_moves_mm": 0.01,
+    "first_layer_line": 0.5,
+    "size": [
+     48,
+     48,
+     106
+    ],
+    "g": 55.0,
+    "support_g": 0,
+    "g_at_half": 18.2
+   },
+   "launch_carriage_yoke": {
+    "whole_min": 623,
+    "high": 140.0,
+    "foot": [
+     108.1,
+     138.1
+    ],
+    "foot_mm2": 4106,
+    "feet": 1,
+    "smallest_foot_mm2": 4105.7,
+    "top_moves_mm": 0.07,
+    "first_layer_line": 0.5,
+    "size": [
+     108,
+     138,
+     140
+    ],
+    "g": 72.8,
+    "support_g": 0,
+    "g_at_half": 51.5
+   },
+   "winch_shaft": {
+    "whole_min": 626,
+    "high": 144.5,
+    "foot": [
+     26.0,
+     26.0
+    ],
+    "foot_mm2": 531,
+    "feet": 1,
+    "smallest_foot_mm2": 530.7,
+    "top_moves_mm": 0.05,
+    "first_layer_line": 0.5,
+    "size": [
+     34,
+     34,
+     144
+    ],
+    "g": 64.2,
+    "support_g": 0,
+    "g_at_half": 11.6
+   }
+  }
+ },
+ "5_launcher_strong_parts_PPACF_c_motor_side.3mf": {
+  "min": 341,
+  "g": 119.74,
+  "plastic": "Generic PPA-CF",
+  "brim": true,
+  "warnings": [],
+  "height_after": {
+   "20": 0.2,
+   "60": 2.8,
+   "120": 7.4,
+   "240": 26.2
+  },
+  "parts": {
+   "motor_pinion": {
+    "whole_min": 251,
+    "high": 28.0,
+    "foot": [
+     43.9,
+     43.9
+    ],
+    "foot_mm2": 717,
+    "feet": 1,
+    "smallest_foot_mm2": 717.2,
+    "top_moves_mm": 0.0,
+    "first_layer_line": 0.5,
+    "size": [
+     45,
+     45,
+     28
+    ],
+    "g": 21.8,
+    "support_g": 0,
+    "g_at_half": 12.2
+   },
+   "winch_gear": {
+    "whole_min": 251,
+    "high": 28.0,
+    "foot": [
+     54.0,
+     54.0
+    ],
+    "foot_mm2": 1500,
+    "feet": 1,
+    "smallest_foot_mm2": 1500.4,
+    "top_moves_mm": 0.0,
+    "first_layer_line": 0.5,
+    "size": [
+     55,
+     55,
+     28
+    ],
+    "g": 30.2,
+    "support_g": 0,
+    "g_at_half": 22.5
+   },
+   "motor_shaft": {
+    "whole_min": 308,
+    "high": 55.2,
+    "foot": [
+     47.0,
+     47.0
+    ],
+    "foot_mm2": 1505,
+    "feet": 1,
+    "smallest_foot_mm2": 1505.0,
+    "top_moves_mm": 0.0,
+    "first_layer_line": 0.5,
+    "size": [
+     48,
+     48,
+     55
+    ],
+    "g": 27.7,
+    "support_g": 0,
+    "g_at_half": 12.9
+   },
+   "drum_shaft": {
+    "whole_min": 341,
+    "high": 96.9,
+    "foot": [
+     23.6,
+     22.6
+    ],
+    "foot_mm2": 410,
+    "feet": 1,
+    "smallest_foot_mm2": 409.9,
+    "top_moves_mm": 0.02,
+    "first_layer_line": 0.5,
+    "size": [
+     25,
+     23,
+     97
+    ],
+    "g": 38.9,
+    "support_g": 0,
+    "g_at_half": 5.9
+   }
+  }
+ }
+}

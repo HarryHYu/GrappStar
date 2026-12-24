@@ -1,0 +1,40 @@
+1. THE PULL BY HAND: in how many of 100 sands does the scale show it, after at most so many cm?  first team's sum / second team's sum
+  104 g, 1.8 kg: 40 cm 89 / 73, 60 cm 89 / 73, 120 cm 89 / 73, 200 cm 89 / 73 | when it comes: middle 19 / 34 cm, 9 of 10 by 21 / 37
+  104 g, 2.5 kg: 40 cm 84 / 36, 60 cm 89 / 55, 120 cm 89 / 55, 200 cm 89 / 55 | when it comes: middle 27 / 37 cm, 9 of 10 by 34 / 42
+  104 g, 3.0 kg: 40 cm 57 / 18, 60 cm 84 / 45, 120 cm 89 / 45, 200 cm 89 / 45 | when it comes: middle 36 / 41 cm, 9 of 10 by 53 / 46
+  140 g, 1.8 kg: 40 cm 94 / 91, 60 cm 94 / 100, 120 cm 94 / 100, 200 cm 94 / 100 | when it comes: middle 14 / 34 cm, 9 of 10 by 16 / 40
+  140 g, 2.5 kg: 40 cm 94 / 55, 60 cm 94 / 100, 120 cm 94 / 100, 200 cm 94 / 100 | when it comes: middle 20 / 38 cm, 9 of 10 by 22 / 45
+  140 g, 3.0 kg: 40 cm 94 / 45, 60 cm 94 / 91, 120 cm 94 / 91, 200 cm 94 / 91 | when it comes: middle 24 / 41 cm, 9 of 10 by 27 / 49
+
+2. AFTER THAT PULL (first team's sum, sands in which 2.5 kg came): 10 / 50 / 90 of 100
+  104 g: nose 56 / 65 / 72 mm deep, arm slopes -32 / -28 / -26 deg, blade -32 / -28 / -26 deg.  Slack, then pulled again: 2.5 kg back after 0.7 / 0.7 / 0.7 cm
+     line  0.0 deg up from the sand: holds at most 52 / 60 / 88 N, 100 of 100 hold what a 3 kg rover needs (17 N)
+     line  4.0 deg up from the sand: holds at most 35 / 43 / 64 N, 100 of 100 hold what a 3 kg rover needs (17 N)
+     line  8.5 deg up from the sand: holds at most 25 / 27 / 35 N, 100 of 100 hold what a 3 kg rover needs (17 N)
+     line 12.0 deg up from the sand: holds at most 21 / 23 / 24 N, 100 of 100 hold what a 3 kg rover needs (17 N)
+     line 17.0 deg up from the sand: holds at most 16 / 18 / 21 N,  75 of 100 hold what a 3 kg rover needs (17 N)
+     line 22.0 deg up from the sand: holds at most 12 / 14 / 17 N,   6 of 100 hold what a 3 kg rover needs (17 N)
+     line 30.0 deg up from the sand: holds at most 7 / 9 / 12 N,   0 of 100 hold what a 3 kg rover needs (17 N)
+     line 90.0 deg up from the sand: holds at most 3 / 4 / 5 N,   0 of 100 hold what a 3 kg rover needs (17 N)
+  140 g: nose 57 / 67 / 73 mm deep, arm slopes -34 / -30 / -28 deg, blade -34 / -30 / -28 deg.  Slack, then pulled again: 2.5 kg back after 0.7 / 0.7 / 0.7 cm
+     line  0.0 deg up from the sand: holds at most 64 / 76 / 106 N, 100 of 100 hold what a 3 kg rover needs (17 N)
+     line  4.0 deg up from the sand: holds at most 47 / 57 / 81 N, 100 of 100 hold what a 3 kg rover needs (17 N)
+     line  8.5 deg up from the sand: holds at most 30 / 34 / 48 N, 100 of 100 hold what a 3 kg rover needs (17 N)
+     line 12.0 deg up from the sand: holds at most 24 / 25 / 30 N, 100 of 100 hold what a 3 kg rover needs (17 N)
+     line 17.0 deg up from the sand: holds at most 17 / 18 / 20 N,  95 of 100 hold what a 3 kg rover needs (17 N)
+     line 22.0 deg up from the sand: holds at most 13 / 13 / 16 N,   0 of 100 hold what a 3 kg rover needs (17 N)
+     line 30.0 deg up from the sand: holds at most 7 / 9 / 10 N,   0 of 100 hold what a 3 kg rover needs (17 N)
+     line 90.0 deg up from the sand: holds at most 3 / 4 / 5 N,   0 of 100 hold what a 3 kg rover needs (17 N)
+
+3. WHAT THE ROVER NEEDS, by hand: (share x cos + sin) x (rover + 0.45 kg).  Wheel share 0.5, and x 1.5 as the number on the scale
+  2 kg: 0 deg uphill 12 N, test 1.8 kg, 5 deg uphill 14 N, test 2.2 kg, 10 deg uphill 16 N, test 2.4 kg, 15 deg uphill 18 N, test 2.7 kg | wheel share 0.3, level: 7 N; locked wheels 0.9: 22 N; the small winch gives 21 N
+  3 kg: 0 deg uphill 17 N, test 2.6 kg, 5 deg uphill 20 N, test 3.0 kg, 10 deg uphill 23 N, test 3.4 kg, 15 deg uphill 25 N, test 3.8 kg | wheel share 0.3, level: 10 N; locked wheels 0.9: 30 N; the small winch gives 21 N
+
+4. HOW NEAR MAY THE REAR COME?  distance at which the line gets 8.5 / 12 deg steep
+  line leaves the rover 5 cm above the sand: 33 / 24 cm
+  line leaves the rover 8 cm above the sand: 54 / 38 cm
+  line leaves the rover 12 cm above the sand: 80 / 56 cm
+  hand pulling on 2 m of cord, 20 cm above the sand: 6 deg, 40 cm: 11 deg, 100 cm: 27 deg
+
+5. PLACES: rest 0.8 m + rover 0.35 m + 0.35 m of air = the dug-in scoop lies 1.5 m before the soft place; it moves up to 0.75 m while it digs in (9 of 10 by 0.45): lay it 2.2 m before.  Longest crossing = line - 1.5 m
+   15 deg to the side: 27 cm for each metre from the scoop

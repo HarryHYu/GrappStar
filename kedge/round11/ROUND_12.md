@@ -19,6 +19,7 @@
 | Change | Why | Measure first | Cost |
 |---|---|---|---|
 | Arms stop at 60 degrees, not 50 | 22 % more hold when fully in, 7 g more push at the start (sums of the garden team) | the drill test: does a drill go in at all? Then two pulls each at 50 and 60 degrees with the hand pieces | **the largest change here:** stops, arms, body, launcher, landing and strength all again; it tips back at 1.6 N of rope, not 2.0 |
+| Leg printed on its side, its foot twice as long along the dart (4.35 to 8.7 mm) | if the black layers hold only 12 MPa (GUESSED for a badly dried roll), the leg's ring (5 g) breaks before the small six-sided piece (0.1 g). It needs about 17 MPa. Sums: [LEG_ROUND_12](LEG_ROUND_12.md) | the peel test on the black plastic card. Good layers: leave it. Until then: dry the roll, print a spare leg | leg, body's hollow and cover again, launcher check, a sum for a push from the side. Leg 56 instead of 38 minutes |
 | Rounder end on the arm's neck, inside the drill | the drill's sleeve breaks there first, 17 mm from its open end. Rounding may spread the load (GUESSED, no sum yet) | the bucket test: where do white lines come? | small, arms only. First a sum |
 | Motor holder printed lying down | tall walls 2 to 3 times stronger, no support, 7 minutes less | one trial print, push the motor in: the round pocket may sag 0.1 to 0.3 mm (GUESSED) | four flat faces in the pocket, one trial print |
 | Collar as part of the black body | one loose part less | is the collar ever lost or put in wrongly? | hard edge instead of a soft one beside a cell. Rather not |
@@ -45,5 +46,5 @@
 1. Drill test in the garden. It can end this list: if the drills do not go in, the anchor changes and not round 12.
 2. Kitchen scale, 10 minutes.
 3. Plastic dart: five sizes, cells, spring, upper tray.
-4. Bucket test of a black drill, then the first real pull with the stick (`kedge/DART_PULLTEST.md`).
+4. Peel test of the black layers, bucket test of a black drill, then the first real pull with the stick (`kedge/DART_PULLTEST.md`).
 5. Then open the files once, for everything above that a measurement asked for.

@@ -103,6 +103,14 @@ A fresh reader played a tired student and wrote 100 words from the page alone, o
 
 **The finding: a ban works when it stands beside its number, and a verdict needs its limit in the same sentence.** A list of bans at the end was passed over. Two readers, language programs, no tired student. After the second one the page was repaired once more and not tried again.
 
+## The evening of the sand morning as a whole, and odd numbers
+
+**One half page:** [SAND_EVENING.pdf](../../next_version/which_ground/SAND_EVENING.pdf), sheet, films, logbook, answer, last look. One fresh reader, a language program that played a tired student, went through it with a good, a bad and a damp morning (all INVENTED). They guessed **45 minutes instead of 25.** Where they stuck: the phone was on the cable when the page wanted photos; the result could come before the logbook was written; "guessed, measured" did not say which number; choosing three films out of 18 took 12 minutes. Repaired: photos first, "wait until I write ready", one named number, the three films on another day. That is about 25 by the same guesses. The new version was not played again, and a damp morning gives three lines but no page.
+
+**Odd numbers are named and stay in.** Six invented tables: a pull almost three times the others, one far too small, wheels that came free, a scale that jumped. The command says "LOOK TWICE", what to look for in the film, and whether the answer changes without that round. A round that ended with "broke" or "stone" is not divided, but its kilos stand on the page.
+
+**Guessed, measured, inside?** Every test on the page of facts now ends with such a table, filled by the command.
+
 ## Boxes that make reading hard: a list for the owners of the pages
 
 ![Four places where the form itself causes the trouble](narrow_boxes.png)

@@ -7,6 +7,8 @@ For the AI session that gets it. The student only sends the photo. You read, ask
 | Page | Table | Outside this it cannot be |
 |---|---|---|
 | 4, drill by hand | `drill` | 0 to 110 mm, 0 to 3 kg |
+| 6, the drill again | `drill_again`, only these lines, the first visit stays | the same |
+| 6, the nail | the program of the sheet: `docs/next_version/soil_hardness/predict.py`, table like `nail_readings_example.csv` there. It needs scipy | 0 to 4.5 kg |
 | 8, garden form | `garden` | 0 to 15 kg |
 | 9, does the small scoop bite | `drops` | Y, N or empty. A line that ends at 8 Y or at 3 N is finished |
 | "Wheel test 1", the small cart in salt | `salt` | 5 to 650 g |
@@ -25,13 +27,15 @@ For the AI session that gets it. The student only sends the photo. You read, ask
 - **The comma** hides in the foot of a digit or in the printed line. A trace of it is enough. No trace, and the number is ten times its neighbours: ask.
 - **Y and N** on page 9: a tick or a cross is neither, ask. A Y, but the scoop lay on its hoop? By the rule of the page that is an N: ask how it lay, type N, put their Y into the note, and tell them.
 
-**4. Ask back, never repair:** two readings that differ; anything under a finger or in a blot; an empty box beside a filled one (all kg boxes of page 4 empty: ask once if they pulled at all); a tick between two rows; a number that cannot be (52 kg for 5,2; 66 kg, perhaps newtons; 0,31 g; 0,096 mA).
+**4. Ask back, never repair:** two readings that differ; anything under a finger or in a blot; an empty box beside a filled one (all kg boxes of page 4 empty: ask once if they pulled at all; no answer to that part: leave them empty, do not ask again); a tick between two rows; a number that cannot be (52 kg for 5,2; 66 kg, perhaps newtons; 0,31 g; 0,096 mA).
+
+A whole line of page 4 empty in ordinary ground? No question: give the table as it is, the program says which line comes on another day.
 
 Do not ask about a crossed-out number with a clear new one, "going" without a tick (that is a no), unused lines, a stone without kilos.
 
 **All in one short message,** with one picture of the doubtful boxes, cut out and numbered: "I can read all but these three. What did the scale show? You do not know any more? Then say so, that is fine." Never write the number you expect. Hidden on every photo: ask for a new one. No day on the page: ask for it here too.
 
-**The drill page, first box:** the student's own guess goes into the line `# own guess, how many of 3 go in:`.
+**The drill page, first box:** the student's own guess goes into the line `# own guess, how many of 3 go in:`. Bed or bucket and its day: the next line, not into the notes of nine tries. Every try with 1 kg under 1 cm, also in loose soil? Ask once: how many dents, turned which way, is the point whole? The answer goes into the line for it, then the program does not ask again.
 
 **What comes beside the page.** Garden and sand: what did the scale show with 2 litres of water, and in which letters? A photo of the scale counts as told. A printed "kg" beside the box proves nothing. Put it into the line `# two litres showed:` (2.0 kg, 4.4 lb). The command changes pounds and newtons, you never do. Not told: ask, all numbers hang on it. **Not kg? Ask also: are the numbers on the page as the scale showed them, or already changed?** Already changed: write `4.4 lb, already kg`. The weight of the cart: on which scale?
 
@@ -45,7 +49,7 @@ Do not ask about a crossed-out number with a clear new one, "going" without a ti
     python3 scripts/after_a_test.py --look typed.csv --day 2027-01-03      writes nothing. Does it fit the photo?
     python3 scripts/after_a_test.py typed.csv --pdf --day 2027-01-03       the day of the test, not of the photo
 
-The last line only when every answer is in. A test that is not finished may be given too, the longer table takes its place later (`--replace` only when a number changes). A note with a comma stands in quotes. Nothing to ask? Run it at once. Two days on one page: give the first, write the second into the notes. The next visit: fill in the same table further and give it again. Wheel sizes and load go into a note. The photo stays out of the project: it may show a face or a name.
+The last line only when every answer is in. A test that is not finished may be given too, the longer table takes its place later (`--replace` only when a number changes). A note with a comma stands in quotes. Nothing to ask? Run it at once. Two days on one page: give the first, write the second into the notes (page 4: into its line). The next visit: fill in the same table further and give it again. Wheel sizes and load go into a note. The photo stays out of the project: it may show a face or a name.
 
 **6. Tell the student.** The command begins with three lines for the student. Send them as they are, with the picture "Is it normal?" after a garden morning. After the drill and the ten drops a block "TONIGHT, ABOUT 10 MINUTES" follows: send that too. Add one of its questions. A PDF that could not be made changes nothing in the facts. Say which numbers were left out. Still open boxes? No result yet, also if `--look` shows one. Too few rounds or tries? Say only how many are missing. The command says "LOOK TWICE" at a number? Pass that on too: ask what the film shows, never call the number wrong, never take it out. The student wrote "wait with the result until I write ready" (evening page after the sand)? Ask your questions, but hold the result back until then. After the sand: the block "Numbers for the letter" is ready to copy. A line that begins with NOT READY does not go into the letter: say why, the reason stands in it. A stop number on the motor page counts only after a GO. A no is a result: say it as calmly as a yes.
 

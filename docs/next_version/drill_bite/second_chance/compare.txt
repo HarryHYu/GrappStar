@@ -1,0 +1,11 @@
+settled loam 0 their q at 1 cm, MPa 10/50/90 % [0.49 0.63 1.02] | my sum with their hardness: 26 g 7, 47 g 17, 87 g 29; if cuts 47 g 50; all in 0.0
+settled loam 1 their q at 1 cm, MPa 10/50/90 % [0.19 0.43 0.84] | my sum with their hardness: 26 g 19, 47 g 33, 87 g 51; if cuts 47 g 69; all in 1.6
+dug bed 0 their q at 1 cm, MPa 10/50/90 % [0.18 0.24 0.43] | my sum with their hardness: 26 g 31, 47 g 49, 87 g 73; if cuts 47 g 85; all in 4.4
+dug bed 1 their q at 1 cm, MPa 10/50/90 % [0.06 0.14 0.34] | my sum with their hardness: 26 g 51, 47 g 70, 87 g 85; if cuts 47 g 90; all in 40.6
+firm lawn 0 their q at 1 cm, MPa 10/50/90 % [0.72 0.91 1.41] | my sum with their hardness: 26 g 2, 47 g 6, 87 g 12; if cuts 47 g 25; all in 0.0
+firm lawn 1 their q at 1 cm, MPa 10/50/90 % [0.67 0.91 1.37] | my sum with their hardness: 26 g 2, 47 g 7, 87 g 13; if cuts 47 g 27; all in 0.0
+share of the doubt taken away: hardness of the ground 23 %, 3 tries leaning 150 g 53 %, 10 tries leaning 150 g 60 %, 10 flat with 50 g 88 %
+150 g: 0 of 3 yes in 78 of 100 gardens; there the dart gets past 2 cm in 1 of 100
+150 g: 1 of 3 yes in 7 of 100 gardens; there the dart gets past 2 cm in 9 of 100
+150 g: 3 of 3 yes in 10 of 100 gardens; there the dart gets past 2 cm in 55 of 100
+50 g flat: 5 or more of 10 in 10 of 100 gardens; there the dart 67, else 1.1

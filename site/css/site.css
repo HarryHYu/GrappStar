@@ -746,3 +746,6 @@ table.guess{margin:18px 0 14px;font-size:16px}.guess caption{padding-bottom:4px}
 .reach>span{white-space:nowrap}#w-say{margin-top:22px}@media(max-width:640px){.wideonly{display:none}}
 .howhard{margin-top:26px;padding:18px 22px;max-width:44em;border-left:6px solid var(--rope);background:color-mix(in srgb,var(--on-sky) 9%,transparent)}.howhard h2{font-size:clamp(18px,1.7vw,24px);line-height:1.25;margin:0 0 10px;max-width:none}.howhard p+p{margin-top:8px}
 @media(min-width:900px){.cap.first .state{max-width:34em}}
+
+.sharebar{position:relative;display:block;height:14px;min-width:90px;background:color-mix(in srgb,currentColor 12%,transparent)}.sharebar::after{content:"";position:absolute;top:0;bottom:0;left:var(--a);width:max(5px,var(--b));background:var(--rope)}.sharebar.rule::after{background:repeating-linear-gradient(115deg,currentColor 0 2px,#0000 2px 5px);outline:1.5px solid currentColor}
+#t-pulls td.r{white-space:normal}

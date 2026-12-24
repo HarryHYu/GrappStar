@@ -174,3 +174,14 @@ It turns some true YES into HALF, many if the hand does not get softer, so the s
 **Four fresh readers, programs, invented gardens.** The first two played a longer version that repeated every bad try: both the same door and the same counted tries, but 5 extra tries, one guess 35 to 60 minutes. Hence the light version. The next two played that: both YES before, HALF after, as meant, 15 and 20 extra minutes (their guess). **One found how to cheat it:** "the third time counts, whatever the grams" lets a strong hand keep its YES. Now a third yes over 180 g is no yes, somebody else reads the grams, and it says to push softer. Nobody has read these last words yet. Both would do the six presses; the repeats "grumbling", because they can only take a YES away.
 
 **One doubt for page 6,** found by both: flat yes but leaning no is HALF, and "the lowest push with 2 of 3 yes, 10 times leaning" then names 150 g by the flat line and 1 kg by the leaning ones. The half page says: the leaning lines count.
+
+## A trench of dry sand, 12 cm deep: a second look
+
+24 December 2026. CALCULATED by hand formulas with GUESSED inputs ([dry_depth.txt](dry_depth.txt)), written before reading [IS_THE_SAND_DRY](../which_ground/IS_THE_SAND_DRY.md). No sand was touched.
+
+- **Depth:** the ground gives way to about 7 cm under the surface with locked wheels, 9 cm turned (7.5 to 11). Turned goes deeper than 10 cm in 30 of 100, than 12 in 3. So 12 cm, and 10 only in an emergency.
+- **Damp floor and walls, not touched:** about 0 %. The sand moves 9 to 15 cm in front and to the side: keep that free at the end of a pull. If the turning rim reaches the damp floor, the kilos come out too low.
+- **Damp sand stirred in is the danger:** 100 Pa of stickiness, a trace, adds about 0.5 kg to both pulls, 200 Pa about 1 kg. So stir only 10 cm deep, never into the floor.
+- **The check:** cut the dry sand with a ruler. It must run flat at once. A step 2 to 3 cm high that stands means about 50 Pa.
+- **The limits 2.1 and 2.9 stay** if every cut runs flat. The error goes one way, too heavy: "possible" may stand, "none" becomes "too close to call".
+- **Not known:** how big the turned pull is. This formula is only good for differences.

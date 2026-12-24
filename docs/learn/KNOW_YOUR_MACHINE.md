@@ -294,14 +294,14 @@ The springs do not push the dart alone. They also move the sled, the drum and pa
 
 ### 4. Force on a slope
 
-Weight pulls straight down. Split it: **m g sin** pulls down the slope, **m g cos** presses into it. Wheels that roll freely eat about 0.2 of the pressing force. (Locked wheels eat 0.84 to 0.97 of it in dry sand, measured by others.) Take the launcher alone, 6 kg, on 30 degrees:
+Weight pulls straight down. Split it: **m g sin** pulls down the slope, **m g cos** presses into it. Wheels that roll freely eat about 0.2 of the pressing force. (Locked wheels eat 0.84 to 0.97 of it in dry sand, [measured by others](https://link.springer.com/article/10.1186/s40648-020-00183-0). Two other laboratories found 0.5 to 0.8.) Take the launcher alone, 6 kg, on 30 degrees:
 
 1. Weight: 6 x 9.81 = 58.9 N.
 2. Down the slope: 58.9 x sin 30° = 29.4 N. Into the slope: 58.9 x cos 30° = 51.0 N.
 3. Rolling: 0.2 x 51.0 = 10.2 N.
 4. The line must pull 29.4 + 10.2 = **39.6 N**. Short form: 0.673 x weight.
 
-Turn it round: the 38 N of sum 7 move 38 / (0.673 x 9.81) = 5.8 kg. That is rover **and** launcher together, and the launcher alone weighs about that much. A 50 kg rover needs 330 N. So today the machine can only help a rover whose own wheels still push. How much slowly turning wheels help is not known. (An army rule says 40 % less pull, but only for vehicles on tracks.) That is a good thing to measure: the same slope, wheels rolling freely, then turning slowly.
+Turn it round: the 38 N of sum 7 move 38 / (0.673 x 9.81) = 5.8 kg. That is rover **and** launcher together, and the launcher alone weighs about that much. A 50 kg rover needs 330 N. So today the machine can only help a rover whose own wheels still push. How much slowly turning wheels help is not known. ([An army rule](https://archive.org/details/Fm430.31RECOVERYANDBATTLEDAMAGEASSESSMENTANDREPAIR2006) says 40 % less pull, but only for vehicles on tracks.) That is a good thing to measure: the same slope, wheels rolling freely, then turning slowly.
 
 ### 5. Torque of the motor in the draw
 
@@ -376,7 +376,7 @@ The current of such a motor grows evenly with the torque. We guess 1.5 A when it
 1. Dart: printed 81.7 + 15.5 + 6.9 + 17.0 = 121 g. Motors, boards, cells, screws, wires 134 g. Together **255 g**.
 2. Launcher: printed 3.0 + 0.86 + 0.05 = 3.9 kg. Motor 1.28 kg (not weighed), bearings 0.24 kg, small parts 0.6 kg: **about 6 kg**. With battery (0.34 kg) and dart **about 6.6 kg**.
 
-This comes from the drawing (volume x density), not from a scale. A university launcher of 2025 weighs 0.543 kg; ours is about 11 times heavier. And look at sum 4: on 30 degrees it needs 40 N for itself, more than the 38 N we expect in good garden soil. So a next machine would have to be light: at most 0.8 kg for a rover of up to 5 kg, with the line 12 cm above the sand or lower.
+This comes from the drawing (volume x density), not from a scale. [A university launcher of 2025](https://doi.org/10.1109/ICRA55743.2025.11128100) weighs 0.543 kg; ours is about 11 times heavier. And look at sum 4: on 30 degrees it needs 40 N for itself, more than the 38 N we expect in good garden soil. So a next machine would have to be light: at most 0.8 kg for a rover of up to 5 kg, with the line 12 cm above the sand or lower.
 
 # 8. Honest limits
 
@@ -420,7 +420,7 @@ What helps, by the same sums: turn the wheels slowly while winching (how much it
 
 ### Others were there before
 
-In 2025 a university team working with NASA showed a small rover with a spring launcher, a plough anchor of 250 g on a line and a winch. It pulls itself up and can throw again. They **measured** 75 N on average in dry beach sand (five pulls, 58 to 90 N, the highest force of each, after 60 cm of dragging). We only calculate 3 to 14 N there. In dry sand theirs is far better, and their launcher weighs 0.543 kg. An older project in the US had an anchor that is thrown, stands up and drills itself in. A patent of 1974 has a rocket thrown anchor that rights itself, for armoured vehicles. So never say "first" or "nobody has done this". Name the 2025 work before a judge does.
+In 2025 [a university team working with NASA](https://doi.org/10.1109/ICRA55743.2025.11128100) showed a small rover with a spring launcher, a plough anchor of 250 g on a line and a winch. It pulls itself up and can throw again. They **measured** 75 N on average in dry beach sand (five pulls, 58 to 90 N, the highest force of each, after 60 cm of dragging; the plough was not thrown for this). We only calculate 3 to 14 N there. In dry sand theirs is far better, and their launcher weighs 0.543 kg. An older project in the US had an anchor that is thrown, stands up and drills itself in. A patent of 1974 has a rocket thrown anchor that rights itself, for armoured vehicles. So never say "first" or "nobody has done this". Name the 2025 work before a judge does.
 
 What a web search did not show in one machine: an anchor that screws itself in, is checked with a test pull, screws itself out and is wound home, with one motor for drawing, shooting and winding. A search is not a proof. **Read before a judge asks:** [AGAINST.md](AGAINST.md), the strongest argument against this machine.
 

@@ -14,7 +14,7 @@ turn itself upright and screw two drills into the ground. The rover should then 
 |---|---|
 | What was really measured? | Nothing of the present machine. Motor currents, a camera, cable and radio tests of bare boards: [section 10 of the report](docs/report/GrappStar_Report.md#10-what-was-really-built-and-measured) |
 | May I copy it, print it, use the code? | No, not yet: [no licence has been chosen](#licence). You may look |
-| Where are the drawings? | Dart: [print files](kedge/pack_v37), [source](kedge/kedge_v37.py). Launcher: [print files](base/print_sets/ready), [source](base/cad) |
+| Where are the drawings? | There are 3D files and pictures, no full drawing with all sizes. Dart: [print files](kedge/pack_v37), [how it goes together](kedge/pack_v37/KEDGE_v37_build_in_pictures.pdf), [source](kedge/kedge_v37.py). Launcher: [print files](base/print_sets/ready), [source](base/cad) |
 | Can I run something? | Yes, a whole pretend mission on your own computer: [four lines](#try-it-without-any-hardware) |
 | Is there a test without the machine? | Yes, [a stick and a luggage scale](testkit/protocols/T9_stick.md) |
 | My own rover gets stuck. What helps? | Mostly good wheels: [one page](docs/next_version/wheels_first/one_page/WHEELS_IN_SAND.pdf). Then [seven questions](docs/next_version/which_way/DECIDE.md) |
@@ -32,6 +32,12 @@ Only five minutes? Read the summary of the [report](docs/report/GrappStar_Report
 ![The same place, but the drills have only just bitten into the soil and the dart stands on them](docs/media/hero_settled.jpg)
 
 *The same picture as our sums expect it in settled garden soil: the points stop after about 1 cm, the dart stands on its drills and holds almost nothing. Whether that is true is the first thing we want to test.*
+
+The only photographs so far are of bought parts, measured by the student. There is none of the printed dart yet.
+
+| The motor that swings the arms, 33.04 mm | The dart's computer, 17.74 mm | The camera, 14.59 mm |
+|---|---|---|
+| <img src="site/media/real-motor.webp" width="220" alt="Photograph: a small motor between the jaws of a caliper, behind it a breadboard full of wires"> | <img src="site/media/real-computer.webp" width="220" alt="Photograph: a tiny circuit board between the jaws of a caliper"> | <img src="site/media/real-camera.webp" width="220" alt="Photograph: a tiny camera between the jaws of a caliper"> |
 
 ## How it should work
 
@@ -69,17 +75,27 @@ None of these was measured on the present machine.
 | Launcher with motor and electronics | about 6 kg, with battery and dart about 6.6 kg, on a plate of 24 x 28 cm | calculated, the motor's weight is a guess |
 | Throw with 1, 2 or 3 springs, launcher on the rover | about 1.7, 3.5 or 4.8 m | calculated, the springs were never measured |
 | Energy with 3 springs | about 14.8 J in the springs, 6.7 J in the dart at 7.2 m/s | calculated |
-| Turns itself upright | on smooth ground, level or sloping by up to 15 degrees: after 1409 of 1410 landings (1410 on some computers). On 20 degrees: 207 of 240. On clods, in furrows and against walls it fails more often | simulated with dart program 4.8, not tested with a real dart yet |
+| Turns itself upright | on smooth ground, level or sloping by up to 15 degrees, in soil that lets the drills in: after 1409 of 1410 landings (1410 on some computers). On 20 degrees: 207 of 240. On clods, in furrows and against walls it fails more often | simulated with dart program 4.8, not tested with a real dart yet |
 | Time to drill in | 9 to 15 seconds | calculated |
-| Hold in settled, moist garden soil | about 38 N (4 kg on a luggage scale), likely 20 to 60 N, **only with the drills all the way in**. At the depth they are expected to reach: 2 or 10 N | calculated by two sums from the same tool, never tested |
+| Turning force for one drill, all the way in, settled garden soil | needs 0.05 to 0.14 N m; the program stops the motor at about 0.087 | calculated ([section 4.1](kedge/soil/SOIL_CHECK.md#41-torque)). What the motor gives was worked out from its current, never measured |
+| Hold in settled, moist garden soil | **2 or 10 N** at the depth the drills are expected to reach: two sums that do not agree ([hold against depth](docs/next_version/drill_bite/hold_there/HOLD_THERE.md)). Only with the drills all the way in, 0 or 1 of 100 places: about 38 N (4 kg on a luggage scale), likely 20 to 60 N | calculated by the same tool, never tested |
 | Hold in a freshly dug garden bed | about 17 N, likely 10 to 28 N | calculated, only if the drills get in (open question) |
 | Hold in damp sand | about 14 N, likely 8 to 25 N | calculated, only if the drills get in (open question) |
 | Hold in dry sand | about 6 N, likely 3 to 14 N | calculated, only if the drills get in (open question) |
 | Hard dry ground, gravel | unknown, the drills may not go in | |
 | Pull limit in the program | 40 N normally, 50 N at most | set by us |
-| Pull that tips a 5 kg rover with a wheel base of 30 cm onto its nose | about 27 N | calculated |
+| Pull that a stuck 5 kg rover needs, dry sand, sunk to its axles, without a launcher | wheels turned slowly: about 15 N (0 to 40). Wheels locked: about 65 N (40 to 115) | a guess out of rules and tests by others: [how hard to pull](docs/report/HOW_HARD_TO_PULL.md) |
+| Pull that tips a 5 kg rover, our 6 kg launcher on top, wheel base 30 cm, onto its nose | about 27 N | calculated, [side view with sizes](docs/rover/MOUNTING_SHEET.pdf) |
 
-**First the drills must get in.** All calculated. The hold counts only if the drills get into the ground, and the first 2 cm are the open question. In settled, moist garden soil the black dart gets past 2 cm in roughly 10 to 30 of 100 places by three sums, in lawns in 4 to 11, in dry ground hardly ever, and all the way in in 0 or 1. Nothing is tested. In freshly dug beds it is 31 to 71 of 100, in damp sands 86 to 100, by two sums. All with the leg out in front and the rope loose. The program does not swing the leg out yet: with it as it is, 2 to 8 of 100 settled soils. The 38 N are for drills about 5 cm deep. Where they really stop, even with a gentle pull while drilling, only 6 to 8 of 100 settled soils hold that much, 14 to 42 if the top 2 cm are firm. (Corrected on 24 December with turning tests by others.) A test of 20 minutes by hand decides it.
+"Settled, moist garden soil" is an assumption: cohesion 3 to 8 kPa, friction angle 27 to 33 degrees, 14 to 18 kN/m³ ([all soils](kedge/soil/SOIL_CHECK.md#34-ranges), [the wedge with its sizes](kedge/soil/wedge.png)). Nobody has measured our garden.
+
+**First the drills must get in, and by our sums they seldom do.** What failed so far, and how we noticed: [section 6 of the report](docs/report/GrappStar_Report.md#6-where-we-were-proved-wrong).
+
+<details><summary>In how many of 100 places? All the numbers</summary>
+
+(The black dart is the next one, in the stronger plastic; its drills are thinner, 13 mm and not 16.) All calculated. The hold counts only if the drills get into the ground, and the first 2 cm are the open question. In settled, moist garden soil the black dart gets past 2 cm in roughly 10 to 30 of 100 places by three sums, in lawns in 4 to 11, in dry ground hardly ever, and all the way in in 0 or 1. Nothing is tested. In freshly dug beds it is 31 to 71 of 100, in damp sands 86 to 100, by two sums. All with the leg out in front and the rope loose. The program does not swing the leg out yet: with it as it is, 2 to 8 of 100 settled soils. The 38 N are for drills about 5 cm deep. Where they really stop, even with a gentle pull while drilling, only 6 to 8 of 100 settled soils hold that much, 14 to 42 if the top 2 cm are firm. (Corrected on 24 December with turning tests by others.) A test of 20 minutes by hand decides it.
+
+</details>
 
 **What the hold would mean.** On a 30 degree slope with wheels that roll freely but do not push, 38 N would move about 5 to 6 kg, rover and launcher together. The launcher alone would weigh about that much.
 The line would also pull high up, 55 cm above the ground, so by our sums a light rover can fall onto its nose before the anchor lets go, and the program does not notice it
@@ -143,7 +159,7 @@ is decision D51, so its files still carry "d51" in their names. What changed whe
 **This part is for the student who builds it.** For everybody else: no licence has been chosen, so you may read along, but not copy or build from these files yet (see [Licence](#licence)). And the law on spring launchers is not settled (see [Safety](#safety)).
 
 You need a 3D printer with a bed of 256 mm, PLA, PPA-CF, PETG and TPU, a 12 V car wiper motor, pull springs, two one-way bearings and hobby electronics. The parts are worth about
-A$956 in shops (our own price list of December 2026, not published). One kind of screw is used everywhere: M3 x 8.
+A$956 in shops (our own price list of December 2026). What parts: [the list](docs/build/GrappStar_Build_Guide.md#3-parts). One kind of screw is used everywhere: M3 x 8.
 
 1. Read [docs/build/START_HERE.md](docs/build/START_HERE.md): what to print, in which order, and what to test before the next step.
 2. Dart: the sheet with pictures, [KEDGE_v37_build_in_pictures.pdf](kedge/pack_v37/KEDGE_v37_build_in_pictures.pdf).

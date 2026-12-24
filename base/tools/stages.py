@@ -358,7 +358,7 @@ def stage2():
                "Tools: soldering iron, the key or screwdriver for the M3 screws, a screwdriver for the wood screws, side cutters; perhaps a drill with a 2.5 mm bit, and then safety glasses."]),
         ("box", "**Safety.** This motor does not stop for a finger. While the battery is connected nobody touches the shaft, the arm or the "
                 "wheel, sleeves and hair tied back. Connect the battery last and take it off before you touch anything. Always through the fuse."
-                " **How to join the wires:** battery out. Twist 2 cm of bare wire of the battery wire (the one with the 20 A fuse) and of the motor together, tape round each joint by itself. No thin clip leads: this motor can take over 10 A, they get hot. The yellow battery plug is the switch. One person holds it and does nothing else."),
+                " **How to join the wires:** battery out. Twist 2 cm of bare wire of the battery wire (the one with the 20 A fuse) and of the motor together, tape round each joint by itself, and over every bare end that stays free. No thin clip leads: this motor can take over 10 A, they get hot. The yellow battery plug is the switch. One person holds it and does nothing else."),
         ("h", "Put it together"),
         ("n", [
             "**Check sheet first.** Lay the thin sheet on the open gearbox, the word UP on top, its small notch at the long can. All screw "

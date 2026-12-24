@@ -19,7 +19,7 @@ Read in December 2026. The rules for 2027 may differ.
 | When research and when experiments began, and how earlier work influenced the project. Only work after 1 September of the year before is judged | [rules](https://youngscientist.au/rules/) | Dates in the history. August and before is earlier work, entries 1 to 3 |
 | Risk management in the logbook | [rules](https://youngscientist.au/rules/) | Page "Risks" |
 | All help and support written down. Any use of generative AI described | [support](https://youngscientist.au/providing-support/), [integrity](https://youngscientist.au/academic-integrity/) | Column "Who", page "Help" |
-| Write the date each time, notes on the spot, raw data | [secondary guide](https://youngscientist.au/wp-content/uploads/2025/06/Secondary-guide.pdf) | Blank pages |
+| Write the date each time, notes on the spot, raw data | [secondary guide](https://youngscientist.au/wp-content/uploads/2025/06/Secondary-guide.pdf) | The filled forms, each behind its evening page |
 | The stages of the design, from first ideas through prototypes to the product (technology entries) | [marking table, years 7 to 10](https://youngscientist.au/wp-content/uploads/2025/05/Technological-Innovations-7-10.pdf) | The history |
 | No names of student, school or teacher. PDF | [how to enter](https://youngscientist.au/how-to-enter/) | None in here. Check photos too |
 

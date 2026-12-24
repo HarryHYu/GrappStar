@@ -1,10 +1,10 @@
 """Garden or sand on the first free mornings? Two orders played 200,000 times.   python sand_first.py > sand_first.txt     CALCULATED from guesses, nothing measured. Seconds.
 Mornings with an adult: 28, 29 December, 2, 3 January, 10 January. Garden needs two mornings (12 rounds), sand one (four T pulls or more). Conrad is handed in on 7 January, Diamond on the 13th.
 Garden first = the plan until 24 December: garden whenever it is allowed, 2 and 3 January too, sand only on the 10th. Sand first = on every morning: sand if it is allowed and not done, else garden. Tenth of January: whatever is missing, sand first.
-A yes that has come stays. All chances are GUESSES: G = the cable plans are there and the ground is watered, S = an owner has said yes to digging, C = four smooth wheels (a toy; from 2 January also a printed cart)."""
+A yes that has come stays. All chances are GUESSES: G = the cable plans are there and the ground is watered, S = an owner has said yes to digging, rain_s = 12 rain days in a January, the average of the Bureau of Meteorology (rain in the night or in the morning: no sand; one dry day before is enough for the top, which_ground/IS_THE_SAND_DRY.md), C = four smooth wheels (a toy; from 2 January also a printed cart)."""
 import random, sys
 DAYS = (28, 29, 33, 34, 41); N = 200000
-P = dict(G=(.60, .70, .85, .85, .90), S=(.20, .20, .35, .35, .60), C=(.50, .50, .60, .60, .90), adult=(.85, .70, .80, .80, .80), rain_g=.25, rain_s=.35, short=.10)
+P = dict(G=(.60, .70, .85, .85, .90), S=(.20, .20, .35, .35, .60), C=(.50, .50, .60, .60, .90), adult=(.85, .70, .80, .80, .80), rain_g=.25, rain_s=.39, short=.10)
 def play(sandfirst, seed=1, **ch):
     p = dict(P, **ch); R = random.Random(seed); c = dict(sand7=0, sand13=0, g12_7=0, g12_13=0, half7=0, both7=0, both13=0, none7=0)
     for _ in range(N):

@@ -34,6 +34,30 @@ In the short report a note `DECIDE` stands above each place (not printed), and c
 
 Our guess for the whole list: **one to two hours**, most of it reading each sentence against what really happened. Nobody has timed it.
 
+## From notes to pages
+
+The plan says "Write" on 29 and 31 December, on 2 January and up to 7 January, and the text is planned with 3 to 5 double spaced pages (**look at the official page first, it decides the length and what the text must say**). Played on 24 December 2026 with **invented** numbers: every form filled, then only what stands on it put into plain notes.
+
+| After | On paper then | Plain notes, words | On no form |
+|---|---|---|---|
+| Drill, pages 4 and 6 | own guess, mm and "going" for each try, some kg, ground dry or moist | 134 | what looked or felt different, and in which try |
+| Small red screw | depth, a few kg | 57 | where it stopped, how that felt |
+| Garden, page 8 | own guess, 36 kilos, which rounds were void | 97 | the holes, stick beside screw |
+| Salt, page 9 | ten times Y or N | 47 | what the scoop did when it was N |
+| Sand, page 12 | 8 kilos, wheels, how deep it was dry | 99 | what the sand did around the wheels |
+| Films | what happened, with ruler and scale | 0 | why, and what somebody thought |
+| **All five** | | **434** | |
+
+A double spaced page holds about 300 to 400 words (laid out: 375 to 435 without any paragraph, so less with them). **So all five tests together fill 1 to 1 1/2 pages, the drill alone less than half a page.** One reader wrote these notes once: take the words as rough.
+
+**What follows from it**
+1. **One question, the same evening, one minute,** spoken or written into one note on the phone. `after_a_test.py` puts it first in its list; the last column above is the same question. In January the answer means looking through all films again, and a film does not know what somebody felt or thought. Our guess: that saves about an hour.
+2. **The second question, on every evening:** What did you think before, what do you think now? It is the only part of the story that no paper of ours has.
+3. **The other 2 to 3 1/2 pages come from no test,** so they need not wait for one. A day with "Write" and no new number is for these, from the student's head, spoken first: Who gets stuck, and what does it cost them? What have others done already? What is your idea in your own words, and what did you drop on the way? Who did you ask, and what did they say? What did the AI tool do, and when did you not believe it? More questions: [TWELVE_MINUTES](../learn/judges/TWELVE_MINUTES.md), part 2, and [QUESTIONS](logbook/QUESTIONS.md), 5, 9 and 10. Facts to look up: [WHAT_IS_IT_FOR](WHAT_IS_IT_FOR.md).
+4. **Do not fill pages with tables.** A list of 36 kilos is no page of text. One number with its number of tries, and what it does not tell, is enough for each test.
+
+The chat asks and checks numbers. It writes no sentence for the hand-in, also no example.
+
 ## If the results are bad
 
 Played through on 24 December with invented bad results.

@@ -12,8 +12,8 @@ For the AI session that gets it. The student only sends the photo. You read, ask
 | 8, garden form | `garden`, day two `garden_two` | 0 to 15 kg |
 | 9, does the small scoop bite | `drops` | Y, N or empty. A line that ends at 8 Y or at 3 N is finished |
 | "Wheel test 1", the small cart in salt | `salt` | 5 to 650 g |
-| 12, sand morning | `sand` | locked, free 0 to 15 kg, turned 0 to 6 |
-| "Sand test, morning 1", 18 pulls, with turned wheels | `sand_long` | cart 0 to 15 kg, turned 0 to 6 |
+| 12, sand morning: locked and turned, three extra pulls with free wheels at the end | `sand`. An older print with three pulls in a round: `sand_old` | locked, free 0 to 15 kg, turned 0 to 6 |
+| "Sand test, morning 1", 12 pulls and 3 extra | `sand_long`. An older print, 18 pulls: `sand_long_old` | cart 0 to 15 kg, turned 0 to 6 |
 | Second sand morning, the scoop | `scoop_morning` | scoop 0 to 7 kg, cart 0 to 15 |
 | One motor, step 0 | `motor` | 10 to 400 mA |
 | "How well does the webcam see?" (EYE_TEST) | `eye`, see 8 | -5 to 60 cm, light 0 to 255 |

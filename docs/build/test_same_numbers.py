@@ -88,7 +88,7 @@ FACTS = [
     ("Stop: thick stick in a screw hole", (15,), "kg", [(FORM, r"in a screw hole \((\d+) kg\)"), (N + "anchor_tests/results/core.js", r'"stick in screw hole": (\d+)')]),
     ("Morning with the two pulls in a screw hole, and short afternoon together", (58,), "pulls", [(NO, r"the garden pull test, (\d+) pulls"), (NO, r"the (\d+) pulls carry the story"), (D + "THREE_DOORS.pdf", r"up to (\d+) pulls")]),
     ("Pulls with the dart and with the plough in each soil", (10,), "", [(T2, r"\*\*Main row:\*\* (\d+) pulls"), (DP, r"Repeat (\d+) times in new spots"), (WORDS, r"(\d+) pulls with each in every soil"), (REP, r"up to 120 cm \| (\d+) \|")]),
-    ("Sand test, short, morning 1: rounds, pulls", (6, 18), "", [(SAND, r"Page one: (\d+) pulls"), (SAND, r"(\d+) rounds of 3 = (\d+)")]),
+    ("Sand test, short, morning 1: rounds, pulls", (6, 12), "", [(SAND, r"Page one: (\d+) pulls"), (SAND, r"(\d+) rounds of 2 = (\d+)")]),
 
     ("Garden plate at 15 % inside: hours, weight", (4.0, 132), "h, g", [(GT, rf"that is \*\*{X} hours and {X} g\*\*\. The stop"), (GP, rf"that is {X} hours and {X} g\. The stop"), (MORN, rf"{X} hours, {X} g\. You need only")]),
     ("Plate of the one scoop: hours, weight", (4.4, 118), "h, g", [(ONEP, rf"middle_scoop_sharp_PLA\.3mf, {X} hours, {X} g"), (SAND, rf"middle_scoop_sharp_PLA\.3mf`, {X} hours, \*\*{X} g"), (ONE, rf"scoop_edge/EDGE\.md\), {X} hours, {X} g"), (HALF, rf"middle_scoop_sharp_PLA\.3mf` \(folder scoop_edge\), {X} h, {X} g"), (NO, rf"middle_scoop_sharp_PLA\.3mf` \(folder scoop_edge\), {X} h, {X} g")]),

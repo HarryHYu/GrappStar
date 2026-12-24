@@ -161,20 +161,25 @@ def winch(a):
     if a["verdict"] == "works": return one(name, f"The winch pulled the cart out in {k} of {n} tries with free wheels: it works.", "winch")
     return one(name, f"The cart came out in only {k} of {n} tries with free wheels: that is under 4 of 5, so it does not count as working.", "winch")
 def cart_words(n, stopped):
-    """the cart in the sand has 6 planned rounds. Exactly 5 count only when somebody wrote that the morning is over (the line "# ended: dry sand"), never because it looks good. "" = there may be an answer"""
+    """the cart in the sand has 6 planned rounds. 4 or 5 count (4 since 24 December 2026, before any pull: which_ground/four_rounds.py), and only when somebody wrote that the morning is over (the line "# ended: dry sand"), never because it looks good. "" = there may be an answer"""
     from garden_analyse import rounds_words
-    return "" if n >= 6 or n == 5 and stopped else "5 of 6 rounds. Is the morning over (10 o'clock, rain, something broke)? Then this counts. Not over: do round 6." if n == 5 else rounds_words(n, 6, stopped)
+    return "" if n >= 6 or n >= 4 and stopped else f"{n} of 6 rounds. Is the morning over (10 o'clock, rain, something broke)? Then this counts. Not over: go on to round 6." if n >= 4 else rounds_words(n, 6, stopped)
 def sand(fn, wheel_cm="printed"):
     sys.path.insert(0, os.path.join(N, "which_ground")); import sand_short as W
     try: rows = W.read(fn)
     except ValueError as e: raise Bad(f"The sand table: {e}")
     sys.path.insert(0, os.path.join(N, "anchor_tests")); from garden_analyse import rounds_words, ended
     o, stopped = [], "dry sand" in ended(fn); wait = lambda n, planned: cart_words(n, stopped) if planned == 6 else rounds_words(n, planned, stopped)      # before the planned number only this sentence: no middle, no list of ratios
+    there = {}; [there.setdefault(p["piece"], set()).add(p["round"]) for p in rows if int(p["round"]) < 7 or p["piece"] != "cart locked"]; extra = "cart free" in there and "cart free" not in W.plan(there)          # three free pulls at the end are no part of the rounds
     for a, b, name, need in (("cart locked", "cart free", "Sand day: free wheels", 1.5), ("cart free", "cart turned", "Sand day: turned against free wheels", 1.5), ("one scoop", "cart free", "Sand day: the scoop against the cart with free wheels", 1.5), ("one scoop", "cart locked", "Sand day: the scoop against the cart with locked wheels", 1.5)):
         v, lost = W.ratio(rows, a, b); w = sum(x > 1 for x in v); m = st.median(v) if v else 0; notes = [f"{a} / {b}, round by round: {', '.join(f'{x:.1f}' for x in v)}."] * bool(v) + [f"{lost} rounds ended at a limit and are not in here."] * bool(lost); wheels = a == "cart locked"; slow = b == "cart turned"; R = ("sand_free", "sand_freeno") if wheels else ("sand_slow", "sand_free") if slow else ("sand_scoop",)
         if not v and not lost: continue
+        if extra and b == "cart free":
+            if wheels: o.append(one(name, f"{len(v) + lost} pulls with free wheels at the end: a hint for the report, no yes and no no.", *R, notes=notes))
+            continue
+        if extra and a == "cart free": continue
         if e := wait(len(v) + lost, 5 if a == "one scoop" else 6): o.append(one(name, e, *R)); continue
-        s = f"Only {len(v)} usable rounds of 5: no answer yet." if len(v) < 5 else (f"Wheels that turn help as much as an anchor {'twice as strong' if m >= 2 else 'half as strong again'}: \"let the wheels turn\" becomes the first rule of every rescue." if wheels else "Wheels that are turned slowly come out easier than wheels that only roll." if slow else f"Yes: the scoop holds clearly more than this cart needs.") if w >= W.enough(len(v)) and m >= need else ("Free wheels do not help, and we were wrong." if wheels else "Turning the wheels slowly does not help more than letting them roll." if slow else "No: the scoop does not hold more than this cart needs.") if w <= 2 else "In between: a little better, not enough to rely on."
+        least = 5 if a == "one scoop" else W.CART4; s = f"Only {len(v)} usable rounds of {least}: no answer yet." if len(v) < least else (f"Wheels that turn help as much as an anchor {'twice as strong' if m >= 2 else 'half as strong again'}: \"let the wheels turn\" becomes the first rule of every rescue." if wheels else "Wheels that are turned slowly come out easier than wheels that only roll." if slow else f"Yes: the scoop holds clearly more than this cart needs.") if w >= W.enough(len(v)) and m >= need else ("Free wheels do not help, and we were wrong." if wheels else "Turning the wheels slowly does not help more than letting them roll." if slow else "No: the scoop does not hold more than this cart needs.") if w <= 2 else "In between: a little better, not enough to rely on."
         o.append(one(name, s, *R, notes=notes))
     t = [p["kg"] for p in rows if p["piece"] == "cart turned"]
     if t and wait(len(t), 6): o.append(one("Sand day: wheels turned by a helper", wait(len(t), 6), "sand_turn"))

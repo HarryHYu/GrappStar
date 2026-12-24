@@ -254,7 +254,7 @@ Old:
 New:
 
 ```
-**What comes first.** Not more design. One drill of the dart turned into the garden by hand, 20 minutes. The small screw the same way, and pulled, one hour. Then a stuck cart of 5 kg in dry sand on two mornings, with locked, free and turned wheels, and the scoop beside it. These tests decide which machine is worth building, or that none is. More than 200 guesses for them were written down before the first test.
+**What comes first.** Not more design. One drill of the dart turned into the garden by hand, 20 minutes. The small screw the same way, and pulled, one hour. Then a stuck cart of 5 kg in dry sand on two mornings, with locked wheels and wheels turned by hand, and the scoop beside it. These tests decide which machine is worth building, or that none is. More than 200 guesses for them were written down before the first test.
 ```
 
 ### 16. Section 8, after the 58, 32, 10

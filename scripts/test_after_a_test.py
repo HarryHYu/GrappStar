@@ -22,7 +22,7 @@ def stop(root, *a): before = own(root); c, t = go(root, *a); assert c == 1 and t
 report = lambda root: open(root + "/docs/report/GrappStar_Report.md", encoding="utf-8").read()
 
 WANT = {("drill", "yes"): "Plan YES", ("drill", "no"): "Plan NO", ("drill", "muddle"): "Plan HALF", ("first_hour", "yes"): "3 of 3 held 2.5 kg", ("first_hour", "no"): "drop the small screw", ("first_hour", "muddle"): "do ten more with the hole", ("garden", "yes"): "held clearly more than a stick as thick as its core", ("garden", "no"): "held clearly less than a stick of its full width", ("garden", "muddle"): "No clear difference in this ground",
-        ("sand1", "yes"): "twice as strong", ("sand1", "no"): "Free wheels do not help", ("sand1", "muddle"): "too close to call", ("sand2", "yes"): "stays in the race", ("sand2", "no"): "no scoop for a 3 kg rover", ("sand2", "muddle"): "In between"}
+        ("sand1", "yes"): "less than half: the door", ("sand1", "no"): "half or more: a light anchor", ("sand1", "muddle"): "too close to call", ("sand2", "yes"): "stays in the race", ("sand2", "no"): "no scoop for a 3 kg rover", ("sand2", "muddle"): "In between"}
 def test_fifteen_invented_files_are_shown_and_never_kept(root, tmp_path):
     before = own(root); L = I.write(tmp_path / "invented"); assert len(L) == 15
     for (t, k), f in L.items():
@@ -59,7 +59,7 @@ def test_a_whole_month(root, tmp_path):
         n, x = I.one(t, "yes", mark="")
         if t == "garden": x1 = "\n".join(l for l in x.splitlines() if not re.match(r"settled soil,(7|8|9|1\d),", l)) + "\n"; states.append(own(root)); c, s = go(root, give(tmp_path, n, x1)); assert c == 0 and "6 of 12 rounds, go on, the answer comes after round 12." in s       # the first morning
         states.append(own(root)); c, s = go(root, give(tmp_path, n, x), "--day", I.DAY[t]); assert c == 0, s
-    r = report(root); assert r.count(X.OPEN) == 1 and all(q in r for q in ("The drill by hand", "The first hour with the small screw", "The garden pulls", "Sand morning 1, the cart", "Sand morning 2, the scoop")); s = open(root + "/docs/report/predictions/sand_short.csv").read(); assert s.count("cart free") == 6 and s.count("one scoop") == 5 and s.count("cart locked") == 11
+    r = report(root); assert r.count(X.OPEN) == 1 and all(q in r for q in ("The drill by hand", "The first hour with the small screw", "The garden pulls", "Sand morning 1, the cart", "Sand morning 2, the scoop")); s = open(root + "/docs/report/predictions/sand_short.csv").read(); assert s.count("cart free") == 3 and s.count("one scoop") == 5 and s.count("cart locked") == 11
     assert "3 January 2027" in r and "10 January 2027" in r and len(glob.glob(root + "/testkit/data/*.txt")) == 2; m = open(root + "/docs/report/predictions/measured.csv").read(); assert "FIRSTHOUR-900-holds,3,3" in m
     for q in reversed(states): assert go(root, "--undo")[0] == 0 and own(root) == q
     assert own(root) == before
@@ -107,7 +107,7 @@ def test_the_real_folders_are_clean():
 def fill(name, **cells):
     """the empty table with numbers in it: column = [one value for each line]"""
     L = X.EMPTY[name].splitlines(); h = next(i for i, l in enumerate(L) if not l.startswith("#")); head = L[h].split(","); o = L[:h + 1]
-    if name in ("garden", "sand"): L[h + 1:] = sorted((re.sub(r",no\. \d+$", ",", l) for l in L[h + 1:]), key=lambda l: (int(l.split(",")[1]), ("thick stick", "long screw", "middle stick", "cart locked", "cart free", "cart turned").index(l.split(",")[2])))        # here the numbers come piece by piece
+    if name in ("garden", "sand", "sand_old"): L[h + 1:] = sorted((re.sub(r",no\. \d+$", ",", l) for l in L[h + 1:]), key=lambda l: (int(l.split(",")[1]), ("thick stick", "long screw", "middle stick", "cart locked", "cart free", "cart turned").index(l.split(",")[2])))        # here the numbers come piece by piece
     for i, l in enumerate(L[h + 1:]):
         c = l.split(",")
         for k, v in cells.items():
@@ -129,7 +129,7 @@ def test_the_paper_tables(tmp_path):
     m = lambda t, ma=96: look(tmp_path, fill("motor", past_level=["yes", "yes yes yes", t, "yes no no", "no"], ma=[24, 71, ma, 161, ""]))
     assert "GO. The stop number is 96 mA" in m("yes yes yes") and "GO. The stop" in m("yes yes no yes yes yes") and "Not decided" in m("yes no yes yes yes") and "STOP. Try the other" in m("yes no no") and "STOP. Try the other" in m("yes yes no yes no yes") and "there is no stop number" in m("yes yes yes", "")
     assert "8 of 8 rounds" in look(tmp_path, fill("salt", blocked=[340, 372, 325, 350, 310, 330, 365, 298], turning=[165, 180, 142, 160, 155, 171, 188, 149]))
-    s = look(tmp_path, fill("sand", kg_first_5cm=[5.2, 2.6, ""] * 6, end=["out", "out", ""] * 6).replace("# two litres showed: ", "# two litres showed: 2.0 kg").replace("# cart and load kg: ", "# cart and load kg: 5").replace("loose down to cm: ", "loose down to cm: 20")); assert "12 pulls, 6 whole rounds" in s and "Turned wheels were not pulled." in s
+    s = look(tmp_path, fill("sand_old", kg_first_5cm=[5.2, 2.6, ""] * 6, end=["out", "out", ""] * 6).replace("# two litres showed: ", "# two litres showed: 2.0 kg").replace("# cart and load kg: ", "# cart and load kg: 5").replace("loose down to cm: ", "loose down to cm: 20")); assert "12 pulls, 6 whole rounds" in s and "Turned wheels were not pulled." in s
     d = look(tmp_path, fill("drill", mm40=[34, 28, 31, 6, 4, 5, 58, 60, 55, 24, 12, 26], going=y * 3 + n * 3 + y * 4 + n + y, pull_kg=[.8, 1.1, .9, "", "", "", 1.6, 1.4, 1.9])); assert "Plan YES" in d and "it held 0.8, 1.1, 0.9 kg (150 g)" in d
 def test_a_round_done_again_counts_once(tmp_path):
     t = fill("garden", kg_first_5cm=[6.4, 5.2, 4.8] * 2 + [5.9, "", 4.4] + [6.4, 5.2, 4.8] * 3, end=["out"] * 7 + ["other"] + ["out"] * 10) + "settled soil,3,thick stick,6.2,,out,again\nsettled soil,3,long screw,5.6,,out,again\nsettled soil,3,middle stick,4.7,,out,again\n"
@@ -145,7 +145,7 @@ def test_day_two_comes_on_a_second_photo(root, tmp_path):
     assert "12 tries" in X.run([give(tmp_path, "c.csv", fill("drill", mm40=y, going=g))], root) and "21 tries" in X.run([give(tmp_path, "d.csv", fill("drill", mm40=y + [30] * 9, going=g + ["yes"] * 9))], root)
 def test_an_empty_box_gives_no_result(tmp_path):
     s = look(tmp_path, fill("salt", blocked=[340, 372, "", 350, 310, 330, 365, 298], turning=[165, 180, 142, 160, 155, 171, 188, 149])); assert "7 of 8 rounds" in s and "No result yet" in s and "really help" not in s and "the box blocked is empty" in s
-    s = look(tmp_path, fill("sand", kg_first_5cm=[5.2, "", ""] + [5.2, 2.6, ""] * 5, end=["out", "out", ""] * 6)); assert "Round 1, cart free: no number" in s and "11 pulls, 5 whole rounds" in s and "times its weight" not in s
+    s = look(tmp_path, fill("sand_old", kg_first_5cm=[5.2, "", ""] + [5.2, 2.6, ""] * 5, end=["out", "out", ""] * 6)); assert "Round 1, cart free: no number" in s and "11 pulls, 5 whole rounds" in s and "times its weight" not in s
 def test_the_page_for_the_photo_names_every_table():
     t = open(REAL + "/docs/build/WHEN_A_PHOTO_COMES.md", encoding="utf-8").read(); assert all(f"`{n}`" in t for n in X.EMPTY)
 def test_the_photo_maker_keeps_its_photos_out_of_the_project(tmp_path):
@@ -180,13 +180,37 @@ def test_an_unfinished_test_gives_no_fact_to_use(root, tmp_path):
 CART = dict(L=[5.2, 4.7, 5.4, 5.6, 4.9, 5.3], F=[2.7, 3.0, 2.5, 3.2, 2.8, 2.6], T=[.9, 1.2, .8, 1.3, 1.0, .8])
 def beach(T=CART["T"], k=1, skip=(), top="", **head):
     """a filled long page of sand morning 1"""
-    h = dict({"two litres showed": "2.0 kg", "helper_push_kg": "0.8", "cart and load kg": "5.1", "dry and loose down to cm": "20"}, **{a.replace("_", " ") if a != "helper_push_kg" else a: b for a, b in head.items()}); v = [f"{x * k:.1f}" for r in zip(CART["L"], CART["F"], T) for x in r]; t = fill("sand_long", kg_first_5cm=["" if i in skip else x for i, x in enumerate(v)], end=["" if i in skip else "out" for i in range(18)])
+    h = dict({"two litres showed": "2.0 kg", "helper_push_kg": "0.8", "cart and load kg": "5.1", "dry and loose down to cm": "20"}, **{a.replace("_", " ") if a != "helper_push_kg" else a: b for a, b in head.items()}); v = [f"{x * k:.1f}" for r in zip(CART["L"], CART["F"], T) for x in r]; t = fill("sand_long_old", kg_first_5cm=["" if i in skip else x for i, x in enumerate(v)], end=["" if i in skip else "out" for i in range(18)])
     for a, b in h.items(): n = t.count(f"# {a}: \n") + t.count(f"# {a}=\n"); assert n == 1, a; t = t.replace(f"# {a}: \n", f"# {a}: {b}\n").replace(f"# {a}=\n", f"# {a}={b}\n")
     return top + t
 def test_the_first_sand_morning(root, tmp_path):
     c, t = go(root, give(tmp_path, "a.csv", beach()), "--day", "2027-01-02"); f = open(root + "/docs/report/measured/FACTS.md").read(); assert c == 0
     for w in ("Locked wheels: 5.3 kg, 1.04 times its weight. Measured, 6 pulls. Guessed before: 5.0 kg, 1.00 times.", "Wheels that roll freely: 2.8 kg, 0.55 times", "Wheels turned by a helper with sticks, only the first 4 cm: 1.8 kg, 0.35 times its weight. Measured, 6 pulls, with the helper's own push of 0.8 kg added"): assert w in t and w in f, w
     assert "0.95 kg on the scale and the helper's push of 0.8 kg, together 1.75" in t and "less than half: the door" in t and "the scoop on sand morning 2" in t and "NOT READY" not in t
+def shore(rounds=6, free=(), top="", form="sand_long", skip=(), T=CART["T"], **head):
+    """sand morning 1 as it is printed since the evening of 24 December: LOCKED and TURNED in every round, FREE wheels only at the end. beach() is the older page, it must still be read"""
+    W = {"cart locked": CART["L"], "cart turned": T, "cart free": free}; o = []
+    for l in X.EMPTY[form].splitlines():
+        c = l.split(",")
+        if c[0] == "dry sand":
+            r, v = int(c[1]), W[c[2]]
+            if r <= (rounds if c[2] != "cart free" else len(free)) and (r, c[2]) not in skip: c[3], c[5] = f"{v[r - 1]:.1f}", "out"
+            l = ",".join(c)
+        o.append(l)
+    t = "\n".join(o) + "\n"; h = dict({"two litres showed": "2.0 kg", "helper_push_kg": "0.8", "cart and load kg": "5.1", "dry and loose down to cm": "20"}, **head)
+    for a, b in h.items(): t = t.replace(f"# {a}: \n", f"# {a}: {b}\n").replace(f"# {a}=\n", f"# {a}={b}\n")
+    return top + t
+def test_locked_and_turned_are_the_round_and_free_is_extra(root, tmp_path):
+    for form in ("sand", "sand_long"):
+        s = look(tmp_path, shore(form=form)); assert "12 pulls, 6 whole rounds" in s and "less than half: the door" in s and "locked wheels needed 2.9 times as much pull as wheels turned by a helper: more in 6 of 6 rounds" in s and "free" not in s.split("NUMBERS FOR")[0].lower().replace("free wheels, or", "") and "NOT READY" not in s, s
+        s = look(tmp_path, shore(form=form, free=(2.7, 3.0, 2.5))); assert "15 pulls, 6 whole rounds" in s and "a hint for the report, no yes and no no" in s and "Only a hint: pulled at the end" in s and "Extra, FREE wheels: 2.7, 3, 2.5" in s and "free wheels needed" not in s and "as free wheels" not in s, s
+    s = look(tmp_path, shore()); assert "- Round 1: 5.2, 0.9" in s and "- Round 2: 1.2, 4.7" in s                      # the order of page 12
+    for n in (4, 5):
+        assert f"{n} of 6 rounds. Is the morning over" in look(tmp_path, shore(n)); s = look(tmp_path, shore(n, top="# ended: dry sand\n")); assert f"What it means: {n} of 6 rounds, ended early: " in s and "Locked wheels: " in s, s
+    assert "Ended after 3 of 6: no answer, 3 rounds kept." in look(tmp_path, shore(3, top="# ended: dry sand\n")) and "3 of 6 rounds, go on" in look(tmp_path, shore(3))
+    s = look(tmp_path, shore(skip=((4, "cart locked"),))); assert "round 4, locked" in s and "5 of 6 rounds. Is the morning over" in s
+    s = look(tmp_path, shore(free=(2.7,))); assert "6 whole rounds" in s and "less than half: the door" in s                                    # one free pull spoils nothing
+    c, t = go(root, give(tmp_path, "a.csv", shore(4, top="# ended: dry sand\n")), "--day", "2027-01-02"); r = open(root + "/docs/report/predictions/RESULT.md").read(); assert c == 0 and re.search(r"\| SAND-turned \|.*inside", r) or "SAND-turned" in r
 def test_turned_wheels_are_no_easier(root, tmp_path):
     c, t = go(root, give(tmp_path, "a.csv", beach(T=[2.8, 2.4, 3.1, 2.6, 3.0, 2.5]))); assert c == 0 and "half or more: a light anchor is most likely not worth building" in t and "no scoop on sand morning 2, do not print it" in t
     s = look(tmp_path, beach(T=[1.8, 1.9, 1.7, 1.8, 1.9, 1.7])); assert "too close to call" in s and "not worth" not in s
@@ -198,7 +222,8 @@ def test_a_sand_morning_with_traps(root, tmp_path):
     s = look(tmp_path, beach(skip=(10,))); assert "Is the morning over (10 o'clock, rain, something broke)? Then this counts" in s and "Locked wheels:" not in s and not re.search(r"5\.3|clearly", s.split("SAND MORNING")[1])
     for top in ("# no more rounds\n", "# ended: dry sand\n"):
         s = look(tmp_path, beach(skip=(10,), top=top)); assert "What it means: 5 of 6 rounds, ended early: " in s and "Locked wheels: 5.2 kg" in s and all("5 of 6 rounds, ended early." in l for l in s.splitlines() if l.startswith(("- Locked wheels", "- Wheels", "- Round by round"))) and "go on," not in s, s
-        s = look(tmp_path, beach(skip=(10, 13), top=top)); assert "Ended after 4 of 6: no answer, 4 rounds kept." in s and "Locked wheels" not in s
+        s = look(tmp_path, beach(skip=(10, 13), top=top)); assert "What it means: 4 of 6 rounds, ended early: " in s and "Locked wheels: " in s and "Round by round" in s
+        s = look(tmp_path, beach(skip=(7, 10, 13), top=top)); assert "Ended after 3 of 6: no answer, 3 rounds kept." in s and "Locked wheels" not in s
     c, t = go(root, give(tmp_path, "a.csv", beach(skip=(10,), top="# ended: dry sand\n")), "--replace"); assert c == 0 and "| SAND-" in open(root + "/docs/report/predictions/RESULT.md").read()
     s = look(tmp_path, beach(dry_and_loose_down_to_cm="5")); assert "below 5 cm it was damp" in s and "times its weight" not in s and "Do not tap Done" in s
     s = look(tmp_path, beach(k=2.20462, two_litres_showed="4.4 lb")); assert "changed all numbers to kg" in s and re.search("Locked wheels: 5.[23] kg", s) and "push of 0.8 kg" in s
@@ -230,7 +255,7 @@ def test_a_verdict_carries_its_limit(root, tmp_path):
     assert "**Plan NO.** One drill, turned by hand" in top and "The dart itself was not tried" in top and "needed MORE pull than free wheels in 6 of 6 rounds" in top and "about 34 N" in top and "hold about 30 N at best (calculated" in top and "{" not in top and "We have not answered it" in top
 def test_page_12_with_turned_wheels(root, tmp_path):
     """one number for each pull, and the helper's push in the date line"""
-    t = fill("sand", kg_first_5cm=[x for r in zip(CART["L"], CART["F"], CART["T"]) for x in r], end=["out"] * 18, note=["", "", "slow"]); 
+    t = fill("sand_old", kg_first_5cm=[x for r in zip(CART["L"], CART["F"], CART["T"]) for x in r], end=["out"] * 18, note=["", "", "slow"]); 
     for a, b in (("# two litres showed: ", "2.0"), ("# helper_push_kg=", "0,8"), ("# cart and load kg: ", "5,1"), ("# dry and loose down to cm: ", "20")): assert t.count(a + "\n") == 1; t = t.replace(a + "\n", a + b + "\n")
     c, o = go(root, give(tmp_path, "a.csv", t), "--day", "2027-01-02"); assert c == 0 and "together 1.75" in o and "less than half" in o and "round 1: marked \"slow\"" in o and "Wheels turned by a helper with sticks, only the first 4 cm: 1.8 kg" in o
 def slip(day="2026-12-29", held=("5",) * 3, ruler=""):
@@ -301,7 +326,7 @@ def test_the_letter_is_ready_or_says_why_not(tmp_path):
     for k in ("two_litres_showed", "cart_and_load_kg", "dry_and_loose_down_to_cm", "helper_push_kg"): L = lines(beach(**{k: ""})); assert len(L) == 1 and "No answer yet. Missing:" in L[0]              # empty is not the same as not measured
     L = lines(beach(cart_and_load_kg="not measured")); assert bad(L) == [True] * 4 + [False] and "times its weight" not in L[1]
     assert bad(lines(beach(dry_and_loose_down_to_cm="not measured"))) == [False] + [True] * 4
-    for t in (cut(beach(), [5, 6]), "# no more rounds\n" + cut(beach(), [5, 6]), beach(dry_and_loose_down_to_cm="5")): L = lines(t); assert len(L) == 1 and L[0].startswith("NOT READY") and not re.search(r"\d kg", L[0])
+    for t in (cut(beach(), [5, 6]), "# no more rounds\n" + cut(beach(), [4, 5, 6]), beach(dry_and_loose_down_to_cm="5")): L = lines(t); assert len(L) == 1 and L[0].startswith("NOT READY") and not re.search(r"\d kg", L[0])
     assert "turned wheels were not pulled" in " ".join(lines("\n".join(l for l in beach().splitlines() if "cart turned" not in l) + "\n"))
     t = beach()
     for a in ("5.4", "4.7", "5.6"): t = t.replace(f"cart locked,{a},,out", "cart locked,15,,limit", 1)
@@ -426,10 +451,10 @@ def test_the_sand_evenings_typed_on_the_phone_page(tmp_path):
         return o, r
     (a, b), _ = play("full", "full"); assert a == b and "It weighs 5.1 kg" in a and "stays open" in a
     (a,), _ = play("bare"); assert "No answer yet. Missing: what the scale showed" in a and "cart and load" in a and "how many cm deep" in a and "helper's push" in a and "Next, tonight" in a and "door" not in a and not re.search(r"\d kg", a)
-    (a,), _ = play("hole"); assert "5 of 6 rounds" in a and "nothing in the table for round 4, free" in a and "stays open" not in a
+    (a,), _ = play("hole"); assert "5 of 6 rounds" in a and "nothing in the table for round 4, turned" in a and "stays open" not in a
     (a,), _ = play("four_cm", code=1); assert "4 is the way in cm" in a
     (a,), _ = play("pounds"); assert "pounds (lb), so I changed all numbers" in a and "5.3 kg (wheels locked)" in a
-    (a, b), r = play("void_one", "void_two"); assert "5.3 kg (wheels locked), 2.8 kg (wheels free), 1.8 kg" in a and b.startswith("Sand morning 2, the scoop: 10 pulls in 5 rounds") and "stays in the race" in b
+    (a, b), r = play("void_one", "void_two"); assert "5.3 kg (wheels locked), 1.8 kg" in a and b.startswith("Sand morning 2, the scoop: 10 pulls in 5 rounds") and "stays in the race" in b
     h = open(r + "/docs/report/measured/LOGBOOK_FACTS.html").read(); assert "cart, 2 January 2027<" in h and "scoop, 9 January 2027<" in h and "fell over" in h                                # the first morning keeps its own day
 def test_the_ten_drops_go_on_another_evening(root, tmp_path):
     f = lambda b, a="": fill("drops", dropped=[*a, *[""] * (10 - len(a))], set_by_hand=[*b, *[""] * (10 - len(b))]); G = lambda t, *k: go(root, give(tmp_path, "d.csv", t), "--day", "2026-12-27", *k)
@@ -484,4 +509,4 @@ def test_the_empty_tables_go_as_the_boxes_go(tmp_path):
     subprocess.run(["pdftotext", "-layout", REAL + "/docs/build/thin/THIN_FOLDER.pdf", str(tmp_path / "t.txt")], check=True); P = open(tmp_path / "t.txt").read().split("\f"); W = dict(THICK="thick stick", LONG="long screw", MIDDLE="middle stick")
     boxes = [(W[a], int(b), int(c)) for a, b, c in re.findall(r"(THICK|LONG|MIDDLE)\s+no\. (\d+)/(\d+)", P[7])]; assert len(boxes) == 18
     for name, k, more in (("garden", 1, 0), ("garden_two", 2, 6)): T_ = [l.split(",") for l in X.EMPTY[name].splitlines() if l.startswith("settled")]; assert [(c[2], int(c[6][4:])) for c in T_] == [(b[0], b[k]) for b in sorted(boxes, key=lambda b: b[1])] and [int(c[1]) for c in T_] == [r + more for r in range(1, 7) for _ in range(3)]
-    o = [re.search(rf"{n} pull((?:\s+[LFT])+)\s*$", P[11], re.M)[1].split() for n in ("first", "second", "third")]; T_ = [l.split(",")[2][5].upper() for l in X.EMPTY["sand"].splitlines() if l.startswith("dry sand")]; assert T_ == [x for m in zip(*o) for x in m] and len(T_) == 18
+    o = [re.search(rf"{n} pull((?:\s+[LFT])+)\s*$", P[11], re.M)[1].split() for n in ("first", "second")]; assert re.search(r"at the end\s+F\s+F\s+F\s", P[11]); T_ = [l.split(",")[2][5].upper() for l in X.EMPTY["sand"].splitlines() if l.startswith("dry sand")]; assert T_ == [x for m in zip(*o) for x in m] + ["F"] * 3 and len(T_) == 15

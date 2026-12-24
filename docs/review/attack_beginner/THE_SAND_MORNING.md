@@ -85,3 +85,33 @@ Page 11 was the four drill ends. They decide nothing before the hand-in (DOES_IT
 | Jar without a name, hot car, pins left in the sand | step 7, "Home" |
 
 Every reader found the strong tape unused. It stays: it is there for a pin that breaks. Page 10 disturbed nobody and is unchanged. **Lost for this:** page 11 has smaller letters (10.6 points instead of 11.5). It is read at the table. The new pages were not played again.
+
+## Is six rounds a wrong plan? Four are enough
+
+CALCULATED from guesses, nobody has pulled ([four_rounds.py](../../next_version/which_ground/four_rounds.py), [four_rounds.txt](../../next_version/which_ground/four_rounds.txt)). The minutes are those of the three readers.
+
+| Of 100 mornings, done are at least | 4 rounds | 5 | 6 |
+|---|---|---|---|
+| three pulls a round, as it was | 92 | 70 | 31 |
+| the same, helper one hour late | 44 | 5 | 0 |
+| two pulls a round, locked and turned | 99 | 97 | 89 |
+| the same, helper one hour late | 87 | 63 | 31 |
+| **only turned, locked first and last: the page now** | 100 | 100 | 100 |
+| **the same, helper one hour late** | 100 | 98 | 94 |
+
+| Two equal pulls differ by 30 % | 4 rounds | 5 | 6 |
+|---|---|---|---|
+| Machine, truth 1.7 kg (our guess): possible / too close / none | 79 / 21 / 0 | 80 / 20 / 0 | 80 / 20 / 0 |
+| Machine, truth 3.0 kg | 0 / 30 / 69 | 0 / 31 / 68 | 0 / 29 / 71 |
+| Locked : free, wrong yes / yes is missed | 1.6 / 39 | 0.7 / 45 | 1.3 / 22 |
+| Locked : turned, wrong yes / yes is missed | 1.9 / 3 | 0.9 / 3 | 1.7 / 0 |
+
+- **The machine does not need more rounds.** The doubt sits in the helper's push, the same in every round.
+- **So the rule is "four count" and no longer "five count",** as before only when the clock, rain or a broken part ended the morning. With four or five rounds all must be over 1. Six stay the goal, because the sixth halves the missed yes for free wheels.
+- **Which pull decides nothing about the machine?** LOCKED and FREE. **Both have left the rounds (decided by the parent session, 24 December, before any pull).** A round is one TURNED pull, the sticks stay on all morning. LOCKED stays as the first and the last pull: under 2.1 kg the cart was hardly stuck and the day says nothing, and the two show if the sand changed. Three FREE pulls come at the end if there is time. 8 pulls, not 18. **Lost:** a yes or no to "do free wheels help?", "how many times easier", and the outside part of the cart paper.
+- **The pins stay in while you dig,** also for TURNED: without them the helper would have to hold the sticks all the time and could not dig.
+- **Sticks at 11 and at 10.** Found by the helper who checked the cart: with the stick tied along the thick spoke and leaning back, the pins miss their holes, and LOCKED could break a thin spoke. Now the stick is tied to the two thin spokes, pins first.
+- **The cart paper keeps its own rule:** under five rounds no result outside.
+- **Weak point:** the minutes are guesses of three readers, and at 40 % difference between equal pulls the wrong yes with four rounds is 3 of 100.
+
+**Four seconds without eyes on the cord:** the film shows cart, cord and scale, and "a jerk or a crack: stop at once" stands in the step.

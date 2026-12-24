@@ -14,7 +14,7 @@
 | The small screw | as the sheet says. It is the other way to hold a rover | First_week.zip, folder sheets, file Small_screw |
 | The four drill ends | not for you, this time is free. **No motor, no battery today:** rest, or write | |
 | Clean the plastic dart | also file the two rear corners. Leg by hand | |
-| Sand day | dry sand in reach: morning 1, only the cart: locked, free, turned. Every anchor needs that number. No sand: a free day | pram or toy truck with 5 kg, or the printed cart, 8 h |
+| Sand day | dry sand in reach: morning 1, only the cart: locked and turned. Every anchor needs that number. No sand: a free day | pram or toy truck with 5 kg, or the printed cart, 8 h |
 | Only with hours left over | garden pull test, rounds 16 to 20: 20 pulls, 1.5 h | `01b_garden_other_six`, 2 h 56, and `PULL_FORM` page 2 |
 | After both hand-ins, not in the calendar | In this order. 1. One drill with its motor, T1 part A (shot 2). 2. The plastic dart turns over with one motor on a cable (ONE_MOTOR). **No battery cell ever goes into the plastic dart**. 3. The black dart, evening by evening (folder 6_LATER_the_real_dart_and_the_rover, file 1_The_black_dart_evening_by_evening) | battery card read, an adult beside you |
 

@@ -37,14 +37,14 @@ def test_other_words_beside_a_box_or_a_box_too_few_stop_it(monkeypatch):
     monkeypatch.setattr(B, "LINE", line); monkeypatch.setattr(B, "NAMES", B.NAMES[1:]); pytest.raises(B.Moved, B.boxes)
 
 
-def test_locked_free_turned_stand_in_the_printed_order():
+def test_locked_and_turned_stand_in_the_printed_order():
     """the page prints another order of pulling in each round: a box belongs to its letter, not to its line. The plan is ORDER in sand_short.py"""
     t = open(os.path.join(H, "../../next_version/which_ground/sand_short.py"), encoding="utf-8").read(); order = eval(re.search(r"^ORDER = (\{.*?\})", t, re.M)[1], {})
-    for r in range(1, 7): assert "".join(sorted("LFT", key=lambda c: KEPT[f"p12.{B.KIND[c]}.{r}"][2])) == order[r], r
+    for r in range(1, 7): assert "".join(sorted("LT", key=lambda c: KEPT[f"p12.{B.KIND[c]}.{r}"][2])) == order[r], r
 
 
 def test_another_table_stops_it(monkeypatch):
     real = B.lines_and_words
     def swapped(a, b):
         monkeypatch.setattr(B, "lines_and_words", lambda p: (lambda f, w: (f, w.replace(a, b, 1)))(*real(p))); pytest.raises(B.Moved, B.boxes)
-    swapped("first pull L", "first pull F"); swapped("second pull", "next pull"); swapped("T, middle one", "L, middle one")
+    swapped("first pull L", "first pull F"); swapped("F F F three", "F F three"); swapped("second pull", "next pull"); swapped("T, middle one", "L, middle one")

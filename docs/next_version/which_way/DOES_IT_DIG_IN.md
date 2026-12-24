@@ -58,25 +58,25 @@ CALCULATED, strict sum, dry sand, slides in x of 100. The hold counts only when 
 3. Pull the thread down with two fingers, slowly, until the **scoop** has moved **10 cm,** or stops by itself.
 4. **Hang the cup on the loop, well above the stool. Let go gently, wait until it hangs still for a moment, and make a pen mark on the thread where it leaves the guide. Count slowly to ten.**
 
-> **Bitten = the mark has moved less than a finger's width (1 cm).** It does not matter how the scoop looks, also on its side. Only upside down, hoop below, is never a bite. The cup runs away at once: not bitten. **In doubt: not bitten.**
+> **Bitten = the mark has moved less than a finger's width (1 cm), and it stands still.** It does not matter how the scoop looks, also on its side. Only upside down, hoop below, is never a bite. The cup runs away at once, or still creeps after ten seconds: not bitten. **In doubt: not bitten.**
 
 It hits a wall, misses the tin, or its nose touches the wall by the guide: again, does not count. Write **1** for bitten, **U** for upside down, **S** for slid.
 
-| | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | Bites, of 10 |
+| | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | Bites |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | **A.** From 30 cm | | | | | | | | | | | ___ |
 | **B.** Set down by hand at the far wall, blade below, nose 5 mm in, then steps 3 and 4 | | | | | | | | | | | ___ |
 | **C.** Like B, 8 g of coins taped on top of the blade, behind the edges | | | | | | | | | | | ___ |
-| **D.** From 1 m, only if you like | | | | | | | | | | | ___ |
+
+**Stop early. 8 bites in a line: enough, you are done.** More tries cannot undo it. **3 misses in a line: over,** 8 of 10 cannot be reached any more, go to the next line. The answer is always the same as with all ten.
 
 - **A: 8 or more: print the big one,** `middle_scoop_sharp_PLA.3mf`, 4.4 h, 118 g. This is a strong yes. Fewer: do B.
 - **B: 8 or more: print the big one.** It is laid down by hand on the sand morning too. It bites, it only does not land well. Fewer: do C.
 - **C: 8 or more: you may print the big one, but it is a weak yes.** The weight for each cm2 counts, and the big one has it. **Fewer: do not print it.**
-- **D decides nothing.** It is only about landing.
 
 **How often this is wrong** (CALCULATED): a scoop that bites half the time passes one row in 5 of 100 tests, and one of the three rows in 16. One that bites 85 of 100 times passes row A in 82, one with 95 in 99.
 
-**Our guess, before any try: 6 of 10 from 30 cm (2 to 9), 6 of 10 from 1 m (2 to 9).** Low, because our two older sums do not agree about this small piece, and because it must also land well. **For the new rule with the cup we keep the same guess: 6 of 10 (2 to 9).**
+**Our guess, before any try: 6 of 10 from 30 cm (2 to 9).** (The guess for drops from 1 m, also 6, stays on the list, but nobody is asked for them any more.) Low, because our two older sums do not agree about this small piece, and because it must also land well. **For the new rule with the cup we keep the same guess: 6 of 10 (2 to 9).**
 
 **Why the cup** (changed on 24 December, before any drop). The first rule was "nose and both front edges under the salt". Two fresh readers judged twelve described ends with it. They said the same in 11, but were less than 80 percent sure in about half: is a heap "under"? A dusting? Half an edge? When does one look? The cup asks only one thing. **Two other fresh readers judged twelve ends with the cup rule: the same in 12 of 12,** and only two of the ends made them unsure. All four read and imagined, nobody dropped anything.
 

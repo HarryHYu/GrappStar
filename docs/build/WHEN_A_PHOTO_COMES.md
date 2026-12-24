@@ -8,7 +8,7 @@ For the AI session that gets it. The student only sends the photo. You read, ask
 |---|---|---|
 | 4, drill by hand | `drill` | 0 to 110 mm, 0 to 3 kg |
 | 8, garden form | `garden` | 0 to 15 kg |
-| 9, up to three tables: cart in salt, scoop pulls, drops | `salt`, `scoop`, `drops` | 5 to 650 g, up to 1000 g, tick or none |
+| 9, up to three tables: cart in salt, scoop pulls, drops | `salt`, `scoop`, `drops` | 5 to 650 g, up to 1000 g; drops: Y, N or empty. A line that ends at 8 Y or at 3 N is finished |
 | 12, sand morning | `sand` | 0 to 15 kg |
 | One motor, step 0 | `motor` | 10 to 400 mA |
 

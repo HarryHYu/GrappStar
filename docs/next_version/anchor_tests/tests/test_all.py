@@ -137,6 +137,13 @@ def test_scoops(tmp_path, n):
     A.chart(p, Q9, str(tmp_path / "c.png"), False); assert (tmp_path / "c.png").stat().st_size > 5000
     with pytest.raises(ValueError, match="60 to 120"): A.read(table(tmp_path, [f"dry sand,1,{n},0.1,,out,"]))
 
+def test_nobody_looks_while_round_twelve_is_typed(tmp_path):
+    """found on 24 December by a player: two rounds spoiled, and the page gave the verdict with the first pull of round 12. The phone page counts the same"""
+    import subprocess, json; T3 = ("thick stick", "long screw", "middle stick"); row = lambda i, n, e="out": f"dug bed,{i},{n},{'' if e == 'stone' else 5 + i / 50},,{e},"
+    L = [row(i, n, "stone" if i in (2, 5) and n == "long screw" else "out") for i in range(1, 12) for n in T3]; seen = []
+    for n in T3:
+        L.append(row(12, n)); f = table(tmp_path, L); py = A.early(A.read(f)[0]); js = subprocess.run(["node", "-e", "const c=require(process.argv[1]),r=c.read(require('fs').readFileSync(process.argv[2],'utf8'));process.stdout.write(c.early(r.pulls))", os.path.join(os.path.dirname(A.__file__), "results/core.js"), str(f)], capture_output=True, text=True, check=True).stdout; assert py == js; seen.append(py)
+    assert "11 of 12 rounds, go on" in seen[0] and "11 of 12 rounds, go on" in seen[1] and seen[2] == ""
 def test_a_film_nobody_has_is_a_missing_pull(tmp_path):
     """found on 24 December by a reader who played both mornings: two empty lines for the thinner stick, and the program said "Finished, no clear winner" without its main comparison"""
     L = lambda gone: [f"dug bed,{i},{n},{k + i / 50},,out," for i in range(1, 13) for n, k in (("thick stick", 5), ("long screw", 9), ("middle stick", 3)) if (i, n) not in gone]

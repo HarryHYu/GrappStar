@@ -684,7 +684,7 @@ def cart_sand_tall():
     cart_sand()
 
 
-def cord_loop(name, pts, mat_, r=1.3):
+def cord_loop(name, pts, mat_, r=1.5):
     """a closed loop of tying cord through the points (mm)"""
     q = np.asarray(pts, float); q = D.resample(np.vstack([q, q[:1]]), 2.0); v, f = D.tube(q, r, 7); return D.obj(name, D.mesh(name, v * 0.001, f, mat_, smooth=60), "BASE")
 
@@ -711,7 +711,7 @@ def sticks():
         else:
             at = ob.data.attributes["scl"]; q = np.empty(len(v), np.float32); at.data.foreach_get("value", q); at.data.foreach_set("value", (q * (1 - 0.7 * k)).astype(np.float32)); v[:, 2] -= k * np.clip(v[:, 2] + 0.006, 0, None) * o("flat", 0.85); ob.data.vertices.foreach_set("co", v.ravel())
         ob.data.update()
-    orange = G.pla("shoe_orange", "#ff6a13", 0.42); twine = G.plain("twine", (0.55, 0.50, 0.40, 1), 0.85, 0.2)
+    orange = G.pla("shoe_orange", "#ff6a13", 0.42); twine = G.plain("twine", (0.36, 0.27, 0.15, 1), 0.9, 0.15)
     heel = ax + o("reach", 200.0) - sole_l / 2; ys = [mid - o("side", 280.0), mid + o("side", 280.0)]; S_ = T((chan_l, 0, floor + 0.2)) @ Rot((0, 1, 0), tilt) @ T((-chan_l, 0, 0)); back = o("back", 45.0) - heel      # the stick in the shoe's frame; it reaches back to x = 45 in the scene
     axis = lambda x: (S_ @ [x, 0, 11.0, 1])[:3]                       # the middle of the stick at the shoe's x
     zs = []
@@ -722,7 +722,7 @@ def sticks():
         for k, hx in enumerate((h1, h2)):
             top = axis(hx)[2] + 12.5
             for n, dx in enumerate((-4.5, -1.5, 1.5, 4.5)):
-                q = [(hx + dx, -sole_w / 2 - 1.5, 8.0), (hx + dx, -20.5, 9.5), (hx + dx, -13.0, top), (hx + dx, 13.0, top), (hx + dx, 20.5, 9.5), (hx + dx, sole_w / 2 + 1.5, 8.0), (hx + dx, 0, 8.0)]; cord_loop(f"tie_shoe{k}{n}", np.array(q) + [heel, y, z], twine)
+                q = [(hx + dx, -19.6, 8.0), (hx + dx, -19.6, top - 6.0), (hx + dx, -12.5, top), (hx + dx, 12.5, top), (hx + dx, 19.6, top - 6.0), (hx + dx, 19.6, 8.0), (hx + dx, 0, 8.0)]; cord_loop(f"tie_shoe{k}{n}", np.array(q) + [heel, y, z], twine)
     zm = float(np.mean(zs)); rail = lambda x: float(np.interp(x, [-268, -88, 92], [110, 86, 110])) - O2.SINK
     for name, x, over, ylash in (("bar_rear", 68.0, rail(68.0 - 66.0), 153.0), ("bar_front", 256.0, 98.0 - O2.SINK, 100.0)):      # two cross sticks on top of the long ones, tied up to the rover
         a = axis(x - heel); zb = zm + a[2] + 11.0; b = D.Build(); b.box((x - 11, ys[0] - 24, zb), (x + 11, ys[1] + 24, zb + 22), cross, 1.6, 3); b.make(name, "BASE")
@@ -741,7 +741,7 @@ def sticks():
 @shot
 def sticks_tall():
     """the same for a phone: 1080 x 1920"""
-    for k, v in (("cam", "1.45,-1.50,0.36"), ("tgt", "0.19,-0.08,0.31"), ("lens", "64")): OPT.setdefault(k, v)
+    for k, v in (("cam", "0.50,-2.25,0.22"), ("tgt", "0.072,-0.08,0.36"), ("lens", "54"), ("clear", "2.5")): OPT.setdefault(k, v)
     sticks()
 
 

@@ -89,7 +89,7 @@ function jobs(){
  var k=DAY.indexOf(size),L=[D.drill].concat(D.tasks).filter(open_).filter(function(t){return DAY.indexOf(t.size)<=k}),now=[],late=[],shut=[];
  function here(t){return t.size==size||t.also==size}
  function rank(t){var p=plan(t),end=t.ends&&dat(t.ends)-new Date()<3*864e5;
-  if(size=="10")return t.id=="mail"?0:t.id=="adult"?.5:t.id=="go"||t.id=="chand"?1:t.id=="sign"?2:5;
+  if(size=="10")return t.id=="mail"?0:t.id=="adult"||t.id=="plans"?.5:t.id=="go"||t.id=="chand"?1:t.id=="sign"?2:5;
   if(end)return 0;if(t.id=="chand"&&p)return.5;if(t.size=="10")return 9;if(t.id=="drill")return S.part&&S.partday==iso(new Date())?9.5:1;if(p&&t.am)return 2;if(t.am&&!notnow(t)&&/garden/.test(t.id))return 3;if(p)return 4;if(t.ends)return 5;if(t.am&&!notnow(t))return 6;return here(t)?7:8}
  L.map(function(t,i){return[rank(t),i,t]}).sort(function(a,b){return a[0]-b[0]||a[1]-b[1]}).forEach(function(x){var t=x[2];if(missing(t).length){if(here(t)||t.am)shut.push(t)}else if(notnow(t))late.push(t);else now.push(t)});return{now:now,late:late,shut:shut}}
 function pagelink(t){var w=t.page=="pull"?"Garden pull test":"Small tests",u=D.pages[t.page];return u?link("Type the numbers here: "+w,u):t.page=="pull"?el("p","dim","The link to the phone page Garden pull test is in your calendar page."):null}
@@ -103,24 +103,24 @@ function job(t){
  var DO=t.do.concat(which()=="diamond"&&t.do2||[]);if(t.dodoor&&S.door)DO=[t.dodoor[S.why]||t.dodoor[S.door]].concat(DO);if(t.id=="dart"&&!S.door)DO=["The drill test is not done yet? Do it first, it needs a loose drill."].concat(DO);if(t.id=="drill"&&!done("t:sign"))DO=["<b>First sign:</b> read page 2. Your guess and your initials go into the box on page 4, before the drill touches the ground."].concat(DO);uls(c,"Take",t.take);uls(c,"Do",DO);function more(h,a,x){var d=el("details");d.append(el("summary","",h));var u=el("ul");a.forEach(function(x){u.append(el("li","",x))});d.append(u);if(x)d.append(x);c.append(d);return d}
  more("When to stop, all of it",t.stop).dataset.more="stop";more("What to write, and where exactly",t.put,t.page?pagelink(t):null).dataset.more="put";
  var s=el("div","sheets");t.sheets.forEach(function(x){s.append(link(x[0],x[1]))});if(/chat/.test(t.put1))s.append(el("p","dim",D.chat));c.append(s);
- if(t.broke){var b=btn("oops","Something broke",function(){fault(t)});c.append(b)}
  if(t.id=="drill"&&S.part)c.insertBefore(el("p","warn",S.part=="partbed"?"<b>Go on:</b> only the lines of loose soil on page 4 are missing. A bucket under a roof will do.":"<b>Go on:</b> only the empty lines of page 4 are missing."),c.children[2]);
- var f=el("div","foot");f.append(el("p","stop1","STOP: "+t.stop1),el("p","put1","<b>Write down:</b> "+t.put1),t.id=="drill"?btn("done","Finished, or stopping for today",function(){fin=["a"];drawDo();top_()}):btn("done","Done",function(){if(D.ask[t.id]){asking=t.id;picked=null;drawDo();top_();return}if(!jump)at=0;jump=null;put("t:"+t.id,1);top_()}));c.append(f);return c}
-var told=false;function tells(){return[D.drill].concat(D.tasks).filter(function(t){return mine(t)&&!done("t:"+t.id)&&fits(t)&&!missing(t).filter(function(k){return k[0]=="t"}).length&&!(t.id=="drops"&&noscoop())}).sort(function(a,b){function r(t){return plan(t)?0:t.am?1:2}return r(a)-r(b)})}
+ var f=el("div","foot");f.append(el("p","stop1","STOP: "+t.stop1),el("p","put1","<b>Write down:</b> "+t.put1),t.id=="drill"?btn("done","Finished, or stopping for today",function(){fin=["a"];drawDo();top_()}):btn("done","Done",function(){if(D.ask[t.id]){asking=t.id;picked=null;drawDo();top_();return}if(!jump)at=0;jump=null;last="t:"+t.id;put(last,1);top_()}));c.append(f);return c}
+function noplans(){return D.plans[0]+D.plans[done("t:adult")?2:1]+D.plans[3]}
+var last=null,told=false;function tells(){return[D.drill].concat(D.tasks).filter(function(t){return mine(t)&&!done("t:"+t.id)&&fits(t)&&!missing(t).filter(function(k){return k[0]=="t"}).length&&!(t.id=="drops"&&noscoop())}).sort(function(a,b){function r(t){return plan(t)?0:t.am?1:2}return r(a)-r(b)})}
 /* the answer of a test: one question, then what it means */
 var asking=null,picked=null;
 function askcard(){var j=asking,n=D.ask[j],c=el("div","card top");c.dataset.ask=j;
  function out(){asking=picked=null}
  if(!picked){c.append(el("span","chip g",T["t:"+j].t),el("h3","big",n.q),el("p","",n.look));var o=el("div","doors");n.a.forEach(function(x){var b=btn("",x.t,function(){picked=x;drawDo();top_()});b.dataset.k=x.k;b.setAttribute("aria-pressed",S["a:"+j]==x.k);o.append(b)});c.append(o)}
  else{c.dataset.said=picked.k;c.append(el("h3","big",picked.t));picked.say.forEach(function(x){c.append(el("p","",x))});if(!picked.open)c.append(el("p","","<b>Send into the chat:</b> a photo of the page with the numbers. Empty boxes are fine."));
-  c.append(btn("done",picked.open?"Back to the jobs":"Sent. What comes next?",function(){if(picked.open){delete S["t:"+j];delete S["a:"+j]}else{S["t:"+j]=1;S["a:"+j]=picked.k}out();jump=null;at=0;save();draw();top_()}))}
+  c.append(btn("done",picked.open?"Back to the jobs":"Sent. What comes next?",function(){if(picked.open){delete S["t:"+j];delete S["a:"+j]}else{S["t:"+j]=1;S["a:"+j]=picked.k;last="t:"+j}out();jump=null;at=0;save();draw();top_()}))}
  var b=btn("tick","Back",function(){if(picked)picked=null;else out();drawDo();top_()});b.style.marginTop="12px";c.append(b);return c}
 /* Finished? The rule of page 5, one question at a time. Then what it means, what to send, what comes next */
 var fin=null;
 function finish(){var i=fin[fin.length-1],n=D.fin[i],c=el("div","card top");c.dataset.fin=i;
  if(n.q){c.append(el("span","chip g","Page 4 beside you"),el("h3","big",n.q),el("p","",n.look));var a=el("div","ans");["yes","no"].forEach(function(k){var b=btn("",k=="yes"?"Yes":"No",function(){fin.push(n[k]);drawDo();top_()});b.dataset.a=k;a.append(b)});c.append(a);var b=btn("tick","Back",function(){fin.pop();if(!fin.length)fin=null;drawDo();top_()});b.style.marginTop="12px";c.append(b);return c}
- c.append(el("h3","big",n.t));n.say.forEach(function(x){c.append(el("p","",x))});c.append(el("p","warn",D.send));c.append(el("p","dim",D.chat));
- if(n.door){var d=D.doors.filter(function(d){return d.id==n.door})[0],p=el("p","","On pages 5 and 6 of the thin folder this is <b>door "+n.door.toUpperCase()+"</b>. Your plan: ");p.append(link(d.plan[0],d.plan[1]));c.append(p)}
+ c.append(el("h3","big",n.t));n.say.forEach(function(x){c.append(el("p","",x))});c.append(el("p","warn",D.send));
+ if(n.door){var d=D.doors.filter(function(d){return d.id==n.door})[0],p=el("p","","<b>What now?</b> Your plan: ");p.append(link(d.plan[0],d.plan[1]));c.append(p)}
  c.append(el("p","","Enough for today? That is fine. The next job is here tomorrow too."));
  if(n.part){var g=btn("next2","Sent. I go on with these lines now",function(){S.part=i;delete S.partday;S["t:sign"]=1;fin=null;at=0;save();draw();top_()});g.id="goon";c.append(g)}
  c.append(btn("done",n.part?"Sent. Enough of the drill for today":"Sent. What comes next?",function(){if(n.door){S.door=n.door;S.why=i;delete S.part;delete S.noread;S["t:sign"]=1}else{S.part=i;S.partday=iso(new Date());S["t:sign"]=1}fin=null;at=0;save();draw();top_()}));
@@ -129,27 +129,28 @@ function top_(){($("nocard")||jump&&document.querySelector("#list [data-task]")|
 function doors(){var o=el("div","doors");D.doors.forEach(function(d){var b=btn("",d.t,function(){S.door=d.id;S.why=d.id;delete S.part;delete S.noread;at=0;save();draw();top_()});b.append(el("small","",d.say));b.setAttribute("aria-pressed",S.door==d.id);b.dataset.door=d.id;o.append(b)});return o}
 function drawDo(){
  var g=$("seg"),l=$("list");g.innerHTML="";l.innerHTML="";g.className=size?"seg":"seg open";drawWay();
- SIZE.forEach(function(x){var b=btn("",x[1],function(){size=x[0];at=0;jump=null;fin=asking=picked=null;told=false;drawDo();top_()});b.setAttribute("aria-pressed",size==x[0]);b.dataset.size=x[0];g.append(b)});
+ SIZE.forEach(function(x){var b=btn("",x[1],function(){size=x[0];at=0;jump=null;fin=asking=picked=last=null;told=false;drawDo();top_()});b.setAttribute("aria-pressed",size==x[0]);b.dataset.size=x[0];g.append(b)});
  $("ask").hidden=false;g.style.display="";
  /* the day of a NO: three lines and a button before everything else, also before the question for the time. Two of three tired readers had not found them behind it */
  if(S.door=="no"&&!S.noread&&!done("t:again")&&!jump&&!fin&&!asking&&!told&&!$("do").hidden){$("ask").hidden=$("first").hidden=true;g.style.display="none";var nc=el("div","card top");nc.id="nocard";nc.append(el("h3","big",D.no.t));D.no.say.forEach(function(x){nc.append(el("p","",x))});var ng=btn("done",D.no.go,function(){S.noread=1;save();size=size||"2h";jump="again";drawDo();top_()});var n2=el("small","",D.no.go2);n2.style.cssText="display:block;font-weight:400";ng.append(n2);nc.append(ng);var nr=btn("tick",D.no.rest,function(){S.noread=1;save();drawDo();top_()});nr.style.marginTop="12px";nc.append(nr);l.append(nc);return}
  /* a job that is done but not on the screen now (another hour, another length, not its day): it can be told here */
- if(told){var tc=el("div","card top");tc.id="told";tc.append(el("h3","big","Which job did you do?"));var td=el("div","doors");tells().forEach(function(t){var b=btn("",t.t,function(){told=false;if(t.id=="drill"){size=size||"2h";fin=["a"]}else if(D.ask[t.id]){size=size||"2h";asking=t.id;picked=null}else{at=0;jump=null;S["t:"+t.id]=1;save();draw();top_();return}drawDo();top_()});b.dataset.tell=t.id;td.append(b)});tc.append(td);var tb=btn("tick","Back",function(){told=false;drawDo();top_()});tb.style.marginTop="12px";tc.append(tb);l.append(tc);return}
- if(!fin&&!asking){var dd=btn("tick","I did a job. Tell the page",function(){told=true;fin=asking=picked=null;drawDo();top_()});dd.id="didit";l.append(dd)}
- if(!size){l.append(el("p","dim","Tap one. You get one job."));return}
+ if(told){var tc=el("div","card top");tc.id="told";tc.append(el("h3","big","What did you do?"));var td=el("div","doors");queue().slice(0,4).forEach(function(p){var b=btn("","Printed: "+p.t,function(){told=false;last="p:"+p.id;put(last,1);top_()});b.dataset.printed=p.id;td.append(b)});tells().forEach(function(t){var b=btn("",t.t,function(){told=false;if(t.id=="drill"){size=size||"2h";fin=["a"]}else if(D.ask[t.id]){size=size||"2h";asking=t.id;picked=null}else{at=0;jump=null;last="t:"+t.id;S[last]=1;save();draw();top_();return}drawDo();top_()});b.dataset.tell=t.id;td.append(b)});tc.append(td);var tb=btn("tick","Back",function(){told=false;drawDo();top_()});tb.style.marginTop="12px";tc.append(tb);l.append(tc);return}
+ if(!fin&&!asking){var dd=btn("tick","I did a job or a print. Tell the page",function(){told=true;fin=asking=picked=null;drawDo();top_()});dd.id="didit";l.append(dd)}
+ if(!size)return;
  var J=jobs();if(at>=J.now.length)at=0;var t=jump?T["t:"+jump]:J.now[at];cur=t;
  var i=btn("tick","Rain, or 35 degrees: only inside",function(){inside=!inside;at=0;drawDo()});i.id="inside";i.setAttribute("aria-pressed",inside);
  if(fin){l.append(finish());return}if(asking){l.append(askcard());return}
+ if(last&&S[last]&&!fin&&!asking){var un=el("p","dim lead","\u2713 "+T[last].t+" ");un.id="undo";un.append(btn("tick","No, not done",function(){var k=last;last=null;delete S["a:"+k.slice(2)];put(k,0);top_()}));l.append(un)}
  open1().forEach(function(j){var b=btn("first1","<b>One answer is missing:</b> "+T["t:"+j].t,function(){asking=j;drawDo();top_()});b.dataset.missing=j;l.append(b)});
  if(S.door){var d=D.doors.filter(function(d){return d.id==S.door})[0],p=el("p","dim","The drill test: <b>"+d.t.toLowerCase()+"</b>. ");p.append(link("Your plan: "+d.plan[0],d.plan[1]));p.id="plan";l.append(p)}
  var M=T["t:mail"];if(size!="10"&&open_(M)&&!jump){var m=btn("first1","<b>First, ten minutes:</b> "+M.t,function(){jump="mail";drawDo();top_()});m.append(el("small","","STOP: "+M.stop1));m.dataset.jump="mail";l.append(m)}
  var P=queue().filter(function(p){return!isLate(p)})[0];function free(){if(P&&!jump){var pr=btn("next2","Is the printer free? "+P.t+", "+hm(P.min)+", ready about "+clock(new Date(+new Date()+P.min*6e4)),function(){$("print").open=true;$("print").scrollIntoView({block:"start"})});pr.id="free";pr.append(el("small","","Only when somebody is at home and awake until then"));l.append(pr)}}
  /* until the garden pieces are printed the printer comes before the job */
  /* the day of the garden without the cable plans */
- if(!done("t:adult")&&D.tasks.some(function(x){return/garden/.test(x.id)&&plan(x)&&!done("t:"+x.id)})&&hour(new Date())<15&&!jump)l.append(el("p","warn lead","<b>No garden today.</b> "+D.plans));
- var AM=hour(new Date())>=15?D.tasks.filter(function(t){return t.am&&open_(t)&&(tomorrow(t)||size=="day")}).sort(function(a,b){return(tomorrow(b)?1:0)-(tomorrow(a)?1:0)}):[],G=AM.filter(function(t){return!missing(t).length})[0];if(!G&&AM.some(function(t){return tomorrow(t)&&missing(t).indexOf("t:adult")>=0}))l.append(el("p","warn lead","<b>Garden tomorrow?</b> "+D.plans));function eve(){if(G)l.append(el("p","warn"+(tomorrow(G)?" lead":""),"<b>Tomorrow at 6?</b> "+G.t+". "+D.am));}if(G&&tomorrow(G)&&!jump)eve();
+ if(!done("t:plans")&&D.tasks.some(function(x){return/garden/.test(x.id)&&plan(x)&&!done("t:"+x.id)})&&hour(new Date())<15&&!jump)l.append(el("p","warn lead","<b>No garden today.</b> "+noplans()));
+ var AM=hour(new Date())>=15?D.tasks.filter(function(t){return t.am&&open_(t)&&(tomorrow(t)||size=="day")}).sort(function(a,b){return(tomorrow(b)?1:0)-(tomorrow(a)?1:0)}):[],G=AM.filter(function(t){return!missing(t).length})[0];if(!G&&AM.some(function(t){return tomorrow(t)&&missing(t).indexOf("t:plans")>=0}))l.append(el("p","warn lead","<b>Garden tomorrow?</b> "+noplans()));function eve(){if(!G)return;var e=el("p","warn"+(tomorrow(G)?" lead":""),"<b>Tomorrow at 6?</b> "+G.t+". "+D.am+" "),x=G.sheets.filter(function(x){return/step_by_step/.test(x[1])})[0];if(x)e.append(link("Tonight: "+x[0],x[1]));l.append(e)}if(G&&tomorrow(G)&&!jump)eve();
  if(P&&P.id==T01())free();
- if(t){if(!jump&&t.size!=size&&t.also!=size&&!plan(t))l.append(el("p","dim","Nothing of that length fits now. This one is shorter:"));l.append(job(t))}else l.append(el("p","card","Nothing left here for now. Resting is fine too."));
+ if(t){if(!jump&&t.size!=size&&t.also!=size&&!plan(t))l.append(el("p","dim","This one is shorter:"));l.append(job(t))}else l.append(el("p","card","Nothing left here for now. Resting is fine too."));
  if(!(P&&P.id==T01()))free();
  if(G&&!tomorrow(G))eve();
  if(J.now.length>1||jump){var o=btn("next2",jump?"Back to the other job":"Another job ("+(at+1)+" of "+J.now.length+")",function(){if(jump)jump=null;else at=(at+1)%J.now.length;drawDo();top_()});o.id="other";l.append(o)}
@@ -197,8 +198,8 @@ function drawDates(){
  var n=new Date(),o=$("dates"),c=[];o.innerHTML="";$("day").textContent=sy(n,{weekday:"long",day:"numeric",month:"long"});
  D.dates.filter(mine).forEach(function(d){var a=new Date(d.at),k=days(n,a),past=n>a,r=el("div","date"+(past?" past":"")),x=el("div");x.append(el("h3","",d.t+(past?": over":", "+when(k))),el("p","",sy(a,{weekday:"long"})+", <b>"+clock(a)+"</b>, Sydney time"),el("p","dim",d.say));r.append(el("b","",sy(a,{day:"numeric",month:"short"})),x);r.dataset.date=d.id;o.append(r);if(!past)c.push(d.t+" <b>"+when(k)+"</b>")});
  $("count").innerHTML=c.length?c[0]+".":"Both hand-ins are over.";$("dnext").innerHTML=c[0]||"Both hand-ins are over";
- var m=new Date(D.made),age=days(m,n);$("old").innerHTML=age>2?'<p class="warn">This page is '+age+" days old. Ask in the chat for a new one before you print or pull. <b>No new page? The paper folder counts.</b></p>":"";
- $("foot").innerHTML="State of the papers: "+sy(m,{weekday:"long",day:"numeric",month:"long"})+", "+clock(m)+". All times are guesses or calculated. When this page was made, nothing of this had been pulled or tried.";
+ var m=new Date(D.made),age=days(m,n);$("old").innerHTML=age>2?'<p class="warn">This page is '+age+" days old. Ask in the chat for a new one. <b>No answer? Go on. Where this page and the paper folder differ, the paper folder counts.</b></p>":"";
+ $("foot").innerHTML="State of the papers: "+sy(m,{weekday:"long",day:"numeric",month:"long"})+", "+clock(m)+". All times are guesses or calculated, nothing had been tried.";
  $("keep").textContent=keeps?"Your ticks stay on this phone.":"This phone does not keep ticks: they are gone when you close the page. Everything else works."}
 D.wait.forEach(function(w){var d=el("div");d.append(el("h3","",w.t),el("p","",w.until));$("wait").append(d)});
 var N=D.help.nodes,way=[],own=null;
@@ -206,7 +207,7 @@ function fault(t){$("first").hidden=true;own=t&&t.broke||null;way=[];$("hh").tex
 function step(i){way.push(i);walk(1)}
 function walk(j){
  var o=$("walk"),i=way[way.length-1];o.innerHTML="";
- if(!i){var f=el("div","faults");D.help.first.filter(function(x){return x.d||(own?own.indexOf(x.go)>=0:!x.own)}).sort(function(a,b){return own?(a.d?1:0)-(b.d?1:0):0}).forEach(function(x){var b=btn(x.d?"d":"",x.t,function(){way=[];if(x.via){way.push(x.via);way.go=x.go}else way.push(x.go);walk(1)});b.dataset.go=x.go;f.append(b)});o.append(f);var s=el("div","sheets");if(own){var a=btn("tick","Something else broke",function(){fault(null)});o.append(a)}s.append(link("Not in the list? The big help page",D.helppage));var u=btn("tick","Back to the job",function(){$("help").hidden=true;drawFirst();top_()});o.append(s,u)}
+ if(!i){var f=el("div","faults");D.help.first.filter(function(x){return x.d||(/^no_/.test(x.go)||(own?own.indexOf(x.go)>=0:!x.own))}).sort(function(a,b){return own?(a.d?1:0)-(b.d?1:0):0}).forEach(function(x){var b=btn(x.d?"d":"",x.t,function(){way=[];if(x.via){way.push(x.via);way.go=x.go}else way.push(x.go);walk(1)});b.dataset.go=x.go;f.append(b)});o.append(f);var s=el("div","sheets");if(own){var a=btn("tick","Something else broke",function(){fault(null)});o.append(a)}s.append(link("Not in the list? The big help page",D.helppage));var u=btn("tick","Back to the job",function(){$("help").hidden=true;drawFirst();top_()});o.append(s,u)}
  else{var n=N[i],c=el("div","card");c.dataset.page=i;
   if(!n)c.append(el("h3","","The big help page goes on from here"),(function(){var s=el("div","sheets");s.append(link("Open it",D.helppage+"#"+i));return s})(),el("p","dim","It does not open? Write in the chat what you see, with a photo."));
   else if(n.k=="m"){c.append(el("h3","",n.t));var g=el("div","faults");g.style.marginTop="10px";n.items.forEach(function(x){g.append(btn("",x[0],function(){step(x[1])}))});c.append(g)}

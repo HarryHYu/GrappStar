@@ -42,7 +42,7 @@
 |---|---|---|
 | Springs, throw, landing, hold | a second set of sums, saved before it looked at the first programs. It had already read the first results | formulas agree, but the springs were counted too strong |
 | Which machine is worth building | a second program, written from the rules in words, without seeing the first program or its results | same shares within 1 of 100. Both use the same guesses |
-| Does the drill get into the soil | two sums, then compared with 17 measurements by others | one sum was far too kind. They still disagree: 9 and 21 of 100 settled soils |
+| Does the drill get into the soil | two sums, then compared with 17 measurements by others | one sum was far too kind. They still disagree: 9 and 21 of 100 settled, moist garden soils. A third sum, made on its own, says 17 to 33 there, and in dry ground hardly ever |
 | Hold of the small screw | compared with 66 pulls that others had measured | our high formula fits (1.1 times), our low one gave only a quarter |
 | Our texts | 174 claims read as a judge would | 33 had to be corrected |
 

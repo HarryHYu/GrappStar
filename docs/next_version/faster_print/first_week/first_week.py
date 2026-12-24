@@ -6,7 +6,8 @@ H = os.path.dirname(os.path.abspath(__file__)); N = os.path.abspath(os.path.join
 def swap(t, L):
     for a, b in L: assert len(re.findall(a, t)) == 1 or "STRIP" in a, ("the source has changed", a, len(re.findall(a, t))); t = re.sub(a, lambda m: b, t)
     return t
-DRILL = [(r"\*\*Want it steadier\?\*\*[^\n]*\n", ""), (r"\*\*`PULL_IT_THERE\.pdf`\*\*", "**page 2 of this sheet**"), (r"Sign `EXPECT\.pdf` first", "Read and sign page 3 first")]
+DRILL = [(r"\*\*Want it steadier\?\*\*[^\n]*\n", ""), (r"\*\*`PULL_IT_THERE\.pdf`\*\*", "**page 2 of this sheet**"), (r"Sign `EXPECT\.pdf` first", "Read and sign page 3 first"),
+         (r"Anything between: only write the mm\.", 'Anything between: only write the mm. **A NO counts only if you also tried in moist or watered ground.** Bone dry ground: write "too dry to say". Water one spot, one can, two evenings before, and try there.')]
 PULL = [(r" The thin stick of PULL_WITHOUT_A_SCALE, folder docs/build/HAVE_IT\.", " The thin stick of the sheet PULL_WITHOUT_A_SCALE.")]
 EXPECT = [(r"\(`BITE_TEST\.pdf`; 90 turns only in its last row\)", "(page 1; the 90 turns are not in this test)"), (r"## Push 150 g, like the dart with a gentle pull on the rope", "## Push 150 g, more than the dart has at the start")]
 GARDEN = [(r"Write on the garden test form \([^)]*\), one sheet each day\.", "Write on the form, page 3. Print page 3 twice, one for each morning."), (r"( The first round in pictures: STRIP\.pdf\.| Only if you like pictures better: \S*STRIP\.pdf\.)", ""), (r" It is the file `ENTER_PULLS\.html`\.", ""),
@@ -19,10 +20,10 @@ def sheets():
         for q in ("img", "pull_there", "guide", "tricks"): os.symlink(f"{N}/drill_bite/{q}", f"{d}/{q}")
         css = sheet.CSS; sheet.HERE = d
         one = text("drill_bite/BITE_TEST.md").split('<div class="pb">')[0]
-        # the same letters and margins as in the long papers: drill_bite/pull_there/make_sheet.py and expect/make_expect.py
+        # letters and margins as in the long papers, written behind the shared style: a change of that style can not make a page run over unseen
         for n, t, c in (("a", swap(one, DRILL), css),
-                        ("b", swap(text("drill_bite/PULL_IT_THERE.md"), PULL), css.replace("font:9.8pt/1.28", "font:9.6pt/1.25").replace("height:16pt", "height:15pt") + 'img[src*="pull.png"]{width:70%}'),
-                        ("c", swap(text("drill_bite/expect/EXPECT.md"), EXPECT), css.replace("font:9.8pt/1.28", "font:9.2pt/1.22").replace("height:16pt", "height:11pt").replace("padding:2.6pt 5pt", "padding:1.6pt 5pt").replace("margin:12mm 15mm", "margin:10mm 14mm"))):
+                        ("b", swap(text("drill_bite/PULL_IT_THERE.md"), PULL), css + 'body{font-size:9.6pt;line-height:1.25}td{height:15pt}img[src*="pull.png"]{width:70%}'),
+                        ("c", swap(text("drill_bite/expect/EXPECT.md"), EXPECT), css + "@page{margin:10mm 14mm}body{font-size:9.2pt;line-height:1.22}td{height:11pt}td,th{padding:1.6pt 5pt}")):
             open(f"{d}/{n}.md", "w", encoding="utf-8").write(t.replace("](pull_there/", f"]({d}/pull_there/")); sheet.CSS = c; sheet.pdf(n); assert pages(f"{d}/{n}.pdf") == 1, (n, "runs over")
         join(H + "/Drill_test.pdf", *[f"{d}/{n}.pdf" for n in "abc"])
     with tempfile.TemporaryDirectory() as d:

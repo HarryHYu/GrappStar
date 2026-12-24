@@ -23,7 +23,7 @@
 
 | In the calendar | What you do behind this door | Printer |
 |---|---|---|
-| The drill again | bed not tried yet: dig one (cable plans there, an adult shows the place; else a bucket of loose garden soil), 3 tries leaning and 3 flat at 150 g. Then the lowest push that said yes, 10 times; rod test in both grounds (NAIL_TEST): the "why" | four drill ends, 1.9 h |
+| The drill again | bed not tried yet: dig one (cable plans there, an adult shows the place; else a bucket of loose garden soil), 3 tries leaning and 3 flat at 150 g. Then the lowest push that said yes, 10 times, **5 of them with a partner that is only pressed, not turned** (last page of `BITE_TEST`, 6 minutes); rod test in both grounds (NAIL_TEST): the "why" | four drill ends, 1.9 h |
 | Garden, first morning | garden pull test, rounds 1 to 6: 18 pulls (shot 1) | |
 | Garden, second morning | garden pull test, rounds 7 to 12: 18 pulls, 1.5 h. Rain: one day later | |
 | The four drill ends | 150 g in ordinary ground, 5 tries each, depth after 10, 20, 40 turns. Time left: 300 g | |

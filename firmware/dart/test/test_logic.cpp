@@ -63,6 +63,7 @@ struct Plant {
   // 10.8 s at 7.2 V, 15.9 s at 6.6 V; 143, 158, 172 mA at refV)
   double podStep() const { return !physV ? (carrying() ? loadSpeed : 1.0) : fmax(0.02, railV / 8.0 - (carrying() ? 1 - loadSpeed : 0.0)); }
   double legStep() const { return !physV ? 1.0 : fmax(0.0, railV / 8.0 - (lifting() ? 0.70 : 0.0)); }
+  bool drillFree = false;                       // v4.9: the drills turn and bite nothing (100 mA)
   bool drillHeavy = false;                      // drills near their stall while the pods push in soil (560 mA)
   bool soilStuck(uint32_t now) const { return (!inv && flankRest == 0 && lowest() >= firmAt && mdir[DEPLOY] > 0) || (!inv && flankRest == 0 && soilAt >= 0 && ((pushes(0) && pod(0) >= soilAt && pod(0) < deployEnd) || (pushes(1) && pod(1) >= soilAt && pod(1) < deployEnd)) && (now - deployOnT > 300 || mdir[DRILLS] <= 0)); }
   bool atDown() const { return (pushes(0) && pod(0) >= deployEnd) || (pushes(1) && pod(1) >= deployEnd); }
@@ -95,6 +96,7 @@ struct Plant {
         return jamBack() || atFold() ? podStall : 30;
       case DRILLS:
         // digging once the augers are in the soil; slightly less while the pods pause (the auger keeps cutting)
+        if (d > 0 && drillFree) return 100;
         if (d > 0 && drillHeavy && lowest() > 200) return 520;
         if (d > 0) return drillStallFwd ? 700 : lowest() > 200 ? ((mdir[DEPLOY] > 0 || lowest() >= deployEnd) ? 420 : drillPaused) : (mdir[DEPLOY] > 0 ? 300 : 140);
         return drillJam ? 750 : 200;
@@ -925,7 +927,7 @@ int main() {
 
   // ===================================================================================================== v4.3 (dart v34)
   section("v4.3 (dart v34): righting first, then pods + drills; no foot, no kick");
-  CHECK(std::string(FW_VERSION) == "kedge-dart-v4.8", "fw version kedge-dart-v4.8");
+  CHECK(std::string(FW_VERSION) == "kedge-dart-v4.9", "fw version kedge-dart-v4.9");
   { Tuning t; CHECK(t.rightedMaxDeg == 15 && t.rightTries == 6 && t.legOverDeg == 60 && t.legOverMs == 600 && t.rollLevelDeg == 10 && t.rightInvDeg == 110,
           "righting uses the study sim's policy numbers: belly down under 15 deg, 6 moves, flip until under 60 deg + 0.6 s, pods roll to under 10 deg"); }
   // runs an /auto to its end and records what moved when
@@ -1122,6 +1124,29 @@ int main() {
     CHECK(phases() == "IDLE>ARMED>FLIGHT>ANCHORING>ANCHORED>RELEASING>IDLE", "IDLE > ARMED > FLIGHT > ANCHORING > ANCHORED > RELEASING > IDLE");
     std::string s = statusJson(); save("status_released.json", s);
     fresh(); K.boot(F_BROWNOUT, NOW); save("status_fault.json", statusJson()); }
+
+  section("v4.9: ANCHORED has to be earned (hard ground)");
+  auto said = [&](const char* g, const char* why) { std::string st = statusJson(); return st.find(std::string("\"ground\":\"") + g + "\"") != std::string::npos && st.find(why) != std::string::npos; };
+  { fresh(); CHECK(statusJson().find("\"ground\":null") != std::string::npos, "before an anchor: ground null"); }
+  { fresh(); P.ground = true; K.startAuto(NOW); run(60000);
+    CHECK(K.seq == DONE && said("in", "\"ground_why\":\"\""), "normal soil: in the ground"); }
+  { fresh(); P.ground = true; P.biteAt = 0xFFFFFFFF; P.drillFree = true; K.startAuto(NOW); run(60000);
+    CHECK(K.seq == DONE && ph() == "ANCHORED" && said("not_in", "turned freely"), "drills turning free with the tail up: ANCHORED (arms out), but not in"); }
+  { fresh(); P.drillFree = true; K.startAuto(NOW); run(60000);
+    CHECK(K.seq == DONE && said("not_in", "turned freely") && (K.warn & Kedge::W_DRILLS_FREE) && !(K.warn & Kedge::W_TAIL_UP),
+          "tips slide, tail stays down, drills free: not in, warning drills_free (4.8 said a clean ANCHORED)"); }
+  { fresh(); K.startAuto(NOW); while (K.seq != D_AFTER && NOW < 20000) run(5); run(1000); P.drillStallFwd = true; run(2000);
+    CHECK(K.seq == DONE && said("not_sure", "stopped early"), "depth limit with the tail down: not sure"); }
+  { fresh(); P.ground = true; IMU_ON = false; K.imuOk = false; K.startAuto(NOW); run(60000);
+    CHECK(K.seq == DONE && said("not_sure", "cannot see the tail"), "no attitude sensor: not sure"); }
+  { fresh(); P.ground = true; K.startAuto(NOW); run(60000); setGrav(0, 1.2f, 9.74f); run(1500);
+    CHECK(said("not_sure", "moved when it was pulled"), "in the ground, then it tilts under the pull: not sure any more"); }
+  { fresh(); setGrav(0, 3.36f, 9.22f); run(500); K.rightSide = 1; K.soilPeak = 500; K.soilLoadMs = 5000; K.armsOnStops = 1; K.seq = DONE; K.judge(NOW);
+    CHECK(said("not_sure", "rolling on a slope"), "tail up after a pod roll and nothing else wrong: not sure (it may be the slope)");
+    K.warn = Kedge::W_DEPTH_LIMIT; K.judge(NOW);
+    CHECK(said("not_in", "tail is still up"), "tail up after a pod roll and the drills stopped early: not in"); }
+  { fresh(); P.ground = true; K.startAuto(NOW); run(60000); K.startRelease(NOW); run(40000);
+    CHECK(statusJson().find("\"ground\":null") != std::string::npos, "after a release: ground null again"); }
 
   printf("longest event: \"%s\"\n", LONGEST.c_str()); CHECK(LONGEST.size() <= 63, "every event line fits the sketch's queue (63 characters)");
   printf("\n%d checks, %s\n", checks, fails ? "FAILURES" : "ALL PASS");

@@ -63,6 +63,7 @@ add("FIRSTHOUR-turning", "FIRST_HOUR", "1", "How hard does the red screw turn at
 # ------------------------------------------------ sand test
 S = N+"which_ground/SAND_DAY.md"; ss = "SAND_DAY"
 def sand(id, page, q, m, u, b, l, h, c, pr, sn, good="less", rd="", rng="sheet", f=S, sh=ss, err=.1, tries=5): add(f"SAND-{id}", sh, page, q, m, u, b, l, h, c, pr, f, sn, good, rng, err, tries, rd)
+add("SAND-turned-others", "SAND_DAY", "1", "If the numbers of others fit: stuck 5 kg cart, wheels turned by a helper, helper's push added: highest pull?", "middle of 5 pulls", "kg", 3.0, 2.3, 4.5, 40, "two numbers of others", "docs/report/PULL_TO_WEIGHT.md", "careful: 0.6", "less", "today", .1, 5, read="sand|turned|")
 sand("locked", "1", "Stuck 5 kg cart, wheels locked, dry sand: highest pull?", "middle of 5 pulls", "kg", 5, 4, 11.5, 65, "cart sum", "| Wheels **locked**, printed cart (wheels 9.5 cm high, 1.4 cm wide) | **5 (4 to 11.5)** | 4.5 (3.5 to 6) |", rd="sand|first|piece=cart locked")
 sand("locked-end", "1", "The same cart, still moving at the end of the way?", "middle of 5 pulls", "kg", 4.5, 3.5, 6, 60, "cart sum", "| Wheels **locked**, printed cart (wheels 9.5 cm high, 1.4 cm wide) | **5 (4 to 11.5)** | 4.5 (3.5 to 6) |", rd="sand|second|piece=cart locked")
 sand("free", "1", "Stuck 5 kg cart, wheels free: highest pull?", "middle of 5 pulls", "kg", 2.8, 1.3, 5.5, 70, "judgement", "| Wheels **free** | **2.8 (1.3 to 5.5)** | 2 (0.5 to 4) |", rd="sand|first|piece=cart free")

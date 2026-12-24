@@ -40,7 +40,7 @@ def read(fn):
         r = {k: (r.get(k) or "").strip().lower() for k in COL}; bad = lambda w: ValueError(f"line {i}: {w}")
         if not (r["kg_first_5cm"] or r["kg_60_to_120cm"] or r["end"]): continue
         if r["piece"] not in PIECES: raise bad("piece must be cart locked, cart free, cart turned, cart half speed or one scoop")
-        if r["soil"] != "dry sand": raise bad("this test is for dry sand")
+        if r["soil"] != "dry sand": raise bad("this test is for dry sand. Rounds in damp or firm sand are another test: take them out here and write above the table which rounds they were")
         if r["end"] not in ("out", "limit", "broke", "stone"): raise bad("end must be out, limit, broke or stone")
         if r["end"] in ("broke", "stone"): continue
         n = lambda k: float(r[k].replace(",", ".")) if r[k] else None

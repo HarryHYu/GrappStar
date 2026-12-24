@@ -83,7 +83,7 @@ def drill(seed, V, kg=(), bed=True, top=None, **ink):
 def garden(seed, day, V, order="315264", **ink):
     f = Form("garden", THIN, 7, seed, **ink); no, kg = units(f.w, "no.", 150, 640), units(f.w, "kg", 150, 640); E = {n: units(f.w, n, 150, 640) for n in ("out", "limit", "broke", "stone", "other")}; o = units(f.w, "order:"); d = next(w for w in f.w if w[4] == "Date"); f.p.write(d[2] + 6, d[3] - 3, "28 Dec" if day == 1 else "29 Dec"); q = [w for w in f.w if w[4] == ("one" if day == 1 else "two") and abs(w[1] - d[1]) < 4][0]; f.p.ring(q[0] - 22, q[1] - 2, q[2] + 3, q[3] + 2); q = [w for w in f.w if w[4] == "settled"][0]; f.p.ring(q[0] - 3, q[1] - 2, q[2] + 26, q[3] + 2); f.T["day"] = dict(value=day, ask=None); f.T["soil"] = dict(value="settled soil", ask=None); slip = (day - 1) * 30
     for r, row in V.items():
-        if r > 6: a = [w for w in f.w if w[4] == "round" and w[1] > 480][r - 7]; f.p.write(a[2] + 3, a[3] - 2, str(row[3])); name = f"again round {row[3]}"
+        if r > 6: a = [w for w in f.w if w[4] == "round" and w[1] > 400 and w[0] < 60][r - 7]; f.p.write(a[2] + 3, a[3] - 2, str(row[3])); name = f"again round {row[3]}"
         else: name = f"round {r + 6 * (day - 1)}"; f.p.write(o[r - 1][2] + 5, o[r - 1][3] - 2, order[r - 1])
         for j, (n, v) in enumerate(zip(("thick", "long", "middle"), row)):
             i = 3 * (r - 1) + j; slip += 1; f.p.write(no[i][2] + 3, no[i][3] - 2, str(slip), 8.5)

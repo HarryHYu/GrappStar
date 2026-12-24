@@ -724,7 +724,7 @@ def markdown(pic):
            "**Cleaning**", "",
            "1. Let the plate get cold before you take the parts off. They come off by themselves or when you bend the steel sheet a little. Warm parts bend.",
            "2. There are no supports on any plate, so there is nothing to break out of holes.",
-           "3. Files with \"with_brim\" in the name have a thin skirt round every part, 8 mm wide and one layer thick (sand colour in the pictures). Pull it off and cut the rest with the knife flat along the part, away from your fingers. No bit of it may stay between gear teeth.",
+           "3. Files with \"with_brim\" in the name have a thin rim (brim) round every part, 8 mm wide and one layer thick (sand colour in the pictures). Pull it off and cut the rest with the knife flat along the part, away from your fingers. No bit of it may stay between gear teeth.",
            "4. The first layer gets pressed a little wider than drawn. On most edges that does no harm. **The red edges in the pictures have to fit onto something:** go round them once with the knife held at a slant, until your nail feels no lip. Take off that lip and nothing more.",
            "5. Nothing else gets scraped, filed or sanded. Never file gear teeth because of a tight hole.", "",
            f"![]({pic('lip', 'lip')} \"110 mm\")", "",
@@ -834,7 +834,7 @@ def main(again=None):
         md = md.replace(a, b)
     md = md.replace("## 10. ", "@@pagebreak\n## 10. ", 1)
     assert not re.search(r"[Ss]heet [12]\b", md), re.findall(r".{40}[Ss]heet [12]\b.{20}", md)
-    md = ("# The four plates of the motor side: clean, check, try\n\nOne after the other, when BOOK_1 is finished. The rules are the same as there: cold plate, skirt off, knife round the red edges, "
+    md = ("# The four plates of the motor side: clean, check, try\n\nOne after the other, when BOOK_1 is finished. The rules are the same as there: cold plate, brim (the thin rim) off, knife round the red edges, "
           "the next plate only when all boxes are ticked. Stop means: a photo into the chat.\n\n") + md
     assert "\u2014" not in md and "\u2013" not in md, "no long dashes"
     MG.build_pdf(md, OUT, "The four plates of the motor side")

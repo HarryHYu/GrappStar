@@ -138,7 +138,9 @@ in a draw means something binds or the springs are stronger than planned: do not
 | 4 | the pull: CALIBRATION.md section 4, before the first tow | |
 
 To pull line out by hand the drum must be free. It is free after a shot. After winding it is locked: `set require_seated false`, then
-`{"id":4,"cmd":"jog","dir":1,"ms":800}` frees it (still stiff: once more with `"ms":300`; not more, or the first tooth takes the carriage).
+`{"id":4,"cmd":"jog","dir":1,"ms":800}` frees it. **Once, never a second time:** the first tooth would take the carriage. After it the carriage
+must still stand at the front against the soft bumpers. It has moved: no more jog, the launcher counts as loaded, go on with
+"When something binds". The drum is still stiff: yellow plug out, a little more grease on the coarse screw and on the ring at its end.
 Then `set require_seated true` again.
 
 ## When something binds

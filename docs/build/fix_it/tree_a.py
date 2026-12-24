@@ -164,7 +164,7 @@ Q("pl4", "Is the gap under a corner 2 mm or more?", ["Lay it on the table, print
 E("pl4e", "Print this part again", ["2 mm or more is too much, the screws cannot pull it flat.", "Wash the printer's plate first. Print only this part."], [("B1", "2 mm: print it again."), ("B1", "Open the same file, delete the other parts, print only that one.")], still="pl_brim")
 E("pl4o", "This is fine. Use it", "The screws pull it flat.", [("B1", "A little is fine.")], kind="ok")
 Q("pl5", "Was there a thin rim round the part, one layer thick?", "That rim is called brim. It holds the part down. Look at the edge of the part or at what is left on the plate.", "pl6", "pl_brim", "pl_brim",
-    [("B1", "Some parts have a thin skirt all round")], pic="p_brim")
+    [("B1", "Some parts have a thin rim all round")], pic="p_brim")
 E("pl_brim", "Print it again with a rim (brim) of 8 mm", ["<b>Launcher:</b> use the files with <code>with_brim</code> in their name, from the folder <code>ready</code>. The rim is in them.",
     "<b>Dart, first plastic one:</b> six parts need it: the body, both covers, the leg, both drills. Click them with Ctrl (Mac: Cmd), then Others, Brim type <b>Outer brim only</b>, width 8.",
     "Do not press Arrange. Wash the printer's plate."], [("SH", "an 8 mm brim on six parts: the frame, both covers, the leg and the two drills"), ("B1", "1_launcher_by_hand_PLA_1_of_7_with_brim")], pic="k_names")

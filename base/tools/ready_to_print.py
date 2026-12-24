@@ -673,9 +673,9 @@ def sheet():
           ("t", rows, [16, 98, 19, 20, 19]),
           ("p", "**Print in the order of the first column.** Before all: **0_try_the_keys_first** (50 min). **BOOK_1_launcher_by_hand** shows what to do after every plate."),
           ("p", "**A yellow note that is fine:** \"launch_carriage has floating cantilever\". Any other note about a part that floats: do not print, send a photo of the screen."),
-          ("b", ["**Soft TPU:** not through the AMS, it is too soft: spool outside, main nozzle. The roll must be dry.",
+          ("b", ["**Soft TPU:** not through the AMS (the box that feeds the rolls), it is too soft: spool outside, main nozzle. The roll must be dry.",
                  "**Black PPA-CF:** only with a **hardened** nozzle, it grinds soft ones away. Not through the AMS, it breaks in the tube: spool outside, main nozzle. Dry the roll first, keep door and lid closed. "
-                 "**Dry: 12 h on the heatbed at 110 to 120 C**, not the kitchen oven. Thin coat of **glue stick** on the plate. First print the small piece of the page BLACK_PLASTIC. "
+                 "**Dry: 12 h on the heatbed at 110 to 120 °C**, not the kitchen oven. Thin coat of **glue stick** on the plate. First print the small piece of the page docs/next_version/faster_print/BLACK_PLASTIC.pdf. "
                  "The program shows a note that this plastic is brittle: that is normal.",
                  "**The program says the file is from a newer version:** update Bambu Studio first. "
                  f"(Checked: {next(iter(D.values())).get('program', '')}.) Nothing is printed yet."])]

@@ -368,19 +368,22 @@ def project(v, pts):
     return [(v["w"] / 2 + k * a / c, v["h"] / 2 - k * b / c) for a, b, c in zip(q @ r, q @ u, z)]
 
 
-def label_view(v, marks, size=26):
+def label_view(v, marks, size=38):
     """Labels on a picture made with view v: marks = [(text, (x, y) of the text in pixels, (X, Y, Z) place in the model)]."""
     ps = project(v, [m[2] for m in marks])
     label_image(v["out"], [(m[0], m[1], p) for m, p in zip(marks, ps)], size=size)
 
 
-def label_image(fn, marks, title=None, out=None, size=26):
+def label_image(fn, marks, title=None, out=None, size=38):
     """Write numbers or words on a picture with a thin line to the place: marks = [(text, (x, y) text, (x, y) place)]."""
     from PIL import Image, ImageDraw, ImageFont
     im = Image.open(fn).convert("RGB")
     d = ImageDraw.Draw(im)
     f = ImageFont.truetype("/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf", size)
     for t, (x, y), p in marks:
+        b = d.textbbox((x, y), t, font=f, anchor="mm")
+        dx, dy = max(0, 8 - b[0]) - max(0, b[2] + 8 - im.width), max(0, 6 - b[1]) - max(0, b[3] + 6 - im.height)      # never over the edge
+        x, y = x + dx, y + dy
         b = d.textbbox((x, y), t, font=f, anchor="mm")
         if p is not None:
             d.line([(x, y), p], fill="black", width=2)

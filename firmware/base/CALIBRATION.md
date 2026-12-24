@@ -68,8 +68,9 @@ goes tight with a jerk, and the numbers come out wrong. Do it with the launcher 
 Then one person holds the rover from behind: 25 N at the rope can tip a small rover onto its nose.
 
 1. **Free current.** Section 3b once more, now that everything has run in.
-2. Free the drum: `set require_seated false`, `{"id":4,"cmd":"jog","dir":1,"ms":800}` (still stiff: once more with `"ms":300`). Pull about 5 m of
-   line out. In a row: line, scale, springy part, post. Leave the line about 30 cm loose. Measure from the front of the launcher to the scale, for
+2. Free the drum: `set require_seated false`, `{"id":4,"cmd":"jog","dir":1,"ms":800}`, one time each time the drum has to be freed, never twice in a row.
+   Look at the carriage after every jog: it must stand at the front against the soft bumpers. It has moved: no more jog, the launcher counts as
+   loaded, BENCH_TEST.md "When something binds". Pull about 5 m of line out. In a row: line, scale, springy part, post. Leave the line about 30 cm loose. Measure from the front of the launcher to the scale, for
    example 4.8 m: `{"id":5,"cmd":"set","key":"line_m","val":4.8}`.
 3. Stand beside the line, never in line with it. First a gentle one: `{"id":6,"cmd":"tow","max_n":10}`, wait for `LIMIT`. The scale should show about
    1 kg. Over 2 kg the motor is much stronger than planned: `stop`, and send the numbers before you go on.

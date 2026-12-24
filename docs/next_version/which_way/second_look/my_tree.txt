@@ -1,0 +1,30 @@
+3 kg rover, level sand, of 100 imagined places. A machine counts when its anchor holds 1.5 times the need and the small winch gives the need
+
+OUR guess for turning wheels, 140 g scoop                                none  35   scoop by hand  34   screw  31   pull needed, middle   12 N
+the same, light 104 g scoop                                              none  39   scoop by hand  30   screw  31   pull needed, middle   12 N
+half of the places: the numbers of others                                none  45   scoop by hand  32   screw  22   pull needed, middle   17 N
+half others, light scoop                                                 none  50   scoop by hand  27   screw  22   pull needed, middle   17 N
+only the numbers of others                                               none  55   scoop by hand  31   screw  13   pull needed, middle   20 N
+low sum of the screw in half of the places                               none  38   scoop by hand  47   screw  16   pull needed, middle   12 N
+low sum everywhere                                                       none  40   scoop by hand  60   screw   0   pull needed, middle   12 N
+no reserve                                                               none  34   scoop by hand  28   screw  38   pull needed, middle   12 N
+
+Other rovers
+2 kg                                                                     none  27   scoop by hand  42   screw  31   pull needed, middle    8 N
+3 kg                                                                     none  35   scoop by hand  34   screw  31   pull needed, middle   12 N
+4 kg                                                                     none  43   scoop by hand  27   screw  30   pull needed, middle   15 N
+5 kg                                                                     none  49   scoop by hand  22   screw  29   pull needed, middle   18 N
+
+One input at a time, low end / high end
+turning wheels need 0.2 / 0.6 of the weight in the middle, low           none  22   scoop by hand  35   screw  44   pull needed, middle    7 N
+turning wheels need 0.2 / 0.6 of the weight in the middle, high          none  54   scoop by hand  27   screw  19   pull needed, middle   20 N
+scoop digs in in 100 / 10 of 100, low                                    none  30   scoop by hand  39   screw  31   pull needed, middle   12 N
+scoop digs in in 100 / 10 of 100, high                                   none  65   scoop by hand   4   screw  31   pull needed, middle   12 N
+scoop holds 90 / 30 N in the middle, low                                 none  35   scoop by hand  34   screw  31   pull needed, middle   12 N
+scoop holds 90 / 30 N in the middle, high                                none  40   scoop by hand  29   screw  31   pull needed, middle   12 N
+screw holds 3 / 0.2 kg in the middle, low                                none  32   scoop by hand  16   screw  52   pull needed, middle   12 N
+screw holds 3 / 0.2 kg in the middle, high                               none  39   scoop by hand  52   screw  10   pull needed, middle   12 N
+winch 40 / 14 N, low                                                     none  25   scoop by hand  42   screw  33   pull needed, middle   12 N
+winch 40 / 14 N, high                                                    none  47   scoop by hand  25   screw  28   pull needed, middle   12 N
+reserve 1 / 2 times, low                                                 none  34   scoop by hand  28   screw  38   pull needed, middle   12 N
+reserve 1 / 2 times, high                                                none  38   scoop by hand  36   screw  26   pull needed, middle   12 N

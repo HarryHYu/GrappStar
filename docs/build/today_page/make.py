@@ -41,14 +41,13 @@ def pic(f, size=520):
         return shrink(Image.open(c), size)
     return shrink(Image.open(io.BytesIO(d)), size)
 
+short = lambda w: re.sub(r"(file \d+[a-c]?)_\w+", r"\1", w)          # the number is enough, the name stands beside it
 def sheet(k):
     """[words for the student, path]. The number comes from the folder, so a new order there changes the page"""
     if "/" in k: need(os.path.exists(f"{R}/{k}"), "no paper " + k); return [facts.NAMES[k], k]
     A = [f[0].lstrip("+") for q in MS.SETS for f in q["files"]]; w = k if k in A else next(iter([a for a in A if k in a] if sum(k in a for a in A) == 1 else []), None); need(w, f"no sheet, or more than one, is called {k}")
     name = w.replace("_", " ")
-    if hasattr(MS, "place"): p = MS.place(w); need(os.path.exists(f"{R}/{p[1].split('#')[0]}"), f"{k}: no file {p[1]}"); return [f"{name} ({p[0]})", p[1]]          # also for a sheet that left the folder: the zip, or a page of the thin folder
-    f = [x for x in sorted(glob.glob(f"{R}/docs/student/*/*")) if re.fullmatch(r"\d+[a-c]?_" + w, os.path.basename(x).rsplit(".", 1)[0])]; need(len(f) == 1, f"docs/student has {len(f)} sheets called {w}")
-    return [f"{name} (folder {os.path.basename(os.path.dirname(f[0]))}, file {os.path.basename(f[0]).split('_')[0]})", os.path.relpath(f[0], R)]
+    p = MS.place(w); need(os.path.exists(f"{R}/{p[1].split('#')[0]}"), f"{k}: no file {p[1]}"); return [f"{name} ({short(p[0])})", p[1]]          # also for a sheet that left the folder: the zip, or a page of the thin folder
 
 def prints():
     P = json.load(open(f"{R}/{FP}print_these_next/list.json"))["plates"]
@@ -115,7 +114,7 @@ def news():
 
 def fill(o):
     """@(Name) in a sentence = where that sheet lies, folder and file as on the disk. Asked from make_student_set.py, so a new number there changes the page"""
-    if isinstance(o, str): return re.sub(r"@\((\w+)\)", lambda m: MS.place(m[1])[0] if hasattr(MS, "place") else MS.where(m[1], zip_first=False), o)
+    if isinstance(o, str): return re.sub(r"@\((\w+)\)", lambda m: short(MS.place(m[1])[0]), o)
     return {k: fill(v) for k, v in o.items()} if isinstance(o, dict) else [fill(v) for v in o] if isinstance(o, list) else tuple(fill(v) for v in o) if isinstance(o, tuple) else o
 
 def build_page(pictures=True): return fill(_page(pictures))

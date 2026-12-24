@@ -2,7 +2,7 @@
 
 Made by `build.py`: it looks for the quoted words in the paper and stops when they are gone. Line = line of the text file, page = page of the sheet.
 
-1053 pages: 43 choices, 354 questions, 89 red pages, 567 answers. 308 fault buttons.
+1055 pages: 43 choices, 354 questions, 89 red pages, 569 answers. 310 fault buttons.
 
 All numbers in these papers are CALCULATED or taken from data sheets unless the paper says measured. Nothing here has been tried on a finished machine.
 
@@ -335,6 +335,8 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | The drills screw out, not in (Dart: what is stuck, loose or wobbles?) | `m_wrong2` |
 | The drill did not go in at all (The drill by hand: what happens?) | `sd_no` |
 | It broke when I took the supports off (What is wrong with the print?) | `sup_br` |
+| The scale is broken (Small tests: which one?) | `no_scale` |
+| The adult has to go (Small tests: which one?) | `no_adult` |
 
 ## Page by page
 
@@ -2217,3 +2219,8 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | kedge/pack_v37/KEDGE_v37_after_the_print.pdf page 5 | If something snaps, keep the piece and photograph the broken face. |
 |  |  | docs/next_version/faster_print/print_these_next/00_READ_THIS_FIRST.pdf page 3 | most breaks need no new print. |
 |  |  | kedge/pack_v37/KEDGE_v37_after_the_print.pdf page 2 | its wide ends are only 2 mm thick, snap supports off sideways |
+| `no_scale` | Answer: What works without a scale | docs/next_version/drill_bite/BITE_TEST.md:5 | one drill, a kitchen scale |
+|  |  | docs/next_version/faster_print/print_these_next/sheets/PULL_WITHOUT_A_SCALE.pdf page 1 | Pull on the middle of a stick and it bends |
+|  |  | docs/next_version/faster_print/print_these_next/sheets/PULL_WITHOUT_A_SCALE.pdf page 1 | 30 minutes to build, 30 to mark. |
+| `no_adult` | Answer: Stop now. No pull and no dig without the adult | docs/next_version/test_days/GARDEN_DAY.md:28 | **Only one person came?** No pulls today. |
+|  |  | docs/next_version/test_days/GARDEN_DAY.md:72 | do the whole round again with a new number. **Both rounds go to the reader.** |

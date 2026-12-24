@@ -11,9 +11,11 @@ skates 30, 21 N                  10 /   7 /   7 /  76 scoop together 14.0 | trut
 5 kg 21 N   0 /   6 /   6 /  87
 
 the three sums of the hold, each taken as the truth: skates in x of 100, holds y when it digs (104 g, 66 cm).  The sheet pulls the 140 g scoop
-  old sum C  test with 140 g, door 43 N         10 /  23 /  22 /  45 | right when it says scoop: 96 of 100
-  old sum C  test with 104 g itself, door 25 N  10 /  24 /  24 /  41 | right when it says scoop: 100 of 100
-  old sum A  test with 140 g, door 43 N         10 /  17 /  17 /  56 | right when it says scoop: 83 of 100
-  old sum A  test with 104 g itself, door 25 N  10 /  15 /  15 /  59 | right when it says scoop: 99 of 100
-  blind sum  test with 140 g, door 43 N         10 /  25 /  25 /  39 | right when it says scoop: 63 of 100
-  blind sum  test with 104 g itself, door 25 N  10 /  15 /  15 /  60 | right when it says scoop: 100 of 100
+  old sum C                    test with 140 g, door 43 N         10 /  23 /  22 /  45 | right when it says scoop: 96 of 100
+  old sum C                    test with 104 g itself, door 25 N  10 /  24 /  24 /  41 | right when it says scoop: 100 of 100
+  old sum A                    test with 140 g, door 43 N         10 /  17 /  17 /  56 | right when it says scoop: 83 of 100
+  old sum A                    test with 104 g itself, door 25 N  10 /  15 /  15 /  59 | right when it says scoop: 99 of 100
+  blind sum, blunt rib (wrong) test with 140 g, door 43 N         10 /  25 /  25 /  39 | right when it says scoop: 63 of 100
+  blind sum, blunt rib (wrong) test with 104 g itself, door 25 N  10 /  15 /  15 /  60 | right when it says scoop: 100 of 100
+  blind sum, real rib          test with 140 g, door 43 N         10 /  29 /  28 /  33 | right when it says scoop: 96 of 100
+  blind sum, real rib          test with 104 g itself, door 25 N  10 /  27 /  27 /  36 | right when it says scoop: 100 of 100

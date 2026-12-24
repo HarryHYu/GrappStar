@@ -50,6 +50,7 @@ struct Logic {
   Step step = OFF;
   Move move = M_NONE;                                            // what the motor does now
   Stop why = S_NONE;                                             // why it stopped last
+  bool counter = true;                                           // false after the word "nocount": table without a turn contact
   bool needRelease = true;                                       // the button must be up once
   uint32_t lastHold = 0, t0 = 0, lastCount = 0, overSince = 0, underSince = 0;
   bool heard = false, over = false, under = false, wasClosed = true, lowOnce = false, counted = false;
@@ -106,12 +107,17 @@ struct Logic {
 
   void release(uint32_t now) { (void)now; halt(S_BUTTON); needRelease = false; }
 
-  const char* word(const char* w) {                              // ready, table, wheel, letgo, letgo anyway, off
+  const char* word(const char* w) {                              // ready, table, nocount, wheel, letgo, letgo anyway, off
     if (move != M_NONE) { halt(S_BAD); return "stopped: a word came while the motor ran"; }
     needRelease = true;                                          // a word never starts anything, and the next press must be a new one
     if (!strcmp(w, "off")) { step = OFF; return nullptr; }
     if (!strcmp(w, "ready")) { step = IN_; half = windHalf = 0; why = S_NONE; return nullptr; }
-    if (!strcmp(w, "table")) { step = TABLE; half = windHalf = 0; why = S_NONE; return nullptr; }
+    if (!strcmp(w, "nocount")) {
+      // without counting, only the limit notices a blocked motor. So it must lie under everything the chip can cut at (0.16 V)
+      if (set.limitA * set.shuntOhm > 0.155f) return "the limit is too high for that: set limit lower";
+      step = TABLE; counter = false; half = windHalf = 0; why = S_NONE; return nullptr;
+    }
+    if (!strcmp(w, "table")) { step = TABLE; counter = true; half = windHalf = 0; why = S_NONE; return nullptr; }
     if (!strcmp(w, "wheel")) { step = WHEEL; half = windHalf = 0; why = S_NONE; return nullptr; }
     if (!strcmp(w, "letgo") || !strcmp(w, "letgo anyway")) {
       if (step != SET && step != IN_) return "nothing to let go";
@@ -129,7 +135,7 @@ struct Logic {
     struct { const char* k; float* p; float lo, hi; } q[] = {
       {"limit", &set.limitA, 0.05f, fix.limitMaxA}, {"wheel", &set.wheelA, 0.05f, 0.15f}, {"turns", &set.turns, 1.f, 40.f}, {"min", &set.minTurns, 0.f, 40.f},
       {"wind", &set.windTurns, 1.f, 100.f}, {"ohm", &set.shuntOhm, 0.40f, 1.20f}};
-    for (auto& e : q) if (!strcmp(k, e.k)) { if (v < e.lo || v > e.hi) return "out of range"; *e.p = v; return nullptr; }
+    for (auto& e : q) if (!strcmp(k, e.k)) { if (v < e.lo || v > e.hi) return "out of range"; if (step == TABLE && !counter) step = OFF; *e.p = v; return nullptr; }
     return "unknown setting";
   }
 
@@ -160,7 +166,7 @@ struct Logic {
       if (u && now - underSince >= fix.limitMs) { halt(S_NO_CURRENT); return; }
     }
     // a wheel needs no contact: its limit lies under everything the chip lets through (0.20 A), so a blocked wheel always meets the limit
-    if (step != WHEEL && now - lastCount >= fix.noCountMs) { halt(S_NO_COUNT); return; }
+    if (step != WHEEL && !(step == TABLE && !counter) && now - lastCount >= fix.noCountMs) { halt(S_NO_COUNT); return; }
     if (run >= (move == M_WIND ? fix.windMaxMs : fix.maxMs)) { halt(S_TIME); return; }
 
     bool there = (move == M_IN && half * 0.5f >= set.turns) || (move == M_OUT && half <= 0) || (move == M_LIFT && half <= -1) ||

@@ -40,7 +40,7 @@ This is not a new machine. It is a way to use the scoop of the [sand day](../whi
 
 ## Before you go
 
-File both front edges thin, and also the front end of the thick middle rib under the nose. By one sum only ([scoop_checked](../scoop_checked/README.md)), that decides whether the scoop digs in or slides on top.
+File both front edges and the 10 mm wide tip thin, from below, to 0.3 mm: as thin as three sheets of paper. Take off only blobs from the middle rib, do not make it thinner: it carries the nose. By one sum only ([scoop_checked](../scoop_checked/README.md)) a 0.5 mm edge, as printed, slides on top in 62 of 100 sands, a 0.3 mm one in none.
 
 ## What could be wrong
 

@@ -2,7 +2,7 @@
 
 Made by `build.py`: it looks for the quoted words in the paper and stops when they are gone. Line = line of the text file, page = page of the sheet.
 
-972 pages: 38 choices, 345 questions, 86 red pages, 503 answers. 240 fault buttons.
+997 pages: 39 choices, 349 questions, 87 red pages, 522 answers. 258 fault buttons.
 
 All numbers in these papers are CALCULATED or taken from data sheets unless the paper says measured. Nothing here has been tried on a finished machine.
 
@@ -267,6 +267,24 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | What do we do on which morning? (Sand day: what happens?) | `ss_two` |
 | How does the half speed pull go? (Sand day: what happens?) | `ss_half` |
 | The scoop broke (Sand day: what happens?) | `ss_brk` |
+| The motor hums and the leg stands still (Dart with one motor on a cable: what do you see?) | `om_hum` |
+| The meter goes over my stop number (Dart with one motor on a cable: what do you see?) | `om_hum` |
+| Table test: the 82 g bag does not go up (Dart with one motor on a cable: what do you see?) | `om_bag` |
+| Table test: the arm does not fit or slips (Dart with one motor on a cable: what do you see?) | `om_arm` |
+| What is my stop number? (Dart with one motor on a cable: what do you see?) | `om_num` |
+| The leg presses into the body (Dart with one motor on a cable: what do you see?) | `om_rev` |
+| The leg stops halfway, or the dart stays on its back (Dart with one motor on a cable: what do you see?) | `om_half` |
+| The cable is under the leg or round it (Dart with one motor on a cable: what do you see?) | `om_cab` |
+| The motor runs but the leg does not move (Dart with one motor on a cable: what do you see?) | `om_hex` |
+| The clip is on, but the motor does nothing (Dart with one motor on a cable: what do you see?) | `om_no` |
+| A thin wire or the motor got hot (Dart with one motor on a cable: what do you see?) | `om_hot` |
+| The leg wobbles more, or there is a white line (Dart with one motor on a cable: what do you see?) | `om_wob` |
+| The dart lies on its side and does not get up (Dart with one motor on a cable: what do you see?) | `om_side` |
+| The motor does not fit the motor gauge (Dart with one motor on a cable: what do you see?) | `om_fit` |
+| The motor shaft was cut too short (Dart with one motor on a cable: what do you see?) | `om_cut` |
+| Launcher print: when do I look, when do I stop? (What is wrong with the print?) | `pd_1` |
+| A launcher print failed: what can I keep? (What is wrong with the print?) | `pd_1` |
+| We hit a stone in the sand (Sand day: what happens?) | `ss_st` |
 
 ## Page by page
 
@@ -349,15 +367,15 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | base/print_sets/BOOK_1_launcher_by_hand.pdf page 2 | Open the same file, delete the other parts, print only that one. |
 | `pl4o` | Answer: This is fine. Use it | base/print_sets/BOOK_1_launcher_by_hand.pdf page 10 | A little is fine. |
 | `pl5` | Question: Was there a thin rim round the part, one layer thick? | base/print_sets/BOOK_1_launcher_by_hand.pdf page 2 | Some parts have a thin rim all round |
-| `pl_brim` | Answer: Print it again with a rim (brim) of 8 mm | docs/build/START_HERE.md:54 | an 8 mm brim on six parts: the frame, both covers, the leg and the two drills |
-|  |  | base/print_sets/BOOK_1_launcher_by_hand.pdf page 2 | Some parts have a thin rim all round |
+| `pl_brim` | Answer: Print it again with a rim (brim) of 8 mm | docs/build/START_HERE.md:51 | an 8 mm brim on six parts: the frame, both covers, the leg and the two drills |
+|  |  | base/print_sets/BOOK_1_launcher_by_hand.pdf page 1 | 1_launcher_by_hand_PLA_1_of_7_with_brim |
 | `pl6` | Question: Does the part still fit where it belongs? | kedge/pack_v37/KEDGE_v37_after_the_print.pdf page 4 | Push with your thumbs only. |
 | `pl_ok2` | Answer: Use it for the plastic test build | kedge/pack_v37/KEDGE_v37_after_the_print.pdf page 5 | For each row of the table: good, tight (how much you took off) or loose. |
 | `pl6e` | Answer: Wash the plate, print only this part again | base/print_sets/BOOK_1_launcher_by_hand.pdf page 2 | Open the same file, delete the other parts, print only that one. |
 | `pf1` | Question: Are the other parts on the plate still good? | kedge/pack_v37/KEDGE_v37_after_the_print.pdf page 1 | The other parts are probably still good, print only that cover again. |
 | `pf2` | Answer: Print only the part that fell | kedge/pack_v37/KEDGE_v37_after_the_print.pdf page 1 | Did a tall cover fall over? The other parts are probably still good, print only that cover again. |
-|  |  | docs/build/START_HERE.md:54 | an 8 mm brim on six parts |
-| `pf3` | Answer: Print the plate again, with clean plate and brim | base/print_sets/BOOK_1_launcher_by_hand.pdf page 2 | Some parts have a thin rim all round |
+|  |  | docs/build/START_HERE.md:51 | an 8 mm brim on six parts |
+| `pf3` | Answer: Print the plate again, with clean plate and brim | base/print_sets/BOOK_1_launcher_by_hand.pdf page 1 | 1_launcher_by_hand_PLA_1_of_7_with_brim |
 | `fit_ask` | Answer: Stop filing. Send the numbers | kedge/pack_v37/KEDGE_v37_after_the_print.pdf page 5 | Do not print the strong black parts before these answers are in. |
 |  |  | kedge/pack_v37/KEDGE_v37_after_the_print.pdf page 5 | with a ruler beside the gap |
 | `f_cov` | Question: The cover: is it too tight? | kedge/pack_v37/KEDGE_v37_after_the_print.pdf page 5 | File both side edges of its last 4 mm, 0.1 each |
@@ -438,7 +456,7 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `pg4` | Answer: Tight everywhere? That is the printer, not you | base/print_sets/BOOK_1_launcher_by_hand.pdf page 2 | That is the printer, not you. Do not file. |
 |  |  | base/print_sets/BOOK_1_launcher_by_hand.pdf page 2 | use the same two numbers for every plate |
 | `ps1` | Question: Is it on a thin wall or a thin edge? | kedge/pack_v37/KEDGE_v37_after_the_print.pdf page 2 | its wide ends are only 2 mm thick, snap supports off sideways |
-| `ps2` | Answer: Pull sideways, in small pieces | docs/build/START_HERE.md:57 | Pull sideways, in small pieces, never lever against a thin wall. |
+| `ps2` | Answer: Pull sideways, in small pieces | docs/build/START_HERE.md:54 | Pull sideways, in small pieces, never lever against a thin wall. |
 |  |  | kedge/pack_v37/KEDGE_v37_after_the_print.pdf page 5 | scrape along them, do not lever |
 | `ps3` | Question: Is it deep in a hole? | kedge/pack_v37/KEDGE_v37_after_the_print.pdf page 1 | pull out everything, 38 mm |
 | `ps3e` | Answer: Pick it out in pieces until you see the floor | kedge/pack_v37/KEDGE_v37_after_the_print.pdf page 2 | almost 7 mm deep |
@@ -451,16 +469,16 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `pb1e` | Answer: Dry the roll: 12 hours at 110 to 120 °C | docs/build/src/04_printing.md:22 | under its cardboard box, turned over after 6 hours |
 |  |  | docs/build/src/04_printing.md:23 | Never in a kitchen oven. Wet filament prints weak. |
 |  |  | docs/build/src/04_printing.md:23 | then a thin coat of glue stick |
-|  |  | base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf page 2 | Dry the roll first, keep door and lid closed. |
-| `pb2` | Question: Is the nozzle a hardened steel one, and the roll outside (not in the AMS)? | base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf page 2 | only with a hardened nozzle, it grinds soft ones away. Not through the AMS, it |
+|  |  | base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf page 1 | Dry the roll first, keep door and lid closed. |
+| `pb2` | Question: Is the nozzle a hardened steel one, and the roll outside (not in the AMS)? | base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf page 1 | only with a hardened nozzle, it grinds soft ones away. Not through the AMS, it |
 | `pb2e` | Answer: Hardened nozzle, roll outside | docs/build/src/04_printing.md:21 | Hardened steel nozzle, never a brass one (the X2D comes with a hardened one). |
-|  |  | base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf page 2 | breaks in the tube: spool outside, main nozzle |
+|  |  | base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf page 1 | breaks in the tube: spool outside, main nozzle |
 | `pb3` | Question: Only thin threads, and the layers hold together? | docs/build/src/04_printing.md:25 | The first black print is one small piece of 44 minutes |
 | `pb3y` | Answer: Cut the threads off. Use the part | docs/build/src/04_printing.md:24 | a dust mask when you sand or trim it |
 | `pb3n` | Answer: Stop. Do not use it for a loaded part | docs/build/src/04_printing.md:24 | only if the label says so, else Generic PPA-CF |
 |  |  | docs/build/src/04_printing.md:25 | The first black print is one small piece of 44 minutes |
-| `pt1` | Question: Did it come through the AMS (the box that changes rolls)? | base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf page 2 | not through the AMS, it is too soft: spool outside, main nozzle |
-| `pt1e` | Answer: Roll outside, straight into the main nozzle | base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf page 2 | Soft TPU: not through the AMS, it is too soft: spool outside, main nozzle. |
+| `pt1` | Question: Did it come through the AMS (the box that changes rolls)? | base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf page 1 | not through the AMS, it is too soft: spool outside, main nozzle |
+| `pt1e` | Answer: Roll outside, straight into the main nozzle | base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf page 1 | Soft TPU: not through the AMS, it is too soft: spool outside, main nozzle. |
 |  |  | docs/build/src/04_printing.md:26 | Slowly, from a spool outside, not through the AMS. |
 | `pt2` | Question: Squeeze a soft part flat. Is it round again at once, without a split? | base/print_sets/BOOK_1_launcher_by_hand.pdf page 6 | Round again at once. |
 | `pt3` | Answer: The part is good. Take the threads off | base/print_sets/BOOK_1_launcher_by_hand.pdf page 6 | Pull off thin strings. |
@@ -468,7 +486,7 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `pw1` | Question: Is it much lighter than the sheet says? | base/print_sets/BOOK_1_launcher_by_hand.pdf page 4 | About 360 g. |
 |  |  | base/print_sets/BOOK_1_launcher_by_hand.pdf page 14 | 255 g, 10 g more or less. |
 | `pw1y` | Answer: The inside was not printed full | base/print_sets/BOOK_1_launcher_by_hand.pdf page 4 | not printed full. Stop. |
-|  |  | docs/build/START_HERE.md:46 | Make nothing lighter by yourself: every part stays at 100 % |
+|  |  | docs/build/START_HERE.md:43 | Make nothing lighter by yourself: every part stays at 100 % |
 | `pw1n` | Answer: This is fine | base/print_sets/BOOK_1_launcher_by_hand.pdf page 14 | 255 g, 10 g more or less. |
 | `pi1` | Question: Put a cold insert on the ruler. Is it about 5 mm thick? | kedge/pack_v38/KEDGE_round10_run_sheet.pdf page 2 | FIRST hold one insert to a ruler. |
 |  |  | base/print_sets/BOOK_1_launcher_by_hand.pdf page 3 | About 5 mm wide: melt nothing in. |
@@ -490,15 +508,15 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `pn1y` | Answer: Do not glue it. Print it again | kedge/pack_v37/KEDGE_v37_after_the_print.pdf page 5 | If something snaps, keep the piece and photograph the broken face. |
 | `pn1n` | Answer: Use it for the test build, print a new one | kedge/pack_v37/KEDGE_v37_after_the_print.pdf page 5 | never pull a tray |
 |  |  | kedge/pack_v37/KEDGE_v37_after_the_print.pdf page 5 | If something snaps, keep the piece |
-| `pz1` | Question: Does it say: launch_carriage has floating cantilever? | base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf page 2 | A yellow note that is fine: "launch_carriage has floating cantilever". |
-| `pz1y` | Answer: This note is fine. Print | base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf page 2 | A yellow note that is fine: "launch_carriage has floating cantilever". |
-| `pz2` | Question: Does it say that another part floats? | base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf page 2 | Any other note about a part |
-| `pz2y` | Answer: Do not print | base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf page 2 | that floats: do not print, send a photo of the screen |
-| `pz3` | Question: Does it say that the file is from a newer version? | base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf page 2 | The program says the file is from a newer version: update Bambu Studio first. |
-| `pz3y` | Answer: Update Bambu Studio first | base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf page 2 | update Bambu Studio first |
+| `pz1` | Question: Does it say: launch_carriage has floating cantilever? | base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf page 1 | A yellow note that is fine: "launch_carriage has floating cantilever". |
+| `pz1y` | Answer: This note is fine. Print | base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf page 1 | A yellow note that is fine: "launch_carriage has floating cantilever". |
+| `pz2` | Question: Does it say that another part floats? | base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf page 1 | Any other note about a part |
+| `pz2y` | Answer: Do not print | base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf page 1 | that floats: do not print, send a photo of the screen |
+| `pz3` | Question: Does it say that the file is from a newer version? | base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf page 1 | The program says the file is from a newer version: update Bambu Studio first. |
+| `pz3y` | Answer: Update Bambu Studio first | base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf page 1 | update Bambu Studio first |
 | `pz4` | Answer: Open the file again and change nothing | base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf page 1 | Do not press Arrange or Auto orient |
 |  |  | base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf page 1 | Time and weight must be close to the table. |
-|  |  | base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf page 2 | program shows a note that this plastic is brittle: that is normal |
+|  |  | base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf page 1 | program shows a note that this plastic is brittle: that is normal |
 | `dk1` | Question: Is anything hot, or does it smell? | firmware/dart/WIRING.md:159 | Nothing moves, nothing gets |
 | `dk2` | Question: Push the loop plug in once more. A light now? | docs/build/ELECTRONICS_BUILD.md:730 | the XIAO LED lights, nothing smells |
 |  |  | firmware/dart/WIRING.md:19 | Never have USB and the power loop plug in at the same time. |
@@ -841,7 +859,7 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | kedge/pack_v38/img/KEDGE_round10_fit_test_sheet.md:62 | it clicks, holds when you pull a little |
 | `mt1` | Question: Are the two soft battery clamps in? | kedge/pack_v38/img/KEDGE_round10_build_in_pictures.md:124 | **Right when** nothing rattles. |
 | `mt1n` | Answer: Then a rattle is normal | kedge/pack_v38/img/KEDGE_round10_build_in_pictures.md:240 | The empty trays and the card rolls may rattle a little |
-|  |  | docs/build/START_HERE.md:35 | the dart's rubbery nose and two battery clamps |
+|  |  | docs/build/START_HERE.md:32 | the dart's rubbery nose and two battery clamps |
 | `mt2` | Answer: Find it before the dart flies | kedge/pack_v38/img/KEDGE_round10_build_in_pictures.md:124 | push it down between cell and wall, then outward under the lip into its seat |
 |  |  | kedge/pack_v38/img/KEDGE_round10_build_in_pictures.md:240 | Everything else sits firm. |
 | `L1` | Question: Are any springs on the launcher now? | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 6 | From the moment the draw begins the |
@@ -1561,6 +1579,7 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `sp_st` | Question: Are you sure that it is a stone or a root? | docs/safety/SMALL_TESTS_CARD.md:47 | **You hit something that is not a stone:** let go |
 | `sp_sty` | Answer: Write stone. The whole round again | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:72 | Stone, or a piece broke: the **whole round** again, new number. Keep both, the film reader decides. |
 |  |  | docs/report/paper/ONE_MORNING.md:12 | Write "out", "limit", "stone" or "broke" at once. |
+|  |  | docs/next_version/set_before/machine/FIRST_HOUR.md:15 | A stone counts as it is: the rover would have met it too. |
 | `sp_two` | Answer: The reader decides, not the memory | docs/next_version/test_days/GARDEN_DAY.md:38 | **The reader: somebody without the form** reads all films, in the order of the slips, and writes for each: kg, and counts / jerk / stone. **Only then open the form.** |
 |  |  | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:61 | who reads the film sees no form and does not know which one it is |
 | `sp_rain` | Answer: Stop at once. Do this round again another day | docs/next_version/test_days/GARDEN_DAY.md:43 | **Stop at once, also in the middle of a round:** in a thunderstorm or rain |
@@ -1626,11 +1645,11 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf page 1 | The PLA roll says Bambu PLA Basic? |
 | `sr_lay` | Question: Is it already the second try with a washed plate? | docs/next_version/faster_print/BLACK_PLASTIC.md:34 | a line that does not stick or gets dragged along, gaps between lines, a corner or the brim that lifts |
 | `sr_lay1` | Answer: Stop, wash the plate, print again | docs/next_version/faster_print/BLACK_PLASTIC.md:34 | Stop at once, wash, glue again. |
-|  |  | base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf page 2 | Thin coat of glue stick on the plate. |
+|  |  | base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf page 1 | Thin coat of glue stick on the plate. |
 |  |  | base/print_sets/BOOK_1_launcher_by_hand.pdf page 8 | Wash the plate |
 | `sr_lay2` | Answer: Look at roll, plate and nozzle | base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf page 1 | It must feed the main nozzle. |
 |  |  | base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf page 1 | Textured PEI Plate, or yours |
-|  |  | base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf page 2 | The roll must be dry. |
+|  |  | base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf page 1 | The roll must be dry. |
 | `sr_fall` | Question: Are the other pieces on the plate good? | docs/next_version/faster_print/PRINT_THESE_NEXT.pdf page 2 | All stand straight, no layer splits |
 | `sr_fall1` | Answer: Keep them. You do not need the plough yet | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:71 | **Later, rounds 26 to 30 or more:** plate and ploughs, best in sand. |
 |  |  | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:15 | **brim 5 mm**, **no supports** |
@@ -1641,7 +1660,7 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | base/print_sets/BOOK_1_launcher_by_hand.pdf page 8 | Wash the plate |
 | `sr_brim` | Answer: Cut it, do not tear it | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:18 | Cut off the brim, and the thin foot under the folded plough. |
 |  |  | docs/next_version/faster_print/print_these_next/00_READ_THIS_FIRST.pdf page 3 | Hold the thick end, never the thread. |
-|  |  | docs/build/START_HERE.md:59 | with a sharp knife |
+|  |  | docs/build/START_HERE.md:56 | with a sharp knife |
 |  |  | docs/next_version/test_days/SAND_DAY_PLAN.md:13 | file both front edges thin from below |
 | `sr_time` | Question: Is it more than a quarter away from the sheet? | docs/next_version/faster_print/PRINT_THESE_NEXT.pdf page 2 | Time or grams more than a quarter off? Stop, send a photo. |
 |  |  | docs/next_version/faster_print/PRINT_THESE_NEXT.pdf page 1 | about 2.9 hours, 110 g of PLA |
@@ -1680,7 +1699,7 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `ev_s1` | Question: Can you see the floor of the deep square hole near the nose? | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 1 | the deep hole goes 38 mm down |
 |  |  | docs/build/dart_one_evening/REHEARSAL.md:12 | Support sits 38 mm deep in a hole of 15 x 19 mm and 27 mm deep in each drill |
 | `ev_s1n` | Answer: Pull it out in small pieces | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 1 | Glasses on. Pull all support out of the orange |
-|  |  | docs/build/START_HERE.md:57 | Pull sideways, in small pieces, never lever against a thin wall. |
+|  |  | docs/build/START_HERE.md:54 | Pull sideways, in small pieces, never lever against a thin wall. |
 | `ev_s2` | Question: Are the undersides of the long lips smooth? | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 1 | and scrape under the long lips |
 | `ev_s2n` | Answer: Scrape along the lips | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 1 | and scrape under the long lips |
 |  |  | kedge/pack_v37/KEDGE_v37_after_the_print.pdf page 5 | scrape along them, do not lever |
@@ -1780,7 +1799,7 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `rp_skip` | Answer: Skip this one piece, the others go on | docs/next_version/faster_print/print_these_next/00_READ_THIS_FIRST.pdf page 3 | Skip means: stop one piece, the others go on. Look for "Skip Objects" on the printer's screen or in the phone app. |
 |  |  | docs/next_version/faster_print/print_these_next/00_READ_THIS_FIRST.pdf page 3 | Print only what is missing: open the file again, click each piece you do not need, press Delete, slice. |
 |  |  | docs/next_version/faster_print/print_these_next/00_READ_THIS_FIRST.pdf page 3 | The first garden day does not need any of them. |
-| `rp_sp` | Question: Do the threads come from one piece only? | docs/next_version/faster_print/print_these_next/00_READ_THIS_FIRST.pdf page 3 | Pause, wait until the head stands still. |
+| `rp_sp` | Question: Do the threads come from one piece only? | docs/next_version/faster_print/print_these_next/00_READ_THIS_FIRST.pdf page 3 | tweezers, the nozzle is very hot. |
 |  |  | docs/next_version/faster_print/print_these_next/00_READ_THIS_FIRST.pdf page 3 | Fine hairs on the soft |
 | `rp_sp1` | Answer: Threads out with tweezers, skip that piece | docs/next_version/faster_print/print_these_next/00_READ_THIS_FIRST.pdf page 3 | Pieces without threads are good. |
 | `rp_sp2` | Answer: Stop the print | docs/next_version/faster_print/print_these_next/00_READ_THIS_FIRST.pdf page 3 | clean the plate, start |
@@ -1956,3 +1975,65 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | docs/next_version/test_days/SAND_DAY_PLAN.md:43 | **Half speed is its own kind:** |
 | `ss_brk` | Answer: Stop the scoop rounds. Go on with the winch | docs/next_version/test_days/SAND_DAY_PLAN.md:49 | **Scoop broken? Stop the rounds, go on with the winch.** |
 |  |  | docs/next_version/test_days/SAND_DAY_PLAN.md:48 | Fewer than 5 full rounds: no answer. |
+| `om_s` | Red page: Black clip away. Then the battery out | docs/build/one_motor/ONE_MOTOR.pdf page 2 | Take it away: it stops. |
+|  |  | docs/build/one_motor/ONE_MOTOR.pdf page 1 | out before a hand goes to the motor or the dart. Glasses on. |
+|  |  | docs/build/one_motor/ONE_MOTOR.pdf page 1 | two bare ends never touch |
+|  |  | docs/build/one_motor/ONE_MOTOR.pdf page 2 | The tail goes up and over the nose and lands on the other |
+| `om_hum` | Question: Dart test: is it the second time that it stood still or went over your stop number? | docs/build/one_motor/ONE_MOTOR.pdf page 2 | Let go at once when the leg stands still for one second, or the mA stay above your stop number for one second. |
+|  |  | docs/build/one_motor/ONE_MOTOR.pdf page 1 | That is the |
+|  |  | docs/build/one_motor/ONE_MOTOR.pdf page 2 | A blocked motor can round off the small six-sided piece. |
+| `om_hum1` | Answer: Find what holds the leg. Then one more try | docs/build/one_motor/ONE_MOTOR.pdf page 2 | tape both drills to the body, not over the leg |
+|  |  | docs/build/one_motor/ONE_MOTOR.pdf page 2 | Dart on its back on the floor, 40 cm free all round. |
+|  |  | docs/build/one_motor/ONE_MOTOR.pdf page 2 | Stands still twice? Finished for today, that is a result. |
+| `om_hum2` | Answer: Finished for today. That is a result | docs/build/one_motor/ONE_MOTOR.pdf page 2 | Stands still twice? Finished for today, that is a result. |
+|  |  | docs/build/one_motor/ONE_MOTOR.pdf page 1 | 82 g goes past level in 3 of 3 tries. |
+| `om_rev` | Answer: Swap the two clips | docs/build/one_motor/ONE_MOTOR.pdf page 2 | It presses into the body? Let go at once, swap |
+|  |  | docs/build/one_motor/ONE_MOTOR.pdf page 2 | the leg must lift off the tail |
+|  |  | docs/build/one_motor/ONE_MOTOR.pdf page 2 | Leg back: swap the clips. |
+| `om_half` | Question: Is half a metre of loose cable beside the dart, with no pull on it? | docs/build/one_motor/ONE_MOTOR.pdf page 2 | lay half a metre of loose cable in a wide bow beside the dart, never under the leg, no pull |
+| `om_halfy` | Answer: Try again, clip on until it lies on its belly | docs/build/one_motor/ONE_MOTOR.pdf page 2 | Let go when the dart lies on its belly. |
+|  |  | docs/build/one_motor/ONE_MOTOR.pdf page 2 | 3 to 8 seconds |
+|  |  | docs/build/one_motor/ONE_MOTOR.pdf page 2 | yes. In very soft sand it does not get over. |
+|  |  | docs/build/one_motor/ONE_MOTOR.pdf page 2 | yes every time on floor, carpet and short grass. |
+| `om_cab` | Answer: Cable free, wide bow, taped at the tail | docs/build/one_motor/ONE_MOTOR.pdf page 2 | so that a pull never reaches the motor |
+|  |  | docs/build/one_motor/ONE_MOTOR.pdf page 2 | The tail goes up and over the nose and lands on the other |
+| `om_hex` | Answer: The six-sided piece slips on the shaft | docs/build/one_motor/ONE_MOTOR.pdf page 2 | one breaks first, and the plate has two spares. |
+|  |  | docs/build/one_motor/ONE_MOTOR.pdf page 2 | Rock the leg until each six-sided piece slips onto the shaft. |
+| `om_no` | Question: Battery out, motor tabs free. Do both thin wires beep from their clip end to the motor tab? | docs/build/ELECTRONICS_BENCH.pdf page 4 | about 20 to 60 |
+|  |  | docs/build/one_motor/ONE_MOTOR.pdf page 2 | solder on two thin wires |
+| `om_noy` | Answer: The motor is good. Look at the power | docs/build/one_motor/ONE_MOTOR.pdf page 1 | through its 10 A fuse, set to 8.0 V |
+| `om_non` | Answer: A solder joint at the motor came off | docs/build/one_motor/ONE_MOTOR.pdf page 2 | Cut both tabs to 2 mm, bend them flat, solder on two thin wires |
+|  |  | docs/build/ELECTRONICS_BENCH.pdf page 4 | Under 3 seconds each. Pull gently on each wire. |
+| `om_hot` | Answer: Battery stays out. Find where the bare ends touched | docs/build/one_motor/ONE_MOTOR.pdf page 1 | the fuse is too big to protect thin wires, they get hot at once |
+|  |  | docs/build/one_motor/ONE_MOTOR.pdf page 2 | a hot motor |
+|  |  | docs/build/one_motor/ONE_MOTOR.pdf page 1 | Something gets warm or smells: battery |
+| `om_wob` | Answer: Stop and look before the next try | docs/build/one_motor/ONE_MOTOR.pdf page 2 | a white line in the plastic |
+|  |  | docs/build/one_motor/ONE_MOTOR.pdf page 2 | After every 5 tries: does the leg wobble more than before? |
+|  |  | docs/build/one_motor/ONE_MOTOR.pdf page 2 | one breaks first, and the plate has two spares. |
+| `om_side` | Answer: Known. Do not count it | docs/build/one_motor/ONE_MOTOR.pdf page 2 | From its side it often does not get up: do not count that. |
+|  |  | docs/build/one_motor/README.md:18 | \| Lying on its side \| gets up 1 time in 3 \| |
+| `om_fit` | Answer: Stop. Do not cut the shaft | docs/build/one_motor/ONE_MOTOR.pdf page 2 | Hang it in the motor gauge first: it does not fit? Stop, photo. |
+|  |  | docs/build/one_motor/ONE_MOTOR.pdf page 2 | This cannot be undone. |
+| `om_bag` | Question: Is everything right with the bag, and does it still not go above level? | docs/build/one_motor/ONE_MOTOR.pdf page 1 | 82 g. Hang it in |
+|  |  | docs/build/one_motor/ONE_MOTOR.pdf page 1 | 10 cm from the middle |
+|  |  | docs/build/one_motor/ONE_MOTOR.pdf page 1 | Stands still for one second: take the clip away. |
+| `om_bagy` | Answer: STOP. Cut nothing. That is a real result | docs/build/one_motor/ONE_MOTOR.pdf page 1 | STOP: 82 g fails once or more. |
+|  |  | docs/build/one_motor/ONE_MOTOR.pdf page 1 | Cut nothing. Write down the most grams |
+|  |  | docs/build/one_motor/ONE_MOTOR.pdf page 1 | 214 g is only for knowing. We expect that it just does not go up. |
+| `om_bagn` | Answer: Put it right, then three tries | docs/build/one_motor/ONE_MOTOR.pdf page 1 | string included: 82 g |
+|  |  | docs/build/one_motor/ONE_MOTOR.pdf page 1 | only, never by hand. |
+|  |  | docs/build/one_motor/ONE_MOTOR.pdf page 1 | arm is a bit above level, stop. Down: swap the clips. |
+| `om_arm` | Answer: Flat on flat, no hammer | docs/build/one_motor/ONE_MOTOR.pdf page 1 | The arm slides on, flat on flat. |
+|  |  | docs/build/one_motor/ONE_MOTOR.pdf page 1 | Too tight: scrape the hole, no hammer. |
+|  |  | docs/build/one_motor/ONE_MOTOR.pdf page 1 | 35 minutes, 17 g |
+| `om_num` | Answer: The highest mA with the 82 g bag | docs/build/one_motor/ONE_MOTOR.pdf page 1 | Its highest mA is your stop number |
+|  |  | docs/build/one_motor/ONE_MOTOR.pdf page 2 | or the mA stay above your stop number for one second |
+|  |  | docs/build/one_motor/README.md:39 | \| **82 g** \| **0.08 N m, the go line:** |
+| `om_cut` | Answer: Measure it. Do not build it in yet | docs/build/one_motor/ONE_MOTOR.pdf page 2 | Cut both shaft ends: 4.5 mm stay on each side. |
+|  |  | docs/build/one_motor/ONE_MOTOR.pdf page 2 | Now the dart. Only after a GO |
+|  |  | docs/build/one_motor/ONE_MOTOR.pdf page 2 | This cannot be undone. |
+| `pd_1` | Answer: One sheet knows every launcher print | docs/next_version/faster_print/doctor/PRINT_DOCTOR.pdf page 1 | Print doctor for the launcher |
+|  |  | docs/next_version/faster_print/doctor/PRINT_DOCTOR.pdf page 1 | look after 20 minutes, 1 hour, 2 hours |
+|  |  | docs/next_version/faster_print/doctor/PRINT_DOCTOR.pdf page 1 | What you can save |
+| `ss_st` | Answer: Write stone. The whole round again | docs/next_version/test_days/SAND_DAY_PLAN.md:49 | Stone or something broke: the whole round again. |
+|  |  | docs/next_version/which_ground/SAND_DAY.pdf page 1 | s = stone |

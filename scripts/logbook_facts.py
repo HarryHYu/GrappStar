@@ -43,12 +43,16 @@ def tries(A):
     return grid(["Ground, push, lean"] + [f"Try {i + 1}, mm" for i in range(n)], body)
 def page(P, q, guesses, own=""):
     k = q.get("job", q["key"]); head, body, notes = [], "", []
-    if k == "drill": body = tries(q.get("tries", []))
+    if k == "drill":
+        body = tries(q.get("tries", [])); f = os.path.join(P.raw, "drill.csv"); head = rows(f)[0]; said_ = {}
+        for r in rows(f)[1]:
+            if (r.get("note") or "").strip(): said_.setdefault(r["note"].strip(), []).append(r)
+        notes = [f"{len(v)} {'try' if len(v) == 1 else 'tries'}{' in loose soil' if all(r['ground'] == 'bed' for r in v) else ''}: \"{n}\"" for n, v in said_.items()]
     elif k in ("garden", "sand1", "sand2"):
         head, R = rows(P.garden if k == "garden" else P.sand); mine = {"sand1": lambda r: r["round"].isdigit() and int(r["round"]) < 7, "sand2": lambda r: r["round"].isdigit() and int(r["round"]) > 6}.get(k, lambda r: True); body, notes = pulls([r for r in R if mine(r) and (r["kg_first_5cm"] + r["kg_60_to_120cm"] + r["end"]).strip()], k != "garden")
     elif k == "drops":
         _, R = rows(os.path.join(P.raw, "bites.csv")); body = grid(["Try"] + [str(i + 1) for i in range(len(R))], [[n] + [(r.get(c) or "").strip() for r in R] for c, n in (("dropped", "dropped"), ("set_by_hand", "laid down by hand"), ("by_hand_coins", "by hand, with coins")) if any((r.get(c) or "").strip() for r in R)]); notes = [f"Try {i + 1}: \"{r['note'].strip()}\"" for i, r in enumerate(R) if (r.get("note") or "").strip()]
-    said = [h for h in head if re.match(r"(scale checked|the scale showed|cart and load kg: *\S|wheels cm high and wide: *\S|dry and loose down to cm: *\S|helper_push_kg= *\S|the helper's push was|no more rounds)", h)]; said = [re.sub(r"^helper_push_kg= *(.*)", r"helper's push: \1 kg", x) for x in said]
+    said = [h for h in head if re.match(r"(loose soil, bed or bucket, and its day: *\S|dents, way of turning and point looked at[^:]*: *\S|only pressed, not turned, mm of the first 5: *\S|scale checked|the scale showed|cart and load kg: *\S|wheels cm high and wide: *\S|dry and loose down to cm: *\S|helper_push_kg= *\S|the helper's push was|no more rounds)", h)]; said = [re.sub(r"^helper_push_kg= *(.*)", r"helper's push: \1 kg", x) for x in said]
     wrong = notes + [f"Not counted: {x}" for x in q.get("bad", [])] + [re.split(r"\. (?:Look at|Did|Ask)", x)[0][0].upper() + re.split(r"\. (?:Look at|Did|Ask)", x)[0][1:] + "." for x in q.get("odd", ())]
     out = q["out"].replace("our guess", "the guess") + (" Damp sand is another ground." if q.get("damp") else "")
     if q["key"] == "garden" and q.get("early"): v = [float(r["kg_first_5cm"]) for r in R if re.fullmatch(r"\d+(\.\d+)?", r["kg_first_5cm"].strip()) and r["end"].strip() in ("out", "limit")]; out = f"{len(v)} pulls, {q['rounds']} of 12 rounds. Lowest {min(v):g} kg, highest {max(v):g} kg." if v else "No number yet."

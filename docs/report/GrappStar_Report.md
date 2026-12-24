@@ -18,8 +18,8 @@ Engineering report. A design study of a small rover recovery system, before fiel
 |---|---|---|
 | How far does it fly? | 1.7, 3.5 and 4.8 m with 1, 2 and 3 springs | the springs were never weighed |
 | Does it turn upright? | on smooth ground, level or sloping by up to 15 degrees, in soil that lets the drills in: after 1409 of 1410 simulated landings | in the same simulation only 45 of 60 on bumps of 20 mm and 42 of 90 in furrows |
-| Do the drills get in? | mostly not in settled garden soil: past 2 cm in 9 to 21 of 100 soils, all the way in 0 to 1, by two sums. More in a dug bed and in sand | nobody has tried one drill yet |
-| How hard in settled, moist garden soil? | **2 or 10 N** at the depth the drills reach, by two sums [S52] | about 38 N, 20 to 60 N is likely, only if something presses them in all the way |
+| Do the drills get in? | mostly not in settled garden soil: past 2 cm in 9 to 21 of 100 soils, all the way in 0 to 1, by two sums (two separate calculations). More in a dug bed and in sand | nobody has tried one drill yet |
+| How hard in settled, moist garden soil? | **2 or 10 N** (newtons; 10 N is about the weight of a litre of water) at the depth the drills reach, by two sums [S52] | about 38 N, 20 to 60 N is likely, only if something presses them in all the way |
 | How hard in dry sand? | about 6 N, 3 to 14 N is likely, calculated, only if the drills get in | a plough of the same mass was **measured** at 75 N by others |
 | Does the rover stay on its wheels? | a 5 kg rover would tip onto its nose at 27 N | the line would leave 55 cm above the ground |
 | Do our guesses fit pulls that others measured? | for our test sticks in dry sand yes | settled soil hardly tested, firm lawn and damp sand do not fit, the dart was not compared (section 7.5) |
@@ -78,7 +78,7 @@ It shows that weight alone does not make an anchor, and that a stake set by hand
 
 ![Figure 2. The three poses of the dart, from its CAD model. In real use pose B happens while the dart lies on its side or back.](fig/fig03_dart_steps.jpg "132 mm")
 
-1. **Draw.** The motor turns forward and pulls a sled back against one to three springs, in 24 small steps.
+1. **Draw.** The motor should turn forward and pull a sled (the slider that carries the dart) back against one to three springs, in 24 small steps.
 2. **Fire.** A person gives the order. The big gear comes to a gap without teeth, the sled is free, the springs throw the dart. The line runs off the drum.
 3. **Turn upright.** The leg swings out and pushes it over.
 4. **Drill.** Both arms swing down and back. The drills turn opposite ways, so their twist cancels. The winch pulls very gently meanwhile.
@@ -247,8 +247,8 @@ The same tool wrote programs and tests. When the program was told the wrong numb
 | Rover camera calibrated | error 0.32 pixels, field of view 73 degrees | [S22] |
 | Launcher board and rover computer joined by USB, 10 minutes | about 22,000 orders, 0 errors (bare board, older program) | [S22] |
 | Dart board over WiFi, 40 s | 127 answers, 0 errors (bare board, older program). The board was very hot after 40 minutes, cause unknown | [S22] |
-| **Full size plastic print of dart v36** | put together by the student, nine faults found | [S21] |
-| Full size plastic print of dart v37 | printed, not put together yet | [S3] |
+| **Full size plastic print of dart v36** | parts tried for fit by the student, nine faults found | [S21] |
+| Full size plastic print of dart v37 | printing started, not put together yet | [S3] |
 
 **The first real print taught more than all simulations before it.** The leg motor sat loose, small tabs broke off, there was no room for the wires. The next version answers each point. Nothing of the launcher is printed yet.
 

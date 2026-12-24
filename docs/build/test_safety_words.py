@@ -32,7 +32,7 @@ RULES = {
     # ---- docs/safety/EVERY_BATTERY_MOMENT.md, the number is the row there
     "B3 loose cells in a box": [("docs/student/3_NEXT_dart_and_winch/0_OPEN_THIS_WHEN.pdf", r"round cells stay in a plastic box, tape over each button", None)],
     "B6 the meter's red lead": [(BENCH, r"red meter lead in the socket V, never in 10 A", None), (B + "one_motor/ONE_MOTOR.pdf", r"red meter lead back into V at once", None)],
-    "B9 a hot battery is not carried": [(B + "ELECTRONICS_BUILD.md", r"getting bigger: do not touch it, everybody out", r"dented or hot pack"), (B + "src/02_safety.md", r"getting bigger: do not touch it, everybody out", r"dented or hot pack"),
+    "B9 a hot battery is not carried": [(B + "ELECTRONICS_BUILD.md", r"getting bigger: do not touch it, (do not carry it, )?everybody out", r"dented or hot pack"), (B + "src/02_safety.md", r"getting bigger: do not touch it, (do not carry it, )?everybody out", r"dented or hot pack"),
                                         (B + "GrappStar_Build_Guide.pdf", r"getting bigger: do not touch it, everybody out", r"dented or hot pack")],
     "B10 the battery goes into its bag": [(BENCH, r"lead off the battery, bare ends taped\W+It goes into its bag", None)],
     "B21 no fuse in the Y piece": [(B + "wire_guide_launcher.html", r"A free leg gets a cap or tape: no fuse protects it", None)],

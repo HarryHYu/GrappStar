@@ -164,8 +164,8 @@ async function compare(f, json, name) {
     /* a changed number gives another check code, and analyse.py says so */
     const forged = JSON.parse(json); forged.rows.T2[4].peak_kg = "3.9"; assert(python(JSON.stringify(forged), "forged").notes.some(n => /check code/.test(n)), "a changed file is not noticed");
     /* reading in twice adds nothing, practice cannot come in */
-    assert.deepStrictEqual(await p1.evaluate(s => readIn(s), json), { n: 0, old: 51 });
-    assert.deepStrictEqual(await p1.evaluate(s => { const d = JSON.parse(s); d.rows = { T9: [Object.assign({}, d.rows.T9[0], { row_id: "practice-1" })] }; return readIn(JSON.stringify(d)); }, json), { n: 0, old: 0 });
+    assert.deepStrictEqual(await p1.evaluate(s => readIn(s), json), { n: 0, old: 51, fixed: 0 });
+    assert.deepStrictEqual(await p1.evaluate(s => { const d = JSON.parse(s); d.rows = { T9: [Object.assign({}, d.rows.T9[0], { row_id: "practice-1" })] }; return readIn(JSON.stringify(d)); }, json), { n: 0, old: 0, fixed: 0 });
     /* 2. practice never touches the real numbers */
     await p1.tap("#nav_home"); await p1.tap("details summary"); await p1.tap("#practice"); await fits(p1, "practice"); await shot(p1, "practice_home");
     const before = await p1.evaluate(() => localStorage.getItem("grappstar_testkit_1"));
@@ -187,7 +187,7 @@ async function compare(f, json, name) {
     const [c3, p3] = await open({}), frame = path.join(TMP, "frame.html");
     fs.writeFileSync(frame, `<!doctype html><meta name=viewport content="width=device-width"><style>body{margin:0}iframe{border:0;width:100vw;height:100vh;display:block}</style><iframe sandbox="allow-scripts" allow="clipboard-write" srcdoc="${fs.readFileSync(PAGE, "utf8").replace(/&/g, "&amp;").replace(/"/g, "&quot;")}"></iframe>`);
     await p3.goto("file://" + frame); const f = p3.frames()[1]; await f.waitForSelector("#nav_home");
-    assert.strictEqual(await f.evaluate(() => canStore), false); assert(/cannot keep anything here/.test(await text(f, "#notkept"))); await shot(p3, "frame_home");
+    assert.strictEqual(await f.evaluate(() => canStore), false); assert(/CANNOT KEEP YOUR NUMBERS/.test(await text(f, "#notkept"))); await shot(p3, "frame_home");
     await stick(f, p3); await against(f, p3); await home(f);
     assert(/51 tries not copied yet/.test(await text(f, "#notkept")));
     await f.tap("#nav_sheet"); await fits(f, "frame sheet"); const j3 = await copyOut(f); await compare(f, j3, "frame");

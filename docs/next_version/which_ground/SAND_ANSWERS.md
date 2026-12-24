@@ -2,7 +2,7 @@
 
 **All numbers in the examples are invented. Nobody has pulled yet.** First the five steps of `SAND_EVENING.pdf`, then this page. **Middle one:** sort the numbers, take the one in the middle. Six numbers: add the two in the middle, divide by 2. Do not round: 2.05 is under 2.1. A pull that reached the stop number counts with that number (it means "or more").
 
-**No answer yet:** fewer than 5 full rounds. Pull the missing ones on the next dry morning, same place, new date beside them, and say in the report that it was another day. Morning 1 has six; you have five and can not go again? Five are enough. **The scoop broke? No more rounds.** Send the numbers and a photo. **Damp sand higher up than 18 cm:** the whole morning again.
+**Cart: Six are planned. Five count if the morning ended before the sixth** (10 o'clock, rain, something broke), never because it already looks clear. Four or fewer: no answer yet. **Scoop: all five.** A round that ended at the stop number counts. Pull the missing ones on the next dry morning, same place, new date beside them, and say in the report that it was another day. You can not go again? No answer: keep the rounds, write how many. **The scoop broke? No more rounds.** Send the numbers and a photo. **Damp sand higher up than 18 cm:** the whole morning again.
 
 ## Morning 1, the cart: is a machine for a 3 kg rover possible at all?
 
@@ -11,7 +11,7 @@
 | You get | It means | The next day |
 |---|---|---|
 | **Under 2.1 kg** | Still possible | Write the number down. Scoop morning stays, but only if the small scoop bit in 8 of 10 drops on the kitchen table. It did not, or you did not drop it: no big scoop. Print the big scoop on the day that page 1 of the thin folder says, not before |
-| **2.1 to 2.9 kg** | Too close to call. That is an answer too | The same as above |
+| **2.1 to 2.9 kg** | Too close to call. | The same as above |
 | **Over 2.9 kg** | By this cart in this sand, none of our machines is strong enough | **Do not print the big scoop,** no scoop morning. Write why. Then go on with film and report |
 
 **Example 1: the wheels alone get out.** Turned, on the scale: 0, 0, 0.3, 0, 0.2, 0. Middle one 0. Helper's push 0.6. Together **0.6 kg**. Locked wheels needed 5.2 in the middle, free ones 2.7.
@@ -35,7 +35,7 @@
 |---|---|
 | Coins missing, moved, or more than 4 g heavier on one side | Tape them on again, the same coins left and right |
 | The sand was not loosened 20 cm deep, or had a hard skin | Loosen it by hand or spade |
-| It lay crooked, or it tipped (T beside most numbers) | Practise laying it: both sides equally high |
+| It lay crooked, or it tipped (T beside most numbers) | Both sides equally high, first 10 cm by hand: practise |
 | Hand over 15 cm high, or cord from the side, and the round not done again | Kneel, hand low, scoop in line with the cord |
 | Front edge nearly twice as thick as 3 sheets of paper, or a dent | Do not file it. Photo to the chat, wait for the answer |
 
@@ -44,4 +44,4 @@
 
 ## Whatever comes out
 
-You can hand it in, a no as well: "We guessed 5.5 kg, we measured 0.4, and the film shows why." **Never change a guess afterwards, never leave out a bad round.** Send photos of the filled pages to the chat of this project: it does the sums again. The lines 2.1, 2.9 and 4.3 were written down before any pull. **They stay.**
+You can hand it in, a no as well: "We guessed 5.5 kg, we measured 0.4, and the film shows why." **Never change a guess afterwards, never leave out a bad round.** Photos of the filled pages to the chat: it checks the sums. The lines 2.1, 2.9 and 4.3 were written down before any pull. **They stay.**

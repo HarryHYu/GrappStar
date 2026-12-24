@@ -78,7 +78,7 @@ SMALL = dict(cup=dict(scoop=(160, 90, 220), plough=(155, 80, 210), plate=(240, 1
              bite_yes_mm=20, bite_no_mm=10, bite_share=0.66, again_n=10, again_share=0.5,
              screw=dict(short=(1, 10), long=None), screw_hold_kg=2.5, screw_stop_kg=dict(short=5, long=3), screw_depth_cm=(4, 10),
              # the hand winch and the stuck cart, highest pull in kg: best, low, high (docs/next_version/winch_rescue/WINCH_RESCUE.pdf). floor: a guess
-             winch=dict(tied=None, floor=(0.5, 0, 0.5), free=(1.5, 0.6, 3), locked=(3.5, 2.4, 7), other=(1.5, 0.6, 3)), winch_out_cm=40, winch_slip_cm=10, winch_tied_cm=1, winch_n=5, winch_yes=0.8, winch_no=0.4,
+             winch=dict(tied=None, floor=(0.5, 0, 0.5), free=(1, 0.3, 2), locked=(2.7, 2, 4.5), other=(1, 0.3, 2)), winch_out_cm=40, winch_slip_cm=10, winch_tied_cm=1, winch_n=5, winch_yes=0.8, winch_no=0.4,
              winch_stop_kg=dict(tied=2.5, floor=5, free=5, locked=5, other=5))
 CLEAR = 0.05                                                         # below this p a difference counts as clear
 # The main questions, both about number 2, the highest pull of the whole film. The first: settled moist soil, dart against plough.
@@ -86,7 +86,7 @@ CLEAR = 0.05                                                         # below thi
 # The first one stays as it was. Both are reported, whatever comes out.
 MAIN = {("loam_settled", "low rope", "plough", 2): 1, ("sand_dry", "low rope", "plough", 2): 2, ("sand_dry", "low rope", "scoop", 2): 2}
 # The first one was number 1 until 24 December 2026, before the first pull (number 1 ends before 5 cm: a plough cannot have dug in by then). All other comparisons are side results
-ANCHOR = dict(dart="dart", plough="printed plough", scoop="light scoop", plain="plain anchor")
+ANCHOR = dict(dart="dart", plough="printed plough", scoop="one scoop", plain="plain anchor")
 THUMB = dict(fist="under 12 kPa", thumb_easy="12 to 25 kPa", thumb_push="25 to 50 kPa", thumb_dent="50 to 100 kPa", nail="100 to 200 kPa", hard="over 200 kPa",
              loose="loose, does not stick")                         # usual field words for soils that stick (soft, firm, stiff clay); rough
 

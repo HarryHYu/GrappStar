@@ -45,7 +45,7 @@ None of these was measured on the present machine.
 | Pull limit in the program | 40 N normally, 50 N at most | set by us |
 | Pull that tips a 5 kg rover with a wheel base of 30 cm onto its nose | about 27 N | calculated |
 
-**First the drills must get in.** Calculated, never tested. The hold counts only if the drills get into the ground, and the first 2 cm are the open question: two independent sums give anything from 0 to 50 % for ordinary garden soil with a gentle pull, more in a freshly dug bed or damp sand. A test of 20 minutes by hand decides it.
+**First the drills must get in.** Calculated, never tested. The hold counts only if the drills get into the ground, and the first 2 cm are the open question: by two sums the drill passes them in about 15 to 25 of 100 settled garden soils with a gentle pull, in 40 to 80 of 100 freshly dug beds and in over 90 of 100 damp sands. About 5 cm deep, which the 38 N need: in settled soil only 1 to 8 of 100. (Corrected on 24 December with turning tests by others.) A test of 20 minutes by hand decides it.
 
 **What the hold would mean.** On a 30 degree slope with wheels that roll freely but do not push, 38 N moves about 5 to 6 kg, rover and launcher together. The launcher alone weighs about that much.
 The line also pulls high up, 55 cm above the ground, so a light rover can fall onto its nose before the anchor lets go, and the program does not notice it

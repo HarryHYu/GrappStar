@@ -68,7 +68,7 @@ P2="| Helper stands on | Its grip, share of its weight | Stuck one turns its whe
 for n,mu in (("the same loose sand",(.2,.26,.35)),("firm ground beside it",(.35,.5,.7))):
     P2+=f"| {n} | {mu[1]} ({mu[0]} to {mu[2]}) | {TURN[1]/mu[1]:.1f} (0 to {TURN[2]/mu[0]:.0f}) | {1.2/mu[1]:.1f} ({.8/mu[2]:.1f} to {2.1/mu[0]:.0f}) |\n"
 cap=lambda a:f"{math.exp(.3*a):.1f} ({math.exp(.2*a):.1f} to {math.exp(.5*a):.1f})"
-P3="| The rope goes round corners | A pull at the far end grows by |\n|---|---|\n"+f"| straight | 1 |\n| 90 degrees in all | {cap(math.pi/2)} |\n| 180 degrees in all | {cap(math.pi)} |\n"
+P3="| The rope goes round corners | You must pull this many times harder |\n|---|---|\n"+f"| straight | 1 |\n| 90 degrees in all | {cap(math.pi/2)} |\n| 180 degrees in all | {cap(math.pi)} |\n"
 E=dict(e=f(40,EARLY,28),t=f(40,TURN,28),d=f(40,DEAD[40],28))
 tip=lambda h:5*G*.15/h
 t=(H/"HELP.template.md").read_text()

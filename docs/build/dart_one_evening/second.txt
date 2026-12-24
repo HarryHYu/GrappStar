@@ -1,0 +1,11 @@
+plastic only, solid PLA: 117 g, body 51, one drill 8.5, leg 5.1; 5 screws M3 x 8 and 5 inserts about 6 g more
+point of the drill: folded [152.6  23.   11.3], down [116.5  23.  -67.1]; belly of the dart at z = -21.0
+dart on the edge of a table, drills over the edge: the points stand 46 mm below the belly; between the two points 46 mm; folded 46 mm
+   at 45 degrees 40 mm
+   at 47 degrees 43 mm
+   at 49.75 degrees 46 mm
+   at 52 degrees 49 mm
+arm on its shaft, body and cap: tilts 1.1 + 1.1 degrees sideways, at the drill's point 4.1 mm in all
+arm on its shaft, body and cap: tilts 1.1 + 1.6 degrees the other way, at the drill's point 4.9 mm in all
+walls of the body at the middle, half distances: [np.float64(9.35), np.float64(9.85), np.float64(10.02), np.float64(10.25), np.float64(10.26), np.float64(10.4), np.float64(10.48), np.float64(10.5)]
+covers 26.20 and 26.20 wide, lower tray 22.00, upper 21.70, six-sided piece [6.   6.13 5.5 ]

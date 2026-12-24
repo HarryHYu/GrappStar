@@ -22,6 +22,6 @@
 
 **How sure are the sums?** The formulas were made for posts and ploughs, not for a 1 cm stick. For posts of the same proportions they were right within about 40 percent. The soil itself is the bigger doubt, so the ranges on the teacher page are wide. If your numbers fall outside, trust your numbers and tell us.
 
-**Where the question comes from.** A stuck robot can pull itself out with an anchor and a line, if the ground holds. How hard will it hold? Nobody can see that. You have to pull.
+**Where the question comes from.** A stuck robot could pull itself out with an anchor and a line, if the ground held. How hard will it hold? Nobody can see that. You have to pull.
 
 Sources: the soil check of this project (kedge/soil/SOIL_CHECK.md, sections 3 and 7) with links to the published tests. The sums for these anchors: docs/classpack/sums/predict.py.

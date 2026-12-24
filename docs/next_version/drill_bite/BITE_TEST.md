@@ -31,7 +31,7 @@
 
 10, 20, 40 are the turns. "Ordinary" = not dug, no thick grass. Date ______ Dents ___ Broken? ___ **At 8 cm deep (no plans yet: 5): dry / moist / wet** (bed or bucket: **dry / moist / wet**). **Water: none / rain ____ days ago / I watered.**
 
-**What it means.** 150 g is more than the dart has at the start (about 50 g).
+**What it means.** 150 g is more than the dart has: about 25 g today, about 50 g at best, with its leg out (calculated).
 
 - **Mostly yes at 150 g:** the thread works. **A yes counts only if the right way got 1 cm deeper than the wrong way.** Compare after 40 turns: the **middle** of the 3 tries in line 1 with the middle of the 3 WRONG ones. Else your hand pushed it in, not the thread. (Dry sand: both go in.)
 - **Bed, yes only at 300 g:** a gamble. **Only at 1 kg:** the push is missing. **No even at 1 kg:** wrong tip for this soil.
@@ -84,7 +84,7 @@ Date ____________ Point broken? ____ **At 8 cm: dry / moist / wet. Water: none /
 
 **The last line, "Long turn", asks if patience helps:** go on to 90 turns. 5 mm or more deeper between turn 40 and 90: the dart should simply drill longer. No change: it needs more push. *Written before any try: past 2 cm in 21 % of tries after 40 turns and 28 % after 90 (first team), or in 63 % and 69 % (second team).*
 
-**The second drill day, only behind door YES: 10 leaning with 150 g, 10 FLAT WITH 50 g.** By hand, a new spot each time. The dart starts nearly flat, and with its leg out in front and the rope loose it presses with **about 50 g on each drill.** That needs only programs. Learn 50 g on the scale first; 40 to 60 is good. **5 or more of 10 in the 50 g line: the start is possible. Fewer: Plan HALF, "the push is missing at the start", and ten more flat with 90 g in the last line: what a springy rope could add.** *Guess, before any try, for ground that said yes at 150 g: 7 mm (5 to 61) by the first sum, 17 mm (9 to 61) by the second. 5 of 10 in 17 or 47 of 100 such gardens. So we rather expect a no. Where 50 g fails, 90 g gets through in 46 or 42 of 100.*
+**The second drill day, only behind door YES: 10 leaning with 150 g, 10 FLAT WITH 50 g.** By hand, a new spot each time. The dart starts nearly flat, and with its leg out in front and the rope loose each drill gets **about 50 g at best, today about 25 g** (calculated; the leg's program is still off). Learn 50 g on the scale first; 40 to 60 is good. **5 or more of 10 in the 50 g line: the start is possible, but only with the leg out. Fewer, a no for both: Plan HALF, "the push is missing at the start", and ten more flat with 90 g in the last line: what a springy rope could add.** *Guess, before any try, for ground that said yes at 150 g: 7 mm (5 to 61) by the first sum, 17 mm (9 to 61) by the second. 5 of 10 in 17 or 47 of 100 such gardens. So we rather expect a no. Where 50 g fails, 90 g gets through in 46 or 42 of 100.*
 
 **And 5 times only press.** Is it the turning, or just the push? After each of the first 5 leaning tries, 10 cm beside it: the same drill, push and lean, as long as the turning took (about 1 minute), but **do not turn.** Write the depth. All five together: 6 more minutes, a guess.
 

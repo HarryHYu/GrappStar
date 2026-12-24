@@ -49,6 +49,9 @@ pods stop by themselves also tells it that they are folded.)
 
 Every test in this sheet runs on the dart's own cells with the power loop plug. "Insert the plug" switches it on, "battery unplugged" means the
 plug is out.
+New body (round 11): the plug sits in its printed key. It goes in only with the tail cover on, so test the open dart with the plug **and** its key in
+the 2-pin socket, never in the 3-pin one: without the cover the key alone does not stop it. Keep the cap on the 3-pin socket. Soft collar, soft rings and soft
+bridge are in place before any cell goes in (`docs/build/ELECTRONICS_BUILD.md` 4.12).
 
 Only the very first power of all is on the **bench supply**: the two decks alone on the table, before they go into the frame
 (`docs/build/ELECTRONICS_BUILD.md` section 4.8, part A). The bench supply is the spare MP1584 (#2) set to **8.0 V**, fed
@@ -160,7 +163,7 @@ Write down: **left pod ok / slipped at ____ kg, right pod ok / slipped at ____ k
 
 - It holds: good.
 - It slips with less: stop here and send a photo of both couplers. They are the two round shafts (`coupler_L` and
-  `coupler_R`) in `4_dart_real_black_parts_PPA-CF`, 1.5 g each to print again.
+  `coupler_R`) in `round11_black_1_leg_and_small_pieces_PPA-CF`, 8 g and 51 minutes to print again.
 - Afterwards hold `!` until the pods stop by themselves.
 
 **What a slip looks like later, after a hard landing:** the pods hang a little down (up to 3 cm at the tips) although they
@@ -328,3 +331,10 @@ Phase `IDLE`, fields present. Or simply `curl http://192.168.4.1/status`.
 4. Camera (after the RC832 is set up): switch on the RC832 and check the picture.
 
 Bring back: the numbers from steps 1 to 5, 7 and 9. They go into `Tuning` and the REPORT.
+
+## The "in the ground" limits (v4.9)
+
+The dart says "in the ground" from the drills' current. Its two numbers are guesses (`soilInMa` 250, `soilInMs` 1500 in `kedge_logic.h`).
+Before trusting them: run `/auto` in real soil and on a hard floor or a board, and write down `soil_mA`, `ground` and `ground_why` each
+time. The limit must lie between the two.
+

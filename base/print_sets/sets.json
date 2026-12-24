@@ -4,8 +4,8 @@
    "file": "1_launcher_by_hand_PLA_1_of_7_with_brim.3mf",
    "material": "PLA",
    "brim": true,
-   "time_h": 11.72,
-   "grams": 377.9,
+   "time_h": 11.79,
+   "grams": 378.0,
    "parts": [
     "bearing_key_1",
     "bearing_key_2",
@@ -72,7 +72,7 @@
    "file": "1_launcher_by_hand_PLA_6_of_7_with_brim.3mf",
    "material": "PLA",
    "brim": true,
-   "time_h": 11.5,
+   "time_h": 11.53,
    "grams": 367.8,
    "parts": [
     "crank_extension",
@@ -189,8 +189,8 @@
    "file": "5_launcher_strong_parts_PPACF_with_brim.3mf",
    "material": "PPA-CF",
    "brim": true,
-   "time_h": 21.0,
-   "grams": 497.6,
+   "time_h": 21.02,
+   "grams": 496.5,
    "parts": [
     "bearing_key_1",
     "bearing_key_2",
@@ -216,7 +216,7 @@
    "file": "6_motor_strong_parts_PPACF.3mf",
    "material": "PPA-CF",
    "brim": false,
-   "time_h": 4.68,
+   "time_h": 4.7,
    "grams": 127.1,
    "parts": [
     "motor_cover",

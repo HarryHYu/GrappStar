@@ -20,7 +20,7 @@ for i, s in enumerate(SIT):
             while e+1 < len(M) and G[s, sl, M[e+1]]['way'] == w: e += 1
             a.add_patch(Rectangle((k+.02, y+.03), e-k+1-.04, .94, fc=fc, ec='#2370cd', lw=1.1, ls=(0, (4, 3)) if HOW[i, sl] == 'guess' else '-')); n = e-k+1; c = (k+e+1)/2
             if w == 'back': b, t = BIG[i, sl], SMALL[i, sl]
-            elif w == 'scoop': b, t = 'Throw a scoop', ('5 kg: only just' if i == 2 else '10 kg: only just')
+            elif w == 'scoop': b, t = 'Throw a scoop', 'but only 1 throw in 7 holds'
             else: b, t = HELP[i, sl]
             if n == 1: a.text(c, y+.5, 'Helper\nrover', ha='center', va='center', fontsize=11, color=ink, weight='bold')
             else: a.text(c, y+(.64 if t else .5), b, ha='center', va='center', fontsize=14, color=ink, weight='bold'); a.text(c, y+.27, t, ha='center', va='center', fontsize=10.5, color=ink)
@@ -29,7 +29,7 @@ for k, m in enumerate(M): a.text(k+.5, -.12, f'{m} kg', ha='center', va='top', f
 a.text(4, -.48, 'mass of the rover', ha='center', va='top', fontsize=11, color=SOFT)
 f.text(.035, .197, 'How sure?', fontsize=12, weight='bold', color=INK); l = f.add_axes([.125, .185, .84, .036]); l.set_xlim(0, 100); l.set_ylim(0, 1); l.axis('off')
 for x, k in zip((0, 24, 54, 77), SURE): l.add_patch(Rectangle((x, .1), 3.4, .8, fc=SURE[k][0], ec='#2370cd', lw=1.1, ls=(0, (4, 3)) if k == 'guess' else '-')); l.text(x+4.2, .5, SURE[k][2], va='center', fontsize=12, color=INK)
-for y, h, t in ((.137, 'What we can do:', 'on paper, free a rover of 2 to 5 kg, dug in on level sand, wheels turning, with a thrown scoop. It slips in 1 to 4 of 10 simulated sands.'),
+for y, h, t in ((.137, 'What we can do:', 'hardly anything alone. A thrown scoop is strong enough for 2 to 5 kg, but by our newest sum it holds after 1 throw in 7.'),
                 (.100, 'What we cannot:', 'free any rover with dead wheels, or one dug in on a slope. Today\'s dart (about 6 N) and a small screw (4 N) hold too little in dry sand.'),
                 (.063, 'The one test:', 'pull a stuck cart with blocked and with turning wheels. It would replace the guess in both rows "dug in, wheels turn".')): f.text(.035, y, h, fontsize=12, weight='bold', color=INK); f.text(.168, y, t, fontsize=11.6, color=INK)
 f.text(.035, .022, '"15° uphill": the way out leads up. Downhill is easier than level. Helper: another rover on firm ground, with a rope. Half as much again in reserve. The scoop\'s launcher is drawn, not built.', fontsize=9, color=SOFT)

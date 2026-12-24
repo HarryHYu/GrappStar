@@ -6,7 +6,7 @@
 
 **Why some doubt:** screws "not counted yet", springs "2 for certain, a 3rd perhaps" (`base/spec/ASSUMPTIONS.md`); battery board, video receiver and video stick only "ordered" (`kedge/CLAUDE.md`); soft plastic "no TPU in hand" in an early decision (D26), later files need it; the black roll "nobody told us your roll" (`BLACK_PLASTIC.md`). The bearings are "in hand" in one paper and "not there yet?" in another. All others: no paper says anything.
 
-**Sheets of envelopes 1 to 3 that assumed a thing without saying so,** repaired at their source on 24 December 2026:
+**Sheets of folders 1 to 3 that assumed a thing without saying so,** repaired at their source on 24 December 2026:
 
 | Sheet | Assumed | Now says |
 |---|---|---|
@@ -23,11 +23,11 @@ Looked at and fine, they name a way out themselves: drill test, garden test, gar
 
 ## Without a luggage scale
 
-`PULL_WITHOUT_A_SCALE.pdf`, one side, made by `make_stick.py`: a round wooden stick, held at both ends, bends when the middle is pulled. The student marks it with water bottles, so nobody has to know his wood. Sums: `stick_scale.py`. **Nobody has built it.**
+`PULL_WITHOUT_A_SCALE.pdf`, one side, made by `make_stick.py`: a round wooden stick, held at both ends, bends when the middle is pulled. The student marks it with water bottles, so nobody has to know his wood. Sums: `stick_scale.py`, checked by a second way in `stick_check.py`. **Nobody has built it.**
 
 | Way | Up to | How wrong, by the sum | Why not, or why |
 |---|---|---|---|
-| **round stick, marked with bottles** | 15 kg, a thin one 3 kg | about 1 kg at 15, 0.8 at 5; thin stick 0.3 at 3, 0.2 at 1 | **chosen:** moves along with a long pull, a paper rider keeps the highest pull, broken wood is found with 17 kg before |
+| **round stick, marked with bottles** | 15 kg, a thin one 3 kg | about 1.2 kg at 15, 0.8 at 5; thin stick 0.3 at 3, 0.2 at 1 | **chosen:** moves along with a long pull, the film keeps the highest pull, bad wood is found with 17 kg before |
 | lever 1 to 4 on the kitchen scale | 15 kg | 2 to 3 % from the arm lengths | its foot must hold 11 kg sideways in loose soil, and 1 cm of way turns it 6 degrees. Not for ploughs, cart or scoop |
 | bucket, cord over one round edge | 15 kg | 17 to 73 % (rubbing 0.10 to 0.35) | the pull is not level, the bucket falls |
 | bucket over a low post and a branch | 15 kg | 37 to 200 % | the same |
@@ -35,3 +35,5 @@ Looked at and fine, they name a way out themselves: drill test, garden test, gar
 | the launcher's own springs | 3.5 kg each | good | not before the police have answered |
 
 It bends wood to 23 to 34 N/mm2 at 15 kg. A poor stick breaks at about 55, a good one at 110 (guessed): so no knot, tape round the middle, and the test with 17 kg.
+
+**What the second way found.** The first page had a paper rider that the thread pushes along. **That was wrong:** a rider rubs with 0.05 to 0.3 N, the thread is only 2 to 5 N tight (both guessed), so the rider holds it back by 2.5 to 38 mm, and 1.6 mm are 1 kg. Now the phone films the thread. Also changed: marks within 10 seconds (wood goes on bending under the bottles, 2 to 5 %), and the check before going out with 10 kg instead of 5 (it finds damp wood twice as well). Small enough to leave: big bend and triangle +1.8 % at 15 kg, middle loop 2 cm beside the middle 0.3 %, crooked stick 1.3 %, tape 0 % because the marks are made with it. **Ten degrees beside:** the stick turns by itself into the line of the pull when only the hand stick is held; held by force it shows 1.5 % too little.

@@ -11,7 +11,7 @@ C = [
 ("Polar research robot at a camp on the Greenland ice","July 2011","81 (from another paper, link 2)","L","deep snow",SNOW,
  "Stopped about 500 m from camp and dug itself in","a snowmobile trip with a group of students","a student steered it by laptop while the group followed; tyre pressure was lowered afterwards",PEOPLE,A,"post 'Days 4-5', paragraph Day 5","http://yetibot.blogspot.com/","https://norlab.ulaval.ca/pdf/Baril2022.pdf"),
 ("German space agency, small Moon test rover on the volcano Etna","June or July 2022","about 40","M","loose volcanic soil, steep crater wall",SAND,
- "On the way up the rope was slack for some seconds; the wheels dug in","the first try at the crater","not by its own wheels and not with its own 4 kg winch (tested to 500 N); how it was fetched is not said",QU,A,"PDF pages 11 (event), 3 (mass)","https://elib.dlr.de/204330/1/20240517_paper_winch_experiment_ELIB_copyright.pdf"),
+ "On the way up the rope was slack for some seconds; the wheels dug in","the first try at the crater","a person freed the wheels and pushed it onto firmer gravel. Its own 4 kg winch had not been enough (tested to 500 N; how hard it pulled is not said)",PEOPLE,A,"PDF pages 10 to 11 (event), 3 (mass)","https://elib.dlr.de/204330/1/20240517_paper_winch_experiment_ELIB_copyright.pdf"),
 ("Canadian university, large four wheel research robot","paper of 2025","470","X","mixed sand and dirt, turned loose by its own wheels",SAND,
  "Turning on the spot dug the wheels in until the belly carried part of the weight","one stop in a test of 300 steps","the next straight drive command",OWN,A,"PDF page 16 (event), 1 (mass)","https://arxiv.org/pdf/2506.16593"),
 ("Ukrainian 33rd Mechanized Brigade, supply robot on tracks","March 2026",NS,"N","mud",MUD,

@@ -22,11 +22,11 @@ A first draft of a lesson for schools: small plastic anchors that pupils push in
 
 | File | What it is |
 |---|---|
-| `TRIAL_WITH_FRIENDS` | what to do in the garden, what to watch, tables, five questions. **Start here** |
-| `PUPIL` | the sheet for a group: guess, fair test, table, graph paper, three questions |
-| `TEACHER` | goal, preparation, minutes, safety, expected results, likely mistakes, syllabus |
-| `BACKGROUND` | why the ground holds, in plain words |
-| `BOTTLE_METHOD` | a bottle of water instead of a scale, for small pulls or a tray on a table |
+| [`TRIAL_WITH_FRIENDS`](TRIAL_WITH_FRIENDS.pdf) | what to do in the garden, what to watch, tables, five questions. **Start here** |
+| [`PUPIL`](PUPIL.pdf) | the sheet for a group: guess, fair test, table, graph paper, three questions |
+| [`TEACHER`](TEACHER.pdf) | goal, preparation, minutes, safety, expected results, likely mistakes, syllabus |
+| [`BACKGROUND`](BACKGROUND.pdf) | why the ground holds, in plain words |
+| [`BOTTLE_METHOD`](BOTTLE_METHOD.pdf) | a bottle of water instead of a scale, for small pulls or a tray on a table |
 | `print/` | the parts: STL files, plates as 3MF, the drawing program `anchors.py`, the checks |
 | `sums/` | `predict.py` how hard each anchor should hold, `strength.py` whether it breaks, `scale.py` which scale is fine enough |
 | `make_pdfs.py` | makes the PDFs from the text files |

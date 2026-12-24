@@ -1414,7 +1414,7 @@
     0,
     0
    ],
-   "note": "TPU cell clamp (v37, Harry: batteries must not rattle), cell 1, right side: sits between two stops on the rail face under deck 1; its 1.5 blade's foot sits 0.80 into the cell's upper flank and bends out, pressing the cell down and across into its saddle (about 6 N, and still 3 N with 0.4 of print error). Boxed in: stops at both ends, the rail behind, deck 1 on top; it only stops the rattle, the cell itself cannot leave under deck 1. Fit after the cells, before deck 1",
+   "note": "TPU cell clamp (v37, the builder: batteries must not rattle), cell 1, right side: sits between two stops on the rail face under deck 1; its 1.5 blade's foot sits 0.80 into the cell's upper flank and bends out, pressing the cell down and across into its saddle (about 6 N, and still 3 N with 0.4 of print error). Boxed in: stops at both ends, the rail behind, deck 1 on top; it only stops the rattle, the cell itself cannot leave under deck 1. Fit after the cells, before deck 1",
    "parent": null,
    "printable": true,
    "orient": "on its flat inner side (the base and the blade share it), TPU 95A, no supports",
@@ -1449,7 +1449,7 @@
     0,
     0
    ],
-   "note": "TPU cell clamp (v37, Harry: batteries must not rattle), cell 2, left side: sits between two stops on the rail face under deck 1; its 1.5 blade's foot sits 0.80 into the cell's upper flank and bends out, pressing the cell down and across into its saddle (about 6 N, and still 3 N with 0.4 of print error). Boxed in: stops at both ends, the rail behind, deck 1 on top; it only stops the rattle, the cell itself cannot leave under deck 1. Fit after the cells, before deck 1",
+   "note": "TPU cell clamp (v37, the builder: batteries must not rattle), cell 2, left side: sits between two stops on the rail face under deck 1; its 1.5 blade's foot sits 0.80 into the cell's upper flank and bends out, pressing the cell down and across into its saddle (about 6 N, and still 3 N with 0.4 of print error). Boxed in: stops at both ends, the rail behind, deck 1 on top; it only stops the rattle, the cell itself cannot leave under deck 1. Fit after the cells, before deck 1",
    "parent": null,
    "printable": true,
    "orient": "on its flat inner side (the base and the blade share it), TPU 95A, no supports",
@@ -1503,6 +1503,41 @@
     14.0
    ],
    "print_dir": "z"
+  },
+  {
+   "name": "spring_collar",
+   "file": "spring_collar.stl",
+   "group": "hull",
+   "color": "#2b2b2b",
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "axis": null,
+   "deg": [
+    0,
+    0
+   ],
+   "note": "Soft collar (round 11) over the battery spring: only the spring's thin front end comes through its 6 mm hole. A cell put in backwards touches the spring with its button only, never with its minus rim: no short through the spring",
+   "parent": null,
+   "printable": true,
+   "orient": "flat, four layers of 0.2, brim 3 mm, TPU 95A",
+   "dims": [
+    0.8,
+    13.3,
+    9.9
+   ],
+   "volume_cm3": 0.06,
+   "watertight": true,
+   "nsolids": 1,
+   "material": "TPU",
+   "explode": [
+    0.0,
+    0.0,
+    20.0
+   ],
+   "print_dir": "x"
   },
   {
    "name": "cell_ring_1",
@@ -1828,7 +1863,7 @@
     0,
     0
    ],
-   "note": "Tapered drill auger, left-hand (v35 flights), SHARP point (\u00d80.6) with the thread running down the point to 1.2 mm from the tip (Harry 20 Dec 2026: getting the tip into the dirt is the hard part; once the first turn bites, the screw pulls the pod in). Round 3: driven by one M3 nut (locked by a brass insert as a jam nut) in a hex pocket with 1.2 of float each way, the shaft in a \u00d83.1 clearance bore; lock wire hole mirrored per hand",
+   "note": "Tapered drill auger, left-hand (v35 flights), SHARP point (\u00d80.6) with the thread running down the point to 1.2 mm from the tip (the builder 20 Dec 2026: getting the tip into the dirt is the hard part; once the first turn bites, the screw pulls the pod in). Round 3: driven by one M3 nut (locked by a brass insert as a jam nut) in a hex pocket with 1.2 of float each way, the shaft in a \u00d83.1 clearance bore; lock wire hole mirrored per hand",
    "parent": "drill_leg_L",
    "printable": true,
    "orient": "standing on its base (point up), brim 5 mm",
@@ -1837,7 +1872,7 @@
     18.7,
     18.7
    ],
-   "volume_cm3": 5.75,
+   "volume_cm3": 5.74,
    "watertight": true,
    "nsolids": 1,
    "material": "PPA-CF",
@@ -2102,7 +2137,7 @@
     0,
     0
    ],
-   "note": "Tapered drill auger, right-hand (v35 flights), SHARP point (\u00d80.6) with the thread running down the point to 1.2 mm from the tip (Harry 20 Dec 2026: getting the tip into the dirt is the hard part; once the first turn bites, the screw pulls the pod in). Round 3: driven by one M3 nut (locked by a brass insert as a jam nut) in a hex pocket with 1.2 of float each way, the shaft in a \u00d83.1 clearance bore; lock wire hole mirrored per hand",
+   "note": "Tapered drill auger, right-hand (v35 flights), SHARP point (\u00d80.6) with the thread running down the point to 1.2 mm from the tip (the builder 20 Dec 2026: getting the tip into the dirt is the hard part; once the first turn bites, the screw pulls the pod in). Round 3: driven by one M3 nut (locked by a brass insert as a jam nut) in a hex pocket with 1.2 of float each way, the shaft in a \u00d83.1 clearance bore; lock wire hole mirrored per hand",
    "parent": "drill_leg_R",
    "printable": true,
    "orient": "standing on its base (point up), brim 5 mm",
@@ -2111,7 +2146,7 @@
     18.7,
     18.7
    ],
-   "volume_cm3": 5.77,
+   "volume_cm3": 5.76,
    "watertight": true,
    "nsolids": 1,
    "material": "PPA-CF",
@@ -2844,7 +2879,7 @@
     9.0,
     9.0
    ],
-   "volume_cm3": 0.22,
+   "volume_cm3": 0.19,
    "watertight": true,
    "nsolids": 1
   },
@@ -3088,7 +3123,7 @@
     0,
     0
    ],
-   "note": "M3 x 8 screws, 5 (round 3, Harry: no buying; nothing else): every seat takes a cap head or a countersunk one (2 pod caps: a countersunk head sits 0.45 under the face, a cap head 1.75 proud, as modelled; 2 for the tail cover; 1 up through the leg N20 holder's foot); each into a brass heat-set insert; none carries the tow, the stops or the launch push",
+   "note": "M3 x 8 screws, 5 (round 3, the builder: no buying; nothing else): every seat takes a cap head or a countersunk one (2 pod caps: a countersunk head sits 0.45 under the face, a cap head 1.75 proud, as modelled; 2 for the tail cover; 1 up through the leg N20 holder's foot); each into a brass heat-set insert; none carries the tow, the stops or the launch push",
    "parent": null,
    "printable": false,
    "orient": null,

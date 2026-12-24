@@ -18,7 +18,7 @@
   "errors": []
  },
  "A_PPA-CF_real": {
-  "time_h": 6.57,
+  "time_h": 6.58,
   "grams": 98.6,
   "supports": true,
   "errors": []
@@ -30,32 +30,32 @@
   "errors": []
  },
  "D_TPU_nose_clamps": {
-  "time_h": 0.94,
+  "time_h": 0.95,
   "grams": 10.2,
   "supports": false,
   "errors": []
  },
  "E_PLA_augers": {
-  "time_h": 1.05,
+  "time_h": 1.06,
   "grams": 14.3,
   "supports": true,
   "errors": []
  },
  "E_PLA_augers in PPA-CF": {
-  "time_h": 1.05,
+  "time_h": 1.06,
   "grams": 13.9,
   "supports": true,
   "errors": []
  },
  "K_PLA_key": {
-  "time_h": 0.05,
-  "grams": 0.4,
+  "time_h": 0.09,
+  "grams": 0.8,
   "supports": false,
   "errors": []
  },
  "T_PLA_test_build": {
-  "time_h": 9.35,
-  "grams": 144.8,
+  "time_h": 9.39,
+  "grams": 144.7,
   "supports": true,
   "errors": []
  }

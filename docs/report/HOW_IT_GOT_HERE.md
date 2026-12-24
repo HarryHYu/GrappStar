@@ -2,7 +2,7 @@
 
 What was tried, what was wrong, and what changed because of it. State of 23 December 2026. No complete machine exists, nothing of the present design has been fired, and no drill has been in soil.
 
-An AI tool (Claude) did much of the drawing, the programs, the sums and the checking. One student set the goals and rules, measured the parts, printed and put together what was real, and made the design calls. Reviews were mostly further runs of the same AI tool, which can share its blind spots: the two motors of step 11 passed several checks.
+An AI tool (Claude) did much of the drawing, the programs, the sums and the checking. One student set the goals and rules, measured the parts, printed what was real and tried how it fits, and made the design calls. Reviews were mostly further runs of the same AI tool, which can share its blind spots: the two motors of step 11 passed several checks.
 
 Dates are git's (UTC). The project's own papers use Sydney time and can say one day later. Dart versions before 29 are not in the repository, and 29 to 31 arrived in git together on 3 November (their notes say 1 and 2 November). Commit numbers are given as proof.
 

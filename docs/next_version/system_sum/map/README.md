@@ -4,6 +4,8 @@
 
 To print: [map.pdf](map.pdf), one A4 page. **Nothing of ours has been tested in sand.** Numbers: `fields.py` writes `fields.json`, `map.py` draws it.
 
+**Corrected on 24 December:** "throw a scoop" is strong enough on paper, but [it holds after only 12 to 17 of 100 throws](../../scoop_tips/THROWN.md).
+
 ## How a field gets its words
 
 The simplest thing that works, in this order: drive back, throw a scoop, helper rover. "Works" = pull or hold is 1.5 times the need, with best guesses.

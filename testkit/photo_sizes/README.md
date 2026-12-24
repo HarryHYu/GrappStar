@@ -10,6 +10,7 @@ The student measures nothing. They send photos, the assistant reads the sizes of
 | `photo.py` | the program: `clean`, `zoom`, `things`, `motor` |
 | `fake.py`, `bench.py` | draw photos with known sizes, measure them, write `results.json` (about 17 minutes) |
 | `make_pages.py` | both pages and RESULTS.md from `results.json` |
+| [the day the motor photos arrive](../motor_day/MOTOR_DAY.md) | one page: from the photos to the print files and the answer |
 | `test_photo_sizes.py` | hostile files, one scene of each kind, page against bench |
 
 Needs `pip install opencv-python-headless pillow numpy`, for the pages also playwright.
@@ -18,4 +19,4 @@ Needs `pip install opencv-python-headless pillow numpy`, for the pages also play
 
 **Short answer.** Three photos of the motor in the card: 0.3 mm. A flat thing on paper beside a ruler, its height known: 0.4 to 0.5 mm. Brass inserts: 0.6 mm, so 4 and 5 mm can only just be told apart. Height forgotten, or only one photo of the motor: 1 to 3 mm wrong. Fits, threads and slots: never from a photo, print a gauge.
 
-**No real photo goes into this repository.** Everybody can read it. Work in a folder outside, or in `testkit/photo_sizes/work` (git leaves it out), and delete the photos when the sizes are written down.
+**No real photo goes into this repository.** Everybody can read it. Work in a folder outside, or in a new folder named work beside this page (git leaves it out), and delete the photos when the sizes are written down.

@@ -186,6 +186,7 @@ class Handler(BaseHTTPRequestHandler):
     server: UIServer
     protocol_version = "HTTP/1.1"
     server_version = "GrappStarUI/1.0"
+    timeout = 30        # s without a byte: a phone that was locked or left the WiFi must not keep a thread and a file for ever
 
     # ---- plumbing -------------------------------------------------------------------------------
     def log_message(self, fmt, *args):     # quiet: no per-request lines
@@ -207,7 +208,8 @@ class Handler(BaseHTTPRequestHandler):
             self.send_header(k, v)
         self.end_headers()
         if self.command != "HEAD":
-            self.wfile.write(body)
+            for i in range(0, len(body), 65536):       # in pieces: `timeout` counts for each one, not for a whole long file
+                self.wfile.write(body[i:i + 65536])
 
     def _json(self, code: int, obj: Any, headers: Optional[dict] = None):
         self._send(code, to_json(obj), "application/json", headers)

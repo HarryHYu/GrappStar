@@ -24,6 +24,7 @@ import trimesh
 import manifold3d as m3
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from round11 import shapes as R11              # round 11: battery seat and soft bridge, soft rings, key for the ON plug, camera dummy (the same shapes as the small test plate)
+from round11 import marks as MK            # small sunk marks on parts that look alike
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else "out36"
 os.makedirs(OUT, exist_ok=True)
@@ -1774,7 +1775,7 @@ def build_deck():
     d1 = d1 - bx(D1_NOTCH[0], X_TP + 5, -30, -D1_NOTCH[1], -5, 5)                             # round 7: the right tail corner (wires 47, 48)
     for s in (1, -1):
         d1 = d1 - deck_window(DECK_WIN, s, -5, 5)                                         # wire windows (round 5: none under a board)
-    return safe_sub(d1, board_marks(("vtx", "ina219", "bno085"), DECK1), "deck 1 board marks")
+    return safe_sub(safe_sub(d1, board_marks(("vtx", "ina219", "bno085"), DECK1), "deck 1 board marks"), MK.arrow(72.0, DECK1), "deck 1 arrow")
 
 def build_cell_pad(s, xm):
     """v37 TPU cell clamp (one per cell, the builder: batteries must not rattle): a base 1.0 thick under deck 1 beside the rail, between two
@@ -1807,7 +1808,7 @@ def build_deck2():
     for w in (DECK_WIN, DECK2_WIN2):
         for s in (1, -1):
             d2 = d2 - deck_window(w, s, 5, 15)                                                # wire windows (inside the ledges; round 5: 2.4 wide)
-    return safe_sub(d2, board_marks(("mp1584", "drv8833_1", "drv8833_2", "xiao"), DECK2), "deck 2 board marks")
+    return safe_sub(safe_sub(d2, board_marks(("mp1584", "drv8833_1", "drv8833_2", "xiao"), DECK2), "deck 2 board marks"), MK.arrow(66.0, DECK2), "deck 2 arrow")
 
 MARK_D, MARK_W, MARK_L = 0.3, 0.5, 3.0
 def board_marks(names, z):
@@ -1866,6 +1867,8 @@ for i_, (xm, s) in enumerate(CELL_PADS):
 add("contact_bridge", R11.bridge(X_D2[0] + 0.8, R11.SQ), "hull", "#2b2b2b", material="TPU", print_dir="z", explode=(6, 0, 14),
     orient="standing on its lower end, brim 3 mm, no supports, TPU 95A",
     note="Soft bridge (round 11): two legs in a pocket in the rear wall, a leaf, a ridge the rear contact plate lies on, a collar round the plate. Squeezed %.1f (as drawn here) it pushes the plate after the cells, about 7 N; it follows them if they move, so the contact stays closed at launch and landing. Put in before the cells" % R11.SQ)
+add("spring_collar", R11.collar(X_SEAT), "hull", "#2b2b2b", material="TPU", print_dir="x", explode=(0, 0, 20), orient="flat, four layers of 0.2, brim 3 mm, TPU 95A",
+    note="Soft collar (round 11) over the battery spring: only the spring's thin front end comes through its 6 mm hole. A cell put in backwards touches the spring with its button only, never with its minus rim: no short through the spring")
 for i_, x_ in enumerate((X_C1[1] - 0.72, X_C2[1] - 0.72)):
     add("cell_ring_%d" % (i_ + 1), R11.disc(x_), "hull", "#2b2b2b", material="TPU", print_dir="x", explode=(0, 0, 20), orient="flat, two layers of 0.2, brim 3 mm, TPU 95A",
         note="Soft ring (round 11) on cell %d's button: covers its whole rim (minus), so neither strip nor plate can touch it. The button stands through it and holds it, the cells hold it from both sides; its corner stands between the solder joint and the cell" % (i_ + 1))
@@ -1941,6 +1944,7 @@ def taper_auger(lefthand):
     for k_ in range(1 if lefthand else 2):                   # round 8: ONE dimple = LEFT, TWO = RIGHT (as the nut gauges' notches); Ø3 x 0.45 in the hub's outside
         rs_ = (1.5 ** 2 + 0.45 ** 2) / 0.9
         au = au - m3.Manifold.sphere(rs_, 48).translate([0.0, HUB_D / 2 + rs_ - 0.45, S0 + 12.0 + 5.0 * k_])
+    au = MK.drill(au, r_body, lefthand)                      # round 11: L or R beside the dimples and 11 opposite, on the cone (3 to 4 mm of plastic there, the sleeve has only 1.2)
     assert str(au.status()).endswith("NoError"), au.status()
     m = tm_of(au); m.apply_transform(Z2X); return m
 
@@ -2010,7 +2014,7 @@ def poly_tube(pts, r, sections=12):
     o = M.to_mesh(); return trimesh.Trimesh(np.asarray(o.vert_properties)[:, :3], np.asarray(o.tri_verts), process=False)   # round 4: process=True merged float32 vertices and broke short tubes (not a volume)
 
 def drill(prefix, side, color):
-    arm = build_arm(side)
+    arm = safe_sub(build_arm(side), MK.arm(side), "11 on the arm")
     pos = (DX, side * Y_C, DZ)
     add(prefix, arm, "legs", color, pos=pos, axis="y", deg=(0, P["DEPLOY_DEG"]), sgn=1, joint="deploy", material="PPA-CF", print_dir="y",
         explode=(0, side * 44, 0),
@@ -2142,7 +2146,7 @@ env("camera", bx(cx0, cx0 + P["CAM_D"] - P["CAM_LENS"], -P["CAM_W"] / 2, P["CAM_
     "#1d3557", "Caddx Ant (optional for the MVP: fit, do not wire yet)")
 def hw(name, solid, color, note, parent=None, pos=(0, 0, 0), axis=None, deg=(0, 0), **kw):
     add(name, solid, "electronics", color, note=note, printable=False, parent=parent, step=False, pos=pos, axis=axis, deg=deg, **kw)
-spr = cylx(9.0, R11.SPRING_ROOM - 0.02, X_SEAT - R11.SPRING_ROOM + 0.01, z=cz)
+spr = cylx(9.0, R11.SPRING_ROOM - 0.9, X_SEAT - R11.SPRING_ROOM + 0.01, z=cz) + cylx(5.4, R11.SPRING_ROOM - 0.02, X_SEAT - R11.SPRING_ROOM + 0.01, z=cz)      # its wide coils behind the soft collar, its thin end through the hole
 hw("contacts_front_spring", spr, "#c0c0c0", "battery spring (B-) in its round pocket in the hard seat (3.5 deep, no glue)")
 hw("contacts_mid_strip", cylx(9.0, 0.3, X_MID[0], z=cz) + bx(X_MID[0], X_MID[1], -1.5, 1.5, cz + 4.3, cz + 8.8), "#c0c0c0", "BM tap strip between the cells (clamped between them; its tab 0.4 under the cell tops)")
 hw("contacts_rear_plate", cylx(9.0, R11.PLATE_T - 0.01, X_C2[1] + 0.005, z=cz), "#c0c0c0", "flat contact plate (B+, 0.3 to 0.8 thick) on the soft bridge, between its raised edges (no glue)")

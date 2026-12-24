@@ -15,7 +15,13 @@
 | Wheel 1 | | | | |
 | Wheel 2 | | | | |
 
-Our four ready files fit only their own sizes (table in `README.md`). For yours: `python3 plate.py HEIGHT WIDTH soft` (or `hard`). **Print one ring first,** try it, then the others: delete the other rings in Bambu Studio before you slice.
+**Our cart's wheels** are print 13b in the print folder (not the little wheels of plate 04 for the salt tray). Their ring is print 13e, made from `rib_cart_4_wheels_PLA.3mf`: 4.0 h, 115 g.
+
+The four ready files fit only their own sizes. Another wheel? Write its height, its width and soft or hard into the chat, then we make the file (with Python: `plate.py HEIGHT WIDTH soft`). **Print one ring first,** try it, then the others: delete the other rings in Bambu Studio before you slice.
+
+## No printer? Cord, about 20 minutes
+
+**Battery out.** Wheel with holes or spokes: wind cord 4 mm thick (clothes line, shoe lace) **round the rim, through the holes, 24 turns or more,** a finger apart. Tie both ends to a spoke. 1.5 m for each wheel. Look that it rubs nowhere. By our sum it gives **at best 4 of 5 parts of the push that the printed ribs add,** more likely half (guessed). It slides together: count the turns after each drive. Cable ties the same way: at best a third.
 
 ## 2. Put it on
 
@@ -23,11 +29,12 @@ Our four ready files fit only their own sizes (table in `README.md`). For yours:
 
 - The side that lay on the printer goes **to the rover.** On our cart the two gaps in the ring go over the thick spoke, there the lever of the locking pin needs them.
 - Tool: a hex key, or a screwdriver with a shaft of 4 mm or less. A few turns on each screw, then the next. **Stop when it is snug,** else the thread in the plastic is gone.
+- **8 screws for four wheels, 2 in each ring.** Only 4? **No:** with one screw the other end of the ring is open and it falls off. Take them from the bags of dart and launcher, put them back.
 - **Good:** you can't turn the ring on the wheel by hand, a small gap stays at every joint, the wheel turns freely. **Gap closed and still loose:** one layer of tape round the wheel. **The screws don't reach:** the wheel is bigger than you measured.
 
 ## 3. Does it help? Our cart, second sand morning, in place of the winch
 
-Cart 3 kg, the four sticks tied on as in morning 1, pins out. Glasses on. No cord, nobody pulls.
+After the scoop. Cart 3 kg, the four sticks tied on as in morning 1, pins out. Glasses on. No cord, nobody pulls.
 
 1. Smooth the loose sand, set the cart on it, put a stick in the sand beside the front axle.
 2. The helper turns all four wheels from **10 to 2 o'clock in 4 seconds.** Measure how far the axle came, in cm.
@@ -38,4 +45,4 @@ Cart 3 kg, the four sticks tied on as in morning 1, pins out. Glasses on. No cor
 | Smooth, cm | | | | | |
 | Ribs, cm | | | | | |
 
-**Our guess before any try:** smooth 0 to 4 cm, ribs 6 to 10. Without any slip it would be 10 and 11.5. **Ribs farther in 5 of 5: they help this cart. In 3 of 3: a good sign, no proof. Not farther: we were wrong.** Both come 8 cm or more: too easy, let the cart drag a full half litre bottle and start again.
+**Our guess before any try:** smooth 0 to 4 cm, ribs 6 to 10. Without any slip it would be 10 and 11.5. **We expect ribs farther in 5 of 5.** If so, **they help this cart.** 3 of 3: a good sign, no proof. **Not farther: we were wrong.** Both come 8 cm or more: too easy, let the cart drag a full half litre bottle and start again.

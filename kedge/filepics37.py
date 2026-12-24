@@ -13,7 +13,7 @@ SL = json.load(open(f"{PK}/slices.json"))
 WORD = dict(frame="the frame (main body)", tail_plate="tail cover", deck="lower tray", deck2="upper tray", leg_carrier="holder of the leg motor", cap_L="left hinge cap", cap_R="right hinge cap",
             cover_top="top cover", cover_belly="belly cover", hatch="lid", drill_leg_L="left drill arm", drill_leg_R="right drill arm", drill_leg_L_auger="left drill (1 dimple)",
             drill_leg_R_auger="right drill (2 dimples)", coupler_L="round shaft", coupler_R="round shaft", righting_leg="righting leg", leg_coupler_L="six-sided piece (2 are spares)",
-            leg_coupler_R="six-sided piece (2 are spares)", leg_coupler_spare_1="six-sided piece (2 are spares)", leg_coupler_spare_2="six-sided piece (2 are spares)", contact_bridge="soft bridge", cell_ring_1="soft rings", cell_ring_2="soft rings", camera_dummy="soft dummy", on_key="key", nose="nose", cell_pad_1="battery clamp", cell_pad_2="battery clamp",
+            leg_coupler_R="six-sided piece (2 are spares)", leg_coupler_spare_1="six-sided piece (2 are spares)", leg_coupler_spare_2="six-sided piece (2 are spares)", contact_bridge="soft bridge", cell_ring_1="soft rings", cell_ring_2="soft rings", spring_collar="soft collar", camera_dummy="soft dummy", on_key="key (2, one is the spare)", on_key_spare="key (2, one is the spare)", nose="nose", cell_pad_1="battery clamp", cell_pad_2="battery clamp",
             nut_gauge_L="nut gauges", nut_gauge_R="nut gauges", insert_wrench="block with the slit",
             tray_rack_1="racks for the trays", tray_rack_2="racks for the trays", line_threader_1="curved needles", line_threader_2="curved needles", paperclip_former="small round post", motor_gauge="motor gauge")
 TPUC, PLAC, CFC, PETGC = "#e0b040", "#c9ccd1", "#5a5f66", "#bcd3e6"
@@ -31,16 +31,16 @@ hm = lambda h: "%d h %02d" % (int(h + 1 / 120), round((h + 1 / 120) % 1 * 60 // 
 if TEN:
     ABOUT["0_PLA_fit_coupon"] = ("The fit test, the same as in the last round. Printed already? Then do not print it again.", ABOUT["0_PLA_fit_coupon"][1])
     ABOUT["E_PLA_augers"] = ("The two new drills, only for the new body.", ABOUT["E_PLA_augers"][1])
-    ABOUT["T_PLA_test_build"] = ("The whole dart with the new body and the new drills in cheap PLA. You do not have to print it: it is there if you want to try the new shapes in plastic first. The orange parts need a brim.", ABOUT["T_PLA_test_build"][1])
+    ABOUT["T_PLA_test_build"] = ("The whole dart with the new body and the new drills in cheap PLA. You do not have to print it: it is there if you want to try the new shapes in plastic first. **Never a battery cell in it, although it looks like the real one.** The orange parts need a brim.", ABOUT["T_PLA_test_build"][1])
     ABOUT["D_TPU_nose_clamps"] = ("The soft parts, the same as in the last round.", ABOUT["D_TPU_nose_clamps"][1])
     ABOUT["A_PPA-CF_real"] = ("The strong black parts, all on one plate. Only after the five measurements are in.", ABOUT["A_PPA-CF_real"][1])
     if R.elf(PK):
-        ABOUT["D_TPU_nose_clamps"] = ("The soft parts: nose and battery clamps as before; new are the soft bridge, two soft rings for the battery cells and the soft dummy for the camera's place.", "no supports, brim 3 mm, slow")
+        ABOUT["D_TPU_nose_clamps"] = ("The soft parts: nose and battery clamps as before; new are the soft bridge, the soft collar for the battery spring, two soft rings for the battery cells and the soft dummy for the camera's place. Only the prints: no battery cell now.", "no supports, brim 3 mm, slow")
         ABOUT["E_PLA_augers"] = ("The two new drills, only for the new body. One file for both plastics: <b>black PPA-CF for everything that pulls</b>, PLA only to try them dry or up to 4 kg of pull.".replace("<b>", "**").replace("</b>", "**"), ABOUT["E_PLA_augers"][1])
-        ABOUT["K_PLA_key"] = ("The key of the ON plug. A bright colour, never the black plastic: it has carbon in it and sits beside live pins.", "no supports")
+        ABOUT["K_PLA_key"] = ("The key of the ON plug, twice: one is the spare. A bright colour, never the black plastic: it has carbon in it and sits beside live pins.", "no supports")
     ABOUT["C_PETG_case"] = ("The see-through covers. Only after the five measurements are in.", ABOUT["C_PETG_case"][1])
-bl = ([("box", R.WARN_DRILLS + " " + R.WARN_WAIT), ("p", "**These three files are new in round %s. They lie in the folder %s and wait there:** " % (R.rnd(PK), R.WAIT) + ", ".join(v for k, v in R.files(PK).items() if R.place(PK, k) == R.WAIT) + ". The other files are only here to have the set complete."),
-       ("p", "**The order:** measure the first plastic dart, send the five sizes, wait for the answer. Then the drills, the strong black parts and the covers. " + ("**The soft parts and the key are new and do not wait:** folder print_now. The fit test is the same as before." if R.elf(PK) else "The fit test and the soft parts are the same as in the last round: printed already? Skip them.")),
+bl = ([("box", R.WARN_DRILLS + " " + R.WARN_WAIT), ("p", "**These files are new in round %s. They lie in the folder %s and wait there:** " % (R.rnd(PK), R.WAIT) + ", ".join([g[0] for g in R.GOES] * R.elf(PK) + [v for k, v in R.files(PK).items() if R.place(PK, k) == R.WAIT]) + ". The other files are only here to have the set complete."),
+       ("p", "**The order:** measure the first plastic dart, send the five sizes, wait for the answer. Then the drills, the strong black parts and the covers. " + ("**The black parts come in three goes: the next go only when the one before fits. The body is the last.** " + R.MUST_BLACK + " " if R.elf(PK) else "") + ("**The soft parts and the key are new and do not wait:** folder print_now. The fit test is the same as before." if R.elf(PK) else "The fit test and the soft parts are the same as in the last round: printed already? Skip them.")),
        *([] if R.elf(PK) else [("p", "**One more small file** lies in another folder: docs/review/attack_wiring/plug_key/on_key_x3_PLA.3mf, the printed key of the plug that switches the dart on. How to print it: FIX_SHEET.pdf beside it.")])] if TEN else []) + [("p", "One picture for each print file of the dart, seen from the front of the printer. " + ("" if TEN else "The number in front of the name is the order. ") + "Everything at 0.2 mm layers and 100 % infill.")]
 BIG = ("T_PLA_test_build", "A_PPA-CF_real"); BRIMMED = "#e58a2e"; ONLY = sys.argv[3] if len(sys.argv) > 3 else None                    # ONLY: just this picture, no PDF
 
@@ -67,15 +67,17 @@ def big_plate(key, fn, ms, col):
     full.save(fn, quality=90)
 
 
-for key, stem in sorted(files(PK).items(), key=lambda t: t[1]):
+ITEMS = [q for key, stem in sorted(files(PK).items(), key=lambda t: t[1]) for q in ([(key, g[0], g) for g in R.GOES] if key[0] == "A" and R.elf(PK) else [(key, stem, None)])]          # round 11: the black parts in three goes
+for key, stem, go in ITEMS:
     if ONLY and key != ONLY: continue
     s = trimesh.load(path(PK, key)); ms = []
     for n in s.graph.nodes_geometry:
         T, g = s.graph[n]; m = s.geometry[g].copy(); m.apply_transform(T); ms.append((n, m))
+    if go: ms = [q for q in ms if q[0] in go[2]]; assert len(ms) == len(go[2])
     lo = np.min([m.bounds[0] for _, m in ms], axis=0); hi = np.max([m.bounds[1] for _, m in ms], axis=0); size = hi - lo
     col = TPUC if "TPU" in key else CFC if "PPA" in key else PETGC if "PETG" in key else PLAC
     fn = f"{D}/{stem}.jpg"; w, h = 1300, 1100
-    if key in BIG: big_plate(key, fn, ms, col)
+    if key in BIG and not go: big_plate(key, fn, ms, col)
     else:
         c = (lo + hi) / 2; r = max(size[0], 1.25 * size[1], 1.1 * size[2], 30)
         v = K.view(fn, tuple(c), r * 3.0, -94, 46, w=w, h=h, shadow=max(160, r))
@@ -101,9 +103,10 @@ for key, stem in sorted(files(PK).items(), key=lambda t: t[1]):
                 q = d.textbbox((x, y), t, font=f, anchor="mm"); d.rectangle((q[0] - 7, q[1] - 5, q[2] + 7, q[3] + 5), fill="white", outline="black"); d.text((x, y), t, font=f, fill="black", anchor="mm")
             im.save(fn, quality=90)
     K.trim(fn)
-    mat = "PPA-CF or PLA" if key[0] == "E" and R.elf(PK) else "TPU" if "TPU" in key else "PPA-CF" if "PPA" in key else "PETG" if "PETG" in key else "PLA"; q = SL[key]
-    wd, ht = Image.open(fn).size; wmm = min(178, 178 * wd / ht) if key in BIG else min(150 if key[0] == "E" else 120, (88 if key[0] in "EC" else 62) * wd / ht)
-    bl += [("h", (R.files(PK).get(key, stem) if TEN else stem).replace("_", " ")), ("img", fn, wmm, f"{ABOUT[key][0]} **{mat}**, {ABOUT[key][1]}, {hm(q['time_h'])}, {q['grams']:.0f} g.")]
+    mat = "PPA-CF or PLA" if key[0] == "E" and R.elf(PK) else "TPU" if "TPU" in key else "PPA-CF" if "PPA" in key else "PETG" if "PETG" in key else "PLA"; q = dict(time_h=go[4], grams=go[3]) if go else SL[key]
+    what = f"{ABOUT[key][0]} **{mat}**, {ABOUT[key][1]}" if not go else f"**Go {R.GOES.index(go) + 1} of 3:** {go[5]}. " + (f"**Go on only when** {go[6]}. Not? Stop, send the size." if go[6] else f"**Only when go 1 and go 2 fit.** It lies in its own folder: {R.LAST.replace('_', ' ')}.") + (" **" + R.TINY + "**" if go is R.GOES[0] else "") + f" **{mat}**, tree supports, build plate only, " + ("no brim" if go is R.GOES[1] else "%d mm brim" % BRIM["A"]) + ", dry filament, all inside the file in the folder ready"
+    wd, ht = Image.open(fn).size; wmm = min(178, 178 * wd / ht) if key in BIG and not go else min(150 if key[0] == "E" else 120, (88 if key[0] in "EC" else 62) * wd / ht)
+    bl += [("h", (stem if go or not TEN else R.files(PK).get(key, stem)).replace("_", " ")), ("img", fn, wmm, f"{what}, {hm(q['time_h'])}, {q['grams']:.0f} g.")]
     print(stem, flush=True)
 if ONLY: sys.exit(0)
 K.sheet(R.pdf(PK, "what_is_in_each_file"), "The dart's print files, round " + R.rnd(PK) if TEN else "The dart's print files", bl)

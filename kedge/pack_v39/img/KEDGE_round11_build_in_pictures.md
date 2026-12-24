@@ -4,7 +4,7 @@
 
 **This sheet is for print round 11** (the new black parts, covers and drills). The three builds below are something else: the three times you build a dart. The first and second build are for the first plastic dart with its own drills. The new parts are for the third build. The pictures show the new body; into the first plastic body everything goes the same way.
 
-New in round 11: the battery cells sit against a hard wall at the nose end, and a **soft bridge** behind the rear metal plate pushes it after them, so a landing can not open the contact. A **soft ring** on each cell's button covers its rim. The ON plug has a **key** that fits only its own socket and covers the charge socket. A **soft dummy** closes the camera's place for the first throws. The drills are printed in the black plastic too, their sleeve has a bevel inside. The tail cover has a slot beside the 2-pin socket. All calculated, nothing tested. Since round 10: the thread of the drills is thinner (13 mm across, it was 16) and the drills are 4 mm longer. The body has a slope on both tail corners, so the drills swing out freely. The covers, the lower tray and the leg's six-sided holes have a little more room. The ceilings over the motors are raised, so less support has to come out. All other parts are the same as before.
+New in round 11: the battery cells sit against a hard wall at the nose end, and a **soft bridge** behind the rear metal plate pushes it after them, so a landing can not open the contact. A **soft ring** on each cell's button covers its rim, and a **soft collar** over the battery spring lets only the spring's thin end through: a cell put in backwards can not short on the spring. The ON plug has a **key** that fits only its own socket and covers the charge socket. A **soft dummy** closes the camera's place for the first throws. The drills are printed in the black plastic too, their sleeve has a bevel inside. The tail cover has a slot beside the 2-pin socket. All calculated, nothing tested. Since round 10: the thread of the drills is thinner (13 mm across, it was 16) and the drills are 4 mm longer. The body has a slope on both tail corners, so the drills swing out freely. The covers, the lower tray and the leg's six-sided holes have a little more room. The ceilings over the motors are raised, so less support has to come out. All other parts are the same as before.
 
 Every building step as a picture. **Orange and yellow** is what goes in now, the **red arrow** is the way it goes. **Blue and green** are boards, wires and battery cells: they come later, do not look for them in the first build.
 
@@ -43,9 +43,19 @@ Every building step as a picture. **Orange and yellow** is what goes in now, the
 
 **If a part stops:** push with your thumbs only, never with a hammer. Take it out again, look for the shiny spot, file a little there, try again. The table "Too tight or too loose?" in the cleaning sheet of the first plastic dart (KEDGE_v37_after_the_print) says where to file. **Screws:** stop as soon as the part lies flat. A screw must never pull a part into its place.
 
+**The black dart is first built DRY as well, exactly like this,** with the two card rolls and the rope. In that state come the bucket for each drill, the 8 kg on the rope and the first drops (run sheet section 9, page FIRST_DROPS). Then it comes apart once, and the third build starts.
+
 ## What is what
 
 ![The big plate, seen from the front of the printer. The six-sided pieces are all the same, two are spares. In the first build the only small tool you need is the small round post (step 18).](../../out39/review/build/names.jpg "150 mm")
+
+**Third build: the parts come from smaller files, the black ones in three goes, the body last.** The black parts, the covers and the drills look as above. New, and only for the third build:
+
+| ![](../pictures/3_dart_soft_parts_TPU.jpg "85 mm") | ![](../pictures/3_dart_key_of_the_ON_plug_PLA.jpg "85 mm") |
+|---|---|
+| The soft parts. The soft collar goes over the battery spring, the soft rings on the cells' buttons. | The key of the ON plug, printed twice: one is the spare. |
+
+**No metal tool near the spring or the cells**, only fingers and a wooden stick.
 
 ## Left or right?
 
@@ -53,7 +63,7 @@ Every building step as a picture. **Orange and yellow** is what goes in now, the
 |---|---|
 | Nose pointing at you, tubes away from you. The arm's flat finger hangs down on the side of the body. | One small dimple is left, two are right. The threads also lean the other way. |
 
-Arms, caps and drills are mirror images: a left one does not fit on the right. Write L and R on them with a pen now. The two round shafts are the same part, and so are the six-sided pieces.
+Arms and caps are mirror images: a left one does not fit on the right. **The drills are mirror images too, but a drill fits on the wrong arm and nothing stops you:** count the small dimples. The new drills also have an L or an R sunk into the cone, and 11 on the other side: 11 means only for this body. The new arms have 11 on the head too. Write L and R on all of them with a pen now. The two round shafts are the same part, and so are the six-sided pieces.
 
 ## 0  Five brass inserts (first and third build)
 
@@ -73,7 +83,11 @@ Arms, caps and drills are mirror images: a left one does not fit on the right. W
 
 ![](../../out39/review/build/1.jpg "118 mm")
 
-Solder their wires on first. The spring goes into the round pocket in the front wall. The soft bridge goes into the pocket in the rear wall, legs to the wall, and the flat plate lies on it, between its raised edges. The thin battery board stands on edge at the left wall: let it down 3 mm further in, then move it out to the wall. The wires of the two white sockets go out through the square holes at the tail, the sockets are soldered on out there. **No battery cells yet.** They go in at step 7, keep their place in the middle free of wires.
+Solder their wires on first. The spring goes into the round pocket in the front wall, the soft collar over its thin end. The soft bridge goes into the pocket in the rear wall, legs to the wall, and the flat plate lies on it, between its raised edges. The thin battery board stands on edge at the left wall: let it down 3 mm further in, then move it out to the wall. The wires of the two white sockets go out through the square holes at the tail, the sockets are soldered on out there. **No battery cells yet.** They go in at step 7, keep their place in the middle free of wires.
+
+| ![](../../out39/review/build/1f.jpg "85 mm") | ![](../../out39/review/build/1r.jpg "85 mm") |
+|---|---|
+| The front wall: spring and soft collar, both from above. | The rear wall: soft bridge first, then the flat plate. |
 
 ## 2  The two right-angle motors, on the table (second and third build)
 
@@ -117,11 +131,13 @@ No picture: this is soldering, the run sheet and the wiring guide show it. The t
 
 ## 7, 8  Battery cells and their soft clamps (third build)
 
-![](../../out39/review/build/8.jpg "112 mm")
+![](../../out39/review/build/7o.jpg "150 mm")
+
+![](../../out39/review/build/8.jpg "100 mm")
 
 **Why only now:** from here on the battery board and the 3-pin socket are live, even with the loop plug out, and one small computer already died because it was wired with the battery on.
 
-**Loop plug out, bench supply unplugged and taken away. USB out.** **7:** first a ring of Kapton tape round the button of each cell, over the whole rim: the rim is minus. Cell 1 (front), flat end to the spring. Then a soft ring on each button, its corner up and to the left. Then the thin metal strip. Cell 2, button to the rear plate: push the plate back with it, then press the front end down. **8:** the two soft clamps: hold each one 1 mm toward the cell, push it down between cell and wall, then outward under the lip into its seat. **Right when** nothing rattles. Then the voltage check (run sheet).
+**Loop plug out, bench supply unplugged and taken away. USB out.** **Only in the strong black body, never a battery cell in a plastic (PLA) one.** **7:** first a ring of Kapton tape round the button of each cell, over the whole rim: the rim is minus. Cell 1 (front), flat end to the spring. Then a soft ring on each button, its corner up and to the left. Then the thin metal strip. Cell 2, button to the rear plate: push the plate back with it, then press the front end down. **8:** the two soft clamps: hold each one 1 mm toward the cell, push it down between cell and wall, then outward under the lip into its seat. **Right when** nothing rattles. Then the voltage check (run sheet).
 
 **Charging:** only as in docs/build/ELECTRONICS_BUILD.pdf, section 4.10, and on docs/safety/BATTERY_CARD.pdf. The 3-pin socket is the bare cells, with no fuse: two of its pins joined can start a fire.
 
@@ -131,7 +147,7 @@ No picture: this is soldering, the run sheet and the wiring guide show it. The t
 |---|---|
 | First build: empty | Third build: with the boards on |
 
-The small corner marks look up, the broad tongue of the lower tray points to the nose. First build: slide in the lower tray first, under the lower pair of lips, then the upper tray, under the upper pair. The upper one jams at the very end: that is right, it is a wedge. **Right when** the small tongues of both trays stand about 1.5 mm out of the tail. If not, scrape the undersides of the lips again. Do not push on the thin tongues, push beside them.
+The small corner marks and the arrow look up, the arrow points to the nose, the broad tongue of the lower tray points to the nose. First build: slide in the lower tray first, under the lower pair of lips, then the upper tray, under the upper pair. The upper one has two long thin ears: they point to the tail (it goes in the wrong way round too). It jams at the very end: that is right, it is a wedge. **Right when** the small tongues of both trays stand about 1.5 mm out of the tail. If not, scrape the undersides of the lips again. Do not push on the thin tongues, push beside them.
 
 Third build: both together, wired. First the cap on the 3-pin socket, tape over the battery board's pads, and a layer of Kapton tape over the wires that lie on the cells. Never push hard.
 
@@ -207,6 +223,10 @@ The two deep round pockets for the screw heads are outside, the big opening is a
 
 Then tie the rope to itself close behind the dart, with a loop knot that does not slip (a bowline). On the test dart pull no more than 4 kg.
 
+![Third build: the ON plug sits in its key. The key goes in only with the tail cover on.](../../out39/review/build/19k.jpg "100 mm")
+
+**Key in: the dart is ON** and the charge socket is covered. So not now: only when the run sheet says so. Key out: the cap goes on the charge socket. **Look at the thin finger every time.** Bent or broken: throw the key away, take the spare.
+
 ## 20  Righting leg (all three builds)
 
 ![](../../out39/review/build/20a.jpg "104 mm")
@@ -225,7 +245,7 @@ Unscrew the handle. Put the cap back on with the same screw: its long finger now
 
 ![](../../out39/review/build/21.jpg "108 mm")
 
-First throws: put the soft dummy into the camera's place, round knob into the hole of the nose. Print the soft parts first (3_dart_soft_parts_TPU, about 55 min). Got them? Then you can try the nose on the plastic dart too. Push it on until it clicks, a firm pull takes it off again.
+First throws: put the soft dummy into the camera's place, round knob into the hole of the nose. Print the soft parts first (round11_soft_parts_TPU in the folder print_now, about 55 min). Got them? Then you can try the nose on the plastic dart too. Push it on until it clicks, a firm pull takes it off again.
 
 ## 22  Done: what to check
 

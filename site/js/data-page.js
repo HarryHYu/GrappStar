@@ -1,5 +1,5 @@
 // The open data page. The tables stand in the page already; this sorts and filters them, opens a line,
-// and draws both figures out of the same text that can be downloaded.
+// and draws the figures out of the same text that can be downloaded.
 import { $, $$ } from './site.js';
 import { readCSV } from './csv.js';
 
@@ -18,7 +18,7 @@ for (const table of $$('table.open')) {
     knob.addEventListener('click', () => knob.setAttribute('aria-expanded', String(b.classList.toggle('on'))));
   }
   const order = () => {
-    const key = b => b.dataset[by], n = ['n', 'kg', 'force', 'times'].includes(by);
+    const key = b => b.dataset[by], n = ['n', 'kg', 'force', 'times', 'share'].includes(by);
     rows.sort((a, b) => {
       const x = key(a), y = key(b), own = a.classList.contains('ours') - b.classList.contains('ours');
       if (own) return own;                                           // calculated ones never mix with measured ones
@@ -36,7 +36,7 @@ for (const table of $$('table.open')) {
   };
   $$('thead th[data-by]', table).forEach(t => {
     const k = document.createElement('button'); k.type = 'button'; k.textContent = t.textContent; t.replaceChildren(k);
-    k.addEventListener('click', () => { up = by === t.dataset.by ? !up : !['kg', 'force', 'times'].includes(t.dataset.by); by = t.dataset.by; order(); });
+    k.addEventListener('click', () => { up = by === t.dataset.by ? !up : !['kg', 'force', 'times', 'share'].includes(t.dataset.by); by = t.dataset.by; order(); });
   });
   tools.addEventListener('input', sift);
   sift();

@@ -59,7 +59,7 @@ for n,d in SHEETS.items():
         four=d['pages'][i:i+4];size=[four[0][0],four[0][1]*len(four)];q=f'papers/{n}-{i//4+1:02d}.webp';leaves.add(q)
         if not os.path.exists(S+q): print('sheet page missing',q)
         elif webp(S+q)!=size: print('sheet page has another size',q,webp(S+q),size)
-if len(SHEETS)!=6: print('sheets',len(SHEETS))
+if len(SHEETS)!=9: print('sheets',len(SHEETS))
 for q in glob.glob(S+'papers/*'):
     if q[len(S):] not in leaves: print('not a sheet page',q[len(S):])
 every=[os.path.join(r,x) for r,_,fs in os.walk(S) for x in fs if '__pycache__' not in r]
@@ -67,7 +67,7 @@ for q in every:
     if q.lower().endswith('.pdf'): print('PDF in the site',q[len(S):])
     if q.endswith(('.html','.js','.css')) and re.search(r'\.pdf\b',re.sub(r'https?://[^\s"<]+|docs/[^\s"<,]+|kedge/[^\s"<,]+','',open(q).read()),re.I): print('names a PDF',q[len(S):])
 paper=sum(os.path.getsize(q) for q in glob.glob(S+'papers/*'))
-if paper>5_000_000: print('sheets too heavy',paper)
+if paper>5_600_000: print('sheets too heavy',paper)
 if len(every)>=250: print('too many files',len(every))
 # ---- what a sandboxed frame refuses
 for f in pages:
@@ -83,7 +83,7 @@ def whole(f):                                                              # a f
     return {b'moov',b'mdat'}<=seen and i==len(b)
 for q in every:
     if q.endswith('.mp4') and (not whole(q) or '.new' in q): print('film is not whole',q)
-for q in glob.glob(S+'js/*.js')+glob.glob(S+'scene/*.js')+glob.glob(S+'scene/src/*.js'):
+for q in glob.glob(S+'js/*.js')+glob.glob(os.path.dirname(S[:-1])+'/site_sources/scene/*.js')+glob.glob(os.path.dirname(S[:-1])+'/site_sources/scene/src/*.js'):
     t=re.sub(r'/\*.*?\*/|//[^\n]*','',open(q).read(),flags=re.S)
     for m in re.findall(r'\b(?:alert|confirm|prompt|print|eval)\(|window\.open|pushState|replaceState|new Worker|document\.cookie|localStorage|sessionStorage|clipboard',t): print(q[len(S):],'not possible in a frame:',m)
 for m in re.findall(r'mask[\w-]*:[^;}]*url\((?!["\']?data:)[^)]*\)',open(S+'css/site.css').read()): print('mask from a file does not load in a frame',m)
@@ -92,7 +92,7 @@ L=os.path.dirname(S[:-1])+'/docs/report/predictions/'
 if os.path.exists(L+'predictions.csv'):
     import csv
     G={r['id']:r for r in csv.DictReader(open(L+'predictions.csv'))}; done={r['id'] for r in csv.DictReader(open(L+'measured.csv'))} if os.path.exists(L+'measured.csv') else set()
-    t=open(S+'next.html').read(); rows=re.findall(r'<tr data-guess="([^"]+)">.*?<b>([\d.]+) (\w+)</b></td><td>([\d.]+) to ([\d.]+)</td><td class="box">(.*?)</td>',t)
+    t=open(S+'next.html').read(); rows=re.findall(r'<tr data-guess="([^"]+)">.*?<b>([\d.]+) ([\w ]+)</b></td><td>([\d.]+) to ([\d.]+)</td><td class="box">(.*?)</td>',t)
     if len(rows)!=t.count('data-guess=') or not rows: print('next.html: a guess I cannot read')
     for i,b,u,lo,hi,box in rows:
         g=G.get(i)

@@ -32,7 +32,7 @@ The table is read and cleaned, and the figure drawn, by the program of the garde
 
 *Added on 24 December 2026, before any pull. Before, step 2 always followed when step 1 did not decide.* For the middle stick we expect a product of **0.92 (0.66 to 1.24)**, calculated from invented gardens, and we are 70 % sure of the range.
 
-The eight extra rounds are numbered 41 to 48. Same pieces, same garden, fresh ground, order from the die, the same blind reader.
+The eight extra rounds are numbered 41 to 48. Same pieces, same garden, fresh ground, the printed order, the same blind reader.
 
 **Why 97 % and not 95?** Whoever looks twice is fooled more often by luck. With 95 % at both looks two equal pieces would look different in 8 of 100 gardens. With 97 % it is at most 5: a wrong yes in 2 or 3, a wrong no in 2 or 3. Stopping early can only take such cases away. Calculated in two ways (`two_steps.py`).
 

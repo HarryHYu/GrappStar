@@ -48,6 +48,13 @@ def bridge(xf, squeezed=0.0):
         o = o + bx(s(h + b["leaf"] - .01), s(h + b["leaf"] + b["collar"]), q * 4.8, q * w, b["z0"], b["z1"])
     o = o + bx(s(h + b["leaf"] - .01), s(h + b["leaf"] + b["collar"]), -w, w, b["z0"], ZC - 4.8) + bx(s(h + b["leaf"] - .01), s(h + b["leaf"] + b["ridge"]), -2, 2, b["z0"], b["z1"])
     return o
+COL = dict(t=.8, hole=6.0, d=9.4)
+def collar(xs):
+    """SOFT COLLAR (TPU, 0.8) over the battery spring, in the mouth of its pocket. Only the spring's thin front end comes through the hole; its wide coils stay behind.
+    A cell put in backwards then meets the spring with its button only, never with the rim (minus) round it. The upper part fills the way in from above, so nothing
+    is open there either; the seat holds it left, right and below, the cell in front, the spring behind"""
+    a, b = xs - .05 - COL["t"], xs - .05; o = cx(COL["d"], a, b, z=ZC) + bx(a, b, -4.65, 8.6, ZC + .25, ZC + 5.2)
+    return o - cx(COL["hole"], a - 1, b + 1, z=ZC)
 DISC = dict(d=18.2, hole=8.0, t=.4)
 def disc(x0):
     """SOFT RING (TPU, 0.4) round a cell's button, on both cells: it covers the whole rim (minus). The button (0.72) stands through its hole and holds it in place;
@@ -68,7 +75,7 @@ def key():
     left = bx(159.95, 163.0, 5.6, 9.2, KZ0, -12.95) + bx(157.4, 159.6, 7.1, 9.55, KZ0, -12.95) + bx(159.5, 160.0, 7.1, 9.2, KZ0, -12.95)
     bar = bx(159.95, 165.0, 3.2, 5.7, -13.9, -13.1) + bx(162.3, 165.0, 3.2, 5.7, -14.7, -13.1) + bx(162.3, 165.0, 5.6, 7.4, KZ0, -13.1)
     right = right + pxz([(165.0, -13.75), (162.3, -13.75), (162.3, -13.45), (165.0, -13.45)], 2.0, 3.3)
-    fing = bx(FINGER_X, 157.5, 8.35, 9.55, KZ0, -12.95) + pyz([(9.5, -14.25), (10.85, -12.95), (9.5, -12.95)], FINGER_X, 159.3)
+    fing = bx(FINGER_X, 157.5, 8.35, 9.55, KZ0, -12.95) + pyz([(9.5, -14.25), (10.85, -12.95), (9.5, -12.95)], FINGER_X, 159.3) + bx(156.5, 157.6, 7.1, 9.55, KZ0, -12.95)          # a thicker foot where the finger grows out
     k = block + right + left + bar + fing
     k = cham(k, lambda e: abs(e.center().X - FINGER_X) < 1e-3, .4)
     k = cham(k, lambda e: abs(e.center().X - 159.6) < 1e-3 and e.center().Z > -13.7 and e.center().Y < 0, .5)          # the block's back, where the finger pulls
@@ -79,6 +86,9 @@ def key():
 def cover_cut(x0, x1):
     """the slot for the finger: the tail cover's opening goes further to the left on the ON side only"""
     return bx(x0, x1, 0.5, 11.5, -30, -12.65)                          # 0.3 round the finger
+def test_mark(x1):
+    """the word TEST, 0.6 deep in the outer face of the small plate's tail cover: that cover has the slot of the real one and must never be taken for it"""
+    return extrude(Plane(origin=(x1 - .6, 0, 4.2), x_dir=(0, 1, 0), z_dir=(1, 0, 0)) * Text("TEST", font_size=6.5, font_style=FontStyle.BOLD), amount=2)
 def plug_loop():
     """the ON plug as it sits (body, flange) and its wire loop round the key's bar (22 AWG, 1.6 thick)"""
     p = bx(157.01, 159.8, 1.07, 6.15, -16.35, -10.65) + bx(159.0, 159.8, 1.95, 6.78, -17.15, -9.85)

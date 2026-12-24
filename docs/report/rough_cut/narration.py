@@ -28,8 +28,8 @@ LONG = {"1.rover_hero": "Rovers get stuck in soft ground. Nobody can push them."
         "6.t1": "An AI tool made most of the drawings, programs and sums. We found mistakes in its work: [your words].",
         "6.talk": "What does not work yet: nothing has been fired. No rover has been pulled free. The whole dart was never tested in soil.",
         "6.t2": "This was GrappStar. Next: [your next test].",
-        "3.table": "A small scoop in a tin of salt. We pour salt into the cup until the scoop gives way.",
-        "3.x_small": "It took [number] grams. We calculated one hundred and sixty.",
+        "3.table": "A small scoop in a tin of salt. A cup of fifty grams pulls at it. Does it hold?",
+        "3.x_small": "It held in [number] of ten tries. Our guess was six.",
         "3.locked": "This cart is stuck in dry sand. Its wheels are locked. We pull slowly.", "3.free": "The same cart, just as deep. Now the wheels can turn.",
         "3.x_locked": "Locked, it took [number] kilos. Free, it took [number] kilos.", "3.scoop": "This scoop is one idea for the next anchor. Watch if it digs in.",
         "5.what_works": "This map is for dry sand: what works for which rover. It is calculated, not tested."}

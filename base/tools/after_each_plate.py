@@ -103,6 +103,7 @@ def gaps():
     hole = lambda *a: _round(*a)[0]
     rod = lambda *a: _round(*a)[1]
     flat = lambda *a: _round(*a)[0]
+    crank = A["hand_crank"] + prim.box(-20.0, 20.0, -20.0, -8.7, 7.0, 11.0)      # the slots of its tongue closed, so that the six sides are one outline (D70)
     cd, ax = n["cd"], (W.U_D, w["w_d"])
     ch = W._cheeks(m["P"])
     g = {}
@@ -111,7 +112,7 @@ def gaps():
     g["shaft in frame"] = hole(A["winch_frame"], sum(ch["mid"]) / 2, ax, "y") - rod(A["winch_shaft"], 88.0)
     g["round plate in frame"] = hole(A["winch_frame"], sum(ch["far"]) / 2, ax, "y") - max(np.hypot(*q.T).max() for q in _sec(A["winch_bushing"], "z", 157.0))
     g["collar on screw"] = hole(A["winch_collar"], 105.0) - flat(A["winch_shaft"], 105.0)
-    g["crank on winch"] = flat(A["hand_crank"], 9.0) - flat(A["winch_shaft"], 30.0)
+    g["crank on winch"] = flat(crank, 9.0) - flat(A["winch_shaft"], 36.0)
     seat = [np.hypot(*q[q[:, 0] < 0].T).max() for q in _sec(A["launch_drive_gear"], "z", 10.0) if (q[:, 0] < 0).any()]      # not on the side of the key's pocket
     g["bearing in drive gear"] = sorted(seat)[0] - 23.5                      # the steel ring is 47.0 wide
     g["bearing in big gear"] = sorted(np.hypot(*q[q[:, 0] < 0].T).max() for q in _sec(A["launch_big_gear"], "z", 0.0) if (q[:, 0] < 0).any())[0] - 23.5
@@ -120,7 +121,7 @@ def gaps():
     g["axle in bearing"] = 10.0 - max(math.hypot(*p) for p in stub.exterior.coords)
     g["big gear on axle"] = hole(A["launch_big_gear"], 15.0) - rod(A["launch_gear_stub"], 15.0)
     g["extension on sleeve"] = flat(A["crank_extension"], 55.0) - flat(A["launch_sleeve"], 55.0)
-    g["crank on extension"] = flat(A["hand_crank"], 9.0) - flat(A["crank_extension"], 90.0)
+    g["crank on extension"] = flat(crank, 9.0) - flat(A["crank_extension"], 90.0)
     g["axle square in plate"] = flat(A["launch_side_r"], -32.0, (cd, 0.0), "y") - flat(A["launch_gear_stub"], -32.0)
     sl = [q for q in _sec(A["launch_sleeve"], "z", -32.0)]
     g["sleeve in right plate"] = hole(A["launch_side_r"], -32.0, (0.0, 0.0), "y") - max(np.hypot(*q.T).max() for q in sl)
@@ -164,7 +165,7 @@ def _wall(rail, u):
     return float(y0)
 
 
-WANT = {"shaft in round plate": 0.25, "drum on shaft": 0.30, "shaft in frame": 0.25, "round plate in frame": 0.20, "collar on screw": 0.40, "crank on winch": 0.30,
+WANT = {"shaft in round plate": 0.25, "drum on shaft": 0.30, "shaft in frame": 0.25, "round plate in frame": 0.30, "collar on screw": 0.40, "crank on winch": 0.30,
         "bearing in drive gear": 0.15, "bearing in big gear": 0.15, "axle in bearing": 0.15, "big gear on axle": 0.25, "extension on sleeve": 0.20, "crank on extension": 0.20,
         "axle square in plate": 0.20, "sleeve in right plate": 0.25, "rings": 0.35, "axle in left plate": 0.20, "sleeve in left plate": 0.25, "blocks in frame": 0.20,
         "blocks in rail": 0.20, "lugs in plate": 0.20, "sled in rail, sideways": 0.80, "yoke tongue in sled": 0.20, "red bar in window, along the rail": 0.40, "pin in fork": 0.25,
@@ -441,7 +442,7 @@ def _parts():
     for nm, yc, back in W.fingers(m["P"]):
         L["finger_" + nm] = (A["soft_finger"], tf.mul(tf.inv(RW), W.finger_place(m["P"], yc, back)))
     L["crank"] = (A["hand_crank"], D.crank_place(m["P"], 60.0))
-    L["winch_crank"] = (A["hand_crank"], tf.mul(tf.T(W.U_D, W.GEAR_HUB_Y0 - 0.5 + 12.5 - Y0, w["w_d"]), tf.Rx(90), tf.Rz(-55)))
+    L["winch_crank"] = (A["hand_crank"], tf.mul(tf.T(W.U_D, W.CRANK_FACE - Y0, w["w_d"]), tf.Rx(90), tf.Rz(-60)))
     uc = n["u_c_home"]
     dart = tf.mul(tf.T(uc + D.dart_info(m["P"])["L"], 0, n["w_dart"] - 0.4), tf.Rz(180))
     slide = lambda u: {"sled": (A["launch_carriage"], tf.T(uc - u, 0, 0)), "yoke": (A["launch_carriage_yoke"], tf.T(uc - u, 0, 0)), "dummy": (A["dummy_dart"], tf.mul(tf.T(-u, 0, 0), dart))}

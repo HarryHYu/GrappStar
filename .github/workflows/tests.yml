@@ -1,4 +1,4 @@
-# The short tests: papers, website, links. They run after EVERY push, each push for itself, and none is ever stopped by a newer one.
+# The short tests: papers, website, links, webcam programs. They run after EVERY push, each push for itself, and none is ever stopped by a newer one.
 # Green means: the programs do what their tests ask. It does not mean that the machine works.
 #
 # The long tests stand in three other files. They only start when something in the folders changes that they read:
@@ -55,6 +55,7 @@ jobs:
             /kedge/*
             !/kedge/*/
             /scripts/copy_note.html
+            /scripts/get.sh
             /base/cad/
             /base/out/d51/physics/
             /base/print_sets/
@@ -62,6 +63,7 @@ jobs:
             /base/stages/
             /base/tools/
             /docs/build/
+            /docs/business/
             /docs/learn/
             /docs/next_version/
             /docs/report/
@@ -69,10 +71,12 @@ jobs:
             /docs/safety/
             /docs/student/
             /firmware/
+            /kedge/out37/mass_props.json
             /kedge/pack_v37/
             /kedge/pack_v38/
             /kedge/pack_v39/
             /kedge/phys37/
+            /kedge/round11/first_pull/
             /testkit/
             /jetson/
             /docs/**/*.csv
@@ -94,8 +98,11 @@ jobs:
       - run: python3 -m pytest -q -o faulthandler_timeout=60 docs/build --deselect=docs/build/test_wire_guide_launcher.py::test_the_file_is_up_to_date
         if: ${{ !cancelled() }}      # also when a step before it is red
         timeout-minutes: 4
-      # the sums behind the garden pulls and behind the paper about ground screws, about 15 s
+      # the sums behind the garden pulls, behind the paper about ground screws and behind the two phone pages, about 20 s
       - run: python3 -m pytest -q docs/next_version/anchor_tests/tests docs/report/paper/experiment
+        if: ${{ !cancelled() }}
+      # each folder on its own: they have programs of the same name
+      - run: for d in docs/report/is_it_normal docs/next_version/wheels_first/one_page docs/next_version/which_way/anchor_page; do python3 -m pytest -q $d || exit 1; done
         if: ${{ !cancelled() }}
       - run: node testkit/tests/enter_sums_test.js
         if: ${{ !cancelled() }}
@@ -105,6 +112,38 @@ jobs:
         if: ${{ !cancelled() }}
       - run: node docs/learn/practice/test.js
         if: ${{ !cancelled() }}
+
+  webcam:
+    name: Webcam programs (jetson_smart), half ${{ matrix.half }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    strategy:
+      fail-fast: false
+      matrix:
+        include:      # two halves side by side, so that each stays under two minutes. A new test file runs in half 2 by itself
+          - half: 1
+            files: tests/test_slip.py tests/test_digin.py tests/test_demo.py tests/test_ruler.py tests/test_spot.py
+          - half: 2
+            files: --ignore tests/test_slip.py --ignore tests/test_digin.py --ignore tests/test_demo.py --ignore tests/test_ruler.py --ignore tests/test_spot.py
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          sparse-checkout: |
+            /*
+            !/*/
+            /jetson/
+            /jetson_smart/
+            /scripts/
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.10"      # the Python, NumPy and OpenCV of the Jetson
+      - run: pip install -q numpy==1.26.4 opencv-python-headless==4.11.0.86 pytest==9.0.2 pytest-xdist==3.8.0
+      - run: cd jetson_smart && python3 -m pytest -q -n 4 ${{ matrix.files }}
+      # the line that brings these programs onto the Jetson and the Mac
+      - run: python3 -m pytest -q scripts/test_get.py
+        if: ${{ !cancelled() && matrix.half == 2 }}
 
   website:
     name: Website, and the links in all papers
@@ -116,6 +155,7 @@ jobs:
           sparse-checkout: |
             /scripts/
             /site/
+            /site_sources/
             /base/cad/
             /base/out/d51/physics/
             /base/physics/

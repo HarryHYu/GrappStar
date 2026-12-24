@@ -13,13 +13,14 @@ Made by `docs/build/test_same_numbers.py` from its list. **Change nothing here b
 | What | Number | Papers that say it |
 |---|---|---|
 | Stop: plastic (PLA) dart | **4 kg** | T2_pull_out.md, T2_pull_out.pdf, testkit/README.md, DART_PULLTEST.md, enter_words.js, GrappStar_Report.md |
-| Stop: strong black dart | **8 kg** | T2_pull_out.md, T2_pull_out.pdf, testkit/README.md, DART_PULLTEST.md, enter_words.js |
+| Stop: strong black dart, drills in the ground | **4 kg** | T2_pull_out.md, T2_pull_out.pdf, testkit/README.md, DART_PULLTEST.md, enter_words.js, round37.py, BLACK_CARD.pdf, FIRST_REAL_PULL.pdf |
+| Stick on the dart's back: one drill holds alone, tip sideways over | **1 cm** | T2_pull_out.md, T2_pull_out.pdf, DART_PULLTEST.md, enter_words.js, ONE_DRILL_ALONE.md, FIRST_REAL_PULL.pdf |
 | Stop while the dart's arms are not down on their stops | **0.5 kg** | T1_drill_bite.md, T2_pull_out.md, testkit/README.md, enter_words.js, DART_PULLTEST.md |
 | Stop: light scoop | **5 kg** | prediction_scoop.json, anchor_c/TEST_SHEET.pdf, HOW_TO.md, LIGHT_SET.md, ONE_SCOOP.md |
 | Stop: one scoop | **7 kg** | prediction_one_scoop.json, T2_pull_out.md, T2_pull_out.pdf, testkit/README.md, enter_words.js, one_scoop/TEST_SHEET.pdf, HOW_TO.md, SAND_DAY.md, SAND_DAY.pdf, ONE_SCOOP.md, sand_short.py |
 | Stop: carts on sand | **15 kg** | SAND_DAY.md, SAND_DAY.pdf |
 | Stop: big garden pieces | **15 kg** | PULL_FORM.pdf, ONE_MORNING.md, core.js |
-| Stop: thin stick and dart's drill, both | **5 kg** | GARDEN_PULL_TEST.md, GARDEN_PULL_TEST.pdf, ONE_MORNING.md, core.js, analyse.py |
+| Stop: thin stick and dart's drill, both | **5 kg** | GARDEN_PULL_TEST.md, GARDEN_PULL_TEST.pdf, ONE_MORNING.md, core.js, garden_analyse.py |
 | Stop: dart's drill without its nail | **1.5 kg** | GARDEN_PULL_TEST.md, PULL_FORM.pdf |
 | Stop: two fork screws, plain plastic / with steel rods | **1.5 / 4 kg** | GARDEN_PULL_TEST.md, ANCHOR_B.md |
 | Stop: screws set before the crossing, short / long point | **5 / 3 kg** | set_before/TEST_SHEET.md, set_before/TEST_SHEET.pdf, KIT.md |
@@ -30,6 +31,10 @@ Made by `docs/build/test_same_numbers.py` from its list. **Change nothing here b
 | Drill test, turns by hand at most | **40 turns** | BITE_TEST.md, TODAY.md, TODAY.pdf, DRILL_ENDS_TEST.pdf, PLAN_NO.md, THREE_DOORS.pdf |
 | The same with the motor | **40 seconds** | T1_drill_bite.md, T1_drill_bite.pdf, enter_words.js, enter_app.js, TEST_PLAN.md, KEDGE_round10_run_sheet.pdf |
 | Push the dart can give one drill, tested first | **150 g** | BITE_TEST.md, TODAY.md, DRILL_ENDS_TEST.pdf, PLAN_YES.md |
+| Black dart past 2 cm: moist garden soil, lawns, all the way in (one sentence, the same words) | **10 / 30 / 4 / 11 / 0 / 1 of 100** | README.md, testkit/README.md, AGAINST.md, KNOW_YOUR_MACHINE.md, HARDNESS.md, WHAT_THE_TESTS_MUST_ANSWER.md, WHAT_IS_IT_FOR.md, WHICH_SUM_WINS.md, LEG_OUT_PROGRAM.md |
+| The first two sums alone, settled moist garden soil | **9 / 21 of 100** | WHAT_MAKES_A_YES.md, LEG_OUT_PROGRAM.md, HOW_WE_WORKED.md |
+| Black dart past 2 cm in a freshly dug bed | **31 / 71 of 100** | README.md, testkit/README.md, AGAINST.md, HARDNESS.md |
+| The same in damp sand | **86 / 100 of 100** | README.md, testkit/README.md, AGAINST.md |
 | Flat line of the drill test | **20 degrees** | BITE_TEST.md, T1_drill_bite.md, enter_words.js |
 | Time of the drill test by hand | **20 minutes** | BITE_TEST.md, TODAY.md, START_HERE.md, FOR_A_PARENT.md, testkit/README.md, README.md, index.html, GrappStar_Report.md, KNOW_YOUR_MACHINE.md |
 | Pull on the rope while the dart drills | **200 / 300 g** | T1_drill_bite.md, DART_PULLTEST.md, START_HERE.md, TEST_PLAN.md, enter_words.js |
@@ -59,7 +64,7 @@ Made by `docs/build/test_same_numbers.py` from its list. **Change nothing here b
 | Pulls with the dart and with the plough in each soil | **10** | T2_pull_out.md, DART_PULLTEST.md, enter_words.js, GrappStar_Report.md |
 | Sand test, short, morning 1: rounds, pulls | **6 / 18** | SAND_DAY.md |
 | Garden plate at 15 % inside: hours, weight | **4 / 132 h, g** | GARDEN_PULL_TEST.md, GARDEN_PULL_TEST.pdf, ONE_MORNING.md |
-| Plate of the one scoop: hours, weight | **4.4 / 119 h, g** | one_scoop/TEST_SHEET.pdf, SAND_DAY.md, ONE_SCOOP.md, PLAN_HALF.md, PLAN_NO.md |
+| Plate of the one scoop: hours, weight | **4.4 / 118 h, g** | one_scoop/TEST_SHEET.pdf, SAND_DAY.md, ONE_SCOOP.md, PLAN_HALF.md, PLAN_NO.md |
 | Small scoop for the drops: weight | **27 g** | one_scoop/TEST_SHEET.pdf, ONE_SCOOP.md, SAND_DAY.md |
 | Plate of the light scoop: hours, weight | **1.7 / 59 h, g** | anchor_c/TEST_SHEET.pdf |
 | Garden plate full, 100 %: hours, weight | **5.7 / 205 h, g** | GARDEN_PULL_TEST.md, GARDEN_PULL_TEST.pdf |

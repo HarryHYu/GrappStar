@@ -1,0 +1,9 @@
+long foot: new material x 149.3 to 154.5 along the dart (foot before: 153.6 to 158.0), 0.26 cm3 = 0.32 g more
+FOLDED, volume in the way (mm3), old foot / long foot:
+  frame                0.00 /  43.97   at x 149.3 to 153.4, z 9.2 to 16.2
+  cover_top            0.00 /  54.63   at x 149.3 to 153.1, z 13.8 to 19.8
+what the new hollow needs (inner face 1.45 lower: 0.25 of air, 1.2 of wall). Frame and top cover ARE that wall; any other part named here would be hit, mm3:
+  frame               91.36   at x 149.3 to 154.5, |y| to 18.2, z 7.8 to 16.2
+  cover_top           80.38   at x 149.3 to 154.5, |y| to 13.0, z 12.4 to 19.2
+WHILE THE LEG SWINGS (drills folded), smallest gap of the new part, sampled each 2 degrees, everything but its own hollow (first 8 degrees):
+  sgn -1: one way 9.54 mm at 8 deg, other way 0.00 at 8 deg

@@ -18,16 +18,16 @@
 <a class="skip" href="#main">Skip to the text</a>
 <header class="bar">
   <a class="name" href="index.html">GrappStar</a>
-  <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="nav" onclick="var n=document.getElementById('nav'),o=n.classList.toggle('open');this.setAttribute('aria-expanded',o);this.textContent=o?'Close':'Menu'">Menu</button>
   <nav id="nav" aria-label="Pages"><ul><li><a href="dart.html">Dart</a></li><li><a href="launcher.html" aria-current="page">Launcher</a></li><li><a href="films.html">Films</a></li><li><a href="proof.html">Proof</a></li><li><a href="why.html">Why</a></li><li><a href="build.html">Build</a></li><li><a href="next.html">Next</a></li><li><a href="try.html">Try it</a></li></ul></nav>
   <div class="tow" aria-hidden="true"></div>
 </header>
 <main id="main">
 <section class="shot right">
-  <img src="media/head-launcher.webp" alt="The launcher on bare soil at the edge of a meadow, springs drawn, the dart in its half pipe, blue gears and a silver motor in front" width="1920" height="1080" fetchpriority="high"><video class="bg" data-src="media/films/head-launcher.mp4" data-small="media/films/head-launcher_small.mp4" muted data-once playsinline preload="none" aria-hidden="true" tabindex="-1"></video><button class="btn hush" type="button" hidden>Pause</button>
+  <picture><source media="(max-width:640px)" srcset="media/photo-launcher-tall.webp" width="1080" height="1920"><img src="media/head-launcher.webp" alt="The launcher on the flat deck of a rover, a field behind it, springs drawn, the dart in its half pipe, blue gears and a silver motor in front" width="1920" height="1080" fetchpriority="high"></picture><video class="bg" data-src="media/films/head-launcher.mp4" data-wide muted data-once playsinline preload="none" aria-hidden="true" tabindex="-1"></video><button class="btn hush" type="button" hidden>Pause</button>
   <div class="in"><h1>One motor, two jobs</h1>
-    <p class="lead">A motor that once moved a car's wipers draws the springs, throws the dart and winds the rope back in. The way it turns decides what it does.</p></div>
-  <p class="made">Computer picture, calculated, not filmed. About 11 times faster than calculated</p>
+    <p class="lead">The plan: a motor that once moved a car's wipers draws the springs, throws the dart and winds the rope back in. The way it turns decides what it does. <b>No launcher has been built yet.</b></p></div>
+  <p class="made">Computer picture, calculated, not filmed<span class="wideonly">. About 8 to 11 times faster than calculated</span></p>
 </section>
 
 <section class="bench plastic" aria-label="The launcher, close up">
@@ -47,14 +47,14 @@
     <svg class="draw" viewBox="-276 -272 640 448" role="img" aria-label="Side view of the launcher's gears, its sled on the slanted rail, a spring, and the drum with the rope"></svg><noscript><p class="capn">This drawing needs JavaScript. It shows: Side view of the launcher's gears, its sled on the slanted rail, a spring, and the drum with the rope</p></noscript>
     <div class="side">
       <h2>Turn the motor and watch</h2>
-      <p class="lead">The real gears, tooth for tooth, seen from the side, in the colours they are printed in. The blue ones carry the motor's turning: to the right to the sled, to the left to the winch. The orange piece on the big gear is the gap.</p>
+      <p class="lead">The real gears, tooth for tooth, seen from the side, in the colours they are printed in. The blue ones are to carry the motor's turning: to the right to the sled, to the left to the winch. The orange piece on the big gear is the gap.</p>
       <div class="pick big" role="group" aria-label="Motor">
         <button type="button" data-m="fwd" aria-pressed="false">Forward: draw and fire</button>
         <button type="button" data-m="stop" aria-pressed="true">Off</button>
         <button type="button" data-m="back" aria-pressed="false">Backward: wind in</button>
       </div>
       <p class="say told" aria-live="polite"></p>
-      <p class="small dim">About 12 to 15 times faster than the real draw, which takes about a minute and stops after each of its 24 steps to wind up loose rope.</p>
+      <p class="small dim">About 12 to 15 times faster than calculated: the draw should take about a minute, with a stop after each of its 24 steps to wind up loose rope.</p>
     </div>
   </div>
 </section>
@@ -62,7 +62,7 @@
 <section class="wide plastic"><video data-play data-poster="media/films/j_gears.jpg" muted loop playsinline controls preload="none" width="1280" height="720" aria-label="Close up: the big gear pulls the toothed bar under the sled, then the part without teeth comes round, and the springs pull the sled into two orange rubber blocks"><source src="media/films/j_gears.mp4" type="video/mp4"></video><noscript><a href="media/films/j_gears.mp4"><img src="media/films/j_gears.jpg" alt="Play the film: Close up: the big gear pulls the toothed bar under the sled, then the part without teeth comes round, and the springs pull the sled into two orange rubber blocks" width="1280" height="720" loading="lazy" style="width:100%"></a></noscript><div class="say3"><h2>The trigger is a gap</h2><p>The big gear has room for 40 teeth. In the layer that touches the sled, 13 are missing. When the gap comes round, nothing holds the sled any more. For this film the near plate and the motor are taken away and the rail is cut open. The shot runs about 30 times slower than calculated. <span class="dim">Computer picture from a calculation. Not filmed, not a test.</span></p></div></section>
 <section class="band clay ground">
   <div class="in">
-    <p class="lead big">So there is no hook that can slip and no second motor that lets go. The machine waits just short of the gap until a person orders the shot. A broken part could still let it go off by itself, so nobody ever stands in front.</p>
+    <p class="lead big">So there is no hook that can slip and no second motor that lets go. The machine is meant to wait just short of the gap until a person orders the shot. A broken part could still let it go off by itself, so nobody ever stands in front.</p>
     <ul class="screws cols3">
       <li><b>Springs.</b> One, two or three of them, stretched to 265 mm more than their rest length. Three hold about 15 joules and pull with 100 N. They go on only once the strong black parts are in.</li>
       <li><b>A fuse made of printer filament.</b> Two bits of 1.75 mm filament hold the smallest gear on its shaft. If something jams, they should break first, at about two and a half times what the draw needs.</li>
@@ -74,8 +74,8 @@
 
 <section class="band sand ground g2">
   <div class="in">
-    <div class="two clutch"><div class="head"><h2>The drum locks and lets go by itself</h2>
-      <p class="lead">Beside the drum, on the same shaft, sits a collar on a coarse screw thread. A soft finger rubs on it, so it lags behind a little when the shaft starts to turn, and the thread moves it sideways. Its teeth grip the drum, or let it go.</p></div>
+    <div class="two clutch"><div class="head"><h2>The drum should lock and let go by itself</h2>
+      <p class="lead">In the drawing a collar sits beside the drum, on the same shaft, on a coarse screw thread. A soft finger rubs on it, so it lags behind a little when the shaft starts to turn, and the thread moves it sideways. Its teeth grip the drum, or let it go.</p></div>
       <figure class="late"><img src="media/photo-winch.webp" alt="The winch close up: a black drum with yellow rope on it, a thick black ring beside it, and a black gear at the end of the shaft" width="1600" height="900" loading="lazy" decoding="async"><figcaption>The collar is the thick ring to the right of the drum. Rendered from the drawings, not a photograph.</figcaption></figure></div>
     <table class="stack">
       <thead><tr><th scope="col">Motor</th><th scope="col">At the springs</th><th scope="col">At the winch</th><th scope="col">What happens</th></tr></thead>
@@ -107,11 +107,11 @@
 <section class="band topsoil ground">
   <div class="in">
     <figure class="late"><img src="media/photo-night.webp" alt="The launcher from the motor side in front of black: a silver wiper motor, a row of blue gears, long springs along the slanted rail, the orange and black dart in its half pipe" width="1800" height="1012" loading="lazy" decoding="async"><figcaption>The motor side. The silver motor turns the blue gears. The long coil beside the rail is one of the springs. Rendered from the drawings, not a photograph.</figcaption></figure>
-    <figure class="late"><img src="media/photo-rover.webp" alt="The launcher on a flat dark rover with six wheels, at the edge of a meadow in the morning" width="1920" height="1080" loading="lazy" decoding="async"><figcaption>Where it belongs: on a rover. This rover is a stand-in, ours has not been measured yet. Rendered from the drawings, not a photograph.</figcaption></figure>
+    <figure class="late"><img src="media/photo-sticks.webp" alt="The launcher on a flat rover with six dark wheels in a field. Two wooden sticks are tied to the rover and reach out in front, each with a flat orange shoe on the ground" width="1920" height="1080" loading="lazy" decoding="async"><figcaption>The rope leaves high up, so a hard pull tips a light rover on to its nose. Two sticks with flat shoes in front should stop that. The rover is a stand-in. Drawn, not built, not tested.</figcaption></figure>
   </div>
   <div class="in two">
     <div class="head" style="margin:0"><h2>How it fits together</h2>
-      <p class="lead">Two flat side plates carry the rail and the axles. Square lugs sit in square holes, so the shape takes the load and the screws only keep things in place.</p>
+      <p class="lead">Two flat side plates are to carry the rail and the axles. Square lugs sit in square holes, so the shape takes the load and the screws only keep things in place.</p>
       <p class="dim">Nobody has measured the motor. Three springs ask it for about 2 newton metres. We guess that it can give 6, until somebody hangs a scale on it. If it turns out weak, two springs do.</p>
       <p><b>The rope pulls too high up.</b> It leaves the launcher about 55 cm above the ground, so a light rover tips on to its nose before the full pull. That was found in December, after the parts were drawn.</p>
       <p><b>It is too heavy.</b> It weighs about 6 kg empty, about 6.6 kg with battery and dart. That can only sit on a rover that is much heavier than our dart can pull. Making it lighter is the first goal of the next version.</p></div>

@@ -18,7 +18,7 @@
 <a class="skip" href="#main">Skip to the text</a>
 <header class="bar">
   <a class="name" href="index.html">GrappStar</a>
-  <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="nav" onclick="var n=document.getElementById('nav'),o=n.classList.toggle('open');this.setAttribute('aria-expanded',o);this.textContent=o?'Close':'Menu'">Menu</button>
   <nav id="nav" aria-label="Pages"><ul><li><a href="dart.html">Dart</a></li><li><a href="launcher.html">Launcher</a></li><li><a href="films.html">Films</a></li><li><a href="proof.html">Proof</a></li><li><a href="why.html" aria-current="page">Why</a></li><li><a href="build.html">Build</a></li><li><a href="next.html">Next</a></li><li><a href="try.html">Try it</a></li></ul></nav>
   <div class="tow" aria-hidden="true"></div>
 </header>
@@ -44,8 +44,24 @@
     <h3>In which ground do they get stuck?</h3>
     <p class="lead" style="margin-top:14px;max-width:46em">We read 25 public reports of stuck robots. Only 3 of them were in loose soil. 9 were caught on hard things like rails, pipes and rubble, and 5 were in mud. That is a list we collected, not a statistic. <a href="data.html#robots">All 25 cases, with their sources</a></p>
     <p style="margin-top:14px;max-width:46em">This page used to say 22 cases, 8 of them in loose ground. That was an older list, made for another question. It took in the Moon, Mars, dunes and sand tests, and all 8 came from there. The new list leaves those out.</p>
-    <p class="lead" style="margin-top:14px;max-width:46em"><b>So this idea can mean something for rovers on other planets and in sand. For the robots that get stuck around us it mostly does not fit.</b></p>
+    <p class="lead" style="margin-top:14px;max-width:46em">We also looked at twelve machines that got stuck far from help or in hard places: on Mars, on volcanoes, on ice, in mines and reactors. Would our pull have mattered? <b>Nine times no. Once it was not needed. Twice nobody can tell.</b> In none would it clearly have helped.</p>
+    <p class="lead" style="margin-top:14px;max-width:46em"><b>For the robots that get stuck around us it mostly does not fit. What is left is small: a light rover in loose ground, and a launcher much lighter than ours.</b></p>
     <p class="small dim" style="margin-top:18px;max-width:60em">Five sources of the older list: <a href="https://www.planetary.org/articles/2204" rel="noopener">Spirit, soft and firm ground side by side</a>, <a href="https://science.nasa.gov/photojournal/looking-back-at-purgatory-dune" rel="noopener">Opportunity in its ripple</a>, <a href="https://nasa.gov/wp-content/uploads/static/history/alsj/WOTM/WOTM-LRVPerformance.html" rel="noopener">the Moon car of Apollo 15</a>, <a href="https://arxiv.org/abs/2608.27628" rel="noopener">a robot in forest snow</a>, <a href="https://www.dailycardinal.com/article/2023/03/starship-food-delivery-robots-persevere-through-winter" rel="noopener">delivery robots in snow</a>. </p>
+  </div>
+</section>
+
+<section class="band sky" id="where">
+  <div class="in">
+    <div class="head"><h2>Where would it be a yes?</h2>
+      <p class="lead">Slide the weight of the rover. Loose level ground, dug in, its wheels still turning. Everything here is calculated, mostly from guesses: we found nobody who has measured how hard a stuck rover must be pulled.</p></div>
+    <div class="knobs yes-knobs">
+      <label class="c" for="w-mass"><span>The rover weighs <output class="v" for="w-mass"></output></span><input id="w-mass" type="range" min="0" max="100" step="1" value="50"></label>
+      <fieldset class="seg wide2"><legend>On it sits</legend><div><label><input type="radio" name="w-set" id="w-set-0" value="0"><span>Nothing</span></label><label><input type="radio" name="w-set" id="w-set-light" value="0.8"><span>A light set, 0.8 kg</span></label><label><input type="radio" name="w-set" id="w-set-ours" value="6.6" checked><span>Our launcher, 6.6 kg</span></label></div></fieldset>
+    </div>
+    <p class="say told" id="w-say" aria-live="polite"></p>
+    <div class="worlds" id="w-map"></div>
+    <noscript><p class="lead">On Earth a pull of 40 N is clearly enough only up to 5 kg, launcher included. Ours weighs 6.6 kg alone, and in dry sand our dart holds about 6 N, not 40.</p></noscript>
+    <p class="small dim" style="margin-top:22px;max-width:52em">Solid: enough even if our guess is at its bad end. Striped: perhaps. The scale runs from half a kilogram to 50, and each step to the right doubles the weight or more. The light set is only a drawing. We used the same share of the weight on all three worlds, which is an assumption. Not counted: slopes, tipping over, and a throw that is too short.</p>
   </div>
 </section>
 
@@ -54,9 +70,9 @@
     <div class="head"><h2>For student teams, being stuck has a price in points</h2>
       <p class="lead">From the published rules for 2027. These teams could be the first to test it: they drive on loose ground on purpose, and somebody always stands next to the rover. At the Australian contest of 2025 the rovers weighed 27 to 60 kg, far too much for today's dart alone.</p></div>
     <div class="figs">
-      <div><div class="num"><span data-roll>10</span><small>%</small></div><p>off the task each time somebody steps in. <b>Australian Rover Challenge</b></p></div>
-      <div><div class="num"><span data-roll>40</span><small>%</small></div><p>off everything after the rover was carried to a new spot. <b>The same contest</b></p></div>
-      <div><div class="num"><span data-roll>20</span><small>%</small></div><p>off for one intervention. <b>University Rover Challenge, Utah</b></p></div>
+      <div><div class="num"><span>10</span><small>%</small></div><p>off the task each time somebody steps in. <b>Australian Rover Challenge</b></p></div>
+      <div><div class="num"><span>40</span><small>%</small></div><p>off everything after the rover was carried to a new spot. <b>The same contest</b></p></div>
+      <div><div class="num"><span>20</span><small>%</small></div><p>off for one intervention. <b>University Rover Challenge, Utah</b></p></div>
     </div>
   </div>
 </section>
@@ -142,7 +158,7 @@
       <p class="lead">As a rescue machine it is not good enough yet. As an experiment it answers a question nobody has published, as far as we could find: does a small anchor that drills itself in hold more than a plough of the same weight, in soil that sticks together?</p></div>
     <ul class="against">
       <li><b>It is weak for its weight.</b> About 4 kg of pull, calculated, and only if the drills get in (open question), from a launcher that weighs about 6 kg empty. On a 30 degree slope with freely rolling wheels it could not even pull itself up. With battery and dart it uses up its whole hold for itself from about 24 degrees on.</li>
-      <li><b>Something simpler often wins.</b> Drive back. Lift it. Put a plank under the wheels. Tie a rope to a tree before you go in. Our case is only this one: already stuck, nobody may walk there, nothing to tie to, and firmer ground a few metres ahead.</li>
+      <li><b>Something simpler often wins.</b> Drive back. Lift it. Put a plank under the wheels. Tie a rope to a tree before you go in. Or set a stake: a wooden stick 2 cm thick, hammered 20 cm deep by hand before the drive, clearly wins on paper in damp sand and in soil. In dry sand it is about level with our light scoop. Our case is only this one: already stuck, nobody may walk there, nothing to tie to, and firmer ground a few metres ahead.</li>
       <li><b>It can tip a light rover.</b> The rope pulls about 55 cm above the ground. A rover of 5 kg would fall on its nose at about 27 N, by our sums.</li>
       <li><b>So today it is a measuring tool, not a rescue product.</b> It can only help a rover whose own wheels still do most of the work. How much slowly turning wheels help, we will measure.</li>
       <li><b>Locked wheels are worse than our sums.</b> Our sums take wheels that roll freely. One locked wheel, pulled through dry sand on level ground, needed <a href="https://link.springer.com/article/10.1186/s40648-020-00183-0" rel="noopener">0.84 to 0.97 times its weight</a>, measured by others. A worm gear motor without power is a locked wheel, a motor that turns by hand rolls. So the rule is: turn the wheels slowly while the winch pulls, about as fast as the line comes in. We are about 85 percent sure that it helps. How much is open.</li>

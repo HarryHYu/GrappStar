@@ -15,4 +15,5 @@ if __name__ == '__main__':
             out['wrongly'] = float(100*(none&t).mean()); T = w['T_screw']*2+w['T_scoop']; h0 = bits(T, T); let = np.array(['thrown' in x or 'letter' in x or 'lay' in x for x in e]); door = w['o_cart'] > .49; out['hours'] = float(1+a.mean()+5+door.mean()+let.mean())
             A = dict(sand_turned=(q(w['o_turned'], 8)*8+q(w['o_scoop'], 8), 6.), hour=(w['o_screw3'], 1.), ten=(w['o_screw3']*11+w['o_screw10'], 2.), table=(q(w['o_table'])*2+w['o_dig'], 3.), garden=(w['o_garden']*1, 4.), drill=(w['o_drill'], 1.5)); out['info'] = {k: [bits(T, o)/h0, c] for k, (o, c) in A.items()}; print('     doubt taken away, share, hours:', {k: (round(100*v[0]), v[1]) for k, v in out['info'].items()}, f"mean {out['hours']:.1f} h of tests")
     for kg in (2, 3): print(f'  {kg} kg in a dug bed: {line(rule(kg, soil="wet")[0])}')
+    print('CAREFUL, turning wheels need about 0.6 of the weight, instead of a middle of 0.37:'); [print(f"  {kg:2d} kg: {line(rule(kg, wheels='careful')[0])}") for kg in (2, 3, 5)]
     json.dump(out, open(H+'/one_rule.json', 'w'), indent=0)

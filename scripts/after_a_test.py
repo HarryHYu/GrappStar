@@ -6,15 +6,18 @@
     python3 scripts/after_a_test.py --look FILE     only says the sentences, writes nothing
 
 It sees by itself what is in the file. For every test it says five plain sentences: what I got, what came out, what it means, what we guessed before, what comes next.
-Then it keeps the file in its place, writes the facts into the report, the plan and a line for the logbook, and compares with our guesses.
+Then it keeps the file in its place, writes the facts into the report, the plan and a page of facts for the logbook, and compares with our guesses.
 It never changes a number and never guesses one. Invented numbers are only shown, never kept. Nothing is sent anywhere.
 It never writes your competition text. It gives you facts and questions, the words are yours.
 
 Options: --replace   the new file counts, also where it has other numbers than the one I have
-         --pdf       makes the PDF of the report as well (about a minute)
+         --pdf       makes the PDF of the report as well (some seconds)
          --day 2027-01-03   the day of the test, if the file does not know it
+         --ground two       the garden table holds two grounds and it was really another one. A slip of the finger: --ground "settled soil"
+         --empty NAME       prints the empty table for a filled PAPER page (drill, garden, sand, sand_long, scoop_morning, salt, drops, motor). For a photo: docs/build/WHEN_A_PHOTO_COMES.md
 Needs: python3 -m pip install numpy scipy matplotlib pillow"""
 import argparse, contextlib, csv, datetime, glob, hashlib, html, io, json, os, re, shutil, statistics as st, subprocess, sys, tempfile
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import logbook_facts
 HERE = os.path.dirname(os.path.abspath(__file__)); CODE = os.path.dirname(HERE)
 class Stop(Exception): pass
 
@@ -30,10 +33,101 @@ ASK = dict(
     garden=("What surprised you most when you pulled?", "What did the holes look like afterwards, stick beside screw?", "Somebody says: that was only luck. What do you answer?"),
     sand1=("What did the sand do in front of the wheels, locked and free?", "What went wrong this morning, and how did you notice?", "What should a rover do in the first second after it gets stuck? What in your numbers says so?"),
     sand2=("Did the scoop dig in at once, late, or not at all? What does the film show?", "Was the sand the same as on morning 1? How do you know?", "Which number would you show a judge first, and why?"),
+    eye=("What did the camera see that you did not expect?", "Which ground was hardest for it? What was different to look at?", "What would you try next, so that it sees more?"),
+    slip=("When did you see it yourself that the cart stood still, before or after the program?", "What went wrong while you turned, and how did you notice?", "Where would this go wrong on a real rover in sand?"),
     other=("What did you expect before?", "What went wrong, and how did you notice?", "What would you do differently next time?"))
 PLANS = {p: f"docs/report/after_the_drill_test/PLAN_{p}.pdf" for p in ("YES", "HALF", "NO")}
 OPEN, CLOSE = "### The first real numbers, test by test", "*The first real numbers end here. The program after_a_test.py wrote them, do not change them by hand.*"
 SAID_BEFORE = re.compile(r"[Nn]othing (?:here )?(?:has been|was) (?:tested|measured)|[Nn]obody has (?:pulled|tried|measured)|[Nn]o drill has been in soil")
+
+
+# ---------------------------------------------------------------- the paper pages of the thin folder and of the one motor, for numbers that come as a photo
+PULLS = "soil,round,piece,kg_first_5cm,kg_60_to_120cm,end,note\n"
+def flat_push():
+    """the push for the ten flat tries behind door YES, as the sheet says it today"""
+    return int(re.search(r"10 FLAT WITH (\d+) g", open(os.path.join(CODE, "docs/next_version/drill_bite/BITE_TEST.md"), encoding="utf-8").read())[1])
+FLAT = flat_push()
+EMPTY = dict(
+    drill="# Page 4. mm = at 40 turns. going: yes = ticked, not ticked: no, or leave it empty up to 20 mm. pull_kg: only where the page has a box for kg\n# own guess, how many of 3 go in: \n# loose soil, bed or bucket, and its day: \n# dents, way of turning and point looked at (only for a NO): \npart,ground,push_g,lean_deg,way,mm10,mm20,mm40,going,pull_kg,note\n" + "".join(f"first,{g},{p},{l},{w},,,,,,\n" for g, p, l, w in (("ordinary", 150, 45, "right"), ("ordinary", 150, 45, "wrong"), ("ordinary", 1000, 45, "right"), ("ordinary", 150, 20, "right"), ("bed", 150, 45, "right"), ("bed", 1000, 45, "right"), ("bed", 150, 20, "right")) for _ in range(3)),
+    drill_again="# Page 6, only the drill, the second visit. Door YES as it stands here. Door HALF: one line of ten, change push, lean and ground in all ten to the push and ground that said yes, delete the other ten. Door NO: 5 lines ordinary, 5 lines bed, push 1000, lean 45. Give only these lines, the first visit is kept already\n# only pressed, not turned, mm of the first 5: \npart,ground,push_g,lean_deg,way,mm10,mm20,mm40,going,pull_kg,note\n" + "".join(f"repeat,ordinary,{g},{l},right,,,,,,\n" for g, l in ((150, 45), (FLAT, 20)) for _ in range(10)),
+    garden="# Page 8. end: out, limit, broke, stone or other. The number of the slip goes into the note. Day two: the same lines with 7 to 12 instead of 1 to 6. A round that was done again: three more lines with the same round and the note \"again\"\n# What did the scale show with 2 litres of water, with its unit? Like 2.0 kg\n# two litres showed: \n" + PULLS + "".join(f"settled soil,{r},{p},,,,\n" for r in range(1, 7) for p in ("thick stick", "long screw", "middle stick")),
+    sand="# Page 12. One number each: the highest. Turned: from the scale, WITHOUT the helper's push, \"slow\" into the note. Short form without turned: those lines stay empty. end: out or limit\n# What did the scale show with 2 litres of water? 4.4 is pounds, also when kg is printed beside it\n# two litres showed: \n# the push below is the one from the page, half way between dry run and 0.7 already: added as it is. Better: type D and S of the dry run, then I work it out\n# dry run D and S kg: \n# helper_push_kg=\n# cart and load kg: \n# wheels cm high and wide: \n# dry and loose down to cm: \n" + PULLS + "".join(f"dry sand,{r},{p},,,,\n" for r in range(1, 7) for p in ("cart locked", "cart free", "cart turned")),
+    sand_long="# Sand test, morning 1, the long page with 18 pulls. First number = highest, second = at the end. Turned: only the highest, from the scale, WITHOUT the helper's push. end: out, limit, broke or stone\n# What did the scale show with 2 litres of water? The printed kg beside the box proves nothing: 4.4 is pounds\n# two litres showed: \n# the push below is the one from the page, half way between dry run and 0.7 already: added as it is. Better: type D and S of the dry run, then I work it out\n# dry run D and S kg: \n# helper_push_kg=\n# cart and load kg: \n# wheels cm high and wide: \n# dry and loose down to cm: \n" + PULLS + "".join(f"dry sand,{r},{p},,,,\n" for r in range(1, 7) for p in ("cart locked", "cart free", "cart turned")),
+    scoop_morning="# Sand morning 2: the scoop and the locked cart. The scoop's kg (highest between 60 and 120 cm) go into the SECOND number, 0 = only slid on top. end: out, limit, broke or stone\n# two litres showed: \n# dry and loose down to cm: \n" + PULLS + "".join(f"dry sand,{r},{p},,,,\n" for r in range(7, 12) for p in ("one scoop", "cart locked")),
+    salt="# The long sheet \"Wheel test 1, at the table\". Grams of the full cup. 240 = the cart with an 85 g cup in the thread check; 219 or 262 when that cup was 70 or 100 g\nwhere,round,blocked,turning,cart_weight,note\n" + "".join(f"table,{i},,,240,\n" for i in range(1, 9)),
+    drops="# Page 9. Y = yes, N = no, empty = not done. A dropped, B laid down by hand, C by hand with coins\ndrop,dropped,set_by_hand,by_hand_coins,note\n" + "".join(f"{i},,,,\n" for i in range(1, 11)),
+    eye="# EYE_TEST. Better: the table that the program itself wrote (folder eye_test on the small computer). Only the paper there? Day into every line, like 2026-12-27. word: STUCK where an S stands behind the number\nday,clock,push,round,true_cm,came_cm,seconds,saw_percent,word,light,counts\n" + "".join(f",,{i},{r},{0 if r == 5 else 30},,,,,,yes\n" for i, r in enumerate((r for r, n in enumerate((5, 3, 3, 3, 2, 3, 3, 3), 1) for _ in range(n)), 1)),
+    motor="# One motor, step 0. past_level: one word for each try in its row, like: yes yes no\nbag_g,past_level,ma,note\n" + "".join(f"{g},,,\n" for g in (0, 60, 82, 150, 214)))
+OWN = dict(bites=("drop", "dropped", "set_by_hand"), motor=("bag_g", "past_level", "ma"), eye=("day", "clock", "push", "round", "true_cm", "came_cm"), slip=("day", "clock", "run", "round", "turns", "wheel_cm", "came_cm", "slip_percent"))
+def paper_rows(text):
+    """(names of the columns, [(line, row)]), comma or semicolon"""
+    L = [(i, l) for i, l in enumerate(text.splitlines(), 1) if l.strip() and not l.lstrip().startswith("#")]
+    if not L: return [], []
+    d = max(",;\t", key=L[0][1].count); head = [x.strip().strip('"').lower() for x in L[0][1].split(d)]; o = []
+    for i, l in L[1:]:
+        c = [x.strip() for x in next(csv.reader([l], delimiter=d))]
+        if len(c) > len(head) and any(c[len(head):]): raise Stop(f"Line {i} has too many commas:\n    {l.strip()}\nWrite points in numbers (1.2, not 1,2), then give me the file again. Nothing was kept.")
+        o.append((i, dict(zip(head, c + [""] * len(head)))))
+    return head, o
+def own_kind(text): h = paper_rows(text.split("\n\n")[0] if "{" in text else text)[0] if re.search(r"set_by_hand|past_level|came_cm", text) else []; return next((k for k, c in OWN.items() if h[:len(c)] == list(c)), None)
+def number(i, r, c, lo, hi, unit):
+    """a number off a paper page, or None for an empty box. One that cannot be is asked back, never repaired"""
+    t = r.get(c, "").replace(",", ".")
+    if not t: return None
+    try: v = float(t)
+    except ValueError: raise Stop(f"Line {i}: \"{r[c]}\" is not a number. Look at the photo again, or ask. Nothing was kept.")
+    if not lo <= v <= hi: raise Stop(f"Line {i}: {t} {unit} cannot be. On this page it lies between {lo:g} and {hi:g}. Do not repair it yourself: ask the student what the scale showed. Nothing was kept.")
+    return v
+def possible(kind, text):
+    """typed numbers that cannot be, for the tables that the older programs take without a word"""
+    if kind == "drill": [number(i, r, "pull_kg", 0, 3.5, "kg") for i, r in paper_rows(text)[1]]
+    if kind == "wheel": [number(i, r, c, 5, 700, "g") for i, r in paper_rows(text)[1] for c in ("blocked", "turning") if r.get("where") == "table" and "over" not in r.get(c, "")]
+SEES = dict(eye=("eye_read", "push", "the eye test"), slip=("slip_read", "run", "the slip evening"))
+def seen(kind, text):
+    """(the program with the rules, [(day, its pushes or runs)]) for the two webcam tables. The rules stand in jetson_smart/smart_rover/eye_read.py and slip_read.py. Every day stands alone"""
+    sys.path.insert(0, os.path.join(CODE, "jetson_smart", "smart_rover")); E = __import__(SEES[kind][0]); R = [r for _, r in paper_rows(text)[1] if r.get("came_cm")]
+    if any(not re.fullmatch(r"\d{4}-\d\d-\d\d", r["day"]) for r in R): raise Stop(f"In {SEES[kind][2]} every line needs its day, like 2026-12-27: each day stands alone. Nothing was kept.")
+    try: return E, [(d, v) for d in sorted({r["day"] for r in R}) for v in [E.check([r for r in R if r["day"] == d])] if v]
+    except E.Bad as e: raise Stop(f"{e} Nothing was kept.")
+def own_test(kind, text):
+    """the rule of the page itself, for the three paper tables that no other program knows"""
+    R = paper_rows(text)[1]
+    if kind == "eye":
+        E, D = seen(kind, text)
+        if not D: raise Stop("There is no push in this table that counts.")
+        W = [E.words(v) for _, v in D]; many = len(D) > 1; say_ = lambda i, t: (nice(D[i][0]) + ": " if many else "") + t
+        left = [k for k in "12345678" if all(len(E.of(v, k)) < E.NEED[k] for _, v in D)]; few = "1" in left
+        return dict(extra=dict(n=f"{sum(len(v) for _, v in D)} pushes", next=("Finish round 1 first: five pushes, without it the other rounds say nothing." if few else "Change nothing at the camera, also if it always says a little too much. " + (f"Still to do, on another day: round {', '.join(left)}. Round 1 comes first again on every new day." if left else "All eight rounds are done.")), **({} if few else dict(may=["The webcam looked down at the ground from 20 cm. A person pushed it 30 cm by hand, along a ruler. Round 1: on a pattern, in 5 seconds."] + [x for i, w in enumerate(W) for x in [say_(i, w[0])] + [y + (" That is a mistake of the program." if re.search(r"said STUCK in [1-9]", y) else "") for y in w[1][:-1]]] + ["Before, by the AI tool: on 8 real recordings of a big robot the webcam alone did not notice one stuck robot in time."], maynot=""))), test="How well the webcam sees", sentence=" ".join(say_(i, w[0]) for i, w in enumerate(W)), rules=['EYE_TEST.pdf: "Right in round 1 means 27 to 33 cm."'], notes=[" ".join(say_(i, " ".join(w[1])) for i, w in enumerate(W))], key="eye", day=" and ".join(nice(d) for d, _ in D), few=all(len(E.of(v, "1")) < E.NEED["1"] for _, v in D), guess=tuple((f"EYE-{k}", n) for k, n in (("30cm", "30 cm in 5 seconds"), ("10s-stuck", "Stuck by mistake in 10 seconds"), ("20s-stuck", "Stuck by mistake in 20 seconds"), ("dark", "Right in the dark"), ("cloth", "Right on cloth"), ("table", "Right on the bare table"), ("carpet", "Right on carpet"))))
+    if kind == "slip":
+        E, D = seen(kind, text)
+        if not D: raise Stop("There is no run in this table that counts.")
+        W = [E.words(v) for _, v in D]; many = len(D) > 1; say_ = lambda i, t: (nice(D[i][0]) + ": " if many else "") + t; done = [all(len(E.of(v, k)) >= E.NEED for k in "12") for _, v in D]; few = not any(done); three_ = any(len(E.of(v, "3")) >= E.NEED for _, v in D); ruler_ = any(q["ruler"] is not None for _, v in D for q in v)
+        may = {} if few else dict(may=["A person turned a broomstick that pulled a small cart with the webcam over a flat table. The stick stood for a wheel, and the program was told how far it turned."] + [x for i, w in enumerate(W) if done[i] for x in [say_(i, w[0])] + [y for y in w[1][:-1] if "send a photo" not in y]], maynot="")
+        return dict(extra=dict(n=f"{sum(len(v) for _, v in D)} runs", next="Finish rounds 1 and 2 first: three runs each." if few else "Round 3 next: the stop on the way, three runs." if not three_ else "Send a photo of the paper: the numbers of the ruler stand only there." if not ruler_ else "All rounds are done. Round 4 is for the film.", **may), test="Slip, live", sentence=" ".join(say_(i, w[0]) for i, w in enumerate(W)), rules=['SLIP_EVENING.pdf: "from 70 % STUCK"'], notes=[" ".join(say_(i, " ".join(w[1])) for i, w in enumerate(W))], key="slip", day=" and ".join(nice(d) for d, _ in D), few=few, guess=(("SLIP-free", "Slip with a free way"), ("SLIP-held", "STUCK when held"), ("SLIP-ruler", "Camera against ruler")))
+    if not any(r.get(c) for _, r in R for c in OWN[kind][1:]): raise Stop("This is an empty table: there is no try in it.")
+    page = lambda *x: [f'{"ONE_MOTOR.pdf" if kind == "motor" else "THIN_FOLDER.pdf, page 9"}: "{y}"' for y in x]; said_ = {}; say = lambda n, s, rules, notes: dict(test=n, sentence=s, rules=page(*rules), notes=notes, **said_)
+    if kind == "bites":
+        def ticks(c):
+            for i, r in R:
+                if r[c].lower() not in ("yes", "y", "no", "n", ""): raise Stop(f"Line {i}: \"{r[c]}\" must be Y, N or empty. Nothing was kept.")
+            return [r[c].lower() in ("yes", "y") for _, r in R if r[c]][:10]
+        W = {c: ticks(c) for c in ("dropped", "set_by_hand", "by_hand_coins") if c in R[0][1]}; way = dict(dropped="dropped", set_by_hand="laid down by hand", by_hand_coins="by hand with 8 g of coins"); name = "Does the small scoop bite?"; full, over = "8 Y in the same line: stop, you are done.", "3 N in the same line: 8 can not be reached any more, go to the next line."
+        if W.get("dropped"): said_["later"] = f"We said 6 of 10 when it is dropped, it was {sum(W['dropped'])} of {len(W['dropped'])}."
+        said_["may"] = ["We tried if a small printed scoop bites into salt or sand, on the table. Yes = pulled with 50 g it held: it moved less than 1 cm.", "Yes in " + ", ".join(f"{sum(v)} of {len(v)} tries {w_}" for c, w_ in (("dropped", "when dropped from 30 cm"), ("set_by_hand", "when laid down by hand"), ("by_hand_coins", "when laid down with coins on it")) for v in [W.get(c)] if v) + ". The mark was 8 of 10 in one of these ways. 3 times no ends a way early."]
+        out = ["It had bitten: " + ", ".join(f"{way[c]} {sum(v)} of {len(v)}" for c, v in W.items() if v) + "."]; miss = lambda v: "1 miss" if len(v) - sum(v) == 1 else f"{len(v) - sum(v)} misses"; before = ""
+        for c in way:                                                          # line A, then B, then C. A line is over at 8 yes or 3 no
+            v = W.get(c, []); y = f"{sum(v)} of {len(v)}" + (" so far, that is enough" if len(v) < 10 else "")
+            if sum(v) >= 8: return say(name, f"{y}. A weak yes: print the big scoop only if the printer has nothing else to do." if c == "by_hand_coins" else f"{y}. Yes: the big scoop may be printed, after both competitions.", ["A weak yes. Print it only if the printer has nothing else to do." if c == "by_hand_coins" else full], out)
+            if len(v) - sum(v) < 3: return say(name, "Not decided: " + (f"{way[c]}, {sum(v)} bitten, {miss(v)}. Go on until 8 Y or 3 N." if v else f"{before}, 8 of 10 cannot be reached. Now line {'B' if c == 'set_by_hand' else 'C'}, {way[c]}." if before else "line A comes first, dropped."), [over], out)
+            before = miss(v)
+        return say(name, f"No: do not print the big scoop. Also with coins {before}, 8 of 10 cannot be reached.", ["Do not print it. That is a result too: it saves 4.4 hours and a morning."], out)
+    q = {r["bag_g"]: ([{"yes": 1, "y": 1, "no": 0, "n": 0}.get(x) for x in r["past_level"].lower().split()], number(i, r, "ma", 10, 400, "mA")) for i, r in R}
+    if any(x is None for t, _ in q.values() for x in t): raise Stop("past_level must be yes or no for each try, like: yes yes no. Nothing was kept.")
+    t, ma = q.get("82", ([], None)); a, b = t[:3], t[3:6]; go, name = "82 g goes past level in 3 of 3 tries.", "One motor, step 0"; out = ["Past level: " + ", ".join(f"{'no bag' if g == '0' else g + ' g'} {sum(x)} of {len(x)}" for g, (x, _) in q.items() if x) + "."] + ([f"{ma:g} mA at 82 g. By the formula of the page that is {12.6 / (ma - 23):.2f} N m."] if ma and ma > 30 else [])
+    if len(a) < 3: return say(name, "Not finished: 82 g needs three tries.", [go], out)
+    if sum(a) < 2 or not all(b): return say(name, "STOP. Try the other right-angle motor, by the same rule. Cut nothing.", ["STOP: two or more fail."], out)
+    if sum(a) == 2 and len(b) < 3: return say(name, f"Not decided: one of the first three failed, so three more are needed and all three must go up. {3 - len(b)} still missing.", ["One of the three fails: three more tries, and all three must go up."], out)
+    return say(name, "GO." + (f" The stop number is {ma:g} mA." if ma else " But the mA at level is missing: without it there is no stop number."), [go if all(a) else "One of the three fails: three more tries, and all three must go up."], out)
 
 
 # ---------------------------------------------------------------- the programs that are there already. The rules stand there and on the sheets, not here
@@ -46,7 +140,7 @@ def programs():
     import from_phone as F; M = F.small_tests(); T = F.kit_program()
     sys.path.insert(0, os.path.join(CODE, "docs/report/predictions")); old = sys.modules.get("analyse"); sys.modules["analyse"] = T
     try: import score as N
-    finally: sys.modules["analyse"] = old
+    finally: sys.modules.update(analyse=old) if old else sys.modules.pop("analyse", None)
 class Places:
     """where the numbers live. The older programs look there already"""
     def __init__(s, root):
@@ -95,6 +189,74 @@ def torn(text):
         b = io.StringIO(); csv.writer(b, lineterminator="").writerow(c); o.append(b.getvalue())
     if d != ",": said.insert(0, "The table came from a spreadsheet with semicolons. I read it all the same.")
     return "\n".join(o), said
+def again(text):
+    """what only the paper form has: "other" (scale went off, cord slipped), and a round that was done again: then only the new one counts, whole"""
+    L = text.split("\n"); k = next((i for i, l in enumerate(L) if l.lower().startswith("soil,round,piece")), None)
+    if k is None: return text, []
+    R = [(i, next(csv.reader([l]))) for i, l in enumerate(L[k + 1:], k + 1) if l.strip() and not l.lstrip().startswith("#")]; R = [(i, c) for i, c in R if len(c) > 5]; new = {c[1].strip() for _, c in R if "again" in ",".join(c[6:]).lower()}; said = []
+    for i, c in R:
+        old = list(c)
+        if c[5].strip().lower() == "other": c[5] = "slipped"
+        if c[2].strip().lower().startswith("cart ") and not c[3].strip() and c[5].strip(): c[5] = ""; said.append(f"Round {c[1]}, {c[2]}: no number, so this pull is left out.")
+        if c[1].strip() in new and "again" not in ",".join(c[6:]).lower() and c[5].strip().lower() not in ("stone", "broke", "slipped"): c[5] = "stone"; c[6:] = [", ".join([x for x in c[6:] if x] + ["this round was done anew"])]
+        if c != old: b = io.StringIO(); csv.writer(b, lineterminator="").writerow(c); L[i] = b.getvalue()
+    for r in sorted(new, key=lambda x: int(x) if x.isdigit() else 0): said.append(f"Round {r} was done again: only the new three pulls count.")
+    return "\n".join(L), said
+def head_(text, name):
+    """the number behind "# name:" above a sand table, or None"""
+    m = re.search(rf"^#[ \t]*{name}[ \t]*[:=][ \t]*([\d.,]+)", text, re.M | re.I); return float(m[1].strip(".,").replace(",", ".")) if m else None
+def halfway(own):
+    """the push that is added: half way between the dry run, 4 x (S - D) / D, and our guess of 0.7 kg. The factor 4 is only known as 1.5 to 5.5: TURNED_DECIDES.md"""
+    return float(r1((own + .7) / 2))
+def close_call(t, kg_):
+    """2.1 to 2.9 kg for the 5 kg cart, both ends belong to it. Another weight: the same share"""
+    k = 1 if abs(kg_ - 5) <= .25 else kg_ / 5; return 2.1 * k - 1e-6 <= t <= 2.9 * k + 1e-6
+STOPS = {"cart locked": 15, "cart free": 15, "cart turned": 6, "cart half speed": 6, "one scoop": 7}
+def sandy(text):
+    """(text, what must be said) about a sand table: the helper's push, damp sand, pulls over the stop"""
+    never = re.search(r"^#[ \t]*helper_push_kg[ \t]*=[ \t]*(?:[A-Za-z][^\n]*|[\d.,]*[^\n]*guess[^\n]*)$", text, re.M); text = re.sub(r"^#[ \t]*helper_push_kg[ \t]*=[ \t]*$\n?", "", text, flags=re.M); said = []; turned = False; slow = []
+    if never: text = text.replace(never[0], "# the helper's push was asked for: not measured")
+    dry_run = re.search(r"^#[ \t]*dry run D and S kg[ \t]*:[^\d\n]*(\d+(?:[.,]\d+)?)[^\d\n]+(\d+(?:[.,]\d+)?)", text, re.M); plain_ = re.search(r"^#[ \t]*helper_push_kg[ \t]*=[ \t]*([\d.,]+)[ \t]+plain[^\n]*$", text, re.M); had = head_(text, "helper_push_kg"); own = None
+    if dry_run:
+        D, S = (float(x.replace(",", ".")) for x in dry_run.groups())
+        if not .3 <= D <= 9 or not .3 <= S <= 9: raise Stop(f"Dry run: D {D:g} and S {S:g} kg. That cannot be right, both should lie near 1.5. Look at the page again. Nothing was kept.")
+        own = 4 * (S - D) / D
+        if own < -1e-9: said.append(f"Dry run: S {S:g} is smaller than D {D:g}. That cannot be, the page says measure again."); text = re.sub(r"^#[ \t]*helper_push_kg[^\n]*$\n?", "", text, flags=re.M); own = None
+    elif plain_: own = float(plain_[1].strip(".,").replace(",", "."))
+    if own is not None:
+        half = halfway(own); text = re.sub(r"^#[ \t]*helper_push_kg[^\n]*$\n?", "", text, flags=re.M); text = f"# helper_push_kg={half:g}\n" + text
+        said.append(f"The dry run alone gives a push of {r1(own)} kg. I add {half:g}: half way to our guess of 0.7." + (f" The page says {had:g}. I took the one that I worked out." if dry_run and had is not None and abs(had - half) > .051 else ""))
+    if (own if own is not None else 2 * (head_(text, "helper_push_kg") or 0) - .7) > 1.3 + 1e-9: said.append("The helper pushed the cart, more than the turning needs. Practise the dry run and measure again: the answer about turned wheels hangs on it.")
+    for i, l in enumerate(text.splitlines(), 1):
+        c = [x.strip() for x in next(csv.reader([l]))] if l.strip() and not l.startswith("#") else []
+        if len(c) < 6 or c[2].lower() not in STOPS or not (c[3] or c[4]): continue
+        k = c[2].lower(); turned |= k == "cart turned"; slow += [c[1]] if k == "cart turned" and "slow" in ",".join(c[6:]).lower() else []; v = [float(x) for x in c[3:5] if re.fullmatch(r"\d+(\.\d+)?", x)]
+        if v and max(v) > STOPS[k] * 1.03 and "sure" not in ",".join(c[6:]).lower(): raise Stop(f"Round {c[1]}, {k}: {max(v):g} kg, but the page says stop at {STOPS[k]}. Ask the student what the scale showed, do not repair it. It really was so? Write \"sure\" into the note of this pull. Nothing was kept.")
+    if turned and head_(text, "helper_push_kg") is None: said.append(("The helper's push was not measured." if never or "push was asked for" in text else "The helper's push is not written down (box \"Helper's push\", from the dry run on page 3): ask for it.") + " I add our guess of 0.7 kg, and that is a guess. It can still be measured at home: the dry run, with the same cart, sticks and helper.")
+    if slow: said.append(f"Turned, round {', '.join(slow)}: marked \"slow\". Wheels turned slower than the cart is pulled brake, so these numbers are too high. They stay in, say it beside the result.")
+    d = head_(text, "dry and loose down to cm")
+    if d is not None and d < 18: said.append(f"The sand was dry only down to {d:g} cm. The page wants 18. When the morning was done again on dry sand, give the new table with --replace.")
+    w = head_(text, "cart and load kg")
+    if w and w > 8 and "the scale showed lb" in text: text = re.sub(r"(cart and load kg:)[ \t]*[^\n]*", rf"\1 {w / 2.20462:.2f} (the scale showed {w:g} lb)", text, flags=re.I); said.append(f"Cart and load: {w:g} on a scale that shows lb, so {w / 2.20462:.1f} kg.")
+    if turned and head_(text, "cart and load kg") is None: said.append("Nobody wrote what cart and load weigh. I take the 5 kg of the plan: ask for it, the numbers for the letter hang on it.")
+    return text, said
+def unit(text):
+    """what the scale showed with 2 litres of water says its unit. Pounds and newtons are changed to kg, openly; anything else is asked back"""
+    m = re.search(r"^#[ \t]*two litres showed:[ \t]*([^\n]*)$", text, re.M | re.I)
+    if not m: return text, []
+    q = re.match(r"([\d.,]+)\s*([A-Za-z]*)", m[1]); keep_ = text.replace(m[0] + "\n", "")
+    if not q: return keep_, ["Nobody wrote what the scale showed with 2 litres of water. Ask: about 2.0 is kg, about 4.4 is pounds, about 20 is newtons."]
+    v = float(q[1].strip(".,").replace(",", ".")); w = q[2].lower()[:2]; name, k = next(((n, k) for n, k, a, b in (("kg", 1, 1.8, 2.3), ("lb", 2.20462, 4., 4.9), ("N", 9.80665, 17.5, 21.5)) if a <= v <= b), (None, 1))
+    if not name or w and w not in {"kg": ("kg", "ki"), "lb": ("lb", "po"), "N": ("n", "ne")}[name]: raise Stop(f"2 litres of water weigh 2.0 kg, but the scale showed \"{m[1].strip()}\". That fits neither kg (2.0) nor pounds (4.4) nor newtons (20). Ask before you use one number of this day: which letters stand beside the number, and was it at 0.0 before? Nothing was kept.")
+    if name != "kg" and "already" in m[1].lower(): return text.replace(m[0], f"# the scale showed {name} ({v:g} with 2 litres of water). The student had changed the numbers to kg before writing"), [f"The scale showed {name}, but the numbers on the page were in kg already. I changed nothing."]
+    if name == "kg": return text.replace(m[0], f"# scale checked with 2 litres of water: {v:g} kg"), []
+    L = text.replace(m[0], f"# the scale showed {name} ({v:g} with 2 litres of water). All numbers here are already changed to kg").split("\n"); h = next((i for i, l in enumerate(L) if l.lower().startswith("soil,round,piece")), len(L)); n = 0
+    for i in range(h + 1, len(L)):
+        c = next(csv.reader([L[i]])) if L[i].strip() and not L[i].startswith("#") else []
+        for j in (3, 4):
+            if len(c) > 5 and re.fullmatch(r"\d+(\.\d+)?", c[j].strip()) and float(c[j]): old = c[j].strip(); c[j] = f"{float(old) / k:.2f}"; n += 1; c[6:] = [", ".join([x for x in c[6:] if x] + [f"scale showed {old} {name}"])]
+        if len(c) > 5: b = io.StringIO(); csv.writer(b, lineterminator="").writerow(c); L[i] = b.getvalue()
+    return "\n".join(L), [f"The scale showed {name}, not kg: {v:g} with 2 litres of water. The student had changed them to kg already? Then write \"{v:g} {name}, already kg\" in that line. I divided all {n} numbers by {k:.4g}. What the scale showed stands in the note of each pull."]
 def kit_text(rows, day=""):
     d = dict(kit="grappstar_testkit", rows=rows); d["check"] = T.check_code(rows); return f"GrappStar garden tests {day}\n\n" + json.dumps(d, indent=0, ensure_ascii=False) + "\n"
 def parts(name, text):
@@ -110,7 +272,8 @@ def parts(name, text):
         if gone: said.append("I left out the boxes \"place\" and \"who\": this project is open for everybody.")
         return [("kit", kit_text(d["rows"]))], said
     if '"kit"' in text and "grappstar_testkit" in text: raise Stop(f"{name} is cut off: the end is missing. Send it from the phone once more.")
-    if M.kind(text): return [("paper:" + M.kind(text), text)], []
+    if own_kind(text): own_test(own_kind(text), text); return [("paper:" + own_kind(text), text)], []
+    if M.kind(text): possible(M.kind(text), text); return [("paper:" + M.kind(text), text)], []
     m = re.search(r"(?<![A-Za-z])([ST]\d)(?!\d)", name); first = next((l for l in text.splitlines() if l.strip() and not l.startswith("#")), "").lower()
     if m and "date" in first and "nr" in first:                                # a filled table of testkit/templates
         with tempfile.TemporaryDirectory() as t:
@@ -120,7 +283,9 @@ def parts(name, text):
         return [("kit", kit_text({m[1]: R}))], []
     P = re.split(r"^#?\s*(straight up:|sand test[^\n]*:)\s*$", text, flags=re.M | re.I); o, said = [], []
     for h, b in [("", P[0])] + list(zip(P[1::2], P[2::2])):
-        b, s = torn(b); said += s; rows = [l for l in b.splitlines() if l.strip() and not l.lstrip().startswith("#")]
+        b = re.sub(r"^([^\n,]*,\s*\d+\s*,\s*)(locked|free|turned|half speed)\s*,", r"\1cart \2,", b, flags=re.M | re.I); b = re.sub(r"^(?:loose |dry |beach )?sand(,\s*\d+\s*,\s*(?:cart |one scoop))", r"dry sand\1", b, flags=re.M | re.I); b, s = torn(b); said += s; b, s = again(b); said += s; b, s = unit(b); said += s
+        if re.search(r"^[^\n]*,\s*(cart (locked|free|turned|half speed)|one scoop)\s*,", b, re.M | re.I): b, s = sandy(b); said += s
+        rows = [l for l in b.splitlines() if l.strip() and not l.lstrip().startswith("#")]
         if not any("piece" in l.lower() for l in rows[:1]): continue
         if len(rows) < 2: continue
         sand = bool(re.search(r"^[^\n]*,\s*(cart (locked|free|turned|half speed)|one scoop)\s*,", b, re.M | re.I)) and not re.search(r"^[^\n]*,\s*(thick stick|long screw|middle stick)\s*,", b, re.M | re.I)
@@ -136,6 +301,11 @@ def invented(name, text):
 
 
 # ---------------------------------------------------------------- keeping
+def eyes(was, text, replace, what="push"):
+    """every start of the ruler writes its own small table: all of them together, each push once"""
+    a, b = paper_rows(was)[1], paper_rows(text)[1]; key = lambda r: (r["day"], r["clock"], r[what]); A = {key(r): r for _, r in a}; other = [r for _, r in b if key(r) in A and A[key(r)] != r]
+    if other and not replace: raise Stop(f"{what.capitalize()} {other[0][what]} of {other[0]['day']}, {other[0]['clock']}: I already have other numbers. Is the new one right? Then start me again with --replace. Nothing was changed.")
+    A.update({key(r): r for _, r in b}); h = list(dict.fromkeys(list(paper_rows(was)[0]) + list(paper_rows(text)[0]))); o = io.StringIO(); w = csv.writer(o, lineterminator="\n"); w.writerow(h); [w.writerow([A[k].get(c, "") for c in h]) for k in sorted(A)]; return o.getvalue()
 def keep(P, kind, text, replace):
     """puts one part into its place. True = something new"""
     def lines(t):
@@ -163,8 +333,16 @@ def keep(P, kind, text, replace):
     if not os.path.exists(f): put(f, text); return True
     was = open(f, encoding="utf-8").read()
     if was == text: return False
+    if kind in ("paper:eye", "paper:slip"):
+        what = SEES[kind[6:]][1]; t = eyes(was, text, replace, what)
+        if paper_rows(t)[1] == paper_rows(eyes(was, was, True, what))[1]: return False
+        put(f, t); return True
+    if kind == "paper:drill":                                                  # two visits, two photos: the part that is not in the new table stays
+        part = lambda t: {w: [l for l in t.splitlines() if l.startswith(w + ",") and re.search(r",(right|wrong)?,[^,]*,[^,]*,[^,]*\d", l)] for w in ("first", "repeat")}; a, b = part(was), part(text); gone = [w for w in a if a[w] and not b[w]]
+        if gone and b["first"] + b["repeat"]: head = [l for t in (was, text) for l in t.splitlines() if l.startswith("#")]; text = "\n".join(list(dict.fromkeys(head)) + ["part,ground,push_g,lean_deg,way,mm10,mm20,mm40,going,pull_kg,note"] + [l for w in ("first", "repeat") for l in (b[w] or a[w])]) + "\n"
+        if was == text: return False
     if ":" in kind:
-        if set(was.splitlines()) - set(text.splitlines()) and not replace and any(re.search(r"\d", l) for l in set(was.splitlines()) - set(text.splitlines())): raise Stop(f"I already have a table of this test, with other numbers ({os.path.relpath(f, P.root)}). Is the new one right? Then start me again with --replace. Nothing was changed.")
+        if set(was.splitlines()) - set(text.splitlines()) and not replace and any(re.search(r"\d", l) for l in set(was.splitlines()) - set(text.splitlines()) - {l for t in EMPTY.values() for l in t.splitlines()}): raise Stop(f"I already have a table of this test, with other numbers ({os.path.relpath(f, P.root)}). Is the new one right? Then start me again with --replace. Nothing was changed.")
         put(f, text); return True
     a, b = lines(was), lines(text); other = [k for k in a if k in b and a[k] != b[k]]
     if other and not replace: k = other[0]; raise Stop(f"Round {k[0]}, {k[1]}: I already have {a[k][0]} kg, the new file says {b[k][0]} kg" + (f" ({len(other)} such lines)" if len(other) > 1 else "") + ". Is the new one right? Then start me again with --replace. Nothing was changed.")
@@ -176,21 +354,26 @@ def keep(P, kind, text, replace):
 
 # ---------------------------------------------------------------- five sentences for each test
 k1 = lambda v: ", ".join(f"{x:.1f}" for x in v)
-def _nr(x): return "-" if x is None else f"{x:.0f}" if abs(x) >= 20 else f"{x:.1f}".rstrip("0").rstrip(".")
+def _nr(x): return "-" if x is None else f"{x:.0f}" if abs(x) >= 20 else (r1(x) if x >= 0 else f"{x:.1f}").rstrip("0").rstrip(".")
+def r1(x):
+    """one digit behind the point, rounded as at school: 5.25 is 5.3"""
+    return f"{int(x * 10 + .5 + 1e-9) / 10:.1f}"
+def upto(x): return r1(x) if x < 9.95 else f"{x:.0f}"
 def guess(P, want):
     """one sentence: what we said before, what was measured"""
     old = sys.modules.get("analyse"); sys.modules["analyse"] = T
     try: D = N.Data(P.kit, P.guess); L = {q["id"]: q for q in N.score(D)}
-    finally: sys.modules["analyse"] = old
+    finally: sys.modules.update(analyse=old) if old else sys.modules.pop("analyse", None)
     o = []
     for i, w in want:
         q = L.get(i)
         if not q or q["value"] is None: continue
-        lo, hi = float(q["low"]), float(q["high"]); t = q["unit"] == "times"; u = " times as much" if t else " " + q["unit"]; nr = lambda x: (f"{x:.2f}" if t else _nr(x)); best = f"{nr(float(q['best']))} ({nr(lo)} to {nr(hi)})" if lo != hi else nr(lo); o.append(f"{w}: we said {best}{u}, you measured {nr(q['value'])}" + (" in the middle round" if t else "") + ". " + {"inside": "That fits.", "too few tries": "Too few tries to judge us.", "stopped too early to say": "You stopped at the limit, so nobody can say."}.get(q["word"], "Our guess was wrong."))
+        lo, hi = float(q["low"]), float(q["high"]); t = q["unit"] == "times"; u = " times as much" if t else " " + q["unit"]; nr = lambda x: (f"{x:.2f}" if t else _nr(x)); best = f"{nr(float(q['best']))} ({nr(lo)} to {nr(hi)})" if lo != hi else nr(lo); o.append(f"{w}: we said {best}{u}, you measured {nr(q['value'])}" + (" in the middle round" if t else "") + ". " + {"inside": "That fits." if lo <= q["value"] <= hi or q["unit"] == "times" else "That fits, within what a ruler or a scale can read.", "too few tries": "Too few tries to judge us.", "stopped too early to say": "You stopped at the limit, so nobody can say."}.get(q["word"], "Our guess was wrong."))
     return " ".join(o) or "We had written down no guess for this."
-def auto_guesses(P, S5):
+GUESSED = {"Ribs on the wheels": (("RIBS-smooth", "Smooth wheels"), ("RIBS-ring", "With ribs"), ("RIBS-pairs", "Pairs won by the ribs")), "Does the small scoop bite": (("DIGIN-SCOOP-30cm-2", "Dropped from 30 cm"), ("DIGIN-SCOOP-1m-2", "Dropped from 1 m"))}
+def auto_guesses(P, S5, more=()):
     """the first hour typed on the phone or on paper: its values for the list of guesses, which cannot read them itself"""
-    g = lambda p, h: [r for r in S5 if r["press_g"] == p and r["hole"] == h][:3]; o = {}
+    g = lambda p, h: [r for r in S5 if r["press_g"] == p and r["hole"] == h][:3]; o = dict(more)
     for i, (p, h) in dict(zip(("600", "900", "1500", "hole"), ((600, False), (900, False), (1500, False), (900, True)))).items():
         v = g(p, h)
         if v and all(r["depth_cm"] is not None for r in v): o[f"FIRSTHOUR-{i}-depth"] = (st.median(r["depth_cm"] for r in v), len(v))
@@ -200,22 +383,84 @@ def auto_guesses(P, S5):
     was = [l for l in open(P.hand, encoding="utf-8").read().splitlines() if l.strip() and "by after_a_test" not in l] if os.path.exists(P.hand) else ["id,value,tries,note"]; have = {l.split(",")[0] for l in was}; new = [f"{k},{round(v, 2):g},{n},by after_a_test" for k, (v, n) in o.items() if k not in have]
     if new or len(was) > 1: open(P.hand, "w", encoding="utf-8").write("\n".join(was + new) + "\n")
     elif os.path.exists(P.hand): os.remove(P.hand)
+def drill_guesses(P, rows):
+    """page 4 typed by hand: its values for the list of guesses, by the same filter that the list has for the test kit"""
+    o = {}
+    for q in csv.DictReader(open(os.path.join(CODE, "docs/report/predictions/predictions.csv"), encoding="utf-8")) if rows else ():
+        if not (q.get("read") or "").startswith("S2|"): continue
+        _, what, only = q["read"].split("|"); w = dict(x.split("=") for x in only.split(";")); v = [r["mm40"] for r in rows if r.get("mm40") is not None and all((r.get("way") or "right") == x if k == "turned" else r.get(k) == x or str(r.get(k) or "").removesuffix(".0") == x for k, x in w.items())]
+        if len(v) >= int(q["tries"]): v = v[:int(q["tries"])]; o[q["id"]] = (sum(x > 20 for x in v) if what.startswith("count") else st.median(v), len(v))
+    return o
+def own_guess(f, v):
+    """the student's own guess on page 4, one sentence, if it was typed in"""
+    n = head_(open(f, encoding="utf-8").read(), "own guess, how many of 3 go in") if os.path.exists(f) else None
+    return f"Your own guess on the page: {n:g} of 3 go in at 150 g. Past 2 cm it was {sum(x > 20 for x in v)} of {len(v)}. " if n is not None and v else ""
+TONIGHT = dict(drill=('page "Test 1, drill by hand: after the test"', "Say the sentence of page 5, \"Tell an adult\", to an adult."), drops=('a page "A day in the workshop"', "Tell an adult: is the big scoop printed or not, and how many of 10 said so?"))
+def tonight(q):
+    """what is left to do in the evening, for the small tests that have no evening page of their own"""
+    k = q.get("job", q["key"])
+    if k not in TONIGHT: return []
+    page, say = TONIGHT[k]; done = not q["open"]
+    return ["", "TONIGHT, ABOUT 10 MINUTES, A GUESS (pass it on too)", "- Copy all films of today to the computer, into a folder with the date. Do not delete them on the phone.", f"- Logbook, {page}, by hand, your own words: the date, your guess, the number, what surprised you."] + [f"- {say} That is enough for today." if done else "- No answer yet, some boxes are open. That is fine, go on another day."]
 def nice(d):
     try: return datetime.date.fromisoformat(d).strftime("%-d %B %Y")
     except ValueError: return d
 def days_of(rows): v = sorted({r["date"] for r in rows if r.get("date")}); return " and ".join(nice(d) for d in ([v[0], v[-1]] if len(v) > 1 else v))
+def span(P, pulls):
+    """from the lowest to the highest that we had guessed for these pieces in this soil"""
+    f = os.path.join(P.guess, "predictions.csv"); f = f if os.path.exists(f) else os.path.join(CODE, "docs/report/predictions/predictions.csv"); R = {q["id"]: q for q in csv.DictReader(open(f, encoding="utf-8"))}; q = [R[k] for k in {f"GARDEN-{p['piece'].replace(' ', '_')}-{p['soil'].replace(' ', '_')}" for p in pulls} if k in R]
+    return (min(float(x["low"]) for x in q), max(float(x["high"]) for x in q)) if q else (0, 0)
+CAME_FREE = re.compile(r"(wheels?|pins?|cord|knot|tape)\b[^,;]*\b(free|loose|open|out|off|turned|slipped|by themselves)|(came|got|went) (free|loose)", re.I)
+def strange(W, text, one, kinds, kg_):
+    """what a careful scientist would look at twice in a sand morning: one pull far from the others, a note that says something went wrong, a pull that was left out. Nothing is thrown away here; each time it says if the answer hangs on that round"""
+    said, look_, R = [], {}, [c for l in text.splitlines() if l.strip() and not l.startswith("#") for c in [[x.strip() for x in next(csv.reader([l]))]] if len(c) > 5 and c[2].lower() in kinds]
+    for c in R:
+        note = ", ".join(x for x in re.split("[,;]", ",".join(c[6:])) if re.search("[A-Za-z]{2}", x) and not re.match(r"\s*(scale showed \d|asked|sure\b|slow\b|film|again)", x)).strip(); k, x = c[2].lower(), c[3]
+        if c[5].lower() in ("broke", "stone", "slipped"): said.append(f"Round {c[1]}, {k[5:]}: left out, because the page says the whole round again after \"{c[5].lower()}\"" + (f". The scale had shown {x} kg" if x else "") + (f". Note: {note}" if note else "") + ". It stays written down here and in the table."); continue
+        if note: look_.setdefault(c[1], []).append(f"round {c[1]}, {k[5:]}, {x} kg: the note says \"{note}\"" + (". Did locked wheels turn? Then this was not a locked pull: ask. Yes: write \"broke\" as its end, and the whole round again" if k == "cart locked" and CAME_FREE.search(note) else ". Ask what they saw, and what the scale showed before and after"))
+    for k in kinds:
+        v = [(p["round"], p["kg"]) for p in one if p["piece"] == k]
+        for rnd, x in v if len(v) >= 4 else ():
+            m = st.median(y for q, y in v if q != rnd)
+            if x > 2.5 * m or x < m / 2.5: look_.setdefault(rnd, []).append(f"round {rnd}, {k[5:]}: {r1(x)} kg{' with the push' if k == 'cart turned' else ''}, but the middle one of the others is {r1(m)} kg, " + (f"{x / m:.1f} times as much" if x > m else f"only {x / m:.1f} times as much" if x else "this one is 0") + ". Look at the film: 0.0 before the pull? A stone, a hole that was not refilled, the cord caught on something")
+    def answer(rows):
+        o = []
+        for a, b in (("cart locked", "cart free"), ("cart free", "cart turned")):
+            if b in kinds and a in kinds: v = W.ratio(rows, a, b)[0]; w = sum(x > 1 for x in v); o.append("too few" if len(v) < 4 else "yes" if w >= W.enough(max(len(v), 5)) - (len(v) < 5) and st.median(v) >= 1.5 else "no" if w <= 2 else "in between")
+        t = [p["kg"] for p in rows if p["piece"] == "cart turned"]
+        if t: q = st.median(t) / kg_; o.append("too close to call" if close_call(st.median(t), kg_) else "half or more" if q > .5 else "under half")
+        return o
+    names_ = [n for n, k in (("do free wheels help", "cart free"), ("are turned wheels easier than free ones", "cart turned"), ("how much do turned wheels need", "cart turned")) if k in kinds]; full = answer(one)
+    for rnd, L in sorted(look_.items()):
+        less = answer([p for p in one if p["round"] != rnd]); diff = [f"{n}: \"{b}\" instead of \"{a}\"" for n, a, b in zip(names_, full, less) if a != b]
+        said += [f"{L[0][0].upper()}{L[0][1:]}." + "".join(f" And {x}." for x in L[1:]) + " It stays in. " + ("Without this round the answer would be another one, " + "; ".join(diff) + ". So the result hangs on one round: say both." if diff else "Without this round the answers stay the same.")]
+    return said
+def held(f):
+    """the kilos of the paper page: how much a drill held when it was pulled at 5 cm. A fact only, the page has no yes or no for it before 5 cm"""
+    if not os.path.exists(f): return ""
+    v = {p: [x for x in (number(i, r, "pull_kg", 0, 3.5, "kg") for i, r in paper_rows(open(f, encoding="utf-8").read())[1] if (r.get("ground"), r.get("push_g"), r.get("lean_deg"), r.get("way") or "right") == ("ordinary", p, "45", "right")) if x is not None] for p in ("150", "1000")}
+    return "".join(f" Pulled there, it held {', '.join(f'{x:g}' for x in w)} kg ({n})." for w, n in ((v["150"], "150 g"), (v["1000"], "1 kg")) if w)
 def out_of(n, k): return f" {k} more {'was' if k == 1 else 'were'} left out, with the reason in the file." if k else ""
 def facts(P, day):
     """[one dictionary for each test that has numbers]"""
-    o, tmp = [], tempfile.mkdtemp(); known = json.load(open(P.days)) if os.path.exists(P.days) else {}; when = lambda k: nice(known.get(k, day)); paper = {n: os.path.join(P.raw, n + ".csv") for n in M.HEADS}; got = {n: M.table(open(f, encoding="utf-8").read()) for n, f in paper.items() if os.path.exists(f)}
+    o, tmp = [], tempfile.mkdtemp(); known = json.load(open(P.days)) if os.path.exists(P.days) else {}; when = lambda k: " and ".join(nice(x) for x in known.get(k, day).split(" and ")); paper = {n: os.path.join(P.raw, n + ".csv") for n in M.HEADS}; got = {n: M.table(open(f, encoding="utf-8").read()) for n, f in paper.items() if os.path.exists(f)}
     R, rows, notes, _ = T.analyse(P.kit) if os.path.isdir(P.kit) else ({}, {}, [], 0); use = lambda k: [r for r in rows.get(k, []) if r.get("left_out") != "yes"]; lost = lambda k: len(rows.get(k, [])) - len(use(k)); bad = lambda k: [re.sub(r"^\w\d \([^)]*, line (\d+)\)", r"Try \1", n) for n in notes if n.startswith(k + " ") and "NOT USED" in n]
-    S5 = [dict(press_g=round(r["press_kg"] * 1000), hole=r["hole"] == "yes", depth_cm=r["depth_cm"], turning_g=r.get("turning_g"), line=r["line"], key=r["key"], peak_kg=T.right_kg(R["T0"], r["peak_kg"])) for r in sorted(use("S5"), key=lambda r: (r["soil_no"], r.get("nr", 0)))]; hour_paper = got.get("first_hour", (0, [], []))[1]; auto_guesses(P, S5 or hour_paper)
-    drill = got.get("drill", (0, [], []))[1]
+    S5 = [dict(press_g=round(r["press_kg"] * 1000), hole=r["hole"] == "yes", depth_cm=r["depth_cm"], turning_g=r.get("turning_g"), line=r["line"], key=r["key"], peak_kg=T.right_kg(R["T0"], r["peak_kg"])) for r in sorted(use("S5"), key=lambda r: (r["soil_no"], r.get("nr", 0)))]; hour_paper = got.get("first_hour", (0, [], []))[1]; web = {}; [web.setdefault(k, v) for n in SEES for f in [os.path.join(P.raw, n + ".csv")] if os.path.exists(f) for E, D in [seen(n, open(f, encoding="utf-8").read())] for _, d in D for k, v in E.guesses(d).items()]; drill = got.get("drill", (0, [], []))[1]; auto_guesses(P, S5 or hour_paper, dict(M.kit_guesses(R), **web, **({} if use("S2") else drill_guesses(P, drill))))
     if use("S2") or drill or bad("S2"):
-        A = [dict(r, way=r.get("turned", "right")) for r in use("S2")] + drill; Q = M.bite(A, T); s = Q["sentence"]; plan = next((p for p in ("YES", "HALF", "NO") if f"Plan {p}" in s), None)
+        A = [dict(r, way=r.get("turned", "right")) for r in use("S2")] + drill; Q = M.bite(A, T); s = Q["sentence"]; plan = next((p for p in ("YES", "HALF", "NO") if f"Plan {p}" in s), None); head = open(paper["drill"], encoding="utf-8").read() if os.path.exists(paper["drill"]) else ""; looked = re.search(r"^# dents, way of turning and point looked at[^:\n]*:[ \t]*\S", head, re.M)
+        short = [f"{n} ({3 - k} {'try' if k == 2 else 'tries'})" for n, p, l, w in (("150 g leaning", 150, 45, "right"), ("150 g the WRONG way round", 150, 45, "wrong"), ("1 kg leaning", 1000, 45, "right"), ("150 g flat", 150, 20, "right")) for k in [sum((r["ground"], r["push_g"], r["lean_deg"], r["way"] or "right", r.get("part") or "first") == ("ordinary", p, l, w, "first") for r in A)] if k < 3]
+        if plan == "HALF" and short and drill: plan = None; s = f"No door yet. Still missing in ordinary ground: {', '.join(short)}. Page 5 says: do that first."          # YES and NO come before this rule, HALF after it
+        if plan == "NO" and any(r.get("part") == "repeat" and (r.get("mm40") or 0) >= 10 for r in A): plan = "HALF"; s = "In the second visit one try got to 1 cm or more: Plan HALF."
+        if plan == "NO" and looked: s = re.sub(r"Plan NO\. First check .*", "Plan NO. Now the other drill, in a second place.", s)
         def line(g, p, l, way="right"): v = [max(r.get(m) or 0 for m in ("mm10", "mm20", "mm40")) for r in A if (r["ground"], r["push_g"], r["lean_deg"], r["way"] or "right", r.get("part", "first")) == (g, p, l, way, "first")]; return f"{sum(x > 20 for x in v)} of {len(v)} (middle {st.median(v):.0f} mm)" if v else "not tried"
-        nxt = dict(YES="Ten more tries leaning 45 degrees and ten flat, 150 g. Under 5 of 10 on one line means Plan HALF. Everything else stands in PLAN_YES.pdf.", HALF="Print the four drill ends (1.9 hours). Do the garden mornings as planned. Everything else stands in PLAN_HALF.pdf.", NO="First check: two dents turn right, one dent turns left. Is the point whole? Then try the other drill in a second place. If it stays a no, PLAN_NO.pdf says what comes.").get(plan, "Finish the lines that are missing, then give me the new file. Until then there is no plan.")
-        o.append(dict(key="drill", title="The drill by hand", day=days_of(use("S2")) or when("drill"), n=f"{len(A)} tries", lost=lost("S2"), bad=bad("S2"), out=f"Past 2 cm in ordinary ground: with 150 g in {line('ordinary', 150, 45)}, flat in {line('ordinary', 150, 20)}, with 1 kg in {line('ordinary', 1000, 45)}. Turned the wrong way: {line('ordinary', 150, 45, 'wrong')}.", means=s, guess=(("EXPECT-ordinary-150-A", "Depth at 150 g, first sum"), ("EXPECT-ordinary-150-B", "The second sum")), next=nxt, plan=plan, rules=Q["rules"], open=plan is None))
+        nxt = dict(YES=f"Ten more tries leaning 45 degrees with 150 g, and ten flat with only {flat_push()} g. Under 5 of 10 on one line means Plan HALF. Everything else stands in PLAN_YES.pdf.", HALF=("The drill again: 150 g, 5 times the right way and 5 times the WRONG way." if "Your hand" in s else "The drill again: 10 tries with the lowest push that said yes, in the ground where it said yes. No yes at all? Then 1 kg in the bed." if not any(r.get("part") == "repeat" for r in A) else "Print the four drill ends (1.9 hours).") + " The garden mornings stay as planned. Everything else stands in PLAN_HALF.pdf.", NO="Print the four drill ends (1.9 hours). The garden mornings stay as planned. Everything else stands in PLAN_NO.pdf." if any(r.get("part") == "repeat" for r in A) else ("" if looked else "First check: two dents turn right, one dent turns left. Is the point whole? Then try ") + ("The" if looked else "the") + " other drill in a second place, 1 kg: 5 tries in ordinary ground, 5 in the bed or bucket. If it stays a no, PLAN_NO.pdf says what comes.").get(plan, (f"On another day: {', '.join(short)}. Then a photo of the same page again. " if short else "") + "Finish the lines that are missing, then give me the new file. Until then there is no plan.")
+        again = {}; [again.setdefault((r["ground"], r["push_g"], r["lean_deg"], r["way"] or "right"), []).append(r) for r in A if r.get("part") == "repeat"]; twice = [f"{'in the dug bed' if g == 'bed' else 'in ordinary ground'} with {p:g} g{', flat' if l < 30 else ''}{', turned the wrong way' if w == 'wrong' else ''}: past 2 cm and still going in {sum(max(r.get(m) or 0 for m in ('mm10', 'mm20', 'mm40')) > 20 and r.get('going') == 'yes' for r in v)} of {len(v)}" for (g, p, l, w), v in again.items()]
+        if twice and plan == "YES" and "held" in s: nxt = "The garden mornings, as planned. Everything else stands in PLAN_YES.pdf."
+        def told(g, p, l, way, text):
+            v = [max(q.get(m) or 0 for m in ("mm10", "mm20", "mm40")) for q in A if (q["ground"], q["push_g"], q["lean_deg"], q["way"] or "right", q.get("part", "first")) == (g, p, l, way, "first")]
+            return [f"{text}: deeper than 2 cm in {sum(x > 20 for x in v)} of {len(v)} tries, middle one {st.median(v):.0f} mm."] if v else []
+        may = ["We pressed one printed drill of the plastic dart against the ground by hand, leaning, and turned it 40 times by hand."] + told("ordinary", 150, 45, "right", "In ordinary garden ground, pressed with 150 g (we calculated that the dart could push about that much, nobody measured it)") + told("ordinary", 1000, 45, "right", "The same with 1 kg") + told("ordinary", 150, 20, "right", "Lying flatter, 150 g") + told("ordinary", 150, 45, "wrong", "Turned the wrong way round, as a check") + [" ".join(b_) for b_ in [told("bed", 150, 45, "right", "In a freshly dug bed, 150 g") + told("bed", 1000, 45, "right", "There with 1 kg") + told("bed", 150, 20, "right", "There, flatter, 150 g")] if b_] + [x.strip() + " The drill sat only a few centimetres deep, the pieces of the garden pulls sit 8 cm deep." for x in [held(paper["drill"])] if x] + (["Second visit, " + "; ".join(twice) + "."] if twice else [])
+        o.append(dict(may=may, maynot="" if plan else "yes or no for the drill: lines are still missing", key="drill", title="The drill by hand", day=days_of(use("S2")) or when("drill"), n=f"{len(A)} tries", lost=lost("S2"), bad=bad("S2"), out=f"Past 2 cm in ordinary ground: with 150 g in {line('ordinary', 150, 45)}, flat in {line('ordinary', 150, 20)}, with 1 kg in {line('ordinary', 1000, 45)}. Turned the wrong way: {line('ordinary', 150, 45, 'wrong')}." + (f" In the dug bed or bucket: with 150 g in {line('bed', 150, 45)}, flat in {line('bed', 150, 20)}, with 1 kg in {line('bed', 1000, 45)}." if any(r["ground"] == "bed" and (r.get("part") or "first") == "first" for r in A) else "") + (" Second visit, " + "; ".join(twice) + "." if twice else "") + held(paper["drill"]), means=s, tries=A, own=own_guess(paper["drill"], [max(r.get(m) or 0 for m in ("mm10", "mm20", "mm40")) for r in A if (r["ground"], r["push_g"], r["lean_deg"], r["way"] or "right", r.get("part", "first")) == ("ordinary", 150, 45, "right", "first")]), guess=(("EXPECT-ordinary-150-A", "Two sums disagreed about the depth at 150 g. The first"), ("EXPECT-ordinary-150-B", "The second")), next=nxt, plan=plan, rules=Q["rules"], open=plan is None))
     if S5 or hour_paper or bad("S5"):
         A = S5 or hour_paper; Q = M.first_hour(A); s = Q["sentence"]; g = lambda p, h: k1([r["peak_kg"] for r in A if (r["press_g"], r["hole"]) == (p, h)]) or "nothing yet"
         nxt = "Finish the twelve sticks in their row." if "Not all 12" in s else "Ten more sticks with exactly that push. 8 of the 10 must hold." if "more" in s and ("set ten" in s or "do ten" in s or "go on," in s and "more tries" in s) else "Do sand morning 1. If the turned wheels need 0.3 of the weight or less, 1.5 kg is enough." if "wheel test first" in s else "Put the small screw away. That is a result: write it down. The sand mornings decide about the next machine." if "drop" in s or "cannot" in s or "not worth" in s else "Tell the chat: the machine that sets the screw may be drawn now."
@@ -224,36 +469,136 @@ def facts(P, day):
         with contextlib.redirect_stdout(io.StringIO()): G = F.run(P.garden, P.up if os.path.exists(P.up) else None, os.path.join(tmp, "garden"))
         text = open(P.garden, encoding="utf-8").read(); q, m = G["Q"]; w = lambda c: f"{c['ratio']:.2f} times (range {c['low']:.2f} to {c['high']:.2f})" if "ratio" in c else "no number yet"; early = next((x for x in G["said"] if x.startswith("There are only")), None); kind = G["kind"]; D = re.findall(r"\d{4}-\d\d-\d\d", (re.search(r"^#\s*typed on (.*)$", text, re.M) or [0, ""])[1])
         head = "No answer yet: the plan says 12 rounds, and only then we look." if early else dict(yes="The screw held clearly more than a stick as thick as its core.", no="The screw held clearly less than a stick of its full width.", between="The screw held more than its core alone, but less than a stick of its full width.", stop="No clear difference in this ground. That does not mean that they are equal.", muddle="Not decided. That does not mean that they are equal.")[kind]
-        nxt = early or ("Eight more rounds on another day, numbers 41 to 48. Then once more, and that is the last answer." if kind == "muddle" and G["step"] == 1 else "The pulling is finished. Nobody pulls another round of these three, however nearly good it looks. Look at every line that was left out, then fill in the garden plan.")
-        soil = next((p.split(",")[0] for p in text.splitlines() if re.match(r"[a-z ]+,\d+,", p)), "settled soil").replace(" ", "_"); ld = [x for x in G["said"] if "left out" in x.lower()]
-        o.append(dict(key="garden", title="The garden pulls", day=" and ".join(nice(d) for d in sorted(set(D))[:3]) or when("garden"), n=re.search(r"(\d+) usable pulls", G["may"][0])[0], lost=0, bad=ld, out=f"The long screw against a stick as wide as itself: {w(q)}. Against a stick as thick as its core: {w(m)}.", means=head, guess=((f"GARDEN-long_screw_by_thick_stick-{soil}", "Screw against the wide stick"), (f"GARDEN-long_screw_by_middle_stick-{soil}", "Against the narrow one")), next=nxt, rules=["GARDEN_PULL_TEST.md: 97 % range after 12 rounds, from half way on once more after 8 more"], open=bool(early) or kind == "muddle" and G["step"] == 1, page=glob.glob(os.path.join(G["out"], "*RESULT.html"))[0], report=G))
+        nxt = early or ("Eight more rounds on another day, numbers 41 to 48. Then once more, and that is the last answer." if kind == "muddle" and G["step"] == 1 else "The pulling is finished. Nobody pulls another round of these three, however nearly good it looks. Next in the calendar: the first sand morning.")
+        grounds = {p["soil"] for p in F.clean(text)[0]}; lines = [p.split(",") for p in text.splitlines() if re.match(r"[a-z ]+,\d+,", p)]; lines = [p for p in lines if p[0] in grounds] or lines      # with two grounds only the one that this answer is about
+        soil = next((p[0] for p in lines), "settled soil").replace(" ", "_"); ld = [x for x in G["said"] if "left out" in x.lower()]
+        rounds = len({p[1] for p in lines})
+        usable = [p for p in F.clean(text)[0] if p["piece"] in F.THREE]; ours = sorted(p["kg"] for p in usable); lo, hi = span(P, usable); mid_ = st.median(ours); fit = f"Your pulls lie between {r1(ours[0])} and {r1(ours[-1])} kg. We guessed {r1(lo)} to {upto(hi)} kg" + (". That is normal." if lo <= mid_ <= hi else f". That is {'higher' if mid_ > hi else 'lower'} than we thought. Look before the next round: " + ("does the scale show lb? 2 litres of water must show 2.0" if mid_ > hi else "did the cord run level, was each piece in down to its ring") + ".") if hi else f"Your pulls lie between {r1(ours[0])} and {r1(ours[-1])} kg."
+        fit = " ".join([x for x in G["said"] if x.startswith("Two grounds")] + [fit])
+        noted = [f"round {q['round']}, {q['piece']}: {w}" for q in F.clean(text)[0] for w in [", ".join(x.strip() for x in re.split("[,;]", re.sub(r"\b(slip|no\.?)\s*\d+\b|[\w-]+\.(mp4|mov)\b|\b(films?|asked)\b:?", "", q["note"], flags=re.I)) if re.search("[A-Za-z]{2}", x) and not re.match(r"\s*(scale showed|again\s*$)", x, re.I))] if w]
+        o.append(dict(key="garden", noted=noted, early=bool(early), rounds=rounds, fit=fit, ours=ours, span=(lo, hi), may=[f"We pulled three printed pieces level out of our garden by hand, with a luggage scale: {len(ours)} pulls that count, {rounds} rounds. In every round each piece once: a long screw, a stick as wide as the screw, and a thinner stick as wide as the screw's core.", f"The highest number on the scale in each pull lay between {r1(ours[0])} and {r1(ours[-1])} kg." + (f" That is inside what was calculated before, {r1(lo)} to {upto(hi)} kg, but do not call that a good guess: the range was too wide to test anything." if hi and lo <= mid_ <= hi else f" Calculated before: {r1(lo)} to {upto(hi)} kg." if hi else "")] + ([] if early else [f"The screw held {c['ratio']:.2f} times as much as {w_}: {F.SAYS[c['says']]}. The true value lies most likely between {c['low']:.2f} and {c['high']:.2f}." if "ratio" in c else f"Against {w_}: too few rounds for an answer." for c, w_ in ((q, "the stick of its own width"), (m, "the thinner stick"))] + ["The middle one of all pulls, printed pieces 8 cm deep, pulled by hand: " + ", ".join(f"{n_} {r1(st.median(v_))} kg" for n_, k_ in (("screw", "long screw"), ("wide stick", "thick stick"), ("thin stick", "middle stick")) for v_ in [[p["kg"] for p in usable if p["piece"] == k_]] if v_) + "."]), maynot="which piece holds more, \"times as much\", or \"a clear difference\": that comes after round 12" if early else "", later=early and "We compare after round 12, not earlier.", title="The garden pulls", day=" and ".join(nice(d) for d in sorted(set(D))[:3]) or when("garden"), n=re.search(r"(\d+) usable pulls", G["may"][0])[0], lost=0, bad=ld, out=f"{rounds} of 12 rounds are in the table. Whoever looks early is fooled by luck, so I do not show the comparison yet. {fit}" if early else f"The long screw against a stick as wide as itself: {w(q)}. Against a stick as thick as its core: {w(m)}.", means=head, guess=((f"GARDEN-long_screw_by_thick_stick-{soil}", "Screw against the wide stick"), (f"GARDEN-long_screw_by_middle_stick-{soil}", "Against the narrow one")), next=nxt, rules=["GARDEN_PULL_TEST.md: 97 % range after 12 rounds, from half way on once more after 8 more"], open=bool(early) or kind == "muddle" and G["step"] == 1, page=glob.glob(os.path.join(G["out"], "*RESULT.html"))[0], report=G))
     if os.path.exists(P.sand):
-        A = {q["test"]: q for q in M.sand(P.sand)}; import sand_short as W; Z = W.read(P.sand); v = lambda n: [p["kg"] for p in Z if p["piece"] == n]; mid = lambda n: f"{st.median(v(n)):.1f} kg" if v(n) else "not pulled"; first = {p["round"] for p in Z if p["piece"] in ("cart free", "cart turned")}; two = {p["round"] for p in Z if p["piece"] == "one scoop"}; s = lambda k: A[k]["sentence"] if k in A else ""; rules = lambda *k: [r for x in k if x in A for r in A[x]["rules"]]
+        A = {q["test"]: q for q in M.sand(P.sand)}; import sand_short as W; Z = W.read(P.sand); v = lambda n: [p["kg"] for p in Z if p["piece"] == n]; mid = lambda n: f"{st.median(v(n)):.1f} kg" if v(n) else "not pulled"; two = {p["round"] for p in Z if p["piece"] == "one scoop"}; first = {p["round"] for p in Z if p["piece"] in ("cart locked", "cart free", "cart turned")} - two; s = lambda k: A[k]["sentence"] if k in A else ""; rules = lambda *k: [r for x in k if x in A for r in A[x]["rules"]]
         if first:
-            a, b, c = "Sand day: free wheels", "Sand day: turned against free wheels", "Sand day: wheels turned by a helper"; few = "no answer yet" in s(a) or "no answer yet" in s(c) or not s(a); shut = "closed" in s(c); near = "too close" in s(c)
-            o.append(dict(key="sand1", title="Sand morning 1, the cart", day=when("sand1"), n=f"{sum(p['round'] in first for p in Z)} pulls in {len(first)} rounds", lost=0, bad=[], out=f"Middle of the highest pulls: wheels locked {st.median([p['kg'] for p in Z if p['piece'] == 'cart locked' and p['round'] in first] or [0]):.1f} kg, free {mid('cart free')}, turned by a helper {mid('cart turned')} (the helper's push of {W.push(P.sand) if W.push(P.sand) is not None else W.PUSH} kg is in it).", means=" ".join(x for x in (s(a), s(b), s(c)) if x), guess=(("SAND-locked_by_free", "Locked against free"), ("SAND-turned", "Turned wheels")), next="Finish the six rounds, on another day if you must. Fewer than 5 whole rounds give no answer." if few else ("The wheels need too much for a machine of ours on a 3 kg rover. Sand morning 2 is no longer needed for that. The number itself is worth a lot: write it up." if shut else "Too close to call: do not add rounds. Say so in the text." if near else "Sand morning 2, the scoop beside the locked cart.") + " Weigh a litre of the sand and note how dry it was, today.", rules=rules(a, b, c), open=few))
+            text = open(P.sand, encoding="utf-8").read(); a, b, c = "Sand day: free wheels", "Sand day: turned against free wheels", "Sand day: wheels turned by a helper"; one = [p for p in Z if p["round"] in first]; kinds = [k for k in ("cart locked", "cart free", "cart turned") if any(p["piece"] == k for p in one)]; there = {k: {p["round"] for p in one if p["piece"] == k} for k in kinds}
+            whole = set.intersection(*there.values()) if len(kinds) > 1 else set(); n = len(whole); ended = "no more rounds" in text.lower(); early = n < 6 and not ended; few = n < 5; missing = [f"round {x}, {k[5:]}" for x in map(str, range(1, 7)) for k in kinds if x not in there[k]]
+            push, kg_, dry = W.push(P.sand), head_(text, "cart and load kg") or 5, head_(text, "dry and loose down to cm"); damp = dry is not None and dry < 18; m = {k: st.median([p["kg"] for p in one if p["piece"] == k]) for k in kinds}; G5 = json.load(open(W.F)); wide = re.search(r"wheels cm high and wide:\s*[\d.,]+\D+([\d.,]+)", text); G5 = {"cart locked": G5["cart locked 10 cm" if wide and float(wide[1].strip(".,").replace(",", ".")) > 2.2 else "cart locked printed"][0], "cart free": G5["cart free"][0], "cart turned": G5["cart turned"][0]}
+            word = {"cart locked": "Locked wheels", "cart free": "Wheels that roll freely", "cart turned": "Wheels turned by a helper with sticks, only the first 4 cm"}; lim = {k: sum(p["end"] == "limit" for p in one if p["piece"] == k) for k in kinds}
+            weighed = head_(text, "cart and load kg") is not None; all_ = ([] if re.search(r"^# (scale checked with 2 litres|the scale showed \w+ \()", text, re.M) else ["nobody wrote what the scale showed with 2 litres of water, so nobody knows if it was kg"]) + ([] if dry is not None else ["nobody wrote how deep the sand was dry"])
+            def not_yet(k):
+                """why the number of this kind may not go into the letter"""
+                o = all_ + ([] if weighed else ["the cart was not weighed"]) + (["half or more of these pulls stopped at the limit, so it is only \"at least\""] if 2 * lim[k] >= len(there[k]) else [])
+                return o + (["the helper's push is only guessed (%s kg)" % W.PUSH if push is None else "the helper pushed the cart, practise the dry run and measure again"] if k == "cart turned" and (push is None or push > 1 + 1e-9) else [])
+            letter = [(f"NOT READY: {'; '.join(not_yet(k))}. " if not_yet(k) else "") + f"{word[k]}: {r1(m[k])} kg" + (f", {float(r1(m[k])) / kg_:.2f} times its weight" if weighed else "") + f". Measured, {len(there[k])} pulls" + (f", with the helper's own push of {push:g} kg added, which the scale does not see" if k == "cart turned" and push is not None else "") + (f", {lim[k]} of them stopped at the limit" if lim[k] else "") + f". Guessed before: {r1(G5[k])} kg, {G5[k] / 5:.2f} times." for k in kinds]
+            cart_ = f"Cart with its load: {kg_:g} kg." if weighed else "NOT READY: the cart was not weighed. Weigh it with the same load."
+            t = m.get("cart turned"); half = t is not None and t >= kg_ / 2; near = t is not None and close_call(t, kg_); shut = half and not near
+            base = dict(key="sand1", title="Sand morning 1, the cart", day=when("sand1"), n=f"{len(one)} pulls, {n} whole rounds", lost=0, bad=[], rules=rules(a, b, c), early=early, damp=damp)
+            guesses_ = (("SAND-locked_by_free", "Locked against free"), ("SAND-turned", "Turned wheels")) if t is not None else (("SAND-locked_by_free", "Locked against free"),)
+            base["odd"] = strange(W, text, one, kinds, kg_)
+            if damp: o.append(dict(base, open=True, notyet="a number for dry sand: this sand was dry only on top", out="Middle of the highest pulls: " + ", ".join(f"{k[5:]} {r1(m[k])} kg" for k in kinds) + (f" (turned: {round(t - (W.PUSH if push is None else push), 2):g} kg on the scale and the helper's push of {W.PUSH if push is None else push:g} kg{', which is GUESSED, not measured' if push is None else ''})" if t is not None else "") + f". But the sand was dry only down to {dry:g} cm.", means=f"No answer for dry sand. The wheels stood about 5 cm deep, and below {dry:g} cm it was damp: that is another ground.", later="Our guesses are for dry sand, so I do not compare.", guess=(), next="The same morning again, all six rounds from round 1, where it is dry 18 cm deep. The scoop morning waits for that. Dig one hole and look before the first pull.", three=[f"All {len(one)} pulls are in and safe, {n} of 6 rounds.", f"They do not count for dry sand: below {dry:g} cm it was damp, and that is another ground. That is nobody's fault, and it is good that you wrote it down.", "Next: the same morning once more, all six rounds, where it is dry 18 cm deep. Dig one hole and look before the first pull."]))
+            elif early or few: o.append(dict(base, open=True, out=f"{n} of 6 rounds are whole. I compare nothing before the sixth.", means="No answer yet.", later="We compare after round 6, not earlier." if early else "Too few rounds to compare.", guess=(), next=("Still missing: " + (", ".join(missing[:4]) + (f" and {len(missing) - 4} more" if len(missing) > 4 else "")) + ". Do them on another dry morning, in the same sand. That cannot be? Write the line \"# no more rounds\" above the table: five whole rounds can still give an answer, fewer cannot.") if early else "Fewer than 5 whole rounds give no answer. A new morning starts from round 1.", three=[f"{len(one)} pulls are in and safe. {n} of 6 rounds are whole.", "There is no answer yet: before the sixth round nobody compares, luck is too strong.", ("Next: " + ", ".join(missing[:4]) + (" and more" if len(missing) > 4 else "") + ", on another dry morning. You cannot go again? Then tell me.") if early else "Next: a new morning, or we write down honestly that it was too few."]))
+            else:
+                door = "" if t is None else f"Turned wheels need {float(r1(t)) / kg_:.2f} times the weight of the cart" + (", with the push only guessed" if push is None else "") + ("" if weighed else ", if it weighed 5 kg, which nobody wrote down") + (". The line is a half, so this is too close to call. Do not add rounds, say so in the text." if near else f", half or more: a light anchor is most likely not worth building for a small rover in sand. Why: they needed {r1(t)} kg, about {t * 9.81:.0f} N. Our best light anchor would hold about 30 N at best (calculated, only when it digs in, nobody has pulled it), and it would have to move itself and its launcher too. That is a real result." if half else ", less than half: the door to a machine for a 3 kg rover stays open. That only means that we go on testing: no anchor has pulled this cart."); scoop = "" if t is None else " no scoop on sand morning 2, do not print it. The ribs stay, if they are printed." if shut else " the scoop on sand morning 2, if its drops said yes."
+                o.append(dict(base, open=t is not None and push is None, weighs=kg_, weighed=weighed, cart=cart_, why_not=list(dict.fromkeys(x for k in kinds for x in not_yet(k))), letter=letter, ratios=[(f"Round by round, {x} needed {r1(st.median(w))} times as much pull as {y}: more in {sum(z > 1 for z in w)} of {len(w)} rounds. Guessed before: {g} times." if st.median(w) >= 1 else f"Round by round, {y} needed MORE pull than {x} in {sum(z < 1 for z in w)} of {len(w)} rounds, {r1(1 / st.median(w))} times as much. We had guessed the opposite.") for A_, B_, x, y, g in (("cart locked", "cart free", "locked wheels", "free wheels", "1.8"), ("cart free", "cart turned", "free wheels", "wheels turned by a helper", "1.6")) for w in [W.ratio(one, A_, B_)[0]] if len(w) >= 5 and not (B_ == "cart turned" and push is None)] + ([f"By the rule that was written down before: {door.strip()}"] if door and push is not None else []), scoop=scoop.strip(), out="Middle of the highest pulls: " + ", ".join(f"{k[5:]} {r1(m[k])} kg" for k in kinds) + "." + (f" Turned: {round(t - (W.PUSH if push is None else push), 2):g} kg on the scale and the helper's push of {W.PUSH if push is None else push:g} kg{', GUESSED, not measured' if push is None else ''}, together {round(t, 2):g}." + ("" if push is None else " The push is half way between the dry run and our guess of 0.7 kg, because the factor 4 is only known as 1.5 to 5.5 (TURNED_DECIDES.md).") if t is not None else " Turned wheels were not pulled."), means=" ".join(x for x in (s(a), s(b), door) if x), guess=guesses_, next=((scoop.strip() or "the scoop on sand morning 2, if its drops said yes.")[0].upper() + (scoop.strip() or "the scoop on sand morning 2, if its drops said yes.")[1:]) + " Brought a closed jar of the sand home? Weigh a full litre of it tomorrow, then dry it and weigh it again.",
+                    three=["The stuck cart came out with " + ", ".join(f"{r1(m[k])} kg ({dict(locked='wheels locked', free='wheels free', turned="wheels turned, the helper's push is in it already")[k[5:]]})" for k in kinds) + f". " + (f"It weighs {kg_:g} kg." if weighed else "What did cart and load weigh?"), (s(a) + " " + re.sub(r" Why: .*?nobody has pulled it\.", "", door)).strip() + (" One thing before it counts: the helper's push. Do the dry run on a smooth floor at home, page 3, with the same cart, sticks and helper." if t is not None and push is None else ""), "Next:" + (scoop or " the scoop on sand morning 2, if its drops said yes.") + " A jar of the sand at home? Weigh a litre of it tomorrow."]))
         if two:
             a = "Sand day: the scoop against the cart with locked wheels"; x = v("one scoop"); m = st.median(x); few = len(x) < 5
             o.append(dict(key="sand2", title="Sand morning 2, the scoop", day=when("sand2"), n=f"{sum(p['round'] in two for p in Z)} pulls in {len(two)} rounds", lost=0, bad=[], out=f"The scoop held {k1(x)} kg, middle {m:.1f}. The locked cart beside it: {k1([p['kg'] for p in Z if p['piece'] == 'cart locked' and p['round'] in two])} kg.", means=(s(a) + " " if s(a) else "") + ("" if few else "The middle is 4.3 kg or more: the scoop stays in the race for a 3 kg rover." if m >= 4.3 else "The middle is under 4.3 kg: no scoop for a 3 kg rover."), guess=(("SAND-scoop", "The scoop"), ("SAND-scoop_by_locked", "Scoop against locked cart")), next="Finish the five rounds. Fewer give no answer." if few else "The lighter scoop (104 g) is the next test, laid out by hand. Not thrown." if m >= 4.3 else "No scoop is printed any more. Write down what the film shows: did it dig or slide?", rules=rules(a), open=few))
     done = {"The drill by hand", "The first hour with the small screw"}; rest = [q for q in (M.from_kit(R, rows, T) if R else []) if q["test"] not in done]
     for n, f in paper.items():
         if os.path.exists(f) and n not in ("drill", "first_hour"): rest += M.from_paper(open(f, encoding="utf-8").read(), T)
-    for q in rest: o.append(dict(key="other", title=q["test"], day=days_of([r for k in ("S1", "S3", "S4", "S6", "S7") for r in use(k)]) or when("other"), n="the numbers of this test", lost=0, bad=[], out=" ".join(q["notes"][:2]) or "The numbers stand in the file.", means=q["sentence"], guess=(), next="What the sheet says after this result. Its rule: " + q["rules"][0], rules=q["rules"], open=False))
+    for n in OWN:
+        if os.path.exists(os.path.join(P.raw, n + ".csv")): rest.append(own_test(n, open(os.path.join(P.raw, n + ".csv"), encoding="utf-8").read()))
+    unfinished = lambda q: q.get("few") or bool(re.search(r"rounds are complete|are done: |Not finished|Not decided:|Fewer than three pairs|next row is not finished", q["sentence"]))
+    for q in rest:
+        if q["test"].startswith("Does the small scoop bite") and q.get("may") and not unfinished(q): q["extra"] = dict(may=q["may"] + ["So by the rule: " + q["sentence"].split(" Only Diamond?")[0]], maynot="", bites="Yes: the big scoop" in q["sentence"])
+    for q in rest: o.append(dict(dict(key=q.get("key", "other"), later=q.get("later"), title=q["test"], day=q.get("day") or days_of([r for k in ("S1", "S3", "S4", "S6", "S7", "S8", "S9") for r in use(k)]) or when("other"), n="the numbers of this test", lost=0, bad=[], out=re.sub(r': (\w+): "" is not a number', r": the box \1 is empty", " ".join(q["notes"][:2])) or "The numbers stand in the file.", means=q["sentence"], guess=q.get("guess") or next((g for n, g in GUESSED.items() if q["test"].startswith(n)), ()), next=(f"No result yet. Finish it, then send me a photo of the page again. The rule after that stands in {q['rules'][0].split(':')[0]}." if unfinished(q) else "What the sheet says after this result. Its rule: " + q["rules"][0]), rules=q["rules"], open=unfinished(q)), **q.get("extra", {})))
     for k in sorted(k for k in rows if k[0] == "T" and use(k)): o.append(dict(key="other", title=f"Test {k} of the test kit", day=days_of(use(k)), n=f"{len(use(k))} tries", lost=lost(k), bad=bad(k), out="Its numbers go into table 11.4 of the report, line by line.", means="The test kit's own program judges it: python3 testkit/analyse.py", guess=(), next=f"Look at the sheet {k} in testkit/protocols.", rules=[], open=False))
     none, o = [q for q in o if q["n"].startswith("0 ")], [q for q in o if not q["n"].startswith("0 ")]; why = [b for q in none for b in q["bad"]] or [re.sub(r"^(\w\d) \([^)]*, line (\d+)\)", r"\1, try \2", n) for n in notes]
     if not o: raise Stop("There is no try in this file that I can use." + "".join("\n- " + x for x in why[:5]) + (f"\n- and {len(why) - 5} more" if len(why) > 5 else ""))
-    for q in o: q["guess"] = guess(P, q["guess"])
+    for q in o:
+        if not q["title"].startswith("Does the small scoop bite"): continue
+        q["job"] = "drops"; q["n"] = f"{sum(int(x) for x in re.findall(r'[0-9]+ of ([0-9]+)', q['out']))} tries"
+        if not q["open"]: q["next"] = ("Do not print the big scoop. Sand morning 2 goes without it, the ribs stay." if q["means"].startswith("No") else "Nothing to print today. The big scoop waits until both competitions are handed in.") + " Its rule: " + q["rules"][0]
+    for q in o: q["guess"] = q.get("later") or (q.get("own") or "") + guess(P, q["guess"]); q["guess"] = re.sub(r", you measured [\d.]+ in the middle round", "", q["guess"]) if q["key"] == "garden" else q["guess"]
     return o
 def five(q, tag=""):
     a = "" if re.match(r"\d+ (sticks|tries|pulls|usable)", q["n"]) else ""
     return [f"{tag}What I got: {q['title'][0].lower() + q['title'][1:]}, {a}{q['n']}" + (f", {q['day']}" if q["day"] else "") + "." + out_of(0, q["lost"]), f"{tag}What came out: {q['out']}", f"{tag}What it means: {q['means']}", f"{tag}What we guessed before: {q['guess']}", f"{tag}What comes next: {q['next']}"]
 
 
+def names():
+    """how the page for the morning calls its jobs, read from there: it is renamed now and then"""
+    try: t = open(os.path.join(CODE, "docs/build/today_page/facts.py"), encoding="utf-8").read()
+    except OSError: t = ""
+    return {k: (re.search(rf'id="{k}", size="[^"]*", t="([^"]*)"', t) or [0, d])[1] for k, d in dict(garden1="First garden morning", garden2="Second garden morning", sand1="First sand morning", sand2="Second sand morning").items()}
+DONE = names()
+def plain(t):
+    """no names of files in the three lines"""
+    t = re.sub(r" Its rule: .*$| The rule after that stands in .*$", "", t); t = re.sub(r"PLAN_(YES|HALF|NO)\.pdf", r"the page Plan \1", t); return re.sub(r"\b\w+\.pdf\b", "the sheet", t)
+SHEET = dict(drill="EXPECT-", hour="FIRSTHOUR-", garden="GARDEN-", sand1="SAND-", sand2="SAND-scoop", eye="EYE-", slip="SLIP-")
+def guessed(P, q):
+    """the table "guessed, measured, inside?" for one test, filled by the list of guesses itself. No word about good or bad"""
+    if q["key"] not in SHEET or q.get("early") or q.get("damp"): return []
+    old = sys.modules.get("analyse"); sys.modules["analyse"] = T
+    try: L = [x for x in N.score(N.Data(P.kit, P.guess)) if x["id"].startswith(SHEET[q["key"]]) and x["value"] is not None and x["judged"] and not (q["key"] == "sand1" and "scoop" in x["id"])]
+    finally: sys.modules.update(analyse=old) if old else sys.modules.pop("analyse", None)
+    if not L: return []
+    f = lambda x, u: f"{x:.2f}" if u == "times" else _nr(x); open_ = q["key"] == "sand1" and q["open"]
+    return ["", "| What | Guessed before | Measured | Inside? |", "|---|---|---|---|"] + [f"| {re.sub(' [(][^)]*[)]', '', x['question'])} | {f(float(x['best']), x['unit'])} ({f(float(x['low']), x['unit'])} to {f(float(x['high']), x['unit'])}) {x['unit']} | " + ("helper's push not measured | open |" if open_ and "turned" in x["id"] else f"{f(x['value'], x['unit'])} | {('yes' if float(x['low']) <= x['value'] <= float(x['high']) else 'yes, within the reading error') if x['ok'] else 'no'} |") for x in L]
+def for_letter(q):
+    """the lines that the letter needs, ready to copy, or NOT READY and why"""
+    if not q.get("letter"): return ["NOT READY: " + ("the sand was damp, that is another ground" if q.get("damp") else "fewer than 6 whole rounds until now" if q.get("early") else "fewer than 5 whole rounds give no answer") + ". No number of this morning goes into the letter."]
+    a = next((x for x in q["ratios"] if "locked" in x and "free" in x), None); bad = [x for x in q["why_not"] if "sand was dry" in x]
+    return [q["cart"]] + q["letter"] + ([] if any("turned" in x for x in q["letter"]) else ["NOT READY: turned wheels were not pulled."]) + [(f"NOT READY: {'; '.join(bad)}. " if bad else "") + a if a else "NOT READY: locked against free, fewer than 5 rounds can be divided."]
+def three(q, said=()):
+    """three lines for the student, in plain words. Nothing in them that the five sentences do not say"""
+    job = q["key"] if q["key"] != "garden" else "garden1" if q.get("early") else "garden2"; tap = "" if job in SEES else " Do not tap Done on the morning page yet." if q["key"] == "sand1" and (q.get("early") or q.get("damp") or q.get("three", [""])[0].startswith("0")) or q.get("early") and q["key"] == "garden" and q["rounds"] < 6 else f" On the morning page tap Done at \"{DONE[job]}\"." if job in DONE else " On the morning page tap what happened." if job == "drill" else " On the morning page tap Done."
+    lb = next((" Your scale showed " + dict(lb="pounds (lb)", N="newtons (N)")[m[1]] + ", so I changed all numbers to kg. Switch it to kg before the next time." for x in said for m in [re.match(r"The scale showed (lb|N), not kg", x)] if m and q["key"] in ("garden", "sand1", "sand2")), "") or next((" One question: what did the scale show with 2 litres of water?" for x in said if x.startswith("Nobody wrote what the scale showed") and q["key"] in ("garden", "sand1", "sand2")), "")
+    if q.get("three"): return [q["three"][0] + lb, q["three"][1], q["three"][2] + tap]
+    if q.get("early"): n = q["rounds"]; return [f"{len(q['ours'])} pulls are in and count. That is {n} of 12 rounds." + (f" {len(q['bad'])} {'was' if len(q['bad']) == 1 else 'were'} left out, the reason stands on the page." if q["bad"] else "") + lb, q["fit"] + " There is no answer yet, and that is the plan: we look after round 12.", ("Next: the second garden morning, rounds 7 to 12, on the patch beside it." if n == 6 else f"Next: the other {12 - n} rounds, on the patch beside it.") + tap]
+    if q["key"] == "garden": return [f"{len(q['ours'])} pulls count, {q['rounds']} rounds. The pulling is " + ("finished." if not q["open"] else "not finished."), q["means"] + " " + q["out"], (q["next"].split(". ")[-1] if not q["open"] else "Next: " + q["next"]) + tap]
+    return [f"{q['title']}: {q['n']}" + (f", {q['lost']} left out" if q["lost"] else "") + "." + lb, plain(q["means"].split(f"Plan {q['plan']}.")[0] + f"Plan {q['plan']}." if q["key"] == "drill" and q.get("plan") and f"Plan {q['plan']}." in q["means"] else q["means"]), "Next: " + plain(q["next"]) + (" Do not tap Done on the morning page yet." if q["open"] else tap)]
+def allowed(q):
+    """(facts that may be used now, what may not be said yet)"""
+    if q.get("may"): return q["may"] + ([] if q.get("early") or q["guess"].startswith("We had written") else [f"What we had guessed before. {re.sub(chr(121)+"ou measured", "we measured", q['guess'])}"]), q["maynot"]
+    if q.get("letter"): q["ready"] = [f"A person pulled a cart level out of dry sand with a luggage scale. It was dug in to the axles" + (f" and weighed {q['weighs']:g} kg with its load" if q["weighed"] else "") + ". The numbers are the highest on the scale, the middle one of all pulls of that kind. \"Times its weight\" is worked out from the kilos as they stand here."] + [x for x in q["letter"] if "NOT READY" not in x] + q["ratios"]
+    if q.get("letter") and not q["open"]: return q["ready"], "; ".join(q["why_not"])
+    if q["key"] == "sand1" and q["open"]: return [f"We measured {q['n'].split(',')[0]} of a stuck cart on {q['day']}."] + q.get("ready", []), q.get("notyet") or ("the number for turned wheels, and what it means for an anchor: the helper's push is only guessed" if q.get("letter") else "locked against free, or any \"times as much\": that comes after round 6")
+    if q["open"]: return [], "a result of this test: it is not finished"
+    return [f"We measured this on {q['day']}: {q['out']}"], ""
+def picture(P, L):
+    """all pulls of the garden beside our guess and the pulls of others. Before round 12 the three pieces are not told apart"""
+    q = next((q for q in L if q["key"] == "garden"), None); f = os.path.join(P.out, "normal.png")
+    if not q: return
+    sys.path.insert(0, os.path.join(CODE, "docs/report/is_it_normal")); import picture as X
+    if not q["early"]: X.draw(X.mine(P.garden)[0], False, f, rows=1); return
+    import random; plt = X.plt; g, a = plt.subplots(figsize=(9, 2.9)); lo, hi = q["span"]; r = random.Random(1); soil = {p["soil"] for p in F.clean(open(P.garden, encoding="utf-8").read())[0]}; B = X.bands()["level", "dry sand" if soil == {"dry sand"} else "sticks"]
+    if hi: a.barh([1], [hi - lo], left=lo, height=.5, color=X.BOX, edgecolor=X.BLUE)
+    if soil in ({"dry sand"}, {"settled soil"}): K = [1 / X.scaled(1, p, *soil) for p in ("thick stick", "middle stick")]; a.barh([0], [B[6] * max(K) - B[2] * min(K)], left=B[2] * min(K), height=.5, color="#dddbd4", edgecolor=X.GREY); a.text(B[2] * min(K), -.42, "others: only a rough hint", fontsize=9, color=X.SOFT, va="top")
+    else: a.text(.2, 0, "no fair comparison for this soil", fontsize=10, color=X.SOFT, va="center")
+    a.scatter(q["ours"], [2 + r.uniform(-.17, .17) for _ in q["ours"]], s=48, color=X.BLUE, edgecolor="white", zorder=3); a.set_yticks([2, 1, 0], ["your pulls", "our guess", "pulls of others"]); a.set_ylim(-.75, 2.5); a.set_xlim(0, max(q["ours"][-1], hi, 15) * 1.05); a.set_xlabel("kg"); a.spines[["top", "right", "left"]].set_visible(False); a.tick_params(axis="y", length=0); a.set_title("Is it normal? All pulls together, the pieces are not told apart yet", loc="left", fontsize=12, fontweight="bold"); g.tight_layout(); g.savefig(f, dpi=140); plt.close(g)
+
+
+MAY_NOT = dict(
+    garden=("\"The anchor held ... kg\": these were a printed screw and two printed sticks, pulled by hand. The dart was not pulled.", "\"Screws hold more than sticks\": only these three pieces, in our garden, on these days."),
+    sand1=("\"The wheels turned\" or \"the rover drives out\": no motor. A helper turned them with sticks.",),
+    sand2=("\"The scoop saves a rover\": it was laid down by hand and pulled by hand. Nobody threw it.",),
+    drill=("\"The dart drills itself in\": a hand pressed and turned one drill.",),
+    hour=("\"The machine sets the screw\": a hand did.",),
+    eye=("\"The camera notices when the rover is stuck\": it read a distance on a table.",),
+    slip=("\"It saves a rover\" or \"it works on sand\": the table was flat, the light was good, and the program was told how far the wheel turned.",),
+    all=("That an anchor of ours pulled out, saved or could pull out a rover.", "\"It works\", \"we proved\", \"it failed\", \"the first\", \"the only\".", "That the launcher, the flying dart, the winch or a motor was tested, as long as it does not stand above. Say drawn, printed or calculated.", "\"We designed\" or \"we calculated\" for a thing that the AI tool did. Say who did what. Only you can answer that."))
+QUESTION = "**The question of the whole project:** can a small anchor pull out a rover that is stuck? **We have not answered it, and this page does not either.** So far single parts were tried, by hand. No rover and no anchor of ours has pulled anything out."
+WORDS = dict(drill="**Drill:** one of the two pointed screws of the printed plastic dart.", garden="**Long screw, wide stick, thin stick:** printed pieces, 8 cm deep in the ground. The screw and the wide stick are 25 mm wide, the thin stick 18 mm, like the core of the screw.", all="**Middle one:** sort all numbers and take the one in the middle.")
+MEANS = dict(YES="One drill got into this soil in a hand, with about the push that the dart could give. It does not mean that the dart does it, or how much it would hold.", HALF="The drill got in only sometimes, with more push or in dug ground. Always say both: where it went in and where not.", NO="One drill, turned by hand, did not get into this soil, not even with 1 kg. So nothing is built on this drill. The dart itself was not tried. One guess was tested and was wrong. That says nothing yet about the whole idea.")
+
+
 # ---------------------------------------------------------------- writing. Everything is made again from the kept files, so a second run changes nothing
 def write(P, L):
     os.makedirs(P.out, exist_ok=True); bar = lambda s: s.replace("|", "/").replace("\n", " ")
     for q in L:
-        if q.get("page"): shutil.copy(q["page"], os.path.join(P.out, "garden.html")); F.into_report(F.table(*q_pulls(P)), q["report"]["may"], q["report"]["out"], P.root)
+        if q.get("page") and not q["early"]: shutil.copy(q["page"], os.path.join(P.out, "garden.html")); F.into_report(F.table(*q_pulls(P)), q["report"]["may"], q["report"]["out"], P.root)
     s = open(P.report, encoding="utf-8").read(); T114 = kit_lines(P)
     if T114:
         A, a, b = F.table_114(s); old = {l.split("|")[1].strip(): l for l in A[a:b]}; s = "\n".join(A[:a] + [T114.get(k, l) for k, l in old.items()] + A[b:]) + "\n"
@@ -264,13 +609,25 @@ def write(P, L):
         if not at: raise Stop("I cannot find the place in the report (before Appendix D).")
         s = s.replace("\n" + at, "\n" + block + at)
     open(P.report, "w", encoding="utf-8").write(s)
-    plan = next((q["plan"] for q in L if q.get("plan")), None); o = ["# What we measured so far", "", "The program `scripts/after_a_test.py` makes this page from the kept files. **Facts only. Your own words belong into the logbook and into the competition text, not here.**", "", "## The plan now", "", f"**Plan {plan}.** [Open it](../after_the_drill_test/PLAN_{plan}.pdf)" if plan else "No plan yet: the drill by hand decides it."]
-    for q in L: o += ["", f"## {q['title']}, {q['day']}", ""] + [f"{i}. {x}" for i, x in enumerate(five(q), 1)] + ["", "**Questions for you. Nobody else can answer them:**", ""] + ["- " + x for x in ASK[q["key"]]] + (["", "*Left out:* " + " ".join(q["bad"][:20])] if q["bad"] else []) + (["", "*Rule:* " + " ".join(q["rules"])] if q["rules"] else [])
-    o += ["", "## Lines for the logbook", "", "Copy the fact with your pen, then write your own sentence behind it.", ""] + [f"- {q['day']}. {q['title']}: {q['n']}. {q['out']} **What I think:** ______________________" for q in L] + ["", "## What this program never writes", "", NEVER]
-    md = "\n".join(o) + "\n"; open(os.path.join(P.out, "FACTS.md"), "w", encoding="utf-8").write(md); E = lambda t: re.sub(r"\*(.+?)\*", r"<i>\1</i>", re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", re.sub(r"\[([^\]]+)\]\(([^)]+)\)", r'<a href="\2">\1</a>', html.escape(t, quote=False).replace("`", ""))))
-    body = "".join(f"<h1>{E(l[2:])}</h1>" if l.startswith("# ") else f"<h2>{E(l[3:])}</h2>" if l.startswith("## ") else f"<p class=l>{E(re.sub('^- ', '&#8226; ', l).replace('&#8226;', chr(8226)))}</p>" if l.startswith("- ") or re.match(r"\d\. ", l) else f"<p>{E(l)}</p>" if l else "" for l in md.splitlines())
-    open(os.path.join(P.out, "FACTS.html"), "w", encoding="utf-8").write(f"<!DOCTYPE html><meta charset=utf-8><meta name=viewport content=\"width=device-width\"><title>What we measured so far</title><style>body{{font:17px/1.45 Arial,sans-serif;max-width:46em;margin:1em auto;padding:0 1em;color:#111}}h2{{margin:1.4em 0 .2em}}p{{margin:.4em 0}}.l{{margin-left:1em}}</style>{body}")
-    e = subprocess.run([sys.executable, os.path.join(P.guess, "score.py")], capture_output=True, text=True)
+    plan = next((q["plan"] for q in L if q.get("plan")), None); K = [q["key"] for q in L]; o = ["# One page to write from", "", QUESTION, "", "**Facts only: the words, the reasons and the story are yours.** Say **measured** for the numbers on this page, and **calculated** or **guessed** for what was said before the test."] + ["", " ".join(WORDS[k] for k in ("drill", "garden") if k in K) + " " + WORDS["all"]]
+    for q in L:
+        a, b = allowed(q); no = list(MAY_NOT.get(q["key"], ())) + (["\"The screw is strong enough for the cart\": the screw was pulled in garden soil, the cart in dry sand."] if q["key"] == "sand1" and "garden" in K else [])
+        o += ["", f"## {q['title'].rstrip('?')}, {q['day']}" + (" (with the numbers for the letter)" if q.get("letter") and a else ""), ""] + [f"- {x}" for x in a] + [f"- **Look twice:** {x}" for x in q.get("odd", ())] + ([f"- **Not yet:** {b}."] if b else []) + ([f"- **Do not write:** {x}" for x in no] if a else [])
+    o += ["", "## Never write", ""] + ["- " + x for x in MAY_NOT["all"]]
+    bites = next((q["bites"] for q in L if "bites" in q), None); sc = next((q["scoop"] for q in L if q.get("scoop")), "")
+    if sc: sc = sc if sc.startswith("no scoop") else "the scoop on sand morning 2, its drops said yes." if bites else "no scoop on sand morning 2: its drops did not say yes. The ribs stay, if they are printed." if bites is False else sc
+    o += ["", "## The plan now", "", f"**Plan {plan}.** {MEANS[plan]} [Open it](../after_the_drill_test/PLAN_{plan}.pdf)" if plan else "No plan yet: the drill by hand decides it."] + (["", f"**Next in the sand:** {sc}"] if sc else []) + ["", "# The details, test by test", "", "The program `scripts/after_a_test.py` makes this page from the kept files."]
+    if any(q["key"] == "garden" for q in L): o += ["", "## Is it normal?", "", "![Your pulls beside our guess and the pulls of other people](normal.png)", "", "Far outside? The list of what it usually is: [Is my number normal?](../is_it_normal/IS_IT_NORMAL.pdf)"]
+    for q in L: o += ["", f"## {q['title']}, {q['day']}", ""] + [f"{i}. {x}" for i, x in enumerate(five(q), 1)] + guessed(P, q) + ["", "**Questions for you. Nobody else can answer them:**", ""] + ["- " + x for x in ASK[q["key"]]] + (["", "*Left out:* " + " ".join(q["bad"][:20])] if q["bad"] else []) + (["", "*Rule:* " + " ".join(q["rules"])] if q["rules"] else [])
+    o += ["", "## For the logbook", "", "[LOGBOOK_FACTS.html](LOGBOOK_FACTS.html): one page for each test, only facts from the forms. The boxes for your own words are empty."] + ["", "## What this program never writes", "", NEVER]
+    md = "\n".join(o) + "\n"; open(os.path.join(P.out, "FACTS.md"), "w", encoding="utf-8").write(md); E = lambda t: re.sub(r"\*(.+?)\*", r"<i>\1</i>", re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", re.sub(r"\[([^\]]+)\]\(([^)]+)\)", r'<a href="\2">\1</a>', re.sub(r"!\[([^\]]*)\]\(([^)]+)\)", r'<img src="\2" alt="\1" style="max-width:100%">', html.escape(t, quote=False).replace("`", "")))))
+    md_ = re.sub(r"(?m)(?:^\|.*\n?)+", lambda m: "<table>" + "".join("<tr>" + "".join(f"<{'th' if i == 0 else 'td'}>{html.escape(c.strip(), quote=False)}</{'th' if i == 0 else 'td'}>" for c in l.strip("|").split("|")) + "</tr>" for i, l in enumerate(x for x in m[0].splitlines() if not x.startswith("|---"))) + "</table>\n", md)
+    body = "".join(l if l.startswith("<table>") else f"<h1>{E(l[2:])}</h1>" if l.startswith("# ") else f"<h2>{E(l[3:])}</h2>" if l.startswith("## ") else f"<p class=l>{E(re.sub('^- ', '&#8226; ', l).replace('&#8226;', chr(8226)))}</p>" if l.startswith("- ") or re.match(r"\d\. ", l) else f"<p>{E(l)}</p>" if l else "" for l in md_.splitlines())
+    open(os.path.join(P.out, "FACTS.html"), "w", encoding="utf-8").write(f"<!DOCTYPE html><meta charset=utf-8><meta name=viewport content=\"width=device-width\"><title>What we measured so far</title><style>body{{font:17px/1.45 Arial,sans-serif;max-width:46em;margin:1em auto;padding:0 1em;color:#111}}h2{{margin:1.4em 0 .2em}}p{{margin:.4em 0}}.l{{margin-left:1em}}table{{border-collapse:collapse;margin:.6em 0}}td,th{{border:1px solid #888;padding:.15em .5em;text-align:left}}h1~h1{{margin-top:2.5em;border-top:3px solid #111;padding-top:.5em}}@page{{size:A4;margin:11mm 13mm}}@media print{{body{{font-size:10px;line-height:1.24;margin:0;max-width:none}}h1{{font-size:20px;margin:0}}h2{{font-size:12.5px;margin:.6em 0 .1em}}p{{margin:.18em 0}}h1~h1{{break-before:page;border:0}}}}</style>{body}")
+    picture(P, L); logbook_facts.write(P, L, guessed)
+    aside = [f for k, f in (("garden", P.garden), ("sand1", P.sand)) if any(q["key"] == k and (q.get("early") or q.get("damp")) for q in L)]        # an unfinished test is not compared, there neither
+    try: [os.rename(f, f + ".aside") for f in aside]; e = subprocess.run([sys.executable, os.path.join(P.guess, "score.py")], capture_output=True, text=True)
+    finally: [os.rename(f + ".aside", f) for f in aside if os.path.exists(f + ".aside")]
     return plan, None if not e.returncode else "The comparison with our guesses did not run: " + (e.stderr.strip().splitlines() or ["no reason given"])[-1]
 def q_pulls(P):
     text = open(P.garden, encoding="utf-8").read(); F.TWO[0], _ = F.day_two(text, None); good, A, _ = F.clean(text); Q, _, _, good, A, _ = F.decide(good, A); return good, A, Q
@@ -304,16 +661,25 @@ def back(P, d, force=False):
     shutil.rmtree(d); [os.rmdir(x) for x in (P.undo, P.raw, os.path.join(P.root, "docs/report/garden"), P.out) if os.path.isdir(x) and not os.listdir(x)]; return j.get("names", [])
 
 
-def run(files, root, look=False, replace=False, day=None):
+def settle(P, ground):
+    """the answer about two grounds goes into the kept table, so that it is asked once"""
+    if not ground: return False
+    if not os.path.exists(P.garden): raise Stop("--ground is only for the garden pulls, and there are none.")
+    a = open(P.garden, encoding="utf-8").read(); b = F.answer_ground(a, ground); open(P.garden, "w", encoding="utf-8").write(b); return a != b
+def run(files, root, look=False, replace=False, day=None, ground=None):
     """does everything, gives back the text for the screen"""
-    programs(); P = Places(root); day = day or datetime.date.today().isoformat(); o, new, said, why = [], [], [], None
+    programs(); P = Places(root); nobody_said = not day; day = day or datetime.date.today().isoformat(); o, new, said, why = [], [], [], None
     if not re.fullmatch(r"\d{4}-\d\d-\d\d", day): raise Stop("Write the day like this: --day 2027-01-03")
     for f in files: name, t = read(f); w = invented(name, t); why = why or w and f"{name}: {w}"; p, s = parts(name, t); new += p; said += s
-    tests = {"kit": lambda t: {dict(S2="drill", S5="hour").get(k, "other") for k, v in T.pasted(t)["rows"].items() if v}, "garden": lambda t: {"garden"}, "up": lambda t: {"garden"}, "sand": lambda t: ({"sand1"} if re.search(r",\s*cart (free|turned|half)", t, re.I) else set()) | ({"sand2"} if re.search(r",\s*one scoop", t, re.I) else set()), "paper:drill": lambda t: {"drill"}, "paper:first_hour": lambda t: {"hour"}}; mine = set().union(*(tests.get(k, lambda t: {"other"})(t) for k, t in new)); show = lambda L, tag="": [x for q in L if q["key"] in mine for x in ["", q["title"].upper()] + [f"{i}. {s}" for i, s in enumerate(five(q, tag), 1)] + (["   I could not use: " + " ".join(q["bad"][:3]) + (f" And {len(q['bad']) - 3} more, they stand on the page." if len(q["bad"]) > 3 else "")] if q["bad"] else [])]
+    if nobody_said and any((k.startswith("paper:") and k not in ("paper:eye", "paper:slip") or k == "sand" or k == "garden" and "typed on" not in t) for k, t in new): said.insert(0, f"The day is not in the table, so I took today, {nice(day)}. Another day? Start me again with --day 2027-01-03.")
+    tests = {"kit": lambda t: {dict(S2="drill", S5="hour").get(k, "other") for k, v in T.pasted(t)["rows"].items() if v}, "garden": lambda t: {"garden"}, "up": lambda t: {"garden"}, "sand": lambda t: ({"sand1"} if re.search(r",\s*cart (free|turned|half)", t, re.I) else set()) | ({"sand2"} if re.search(r",\s*one scoop", t, re.I) else set()), "paper:drill": lambda t: {"drill"}, "paper:eye": lambda t: {"eye"}, "paper:slip": lambda t: {"slip"}, "paper:first_hour": lambda t: {"hour"}}; mine = set().union(*(tests.get(k, lambda t: {"other"})(t) for k, t in new)); show = lambda L, tag="": [x for q in L if q["key"] in mine for x in ["", q["title"].upper()] + [f"{i}. {s}" for i, s in enumerate(five(q, tag), 1)] + (["   LOOK TWICE (nothing was thrown away):"] + ["   - " + x for x in q["odd"]] if q.get("odd") else []) + (["   I could not use: " + " ".join(q["bad"][:3]) + (f" And {len(q['bad']) - 3} more, they stand on the page." if len(q["bad"]) > 3 else "")] if q["bad"] else [])]
+    commas = [x for x in said if x.endswith("The comma was a decimal point.")]
+    if len(commas) > 3: said = [x for x in said if x not in commas] + [f"{len(commas)} numbers had a comma as decimal point (like {re.search(r'read ([\d.]+)', commas[0])[1]}). Read as points."]
     small = lambda s: ["", "WHAT I DID TO READ IT"] + ["- " + x for x in s[:6]] + ([f"- and {len(s) - 6} more lines like that"] if len(s) > 6 else []) if s else []
+    letters = lambda L: [x for q in L if q["key"] in mine and q["key"] == "sand1" for x in ["", "NUMBERS FOR THE LETTER (highest pull, the middle one of its kind; copy only the lines that are ready)"] + ["- " + y for y in for_letter(q)]]; lines3 = lambda L: ["FOR THE STUDENT (three lines, pass them on)"] + [x for q in L if q["key"] in mine for x in ([q["title"] + ":"] if len([1 for y in L if y["key"] in mine]) > 1 else []) + three(q, said)] + [x for q in L if q["key"] in mine for x in tonight(q)]
     if any(k == "up" for k, _ in new) and not any(k == "garden" for k, _ in new) and not os.path.exists(P.garden): raise Stop("These are only the pulls straight up. Give me the table of the level pulls (my_pulls.csv) as well.")
     def stamp_days(Q):
-        d = json.load(open(Q.days)) if os.path.exists(Q.days) else {}; [d.setdefault(k, day) for k in sorted(mine | {k.split(":")[1] for k, _ in new if ":" in k})]; os.makedirs(Q.out, exist_ok=True); json.dump(d, open(Q.days, "w"), indent=0)
+        d = json.load(open(Q.days)) if os.path.exists(Q.days) else {}; [d.update({k: day if replace or k not in d else d[k] if nobody_said or day in d[k] else " and ".join(sorted(d[k].split(" and ") + [day]))}) for k in sorted(mine | {k.split(":")[1] for k, _ in new if ":" in k})]; os.makedirs(Q.out, exist_ok=True); json.dump(d, open(Q.days, "w"), indent=0)
     if why or look:                                                            # only shown, in a folder that is thrown away
         with tempfile.TemporaryDirectory() as d:
             Q = Places(d); os.makedirs(Q.guess)
@@ -321,35 +687,46 @@ def run(files, root, look=False, replace=False, day=None):
                 for a, b in ((P.garden, Q.garden), (P.sand, Q.sand)):
                     if os.path.exists(a): shutil.copy(a, b)
             for k, t in new: keep(Q, k, t, replace)
-            stamp_days(Q); L = facts(Q, day); tag = "INVENTED: " if why else ""
-        o = ([f"THESE NUMBERS ARE INVENTED ({why}).", "I only show what the sentences would look like. Nothing was kept, nothing was written, and that stays so. Is it a real test, and such a word only stands in one of your notes? Then change that note on the phone page and save once more."] if why else ["Only a look. Nothing was kept, nothing was written."]) + show(L, tag) + small(said)
+            stamp_days(Q)
+            try: settle(Q, ground); L = facts(Q, day)
+            except F.Ask as e: raise Stop(str(e)) from e
+            except (F.Stop, M.Bad, ValueError) as e: raise Stop(f"I could not read these numbers: {e}\nNothing was changed.") from e
+            tag = "INVENTED: " if why else ""
+        o = ([f"THESE NUMBERS ARE INVENTED ({why}).", "I only show what the sentences would look like. Nothing was kept, nothing was written, and that stays so. Is it a real test, and such a word only stands in one of your notes? Then change that note on the phone page and save once more."] if why else ["Only a look. Nothing was kept, nothing was written.", ""] + lines3(L)) + show(L, tag) + ([] if why else letters(L)) + small(said)
         return "\n".join(o)
     try: d = remember(P)
     except OSError as e: raise Stop(f"I may not write into {P.root} ({e.strerror}). Nothing was changed.")
     try:
-        if any([keep(P, k, t, replace) for k, t in new]): stamp_days(P); L = facts(P, day); plan, trouble = write(P, L); close(P, d, [os.path.basename(f) for f in files])
+        if any([keep(P, k, t, replace) for k, t in new] + [settle(P, ground)]): stamp_days(P); L = facts(P, day); plan, trouble = write(P, L); close(P, d, [os.path.basename(f) for f in files])
         else:
             L = facts(P, day); back(P, d); return "\n".join(["I HAVE THESE NUMBERS ALREADY. Nothing was changed. Here are the sentences again."] + show(L))
     except BaseException as e:                                                 # half a run is worse than none
         back(P, d, True)
         if isinstance(e, (Stop, KeyboardInterrupt)): raise
+        if isinstance(e, F.Ask): raise Stop(f"{e}\nNothing was kept yet.") from e
         if isinstance(e, (F.Stop, M.Bad, ValueError)): raise Stop(f"I could not read these numbers: {e}\nNothing was changed.") from e
         raise Stop(f"Something went wrong in the program, not in your test ({type(e).__name__}: {e}). Nothing was changed. Send this line and your file to the chat.") from e
-    still = [i for i, l in enumerate(open(P.report, encoding="utf-8").read().splitlines(), 1) if SAID_BEFORE.search(l)]
-    o = show(L)[1:] + small(said) + ["", "QUESTIONS FOR YOU (write the answers into your logbook, in your own words)"] + ["- " + x for x in list(dict.fromkeys(x for q in L if q["key"] in mine for x in ASK[q["key"]]))[:3]] + ["", "WHAT I WROTE", "- Open this: docs/report/measured/FACTS.html" + (f". Your plan now: {PLANS[plan]}" if plan else ""), "- The report has the facts before Appendix D. Its PDF is not new yet: python3 docs/report/make_report.py --pdf-only", "- How good our guesses were: docs/report/predictions/RESULT.md" if not trouble else "- " + trouble]
-    if still: o.append(f"- The report still says that nothing was tested, in line {', '.join(map(str, still[:6]))}. Ask the chat to change that, I do not touch it.")
-    return "\n".join(o + ["- Wrong file? python3 scripts/after_a_test.py --undo", "", "I do not write your competition text. These are facts and questions, the words are yours."])
+    M_ = [q for q in L if q["key"] in mine]; about = dict(garden="garden (?:test|pull|morning)|stick", drill="drill", hour="screw", sand1="stuck cart|the cart|wheel test|wheels that turn", sand2="scoop"); word = "|".join(about.get(k, "test") for k in mine); still = [i for i, l in enumerate(open(P.report, encoding="utf-8").read().splitlines(), 1) if SAID_BEFORE.search(l) and re.search(word, l, re.I)]
+    o = lines3(L) + show(L) + letters(L) + small(said) + ["", "QUESTIONS FOR THE STUDENT (the answers go into the logbook, in their own words)"] + ["- " + x for x in list(dict.fromkeys(x for q in M_ for x in ASK[q["key"]]))[:3]]
+    o += ["", "WHAT I WROTE", "- docs/report/measured/FACTS.html: one page to write from, the picture \"Is it normal?\", the plan", "- docs/report/measured/LOGBOOK_FACTS.html: the facts of each test for the logbook, one page each. Not the student's text: the boxes for the own words are empty", f"- Your plan now: {PLANS[plan]}" if plan and "drill" in mine else f"- What changes in the plan: {next(q['scoop'] for q in M_ if q.get('scoop'))}" if any(q.get("scoop") for q in M_) else "- The plan does not change through this test." + (f" It stays {PLANS[plan]}" if plan else " The drill by hand decides it."), "- The report: a table before Appendix D. Its PDF: the same command with --pdf"]
+    if trouble: o.append("- " + trouble)
+    elif os.path.exists(os.path.join(P.guess, "RESULT.md")) and not any(q.get("early") or q.get("damp") for q in M_): o.append("- How good our guesses were: docs/report/predictions/RESULT.md")
+    if any(q["key"] == "garden" and not q["early"] for q in M_): o.append(f"- The page \"Is my number normal?\" to print, with these pulls: {NORMAL}")
+    if still: o.append(f"- FOR THE CHAT: the report still says in line {', '.join(map(str, still[:6]))} that nothing was tested. Read it first: change it only if this test makes it untrue. Then write only: \"{' and '.join(q['title'] for q in M_)}: tried on {M_[0]['day']}, the numbers stand before Appendix D.\"")
+    return "\n".join(o + ["- Wrong file? python3 scripts/after_a_test.py --undo", "", "I do not write the competition text. These are facts and questions, the words are the student's."])
+NORMAL = "python3 docs/report/is_it_normal/make_page.py"      # only named, not run: it writes beside itself, --undo could not take that back, and it needs a browser program
 def undo(root):
-    P = Places(root); N_ = sorted(int(x) for x in os.listdir(P.undo) if x.isdigit()) if os.path.isdir(P.undo) else []
+    P = Places(root); pulls = sha(P.garden); N_ = sorted(int(x) for x in os.listdir(P.undo) if x.isdigit()) if os.path.isdir(P.undo) else []
     if not N_: raise Stop("There is nothing to take back.")
-    n = back(P, os.path.join(P.undo, str(N_[-1]))); return f"Taken back: {', '.join(n) or 'the last run'}. Everything is as it was before. Your own file is untouched." + (f" {len(N_) - 1} older run{'s' if len(N_) > 2 else ''} could be taken back too." if len(N_) > 1 else "")
+    n = back(P, os.path.join(P.undo, str(N_[-1]))); return f"Taken back: {', '.join(n) or 'the last run'}. Everything is as it was before. Your own file is untouched." + (" Did you draw the page \"Is my number normal?\" already? Then draw it once more: " + NORMAL + "." if sha(P.garden) != pulls else "") + (f" {len(N_) - 1} older run{'s' if len(N_) > 2 else ''} could be taken back too." if len(N_) > 1 else "")
 def main(argv=None):
-    a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); a.add_argument("files", nargs="*"); a.add_argument("--undo", action="store_true"); a.add_argument("--look", action="store_true"); a.add_argument("--replace", action="store_true"); a.add_argument("--pdf", action="store_true"); a.add_argument("--day"); a.add_argument("--root", default=CODE, help=argparse.SUPPRESS); o = a.parse_args(argv)
+    a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); a.add_argument("files", nargs="*"); a.add_argument("--undo", action="store_true"); a.add_argument("--look", action="store_true"); a.add_argument("--replace", action="store_true"); a.add_argument("--pdf", action="store_true"); a.add_argument("--day"); a.add_argument("--ground"); a.add_argument("--empty", choices=sorted(EMPTY)); a.add_argument("--root", default=CODE, help=argparse.SUPPRESS); o = a.parse_args(argv)
     try:
-        if o.undo: print(undo(o.root)); return 0
+        if o.undo: print(undo(o.root) + ("" if o.pdf else " The PDF of the report was made with --pdf? Then once more: python3 docs/report/make_report.py --pdf-only")); return 0
+        if o.empty: print(EMPTY[o.empty], end=""); return 0
         if not o.files: print(__doc__); return 2
-        print(run(o.files, os.path.abspath(o.root), o.look, o.replace, o.day))
-        if o.pdf and not o.look: r = subprocess.run([sys.executable, os.path.join(o.root, "docs/report/make_report.py"), "--pdf-only"], capture_output=True, text=True); print("The PDF of the report is new." if not r.returncode else "The PDF could not be made: " + (r.stderr.strip().splitlines() or ["no reason given"])[-1])
+        print(run(o.files, os.path.abspath(o.root), o.look, o.replace, o.day, o.ground))
+        if o.pdf and not o.look: made = os.path.join(o.root, "docs/report/GrappStar_Report.pdf"); old = os.path.getmtime(made) if os.path.exists(made) else 0; r = subprocess.run([sys.executable, os.path.join(o.root, "docs/report/make_report.py"), "--pdf-only"], capture_output=True, text=True); print("The PDF of the report is new." if not r.returncode else "The PDF of the report is new, but one of the other papers was not made: " if os.path.exists(made) and os.path.getmtime(made) > old else "The PDF could not be made: " + (r.stderr.strip().splitlines() or ["no reason given"])[-1])
         return 0
     except Stop as e: print("STOP. " + str(e)); return 1
 if __name__ == "__main__": sys.exit(main())

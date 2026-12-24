@@ -1,4 +1,4 @@
-# KEDGE dart bench test (firmware v5.0, dart v37)
+# KEDGE dart bench test (firmware v5.1, dart v37)
 
 Goal: every motor turns the right way and stops on its own, both sensors work, the current limits are real numbers, the
 dart rights itself from its back and its sides, and one full anchor and release runs on soil. About 1 hour.
@@ -18,10 +18,10 @@ Monitor, **115200 baud**, "No line ending". Type a letter and press Enter.
 
 | Check | Do | Good (bare board) | If not |
 |---|---|---|---|
-| Is it alive, and which version? | type `h` | two lines of keys, the first starting `KEDGE v5.0 (v37) ready.` | silent: other port, 115200, tap the tiny R button. An older number: flash again |
+| Is it alive, and which version? | type `h` | two lines of keys, the first starting `KEDGE v5.1 (v37) ready.` | silent: other port, 115200, tap the tiny R button. An older number: flash again |
 | What does it feel? | type `z` | `0 device(s). Expect 0x40 ...`, then `stop` (it stops the motors before it looks) | a wired dart shows `0x40` and `0x4a` or `0x4b` |
 | Does it answer stop? | type `s` | `stop` | |
-| Does the page open? | phone: WiFi `KEDGE`, password `grappstar` ("no internet" is normal), open `http://192.168.4.1` | heading `KEDGE dart v5.0 (v37)`; `IDLE`, `INA219 MISSING`, `BNO085 MISSING` (`rail -1.00 V` and `battery unknown` are normal here) | antenna not clicked on; turn mobile data off |
+| Does the page open? | phone: WiFi `KEDGE`, password `grappstar` ("no internet" is normal), open `http://192.168.4.1` | heading `KEDGE dart v5.1 (v37)`; `IDLE`, `INA219 MISSING`, `BNO085 MISSING` (`rail -1.00 V` and `battery unknown` are normal here) | antenna not clicked on; turn mobile data off |
 | Does the phone's STOP arrive? | press **STOP** on the page | a **new** line `stop` comes in the Serial Monitor | |
 
 On a bare board the line `I2C bus stuck: recovered (9 clocks, Wire restart)` comes again every few seconds. That is right: it looks
@@ -141,7 +141,8 @@ does not run any motor now: battery unplugged, look at wires 23 and 24, then wit
 ## Step 3. Pods (DRV#1 A)
 
 1. **Open dart:** a finger on top of the deploy motor, a dot of marker on the end of its shaft. Hold `pods down` (key `1`) for 1 s: the
-   shaft turns **anticlockwise** seen from the left. `current` while it runs free: about 20 to 30 mA. Wrong way: battery
+   shaft turns **anticlockwise** seen from the left. `current` while it runs free: about 20 to 30 mA. **It turns, but `current` stays under 15 mA, or it stops by itself after 0.8 s with `draws no current`:
+   the current sensor is bridged (wire 9 on VIN-, or solder between VIN- and VIN+), not the motor wire. Battery unplugged, repair it before any other step: the stops at a blocked motor do not work.** Wrong way: battery
    unplugged, swap wires 39 / 40 at DRV#1 AOUT1 / AOUT2, never the firmware.
    The rest of this step is for the **closed dart**: key `1` swings the drills **down**. Lift the dart off the table for this: on a table the tips
    push the tail up and the numbers below come out wrong.

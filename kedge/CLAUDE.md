@@ -99,7 +99,7 @@ Measured currents at 8 V (bench, INA219)
 | OTOTEC 2S 8 A stick BMS 40.8x8x2.1 | 1 | ordered 24 Oct |
 | HIBATT IMR 18350 | 2 | in hand (one wrap re-taped) |
 | XTAR MC2 charger | 1 | in hand |
-| N20 right-angle worm 12 V | 3 needed | 2 in hand, BUY ONE MORE (foot) |
+| N20 right-angle worm 12 V | 2 since v37 (deploy, leg; the foot is gone) | 2 in hand, no spare, nothing more is bought |
 | Straight gearmotor M3x56 threaded shaft 100 rpm | 2 | 3 in hand |
 | F693ZZ | 1 | in the kick ear (v32/v33 drills use none) |
 | M3 nut | 2 | v33: one per drill auger, pressed in the hex pocket at the end of the hub bore (no nylocs any more); threadlocker on the drill shafts |

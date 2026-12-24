@@ -1,6 +1,6 @@
 # The student's folder
 
-**Print `0_THE_THIN_FOLDER.pdf`: 12 pages, all you need until 15 January.** Only Diamond, not Conrad? One more sheet, two sides: `0_ONLY_DIAMOND_one_more_page.pdf`. You begin on 27 December or later, or have little time? `0_YOU_BEGIN_LATER_one_page.pdf`. The six folders are for whoever wants to know more. Open folder `1_NOW_the_first_three_days` first, leave the others closed until their first page says so.
+**Print `0_THE_THIN_FOLDER.pdf`: 12 pages, all you need until 15 January.** Only Diamond, not Conrad? One more sheet, two sides: `0_ONLY_DIAMOND_one_more_page.pdf`. You begin on 27 December or later, or have little time? `0_YOU_BEGIN_LATER_one_page.pdf`. Before the first test, 3 minutes: `0_OUR_GUESSES_sign_before_the_first_test.pdf`. Only one free hour in the garden: `0_ONE_HOUR_in_the_garden.pdf`. A printed piece in your hand and you do not know its name: `0_WHICH_PIECE_IS_THIS.pdf`, print it at 100 %, lay the piece on the picture. The six folders are for whoever wants to know more. Open folder `1_NOW_the_first_three_days` first, leave the others closed until their first page says so.
 
 - `1_NOW_the_first_three_days`: open it today
 - `2_AFTER_THE_DRILL_TEST`: open it when the drill test (folder 1_NOW_the_first_three_days, file 05_Does_one_drill_bite) is done

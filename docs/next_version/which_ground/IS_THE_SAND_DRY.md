@@ -2,7 +2,7 @@
 
 24 December 2026, for a beach in the north of Sydney in January. Nothing was measured by us.
 
-**Answer: expect no.** Sand that nobody has turned over is dry only a few centimetres deep some days after rain, and it rains there on about 12 days of a January. No rule at home can say yes. It can only say "surely not". **The hole decides: dig one with your hand the day before.**
+**Answer: expect no. For the cart that no longer matters, see the end.** Sand that nobody has turned over is dry only a few centimetres deep some days after rain, and it rains there on about 12 days of a January. No rule at home can say yes. It can only say "surely not". **The hole decides: dig one with your hand the day before.**
 
 ## The rule for home (CALCULATED, then rounded)
 
@@ -27,8 +27,11 @@ Sum: [dry_sand.py](dry_sand.py), all lines [dry_sand.txt](dry_sand.txt). It is a
 - **Rain:** the Bureau of Meteorology's monthly summaries of [2018](https://www.bom.gov.au/climate/current/month/nsw/archive/201801.sydney.shtml) and [2020](https://www.bom.gov.au/climate/current/month/nsw/archive/202001.sydney.shtml) give 12 rain days as the January average, and about 100 mm (2018). Taken from search results: the tables themselves did not open for us.
 - **Not found:** any measured depth of dry sand on a Sydney beach.
 
-## So what helps the sand morning? Three ways, for somebody to decide
+## What we do about it (decided 24 December, before any pull)
 
-1. **Ask for less.** 18 cm was written for the scoop and the stick. The wheels of the cart stand about 5 cm deep. My judgement: 10 cm would do for the cart alone. That needs the owner of the sand sums, and the programs say "damp" under 18.
-2. **Make dry sand.** Scrape the dry top 3 to 4 cm of about 3 square metres into one trench 1 m x 40 cm x 20 cm. One trench is enough: the page already allows to turn an old lane over again. About 20 minutes (a guess). Its walls are damp, nobody knows how much that matters.
-3. **Sand under a roof:** a covered sandpit or sand court. Ask.
+- **The cart needs 12 cm, not 18.** Under the printed cart the sand gives way about 9 cm deep, under a toy with 2 to 3 cm wide wheels 10 to 13 ([how_deep.txt](how_deep.txt), calculated). 10 would only just do.
+- **One trench for all pulls:** 120 x 50 x 12 cm = 72 litres, about 110 kg. Dry top aside first, damp sand out, then filled with the dry top sand from around it: 1 to 2 square metres when the dry top is 3 to 4 cm thick. 20 to 40 minutes for two (a guess), and 2 x 72 litres moved, not 8 x 80 turned over.
+- **It is the better test too:** every pull has the same sand. What differs is only how well it was stirred.
+- **What it may say:** "12 cm of dry sand over damp sand". The damp floor is firmer, so the cart comes out a bit easier, if at all (a guess). **A "none" is worth more than a "possible".**
+- **So the rule for the cart is: is the TOP dry?** Rain in the night: no. One sunny day after a little rain is enough for 2 to 3 cm.
+- **The scoop needs 18 cm.** No scoop in shallow sand: for the scoop the answer above stays "expect no".

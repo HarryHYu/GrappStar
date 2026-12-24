@@ -3,6 +3,9 @@
 24 December 2026. Read from the code and the papers. No limit was changed. Every number is calculated or set by us, none is
 measured. 1 kg on the luggage scale is about 9.8 N.
 
+**Decided on 24 December: one limit, 4 kg (40 N), for as long as the dart's drills are in the ground.** The rover program now
+keeps it: see the end.
+
 ## Programs
 
 | Limit | N | kg | Where |
@@ -13,7 +16,8 @@ measured. 1 kg on the luggage scale is about 9.8 N.
 | Launcher: coming home, last 1.5 m | 20 | 2.0 | `config.h` `approachN` |
 | Launcher: gentle wind-in, default and most | 6 and 12 | 0.6 and 1.2 | `config.h` `creepMaxN`, `creepMaxNCap` |
 | Launcher: winding in by hand (jog) | 10 | 1.0 | `config.h` `jogMaxN` |
-| Rover: tow limit (page: 1 to 50) | 40 | 4.1 | `mission.py` `tow_limit_n` |
+| Rover: tow limit (page: 1 to 40) | 40 | 4.1 | `mission.py` `tow_limit_n`, `pull_ceiling_n` |
+| Rover: the most, with the drills proven (off) | up to 50 | 5.1 | `serve --drills-proven "DAY KG"` |
 | Rover: while the tipping test is missing | 15 | 1.5 | `untested_tow_n` |
 | Rover: after the tipping test | two thirds of the tipping pull | | `TIP_SHARE` |
 | Rover: check pull | 15 | 1.5 | `check_n` |
@@ -43,14 +47,13 @@ measured. 1 kg on the luggage scale is about 9.8 N.
 | 5 N when the arms are not down | **yes** |
 | Rope while drilling, 2 to 3 N | **yes**, except the program's first 8 cm at 4 N |
 | Check pull 15 N, the 1.5 kg step of the card | **yes**, but the card looks at the stick there (one drill alone) and the program cannot |
-| The hardest pull | **no** |
+| The hardest pull, 4 kg (40 N) | **yes**, since the decision of 24 December |
 
-**The one real disagreement.** The papers stop this dart at 4 kg (39 N). The winch pulls 40 N (4.1 kg) as it is set, and the
-rover's page lets a student type up to 50 N (5.1 kg). The launcher's pull is worked out from the motor current and has never been
-compared with a scale, so the true pull may be more. `TEST_PLAN.md` asks for 80 % of your own measurement, but no program knows
-that number unless a person types it.
+**What changed in the rover program.** The page and `--tow-limit` take 40 N at most, and say why. No pull of the rover goes
+over it. 50 N is possible only with `serve --drills-proven "DAY KG"` (the day and the kilos the drills held on the luggage
+scale); it is off as delivered. The launcher program is not changed: it still takes up to 50 N if something else asks.
 
-**Proposed, not done:** until the dart has held 4 kg by hand and the launcher's pull is calibrated, set the rover's tow limit to
-80 % of the hand result (31 N after a full 4 kg), and do not let the page go over 39 N. The launcher program stays as it is.
+**Still open:** the launcher's pull is worked out from the motor current and has never been compared with a scale, so the true
+pull may be more than 40 N.
 
 A sliding dart at 25 N (an open point in `HARD_GROUND.md`) is inside both limits: no limit protects against it. Watch the dart.

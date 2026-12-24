@@ -1,0 +1,15 @@
+id,value,tries,note
+EXPECT-ordinary-150-A,7,3,PRETEND
+EXPECT-ordinary-150-B,7,3,PRETEND
+FLAT-ordinary-150-A,6,3,PRETEND
+FLAT-ordinary-150-B,6,3,PRETEND
+EXPECT-wrongway-A,5,3,PRETEND
+EXPECT-wrongway-B,5,3,PRETEND
+EXPECT-ordinary-1000-A,23,3,PRETEND
+EXPECT-ordinary-1000-B,23,3,PRETEND
+DOOR-yes,0,1,PRETEND
+DRILLPULL-1000,0.3,3,PRETEND
+GARDEN-thick_stick-settled_soil,8.4,12,PRETEND
+GARDEN-long_screw-settled_soil,6.5,12,PRETEND
+GARDEN-middle_stick-settled_soil,7.1,12,PRETEND
+GARDEN-long_screw_by_middle_stick-settled_soil,0.91,12,PRETEND

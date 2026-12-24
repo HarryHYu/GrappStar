@@ -74,7 +74,7 @@ for (const q of C.QUESTIONS) {
 }
 const words = ['content.js', 'sums.js', 'draw.js', 'app.js', 'page.html'].map(here).join('\n');
 ok(!/[\u2013\u2014]/.test(words.replace(/\[−–\]/g, '')), 'no long dashes');
-for (const [re, what] of [[/\bD\d\d\b/, 'part code D..'], [/\bv3\d\b/, 'version code'], [/\bM[2-5] ?x/, 'screw code'], [/\bN20\b|\bESP32\b|\bPLA\b|\bTPU\b|\bPPA\b/, 'code of a motor or plastic'], [/\b(alert|confirm|prompt)\(/, 'browser dialog'], [/https?:\/\/(?!www\.w3\.org)/, 'address on the net'], [/\bfetch\(|XMLHttpRequest|WebSocket|sendBeacon/, 'network call'], [/40 ?% less|stuck every week/, 'a claim that was dropped'], [/@[a-z]+\.[a-z]/i, 'mail address']])
+for (const [re, what] of [[/\bD\d\d\b/, 'part code D..'], [/\bv3\d\b/, 'version code'], [/\bM[2-5] ?x/, 'screw code'], [/\bN20\b|\bESP32\b|\bPLA\b|\bTPU\b|\bPPA\b/, 'code of a motor or plastic'], [/\b(alert|confirm|prompt)\(/, 'browser dialog'], [/https?:\/\/(?!www\.w3\.org|doi\.org)/, 'address on the net'], [/\bfetch\(|XMLHttpRequest|WebSocket|sendBeacon/, 'network call'], [/40 ?% less|stuck every week/, 'a claim that was dropped'], [/@[a-z]+\.[a-z]/i, 'mail address']])
   { const m = (words.replace(/['"]http:\/\/www\.w3\.org[^'"]*/g, '')).match(re); ok(!m, `${what}: ${m}`); }
 
 // ---- 5. the built page

@@ -12,7 +12,7 @@ ROPE PULL AT WHICH EACH PLACE REACHES ITS LIMIT, N on the rope, both drills hold
 WHAT 4 kg ON THE PLASTIC DART SAY ABOUT 8 kg ON THE BLACK ONE
    rope post: 40 N use 43 % of the PLA's limit, 80 N use 65 % of the black one's. To say the same the plastic post would have to hold 60 N
    sleeve: old PLA at 40 N 99 %, black at 80 N 125 %
-   pull ALONG the drill (second evening, number 6), 2 kg: ring behind the groove 0.59 MPa across the layers. The real load is SIDEWAYS: 14.9 MPa at 4 kg of rope
+   pull ALONG the drill (second evening, number 11), 2 kg: ring behind the groove 0.59 MPa across the layers. The real load is SIDEWAYS: 14.9 MPa at 4 kg of rope
 
 THE ROPE STOPS THE DART IN FLIGHT (a knot, a loop on the drum, the end of the rope)
    4.2 m/s: after 2 m of rope 238 N, after 5 m of rope 151 N, after 8 m of rope 119 N   (post: limit black 124 N, PLA 93 N)

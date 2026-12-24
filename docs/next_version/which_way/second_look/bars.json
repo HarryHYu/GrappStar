@@ -1,0 +1,29 @@
+{
+ "base": 58.17175,
+ "rows": [
+  [
+   "pull with turning wheels: 0.2 | 0.6 of the weight in the middle",
+   40.01125,
+   73.756,
+   "guess"
+  ],
+  [
+   "the scoop digs in: 100 | 10 of 100",
+   52.6525,
+   86.04899999999999,
+   "calculated, one of four starting guesses"
+  ],
+  [
+   "scoop holds: 1.4 times | 0.7 times",
+   47.56125,
+   72.65025,
+   "calculated"
+  ],
+  [
+   "screw at its depth: 2 times | a quarter (low sum)",
+   52.198750000000004,
+   62.87075,
+   "calculated"
+  ]
+ ]
+}

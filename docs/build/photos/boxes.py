@@ -10,7 +10,7 @@ H = os.path.dirname(os.path.abspath(__file__))
 THIN, OUT = os.path.join(H, "..", "thin", "THIN_FOLDER.pdf"), os.path.join(H, "boxes.json")
 # the words of the page in reading order, "_" is a blank line to write on: that is how the names are tied to the words
 LINE = "Date _ 2 litres showed _ kg / lb (circle it) Cart and load _ kg Dry down to _ cm Wheels _ cm high, _ cm wide"
-MACHINE = "T, middle one _ + helper's push _ = _ kg."
+MACHINE = "of five: the third) _ + helper's push _ = _ kg."
 TABLE = r"Highest kg, in this order first round 1 round 2 round 3 round 4 round 5 round 6 last pull ((?:[LFT] ){8})Extra, at the end S one pull with the wooden stick, a hint"
 KIND = dict(L="locked", F="free", T="turned")                                       # the letter printed in front of each line of the table
 TOP, BOTTOM = ["date", "litres", "load", "dry", "high", "wide"], ["middle", "push", "sum"]

@@ -32,7 +32,7 @@ M("home", "What are you doing today?", [
     ("The launcher or the rover computer", "l_whole", "m_lr")])
 M("m_dart", "The dart: what is wrong?", [
     ("Building the plastic dart in one evening, no motors", "v_12", "m_eve"),
-    ("The second evening: ten small tries with it", "v_06", "m_ev2"),
+    ("The second evening: ten things to press and pull", "v_06", "m_ev2"),
     ("Light, WiFi, motors, battery", "b_boards", "m_elec"),
     ("Something is stuck, loose or wobbles", "d_drills", "m_mech"),
     ("Garden test: the dart did not do its job", "t_field", "m_gard")])
@@ -368,14 +368,14 @@ Q("dl3", "Is the board set to XIAO_ESP32S3?", "Tools, Board. (The launcher's com
 E("dl3n", "Choose the right board", ["Tools, Board, esp32, <b>XIAO_ESP32S3</b>.", "Is esp32 missing in the list? Tools, Board, Boards Manager: install <b>esp32 by Espressif Systems</b>."], [("RD", "install **esp32 by Espressif Systems** (3.3.x)")], still="dl4", st=USB)
 E("dl4", "Start the board in loading mode", ["Close the Serial Monitor.", "Hold the tiny button <b>B</b>, tap <b>R</b>, let go of B.", "Load again. Then tap R once."], [("RD", "hold the tiny **B** button on the XIAO, tap **R**, let go of B, upload again, then tap R once")], st=USB, still="du4")
 Q("de1", "Is it set to 115200, and is the right port chosen?", ["Serial Monitor: 115200 baud, No line ending.", "Tools, Port: the line that goes away when you pull the cable."], "de2", "de1n", "de1n", [("RD", "Tools > Serial Monitor, 115200 baud, \"No line ending\", tap R")], st=USB)
-E("de1n", "Set both, then tap R", ["Port, 115200 baud, then tap the tiny button R on the small computer.", "You must see <code>KEDGE v5.0 (v37) ready.</code> A higher number is fine."], [("RD", "KEDGE v5.0 (v37) ready."), ("EB", "a higher number is fine")], still="de2", st=USB)
+E("de1n", "Set both, then tap R", ["Port, 115200 baud, then tap the tiny button R on the small computer.", "You must see <code>KEDGE v5.1 (v37) ready.</code> A higher number is fine."], [("RD", "KEDGE v5.1 (v37) ready."), ("EB", "a higher number is fine")], still="de2", st=USB)
 Q("de2", "Tap the tiny button R. Does text appear now?", "R is one of the two tiny buttons beside the USB socket.", "de2y", "dl3", "dl3", [("EB", "Blank monitor: right port, 115200, tap R.")], st=USB, pic="b_x5gnd")
 E("de2y", "It works. You only missed the first line", "The start text comes once, just after the start.", [("EB", "wrong port or baud; missed the start text")], kind="ok", st=USB)
 
 Q("dw1", "Is a light on at the small computer?", "Loop plug in, USB out. Wait 10 seconds.", "dw2", "dk1", "dw2", [("EB", "check the XIAO LED, the antenna; USB serial output"), ("BT", "the page comes back within about 10 s")], st=ON, pic="b_loopplug")
 Q("dw2", "Is the small flat antenna clicked onto the small computer?", "A thin wire with a tiny round metal click, and a flat sticker at its end. Loop plug out before you touch it.", "dw3", "dw2n", "dw2n", [("EB", "XIAO not running, or its FPC antenna is off")], st=OFF)
 E("dw2n", "Click the antenna on", ["Loop plug out.", "Set the tiny round end straight on the round socket and press until it clicks.", "Loop plug in. Look for KEDGE again, phone 1 m away."], [("EB", "Click the FPC antenna onto the u.FL socket before any WiFi test")], still="dw3", st=OFF)
-Q("dw3", "With the USB cable: does it write KEDGE ready?", "Loop plug out, USB in. Serial Monitor 115200, tap the tiny button R.", "dw3y", "dw3n", "dw3n", [("RD", "KEDGE v5.0 (v37) ready."), RULE], st=USB)
+Q("dw3", "With the USB cable: does it write KEDGE ready?", "Loop plug out, USB in. Serial Monitor 115200, tap the tiny button R.", "dw3y", "dw3n", "dw3n", [("RD", "KEDGE v5.1 (v37) ready."), RULE], st=USB)
 E("dw3y", "The program runs. Look at the phone", ["Turn the phone's WiFi off and on, 1 m from the dart. The name is <b>KEDGE</b>.", "Still nothing: antenna or its tiny socket is damaged. Try the spare small computer alone on the USB cable: its name must appear."], [("EB", "your phone sees the WiFi network `KEDGE`")], st=USB)
 E("dw3n", "The program is not on it", ["Loop plug out, USB in.", "Load the dart program again."], [("RD", "File > Open `firmware/dart/kedge_dart/kedge_dart.ino`")], still="dl1", st=USB)
 Q("dg1", "Is the phone in the WiFi KEDGE?", "Look in the phone's settings. Password: <code>grappstar</code>.", "dg2", "dg1n", "dg1n", [("RD", "join WiFi `KEDGE`, password `grappstar`")], st=ON, pic="t_wifi")

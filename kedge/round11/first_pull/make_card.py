@@ -20,7 +20,7 @@ pic = """<svg width="182mm" height="34mm" viewBox="0 0 728 136" font-family="Lib
 <circle cx="300" cy="118" r="8" fill="#fff" stroke="#000" stroke-width="1.6"/><text x="314" y="122">adult, 2 m to the side. Nobody in the grey strip (1 m each side)</text></svg>"""
 row = lambda k, look: f"<tr><td><b>{k}</b></td><td>{look}</td><td></td><td></td></tr>"
 page = f"""<h1>The strong black dart: its first real pull in the ground</h1>
-<p>About 40 minutes, two people, one of them an adult. <b>Never more than 4 kg.</b> Nothing here was tried before: all numbers are calculated or simulated.</p>
+<p>About 40 minutes, two people, one of them an adult. <b>Never more than 4 kg (40 N).</b> Nothing here was tried before: all numbers are calculated or simulated.</p>
 <div class=two><div><h2>Before. One box empty? Then not today</h2><ul class=t>
 <li>{B} The cable plans are there, an adult shows the spot</li><li>{B} Black layers: the small piece did not peel apart</li><li>{B} Drills: both held 5 kg in the bucket, all four sides</li><li>{B} Leg held the bottle, rope held 8 kg by hand</li>
 <li>{B} It has drilled itself in once, with no pull after it</li><li>{B} The scale's number does not freeze while you pull</li><li>{B} Settled, moist soil. Not dry sand on the first day</li><li>{B} The dart lay in the shade, not warm in your hand</li></ul></div>

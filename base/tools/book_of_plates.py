@@ -122,7 +122,7 @@ T = dict(
                    "Bumpers onto the ears, **1 screw each**. Yoke onto the sled, **4 screws** from below. Thin vaseline under the sled.",
                    "Gap of the big gear up. Sled in from the REAR, round nose first, teeth down, to the front. Tape it there.",
                    "Tape the line to the drum. Square blocks with vaseline into the WINCH. Winch onto the rear end, six sided end to the RIGHT, **2 screws**. Tape off.",
-                   "Extension and crank on, **1 screw each**. Keep a hand on the launcher, it has no deck yet."],
+                   "Extension and crank on, **1 screw each**. Keep a hand on the launcher, it has no deck yet. When you put it away: **crank off.** On the extension its tongue stays bent and gets tired."],
             test=["The sled slides down by its own weight. Tight at the joint: loosen all 8 side screws, move it, tighten evenly.", "Crank counter-clockwise: the sled goes back. Let go half way: **nothing moves.**", "Turn on: the sled comes free and stays at the rear. **Push it to the front with your hand**, then again. Ten times.",
                   "Yoke between the two lines: red bar into the window **just in front of the yoke**. No free window: no hand goes near."],
             pics=["mark"], black="the yoke"),

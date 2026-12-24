@@ -62,7 +62,7 @@ P("Start here: all you need until ~15~ January", """
 P("Safe: read once, lies there on every test day", """
 <table class=two>
 <tr><td><b>Never alone.</b> Somebody is near. Phone with you.<td><b>Glasses on</b> when you pull, hammer, cut, clip wire, solder.
-<tr><td><b>Before anything goes into the ground:</b> the cable plans are there (byda.com.au) and an adult shows the spot, [[line]] m from every likely line. Until then nothing deeper than [[deep]] cm. Or a bucket of soil.<td><b>Pulling: nobody in line with the cord.</b> Never the cord round a hand. Your ~1~ mm line, never nylon, no elastic. No line? A cord of which ~2~ m get less than [[cordcm]] cm longer at [[cord5]] kg. Nothing behind you. Who watches: [[away]] m away.
+<tr><td><b>Before anything goes into the ground:</b> the cable plans are there (byda.com.au) and an adult shows the spot, [[line]] m from every likely line. Until then nothing deeper than [[deep]] cm. Or a bucket of soil.<td><b>Pulling: nobody in line with the cord.</b> Never the cord round a hand. Your ~1~ mm line, never nylon, no elastic. No line? A cord of which ~2~ m get less than [[cordcm]] cm longer at [[cord5]] kg. A knot, a cut or fluff in it: another one. Nothing behind you. Who watches: [[away]] m away.
 <tr><td><b>Over [[adult]] kg: an adult is there,</b> and a small towel hangs over the middle of the cord.<td><b>White plastic, a crack, a cord that frays:</b> cord slack, stop, write it on the form.
 <tr><td><b>Outside from [[am]] to [[am2]] in the morning, or after [[pm]] in the afternoon.</b> Hat, sun cream, water. [[hot]] °C or more: not today.<td><b>Points are sharp:</b> the other hand is never in front. Knife: cut away from your hand. Hammer: nobody else within reach.
 <tr><td><b>Printer: somebody is at home and awake until the print ends.</b> Over ~4~ hours: start at [[seven]] in the morning. Shorter prints: page ~1~ says how long, start them so that they end before you sleep. Smoke alarm in the room.<td><b>Soldering iron:</b> only in its stand, window open, an adult knows. Plug out at the end.
@@ -90,19 +90,19 @@ P("For a parent", """
 <h2>Today and tomorrow, about an hour</h2>
 <ol><li><b>Two competitions, Conrad and Diamond.</b> Did your child ask the Conrad organiser about the help of the AI tool? Without a yes there is no Conrad.
 <li><b>Show a spot</b> without pipes or cables. Or a bucket of soil.
-<li><b>Send a request at byda.com.au</b> today, opening the page is not enough. It needs some days, Monday ~28~ is a holiday. Before you know what lies there: the small drill [[deep]] cm deep at most, all else in a bucket, and the garden waits.
+<li><b>Send a request at byda.com.au</b> today, opening the page is not enough. It needs some days, Monday ~28~ is a holiday. Before you know what lies there: nothing deeper than [[deep]] cm, or a bucket of soil, and the garden mornings wait.
 <li><b>Read page ~2~.</b> Then the letter to the police: ask your child for it (docs/student, folder ~1~, file ~08~). <b>First ask a lawyer or a free legal line,</b> then sign and send it. No hurry.</ol>
 <h2>When you are needed</h2><table class=plan><tr><th>Day<th>What<th>You
-<tr><td>Sat [[bed1]], Sun [[bed2]] Dec<td>Drill in a bed one spade deep, a thin rod in the soil<td>show the spot. No plans yet: only a bucket
+<tr><td>Sat [[bed1]], Sun [[bed2]] Dec<td>Sat: the small red screw. Sun: drill again<td>Sat <b>there the whole time,</b> Sun show the spot. No plans yet: the red screw waits, the rest [[deep]] cm deep at most, or a bucket
 <tr><td>Mon [[g1]], Tue [[g2]] Dec, early<td>Garden: [[pulls]] pulls a morning, up to [[big]] kg<td><b>Only when the cable plans have come. There all the time, about [[ghours]] hours each morning.</b> You work? The next free morning, also ~1~ to ~3~ January. Safety glasses on. In the evening one more person, [[reader]] minutes, reads the kilos from the films
-<tr><td>Sat [[dartday]] Jan<td>The dart is put together, with a knife and a hot iron<td>at home
+<tr><td>Sat [[dartday]], Sun ~3~ Jan<td>The dart is put together, with a knife and a hot iron<td>at home
 <tr><td>Wed [[go]] Jan, evening<td>Conrad, go or no go<td>decide with them
-<tr><td>Sun [[sandday]] Jan, early<td>Sand: a stuck cart, up to [[cartsand]] kg<td><b>there all the time, about [[shours]] hours</b>
+<tr><td>Sun [[sandday]] Jan, early<td>Sand: a stuck cart, up to [[cartsand]] kg<td><b>there all the time, about [[shours]] hours.</b> And the evening before, about ~2~ hours: the same adult
 <tr><td>On printing days<td>Printer runs, big prints from [[seven]] in the morning<td>somebody is at home and awake until it ends</table>
 <h2>Decide</h2>
 <p><b>Conrad costs US$[[usd]].</b> Six questions on [[go]] January, one bad answer means no: Is the page in order? Did the organiser say yes to the AI help (no answer = no)? Is all there, and their own work? Two real tests? Can everyone explain it? Do you pay? Diamond costs nothing. Read both sets of rules before [[before]] January, also what a parent must sign.</p>
 <p><b>Before [[before]] January:</b> yes or no to face, voice and name in a film online. All drawings already stand open on the internet: ask for the link, look for names, an address, a school.</p>
-<p><b>Buy nothing for the launcher</b> (about A$[[buy]]) before the police have answered. It may count as a firearm or a weapon, we do not know. The dart flies with up to [[joule]] joules, over [[times]] times what a hard toy dart may have: it can blind an eye.</p>
+<p><b>Buy nothing for the launcher</b> (about A$[[buy]]) without a yes from a lawyer and the police. It may count as a firearm or a weapon, we do not know. The dart flies with up to [[joule]] joules, over [[times]] times what a hard toy dart may have: it can blind an eye.</p>
 <p class=w>The big flat battery of the project is never plugged in or charged without you. If it ever swells, hisses, smells or smokes: do not touch it, everybody out, close the door, call ~000~.</p>""", "the project, docs/student, folder 1, file 01")
 
 DR = lambda name, extra="": f"<tr><th>{name}" + f"<td><i class=n></i> mm<br><s></s> going{extra}" * 3
@@ -111,7 +111,7 @@ P("Drill by hand. Two short visits: ordinary ground, dug bed", """
 <p><b>Question: does the drill pull itself in?</b> One big pointed screw of the plastic dart (<b>by hand</b>), the other as spare, kitchen scale, cardboard, ruler, luggage scale, ~1~ m of cord, phone, glasses, garden glove. All ~12~ tries plan ~1~ to ~2~ hours, the rest may wait for another day. <b>Print support on them?</b> Glasses on. First sheet Take_the_supports_off in First_week.zip, page ~1~.</p>
 <p class=f><b>First your guess, before the drill touches the ground.</b> At [[push]] g in ordinary ground, how many of ~3~ go in? <i></i> Date, time, initials: <i class=l></i></p>
 <ol><li><b>Which way?</b> Dents on the thick end: two = turn right, like a clock, one = turn left. "WRONG way round": the other way, on purpose.
-<li><b>Learn the push:</b> cardboard on the scale, scale to zero, press the point on it: [[push]] g. Then [[push3]] kg. <b>Again before every try: eyes shut, press, look.</b> (Not ~300~ g.) <b>Never more than [[handmax]] kg.</b>
+<li><b>Learn the push:</b> cardboard on the scale, scale to zero, press the point on it: [[push]] g. Then [[push3]] kg. <b>Again before every try: eyes shut, press, look.</b> <b>Never more than [[handmax]] kg.</b>
 <li>Draw lots for the next line. Fingers tired? Rest. Film each, ruler in it: shots <b>D</b> ([[push]] g), <b>E</b> ([[push3]] kg), <b>L</b> (you write).
 <li><b>One try:</b> lean the drill about [[lean]] degrees, push along it, turn slowly, always the same push, [[turns]] turns. <b>No cable plans yet: at [[deep]] cm stop, that is enough and a yes. Write [[deep]]~0~, tick "going".</b> "Flat": only about [[flat]] degrees. New spot, [[apart]] cm away (bucket: stir, same spot). Stone, wrong start, push not checked, point snapped: once more beside it (the other drill turns the other way).
 <li><b>Write mm</b> along the drill at [[turns]] turns. Tick "going" if still going, or all the way in ([[full]] cm).
@@ -129,7 +129,7 @@ P("Which door? Lay page 4 beside this page", """
 <tr><th>Print<td>Spares for the garden, nothing new<td>Spares. Four drill ends (only Diamond: after ~15~ January)<td>Spares. Four drill ends (only Diamond: after ~15~ January)
 <tr><th>Tell an adult<td>"One drill, by hand, went in. The motor and the whole dart are not tested."<td>"It goes in with __ g in __ ground, not with __ g in __ ground. We build nothing on it yet."<td>"It did not go in, 0 of __ times. Now we measure why."
 <tr><th>The film says<td>"It went in __ of ~10~ times." Never: "The anchor works."<td>"It went in here, __ of __, and not there, __ of __." Always both<td>"It did not go in, 0 of __ times."</table>
-<p class=w>Behind every door: both garden mornings. No motor, no battery, no black parts before both competitions are handed in. Nothing of the launcher before the police have answered.</p>
+<p class=w>Behind every door: both garden mornings. No motor, no battery, no black parts before both competitions are handed in. Nothing of the launcher without a yes from the police.</p>
 <p>Film <b>I</b>: your best failure, whole, not cut. Rain stopped the test and you must choose? Work as HALF until it is done.</p>""".replace("0 of __", "~0~ of __"), "the project, docs/student, folder 2, files 02 to 04")
 
 TEN = lambda a: "<table class=form><tr><th>" + a + "".join(f"<th>~{i}~" for i in range(1, 11)) + "".join(f"<tr><th>{r}" + "<td><br>" * 10 for r in ("push, g", "mm at [[turns]] turns", "going? yes / no")) + "</table>"
@@ -267,7 +267,7 @@ P("Only Diamond? Lay this page on page ~1~", """
 <p><b>On the official page look for six things and write them into the chat:</b> what the text must say, how long it may be, where to hand in, an account, who signs, what they say about help from an AI tool. The chat has read them, but rules change: only the official page counts.</p>
 <p><b>Film only shots A, D, G, I and N,</b> [[secs]] seconds at most. On your phone already: D = the drill with [[push]] g, G = practice pull P in the garden, I = your best failure. New: A = the dart in your hand, N = a card with your names.</p>
 <p><b>For a parent, instead of page ~3~:</b> there on Thu ~31~, and the whole morning on both sand days. By ~3~ January: yes or no to voice and names in a film online, <b>a friend's parent too.</b> The film must show the names. No? Tell the chat the same day.</p>
-<p><b>Not needed:</b> the mail, US$[[usd]], black parts, a battery, a motor. Drill ends and ribs come after ~15~ January, the launcher after the answer of the police.</p>""", "the project, docs/student, folder 3, files 8 and 9")
+<p><b>Not needed:</b> the mail, US$[[usd]], black parts, a battery, a motor. Drill ends and ribs come after ~15~ January, the launcher only with a yes from the police.</p>""", "the project, docs/student, folder 3, files 8 and 9")
 
 P("Second sand morning: does the scoop hold more than the stuck cart?", """
 <p><b>Also with Conrad,</b> then on ~23~ January.</p>

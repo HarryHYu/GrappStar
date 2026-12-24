@@ -21,14 +21,14 @@ FILMS = {'cut15': 360, 'cut60': 1584, 'turn_dart': 168, 'turn_launcher': 168, 'a
          'i_build_launcher': 288, 'j_gears': 168, 'k_glass': 192, 'm_glass_launcher': 192}
 # second versions (the launcher on a stand-in rover, finer ground): as soon as docs/media/film/NAME2.mp4 is there it takes the place of NAME
 # g_home2 (made again on 24 December) is not used: the dart is tiny in it and hardly anything moves for 5 s; g_home3 (close camera) takes its place
-SECOND = {n: n + '2' for n in ('d_righting', 'b_shot', 'c_flight', 'f_pull', 'h_build_dart', 'i_build_launcher') if os.path.exists(f'{IN}/film/{n}2.mp4')}
+SECOND = {n: n + '2' for n in ('d_righting', 'e_drills', 'b_shot', 'c_flight', 'f_pull', 'h_build_dart', 'i_build_launcher') if os.path.exists(f'{IN}/film/{n}2.mp4')}
 if os.path.exists(f'{IN}/film/g_home3.mp4'): SECOND['g_home'] = 'g_home3'; FILMS['g_home'] = 192
 SHOWN = [n for n in FILMS if n not in ('turn_dart',)]       # turn_dart is only used as a head
 POSTER = {'d_righting': 120, 'g_home': 60 if 'g_home' not in SECOND else 150, 'h_build_dart': 239, 'i_build_launcher': 287, 'j_gears': 96, 'k_glass': 70, 'm_glass_launcher': 0}     # which picture stands there before the film runs
 LIMIT = 2_000_000                                     # bytes for one film
 # the moving head of a page: name on the site : (film, piece of its 1920 x 1080 picture (width, height, left, top) or None, does it run in a circle).
 # Makes films/NAME.mp4, films/NAME_small.mp4 for phones, and NAME.webp, a still of the picture on which the film ends (or begins, if it runs in a circle).
-HEADS = {
+HEADS = {                                              # those made of e_drills keep its first version: the second has a cut in it, and the words lie where its dart is
     'head-dart': ('turn_dart', None, True), 'head-launcher': ('a_draw', None, False), 'head-proof': ('e_drills', None, False), 'head-build': ('i_build_launcher', None, False),
     'head-next': ('e_drills', (1088, 612, 560, 330), False),
 }
@@ -56,9 +56,9 @@ for name, (to, width, q) in CUTOUTS.items():
         im.resize((width, round(width * im.height / im.width)), Image.LANCZOS).save(b, quality=q, method=6)
         print(b, os.path.getsize(b) // 1024, 'KB')
 
-def source(name):
+def source(name, first=False):
     """The finished film, or its pieces if they are all there and newer: [files], or []."""
-    if name in SECOND:
+    if name in SECOND and not first:
         return [f'{IN}/film/{SECOND[name]}.mp4']
     whole, at, out = f'{IN}/film/{name}.mp4', 0, []
     parts = {}
@@ -109,7 +109,7 @@ for name in FILMS:
         print(k, os.path.getsize(k) // 1024, 'KB', flush=True)
 
 for name, (film, box, circle) in HEADS.items():
-    src, b = source(film), f'{OUT}/films/{name}.mp4'
+    src, b = source(film, film == 'e_drills'), f'{OUT}/films/{name}.mp4'
     if not src or not any(newer(f, b) for f in src):
         continue
     cut = 'crop=%d:%d:%d:%d,' % box if box else ''

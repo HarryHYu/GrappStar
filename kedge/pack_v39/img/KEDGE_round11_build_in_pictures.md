@@ -49,7 +49,7 @@ Every building step as a picture. **Orange and yellow** is what goes in now, the
 
 ![The big plate, seen from the front of the printer. The six-sided pieces are all the same, two are spares. In the first build the only small tool you need is the small round post (step 18).](../../out39/review/build/names.jpg "150 mm")
 
-**Third build: the parts come from five smaller files.** The black parts, the covers and the drills look as above. New, and only for the third build:
+**Third build: the parts come from smaller files, the black ones in three goes, the body last.** The black parts, the covers and the drills look as above. New, and only for the third build:
 
 | ![](../pictures/3_dart_soft_parts_TPU.jpg "85 mm") | ![](../pictures/3_dart_key_of_the_ON_plug_PLA.jpg "85 mm") |
 |---|---|

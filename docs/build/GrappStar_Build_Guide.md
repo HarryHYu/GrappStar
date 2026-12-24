@@ -4,7 +4,7 @@ One guide from parts to first mission: print, wire, flash, calibrate, test. Ever
 wiring step starts with the battery unplugged.
 
 
-Built 2026-12-24 17:36 Sydney time from commit `a47e82224`.
+Built 2026-12-24 17:46 Sydney time from commit `65bd3c77c`.
 
 
 How to use it: read section 1 and 2 first, then work through the "Order of work" list in section 1. Where a section
@@ -495,26 +495,33 @@ The order of the first prints is in "Start here" at the front of this guide.
 
 ## Dart prints
 
-**Do not print the strong black dart yet, nor its covers and drills.** They wait for the three photos of the plastic dart (`docs/build/dart_one_evening/DART_ONE_EVENING.pdf`; a size only when a photo is not enough) and lie in the folder `WAIT_for_the_five_sizes`. "Start here" says what is next.
+**Do not print the strong black dart yet, nor its covers and drills.** They wait for the three photos of the plastic dart (`docs/build/dart_one_evening/DART_ONE_EVENING.pdf`; a size only when a photo is not enough) and lie in the folder `WAIT_for_the_five_sizes`. **The black parts come in three goes, the body last: the next go only when the one before fits.** "Start here" says what is next.
 
-The dart's print files (in `kedge/pack_v38`; `KEDGE_round10_what_is_in_each_file.pdf` in that folder shows each one):
+The dart's print files (in `kedge/pack_v39`, round 11 in its folders called `ready`; `KEDGE_round11_what_is_in_each_file.pdf` in that folder shows each one):
 
 | File | Print it now? |
 |---|---|
 | `3_dart_test_build_PLA.3mf` | the whole dart in plastic. **Printed already**, the version before this one (`kedge/pack_v37`). Print this one only when you are told to |
-| `3_dart_soft_parts_TPU.3mf` | yes: the rubbery nose and two battery clamps |
 | `1_dart_fit_test_PLA.3mf` | only if parts of the plastic dart did not fit: it shows which gaps your printer needs |
 | `1_dart_fit_test_socket_piece_only_PLA.3mf` | only if the holes for the white plug sockets were wrong |
 | `1_dart_fit_test_soft_pieces_TPU.3mf` | together with the fit test |
-| `round10_strong_black_parts_PPA-CF.3mf` | **not yet**: the three photos of the plastic dart come first, they decide its gaps |
-| `round10_covers_PETG.3mf` | **not yet**: together with the strong black parts |
-| `round10_drills_PLA.3mf` | **not yet**: after the drill test in the garden and the three photos |
+| `round11_soft_parts_TPU.3mf` | yes: the soft bridge, collar, rings and dummy, with a new nose and clamps |
+| `round11_key_PLA.3mf` | yes: the key of the ON plug, two of them |
+| `round11_try_today_hard_pieces_PLA.3mf` | yes: the small plate, with its own sheet |
+| `round11_try_today_soft_pieces_TPU.3mf` | yes: together with the small plate |
+| `round11_dummy_cell_alone_PLA.3mf` | only if the dummy cell of the small plate is missing |
+| `round11_drills_PLA_only_for_dry_tries.3mf` | **not yet**: only for the new body, dry tries |
+| `round11_drills_PPA-CF.3mf` | **not yet**: after the drill test in the garden and the three photos. Twice, one pair is for the bucket |
+| `round11_covers_PETG.3mf` | **not yet**: together with the strong black parts |
+| `round11_black_1_leg_and_small_pieces_PPA-CF.3mf` | **not yet**: the three photos of the plastic dart come first. Then this is the **first** black go |
+| `round11_black_2_arms_caps_trays_PPA-CF.3mf` | **not yet**: only when go 1 fits |
+| `round11_black_3_LAST_the_body_PPA-CF.3mf` | **not yet, always the last**: only when go 1 and go 2 fit |
 
 What is in them (look up the size or the supports of one part here, nothing to set):
 
 | Dart part | Material | Size on bed mm | g | Supports |
 |---|---|---|---|---|
-| frame | PPA-CF | 141 x 53 x 42 | 48.5 | tree, build plate only, brim 8 mm |
+| frame | PPA-CF | 141 x 53 x 42 | 48.6 | tree, build plate only, brim 8 mm |
 | tail_plate | PPA-CF | 38 x 42 x 4 | 4.2 | none |
 | cover_top | PETG | 8 x 26 x 94 | 6.7 | none, brim 8 mm |
 | hatch | PETG | 25 x 22 x 2 | 0.6 | tree, build plate only |
@@ -526,14 +533,20 @@ What is in them (look up the size or the supports of one part here, nothing to s
 | deck | PPA-CF | 101 x 22 x 1 | 3.0 | none |
 | cell_pad_1 | TPU | 20 x 5 x 3 | 0.2 | none |
 | cell_pad_2 | TPU | 20 x 5 x 3 | 0.2 | none |
+| contact_bridge | TPU | 3 x 13 x 11 | 0.3 | none |
+| spring_collar | TPU | 10 x 13 x 1 | 0.1 | none |
+| cell_ring_1 | TPU | 18 x 18 x 0 | 0.1 | none |
+| cell_ring_2 | TPU | 18 x 18 x 0 | 0.1 | none |
+| on_key | PLA | 14 x 18 x 8 | 0.4 | none |
+| camera_dummy | TPU | 14 x 14 x 19 | 2.5 | none |
 | deck2 | PPA-CF | 99 x 22 x 1 | 2.9 | none |
 | righting_leg | PPA-CF | 130 x 36 x 12 | 4.9 | tree, build plate only, brim 5 mm |
 | leg_coupler_L | PPA-CF | 6 x 6 x 6 | 0.1 | none |
 | leg_coupler_R | PPA-CF | 6 x 6 x 6 | 0.1 | none |
 | drill_leg_L | PPA-CF | 34 x 27 x 19 | 4.3 | tree, build plate only |
-| drill_leg_L_auger | PLA | 19 x 19 x 98 | 7.1 | none, brim 5 mm |
+| drill_leg_L_auger | PPA-CF | 19 x 19 x 98 | 6.9 | none, brim 5 mm |
 | drill_leg_R | PPA-CF | 34 x 27 x 19 | 4.3 | tree, build plate only |
-| drill_leg_R_auger | PLA | 19 x 19 x 98 | 7.2 | none, brim 5 mm |
+| drill_leg_R_auger | PPA-CF | 19 x 19 x 98 | 6.9 | none, brim 5 mm |
 | coupler_L | PPA-CF | 9 x 22 x 8 | 1.5 | none |
 | coupler_R | PPA-CF | 9 x 22 x 8 | 1.5 | none |
 
@@ -783,7 +796,7 @@ Print 2a to 2d in PLA first. If everything fits and the test is passed, print 2e
 7. Slide the new cover over the shaft down onto the gearbox. It must lie on the gearbox's edge all round without being pressed. If it stands off, something under it is too high: stop and send a photo. Then put the old cover screws back, a little at a time, all round. The holes are deep, no finger gets in there: stick each screw on the tool with a dab of vaseline.
 8. You cannot turn the shaft by hand now: the motor's gearbox holds it, and that is right. But it must still wobble a little, and move up and down when you pull and push it: between 0.3 and 1 mm. More: take the cover off and put a thin ring on the shaft (0.4 or 0.8 mm). Nothing moves: do not switch on, loosen the screws and write it down, the cover then has to be thicker.
 9. Red and black wire, a green one taped off. Hands away, battery on for ONE second: the shaft turns evenly. It stops or grinds: battery off, cover off, look.
-10. Slide the motor plate (5) over the shaft onto the cover, flat side to the cover, foot down. Look at the end of the shaft: the long can must point to the RIGHT. (The screws also fit turned by a third, that is wrong.) 3 screws M3 x 8. (A plate from the older file has 6 holes: it is just as good, use every second one.)
+10. **Vaseline on the shaft and into the round hole of the motor plate:** dry, this hole gets hot when the winch pulls. Slide the motor plate (5) over the shaft onto the cover, flat side to the cover, foot down. Look at the end of the shaft: the long can must point to the RIGHT. (The screws also fit turned by a third, that is wrong.) 3 screws M3 x 8. (A plate from the older file has 6 holes: it is just as good, use every second one.)
 11. Screw the foot of the plate onto the board with the 4 wood screws, about in the middle of the board.
 
 ![Cut through the middle: the wheel (white) turns the disc (blue), the ring (yellow) and the shaft (dark).](../../base/stages/2_motor/img/section.jpg "96 mm")
@@ -1227,6 +1240,8 @@ The commands and what the screen must show are in firmware/base/BENCH_TEST.md. D
 
 **A look before every shot:** the spring pins, flat plate tight and every screw in. The LEFT contact lever stands free as long as the half pipe is empty (stuck closed, the base believes a dart is there and shoots empty). **The drum must run free. Test it before the first draw of a day and after every pull:** sled at the front, dart in, then type `{"id":4,"cmd":"jog","dir":1,"ms":800}`. **Once. Not longer and never a second time, or the gear takes the sled.** The sled must still stand at the front. STOP, yellow plug out. Now pull 10 cm of line off the drum by hand: it must run off easily. It does not: **no shot.** Grease the coarse screw and the ring at its end. **And before you wind in:** no loop of line hangs over the rim of the drum. If one does, yellow plug out, lay it back by hand.
 
+**When the winch pulls: 1 minute at most, then 3 minutes rest.** The shaft rubs in the hole of the motor plate, and plain plastic gets soft from about 54 degrees (calculated, never measured). Over 30 degrees in the shade: no pulls.
+
 Stop and send a photo when: the two bits of filament break (they should not, but see the 10 shots above), the current goes over 7 A, the motor gets too hot to touch, a gear jumps a tooth, or anything turns white or cracks. When the dummy flies well every time, use the real dart, first with one spring.
 
 
@@ -1330,7 +1345,7 @@ This sheet is the pin map and the checks. The soldering itself, joint by joint w
 through the dart, number 16 is the diode's own lead at the XIAO. The wire numbers below are its numbers. All are fitted on the first build; only the
 camera's three (20 to 22) may stay out.
 
-**Which body?** Only the **strong black body** (file `round11_strong_black_parts_PPA-CF`) is the NEW BODY (round 11). Any other plastic is the PLASTIC TEST BODY, also with a slot in its tail cover (the small plate has such a cover). It gets the two small motors only and
+**Which body?** Only the **strong black body** (file `round11_black_3_LAST_the_body_PPA-CF`) is the NEW BODY (round 11). Any other plastic is the PLASTIC TEST BODY, also with a slot in its tail cover (the small plate has such a cover). It gets the two small motors only and
 **never a battery cell** (`docs/build/ELECTRONICS_BUILD.md` 4.0 A). This sheet is for it, with the changes in ELECTRONICS_BUILD 4.12.
 For the new body: wire 1 is 40 mm and wire 3 is 65 mm long. The rear plate lies on a soft bridge and must be free to move 1 mm, so wire 3 gets a loose bow and
 solder on its first 3 mm only. A soft ring lies over each cell's rim, on top of the Kapton. A soft collar sits over the battery spring. The ON plug sits in the key with the crossbar.
@@ -1756,7 +1771,7 @@ Write down: **left pod ok / slipped at ____ kg, right pod ok / slipped at ____ k
 
 - It holds: good.
 - It slips with less: stop here and send a photo of both couplers. They are the two round shafts (`coupler_L` and
-  `coupler_R`) in `4_dart_real_black_parts_PPA-CF`, 1.5 g each to print again.
+  `coupler_R`) in `round11_black_1_leg_and_small_pieces_PPA-CF`, 8 g and 51 minutes to print again.
 - Afterwards hold `!` until the pods stop by themselves.
 
 **What a slip looks like later, after a hard landing:** the pods hang a little down (up to 3 cm at the tips) although they
@@ -3630,7 +3645,7 @@ section 2, Stopping). Then read `fault` in telemetry and `why` in `status`. All 
 | Warning `tail_up` after the anchor | the drills are not all the way in, so the tail still stands up | release, choose softer ground, anchor again; no pull on the line |
 | A motor turns the wrong way | Leads reversed | Loop plug out, swap that motor's two wires at its driver (section 6: "Drill direction check", and the table of keys in the dart bench tests); if just one drill is wrong, swap only that drill's two wires |
 | Current trip during anchoring | Stall on a stone, or the trip set too low | Measure the stall currents again (firmware/dart/BENCH_TEST.md) and set them in `kedge_logic.h` |
-| A pod hangs a little low although it is folded | its printed coupler slipped on the motor shaft in a hard landing | hold `!` until the pods stop; still low: print `coupler_L` / `coupler_R` again (they are in `4_dart_real_black_parts_PPA-CF`). It can still anchor like that |
+| A pod hangs a little low although it is folded | its printed coupler slipped on the motor shaft in a hard landing | hold `!` until the pods stop; still low: print `coupler_L` / `coupler_R` again (they are in `round11_black_1_leg_and_small_pieces_PPA-CF`). It can still anchor like that |
 | INA219 or BNO085 not found | I2C wiring | `z` key scans; SDA and SCL must not be swapped |
 
 # 14. Measure list

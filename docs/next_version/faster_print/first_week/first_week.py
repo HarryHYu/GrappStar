@@ -7,7 +7,7 @@ def swap(t, L):
     for a, b in L: assert len(re.findall(a, t)) == 1 or "STRIP" in a, ("the source has changed", a, len(re.findall(a, t))); t = re.sub(a, lambda m: b, t)
     return t
 DRILL = [(r"\*\*Want it steadier\?\*\*[^\n]*\n", ""), (r"\*\*`PULL_IT_THERE\.pdf`\*\*", "**page 2 of this sheet**"), (r"Sign `EXPECT\.pdf` first", "Read and sign page 3 first"),
-         (r"Anything between: only write the mm\.", 'Anything between: only write the mm. **A NO counts only if you also tried in moist or watered ground.** Bone dry ground: write "too dry to say". Water one spot, one can, two evenings before, and try there.')]
+         (r"Anything between: only write the mm\.", 'Anything between: only write the mm. **NO counts only if the drill was also tried in moist or watered ground.** Bone dry? Too dry to say. Water one spot (one can, two evenings before) and try again.')]
 PULL = [(r" The thin stick of PULL_WITHOUT_A_SCALE, folder docs/build/HAVE_IT\.", " The thin stick of the sheet PULL_WITHOUT_A_SCALE.")]
 EXPECT = [(r"\(`BITE_TEST\.pdf`; 90 turns only in its last row\)", "(page 1; the 90 turns are not in this test)"), (r"## Push 150 g, like the dart with a gentle pull on the rope", "## Push 150 g, more than the dart has at the start")]
 GARDEN = [(r"Write on the garden test form \([^)]*\), one sheet each day\.", "Write on the form, page 3. Print page 3 twice, one for each morning."), (r"( The first round in pictures: STRIP\.pdf\.| Only if you like pictures better: \S*STRIP\.pdf\.)", ""), (r" It is the file `ENTER_PULLS\.html`\.", ""),

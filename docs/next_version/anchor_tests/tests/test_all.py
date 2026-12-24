@@ -2,7 +2,7 @@
 import json, math, os, shutil, sys
 import pytest
 H = os.path.dirname(os.path.abspath(__file__)); K = os.path.dirname(H); sys.path.insert(0, K)
-import analyse as A
+import garden_analyse as A
 P = json.load(open(K + "/prediction.json"))
 HEAD = "soil,round,piece,kg_first_5cm,kg_60_to_120cm,end,note\n"
 def table(tmp_path, rows, head=HEAD): f = tmp_path / "t.csv"; f.write_text(head + "\n".join(rows)); return str(f)

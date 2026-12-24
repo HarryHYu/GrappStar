@@ -20,7 +20,7 @@ Made by `docs/build/test_same_numbers.py` from its list. **Change nothing here b
 | Stop: one scoop | **7 kg** | prediction_one_scoop.json, T2_pull_out.md, T2_pull_out.pdf, testkit/README.md, enter_words.js, one_scoop/TEST_SHEET.pdf, HOW_TO.md, SAND_DAY.md, SAND_DAY.pdf, ONE_SCOOP.md, sand_short.py |
 | Stop: carts on sand | **15 kg** | SAND_DAY.md, SAND_DAY.pdf |
 | Stop: big garden pieces | **15 kg** | PULL_FORM.pdf, ONE_MORNING.md, core.js |
-| Stop: thin stick and dart's drill, both | **5 kg** | GARDEN_PULL_TEST.md, GARDEN_PULL_TEST.pdf, ONE_MORNING.md, core.js, analyse.py |
+| Stop: thin stick and dart's drill, both | **5 kg** | GARDEN_PULL_TEST.md, GARDEN_PULL_TEST.pdf, ONE_MORNING.md, core.js, garden_analyse.py |
 | Stop: dart's drill without its nail | **1.5 kg** | GARDEN_PULL_TEST.md, PULL_FORM.pdf |
 | Stop: two fork screws, plain plastic / with steel rods | **1.5 / 4 kg** | GARDEN_PULL_TEST.md, ANCHOR_B.md |
 | Stop: screws set before the crossing, short / long point | **5 / 3 kg** | set_before/TEST_SHEET.md, set_before/TEST_SHEET.pdf, KIT.md |

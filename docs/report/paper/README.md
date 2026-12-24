@@ -11,9 +11,12 @@
 | cart_paper/cart.py | the power sum, the empty table for your pulls, all figures. `test_cart.py` checks it |
 | cart_paper/pretend/ | invented pulls and their figures, every one marked PRETEND. They only show that the program works. Nothing of them is in the paper |
 
+| RULES_CHECKED.md | how often each yes / no rule of the first weeks fools us, and three to mend |
+|---|---|
+
 | The garden pulls: the short first step of the pins, with the two mornings of the garden day | |
 |---|---|
-| **garden_pulls/garden_pulls.pdf** | registered plan and empty paper in one, 4 pages: 36 pulls of three pieces. Can be finished first. Start with garden_pulls/README.md |
+| **garden_pulls/garden_pulls.pdf** | registered plan and empty paper in one, 4 pages: 36 pulls of three pieces, and 24 more only if they do not decide. Can be finished first. Start with garden_pulls/README.md |
 
 | The pins: does a printed screw hold like a full peg or like its core? | |
 |---|---|

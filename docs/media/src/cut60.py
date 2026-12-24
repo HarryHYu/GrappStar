@@ -13,8 +13,10 @@ CUTS = [("hero.jpg", 0, 120, 1, ("A robot on soft ground", "has nothing to hold 
         ("c_flight2", 2, 116, 1, ("The dart flies 4.8 m.", "0.9 seconds, shown in slow motion.")),
         ("d_righting2", 2, 141, 1, ("If it lands on its back,", "a leg and both drill arms turn it upright.")),
         ("e_drills2", 2, 141, 1, ("Two drills swing down and dig in.", "9 to 15 seconds, shown faster.")),
-        ("f_pull2", 3, 139, 1, ("It holds about 38 N in settled, moist garden soil.", "Calculated (20 to 60 N). Never tested yet. The rover is a stand-in.")),
+        ("f_pull2", 3, 139, 1, ("Drilled all the way in, it would hold about 38 N.", "Calculated for settled soil. It may stop far earlier. Never tested.")),
         ("g_home3", 8, 182, 1, ("The drills turn back and the line pulls it home.", "About 40 seconds, shown faster."))]
+# films that are not in this cut yet: their two lines of text, used the same way (first frame, frames, slower/faster, lines)
+MORE = {"o_scoop_cut": (0, 168, 1, ("The harder the line pulls, the deeper the scoop digs.", "Simulated, dry sand only, not tested."))}
 END, FADE, TOTAL = 112, 9, 1584; END_TEXT = ("GrappStar", "Computer pictures. Calculated, not yet tested in soil.")
 MISS = [c[0] for c in CUTS if not os.path.exists(os.path.join(MEDIA, c[0]) if c[0].endswith(".jpg") else os.path.join(MEDIA, "film", c[0] + ".mp4"))]
 if MISS: sys.exit("not joined yet: " + ", ".join(MISS) + ". The old film stays as it is.")

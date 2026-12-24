@@ -130,7 +130,7 @@ ls jetson_smart/start.py</pre>
 <li><b>Never USB and battery on the same board.</b> In evening B there is no battery on the table. In evening C there is no computer board on the table.</li>
 <li>Small boards lie on wood or paper, never on metal, tin foil or other boards.</li>
 <li><b>Something smells, smokes, or gets too hot to touch within one minute:</b> pull the plug, wait, take a photo, stop for today.</li>
-<li>Evening C: an adult is in the room. Safety glasses on. Window open.</li>
+<li>Evening C: battery card read, an adult in the room, glasses on, rings off, window open. The fuse stays in the wire.</li>
 </ul>
 <h2>Good to know before you type</h2>
 <ul>
@@ -229,15 +229,15 @@ Iron on wire and ring, count 1, solder in, count 2, solder away, iron away. <b>G
 <h2>4. Set 8.0 volts (15 minutes)</h2>
 <p>Battery out. Clips: lead red to A, lead black to B. Meter on volts, red on E, black on F, nothing else there. No bare metal touches other bare metal. <b>Battery in.</b> Turn the small screw slowly until the meter says <b>8.0</b>. Many turns, mostly to the left. <b>Battery out.</b> Write 8.0 V on tape and stick it on.</p>
 <h2>5. The motor (10 minutes)</h2>
-<p>Battery out. Tape the motor to the table, <b>nothing on its shaft</b>. Clip E to one tab (or old wire), F to the other. Battery in for <b>one second</b>, out. <b>Good:</b> the shaft turns slowly. Swap the two clips, again one second: it turns the other way.</p>
-<p><b>You have a real bench supply?</b> No battery, no converter, no steps 2 and 4: 8.0 V, at most 0.5 A, off, clip to the free ends of C and D, on for one second.</p>
+<p>Battery out. Tape the motor to the table, <b>nothing on its shaft</b>. Clip E to one tab (or old wire), F to the other. Fingers away. Battery in for <b>one second</b>, out. <b>Good:</b> the shaft turns slowly. Swap the two clips, again one second: it turns the other way.</p>
+<p><b>A real bench supply?</b> Then no battery: leave out steps 2 and 4. Set 8.0 V, at most 0.5 A, off, clip it to C and D, on for one second.</p>
 <h2>The three most likely faults</h2>
 {rows(["You see", "Battery out, then"],
       ["<b>0 volts</b> at E and F", "meter to A and B, battery in, read, out. Nothing? A clip slipped, or the fuse is gone (find the short first). 11 to 12? A joint at the converter."],
       ["<b>a minus sign</b> at E and F", "red and black are swapped somewhere. Follow each wire with the finger, A to E, B to F."],
       ["<b>8.0 volts, but the motor stands still</b>", "are the clips on bare metal of the tabs? Ohms again (step 3). Still nothing: another spare motor."])}
-<p class="stop"><b>Stop, pull the yellow plug,</b> when converter or motor smells, smokes or is too hot to touch, or when the meter will not go below 10 V at E and F. <b>The battery itself gets hot, swells, hisses, smells or smokes: do not touch it, do not carry it. Everybody out, door closed, 000.</b> Only warm: plug out, stop for today.
-<b>Finished when</b> it has turned both ways. Then battery out, lead off, battery into its bag, away from bed and door. Tape on every bare end, iron off, wash your hands.</p>"""
+<p class="stop"><b>Stop at once, battery out,</b> when a part smells, smokes or is too hot to touch, when E and F stay above 10 V, when the battery is warm. <b>The battery itself gets hot, swells, hisses, smells or smokes: do not touch it, do not carry it. Everybody out, door closed, 000.</b>
+<b>Finished:</b> it has turned both ways. Battery out, lead off, battery into its bag, away from bed and door. Bare ends taped, iron off, wash hands.</p>"""
 
 CSS = """@page{size:A4;margin:0}*{box-sizing:border-box}body{margin:0;font-family:'Liberation Sans';color:#000;background:#fff}
 .page{width:210mm;height:297mm;padding:9mm 12mm 11mm;position:relative;page-break-after:always;overflow:hidden;font-size:var(--f);line-height:1.27}.page:last-child{page-break-after:auto}

@@ -27,7 +27,7 @@ Two kinds of lithium battery are in this project. Both can burn, also when nothi
 2. Never let red and black touch, not for a moment. The big pack can push over 100 A: a tool gets red hot. Tape over loose ends.
 3. The 20 A and 10 A fuses stay in their wires. A blown fuse means there is a fault: find it, never put in a bigger one.
 4. Battery in last, battery out first. Never leave it plugged in when you go away.
-5. After a very hard landing: plug out, 10 m away for 15 minutes. Cold? Look at the round cells. A dent: never use that cell again. Strap the flat pack down under a cover, away from the launcher's moving parts.
+5. After a hard landing look at the round cells. A dent: never use that cell again. A very hard one: first plug out, 15 minutes 10 m away. Flat pack: strapped down under a cover, away from moving parts.
 
 ## Keeping and carrying
 

@@ -94,8 +94,11 @@ jobs:
       - run: python3 -m pytest -q -o faulthandler_timeout=60 docs/build --deselect=docs/build/test_wire_guide_launcher.py::test_the_file_is_up_to_date
         if: ${{ !cancelled() }}      # also when a step before it is red
         timeout-minutes: 4
-      # the sums behind the garden pulls and behind the paper about ground screws, about 15 s
+      # the sums behind the garden pulls, behind the paper about ground screws and behind the two phone pages, about 20 s
       - run: python3 -m pytest -q docs/next_version/anchor_tests/tests docs/report/paper/experiment
+        if: ${{ !cancelled() }}
+      # each folder on its own: they have programs of the same name
+      - run: for d in docs/report/is_it_normal docs/next_version/wheels_first/one_page docs/next_version/which_way/anchor_page; do python3 -m pytest -q $d || exit 1; done
         if: ${{ !cancelled() }}
       - run: node testkit/tests/enter_sums_test.js
         if: ${{ !cancelled() }}

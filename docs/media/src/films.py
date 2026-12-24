@@ -441,7 +441,7 @@ def k_glass():
         x = -0.012 + 0.200 * (up(s, 0.6, 1.9) - up(s, 6.8, 7.9))
         for v in front: v.default_value = x
         leg = 178 * (up(s, 2.8, 4.0) - up(s, 6.35, 7.4)); pod = 49.75 * (up(s, 3.9, 4.7) - up(s, 6.1, 6.75)); a = float(np.interp(s, tt, ang))
-        d.pose(leg=leg, podL=pod, podR=pod, augL=a, augR=-a)
+        d.pose(leg=leg, podL=pod, podR=pod, augL=-a, augR=a)                     # going in: left drill left-hand thread, right drill right-hand (check_drill_hand.py)
         for k, (p, q, r, h) in dict(leg=(2.4, 2.9, 3.9, 4.3), arm=(3.6, 4.0, 4.6, 5.0), drill=(4.4, 4.8, 6.0, 6.5)).items():
             y = up(s, p, q) - up(s, r, h)
             for j, l in enumerate(lamp[k]): l.data.energy = max(1e-6, P * y * (1.0, 0.5)[j]); l.hide_render = y <= 0

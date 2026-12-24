@@ -13,8 +13,9 @@ import cv2
 
 from .demo import AMBER, BAND, BLUE, GREEN, GREY, H, RED, W, Demo, words
 from .ruler import FOLDER, Ruler, save_table
+from .slip_read import EARLY, SAW
 
-COLS = ["day", "clock", "run", "round", "turns", "wheel_cm", "came_cm", "slip_percent", "first_stuck_turn", "saw_percent", "counts"]
+COLS = ["day", "clock", "run", "round", "turns", "wheel_cm", "came_cm", "slip_percent", "first_stuck_turn", "saw_percent", "counts", "hand"]
 TURNS, LEAD, TAIL = 8, 3.0, 1.0                            # turns of one run; seconds before the first click and after the last one
 SHOW = "4"                                                 # the round for the film: everything open
 ROLLS, STUCK = 30, 70                                      # percent: under it "ROLLS", from there on "STUCK". Fixed on 24 December 2026, before any try
@@ -97,7 +98,7 @@ class Slip(Ruler):
                     self.say = ("TURN", f"turn {int(self.now / self.beat) + 1} of {TURNS}, a quarter for each click")
             if self.hand and 0 <= self.now < TURNS * self.beat + TAIL and self.state == "push":
                 n = int(self.now * 4 / self.beat) + 1      # clicks heard
-                big = "PUSH" if self.say[0] == "TURN" else ("DONE: STUCK" if self.first else "DONE") if self.say[0] == "STOP TURNING" else self.say[0]
+                big = "PUSH" if self.say[0] == "TURN" else ("DONE: STUCK" if self.first else "DONE") if self.say[0] == "STOP TURNING" else "HANDS OFF" if 15 <= n <= 18 else self.say[0]
                 self.say = (big, f"click {n} of 32: push evenly, the green bar as long as the white one" if n <= 14 else f"click {min(n, 32)} of 32: LINE 2? HANDS OFF. The clicks go on alone" if n <= 18
                             else f"click {min(n, 32)} of 32: hands off. " + ("STUCK has come" if self.first else "Now STUCK must come"))
         self.judged = self.word
@@ -109,18 +110,18 @@ class Slip(Ruler):
             counts = "no"
         long = max(.01, self.now)
         r = dict(day=time.strftime("%Y-%m-%d"), clock=time.strftime("%H:%M:%S"), run=len(self.rows) + 1, round=self.name, turns=TURNS, wheel_cm=f"{self.turn * TURNS:g}", came_cm=f"{self.cm:.1f}",
-                 slip_percent=f"{slip(self.turn * TURNS, self.cm):.0f}", first_stuck_turn="" if self.first is None else f"{self.first:.1f}", saw_percent=f"{100 * (1 - min(1, self.blind / long)):.0f}", counts=counts)
+                 slip_percent=f"{slip(self.turn * TURNS, self.cm):.0f}", first_stuck_turn="" if self.first is None else f"{self.first:.1f}", saw_percent=f"{100 * (1 - min(1, self.blind / long)):.0f}", counts=counts, hand="yes" if self.hand else "")
         self.rows.append(r)
         self.write()
         if counts == "no":
             self.say = ("DOES NOT COUNT", ("Books to line 1" if self.hand else "Cart back") + ", then SPACE")
             return
         if self.hand:
-            early = self.first is not None and self.first < 3.5      # before click 14 the hand still pushed
-            blind = float(r["saw_percent"]) < 80                 # a camera that sees nothing says STUCK too
+            early = self.first is not None and self.first < EARLY      # before click 14 the hand still pushed
+            blind = float(r["saw_percent"]) < SAW                 # a camera that sees nothing says STUCK too
             self.bumps.append(self.first is not None and not early and not blind)
             k, n = sum(self.bumps[-3:]), len(self.bumps)
-            self.last = self.say = (f"GOOD: {k} OF {min(3, n)}", ("The camera did not see the ground: more light. " if blind else "STUCK came too early, while you pushed. " if early else "" if self.first else "STUCK did not come. ") + ("Books to line 1, then SPACE for the next run" if n < 3 else "Three runs are done. Write it on the page. Key q ends"))
+            self.last = self.say = (f"GOOD: {k} OF {min(3, n)}", ("The camera did not see the ground: more light. " if blind else "STUCK came too early, while you pushed. " if early else "" if self.first else "You pushed on past line 2. " if self.cm > 45 else "STUCK did not come. ") + (f"{3 - n} more: books to line 1, then SPACE" if n < 3 else "Three runs are done. Write it down. Key q ends"))
             print(f"run {n}: STUCK {'came at click %.0f' % (4 * self.first) if self.first else 'did not come'}, the camera saw {r['came_cm']} cm", flush=True)
             return
         self.last = (f"CART CAME {r['came_cm']} CM", f"the wheel turned {r['wheel_cm']} cm: slip {r['slip_percent']} % over the whole run. Write it down. Then cart back, SPACE")

@@ -23,7 +23,7 @@ Sources opened on 23 and 24 December 2026.
 | **Rubble**, World Trade Center, [2001](https://www.fireengineering.com/firefighting/the-use-of-robots-as-a-search-tool/) | 33 pounds (15 kg) | steel bars. A fire kept people away | nothing. The rope broke | not known | **No.** Steel, no soil |
 | **Reactor**, Fukushima unit 2, [2011](https://k-nagatani.org/pdf/2013-JFR-Quince-online.pdf) | about 50 kg | its own cable, caught on pipes | not fetched when the paper was written | not known | **No.** Hard floor |
 | **Reactor**, Fukushima unit 2, [2017](https://world-nuclear-news.org/Articles/Robot-surveys-Fukushima-Daiichi-containment-vessel) | about 5 kg | one track jammed on a rail | nothing. Left there | not known | **No.** Right weight, no soil |
-| **Sea floor**, 2,435 m deep, [2017](https://phys.org/news/2017-09-awi-underwater-robot-tramper-successfully.html) | not in our source | a broken track. It dug itself in | it dropped its ballast, floated up, and a ship picked it up | not known | **No.** Ours is not made for water |
+| **Sea floor**, 2,435 m deep, [2017](https://www.eurekalert.org/news-releases/853726) | not in our source | a broken track. It dug itself in | it dropped its ballast, floated up, and a ship picked it up | not known | **No.** Ours is not made for water |
 
 **The count: nine times no, once not needed, twice it cannot be told. In none would our pull clearly have mattered.** Be fair in both directions: the list is only what we found, four of the twelve were inside a mine, rubble or a reactor and one was on the sea floor, and it does not say how often this happens. In three of the twelve people did go there in the end.
 

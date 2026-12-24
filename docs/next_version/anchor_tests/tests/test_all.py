@@ -1,5 +1,5 @@
 """python -m pytest -q docs/next_version/anchor_tests/tests      All pulls in here are invented."""
-import json, math, os, shutil, sys
+import json, math, os, re, shutil, sys
 import pytest
 H = os.path.dirname(os.path.abspath(__file__)); K = os.path.dirname(H); sys.path.insert(0, K)
 import garden_analyse as A
@@ -25,7 +25,7 @@ def test_plough_is_judged_after_60_cm(tmp_path):
 def test_plough_without_the_late_number_is_refused(tmp_path):
     with pytest.raises(ValueError, match="60 to 120"): A.read(table(tmp_path, ["dug bed,1,flat plough,0.4,,out,"]))
 def test_both_numbers_are_told():
-    P1 = [dict(p, first=1., late=2.) for p in pulls([2.] * 5, piece="flat plough")] + pulls([3.] * 5, piece="long screw"); t = A.report(P1, P, False); assert "first 5 cm 1.00 against 3.00 kg, after 60 cm 2.00 against 0.00 kg" in t
+    P1 = [dict(p, first=1., late=2.) for p in pulls([2.] * 12, piece="flat plough")] + pulls([3.] * 12, piece="long screw"); t = A.report(P1, P, False); assert "first 5 cm 1.00 against 3.00 kg, after 60 cm 2.00 against 0.00 kg" in t
 def test_long_screws():
     c = json.load(open(K + "/checks.json")); s = c["slicer_long_screws"]; assert not s["supports"] and not s["warnings"] and not s["errors"]
     for q in c["long_screws"].values(): assert q["closed"] and q["bodies"] == 1 and q["starts_in_the_air"] == 0
@@ -43,12 +43,12 @@ def test_sums_can_be_proved_wrong():
 def test_limit_never_counts_as_too_weak(): assert "limit" in A.verdict(pulls([.2] * 5, "limit"), Q); assert "holds more" in A.verdict(pulls([15.] * 5, "limit"), Q)
 def test_ratio_against_scipy():
     from scipy import stats
-    a, b = [3., 3.4, 2.9, 4.1, 3.3, 3.8], [2., 2.5, 2.2, 2.6, 2.1, 3.]; c = A.compare(pulls(a, piece="long screw") + pulls(b, piece="wide screw"), "long screw", "wide screw"); d = [math.log(x / y) for x, y in zip(a, b)]
+    a, b = [3., 3.4, 2.9, 4.1, 3.3, 3.8] * 2, [2., 2.5, 2.2, 2.6, 2.1, 3., 2.4, 2.3, 2.7, 2.2, 2.6, 2.9]; c = A.compare(pulls(a, piece="long screw") + pulls(b, piece="wide screw"), "long screw", "wide screw"); d = [math.log(x / y) for x, y in zip(a, b)]
     ci = stats.ttest_1samp(d, 0).confidence_interval(.95); assert c["low"] == pytest.approx(math.exp(ci.low), rel=1e-3) and c["high"] == pytest.approx(math.exp(ci.high), rel=1e-3)
 def test_limits_are_left_out_and_said(): x = pulls([3.] * 5, piece="long screw") + pulls([2., 2.1, 2.2, 1.9], piece="wide screw"); x[0]["end"] = "limit"; c = A.compare(x, "long screw", "wide screw"); assert c == dict(rounds=3, lost=1)
 
 def test_drill_and_thin_stick_stop_at_the_same_weight():
-    x = pulls([3.] * 6, piece="dart's drill") + pulls([3.] * 5 + [6.5], piece="thin stick"); c = A.compare(x, "dart's drill", "thin stick"); assert c["rounds"] == 5 and c["lost"] == 1 and c["ratio"] == pytest.approx(1)
+    x = pulls([3.] * 12, piece="dart's drill") + pulls([3.] * 11 + [6.5], piece="thin stick"); c = A.compare(x, "dart's drill", "thin stick"); assert c["rounds"] == 11 and c["lost"] == 1 and c["ratio"] == pytest.approx(1)
 def test_empty_table_has_the_rounds_of_the_guide():
     import csv; R = {}
     for r in csv.DictReader(open(K + "/empty_table.csv")): R.setdefault(int(r["round"]), []).append(r["piece"])
@@ -92,7 +92,7 @@ def test_evening_chart(tmp_path):
     import evening_chart as E
     for _, k, stop in E.MAIN + E.LATER: assert P["pieces"][k]["loam_settled"]["best"] / 9.81 < stop, k
 def test_extras_are_never_missed(tmp_path):
-    p = A.read(table(tmp_path, [f"dug bed,{i},{n},{k},,out," for i in range(1, 6) for n, k in (("tent peg", 1), ("thick stick", 2))]))[0]; t = A.report(p, P, False); assert "tent peg: middle 1.00 kg" in t and "screw hole" not in t; assert "tent peg" not in A.report(p[1::2], P, False)
+    p = A.read(table(tmp_path, [f"dug bed,{i},{n},{k},,out," for i in range(1, 25) for n, k in (("tent peg", 1), ("thick stick", 2))]))[0]; t = A.report(p, P, False); assert "tent peg: middle 1.00 kg" in t and "screw hole" not in t; assert "tent peg" not in A.report(p[1::2], P, False)
     assert P["pieces"]["tent_peg_bends_at_kg"] > 6 if "tent_peg_bends_at_kg" in P["pieces"] else P["tent_peg_bends_at_kg"] > 6
 def test_drill_is_the_darts_drill():
     """core and thread of the hand drill against the dart's real file, every 5 mm from the point"""
@@ -135,3 +135,16 @@ def test_scoops(tmp_path, n):
     k = b["best"] / 9.81; p = A.read(table(tmp_path, [f"dry sand,{i},{n},0.1,{k * f:.2f},out,flat" for i, f in enumerate((.3, .9, 1, 1.1, 2), 1)]))[0]; t = A.report(p, Q9, False); assert f"{n}: middle {k:.2f} kg" in t and "inside the predicted range" in t and f"every pull in kg: {k * .3:.2f}" in t
     A.chart(p, Q9, str(tmp_path / "c.png"), False); assert (tmp_path / "c.png").stat().st_size > 5000
     with pytest.raises(ValueError, match="60 to 120"): A.read(table(tmp_path, [f"dry sand,1,{n},0.1,,out,"]))
+
+def test_no_answer_before_twelve_whole_rounds(tmp_path):
+    """the words of the phone page and of all programs. Each ground counts alone, a round with a stone is not whole, a pull at the limit is"""
+    row = lambda s, r, n, k, e="out": f"{s},{r},{n},{k if e != 'stone' else ''},,{e},"; T3 = (("thick stick", 5), ("long screw", 9), ("middle stick", 3)); R = lambda s, a, b, e="out": [row(s, i, n, k + i / 50, e) for i in range(a, b + 1) for n, k in T3]
+    def say(rows, top=""): f = table(tmp_path, rows); t = open(f).read(); open(f, "w").write(top + t); p, inv = A.read(f); return A.report(p, P, inv, A.ended(f)), p, f
+    t, p, _ = say(R("dug bed", 1, 6)); assert t.endswith("\n  6 of 12 rounds, go on, the answer comes after round 12.") and "thick stick: 6 pulls kept." in t; assert not re.search(r" kg|times|range|WRONG|helps|middle \d", t); assert A.chart(p, P, str(tmp_path / "no.png"), False) is False and not (tmp_path / "no.png").exists() and A.whole_rounds(p) == (6, 0, 0)
+    assert "\n  Ended after 6 of 12: no answer, 6 rounds kept." in say(R("dug bed", 1, 6), "# ended: Dug bed\n")[0] and "go on" in say(R("dug bed", 1, 6), "# ended: settled soil\n")[0] and "Ended after 1 of 12: no answer, 1 round kept." in say(R("dug bed", 1, 1), "# ended: dug bed\n")[0]
+    t = say(R("dug bed", 1, 6) + R("settled soil", 7, 12))[0]; assert t.count("6 of 12 rounds, go on") == 2 and "Rounds 1 to 6 are missing here" in t and "Finished" not in t      # two grounds: each needs its own twelve
+    t = say(R("dug bed", 1, 11) + [row("dug bed", 12, "thick stick", 5), row("dug bed", 12, "long screw", 9, "stone")])[0]; assert "11 of 12 rounds, go on, the answer comes after round 12. 1 spoiled." in t
+    t = say(R("dug bed", 1, 11) + R("dug bed", 41, 48))[0]; assert "11 of 12" in t and "Finished" not in t
+    t, p, f = say(R("dug bed", 1, 11) + R("dug bed", 12, 12, "limit"), "# ended: dug bed\n"); assert "Finished after 12 rounds" in t and "Ended" not in t and A.whole_rounds(p)[0] == 12 and A.chart(p, P, str(tmp_path / "yes.png"), False) is True
+    assert A.rounds_words(4, 6) == "4 of 6 rounds, go on, the answer comes after round 6." and A.rounds_words(6, 6) == "" == A.rounds_words(13)
+    t = say([f"dry sand,{i},one scoop,1,{i},out," for i in (7, 8, 9, 10)])[0]; assert "4 of 5 rounds, go on, the answer comes after round 5." in t

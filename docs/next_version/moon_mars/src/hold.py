@@ -75,7 +75,7 @@ if __name__ == "__main__":
     out = {}
     d = D0; print("plough of 250 g: 75 N measured in dry sand means a depth of %.0f mm (worked back with method 1)" % (1e3 * d)); out["plough_depth"] = d
     k = 2 ** (1 / 3.); W2, D2 = .08 * k, d * k
-    kinds = {"present dart (252 g)": (dart1, dart2),
+    kinds = {"present dart (253 g)": (dart1, dart2),
              "plough 0.25 kg, 80 mm wide": (lambda s: m1(s, .08, d, 45), lambda s: m2(s, .08, d, 45)),
              "plough 0.5 kg, %.0f mm wide" % (1e3 * W2): (lambda s: m1(s, W2, D2, 45), lambda s: m2(s, W2, D2, 45)),
              "the same, but only half as deep": (lambda s: m1(s, W2, D2 / 2, 45), lambda s: m2(s, W2, D2 / 2, 45)),

@@ -27,7 +27,7 @@ def test_the_grams_add_up_and_agree_with_the_ready_files():
     for n, q in LIST.items():          # weight of the program against the lines counted in the G-code: parts, supports, rim
         assert abs(P.grams(n) - q["parts"] - q["supports"] - q["rim"] - q["start_and_end"]) < 0.5, n
     ready = json.load(open(R + "/base/print_sets/ready/ready.json"))
-    for n in ("sled", "tall", "motor", "wiper"):
+    for n in ("sled", "yoke", "shaft", "motor", "wiper"):
         assert abs(ready[os.path.basename(LIST[n]["file"])]["grams"] - P.grams(n)) < 0.5, n
 
 
@@ -39,8 +39,8 @@ def test_every_black_file_of_dart_and_launcher_is_in_the_plan():
 def test_what_the_papers_promise_is_true():
     assert P.hand <= P.use < P.every                                # one roll: launcher by hand yes, everything no
     short = [n for n, _, g in P.ORDER if g != "motor" and P.fails(n) < 0]
-    assert short == ["tall"] and [n for n, _, g in P.ORDER if g != "motor"][-1] == "tall"          # the only plate the roll can not lose is printed last
-    assert P.two > 0 and P.near_end > 0
+    assert short == [], "one roll carries the loss of any single plate, since the tall parts are printed in two goes"
+    assert min(P.fails(n) for n, _, g in P.ORDER if g != "motor") == P.fails("yoke") > 0
 
 
 def test_which_black_says_the_sums():

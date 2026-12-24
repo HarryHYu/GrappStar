@@ -5,7 +5,7 @@ ONE pulley on a fork at the rail's rear end. The line runs UNDER that pulley (it
 6 deg tow pitch the line from cad-reel's capstan eyelet behind the launcher is straight (no bend); as the rail aims up
 its rear end drops and the line wraps round the back of the pulley up to the eyelet (about 121 deg at 47 deg). No
 other pulley: the old bottom and pivot pulleys and the run under the rail are gone.
-Pulley: printed PLA, 693ZZ bearing (3 x 8 x 4, Harry has them), M3 screw axle with nut.
+Pulley: printed PLA, 693ZZ bearing (3 x 8 x 4, the builder has them), M3 screw axle with nut.
 
 Rail frame (u, y, w) as in launch.py.
 """

@@ -48,10 +48,10 @@ Rover of 3 kg, loose dry sand, gentle slopes. Help needed in 100 crossings, smoo
 
 **The luggage scale is too coarse,** the pull is a few grams. So the distance decides. Tray, motor, ruler and board as in [WHEEL_CHECK.md](../../../jetson_smart/WHEEL_CHECK.md), and set up before. **An adult is there. Battery out before a hand goes to the wheel. Glasses on.**
 
-1. Two of the printed 4 cm wheels: **P** as printed (20 ribs, 0.8 mm), **T** with smooth tape round it until the ribs are gone. **170 g** on each, coins included: like 3 kg on the narrow cart wheels.
-2. No cup, no thread. Stir and smooth the salt. Hold **forward** for 5 seconds or until 20 cm. Write the way in cm.
+1. Two of the printed 4 cm wheels: **P** as printed (20 ribs, 0.8 mm), **T** with smooth tape round it until the ribs are gone. **170 g** on each, coins included: like 3 kg on the narrow cart wheels. The coins go on the pencil, right above the wheel, as in step 2 of [DIG_IN.md](../../../jetson_smart/DIG_IN.md). Else it tips over.
+2. No cup, no thread. Stir and smooth the salt. **Battery out, then before every run scoop out a lane 2 cm deep in the salt under the motor, 3 to 7 cm beside the wheel.** Else the motor can touch the salt: we expect the heavy wheel to sink 11 to 17 mm, and there are only 14. Hold **forward** for 5 seconds or until 20 cm. Write the way in cm.
 3. **Six rounds.** In each round both wheels, a coin says which goes first: 12 runs.
-4. Both reach 20 cm every time? Hang a cup on both, 6 g, and start again. Motor touches the salt or gets hot: stop, no result.
+4. Both reach 20 cm every time? Hang a cup on both, 6 g, and start again. Motor touches the salt all the same? 100 g on both wheels, start again. It gets hot: stop, no result.
 
 | Round | 1 | 2 | 3 | 4 | 5 | 6 |
 |---|---|---|---|---|---|---|

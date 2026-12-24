@@ -25,6 +25,7 @@ States: *idea* = text and sums. *Drawn* = the shape exists. *Printable* = a prin
 | Which holes are left in our proofs? | [PROOF_HOLES](proof_holes/PROOF_HOLES.md) | list | nothing |
 | How does the whole garden day run, minute by minute? | [GARDEN_DAY](test_days/GARDEN_DAY.md) | ready | read it the evening before, both (envelope 2) |
 | Do 18 pulls fit into one morning, and what goes wrong? | [SLOW_MOTION](anchor_tests/SLOW_MOTION.md) | played on paper, all guesses | nothing. The repairs are in the sheets |
+| What do I do with my hands in the first round? | [STRIP](anchor_tests/strip/STRIP.pdf), 12 pictures on one page | ready | take it into the garden with GARDEN_DAY |
 | Which drill end bites better? | [DRILL_ENDS_TEST](drill_bite/plate/DRILL_ENDS_TEST.md) | printable, 1.9 h | only after HALF or NO (envelope 2) |
 | What does the drill test decide? | [THREE_DOORS](../report/after_the_drill_test/THREE_DOORS.pdf) and one of three plans | ready | **read after the drill test** (envelope 2) |
 
@@ -60,6 +61,7 @@ States: *idea* = text and sums. *Drawn* = the shape exists. *Printable* = a prin
 | Question | The paper that counts | State | What the student does |
 |---|---|---|---|
 | **One machine worth building, or none?** | [WHICH_WAY](which_way/README.md), one page: [PDF](which_way/WHICH_WAY.pdf). The sum in words: [RULES](which_way/RULES.md). What would prove it wrong: [BREAK_IT](which_way/BREAK_IT.md). Wheels measured by others: [WHEELS_MEASURED](which_way/WHEELS_MEASURED.md). Measured while they pull: [WHEELS_WHILE_PULLING](which_way/WHEELS_WHILE_PULLING.md) | guesses pushed through a sum | nothing. It says which test decides most: small screw, then sand day |
+| **How does January end, and in which order are the tests best?** | [JANUARY](which_way/JANUARY.md), one page: [PDF](which_way/JANUARY.pdf) | a game on paper, calculated from guesses | read it before the calendar is fixed: sand before garden |
 | Which system for a rover of 2 to 10 kg? | [SYSTEM_SUM](SYSTEM_SUM.md), as a picture: [map](system_sum/map/README.md) | idea | nothing |
 | Which system for a robot of 17 kg, and **in which order are all tests done?** | [NEXT_VERSION](NEXT_VERSION.md), section 7. What is a guess in it: [CHECK](CHECK.md) | idea | nothing |
 | How well does a small screw hold, compared with measured ones? | [hold_checked](set_before/hold_checked/README.md) | 44 pulls measured by others | nothing |
@@ -99,6 +101,7 @@ Every sheet of the envelopes was asked: who holds it, when, and what happens if 
 | Sheet | Where | When you need it |
 |---|---|---|
 | All print files on one page, with time and weight | [PRINT_THESE_NEXT](faster_print/PRINT_THESE_NEXT.pdf), page 2, also in the zip | at the computer |
+| What a print looks like after 20 minutes, 1 hour, half way, at the end | [WHAT_IT_SHOULD_LOOK_LIKE](faster_print/look/WHAT_IT_SHOULD_LOOK_LIKE.pdf), also in the zip | next to the printer |
 | What to do when a print goes wrong | [PRINT_THESE_NEXT](faster_print/PRINT_THESE_NEXT.pdf), page 3, also in the zip | when a print looks odd |
 | Which piece falls over first, hot days, which roll | [PRINT_RISKS](faster_print/risks/PRINT_RISKS.md) | before a print, only if you want to know why |
 | The drill test with a bottle that pushes | [BITE_TEST](drill_bite/BITE_TEST.pdf), pages 2 and 3 | only if you print the drill guide |

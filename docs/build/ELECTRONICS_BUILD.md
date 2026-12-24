@@ -284,7 +284,7 @@ about 700 mA stall. Everything together stays under 2 A; the firmware trips at 2
 | HIBATT IMR 18350 | 2 | each 3.0 to 4.2 V on the meter as you find it (lower: do not use it). All battery numbers: table in 4.1. Bare metal beside the button: do not use it. The re-taped one goes in at the back |
 | JST-XH 2-pin socket + shorting plug; JST-XH 3-pin socket | 1 each | the shorting plug is the ON switch. Paint it and its 2-pin socket the same bright colour (nail varnish, pen) |
 | Schottky diode 1N5817 or SS14 | 1 | the stripe end is the cathode |
-| Electrolytic capacitor 470 to 1000 uF, 10 V or more: the largest you have that fits its cup (8 mm x 12 mm) | 1 | long leg +, striped side - |
+| Electrolytic capacitor 470 to 1000 uF, 6.3 V or more, 8 mm thick, at most 12 mm tall: of those you have, the one with the most uF that fits its cup | 1 | long leg +, striped side - |
 | Battery spring, flat AA-holder plate, thin metal strip | 1 each | front spring B-, rear plate B+, BM strip between the cells |
 | Caddx Ant camera | 1 | red +, black -, yellow video |
 | HGLRC Zeus nano VTX + BetaFPV u.FL 5.8 GHz antenna | 1 + 1 | **check the VTX label or listing accepts 5 V input** (every doc assumes 5 V). Set to 25 mW in step D11 |
@@ -761,7 +761,7 @@ leg on, no lid, no covers**: nothing touches the motor shafts. The two drill mot
    `0x4a` (or `0x4b`). Unplug USB.
 3. DC volts, loop pin 1 to MP1584 IN-: 7.4 to 8.4 V, positive (0 V: wake the battery board, section 4.11). Loop pin 2 to MP1584 IN-: 0 V.
 4. **Insert the power loop plug** (hold the white socket). Nothing moves, nothing gets warm in 30 s.
-5. Page: `IDLE`, `INA219 ok`, `BNO085 ok`, rail matches the metered pack voltage within 0.15 V, `battery ok 7.xx V`.
+5. Page: `IDLE`, `INA219 ok`, `BNO085 ok`, rail is 0 to 0.2 V lower than the volts of point 3 (you metered without a load; 0.3 V or more: a weak contact), `battery ok 7.xx V`.
 6. Go on with the direction test (section 4.9), a finger on top of the deploy motor.
 7. Power off: pull the loop plug, a finger on the white socket.
 

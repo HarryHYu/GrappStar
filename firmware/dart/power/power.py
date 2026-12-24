@@ -18,6 +18,7 @@ WORK = {"pods": 0.18, "leg": 0.16, "drills": 0.42}         # A while working har
 HIGH = 1.7 / (1.06 * 8.4 / 8.0)                            # the high end of "all at once 1.1 to 1.7 A at 8.4 V"
 # ---- DATA SHEETS (links in POWER.md)
 R_SWITCH = 0.150; T_OFF = 100e-9; UVLO = 2.6               # MP1584: switch, shortest off time, stops below
+T_SOFT = 1.5e-3; I_LIMIT = 4.0                             # MP1584: soft start, lowest current limit
 V_RESET = 2.44                                             # ESP32-S3 brownout, level 7
 V_SENSOR = 3.0                                             # INA219 lowest supply
 SHUNT = 0.100                                              # INA219 board, marked R100
@@ -28,7 +29,7 @@ R_BMS = 0.05; R_CONTACT = 0.02; N_CONTACT = 5              # good contacts: spri
 F_SW = 1.0e6; R_COIL = 0.05; V_DIODE = 0.35                # switching speed and coil of the small 5 V board; one Schottky
 EFF5 = 0.85; EFF3 = 0.90; R3 = 0.15                        # converter 5 V, converter 3.3 V on the XIAO, its switch and coil
 I_VIDEO = 0.30; P_XIAO = 0.55; P_XIAO_PEAK = 1.30          # video transmitter + camera (A); XIAO + sensors (W): mean, and a WiFi burst (340 mA at 3.3 V)
-CAP = (470e-6, 1000e-6)
+R_CAP = 0.08                                               # the capacitor's own resistance
 MAH = 700 * 0.90                                           # HIBATT 700 to 800 mAh, 90 % usable (dart_anchor.py)
 # rest voltage of ONE cell against the charge left (typical 18350 of this kind; the curve of these cells is not known)
 OCV = ((0.00, 3.00), (0.03, 3.20), (0.05, 3.30), (0.10, 3.45), (0.20, 3.55), (0.35, 3.65), (0.50, 3.75), (0.75, 3.95), (1.00, 4.18))
@@ -116,16 +117,42 @@ def table_contact():
     return L
 
 
-def hold(cap, p):
-    """seconds the capacitor carries the XIAO when a contact opens: from its normal voltage to the restart"""
-    v0 = 5.04 - V_DIODE - p / 4.7 * R_XIAO; v1 = V_RESET + V_DIODE + p / 3.0 * R3
-    return cap * (v0 ** 2 - v1 ** 2) / 2 / p
+def ride(cap, gap, p, video=True):
+    """a battery contact opens for gap seconds; returns (lowest 3.3 V rail, highest current out of the 5 V board).
+    The capacitor feeds the XIAO alone (the diode stands before it). The 5 V board stops at once and starts again softly."""
+    dt = 1e-5; vc = 5.04 - V_DIODE - p / 4.7 * R_XIAO; t = 0.0; low = 9.0; top = 0.0
+    while t < gap + 0.006:
+        ref = 5.04 * min(1.0, max(0.0, t - gap) / T_SOFT)
+        i_in = min(max(0.0, (ref - V_DIODE - vc) / (R_XIAO + R_CAP)), I_LIMIT - (I_VIDEO if video else 0))
+        ix = p / max(vc - V_DIODE, 0.5); vc += (i_in - ix) * dt / cap
+        low = min(low, min(3.3, vc - V_DIODE - ix * R3)); top = max(top, i_in + (I_VIDEO if video and ref > 0 else 0)); t += dt
+        if low < V_RESET: return low, top
+    return low, top
+
+
+def bridged(cap, p):
+    lo, hi = 0.0, 0.2
+    if ride(cap, 0.0, p)[0] < V_RESET: return 0.0
+    while hi - lo > 5e-5:
+        m = (lo + hi) / 2
+        lo, hi = (m, hi) if ride(cap, m, p)[0] >= V_RESET else (lo, m)
+    return lo
 
 
 def table_gap():
-    L = ["| Capacitor | Gap it bridges, quiet | Gap it bridges, during a WiFi burst |", "|---|---|---|"]
-    for c in CAP: L.append(f"| {c*1e6:.0f} uF | {hold(c, P_XIAO)*1000:.0f} ms | {hold(c, P_XIAO_PEAK)*1000:.0f} ms |")
-    return L
+    L = ["| Capacitor | Gap it bridges, quiet | Gap it bridges, the WiFi sending all the time | Highest current when the 5 V board starts from empty |", "|---|---|---|---|"]
+    for c, n in ((470e-6, "470 uF"), (1000e-6, "1000 uF"), (2000e-6, "two of 1000 uF (no room)")):
+        L.append(f"| {n} | {bridged(c, P_XIAO)*1000:.0f} ms | {bridged(c, P_XIAO_PEAK)*1000:.0f} ms | {start(c):.1f} A |")
+    return L + ["| none | 0 ms | 0 ms | small |"]
+
+
+def start(cap):
+    """the ON plug goes in, capacitor empty: highest current out of the 5 V board (soft start, then its own limit)"""
+    vc = t = top = 0.0
+    while t < 0.01:
+        i = min(max(0.0, (5.04 * min(1.0, t / T_SOFT) - V_DIODE - vc) / (R_XIAO + R_CAP)), I_LIMIT - I_VIDEO)
+        vc += (i - (P_XIAO / vc if vc > 3 else 0)) * 1e-6 / cap; top = max(top, i + I_VIDEO); t += 1e-6
+    return top
 
 
 def left(v):                                               # share of the charge left at a rest voltage of the pair

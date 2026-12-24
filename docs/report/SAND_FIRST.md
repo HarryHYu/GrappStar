@@ -9,7 +9,7 @@
 | | Garden | Sand |
 |---|---|---|
 | Permission | your own garden, cable plans from byda.com.au (Monday 28 is a holiday) | a yes to digging from the owner. Beach: the council, and offices may be shut until January (a guess). A sign forbids digging: no |
-| Ground | watered two evenings before | dry sand 18 cm deep, no rain the days before |
+| Ground | watered two evenings before | dry sand on top, to fill one trench 12 cm deep. After rain the top must be dry again |
 | Things | print 01a, 3 hours | **a toy or pram with four smooth wheels: no print.** A printed cart can not be ready before 31 December |
 | Evening before | page 7, 1.5 hours | page 11, 2 hours, with the same adult |
 | Adult | two mornings of about 3 hours | one morning, up to 4 hours |

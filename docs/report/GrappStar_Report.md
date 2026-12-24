@@ -8,7 +8,7 @@ Engineering report. A design study of a small rover recovery system, before fiel
 
 ## Summary
 
-**The answer today: most likely, build none of our machines.** For a rover of 3 kg we put all our guesses into one sum. In 58 of 100 imagined places no machine of ours is worth building, in 32 it is a scoop that a person lays out by hand before the crossing, and in 10 a small screw that is also set before. Nothing thrown is among them: neither the dart nor the scoop. These are guesses, not measured chances. An "imagined place" is one draw of all the guessed numbers at once. By our sums good wheels help more than any of the machines (section 8).
+**The answer today: most likely, build none of our machines.** For a rover of 3 kg we put all our guesses into one sum. In 58 of 100 imagined places no machine of ours is worth building, in 32 it is a scoop that a person lays out by hand before the crossing, and in 10 a small screw that is also set before. Nothing thrown is among them: neither the dart nor the scoop. These are guesses, not measured chances. An "imagined place" is one draw of all the guessed numbers at once. "Worth building" means that it would pass our own strict test marks: in about half of the 58 the scoop or the screw might still have held, by the same sum. By our sums good wheels help more than any of the machines (section 8).
 
 **What we wanted.** A stuck small rover should throw an anchor on a line and wind itself out. The anchor, a dart of 160 mm, should turn itself upright, screw two drills into the ground, and later unscrew itself and come home.
 

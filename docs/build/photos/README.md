@@ -91,7 +91,7 @@ Small numbers, language programs as readers, fonts instead of a real hand, no re
 |---|---|
 | Three whole rounds of six already gave the middle of each kind, and so the comparison | nothing before the sixth round, neither in the report nor in the list of our guesses |
 | **The helper's push was missing: 0.7 kg were added, and nobody was told that it is a guess** | said each time, and the number is "NOT READY" for the letter. It can still be measured at home |
-| Damp sand counted as dry sand | the line "dry and loose down to". Under 18 cm: no result |
+| Damp sand counted as dry sand | the line "dry and loose down to". Under 10 cm (scoop: 18): no result |
 | 17 kg were taken although the page says stop at 15 | asked back |
 | The locked pull of a round without a free one fell out without a word | it is counted and the missing pull is named |
 | "Times its weight" was worked out nowhere | "Numbers for the letter", only complete ones say measured |

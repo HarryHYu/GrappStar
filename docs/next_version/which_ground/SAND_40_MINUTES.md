@@ -12,8 +12,8 @@
 
 ## At the beach, between 6 and 10 in the morning
 
-1. **Not at 35 °C or more, in rain, wind or thunder.** Look for glass. Dig one hole: dry sand 18 cm deep? No: another place or another day.
-2. **Five pulls: TURNED, LOCKED, TURNED, LOCKED, TURNED.** Each in fresh sand, loosened 20 cm deep, 40 cm beside the last hole. TURNED: sticks to 10 o'clock, pins in, dig in to the axles, pins out just before the pull. LOCKED: sticks at 11, pins in their holes, dig in, the helper lets go of the sticks. Film: ruler beside a front wheel for 3 seconds, then the scale.
+1. **Not at 35 °C or more, in rain, wind or thunder.** Look for glass. **One trench, 120 x 50 cm, 12 cm deep, filled with the dry top sand from around it** (page 12).
+2. **Five pulls: TURNED, LOCKED, TURNED, LOCKED, TURNED.** Each in the trench, stirred down to its floor and level. TURNED: sticks to 10 o'clock, pins in, dig in to the axles, pins out just before the pull. LOCKED: sticks at 11, pins in their holes, dig in, the helper lets go of the sticks. Film: ruler beside a front wheel for 3 seconds, then the scale.
 3. **You count aloud "one, two, three, four", and pull 1 cm with each number.** TURNED: the helper brings the sticks to 2 o'clock in the same time. Write the highest kg.
 4. **Stop: turned at 6 kg, locked at 15 kg,** or when the rear wheels lift, something cracks or the cord frays, or somebody shouts stop. At a stop number write it and "limit": the pull counts.
 5. **Glasses on. Towel over the cord. Nobody in line with it:** you stand beside it, the helper kneels behind the cart, to one side. Never wrap it round a hand. All others 3 m away. The cart feels warm? Into the shade.

@@ -32,4 +32,11 @@ def main():
             key = r["id"].rsplit("-sum", 1)[0]
             if key not in seen: b = float(r["best"]); seen[key] = round(near(b, .35), 2) if r["unit"] not in ("of 3", "of 5", "of 6", "of 10", "yes or no") else max(0, min(round(b+R.choice((-2, -1, 0, 0, 0))), int(r["unit"].split()[-1]) if r["unit"][0] == "o" else 1))
             w.writerow([r["id"], min(seen[key], 10) if r["id"] == "FIRSTHOUR-hole-depth" else seen[key], r["tries"], T])
-if __name__ == "__main__": main(); score.main(["--data", OUT, "--out", OUT])
+TEN = (("EXPECT-ordinary-150", "AB", 7, 3), ("FLAT-ordinary-150", "AB", 6, 3), ("EXPECT-wrongway", "AB", 5, 3), ("EXPECT-ordinary-1000", "AB", 23, 3), ("DOOR-yes", "", 0, 1), ("DRILLPULL-1000", "", .3, 3),
+       ("GARDEN-thick_stick-settled_soil", "", 8.4, 12), ("GARDEN-long_screw-settled_soil", "", 6.5, 12), ("GARDEN-middle_stick-settled_soil", "", 7.1, 12), ("GARDEN-long_screw_by_middle_stick-settled_soil", "", .91, 12))
+def first_ten():
+    """ten questions of the first two weeks, invented: how the word about good or only wide guesses looks. The drill goes in worse than we said, the garden holds a bit more"""
+    o = OUT+"/first_ten"; os.makedirs(o, exist_ok=True)
+    with open(o+"/measured.csv", "w", newline="") as f: w = csv.writer(f, lineterminator="\n"); w.writerow(["id", "value", "tries", "note"]); [w.writerow([i+("-"+k if k else ""), v, n, T]) for i, ab, v, n in TEN for k in (ab or [""])]
+    return o
+if __name__ == "__main__": o = first_ten(); score.main(["--data", o, "--out", o]); main(); score.main(["--data", OUT, "--out", OUT])

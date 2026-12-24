@@ -101,7 +101,7 @@ None of these was measured on the present machine.
 **What the hold would mean.** On a 30 degree slope with wheels that roll freely but do not push, 38 N would move about 5 to 6 kg, rover and launcher together. The launcher alone would weigh about that much.
 The line would also pull high up, 55 cm above the ground, so by our sums a light rover can fall onto its nose before the anchor lets go, and the program does not notice it
 ([launcher and rover as one machine](docs/rover/ROVER_FIT.md)). So today this is a demonstrator and a measuring tool, not a rescue product. At best it could help a rover whose own wheels still do
-most of the work. **Most likely none of our machines is worth building** for a 3 kg rover: in 58 of 100 imagined places, by guesses put into one sum ([which way](docs/next_version/which_way/README.md)). What would count for a next one: [what counts today](docs/next_version/README.md).
+most of the work. **Most likely none of our machines is worth building** for a 3 kg rover: in 58 of 100 imagined places, by guesses put into one sum ("worth building" = it would pass our own strict test marks; in about half of the 58 the scoop or the screw might still have held, by the same sum) ([which way](docs/next_version/which_way/README.md)). What would count for a next one: [what counts today](docs/next_version/README.md).
 
 The sums and their weak points are in the [report](docs/report/GrappStar_Report.md). How the hold was worked out: [kedge/soil/SOIL_CHECK.md](kedge/soil/SOIL_CHECK.md).
 

@@ -1,6 +1,6 @@
 # What would change the answer
 
-**Today, for a rover of 3 kg: most likely build none of our machines.** Our computer sum tries 100 imagined places: 58 end with none, 32 with a scoop laid out by hand, 10 with a small screw set before. In each place every number we had to guess gets one value. Nothing has been measured.
+**Today, for a rover of 3 kg: most likely build none of our machines.** Our computer sum tries 100 imagined places: 58 end with none, 32 with a scoop laid out by hand, 10 with a small screw set before. "None" means that nothing would pass our own strict test marks: in about half of the 58 the scoop or the screw might still have held, by the same sum. In each place every number we had to guess gets one value. Nothing has been measured.
 
 ## On 11 January: your three numbers
 

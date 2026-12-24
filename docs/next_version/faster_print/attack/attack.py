@@ -8,7 +8,7 @@ H = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.j
 from tools import ready_to_print as R
 NV, RD = "docs/next_version/", "base/print_sets/ready/"
 D11 = os.environ.get("DART11", "kedge/pack_v39/print_now")          # until helper/dart11 is merged: a folder with its two files
-FILES = [NV + "anchor_tests/GARDEN_PULL_TEST_plate_PLA.3mf", NV + "anchor_tests/LONG_SCREW_TEST_plate_PLA.3mf", NV + "set_before/set_before_1_by_hand_PLA.3mf", NV + "set_before/set_before_1b_long_point_PLA.3mf",
+FILES = [NV + "anchor_tests/GARDEN_PULL_TEST_plate_PLA.3mf", NV + "anchor_tests/do_not_print/LONG_SCREW_TEST_plate_PLA.3mf", NV + "set_before/set_before_1_by_hand_PLA.3mf", NV + "set_before/set_before_1b_long_point_PLA.3mf",
          NV + "set_before/set_before_2_slide_PLA.3mf", NV + "one_scoop/quick_scoop_PLA.3mf", NV + "one_scoop/middle_scoop_PLA.3mf", NV + "drill_bite/plate/DRILL_ENDS_1_with_knob_PLA.3mf",
          NV + "drill_bite/plate/DRILL_ENDS_2_real_hub_PLA.3mf", NV + "faster_print/black/FIRST_BLACK_PIECE_PPACF_with_brim.3mf", "base/stages/0_measuring_card/measuring_card.3mf",
          "kedge/pack_v37/3_dart_soft_parts_TPU.3mf", RD + "3_dart_soft_parts_TPU.3mf", D11 + "/round11_try_today_hard_pieces_PLA.3mf", D11 + "/round11_try_today_soft_pieces_TPU.3mf",

@@ -11,6 +11,8 @@
 | `news.json` | "New since you were here", by hand: date, one sentence, a sheet. At most the three newest are shown, nothing on the first visit, gone after "Seen" |
 | `make.py` | reads names, minutes, grams and pictures of the prints from `print_these_next`, sheet numbers from `docs/student`, short answers from `docs/build/fix_it` |
 | `template.html` | the page itself |
+| `remember.js` | what the page does when the phone has forgotten everything; `make.py` puts it in |
+| `lose_test.js` | tab closed, site data gone, two tabs, inside another page, newer page, two phones, a code in pieces |
 | `test_today_page.py` | fails when a fact, a print, a sheet number, a picture or the help page is newer than the page |
 | `test_page.js` | the page in a browser: 390 and 320 px, dark and light, contrast, ticks, dates, every answer of the short help |
 
@@ -103,3 +105,9 @@ A fresh reader (a program) who reads two lines, "don't wanna measure", is away f
 **Where Diamond is handed in.** From the session that leads the project, 24 December 2026, not from a paper and not checked here: online, in the organiser's own application portal, in a team account. "Manage Collaborators" adds the others one by one, every part must be filled, and the status must read SUBMITTED, not "In Progress". The film card says it; from 4 January there is a job "open the team's account".
 
 **Size.** The page shows the picture of a job at most 150 px high; the files were up to 520 px high. Now at most 320: sharp on a phone with twice the dots.
+
+**The late start once more, after the repairs** (a fresh program): an honest entry came out, handed in on 12 January, with the drill numbers, the dart and the garden kilos. It still found: no word on the phone what the five shots are (now listed), "films you already have" when there are none, the drill offered again although only "Sent" was not tapped, the big line below the text about the late start (now on top). These last repairs were not walked. Open: the page does not name the place where Diamond is handed in, because no paper here does.
+
+### When the phone has forgotten everything (24 December, night)
+
+Inside another page (the Claude app, a chat) an iPhone throws the ticks away when the app is closed; tried with WebKitGTK, not on an iPhone. A forgotten page looked like the first day: it offered print 01a and the drill test again and asked for the request a second time. Now, from 25 December: **no tick at all here? Then one question first, "What is done already?"**, and nothing else is offered before the answer. Three ways: nothing yet; a list, the last days first (a tick takes along what it needs: the second garden morning also ticks the first, its print and the cable plans); **the code**, one line with all ticks that a person can read too: `TODAY PAGE 2026-12-29: way both; drill half hand; done adult plans; printed ...; end e6u`. The last three signs show if a piece is missing. The answer of the drill test asks to be copied until it is. Two phones: the ticks are put together, two different answers of the drill test are asked. Not kept: which news was seen, the half pages of the help. No student has tried it.

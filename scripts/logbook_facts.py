@@ -31,7 +31,8 @@ def pulls(R, two):
         for r in R:
             if (r["round"], r["piece"]) != (n, p): continue
             a, b = r["kg_first_5cm"].strip(), r["kg_60_to_120cm"].strip(); x = " / ".join(v for v in ((a, b) if two and p != "one scoop" else (b or a,)) if v) or "empty"; end = r["end"].strip()
-            if (r["note"] or "").strip(): notes.append(f"Round {n}, {p}: \"{r['note'].strip()}\"")
+            note = re.sub(r"^no\. \d+\s*[;,]?\s*$", "", (r["note"] or "").strip())                 # the number of the slip alone is nothing odd
+            if note: notes.append(f"Round {n}, {p}: \"{note}\"")
             o.append(x + (f" ({end})" if end not in ("", "out") else ""))
         return "; ".join(o) or "not pulled"
     return grid(["Round"] + P, [[n + (f", {where[n]}" if len(soils) > 1 else "")] + [cell(n, p) for p in P] for n in N]), notes
@@ -56,7 +57,7 @@ def page(P, q, guesses, own=""):
     wrong = notes + [f"Not counted: {x}" for x in q.get("bad", [])] + [re.split(r"\. (?:Look at|Did|Ask)", x)[0][0].upper() + re.split(r"\. (?:Look at|Did|Ask)", x)[0][1:] + "." for x in q.get("odd", ())]
     out = q["out"].replace("our guess", "the guess") + (" Damp sand is another ground." if q.get("damp") else "")
     if q["key"] in ("garden", "sand1", "sand2") and q.get("words") and not q.get("damp"): out = q["words"] + " " + q["out"]
-    why = q.get("why_not") or []; open_ = (["Not finished: some boxes or rounds are still empty."] if q["open"] and not why else []) + [x[0].upper() + x[1:].split(", practise")[0] + "." for x in why] + ([NOT[k]] if k in NOT else [])
+    why = q.get("why_not") or []; open_ = (["Nobody goes on in this ground: ended early, no answer." if (q.get("words") or "").startswith("Ended") else "Not finished: some boxes or rounds are still empty."] if q["open"] and not why else []) + [x[0].upper() + x[1:].split(", practise")[0] + "." for x in why] + ([NOT[k]] if k in NOT else [])
     ul = lambda L: "<ul>" + "".join(f"<li>{e(x)}</li>" for x in L) + "</ul>"
     return f"<section><p class=m>{MARK}</p><h1>{e(q['title'].rstrip('?'))}, {e(q['day'])}</h1><p>Place (no address): ________________________ From ______ to ______ &nbsp; Films in the folder: ________________</p><h2>What was done</h2><p>{e(DONE.get(k, 'The numbers of this test: ' + q['n'] + '.'))}</p>" + (ul(said) if said else "") + ("<h2>Every number</h2>" + body if body else "") + f"<h2>Counted</h2><p>{e(out)}</p>" + (f"<h2>Guessed before the test, by sums of an AI tool</h2>" + (f"<p>{e(own)}</p>" if own else "") + (grid([c.strip() for c in guesses[1].strip("|").split("|")], [[c.strip() for c in l.strip("|").split("|")] for l in guesses[3:]]) if guesses else "") if guesses or own else "") + "<h2>What went wrong or looked odd</h2>" + (ul(wrong) if wrong else "<p>Nothing is written on the form.</p>") + "<h2>Still open</h2>" + ul(open_ or ["Nothing on this page says it."]) + "<h2>Your own words, by hand</h2>" + "".join(f"<p class=b>{x}</p>" for x in OWN) + "</section>"
 def write(P, L, guessed):

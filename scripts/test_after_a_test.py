@@ -374,6 +374,17 @@ def test_the_scoop_needs_five_rounds(tmp_path):
     t = fill("scoop_morning"); L = [l for l in t.splitlines() if l.startswith("dry sand")]; put = lambda l: (lambda c: ",".join([*c[:3], "4.0" if c[2] == "one scoop" else "5.1", "4.5" if c[2] == "one scoop" else "", "out", ""]))(l.split(","))
     o = look(tmp_path, "\n".join(put(l) if l in L[:8] else l for l in t.splitlines()) + "\n"); assert "4 of 5 rounds, go on, the answer comes after round 5." in o and "4.3 kg" not in o and "4.5" not in o, o
     o = look(tmp_path, "\n".join(put(l) if l in L else l for l in t.splitlines()) + "\n"); assert "stays in the race" in o, o
+def test_what_the_last_reader_of_photos_found(root, tmp_path):
+    """two numbers in one line are both changed from pounds; over 20 kg says what it is; damp sand asks for nothing more; no middle in "look twice" before round 6"""
+    lb = re.sub(r"(cart (?:locked|free)),([\d.]+),,", lambda m: f"{m[1]},{float(m[2]) * 2.20462:.1f},{float(m[2]) * 2:.1f},", beach(two_litres_showed="4.4 lb"))
+    lb = re.sub(r"(cart turned),([\d.]+),", lambda m: f"{m[1]},{float(m[2]) * 2.20462:.1f},", lb); c, o = go(root, give(tmp_path, "s.csv", lb), "--day", "2027-01-02"); assert c == 0 and "I divided all 30 numbers" in o, o
+    r = [l.split(",") for l in open(X.Places(root).sand).read().splitlines() if ",cart locked," in l]; assert all(abs(float(x[4]) / float(x[3]) - 2 / 2.20462) < .02 for x in r)
+    for w in ("", "sure"): assert "over 20 kg I take no number" in stop(root, give(tmp_path, "b.csv", beach().replace("cart locked,5.4,,out,", "cart locked,35.9,,out," + w)))
+    d = look(tmp_path, beach(dry_and_loose_down_to_cm="5", helper_push_kg="", cart_and_load_kg="")); assert "ask for it" not in d and "damp" in d
+    o = look(tmp_path, beach(skip=(10,)).replace("cart locked,5.4,", "cart locked,14.9,")); assert "far from the others" in o and "middle one" not in o.split("NUMBERS FOR")[0] and "Without this round" not in o, o
+    n = lambda w: fill("drill", mm40=[3, 4, 3, 3, 2, 3, 6, 8, 7, 2, 3, 4, 8, 6, 7, 9, 8, 9, 5, 6, 5], wet=[w] * 21); o = look(tmp_path, n("")); assert "Ask the student" not in o.split("\n\n")[1] and "boxes are open" not in o
+    go(root, give(tmp_path, "d.csv", n("dry"))); c, o = go(root, give(tmp_path, "e.csv", fill("drill_watered", mm40=[6, 5, 7], going=["no"] * 3))); assert c == 0 and "In moist or watered ground 1 kg did not get this drill in either: Plan NO" in o, o
+    go(root, give(tmp_path, "g.csv", "# ended: settled soil\n" + TOP + pulled(note="no. 7"))); h = open(root + "/docs/report/measured/LOGBOOK_FACTS.html").read(); assert "no. 7" not in h and "ended early, no answer" in h
 def test_spoiled_rounds_are_not_whole_rounds(root, tmp_path):
     """an answer always says how many rounds are whole; a round done again on the next morning takes the place of the spoiled one"""
     G = lambda t, d: go(root, give(tmp_path, "g.csv", t), "--day", d); lost = {(1, "long screw"): "stone", (2, "thick stick"): "other", (3, "middle stick"): "broke"}

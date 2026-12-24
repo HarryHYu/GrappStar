@@ -35,7 +35,7 @@ L = [("garden_first_three", "", GP + THREE, "{n} pieces for the garden", "Now, f
      ("ribs_for_the_cart", SAND, N + "wheels_first/rib_ring/rib_cart_4_wheels_PLA.3mf", "Ribs for the cart's wheels", "Before the second sand morning", "Rings with ribs, two halves for each wheel. Do ribs keep a wheel from getting stuck?", "The halves close round a wheel of 13b with 8 screws M3 x 8. Sheet Ribs for the wheels, envelope 3.", None),
      ("first_black_piece", DRY, N + "faster_print/black/FIRST_BLACK_PIECE_PPACF_with_brim.3mf", "First black piece", "Before any other black part", "A short plug. It shows whether the roll is dry and the bearing fits.", "No popping while it prints. Layers hold, the plug goes into the bearing by hand.", None)]
 # Pieces that get a wider brim here than in their source file (why: risks/PRINT_RISKS.md). Only the brim, no shape and no place
-BRIM = dict(wheels_and_scoops=(8, "scoop small_scoop flat_scoop plough"), small_dart_plate_hard=(5, "on_key_2 dummy_cell_4"), small_dart_plate_soft=(5, "soft_bridge_1 soft_bridge_2"))
+BRIM = dict(wheels_and_scoops=(8, "scoop small_scoop flat_scoop plough"), small_dart_plate_hard=(5, "on_key_2 dummy_cell_4 on_key_5"), small_dart_plate_soft=(5, "soft_bridge_1 soft_bridge_2"))
 def wider(f, mm, names):
     with zipfile.ZipFile(f) as z: q = {n: z.read(n) for n in z.namelist()}
     k = "Metadata/model_settings.config"; t = q[k].decode()

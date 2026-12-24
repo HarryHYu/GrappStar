@@ -637,7 +637,7 @@ def test_small_predictions_are_those_of_the_sheets():
     r = open(os.path.join(d, "wheels_first", "rib_ring", "RIB_RING.md"), encoding="utf-8").read()
     assert "smooth 0 to 4 cm, ribs 6 to 10" in r and "Fewer than 5 pairs: no answer yet, go on." in r and "good sign" not in r and "Both come 8 cm or more: too easy" in r and "We expect ribs farther in 5 of 5" in r
     w = open(os.path.join(d, "which_way", "DOES_IT_DIG_IN.md"), encoding="utf-8").read().replace("*", "")
-    assert "6 of 10 from 30 cm (2 to 9)" in w and "A: 8 or more: print the big one" in w
+    assert "6 of 10 from 30 cm (2 to 9)" in w and "B: 8 or more: print the big one" in w
     q = open(os.path.join(d, "one_scoop", "make_sheet.py"), encoding="utf-8").read()
     assert "7 of 10" in q and "8 or more: passed. 5 or fewer: dead.</b> 6 or 7: ten more drops, and 15 of all 20 must be a yes. Fewer: dead." in q
 

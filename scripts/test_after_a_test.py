@@ -41,6 +41,12 @@ def test_as_if_real(root, tmp_path, t, k):
     assert ("Your plan now: docs/report/after_the_drill_test/PLAN_" + WANT[t, k][5:] in text) == (t == "drill"); assert os.path.exists(root + "/docs/report/predictions/RESULT.md") and "Traceback" not in text and "did not run" not in text; mid = own(root)
     c, again = go(root, f); assert c == 0 and "I HAVE THESE NUMBERS ALREADY" in again and own(root) == mid
     c, u = go(root, "--undo"); assert c == 0 and "Taken back" in u and own(root) == before; assert "nothing to take back" in stop(root, "--undo")
+def test_garden_names_the_two_commands_for_is_my_number_normal(root, tmp_path):
+    """named, not run: only after real garden pulls, and both programs exist and read the very table that is kept"""
+    page = REAL + "/docs/report/is_it_normal/"; before = tree(page); c, t = go(root, give(tmp_path, *I.one("drill", "yes", mark=""))); assert c == 0 and "is_it_normal" not in t
+    f = give(tmp_path, *I.one("garden", "yes", mark="")); c, t = go(root, f); assert c == 0 and all(q in t.splitlines() for q in ("    " + n for n in X.NORMAL)); assert all(os.path.exists(os.path.join(REAL, n.split()[1])) for n in X.NORMAL)
+    sys.path.insert(0, page); import picture; own_, fake = picture.mine(root + "/docs/report/predictions/my_pulls.csv"); assert len(own_) == 3 and not fake and picture.PRED.endswith("docs/report/predictions/")
+    c, t = go(root, "--undo"); assert c == 0 and "draw it once more" in t; c, t = go(root, "--undo"); assert c == 0 and "draw it once more" not in t; assert "is_it_normal" not in X.run([give(tmp_path, *I.one("garden", "yes"))], root) and tree(page) == before
 def test_a_whole_month(root, tmp_path):
     before, states = own(root), []
     for t in I.TESTS:
@@ -89,3 +95,49 @@ def test_the_real_folders_are_clean():
     X.programs()
     for f in glob.glob(REAL + "/testkit/data/*") + glob.glob(REAL + "/docs/report/measured/**/*", recursive=True) + [REAL + "/docs/report/predictions/" + n for n in ("my_pulls.csv", "sand_short.csv", "measured.csv")]:
         if os.path.isfile(f) and f.endswith((".csv", ".txt", ".json")) and not f.endswith("README.txt"): assert not X.F.FAKE.search(open(f, encoding="utf-8", errors="replace").read()), f
+
+
+# ---------------------------------------------------------------- filled paper pages, typed in from a photo (docs/build/WHEN_A_PHOTO_COMES.md)
+def fill(name, **cells):
+    """the empty table with numbers in it: column = [one value for each line]"""
+    L = X.EMPTY[name].splitlines(); head = L[1].split(","); o = L[:2]
+    for i, l in enumerate(L[2:]):
+        c = l.split(",")
+        for k, v in cells.items():
+            if i < len(v): c[head.index(k)] = str(v[i])
+        o.append(",".join(c))
+    return "\n".join(o) + "\n"
+def look(tmp_path, text): f = tmp_path / "typed.csv"; f.write_text(text); return X.run([str(f)], str(tmp_path), look=True)
+def test_every_empty_table_is_known_and_empty(tmp_path):
+    for n in X.EMPTY:
+        with pytest.raises(X.Stop): look(tmp_path, X.EMPTY[n])
+def test_the_paper_tables(tmp_path):
+    y = ["yes"]; n = ["no"]
+    d = lambda a, b=0, c=0: look(tmp_path, fill("drops", dropped=y * a + n * (10 - a), set_by_hand=y * b + n * c)); yes = "Yes: the big scoop may be printed"
+    assert yes in d(8) and yes in d(7, 8, 2) and "now ten more, set down by hand" in d(7) and "9 of the ten by hand" in d(7, 8, 1) and "No: do not print" in d(3, 7, 3) and "9 of 10 drops" in look(tmp_path, fill("drops", dropped=y * 9))
+    assert "It digs in." in look(tmp_path, fill("scoop", cup_g=[120, 135, 118, "S", 127])) and "It slides" in look(tmp_path, fill("scoop", cup_g=["S", "S", 24, "S", 19]))
+    m = lambda t, ma=96: look(tmp_path, fill("motor", past_level=["yes", "yes yes yes", t, "yes no no", "no"], ma=[24, 71, ma, 161, ""]))
+    assert "GO. The stop number is 96 mA" in m("yes yes yes") and "GO. The stop" in m("yes yes no yes yes yes") and "Not decided" in m("yes no yes yes yes") and "STOP. Try the other" in m("yes no no") and "STOP. Try the other" in m("yes yes no yes no yes") and "there is no stop number" in m("yes yes yes", "")
+    assert "8 of 8 rounds" in look(tmp_path, fill("salt", blocked=[340, 372, 325, 350, 310, 330, 365, 298], turning=[165, 180, 142, 160, 155, 171, 188, 149]))
+    s = look(tmp_path, fill("sand", kg_first_5cm=[5.2, 2.6] * 6, end=["out"] * 12)); assert "12 pulls in 6 rounds" in s and "turned by a helper not pulled." in s
+    d = look(tmp_path, fill("drill", mm40=[34, 28, 31, 6, 4, 5, 58, 60, 55, 24, 12, 26], going=y * 3 + n * 3 + y * 4 + n + y, pull_kg=[.8, 1.1, .9, "", "", "", 1.6, 1.4, 1.9])); assert "Plan YES" in d and "it held 0.8, 1.1, 0.9 kg (150 g)" in d
+def test_a_round_done_again_counts_once(tmp_path):
+    t = fill("garden", kg_first_5cm=[6.4, 5.2, 4.8] * 2 + [5.9, "", 4.4] + [6.4, 5.2, 4.8] * 3, end=["out"] * 7 + ["other"] + ["out"] * 10) + "settled soil,3,thick stick,6.2,,out,again\nsettled soil,3,long screw,5.6,,out,again\nsettled soil,3,middle stick,4.7,,out,again\n"
+    s = look(tmp_path, t); assert "18 usable pulls" in s and "Round 3 was done again" in s
+def test_numbers_that_cannot_be_are_asked_back_not_repaired(tmp_path):
+    for t in (fill("motor", past_level=["", "", "yes yes yes"], ma=["", "", .096]), fill("salt", blocked=[.31] + [310] * 7, turning=[150] * 8), fill("drill", mm40=[34], going=["yes"], pull_kg=[12])):
+        with pytest.raises(X.Stop, match="cannot be"): look(tmp_path, t)
+def test_day_two_comes_on_a_second_photo(root, tmp_path):
+    T = [fill("garden", kg_first_5cm=[6.4, 5.2, 4.8, 7.1, 6.2, 5.3] * 3, end=["out"] * 18)]; T.append(T[0].replace("soil,round", "SOIL")); T[1] = re.sub(r"(settled soil,)(\d+)", lambda m: m[1] + str(int(m[2]) + 6), T[0])
+    assert "only 6 rounds" in look(tmp_path, T[1]) and "times" not in look(tmp_path, T[1])                             # rounds 7 to 12 alone are six rounds, not twelve
+    assert "18 usable" in X.run([give(tmp_path, "a.csv", T[0])], root); assert "36 usable" in X.run([give(tmp_path, "b.csv", T[1])], root)
+    y = [30, 30, 30, 5, 5, 5, 55, 55, 55, 25, 25, 25]; g = ["yes"] * 3 + ["no"] * 3 + ["yes"] * 6
+    assert "12 tries" in X.run([give(tmp_path, "c.csv", fill("drill", mm40=y, going=g))], root) and "21 tries" in X.run([give(tmp_path, "d.csv", fill("drill", mm40=y + [30] * 9, going=g + ["yes"] * 9))], root)
+def test_an_empty_box_gives_no_result(tmp_path):
+    s = look(tmp_path, fill("salt", blocked=[340, 372, "", 350, 310, 330, 365, 298], turning=[165, 180, 142, 160, 155, 171, 188, 149])); assert "7 of 8 rounds" in s and "No result yet" in s and "really help" not in s and "the box blocked is empty" in s
+    s = look(tmp_path, fill("sand", kg_first_5cm=[5.2, ""] + [5.2, 2.6] * 5, end=["out"] * 12)); assert "Round 1, cart free: no number" in s and "10 pulls in 5 rounds" in s
+def test_the_page_for_the_photo_names_every_table():
+    t = open(REAL + "/docs/build/WHEN_A_PHOTO_COMES.md", encoding="utf-8").read(); assert all(f"`{n}`" in t for n in X.EMPTY)
+def test_the_photo_maker_keeps_its_photos_out_of_the_project(tmp_path):
+    p = [sys.executable, REAL + "/docs/build/photos/make_photos.py"]; assert subprocess.run(p + [REAL + "/docs/build/photos/x"], capture_output=True).returncode and not os.path.exists(REAL + "/docs/build/photos/x")
+    assert subprocess.run(p + [str(tmp_path / "p"), "--set", "2"], capture_output=True).returncode == 0; T = json.load(open(tmp_path / "p/truth.json")); assert len(T) == 12 and all((tmp_path / "p" / n).exists() for n in T) and any(q["ask"] for v in T.values() for q in v["fields"].values())

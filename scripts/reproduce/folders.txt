@@ -43,3 +43,5 @@
 /site_sources/
 /systest/
 /testkit/
+/render/motion/
+/base/pack/coupons/COUPON_TEST.pdf

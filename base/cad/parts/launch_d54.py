@@ -627,6 +627,7 @@ SPR2_Y = (-8.5, 5.5)                             # sprag #2 (backstop)
 # 3 mm and a 6 mm nose in a closed pocket of the gear, inside one low rib on the axle and on the sleeve
 MOUTH = 1.0                                      # both hubs reach this much further out than before: the lip that keeps the key in
 KEY_BOSS_R = 31.0                                # big gear: hub behind the key, where it is only 28 otherwise
+PUSH_D, PUSH_R = 8.5, 19.0                       # big gear: two round holes behind the bearing, half of each stands over its outer ring; a pencil is 7 to 8 thick
 KEY_BOSS_R_DRIVE = 29.4                          # drive gear: not more, the big gear's teeth pass 0.85 beside it
 
 
@@ -669,6 +670,8 @@ def big_gear_solid(P):
     g = g - prim.tube(40.0, 31.0, 40.0, z=yf1 - 5.0 - 40.0)                                   # light pocket, web 5
     g = _seat_with_key(g, SPR2_Y, KEY_BOSS_R, ys0 + 1.0)
     g = g - prim.cyl(19.0, 0.8, z=SPR2_Y[1] - 0.01) - prim.cyl(SLEEVE_R0 - fits.STEEL + fits.RUN, 60.0, z=0.0)
+    for s in (1, -1):                                             # a pencil through each pushes the steel bearing out of its closed seat (4 tenths of slope on the bed)
+        g = g - prim.cyl(PUSH_D / 2, yf1 - SPR2_Y[1] + 2.0, z=SPR2_Y[1] - 1.0).translate((0, s * PUSH_R, 0)) - prim.cyl(PUSH_D / 2, 0.41, z=yf1 - 0.4, r2=PUSH_D / 2 + 0.41).translate((0, s * PUSH_R, 0))
     return prim.tidy(GL.bed_relief(g, G.spur_2d(m, n["z_big"]), yf1, -1.0))
 
 

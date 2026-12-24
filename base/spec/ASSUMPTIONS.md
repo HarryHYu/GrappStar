@@ -115,10 +115,10 @@ Everything is printed with 100 % infill. The times come from a slicer with caref
 |---|---|---|---|---|
 | 1 fit test | 124 g | 47 g |  | 6 h, 2 plates |
 | 2 motor | 494 g | 180 g |  | 19 h, 5 plates |
-| 3 winch by hand | 346 g | 179 g | 5 g | 17 h, 4 plates |
-| 4 launcher | 2538 g | 447 g | 46 g | 88 h, 8 plates |
+| 3 winch by hand | 346 g | 178 g | 5 g | 17 h, 4 plates |
+| 4 launcher | 2536 g | 445 g | 46 g | 88 h, 8 plates |
 | 5 all together | 945 g | 42 g |  | 26 h, 5 plates |
-| **Everything** | **4.4 kg** | **895 g** | **51 g** | **157 h** |
+| **Everything** | **4.4 kg** | **892 g** | **51 g** | **157 h** |
 <!-- plates:end -->
 
 Everything is printed with 100 % infill. The older table with 30 % for the deck tiles and rails is gone (D69b): a finite element sum gave a light deck tile only a factor of 1.3 at the bridge and 1.1 when the fuse breaks, our limit is 1.5.

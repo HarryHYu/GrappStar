@@ -1,0 +1,39 @@
+NAIL, page 6. Kitchen scale and board together weigh 0.4 to 0.9 kg (guess). Verdict from the middle of 10 spots.
+Hand: reads 8 % off for good, 12 % from spot to spot, presses a bit askew 5 %, tape ring early or late 5 %. Rubbing 10 to 40 % of the push, measured at 3 spots, 15 % off. Spots differ 30 %.
+  OLD limits, 60 mm, 8 mm, settled loam as on the page                       : another answer   0 of 100 | truth 'goes in' 0, of these wrong 0, truth 'between' 0, of these wrong 0, truth 'no' 800, of these wrong 0
+  OLD limits, 60 mm, 8 mm, settled loam with the cup when it sinks by itself : another answer   0 of 100 | truth 'goes in' 0, of these wrong 0, truth 'between' 0, of these wrong 0, truth 'no' 800, of these wrong 0
+  OLD limits, 60 mm, 8 mm, dug bed      as on the page                       : another answer   0 of 100 | truth 'goes in' 0, of these wrong 0, truth 'between' 1, of these wrong 1, truth 'no' 799, of these wrong 1
+  OLD limits, 60 mm, 8 mm, dug bed      with the cup when it sinks by itself : another answer   0 of 100 | truth 'goes in' 0, of these wrong 0, truth 'between' 1, of these wrong 1, truth 'no' 799, of these wrong 1
+  OLD limits, 60 mm, 4 mm, settled loam as on the page                       : another answer   0 of 100 | truth 'goes in' 0, of these wrong 0, truth 'between' 0, of these wrong 0, truth 'no' 800, of these wrong 0
+  OLD limits, 60 mm, 4 mm, settled loam with the cup when it sinks by itself : another answer   0 of 100 | truth 'goes in' 0, of these wrong 0, truth 'between' 0, of these wrong 0, truth 'no' 800, of these wrong 0
+  OLD limits, 60 mm, 4 mm, dug bed      as on the page                       : another answer   0 of 100 | truth 'goes in' 0, of these wrong 0, truth 'between' 1, of these wrong 1, truth 'no' 799, of these wrong 0
+  OLD limits, 60 mm, 4 mm, dug bed      with the cup when it sinks by itself : another answer   0 of 100 | truth 'goes in' 0, of these wrong 0, truth 'between' 1, of these wrong 1, truth 'no' 799, of these wrong 1
+  NEW limits, 30 mm, 8 mm, settled loam as on the page                       : another answer   8 of 100 | truth 'goes in' 0, of these wrong 0, truth 'between' 39, of these wrong 12, truth 'no' 761, of these wrong 51
+  NEW limits, 30 mm, 8 mm, settled loam with the cup when it sinks by itself : another answer   8 of 100 | truth 'goes in' 0, of these wrong 0, truth 'between' 39, of these wrong 12, truth 'no' 761, of these wrong 51
+  NEW limits, 30 mm, 8 mm, dug bed      as on the page                       : another answer   7 of 100 | truth 'goes in' 18, of these wrong 3, truth 'between' 714, of these wrong 41, truth 'no' 68, of these wrong 15
+  NEW limits, 30 mm, 8 mm, dug bed      with the cup when it sinks by itself : another answer   7 of 100 | truth 'goes in' 18, of these wrong 3, truth 'between' 714, of these wrong 41, truth 'no' 68, of these wrong 15
+  NEW limits, 30 mm, 4 mm, settled loam as on the page                       : another answer   3 of 100 | truth 'goes in' 0, of these wrong 0, truth 'between' 39, of these wrong 13, truth 'no' 761, of these wrong 10
+  NEW limits, 30 mm, 4 mm, settled loam with the cup when it sinks by itself : another answer   3 of 100 | truth 'goes in' 0, of these wrong 0, truth 'between' 39, of these wrong 13, truth 'no' 761, of these wrong 10
+  NEW limits, 30 mm, 4 mm, dug bed      as on the page                       : another answer  10 of 100 | truth 'goes in' 18, of these wrong 18, truth 'between' 714, of these wrong 54, truth 'no' 68, of these wrong 11
+  NEW limits, 30 mm, 4 mm, dug bed      with the cup when it sinks by itself : another answer   7 of 100 | truth 'goes in' 18, of these wrong 3, truth 'between' 714, of these wrong 41, truth 'no' 68, of these wrong 11
+
+SMALL SCREW, first hour. Door: 2 of 3 at 0.9 kg hold 2.5 kg, or 2 of 3 at 0.6 kg hold 1.8 = go on; else most pulls at 0.9 between 1.5 and 2.5 = wheel test first; else no. Settled garden soil, 480 gardens x 8 students
+  as guessed: push 12 % off for good, 8 % each try, 10 % too hard at its hardest moment, pull read 8 % off or jerked    : another door  15 of 100, wrongly go on   6   (perfect hand: go on 11, no 76, wheels first 11)
+  does not learn the push again: 25 % off for good                                                                      : another door  23 of 100, wrongly go on  11   (perfect hand: go on 11, no 76, wheels first 11)
+  jerks the scale: 20 % too high                                                                                        : another door  18 of 100, wrongly go on   8   (perfect hand: go on 11, no 76, wheels first 11)
+  careful, half of it                                                                                                   : another door   8 of 100, wrongly go on   3   (perfect hand: go on 11, no 76, wheels first 11)
+  RULE: a water bottle on the key presses (4 % off, 4 % each try, 3 % at the hardest moment), pull as guessed           : another door   7 of 100, wrongly go on   3   (perfect hand: go on 11, no 76, wheels first 11)
+  the bottle, and the pull read well (3 %)                                                                              : another door   6 of 100, wrongly go on   2   (perfect hand: go on 11, no 76, wheels first 11)
+
+TURNED WHEELS, sand morning: T + the helper's push, under 2.1 possible, over 2.9 none. Truth 1.7 kg (0.7 to 4.2), six pulls. Same pulls, once with the helper's true push, once with the page's number. Pushes and pulls guessed as in ../which_ground/turned_decides.py
+  helper as guessed there: pushes 0.7 kg (0.3 to 1.1); turns 10 cm of rim, 20 % more or less          : another answer  12 of 100, straight from possible to none or back 0.1, a sure answer that is wrong 4.8; with 0.3 kg more room on both sides 0.8, and a sure answer at all in 68
+  turns always exactly 10 cm                                                                          : another answer  11 of 100, straight from possible to none or back 0.1, a sure answer that is wrong 4.6; with 0.3 kg more room on both sides 0.6, and a sure answer at all in 68
+  turns 40 % more or less                                                                             : another answer  13 of 100, straight from possible to none or back 0.2, a sure answer that is wrong 5.4; with 0.3 kg more room on both sides 1.4, and a sure answer at all in 68
+  same turning, pushes twice as unevenly                                                              : another answer  15 of 100, straight from possible to none or back 0.3, a sure answer that is wrong 7.1; with 0.3 kg more room on both sides 2.4, and a sure answer at all in 67
+  RULE: half of the six pulls with a second scale on the cross stick's cord, reads the push 0.15 kg off: another answer   6 of 100, straight from possible to none or back 0.0, a sure answer that is wrong 2.6; with 0.3 kg more room on both sides 1.2, and a sure answer at all in 68
+
+BROOMSTICK, slip live: under 30 % ROLLS, from 70 % STUCK, over the last two turns. Free way really 0 to 8 % slip, held really 100. Hand: 12 degrees off at each quarter turn, up to a quarter turn late at one end, string creeps 0 to 5 %
+  another word: free way 0.0, held 0.0 of 100
+
+FIRST DROPS of the black dart: hole under 5 mm = bed too hard, dig again. Hole 10 mm (6 to 17) from 0.5 m, grows with the height to the power 0.6. Hand: height 5 cm off, hangs 5 degrees askew, hole read 1.5 mm off, one of 3 drops counts by its middle
+  another answer   4 of 100

@@ -44,6 +44,7 @@ import cv2
 import numpy as np
 
 from grappstar.vision.target import CameraModel, detect_orange
+from ..keep import write_json
 
 DEFAULT_PATTERN = (9, 6)      # inner corners (columns, rows)
 DEFAULT_SQUARE_M = 0.025
@@ -264,8 +265,7 @@ def calibrate_dart(images: Iterable[np.ndarray], pattern=DEFAULT_PATTERN, square
 
 
 def save_json(d: dict, path: str) -> None:
-    with open(path, "w") as f:
-        json.dump(d, f, indent=1)
+    write_json(path, d, indent=1)
 
 
 def load_json(path: str) -> dict:

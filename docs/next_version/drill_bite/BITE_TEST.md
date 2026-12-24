@@ -10,9 +10,9 @@
 
 **1. Which way?** Look for the small dents on the thick end: **two = turn right, one = turn left**, seen from the thick end. No dents to find? Look at the thread, as in the picture.
 
-**2. Learn the push.** Cardboard on the scale, set it to zero. Press the point on it, upright, until it shows **150 g**. Then **300 g**, then **1 kg**. **Box of soil under 4 kg?** Turn with it on the scale, at zero: 105 g there is 150 g along the drill, 710 is 1 kg.
+**2. Learn the push.** Cardboard on the scale, set it to zero. Press the point on it, upright, until it shows **150 g**. Then **300 g**, then **1 kg**. **Before every try again: eyes shut, press, look.** **Box under 4 kg?** Turn with it on the scale, at zero: 105 g there is 150 g along the drill, 710 is 1 kg.
 
-**3. Try it.** Point on the ground, drill leaning about 45 degrees. Push along the drill and turn slowly, always with the same push, **up to 40 turns**. Write how deep the point is after **10, 20 and 40 turns**, in mm along the drill. New spot for every try, 10 cm from the last one. For the lines "flat" hold the drill much lower, about 20 degrees to the ground, as in the real dart.
+**3. Try it.** Point on the ground, drill leaning about 45 degrees. Push along the drill and turn slowly, always with the same push, **up to 40 turns**. Write how deep the point is after **10, 20 and 40 turns**, in mm along the drill. New spot for every try, 10 cm from the last one. For the lines "flat" hold the drill much lower, about 20 degrees to the ground, like the dart.
 
 **4. Order.** Ordinary ground first, while your fingers are fresh. Draw lots which line comes next, also for the wrong way, rest when your fingers get tired. **The bed (dug that day, one spade deep; no cable plans yet: a bucket) on another day,** but before you choose what to build next. **Film** every try from the side, with the ruler. Before you take the drill out: **`PULL_IT_THERE.pdf`**.
 
@@ -36,7 +36,7 @@
 - **Mostly yes at 150 g:** the thread works. **A yes counts only if the right way got 1 cm deeper than the wrong way.** Compare after 40 turns: the **middle** of the 3 tries in line 1 with the middle of the 3 WRONG ones. Else your hand pushed it in, not the thread. (Dry sand: both go in.)
 - **Bed, yes only at 300 g:** a gamble. **Only at 1 kg:** the push is missing. **No even at 1 kg:** wrong tip for this soil.
 
-**Careful:** glasses on, garden glove on the other hand, the point is sharp, keep the other hand out of its way. 6 to 10 in the morning or after 4, hat, water. Never push harder than 1 kg. Stone hit? Do that try again. *Expected numbers: calculated. One garden is mostly all yes or all no. Sign `EXPECT.pdf` first.*
+**Careful:** glasses on, garden glove on the other hand, the point is sharp, keep the other hand out of its way. 6 to 10 in the morning or after 4, hat, water. Never push harder than 1 kg. Stone hit? Do that try again. *Numbers: calculated. One garden is mostly all yes or all no. Sign `EXPECT.pdf` first.*
 
 <div class="pb"></div>
 

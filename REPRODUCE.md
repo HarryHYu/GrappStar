@@ -22,7 +22,7 @@ sh scripts/run_all_checks.sh
 
 If git says that `git lfs` is missing: put `GIT_LFS_SKIP_SMUDGE=1` in front of each git command. Those big files are not needed.
 
-It took 28 and 35 minutes in two runs on 4 cores of 2.1 GHz, and about 2 minutes more the first time, for the packages. At the end a table stands on the screen and in `.reproduce/RESULT.md`.
+It took 27 to 35 minutes in three runs on 4 cores of 2.1 GHz, and about 2 minutes more the first time, for the packages. At the end a table stands on the screen and in `.reproduce/RESULT.md`.
 
 | Only a part, or more | |
 |---|---|
@@ -44,9 +44,9 @@ It installs its packages into `.reproduce/`, not into your computer. It works on
 
 ## What came out on 24 December 2026
 
-The last run had 233 jobs. 124 tests passed, two of them only at a second go alone. Two new tests failed, because the short copy lacked a folder and a package that they need. Both are added now, and both pass. 72 calculations gave the saved numbers, 28 have nothing saved to compare with, 4 gave other numbers (repaired since, see below), 3 could not run (two need a slicer, one needs OpenCV).
+The last run had 236 jobs. 75 calculations gave the saved numbers, 28 have nothing saved to compare with, 1 gave another number (one landing on a 12 degree slope, see below), 3 could not run (two need a slicer, one needs OpenCV). 125 tests passed and 4 failed. Two of these needed files that the short copy did not have, one asked for a sum to be run again after a drawing file had changed (same numbers), and one compared a page of ours with an older table. All four are repaired and pass one by one.
 
-In the long report, the short report and the papers 103 pieces of text were built again out of new results. Three did not come out the same. The reports are corrected since then, and with the same results all pieces agree now:
+In the long report, the short report and the papers the pieces of text that hang on a sum were built again out of new results. In the first run some did not come out the same. The reports are corrected since then, and in the last run all 102 pieces agreed:
 
 | It said | The program says now | Why |
 |---|---|---|

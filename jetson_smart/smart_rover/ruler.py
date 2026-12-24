@@ -18,6 +18,18 @@ STILL = "5"                                              # the round in which th
 FOLDER = os.path.join("~", "eye_test")
 
 
+def save_table(path, cols, rows):
+    """The table after every push: the old one stays whole until the new one is on the disk. A power cut or a full disk costs one push at most."""
+    tmp = path + ".tmp"
+    with open(tmp, "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, cols)
+        w.writeheader()
+        w.writerows(rows)
+        f.flush()
+        os.fsync(f.fileno())
+    os.replace(tmp, path)
+
+
 class Ruler(Demo):
     percent = False
 
@@ -82,10 +94,7 @@ class Ruler(Demo):
     def write(self):
         try:
             os.makedirs(self.folder, exist_ok=True)
-            with open(self.file, "w", newline="", encoding="utf-8") as f:
-                w = csv.DictWriter(f, COLS)
-                w.writeheader()
-                w.writerows(self.rows)
+            save_table(self.file, COLS, self.rows)
         except OSError:
             self.problem = "I can't write the table. The paper is enough, go on."
 

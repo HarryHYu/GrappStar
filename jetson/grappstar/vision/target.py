@@ -44,6 +44,7 @@ import cv2
 import numpy as np
 
 from grappstar.video.frame import ensure_bgr
+from ..keep import write_json
 
 
 @dataclass
@@ -210,8 +211,7 @@ class CameraModel:
         return cls(**kw)
 
     def save(self, path: str) -> None:
-        with open(path, "w") as f:
-            json.dump(self.to_dict(), f, indent=1)
+        write_json(path, self.to_dict(), indent=1)
 
     @classmethod
     def load(cls, path: str) -> "CameraModel":

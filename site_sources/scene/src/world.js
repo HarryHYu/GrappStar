@@ -42,8 +42,9 @@ function soilTextures(renderer, size) {
 // where the ground is trodden and bare, how high it lies: the same for grid, crumbs, grass and cut
 const FIELD = /* glsl */`
 #define LEVEL .44
-uniform sampler2D uH, uNA; uniform vec4 uMound[2]; uniform vec4 uScuff, uBed; uniform float uBedW; uniform vec4 uCut; uniform float uCutOn; uniform vec4 uRov; uniform float uHill, uLines;
-float lane(vec2 p){ float w = .42+.10*sin(p.x*1.7+.6)+.07*sin(p.x*4.3+p.y*2.)+.05*sin(p.x*9.1); float d = abs(p.y+.11)-w; d = max(d, max(-p.x-1.0, p.x-8.2)); return d; }     // below 0: bare soil
+uniform sampler2D uH, uNA; uniform vec4 uMound[2]; uniform vec4 uScuff, uBed; uniform float uBedW; uniform vec4 uCut; uniform float uCutOn; uniform vec4 uRov; uniform float uHill, uLines; uniform vec4 uPlot; uniform float uDug;
+float plot(vec2 p){ vec2 q = (p-uPlot.xy)/uPlot.zw; q *= q; float d = sqrt(sqrt(dot(q, q)))+.035*sin(p.x*7.+p.y*3.)*sin(p.y*5.); return 1.-smoothstep(.86, 1., d); }                       // the garden bed round the place where the dart drills: freshly dug and bare (uDug 1) or settled, with grass at its side (0)
+float lane(vec2 p){ float w = .42+.10*sin(p.x*1.7+.6)+.07*sin(p.x*4.3+p.y*2.)+.05*sin(p.x*9.1); float d = abs(p.y+.11)-w; d = max(d, max(-p.x-1.0, p.x-8.2)); return mix(d, min(d, -.25), plot(p)*uDug); }     // below 0: bare soil
 float swell(vec2 p){ float d = clamp(lane(p)*1.6, 0., 1.); return .0022*(sin(p.x*7.+p.y*3.)+sin(p.y*11.-p.x*2.3))*(1.-d)*0. + d*(.018*sin(p.x*1.9+1.)*sin(p.y*2.3)+.03*d) + .10*sin(p.x*.23)*sin(p.y*.31+1.)*smoothstep(2., 9., abs(p.y)) - uHill*(.55*smoothstep(1.1, 3.2, abs(p.y+.07)-.05*sin(p.x*1.3))+.10*max(abs(p.y)-3., 0.)); }                                                        // uHill: the bank of the pull shot, it falls away at both sides
 float mound(vec2 p){ float m = 0.; for (int i=0;i<2;i++){ vec4 q = uMound[i]; float r = length((p-q.xy)*vec2(1.,1.15))/max(q.z, 1e-4); m += q.w*exp(-r*r*1.6)*(1.-.55*exp(-r*r*14.)); }
   if (uBedW > 0.) { vec2 a = uBed.zw-uBed.xy, d = p-uBed.xy; float e = length(d-a*clamp(dot(d,a)/dot(a,a), 0., 1.)); m += uBedW*(.0010+.0050*smoothstep(.005,.017,e))*(1.-smoothstep(.017,.044,e)); }          // the dart has settled a little: soil lies against its belly
@@ -61,7 +62,7 @@ float scuff(vec2 p){ float u = clamp((p.x-uScuff.x)/max(uScuff.y-uScuff.x, 1e-4)
 float bedded(vec2 p){ if (uBedW <= 0.) return 0.; vec2 a = uBed.zw-uBed.xy, d = p-uBed.xy; return uBedW*(1.-smoothstep(.010,.024,length(d-a*clamp(dot(d,a)/dot(a,a), 0., 1.)))); }
 float relief(vec2 p){ return swell(p)+mound(p)+dig(p); }
 float crumb(vec2 p, float lod){ return textureLod(uH, p/${TILE}, lod).r; }
-float ground(vec2 p, float lod){ float s = scuff(p); return swell(p)+(crumb(p, lod)-LEVEL)*.0125*(1.-.6*s)*(1.-.8*bedded(p))-.0012*s+mound(p)+dig(p); }
+float ground(vec2 p, float lod){ float s = scuff(p); return swell(p)+(crumb(p, lod)-LEVEL)*.0125*(1.+plot(p)*mix(-.35, .55, uDug))*(1.-.6*s)*(1.-.8*bedded(p))-.0012*s+mound(p)+dig(p); }
 `;
 
 const N = 64;                                                              // cells along one side of a ring (a multiple of 8, or the rings do not close)
@@ -80,7 +81,7 @@ export class World {
     this.stage = stage; const S = this.shared = stage.shared;
     this.group = new Group();
     this.soil = soilTextures(stage.renderer, stage.phone || stage.opts.smallSoil ? 1024 : 2048);
-    const F = this.f = { uH: U(this.soil.h.texture), uNA: U(this.soil.n.texture), uMound: U([new Vector4(0, 0, .03, 0), new Vector4(0, 0, .03, 0)]), uScuff: U(new Vector4(0, 0, 0, 0)), uCut: U(new Vector4(0, 0, 0, 0)), uCutOn: U(0), uBed: U(new Vector4(5.985, 0, 6.125, -.0075)), uBedW: U(0), uRov: U(new Vector4()), uHill: U(0), uLines: U(0) };
+    const F = this.f = { uH: U(this.soil.h.texture), uNA: U(this.soil.n.texture), uMound: U([new Vector4(0, 0, .03, 0), new Vector4(0, 0, .03, 0)]), uScuff: U(new Vector4(0, 0, 0, 0)), uCut: U(new Vector4(0, 0, 0, 0)), uCutOn: U(0), uBed: U(new Vector4(5.985, 0, 6.125, -.0075)), uBedW: U(0), uRov: U(new Vector4()), uHill: U(0), uLines: U(0), uPlot: U(new Vector4(RX + .05, RZ - .10, 1.35, 1.10)), uDug: U(1) };
     this.ground(); this.stakes(); this.section(); this.stones(); this.clods(); this.grass(); this.chips(); this.dust();
     this.density = 1;
   }
@@ -250,7 +251,7 @@ void main(){ if (uCutOn > .5 && dot(vW, uCut.xyz) > uCut.w) discard; vec3 v = no
     };
     const FB = FIELD;
     const V = `precision highp float; precision highp sampler2D; in vec4 iA, iB, aB; uniform float uTime, uEyeK; uniform vec4 uEye; ${FB}
-vec3 put(out vec3 nn){ float c = cos(iB.x), s = sin(iB.x); mat2 M = mat2(c, s, -s, c); vec2 ea = uEye.zw-uEye.xy, ed = iA.xz-uEye.xy; float eh = clamp(dot(ed, ea)/max(dot(ea, ea), 1e-6), 0., 1.), room = mix(1., smoothstep(.04+.05*eh, .13+.12*eh, length(ed-ea*eh)), uEyeK); vec3 q = position*vec3(iA.w, iA.w*(.75+.6*iB.y), iA.w)*room; q.xz = M*q.xz; float t = aB.x, wd = sin(uTime*1.3+iA.x*2.1+iA.z*1.3)*.5+sin(uTime*2.9+iA.x*5.+aB.y*6.)*.25; q.x += wd*t*t*iA.w*.06; q.z += wd*t*t*iA.w*.03;
+vec3 put(out vec3 nn){ float c = cos(iB.x), s = sin(iB.x); mat2 M = mat2(c, s, -s, c); vec2 ea = uEye.zw-uEye.xy, ed = iA.xz-uEye.xy; float eh = clamp(dot(ed, ea)/max(dot(ea, ea), 1e-6), 0., 1.), room = mix(1., smoothstep(.04+.05*eh, .13+.12*eh, length(ed-ea*eh)), uEyeK)*(1.-smoothstep(.25, .60, plot(iA.xz)*uDug)); vec3 q = position*vec3(iA.w, iA.w*(.75+.6*iB.y), iA.w)*room; q.xz = M*q.xz; float t = aB.x, wd = sin(uTime*1.3+iA.x*2.1+iA.z*1.3)*.5+sin(uTime*2.9+iA.x*5.+aB.y*6.)*.25; q.x += wd*t*t*iA.w*.06; q.z += wd*t*t*iA.w*.03;
   vec2 L = M*vec2(cos(aB.z), sin(aB.z)); nn = normalize(vec3(-L.x*.2+L.y*aB.w*.55, .55, -L.y*.2-L.x*aB.w*.55)-vec3(L.x,0.,L.y)*.55); vec3 w = iA.xyz+q; w.y += ground(iA.xz, 5.)-.002; return w; }`;
     this.grassM = new ShaderMaterial({ glslVersion: GLSL3, side: DoubleSide, uniforms: { ...this.shared, ...this.f },
       vertexShader: V + `out vec3 vW, vN; out vec4 vB; out float vT; void main(){ vec3 n; vec3 w = put(n); vW = w; vN = n; vB = aB; vT = iB.z; gl_Position = projectionMatrix*viewMatrix*vec4(w, 1.); }`,
@@ -326,7 +327,7 @@ void main(){ vec3 v = normalize(cameraPosition-vW), n = normalize(cross(dFdx(vW)
     const m = this.f.uMound.value; for (let i = 0; i < 2; i++) { const q = w.mound && w.mound[i]; if (q) m[i].copy(q); else m[i].set(0, 0, .03, 0); }
     if (w.scuff) this.f.uScuff.value.copy(w.scuff); else this.f.uScuff.value.set(0, 0, 0, 0);
     this.f.uRov.value.set(...(f.rover ? [f.rover.x, 1, f.rover.dug ?? 1, 0] : [0, 0, 0, 0])); this.f.uHill.value = f.tilt ? 1 : 0;
-    if (w.bed) { this.f.uBed.value.copy(w.bed); this.f.uBedW.value = w.bedW; } else this.f.uBedW.value = 0;
+    this.f.uDug.value = f.dug ?? 1; if (w.bed) { this.f.uBed.value.copy(w.bed); this.f.uBedW.value = w.bedW; } else this.f.uBedW.value = 0;
     this.f.uCutOn.value = w.cut ? 1 : 0; this.cutMesh.visible = !!w.cut; if (w.cut) { this.f.uCut.value.copy(w.cut.plane); this.cutOwn.uX.value = w.cut.x; this.cutOwn.uAugA.value.copy(w.cut.a); this.cutOwn.uAugB.value.copy(w.cut.b); }
     const s = this.splash.userData.u; this.splash.visible = !!w.splash; if (w.splash) { s.uT.value = w.splash.t; s.uFrom.value.copy(w.splash.from); s.uTo.value.copy(w.splash.to); }
     const p = this.spoil.userData.u; this.spoil.visible = !!w.spoil; if (w.spoil) { p.uT.value = w.spoil.t; p.uEnd.value = w.spoil.end; p.uE.value[0].copy(w.spoil.e[0]); p.uE.value[1].copy(w.spoil.e[1]); p.uAx.value.copy(w.spoil.ax); }

@@ -58,6 +58,7 @@ States: *idea* = text and sums. *Drawn* = the shape exists. *Printable* = a prin
 | Question | The paper that counts | State | What the student does |
 |---|---|---|---|
 | **One machine worth building, or none?** | [WHICH_WAY](which_way/README.md), one page: [PDF](which_way/WHICH_WAY.pdf). The sum in words: [RULES](which_way/RULES.md). What would prove it wrong: [BREAK_IT](which_way/BREAK_IT.md). Wheels measured by others: [WHEELS_MEASURED](which_way/WHEELS_MEASURED.md). Measured while they pull: [WHEELS_WHILE_PULLING](which_way/WHEELS_WHILE_PULLING.md) | guesses pushed through a sum | nothing. It says which test decides most: small screw, then sand day |
+| **How does January end, and in which order are the tests best?** | [JANUARY](which_way/JANUARY.md), one page: [PDF](which_way/JANUARY.pdf) | a game on paper, calculated from guesses | read it before the calendar is fixed: sand before garden |
 | Which system for a rover of 2 to 10 kg? | [SYSTEM_SUM](SYSTEM_SUM.md), as a picture: [map](system_sum/map/README.md) | idea | nothing |
 | Which system for a robot of 17 kg, and **in which order are all tests done?** | [NEXT_VERSION](NEXT_VERSION.md), section 7. What is a guess in it: [CHECK](CHECK.md) | idea | nothing |
 | How well does a small screw hold, compared with measured ones? | [hold_checked](set_before/hold_checked/README.md) | 44 pulls measured by others | nothing |

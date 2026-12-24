@@ -21,7 +21,7 @@ if __name__ == "__main__":
     for s in range(1, 15):
         for k, n in (("dug", 5), ("left", 7)): h = [p for p in P if p["strip"] == s and p["state"] == k]; assert len(h) == n == len({p["spot"] for p in h}) == len({(p["direction"], p["shape"], p["width_mm"]) for p in h})
     with tempfile.TemporaryDirectory() as d:
-        simulate.make(out=d); go = lambda: subprocess.run([sys.executable, "analyse.py", d, os.path.join(d, "o")], capture_output=True, text=True)
+        simulate.make(out=d); go = lambda: subprocess.run([sys.executable, "analyse.py", d, os.path.join(d, "o")], capture_output=True, text=True, cwd=analyse.HERE)
         shutil.copy(d + "/INVENTED_plan.csv", d + "/plan.csv"); assert "Stop" in go().stderr                       # real beside invented
         for n in ("plan", "reader", "soil", "scale"): os.replace(f"{d}/INVENTED_{n}.csv", f"{d}/{n}.csv")
         assert "INVENTED stands inside" in go().stderr                                                              # renamed files

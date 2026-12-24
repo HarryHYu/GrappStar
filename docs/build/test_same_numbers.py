@@ -80,7 +80,7 @@ FACTS = [
     ("Stop: thick stick in a screw hole", (15,), "kg", [(FORM, r"in a screw hole \((\d+) kg\)"), (N + "anchor_tests/results/core.js", r'"stick in screw hole": (\d+)')]),
     ("Morning with the two pulls in a screw hole, and short afternoon together", (58,), "pulls", [(NO, r"the garden pull test, (\d+) pulls"), (NO, r"the (\d+) pulls carry the story"), (D + "THREE_DOORS.pdf", r"garden, (\d+) times")]),
     ("Pulls with the dart and with the plough in each soil", (10,), "", [(T2, r"\*\*Main row:\*\* (\d+) pulls"), (DP, r"Repeat (\d+) times in new spots"), (WORDS, r"(\d+) pulls with each in every soil"), (REP, r"up to 120 cm \| (\d+) \|")]),
-    ("Sand test, short: rounds, pulls", (5, 20), "", [(SAND, r"Page one: (\d+) pulls"), (SAND, r"(Five) rounds\. Fresh")]),
+    ("Sand test, short, morning 1: rounds, pulls", (6, 18), "", [(SAND, r"Page one: (\d+) pulls"), (SAND, r"(\d+) rounds of 3 = (\d+)")]),
 
     ("Garden plate at 15 % inside: hours, weight", (4.0, 132), "h, g", [(GT, rf"that is \*\*{X} hours and {X} g\*\*\. The stop"), (GP, rf"that is {X} hours and {X} g\. The stop"), (MORN, rf"{X} hours, {X} g\. You need only")]),
     ("Plate of the one scoop: hours, weight", (4.4, 119), "h, g", [(ONEP, rf"middle_scoop_PLA\.3mf, {X} hours, {X} g"), (SAND, rf"middle_scoop_PLA\.3mf`, {X} hours, \*\*{X} g"), (ONE, rf"middle {X} hours, {X} g"), (HALF, rf"\(folder one_scoop\), {X} h, {X} g"), (NO, rf"\(folder one_scoop\), {X} h, {X} g")]),
@@ -123,7 +123,7 @@ OPEN = [
 ORDER = [
     ("One free hour", "1. the drill test by hand, 20 minutes (`BITE_TEST.pdf`). 2. the rod on the same spot, 30 minutes (`NAIL_TEST.pdf`): it says why. 3. start the garden plate and the soil jar, 10 minutes"),
     ("One free afternoon", "1. the drill test, if it is not done. 2. garden test, rounds 1 to 6: thick stick, long screw, middle stick, 18 pulls. Rounds 7 to 12 on the next free afternoon. In summer do it in the early morning instead"),
-    ("One free day", "1. drill test and rod in both grounds. 2. garden test, rounds 1 to 6, early in the morning. Rounds 7 to 12 the next day, 16 to 25 later: tired arms spoil them. 3. only with dry sand in reach: the short sand test, 20 pulls, almost 4 hours, so on its own day. Without sand: plate and ploughs in a bed dug that day"),
+    ("One free day", "1. drill test and rod in both grounds. 2. garden test, rounds 1 to 6, early in the morning. Rounds 7 to 12 the next day, 16 to 25 later: tired arms spoil them. 3. only with dry sand in reach: the short sand test, 18 pulls, about 3.5 hours, so on its own day. Without sand: plate and ploughs in a bed dug that day"),
 ]
 
 

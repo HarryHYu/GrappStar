@@ -1700,11 +1700,11 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | jetson_smart/DESK_PLAN.md:36 | How often out of 10? |
 | `sc_r1n` | Answer: Push faster, or tilt the lens lower | jetson_smart/DESK_PLAN.md:43 | push faster, or tilt the camera lower. Other height? Add `--height 0.12` |
 |  |  | jetson_smart/DESK_PLAN.md:36 | did it ever say STUCK while you pushed? |
-| `sc_gu` | Answer: This is right when you did not pull it back | jetson_smart/WEBCAM_ALONE.md:87 | Pull it slowly back: FREE. Don't: GIVE UP. |
-|  |  | jetson_smart/WEBCAM_ALONE.md:80 | then off for good: "Call a person." |
-|  |  | jetson_smart/WEBCAM_ALONE.md:78 | for only **4 cm of rim** |
+| `sc_gu` | Answer: This is right when you did not pull it back | jetson_smart/WEBCAM_ALONE.md:89 | Pull it slowly back: FREE. Don't: GIVE UP. |
+|  |  | jetson_smart/WEBCAM_ALONE.md:82 | then off for good: "Call a person." |
+|  |  | jetson_smart/WEBCAM_ALONE.md:80 | for only **4 cm of rim** |
 | `sc_dig` | Answer: Normal when you slow down | jetson_smart/DESK_PLAN.md:29 | first **DIGGING IN** (orange), then **STUCK** after about 2 to 4 s |
-|  |  | jetson_smart/WEBCAM_ALONE.md:50 | expect a false warning every two minutes or so |
+|  |  | jetson_smart/WEBCAM_ALONE.md:52 | expect a false warning every two minutes or so |
 | `sc_ck` | Answer: Let it check itself | jetson_smart/smart_rover/check.py:96 | NOT READY yet. Look at the line%s with NO: %s |
 |  |  | jetson_smart/smart_rover/check.py:108 | One moment, this takes about 5 seconds. |
 |  |  | jetson_smart/DESK_PLAN.md:44 | type it on the Jetson's own screen, not over ssh |
@@ -1984,13 +1984,14 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | docs/next_version/winch_rescue/HANDS.md:12 | flat place, knocking when it rolls |
 | `wi_out` | Answer: Write it down. It counts | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 2 | Pull, wheels free |
 |  |  | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 2 | when it comes out (40 cm) in 4 of 5 tries and the anchor slipped less than 10 cm |
-| `ss_two` | Answer: First morning the cart, second the scoop and the winch | docs/next_version/test_days/SAND_DAY_PLAN.md:7 | \| **Morning 1** \| Only the cart: locked, free, turned, half speed. 5 rounds, **20 pulls** \| |
+| `ss_two` | Answer: First morning the cart, second the scoop and the winch | docs/next_version/test_days/SAND_DAY_PLAN.md:7 | \| **Morning 1** \| Only the cart: locked, free, turned. 6 rounds, **18 pulls** \| |
 |  |  | docs/next_version/test_days/SAND_DAY_PLAN.md:8 | 5 rounds, **10 pulls**. Then the winch, 5 tries |
 |  |  | docs/next_version/which_ground/SAND_DAY.pdf page 5 | Another morning has other sand |
 |  |  | docs/next_version/test_days/SAND_DAY_PLAN.md:8 | One of them not printed? Do the other |
-| `ss_half` | Answer: Half speed: 11 to 1 o'clock while the cart comes 10 cm | docs/next_version/which_ground/SAND_DAY.pdf page 1 | Count to ten: pull 10 cm, the helper brings the sticks only from 11 to 1 o'clock, evenly |
-|  |  | docs/next_version/which_ground/SAND_DAY.pdf page 1 | the highest up to 4 cm and the highest up to |
-|  |  | docs/next_version/test_days/SAND_DAY_PLAN.md:45 | **Half speed is its own kind:** |
+| `ss_half` | Answer: Half speed: 11 to 1 o'clock while the cart comes 10 cm | docs/next_version/which_ground/SAND_DAY.md:89 | **Half speed: for another day, not in the 18 pulls** |
+|  |  | docs/next_version/which_ground/SAND_DAY.md:89 | from 11 to 1 o'clock, while the cart is pulled 10 cm in 10 seconds |
+|  |  | docs/next_version/which_ground/SAND_DAY.md:90 | the highest up to 4 cm, and the highest up to 10 cm |
+|  |  | docs/next_version/which_ground/SAND_DAY.md:92 | Stop at 6 kg: write 6 |
 | `ss_brk` | Answer: Stop the scoop rounds. Go on with the winch | docs/next_version/test_days/SAND_DAY_PLAN.md:51 | **Scoop broken? Stop the rounds, go on with the winch.** |
 |  |  | docs/next_version/test_days/SAND_DAY_PLAN.md:50 | Fewer than 5 full rounds: no answer. |
 | `om_s` | Red page: Black clip away. Then the battery out | docs/build/one_motor/ONE_MOTOR.pdf page 2 | Take it away: it stops. |

@@ -1,10 +1,10 @@
 # Sand days: two mornings
 
-**Morning 1: how much easier does a stuck 5 kg cart come out when its wheels can turn, and how fast must they turn? Morning 2: does the scoop hold more than the cart needs? Does the winch pull a cart out?** Two people, 3 to 3.5 hours each. In summer start at 6:00. All times are guesses, nobody has done it yet. (Changed on 24 December, before any pull: two mornings instead of one.) **In the hand:** `SAND_DAY.pdf` (folder which_ground), page 1 on morning 1, page 5 on morning 2, and `WINCH_RESCUE.pdf` (folder winch_rescue). This page stays with the helper.
+**Morning 1: how much easier does a stuck 5 kg cart come out when its wheels can turn? Morning 2: does the scoop hold more than the cart needs? Does the winch pull a cart out?** Two people, 3 to 3.5 hours each. In summer start at 6:00. All times are guesses, nobody has done it yet. (Changed on 24 December, before any pull: two mornings instead of one, and on morning 1 six rounds of three kinds instead of five of four.) **In the hand:** `SAND_DAY.pdf` (folder which_ground), page 1 on morning 1, page 5 on morning 2, and `WINCH_RESCUE.pdf` (folder winch_rescue). This page stays with the helper.
 
 | | What | Needs |
 |---|---|---|
-| **Morning 1** | Only the cart: locked, free, turned, half speed. 5 rounds, **20 pulls** | the printed cart, or a pram or toy truck with 5 kg |
+| **Morning 1** | Only the cart: locked, free, turned. 6 rounds, **18 pulls** | the printed cart, or a pram or toy truck with 5 kg |
 | **Morning 2** | Scoop, and the locked cart as yardstick in every round: 5 rounds, **10 pulls**. Then the winch, 5 tries | cart, scoop, winch. One of them not printed? Do the other |
 
 ## The days before
@@ -23,7 +23,7 @@
 
 | For the pull | For the sand | To write and film | For you |
 |---|---|---|---|
-| cart, 4 pins, 3 full bottles 1.5 l, one full half litre bottle, string, strong tape, 4 sticks 32 cm, 2 cross sticks 30 cm, **morning 2:** scoop, spare coins, winch, foot, crank, 7 screws, anchor stick 2 cm thick, hammer, 3 pencils, bags for sand, plastic lid; 2 cords (your 1 mm line, or a cord that hardly stretches: **no nylon, no elastic**), a small towel to hang over the cord, luggage scale, screwdriver | spade, stick to search for glass, ruler, stick with marks at 40, 60 and 120 cm, brush | form on a hard board, **safety card** (`SMALL_TESTS_CARD.pdf`, folder docs/safety), 2 pens, 4 slips (locked, free, turned, half speed) and a cup, a coin, cards with the round, tape, 2 phones, power bank | **2 safety glasses**, closed shoes, gloves, hat, sun cream, drinking water, plasters, bag for all plastic |
+| cart, 4 pins, 3 full bottles 1.5 l, one full half litre bottle, string, strong tape, 4 sticks 32 cm, 2 cross sticks 30 cm, **morning 2:** scoop, spare coins, winch, foot, crank, 7 screws, anchor stick 2 cm thick, hammer, 3 pencils, bags for sand, plastic lid; 2 cords (your 1 mm line, or a cord that hardly stretches: **no nylon, no elastic**), a small towel to hang over the cord, luggage scale, screwdriver | spade, stick to search for glass, ruler, stick with marks at 40, 60 and 120 cm, brush | form on a hard board, **safety card** (`SMALL_TESTS_CARD.pdf`, folder docs/safety), 2 pens, 3 slips (locked, free, turned) and a cup, a coin, cards with the round, tape, 2 phones, power bank | **2 safety glasses**, closed shoes, gloves, hat, sun cream, drinking water, plasters, bag for all plastic |
 
 <img src="img/cord.png" alt="Cord, no knot to untie" style="width:33%">
 
@@ -33,20 +33,20 @@
 
 | Morning 1 | Morning 2 | Student | Helper (an adult) |
 |---|---|---|---|
-| **0:00** | **0:00** | Digs one hole: sand dry 18 cm deep? Marks lanes 40 cm apart: 20 of 1 m, or 5 of 1 m and 10 of 2 m (5 for the winch). | Searches every lane for glass and wire with the stick. |
+| **0:00** | **0:00** | Digs one hole: sand dry 18 cm deep? Marks lanes 40 cm apart: 18 of 1 m, or 5 of 1 m and 10 of 2 m (5 for the winch). | Searches every lane for glass and wire with the stick. |
 | **0:20** | **0:20** | Hangs up the bottle and the half litre: about 2.0 kg. Writes it down. Lays the scale flat, sets it to zero. | Writes date, place, wheels (9.5 cm high, 1.4 cm wide). |
 | **0:30** | **0:30** | **Practice pull with the cart, does not count.** | Films it, plays it: scale, ruler and slip can be read? |
-| **0:45** | **0:45** | **Rounds 1 to 3** (morning 2: **6 to 10**). Order from the cup or the coin. | Loosens the next lane 20 cm deep and smooths it. |
-| 2:10 | 1:55 | Break, shade, drink. | Morning 2: bottles off, winch on, cart 3 kg. |
-| **2:20** | | **Rounds 4 and 5.** | the same |
+| **0:45** | **0:45** | **Rounds 1 to 3** (morning 2: **7 to 11**). Order from the cup or the coin. | Loosens the next lane 20 cm deep and smooths it. |
+| 1:50 | 1:55 | Break, shade, drink. | Morning 2: bottles off, winch on, cart 3 kg. |
+| **2:00** | | **Rounds 4 to 6.** | the same |
 | | **2:20** | **Winch, 5 tries.** Cranks. | Reads the scale. |
-| **3:15** | **3:05** | Fills all holes. Counts pins, sticks, coins, screws. Home. | Films the empty place. Reads the films, fills the form. |
+| **3:05** | **3:05** | Fills all holes. Counts pins, sticks, coins, screws. Home. | Films the empty place. Reads the films, fills the form. |
 
-**How to pull stands on the two sheets.** Three things go wrong easily: **All pins in while you dig,** also for "free": only then pull them out. **Turn the wheels a little faster than you pull:** the whole swing, 10 cm of rim, in 4 cm of way. Slower, or stopped half way? Write "slow" beside the number, else two pulls cannot be compared. **Half speed is its own kind:** 11 to 1 o'clock in 10 cm of way and 10 seconds, the hands hold back. **Scoop:** only the pull from 60 to 120 cm counts. It only slides: 0. Phone 1 films from beside the cord, phone 2 ticks 60 a minute in a pocket.
+**How to pull stands on the two sheets.** Three things go wrong easily: **All pins in while you dig,** also for "free": only then pull them out. **Turn the wheels a little faster than you pull:** the whole swing, 10 cm of rim, in 4 cm of way. Slower, or stopped half way? Write "slow" beside the number, else two pulls cannot be compared. **Scoop:** only the pull from 60 to 120 cm counts. It only slides: 0. Phone 1 films from beside the cord, phone 2 ticks 60 a minute in a pocket.
 
 ## Stop
 
 - **One pull: cart at 15 kg, but 6 kg with turned wheels or half speed (the helper is near), scoop at 7 kg,** winch at **5 kg**, or when plastic cracks. Write how it ended: out, limit, broke, stone.
-- **The day:** after five rounds, good or bad. At once in a thunderstorm, rain or strong wind, when somebody is hurt, dizzy or too tired, or when strangers or children walk in. Fewer than 5 full rounds: no answer.
+- **The day:** morning 1 after six rounds, morning 2 after five, good or bad. At once in a thunderstorm, rain or strong wind, when somebody is hurt, dizzy or too tired, or when strangers or children walk in. Fewer than 5 full rounds: no answer.
 - Stone or something broke: the whole round again. **Scoop broken? Stop the rounds, go on with the winch.**
 - **Glasses on, both. Nobody in line with the cord. Never wrap it round a hand. Never drop or throw the scoop,** carry it with tape or cork on its edge. Who films stands beside the cord, everybody else 3 m away.

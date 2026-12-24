@@ -60,24 +60,26 @@ CALCULATED, strict sum, dry sand, slides in x of 100. The hold counts only when 
 
 > **Bitten = the mark has moved less than a finger's width (1 cm), and stands still after the ten seconds.** Still creeping: not bitten. It does not matter how the scoop looks, also on its side. Only upside down, hoop below, is never a bite. The cup runs away at once: not bitten. **In doubt: not bitten.**
 
-It hits a wall, misses the tin, or its nose touches the wall by the stick: again, does not count. Write **1** for bitten, **U** for upside down, **S** for slid. **Three misses in one row: 8 of 10 can not be reached any more, go to the next row at once.**
+It hits a wall, misses the tin, or its nose touches the wall by the stick: again, does not count. Write **1** for bitten, **U** for upside down, **S** for slid.
 
-| | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | Bites, of 10 |
+| | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | Bites |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | **A.** From 30 cm | | | | | | | | | | | ___ |
 | **B.** Set down by hand at the far wall, blade below, nose 5 mm in, then steps 3 and 4 | | | | | | | | | | | ___ |
 | **C.** Like B, 8 g of coins taped on top of the blade, behind the edges, same left and right | | | | | | | | | | | ___ |
 | **E.** From 30 cm again, with the coins: only if A failed | | | | | | | | | | | ___ |
 
+
+**Stop early. 8 bites in a line: enough, you are done.** More tries cannot undo it. **3 misses in a line: over,** 8 of 10 cannot be reached any more, go to the next line.
+
 - **A: 8 or more: print the big one,** `middle_scoop_sharp_PLA.3mf`, 4.4 h, 118 g. This is a strong yes. Fewer: do B.
 - **B: 8 or more: print the big one.** It is laid down by hand on the sand morning too. It bites, it only does not land well. Fewer: do C.
 - **C: 8 or more: you may print the big one, but it is a weak yes.** The weight for each cm2 counts, and the big one has it. **Fewer: do not print it.**
 - **E does not decide the print. It tells if weight stops the tipping:** 8 or more, after A failed: the big one gets 120 g of coins, flat on top of the blade, half on each side of the arm.
-- From 1 m (row D of the first version): only if you like. It decides nothing.
 
 **How often this is wrong** (CALCULATED): a scoop that bites half the time passes one row in 5 of 100 tests, and one of the three rows in 16. One that bites 85 of 100 times passes row A in 82, one with 95 in 99.
 
-**Our guess, before any try: 6 of 10 from 30 cm (2 to 9), 6 of 10 from 1 m (2 to 9).** Low, because our two older sums do not agree about this small piece, and because it must also land well. **For the new rule with the cup we keep the same guess: 6 of 10 (2 to 9).**
+**Our guess, before any try: 6 of 10 from 30 cm (2 to 9).** Low, because our two older sums do not agree about this small piece, and because it must also land well. **For the new rule with the cup we keep the same guess: 6 of 10 (2 to 9).**
 
 **A newer sum, in 3D, is less kind: row A 1 of 10 (0 to 6), row E 10 of 10 (7 to 10).** It says that the light scoop slides away on its side. If it is right, row A fails and the coins cure it. **Then the coins are the discovery, not a repair.**
 

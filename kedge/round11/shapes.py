@@ -75,7 +75,7 @@ def key():
     left = bx(159.95, 163.0, 5.6, 9.2, KZ0, -12.95) + bx(157.4, 159.6, 7.1, 9.55, KZ0, -12.95) + bx(159.5, 160.0, 7.1, 9.2, KZ0, -12.95)
     bar = bx(159.95, 165.0, 3.2, 5.7, -13.9, -13.1) + bx(162.3, 165.0, 3.2, 5.7, -14.7, -13.1) + bx(162.3, 165.0, 5.6, 7.4, KZ0, -13.1)
     right = right + pxz([(165.0, -13.75), (162.3, -13.75), (162.3, -13.45), (165.0, -13.45)], 2.0, 3.3)
-    fing = bx(FINGER_X, 157.5, 8.35, 9.55, KZ0, -12.95) + pyz([(9.5, -14.25), (10.85, -12.95), (9.5, -12.95)], FINGER_X, 159.3)
+    fing = bx(FINGER_X, 157.5, 8.35, 9.55, KZ0, -12.95) + pyz([(9.5, -14.25), (10.85, -12.95), (9.5, -12.95)], FINGER_X, 159.3) + bx(156.5, 157.6, 7.1, 9.55, KZ0, -12.95)          # a thicker foot where the finger grows out
     k = block + right + left + bar + fing
     k = cham(k, lambda e: abs(e.center().X - FINGER_X) < 1e-3, .4)
     k = cham(k, lambda e: abs(e.center().X - 159.6) < 1e-3 and e.center().Z > -13.7 and e.center().Y < 0, .5)          # the block's back, where the finger pulls
@@ -86,6 +86,9 @@ def key():
 def cover_cut(x0, x1):
     """the slot for the finger: the tail cover's opening goes further to the left on the ON side only"""
     return bx(x0, x1, 0.5, 11.5, -30, -12.65)                          # 0.3 round the finger
+def test_mark(x1):
+    """the word TEST, 0.6 deep in the outer face of the small plate's tail cover: that cover has the slot of the real one and must never be taken for it"""
+    return extrude(Plane(origin=(x1 - .6, 0, 4.2), x_dir=(0, 1, 0), z_dir=(1, 0, 0)) * Text("TEST", font_size=6.5, font_style=FontStyle.BOLD), amount=2)
 def plug_loop():
     """the ON plug as it sits (body, flange) and its wire loop round the key's bar (22 AWG, 1.6 thick)"""
     p = bx(157.01, 159.8, 1.07, 6.15, -16.35, -10.65) + bx(159.0, 159.8, 1.95, 6.78, -17.15, -9.85)

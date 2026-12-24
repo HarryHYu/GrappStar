@@ -119,6 +119,7 @@ This project puts known ideas together in the drawing of a small printed machine
 | [docs/media](docs/media), [site](site) | sources of the pictures and films; a website, still being made |
 | [docs/classpack](docs/classpack) | sheets for a school lesson |
 | [testkit](testkit) | ten tests with things found at home, sheets to print, and a program that compares the results with the predictions |
+| [REPRODUCE.md](REPRODUCE.md) | one command that runs the sums and the program tests again, about half an hour, and says for each: same, differs, or can not run here |
 | [base](base) | the launcher. Print files with every setting inside: [base/print_sets/ready](base/print_sets/ready). The same launcher in small steps, each with a test: [base/stages](base/stages). How it works: [base/spec/D51.md](base/spec/D51.md) |
 | [kedge](kedge) | the dart, called KEDGE. Print files and building sheets of the present one: [kedge/pack_v37](kedge/pack_v37). Lower numbers are older darts. 38 and 39 are the next print rounds, 10 and 11: not printed yet |
 | [firmware](firmware) | the programs of the two small circuit boards, with wiring and bench tests |

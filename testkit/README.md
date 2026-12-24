@@ -2,7 +2,7 @@
 
 - **What lies here:** ten tests with sheets to print, and a program that compares your numbers with the predictions.
 - **What is old:** nothing.
-- **Where to begin:** without any machine, with [the stick test](protocols/T9_stick.md); before it, half a page: [are scale and phone right?](protocols/T0_check_tools.md)
+- **Where to begin:** without any machine, with [the stick test](protocols/T9_stick.md); before it: [are scale and phone right?](protocols/T0_check_tools.md)
 
 Nothing of the present dart and launcher has been measured yet. Every number in this project is calculated. This kit changes that with things found at home: luggage scale, kitchen scale, bottles, tape measure, phone, bucket, a wooden stick. Nothing has to be bought.
 

@@ -10,7 +10,7 @@ States: *idea* = text and sums. *Drawn* = the shape exists. *Printable* = a prin
 
 | Question | The paper that counts | State | What the student does |
 |---|---|---|---|
-| Does today's drill pull itself in? | [BITE_TEST](drill_bite/BITE_TEST.md), sums in [DRILL_BITE](drill_bite/DRILL_BITE.md) | needs no print | **test, first of all** (envelope 1) |
+| Does today's drill pull itself in? | [BITE_TEST](drill_bite/BITE_TEST.md), sums in [DRILL_BITE](drill_bite/DRILL_BITE.md), **predictions to sign first: [EXPECT](drill_bite/expect/EXPECT.md)** | needs no print | **test, first of all** (envelope 1) |
 | Which shape holds best in the garden? | [GARDEN_PULL_TEST](anchor_tests/GARDEN_PULL_TEST.md), phone page [HOW_TO](anchor_tests/results/HOW_TO.md) | printable, 5 h (solid) | **print and test** (print now, test on the day your plan names, envelope 2) |
 | What is dangerous in the small tests, and all stop kilos? | [SMALL_TESTS_CARD](../safety/SMALL_TESTS_CARD.md) | ready | **read before the first pull** (envelope 1) |
 | How hard is the ground? | [NAIL_TEST](soil_hardness/NAIL_TEST.md), sums in [HARDNESS](soil_hardness/HARDNESS.md) | needs no print | **test** (envelope 2) |
@@ -20,7 +20,7 @@ States: *idea* = text and sums. *Drawn* = the shape exists. *Printable* = a prin
 | How much does turning help in real earth? | [TURNING](drill_bite/turning/TURNING.md) | sums and other people's measurements | nothing |
 | How do I see on the evening what came out? | [EVENING_CHART](anchor_tests/EVENING_CHART.pdf), a page for a pencil | ready | fill in after each garden morning (envelope 2) |
 | Which holes are left in our proofs? | [PROOF_HOLES](proof_holes/PROOF_HOLES.md) | list | nothing |
-| How does the whole garden day run, minute by minute? | [GARDEN_DAY](test_days/GARDEN_DAY.md). Its form is the one of the scientists' paper. The student writes on the form in envelope 2 | ready | the helper may read it before the garden day |
+| How does the whole garden day run, minute by minute? | [GARDEN_DAY](test_days/GARDEN_DAY.md) | ready | read it the evening before, both (envelope 2) |
 | Which drill end bites better? | [DRILL_ENDS_TEST](drill_bite/plate/DRILL_ENDS_TEST.md) | printable, 1.9 h | only after HALF or NO (envelope 2) |
 | What does the drill test decide? | [THREE_DOORS](../report/after_the_drill_test/THREE_DOORS.pdf) and one of three plans | ready | **read after the drill test** (envelope 2) |
 
@@ -35,7 +35,7 @@ States: *idea* = text and sums. *Drawn* = the shape exists. *Printable* = a prin
 | Can a rover get out with its own wheels? | [OWN_WHEELS](who_gets_stuck/own_wheels/OWN_WHEELS.md) | sums, and a 30 minute test | nothing yet |
 | How does the sand day run, minute by minute? | [SAND_DAY_PLAN](test_days/SAND_DAY_PLAN.md). What went wrong when both days were played through: [REHEARSAL](test_days/REHEARSAL.md) | ready | read before the sand day |
 | How much easier does a rover come out when its wheels turn? | [WHEEL_TEST](wheel_test/WHEEL_TEST.md), small, on the table. Its plate also holds the pieces of the salt test: 3.2 h for both | printable | nothing yet |
-| No toy cart at home for the sand test? | [BUILD_SHEET](test_cart/BUILD_SHEET.md), numbers in its [README](test_cart/README.md) | printable, 8 h | print only if the sand day is fixed and no cart is there |
+| No toy cart at home for the sand test? | [BUILD_SHEET](test_cart/BUILD_SHEET.md), numbers in its [README](test_cart/README.md), in your hands: [HANDS](test_cart/HANDS.md) | printable, 8 h | print only if the sand day is fixed and no cart is there |
 | Where do rovers get stuck, how much pull? | [WHICH_GROUND](which_ground/WHICH_GROUND.md), checked in [PULL_SECOND_OPINION](which_ground/PULL_SECOND_OPINION.md) | sums and sources | nothing |
 | Smaller scoops, scoops that may land? | [SMALLEST](one_scoop/SMALLEST.md), [NOSE](one_scoop/NOSE.md) | printable | nothing yet |
 | A screw that the rover sets before it drives in? | [KIT](set_before/KIT.md), sheet [TEST_SHEET](set_before/TEST_SHEET.md) | printable, 1.2 h | nothing yet. Next in line after the sand test |
@@ -46,7 +46,7 @@ States: *idea* = text and sums. *Drawn* = the shape exists. *Printable* = a prin
 
 | Question | The paper that counts | State | What the student does |
 |---|---|---|---|
-| **One machine worth building, or none?** | [WHICH_WAY](which_way/README.md), one page: [PDF](which_way/WHICH_WAY.pdf) | guesses pushed through a sum | nothing. It says which test decides most: small screw, then sand day |
+| **One machine worth building, or none?** | [WHICH_WAY](which_way/README.md), one page: [PDF](which_way/WHICH_WAY.pdf). The sum in words: [RULES](which_way/RULES.md). What would prove it wrong: [BREAK_IT](which_way/BREAK_IT.md). Wheels measured by others: [WHEELS_MEASURED](which_way/WHEELS_MEASURED.md) | guesses pushed through a sum | nothing. It says which test decides most: small screw, then sand day |
 | Which system for a rover of 2 to 10 kg? | [SYSTEM_SUM](SYSTEM_SUM.md), as a picture: [map](system_sum/map/README.md) | idea | nothing |
 | Which system for a robot of 17 kg, and **in which order are all tests done?** | [NEXT_VERSION](NEXT_VERSION.md), section 7. What is a guess in it: [CHECK](CHECK.md) | idea | nothing |
 | How well does a small screw hold, compared with measured ones? | [hold_checked](set_before/hold_checked/README.md) | 44 pulls measured by others | nothing |

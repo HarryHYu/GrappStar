@@ -1,4 +1,4 @@
-# Today: one drill, three prints, five photos
+# Today: one drill, one print, five photos
 
 **First: one printed drill in the garden, 20 minutes, by hand. Then start a print.**
 
@@ -16,9 +16,9 @@ Point on the ground, drill leaning about 45 degrees. Push a little (150 g) and t
 
 ![The nine pieces for the garden test](today/garden_pieces.png)
 
-File: `01_garden_pieces.3mf` in `docs/next_version/faster_print/Print_these_next.zip`, nine pieces (sheet 7). **Open as project**, change nothing, slice, print.
+File: `01a_garden_first_three.3mf` in `docs/next_version/faster_print/Print_these_next.zip` (sheet 7). PLA, 2 h 51, 110 g. **Open as project**, change nothing, slice, print.
 
-PLA, about **5 h 40 and 205 g**. Then the small screw, `02_small_screw_and_key.3mf`, 46 minutes. Its test, sheet 8, is for a free hour.
+Next: `01b_garden_other_six.3mf`, 2 h 56. Then `02_small_screw_and_key.3mf`, 46 minutes: its test, sheet 8, is for a free hour.
 
 ### 3. While it prints: one photo, five things, one ruler
 

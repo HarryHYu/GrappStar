@@ -90,7 +90,7 @@ The same for all four throws, only the numbers change. **The present draft descr
 
 ## Would change our mind
 
-- **The hand test of the screw** ([FIRST_HOUR.md](../../set_before/machine/FIRST_HOUR.md)): all 3 tries at the push of a 3 kg rover hold 1.5 kg, and then 8 of 10 more: then set-before comes first. None of the 3: then no such rover sets it in that soil.
+- **The hand test of the screw** ([FIRST_HOUR.md](../../set_before/machine/FIRST_HOUR.md)): pressed as a 3 kg rover can, 2 of the first 3 tries hold 2.5 kg and then 8 of 10 more: then set-before comes first. Otherwise no such rover sets it in that soil.
 - **Wheel share under 0.35 in the test, and the scoop holds 2.5 kg in 8 of 10 pulls after 66 cm,** and the letter is answered with yes: then the thrown one is worth building, 3.0 m.
 - Wheel share over 0.7: drop it, whatever the throw. It might still work for 3 kg, but without any reserve.
 - The scoop's nose breaks in the drop test from 2.5 m on loose sand: drop it, or go back to 2.1 m for rovers up to 3 kg.

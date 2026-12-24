@@ -33,11 +33,12 @@ def one(a):
                 sh = Q.shp(taper)
                 for m in WB: d, w = deep(so, sh, Q.lift(m)*2/3, Q.STOP, True, way, c0, k0, part); row += [d, w, min(PLA, hold(d/1e3, *x))]                       # the rover's machine
                 for P, T in ((14.7, .5), (9.0, .5), (15.8, Q.STOP)): d, w = deep(so, sh, P, T, False, way, c0, k0, part); row += [d, w, min(PLA, hold(d/1e3, *x, neck=False))]   # hand 1.5 kg, hand 0.9 kg, ten screws
+            for taper in (48, 68): sh = Q.shp(taper); d, w = deep(so, sh, 5.9, .5, False, way, c0, k0, part); row += [d, w, min(PLA, hold(d/1e3, *x, neck=False))]   # hand 0.6 kg = a 2 kg rover, added at the end so that nothing else moves
             o.append(row)
     return o
 def table(n=24, nm='settled loam', ck=(.13, .5), kk=(.3, 1.1)):
     with Pool(4) as p: return np.array(sum(p.map(one, [(100+i, nm, ck, kk) for i in range(n)], chunksize=1), []))
-COL = lambda t, who: 4+(0 if t == 48 else 24)+3*{2: 0, 3: 1, 5: 2, 10: 3, 20: 4, 'hand': 5, 'hand 0.9': 6, 'ten': 7}[who]
+COL = lambda t, who: (52 if t == 48 else 55) if who == 'hand 0.6' else 4+(0 if t == 48 else 24)+3*{2: 0, 3: 1, 5: 2, 10: 3, 20: 4, 'hand': 5, 'hand 0.9': 6, 'ten': 7}[who]
 if __name__ == '__main__':
     so = mo.soils('settled loam', rng_q=mo.BOOKS['settled loam'], N=20)                 # control: with the old factor this must give the old depth of way 0
     a = [deep(s, Q.shp(48), 9., .13, True, 0, 0, 0, 0, turn=s['turn'])[0] for s, _ in so]; b = [q[0] for q in Q.go(('settled loam', 48, 9., .13, .009, .3, 0))[1][:20]]; so60 = mo.soils('settled loam', rng_q=mo.BOOKS['settled loam'], N=60); a = [deep(s, Q.shp(48), 9., .13, True, 0, 0, 0, 0, turn=s['turn'])[0] for s, _ in so60]; b = [q[0] for q in Q.go(('settled loam', 48, 9., .13, .009, .3, 0))[1]]; print('control, same as machine/holds.py way 0:', np.allclose(a, b, atol=.01))
@@ -45,4 +46,4 @@ if __name__ == '__main__':
     for nm, v in V.items():
         print(f"\n{dict(main='settled garden soil', low='the same, turning helps as in stiff clay', high='the same, turning helps little', wet='dug bed')[nm]}, {len(v)} cases"); print('  turning leaves of the push, core 8.4 mm: ', f(100*(v[:, 2]+(1-v[:, 2])/(1+.57*3.3))), '%')
         for t in (48, 68):
-            for who in (2, 3, 5, 10, 20, 'hand', 'hand 0.9', 'ten'): c = COL(t, who); print(f"  {'short' if t == 48 else 'long '} point, {str(who)+' kg rover' if isinstance(who, int) else who:12s}: {f(v[:, c])} mm, in {100*np.mean(v[:, c] > 98):3.0f} % | {f(v[:, c+2])} N, 25 N in {100*np.mean(v[:, c+2] >= 25):3.0f} %")
+            for who in (2, 3, 5, 10, 20, 'hand', 'hand 0.9', 'hand 0.6', 'ten'): c = COL(t, who); print(f"  {'short' if t == 48 else 'long '} point, {str(who)+' kg rover' if isinstance(who, int) else who:12s}: {f(v[:, c])} mm, in {100*np.mean(v[:, c] > 98):3.0f} % | {f(v[:, c+2])} N, 25 N in {100*np.mean(v[:, c+2] >= 25):3.0f} %")

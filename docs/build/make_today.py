@@ -29,30 +29,28 @@ def words():
     m = 5 * round(r["time_h"] * 12)
     t, g = f"{m // 60} h {m % 60:02d}", f"{r['grams']:.0f} g"
     count = "zero one two three four five six seven eight nine ten eleven twelve".split()[r["parts"]]
-    zipped = {p["source"]: p["file"] for p in json.load(open(os.path.join(ROOT, "docs/next_version/faster_print/print_these_next/list.json"), encoding="utf-8"))["plates"]}          # the numbers in the zip move, so the names are read
     SCREW = "docs/next_version/set_before/machine/FIRST_HOUR_plate_PLA.3mf"
-    small = [p["minutes"] for p in json.load(open(os.path.join(ROOT, "docs/next_version/faster_print/print_these_next/list.json"), encoding="utf-8"))["plates"] if p["source"] == SCREW][0]
-    nx = json.load(open(os.path.join(ROOT, "docs/next_version/faster_print/print_these_next/list.json"), encoding="utf-8"))["plates"][0]          # the garden plate as the real program slices it
-    assert nx["source"] == GARDEN, nx
-    if hashlib.sha256(open(os.path.join(ROOT, GARDEN), "rb").read()).hexdigest() != nx["source_sha256"]:          # the plate is newer than the list: the slicer of its own team counts until print_these_next.py make has run
-        q = json.load(open(os.path.join(ROOT, os.path.dirname(GARDEN), "checks.json"), encoding="utf-8"))["slicer_solid"]
-        nx = dict(nx, minutes=round(q["hours"] * 60), grams=q["grams"])
-    gt, gg = (f"{nx['minutes'] // 60} h {5 * round(nx['minutes'] % 60 / 5):02d}" if nx["minutes"] % 60 < 58 else f"{nx['minutes'] // 60 + 1} h"), f"{nx['grams']:.0f} g"
+    plates = json.load(open(os.path.join(ROOT, "docs/next_version/faster_print/print_these_next/list.json"), encoding="utf-8"))["plates"]          # names, minutes and grams of the zip move, so they are read
+    hm = lambda m: f"{m // 60} h {m % 60:02d}" if m >= 60 else f"{m} minutes"
+    first, rest = [p for p in plates if p["source"].split("#")[0] == GARDEN]
+    assert "thick_stick" in first["source"] and "long_screw" in first["source"] and "middle_stick" in first["source"], first["source"]
+    zipped = {p["source"]: p["file"] for p in plates}
+    small = [p["minutes"] for p in plates if p["source"] == SCREW][0]
     for f in (CARD, GARDEN, BITE, f"base/print_sets/ready/{PLATE}.3mf"):
         assert os.path.exists(os.path.join(ROOT, f)), f
     g_md = open(os.path.join(ROOT, GARDEN_MD), encoding="utf-8").read()                    # settings, time and weight as the guide of the garden test says them
     for w in ("**0.28 mm**", "**4 walls**", "**15 % grid**", "**brim 5 mm**", "**no supports**", "**4.0 hours and 132 g**"):
         assert w in g_md, ("the guide of the garden test has changed", w)
     now = dict(
-        title="Today: one drill, three prints, five photos",
+        title="Today: one drill, one print, five photos",
         lead="First: one printed drill in the garden, 20 minutes, by hand. Then start a print.",
         lead2="Read sheet 3 first, the safety card. No battery, no springs, no soldering. **The launcher waits: envelope 3.**",
         jobs=[("Now: does one drill bite?", ("bite.png", "Which way to turn the drill"),
                ["Take one of the two big pointed screws of the plastic dart you printed, a kitchen scale, cardboard, a ruler, a phone. **Where? An adult shows a spot without cables or pipes, or use a bucket of garden soil.**",
                 "Point on the ground, drill leaning about 45 degrees. Push a little (150 g) and turn slowly, up to 40 turns (two dents on the thick end: turn right, one: left). Film it. **Past 2 cm and still going: yes.** Never push harder than 1 kg. Table: sheet 4, `BITE_TEST`."]),
               ("Print the garden plate", ("garden_pieces.png", "The nine pieces for the garden test"),
-               [f"File: `{zipped[GARDEN]}` in `docs/next_version/faster_print/Print_these_next.zip`, nine pieces (sheet 7). **Open as project**, change nothing, slice, print.",
-                f"PLA, about **{gt} and {gg}**. Then the small screw, `{zipped[SCREW]}`, {small} minutes. Its test, sheet 8, is for a free hour."]),
+               [f"File: `{first['file']}` in `docs/next_version/faster_print/Print_these_next.zip` (sheet 7). PLA, {hm(first['minutes'])}, {first['grams']:.0f} g. **Open as project**, change nothing, slice, print.",
+                f"Next: `{rest['file']}`, {hm(rest['minutes'])}. Then `{zipped[SCREW]}`, {small} minutes: its test, sheet 8, is for a free hour."]),
               ("While it prints: one photo, five things, one ruler", ("five_things.svg", "Five things and a ruler on white paper"),
                [["White paper on the table. Lay on it: the steel ring bearing, two screws, two brass inserts, the small computer board, the motor driver.",
                  "Put a ruler beside them.", "Phone straight above, 40 cm high. One photo. You measure nothing."]]),

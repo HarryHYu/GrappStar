@@ -1,5 +1,7 @@
 # Set the anchor first: ten screws in one afternoon
 
+**Only when the first hour was unclear.** Start with the sheet of the first hour, `machine/FIRST_HOUR.pdf`: one screw, twelve tries by hand.
+
 **The idea:** a careful rover stops on firm ground, turns a small screw in, pulls on it as a test, drives on and pays out line. If it gets stuck, it winds itself back. **The question today:** how deep does a 10 cm screw go with the push of your rover, and does it hold 2.5 kg there? Everything below is calculated. Nobody has tried it.
 
 ![The kit for part 2](img/together.png)
@@ -14,6 +16,8 @@
 
 - 2 of 3 hold 2.5 kg: passed, print the slide. If not: three more with the long point, and now **all 3 must hold 2.5 kg,** because it is a second chance. **If not, stop here.**
 
+<div class="pb"></div>
+
 **Part 2, with the motor, 10 screws, new spot each time, 50 cm apart.**
 
 1. Slide on level ground, stone on the foot. Screw into the coupler, tighten its screw. Lower it until the point stands on the ground. Bottle on the tray, only so full that bottle and slide press like your rover: 0.5 litres of water for 2 kg, 0.8 for 3 kg, 1.4 for 5 kg. **Keep one hand loosely round the bottle, it tips easily.**
@@ -22,11 +26,24 @@
 4. Hook the scale in. Pull level, slowly. Write the highest kg. At the limit stop and write "5+" (long point "3+").
 5. **Out again:** handle on, turn left about 13 turns, then lift.
 
-| Screw | a | b | c | A | B | C | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| **How deep, cm** | | | | | | | | | | | | | | | | |
-| Stopped: in / stood / hole | | | | | | | | | | | | | | | | |
-| Highest pull, kg | | | | | | | | | | | | | | | | |
+| Screw | How deep, cm | Why it stopped: in / stood / dug a hole | Highest pull, kg | Note: stone, snapped, where |
+|---|---|---|---|---|
+| a | | | | |
+| b | | | | |
+| c | | | | |
+| A | | | | |
+| B | | | | |
+| C | | | | |
+| 1 | | | | |
+| 2 | | | | |
+| 3 | | | | |
+| 4 | | | | |
+| 5 | | | | |
+| 6 | | | | |
+| 7 | | | | |
+| 8 | | | | |
+| 9 | | | | |
+| 10 | | | | |
 
 a to c: by hand, short point. A to C: by hand, long point, only if needed. 1 to 10: motor. Push used: ________ kg
 

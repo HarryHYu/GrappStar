@@ -17,12 +17,12 @@ def facts():
     # what the cart needs, in kg on the scale, best, lowest, highest: the numbers of the sheet that is taken to the sand
     f["locked"], f["free"] = g(SAND, r"\*\*locked\*\*, printed cart [^|]*\| \*\*(\d) \((\d) to (\d+\.\d)\)"), g(SAND, r"Wheels \*\*free\*\* \| \*\*(\d\.\d) \((\d\.\d) to (\d\.\d)\)")
     f["turned"], f["scoop140"] = g(SAND, r"with the push added \*\*(\d\.\d) kg \((\d\.\d) to (\d\.\d)\)"), g(SAND, r"\| Scoop, 60 to 120 cm \| \*\*(\d\.\d) ")
-    f["way"] = json.load(open(P("docs/next_version/which_way/today.json")))
+    f["way"] = json.load(open(P("docs/next_version/which_way/one_rule.json")))
     f["scoop"] = g(SYS, r"I take \*\*about (\d+) N\. The whole range is (\d+) to (\d+):\*\*"); f["d"] = d; return f
 def check(md):
     f = facts(); d = f["d"]; mm, N = g(SUM2, r"at most (\d+) mm and (\d+\.\d) N") if re.search(r"at most (\d+) mm and (\d+\.\d) N", T(SUM2)) else g("docs/learn/KNOW_YOUR_MACHINE.md", r"at most (\d+) mm and (\d+\.\d) N")
     old = g(GROUND, r"\| 10, 12 and 15 degrees \| (\d+) of (\d+)[^|]*\| (\d+) of (\d+)"); bump = g(GROUND, r"\| bumps 20 mm \(dug bed\) \| \d+ of \d+ \| (\d+) of (\d+)"); CASES = "docs/next_version/who_gets_stuck/CASES.md"
-    share = lambda k: float(f[k][0]) / float(f["locked"][0]); w = f["way"]["honest"]; none = [f["way"][f"rover {k}"][3] for k in (3, 5, 10, 20)]
+    share = lambda k: float(f[k][0]) / float(f["locked"][0]); w = f["way"]["rover 3"]; none = [f["way"][f"rover {k}"][3] for k in (3, 5, 10, 20)]
     PAGE = "docs/next_version/which_way/make_page.py"; shallow = g(PAGE, r"We guess (\d to \d) cm"); door_wheels = g(PAGE, r"turned by hand need under <b>half the weight</b>: (\d\.\d) kg"); door_scoop = g(PAGE, r"Scoop under <b>(\d\.\d) kg</b>"); push = g(PAGE, r"rover, (0\.9) for 3 kg")
     say = [f"about {f['loam'][0]} N in settled garden soil, and only about {f['sand'][0]} N in dry sand", f"no further than {mm} millimetres, and no harder than {N} N", f"gave {7 + .125 * float(mm):.1f} N at {mm} millimetres",
            f"store {d['at_34']['energy_j']:.1f} joules, not {g(SUM2, r'Energy, one / three springs .*? 6.0 / (.{4}) J')}", f"flies {d['at_34']['range_m']:.1f} metres, not {g(SUM2, r'Distance, stated springs [^/]*/[^/]*/ (.{3}) m')}",

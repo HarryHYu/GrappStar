@@ -12,7 +12,7 @@
 
 **Learn three pushes:** press the key on the kitchen scale until it shows **0.6 kg** (all a 2 kg rover can give), **0.9 kg** (3 kg rover), **1.5 kg** (5 kg rover). Do it again before each try. **Never press harder to get it in.**
 
-**Settled garden soil, not dug. Before the first screw: twelve sticks in one straight row, each time a new spot 50 cm away.** Every stick is one try, in that order, and stays in the table. A stone counts as it is: the rover would have met it too.
+**Settled garden soil, not dug. Before the first screw: twelve sticks in one straight row, 50 cm apart.** Every stick is one try, in that order, and stays in the table. A stone counts as it is: the rover would have met it too.
 
 1. Tie the line round the round neck of the screw, a loop that turns easily but cannot slip over the head. Let the rest lie loose on the ground.
 2. Slide the key over the head from the side. Press with the push of this try, turn **right**. **Stop when it goes no deeper** in two turns, or when it is all the way in. Measure the depth. Is the line still loose, or wound round the neck?

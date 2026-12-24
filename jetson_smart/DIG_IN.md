@@ -18,8 +18,8 @@ Our early warning is worth something only if digging in takes long enough. **Nob
 
 **Film, 15 minutes.** Before each run: stir the salt loose, smooth it, wheel at the back wall.
 
-4. Thread from the motor over the guide to the cup, 10 g in it. Motor on, forward. Rolls through to the end? 5 g more. **Find the cup in which it just digs itself in.** Write the grams: ______
-5. With this cup: **three films.** Run it until the wheel has turned on the spot for about 2 turns. Then three films with 5 g more.
+4. Thread from the motor over the guide to the empty cup. Motor on, forward. Rolls through to the end? 2 g of salt more. **Find the cup with which it just digs itself in.** We guess 6 g, cup included. Write the grams: ______
+5. With this cup: **three films.** Run it until the wheel has turned on the spot for about 2 turns. Then three films with 4 g more.
 6. **Does it come back?** Film again, but switch off as soon as it slows down. Stop the film. Plug out, take the cup off, swap the two motor wires, plug in: does the wheel come 5 cm back? Three tries, yes or no: ______ The film tells how many turns it had slipped.
 
 **Let the Jetson read it** (films of the same cup together)

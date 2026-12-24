@@ -58,7 +58,7 @@ By everything we know today, in this order:
 4. **A small screw, set before the crossing.** The robot turns it into firm ground, drives on and pays out line. If it gets stuck, it winds itself back. For one day this was our favourite. But by newer sums a robot of 3 kilograms gets it only 2 to 4 centimetres deep.
 5. **Not our present machine.** It weighs about 6 kilograms, and its line pulls from so high up that a small robot would fall on its nose first.
 
-We put all our guesses for a robot of 3 kilograms into one sum. In 58 of 100 imagined places no machine of ours is worth building, in 32 it is the scoop, in 9 the screw. For heavier robots it looks worse. That is not the answer we hoped for. But we found it before the launcher was built.
+We put all our guesses for a robot of 3 kilograms into one sum. In 58 of 100 imagined places no machine of ours is worth building, in 32 it is the scoop, in 10 the screw. For heavier robots it looks worse. That is not the answer we hoped for. But we found it before the launcher was built.
 
 ## What will be measured in January
 

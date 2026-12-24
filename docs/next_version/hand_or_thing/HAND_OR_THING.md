@@ -82,3 +82,37 @@ Left as it is, on purpose: it does not matter if a friend turns, and an unfilmed
 - "3+" is where you stopped, not what it holds. The sheet has one sentence you may say and two you may not.
 
 The sheet has two sides now, with larger letters. A fifth fresh reader played it with all three soils and went the right way each time. Six smaller doubts of that reader are repaired since: the rod on something hard (no screw there), over 200 g, with or without a hole in the sentence, how the key and the line are counted, when the ground is too hard, a no in a dug bed. Nobody has read those last words yet.
+
+## The kitchen evening and the evening before the sand
+
+24 December 2026, four more fresh readers, programs, invented kitchens and carts, every minute an estimate. Pages 9 and 11 belong to other teams: they got the findings and words to take over. What stands on the pages now, look there.
+
+| | Page 9, small scoop in salt | Page 11, sticks and dry run |
+|---|---|---|
+| The page promises | about 1 hour | about 2 hours |
+| The readers needed | 63 and 65 minutes | **2 h 48 and 2 h 55** with a toy car without spokes |
+| Right answer? | both | both sums right, one on a scale that showed pounds |
+| Nearly gave up | no | **both, at the stick on a wheel without spokes** |
+| Wrong without noticing | **a blob on the front edge:** three slides, "do not print". Cleaned, it bit eight times in a row | **the scale showed lb:** 0.9 instead of 0.7 written as the helper's push. **Tiles with gaps:** the wheels roll, and "measure again" repeats the mistake |
+
+**A tin that is too deep does no harm.** The thread then pulls upwards. By the 3D sum ([thread_up.txt](../scoop_grains/thread_up.txt)) the small scoop still bites in 100 of 100 salts with the stick 0.5 to 5 cm above the salt. It only holds less, 170 g down to 81, and the cup weighs 50. An edge 1 mm thick bites in only 73 to 90 of 100: the edge matters, the tin does not.
+
+## How a luggage scale lies
+
+24 December 2026. **Nobody has tested the student's scale, we do not know which one it is.** CALCULATED with imagined places read twice, by a true scale and by a lying one ([scale_lies.txt](scale_lies.txt)). How big each lie is: from manuals where they say it, else a GUESS.
+
+| What the scale does | Seen by itself? | Another verdict, of 100: small screw / turned wheels in sand / big scoop / which garden piece holds more |
+|---|---|---|
+| **Shows pounds:** 2.2 times too much | no | **38 / 42 / 30** / 0 |
+| **Locks on the first steady number** and stays there while the pull still rises: 5 to 40 % too low (guess) | no, it looks normal | **11 / 17 / 31** / 8 |
+| **Switched on with a tight cord:** takes that pull for zero, 0.3 to 1 kg too low (guess) | no, it says 0.0 | **12 / 21 / 16** / 3 |
+| Cord 20 degrees upwards: 6 % | no | 3 / 4 / 5 / 0 |
+| Zero wrong by 0.1 kg, or its own hook | hardly | 2 / 4 / 2 / 0 |
+| 5 % off | no | 2 / 3 / 4 / 0 |
+| Goes dark after 1 to 2 minutes, "Lo" | yes | the pull is lost, not wrong |
+
+- **The garden pulls are nearly safe,** because they compare pieces inside one round. The single numbers are not.
+- **One check finds the three big ones in two minutes:** one full 1.5 litre bottle, a second one beside it, then switch on under load. It stands as the first three steps in [T0](../../../testkit/protocols/T0_check_tools.md), and short on the small screw's sheet.
+- **Our old check, "lift the water a little, the number must fall", finds the lock but not the other two.** Pounds are seen only if somebody knows that 2 litres are 2.0. The zero under load is never seen.
+
+**From manuals, all opened:** one scale [waits until the number is steady, flashes and locks](https://cdn.shopify.com/s/files/1/0042/5164/8070/files/U3185_Luggage_Scale_Manual_-_English.pdf), and switches off after 1 to 2 minutes. Another [holds for 5 seconds and warns that lifting before 0.00 makes it wrong; it remembers the unit](https://cdn.shopify.com/s/files/1/1855/8507/files/GT2006.pdf). A third has [a lock mode, an open mode that keeps measuring, and one that locks within half a second](https://www.conair.com/on/demandware.static/-/Library-Sites-usConairShared/default/dw85d8da44/Instructional%20Booklets/TS601X.pdf). A fourth maker's page refused programs, so it was left alone. How a scale behaves in a slowly rising pull stands in none of them.

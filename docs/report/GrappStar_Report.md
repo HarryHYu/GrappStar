@@ -2,7 +2,7 @@
 
 Engineering report. A design study of a small rover recovery system, before field tests. State of 24 December 2026.
 
-> **Read this first.** No complete system has been built. No shot has been fired with the present design. No drill of the dart has been in soil. So every number for distance, turning upright and holding force in this report comes from a calculation or a simulation. Section 10 lists the few things that were built and measured. Most of the drawings, sums and texts were made by an AI tool under the direction of one student (section 14). This is a draft: two gaps marked [GAP] wait for the student's photos and own words.
+> **Read this first.** No complete system has been built. No shot has ever been fired. No drill of the dart has been in soil. So every number for distance, turning upright and holding force in this report comes from a calculation or a simulation. Section 10 lists the few things that were built and measured. Most of the drawings, sums and texts were made by an AI tool under the direction of one student (section 14). Where it says "we read" or "we calculated", the AI tool did the reading or the sum. This is a draft: two gaps marked [GAP] wait for the student's photos and own words.
 
 <!-- contents -->
 
@@ -24,7 +24,7 @@ Engineering report. A design study of a small rover recovery system, before fiel
 | Does the rover stay on its wheels? | a 5 kg rover would tip onto its nose at 27 N | the line would leave 55 cm above the ground |
 | Do our guesses fit pulls that others measured? | for our test sticks in dry sand yes | settled soil hardly tested, firm lawn and damp sand do not fit, the dart was not compared (section 7.5) |
 
-**Where our own reviewers proved us wrong.** Our springs were counted too strong. Our holding force was an input, not a result. Our number for the pull that a stuck rover needs was too low by half, by our newer sums. Section 6 tells the rest, because it is the most useful part of the report.
+**Where further runs of the AI tool found mistakes.** Our springs were counted too strong. Our holding force was an input, not a result. Our number for the pull that a stuck rover needs was too low by half, by our newer sums. Section 6 tells the rest, because it is the most useful part of the report.
 
 **What it means.** As drawn, the present machine would weigh about 6 kg and pull from too high up. By our own sums it probably cannot free a small rover from sand. It is a test bench for the idea, not a rescue tool. A plain tent stake of 14 g, set by hand 23 cm deep, held 243 N in loam in a test by others [R28]. That is more than any anchor we have drawn.
 
@@ -52,7 +52,7 @@ The student's goals:
 
 This section rests on web searches in English, not on a professional patent search. A specialist may know more.
 
-**The closest work is the Resettable Land Anchor Launcher of 2025** [R1]. A spring launcher on a rover of half a metre throws a 250 g plough on a line. A winch winds the springs, pulls the rover and brings the plough home. It was built and measured. With the anchor the rover climbed a 17 degree slope of artificial Moon soil, without it 15 degrees.
+**The closest work is the Resettable Land Anchor Launcher of 2025** [R1]. A spring launcher on a rover of half a metre throws a 250 g plough on a line. A winch winds the springs, pulls the rover and brings the plough home. It was built and tested. The hold of 75 N below was measured apart from the throw, by dragging the plough through beach sand. With the anchor the rover climbed a 17 degree slope of artificial Moon soil, without it 15 degrees.
 
 | | The 2025 launcher [R1] | This project |
 |---|---|---|
@@ -113,16 +113,16 @@ On 23 and 24 December several further runs of the AI tool were told to attack th
 | We said | What is right now | How it was found | What we learned |
 |---|---|---|---|
 | Three springs store 18.1 J, the dart flies 5.8 m | **14.8 J and 4.8 m** | second sums from the start: our spring law did not fit the maker's own two limits [S38] | check an input against its source before the sum |
-| The dart holds 49 N in loam and 17 N in dry sand. Older papers and films may still say so | **38 N and 6 N**, with wide ranges, and only with the drills all the way in | somebody had typed 25 N and 7 N for each drill into the simulation. It gave them back [S30] | a simulation cannot find out what you tell it |
+| The dart holds 49 N in loam and 17 N in dry sand. Older papers and films may still say so | **38 N and 6 N**, with wide ranges, and only with the drills all the way in | 25 N and 7 N for each drill had been typed into the simulation as inputs. It gave them back [S30] | a simulation cannot find out what you tell it |
 | The drills go in | **open, mostly no in settled soil.** In settled, moist garden soil the black dart gets past 2 cm in roughly 10 to 30 of 100 places by three sums, in lawns in 4 to 11, in dry ground hardly ever, and all the way in in 0 or 1. Nothing is tested. (With the leg out in front and the rope loose. With a gentle steady pull on the rope two of the sums give a little more, but the winch cannot pull so gently.) First they said 0 and 50 | real garden soil, measured by others, is 2 to 5 times as hard as we had guessed [S32] [S33]. Then we used turning tests by others [S50] | the first 2 cm decide everything |
 | It turns upright in all 170 runs | on slopes of 10 to 15 degrees only 414 of 880, with program 4.7 | a simulation with the dart's real program on slopes and rough ground [S35] | flat ground proves little |
 | The drills need 5.5 s | 9 to 15 s, a careful guess | the motor's speed was the one at 12 V, the dart has 7.4 V [S38] | |
-| A stuck 10 kg rover needs 56 N | **about 118 N with locked wheels,** about 30 N if they turn slowly | two teams found the same mistake: the old number came from one car pulled out with a jerk [S34] | the wheels matter more than the anchor |
+| A stuck 10 kg rover needs 56 N | **about 118 N with locked wheels,** about 30 N if they turn slowly | two separate runs of the AI tool found the same mistake: the old number came from one car pulled out with a jerk [S34] | the wheels matter more than the anchor |
 | Turning wheels save 40 % | withdrawn | the source says it for tracks and says that it does not hold for wheels | read the sentence after the one you like |
 | Our drills are tested against a plough, stop at 60 cm | both up to 120 cm, best pull of each | the rivals began to measure only after 60 cm [R1] [S39] | our rule had nearly decided the result |
-| The launcher's program passed all its tests | with one sticking contact 112 of 610 draws ended in a shot nobody had ordered. None in 2,440 after the repair | a reviewer wrote a second model of the machine [S40] | the same head wrote program and tests |
+| The launcher's program passed all its tests | with one sticking contact 112 of 610 draws ended in a shot nobody had ordered. None in 2,440 after the repair | a second run of the AI tool wrote its own model of the machine [S40] | the same head wrote program and tests |
 | A light launcher with a scoop holds 55 N in dry sand | **about 30 N.** 55 N belongs to a bigger scoop that this launcher cannot throw | two sums for the small one give 25 and 38 N, and in some sands it does not dig in at all [S41] | compare the parts that belong together |
-| To get the drills in, let them turn longer: number one on our list of free tricks | 0 to 16 more soils in 100, in settled soil 1 and 8. There the steady pull on the line helps more | the same team followed the hole second by second and corrected itself within hours [S49] | a good idea still needs its sum |
+| To get the drills in, let them turn longer: number one on our list of free tricks | 0 to 16 more soils in 100, in settled soil 1 and 8. There the steady pull on the line helps more | the same run of the AI tool followed the hole second by second and corrected itself within hours [S49] | a good idea still needs its sum |
 | Anchor, winch and launcher fit any small rover | a 5 kg rover tips at 27 N | launcher and rover were put into one sum for the first time [S31] | look at the whole machine early |
 
 Reality found more. The student printed an earlier dart and found nine things that did not work (section 10). Photos of the real motors showed that both small ones had been drawn a quarter turn wrong.
@@ -331,7 +331,7 @@ The full rules are in `docs/safety`: hazard analysis, risk form and one page car
 - "Second sum" in this report always means a sum by the same kind of tool, with the same blind spots.
 - An AI tool can state a wrong number with great confidence, see section 6. One real test counts more than any table.
 
-**What stays, whatever the tests say.** This project began with a thrown anchor and has come to argue against it, before the launcher was built.
+**What stays, whatever the tests say.** This project began with a thrown anchor and has come to argue against it, while the launcher is still only a drawing.
 
 **[GAP: in the student's own words. Which ideas were mine? Which decisions did I make, and why? What did I build with my own hands, and what went wrong? What can I explain without help? Where did I disagree with the tool, and who was right?]**
 
@@ -347,7 +347,7 @@ The full rules are in `docs/safety`: hazard analysis, risk form and one page car
 | Screws M3 x 8, brass inserts | 5 and 7 | 57 and 20 | [S10] [S11] |
 | Print time | about 10 h | about 143 h | [S10] [S15] |
 | Plastic | about 140 g with supports | about 5.1 kg | [S10] [S15] |
-| Shop price of all parts together | about A$956 used, no labour, no postage. The team's own list, no open source | | [S29] |
+| Shop price of all parts together | about A$956 used, no labour, no postage. Our own list, no open source | | [S29] |
 
 | Version | What was new | Why it was left |
 |---|---|---|
@@ -535,4 +535,4 @@ Paths start at the top of the project folder. S34, S50, S53 and S57 name every m
 - [R29] L. Ding and others, slip and skid of planetary rover wheels, IROS 2013, figure 5: 0.71 to 0.82, read off. https://vigir.missouri.edu/~gdesouza/Research/Conference_CDs/IEEE_IROS_2013/media/files/0376.pdf
 - [R30] Z. Jia and others, planetary rover with a faulty drive wheel, Aerospace 11, 838, 2024, section 2.3: 0.51 to 0.68. https://www.mdpi.com/2226-4310/11/10/838 (read on 24 December in the morning; closed to programs since)
 
-All links were opened between 22 and 24 December 2026. On 24 December every sentence that names one of them, and every source of S32, S34, S50, S53 and S57 that a program may open, was held against its source again: `docs/report/REFERENCES_CHECKED.md`. A name stands here only where we read it on the page or in the register of papers.
+The AI tool opened all links between 22 and 24 December 2026; no person has gone through them yet. On 24 December the tool held every sentence that names one of them, and every source of S32, S34, S50, S53 and S57 that a program may open, against its source again: `docs/report/REFERENCES_CHECKED.md`. A name stands here only where we read it on the page or in the register of papers.

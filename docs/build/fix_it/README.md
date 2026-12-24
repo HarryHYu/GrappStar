@@ -6,6 +6,7 @@ Open **`fix_it.html`** in the browser. **On an iPhone open it from a website, or
 |---|---|
 | `fix_it.html` | the page. Made by `build.py`, do not edit |
 | `tree_a.py`, `tree_b.py`, `tree_c.py` (small tests), `tree_d.py` (the plastic dart in one evening, small screw, tonight's print), `tree_e.py` (electronics evenings), `tree_f.py` (hand winch on the cart, two sand mornings), `tree_g.py` (one motor on a cable, print doctor), `tree_h.py` (small pieces of dart round 11), `tree_i.py` (wire check, first battery minutes, driving webcam) | the questions and answers, each with its source |
+| `tree_l.py` | the student begins later: nine lines, words from `../started_late` |
 | `tree_k.py` | what three hurried readers did not find: pounds, zip, white page, lost numbers, neighbour |
 | `page.html` | look and buttons |
 | `build.py` | `python3 build.py` makes page and `SOURCES.md`; `--pics` draws the pictures again (needs Pillow, pdftotext, pdfimages, node with Playwright, and the branch `helper/brief` fetched) |

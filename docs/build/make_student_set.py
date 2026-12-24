@@ -34,7 +34,7 @@ SETS = [
                 ("For_an_adult_letter_to_the_police", SAFE + "LETTER_FIREARMS_REGISTRY.md"),
                 ("Print_this_first", "docs/next_version/faster_print/PRINT_THESE_NEXT.pdf", ["Print these next In this order", "If a print goes wrong"]),
                 ("Small_screw_for_a_free_hour", "docs/next_version/set_before/machine/FIRST_HOUR.pdf")],
-         more="Today: sheets 3, 5 and 7. Before the drill touches the ground: sign page 3 of Drill_test (First_week.zip, folder sheets). For an adult: sheets 1 and 8. The drill test is done? Open @(2), your plan is in there. It names the step for everything else, also for the garden test."),
+         more="Today: sheets 3, 5 and 7. Before the drill touches the ground: sign page 3 of Drill_test (First_week.zip, folder sheets). For an adult: sheet 1. Sheet 8, the letter: first ask a lawyer or a free legal line, no hurry. The drill test is done? Open @(2), your plan is in there. It names the step for everything else, also for the garden test."),
     dict(folder="2_AFTER_THE_DRILL_TEST", title="Folder 2: after the drill test", when=["the drill test (@(Does_one_drill_bite)) is done"], pic="docs/next_version/drill_bite/plate/ends.png",
          goal="Page 5 of the thin folder shows three doors. Take the one that fits your result, then read only that plan: sheet 2, 3 or 4. The dates are in your calendar page: https://claude.ai/artifact/KvsHZYmqf85m4P4q1DJeeL . Print it from there, 2 pages, and lay it on top.",
          not_yet="Print no strong black dart parts. Launcher plates only as your plan says. The safety card (@(Small_tests_card_read_before_you_pull)) comes along to every test.",
@@ -344,8 +344,8 @@ def main():
                 total[s["folder"]] = total.get(s["folder"], 0) + n
             cover(b, s, rows, os.path.join(d, first(i, wide(s))))
         b.close()
-    shutil.copy(os.path.join(HERE, "thin", "THIN_FOLDER.pdf"), os.path.join(OUT, "0_THE_THIN_FOLDER.pdf")); shutil.copy(os.path.join(HERE, "thin", "ONLY_DIAMOND.pdf"), os.path.join(OUT, "0_ONLY_DIAMOND_one_more_page.pdf"))          # made by docs/build/thin/make.py
-    lines = ["# The student's folder", "", "**Print `0_THE_THIN_FOLDER.pdf`: 12 pages, all you need until 15 January.** Only Diamond, not Conrad? One more sheet, two sides: `0_ONLY_DIAMOND_one_more_page.pdf`. The six folders are for whoever wants to know more. Open folder `1_NOW_the_first_three_days` first, leave the others closed until their first page says so.", ""]
+    shutil.copy(os.path.join(HERE, "thin", "THIN_FOLDER.pdf"), os.path.join(OUT, "0_THE_THIN_FOLDER.pdf")); shutil.copy(os.path.join(HERE, "thin", "ONLY_DIAMOND.pdf"), os.path.join(OUT, "0_ONLY_DIAMOND_one_more_page.pdf")); shutil.copy(os.path.join(HERE, "started_late", "STARTED_LATE.pdf"), os.path.join(OUT, "0_YOU_BEGIN_LATER_one_page.pdf"))          # made by docs/build/thin/make.py
+    lines = ["# The student's folder", "", "**Print `0_THE_THIN_FOLDER.pdf`: 12 pages, all you need until 15 January.** Only Diamond, not Conrad? One more sheet, two sides: `0_ONLY_DIAMOND_one_more_page.pdf`. You begin on 27 December or later, or have little time? `0_YOU_BEGIN_LATER_one_page.pdf`. The six folders are for whoever wants to know more. Open folder `1_NOW_the_first_three_days` first, leave the others closed until their first page says so.", ""]
     lines += [f"- `{s['folder']}`: " + ("open it today" if i == 0 else "open it when " + (". Or when " if s.get("any") else ", and ").join(s["when"])) for i, s in enumerate(SETS)]
     lines += ["", "Made by `docs/build/make_student_set.py`. Change nothing here by hand.", ""]
     with open(os.path.join(OUT, "README.md"), "w", encoding="utf-8") as f:

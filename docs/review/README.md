@@ -67,6 +67,7 @@
 - [Wednesday 30 December at the kitchen table, played by three readers](attack_beginner/THE_SALT_EVENING.md)
 - [Does it decide anything? The plan until 15 January, way "only Diamond"](attack_beginner/DOES_IT_DECIDE.md)
 - [The sand morning, played by a careful and a lazy reader](attack_beginner/THE_SAND_MORNING.md)
+- [The garden question, played from print to verdict by three readers](garden_whole_way/THREE_PLAYERS.md)
 - [The garden mornings, played by a careful and a lazy reader; minutes of the thin folder](attack_beginner/THE_GARDEN_MORNINGS.md)
 - [Only Diamond, two weeks played day by day, with hours](attack_beginner/ONLY_DIAMOND.md)
 - [The smallest set of sheets](attack_beginner/SHEETS.md)
@@ -91,3 +92,4 @@
 - [docs/student as one pile, 24 December to 23 January, for Conrad and for only Diamond](page_check/STUDENT_PILE.md)
 - [Page check: test sheets, sled, safety, classpack, rover](page_check/TESTS_AND_SAFETY.md)
 - [Page check of the website (site/*.html)](page_check/WEBSITE.md)
+- [Taken apart again: the plastic dart, and the hand pieces for garden and sand](take_apart/HAND_AND_PLASTIC_DART.md)

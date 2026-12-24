@@ -1,8 +1,8 @@
-// KEDGE v37 dart wiring (firmware v4.9 pin map). Wire numbers = kedge/pack_v38/wire_cut_list.csv.
+// KEDGE v37 dart wiring (firmware v5.0 pin map). Wire numbers = kedge/pack_v38/wire_cut_list.csv.
 // Render: python3 docs/build/make_electronics.py
 graph dart {
   graph [rankdir=LR, splines=true, nodesep=0.12, ranksep=0.55, fontname="Liberation Sans", fontsize=20, bgcolor="white",
-         label="KEDGE v37 dart. Numbers = cut list wires (kedge/pack_v38/wire_cut_list.csv), line colour = wire colour.\nPower loop plug OUT while you wire. Pins = firmware v4.9 kedge_logic.h PINS. LEFT = your left when the nose points at you.",
+         label="KEDGE v37 dart. Numbers = cut list wires (kedge/pack_v38/wire_cut_list.csv), line colour = wire colour.\nPower loop plug OUT while you wire. Pins = firmware v5.0 kedge_logic.h PINS. LEFT = your left when the nose points at you.",
          labelloc=t, labeljust=l, pad=0.3];
   node  [shape=plaintext, fontname="Liberation Sans", fontsize=14, fontcolor="black"];
   edge  [fontname="Liberation Sans", fontsize=14, fontcolor="black", penwidth=2.4];

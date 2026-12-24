@@ -16,7 +16,7 @@ CADV.boot(function () {
   const V3 = THREE.Vector3;
   $('#ttl').textContent = D.title + ': calculated, never tried';
   const nBase = V.list.filter(r => r.p.side === 'base').length, nDart = V.list.length - nBase;
-  $('#sub').textContent = 'Every part is drawn from the real part files. How it flies and lands is calculated, by an older sum with stronger springs: a guess, not a proof. This is the good case, where everything works.';
+  $('#sub').textContent = 'Every part is drawn from the real part files. How it flies and lands is calculated: a guess, not a proof. This is the good case, where everything works.';
   document.title = 'GrappStar System Sim';
 
   // ------------------------------------------------------------------ the dart's free joint
@@ -132,7 +132,7 @@ CADV.boot(function () {
       { az: -118, el: 26, m: 1.15, on: 'base' }, s => (s < 5 ? 1 : 10)],
     fire: ['Fire', 'A last bit forward and the big gear runs out of teeth. Nothing holds the sled any more, and the springs throw it and the dart forward.',
       { az: -78, el: 9, m: 1.3, on: 'base' }, () => (t > (EV.release || 1e9) - 0.03 ? 0.08 : 1)],
-    flight: ['Flight', `It flies about ${MK.impact_m ? MK.impact_m.toFixed(0) : 'a few'} metres here, by an older sum with stronger springs. Today's sum says 4.8. The winch drum turns freely and lets the rope run out.`, { az: -78, el: 7, m: 4.5, on: 'dart', follow: true }, 0.25],
+    flight: ['Flight', `It flies about ${MK.range_m ? MK.range_m.toFixed(1) : 'a few'} metres here, with three springs. The winch drum turns freely and lets the rope run out.`, { az: -78, el: 7, m: 4.5, on: 'dart', follow: true }, 0.25],
     landing: ['Landing', 'It hits the ground with its soft nose first, bounces and rolls.', { az: -62, el: 14, m: 3.2, on: 'dart', follow: true }, 0.35],
     righting: ['Getting the right way up', flips, { az: -50, el: 20, m: 2.8, on: 'dart', follow: true }, 1],
     anchor: ['Digging in', 'Both drill arms swing down while the drills turn, and the drills screw themselves into the soil. The soil is see-through here. This is the good case: by our newest sums they get all the way in at only 0 or 1 of 100 places in settled garden soil.', { az: -28, el: 8, m: 2.1, on: 'dart', follow: true }, 3],

@@ -31,11 +31,11 @@ def twelve(void):
     return o
 
 
-@pytest.mark.parametrize("void,again,whole", [((), 0, 12), ((4, 9), 0, 10), ((4, 9), 2, 12), ((12,), 0, 11)])
+@pytest.mark.parametrize("void,again,whole", [((), 0, 12), ((4, 9), 0, 10), ((4, 9), 2, 12), ((12,), 0, 11), ((1, 2, 3, 4), 0, 8), ((1, 2, 3, 4, 5), 0, 7)])
 def test_twelve_rounds_of_which_two_are_void(void, again, whole, tmp_path):
     L = twelve(void) + [f"settled soil,{12 + k},{p},6,,out," for k in range(1, again + 1) for p in ("thick stick", "long screw", "middle stick")]; f = tmp_path / "t.csv"; f.write_text(X.G + "\n".join(L)); pulls, _ = GA.read(str(f))
     js = json.loads(subprocess.run(["node", "-e", "const c=require(process.argv[1]),r=c.read(require('fs').readFileSync(0,'utf8'));console.log(JSON.stringify([c.wholeRounds(r.pulls),c.early(r.pulls)]))", os.path.join(X.A_, "results/core.js")], input=X.G + "\n".join(L), capture_output=True, text=True, check=True).stdout)
-    a = GA.whole_rounds(pulls); assert a[0] == whole and list(a) == list(js[0] if isinstance(js[0], list) else js[0].values()) and GA.early(pulls) == js[1] and (f"{whole} of 12 rounds, go on" in js[1]) == (whole < 12)
+    a = GA.whole_rounds(pulls); assert a[0] == whole and list(a) == list(js[0] if isinstance(js[0], list) else js[0].values()) and GA.early(pulls) == js[1] and (js[1] == "") == (whole >= GA.NEED) and (f"only {whole} are whole" in js[1]) == (whole < GA.NEED)          # all 12 are pulled: at least 8 whole ones are enough
     _, P, _ = FP.clean(X.G + "\n".join(L)); assert GA.whole_rounds(P)[0] == whole
 
 

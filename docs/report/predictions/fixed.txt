@@ -256,3 +256,7 @@ dc796a729e47 BUCKET-middle_stick
 0724a857788b RIBS-pairs
 c1b4a171c596 DIGIN-SCOOP-30cm-2
 609db304f23e DIGIN-SCOOP-1m-2
+1cc6790ff322 BLOCK-damp_sand
+7df5ed6e1695 BLOCK-dug_bed
+7b26d601f7d6 BLOCK-settled_soil
+4a3f9bfdd0a0 BLOCK-firm_lawn

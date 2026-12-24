@@ -1,0 +1,294 @@
+v48_motor_flat_0.6                         up   0  ok    0/30     0.0 %  (0 to 11)  hang>5   0  gap med None max None  leg stuck 30  {'gave up on its back': 30}
+v48_motor_flat_0.65                        up   0  ok    0/30     0.0 %  (0 to 11)  hang>5   0  gap med None max None  leg stuck 30  {'gave up on its back': 30}
+v48_motor_flat_0.7                         up  30  ok   30/30   100.0 %  (89 to 100)  hang>5   0  gap med 0.4 max 0.4  leg stuck 0  {'ok': 30}
+v48_motor_flat_0.75                        up  30  ok   30/30   100.0 %  (89 to 100)  hang>5   0  gap med 0.4 max 0.4  leg stuck 0  {'ok': 30}
+v48_motor_flat_0.8                         up  30  ok   30/30   100.0 %  (89 to 100)  hang>5   0  gap med 0.4 max 0.4  leg stuck 0  {'ok': 30}
+v48_motor_flat_0.9                         up  30  ok   30/30   100.0 %  (89 to 100)  hang>5   0  gap med 0.4 max 0.4  leg stuck 0  {'ok': 30}
+v48_motor_flat_1.25                        up  30  ok   30/30   100.0 %  (89 to 100)  hang>5   0  gap med 0.4 max 0.4  leg stuck 0  {'ok': 30}
+v48_motor_flat_1                           up  30  ok   30/30   100.0 %  (89 to 100)  hang>5   0  gap med 0.4 max 0.4  leg stuck 0  {'ok': 30}
+v48_rough_bumps_100_10                     up  20  ok   20/20   100.0 %  (84 to 100)  hang>5   1  gap med 1.3 max 5.9  leg stuck 0  {'ok': 20}
+v48_rough_bumps_100_20                     up  20  ok   16/20    80.0 %  (58 to 92)  hang>5  13  gap med 10.6 max 18.8  leg stuck 0  {'ok': 16, 'a drill too shallow': 2, 'tipped over again': 2}
+v48_rough_bumps_100_40                     up  10  ok    4/20    20.0 %  (8 to 42)  hang>5   9  gap med 8.7 max 19.0  leg stuck 0  {'gave up on its side': 10, 'ok': 4, 'tipped over again': 4, 'a drill too shallow': 2}
+v48_rough_bumps_100_5                      up  20  ok   20/20   100.0 %  (84 to 100)  hang>5   0  gap med 0.9 max 4.3  leg stuck 0  {'ok': 20}
+v48_rough_bumps_200_10                     up  20  ok   20/20   100.0 %  (84 to 100)  hang>5   0  gap med 0.8 max 2.2  leg stuck 0  {'ok': 20}
+v48_rough_bumps_200_20                     up  20  ok   20/20   100.0 %  (84 to 100)  hang>5   0  gap med 1.2 max 4.3  leg stuck 0  {'ok': 20}
+v48_rough_bumps_200_40                     up  15  ok   14/20    70.0 %  (48 to 86)  hang>5   1  gap med 1.7 max 8.0  leg stuck 0  {'ok': 14, 'gave up on its side': 3, 'a drill too shallow': 1, 'gave up lying right': 1, 'gave up on its back': 1}
+v48_rough_bumps_200_5                      up  20  ok   20/20   100.0 %  (84 to 100)  hang>5   0  gap med 0.5 max 1.7  leg stuck 0  {'ok': 20}
+v48_rough_bumps_50_10                      up  20  ok   20/20   100.0 %  (84 to 100)  hang>5   9  gap med 4.8 max 16.2  leg stuck 0  {'ok': 20}
+v48_rough_bumps_50_20                      up  16  ok    9/20    45.0 %  (26 to 66)  hang>5  11  gap med 9.8 max 29.3  leg stuck 0  {'ok': 9, 'a drill too shallow': 6, 'gave up lying right': 2, 'gave up on its side': 2, 'tipped over again': 1}
+v48_rough_bumps_50_5                       up  20  ok   20/20   100.0 %  (84 to 100)  hang>5   2  gap med 1.7 max 9.5  leg stuck 0  {'ok': 20}
+v48_rough_furrow_furrow_100_deep__400_apart up  24  ok   21/30    70.0 %  (52 to 83)  hang>5   2  gap med 1 max 19.7  leg stuck 1  {'ok': 21, 'a drill too shallow': 3, 'gave up on its back': 3, 'gave up on its side': 3}
+v48_rough_furrow_furrow_60_deep__250_apart up  19  ok   15/30    50.0 %  (33 to 67)  hang>5   1  gap med 0.8 max 5.7  leg stuck 0  {'ok': 15, 'gave up on its side': 10, 'a drill too shallow': 4, 'gave up lying right': 1}
+v48_rough_furrow_rut_40_deep__150_apart    up  13  ok    2/30     6.7 %  (2 to 21)  hang>5   7  gap med 5.1 max 18.8  leg stuck 1  {'gave up lying right': 13, 'a drill too shallow': 6, 'tipped over again': 5, 'gave up on its side': 4, 'ok': 2}
+v48_rough_stone_20                         up  30  ok   29/30    96.7 %  (83 to 99)  hang>5   2  gap med 0.4 max 12.3  leg stuck 0  {'ok': 29, 'drill on stone or wall': 1}
+v48_rough_stone_40                         up  30  ok   27/30    90.0 %  (74 to 96)  hang>5   7  gap med 0.4 max 16.4  leg stuck 0  {'ok': 27, 'drill on stone or wall': 3}
+v48_rough_stone_60                         up  30  ok   30/30   100.0 %  (89 to 100)  hang>5  12  gap med 0.5 max 16.6  leg stuck 0  {'ok': 30}
+v48_rough_wall15_0                         up  17  ok   17/30    56.7 %  (39 to 73)  hang>5   0  gap med 0.5 max 0.5  leg stuck 13  {'ok': 17, 'gave up on its side': 8, 'slid or rolled away': 3, 'gave up on its back': 2}
+v48_rough_wall15_20                        up  25  ok   24/30    80.0 %  (63 to 90)  hang>5   4  gap med 0.5 max 15.6  leg stuck 11  {'ok': 24, 'gave up on its side': 3, 'slid or rolled away': 2, 'drill on stone or wall': 1}
+v48_rough_wall_flank_0                     up  16  ok   15/20    75.0 %  (53 to 89)  hang>5   2  gap med 0.4 max 8.1  leg stuck 2  {'ok': 15, 'gave up on its side': 4, 'drill on stone or wall': 1}
+v48_rough_wall_flank_30                    up  20  ok   20/20   100.0 %  (84 to 100)  hang>5   1  gap med 0.4 max 7.9  leg stuck 0  {'ok': 20}
+v48_rough_wall_nose_0                      up  20  ok   20/20   100.0 %  (84 to 100)  hang>5   0  gap med 0.4 max 0.4  leg stuck 0  {'ok': 20}
+v48_rough_wall_nose_30                     up  20  ok   20/20   100.0 %  (84 to 100)  hang>5   0  gap med 0.4 max 0.4  leg stuck 0  {'ok': 20}
+v48_rough_wall_tail_0                      up  20  ok    3/20    15.0 %  (5 to 36)  hang>5   1  gap med 0.4 max 14.4  leg stuck 0  {'a drill too shallow': 16, 'ok': 3, 'tipped over again': 1}
+v48_rough_wall_tail_30                     up  20  ok    8/20    40.0 %  (22 to 61)  hang>5   0  gap med 0.4 max 0.4  leg stuck 0  {'a drill too shallow': 12, 'ok': 8}
+v48_slope_drysand_10_0                     up  10  ok   10/10   100.0 %  (72 to 100)  hang>5   0  gap med 0.3 max 0.4  leg stuck 0  {'ok': 10}
+v48_slope_drysand_10_180                   up  10  ok   10/10   100.0 %  (72 to 100)  hang>5   1  gap med 0.3 max 8.2  leg stuck 0  {'ok': 10}
+v48_slope_drysand_10_90                    up  10  ok   10/10   100.0 %  (72 to 100)  hang>5   0  gap med 0.4 max 0.5  leg stuck 0  {'ok': 10}
+v48_slope_drysand_15_0                     up  10  ok   10/10   100.0 %  (72 to 100)  hang>5   0  gap med 0.3 max 0.3  leg stuck 0  {'ok': 10}
+v48_slope_drysand_15_180                   up  10  ok   10/10   100.0 %  (72 to 100)  hang>5   0  gap med 0.3 max 0.4  leg stuck 0  {'ok': 10}
+v48_slope_drysand_15_90                    up  10  ok   10/10   100.0 %  (72 to 100)  hang>5   0  gap med 0.4 max 0.5  leg stuck 4  {'ok': 10}
+v48_slope_drysand_20_0                     up  10  ok   10/10   100.0 %  (72 to 100)  hang>5   0  gap med 0.2 max 0.3  leg stuck 0  {'ok': 10}
+v48_slope_drysand_20_180                   up  10  ok   10/10   100.0 %  (72 to 100)  hang>5   0  gap med 0.3 max 0.4  leg stuck 0  {'ok': 10}
+v48_slope_drysand_20_90                    up   6  ok    6/10    60.0 %  (31 to 83)  hang>5   0  gap med 0.3 max 0.5  leg stuck 8  {'ok': 6, 'slid or rolled away': 4}
+v48_slope_drysand_5_0                      up  10  ok   10/10   100.0 %  (72 to 100)  hang>5   0  gap med 0.3 max 0.4  leg stuck 0  {'ok': 10}
+v48_slope_drysand_5_180                    up  10  ok   10/10   100.0 %  (72 to 100)  hang>5   1  gap med 0.3 max 8.4  leg stuck 0  {'ok': 10}
+v48_slope_drysand_5_90                     up  10  ok   10/10   100.0 %  (72 to 100)  hang>5   0  gap med 0.4 max 0.4  leg stuck 0  {'ok': 10}
+v48_slope_loam_0_0                         up  60  ok   60/60   100.0 %  (94 to 100)  hang>5   1  gap med 0.4 max 10.2  leg stuck 0  {'ok': 60}
+v48_slope_loam_10_0                        up  30  ok   30/30   100.0 %  (89 to 100)  hang>5   0  gap med 0.3 max 0.4  leg stuck 0  {'ok': 30}
+v48_slope_loam_10_135                      up  30  ok   30/30   100.0 %  (89 to 100)  hang>5   0  gap med 0.4 max 0.5  leg stuck 0  {'ok': 30}
+v48_slope_loam_10_180                      up  30  ok   30/30   100.0 %  (89 to 100)  hang>5   0  gap med 0.3 max 0.4  leg stuck 0  {'ok': 30}
+v48_slope_loam_10_45                       up  30  ok   30/30   100.0 %  (89 to 100)  hang>5   0  gap med 0.4 max 0.4  leg stuck 0  {'ok': 30}
+v48_slope_loam_10_90                       up  30  ok   30/30   100.0 %  (89 to 100)  hang>5   0  gap med 0.4 max 0.5  leg stuck 0  {'ok': 30}
+v48_slope_loam_12_0                        up  20  ok   20/20   100.0 %  (84 to 100)  hang>5   0  gap med 0.3 max 0.4  leg stuck 0  {'ok': 20}
+v48_slope_loam_12_135                      up  20  ok   20/20   100.0 %  (84 to 100)  hang>5   0  gap med 0.4 max 0.5  leg stuck 0  {'ok': 20}
+v48_slope_loam_12_180                      up  20  ok   20/20   100.0 %  (84 to 100)  hang>5   0  gap med 0.3 max 0.4  leg stuck 0  {'ok': 20}
+v48_slope_loam_12_45                       up  20  ok   20/20   100.0 %  (84 to 100)  hang>5   0  gap med 0.3 max 0.4  leg stuck 0  {'ok': 20}
+v48_slope_loam_12_90                       up  20  ok   20/20   100.0 %  (84 to 100)  hang>5   0  gap med 0.4 max 0.5  leg stuck 2  {'ok': 20}
+v48_slope_loam_15_0                        up  30  ok   30/30   100.0 %  (89 to 100)  hang>5   0  gap med 0.3 max 0.4  leg stuck 0  {'ok': 30}
+v48_slope_loam_15_135                      up  30  ok   30/30   100.0 %  (89 to 100)  hang>5   0  gap med 0.4 max 0.5  leg stuck 5  {'ok': 30}
+v48_slope_loam_15_180                      up  30  ok   30/30   100.0 %  (89 to 100)  hang>5   1  gap med 0.3 max 8.6  leg stuck 0  {'ok': 30}
+v48_slope_loam_15_45                       up  30  ok   30/30   100.0 %  (89 to 100)  hang>5   0  gap med 0.4 max 0.4  leg stuck 0  {'ok': 30}
+v48_slope_loam_15_90                       up  30  ok   30/30   100.0 %  (89 to 100)  hang>5   0  gap med 0.4 max 0.5  leg stuck 11  {'ok': 30}
+v48_slope_loam_20_0                        up  30  ok   30/30   100.0 %  (89 to 100)  hang>5   0  gap med 0.2 max 0.3  leg stuck 0  {'ok': 30}
+v48_slope_loam_20_135                      up  29  ok   29/30    96.7 %  (83 to 99)  hang>5   0  gap med 0.5 max 0.5  leg stuck 0  {'ok': 29, 'slid or rolled away': 1}
+v48_slope_loam_20_180                      up  30  ok   30/30   100.0 %  (89 to 100)  hang>5   0  gap med 0.3 max 0.5  leg stuck 0  {'ok': 30}
+v48_slope_loam_20_45                       up  30  ok   30/30   100.0 %  (89 to 100)  hang>5   0  gap med 0.3 max 0.4  leg stuck 4  {'ok': 30}
+v48_slope_loam_20_90                       up  20  ok   20/30    66.7 %  (49 to 81)  hang>5   0  gap med 0.5 max 0.6  leg stuck 10  {'ok': 20, 'slid or rolled away': 10}
+v48_slope_loam_5_0                         up  30  ok   30/30   100.0 %  (89 to 100)  hang>5   0  gap med 0.4 max 0.4  leg stuck 0  {'ok': 30}
+v48_slope_loam_5_135                       up  30  ok   30/30   100.0 %  (89 to 100)  hang>5   0  gap med 0.4 max 0.4  leg stuck 0  {'ok': 30}
+v48_slope_loam_5_180                       up  30  ok   30/30   100.0 %  (89 to 100)  hang>5   0  gap med 0.4 max 0.4  leg stuck 0  {'ok': 30}
+v48_slope_loam_5_45                        up  30  ok   30/30   100.0 %  (89 to 100)  hang>5   0  gap med 0.4 max 0.4  leg stuck 0  {'ok': 30}
+v48_slope_loam_5_90                        up  30  ok   30/30   100.0 %  (89 to 100)  hang>5   0  gap med 0.4 max 0.4  leg stuck 0  {'ok': 30}
+v48_slope_loam_7_0                         up  20  ok   20/20   100.0 %  (84 to 100)  hang>5   0  gap med 0.3 max 0.4  leg stuck 0  {'ok': 20}
+v48_slope_loam_7_135                       up  20  ok   20/20   100.0 %  (84 to 100)  hang>5   0  gap med 0.4 max 0.4  leg stuck 0  {'ok': 20}
+v48_slope_loam_7_180                       up  20  ok   20/20   100.0 %  (84 to 100)  hang>5   1  gap med 0.4 max 9.3  leg stuck 0  {'ok': 20}
+v48_slope_loam_7_45                        up  20  ok   20/20   100.0 %  (84 to 100)  hang>5   0  gap med 0.4 max 0.4  leg stuck 0  {'ok': 20}
+v48_slope_loam_7_90                        up  20  ok   20/20   100.0 %  (84 to 100)  hang>5   0  gap med 0.4 max 0.4  leg stuck 0  {'ok': 20}
+v48_slope_loam_8_0                         up  30  ok   30/30   100.0 %  (89 to 100)  hang>5   1  gap med 0.3 max 5.1  leg stuck 0  {'ok': 30}
+v48_slope_loam_8_135                       up  30  ok   30/30   100.0 %  (89 to 100)  hang>5   0  gap med 0.4 max 0.4  leg stuck 0  {'ok': 30}
+v48_slope_loam_8_180                       up  30  ok   30/30   100.0 %  (89 to 100)  hang>5   0  gap med 0.3 max 3.5  leg stuck 0  {'ok': 30}
+v48_slope_loam_8_45                        up  30  ok   30/30   100.0 %  (89 to 100)  hang>5   0  gap med 0.4 max 0.4  leg stuck 0  {'ok': 30}
+v48_slope_loam_8_90                        up  30  ok   30/30   100.0 %  (89 to 100)  hang>5   0  gap med 0.4 max 0.5  leg stuck 0  {'ok': 30}
+v48_soil_dampsand                          up  20  ok   20/20   100.0 %  (84 to 100)  hang>5   0  gap med 0.4 max 0.4  leg stuck 0  {'ok': 20}
+v48_soil_drysand                           up  20  ok   20/20   100.0 %  (84 to 100)  hang>5   0  gap med 0.3 max 3.3  leg stuck 0  {'ok': 20}
+v48_soil_dugbed                            up  20  ok   20/20   100.0 %  (84 to 100)  hang>5   0  gap med 0.4 max 0.4  leg stuck 0  {'ok': 20}
+v48_soil_lawn                              up  20  ok   20/20   100.0 %  (84 to 100)  hang>5   0  gap med 0.4 max 0.4  leg stuck 0  {'ok': 20}
+v48_soil_loam                              up  20  ok   20/20   100.0 %  (84 to 100)  hang>5   1  gap med 0.4 max 12.6  leg stuck 0  {'ok': 20}
+v48_soil_mud                               up  20  ok   20/20   100.0 %  (84 to 100)  hang>5   0  gap med 0.3 max 0.3  leg stuck 0  {'ok': 20}
+v48_thrown_loam_0_0                        up  20  ok   20/20   100.0 %  (84 to 100)  hang>5   0  gap med 0.4 max 0.4  leg stuck 0  {'ok': 20}
+v48_thrown_loam_10_0                       up  20  ok   20/20   100.0 %  (84 to 100)  hang>5   0  gap med 0.3 max 0.5  leg stuck 0  {'ok': 20}
+v48_thrown_loam_10_180                     up  20  ok   20/20   100.0 %  (84 to 100)  hang>5   0  gap med 0.4 max 0.4  leg stuck 0  {'ok': 20}
+v48_thrown_loam_10_90                      up  20  ok   20/20   100.0 %  (84 to 100)  hang>5   0  gap med 0.4 max 0.5  leg stuck 0  {'ok': 20}
+v48_thrown_loam_12_0                       up  20  ok   20/20   100.0 %  (84 to 100)  hang>5   0  gap med 0.3 max 0.5  leg stuck 1  {'ok': 20}
+v48_thrown_loam_12_180                     up  20  ok   20/20   100.0 %  (84 to 100)  hang>5   0  gap med 0.3 max 0.5  leg stuck 0  {'ok': 20}
+v48_thrown_loam_12_90                      up  20  ok   20/20   100.0 %  (84 to 100)  hang>5   0  gap med 0.5 max 0.5  leg stuck 1  {'ok': 20}
+v48_thrown_loam_15_0                       up  20  ok   20/20   100.0 %  (84 to 100)  hang>5   0  gap med 0.3 max 0.5  leg stuck 2  {'ok': 20}
+v48_thrown_loam_15_180                     up  20  ok   20/20   100.0 %  (84 to 100)  hang>5   0  gap med 0.4 max 0.5  leg stuck 2  {'ok': 20}
+v48_thrown_loam_15_90                      up  20  ok   20/20   100.0 %  (84 to 100)  hang>5   0  gap med 0.4 max 0.5  leg stuck 3  {'ok': 20}
+v48_thrown_loam_20_0                       up  18  ok   18/20    90.0 %  (70 to 97)  hang>5   0  gap med 0.3 max 0.5  leg stuck 0  {'ok': 18, 'slid or rolled away': 2}
+v48_thrown_loam_20_180                     up  20  ok   20/20   100.0 %  (84 to 100)  hang>5   0  gap med 0.4 max 0.6  leg stuck 0  {'ok': 20}
+v48_thrown_loam_20_90                      up  11  ok   11/20    55.0 %  (34 to 74)  hang>5   0  gap med 0.4 max 0.6  leg stuck 8  {'ok': 11, 'slid or rolled away': 9}
+v48_thrown_loam_25_0                       up  15  ok   15/20    75.0 %  (53 to 89)  hang>5   0  gap med 0.3 max 0.4  leg stuck 1  {'ok': 15, 'slid or rolled away': 5}
+v48_thrown_loam_25_180                     up  17  ok   17/20    85.0 %  (64 to 95)  hang>5   0  gap med 0.4 max 0.5  leg stuck 0  {'ok': 17, 'slid or rolled away': 3}
+v48_thrown_loam_25_90                      up   6  ok    6/20    30.0 %  (14 to 52)  hang>5   0  gap med 0.4 max 0.5  leg stuck 7  {'slid or rolled away': 14, 'ok': 6}
+v48_thrown_loam_5_0                        up  20  ok   20/20   100.0 %  (84 to 100)  hang>5   1  gap med 0.4 max 15.3  leg stuck 0  {'ok': 20}
+v48_thrown_loam_5_135                      up  20  ok   20/20   100.0 %  (84 to 100)  hang>5   0  gap med 0.4 max 0.4  leg stuck 0  {'ok': 20}
+v48_thrown_loam_5_180                      up  20  ok   20/20   100.0 %  (84 to 100)  hang>5   0  gap med 0.4 max 0.4  leg stuck 0  {'ok': 20}
+v48_thrown_loam_5_45                       up  20  ok   20/20   100.0 %  (84 to 100)  hang>5   0  gap med 0.4 max 0.4  leg stuck 0  {'ok': 20}
+v48_thrown_loam_5_90                       up  20  ok   20/20   100.0 %  (84 to 100)  hang>5   0  gap med 0.4 max 0.4  leg stuck 0  {'ok': 20}
+v48_thrown_loam_7_0                        up  20  ok   20/20   100.0 %  (84 to 100)  hang>5   1  gap med 0.3 max 6.9  leg stuck 0  {'ok': 20}
+v48_thrown_loam_7_180                      up  20  ok   20/20   100.0 %  (84 to 100)  hang>5   0  gap med 0.4 max 0.4  leg stuck 0  {'ok': 20}
+v48_thrown_loam_7_90                       up  20  ok   20/20   100.0 %  (84 to 100)  hang>5   0  gap med 0.4 max 0.4  leg stuck 0  {'ok': 20}
+v48_thrown_loam_8_0                        up  20  ok   20/20   100.0 %  (84 to 100)  hang>5   0  gap med 0.3 max 0.4  leg stuck 0  {'ok': 20}
+v48_thrown_loam_8_135                      up  20  ok   20/20   100.0 %  (84 to 100)  hang>5   0  gap med 0.4 max 0.4  leg stuck 0  {'ok': 20}
+v48_thrown_loam_8_180                      up  20  ok   20/20   100.0 %  (84 to 100)  hang>5   0  gap med 0.4 max 0.4  leg stuck 0  {'ok': 20}
+v48_thrown_loam_8_45                       up  20  ok   20/20   100.0 %  (84 to 100)  hang>5   0  gap med 0.4 max 0.4  leg stuck 0  {'ok': 20}
+v48_thrown_loam_8_90                       up  20  ok   20/20   100.0 %  (84 to 100)  hang>5   0  gap med 0.4 max 0.5  leg stuck 0  {'ok': 20}
+
+ALL TOGETHER, smooth ground (loam and dry sand)
+ 0 to  5  slope+thrown  4.7                  -
+ 0 to  5  slope+thrown  4.8                    360/360   100.0 % [98.9, 100]    up  360  false   0 (soil 0, not drilled in 0)  under 42 and worse 8, false 0
+ 0 to  5  slope+thrown  4.8, shaking sensor  -
+ 0 to  5  slope         4.7                  -
+ 0 to  5  slope         4.8                    240/240   100.0 % [98.4, 100]    up  240  false   0 (soil 0, not drilled in 0)  under 42 and worse 8, false 0
+ 0 to  5  slope         4.8, shaking sensor  -
+ 0 to  5  thrown        4.7                  -
+ 0 to  5  thrown        4.8                    120/120   100.0 % [96.9, 100]    up  120  false   0 (soil 0, not drilled in 0)  under 42 and worse 0, false 0
+ 0 to  5  thrown        4.8, shaking sensor  -
+ 0 to 10  slope+thrown  4.7                  -
+ 0 to 10  slope+thrown  4.8                   1010/1010  100.0 % [99.6, 100]    up 1010  false   0 (soil 0, not drilled in 0)  under 42 and worse 14, false 0
+ 0 to 10  slope+thrown  4.8, shaking sensor  -
+ 0 to 10  slope         4.7                  -
+ 0 to 10  slope         4.8                    670/670   100.0 % [99.4, 100]    up  670  false   0 (soil 0, not drilled in 0)  under 42 and worse 14, false 0
+ 0 to 10  slope         4.8, shaking sensor  -
+ 0 to 10  thrown        4.7                  -
+ 0 to 10  thrown        4.8                    340/340   100.0 % [98.9, 100]    up  340  false   0 (soil 0, not drilled in 0)  under 42 and worse 0, false 0
+ 0 to 10  thrown        4.8, shaking sensor  -
+ 0 to 15  slope+thrown  4.7                  -
+ 0 to 15  slope+thrown  4.8                   1410/1410  100.0 % [99.7, 100.0]  up 1410  false   0 (soil 0, not drilled in 0)  under 42 and worse 19, false 0
+ 0 to 15  slope+thrown  4.8, shaking sensor  -
+ 0 to 15  slope         4.7                  -
+ 0 to 15  slope         4.8                    950/950   100.0 % [99.6, 100.0]  up  950  false   0 (soil 0, not drilled in 0)  under 42 and worse 19, false 0
+ 0 to 15  slope         4.8, shaking sensor  -
+ 0 to 15  thrown        4.7                  -
+ 0 to 15  thrown        4.8                    460/460   100.0 % [99.2, 100]    up  460  false   0 (soil 0, not drilled in 0)  under 42 and worse 0, false 0
+ 0 to 15  thrown        4.8, shaking sensor  -
+ 0 to  0  slope+thrown  4.7                  -
+ 0 to  0  slope+thrown  4.8                     80/80    100.0 % [95.4, 100]    up   80  false   0 (soil 0, not drilled in 0)  under 42 and worse 4, false 0
+ 0 to  0  slope+thrown  4.8, shaking sensor  -
+ 0 to  0  slope         4.7                  -
+ 0 to  0  slope         4.8                     60/60    100.0 % [94.0, 100.0]  up   60  false   0 (soil 0, not drilled in 0)  under 42 and worse 4, false 0
+ 0 to  0  slope         4.8, shaking sensor  -
+ 0 to  0  thrown        4.7                  -
+ 0 to  0  thrown        4.8                     20/20    100.0 % [83.9, 100.0]  up   20  false   0 (soil 0, not drilled in 0)  under 42 and worse 0, false 0
+ 0 to  0  thrown        4.8, shaking sensor  -
+ 5 to  5  slope+thrown  4.7                  -
+ 5 to  5  slope+thrown  4.8                    280/280   100.0 % [98.6, 100]    up  280  false   0 (soil 0, not drilled in 0)  under 42 and worse 4, false 0
+ 5 to  5  slope+thrown  4.8, shaking sensor  -
+ 5 to  5  slope         4.7                  -
+ 5 to  5  slope         4.8                    180/180   100.0 % [97.9, 100]    up  180  false   0 (soil 0, not drilled in 0)  under 42 and worse 4, false 0
+ 5 to  5  slope         4.8, shaking sensor  -
+ 5 to  5  thrown        4.7                  -
+ 5 to  5  thrown        4.8                    100/100   100.0 % [96.3, 100.0]  up  100  false   0 (soil 0, not drilled in 0)  under 42 and worse 0, false 0
+ 5 to  5  thrown        4.8, shaking sensor  -
+ 7 to  7  slope+thrown  4.7                  -
+ 7 to  7  slope+thrown  4.8                    160/160   100.0 % [97.7, 100]    up  160  false   0 (soil 0, not drilled in 0)  under 42 and worse 3, false 0
+ 7 to  7  slope+thrown  4.8, shaking sensor  -
+ 7 to  7  slope         4.7                  -
+ 7 to  7  slope         4.8                    100/100   100.0 % [96.3, 100.0]  up  100  false   0 (soil 0, not drilled in 0)  under 42 and worse 3, false 0
+ 7 to  7  slope         4.8, shaking sensor  -
+ 7 to  7  thrown        4.7                  -
+ 7 to  7  thrown        4.8                     60/60    100.0 % [94.0, 100.0]  up   60  false   0 (soil 0, not drilled in 0)  under 42 and worse 0, false 0
+ 7 to  7  thrown        4.8, shaking sensor  -
+ 8 to  8  slope+thrown  4.7                  -
+ 8 to  8  slope+thrown  4.8                    250/250   100.0 % [98.5, 100]    up  250  false   0 (soil 0, not drilled in 0)  under 42 and worse 1, false 0
+ 8 to  8  slope+thrown  4.8, shaking sensor  -
+ 8 to  8  slope         4.7                  -
+ 8 to  8  slope         4.8                    150/150   100.0 % [97.5, 100]    up  150  false   0 (soil 0, not drilled in 0)  under 42 and worse 1, false 0
+ 8 to  8  slope         4.8, shaking sensor  -
+ 8 to  8  thrown        4.7                  -
+ 8 to  8  thrown        4.8                    100/100   100.0 % [96.3, 100.0]  up  100  false   0 (soil 0, not drilled in 0)  under 42 and worse 0, false 0
+ 8 to  8  thrown        4.8, shaking sensor  -
+10 to 10  slope+thrown  4.7                  -
+10 to 10  slope+thrown  4.8                    240/240   100.0 % [98.4, 100]    up  240  false   0 (soil 0, not drilled in 0)  under 42 and worse 2, false 0
+10 to 10  slope+thrown  4.8, shaking sensor  -
+10 to 10  slope         4.7                  -
+10 to 10  slope         4.8                    180/180   100.0 % [97.9, 100]    up  180  false   0 (soil 0, not drilled in 0)  under 42 and worse 2, false 0
+10 to 10  slope         4.8, shaking sensor  -
+10 to 10  thrown        4.7                  -
+10 to 10  thrown        4.8                     60/60    100.0 % [94.0, 100.0]  up   60  false   0 (soil 0, not drilled in 0)  under 42 and worse 0, false 0
+10 to 10  thrown        4.8, shaking sensor  -
+12 to 12  slope+thrown  4.7                  -
+12 to 12  slope+thrown  4.8                    160/160   100.0 % [97.7, 100]    up  160  false   0 (soil 0, not drilled in 0)  under 42 and worse 0, false 0
+12 to 12  slope+thrown  4.8, shaking sensor  -
+12 to 12  slope         4.7                  -
+12 to 12  slope         4.8                    100/100   100.0 % [96.3, 100.0]  up  100  false   0 (soil 0, not drilled in 0)  under 42 and worse 0, false 0
+12 to 12  slope         4.8, shaking sensor  -
+12 to 12  thrown        4.7                  -
+12 to 12  thrown        4.8                     60/60    100.0 % [94.0, 100.0]  up   60  false   0 (soil 0, not drilled in 0)  under 42 and worse 0, false 0
+12 to 12  thrown        4.8, shaking sensor  -
+15 to 15  slope+thrown  4.7                  -
+15 to 15  slope+thrown  4.8                    240/240   100.0 % [98.4, 100]    up  240  false   0 (soil 0, not drilled in 0)  under 42 and worse 5, false 0
+15 to 15  slope+thrown  4.8, shaking sensor  -
+15 to 15  slope         4.7                  -
+15 to 15  slope         4.8                    180/180   100.0 % [97.9, 100]    up  180  false   0 (soil 0, not drilled in 0)  under 42 and worse 5, false 0
+15 to 15  slope         4.8, shaking sensor  -
+15 to 15  thrown        4.7                  -
+15 to 15  thrown        4.8                     60/60    100.0 % [94.0, 100.0]  up   60  false   0 (soil 0, not drilled in 0)  under 42 and worse 0, false 0
+15 to 15  thrown        4.8, shaking sensor  -
+20 to 20  slope+thrown  4.7                  -
+20 to 20  slope+thrown  4.8                    214/240    89.2 % [84.6, 92.5]   up  214  false   0 (soil 0, not drilled in 0)  under 42 and worse 3, false 0
+20 to 20  slope+thrown  4.8, shaking sensor  -
+20 to 20  slope         4.7                  -
+20 to 20  slope         4.8                    165/180    91.7 % [86.7, 94.9]   up  165  false   0 (soil 0, not drilled in 0)  under 42 and worse 2, false 0
+20 to 20  slope         4.8, shaking sensor  -
+20 to 20  thrown        4.7                  -
+20 to 20  thrown        4.8                     49/60     81.7 % [70.1, 89.4]   up   49  false   0 (soil 0, not drilled in 0)  under 42 and worse 1, false 0
+20 to 20  thrown        4.8, shaking sensor  -
+25 to 25  slope+thrown  4.7                  -
+25 to 25  slope+thrown  4.8                     38/60     63.3 % [50.7, 74.4]   up   38  false   0 (soil 0, not drilled in 0)  under 42 and worse 1, false 0
+25 to 25  slope+thrown  4.8, shaking sensor  -
+25 to 25  slope         4.7                  -
+25 to 25  slope         4.8                  -
+25 to 25  slope         4.8, shaking sensor  -
+25 to 25  thrown        4.7                  -
+25 to 25  thrown        4.8                     38/60     63.3 % [50.7, 74.4]   up   38  false   0 (soil 0, not drilled in 0)  under 42 and worse 1, false 0
+25 to 25  thrown        4.8, shaking sensor  -
+30 to 30  slope+thrown  4.7                  -
+30 to 30  slope+thrown  4.8                  -
+30 to 30  slope+thrown  4.8, shaking sensor  -
+30 to 30  slope         4.7                  -
+30 to 30  slope         4.8                  -
+30 to 30  slope         4.8, shaking sensor  -
+30 to 30  thrown        4.7                  -
+30 to 30  thrown        4.8                  -
+30 to 30  thrown        4.8, shaking sensor  -
+35 to 35  slope+thrown  4.7                  -
+35 to 35  slope+thrown  4.8                  -
+35 to 35  slope+thrown  4.8, shaking sensor  -
+35 to 35  slope         4.7                  -
+35 to 35  slope         4.8                  -
+35 to 35  slope         4.8, shaking sensor  -
+35 to 35  thrown        4.7                  -
+35 to 35  thrown        4.8                  -
+35 to 35  thrown        4.8, shaking sensor  -
+
+ROUGH GROUND
+rough_bumps_50_5 rough_bumps_100   4.7                  -
+rough_bumps_50_5 rough_bumps_100   4.8                     60/60    100.0 % [94.0, 100.0]  up   60  false   0 (soil 0, not drilled in 0)  under 42 and worse 1, false 0
+rough_bumps_50_5 rough_bumps_100   4.8, shaking sensor  -
+rough_bumps_50_10 rough_bumps_10   4.7                  -
+rough_bumps_50_10 rough_bumps_10   4.8                     60/60    100.0 % [94.0, 100.0]  up   60  false   2 (soil 2, not drilled in 0)  under 42 and worse 2, false 2
+rough_bumps_50_10 rough_bumps_10   4.8, shaking sensor  -
+rough_bumps_50_20 rough_bumps_10   4.7                  -
+rough_bumps_50_20 rough_bumps_10   4.8                     45/60     75.0 % [62.8, 84.2]   up   56  false   7 (soil 4, not drilled in 3)  under 42 and worse 10, false 0
+rough_bumps_50_20 rough_bumps_10   4.8, shaking sensor  -
+rough_bumps_100_40 rough_bumps_2   4.7                  -
+rough_bumps_100_40 rough_bumps_2   4.8                     18/40     45.0 % [30.7, 60.2]   up   25  false   7 (soil 4, not drilled in 3)  under 42 and worse 17, false 4
+rough_bumps_100_40 rough_bumps_2   4.8, shaking sensor  -
+rough_stone_20 rough_stone_40 ro   4.7                  -
+rough_stone_20 rough_stone_40 ro   4.8                     86/90     95.6 % [89.1, 98.3]   up   90  false   7 (soil 7, not drilled in 1)  under 42 and worse 4, false 0
+rough_stone_20 rough_stone_40 ro   4.8, shaking sensor  -
+rough_furrow_rut_40_deep__150_ap   4.7                  -
+rough_furrow_rut_40_deep__150_ap   4.8                     38/90     42.2 % [32.5, 52.5]   up   56  false  22 (soil 9, not drilled in 9)  under 42 and worse 57, false 1
+rough_furrow_rut_40_deep__150_ap   4.8, shaking sensor  -
+rough_wall_flank_0 rough_wall_fl   4.7                  -
+rough_wall_flank_0 rough_wall_fl   4.8                     35/40     87.5 % [73.9, 94.5]   up   36  false   0 (soil 0, not drilled in 0)  under 42 and worse 2, false 0
+rough_wall_flank_0 rough_wall_fl   4.8, shaking sensor  -
+rough_wall_nose_0 rough_wall_nos   4.7                  -
+rough_wall_nose_0 rough_wall_nos   4.8                     40/40    100.0 % [91.2, 100]    up   40  false   0 (soil 0, not drilled in 0)  under 42 and worse 0, false 0
+rough_wall_nose_0 rough_wall_nos   4.8, shaking sensor  -
+rough_wall_tail_0 rough_wall_tai   4.7                  -
+rough_wall_tail_0 rough_wall_tai   4.8                     11/40     27.5 % [16.1, 42.8]   up   40  false   0 (soil 0, not drilled in 0)  under 42 and worse 2, false 0
+rough_wall_tail_0 rough_wall_tai   4.8, shaking sensor  -
+rough_wall15_0 rough_wall15_20     4.7                  -
+rough_wall15_0 rough_wall15_20     4.8                     41/60     68.3 % [55.8, 78.7]   up   42  false   0 (soil 0, not drilled in 0)  under 42 and worse 28, false 0
+rough_wall15_0 rough_wall15_20     4.8, shaking sensor  -
+
+ALL RUNS OF ONE KIND
+rough_     4.7                  -
+rough_     4.8                    434/580    74.8 % [71.1, 78.2]   up  505  false  45 (soil 26, not drilled in 16)  under 42 and worse 123, false 7
+rough_     4.8, shaking sensor  -
+soil_      4.7                  -
+soil_      4.8                    120/120   100.0 % [96.9, 100]    up  120  false   0 (soil 0, not drilled in 0)  under 42 and worse 3, false 0
+soil_      4.8, shaking sensor  -
+motor_     4.7                  -
+motor_     4.8                    180/240    75.0 % [69.2, 80.1]   up  180  false   0 (soil 0, not drilled in 0)  under 42 and worse 0, false 0
+motor_     4.8, shaking sensor  -
+battery_   4.7                  -
+battery_   4.8                  -
+battery_   4.8, shaking sensor  -
+line_      4.7                  -
+line_      4.8                  -
+line_      4.8, shaking sensor  -
+runs 2650

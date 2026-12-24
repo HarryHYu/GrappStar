@@ -59,7 +59,7 @@ for n,d in SHEETS.items():
         four=d['pages'][i:i+4];size=[four[0][0],four[0][1]*len(four)];q=f'papers/{n}-{i//4+1:02d}.webp';leaves.add(q)
         if not os.path.exists(S+q): print('sheet page missing',q)
         elif webp(S+q)!=size: print('sheet page has another size',q,webp(S+q),size)
-if len(SHEETS)!=6: print('sheets',len(SHEETS))
+if len(SHEETS)!=8: print('sheets',len(SHEETS))
 for q in glob.glob(S+'papers/*'):
     if q[len(S):] not in leaves: print('not a sheet page',q[len(S):])
 every=[os.path.join(r,x) for r,_,fs in os.walk(S) for x in fs if '__pycache__' not in r]
@@ -67,7 +67,7 @@ for q in every:
     if q.lower().endswith('.pdf'): print('PDF in the site',q[len(S):])
     if q.endswith(('.html','.js','.css')) and re.search(r'\.pdf\b',re.sub(r'https?://[^\s"<]+|docs/[^\s"<,]+|kedge/[^\s"<,]+','',open(q).read()),re.I): print('names a PDF',q[len(S):])
 paper=sum(os.path.getsize(q) for q in glob.glob(S+'papers/*'))
-if paper>5_000_000: print('sheets too heavy',paper)
+if paper>5_400_000: print('sheets too heavy',paper)
 if len(every)>=250: print('too many files',len(every))
 # ---- what a sandboxed frame refuses
 for f in pages:

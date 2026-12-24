@@ -83,7 +83,7 @@ FACTS = [
     ("Sand test, short, morning 1: rounds, pulls", (6, 18), "", [(SAND, r"Page one: (\d+) pulls"), (SAND, r"(\d+) rounds of 3 = (\d+)")]),
 
     ("Garden plate at 15 % inside: hours, weight", (4.0, 132), "h, g", [(GT, rf"that is \*\*{X} hours and {X} g\*\*\. The stop"), (GP, rf"that is {X} hours and {X} g\. The stop"), (MORN, rf"{X} hours, {X} g\. You need only")]),
-    ("Plate of the one scoop: hours, weight", (4.4, 119), "h, g", [(ONEP, rf"middle_scoop_PLA\.3mf, {X} hours, {X} g"), (SAND, rf"middle_scoop_PLA\.3mf`, {X} hours, \*\*{X} g"), (ONE, rf"middle {X} hours, {X} g"), (HALF, rf"\(folder one_scoop\), {X} h, {X} g"), (NO, rf"\(folder one_scoop\), {X} h, {X} g")]),
+    ("Plate of the one scoop: hours, weight", (4.4, 118), "h, g", [(ONEP, rf"middle_scoop_sharp_PLA\.3mf, {X} hours, {X} g"), (SAND, rf"middle_scoop_sharp_PLA\.3mf`, {X} hours, \*\*{X} g"), (ONE, rf"scoop_edge/EDGE\.md\), {X} hours, {X} g"), (HALF, rf"middle_scoop_sharp_PLA\.3mf` \(folder scoop_edge\), {X} h, {X} g"), (NO, rf"middle_scoop_sharp_PLA\.3mf` \(folder scoop_edge\), {X} h, {X} g")]),
     ("Small scoop for the drops: weight", (27,), "g", [(ONEP, rf"hours, {X} g, 13 cm high"), (ONE, rf"quick 1\.35 hours, {X} g"), (SAND, rf"`quick_scoop` \({X} g\)")]),
     ("Plate of the light scoop: hours, weight", (1.7, 59), "h, g", [(LIGHT, rf"about {X} hours, {X} g")]),
     ("Garden plate full, 100 %: hours, weight", (5.7, 205), "h, g", [(GT, rf"it should say about \*\*{X} hours and {X} g\*\*"), (GP, rf"it should say about {X} hours and {X} g")]),

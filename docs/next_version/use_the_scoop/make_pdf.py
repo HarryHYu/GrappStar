@@ -11,9 +11,9 @@ pics = "".join(f'<div class=p><img src="file://{H}/img/{i}.png"><p><b class=n>{i
 rows = "".join(f"<tr><td class=c>{i}</td>"+"<td></td>"*6+"</tr>" for i in range(1, 11))
 html = f"""<meta charset=utf-8><style>@page{{size:A4;margin:9mm 12mm}}body{{font:10.5pt/1.27 'Liberation Sans',Arial;margin:0}}h1{{font-size:17pt;margin:0 0 2px}}h2{{font-size:11.5pt;margin:7px 0 2px}}p{{margin:2px 0}}ul,ol{{margin:1px 0 1px 17px;padding:0}}li{{margin:1px 0}}table{{border-collapse:collapse;width:100%;margin:3px 0}}td,th{{border:1px solid #000;padding:2px 5px;text-align:left;font-size:10pt;vertical-align:top}}th{{background:#eee}}.g{{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px 8px}}.p img{{width:100%;border:1px solid #bbb;display:block}}.p p{{font-size:9.8pt;line-height:1.17}}.n{{background:#000;color:#fff;border-radius:7px;padding:0 5px}}.box{{border:1.5px solid #000;padding:3px 7px}}.t td{{height:31px}}.c{{width:5%;text-align:center}}.b{{page-break-before:always}}</style>
 <h1>Use the scoop: laid by hand, before the crossing</h1>
-<p class=box>For <b>loose dry sand, at least 18 cm deep where the scoop lies</b>, a 2 or 3 kg rover, level ground. <b>Everything is calculated, nobody has done it.</b> Do the sand day first. Scoop: the one of the sand day (119 g print, 140 g with coins, front edges filed). You carry it, so its weight does not matter.</p>
+<p class=box>For <b>loose dry sand, at least 18 cm deep where the scoop lies</b>, a 2 or 3 kg rover, level ground. <b>Everything is calculated, nobody has done it.</b> Do the sand day first. Scoop: the one of the sand day (file middle_scoop_sharp_PLA, 118 g, 140 g with coins). You carry it, so its weight does not matter.</p>
 <div class=g>{pics}</div>
-<p><b>Before you go:</b> file both front edges and the 10 mm wide tip thin, from below, <b>to 0.3 mm: three sheets of paper</b>. Take off only blobs from the middle rib, do not make it thinner. By one sum a 0.5 mm edge, as printed, slides on top in 6 of 10 sands.</p><h2>Two people, under 3 minutes if it digs in at once (guessed). One is the adult</h2>
+<p><b>Before you go:</b> nothing to file, only knock the blobs off both front edges. <b>They should be about as thick as three sheets of paper.</b> Do not make the middle rib thinner. An old scoop with a 0.5 mm edge slides on top in 6 of 10 sands (by one sum).</p><h2>Two people, under 3 minutes if it digs in at once (guessed). One is the adult</h2>
 <table><tr><th style="width:11%">Clock</th><th>A, at the scoop</th><th>B, at the scale and the rover</th></tr>
 <tr><td>before</td><td>searches the way for glass and wire, marks the soft place</td><td>checks the scale: 2 litres of water show 2.0 kg. Pen mark on the rover's line, 0.8 m from its hook</td></tr>
 <tr><td>0:00</td><td>lays the scoop (1), stands aside</td><td>hooks in 2 m of cord and the scale, crouches</td></tr>
@@ -32,12 +32,12 @@ html = f"""<meta charset=utf-8><style>@page{{size:A4;margin:9mm 12mm}}body{{font
 <li><b>Now the wrong way, on purpose:</b> stand up beside the line, hand at hip height (1 m), pull slowly along it. At how many kg does it come out? It holds more than 2 kg: stop, write "2+".</li>
 <li>Look at the nose: cracks, white places? Then stop for today. Do not film from in front.</li></ol>
 <table class=t><tr><th class=c>Try</th><th style="width:15%">cm until 2.5 kg, or "no"</th><th style="width:13%">highest kg, if "no"</th><th style="width:14%">2nd pull: scoop moved, cm</th><th style="width:15%">from hip height: out at kg</th><th style="width:12%">seconds, lay to 2.5</th><th>what happened</th></tr>{rows}</table>
-<p>Date ______________ Place ______________________ Days since rain ______ Edge filed: yes / no</p>
+<p>Date ______________ Place ______________________ Days since rain ______ Edge like 3 sheets of paper: yes / no</p>
 <p class=box><b>Our guess, before any try:</b> 9 or 10 of 10 reach 2.5 kg, after 20 to 40 cm. The second pull moves it less than 1 cm. From hip height it comes out at about 1 kg. One sum says 38 cm, the other 20. Real sand is worse than a sum: we would not be surprised by 7 of 10.</p>
 <table><tr><th style="width:46%">Result</th><th>Then</th></tr>
 <tr><td><b>8 or more of 10</b> reach 2.5 kg, and the second pull moves them less than 5 cm</td><td>next: the whole drill with the 3 kg test cart and the hand winch (its own sheet, its own stop rules)</td></tr>
 <tr><td>It reaches 2.5 kg but slides on in the second pull</td><td>the hand pull proves nothing. Do not trust it before a crossing</td></tr>
-<tr><td>6 or 7 of 10</td><td>file the edge again, ten more on another day. Count all twenty: 16 must reach it</td></tr>
+<tr><td>6 or 7 of 10</td><td>look at the edge, file off dents from below, ten more on another day. Count all twenty: 16 must reach it</td></tr>
 <tr><td>5 or fewer</td><td>this scoop is not for your sand</td></tr>
 <tr><td>From hip height it holds 2 kg or more</td><td>good news: our rule "never lift the line" is too strict. Tell us</td></tr></table>
 <p>Smaller scoop (104 g with coins): stop at 2.5 kg too, never over 4 kg. It should reach 2.5 kg in only about 7 of 10.</p>"""

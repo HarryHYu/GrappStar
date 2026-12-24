@@ -21,7 +21,7 @@ Facts and questions. **You decide, not this page.**
 
 | Shape | Weight | **Thrown: holds, of 100** | Laid down by hand, up to 5 degrees off straight |
 |---|---|---|---|
-| **104 g scoop** | 103 g | **12 to 17** | 47 to 99 |
+| **104 g scoop** | 103 g | **12 to 17** | 0 to 100, [touchy](COINS.md) (before: 47 to 99) |
 | with 75 g of coins on the blade | 178 g | 35 to 51 | 100 |
 | **as a flat V, 75 g at the nose** | 190 g | **68 to 84** | 96 to 100 |
 | **140 g scoop** | 140 g | **9 to 20** | **10 to 100, we plan with 85** (before: 86 to 100) |
@@ -53,11 +53,11 @@ Lowest and highest of three sands, 100 throws in each ([holds.txt](holds.txt), t
 - **So: 91 to 100 by the kind count and in loosened sand, 10 to 100 if the strict count is true,** always with only one input on its bad side. Several at once can bring it to 0. We print the wider range and keep 85 for planning. It is a guess.
 - **What helps for sure in this sum:** the sharp print file, a loosened lane, both sides equally high. **Coins on the blade help most when things go wrong.**
 - **What can settle it:** row B of the [ten drops](../which_way/DOES_IT_DIG_IN.md) at the kitchen table for the small scoop, then the five pulls on sand morning 2 for the big one.
-- The light scoop's 47 to 99 was not worked out again. It is lighter for its blade, so it can also be lower.
+- **Where the coins go, and how the light scoop does by the same count (0 to 100): [COINS](COINS.md).**
 
 **How the missions are made** ([missions.txt](missions.txt)): holds after the landing x the rover still gets its 60 cm ([HOW_FAR](../light_launcher/round2/HOW_FAR.md)) x line runs free 0.9 x nose stays whole 0.9, both guessed. By hand: digs in 0.85, our careful planning number, x line 0.9.
 
-**The light scoop is touchy even by hand:** it holds in only 47 to 61 of 100 when the sand is stirred or has a hard skin. So the 140 g one stays the scoop for the sand morning.
+**The light scoop is touchy even by hand:** it holds in only 63 of 100 when the sand is loosened, in 37 with a hard skin by the strict count, and in fewer if one thing goes wrong ([COINS](COINS.md)). So the 140 g one stays the scoop for the sand morning.
 
 - **How it lies after landing,** today's scoop: about 20 of 100 within 15 degrees of straight, 40 tipped, 23 on edge or steeper, 17 to 23 on its back. In sand it stays the way it stuck, it does not tumble on as on hard ground.
 - **On its back it hardly ever comes round** within 50 cm. The hoop does not do its job in soft sand, in this sum.

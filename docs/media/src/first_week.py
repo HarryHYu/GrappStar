@@ -28,11 +28,11 @@ def meshes():
     return out
 
 
-def rim(v, seg=120):
+def rim(v, seg=240):
     """the first layer round the foot: a ring 8 mm wide, its edge a little uneven as peeled off a plate"""
     base = v[v[:, 2] < v[:, 2].min() + 0.4]; r0 = float(np.linalg.norm(base[:, :2], axis=1).max()); z0 = float(v[:, 2].min())
     a = np.arange(seg) * 2 * math.pi / seg; rng = np.random.default_rng(int(r0 * 10))
-    out = r0 + BRIM + 0.12 * np.sin(a * 7 + rng.uniform(0, 6)) + 0.08 * np.sin(a * 17 + rng.uniform(0, 6))
+    out = r0 + BRIM + 0.03 * np.sin(a * 7 + rng.uniform(0, 6))
     pts = [np.c_[r * np.cos(a), r * np.sin(a), np.full(seg, h)] for r, h in ((r0 - 0.3, z0), (out, z0), (out, z0 + LAYER), (r0 - 0.3, z0 + LAYER))]
     V = np.vstack(pts); F = [[j * seg + i, j * seg + (i + 1) % seg, ((j + 1) % 4) * seg + (i + 1) % seg, ((j + 1) % 4) * seg + i] for j in range(4) for i in range(seg)]
     return V, F
@@ -153,7 +153,10 @@ def main():
     for q in sys.argv[5:]:
         k, v = q.split("=", 1); OPT[k] = v
     G.OPT["bevel_samples"] = 4; R.clean(); R.setup(w, h, spp, threads=int(OPT.get("threads", os.cpu_count())), exposure=float(OPT.get("ev", 0.3)), noise=0.012)
-    scene(int(OPT.get("upright", 0))); R.render(out)
+    scene(int(OPT.get("upright", 0)))
+    if "border" in OPT:                                          # only this part (x0,x1,y0,y1 from the lower left), the rest stays empty
+        r = bpy.context.scene.render; r.use_border = True; r.use_crop_to_border = False; r.border_min_x, r.border_max_x, r.border_min_y, r.border_max_y = [float(x) for x in OPT["border"].split(",")]
+    R.render(out)
 
 
 if __name__ == "__main__": main()

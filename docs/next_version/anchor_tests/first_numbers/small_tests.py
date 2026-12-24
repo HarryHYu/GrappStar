@@ -208,7 +208,7 @@ def table(text):
             if len(c) > len(head) and any(c[len(head):]): raise Bad("too many commas, perhaps a comma as decimal point. Write points")
             if "left out" in note or (k == "drill" and "stone" in note): said.append(f"Line {i}: left out, as the note says ({r['note']})."); continue      # the drill sheet: "Stone hit? Do that try again."
             if k == "drill":
-                q = dict(ground=word(r, "ground", "ordinary", "bed"), push_g=num(r, "push_g"), lean_deg=num(r, "lean_deg", hi=90), way=word(r, "way", "right", "wrong", ""), part=word(r, "part", "first", "repeat", "") or "first", going=word(r, "going", "yes", "no", ""))
+                q = dict(ground=word(r, "ground", "ordinary", "bed"), push_g=num(r, "push_g"), lean_deg=num(r, "lean_deg", hi=90), way=word(r, "way", "right", "wrong", ""), part=word(r, "part", "first", "repeat", "") or "first", going=word(r, "going", "yes", "no", ""), wet={"wet": "soaked"}.get(r.get("wet", "").strip().lower(), "") or word(r, "wet", "dry", "moist", "soaked", "watered", ""))
                 if q["push_g"] not in (50, 70, 90, 150, 300, 1000) or q["lean_deg"] not in (20, 45): raise Bad("the push is 50, 70, 90, 150, 300 or 1000 g, the drill leans 45 or 20 degrees")
                 q.update({m: v for m in ("mm10", "mm20", "mm40") for v in [num(r, m, True, hi=110)] if v is not None}); m = [q[a] for a in ("mm10", "mm20", "mm40") if a in q]
                 if not m or m != sorted(m): raise Bad("the depths are missing, or it got less deep")
@@ -257,8 +257,8 @@ def from_kit(R, rows, T, drill=()):
 def write_paper():
     P = lambda n: open(os.path.join(H, "paper", n + ".csv"), "w", encoding="utf-8")
     with P("drill") as f:
-        f.write("# way: right or wrong. going: yes or no, was it still going deeper after 2 cm? part: first or repeat (the ten more: leaning with 150 g, flat with 50 g). A stone: write it in the note, then do that try again.\npart,ground,push_g,lean_deg,way,mm10,mm20,mm40,going,note\n")
-        for g, p, l, w in (("ordinary", 150, 45, "right"), ("ordinary", 150, 45, "wrong"), ("ordinary", 1000, 45, "right"), ("ordinary", 150, 20, "right"), ("bed", 150, 45, "right"), ("bed", 300, 45, "right"), ("bed", 1000, 45, "right"), ("bed", 150, 20, "right")): f.write(f"first,{g},{p},{l},{w},,,,,\n" * 3)
+        f.write("# way: right or wrong. going: yes or no, was it still going deeper after 2 cm? part: first or repeat (the ten more: leaning with 150 g, flat with 50 g). A stone: write it in the note, then do that try again. wet, 8 cm deep: dry, moist, soaked (= wet) or watered. A NO needs moist, soaked or watered in one of the two grounds.\npart,ground,push_g,lean_deg,way,mm10,mm20,mm40,going,note,wet\n")
+        for g, p, l, w in (("ordinary", 150, 45, "right"), ("ordinary", 150, 45, "wrong"), ("ordinary", 1000, 45, "right"), ("ordinary", 150, 20, "right"), ("bed", 150, 45, "right"), ("bed", 300, 45, "right"), ("bed", 1000, 45, "right"), ("bed", 150, 20, "right")): f.write(f"first,{g},{p},{l},{w},,,,,,\n" * 3)
     with P("first_hour") as f: f.write("# line: loose or wound. key: off or stuck. 3+ = stopped at 3 kg. A stone counts as it is. Ten more tries: write them below, with the same push.\ntry,press_kg,hole,depth_cm,turning_g,line,key,peak_kg,note\n" + "".join(f"{i},{(.6, .9, 1.5)[(i - 1) % 3] if i < 10 else .9},{'yes' if i > 9 else 'no'},,,,,,\n" for i in range(1, 13)))
     with P("drops") as f: f.write("# yes = the nose touched the ground with the screws on the nose looking up or sideways\ndrop,nose_down,note\n" + "".join(f"{i},,\n" for i in range(1, 11)))
     with P("scoop_pulls") as f: f.write("# end: out, limit (7 kg), broke or stone\npull,first_5cm_kg,dry_sand_kg_60_to_120cm,end,note\n" + "".join(f"{i},,,,\n" for i in range(1, 6)))

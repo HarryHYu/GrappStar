@@ -50,7 +50,7 @@ def test_which_black_says_the_sums():
         assert re.search(rf"\| \**{re.escape(w)}\** \| {P.need(n):.0f} g \| {s:.0f} g, {re.escape(P.left(s))} \|", t), w
         if g != "motor":
             assert P.fits(n) in t, w
-    assert f"worked by hand: {P.hand:.0f} g, {P.use - P.hand:.0f} g left" in t
+    assert f"worked by hand ({P.hand + P.reserve:.0f} g)" in t and f"it is {P.hand:.0f} g, {P.use - P.hand:.0f} g left" in t
 
 
 def test_the_card_says_the_same():

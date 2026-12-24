@@ -20,7 +20,7 @@ A small rover without motors for the sand test. Four wheels turn easily, and a p
 1. Lay the deck with the smooth side up. Hold a wheel at an ear, the longer end of its middle tube toward the deck. Push an axle through wheel and ear, its flat side up.
 2. Turn the cart over. Put one screw into the small hole under each ear and turn it in until it stops. Stop there, do not force it. Spin each wheel: it must turn freely.
 3. **Lock:** turn the wheel until its slot points to the middle of the cart. Hold the pin with its lever to the middle and push it in as far as it goes.
-4. Turn the lever up. The pin now cannot fall out. **Unlock:** lever back to the middle, pull. A locked wheel will probably still wiggle a little, that does no harm.
+4. Turn the lever up. The pin now cannot fall out. **Unlock:** lever back to the middle, pull. A locked wheel may wiggle a little, no harm.
 
 **Load it on the floor,** not on a table. Lay the bottles along the cart and tie them down through the windows of the deck. Weigh the cart with its load, and add or pour out water until the scale is right.
 
@@ -31,3 +31,5 @@ A small rover without motors for the sand test. Four wheels turn easily, and a p
 | 5 kg | three 1.5 litre bottles, the third on top of the two |
 
 **Pull it.** Tie the cord into the hole under the front edge. Pull level. **5 kg cart, dug in to the axles: Stop at 15 kg on the scale.** Else stop earlier, or it tips forward and the bottles fall: on hard ground at 3.5 kg (2 kg cart), 5.5 (3 kg), 9 (5 kg). The 2 kg cart in sand: 6 kg. Always stop when plastic cracks. Glasses on, nobody in line with the cord. Do not drop the loaded cart: the thin wheel rims break first.
+
+**In the sun:** cart in the shade under a light towel, never on the sand, never in a closed bag. It feels warm in your hand? Back into the shade. Every break: bottles off. Last pull at 10. Nothing printed, no battery in a closed car.

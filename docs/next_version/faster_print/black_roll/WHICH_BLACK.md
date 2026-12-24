@@ -4,7 +4,7 @@
 
 **Answered: all of them. No black part of the launcher becomes ordinary plastic.** This page began as a proposal to save seven. The launcher team checked it part by part and said no: [WHICH_BLACK_ANSWER](../../../review/attack_launcher/WHICH_BLACK_ANSWER.md). The first version of this page was wrong.
 
-**One 750 g roll covers the dart and everything black for the launcher worked by hand: 525 g, 215 g left as a reserve.** For all prints it is 29 g short even when nothing fails. The motor side comes after the launcher works by hand, the three parts on the wiper motor last.
+**Nothing more is bought now. One 750 g roll covers the dart and the whole launcher worked by hand (605 g); the motor side comes after that, and its last three parts (disc, loose ring, cover) wait until the launcher has worked by hand.** In the 605 g are three prints of the dart once more. Without them it is 525 g, 215 g left. All black prints together: 769 g, 29 g more than the roll gives, even when nothing fails.
 
 ## Why the seven stay black
 

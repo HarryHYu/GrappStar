@@ -306,6 +306,18 @@ def number(s):
     return float(s) if re.fullmatch(r"[+-]?(\d+(\.\d*)?|\.\d+)", s) else None
 
 
+def cell(c, v):
+    """(number, what is wrong with it). gap: a number between 0 and this can only be the wrong unit, 0.35 kg where grams are asked"""
+    x = number(v)
+    if x is None:
+        return None, f"is not a number: {v}"
+    if 0 < x < c.get("gap", 0):
+        return None, f"= {x:g} is not possible: it is asked in {c['unit']}, " + (f"{x:g} kg are {x * 1000:g} g" if c["unit"] == "g" else f"{x:g} cm are {x * 10:g} mm")
+    if not c.get("min", -1e99) <= x <= c.get("max", 1e99):
+        return None, f"= {x:g} is not possible ({c['min']:g} to {c['max']:g})"
+    return x, ""
+
+
 def read_csv(path):
     raw = open(path, encoding="utf-8-sig", errors="replace", newline="").read()
     first = raw.split("\n", 1)[0]
@@ -385,11 +397,9 @@ def read_all(folder):
                     if need and c["type"] != "hidden" and "may_miss" not in c and k not in ("nr", "date"):
                         bad.append(f"{k} is empty")
                 elif c["type"] in ("number", "whole"):
-                    x = number(v)
-                    if x is None:
-                        bad.append(f"{k} is not a number: {v}")
-                    elif not c.get("min", -1e99) <= x <= c.get("max", 1e99):
-                        bad.append(f"{k} = {x:g} is not possible ({c['min']:g} to {c['max']:g})")
+                    x, wrong = cell(c, v)
+                    if wrong:
+                        bad.append(f"{k} {wrong}")
                     else:
                         q[k] = x
                         if not c.get("usual_min", -1e99) <= x <= c.get("usual_max", 1e99) and not r.get("odd_ok"):
@@ -587,6 +597,9 @@ def do_s2(rows):
         out["thread"] = "pulls" if L[a]["deep"]["median"] - L[w]["deep"]["median"] >= S["wrong_mm"] else "hand"
     if out["door"] == "yes" and out["thread"] != "pulls":
         out["door"] = "hand" if out["thread"] == "hand" else "few"
+    # page 5 of the thin folder asks in this order: YES, NO, "a line of ordinary ground still empty: no door yet, do it first", else HALF. All four lines, three tries each
+    if out["door"] in ("half", "hand") and not all(done(k) for k in (a, b, c, w)):
+        out["door"] = "few"
     # behind door YES: leaning with 150 g, flat with 50 g, which is what the dart has at the start with its leg out (drill_bite/MORE_PUSH.md). Ten flat ones with 70 or 150 g, the older sheets, can still say no, but no longer yes
     x = [L.get(("repeat", k)) for k in ("ordinary|150|45", "ordinary|50|20", "ordinary|70|20", "ordinary|150|20")]
     full = [q for q in x if q and q["n"] >= S["again_n"]]

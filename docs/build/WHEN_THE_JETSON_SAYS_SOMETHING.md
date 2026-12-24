@@ -102,6 +102,8 @@ Only after his first numbers: [EYE_MEANS.pdf](EYE_MEANS.pdf) says what the numbe
 ## It is none of these
 
 - `Something went wrong that I did not expect (...)`: **Next:** `cat ~/smart_rover_problem.txt` and a photo of it. The last line says what broke. That is a fault of ours: tell the project's assistant, do not let him try things.
+- **The power was off in the middle:** the long line of step 2 again, then GO check. It may say `... was cut off in the middle. I write it again.` or `The power was off, or something was broken off here. I begin again with git's own notes (the old ones: ...). Your files stay.` That is the repair, not a fault. A folder `GrappStar_git` or `GrappStar_yours` beside it: leave it. Work that he or a Claude saved with git commit is in `GrappStar_git`.
+- `STOP: the disk is full (... MB free, I need 60). Nothing of yours is lost.` **Next:** old films onto a USB stick, then the same line again.
 - `No space left on device`: **Next:** `df -h ~` and a photo. Delete nothing before somebody has looked.
 - **The thin blue line at the top of the monitor:** cause unknown, we found no confirmed cure. Can he read everything? Go on. Otherwise: cable in at both ends, another cable, another monitor.
 - **Same message three times:** stop for today, collect photos. Say so kindly: that is a result too.

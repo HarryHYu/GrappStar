@@ -29,6 +29,8 @@ YES, HALF, NO = D + "PLAN_YES.md", D + "PLAN_HALF.md", D + "PLAN_NO.md"
 TODAY, TODAYP, START = "docs/build/TODAY.md", "docs/build/TODAY.pdf", "docs/build/START_HERE.md"
 PS, P1 = N + "anchor_tests/prediction_scoop.json", N + "anchor_tests/prediction_one_scoop.json"
 X = r"([\d.]+)"
+SHORT, DARTPAPER = "docs/report/short/SHORT_REPORT.md", "docs/report/paper/paper/paper.tex"
+CHANGE, CHANGED = "docs/report/WHAT_WOULD_CHANGE_THE_ANSWER.md", "docs/report/what_would_change.txt"
 
 FACTS = [
     # name, value(s), unit, places
@@ -53,6 +55,7 @@ FACTS = [
     ("The same with the motor", (40,), "seconds", [(T1, r"within (\d+) seconds"), (T1P, r"within (\d+) seconds"), (WORDS, r"within (\d+) seconds"), (WORDS, r'late: (\d+), lateText: "\d+ seconds are over\. Not past'), ("testkit/tools/enter_app.js", r"means within (\d+) seconds"), ("docs/build/TEST_PLAN.md", r"still going within (\d+) s"), ("kedge/pack_v38/KEDGE_round10_run_sheet.pdf", r"Good: within (\d+) s")]),
     ("First push on one drill by hand, more than the dart has at the start", (150,), "g", [(BT, rf"\*\*What it means\.\*\* {X} g is more than the dart has"), (TODAY, rf"Push a little \({X} g"), (DE, rf"Start with {X} g"), (YES, rf"at \*\*{X} g on ordinary ground\*\*")]),
     ("Black dart past 2 cm: moist garden soil, lawns, all the way in (one sentence, the same words)", (10, 30, 4, 11, 0, 1), "of 100", [(f, r"In settled, moist garden soil the black dart gets past 2 cm in roughly (\d+) to (\d+) of 100 places by three sums, in lawns in (\d+) to (\d+), in dry ground hardly ever, and all the way in in (\d+) or (\d+)\. Nothing is tested\.") for f in ("README.md", "testkit/README.md", "docs/learn/AGAINST.md", "docs/learn/KNOW_YOUR_MACHINE.md", "docs/next_version/soil_hardness/HARDNESS.md", "docs/report/WHAT_THE_TESTS_MUST_ANSWER.md", "docs/report/WHAT_IS_IT_FOR.md", "docs/report/predictions/WHICH_SUM_WINS.md", "docs/next_version/drill_bite/LEG_OUT_PROGRAM.md")]),
+    ("Garden: when the answer comes, and how many rounds must be whole (one sentence, the same words)", (12, 8), "rounds", [(f, r"The answer comes after (\d+) rounds, not earlier\. At least (\d+) of them whole\.") for f in (N + "test_days/GARDEN_DAY.md", N + "anchor_tests/GARDEN_PULL_TEST.md", N + "anchor_tests/evening_chart.py", N + "anchor_tests/make_guide.py", N + "anchor_tests/results/HOW_TO.md", N + "anchor_tests/first_numbers/from_phone.py", "docs/report/after_the_drill_test/LESS.md", "docs/report/paper/garden_pulls/README.md", "docs/build/answers/rows.py", "docs/build/fix_it/tree_c.py", "docs/build/today_page/facts.py")] + [(N + "anchor_tests/garden_analyse.py", r"PLANNED = (\d+) [^\n]*\nNEED = (\d+) "), (N + "anchor_tests/results/core.js", r"PLANNED = (\d+), NEED = (\d+),"), ("docs/report/paper/garden_pulls/eight_whole.py", r"before all (\d+) planned rounds are pulled(?:.|\n)*?NEED, RATIOS, SCATTER, WAYS = (\d+),")]),
     ("The first two sums alone, settled moist garden soil", (9, 21), "of 100", [(N + "drill_bite/WHAT_MAKES_A_YES.md", r"\*\*As it is, leg out\*\* \| \*\*(\d+) / (\d+)\*\*"), (N + "drill_bite/LEG_OUT_PROGRAM.md", r"moist garden soil \| 2 and 8 / 0 and 1 \| \*\*(\d+) and (\d+)"), ("docs/report/how_we_worked/HOW_WE_WORKED.md", r"disagree: (\d+) and (\d+) of 100 settled, moist")]),
     ("Black dart past 2 cm in a freshly dug bed", (31, 71), "of 100", [(f, r"[Ff]reshly dug beds(?: it is|:) (\d+) to (\d+) of 100") for f in ("README.md", "testkit/README.md", "docs/learn/AGAINST.md", N + "soil_hardness/HARDNESS.md")]),
     ("The same in damp sand", (86, 100), "of 100", [(f, r"in damp sands (\d+) to (\d+), by two sums") for f in ("README.md", "testkit/README.md", "docs/learn/AGAINST.md")]),
@@ -101,6 +104,15 @@ FACTS = [
     ("Measured by others: the 2025 plough, average, lowest, highest", (75, 58, 90), "N", [("README.md", rf"{X} N on average \(five level pulls, {X} to {X} N"), (ONE, rf"Rival, measured: {X} N \({X} to {X}\)"), (REP, rf"{X} N on average, {X} to {X} N")]),
     ("One scoop is dead: under, on average in dry sand", (4.3,), "kg", [(ONEP, rf"Under {X} kg on average"), (ONE, rf"averages under {X} kg in dry sand")]),
     ("One scoop is dead: nose down in so many of 10 drops or fewer", (5,), "", [(ONEP, r"(\d+) or fewer: dead"), (ONE, r"nose is down in (\d+) or fewer of 10")]),
+    # the numbers the long report, the short report, the dart paper and WHAT_WOULD_CHANGE_THE_ANSWER share
+    ("Dart hold at the depth the drills reach by themselves, settled soil, two sums", (2, 10), "N", [(REP, r"the middle hold in settled soil is only (\d+) or (\d+) N"), (REP, r"middle hold is only (\d+) and (\d+) N"), (SHORT, r"at the depth they reach by themselves, it is only (\d+) or (\d+) N"), (DARTPAPER, r"middle hold is only (\d+) or (\d+)\\,N")]),
+    ("Dart hold with the drills all the way in: settled soil, dry sand (calculated)", (38, 6), "N", [(REP, r"\*\*(\d+) N and (\d+) N\*\*"), (SHORT, r"about (\d+) N in settled garden soil, and only about (\d+) N"), (DARTPAPER, r"about (\d+)\\,N in settled garden soil \(20 to 60\) and about (\d+)\\,N in dry sand")]),
+    ("Imagined places, 3 kg rover: no machine, scoop, small screw", (58, 32, 10), "of 100", [(REP, r"In (\d+) of 100 imagined places no machine of ours is worth building, in (\d+) it is a scoop that a person lays out by hand before the crossing, and in (\d+) a small screw"), (SHORT, r"In (\d+) of 100 imagined places no machine of ours is worth building, in (\d+) it is the scoop, in (\d+) the screw"), (CHANGE, r"tries 100 imagined places: (\d+) end with none, (\d+) with a scoop laid out by hand, (\d+) with a small screw")]),
+    ("What turns the answer: turned cart under", (2.5,), "kg", [(CHANGE, r"\*\*under ([\d.]+) kg\*\* \(our guess"), (CHANGED, r"turned cart needs less than: ([\d.]+) kg")]),
+    ("What turns the answer: scoop holds at least", (4.4,), "kg", [(CHANGE, r"holds ([\d.]+) kg or more\*\*"), (CHANGED, r"scoop holds at least: ([\d.]+) kg")]),
+    ("One number alone, no machine: cart good / not good", (39, 100), "of 100", [(CHANGE, r"cart under 2\.5 kg / 2\.5 kg or more \| (\d+) / (\d+)")]),
+    ("One number alone, no machine: scoop good / not good", (32, 90), "of 100", [(CHANGE, r"scoop 4\.4 kg or more / under \| (\d+) / (\d+)")]),
+    ("One number alone, no machine: screw passes / fails", (32, 63), "of 100", [(CHANGE, r"screw passes / fails \| (\d+) / (\d+)")]),
 ]
 
 # sentences of older rules that must not come back: pattern, why

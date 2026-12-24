@@ -233,7 +233,7 @@ def test_a_single_pull_asks_the_person_at_the_keyboard(words, key, sent):
         assert p.poll() is None                                 # it waits, nothing was sent
         os.write(a, key.encode())
         t = p.communicate(timeout=40)[0]
-        assert "Everybody 2 m away from the rope?" in t and ("not sent" in t) != sent and ('"ok"' in t) == sent, t
+        assert "Everybody 3 m away from the rope, to the side?" in t and ("not sent" in t) != sent and ('"ok"' in t) == sent, t
         assert sent or p.returncode == 1
     finally:
         os.close(a); os.close(z); mb.stop()

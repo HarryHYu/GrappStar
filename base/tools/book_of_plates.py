@@ -38,7 +38,7 @@ T = dict(
             clean=["In the folder Print these next the two files are called 11a and 11b.", "Brim (the thin rim) off all {parts} parts, also between the gear teeth and off the two tiny keys. Do not lose the keys.", "Knife once round every red edge."],
             check=[("All {parts} parts on the kitchen scale.", "About {grams} g.", "Under {less} g: not printed full. Stop."),
                    ("Drum over the upright shaft, then the round bearing plate.", "The drum slides down by itself. The plate turns freely.", "Scrape the red edges again. Still stuck: stop."),
-                   ("Collar onto the coarse screw of the shaft.", "Runs with one finger, rattles a little.", "Cut off strings. Still stiff: stop."),
+                   ("Collar, teeth first, onto the coarse screw of the shaft.", "Runs with one finger, rattles a little.", "Cut off strings. Still stiff: stop."),
                    ("Round bearing plate into the frame, 1 screw in and out, three times.", "The screw bites every time.", "It slips, or the plastic splits: stop."),
                    ("One small key and one steel bearing into the drive gear, as on the right page, steps 1 and 2.", "In without a hammer, the last bit a little harder. The inner ring turns one way only.", "Scrape the seat, never the teeth. Still tight: stop, no hammer."),
                    ("Crank onto the six sided end.", "It clicks and stays.", "Clean the hole's corners and the slots. No force: the tongue breaks.")],
@@ -53,6 +53,10 @@ T = dict(
             note="Only to pull a cart out of sand? A strong stick, turned in the line, does it without 11 hours of printing.",
             black="winch shaft, collar and the two keys"),
     soft=dict(title="The soft parts: the winch is complete", screws=2, inserts=0,
+              # the winch alone, no spring: docs/review/attack_launcher/by_hand/BY_WINCH.md
+              bench="<h2>The winch alone on the table: no spring, no motor</h2><p><b>Take:</b> winch and soft fingers, <b>4 small screws</b> in all, hex key, 5 m of line, vaseline, scissors, a board of real wood (only 12 cm wide: lay it 3 cm back from the edge) and 2 wood screws (or strong string), books, towel, 2 litre bottle, luggage scale. Not needed: steel bearing, keys, drive gear, brass, soldering iron. Only the winch now? Open the soft file, delete the two bumpers: about half an hour, not 4 hours.</p>"
+                    "<p><b>First pull with the luggage scale,</b> after test 3 on the right page:</p><ol><li>Two layers of sticky tape over the board's far edge, where the line runs: bare wood brakes the line.</li><li>Tie the line to the scale's handle. A loop of string tight round the bottle's neck, under the ring, onto the hook. A towel under both.</li>"
+                    "<li>Lift it a hand high and hold still. The scale says <b>about 2 kg</b>. Then lift slowly, three times: a second person reads the highest number.</li><li><b>Never hook the scale to something that can't move,</b> a table leg or a door: a small turn of the crank makes 5 kg and more, and the wood screws come out. On this board nothing heavier than the bottle.</li></ol>",
               clean=["In the folder Print these next the file is called 09_soft_bumpers.", "No brim on this plate. Pull off thin strings.", "The long flat side of the two soft fingers must be smooth."],
               check=[("Squeeze a bumper flat, let go.", "Round again at once.", "It cracks or stays flat: dry the roll, print again."),
                      ("Bend a soft finger a little, half a finger wide, ten times.", "It comes back every time.", "The same."),
@@ -61,7 +65,7 @@ T = dict(
                      "End of the line from the drum's groove through the small hole into the big hole. **One** figure of eight, pull it tight, cut the end short, back into its pocket. The shaft must turn freely past it.",
                      "Put the winch together as before. **No vaseline where the soft fingers rub.** Crank on until it clicks, then **a screw from the side:** the holes meet by themselves."],
               test=["Free drum: one big step of line on it, frame held up with the two-hole wall down. 120 g pulls the line off, 30 g does not.",
-                    "Wind on 5 m, turn beside turn. Glove only on the hand that guides the line.",
+                    "Wind on 5 m, turn beside turn, no gap, tight. Glove only on the hand that guides the line.",
                     "Board and winch flat on the table. **2 wood screws** through the two holes into the END of the board, the crank past the table's edge (it needs 9 cm below). **Heavy books on the board.** The line leaves the TOP of the drum and runs over the board. Lift a full 2 litre bottle 20 cm over a towel, three times. **Feet away. Never let go of the crank.** It slipped? Hands off, let it spin.",
                     "**Ten times:** bottle down, crank clockwise a seventh of a turn: the drum must spin freely. Not free: more vaseline on the ring at the end of the screw. Then crank off."],
               pics=["bench"], black=""),
@@ -72,7 +76,7 @@ T = dict(
                    ("Torch: look along the slot of both bearings.", "Plastic fills it from side to side.", "Paper folded twice (4 layers) goes in: no key, or the wrong nose."),
                    ("Extension onto the launch sleeve, crank onto the extension.", "On and off by hand.", "Clean the corners."),
                    ("Both gears flat on the table, teeth in teeth, once round.", "They rattle a tiny bit, nothing sticks.", "Look for brim between the teeth. Still sticks: stop.")],
-            build=["Look at the open side with the bearing, hold the gear still, turn the inner ring.", "**Drive gear: it grips clockwise.**", "**Big gear: it grips counter-clockwise.**", "Wrong way round? Drive gear: push the bearing out from behind with your thumbs. Big gear: nothing can push from behind. Knock it flat, open side down, on a folded towel until the bearing drops out. Turn it over, in again.",
+            build=["Look at the open side with the bearing, hold the gear still, turn the inner ring.", "**Drive gear: it grips clockwise.**", "**Big gear: it grips counter-clockwise.**", "Wrong way round? Drive gear: push the bearing out from behind with your thumbs. Big gear: push it out from behind with a pencil through its two holes, a little at each in turn. Turn it over, in again.",
                    "Launch sleeve into the bearing of the drive gear, its rib in the slot."],
             test=["Hold the drive gear, turn the crank.", "One way it takes the gear along, the other way it runs free.", "Never skip the grip test: nothing else tells you that a bearing is the wrong way round."],
             black="sled, gear axle, launch sleeve"),
@@ -252,7 +256,7 @@ def plates():
         ck = "".join(f"<tr><td><i class=k></i></td><td>{x(fill(a))}</td><td><b>{x(fill(b)).replace('<b>', '').replace('</b>', '')}</b></td><td>{x(fill(c))}</td></tr>" for a, b, c in t["check"])
         pages.append(("l", f"<h1>{i}. {t['title']}</h1><p>" + "<br>".join(f"<span class=f>{n}</span>, {A._hm(q['time_h'])}, {q['grams']:.0f} g" for n, q in r[k]) + f"</p><div class=two>{two}</div>"
                       "<h2>Clean</h2><ul>" + "".join(f"<li>{x(fill(q))}</li>" for q in t["clean"]) + "</ul>"
-                      f"<h2>Check</h2><table class=c><tr><td></td><td>Do</td><td><b>Must</b></td><td>If not</td></tr>{ck}</table>"))
+                      f"<h2>Check</h2><table class=c><tr><td></td><td>Do</td><td><b>Must</b></td><td>If not</td></tr>{ck}</table>" + t.get("bench", "")))
         need = [f"<b>{t['screws']} screw{'s' * (t['screws'] != 1)}</b>"] * bool(t["screws"]) + [f"<b>{t['inserts']} inserts</b>"] * bool(t["inserts"])
         top = STAGE("3_winch_by_hand", "explode.jpg") if k == "soft" else P("b", k)
         extra = [dict(key=os.path.join(os.path.dirname(BASE), "docs", "build", "today", "keys.jpg"), bench=STAGE("3_winch_by_hand", "bench.jpg"), mark=STAGE("4_launcher", "mark.jpg"), feet=STAGE("4_launcher", "feet.jpg"))[q] for q in t.get("pics", [])]

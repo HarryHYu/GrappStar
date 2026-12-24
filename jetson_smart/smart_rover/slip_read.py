@@ -5,6 +5,7 @@ A column ruler_cm may be typed in from the paper: how far the cart came by the r
 import csv
 import glob
 import os
+import re
 import statistics as st
 
 NEED, STUCK = 3, 70
@@ -12,6 +13,16 @@ NEED, STUCK = 3, 70
 
 class Bad(Exception):
     """one sentence that says what is wrong with the table"""
+
+
+def num(t, lo, hi, what="that number"):
+    """the number as it was typed, a comma is a point. The limits stand in docs/next_version/anchor_tests/limits.json too, a test there holds both together"""
+    t = str(t).strip().replace(",", ".")
+    if not re.fullmatch(r"[+-]?(\d*\.?\d+|\d+\.)", t):
+        raise ValueError
+    if not lo <= float(t) <= hi:
+        raise Bad("%%s: %s cannot be, %s lies between %g and %g. Look at the paper again." % (t, what, lo, hi))
+    return float(t)
 
 
 def check(rows):
@@ -22,13 +33,15 @@ def check(rows):
         if (r["counts"] or "yes").strip().lower() == "no" or not (r["came_cm"] or "").strip():
             continue
         try:
-            q = dict(round=r["round"].strip(), wheel=float(r["wheel_cm"]), cm=float(r["came_cm"]), slip=float(r["slip_percent"]), stuck=bool((r.get("first_stuck_turn") or "").strip()), ruler=float(r["ruler_cm"]) if r.get("ruler_cm") else None)
+            q = dict(round=r["round"].strip(), wheel=num(r["wheel_cm"], 0, 1000, "the way of the wheel"), cm=num(r["came_cm"], -100, 200, "the way of the cart"), slip=num(r["slip_percent"], -200, 300, "the slip"), stuck=bool((r.get("first_stuck_turn") or "").strip()), ruler=num(r["ruler_cm"], 0, 200, "the ruler") if r.get("ruler_cm") else None)
+        except Bad as e:
+            raise Bad(str(e) % ("Run %d" % i))
         except ValueError:
             raise Bad("Run %d: a number is no number. Look at the paper again." % i)
         if q["round"] not in ("1", "2", "3", "4"):
             raise Bad("Run %d: round %s does not exist. There are 1 to 4." % (i, q["round"]))
-        if q["wheel"] <= 0 or not -200 <= q["slip"] <= 300:
-            raise Bad("Run %d: a slip of %g percent cannot be. Look at the paper again." % (i, q["slip"]))
+        if q["wheel"] <= 0:
+            raise Bad("Run %d: a wheel that turned 0 cm cannot be. Look at the paper again." % i)
         out.append(q)
     return out
 

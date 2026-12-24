@@ -185,6 +185,7 @@ node testkit/tests/enter_app_test.js           two whole T2 and T9 as on a phone
 node testkit/tests/enter_page_test.js          all other steps, wrong numbers, files
 node testkit/tests/kill_test.js                kills the page at 60 random presses, two pages, clock, sending, contrast and size of buttons
 node testkit/tests/small_tests_test.js         the small tests S1 to S9: every verdict, the phone locked, the way through a chat
+node testkit/tests/lose_test.js                 can a morning get lost? Both phone pages: tab closed, no net, site data gone, store full or refused, in a frame, a new page online, two phones
 ```
 
 The predictions stand in `MODEL` at the top of `analyse.py`. A test checks that the sheets say the same.

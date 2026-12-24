@@ -18,7 +18,7 @@ D = "23 Dec 2026"
 
 # what | how it stands in the papers | kind | the file | how it stands there | since
 NUMBERS = [
-    ("Dart, weight", "255 g (round 11: 253 g)", C, "kedge/out37/mass_props.json", r'"folded": \{\s*"mass_g": 255\.1', D),
+    ("Dart, weight", "255 g (round 11: 258 g)", C, "kedge/out37/mass_props.json", r'"folded": \{\s*"mass_g": 255\.1', D),
     ("Dart, length", "160 mm", C, "kedge/V37_PROGRESS.md", r"TPU nose, 160 long", "20 Dec 2026"),
     ("Launcher with its motor", "about 6 kg (5.6 to 6.5)", C + ", the motor's weight is guessed", FIT, r"empty, or reeling \| 6\.04 [\s\S]*5\.6 to 6\.5 kg", D),
     ("Launcher's motor, weight", "1.28 kg, from a shop list", G, FIT, r"motor 1\.28 kg, not weighed", D),

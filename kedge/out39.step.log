@@ -12,11 +12,11 @@ cover_belly {'valid': True, 'solids': 1, 'volume_cm3': 6.408, 'stl_diff_pct': np
 cover_top {'valid': True, 'solids': 1, 'volume_cm3': 5.336, 'stl_diff_pct': np.float64(0.08), 'chamfers_mm3': 35.29}
 deck {'valid': True, 'solids': 1, 'volume_cm3': 2.52, 'stl_diff_pct': np.float64(0.0), 'chamfers_mm3': 0.0}
 deck2 {'valid': True, 'solids': 1, 'volume_cm3': 2.418, 'stl_diff_pct': np.float64(0.0), 'chamfers_mm3': 0.0}
-drill_leg_L {'valid': True, 'solids': 1, 'volume_cm3': 3.639, 'stl_diff_pct': np.float64(0.06), 'chamfers_mm3': 12.68}
-drill_leg_L_auger {'valid': True, 'solids': 1, 'volume_cm3': 5.74, 'stl_diff_pct': np.float64(0.0), 'chamfers_mm3': 0.0}
-drill_leg_R {'valid': True, 'solids': 1, 'volume_cm3': 3.639, 'stl_diff_pct': np.float64(0.06), 'chamfers_mm3': 12.68}
-drill_leg_R_auger {'valid': True, 'solids': 1, 'volume_cm3': 5.761, 'stl_diff_pct': np.float64(0.0), 'chamfers_mm3': 0.0}
-frame {'valid': True, 'solids': 1, 'volume_cm3': 40.651, 'stl_diff_pct': np.float64(0.02), 'chamfers_mm3': 108.31}
+drill_leg_L {'valid': True, 'solids': 1, 'volume_cm3': 4.166, 'stl_diff_pct': np.float64(0.08), 'chamfers_mm3': 13.28}
+drill_leg_L_auger {'valid': True, 'solids': 1, 'volume_cm3': 7.316, 'stl_diff_pct': np.float64(0.0), 'chamfers_mm3': 0.0}
+drill_leg_R {'valid': True, 'solids': 1, 'volume_cm3': 4.166, 'stl_diff_pct': np.float64(0.08), 'chamfers_mm3': 13.28}
+drill_leg_R_auger {'valid': True, 'solids': 1, 'volume_cm3': 7.337, 'stl_diff_pct': np.float64(0.0), 'chamfers_mm3': 0.0}
+frame {'valid': True, 'solids': 1, 'volume_cm3': 40.651, 'stl_diff_pct': np.float64(0.02), 'chamfers_mm3': 107.83}
 hatch {'valid': True, 'solids': 1, 'volume_cm3': 0.495, 'stl_diff_pct': np.float64(0.0), 'chamfers_mm3': 8.71}
 leg_carrier {'valid': True, 'solids': 1, 'volume_cm3': 2.231, 'stl_diff_pct': np.float64(0.03), 'chamfers_mm3': 0.0}
 leg_coupler_L {'valid': True, 'solids': 1, 'volume_cm3': 0.119, 'stl_diff_pct': np.float64(0.01), 'chamfers_mm3': 0.0}

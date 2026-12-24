@@ -39,7 +39,7 @@ R = [("1", "Big plastic plate, cleaned. Iron, 5 screws M3 x 8 and their key, 5 b
      ("11", "Computer with the program, dart charged, small full bottle (250 ml) on a string, torch"), ("12", "Dart charged, dug bed again, flat board, phone, paper and pen, glasses. No rain")]
 U = [("1, 7", "Brass insert melted in", "It is 4 mm wide, not 5. The pocket nearer to the tail. Black: the small black piece did not peel"), ("7", "Sandpaper in the rope tunnel", "20 strokes, not more"),
      ("8", "Motor's metal tabs cut", "It turned for one second. Pen dot on the tab of the red wire"), ("8", "<b>Shaft of the leg motor sawn</b>", "It is the leg motor. It hung right in the gauge. 4.5 mm each side, measured twice. The other motor: never"),
-     ("8", "Motor pushed into the drill arm", "Both drills that go into the dart held 3 kg in the bucket: it only counts without a motor"), ("8", "Paperclip cut and bent", "Right drill on the right arm (dimples). 40 mm in. It turns and stays on when you pull"),
+     ("8", "Motor pushed into the drill arm", "Both drills that go into the dart held 5 kg in the bucket: it only counts without a motor"), ("8", "Paperclip cut and bent", "Right drill on the right arm (dimples). 40 mm in. It turns and stays on when you pull"),
      ("9", "Any wire cut", "Number and length from the list. Lay it once along its way"), ("9", "Sockets soldered on", "The wires went out through the square holes first"), ("9", "Capacitor soldered", "The stripe is minus"),
      ("9", "5 V joined to the other boards", "The small converter alone shows 5.04 V. Else three boards can die"), ("9", "Loop of the ON plug cut", "It clicks into its own socket. One end under the bar, one over it"),
      ("9", "First power of the trays", "HARNESS_CHECK: all ticks"), ("10", "<b>First cell goes in</b>", "Black body. Tape ring and soft ring on. Flat end to the spring. Both within 0.05 V. Bench supply away. From now on two parts are always live"),
@@ -49,7 +49,7 @@ hm = lambda h: f"{int(h)} h {round(h%1*60):02d}" if h >= 1 else f"{round(h*60)} 
 def go_page():
     sys.path.append(RT+"/kedge"); from round37 import GOES, TINY
     P = [("1", GOES[0][0], "black", hm(GOES[0][4]), "<b>Try it now, list below.</b> "+TINY), ("2", GOES[1][0], "black", hm(GOES[1][4]), "<b>Only when 1 fits.</b> Then try, list below"),
-         ("", "round11_drills_PPA-CF, <b>print it twice</b>", "black", "2 x 1 h 08", "Pair A goes into the bucket (evening 7). It holds: <b>pair A goes into the dart.</b> Pair B is the spare. Pen: A, B"),
+         ("", "round11_drills_PPA-CF, <b>print it twice</b>", "black", "2 x 1 h 17", "Pair A goes into the bucket (evening 7). It holds: <b>pair A goes into the dart.</b> Pair B is the spare. Pen: A, B"),
          ("3", GOES[2][0], "black", hm(GOES[2][4]), "<b>Last, only when 1 and 2 fit.</b> In ready, folder LAST_only_when_1_and_2_fit. Start in the morning"),
          ("", "round11_covers_PETG", "clear", "1 h 40", "any day after the answer"), ("", "round11_soft_parts_TPU", "soft", "57 min", "any day, does not wait. In kedge/pack_v39/<b>print_now</b>/ready"), ("", "round11_key_PLA", "bright, normal", "5 min", "the same folder. Never black: it has carbon in it")]
     F = [("1", "Six-sided piece into the holes of the <b>black leg</b>", "goes in by thumb, does not wobble"), ("1", "Black round shaft into the big round holes of the <b>plastic body</b> and the hole of a <b>plastic hinge cap</b>", "turns easily between two fingers"),

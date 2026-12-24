@@ -136,7 +136,7 @@ OPEN = [
     ("Flat plough: stop at 15 or 3 kg?", "garden test 15 kg, sand test 3 kg", "**15 kg for the garden plate, 3 kg for the sand plate.** Same shape, but the sand plate is printed with 3 walls and 10 % inside. Do not take that one to the garden. Expected in sand: under 1 kg, so 3 kg is never reached"),
     ("Speed: 1 cm every 2 seconds or half a kilo each second?", "garden pieces: by way. Dart and wooden stick: by force", "**Leave it.** The garden pieces sit on a marked board, the dart is pulled round a stake. Within one test all pieces are pulled the same way, and only those are compared"),
     ("How many pulls?", "dart and plough 10, stick and screw 12, afternoon pieces 10 or 5, sand 5, screws set before 10, weekend stick 3", "**Leave it.** Fixed before each test for its own question. Under 5 no paper gives a verdict, except the weekend stick, which shows only a difference of 4 times"),
-    ("Weight of the dart in the drop test", "drop test 255 g, newest dart 253 g", "**Leave 255 g.** 1 % is less than the ruler can see"),
+    ("Weight of the dart in the drop test", "drop test 255 g, newest dart 258 g", "**Leave 255 g.** 1 % is less than the ruler can see"),
 ]
 ORDER = [
     ("One free hour", "1. the drill test by hand, 20 minutes (`BITE_TEST.pdf`). 2. the rod on the same spot, 30 minutes (`NAIL_TEST.pdf`): it says why. 3. start the garden plate and the soil jar, 10 minutes"),

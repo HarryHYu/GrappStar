@@ -93,7 +93,7 @@
   "DSHAFT_L": 56.03,
   "DSHAFT_D": 2.84,
   "SLEEVE_BORE": 16.3,
-  "SLEEVE_WALL": 1.2,
+  "SLEEVE_WALL": 1.8,
   "MOTOR_GB_L": 9.0,
   "FLIGHT_D": 13.0,
   "D_LONGER": 4.0,
@@ -202,6 +202,15 @@
    "drill_can": 0.2
   },
   "KICK_DEG": 178.0,
+  "POD_OFF": 0.6,
+  "TONGUE": {
+   "reach": 34.6,
+   "gap": 0.2,
+   "half": 5.07,
+   "ease": 0.1,
+   "ease_from": 27.0,
+   "h": 5.0
+  },
   "LIP_T": [
    9.35,
    14.7,
@@ -275,10 +284,10 @@
   "POD_XS": 35.47,
   "POD_S0": 8.7,
   "POD_TIP": 106.63,
-  "HUB_D": 18.7,
+  "HUB_D": 19.900000000000002,
   "SHAFT_END": 91.5,
   "D_HOLD": [
-   45.47,
+   46.07,
    92.63
   ],
   "NUT_POCKET": {
@@ -359,15 +368,15 @@
       ],
       "B_local": [
        5.707275478588188,
-       -5.909942479346583,
-       7.954405188866612
+       -5.309942479346583,
+       8.55440518886661
       ],
       "tB_local": [
        -0.410603767843177,
-       -0.28286037340307757,
-       0.8668301765578181
+       -0.2828603734030777,
+       0.866830176557818
       ],
-      "L0": 10.37
+      "L0": 11.17
      },
      {
       "A": [
@@ -382,15 +391,15 @@
       ],
       "B_local": [
        5.707275478588188,
-       -4.7689224168208035,
-       8.325987234872153
+       -4.168922416820804,
+       8.925987234872153
       ],
       "tB_local": [
        -0.410603767843177,
-       -0.28286037340307757,
-       0.8668301765578181
+       -0.2828603734030777,
+       0.866830176557818
       ],
-      "L0": 10.64
+      "L0": 11.45
      }
     ],
     "r": 0.55,
@@ -399,8 +408,8 @@
      9.8
     ],
     "out_of_slot": [
-     20.0,
-     21.0
+     21.0,
+     22.0
     ]
    },
    "R": {
@@ -418,15 +427,15 @@
       ],
       "B_local": [
        5.707275478588188,
-       5.909942479346583,
-       7.954405188866612
+       5.309942479346583,
+       8.55440518886661
       ],
       "tB_local": [
        -0.410603767843177,
-       0.28286037340307757,
-       0.8668301765578181
+       0.2828603734030777,
+       0.866830176557818
       ],
-      "L0": 10.37
+      "L0": 11.17
      },
      {
       "A": [
@@ -441,15 +450,15 @@
       ],
       "B_local": [
        5.707275478588188,
-       4.7689224168208035,
-       8.325987234872153
+       4.168922416820804,
+       8.925987234872153
       ],
       "tB_local": [
        -0.410603767843177,
-       0.28286037340307757,
-       0.8668301765578181
+       0.2828603734030777,
+       0.866830176557818
       ],
-      "L0": 10.64
+      "L0": 11.45
      }
     ],
     "r": 0.55,
@@ -458,8 +467,8 @@
      9.8
     ],
     "out_of_slot": [
-     20.0,
-     21.0
+     21.0,
+     22.0
     ]
    }
   },
@@ -633,14 +642,14 @@
   },
   "EDGE_FIX": {
    "frame": {
-    "edges": 962,
-    "mm": 542.6,
+    "edges": 960,
+    "mm": 538.0,
     "at_0p6": 813,
     "at_0p4": 74,
-    "at_0p25": 75,
-    "skipped": 283,
-    "expected_mm3": 94.81,
-    "removed_mm3": 98.99,
+    "at_0p25": 73,
+    "skipped": 285,
+    "expected_mm3": 94.67,
+    "removed_mm3": 98.51,
     "pass2_edges": 0,
     "extended": 764
    },
@@ -1022,28 +1031,28 @@
     "extended": 244
    },
    "drill_leg_L": {
-    "edges": 103,
-    "mm": 71.3,
-    "at_0p6": 85,
-    "at_0p4": 9,
-    "at_0p25": 9,
-    "skipped": 13,
-    "expected_mm3": 12.26,
-    "removed_mm3": 12.68,
+    "edges": 89,
+    "mm": 75.6,
+    "at_0p6": 81,
+    "at_0p4": 3,
+    "at_0p25": 5,
+    "skipped": 24,
+    "expected_mm3": 12.9,
+    "removed_mm3": 13.28,
     "pass2_edges": 0,
-    "extended": 77
+    "extended": 102
    },
    "drill_leg_R": {
-    "edges": 103,
-    "mm": 71.3,
-    "at_0p6": 85,
-    "at_0p4": 9,
-    "at_0p25": 9,
-    "skipped": 13,
-    "expected_mm3": 12.26,
-    "removed_mm3": 12.68,
+    "edges": 89,
+    "mm": 75.6,
+    "at_0p6": 81,
+    "at_0p4": 3,
+    "at_0p25": 5,
+    "skipped": 24,
+    "expected_mm3": 12.9,
+    "removed_mm3": 13.28,
     "pass2_edges": 0,
-    "extended": 79
+    "extended": 102
    }
   }
  },
@@ -1831,11 +1840,11 @@
    "printable": true,
    "orient": "on the head's inner (horn side) face, flat on the bed (v37: v36 stood it on the round shoulder, 2 mm2 of bed contact, the head on supports): layers in the swing plane, so the horn, head and neck loads are in the layers; small tree supports under the bushing's underside only",
    "dims": [
-    34.0,
-    18.9,
-    27.2
+    42.5,
+    20.1,
+    28.4
    ],
-   "volume_cm3": 3.65,
+   "volume_cm3": 4.17,
    "watertight": true,
    "nsolids": 1,
    "sgn": 1,
@@ -1855,8 +1864,8 @@
    "color": "#b23a48",
    "pos": [
     0.0,
-    0.0,
-    0.0
+    0.6,
+    0.6
    ],
    "axis": null,
    "deg": [
@@ -1869,10 +1878,10 @@
    "orient": "standing on its base (point up), brim 5 mm",
    "dims": [
     97.9,
-    18.7,
-    18.7
+    19.9,
+    19.9
    ],
-   "volume_cm3": 5.74,
+   "volume_cm3": 7.32,
    "watertight": true,
    "nsolids": 1,
    "material": "PPA-CF",
@@ -1890,8 +1899,8 @@
    "color": "#6c757d",
    "pos": [
     0.0,
-    0.0,
-    0.0
+    0.6,
+    0.6
    ],
    "axis": null,
    "deg": [
@@ -1904,8 +1913,8 @@
    "orient": null,
    "dims": [
     24.3,
-    10.0,
-    12.0
+    12.0,
+    10.0
    ],
    "volume_cm3": 2.67,
    "watertight": true,
@@ -1918,8 +1927,8 @@
    "color": "#d0d4d8",
    "pos": [
     0.0,
-    0.0,
-    0.0
+    0.6,
+    0.6
    ],
    "axis": null,
    "deg": [
@@ -1946,8 +1955,8 @@
    "color": "#777",
    "pos": [
     0.0,
-    0.0,
-    0.0
+    0.6,
+    0.6
    ],
    "axis": null,
    "deg": [
@@ -1975,8 +1984,8 @@
    "color": "#9aa0a6",
    "pos": [
     0.0,
-    0.0,
-    0.0
+    0.6,
+    0.6
    ],
    "axis": null,
    "deg": [
@@ -2047,8 +2056,8 @@
    "orient": null,
    "dims": [
     6.6,
-    6.5,
-    7.6
+    7.1,
+    8.2
    ],
    "volume_cm3": 0.02,
    "watertight": true,
@@ -2105,11 +2114,11 @@
    "printable": true,
    "orient": "on the head's inner (horn side) face, flat on the bed (v37: v36 stood it on the round shoulder, 2 mm2 of bed contact, the head on supports): layers in the swing plane, so the horn, head and neck loads are in the layers; small tree supports under the bushing's underside only",
    "dims": [
-    34.0,
-    18.9,
-    27.2
+    42.5,
+    20.1,
+    28.4
    ],
-   "volume_cm3": 3.65,
+   "volume_cm3": 4.17,
    "watertight": true,
    "nsolids": 1,
    "sgn": 1,
@@ -2129,8 +2138,8 @@
    "color": "#b23a48",
    "pos": [
     0.0,
-    0.0,
-    0.0
+    -0.6,
+    0.6
    ],
    "axis": null,
    "deg": [
@@ -2143,10 +2152,10 @@
    "orient": "standing on its base (point up), brim 5 mm",
    "dims": [
     97.9,
-    18.7,
-    18.7
+    19.9,
+    19.9
    ],
-   "volume_cm3": 5.76,
+   "volume_cm3": 7.34,
    "watertight": true,
    "nsolids": 1,
    "material": "PPA-CF",
@@ -2164,8 +2173,8 @@
    "color": "#6c757d",
    "pos": [
     0.0,
-    0.0,
-    0.0
+    -0.6,
+    0.6
    ],
    "axis": null,
    "deg": [
@@ -2178,8 +2187,8 @@
    "orient": null,
    "dims": [
     24.3,
-    10.0,
-    12.0
+    12.0,
+    10.0
    ],
    "volume_cm3": 2.67,
    "watertight": true,
@@ -2192,8 +2201,8 @@
    "color": "#d0d4d8",
    "pos": [
     0.0,
-    0.0,
-    0.0
+    -0.6,
+    0.6
    ],
    "axis": null,
    "deg": [
@@ -2220,8 +2229,8 @@
    "color": "#777",
    "pos": [
     0.0,
-    0.0,
-    0.0
+    -0.6,
+    0.6
    ],
    "axis": null,
    "deg": [
@@ -2249,8 +2258,8 @@
    "color": "#9aa0a6",
    "pos": [
     0.0,
-    0.0,
-    0.0
+    -0.6,
+    0.6
    ],
    "axis": null,
    "deg": [
@@ -2321,8 +2330,8 @@
    "orient": null,
    "dims": [
     6.6,
-    6.5,
-    7.6
+    7.1,
+    8.2
    ],
    "volume_cm3": 0.02,
    "watertight": true,

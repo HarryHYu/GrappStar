@@ -2,6 +2,8 @@
 
 24 December 2026. **CALCULATED, nothing tested.** Made before reading the text of the other sum (its result, 64 and 32 N, was already known from a message). `sleeve_own.py`, `sleeve_own.json`.
 
+> **This is the first, thinner drill** (it is also the plastic one that is already printed). The black drill got a stronger shape the same evening: 8 to 10 MPa with both drills, 11 to 14 with one alone ([SOCKET](../socket/SOCKET.md)).
+
 **Answer: at about 40 to 57 N of rope pull the sleeve reaches its limit of 20 MPa between the layers, if both drills hold. At 20 to 29 N if one holds alone. In the soil depth really reached, the ground lets go long before that.**
 
 ## The model

@@ -17,7 +17,7 @@
 
 "97 to 100 %" is the plastic laid down against the volume of the drawing. The older slicer said 98.6 g and 6 h 34 for the black parts; the numbers here are the ones for this printer.
 
-**Since then: three files instead of one,** the same shapes at the same places, sliced again: leg and small pieces 8.4 g, 51 min; small parts 23.0 g, 1 h 43; body 49.7 g, 3 h 34. Same warning as below, nothing new.
+**Since then: three files instead of one,** the same shapes at the same places, sliced again: leg and small pieces 8.4 g, 51 min; small parts 24.4 g, 1 h 49 (arms with long tongues, evening of 24 December; the drills now 16.3 g, 1 h 17); body 49.7 g, 3 h 34. Same warning as below, nothing new.
 
 ## Do the layers lie as the strength sums say?
 

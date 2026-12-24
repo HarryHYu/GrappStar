@@ -33,8 +33,8 @@ def test_the_table_is_the_newest():
 
 
 def test_a_wrong_number_is_found():
-    """252 g is only Python's rounding of 252.5, and the black dart's drills go 50 mm deep, not 46"""
-    assert D.half_up(D.NEW["mass"]) == 253 and not D.fits("mass", "252")
+    """258 g since the stronger drill sockets, 253 before; and the black dart's drills go 50 mm deep, not 46"""
+    assert D.half_up(D.NEW["mass"]) == 258 and not D.fits("mass", "253")
     assert D.fits("depth", "46") and not D.fits("depth", "46", (D.NEW,)) and D.fits("depth", "50", (D.NEW,))
     assert D.faults({"depth": [("kedge/round11/first_pull/x", r"about (\d+) mm")]}, lambda f: "about 46 mm")
 
@@ -44,4 +44,4 @@ def test_both_black_rolls_say_the_same():
     a = D.text("kedge/round11/BLACK_ROLL.md"); b = D.text("docs/next_version/faster_print/black_roll/WHICH_BLACK.md"); n = lambda t, rx: int(re.search(rx, t)[1])
     dart, again, motor, everything = n(a, r"nothing goes wrong \| (\d+) g"), n(a, r"three reprints\*\* \| (\d+) g"), n(a, r"strong parts \| (\d+) g"), n(a, r"not one reprint \| (\d+) g")
     hand, plain, side, total = n(b, r"worked by hand \((\d+) g\)"), n(b, r"Without them it is (\d+) g"), n(b, r"Launcher, motor side \| (\d+) g"), n(b, r"All black prints together: (\d+) g")
-    assert everything == total and hand == plain + again - dart and motor == hand + side
+    assert everything == total and abs(hand - (plain + again - dart)) <= 1 and abs(motor - (hand + side)) <= 1

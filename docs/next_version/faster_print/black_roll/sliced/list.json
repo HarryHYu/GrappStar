@@ -11,7 +11,7 @@
  },
  "go1": {
   "file": "kedge/pack_v39/WAIT_for_the_five_sizes/ready/round11_black_1_leg_and_small_pieces_PPA-CF.3mf",
-  "sha256": "ebbeded44b26afb61e29d340ce1d0ab1d3c94d7df919e565a0a4d0eb85eb9c88",
+  "sha256": "8fc34531cf8986571597a008b5d24562f70f1df9c545ccd9d0ba9d0b3fdd11e7",
   "program": "02.09.02.65",
   "infill": "100%",
   "parts": 7.9,
@@ -21,17 +21,17 @@
  },
  "go2": {
   "file": "kedge/pack_v39/WAIT_for_the_five_sizes/ready/round11_black_2_arms_caps_trays_PPA-CF.3mf",
-  "sha256": "6e34c660cb8bb9ac21574c3932167a79693eb329338aa6251eaa5ee7896110ff",
+  "sha256": "07e6c9949b61c71850b2a78036a34621b9881ef3f647c5c34795411b820060f3",
   "program": "02.09.02.65",
   "infill": "100%",
-  "parts": 22.4,
-  "supports": 0.6,
+  "parts": 23.5,
+  "supports": 0.9,
   "rim": 0.0,
   "start_and_end": 0.0
  },
  "body": {
   "file": "kedge/pack_v39/WAIT_for_the_five_sizes/ready/LAST_only_when_1_and_2_fit/round11_black_3_LAST_the_body_PPA-CF.3mf",
-  "sha256": "7ea595a4edffa2486937ad8eea37b1db211340527cafb97019221ad77fd5d623",
+  "sha256": "d1ed0a07754ff495b5e6899ed0cb82b28f74af97410201370f02b192f05e1552",
   "program": "02.09.02.65",
   "infill": "100%",
   "parts": 44.9,
@@ -41,10 +41,10 @@
  },
  "drills": {
   "file": "kedge/pack_v39/WAIT_for_the_five_sizes/ready/round11_drills_PPA-CF.3mf",
-  "sha256": "60c03ba5990329d9c72c6c6f3f25ec6151c90446d0e6687bcc2579817e3f34ae",
+  "sha256": "62238bdac10a97a7a126ffce207473b63a2bc603d84f10be2f32cf1f120305bc",
   "program": "02.09.02.65",
   "infill": "100%",
-  "parts": 12.6,
+  "parts": 16.1,
   "supports": 0.1,
   "rim": 0.1,
   "start_and_end": 0.0
@@ -54,7 +54,7 @@
   "sha256": "7b21ef224f32d008ee286e6e71825ada917cbb23ebb5c7500e48335fe2dca0ab",
   "program": "02.09.02.65",
   "infill": "100%",
-  "parts": 42.4,
+  "parts": 42.3,
   "supports": 0.0,
   "rim": 0.9,
   "start_and_end": 0.0

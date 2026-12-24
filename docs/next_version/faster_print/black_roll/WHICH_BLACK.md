@@ -4,7 +4,7 @@
 
 **Answered: all of them. No black part of the launcher becomes ordinary plastic.** This page began as a proposal to save seven. The launcher team checked it part by part and said no: [WHICH_BLACK_ANSWER](../../../review/attack_launcher/WHICH_BLACK_ANSWER.md). The first version of this page was wrong.
 
-**Nothing more is bought now. One 750 g roll covers the dart and the whole launcher worked by hand (608 g); the motor side comes after that, and its last three parts (disc, loose ring, cover) wait until the launcher has worked by hand.** In the 608 g are three prints of the dart once more. Without them it is 528 g, 212 g left. All black prints together: 772 g, 32 g more than the roll gives, even when nothing fails.
+**Nothing more is bought now. One 750 g roll covers the dart and the whole launcher worked by hand (620 g); the motor side comes after that, and its last three parts (disc, loose ring, cover) wait until the launcher has worked by hand.** In the 620 g are three prints of the dart once more. Without them it is 537 g, 203 g left. All black prints together: 780 g, 40 g more than the roll gives, even when nothing fails.
 
 ## Why the seven stay black
 
@@ -32,27 +32,27 @@ In the order of printing. A print fails once, at its very end, and nothing of it
 
 | Print | This print | All together | If it fails once: launcher by hand, and the motor side? |
 |---|---|---|---|
-| First small piece, peel test | 13 g | 13 g, 727 g left | by hand yes, 199 g left, motor side too |
-| Dart, go 1: leg and small pieces | 11 g | 24 g, 716 g left | by hand yes, 200 g left, motor side too |
-| Dart, go 2: arms, caps, trays | 26 g | 50 g, 690 g left | by hand yes, 186 g left, motor side too |
-| Two drills | 16 g | 66 g, 674 g left | by hand yes, 196 g left, motor side too |
-| Two more drills, for the bucket test | 16 g | 82 g, 658 g left | by hand yes, 196 g left, motor side too |
-| Dart, go 3, last: the body | 53 g | 135 g, 605 g left | by hand yes, 159 g left, motor side too |
-| Launcher's fit test | 46 g | 181 g, 559 g left | by hand yes, 166 g left, motor side too |
-| Launcher, sled and small parts | 122 g | 303 g, 437 g left | by hand yes, 90 g left, motor side no |
-| Launcher, yoke and sleeve | 132 g | 435 g, 305 g left | by hand yes, 80 g left, motor side no |
-| Launcher, winch shaft and collar | 93 g | 528 g, 212 g left | by hand yes, 119 g left, motor side no |
-| Launcher, motor side | 123 g | 651 g, 89 g left | the launcher by hand is done, this waits |
-| Three parts on the wiper motor | 121 g | 772 g, 32 g short | the launcher by hand is done, this waits |
+| First small piece, peel test | 13 g | 13 g, 727 g left | by hand yes, 190 g left, motor side too |
+| Dart, go 1: leg and small pieces | 11 g | 24 g, 716 g left | by hand yes, 192 g left, motor side too |
+| Dart, go 2: arms, caps, trays | 27 g | 52 g, 688 g left | by hand yes, 176 g left, motor side too |
+| Two drills | 19 g | 71 g, 669 g left | by hand yes, 184 g left, motor side too |
+| Two more drills, for the bucket test | 19 g | 90 g, 650 g left | by hand yes, 184 g left, motor side too |
+| Dart, go 3, last: the body | 53 g | 143 g, 597 g left | by hand yes, 151 g left, motor side too |
+| Launcher's fit test | 46 g | 189 g, 551 g left | by hand yes, 157 g left, motor side too |
+| Launcher, sled and small parts | 122 g | 312 g, 428 g left | by hand yes, 81 g left, motor side no |
+| Launcher, yoke and sleeve | 132 g | 444 g, 296 g left | by hand yes, 71 g left, motor side no |
+| Launcher, winch shaft and collar | 93 g | 537 g, 203 g left | by hand yes, 110 g left, motor side no |
+| Launcher, motor side | 123 g | 659 g, 81 g left | the launcher by hand is done, this waits |
+| Three parts on the wiper motor | 121 g | 780 g, 40 g short | the launcher by hand is done, this waits |
 
-**No single failed print empties the roll any more.** The worst one is yoke and sleeve: 80 g are left then, and everything for the launcher by hand is there. That is so because the four tall parts are two files since 24 December: b1, yoke and sleeve, then b2, winch shaft and collar. As one file (222 g) a failure would have left the launcher by hand 7 g short.
+**No single failed print empties the roll any more.** The worst one is yoke and sleeve: 71 g are left then, and everything for the launcher by hand is there. That is so because the four tall parts are two files since 24 December: b1, yoke and sleeve, then b2, winch shaft and collar. As one file (222 g) a failure would have left the launcher by hand 16 g short.
 
 1. **Keep the order of the table:** first b1, then b2, both after the sled plate. The motor side comes only after them.
 2. **Weigh the roll before every print.**
 3. **Last of all the three parts on the wiper motor.** They fit on no roll of 750 g together with the rest.
 
-**Two bad days:** the dart uses its whole reserve (body, go 1, drills once more, 80 g) and yoke and sleeve fail too: nothing is left, so do not count on it.
+**Two bad days:** the dart uses its whole reserve (body, go 1, drills once more, 83 g) and yoke and sleeve fail too: 12 g short, so do not count on it.
 
-**On a 500 g roll:** the dart, the fit test and the sled plate fit (303 g). Then 187 g are left: enough for one of the two files, not for both. No spring goes on without all four parts.
+**On a 500 g roll:** the dart, the fit test and the sled plate fit (312 g). Then 178 g are left: enough for one of the two files, not for both. No spring goes on without all four parts.
 
 **What is in the grams:** out of the sliced files of today, parts, supports and rim. The program does not count what the printer pushes out to clean itself: 3 g for every start and 10 g at the end of the roll are GUESSED. Weigh the roll before and after the first small piece, then we know. How: [BLACK_ROLL.md](../../../../kedge/round11/BLACK_ROLL.md). A print file has changed? `slice_all.py`, then `which_black.py`; `docs/build/test_black_roll.py` goes red until then.

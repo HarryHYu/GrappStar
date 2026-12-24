@@ -6,7 +6,7 @@ H = os.path.dirname(os.path.abspath(__file__)); I = os.path.join(H, "..", "img")
 INK, INK2, GR, BL, SURF = "#0b0b0b", "#52514e", "#d9d8d3", "#2a78d6", "#fcfcfb"
 plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 11, "figure.facecolor": SURF, "axes.facecolor": SURF, "savefig.facecolor": SURF, "text.color": INK, "axes.edgecolor": GR, "xtick.color": INK2, "ytick.color": INK})
 mean = lambda v: math.sqrt(v[0] * v[1]); k = list(h)
-dart = h["present dart (253 g)"]; full = h[[x for x in k if x.startswith("plough 0.5")][0]]; half = h["the same, but only half as deep"]; scr = h["screw 45 mm, 300 deep, set by the rover"]
+dart = h["present dart (258 g)"]; full = h[[x for x in k if x.startswith("plough 0.5")][0]]; half = h["the same, but only half as deep"]; scr = h["screw 45 mm, 300 deep, set by the rover"]
 W = [("Earth, dry sand", "Earth, dry sand", "Earth"), ("Mars, usual soil", "Mars, loose drift", "Mars"), ("Moon, usual top soil", "Moon, soft crater rim", "Moon")]
 fig, ax = plt.subplots(1, 3, figsize=(12.4, 3.9), sharey=True)
 for a, (u, soft, w) in zip(ax, W):
@@ -18,7 +18,7 @@ for a, (u, soft, w) in zip(ax, W):
     a.set_xscale("log"); a.set_xlim(1, 1000); a.set_ylim(-.5, 3.05); a.set_xticks([1, 10, 100, 1000], ["1", "10", "100", "1000 N"]); a.minorticks_off(); a.grid(axis="x", color=GR, lw=.7); a.set_axisbelow(True)
     a.text(math.sqrt(n[1] * n[4]), 2.92, "needed\n%.0f to %.0f N" % (n[1], n[4]), ha="center", va="top", fontsize=9.5, color=INK2)
     a.set_title(u, loc="left", fontsize=12, weight="bold"); [a.spines[s].set_visible(False) for s in ("top", "right", "left")]; a.tick_params(length=0)
-ax[0].set_yticks([2, 1, 0], ["Present dart\n253 g, two short drills", "Thrown plough\n500 g", "Screw 30 cm deep\nset by the rover first"])
+ax[0].set_yticks([2, 1, 0], ["Present dart\n258 g, two short drills", "Thrown plough\n500 g", "Screw 30 cm deep\nset by the rover first"])
 fig.text(.01, .02, "Grey: pull for a 20 kg rover, from a soft 20 degree slope with slowly turning wheels to dug in with locked wheels. Dot: best sum (plough: if it digs as deep as in beach sand). \nBar: likely range (softer soil, plough half as deep, two formulas). "
          "Calculated.\nOnly the 250 g plough in dry sand on Earth (75 N) was ever measured, by its makers. Whether a plough digs in on the Moon is not known.", fontsize=9, color=INK2)
 fig.tight_layout(rect=(0, .13, 1, 1)); fig.savefig(I + "/hold.png", dpi=150); plt.close()

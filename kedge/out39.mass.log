@@ -1,16 +1,16 @@
-printed 120.8 g {'PPA-CF': np.float64(94.8), 'PETG': np.float64(15.5), 'TPU': np.float64(10.0), 'PLA': np.float64(0.4)} | bought + extras 131.8 g | putty 0.0
-folded {'mass_g': 252.5, 'cg_mm': [81.72, 0.09, 1.15]}
-deployed {'mass_g': 252.5, 'cg_mm': [79.82, 0.09, -2.9]}
-leg_out {'mass_g': 252.5, 'cg_mm': [79.8, 0.09, 1.05]}
+printed 125.8 g {'PPA-CF': np.float64(99.9), 'PETG': np.float64(15.5), 'TPU': np.float64(10.0), 'PLA': np.float64(0.4)} | bought + extras 131.8 g | putty 0.0
+folded {'mass_g': 257.6, 'cg_mm': [81.69, 0.08, 1.46]}
+deployed {'mass_g': 257.6, 'cg_mm': [79.7, 0.08, -3.0]}
+leg_out {'mass_g': 257.6, 'cg_mm': [79.79, 0.08, 1.36]}
   frame              PPA-CF  48.64 g   40.54 cm3
+  drill_leg_R_auger  PPA-CF   8.80 g    7.34 cm3
+  drill_leg_L_auger  PPA-CF   8.78 g    7.32 cm3
   cover_belly        PETG     8.14 g    6.41 cm3
-  drill_leg_R_auger  PPA-CF   6.91 g    5.76 cm3
-  drill_leg_L_auger  PPA-CF   6.89 g    5.74 cm3
   cover_top          PETG     6.73 g    5.30 cm3
   nose               TPU      6.48 g    5.36 cm3
+  drill_leg_L        PPA-CF   4.98 g    4.15 cm3
+  drill_leg_R        PPA-CF   4.98 g    4.15 cm3
   righting_leg       PPA-CF   4.92 g    4.10 cm3
-  drill_leg_L        PPA-CF   4.35 g    3.62 cm3
-  drill_leg_R        PPA-CF   4.35 g    3.62 cm3
   tail_plate         PPA-CF   4.16 g    3.46 cm3
   deck               PPA-CF   3.02 g    2.52 cm3
   deck2              PPA-CF   2.90 g    2.42 cm3

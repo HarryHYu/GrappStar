@@ -1326,13 +1326,13 @@
 }
 },
 "docs/next_version/drill_bite: python3 tips.py": {
-"seconds": 21,
+"seconds": 11,
 "saved": [
 "docs/next_version/drill_bite/tips.txt"
 ],
 "from": {
 "docs/next_version/drill_bite/tips.py": "e4227ab14e824adc",
-"kedge/kedge_v37.py": "9551e7030f31017f",
+"kedge/kedge_v37.py": "e930d8452f3c5586",
 "kedge/out38/drill_leg_L_auger.stl": "4a10d47ac863314e",
 "kedge/out38/drill_leg_R_auger.stl": "7b2e9b9e0c37a0cc",
 "kedge/out38/parts.json": "1881b762c8b0f801"
@@ -1963,12 +1963,13 @@
 "docs/report/predictions: python3 collect.py": {
 "seconds": 0,
 "saved": [
+"docs/report/predictions/WHAT_IS_TESTED.md",
 "docs/report/predictions/fixed.txt"
 ],
 "from": {
-"docs/next_version/anchor_tests/GARDEN_PULL_TEST.md": "7b3e24563f664269",
-"docs/report/predictions/collect.py": "f3c22a75f776c8f6",
-"docs/report/predictions/predictions.csv": "cea1eac7f9ba2591"
+"docs/next_version/anchor_tests/GARDEN_PULL_TEST.md": "94a2e7211aa6a3be",
+"docs/report/predictions/collect.py": "bafa2f646d848b08",
+"docs/report/predictions/predictions.csv": "5cba4d5954cc57b8"
 }
 },
 "docs/review/peer_review/sums: python3 experiments.py": {

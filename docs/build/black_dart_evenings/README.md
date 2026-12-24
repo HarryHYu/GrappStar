@@ -16,7 +16,7 @@
 | 3 One drill in the garden | 1 | guess. BITE_TEST says 20 minutes for 12 tries, plan YES wants 20 |
 | 4 Small plate of round 11 | 0.75 | guess. Printer 34 + 24 minutes: its sheet |
 | 5 First black piece | 1 | guess. Printer 12 h of drying and 44 minutes: BLACK_PLASTIC |
-| 6 Print the black dart, three goes | 2 | guess, half an hour of it for trying the pieces. Printer: 12 h of drying again, then 0.85 + 1.72 + 3.56 (the three goes, `GOES` in `kedge/round37.py`, Bambu Studio) + 2 x 1.13 (drills twice, one pair for the bucket) + 1.64 + 0.95 + 0.05 h. More than a day between two goes: 12 h of drying more |
+| 6 Print the black dart, three goes | 2 | guess, half an hour of it for trying the pieces. Printer: 12 h of drying again, then 0.85 + 1.82 + 3.56 (the three goes, `GOES` in `kedge/round37.py`, Bambu Studio) + 2 x 1.28 (drills twice, one pair for the bucket) + 1.64 + 0.95 + 0.05 h. More than a day between two goes: 12 h of drying more |
 | 7 Build it dry, bucket, rope, first drops, take it apart | 4.75 | guess, from number 1; the three tests about 1.5 h |
 | 8 Four motors | 2.25 | 1.5 h in ELECTRONICS_BUILD 4.0 A, 45 minutes in the testkit for T1 part A |
 | 9 Two trays | 5 | **guess, no paper gives hours for the wiring** |

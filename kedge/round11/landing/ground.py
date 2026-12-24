@@ -2,7 +2,7 @@
 Real outer shape (out39) as a height map: every spot of the dart that is under the surface feels the hardness q. No tumbling, all the speed INTO the ground goes into this one hit: careful side.
 q (MPa): dug bed 0.15, moist lawn 0.5, settled soil 1.0, dry hard 2.0 (GUESSED; range of kedge/soil/SOIL_CHECK.md 4.3). Stone: elastic, see stone()."""
 import os, json, math, numpy as np, trimesh
-H = os.path.dirname(os.path.abspath(__file__)); O = H+"/../../out39/"; J = json.load(open(O+"parts.json")); PP = {p["name"]: p for p in J["parts"]}; M = .2526; G = 9.81; S = .5
+H = os.path.dirname(os.path.abspath(__file__)); O = H+"/../../out39/"; J = json.load(open(O+"parts.json")); PP = {p["name"]: p for p in J["parts"]}; M = json.load(open(O+"mass_props.json"))["totals"]["folded"]["mass_g"] / 1000; G = 9.81; S = .5
 SOIL = {"dug bed": .15, "moist lawn": .5, "settled soil": 1.0, "dry hard": 2.0}; WAY = {"nose": (0, -1), "tail": (0, 1), "flank": (1, 1), "belly": (2, -1), "back": (2, 1)}; NECK = 76.   # x where the arm's neck ends inside the drill's sleeve
 def pts(n):
     z = np.load(O+n+".npz"); v = np.asarray(z["v"], float); q = PP[n]

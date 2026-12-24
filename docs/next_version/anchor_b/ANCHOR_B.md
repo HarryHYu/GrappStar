@@ -4,7 +4,7 @@
 
 ## 1. The answer first
 
-- **The dart loses its arms, its leg, two motors and its camera.** What is left is a stiff fork: two long screws side by side, turning against each other, with a small body on top. **133 g instead of 253 g** (goal was 130).
+- **The dart loses its arms, its leg, two motors and its camera.** What is left is a stiff fork: two long screws side by side, turning against each other, with a small body on top. **133 g instead of 258 g** (goal was 130).
 - **It holds more, if it gets all the way in:** about 56 N in settled loam (today 38), 28 N in a dug bed (17), 27 N in damp sand (14), 17 N in dry sand (6). That is 1.5 to 3 times today, at half the weight.
 - **Getting in is the problem, not holding.** A light dart cannot push. The throw drives the points about 30 mm into settled loam, but the threads pull themselves in only from about 85 mm on (60 to 150). A small hammer must close this gap. If the soil is twice as hard as I guess, the fork goes fully in only 5 times in 100 in settled loam.
 - **Newer than this page:** measured garden soil is harder than I guessed here, so fewer forks get in: about 5 to 52 % in settled loam, and the holds above change: **dry sand 6 N instead of 17**, dug bed 5 to 50, settled loam 21 to 68. "Today 38" in loam is only true if the drills get in, and that is open. The newer table: `../soil_hardness/HARDNESS.md`, a careful low case.

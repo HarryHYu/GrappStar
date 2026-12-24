@@ -2,18 +2,18 @@
  "v36": {
   "wedge_3to4deg_mm3": 10.81,
   "overlap_at_4deg_mm3": 37.76,
-  "lever_eff_mm": 14.37,
+  "lever_eff_mm": 14.43,
   "lever_range_mm": [
-   8.3,
-   17.6
+   8.4,
+   17.7
   ],
   "radius_range_mm": [
-   9.6,
+   11.0,
    18.4
   ],
   "contact_area_mm2": 48.2,
   "Int_t_dA_mm3": 619.5,
-  "t_max_mm": 17.77,
+  "t_max_mm": 17.79,
   "patch_x": [
    38.3,
    44.6
@@ -23,14 +23,14 @@
    19.0
   ],
   "patch_z": [
-   -5.2,
-   3.0
+   -5.3,
+   3.1
   ]
  },
  "v37": {
   "wedge_3to4deg_mm3": 9.99,
   "overlap_at_4deg_mm3": 33.87,
-  "lever_eff_mm": 14.6,
+  "lever_eff_mm": 14.62,
   "lever_range_mm": [
    8.7,
    17.6
@@ -41,7 +41,7 @@
   ],
   "contact_area_mm2": 39.1,
   "Int_t_dA_mm3": 572.6,
-  "t_max_mm": 17.76,
+  "t_max_mm": 17.77,
   "patch_x": [
    38.3,
    42.7
@@ -51,7 +51,7 @@
    18.8
   ],
   "patch_z": [
-   -4.1,
+   -4.0,
    2.6
   ]
  }
@@ -59,44 +59,44 @@
 {
  "v36": {
   "55N": {
-   "stop_N": 148.0,
+   "stop_N": 147.0,
    "stop_vec_N": [
-    117.8,
-    -88.8
+    117.3,
+    -88.4
    ],
    "pivot_reaction_on_axle_N": [
-    104.3,
-    -107.5
+    103.8,
+    -107.1
    ],
-   "pivot_reaction_N": 150.0,
-   "mean_pressure_MPa": 3.1,
+   "pivot_reaction_N": 149.0,
+   "mean_pressure_MPa": 3.0,
    "peak_pressure_MPa": 4.2
   },
   "75N": {
-   "stop_N": 201.0,
+   "stop_N": 200.0,
    "stop_vec_N": [
-    160.7,
-    -121.1
+    160.0,
+    -120.6
    ],
    "pivot_reaction_on_axle_N": [
-    142.3,
-    -146.6
+    141.6,
+    -146.1
    ],
-   "pivot_reaction_N": 204.0,
-   "mean_pressure_MPa": 4.2,
-   "peak_pressure_MPa": 5.8
+   "pivot_reaction_N": 203.0,
+   "mean_pressure_MPa": 4.1,
+   "peak_pressure_MPa": 5.7
   }
  },
  "v37": {
   "55N": {
    "stop_N": 145.0,
    "stop_vec_N": [
-    116.0,
-    -87.4
+    115.8,
+    -87.3
    ],
    "pivot_reaction_on_axle_N": [
-    102.5,
-    -106.1
+    102.3,
+    -106.0
    ],
    "pivot_reaction_N": 147.0,
    "mean_pressure_MPa": 3.7,
@@ -105,12 +105,12 @@
   "75N": {
    "stop_N": 198.0,
    "stop_vec_N": [
-    158.1,
-    -119.2
+    157.9,
+    -119.0
    ],
    "pivot_reaction_on_axle_N": [
-    139.7,
-    -144.7
+    139.5,
+    -144.5
    ],
    "pivot_reaction_N": 201.0,
    "mean_pressure_MPa": 5.1,
@@ -120,8 +120,8 @@
 }
 {
  "arm horn root bending (in layers)": {
-  "M_Nmm": 1406,
-  "sigma_MPa": 28.8,
+  "M_Nmm": 1410,
+  "sigma_MPa": 28.9,
   "SF": 2.8
  },
  "stop face contact, arm and lobe (compression)": {
@@ -144,7 +144,7 @@
  },
  "cap bore bearing (layers in x-z, in-plane)": {
   "p_MPa": 8.0,
-  "SF_vs_80": 10.0
+  "SF_vs_80": 10.1
  },
  "rail journal (2.0) + U-slot journal (5.0) bearing": {
   "p_MPa": 1.6
@@ -317,10 +317,10 @@
   "tau_MPa": 1.78,
   "SF_vs_15": 8.4
  },
- "drill lock wire: hub wall over the groove (0.60), tension across the layers": {
-  "area_mm2": 34.1,
-  "sigma_MPa": 2.93,
-  "SF_vs_15": 5.1
+ "drill lock wire: hub wall over the groove (1.20), tension across the layers": {
+  "area_mm2": 70.5,
+  "sigma_MPa": 1.42,
+  "SF_vs_15": 10.6
  },
  "drill lock wire: a side load lands on the bushing first (round 3, review S4)": {
   "hub_on_bushing_radial_play_mm": 0.2,

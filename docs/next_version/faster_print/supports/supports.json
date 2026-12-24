@@ -19,8 +19,8 @@
    ]
   },
   "kedge/pack_v39/3_dart_test_build_PLA.3mf": {
-   "sign": "29c6aa19c0937c51f645b6de34bb216492ecd3110c39ca46b87e5edf3c5994aa",
-   "support_g": 6.2,
+   "sign": "6fcf08b0ae92c60fc106bfe4e765750cb1a72c30eba724ecba7f4c344a8eae76",
+   "support_g": 6.6,
    "pieces": [
     "cap_L",
     "cap_R",
@@ -49,7 +49,7 @@
    ]
   },
   "kedge/pack_v39/WAIT_for_the_five_sizes/ready/round11_drills_PLA_only_for_dry_tries.3mf": {
-   "sign": "340087b4aa7211c61b837c57df99248ee17101e945ccdca82a9a3e498eee8f92",
+   "sign": "e7b50663896a88d3e727c7dca9bb699a0c382e8c108cef6f7994c238aa11892b",
    "support_g": 0.1,
    "pieces": [
     "drill_leg_L_auger",
@@ -57,7 +57,7 @@
    ]
   },
   "kedge/pack_v39/WAIT_for_the_five_sizes/ready/round11_drills_PPA-CF.3mf": {
-   "sign": "8db73ef6aa0b8c93925c08219c7db261475bc540cce7f0043fa0a303606b966f",
+   "sign": "0be37a24e18397d617045d171caacba0cf913b0dd3612cf4ea7135982a90e195",
    "support_g": 0.1,
    "pieces": [
     "drill_leg_L_auger",
@@ -65,15 +65,15 @@
    ]
   },
   "kedge/pack_v39/WAIT_for_the_five_sizes/ready/round11_black_1_leg_and_small_pieces_PPA-CF.3mf": {
-   "sign": "9ec09b5c27fbb84676b4eb71bc8340fce6a862b86a59c02d9925cfd9b6528f91",
+   "sign": "5ef338e50e7f0538b2784c7b01d399875f047642e768de68307ce4c8f8400099",
    "support_g": 0.2,
    "pieces": [
     "righting_leg"
    ]
   },
   "kedge/pack_v39/WAIT_for_the_five_sizes/ready/round11_black_2_arms_caps_trays_PPA-CF.3mf": {
-   "sign": "1478a902728102132665b6b8100a3a9e57b70e7f158e814c3df6253c5492fade",
-   "support_g": 0.7,
+   "sign": "7b389052d754a7f93f715cafbf6ba44623d69309fa31f6c9c90b036994e0bc6c",
+   "support_g": 0.9,
    "pieces": [
     "cap_L",
     "cap_R",
@@ -83,7 +83,7 @@
    ]
   },
   "kedge/pack_v39/WAIT_for_the_five_sizes/ready/LAST_only_when_1_and_2_fit/round11_black_3_LAST_the_body_PPA-CF.3mf": {
-   "sign": "7dbce42ed1cda9b9286c57f6102b821494faf1cba3558badb357784e8539a427",
+   "sign": "c66e36c3d34a869c064d8816506cc8868525eb10503817bc09d145f054b22375",
    "support_g": 5.0,
    "pieces": [
     "frame"

@@ -293,7 +293,7 @@ In the sand a helper also turns the wheels, because a real rover drives them whi
 
 **Rules.** Fix the number of tries, or the rule for more, before the start. Draw the order by lot. Always pull in pairs on neighbouring fresh ground. Count every try. **How many?** With ten pulls each and a scatter of 30 % (a guess), a factor of 2 between two anchors is found nearly always, a factor of 1.5 in 77 % of cases, 25 % more in only 30 %. For "does it go in" ten tries are weak: 0 of 10 still allows a true rate of 31 %. So do 15. One garden speaks only for itself.
 
-**A pull limit hides the answer.** The frame in plain plastic (PLA) may be pulled with 4 kg (40 N), and the strong black dart too, because the sleeve of its drills is thin. At the depth the drills reach by themselves, that is enough in more than 90 of 100 soils. Pressed in all the way, about half of all gardens would show only "at least 39 N". We report it like that: how many of the ten held 39 N, and the middle one only if more than half let go before.
+**A pull limit hides the answer.** The frame in plain plastic (PLA) may be pulled with 4 kg (40 N), and the strong black dart too: that is all our winch ever pulls. At the depth the drills reach by themselves, that is enough in more than 90 of 100 soils. Pressed in all the way, about half of all gardens would show only "at least 39 N". We report it like that: how many of the ten held 39 N, and the middle one only if more than half let go before.
 
 **Stop signs.** If the drill does not go in by hand, the drills are changed or dropped. If the plough clearly holds more in settled garden soil too, the drills go and the launcher idea stays. If turned wheels still need more than half of the weight (rover of 2 or 3 kg) or 0.31 (5 kg), no light anchor of ours is enough in sand [S51], and we say so. All tables to fill in are in appendix C.
 
@@ -353,7 +353,7 @@ The full rules are in `docs/safety`: hazard analysis, risk form and one page car
 | Item | Dart | Launcher | Source |
 |---|---|---|---|
 | Size | 160 mm long, 64.7 mm wide, 43 mm high when folded | floor plate 239 x 279 mm | [S3] [S11] |
-| Mass, from the drawing | 253 g (round 11); 255 g for the version that was printed in plastic and used in the throw sums | about 6 kg with the motor, without a battery (5.6 to 6.5 kg) | [S2] [S31] |
+| Mass, from the drawing | 258 g (round 11); 255 g for the version that was printed in plastic and used in the throw sums | about 6 kg with the motor, without a battery (5.6 to 6.5 kg) | [S2] [S31] |
 | Mass, weighed | none yet | none yet | |
 | Screws M3 x 8, brass inserts | 5 and 7 | 57 and 20 | [S10] [S11] |
 | Print time | about 10 h | about 143 h | [S10] [S15] |
@@ -415,7 +415,7 @@ The numbers 0 to 11 are those of the test kit (`testkit`). "Model says" was fill
 
 | No. | What | How | Repeats | Model says |
 |---|---|---|---|---|
-| 0 | Mass of the dart as flown | kitchen scale | 3 | 253 to 255 g |
+| 0 | Mass of the dart as flown | kitchen scale | 3 | 255 to 258 g |
 | 1a | Spring force against stretch | hang known weights, 6 points | 3 springs, 3 runs each | 9.9 J for 2 springs |
 | 1b to 1d | Speed with 1, 2, 3 springs | phone at 240 pictures a second, ruler in the picture | 10 each | 3.8, 6.0, 7.2 m/s |
 | 1e to 1g | Distance with 1, 2, 3 springs | tape, line on | 10 each | 1.7, 3.5, 4.8 m; from the floor about 0.1 m less |

@@ -39,6 +39,8 @@ Places 6 to 10 of `docs/review/attack_launcher/PLAN_DART11.md` (drill sleeve, ro
 
 # Second part: drill sleeve, rope post, arms, leg, nose and covers
 
+> **Repaired the same evening:** the drill's socket is stronger now, 11 to 14 MPa instead of 27 to 37 with one drill alone at 40 N ([SOCKET](../../../kedge/round11/socket/SOCKET.md), calculated). What stands below about the sleeve is about the drill before that.
+
 24 December 2026. Same marks: MEASURED (`evidence/out/swap.txt`, `turned.txt`: every part laid in the wrong place and turned every way), CALCULATED (`evidence/out/loads.txt`, from the team's own stresses), GUESSED. Nothing printed. Papers repaired, no shape changed. Look-alikes of all papers: [`LOOK_ALIKES.md`](LOOK_ALIKES.md).
 
 ## Faults, worst first

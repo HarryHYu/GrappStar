@@ -10,32 +10,31 @@ import numpy as np
 OUT = os.path.join(H, "print_these_next"); PAGE = "00_READ_THIS_FIRST.pdf"; ZIP = os.path.join(H, "Print_these_next.zip")
 N, RD, DART = "docs/next_version/", "base/print_sets/ready/", "kedge/pack_v39/print_now/ready/"
 IN = "Open as project, change nothing. "
-SAND, KEYS_FIT, DRY = "wait/only_with_dry_sand_in_reach", "wait/only_when_the_four_bearing_pieces_fit", "wait/only_after_the_black_roll_dried_12_hours"
-# Not in the list: the two older ground screws (set_before_1_by_hand). The small screw with its key asks the same with less plastic and has a page of its own.
-# plain name, folder, source, title, when, what it is, look at these three, when it is done, settings to put in (None: the file has its own)
+LATER = "after_15_January"; SAND, KEYS_FIT, DRY = "wait/only_with_dry_sand_in_reach", LATER + "/when_the_four_bearing_pieces_fit", LATER + "/when_the_black_roll_dried_12_hours"
 GP = N + "anchor_tests/GARDEN_PULL_TEST_plate_PLA.3mf"; THREE = "#thick_stick,long_screw,middle_stick"; SIX = "#wide_screw,thin_stick,dart_drill,plate,flat_plough,folded_plough"          # behind the #: only these pieces of the file, each where it stands
-L = [("garden_first_three", "", GP + THREE, "{n} pieces for the garden", "Now, first", "Thick stick, long screw, middle stick. For the ground, to pull out with a luggage scale. Enough for the first garden day.", "All straight, no layer splits. Cut off the brim, hold the thick end. <b>Print it twice: the second set is your spare.</b>", dict(layer=.28, brim=8)),
-     ("garden_other_six", "", GP + SIX, "{n} more for the garden", "Can wait, for a third garden day", "Wide screw, thin stick, the dart's drill, a plate, two ploughs. The garden sheet shows all nine on one plate: they are the same. Both files together {both}.", "Cut off the brim and the thin foot under the folded plough.", dict(layer=.28, brim=8)),
-     ("small_screw_and_key", "", N + "set_before/machine/FIRST_HOUR_plate_PLA.3mf", "One small screw and a key", "Now. For one hour in the garden", "Does a small screw hold in your garden? You turn it in with the key, then pull with a luggage scale.", "Break the thin stand off, file the point sharp. The head must slide into the key: if not, scrape the slot flat. Then the sheet Small screw in the folder sheets.", None),
-     ("white_card", "", "base/stages/0_measuring_card/measuring_card.3mf", "White card", "Now. Take the <b>white</b> roll", "The open wiper motor lies in it while you take photos. The photos measure the motor.", "It lies flat on the table, no corner curls up. The lines are easy to see.", dict(plastic="PLA")),
-     ("wheels_and_scoops", "", N + "wheel_test/table_plate_common_PLA.3mf", "Small cart, scoops and plough", "Can wait. For a free evening", "For a box of salt. Does a stuck rover get out more easily when its wheels turn?", "Brims off. Snap the post off the plough's arm, file the stubs flat. Then the sheets Wheel test and Scoop test.", None),
-     ("drill_guide", "", N + "drill_bite/guide/DRILL_GUIDE_PLA.3mf", "Guide for the drill, {n} parts", "Now. It helps with the drill test", "A bottle of water pushes the drill instead of your hand, a tube keeps it straight. So every try gets the same push.", "The rod slides through the tube and turns easily. How to build it: page 2 of the sheet Does one drill bite.", dict(layer=.28, brim=8, again=True)),
-     ("small_dart_plate_hard", "", DART + "round11_try_today_hard_pieces_PLA.3mf", "Small dart plate, hard", "Now. Fits in well after 1a", "An open box, a dummy battery, a key for the ON plug, a small tail cover. <b>Never a real battery in the open box.</b>", "Cut the rims off flush, clean the slots. Then the sheet Small dart plate. Printed it before, without a dummy? Ask for one in the chat.", dict(plastic="PLA")),
-     ("small_dart_plate_soft", "", DART + "round11_try_today_soft_pieces_TPU.3mf", "Small dart plate, soft", "Right after number 6, with the soft roll", "Soft bridge, soft rings, a soft collar, a soft dummy for the camera.", "The two small bridges stand on a tiny foot. Both there and not bent? Brim off, strings off.", dict(plastic="TPU", brim=3)),
-     ("soft_nose_of_the_dart", "", RD + "3_dart_soft_parts_TPU.3mf", "Soft nose and clamps of the dart", "Same soft roll", "The rubbery nose and two battery clamps.", "Squeeze the nose: it comes back at once, no layer splits.", None),
-     ("soft_bumpers", "", RD + "2_launcher_soft_parts_TPU.3mf", "Soft bumpers and fingers", "Same soft roll", "They stop the sled of the launcher and brake its rope drum.", "Squeeze a bumper flat: round again at once. The long side of the fingers is smooth.", None),
-     ("bearing_pieces", "", RD + "0_try_the_keys_first_PLA_with_brim.3mf", "{n} pieces for the steel bearing", "Before the first long plate", "They show whether the steel ring bearing fits, before the long prints.", "The bearing goes in by hand. Wide or narrow side of the small key? Write it down and send it.", None),
-     ("winch_turning_parts", KEYS_FIT, RD + "1_launcher_by_hand_PLA_1a_winch_turning_parts.3mf", "Winch, {n} turning parts", "Wait until number {bearing} fits", "Shaft, rope drum, collar, round plate and two small keys.", "Drum over the shaft: it slides down by itself. The collar runs on the coarse screw with one finger. If not, do not print 11b, write in the chat.", None),
-     ("winch_frame_and_crank", KEYS_FIT, RD + "1_launcher_by_hand_PLA_1b_winch_frame_and_crank.3mf", "Winch, frame and crank", "After 11a, on a day under 30 degrees", "Frame, hand crank and a gear. Then the winch can be built: BOOK 1.", "Weigh all nine clean parts of 11a and 11b together: a little less than both numbers, the brim is off. Much less: stop and write in the chat.", None),
-     ("four_drill_ends", "wait/only_if_the_drill_did_not_bite", N + "drill_bite/plate/DRILL_ENDS_1_with_knob_PLA.3mf", "Four drill ends", "Only if the drill did not bite", "Four different points to turn into the ground by hand, and a small winding tool.", "Points sharp, screws straight. The thin one bends most: look at its top end.", None),
-     ("cart_deck", SAND, N + "test_cart/cart_1_deck_PLA.3mf", "Test cart, the deck", "For the first sand morning", "A small rover without a motor. It gets stuck in dry sand, you pull it out.", "Flat, no corner up. It needs 4 screws M3 x 8.", None),
-     ("cart_wheels", SAND, N + "test_cart/cart_2_wheels_PLA.3mf", "Test cart, wheels and axles", "Right after 13a", "Four wheels, four axles, four pins that lock the wheels.", "An axle slides through a wheel and the wheel turns freely. How to build it: the sheet of the sand test.", None),
-     ("small_scoop_sharp", SAND, N + "scoop_edge/small_scoop_sharp_PLA.3mf", "Small sharp scoop", "For dry sand in January", "For ten drops into a tin of salt: does it bite? Its edge is thin: no filing.", "Five light strokes with fine sandpaper on each side. Do not bend the edge, do not run a finger along it.", None),
-     ("big_scoop_sharp", SAND, N + "scoop_edge/middle_scoop_sharp_PLA.3mf", "Big sharp scoop", "Only if the small scoop dug in", "For the second sand morning. It only slid? Then do not print this one.", "Five light strokes with fine sandpaper. Never drop it, never throw it. No crack where arm and blade meet.", None),
-     ("ribs_for_the_cart", SAND, N + "wheels_first/rib_ring/rib_cart_4_wheels_PLA.3mf", "Ribs for the cart's wheels", "Before the second sand morning", "Rings with ribs, two halves for each wheel. Do ribs keep a wheel from getting stuck?", "The halves close round a wheel of 13b with 8 screws M3 x 8. Sheet Ribs for the wheels, envelope 3.", None),
-     ("first_black_piece", DRY, N + "faster_print/black/FIRST_BLACK_PIECE_PPACF_with_brim.3mf", "First black piece", "Before any other black part", "A short plug. It shows whether the roll is dry and the bearing fits.", "No popping while it prints. Layers hold, the plug goes into the bearing by hand.", None)]
+# Three groups (docs/review/attack_beginner/DOES_IT_DECIDE.md, on helper/attack-beginner until it is merged): the folder says which. "" = the first two weeks, wait/ = only after a result, after_15_January/ = nothing before the hand-in needs it.
+# plain name, folder, source, title, when, what it is, when it is done, settings. The small cart in salt (number 4, wheel_test/table_plate_common_PLA.3mf) left the plan on 24 December: no number 4 any more, the others keep theirs.
+L = [("garden_first_three", "", GP + THREE, "{n} pieces for the garden", "First. Then once more: the second set is your spare", "Thick stick, long screw, middle stick. To pull out of the ground with a luggage scale.", "All straight, no layer splits. Cut off the brim, hold the thick end.", dict(layer=.28, brim=8)),
+     ("small_screw_and_key", "", N + "set_before/machine/FIRST_HOUR_plate_PLA.3mf", "One small screw and a key", "Between the two sets", "Does a small screw hold in your garden? Turn it in with the key, then pull. One free hour.", "Break the thin stand off, file the point sharp. The head must slide into the key: if not, scrape the slot flat. Sheet Small screw.", None),
+     ("white_card", "", "base/stages/0_measuring_card/measuring_card.3mf", "White card", "Last. Take the <b>white</b> roll", "The open wiper motor lies in it while you take photos. The photos measure the motor.", "It lies flat, no corner curls up. The lines are easy to see.", dict(plastic="PLA")),
+     ("garden_other_six", "wait/only_for_a_third_garden_day", GP + SIX, "{n} more for the garden", "Two garden days are done, you want a third", "Wide screw, thin stick, the dart's drill, a plate, two ploughs. Both files together {both}.", "Cut off the brim and the thin foot under the folded plough.", dict(layer=.28, brim=8)),
+     ("drill_guide", "wait/only_if_your_hand_did_it", N + "drill_bite/guide/DRILL_GUIDE_PLA.3mf", "Guide for the drill, {n} parts", "Door HALF, and it looks as if your hand did it", "A bottle of water pushes the drill instead of your hand, a tube keeps it straight.", "The rod slides through the tube and turns easily. Building it: sheet Does one drill bite, page 2.", dict(layer=.28, brim=8, again=True)),
+     ("four_drill_ends", "wait/only_if_the_drill_did_not_bite", N + "drill_bite/plate/DRILL_ENDS_1_with_knob_PLA.3mf", "Four drill ends", "Door HALF or NO. Only Diamond: after 15 January", "Four different points to turn into the ground by hand, and a small winding tool.", "Points sharp, screws straight. The thin one bends most: look at its top end.", None),
+     ("bearing_pieces", "wait/only_if_the_drill_test_did_not_say_NO", RD + "0_try_the_keys_first_PLA_with_brim.3mf", "{n} pieces for the steel bearing", "Door YES or HALF. Only Diamond: after 15 January", "They show whether the steel ring bearing fits, before the long prints.", "The bearing goes in by hand. Wide or narrow side of the small key? Write it down and send it.", None),
+     ("small_scoop_sharp", SAND, N + "scoop_edge/small_scoop_sharp_PLA.3mf", "Small sharp scoop", "You get to dry sand in January", "For ten drops into a tin of salt at home. Thin edge, no filing.", "Cut the rim off. Do not bend the edge, do not run a finger along it. Sheet Ten drops.", None),
+     ("big_scoop_sharp", SAND, N + "scoop_edge/middle_scoop_sharp_PLA.3mf", "Big sharp scoop", "The ten drops say: print the big one", "For the second sand morning.", "No filing: only pull off threads and blobs. Never drop it, never throw it. No crack where arm and blade meet.", None),
+     ("cart_deck", SAND, N + "test_cart/cart_1_deck_PLA.3mf", "Test cart, the deck", "The sand day is fixed, no pram, no toy with four wheels", "A small rover without a motor. It gets stuck in dry sand, you pull it out.", "Flat, no corner up. It needs 4 screws M3 x 8.", None),
+     ("cart_wheels", SAND, N + "test_cart/cart_2_wheels_PLA.3mf", "Test cart, wheels and axles", "Right after 13a", "Four wheels, four axles, four pins that lock the wheels.", "An axle slides through a wheel and the wheel turns freely.", None),
+     ("ribs_for_the_cart", SAND, N + "wheels_first/rib_ring/rib_cart_4_wheels_PLA.3mf", "Ribs for the cart's wheels", "First sand morning done, 13b printed. First to leave out", "Rings with ribs. Do ribs keep a wheel from getting stuck?", "The halves close round a wheel with 8 screws M3 x 8. Sheet Ribs for the wheels, envelope 3.", None),
+     ("small_dart_plate_hard", LATER, DART + "round11_try_today_hard_pieces_PLA.3mf", "Small dart plate, hard", "", "An open box, a dummy battery, a key for the ON plug, a small tail cover. <b>Never a real battery in the open box.</b>", "Cut the rims off flush, clean the slots. Sheet Small dart plate.", dict(plastic="PLA")),
+     ("small_dart_plate_soft", LATER, DART + "round11_try_today_soft_pieces_TPU.3mf", "Small dart plate, soft", "", "Soft bridge, soft rings, a soft collar, a soft dummy for the camera.", "The two small bridges stand on a tiny foot. Both there, not bent? Brim off, strings off.", dict(plastic="TPU", brim=3)),
+     ("soft_nose_of_the_dart", LATER, RD + "3_dart_soft_parts_TPU.3mf", "Soft nose and clamps of the dart", "", "The rubbery nose and two battery clamps.", "Squeeze the nose: it comes back at once, no layer splits.", None),
+     ("soft_bumpers", LATER, RD + "2_launcher_soft_parts_TPU.3mf", "Soft bumpers and fingers", "", "They stop the sled of the launcher and brake its rope drum.", "Squeeze a bumper flat: round again at once.", None),
+     ("winch_turning_parts", KEYS_FIT, RD + "1_launcher_by_hand_PLA_1a_winch_turning_parts.3mf", "Winch, {n} turning parts", "Only when number {bearing} fits", "Shaft, rope drum, collar, round plate and two small keys.", "The drum slides down the shaft by itself. The collar runs on the coarse screw with one finger. If not, no 11b: write in the chat.", None),
+     ("winch_frame_and_crank", KEYS_FIT, RD + "1_launcher_by_hand_PLA_1b_winch_frame_and_crank.3mf", "Winch, frame and crank", "After 11a, on a day under 30 degrees", "Frame, hand crank and a gear. Then the winch can be built: BOOK 1.", "Weigh the clean parts of 11a and 11b together. Much less than both numbers: stop, write in the chat.", None),
+     ("first_black_piece", DRY, N + "faster_print/black/FIRST_BLACK_PIECE_PPACF_with_brim.3mf", "First black piece", "Only when the black roll dried 12 hours", "A short plug. It shows whether the roll is dry and the bearing fits.", "No popping while it prints. Layers hold, the plug goes into the bearing by hand.", None)]
 # Pieces that get a wider brim here than in their source file (why: risks/PRINT_RISKS.md). Only the brim, no shape and no place
-BRIM = dict(wheels_and_scoops=(8, "scoop small_scoop flat_scoop plough"), small_dart_plate_hard=(5, "on_key_2 dummy_cell_4"), small_dart_plate_soft=(5, "soft_bridge_1 soft_bridge_2"))
+BRIM = dict(small_dart_plate_hard=(5, "on_key_2 dummy_cell_4"), small_dart_plate_soft=(5, "soft_bridge_1 soft_bridge_2"))
 def wider(f, mm, names):
     with zipfile.ZipFile(f) as z: q = {n: z.read(n) for n in z.namelist()}
     k = "Metadata/model_settings.config"; t = q[k].decode()
@@ -45,11 +44,11 @@ def wider(f, mm, names):
     q[k] = t.encode(); R.save(f, q)
 sha = lambda f: hashlib.sha256(open(f, "rb").read()).hexdigest()
 WORD = "zero one two three four five six seven eight nine ten eleven twelve".split()
-SHEETS = [("Small_dart_plate.pdf", "kedge/pack_v39/print_now/TRY_TODAY_small_plate.pdf"), ("Small_screw.pdf", N + "set_before/machine/FIRST_HOUR.pdf"), ("Wheel_test_do_this_first.pdf", N + "wheel_test/WHEEL_TEST_SHEET.pdf"), ("Scoop_test.pdf", N + "table_test/TABLE_TEST_SHEET.pdf"), ("What_it_should_look_like.pdf", N + "faster_print/look/WHAT_IT_SHOULD_LOOK_LIKE.pdf")]          # the kitchen test is in none of the student's envelopes
+SHEETS = [("Small_dart_plate.pdf", "kedge/pack_v39/print_now/TRY_TODAY_small_plate.pdf"), ("Small_screw.pdf", N + "set_before/machine/FIRST_HOUR.pdf"), ("Ten_drops.pdf", N + "which_way/DOES_IT_DIG_IN.pdf"), ("What_it_should_look_like.pdf", N + "faster_print/look/WHAT_IT_SHOULD_LOOK_LIKE.pdf")]
 def spares():
     """the folder spare_dart_pieces: made by spares/make.py, one page and the ready files, not in the order list"""
     d = os.path.join(H, "spares"); return [("spare_dart_pieces/00_THIS_BROKE.pdf", d + "/SPARE_PIECES.pdf")] + [("spare_dart_pieces/" + q["file"], f"{d}/ready/{q['file']}") for q in json.load(open(d + "/spares.json"))["files"]]
-TAG = "1a 1b 2 3 4 5 6 7 8 9 10 11a 11b 12 13a 13b 13c 13d 13e 14".split()          # the garden plate and the winch come in two halves
+TAG = "1a 2 3 1b 5 12 10 13c 13d 13a 13b 13e 6 7 8 9 11a 11b 14".split()          # the numbers are older than the order: names that may be printed already never change
 assert len(TAG) == len(L)
 def name(t, k): return ("0" + t if len(t.rstrip("abcde")) == 1 else t) + f"_{k}.3mf"
 def pieces(src): f, _, q = src.partition("#"); return [p for p in R.read(os.path.join(ROOT, f)) if not q or p[0] in q.split(",")]
@@ -59,15 +58,19 @@ def opened(f):
     r = A.cut(f); assert not r.get("stopped"), (f, r["stopped"]); assert r["settings_from"] == "file", (f, "has no settings inside"); return r
 
 def long(m): return f"{m} minutes" + (f" ({m // 60} h {m % 60:02d})" if m >= 100 else "")
-def cards(P):
-    c = {False: "", True: ""}; both = f'{(P[0]["minutes"] + P[1]["minutes"]) / 60:.1f} hours, {P[0]["grams"] + P[1]["grams"]:.0f} g'; fits = next(p["tag"] for p in P if "bearing_pieces" in p["file"])
+def tight(b):
+    """the picture without its empty margin"""
+    import io; from PIL import Image; i = Image.open(io.BytesIO(b)).convert("RGBA"); w = Image.new("RGB", i.size, "white"); w.paste(i, mask=i.split()[3]); a = np.asarray(w).astype(int); m = (np.abs(a - a[0, 0]).sum(2) > 12); y, x = np.where(m.any(1))[0], np.where(m.any(0))[0]; o = io.BytesIO(); w.crop((x[0], y[0], x[-1] + 1, y[-1] + 1)).save(o, "PNG"); return o.getvalue()
+def group(p): return 0 if not p["folder"] else 1 if p["folder"].startswith("wait") else 2
+def rows(P):
+    """one table row for each print, by group; the picture goes into p as well"""
+    c = ["", "", ""]; T = {p["tag"]: p for p in P}; both = f'{(T["1a"]["minutes"] + T["1b"]["minutes"]) / 60:.1f} hours, {T["1a"]["grams"] + T["1b"]["grams"]:.0f} g'
     for p, l in zip(P, L):
         parts = R.read(file(p)); lo, hi = np.min([v.min(0) for _, v, _ in parts], 0), np.max([v.max(0) for _, v, _ in parts], 0); s = p["settings"]; pl = p["plastic"]
         k = min(1.9, 215 / max(hi[0] - lo[0], hi[1] - lo[1], (hi[2] - lo[2]) * 1.5)); q = [(n, (v - [(lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2, 0]) * k + [128, 128, 0], t) for n, v, t in parts]
-        im = base64.b64encode(R.picture(q, {"PLA": "#5f8fc4", "TPU": "#d79a2b", "PPA-CF": "#5d646c"}[pl], 560)["Metadata/plate_1.png"]).decode(); p["picture"] = im
-        w = l[3].format(n=WORD[p["parts"]]); w = p["title"] = w[0].upper() + w[1:]
-        see = f'Check three: {dict(PLA="PLA", TPU="soft TPU, roll outside, not the AMS")[pl] if pl != "PPA-CF" else "black PPA-CF, glue stick on the plate, hardened nozzle"}; layers {s["layer_height"]}; inside {s["sparse_infill_density"]}' + (f', walls {s["wall_loops"]}' if s["wall_loops"] != "4" else "") + "."
-        c[bool(p["folder"])] += f'<div class=c><img src="data:image/png;base64,{im}"><div><h2>{p["tag"]}. {w}</h2><p class=w>{l[4].format(bearing=fits)}</p><p class=n>{long(p["minutes"])}, {p["grams"]:.0f} g, {dict(PLA="PLA", TPU="soft TPU").get(pl, "black PPA-CF")}</p><p>{l[5].format(both=both)}</p><p>{see}</p><p><b>When done.</b> {l[6]}</p><p class=f>{(p["folder"] + "/<br>") if p["folder"] else ""}{p["file"]}</p></div></div>'
+        im = (R.picture(q, {"PLA": "#5f8fc4", "TPU": "#d79a2b", "PPA-CF": "#5d646c"}[pl], 440)["Metadata/plate_1.png"]); p["picture"] = im = base64.b64encode(tight(im)).decode()
+        w = l[3].format(n=WORD[p["parts"]]); w = p["title"] = w[0].upper() + w[1:]; when = l[4].format(bearing=10)
+        c[group(p)] += f'<tr><td class=i><img src="data:image/png;base64,{im}"></td><td class=a><b>{p["tag"]}. {w}</b><br>{long(p["minutes"])}, {p["grams"]:.0f} g, {dict(PLA="PLA", TPU="soft TPU").get(pl, "black PPA-CF")}<br><span class=f>{p["file"]}</span></td><td>{f"<b>{when}.</b> " if when else ""}{l[5].format(both=both)}</td><td>{l[6]}</td></tr>'
     return c
 # The times in WRONG were read out of the program's own slices of 1a and 1b (Z heights and remaining minutes), the rescue times by slicing the pieces alone.
 # Piece after piece (print_sequence "by object") was tried on the whole plate: Bambu Studio refuses, eight of the nine are taller than the 32.8 mm under the head's rod.
@@ -84,25 +87,27 @@ WRONG = f"""<h1>If a print goes wrong</h1><p class=t style="border:1.5pt solid #
 <p class=t><b>File 01b, six pieces:</b> the same signs. The dart's drill and the thin stick fall most easily. Stopped early? The small plate is whole after 45 minutes, the flat plough after 2 hours, the other four in the last ten minutes. The first garden day does not need any of them.</p>
 <p class=t><b>The other files:</b> the same five signs. Up to 90 minutes: just print it again. Longer: print the failed piece alone. Fine hairs on the soft plastic are normal.</p>
 <p class=t><b>A piece of the plastic dart broke?</b> Look in the folder <b>spare_dart_pieces</b>, at 00_THIS_BROKE first: most breaks need no new print.</p>"""
-def order(P):
-    """the one list of what comes when; hours of everything in 'now' from the slicer's minutes"""
-    now = [p for p in P if not p["folder"] and p["tag"] != "1b"]; h = (sum(p["minutes"] for p in now) + P[0]["minutes"]) / 60; m = {p["tag"]: p["minutes"] / 60 for p in P}
-    return f'''<div class=o><h2>The order</h2><p><b>Now, {h:.0f} hours together:</b> 1a, 1a once more, then 2 to 10 as they stand here (4 can wait). The soft roll goes in once, for 7, 8 and 9.</p><p><b>Only after a result:</b></p><ul><li><b>1b</b>: two garden days are done, you want a third</li><li><b>11a, 11b</b> ({m["11a"] + m["11b"]:.0f} h): the pieces of 10 fit the bearing</li><li><b>12</b>: the drill did not bite</li><li><b>13a, 13b</b> ({m["13a"] + m["13b"]:.0f} h): you can get to dry sand</li><li><b>13c</b>: ten drops in salt. 8 bite? <b>13d</b></li><li><b>13e</b>: the first sand morning is done</li><li><b>14</b>: the black roll dried for 12 hours</li></ul></div>'''
+def hours(P):
+    """group 1 with the second set of 01a"""
+    now = [p for p in P if group(p) == 0]; return (sum(p["minutes"] for p in now) + P[0]["minutes"]) / 60, sum(p["grams"] for p in now) + P[0]["grams"]
 def pages(P):
-    """page 1 in the shape of a phone: tonight's print in five lines. Then one sheet with the prints for now, one page about failed prints, one sheet with those that wait"""
-    c = cards(P); a, b = P[0], P[1]; h = '<!DOCTYPE html><meta charset=utf-8><title>Print these next</title><style>*{box-sizing:border-box;margin:0}body{font-family:"Liberation Sans",Arial;color:#000}'
+    """page 1 in the shape of a phone: tonight's print in five lines. Then ONE sheet with all prints in three groups, and one page about failed prints"""
+    c = rows(P); T = {p["tag"]: p for p in P}; a = P[0]; h = '<!DOCTYPE html><meta charset=utf-8><title>Print these next</title><style>*{box-sizing:border-box;margin:0}body{font-family:"Liberation Sans",Arial;color:#000}'; H1, G1 = hours(P)
     phone = h + f'''@page{{size:100mm 190mm;margin:6mm}}h1{{font-size:23pt;line-height:1.25}}img{{width:18mm;display:block;margin:0 auto}}p{{font-size:12.6pt;line-height:1.2;margin-top:2.3mm}}.f{{font:bold 13pt "Liberation Mono",monospace}}.s{{font-size:10pt;border-top:1pt solid #000;padding-top:2mm}}</style>
 <h1>Print this one first</h1><img src="data:image/png;base64,{a["picture"]}">
 <p class=s style="border:1.5pt solid #000;padding:1.5mm"><b>Then, by hand:</b> write to the Conrad organiser, a parent in copy: how much AI help is allowed? (Only Diamond: no mail.) <b>Away until 28 December?</b> An adult asks for the cable plans at byda.com.au today.</p>
-<p><b>Which:</b> <span class=f>{a["file"]}</span></p><p><b>How long:</b> about {a["minutes"] / 60:.1f} hours, {a["grams"]:.0f} g of PLA. <b>After 7 pm?</b> Print {P[2]["file"]} instead ({P[2]["minutes"]} min), this one tomorrow.</p><p><b>What for:</b> {WORD[a["parts"]]} pieces to pull out of the ground with a luggage scale.</p>
+<p><b>Which:</b> <span class=f>{a["file"]}</span></p><p><b>How long:</b> about {a["minutes"] / 60:.1f} hours, {a["grams"]:.0f} g of PLA. <b>After 7 pm?</b> Print {T["2"]["file"]} instead ({T["2"]["minutes"]} min), this one tomorrow.</p><p><b>What for:</b> {WORD[a["parts"]]} pieces to pull out of the ground with a luggage scale.</p>
 <p><b>How:</b> unzip, drag the file into Bambu Studio, <b>Open as project</b>, change nothing, slice, print.</p><p><b>Over 30 degrees?</b> Front door open, top glass off.</p><p><b>Stop</b> and send a photo when time or grams are more than a quarter off. Goes wrong later: page 3.</p>
-<p class=s><b>{R.RULE}</b></p><p class=s style="border:0;padding:0">After it: <b>the same file once more</b> (spares). The folder <b>wait</b> really waits.</p>'''
-    A4 = h + '''@page{size:A4;margin:9mm 9mm 7mm}body{font-size:8.4pt;line-height:1.25}h1{font-size:16pt}.t{font-size:9pt;margin:1mm 0 2mm}.g{display:grid;grid-template-columns:1fr 1fr;gap:0 5mm}.c{display:grid;grid-template-columns:29mm 1fr;gap:2mm;border-top:.8pt solid #000;padding:1.5mm 0;break-inside:avoid;min-height:%s}.c img{width:29mm}h2{font-size:10.2pt;line-height:1.1}.w{font-size:8.8pt}.o{border:1.2pt solid #000;padding:1.5mm 2.5mm;margin-top:1.5mm}.o ul{padding-left:4mm}.n{font-weight:bold;font-size:8.8pt;margin-bottom:.5mm}.f{font:6.2pt "Liberation Mono",monospace;margin-top:.5mm}</style>'''
-    now = f'''<h1>Print these next</h1><p class=t>In this order, all from this folder. Drag a file into Bambu Studio, choose <b>Open as project</b>, change nothing, slice, print. Every setting is inside. Do not press Arrange or Auto orient, no plate needs supports. Main nozzle: the left one. Which roll? The file cannot know: read the label. <b>Time or grams more than a quarter off? Stop, send a photo.</b> The label of the PLA roll says Bambu PLA Basic? Choose that: up to a third less time, the same grams. Times are calculated, none of these plates has been printed yet.</p>'''
-    wait = "<h1>These wait</h1><p class=t>They lie in the folder <b>wait</b>. The name of each folder inside it says what they wait for. Opened and printed like the others.</p>"
+<p class=s><b>{R.RULE}</b></p><p class=s style="border:0;padding:0">After it: <b>{T["2"]["file"]}</b>, then <b>the same file once more</b> (spares), then <b>{T["3"]["file"]}</b>. That is all for the first two weeks. Everything else waits.</p>'''
+    A4 = h + '''@page{size:A4;margin:7mm 8mm 6mm}body{font-size:8.4pt;line-height:1.25}h1{font-size:16pt}.t{font-size:9pt;margin:1mm 0 2mm}</style>'''
+    one = f'''<style>body{{font-size:8.2pt;line-height:1.13}}h1{{font-size:15pt}}.t{{font-size:8.6pt;margin:.6mm 0 .8mm}}h2{{font-size:10pt;margin-top:1.3mm}}h2 span{{font-weight:normal;font-size:8.4pt}}table{{border-collapse:collapse;width:100%;table-layout:fixed;margin-top:.5mm}}td{{border-top:.6pt solid #000;padding:.35mm 1.2mm;vertical-align:middle}}.i{{width:15mm;padding:0}}.i img{{max-width:14.5mm;max-height:11mm;display:block;margin:auto}}.a{{width:58mm;font-size:8.6pt}}.f{{font:6.4pt "Liberation Mono",monospace}}.first td{{font-size:9pt}}.first .a{{font-size:9.4pt}}.first .i img{{max-height:13mm}}</style>
+<h1>Print these next</h1><p class=t>In this order. Drag a file into Bambu Studio, choose <b>Open as project</b>, change nothing, slice, print. Every setting is inside, no supports. Main nozzle: the left one. Which roll? The file cannot know: read the label. <b>Time or grams more than a quarter off? Stop, send a photo.</b> The PLA label says Bambu PLA Basic? Choose that: up to a third less time. Times are calculated, nothing here has been printed yet.</p>
+<h2>1. The first two weeks: {H1:.1f} hours, {G1:.0f} g, with 1a twice</h2><table class=first>{c[0]}</table>
+<h2>2. Only after a result <span>(folder wait). Bold: the result that opens the print. No such result? Do not print it.</span></h2><table>{c[1]}</table>
+<h2>3. After 15 January <span>(folder after_15_January). Nothing before the hand-in needs them. Soft TPU: roll outside, not the AMS. There is no number 4 any more.</span></h2><table>{c[2]}</table>'''
     assert P[0]["source_sha256"] == WRONG_FOR, "the garden plate has changed: slice it, look at every time in WRONG again, then set WRONG_FOR to its new sha256"
-    T = "<style>table{border-collapse:collapse;width:100%;margin:1mm 0 2mm}td,th{border:.6pt solid #000;padding:.8mm 1.3mm;text-align:left;vertical-align:top;font-size:8.4pt}th{background:#eee}td:first-child{width:27mm}</style>"
-    return [phone, A4.replace("%s", "42.4mm").replace("font-size:8.4pt;line-height:1.25", "font-size:8pt;line-height:1.2") + now + f"<div class=g>{c[False]}{order(P)}</div>", A4.replace("%s", "49mm")  + T + WRONG, A4.replace("%s", "44mm") + wait + f"<div class=g>{c[True]}</div>"]
+    X = "<style>table{border-collapse:collapse;width:100%;margin:1mm 0 2mm}td,th{border:.6pt solid #000;padding:.8mm 1.3mm;text-align:left;vertical-align:top;font-size:8.4pt}th{background:#eee}td:first-child{width:27mm}</style>"
+    return [phone, A4 + one, A4 + X + WRONG]
 
 def make():
     old = {}
@@ -131,9 +136,9 @@ def paper(P):
     with tempfile.TemporaryDirectory() as d:
         for i, t in enumerate(pages(P)):
             open(f"{d}/{i}.html", "w", encoding="utf-8").write(t); subprocess.run(["google-chrome", "--headless", "--no-sandbox", "--disable-gpu", "--no-pdf-header-footer", f"--print-to-pdf={d}/{i}.pdf", f"{d}/{i}.html"], check=True, capture_output=True)
-        for i in range(4): assert "Pages:           1\n" in subprocess.run(["pdfinfo", f"{d}/{i}.pdf"], capture_output=True, text=True).stdout, f"page {i + 1} runs over"
-        subprocess.run(["pdfunite", *[f"{d}/{i}.pdf" for i in range(4)], f"{OUT}/{PAGE}"], check=True)
-    os.makedirs(OUT + "/sheets", exist_ok=True); [shutil.copyfile(os.path.join(ROOT, f), f"{OUT}/sheets/{n}") for n, f in SHEETS]
+        for i in range(3): assert "Pages:           1\n" in subprocess.run(["pdfinfo", f"{d}/{i}.pdf"], capture_output=True, text=True).stdout, f"page {i + 1} runs over"
+        subprocess.run(["pdfunite", *[f"{d}/{i}.pdf" for i in range(3)], f"{OUT}/{PAGE}"], check=True)
+    os.makedirs(OUT + "/sheets", exist_ok=True); [os.remove(f"{OUT}/sheets/{f}") for f in os.listdir(OUT + "/sheets") if f not in dict(SHEETS)]; [shutil.copyfile(os.path.join(ROOT, f), f"{OUT}/sheets/{n}") for n, f in SHEETS]
     shutil.copyfile(f"{OUT}/{PAGE}", H + "/PRINT_THESE_NEXT.pdf")
     with zipfile.ZipFile(ZIP, "w", zipfile.ZIP_DEFLATED) as z:
         for a, f in [(PAGE, f"{OUT}/{PAGE}")] + [("sheets/" + n, f"{OUT}/sheets/{n}") for n, _ in SHEETS] + [(os.path.join(p["folder"], p["file"]), file(p)) for p in P] + spares(): z.writestr(zipfile.ZipInfo("Print these next/" + a, (2026, 12, 24, 0, 0, 0)), open(f, "rb").read(), zipfile.ZIP_DEFLATED)
@@ -143,11 +148,27 @@ def said():
     t = re.sub(r"\s+", " ", subprocess.run(["pdftotext", "-raw", f"{OUT}/{PAGE}", "-"], capture_output=True, text=True, check=True).stdout)
     return {n: (int(m), int(g)) for n, m, g in re.findall(r"(?<![\d.])(\d{1,2}[a-e]?)\. [A-Z][^.]*?(?:\. [A-Z][^.]*?)? (\d+) minutes(?: \(\d+ h \d\d\))?, (\d+) g,", t)}
 
+def inside_faults(p):
+    """opened from the other side: what a slicer would find in the finished file. Returns (faults, size of the whole plate in mm)"""
+    import trimesh
+    s = json.loads(zipfile.ZipFile(file(p)).read("Metadata/project_settings.config")); bad = []; q = R.read(file(p)); v = np.concatenate([v for _, v, _ in q])
+    for n, a, t in q:
+        m = trimesh.Trimesh(a, t, process=True)
+        if not m.is_watertight or m.volume <= 0: bad.append(n + ": not closed")
+        if sum(b.volume > 0 for b in m.split(only_watertight=False)) != 1:          # a closed hollow inside, as in the rod of 05, has a volume below 0: that is meant
+            bad.append(n + ": more than one body in one part")
+        if abs(a[:, 2].min()) > .02: bad.append(n + ": does not stand on the bed")
+    if v[:, :2].min() < 0 or v[:, :2].max() > R.BED: bad.append("outside the bed")
+    if "X2D" not in s["printer_settings_id"] or s["curr_bed_type"] != R.PLATE: bad.append("another printer or bed plate")
+    if len(s["filament_settings_id"]) != 1 or s["filament_type"][0] != p["plastic"]: bad.append(f"plastic {s['filament_type']}")
+    if s["enable_support"] != "0": bad.append("support is on")
+    return [f"{p['file']}: {b}" for b in bad], [round(float(x), 1) for x in np.ptp(v, axis=0)]
+
 def quick():
     """without the real program: folder, list, page and zip belong together, nothing is older than its source. Returns the faults"""
     P = json.load(open(OUT + "/list.json"))["plates"]; S = said(); bad = []
     if sorted(S) != sorted(TAG): bad.append(f"the page names plates {sorted(S)}")
-    drawn = {q["tag"]: q["sha256"] for q in json.load(open(H + "/look/look.json"))}; bad += [p["file"] + ": the pictures of look/ are older, run look/make.py, then page" for p in P if not p["folder"] and drawn.get(p["tag"]) != p["sha256"]]
+    drawn = {q["tag"]: q["sha256"] for q in json.load(open(H + "/look/look.json"))}; bad += [p["file"] + ": the pictures of look/ are older, run look/make.py, then page" for p in P if p["tag"] in drawn and drawn[p["tag"]] != p["sha256"]]
     with zipfile.ZipFile(ZIP) as z:
         if len(z.namelist()) != len(P) + 1 + len(SHEETS) + len(spares()): bad.append("the zip has another number of files")
         for n, q in spares():
@@ -163,7 +184,7 @@ def quick():
     return bad
 
 def check():
-    bad = quick(); P, S = json.load(open(OUT + "/list.json"))["plates"], said()
+    bad = quick(); [bad.extend(inside_faults(p)[0]) for p in json.load(open(OUT + "/list.json"))["plates"]]; P, S = json.load(open(OUT + "/list.json"))["plates"], said()
     from concurrent.futures import ProcessPoolExecutor
     with ProcessPoolExecutor(3) as ex:
         for p, r in zip(P, ex.map(opened, map(file, P))):

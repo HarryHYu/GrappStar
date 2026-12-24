@@ -41,7 +41,7 @@ PICTURES = [
 NEW11 = ("New in round 11: the battery cells sit against a hard wall at the nose end, and a <b>soft bridge</b> behind the rear metal plate pushes it after them, so a landing can not open the contact. A <b>soft ring</b> on each cell's button covers its rim, and a <b>soft collar</b> over the battery spring lets only the spring's thin end through: a cell put in backwards can not short on the spring. "
          "The ON plug has a <b>key</b> that fits only its own socket and covers the charge socket. A <b>soft dummy</b> closes the camera's place for the first throws. The drills are printed in the black plastic too, their sleeve has a bevel inside. The tail cover has a slot beside the 2-pin socket. All calculated, nothing tested.")
 PRINT_11 = {"A_PPA-CF_real": "round11_strong_black_parts_PPA-CF", "C_PETG_case": "round11_covers_PETG", "D_TPU_nose_clamps": "round11_soft_parts_TPU", "E_PLA_augers": "round11_drills_black_PPA-CF_or_PLA", "K_PLA_key": "round11_key_PLA"}
-PULL80 = "80 N (8 kg) on the PPA-CF frame; hold 5 s. Why not more: the winch stalls at about 75 N, and at 150 N the post would see up to 24 MPa across its layers, more than the 20 it is allowed (calculated)."
+PULL80 = "80 N (8 kg) on the PPA-CF frame; hold 5 s. Why not more: the post for the rope is not made for more. At 150 N it would see up to 24 MPa across its layers, 20 is allowed (calculated). The winch itself could pull harder: only its program stops it, at 40 N, never over 50 N."
 RUN11 = [
     ("Belly cover: slide it on from the tail until it stops at the nose.", "Belly cover: slide it on from the tail until it stops at the nose; the end that stood on the printer's bed stays at the tail (the other way round it goes in too)."),
     ("Drop the spring's plate into the U rim on the front bulkhead and the contact plate into the U rim on the rear bulkhead (the rims hold them; the cells press them later).",
@@ -60,6 +60,7 @@ RUN11 = [
      "(2) DRILL: one drill on its arm, the arm in a vice, a bucket on a string 78 mm from the hinge: 2 kg is a 40 N pull, 3.8 kg a 75 N pull, ten times each. Look for white lines at the ring, the drill's thin sleeve over the paperclip: by our sums it is the first thing to break, at about 3 kg of rope pull if ONE drill holds alone, at 6 kg if both do. Write down the last weight without a white line. "
      "(3) SIDE PULL: garden bed, drills in, the scale pulls straight back; new spot, 30° to the side; three times each. Write down both. "
      "(4) ARMS: after the fifth landing, do both arms still lie at the body? If not, new round shafts (1.5 g each).</li><li>"
+     "<b>The first real pull of the winch is never on the dart:</b> a strong post, the luggage scale in the rope, nobody in line with the rope.</li><li>"
      "Then the yard tests with the whole dart: DART_PULLTEST.md"),
 ]
 SAFE11 = [                                                              # said outside the building steps (docs/safety/EVERY_BATTERY_MOMENT.md, rows 25 to 34)

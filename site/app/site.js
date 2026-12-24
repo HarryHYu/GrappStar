@@ -912,7 +912,7 @@ const bottle = x => `<path d="M${x} 6l7-14v-9h12v9l7 14v52h-26z" fill="#9fb4bf"/
 const flight = Array.from({ length: 8 }, (_, i) => `M-38 ${120 + i * 26}l76-15v8l-76 15z`).join('');
 $('#g-turn').innerHTML = `${soil}<g transform="translate(150 0)"><path d="M-8 58h16V318L0 344l-8-26z" fill="var(--rope)"/><path d="${flight}" fill="var(--rope)"/>
   <path d="M-46 58h92v10h-92z" fill="#d8b27a"/>${bottle(-34)}${bottle(8)}</g>${pull(200, 82, 378)}
-  <g font-size="20"><text x="215" y="40">1.5 kg of water as push</text><text x="402" y="89">then pull, scale</text><text x="215" y="230">10 cm screw</text></g>`;
+  <g font-size="20"><text x="215" y="40">press as the rover can</text><text x="402" y="89">then pull, scale</text><text x="215" y="230">10 cm screw</text></g>`;
 
 // the scoop: it lies on the ground, is dragged to the left and goes down as it goes
 const share = (x, y, a, o) => `<path d="M0 0L36-54L142-114L168-80Z" transform="translate(${x} ${y}) rotate(${a})" fill="var(--rope)" opacity="${o}"/>`;
@@ -1188,7 +1188,7 @@ function bite({ soil, pull }) {
 // ---------- "Would any of this help my robot?"  The numbers in HELP are written by  python3 site/src/check_physics.py --write
 // out of the reports and their programs. Do not type into the line: the check stops when it differs from the reports.
 // HELP-BEGIN
-const HELP = {rover:{m:[2,3,5,10],base:[0.2,0.24,0.3,0.4],wheel:[0.1,0.11,0.12,0.15]},turning:[0.0,0.3,0.8],locked:{m:[2,5,10,30],r:[[0.9,1.6,3.0],[0.8,1.3,2.3],[0.8,1.2,2.1],[0.8,1.0,1.8]]},firmRoll:[0.05,0.1,0.2],firmLocked:[0.3,0.5,0.8],uphill:{deg:15,f:0.65},reserve:1.5,scoop:[30.0,55.0,90.0],thrown:[0,30,55],light:{mass:0.87,line:12,winch:30,deck:40.0,way:[0.76,1.6],wayNeeded:0.5},set:{mass:0.45,winch:21},wiper:{mass:1.7,winch:50.0},screw:{loam:{m:[2.0,3.0,5.0],low:[7.0,28.0,36.0],best:[52.0,84.0,107.0],high:[104.0,109.0,116.0],two:[0.78,0.86,0.94],harsh:[0.68,0.75,0.84]},bed:{m:[2.0,3.0,5.0],low:[15.0,15.0,17.0],best:[36.0,38.0,43.0],high:[40.0,40.0,43.0],two:[0.93,0.94,0.92],harsh:[0.81,0.71,0.43]},damp:{m:[2.0,3.0,5.0],low:[19.0,19.0,20.0],best:[54.0,54.0,54.0],high:[54.0,54.0,54.0],two:[1.0,0.99,0.96],harsh:[0.94,0.82,0.51]}},lawnTurn:0.16,lift:30.0,slip:[0.04,0.1,0.2],drive:0.25,cases:{all:25,early:[6,5],scoop:[0,0],second:[2,13]},stuck:{hard:9,mud:5,loose:3,snow:3,water:2,sea:1,wood:1,unknown:1},today:{mass:6.6,line:55.0},second:[5,10,17],pass:25.0};
+const HELP = {rover:{m:[2,3,5,10],base:[0.2,0.24,0.3,0.4],wheel:[0.1,0.11,0.12,0.15]},turning:[0.0,0.3,0.8],locked:{m:[2,5,10,30],r:[[0.9,1.6,3.0],[0.8,1.3,2.3],[0.8,1.2,2.1],[0.8,1.0,1.8]]},firmRoll:[0.05,0.1,0.2],firmLocked:[0.3,0.5,0.8],uphill:{deg:15,f:0.65},reserve:1.5,scoop:[30.0,55.0,90.0],thrown:[0,30,55],light:{mass:0.87,line:12,winch:30,deck:40.0,way:[0.76,1.6],wayNeeded:0.5},set:{mass:0.45,winch:21},wiper:{mass:1.7,winch:50.0},screw:{loam:{m:[2,3,5],low:[0.0,0.0,3.0],best:[1.0,3.0,11.0],high:[7.0,19.0,49.0]},bed:{m:[2,3,5],low:[1.0,2.0,8.0],best:[5.0,13.0,25.0],high:[32.0,49.0,49.0]},damp:{m:[2,3,5],low:[19.0,19.0,20.0],best:[54.0,54.0,54.0],high:[54.0,54.0,54.0]}},lawnTurn:0.16,lift:30.0,slip:[0.04,0.1,0.2],drive:0.25,cases:{all:25,early:[6,5],scoop:[0,0],second:[2,13]},stuck:{hard:9,mud:5,loose:3,snow:3,water:2,sea:1,wood:1,unknown:1},today:{mass:6.6,line:55.0},second:[5,10,17],pass:25.0};
 // HELP-END
 
 const interp = (x, xs, ys) => { if (x <= xs[0]) return ys[0]; for (let i = 1; i < xs.length; i++) if (x <= xs[i]) return ys[i - 1] + (ys[i] - ys[i - 1]) * (x - xs[i - 1]) / (xs[i] - xs[i - 1]); return ys[ys.length - 1]; };
@@ -1226,9 +1226,9 @@ const setFirst = o => {
   const q = { ...o, ground: 'sand', up: -1 }, sandy = o.ground === 'sand', at = HELP.screw[o.ground];
   if (!sandy && !at) return null;
   const small = { extra: HELP.set.mass, winch: HELP.set.winch };
-  if (!sandy) {                                             // which hold is right only the hand test can say, so a screw is never more than "open". The limit counts with its pass mark
-    const low = Math.min(...at.low), high = Math.max(...at.high), r = weigh({ ...q, ...small, hold: [low, HELP.pass, high] }), most = limitOf({ ...q, ...small, hold: high }).share;
-    return { ...r, limit: r.limit, verdict: r.range[1] <= most ? 'open' : 'no' };
+  if (!sandy) {                                             // only the hand test can say what it holds, so a screw is never more than "open". The limit then counts with the pass mark of that test
+    const hold = [at.low, at.best, at.high].map(h => interp(o.mass, at.m, h)), r = weigh({ ...q, ...small, hold });          // at the depth to which a robot of this weight can press it
+    return r.verdict === 'no' ? r : { ...weigh({ ...q, ...small, hold: [hold[0], HELP.pass, hold[2]] }), hold, verdict: 'open' };
   }
   const r = weigh({ ...q, ...small, hold: HELP.scoop });
   return r.verdict === 'yes' ? r : { ...weigh({ ...q, extra: HELP.wiper.mass, winch: HELP.wiper.winch, hold: HELP.scoop }), big: true };
@@ -1980,7 +1980,8 @@ change();
     if (a.way === 'back') return `<b>How early you notice.</b> A wheel that only begins to slip needs a small pull. Dug in to the axles, the same robot needs about ${N(o.mass * 9.81 * HELP.turning[1])}, and its own wheels give no more than about ${N(o.mass * 9.81 * HELP.drive)} on loose ground.`;
     const way = a.way === 'none' ? a.tried : a.way, t = a.turns;
     if (!a.hold) return `<b>Neither guess.</b> Nothing we have drawn gets a grip in ${called[o.ground]}.${o.ground === 'lawn' && !o.stuck ? ` The screw needs ${HELP.lawnTurn} N m there, more than its small motor may give. A person with a crank could turn it in.` : ''}`;
-    if (way === 'screw' && a.way !== 'none') return `<b>The hold.</b> Nobody knows how deep the screw gets and what it holds there: our sums say ${N(a.hold[0])} to ${N(a.hold[2])}. If it passes its garden test with ${N(HELP.pass)}, the pull may be up to ${T(a.limit)} of the weight.`;
+    if (way === 'screw' && a.way !== 'none') return `<b>The hold.</b> Nobody knows how deep the screw gets and what it holds there: our sums say ${N(a.hold[0])} to ${N(a.hold[2])}. If it passes its garden test with ${N(HELP.pass)}, the pull may be up to ${T(a.limit)} of the weight.${o.ground === 'damp' ? ' For damp sand we only have an older sum, and it is probably too kind.' : ''}`;
+    if (way === 'screw') return `<b>How deep it gets.</b> By our sums a robot like yours can press the screw only part of the way in. There it holds about ${N(a.hold[1])}, somewhere between ${N(a.hold[0])} and ${N(a.hold[2])}. That is too little.`;
     if (way === 'today' && a.way !== 'none') return '<b>The hold.</b> It counts only if the drills get past the first 2 cm of soil, and that is an open question.';
     if (!t.need && !t.hold) return a.way === 'none' ? '<b>Neither guess.</b> Even at its good end each of them still leaves a no.' : '<b>Neither guess alone.</b> Even at its bad end each of them still leaves the same answer.';
     return t.need >= t.hold ? `<b>The pull it needs:</b> ${NEEDS(o)}.` : `<b>The hold:</b> ${way === 'today' ? 'what the drills hold, and whether they get in at all' : way === 'throw' ? 'what the small scoop holds after the little way it can dig' : 'what the scoop holds'}. Our sums say ${N(a.hold[0])} to ${N(a.hold[2])}.`;

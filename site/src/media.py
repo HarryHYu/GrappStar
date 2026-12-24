@@ -14,7 +14,7 @@ PICTURES = {
     'winch': ('photo-winch', 1600, 80), 'next_ways': ('next-ways', 1200, 84),
 }
 # film : its pictures at 24 a second (docs/media/src/farm.sh list)
-FILMS = {'cut15': 360, 'turn_dart': 168, 'turn_launcher': 168, 'a_draw': 156, 'b_shot': 144, 'c_flight': 120, 'd_righting': 192, 'e_drills': 168, 'f_pull': 168, 'g_home': 180, 'h_build_dart': 240,
+FILMS = {'cut15': 360, 'cut60': 1584, 'turn_dart': 168, 'turn_launcher': 168, 'a_draw': 156, 'b_shot': 144, 'c_flight': 120, 'd_righting': 192, 'e_drills': 168, 'f_pull': 168, 'g_home': 180, 'h_build_dart': 240,
          'i_build_launcher': 288, 'j_gears': 168, 'k_glass': 192, 'm_glass_launcher': 192}
 # second versions (the launcher on a stand-in rover, finer ground): as soon as docs/media/film/NAME2.mp4 is there it takes the place of NAME
 # g_home2 is not used: the dart is tiny in it and hardly anything moves for 5 s; g_home3 (close camera) takes its place
@@ -85,7 +85,7 @@ os.makedirs(f'{OUT}/films', exist_ok=True)
 for name in FILMS:
     src, b = source(name), f'{OUT}/films/{name}.mp4'
     if src and any(newer(f, b) for f in src) and name in SHOWN:
-        h264(src, "scale=1280:-2", b, LIMIT, sound=True)
+        h264(src, "scale=960:-2" if name == 'cut60' else "scale=1280:-2", b, 2_900_000 if name == 'cut60' else LIMIT, sound=True)      # the long one a little smaller: a host advises to stay under 50 MB in all
         j, k = f'{IN}/film/{SECOND.get(name, name)}.jpg', f'{OUT}/films/{name}.jpg'
         if name == 'turn_launcher':                                         # the launcher page shows media/launcher.webp first, so no still here (the site has a limit of 250 files)
             continue

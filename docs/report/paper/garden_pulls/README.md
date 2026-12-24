@@ -21,6 +21,8 @@ The table is read and cleaned, and the figure drawn, by the program of the garde
 
 > **After 12 rounds the program works out the 97 % range of both ratios, and if the answer is yes, no or between, we are finished. Under half way after round 12 = stop, answer: no clear difference in this ground. From half way on we pull 8 more rounds on another day, work out the same range once more from all 20, and write down that answer, also if it is still "not decided".**
 
+*Added on 24 December 2026, before any pull:* **a few pulls lost in the evening do not cost the answer.** All twelve rounds were pulled, but a film is missing, or the reader calls a pull a jerk or a stone? Then each ratio is worked out from the rounds that are whole, if there are at least 8 for each stick (GUESSED as enough). The range gets wider by itself. Under 8: do the missing rounds again. Before twelve rounds are pulled nobody looks. The reader decides without the form, so nobody can take a pull out because its number is odd. Always write how many rounds were whole.
+
 **What is "half way"? You can check it with two numbers on the page.** The program multiplies:
 
 | | Multiply | Half way or more if it is |

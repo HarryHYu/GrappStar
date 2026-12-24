@@ -172,7 +172,7 @@ def answer(good, P=()):
     return Q, "between" if (t, m) == ("less", "more") else "yes" if m == "more" else "no" if t == "less" else "muddle"
 def decide(good, P):
     """the two steps: (questions, garden, step, the pulls that were used, all lines that were used, what to say about it)"""
-    up_to = lambda v: [p for p in v if p["round"] <= STEP1]; main = [p for p in P if p["piece"] in THREE]; more = sorted({p["round"] for p in main if p["round"] > STEP1}); top = len({p["round"] for p in main if p["round"] <= STEP1}); Q, kind = answer(up_to(good), up_to(P)); said = [f"There are only {top} rounds so far. The answer counts after round {PLAN}: go on, also if it looks clear now."] if top < PLAN else []
+    up_to = lambda v: [p for p in v if p["round"] <= STEP1]; main = [p for p in P if p["piece"] in THREE]; more = sorted({p["round"] for p in main if p["round"] > STEP1}); top = len({p["round"] for p in main if p["round"] <= STEP1}); top = min(top, PLAN - 1, A.whole_rounds(up_to(main))[0]) if top >= PLAN and A.early(up_to(main)) else top; Q, kind = answer(up_to(good), up_to(P)); said = [f"There are only {top} rounds so far. The answer counts after round {PLAN}: go on, also if it looks clear now."] if top < PLAN else []
     if kind == "muddle" and top >= PLAN:
         on, w = A.goes_on(*Q); said.append(f"Not decided after round {PLAN}. {w[:1].upper() + w[1:] or 'Too few usable rounds'}. " + ("Half way or more: 8 more rounds are worth it." if on else "Under half way: stop.")); kind = kind if on else "stop"
     if kind != "muddle" or not more: 

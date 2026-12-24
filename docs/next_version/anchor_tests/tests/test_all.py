@@ -136,6 +136,13 @@ def test_scoops(tmp_path, n):
     A.chart(p, Q9, str(tmp_path / "c.png"), False); assert (tmp_path / "c.png").stat().st_size > 5000
     with pytest.raises(ValueError, match="60 to 120"): A.read(table(tmp_path, [f"dry sand,1,{n},0.1,,out,"]))
 
+def test_a_few_films_lost_in_the_evening_do_not_cost_the_answer(tmp_path):
+    """found on 24 December by two readers who played both mornings: ten whole rounds of twelve gave "No clear winner", although the screw held 1.5 times as much"""
+    T3 = (("thick stick", 5), ("long screw", 9), ("middle stick", 3)); L = lambda gone, last=12: [f"dug bed,{i},{n},{k + i / 50},,out," for i in range(1, last + 1) for n, k in T3 if (i, n) not in gone]; two = lambda *r: {(i, "middle stick") for i in r}
+    say = lambda rows: (lambda p: (A.report(p, P, False), p))(A.read(table(tmp_path, rows))[0])
+    t, p = say(L(two(7, 10))); assert "Finished after 12 rounds" in t and "in 12 of 12 rounds" in t and "in 10 of 10 rounds" in t and A.compare(p, "long screw", "middle stick")["low"] > 1
+    assert "Finished" in say(L(two(1, 2, 3, 4)))[0]; t = say(L(two(1, 2, 3, 4, 5)))[0]; assert "7 of 12 rounds, go on" in t and "winner" not in t and "times" not in t          # at least 8 whole ones for each stick
+    assert "go on" in say(L(set(), 11))[0] and "ratio" not in A.compare(say(L(set(), 11))[1], "long screw", "thick stick")                                    # eleven rounds pulled, all whole: still no look
 def test_no_answer_before_twelve_whole_rounds(tmp_path):
     """the words of the phone page and of all programs. Each ground counts alone, a round with a stone is not whole, a pull at the limit is"""
     row = lambda s, r, n, k, e="out": f"{s},{r},{n},{k if e != 'stone' else ''},,{e},"; T3 = (("thick stick", 5), ("long screw", 9), ("middle stick", 3)); R = lambda s, a, b, e="out": [row(s, i, n, k + i / 50, e) for i in range(a, b + 1) for n, k in T3]
@@ -143,7 +150,7 @@ def test_no_answer_before_twelve_whole_rounds(tmp_path):
     t, p, _ = say(R("dug bed", 1, 6)); assert t.endswith("\n  6 of 12 rounds, go on, the answer comes after round 12.") and "thick stick: 6 pulls kept." in t; assert not re.search(r" kg|times|range|WRONG|helps|middle \d", t); assert A.chart(p, P, str(tmp_path / "no.png"), False) is False and not (tmp_path / "no.png").exists() and A.whole_rounds(p) == (6, 0, 0)
     assert "\n  Ended after 6 of 12: no answer, 6 rounds kept." in say(R("dug bed", 1, 6), "# ended: Dug bed\n")[0] and "go on" in say(R("dug bed", 1, 6), "# ended: settled soil\n")[0] and "Ended after 1 of 12: no answer, 1 round kept." in say(R("dug bed", 1, 1), "# ended: dug bed\n")[0]
     t = say(R("dug bed", 1, 6) + R("settled soil", 7, 12))[0]; assert t.count("6 of 12 rounds, go on") == 2 and "Rounds 1 to 6 are missing here" in t and "Finished" not in t      # two grounds: each needs its own twelve
-    t = say(R("dug bed", 1, 11) + [row("dug bed", 12, "thick stick", 5), row("dug bed", 12, "long screw", 9, "stone")])[0]; assert "11 of 12 rounds, go on, the answer comes after round 12. 1 spoiled." in t
+    t = say(R("dug bed", 1, 11) + [row("dug bed", 12, "long screw", 9, "stone")])[0]; assert "11 of 12 rounds, go on, the answer comes after round 12. 1 spoiled." in t
     t = say(R("dug bed", 1, 11) + R("dug bed", 41, 48))[0]; assert "11 of 12" in t and "Finished" not in t
     t, p, f = say(R("dug bed", 1, 11) + R("dug bed", 12, 12, "limit"), "# ended: dug bed\n"); assert "Finished after 12 rounds" in t and "Ended" not in t and A.whole_rounds(p)[0] == 12 and A.chart(p, P, str(tmp_path / "yes.png"), False) is True
     assert A.rounds_words(4, 6) == "4 of 6 rounds, go on, the answer comes after round 6." and A.rounds_words(6, 6) == "" == A.rounds_words(13)

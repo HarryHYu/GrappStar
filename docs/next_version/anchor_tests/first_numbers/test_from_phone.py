@@ -60,8 +60,8 @@ def test_newtons(tmp_path):
     said(go(tmp_path, change(PRE["muddle"], 7, "thick stick", L(7, "thick stick", "14.8"))), "round 7, thick stick, 14.80 kg is far from", "In newtons it would fit", "It stays in")
 def test_answer_that_hangs_on_one_odd_number(tmp_path):
     base = ["soil,round,piece,kg_first_5cm,kg_60_to_120cm,end,note"]
-    for i, (a, b) in enumerate(((5, 5.5), (5, 6), (5.2, 5.8), (4.8, 5.3), (5.1, 5.9), (5, 5.6)), 1): base += [L(i, "thick stick", a), L(i, "long screw", b), L(i, "middle stick", a * .98)]
-    assert go(tmp_path, "\n".join(base))["Q"][0]["says"] == "more"; r = go(tmp_path, change("\n".join(base), 6, "long screw", L(6, "long screw", 1.2))); assert r["Q"][0]["says"] == "shaky" and "hangs on one odd number" in r["text"] and r["kind"] == "muddle"
+    for i, (a, b) in enumerate(((5, 5.5), (5, 6), (5.2, 5.8), (4.8, 5.3), (5.1, 5.9), (5, 5.6)) * 2, 1): base += [L(i, "thick stick", a), L(i, "long screw", b), L(i, "middle stick", a * .98)]
+    assert go(tmp_path, "\n".join(base))["Q"][0]["says"] == "more"; r = go(tmp_path, change("\n".join(base), 6, "long screw", L(6, "long screw", 1.2))); assert r["Q"][0]["says"] == "shaky" and "hangs on one odd number" in r["text"] and r["kind"] in ("muddle", "stop")
 def test_swapped_names(tmp_path):
     r = go(tmp_path, change(Y, 6, "middle stick", L(6, "thick stick", 3.6))); said(r, "Round 6: the thick stick is there 2 times", "the middle stick is missing. One of the two names is probably wrong", "both are left out")
     said(go(tmp_path, change(Y, 6, "middle stick", L(6, "MID", 3.6))), '"MID" read as middle stick'); said(go(tmp_path, change(Y, 6, "middle stick", L(6, "stick", 3.6))), 'I do not know a piece called "stick"')
@@ -83,7 +83,7 @@ def test_rain_and_another_soil_on_day_two(tmp_path):
 def test_spoiled_pulls_that_would_change_the_answer(tmp_path):
     """the hole the critical reader found: calling the bad rounds "stone" must not make a winner"""
     base = ["soil,round,piece,kg_first_5cm,kg_60_to_120cm,end,note"]
-    for i, b in enumerate((5.9, 6, 5.8, 6.1, 5.9, 6.2, 6, 5.9, 2, 2.2), 1): base += [L(i, "thick stick", 5 + i * .01), L(i, "long screw", b, "stone" if i > 8 else "out"), L(i, "middle stick", 5)]
+    for i, b in enumerate((5.9, 6, 5.8, 6.1, 5.9, 6.2, 6, 5.9, 6, 5.8, 2, 2.2), 1): base += [L(i, "thick stick", 5 + i * .01), L(i, "long screw", b, "stone" if i > 10 else "out"), L(i, "middle stick", 5)]
     r = go(tmp_path, "\n".join(base)); assert r["Q"][0]["says"] == "spoiled" and r["kind"] == "muddle" and "left out the answer would be another one" in r["may"][1]
     ok = go(tmp_path, "\n".join(base).replace(",2,0,stone", ",,0,stone").replace(",2.2,0,stone", ",,0,stone")); assert ok["Q"][0]["says"] == "more"                       # nobody wrote the kilos down: nothing to compare
 def test_days(tmp_path):

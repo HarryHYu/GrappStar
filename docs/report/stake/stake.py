@@ -1,5 +1,5 @@
 """A stake set by hand before the drive, pulled level at the ground: what does it hold, is it enough for a stuck 5 kg cart? Makes stake.txt.  python docs/report/stake/stake.py   (numpy, under a minute)
-CALCULATED with the project's own stick formula (kedge/soil/stick.py, Brinch Hansen 1961, its soils and its ranges) and compared with pulls of others. Nothing measured by us."""
+CALCULATED with the project's own stick formula (kedge/soil/stick.py, Brinch Hansen 1961, its soils and its ranges) and compared with pulls of others. The formula itself was lowered to 0.7 in dry sand from 14 cm on because of the check at the end of this file. Nothing measured by us."""
 import csv, os, sys; sys.dont_write_bytecode = True
 import numpy as np
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H + "/../../../kedge/soil"); import stick as K
@@ -24,10 +24,7 @@ for n in PEG:
     for k in ("sand_dry", "sand_damp"): h = tri(*H20[n, k]); say(f"  {n}, {SOIL[k]}: {100 * np.mean(h >= tri(*TURN)):.0f} / {100 * np.mean(h >= tri(*DEAD)):.0f}; " + " / ".join(f"{100 * np.mean(h > x):.0f}" for x in (1.5, 3, 5)))
 s = tri(*SCOOP); say(f"  scoop 104 g laid by hand, dry sand: {100 * np.mean(s >= tri(*TURN)):.0f} / {100 * np.mean(s >= tri(*DEAD)):.0f}; " + " / ".join(f"{100 * np.mean(s > x):.0f}" for x in (1.5, 3, 5)))
 for n in PEG: say(f"  {n} holds more than the scoop, dry sand: {100 * np.mean(tri(*H20[n, 'sand_dry']) > tri(*SCOOP)):.0f} of 100")
-say("\nCORRECTED for dry sand: pulls of others at this depth are 0.7 of our best in the middle (see CHECK), so best x 0.7, low x 0.7, high as it is")
-for n in PEG:
-    l, m, h = H20[n, "sand_dry"]; t = (.7 * l, .7 * m, h); v = tri(*t); say(f"  {n}: {t[1]:.1f} ({t[0]:.1f} to {t[2]:.1f}); enough {100 * np.mean(v >= tri(*TURN)):.0f} / {100 * np.mean(v >= tri(*DEAD)):.0f}; more than 1.5 / 3 / 5 kg: " + " / ".join(f"{100 * np.mean(v > x):.0f}" for x in (1.5, 3, 5)) + f"; more than the scoop {100 * np.mean(v > tri(*SCOOP)):.0f}")
-say("  20 mm, 25 / 30 cm deep: " + " / ".join("%.1f" % (.7 * b(L, .02)) for L in (.25, .3)))
+say("  20 mm holds in dry sand, 25 / 30 cm deep: " + " / ".join("%.1f" % b(L, .02) for L in (.25, .3)))
 say("\nBENDING when the soil gives way, middle soil: stress in MPa (mild steel bends at about 250 to 400, dry wood breaks at about 50)")
 for n, w in PEG.items():
     for k in ("sand_dry", "sand_damp", "loam_settled"): (c, p, g) = [np.mean([x[i] for x in K.soils(k, 200)]) for i in range(3)]; say(f"  {n}, {SOIL[k]}: {bend(.2, w, c, p, g) / (np.pi * w ** 3 / 32) / 1e6:.0f}")

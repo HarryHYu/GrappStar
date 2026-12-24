@@ -1,6 +1,10 @@
 # The student writes: what now?
 
-[ANSWERS.md](ANSWERS.md) is for the assistant in the chat. At the top: how to answer (three short lines, one question, no verdict without the command), which command, the days. Then for every message we could think of: what it means, the one question to ask back, the next step with its paper, and what must not be said. **Read it whole once** (about 56 kB), then answer.
+[ANSWERS.md](ANSWERS.md) is for the assistant in the chat, and it is the only page to read whole (13 kB): how to answer, which command, the days, danger, and a list of all lines. The lines themselves (what it means, the one question, the next step with its paper, what must not be said) stand in eight files by situation. Open the one that fits.
+
+**You add a line? Only in `rows.py`, then `python3 make.py`.** It finds the file by the name of the line (`garden_...`), else by its group, else `talk.md`. The list keeps under 6 kB by itself.
+
+**One file or nine? Measured on 24 December 2026,** 20 invented messages, three fresh readers each: all 60 answers right with the one file of 77 kB, all 60 with the cut one (judged by us, alone). Six fresh chats with one message each read 14 to 27 kB of it until their answer, 25 in the middle, instead of 77, all six right. Readers with 20 messages at once opened nearly everything.
 
 ## Played with invented messages, 24 December 2026
 
@@ -44,7 +48,7 @@ After the repairs nearly all 280 are found, but that only shows the repair. **Ex
 | File | What |
 |---|---|
 | `rows.py` | the lines, each with the exact words of its papers. Change them here |
-| `make.py` | writes ANSWERS.md, stops when a paper, a file or a prediction line is gone or was replaced |
+| `make.py` | writes ANSWERS.md and the files of the lines, stops when a paper, a file or a prediction line is gone or was replaced |
 | `cases.json`, `test_answers.py` | the 306 sentences and the tests |
 
 ## The first real evening, played on 24 December 2026

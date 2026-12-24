@@ -61,11 +61,11 @@ Two versions. **Do the short one, on two mornings. The long one is for another d
 **Small towel over the middle of the cord, in every pull of both mornings.** It slows the cord if something lets go.
 
 1. Hang 2 litres of water on the scale: about 2.0 kg. **The number must fall again when you lift the water a little.** It stays? That is the hold function: switch it off, or you cannot read the pull at the end. Lay the scale flat and set it to zero. Loosen a lane 20 cm deep, smooth it.
-2. Draw the order of the three from a cup, new for each round.
+2. **The order is printed, nobody draws it: round 1 locked, free, turned; 2 turned, free, locked; 3 free, locked, turned; 4 turned, locked, free; 5 as 1; 6 as 2.** Morning 2: round 7 scoop, cart; 8 cart, scoop; 9 cart, scoop; 10 scoop, cart; 11 scoop, cart. (Changed on 24 December, before any pull. Before, slips came from a cup: they blew away in two rehearsals on paper. Locked comes before free three times and after it three times, and the sticks go on and off three times, not six.)
 3. **Cart, wheels locked** (pins in, levers up): tie the cord on first, then wiggle it in to the axles, or dig slots and push the sand back. Pull level and slowly, 1 cm a second, **at least 40 cm far**. Two numbers: the **highest**, and the one **at the end** while it still moves. Stop at 15 kg.
 4. **Cart, wheels free:** turn each wheel once by hand to shake the sand out. **Put all four pins in, dig it in just as deep, and only then pull the pins out.** So both kinds get the same bed (24 December, taken over from the wheel test. Before, this page said pins out first). The same two numbers.
 5. **Scoop:** set it down on its nose and its line end, nose toward you, **straight: both sides equally high.** It tips onto one side while you pull: write T beside the number ([why](../scoop_tips/TIPS.md)). Cord 2 m: **your 1 mm line, or a cord of which 2 m get less than 2 cm longer at 5 kg. No nylon,** it snaps back. Low and level, never from the side: a line at 30 degrees costs about a third of the hold (simulated). Pull 120 cm, 1 cm a second. Highest kg between 60 and 120 cm. It only slides on top: write 0. **Stop at 7 kg.** Lay it down by hand, never drop or throw it: its nose can break (calculated).
-6. **Cart, wheels turned:** see "Wheels turned by hand" below. In every round of morning 1, order from the cup.
+6. **Cart, wheels turned:** see "Wheels turned by hand" below. In every round of morning 1. **Sticks on before you dig in,** off for locked and free.
 7. Morning 1 six rounds, morning 2 five. Fresh or freshly loosened sand each time. Then stop, good or bad. Fill the holes.
 
 | Kg | 1 | 2 | 3 | 4 | 5 | 6 | our guess |
@@ -84,7 +84,7 @@ Two versions. **Do the short one, on two mornings. The long one is for another d
 - **Never by the top of the wheel.** Who pushes there pushes the cart with the same force, about 4 kg for four wheels (calculated, `../wheel_test/turned.py`). The scale does not see it.
 - **So with sticks:** 32 cm long, one along the thick spoke of every wheel, locking pins out, free end 28 cm above the axle and 4 cm below it, a cross stick joins the two of each side. One helper turns all four. The hands need only a sixth: about 0.7 kg.
 - **Which way, how fast:** top end forward, from 10 to 2 o'clock in 4 seconds, while the cart is pulled 4 cm. **Turn the wheels a little faster than you pull:** the rim then runs 10 cm, 2.5 times as fast as the cart. Slower than the cart, and the wheels brake. One number: the highest. It rolls out by itself: 0. **Stop at 6 kg,** because the helper is near.
-- **Dry run on a smooth floor, the evening before.** D = kg to drag the cart with locked wheels. S = kg on a scale tied *behind* the cart while the helper turns the wheels and they slip on the spot. **Helper's push in the sand = 4 x (S - D) / D.** We guess 0.7 kg. Over 1.3: the helper pushes, practise again.
+- **Dry run on a smooth floor, the evening before.** D = kg to drag the cart with locked wheels. S = kg on a scale tied *behind* the cart while the helper turns the wheels and they slip on the spot. **Helper's push in the sand = 4 x (S - D) / D,** the sheet has it as a table. We guess 0.7 kg. No dry run: write 0.7 and "guess", never leave it out, else the answer is wrong in about 10 of 100, nearly always too hopeful (calculated, `push_needed.py`). Over 1.3: the helper pushes, practise again.
 - **Prediction:** on the scale 1.0 kg (0 to 3.5), with the push added **1.7 kg (0.7 to 4.2)**. The middle one of six (the two in the middle, halved) **under 2.5 kg = the door to a machine for a 3 kg rover stays open** (`../which_way/`). Between 2.1 and 2.9 it is too close to call.
 - **What it does not show:** only the first 4 cm, not the whole way out.
 
@@ -136,7 +136,7 @@ Times are from slicing programs. The second is scaled from another program, at w
 
 Tie one cord from both low front holes to one point 50 cm ahead: there the scale hooks in. Load with water bottles until **cart and load together** weigh 2, 5 and 10 kg. A very heavy board: leave out the 2 kg.
 
-**Take along:** luggage scale (none: PULL_WITHOUT_A_SCALE, folder docs/build/HAVE_IT), phone, 5 m of cord (your 1 mm line, or one of which 2 m get less than 2 cm longer at 5 kg, no nylon), ruler, stick with marks at 5, 60 and 120 cm, small spade, water bottles, tape, slips of paper and a cup, pen, the page, glasses and closed shoes for both, hat, sun cream, drinking water.
+**Take along:** luggage scale (none: PULL_WITHOUT_A_SCALE, folder docs/build/HAVE_IT), phone, 5 m of cord (your 1 mm line, or one of which 2 m get less than 2 cm longer at 5 kg, no nylon), ruler, stick with marks at 5, 60 and 120 cm, small spade, water bottles, tape, pen, slips of paper with the round and the kind for the film, the page, glasses and closed shoes for both, hat, sun cream, drinking water.
 
 ## 2. Which place
 

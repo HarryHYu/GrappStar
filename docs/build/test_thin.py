@@ -72,6 +72,22 @@ def test_the_short_forms_are_enough_for_the_programs(tmp_path):
 
 def test_the_table_for_the_helpers_push(m):
     """page 11 instead of the formula: every cell is 4 x (S - D) / D, grey where the helper pushes the cart"""
-    b = pages.PAGES[10]["body"]; t = b[b.index("S minus D<th>"):b.index("</table>", b.index("S minus D<th>"))]; D = [float(x) for x in re.findall(r"<th>D ~([\d.]+)~", t)]; rows = re.findall(r"<tr><th>~([\d.]+)~((?:<td[^>]*>~[\d.]+~)+)", t); assert len(D) == 7 and len(rows) == 6
+    b = pages.PAGES[10]["body"]; t = b[b.index("S minus D<th>"):b.index("</table>", b.index("S minus D<th>"))]; D = [float(x) for x in re.findall(r"<th>D ~([\d.]+)~", t)]; rows = re.findall(r"<tr><th>~([\d.]+)~((?:<td[^>]*>~[\d.]+~)+)", t); assert len(D) == 8 and len(rows) == 6
     for x, c in rows:
-        for d, (g, v) in zip(D, re.findall(r"<td([^>]*)>~([\d.]+)~", c)): w = 4 * float(x) / d; assert abs(float(v) - w) < .0501 and bool(g) == (w > 1.3), (x, d, v)
+        for d, (g, v) in zip(D, re.findall(r"<td([^>]*)>~([\d.]+)~", c)): w = 4 * float(x) / d; assert abs(float(v) - w) < .0501 and bool(g) == (float(v) > 1.3), (x, d, v)
+
+
+def test_the_garden_order_is_printed_once_and_the_same():
+    """nobody throws a die: the boxes of page 8 stand in the order of garden_order.py, the slips run on, each order once a morning"""
+    M = load("garden_order", R + "/docs/next_version/anchor_tests/garden_order.py"); b = pages.PAGES[7]["body"]; c = re.findall(r"<b>(THICK|LONG|MIDDLE)</b> no\. ~(\d+)~/~(\d+)~", b); D = dict(T="THICK", L="LONG", M="MIDDLE")
+    assert c == [(D[x], str(3 * r + j + 1), str(3 * r + j + 19)) for r in range(6) for j, x in enumerate(M.ORDER[r + 1])] and len({M.ORDER[r] for r in range(1, 7)}) == 6 and all(M.ORDER[r] == M.ORDER[r + 6] for r in range(1, 7))
+    assert M.SAY in open(R + "/docs/next_version/test_days/GARDEN_DAY.md", encoding="utf-8").read() and " die" not in b and " die" not in pages.PAGES[6]["body"]
+def test_one_printed_order_in_every_sand_paper():
+    """nobody draws slips on the sand. The order stands in sand_short.py, all others say the same"""
+    O = load("sand_order", R + "/docs/next_version/which_ground/sand_short.py").ORDER; rd = lambda f: open(R + "/" + f, encoding="utf-8").read(); say = lambda i: ", ".join(O[i])
+    assert ["".join(x) for x in zip(*[re.findall(r"<b>([LFT])</b> <i>", l) for l in pages.PAGES[11]["body"].split("<tr>") if " pull<td" in l])] == [O[i] for i in range(1, 7)] and sum(O[i].index("L") < O[i].index("F") for i in range(1, 7)) == 3
+    assert list(pages.ORD2) == [O[i] for i in range(7, 12)]
+    assert dict((int(a), b) for a, b in re.findall(r'(\d+): "([LFTSC]+)"', re.search(r"ORDER = \{.*?\}", rd("docs/next_version/anchor_tests/results/app.js"))[0])) == O
+    import subprocess
+    t = subprocess.check_output(["pdftotext", "-layout", R + "/docs/next_version/which_ground/SAND_DAY.pdf", "-"], text=True); L = [re.findall(r"[LFTSC](?:, [LFTSC])+", l) for l in t.splitlines()]; assert [say(i) for i in range(1, 7)] in L and [say(i) for i in range(7, 12)] in L
+    for f in ("docs/next_version/which_ground/SAND_DAY.md", "docs/next_version/test_days/SAND_DAY_PLAN.md", "docs/report/paper/CART_PAPER_PROTOCOL.md"): assert not re.search(r"order (?:of the three )?(?:comes )?from (?:a|the) cup|Toss a coin", rd(f).split("## 3")[0]), f

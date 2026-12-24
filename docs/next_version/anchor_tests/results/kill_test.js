@@ -12,7 +12,7 @@ let checks = 0; const is = (a, b, w) => { checks++; assert.deepStrictEqual(a, b,
   const settle = p => p.waitForTimeout(25), form = p => p.evaluate(() => { const v = formNow(); return JSON.stringify([v.way, v.morn, v.round, v.piece, v.kg, v.late, v.note, v.end, S.push, !!real, S.rows.length, S.rows.map(r => [r.id, r.kg_first_5cm, r.kg_60_to_120cm, r.end])]); });
   const tapT = async (p, box, t) => /way|soil|morn/.test(box) && await p.evaluate(() => { $("setup").open = true; }) || p.locator(`${box} button`, { hasText: t }).first().tap(), rows = p => p.evaluate(() => S.rows.map(r => [r.round, r.piece, r.kg_first_5cm, r.kg_60_to_120cm, r.end].join(" ")));
 
-  /* ---- 1. every key and every tap, killed at 20 random ones. The order of the pieces comes from the die or the cup */
+  /* ---- 1. every key and every tap, killed at 20 random ones. The pieces come in any order */
   for (const way of ["garden", "sand", "practice"]) {
     const c = await ctx(); let p = await open(c), n = 0, kills = 0; const at = new Set(), want = []; while (at.size < 20) at.add(2 + rnd(way === "practice" ? 60 : 110));
     const after = async () => { n++; if (!at.has(n)) return; await settle(p); const was = await form(p); p = await kill(c, p); kills++; is(JSON.parse(await form(p)), JSON.parse(was), way + ": something is missing after press " + n); };

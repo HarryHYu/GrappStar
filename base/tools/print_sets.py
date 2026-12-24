@@ -95,6 +95,37 @@ def items():
     return I
 
 
+S_DEEP = 0.4                                              # two layers of 0.2
+# The S of the strong black parts: part -> (its middle on the part, the face's direction, up of the letter, height). Found by a search over every flat face (docs/review/attack_dart11/evidence/s_faces.py):
+# at least 3 mm of air to every other part in all four states of the machine, at least 1.4 mm of plastic behind it, never looking down on the bed. The other black parts
+# (bearing keys, collar, winch gear, motor disc and ring) touch something on every face that is big enough: they get none.
+S_AT = {"launch_carriage_yoke": ((-7.5, 0.0, 94.0), (0, 0, 1), (1, 0, 0), 8.0), "launch_carriage": ((149.5, 0.0, 57.2), (0, 0, 1), (1, 0, 0), 7.5), "spring_pin": ((0.0, 39.4, 0.5), (0, 1, 0), (1, 0, 0), 6.0),
+        "launch_gear_stub": ((0.0, 0.0, 40.5), (0, 0, 1), (0, 1, 0), 8.0), "launch_sleeve": ((0.0, 0.0, 59.0), (0, 0, 1), (0, 1, 0), 8.0), "winch_shaft": ((0.0, 0.0, 19.5), (0, 0, -1), (0, 1, 0), 8.0),
+        "motor_shaft": ((0.0, 0.0, 30.5), (0, 0, 1), (0, 1, 0), 8.0), "drum_shaft": ((0.0, -11.0, 82.8), (0, -1, 0), (0, 0, 1), 7.5), "motor_pinion": ((-12.10, 5.39, 30.0), (0, 0, 1), (0.407, 0.914, 0), 5.5),
+        "motor_cover": ((-33.5, -0.4, 0.0), (0, 0, -1), (0, 1, 0), 7.0)}
+
+
+def strong_s(name, solid):
+    """The same part with a sunk S on a face that carries nothing. Only for the black files, so that a plain yoke never gets a spring by mistake. Every shape else is untouched."""
+    if name not in S_AT:
+        return solid
+    from shapely.geometry import LineString, Polygon
+    c, n, up, h = S_AT[name]
+    n, up = np.asarray(n, float), np.asarray(up, float)
+    r, w = 0.25 * h - 0.25, max(1.0, 0.14 * h)                    # two bows one over the other
+    a = [(1.15 * r * math.cos(q), 0.25 * h - 0.25 + r * math.sin(q)) for q in np.radians(np.arange(25, 271, 9))]
+    line = LineString(a + [(-x, -y) for x, y in a[::-1]]).buffer(w / 2, 8)
+    B = np.eye(4)
+    B[:3, 0], B[:3, 1], B[:3, 2], B[:3, 3] = np.cross(up, n), up, n, np.asarray(c, float) - n * S_DEEP
+    s = solid - prim.place(prim.extrude(prim.poly_cs(list(line.exterior.coords)[:-1]), S_DEEP + 0.5), B)
+    lost, want = solid.volume() - s.volume(), line.area * S_DEEP
+    assert abs(lost - want) < 0.03 * want + 0.05, (name, "the S does not lie whole on its face", lost, want)
+    B[:3, 3] = np.asarray(c, float) - n * (S_DEEP + 1.0)          # round the letter and behind it at least 1 mm of plastic is left
+    wall = prim.place(prim.extrude(prim.poly_cs(list(line.buffer(1.0).exterior.coords)[:-1]), S_DEEP + 1.0 - 0.02), B)
+    assert (wall - solid).volume() < 0.05, (name, "less than 1 mm of plastic beside or behind the S", (wall - solid).volume())
+    return s
+
+
 def _items():
     """{set: [Item]}. Every printed part of the model is in 'test' or 'motor'; the loaded ones again in 'strong'."""
     from tools import stages as S
@@ -224,6 +255,8 @@ def pack(its, brim, tries=48, name="set", material="PLA"):
     with ProcessPoolExecutor(max_workers=os.cpu_count()) as ex:
         best = min(ex.map(one_try, [(sh, s, 0) for s in range(tries)]), key=lambda r: r[:2])
     by = {it.name: it for it in its}
+    if material == "PPA-CF":                                          # packed as they were, so no part moves; only then the S goes in
+        by = {k: K.Item(k, strong_s(k, i.solid), i.print_tf, i.qty, brim=i.brim, model=i.model) for k, i in by.items()}
     out = []
     for i in range(best[0]):
         pl = K.Plate(f"{name}_{i + 1}_of_{best[0]}" if best[0] > 1 else name, material, [])

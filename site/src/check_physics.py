@@ -302,6 +302,7 @@ if not math.isclose(MP.limit(40, 9.81, 0, 2, True), 40 / 9.81 / MP.TURN[2], rel_
 hard, tryp = read('report/HOW_HARD_TO_PULL.md'), flat(open(SITE + '/try.html', encoding='utf8').read())
 if not re.search(r'\*\*1\.5 kg\*\*, careful \*\*3 kg\*\* \| 0 to 4 kg', hard) or not re.search(r'\*\*6\.5 kg\*\* \| 4 to 11\.5 kg', hard): bad9.append('HOW_HARD_TO_PULL.md has other numbers now, look at the top of try.html')
 if 'about 1.5 kg on a luggage scale, careful 3 kg.' not in tryp or 'A guess, nobody we found has measured it.' not in tryp: bad9.append('try.html does not say the first answer of HOW_HARD_TO_PULL.md')
+if '**On paper the stake wins in damp sand and in soil, clearly. In dry sand it does not: there it is about level with our light scoop' not in read('report/STAKE.md') or 'clearly wins on paper in damp sand and in soil. In dry sand it is about level with our light scoop.' not in flat(open(SITE + '/why.html', encoding='utf8').read()): bad9.append('STAKE.md and why.html do not say the same about the stake')
 print(f'where would it be a yes, and how hard must I pull: {len(bad9)} different', *bad9, sep='\n  ')
 ok = ok and not bad9
 print('all agree' if ok else 'DIFFERENT')

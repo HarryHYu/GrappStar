@@ -75,7 +75,7 @@ table{{border-collapse:collapse;width:100%}}td{{border:1px solid #8a949e;height:
 <div class="s"><h2>1. Measure the rover and write it down</h2><table>{meas}</table></div>
 <p class="f">Page 1 of 2. All numbers here are calculated from the drawings.</p></div>
 <div class="pg two"><h1>Fix it, balance it, test it</h1><p class="sub">Page 2 of 2. Step 4 needs two people.</p><div class="g s"><div><h2>2. Fix the deck (use all 11 holes)</h2><p>The deck is your drill guide. First stick it down with tape and mark the holes. <b>Battery off the rover before you drill or screw. Afterwards no screw end may point at it.</b></p><ul>
-<li><b>Plastic plate, 5 mm or thicker:</b> drill 2.5 mm and use the same small screws as everywhere (8 mm long). The head sinks into the deck and 5 mm comes out below.</li>
+<li><b>Plastic plate, 5 mm or thicker:</b> drill 2.5 mm and use the same small screws as everywhere (8 mm long). The head sinks into the deck and 5 mm comes out below. <b>11 screws on top of the launcher's 57:</b> count them first.</li>
 <li><b>Wooden plate, 18 mm or thicker:</b> the wood screws from the test board.</li>
 <li><b>Thin metal, up to 2 mm:</b> drill 3.4 mm, small screw from above, plain nut below. No nuts? Leave the launcher on its wooden board and tie the board on, as for thin wood.</li>
 <li><b>Thin wood, tubes, thick metal, round shapes:</b> leave the launcher on its wooden board. Saw the board to about 28 x 32 cm. Tie it to the rover's frame at all four corners with the strong rope, four turns each, with a knot. Screw a block of wood in front and behind so it can't slide.</li></ul><p style="margin-top:3px"><b>Test:</b> lift the launcher at the deck. The rover must come up with it, and nothing may move.</p></div>

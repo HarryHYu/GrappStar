@@ -27,7 +27,7 @@ def pdf(html, out):
     print(os.path.basename(out), subprocess.run(["pdfinfo", out], capture_output=True, text=True).stdout.split("Pages:")[1].split()[0], "pages")
 if __name__ == "__main__":
     c = json.load(open(HERE + "/checks.json")); t = open(HERE + "/GUIDE.tpl.md").read()
-    for a, b in dict(TABLE=table(), RATIOS=ratio_table(), HOURS=f"{c['slicer']['hours']:.1f}", GRAMS=f"{c['slicer']['grams']:.0f}", HSOLID=f"{c['slicer_solid']['hours']:.1f}", GSOLID=f"{c['slicer_solid']['grams']:.0f}", H2SOLID=f"{c['slicer_long_screws_solid']['hours']:.1f}", G2SOLID=f"{c['slicer_long_screws_solid']['grams']:.0f}", HOURS2=f"{c['slicer_long_screws']['hours']:.1f}", GRAMS2=f"{c['slicer_long_screws']['grams']:.0f}").items(): t = t.replace("{{" + a + "}}", b)
+    for a, b in dict(TABLE=table(), RATIOS=ratio_table(), HOURS=f"{c['slicer']['hours']:.1f}", GRAMS=f"{c['slicer']['grams']:.0f}", HSOLID=f"{c['bambu_studio']['hours']:.1f}", GSOLID=f"{c['bambu_studio']['grams']:.0f}", H2SOLID=f"{c['slicer_long_screws_solid']['hours']:.1f}", G2SOLID=f"{c['slicer_long_screws_solid']['grams']:.0f}", HOURS2=f"{c['slicer_long_screws']['hours']:.1f}", GRAMS2=f"{c['slicer_long_screws']['grams']:.0f}").items(): t = t.replace("{{" + a + "}}", b)
     open(HERE + "/GARDEN_PULL_TEST.md", "w").write(t)
     h = subprocess.run(["pandoc", "-f", "markdown-tex_math_dollars-citations-implicit_figures", "-t", "html"], input=t, capture_output=True, text=True, check=True).stdout.replace('src="img/', f'src="file://{HERE}/img/')
     import re; h = re.sub(r"<colgroup>.*?</colgroup>", "", h, flags=re.S)

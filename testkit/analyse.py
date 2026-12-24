@@ -86,7 +86,7 @@ CLEAR = 0.05                                                         # below thi
 # The first one stays as it was. Both are reported, whatever comes out.
 MAIN = {("loam_settled", "low rope", "plough", 2): 1, ("sand_dry", "low rope", "plough", 2): 2, ("sand_dry", "low rope", "scoop", 2): 2}
 # The first one was number 1 until 24 December 2026, before the first pull (number 1 ends before 5 cm: a plough cannot have dug in by then). All other comparisons are side results
-ANCHOR = dict(dart="dart", plough="printed plough", scoop="light scoop", plain="plain anchor")
+ANCHOR = dict(dart="dart", plough="printed plough", scoop="one scoop", plain="plain anchor")
 THUMB = dict(fist="under 12 kPa", thumb_easy="12 to 25 kPa", thumb_push="25 to 50 kPa", thumb_dent="50 to 100 kPa", nail="100 to 200 kPa", hard="over 200 kPa",
              loose="loose, does not stick")                         # usual field words for soils that stick (soft, firm, stiff clay); rough
 

@@ -141,7 +141,8 @@ does not run any motor now: battery unplugged, look at wires 23 and 24, then wit
 ## Step 3. Pods (DRV#1 A)
 
 1. **Open dart:** a finger on top of the deploy motor, a dot of marker on the end of its shaft. Hold `pods down` (key `1`) for 1 s: the
-   shaft turns **anticlockwise** seen from the left. `current` while it runs free: about 20 to 30 mA. Wrong way: battery
+   shaft turns **anticlockwise** seen from the left. `current` while it runs free: about 20 to 30 mA. **It turns, but `current` stays under 15 mA, or it stops by itself after 0.8 s with `draws no current`:
+   the current sensor is bridged (wire 9 on VIN-, or solder between VIN- and VIN+), not the motor wire. Battery unplugged, repair it before any other step: the stops at a blocked motor do not work.** Wrong way: battery
    unplugged, swap wires 39 / 40 at DRV#1 AOUT1 / AOUT2, never the firmware.
    The rest of this step is for the **closed dart**: key `1` swings the drills **down**. Lift the dart off the table for this: on a table the tips
    push the tail up and the numbers below come out wrong.

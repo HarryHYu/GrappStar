@@ -11,6 +11,7 @@ A fault stays on (phase `FAULT`, everything off, disarmed) until `/stop`, `/auto
 
 | What | The dart notices | The dart does | You do | Tested |
 |---|---|---|---|---|
+| The motor turns, but its current reads nothing: wire 9 on VIN-, or solder between VIN- and VIN+ of the INA219 | the same rule as the next line, 0.8 s after the start. A bridge of about 0.1 ohm or more (a very thin hair) slips through: a free motor then reads 12 to 20 mA in place of 20 to 30, and a blocked motor is not felt | the same event `... draws no current: wire open or shorted`, although the shaft turned | plug out, look between the two holes. Not a wire of the motor | logic, sim with `harness_check/shunt_bridge.py` |
 | A wire to the pods or the leg is open, or shorted | that motor alone draws under 40 % of its free current for 0.5 s (pods: 0.1 s of the first 0.3 s of the anchor) | by hand: motor off, event `... draws no current`; in a sequence: fault `NO_CURRENT` | plug out, check the two wires | logic, sim |
 | The wire pair to both drills is open | the drills alone in `drills finishing` | `NO_CURRENT` | as above. The pods are already down | logic |
 | **One** drill is dead or turns the wrong way | nothing: both share one wire pair and one reading | goes on; the anchor may end with `tail_up` | watch both screws before the first shot of the day (BENCH_TEST step 4): free current about half | no |

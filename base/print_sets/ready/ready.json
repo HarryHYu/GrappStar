@@ -2070,8 +2070,8 @@
   ],
   "log": [],
   "moved_in_program_mm": 0.0,
-  "time_h": 6.24,
-  "grams": 119.31,
+  "time_h": 6.26,
+  "grams": 119.24,
   "filament": "PPA-CF",
   "printer": "Bambu Lab X2D",
   "nozzle": "1",
@@ -2095,10 +2095,10 @@
    "bearing_key_2": 0.978,
    "launch_carriage": 0.989,
    "launch_gear_stub": 0.999,
-   "spring_pin_1": 0.995,
-   "spring_pin_2": 0.996,
-   "spring_pin_3": 0.996,
-   "spring_pin_4": 0.996
+   "spring_pin_1": 0.992,
+   "spring_pin_2": 0.992,
+   "spring_pin_3": 0.992,
+   "spring_pin_4": 0.992
   },
   "supports": {},
   "on_the_plate_mm2": {
@@ -2106,9 +2106,9 @@
    "bearing_key_2": 18.3,
    "launch_carriage": 1293.8,
    "launch_gear_stub": 2186.8,
-   "spring_pin_1": 170.3,
+   "spring_pin_1": 170.2,
    "spring_pin_2": 170.5,
-   "spring_pin_3": 169.8,
+   "spring_pin_3": 169.7,
    "spring_pin_4": 170.6
   },
   "brim": {
@@ -2190,7 +2190,7 @@
   "log": [],
   "moved_in_program_mm": 0.0,
   "time_h": 10.42,
-  "grams": 218.99,
+  "grams": 218.96,
   "filament": "PPA-CF",
   "printer": "Bambu Lab X2D",
   "nozzle": "1",
@@ -2217,10 +2217,10 @@
   },
   "supports": {},
   "on_the_plate_mm2": {
-   "launch_carriage_yoke": 3364.1,
-   "launch_sleeve": 1069.7,
+   "launch_carriage_yoke": 3364.3,
+   "launch_sleeve": 1069.8,
    "winch_collar": 978.7,
-   "winch_shaft": 429.1
+   "winch_shaft": 429.2
   },
   "brim": {
    "launch_carriage_yoke": {
@@ -2276,8 +2276,8 @@
   "warnings": [],
   "log": [],
   "moved_in_program_mm": 0.0,
-  "time_h": 5.68,
-  "grams": 119.74,
+  "time_h": 5.69,
+  "grams": 119.72,
   "filament": "PPA-CF",
   "printer": "Bambu Lab X2D",
   "nozzle": "1",
@@ -2305,7 +2305,7 @@
   "supports": {},
   "on_the_plate_mm2": {
    "drum_shaft": 333.1,
-   "motor_pinion": 621.2,
+   "motor_pinion": 621.3,
    "motor_shaft": 1193.6,
    "winch_gear": 1230.3
   },
@@ -2365,8 +2365,8 @@
   ],
   "log": [],
   "moved_in_program_mm": 0.0,
-  "time_h": 21.74,
-  "grams": 458.04,
+  "time_h": 21.8,
+  "grams": 457.92,
   "filament": "PPA-CF",
   "printer": "Bambu Lab X2D",
   "nozzle": "1",
@@ -2395,10 +2395,10 @@
    "launch_sleeve": 1.0,
    "motor_pinion": 1.003,
    "motor_shaft": 1.0,
-   "spring_pin_1": 0.995,
-   "spring_pin_2": 0.996,
-   "spring_pin_3": 0.996,
-   "spring_pin_4": 0.996,
+   "spring_pin_1": 0.992,
+   "spring_pin_2": 0.992,
+   "spring_pin_3": 0.992,
+   "spring_pin_4": 0.992,
    "winch_collar": 1.002,
    "winch_gear": 1.004,
    "winch_shaft": 0.993
@@ -2409,18 +2409,18 @@
    "bearing_key_2": 18.3,
    "drum_shaft": 333.1,
    "launch_carriage": 1293.8,
-   "launch_carriage_yoke": 3364.1,
+   "launch_carriage_yoke": 3364.3,
    "launch_gear_stub": 2186.8,
-   "launch_sleeve": 1069.7,
-   "motor_pinion": 621.2,
+   "launch_sleeve": 1069.8,
+   "motor_pinion": 621.3,
    "motor_shaft": 1193.6,
-   "spring_pin_1": 170.3,
+   "spring_pin_1": 170.2,
    "spring_pin_2": 170.5,
-   "spring_pin_3": 169.8,
+   "spring_pin_3": 169.7,
    "spring_pin_4": 170.6,
    "winch_collar": 978.7,
    "winch_gear": 1230.3,
-   "winch_shaft": 429.1
+   "winch_shaft": 429.2
   },
   "brim": {
    "bearing_key_1": {
@@ -2529,7 +2529,7 @@
   ],
   "bad": [],
   "prusaslicer": {
-   "time_h": 20.98,
+   "time_h": 21.0,
    "grams": 496.6
   }
  },
@@ -2551,7 +2551,7 @@
   "log": [],
   "moved_in_program_mm": 0.0,
   "time_h": 5.31,
-  "grams": 117.96,
+  "grams": 117.95,
   "filament": "PPA-CF",
   "printer": "Bambu Lab X2D",
   "nozzle": "1",
@@ -2577,7 +2577,7 @@
   },
   "supports": {},
   "on_the_plate_mm2": {
-   "motor_cover": 3327.4,
+   "motor_cover": 3327.2,
    "motor_disc": 1323.4,
    "motor_puck": 1214.6
   },
@@ -2591,7 +2591,7 @@
   ],
   "bad": [],
   "prusaslicer": {
-   "time_h": 4.68,
+   "time_h": 4.7,
    "grams": 127.1
   }
  }

@@ -14,7 +14,7 @@ For us, not for the reader. 24 December 2026. MEASURED = by others. CALCULATED =
 | 5 % high, cord half as much | GUESSED | [RIBS.md](../RIBS.md), [rib_ring](../rib_ring/README.md) |
 | 28 and 18 mm deep | MEASURED | Harbin 2013, figure 5a, at 60 % slip, read off |
 | Before one full turn | CALCULATED | with ribs 0.1 to 0.2 turns, smooth 1 to 1.5, from under 0.1 to 6: [POINT_OF_NO_RETURN](../../who_gets_stuck/point_of_no_return/POINT_OF_NO_RETURN.md). Our two sums disagree, up to a few turns |
-| 18 times, 2.6 s, 17 and 15 | COUNTED by us in open recordings | [REAL_SLIP](../../../../jetson_smart/REAL_SLIP.md). Way back: true speed while the wheels turned backward, 10 s at most: over 0.5 m in 15 of 17 |
+| 26, 23, 3 turns, 0.7 turns | COUNTED by us in open recordings | [HOW_LONG_SPIN](../../../../jetson_smart/HOW_LONG_SPIN.md). Before: "18 times, 17 back, 15 over half a metre". That count missed the case that never got out |
 | Over 0.13, 0.04 to 0.13 | CALCULATED | tangent of 7.5 and 2.5 degrees. Pull on the level = slope is only nearly the same: on a slope the weight moves to the rear wheels |
 | 3.5 degrees wrong at most | CALCULATED | largest error 0.060 on the wheels it was fitted to |
 | Earlier version wrong | our own | [WHERE_89](../WHERE_89.md) |

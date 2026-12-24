@@ -7,7 +7,7 @@
  7 same  | three springs: energy, speed | theirs 14.8 J, 7.17 m/s | mine 14.8 J, 7.19 m/s
  8 same  | distance with 3 springs, no line, no air, from 0.55 m (theirs with line) | theirs 4.8 m, 0.88 s | mine 5.7 m, 0.94 s (upper bound; the difference must be line and drum)
  9 same  | mass that 38 N pull up 30 degrees, drag 0.2 | theirs about 6 kg | mine 5.8 kg
-10 same  | force on each stop at 75 N: moment 2.89 N m an arm at 14.7 mm | theirs about 197 N | mine 197 N
+10 same  | force on each stop at 75 N: moment 2.89 N m an arm at 14.6 mm | theirs about 198 N | mine 198 N
 11 same  | main shaft: 103 N x 50 mm x 26/40 | theirs 3.3 N m | mine 3.35 N m
 12 same  | true rate behind 10/10, 20/20, 30/30, 27/30 | theirs 69, 83, 88 to 100 %, 74 to 98 % | mine 69 to 100, 83 to 100, 88 to 100, 73 to 98
 13 same  | tipping pull, balance point midway, line at 0.55 m, 6 kg launcher | theirs 22, 27, 40, 53 N | mine 24, 29, 43, 56 N

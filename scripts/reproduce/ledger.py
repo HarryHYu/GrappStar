@@ -77,8 +77,9 @@ def claims(F):
         return [f"{q[3]} N (3 kg rover), {q[5]} N (5 kg), {q[10]} N (10 kg) and {q[15]} N (15 kg)", f"a 5 kg rover would tip onto its nose at {q[5]} N", f"a 5 kg rover tips at {q[5]} N"]
 
     def hops():
-        q = F.json("docs/rover/sums/recoil.json")["rover"]; h = max(v[k] for n, v in q.items() if n.split("_", 1)[1] in ("1_locked", "2_locked", "3_locked", "1_rolling", "2_rolling", "3_rolling") for k in v if k.startswith("hop"))
-        return ["a wheel hops less than 1 cm" if h < 10 else f"a wheel hops {h:.0f} mm"]
+        q = F.json("docs/rover/sums/recoil.json")["rover"]; r = F.json("docs/rover/sums/rule12.json"); hop = lambda v: max(v[k] for k in v if k.startswith("hop"))  # noqa: E731
+        level = max(hop(v) for n, v in q.items() if "slope" not in n); steep = max([hop(v) for n, v in q.items() if "slope" in n] + [hop(v) for n, v in r.items() if re.search(r"_(120|135)_slope20", n)])      # 12 cm or more ahead of the rear axle: the rule
+        return [f"a wheel hops about {level / 10:.0f} cm at most on level ground, and up to {steep / 10:.1f} cm on a 20 degree slope (3 kg rover, three springs)"]
 
     def need():
         t = F.text(W + "which_ground/pull_check/table.txt"); q = {}
@@ -110,15 +111,14 @@ def claims(F):
         return [f"a factor of 1.5 in {a[1]} % of cases, 25 % more in only {a[0]} %", f"0 of 10 still allows a true rate of {f[0]} %"]
 
     def redo():
-        t = F.text("docs/review/peer_review/sums/redo.txt"); a = re.search(r"mine 5 s if every turn bites; 9 to 15 s means only (\d+) to (\d+) %", t).groups(); s = re.search(r"at 14\.7 mm \| [^|]*\| mine (\d+) N", t)[1]; h = float(re.search(r"stop at 39 N on the PLA frame: (\d+) %", t)[1])
-        return [f"only {a[0]} to {a[1]} % of each turn counts", f"2.89 / 0.0147 = {s} N", "about half of all gardens would show only" if 40 <= h <= 60 else f"{h} % of all gardens"]
+        t = F.text("docs/review/peer_review/sums/redo.txt"); a = re.search(r"mine 5 s if every turn bites; 9 to 15 s means only (\d+) to (\d+) %", t).groups(); s = re.search(r"at 14\.6 mm \| [^|]*\| mine (\d+) N", t)[1]; h = float(re.search(r"stop at 39 N on the PLA frame: (\d+) %", t)[1])
+        return [f"only {a[0]} to {a[1]} % of each turn counts", f"2.89 / 0.0146 = {s} N", "about half of all gardens would show only" if 40 <= h <= 60 else f"{h} % of all gardens"]
 
     def old_law():
         t = F.text("docs/review/second_sums/a_out.txt") + F.text("docs/review/second_sums/e_out.txt"); n = re.search(r"\(302 mm, 38\.4 N\): stated ([\d.]+) N", t)[1]; return [f"gave {n} N at 302 millimetres"]
 
     def strong():
         d = F.json("kedge/phys37/calc37.json"); n = d["stop_loads"]["v37"]["75N"]["stop_N"]; t = json.dumps(d); a = re.search(r'"SF_vs_20_interlayer": ([\d.]+)', t)[1]; b = re.search(r'"SF_vs_20_interlayer_pinned": ([\d.]+)', t)[1]; m = re.search(r'"75 N tow \(design\)": ([\d.]+)', t)[1]
-        n = 197 if abs(n - 197) <= 2.5 else n          # the program throws random points into the contact without a fixed start: 197 to 199 from run to run
         return [f"each stop would take about {n:.0f} N", f"factor {b} to {a} at 75 N", f"At 75 N each arm carries a moment of {m} N m"]
 
     def mass():

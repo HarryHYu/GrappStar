@@ -33,7 +33,7 @@ bench($('.bench'), 'dart');
       <circle cx="${rx}" cy="${POST[1]}" r="4" fill="#1b0d06" stroke="var(--rope)" stroke-width="2"/>
       ${old ? `<circle cx="${ax}" cy="${ay}" r="${7 + F / 75 * 5}" fill="none" stroke="#ff9d7a" stroke-width="2.4"/>` : `<circle cx="${sx}" cy="${sy}" r="6" fill="#1b0d06" stroke="#f0d489" stroke-width="2.4"/>`}
       <g font-size="var(--ts)" class="tags"><text x="${old ? 20 : 122}" y="72">soil pushes back</text><text x="222" y="-30" text-anchor="end">to the rover</text></g>`;
-    $('#r-stop').textContent = old ? '0 N' : Math.round(F * 197 / 75) + ' N';
+    $('#r-stop').textContent = old ? '0 N' : Math.round(F * 198 / 75) + ' N';
     $('#r-motor').textContent = old ? (F * .9 / 49).toFixed(1) + ' N m' : '0.00 N m';
     $('#r-motor').parentElement.classList.toggle('bad', old && F * .9 / 49 > .21);
     say.textContent = old

@@ -197,7 +197,7 @@ def work():
     say("times heavier than the 2025 launcher", 6.0 / .543, "11 times")
 
     # in the parts about the machine --------------------------------------------------------------------------
-    say("torque at one stop of the arms", 197 * .0147, "2.9 N m")
+    say("torque at one stop of the arms", 198 * .0146, "2.9 N m")
     say("drum radius with 9 m of line", math.sqrt(20 ** 2 + (29 ** 2 - 20 ** 2) * 9 / 12), "27 mm")
     win = d["best"]["0.5"]["range_m"] - s34["range_m"]
     assert 0 <= win < .10, "the guide says: the best angle would throw less than 10 cm further"

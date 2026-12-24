@@ -1,0 +1,2427 @@
+{
+".: python3 docs/next_version/light_launcher/round2/steep.py": {
+"seconds": 103,
+"saved": [
+"docs/next_version/light_launcher/round2/steep.txt"
+],
+"from": {
+"docs/next_version/light_launcher/round2/curves.npz": "f17493fbfe13d191",
+"docs/next_version/light_launcher/round2/how_far.py": "f197b518959316bc",
+"docs/next_version/light_launcher/round2/steep.py": "6c53746450895dcf",
+"docs/next_version/light_launcher/round2/throw.py": "3221fe5e0a8fce25"
+}
+},
+".: python3 docs/next_version/system_sum/compare.py": {
+"seconds": 0,
+"saved": [
+"docs/next_version/system_sum/compare.json",
+"docs/next_version/system_sum/compare.txt"
+],
+"from": {
+"docs/next_version/system_sum/compare.py": "40777dffad5ec478",
+"docs/next_version/system_sum/system.py": "1639011911ed8915"
+}
+},
+".: python3 docs/next_version/system_sum/dig.py": {
+"seconds": 13,
+"saved": [
+"docs/next_version/one_scoop/dig.json",
+"docs/next_version/system_sum/dig.txt"
+],
+"from": {
+"docs/next_version/anchor_a/sums/dragsim.py": "e1d4499f0e7973f4",
+"docs/next_version/anchor_a/sums/soils.py": "a56d75d1a1446d9d",
+"docs/next_version/anchor_c/cad.py": "02ab87673b929e99",
+"docs/next_version/anchor_c/design.py": "248792f20ee580e3",
+"docs/next_version/anchor_c/dragsim.py": "8c0a3922762b5119",
+"docs/next_version/light_launcher/round2/way.py": "e3ffdc55b44c1880",
+"docs/next_version/one_scoop/nose_cost.py": "cfd8485a757117a9",
+"docs/next_version/one_scoop/scoop_cad.py": "e2272a8e0478de83",
+"docs/next_version/one_scoop/shape.py": "e031dd3f389cbd58",
+"docs/next_version/one_scoop/smallest.py": "c1dce79025ce379a",
+"docs/next_version/one_scoop/strength.py": "e0b6c249279dab11",
+"docs/next_version/one_scoop/swap.py": "2228372d67dadf6d",
+"docs/next_version/system_sum/dig.py": "e499c83191b3ee62"
+}
+},
+".: python3 docs/next_version/system_sum/how_far_check.py": {
+"seconds": 7,
+"saved": [
+"docs/next_version/system_sum/how_far_check.txt"
+],
+"from": {
+"docs/next_version/anchor_a/sums/dragsim.py": "e1d4499f0e7973f4",
+"docs/next_version/anchor_a/sums/soils.py": "a56d75d1a1446d9d",
+"docs/next_version/anchor_c/cad.py": "02ab87673b929e99",
+"docs/next_version/anchor_c/design.py": "248792f20ee580e3",
+"docs/next_version/anchor_c/dragsim.py": "8c0a3922762b5119",
+"docs/next_version/light_launcher/round2/way.py": "e3ffdc55b44c1880",
+"docs/next_version/one_scoop/nose_cost.py": "cfd8485a757117a9",
+"docs/next_version/one_scoop/scoop_cad.py": "e2272a8e0478de83",
+"docs/next_version/one_scoop/shape.py": "e031dd3f389cbd58",
+"docs/next_version/one_scoop/smallest.py": "c1dce79025ce379a",
+"docs/next_version/one_scoop/strength.py": "e0b6c249279dab11",
+"docs/next_version/one_scoop/swap.py": "2228372d67dadf6d",
+"docs/next_version/scoop_tips/missions.json": "f9c4c920a7ddf77a",
+"docs/next_version/system_sum/dig.py": "e499c83191b3ee62",
+"docs/next_version/system_sum/how_far_check.py": "3d2dfe7280aafee0"
+}
+},
+".: python3 docs/next_version/system_sum/how_far_own.py": {
+"seconds": 10,
+"saved": [
+"docs/next_version/system_sum/how_far_own.txt"
+],
+"from": {
+"docs/next_version/anchor_a/sums/dragsim.py": "e1d4499f0e7973f4",
+"docs/next_version/anchor_a/sums/soils.py": "a56d75d1a1446d9d",
+"docs/next_version/anchor_c/cad.py": "02ab87673b929e99",
+"docs/next_version/anchor_c/design.py": "248792f20ee580e3",
+"docs/next_version/anchor_c/dragsim.py": "8c0a3922762b5119",
+"docs/next_version/light_launcher/round2/way.py": "e3ffdc55b44c1880",
+"docs/next_version/one_scoop/nose_cost.py": "cfd8485a757117a9",
+"docs/next_version/one_scoop/scoop_cad.py": "e2272a8e0478de83",
+"docs/next_version/one_scoop/shape.py": "e031dd3f389cbd58",
+"docs/next_version/one_scoop/smallest.py": "c1dce79025ce379a",
+"docs/next_version/one_scoop/strength.py": "e0b6c249279dab11",
+"docs/next_version/one_scoop/swap.py": "2228372d67dadf6d",
+"docs/next_version/system_sum/dig.py": "e499c83191b3ee62",
+"docs/next_version/system_sum/how_far_own.py": "fff22555d40efd19"
+}
+},
+".: python3 docs/next_version/system_sum/reached.py": {
+"seconds": 20,
+"saved": [
+"docs/next_version/system_sum/reached.json",
+"docs/next_version/system_sum/reached.txt"
+],
+"from": {
+"docs/next_version/system_sum/reached.py": "c53e19b5eaf31b00",
+"docs/next_version/system_sum/system.py": "1639011911ed8915"
+}
+},
+".: python3 docs/next_version/system_sum/reached_harsh.py": {
+"seconds": 12,
+"saved": [
+"docs/next_version/system_sum/reached_harsh.json",
+"docs/next_version/system_sum/reached_harsh.txt"
+],
+"from": {
+"docs/next_version/system_sum/reached.py": "c53e19b5eaf31b00",
+"docs/next_version/system_sum/reached_harsh.py": "574667f4c98c127f",
+"docs/next_version/system_sum/system.py": "1639011911ed8915"
+}
+},
+".: python3 docs/next_version/system_sum/system.py": {
+"seconds": 0,
+"saved": [
+"docs/next_version/system_sum/system.json",
+"docs/next_version/system_sum/system.txt"
+],
+"from": {
+"docs/next_version/system_sum/system.py": "1639011911ed8915"
+}
+},
+".: python3 docs/next_version/wheel_test/predict.py": {
+"seconds": 50,
+"saved": [
+"docs/next_version/wheel_test/predict.txt"
+],
+"from": {
+"docs/next_version/wheel_test/predict.py": "3598b665355263e0",
+"docs/next_version/which_ground/pull_check/own_pull.py": "fa8f3ea7c5328c1d"
+}
+},
+".: python3 docs/review/attack_dart/evidence/bite_compare.py": {
+"seconds": 3,
+"saved": [
+"docs/review/attack_dart/evidence/bite_compare.txt",
+"docs/review/attack_dart/evidence/bite_own.json"
+],
+"from": {
+"docs/review/attack_dart/evidence/bite_compare.py": "8ae58307e2e65aa2",
+"docs/review/attack_dart/evidence/bite_own.py": "bed8bbebec654d8b",
+"docs/review/attack_dart/evidence/tip_push.py": "8a66998166869807",
+"kedge/out38/cover_belly.stl": "c3bb4383710e90da",
+"kedge/out38/drill_leg_L_auger.stl": "4a10d47ac863314e",
+"kedge/out38/frame.stl": "1419e129e9e8a88d",
+"kedge/out38/nose.stl": "abbf7a6ef1d6ca88",
+"kedge/out38/parts.json": "1881b762c8b0f801",
+"kedge/out38/righting_leg.stl": "64159f96168173d2",
+"kedge/out38/tail_plate.stl": "d19301d5b0be01ce"
+}
+},
+".: python3 docs/review/attack_dart/evidence/bite_own.py": {
+"seconds": 1,
+"saved": [
+"docs/review/attack_dart/evidence/bite_own.json",
+"docs/review/attack_dart/evidence/bite_own.txt"
+],
+"from": {
+"docs/review/attack_dart/evidence/bite_own.py": "bed8bbebec654d8b",
+"kedge/out38/drill_leg_L_auger.stl": "4a10d47ac863314e"
+}
+},
+".: python3 docs/review/attack_dart/evidence/hub_ring.py": {
+"seconds": 148,
+"saved": [
+"docs/review/attack_dart/evidence/hub_ring.json",
+"docs/review/attack_dart/evidence/hub_ring.txt"
+],
+"from": {
+"docs/review/attack_dart/evidence/hub_ring.py": "66483bbff072fb18",
+"kedge/phys38/calc37.json": "708fc6bcf67c2585"
+}
+},
+".: python3 docs/review/attack_dart/evidence/landing.py": {
+"seconds": 76,
+"saved": [
+"docs/review/attack_dart/evidence/landing.json",
+"docs/review/attack_dart/evidence/landing.txt"
+],
+"from": {
+"docs/review/attack_dart/evidence/landing.py": "b8bbbd917a5f2e5b"
+}
+},
+".: python3 docs/review/attack_dart/evidence/landing_real.py": {
+"seconds": 63,
+"saved": [
+"docs/review/attack_dart/evidence/landing_real.json",
+"docs/review/attack_dart/evidence/landing_real.txt"
+],
+"from": {
+"docs/review/attack_dart/evidence/landing.py": "b8bbbd917a5f2e5b",
+"docs/review/attack_dart/evidence/landing_real.py": "41db651bb95b1fa6"
+}
+},
+".: python3 docs/review/attack_dart/evidence/pull_angle.py": {
+"seconds": 6,
+"saved": [
+"docs/review/attack_dart/evidence/pull_angle.json",
+"docs/review/attack_dart/evidence/pull_angle.txt"
+],
+"from": {
+"docs/review/attack_dart/evidence/pull_angle.py": "963ce69729bef271",
+"kedge/soil/dart_hold.py": "3a80916406536be0",
+"kedge/soil/soil.py": "7ffb45ebd5a19e30"
+}
+},
+".: python3 docs/review/attack_dart/evidence/sums.py": {
+"seconds": 49,
+"saved": [
+"docs/review/attack_dart/evidence/sums.txt"
+],
+"from": {
+"docs/review/attack_dart/evidence/hub_ring.py": "66483bbff072fb18",
+"docs/review/attack_dart/evidence/landing.py": "b8bbbd917a5f2e5b",
+"docs/review/attack_dart/evidence/sums.py": "7b4da3f26bdf9596",
+"kedge/out38/camera.stl": "1b253ff826238030",
+"kedge/out38/cell_1.stl": "05bb2fc9950c9d42",
+"kedge/out38/cell_2.stl": "3ac67a86196bf8ee",
+"kedge/out38/contacts_front_spring.stl": "93796a309daa6efb",
+"kedge/out38/contacts_rear_plate.stl": "3df177b16ccf2d39",
+"kedge/out38/drill_leg_L_auger.stl": "4a10d47ac863314e",
+"kedge/out38/nose.stl": "abbf7a6ef1d6ca88",
+"kedge/phys38/calc37.json": "708fc6bcf67c2585",
+"kedge/phys38/flight37.json": "f682838b0e46cc07"
+}
+},
+".: python3 docs/review/attack_dart/evidence/sums2.py": {
+"seconds": 19,
+"saved": [
+"docs/review/attack_dart/evidence/sums2.txt"
+],
+"from": {
+"docs/review/attack_dart/evidence/sums2.py": "2f87e37149a8ed9c",
+"docs/review/attack_dart/evidence/warp.py": "f3d31ebf70975b4b",
+"kedge/out38/cap_L.npz": "e99ab26880cfbbbe",
+"kedge/out38/cover_belly.stl": "c3bb4383710e90da",
+"kedge/out38/frame.npz": "765b810be3ce0540",
+"kedge/out38/inserts.npz": "55842014669562a0",
+"kedge/out38/leg_carrier.npz": "d0ad99e4340b047e",
+"kedge/out38/parts.json": "1881b762c8b0f801",
+"kedge/out38/screws.npz": "f2ddc47476f23cc6",
+"kedge/out38/tail_plate.npz": "d1c6f5f78ac051f0"
+}
+},
+".: python3 docs/review/attack_dart/evidence/tip_push.py": {
+"seconds": 4,
+"saved": [
+"docs/review/attack_dart/evidence/tip_push.txt"
+],
+"from": {
+"docs/review/attack_dart/evidence/tip_push.py": "8a66998166869807",
+"kedge/out38/cover_belly.stl": "c3bb4383710e90da",
+"kedge/out38/frame.stl": "1419e129e9e8a88d",
+"kedge/out38/nose.stl": "abbf7a6ef1d6ca88",
+"kedge/out38/parts.json": "1881b762c8b0f801",
+"kedge/out38/righting_leg.stl": "64159f96168173d2",
+"kedge/out38/tail_plate.stl": "d19301d5b0be01ce"
+}
+},
+".: python3 docs/review/attack_dart/evidence/warp.py": {
+"seconds": 46,
+"saved": [
+"docs/review/attack_dart/evidence/warp.json",
+"docs/review/attack_dart/evidence/warp.txt"
+],
+"from": {
+"docs/review/attack_dart/evidence/warp.py": "f3d31ebf70975b4b",
+"kedge/out38/parts.json": "1881b762c8b0f801"
+}
+},
+".: python3 docs/review/attack_dart/evidence/warp_fat.py": {
+"seconds": 179,
+"saved": [
+"docs/review/attack_dart/evidence/warp_fat.txt"
+],
+"from": {
+"docs/review/attack_dart/evidence/warp.py": "f3d31ebf70975b4b",
+"docs/review/attack_dart/evidence/warp_fat.py": "dc5547d07d7a909d",
+"kedge/out38/parts.json": "1881b762c8b0f801"
+}
+},
+"base/physics: python3 backstop.py": {
+"seconds": 0,
+"saved": [
+"base/out/d51/physics/backstop.json"
+],
+"from": {
+"base/cad/__init__.py": "e3b0c44298fc1c14",
+"base/cad/lib/__init__.py": "015230e1f87c0f21",
+"base/cad/lib/bearings.py": "734ddccc72cda517",
+"base/cad/lib/clips.py": "ef54c26c8398a4a4",
+"base/cad/lib/core.py": "d29aa0a4c6add2cc",
+"base/cad/lib/fasteners.py": "208048c6a4274ab1",
+"base/cad/lib/fits.py": "bd72e1f9cc065d1a",
+"base/cad/lib/gears.py": "6d07a0906a1b10ef",
+"base/cad/lib/prim.py": "d7ee3255a205bf16",
+"base/cad/lib/switch.py": "8ca3fc34921b0ebd",
+"base/cad/lib/tf.py": "7ea7bc18d0de2c7d",
+"base/cad/parts/launch.py": "c32154d9aa4d34b6",
+"base/cad/parts/launch_aim.py": "9463362e3d71bb80",
+"base/cad/parts/launch_d54.py": "9bc4341399b36067",
+"base/cad/parts/launch_gears.py": "af2741b9071f5cd2",
+"base/cad/parts/launch_guard.py": "590308836a4799d4",
+"base/cad/parts/launch_kin.py": "0f044abf21778352",
+"base/cad/parts/launch_line.py": "7c00d8771a6fa056",
+"base/cad/parts/launch_muzzle.py": "a2a5b6982e16c2f6",
+"base/cad/parts/launch_stop.py": "3b431a8623a35551",
+"base/cad/parts/launch_switch.py": "9f9cd8855d50ea3a",
+"base/physics/backstop.py": "387c821a1890fc3b",
+"base/spec/params.py": "06cfb026698da8a1",
+"base/tools/__init__.py": "e3b0c44298fc1c14",
+"base/tools/params.py": "841d5244638a2452",
+"base/tools/params_stub.py": "6fdc8bb699a930fd"
+}
+},
+"base/physics: python3 d51.py": {
+"seconds": 47,
+"saved": [
+"base/out/d51/physics/RANGE_NOTE.md",
+"base/out/d51/physics/d51_physics.json"
+],
+"from": {
+"base/cad/__init__.py": "e3b0c44298fc1c14",
+"base/cad/lib/__init__.py": "015230e1f87c0f21",
+"base/cad/lib/bearings.py": "734ddccc72cda517",
+"base/cad/lib/clips.py": "ef54c26c8398a4a4",
+"base/cad/lib/core.py": "d29aa0a4c6add2cc",
+"base/cad/lib/fasteners.py": "208048c6a4274ab1",
+"base/cad/lib/fits.py": "bd72e1f9cc065d1a",
+"base/cad/lib/gears.py": "6d07a0906a1b10ef",
+"base/cad/lib/prim.py": "d7ee3255a205bf16",
+"base/cad/lib/switch.py": "8ca3fc34921b0ebd",
+"base/cad/lib/tf.py": "7ea7bc18d0de2c7d",
+"base/cad/parts/__init__.py": "e3b0c44298fc1c14",
+"base/cad/parts/_frame_ebay.py": "86e1df7589f64cfe",
+"base/cad/parts/_frame_ebay_d51.py": "bc586bbe6e361462",
+"base/cad/parts/_frame_util.py": "f38b87659f1745b4",
+"base/cad/parts/hardware.py": "9805ca4a39ce5772",
+"base/cad/parts/launch.py": "c32154d9aa4d34b6",
+"base/cad/parts/launch_aim.py": "9463362e3d71bb80",
+"base/cad/parts/launch_d54.py": "9bc4341399b36067",
+"base/cad/parts/launch_dart_v37.json": "0c66f5ab97bef661",
+"base/cad/parts/launch_dart_v37_solid.npz": "36ebfe93e42ae982",
+"base/cad/parts/launch_gears.py": "af2741b9071f5cd2",
+"base/cad/parts/launch_guard.py": "590308836a4799d4",
+"base/cad/parts/launch_kin.py": "0f044abf21778352",
+"base/cad/parts/launch_line.py": "7c00d8771a6fa056",
+"base/cad/parts/launch_muzzle.py": "a2a5b6982e16c2f6",
+"base/cad/parts/launch_stop.py": "3b431a8623a35551",
+"base/cad/parts/launch_switch.py": "9f9cd8855d50ea3a",
+"base/cad/parts/motor.py": "f3ea3a70d0e20af0",
+"base/cad/parts/rig.py": "39f9b0d3970bf3fe",
+"base/cad/parts/winch.py": "c71306deb55be4f8",
+"base/physics/common.py": "cc36e9877625bf52",
+"base/physics/d51.py": "bcadd22860226f5c",
+"base/physics/flight.py": "08772121812daebe",
+"base/physics/launcher.py": "3ed51de566fa6f05",
+"base/physics/motor_chain.py": "73df92debb1744d4",
+"base/physics/payout.py": "ca2c03949f43649a",
+"base/physics/spec_bridge.py": "1046c1de386565ce",
+"base/spec/params.py": "06cfb026698da8a1",
+"base/tools/__init__.py": "e3b0c44298fc1c14",
+"base/tools/params.py": "841d5244638a2452",
+"base/tools/params_stub.py": "6fdc8bb699a930fd"
+}
+},
+"base/physics: python3 holds.py": {
+"seconds": 0,
+"saved": [
+"base/out/d51/physics/holds.json"
+],
+"from": {
+"base/cad/__init__.py": "e3b0c44298fc1c14",
+"base/cad/lib/__init__.py": "015230e1f87c0f21",
+"base/cad/lib/clips.py": "ef54c26c8398a4a4",
+"base/cad/lib/core.py": "d29aa0a4c6add2cc",
+"base/cad/lib/fasteners.py": "208048c6a4274ab1",
+"base/cad/lib/fits.py": "bd72e1f9cc065d1a",
+"base/cad/lib/gears.py": "6d07a0906a1b10ef",
+"base/cad/lib/prim.py": "d7ee3255a205bf16",
+"base/cad/lib/switch.py": "8ca3fc34921b0ebd",
+"base/cad/lib/tf.py": "7ea7bc18d0de2c7d",
+"base/cad/parts/launch.py": "c32154d9aa4d34b6",
+"base/cad/parts/launch_aim.py": "9463362e3d71bb80",
+"base/cad/parts/launch_d54.py": "9bc4341399b36067",
+"base/cad/parts/launch_dart_v37.json": "0c66f5ab97bef661",
+"base/cad/parts/launch_gears.py": "af2741b9071f5cd2",
+"base/cad/parts/launch_guard.py": "590308836a4799d4",
+"base/cad/parts/launch_kin.py": "0f044abf21778352",
+"base/cad/parts/launch_line.py": "7c00d8771a6fa056",
+"base/cad/parts/launch_muzzle.py": "a2a5b6982e16c2f6",
+"base/cad/parts/launch_stop.py": "3b431a8623a35551",
+"base/cad/parts/launch_switch.py": "9f9cd8855d50ea3a",
+"base/cad/parts/motor.py": "f3ea3a70d0e20af0",
+"base/cad/parts/winch.py": "c71306deb55be4f8",
+"base/out/d51/physics/d51_physics.json": "3e84bcb75e0874b9",
+"base/out/d51/physics/stand_lean.json": "0f48a660c7be7396",
+"base/physics/holds.py": "14ca554950dd1dcd",
+"base/spec/params.py": "06cfb026698da8a1",
+"base/tools/__init__.py": "e3b0c44298fc1c14",
+"base/tools/params.py": "841d5244638a2452",
+"base/tools/params_stub.py": "6fdc8bb699a930fd"
+}
+},
+"base/physics: python3 kick.py": {
+"seconds": 132,
+"saved": [
+"base/out/d51/physics/kick.json"
+],
+"from": {
+"base/cad/__init__.py": "e3b0c44298fc1c14",
+"base/cad/lib/__init__.py": "015230e1f87c0f21",
+"base/cad/lib/bearings.py": "734ddccc72cda517",
+"base/cad/lib/clips.py": "ef54c26c8398a4a4",
+"base/cad/lib/clutch.py": "43252dca51cb195f",
+"base/cad/lib/core.py": "d29aa0a4c6add2cc",
+"base/cad/lib/fasteners.py": "208048c6a4274ab1",
+"base/cad/lib/fits.py": "bd72e1f9cc065d1a",
+"base/cad/lib/gears.py": "6d07a0906a1b10ef",
+"base/cad/lib/prim.py": "d7ee3255a205bf16",
+"base/cad/lib/screw.py": "2c75afc8602438cb",
+"base/cad/lib/shafts.py": "8ec486aa17493d84",
+"base/cad/lib/switch.py": "8ca3fc34921b0ebd",
+"base/cad/lib/tf.py": "7ea7bc18d0de2c7d",
+"base/cad/parts/__init__.py": "e3b0c44298fc1c14",
+"base/cad/parts/_drum_kin.py": "ed4b562a63c21889",
+"base/cad/parts/_frame_deck_d51.py": "fa69ca22192f287f",
+"base/cad/parts/_frame_ebay.py": "86e1df7589f64cfe",
+"base/cad/parts/_frame_ebay_d51.py": "bc586bbe6e361462",
+"base/cad/parts/_frame_guard.py": "6ca46f5b2f793aeb",
+"base/cad/parts/_frame_motor.py": "9b80ad0ea9382c3d",
+"base/cad/parts/_frame_others.py": "a98f92802abcf2ed",
+"base/cad/parts/_frame_ped.py": "e358b1638b5c3d13",
+"base/cad/parts/_frame_util.py": "f38b87659f1745b4",
+"base/cad/parts/drum.py": "c4b86b115ac667ee",
+"base/cad/parts/frame.py": "3e893e69dd44fc10",
+"base/cad/parts/hardware.py": "9805ca4a39ce5772",
+"base/cad/parts/launch.py": "c32154d9aa4d34b6",
+"base/cad/parts/launch_aim.py": "9463362e3d71bb80",
+"base/cad/parts/launch_d54.py": "9bc4341399b36067",
+"base/cad/parts/launch_dart_v37.json": "0c66f5ab97bef661",
+"base/cad/parts/launch_dart_v37_solid.npz": "36ebfe93e42ae982",
+"base/cad/parts/launch_gears.py": "af2741b9071f5cd2",
+"base/cad/parts/launch_guard.py": "590308836a4799d4",
+"base/cad/parts/launch_kin.py": "0f044abf21778352",
+"base/cad/parts/launch_line.py": "7c00d8771a6fa056",
+"base/cad/parts/launch_muzzle.py": "a2a5b6982e16c2f6",
+"base/cad/parts/launch_stop.py": "3b431a8623a35551",
+"base/cad/parts/launch_switch.py": "9f9cd8855d50ea3a",
+"base/cad/parts/motor.py": "f3ea3a70d0e20af0",
+"base/cad/parts/rig.py": "39f9b0d3970bf3fe",
+"base/cad/parts/steps_d54.py": "9245294c601343f7",
+"base/cad/parts/winch.py": "c71306deb55be4f8",
+"base/out/d51/physics/d51_physics.json": "3e84bcb75e0874b9",
+"base/physics/kick.py": "37b3d2b184ad8b3b",
+"base/spec/params.py": "06cfb026698da8a1",
+"base/tools/__init__.py": "e3b0c44298fc1c14",
+"base/tools/assembly.py": "fd57c8d3b3dd333e",
+"base/tools/params.py": "841d5244638a2452",
+"base/tools/params_stub.py": "6fdc8bb699a930fd",
+"base/tools/stage_kit.py": "3fa75f6e1413ce6c",
+"base/tools/stages.py": "b7b33d0858245c5c",
+"base/tools/timeline.py": "f9e2de331d6477ef"
+}
+},
+"base/physics: python3 motor_chain.py": {
+"seconds": 0,
+"saved": [
+"base/out/d51/physics/motor_chain.json"
+],
+"from": {
+"base/cad/__init__.py": "e3b0c44298fc1c14",
+"base/cad/lib/__init__.py": "015230e1f87c0f21",
+"base/cad/lib/clutch.py": "43252dca51cb195f",
+"base/cad/lib/core.py": "d29aa0a4c6add2cc",
+"base/cad/lib/fasteners.py": "208048c6a4274ab1",
+"base/cad/lib/fits.py": "bd72e1f9cc065d1a",
+"base/cad/lib/gears.py": "6d07a0906a1b10ef",
+"base/cad/lib/prim.py": "d7ee3255a205bf16",
+"base/cad/lib/shafts.py": "8ec486aa17493d84",
+"base/cad/lib/tf.py": "7ea7bc18d0de2c7d",
+"base/cad/parts/__init__.py": "e3b0c44298fc1c14",
+"base/cad/parts/_drum_kin.py": "ed4b562a63c21889",
+"base/cad/parts/drum.py": "c4b86b115ac667ee",
+"base/cad/parts/motor.py": "f3ea3a70d0e20af0",
+"base/out/d51/physics/d51_physics.json": "3e84bcb75e0874b9",
+"base/physics/motor_chain.py": "73df92debb1744d4",
+"base/spec/params.py": "06cfb026698da8a1",
+"base/tools/__init__.py": "e3b0c44298fc1c14",
+"base/tools/params.py": "841d5244638a2452",
+"base/tools/params_stub.py": "6fdc8bb699a930fd"
+}
+},
+"base/physics: python3 stand_lean.py": {
+"seconds": 59,
+"saved": [
+"base/out/d51/physics/stand_lean.json"
+],
+"from": {
+"base/cad/__init__.py": "e3b0c44298fc1c14",
+"base/cad/lib/__init__.py": "015230e1f87c0f21",
+"base/cad/lib/clips.py": "ef54c26c8398a4a4",
+"base/cad/lib/core.py": "d29aa0a4c6add2cc",
+"base/cad/lib/fasteners.py": "208048c6a4274ab1",
+"base/cad/lib/fits.py": "bd72e1f9cc065d1a",
+"base/cad/lib/gears.py": "6d07a0906a1b10ef",
+"base/cad/lib/prim.py": "d7ee3255a205bf16",
+"base/cad/lib/switch.py": "8ca3fc34921b0ebd",
+"base/cad/lib/tf.py": "7ea7bc18d0de2c7d",
+"base/cad/parts/launch.py": "c32154d9aa4d34b6",
+"base/cad/parts/launch_aim.py": "9463362e3d71bb80",
+"base/cad/parts/launch_d54.py": "9bc4341399b36067",
+"base/cad/parts/launch_dart_v37.json": "0c66f5ab97bef661",
+"base/cad/parts/launch_gears.py": "af2741b9071f5cd2",
+"base/cad/parts/launch_guard.py": "590308836a4799d4",
+"base/cad/parts/launch_kin.py": "0f044abf21778352",
+"base/cad/parts/launch_line.py": "7c00d8771a6fa056",
+"base/cad/parts/launch_muzzle.py": "a2a5b6982e16c2f6",
+"base/cad/parts/launch_stop.py": "3b431a8623a35551",
+"base/cad/parts/launch_switch.py": "9f9cd8855d50ea3a",
+"base/cad/parts/winch.py": "c71306deb55be4f8",
+"base/out/d51/physics/d51_physics.json": "3e84bcb75e0874b9",
+"base/physics/stand_lean.py": "53b3b326c4eaacef",
+"base/spec/params.py": "06cfb026698da8a1",
+"base/tools/__init__.py": "e3b0c44298fc1c14",
+"base/tools/params.py": "841d5244638a2452",
+"base/tools/params_stub.py": "6fdc8bb699a930fd"
+}
+},
+"docs/next_version/anchor_tests/hands: python3 hands.py": {
+"seconds": 5,
+"saved": [
+"docs/next_version/anchor_tests/hands/hands.txt"
+],
+"from": {
+"docs/next_version/anchor_tests/hands/hands.py": "d4efebeb78891f5f",
+"docs/next_version/anchor_tests/pieces.py": "faaeabc026ebd6ad",
+"docs/next_version/drill_bite/guide/guide_cad.py": "226902ad8e3c6f3f",
+"kedge/pack_v37/drill_leg_R_auger.stl": "1c45b509c3d575ac"
+}
+},
+"docs/next_version/drill_bite/hold_there: python3 hold.py": {
+"seconds": 61,
+"saved": [
+"docs/next_version/drill_bite/hold_there/hold.json",
+"docs/next_version/drill_bite/hold_there/hold.txt"
+],
+"from": {
+"docs/next_version/anchor_b/sums/fork.py": "dfea19ce2c302d81",
+"docs/next_version/anchor_b/sums/hold.py": "47f9ee5c3a823929",
+"docs/next_version/anchor_b/sums/size.py": "a4f1e7fc4f37eb92",
+"docs/next_version/anchor_b/sums/start.py": "a7601839bab1c769",
+"docs/next_version/drill_bite/bite.py": "e53e53018d594ae0",
+"docs/next_version/drill_bite/hold_there/hold.py": "49ff62d41c7648b5",
+"docs/next_version/drill_bite/timeline/life.py": "4976df3cd0d0b424",
+"docs/next_version/drill_bite/tricks/sit.py": "d417a435c6e008e3",
+"docs/next_version/drill_bite/turning/expect.py": "c1b68f6123a0f71e",
+"docs/next_version/drill_bite/turning/turned.py": "43e36ea48498fcfa",
+"docs/next_version/soil_hardness/model.py": "3b6fdde6c2070a48",
+"docs/next_version/src/stake.py": "0bc98df9e6d086e6",
+"kedge/out37/cap_L.stl": "ff3ad1da4fd017dd",
+"kedge/out37/cap_R.stl": "01d33b22ab5736e8",
+"kedge/out37/cover_belly.stl": "8d6b660e6967b3d9",
+"kedge/out37/cover_top.stl": "06980ff46950c104",
+"kedge/out37/deck.stl": "e26092652a648d6f",
+"kedge/out37/frame.stl": "6e7120fa4a64e6f5",
+"kedge/out37/leg_carrier.stl": "272ab229676e0bc3",
+"kedge/out37/mass_props.json": "0f225c59f4aa6e12",
+"kedge/out37/nose.stl": "abbf7a6ef1d6ca88",
+"kedge/out37/parts.json": "65156c3eb3edfbb0",
+"kedge/out37/righting_leg.stl": "6e975cb344c4994d",
+"kedge/out37/tail_plate.stl": "d19301d5b0be01ce",
+"kedge/soil/dart_hold.py": "3a80916406536be0",
+"kedge/soil/ranges.py": "091710d35d9119cd",
+"kedge/soil/soil.py": "7ffb45ebd5a19e30",
+"kedge/soil/stick.py": "04f74ae1e3bfb6cf"
+}
+},
+"docs/next_version/drill_bite/pull_there: python3 pull.py": {
+"seconds": 16,
+"saved": [
+"docs/next_version/drill_bite/pull_there/pull.json",
+"docs/next_version/drill_bite/pull_there/pull.txt"
+],
+"from": {
+"docs/next_version/anchor_b/sums/fork.py": "dfea19ce2c302d81",
+"docs/next_version/anchor_b/sums/hold.py": "47f9ee5c3a823929",
+"docs/next_version/anchor_b/sums/size.py": "a4f1e7fc4f37eb92",
+"docs/next_version/anchor_b/sums/start.py": "a7601839bab1c769",
+"docs/next_version/drill_bite/bite.py": "e53e53018d594ae0",
+"docs/next_version/drill_bite/pull_there/pull.py": "1c534565b8e8cc19",
+"docs/next_version/drill_bite/timeline/life.py": "4976df3cd0d0b424",
+"docs/next_version/drill_bite/tricks/sit.py": "d417a435c6e008e3",
+"docs/next_version/drill_bite/turning/expect.py": "c1b68f6123a0f71e",
+"docs/next_version/drill_bite/turning/turned.py": "43e36ea48498fcfa",
+"docs/next_version/soil_hardness/model.py": "3b6fdde6c2070a48",
+"docs/next_version/src/stake.py": "0bc98df9e6d086e6",
+"kedge/out37/cap_L.stl": "ff3ad1da4fd017dd",
+"kedge/out37/cap_R.stl": "01d33b22ab5736e8",
+"kedge/out37/cover_belly.stl": "8d6b660e6967b3d9",
+"kedge/out37/cover_top.stl": "06980ff46950c104",
+"kedge/out37/deck.stl": "e26092652a648d6f",
+"kedge/out37/drill_leg_R_auger.stl": "ad8b9042a4b14608",
+"kedge/out37/frame.stl": "6e7120fa4a64e6f5",
+"kedge/out37/leg_carrier.stl": "272ab229676e0bc3",
+"kedge/out37/mass_props.json": "0f225c59f4aa6e12",
+"kedge/out37/nose.stl": "abbf7a6ef1d6ca88",
+"kedge/out37/parts.json": "65156c3eb3edfbb0",
+"kedge/out37/righting_leg.stl": "6e975cb344c4994d",
+"kedge/out37/tail_plate.stl": "d19301d5b0be01ce",
+"kedge/soil/dart_hold.py": "3a80916406536be0",
+"kedge/soil/ranges.py": "091710d35d9119cd",
+"kedge/soil/soil.py": "7ffb45ebd5a19e30",
+"kedge/soil/stick.py": "04f74ae1e3bfb6cf"
+}
+},
+"docs/next_version/drill_bite/timeline: python3 giveup.py": {
+"seconds": 11,
+"saved": [
+"docs/next_version/drill_bite/timeline/giveup.txt"
+],
+"from": {
+"docs/next_version/anchor_b/sums/fork.py": "dfea19ce2c302d81",
+"docs/next_version/anchor_b/sums/hold.py": "47f9ee5c3a823929",
+"docs/next_version/anchor_b/sums/size.py": "a4f1e7fc4f37eb92",
+"docs/next_version/anchor_b/sums/start.py": "a7601839bab1c769",
+"docs/next_version/drill_bite/bite.py": "e53e53018d594ae0",
+"docs/next_version/drill_bite/timeline/giveup.py": "a543fd5a80e9b26c",
+"docs/next_version/drill_bite/timeline/life.py": "4976df3cd0d0b424",
+"docs/next_version/drill_bite/tricks/sit.py": "d417a435c6e008e3",
+"docs/next_version/soil_hardness/model.py": "3b6fdde6c2070a48",
+"docs/next_version/src/stake.py": "0bc98df9e6d086e6",
+"kedge/out37/cap_L.stl": "ff3ad1da4fd017dd",
+"kedge/out37/cap_R.stl": "01d33b22ab5736e8",
+"kedge/out37/cover_belly.stl": "8d6b660e6967b3d9",
+"kedge/out37/cover_top.stl": "06980ff46950c104",
+"kedge/out37/deck.stl": "e26092652a648d6f",
+"kedge/out37/frame.stl": "6e7120fa4a64e6f5",
+"kedge/out37/leg_carrier.stl": "272ab229676e0bc3",
+"kedge/out37/mass_props.json": "0f225c59f4aa6e12",
+"kedge/out37/nose.stl": "abbf7a6ef1d6ca88",
+"kedge/out37/parts.json": "65156c3eb3edfbb0",
+"kedge/out37/righting_leg.stl": "6e975cb344c4994d",
+"kedge/out37/tail_plate.stl": "d19301d5b0be01ce",
+"kedge/soil/dart_hold.py": "3a80916406536be0",
+"kedge/soil/ranges.py": "091710d35d9119cd",
+"kedge/soil/soil.py": "7ffb45ebd5a19e30"
+}
+},
+"docs/next_version/drill_bite/timeline: python3 giveup2.py": {
+"seconds": 39,
+"saved": [
+"docs/next_version/drill_bite/timeline/giveup2.txt"
+],
+"from": {
+"docs/next_version/anchor_b/sums/fork.py": "dfea19ce2c302d81",
+"docs/next_version/anchor_b/sums/hold.py": "47f9ee5c3a823929",
+"docs/next_version/anchor_b/sums/size.py": "a4f1e7fc4f37eb92",
+"docs/next_version/anchor_b/sums/start.py": "a7601839bab1c769",
+"docs/next_version/drill_bite/bite.py": "e53e53018d594ae0",
+"docs/next_version/drill_bite/timeline/giveup2.py": "0daf45917c8311d8",
+"docs/next_version/drill_bite/timeline/life.py": "4976df3cd0d0b424",
+"docs/next_version/drill_bite/tricks/sit.py": "d417a435c6e008e3",
+"docs/next_version/drill_bite/turning/turned.py": "43e36ea48498fcfa",
+"docs/next_version/soil_hardness/model.py": "3b6fdde6c2070a48",
+"docs/next_version/src/stake.py": "0bc98df9e6d086e6",
+"kedge/out37/cap_L.stl": "ff3ad1da4fd017dd",
+"kedge/out37/cap_R.stl": "01d33b22ab5736e8",
+"kedge/out37/cover_belly.stl": "8d6b660e6967b3d9",
+"kedge/out37/cover_top.stl": "06980ff46950c104",
+"kedge/out37/deck.stl": "e26092652a648d6f",
+"kedge/out37/frame.stl": "6e7120fa4a64e6f5",
+"kedge/out37/leg_carrier.stl": "272ab229676e0bc3",
+"kedge/out37/mass_props.json": "0f225c59f4aa6e12",
+"kedge/out37/nose.stl": "abbf7a6ef1d6ca88",
+"kedge/out37/parts.json": "65156c3eb3edfbb0",
+"kedge/out37/righting_leg.stl": "6e975cb344c4994d",
+"kedge/out37/tail_plate.stl": "d19301d5b0be01ce",
+"kedge/soil/dart_hold.py": "3a80916406536be0",
+"kedge/soil/ranges.py": "091710d35d9119cd",
+"kedge/soil/soil.py": "7ffb45ebd5a19e30"
+}
+},
+"docs/next_version/drill_bite/timeline: python3 hand_turns.py": {
+"seconds": 2,
+"saved": [
+"docs/next_version/drill_bite/timeline/hand_turns.txt"
+],
+"from": {
+"docs/next_version/anchor_b/sums/fork.py": "dfea19ce2c302d81",
+"docs/next_version/anchor_b/sums/hold.py": "47f9ee5c3a823929",
+"docs/next_version/anchor_b/sums/size.py": "a4f1e7fc4f37eb92",
+"docs/next_version/anchor_b/sums/start.py": "a7601839bab1c769",
+"docs/next_version/drill_bite/bite.py": "e53e53018d594ae0",
+"docs/next_version/drill_bite/rank.py": "8633a530259eda54",
+"docs/next_version/drill_bite/timeline/hand_turns.py": "79b037f491725930",
+"docs/next_version/drill_bite/tricks/sit.py": "d417a435c6e008e3",
+"docs/next_version/drill_bite/tricks/tricks.py": "9acd829608b45755",
+"docs/next_version/soil_hardness/model.py": "3b6fdde6c2070a48",
+"docs/next_version/src/stake.py": "0bc98df9e6d086e6",
+"kedge/out37/cap_L.stl": "ff3ad1da4fd017dd",
+"kedge/out37/cap_R.stl": "01d33b22ab5736e8",
+"kedge/out37/cover_belly.stl": "8d6b660e6967b3d9",
+"kedge/out37/cover_top.stl": "06980ff46950c104",
+"kedge/out37/deck.stl": "e26092652a648d6f",
+"kedge/out37/frame.stl": "6e7120fa4a64e6f5",
+"kedge/out37/leg_carrier.stl": "272ab229676e0bc3",
+"kedge/out37/mass_props.json": "0f225c59f4aa6e12",
+"kedge/out37/nose.stl": "abbf7a6ef1d6ca88",
+"kedge/out37/parts.json": "65156c3eb3edfbb0",
+"kedge/out37/righting_leg.stl": "6e975cb344c4994d",
+"kedge/out37/tail_plate.stl": "d19301d5b0be01ce",
+"kedge/soil/dart_hold.py": "3a80916406536be0",
+"kedge/soil/ranges.py": "091710d35d9119cd",
+"kedge/soil/soil.py": "7ffb45ebd5a19e30"
+}
+},
+"docs/next_version/drill_bite/timeline: python3 heat.py": {
+"seconds": 0,
+"saved": [
+"docs/next_version/drill_bite/timeline/heat.txt"
+],
+"from": {
+"docs/next_version/drill_bite/timeline/heat.py": "8d8937edf0467080",
+"docs/next_version/drill_bite/timeline/life.json": "0c9e1078f6f4459d"
+}
+},
+"docs/next_version/drill_bite/timeline: python3 life.py": {
+"seconds": 17,
+"saved": [
+"docs/next_version/drill_bite/timeline/life.json",
+"docs/next_version/drill_bite/timeline/life.txt"
+],
+"from": {
+"docs/next_version/anchor_b/sums/fork.py": "dfea19ce2c302d81",
+"docs/next_version/anchor_b/sums/hold.py": "47f9ee5c3a823929",
+"docs/next_version/anchor_b/sums/size.py": "a4f1e7fc4f37eb92",
+"docs/next_version/anchor_b/sums/start.py": "a7601839bab1c769",
+"docs/next_version/drill_bite/bite.py": "e53e53018d594ae0",
+"docs/next_version/drill_bite/timeline/life.py": "4976df3cd0d0b424",
+"docs/next_version/drill_bite/tricks/sit.py": "d417a435c6e008e3",
+"docs/next_version/soil_hardness/model.py": "3b6fdde6c2070a48",
+"docs/next_version/src/stake.py": "0bc98df9e6d086e6",
+"kedge/out37/cap_L.stl": "ff3ad1da4fd017dd",
+"kedge/out37/cap_R.stl": "01d33b22ab5736e8",
+"kedge/out37/cover_belly.stl": "8d6b660e6967b3d9",
+"kedge/out37/cover_top.stl": "06980ff46950c104",
+"kedge/out37/deck.stl": "e26092652a648d6f",
+"kedge/out37/frame.stl": "6e7120fa4a64e6f5",
+"kedge/out37/leg_carrier.stl": "272ab229676e0bc3",
+"kedge/out37/mass_props.json": "0f225c59f4aa6e12",
+"kedge/out37/nose.stl": "abbf7a6ef1d6ca88",
+"kedge/out37/parts.json": "65156c3eb3edfbb0",
+"kedge/out37/righting_leg.stl": "6e975cb344c4994d",
+"kedge/out37/tail_plate.stl": "d19301d5b0be01ce",
+"kedge/soil/dart_hold.py": "3a80916406536be0",
+"kedge/soil/ranges.py": "091710d35d9119cd",
+"kedge/soil/soil.py": "7ffb45ebd5a19e30"
+}
+},
+"docs/next_version/drill_bite/timeline: python3 plan.py": {
+"seconds": 32,
+"saved": [
+"docs/next_version/drill_bite/timeline/plan.txt"
+],
+"from": {
+"docs/next_version/anchor_b/sums/fork.py": "dfea19ce2c302d81",
+"docs/next_version/anchor_b/sums/hold.py": "47f9ee5c3a823929",
+"docs/next_version/anchor_b/sums/size.py": "a4f1e7fc4f37eb92",
+"docs/next_version/anchor_b/sums/start.py": "a7601839bab1c769",
+"docs/next_version/drill_bite/bite.py": "e53e53018d594ae0",
+"docs/next_version/drill_bite/timeline/life.py": "4976df3cd0d0b424",
+"docs/next_version/drill_bite/timeline/plan.py": "96752387278295d0",
+"docs/next_version/drill_bite/tricks/sit.py": "d417a435c6e008e3",
+"docs/next_version/soil_hardness/model.py": "3b6fdde6c2070a48",
+"docs/next_version/src/stake.py": "0bc98df9e6d086e6",
+"kedge/out37/cap_L.stl": "ff3ad1da4fd017dd",
+"kedge/out37/cap_R.stl": "01d33b22ab5736e8",
+"kedge/out37/cover_belly.stl": "8d6b660e6967b3d9",
+"kedge/out37/cover_top.stl": "06980ff46950c104",
+"kedge/out37/deck.stl": "e26092652a648d6f",
+"kedge/out37/frame.stl": "6e7120fa4a64e6f5",
+"kedge/out37/leg_carrier.stl": "272ab229676e0bc3",
+"kedge/out37/mass_props.json": "0f225c59f4aa6e12",
+"kedge/out37/nose.stl": "abbf7a6ef1d6ca88",
+"kedge/out37/parts.json": "65156c3eb3edfbb0",
+"kedge/out37/righting_leg.stl": "6e975cb344c4994d",
+"kedge/out37/tail_plate.stl": "d19301d5b0be01ce",
+"kedge/soil/dart_hold.py": "3a80916406536be0",
+"kedge/soil/ranges.py": "091710d35d9119cd",
+"kedge/soil/soil.py": "7ffb45ebd5a19e30"
+}
+},
+"docs/next_version/drill_bite/tricks: python3 how_many_grams.py": {
+"seconds": 105,
+"saved": [
+"docs/next_version/drill_bite/tricks/how_many_grams.txt"
+],
+"from": {
+"docs/next_version/anchor_b/sums/fork.py": "dfea19ce2c302d81",
+"docs/next_version/anchor_b/sums/hold.py": "47f9ee5c3a823929",
+"docs/next_version/anchor_b/sums/size.py": "a4f1e7fc4f37eb92",
+"docs/next_version/anchor_b/sums/start.py": "a7601839bab1c769",
+"docs/next_version/drill_bite/bite.py": "e53e53018d594ae0",
+"docs/next_version/drill_bite/timeline/life.py": "4976df3cd0d0b424",
+"docs/next_version/drill_bite/tricks/how_many_grams.py": "7d1241467d2fb813",
+"docs/next_version/drill_bite/tricks/sit.py": "d417a435c6e008e3",
+"docs/next_version/drill_bite/turning/expect.py": "c1b68f6123a0f71e",
+"docs/next_version/drill_bite/turning/turned.py": "43e36ea48498fcfa",
+"docs/next_version/soil_hardness/model.py": "3b6fdde6c2070a48",
+"docs/next_version/src/stake.py": "0bc98df9e6d086e6",
+"kedge/out37/cap_L.stl": "ff3ad1da4fd017dd",
+"kedge/out37/cap_R.stl": "01d33b22ab5736e8",
+"kedge/out37/cover_belly.stl": "8d6b660e6967b3d9",
+"kedge/out37/cover_top.stl": "06980ff46950c104",
+"kedge/out37/deck.stl": "e26092652a648d6f",
+"kedge/out37/frame.stl": "6e7120fa4a64e6f5",
+"kedge/out37/leg_carrier.stl": "272ab229676e0bc3",
+"kedge/out37/mass_props.json": "0f225c59f4aa6e12",
+"kedge/out37/nose.stl": "abbf7a6ef1d6ca88",
+"kedge/out37/parts.json": "65156c3eb3edfbb0",
+"kedge/out37/righting_leg.stl": "6e975cb344c4994d",
+"kedge/out37/tail_plate.stl": "d19301d5b0be01ce",
+"kedge/soil/dart_hold.py": "3a80916406536be0",
+"kedge/soil/ranges.py": "091710d35d9119cd",
+"kedge/soil/soil.py": "7ffb45ebd5a19e30"
+}
+},
+"docs/next_version/drill_bite/tricks: python3 leg_cases.py": {
+"seconds": 85,
+"saved": [
+"docs/next_version/drill_bite/tricks/leg_cases.txt"
+],
+"from": {
+"docs/next_version/anchor_b/sums/fork.py": "dfea19ce2c302d81",
+"docs/next_version/anchor_b/sums/hold.py": "47f9ee5c3a823929",
+"docs/next_version/anchor_b/sums/size.py": "a4f1e7fc4f37eb92",
+"docs/next_version/anchor_b/sums/start.py": "a7601839bab1c769",
+"docs/next_version/drill_bite/bite.py": "e53e53018d594ae0",
+"docs/next_version/drill_bite/timeline/life.py": "4976df3cd0d0b424",
+"docs/next_version/drill_bite/tricks/leg_cases.py": "23e576d6fcabb9da",
+"docs/next_version/drill_bite/tricks/more_push.py": "05aaa524267cb922",
+"docs/next_version/drill_bite/tricks/sit.py": "d417a435c6e008e3",
+"docs/next_version/drill_bite/turning/expect.py": "c1b68f6123a0f71e",
+"docs/next_version/drill_bite/turning/turned.py": "43e36ea48498fcfa",
+"docs/next_version/soil_hardness/model.py": "3b6fdde6c2070a48",
+"docs/next_version/src/stake.py": "0bc98df9e6d086e6",
+"kedge/out37/cap_L.stl": "ff3ad1da4fd017dd",
+"kedge/out37/cap_R.stl": "01d33b22ab5736e8",
+"kedge/out37/cover_belly.stl": "8d6b660e6967b3d9",
+"kedge/out37/cover_top.stl": "06980ff46950c104",
+"kedge/out37/deck.stl": "e26092652a648d6f",
+"kedge/out37/frame.stl": "6e7120fa4a64e6f5",
+"kedge/out37/leg_carrier.stl": "272ab229676e0bc3",
+"kedge/out37/mass_props.json": "0f225c59f4aa6e12",
+"kedge/out37/nose.stl": "abbf7a6ef1d6ca88",
+"kedge/out37/parts.json": "65156c3eb3edfbb0",
+"kedge/out37/righting_leg.stl": "6e975cb344c4994d",
+"kedge/out37/tail_plate.stl": "d19301d5b0be01ce",
+"kedge/soil/dart_hold.py": "3a80916406536be0",
+"kedge/soil/ranges.py": "091710d35d9119cd",
+"kedge/soil/soil.py": "7ffb45ebd5a19e30"
+}
+},
+"docs/next_version/drill_bite/tricks: python3 more_push.py": {
+"seconds": 170,
+"saved": [
+"docs/next_version/drill_bite/tricks/more_push.json",
+"docs/next_version/drill_bite/tricks/more_push.txt"
+],
+"from": {
+"docs/next_version/anchor_b/sums/fork.py": "dfea19ce2c302d81",
+"docs/next_version/anchor_b/sums/hold.py": "47f9ee5c3a823929",
+"docs/next_version/anchor_b/sums/size.py": "a4f1e7fc4f37eb92",
+"docs/next_version/anchor_b/sums/start.py": "a7601839bab1c769",
+"docs/next_version/drill_bite/bite.py": "e53e53018d594ae0",
+"docs/next_version/drill_bite/timeline/life.py": "4976df3cd0d0b424",
+"docs/next_version/drill_bite/tricks/more_push.py": "05aaa524267cb922",
+"docs/next_version/drill_bite/tricks/sit.py": "d417a435c6e008e3",
+"docs/next_version/drill_bite/turning/expect.py": "c1b68f6123a0f71e",
+"docs/next_version/drill_bite/turning/turned.py": "43e36ea48498fcfa",
+"docs/next_version/soil_hardness/model.py": "3b6fdde6c2070a48",
+"docs/next_version/src/stake.py": "0bc98df9e6d086e6",
+"kedge/out37/cap_L.stl": "ff3ad1da4fd017dd",
+"kedge/out37/cap_R.stl": "01d33b22ab5736e8",
+"kedge/out37/cover_belly.stl": "8d6b660e6967b3d9",
+"kedge/out37/cover_top.stl": "06980ff46950c104",
+"kedge/out37/deck.stl": "e26092652a648d6f",
+"kedge/out37/frame.stl": "6e7120fa4a64e6f5",
+"kedge/out37/leg_carrier.stl": "272ab229676e0bc3",
+"kedge/out37/mass_props.json": "0f225c59f4aa6e12",
+"kedge/out37/nose.stl": "abbf7a6ef1d6ca88",
+"kedge/out37/parts.json": "65156c3eb3edfbb0",
+"kedge/out37/righting_leg.stl": "6e975cb344c4994d",
+"kedge/out37/tail_plate.stl": "d19301d5b0be01ce",
+"kedge/soil/dart_hold.py": "3a80916406536be0",
+"kedge/soil/ranges.py": "091710d35d9119cd",
+"kedge/soil/soil.py": "7ffb45ebd5a19e30"
+}
+},
+"docs/next_version/drill_bite/tricks: python3 one_drill.py": {
+"seconds": 2,
+"saved": [
+"docs/next_version/drill_bite/tricks/one_drill.txt"
+],
+"from": {
+"docs/next_version/drill_bite/tricks/one_drill.py": "3badf0cfd7d0ec41",
+"docs/next_version/drill_bite/tricks/sit.py": "d417a435c6e008e3",
+"kedge/out37/cap_L.stl": "ff3ad1da4fd017dd",
+"kedge/out37/cap_R.stl": "01d33b22ab5736e8",
+"kedge/out37/cover_belly.stl": "8d6b660e6967b3d9",
+"kedge/out37/cover_top.stl": "06980ff46950c104",
+"kedge/out37/deck.stl": "e26092652a648d6f",
+"kedge/out37/drill_leg_R_auger.stl": "ad8b9042a4b14608",
+"kedge/out37/frame.stl": "6e7120fa4a64e6f5",
+"kedge/out37/leg_carrier.stl": "272ab229676e0bc3",
+"kedge/out37/mass_props.json": "0f225c59f4aa6e12",
+"kedge/out37/nose.stl": "abbf7a6ef1d6ca88",
+"kedge/out37/parts.json": "65156c3eb3edfbb0",
+"kedge/out37/righting_leg.stl": "6e975cb344c4994d",
+"kedge/out37/tail_plate.stl": "d19301d5b0be01ce"
+}
+},
+"docs/next_version/drill_bite/tricks: python3 sit.py": {
+"seconds": 3,
+"saved": [
+"docs/next_version/drill_bite/tricks/sit.txt"
+],
+"from": {
+"docs/next_version/drill_bite/tricks/sit.py": "d417a435c6e008e3",
+"kedge/out37/cap_L.stl": "ff3ad1da4fd017dd",
+"kedge/out37/cap_R.stl": "01d33b22ab5736e8",
+"kedge/out37/cover_belly.stl": "8d6b660e6967b3d9",
+"kedge/out37/cover_top.stl": "06980ff46950c104",
+"kedge/out37/deck.stl": "e26092652a648d6f",
+"kedge/out37/frame.stl": "6e7120fa4a64e6f5",
+"kedge/out37/leg_carrier.stl": "272ab229676e0bc3",
+"kedge/out37/mass_props.json": "0f225c59f4aa6e12",
+"kedge/out37/nose.stl": "abbf7a6ef1d6ca88",
+"kedge/out37/parts.json": "65156c3eb3edfbb0",
+"kedge/out37/righting_leg.stl": "6e975cb344c4994d",
+"kedge/out37/tail_plate.stl": "d19301d5b0be01ce"
+}
+},
+"docs/next_version/drill_bite/tricks: python3 table_check.py": {
+"seconds": 100,
+"saved": [
+"docs/next_version/drill_bite/tricks/table_check.txt"
+],
+"from": {
+"docs/next_version/anchor_b/sums/fork.py": "dfea19ce2c302d81",
+"docs/next_version/anchor_b/sums/hold.py": "47f9ee5c3a823929",
+"docs/next_version/anchor_b/sums/size.py": "a4f1e7fc4f37eb92",
+"docs/next_version/anchor_b/sums/start.py": "a7601839bab1c769",
+"docs/next_version/drill_bite/bite.py": "e53e53018d594ae0",
+"docs/next_version/drill_bite/timeline/life.py": "4976df3cd0d0b424",
+"docs/next_version/drill_bite/tricks/more_push.json": "995ff463709fa61b",
+"docs/next_version/drill_bite/tricks/more_push.py": "05aaa524267cb922",
+"docs/next_version/drill_bite/tricks/more_push_pic.py": "bc7c10cf2bcca184",
+"docs/next_version/drill_bite/tricks/pic.py": "e5ca1e8270d956c6",
+"docs/next_version/drill_bite/tricks/sit.py": "d417a435c6e008e3",
+"docs/next_version/drill_bite/tricks/table_check.py": "1bb271bb6d7d23ce",
+"docs/next_version/drill_bite/turning/expect.py": "c1b68f6123a0f71e",
+"docs/next_version/drill_bite/turning/turned.py": "43e36ea48498fcfa",
+"docs/next_version/soil_hardness/model.py": "3b6fdde6c2070a48",
+"docs/next_version/src/stake.py": "0bc98df9e6d086e6",
+"kedge/out37/cap_L.stl": "ff3ad1da4fd017dd",
+"kedge/out37/cap_R.stl": "01d33b22ab5736e8",
+"kedge/out37/cell_pad_1.stl": "aa6454f7637997aa",
+"kedge/out37/cell_pad_2.stl": "bd4375ea9da1a1de",
+"kedge/out37/coupler_L.stl": "9effe69123294dd6",
+"kedge/out37/coupler_R.stl": "f69c1e565308bf6e",
+"kedge/out37/cover_belly.stl": "8d6b660e6967b3d9",
+"kedge/out37/cover_top.stl": "06980ff46950c104",
+"kedge/out37/deck.stl": "e26092652a648d6f",
+"kedge/out37/deck2.stl": "d9dd9bf2c3c4b62b",
+"kedge/out37/drill_leg_L.stl": "9e4cbe81b92fb4f6",
+"kedge/out37/drill_leg_L_auger.stl": "934705c2eb8c5c3c",
+"kedge/out37/drill_leg_R.stl": "0465cf5cbffa25ad",
+"kedge/out37/drill_leg_R_auger.stl": "ad8b9042a4b14608",
+"kedge/out37/frame.stl": "6e7120fa4a64e6f5",
+"kedge/out37/hatch.stl": "3ceef161640e748d",
+"kedge/out37/leg_carrier.stl": "272ab229676e0bc3",
+"kedge/out37/leg_coupler_L.stl": "ffed8e232b8f7432",
+"kedge/out37/leg_coupler_R.stl": "07852df8e263caa5",
+"kedge/out37/mass_props.json": "0f225c59f4aa6e12",
+"kedge/out37/nose.stl": "abbf7a6ef1d6ca88",
+"kedge/out37/parts.json": "65156c3eb3edfbb0",
+"kedge/out37/righting_leg.stl": "6e975cb344c4994d",
+"kedge/out37/tail_plate.stl": "d19301d5b0be01ce",
+"kedge/soil/dart_hold.py": "3a80916406536be0",
+"kedge/soil/ranges.py": "091710d35d9119cd",
+"kedge/soil/soil.py": "7ffb45ebd5a19e30"
+}
+},
+"docs/next_version/drill_bite/tricks: python3 tricks.py": {
+"seconds": 5,
+"saved": [
+"docs/next_version/drill_bite/tricks/tricks.txt"
+],
+"from": {
+"docs/next_version/anchor_b/sums/fork.py": "dfea19ce2c302d81",
+"docs/next_version/anchor_b/sums/hold.py": "47f9ee5c3a823929",
+"docs/next_version/anchor_b/sums/size.py": "a4f1e7fc4f37eb92",
+"docs/next_version/anchor_b/sums/start.py": "a7601839bab1c769",
+"docs/next_version/drill_bite/bite.py": "e53e53018d594ae0",
+"docs/next_version/drill_bite/rank.py": "8633a530259eda54",
+"docs/next_version/drill_bite/tricks/sit.py": "d417a435c6e008e3",
+"docs/next_version/drill_bite/tricks/tricks.py": "9acd829608b45755",
+"docs/next_version/soil_hardness/model.py": "3b6fdde6c2070a48",
+"docs/next_version/src/stake.py": "0bc98df9e6d086e6",
+"kedge/out37/cap_L.stl": "ff3ad1da4fd017dd",
+"kedge/out37/cap_R.stl": "01d33b22ab5736e8",
+"kedge/out37/cover_belly.stl": "8d6b660e6967b3d9",
+"kedge/out37/cover_top.stl": "06980ff46950c104",
+"kedge/out37/deck.stl": "e26092652a648d6f",
+"kedge/out37/frame.stl": "6e7120fa4a64e6f5",
+"kedge/out37/leg_carrier.stl": "272ab229676e0bc3",
+"kedge/out37/mass_props.json": "0f225c59f4aa6e12",
+"kedge/out37/nose.stl": "abbf7a6ef1d6ca88",
+"kedge/out37/parts.json": "65156c3eb3edfbb0",
+"kedge/out37/righting_leg.stl": "6e975cb344c4994d",
+"kedge/out37/tail_plate.stl": "d19301d5b0be01ce",
+"kedge/soil/dart_hold.py": "3a80916406536be0",
+"kedge/soil/ranges.py": "091710d35d9119cd",
+"kedge/soil/soil.py": "7ffb45ebd5a19e30"
+}
+},
+"docs/next_version/drill_bite/turning: python3 checks.py": {
+"seconds": 34,
+"saved": [
+"docs/next_version/drill_bite/turning/checks.txt"
+],
+"from": {
+"docs/next_version/anchor_b/sums/fork.py": "dfea19ce2c302d81",
+"docs/next_version/anchor_b/sums/hold.py": "47f9ee5c3a823929",
+"docs/next_version/anchor_b/sums/size.py": "a4f1e7fc4f37eb92",
+"docs/next_version/anchor_b/sums/start.py": "a7601839bab1c769",
+"docs/next_version/drill_bite/bite.py": "e53e53018d594ae0",
+"docs/next_version/drill_bite/timeline/life.py": "4976df3cd0d0b424",
+"docs/next_version/drill_bite/tricks/sit.py": "d417a435c6e008e3",
+"docs/next_version/drill_bite/turning/checks.py": "6533b7462787b356",
+"docs/next_version/drill_bite/turning/turned.py": "43e36ea48498fcfa",
+"docs/next_version/soil_hardness/model.py": "3b6fdde6c2070a48",
+"docs/next_version/src/stake.py": "0bc98df9e6d086e6",
+"kedge/out37/cap_L.stl": "ff3ad1da4fd017dd",
+"kedge/out37/cap_R.stl": "01d33b22ab5736e8",
+"kedge/out37/cover_belly.stl": "8d6b660e6967b3d9",
+"kedge/out37/cover_top.stl": "06980ff46950c104",
+"kedge/out37/deck.stl": "e26092652a648d6f",
+"kedge/out37/frame.stl": "6e7120fa4a64e6f5",
+"kedge/out37/leg_carrier.stl": "272ab229676e0bc3",
+"kedge/out37/mass_props.json": "0f225c59f4aa6e12",
+"kedge/out37/nose.stl": "abbf7a6ef1d6ca88",
+"kedge/out37/parts.json": "65156c3eb3edfbb0",
+"kedge/out37/righting_leg.stl": "6e975cb344c4994d",
+"kedge/out37/tail_plate.stl": "d19301d5b0be01ce",
+"kedge/soil/dart_hold.py": "3a80916406536be0",
+"kedge/soil/ranges.py": "091710d35d9119cd",
+"kedge/soil/soil.py": "7ffb45ebd5a19e30"
+}
+},
+"docs/next_version/drill_bite/turning: python3 ends.py": {
+"seconds": 31,
+"saved": [
+"docs/next_version/drill_bite/turning/ends.json",
+"docs/next_version/drill_bite/turning/ends.txt"
+],
+"from": {
+"docs/next_version/anchor_b/sums/fork.py": "dfea19ce2c302d81",
+"docs/next_version/anchor_b/sums/hold.py": "47f9ee5c3a823929",
+"docs/next_version/anchor_b/sums/size.py": "a4f1e7fc4f37eb92",
+"docs/next_version/anchor_b/sums/start.py": "a7601839bab1c769",
+"docs/next_version/drill_bite/bite.py": "e53e53018d594ae0",
+"docs/next_version/drill_bite/timeline/life.py": "4976df3cd0d0b424",
+"docs/next_version/drill_bite/tricks/sit.py": "d417a435c6e008e3",
+"docs/next_version/drill_bite/turning/ends.py": "b8303de072bf88ce",
+"docs/next_version/drill_bite/turning/expect.py": "c1b68f6123a0f71e",
+"docs/next_version/drill_bite/turning/turned.py": "43e36ea48498fcfa",
+"docs/next_version/soil_hardness/model.py": "3b6fdde6c2070a48",
+"docs/next_version/src/stake.py": "0bc98df9e6d086e6",
+"kedge/out37/cap_L.stl": "ff3ad1da4fd017dd",
+"kedge/out37/cap_R.stl": "01d33b22ab5736e8",
+"kedge/out37/cover_belly.stl": "8d6b660e6967b3d9",
+"kedge/out37/cover_top.stl": "06980ff46950c104",
+"kedge/out37/deck.stl": "e26092652a648d6f",
+"kedge/out37/frame.stl": "6e7120fa4a64e6f5",
+"kedge/out37/leg_carrier.stl": "272ab229676e0bc3",
+"kedge/out37/mass_props.json": "0f225c59f4aa6e12",
+"kedge/out37/nose.stl": "abbf7a6ef1d6ca88",
+"kedge/out37/parts.json": "65156c3eb3edfbb0",
+"kedge/out37/righting_leg.stl": "6e975cb344c4994d",
+"kedge/out37/tail_plate.stl": "d19301d5b0be01ce",
+"kedge/soil/dart_hold.py": "3a80916406536be0",
+"kedge/soil/ranges.py": "091710d35d9119cd",
+"kedge/soil/soil.py": "7ffb45ebd5a19e30"
+}
+},
+"docs/next_version/drill_bite/turning: python3 expect.py": {
+"seconds": 310,
+"saved": [
+"docs/next_version/drill_bite/turning/expect.json",
+"docs/next_version/drill_bite/turning/expect.txt"
+],
+"from": {
+"docs/next_version/anchor_b/sums/fork.py": "dfea19ce2c302d81",
+"docs/next_version/anchor_b/sums/hold.py": "47f9ee5c3a823929",
+"docs/next_version/anchor_b/sums/size.py": "a4f1e7fc4f37eb92",
+"docs/next_version/anchor_b/sums/start.py": "a7601839bab1c769",
+"docs/next_version/drill_bite/bite.py": "e53e53018d594ae0",
+"docs/next_version/drill_bite/timeline/life.py": "4976df3cd0d0b424",
+"docs/next_version/drill_bite/tricks/sit.py": "d417a435c6e008e3",
+"docs/next_version/drill_bite/turning/expect.py": "c1b68f6123a0f71e",
+"docs/next_version/drill_bite/turning/turned.py": "43e36ea48498fcfa",
+"docs/next_version/soil_hardness/model.py": "3b6fdde6c2070a48",
+"docs/next_version/src/stake.py": "0bc98df9e6d086e6",
+"kedge/out37/cap_L.stl": "ff3ad1da4fd017dd",
+"kedge/out37/cap_R.stl": "01d33b22ab5736e8",
+"kedge/out37/cover_belly.stl": "8d6b660e6967b3d9",
+"kedge/out37/cover_top.stl": "06980ff46950c104",
+"kedge/out37/deck.stl": "e26092652a648d6f",
+"kedge/out37/frame.stl": "6e7120fa4a64e6f5",
+"kedge/out37/leg_carrier.stl": "272ab229676e0bc3",
+"kedge/out37/mass_props.json": "0f225c59f4aa6e12",
+"kedge/out37/nose.stl": "abbf7a6ef1d6ca88",
+"kedge/out37/parts.json": "65156c3eb3edfbb0",
+"kedge/out37/righting_leg.stl": "6e975cb344c4994d",
+"kedge/out37/tail_plate.stl": "d19301d5b0be01ce",
+"kedge/soil/dart_hold.py": "3a80916406536be0",
+"kedge/soil/ranges.py": "091710d35d9119cd",
+"kedge/soil/soil.py": "7ffb45ebd5a19e30"
+}
+},
+"docs/next_version/drill_bite/turning: python3 press_only.py": {
+"seconds": 40,
+"saved": [
+"docs/next_version/drill_bite/turning/press_only.txt"
+],
+"from": {
+"docs/next_version/anchor_b/sums/fork.py": "dfea19ce2c302d81",
+"docs/next_version/anchor_b/sums/hold.py": "47f9ee5c3a823929",
+"docs/next_version/anchor_b/sums/size.py": "a4f1e7fc4f37eb92",
+"docs/next_version/anchor_b/sums/start.py": "a7601839bab1c769",
+"docs/next_version/drill_bite/bite.py": "e53e53018d594ae0",
+"docs/next_version/drill_bite/timeline/life.py": "4976df3cd0d0b424",
+"docs/next_version/drill_bite/tricks/sit.py": "d417a435c6e008e3",
+"docs/next_version/drill_bite/turning/expect.py": "c1b68f6123a0f71e",
+"docs/next_version/drill_bite/turning/press_only.py": "0fff642434fa20dc",
+"docs/next_version/drill_bite/turning/turned.py": "43e36ea48498fcfa",
+"docs/next_version/soil_hardness/model.py": "3b6fdde6c2070a48",
+"docs/next_version/src/stake.py": "0bc98df9e6d086e6",
+"kedge/out37/cap_L.stl": "ff3ad1da4fd017dd",
+"kedge/out37/cap_R.stl": "01d33b22ab5736e8",
+"kedge/out37/cover_belly.stl": "8d6b660e6967b3d9",
+"kedge/out37/cover_top.stl": "06980ff46950c104",
+"kedge/out37/deck.stl": "e26092652a648d6f",
+"kedge/out37/frame.stl": "6e7120fa4a64e6f5",
+"kedge/out37/leg_carrier.stl": "272ab229676e0bc3",
+"kedge/out37/mass_props.json": "0f225c59f4aa6e12",
+"kedge/out37/nose.stl": "abbf7a6ef1d6ca88",
+"kedge/out37/parts.json": "65156c3eb3edfbb0",
+"kedge/out37/righting_leg.stl": "6e975cb344c4994d",
+"kedge/out37/tail_plate.stl": "d19301d5b0be01ce",
+"kedge/soil/dart_hold.py": "3a80916406536be0",
+"kedge/soil/ranges.py": "091710d35d9119cd",
+"kedge/soil/soil.py": "7ffb45ebd5a19e30"
+}
+},
+"docs/next_version/drill_bite/turning: python3 start70.py": {
+"seconds": 63,
+"saved": [
+"docs/next_version/drill_bite/turning/start70.txt"
+],
+"from": {
+"docs/next_version/anchor_b/sums/fork.py": "dfea19ce2c302d81",
+"docs/next_version/anchor_b/sums/hold.py": "47f9ee5c3a823929",
+"docs/next_version/anchor_b/sums/size.py": "a4f1e7fc4f37eb92",
+"docs/next_version/anchor_b/sums/start.py": "a7601839bab1c769",
+"docs/next_version/drill_bite/bite.py": "e53e53018d594ae0",
+"docs/next_version/drill_bite/timeline/life.py": "4976df3cd0d0b424",
+"docs/next_version/drill_bite/tricks/sit.py": "d417a435c6e008e3",
+"docs/next_version/drill_bite/turning/expect.py": "c1b68f6123a0f71e",
+"docs/next_version/drill_bite/turning/start70.py": "1d991fe3f0767293",
+"docs/next_version/drill_bite/turning/turned.py": "43e36ea48498fcfa",
+"docs/next_version/soil_hardness/model.py": "3b6fdde6c2070a48",
+"docs/next_version/src/stake.py": "0bc98df9e6d086e6",
+"kedge/out37/cap_L.stl": "ff3ad1da4fd017dd",
+"kedge/out37/cap_R.stl": "01d33b22ab5736e8",
+"kedge/out37/cover_belly.stl": "8d6b660e6967b3d9",
+"kedge/out37/cover_top.stl": "06980ff46950c104",
+"kedge/out37/deck.stl": "e26092652a648d6f",
+"kedge/out37/frame.stl": "6e7120fa4a64e6f5",
+"kedge/out37/leg_carrier.stl": "272ab229676e0bc3",
+"kedge/out37/mass_props.json": "0f225c59f4aa6e12",
+"kedge/out37/nose.stl": "abbf7a6ef1d6ca88",
+"kedge/out37/parts.json": "65156c3eb3edfbb0",
+"kedge/out37/righting_leg.stl": "6e975cb344c4994d",
+"kedge/out37/tail_plate.stl": "d19301d5b0be01ce",
+"kedge/soil/dart_hold.py": "3a80916406536be0",
+"kedge/soil/ranges.py": "091710d35d9119cd",
+"kedge/soil/soil.py": "7ffb45ebd5a19e30"
+}
+},
+"docs/next_version/drill_bite/turning: python3 turned.py": {
+"seconds": 102,
+"saved": [
+"docs/next_version/drill_bite/timeline/measured.json",
+"docs/next_version/drill_bite/turning/turned.json",
+"docs/next_version/drill_bite/turning/turned.txt"
+],
+"from": {
+"docs/next_version/anchor_b/sums/fork.py": "dfea19ce2c302d81",
+"docs/next_version/anchor_b/sums/hold.py": "47f9ee5c3a823929",
+"docs/next_version/anchor_b/sums/size.py": "a4f1e7fc4f37eb92",
+"docs/next_version/anchor_b/sums/start.py": "a7601839bab1c769",
+"docs/next_version/drill_bite/bite.py": "e53e53018d594ae0",
+"docs/next_version/drill_bite/timeline/life.json": "0c9e1078f6f4459d",
+"docs/next_version/drill_bite/timeline/life.py": "4976df3cd0d0b424",
+"docs/next_version/drill_bite/tricks/sit.py": "d417a435c6e008e3",
+"docs/next_version/drill_bite/turning/turned.py": "43e36ea48498fcfa",
+"docs/next_version/soil_hardness/model.py": "3b6fdde6c2070a48",
+"docs/next_version/src/stake.py": "0bc98df9e6d086e6",
+"kedge/out37/cap_L.stl": "ff3ad1da4fd017dd",
+"kedge/out37/cap_R.stl": "01d33b22ab5736e8",
+"kedge/out37/cover_belly.stl": "8d6b660e6967b3d9",
+"kedge/out37/cover_top.stl": "06980ff46950c104",
+"kedge/out37/deck.stl": "e26092652a648d6f",
+"kedge/out37/frame.stl": "6e7120fa4a64e6f5",
+"kedge/out37/leg_carrier.stl": "272ab229676e0bc3",
+"kedge/out37/mass_props.json": "0f225c59f4aa6e12",
+"kedge/out37/nose.stl": "abbf7a6ef1d6ca88",
+"kedge/out37/parts.json": "65156c3eb3edfbb0",
+"kedge/out37/righting_leg.stl": "6e975cb344c4994d",
+"kedge/out37/tail_plate.stl": "d19301d5b0be01ce",
+"kedge/soil/dart_hold.py": "3a80916406536be0",
+"kedge/soil/ranges.py": "091710d35d9119cd",
+"kedge/soil/soil.py": "7ffb45ebd5a19e30"
+}
+},
+"docs/next_version/drill_bite: python3 bite.py": {
+"seconds": 7,
+"saved": [
+"docs/next_version/drill_bite/bite.json",
+"docs/next_version/drill_bite/bite.txt"
+],
+"from": {
+"docs/next_version/anchor_b/sums/fork.py": "dfea19ce2c302d81",
+"docs/next_version/anchor_b/sums/hold.py": "47f9ee5c3a823929",
+"docs/next_version/anchor_b/sums/size.py": "a4f1e7fc4f37eb92",
+"docs/next_version/anchor_b/sums/start.py": "a7601839bab1c769",
+"docs/next_version/drill_bite/bite.py": "e53e53018d594ae0",
+"docs/next_version/soil_hardness/model.py": "3b6fdde6c2070a48",
+"docs/next_version/src/stake.py": "0bc98df9e6d086e6",
+"kedge/soil/dart_hold.py": "3a80916406536be0",
+"kedge/soil/ranges.py": "091710d35d9119cd",
+"kedge/soil/soil.py": "7ffb45ebd5a19e30"
+}
+},
+"docs/next_version/drill_bite: python3 breaks.py": {
+"seconds": 0,
+"saved": [
+"docs/next_version/drill_bite/breaks.txt"
+],
+"from": {
+"docs/next_version/drill_bite/breaks.py": "d878815609557447"
+}
+},
+"docs/next_version/drill_bite: python3 rank.py": {
+"seconds": 3,
+"saved": [
+"docs/next_version/drill_bite/rank.json",
+"docs/next_version/drill_bite/rank.txt"
+],
+"from": {
+"docs/next_version/anchor_b/sums/fork.py": "dfea19ce2c302d81",
+"docs/next_version/anchor_b/sums/hold.py": "47f9ee5c3a823929",
+"docs/next_version/anchor_b/sums/size.py": "a4f1e7fc4f37eb92",
+"docs/next_version/anchor_b/sums/start.py": "a7601839bab1c769",
+"docs/next_version/drill_bite/bite.py": "e53e53018d594ae0",
+"docs/next_version/drill_bite/rank.py": "8633a530259eda54",
+"docs/next_version/soil_hardness/model.py": "3b6fdde6c2070a48",
+"docs/next_version/src/stake.py": "0bc98df9e6d086e6",
+"kedge/soil/dart_hold.py": "3a80916406536be0",
+"kedge/soil/ranges.py": "091710d35d9119cd",
+"kedge/soil/soil.py": "7ffb45ebd5a19e30"
+}
+},
+"docs/next_version/drill_bite: python3 search.py": {
+"seconds": 76,
+"saved": [
+"docs/next_version/drill_bite/search.txt"
+],
+"from": {
+"docs/next_version/anchor_b/sums/fork.py": "dfea19ce2c302d81",
+"docs/next_version/anchor_b/sums/hold.py": "47f9ee5c3a823929",
+"docs/next_version/anchor_b/sums/size.py": "a4f1e7fc4f37eb92",
+"docs/next_version/anchor_b/sums/start.py": "a7601839bab1c769",
+"docs/next_version/drill_bite/bite.py": "e53e53018d594ae0",
+"docs/next_version/drill_bite/search.py": "e36075244853d3fc",
+"docs/next_version/soil_hardness/model.py": "3b6fdde6c2070a48",
+"docs/next_version/src/stake.py": "0bc98df9e6d086e6",
+"kedge/soil/dart_hold.py": "3a80916406536be0",
+"kedge/soil/ranges.py": "091710d35d9119cd",
+"kedge/soil/soil.py": "7ffb45ebd5a19e30"
+}
+},
+"docs/next_version/drill_bite: python3 second.py": {
+"seconds": 27,
+"saved": [
+"docs/next_version/drill_bite/second.txt"
+],
+"from": {
+"docs/next_version/anchor_b/sums/fork.py": "dfea19ce2c302d81",
+"docs/next_version/anchor_b/sums/hold.py": "47f9ee5c3a823929",
+"docs/next_version/anchor_b/sums/size.py": "a4f1e7fc4f37eb92",
+"docs/next_version/anchor_b/sums/start.py": "a7601839bab1c769",
+"docs/next_version/drill_bite/bite.py": "e53e53018d594ae0",
+"docs/next_version/drill_bite/second.py": "3155712c02120f7b",
+"docs/next_version/soil_hardness/model.py": "3b6fdde6c2070a48",
+"docs/next_version/src/stake.py": "0bc98df9e6d086e6",
+"kedge/soil/dart_hold.py": "3a80916406536be0",
+"kedge/soil/ranges.py": "091710d35d9119cd",
+"kedge/soil/soil.py": "7ffb45ebd5a19e30"
+}
+},
+"docs/next_version/drill_bite: python3 tips.py": {
+"seconds": 21,
+"saved": [
+"docs/next_version/drill_bite/tips.txt"
+],
+"from": {
+"docs/next_version/drill_bite/tips.py": "e4227ab14e824adc",
+"kedge/kedge_v37.py": "9551e7030f31017f",
+"kedge/out38/drill_leg_L_auger.stl": "4a10d47ac863314e",
+"kedge/out38/drill_leg_R_auger.stl": "7b2e9b9e0c37a0cc",
+"kedge/out38/parts.json": "1881b762c8b0f801"
+}
+},
+"docs/next_version/light_launcher/round2: python3 how_far.py": {
+"seconds": 38,
+"saved": [
+"docs/next_version/light_launcher/round2/how_far.txt"
+],
+"from": {
+"docs/next_version/light_launcher/round2/curves.npz": "f17493fbfe13d191",
+"docs/next_version/light_launcher/round2/how_far.py": "f197b518959316bc",
+"docs/next_version/light_launcher/round2/throw.py": "3221fe5e0a8fce25"
+}
+},
+"docs/next_version/light_launcher/src: python3 planb.py": {
+"seconds": 0,
+"saved": [
+"docs/next_version/light_launcher/src/numbers.json",
+"docs/next_version/light_launcher/src/planb.json"
+],
+"from": {
+"docs/next_version/light_launcher/src/masses.json": "71aadaf4c394a943",
+"docs/next_version/light_launcher/src/params.py": "d5028e70a76abfe3",
+"docs/next_version/light_launcher/src/planb.py": "22a2f0160136d305",
+"docs/next_version/light_launcher/src/sums.py": "e0882259a55351ee"
+}
+},
+"docs/next_version/light_launcher/src: python3 sums.py": {
+"seconds": 0,
+"saved": [
+"docs/next_version/light_launcher/src/numbers.json"
+],
+"from": {
+"docs/next_version/light_launcher/src/masses.json": "71aadaf4c394a943",
+"docs/next_version/light_launcher/src/params.py": "d5028e70a76abfe3",
+"docs/next_version/light_launcher/src/sums.py": "e0882259a55351ee"
+}
+},
+"docs/next_version/proof_holes: python3 luck.py": {
+"seconds": 0,
+"saved": [
+"docs/next_version/proof_holes/luck.txt"
+],
+"from": {
+"docs/next_version/proof_holes/luck.py": "5f5eb77ceb1af7d5"
+}
+},
+"docs/next_version/rope_from_the_start: python3 sums.py": {
+"seconds": 0,
+"saved": [
+"docs/next_version/rope_from_the_start/sums.txt"
+],
+"from": {
+"docs/next_version/rope_from_the_start/sums.py": "7777c919da1d0cc2",
+"docs/next_version/which_ground/pull.py": "02c388a2a0d1da59"
+}
+},
+"docs/next_version/scoop_checked: python3 bite.py": {
+"seconds": 143,
+"saved": [
+"docs/next_version/scoop_checked/bite.json",
+"docs/next_version/scoop_checked/bite.txt"
+],
+"from": {
+"docs/next_version/scoop_checked/bite.py": "794cecca0492f3c0",
+"docs/next_version/scoop_checked/with_wedge.py": "9d96967d07d09985"
+}
+},
+"docs/next_version/scoop_checked: python3 edge_check.py": {
+"seconds": 66,
+"saved": [
+"docs/next_version/scoop_checked/edge_check.txt"
+],
+"from": {
+"docs/next_version/scoop_checked/edge_check.py": "bdacda981475acff",
+"docs/next_version/scoop_checked/with_wedge.py": "9d96967d07d09985"
+}
+},
+"docs/next_version/scoop_drop: python3 by_hand.py": {
+"seconds": 204,
+"saved": [
+"docs/next_version/scoop_drop/by_hand.txt"
+],
+"from": {
+"docs/next_version/light_launcher/round2/throw.py": "3221fe5e0a8fce25",
+"docs/next_version/one_scoop/land.py": "fc867af6621ee4a8",
+"docs/next_version/one_scoop/scoop_cad.py": "e2272a8e0478de83",
+"docs/next_version/scoop_drop/by_hand.py": "84a7811505816335"
+}
+},
+"docs/next_version/scoop_drop: python3 hold10.py": {
+"seconds": 20,
+"saved": [
+"docs/next_version/scoop_drop/hold10.txt"
+],
+"from": {
+"docs/next_version/anchor_a/sums/dragsim.py": "e1d4499f0e7973f4",
+"docs/next_version/anchor_a/sums/soils.py": "a56d75d1a1446d9d",
+"docs/next_version/anchor_c/cad.py": "02ab87673b929e99",
+"docs/next_version/anchor_c/design.py": "248792f20ee580e3",
+"docs/next_version/anchor_c/dragsim.py": "8c0a3922762b5119",
+"docs/next_version/one_scoop/scoop_cad.py": "e2272a8e0478de83",
+"docs/next_version/one_scoop/shape.py": "e031dd3f389cbd58",
+"docs/next_version/one_scoop/swap.py": "2228372d67dadf6d",
+"docs/next_version/scoop_drop/hold10.py": "6890bf7e2f81bbf9",
+"docs/next_version/table_test/table_sums.py": "76d068e27545ac56"
+}
+},
+"docs/next_version/scoop_edge: python3 blunt.py": {
+"seconds": 277,
+"saved": [
+"docs/next_version/scoop_edge/blunt.txt"
+],
+"from": {
+"docs/next_version/scoop_checked/bite.py": "794cecca0492f3c0",
+"docs/next_version/scoop_checked/with_wedge.py": "9d96967d07d09985",
+"docs/next_version/scoop_edge/blunt.py": "2f2d1c84e1baa7a0"
+}
+},
+"docs/next_version/scoop_edge: python3 lip.py": {
+"seconds": 0,
+"saved": [
+"docs/next_version/scoop_edge/lip.txt"
+],
+"from": {
+"docs/next_version/scoop_edge/lip.py": "6e44d4678947f920"
+}
+},
+"docs/next_version/soil_hardness: python3 books.py": {
+"seconds": 243,
+"saved": [
+"docs/next_version/soil_hardness/books.txt"
+],
+"from": {
+"docs/next_version/anchor_b/sums/fork.py": "dfea19ce2c302d81",
+"docs/next_version/anchor_b/sums/hold.py": "47f9ee5c3a823929",
+"docs/next_version/anchor_b/sums/size.py": "a4f1e7fc4f37eb92",
+"docs/next_version/anchor_b/sums/start.py": "a7601839bab1c769",
+"docs/next_version/soil_hardness/books.py": "ad4c538ae9dff021",
+"docs/next_version/soil_hardness/model.py": "3b6fdde6c2070a48",
+"docs/next_version/src/stake.py": "0bc98df9e6d086e6",
+"kedge/soil/dart_hold.py": "3a80916406536be0",
+"kedge/soil/ranges.py": "091710d35d9119cd",
+"kedge/soil/soil.py": "7ffb45ebd5a19e30"
+}
+},
+"docs/next_version/soil_hardness: python3 t1a.py": {
+"seconds": 2,
+"saved": [
+"docs/next_version/soil_hardness/t1a.txt"
+],
+"from": {
+"docs/next_version/anchor_b/sums/fork.py": "dfea19ce2c302d81",
+"docs/next_version/anchor_b/sums/hold.py": "47f9ee5c3a823929",
+"docs/next_version/anchor_b/sums/size.py": "a4f1e7fc4f37eb92",
+"docs/next_version/anchor_b/sums/start.py": "a7601839bab1c769",
+"docs/next_version/soil_hardness/model.py": "3b6fdde6c2070a48",
+"docs/next_version/soil_hardness/t1a.py": "eaf80a56a91606b7",
+"docs/next_version/src/stake.py": "0bc98df9e6d086e6",
+"kedge/soil/dart_hold.py": "3a80916406536be0",
+"kedge/soil/ranges.py": "091710d35d9119cd",
+"kedge/soil/soil.py": "7ffb45ebd5a19e30"
+}
+},
+"docs/next_version/system_sum: python3 limits.py": {
+"seconds": 0,
+"saved": [
+"docs/next_version/system_sum/limits.json",
+"docs/next_version/system_sum/limits.txt"
+],
+"from": {
+"docs/next_version/system_sum/limits.py": "fcaeafaaadaaa36b",
+"docs/next_version/system_sum/system.py": "1639011911ed8915"
+}
+},
+"docs/next_version/system_sum: python3 one_motor.py": {
+"seconds": 0,
+"saved": [
+"docs/next_version/system_sum/one_motor.txt"
+],
+"from": {
+"docs/next_version/system_sum/one_motor.py": "653c3dfa51584c95",
+"docs/next_version/system_sum/set_before.py": "b77e68ab96575296",
+"docs/next_version/system_sum/system.py": "1639011911ed8915"
+}
+},
+"docs/next_version/wheel_test: python3 turned.py": {
+"seconds": 0,
+"saved": [
+"docs/next_version/wheel_test/turned.txt"
+],
+"from": {
+"docs/next_version/wheel_test/turned.py": "5cd436dd0493dbcc"
+}
+},
+"docs/next_version/wheels_first/rib_ring: python3 no_printer.py": {
+"seconds": 2,
+"saved": [
+"docs/next_version/wheels_first/rib_ring/no_printer.txt"
+],
+"from": {
+"docs/next_version/wheels_first/old_rule.py": "29fd897f910c40d0",
+"docs/next_version/wheels_first/rib_ring/no_printer.py": "4fbf832a0de45419",
+"docs/next_version/wheels_first/ribs.py": "9b665136e4469c1a",
+"docs/next_version/wheels_first/wheels_first.py": "e221082acb47aac1"
+}
+},
+"docs/next_version/wheels_first: python3 ribs.py": {
+"seconds": 26,
+"saved": [
+"docs/next_version/wheels_first/ribs.json",
+"docs/next_version/wheels_first/ribs.txt"
+],
+"from": {
+"docs/next_version/wheels_first/old_rule.py": "29fd897f910c40d0",
+"docs/next_version/wheels_first/ribs.py": "9b665136e4469c1a",
+"docs/next_version/wheels_first/wheels_first.py": "e221082acb47aac1"
+}
+},
+"docs/next_version/wheels_first: python3 wheels_first.py": {
+"seconds": 23,
+"saved": [
+"docs/next_version/wheels_first/wheels_first.json",
+"docs/next_version/wheels_first/wheels_first.txt"
+],
+"from": {
+"docs/next_version/wheels_first/old_rule.py": "29fd897f910c40d0",
+"docs/next_version/wheels_first/wheels_first.py": "e221082acb47aac1"
+}
+},
+"docs/next_version/which_ground/pull_check: python3 own_pull.py": {
+"seconds": 22,
+"saved": [
+"docs/next_version/which_ground/pull_check/own_pull.json",
+"docs/next_version/which_ground/pull_check/own_pull.txt"
+],
+"from": {
+"docs/next_version/which_ground/pull_check/own_pull.py": "fa8f3ea7c5328c1d"
+}
+},
+"docs/next_version/which_ground/pull_check: python3 table.py": {
+"seconds": 0,
+"saved": [
+"docs/next_version/which_ground/pull_check/table.txt"
+],
+"from": {
+"docs/next_version/which_ground/pull_check/table.py": "956d18ddf2e669b0"
+}
+},
+"docs/next_version/which_ground: python3 careful.py": {
+"seconds": 23,
+"saved": [
+"docs/next_version/which_ground/careful.txt"
+],
+"from": {
+"docs/next_version/anchor_a/sums/dragsim.py": "e1d4499f0e7973f4",
+"docs/next_version/anchor_a/sums/soils.py": "a56d75d1a1446d9d",
+"docs/next_version/anchor_b/sums/fork.py": "dfea19ce2c302d81",
+"docs/next_version/anchor_b/sums/hold.py": "47f9ee5c3a823929",
+"docs/next_version/anchor_b/sums/size.py": "a4f1e7fc4f37eb92",
+"docs/next_version/anchor_b/sums/start.py": "a7601839bab1c769",
+"docs/next_version/anchor_c/cad.py": "02ab87673b929e99",
+"docs/next_version/anchor_c/design.py": "248792f20ee580e3",
+"docs/next_version/anchor_c/dragsim.py": "8c0a3922762b5119",
+"docs/next_version/light_launcher/round2/way.py": "e3ffdc55b44c1880",
+"docs/next_version/one_scoop/nose_cost.py": "cfd8485a757117a9",
+"docs/next_version/one_scoop/scoop_cad.py": "e2272a8e0478de83",
+"docs/next_version/one_scoop/shape.py": "e031dd3f389cbd58",
+"docs/next_version/one_scoop/smallest.py": "c1dce79025ce379a",
+"docs/next_version/one_scoop/strength.py": "e0b6c249279dab11",
+"docs/next_version/one_scoop/swap.py": "2228372d67dadf6d",
+"docs/next_version/set_before/machine/holds.py": "b0f6c233f2c571fe",
+"docs/next_version/soil_hardness/model.py": "3b6fdde6c2070a48",
+"docs/next_version/src/stake.py": "0bc98df9e6d086e6",
+"docs/next_version/system_sum/dig.py": "e499c83191b3ee62",
+"docs/next_version/system_sum/how_far_check.py": "3d2dfe7280aafee0",
+"docs/next_version/system_sum/system.py": "1639011911ed8915",
+"docs/next_version/which_ground/careful.py": "f2788f7aa0ff3546",
+"kedge/soil/dart_hold.py": "3a80916406536be0",
+"kedge/soil/ranges.py": "091710d35d9119cd",
+"kedge/soil/soil.py": "7ffb45ebd5a19e30",
+"kedge/soil/stick.py": "04f74ae1e3bfb6cf"
+}
+},
+"docs/next_version/which_ground: python3 push_needed.py": {
+"seconds": 6,
+"saved": [
+"docs/next_version/which_ground/push_needed.txt"
+],
+"from": {
+"docs/next_version/which_ground/push_needed.py": "df250f788d966d21"
+}
+},
+"docs/next_version/which_ground: python3 turned_decides.py": {
+"seconds": 26,
+"saved": [
+"docs/next_version/which_ground/turned_decides.txt"
+],
+"from": {
+"docs/next_version/which_ground/turned_decides.py": "7c63ab3c04c57c7a"
+}
+},
+"docs/next_version/which_way: python3 break_it.py": {
+"seconds": 3,
+"saved": [
+"docs/next_version/which_way/break_it.txt"
+],
+"from": {
+"docs/next_version/anchor_b/sums/fork.py": "dfea19ce2c302d81",
+"docs/next_version/anchor_b/sums/hold.py": "47f9ee5c3a823929",
+"docs/next_version/anchor_b/sums/size.py": "a4f1e7fc4f37eb92",
+"docs/next_version/anchor_b/sums/start.py": "a7601839bab1c769",
+"docs/next_version/set_before/hold_checked/new_numbers.py": "1243510fc0af277b",
+"docs/next_version/set_before/machine/holds.py": "b0f6c233f2c571fe",
+"docs/next_version/soil_hardness/model.py": "3b6fdde6c2070a48",
+"docs/next_version/src/stake.py": "0bc98df9e6d086e6",
+"docs/next_version/which_way/break_it.py": "5d71e2f4eb4f9c2d",
+"docs/next_version/which_way/one_rule.py": "a80cebb27f32902e",
+"docs/next_version/which_way/places.npz": "f2b24d234d918423",
+"docs/next_version/which_way/places.py": "54a815c2ad05ba15",
+"docs/next_version/which_way/today.py": "3eda01274fdc680c",
+"docs/next_version/which_way/tree.py": "6b86c5a2579c6d8c",
+"kedge/soil/dart_hold.py": "3a80916406536be0",
+"kedge/soil/ranges.py": "091710d35d9119cd",
+"kedge/soil/soil.py": "7ffb45ebd5a19e30",
+"kedge/soil/stick.py": "04f74ae1e3bfb6cf"
+}
+},
+"docs/next_version/which_way: python3 dig_in.py": {
+"seconds": 2,
+"saved": [
+"docs/next_version/which_way/dig_in.txt"
+],
+"from": {
+"docs/next_version/anchor_b/sums/fork.py": "dfea19ce2c302d81",
+"docs/next_version/anchor_b/sums/hold.py": "47f9ee5c3a823929",
+"docs/next_version/anchor_b/sums/size.py": "a4f1e7fc4f37eb92",
+"docs/next_version/anchor_b/sums/start.py": "a7601839bab1c769",
+"docs/next_version/scoop_checked/bite.json": "e53cfeb1da416e91",
+"docs/next_version/set_before/hold_checked/new_numbers.py": "1243510fc0af277b",
+"docs/next_version/set_before/machine/holds.py": "b0f6c233f2c571fe",
+"docs/next_version/soil_hardness/model.py": "3b6fdde6c2070a48",
+"docs/next_version/src/stake.py": "0bc98df9e6d086e6",
+"docs/next_version/which_way/dig_in.py": "605d7bd5486b5f9b",
+"docs/next_version/which_way/one_rule.py": "a80cebb27f32902e",
+"docs/next_version/which_way/places.npz": "f2b24d234d918423",
+"docs/next_version/which_way/places.py": "54a815c2ad05ba15",
+"docs/next_version/which_way/scoop_ship.py": "e25aae7e13ea6cbf",
+"docs/next_version/which_way/today.py": "3eda01274fdc680c",
+"docs/next_version/which_way/tree.py": "6b86c5a2579c6d8c",
+"kedge/soil/dart_hold.py": "3a80916406536be0",
+"kedge/soil/ranges.py": "091710d35d9119cd",
+"kedge/soil/soil.py": "7ffb45ebd5a19e30",
+"kedge/soil/stick.py": "04f74ae1e3bfb6cf"
+}
+},
+"docs/next_version/which_way: python3 january.py": {
+"seconds": 21,
+"saved": [
+"docs/next_version/which_way/january.json",
+"docs/next_version/which_way/january.txt"
+],
+"from": {
+"docs/next_version/anchor_b/sums/fork.py": "dfea19ce2c302d81",
+"docs/next_version/anchor_b/sums/hold.py": "47f9ee5c3a823929",
+"docs/next_version/anchor_b/sums/size.py": "a4f1e7fc4f37eb92",
+"docs/next_version/anchor_b/sums/start.py": "a7601839bab1c769",
+"docs/next_version/set_before/hold_checked/new_numbers.py": "1243510fc0af277b",
+"docs/next_version/set_before/machine/holds.py": "b0f6c233f2c571fe",
+"docs/next_version/soil_hardness/model.py": "3b6fdde6c2070a48",
+"docs/next_version/src/stake.py": "0bc98df9e6d086e6",
+"docs/next_version/which_way/january.py": "510cc7c97ff90c51",
+"docs/next_version/which_way/places.npz": "f2b24d234d918423",
+"docs/next_version/which_way/places.py": "54a815c2ad05ba15",
+"docs/next_version/which_way/today.py": "3eda01274fdc680c",
+"docs/next_version/which_way/tree.py": "6b86c5a2579c6d8c",
+"docs/report/paper/garden_pulls/two_steps.py": "5afc0f9466cec031",
+"kedge/soil/dart_hold.py": "3a80916406536be0",
+"kedge/soil/ranges.py": "091710d35d9119cd",
+"kedge/soil/soil.py": "7ffb45ebd5a19e30",
+"kedge/soil/stick.py": "04f74ae1e3bfb6cf"
+}
+},
+"docs/next_version/which_way: python3 one_rule.py": {
+"seconds": 3,
+"saved": [
+"docs/next_version/which_way/one_rule.json",
+"docs/next_version/which_way/one_rule.txt"
+],
+"from": {
+"docs/next_version/anchor_b/sums/fork.py": "dfea19ce2c302d81",
+"docs/next_version/anchor_b/sums/hold.py": "47f9ee5c3a823929",
+"docs/next_version/anchor_b/sums/size.py": "a4f1e7fc4f37eb92",
+"docs/next_version/anchor_b/sums/start.py": "a7601839bab1c769",
+"docs/next_version/set_before/hold_checked/new_numbers.py": "1243510fc0af277b",
+"docs/next_version/set_before/machine/holds.py": "b0f6c233f2c571fe",
+"docs/next_version/soil_hardness/model.py": "3b6fdde6c2070a48",
+"docs/next_version/src/stake.py": "0bc98df9e6d086e6",
+"docs/next_version/which_way/one_rule.py": "a80cebb27f32902e",
+"docs/next_version/which_way/places.npz": "f2b24d234d918423",
+"docs/next_version/which_way/places.py": "54a815c2ad05ba15",
+"docs/next_version/which_way/today.py": "3eda01274fdc680c",
+"docs/next_version/which_way/tree.py": "6b86c5a2579c6d8c",
+"kedge/soil/dart_hold.py": "3a80916406536be0",
+"kedge/soil/ranges.py": "091710d35d9119cd",
+"kedge/soil/soil.py": "7ffb45ebd5a19e30",
+"kedge/soil/stick.py": "04f74ae1e3bfb6cf"
+}
+},
+"docs/next_version/which_way: python3 places.py": {
+"seconds": 89,
+"saved": [
+"docs/next_version/which_way/places.txt"
+],
+"from": {
+"docs/next_version/anchor_b/sums/fork.py": "dfea19ce2c302d81",
+"docs/next_version/anchor_b/sums/hold.py": "47f9ee5c3a823929",
+"docs/next_version/anchor_b/sums/size.py": "a4f1e7fc4f37eb92",
+"docs/next_version/anchor_b/sums/start.py": "a7601839bab1c769",
+"docs/next_version/set_before/hold_checked/new_numbers.py": "1243510fc0af277b",
+"docs/next_version/set_before/machine/holds.py": "b0f6c233f2c571fe",
+"docs/next_version/soil_hardness/model.py": "3b6fdde6c2070a48",
+"docs/next_version/src/stake.py": "0bc98df9e6d086e6",
+"docs/next_version/which_way/places.py": "54a815c2ad05ba15",
+"kedge/soil/dart_hold.py": "3a80916406536be0",
+"kedge/soil/ranges.py": "091710d35d9119cd",
+"kedge/soil/soil.py": "7ffb45ebd5a19e30",
+"kedge/soil/stick.py": "04f74ae1e3bfb6cf"
+}
+},
+"docs/next_version/which_way: python3 scoop_ship.py": {
+"seconds": 3,
+"saved": [
+"docs/next_version/which_way/scoop_ship.txt"
+],
+"from": {
+"docs/next_version/anchor_b/sums/fork.py": "dfea19ce2c302d81",
+"docs/next_version/anchor_b/sums/hold.py": "47f9ee5c3a823929",
+"docs/next_version/anchor_b/sums/size.py": "a4f1e7fc4f37eb92",
+"docs/next_version/anchor_b/sums/start.py": "a7601839bab1c769",
+"docs/next_version/set_before/hold_checked/new_numbers.py": "1243510fc0af277b",
+"docs/next_version/set_before/machine/holds.py": "b0f6c233f2c571fe",
+"docs/next_version/soil_hardness/model.py": "3b6fdde6c2070a48",
+"docs/next_version/src/stake.py": "0bc98df9e6d086e6",
+"docs/next_version/which_way/one_rule.py": "a80cebb27f32902e",
+"docs/next_version/which_way/places.npz": "f2b24d234d918423",
+"docs/next_version/which_way/places.py": "54a815c2ad05ba15",
+"docs/next_version/which_way/scoop_ship.py": "e25aae7e13ea6cbf",
+"docs/next_version/which_way/today.py": "3eda01274fdc680c",
+"docs/next_version/which_way/tree.py": "6b86c5a2579c6d8c",
+"kedge/soil/dart_hold.py": "3a80916406536be0",
+"kedge/soil/ranges.py": "091710d35d9119cd",
+"kedge/soil/soil.py": "7ffb45ebd5a19e30",
+"kedge/soil/stick.py": "04f74ae1e3bfb6cf"
+}
+},
+"docs/next_version/which_way: python3 second_program.py": {
+"seconds": 3,
+"saved": [
+"docs/next_version/which_way/second_program.txt"
+],
+"from": {
+"docs/next_version/which_way/places_main.csv": "c112a2259b86eb57",
+"docs/next_version/which_way/second_program.py": "bdd7dc7c9e0a4b6a"
+}
+},
+"docs/next_version/which_way: python3 today.py": {
+"seconds": 4,
+"saved": [
+"docs/next_version/which_way/today.json",
+"docs/next_version/which_way/today.txt"
+],
+"from": {
+"docs/next_version/anchor_b/sums/fork.py": "dfea19ce2c302d81",
+"docs/next_version/anchor_b/sums/hold.py": "47f9ee5c3a823929",
+"docs/next_version/anchor_b/sums/size.py": "a4f1e7fc4f37eb92",
+"docs/next_version/anchor_b/sums/start.py": "a7601839bab1c769",
+"docs/next_version/set_before/hold_checked/new_numbers.py": "1243510fc0af277b",
+"docs/next_version/set_before/machine/holds.py": "b0f6c233f2c571fe",
+"docs/next_version/soil_hardness/model.py": "3b6fdde6c2070a48",
+"docs/next_version/src/stake.py": "0bc98df9e6d086e6",
+"docs/next_version/which_way/places.npz": "f2b24d234d918423",
+"docs/next_version/which_way/places.py": "54a815c2ad05ba15",
+"docs/next_version/which_way/today.py": "3eda01274fdc680c",
+"docs/next_version/which_way/tree.py": "6b86c5a2579c6d8c",
+"kedge/soil/dart_hold.py": "3a80916406536be0",
+"kedge/soil/ranges.py": "091710d35d9119cd",
+"kedge/soil/soil.py": "7ffb45ebd5a19e30",
+"kedge/soil/stick.py": "04f74ae1e3bfb6cf"
+}
+},
+"docs/next_version/which_way: python3 tree.py": {
+"seconds": 2,
+"saved": [
+"docs/next_version/which_way/tree.json",
+"docs/next_version/which_way/tree.txt"
+],
+"from": {
+"docs/next_version/which_way/tree.py": "6b86c5a2579c6d8c"
+}
+},
+"docs/next_version/which_way: python3 wheels_new_fit.py": {
+"seconds": 2,
+"saved": [
+"docs/next_version/which_way/wheels_new_fit.json",
+"docs/next_version/which_way/wheels_new_fit.txt"
+],
+"from": {
+"docs/next_version/anchor_b/sums/fork.py": "dfea19ce2c302d81",
+"docs/next_version/anchor_b/sums/hold.py": "47f9ee5c3a823929",
+"docs/next_version/anchor_b/sums/size.py": "a4f1e7fc4f37eb92",
+"docs/next_version/anchor_b/sums/start.py": "a7601839bab1c769",
+"docs/next_version/set_before/hold_checked/new_numbers.py": "1243510fc0af277b",
+"docs/next_version/set_before/machine/holds.py": "b0f6c233f2c571fe",
+"docs/next_version/soil_hardness/model.py": "3b6fdde6c2070a48",
+"docs/next_version/src/stake.py": "0bc98df9e6d086e6",
+"docs/next_version/wheels_first/old_rule.py": "29fd897f910c40d0",
+"docs/next_version/wheels_first/wheels_first.py": "e221082acb47aac1",
+"docs/next_version/which_way/one_rule.py": "a80cebb27f32902e",
+"docs/next_version/which_way/places.npz": "f2b24d234d918423",
+"docs/next_version/which_way/places.py": "54a815c2ad05ba15",
+"docs/next_version/which_way/today.py": "3eda01274fdc680c",
+"docs/next_version/which_way/tree.py": "6b86c5a2579c6d8c",
+"docs/next_version/which_way/wheels_new_fit.py": "4661f686671370cf",
+"kedge/soil/dart_hold.py": "3a80916406536be0",
+"kedge/soil/ranges.py": "091710d35d9119cd",
+"kedge/soil/soil.py": "7ffb45ebd5a19e30",
+"kedge/soil/stick.py": "04f74ae1e3bfb6cf"
+}
+},
+"docs/next_version/which_way: python3 wheels_while.py": {
+"seconds": 2,
+"saved": [
+"docs/next_version/which_way/wheels_while.txt"
+],
+"from": {
+"docs/next_version/anchor_b/sums/fork.py": "dfea19ce2c302d81",
+"docs/next_version/anchor_b/sums/hold.py": "47f9ee5c3a823929",
+"docs/next_version/anchor_b/sums/size.py": "a4f1e7fc4f37eb92",
+"docs/next_version/anchor_b/sums/start.py": "a7601839bab1c769",
+"docs/next_version/set_before/hold_checked/new_numbers.py": "1243510fc0af277b",
+"docs/next_version/set_before/machine/holds.py": "b0f6c233f2c571fe",
+"docs/next_version/soil_hardness/model.py": "3b6fdde6c2070a48",
+"docs/next_version/src/stake.py": "0bc98df9e6d086e6",
+"docs/next_version/which_way/one_rule.py": "a80cebb27f32902e",
+"docs/next_version/which_way/places.npz": "f2b24d234d918423",
+"docs/next_version/which_way/places.py": "54a815c2ad05ba15",
+"docs/next_version/which_way/today.py": "3eda01274fdc680c",
+"docs/next_version/which_way/tree.py": "6b86c5a2579c6d8c",
+"docs/next_version/which_way/wheels_while.py": "47b9fff2e3b47b78",
+"kedge/soil/dart_hold.py": "3a80916406536be0",
+"kedge/soil/ranges.py": "091710d35d9119cd",
+"kedge/soil/soil.py": "7ffb45ebd5a19e30",
+"kedge/soil/stick.py": "04f74ae1e3bfb6cf"
+}
+},
+"docs/next_version/which_way: python3 where_dart.py": {
+"seconds": 0,
+"saved": [
+"docs/next_version/which_way/where_dart.txt"
+],
+"from": {
+"docs/next_version/which_way/where_dart.py": "1bbc42771e1e1328"
+}
+},
+"docs/next_version/who_gets_stuck/own_wheels/src: python3 out.py": {
+"seconds": 1,
+"saved": [
+"docs/next_version/who_gets_stuck/own_wheels/src/out.json",
+"docs/next_version/who_gets_stuck/own_wheels/src/out.txt"
+],
+"from": {
+"docs/next_version/who_gets_stuck/own_wheels/src/out.py": "53c615a925aa90e9",
+"docs/next_version/who_gets_stuck/point_of_no_return/src/dig.py": "2b83c1c014fa2360"
+}
+},
+"docs/next_version/who_gets_stuck/point_of_no_return/src: python3 dig.py": {
+"seconds": 14,
+"saved": [
+"docs/next_version/who_gets_stuck/point_of_no_return/src/dig.json",
+"docs/next_version/who_gets_stuck/point_of_no_return/src/dig.txt"
+],
+"from": {
+"docs/next_version/who_gets_stuck/point_of_no_return/src/dig.py": "2b83c1c014fa2360"
+}
+},
+"docs/report/paper/experiment: python3 power.py": {
+"seconds": 3,
+"saved": [
+"docs/report/paper/experiment/power.json"
+],
+"from": {
+"docs/report/paper/experiment/design.py": "cf8fb90ee789581b",
+"docs/report/paper/experiment/power.py": "75d867fb03583cee",
+"docs/report/paper/experiment/predictions.json": "530ef192d0d0bb3e"
+}
+},
+"docs/report/paper/garden_pulls: python3 third_morning.py": {
+"seconds": 6,
+"saved": [
+"docs/report/paper/garden_pulls/third_morning.txt"
+],
+"from": {
+"docs/report/paper/garden_pulls/third_morning.py": "8939e061fb18898e",
+"docs/report/paper/garden_pulls/two_steps.py": "5afc0f9466cec031"
+}
+},
+"docs/report/paper/garden_pulls: python3 two_steps.py": {
+"seconds": 13,
+"saved": [
+"docs/report/paper/garden_pulls/two_steps.txt"
+],
+"from": {
+"docs/report/paper/garden_pulls/two_steps.py": "5afc0f9466cec031"
+}
+},
+"docs/report/paper: python3 rules_checked.py": {
+"seconds": 4,
+"saved": [
+"docs/report/paper/rules_checked.txt"
+],
+"from": {
+"docs/report/paper/rules_checked.py": "bb76b7b216509ecd"
+}
+},
+"docs/report/predictions: python3 collect.py": {
+"seconds": 0,
+"saved": [
+"docs/report/predictions/fixed.txt"
+],
+"from": {
+"docs/next_version/anchor_tests/GARDEN_PULL_TEST.md": "329a3c5a6dce2605",
+"docs/report/predictions/collect.py": "53b9f87e71876d75",
+"docs/report/predictions/predictions.csv": "a6d3c53051bb5c1e"
+}
+},
+"docs/review/peer_review/sums: python3 experiments.py": {
+"seconds": 1,
+"saved": [
+"docs/review/peer_review/sums/experiments.txt"
+],
+"from": {
+"docs/review/peer_review/sums/experiments.py": "d5e99066a43b8df7",
+"docs/review/peer_review/sums/power.py": "944e36c6d8018d26"
+}
+},
+"docs/review/peer_review/sums: python3 power.py": {
+"seconds": 7,
+"saved": [
+"docs/review/peer_review/sums/power.txt"
+],
+"from": {
+"docs/review/peer_review/sums/power.py": "944e36c6d8018d26"
+}
+},
+"docs/review/peer_review/sums: python3 redo.py": {
+"seconds": 2,
+"saved": [
+"docs/review/peer_review/sums/redo.txt"
+],
+"from": {
+"docs/review/peer_review/sums/redo.py": "55627bb470a90fbb"
+}
+},
+"docs/review/second_sums: python3 a_spring_shot_flight.py": {
+"seconds": 10,
+"saved": [
+"docs/review/second_sums/a_out.txt"
+],
+"from": {
+"docs/review/second_sums/a_spring_shot_flight.py": "1b566501ca3fe35e"
+}
+},
+"docs/review/second_sums: python3 b_landing.py": {
+"seconds": 0,
+"saved": [
+"docs/review/second_sums/b_out.txt"
+],
+"from": {
+"docs/review/second_sums/a_spring_shot_flight.py": "1b566501ca3fe35e",
+"docs/review/second_sums/b_landing.py": "e9b15a5f7fa9a3f6"
+}
+},
+"docs/review/second_sums: python3 c_soil.py": {
+"seconds": 3,
+"saved": [
+"docs/review/second_sums/c_out.txt"
+],
+"from": {
+"docs/review/second_sums/c_soil.py": "34c1fc005b551631"
+}
+},
+"docs/review/second_sums: python3 d_machine.py": {
+"seconds": 0,
+"saved": [
+"docs/review/second_sums/d_out.txt"
+],
+"from": {
+"docs/review/second_sums/d_machine.py": "85d323698b09699b"
+}
+},
+"docs/review/second_sums: python3 e_after_comparison.py": {
+"seconds": 0,
+"saved": [
+"docs/review/second_sums/e_out.txt"
+],
+"from": {
+"docs/review/second_sums/a_spring_shot_flight.py": "1b566501ca3fe35e",
+"docs/review/second_sums/d_machine.py": "85d323698b09699b",
+"docs/review/second_sums/e_after_comparison.py": "bbcfa87950856ba1"
+}
+},
+"docs/rover/sums: python3 a_export.py && cc -O2 -o recoil recoil.c -lm && for s in tipover pull who_first better wheels maypull power mission recoil_run recoil_back rule12 low_eye rope fix reach holes; do echo \"== $s\"; if [ $s = rope ]; then python3 rope.py build || exit 1; else python3 $s.py || exit 1; fi; done": {
+"seconds": 182,
+"saved": [
+"docs/rover/sums/better.json",
+"docs/rover/sums/fix.json",
+"docs/rover/sums/holes.json",
+"docs/rover/sums/low_eye.json",
+"docs/rover/sums/maypull.json",
+"docs/rover/sums/mission.json",
+"docs/rover/sums/parts.json",
+"docs/rover/sums/power.json",
+"docs/rover/sums/pull.json",
+"docs/rover/sums/reach.json",
+"docs/rover/sums/recoil.json",
+"docs/rover/sums/recoil_back.json",
+"docs/rover/sums/rope.json",
+"docs/rover/sums/rule12.json",
+"docs/rover/sums/tipover.json",
+"docs/rover/sums/wheels.json",
+"docs/rover/sums/who_first.json"
+],
+"from": {
+"base/cad/__init__.py": "e3b0c44298fc1c14",
+"base/cad/lib/__init__.py": "015230e1f87c0f21",
+"base/cad/lib/bearings.py": "734ddccc72cda517",
+"base/cad/lib/clips.py": "ef54c26c8398a4a4",
+"base/cad/lib/clutch.py": "43252dca51cb195f",
+"base/cad/lib/core.py": "d29aa0a4c6add2cc",
+"base/cad/lib/fasteners.py": "208048c6a4274ab1",
+"base/cad/lib/fits.py": "bd72e1f9cc065d1a",
+"base/cad/lib/gears.py": "6d07a0906a1b10ef",
+"base/cad/lib/prim.py": "d7ee3255a205bf16",
+"base/cad/lib/screw.py": "2c75afc8602438cb",
+"base/cad/lib/shafts.py": "8ec486aa17493d84",
+"base/cad/lib/switch.py": "8ca3fc34921b0ebd",
+"base/cad/lib/tf.py": "7ea7bc18d0de2c7d",
+"base/cad/parts/__init__.py": "e3b0c44298fc1c14",
+"base/cad/parts/_drum_kin.py": "ed4b562a63c21889",
+"base/cad/parts/_frame_deck_d51.py": "fa69ca22192f287f",
+"base/cad/parts/_frame_ebay.py": "86e1df7589f64cfe",
+"base/cad/parts/_frame_ebay_d51.py": "bc586bbe6e361462",
+"base/cad/parts/_frame_guard.py": "6ca46f5b2f793aeb",
+"base/cad/parts/_frame_motor.py": "9b80ad0ea9382c3d",
+"base/cad/parts/_frame_others.py": "a98f92802abcf2ed",
+"base/cad/parts/_frame_ped.py": "e358b1638b5c3d13",
+"base/cad/parts/_frame_util.py": "f38b87659f1745b4",
+"base/cad/parts/drum.py": "c4b86b115ac667ee",
+"base/cad/parts/frame.py": "3e893e69dd44fc10",
+"base/cad/parts/hardware.py": "9805ca4a39ce5772",
+"base/cad/parts/launch.py": "c32154d9aa4d34b6",
+"base/cad/parts/launch_aim.py": "9463362e3d71bb80",
+"base/cad/parts/launch_d54.py": "9bc4341399b36067",
+"base/cad/parts/launch_dart_v37.json": "0c66f5ab97bef661",
+"base/cad/parts/launch_dart_v37_solid.npz": "36ebfe93e42ae982",
+"base/cad/parts/launch_gears.py": "af2741b9071f5cd2",
+"base/cad/parts/launch_guard.py": "590308836a4799d4",
+"base/cad/parts/launch_kin.py": "0f044abf21778352",
+"base/cad/parts/launch_line.py": "7c00d8771a6fa056",
+"base/cad/parts/launch_muzzle.py": "a2a5b6982e16c2f6",
+"base/cad/parts/launch_stop.py": "3b431a8623a35551",
+"base/cad/parts/launch_switch.py": "9f9cd8855d50ea3a",
+"base/cad/parts/motor.py": "f3ea3a70d0e20af0",
+"base/cad/parts/rig.py": "39f9b0d3970bf3fe",
+"base/cad/parts/steps_d54.py": "9245294c601343f7",
+"base/cad/parts/winch.py": "c71306deb55be4f8",
+"base/out/d51/asm.json": "de318658770e9681",
+"base/out/d51/physics/d51_physics.json": "3e84bcb75e0874b9",
+"base/spec/params.py": "06cfb026698da8a1",
+"base/tools/__init__.py": "e3b0c44298fc1c14",
+"base/tools/assembly.py": "fd57c8d3b3dd333e",
+"base/tools/params.py": "841d5244638a2452",
+"base/tools/params_stub.py": "6fdc8bb699a930fd",
+"base/tools/timeline.py": "f9e2de331d6477ef",
+"docs/rover/sums/a_export.py": "b8b1154d80abd3df",
+"docs/rover/sums/better.py": "45c9439ebd830343",
+"docs/rover/sums/cutplane.py": "a7f558b24d51271a",
+"docs/rover/sums/fix.py": "15193c4efd4cc574",
+"docs/rover/sums/holes.py": "ecd596d5a68a91fd",
+"docs/rover/sums/low_eye.py": "887d776159e8381b",
+"docs/rover/sums/maypull.py": "21d712524e90069b",
+"docs/rover/sums/mission.py": "60a7ba9895c20e7e",
+"docs/rover/sums/model.py": "5ae834f01ad64305",
+"docs/rover/sums/power.py": "f8eb710c2ab2340d",
+"docs/rover/sums/pull.py": "5eedbed57e327e64",
+"docs/rover/sums/reach.py": "c710b8d2f554e059",
+"docs/rover/sums/recoil.c": "f06e1da88a8c4941",
+"docs/rover/sums/recoil_back.py": "a6f1aec4f6dab949",
+"docs/rover/sums/recoil_run.py": "e3d456aab6b230fb",
+"docs/rover/sums/rope.py": "f35531dcba633a2a",
+"docs/rover/sums/rule12.py": "332ecc553669c57c",
+"docs/rover/sums/tipover.py": "451798bf9e2e094c",
+"docs/rover/sums/wheels.py": "9b58a64282c6ac01",
+"docs/rover/sums/who_first.py": "a94ec2c3cb58debe"
+}
+},
+"docs/rover/sums: python3 a_export.py && cc -O2 -o recoil recoil.c -lm && for s in tipover recoil_run rule12; do echo \"== $s\"; if [ $s = rope ]; then python3 rope.py build || exit 1; else python3 $s.py || exit 1; fi; done": {
+"seconds": 113,
+"saved": [
+"docs/rover/sums/parts.json",
+"docs/rover/sums/recoil.json",
+"docs/rover/sums/rule12.json",
+"docs/rover/sums/tipover.json"
+],
+"from": {
+"base/cad/__init__.py": "e3b0c44298fc1c14",
+"base/cad/lib/__init__.py": "015230e1f87c0f21",
+"base/cad/lib/bearings.py": "734ddccc72cda517",
+"base/cad/lib/clips.py": "ef54c26c8398a4a4",
+"base/cad/lib/clutch.py": "43252dca51cb195f",
+"base/cad/lib/core.py": "d29aa0a4c6add2cc",
+"base/cad/lib/fasteners.py": "208048c6a4274ab1",
+"base/cad/lib/fits.py": "bd72e1f9cc065d1a",
+"base/cad/lib/gears.py": "6d07a0906a1b10ef",
+"base/cad/lib/prim.py": "d7ee3255a205bf16",
+"base/cad/lib/screw.py": "2c75afc8602438cb",
+"base/cad/lib/shafts.py": "8ec486aa17493d84",
+"base/cad/lib/switch.py": "8ca3fc34921b0ebd",
+"base/cad/lib/tf.py": "7ea7bc18d0de2c7d",
+"base/cad/parts/__init__.py": "e3b0c44298fc1c14",
+"base/cad/parts/_drum_kin.py": "ed4b562a63c21889",
+"base/cad/parts/_frame_deck_d51.py": "fa69ca22192f287f",
+"base/cad/parts/_frame_ebay.py": "86e1df7589f64cfe",
+"base/cad/parts/_frame_ebay_d51.py": "bc586bbe6e361462",
+"base/cad/parts/_frame_guard.py": "6ca46f5b2f793aeb",
+"base/cad/parts/_frame_motor.py": "9b80ad0ea9382c3d",
+"base/cad/parts/_frame_others.py": "a98f92802abcf2ed",
+"base/cad/parts/_frame_ped.py": "e358b1638b5c3d13",
+"base/cad/parts/_frame_util.py": "f38b87659f1745b4",
+"base/cad/parts/drum.py": "c4b86b115ac667ee",
+"base/cad/parts/frame.py": "3e893e69dd44fc10",
+"base/cad/parts/hardware.py": "9805ca4a39ce5772",
+"base/cad/parts/launch.py": "c32154d9aa4d34b6",
+"base/cad/parts/launch_aim.py": "9463362e3d71bb80",
+"base/cad/parts/launch_d54.py": "9bc4341399b36067",
+"base/cad/parts/launch_dart_v37.json": "0c66f5ab97bef661",
+"base/cad/parts/launch_dart_v37_solid.npz": "36ebfe93e42ae982",
+"base/cad/parts/launch_gears.py": "af2741b9071f5cd2",
+"base/cad/parts/launch_guard.py": "590308836a4799d4",
+"base/cad/parts/launch_kin.py": "0f044abf21778352",
+"base/cad/parts/launch_line.py": "7c00d8771a6fa056",
+"base/cad/parts/launch_muzzle.py": "a2a5b6982e16c2f6",
+"base/cad/parts/launch_stop.py": "3b431a8623a35551",
+"base/cad/parts/launch_switch.py": "9f9cd8855d50ea3a",
+"base/cad/parts/motor.py": "f3ea3a70d0e20af0",
+"base/cad/parts/rig.py": "39f9b0d3970bf3fe",
+"base/cad/parts/steps_d54.py": "9245294c601343f7",
+"base/cad/parts/winch.py": "c71306deb55be4f8",
+"base/out/d51/asm.json": "de318658770e9681",
+"base/out/d51/physics/d51_physics.json": "3e84bcb75e0874b9",
+"base/spec/params.py": "06cfb026698da8a1",
+"base/tools/__init__.py": "e3b0c44298fc1c14",
+"base/tools/assembly.py": "fd57c8d3b3dd333e",
+"base/tools/params.py": "841d5244638a2452",
+"base/tools/params_stub.py": "6fdc8bb699a930fd",
+"base/tools/timeline.py": "f9e2de331d6477ef",
+"docs/rover/sums/a_export.py": "b8b1154d80abd3df",
+"docs/rover/sums/model.py": "5ae834f01ad64305",
+"docs/rover/sums/pull.py": "5eedbed57e327e64",
+"docs/rover/sums/recoil.c": "f06e1da88a8c4941",
+"docs/rover/sums/recoil_run.py": "e3d456aab6b230fb",
+"docs/rover/sums/rule12.py": "332ecc553669c57c",
+"docs/rover/sums/tipover.py": "451798bf9e2e094c"
+}
+},
+"kedge/soil: python3 changes.py": {
+"seconds": 78,
+"saved": [
+"kedge/soil/changes.json"
+],
+"from": {
+"kedge/soil/changes.py": "89b25525697feb86",
+"kedge/soil/dart_hold.py": "3a80916406536be0",
+"kedge/soil/ranges.py": "091710d35d9119cd",
+"kedge/soil/soil.py": "7ffb45ebd5a19e30"
+}
+},
+"kedge/soil: python3 extra.py": {
+"seconds": 15,
+"saved": [
+"kedge/soil/tests.json"
+],
+"from": {
+"kedge/soil/check_published.py": "ba46714d96514a82",
+"kedge/soil/dart_hold.py": "3a80916406536be0",
+"kedge/soil/drill_in.py": "4396f3facdce18f8",
+"kedge/soil/extra.py": "91b8ac9692c5099c",
+"kedge/soil/ranges.py": "091710d35d9119cd",
+"kedge/soil/soil.py": "7ffb45ebd5a19e30"
+}
+},
+"kedge/soil: python3 geom.py": {
+"seconds": 7,
+"saved": [
+"kedge/soil/geom.json"
+],
+"from": {
+"kedge/out37/antenna.npz": "b11ad1a5c5c39d1a",
+"kedge/out37/ballast.npz": "958cdab78b70e970",
+"kedge/out37/bms_2s.npz": "8e00afa2732e3c16",
+"kedge/out37/bno085.npz": "d9fd448ac2ac04c1",
+"kedge/out37/camera.npz": "ce1debca97048a2d",
+"kedge/out37/capacitor.npz": "6aa880c26b29b62b",
+"kedge/out37/cell_1.npz": "bbd2d2708e73c60e",
+"kedge/out37/cell_2.npz": "dbe89e8a71da9784",
+"kedge/out37/cell_pad_1.npz": "67819def3fd8b285",
+"kedge/out37/cell_pad_2.npz": "6f18a4c43cf8b16d",
+"kedge/out37/contacts_front_spring.npz": "bd1c639940c33078",
+"kedge/out37/contacts_mid_strip.npz": "cb8f763761cd3cb5",
+"kedge/out37/contacts_rear_plate.npz": "eaf1daa146bac588",
+"kedge/out37/cover_belly.npz": "6279dc830af75085",
+"kedge/out37/cover_top.npz": "d7dbd51a9b8d6be8",
+"kedge/out37/deck.npz": "f201ee4253b6cfac",
+"kedge/out37/deck2.npz": "0349c8a4c70fa926",
+"kedge/out37/deploy_shaft.npz": "c34f2aeed11d3b8d",
+"kedge/out37/drill_lead_L.npz": "64c335210e96bd3c",
+"kedge/out37/drill_lead_L_span.npz": "f35b3e28952e4113",
+"kedge/out37/drill_lead_R.npz": "c81a2c47a9287fa3",
+"kedge/out37/drill_lead_R_span.npz": "312edb68ce0fe66a",
+"kedge/out37/drill_leg_L_auger.npz": "ddd991090f35701b",
+"kedge/out37/drill_leg_L_lead.npz": "9e57e4025f811a65",
+"kedge/out37/drill_leg_L_motor.npz": "2c909a145ae2f683",
+"kedge/out37/drill_leg_L_nut.npz": "828eeb81b370ee8f",
+"kedge/out37/drill_leg_L_shaft.npz": "1451e41839bd0b1b",
+"kedge/out37/drill_leg_L_wire.npz": "68f158c87ce9350f",
+"kedge/out37/drill_leg_R_lead.npz": "958bc3587025b516",
+"kedge/out37/drill_leg_R_motor.npz": "2c909a145ae2f683",
+"kedge/out37/drill_leg_R_nut.npz": "fd749695e2259a4a",
+"kedge/out37/drill_leg_R_shaft.npz": "1451e41839bd0b1b",
+"kedge/out37/drill_leg_R_wire.npz": "b336ff6f9e5431bb",
+"kedge/out37/drv8833_1.npz": "10e64bf28579a428",
+"kedge/out37/drv8833_2.npz": "136f829590eef1fb",
+"kedge/out37/frame.npz": "b8fdd0d6331eb6ed",
+"kedge/out37/hatch.npz": "858513bc549cf580",
+"kedge/out37/ina219.npz": "42a033a8882e0b3f",
+"kedge/out37/inserts.npz": "55842014669562a0",
+"kedge/out37/jst_charge.npz": "3084ed188ec9f2de",
+"kedge/out37/jst_loop.npz": "a4a3c4de04c1ec29",
+"kedge/out37/jst_plug.npz": "b7f4e5d7cd5aa588",
+"kedge/out37/leg_carrier.npz": "d0ad99e4340b047e",
+"kedge/out37/leg_shaft.npz": "db6cd81a7f01600c",
+"kedge/out37/mp1584.npz": "6ed8cd5c2b2042f6",
+"kedge/out37/n20_deploy.npz": "ca2e259cc7ddbb53",
+"kedge/out37/n20_leg.npz": "619df8964cbb0603",
+"kedge/out37/nose.npz": "bc232a181066ed97",
+"kedge/out37/parts.json": "65156c3eb3edfbb0",
+"kedge/out37/screws.npz": "f2ddc47476f23cc6",
+"kedge/out37/tail_plate.npz": "d1c6f5f78ac051f0",
+"kedge/out37/vtx.npz": "a0fc4d3bfde9fc88",
+"kedge/out37/xiao.npz": "fc5c4b681dd385e2",
+"kedge/out37/xiao_antenna.npz": "9db8a12d3d10e851",
+"kedge/soil/geom.py": "6e06f4db407144b2"
+}
+},
+"kedge/soil: python3 ranges.py": {
+"seconds": 37,
+"saved": [
+"kedge/soil/ranges.json"
+],
+"from": {
+"kedge/soil/dart_hold.py": "3a80916406536be0",
+"kedge/soil/ranges.py": "091710d35d9119cd",
+"kedge/soil/soil.py": "7ffb45ebd5a19e30"
+}
+},
+"kedge/soil: python3 stick.py": {
+"seconds": 5,
+"saved": [
+"kedge/soil/stick.json"
+],
+"from": {
+"docs/report/is_it_normal/pulls_of_others.csv": "a1625e2411f67506",
+"kedge/soil/soil.py": "7ffb45ebd5a19e30",
+"kedge/soil/stick.py": "04f74ae1e3bfb6cf"
+}
+},
+"kedge: python3 calc37.py": {
+"seconds": 183,
+"saved": [
+"kedge/phys37/calc37.json"
+],
+"from": {
+"kedge/calc37.py": "94c4caaeeebb781b",
+"kedge/out36/drill_leg_L.npz": "5b45a643ff49a618",
+"kedge/out36/frame.npz": "d167ca4af4c78455",
+"kedge/out36/parts.json": "e2ed3a1895b263f1",
+"kedge/out37/drill_leg_L.npz": "95110210e251d040",
+"kedge/out37/frame.npz": "b8fdd0d6331eb6ed",
+"kedge/out37/parts.json": "65156c3eb3edfbb0",
+"kedge/phys37/legfe37.json": "1e3fd1b71e313baf"
+}
+},
+"kedge: python3 entry37.py out37 phys37": {
+"seconds": 0,
+"saved": [
+"kedge/phys37/entry37.json"
+],
+"from": {
+"kedge/entry37.py": "532f95142c51f12f",
+"kedge/out37/mass_props.json": "0f225c59f4aa6e12",
+"kedge/out37/parts.json": "65156c3eb3edfbb0"
+}
+},
+"kedge: python3 mass37.py out37": {
+"seconds": 4,
+"saved": [
+"kedge/out37/mass_props.json"
+],
+"from": {
+"kedge/dart_model.py": "d315f72de09bfc6e",
+"kedge/mass37.py": "e4ec4b9ab8117d85",
+"kedge/out37/antenna.npz": "b11ad1a5c5c39d1a",
+"kedge/out37/ballast.npz": "958cdab78b70e970",
+"kedge/out37/bms_2s.npz": "8e00afa2732e3c16",
+"kedge/out37/bno085.npz": "d9fd448ac2ac04c1",
+"kedge/out37/camera.npz": "ce1debca97048a2d",
+"kedge/out37/cap_L.npz": "e99ab26880cfbbbe",
+"kedge/out37/cap_R.npz": "ac0e33a21b10af55",
+"kedge/out37/capacitor.npz": "6aa880c26b29b62b",
+"kedge/out37/cell_1.npz": "bbd2d2708e73c60e",
+"kedge/out37/cell_2.npz": "dbe89e8a71da9784",
+"kedge/out37/cell_pad_1.npz": "67819def3fd8b285",
+"kedge/out37/cell_pad_2.npz": "6f18a4c43cf8b16d",
+"kedge/out37/contacts_front_spring.npz": "bd1c639940c33078",
+"kedge/out37/contacts_mid_strip.npz": "cb8f763761cd3cb5",
+"kedge/out37/contacts_rear_plate.npz": "eaf1daa146bac588",
+"kedge/out37/coupler_L.npz": "d32b2d7211e1c689",
+"kedge/out37/coupler_R.npz": "aa9a30a69d514fc5",
+"kedge/out37/cover_belly.npz": "6279dc830af75085",
+"kedge/out37/cover_top.npz": "d7dbd51a9b8d6be8",
+"kedge/out37/deck.npz": "f201ee4253b6cfac",
+"kedge/out37/deck2.npz": "0349c8a4c70fa926",
+"kedge/out37/deploy_shaft.npz": "c34f2aeed11d3b8d",
+"kedge/out37/drill_lead_L.npz": "64c335210e96bd3c",
+"kedge/out37/drill_lead_L_span.npz": "f35b3e28952e4113",
+"kedge/out37/drill_lead_R.npz": "c81a2c47a9287fa3",
+"kedge/out37/drill_lead_R_span.npz": "312edb68ce0fe66a",
+"kedge/out37/drill_leg_L.npz": "95110210e251d040",
+"kedge/out37/drill_leg_L_auger.npz": "ddd991090f35701b",
+"kedge/out37/drill_leg_L_lead.npz": "9e57e4025f811a65",
+"kedge/out37/drill_leg_L_motor.npz": "2c909a145ae2f683",
+"kedge/out37/drill_leg_L_nut.npz": "828eeb81b370ee8f",
+"kedge/out37/drill_leg_L_shaft.npz": "1451e41839bd0b1b",
+"kedge/out37/drill_leg_L_wire.npz": "68f158c87ce9350f",
+"kedge/out37/drill_leg_R.npz": "5eeea82699035cde",
+"kedge/out37/drill_leg_R_auger.npz": "6deb748f1ba6bc7c",
+"kedge/out37/drill_leg_R_lead.npz": "958bc3587025b516",
+"kedge/out37/drill_leg_R_motor.npz": "2c909a145ae2f683",
+"kedge/out37/drill_leg_R_nut.npz": "fd749695e2259a4a",
+"kedge/out37/drill_leg_R_shaft.npz": "1451e41839bd0b1b",
+"kedge/out37/drill_leg_R_wire.npz": "b336ff6f9e5431bb",
+"kedge/out37/drv8833_1.npz": "10e64bf28579a428",
+"kedge/out37/drv8833_2.npz": "136f829590eef1fb",
+"kedge/out37/frame.npz": "b8fdd0d6331eb6ed",
+"kedge/out37/hatch.npz": "858513bc549cf580",
+"kedge/out37/ina219.npz": "42a033a8882e0b3f",
+"kedge/out37/inserts.npz": "55842014669562a0",
+"kedge/out37/jst_charge.npz": "3084ed188ec9f2de",
+"kedge/out37/jst_loop.npz": "a4a3c4de04c1ec29",
+"kedge/out37/jst_plug.npz": "b7f4e5d7cd5aa588",
+"kedge/out37/leg_carrier.npz": "d0ad99e4340b047e",
+"kedge/out37/leg_coupler_L.npz": "724c208ff2f3389c",
+"kedge/out37/leg_coupler_R.npz": "a95e8793fb0ef77f",
+"kedge/out37/leg_shaft.npz": "db6cd81a7f01600c",
+"kedge/out37/mp1584.npz": "6ed8cd5c2b2042f6",
+"kedge/out37/n20_deploy.npz": "ca2e259cc7ddbb53",
+"kedge/out37/n20_leg.npz": "619df8964cbb0603",
+"kedge/out37/nose.npz": "bc232a181066ed97",
+"kedge/out37/parts.json": "65156c3eb3edfbb0",
+"kedge/out37/righting_leg.npz": "00ad0579e97c314f",
+"kedge/out37/screws.npz": "f2ddc47476f23cc6",
+"kedge/out37/tail_plate.npz": "d1c6f5f78ac051f0",
+"kedge/out37/tow_line.npz": "49dd5de092fbc703",
+"kedge/out37/vtx.npz": "a0fc4d3bfde9fc88",
+"kedge/out37/xiao.npz": "fc5c4b681dd385e2",
+"kedge/out37/xiao_antenna.npz": "9db8a12d3d10e851"
+}
+}
+}

@@ -70,9 +70,25 @@ Files: `front.py` draws page 1, `paths.py` moves the parts, `pictures.py` draws,
 
 ## The second evening
 
-[SECOND_EVENING.pdf](SECOND_EVENING.pdf): ten tries of about a minute each on the finished plastic dart, before the black one is printed. Page: `second_page.py`, numbers: `second.py`, `second.txt`.
+[SECOND_EVENING.pdf](SECOND_EVENING.pdf), two pages, before the black dart is printed. **Page 1:** ten things to press, wiggle and pull, hands only, a tick yes / a bit / no, a frame for the photo. Five minutes is a GUESS, nobody has done it. **Page 2, only when we ask in the chat:** five more with ruler and scale. It is not in the student folder (that folder is full, `docs/build/DIET.md`), but in this file and in the print bundle. Page: `second_page.py`, numbers: `second.py`, `second.txt`, `hands.py`, `hands.txt`.
 
-- **Why few sizes and many questions.** The dart's own program turns five sizes into gaps and reacts to 0.03 mm. A ruler reads to about 0.3. So a ruler number would change the drawing for nothing. "By thumb, filed, falls out" decides better. The five sizes stand at the bottom and stay empty until we ask for one.
+What was wrong with the summer's print ([the words](../../../kedge/V36_TEST_NOTES.md)), and what today's plastic dart can say about it:
+
+| Old complaint | In the drawing of today's dart | What only a hand can say |
+|---|---|---|
+| "so much empty space", motor holder about to fall out | filled round it, 0.3 mm a side, one screw | does it sit still? Row 9 |
+| Trays unstable, the click | no click, a wedge and lips | goes in by thumb? Row 4. **Wobble: not yet.** Empty trays rattle, it counts only with boards and cells in |
+| Joints hard to take apart | no glue, 5 screws. The belly cover comes out with arms and leg on (CALCULATED, `hands.txt`) | open in 2 minutes? Row 8 |
+| Small parts snap | no tab in the hand under 2 mm. The lid's tongues still snap at about 1 kg (CALCULATED) | the line under the table |
+| Back plate takes the rope force | rope round a post of the body, the plate carries nothing | page 2, row 15, when the rope is in. **Grey plastic does not prove the black post** |
+| What holds the nose? | a ring clicks into a groove | does it click and stay? Row 7, only when the soft nose is printed |
+| Room for wires | all wires drawn, they fit | would fingers get them in? Row 10, an opinion, the boards are missing |
+
+- **Three rows change a number in the black drawing:** 2 (`leg_hex`), 3 (`cover_side`), 4 (`deck1_side`), table in [WHEN_THE_FIVE_SIZES_COME](../../../kedge/round11/WHEN_THE_FIVE_SIZES_COME.md). My choice from that table; the owner of round 11 was asked and has not answered yet.
+- **Row 1 changes less than it looks:** the black dart's body and drills are already other shapes, 0 of 18 positions touch there, 8 of 18 here (CALCULATED, `old_new.txt`).
+- **A pencil instead of a ruler, row 5:** the drawing gives about 4 mm of play at the point, a pencil is about 7 mm, the limit was 8.
+
+- **Why few sizes and many questions.** The dart's own program turns five sizes into gaps and reacts to 0.03 mm. A ruler reads to about 0.3. So a ruler number would change the drawing for nothing. "Too tight, falls out" decides better. The five sizes stand at the bottom and stay empty until we ask for one.
 - **Calculated from the drawing:** points of the drills 46 mm below the table top (43 mm at 47 degrees, 49 at 52), the point can be pushed about 4 mm to and fro sideways, 117 g of plastic when full, about 125 with screws, brass, clips and card.
 - **My judgement, for the dart's owner to confirm:** the limits 8 mm, 43 to 49 mm, 110 g, and 2 kg at the paperclip (half of the 4 kg that plain plastic may take).
 

@@ -1905,16 +1905,16 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | docs/build/dart_one_evening/SECOND_EVENING.pdf page 1 | firm thumb push |
 | `e2_cv` | Answer: Write how it felt. Take nothing apart for it | docs/build/dart_one_evening/SECOND_EVENING.pdf page 1 | not take the dart apart for this. |
 |  |  | docs/build/dart_one_evening/SECOND_EVENING.pdf page 1 | stiff in the middle |
-| `e2_ar` | Answer: Measure how far the point goes | docs/build/dart_one_evening/SECOND_EVENING.pdf page 1 | about 4 mm, swings |
-|  |  | docs/build/dart_one_evening/SECOND_EVENING.pdf page 1 | Stiff: wider hole |
-| `e2_dr` | Answer: Stop. Write at how many kg | docs/build/dart_one_evening/SECOND_EVENING.pdf page 1 | white line |
-|  |  | docs/build/dart_one_evening/SECOND_EVENING.pdf page 1 | came off at ___ kg |
-| `e2_pt` | Answer: Measure both again, tail held down | docs/build/dart_one_evening/SECOND_EVENING.pdf page 1 | 46 mm (43 to 49) |
-|  |  | docs/build/dart_one_evening/SECOND_EVENING.pdf page 1 | both the same |
-| `e2_wt` | Answer: Was it printed 100 % full? | docs/build/dart_one_evening/SECOND_EVENING.pdf page 1 | about 125 g (115 to |
-|  |  | docs/build/dart_one_evening/SECOND_EVENING.pdf page 1 | under 110 g: gaps |
-| `e2_rp` | Answer: Stop at once. Write the kg | docs/build/dart_one_evening/SECOND_EVENING.pdf page 1 | back, slowly to 4 kg, not more. |
-|  |  | docs/build/dart_one_evening/SECOND_EVENING.pdf page 1 | thicker post for the rope |
+| `e2_ar` | Answer: Look how far the point goes | docs/build/dart_one_evening/SECOND_EVENING.pdf page 1 | pencil is wide, both |
+|  |  | docs/build/dart_one_evening/SECOND_EVENING.pdf page 1 | the hole for the round shaft |
+| `e2_dr` | Answer: Stop. Write at how many kg | docs/build/dart_one_evening/SECOND_EVENING.pdf page 2 | white line |
+|  |  | docs/build/dart_one_evening/SECOND_EVENING.pdf page 2 | came off at ___ kg |
+| `e2_pt` | Answer: Measure both again, tail held down | docs/build/dart_one_evening/SECOND_EVENING.pdf page 2 | 46 mm (43 to 49) |
+|  |  | docs/build/dart_one_evening/SECOND_EVENING.pdf page 2 | both the same |
+| `e2_wt` | Answer: Was it printed 100 % full? | docs/build/dart_one_evening/SECOND_EVENING.pdf page 2 | about 125 g (115 to |
+|  |  | docs/build/dart_one_evening/SECOND_EVENING.pdf page 2 | under 110 g: gaps |
+| `e2_rp` | Answer: Stop at once. Write the kg | docs/build/dart_one_evening/SECOND_EVENING.pdf page 2 | back, slowly to 4 kg, not more. |
+|  |  | docs/build/dart_one_evening/SECOND_EVENING.pdf page 2 | thicker post for the rope |
 | `ee_s` | Red page: Battery out first. Then the USB cable | docs/build/ELECTRONICS_BENCH.pdf page 4 | Stop at once, battery out, when a part smells, smokes or is too hot to touch |
 |  |  | firmware/set_before/EVENING_D.pdf page 2 | Battery out first, then USB. |
 | `ee_hot` | Question: Look at the big flat battery, do not touch it. Is it swollen, hissing, smoking, smelly or hot? | docs/build/ELECTRONICS_BENCH.pdf page 4 | The battery itself swells, hisses, smells or smokes: do not touch it, do not carry it. |

@@ -58,27 +58,30 @@ class Job:
     more: dict = field(default_factory=dict)      # any other setting of the program by its own name, e.g. {"support_threshold_angle": "40"}
     centre: bool = False                   # True: the whole plate as one block to the middle (for files whose parts sit in the corner of the bed)
     out: str = READY
+    only: object = None                    # a list of part names: only these parts of the file, each at the very place it has there
+    name: str = ""                         # the name of the ready file when it is not that of the file with the shapes
 
 
+LONG = READY + "/long_plates_only_if_you_want"
 S = "base/print_sets/"
 SIX = ["frame", "cover_top", "cover_belly", "righting_leg", "drill_leg_?_auger"]          # the dart's six parts with a brim, named as in the file
 TABLE = [
     # file                                                        plastic    brim     supports  (walls 4, infill 100 unless said otherwise)
     Job(S + "0_try_the_keys_first_PLA_with_brim.3mf",             "PLA",     "plate"),
-    Job(S + "1_launcher_by_hand_PLA_1_of_7_with_brim.3mf",        "PLA",     "plate"),
+    Job(S + "1_launcher_by_hand_PLA_1_of_7_with_brim.3mf",        "PLA",     "plate", out=LONG),
     Job(S + "1_launcher_by_hand_PLA_2_of_7.3mf",                  "PLA"),
     Job(S + "1_launcher_by_hand_PLA_3_of_7.3mf",                  "PLA"),
     Job(S + "1_launcher_by_hand_PLA_4_of_7.3mf",                  "PLA"),
-    Job(S + "1_launcher_by_hand_PLA_5_of_7_with_brim.3mf",        "PLA",     "plate"),
-    Job(S + "1_launcher_by_hand_PLA_6_of_7_with_brim.3mf",        "PLA",     "plate"),
-    Job(S + "1_launcher_by_hand_PLA_7_of_7_with_brim.3mf",        "PLA",     "plate"),
+    Job(S + "1_launcher_by_hand_PLA_5_of_7_with_brim.3mf",        "PLA",     "plate", out=LONG),
+    Job(S + "1_launcher_by_hand_PLA_6_of_7_with_brim.3mf",        "PLA",     "plate", out=LONG),
+    Job(S + "1_launcher_by_hand_PLA_7_of_7_with_brim.3mf",        "PLA",     "plate", out=LONG),
     Job(S + "2_launcher_soft_parts_TPU.3mf",                      "TPU"),
     Job(S + "3_launcher_motor_side_PLA_1_of_4_with_brim.3mf",     "PLA",     "plate"),
     Job(S + "3_launcher_motor_side_PLA_2_of_4_with_brim.3mf",     "PLA",     "plate"),
     Job(S + "3_launcher_motor_side_PLA_3_of_4_with_brim.3mf",     "PLA",     "plate"),
-    Job(S + "3_launcher_motor_side_PLA_4_of_4_with_brim.3mf",     "PLA",     "plate"),
+    Job(S + "3_launcher_motor_side_PLA_4_of_4_with_brim.3mf",     "PLA",     "plate", out=LONG),
     Job(S + "4_launcher_after_motor_photos_PLA.3mf",              "PLA"),
-    Job(S + "5_launcher_strong_parts_PPACF_with_brim.3mf",        "PPA-CF",  "plate"),
+    Job(S + "5_launcher_strong_parts_PPACF_with_brim.3mf",        "PPA-CF",  "plate", out=LONG),
     Job(S + "6_motor_strong_parts_PPACF.3mf",                     "PPA-CF"),
     Job("kedge/pack_v37/3_dart_soft_parts_TPU.3mf",               "TPU",     centre=True),
     # The next round of the dart, when its shapes are there (these lines were tried on the old shapes, in a scratch folder only):
@@ -87,6 +90,30 @@ TABLE = [
     # Job("kedge/<pack>/5_dart_real_covers_PETG.3mf",            "PETG",    ["cover_*"], "tree, no bridges", centre=True),   # they sit in the plate's corner
     # Under a tree support the program leaves the brim out: on the old frame only a quarter of the brim was left (the check says so under "notes").
 ]
+# The long plates cut into smaller prints (24 Dec 2026): a print runs only while somebody is awake, and a stop costs less. No shape and no place on the bed changes.
+# {long plate: [(new file, its parts)]} in the order to print them. docs/next_version/faster_print/doctor says why these
+_B, _M, _K = "1_launcher_by_hand_PLA_", "3_launcher_motor_side_PLA_", "5_launcher_strong_parts_PPACF_"
+CUT = {
+    _B + "1_of_7_with_brim": [(_B + "1a_winch_turning_parts", ["winch_shaft", "winch_drum", "winch_collar", "winch_bushing", "bearing_key_1", "bearing_key_2"]), (_B + "1b_winch_frame_and_crank", ["winch_frame", "hand_crank", "launch_drive_gear"])],
+    _B + "5_of_7_with_brim": [(_B + "5a_front_rail", ["launch_rail_front"]), (_B + "5b_wide_fork", ["launch_carriage_yoke"]), (_B + "5c_small_deck_tile", ["frame_deck_2"])],
+    _B + "6_of_7_with_brim": [(_B + "6a_sled_and_axles", ["launch_carriage", "launch_sleeve", "launch_gear_stub", "crank_extension"]), (_B + "6b_big_gear", ["launch_big_gear"])],
+    _B + "7_of_7_with_brim": [(_B + "7a_rear_rail_and_red_bar", ["launch_rail_rear", "safety_bar"]), (_B + "7b_dummy_dart", ["dummy_dart"])],
+    _M + "4_of_4_with_brim": [(_M + "4a_gears_and_main_shaft", ["drum_shaft", "winch_gear", "winch_idler_1", "winch_idler_3", "frame_ebay_esp_clamp"]), (_M + "4b_electronics_box", ["frame_ebay"])],
+    _K + "with_brim": [(_K + "a_sled_and_small_parts", ["launch_carriage", "launch_gear_stub", "spring_pin_1", "spring_pin_2", "spring_pin_3", "spring_pin_4", "bearing_key_1", "bearing_key_2"]),
+                       (_K + "b_tall_parts", ["launch_carriage_yoke", "launch_sleeve", "winch_shaft", "winch_collar"]), (_K + "c_motor_side", ["drum_shaft", "motor_shaft", "motor_pinion", "winch_gear"])],
+}
+TABLE += [Job(j.file, j.plastic, j.brim, only=ps, name=n + ".3mf") for j in TABLE for n, ps in CUT.get(os.path.basename(j.file)[:-4], [])]
+
+
+# The rule for every print, word for word rule 2 of docs/safety/SAFE_THIS_WEEK.md, and that an adult knows
+RULE = "The printer runs only while somebody is at home and awake. Big plates start at 7 in the morning. Smoke alarm in the room. An adult knows about it."
+
+
+def prints(plate):
+    """The files to print for one plate of print_sets, without .3mf: the plate itself, or the smaller prints it was cut into."""
+    return [n for n, _ in CUT.get(plate, [(plate, None)])]
+
+
 # Remarks of the program that were looked at layer by layer and are harmless: (words of the remark, why). Any other remark makes the check NOT OK.
 SEEN = [("launch_carriage has floating cantilever", "Short bridges between the bars of the sled's lattice, all of them held at both ends.")]
 
@@ -100,7 +127,7 @@ PROD = "{http://schemas.microsoft.com/3dmanufacturing/production/2015/06}"
 
 
 def outer(job):
-    return os.path.join(REPO, job.out, os.path.basename(job.file))
+    return os.path.join(REPO, job.out, job.name or os.path.basename(job.file))
 
 
 # ------------------------------------------------------------------------------------------------ settings
@@ -510,6 +537,11 @@ def same_place(a, b, tol=0.002):
 
 def shapes(job):
     parts = read(os.path.join(REPO, job.file))
+    if job.only is not None:
+        whole = {n for n, _, _ in parts}
+        cuts = [q for _, ps in CUT[os.path.basename(job.file)[:-4]] for q in ps]
+        assert sorted(cuts) == sorted(whole), f"{job.file}: its cuts lose or double a part: {sorted(set(cuts) ^ whole)}"
+        parts = [p for p in parts if p[0] in job.only]
     if job.centre:
         lo, hi = np.min([v.min(axis=0) for _, v, _ in parts], axis=0), np.max([v.max(axis=0) for _, v, _ in parts], axis=0)
         mv = np.round((BED - lo - hi) / 2) * [1, 1, 0]
@@ -543,7 +575,7 @@ def check(job, pictures=None):
     """Opens the ready file with the real program as it is, no setting given, slices it and measures the result."""
     fn, bad = outer(job), []
     src, got = shapes(job), read(fn)
-    r = {"file": os.path.basename(fn), "plastic": job.plastic, "parts": len(got), "moved_mm": round(float(same_place(src, got)), 4)}
+    r = {"file": os.path.basename(fn), "folder": os.path.relpath(os.path.dirname(fn), os.path.join(REPO, READY)), "cut_from": os.path.basename(job.file) if job.only else "", "plastic": job.plastic, "parts": len(got), "moved_mm": round(float(same_place(src, got)), 4)}
     if r["moved_mm"] > 0.002:
         bad.append(f"a part is not where it was: {r['moved_mm']} mm")
     with zipfile.ZipFile(fn) as z:
@@ -643,37 +675,39 @@ def check(job, pictures=None):
 def order(D):
     """{file: its place in the best order}, the same as on page 1 of BOOK_1: it is written down only there."""
     from tools import after_each_plate as A
-    nr = {f + ".3mf": str(i + 1) for i, (_, f) in enumerate(A.ORDER)}
+    nr = {n + ".3mf": str(i + 1) for i, n in enumerate(n for _, f in A.ORDER for n in prints(f))}
     assert set(nr) <= set(D), set(nr) - set(D)
-    return {n: nr.get(n, "first" if n.startswith("0_") else "any" if n.startswith("3_dart") else "later") for n in D}
+    return {n: nr.get(n, "first" if n.startswith("0_") else "any" if n.startswith("3_dart") else "last" if "c_motor_side" in n else "later") for n in D}
 
 
 def sheet():
-    """One page for the student: four steps and what the program must say for every file. Numbers from ready.json, the last check."""
+    """Two sides for the student: four steps and what the program must say for every file. Numbers from ready.json, the last check."""
     from tools import stage_kit as K
     import shutil
     D = json.load(open(os.path.join(REPO, READY, "ready.json")))
     h = lambda x: f"{int(x)} h {int(round((x % 1) * 60 / 5) * 5):02d}" if round((x % 1) * 60 / 5) * 5 < 60 else f"{int(x) + 1} h 00"
     rows = [["Order", "File", "Plastic", "Time", "Weight"]]
     wait, nr = [], order(D)
-    for n, r in D.items():
-        if n.startswith("0_"):                      # has its own sheet and stands above the table's order
+    for n, r in sorted(D.items(), key=lambda q: (0, int(nr[q[0]])) if nr[q[0]].isdigit() else (1, "any later last".split().index(nr[q[0]]) if nr[q[0]] != "first" else 0)):          # in the order to print
+        if n.startswith("0_") or r.get("folder", ".") != ".":          # has its own sheet and stands above the table's order; the long plates are not in it
             continue
         w = [x for x in r.get("warnings", []) if not any(k in x for k, _ in SEEN)]
         rows.append([nr[n], n.replace(".3mf", "") + (" **(wait)**" if w else ""), r["plastic"], h(r["time_h"]), f"{r['grams']:.0f} g"])
         wait += [n] if w else []
-    b = [("p", "Use the files in the folder **ready**: every setting is inside. You choose the roll and press print.")]
+    b = [("p", "Files in the folder **ready**: every setting is inside. You choose the roll and press print.")]
     if wait:
         b.append(("box", "Do not print the files marked **(wait)** yet: a small piece of one part starts in the air. Wait for the new file."))
+    b.append(("box", f"**{RULE}**"))
     b += [("n", ["**Open.** Drag the file onto the window of Bambu Studio. If it asks what to do, choose **Open as project**. Never \"Import geometry only\": that throws the settings away.",
                  "**Look, change nothing.** On the left: printer **Bambu Lab X2D 0.4 nozzle**, one filament of the type in the table. Do not press Arrange or Auto orient, do not sync the filaments. "
-                 "Plate: **Textured PEI Plate**, or yours. **The PLA roll says Bambu PLA Basic?** Choose that instead of Generic PLA (plate 1 of 7: 8 h 55).",
+                 "Plate: **Textured PEI Plate**, or yours. **The PLA roll says Bambu PLA Basic?** Choose that instead of Generic PLA: up to a third less time, the same weight.",
                  "**Slice.** Press **Slice plate**. Time and weight must be close to the table. If not: close without saving, open the file again.",
                  "**Print.** Press **Print plate**, choose the printer, click the filament and pick the slot or spool with the right plastic. It must feed the **main nozzle**. Send."]),
           ("t", rows, [16, 98, 19, 20, 19], 8.5),
           ("p", "**Print in the order of the first column.** Before all: **0_try_the_keys_first** (50 min). **BOOK_1_launcher_by_hand** shows what to do after every plate."),
+          ("pb",),
           ("p", "**A yellow note that is fine:** \"launch_carriage has floating cantilever\". Any other note about a part that floats: do not print, send a photo of the screen."),
-          ("b", ["**Soft TPU:** not through the AMS, it is too soft: spool outside, main nozzle. The roll must be dry. (The AMS is the box that feeds the rolls.)",
+          ("b", ["**Soft TPU:** not through the AMS, it is too soft: spool outside, main nozzle. The roll must be dry. (AMS: the box that feeds the rolls.)",
                  "**Black PPA-CF:** only with a **hardened** nozzle, it grinds soft ones away. Not through the AMS, it breaks in the tube: spool outside, main nozzle. Dry the roll first, keep door and lid closed. "
                  "**Dry: 12 h on the heatbed at 110 to 120 °C**, not the kitchen oven. Thin coat of **glue stick** on the plate. First print the small piece of the page docs/next_version/faster_print/BLACK_PLASTIC.pdf. "
                  "The program shows a note that this plastic is brittle: that is normal.",
@@ -690,10 +724,10 @@ def main(a):
         return read_profiles(a[1])
     if a[:1] == ["sheet"]:
         return sheet()
-    jobs = [j for j in TABLE if len(a) < 2 or any(w in j.file for w in a[1:])]
+    jobs = [j for j in TABLE if len(a) < 2 or any(w in j.file or w in j.name for w in a[1:])]
     if a[:1] == ["list"] or a[:1] not in (["make"], ["check"]):
         for j in jobs:
-            print(f"{os.path.basename(j.file):54s} {j.plastic:7s} brim {j.brim or 'none'!s:8} supports {j.supports or 'none':18} walls {j.walls} infill {j.infill} %")
+            print(f"{os.path.basename(outer(j)):58s} {j.plastic:7s} brim {j.brim or 'none'!s:8} supports {j.supports or 'none':18} walls {j.walls} infill {j.infill} %")
         return 0
     old = {}
     out = os.environ.get("READY_PICTURES") or os.path.join(workdir(), "ready_pictures")
@@ -716,7 +750,7 @@ def main(a):
         f = r.get("filled") or {"": 0}
         print(f"{r['file']:54s} {r.get('time_h', 0):6.2f} h {r.get('grams', 0):7.1f} g   (PrusaSlicer {q.get('time_h', '-')} h {q.get('grams', '-')} g)  solid {min(f.values()):.2f} to {max(f.values()):.2f}  "
               f"moved {r['moved_mm']} mm  brims {len(r.get('brim', {}))}  {'OK' if not r['bad'] else 'NOT OK'}  {r['bad'] or ''} {r.get('warnings') or ''} {r.get('log') or ''}", flush=True)
-        if j.out == READY:
+        if j.out in (READY, LONG):
             json.dump({k: old[k] for k in sorted(old)}, open(rows, "w"), indent=1)
     print("pictures of the first layers:", out)
     print("READY FILES", "OK" if ok else "NOT OK")

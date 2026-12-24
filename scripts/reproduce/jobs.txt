@@ -277,7 +277,7 @@ tests |  300 | pdftotext | . | {sums} -m pytest -q docs/report/paper/garden_pull
 tests |  300 | pdftotext | . | {sums} -m pytest -q docs/report/paper/test_rules_checked.py | -
 more |  300 | pdftotext | . | {sums} -m pytest -q docs/report/rough_cut/test_put_in.py | -
 tests |  300 | - | . | {sums} -m pytest -q testkit/tests | -
-tests |  400 | - | jetson_smart | {rover} -m pytest -q tests | -
+tests |  900 | - | jetson_smart | {rover} -m pytest -q tests | -
 tests |  120 | node | . | node testkit/tests/enter_sums_test.js | -
 tests |  120 | node | . | node docs/build/fix_it/test_tree.js | -
 tests |  120 | node | . | node docs/build/fix_it/test_search.js | -

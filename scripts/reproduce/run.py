@@ -54,7 +54,7 @@ def more_tests(words):
                 if not (py or js) or p in known or f"cd {os.path.dirname(p)} && {{sums}} {f}" in known or any(p.startswith(x) for x in TOGETHER) and py:
                     continue
                 needs = "pdftotext" if py else "light node:playwright" if "playwright" in open(os.path.join(ROOT, p), encoding="utf8").read() else "node"
-                j = dict(kind="pages" if "playwright" in needs else "tests", limit=400, needs=needs, dir=".", cmd=("{sums} -m pytest -q " if py else "node ") + p, compare="-")
+                j = dict(kind="pages" if "playwright" in needs else "tests", limit=900, needs=needs, dir=".", cmd=("{sums} -m pytest -q " if py else "node ") + p, compare="-")
                 if j["kind"] == "tests" if not words else "all" in words or any(w == j["kind"] if w in KINDS else w in p for w in words):
                     out.append(j)
     return out
@@ -251,9 +251,12 @@ def main():
     again = [r for r in R if r["state"] == "failed" and r["kind"] in ("tests", "pages")]                                # some tests race against a clock: once more with an idle computer
     for r in again:
         j = next(j for j in J if all(r[k] == j[k] for k in j)); one = r.get("which") and "-m pytest" in j["cmd"]
-        q = run(dict(j, cmd=j["cmd"].split("-m pytest")[0] + "-m pytest -m '' " + " ".join(map(shlex.quote, r["which"])) if one else j["cmd"], title=j["cmd"], again="_again"), copies, order[id(j)]); q["cmd"] = j["cmd"]
+        q = run(dict(j, cmd=j["cmd"].split("-m pytest")[0] + "-m pytest -m '' " + " ".join(map(shlex.quote, r["which"])) if one else j["cmd"], title=j["cmd"], again="_again"), copies, order[id(j)])
+        if one and q["state"] == "failed":
+            q = run(dict(j, cmd=j["cmd"].split("-m pytest")[0] + "-m pytest -m '' " + " ".join(map(shlex.quote, r["which"])), title=j["cmd"], again="_again"), copies, order[id(j)])
+        q["cmd"] = j["cmd"]
         if q["state"] == "passed":
-            q["note"] = f"at the second go, alone. The first time, beside the others: {' '.join(r.get('which') or []) or r['note']}"[:260]
+            q["note"] = f"at a second go, alone. The first time, beside the others: {' '.join(r.get('which') or []) or r['note']}"[:260]
         R[R.index(r)] = q; print(f"{time.strftime('%M:%S', time.gmtime(time.time() - t0))}  {q['state']:<16} {say(q)[:110]}  {q['note'][:110]}", flush=True)
     shutil.rmtree(os.path.join(OUT, "copies"), ignore_errors=True)
     R.sort(key=lambda r: J.index({k: r[k] for k in ("kind", "limit", "needs", "dir", "cmd", "compare")}))

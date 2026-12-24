@@ -72,6 +72,10 @@ def claims(F):
         t = F.json("docs/rover/sums/tipover.json"); q = {k: f"{t[f'{k}_300']['steps']['0'][0]:.0f}" for k in (3, 5, 10, 15)}
         return [f"{q[3]} N (3 kg rover), {q[5]} N (5 kg), {q[10]} N (10 kg) and {q[15]} N (15 kg)", f"a 5 kg rover tips onto its nose at {q[5]} N", f"a 5 kg rover tips at {q[5]} N"]
 
+    def hops():
+        q = F.json("docs/rover/sums/recoil.json")["rover"]; h = max(v[k] for n, v in q.items() if n.split("_", 1)[1] in ("1_locked", "2_locked", "3_locked", "1_rolling", "2_rolling", "3_rolling") for k in v if k.startswith("hop"))
+        return ["a wheel hops less than 1 cm" if h < 10 else f"a wheel hops {h:.0f} mm"]
+
     def need():
         t = F.text(W + "which_ground/pull_check/table.txt"); q = {}
         for part in ("dead", "turning"):
@@ -185,7 +189,7 @@ def claims(F):
     def short_hold():
         q = [f"{float(F.find('kedge/soil/ranges.py.printed', rf'{k}' + r'\s+10/50/90 %: \[[\d.]+, ([\d.]+),')):.0f}" for k in ("settled moist loam", "dry firm sand")]
         return [f"about {q[0]} N in settled garden soil, and only about {q[1]} N in dry sand"]
-    return [(R, f) for f in (throw, land, bite, hold, there, tips, need, which, light, wheels, dig, tries, redo, strong, mass, program, second, edge, wedge, shallow, guesses, dart_program, base_program, rover_program, missions)] + [(S, f) for f in (short, short_hold, old_law, slopes)]
+    return [(R, f) for f in (throw, land, bite, hold, there, tips, hops, need, which, light, wheels, dig, tries, redo, strong, mass, program, second, edge, wedge, shallow, guesses, dart_program, base_program, rover_program, missions)] + [(S, f) for f in (short, short_hold, old_law, slopes)]
 
 
 SKIP = re.compile(r"\[[SR]\d+\]|\]\([^)]*\)|`[^`]*`|https?://\S+|\b(?:v|D|M|A)\d+(?: x \d+)?\b|(?:[Ss]ections?|[Ff]igures?|[Aa]ppendix|table|[Tt]est|program|versions?|round|S|page) \d[\d.]*(?:[a-z]\b)?(?:(?:,| and| to) \d[\d.]*)*|\b\d+ (?:November|December|January)(?: \d{4})?|\b(?:19|20)\d\d\b|^\d+\. |3D|\b\d+[a-z]{1,2} to \d+[a-z]{1,2}\b")

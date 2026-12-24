@@ -55,4 +55,4 @@ md = f"""# Pull it there: what does the drill hold where it stopped?
 """
 if __name__ == "__main__":
     picture(); open(D + "/PULL_IT_THERE.md", "w").write(md); import sheet
-    sheet.CSS = sheet.CSS.replace("font:9.9pt/1.29", "font:9.6pt/1.25").replace("height:16pt", "height:15pt") + 'img[src*="pull.png"]{width:70%}'; sheet.pdf("PULL_IT_THERE")
+    sheet.CSS = sheet.CSS.replace("font:9.8pt/1.28", "font:9.6pt/1.25").replace("height:16pt", "height:15pt") + 'img[src*="pull.png"]{width:70%}'; sheet.pdf("PULL_IT_THERE")

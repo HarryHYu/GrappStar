@@ -68,6 +68,7 @@ def battery_beside_metal(pages, book=False):
     """[(page, what is missing, the words)]"""
     bad, whole = [], " ".join(pages)
     for i, t in enumerate(pages, 1):
+        t = re.sub(r"luggage scale, spare battery for it", "luggage scale", t)       # the small battery of a bought scale is no danger
         for what, name, safe in (("cell", CELL, SAFE_CELL), ("pack", PACK, SAFE_PACK)):
             near = [t[max(0, m.start() - 90):m.end() + 90] for m in re.finditer(name, t, re.I)]
             near = [q for q in near if re.search(METAL, q, re.I)]

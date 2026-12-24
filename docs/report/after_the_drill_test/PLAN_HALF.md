@@ -33,7 +33,7 @@
 | the key test (50 minutes): it is in the film, shot C | **launcher plates, also the winch, before both hand-ins:** the next anchor may need another launcher |
 | after both hand-ins, only with dry sand in reach and only if the small scoop dug into the salt (sheet 11): `middle_scoop_PLA.3mf` (folder one_scoop), 4.4 h, 119 g | a second drill of the old kind |
 
-**The story.** Conrad: "In a dug bed it went in __ of __ times, in ordinary ground __ of __. We measured why: the ground pushes back with __ kilos on a thin rod. Then we tried new ends: __ of __." Diamond: "Our drill only went in where __. We measured why, and tried a new end." **Always both numbers, where it went in and where not.** Tell it also if the new end is not better. The new ends were drawn by the AI tool: say "we tried", not "we drew".
+**For the competitions, in your own words.** The facts you now have: how often it went in where the bed was dug, how often in ordinary ground, how hard the thin rod was to push, what the new ends did. **Always both numbers, where it went in and where not.** Tell it also if the new end is not better. The new ends were drawn by the AI tool: say "we tried", not "we drew".
 
 **The one thing that can still go wrong: the bed changes.** Dug today it is soft, after a week or rain it is another soil. Dig on the same day, and show both grounds in the film, never only the good one.
 

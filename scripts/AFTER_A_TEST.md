@@ -14,7 +14,7 @@ FILE is what the phone page saved ("Send all results" or "Save the table"), with
 | The day is not in the file (sand) | `--day 2027-01-03` |
 | The PDF of the report too | `--pdf` |
 
-**Afterwards open** `docs/report/measured/FACTS.html`: the plan now, the sentences, the lines for the logbook, and three questions for you.
+**Afterwards open** the page FACTS.html. The command says where it lies. On it: the plan now, the sentences, the lines for the logbook, and three questions for you.
 
 ## What it must never write
 

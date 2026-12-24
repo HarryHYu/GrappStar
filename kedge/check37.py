@@ -238,9 +238,9 @@ if A.slides:
     SL.append(("jst_plug", ["jst_plug"] + [n for n in ("on_key",) if n in PP], [n for n in fixed_all if n not in ("jst_plug", "on_key")] + dep_fams, (1, 0, 0), 14.0))     # round 11: with its key; the line stays tied
     if "contact_bridge" in PP:                                    # round 11, in this order: spring, bridge with the plate, cell 2, ring and strip, cell 1 (its bay is open from above; the soft bridge gives way)
         BAY = [n for n in ("frame", "capacitor", "bms_2s", "jst_loop", "jst_charge", "n20_deploy") if n in PP]; PLA = ["contact_bridge", "contacts_rear_plate"]
-        SL += [("contact_spring_in", ["contacts_front_spring"], BAY, (1, 0, 0), 5.0), ("contact_spring_up", ["contacts_front_spring"], BAY, (0, 0, 1), 25.0, (5.0, 0, 0)),
+        SL += [("contact_spring_in", ["contacts_front_spring"], BAY, (1, 0, 0), 5.0), ("contact_spring_up", ["contacts_front_spring"], BAY, (0, 0, 1), 25.0, (5.0, 0, 0)), ("spring_collar_up", ["spring_collar"], BAY, (0, 0, 1), 25.0),
                ("contact_bridge_in", PLA, BAY, (-1, 0, 0), 2.0), ("contact_bridge_up", PLA, BAY, (0, 0, 1), 25.0, (-2.0, 0, 0)),
-               ("cell_2_back", ["cell_2", "cell_ring_2"], BAY + PLA, (-1, 0, 0), 6.0), ("cell_2_up", ["cell_2", "cell_ring_2"], BAY + PLA, (0, 0, 1), 25.0, (-6.0, 0, 0)),
+               ("cell_2_back", ["cell_2", "cell_ring_2"], BAY + PLA + ["spring_collar"], (-1, 0, 0), 6.0), ("cell_2_up", ["cell_2", "cell_ring_2"], BAY + PLA, (0, 0, 1), 25.0, (-6.0, 0, 0)),
                ("cell_1_up", ["cell_1", "cell_ring_1", "contacts_mid_strip"], BAY + PLA + ["cell_2", "cell_ring_2"], (0, 0, 1), 25.0),
                ("camera_dummy_out", ["camera_dummy"], ["frame"], (-1, 0, 0), 20.0)]
     SL += [(n, [n], ["frame", "capacitor", "deck", "cell_2", "tow_line"] + [m for m in ("jst_loop", "jst_charge") if m != n], (1, 0, 0), 15.0) for n in ("jst_loop", "jst_charge")]   # in from behind

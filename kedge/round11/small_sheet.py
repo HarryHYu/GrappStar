@@ -10,13 +10,13 @@ OR, YE, GR, BL, RE, WH, CE = "#f0932b", "#f2c200", "#8a93a3", "#a9c7e8", "#c0392
 ld = lambda n: trimesh.load(f"{H}/small/{n}.stl")
 def pieces():
     bxs, q = S.test_box(); xf = q["xr"] + .8; cy = lambda r, a, b, n=72: SP.back(m3.Manifold.cylinder(b - a, r, r, n).rotate((0, 90, 0)).translate((a, 0, S.ZC)))
-    xb = xf - (S.BR["leg"] - S.SQ + S.BR["leaf"] + S.BR["ridge"]); spring = trimesh.util.concatenate([SP.back(m3.Manifold.revolve(m3.CrossSection.circle(.35, 12).translate((r, 0)), 40).rotate((0, 90, 0)).translate((x, 0, S.ZC))) for x, r in ((57.9, 4.3), (58.8, 4.0), (59.6, 3.6), (60.4, 3.2))])
-    return dict(box=SP.tm(bxs, "sb"), cell=trimesh.util.concatenate([cy(9.33, 61, 97.15)]), btn=cy(3, 97.15, 97.87), wash=SP.tm(S.disc(97.15), "sd"), plate=cy(4.5, xb - .5, xb), bridge=SP.tm(S.bridge(xf, S.SQ), "sr"), spring=spring)
+    xb = xf - (S.BR["leg"] - S.SQ + S.BR["leaf"] + S.BR["ridge"]); spring = trimesh.util.concatenate([SP.back(m3.Manifold.revolve(m3.CrossSection.circle(.35, 12).translate((r, 0)), 40).rotate((0, 90, 0)).translate((x, 0, S.ZC))) for x, r in ((57.9, 4.1), (58.6, 3.9), (59.4, 3.4), (60.5, 2.3))])
+    return dict(box=SP.tm(bxs, "sb"), cell=trimesh.util.concatenate([cy(9.33, 61, 97.15)]), btn=cy(3, 97.15, 97.87), wash=SP.tm(S.disc(97.15), "sd"), plate=cy(4.5, xb - .5, xb), bridge=SP.tm(S.bridge(xf, S.SQ), "sr"), spring=spring, collar=SP.tm(S.collar(61.0), "sco"))
 def go(k):
     if k in "abcd":
         p = pieces(); mv = lambda n, x=0, z=0: p[n].copy().apply_translation([x, 0, z])
-        if k == "a": return D.shade([(p["box"], BL), (mv("spring", -13, 27), GR), (mv("cell", 0, 27), CE), (mv("btn", 0, 27), WH), (mv("wash", 3.5, 27), OR), (mv("plate", 6.5, 27), GR), (mv("bridge", 12, 27), OR)], (-52, 24), (1000, 760))
-        if k == "b": return D.shade([(p["box"], BL), (p["spring"], GR), (p["cell"], CE), (p["btn"], WH), (p["wash"], OR), (p["plate"], GR), (p["bridge"], OR)], (-90, 0), (1000, 480), cut=("y", 0.02), keep=1)
+        if k == "a": return D.shade([(p["box"], BL), (mv("spring", -13, 27), GR), (mv("collar", -8, 27), OR), (mv("cell", 0, 27), CE), (mv("btn", 0, 27), WH), (mv("wash", 3.5, 27), OR), (mv("plate", 6.5, 27), GR), (mv("bridge", 12, 27), OR)], (-52, 24), (1000, 760))
+        if k == "b": return D.shade([(p["box"], BL), (p["spring"], GR), (p["collar"], OR), (p["cell"], CE), (p["btn"], WH), (p["wash"], OR), (p["plate"], GR), (p["bridge"], OR)], (-90, 0), (1000, 480), cut=("y", 0.02), keep=1)
     if k == "c": p = pieces(); return D.shade([(p["cell"], CE), (p["btn"], WH), (p["wash"], OR)], (28, 22), (800, 700), box=((84, -10, -20), (98, 10, 1)))
     if k == "d": return D.shade([(ld("_key_dart"), YE), (ld("_loop_dart"), RE)], (38, 38), (900, 700))
     if k in "ef":
@@ -45,7 +45,7 @@ if __name__ == "__main__":
     lab(16, 257.5, "battery spring", 18.5, 249); lab(56, 257.5, "soft bridge", 71, 238); lab(14, 178.6, "nose end: hard wall", 19.4, 184); lab(52, 178.6, "bridge, squeezed", 68, 189)
     txt(88, 257.5, 108, ["*NO REAL CELL in this open box. A bare cell can short here: the spring or a slipped tool touches its button and its rim together. It turns red hot in seconds. No dummy printed? Leave part 1 out.",
       "Why the box: at a landing the cells flew off their rear contact. Now the cell sits against a hard wall at the nose end, and the soft bridge pushes the metal plate after it, so the contact stays closed.",
-      "1. Battery spring into the round hole (none? any spring from a dead torch will do for this try). Bridge into the pocket at the other end, its two legs to the wall.", "2. Flat metal plate on the bridge, between its raised edges. None? A piece of card.", "3. A soft ring on the dummy's button.",
+      "1. Battery spring into the round pocket (none? one from a dead torch), the soft collar over its thin end: the end stands through the 6 mm hole. It does not? Tell me, do not cut. Bridge into the pocket at the other end, its two legs to the wall.", "2. Flat metal plate on the bridge, between its raised edges. None? Card.", "3. A soft ring on the dummy's button.",
       "4. The dummy's button end first: push against the plate, then press the flat end down in front of the spring.",
       "5. Out again: push it up with a finger through the window in the floor.",
       "*Right when", "a. the flat end touches the wall. A gap? Tell me how wide it is.", "b. you push the dummy 0.5 mm to the button end and it comes back by itself, ten times out of ten. Loose? A slip of card under the bridge's two legs, then tell me."], 8.8, 3.85)

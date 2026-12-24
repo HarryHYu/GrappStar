@@ -43,6 +43,31 @@ Added on 24 December, after the drawing had moved on to rounds 10 and 11. The re
 
 Files: `front.py` draws page 1, `paths.py` moves the parts, `pictures.py` draws, `make_page.py` makes the page.
 
+## Three readers play the evening
+
+24 December. Three programs (not people) who had never seen the project got only DART_ONE_EVENING.pdf, TAKE_THE_SUPPORTS_OFF.pdf and a written description of the 30 pieces from the meshes and the sliced file, with two bad prints hidden in it: one six-sided piece 0.2 mm too thick, the top cover bent by 0.8 mm. They played move by move. **All of it is on paper: minutes and breakages are guesses. The repaired page was not played again.**
+
+| | Reader 1 | Reader 2 | Reader 3 |
+|---|---|---|---|
+| Minutes (the page said almost 3 hours) | 284 | 238 | 372 |
+| Broken | one belly tab | one belly tab, edge of the top cover, white line in a leg ear | nothing |
+
+| Hit by two or three | Now |
+|---|---|
+| The top cover stops half way and no line says why: all three left it out | "it is bent": press the middle flat, 2 kg at most, do not file |
+| "Push the piece in further" when the cap does not lie flat: force on a piece that is too thick | turn a little, take another one, never pliers. All four are tried in the hand in step 2 |
+| One drill stops 4 mm early on its arm | bits of support inside, said in step 2 |
+| Dents not found, drills swapped (noticed later) | where they are, lamp from the side |
+| Support is as grey as the piece, the pictures show it in colour | first line of step 1 |
+| How much to file? | 3 mm deep at the edge facing the nose, running out after 7 mm |
+| "Stand the dart on the table" with a loose leg | it stays on its belly |
+| The upper tray "jams", the wire has no shape, which of two side holes | tight for the last 5 mm, bent round a pen, the one nearer to the tail |
+| Far longer than 3 hours, much done twice | two evenings, 4 to 6 hours, stop after step 6 |
+
+- **The corner, CALCULATED on the printed shapes:** the thread catches in 8 of 18 drill positions. A slope 2 mm deep leaves 3 of 18, one 3 mm deep over 7 mm leaves none.
+- **Only one hour:** the leg needs no motor, no shaft and no brass to swing: the body itself carries the six-sided pieces. CALCULATED free from 0 to 180 degrees (`paths.txt`, "ONE HOUR"). That it takes an hour is a GUESS.
+- **Not repaired here:** TAKE_THE_SUPPORTS_OFF.pdf says "lift each piece away from the belly" (two readers snapped a tab) and "cut the rim off flush" where page 1 wants a photo first. Its program needs a sliced file that is not in this branch.
+
 ## The second evening
 
 [SECOND_EVENING.pdf](SECOND_EVENING.pdf): ten tries of about a minute each on the finished plastic dart, before the black one is printed. Page: `second_page.py`, numbers: `second.py`, `second.txt`.

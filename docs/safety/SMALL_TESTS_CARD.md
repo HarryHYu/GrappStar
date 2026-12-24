@@ -34,7 +34,7 @@ For the tests **without springs and without the launcher**. **Three things are n
 
 ## During
 
-1. **Stop over 5 kg? Hang a small towel over the middle of the cord** before the pull. It slows a cord that lets go. The same towel for every pull of that day.
+1. **Stop over 5 kg? Hang a small towel over the middle of the cord** before the pull. Every pull of the day.
 2. Glove on, never the cord round a hand, never jerk, pull with the arms, not your weight. **Garden:** scale on its board, one knee down **beside** it, never behind it, head not over the cord. **Sand:** stand beside the cord, one foot back. Nothing behind you. Who films: beside the scale, glasses on. All others 3 m away. Never across a path.
 3. Bring your face near only when the cord is slack. That is also when you read the depth.
 4. Points: the other hand is never in front of them. Hammer: hold the stick low, first taps gentle, nobody within an arm and a hammer.
@@ -45,6 +45,6 @@ For the tests **without springs and without the launcher**. **Three things are n
 
 - **White plastic, a crack, a fraying cord, a strange sound:** cord slack, write down the kilos.
 - **You hit something that is not a stone:** let go, leave the tool where it is, everybody away, tell an adult. Gas smell, sparks or a cut cable: far away, **000**.
-- **Dizzy, headache, sick:** shade, drink, finished for today. **Confused, or cannot go on: 000**, that can be heatstroke.
+- **Dizzy, headache, sick:** shade, drink, finished. **Confused, or cannot go on: 000**, that can be heatstroke.
 - **Dirty deep cut or a point in the skin:** wash, cover, and ask a doctor the same day about tetanus. Something in the eye: do not rub, doctor.
 - Thunder, dusk, strangers or children in the lane, tired arms: stop. Look before a hand goes into a hole, fill every hole, take every piece of plastic home.

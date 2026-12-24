@@ -2131,7 +2131,7 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | kedge/pack_v39/KEDGE_round11_what_changed.pdf page 1 | All motors, boards, screws, inserts and nuts. |
 | `sp_off` | Answer: The kilos of this pull are lost. The whole round again | docs/next_version/test_days/GARDEN_DAY.md:62 | the kilos of this pull are lost. Cord slack, scale on, wait for 0.0. |
 |  |  | docs/next_version/test_days/GARDEN_DAY.md:62 | Then switch it on last, just before you pull. |
-| `sp_num` | Answer: It gets the next new number, and new places | docs/next_version/test_days/GARDEN_DAY.md:66 | it gets the next new number, and new places. Then day one has 7 rounds and day two begins with round 8. |
+| `sp_num` | Answer: New slips, new places, the same order | docs/next_version/test_days/GARDEN_DAY.md:66 | new slips, new places, the same order, "void" at the old one. On the phone page it gets the next round number. |
 | `sp_1ph` | Answer: The phone films. The helper counts aloud | docs/next_version/test_days/GARDEN_DAY.md:27 | It films. The helper counts aloud "one and two and", tried against a clock before. |
 | `sp_one` | Answer: No pulls today | docs/next_version/test_days/GARDEN_DAY.md:28 | No pulls today. Alone you can do the jar, the twigs, the slips and the water. |
 | `sp_late` | Answer: After 9:15 no new round | docs/next_version/test_days/GARDEN_DAY.md:67 | Start no new round. Half a day is fine: three rounds today, the others on another morning. Never split a round. |

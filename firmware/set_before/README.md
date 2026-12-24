@@ -41,5 +41,5 @@ For the machine in [set_before](../../docs/next_version/set_before/machine/MACHI
 ## Open
 
 - The pretended motor is only as good as its numbers: free and standing current were measured on a pair, speed and turning force never.
-- The drawing's team is changing the machine (a nut on the screw). `turns`, `min` and "lift" may change with it.
+- If the machine changes, `turns`, `min` and "lift" may change with it.
 - Sources: [driver chip](https://www.ti.com/lit/ds/symlink/drv8833.pdf) (10.8 V, 11.8 V, 0.2 V), [driver board](https://www.pololu.com/product/2130) (cut on the back).

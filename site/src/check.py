@@ -92,7 +92,7 @@ L=os.path.dirname(S[:-1])+'/docs/report/predictions/'
 if os.path.exists(L+'predictions.csv'):
     import csv
     G={r['id']:r for r in csv.DictReader(open(L+'predictions.csv'))}; done={r['id'] for r in csv.DictReader(open(L+'measured.csv'))} if os.path.exists(L+'measured.csv') else set()
-    t=open(S+'next.html').read(); rows=re.findall(r'<tr data-guess="([^"]+)">.*?<b>([\d.]+) (\w+)</b></td><td>([\d.]+) to ([\d.]+)</td><td class="box">(.*?)</td>',t)
+    t=open(S+'next.html').read(); rows=re.findall(r'<tr data-guess="([^"]+)">.*?<b>([\d.]+) ([\w ]+)</b></td><td>([\d.]+) to ([\d.]+)</td><td class="box">(.*?)</td>',t)
     if len(rows)!=t.count('data-guess=') or not rows: print('next.html: a guess I cannot read')
     for i,b,u,lo,hi,box in rows:
         g=G.get(i)

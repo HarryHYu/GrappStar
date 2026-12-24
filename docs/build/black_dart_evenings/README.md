@@ -25,4 +25,4 @@
 
 ELECTRONICS_BUILD 4.0 and the building guide say: **never a battery cell in the plastic test body.** `after_the_drill_test/PLAN_YES.md`, `after_the_drill_test/PLAN_HALF.md`, `testkit/protocols/T1_drill_bite.md` part B, `testkit/protocols/T3_righting.md` and `make_year_2027.py` (18 April) said or needed the opposite. **Decision: the battery rule wins everywhere.** Those papers are corrected.
 
-**The way between:** the plastic dart turns over with one motor, power by cable, no cell: [ONE_MOTOR](../one_motor/ONE_MOTOR.pdf). In plan YES the black parts now wait for that, for one drill with its motor (T1 part A) and for the five measurements, no longer for a whole plastic dart that works alone.
+**The way between:** the plastic dart turns over with one motor, power by cable, no cell: [ONE_MOTOR](../one_motor/ONE_MOTOR.pdf). In plan YES the black parts now wait for that, for one drill with its motor (T1 part A) and for the three photos of the dart evening (a size only when a photo is not enough), no longer for a whole plastic dart that works alone.

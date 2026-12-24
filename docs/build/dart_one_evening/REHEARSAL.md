@@ -21,3 +21,11 @@
 **How tight?** Each part was moved 0.2 mm to the side, as a bad print would do. Free: holder, round shafts, leg (nearly). Touching: arm on its shaft, six-sided piece in the leg, edges of trays and covers, feet of the caps.
 
 Files: `paths.py` moves the parts, `pictures.py` draws, `make_page.py` makes the page.
+
+## The second evening
+
+[SECOND_EVENING.pdf](SECOND_EVENING.pdf): ten tries of about a minute each on the finished plastic dart, before the black one is printed. Page: `second_page.py`, numbers: `second.py`, `second.txt`.
+
+- **Why few sizes and many questions.** The dart's own program turns five sizes into gaps and reacts to 0.03 mm. A ruler reads to about 0.3. So a ruler number would change the drawing for nothing. "By thumb, filed, falls out" decides better. The five sizes stand at the bottom for a caliper.
+- **Calculated from the drawing:** points of the drills 46 mm below the table top (43 mm at 47 degrees, 49 at 52), the point can be pushed about 4 mm to and fro sideways, 117 g of plastic when full, about 125 with screws, brass, clips and card.
+- **My judgement, for the dart's owner to confirm:** the limits 8 mm, 43 to 49 mm, 110 g, and 2 kg at the paperclip (half of the 4 kg that plain plastic may take).

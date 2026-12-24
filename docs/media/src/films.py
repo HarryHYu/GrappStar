@@ -793,6 +793,7 @@ def r_two_grounds_tall():
 def s_lay_scoop():
     """how the scoop is laid on dry sand: set down on nose and line end; let go it leans back; laid again with a finger on the line end while the cord draws 10 cm; then it is pulled and digs in"""
     import layscoop as L
+    tm = tmap([(0, 0), (14, 14)])          # times and ways: layscoop.py (T, poses), for the sound in data/lay_film.npz
     return L.scene(False, cam_key, OPT)
 
 
@@ -919,7 +920,7 @@ def main():
             at = y + 1
         if at != n: sys.exit(f"frames {at}..{n - 1} of {a[1]} are missing")
         print("all", n, "frames are there"); return
-    pos = [q for q in a[1:] if "=" not in q]; w, h, spp = (int(pos[0]), int(pos[1]), int(pos[2])) if len(pos) >= 3 else (1280, 720, 18) if name == 'q_garden_round' else (*((1080, 1920) if name.endswith('_tall') else (1920, 1080)), 12 if name == 'turn_launcher' else 24 if name.startswith('turn') or name == 'c_flight2' else 9 if name in ('o_scoop_cut', 'p_drill_cut', 'r_two_grounds', 'r_two_grounds_tall', 's_lay_scoop', 's_lay_scoop_tall') else 18)
+    pos = [q for q in a[1:] if "=" not in q]; w, h, spp = (int(pos[0]), int(pos[1]), int(pos[2])) if len(pos) >= 3 else (1280, 720, 18) if name == 'q_garden_round' else (*((1080, 1920) if name.endswith('_tall') else (1920, 1080)), 12 if name == 'turn_launcher' else 24 if name.startswith('turn') or name == 'c_flight2' else 6 if name.startswith('s_lay_scoop') else 9 if name in ('o_scoop_cut', 'p_drill_cut', 'r_two_grounds', 'r_two_grounds_tall') else 18)
     for q in a[1:]:
         if "=" in q: k, v = q.split("=", 1); OPT[k] = v
     f, n, blur, still = FILMS[name]; two = still == "halves"; still = None if two else still; out = OPT.get("dir") or os.path.join(FR, name); os.makedirs(out, exist_ok=True); fl = [int(x) for x in OPT["frames"].split(",")] if "frames" in OPT else list(range(int(OPT.get("from", 0)), min(n, int(OPT.get("to", n - 1)) + 1))); todo = [i for i in fl if not os.path.exists(f"{out}/{i:04d}.png")]

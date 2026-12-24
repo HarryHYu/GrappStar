@@ -18,7 +18,7 @@ from .lib import SR, add, body, click, coil, conv, creak, db, env, hp, hump, kno
 TAIL = 1.0
 WORM = 50                      # teeth of the white wheel: not measured yet, wheels of this size (55 mm) have 40 to 60
 RATIO, POLES, PINION = 150.0, 6, 10          # gear motor of a drill, 12 V, 100 turns a minute: 1:150 on a 15000 motor (common; not measured), pushes for each turn, teeth of its first gear
-OUT = ("a_draw", "b_shot", "c_flight", "d_righting", "e_drills", "f_pull", "g_home", "o_scoop_cut", "p_drill_cut", "r_two_grounds")
+OUT = ("a_draw", "b_shot", "c_flight", "d_righting", "e_drills", "f_pull", "g_home", "o_scoop_cut", "p_drill_cut", "r_two_grounds", "s_lay_scoop")
 _NOW = {}                      # first version of a film -> the version that is being made (f_pull -> f_pull2)
 BEST = dict(a_draw="c", b_shot="c", e_drills="b")                                      # the variant that is used; sound.py compare shows all three
 
@@ -291,6 +291,21 @@ def o_scoop_cut(kind=None):
     D.log = [(T1, "line tight"), (T2, "nose bites"), (T3, "sand holds")]; return D
 
 
+def s_lay_scoop(kind=None):
+    """the scoop comes down on the sand; the finger goes, it leans back, the coins knock once; the finger brings it down again; the cord gets tight and draws, dry sand runs; then the long pull, deeper and louder, until it stands still"""
+    D = Desk("s_lay_scoop"); n, t, r = D.n, D.t, D.r; d = np.load(os.path.join(C.SRC, "data", "lay_film.npz")); T = {k: float(v) for k, v in zip(d["names"], d["times"])}; P = d["poses"]; at = lambda k: np.interp(t, np.arange(len(P)) / C.FPS, P[:, k])
+    a, x, z = np.degrees(at(0)), at(1), at(2); v, turn, deep = np.abs(speed(x, 0.04)), np.abs(speed(a, 0.04)), np.clip(-z / 0.08, 0, 1); T0, T1, T2, T3, T4 = T["down"] - 0.10, T["fall"] + 0.80, T["laid"] - 0.05, T["draw"], T["stop"] - 0.05
+    B = unit(mix((unit(body(*plate(0.137, 0.150, 0.0035, "PLA", 20, r, 0.10))), 1.0), (unit(body(*plate(0.215, 0.019, 0.0105, "PLA", 12, r, 0.09))), 0.7))); pull = t > T3 - 0.05; quiet = 1 - 0.7 * sum(np.exp(-((t - b - 0.02) / 0.10) ** 2) for b in (T0, T1, T2, T3, T4))
+    D.put(T0, thump(130, 0.10, r, 0.7), -15); D.put(T0, knock(0.0009, B, r, 0.3), -14, 0.1); put_soil(D, T0, soil(np.interp(np.arange(int(0.5 * SR)) / SR, [0, 0.03, 0.5], [120, 60, 2]), r, 0.05, 0.1, 0.3, 1.2, 0.3, 0.2), -26)
+    D.put(T1, thump(96, 0.16, r, 0.6), -11, 0.1); D.put(T1, knock(0.0012, B, r, 0.3), -11, 0.1); D.put(T1 + 0.05, knock(0.0004, B, r, 0.5), -20, 0.15); put_soil(D, T1, soil(np.interp(np.arange(int(0.8 * SR)) / SR, [0, 0.03, 0.3, 0.8], [220, 110, 16, 2]), r, 0.05, 0.1, 0.3, 1.2, 0.3, 0.2), -24)          # it lies on its back: the coins knock on the blade
+    D.put(T2, thump(130, 0.10, r, 0.6), -16); D.put(T2, knock(0.0008, B, r, 0.3), -16); D.run(lp(hp(r.standard_normal(n), 1200), 5200) * smooth(np.interp(t, [T3 - 0.5, T3 - 0.08, T3 + 0.02], [0, 1, 0]), 0.02), -37, -0.4); D.put(T3, knock(0.0009, B, r, 0.3), -14, -0.1)
+    D.run2(quiet[:, None] * soil(smooth(3 * turn * (t > T["fall"]) + 3600 * v * pull * (0.25 + deep) * np.exp(0.40 * slow(n, 0.09, r) + 0.25 * slow(n, 0.3, r)), 0.01), r, 0.08, 0.0, 0.30, 1.2, 0.9, 0.55), -20); D.run(D.noise(lambda f, q: hump(f, 2600.0, 9, 8)) * smooth(v * pull * (0.3 + deep), 0.03) * quiet, -28)
+    ten = np.interp(t, [T3 - 0.02, T3 + 0.1, T["drawn"], T["pull"], T["pull"] + 0.3, T4], [0.6, 4, 15, 13, 20, 50]); D.run(hp(string(smooth(0.5 / 1.3 * np.sqrt(ten / 0.00062), 0.03), 0.0025 * np.abs(r.standard_normal(n)) * pull * (0.1 + ten / 60) * np.interp(t, [T4, T4 + 0.7], [1, 0.12]), r, 30, 0.6, 8.0), 200), -36, -0.4)
+    for b in (T4 - 0.5, T4 - 0.25, T4 + 0.35): D.put(b, creak(r.uniform(0.08, 0.15), r, r.uniform(38, 60), r.uniform(60, 100), B), r.uniform(-28, -24), r.uniform(-0.2, 0.2))
+    D.put(T4, thump(88, 0.18, r, 0.5), -13); D.put(T4, knock(0.0011, B, r, 0.3), -12); put_soil(D, T4, soil(np.interp(np.arange(int(0.8 * SR)) / SR, [0, 0.03, 0.3, 0.8], [260, 130, 20, 2]), r, 0.05, 0.1, 0.3, 1.2, 0.3, 0.2), -25)
+    D.log = [(T0, "set down"), (T1, "leans back"), (T2, "down again"), (T3, "cord tight"), (T4, "sand holds")]; return D
+
+
 def p_drill_cut(kind=None):
     """as e_drills: motors, thread, soil and the stop; then the line comes up off the ground and gets tight, and the soil takes the load"""
     D = Desk("p_drill_cut"); F, n, t, r = D.F, D.n, D.t, D.r; c = F.m.dart(F.e["anchored"]) @ [75, 0, 0, 1]; F.o = (c[0] - 25.0, c[1], C.GZ); into = drills(D, "b"); pod = F.J("dart_pod_L", t); vp = np.abs(speed(pod, 0.03)); H = hull(); arm_motor(D, 95.0 * smooth(np.clip(vp / 6.0, 0, 1.6) ** 0.5 * (vp > 0.8), 0.04), -33); T0, T1 = F.env["TIGHT"]
@@ -431,13 +446,13 @@ def i_build_launcher(kind=None): return building("i_build_launcher")
 def turn_dart(kind=None): return Desk("turn_dart")
 def turn_launcher(kind=None): return Desk("turn_launcher")
 FILMS = {f.__name__: f for f in (turn_dart, turn_launcher, a_draw, b_shot, c_flight, d_righting, e_drills, f_pull, g_home, h_build_dart, i_build_launcher, j_gears, k_glass, m_glass_launcher)}
-LATER = {f.__name__: f for f in (d_righting2, g_home3, o_scoop_cut, p_drill_cut, r_two_grounds)}          # later versions of a film that show something else, so they have sounds of their own; all others are made like the first version
+LATER = {f.__name__: f for f in (d_righting2, g_home3, o_scoop_cut, p_drill_cut, r_two_grounds, s_lay_scoop)}          # later versions of a film that show something else, so they have sounds of their own; all others are made like the first version
 
 
 # ------------------------------------------------------------------------------------------------ the finished track of one film
 AIR, ROOM, TURN = -47.0, -58.0, -46.0          # wind and room under the sounds, and the room alone in the two films that run in a circle, dB
-LUFS = dict(a_draw=-18, b_shot=-19, c_flight=-21, d_righting=-22, e_drills=-19, f_pull=-20, g_home=-20, h_build_dart=-23, i_build_launcher=-22, j_gears=-20, k_glass=-25, m_glass_launcher=-23, o_scoop_cut=-21, p_drill_cut=-19, r_two_grounds=-21)
-START = dict(a_draw=3.0, b_shot=14.0, c_flight=23.0, d_righting=31.0, e_drills=42.0, f_pull=52.0, g_home=62.0, o_scoop_cut=70.0, p_drill_cut=42.0, r_two_grounds=31.0)          # which piece of the one bed of air a film takes
+LUFS = dict(a_draw=-18, b_shot=-19, c_flight=-21, d_righting=-22, e_drills=-19, f_pull=-20, g_home=-20, h_build_dart=-23, i_build_launcher=-22, j_gears=-20, k_glass=-25, m_glass_launcher=-23, o_scoop_cut=-21, p_drill_cut=-19, r_two_grounds=-21, s_lay_scoop=-21)
+START = dict(a_draw=3.0, b_shot=14.0, c_flight=23.0, d_righting=31.0, e_drills=42.0, f_pull=52.0, g_home=62.0, o_scoop_cut=70.0, p_drill_cut=42.0, r_two_grounds=31.0, s_lay_scoop=14.0)          # which piece of the one bed of air a film takes
 CIRCLE = ("m_glass_launcher",)          # films with sounds that run in a circle
 _AIR = {}
 

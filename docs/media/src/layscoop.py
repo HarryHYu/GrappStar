@@ -192,3 +192,7 @@ def scene(tall, cam_key, OPT):
         if "cam" in OPT: pos = tgt + np.array([float(z) for z in OPT["cam"].split(",")])
         cam_key(cam, tuple(pos), tuple(tgt), float(OPT.get("lens", 46 if tall else 50)), (tgt[0] + 0.02, -0.03, 0.03))
     return fr
+
+
+if __name__ == "__main__":                                         # python layscoop.py: writes the times and the way of the scoop for the sound (sounds/tracks.py), after every change of T or poses()
+    np.savez_compressed(os.path.join(HERE, "data", "lay_film.npz"), names=np.array(list(T)), times=np.array(list(T.values())), poses=poses().astype(np.float32))

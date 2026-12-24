@@ -159,4 +159,4 @@ Computer picture: 10 of 55 seconds. Look at the length of the finished file, not
 
 **Pitch round:** only if we are chosen. One video of at most 5:00. Start from cut A, add who needs it and what we ask for.
 
-**Never say:** "the first in the world" or "the only one", "it works" without a count, "it holds" because the screen says anchored, a calculated number without the word "calculated". Fill a gap `__` only with a number from your own form. No number yet? Leave that part out.
+**Never say:** "the first in the world" or "the only one", "it works" without a count, "it holds" because the screen says anchored, a calculated number without the word "calculated". Fill a gap `__` only with a number from your own form. No number yet? Leave the sentence out.

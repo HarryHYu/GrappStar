@@ -117,6 +117,7 @@ Every sheet of the student's folder was asked: who holds it, when, and what happ
 
 | Sheet | Where | When you need it |
 |---|---|---|
+| The first week alone: three prints, their sheets, nothing else | [First_week.zip](faster_print/First_week.zip), its page: [FIRST_WEEK](faster_print/FIRST_WEEK.pdf). Its two joined sheets: [Drill_test](faster_print/first_week/Drill_test.pdf), [Garden_pull](faster_print/first_week/Garden_pull.pdf) | until 28 December |
 | All print files on one page, with time and weight | [PRINT_THESE_NEXT](faster_print/PRINT_THESE_NEXT.pdf), page 2, also in the zip | at the computer |
 | What a print looks like after 20 minutes, 1 hour, half way, at the end | [WHAT_IT_SHOULD_LOOK_LIKE](faster_print/look/WHAT_IT_SHOULD_LOOK_LIKE.pdf), also in the zip | next to the printer |
 | What to do when a print goes wrong | [PRINT_THESE_NEXT](faster_print/PRINT_THESE_NEXT.pdf), page 3, also in the zip | when a print looks odd |

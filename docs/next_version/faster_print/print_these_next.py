@@ -8,6 +8,7 @@ H = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [H, os.path.join(
 sys.path.append(os.path.join(H, "../../build")); from make_student_set import where          # how a sheet is named: folder and file
 import attack as A; from attack import R, ROOT; from settings_inside import add; from sign import sign
 import numpy as np
+sys.path.append(os.path.join(H, "first_week")); import first_week as FW          # the small zip: its page and two sheets
 OUT = os.path.join(H, "print_these_next"); PAGE = "00_READ_THIS_FIRST.pdf"; ZIP = os.path.join(H, "Print_these_next.zip")
 N, RD, DART = "docs/next_version/", "base/print_sets/ready/", "kedge/pack_v39/print_now/ready/"
 MADE = "26 December 2026"          # change it with every zip that goes out: the only way to tell two of them apart on a computer
@@ -48,7 +49,13 @@ def wider(f, mm, names):
 sha = lambda f: hashlib.sha256(open(f, "rb").read()).hexdigest()
 WORD = "zero one two three four five six seven eight nine ten eleven twelve".split()
 SHEETS = [("Small_dart_plate.pdf", "kedge/pack_v39/print_now/TRY_TODAY_small_plate.pdf"), ("Small_screw.pdf", N + "set_before/machine/FIRST_HOUR.pdf"), ("Ten_drops.pdf", N + "which_way/DOES_IT_DIG_IN.pdf"), ("Drill_guide.pdf", N + "drill_bite/BITE_TEST.pdf"), ("Test_cart.pdf", N + "test_cart/BUILD_SHEET.pdf"), ("Ribs_for_the_wheels.pdf", N + "wheels_first/rib_ring/RIB_RING.pdf"), ("Take_the_supports_off.pdf", N + "faster_print/supports/TAKE_THE_SUPPORTS_OFF.pdf"), ("What_it_should_look_like.pdf", N + "faster_print/look/WHAT_IT_SHOULD_LOOK_LIKE.pdf"), ("White_card_on_paper.pdf", "base/stages/0_measuring_card/measuring_card_paper.pdf"),
-          ("The_dart_in_one_evening.pdf", "docs/build/dart_one_evening/DART_ONE_EVENING.pdf"), ("Second_evening_ask_the_dart.pdf", "docs/build/dart_one_evening/SECOND_EVENING.pdf"), ("PULL_WITHOUT_A_SCALE.pdf", "docs/build/HAVE_IT/PULL_WITHOUT_A_SCALE.pdf"), ("PULL_IT_THERE.pdf", N + "drill_bite/PULL_IT_THERE.pdf"), ("EXPECT.pdf", N + "drill_bite/expect/EXPECT.pdf")]
+          ("The_dart_in_one_evening.pdf", "docs/build/dart_one_evening/DART_ONE_EVENING.pdf"), ("Second_evening_ask_the_dart.pdf", "docs/build/dart_one_evening/SECOND_EVENING.pdf"), ("PULL_WITHOUT_A_SCALE.pdf", "docs/build/HAVE_IT/PULL_WITHOUT_A_SCALE.pdf"), ("PULL_IT_THERE.pdf", N + "drill_bite/PULL_IT_THERE.pdf"), ("EXPECT.pdf", N + "drill_bite/expect/EXPECT.pdf"),
+          ("Drill_test.pdf", N + "faster_print/first_week/Drill_test.pdf"), ("Garden_pull.pdf", N + "faster_print/first_week/Garden_pull.pdf")]
+# The small download, First_week.zip: the plates of the first group (folder "") and these sheets. Everything else lies only in the big one
+SMALL = "Drill_test.pdf Small_screw.pdf Garden_pull.pdf Take_the_supports_off.pdf PULL_WITHOUT_A_SCALE.pdf".split(); ZIP_SMALL = os.path.join(H, "First_week.zip"); TOP_SMALL = "First week, " + TOP.split(", ")[1]
+def content(P):
+    """THE list: (name in the zip, file on the disk, does it also lie in the small zip). First come the two first pages, each in its own zip"""
+    return [(p["file"] if not p["folder"] else os.path.join(p["folder"], p["file"]), file(p), group(p) == 0) for p in P] + [("sheets/" + n, f"{OUT}/sheets/{n}", n in SMALL) for n, _ in SHEETS] + [(n, f, False) for n, f in spares()]
 def spares():
     """the folder spare_dart_pieces: made by spares/make.py, one page and the ready files, not in the order list"""
     d = os.path.join(H, "spares"); return [("spare_dart_pieces/00_THIS_BROKE.pdf", d + "/SPARE_PIECES.pdf")] + [("spare_dart_pieces/" + q["file"], f"{d}/ready/{q['file']}") for q in json.load(open(d + "/spares.json"))["files"]]
@@ -106,8 +113,8 @@ def hours(P):
 def pages(P):
     """page 1 in the shape of a phone: tonight's print in five lines. Then ONE sheet with all prints in three groups, and one page about failed prints"""
     c = rows(P); T = {p["tag"]: p for p in P}; a = P[0]; h = '<!DOCTYPE html><meta charset=utf-8><title>Print these next</title><style>*{box-sizing:border-box;margin:0}body{font-family:"Liberation Sans",Arial;color:#000}'; H1, G1 = hours(P)
-    phone = h + f'''@page{{size:100mm 190mm;margin:5mm 6mm}}h1{{font-size:22pt;line-height:1.2}}img{{width:15mm;display:block;margin:0 auto}}p{{font-size:11pt;line-height:1.16;margin-top:1.6mm}}.f{{font:bold 13pt "Liberation Mono",monospace}}.s{{font-size:10pt;border-top:1pt solid #000;padding-top:2mm}}</style>
-<p style="font-size:9pt;margin:0">Made {MADE}. An older folder? Into the bin. What you printed stays good.</p><h1>Print this one first</h1><img src="data:image/png;base64,{a["picture"]}">
+    phone = h + f'''@page{{size:100mm 190mm;margin:5mm 6mm}}h1{{font-size:22pt;line-height:1.2}}img{{width:13mm;display:block;margin:0 auto}}p{{font-size:11pt;line-height:1.13;margin-top:1.3mm}}.f{{font:bold 13pt "Liberation Mono",monospace}}.s{{font-size:10pt;border-top:1pt solid #000;padding-top:2mm}}</style>
+<p style="font-size:9pt;margin:0">Made {MADE}. <b>This big folder is for later. Until 28 December take the small one, First_week.zip.</b> An older one? Into the bin.</p><h1>Print this one first</h1><img src="data:image/png;base64,{a["picture"]}">
 <p class=s style="border:1.5pt solid #000;padding:1.5mm"><b>While it prints:</b> write to the Conrad organiser, a parent in copy: how much AI help is allowed? (Only Diamond: no mail.) <b>Today, at home or away:</b> an adult sends a request for your garden at byda.com.au.</p>
 <p><b>Which:</b> <span class=f>{a["file"]}</span></p><p><b>How long:</b> {a["minutes"] // 60} h {a["minutes"] % 60:02d}, {a["grams"]:.0f} g of PLA. <b>Start it between 7 am and 7 pm.</b> Later? Print {T["2"]["file"]} instead ({T["2"]["minutes"]} min), this one tomorrow.</p><p><b>What for:</b> {WORD[a["parts"]]} pieces to pull out of garden soil (how: thin folder or phone page). <b>Nothing goes into the ground before the cable plans are there and an adult has shown the place.</b></p>
 <p><b>How:</b> unzip, drag the file into Bambu Studio, <b>Open as project</b>, change nothing, slice, print. Only this: roll says Bambu PLA Basic? Choose it.</p><p><b>Over 30 degrees?</b> Front door open, top glass off.</p><p><b>Stop</b> when time or grams are more than a quarter off, photo into the chat. Only less time, with PLA Basic: fine. Trouble: page 3.</p>
@@ -153,8 +160,11 @@ def paper(P):
         subprocess.run(["pdfunite", *[f"{d}/{i}.pdf" for i in range(3)], f"{OUT}/{PAGE}"], check=True)
     os.makedirs(OUT + "/sheets", exist_ok=True); [os.remove(f"{OUT}/sheets/{f}") for f in os.listdir(OUT + "/sheets") if f not in dict(SHEETS)]; [shutil.copyfile(os.path.join(ROOT, f), f"{OUT}/sheets/{n}") for n, f in SHEETS]
     shutil.copyfile(f"{OUT}/{PAGE}", H + "/PRINT_THESE_NEXT.pdf")
-    with zipfile.ZipFile(ZIP, "w", zipfile.ZIP_DEFLATED) as z:
-        for a, f in [(PAGE, f"{OUT}/{PAGE}")] + [("sheets/" + n, f"{OUT}/sheets/{n}") for n, _ in SHEETS] + [(os.path.join(p["folder"], p["file"]), file(p)) for p in P] + spares(): z.writestr(zipfile.ZipInfo(TOP + a, (2026, 12, 24, 0, 0, 0)), open(f, "rb").read(), zipfile.ZIP_DEFLATED)
+    with tempfile.TemporaryDirectory() as d:
+        open(d + "/a.html", "w", encoding="utf-8").write(FW.first([p for p in P if group(p) == 0], MADE, R.RULE.replace(" Big prints start at 7 in the morning.", ""))); subprocess.run(["google-chrome", "--headless", "--no-sandbox", "--disable-gpu", "--no-pdf-header-footer", f"--print-to-pdf={H}/FIRST_WEEK.pdf", d + "/a.html"], check=True, capture_output=True); assert FW.pages(H + "/FIRST_WEEK.pdf") == 1, "the page of the small zip runs over"
+    for z_, top, one, small in ((ZIP, TOP, f"{OUT}/{PAGE}", False), (ZIP_SMALL, TOP_SMALL, H + "/FIRST_WEEK.pdf", True)):
+        with zipfile.ZipFile(z_, "w", zipfile.ZIP_DEFLATED) as z:
+            for a, f in [(PAGE, one)] + [(a, f) for a, f, s in content(P) if s or not small]: z.writestr(zipfile.ZipInfo(top + a, (2026, 12, 24, 0, 0, 0)), open(f, "rb").read(), zipfile.ZIP_DEFLATED)
 
 def said():
     """minutes and grams of every plate as the page says them, read out of the PDF"""
@@ -182,7 +192,11 @@ def quick():
     P = json.load(open(OUT + "/list.json"))["plates"]; S = said(); bad = []
     if sorted(S) != sorted(TAG): bad.append(f"the page names plates {sorted(S)}")
     drawn = {q["tag"]: q["sha256"] for q in json.load(open(H + "/look/look.json"))}; bad += [p["file"] + ": the pictures of look/ are older, run look/make.py, then page" for p in P if p["tag"] in drawn and drawn[p["tag"]] != p["sha256"]]
-    with zipfile.ZipFile(ZIP) as z:
+    if json.load(open(H + "/first_week/sources.json")) != FW.sources(): bad.append("a paper behind Drill_test or Garden_pull has changed: run first_week/first_week.py, then page")
+    with zipfile.ZipFile(ZIP) as z, zipfile.ZipFile(ZIP_SMALL) as y:
+        want = {a: f for a, f, s in content(P) if s}; got = {n[len(TOP_SMALL):] for n in y.namelist()}
+        if got != set(want) | {PAGE}: bad.append(f"the small zip has other files: {sorted(got ^ (set(want) | {PAGE}))}")
+        bad += [a + ": not the same in both zips" for a in want if a in got and not y.read(TOP_SMALL + a) == z.read(TOP + a) == open(want[a], "rb").read()]
         if len(z.namelist()) != len(P) + 1 + len(SHEETS) + len(spares()): bad.append("the zip has another number of files")
         for n, q in spares():
             if z.read(TOP + n) != open(q, "rb").read(): bad.append(n + ": the spare piece has changed, run page again")

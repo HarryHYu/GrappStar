@@ -52,9 +52,9 @@ def test_drill_and_thin_stick_stop_at_the_same_weight():
 def test_empty_table_has_the_rounds_of_the_guide():
     import csv; R = {}
     for r in csv.DictReader(open(K + "/empty_table.csv")): R.setdefault(int(r["round"]), []).append(r["piece"])
-    assert all(sorted(R[i]) == ["long screw", "thick stick"] for i in range(1, 13)); assert not {13, 14, 15} & set(R); assert all(sorted(R[i]) == ["dart's drill", "long screw", "thin stick", "wide screw"] for i in range(16, 26))
+    assert all(sorted(R[i]) == ["long screw", "middle stick"] + ["stick in screw hole"] * (i > 10) + ["thick stick"] for i in range(1, 13)); assert not {13, 14, 15} & set(R); assert all(sorted(R[i]) == ["dart's drill", "long screw"] + ["tent peg"] * (i < 21) + ["thin stick", "wide screw"] for i in range(16, 26))
 def test_prediction_is_complete_and_in_order():
-    for n in A.PIECES.values():
+    for n in [*A.PIECES.values(), *A.EXTRAS.values()]:
         for s in A.SOILS.values(): q = P["pieces"][n][s]; assert q["low"] <= q["best"] <= q["high"], (n, s)
 def test_stick_method_is_the_projects_own():
     """without point and with the cord at the ground the sums must give the project's table: 7, 33, 31, 90, 230 N"""
@@ -69,12 +69,21 @@ def test_marks_are_honest():
     for n, q in P["strength"].items(): assert q["marked_N"] <= q["reaches_15_MPa_at_N"] or n == "dart_drill", n        # the drill: only with the nail, and the guide says so
     for n, v in P["strength_blades_MPa"].items(): assert v < 15, n
 def test_plate_file():
-    c = json.load(open(K + "/checks.json")); s = c["slicer"]; assert s["hours"] <= 4 and s["grams"] <= 150 and not s["supports"] and not s["warnings"] and not s["errors"] and not s["not_closed"]
+    c = json.load(open(K + "/checks.json")); s = c["slicer"]; assert s["hours"] <= 4.2 and s["grams"] <= 150 and not s["supports"] and not s["warnings"] and not s["errors"] and not s["not_closed"]
     for n, q in c["pieces"].items(): assert q["closed"] and q["bodies"] == 1 and q["starts_in_the_air"] == 0, n
 def test_fair_fronts():
     import numpy as np, pieces as Q
     for n in ("thick_stick", "long_screw", "wide_screw"): assert Q.UP[n]["w"] * Q.UP[n]["deep"] == pytest.approx(Q.AREA, rel=.001)
     assert Q.blade_shape().area() == pytest.approx(Q.AREA, rel=.001); c = json.load(open(K + "/checks.json"))["pieces"]; assert abs(c["flat_plough"]["grams"] - c["folded_plough"]["grams"]) < 1
+def test_middle_stick_is_the_core_of_the_long_screw():
+    """the control the review asked for: as thick as the core, as deep as the screw, measured on the printed shapes"""
+    import numpy as np, pieces as Q, trimesh
+    a, b = trimesh.load(K + "/stl/middle_stick.stl"), trimesh.load(K + "/stl/long_screw.stl"); assert Q.UP["middle_stick"]["deep"] == Q.UP["long_screw"]["deep"]
+    for d in range(Q.GROUND.__ceil__() + 5, int(Q.GROUND) + 45, 8):
+        ra, rb = (np.hypot(*(v - m.bounds.mean(0)[:2]).T) for m in (a, b) for v in [m.section(plane_origin=[0, 0, m.bounds[1, 2] - d], plane_normal=[0, 0, 1]).vertices[:, :2]]); assert abs(ra.max() - rb.min()) < .5, (d, ra.max(), rb.min())
+def test_extras_are_never_missed(tmp_path):
+    p = A.read(table(tmp_path, [f"dug bed,{i},{n},{k},,out," for i in range(1, 6) for n, k in (("tent peg", 1), ("thick stick", 2))]))[0]; t = A.report(p, P, False); assert "tent peg: middle 1.00 kg" in t and "screw hole" not in t; assert "tent peg" not in A.report(p[1::2], P, False)
+    assert P["pieces"]["tent_peg_bends_at_kg"] > 6 if "tent_peg_bends_at_kg" in P["pieces"] else P["tent_peg_bends_at_kg"] > 6
 def test_drill_is_the_darts_drill():
     """core and thread of the hand drill against the dart's real file, every 5 mm from the point"""
     import numpy as np, trimesh
@@ -89,16 +98,16 @@ def test_table_in_the_guide_is_the_prediction():
     import make_guide as M; t = open(K + "/GARDEN_PULL_TEST.md").read(); assert M.table() in t
 def test_files_are_whole_for_strict_programs():
     import glob, pieces as Q
-    F = glob.glob(K + "/stl/*.stl") + glob.glob(K + "/*.3mf"); assert len(F) == 11
+    F = glob.glob(K + "/stl/*.stl") + glob.glob(K + "/*.3mf"); assert len(F) == 13
     for f in F: assert Q.bad_edges(f) == 0, f
 def test_solid_print():
     c = json.load(open(K + "/checks.json"))
     for k in ("slicer_solid", "slicer_long_screws_solid"): assert not c[k]["supports"] and not c[k]["warnings"] and not c[k]["errors"]
-    assert c["slicer_solid"]["grams"] > sum(q["grams_solid"] for q in c["pieces"].values()) - 1
+    assert c["slicer_solid"]["hours"] < 5.5; assert c["slicer_solid"]["grams"] > sum(q["grams_solid"] for q in c["pieces"].values()) - 1
 def test_every_piece_is_a_real_closed_solid():
     """the check of the coordinating team: load the file, join equal points, then watertight and a volume; one body; no edge with more or fewer than two faces"""
     import glob, trimesh; from collections import Counter
-    F = sorted(glob.glob(K + "/stl/*.stl")); assert len(F) == 10
+    F = sorted(glob.glob(K + "/stl/*.stl")); assert len(F) == 11
     for f in F:
         m = trimesh.load(f); m.merge_vertices(); assert m.is_watertight and m.is_volume and m.body_count == 1, f; assert set(Counter(map(tuple, m.edges_sorted)).values()) == {2}, f
     for f in glob.glob(K + "/*.3mf"):

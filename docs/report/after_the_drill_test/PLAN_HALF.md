@@ -26,11 +26,11 @@
 | 27 Dec | the lowest push that said yes, 10 times; rod test in both grounds (NAIL_TEST): the "why" | 2 | four drill ends, 1.9 h |
 | 28 Dec | the ends, 150 g in ordinary ground, 5 tries each, depth after 10, 20, 40 turns. Time left: 300 g | 2 | |
 | 29 Dec | **write:** Conrad, how it works, 1.25 h. Type the numbers in, 0.5 h | 1.75 | road B: salt plate, 1.4 h |
-| 30 Dec | garden pull test, rounds 1 to 15: 30 pulls (shot 1). Two hours are tight: stop after a whole round, the rest goes on the next garden day | 2 | |
+| 30 Dec | garden pull test, rounds 1 to 12: 36 pulls (shot 1). Too much for 2 hours: stop after a whole round, the rest goes on the next garden day | 2 | |
 | 31 Dec | **write:** how it works, again, 1 h. Then 1 h: road B the salt test, road A more garden rounds | 2 | soft parts, 40 min; B: scoop, 4.4 h, if it dug in |
 | 1 Jan | free | 0 | |
 | 2 Jan | **write:** tests and progress, 2 h. Dart dry, leg by hand (shot 3), 2 h | 4 | |
-| 3 to 4 Jan | **A:** wire the dart, bench test. **B:** no wiring: garden rounds up to 20, the best end with a motor (shot 2), then, with dry sand in reach, the sand test. | 4 | |
+| 3 to 4 Jan | **A:** wire the dart, bench test. **B:** no wiring: garden rounds 16 to 20 (20 pulls), the best end with a motor (shot 2), then, with dry sand in reach, the sand test. | 4 | |
 | 5 Jan | A: until 3 pm the dart in a bed dug today (shot 4), else shot 3. Then cut the film | 4 | |
 | 6 Jan | read all answers aloud and rewrite, 3 h, all together; finish the film, 1 h. **6 pm: go or no go for Conrad** | 4 | |
 | 7 Jan | helper checks length and link; hand in and pay | 2 | |

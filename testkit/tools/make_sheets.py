@@ -75,7 +75,7 @@ PAPER = {
     "T1": dict(same=["Date", "Place", "Soil number (T7)", "Which soil", "Weather"], tables=[
         dict(title="A. One drill in your hand. Did it bite? Seconds? How deep in the end?", head=["Drill, push", "1", "2", "3", "4", "5", "What the tip did"],
              w=[34, 21, 21, 21, 21, 21, 43], h=13.5,
-             rows=rows(4, 7, ["45 degrees, 20 g", "45 degrees, 150 g", "45 degrees, 300 g", "25 degrees, 150 g"],
+             rows=rows(4, 7, ["45 degrees, 20 g", "45 degrees, 150 g", "45 degrees, 300 g", "20 degrees, 150 g"],
                        **{f"c{i}": YN + "\n......... s\n......... mm" for i in range(1, 6)})),
         dict(title="B. The whole dart", head=["No.", "Pull on the rope (g, 0 = slack)", "Went in?", "Seconds", "Depth (mm)", "Crept back (mm)", "What the tips did, film, note"],
              w=[9, 32, 19, 18, 18, 20, 66], h=8.2, rows=rows(20, 7, c2=YN))]),

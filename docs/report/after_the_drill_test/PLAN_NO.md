@@ -11,7 +11,7 @@
 | **four drill ends:** `DRILL_ENDS_1_with_knob_PLA.3mf`, 1.9 h, one hour to test | **the strong black dart parts** |
 | only if you can get to dry sand: **first the salt plate** (sheet 6), 1.4 h. The small scoop digs in? Then the big scoop, one piece, `middle_scoop_PLA.3mf` (folder one_scoop), 4.4 h, 119 g | **all launcher plates:** a scoop needs its rope low, ours leaves at 55 cm |
 
-**Is an honest story still strong? We think yes, with three things in it.** 1. A guess written down first, and a test that could prove it wrong. 2. The reason, measured: the rod says __ kg, the dart has 0.16 kg for each drill. 3. **The strongest real test: the garden pull test, 50 pulls, five shapes, mixed order, prediction beside the result.** It needs no dart, no motor and no police answer. Say aloud: no mission, no shot, the dart does not hold. Hiding that is what would make it weak.
+**Is an honest story still strong? We think yes, with three things in it.** 1. A guess written down first, and a test that could prove it wrong. 2. The reason, measured: the rod says __ kg, the dart has 0.16 kg for each drill. 3. **The strongest real test: the garden pull test, 58 pulls, six shapes, mixed order, prediction beside the result.** It needs no dart, no motor and no police answer. Say aloud: no mission, no shot, the dart does not hold. Hiding that is what would make it weak.
 
 **The story.** Conrad: "Our drill did not go in, 0 of __ times. We measured why. So we stopped building it and pulled __ shapes out of the ground. The best held __ kilos." Diamond: "Our first anchor failed in real soil. We measured why. Now the ground decides about the next one." Not "we changed it" before something new has held.
 
@@ -24,13 +24,13 @@
 | 24 Dec | drill test, film it (shot 0); photos. An adult sends the letter to the police | 1.5 | garden plate, about 5 h; then white card, 1 h |
 | 25 to 26 Dec | rest | 0 | |
 | 27 Dec | other drill, second place, 10 tries at 1 kg; rod test there (NAIL_TEST) | 2 | four drill ends; salt plate, 1.4 h |
-| 28 Dec | garden pull test, rounds 1 to 15: 30 pulls (shot 1). Two hours are tight: stop after a whole round, the rest goes on the next garden day | 2 | |
+| 28 Dec | garden pull test, rounds 1 to 12: 36 pulls (shot 1). Too much for 2 hours: stop after a whole round, the rest goes on the next garden day | 2 | |
 | 29 Dec | **write:** Conrad, how it works, 1.25 h. Type the numbers in, 0.5 h | 1.75 | |
 | 30 Dec | garden pull test, what is left, 1 h. The new drill ends at 1 kg, 1 h | 2 | |
 | 31 Dec | **write:** how it works, again, 1 h. The salt test, 1 h | 2 | scoop, 4.4 h, if the small one dug in |
 | 1 Jan | free | 0 | |
 | 2 Jan | **write:** tests and progress, 2 h. Dart dry, leg by hand (shot 3), 2 h | 4 | |
-| 3 Jan | dry sand in reach: file the scoop thin, then the sand test (SAND_DAY), 20 pulls, almost 4 hours: finish it on 4 January. No sand: rounds 16 to 20, then plate and ploughs in a bed dug today | 3 | |
+| 3 Jan | dry sand in reach: file the scoop thin, then the sand test (SAND_DAY), 20 pulls, almost 4 hours: finish it on 4 January. No sand: rounds 16 to 20 (20 pulls), then plate and ploughs in a bed dug today | 3 | |
 | 4 Jan | reserve for rain, or for the sand test | 3 | |
 | 5 Jan | film what is missing, then cut the film | 4 | |
 | 6 Jan | read all answers aloud and rewrite, 3 h, all together; finish the film, 1 h. **6 pm: go or no go for Conrad** | 4 | |
@@ -45,4 +45,4 @@
 
 **Changed on 24 December:** the older scoop in two parts and its bonus test in settled soil are taken out. The new scoop is one piece and only for **dry sand**. Our own sums say it slides on lawn and settled soil. No dry sand in reach? Leave salt test and scoop out, nothing else waits for them.
 
-**The one thing that can still go wrong: the scoop fails too.** Nobody has pulled it yet. Never build the film on it: the 50 pulls carry the story.
+**The one thing that can still go wrong: the scoop fails too.** Nobody has pulled it yet. Never build the film on it: the 58 pulls carry the story.

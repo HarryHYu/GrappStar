@@ -22,14 +22,14 @@
 ## Do it
 1. **A. One drill.** Motor turning the way that screws INTO the ground. If not, swap its two wires.
 2. Motor off, press the tip on the kitchen scale until it shows 20 g, then 150 g, then 300 g. Learn how each feels.
-3. In the soil: lean the drill to about 45 degrees, tip on the ground, motor on, push as you learned. **Yes** means: within 5 seconds it pulls itself in, without more push. Write the seconds. Let it go on until it stops by itself, then measure how deep it is.
-4. 5 tries for each push, each in a fresh spot 10 cm away. Then 5 more at 25 degrees with 150 g. Then the next soil.
+3. In the soil: lean the drill to about 45 degrees, tip on the ground, motor on, push as you learned. **Yes** means: past 2 cm and still going, within 40 seconds, with the same push. Else no. Write the seconds. Let it go on until it stops by itself, then measure how deep it is.
+4. 5 tries for each push, each in a fresh spot 10 cm away. Then 5 more at 20 degrees with 150 g, nearly flat as in the real dart. Then the next soil.
 5. **B. The whole dart.** Belly down, rope slack, press AUTO. Write the depth of the less deep drill, the seconds, and how far the dart crept back. **Yes** means: both drills 40 mm deep, tail flat, both arms down on their stops, the page says ANCHORED.
 6. The same with a gentle pull: stand 1 m behind the dart, hold the scale low, keep it at 200 to 300 g all the time.
 7. 10 tries slack and 10 with the pull in each soil. Throw a coin for which comes next. Always a fresh spot, half a metre away.
 
 ## How many, and why
-- 5 a push in part A only finds the push that works. Worked out: 20 g hardly ever bites. 150 g bites in a dug bed, half of the time in moist lawn, never in dry hard ground.
+- 5 a push in part A only finds the push that works. Our sums disagree: at 150 g none to 6 of 10 in moist lawn, none to all in a dug bed, never in dry hard ground.
 - Part B: 10 of 10 means a true rate of 72 to 100 %.
 
 ## What spoils it
@@ -59,7 +59,7 @@ Same for all lines: Date: ______, Place: ______, Soil number (T7): ______, Which
 | 45 degrees, 20 g | yes / no ......... s ......... mm | yes / no ......... s ......... mm | yes / no ......... s ......... mm | yes / no ......... s ......... mm | yes / no ......... s ......... mm |   |
 | 45 degrees, 150 g | yes / no ......... s ......... mm | yes / no ......... s ......... mm | yes / no ......... s ......... mm | yes / no ......... s ......... mm | yes / no ......... s ......... mm |   |
 | 45 degrees, 300 g | yes / no ......... s ......... mm | yes / no ......... s ......... mm | yes / no ......... s ......... mm | yes / no ......... s ......... mm | yes / no ......... s ......... mm |   |
-| 25 degrees, 150 g | yes / no ......... s ......... mm | yes / no ......... s ......... mm | yes / no ......... s ......... mm | yes / no ......... s ......... mm | yes / no ......... s ......... mm |   |
+| 20 degrees, 150 g | yes / no ......... s ......... mm | yes / no ......... s ......... mm | yes / no ......... s ......... mm | yes / no ......... s ......... mm | yes / no ......... s ......... mm |   |
 
 **B. The whole dart**
 

@@ -284,7 +284,7 @@ def test_sheet_numbers_on_today_and_the_covers():
     c = {s["folder"][0]: " ".join([s["goal"], s["not_yet"], s.get("more", ""), *s["when"]]) for s in MS.SETS}
     assert f"envelope 1, sheet {n('1', 'Does_one_drill_bite')}" in c["2"] and n("2", "Plan_YES_it_bites") == 2 and "sheet 2, 3 or 4" in c["2"]
     assert f"(sheet {n('2', 'Four_new_drill_ends')})" in c["2"] and f"sheets {n('2', 'One_scoop_for_dry_sand')} and {n('2', 'If_you_can_get_to_dry_sand')}" in c["2"]
-    assert f"salt test in a tin (sheet {n('2', 'Salt_test_before_the_big_scoop')})" in c["2"] and f"sheet {n('1', 'What_to_print_next')} shows all" in t.lower()
+    assert f"salt test in a tin (sheet {n('2', 'Salt_test_before_the_big_scoop')})" in c["2"] and f"(sheet {n('1', 'What_to_print_next')})" in t
     assert f"days for sheets {n('1', 'Garden_test')}, {n('1', 'Garden_test_form')} and {n('1', 'How_hard_is_the_ground')}" in c["1"] and f"Today: sheets 2 to {n('1', 'Photos_of_the_wiper_motor')}" in c["1"]
     for p in ("YES", "HALF", "NO"):          # the plans say in which envelope a sheet lies
         q = text(f"docs/report/after_the_drill_test/PLAN_{p}.pdf")

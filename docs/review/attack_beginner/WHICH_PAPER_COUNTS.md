@@ -19,7 +19,7 @@
 | "Turning wheels" on the sand sheet | NEXT_VERSION and SYSTEM_SUM sent him there for turning wheels | the sheet tests locked and free wheels, not driven ones |
 | Small screw by hand | 3 screws or 10 | 3 by hand first, 10 with the motor |
 | Moon model powder | crushed basalt, or damp sand | damp sand first |
-| How many pulls in the garden | 45, 50 or 64 | rounds 1 to 15 (30 pulls), then 16 to 20 (20 pulls), the same in all three plans |
+| How many pulls in the garden | 45, 50 or 64 | rounds 1 to 12 (36 pulls, with the later middle stick), two more in a screw hole, then 16 to 20 (20 pulls), the same in all three plans |
 | Drill ends | three (1.4 h), or four (1.9 h) | four |
 | Is the dart printed | "being printed", and "printed" | printed, not put together |
 | First step in the report and in START_HERE | dart first, or drill test first | drill test first |

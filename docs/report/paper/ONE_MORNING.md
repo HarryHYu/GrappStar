@@ -2,7 +2,7 @@
 
 **Question:** pulled level, does a printed screw hold more than a plain stick of the same outside width and depth? **24 pulls level, 6 straight up.** You and one helper, 3 to 4 hours (a guess). Nothing was tested before.
 
-**The evening before.** Print the plate of the garden pull test (folder `docs/next_version/anchor_tests`, `GARDEN_PULL_TEST_plate_PLA.3mf`): 3.7 hours, 121 g. You need only the **thick stick** and the **long screw** today (alone: 1.2 hours, 44 g). Same settings for both. Is the ground dry? Water it, 10 litres a square metre. Throw a die six times, type `python3 one_morning.py draw` and your six numbers, and copy "who goes first" into the form.
+**The evening before.** Print the plate of the garden pull test (folder `docs/next_version/anchor_tests`, `GARDEN_PULL_TEST_plate_PLA.3mf`): 4.0 hours, 132 g. You need only the **thick stick** and the **long screw** today (alone: 1.2 hours, 44 g). Same settings for both. Is the ground dry? Water it, 10 litres a square metre. Throw a die six times, type `python3 one_morning.py draw` and your six numbers, and copy "who goes first" into the form.
 
 **Choose the ground:** one patch of 3 by 3 m, moist, not dug for months, the thumb goes in with a good push. No pipes or cables below. Hang 2 litres of water on the scale: it should show about 2.0 kg.
 
@@ -43,7 +43,7 @@ Calculated by `one_morning.py plan` (invented experiments, and a formula as a se
 | 35 % | by 1.37 | 71 % | 29 % | 24 % |
 
 - So with a result of 1.00 you would write "0.78 to 1.29". **That rules out "the screw holds half as much again". It does not prove that both are the same.** Never write "no difference". Write "no clear difference" and the range.
-- It cannot tell 1.00 (the outside width counts) from 0.82 (only the core counts). That takes the big plan.
+- It cannot tell 1.00 (the outside width counts) from 0.82 (only the core counts). That takes a third stick as thick as the core. It is on the plate (middle stick): pull it in rounds 1 to 12 too, as the garden guide says, and note it on the garden form. Even then 12 rounds find a difference that small in only about half of the tries.
 - It says nothing about other soils, other days, other sizes, or the dart.
 - Fewer than 12 rounds? With 8 the range is 1.38. Decide the number **before** you start. Do not stop because it looks good.
 

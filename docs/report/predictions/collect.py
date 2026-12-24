@@ -30,6 +30,9 @@ B = N+"drill_bite/BITE_TEST.md"
 for id, q, k, b, l, h, c, sn in (("wrongway", "ordinary ground, 150 g, WRONG way", "ground=ordinary;push_g=150;lean_deg=45;turned=wrong", 0, 0, 0, 75, "| | 150 g, **WRONG way** |"), ("ordinary-1000", "ordinary ground, 1 kg", "ground=ordinary;push_g=1000;lean_deg=45;turned=right", 3, 2, 3, 70, "| | 1 kg |"),
                                  ("bed-300", "bed dug that day, 300 g", "ground=bed;push_g=300;lean_deg=45;turned=right", 3, 2, 3, 75, "| | 300 g |"), ("bed-1000", "bed dug that day, 1 kg", "ground=bed;push_g=1000;lean_deg=45;turned=right", 3, 2, 3, 90, "| | 1 kg |")):
     add(f"BITE-{id}", "BITE_TEST", "1", f"One drill by hand, {q}: how many of 3 tries get past 2 cm in 40 turns?", "tries past 20 mm", "of 3", b, l, h, c, "both drill sums", B, f"{sn}~~| {'0 of 3' if h == 0 else '2 to 3 of 3'} |", "neither" if h == 0 else "more", read=f"S2|count mm40>20|{k}")
+s = "**Turning helps if the turned one is at least 5 mm deeper in 5 of 5 pairs.**"; s2 = "only pressed 2 to 5 mm"
+for x, b, l, h, c in (("A", 2, 2, 3, 55), ("B", 5, 4, 8, 60)): add(f"PRESSONLY-depth-{x}", "BITE_TEST", "3", f"One drill by hand, ordinary ground, 150 g, leaning 45 degrees, only pressed, NOT turned: how deep? Sum {x}", "middle depth of 5 tries", "mm", b, l, h, c, f"drill sum {x}", B, s2, "neither", "today", 1, 5)
+add("PRESSONLY-pairs", "BITE_TEST", "3", "The same: in how many of 5 pairs is the turned drill at least 5 mm deeper than the pressed one?", "pairs", "of 5", 5, 3, 5, 65, "both drill sums", B, s, "more", "today", 0, 5)
 # ------------------------------------------------ garden pulls
 G = N+"anchor_tests/GARDEN_PULL_TEST.md"; txt = open(ROOT+"/"+G, encoding="utf-8").read(); SO = ("dry sand", "damp sand", "dug bed", "settled soil", "firm lawn")
 for ln in txt.split("\n"):

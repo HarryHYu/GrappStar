@@ -1,0 +1,199 @@
+== every step of the books: the way in, the screws, a finger ==
+   the way is played backwards; 'x' and 's' lines try what the page did not forbid
+p.5.3    ok    drum and collar from above: winch_drum: free
+p.5.3    ok    drum and collar from above: winch_collar: free
+p.5.4    ok    shaft, turned into the collar: winch_shaft: free
+p.5.5    ok    round bearing plate: winch_bushing: free
+p.5.5    ok       screw bushing: bites 4.8 mm, key long 360, short 320 deg
+p.5.6    ok    crank on the winch: crank_on_winch: free
+p.7.1    BLOCK round plate and shaft out again WITH the crank still on: winch_shaft+crank_on_winch: crank_on_winch hits winch_collar (9862 mm3, 76 mm from its place); crank_on_winch hits winch_drum (9172 mm3, 103 mm from its place); crank_on_winch hits winch_frame (4854 mm3, 31 mm from its place)
+p.7.2    ok    soft fingers: winch_finger_collar: free
+p.7.2    ok    soft fingers: winch_finger_drum: free
+p.7.2    ok       screw soft finger collar: bites 4.8 mm, key long 360, short 70 deg, NO FINGER reaches the screw: it must stick on the key
+p.7.2    ok       screw soft finger drum: bites 4.8 mm, key long 130, short 70 deg
+p.7.4a   ok    drum, collar with the fingers in: winch_drum: free | in place: winch_drum already sits in winch_finger_drum (54.0 mm3, 0.93 mm deep)
+p.7.4a   ok    drum, collar with the fingers in: winch_collar: free | in place: winch_collar already sits in winch_finger_collar (356.7 mm3, 1.78 mm deep)
+p.7.4b   ok    shaft, plate, crank and its screw: winch_shaft: free
+p.7.4b   ok    shaft, plate, crank and its screw: winch_bushing: free
+p.7.4b   ok    shaft, plate, crank and its screw: crank_on_winch: free
+p.7.4b   ok       screw bushing: bites 4.8 mm, key long 360, short 320 deg
+p.7.4b   ok       screw crank on the winch: bites 4.5 mm, key long 360, short 360 deg
+p.11.2   ok    big gear against the plate, axle from outside: launch_big_gear+launch_backstop+launch_key_backstop: free
+p.11.2   ok    big gear against the plate, axle from outside: launch_gear_stub: free | in place: launch_gear_stub already sits in launch_backstop (105.8 mm3, 1.05 mm deep)
+p.11.2   ok       screw gear axle flange +1: bites 4.8 mm, key long 360, short 360 deg
+p.11.2   ok       screw gear axle flange -1: bites 4.8 mm, key long 360, short 360 deg
+p.11.3   ok    drive gear beside it, sleeve from outside: launch_drive_gear+launch_sprag+launch_key_sprag: free
+p.11.3   ok    drive gear beside it, sleeve from outside: launch_sleeve: free | in place: launch_sleeve already sits in launch_sprag (105.8 mm3, 1.05 mm deep)
+p.11.4   ok    extension and crank: crank_extension: free
+p.11.4   ok    extension and crank: hand_crank: free
+p.13.2   ok    rings, crank off: launch_spacer_big: free
+p.13.2   ok    rings, crank off: launch_spacer_drive: free
+p.13.3   ok    left plate, crank and extension off: launch_side_l: free
+p.13.3x  BLOCK left plate, crank and extension still ON: launch_side_l: launch_side_l hits hand_crank (13776 mm3, 54 mm from its place); launch_side_l hits crank_extension (4081 mm3, 38 mm from its place)
+p.13.3y  BLOCK left plate, only the extension still ON: launch_side_l: launch_side_l hits crank_extension (4081 mm3, 38 mm from its place)
+p.13.t   ok    extension and crank on again: crank_extension: free
+p.13.t   ok    extension and crank on again: hand_crank: free
+p.15.3   ok    rear rail, 2 screws from outside: launch_rail_rear: free
+p.15.3   ok       screw rail screw u -24 side -1: bites 4.8 mm, key long 360, short 360 deg
+p.15.3   ok       screw rail screw u 6 side -1: bites 4.8 mm, key long 360, short 360 deg
+p.15.4   ok    big gear up into its slot, axle: launch_big_gear+launch_backstop+launch_key_backstop: free
+p.15.4   ok    big gear up into its slot, axle: launch_gear_stub: free | in place: launch_gear_stub already sits in launch_backstop (105.8 mm3, 1.05 mm deep)
+p.15.4   ok       screw gear axle flange +1: bites 4.8 mm, key long 360, short 360 deg
+p.15.4   ok       screw gear axle flange -1: bites 4.8 mm, key long 360, short 360 deg
+p.15.5   ok    drive gear, sleeve: launch_drive_gear+launch_sprag+launch_key_sprag: free
+p.15.5   ok    drive gear, sleeve: launch_sleeve: free | in place: launch_sleeve already sits in launch_sprag (105.8 mm3, 1.05 mm deep)
+p.15.6   ok    rings, left plate, 2 screws: launch_spacer_big: free
+p.15.6   ok    rings, left plate, 2 screws: launch_spacer_drive: free
+p.15.6   ok    rings, left plate, 2 screws: launch_side_l: free
+p.15.6   ok       screw rail screw u -24 side 1: bites 5.0 mm, key long 360, short 320 deg
+p.15.6   ok       screw rail screw u 6 side 1: bites 5.0 mm, key long 360, short 330 deg
+p.15.6b  ok    extension and crank: crank_extension: free
+p.15.6b  ok    extension and crank: hand_crank: free
+p.15.t2  ok    sled in from the front, gap of the big gear up: launch_carriage: free
+p.17.2x  BLOCK left plate off with crank and extension ON: launch_side_l: launch_side_l hits hand_crank (13776 mm3, 54 mm from its place); launch_side_l hits crank_extension (4081 mm3, 38 mm from its place)
+p.17.2s  ok    left plate off with the sled in the rail: launch_side_l: free
+p.17.3   ok    front rail from above, then to the right, 2 screws: launch_rail_front: free
+p.17.3   ok       screw rail screw u 62 side -1: bites 4.8 mm, key long 360, short 340 deg
+p.17.3   ok       screw rail screw u 90 side -1: bites 4.8 mm, key long 360, short 310 deg
+p.17.3r  ok    the same with the rings on: launch_rail_front: free
+p.17.3s  BLOCK the same with the rings on and the sled still in: launch_rail_front: launch_rail_front hits launch_carriage (11561 mm3, 28 mm from its place)
+p.17.3b  ok    left plate on, 4 screws: launch_side_l: free
+p.17.3b  ok       screw rail screw u -24 side 1: bites 5.0 mm, key long 360, short 320 deg
+p.17.3b  ok       screw rail screw u 6 side 1: bites 5.0 mm, key long 360, short 330 deg
+p.17.3b  ok       screw rail screw u 62 side 1: bites 5.0 mm, key long 360, short 340 deg
+p.17.3b  ok       screw rail screw u 90 side 1: bites 5.0 mm, key long 360, short 310 deg
+p.17.4   ok    bumpers, 1 screw each: launch_bumper_l: free
+p.17.4   ok    bumpers, 1 screw each: launch_bumper_r: free
+p.17.4   ok       screw bumper side +1: bites 4.8 mm, key long 360, short 360 deg
+p.17.4   ok       screw bumper side -1: bites 4.8 mm, key long 360, short 360 deg
+p.17.4b  ok    yoke onto the sled, 4 screws: launch_carriage_yoke: free
+p.17.4b  ok       screw yoke 0+1: bites 5.0 mm, key long 360, short 360 deg
+p.17.4b  ok       screw yoke 0-1: bites 5.0 mm, key long 360, short 360 deg
+p.17.4b  ok       screw yoke 1+1: bites 5.0 mm, key long 360, short 360 deg
+p.17.4b  ok       screw yoke 1-1: bites 5.0 mm, key long 360, short 360 deg
+p.17.5   ok    sled in from the rear: launch_carriage+launch_carriage_yoke: free | in place: launch_carriage_yoke already sits in launch_bumper_l (400.3 mm3, 1.18 mm deep); launch_carriage_yoke already sits in launch_bumper_r (400.3 mm3, 1.18 mm deep)
+p.17.6   ok    winch with its blocks, 2 screws: winch_frame+winch_finger_*+winch_drum+winch_collar+winch_shaft+winch_bushing+launch_winch_key_*: free
+p.17.6   ok       screw winch frame y -44.7: bites 5.0 mm, key long 110, short 10 deg, NO FINGER reaches the screw: it must stick on the key
+p.17.6   ok       screw winch frame y 44.7: bites 5.0 mm, key long 360, short 270 deg
+p.17.7   ok    extension and crank, 1 screw each: crank_extension: free
+p.17.7   ok    extension and crank, 1 screw each: hand_crank: free
+p.17.7   ok       screw ext: bites 4.7 mm, key long 280, short 270 deg
+p.17.7   ok       screw crank: bites 4.7 mm, key long 360, short 320 deg
+p.19.2   ok    tiles together: frame_deck_2: free
+p.19.4   ok    feet under the bridges with the crank on, 1 screw a foot: launch_rail_rear+launch_side_r+launch_gear_stub+launch_big_gear+launch_backstop+launch_key_backstop+launch_drive_gear+launch_sprag+launch_key_sprag+launch_sleeve+launch_spacer_*+launch_side_l+launch_rail_front+launch_bumper_*+launch_carriage+launch_carriage_yoke+launch_winch_key_*+winch_frame+winch_finger_*+winch_drum+winch_collar+winch_shaft+winch_bushing+crank_extension+hand_crank: free
+p.19.4   ok       screw launcher foot y 184: bites 5.0 mm, key long 200, short 190 deg
+p.19.4   ok       screw launcher foot y 96: bites 5.0 mm, key long 200, short 190 deg
+p.B3     ok    spring pins, the crank on: launch_pin_gate_r: free
+p.B3     ok    spring pins, the crank on: launch_pin_yoke_r: free
+p.B3     ok    spring pins, the crank on: launch_pin_gate_l: free
+p.B3     ok    spring pins, the crank on: launch_pin_yoke_l: free
+p.B3     ok       screw spring pin front rail side -1: bites 3.7 mm, key long 360, short 360 deg
+p.B3     ok       screw spring pin front rail side +1: bites 3.7 mm, key long 360, short 360 deg
+p.B3     ok       screw spring pin yoke side -1: bites 3.7 mm, key long 360, short 360 deg
+p.B3     ok       screw spring pin yoke side +1: bites 3.7 mm, key long 360, short 360 deg
+
+== page 15 and 17: how high may the piles of books be? (mm above the table the feet stand on) ==
+left pile:  drive gear on its way up, lowest 85; at its place 130; big gear on its way up 119
+left plate comes down over the ends straight from the side: its foot stands on the table, so the left pile has to go away first
+right pile: sleeve goes in from outside, lowest 141; gear axle 181
+   rail screw 0: 193 high, at x -48
+   rail screw 1: 210 high, at x -23
+   rail screw 2: 241 high, at x 23
+   rail screw 3: 257 high, at x 47
+foot of the right plate: x -50 to 49, y 90 to 112; plate itself x -81 to 102
+   under the front rail at x 110: 275 above the table, y 93 to 187
+   under the front rail at x 130: 288 above the table, y 102 to 169
+   under the front rail at x 150: 302 above the table, y 110 to 168
+   under the front rail at x 170: 315 above the table, y 65 to 215
+   under the front rail at x 190: 324 above the table, y 76 to 204
+   stands  -11.4 mm inside its feet: p.15 right plate, rear rail
+   stands  -22.5 mm inside its feet: p.15 + both gears, axle, sleeve
+   stands   36.0 mm inside its feet: p.15 finished
+   stands   39.5 mm inside its feet: p.15 finished, sled at the rear
+   stands  -24.2 mm inside its feet: p.17 right plate, both rails, gears
+   stands   16.4 mm inside its feet: p.17 left plate on
+   stands   12.4 mm inside its feet: p.17 bumpers and sled in front
+   stands   42.6 mm inside its feet: p.17 with the winch
+   stands   29.8 mm inside its feet: p.17 with the winch, sled drawn
+
+== pages 4, 8, 9 and BOOK_3: can the bearing be pushed out again? ==
+launch_sprag: 14.0 wide, 47.0 across; the hole right through its gear has radius 19.0: a thumb pushes on the steel from behind up to there
+   out towards the right with its key: launch_sprag+launch_key_sprag: launch_key_sprag hits launch_drive_gear (38 mm3, 3 mm from its place) | in place: launch_key_sprag already sits in launch_drive_gear (0.9 mm3, 0.19 mm deep)
+launch_backstop: 14.0 wide, 47.0 across; the hole right through its gear has radius 10.0: a thumb pushes on the steel from behind up to there
+   out towards the right with its key: launch_backstop+launch_key_backstop: launch_key_backstop hits launch_big_gear (38 mm3, 4 mm from its place) | in place: launch_key_backstop already sits in launch_big_gear (0.9 mm3, 0.19 mm deep)
+
+== how much of the pocket is closed behind the steel (percent of a ring 1 mm wide)? ==
+   launch_drive_gear: radius 9: 0, radius 10: 0, radius 12: 0, radius 15: 0, radius 18: 0, radius 19: 100, radius 22: 100  (the 6 % that stay open are a step 0.8 mm deep, not a hole)
+   launch_big_gear: radius 9: 0, radius 10: 85, radius 12: 94, radius 15: 94, radius 18: 94, radius 19: 100, radius 22: 100  (the 6 % that stay open are a step 0.8 mm deep, not a hole)
+
+== goes in the wrong way round? (mm3 in the way, turned half a turn) ==
+   soft finger, top end down (winch_finger_drum): -0.0
+   soft finger, top end down (winch_finger_collar): 3.3
+   soft finger, flat side to the wall (winch_finger_drum): 0.0
+   soft finger, back to front (winch_finger_drum): 58.9
+   spring pin half a turn (launch_pin_yoke_r): 0.0
+   spring pin half a turn (launch_pin_gate_r): 0.0
+   extension, ends exchanged (crank_extension): 1495.0
+   winch_finger_drum in the rail's directions: u -207.5 to -186.0, y 0.2 to 9.2, w 24.6 to 60.1; its screw at u -189.0 y 4.8 w 30.0
+   winch_finger_collar in the rail's directions: u -218.0 to -196.5, y -41.2 to -32.2, w 24.6 to 60.1; its screw at u -199.5 y -36.7 w 30.0
+   launch_pin_yoke_r: under its hole 2.0 mm of plastic (0 = the hole goes right through)
+   launch_pin_gate_r: under its hole 2.0 mm of plastic (0 = the hole goes right through)
+
+== soft finger turned about its own screw, pushed against the wall: mm3 in the frame, mm3 of rubbing on drum or collar ==
+   winch_finger_drum turned 0: 0.0 in the frame, rubs 71
+   winch_finger_drum turned 90: 1.3 in the frame, rubs 0
+   winch_finger_drum turned 180: 473.9 in the frame, rubs 0
+   winch_finger_drum turned 270: 150.0 in the frame, rubs 0
+   winch_finger_collar turned 0: 0.0 in the frame, rubs 380
+   winch_finger_collar turned 90: 127.1 in the frame, rubs 0
+   winch_finger_collar turned 180: 912.9 in the frame, rubs 0
+   winch_finger_collar turned 270: 2.7 in the frame, rubs 19
+
+== page 7, test 3: the winch on the end of a board ==
+frame in the rail's directions: u -260.0 to -178.0, y -91.0 to 50.0, w 19.0 to 83.1
+   winch frame y -44.7: hole 9.5 above the frame's lowest point, 54.6 below its highest
+      screwdriver 6 thick, 80 long, handle 25, winch with drum, no crank: free
+      screwdriver 6 thick, 80 long, handle 25, with the crank on: free
+      screwdriver 6 thick, 100 long, handle 30, winch with drum, no crank: free
+      screwdriver 6 thick, 100 long, handle 30, with the crank on: free
+      bit in a short holder 11 thick, winch with drum, no crank: hits winch_shaft, winch_collar, winch_drum, winch_frame, winch_finger_collar
+      bit in a short holder 11 thick, with the crank on: hits winch_shaft, winch_collar, winch_drum, winch_frame, winch_finger_collar
+   winch frame y 44.7: hole 9.5 above the frame's lowest point, 54.6 below its highest
+      screwdriver 6 thick, 80 long, handle 25, winch with drum, no crank: free
+      screwdriver 6 thick, 80 long, handle 25, with the crank on: free
+      screwdriver 6 thick, 100 long, handle 30, winch with drum, no crank: free
+      screwdriver 6 thick, 100 long, handle 30, with the crank on: free
+      bit in a short holder 11 thick, winch with drum, no crank: hits winch_bushing, winch_frame
+      bit in a short holder 11 thick, with the crank on: hits winch_bushing, winch_frame
+   the crank reaches 123 from its shaft; past 45 mm from the shaft it stands at y -45 to 30, the frame ends at y 49
+   the shaft is 38 above the frame's lowest point: the handle goes 85 below the table top
+
+== the ready files hold the solids of the drawing (marks sunk), and every part is on a plate by then ==
+   plate 1: winch_shaft: drawing 56563 mm3, file 56563 (-0.00 %)
+   plate 1: winch_drum: drawing 32570 mm3, file 32570 (-0.00 %)
+   plate 1: winch_collar: drawing 23562 mm3, file 23562 (+0.00 %)
+   plate 1: winch_bushing: drawing 6044 mm3, file 6044 (-0.00 %)
+   plate 1: winch_frame: drawing 100439 mm3, file 100439 (+0.00 %)
+   plate 1: launch_drive_gear: drawing 21520 mm3, file 21520 (+0.00 %)
+   plate 1: hand_crank: drawing 55801 mm3, file 55799 (-0.00 %)
+   plate 2: winch_finger_drum: drawing 2172 mm3, file 2172 (-0.00 %)
+   plate 2: winch_finger_collar: drawing 2172 mm3, file 2172 (-0.00 %)
+   plate 2: launch_bumper_l: drawing 18454 mm3, file 18454 (+0.00 %)
+   plate 2: launch_bumper_r: drawing 18454 mm3, file 18454 (+0.00 %)
+   plate 3: launch_carriage: drawing 52199 mm3, file 52182 (-0.03 %)
+   plate 3: launch_gear_stub: drawing 43619 mm3, file 43619 (+0.00 %)
+   plate 3: launch_sleeve: drawing 48945 mm3, file 48945 (-0.00 %)
+   plate 3: crank_extension: drawing 21326 mm3, file 21326 (-0.00 %)
+   plate 3: launch_big_gear: drawing 123955 mm3, file 123955 (-0.00 %)
+   plate 4: launch_side_r: drawing 175908 mm3, file 175908 (+0.00 %)
+   plate 4: launch_spacer_big: drawing 10742 mm3, file 10742 (-0.00 %)
+   plate 4: launch_spacer_drive: drawing 11879 mm3, file 11879 (-0.00 %)
+   plate 5: launch_side_l: drawing 187325 mm3, file 187325 (+0.00 %)
+   plate 5: launch_winch_key_l: drawing 1496 mm3, file 1496 (+0.00 %)
+   plate 5: launch_winch_key_r: drawing 1496 mm3, file 1496 (+0.00 %)
+   plate 5: launch_pin_gate_l: drawing 2032 mm3, file 2032 (+0.00 %)
+   plate 6: launch_rail_rear: drawing 175264 mm3, file 175264 (-0.00 %)
+   plate 7: launch_rail_front: drawing 266737 mm3, file 266737 (+0.00 %)
+   plate 7: launch_carriage_yoke: drawing 65474 mm3, file 65474 (+0.00 %)
+   plate 7: frame_deck_2: drawing 116408 mm3, file 116408 (-0.00 %)
+   plate 8: frame_deck_1: drawing 454148 mm3, file 454148 (+0.00 %)

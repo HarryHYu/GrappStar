@@ -80,7 +80,7 @@ PICTURES11 = [
     ("**7:** first a ring of Kapton tape", "**Only in the strong black body, never a battery cell in a plastic (PLA) one.** **7:** first a ring of Kapton tape"),
     ("The spring goes to the front, the flat plate to the back, each drops into its rim from above.", "The spring goes into the round pocket in the front wall, the soft collar over its thin end. The soft bridge goes into the pocket in the rear wall, legs to the wall, and the flat plate lies on it, between its raised edges."),
     ("Then the thin metal strip. Cell 2, button to the rear plate.", "Then a soft ring on each button, its corner up and to the left. Then the thin metal strip. Cell 2, button to the rear plate: push the plate back with it, then press the front end down."),
-    ("Print the soft parts first (3_dart_soft_parts_TPU,", "First throws: put the soft dummy into the camera's place, round knob into the hole of the nose. Print the soft parts first (3_dart_soft_parts_TPU,"),
+    ("Print the soft parts first (3_dart_soft_parts_TPU,", "First throws: put the soft dummy into the camera's place, round knob into the hole of the nose. Print the soft parts first (round11_soft_parts_TPU in the folder print_now,"),
 ]
 DRILL11 = "<b>One is wrong? Count the dimples first:</b> one = left, two = right. The drills fit on the wrong arm too, then BOTH turn wrong: change the drills, not the wires, else drilling turns each nut loose. Dimples right and one is wrong: swap that motor's two wires on DRV#2 only."
 JERK11 = " <b>Did the rope once stop the dart in the air with a jerk</b> (a knot, a loop on the drum)? By our sums that is 150 to 450 N, more than the post is made for: look at the post, then this test again before the next shot."

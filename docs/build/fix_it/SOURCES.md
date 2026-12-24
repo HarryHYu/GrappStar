@@ -2,7 +2,7 @@
 
 Made by `build.py`: it looks for the quoted words in the paper and stops when they are gone. Line = line of the text file, page = page of the sheet.
 
-1064 pages: 44 choices, 354 questions, 89 red pages, 577 answers. 319 fault buttons.
+1074 pages: 45 choices, 354 questions, 89 red pages, 586 answers. 329 fault buttons.
 
 All numbers in these papers are CALCULATED or taken from data sheets unless the paper says measured. Nothing here has been tried on a finished machine.
 
@@ -350,6 +350,16 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | My numbers are gone (File or phone page: what is wrong?) | `f_num` |
 | The ticks of the today page are gone (File or phone page: what is wrong?) | `f_tick` |
 | The drill turns and turns, but gets no deeper (The drill by hand: what happens?) | `sd1` |
+| I begin on 27 December (You begin later? Which line fits?) | `la_27` |
+| I begin on 30 December (You begin later? Which line fits?) | `la_30` |
+| I begin on 2 January (You begin later? Which line fits?) | `la_2` |
+| I begin on 5 January (You begin later? Which line fits?) | `la_5` |
+| I begin on 8 January (You begin later? Which line fits?) | `la_8` |
+| Only two free mornings (You begin later? Which line fits?) | `la_two` |
+| No adult is free in the morning (You begin later? Which line fits?) | `la_adult` |
+| No cable plans came (You begin later? Which line fits?) | `la_plans` |
+| The printer is broken (You begin later? Which line fits?) | `la_print` |
+| I begin late, or have little time (Small tests: which one?) | `m_late` |
 
 ## Page by page
 
@@ -1676,9 +1686,10 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | docs/next_version/wheel_test/WHEEL_TEST_SHEET.pdf page 1 | Wiggle it down sideways until the salt reaches the middle of the screw holes. |
 |  |  | docs/next_version/wheel_test/WHEEL_TEST_SHEET.pdf page 1 | Stop at 650 g in the cup |
 |  |  | docs/next_version/wheel_test/WHEEL_TEST_SHEET.pdf page 1 | Something went wrong (thread off, wheel hits the wall)? Do the whole round again. |
-| `st_dr` | Question: Are you doing the ten drops, line A, B or C? | docs/next_version/which_way/DOES_IT_DIG_IN.md:56 | Cup and salt together weigh 50 g |
+| `st_dr` | Question: Are you doing the ten drops of page 9, line B? | docs/next_version/which_way/DOES_IT_DIG_IN.md:56 | Cup and salt together weigh 50 g |
 | `st_dry` | Answer: Write N and go on. That is a result | docs/next_version/which_way/DOES_IT_DIG_IN.md:63 | In doubt: not bitten. |
 |  |  | docs/next_version/which_way/DOES_IT_DIG_IN.md:79 | Fewer: do not print it. |
+|  |  | docs/build/thin/THIN_FOLDER.pdf page 9 | Only line B decides. |
 | `st_sc1` | Question: Did you start with its nose 5 mm in the salt? | docs/next_version/table_test/TABLE_TEST_SHEET.pdf page 1 | Scoops and plough: nose 5 mm in the salt, line end on the salt. |
 | `st_sc1n` | Answer: Set the nose 5 mm in | docs/next_version/table_test/TABLE_TEST_SHEET.pdf page 1 | nose 5 mm in the salt, line end on the salt |
 |  |  | docs/next_version/table_test/TABLE_TEST_SHEET.pdf page 1 | Pour salt slowly into the cup, a teaspoon each second. |
@@ -2261,8 +2272,26 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | docs/next_version/test_days/GARDEN_DAY.md:72 | or when strangers or children walk in |
 | `f_zip` | Answer: Unpack the zip first, then open the file inside | base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf page 1 | Drag the file onto the window of Bambu Studio. If it asks what to do, choose Open as |
 | `f_white` | Answer: Wait ten seconds. Then load it once more | scripts/copy_note.html:1 | This copy may not work here. Use the link from the chat, or a laptop. |
-|  |  | docs/build/fix_it/README.md:60 | a page that is already open keeps working |
+|  |  | docs/build/fix_it/README.md:61 | a page that is already open keeps working |
 | `f_num` | Answer: Type nothing. Close the page, open the same link again | testkit/tests/STORED_INPUT.md:3 | `localStorage` sometimes answers "empty" for a whole visit, although the numbers are there. |
-|  |  | docs/next_version/anchor_tests/results/HOW_TO.md:12 | **Send all results** (or **Save all results as a file**) when you are done: one tap, one text file with everything. Send it to yourself. |
+|  |  | docs/next_version/anchor_tests/results/HOW_TO.md:13 | **Send all results** (or **Save all results as a file**) when you are done: one tap, one text file with everything. Send it to yourself. |
 | `f_tick` | Answer: The page asks you: What is done already? | docs/build/today_page/remember.js:53 | What is done already? |
 |  |  | docs/build/today_page/remember.js:33 | It begins with TODAY PAGE. |
+| `la_27` | Answer: The drill first | docs/build/started_late/STARTED_LATE.md:7 | Thursday's row of page 1 today, all of it. Then page 1 day by day. |
+|  |  | docs/build/started_late/STARTED_LATE.md:7 | Diamond. Conrad: write the letter today. It still fits in about 54 of 100 cases |
+| `la_30` | Answer: The one that is allowed first | docs/build/started_late/STARTED_LATE.md:8 | Drill, red screw, dart, film, text. Then sand or garden. |
+|  |  | docs/build/started_late/STARTED_LATE.md:8 | Diamond. Conrad hardly: 5 to 15 of 100 |
+| `la_2` | Answer: The red screw as soon as the cable plans are there | docs/build/started_late/STARTED_LATE.md:9 | Drill, dart, film, text. |
+|  |  | docs/build/started_late/STARTED_LATE.md:9 | Diamond with two tests |
+| `la_5` | Answer: The red screw only when film and text are safe | docs/build/started_late/STARTED_LATE.md:9 | Drill, dart, film, text. |
+|  |  | docs/build/started_late/STARTED_LATE.md:10 | Diamond with one test or two |
+| `la_8` | Answer: One test, told well | docs/build/started_late/STARTED_LATE.md:11 | Drill today or tomorrow. Film, text. Of the dart only the leg, with tape. |
+|  |  | docs/build/started_late/STARTED_LATE.md:11 | Diamond with one test. About 73 of 100 get it done |
+| `la_two` | Answer: No third thing | docs/build/started_late/STARTED_LATE.md:12 | First: page 4, all lines, film two tries. Second: write, open the account, hand in. |
+|  |  | docs/build/started_late/STARTED_LATE.md:12 | Diamond, small: one test, one clip |
+| `la_adult` | Answer: No adult, no garden and no sand | docs/build/started_late/STARTED_LATE.md:13 | Drill and red screw after 4 pm, with an adult. |
+|  |  | docs/build/started_late/STARTED_LATE.md:9 | Diamond with two tests |
+| `la_plans` | Answer: Nothing deeper than 5 cm | docs/build/started_late/STARTED_LATE.md:14 | Drill, at most 5 cm deep: enough for a yes. Sand, if its owner says yes and says: no pipe. |
+|  |  | docs/build/started_late/STARTED_LATE.md:10 | Diamond with one test or two |
+| `la_print` | Answer: Do what needs no print, do not wait | docs/build/started_late/STARTED_LATE.md:15 | Drill and dart are printed already. Sand with a toy cart needs no print. |
+|  |  | docs/build/started_late/STARTED_LATE.md:10 | Diamond with one test or two |

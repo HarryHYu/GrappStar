@@ -10,10 +10,12 @@
 | a teacher | [a lesson about soil and anchors](classpack/README.md) |
 | a rover club, your rover gets stuck | [wheels in sand, one page](next_version/wheels_first/one_page/WHEELS_IN_SAND.pdf) |
 | the builder | [start here](build/START_HERE.md) |
+| the AI in the student's chat | [what a message means](build/answers/ANSWERS.md), [when a photo or a film comes](build/WHEN_A_PHOTO_COMES.md) |
 
 **Everything else, only if you want to know more:**
 
 - [All numbers of the machine in one list](NUMBERS.md), and [those of the tests](build/TEST_NUMBERS.md)
+- [What the machine cannot do yet](learn/NOT_YET.md), one page with numbers from the simulation
 - [The best argument against it](learn/AGAINST.md), and [every sum done by hand](learn/KNOW_YOUR_MACHINE.md)
 - [A practice page for questions](learn/practice/index.html): download it, open it in a browser
 - [What comes next](next_version/README.md): which paper counts for which question

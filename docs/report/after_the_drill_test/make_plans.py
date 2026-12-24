@@ -54,7 +54,7 @@ def three_doors():
              "Write one line: \"It goes in with __ g in __ ground. It does not with __ g in __ ground.\"",
              "Look again: turned the right way (two dents on the thick end: right, one: left)? Point whole? If not: those tries do not count, do them again."),
             ("Print next", "Spares for the garden, 2 h 52. Nothing new.", "Spares for the garden, 2 h 52. Then the four drill ends, 1.9 h.", "Spares for the garden, 2 h 52. Then the four drill ends, 1.9 h."),
-            ("Do NOT", "No motor, no battery, no black parts before both hand-ins. Nothing of the launcher before the police have answered.", "The same as YES. And do not call it a yes.", "Print nothing of the launcher, no black parts. Wire nothing."),
+            ("Do NOT", "No motor, no battery, no black parts before both hand-ins. Nothing of the launcher before a yes from the police.", "The same as YES. And do not call it a yes.", "Print nothing of the launcher, no black parts. Wire nothing."),
             ("What the film says", "\"One drill, turned by hand, went in __ of 10 times.\"<br/>Not: \"The anchor works.\"", "\"It went in here, __ of __ times, and not there, __ of __.\"<br/>Always both.", "\"It did not go in, 0 of __ times. We measured why.\""),
             ("Read now", "Plan YES, sheet 2", "Plan HALF, sheet 3", "Plan NO, sheet 4")]
     for fs in (12, 11.7, 11.4, 11, 10.7, 10.4, 10.1, 9.8, 9.5):

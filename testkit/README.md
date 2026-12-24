@@ -27,7 +27,7 @@ In this order. The times are guesses, nobody has done the tests yet.
 | Test | Question | Time | Possible now? |
 |---|---|---|---|
 | [T0](protocols/T0_check_tools.md) | Are scale and phone right? | 1 hour | **yes, today** |
-| [T8](protocols/T8_springs.md) | How stiff are the springs? | 1.5 hours | **no, only after the police have answered** |
+| [T8](protocols/T8_springs.md) | How stiff are the springs? | 1.5 hours | **no, only after a yes from the police** |
 | [T7](protocols/T7_soil.md) | What soil is it? | 1 hour a soil, the jar stands 2 days | **yes, today** |
 | [T9](protocols/T9_stick.md) | How strong is the soil? A stick and a scale | half an hour a soil | **yes, today** |
 | [T1](protocols/T1_drill_bite.md) part A | Does one drill bite? | 45 minutes a soil | when a drill sits on its motor and arm, and the small supply board is set to 8.0 V |

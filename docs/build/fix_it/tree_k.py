@@ -108,3 +108,9 @@ N["rp_rim1"]["src"].append(("RF", "Let the plate cool before you take pieces off
 do("sd4y", "<b>Do not push harder to make it a yes.</b> The next line of the sheet has more push.", "Write the mm after 10, 20 and 40 turns. Not in at all is <b>0</b>. Skated away: 0, and <b>skated</b> beside it.",
    "Lawn, or dry like powder? Go to bare soil. Water one spot (one can, two evenings before) and try again.", "All lines done? Then tap <b>What next</b>.")
 N["sd4y"]["src"].append(("DG", "Water one spot (one can, two evenings before) and try again."))
+
+# the change of plan of 24 December: only line B decides about the big scoop, the nail left the plan
+N["st_dr"].update(q="Are you doing the ten drops of page 9, line B?", look=["Page 9 of the thin folder, with the small sharp scoop and a cup of 50 g. Lines A and C are only for fun."])
+do("st_dry", "Not bitten: write N. In doubt: N.", "Only <b>line B</b> decides, laid down by hand. <b>8 or more Y: print the big scoop.</b> Fewer: do not print it, that saves 4.4 hours.", "3 N in line B: stop, 8 can not be reached any more.")
+N["st_dry"]["src"].append(("TF", "Only line B decides."))
+do("no_scale", N["no_scale"]["do"][0].replace("no drill, no nail", "no drill test"), *N["no_scale"]["do"][1:])

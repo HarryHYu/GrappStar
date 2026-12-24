@@ -7,6 +7,7 @@
 | The cart: how hard must you pull it out of dry sand, wheels locked and free? | |
 |---|---|
 | **CART_PAPER_PROTOCOL.md, .pdf** | two pages: has somebody done it, hypothesis, lot, number of pulls, error bar, what would make it worthless |
+| [OUTSIDE_IN_FEBRUARY.md](OUTSIDE_IN_FEBRUARY.md) | five lines: what a sand morning of its own for this paper would need |
 | cart_paper/cart_paper.pdf | the empty paper, 3 pages (`cart_paper.tex`, `make_cart_paper.sh`) |
 | cart_paper/cart.py | the power sum, the empty table for your pulls, all figures. `test_cart.py` checks it |
 | cart_paper/pretend/ | invented pulls and their figures, every one marked PRETEND. They only show that the program works. Nothing of them is in the paper |

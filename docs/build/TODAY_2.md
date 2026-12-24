@@ -1,6 +1,6 @@
 # The launcher starts: 50 minutes first
 
-**Only when the police have answered in writing and both competitions are handed in. First a very small print, then the winch, two big ones.**
+**Only after a written yes from the police and when both competitions are handed in. First a very small print, then the winch, two big ones.**
 
 Drill test said NO? Then not yet: read your plan, folder 2_AFTER_THE_DRILL_TEST. **Launcher files from before 24 December (evening) are wrong: throw them away.**
 
@@ -40,6 +40,6 @@ Let the plate get cold. Take the sheet `The_winch_evening`: clean, build, try, f
 - [ ] All three good
 - [ ] Winch, both prints
 
-**Then stop.** Nothing on this page is printed before both hand-ins **and the written answer of the police,** also not the keys. No spring goes on before BOOK_1 says so, and an adult is there.
+**Then stop.** Nothing on this page is printed before both hand-ins **and a written yes from the police,** also not the keys. No spring goes on before BOOK_1 says so, and an adult is there.
 
 Times and weights are calculated. The pictures are drawn by a computer.

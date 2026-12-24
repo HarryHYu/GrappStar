@@ -4,7 +4,7 @@
 const { chromium } = require('playwright'), http = require('http'), fs = require('fs'), path = require('path'), zlib = require('zlib');
 const ROOT = path.resolve(__dirname, '..'), LIMIT = 5, has = s => `!!document.querySelector(${JSON.stringify(s)})`, site = `!document.documentElement.classList.contains('nojs')`;
 const PAGES = [
-  ['Help page', 'docs/build/fix_it/fix_it.html', has('.menu button'), 20, 'its owner is making it faster'],
+  ['Help page', 'docs/build/fix_it/fix_it.html', has('.menu button')],
   ['Measuring page', 'testkit/enter.html', has('#go_T9')], ['Pull form', 'docs/next_version/anchor_tests/results/ENTER_PULLS.html', has('body[data-ready]')],
   ['Wiring guide', 'docs/build/wire_guide_launcher.html', has('#gob')], ['Practice', 'docs/learn/practice/index.html', has('#start')], ['Judges', 'docs/learn/judges/judges.html', has('#quick')],
   ['Film shots', 'docs/report/rough_cut/shots.html', has('#f_dart')], ['Morning page', 'docs/build/today_page/today.html', `document.querySelectorAll('button').length>2`], ['Build it in 3D', 'base/print_sets/BUILD_IN_3D.html', has('#chs button')],

@@ -10,6 +10,7 @@
 2. Stacks of two. The first ones against the rear bar, the others in front of them, close to the arm. Mirror the other side.
 3. Tape over them, flat and tight. **No tape and no coin at the two front edges.**
 4. The 10 g near the nose and the 5 g on each side of the line end stay.
+5. **Lay the scoop straight in line with the cord, and keep your hand low: 2 m away, not more than 15 cm above the ground.** Pulled 10 degrees sideways or 15 degrees upwards it falls under 70 of 100 ([the attack on this page](COINS_ATTACK.md)).
 
 ## Why no new print
 
@@ -39,7 +40,7 @@ Holds, of 100 sands: loosened / with a skin, kind count / with a skin, strict co
 - **It lies right:** it still stands on nose and line end, both sides equally high. The cord goes to the same hole, so its line does not change.
 - **Strength:** the coins weigh 1.2 N, the pull at 4.3 kg is 42 N. The older sum of the printed shape gives the arm 5.4 MPa at 8 kg, 25 are allowed ([strength.py](../one_scoop/strength.py)). Coins add nothing worth counting.
 - **Weight without coins: as today.** With them about 260 g. That is no matter for a hand, but it is too much for the launcher.
-- **Not in the sum:** how the sand flows round the coins (5 to 6 mm high), and wet tape.
+- **Not in the sum:** how the sand flows round the coins (5 to 6 mm high), and how well wet tape sticks. What happens when coins come off: [COINS_ATTACK](COINS_ATTACK.md).
 
 ## With coins the edge matters much less
 

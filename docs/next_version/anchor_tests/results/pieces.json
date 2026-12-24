@@ -1,4 +1,26 @@
 {
+ "limits": {
+  "garden_kg": [
+   0,
+   20
+  ],
+  "round": [
+   1,
+   99
+  ],
+  "sand_kg": [
+   0,
+   20
+  ],
+  "helper_push": [
+   0,
+   3
+  ],
+  "scoop_kg": [
+   0,
+   20
+  ]
+ },
  "sand": {
   "one": [
    "locked",

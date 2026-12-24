@@ -12,6 +12,7 @@ For the cart the first number is the HIGHEST pull and the second the pull AT THE
 # Locked stands before free three times, after it three times. The sticks stay on from round 1 to 2, 3 to 4, 5 to 6.
 ORDER = {1: "LFT", 2: "TFL", 3: "FLT", 4: "TLF", 5: "LFT", 6: "TFL", 7: "SC", 8: "CS", 9: "CS", 10: "SC", 11: "SC"}
 import csv, json, math, os, statistics as st, sys
+sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../anchor_tests")); import number_limits as limits          # what is possible at all, the same for paper, phone and laptop
 H = os.path.dirname(os.path.abspath(__file__)); F = os.path.join(H, "prediction_sand_short.json"); G = 9.81
 PUSH = .7; HOLD = .5; PIECES = ("cart locked", "cart free", "cart turned", "cart half speed", "one scoop"); COL = "soil,round,piece,kg_first_5cm,kg_60_to_120cm,end,note".split(","); PRINTED = json.load(open(os.path.join(H, "../test_cart/cart.json"))); WIDTH = {5: 2.0, 10: 3.0, 15: 4.0}   # wheel widths in cm, GUESSED
 def wall(d_cm, b_cm, wheels=4):
@@ -34,9 +35,9 @@ def push(fn):
     """kg the helper pushes himself, from the dry run; None = not written down"""
     for l in open(fn, encoding="utf-8-sig"):
         if l.startswith("#") and "helper_push_kg=" in l:
-            v = float(l.split("helper_push_kg=")[1].split()[0].strip(",").replace(",", "."))
-            if not 0 <= v <= 3: raise ValueError("helper_push_kg must be 0 to 3")
-            return v
+            t = l.split("helper_push_kg=")[1].split()[0].strip(",")
+            if w := limits.why("helper_push", t): raise ValueError(f"helper_push_kg: {w}")
+            return limits.number(t)
 def read(fn):
     rows = []; extra = push(fn); extra = PUSH if extra is None else extra
     for i, r in enumerate(csv.DictReader(l for l in open(fn, encoding="utf-8-sig") if l.strip() and not l.startswith("#")), 2):
@@ -46,11 +47,13 @@ def read(fn):
         if r["soil"] != "dry sand": raise bad("this test is for dry sand. Rounds in damp or firm sand are another test: take them out here and write above the table which rounds they were")
         if r["end"] not in ("out", "limit", "broke", "stone"): raise bad("end must be out, limit, broke or stone")
         if r["end"] in ("broke", "stone"): continue
-        n = lambda k: float(r[k].replace(",", ".")) if r[k] else None
-        try: a, b = n("kg_first_5cm"), n("kg_60_to_120cm")
-        except ValueError: raise bad("not a number")
+        if w := limits.why("round", r["round"]): raise bad(w)
+        lim = "scoop_kg" if r["piece"] == "one scoop" else "sand_kg"; n = lambda k: limits.number(r[k]) if r[k] else None
+        for k in ("kg_first_5cm", "kg_60_to_120cm"):
+            if r[k] and (w := limits.why(lim, r[k])): raise bad(w)
+        a, b = n("kg_first_5cm"), n("kg_60_to_120cm")
         kg = a if r["piece"] != "one scoop" else b if b is not None else a if r["end"] == "limit" else None
-        if kg is None or any(x is not None and not 0 <= x <= 20 for x in (a, b)) or (kg == 0 and r["piece"] not in ("one scoop", "cart turned")): raise bad("number missing or impossible (scoop skated: second number 0)")
+        if kg is None or (kg == 0 and r["piece"] not in ("one scoop", "cart turned")): raise bad("number missing or impossible (scoop skated: second number 0)")
         if r["piece"] == "cart half speed":
             if b is not None and b < a: raise bad("cart half speed: the highest up to 10 cm cannot be lower than the highest up to 4 cm")
         elif r["piece"] != "one scoop" and b is not None and b > a: raise bad("the end value cannot be higher than the highest value")

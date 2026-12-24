@@ -1,12 +1,10 @@
-"""The rescue day on one page: who holds what, where nobody stands.  cd base; ../kedge/.venv/bin/python ../docs/next_version/rescue_day/day.py
-Shapes: ../winch_rescue/parts.py and ../test_cart/cart.py. No new part."""
+"""Two pictures for page 1 of WINCH_RESCUE.pdf: who holds what, where nobody stands.  cd base; ../kedge/.venv/bin/python ../docs/next_version/winch_rescue/day.py
+Then parts.sheet(). Shapes: parts.py and ../test_cart/cart.py. No new part."""
 import os
-import shutil
 import sys
-import tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, os.path.join(HERE, "..", "winch_rescue"))
+sys.path.insert(0, HERE)
 import parts as W                                                 # noqa: E402
 from cad.lib import prim                                          # noqa: E402
 from tools import stage_kit as K, stages as S                     # noqa: E402
@@ -48,37 +46,17 @@ def plan():
     plt.close(f)
 
 
-def dug_in():
+def in_sand():
     P, y, z = S._P(), -W.SHIFT, -35.0                              # sand's surface 25 above the wheels' foot; the deck's top is 60. At the axles (47.5) the crank would dip 20 mm into it
     sand = prim.box(-230, 560, -210, 230, -110, z) - prim.box(-20, 520, 122, 180, z - 25, z + 1)                     # hollow for the knuckles
     ms = W.cart() + W.winch(P, 354.0) + [("sand", sand, "#d9c391"), ("back", prim.box(-114, -73, -80, 80, 0.2, 95), "#8fc4ea"), ("front", prim.box(48, 112, -84, -4, 0.2, 80), "#8fc4ea"),
                                          ("line", prim.union(W.line(P, r_line=1.4, far=480.0)), RED), ("lid", prim.box(415, 540, y - 55, y + 55, z + 0.1, z + 3), "#5f7f5f"), ("scale", prim.box(425, 530, y - 30, y + 30, z + 3, z + 22), "#eeeeee")]
-    v = K.view(IMG("dug_in.jpg"), (130, 20, 0), 1500, 52, 27, w=1400, h=720, fov=19)
+    v = K.view(IMG("in_sand.jpg"), (130, 20, 0), 1500, 52, 27, w=1400, h=720, fov=19)
     K.shots(ms, [v])
     K.label_view(v, [("line, 2 cm above the sand", (330, 90), (300, y, -16)), ("scale on a lid", (180, 420), (470, y, z + 22)), ("groove for the knuckles", (1120, 670), (150, 165, z - 10)), ("arm level to the back: only here a pause", (930, 60), (-100, 140, 40))], size=34)
-
-
-def sheet():
-    d = tempfile.mkdtemp()
-    K.sheet(os.path.join(d, "RESCUE_DAY.pdf"), "Rescue day: who holds what", [
-        ("p", "Two people and an adult, glasses on. A dry run on paper, nobody has done it. First WINCH_RESCUE.pdf, it has the stop rules and the form. **Stop at 5 kg on the scale.**"),
-        ("img", IMG("plan.png"), 160),
-        ("img", IMG("dug_in.jpg"), 112),
-        ("t", [["Moment", "A, left of the cart, kneels", "B, left of the line, stands"],
-               ["1  Anchor", "presses the stick in until it stands, then hammers", "hands off, 1 m away, checks: upright?"],
-               ["2  Dig in", "wiggles the cart 2.5 cm into the sand, no deeper. Scoops a groove under the handle, half a metre forward", "measures with the ruler, lays the lid"],
-               ["3  Line", "turns the crank backward: the drum is free", "pulls the line out, hooks in the scale, cloth over the line"],
-               ["4  Slack out", "right: crank. Left: a finger on the orange collar", "keeps the line out of the sand, brushes it, lets go, steps back"],
-               ["5  Line tight", "right: crank, slowly. Left: on the front bag, straight down", "both hands free. Calls every kilo, says STOP"],
-               ["6  Pause, under 3 kg", "right: holds the arm level to the back. Left: stays on the bag", "walks round behind A, pencil in, hand away. Then A lowers the crank"],
-               ["7  End", "pencil out, crank slowly back until the line is loose", "says LOOSE. Only now somebody goes to the anchor"]], [30, 70, 74]),
-        ("p", "**What goes wrong first, we think:** (1) The crank or the knuckles hit the sand: the cart sits too deep. Lift it, 2.5 cm only. (2) The front bag slides forward: 2 cm bring tipping down from 6.3 to 5 kg. Tie both bags, the heavy one at the back. (3) The stick leans over: stop, 5 cm further in, or a second stick behind it. **From the house, on no list yet:** hammer, plastic lid, brush, ruler, two spare pencils."),
-    ])
-    shutil.copy(os.path.join(d, "RESCUE_DAY.pdf"), HERE)
 
 
 if __name__ == "__main__":
     os.makedirs(os.path.join(HERE, "img"), exist_ok=True)
     plan()
-    dug_in()
-    sheet()
+    in_sand()

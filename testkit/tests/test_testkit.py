@@ -477,14 +477,32 @@ def bites(ground, push, lean, depths, part="first"):
 @pytest.mark.parametrize("a, flat, one, bed, door", [((30, 30, 3), (30, 30, 3), (30,) * 3, (30,) * 3, "yes"), ((30, 3, 3), (30,) * 3, (30,) * 3, (30,) * 3, "half"), ((3,) * 3, (3,) * 3, (3,) * 3, (3,) * 3, "no"),
                                                      ((3,) * 3, (3,) * 3, (3,) * 3, (3, 3, 10), "half"), ((3,) * 3, (3,) * 3, (3,) * 3, (3, 3), "few"), ((30,) * 3, (30,) * 2, (30,) * 3, (30,) * 3, "few"), ((30,) * 3, (30,) * 3, (3,) * 3, (3,) * 3, "check")])
 def test_the_three_doors(tmp_path, a, flat, one, bed, door):
-    assert small(tmp_path, "S2", bites("ordinary", 150, 45, a) + bites("ordinary", 150, 20, flat) + bites("ordinary", 1000, 45, one) + bites("bed", 1000, 45, bed))["door"] == door
+    assert small(tmp_path, "S2", [dict(q, turned="wrong") for q in bites("ordinary", 150, 45, (2, 3, 4))] + bites("ordinary", 150, 45, a) + bites("ordinary", 150, 20, flat) + bites("ordinary", 1000, 45, one) + bites("bed", 1000, 45, bed))["door"] == door
+
+
+@pytest.mark.parametrize("wrong, door", [((), "few"), ((25, 26, 27), "hand"), ((19, 20, 21), "yes"), ((3, 3), "few")])
+def test_a_yes_needs_the_thread_and_not_the_hand(tmp_path, wrong, door):
+    r = bites("ordinary", 150, 45, (30,) * 3) + bites("ordinary", 150, 20, (30,) * 3) + bites("ordinary", 1000, 45, (30,) * 3) + bites("bed", 1000, 45, (30,) * 3) + [dict(q, turned="wrong") for q in bites("ordinary", 150, 45, wrong)]
+    assert small(tmp_path, "S2", r)["door"] == door
+
+
+def test_spoiled_tries_are_counted_the_other_way_too(tmp_path):
+    ok, bad = cups("scoop", (150, 160, 170)), [dict(q, left_out="yes", why_left_out="x", spoiled_when="after") for q in cups("scoop", (5, 6, 7, 8), "slid")]
+    early = [dict(cups("scoop", ("",))[0], how="", left_out="yes", why_left_out="slipped", spoiled_when="before")]
+    small(tmp_path, "S1", ok + bad + early)
+    R, rows, notes, up = A.analyse(str(tmp_path))
+    assert R["ends"] == {"without": {"S1|salt|scoop|none": "digs"}, "with": {"S1|salt|scoop|none": "slides"}} and A.changed_by_spoiled(R["ends"]) == ["S1|salt|scoop|none"]
+    text = A.report(R, rows, notes, up, [])[0]
+    assert "**5 spoiled tries, 4 of them marked after the number was seen**" in text and "OPEN" in text and not any("NOT USED" in n for n in notes)
+    small(tmp_path, "S1", ok + early)
+    assert "No answer changes" in A.report(*A.analyse(str(tmp_path)), [])[0]
 
 
 def test_a_drill_that_stopped_past_2_cm_is_no_yes():
     assert [A.bite_of(q) for q in (dict(mm10=25.0, going="yes"), dict(mm10=25.0, going="no"), dict(mm10=20.0, mm20=20.0, mm40=20.0, going="yes"), dict(mm10=3.0), dict(mm10=3.0, mm20=4.0, mm40=9.0))] == ["yes", "between", "between", "between", "no"]
 
 
-@pytest.mark.parametrize("short, long, want", [((3, 3), (), "few"), ((3, 2.5, 1), (), "slide"), ((3, 2.4, 1), (), "long"), ((1, 1, 1), (3, 3, 1), "slide_long"), ((1, 1, 1), (3, 1, 1), "stop")])
+@pytest.mark.parametrize("short, long, want", [((3, 3), (), "few"), ((3, 2.5, 1), (), "slide"), ((3, 2.4, 1), (), "long"), ((1, 1, 1), (3, 3, 2.5), "slide_long"), ((1, 1, 1), (3, 3, 2.4), "stop")])
 def test_the_small_screw(tmp_path, short, long, want):
     rows = [dict(soil_no="1", soil_kind="loam_settled", tip=t, guess="3", depth_cm="8", stopped="stood", peak_kg=str(x), ended="moved") for t, l in (("short", short), ("long", long)) for x in l]
     assert small(tmp_path, "S3", rows)[0]["next"] == want

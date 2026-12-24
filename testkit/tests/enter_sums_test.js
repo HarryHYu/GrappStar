@@ -5,8 +5,8 @@ const fs = require("fs"), path = require("path"), vm = require("vm"), os = requi
 const KIT = path.resolve(__dirname, ".."), page = fs.readFileSync(path.join(KIT, "enter.html"), "utf8"), PY = process.env.PYTHON || "python3";
 const take = (a, b) => page.slice(page.indexOf(a), page.indexOf(b));
 const box = vm.createContext({ TextEncoder, console });
-vm.runInContext(take("const SCHEMA = ", "const SKETCH = ") + take("const G = P.G;", "/* What the page says and asks") + "\nthis.api = { SCHEMA, analyseRows, checkCode };", box);
-const { SCHEMA, analyseRows, checkCode } = box.api;
+vm.runInContext(take("const SCHEMA = ", "const SKETCH = ") + take("const G = P.G;", "/* What the page says and asks") + "\nthis.api = { SCHEMA, analyseRows, checkCode, conclude, allCounted };", box);
+const { SCHEMA, analyseRows, checkCode, conclude, allCounted } = box.api;
 
 function csvRows(text) {
   const [h, ...l] = text.trim().split("\n").map(x => x.split(","));
@@ -35,6 +35,7 @@ function hold(rows, name) {
   const py = analysePy(rows, name), js = JSON.parse(JSON.stringify(analyseRows(JSON.parse(JSON.stringify(rows)))));
   assert.strictEqual(js.madeUp, py.made_up);
   assert.strictEqual(js.bad.length, py.notes.filter(n => /NOT USED/.test(n)).length, name + ": not the same lines left out");
+  assert.deepStrictEqual(JSON.parse(JSON.stringify({ without: conclude(analyseRows(rows).R), with: conclude(analyseRows(allCounted(rows)).R) })), py.results.ends, name + ": other answers with or without the spoiled tries"); delete py.results.ends;
   Object.keys(py.results).forEach(t => { const j = js.R[t]; sameAs(py.results[t], j, name + " " + t); });
   return py;
 }

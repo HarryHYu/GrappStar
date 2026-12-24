@@ -74,8 +74,8 @@ LONG_MM = 1200.0                                                    # 60 cm to d
 SMALL = dict(cup=dict(scoop=(160, 90, 220), plough=(155, 80, 210), plate=(240, 120, 480), block=(30, 20, 45), small=(65, 35, 120), flat=(110, 70, 150)),
              grains=dict(salt=1.0, sand=1.2, sugar=0.77, rice=0.8), slide=dict(scoop=25, plough=25, flat=25, small=9), dig=dict(scoop=60, plough=60, flat=60, small=22),
              g_per_kg=30.0, few=3, plough_over=1.3, cubed=(1.9, 2.0, 3.2), cup_stop_g=1000,
-             bite={"bed|150|45": (0, 3), "bed|300|45": (0, 3), "bed|1000|45": (1, 3), "bed|150|20": (0, 3), "ordinary|150|45": (0, 2), "ordinary|300|45": (0, 3), "ordinary|1000|45": (0, 3), "ordinary|150|20": (0, 2)},
-             bite_yes_mm=20, bite_no_mm=10, bite_share=0.66, again_n=10, again_share=0.5,
+             bite={"bed|150|45": (0, 3), "bed|300|45": (2, 3), "bed|1000|45": (2, 3), "bed|150|20": (0, 3), "ordinary|150|45": (0, 3), "ordinary|300|45": (0, 3), "ordinary|1000|45": (2, 3), "ordinary|150|20": (0, 3)},
+             bite_yes_mm=20, bite_no_mm=10, wrong_mm=10, bite_share=0.66, again_n=10, again_share=0.5,
              screw=dict(short=(1, 10), long=None), screw_hold_kg=2.5, screw_stop_kg=dict(short=5, long=3), screw_depth_cm=(4, 10),
              # the hand winch and the stuck cart, highest pull in kg: best, low, high (docs/next_version/winch_rescue/WINCH_RESCUE.pdf). floor: a guess
              winch=dict(tied=None, floor=(0.5, 0, 0.5), free=(1, 0.3, 2), locked=(2.7, 2, 4.5), other=(1, 0.3, 2)), winch_out_cm=40, winch_slip_cm=10, winch_tied_cm=1, winch_n=5, winch_yes=0.8, winch_no=0.4,
@@ -372,6 +372,10 @@ def read_all(folder):
                 if c.get("parts") and q.get("part") not in c["parts"]:
                     continue
                 if not v:
+                    if c["scope"] == "try" and r.get("left_out", "").strip().lower() == "yes":
+                        if (c.get("required") or c.get("required_unless")) and k not in ("nr", "date") and "may_miss" not in c:
+                            q["incomplete"] = True                      # spoiled before there was a number: it stays in the list, no sum can use it
+                        continue
                     need = c.get("required") or (c.get("required_unless") and r.get("left_out", "").strip().lower() != "yes" and r.get(c["required_unless"][0], "").strip().lower() not in c["required_unless"][1:])
                     if need and c["type"] != "hidden" and "may_miss" not in c and k not in ("nr", "date"):
                         bad.append(f"{k} is empty")
@@ -515,14 +519,15 @@ def bite_of(q):
 
 def do_s2(rows):
     """One drill, turned by hand. The door is the one of docs/report/after_the_drill_test."""
-    S, out = SMALL, dict(lines=[], door="few", road="", again="")
+    S, out = SMALL, dict(lines=[], door="few", road="", again="", thread="")
     if not use(rows):
         return out
     L = {}
-    for (part, ground, push, lean), g in groups(use(rows), "part", "ground", "push_g", "lean_deg").items():
-        b, key = [bite_of(q) for q in g], f"{ground}|{push:.0f}|{lean:.0f}"
+    rows = [dict(q, turned=q.get("turned", "right")) for q in rows]
+    for (part, ground, push, lean, turned), g in groups(use(rows), "part", "ground", "push_g", "lean_deg", "turned").items():
+        b, key = [bite_of(q) for q in g], f"{ground}|{push:.0f}|{lean:.0f}" + ("|wrong" if turned == "wrong" else "")
         w = S["bite"].get(key)
-        L[part, key] = dict(part=part, ground=ground, push=push, lean=lean, n=len(g), yes=b.count("yes"), no=b.count("no"), deep=size([max(q.get(k, 0) for k in ("mm10", "mm20", "mm40")) for q in g]), want=w,
+        L[part, key] = dict(part=part, ground=ground, push=push, lean=lean, turned=turned, n=len(g), yes=b.count("yes"), no=b.count("no"), deep=size([max(q.get(k, 0) for k in ("mm10", "mm20", "mm40")) for q in g]), want=w,
                             guess=next((q["guess"] for q in g if "guess" in q), None))
         out["lines"].append(L[part, key])
     done = lambda k: k in L and L[k]["n"] >= S["few"]
@@ -531,6 +536,12 @@ def do_s2(rows):
     yes, missed = good(a) and good(b), any(done(k) and not good(k) for k in (a, b))
     never, some = all(done(k) and L[k]["no"] == L[k]["n"] for k in (c, d)), any(k in L and L[k]["no"] < L[k]["n"] for k in (c, d))
     out["door"] = "check" if yes and never else "yes" if yes else "no" if never else "half" if missed and some else "few"
+    # a yes counts only if the thread did it: turned the right way the drill has to get 1 cm deeper than turned the wrong way (docs/next_version/proof_holes)
+    w = ("first", "ordinary|150|45|wrong")
+    if done(a) and done(w):
+        out["thread"] = "pulls" if L[a]["deep"]["median"] - L[w]["deep"]["median"] >= S["wrong_mm"] else "hand"
+    if out["door"] == "yes" and out["thread"] != "pulls":
+        out["door"] = "hand" if out["thread"] == "hand" else "few"
     x = [L.get(("repeat", k)) for k in ("ordinary|150|45", "ordinary|150|20")]
     full = [q for q in x if q and q["n"] >= S["again_n"]]
     if any(q["yes"] / q["n"] < S["again_share"] for q in full):
@@ -545,7 +556,7 @@ def do_s2(rows):
 
 
 def do_s3(rows, t0):
-    """The small screw, turned in by hand. 2 of 3 have to hold 2.5 kg."""
+    """The small screw, turned in by hand. 2 of 3 have to hold 2.5 kg. With the long point all of them: it is a second chance."""
     S, out = SMALL, []
     for (no, kind), g in groups(use(rows), "soil_no", "soil_kind").items():
         o = dict(soil_no=no, soil=kind, date=dates(g), tips=[], next="few")
@@ -553,7 +564,7 @@ def do_s3(rows, t0):
             x = [right_kg(t0, q["peak_kg"]) for q in h]
             k = sum(v >= S["screw_hold_kg"] for v in x)
             o["tips"].append(dict(tip=tip, x=x, size=size(x), depth=size([q["depth_cm"] for q in h]), held=count(k, len(x)), limit=sum(q["ended"] == "limit" for q in h), snapped=sum(q["ended"] == "snapped" for q in h), want=S["screw"][tip] if kind == "loam_settled" else None,
-                                  verdict="few" if len(x) < S["few"] else "passed" if k / len(x) >= S["bite_share"] else "failed", guess=next((q["guess"] for q in h if "guess" in q), None)))
+                                  verdict="few" if len(x) < S["few"] else "passed" if k / len(x) >= (S["bite_share"] if tip == "short" else 1) else "failed", guess=next((q["guess"] for q in h if "guess" in q), None)))
         v = {a["tip"]: a["verdict"] for a in o["tips"]}
         o["next"] = "slide" if v.get("short") == "passed" else "slide_long" if v.get("long") == "passed" else "stop" if v.get("short") == v.get("long") == "failed" else "long" if v.get("short") == "failed" else "few"
         out.append(o)
@@ -1060,7 +1071,7 @@ def compare_words(c):
 
 SHAPE = dict(scoop="scoop", plough="plough", plate="plate", block="block", small="small scoop", flat="flat scoop")
 SMALL_WORDS = dict(few="too few pulls", digs="digs in", weak="digs too little", slides="slides", held="held", passed="passed", failed="not passed")
-DOOR = dict(yes="Door YES, read PLAN_YES", half="Door HALF, read PLAN_HALF", no="Door NO, read PLAN_NO", few="too few tries for a door", check="the numbers do not fit together: in at 150 g, but never at 1 kg. Look at the list again")
+DOOR = dict(yes="Door YES, read PLAN_YES", half="Door HALF, read PLAN_HALF", no="Door NO, read PLAN_NO", few="too few tries for a door", hand="no door: turned the wrong way it went in nearly as deep, so the hand did it and not the thread", check="the numbers do not fit together: in at 150 g, but never at 1 kg. Look at the list again")
 
 
 def small_report(R):
@@ -1082,7 +1093,7 @@ def small_report(R):
     if b["lines"]:
         o += ["### S2 One drill, turned by hand", "", f"**{DOOR[b['door']]}.**" + ({"A": " Road A.", "B": " Road B.", "open": " Road A or B: the dug bed is not finished."}.get(b["road"], "")), ""]
         o += table(["Round", "Ground", "Push (g)", "Degrees", "Yes", "Under 1 cm", "Middle depth (mm)", "Own guess", "Predicted yes of 3"],
-                   [["three tries" if q["part"] == "first" else "ten more", q["ground"], f"{q['push']:.0f}", f"{q['lean']:.0f}", f"{q['yes']} of {q['n']}", q["no"], f"{q['deep']['median']:.0f}", "" if q["guess"] is None else f"{q['guess']:g}", f"{q['want'][0]} to {q['want'][1]}" if q["want"] else ""] for q in b["lines"]])
+                   [["three tries" if q["part"] == "first" else "ten more", q["ground"] + (", wrong way" if q["turned"] == "wrong" else ""), f"{q['push']:.0f}", f"{q['lean']:.0f}", f"{q['yes']} of {q['n']}", q["no"], f"{q['deep']['median']:.0f}", "" if q["guess"] is None else f"{q['guess']:g}", f"{q['want'][0]} to {q['want'][1]}" if q["want"] else ""] for q in b["lines"]])
         o.append("")
     for a in R["S3"]:
         o += [f"### S3 The small screw by hand, soil {a['soil_no']:.0f}, {SOIL[a['soil']]}", ""]
@@ -1116,6 +1127,12 @@ def report(R, rows, notes, made_up, figs):
     o += table(["Test", "Tries used", "Left out by hand", "Why"], t) if t else ["Nothing yet. Put the CSV or JSON files into `testkit/data`.", ""]
     if notes:
         o += ["Look at these:", ""] + [f"- {n}" for n in notes] + [""]
+    lo = [r for k in rows for r in rows[k] if r["left_out"] == "yes"]
+    if lo:
+        turned = changed_by_spoiled(R["ends"])
+        seen = sum(r.get("spoiled_when") != "before" for r in lo)
+        o += [f"**{len(lo)} spoiled tries, {seen} of them marked after the number was seen** (or nobody knows when). " + ("**These answers are OPEN, they change when the spoiled tries count too:**" if turned else "No answer changes when they count too."), ""]
+        o += [f"- {k.replace('|', ', ')}: without them \"{R['ends']['without'][k]}\", with them \"{R['ends']['with'][k]}\"" for k in turned] + ([""] if turned else [])
     t114, filled = table_114(R)
     o += ["## 2. Table 11.4 of the report, filled", "", "Copy it over the empty one. Lines without a measurement stay empty.", ""] + t114
     o += ["A count has the Wilson 95 % interval, and the exact one in brackets. A pull that ended at the limit is an \"at least\" value. The report has no line for a dug bed, damp sand and hard lawn. They stand in section 4, T2.", "", "## 3. Table 11.5 of the report, filled", ""] + table_115(R)
@@ -1440,13 +1457,54 @@ def figures(R, out, made_up):
     return sorted(done)
 
 
+def conclude(R):
+    """The answers of a day, one word each: {what: answer}. Compared with and without the spoiled tries. The same names as in enter_sums.js."""
+    o, n = {}, lambda x: f"{x:.0f}"
+    side = lambda v: "limit" if "limit" in v else "in" if v.startswith(("inside", "fits")) else "out" if v.startswith("outside") else "unclear" if v else ""
+    for a in R["S1"]:
+        for s in a["shapes"]:
+            o[f"S1|{a['material']}|{s['shape']}|{s['extra']}"] = s["verdict"]
+    if R["S2"]["lines"]:
+        o["S2|door"] = (R["S2"]["door"] + " " + R["S2"]["road"]).strip()
+    for a in R["S3"]:
+        o[f"S3|{n(a['soil_no'])}|{a['soil']}|next"] = a["next"]
+    for a in R["S4"]:
+        o[f"S4|{n(a['soil_no'])}|{a['soil']}|works"] = a["verdict"]
+    for a in R["T9"]:
+        o[f"T9|{n(a['soil_no'])}|{a['soil']}|stick"] = side(a.get("verdict", ""))
+    for g in R["T2"]["groups"]:
+        if g["rope"] == "low rope" and g.get("want") and g["leg"] == "on":
+            o[f"T2|{n(g['soil_no'])}|{g['soil']}|dart"] = side(g["want"]["verdict"])
+    for c in R["T2"]["compare"]:
+        if c["rope"] == "low rope":
+            o[f"T2|{n(c['soil_no'])}|{c['soil']}|{c['other']}"] = {"too few": "few"}.get(c["numbers"][1].get("winner"), c["numbers"][1].get("winner")) or "few"
+    for part in ("hand", "dart"):
+        for a in R["T1"][part]:
+            if a["want"]:
+                o[f"T1|{part}|" + (f"{n(a['soil_no'])}|{a['soil']}|{n(a['lean'])} {n(a['push'])}" if part == "hand" else f"{a['soil']}|{a['how']}")] = side(share_fits(a["went"], a["want"]))
+    return o
+
+
+def changed_by_spoiled(ends):
+    """Answers that turn round when the spoiled tries are counted too. "few" is no answer yet, so it can not turn round."""
+    a, b = ends["without"], ends["with"]
+    return [k for k in a if a[k] not in ("few", "") and b.get(k, "") not in ("few", "", a[k])]
+
+
 def analyse(folder):
     rows, notes, made_up = read_all(folder)
+    R = all_sums(rows)
+    every = {t: [dict(q, left_out="no") for q in rs if not q.get("incomplete")] for t, rs in rows.items()}
+    R["ends"] = {"without": conclude(R), "with": conclude(all_sums(every))}
+    return R, rows, notes, made_up
+
+
+def all_sums(rows):
     t0 = do_t0(rows["T0"])
     t5, t9 = do_t5(rows["T5"], t0), do_t9(rows["T9"], t0)
     R = dict(T0=t0, T1=do_t1(rows["T1"]), T2=do_t2(rows["T2"], t0, t9), T3=do_t3(rows["T3"]), T4=do_t4(rows["T4"], t5), T5=t5, T6=do_t6(rows["T6"], t0), T7=do_t7(rows["T7"]), T8=do_t8(rows["T8"]), T9=t9,
              S1=do_s1(rows["S1"]), S2=do_s2(rows["S2"]), S3=do_s3(rows["S3"], t0), S4=do_s4(rows["S4"], t0))
-    return R, rows, notes, made_up
+    return R
 
 
 def main(argv=None):

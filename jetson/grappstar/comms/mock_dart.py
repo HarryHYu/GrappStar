@@ -317,7 +317,7 @@ class MockDart:
             return "not_sure", "the drills stopped early"
         if self.arms_on_stops is not True:
             return "not_sure", "the arms may not be all the way down"
-        return "in", ""
+        return "in", "arms down, not pulled yet"
 
     def log_frozen(self) -> bool:
         if self._flightlog is None:

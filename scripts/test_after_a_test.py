@@ -37,6 +37,7 @@ def test_as_if_real(root, tmp_path, t, k):
     """the same numbers without the mark, in the stand-in: kept, written, the second time nothing new, and taken back without a trace"""
     before = own(root); f = give(tmp_path, *I.one(t, k, mark="")); c, text = go(root, f, "--day", "2027-01-03"); assert c == 0 and WANT[t, k] in text and "INVENTED" not in text, text
     five = [l for l in text.splitlines() if re.match(r"[1-5]\. ", l)]; assert [l[3:].split(":")[0] for l in five] == ["What I got", "What came out", "What it means", "What we guessed before", "What comes next"]
+    top = text[:text.index("\n\n")]; assert top.startswith("FOR THE STUDENT") and len(top.splitlines()) == 4 and not re.search(r"\w\.(pdf|md|py|csv)\b", top), top
     r = report(root); assert r.count(X.OPEN) == 1 and WANT[t, k] in r and r.index(X.OPEN) < r.index("## Appendix D."); facts = open(root + "/docs/report/measured/FACTS.md").read(); assert WANT[t, k] in facts and "What I think:" in facts and X.NEVER in facts
     assert ("Your plan now: docs/report/after_the_drill_test/PLAN_" + WANT[t, k][5:] in text) == (t == "drill"); assert os.path.exists(root + "/docs/report/predictions/RESULT.md") and "Traceback" not in text and "did not run" not in text; mid = own(root)
     c, again = go(root, f); assert c == 0 and "I HAVE THESE NUMBERS ALREADY" in again and own(root) == mid

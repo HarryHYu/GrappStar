@@ -358,12 +358,15 @@ def five(q, tag=""):
 
 
 DONE = dict(garden1="First garden morning: pull three pieces out of the soil", garden2="Second garden morning: 18 more pulls", sand1="First sand morning: a stuck cart", sand2="Second sand morning: the scoop, then ribs")                 # the names on the page for the morning
+def plain(t):
+    """no names of files in the three lines"""
+    t = re.sub(r" Its rule: .*$| The rule after that stands in .*$", "", t); t = re.sub(r"PLAN_(YES|HALF|NO)\.pdf", r"the page Plan \1", t); return re.sub(r"\b\w+\.pdf\b", "the sheet", t)
 def three(q, said=()):
     """three lines for the student, in plain words. Nothing in them that the five sentences do not say"""
     job = "garden1" if q.get("early") else "garden2" if q["key"] == "garden" else q["key"]; tap = f" On the morning page tap Done at \"{DONE[job]}\"." if job in DONE else " On the morning page tap what happened." if job == "drill" else " On the morning page tap Done."
     lb = next((" Your scale showed " + dict(lb="pounds (lb)", N="newtons (N)")[m[1]] + ", so I changed all numbers to kg. Switch it to kg before the next time." for x in said for m in [re.match(r"The scale showed (lb|N), not kg", x)] if m and q["key"] in ("garden", "sand1", "sand2")), "") or next((" One question: what did the scale show with 2 litres of water?" for x in said if x.startswith("Nobody wrote what the scale showed") and q["key"] in ("garden", "sand1", "sand2")), "")
     if q.get("early"): n = q["rounds"]; return [f"{len(q['ours'])} pulls are in and count. That is {n} of 12 rounds." + (f" {len(q['bad'])} {'was' if len(q['bad']) == 1 else 'were'} left out, the reason stands on the page." if q["bad"] else "") + lb, q["fit"] + " There is no answer yet, and that is the plan: we look after round 12.", ("Next: the second garden morning, rounds 7 to 12, on the patch beside it." if n == 6 else f"Next: the other {12 - n} rounds, on the patch beside it.") + tap]
-    return [f"{q['title']}: {q['n']}" + (f", {q['lost']} left out" if q["lost"] else "") + "." + lb, q["means"], "Next: " + q["next"] + tap]
+    return [f"{q['title']}: {q['n']}" + (f", {q['lost']} left out" if q["lost"] else "") + "." + lb, plain(q["means"]), "Next: " + plain(q["next"]) + tap]
 def allowed(q):
     """(facts that may be used now, what may not be said yet)"""
     if q.get("may"): return q["may"], q["maynot"]
@@ -480,7 +483,7 @@ def run(files, root, look=False, replace=False, day=None):
         raise Stop(f"Something went wrong in the program, not in your test ({type(e).__name__}: {e}). Nothing was changed. Send this line and your file to the chat.") from e
     M_ = [q for q in L if q["key"] in mine]; about = dict(garden="garden (?:test|pull|morning)|stick", drill="drill", hour="screw", sand1="sand|cart|wheel", sand2="sand|scoop"); word = "|".join(about.get(k, "test") for k in mine); still = [i for i, l in enumerate(open(P.report, encoding="utf-8").read().splitlines(), 1) if SAID_BEFORE.search(l) and re.search(word, l, re.I)]
     o = ["FOR THE STUDENT (three lines, pass them on)"] + [x for q in M_ for x in ([q["title"] + ":"] if len(M_) > 1 else []) + three(q, said)] + show(L) + small(said) + ["", "QUESTIONS FOR THE STUDENT (the answers go into the logbook, in their own words)"] + ["- " + x for x in list(dict.fromkeys(x for q in M_ for x in ASK[q["key"]]))[:3]]
-    o += ["", "WHAT I WROTE", "- docs/report/measured/FACTS.html: the facts they may use now, the picture \"Is it normal?\", the line for the logbook, the plan", f"- The plan: {PLANS[plan]}" if plan and "drill" in mine else "- The plan does not change through this test." + (f" It stays {PLANS[plan]}" if plan else " The drill by hand decides it."), "- The report: a table before Appendix D. Its PDF: the same command with --pdf"]
+    o += ["", "WHAT I WROTE", "- docs/report/measured/FACTS.html: the facts they may use now, the picture \"Is it normal?\", the line for the logbook, the plan", f"- Your plan now: {PLANS[plan]}" if plan and "drill" in mine else "- The plan does not change through this test." + (f" It stays {PLANS[plan]}" if plan else " The drill by hand decides it."), "- The report: a table before Appendix D. Its PDF: the same command with --pdf"]
     if trouble: o.append("- " + trouble)
     elif os.path.exists(os.path.join(P.guess, "RESULT.md")) and not all(q.get("early") for q in M_): o.append("- How good our guesses were: docs/report/predictions/RESULT.md")
     if any(q["key"] == "garden" and not q["early"] for q in M_): o.append(f"- The page \"Is my number normal?\" to print, with these pulls: {NORMAL}")

@@ -26,7 +26,7 @@ def errors(kg, per, n=20000, seed=1):
     """how wrong is one reading at kg, 95 of 100 readings, in kg: the stick was marked with bottles before. per: mm of bend for each kg"""
     r = random.Random(seed); out = []
     for _ in range(n):
-        read = r.gauss(0, .4) / per + r.gauss(0, .4) / per     # reading the paper rider and drawing the marks, 0.4 mm each
+        read = r.gauss(0, .4) / per + r.gauss(0, .4) / per     # reading the thread and drawing the marks, 0.4 mm each
         wood = kg * r.gauss(0, .025)                           # wood gives a little more when pulled slowly, wetter, twice
         bottles = kg * r.gauss(0, .01)                         # bottles weighed on the kitchen scale
         slant = kg * (r.uniform(.97, 1.0) - .985)              # cord not quite square to the stick; marked on two tables, pulled with the triangle

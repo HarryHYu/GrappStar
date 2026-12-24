@@ -357,7 +357,7 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | I begin on 8 January (You begin later? Which line fits?) | `la_8` |
 | Only two free mornings (You begin later? Which line fits?) | `la_two` |
 | No adult is free in the morning (You begin later? Which line fits?) | `la_adult` |
-| No cable plans came (You begin later? Which line fits?) | `la_plans` |
+| No cable plans yet (You begin later? Which line fits?) | `la_plans` |
 | The printer is broken (You begin later? Which line fits?) | `la_print` |
 | I begin late, or have little time (Small tests: which one?) | `m_late` |
 
@@ -2279,18 +2279,18 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `la_27` | Answer: The drill first | docs/build/started_late/STARTED_LATE.md:7 | Thursday's row of page 1 today, all of it. Then page 1 day by day. |
 |  |  | docs/build/started_late/STARTED_LATE.md:7 | Diamond. Conrad: write the letter today. It still fits in about 54 of 100 cases |
 | `la_30` | Answer: The one that is allowed first | docs/build/started_late/STARTED_LATE.md:8 | Drill, red screw, dart, film, text. Then sand or garden. |
-|  |  | docs/build/started_late/STARTED_LATE.md:8 | Diamond. Conrad hardly: 5 to 15 of 100 |
+|  |  | docs/build/started_late/STARTED_LATE.md:8 | Diamond. Conrad hardly, 5 to 15 of 100: better no letter |
 | `la_2` | Answer: The red screw as soon as the cable plans are there | docs/build/started_late/STARTED_LATE.md:9 | Drill, dart, film, text. |
 |  |  | docs/build/started_late/STARTED_LATE.md:9 | Diamond with two tests |
 | `la_5` | Answer: The red screw only when film and text are safe | docs/build/started_late/STARTED_LATE.md:9 | Drill, dart, film, text. |
 |  |  | docs/build/started_late/STARTED_LATE.md:10 | Diamond with one test or two |
 | `la_8` | Answer: One test, told well | docs/build/started_late/STARTED_LATE.md:11 | Drill today or tomorrow. Film, text. Of the dart only the leg, with tape. |
 |  |  | docs/build/started_late/STARTED_LATE.md:11 | Diamond with one test. About 73 of 100 get it done |
-| `la_two` | Answer: No third thing | docs/build/started_late/STARTED_LATE.md:12 | First: page 4, all lines, film two tries. Second: write, open the account, hand in. |
+| `la_two` | Answer: No third thing | docs/build/started_late/STARTED_LATE.md:12 | First: page 4, ordinary ground, film two tries. Second: write, open the account, hand in the same day. |
 |  |  | docs/build/started_late/STARTED_LATE.md:12 | Diamond, small: one test, one clip |
 | `la_adult` | Answer: No adult, no garden and no sand | docs/build/started_late/STARTED_LATE.md:13 | Drill and red screw after 4 pm, with an adult. |
 |  |  | docs/build/started_late/STARTED_LATE.md:9 | Diamond with two tests |
-| `la_plans` | Answer: Nothing deeper than 5 cm | docs/build/started_late/STARTED_LATE.md:14 | Drill, at most 5 cm deep: enough for a yes. Sand, if its owner says yes and says: no pipe. |
+| `la_plans` | Answer: Nothing deeper than 5 cm | docs/build/started_late/STARTED_LATE.md:14 | Drill to 5 cm: past 2 cm and still going = it goes in. Sand, if its owner says yes and says: no pipe. |
 |  |  | docs/build/started_late/STARTED_LATE.md:10 | Diamond with one test or two |
-| `la_print` | Answer: Do what needs no print, do not wait | docs/build/started_late/STARTED_LATE.md:15 | Drill and dart are printed already. Sand with a toy cart needs no print. |
+| `la_print` | Answer: Do what needs no print, do not wait | docs/build/started_late/STARTED_LATE.md:15 | Drill and dart are printed already. Take the supports off. Sand with a toy cart needs no print. |
 |  |  | docs/build/started_late/STARTED_LATE.md:10 | Diamond with one test or two |

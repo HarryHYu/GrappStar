@@ -29,14 +29,17 @@ NEVER = """This program never writes your competition text, not one sentence of 
 - "it works", "we proved", "the first", or a number for another soil, another day or the whole machine
 - a reason to leave a number out"""
 ASK = dict(
-    drill=("What did the soil feel like under your thumb, and when did it rain last?", "Which try looked different from the others in the film? Why, do you think?", "What would you change on the point of the drill, and how would you test that?"),
+    # the first question of each test is the one for the same evening: no form has a line for it and no film gives it back in January
+    drill=("What did you see or feel in the try that was different from the others?", "What did the soil feel like under your thumb, and when did it rain last?", "What would you change on the point of the drill, and how would you test that?"),
     hour=("Where did the screw stop, and what did you feel in your hand just then?", "Did it come out slowly or all at once?", "What would you try next: more push, a hole, or another shape? Why?"),
-    garden=("What surprised you most when you pulled?", "What did the holes look like afterwards, stick beside screw?", "Somebody says: that was only luck. What do you answer?"),
-    sand1=("What did the sand do in front of the wheels, locked and free?", "What went wrong this morning, and how did you notice?", "What should a rover do in the first second after it gets stuck? What in your numbers says so?"),
+    garden=("What did the holes look like afterwards, stick beside screw?", "What surprised you most when you pulled?", "Somebody says: that was only luck. What do you answer?"),
+    sand1=("What did the sand do around the wheels, turned and locked?", "What went wrong this morning, and how did you notice?", "What should a rover do in the first second after it gets stuck? What in your numbers says so?"),
     sand2=("Did the scoop dig in at once, late, or not at all? What does the film show?", "Was the sand the same as on morning 1? How do you know?", "Which number would you show a judge first, and why?"),
+    drops=("What did the scoop do in the tries that were a no?", "Which try were you not sure about, and how did you decide?", "What would you change on the scoop, and how would you test that?"),
     eye=("What did the camera see that you did not expect?", "Which ground was hardest for it? What was different to look at?", "What would you try next, so that it sees more?"),
     slip=("When did you see it yourself that the cart stood still, before or after the program?", "What went wrong while you turned, and how did you notice?", "Where would this go wrong on a real rover in sand?"),
     other=("What did you expect before?", "What went wrong, and how did you notice?", "What would you do differently next time?"))
+asks = lambda q: ASK.get(q.get("job"), ASK[q["key"]])
 PLANS = {p: f"docs/report/after_the_drill_test/PLAN_{p}.pdf" for p in ("YES", "HALF", "NO")}
 OPEN, CLOSE = "### The first real numbers, test by test", "*The first real numbers end here. The program after_a_test.py wrote them, do not change them by hand.*"
 SAID_BEFORE = re.compile(r"[Nn]othing (?:here )?(?:has been|was) (?:tested|measured)|[Nn]obody has (?:pulled|tried|measured)|[Nn]o drill has been in soil")
@@ -534,7 +537,7 @@ def own_guess(f, v):
     """the student's own guess on page 4, one sentence, if it was typed in"""
     n = head_(open(f, encoding="utf-8").read(), "own guess, how many of 3 go in") if os.path.exists(f) else None
     return f"Your own guess on the page: {n:g} of 3 go in at 150 g. Past 2 cm it was {sum(x > 20 for x in v)} of {len(v)}. " if n is not None and v else ""
-TONIGHT = dict(drill=('page "Test 1, drill by hand: after the test"', "Say the sentence of page 5, \"Tell an adult\", to an adult."), drops=('a page "A day in the workshop"', "Tell an adult: is the big scoop printed or not, and how many of 10 said so?"))
+TONIGHT = dict(drill="Say the sentence of page 5, \"Tell an adult\", to an adult.", drops="Tell an adult: is the big scoop printed or not, and how many of 10 said so?")
 def corrected(was, text):
     """the phone page writes "changed, was 5, long screw, 4.7 kg, out" behind a pull that was corrected there: that old line goes, nobody has to be asked"""
     num_ = lambda x: f"{float(x):g}" if re.fullmatch(r"\d+(\.\d*)?", x or "") else ""; cells = lambda l: [x.strip() for x in next(csv.reader([l]))] if l.strip() and not l.lstrip().startswith("#") else []; key = lambda c: (c[1], c[2].lower(), num_(c[3]), c[5].lower())
@@ -576,8 +579,8 @@ def tonight(q):
     """what is left to do in the evening, for the small tests that have no evening page of their own"""
     k = q.get("job", q["key"])
     if k not in TONIGHT: return []
-    page, say = TONIGHT[k]; done = not q["open"]
-    return ["", "TONIGHT, ABOUT 10 MINUTES, A GUESS (pass it on too)", "- Copy all films of today to the computer, into a folder with the date. Do not delete them on the phone.", f"- Logbook, {page}, by hand, your own words: the date, your guess, the number, what surprised you."] + [f"- {say} That is enough for today." if done else "- No answer yet. That is fine, go on another day."]
+    say = TONIGHT[k]; done = not q["open"]
+    return ["", "TONIGHT, ABOUT 10 MINUTES, A GUESS (pass it on too)", "- Copy all films of today to the computer, into a folder with the date. Do not delete them on the phone.", f"- One minute into a note on your phone, spoken or written, your own words, the date first: {ASK[k][0]}"] + [f"- {say} That is enough for today." if done else "- No answer yet. That is fine, go on another day."]
 def nice(d):
     try: return datetime.date.fromisoformat(d).strftime("%-d %B %Y")
     except ValueError: return d
@@ -832,7 +835,7 @@ def write(P, L):
     if sc: sc = sc if sc.startswith("no scoop") else "the scoop on sand morning 2, its drops said yes." if bites else "no scoop on sand morning 2: its drops did not say yes. The ribs stay, if they are printed." if bites is False else sc
     o += ["", "## The plan now", "", f"**Plan {plan}.** {MEANS[plan]} [Open it](../after_the_drill_test/PLAN_{plan}.pdf)" if plan else "No plan yet: the drill by hand decides it."] + (["", f"**Next in the sand:** {sc}"] if sc else []) + ["", "# The details, test by test", "", "The program `scripts/after_a_test.py` makes this page from the kept files."]
     if any(q["key"] == "garden" and not q["early"] for q in L): o += ["", "## Is it normal?", "", "![Your pulls beside our guess and the pulls of other people](normal.png)", "", "Far outside? The list of what it usually is: [Is my number normal?](../is_it_normal/IS_IT_NORMAL.pdf)"]
-    for q in L: o += ["", f"## {q['title']}, {q['day']}", ""] + [f"{i}. {x}" for i, x in enumerate(five(q), 1)] + guessed(P, q) + ["", "**Questions for you. Nobody else can answer them:**", ""] + ["- " + x for x in ASK[q["key"]]] + (["", "*Left out:* " + " ".join(q["bad"][:20])] if q["bad"] else []) + (["", "*Rule:* " + " ".join(q["rules"])] if q["rules"] else [])
+    for q in L: o += ["", f"## {q['title']}, {q['day']}", ""] + [f"{i}. {x}" for i, x in enumerate(five(q), 1)] + guessed(P, q) + ["", "**Questions for you. Nobody else can answer them:**", ""] + ["- " + x for x in asks(q)] + (["", "*Left out:* " + " ".join(q["bad"][:20])] if q["bad"] else []) + (["", "*Rule:* " + " ".join(q["rules"])] if q["rules"] else [])
     o += ["", "## For the logbook", "", "[LOGBOOK_FACTS.html](LOGBOOK_FACTS.html): one page for each test, only facts from the forms. The boxes for your own words are empty."] + ["", "## What this program never writes", "", NEVER]
     md = "\n".join(o) + "\n"; open(os.path.join(P.out, "FACTS.md"), "w", encoding="utf-8").write(md); E = lambda t: re.sub(r"\*(.+?)\*", r"<i>\1</i>", re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", re.sub(r"\[([^\]]+)\]\(([^)]+)\)", r'<a href="\2">\1</a>', re.sub(r"!\[([^\]]*)\]\(([^)]+)\)", r'<img src="\2" alt="\1" style="max-width:100%">', html.escape(t, quote=False).replace("`", "")))))
     md_ = re.sub(r"(?m)(?:^\|.*\n?)+", lambda m: "<table>" + "".join("<tr>" + "".join(f"<{'th' if i == 0 else 'td'}>{html.escape(c.strip(), quote=False)}</{'th' if i == 0 else 'td'}>" for c in l.strip("|").split("|")) + "</tr>" for i, l in enumerate(x for x in m[0].splitlines() if not x.startswith("|---"))) + "</table>\n", md)
@@ -972,7 +975,7 @@ def run(files, root, look=False, replace=False, day=None, ground=None):
         if isinstance(e, (F.Stop, M.Bad, ValueError)): raise Stop(f"I could not read these numbers: {e}\nNothing was changed.") from e
         raise Stop(f"Something went wrong in the program, not in your test ({type(e).__name__}: {e}). Nothing was changed. Send this line and your file to the chat.") from e
     M_ = [q for q in L if q["key"] in mine]; about = dict(garden="garden (?:test|pull|morning)|stick", drill="drill", hour="screw", sand1="stuck cart|the cart|wheel test|wheels that turn", sand2="scoop"); word = "|".join(about.get(k, "test") for k in mine); still = [i for i, l in enumerate(open(P.report, encoding="utf-8").read().splitlines(), 1) if set(mine) & set(about) and SAID_BEFORE.search(l) and re.search(word, l, re.I)]
-    o = lines3(L) + show(L) + letters(L) + small(said) + ["", "QUESTIONS FOR THE STUDENT (the answers go into the logbook, in their own words)"] + ["- " + x for x in list(dict.fromkeys(x for q in M_ for x in ASK[q["key"]]))[:3]]
+    o = lines3(L) + show(L) + letters(L) + small(said) + ["", "QUESTIONS FOR THE STUDENT. Ask the first one the same evening, it can not be found again in January. One minute, spoken or written into one note on the phone, in their own words"] + ["- " + x for x in list(dict.fromkeys(x for q in M_ for x in asks(q)))[:3]]
     o += ["", "WHAT I WROTE", "- docs/report/measured/FACTS.html: one page to write from, the picture \"Is it normal?\", the plan", "- docs/report/measured/LOGBOOK_FACTS.html: the facts of each test for the logbook, one page each. Not the student's text: the boxes for the own words are empty", f"- Your plan now: {PLANS[plan]}" if plan and "drill" in mine else f"- What changes in the plan: {next(q['scoop'] for q in M_ if q.get('scoop'))}" if any(q.get("scoop") for q in M_) else "- The plan does not change through this test." + (f" It stays {PLANS[plan]}" if plan else " The drill by hand decides it."), "- The report: a table before Appendix D. Its PDF: the same command with --pdf"]
     D = to_decide(P, mine)
     if D: o += ["", "IN THE SHORT REPORT (docs/report/short/SHORT_REPORT.md): its table is filled as far as the numbers allow. The sentences are yours to decide:"] + ["- " + x for x in D]

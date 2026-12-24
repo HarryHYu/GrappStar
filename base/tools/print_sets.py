@@ -481,7 +481,6 @@ EASY = {"2_motor": [("cut 40 mm long", "cut 4 cm long: half the long side of a b
                        ("less than 1 mm: good.", "less than 1 mm: good. (A bank card is nearly as thick.)")],
         "5_all_together": [("9 m (not more: it would climb over the rim)", "9 m (not more: it would climb over the rim), about ten big steps"),
                              ("The strong black parts must be in before any spring goes on.", "The strong black parts must be in before any spring goes on: those of the launcher as BOOK_3 says, those of the motor side after test 3 (last page)."),
-                             ("Stop and send a photo when:", "**After 5 shots with springs the motor rests 30 minutes** (calculated: it warms by about 33 degrees and needs that long to lose two thirds). Stop and send a photo when:"),
                              ("**Before test 4:** same place,", "**Before test 4:** the strong black parts of the motor side are in (last page). Same place,"),
                              ("\n## Send back\n", BLACK + "\n## Send back\n")]}
 # these files are printed in another order than the stages: the big deck tile comes last (tools/book_of_plates.py), so step 3 needs a second stand

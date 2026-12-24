@@ -100,3 +100,13 @@ From `docs/next_version/drill_bite/timeline/LIFE_OF_THE_HOLE.md`, for later. Cal
 | after giving up | rest 60 s, drag 10 cm, again, 3 tries | not done: a person decides |
 
 The heading test ("one drill may hold alone") was not built either.
+
+## Tests of 5.0, switch off as delivered
+
+- Dart program: 456 logic checks, random tests, 19 simulator tests, 10 client tests, 13 page checks: passed.
+- Random tests with the switch on: seeds 7 and 99 passed. Seed 1 fails one episode of 8000 (a release ends in `PODS_JAM`).
+  **Version 4.9 fails the same episode in the same way**, and so does 5.0 with the switch off: not from the leg, not new.
+  `run_tests.sh` uses other seeds and does not see it. To repeat: `./fuzz_logic 1 1653 1652`. Not repaired here.
+- Rover program, fast and slow: 746 passed.
+- Whole missions (`systest/batch.sh 2`): 23 of 23 passed.
+- Paper tests (`docs/build`, `kedge/round11`): 555 passed, 1 failed because this machine lacks the package `trimesh`.

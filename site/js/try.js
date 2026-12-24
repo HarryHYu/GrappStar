@@ -3,8 +3,9 @@
 // The second button plays the rest as if they were in: the rope goes tight, and the rover drives, or tips, or the dart ploughs.
 import L from './shapes-launcher.js';
 import { $, $$, calm, clamp, mix, smooth, dartSVG } from './site.js';
-import { shoot, pullNeeded, heaviest, tipsAt, programPull, PULL_STOP, SOILS, bite } from './physics.js';
+import { shoot, pullNeeded, heaviest, tipsAt, programPull, PULL_STOP, SOILS, bite, advise, shareOf, HELP } from './physics.js';
 import { launcherSVG, rover } from './rover.js';
+import { bars } from './holds.js';
 
 const cap = t => t[0].toUpperCase() + t.slice(1), gauge = $('#gauge');
 const svg = $('.scene'), verdict = $('.verdict'), button = $('.throw'), pull = $('.haul'), box = $('#bite');
@@ -203,3 +204,80 @@ $('#toy').addEventListener('input', change);
 let seenW = 0;
 new ResizeObserver(() => { if (svg.clientWidth !== seenW) { seenW = svg.clientWidth; change(); } }).observe(svg);
 change();
+
+// ---------- "Would any of this help my robot?"  The sums are advise() in physics.js, the numbers come out of the reports.
+{
+  const say = $('#r-say'), pic = $('#r-pic'), of = n => $$(`input[name=${n}]`).find(i => i.checked).value, N = n => `${Math.max(0, Math.round(n))} N`, m = n => `${n} m`;
+  const soilOf = { ...ground, lawn: '#4d6a35' }, called = { sand: 'dry sand', damp: 'damp sand', bed: 'a freshly dug bed', loam: 'settled soil', lawn: 'a lawn', hard: 'hard ground' };
+  const L1 = HELP.light, T = n => n.toFixed(2);
+  let own = false;                                         // has somebody moved the slider for the measured pull?
+  const NAME = { throw: 'throw a scoop with the light launcher', lay: 'lay out a scoop by hand before you drive in', screw: 'set a screw before you drive in', today: "today's launcher" };
+  const C = HELP.cases, some = ([a, b]) => `${a} of ${C.all} cases${b ? `, and perhaps in ${b} more` : ''}`;
+  const EARLY = `<b>First: notice it early, stop, and drive back the way you came.</b> We read ${C.all} public reports of stuck robots. That would probably have helped in ${some(C.early)}. A scoop like ours in none.`;
+  const title = a => a.way === 'back' ? 'Stop now, and drive back the way you came.' : a.way === 'none' ? 'No. Nothing we have drawn helps your robot here.' : a.way === 'today' ? "Perhaps, as a test: today's launcher might pull it out, if its drills get in."
+    : a.way === 'screw' ? 'Perhaps: set a screw before you drive in. Only a test in the soil can tell if it holds.' : a.verdict === 'yes' ? `On paper, yes: ${NAME[a.way]}. It works while the pull stays under ${T(a.limit)} of the weight.` : `Too close to call: ${NAME[a.way]}. It would have nothing in reserve.`;
+  const NEEDS = o => o.locked ? 'how hard sunk, locked wheels pull back. Measure it: pull the stuck robot with a scale, and divide by its weight' : `how hard your stuck robot pulls back while its wheels turn. We take ${T(shareFor(o)[1])} of its weight, but nobody has measured it. It could be anything from ${T(shareFor(o)[0])} to ${T(shareFor(o)[2])}. Pull it with a scale and set the slider`;
+  const shareFor = o => shareOf({ ground: o.stuck ? o.ground : 'sand', locked: o.locked, total: o.mass });
+
+  const decides = (a, o) => {
+    if (a.way === 'back') return `<b>How early you notice.</b> A wheel that only begins to slip needs a small pull. Dug in to the axles, the same robot needs about ${N(o.mass * 9.81 * HELP.turning[1])}, and its own wheels give no more than about ${N(o.mass * 9.81 * HELP.drive)} on loose ground.`;
+    const way = a.way === 'none' ? a.tried : a.way, t = a.turns;
+    if (!a.hold) return `<b>Neither guess.</b> Nothing we have drawn gets a grip in ${called[o.ground]}.${o.ground === 'lawn' && !o.stuck ? ` The screw needs ${HELP.lawnTurn} N m there, more than its small motor may give. A person with a crank could turn it in.` : ''}`;
+    if (way === 'screw' && a.way !== 'none') return `<b>The hold.</b> Nobody knows how deep the screw gets and what it holds there: our sums say ${N(a.hold[0])} to ${N(a.hold[2])}. If it passes its garden test with ${N(HELP.pass)}, the pull may be up to ${T(a.limit)} of the weight.`;
+    if (way === 'today' && a.way !== 'none') return '<b>The hold.</b> It counts only if the drills get past the first 2 cm of soil, and that is an open question.';
+    if (!t.need && !t.hold) return a.way === 'none' ? '<b>Neither guess.</b> Even at its good end each of them still leaves a no.' : '<b>Neither guess alone.</b> Even at its bad end each of them still leaves the same answer.';
+    return t.need >= t.hold ? `<b>The pull it needs:</b> ${NEEDS(o)}.` : `<b>The hold:</b> ${way === 'today' ? 'what the drills hold, and whether they get in at all' : way === 'throw' ? 'what the small scoop holds after the little way it can dig' : 'what the scoop holds'}. Our sums say ${N(a.hold[0])} to ${N(a.hold[2])}.`;
+  };
+  const ways = { back: () => `<p>${EARLY}</p><p class="dim">Do not spin the wheels, that only digs the robot in. If it does not come back at the first try, it is stuck: choose "Stuck now". <a href="next.html#late">See how fast a wheel digs itself in</a></p>`,
+    throw: () => `<p><b>We would still not build this next.</b> A person with a line is better wherever a person can stand. For the next crossing, setting an anchor before you drive in is lighter, and nothing flies.</p><p class="dim">Mind the way as well: ${m(L1.way[1])} are left to pull the robot forward, ${m(L1.way[0])} after a short throw and slow digging, and about ${m(L1.wayNeeded)} are needed. Loose dry sand only. The deck has to be ${L1.deck} cm long. No spring goes in before the police registry has answered.</p>`,
+    lay: a => `<p class="dim">It has to slip 60 to 120 cm before it holds most. A person has to lay it down, how a robot could do it is not drawn.${a.big ? ` The small winch is too weak for this one. We counted the wiper motor, and a set of ${HELP.wiper.mass} kg.` : ''} It brings the robot back, not across.</p>`,
+    screw: a => `<p class="dim">The robot turns it in, pulls on it as a test, then drives in with the line running out.${a.big ? ` The small winch is too weak for this one. We counted the wiper motor, and a set of ${HELP.wiper.mass} kg.` : ''} It brings the robot back, not across.</p>`,
+    today: () => `<p class="dim">It is a test machine of about ${HELP.today.mass} kg, and it pulls from high up. Do the tipping test by hand first.</p>` };
+  const instead = (a, o) => `<h3>What does help</h3><ul>${[
+    a.free && a.free.way !== 'none' && `<b>Let the wheels turn.</b> With slowly turning wheels the pull falls from about ${N(a.need[1])} to ${N(a.free.need[1])}, and our answer would be: "${title(a.free)}"`,
+    !o.stuck && '<b>Look for another way around,</b> or go in slowly and stop as soon as the wheels turn and the robot does not move on.',
+    o.stuck && `<b>A person.</b> Up to ${HELP.lift} kg one person can lift it, or pull it out with a line. In a contest that costs points.`,
+    `<b>A second robot with a tow line,</b> if it is much heavier or stands on firm ground. On sand one of 5 kg pulls only ${HELP.second[0]} to ${HELP.second[2]} N.`,
+    '<b>Bigger wheels or tracks,</b> while the robot can still be changed.'].filter(Boolean).map(t => `<li>${t}</li>`).join('')}</ul>`;
+
+  // the picture: the robot, its ground and the way out. 1 robot unit = 1 mm, made smaller; everything turns with the slope
+  const blade = '<path d="M0 0L36-54L142-114L168-80Z" fill="var(--rope)"/>', spiral = Array.from({ length: 6 }, (_, i) => `M-13 ${16 + i * 13}l26-7v5l-26 7z`).join('');
+  const scoop = (x, y, s, turn) => `<g transform="translate(${x} ${y}) scale(${s} .34) rotate(${turn})">${blade}</g>`;
+  const person = x => `<g transform="translate(${x} 0)" stroke="var(--machine)" stroke-width="7" stroke-linecap="round" fill="none"><circle cx="8" cy="-94" r="11" fill="var(--machine)" stroke="none"/><path d="M6-78L14-40L0 0M14-40L32 0M7-72L-14-52L-34-52"/></g>`;
+  const paint = (a, o) => {
+    const s = .2 + .0065 * o.mass, w = a.way, sand = soilOf.sand, here = soilOf[o.ground], sunk = o.ground === 'lawn' || o.ground === 'hard' || o.ground === 'loam' ? 14 : 72, X = w === 'back' ? 400 : o.stuck ? 170 : w === 'none' ? 230 : 500, y = w === 'back' ? 14 * s : o.stuck || w !== 'none' ? (o.stuck ? sunk : 72) * s : 0, nose = X + 150 * s, tail = X - 350 * s, eye = y - 132 * s;
+    const line = (x1, y1, x2, y2) => `<path d="M${x1} ${y1}L${x2} ${y2}" stroke="var(--rope)" stroke-width="4" stroke-linecap="round" fill="none"/>`;
+    const far = 560, near = 120, light = `<g fill="none" stroke="var(--machine)" stroke-width="22" stroke-linecap="round"><path d="M-300-176L60-350M20-176V-330"/></g>`;
+    const things = w === 'throw' ? scoop(far - 30, 44, .34, 0) + line(nose, eye + 6, far - 4, 18) : w === 'today' ? line(X + 230 * s, y - 553 * s, far - 38, -5) + `<g transform="translate(${far + 24} -6) scale(-.42 .42)">${dartSVG({ arm: 49.75, body: 'var(--machine)', drill: 'var(--rope)' })}</g>`
+      : w === 'back' ? `<path d="M${tail - 14} ${eye + 20}H${tail - 130}" stroke="var(--rope)" stroke-width="9" fill="none"/><path d="M${tail - 124} ${eye}l-34 20 34 20z" fill="var(--rope)"/>` : w === 'lay' ? `<g transform="scale(-1 1)">${scoop(-near - 30, 44, .34, 0)}</g>` + line(tail, eye, near + 6, 18) : w === 'screw' ? `<path d="M${near - 3} -8h6V84l-3 12-3-12z" fill="var(--bone)"/><path transform="translate(${near} 0)" d="${spiral}" fill="var(--bone)"/>` + line(tail, eye, near, -4)
+      : o.stuck ? line(nose, eye, far - 34, -52) + person(far) : `<path d="M${nose + 26} -96v94" stroke="var(--machine)" stroke-width="7"/><path d="M${nose + 26 - 24} -122h48l0 34h-48z" fill="var(--rope)"/>`;
+    const words = { throw: [far, 62, 'scoop'], lay: [near, 62, 'scoop'], screw: [near + 104, 46, 'screw, drawn big'], today: [far, 64, 'dart'], back: [tail - 90, 40, 'drive back'], none: o.stuck ? [far, 40, 'a person with a line'] : [nose + 26, 34, 'stop here'] }[w], pale = !['sand', 'damp'].includes(o.stuck || words[0] < 330 ? o.ground : 'sand');
+    pic.innerHTML = `<g transform="translate(0 165) rotate(${-o.slope} 360 0)"><path d="M-2400 0H3100V900H-2400Z" fill="${here}"/>${o.stuck ? '' : `<path d="M330 0H3100V900H640C470 300 380 60 330 0Z" fill="${sand}"/>`}
+      ${w === 'throw' || w === 'today' || w === 'none' || w === 'back' ? things : ''}<g transform="translate(${X} ${y}) scale(${s})" color="var(--machine)">${rover()}${w === 'today' ? launcherSVG() : w === 'throw' ? light : ''}</g>${w === 'lay' || w === 'screw' ? things : ''}
+      ${y ? `<path d="M${X - 380 * s} 0H${X + 190 * s}V${y + 10}H${X - 380 * s}Z" fill="${o.stuck ? here : sand}" fill-opacity=".8"/>` : ''}
+      <text x="${words[0]}" y="${words[1] + 14}" text-anchor="middle" font-size="22" transform="rotate(${o.slope} ${words[0]} ${words[1]})" style="color:${pale ? 'var(--bone)' : '#1d140e'}">${words[2]}</text></g>`;
+    pic.setAttribute('aria-label', `A robot of ${o.mass} kg, ${a.way === 'back' ? `beginning to slip on ${called[o.ground]}` : o.stuck ? `stuck in ${called[o.ground]}` : `before a patch of loose sand, with ${called[o.ground]} behind it`}${o.slope ? `, ${o.slope} degrees uphill` : ''}. ${title(a)}`);
+  };
+
+  const answer = () => {
+    const o = { mass: val('r-mass'), slope: val('r-slope'), ground: of('r-ground'), locked: of('r-wheels') === 'locked', stuck: of('r-state') !== 'ahead' }, state = of('r-state'), u = shareFor(o); if (!own) $('#r-share').value = u[1].toFixed(2);
+    o.share = own ? val('r-share') : null; const W = o.mass * 9.81, a = state === 'slip' ? { way: 'back', verdict: 'yes', need: HELP.slip.map(r => r * W), hold: null } : advise(o), way = a.way === 'none' ? a.tried : a.way;
+    out('r-mass', o.mass + ' kg'); out('r-slope', o.slope ? o.slope + '\u00b0' : 'level');
+    out('r-share', own ? `${T(o.share)}, yours` : `${T(u[1])}, our guess`); $('#r-again').hidden = !own;
+    dispatchEvent(new Event('refill'));
+    $('#r-where').textContent = state === 'slip' ? 'What ground is it on?' : o.stuck ? 'What ground is it stuck in?' : 'What ground is behind it?';
+    const text = state === 'ahead' ? `First: stop at the first slip and drive back. ${a.way === 'none' ? 'Nothing we have drawn helps you here.' : `Besides that, ${a.verdict === 'yes' ? 'on paper' : 'perhaps'}: ${NAME[a.way]}.`}` : title(a); if (say.textContent !== text) say.textContent = text;
+    say.dataset.v = a.verdict; paint(a, o);
+    const r = n => Math.round(n), top = Math.max(60, ...a.need, ...(a.hold || [])), step = top <= 60 ? 20 : top <= 120 ? 40 : top <= 240 ? 80 : 160, list = [[own ? 'The pull it needs, by your number' : 'The pull it needs', ...a.need.map(r)]];
+    if (state === 'slip') list.push(['What its own wheels can give', ...[HELP.drive, HELP.drive, HELP.drive].map(d => r(d * W))]);
+    if (a.hold) list.push([{ throw: 'What the small scoop holds', lay: 'What the scoop holds', screw: 'What the screw holds', today: "What today's drills hold" }[way], ...a.hold.map(r)]);
+    bars($('#r-bars'), list, { max: step * 3 * (top > step * 3 ? top / step / 3 : 1), ticks: [0, step, step * 2, step * 3] });
+    const extra = a.total ? Math.round((a.total - o.mass) * 100) / 100 : 0;
+    $('#r-why').innerHTML = `${extra ? `The pull counts everything that moves: ${o.mass} kg of robot and ${extra} kg of machine on it.` : 'The pull counts the robot alone.'}${a.hold ? { hold: ' The anchor sets the limit.', winch: ` The winch sets the limit, it gives ${N(a.most)}.`, tips: ` Tipping sets the limit: the rope lifts the rear wheels at about ${N(a.tips)}.` }[a.by] + (a.way === 'none' ? a.limit > 0 ? ` It could work only if the pull stayed under ${T(a.limit)} of the weight.` : ' It could not work even with wheels that cost nothing.' : '') : ''}${!o.stuck && o.slope ? ' The way back is downhill, so the weight helps.' : ''}${o.stuck && ['damp', 'bed'].includes(o.ground) ? ' For the wheels we took the number for dry sand, nobody has one for this ground.' : ''}${state === 'stuck' && ['loam', 'lawn', 'hard'].includes(o.ground) ? ' Lawn, settled soil and hard ground all use the wheel drag of wet grass.' : ''}${state === 'slip' ? ' Level ground, the wheels not dug in yet.' : ''}`;
+    $('#r-more').innerHTML = (state === 'ahead' ? `<p>${EARLY}</p>` : '') + `<p>${decides(a, o)}</p>` + (a.way === 'none' ? instead(a, o) : ways[a.way](a));
+  };
+  $('#r-slope').max = HELP.uphill.deg;
+  $('#ask').addEventListener('input', e => { if (e.target.id === 'r-share') own = true; else if (/^r-wheels|^r-ground|^r-state/.test(e.target.name || '')) own = own && e.target.name === 'r-state'; answer(); });
+  $('#r-again').addEventListener('click', () => { own = false; answer(); $('#r-share').focus({ preventScroll: true }); });
+  answer();
+}

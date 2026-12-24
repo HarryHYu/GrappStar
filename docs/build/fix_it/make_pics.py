@@ -18,6 +18,7 @@ P = {
     "w_winch": ("A8", 0), "w_brake": ("A13", 0), "w_gears": ("A16", 0), "w_bottle": ("A10", 0), "l_whole": ("A25", 0), "l_rear": ("A22", 0), "l_motor": ("A38", 0), "l_stand": ("M9", 0),
     "l_bar": ("H14", (.3, 0, 1, 1)), "l_mark": ("H13", 0), "l_spring": ("H15", 0), "l_feet": ("H12", 0), "l_lever": ("M10", 0), "l_unit": ("M11", 0), "l_box": ("M13", 0), "l_left": ("M12", 0), "l_right": ("M8", 0),
     "l_motorparts": ("M5", 0), "l_blackset": ("base/stages/4_launcher/img/4h_moving_final.jpg", 0), "l_who": ("docs/safety/img/who_stands_where.png", 0),
+    "l_tape": ("base/stages/4_launcher/img/tape.jpg", 0), "d_bite": ("docs/next_version/drill_bite/img/bite.png", 0),
 }
 def main():
     with tempfile.TemporaryDirectory() as t:

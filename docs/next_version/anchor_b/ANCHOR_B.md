@@ -7,7 +7,7 @@
 - **The dart loses its arms, its leg, two motors and its camera.** What is left is a stiff fork: two long screws side by side, turning against each other, with a small body on top. **133 g instead of 252 g** (goal was 130).
 - **It holds more, if it gets all the way in:** about 56 N in settled loam (today 38), 28 N in a dug bed (17), 27 N in damp sand (14), 17 N in dry sand (6). That is 1.5 to 3 times today, at half the weight.
 - **Getting in is the problem, not holding.** A light dart cannot push. The throw drives the points about 30 mm into settled loam, but the threads pull themselves in only from about 85 mm on (60 to 150). A small hammer must close this gap. If the soil is twice as hard as I guess, the fork goes fully in only 5 times in 100 in settled loam.
-- **Newer than this page:** measured garden soil is harder than I guessed here, so fewer forks get in: about 5 to 52 % in settled loam (`../soil_hardness/HARDNESS.md`, a careful low case).
+- **Newer than this page:** measured garden soil is harder than I guessed here, so fewer forks get in: about 5 to 52 % in settled loam, and the holds above change: **dry sand 6 N instead of 17**, dug bed 5 to 50, settled loam 21 to 68. "Today 38" in loam is only true if the drills get in, and that is open. The newer table: `../soil_hardness/HARDNESS.md`, a careful low case.
 - **In dry sand a plough is still far better:** 75 N, measured by a university team in 2025.
 - **My advice: do not build it yet.** Do the one hour test in section 6 first. It can kill the idea for the price of two printed screws.
 
@@ -92,7 +92,7 @@ C = from the drawing, G = guessed. Saved against today: two motors, two big cell
 
 1. **Does it feed?** Push one screw 30 mm into settled soil. Let go, so that only about 65 g rests on it. Turn it 10 turns by hand without pushing. Then again from 60, 90 and 120 mm. I predict: no at 30, yes from somewhere near 90.
 2. **Does tapping help?** Same at 30 mm, but drop the 60 g weight on it from 7 cm, three times a turn. I predict: in after 25 to 60 taps.
-3. **Does it hold?** Both screws fully in, 30 mm apart, leaning 20 degrees toward you. Tie the line round both at the ground and pull level. **Stop at 4 kg, plastic breaks.**
+3. **Does it hold?** Both screws fully in, 30 mm apart, leaning 20 degrees toward you. Tie the line round both at the ground and pull level. **Stop at 1.5 kg, plastic breaks at about 2** (corrected before any pull, it was 4 kg). Only with a 4 mm steel rod inside each screw: 4 kg. Use the redrawn screws and page 4 of [the garden test](../anchor_tests/GARDEN_PULL_TEST.md).
 
 The test screw has a thicker core than the real one (8 mm, not 6), so it feeds worse. A yes counts. After a no, repeat with `thread_right.stl` on a 4 mm steel rod.
 

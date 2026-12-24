@@ -1,0 +1,8 @@
+points 46 mm apart, drill 24 deg to the ground, balance point 42 mm high
+  turning drill  0 mm ahead: dart rolls  0.0 deg, on the turning point 0.55 N, on the still one 0.55 N; along the turning drill 0.22 N = 1.00 times
+  turning drill  2 mm ahead: dart rolls  1.0 deg, on the turning point 0.59 N, on the still one 0.51 N; along the turning drill 0.24 N = 1.07 times
+  turning drill  5 mm ahead: dart rolls  2.5 deg, on the turning point 0.65 N, on the still one 0.45 N; along the turning drill 0.26 N = 1.19 times
+  turning drill 10 mm ahead: dart rolls  5.1 deg, on the turning point 0.75 N, on the still one 0.34 N; along the turning drill 0.31 N = 1.37 times
+  turning drill 15 mm ahead: dart rolls  7.6 deg, on the turning point 0.85 N, on the still one 0.24 N; along the turning drill 0.35 N = 1.56 times
+  turning drill 20 mm ahead: dart rolls 10.2 deg, on the turning point 0.96 N, on the still one 0.14 N; along the turning drill 0.39 N = 1.75 times
+twist: one drill alone is not balanced. It can roll the dart from 25 N mm on; the program lets a drill turn with up to 87 N mm

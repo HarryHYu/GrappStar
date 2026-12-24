@@ -4,9 +4,9 @@ import sys, os, json, glob, re, subprocess, tempfile
 from concurrent.futures import ThreadPoolExecutor
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "base"))
 from tools import stage_kit as K
-from platenames37 import FILES, path
+from platenames37 import FILES, BRIM, path
 PK = sys.argv[1]; o = {}; bad = []
-SUP = {"0", "A", "C", "E", "T"}; BRIM = {"A": 8, "C": 8, "T": 8, "E": 5}
+SUP = {"0", "A", "C", "E", "T"}
 def one(n):
     f = path(PK, n); t = n.split("_")[0]
     mat = "PPA-CF" if "PPA" in n else "TPU" if "TPU" in n else "PLA"           # (PETG at the PLA speeds)

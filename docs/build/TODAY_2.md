@@ -2,7 +2,7 @@
 
 **When the printer is free, after the garden plate. A very small print, then the first big plate.**
 
-Drill test said NO? Then not yet: read your plan in envelope 6. **Launcher files from before 24 December (evening) are wrong: throw them away.**
+Drill test said NO? Then not yet: read your plan in envelope 2. **Launcher files from before 24 December (evening) are wrong: throw them away.**
 
 ### 1. First: try the keys
 

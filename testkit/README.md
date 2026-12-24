@@ -8,6 +8,7 @@ Nothing of the present dart and launcher has been measured yet. Every number in 
 |---|---|
 | `protocols/ALL_SHEETS.pdf` | all ten tests to print, both sides: front what to do, back the table for your pen |
 | `protocols/T0...T9` | the same one by one, as PDF and as text |
+| S1 to S4 | the small tests. Only in `enter.html` and `analyse.py`. Their paper sheets stand elsewhere, see below |
 | `enter.html` | page for the phone, one file, no internet needed. It leads through every try, has the stopwatch, shows at once how your numbers compare with the prediction, and keeps everything |
 | `templates/` | empty CSV tables, if you like a spreadsheet better. `COLUMNS.md` explains every column |
 | `data/` | here go the real numbers, and nothing else |
@@ -34,6 +35,21 @@ In this order. The times are guesses, nobody has done the tests yet.
 
 **Not possible in PLA:** pulls over 4 kg, so the full number in settled soil, and **every shot, also with one spring**. Both need the strong black parts.
 
+## The small tests
+
+| Test | Question | Paper sheet | What the page says at the end |
+|---|---|---|---|
+| S1 | Kitchen table: which small anchor digs in? | `docs/next_version/table_test/TABLE_TEST_SHEET.pdf` | for each piece: digs in, digs too little, slides, or too few pulls (under 3) |
+| S2 | Does one drill pull itself in, turned by hand? | `docs/next_version/drill_bite/BITE_TEST.pdf` | which door of `docs/report/after_the_drill_test`: YES, HALF or NO, or too few tries |
+| S3 | The small screw by hand: does it hold 2.5 kg? | `docs/next_version/set_before/TEST_SHEET.pdf`, part 1 | print the slide, try the long point, or stop |
+| S4 | Does the hand winch pull the stuck cart out? | `docs/next_version/winch_rescue/WINCH_RESCUE.pdf` | it works, it does not, five more pulls, or first cure the hand that pushes the cart |
+
+- **Your guess comes first.** Before the first try of every kind the page asks what you think. Only then it shows our prediction. In T2 and T9 the prediction still stands there from the start, as before.
+- A number outside the expected range is asked once. If it is true, press again.
+- Is the phone locked in the middle of a number? It is still there when you come back.
+- The limits between "digs", "digs too little" and "slides" are guesses. They stand in `SMALL` of `analyse.py`, beside the predictions.
+- The sand test with the cart has its own page, `docs/next_version/anchor_tests/results/ENTER_PULLS.html`.
+
 ## The predictions, fixed before the first pull
 
 | Ground | The dart should hold (number 1 of T2) | The stick of T9 should hold |
@@ -45,7 +61,7 @@ In this order. The times are guesses, nobody has done the tests yet.
 | hard lawn | no single number, 10 to 60 N, the drills may stop half way | 230 N, likely 45 to 420 N (stop at 20 kg) |
 | dry hard ground, gravel | no number, the drills may not bite | no number |
 
-**Calculated, never tested. The hold counts only if the drills get into the ground, and the first 2 cm are the open question: two independent sums give anything from 0 to 50 % for ordinary garden soil with a gentle pull, more in a freshly dug bed or damp sand. A ten minute test by hand decides it.** (`docs/next_version/soil_hardness/HARDNESS.md` and `docs/review/attack_dart/SOIL_SECOND_OPINION.md`.) So T1 comes before T2. In T2 a dart that does not get in counts as 0, also in the main question.
+**Calculated, never tested. The hold counts only if the drills get into the ground, and the first 2 cm are the open question: two independent sums give anything from 0 to 50 % for ordinary garden soil with a gentle pull, more in a freshly dug bed or damp sand. A test of 20 minutes by hand decides it.** (`docs/next_version/soil_hardness/HARDNESS.md` and `docs/review/attack_dart/SOIL_SECOND_OPINION.md`.) So T1 comes before T2. In T2 a dart that does not get in counts as 0, also in the main question.
 
 These results would prove the sums wrong: a dug bed over 35 N, settled soil under 20 N, dry sand 16 N or more. `analyse.py` says so by itself. A wrong prediction is a good result too. Do not change the prediction afterwards.
 
@@ -77,7 +93,7 @@ The anchor to compare with is the printed plough in `docs/next_version/tests` (t
 
 **Why a second main question.** We collected 22 cases of stuck robots and rovers (`docs/next_version/which_ground/WHICH_GROUND.md`). All 8 from space, dunes and sand tests sat in loose sand or loose Moon soil. None of the 14 others did. The machine is meant for the first kind, so it has to be tested there. Question 1 is unchanged, and **both answers are reported, whatever comes out.** So nobody can say that we moved the goal. These are cases we found, not a count of what happens.
 
-**What we expect in dry sand, written down before the first pull: the dart loses.** Our sums give it 0.6 kg (0.3 to 1.4), and only if the drills get in. They give the middle scoop 3.4 kg (2 to 6.5) between 60 and 120 cm. The published plough of 250 g held 7.6 kg there on average, measured by its makers. For our own plough there is no sum. All three stop at the same limit, 4 kg with the plastic dart. The scoop is pulled as it is, about 70 g with its coins, not filled up to the mass of the dart. So if it wins, it wins with less weight. If it loses, that is no proof against a bigger one.
+**What we expect in dry sand, written down before the first pull: the dart loses.** Our sums give it 0.6 kg (0.3 to 1.4), and only if the drills get in. They give the light scoop 3.4 kg (0.6 to 5, where it has to stop) between 60 and 120 cm. The published plough of 250 g held 7.6 kg there on average, measured by its makers. For our own plough there is no sum. All three stop at the same limit, 4 kg with the plastic dart. The scoop is pulled as it is, about 70 g with its coins, not filled up to the mass of the dart. So if it wins, it wins with less weight. If it loses, that is no proof against a bigger one.
 
 The sand has to be loose and dry, at least 18 cm deep, in a free lane for each pull. The program compares the dart with each of the others. It does not compare plough and scoop.
 
@@ -102,6 +118,7 @@ Too much for one weekend? Leave out the side rows of T2 first, then T3. Never do
 ## Safety that counts for every test
 
 - **Both arms of the dart fully down on their stops before anybody pulls harder than half a kilo.** Else the pull lands on the small gear of the arm motor.
+- The light scoop: never over 5 kg, also when the strong dart gets 8.
 - PLA dart: never over 4 kg. Strong dart: never over 8 kg. The plough gets the same limit as the dart.
 - Never stand in line with a rope that is pulled. In T2 the cord goes round a stake and you pull from the side. Glasses for springs and sticks.
 - No spring on the launcher before the written answer about the law and an adult beside you.
@@ -114,6 +131,7 @@ Open `enter.html` on the phone or on a laptop. Choose a test, press the big butt
 - **After every try** you see all your numbers beside the prediction, how many are still missing, and one plain sentence. The sums are the same as in `analyse.py`. A test holds one against the other.
 - **Nothing can be deleted.** A spoiled try gets a reason, stays in the list and is not counted. A typing mistake can be put right. The old number stays beside the new one, with day and time.
 - **Results** is one sheet with everything measured so far: photograph it, or copy it as text for the logbook. The check code belongs to exactly these numbers. Write it into the logbook. `analyse.py` works it out again and says so if somebody changed the file.
+- **Paste it into a chat** if you like. Both the page and `analyse.py` find the numbers again, also with words round them. For `analyse.py` save the chat text as a .txt file in `data/`.
 - **Copy** gives everything as one text (JSON) or one test as a table (CSV). Do that every evening and put it into `data/`. Two phones? Put both texts into `data/`, or read one into the other.
 - **Practice** has its own numbers. They are only in the memory of the page, they cannot be copied, and they are gone when you end it.
 
@@ -147,6 +165,7 @@ cd testkit && ../kedge/.venv/bin/python -m pytest -q tests
 node testkit/tests/enter_sums_test.js          the sums of the page against analyse.py
 node testkit/tests/enter_app_test.js           two whole T2 and T9 as on a phone, and in a locked frame
 node testkit/tests/enter_page_test.js          all other steps, wrong numbers, files
+node testkit/tests/small_tests_test.js         the small tests S1 to S4: every verdict, the phone locked, the way through a chat
 ```
 
 The predictions stand in `MODEL` at the top of `analyse.py`. A test checks that the sheets say the same.

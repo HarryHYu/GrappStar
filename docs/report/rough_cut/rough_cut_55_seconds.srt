@@ -1,0 +1,49 @@
+1
+00:00:00,000 --> 00:00:03,960
+A rover can get stuck. Nobody can push it.
+
+2
+00:00:04,000 --> 00:00:07,960
+GrappStar throws an anchor on a rope.
+
+3
+00:00:08,000 --> 00:00:12,960
+It drills in. A winch pulls the rover out.
+
+4
+00:00:13,000 --> 00:00:18,960
+Our model of the anchor, for rovers where
+nobody can go.
+
+5
+00:00:19,000 --> 00:00:26,960
+Does the drill pull itself into real soil?
+We tried it by hand.
+
+6
+00:00:27,000 --> 00:00:33,960
+How much does the soil hold? We pull until
+it lets go.
+
+7
+00:00:34,000 --> 00:00:37,960
+It held [measured on ...] Our guess was
+[...] kg
+
+8
+00:00:38,000 --> 00:00:42,960
+This went wrong, and we learned [why].
+
+9
+00:00:43,000 --> 00:00:46,960
+Nothing fired yet. Next: the whole anchor
+in soil.
+
+10
+00:00:47,000 --> 00:00:50,960
+We print and test. An AI tool drew and
+calculated.
+
+11
+00:00:51,000 --> 00:00:54,960
+The team: [names of the members]

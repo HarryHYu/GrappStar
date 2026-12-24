@@ -1,6 +1,6 @@
 {
  "note": "[best, low, high] in kg on the scale, dry loose sand, before any pull. 5 kg cart, 4 wheels, dug in to the axle",
- "made": "24 Dec 2026, second version",
+ "made": "24 Dec 2026, third version",
  "withdrawn": "first version of 24 Dec, cart with locked wheels 5 / 10 / 15 cm: 3.1 / 4.1 / 6.6. Too low: it rested on one jerked car",
  "one scoop": [
   5.5,
@@ -40,13 +40,19 @@
   4.0,
   11.5
  ],
+ "cart locked printed": [
+  5.0,
+  4.0,
+  11.5
+ ],
+ "why two numbers": "24 Dec 2026, before any pull: for 3 cm wide wheels we said 5.7 kg; the printed cart has 1.4 cm wide wheels, so the guess is about 5.0 kg (4 to 11.5)",
  "locked / free": [
-  2.3,
+  2.0,
   0.8,
   11.5
  ],
  "scoop / locked": [
-  1.0,
+  1.1,
   0.3,
   1.8
  ],
@@ -54,5 +60,12 @@
   2.2,
   0.6,
   7.0
- ]
+ ],
+ "cart turned": [
+  1.7,
+  0.7,
+  4.2
+ ],
+ "helper push": 0.7,
+ "turned": "added 23 Dec 2026, before any pull. With the helper's push added; on the scale 1.0 (0 to 3.5)"
 }

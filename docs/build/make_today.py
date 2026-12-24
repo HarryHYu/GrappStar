@@ -5,6 +5,7 @@
 
 One page each, black Liberation Sans or Arial, one picture for each job. Time and weight of the first plate come from base/print_sets/ready/ready.json,
 its picture from base/print_sets/pictures. Needs playwright. The words are here: change them here, never in the four files."""
+import hashlib
 import html
 import json
 import os
@@ -30,21 +31,24 @@ def words():
     count = "zero one two three four five six seven eight nine ten eleven twelve".split()[r["parts"]]
     nx = json.load(open(os.path.join(ROOT, "docs/next_version/faster_print/print_these_next/list.json"), encoding="utf-8"))["plates"][0]          # the garden plate as the real program slices it
     assert nx["source"] == GARDEN, nx
+    if hashlib.sha256(open(os.path.join(ROOT, GARDEN), "rb").read()).hexdigest() != nx["source_sha256"]:          # the plate is newer than the list: the slicer of its own team counts until print_these_next.py make has run
+        q = json.load(open(os.path.join(ROOT, os.path.dirname(GARDEN), "checks.json"), encoding="utf-8"))["slicer_solid"]
+        nx = dict(nx, minutes=round(q["hours"] * 60), grams=q["grams"])
     gt, gg = (f"{nx['minutes'] // 60} h {5 * round(nx['minutes'] % 60 / 5):02d}" if nx["minutes"] % 60 < 58 else f"{nx['minutes'] // 60 + 1} h"), f"{nx['grams']:.0f} g"
     for f in (CARD, GARDEN, BITE, f"base/print_sets/ready/{PLATE}.3mf"):
         assert os.path.exists(os.path.join(ROOT, f)), f
     g_md = open(os.path.join(ROOT, GARDEN_MD), encoding="utf-8").read()                    # settings, time and weight as the guide of the garden test says them
-    for w in ("**0.28 mm**", "**4 walls**", "**15 % grid**", "**brim 5 mm**", "**no supports**", "**3.7 hours and 121 g**"):
+    for w in ("**0.28 mm**", "**4 walls**", "**15 % grid**", "**brim 5 mm**", "**no supports**", "**4.0 hours and 132 g**"):
         assert w in g_md, ("the guide of the garden test has changed", w)
     now = dict(
         title="Today: one drill, two prints, five photos",
         lead="First: one printed drill in the garden, 20 minutes, by hand. Then start a print.",
-        lead2="No battery, no springs, no soldering. **The launcher starts on another night: sheet 11.**",
+        lead2="No battery, no springs, no soldering. **The launcher waits: envelope 3.**",
         jobs=[("Now: does one drill bite?", ("bite.png", "Which way to turn the drill"),
                ["Take one printed drill of the dart, a ruler, a phone. No motor.",
                 "Point on the ground, drill leaning about 45 degrees. Push a little (150 g, learn it on the kitchen scale) and turn slowly, up to 40 turns (two dents: right, one dent: left). Film it with the ruler beside it. **Past 2 cm and still going: yes.** Never push harder than 1 kg.",
                 f"The sheet with the table: `{BITE}`"]),
-              ("Print the garden plate", ("garden_pieces.png", "The eight pieces for the garden test"),
+              ("Print the garden plate", ("garden_pieces.png", "The nine pieces for the garden test"),
                [f"File: `{GARDEN}`", "Drag it into Bambu Studio, **Open as project**, change nothing, slice, print. Every setting is inside (plain PLA, layers 0.28 mm, 4 walls, inside 100 %, brim 5 mm, no supports).",
                 f"About **{gt} and {gg}**. More than a quarter off? Stop, send a photo."]),
               ("While it prints: one photo, five things, one ruler", ("five_things.svg", "Five things and a ruler on white paper"),
@@ -57,15 +61,15 @@ def words():
                  "Then steel cover and screws in the card, the fourth photo, from above. If the white wheel lifts out easily, a fifth: the wheel upside down in the card."]])],
         done=["Drill test", "Garden plate", "Photo of five things", "White card", "Four photos"],
         end=["**Send the film and all photos in the chat. Then stop.** Job 4 can wait until tomorrow.",
-             "Next dry afternoon: the garden test, sheet 5 in this folder. To an adult today: sheets 1 and 10.",
-             "Printer free? The small dart plate, sheet 7: only pieces 3 and 4, no battery."],
+             "Next dry afternoon: the garden test, sheet 6 in this folder. Read sheet 3 first. Adult: sheets 1 and 9.",
+             "Drill test done? Envelope 2 says how it goes on."],
         small="Printing times are calculated. The pictures are drawn by a computer.")
     f = json.load(open(os.path.join(ROOT, "base/print_sets/ready/ready.json"), encoding="utf-8"))[KEYS + ".3mf"]
     t1, g1 = f"{10 * round(f['time_h'] * 6)} minutes", f"{f['grams']:.0f} g"
     two = dict(
         title="The launcher starts: 50 minutes first",
         lead="When the printer is free, after the garden plate. A very small print, then the first big plate.",
-        lead2="Drill test said NO? Then not yet: read your plan in envelope 6. **Launcher files from before 24 December (evening) are wrong: throw them away.**",
+        lead2="Drill test said NO? Then not yet: read your plan in envelope 2. **Launcher files from before 24 December (evening) are wrong: throw them away.**",
         jobs=[("First: try the keys", ("try_keys.jpg", "The four pieces of the key test"),
                [f"File: `base/print_sets/ready/{KEYS}.3mf`. Drag it into Bambu Studio, **Open as project**, change nothing, slice, print. PLA, about **{t1} and {g1}**.",
                 "Then the sheet `Try_the_keys` with one steel bearing (47 mm wide, 20 mm hole). **All three good? Go on.** Not: stop, send a photo."]),

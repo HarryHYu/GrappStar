@@ -1,0 +1,46 @@
+SCALING: grains push with (depth x area), so forces grow with size^3. Same shape, same share of the weight, if the weight goes with size^3 (same grains).
+  rover 5 kg on 12 cm wheels -> model on 4 cm wheels: 185 g
+rover 5 kg, 12 x 5.4 cm
+   sunk to the axles                blocked          highest pull / weight, soft-middle-firm grains [0.96, 1.94, 3.66]   later mean [0.95, 1.13, 1.4]
+   sunk to the axles                free             highest pull / weight, soft-middle-firm grains [0.66, 1.19, 1.68]   later mean [0.51, 0.45, 0.37]
+   sunk to the axles                driven, rim x3   highest pull / weight, soft-middle-firm grains [-0.38, -0.35, -0.34]   later mean [-0.38, -0.35, -0.35]
+   set down, a quarter wheel deep   blocked          highest pull / weight, soft-middle-firm grains [0.66, 0.57, 1.02]   later mean [0.61, 0.57, 0.54]
+   set down, a quarter wheel deep   free             highest pull / weight, soft-middle-firm grains [0.43, 0.45, 0.63]   later mean [0.4, 0.36, 0.29]
+   set down, a quarter wheel deep   driven, rim x3   highest pull / weight, soft-middle-firm grains [-0.38, -0.35, -0.35]   later mean [-0.38, -0.36, -0.37]
+model 185 g, 4 x 1.8 cm
+   sunk to the axles                blocked          highest pull / weight, soft-middle-firm grains [0.96, 1.94, 3.66]   later mean [0.95, 1.13, 1.4]
+   sunk to the axles                free             highest pull / weight, soft-middle-firm grains [0.69, 1.19, 1.68]   later mean [0.55, 0.49, 0.4]
+   sunk to the axles                driven, rim x3   highest pull / weight, soft-middle-firm grains [-0.38, -0.35, -0.35]   later mean [-0.38, -0.35, -0.37]
+   set down, a quarter wheel deep   blocked          highest pull / weight, soft-middle-firm grains [0.66, 0.57, 1.02]   later mean [0.61, 0.57, 0.54]
+   set down, a quarter wheel deep   free             highest pull / weight, soft-middle-firm grains [0.47, 0.46, 0.69]   later mean [0.44, 0.4, 0.33]
+   set down, a quarter wheel deep   driven, rim x3   highest pull / weight, soft-middle-firm grains [-0.38, -0.35, -0.35]   later mean [-0.38, -0.36, -0.37]
+
+real	0m39.466s
+user	0m39.720s
+sys	0m0.012s
+
+--- PREDICTION, fixed 23 December 2026 before the test sheet, the parts and any pull ---
+Model cart, 185 g, four wheels 4 x 1.8 cm, dry fine grains, sunk to the axles, pulled level at axle height.
+The model law is too low for a shallow locked wheel measured by others (0.9 x weight) and may be too high for a deep one, so best values are my judgement between the two.
+                     highest pull, share of weight | grams            pull later, still moving | grams
+  blocked            1.4  (0.9 to 2.5)             | 260 (165 to 460)  0.95 (0.8 to 1.3)        | 175 (150 to 240)
+  turning freely     0.7  (0.3 to 1.3)             | 130 (55 to 240)   0.35 (0.1 to 0.6)        | 65 (20 to 110)
+  blocked / free     2.0  (1.2 to 3.5)                                 2.7  (1.5 to 6)
+Free is not driven. Free wheels should need MORE than wheels turned slowly by a motor, so "free" is the careful end for the number 0.3 of SYSTEM_SUM.md.
+Pulls: 8 rounds of 2 = 16. My power sum (docs/review/peer_review/sums/power.py): a true factor of 2 needs 4 / 6 / 8 rounds at 20 / 30 / 40 % scatter, for 80 %.
+Stop: 500 g (thin parts of the table rig).
+
+--- PREDICTION FOR THE OUTDOOR CART, added 23 December 2026 after its wheel was drawn (95 x 14 mm, branch helper/anchor-a a66264bc), before any pull and before the sheet ---
+Model, 5 kg, sunk to the axles, soft / middle / firm sand, highest pull as share of weight: blocked 0.62 / 0.87 / 0.95, free 0.62 / 0.66 / 0.53. In very soft sand it sees NO difference: the narrow, heavily loaded wheel ploughs either way.
+Same at 2 kg: blocked 0.89 / 0.98 / 1.56, free 0.67 / 0.65 / 1.0.   (predict.py: cart(.095, .014, 5.))
+My values for 5 kg:  highest, share | kg                       later, still moving | kg
+  blocked            1.0  (0.7 to 1.9)  | 5.0 (3.5 to 9.5)     0.85 (0.6 to 1.2)   | 4.3 (3 to 6)
+  turning freely     0.55 (0.25 to 1.1) | 2.8 (1.3 to 5.5)     0.4  (0.1 to 0.8)   | 2 (0.5 to 4)
+  blocked / free     1.8  (1.1 to 3.2)
+SAND_DAY.md had said before, for 10 cm wheels: blocked 5.7 (4 to 11.5), free 2.5 (1 to 5). Both stay on the sheet. The table cart (wide wheels, lightly loaded) should show the larger ratio, 2.0.
+
+--- PREDICTION FOR WHEELS TURNED BY HAND, added 23 December 2026 before any pull and before the sheet ---
+Outdoor cart, 5 kg, all four wheels turned with sticks, rim 2.5 times as fast as the cart, first 4 cm.
+Judgement 0.33 of the weight (0.14 to 0.84), so 1.7 kg (0.7 to 4.2). The helper pushes about 0.7 kg himself, so the scale shows 1.0 kg (0 to 3.5).
+The sand sum alone says that it drives out by itself (-0.3 to -0.6 of the weight). I do not believe it: a stuck rover has just shown that it does not. If the scale shows 0 in most rounds, the sum was right and I was wrong.
+Turned divided by free: 0.6 (0.3 to 1.1).

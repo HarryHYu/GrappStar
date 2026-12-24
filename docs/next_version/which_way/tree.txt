@@ -1,0 +1,43 @@
+TRUTH by these guesses, 3 kg, level: screw set first would do it 77 %, thrown scoop 75 %, at least one 89 %
+
+ENDS
+   40.9 %  BUILD: screw set first                               student  9.0 h, printer 17.4 h, 568 g
+   23.4 %  none: wheels too hard in sand                        student  7.0 h, printer 13.6 h, 452 g
+   16.3 %  none: no anchor holds                                student  6.8 h, printer 14.1 h, 466 g
+    9.7 %  BUILD: thrown scoop                                  student  7.8 h, printer 14.1 h, 467 g
+    9.7 %  scoop holds, may not be thrown: lay it out first     student  7.8 h, printer 14.1 h, 467 g
+  mean: student 7.9 h, printer 15.3 h, 505 g; hours, half of the cases between 7.0 and 8.5
+  right when it says build: screw 99 %, scoop 100 %. Says none although one would have done it: 29 % of all cases
+
+DOUBT about which of the two works: 1.54 bits. Taken away by one test alone
+  the same sand day and wheels turned by hand     49 % of the doubt, 6.0 h,  8.1 % for each hour
+  sand day: 5 kg cart, scoop                      40 % of the doubt, 5.0 h,  8.0 % for each hour
+  small screw by hand, 3 pulls                     6 % of the doubt, 1.0 h,  5.9 % for each hour
+  small cart and small scoops at the table        15 % of the doubt, 3.0 h,  5.0 % for each hour
+  sand day with a pram or toy from home, no scoop, no printing   15 % of the doubt, 4.5 h,  3.4 % for each hour
+  ten screws with the motor                        7 % of the doubt, 2.5 h,  2.8 % for each hour
+  sand day, cart only                             11 % of the doubt, 4.5 h,  2.5 % for each hour
+  garden pulls: screw against stick                1 % of the doubt, 4.0 h,  0.3 % for each hour
+  one drill turned in by hand, 24 tries            0 % of the doubt, 1.5 h,  0.0 % for each hour
+  letter, an adult sends it                        0 % of the doubt, 1.0 h,  0.0 % for each hour
+
+IF A GUESS IS WRONG: share of ends, screw / thrown / lay out / none | mean hours
+  TREE with the table evening: none 44 %, wrongly none 33 %, 10.1 h, 511 g
+  TREE without turning by hand: none 67 %, wrongly none 56 %, 6.7 h, 481 g
+  as it is                                41 /  10 /  10 /  40 | 7.9
+  kind sums right 25 %                    20 /  16 /  15 /  49 | 7.5
+  kind sums right 80 %                    58 /   5 /   5 /  32 | 8.2
+  free wheels 0.35                        50 /  12 /  12 /  26 | 7.9
+  free wheels 0.80                        28 /   7 /   6 /  59 | 7.7
+  scoop skates in 40 %                    41 /   7 /   7 /  46 | 7.9
+  letter yes 20 %                         41 /   4 /  15 /  40 | 7.9
+  letter yes 80 %                         41 /  16 /   4 /  40 | 7.9
+  driven wheels need 0.6 to 1.0 of free   35 /   8 /   8 /  49 | 7.7
+  wheel gate 0.7 (2 kg rover) {'BUILD: screw set first': 49, 'BUILD: thrown scoop': 12, 'none: no anchor holds': 19, 'none: wheels too hard in sand': 9, 'scoop holds, may not be thrown: lay it out first': 12}
+
+BIGGER ROVER: the same two machines. Doors for the wheel share from the same hold: 25 N / 1.5 / weight
+     2 kg: door at 0.69 | strong enough: screw 90 %, scoop 81 % | ends screw / thrown / laid / none 49 / 12 / 12 / 28 | pull needed, middle 8 N, winch 21
+     3 kg: door at 0.49 | strong enough: screw 76 %, scoop 75 % | ends screw / thrown / laid / none 40 / 10 / 10 / 40 | pull needed, middle 12 N, winch 21
+     5 kg: door at 0.31 | strong enough: screw 49 %, scoop 57 % | ends screw / thrown / laid / none 24 / 6 / 6 / 64 | pull needed, middle 18 N, winch 21
+    10 kg: door at 0.16 | strong enough: screw 13 %, scoop 24 % | ends screw / thrown / laid / none 7 / 2 / 2 / 90 | pull needed, middle 35 N, winch 21
+    20 kg: door at 0.08 | strong enough: screw 1 %, scoop 4 % | ends screw / thrown / laid / none 1 / 0 / 0 / 98 | pull needed, middle 69 N, winch 21

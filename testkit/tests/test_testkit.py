@@ -448,9 +448,81 @@ def test_check_code_names_a_changed_file(tmp_path):
     assert [n for n in notes if "check code" in n] and [n for n in notes if "put right after it was saved, 2000-01-02 10:00 peak_kg was 1.2" in n]
 
 
+# ---- the small tests
+def small(tmp_path, tid, rows):
+    json.dump(dict(kit="grappstar_testkit", rows={tid: [dict(dict(date="2000-01-01", nr=str(i + 1), left_out="no", row_id=str(i)), **r) for i, r in enumerate(rows)]}), open(tmp_path / "x.json", "w"))
+    return A.analyse(str(tmp_path))[0][tid]
+
+
+def cups(shape, g, how="dug", material="salt", extra="none"):
+    return [dict(material=material, tin_l="30", tin_w="20", tin_d="5", shape=shape, extra=extra, guess="100", cup_g=str(x), how=how) for x in g]
+
+
+@pytest.mark.parametrize("g, how, material, want", [((150, 160), "dug", "salt", "few"), ((150, 160, 170), "dug", "salt", "digs"), ((40, 45, 50), "dug", "salt", "weak"), ((10, 12, 15), "dug", "salt", "slides"),
+                                                    ((90, 95, 99), "slid", "salt", "slides"), ((65, 65, 65), "dug", "sand", "weak"), ((50, 50, 50), "dug", "sugar", "digs")])
+def test_verdicts_of_the_kitchen_table(tmp_path, g, how, material, want):
+    assert small(tmp_path, "S1", cups("scoop", g, how, material))[0]["shapes"][0]["verdict"] == want
+
+
+def test_the_kitchen_table_calculates_up(tmp_path):
+    a = small(tmp_path, "S1", cups("scoop", (180, 192, 200), material="sand") + cups("small", (80, 80, 80), material="sand") + cups("plough", (96, 96, 96), material="sand"))[0]
+    assert a["big_kg"] == near(192 / 1.2 / 30) and a["cubed"] == near(2.4) and a["plough_over"] == near(0.5)
+    assert small(tmp_path, "S1", cups("scoop", (180, 192, 200), material="rice"))[0]["big_kg"] is None
+
+
+def bites(ground, push, lean, depths, part="first"):
+    return [dict(part=part, dents="two", ground=ground, push_g=str(push), lean_deg=str(lean), guess="1", mm10="0", mm40=str(d), going="yes" if d > 20 else "") for d in depths]
+
+
+@pytest.mark.parametrize("a, flat, one, bed, door", [((30, 30, 3), (30, 30, 3), (30,) * 3, (30,) * 3, "yes"), ((30, 3, 3), (30,) * 3, (30,) * 3, (30,) * 3, "half"), ((3,) * 3, (3,) * 3, (3,) * 3, (3,) * 3, "no"),
+                                                     ((3,) * 3, (3,) * 3, (3,) * 3, (3, 3, 10), "half"), ((3,) * 3, (3,) * 3, (3,) * 3, (3, 3), "few"), ((30,) * 3, (30,) * 2, (30,) * 3, (30,) * 3, "few"), ((30,) * 3, (30,) * 3, (3,) * 3, (3,) * 3, "check")])
+def test_the_three_doors(tmp_path, a, flat, one, bed, door):
+    assert small(tmp_path, "S2", bites("ordinary", 150, 45, a) + bites("ordinary", 150, 20, flat) + bites("ordinary", 1000, 45, one) + bites("bed", 1000, 45, bed))["door"] == door
+
+
+def test_a_drill_that_stopped_past_2_cm_is_no_yes():
+    assert [A.bite_of(q) for q in (dict(mm10=25.0, going="yes"), dict(mm10=25.0, going="no"), dict(mm10=20.0, mm20=20.0, mm40=20.0, going="yes"), dict(mm10=3.0), dict(mm10=3.0, mm20=4.0, mm40=9.0))] == ["yes", "between", "between", "between", "no"]
+
+
+@pytest.mark.parametrize("short, long, want", [((3, 3), (), "few"), ((3, 2.5, 1), (), "slide"), ((3, 2.4, 1), (), "long"), ((1, 1, 1), (3, 3, 1), "slide_long"), ((1, 1, 1), (3, 1, 1), "stop")])
+def test_the_small_screw(tmp_path, short, long, want):
+    rows = [dict(soil_no="1", soil_kind="loam_settled", tip=t, guess="3", depth_cm="8", stopped="stood", peak_kg=str(x), ended="moved") for t, l in (("short", short), ("long", long)) for x in l]
+    assert small(tmp_path, "S3", rows)[0]["next"] == want
+
+
+@pytest.mark.parametrize("tied, free, want", [((0,), ((50, 2),) * 4, "few"), ((0,), ((50, 2),) * 4 + ((10, 2),), "works"), ((0,), ((50, 2),) * 3 + ((50, 12), (10, 0)), "open"), ((0,), ((40, 9),) * 2 + ((39, 0),) * 3, "fails"),
+                                              ((3,), ((50, 2),) * 5, "cure"), ((3, 1), ((50, 2),) * 5, "works"), ((0,), ((50, 2),) * 8 + ((0, 0),) * 2, "works")])
+def test_the_winch_rescue(tmp_path, tied, free, want):
+    rows = [dict(soil_no="1", soil_kind="bed_dug", kind=k, guess="2", peak_kg="1.5", cart_cm=str(c), slip_cm=str(s), gave="nothing") for k, c, s in [("tied", c, 0) for c in tied] + [("free", c, s) for c, s in free]]
+    assert small(tmp_path, "S4", rows)[0]["verdict"] == want
+
+
+def test_the_text_comes_back_from_a_chat(tmp_path):
+    kit = dict(kit="grappstar_testkit", rows=dict(S1=[dict(r, row_id=str(i), note='a "{" in it') for i, r in enumerate(cups("scoop", (150, 160, 170)))], S9=[dict(nr="1")]))
+    kit["check"] = A.check_code(kit["rows"])
+    put(tmp_path, "chat.txt", "Hello {you}, my numbers:\n```json\n" + json.dumps(kit, indent=1) + "\n```\nIs that good?")
+    put(tmp_path, "words.txt", "no numbers here")
+    R, rows, notes, _ = A.analyse(str(tmp_path))
+    assert R["S1"][0]["shapes"][0]["verdict"] == "digs" and not any("check code" in n for n in notes) and any("S9" in n and "NOT READ" in n for n in notes)
+
+
+def test_small_predictions_are_those_of_the_sheets():
+    d = os.path.join(KIT, "..", "docs", "next_version")
+    if not os.path.isdir(d):
+        pytest.skip("only the test kit is here")
+    p = json.load(open(os.path.join(d, "table_test", "prediction_table.json"), encoding="utf-8"))
+    for k, n in dict(scoop="scoop", plough="plough", plate="plate", block="block with 50 g of coins", small="small scoop", flat="flat scoop").items():
+        assert list(A.SMALL["cup"][k]) == p[n]
+    assert [A.SMALL["grains"][k] for k in ("sand", "sugar", "rice")] == [p["other_materials_times"][k] for k in ("dry sand", "sugar", "rice")]
+    b = open(os.path.join(d, "drill_bite", "BITE_TEST.md"), encoding="utf-8").read()
+    on_sheet = re.findall(r"\| (\d to \d of 3) \|", b)
+    assert b.index("| **Ordinary ground**") < b.index("| **Bed,**") and len(on_sheet) == 8          # the sheet starts with ordinary ground, the list in analyse.py with the bed
+    assert [f"{x} to {y} of 3" for x, y in A.SMALL["bite"].values()] == on_sheet[4:] + on_sheet[:4]
+
+
 def test_committed_made_up_files_are_marked_and_fresh(made):
     names = sorted(os.listdir(os.path.join(HERE, "made_up")))
-    assert len(names) == 10 and all(n.startswith("MADE_UP_") for n in names)
+    assert len(names) == 14 and all(n.startswith("MADE_UP_") for n in names)
     for n in names:
         assert read("tests", "made_up", n) == open(os.path.join(made[0], n), encoding="utf-8").read()
         assert all("MADE UP" in l for l in read("tests", "made_up", n).splitlines()[1:])

@@ -152,6 +152,9 @@ add("DART-upright-seconds", "T3_righting", "1", "The same: seconds until it is u
 add("WINCH-speed", "T6_winch", "B", "Launcher's winch: how fast does the line come in without a load?", "one metre of line, film", "cm/s", 6, 5.1, 6.9, 45, "launcher sum", A, "winch_cm_s=(5.1, 6.9)", "neither", "sheet, best = middle", .2)
 SP = "k_n_mm=0.114, f0_n=4.0, free_mm=165.1"
 add("SPRING-stiff", "T8_springs", "1", "Launcher spring: how many N for each mm longer?", "middle of the springs", "N/mm", .114, .103, .125, 75, "maker's list", A, SP, "neither", "today, 10 %", 0, 3); add("SPRING-long", "T8_springs", "1", "Launcher spring: how long without a load?", "middle of the springs", "mm", 165.1, 162, 168, 85, "maker's list", A, SP, "neither", "today, 3 mm", .5, 3)
+RR = N+"wheels_first/rib_ring/RIB_RING.md"; s = "smooth 0 to 4 cm, ribs 6 to 10"
+for id, q, b, l, h, c in (("smooth", "smooth wheels", 2, 0, 4, 50), ("ring", "with the printed ribs", 8, 6, 10, 45)): add(f"RIBS-{id}", "RIB_RING", "1", f"Test cart, 3 kg, on loose dry sand, its wheels turned by sticks from 10 to 2 o'clock, {q}: how far does it come?", "middle of 5 drives", "cm", b, l, h, c, "wheel rule, new", RR, s, "neither" if id == "smooth" else "more", "sheet, best = middle", .3, 5)
+add("RIBS-pairs", "RIB_RING", "1", "The same cart, smooth against ribs: in how many of 5 pairs do the ribs bring it farther?", "pairs", "of 5", 5, 5, 5, 70, "wheel rule, new", RR, "We expect ribs farther in 5 of 5", "more", "sheet", 0, 5)
 # ================================================================================================
 @functools.lru_cache(None)
 def text(f):

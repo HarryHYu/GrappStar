@@ -11,7 +11,7 @@ GREEN, GREY, ORANGE, BLUE, CL = "#5fae5f", "#aab0ba", "#f0932b", "#4a90d9", "#7f
 SOFT = {"nose", "cell_pad_1", "cell_pad_2"}
 SAME = {"cap_L", "cap_R", "coupler_L", "coupler_R", "deck2", "hatch", "leg_carrier", "leg_coupler_L", "leg_coupler_R"}
 CHANGED = {"frame", "cover_belly", "cover_top", "deck", "drill_leg_L", "drill_leg_R", "drill_leg_L_auger", "drill_leg_R_auger", "righting_leg", "tail_plate"}
-NEW = {"contact_bridge", "cell_ring_1", "cell_ring_2", "on_key", "camera_dummy"}
+NEW = {"contact_bridge", "spring_collar", "cell_ring_1", "cell_ring_2", "on_key", "camera_dummy"}
 def groups():
     N = {f[:-4] for f in os.listdir("pack_v39") if f.endswith(".stl")}; same, ch, new = set(), set(), set()
     for n in N:
@@ -30,12 +30,12 @@ def go(k):
     o = "out37" if k[-1] == "1" else "out39"
     if k[0] == "d": return D.shade([(P(o, "drill_leg_L_auger"), "#b8bec8" if o == "out37" else ORANGE)], (-90, 20), (1000, 330))
     if k[0] == "b":
-        B = (52, 146, -14, 14, -21, 1.5); c1 = "#b8bec8" if o == "out37" else ORANGE; ex = [("contact_bridge", BLUE), ("cell_ring_1", BLUE), ("cell_ring_2", BLUE)] if o == "out39" else []
+        B = (52, 146, -14, 14, -21, 1.5); c1 = "#b8bec8" if o == "out37" else ORANGE; ex = [("contact_bridge", BLUE), ("spring_collar", BLUE), ("cell_ring_1", BLUE), ("cell_ring_2", BLUE)] if o == "out39" else []
         return D.shade([(P(o, "frame", B), c1)] + [(P(o, n), q) for n, q in [("cell_1", CL), ("cell_2", "#9fcf8f"), ("contacts_front_spring", "#555555"), ("contacts_rear_plate", "#222222")] + ex], (-90, 0), (1500, 420), cut=("y", .02), box=((52, -13, -21), (146, 13, 1.5)))
     if k[0] == "t": return D.shade([(P(o, "tail_plate"), "#b8bec8" if o == "out37" else ORANGE)], (12, 8), (700, 700))
     if k == "new2":
         x = 0; it = []
-        for n in ("contact_bridge", "cell_ring_1", "on_key", "camera_dummy"):
+        for n in ("contact_bridge", "spring_collar", "cell_ring_1", "on_key", "camera_dummy"):
             m = trimesh.load(f"pack_v39/{n}.stl"); m.apply_translation(-m.bounds[0]); m.apply_translation((x, 0, 0)); x += m.extents[0] + 9; it.append((m, BLUE))
         return D.shade(it, (-70, 38), (1300, 480))
 if __name__ == "__main__":
@@ -71,5 +71,5 @@ if __name__ == "__main__":
     f = txt(124, y + 21, 72, ["The front cell (green) now stands against a hard wall, and the spring sits in a round pocket in that wall. Behind the rear plate a soft bridge (blue) pushes both cells forward. So a hard landing should not open the contact.", "A thin soft ring (blue) lies over the button end of each cell."]); y = min(e, f) - 4
     y = row("t1", "t2", y, 26, ["*Tail cover", "One more slot beside the small socket. The key of the ON plug needs it: so the plug fits only where it belongs.", "*Small changes you hardly see", "Slopes on the two rear corners of the body, so you need not file them. A little more room for the covers, the lower tray and the leg's six-sided holes. Higher ceilings over the motors: less support to pick out."])
     c.line(14 * mm, y * mm, 196 * mm, y * mm); y -= 5; key(14, y - .3, BLUE); txt(20, y, 176, ["*Completely new small parts"], 11); y -= 3
-    e = pic("new2", 14, y, 84); f = txt(104, y - 2, 92, ["From left: soft bridge, soft ring (one on each cell's button), key of the ON plug, soft dummy for the camera's place.", "*What now?", "1. Print the small plate and try it on your plastic dart (folder print_now, one page sheet). It has these parts and a new tail cover.", "2. Send the five sizes of your plastic parts. Then the black parts get their final sizes. Do not print them before."])
+    e = pic("new2", 14, y, 84); f = txt(104, y - 2, 92, ["From left: soft bridge, soft collar for the battery spring, soft ring (one on each cell's button), key of the ON plug, soft dummy for the camera's place.", "*What now?", "1. Print the small plate and try it on your plastic dart (folder print_now, one page sheet). It has these parts and a new tail cover.", "2. Send the five sizes of your plastic parts. Then the black parts get their final sizes. Do not print them before."])
     print("lowest", round(min(e, f), 1)); assert min(e, f) > 8; c.save(); print("wrote", pdf)

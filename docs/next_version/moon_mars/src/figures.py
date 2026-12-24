@@ -19,7 +19,7 @@ for a, (u, soft, w) in zip(ax, W):
     a.text(math.sqrt(n[1] * n[4]), 2.92, "needed\n%.0f to %.0f N" % (n[1], n[4]), ha="center", va="top", fontsize=9.5, color=INK2)
     a.set_title(u, loc="left", fontsize=12, weight="bold"); [a.spines[s].set_visible(False) for s in ("top", "right", "left")]; a.tick_params(length=0)
 ax[0].set_yticks([2, 1, 0], ["Present dart\n253 g, two short drills", "Thrown plough\n500 g", "Screw 30 cm deep\nset by the rover first"])
-fig.text(.01, .02, "Grey: pull for a 20 kg rover whose wheels do not help, from a soft 20 degree slope to sunk to the hubs. Dot: best sum (plough: if it digs as deep as in beach sand). \nBar: likely range (softer soil, plough half as deep, two formulas). "
+fig.text(.01, .02, "Grey: pull for a 20 kg rover, from a soft 20 degree slope with slowly turning wheels to dug in with locked wheels. Dot: best sum (plough: if it digs as deep as in beach sand). \nBar: likely range (softer soil, plough half as deep, two formulas). "
          "Calculated.\nOnly the 250 g plough in dry sand on Earth (75 N) was ever measured, by its makers. Whether a plough digs in on the Moon is not known.", fontsize=9, color=INK2)
 fig.tight_layout(rect=(0, .13, 1, 1)); fig.savefig(I + "/hold.png", dpi=150); plt.close()
 

@@ -1,6 +1,6 @@
 {
  "deck in the middle of the wheels": {
-  "kg": 11.3,
+  "kg": 11.4,
   "tip": [
    29,
    35,
@@ -18,7 +18,7 @@
   }
  },
  "front wheels 90 mm ahead of the deck": {
-  "kg": 11.3,
+  "kg": 11.4,
   "tip": [
    35,
    42,
@@ -36,7 +36,7 @@
   }
  },
  "the same, plate 10 cm high": {
-  "kg": 11.3,
+  "kg": 11.4,
   "tip": [
    39,
    45,
@@ -54,14 +54,14 @@
   }
  },
  "the same, and 1 kg over the rear wheels": {
-  "kg": 12.3,
+  "kg": 12.4,
   "tip": [
    45,
    51,
    56
   ],
   "drag at which it tips before it moves": {
-   "0": 0.36,
+   "0": 0.35,
    "10": 0.24,
    "20": 0.12
   },
@@ -72,11 +72,11 @@
   }
  },
  "middle, with two sticks 200 mm ahead": {
-  "kg": 11.3,
+  "kg": 11.4,
   "tip": [
    74,
-   79,
-   82
+   80,
+   83
   ],
   "drag at which it tips before it moves": {
    "0": 0.61,
@@ -90,7 +90,7 @@
   }
  },
  "middle, launcher 0.7 kg lighter": {
-  "kg": 10.6,
+  "kg": 10.7,
   "tip": [
    27,
    33,
@@ -108,11 +108,11 @@
   }
  },
  "middle, wheel base 200": {
-  "kg": 11.3,
+  "kg": 11.4,
   "tip": [
    18,
    25,
-   30
+   31
   ],
   "drag at which it tips before it moves": {
    "0": 0.17,
@@ -126,7 +126,7 @@
   }
  },
  "middle, wheel base 400": {
-  "kg": 11.3,
+  "kg": 11.4,
   "tip": [
    39,
    46,

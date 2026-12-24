@@ -1,0 +1,28 @@
+{
+ "note": "The one place for the limits of the numbers a student writes down until 4 January. min and max: what is possible at all. gap: a number between 0 and this can only be the wrong unit. ask: outside of it the phone asks once more. Read by number_limits.py (all programs), results/build.py (garden phone page); testkit/schema.json must say the same (tests/test_limits.py)",
+ "numbers": {
+  "garden_kg":    {"what": "Garden, one pull: highest kg in the first 5 cm", "where": "thin page 8, garden form", "unit": "kg", "read": "from the film, one or two places", "min": 0, "max": 20, "ask": "over the stop (15, thin stick and drill 5), or 2.5 times away from the other pulls", "wrong": "0 (a stick always holds a little), over 20: newtons or grams"},
+  "round":        {"what": "Number of the round", "where": "garden and sand forms", "unit": "", "read": "printed on the form", "min": 1, "max": 99, "whole": true, "wrong": "0, a minus, a half"},
+  "sand_kg":      {"what": "Sand, one pull: highest kg", "where": "thin page 12, second sand morning", "unit": "kg", "read": "from the film", "min": 0, "max": 20, "ask": "over the stop (cart 15, turned 6, scoop 7)", "wrong": "0 for a cart that is locked or free. 0 is right for a scoop that slides and wheels that roll out by themselves"},
+  "helper_push":  {"what": "Sand: the helper's own push", "where": "thin pages 11 and 12", "unit": "kg", "read": "from the table on page 11", "min": 0, "max": 3, "wrong": "over 3"},
+  "drill_push_g": {"what": "Drill by hand: the push", "where": "thin pages 4 and 6", "unit": "g", "read": "learned on the kitchen scale, printed on the line", "min": 20, "max": 1500, "gap": 1, "ask": "over 1000: never push harder", "wrong": "0.15 or 1: that is kg"},
+  "drill_lean":   {"what": "Drill by hand: how it leans, 0 = flat", "where": "thin pages 4 and 6", "unit": "degrees", "read": "printed on the line: 45, flat = 20", "min": 0, "max": 90, "wrong": "over 90"},
+  "drill_mm":     {"what": "Drill by hand: how deep, along the drill", "where": "thin pages 4 and 6", "unit": "mm", "read": "ruler beside the drill, whole mm", "min": 0, "max": 103, "gap": 1, "ask": "less deep than before; under 10 and still going: is it cm?", "wrong": "over 103: the whole drill is that long"},
+  "drill_pull_kg": {"what": "Drill by hand: pulled out with", "where": "thin page 4, boxes with kg", "unit": "kg", "read": "luggage scale, the highest", "min": 0, "max": 3.5, "wrong": "over 3.5: you stop at 3"},
+  "hour_push_kg": {"what": "Small red screw: the push", "where": "sheet Small_screw", "unit": "kg", "read": "learned on the kitchen scale, printed on the line", "min": 0.1, "max": 5, "ask": "not 0.6 to 1.5", "wrong": "600 or 900: that is g"},
+  "hour_depth_cm": {"what": "Small red screw: how deep", "where": "sheet Small_screw", "unit": "cm", "read": "ruler, half centimetres", "min": 0, "max": 11, "wrong": "over 11: the screw is 10 cm long. 24 is mm"},
+  "hour_turn_g":  {"what": "Small red screw: how hard it turns", "where": "sheet Small_screw", "unit": "g", "read": "luggage scale at the end of the key", "min": 0, "max": 5000, "gap": 1, "ask": "over 300", "wrong": "0.2: that is kg"},
+  "hour_kg":      {"what": "Small red screw: pulled out with", "where": "sheet Small_screw", "unit": "kg", "read": "luggage scale, the highest", "min": 0, "max": 20, "ask": "over 3, the stop", "wrong": "over 20"},
+  "scoop_kg":     {"what": "Scoop in sand, highest from 60 to 120 cm", "where": "second sand morning", "unit": "kg", "read": "from the film", "min": 0, "max": 20, "ask": "over 7, the stop", "wrong": "over 20"},
+  "wheel_cup_g":  {"what": "Wheel test in salt: the full cup", "where": "sheet Wheel test 1", "unit": "g", "read": "kitchen scale, cup included", "min": 5, "max": 1000, "gap": 1, "ask": "over 650, the stop", "wrong": "0.35: that is kg"}
+ },
+ "paper_only": [
+  ["Your guess before the test: tries of 3, or kg", "thin pages 4 and 8", "0 to 3, or 0 to 20 kg", "no program judges it"],
+  ["Scale check: 2 litres of water", "thin pages 8 and 12", "about 2.0 kg, or 4.4 lb", "4.4 is pounds, whatever stands beside it"],
+  ["Nail or rod: kg at the rings 30, 60 and 100 mm, ten spots", "thin page 6", "0 to 4.5 kg, then 4.5+", "goes by photo into the chat"],
+  ["Scale and board together", "thin page 6", "some hundred g", "2.5 is kg"],
+  ["Dry run D and S", "thin page 11", "D 1.0 to 2.4 kg, S 0 to 1.0 more than D", "S smaller than D: measure again"],
+  ["Cart and load, wheels, dry down to", "thin page 12", "about 5 kg, about 10 cm, 18 cm or more", "written above the table"],
+  ["Ten drops: Y or N", "thin page 9", "no number", "8 Y in one line and it is over"]
+ ]
+}

@@ -116,7 +116,8 @@ BASE_REST_JOINTS = {
 # object's location = pivot and rotate it by deg about axis (pose_dart() / apply_dart_joint() do that). Axes
 # include parts.json "sgn" (-1), so +deg is the physical direction: leg 0 folded .. 178 righting, pods 0 folded ..
 # 46.75 deployed (parts.json DEPLOY_DEG); augers: right-hand about the axis toward the tip (L auger right-hand, +deg
-# drills in; R auger left-hand, -deg drills in: drill_in_sign).
+# drills in; R auger left-hand, -deg drills in: drill_in_sign). That was dart v34. Since v35 it is the other way round:
+# L left-hand, R right-hand; drill_in_sign follows the note in parts.json.
 def _dart_parts_json():
     with open(os.path.join(DART_DIR, "parts.json")) as fh:
         return json.load(fh)

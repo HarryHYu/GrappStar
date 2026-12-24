@@ -59,11 +59,11 @@ Read by `test_honest_words.py`. Each one is true as it stands: a thing somebody 
 - `docs/report/GrappStar_Report.md` built and measured
 - `docs/report/short/SHORT_REPORT.md` ## What will be measured in January
 - `docs/report/short/SHORT_REPORT.md` *A project about an anchor that a robot can throw, and about finding out where our own sums were wrong.
-- `docs/report/short/SHORT_REPORT.md` - A plain tent stake of 14 grams, set by hand, held 108 N in sandy soil and 243 N in firmer garden soil.
+- `docs/report/short/SHORT_REPORT.md` - A plain tent stake of 14 grams, set by hand, held 108 N in sandy soil and 243 N in firmer garden soil (one web article, means of 6 pulls).
 - `docs/report/short/SHORT_REPORT.md` A car driver who is stuck gets out, hammers something into the ground, hooks a rope to it and winds the car free.
 - `docs/report/short/SHORT_REPORT.md` A first plastic dart was really printed, and its parts were tried for fit.
-- `docs/report/short/SHORT_REPORT.md` Do it again yourself: sh scripts/run_all_checks.sh runs the sums again.
-- `docs/report/short/SHORT_REPORT.md` In dry beach sand it held 75 N on average.
+- `docs/report/short/SHORT_REPORT.md` Do it again yourself: sh scripts/run_all_checks.sh in the project folder runs the sums again.
+- `docs/report/short/SHORT_REPORT.md` In dry beach sand it held 75 N on average (58 to 90).
 - `docs/report/short/SHORT_REPORT.md` Measured
 - `docs/report/short/SHORT_REPORT.md` Mostly further runs of the same AI tool that had made the drawings and the sums, told to attack them.
 - `docs/report/short/SHORT_REPORT.md` Only the black marks are measured, by other people.

@@ -175,7 +175,7 @@ def run(j, copies, n):
         cmd = j["cmd"]
         for k, d in PYS.items():
             cmd = cmd.replace("{" + k + "}", os.path.join(OUT, d, "bin", "python"))
-        env = dict(os.environ, GRAPPSTAR_BUILD="D51", OMP_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1", NUMBA_NUM_THREADS="1", MPLBACKEND="Agg", PYTHONDONTWRITEBYTECODE="1", PYTHON_CPU_COUNT="2",
+        env = dict(os.environ, GRAPPSTAR_BUILD="D51", OMP_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1", NUMBA_NUM_THREADS="1", MPLBACKEND="Agg", PYTHONDONTWRITEBYTECODE="1", PYTHON_CPU_COUNT="2", PYTHONHASHSEED="0",
                    GIT_LFS_SKIP_SMUDGE="1", NODE_PATH=NODE, REPRODUCE_NODE=os.path.join(OUT, "node"), PATH=os.path.join(OUT, PYS["rover"] if "{rover}" in j["cmd"] else PYS["sums"], "bin") + os.pathsep + os.environ["PATH"])
         if is_test(j) and "D51" not in j["compare"]:
             env.pop("GRAPPSTAR_BUILD")

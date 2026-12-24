@@ -91,7 +91,7 @@ Glasses for everybody, an adult there, nobody in front, nobody within 5 m to the
 
 **What they do.** Each drill is a printed screw, 16 mm thick, with its own motor inside. The two turn opposite ways, so that their twists cancel and the dart does not roll over. The arms swing down by about 50 degrees, and the tips point down and **back** toward the rover, like a tent peg.
 
-**Why this way.** The pull tries to open the arms even further. There each arm meets a hard step in the frame, and this step carries the load. At 75 N each step takes about 197 to 199 N, because the finger on the arm sits only 14.7 mm from the axle: 197 N x 0.0147 m = 2.9 N m on each side. The small motor that swings the arms then carries nothing.
+**Why this way.** The pull tries to open the arms even further. There each arm meets a hard step in the frame, and this step carries the load. At 75 N each step takes about 198 N, because the finger on the arm sits only 14.6 mm from the axle: 198 N x 0.0146 m = 2.9 N m on each side. The small motor that swings the arms then carries nothing.
 
 **What was tried and dropped.** First the drills swept sideways through the soil: that needed about 3.8 N m in moist loam, and the motor can give 0.21. Then thick drills with the motors inside: they might not have come out again. Then slim ones with the tips pointing **forward**: the pull went into the arm motor, 0.9 N m, four times too much. Now the arms are turned round and the load sits on solid plastic.
 

@@ -44,7 +44,7 @@ It installs its packages into `.reproduce/`, not into your computer. It works on
 
 ## What came out on 24 December 2026
 
-The last run had 233 jobs. 124 tests passed, two of them only at a second go alone. Two new tests failed, because the short copy lacked a folder and a package that they need. Both are added now, and both pass. 72 calculations gave the saved numbers, 28 have nothing saved to compare with, 4 gave other numbers, 3 could not run (two need a slicer, one needs OpenCV).
+The last run had 233 jobs. 124 tests passed, two of them only at a second go alone. Two new tests failed, because the short copy lacked a folder and a package that they need. Both are added now, and both pass. 72 calculations gave the saved numbers, 28 have nothing saved to compare with, 4 gave other numbers (repaired since, see below), 3 could not run (two need a slicer, one needs OpenCV).
 
 In the long report, the short report and the papers 103 pieces of text were built again out of new results. Three did not come out the same. The reports are corrected since then, and with the same results all pieces agree now:
 
@@ -52,11 +52,10 @@ In the long report, the short report and the papers 103 pieces of text were buil
 |---|---|---|
 | upright after 1409 of 1410 landings (short report: 639 of 640 on slopes) | 1410 of 1410 (640 of 640) | one landing on a 12 degree slope slides away on one computer and stands on another. Such a landing hangs on the last digits |
 | rover program: 579 fast and 29 slow tests; dart program: 416 checks | 701 and 32; 430 | tests were added later, all pass |
-| each arm stop would take about 197 N | 197 to 199 N | the program throws random points into the contact and does not fix the start |
 
-These saved files are older than their programs. No number of the reports hangs on the difference: `docs/rover/sums/recoil.json`, `rule12.json`, `maypull.json` and `holes.json`, `base/out/d51/physics/motor_chain.json`. With the word `more` also three outputs under `docs/next_version/set_before`.
+**A saved result older than its program** is found by a test now: `docs/build/test_saved_results.py`. For 115 calculations `scripts/reproduce/saved_from.json` remembers from which files the result was made. When one of them is changed, the calculation is run again, and other numbers turn the test red. `python3 scripts/reproduce/fresh.py changed` shows them, with `--take` it saves them. Then every paper that says the old numbers has to be corrected. On 24 December the sums of the shot on the rover (`docs/rover/sums`) and `base/out/d51/physics/motor_chain.json` were behind, from the time before the springs became weaker, and were made again. Three outputs under `docs/next_version/set_before` are still behind and are not watched.
 
-With the words `more pages`, in one go: 85 calculations and long tests and 20 tests in a browser. 57 gave the saved numbers, 14 have nothing to compare with, 5 gave other numbers (the old files named above and 8 of the 272 numbers for a warped part), 29 tests ran and 4 of them failed. Two of these four needed a folder that the short copy did not have, one can only run after another test, and one had not followed a change of its page. All four are repaired and pass.
+With the words `more pages`, in one go: 85 calculations and long tests and 20 tests in a browser. 57 gave the saved numbers, 14 have nothing to compare with, 5 gave other numbers (the old files named above, and 8 of the 272 numbers for a warped part), 29 tests ran and 4 of them failed. Two of these four needed a folder that the short copy did not have, one can only run after another test, and one had not followed a change of its page. All four are repaired and pass.
 
 ## What can not run here
 

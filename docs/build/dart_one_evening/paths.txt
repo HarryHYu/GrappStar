@@ -16,6 +16,12 @@ cap L: free
 PAGE: arm R on, leg already lies there: free
 six-sided piece R, arm on: free
 cap R: free
+ONE HOUR: leg down, only the body: free
+ONE HOUR: six-sided piece L: free
+ONE HOUR: cap L: free
+ONE HOUR: six-sided piece R: free
+ONE HOUR: cap R: free
+ONE HOUR: leg swings from the back to straight out in front, 0 to 180 degrees: free
 round shaft: from y 5.7 to 27.9, six-sided piece from 5.6 to 11.8; a card roll 10.4 thick ends at 5.2
 frame              [141.   52.6  41.6]
 cover_top          [93.9 26.2  8.5]

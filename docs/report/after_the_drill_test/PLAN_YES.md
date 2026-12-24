@@ -25,7 +25,7 @@
 
 **You want the whole dart now?** By our own guess the black dart gets up by itself at the end of January at the earliest, more likely in March, after about 25 hours of your work. Nothing you start before both hand-ins makes it ready for a film. It only takes hours from the tests that count.
 
-**The story.** Conrad: "Two calculations disagreed about our drill. So we asked the soil. With 150 grams it went in __ of __ times. How much it holds: __." Diamond: "We were not sure that the drill goes in. In our soil it did, __ of __ times." Never "the anchor works": one drill in a hand is not an anchor.
+**For the competitions, in your own words.** The facts you now have: how often it went in, with how much push, how much it held. Ask yourself: what did we not know before, and what did the soil answer? Never "the anchor works": one drill in a hand is not an anchor.
 
 **The film** needs no motor: shots A to N are enough. Shot C shows only what is really printed, the four keys are enough. Shot I, your best failure: a stone, a broken piece, a wrong guess. None at all? Leave it out and say so.
 

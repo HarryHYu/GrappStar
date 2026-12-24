@@ -51,7 +51,7 @@ CALCULATED, strict sum, dry sand, slides in x of 100. The hold counts only when 
 
 ## 3. A test of half an hour for each row, before the print of 4.4 hours
 
-**The small scoop,** `small_scoop_sharp_PLA.3mf` (42 minutes, 5 g, edge about 0.36 mm, no filing). **You need:** a tin, 30 x 14 x 5 cm inside, 4.5 cm of dry table salt or dry sand in it. Smooth thread, a round smooth pencil or stick taped across the rim (or the printed guide), a paper cup, kitchen scale, a die, coins, a stool with a towel. **Damp or lumpy salt says yes too easily:** spread it out to dry first, and look for a damp crust on top. Glasses on, no salt in the eyes. **Cup and salt together weigh 50 g.** Tape the tin to the table.
+**The small scoop,** print 13c, `small_scoop_sharp_PLA.3mf` (42 minutes, 5 g, edge about 0.36 mm, no filing). **You need:** a tin, 30 x 14 x 5 cm inside, 4.5 cm of dry table salt or dry sand in it. Smooth thread, a round smooth pencil or stick taped across the rim (or the printed guide), a paper cup, kitchen scale, a die, coins, a stool with a towel. **Damp or lumpy salt says yes too easily:** spread it out to dry first, and look for a damp crust on top. Glasses on, no salt in the eyes. **Cup and salt together weigh 50 g.** Tape the tin to the table.
 
 1. Thread through the hole at the line end, over the stick, about 30 cm in all, a loop at its other end for the cup. Stir and smooth the salt before every drop.
 2. A die says which side looks **down** when you let go: 1 nose, 2 flat blade, 3 hoop, 4 left side, 5 right side, 6 rear edge. Let it fall **from 30 cm above the salt,** close to the wall far from the stick.
@@ -72,7 +72,7 @@ It hits a wall, misses the tin, or its nose touches the wall by the stick: again
 
 **Stop early. 8 bites in a line: enough, you are done.** More tries cannot undo it. **3 misses in a line: over,** 8 of 10 cannot be reached any more, go to the next line.
 
-- **A: 8 or more: print the big one,** `middle_scoop_sharp_PLA.3mf`, 4.4 h, 118 g. This is a strong yes. Fewer: do B.
+- **A: 8 or more: print the big one,** 13d, `middle_scoop_sharp_PLA.3mf`, 4.4 h, 118 g. This is a strong yes. Fewer: do B.
 - **B: 8 or more: print the big one.** It is laid down by hand on the sand morning too. It bites, it only does not land well. Fewer: do C.
 - **C: 8 or more: you may print the big one, but it is a weak yes.** The weight for each cm2 counts, and the big one has it. **Fewer: do not print it.**
 - **E does not decide the print. It tells if weight stops the tipping:** 8 or more, after A failed: the big one gets 120 g of coins, flat on top of the blade, half on each side of the arm.

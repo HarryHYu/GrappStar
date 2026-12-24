@@ -53,7 +53,7 @@ Part of the look-alike result is our question: it said "blue boards", and no pap
 
 | Reception | Danger now | What to do in a fire | Small tests | All pictures |
 |---|---|---|---|---|
-| 1.6 Mbit/s | 0.6 to 0.9 s | 0.7 to 1.0 s | 2.5 s | 24 s |
+| 1.6 Mbit/s | 0.6 to 0.9 s | 0.6 to 1.0 s | 2.5 s | 15 s |
 | 0.4 Mbit/s | 1.5 s | 1.6 s | 9.7 s | later |
 
-Before, everything waited 24 s at 1.6 Mbit/s. **No reception:** a page that is already open keeps working. Loading it again fails. Keep the tab open before you go into the garden, or take a laptop with the file.
+Pictures are WebP since 24 December: the file went from 4.66 to 2.85 MB, all pictures are there after 15 s instead of 24. A very old phone without WebP (iPhone before iOS 14) shows the words and no pictures; that was not tried. Before, everything waited 24 s at 1.6 Mbit/s. **No reception:** a page that is already open keeps working. Loading it again fails. Keep the tab open before you go into the garden, or take a laptop with the file.

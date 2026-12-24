@@ -2,20 +2,20 @@
 
 **Good, "sometimes" is an answer, and a useful one: it says where the drill stops working.** It is not a small yes and not a small no. It stays HALF, whatever the next tries say.
 
-**This is your plan if** neither YES nor NO fits: only with 300 g or 1 kg, only in the dug bed, not on the "flat" line, or it stops between 1 and 2 cm. Also if the WRONG way went as deep (your hand did it), or if three tries said yes and then fewer than 5 of 10 (leaning with 150 g, or flat with 70 g). Test not done when the calendar says "choose your door"? Work with this plan and do the test in the first dry hour.
+**This is your plan if** neither YES nor NO fits: only with 300 g or 1 kg, only in the dug bed, not on the "flat" line, or it stops between 1 and 2 cm. Also if the WRONG way went as deep (your hand did it), or if three tries said yes and then fewer than 5 of 10 (leaning with 150 g, or flat with 50 g). Test not done when the calendar says "choose your door"? Work with this plan and do the test in the first dry hour.
 
 | Which "sometimes" is yours? Take the first line that fits | Say this to an adult, with your numbers |
 |---|---|
 | the WRONG way went as deep | "My hand pushed it in, not the thread." |
 | 150 g, ordinary ground: leaning yes, flat no | "It goes in when I hold it steep. The dart lies flat, and flat it does not go in." |
-| 150 g yes, but flat with 70 g under 5 of 10 | "The push is missing at the start." Ten more, flat with 90 g. 5 or more: the leg out in front may be enough. Fewer: a longer or heavier dart |
+| 150 g yes, but flat with 50 g under 5 of 10 | "The push is missing at the start." Ten more, flat with 90 g. 5 or more: leg out and a springy rope may be enough. Fewer: a longer or heavier dart |
 | 150 g: only in the dug bed | "It goes in in dug soil, not in the garden as it is." |
 | only with 300 g or 1 kg | "It goes in only when I push harder than the dart can." |
 | never past 2 cm, but over 1 cm | "It starts and then it stops." |
 
 **After each of them: "So the anchor does not work yet. Now we measure why. We build nothing on it."**
 
-**What is true now, if it was not your hand.** The thread works, the push is missing. At the start the dart can give about 65 g on each drill, once they are 2 cm in about 130 g (calculated). Do not say the 38 N any more. A yes in the dug bed is a yes for dug soil only.
+**What is true now, if it was not your hand.** The thread works, the push is missing. At the start the dart can give about 50 g on each drill, with its leg out in front (calculated). Do not say the 38 N any more. A yes in the dug bed is a yes for dug soil only.
 
 | In the calendar | What you do behind this door | Have ready |
 |---|---|---|
@@ -25,14 +25,14 @@
 | The four drill ends (only Diamond: after the hand-in) | **in the morning, before the writing:** later it is too hot. Ordinary ground, 150 g. In round 1 all four under 1 cm? Write it down, then start again with 300 g, and if needed with 1 kg. 5 rounds with the push where one gets in | the four ends; one form for each push |
 | Clean the plastic dart | leg by hand. The dart is the model in the film | |
 | Sand day | dry sand in reach: morning 1, only the cart: locked, free, turned. No sand: a free day | pram or toy truck with 5 kg, or the printed cart, 8 h |
-| Only with hours left over | the small screw (envelope 1, sheet 10). Or garden pull test, rounds 16 to 20: 20 pulls, 1.5 h | `01b_garden_other_six`, 2 h 56, and `PULL_FORM` page 2 |
+| Only with hours left over | the small screw (the zip, folder sheets, file Small_screw). Or garden pull test, rounds 16 to 20: 20 pulls, 1.5 h | `01b_garden_other_six`, 2 h 56, and `PULL_FORM` page 2 |
 | After both hand-ins, not in the calendar | Only now choose a road. **In the DUG BED at 150 g, at least 2 of 3 yes at 45 degrees and 2 of 3 flat?** **Road A:** the plastic dart turns over with one motor on a cable (ONE_MOTOR), then the black dart, only for dug soil. **No battery cell ever goes into the plastic dart**. Else **road B:** the dart gets no wires. One motor turns the best new end (T1 part A) | battery card read, an adult beside you |
 
 | Print next | Do NOT print |
 |---|---|
 | **four drill ends:** `DRILL_ENDS_1_with_knob_PLA.3mf`, 1.9 h, 58 g (in the zip: `12_four_drill_ends`) | **the strong black dart parts:** they have today's drill |
 | the key test (50 minutes): it is in the film, shot C | **launcher plates, also the winch, before both hand-ins:** the next anchor may need another launcher |
-| after both hand-ins, only with dry sand in reach and only if the small sharp scoop (42 min) bit in 8 of 10 drops (envelope 3, sheet 12): `middle_scoop_sharp_PLA.3mf` (folder scoop_edge), 4.4 h, 118 g | a second drill of the old kind |
+| after both hand-ins, only with dry sand in reach and only if the small sharp scoop (42 min) bit in 8 of 10 drops (the zip, folder sheets, file Ten_drops): `middle_scoop_sharp_PLA.3mf` (folder scoop_edge), 4.4 h, 118 g | a second drill of the old kind |
 
 **For the competitions, in your own words.** The facts you now have: how often it went in where the bed was dug, how often in ordinary ground, how hard the thin rod was to push, what the new ends did. **Always both numbers, where it went in and where not.** Tell it also if the new end is not better. The new ends were drawn by the AI tool: say "we tried", not "we drew".
 
@@ -40,4 +40,4 @@
 
 **The film: all shots A to N are possible.** Shot D: 150 g, ordinary ground. Shot E: the same drill the way that worked for you, bed or more push. Shot I: a try that stopped. Shot J: the ends side by side, same push, same ground, order drawn from a cup. True: "It went in here, and not there." Not true: "it goes in", "it does not go in", "we changed it" before a new end got deeper.
 
-**Where the sheets are.** Rod test (NAIL_TEST): sheet 5 here. Garden pull test: sheets 6 to 9 here. Safety card for all of them: envelope 1, sheet 3. New drill ends: sheet 10 here. Salt test: sheet 11 here. Sand test: envelope 3, sheets 8 and 9. Dart dry and leg by hand: envelope 3, sheets 1 and 2. Drill with its motor (T1) and ONE_MOTOR: envelope 6, sheets 3 and 4. **Any battery: first the battery card (envelope 4, sheet 4), an adult beside you. Never a battery cell in the plastic dart.** Print files: `Print_these_next.zip`. **The dates are in your calendar page: https://claude.ai/artifact/KvsHZYmqf85m4P4q1DJeeL . The calendar's day counts.** No calendar at hand? The order in the table holds.
+**Where the sheets are.** Here: rod test `05_How_hard_is_the_ground`. Garden pull test `07_Garden_test_form` and `08_Garden_day_step_by_step`. Safety card for all of them: folder 1_NOW_the_first_three_days, file 03_Small_tests_card_read_before_you_pull. New drill ends `10_Four_new_drill_ends`. Sand test: folder 3_NEXT_dart_and_winch, file 8_Sand_test_two_mornings and 9_Sand_days_step_by_step. Dart dry and leg by hand: folder 3_NEXT_dart_and_winch, file 1_The_dart_in_one_evening. Drill with its motor (T1) and ONE_MOTOR: folder 6_LATER_the_real_dart_and_the_rover, file 3_One_drill_in_the_soil and 4_One_motor_turns_the_plastic_dart. **Any battery: first the battery card (folder 4_LATER_motor_side, file 4_Battery_card), an adult beside you. Never a battery cell in the plastic dart.** Print files: `Print_these_next.zip`. **The dates are in your calendar page: https://claude.ai/artifact/KvsHZYmqf85m4P4q1DJeeL . The calendar's day counts.** No calendar at hand? The order in the table holds.

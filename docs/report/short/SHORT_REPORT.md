@@ -24,7 +24,7 @@ Is it a good idea? On paper it looked like one. Then we began to check, and our 
 
 *Forces here are in newtons (N). Ten newtons is about the weight of a litre of water in your hand.*
 
-**1. The number that came out was the number we had put in.** For weeks a computer model said that the dart holds 49 N in garden soil. That sounded good, and it stood in many of our texts. Then somebody asked where the 49 came from. We opened the model and searched. There it was: a line that said that each drill can hold 25 N. Two drills, 50 N, a little less for the belly. The model had not found out anything. It had only given back what was typed into it. Worked out again from the soil itself, it is about 38 N in settled garden soil, and only about 6 N in dry sand, and that only if the drills get all the way in. That is the weight of three big apples, for an anchor that was meant for sand.
+**1. The number that came out was the number we had put in.** For weeks a computer model said that the dart holds 49 N in garden soil. That sounded good, and it stood in many of our texts. Then somebody asked where the 49 came from. We opened the model and searched. There it was: a line that said that each drill can hold 25 N. Two drills make 50 N, a little less because the body drags on the ground. The model had not found out anything. It had only given back what was typed into it. Worked out again from the soil itself, it is about 38 N in settled garden soil, and only about 6 N in dry sand, and that only if the drills get all the way in. That is the weight of three big apples, for an anchor that was meant for sand.
 
 **2. Our rule broke the maker's limit.** The maker of our springs gives two limits: pull no further than 302 millimetres, and no harder than 38.4 N. Our own rule for the spring gave 44.8 N at 302 millimetres. So our rule was wrong. We had never put the one number into the other. With the right rule the three springs store 14.8 joules, not 18.1, and the dart flies 4.8 metres, not 5.8. One line of school maths took a metre away from us.
 
@@ -36,7 +36,7 @@ Who found the mistakes? Mostly further runs of the same AI tool that had made th
 
 ## Who gets stuck at all?
 
-We read 25 public reports. Only 3 of those robots were in loose soil. Most hung on pipes, rails and rubble, or sat in mud. Our anchor would have helped none of the 25: those three weigh 40 kilograms and more.
+We read 25 public reports. Only 3 of those robots were in loose soil. Most hung on pipes, rails and rubble, or sat in mud. Our anchor would have helped none of the 25. Even the three in loose soil were too heavy for it: 40 kilograms and more.
 
 ## What others measured, and what we guess
 
@@ -49,13 +49,13 @@ Only the black marks are measured, by other people. The white ones are our guess
 - We put our guesses for sticks and screws beside 96 pulls that others measured. In dry sand and settled soil they fit. In lawn and damp sand they do not. Why: how well does the soil stick to itself?
 - A wheel that is locked and dragged through dry sand needs nearly its whole weight as pull: 0.84 to 0.97 of it. Sunk in, we guess all of it or more.
 
-The last number changed our view. A robot whose wheels are locked is very hard to free, for any small anchor. If the wheels roll freely, it may need a bit more than half as much, and if something turns them slowly while the rope pulls, about a third. **May:** we found nobody who measured it on a robot that is dug in.
+The last number changed our view. A robot whose wheels are locked is very hard to free, for any small anchor. If the wheels roll freely, it may need a bit more than half as much, and if something turns them slowly while the rope pulls, about a third. **May**, because we found nobody who measured it on a robot that is dug in.
 
 ## So what gets it out?
 
 By everything we know today, in this order:
 
-1. **Good wheels.** By our sums a robot of 3 kilograms on ribbed wheels, 15 centimetres high and 5 wide, needs help in at most about 1 of 100 crossings of dry sand, on narrow, smooth ones in about half. Ribs do much of it, but it takes many: tests by others show that 6 bring little and 24 a lot.
+1. **Good wheels.** By our sums a robot of 3 kilograms on ribbed wheels, 15 centimetres high and 5 wide, needs help in at most about 1 of 100 crossings of dry sand. On narrow, smooth wheels it needs help in about half of them. Ribs do much of it, but it takes many: tests by others show that 6 bring little and 24 a lot.
 2. **Stop early.** By our sums it can be too late after a tenth of a turn of its wheels, or after a few. We tried our camera warning on other people's films: it came in time in 1 of 8 cases at best.
 3. **A person,** wherever a person can walk. Nothing we drew beats that.
 4. **Slowly turning wheels and a light pull together.** The pull could come from a scoop, a small shovel that digs itself in. A person must lay it down straight. Thrown, by our sums, it holds only about 1 time in 7. When it digs in, it holds about 30 N. Nobody has tested that yet.

@@ -2,6 +2,8 @@
 
 24 December 2026. Every page was asked: **who holds it in the hand, when, and what happens if it is missing?** No page lies in two envelopes any more. Nothing was deleted: what went out stands on the [map](../../next_version/README.md) with its path.
 
+Later the same day folders 1 to 3 got much thinner again: [DIET](../../build/DIET.md).
+
 ## Went out
 
 | Envelope | Out | Why |

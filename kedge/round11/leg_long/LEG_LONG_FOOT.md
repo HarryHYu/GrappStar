@@ -57,6 +57,8 @@ Only the sinking gets less: in a dug bed 0.1 instead of 0.3 mm, in very loose so
 
 ## 6. Rule for the dart's program
 
-**Leg in front only with 1 N of rope or less; fold it back when the tail has sunk 5 degrees and always before the tail is down; nose rises: rope slack, slowly, and leg back.**
+**Leg in front only with 1 N of rope or less; fold it back when the tail has sunk 5 degrees since the leg went out (on level ground from 21 to 16) and always before the tail is down; nose rises: rope slack, slowly, and leg back.**
+
+Why 5: at 17 to 15 degrees nose down (points 15 to 20 mm deep) the nose touches the ground again. From there the leg carries nothing and only waits to be crushed (CALCULATED, `sit.py` of `docs/next_version/drill_bite/tricks`). Count the change, not the tilt itself: that also holds on a slope. The long foot starts and lets go at the same angles as the short one.
 
 Run it again: `fold.py`, `leg_sim.mjs` (needs `npm ci` in `sim_righting/v37_check`), `sums.py`, `pic.py`. `fast.py` is the ring sum with a faster solver (`pip install pypardiso`).

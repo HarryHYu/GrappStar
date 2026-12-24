@@ -36,7 +36,7 @@
 - **Mostly yes at 150 g:** the drills can get in. **A yes counts only if the right way got 1 cm deeper than the wrong way.** Else your hand pushed it in, not the thread. (Dry sand: both go in.)
 - **Bed, yes only at 300 g:** a gamble. **Only at 1 kg:** the push is missing. **No even at 1 kg:** this tip does not work in this soil.
 
-**Careful:** glasses on, garden glove on the other hand, the point is sharp, keep the other hand out of its way. 6 to 10 in the morning or after 4, hat, water. Never push harder than 1 kg. Not where cables or pipes lie. Stone hit? Do that try again. *We expect: calculated. One garden is mostly all yes or all no. Sign `expect/EXPECT.pdf` first.*
+**Careful:** glasses on, garden glove on the other hand, the point is sharp, keep the other hand out of its way. 6 to 10 in the morning or after 4, hat, water. Never push harder than 1 kg. Not where cables or pipes lie. Stone hit? Do that try again. *We expect: calculated. One garden is mostly all yes or all no. Sign `EXPECT.pdf` first.*
 
 <div class="pb"></div>
 
@@ -46,7 +46,7 @@
 
 ![The guide upright and leaning](guide/guide.png)
 
-**Print** `guide/DRILL_GUIDE_PLA.3mf`: plain PLA, 0.28 mm layers, 100 % full, brim 5 mm, no supports, about 1.5 hours, 40 g. Two parts, already lying the right way round.
+**Print** `05_drill_guide.3mf` from the print folder: plain PLA, 0.28 mm layers, 100 % full, brim 8 mm, no supports, about 1.5 hours, 40 g. Two parts, already lying the right way round.
 
 **You also need:** the drill with **two** small dents (it turns right), a half litre bottle with its cap, two M3 x 8 screws, one brass insert, a new pencil, a kitchen scale.
 
@@ -65,7 +65,7 @@
 **These steps change, all others stay as on page 1:**
 
 - **Step 2, the push.** Put bottle, rod and drill **together** on the scale and add water until it shows the number in the column "Scale". For 1 kg fill the bottle with wet sand.
-- **Step 3, the try.** Set the stand down and let the point touch the ground. Read the number at the edge of the tube: that is your start (0 when 1 cm of the drill's thick end still shows). One hand holds the stand down by the TUBE, never on a leg: a leg breaks at about 1.5 kg (calculated). Two fingers of the other hand turn **at the cap**, without pushing. Read again after 10, 20 and 40 turns and take off the start.
+- **Step 3, the try.** Set the stand down and let the point touch the ground. Read the number at the edge of the tube: that is your start (0 when 1 cm of the drill's thick end still shows). One hand holds the stand down by the TUBE, never on a leg: a leg breaks at about 1.5 kg (calculated). Two fingers of the other hand turn **at the cap**, without pushing. Read again after 10, 20 and 40 turns (take off the start later at home).
 - **Leaning 45 degrees:** push the pencil through the side hole until **12.7 cm** stick out. Screw it fast with the second M3 x 8, gently. Tip the stand over onto two feet and the pencil. Here the start is about **20**, not 0. Stop when the number on the blue rod is 70 (5 cm deep). Not with 1 kg: it would fall over.
 
 | Ground | Stand | Scale | Push | Try 1, mm | Try 2, mm | Try 3, mm |
@@ -86,16 +86,16 @@ YES and NO mean the same as on page 1. Write the numbers as you read them, take 
 
 **The last line, "Long turn", asks if patience helps:** go on to 90 turns. 5 mm or more deeper between turn 40 and 90: the dart should simply drill longer. No change: it needs more push. *Written before any try: past 2 cm in 21 % of tries after 40 turns and 28 % after 90 (first team), or in 63 % and 69 % (second team). Corrected twice before any try; the first version said 0 and 0, or 62 and 76 %.*
 
-**The second drill day, only behind door YES: 10 leaning with 150 g, 10 FLAT WITH 70 g.** By hand, a new spot each time. The dart starts nearly flat, and then the rope may only pull gently: **65 g on each drill.** About 130 g come later, with 2 N on the rope, when the drills are 2 cm in (calculated). Learn 70 g on the scale first. **5 or more of 10 in the 70 g line: the start is possible. Fewer: Plan HALF, "the push is missing at the start", and ten more flat with 90 g in the last line: about what the dart has with its leg out in front and a gentle rope.** *Guess, before any try, for ground that said yes at 150 g: 11 mm (7 to 61) by the first sum, 39 mm (11 to 61) by the second. 5 of 10 in 26 or 58 of 100 such gardens. So we rather expect a no. Where 70 g fails, 90 g gets through in 40 or 26 of 100 gardens.*
+**The second drill day, only behind door YES: 10 leaning with 150 g, 10 FLAT WITH 50 g.** By hand, a new spot each time. The dart starts nearly flat, and with its leg out in front and the rope loose it presses with **about 50 g on each drill.** That needs only programs. Learn 50 g on the scale first; 40 to 60 is good. **5 or more of 10 in the 50 g line: the start is possible. Fewer: Plan HALF, "the push is missing at the start", and ten more flat with 90 g in the last line: what a springy rope could add.** *Guess, before any try, for ground that said yes at 150 g: 7 mm (5 to 61) by the first sum, 17 mm (9 to 61) by the second. 5 of 10 in 17 or 47 of 100 such gardens. So we rather expect a no. Where 50 g fails, 90 g gets through in 46 or 42 of 100.*
 
 **And 5 times only press.** Is it the turning, or just the push? After each of the first 5 leaning tries, 10 cm beside it: the same drill, push and lean, as long as the turning took (about 1 minute), but **do not turn.** Write the depth. All five together: 6 more minutes, a guess.
 
 | 40 turns, mm | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | Yes |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | Leaning 45°, 150 g | | | | | | | | | | | |
-| **Flat 20°, 70 g** | | | | | | | | | | | |
+| **Flat 20°, 50 g** | | | | | | | | | | | |
 | Leaning, only pressed | | | | | | | | | | | |
-| Only if 70 g failed: flat, 90 g | | | | | | | | | | | |
+| Only if 50 g failed: flat, 90 g | | | | | | | | | | | |
 
 **Turning helps if the turned one is at least 5 mm deeper in 5 of 5 pairs.** 4 of 5: probably. 3 or fewer: not shown. *Guess, before any try, ordinary ground, 150 g: only pressed 2 to 5 mm.*
 

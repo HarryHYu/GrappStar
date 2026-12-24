@@ -31,18 +31,18 @@
 
 | File | Time, plastic | Finding |
 |---|---|---|
-| wheels and scoops on one plate (`wheel_test`) | 3.2 h, 79 g | settings inside. **The narrow plough is the weak piece:** 80 mm high on a foot of 5 x 28 mm, its last 40 mm are a stick of 3 x 4.5 mm. 3 N at the nozzle move its top by **4.7 mm**. Small scoop 1.1, scoop 0.9, flat scoop 0.6 mm |
-| the scoops alone (`table_test`) | 1.4 h, 29 g | the same seven pieces, the same plough |
+| wheels and scoops on one plate (`wheel_test`) | was 3.2 h, 79 g, now 3.4 h, 82 g | settings inside. **Repaired:** a thin post beside the plough's arm, held by three little bridges that snap off, brings the 4.7 mm below down to 0.5 (beam sum). The plough's own shape is unchanged. A wider foot would not help, the arm itself bends. **The narrow plough is the weak piece:** 80 mm high on a foot of 5 x 28 mm, its last 40 mm are a stick of 3 x 4.5 mm. 3 N at the nozzle move its top by **4.7 mm**. Small scoop 1.1, scoop 0.9, flat scoop 0.6 mm |
+| the scoops alone (`table_test`) | now 1.6 h, 32 g | the same seven pieces, the same post |
 | test cart, deck | 3.6 h, 136 g | good. Wide, flat and solid without a brim: look at the corners in the first hour |
 | test cart, wheels | 4.4 h, 165 g | good. Weakest place is the thin wheel rim, factor 1.7 when two wheels take all, as its own sums say |
-| guide for the drill (`drill_bite/guide`) | 1.4 h, 39 g | **no settings inside.** Shape good: top moves 0.1 mm. The hollow in the rod is closed on purpose |
+| guide for the drill (`drill_bite/guide`) | 1.4 h, 39 g | had no settings, now inside. Shape good: top moves 0.1 mm. The hollow in the rod is closed on purpose |
 | winch rescue | 1.9 h, 55 g | good. Crank handle stands up, so it bends across its layers: 2.3 MPa of 15 allowed at 28 N |
 | Moon and Mars table test | 4.3 h, 99 g | had no settings, now inside. The sheet says 5 h 11 and 103 g, from another program. Thin screw: top moves 1.9 mm |
 | drop test | 3.1 h, 104 g | had no settings, now inside. **Spike with barbs:** the eight tips start as loose specks and join the spike only above 1.5 mm, Bambu Studio warns. Only the brim holds them |
 | weekend test (replaced) | 12 h, 381 g | had no settings, now inside |
 | line tray for the first hour (light launcher) | 0.7 h, 26 g | good shape. It is an STL, so **no settings can be inside**: it needs a 3MF |
 
-**One plate or two?** The plate with wheels and scoops replaces the plate with the scoops alone: the seven pieces are the same and keep 100 % inside, only the cart is printed light. If the plough fails, the other pieces are still good. Watch it after about half of its height, stop only that piece if the printer offers it (not checked on this printer), and lay it aside: the scoops and wheels do not need it.
+**One plate or two?** The plate with wheels and scoops replaces the plate with the scoops alone: the seven pieces are the same and keep 100 % inside, only the cart is printed light. 
 
 **Worth printing first:** wheels and scoops on one plate (one evening on the kitchen table, for the number that every sum of the stuck rover hangs on), then the guide for the drill (the same push for every try). Not yet: the test cart (8 h, only for a day on sand), winch rescue (needs the winch and the cart), drop test, weekend test.
 

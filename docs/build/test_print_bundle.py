@@ -26,7 +26,7 @@ def test_the_check_finds_a_wrong_number(monkeypatch):
 def test_what_must_wait_lies_in_the_wait_folder():
     for p in json.load(open(os.path.join(B.OUT, "list.json")))["plates"]:
         top = p["folder"].split("/")[0]
-        assert top in ("", "wait") and (top == "wait") == (p["nr"] >= 8), p["file"]
+        assert top in ("", "wait") and (top == "wait") == (p["nr"] > sum(not l[1] for l in B.L)), p["file"]
 
 
 def test_nobody_is_sent_to_the_long_screw_plate():

@@ -4,7 +4,7 @@ One guide from parts to first mission: print, wire, flash, calibrate, test. Ever
 wiring step starts with the battery unplugged.
 
 
-Built 2026-12-24 11:44 Sydney time from commit `bbaab250`.
+Built 2026-12-24 11:47 Sydney time from commit `97fc50c8`.
 
 
 How to use it: read section 1 and 2 first, then work through the "Order of work" list in section 1. Where a section
@@ -121,7 +121,7 @@ I guessed these because nobody has measured them. If one is wrong, only the part
 | Size of the wiper motor's gearbox and white wheel | 71.4 mm across, wheel 7 mm deep | the parts of files 7 and 9 that touch the motor | the photos |
 | Strength of the wiper motor | 6 N m, that is 4 kg on the scale | less than 2.2 kg on the scale: two springs instead of three | the scale test on the second building sheet |
 | Number and strength of the springs | 2 or 3, 4 N to open them and 11.4 N more per 10 cm | distance and pull: about 1.7, 3.5 or 4.8 m with 1, 2 or 3 springs | section 2, step 6 |
-| The drill tip bites in your soil at 150 g | open: two sums disagree | the drills, maybe the whole anchor | the 20 minute drill test |
+| The drill tip bites in your soil at 150 g | open: by two sums 3 or 6 tries of 10 in settled soil | the drills, maybe the whole anchor | the 20 minute drill test |
 | Size of the dart's small battery board | 40.8 x 8 x 2.1 mm, from the shop's page | its pocket in the frame | hold a ruler to it |
 | Size of the brass inserts | 4 mm wide, 5 mm long | all insert holes (one number each) | hold one to a ruler |
 | Where the thread stops on the drill motors | within 2.5 mm of the box | the nut's place | run sheet step 4.14 |
@@ -1212,7 +1212,7 @@ It happens: empty battery, broken wire, a fault, or no shot after `fire`. Mostly
 5. If not: tape off, and the two bits of filament out of the small gear: push the plain end in with the pliers, the head comes out on the other side, grip it there and pull. No room on that side: cut the head off and pull the plain end. It may click once.
 6. **Free the drum.** Turn the small gear by hand, about a quarter turn, so that the top of the big main gear moves to the FRONT, until it stops. Never push on past the stop: behind it are the springs. Now pull lightly at the line between drum and rail: **the drum must turn.** It does not: no crank, everybody back, ask for help in the chat.
 7. Extension onto the six sided end on the left, with its screw. Crank on, handle to the front, **without its screw**. Something must lie in the half pipe: dart or dummy.
-8. Everybody behind the launcher. Bar out. (The yoke leans on the bar? Push the crank first until it comes off, keep pushing, then the bar out.) Push the handle down: it shoots.
+8. Everybody behind the launcher. Bar out. (The yoke leans on the bar? Push the crank first until it comes off, keep pushing, then the bar out.) Push the handle down: it shoots. **Not shot? Read step 9 before you touch the handle again.**
 9. Not shot yet? **Never bring the handle up again:** that locks the drum, and the shot then throws the crank round. Pull the crank off, put it on again with the handle to the front, push down.
 
 **The line is hard.** No button helps. The bits of filament and the crank stay as they are. One question after the other, from the top:
@@ -3678,7 +3678,7 @@ Send them, or ask a Claude Code session in the repository to enter them. By hand
 ## Numbers still assumed in params.py right now
 
 
-params.py version: `1.12.0-D51`.
+params.py version: `1.5.0`.
 
 | params.py name | State | Who fixes it |
 |---|---|---|

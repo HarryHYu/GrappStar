@@ -10,12 +10,12 @@
 
 | Print next | Do NOT print |
 |---|---|
-| the dart's soft parts (nose, battery clamps), 40 min | **the strong black dart parts:** first the plastic dart must stand up and drill in, and your five measurements are missing |
+| the dart's soft parts (nose, battery clamps), 40 min | **the strong black dart parts:** first the plastic dart has turned over with one motor on a cable (sheet ONE_MOTOR), one drill has got in with its motor (T1 part A), and your five measurements are there |
 | on free nights: the key test (50 minutes), then launcher plate 1, the winch (10 h 45). Your hands stay with the tests until Conrad is handed in | **launcher plates 2 to 7 before Conrad is handed in:** 61 h, and no shot is possible before the police answer |
 
 **The story.** Conrad: "Two calculations disagreed about our drill. So we asked the soil. With 150 grams it went in __ of __ times." Diamond: "We were not sure that the drill goes in. In our soil it did, __ of __ times." Say "the anchor works" only if shot 4 shows it.
 
-**Next film shots:** the garden (shot 1), the leg by hand (shot 3). After both hand-ins shot 2, one drill with its motor, same ground, same push. Then shot 4, the whole dart.
+**Next film shots:** the garden (shot 1), the leg by hand (shot 3). After both hand-ins shot 2, one drill with its motor, same ground, same push. Shot 4, the whole dart, waits for the black dart: no battery cell goes into the plastic one.
 
 | In the calendar | What you do behind this door | Printer |
 |---|---|---|
@@ -25,6 +25,6 @@
 | The four drill ends | not for you, this time is free | |
 | Clean the plastic dart | also file the two rear corners. Leg by hand (shot 3) | |
 | Only with hours left over | garden pull test, rounds 16 to 20: 20 pulls, 1.5 h | |
-| After both hand-ins, not in the calendar | two wires on a drill motor, then one drill with its motor, T1 part A (shot 2). Wire the dart, bench test steps 0 to 7. In the garden: it stands up, drills in (shot 4). Another day: pull the drilled-in dart with the scale, stop at 4 kg (T2) | |
+| After both hand-ins, not in the calendar | two wires on a drill motor, then one drill with its motor, T1 part A (shot 2). The plastic dart turns over with one motor on a cable (ONE_MOTOR). **No battery cell ever goes into the plastic dart**. Then the black dart: print, wire, bench test. In the garden it stands up, drills in (shot 4). Another day: pull the drilled-in dart with the scale, stop at 4 kg (T2) | |
 
 **The one thing that can still go wrong: your finger is better than the dart.** Your hand holds the drill steady. The dart is light, and when the drills push down its tail lifts. So a yes by hand can still be a no for the dart. That is why the film works without shot 4.

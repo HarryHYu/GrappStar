@@ -43,7 +43,7 @@ def steps():
     yield 10, G(*CL)+[(mv("righting_leg", (0, 0, 30)), OR), (arrow((95, 0, 78), (95, 0, 58)), RED)], (55, 30), [("wide end to the tail", (150, 10, 50), (.17, .06)), ("two ears into the gaps", (33, 10, 45), (.80, .08))]
     c = mv("leg_coupler_L", (0, 22, 0)); q = trimesh.creation.cylinder(1.5, 8, sections=32); q2 = trimesh.creation.cylinder(2.75, 3, sections=32); q2.apply_translation((0, 0, 5.5)); q = trimesh.util.concatenate([q, q2]); q.apply_transform(trimesh.geometry.align_vectors([0, 0, 1], [0, 1, 0])); q.apply_translation((33, 36, 14.5))
     yield 11, G(*CL, "righting_leg")+[(mv(n, (14, 14, 0)), LG) for n in D]+[(c, OR), (q, "#333333"), (mv("cap_L", (0, 52, 0)), YE), (mv(cs, (0, 72, 0)), "#333333")], (28, 30), [("1 arm", (64, 40, 12), (.12, .45)), ("2 six-sided piece, screw as handle", (33, 34, 17), (.62, .06)), ("3 cap, then the same screw", (40, 78, 12), (.45, .95))]
-    L = turn(M("righting_leg"), 1, 178, [33, 0, 14.5]); FR = [M(a) for a in CL+["cap_L", "cap_R", "leg_coupler_L", "leg_coupler_R"]]; Z = [turn(M(n), 1, 49.75, [50, 0, 11]) for s in "LR" for n in arm(s)]
+    L = turn(M("righting_leg"), 1, -178, [33, 0, 14.5]); FR = [M(a) for a in CL+["cap_L", "cap_R", "leg_coupler_L", "leg_coupler_R"]]; Z = [turn(M(n), 1, 49.75, [50, 0, 11]) for s in "LR" for n in arm(s)]
     yield 12, [(m, GR if i == 0 else LG) for i, m in enumerate(FR)]+[(L, OR)]+[(m, YE) for m in Z], (62, 16), [("leg, swung over the nose", (-30, 0, 16), (.78, .06)), ("both drills down", (95, 26, -45), (.18, .95))]
 if __name__ == "__main__":
     want = [int(x) for x in sys.argv[1:]]

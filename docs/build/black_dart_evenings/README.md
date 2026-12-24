@@ -21,8 +21,8 @@
 | 11 Bench test | 1.5 | BENCH_TEST: about 1 hour, plus half an hour for the program |
 | 12 It gets up by itself | 1.5 | testkit, T3 |
 
-## Papers that contradict each other
+## Papers that contradicted each other, decided on 24 December
 
-ELECTRONICS_BUILD 4.0 and the building guide say: **never a battery cell in the plastic test body.** These say or need the opposite: `after_the_drill_test/PLAN_YES.md` ("first the plastic dart must stand up and drill in"), `testkit/protocols/T1` part B, `testkit/protocols/T3`, `make_year_2027.py` (18 April). The page follows the stricter one, because it is about a battery. **Then plan YES cannot be fulfilled as it stands:** the black parts wait for a test that the plastic dart may not do.
+ELECTRONICS_BUILD 4.0 and the building guide say: **never a battery cell in the plastic test body.** `after_the_drill_test/PLAN_YES.md`, `PLAN_HALF.md`, `testkit/protocols/T1` part B, `testkit/protocols/T3` and `make_year_2027.py` (18 April) said or needed the opposite. **Decision: the battery rule wins everywhere.** Those papers are corrected.
 
-**A way between, for the owner to decide:** the round 11 body in plain plastic (9.4 h of printing, the battery bay is repaired there). It would save the black print until something has got up on the lawn. Whether round 11 allows cells in plain plastic is not said in its report.
+**The way between:** the plastic dart turns over with one motor, power by cable, no cell: [ONE_MOTOR](../one_motor/ONE_MOTOR.pdf). In plan YES the black parts now wait for that, for one drill with its motor (T1 part A) and for the five measurements, no longer for a whole plastic dart that works alone.

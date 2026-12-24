@@ -14,11 +14,12 @@ python3 - "$T" <<'PY'
 import subprocess, sys, concurrent.futures as cf, os, shutil
 T = sys.argv[1]; src = open("../set_before/set_logic.h").read()
 B = {"silence": ("if (now - lastHold > fix.silentMs) {", "if (false) {"), "limit": ("if (o && now - overSince >= fix.limitMs)", "if (false)"),
-     "no current": ("if (u && now - underSince >= fix.limitMs)", "if (false)"), "no count": ("if (now - lastCount >= fix.noCountMs)", "if (false)"),
+     "no current": ("if (u && now - underSince >= fix.limitMs)", "if (false)"), "no count": ("if (step != WHEEL && now - lastCount >= fix.noCountMs)", "if (false)"),
      "longest time": ("if (run >= (move == M_WIND ? fix.windMaxMs : fix.maxMs))", "if (false)"), "same press goes on": ("if (s != S_BUTTON) needRelease = true;", ""),
      "bad reading": ("if (bad) { halt(S_BAD); return; }", ""),
      "lift without letgo": ('step == LIFT ? nullptr : "say letgo first"', "nullptr"), "depth": ('if (half * 0.5f < set.minTurns && strcmp(w, "letgo anyway"))', "if (false)"),
-     "another button": ("if (move != M_NONE && m != move)", "if (false)"), "shaking contact": ("now - lastCount >= fix.countGapMs", "true"),
+     "wheel: its own limit": ("step == WHEEL ? set.wheelA : set.limitA", "set.limitA"), "wheel: slow start": ("step == WHEEL ? fix.wheelRampMs : fix.rampMs", "fix.rampMs"),
+     "wheel: no contact needed": ("step != WHEEL && now", "now"), "another button": ("if (move != M_NONE && m != move)", "if (false)"), "shaking contact": ("now - lastCount >= fix.countGapMs", "true"),
      "mean, not top": ("return a[7];", "{ float q = 0; for (float x : v) q += x; return q / 64; }"), "stuck is up": ("why == S_TURNS || half <= 2", "true"),
      "turns": ("half * 0.5f >= set.turns", "false"), "limit setting": ("if (v < e.lo || v > e.hi)", "if (false)")}
 def one(k):

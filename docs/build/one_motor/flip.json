@@ -1,0 +1,891 @@
+[
+{
+"name": "smooth table, drills on",
+"set": {
+"mu": 0.2,
+"arms": true,
+"roll": 0,
+"soft": 0.004
+},
+"ok": true,
+"t": 4.2,
+"leg": 150,
+"need": 0.057,
+"held": 0.062,
+"upz": 1.0
+},
+{
+"name": "smooth table, drills on",
+"set": {
+"mu": 0.2,
+"arms": true,
+"roll": 10,
+"soft": 0.004
+},
+"ok": true,
+"t": 4.2,
+"leg": 150,
+"need": 0.057,
+"held": 0.062,
+"upz": 1.0
+},
+{
+"name": "smooth table, drills on",
+"set": {
+"mu": 0.2,
+"arms": true,
+"roll": -20,
+"soft": 0.004
+},
+"ok": true,
+"t": 4.2,
+"leg": 150,
+"need": 0.057,
+"held": 0.062,
+"upz": 1.0
+},
+{
+"name": "wood, drills on",
+"set": {
+"mu": 0.35,
+"arms": true,
+"roll": 0,
+"soft": 0.004
+},
+"ok": true,
+"t": 4.3,
+"leg": 150,
+"need": 0.058,
+"held": 0.063,
+"upz": 1.0
+},
+{
+"name": "wood, drills on",
+"set": {
+"mu": 0.35,
+"arms": true,
+"roll": 10,
+"soft": 0.004
+},
+"ok": true,
+"t": 4.3,
+"leg": 150,
+"need": 0.058,
+"held": 0.063,
+"upz": 1.0
+},
+{
+"name": "wood, drills on",
+"set": {
+"mu": 0.35,
+"arms": true,
+"roll": -20,
+"soft": 0.004
+},
+"ok": true,
+"t": 4.3,
+"leg": 150,
+"need": 0.058,
+"held": 0.063,
+"upz": 1.0
+},
+{
+"name": "carpet, drills on",
+"set": {
+"mu": 0.6,
+"arms": true,
+"roll": 0,
+"soft": 0.012
+},
+"ok": true,
+"t": 4.3,
+"leg": 150,
+"need": 0.059,
+"held": 0.065,
+"upz": 1.0
+},
+{
+"name": "carpet, drills on",
+"set": {
+"mu": 0.6,
+"arms": true,
+"roll": 10,
+"soft": 0.012
+},
+"ok": true,
+"t": 4.3,
+"leg": 150,
+"need": 0.059,
+"held": 0.065,
+"upz": 1.0
+},
+{
+"name": "carpet, drills on",
+"set": {
+"mu": 0.6,
+"arms": true,
+"roll": -20,
+"soft": 0.012
+},
+"ok": true,
+"t": 4.3,
+"leg": 150,
+"need": 0.059,
+"held": 0.065,
+"upz": 1.0
+},
+{
+"name": "rough mat, drills on",
+"set": {
+"mu": 0.9,
+"arms": true,
+"roll": 0,
+"soft": 0.012
+},
+"ok": true,
+"t": 4.3,
+"leg": 150,
+"need": 0.06,
+"held": 0.066,
+"upz": 1.0
+},
+{
+"name": "rough mat, drills on",
+"set": {
+"mu": 0.9,
+"arms": true,
+"roll": 10,
+"soft": 0.012
+},
+"ok": true,
+"t": 4.3,
+"leg": 150,
+"need": 0.06,
+"held": 0.066,
+"upz": 1.0
+},
+{
+"name": "rough mat, drills on",
+"set": {
+"mu": 0.9,
+"arms": true,
+"roll": -20,
+"soft": 0.012
+},
+"ok": true,
+"t": 4.3,
+"leg": 150,
+"need": 0.06,
+"held": 0.066,
+"upz": 1.0
+},
+{
+"name": "smooth table, drills off",
+"set": {
+"mu": 0.2,
+"arms": false,
+"roll": 0,
+"soft": 0.004
+},
+"ok": true,
+"t": 4.1,
+"leg": 150,
+"need": 0.042,
+"held": 0.047,
+"upz": 1.0
+},
+{
+"name": "smooth table, drills off",
+"set": {
+"mu": 0.2,
+"arms": false,
+"roll": 10,
+"soft": 0.004
+},
+"ok": true,
+"t": 4.1,
+"leg": 150,
+"need": 0.042,
+"held": 0.047,
+"upz": 1.0
+},
+{
+"name": "smooth table, drills off",
+"set": {
+"mu": 0.2,
+"arms": false,
+"roll": -20,
+"soft": 0.004
+},
+"ok": true,
+"t": 4.1,
+"leg": 150,
+"need": 0.042,
+"held": 0.046,
+"upz": 1.0
+},
+{
+"name": "wood, drills off",
+"set": {
+"mu": 0.35,
+"arms": false,
+"roll": 0,
+"soft": 0.004
+},
+"ok": true,
+"t": 4.1,
+"leg": 150,
+"need": 0.043,
+"held": 0.047,
+"upz": 1.0
+},
+{
+"name": "wood, drills off",
+"set": {
+"mu": 0.35,
+"arms": false,
+"roll": 10,
+"soft": 0.004
+},
+"ok": true,
+"t": 4.1,
+"leg": 150,
+"need": 0.043,
+"held": 0.048,
+"upz": 1.0
+},
+{
+"name": "wood, drills off",
+"set": {
+"mu": 0.35,
+"arms": false,
+"roll": -20,
+"soft": 0.004
+},
+"ok": true,
+"t": 4.1,
+"leg": 150,
+"need": 0.043,
+"held": 0.047,
+"upz": 1.0
+},
+{
+"name": "carpet, drills off",
+"set": {
+"mu": 0.6,
+"arms": false,
+"roll": 0,
+"soft": 0.012
+},
+"ok": true,
+"t": 4.1,
+"leg": 150,
+"need": 0.044,
+"held": 0.05,
+"upz": 1.0
+},
+{
+"name": "carpet, drills off",
+"set": {
+"mu": 0.6,
+"arms": false,
+"roll": 10,
+"soft": 0.012
+},
+"ok": true,
+"t": 4.1,
+"leg": 150,
+"need": 0.044,
+"held": 0.051,
+"upz": 1.0
+},
+{
+"name": "carpet, drills off",
+"set": {
+"mu": 0.6,
+"arms": false,
+"roll": -20,
+"soft": 0.012
+},
+"ok": true,
+"t": 4.1,
+"leg": 150,
+"need": 0.044,
+"held": 0.053,
+"upz": 1.0
+},
+{
+"name": "rough mat, drills off",
+"set": {
+"mu": 0.9,
+"arms": false,
+"roll": 0,
+"soft": 0.012
+},
+"ok": true,
+"t": 4.1,
+"leg": 150,
+"need": 0.044,
+"held": 0.05,
+"upz": 1.0
+},
+{
+"name": "rough mat, drills off",
+"set": {
+"mu": 0.9,
+"arms": false,
+"roll": 10,
+"soft": 0.012
+},
+"ok": true,
+"t": 4.1,
+"leg": 150,
+"need": 0.044,
+"held": 0.052,
+"upz": 1.0
+},
+{
+"name": "rough mat, drills off",
+"set": {
+"mu": 0.9,
+"arms": false,
+"roll": -20,
+"soft": 0.012
+},
+"ok": true,
+"t": 4.1,
+"leg": 150,
+"need": 0.044,
+"held": 0.052,
+"upz": 1.0
+},
+{
+"name": "motor only 0.15 N m strong",
+"set": {
+"mu": 0.6,
+"stall": 0.15,
+"roll": 0
+},
+"ok": true,
+"t": 4.6,
+"leg": 150,
+"need": 0.059,
+"held": 0.061,
+"upz": 1.0
+},
+{
+"name": "motor only 0.15 N m strong",
+"set": {
+"mu": 0.6,
+"stall": 0.15,
+"roll": 10
+},
+"ok": true,
+"t": 4.6,
+"leg": 150,
+"need": 0.059,
+"held": 0.061,
+"upz": 1.0
+},
+{
+"name": "motor only 0.12 N m strong",
+"set": {
+"mu": 0.6,
+"stall": 0.12,
+"roll": 0
+},
+"ok": true,
+"t": 4.9,
+"leg": 150,
+"need": 0.059,
+"held": 0.059,
+"upz": 1.0
+},
+{
+"name": "motor only 0.12 N m strong",
+"set": {
+"mu": 0.6,
+"stall": 0.12,
+"roll": 10
+},
+"ok": true,
+"t": 4.9,
+"leg": 150,
+"need": 0.059,
+"held": 0.06,
+"upz": 1.0
+},
+{
+"name": "motor only 0.1 N m strong",
+"set": {
+"mu": 0.6,
+"stall": 0.1,
+"roll": 0
+},
+"ok": true,
+"t": 5.3,
+"leg": 150,
+"need": 0.059,
+"held": 0.059,
+"upz": 1.0
+},
+{
+"name": "motor only 0.1 N m strong",
+"set": {
+"mu": 0.6,
+"stall": 0.1,
+"roll": 10
+},
+"ok": true,
+"t": 5.3,
+"leg": 150,
+"need": 0.059,
+"held": 0.06,
+"upz": 1.0
+},
+{
+"name": "motor only 0.08 N m strong",
+"set": {
+"mu": 0.6,
+"stall": 0.08,
+"roll": 0
+},
+"ok": true,
+"t": 6.2,
+"leg": 150,
+"need": 0.059,
+"held": 0.059,
+"upz": 1.0
+},
+{
+"name": "motor only 0.08 N m strong",
+"set": {
+"mu": 0.6,
+"stall": 0.08,
+"roll": 10
+},
+"ok": true,
+"t": 6.2,
+"leg": 150,
+"need": 0.059,
+"held": 0.06,
+"upz": 1.0
+},
+{
+"name": "motor only 0.06 N m strong",
+"set": {
+"mu": 0.6,
+"stall": 0.06,
+"roll": 0
+},
+"ok": false,
+"t": 3.7,
+"leg": 4,
+"need": 0.059,
+"held": 0.059,
+"upz": -1.0
+},
+{
+"name": "motor only 0.06 N m strong",
+"set": {
+"mu": 0.6,
+"stall": 0.06,
+"roll": 10
+},
+"ok": false,
+"t": 3.7,
+"leg": 4,
+"need": 0.059,
+"held": 0.059,
+"upz": -1.0
+},
+{
+"name": "motor only 0.05 N m strong",
+"set": {
+"mu": 0.6,
+"stall": 0.05,
+"roll": 0
+},
+"ok": false,
+"t": 3.6,
+"leg": 1,
+"need": 0.05,
+"held": 0.05,
+"upz": -1.0
+},
+{
+"name": "motor only 0.05 N m strong",
+"set": {
+"mu": 0.6,
+"stall": 0.05,
+"roll": 10
+},
+"ok": false,
+"t": 3.6,
+"leg": 1,
+"need": 0.05,
+"held": 0.05,
+"upz": -1.0
+},
+{
+"name": "6.0 V instead of 8",
+"set": {
+"mu": 0.6,
+"volt": 0.75,
+"roll": 0
+},
+"ok": true,
+"t": 5.6,
+"leg": 144,
+"need": 0.059,
+"held": 0.06,
+"upz": 1.0
+},
+{
+"name": "6.0 V instead of 8",
+"set": {
+"mu": 0.6,
+"volt": 0.75,
+"roll": 10
+},
+"ok": true,
+"t": 5.6,
+"leg": 144,
+"need": 0.059,
+"held": 0.061,
+"upz": 1.0
+},
+{
+"name": "4.8 V instead of 8",
+"set": {
+"mu": 0.6,
+"volt": 0.6,
+"roll": 0
+},
+"ok": true,
+"t": 7.2,
+"leg": 140,
+"need": 0.059,
+"held": 0.06,
+"upz": 1.0
+},
+{
+"name": "4.8 V instead of 8",
+"set": {
+"mu": 0.6,
+"volt": 0.6,
+"roll": 10
+},
+"ok": true,
+"t": 7.2,
+"leg": 140,
+"need": 0.059,
+"held": 0.061,
+"upz": 1.0
+},
+{
+"name": "cable pulls back with 10 g",
+"set": {
+"mu": 0.6,
+"cable": 0.1,
+"roll": 0
+},
+"ok": true,
+"t": 4.7,
+"leg": 159,
+"need": 0.062,
+"held": 0.066,
+"upz": 1.0
+},
+{
+"name": "cable pulls back with 10 g",
+"set": {
+"mu": 0.6,
+"cable": 0.1,
+"roll": 10
+},
+"ok": true,
+"t": 4.7,
+"leg": 159,
+"need": 0.062,
+"held": 0.066,
+"upz": 1.0
+},
+{
+"name": "cable pulls back with 20 g",
+"set": {
+"mu": 0.6,
+"cable": 0.2,
+"roll": 0
+},
+"ok": true,
+"t": 5.1,
+"leg": 167,
+"need": 0.067,
+"held": 0.07,
+"upz": 1.0
+},
+{
+"name": "cable pulls back with 20 g",
+"set": {
+"mu": 0.6,
+"cable": 0.2,
+"roll": 10
+},
+"ok": true,
+"t": 5.1,
+"leg": 167,
+"need": 0.067,
+"held": 0.07,
+"upz": 1.0
+},
+{
+"name": "cable pulls back with 41 g",
+"set": {
+"mu": 0.6,
+"cable": 0.4,
+"roll": 0
+},
+"ok": true,
+"t": 5.8,
+"leg": 177,
+"need": 0.082,
+"held": 0.084,
+"upz": 1.0
+},
+{
+"name": "cable pulls back with 41 g",
+"set": {
+"mu": 0.6,
+"cable": 0.4,
+"roll": 10
+},
+"ok": false,
+"t": 16.0,
+"leg": 178,
+"need": 0.082,
+"held": 0.084,
+"upz": 0.61
+},
+{
+"name": "cable pulls back with 82 g",
+"set": {
+"mu": 0.6,
+"cable": 0.8,
+"roll": 0
+},
+"ok": true,
+"t": 7.5,
+"leg": 178,
+"need": 0.115,
+"held": 0.143,
+"upz": 1.0
+},
+{
+"name": "cable pulls back with 82 g",
+"set": {
+"mu": 0.6,
+"cable": 0.8,
+"roll": 10
+},
+"ok": true,
+"t": 7.5,
+"leg": 178,
+"need": 0.114,
+"held": 0.147,
+"upz": 1.0
+},
+{
+"name": "slope -5 degrees (plus = tail downhill)",
+"set": {
+"mu": 0.6,
+"slope": -5,
+"roll": 0
+},
+"ok": true,
+"t": 4.1,
+"leg": 144,
+"need": 0.056,
+"held": 0.065,
+"upz": 1.0
+},
+{
+"name": "slope -5 degrees (plus = tail downhill)",
+"set": {
+"mu": 0.6,
+"slope": -5,
+"roll": 10
+},
+"ok": true,
+"t": 4.1,
+"leg": 144,
+"need": 0.056,
+"held": 0.065,
+"upz": 1.0
+},
+{
+"name": "slope 5 degrees (plus = tail downhill)",
+"set": {
+"mu": 0.6,
+"slope": 5,
+"roll": 0
+},
+"ok": true,
+"t": 4.5,
+"leg": 155,
+"need": 0.06,
+"held": 0.065,
+"upz": 1.0
+},
+{
+"name": "slope 5 degrees (plus = tail downhill)",
+"set": {
+"mu": 0.6,
+"slope": 5,
+"roll": 10
+},
+"ok": true,
+"t": 4.5,
+"leg": 155,
+"need": 0.061,
+"held": 0.065,
+"upz": 1.0
+},
+{
+"name": "slope 10 degrees (plus = tail downhill)",
+"set": {
+"mu": 0.6,
+"slope": 10,
+"roll": 0
+},
+"ok": true,
+"t": 4.7,
+"leg": 160,
+"need": 0.062,
+"held": 0.065,
+"upz": 1.0
+},
+{
+"name": "slope 10 degrees (plus = tail downhill)",
+"set": {
+"mu": 0.6,
+"slope": 10,
+"roll": 10
+},
+"ok": true,
+"t": 4.7,
+"leg": 160,
+"need": 0.062,
+"held": 0.066,
+"upz": 1.0
+},
+{
+"name": "soft grass",
+"set": {
+"mu": 0.7,
+"soft": 0.03,
+"roll": 0
+},
+"ok": true,
+"t": 4.3,
+"leg": 150,
+"need": 0.059,
+"held": 0.072,
+"upz": 1.0
+},
+{
+"name": "soft grass",
+"set": {
+"mu": 0.7,
+"soft": 0.03,
+"roll": 10
+},
+"ok": true,
+"t": 4.3,
+"leg": 150,
+"need": 0.059,
+"held": 0.072,
+"upz": 1.0
+},
+{
+"name": "soft grass",
+"set": {
+"mu": 0.7,
+"soft": 0.03,
+"roll": -20
+},
+"ok": true,
+"t": 4.3,
+"leg": 150,
+"need": 0.059,
+"held": 0.072,
+"upz": 1.0
+},
+{
+"name": "belly cover on",
+"set": {
+"mu": 0.6,
+"belly": true,
+"roll": 0
+},
+"ok": true,
+"t": 4.3,
+"leg": 148,
+"need": 0.063,
+"held": 0.069,
+"upz": 0.61
+},
+{
+"name": "belly cover on",
+"set": {
+"mu": 0.6,
+"belly": true,
+"roll": 10
+},
+"ok": true,
+"t": 4.3,
+"leg": 148,
+"need": 0.063,
+"held": 0.068,
+"upz": 0.61
+},
+{
+"name": "lies on its side",
+"set": {
+"mu": 0.6,
+"roll": 60
+},
+"ok": true,
+"t": 4.3,
+"leg": 150,
+"need": 0.059,
+"held": 0.064,
+"upz": 1.0
+},
+{
+"name": "lies on its side",
+"set": {
+"mu": 0.6,
+"roll": 90
+},
+"ok": false,
+"t": 16.0,
+"leg": 178,
+"need": 0.003,
+"held": 0.004,
+"upz": 0.61
+},
+{
+"name": "lies on its side",
+"set": {
+"mu": 0.6,
+"roll": -90
+},
+"ok": false,
+"t": 16.0,
+"leg": 178,
+"need": 0.003,
+"held": 0.004,
+"upz": 0.61
+}
+]

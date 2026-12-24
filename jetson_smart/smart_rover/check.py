@@ -25,9 +25,9 @@ def look_ms():
     eye, t = MotionEye(camera(.2, 20, (1280, 720))), []
     for i in range(9):
         b = np.roll(a, i, 0)
-        t0 = time.time()
+        t0 = time.monotonic()
         eye.update(b, i / 10.0)
-        t.append(time.time() - t0)
+        t.append(time.monotonic() - t0)
     return 1000 * sorted(t[1:])[4]
 
 
@@ -41,21 +41,21 @@ def try_camera(want=None, seconds=2.0):
         word, lines = demo.why_none(want)
         return lines[0] + " " + lines[1]
     try:
-        n, t0 = 0, time.time()
-        while time.time() - t0 < seconds:
+        n, t0 = 0, time.monotonic()
+        while time.monotonic() - t0 < seconds:
             ok, q = cap.read()
             if ok:
                 n, img = n + 1, q
-            elif time.time() - t0 > 1 and not n:
+            elif time.monotonic() - t0 > 1 and not n:
                 return "It opens but sends no pictures. USB plug out and in again."
-        return s.note, img.shape[1], img.shape[0], n / (time.time() - t0), float(img.mean())
+        return s.note, img.shape[1], img.shape[0], n / (time.monotonic() - t0), float(img.mean())
     finally:
         cap.release()
 
 
 def report(want=None):
     """list of (good: True, False or None for "so so", name, words)"""
-    from .__main__ import missing
+    from .__main__ import START, missing
     L = []
     v = sys.version_info
     L.append((v >= (3, 8), "Python", "%d.%d%s" % (v[0], v[1], "" if v >= (3, 8) else ", too old: 3.8 or newer is needed")))
@@ -93,7 +93,7 @@ def report(want=None):
     g = memory_gb()
     L.append((None, "Memory", "not known") if g is None else (True if g[0] > 1 else None, "Memory", "%.1f of %.1f GB free%s" % (g[0], g[1], "" if g[0] > 1 else ", little: close the web browser")))
     bad = [n for ok, n, _ in L if ok is False]
-    L.append((not bad, "Answer", "READY. Now type: python3 -m smart_rover demo" if not bad else "NOT READY yet. Look at the line%s with NO: %s" % ("s" if len(bad) > 1 else "", ", ".join(bad))))
+    L.append((not bad, "Answer", "READY. Now type: %s demo" % START if not bad else "NOT READY yet. Look at the line%s with NO: %s" % ("s" if len(bad) > 1 else "", ", ".join(bad))))
     return L
 
 
@@ -102,9 +102,10 @@ def main(argv):
     if argv and argv[0] == "--camera" and len(argv) > 1:
         want = argv[1]
     elif argv:
-        print("check needs nothing more, or --camera and a number, like: python3 -m smart_rover check --camera 1")
+        from .__main__ import START
+        print("check needs nothing more, or --camera and a number, like: %s check --camera 1" % START)
         return 2
-    print("One moment, this takes about 5 seconds. Computer: %s" % platform.machine())
+    print("One moment, this takes about 5 seconds. The first time up to 20. Computer: %s" % platform.machine())
     L = report(want)
     for ok, name, words in L:
         print("%-4s %-9s %s" % ({True: "ok", False: "NO", None: "?"}[ok], name, words))

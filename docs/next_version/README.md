@@ -18,6 +18,7 @@ States: *idea* = text and sums. *Drawn* = the shape exists. *Printable* = a prin
 | What happens in the hole, second by second? | [LIFE_OF_THE_HOLE](drill_bite/timeline/LIFE_OF_THE_HOLE.md). It corrects THREE_TRICKS: a steady rope helps more than turning longer | idea | nothing |
 | Which garden piece breaks first, and how do I see it? | [HANDS](anchor_tests/hands/HANDS.md) | calculated | nothing. The stops on the pieces count |
 | How much does turning help in real earth? | [TURNING](drill_bite/turning/TURNING.md) | sums and other people's measurements | nothing |
+| How well does the drill hold at the depth it really reaches? | [HOLD_THERE](drill_bite/hold_there/HOLD_THERE.md) | sums | nothing. Answer: far less than 38 N in most settled soils |
 | How do I see on the evening what came out? | [EVENING_CHART](anchor_tests/EVENING_CHART.pdf), a page for a pencil | ready | fill in after each garden morning (envelope 2) |
 | Which holes are left in our proofs? | [PROOF_HOLES](proof_holes/PROOF_HOLES.md) | list | nothing |
 | How does the whole garden day run, minute by minute? | [GARDEN_DAY](test_days/GARDEN_DAY.md) | ready | read it the evening before, both (envelope 2) |
@@ -33,11 +34,13 @@ States: *idea* = text and sums. *Drawn* = the shape exists. *Printable* = a prin
 | How much pull does a stuck cart need, and does the scoop beat it? | [SAND_DAY](which_ground/SAND_DAY.md), page 1 | printable (the same scoop) | test only with dry sand in reach (envelope 2) |
 | After how many turns can a rover not back out any more? | [POINT_OF_NO_RETURN](who_gets_stuck/point_of_no_return/POINT_OF_NO_RETURN.md), sheet [TURN_TEST](who_gets_stuck/point_of_no_return/TURN_TEST.pdf) | needs a cart and dry sand | nothing yet |
 | Can a rover get out with its own wheels? | [OWN_WHEELS](who_gets_stuck/own_wheels/OWN_WHEELS.md) | sums, and a 30 minute test | nothing yet |
-| How does the sand day run, minute by minute? | [SAND_DAY_PLAN](test_days/SAND_DAY_PLAN.md). What went wrong when both days were played through: [REHEARSAL](test_days/REHEARSAL.md) | ready | read before the sand day |
+| How does the sand day run, minute by minute? | [SAND_DAY_PLAN](test_days/SAND_DAY_PLAN.md), one plan for the sand test **and** the [hand winch](winch_rescue/WINCH_RESCUE.pdf). What went wrong when both days were played through: [REHEARSAL](test_days/REHEARSAL.md) | ready | read before the sand day |
 | How much easier does a rover come out when its wheels turn? | [WHEEL_TEST](wheel_test/WHEEL_TEST.md), small, on the table. Its plate also holds the pieces of the salt test: 3.2 h for both | printable | nothing yet |
 | No toy cart at home for the sand test? | [BUILD_SHEET](test_cart/BUILD_SHEET.md), numbers in its [README](test_cart/README.md), in your hands: [HANDS](test_cart/HANDS.md) | printable, 8 h | print only if the sand day is fixed and no cart is there |
 | Where do rovers get stuck, how much pull? | [WHICH_GROUND](which_ground/WHICH_GROUND.md), checked in [PULL_SECOND_OPINION](which_ground/PULL_SECOND_OPINION.md) | sums and sources | nothing |
 | Smaller scoops, scoops that may land? | [SMALLEST](one_scoop/SMALLEST.md), [NOSE](one_scoop/NOSE.md) | printable | nothing yet |
+| How is the scoop used without any launcher? | [USE_THE_SCOOP](use_the_scoop/USE_THE_SCOOP.md), one page and a form | ready, calculated | nothing yet. Read it after the second sand morning |
+| Does a second, blind program agree on the scoop? | [SCOOP_IN_WORDS](scoop_checked/SCOOP_IN_WORDS.md), result in its [README](scoop_checked/README.md) | sums | nothing. Answer: about 30 N when it digs in, but it may only slide on top |
 | A screw that the rover sets before it drives in? | [KIT](set_before/KIT.md), sheet [TEST_SHEET](set_before/TEST_SHEET.md) | printable, 1.2 h | nothing yet. Next in line after the sand test |
 | A fork with screws and a hammer? | [ANCHOR_B](anchor_b/ANCHOR_B.md), its numbers in [HARDNESS](soil_hardness/HARDNESS.md) | drawn | nothing |
 | Does a landing drive a spike in? | [LANDING](drop_test/LANDING.md), sheet [DROP_TEST](drop_test/DROP_TEST.md) | printable, 3 h | nothing yet |
@@ -46,7 +49,7 @@ States: *idea* = text and sums. *Drawn* = the shape exists. *Printable* = a prin
 
 | Question | The paper that counts | State | What the student does |
 |---|---|---|---|
-| **One machine worth building, or none?** | [WHICH_WAY](which_way/README.md), one page: [PDF](which_way/WHICH_WAY.pdf). The sum in words: [RULES](which_way/RULES.md). What would prove it wrong: [BREAK_IT](which_way/BREAK_IT.md). Wheels measured by others: [WHEELS_MEASURED](which_way/WHEELS_MEASURED.md) | guesses pushed through a sum | nothing. It says which test decides most: small screw, then sand day |
+| **One machine worth building, or none?** | [WHICH_WAY](which_way/README.md), one page: [PDF](which_way/WHICH_WAY.pdf). The sum in words: [RULES](which_way/RULES.md). What would prove it wrong: [BREAK_IT](which_way/BREAK_IT.md). Wheels measured by others: [WHEELS_MEASURED](which_way/WHEELS_MEASURED.md). Measured while they pull: [WHEELS_WHILE_PULLING](which_way/WHEELS_WHILE_PULLING.md) | guesses pushed through a sum | nothing. It says which test decides most: small screw, then sand day |
 | Which system for a rover of 2 to 10 kg? | [SYSTEM_SUM](SYSTEM_SUM.md), as a picture: [map](system_sum/map/README.md) | idea | nothing |
 | Which system for a robot of 17 kg, and **in which order are all tests done?** | [NEXT_VERSION](NEXT_VERSION.md), section 7. What is a guess in it: [CHECK](CHECK.md) | idea | nothing |
 | How well does a small screw hold, compared with measured ones? | [hold_checked](set_before/hold_checked/README.md) | 44 pulls measured by others | nothing |
@@ -54,11 +57,13 @@ States: *idea* = text and sums. *Drawn* = the shape exists. *Printable* = a prin
 | How does a robot set its own screw? | [CONCEPT](CONCEPT.md) | drawn | nothing |
 | A launcher under 1 kg? | [ROUND2](light_launcher/round2/ROUND2.md). Its first small test: [FIRST_HOUR](light_launcher/round2/FIRST_HOUR.md). The study before it: [LIGHT_LAUNCHER](light_launcher/LIGHT_LAUNCHER.md) | drawn, first small piece printable | nothing. No spring before the police have answered |
 | The hand winch alone pulls a stuck cart? | [WINCH_RESCUE](winch_rescue/README.md), what fails first: [HANDS](winch_rescue/HANDS.md) | printable, 1.9 h, needs launcher plate 1 | nothing yet |
+| For which job is the dart best? | [WHERE_THE_DART](which_way/WHERE_THE_DART.md) | sums | nothing |
 | How far must a scoop be thrown? | [HOW_FAR](light_launcher/round2/HOW_FAR.md) | idea | nothing |
 | Stop today's launcher and take a shorter way? | [HALF_WAY](light_launcher/HALF_WAY.md) | idea | nothing before 15 January |
 | Print today's launcher faster? | [FASTER](faster_print/FASTER.md): choose "Bambu PLA Basic" if the roll says so. The plates and their order stay as in [START_HERE](../build/START_HERE.md) | printable | nothing (it is in the sheets) |
 | Settings, time and weight of each print file? | [PRINT_THESE_NEXT](faster_print/PRINT_THESE_NEXT.pdf), all files in [one zip](faster_print/Print_these_next.zip), faults found in the files: [FINDINGS](faster_print/attack/FINDINGS.md). **When** to print what: the envelopes decide, not this page | printable | in envelope 1. First the garden pieces, then the white card. After that your plan decides |
 | The first black print | [BLACK_PLASTIC](faster_print/BLACK_PLASTIC.md) | printable, 44 min | later (envelope 5) |
+| What if a long launcher print fails, and is there enough plastic? | [PRINT_DOCTOR](faster_print/doctor/PRINT_DOCTOR.pdf), six long plates cut into smaller prints; the reasons: [DOCTOR](faster_print/doctor/DOCTOR.md) | printable, not printed yet | later, with the launcher (from envelope 3 on) |
 | Does anybody need this? | [CASES](who_gets_stuck/CASES.md): 25 stuck robots, only 3 in loose soil. One page: [WHO_GETS_STUCK](who_gets_stuck/WHO_GETS_STUCK.pdf) | read from public pages | nothing. Read before you talk to judges |
 | What would have helped these 25 robots? | [WHAT_WOULD_HELP](who_gets_stuck/what_would_help/WHAT_WOULD_HELP.md) | one person's judgement | nothing. A question to think about, not a plan |
 | Moon and Mars? | [MOON_MARS](moon_mars/MOON_MARS.md), one page: [JUDGE_SUMMARY](moon_mars/JUDGE_SUMMARY.md) | idea | nothing |
@@ -72,6 +77,8 @@ States: *idea* = text and sums. *Drawn* = the shape exists. *Printable* = a prin
 | Which shot is still missing in the two films? | [SHOT_LIST](../report/rough_cut/SHOT_LIST.pdf), on the phone: `docs/report/rough_cut/shots.html`. Its letters A to N belong to the rough cuts, the numbers in the filming plan are other ones | ready | tick what is filmed |
 | What comes after January? | [YEAR_2027](../report/YEAR_2027.pdf) | read and guessed | nothing now |
 | Who did what, and when? | [LOGBOOK](../report/logbook/LOGBOOK.md), a draft | ten open questions | answer [QUESTIONS](../report/logbook/QUESTIONS.md), 20 minutes, no hurry |
+| How did we work, student and AI tools? | [HOW_WE_WORKED](../report/how_we_worked/HOW_WE_WORKED.md) | draft | later: check that it is true |
+| How is the strong black dart built, evening by evening? | [BLACK_DART_EVENINGS](../build/black_dart_evenings/README.md) | nothing printed yet | nothing yet: first the plastic dart |
 | The report | [GrappStar_Report](../report/GrappStar_Report.md) | draft | later: say it in your own words |
 | A paper for scientists | [paper](../report/paper/README.md) | draft | nothing |
 

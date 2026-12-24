@@ -32,9 +32,10 @@ def test_the_pdf_is_as_new_as_its_sheets(m):
     v, _ = m.values(); n = len(PdfReader(m.OUT).pages); assert n == len(pages.PAGES) <= 12
     import subprocess
     norm = lambda t: sorted(re.findall(r"[A-Za-z\d.]*[A-Za-z\d]", re.sub(r"(?<=[a-z])-\s*(?=[a-z])", "", t)))
-    for i, p in enumerate(pages.PAGES, 1):
-        got = subprocess.check_output(["pdftotext", "-f", str(i), "-l", str(i), m.OUT, "-"], text=True); want = norm(re.sub(r"<[^>]+>", " ", re.sub(r"</?(?:b|u)>", "", m.fill(p["title"] + " " + p["body"], v)).replace("&nbsp;", " ")))
-        left = list(norm(got)); miss = [w for w in want if not (w in left and (left.remove(w) or True))]; assert not miss, (f"page {i} of THIN_FOLDER.pdf is old, run docs/build/thin/make.py", miss[:12])
+    assert len(PdfReader(m.ONE).pages) == len(pages.ONLY) == 1
+    for f, i, p in [(m.OUT, i, p) for i, p in enumerate(pages.PAGES, 1)] + [(m.ONE, 1, pages.ONLY[0])]:
+        got = subprocess.check_output(["pdftotext", "-f", str(i), "-l", str(i), f, "-"], text=True); want = norm(re.sub(r"<[^>]+>", " ", re.sub(r"</?(?:b|u)>", "", m.fill(p["title"] + " " + p["body"], v)).replace("&nbsp;", " ")))
+        left = list(norm(got)); miss = [w for w in want if not (w in left and (left.remove(w) or True))]; assert not miss, (f"page {i} of {os.path.basename(f)} is old, run docs/build/thin/make.py", miss[:12])
 
 
 @pytest.mark.parametrize("sheet, old, new", [("BITE", "until it shows 150 g", "until it shows 200 g"), ("GAR", "Pull level, 1 cm every 2 ticks", "Pull level, 1 cm every 3 ticks"), ("CARD", "both big screws, plate, ploughs | 15 kg", "both big screws, plate, ploughs | 12 kg"), ("GAR", "Never split a round", "You may split a round"), ("SAFE", "Never the cord round a hand", "The cord may go round a hand"), ("PULL", "Stop at 3 kg", "Stop when it cracks")])
@@ -42,12 +43,18 @@ def test_it_goes_red_when_a_long_sheet_changes(m, sheet, old, new):
     f = getattr(pages, sheet); before = m.text(f); v0, _ = m.values(); assert old in before; m._text[f] = before.replace(old, new); v, bad = m.values(); assert bad or m.wrong(v) or v != v0, "nobody noticed"      # another number: the PDF is then older than the sheet, the test above is red
 
 
+def test_only_diamond_names_the_shots_of_the_short_film():
+    pytest.importorskip("PIL"); r = load("rough_cut_thin", R + "/docs/report/rough_cut/rough_cut.py"); L = sorted(chr(65 + list(r.SHOT).index(s[1])) for _, p in r.short_cut() for s in p if s[0] == r.C)
+    assert f"Film only shots {', '.join(L[:-1])} and {L[-1]}" in pages.ONLY[0]["body"].replace("<b>", "")
+
+
 def test_a_typed_number_is_caught(m): assert m.typed("Stop at 15 kg, page ~4~, [[big]] kg") == ["15"]
 
 
-def test_plain(m):
+@pytest.mark.parametrize("f", ["OUT", "ONE"])
+def test_plain(m, f):
     from pypdf import PdfReader
-    r = PdfReader(m.OUT); t = " ".join(p.extract_text() for p in r.pages); assert "\u2014" not in t and "\u2013" not in t and "@" not in t
+    r = PdfReader(getattr(m, f)); t = " ".join(p.extract_text() for p in r.pages); assert "\u2014" not in t and "\u2013" not in t and "@" not in t
     fonts = {str(f.get_object()["/BaseFont"]) for p in r.pages for f in p["/Resources"]["/Font"].values()}; assert all(re.search("Liberation-?Sans|Arial", f) for f in fonts), fonts
 
 

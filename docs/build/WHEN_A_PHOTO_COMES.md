@@ -8,7 +8,7 @@ For the AI session that gets it. The student only sends the photo. You read, ask
 |---|---|---|
 | 4, drill by hand | `drill` | 0 to 110 mm, 0 to 3 kg |
 | 6, the drill again | `drill_again`, only these lines, the first visit stays. After "too dry to say": `drill_watered` | the same |
-| 6, the nail | the program of the sheet: `docs/next_version/soil_hardness/predict.py`, table like `nail_readings_example.csv` there. It needs scipy. **Page 6 has the weight of scale and board in kg, the table wants grams (`own_g`). The program judges the whole dart, all the way in: do not answer the single drill with it. For the drill the sum on page 6 counts, and the drill decides, the rod says why** | 0 to 4.5 kg |
+| the nail, long sheet How_hard_is_the_ground (out of the plan since 24 December, page 6 has no boxes for it any more) | the program of the sheet: `docs/next_version/soil_hardness/predict.py`, table like `nail_readings_example.csv` there. It needs scipy. **The table wants the weight of scale and board in grams (`own_g`). The program judges the whole dart, all the way in: do not answer the single drill with it. For the drill the sum on the sheet counts, and the drill decides, the rod says why** | 0 to 4.5 kg |
 | 8, garden form | `garden`, day two `garden_two` | 0 to 15 kg |
 | 9, does the small scoop bite | `drops` | Y, N or empty. A line that ends at 8 Y or at 3 N is finished |
 | "Wheel test 1", the small cart in salt | `salt` | 5 to 650 g |

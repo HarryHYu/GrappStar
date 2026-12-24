@@ -8,7 +8,7 @@
 
 | In the calendar | What you do behind this door | Have ready |
 |---|---|---|
-| The drill again | 10 tries at 45 degrees with 150 g and 10 flat **with 50 g**; rod test on the same spots (NAIL_TEST). **After the first 5 leaning tries each time once only pressed, not turned** (last page of `BITE_TEST`, 6 minutes) | a nail 4 mm thick, point filed flat; board. Print spare stick and spare screw, not the four drill ends |
+| The drill again | 10 tries at 45 degrees with 150 g and 10 flat **with 50 g**. **After the first 5 leaning tries each time once only pressed, not turned** (last page of `BITE_TEST`, 6 minutes) | Print spare stick and spare screw, not the four drill ends |
 | Garden, first morning | garden pull test, rounds 1 to 6: 18 pulls. Do not skip it: your drill goes in, this test says what the ground can hold | garden plate, spares |
 | Garden, second morning | garden pull test, rounds 7 to 12: 18 pulls, 1.5 h. Rain: one day later | second form |
 | The small screw | as the sheet says. It is the other way to hold a rover | First_week.zip, folder sheets, file Small_screw |
@@ -28,6 +28,8 @@
 **For the competitions, in your own words.** The facts you now have: how often it went in, with how much push, how much it held. Ask yourself: what did we not know before, and what did the soil answer? Never "the anchor works": one drill in a hand is not an anchor.
 
 **The film** needs no motor: shots A to N are enough. Shot C shows only what is really printed, the four keys are enough. Shot I, your best failure: a stone, a broken piece, a wrong guess. None at all? Leave it out and say so.
+
+**Only one of the two fits, garden or sand?** Then sand: it decides if any machine is worth building. The garden does not say anything about that ([WHAT_IS_EACH_TEST_WORTH](../WHAT_IS_EACH_TEST_WORTH.md)). Want to know **why** the drill goes in or not? The nail on the kitchen scale, sheet `05_How_hard_is_the_ground`: about 45 minutes, not in the plan any more.
 
 **Where the sheets are.** Here: rod test `05_How_hard_is_the_ground`. Garden pull test `07_Garden_test_form` and `08_Garden_day_step_by_step`. Safety card for all of them: folder 1_NOW_the_first_three_days, file 03_Small_tests_card_read_before_you_pull. Sand test: folder 3_NEXT_dart_and_winch, file 8_Sand_test_two_mornings and 9_Sand_days_step_by_step. Dart dry and leg by hand: folder 3_NEXT_dart_and_winch, file 1_The_dart_in_one_evening. Drill with its motor (T1) and ONE_MOTOR: folder 6_LATER_the_real_dart_and_the_rover, file 3_One_drill_in_the_soil and 4_One_motor_turns_the_plastic_dart. **Any battery: first the battery card (folder 4_LATER_motor_side, file 4_Battery_card), an adult beside you. Never a battery cell in the plastic dart.** Print files: `Print_these_next.zip`. **The dates are in your calendar page: https://claude.ai/artifact/KvsHZYmqf85m4P4q1DJeeL . The calendar's day counts.** No calendar at hand? The order in the table holds.
 

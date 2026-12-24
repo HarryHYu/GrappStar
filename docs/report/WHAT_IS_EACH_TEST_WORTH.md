@@ -49,6 +49,8 @@ G = the share itself is a guess, not played.
 
 ## What to leave out before 15 January
 
+**Decided on 24 December, before any test:** points 1 to 4 yes. Point 5 no: three more if-rules on a form that may be printed already, simple wins. New sum of hours: [PLAN_HOURS](PLAN_HOURS.md).
+
 1. **Page 9, lines A and C. Do line B first and only that.** A alone would have said print in 2 of 100. It is about a thrown scoop, and that is no longer planned.
 2. **Page 6, the nail.** Interesting, decides nothing.
 3. **Page 6, ten more tries at door HALF.** The door cannot move. One reason to do them anyway: "of 10" is a better number in a text than "of 3".

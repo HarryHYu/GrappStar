@@ -571,16 +571,16 @@ def test_ribs(tmp_path, pairs, want):
     assert small(tmp_path, "S8", rows)["verdict"] == want
 
 
-@pytest.mark.parametrize("k, want", [(dict(air30=8), "strong"), (dict(air30=7), "few"), (dict(air30=7, hand=8), "lies"), (dict(air30=7, hand=7), "few"), (dict(air30=7, hand=7, coins=8), "weak"), (dict(air30=7, hand=7, coins=7), "no"), (dict(hand=10), "few"), (dict(air100=10), "few")])
+@pytest.mark.parametrize("k, want", [(dict(air30=8), "few"), (dict(hand=8), "strong"), (dict(hand=7), "no"), (dict(air30=7, hand=8), "strong"), (dict(air30=8, hand=7), "no"), (dict(air30=7, hand=7, coins=8), "no"), (dict(hand=10), "strong"), (dict(coins=10), "few"), (dict(air100=10), "few")])
 def test_does_the_small_scoop_bite(tmp_path, k, want):
     rows = [dict(material="salt", start=s, nr=str(i + 1), guess="5", bite="yes" if i < n else "slid") for s, n in k.items() for i in range(10)]
     assert small(tmp_path, "S9", rows)[0]["next"] == want
 
 
-@pytest.mark.parametrize("k, want, say", [(["y" * 8], "strong", "8 of 8 bitten so far, that is enough"), (["y" * 7], "few", "7 of 7 bitten so far, still open"), (["nnn"], "few", "0 of 3 bitten. 3 misses, 8 of 10 cannot be reached"), (["yyyynyyn"], "few", "6 of 8 bitten so far, still open"),
-                                          (["nyyyyyyyny"], "strong", "8 of 10 bitten"), (["nnn", "yyyyyyynny"], "lies", "8 of 10 bitten"), (["nnn", "nnyn", "yyyyyyyy"], "weak", "8 of 8 bitten so far, that is enough"), (["nnn", "nnn", "nn"], "few", "0 of 2 bitten so far, still open"), (["nnn"] * 3, "no", "0 of 3 bitten. 3 misses, 8 of 10 cannot be reached")])
+@pytest.mark.parametrize("k, want, say", [(["y" * 8], "strong", "8 of 8 bitten so far, that is enough"), (["y" * 7], "few", "7 of 7 bitten so far, still open"), (["nnn"], "no", "0 of 3 bitten. 3 misses, 8 of 10 cannot be reached"), (["yyyynyyn"], "few", "6 of 8 bitten so far, still open"),
+                                          (["nyyyyyyyny"], "strong", "8 of 10 bitten"), (["yyyyyyynny", "nnn"], "strong", "8 of 10 bitten"), (["nnyn", "yyyyyyyy", "yyyyyyyy"], "no", "1 of 4 bitten. 3 misses, 8 of 10 cannot be reached"), (["nn", "nnn", "nnn"], "few", "0 of 2 bitten so far, still open")])
 def test_a_line_of_drops_ends_early(tmp_path, k, want, say):
-    rows = [dict(material="salt", start=s, nr=str(i + 1), guess="5", bite="yes" if c == "y" else "slid") for s, l in zip(("air30", "hand", "coins"), k) for i, c in enumerate(l)]
+    rows = [dict(material="salt", start=s, nr=str(i + 1), guess="5", bite="yes" if c == "y" else "slid") for s, l in zip(("hand", "air30", "coins"), k) for i, c in enumerate(l)]
     a = small(tmp_path, "S9", rows)[0]
     assert a["next"] == want and next(q["say"] for q in a["lines"] if q["start"] == a["row"] or len(k) == 1) == say
 
@@ -588,7 +588,7 @@ def test_a_line_of_drops_ends_early(tmp_path, k, want, say):
 def test_stopping_early_never_changes_the_answer():
     """all 1024 rows of ten: cut off where the page says stop, the answer is that of all ten"""
     for m in range(1024):
-        l = [dict(material="salt", start="air30", nr=i + 1, bite="yes" if m >> i & 1 else "slid", date="2000-01-01", left_out="no") for i in range(10)]
+        l = [dict(material="salt", start="hand", nr=i + 1, bite="yes" if m >> i & 1 else "slid", date="2000-01-01", left_out="no") for i in range(10)]
         cut = next(n for n in range(1, 11) if A.do_s9(l[:n])[0]["lines"][0]["over"])
         assert (A.do_s9(l[:cut])[0]["next"], A.do_s9(l[:cut])[0]["row"]) == (A.do_s9(l)[0]["next"], A.do_s9(l)[0]["row"])
 

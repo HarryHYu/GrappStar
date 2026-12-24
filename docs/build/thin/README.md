@@ -41,17 +41,17 @@ The same thing said in how many of the 29 long sheets, and on how many thin page
 |---|---|---|
 | Drill by hand | mm after 10 and after 20 turns, moist or dry, what happened at the pull, point whole | mm at 40 turns, "going", kg where it is pulled |
 | Garden | place, jar (two numbers), speed, thumb test in words, kg of the 2 litres | slip number, kg, how it ended, order, soil, last rain |
-| Rod in the soil | the ring at 100 mm, the place | 30 and 60 mm at 10 spots, own weight, pulled out at 3 spots |
+| Rod or nail in the soil | all of it, since 24 December: no decision needs it | nothing |
 | Four drill ends | the whole short page, since 24 December: envelope 2, sheet 10 has the form | nothing |
 | Cart in salt | all of it: no later step uses it | nothing |
-| Small scoops | all pulls with grams, the drops from 1 m | ten drops, and if needed ten and ten by hand: Y or N |
+| Small scoops | all pulls with grams, the drops from 1 m | ten tries laid down by hand, line B: Y or N. Only that line decides. Dropped (A) and with coins (C) stand below, for fun |
 | Sand | kg at the end, place, sand depth, dry days | highest kg, how it ended, wheels, weight |
 
 ## What got lost, on purpose
 
 1. Sand: the kilos at the end of a pull and the half speed pulls. **The pulls with wheels turned by a helper are back in since 24 December:** they decide if a machine for a 3 kg rover is possible ([DOES_IT_DECIDE.md](../../review/attack_beginner/DOES_IT_DECIDE.md)).
 2. Drill in the bed with 300 g (3 tries). No door needs it.
-3. Rod: hardness at 100 mm. The drill is only 6 cm long.
+3. The rod or nail, all of it, since 24 December. The drill decides, the rod only says why. The long sheet NAIL_TEST stays.
 4. Salt: whether another shape beats the scoop, and the small cart, blocked against turning. Three readers played the evening: both cost the time of the only part that decides ([THE_SALT_EVENING.md](../../review/attack_beginner/THE_SALT_EVENING.md)).
 5. Garden: the jar test, the soil sample, the thin rod and the litre of soil in the break (new since tonight, 10 minutes), rounds 13 to 15 straight up, the third morning after "not decided".
 6. All our own guesses beside the forms. They stay in the long sheets, dated before the first test. The student writes his own guess first.
@@ -81,7 +81,7 @@ Programs, not people. Each had only the twelve pages and one home: a parent who 
 | 5 | Drill needed on the 24th, support still on | page 4 |
 | 4 | "20 minutes" were 90, then empty lines and no door | page 4 says 1 to 2 hours, the rest another day |
 | 4 | Cart printed for a rainy day, or although a pram was there | only with a fixed sand day, and no toy, no pram |
-| 4 | The nail: "do it later", never done | in the break of the first garden morning |
+| 4 | The nail: "do it later", never done | out of the plan since 24 December: it decides nothing ([WHAT_IS_EACH_TEST_WORTH](../../report/WHAT_IS_EACH_TEST_WORTH.md)). The long sheet stays |
 | 3 | 9 of 12 rounds: is that something? | send them, say how many |
 
 Played again afterwards, once with both competitions and once with only Diamond: organiser asked on day one, both garden mornings done in the first, both sand mornings and one garden morning in the second. Left as it is: whoever has only one adult at home needs a second person to read the films.

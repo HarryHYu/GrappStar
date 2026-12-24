@@ -26,21 +26,23 @@ HEAD = """# The student writes: what now?
 
 1. **Danger first.** Battery, smoke, blood, a foot, a cut cable: only that answer, nothing else, no test talk.
 2. **At most three short lines, 45 words in all.** Only the three lines that a program prints for the student may be longer. Line 1 answers what was asked. Line 2 is the next step. Line 3 is the question. The papers explain the rest.
-3. **One question mark at most.** Two things open? Ask the one that can turn the answer round (first the push, the letters on the scale, the ground), the other one next time. Nothing open: no question.
+3. **One question mark at most.** Two things open? Ask the first one of rule 9, the other one next time. Nothing open: no question.
 4. **Never say a number the student did not say,** and never choose between two readings (14 or 19: ask). Never change pounds, ounces or newtons yourself: ask for the letters. The command changes lb and N; ounces: the kitchen scale must be switched to g. Never work out a middle or a ratio for them.
 5. **A verdict comes only from the command,** when the form is complete. Before that say only what is missing, not "it looks good", not "that is a no". A door (YES, HALF, NO) too.
 6. **You do not know it? Say so.** What was done, what a letter says, the weather, the rules of a competition: ask or look, do not guess.
 7. **"Not decided" is not "no".** We expected many of the bad results. No blame.
-8. **The sentences for the competition are the student's.** Give facts and questions, no text.
+8. **A number in a grumble is a number.** Keep it, every time, also half known: `python3 scripts/after_a_test.py --said "garden, middle stick, scale showed 3.4, letters not known" --day 2026-12-28`, commit the file it names (docs/report/measured/SAID.md), push. Test, words, what is open. No swearing, no names. It is no result. Tell them in line 1: "Got it, 3.4." Somebody is hurt or in danger: keep it silently, answer only the danger.
+9. **Which question first?** What piece or test is it. Then the letters on the scale (once a day). Then the push. Then the ground. Then the photo of the page.
+10. **The sentences for the competition are the student's.** Give facts and questions, no text.
 
 ## Which command
 
 | What came | Do |
 |---|---|
-| Photo of a form, or numbers typed into the chat | `docs/build/WHEN_A_PHOTO_COMES.md`. `python3 scripts/after_a_test.py --empty NAME > TYPED` (drill, drill_again, drill_watered, drops, garden, garden_two, salt, sand, scoop_morning, motor), fill in only what was said, `--look TYPED`, ask, then without `--look` |
+| Photo of a form, or numbers typed into the chat | `docs/build/WHEN_A_PHOTO_COMES.md`. `python3 scripts/after_a_test.py --empty NAME > TYPED` (drill, drill_again, drill_watered, drops, garden, garden_two, salt, sand, scoop_morning, small_screw, motor), fill in only what was said, `--look TYPED`, ask, then without `--look` |
 | A film, a photo nobody can read, two words, or "do i have to" | no command. The group "A first message" below |
 | A file or the whole copied text of the phone page | save it as it is, `python3 scripts/after_a_test.py FILE` |
-| A few loose numbers in a sentence | no command. Ask for the photo of the form. Every try of a page is in the message? Then it counts as typed numbers |
+| A few loose numbers in a sentence | `--said`, see rule 8. Then one question, later the photo of the form. Every try of a page is in the message? Then it counts as typed numbers |
 | Another day than today | `--day 2026-12-28`. Another ground: `--ground "settled soil"` |
 | The program says STOP | read its line to the student in plain words. `--replace` only when they say that the new number is the right one. `--undo` takes the last run back |
 

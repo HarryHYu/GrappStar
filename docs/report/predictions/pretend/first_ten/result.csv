@@ -1,0 +1,15 @@
+id,low,high,chance,measured,tries,word,times,PRETEND
+EXPECT-ordinary-150-A,4,61,90,7.0,3,inside,1.0,PRETEND
+EXPECT-ordinary-150-B,10,61,70,7.0,3,"outside, less",0.7,PRETEND
+EXPECT-ordinary-1000-A,41,61,60,23.0,3,"outside, less",0.5609756097560976,PRETEND
+EXPECT-ordinary-1000-B,61,61,45,23.0,3,"outside, less",0.3770491803278688,PRETEND
+EXPECT-wrongway-A,3,8,45,5.0,3,inside,1.0,PRETEND
+EXPECT-wrongway-B,5,14,50,5.0,3,inside,1.0,PRETEND
+GARDEN-thick_stick-settled_soil,1.5,11.0,65,8.4,12,inside,1.0,PRETEND
+GARDEN-long_screw-settled_soil,1.1,11.0,60,6.5,12,inside,1.0,PRETEND
+GARDEN-middle_stick-settled_soil,1.2,9.4,65,7.1,12,inside,1.0,PRETEND
+GARDEN-long_screw_by_middle_stick-settled_soil,0.8,1.5,65,0.91,12,inside,1.0,PRETEND
+FLAT-ordinary-150-A,4,61,80,6.0,3,inside,1.0,PRETEND
+FLAT-ordinary-150-B,10,61,80,6.0,3,"outside, less",0.6,PRETEND
+DRILLPULL-1000,0.6,3,60,0.3,3,"outside, less",0.5,PRETEND
+DOOR-yes,0,0,63,0.0,1,inside,1.0,PRETEND

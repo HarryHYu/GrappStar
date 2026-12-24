@@ -119,7 +119,7 @@ CALCULATED from guesses, nobody has pulled ([four_rounds.py](../../next_version/
 
 ## Pages 11 and 12 as they were sent, played by three more readers
 
-24 December 2026, on paper, kilos invented (truth of the invented day: middle T 1.2, push 0.8, together 2.0). Minutes and effects in kg are GUESSED by the readers. **Pages not changed, they are frozen.** Only what changes the verdict or hurts:
+24 December 2026, on paper, kilos invented (truth of the invented day: middle T 1.2, push 0.8, together 2.0). Minutes and effects in kg are GUESSED by the readers. **All these words went onto the pages in the evening of the same day.** Only what changes the verdict or hurts:
 
 | What | Who | Effect | Fewest words |
 |---|---|---|---|
@@ -132,3 +132,23 @@ CALCULATED from guesses, nobody has pulled ([four_rounds.py](../../next_version/
 | Tape instead of pins: page 12 speaks only of pins | the toy truck | one wheel stays locked, T too high | "Tape: count four open." |
 
 Two came to 2.0 kg, "possible", the third could not finish the sum without a push. Everything ended between 9:40 and 9:45. Fine: the push table, the stop numbers, lb on page 11, the time.
+
+## One trench, page 12 written new: three more readers
+
+24 December 2026, on paper, the same invented kilos. One student, one hurried student, one helper who was not at the practice. All minutes and effects GUESSED. Both students came to 2.0 kg, "possible", and both wrote "12 cm of dry sand over damp sand". The scale on lb, sorting, both on "one", eight pulls in one trench: clear to all.
+
+| What | Happened? | What is different now |
+|---|---|---|
+| Dry top thrown onto the damp heap | to the hurried one | "Dry top aside first" |
+| The trench took 40 minutes, not 20 | to both | "20 to 40 minutes" |
+| Stirred only on top in three of eight pulls. Once the spade bit into the damp floor | to the hurried one | the words about stirring are bold, "down to its floor, not into it" |
+| "Felt a push?" Turning always feels like pushing | doubt in six of six pulls | "You shoved the cart forward?" |
+| "Face away" can mean: turn your back | could happen | "eyes on the sticks, head beside them, not above" |
+| Scale goes dark while four pins come out. "Cord tight" stores a tug | could happen | pins out, cord slack, scale on, cord straight, near 0 |
+| Cart not weighed | to the hurried one | "Weigh it. Too much? Pour water out" on page 11 |
+| New helper: a dry run needs a smooth floor and a table leg, the beach has none | to the new helper | practise three times, push 0.7 and "guess". The dry run at home afterwards |
+| "To the front": how far? | to the new helper | "to 2 o'clock" |
+
+**Clock with the trench** (CALCULATED from guesses, four_rounds.py, first round later by the trench). Of 100 mornings six rounds are done in 100 with 20 minutes, 99 with 40. Helper one hour late as well: six in 73 or 27, four in 97 or 84.
+
+These last words were not played again.

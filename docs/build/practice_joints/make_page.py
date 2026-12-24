@@ -133,7 +133,7 @@ FRONT = f"""<h1>Practise joints on the board that is already dead</h1>
 <p>It beeps already? For this pair only your eye counts: you must see <b>bare board between the two pads.</b> Picture: which joint goes where.</p></div></div>
 <p><b>Pull:</b> lift a bottle on a string once, feel it. Then hold the board and pull that hard with your hand. <b>Beep:</b> one probe taped to the wire's far end, the other on the <b>metal of the pad at the board's edge,</b> not on the solder. Wiggle the wire: no break in the beep. <b>Silent</b> means: silent, unless this pair beeped before. Pictures 4 to 8 and A to C are cut through the board: <b>dark</b> = board, <b>black</b> = ring of the pad, <b>light grey</b> = solder.</p>
 {table([
-    ["<b>1. Wire end,</b> middle wire<br>solder flows into it", tin(0), tin(1), tin(2), "Slides through a hole of the board without force. You see the strands"],
+    ["<b>1. Wire end,</b> middle wire<br>solder flows into it", tin(0), tin(1), tin(2), "<b>No copper thread cut, none stands off</b> (magnifier). Else new end. <b>Three good ends in a row,</b> then joint 2"],
     ["<b>2. Wire to wire,</b> joint 1 and one more middle wire, side by side", splice(0), splice(1), splice(2), "Pull: <b>1 litre.</b> Beep from end to end, wiggle"],
     ["<b>3. Wire to paper clip,</b> middle wire. Like a motor tab. Scratch the clip, count 3", clip(0), clip(1), cap(clip(2), "plastic melted: too long"), "Pull: 1 litre. Beep: wire to clip. Solder will not stick: scratch more"],
     ["<b>4. In a hole,</b> middle wire<br>pad D6, at the corner", hole(0), hole(1), hole(2), "Pull: <b>half a litre.</b> Beep: wire to pad. D6 to D5: silent"],
@@ -143,7 +143,7 @@ FRONT = f"""<h1>Practise joints on the board that is already dead</h1>
     ["<b>8. A bridge on purpose</b><br>thin wires in D4 and D5. Then a drop across both. Take it away", cap(bridge(0), "2nd: taken away, silent"), cap(bridge(1), "1st: the drop, it beeps"), cap(bridge(2), "a hair left: still a bridge"), "To take it away: clean tip, pull it once through between them. Look with the phone, zoomed in"],
 ], HEAD)}"""
 
-BACK = f"""<h1>Now the three that go wrong most often</h1>
+BACK = f"""<h1>Now the three hardest places of the dart</h1>
 <p>They come from our own check of the dart's wiring. The pads are <b>the same ones</b> as on the real board, so the real one is your second time. Pull and beep as on side 1.</p>
 {table([
     ["<b>A. Thin wire between two others</b><br>thin wires in D0, D1, D2. The middle one last<br><br><b>In the dart:</b> wires 33, 34, 35", three(0), three(1), three(2), "Pull each: half a litre. Beep: each wire to its own pad. D0 to D1 and D1 to D2: silent, <b>also while you wiggle</b>"],
@@ -158,15 +158,17 @@ BACK = f"""<h1>Now the three that go wrong most often</h1>
 <ul><li><b>Three times yes: good enough, go on.</b> It need not be pretty. Dull is no fault by itself: solder without lead is always a bit dull. Look at the edge.</li>
 <li><b>One no: do it again.</b> Heat it once more with a little fresh solder. Still no: wire out, new end. Pad gone: take a spare pad, D3 or D7.</li>
 <li><b>A beep alone proves nothing.</b> A cold joint beeps too, until the dart lands. That is why you pull and wiggle.</li></ul>
+<p><b>What fails most:</b> guides for beginners name too little heat (the ball, the dark ring) and too much solder (it runs to the neighbour). We add copper threads cut while the skin came off: no beep finds them. Practise them in joints 4 and 5, 8, and 1. No time for a full evening? Do these four, then A.</p>
+<p class="stop"><b>The honest stop.</b> The same joint says no <b>three times</b>, or two hours are over: iron off, that is all for tonight. <b>The second evening ends the same way? Then ask an adult who can solder</b> to do the dart's joints. You read every name aloud, cut the wires, pull, and do all the meter tests. That half saves the boards.</p>
 <p class="stop"><b>May I solder the dart now?</b> Yes, if A, B and C each got three times yes, <b>and C needed at most two tries.</b> Else once more: wires out as in joint 7, holes clean, new pieces of wire. Not sure: photo of the joint from the side, and ask.</p>"""
 
 
 def build():
     css = CSS + """.page{padding-top:7mm!important}h1{font-size:17pt!important}.jt td{vertical-align:middle;padding:.4mm 1.2mm}.jt td:nth-child(1){width:46mm}.jt td:nth-child(5){width:46mm}.jt td:nth-child(n+2):nth-child(-n+4){width:33mm;text-align:center}
 .j{width:100%;height:var(--j);font-family:'Liberation Sans';display:block}.cap{font-size:.84em;line-height:1.05;text-align:center}.fetch .j,.fetch .map{height:15mm;width:100%}.map{width:100%;height:38mm;font-family:'Liberation Sans'}.big3 td{padding:.8mm 1.2mm}
-.two{display:flex;gap:4mm}.two>div{flex:2.1}.two>div:first-child{flex:1}.pairs td{text-align:center}.pairs .e td{height:5.5mm}.jt.big3 td:nth-child(1),.jt.big3 td:nth-child(5){width:38mm}.jt.big3 td:nth-child(n+2):nth-child(-n+4){width:36mm}.big3 .j{height:21mm}"""
+.two{display:flex;gap:4mm}.two>div{flex:2.1}.two>div:first-child{flex:1}.pairs td{text-align:center}.pairs .e td{height:5.5mm}.jt.big3 td:nth-child(1),.jt.big3 td:nth-child(5){width:38mm}.jt.big3 td:nth-child(n+2):nth-child(-n+4){width:36mm}.big3 .j{height:17mm}"""
     side = lambda b, n, f, g, j: f'<section class="page" style="--f:{f};--g:{g};--p:15mm;--j:{j}">{b}<div class="foot"><span>Practise joints. All pictures are drawn. The pulls are guesses: 1 litre = 1 kg</span><span>docs/build/practice_joints, page {n} of 2</span></div></section>'
-    html = f'<!DOCTYPE html><html lang="en"><meta charset="utf-8"><title>Practise joints</title><style>{css}</style><body>{side(FRONT, 1, "8.7pt", "1mm", "11.2mm")}{side(BACK, 2, "10.4pt", "2mm", "21mm")}</body></html>'
+    html = f'<!DOCTYPE html><html lang="en"><meta charset="utf-8"><title>Practise joints</title><style>{css}</style><body>{side(FRONT, 1, "8.6pt", ".9mm", "10.8mm")}{side(BACK, 2, "9.6pt", "1.6mm", "18mm")}</body></html>'
     assert "\u2014" not in html and "\u2013" not in html
     js = """const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage();await p.goto('file://'+process.argv[2]);
 const r=await p.evaluate(()=>[...document.querySelectorAll('.page')].map(s=>Math.round((s.querySelector('.foot').getBoundingClientRect().top-Math.max(...[...s.children].filter(e=>e.className!='foot').map(e=>e.getBoundingClientRect().bottom)))*25.4/96)));

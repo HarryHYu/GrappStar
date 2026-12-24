@@ -41,7 +41,7 @@ def stop_contact(out, pod, stop, sgn_side=1):
     lo_, hi_ = Im.bounds[0] - 2.0, Im.bounds[1] + 2.0                      # round 3: work on the stop part's faces near the contact only (the full
     keep_ = ((st.triangles_center > lo_) & (st.triangles_center < hi_)).all(1)   # frame mesh made closest_point run out of memory)
     st = trimesh.Trimesh(st.vertices, st.faces[keep_], process=False); st.remove_unreferenced_vertices()
-    pts = np.vstack([trimesh.sample.volume_mesh(Im, 8000) for _ in range(6)])      # (round 3: in batches: one 60000 call ran out of memory)
+    pts = np.vstack([trimesh.sample.volume_mesh(Im, 8000, seed=s) for s in range(20)])      # the same points in every run, and enough of them: 6 batches of other points gave 197 to 199 N on the stop, 60 give 198 (round 3: in batches: one 60000 call ran out of memory)
     _, _, tri = trimesh.proximity.closest_point(st, pts)
     n = st.face_normals[tri][:, [0, 2]]; n /= np.maximum(np.linalg.norm(n, axis=1)[:, None], 1e-9)
     r = pts[:, [0, 2]] - piv

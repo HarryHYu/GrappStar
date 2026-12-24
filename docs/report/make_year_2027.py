@@ -25,7 +25,7 @@ HOURS = [
 WAYS = [
  ("A. The drill bites", "Question for the year: how often does it get in, and what does it hold beside a plough of the same mass?", [
   ("7 March", "One drill on its motor has had 10 tries in each of two soils, all filmed, all in the table."),
-  ("18 April", "The plastic dart, laid down by hand, has been drilled in and pulled 10 times beside the plough, stopping at 4 kg."),
+  ("18 April", "The black dart (no battery cell goes into the plastic one), laid down by hand, has been drilled in and pulled 10 times beside the plough, stopping at 4 kg."),
   ("18 July", "Report and logbook are written in your own words and lie with the adult who hands them in."),
   ("About 10 November", "Report and logbook from July, checked once more, are in the national fair. (Day guessed: in 2026 it was 11 November.)")]),
  ("B. The drill fails, the 10 cm screw holds", "Question: how deep does a small screw get with the push of a small rover, and does it hold more there than a plain stick, equally deep?", [

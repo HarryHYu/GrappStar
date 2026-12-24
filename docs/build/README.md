@@ -13,7 +13,7 @@
 | the black dart | [evening by evening](black_dart_evenings/README.md) |
 | one motor on a cable | [one_motor](one_motor/README.md) |
 | wires | [ELECTRONICS_BUILD.md](ELECTRONICS_BUILD.md). The launcher's on the screen: [wire_guide_launcher.html](wire_guide_launcher.html). Its motor's thick wires: [MOTOR_LEAD.pdf](MOTOR_LEAD.pdf). First [practise joints](practice_joints/README.md), [flags for the wires](wire_flags/README.md), [electronics evenings](ELECTRONICS_BENCH.pdf) |
-| the Jetson for the first time | [JETSON_FIRST.pdf](JETSON_FIRST.pdf), then [how well its webcam sees](EYE_TEST.pdf), [what that means](EYE_MEANS.pdf), and a second evening: [slip, live](SLIP_EVENING.pdf) |
+| the Jetson for the first time | [JETSON_FIRST.pdf](JETSON_FIRST.pdf), then [how well its webcam sees](EYE_TEST.pdf), and only after this first measurement: [what it means](EYE_MEANS.pdf) and a second evening, [slip, live](SLIP_EVENING.pdf) |
 | the first battery | not before every tick on [BEFORE_THE_FIRST_BATTERY.pdf](BEFORE_THE_FIRST_BATTERY.pdf) |
 | help when something is wrong | the help page [fix_it.html](fix_it/fix_it.html), download it and open it in a browser. How it is made: [README](fix_it/README.md) |
 | tests of the whole machine | [TEST_PLAN.md](TEST_PLAN.md), all numbers: [TEST_NUMBERS.md](TEST_NUMBERS.md) |

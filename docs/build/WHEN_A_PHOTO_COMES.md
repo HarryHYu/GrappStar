@@ -66,6 +66,8 @@ The last line only when every answer is in. A test that is not finished may be g
 - More than three boxes to ask? Do not send a long list: ask for a new photo, straight from above, or once more for `ruler --read`.
 - **Tried with three invented photos** (`docs/build/photos/make_eye_photos.py`), one fresh reader: 75 pushes, no wrong number typed, 10 asked, 3 of them had to be asked. This list was made better afterwards and not tried again.
 
+- **Round 1 is finished? Now send him two more pages,** not sooner: `docs/build/EYE_MEANS.pdf` (what his numbers are good for: tell him his row) and `docs/build/SLIP_EVENING.pdf` (the second evening, good for the film).
+
 **9. "Slip, live" (SLIP_EVENING)** works the same way: first ask for `start.py slip --read`. Only the column "Ruler, cm" stands nowhere but on the paper: add a column `ruler_cm` to his table, then `python3 jetson_smart/smart_rover/slip_read.py FILE`. The ruler numbers must be read as in 2 to 4.
 
 **Never:** repair a number, or leave one out because it looks odd. Write why something happened, what the student felt or learned, or one sentence of a competition text. Say "it works" or "the first". Put a name, a face or an address into the project.

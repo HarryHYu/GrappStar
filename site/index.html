@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>GrappStar</title>
+<title>GrappStar, a student project: an anchor that a stuck rover throws for itself</title>
 <meta name="claude:search" content="The home page of GrappStar, a student engineering project: a rover throws an anchor dart on a rope, the dart screws itself into the ground and the rover winches itself out. Scrolling plays the whole mission as a 3D film. It looks like a cut through the ground, with low sun, soil and an orange rope. Also a product story page or an interactive explainer.">
-<meta name="description" content="A small dart on a rope and the launcher that throws it, meant to let a stuck rover pull itself out. Designed and simulated, first parts in print, not yet fired.">
+<meta name="description" content="A student project, nothing tested in soil yet: a small dart on a rope and the launcher that throws it, meant to let a stuck rover pull itself out. Drawn and simulated, first parts in print.">
 <meta name="theme-color" content="#141210">
 <link rel="icon" href="media/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/fonts.css">
@@ -36,21 +36,25 @@
   </div>
   <ol class="chaps">
     <li id="start"><picture><source media="(max-aspect-ratio:3/4)" srcset="media/film-hero-tall.webp" width="780" height="1688"><img class="still" src="media/film-hero.webp" alt="The dart: a black tube as long as a hand, with two ground screws folded along its sides" width="1920" height="1080" fetchpriority="high"></picture><div class="cap first">
-      <h1>The anchor a stuck rover throws for itself</h1>
-      <div class="under"><p class="lead">A driver with a stuck car walks out with a rope and an anchor. A robot has nobody who can. So our robot throws a dart that screws itself into the ground, and then winches itself out. That is the plan.</p>
-      <div><div class="links"><button class="btn hot" type="button" data-play>Play the film</button><a class="btn line" href="#numbers">Skip to the numbers</a></div>
-      <p class="small state">Designed and simulated. The first parts are printing. Nothing has been fired yet.</p></div></div></div></li>
+      <div><h1>The anchor a stuck rover throws for itself</h1>
+      <p class="state"><b>A student project, nothing tested in soil yet.</b> Only drawn and simulated.</p></div>
+      <div class="under"><p class="lead">A driver with a stuck car walks out with a rope and an anchor. A robot has nobody who can. So our plan is a robot that throws a dart that screws itself into the ground, and then winches itself out.</p>
+      <p class="lead new"><b>New, as far as we know:</b> a thrown anchor that screws itself in, lets go again and is wound home.</p>
+      <div><div class="links"><button class="btn hot" type="button" data-play>Play the film</button><a class="btn line" href="#ask">Will it hold?</a></div></div></div></div></li>
+    <li id="ask"><img class="still" src="media/photo-earth.webp" alt="Close up: an orange drill with crumbs of earth on its thread, its point in brown clods" loading="lazy"><div class="cap">
+      <h2>Will it hold? Nobody knows yet</h2>
+      <p>In our example a slipping 20 kg rover needs a pull of about 1.7 kg, dug in far more. By our sums the dart should hold about 4 kg in moist garden soil, but half a kilogram in dry sand. And only if the drills get in: in most settled soils they may not.</p>
+      <p class="fact">First test: one drill, turned by hand. <a href="next.html#first">What we test first</a></p>
+      <p class="why">All calculated. <a href="#hold">The numbers for each soil</a></p></div></li>
     <li id="load"><img class="still" src="media/film-load.webp" alt="The dart lying in the rail of the launcher, between the springs, the rope tight behind it" loading="lazy"><div class="cap">
       <h2>The dart sits in the launcher</h2>
-      <p>It weighs about as much as a full cup of tea. The rope runs dead straight from the drum, through the sled, to a post inside the dart's tail. No pulley, no bend.</p>
-      <p class="fact">160 mm long, 255 g by the drawing</p></div></li>
+      <p>160 mm long and 255 g by the drawing, about as much as a full cup of tea.</p></div></li>
     <li id="draw"><img class="still" src="media/film-draw.webp" alt="The sled drawn back against the springs" loading="lazy"><div class="cap">
       <h2>One motor draws the springs</h2>
-      <p>A gear pulls the sled back in 24 small steps. After each step the motor turns back a little and winds up the rope that went slack.</p>
-      <p class="fact">About a minute, up to 15 joules</p></div></li>
+      <p>The same motor winds in the rope later. <a href="launcher.html">How the gears do it</a></p></div></li>
     <li id="shot"><img class="still" src="media/film-shot.webp" alt="The dart leaving the launcher" loading="lazy"><div class="cap">
-      <h2>The gear runs out of teeth</h2>
-      <p>Only 27 of its 40 teeth reach the sled. When the gap comes round, the sled is free and the springs throw the dart. Only a person gives the order. It could still go off by itself, so nobody ever stands in front.</p>
+      <h2>The springs let go</h2>
+      <p>Only a person gives the order. Machines can fail, so nobody ever stands in front.</p>
       <p class="fact">7.2 metres a second with three springs, calculated</p></div></li>
     <li id="flight"><img class="still" src="media/film-flight.webp" alt="The dart in the air with the rope behind it" loading="lazy"><div class="cap">
       <h2>The rope keeps the nose forward</h2>
@@ -83,7 +87,7 @@
 <section class="shot low">
   <picture><source media="(max-width:640px)" srcset="media/photo-hero-tall.webp" width="1080" height="1920"><img src="media/photo-hero.webp" alt="The dart holds in dark, crumbly soil, both orange drills in the ground. A tight rope runs back to the blue launcher, far away and out of focus" width="1920" height="1080" loading="lazy"></picture>
   <div class="in"><h2>As long as a hand</h2>
-    <p class="lead">160 mm, 255 g by the drawing. It flies, stands up, screws itself in, holds, lets go and comes home.</p>
+    <p class="lead">160 mm, 255 g by the drawing. It is meant to fly, stand up, screw itself in, hold, let go and come home.</p>
     <p style="margin-top:18px"><a class="go" href="dart.html">Look inside the dart</a> <a class="go" href="films.html" style="margin-left:26px">See the films</a></p></div>
   <p class="made">Rendered from the drawings, not a photograph</p>
 </section>
@@ -98,10 +102,10 @@
   <svg class="draw throws" role="img" aria-label="Side view to scale of a rover and three calculated throws: 1.7 metres with one spring, 3.5 with two and 4.8 with three. The highest point is 1.25 metres."></svg><noscript><p class="capn">This drawing needs JavaScript. It shows: Side view to scale of a rover and three calculated throws: 1.7 metres with one spring, 3.5 with two and 4.8 with three. The highest point is 1.25 metres.</p></noscript>
 </section>
 
-<section class="band topsoil ground">
+<section class="band topsoil ground" id="hold">
   <div class="in">
-    <div class="head"><h2>Hollow figures are calculated. Solid ones are real.</h2>
-      <p class="lead">Every test that gets done will fill one in. Most of ours are still hollow, and we would rather show that than hide it.</p></div>
+    <div class="head"><h2>What we know, and what we only calculated</h2>
+      <p class="lead">Hollow bars and figures are calculated, solid ones are real. Most of ours are still hollow. Every test that gets done will fill one in. <a href="next.html#first">What we test first</a></p></div>
     <h3 style="margin-bottom:20px">What the ground should hold, on a luggage scale</h3>
     <div class="holds" id="holds"><noscript><ul><li>Settled, moist garden soil: about 38 N, somewhere between 20 and 60</li><li>Freshly dug garden bed: about 17 N, somewhere between 10 and 28</li><li>Damp sand: about 14 N, somewhere between 8 and 25</li><li>Dry sand: about 6 N, somewhere between 3 and 14</li></ul></noscript></div>
     <p class="capn" style="margin:18px 0 0"><b>Calculated, never tested. The hold counts only if the drills get into the ground,</b> and that is the open question. Hollow bars show how unsure we are, the tick is the best guess. In dry sand a simple plough is far better than our dart, once it has been dragged about 60 cm to dig itself in. In settled soil we do not know yet, and that is the experiment.</p>

@@ -32,9 +32,9 @@ PLATES = [("A_PPA-CF_real", "PPA-CF", ["frame", "righting_leg", "tail_plate",   
           ("C_PETG_case", "PETG", ["cover_belly", "cover_top", "hatch"]), ("D_TPU_nose_clamps", "TPU", ["nose", "cell_pad_1", "cell_pad_2"]),
           ("E_PLA_augers", "PLA", ["drill_leg_L_auger", "drill_leg_R_auger"])]
 if any(p["name"] == "contact_bridge" for p in J["parts"]):      # round 11: the new soft parts on the soft plate, the key alone (PLA), the drills in black (the same file in PLA for dry tries)
-    PLATES[2] = ("D_TPU_nose_clamps", "TPU", ["nose", "cell_pad_1", "cell_pad_2", "contact_bridge", "cell_ring_1", "cell_ring_2", "camera_dummy"])
+    PLATES[2] = ("D_TPU_nose_clamps", "TPU", ["nose", "cell_pad_1", "cell_pad_2", "contact_bridge", "cell_ring_1", "cell_ring_2", "spring_collar", "camera_dummy"])
     PLATES[3] = ("E_PLA_augers", "PPA-CF", PLATES[3][2]); PLATES.append(("K_PLA_key", "PLA", ["on_key"]))
-    ORI.update({"contact_bridge": None, "cell_ring_1": RM(math.pi / 2, Y), "cell_ring_2": RM(math.pi / 2, Y), "camera_dummy": RM(math.pi / 2, Y), "on_key": None})
+    ORI.update({"contact_bridge": None, "cell_ring_1": RM(math.pi / 2, Y), "cell_ring_2": RM(math.pi / 2, Y), "spring_collar": RM(math.pi / 2, Y), "camera_dummy": RM(math.pi / 2, Y), "on_key": None})
 rep = dict(printer="Bambu X2D (256 x 256 bed assumed)", infill="100 % for every part and material (the builder 20 Dec 2026)", notes=__doc__.split("\n")[1:], parts={}, plates={})
 def place(MS, names, bed=250.0, gap=6.0):
     out, x, y, row = {}, 0.0, 0.0, 0.0
@@ -93,7 +93,7 @@ for p in J["parts"]:
                            orient=p.get("orient", ""), brim_mm=8 if n in ("cover_top", "cover_belly", "frame") else (5 if n in ("righting_leg", "drill_leg_L_auger", "drill_leg_R_auger") else 0))
     if n in ("cover_top", "cover_belly"): rep["parts"][n]["supports"] = "none (prismatic, standing on its tail end); 8 mm brim: tall and 1.2 thick"
 # round 5: the two leg couplers are the same shape and the part meant to give first (0.1 g): plate B carries two spares
-SPARE = {"A_PPA-CF_real": {"leg_coupler_spare_1": "leg_coupler_L", "leg_coupler_spare_2": "leg_coupler_L"}}
+SPARE = {"A_PPA-CF_real": {"leg_coupler_spare_1": "leg_coupler_L", "leg_coupler_spare_2": "leg_coupler_L"}, "K_PLA_key": {"on_key_spare": "on_key"}}          # round 11: a key with a broken finger still switches on but no longer protects, so two
 LAY = {n: (x, y) for n, x, y in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "one_plate37.json")))}      # checked by pack37_one.py
 GAPS = {"C": 20.0, "D": 9.0, "E": 14.0, "K": 9.0}
 if "contact_bridge" in MS:      # drawn squeezed in the dart, printed at its full height

@@ -156,7 +156,7 @@ def answer(good, P=()):
     return Q, "between" if (t, m) == ("less", "more") else "yes" if m == "more" else "no" if t == "less" else "muddle"
 def decide(good, P):
     """the two steps: (questions, garden, step, the pulls that were used, all lines that were used, what to say about it)"""
-    up_to = lambda v: [p for p in v if p["round"] <= STEP1]; main = [p for p in P if p["piece"] in THREE]; more = sorted({p["round"] for p in main if p["round"] > STEP1}); top = max([p["round"] for p in main if p["round"] <= STEP1] or [0]); Q, kind = answer(up_to(good), up_to(P)); said = [f"There are only {top} rounds so far. The answer counts after round {PLAN}: go on, also if it looks clear now."] if top < PLAN else []
+    up_to = lambda v: [p for p in v if p["round"] <= STEP1]; main = [p for p in P if p["piece"] in THREE]; more = sorted({p["round"] for p in main if p["round"] > STEP1}); top = len({p["round"] for p in main if p["round"] <= STEP1}); Q, kind = answer(up_to(good), up_to(P)); said = [f"There are only {top} rounds so far. The answer counts after round {PLAN}: go on, also if it looks clear now."] if top < PLAN else []
     if kind == "muddle" and top >= PLAN:
         on, w = A.goes_on(*Q); said.append(f"Not decided after round {PLAN}. {w[:1].upper() + w[1:] or 'Too few usable rounds'}. " + ("Half way or more: 8 more rounds are worth it." if on else "Under half way: stop.")); kind = kind if on else "stop"
     if kind != "muddle" or not more: 
@@ -177,7 +177,7 @@ def sentences(good, P, Q):
     pr = A.prediction()["pieces"]; k = []
     for d in (1, 2, 3):
         v = middle(good, "long screw", d); s = sorted({p["soil"] for p in good if day(p) == d and p["piece"] == "long screw"})
-        if v and len(s) == 1 and sum(day(p) == d and p["piece"] == "long screw" for p in good) >= A.ENOUGH: b = pr["long_screw"][A.SOILS[s[0]]]; lo, hi = b["low"] / A.G, b["high"] / A.G; k.append(f"{v:.1f} kg on day {('one', 'two', 'three')[d - 1]} in {s[0]} (calculated before: {b['best'] / A.G:.1f}, range {lo:.1f} to {hi:.1f}: {'inside' if lo <= v <= hi else 'our sums were wrong'})")
+        if v and len(s) == 1 and sum(day(p) == d and p["piece"] == "long screw" for p in good) >= A.ENOUGH: b = pr["long_screw"][A.SOILS[s[0]]]; lo, hi = b["low"] / A.G, b["high"] / A.G; k.append(f"{v:.1f} kg on day {('one', 'two', 'three')[d - 1]} in {s[0]} (calculated before: {b['best'] / A.G:.1f}, range {lo:.1f} to {hi:.{1 if hi < 9.95 else 0}f}: {'inside' if lo <= v <= hi else 'our sums were wrong'})")
     left = sum(p["piece"] in THREE and not p["kg"] for p in P); lim = sum(p["end"] == "limit" for p in ok)
     return [f"In one garden we pulled three printed pieces level out of the ground, {len(ok)} usable pulls, {full} rounds with all three pieces.", ask(q, "a stick as wide as the whole screw"), ask(m, "a stick as thick as its core"),
             "The middle pull of the long screw was " + " and ".join(k) + "." if k else "For a middle pull of the long screw we have fewer than 5 pulls on each day.",

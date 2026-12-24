@@ -11,7 +11,7 @@
 - **So "it does not hold in a lawn" is no loss for a planetary rover. It is a loss for a garden, farm or delivery robot.** Choose the first and say so.
 - **The trap may be loose while the ground round it is firm.** This speaks against us, and I had not expected it. Spirit's left wheels sat in soft sand in a small hidden crater, its right wheels on firmer ground [1]. Opportunity's sand ripple was only 2.5 m wide [2]. An anchor thrown 4 to 5 m can fly over the soft place and land where it does not bite.
 
-**Make the anchor for:** dry, loose sand, with a rover of **about 4 kg if its wheels are dead, and perhaps 7 to 19 kg if its wheels turn slowly** while the winch pulls. Not for lawn, clay, snow or rock.
+**Make the anchor for:** dry, loose sand, with a rover of **about 4 kg if its wheels are dead, and perhaps 7 to 19 kg if its wheels turn slowly** while the winch pulls. (19 kg if the middle of our guess is right, 9 kg if two numbers of others are.) Not for lawn, clay, snow or rock.
 
 **First rule of every rescue: turn the wheels slowly while the winch pulls.** About as fast as the line comes in (4 to 8 cm a second at the rim), never fast: spinning wheels dig the rover deeper. If the motors cannot turn, let the wheels roll free if that is possible.
 - That it helps against locked wheels: fairly sure, about 85 %. On loose test soil a driving rover pushed itself with 25 to 27 % of its weight (measured [31]), while a locked wheel *cost* 84 to 97 % (measured [33]). And Opportunity came out by its own slowly turning wheels.
@@ -99,19 +99,19 @@ It works if number 2 beats number 1 by the rule on the sheet: in all 5 rounds, a
 - **Sand, dead wheels:** one **locked** wheel, 17 cm high and 4 cm wide, dragged slowly through dry silica sand: 7, 11, 15 and 24 N under 0.8, 1.3, 1.7 and 2.5 kg. That is **0.84 to 0.97 times its weight (measured** [33], read off its figures by me). It had sunk only 2 to 4.5 cm. **Dug in to the axles needs more.** How much more is calculated: [PULL_SECOND_OPINION.md](PULL_SECOND_OPINION.md). I took its numbers. For 60 kg I used the share of 30 kg, a guess.
 - **The sentence to use:** "With wheels that do not turn, a small rover in dry sand needs roughly 0.7 to 1.2 times its weight. One wheel alone was measured at 0.9 (Fujiwara 2020). A whole small rover: nobody, as far as we found." Dug in to the axles it can be more, that is why the table goes higher: our sums say up to about 2, never measured.
 - **Why not simply 0.9:** that was one wheel in fresh sand. Four wheels run in two tracks, and nobody we found has measured the second locked wheel in the track of the first. A whole NASA rover of 400 kg that held itself with two standing wheels pulled 33 to 37 % of its weight (**measured** [34]). Add 2.5 % for rolling its other axle and divide by the half of the weight that stood on the standing wheels: **0.71 to 0.79 of their load (calculated,** I redid the sum). Two weak spots: the half is assumed, and those wheels were still holding, not dragged along, and not dug in. So it is more a lower end.
-- **Sand, turning wheels:** mostly judgement, from the same page. No measurement on a dug in rover.
-- **The old 0.57:** one car bogged on purpose, 1605 kg of pull for about 2840 kg [29]. A jerk with a stretchy rope, the weight an estimate, and nobody says whether its own wheels helped. It lies between dead and turning. My mistake was to call it "wheels dead".
+- **Sand, turning wheels:** mostly judgement, from the same page. No measurement on a dug in rover. **Careful: 0.6.** Two numbers of others lie above our middle: 0.57 (a car pulled out with a jerk while its driver drove) and 0.6 (an army rule, for tracks in mud, not for wheels). Single wheels in laboratories lie at our middle or under it. All of them: [PULL_TO_WEIGHT.md](../../report/PULL_TO_WEIGHT.md).
+- **The old 0.57:** one car bogged on purpose, 1605 kg of pull for about 2840 kg [29]. A jerk with a stretchy rope, the weight an estimate, and its driver **drove forward** at that moment (the [same magazine in 2025](https://unsealed4x4.com.au/the-science-of-sand-driving-in-your-4wd/)). So it is a number for a car **with** its own drive. *Corrected on 24 December: here stood that nobody says so.* My mistake was to call it "wheels dead".
 - For scale: a cart rolling freely on a loose test soil needed only 0.05 (**measured**) [31]. Being dug in is what costs.
 - Snow 0.21: polar robot driving in soft snow (**measured**) [21]. Wet soil: a rule of thumb for trucks, no measurement [32]. All other values are guessed. **Wet soil and snow may have the same mistake in them:** nobody has checked them for locked wheels.
 
 **What a pull can free in level loose sand, dug in to the axles:**
 
-| Pull | Wheels dead | Wheels turning slowly |
-|---|---|---|
-| 40 N, today's limit in the program | 3 kg (1 to 5) | 14 kg (5 or more) |
-| **55 N, our scoop** (30 to 90 N, simulated) | **4 kg (2 to 7)** | **19 kg (7 or more)** |
-| 75 N, the rival plough (measured by its makers in dry beach sand after 60 cm of dragging) | 6 kg (3 to 10) | 26 kg (10 or more) |
-| 150 N | 13 kg (7 to 19) | 51 kg (19 or more) |
+| Pull | Wheels dead | Wheels turning slowly | Careful, at 0.6 of the weight |
+|---|---|---|---|
+| 40 N, today's limit in the program | 3 kg (1 to 5) | 14 kg (5 or more) | 7 kg |
+| **55 N, our scoop** (30 to 90 N, simulated) | **4 kg (2 to 7)** | **19 kg (7 or more)** | **9 kg** |
+| 75 N, the rival plough (measured by its makers in dry beach sand after 60 cm of dragging) | 6 kg (3 to 10) | 26 kg (10 or more) | 13 kg |
+| 150 N | 13 kg (7 to 19) | 51 kg (19 or more) | 25 kg |
 
 *Withdrawn on 24 December: 7, 13 and 27 kg for 40, 75 and 150 N.* The mass is everything that moves, launcher included. **A 60 kg rover with dead wheels is out of reach** for any anchor in our plans.
 

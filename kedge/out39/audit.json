@@ -29,8 +29,8 @@
   32.4,
   22.0
  ],
- "printed_cm3": 100.1,
- "printed_g_solid_PLA": 120.7,
+ "printed_cm3": 100.16,
+ "printed_g_solid_PLA": 120.8,
  "printed_g_by_material": {
   "PPA-CF": 94.9,
   "PETG": 15.5,
@@ -60,9 +60,9 @@
   "leg_coupler_R_up": {},
   "cap_R": {},
   "contact_spring_in": {},
-  "contact_bridge_up": {},
-  "cell_1_up": {},
-  "jst_charge": {},
+  "contact_bridge_in": {},
+  "cell_2_up": {},
+  "jst_loop": {},
   "leg_handle_L_cap": {},
   "leg_handle_L_countersunk": {},
   "leg_handle_R_cap": {},
@@ -77,8 +77,9 @@
   "cap_L": {},
   "drill_leg_R": {},
   "contact_spring_up": {},
-  "cell_2_back": {},
-  "camera_dummy_out": {},
+  "contact_bridge_up": {},
+  "cell_1_up": {},
+  "jst_charge": {},
   "hatch_fwd": {},
   "deck2": {},
   "cell_pad_1_up": {},
@@ -88,9 +89,9 @@
   "leg_coupler_R_out": {},
   "drill_leg_L": {},
   "jst_plug": {},
-  "contact_bridge_in": {},
-  "cell_2_up": {},
-  "jst_loop": {}
+  "spring_collar_up": {},
+  "cell_2_back": {},
+  "camera_dummy_out": {}
  },
  "launcher_zones": {
   "folded_bbox": [
@@ -122,9 +123,9 @@
    "ok": true
   }
  },
- "mass_g": 252.5,
+ "mass_g": 252.6,
  "cg_folded_mm": [
-  81.73,
+  81.72,
   0.08,
   1.16
  ],

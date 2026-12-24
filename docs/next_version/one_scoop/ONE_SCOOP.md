@@ -78,6 +78,8 @@ It prints standing, so the layers lie across the arm and across the blade. Allow
 
 ## 5. The test
 
+**Changed on 24 December, before any drop:** the big piece now waits for [ten drops of the small sharp scoop](../which_way/DOES_IT_DIG_IN.md) (42 minutes): does it bite? And it is now printed from [`middle_scoop_sharp_PLA.3mf`](../scoop_edge/EDGE.md), 4.4 hours, 118 g, with an edge that needs no file. The quick piece below only answers how a scoop lands. That matters for throwing, not for a scoop laid down by hand.
+
 **One page: TEST_SHEET.pdf.** First the **quick piece** (1.35 hours, 27 g, same shape at 58 % of the size): ten drops from 1 m on loose ground, nose taped. In the simulation it behaves like the big one (70 % against 71 %). Only if it passes, print the middle one and pull it five times with a filed edge. **Dead if** the nose is down in 5 or fewer of 10 drops, or if it averages under 4.3 kg in dry sand. That is the rival's hold for each gram. If 70 % is right, there is still about 1 chance in 7 that it gets only 5 or fewer by bad luck. We keep the rule anyway. **Passed: 8 or more of 10. With 6 or 7 do ten more: 15 of all 20 must be a yes, or it is dead** (changed on 24 December, before any drop: with "7 of 10 passes" a scoop that works only 5 times in 10 got through in 17 of 100 cases, now in 6, `docs/report/paper/RULES_CHECKED.md`). **So our own guess of 70 % passes in only about half of all tries.** That is meant: the big piece costs 4.4 hours.
 
 **Before anybody throws it** (rules from `docs/safety/THROWN_POINTS.md`, branch helper/moon-mars). At 7 m/s it has 3.5 J on a nose of about 0.02 cm2, that is about 170 J/cm2, and more once the edge is filed (CALCULATED). Rubber rounds went through skin from about 33.

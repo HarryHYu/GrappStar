@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Will my rover get stuck in dry sand?</title>
+<style>
+body{font:17px/1.4 system-ui,Arial,sans-serif;color:#111;background:#fff;margin:0 auto;padding:12px;max-width:460px}h1{font-size:22px;line-height:1.2;margin:0 0 4px}p{margin:8px 0}
+label{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:7px 0}input{font:inherit;width:92px;box-sizing:border-box;padding:8px;border:2px solid #555;border-radius:6px;text-align:right}
+fieldset{border:0;padding:0;margin:8px 0;display:flex;gap:8px}fieldset label{flex:1;justify-content:center;border:2px solid #555;border-radius:6px;padding:9px 4px;margin:0;gap:6px}input[type=radio]{width:auto;margin:0}
+#out{border:3px solid #111;border-radius:8px;padding:10px 12px;margin:12px 0}#out b{font-size:24px;line-height:1.2;display:block}#out p{margin:5px 0}.g{background:#cfe8cf}.y{background:#ffe9b0}.r{background:#f6c4bd}.n{background:#eee}
+.s{font-size:15px;color:#333}</style></head><body>
+<h1>Will my rover get stuck in dry sand?</h1>
+<p class="s">Sums from wheel tests that others published. <b>We have not tested any of it.</b></p>
+<form id="f" onsubmit="return false">
+<label for="d">Wheel height, cm <input id="d" inputmode="decimal" value="10" autocomplete="off"></label>
+<label for="w">Wheel width, cm <input id="w" inputmode="decimal" value="5" autocomplete="off"></label>
+<label for="m">Weight of the rover, kg <input id="m" inputmode="decimal" value="4" autocomplete="off"></label>
+<label for="k">Number of wheels <input id="k" inputmode="numeric" value="4" autocomplete="off"></label>
+<fieldset><label><input type="radio" name="r" id="r0" checked> smooth</label><label><input type="radio" name="r" id="r1"> with ribs</label></fieldset></form>
+<div id="out" class="n" aria-live="polite">This page needs JavaScript. The sheet WHEELS_IN_SAND.pdf has the same numbers.</div>
+<p class="s"><b>Ribs:</b> about 24, straight across, 5 % of the wheel's height (5 mm on 10 cm). <b>It spins and hardly moves?</b> Stop at once, then straight back in the same track.</p>
+<p class="s">Loose dry sand only. Not wet sand, mud, grass, stones, soft tyres, or a belly that touches the ground. One rule, fitted to 18 published wheel tests. Done with the help of an AI tool, checked by no expert. How to test your own rover, and all sources: WHEELS_IN_SAND.pdf.</p>
+<script>
+/* made by calculator.py from sums.py, do not edit. Each row: form, smooth, ribs 3 %, ribs 10 %, slope. The first two are fitted to all wheels, the page shows the lower one */
+const FITS = [["root", 0.2361786925, 0.3973307018, 0.4483203481, 0.1345582617], ["log", 0.08850706297, 0.2448543034, 0.3072671333, 0.07834912702], ["root", 0.3339403081, 0.4723722883, 0.5614884885, 0.2516789946], ["log", 0.0773122994, 0.2159114665, 0.3126005926, 0.1031576601]], SAND = 14700.0, TESTED = [[0.4880992959, 2.221253823], [0.4796483835, 7.55]];
+function push(c, D, b, ribs, kg) {
+  const load = kg * 9.81 / (SAND * b / 1000 * (D / 1000) ** 2), q = .02 / .07, s = ribs ? c[2] + (c[3] - c[2]) * q : c[1];
+  return s - c[4] * (c[0] === "root" ? Math.sqrt(load) : Math.log(load));
+}
+/* D, b in mm, kg on one wheel. Slope in degrees, rounded as on the sheet; lowest and highest: all four fits and their largest error */
+function answer(D, b, ribs, kg) {
+  const deg = p => Math.atan(Math.max(p, 0)) * 180 / Math.PI, all = FITS.map(c => push(c, D, b, ribs, kg)), p = Math.min(all[0], all[1]);
+  const L = kg / (b / 100 * (D / 100) ** 2), t = TESTED[ribs ? 1 : 0];
+  return { slope: 5 * Math.round(deg(p) / 5), low: Math.round(deg(Math.min(...all) - 0.068)), high: Math.round(deg(Math.max(...all) + 0.068)),
+    tested: D >= 100 && D <= 330 && kg >= 1.5 && kg <= 8.2 && L >= t[0] && L <= t[1] };
+}
+if (typeof document !== "undefined") {
+  const $ = i => document.getElementById(i), num = i => { const s = $(i).value.trim().replace(",", "."); return /^\d*\.?\d+$|^\d+\.$/.test(s) ? parseFloat(s) : NaN; };
+  const show = () => {
+    const D = num("d"), b = num("w"), m = num("m"), k = num("k"), o = $("out"), bad = (t) => { o.className = "n"; o.textContent = t; };
+    if (!(D >= 4 && D <= 40)) return bad("Wheel height: a number from 4 to 40 cm.");
+    if (!(b >= .5 && b <= 30)) return bad("Wheel width: a number from 0.5 to 30 cm.");
+    if (!(m >= .2 && m <= 50)) return bad("Weight of the rover: a number from 0.2 to 50 kg.");
+    if (!(k >= 2 && k <= 12 && k % 1 === 0)) return bad("Number of wheels: 2 to 12.");
+    const a = answer(D * 10, b * 10, $("r1").checked, m / k), c = a.slope >= 10 ? "g" : a.slope >= 5 ? "y" : "r";
+    o.className = c;
+    o.innerHTML = "<b>" + { g: "Green: it goes", y: "Yellow: slowly, on level sand only", r: "Red: it may dig itself in on level sand" }[c] + "</b><p>" + (a.slope ? "It should just climb about <strong>" + a.slope + " degrees</strong>" : "It should climb <strong>no slope</strong>") +
+      ". It could be anything from " + a.low + " to " + a.high + ".</p><p>" + (a.tested ? "Close to wheels that somebody has tested." : "<strong>Worked out, not tested:</strong> nobody we found has tested a wheel like this one.") + "</p><p class=s>" + (Math.round(m / k * 100) / 100) + " kg on each wheel.</p>";
+  };
+  $("f").addEventListener("input", show); show();
+}
+</script></body></html>

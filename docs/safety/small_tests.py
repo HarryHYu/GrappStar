@@ -33,7 +33,8 @@ def rows():
     turned = find(s, r"Stop at ([\d.]+) kg, because the helper is near")
     short, long = find(k, r"Pull with ([\d.]+) kg at most, with the long point ([\d.]+) kg")
     push = find(d, r"Never push harder than ([\d.]+) kg")
-    r = [("Drill by hand", f"push **{push} kg**, no pulling", "the sharp point in your other hand"),
+    out = find("drill_bite/PULL_IT_THERE.md", r"Stop at ([\d.]+) kg,")
+    r = [("Drill by hand", f"push **{push} kg**, pull out **{out} kg**", "the sharp point in your other hand"),
          ("Garden, thick stick, both big screws, plate, ploughs", f"**{' or '.join(top)} kg**", "**not small:** piece or cord flies, you fall backwards"),
          ("Garden, thin stick and dart's drill", f"**{small} kg**, drill without a nail **{nail} kg**", "the piece snaps, a splinter"),
          ("Garden, the two fork screws", f"**{fork} kg**, with steel rods **{rods} kg**", "the same"),

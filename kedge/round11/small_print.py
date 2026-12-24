@@ -5,8 +5,8 @@ H = os.path.dirname(os.path.abspath(__file__)); K = os.path.dirname(H); sys.path
 from cleanmesh import whole, write_3mf
 from tools import stage_kit as SK
 OUT = K + "/pack_v39/print_now"; os.makedirs(OUT, exist_ok=True)
-PL = {"round11_try_today_soft_pieces_TPU": ("TPU", 3, [("soft_bridge", 0, 0), ("soft_bridge", 0, 26), ("soft_ring", 22, 0), ("soft_ring", 22, 26), ("soft_ring", 48, 26), ("camera_dummy", 50, 0)]),
-      "round11_try_today_hard_pieces_PLA": ("PLA", 0, [("battery_box", 0, 0), ("on_key", 56, 0), ("tail_cover", 0, 30), ("dummy_cell", 56, 34)]),
+PL = {"round11_try_today_soft_pieces_TPU": ("TPU", 3, [("soft_bridge", 0, 0), ("soft_bridge", 0, 26), ("soft_ring", 22, 0), ("soft_ring", 22, 26), ("soft_ring", 48, 26), ("spring_collar", 72, 27), ("camera_dummy", 50, 0)]),
+      "round11_try_today_hard_pieces_PLA": ("PLA", 0, [("battery_box", 0, 0), ("on_key", 56, 0), ("tail_cover", 0, 30), ("dummy_cell", 56, 34), ("on_key", 82, 0)]),
       "round11_dummy_cell_alone_PLA": ("PLA", 0, [("dummy_cell", 38, 28)])}
 def one(n):
     mat, brim, L = PL[n]; P = {}

@@ -26,7 +26,7 @@ md = f"""# Pull it there: what does the drill hold where it stopped?
 4. Pull **level, low and slowly,** about 5 seconds. Film the scale. Write the **highest** number.
 5. **Stop at 3 kg,** or when the drill has moved 2 cm. Write what happened. Then a new spot.
 
-**Time left?** Do the same after the 3 tries with 1 kg. There the drill should sit deeper, and that tells the most.
+**Did it stop before 5 cm at 150 g? Then this is not extra:** do the same after the 3 tries with 1 kg. There the drill should sit deeper, and that tells the most.
 
 | Try | Depth, mm | Highest, kg | What happened | Point whole? |
 |---|---|---|---|---|
@@ -55,4 +55,4 @@ md = f"""# Pull it there: what does the drill hold where it stopped?
 """
 if __name__ == "__main__":
     picture(); open(D + "/PULL_IT_THERE.md", "w").write(md); import sheet
-    sheet.CSS = sheet.CSS.replace("font:9.9pt/1.29", "font:9.6pt/1.25").replace("height:16pt", "height:15pt") + 'img[src*="pull.png"]{width:70%}'; sheet.pdf("PULL_IT_THERE")
+    sheet.CSS = sheet.CSS.replace("font:9.8pt/1.28", "font:9.6pt/1.25").replace("height:16pt", "height:15pt") + 'img[src*="pull.png"]{width:70%}'; sheet.pdf("PULL_IT_THERE")

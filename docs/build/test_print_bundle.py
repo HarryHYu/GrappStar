@@ -23,10 +23,16 @@ def test_the_check_finds_a_wrong_number(monkeypatch):
     assert any("01a_" in q for q in B.quick())
 
 
-def test_what_must_wait_lies_in_the_wait_folder():
-    for p in json.load(open(os.path.join(B.OUT, "list.json")))["plates"]:
-        top = p["folder"].split("/")[0]
-        assert top in ("", "wait") and (top == "wait") == (p["nr"] > sum(not l[1] for l in B.L)), p["file"]
+def test_three_groups_in_this_order():
+    P = json.load(open(os.path.join(B.OUT, "list.json")))["plates"]; g = [B.group(p) for p in P]
+    assert g == sorted(g) and [p["tag"] for p in P if B.group(p) == 0] == ["1a", "2", "3"], "the first group is what the first two weeks need"
+    for p in P: assert p["folder"].split("/")[0] in ("", "wait", "after_15_January") and (B.group(p) != 1 or "/" in p["folder"]), p["file"]          # behind "wait" stands the result
+    assert not any("wheels_and_scoops" in p["file"] for p in P) and {"01a_garden_first_three.3mf", "01b_garden_other_six.3mf", "02_small_screw_and_key.3mf", "03_white_card.3mf"} <= {p["file"] for p in P}
+
+
+def test_every_file_opened_from_the_other_side():
+    """one closed body for each part, on the bed, right printer, plate and plastic, no support"""
+    for p in json.load(open(os.path.join(B.OUT, "list.json")))["plates"]: assert B.inside_faults(p)[0] == []
 
 
 def test_nobody_is_sent_to_the_long_screw_plate():

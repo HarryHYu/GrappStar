@@ -30,7 +30,7 @@
   "errors": []
  },
  "D_TPU_nose_clamps": {
-  "time_h": 0.94,
+  "time_h": 0.95,
   "grams": 10.2,
   "supports": false,
   "errors": []
@@ -48,8 +48,8 @@
   "errors": []
  },
  "K_PLA_key": {
-  "time_h": 0.05,
-  "grams": 0.4,
+  "time_h": 0.09,
+  "grams": 0.8,
   "supports": false,
   "errors": []
  },

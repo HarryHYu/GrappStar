@@ -4,7 +4,7 @@
 
     python3 scripts/after_a_test.py FILE
 
-FILE is what the phone page saved ("Send all results" or "Save the table"), with whatever name the phone gave it. A filled table from `testkit/templates` or `first_numbers/paper` is fine too. It says five plain sentences: what I got, what came out, what it means, what we guessed before, what comes next. Then it keeps the file, writes report, plan and logbook lines, and compares with our guesses.
+FILE is what the phone page saved ("Send all results" or "Save the table"), with whatever name the phone gave it. A filled table from `testkit/templates` or `first_numbers/paper` is fine too. It begins with three lines for the student. Then five plain sentences: what I got, what came out, what it means, what we guessed before, what comes next. Then it keeps the file, writes report, plan and logbook lines, and compares with our guesses.
 
 | | |
 |---|---|
@@ -12,9 +12,12 @@ FILE is what the phone page saved ("Send all results" or "Save the table"), with
 | Only look first | `--look FILE` writes nothing |
 | "I already have another number" | It stops and changes nothing. The new one is right? `--replace` |
 | The day is not in the file (sand) | `--day 2027-01-03` |
+| Garden pulls: is my number normal? | At its end it names two more commands. They draw your middle pulls beside pulls that others measured. It does not run them, because `--undo` could not take them back |
 | The PDF of the report too | `--pdf` |
 
-**Afterwards open** `docs/report/measured/FACTS.html`: the plan now, the sentences, the lines for the logbook, and three questions for you.
+**The numbers come as a photo of a filled page?** First [WHEN_A_PHOTO_COMES.md](../docs/build/WHEN_A_PHOTO_COMES.md): how to read it, what to ask back, and `--empty drill`, the empty table for each paper page.
+
+**Afterwards open** the page FACTS.html. The command says where it lies. On it: the plan now, the facts you may use now, the picture "Is it normal?", the sentences, the lines for the logbook, and three questions for you.
 
 ## What it must never write
 

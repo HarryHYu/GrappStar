@@ -8,8 +8,8 @@ Step-by-step wiring, soldering, flashing, first power-on and bench tests for the
 3. **The rover side** (section 6): the Jetson Orin Nano, its power, the RC832 video receiver and USB capture for the
    dart camera, and the network links to the base and the dart.
 
-**Dart: which body do you have?** Look at its round tail cover from behind, belly down. **No slot** beside the narrow white socket: the plastic test body. It gets the
-two small motors only and **never a battery cell**. **A slot:** the new body (round 11). Picture and the way from there: section 4.0.
+**Dart: which body do you have?** Only the **strong black body** (printed from `round11_strong_black_parts_PPA-CF`) ever gets battery cells. Every other body is the plastic test body: it gets the
+two small motors only and **never a battery cell**. The slot in the tail cover is no proof: the small plate has a cover with a slot for the plastic body too. Section 4.0.
 
 Electronics only. The printed parts have their own guides (`base/stages/` for the base, the run sheet in `kedge/pack_v38` for the dart).
 Where a step depends on a printed part, it names the page.
@@ -187,15 +187,17 @@ round. "Seen from the LEFT" means the nose points to your right. Every document 
 
 ### 4.0 First question: which body do you have?
 
-Hold the round cover of the tail in front of you, belly down. Look to the right of the narrow white socket's opening.
+**First the plastic, then the slot.** Which file was the big body printed from? Only `round11_strong_black_parts_PPA-CF` (rough, black, PPA-CF) makes the body that may get cells. Then hold the round cover of the tail in front of you, belly down, and look to the right of the narrow white socket's opening.
+
+**A slot alone proves nothing:** the new cover from the small plate has it, and it fits on the plastic body. The file 3_dart_test_build_PLA has it too.
 
 ![Which body do you have](electronics/which_body.png)
 
 | You see | Your body | What you do now |
 |---|---|---|
-| **no slot** on the right | **PLASTIC TEST BODY** (the big plate you have printed) | only the motors: section **4.0 A**. **Never a battery cell in this body:** a hard landing opens its battery contact, and its cells do not go in from above without force |
-| **a slot** beside the narrow socket | **NEW BODY (round 11)** | everything: steps D1 to D17 in 4.6. Where you read "**NEW BODY**", do the step N in section **4.12** as well |
-| no tail cover yet, or not sure | stop | ask. Do not solder anything into a body before you know |
+| any plastic but the strong black one (PLA), **with or without a slot** | **PLASTIC TEST BODY** (the big plate you have printed) | only the motors: section **4.0 A**. **Never a battery cell in this body:** a hard landing opens its battery contact, and its cells do not go in from above without force |
+| the **strong black body** and **a slot** beside the narrow socket | **NEW BODY (round 11)** | everything: steps D1 to D17 in 4.6. Where you read "**NEW BODY**", do the step N in section **4.12** as well |
+| strong black but no slot, no tail cover yet, or not sure | stop | ask. Do not solder anything into a body before you know |
 
 **One thing, three names:** ON plug, loop plug, shorting plug. It is always the small white plug with 2 holes and a wire loop. It switches the dart on.
 
@@ -333,7 +335,7 @@ VIN+ to VIN-; WiFi access point `KEDGE`, password `grappstar`, address 192.168.4
 |---|---|---|
 | `1` pods down | seen from the dart's LEFT side (nose to your right), the deploy N20 stub turns **ANTICLOCKWISE**, and the pods swing the drills from lying back along the flanks to pointing down and aft | swap wires 39 and 40 at DRV#1 AOUT1 / AOUT2 |
 | `2` leg out | seen from the LEFT, the leg N20 stub turns **CLOCKWISE**: the leg lifts off the tail and swings over the nose | swap wires 41 and 42 at DRV#1 BOUT1 / BOUT2 |
-| `3` drills in | both augers screw in. Seen from the arm (motor) end looking toward the tip: **LEFT auger (left-hand flights) ANTICLOCKWISE, RIGHT auger (right-hand flights) CLOCKWISE**. | both wrong: swap wires 37 and 38 at DRV#2 AIN1 / AIN2. Only one wrong: swap that drill's own two leads on AOUT1 / AOUT2 |
+| `3` drills in | both augers screw in. Seen from the arm (motor) end looking toward the tip: **LEFT auger (left-hand flights) ANTICLOCKWISE, RIGHT auger (right-hand flights) CLOCKWISE**. | **both wrong: first count the dimples** (one = left drill, two = right: a drill fits on the wrong arm too). Exchanged: change the drills, no wire. Dimples right: swap wires 37 and 38 at DRV#2 AIN1 / AIN2. Only one wrong: swap that drill's own two leads on AOUT1 / AOUT2 |
 
 The direction is set by the leads, not in the firmware (`PINS[DEPLOY]` sign stays +1): the key 1 check above decides.
 
@@ -848,7 +850,7 @@ Alternative: cells out as in D12, then the XTAR MC2, button to its plus sign.
 ### 4.12 For the NEW BODY (round 11): the steps that are different
 
 Only for the body with the slot in its tail cover (4.0). All other steps stay as they are. What is new: the cells stand against a hard wall at the nose end, a **soft
-bridge** behind the rear plate pushes the plate after them, a **soft ring** covers the minus rim of each cell, and the ON plug has a **key**. All of it is calculated,
+bridge** behind the rear plate pushes the plate after them, a **soft ring** covers the minus rim of each cell, a **soft collar** sits over the battery spring, and the ON plug has a **key**. All of it is calculated,
 nothing is tested yet.
 
 **Wires.** Two lengths are different from the table in 4.4. A wire 3 that is already cut to 70 mm may be used.
@@ -861,7 +863,9 @@ nothing is tested yet.
 **N6. With step D6.** Instead of its point 1:
 1. Wire 1 (black, 40 mm) on the spring's plate, wire 2 (white) on the outer end of the thin strip's tab, wire 3 (red, 65 mm) on the top edge of the flat rear plate, leaving to the left.
    **Wire 3: solder only the first 3 mm.** Solder that creeps up makes the wire a stiff bar, and this plate has to move.
-2. The spring goes from above into the round pocket in the front wall, its flat side first, its wire up and out to the LEFT.
+2. The spring goes from above into the round pocket in the front wall, its flat side first, its wire up and out to the LEFT. **The soft collar goes over
+   its thin end first:** the end stands through the 6 mm hole, the higher side of the collar points up, its longer corner to the LEFT. Never leave it out: without tape, ring and collar a cell
+   put in backwards shorts on this spring, and nothing switches that off. The spring's end does not fit through the hole? Stop and ask, do not cut the collar.
 3. The soft bridge goes into the pocket in the rear wall: its two legs to the wall, the open side of its raised edge up. The flat plate lies on it, between the raised edges.
 4. Leave wire 3 a **loose bow** beside the rear wall. Check: push the plate 1 mm to the tail with a fingernail and let go. It comes back by itself, the wire does not hold it.
 5. 1 to B-, 2 to BM, 3 to B+, then go on with point 2 of D6.
@@ -881,8 +885,7 @@ Do the USB test at the end of D8 before you go on: both sensors must answer.
    a shoehorn: cell down, strip out. No metal tool, no foil, no tweezers in the battery bay.
 5. The two soft clamps.
 - Check: push both cells 0.5 mm to the tail with a plastic stick and let go. **They come back by themselves**, ten times. They stay away or rattle: cells out, a slip of card (0.3 to 0.5 mm)
-  under the bridge's two legs, again. Then the volts of D12. With a second person: one holds the probes in the wide socket (pins 3 and 1), one pushes. The volts
-  must not go away while you push. Alone: leave this out, never hold two probes and a stick at once.
+  under the bridge's two legs, again. Only look and feel here: no meter and no metal while you push. Then the volts of D12, hands off the cells.
 
 **N17. With step D17.** The key goes into its own socket only with the tail cover on: its finger needs the slot. Key in: the dart is ON and the charge socket is covered. Key out: the cap goes on
 the charge socket. First throws: the soft dummy in the camera's place, not the camera.
@@ -956,7 +959,8 @@ The pins and resistors here are the ones of `firmware/base/WIRING.md`. If the tw
 ### 5.4 Wiring table
 
 The IDs are those of `docs/build/SYSTEM_ELECTRICAL.md` section 3 (P = power, L = logic, S = USB). "Measure" means: hold the wire along its
-way in the built base, add 50 mm, cut.
+way in the built base, add 50 mm, cut. **Paper flags for both ends of every wire, to print:** `docs/build/wire_flags/FLAGS_launcher.pdf` (the dart's: `FLAGS_dart.pdf`,
+evenings C and D: `FLAGS_evenings.pdf`).
 
 | ID | From | To | Colour | Gauge | Length | Note |
 |---|---|---|---|---|---|---|
@@ -974,9 +978,9 @@ way in the built base, add 50 mm, cut.
 | L1-9 | hole board GND | ESP32 GND | black | 26 AWG | short | |
 | L6-1 | BTS7960 B+ screw: 100 k soldered right at the screw, heat shrunk | hole board, GPIO2 node | pink or red/white | 26 AWG | about 150 mm | the long wire carries only the divided voltage |
 | L6-2 | hole board, GPIO2 node (22 k to GND, optional 100 nF) | ESP32 GPIO2 | pink or red/white | 26 AWG | short | 12.6 V reads 2.27 V |
-| L4-1 | SW_HOME: right lever at the front of the rail | ESP32 GPIO21 and GND | two wires | 26 AWG | 500 mm, plus the 100 mm of the plug half | bare end once round each contact screw, under the head. Calculated from the drawings: down the side plate and over the deck to the computer board it is about 550 mm |
-| L4-2 | SW_SEATED: left lever at the front of the rail | ESP32 GPIO41 and GND | two wires | 26 AWG | 500 mm, plus the plug half | the same |
-| L4-3 | SW_INDEX: lever on the gear stand | ESP32 GPIO40 and GND | two wires | 26 AWG | 400 mm, plus the plug half | the same. Put the wires in before the lever goes on |
+| L4-1 | SW_HOME: right lever at the front of the rail | ESP32 GPIO21 and GND | white to the pin, black to GND | 26 AWG | 500 mm, plus the 100 mm of the plug half | bare end once round each contact screw, under the head. Calculated from the drawings: down the side plate and over the deck to the computer board it is about 550 mm |
+| L4-2 | SW_SEATED: left lever at the front of the rail | ESP32 GPIO41 and GND | white to the pin, black to GND | 26 AWG | 500 mm, plus the plug half | the same |
+| L4-3 | SW_INDEX: lever on the gear stand | ESP32 GPIO40 and GND | white to the pin, black to GND | 26 AWG | 400 mm, plus the plug half | the same. Put the wires in before the lever goes on |
 | S1 | ESP32 socket marked USB | Jetson USB-A | | USB data cable | | not the socket marked UART |
 
 14 AWG carries what the motor takes when it is blocked (12 A by the present guess, the 20 A fuse ends it); the signal wires carry

@@ -12,19 +12,19 @@
 | Garden, first morning | garden pull test, rounds 1 to 6: 18 pulls. Your ground is hard: water it the evening before. The thumb makes no dent, only a fingernail does? Take another place, softer, and write that down | garden plate, spare stick and spare screw |
 | Garden, second morning | garden pull test, rounds 7 to 12: 18 pulls, 1.5 h. Rain: one day later | second form |
 | The small screw | all 12 tries. The last three make a hole first: perhaps that is what your ground needs (a guess) | envelope 1, sheet 10 |
-| The four drill ends | **start with 1 kg,** 5 rounds, 1 h. One goes in? Then 5 tries with 150 g: the dart has no more. None goes in? Write that, it is an answer too | the four ends |
+| The four drill ends (only Diamond: after the hand-in) | **start with 1 kg,** 5 rounds, 1 h. One goes in? Then 5 tries with 150 g: the dart has no more. None goes in? Write that, it is an answer too | the four ends |
 | Clean the plastic dart | leg by hand. The dart is now the model in the film | |
-| Sand day | dry sand in reach: morning 1, only the cart. No sand: a free day | pram or toy truck with 5 kg, or the printed cart, 8 h |
+| Sand day | dry sand in reach: morning 1, only the cart: locked, free, turned. No sand: a free day | pram or toy truck with 5 kg, or the printed cart, 8 h |
 | Only with hours left over | garden pull test, rounds 16 to 20: 20 pulls, 1.5 h | `01b_garden_other_six`, 2 h 56, and `PULL_FORM` page 2 |
 
 | Print next | Do NOT print |
 |---|---|
-| **four drill ends:** `DRILL_ENDS_1_with_knob_PLA.3mf`, 1.9 h | **the strong black dart parts** |
-| only with dry sand in reach: **first the salt test** (sheet 11), its pieces are in wheels_and_scoops, 3.4 h. The small scoop digs in? Then `middle_scoop_PLA.3mf` (folder one_scoop), 4.4 h, 119 g, for sand morning 2 | **all launcher plates, also the key test:** the next anchor may need another launcher |
+| **four drill ends:** `DRILL_ENDS_1_with_knob_PLA.3mf`, 1.9 h (in the zip: `12_four_drill_ends`) | **the strong black dart parts** |
+| only with dry sand in reach: **first `small_scoop_sharp_PLA.3mf`** (folder scoop_edge), 42 min, and its ten drops in a tin of salt (envelope 3, sheet 12). 8 of 10 bite? Then `middle_scoop_sharp_PLA.3mf` (folder scoop_edge), 4.4 h, 118 g, for sand morning 2 | **all launcher plates, also the key test:** the next anchor may need another launcher |
 
 **Is an honest story still strong? We think yes, with three things in it.** 1. A guess written down first, and a test that could prove it wrong. 2. The reason, measured: the rod says __ kg, the dart has 0.16 kg for each drill. 3. **The strongest real test: the garden pull test, 58 pulls, six shapes, prediction beside the result.** 38 of them come on the two garden mornings. No hours left for the other 20? The first 38 are enough. Say aloud: no mission, no shot, the dart does not hold.
 
-**The story.** Conrad: "Our drill did not go in, 0 of __ times. We measured why. So we stopped building it and pulled __ shapes out of the ground. The best held __ kilos." Diamond: "Our first anchor failed in real soil. We measured why. Now the ground decides about the next one." Not "we changed it" before something new has held.
+**For the competitions, in your own words.** The facts you now have: how often it did not go in, what you measured to find out why, what the pieces in the garden held. Ask yourself: what would you have built if you had not tested first? Not "we changed it" before something new has held.
 
 **The film.** You already have the best part: the drill that stopped is shots D, E and I. Shot H: the rod on the scale beside that drill. Shot J: the four new ends. **Shot C asks for printed launcher parts. You have none: leave it out.** Write "leave out = C" when you send the clips: it goes, with its sentence. Both films end with a gap for your next test, in your own words.
 

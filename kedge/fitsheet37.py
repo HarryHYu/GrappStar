@@ -85,6 +85,14 @@ dm.apply_translation([75 - (dm.bounds[0][0] + dm.bounds[1][0]) / 2, -4 - dm.boun
 sh = rod(2.84, 30, [75, dm.bounds[0][1] - 15, 6.75], "y")
 shot("D.jpg", [("w", vf(bw), GREY), ("t", vf(bt), GREY), ("p", vf(pl), ORANGE), ("m", vf(dm), STEEL), ("s", vf(sh), STEEL)], (56, -12, 6), 270, -66, 36,
      [("orange block into the 3 pockets", (230, 50), (9, 8, 20)), ("a drill motor into the 3 tubes, back end first", (760, 50), (91, 0, 12))], h=640, size=26)
+# the notches, close up: the end of the long bar (row C) from above, as in the picture of the plate
+from PIL import Image, ImageDraw
+nv = K.view(f"{IMG}/N.jpg", (109, 7.4, 14), 900, -90, 90, w=1100, h=190, shadow=0, ortho=4.2, light=[-200, 0, 700]); nv["up"] = [0, 1, 0]; K.shots([("n", vf(stl("bar_A_B_C")), "#aab0b8")], [nv])
+im = Image.open(f"{IMG}/N.jpg").convert("RGB"); q = 190 / 4.2
+for x, n in ((102.5, 1), (109.5, 2), (116.5, 3)):                    # the notches dark, where coupon37.notches cuts them
+    for k in range(n): ImageDraw.floodfill(im, (int(550 + (x - 1.3 + 1.4 * k - 109) * q), int(95 - (7.7 - 7.4) * q)), (60, 64, 70), thresh=20)
+im.save(f"{IMG}/N.jpg", quality=92)
+K.label_image(f"{IMG}/N.jpg", [(t, (550 + (x - 109) * q, 30), None) for t, x in (("1 notch: tight", 101.4), ("2 notches", 109.0), ("3 notches: loose", 116.6))], size=34)
 # E: strip and hook
 shot("E.jpg", [("t", vf(stl("bar_E_tray")), GREY), ("h", vf(at(stl("bar_E_hook"), 92, 0, 0)), GREY), ("s", vf(at(stl("strip_1p2"), -44, 1.4, 3.05)), ORANGE),
      ("k", vf(at(stl("hook"), 76, 2.6, 2.05, ry=90)), ORANGE)], (48, 4, 4), 330, -58, 34, [("strip through the 3 channels", (240, 40), (-20, 3, 4)), ("hook under the 3 lips", (800, 40), (84, 6, 6))], h=560, size=26)
@@ -102,17 +110,19 @@ s1, r1 = at(stl("G_stub_2"), 62, 9, 0), at(stl("G_ring_2"), 92, 9, 0.3, ry=90)
 shot("FG.jpg", [("s", vf(sp), GREY), ("t", vf(tr), YEL), ("g", vf(s1), GREY), ("r", vf(r1), GREY)], (48, 18, 8), 260, -62, 34, [("F: soft ring over hard ring", (200, 40), (19, -1, 15)), ("G: ring over the stub, then the paperclip", (780, 40), (96, 12, 18))], h=620, size=26)
 
 # the sheet ------------------------------------------------------------------------------------------------------------------------------------
-g0, h0 = PR["0_PLA_fit_coupon"]["grams"], PR["0_PLA_fit_coupon"]["est_hours"]; g1, h1 = PR["0b_TPU_fit_coupon_rings"]["grams"], PR["0b_TPU_fit_coupon_rings"]["est_hours"]
+gc = json.load(open(f"{PK}/slices.json"))["0c_PLA_socket_test"]; g0, h0 = PR["0_PLA_fit_coupon"]["grams"], PR["0_PLA_fit_coupon"]["est_hours"]; g1, h1 = PR["0b_TPU_fit_coupon_rings"]["grams"], PR["0b_TPU_fit_coupon_rings"]["est_hours"]
 def tm(h): return "about %d min" % (round(h * 60 / 5) * 5) if h < 1 else "about %d h %02d min" % (int(h), round((h % 1) * 60 / 5) * 5 % 60) if round((h % 1) * 60 / 5) * 5 < 60 else "about %d h" % (int(h) + 1)
 bl = ([("box", "Round 10: this fit test is the same as in the last round. Printed and answered already? Then you do not need this sheet.")] if R.ten(PK) else []) + [
  ("p", "This is the first dart print. It is one plate of small test pieces. You push them together (and your real motors into them) and write down which size "
        "feels right. The big dart parts are then made to fit your printer, so they do not have to be printed twice."),
  ("t", [["File", "Material", "Settings", "Time, weight"],
         [FILES["0_PLA_fit_coupon"] + ".3mf", "PLA", "0.2 mm layers, 100 % infill, tree supports, build plate only", "%s, %.0f g" % (tm(h0), g0)],
-        [FILES["0b_TPU_fit_coupon_rings"] + ".3mf", "TPU (the rubbery one)", "0.2 mm layers, 100 % infill, no supports, slow", "%s, %.0f g" % (tm(h1), g1)]], [62, 36, 46, 30]),
+        [FILES["0b_TPU_fit_coupon_rings"] + ".3mf", "TPU (the rubbery one)", "0.2 mm layers, 100 % infill, no supports, slow", "%s, %.0f g" % (tm(h1), g1)],
+        [FILES["0c_PLA_socket_test"] + ".3mf", "PLA", "0.2 mm layers, 100 % infill, no supports. **Only if you printed the fit test before 23 December:** test M was too small then", "%s, %.0f g" % (tm(gc["time_h"]), gc["grams"])]], [70, 24, 54, 26]),
  ("p", "**How to read it.** Almost every test has three sizes. The size is the number of little notches cut in the edge: one is tight, two is what the dart uses now, three "
        "is loose. Write down 1, 2 or 3 for each letter. If none is good, write what is wrong (too tight at 3, too loose at 1). Do not file or sand anything: too tight is a result too."),
- ("img", P0, 172, "The plate as it lies on the printer, seen from above. Orange pieces are the ones you push into the others. Keep the tools in a bag, they are used when the dart is built (names on the last page)."),
+ ("img", f"{IMG}/N.jpg", 80, None),
+ ("img", P0, 142, "The plate as it lies on the printer, seen from above. Orange pieces are the ones you push into the others. Keep the tools in a bag, they are used when the dart is built (names on the last page)."),
  ("pb",),
  ("h", "L. Do this one first: does the motor fit?"),
  ("img", f"{IMG}/L.jpg", 56, None),
@@ -124,17 +134,17 @@ bl = ([("box", "Round 10: this fit test is the same as in the last round. Printe
  ("img", f"{IMG}/AB.jpg", 140, None),
  ("n", ["**A.** The thick orange pin in the three big round holes, the six sided pin in the three holes with a pointed roof. **Good:** turns easily, no wobble you can feel.",
         "**B.** The thick pin in the three big holes with one flat side (short plate), the six sided pin in the three six sided holes. **Good:** slides in by hand and cannot turn.",
-        "**C.** First hold one brass insert to a ruler: how wide across, how long? Write both down (I assumed 4 mm wide, 5 mm long). Then melt an insert into each of the three small holes of the long bar and of the short plate (soldering iron at about 220 C for this PLA, slowly, until it is level). Then drive an M3 x 8 screw in. "
+        "**C.** First hold one brass insert to a ruler: how wide across, how long? Write both down (I assumed 4 mm wide, 5 mm long). Then melt an insert into each of the three small holes of the long bar and of the short plate (soldering iron at about 220 °C for this PLA, slowly, until it is level). **The iron burns: hold only its handle, put it back in its stand, open a window.** Then drive an M3 x 8 screw in. "
         "**Good:** the insert sits straight and does not turn with the screw."]),
  ("h", "D: the block and a drill motor"),
  ("img", f"{IMG}/D.jpg", 150, None),
- ("p", "**Good:** the block drops into the pocket without rattling. The drill motor (the straight one with the long thread) slides into the tube by hand, back end first, and has no play."),
+ ("p", "**Good:** the block drops into the pocket without rattling. The drill motor (the straight one with the long thread) slides into the tube by hand, back end first, and does not wiggle in it."),
  ("h", "E: the strip and the hook"),
  ("img", f"{IMG}/E.jpg", 125, None),
  ("p", "**Good:** both slide the whole way with a light push and do not rattle. This is how the trays and the outer covers slide on."),
  ("h", "J and K: the thin shaft and the wires"),
  ("img", f"{IMG}/JK.jpg", 120, None),
- ("n", ["**J.** Push the shaft of a right-angle motor into the three small holes (turn the flat side of the shaft to the flat side of the hole). **Good:** goes on by hand, no turning play, comes off by hand.",
+ ("n", ["**J.** Push the shaft of a right-angle motor into the three small holes (turn the flat side of the shaft to the flat side of the hole). **Good:** goes on by hand, does not wiggle when you turn it, comes off by hand.",
         "**K.** Pull the two wires of a drill motor through the three upright slots, one wire above the other. **Good:** they come through with a firm pull and stay where they are when you wave them about."]),
  ("h", "H and M: things that must hold by themselves"),
  ("img", f"{IMG}/H.jpg", 110, None),

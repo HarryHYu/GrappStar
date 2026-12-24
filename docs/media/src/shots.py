@@ -10,7 +10,7 @@ from mission import DATA
 NEAR = 1105.0                                                   # mm: the launcher stands this much nearer than in the mission data (range 4.83 m with the newest springs, base/out/d51/physics)
 GZ = -173.0                                                     # the ground in the base's frame (mm)
 SHOTS = {}
-EV = dict(hero=0.9, hero_tall=0.9, drills=0.9, launcher=0.5, launcher_tall=0.5, launcher_motor=0.5, winch=0.5, flight=0.6, dart_exploded=0.05, dart_cut=0.35, dart_cutout=0.2, launcher_cutout=0.1, rover_hero=0.6, rover_shot=0.6, cart_sand=0.0, cart_sand_tall=0.0, drill_macro=0.8, launcher_night=0.3, table_test=0.0, table_test_tall=0.0)      # exposure in stops
+EV = dict(hero=0.9, hero_tall=0.9, drills=0.9, launcher=0.5, launcher_tall=0.5, launcher_motor=0.5, winch=0.5, flight=0.6, dart_exploded=0.05, dart_cut=0.35, dart_cutout=0.2, launcher_cutout=0.1, rover_hero=0.6, rover_shot=0.6, cart_sand=0.0, cart_sand_tall=0.0, drill_macro=0.8, launcher_night=0.3, sticks=0.8, sticks_tall=0.8, table_test=0.0, table_test_tall=0.0)      # exposure in stops
 OPT = {}
 
 
@@ -682,6 +682,67 @@ def cart_sand_tall():
     """the same test upright, for a phone: from behind the cart, the cord leading away to the scale, the cart in the lower third"""
     for k, v in (("cam", "-0.90,-0.67,0.62"), ("tgt", "0.095,0.001,0.289"), ("lens", "43"), ("focus", "0.0,-0.09,0.10")): OPT.setdefault(k, v)
     cart_sand()
+
+
+def cord_loop(name, pts, mat_, r=1.3):
+    """a closed loop of tying cord through the points (mm)"""
+    q = np.asarray(pts, float); q = D.resample(np.vstack([q, q[:1]]), 2.0); v, f = D.tube(q, r, 7); return D.obj(name, D.mesh(name, v * 0.001, f, mat_, smooth=60), "BASE")
+
+
+@shot
+def sticks():
+    """why the rover does not fall on its nose (docs/rover/LOW_ROPE.md): two sticks ahead of the front wheels, each on a flat shoe (base/cad/parts/stick_shoe.py), the line tight, the rear wheels 3 cm up"""
+    import outside2 as O2
+    w = World(); t = o("t", w.m.ev["tension40"]); G.rope(col=CORD); w = World(-66.0, 144.5, GZ - O2.LIFT); L = D.Launcher(DATA); J = w.m.joints(t); J.pop("rover"); L.set(J, off=w.p((0, 0, 0))); rv = O2.Rover(); rv.set(np.array([66.0, -144.5, 0.0]), 0.0)
+    px, py = 0.066, (O2.MIDY - 144.5) / 1000; front = px + 0.092; f = E.Field(5, near=(0.55, 0.55), step=0.002); f.build(); f.crumbs(52000, R=1.0, smax=0.011, stones=900, straws=600); O2.soft_ground(f, px, py, front, px - 1.1, px + 1.35, step=0.003, clods=14000)
+    ax, mid = front * 1000, py * 1000; wb = O2.AXLES[2] - O2.AXLES[0]; th = math.degrees(math.asin(o("lift", 30.0) / wb))      # the rover tips about its front wheels until the rear ones are 3 cm up
+    TIP = T((ax, 0, 0)) @ Rot((0, 1, 0), th) @ T((-ax, 0, 0)); tip = lambda q: (np.c_[np.atleast_2d(q), np.ones(len(np.atleast_2d(q)))] @ TIP.T)[:, :3]
+    car = bpy.data.objects.new("carrier", None); D.coll("BASE").objects.link(car); car.matrix_basis = D.mat(TIP); L.root.parent = car; rv.root.parent = car
+    Z = np.load(os.path.join(HERE, "data", "stick_shoe.npz")); sole_l, sole_w, floor, tilt, chan_l, h1, h2 = [float(a) for a in Z["info"]]
+    def grain(name, along):                                            # the grain runs along the stick
+        n = G.N(name); p = n.vm("MULTIPLY", n.mm(), along); g = n.remap(n.noise(p, 0.22, 4.0, 0.6), 0.40, 0.62, 0.0, 1.0, smooth=True); return n.finish(n.bsdf(base=n.mix(g, srgb("#c49a62"), srgb("#8b6337")), rough=0.68, spec=0.25, normal=n.bump(g, 0.0002, 1.0)))
+    wood, cross = grain("stick_wood", (0.06, 1.0, 1.0)), grain("cross_wood", (1.0, 0.06, 1.0))
+    xr = (ax - wb) / 1000; near = lambda x, y: np.clip((x - (xr - 0.16)) / 0.06, 0, 1) * np.clip((0.04 - x) / 0.06, 0, 1) * np.clip((y - (py - 0.50)) / 0.08, 0, 1) * np.clip((py - 0.16 - y) / 0.04, 0, 1)      # beside the rear wheels, towards the camera: flatter and with fewer loose clods, so that the gap under them can be seen
+    for nm in ("ground", "ground2", "crumbs", "clods", "clods2", "stones", "straw"):
+        ob = bpy.data.objects.get(nm)
+        if ob is None: continue
+        v = np.empty(len(ob.data.vertices) * 3, np.float32); ob.data.vertices.foreach_get("co", v); v = v.reshape(-1, 3); k = near(v[:, 0], v[:, 1])
+        if nm.startswith("ground"): v[:, 2] -= k * np.clip(v[:, 2] + 0.007, 0, None) * o("flat", 0.85); ob.data.vertices.foreach_set("co", v.ravel())
+        else:
+            at = ob.data.attributes["scl"]; q = np.empty(len(v), np.float32); at.data.foreach_get("value", q); at.data.foreach_set("value", (q * (1 - 0.7 * k)).astype(np.float32)); v[:, 2] -= k * np.clip(v[:, 2] + 0.006, 0, None) * o("flat", 0.85); ob.data.vertices.foreach_set("co", v.ravel())
+        ob.data.update()
+    orange = G.pla("shoe_orange", "#ff6a13", 0.42); twine = G.plain("twine", (0.55, 0.50, 0.40, 1), 0.85, 0.2)
+    heel = ax + o("reach", 200.0) - sole_l / 2; ys = [mid - o("side", 280.0), mid + o("side", 280.0)]; S_ = T((chan_l, 0, floor + 0.2)) @ Rot((0, 1, 0), tilt) @ T((-chan_l, 0, 0)); back = o("back", 45.0) - heel      # the stick in the shoe's frame; it reaches back to x = 45 in the scene
+    axis = lambda x: (S_ @ [x, 0, 11.0, 1])[:3]                       # the middle of the stick at the shoe's x
+    zs = []
+    for y in ys:
+        gx, gy = np.meshgrid(np.linspace(heel, heel + sole_l, 30), np.linspace(y - sole_w / 2, y + sole_w / 2, 24)); h = O2.track_z(f, gx / 1000, gy / 1000, px, py, front) * 1000; z = float(np.median(h)) - o("press", 0.5); zs.append(z)      # pressed a little into the loose soil
+        M_ = T((heel, y, z)); me = D.mesh("shoe", Z["v"] * 0.001, Z["f"], orange, smooth=30); D.obj("shoe", me, "BASE", matrix=M_)
+        b = D.Build(); b.box((back, -11, 0), (chan_l - 3.0, 11, 22), wood, 1.6, 3); so = b.make("stick", "BASE"); so.matrix_basis = D.mat(M_ @ S_)
+        for k, hx in enumerate((h1, h2)):
+            top = axis(hx)[2] + 12.5
+            for n, dx in enumerate((-4.5, -1.5, 1.5, 4.5)):
+                q = [(hx + dx, -sole_w / 2 - 1.5, 8.0), (hx + dx, -20.5, 9.5), (hx + dx, -13.0, top), (hx + dx, 13.0, top), (hx + dx, 20.5, 9.5), (hx + dx, sole_w / 2 + 1.5, 8.0), (hx + dx, 0, 8.0)]; cord_loop(f"tie_shoe{k}{n}", np.array(q) + [heel, y, z], twine)
+    zm = float(np.mean(zs)); rail = lambda x: float(np.interp(x, [-268, -88, 92], [110, 86, 110])) - O2.SINK
+    for name, x, over, ylash in (("bar_rear", 68.0, rail(68.0 - 66.0), 153.0), ("bar_front", 256.0, 98.0 - O2.SINK, 100.0)):      # two cross sticks on top of the long ones, tied up to the rover
+        a = axis(x - heel); zb = zm + a[2] + 11.0; b = D.Build(); b.box((x - 11, ys[0] - 24, zb), (x + 11, ys[1] + 24, zb + 22), cross, 1.6, 3); b.make(name, "BASE")
+        top = tip([(x, 0, over)])[0][2] + 6.0
+        for s_ in (-1, 1):
+            y = mid + s_ * ylash
+            for n, dy in enumerate((-5.0, -1.7, 1.7, 5.0)): cord_loop(f"{name}{s_}{n}", [(x - 13, y + dy, zb - 1.5), (x + 13, y + dy, zb - 1.5), (x + 13, y + dy, zb + 23), (x + 8, y + dy, top), (x - 8, y + dy, top), (x - 13, y + dy, zb + 23)], twine)
+        for y0 in ys:                                                  # and the two sticks lashed to each other where they cross
+            for n, dx in enumerate((-4.0, 0.0, 4.0)): cord_loop(f"x_{name}{int(y0)}{n}", [(x + dx, y0 - 13, zb - 23), (x + dx, y0 + 13, zb - 23), (x + dx, y0 + 13, zb + 24), (x + dx, y0 - 13, zb + 24)], twine)
+    q = tip(w.p(w.m.rope(t))[:34]); lip = q[-1]; far = np.array([lip[0] + o("range", 3900.0), lip[1], 2.0]); line = np.vstack([q, lip + (far - lip) * np.linspace(0.004, 1, 400)[:, None]]); line = np.array([a for i, a in enumerate(line) if i == 0 or np.linalg.norm(a - line[i - 1]) > 0.05])
+    print("tilt %.1f deg, soles at %s mm, line leaves the rail at %.0f mm over the ground" % (th, np.round(zs, 1), lip[2]))
+    meadow2(f, o("clear", 1.45), 1.8); E.sun_sky(o("az", 218.0), o("el", 15.0), o("sun", 4.4), o("sky", 1.0))
+    cam = E.camera(o("cam", (0.62, -1.75, 0.14)), o("tgt", (0.16, -0.08, 0.235)), o("lens", 50.0), o("f", 7.0), focus=o("focus", (0.30, -0.35, 0.05))); O2.Line2(cam, px=o("linepx", 3.4), thin=1.0).set(line)
+
+
+@shot
+def sticks_tall():
+    """the same for a phone: 1080 x 1920"""
+    for k, v in (("cam", "1.45,-1.50,0.36"), ("tgt", "0.19,-0.08,0.31"), ("lens", "64")): OPT.setdefault(k, v)
+    sticks()
 
 
 def main():

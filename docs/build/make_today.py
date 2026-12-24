@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The two pages that come first: TODAY (now, no launcher part is printed) and TODAY_2 (the launcher starts: the short key test, then the first big plate).
+"""The two pages that come first: TODAY (now, no launcher part is printed) and TODAY_2 (after the answer of the police the launcher starts: the short key test, then the first big plate).
 
     kedge/.venv/bin/python docs/build/make_today.py          writes TODAY.md, TODAY.pdf, TODAY_2.md, TODAY_2.pdf in docs/build
 
@@ -73,20 +73,20 @@ def words():
     t1, g1 = f"{10 * round(f['time_h'] * 6)} minutes", f"{f['grams']:.0f} g"
     two = dict(
         title="The launcher starts: 50 minutes first",
-        lead="When the printer is free, after the garden plate. A very small print. The winch, two big prints, waits until both competitions are handed in.",
+        lead="Only when the police have answered in writing and both competitions are handed in. First a very small print, then the winch, two big ones.",
         lead2=f"Drill test said NO? Then not yet: read your plan, {where('2')}. **Launcher files from before 24 December (evening) are wrong: throw them away.**",
         jobs=[("First: try the keys", ("try_keys.jpg", "The four pieces of the key test"),
                [f"File: `base/print_sets/ready/{KEYS}.3mf`. Drag it into Bambu Studio, **Open as project**, change nothing, slice, print. PLA, about **{t1} and {g1}**.",
                 "Then the sheet `Try_the_keys` with one steel bearing (47 mm wide, 20 mm hole). **All three good? Go on.** Not: stop, send a photo."]),
               ("What the two small keys are for", ("keys.jpg", "Turn the key until one nose fits the slot of the steel bearing"),
                ["Each one joins a steel bearing to its gear. Without it the gear does not turn along. One nose is wide, one is narrow: use the one that fits the slot. Tiny, so do not lose them."]),
-              ("When the police have answered, and after both hand-ins: the winch", ("first_plate.jpg", f"The {count} parts of the first plate"),
+              ("All three good? Then the winch", ("first_plate.jpg", f"The {count} parts of the first plate"),
                [f"First: `base/print_sets/ready/{PLATE_A}.3mf`, about {tg(ra)}. Then `{PLATE_B}.3mf`, about {tg(rb)}. **Open as project**, change nothing, slice.",
                 "PLA. **Stop only when it is more than a quarter off,** then send a photo. (Roll says Bambu PLA Basic? Choose that: up to a third less time.) Is there 100 g more than that on the roll? Print.", f"**{RULE}**"]),
               ("The day after: the winch in your hand", ("winch_test.jpg", "The finished winch lifts a bottle. That is the goal"),
                ["Let the plate get cold. Take the sheet `The_winch_evening`: clean, build, try, first pull. You turn a crank and the drum turns along. Turn back, and the drum is free."])],
         done=["Keys printed", "All three good", "Winch, both prints"],
-        end=["**Then stop.** Before both hand-ins only the keys, your hands stay with the tests. The winch and all other plates wait for the hand-ins **and for the written answer of the police.** No spring goes on before it, and an adult is there."],
+        end=["**Then stop.** Nothing on this page is printed before both hand-ins **and the written answer of the police,** also not the keys. No spring goes on before BOOK_1 says so, and an adult is there."],
         small="Times and weights are calculated. The pictures are drawn by a computer.")
     return {"TODAY": now, "TODAY_2": two}
 

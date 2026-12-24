@@ -19,7 +19,7 @@ def test_every_fact_is_still_in_its_paper_and_on_the_page():
 def test_the_page_was_made_from_this_template():
     t = open(H + "/template.html", encoding="utf-8").read().split("/*DATA*/"); assert PAGE.startswith(t[0]) and PAGE.endswith(t[1])
 def test_small_offline_no_names():
-    assert len(PAGE.encode()) < 1.5e6 and D["base"] == "../../../"
+    assert len(PAGE.encode()) < 4e5 and D["base"] == "../../../"
     DATA = re.sub(r"data:image/webp;base64,[\w+/=]+", "", PAGE).lower(); assert "@" not in DATA.split("</style>")[1]
     for w in ("http:", "https:", "github", "claude.ai", "\u2013", "\u2014"): assert w not in DATA, w
 def test_dates():
@@ -34,3 +34,11 @@ def test_a_new_dart_print_is_noticed(monkeypatch):
 def test_a_print_with_new_pieces_takes_the_newer_file():
     P = {p["id"]: p for p in D["prints"]}; old = make.dart_prints()
     for k in ("small_dart_plate_hard", "small_dart_plate_soft"): assert bool(P[k].get("newer")) == (k in old) and os.path.exists(f"{make.R}/{P[k]['path']}")
+def test_every_job_says_take_stop_write_and_a_pull_has_its_adult():
+    for t in [D["drill"], *D["tasks"]]:
+        assert t["take"] and t["do"] and t["stop"] and t["put"], t["id"]
+        if t["id"] in ("garden1", "garden2", "sand1", "screw", "oneleg"): assert t["gate"] and t["alone"], t["id"] + " without its adult"
+def test_a_copy_online_has_no_dead_link(tmp_path):
+    import subprocess
+    out = tmp_path / "x.html"; subprocess.run([sys.executable, H + "/make.py", "--base", "https://example.org/r", str(out)], check=True, capture_output=True)
+    d = json.loads(re.search(r'id="data">(.*?)</script>', out.read_text(encoding="utf-8"), re.S)[1]); assert d["pages"] == dict(pull="", measure="")

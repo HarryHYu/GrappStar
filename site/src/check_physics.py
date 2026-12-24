@@ -290,7 +290,10 @@ bad9 = [] if line9 in open(SITE + '/js/why-page.js', encoding='utf8').read() els
 if '**The count: nine times no, once not needed, twice it cannot be told. In none would our pull clearly have mattered.**' not in read('report/WHAT_IS_IT_FOR.md'): bad9.append('WHAT_IS_IT_FOR.md counts in another way')
 if 'Nine times no. Once it was not needed. Twice nobody can tell.' not in flat(open(SITE + '/why.html', encoding='utf8').read()): bad9.append('why.html does not give the count of the twelve machines')
 if not math.isclose(MP.limit(40, 9.81, 0, 2, True), 40 / 9.81 / MP.TURN[2], rel_tol=1e-6): bad9.append('map.py works in another way')
-print(f'where would it be a yes: {len(bad9)} different', *bad9, sep='\n  ')
+hard, tryp = read('report/HOW_HARD_TO_PULL.md'), flat(open(SITE + '/try.html', encoding='utf8').read())
+if not re.search(r'\*\*1\.5 kg\*\*, careful \*\*3 kg\*\* \| 0 to 4 kg', hard) or not re.search(r'\*\*6\.5 kg\*\* \| 4 to 11\.5 kg', hard): bad9.append('HOW_HARD_TO_PULL.md has other numbers now, look at the top of try.html')
+if 'about 1.5 kg on a luggage scale, careful 3 kg.' not in tryp or 'A guess, nobody we found has measured it.' not in tryp: bad9.append('try.html does not say the first answer of HOW_HARD_TO_PULL.md')
+print(f'where would it be a yes, and how hard must I pull: {len(bad9)} different', *bad9, sep='\n  ')
 ok = ok and not bad9
 print('all agree' if ok else 'DIFFERENT')
 sys.exit(not ok)

@@ -39,7 +39,7 @@ SETS = [
                 ("Four_new_drill_ends", "docs/next_version/drill_bite/plate/DRILL_ENDS_TEST.pdf", [], "Door NO: start with 1 kg, never more. Door HALF: start with 150 g. Round 1 all under 1 cm? Then 300 g."),
                 ("Salt_test_before_the_big_scoop", "docs/next_version/table_test/TABLE_TEST_SHEET.pdf", [], "The file with wheels_and_scoops in its name (zip, 3.4 h, with a small cart) holds the same pieces."),
                 ("First_garden_round_in_pictures", "docs/next_version/anchor_tests/strip/STRIP.pdf", [], "Belongs to sheet 8.")],
-         more="HALF or NO, print: the four_drill_ends (sheet 10). Dry sand in reach? First the salt test in a tin (sheet 11). Small scoop digs in and passes its drops: print middle_scoop_PLA, 4.4 hours. Only slides: do not. The sand test is in envelope 3.",
+         more="HALF or NO, print: the four_drill_ends (sheet 10). Dry sand in reach? First the salt test in a tin (sheet 11). Small scoop digs in and passes its drops: print middle_scoop_sharp_PLA (folder scoop_edge), 4.4 h. Only slides: do not. The sand test is in envelope 3.",
          bad_week=[("Rain all week?", "The drill in a bucket of garden soil under a roof (it counts as a dug bed), salt test, dart by hand (envelope 3, sheet 1). First dry morning: garden test."),
                    ("Only two free hours this week?", "The drill, then the rod, then choose your door. Keep the garden morning whole, about 3 hours, for another day.")]),
     dict(folder="3_NEXT_dart_and_winch", short_numbers=True, title="Envelope 3: the dart, the winch, the sand", any=True, when=["your plan says so (about 2 January)", "the printer has nothing to do: then only sheet 5, its first job, a print of 50 minutes"], pic="base/stages/3_winch_by_hand/img/bench.jpg",

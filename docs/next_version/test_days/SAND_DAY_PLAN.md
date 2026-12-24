@@ -9,8 +9,8 @@
 
 ## The days before
 
-- [ ] **Print:** cart deck 3.6 h, cart wheels 4.4 h (4 screws M3 x 8, `BUILD_SHEET.pdf`). Morning 2: scoop (`middle_scoop_PLA.3mf`) 4.4 h, and the **cart ring** `rib_cart_4_wheels_PLA.3mf`, 4.0 h, 115 g, 8 screws: print before the second sand morning.
-- [ ] **Scoop:** file both front edges thin from below. Tape on coins: 10 g near the nose, 5 g on each side of the line end.
+- [ ] **Print:** cart deck 3.6 h, cart wheels 4.4 h (4 screws M3 x 8, `BUILD_SHEET.pdf`). Morning 2: scoop (`middle_scoop_sharp_PLA.3mf`, folder `scoop_edge`) 4.4 h, and the **cart ring** `rib_cart_4_wheels_PLA.3mf`, 4.0 h, 115 g, 8 screws: print before the second sand morning.
+- [ ] **Scoop:** no filing, only knock the blobs off with fine sandpaper. Tape on coins: 10 g near the nose, 5 g on each side of the line end.
 - [ ] **Load the cart on the floor** with three full 1.5 litre bottles, tie them down. Cart and load: **5 kg** on the scale. Try the four locking pins.
 - [ ] **Try the scale:** hang up a bottle, then lift it a little. **The number must fall again.** It stays? Switch the hold function off, else you cannot read the pull at the end.
 - [ ] **One pull on the kitchen floor, filmed. Stop at 9 kg:** on hard ground the cart tips forward at about 10. Can you read every number?

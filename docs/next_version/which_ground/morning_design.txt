@@ -1,0 +1,33 @@
+
+Scatter of one pull 20 %. Of 100 mornings: wrong yes / yes is missed (of these: it even says no)
+                                                     locked / free        free / turned        pulls  hours  litres
+A  5 rounds x 4 kinds, all 5 (the sheet until now)     0 /  19 (0)           1 /  41 (0)        20   3.6   1200 to 1800
+A' 5 rounds x 4 kinds, 4 of 5                          0 /  13 (0)           1 /  33 (0)        20   3.6   1200 to 1800
+C  6 rounds x 3 kinds, all 6                           0 /  18 (0)           0 /  41 (0)        18   3.4   1080 to 1620
+C' 6 rounds x 3 kinds, 5 of 6   <- chosen              0 /   9 (0)           1 /  31 (0)        18   3.4   1080 to 1620
+B  7 rounds x 3 kinds, all 7                           0 /  20 (0)           0 /  43 (0)        21   3.7   1260 to 1890
+B' 7 rounds x 3 kinds, 6 of 7                          0 /   9 (0)           1 /  32 (0)        21   3.7   1260 to 1890
+D  10 rounds x 2 kinds, all 10                         0 /  21 (0)         another day          20   3.6   1200 to 1800
+D' 10 rounds x 2 kinds, 8 of 10                        0 /   5 (0)         another day          20   3.6   1200 to 1800
+
+Scatter of one pull 30 %. Of 100 mornings: wrong yes / yes is missed (of these: it even says no)
+                                                     locked / free        free / turned        pulls  hours  litres
+A  5 rounds x 4 kinds, all 5 (the sheet until now)     1 /  45 (1)           1 /  58 (3)        20   3.6   1200 to 1800
+A' 5 rounds x 4 kinds, 4 of 5                          2 /  24 (1)           4 /  39 (3)        20   3.6   1200 to 1800
+C  6 rounds x 3 kinds, all 6                           0 /  47 (0)           1 /  61 (1)        18   3.4   1080 to 1620
+C' 6 rounds x 3 kinds, 5 of 6   <- chosen              1 /  22 (0)           3 /  39 (1)        18   3.4   1080 to 1620
+B  7 rounds x 3 kinds, all 7                           0 /  52 (0)           0 /  65 (0)        21   3.7   1260 to 1890
+B' 7 rounds x 3 kinds, 6 of 7                          1 /  24 (0)           2 /  41 (0)        21   3.7   1260 to 1890
+D  10 rounds x 2 kinds, all 10                         0 /  61 (0)         another day          20   3.6   1200 to 1800
+D' 10 rounds x 2 kinds, 8 of 10                        0 /  15 (0)         another day          20   3.6   1200 to 1800
+
+Scatter of one pull 40 %. Of 100 mornings: wrong yes / yes is missed (of these: it even says no)
+                                                     locked / free        free / turned        pulls  hours  litres
+A  5 rounds x 4 kinds, all 5 (the sheet until now)     1 /  62 (3)           2 /  70 (6)        20   3.6   1200 to 1800
+A' 5 rounds x 4 kinds, 4 of 5                          6 /  34 (3)           7 /  45 (6)        20   3.6   1200 to 1800
+C  6 rounds x 3 kinds, all 6                           1 /  66 (1)           1 /  74 (2)        18   3.4   1080 to 1620
+C' 6 rounds x 3 kinds, 5 of 6   <- chosen              4 /  34 (1)           5 /  47 (2)        18   3.4   1080 to 1620
+B  7 rounds x 3 kinds, all 7                           0 /  71 (0)           1 /  78 (1)        21   3.7   1260 to 1890
+B' 7 rounds x 3 kinds, 6 of 7                          2 /  40 (0)           3 /  52 (1)        21   3.7   1260 to 1890
+D  10 rounds x 2 kinds, all 10                         0 /  82 (0)         another day          20   3.6   1200 to 1800
+D' 10 rounds x 2 kinds, 8 of 10                        1 /  29 (0)         another day          20   3.6   1200 to 1800

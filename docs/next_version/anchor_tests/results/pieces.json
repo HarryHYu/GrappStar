@@ -24,38 +24,27 @@
  "sand": {
   "one": [
    "locked",
-   "free",
    "turned"
   ],
   "order": [
    [
     "locked",
-    "free",
+    "turned"
+   ],
+   [
+    "turned"
+   ],
+   [
+    "turned"
+   ],
+   [
+    "turned"
+   ],
+   [
     "turned"
    ],
    [
     "turned",
-    "free",
-    "locked"
-   ],
-   [
-    "free",
-    "locked",
-    "turned"
-   ],
-   [
-    "turned",
-    "locked",
-    "free"
-   ],
-   [
-    "locked",
-    "free",
-    "turned"
-   ],
-   [
-    "turned",
-    "free",
     "locked"
    ]
   ],
@@ -88,8 +77,8 @@
   ],
   "guess": {
    "locked": "5",
-   "free": "2.8",
    "turned": "1.0 (0 to 3.5)",
+   "free": "2.8",
    "scoop": "5.5"
   }
  },

@@ -39,7 +39,7 @@ def try_camera(want=None, seconds=2.0):
     cap, img = s._open()
     if cap is None:
         word, lines = demo.why_none(want)
-        return lines[0] + " " + lines[1]
+        return " ".join(s.replace("q ends. Then type", "Type") + ("  " if "sudo " in s else "") for s in lines if not s.startswith("I keep looking") and s != "q ends.")
     try:
         n, t0 = 0, time.monotonic()
         while time.monotonic() - t0 < seconds:
@@ -55,7 +55,7 @@ def try_camera(want=None, seconds=2.0):
 
 def report(want=None):
     """list of (good: True, False or None for "so so", name, words)"""
-    from .__main__ import START, missing
+    from .__main__ import START, load, missing, without_opencv
     L = []
     v = sys.version_info
     L.append((v >= (3, 8), "Python", "%d.%d%s" % (v[0], v[1], "" if v >= (3, 8) else ", too old: 3.8 or newer is needed")))
@@ -64,11 +64,11 @@ def report(want=None):
         L.append((True, "numpy", numpy.__version__))
     except Exception:
         L.append((False, "numpy", "missing. Type: sudo apt install python3-numpy"))
-    try:
-        import cv2
-        L.append((True, "OpenCV", cv2.__version__))
-    except Exception:
-        L.append((False, "OpenCV", "missing or broken. On the Jetson type: bash ~/GrappStar/jetson/setup/install.sh"))
+    bad = load("cv2")
+    if not bad and hasattr(sys.modules["cv2"], "VideoCapture"):
+        L.append((True, "OpenCV", sys.modules["cv2"].__version__))
+    else:
+        L.append((False, "OpenCV", without_opencv(bad) if L[-1][0] else "can't be tried before numpy is there"))
     m = missing()
     if m:
         names = ["Screen", "Camera", "Pictures", "Light", "Speed"]

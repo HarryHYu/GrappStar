@@ -269,6 +269,12 @@ def users(i, root="/proc"):
     return out
 
 
+def shut(i):
+    """The camera is there, but this user may not open it (not in the group video)."""
+    d = f"/dev/video{i}"
+    return os.path.exists(d) and not os.access(d, os.R_OK | os.W_OK)
+
+
 def number(src):
     """camera number of "0" or "/dev/video0", None for a file"""
     m = re.fullmatch(r"(?:/dev/video)?(\d+)", str(src))
@@ -299,6 +305,9 @@ def why_none(want):
     have = found()
     if not have:
         return "NO CAMERA", ["I see no camera on the USB plugs.", "Pull the webcam's USB plug and put it in again.", "I keep looking. q ends."]
+    if all(shut(i) for i in have):
+        return "NOT ALLOWED", ["Ubuntu does not let you use the camera yet.", "q ends. Then type: sudo adduser $USER video",
+                               "Restart the Jetson, then start me again."]
     for i in have:
         u = users(i)
         if u and "grappstar serve" in u[0]:
@@ -480,6 +489,7 @@ def main(argv=None, show="demo"):
     try:
         while time.monotonic() - t0 < a.seconds:
             img, t, n = src.newest()
+            todo = ""
             if n != last:
                 last, fresh = n, time.monotonic()
                 screen = demo.step(img, t)
@@ -490,7 +500,7 @@ def main(argv=None, show="demo"):
                 break
             elif src.state == "none":
                 word, lines = why_none(a.camera)
-                screen = message(word, lines)
+                screen, todo = message(word, lines), " ".join(lines)
                 demo.reset()
             elif time.monotonic() - fresh > 1.5 and last:
                 screen, word = message("CAMERA GONE", ["No new picture from it.", "Is the plug still in? I keep looking."]), "CAMERA GONE"
@@ -498,7 +508,8 @@ def main(argv=None, show="demo"):
             else:
                 word = said or "ONE MOMENT"
             if word != said:
-                print(f"{time.monotonic() - t0:6.1f} s  {word}  {demo.why if word == demo.word else ''}".rstrip(), flush=True)
+                more = todo or (demo.why if word == demo.word else "")
+                print(f"{time.monotonic() - t0:6.1f} s  {word}  {more}".rstrip(), flush=True)
                 said = word
             if a.save:
                 if film is None:

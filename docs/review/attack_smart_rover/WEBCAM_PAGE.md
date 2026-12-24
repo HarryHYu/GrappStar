@@ -4,6 +4,8 @@ The program can say **DIGGING IN** before it says **STUCK**. This page comes fro
 
 ## Mount it
 
+**This is for the real rover. For the demo on the table: 20 cm up, 20 degrees down** (page JETSON_FIRST).
+
 1. **About 40 cm above the ground, looking forward and 10 degrees down.** Some sky in the picture is fine. Do not put it low and steep: at 25 cm and 30 degrees the program was blind half of the time.
 2. **On something stiff.** Push the camera with a finger: it must not swing. Half the vibration made all false warnings from shaking go away.
 3. **Measure height and angle and type them in.** 10 degrees wrong, and the speed on the screen is 0.7 or 1.6 times the real one. The warning still works then.

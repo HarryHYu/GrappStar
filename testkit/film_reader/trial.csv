@@ -1,0 +1,602 @@
+# MADE UP FILMS, drawn by a computer. NOT A MEASUREMENT
+display,kind,true_kg,program_kg,result,why
+1000,clean,7.35,7.35,right,
+1000,sun,3.00,3.00,right,
+1000,shake,7.65,7.65,right,
+1000,dim,12.15,12.15,right,
+1000,flicker,3.42,3.42,unsure,"no number for 0.2 s at 5.9 s, it could have been higher there"
+1000,slow digits,8.22,8.22,right,
+1000,glove,6.12,4.44,unsure,"no number for 3.0 s at 2.3 s, it could have been higher there"
+1000,hold,,14.76,unsure,"the number never falls again: hold function on, or the film stops too early"
+1000,blur,8.52,8.52,right,
+1000,all at once,5.65,5.65,unsure,"no number for 0.4 s at 3.6 s, it could have been higher there"
+1000,late start,,,unsure,the film starts too late: it has to begin while the scale shows 0.00
+1000,pounds,,2.33,unsure,"the signs beside the digits are other ones than in the learning film: lb, hold, battery? Or the frame has moved"
+1000,sun on one bar,7.91,7.91,right,
+1000,display off,5.28,5.28,unsure,"the number never falls again: hold function on, or the film stops too early"
+1000,no slip,10.25,10.25,unsure,I do not see the slip
+1001,clean,4.18,4.18,right,
+1001,sun,14.60,14.60,unsure,"the number never falls again: hold function on, or the film stops too early"
+1001,shake,8.86,8.86,right,
+1001,dim,8.76,8.76,right,
+1001,flicker,7.24,7.24,unsure,"the number still changes a lot just at 5 cm; no number for 0.3 s at 5.1 s, it could have been higher there"
+1001,slow digits,3.62,3.62,right,
+1001,glove,7.97,7.97,unsure,"no number for 0.7 s at 4.5 s, it could have been higher there"
+1001,hold,,5.24,unsure,"the number never falls again: hold function on, or the film stops too early"
+1001,blur,1.42,1.42,right,
+1001,all at once,4.44,4.44,unsure,"the number still changes a lot just at 5 cm; no number for 0.3 s at 3.8 s, it could have been higher there"
+1001,late start,,,unsure,the film starts too late: it has to begin while the scale shows 0.00
+1001,pounds,,5.08,unsure,"the signs beside the digits are other ones than in the learning film: lb, hold, battery? Or the frame has moved"
+1001,sun on one bar,9.44,9.44,unsure,"I do not see where the pull begins: no number for a moment, so I cannot count the 5 cm"
+1001,display off,7.40,7.40,unsure,"the number never falls again: hold function on, or the film stops too early"
+1001,no slip,4.32,4.32,unsure,I do not see the slip; the number still changes a lot just at 5 cm
+1002,clean,3.20,3.20,right,
+1002,sun,8.65,8.65,right,
+1002,shake,3.10,3.10,right,
+1002,dim,9.25,9.25,right,
+1002,flicker,5.90,5.90,right,
+1002,slow digits,5.79,5.79,right,
+1002,glove,2.66,1.88,unsure,"no number for 4.0 s at 2.7 s, it could have been higher there"
+1002,hold,,2.27,unsure,"the number never falls again: hold function on, or the film stops too early"
+1002,blur,3.10,3.10,right,
+1002,all at once,6.70,6.70,unsure,"no number for 0.2 s at 2.4 s, it could have been higher there"
+1002,late start,,,unsure,the film starts too late: it has to begin while the scale shows 0.00
+1002,pounds,,2.04,unsure,"the number still changes a lot just at 5 cm; the signs beside the digits are other ones than in the learning film: lb, hold, battery? Or the frame has moved"
+1002,sun on one bar,3.54,3.50,unsure,"no number for 0.7 s at 4.3 s, it could have been higher there"
+1002,display off,4.95,4.95,unsure,"no number for 3.7 s at 4.8 s, it could have been higher there; the number never falls again: hold function on, or the film stops too early"
+1002,no slip,3.86,3.86,unsure,I do not see the slip
+1003,clean,4.60,4.60,right,
+1003,sun,3.24,3.24,right,
+1003,shake,4.16,4.16,right,
+1003,dim,4.95,4.95,right,
+1003,flicker,4.15,4.15,right,
+1003,slow digits,9.46,9.46,right,
+1003,glove,6.92,6.92,unsure,"no number for 3.2 s at 2.3 s, it could have been higher there"
+1003,hold,,3.63,unsure,"the number never falls again: hold function on, or the film stops too early"
+1003,blur,4.33,4.33,right,
+1003,all at once,2.75,2.70,unsure,"no number for 0.3 s at 2.4 s, it could have been higher there; the number never falls again: hold function on, or the film stops too early"
+1003,late start,,,unsure,the film starts too late: it has to begin while the scale shows 0.00
+1003,pounds,,3.45,unsure,"the signs beside the digits are other ones than in the learning film: lb, hold, battery? Or the frame has moved"
+1003,sun on one bar,5.44,5.44,unsure,"the number still changes a lot just at 5 cm; no number for 2.8 s at 1.9 s, it could have been higher there"
+1003,display off,2.72,2.72,unsure,"the number never falls again: hold function on, or the film stops too early"
+1003,no slip,3.15,3.15,unsure,I do not see the slip
+1004,clean,8.05,8.05,right,
+1004,sun,9.62,9.62,right,
+1004,shake,4.36,4.36,right,
+1004,dim,10.74,10.74,right,
+1004,flicker,4.36,4.36,unsure,"no number for 0.3 s at 2.3 s, it could have been higher there"
+1004,slow digits,3.40,3.40,right,
+1004,glove,6.55,4.40,unsure,"no number for 5.0 s at 2.6 s, it could have been higher there"
+1004,hold,,2.22,unsure,"the number never falls again: hold function on, or the film stops too early"
+1004,blur,4.15,4.15,unsure,"no number for 0.3 s at 3.2 s, it could have been higher there"
+1004,all at once,5.84,5.84,unsure,"no number for 0.2 s at 5.5 s, it could have been higher there"
+1004,late start,,,unsure,the film starts too late: it has to begin while the scale shows 0.00
+1004,pounds,,5.04,unsure,"the signs beside the digits are other ones than in the learning film: lb, hold, battery? Or the frame has moved"
+1004,sun on one bar,9.80,9.80,right,
+1004,display off,8.72,6.87,unsure,"no number for 6.2 s at 3.8 s, it could have been higher there; the number never falls again: hold function on, or the film stops too early"
+1004,no slip,4.00,4.00,unsure,I do not see the slip
+1005,clean,2.60,2.60,right,
+1005,sun,9.60,9.60,unsure,"no number for 0.2 s at 2.9 s, it could have been higher there; the number never falls again: hold function on, or the film stops too early"
+1005,shake,5.55,5.55,right,
+1005,dim,6.60,6.60,right,
+1005,flicker,6.74,6.74,right,
+1005,slow digits,2.60,2.60,right,
+1005,glove,7.80,1.55,unsure,"no number for 5.1 s at 2.4 s, it could have been higher there"
+1005,hold,,5.62,unsure,"the number never falls again: hold function on, or the film stops too early"
+1005,blur,2.94,2.94,right,
+1005,all at once,4.26,4.26,unsure,"no number for 0.3 s at 2.6 s, it could have been higher there"
+1005,late start,,,unsure,the film starts too late: it has to begin while the scale shows 0.00
+1005,pounds,,6.29,unsure,"the signs beside the digits are other ones than in the learning film: lb, hold, battery? Or the frame has moved"
+1005,sun on one bar,1.64,1.64,unsure,"no number for 0.3 s at 4.3 s, it could have been higher there"
+1005,display off,2.95,2.95,unsure,"no number for 5.3 s at 4.7 s, it could have been higher there; the number never falls again: hold function on, or the film stops too early"
+1005,no slip,2.58,2.58,unsure,I do not see the slip
+1006,clean,5.15,5.15,right,
+1006,sun,4.86,,unsure,the film starts too late: it has to begin while the scale shows 0.00
+1006,shake,4.49,4.49,right,
+1006,dim,14.84,14.84,right,
+1006,flicker,5.90,5.90,right,
+1006,slow digits,5.85,5.85,right,
+1006,glove,2.84,2.84,right,
+1006,hold,,7.15,unsure,"the number never falls again: hold function on, or the film stops too early"
+1006,blur,4.02,4.02,unsure,the number still changes a lot just at 5 cm
+1006,all at once,8.68,,unsure,the film starts too late: it has to begin while the scale shows 0.00
+1006,late start,,,unsure,the film starts too late: it has to begin while the scale shows 0.00
+1006,pounds,,7.78,unsure,"the signs beside the digits are other ones than in the learning film: lb, hold, battery? Or the frame has moved"
+1006,sun on one bar,12.95,12.95,right,
+1006,display off,2.96,2.96,unsure,"no number for 4.8 s at 4.2 s, it could have been higher there; the number never falls again: hold function on, or the film stops too early"
+1006,no slip,4.32,4.32,unsure,I do not see the slip
+1007,clean,5.40,5.40,right,
+1007,sun,4.80,4.80,right,
+1007,shake,2.52,2.52,right,
+1007,dim,3.80,3.80,right,
+1007,flicker,6.15,6.15,right,
+1007,slow digits,4.75,4.75,right,
+1007,glove,5.68,2.80,unsure,"no number for 3.1 s at 2.2 s, it could have been higher there"
+1007,hold,,3.66,unsure,"the number never falls again: hold function on, or the film stops too early"
+1007,blur,10.55,10.55,right,
+1007,all at once,3.76,3.76,unsure,"no number for 0.2 s at 3.1 s, it could have been higher there"
+1007,late start,,,unsure,the film starts too late: it has to begin while the scale shows 0.00
+1007,pounds,,5.49,unsure,"the number still changes a lot just at 5 cm; the signs beside the digits are other ones than in the learning film: lb, hold, battery? Or the frame has moved"
+1007,sun on one bar,1.66,1.52,unsure,"no number for 3.0 s at 2.9 s, it could have been higher there"
+1007,display off,4.88,3.29,unsure,"no number for 7.3 s at 3.6 s, it could have been higher there; the number never falls again: hold function on, or the film stops too early"
+1007,no slip,5.66,5.66,unsure,I do not see the slip
+1008,clean,8.00,8.00,right,
+1008,sun,2.70,2.70,right,
+1008,shake,9.05,9.05,right,
+1008,dim,2.48,2.48,right,
+1008,flicker,8.44,8.44,right,
+1008,slow digits,8.10,8.10,right,
+1008,glove,6.38,6.38,right,
+1008,hold,,7.24,unsure,"the number never falls again: hold function on, or the film stops too early"
+1008,blur,2.86,2.86,right,
+1008,all at once,6.03,6.03,unsure,"no number for 0.3 s at 2.3 s, it could have been higher there"
+1008,late start,,,unsure,the film starts too late: it has to begin while the scale shows 0.00
+1008,pounds,,10.52,unsure,"the signs beside the digits are other ones than in the learning film: lb, hold, battery? Or the frame has moved"
+1008,sun on one bar,3.10,2.75,unsure,"no number for 4.3 s at 3.7 s, it could have been higher there"
+1008,display off,2.87,2.87,unsure,"the number still changes a lot just at 5 cm; the number never falls again: hold function on, or the film stops too early"
+1008,no slip,11.45,11.45,unsure,I do not see the slip
+1009,clean,2.50,2.50,right,
+1009,sun,2.09,2.09,right,
+1009,shake,3.18,3.18,right,
+1009,dim,7.42,7.42,right,
+1009,flicker,3.02,3.02,unsure,"the number still changes a lot just at 5 cm; no number for 0.5 s at 4.1 s, it could have been higher there"
+1009,slow digits,4.38,4.38,right,
+1009,glove,8.38,3.88,unsure,"no number for 4.2 s at 1.9 s, it could have been higher there"
+1009,hold,,10.22,unsure,"the number never falls again: hold function on, or the film stops too early"
+1009,blur,9.00,9.00,right,
+1009,all at once,11.06,,unsure,the film starts too late: it has to begin while the scale shows 0.00
+1009,late start,,,unsure,the film starts too late: it has to begin while the scale shows 0.00
+1009,pounds,,5.30,unsure,"the signs beside the digits are other ones than in the learning film: lb, hold, battery? Or the frame has moved"
+1009,sun on one bar,2.87,2.98,unsure,"I do not see where the pull begins: no number for a moment, so I cannot count the 5 cm"
+1009,display off,2.66,2.66,unsure,"the number never falls again: hold function on, or the film stops too early"
+1009,no slip,4.40,4.40,unsure,I do not see the slip
+1010,clean,2.46,2.46,right,
+1010,sun,5.50,5.50,right,
+1010,shake,5.80,5.80,right,
+1010,dim,2.90,2.90,right,
+1010,flicker,5.00,4.85,unsure,the number still changes a lot just at 5 cm
+1010,slow digits,7.35,7.35,right,
+1010,glove,2.30,2.30,unsure,"no number for 2.2 s at 3.9 s, it could have been higher there"
+1010,hold,,6.20,unsure,"the number never falls again: hold function on, or the film stops too early"
+1010,blur,4.38,4.38,unsure,"no number for 0.4 s at 2.6 s, it could have been higher there"
+1010,all at once,5.98,5.98,unsure,"the number still changes a lot just at 5 cm; no number for 0.2 s at 3.2 s, it could have been higher there"
+1010,late start,,,unsure,the film starts too late: it has to begin while the scale shows 0.00
+1010,pounds,,5.75,unsure,"the signs beside the digits are other ones than in the learning film: lb, hold, battery? Or the frame has moved"
+1010,sun on one bar,3.40,1.96,unsure,"no number for 3.6 s at 3.8 s, it could have been higher there"
+1010,display off,6.02,6.02,unsure,"no number for 5.7 s at 3.1 s, it could have been higher there; the number never falls again: hold function on, or the film stops too early"
+1010,no slip,2.14,2.14,unsure,I do not see the slip
+1011,clean,3.94,3.94,right,
+1011,sun,7.79,,unsure,I cannot read the display
+1011,shake,3.99,3.99,right,
+1011,dim,3.31,3.31,right,
+1011,flicker,2.15,2.15,right,
+1011,slow digits,3.84,3.84,right,
+1011,glove,6.24,6.24,unsure,"the number still changes a lot just at 5 cm; no number for 3.1 s at 2.1 s, it could have been higher there"
+1011,hold,,12.94,unsure,"the number never falls again: hold function on, or the film stops too early"
+1011,blur,2.71,2.71,right,
+1011,all at once,3.75,3.75,unsure,"no number for 2.4 s at 5.0 s, it could have been higher there"
+1011,late start,,,unsure,the film starts too late: it has to begin while the scale shows 0.00
+1011,pounds,,5.00,unsure,"the signs beside the digits are other ones than in the learning film: lb, hold, battery? Or the frame has moved"
+1011,sun on one bar,3.45,3.45,right,
+1011,display off,3.75,3.75,unsure,"the number never falls again: hold function on, or the film stops too early"
+1011,no slip,4.50,4.50,unsure,I do not see the slip
+1012,clean,7.00,7.00,right,
+1012,sun,6.52,3.18,unsure,"no number for 7.4 s at 2.9 s, it could have been higher there; the number never falls again: hold function on, or the film stops too early"
+1012,shake,2.68,2.68,right,
+1012,dim,1.94,1.94,right,
+1012,flicker,1.59,1.59,right,
+1012,slow digits,4.75,4.75,right,
+1012,glove,6.17,6.17,unsure,the number still changes a lot just at 5 cm
+1012,hold,,4.05,unsure,"the number never falls again: hold function on, or the film stops too early"
+1012,blur,10.00,9.80,unsure,the number still changes a lot just at 5 cm
+1012,all at once,4.96,4.96,unsure,"I do not see where the pull begins: no number for a moment, so I cannot count the 5 cm; no number for 0.4 s at 3.0 s, it could have been higher there"
+1012,late start,,,unsure,the film starts too late: it has to begin while the scale shows 0.00
+1012,pounds,,14.94,unsure,"the signs beside the digits are other ones than in the learning film: lb, hold, battery? Or the frame has moved"
+1012,sun on one bar,3.25,3.25,right,
+1012,display off,4.44,4.44,unsure,"the number never falls again: hold function on, or the film stops too early"
+1012,no slip,9.40,9.40,unsure,I do not see the slip
+1013,clean,5.67,5.67,right,
+1013,sun,2.70,2.70,right,
+1013,shake,9.02,9.02,right,
+1013,dim,12.36,12.36,right,
+1013,flicker,9.75,9.75,right,
+1013,slow digits,2.40,2.40,right,
+1013,glove,7.90,7.90,unsure,"no number for 1.5 s at 2.1 s, it could have been higher there"
+1013,hold,,4.36,unsure,"the number never falls again: hold function on, or the film stops too early"
+1013,blur,3.92,3.92,right,
+1013,all at once,4.40,4.40,right,
+1013,late start,,,unsure,the film starts too late: it has to begin while the scale shows 0.00
+1013,pounds,,4.75,unsure,"the signs beside the digits are other ones than in the learning film: lb, hold, battery? Or the frame has moved"
+1013,sun on one bar,8.03,7.15,unsure,"no number for 0.8 s at 2.4 s, it could have been higher there; the highest number is a short jump, look if it is real"
+1013,display off,9.40,9.40,unsure,"no number for 4.6 s at 6.0 s, it could have been higher there; the number never falls again: hold function on, or the film stops too early"
+1013,no slip,1.70,1.70,unsure,I do not see the slip
+1014,clean,9.00,9.00,right,
+1014,sun,6.76,6.76,right,
+1014,shake,6.20,6.20,right,
+1014,dim,3.38,3.38,right,
+1014,flicker,9.28,9.28,unsure,"no number for 0.3 s at 3.0 s, it could have been higher there"
+1014,slow digits,11.73,11.73,right,
+1014,glove,2.43,1.86,unsure,"no number for 4.3 s at 3.6 s, it could have been higher there"
+1014,hold,,5.16,unsure,"the number never falls again: hold function on, or the film stops too early"
+1014,blur,4.74,4.74,right,
+1014,all at once,4.49,,unsure,the film starts too late: it has to begin while the scale shows 0.00
+1014,late start,,,unsure,the film starts too late: it has to begin while the scale shows 0.00
+1014,pounds,,4.82,unsure,"the signs beside the digits are other ones than in the learning film: lb, hold, battery? Or the frame has moved"
+1014,sun on one bar,3.56,3.56,right,
+1014,display off,7.84,4.66,unsure,"no number for 7.9 s at 3.7 s, it could have been higher there; the number never falls again: hold function on, or the film stops too early"
+1014,no slip,6.65,6.65,unsure,I do not see the slip
+1015,clean,5.46,5.46,unsure,"the number still changes a lot just at 5 cm; no number for 0.5 s at 3.8 s, it could have been higher there"
+1015,sun,2.26,2.26,right,
+1015,shake,4.03,4.03,unsure,"no number for 0.8 s at 2.9 s, it could have been higher there"
+1015,dim,7.23,7.23,unsure,"no number for 0.2 s at 2.5 s, it could have been higher there"
+1015,flicker,6.12,6.12,unsure,"no number for 0.3 s at 2.6 s, it could have been higher there"
+1015,slow digits,2.02,2.02,unsure,"no number for 0.3 s at 3.9 s, it could have been higher there"
+1015,glove,4.76,3.66,unsure,"no number for 2.1 s at 2.0 s, it could have been higher there"
+1015,hold,,4.87,unsure,"no number for 0.3 s at 3.7 s, it could have been higher there; the number never falls again: hold function on, or the film stops too early"
+1015,blur,4.36,4.36,unsure,"no number for 0.2 s at 3.9 s, it could have been higher there"
+1015,all at once,11.30,11.30,unsure,"no number for 0.9 s at 2.1 s, it could have been higher there"
+1015,late start,,,unsure,the film starts too late: it has to begin while the scale shows 0.00
+1015,pounds,,3.16,unsure,"no number for 0.6 s at 5.7 s, it could have been higher there; the signs beside the digits are other ones than in the learning film: lb, hold, battery? Or the frame has moved"
+1015,sun on one bar,2.70,2.70,unsure,"no number for 0.3 s at 2.7 s, it could have been higher there"
+1015,display off,5.75,5.75,unsure,"no number for 0.2 s at 2.3 s, it could have been higher there; the number never falls again: hold function on, or the film stops too early"
+1015,no slip,4.68,4.68,unsure,"I do not see the slip; no number for 0.9 s at 3.0 s, it could have been higher there"
+1016,clean,6.48,6.48,right,
+1016,sun,5.95,5.95,unsure,"the number still changes a lot just at 5 cm; the number never falls again: hold function on, or the film stops too early"
+1016,shake,1.45,1.45,unsure,the number still changes a lot just at 5 cm
+1016,dim,2.52,2.52,right,
+1016,flicker,5.40,5.40,right,
+1016,slow digits,7.70,7.70,right,
+1016,glove,3.60,3.60,unsure,"the number still changes a lot just at 5 cm; no number for 1.7 s at 2.8 s, it could have been higher there"
+1016,hold,,5.35,unsure,"the number never falls again: hold function on, or the film stops too early"
+1016,blur,1.60,1.60,right,
+1016,all at once,3.40,3.35,unsure,"no number for 0.6 s at 4.7 s, it could have been higher there"
+1016,late start,,,unsure,the film starts too late: it has to begin while the scale shows 0.00
+1016,pounds,,4.56,unsure,"the signs beside the digits are other ones than in the learning film: lb, hold, battery? Or the frame has moved"
+1016,sun on one bar,6.70,5.52,unsure,"no number for 1.8 s at 2.7 s, it could have been higher there"
+1016,display off,2.55,2.55,unsure,"the number never falls again: hold function on, or the film stops too early"
+1016,no slip,1.67,1.67,unsure,I do not see the slip
+1017,clean,2.10,2.10,right,
+1017,sun,4.50,4.50,right,
+1017,shake,2.59,2.59,right,
+1017,dim,5.66,5.66,right,
+1017,flicker,2.66,2.66,unsure,"no number for 0.3 s at 3.8 s, it could have been higher there"
+1017,slow digits,4.48,4.48,right,
+1017,glove,4.62,4.62,right,
+1017,hold,,2.50,unsure,"the number never falls again: hold function on, or the film stops too early"
+1017,blur,8.82,8.82,unsure,the number still changes a lot just at 5 cm
+1017,all at once,6.70,6.70,unsure,"no number for 0.3 s at 3.6 s, it could have been higher there"
+1017,late start,,,unsure,the film starts too late: it has to begin while the scale shows 0.00
+1017,pounds,,3.20,unsure,"the signs beside the digits are other ones than in the learning film: lb, hold, battery? Or the frame has moved"
+1017,sun on one bar,6.45,6.45,unsure,"no number for 2.1 s at 3.5 s, it could have been higher there"
+1017,display off,11.98,11.98,unsure,"the number never falls again: hold function on, or the film stops too early"
+1017,no slip,7.60,7.60,unsure,I do not see the slip
+1018,clean,6.58,6.58,right,
+1018,sun,5.64,5.64,right,
+1018,shake,2.60,2.60,right,
+1018,dim,4.26,4.26,right,
+1018,flicker,10.49,10.49,right,
+1018,slow digits,2.84,2.84,right,
+1018,glove,5.45,5.45,right,
+1018,hold,,3.11,unsure,"the number never falls again: hold function on, or the film stops too early"
+1018,blur,5.85,5.85,right,
+1018,all at once,15.05,15.05,unsure,"I do not see where the pull begins: no number for a moment, so I cannot count the 5 cm; no number for 0.3 s at 2.9 s, it could have been higher there"
+1018,late start,,,unsure,the film starts too late: it has to begin while the scale shows 0.00
+1018,pounds,,9.86,unsure,"the signs beside the digits are other ones than in the learning film: lb, hold, battery? Or the frame has moved"
+1018,sun on one bar,2.43,2.31,unsure,"no number for 1.8 s at 1.7 s, it could have been higher there"
+1018,display off,4.20,4.20,unsure,"the number still changes a lot just at 5 cm; the number never falls again: hold function on, or the film stops too early"
+1018,no slip,14.90,14.90,unsure,I do not see the slip
+1019,clean,3.31,3.31,right,
+1019,sun,9.89,9.89,right,
+1019,shake,8.50,8.50,right,
+1019,dim,12.17,12.17,unsure,the number still changes a lot just at 5 cm
+1019,flicker,6.55,6.55,right,
+1019,slow digits,3.90,3.90,right,
+1019,glove,3.60,3.60,unsure,"no number for 0.5 s at 2.2 s, it could have been higher there"
+1019,hold,,5.16,unsure,"the number still changes a lot just at 5 cm; the number never falls again: hold function on, or the film stops too early"
+1019,blur,3.80,3.80,right,
+1019,all at once,3.02,3.02,unsure,"no number for 0.4 s at 5.5 s, it could have been higher there"
+1019,late start,,,unsure,the film starts too late: it has to begin while the scale shows 0.00
+1019,pounds,,3.40,unsure,"the signs beside the digits are other ones than in the learning film: lb, hold, battery? Or the frame has moved"
+1019,sun on one bar,4.54,4.54,unsure,"the number still changes a lot just at 5 cm; no number for 1.1 s at 3.0 s, it could have been higher there"
+1019,display off,2.82,2.82,unsure,"the number never falls again: hold function on, or the film stops too early"
+1019,no slip,2.14,2.14,unsure,I do not see the slip; the number still changes a lot just at 5 cm
+1020,clean,6.13,6.13,right,
+1020,sun,9.85,9.85,right,
+1020,shake,7.66,7.66,right,
+1020,dim,3.25,3.25,right,
+1020,flicker,2.30,2.30,unsure,"no number for 0.2 s at 1.8 s, it could have been higher there"
+1020,slow digits,5.00,5.00,right,
+1020,glove,2.20,2.20,unsure,"no number for 2.4 s at 3.3 s, it could have been higher there"
+1020,hold,,4.65,unsure,"the number never falls again: hold function on, or the film stops too early"
+1020,blur,8.68,8.68,unsure,"no number for 0.3 s at 2.7 s, it could have been higher there"
+1020,all at once,2.62,2.62,unsure,"no number for 0.7 s at 3.3 s, it could have been higher there"
+1020,late start,,,unsure,the film starts too late: it has to begin while the scale shows 0.00
+1020,pounds,,5.40,unsure,"the signs beside the digits are other ones than in the learning film: lb, hold, battery? Or the frame has moved"
+1020,sun on one bar,6.85,6.85,unsure,"no number for 0.4 s at 2.5 s, it could have been higher there"
+1020,display off,3.06,3.06,unsure,"the number never falls again: hold function on, or the film stops too early"
+1020,no slip,3.42,3.42,unsure,I do not see the slip
+1021,clean,2.09,2.09,right,
+1021,sun,4.95,,unsure,the film starts too late: it has to begin while the scale shows 0.00
+1021,shake,3.38,3.38,right,
+1021,dim,4.53,4.53,right,
+1021,flicker,8.75,8.70,unsure,"no number for 0.3 s at 2.6 s, it could have been higher there"
+1021,slow digits,4.66,4.66,right,
+1021,glove,3.45,1.40,unsure,"no number for 4.0 s at 2.3 s, it could have been higher there"
+1021,hold,,7.50,unsure,"the number never falls again: hold function on, or the film stops too early"
+1021,blur,2.51,2.51,right,
+1021,all at once,2.20,2.20,right,
+1021,late start,,,unsure,the film starts too late: it has to begin while the scale shows 0.00
+1021,pounds,,2.41,unsure,"the signs beside the digits are other ones than in the learning film: lb, hold, battery? Or the frame has moved"
+1021,sun on one bar,3.04,3.04,right,
+1021,display off,3.06,3.06,unsure,"the number never falls again: hold function on, or the film stops too early"
+1021,no slip,1.84,1.84,unsure,I do not see the slip
+1022,clean,7.38,7.38,right,
+1022,sun,2.06,2.06,right,
+1022,shake,2.84,2.84,right,
+1022,dim,7.12,7.12,unsure,"the signs beside the digits are other ones than in the learning film: lb, hold, battery? Or the frame has moved"
+1022,flicker,1.44,1.44,right,
+1022,slow digits,2.50,2.50,right,
+1022,glove,5.23,5.23,unsure,"no number for 2.4 s at 3.7 s, it could have been higher there"
+1022,hold,,9.14,unsure,"the number never falls again: hold function on, or the film stops too early"
+1022,blur,3.35,3.35,right,
+1022,all at once,3.75,3.75,right,
+1022,late start,,,unsure,the film starts too late: it has to begin while the scale shows 0.00
+1022,pounds,,4.12,unsure,"the signs beside the digits are other ones than in the learning film: lb, hold, battery? Or the frame has moved"
+1022,sun on one bar,7.66,7.66,right,
+1022,display off,12.80,12.50,unsure,"no number for 4.2 s at 6.3 s, it could have been higher there; the number never falls again: hold function on, or the film stops too early"
+1022,no slip,7.00,7.00,unsure,I do not see the slip
+1023,clean,4.99,4.99,unsure,the number still changes a lot just at 5 cm
+1023,sun,3.80,3.80,right,
+1023,shake,3.85,3.85,right,
+1023,dim,1.16,1.16,right,
+1023,flicker,5.90,5.90,right,
+1023,slow digits,5.99,5.99,right,
+1023,glove,9.42,6.87,unsure,"no number for 3.9 s at 3.7 s, it could have been higher there"
+1023,hold,,3.40,unsure,"the number never falls again: hold function on, or the film stops too early"
+1023,blur,4.76,4.76,right,
+1023,all at once,4.95,4.95,unsure,"no number for 0.4 s at 4.0 s, it could have been higher there; the number never falls again: hold function on, or the film stops too early"
+1023,late start,,,unsure,the film starts too late: it has to begin while the scale shows 0.00
+1023,pounds,,8.25,unsure,"the number still changes a lot just at 5 cm; the signs beside the digits are other ones than in the learning film: lb, hold, battery? Or the frame has moved"
+1023,sun on one bar,1.80,1.80,unsure,"no number for 2.7 s at 6.2 s, it could have been higher there"
+1023,display off,3.72,3.72,unsure,"the number still changes a lot just at 5 cm; the number never falls again: hold function on, or the film stops too early"
+1023,no slip,3.15,3.15,unsure,I do not see the slip
+1024,clean,3.85,3.85,right,
+1024,sun,2.65,2.65,right,
+1024,shake,10.88,10.88,right,
+1024,dim,5.70,5.70,right,
+1024,flicker,2.34,2.34,unsure,"no number for 0.3 s at 3.0 s, it could have been higher there"
+1024,slow digits,3.86,3.86,right,
+1024,glove,14.78,14.78,unsure,"the number still changes a lot just at 5 cm; no number for 0.5 s at 4.2 s, it could have been higher there"
+1024,hold,,4.04,unsure,"the number never falls again: hold function on, or the film stops too early"
+1024,blur,3.10,3.10,right,
+1024,all at once,5.99,5.99,unsure,"no number for 0.7 s at 2.4 s, it could have been higher there; the number never falls again: hold function on, or the film stops too early"
+1024,late start,,,unsure,the film starts too late: it has to begin while the scale shows 0.00
+1024,pounds,,6.44,unsure,"the signs beside the digits are other ones than in the learning film: lb, hold, battery? Or the frame has moved"
+1024,sun on one bar,5.60,5.55,unsure,"no number for 0.3 s at 6.2 s, it could have been higher there"
+1024,display off,6.16,5.51,unsure,"no number for 6.9 s at 5.5 s, it could have been higher there; the number never falls again: hold function on, or the film stops too early"
+1024,no slip,9.85,9.85,unsure,I do not see the slip
+1025,clean,13.34,13.34,right,
+1025,sun,1.86,1.86,right,
+1025,shake,5.69,5.69,right,
+1025,dim,12.07,12.07,right,
+1025,flicker,7.50,7.50,right,
+1025,slow digits,7.88,7.88,right,
+1025,glove,2.05,1.83,unsure,"no number for 4.4 s at 3.2 s, it could have been higher there"
+1025,hold,,5.42,unsure,"the number never falls again: hold function on, or the film stops too early"
+1025,blur,9.34,9.34,unsure,"no number for 0.2 s at 5.9 s, it could have been higher there"
+1025,all at once,12.15,12.15,unsure,"no number for 3.4 s at 2.9 s, it could have been higher there"
+1025,late start,,,unsure,the film starts too late: it has to begin while the scale shows 0.00
+1025,pounds,,6.98,unsure,"the signs beside the digits are other ones than in the learning film: lb, hold, battery? Or the frame has moved"
+1025,sun on one bar,3.69,3.48,unsure,"no number for 0.8 s at 4.3 s, it could have been higher there"
+1025,display off,4.15,4.15,unsure,"no number for 4.7 s at 5.2 s, it could have been higher there; the number never falls again: hold function on, or the film stops too early"
+1025,no slip,9.10,9.10,unsure,I do not see the slip
+1026,clean,5.40,5.40,right,
+1026,sun,11.80,11.80,right,
+1026,shake,7.30,7.30,right,
+1026,dim,2.72,2.72,right,
+1026,flicker,4.65,4.65,unsure,"no number for 0.3 s at 4.6 s, it could have been higher there"
+1026,slow digits,8.85,8.85,right,
+1026,glove,7.83,7.83,unsure,"no number for 0.6 s at 5.5 s, it could have been higher there"
+1026,hold,,5.12,unsure,"the number never falls again: hold function on, or the film stops too early"
+1026,blur,1.26,1.26,right,
+1026,all at once,4.40,4.40,right,
+1026,late start,,,unsure,the film starts too late: it has to begin while the scale shows 0.00
+1026,pounds,,7.45,unsure,"the signs beside the digits are other ones than in the learning film: lb, hold, battery? Or the frame has moved"
+1026,sun on one bar,7.18,7.18,unsure,"no number for 0.8 s at 2.2 s, it could have been higher there"
+1026,display off,7.56,5.60,unsure,"no number for 5.3 s at 3.5 s, it could have been higher there; the number never falls again: hold function on, or the film stops too early"
+1026,no slip,3.20,3.20,unsure,I do not see the slip
+1027,clean,6.90,6.90,right,
+1027,sun,5.81,5.81,right,
+1027,shake,3.02,3.02,right,
+1027,dim,5.37,5.37,unsure,"no number for 0.3 s at 6.0 s, it could have been higher there; the signs beside the digits are other ones than in the learning film: lb, hold, battery? Or the frame has moved"
+1027,flicker,4.35,4.35,right,
+1027,slow digits,5.44,5.44,right,
+1027,glove,2.48,2.14,unsure,"no number for 1.7 s at 3.6 s, it could have been higher there"
+1027,hold,,3.74,unsure,"the number still changes a lot just at 5 cm; the number never falls again: hold function on, or the film stops too early"
+1027,blur,10.70,10.70,right,
+1027,all at once,7.38,7.38,right,
+1027,late start,,,unsure,the film starts too late: it has to begin while the scale shows 0.00
+1027,pounds,,10.35,unsure,"the signs beside the digits are other ones than in the learning film: lb, hold, battery? Or the frame has moved"
+1027,sun on one bar,5.60,5.60,unsure,"the number still changes a lot just at 5 cm; no number for 2.0 s at 2.8 s, it could have been higher there"
+1027,display off,9.38,9.38,unsure,"no number for 5.6 s at 4.8 s, it could have been higher there; the number never falls again: hold function on, or the film stops too early"
+1027,no slip,6.25,6.25,unsure,I do not see the slip
+1028,clean,4.00,4.00,right,
+1028,sun,3.96,3.96,right,
+1028,shake,4.08,4.08,right,
+1028,dim,4.06,4.06,unsure,the number still changes a lot just at 5 cm
+1028,flicker,7.64,7.64,right,
+1028,slow digits,6.44,6.44,right,
+1028,glove,5.24,5.06,unsure,"the number still changes a lot just at 5 cm; no number for 0.7 s at 5.2 s, it could have been higher there"
+1028,hold,,5.30,unsure,"the number never falls again: hold function on, or the film stops too early"
+1028,blur,11.05,11.05,right,
+1028,all at once,7.34,7.34,unsure,"no number for 0.3 s at 3.7 s, it could have been higher there"
+1028,late start,,,unsure,the film starts too late: it has to begin while the scale shows 0.00
+1028,pounds,,3.80,unsure,"the signs beside the digits are other ones than in the learning film: lb, hold, battery? Or the frame has moved"
+1028,sun on one bar,5.94,4.74,unsure,"no number for 2.7 s at 2.9 s, it could have been higher there"
+1028,display off,4.33,1.87,unsure,"no number for 5.7 s at 2.9 s, it could have been higher there; the number never falls again: hold function on, or the film stops too early"
+1028,no slip,15.10,15.10,unsure,I do not see the slip
+1029,clean,6.59,6.59,right,
+1029,sun,4.45,4.45,right,
+1029,shake,9.30,9.30,right,
+1029,dim,8.00,8.00,right,
+1029,flicker,7.30,7.30,unsure,"no number for 0.2 s at 4.1 s, it could have been higher there"
+1029,slow digits,10.13,10.13,right,
+1029,glove,4.45,4.45,unsure,"no number for 2.1 s at 2.7 s, it could have been higher there"
+1029,hold,,4.58,unsure,"the number never falls again: hold function on, or the film stops too early"
+1029,blur,3.55,3.55,unsure,the number still changes a lot just at 5 cm
+1029,all at once,7.08,7.08,right,
+1029,late start,,,unsure,the film starts too late: it has to begin while the scale shows 0.00
+1029,pounds,,8.38,unsure,"the signs beside the digits are other ones than in the learning film: lb, hold, battery? Or the frame has moved"
+1029,sun on one bar,7.27,3.32,unsure,"I do not see where the pull begins: no number for a moment, so I cannot count the 5 cm"
+1029,display off,6.96,5.96,unsure,"no number for 5.6 s at 5.5 s, it could have been higher there; the number never falls again: hold function on, or the film stops too early"
+1029,no slip,2.60,2.60,unsure,I do not see the slip
+1030,clean,5.48,5.48,unsure,the number still changes a lot just at 5 cm
+1030,sun,4.28,4.28,right,
+1030,shake,6.17,6.17,right,
+1030,dim,5.07,5.07,right,
+1030,flicker,1.78,1.78,right,
+1030,slow digits,4.39,4.39,right,
+1030,glove,14.98,13.33,unsure,"no number for 1.5 s at 2.5 s, it could have been higher there"
+1030,hold,,3.25,unsure,"the number never falls again: hold function on, or the film stops too early"
+1030,blur,5.58,5.58,right,
+1030,all at once,2.20,,unsure,the film starts too late: it has to begin while the scale shows 0.00
+1030,late start,,,unsure,the film starts too late: it has to begin while the scale shows 0.00
+1030,pounds,,4.40,unsure,"the number still changes a lot just at 5 cm; the signs beside the digits are other ones than in the learning film: lb, hold, battery? Or the frame has moved"
+1030,sun on one bar,2.98,2.98,unsure,"no number for 2.5 s at 3.2 s, it could have been higher there"
+1030,display off,8.25,8.25,unsure,"the number never falls again: hold function on, or the film stops too early"
+1030,no slip,4.43,4.43,unsure,I do not see the slip
+1031,clean,2.20,2.20,right,
+1031,sun,1.88,1.88,right,
+1031,shake,8.25,8.25,right,
+1031,dim,3.97,3.97,right,
+1031,flicker,1.30,1.30,right,
+1031,slow digits,2.60,2.60,right,
+1031,glove,4.55,4.55,unsure,"no number for 0.9 s at 1.6 s, it could have been higher there"
+1031,hold,,4.20,unsure,"the number never falls again: hold function on, or the film stops too early"
+1031,blur,5.32,5.32,right,
+1031,all at once,2.95,2.95,unsure,"I do not see where the pull begins: no number for a moment, so I cannot count the 5 cm; no number for 1.7 s at 1.8 s, it could have been higher there"
+1031,late start,,,unsure,the film starts too late: it has to begin while the scale shows 0.00
+1031,pounds,,4.78,unsure,"the signs beside the digits are other ones than in the learning film: lb, hold, battery? Or the frame has moved"
+1031,sun on one bar,6.55,6.55,unsure,"no number for 0.5 s at 3.2 s, it could have been higher there"
+1031,display off,5.05,5.05,unsure,"the number never falls again: hold function on, or the film stops too early"
+1031,no slip,10.40,10.40,unsure,I do not see the slip
+1032,clean,5.70,,not learned,I do not find the number 0.00 in the window. Does the scale really show it? Is the window over the digits?
+1032,sun,6.10,,not learned,I do not find the number 0.00 in the window. Does the scale really show it? Is the window over the digits?
+1032,shake,3.78,,not learned,I do not find the number 0.00 in the window. Does the scale really show it? Is the window over the digits?
+1032,dim,2.95,,not learned,I do not find the number 0.00 in the window. Does the scale really show it? Is the window over the digits?
+1032,flicker,5.15,,not learned,I do not find the number 0.00 in the window. Does the scale really show it? Is the window over the digits?
+1032,slow digits,3.50,,not learned,I do not find the number 0.00 in the window. Does the scale really show it? Is the window over the digits?
+1032,glove,4.30,,not learned,I do not find the number 0.00 in the window. Does the scale really show it? Is the window over the digits?
+1032,hold,,,not learned,I do not find the number 0.00 in the window. Does the scale really show it? Is the window over the digits?
+1032,blur,6.46,,not learned,I do not find the number 0.00 in the window. Does the scale really show it? Is the window over the digits?
+1032,all at once,5.20,,not learned,I do not find the number 0.00 in the window. Does the scale really show it? Is the window over the digits?
+1032,late start,,,not learned,I do not find the number 0.00 in the window. Does the scale really show it? Is the window over the digits?
+1032,pounds,,,not learned,I do not find the number 0.00 in the window. Does the scale really show it? Is the window over the digits?
+1032,sun on one bar,2.90,,not learned,I do not find the number 0.00 in the window. Does the scale really show it? Is the window over the digits?
+1032,display off,3.18,,not learned,I do not find the number 0.00 in the window. Does the scale really show it? Is the window over the digits?
+1032,no slip,2.52,,not learned,I do not find the number 0.00 in the window. Does the scale really show it? Is the window over the digits?
+1033,clean,11.65,,not learned,"I found the digits, but I read 0.00 in only 0 of 75 pictures. More even light, no reflection, then film again."
+1033,sun,2.87,,not learned,"I found the digits, but I read 0.00 in only 0 of 75 pictures. More even light, no reflection, then film again."
+1033,shake,4.45,,not learned,"I found the digits, but I read 0.00 in only 0 of 75 pictures. More even light, no reflection, then film again."
+1033,dim,2.30,,not learned,"I found the digits, but I read 0.00 in only 0 of 75 pictures. More even light, no reflection, then film again."
+1033,flicker,6.42,,not learned,"I found the digits, but I read 0.00 in only 0 of 75 pictures. More even light, no reflection, then film again."
+1033,slow digits,6.40,,not learned,"I found the digits, but I read 0.00 in only 0 of 75 pictures. More even light, no reflection, then film again."
+1033,glove,3.05,,not learned,"I found the digits, but I read 0.00 in only 0 of 75 pictures. More even light, no reflection, then film again."
+1033,hold,,,not learned,"I found the digits, but I read 0.00 in only 0 of 75 pictures. More even light, no reflection, then film again."
+1033,blur,4.96,,not learned,"I found the digits, but I read 0.00 in only 0 of 75 pictures. More even light, no reflection, then film again."
+1033,all at once,14.91,,not learned,"I found the digits, but I read 0.00 in only 0 of 75 pictures. More even light, no reflection, then film again."
+1033,late start,,,not learned,"I found the digits, but I read 0.00 in only 0 of 75 pictures. More even light, no reflection, then film again."
+1033,pounds,,,not learned,"I found the digits, but I read 0.00 in only 0 of 75 pictures. More even light, no reflection, then film again."
+1033,sun on one bar,9.44,,not learned,"I found the digits, but I read 0.00 in only 0 of 75 pictures. More even light, no reflection, then film again."
+1033,display off,2.15,,not learned,"I found the digits, but I read 0.00 in only 0 of 75 pictures. More even light, no reflection, then film again."
+1033,no slip,5.16,,not learned,"I found the digits, but I read 0.00 in only 0 of 75 pictures. More even light, no reflection, then film again."
+1034,clean,10.15,10.15,right,
+1034,sun,5.20,2.80,unsure,"I do not see where the pull begins: no number for a moment, so I cannot count the 5 cm"
+1034,shake,1.60,1.60,right,
+1034,dim,6.09,6.09,right,
+1034,flicker,3.66,3.66,unsure,"no number for 0.2 s at 5.5 s, it could have been higher there"
+1034,slow digits,5.50,5.50,right,
+1034,glove,5.16,0.34,unsure,"no number for 3.9 s at 2.0 s, it could have been higher there"
+1034,hold,,4.60,unsure,"the number still changes a lot just at 5 cm; the number never falls again: hold function on, or the film stops too early"
+1034,blur,5.57,5.57,right,
+1034,all at once,8.05,2.35,unsure,"no number for 4.0 s at 2.1 s, it could have been higher there"
+1034,late start,,,unsure,the film starts too late: it has to begin while the scale shows 0.00
+1034,pounds,,4.05,unsure,"the signs beside the digits are other ones than in the learning film: lb, hold, battery? Or the frame has moved"
+1034,sun on one bar,1.76,1.76,right,
+1034,display off,3.05,2.75,unsure,"no number for 5.1 s at 4.3 s, it could have been higher there; the number never falls again: hold function on, or the film stops too early"
+1034,no slip,4.67,4.67,unsure,I do not see the slip
+1035,clean,3.36,3.36,right,
+1035,sun,9.34,,unsure,the film starts too late: it has to begin while the scale shows 0.00
+1035,shake,5.25,5.25,right,
+1035,dim,8.71,8.71,right,
+1035,flicker,4.78,4.78,right,
+1035,slow digits,3.38,3.38,right,
+1035,glove,3.96,2.26,unsure,"no number for 4.4 s at 3.0 s, it could have been higher there"
+1035,hold,,4.27,unsure,"the number never falls again: hold function on, or the film stops too early"
+1035,blur,6.50,6.50,right,
+1035,all at once,4.16,4.16,unsure,"no number for 0.3 s at 1.9 s, it could have been higher there"
+1035,late start,,,unsure,the film starts too late: it has to begin while the scale shows 0.00
+1035,pounds,,9.80,unsure,"the signs beside the digits are other ones than in the learning film: lb, hold, battery? Or the frame has moved"
+1035,sun on one bar,4.84,4.84,unsure,"no number for 0.8 s at 4.3 s, it could have been higher there"
+1035,display off,7.25,7.25,unsure,"the number never falls again: hold function on, or the film stops too early"
+1035,no slip,10.95,10.95,unsure,I do not see the slip
+1036,clean,5.22,5.22,right,
+1036,sun,5.35,5.35,right,
+1036,shake,5.90,5.90,right,
+1036,dim,5.74,5.74,right,
+1036,flicker,4.85,4.85,right,
+1036,slow digits,4.53,4.53,right,
+1036,glove,14.85,14.80,unsure,"no number for 1.5 s at 2.8 s, it could have been higher there"
+1036,hold,,4.40,unsure,"the number never falls again: hold function on, or the film stops too early"
+1036,blur,11.95,11.95,right,
+1036,all at once,3.24,,unsure,the film starts too late: it has to begin while the scale shows 0.00
+1036,late start,,,unsure,the film starts too late: it has to begin while the scale shows 0.00
+1036,pounds,,7.21,unsure,"the signs beside the digits are other ones than in the learning film: lb, hold, battery? Or the frame has moved"
+1036,sun on one bar,3.40,3.40,right,
+1036,display off,3.85,3.85,unsure,"no number for 4.7 s at 6.2 s, it could have been higher there; the number never falls again: hold function on, or the film stops too early"
+1036,no slip,3.38,3.38,unsure,I do not see the slip
+1037,clean,2.60,2.60,right,
+1037,sun,3.24,3.24,unsure,"I do not see where the pull begins: no number for a moment, so I cannot count the 5 cm; no number for 3.6 s at 5.9 s, it could have been higher there; the number never falls again: hold function on, or the film stops too early"
+1037,shake,4.74,4.74,right,
+1037,dim,5.20,5.20,right,
+1037,flicker,5.72,5.72,unsure,"no number for 0.3 s at 6.2 s, it could have been higher there"
+1037,slow digits,10.15,10.15,right,
+1037,glove,10.01,9.99,unsure,"no number for 0.8 s at 3.7 s, it could have been higher there"
+1037,hold,,2.13,unsure,"the number never falls again: hold function on, or the film stops too early"
+1037,blur,5.91,5.91,right,
+1037,all at once,2.50,2.50,unsure,"no number for 0.4 s at 3.2 s, it could have been higher there"
+1037,late start,,,unsure,the film starts too late: it has to begin while the scale shows 0.00
+1037,pounds,,2.37,unsure,"the signs beside the digits are other ones than in the learning film: lb, hold, battery? Or the frame has moved"
+1037,sun on one bar,14.75,14.75,unsure,"no number for 1.4 s at 5.0 s, it could have been higher there"
+1037,display off,7.98,7.98,unsure,"the number never falls again: hold function on, or the film stops too early"
+1037,no slip,3.40,3.40,unsure,I do not see the slip
+1038,clean,4.72,4.72,unsure,the number still changes a lot just at 5 cm
+1038,sun,5.25,5.25,right,
+1038,shake,4.14,4.14,unsure,the number still changes a lot just at 5 cm
+1038,dim,10.12,10.12,right,
+1038,flicker,4.30,4.30,unsure,"no number for 0.3 s at 2.4 s, it could have been higher there"
+1038,slow digits,4.16,4.16,right,
+1038,glove,7.58,4.86,unsure,"no number for 3.3 s at 3.8 s, it could have been higher there"
+1038,hold,,6.17,unsure,"the number never falls again: hold function on, or the film stops too early"
+1038,blur,10.02,10.02,right,
+1038,all at once,7.68,6.24,unsure,"no number for 3.4 s at 4.9 s, it could have been higher there"
+1038,late start,,,unsure,the film starts too late: it has to begin while the scale shows 0.00
+1038,pounds,,3.58,unsure,"the signs beside the digits are other ones than in the learning film: lb, hold, battery? Or the frame has moved"
+1038,sun on one bar,6.91,5.90,unsure,"no number for 1.7 s at 3.6 s, it could have been higher there"
+1038,display off,4.95,4.45,unsure,"no number for 7.7 s at 3.4 s, it could have been higher there; the number never falls again: hold function on, or the film stops too early"
+1038,no slip,3.41,3.41,unsure,I do not see the slip
+1039,clean,8.19,8.19,right,
+1039,sun,9.45,9.45,unsure,"the number never falls again: hold function on, or the film stops too early"
+1039,shake,3.94,3.94,right,
+1039,dim,4.75,4.75,right,
+1039,flicker,13.98,13.98,unsure,"no number for 0.3 s at 3.8 s, it could have been higher there"
+1039,slow digits,2.10,2.10,right,
+1039,glove,6.35,4.61,unsure,"no number for 3.9 s at 2.6 s, it could have been higher there"
+1039,hold,,2.36,unsure,"the number never falls again: hold function on, or the film stops too early"
+1039,blur,5.55,5.55,right,
+1039,all at once,2.86,2.86,unsure,"no number for 0.3 s at 1.8 s, it could have been higher there"
+1039,late start,,,unsure,the film starts too late: it has to begin while the scale shows 0.00
+1039,pounds,,4.10,unsure,"the signs beside the digits are other ones than in the learning film: lb, hold, battery? Or the frame has moved"
+1039,sun on one bar,2.18,1.44,unsure,"no number for 3.5 s at 2.3 s, it could have been higher there"
+1039,display off,6.54,6.54,unsure,"no number for 3.3 s at 5.0 s, it could have been higher there; the number never falls again: hold function on, or the film stops too early"
+1039,no slip,9.25,9.25,unsure,I do not see the slip

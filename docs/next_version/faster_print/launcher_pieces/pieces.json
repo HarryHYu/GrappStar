@@ -1,0 +1,998 @@
+{
+ "stop": 60,
+ "plates": [
+  {
+   "plate": "0_try_the_keys_first_PLA_with_brim.3mf",
+   "label": "0 try the keys first PLA",
+   "sign": "fd981d393c27291d27426a4e6d28a9b72db95002878b0300de5a36ca89232b59",
+   "plastic": "PLA",
+   "minutes": 47,
+   "grams": 19.8,
+   "whole": {
+    "bearing_key_1": [
+     82,
+     13.6
+    ],
+    "bearing_key_2": [
+     81,
+     13.6
+    ],
+    "key_try_plug": [
+     100,
+     22.0
+    ],
+    "key_try_ring": [
+     93,
+     17.6
+    ]
+   },
+   "high_at_stop": 7.8,
+   "missing": [
+    "bearing_key_1",
+    "bearing_key_2",
+    "key_try_plug",
+    "key_try_ring"
+   ],
+   "again": 47
+  },
+  {
+   "plate": "1_launcher_by_hand_PLA_1a_winch_turning_parts.3mf",
+   "label": "by hand 1a winch turning parts",
+   "sign": "4fbca2eb7b2fd7b64fa0f8de23977a2de520874791e2cfa52425cc6a975f8735",
+   "plastic": "PLA",
+   "minutes": 262,
+   "grams": 146.5,
+   "whole": {
+    "bearing_key_1": [
+     40,
+     13.6
+    ],
+    "bearing_key_2": [
+     40,
+     13.6
+    ],
+    "winch_bushing": [
+     30,
+     9.0
+    ],
+    "winch_collar": [
+     59,
+     23.0
+    ],
+    "winch_drum": [
+     66,
+     30.4
+    ],
+    "winch_shaft": [
+     100,
+     144.4
+    ]
+   },
+   "high_at_stop": 24.6,
+   "missing": [
+    "winch_drum",
+    "winch_shaft"
+   ],
+   "again": 195
+  },
+  {
+   "plate": "1_launcher_by_hand_PLA_1b_winch_frame_and_crank.3mf",
+   "label": "by hand 1b winch frame and crank",
+   "sign": "8e7397d29452e9e26ae407ede233db2b26b5688a1af445c603c99daea9a3e79b",
+   "plastic": "PLA",
+   "minutes": 402,
+   "grams": 219.0,
+   "whole": {
+    "hand_crank": [
+     99,
+     75.0
+    ],
+    "launch_drive_gear": [
+     55,
+     17.6
+    ],
+    "winch_frame": [
+     100,
+     82.0
+    ]
+   },
+   "high_at_stop": 26.0,
+   "missing": [
+    "hand_crank",
+    "winch_frame"
+   ],
+   "again": 339
+  },
+  {
+   "plate": "2_launcher_soft_parts_TPU.3mf",
+   "label": "soft parts TPU",
+   "sign": "aa58d0461ef48af016ea9d58a7d233adb0b71925238570e70b6708342a39dcc2",
+   "plastic": "TPU",
+   "minutes": 235,
+   "grams": 50.8,
+   "whole": {
+    "bumper_1": [
+     100,
+     23.0
+    ],
+    "bumper_2": [
+     100,
+     23.0
+    ],
+    "soft_finger_1": [
+     48,
+     9.0
+    ],
+    "soft_finger_2": [
+     48,
+     9.0
+    ]
+   },
+   "high_at_stop": 13.0,
+   "missing": [
+    "bumper_1",
+    "bumper_2"
+   ],
+   "again": 209
+  },
+  {
+   "plate": "1_launcher_by_hand_PLA_6a_sled_and_axles.3mf",
+   "label": "by hand 6a sled and axles",
+   "sign": "9bf243d466c053dc49ff8b979d9aa6d9d109a85f42848325d6be6b8c7e1c6dcf",
+   "plastic": "PLA",
+   "minutes": 378,
+   "grams": 202.9,
+   "whole": {
+    "crank_extension": [
+     85,
+     46.6
+    ],
+    "launch_carriage": [
+     83,
+     42.4
+    ],
+    "launch_gear_stub": [
+     95,
+     80.4
+    ],
+    "launch_sleeve": [
+     100,
+     106.4
+    ]
+   },
+   "high_at_stop": 27.4,
+   "missing": [
+    "crank_extension",
+    "launch_carriage",
+    "launch_gear_stub",
+    "launch_sleeve"
+   ],
+   "again": 378
+  },
+  {
+   "plate": "1_launcher_by_hand_PLA_6b_big_gear.3mf",
+   "label": "by hand 6b big gear",
+   "sign": "6a2e8e2cf2ea3260917f26f2880b0f853021d19f17f8d4a6cc4e2f37ea320a49",
+   "plastic": "PLA",
+   "minutes": 263,
+   "grams": 152.5,
+   "whole": {
+    "launch_big_gear": [
+     100,
+     28.6
+    ]
+   },
+   "high_at_stop": 12.8,
+   "missing": [
+    "launch_big_gear"
+   ],
+   "again": 263
+  },
+  {
+   "plate": "1_launcher_by_hand_PLA_4_of_7.3mf",
+   "label": "by hand 4",
+   "sign": "9a29401d4d5d11930aaf0e36e993a957912824d42883d6e0666a238b6c44bd03",
+   "plastic": "PLA",
+   "minutes": 346,
+   "grams": 241.8,
+   "whole": {
+    "launch_side_r": [
+     100,
+     22.0
+    ],
+    "launch_spacer_big": [
+     90,
+     9.0
+    ],
+    "launch_spacer_drive": [
+     93,
+     11.2
+    ]
+   },
+   "high_at_stop": 5.6,
+   "missing": [
+    "launch_side_r",
+    "launch_spacer_big",
+    "launch_spacer_drive"
+   ],
+   "again": 346
+  },
+  {
+   "plate": "1_launcher_by_hand_PLA_3_of_7.3mf",
+   "label": "by hand 3",
+   "sign": "e64a92fb4aad82d676f2810c59041ab6a3053c38ab05674e94941354270fc036",
+   "plastic": "PLA",
+   "minutes": 348,
+   "grams": 241.5,
+   "whole": {
+    "launch_side_l": [
+     100,
+     22.0
+    ],
+    "spring_pin_1": [
+     81,
+     7.4
+    ],
+    "spring_pin_2": [
+     81,
+     7.4
+    ],
+    "spring_pin_3": [
+     81,
+     7.4
+    ],
+    "spring_pin_4": [
+     81,
+     7.4
+    ],
+    "square_block_1": [
+     90,
+     9.0
+    ],
+    "square_block_2": [
+     90,
+     9.0
+    ]
+   },
+   "high_at_stop": 5.6,
+   "missing": [
+    "launch_side_l",
+    "spring_pin_1",
+    "spring_pin_2",
+    "spring_pin_3",
+    "spring_pin_4",
+    "square_block_1",
+    "square_block_2"
+   ],
+   "again": 348
+  },
+  {
+   "plate": "1_launcher_by_hand_PLA_7a_rear_rail_and_red_bar.3mf",
+   "label": "by hand 7a rear rail and red bar",
+   "sign": "01df86fc448b75e871abb7c208311e2f9e0c1bd957a618f5f25198690555f91a",
+   "plastic": "PLA",
+   "minutes": 430,
+   "grams": 254.9,
+   "whole": {
+    "launch_rail_rear": [
+     100,
+     212.8
+    ],
+    "safety_bar": [
+     25,
+     9.4
+    ]
+   },
+   "high_at_stop": 97.6,
+   "missing": [
+    "launch_rail_rear"
+   ],
+   "again": 374
+  },
+  {
+   "plate": "1_launcher_by_hand_PLA_7b_dummy_dart.3mf",
+   "label": "by hand 7b dummy dart",
+   "sign": "7a8166068345adf9cf82b4e32085f952783b5d3040c12e2537b946772b75e442",
+   "plastic": "PLA",
+   "minutes": 339,
+   "grams": 249.9,
+   "whole": {
+    "dummy_dart": [
+     100,
+     160.0
+    ]
+   },
+   "high_at_stop": 90.4,
+   "missing": [
+    "dummy_dart"
+   ],
+   "again": 339
+  },
+  {
+   "plate": "1_launcher_by_hand_PLA_5a_front_rail.3mf",
+   "label": "by hand 5a front rail",
+   "sign": "74c0c257fe3761e9f4282c7fcf1b86dac57d1e89d7b50b67e7ef88cacee70d09",
+   "plastic": "PLA",
+   "minutes": 526,
+   "grams": 327.0,
+   "whole": {
+    "launch_rail_front": [
+     100,
+     224.4
+    ]
+   },
+   "high_at_stop": 110.8,
+   "missing": [
+    "launch_rail_front"
+   ],
+   "again": 526
+  },
+  {
+   "plate": "1_launcher_by_hand_PLA_5b_wide_fork.3mf",
+   "label": "by hand 5b wide fork",
+   "sign": "0195f889736f5e4e6d0c03ca536c63d1d8417399199927f2ce377de78a371dab",
+   "plastic": "PLA",
+   "minutes": 219,
+   "grams": 79.7,
+   "whole": {
+    "launch_carriage_yoke": [
+     100,
+     140.0
+    ]
+   },
+   "high_at_stop": 29.8,
+   "missing": [
+    "launch_carriage_yoke"
+   ],
+   "again": 219
+  },
+  {
+   "plate": "1_launcher_by_hand_PLA_5c_small_deck_tile.3mf",
+   "label": "by hand 5c small deck tile",
+   "sign": "5679b4fabdf37f06e3883e1dc8e33f7c35ad7dea0854988e5ccbeae39c08b4b1",
+   "plastic": "PLA",
+   "minutes": 199,
+   "grams": 142.5,
+   "whole": {
+    "frame_deck_2": [
+     100,
+     36.0
+    ]
+   },
+   "high_at_stop": 5.8,
+   "missing": [
+    "frame_deck_2"
+   ],
+   "again": 199
+  },
+  {
+   "plate": "1_launcher_by_hand_PLA_2_of_7.3mf",
+   "label": "by hand 2",
+   "sign": "995998f81a2c76d3264b608db2d7f2adb7d0d085df3fb3a6ba776a8ead7c5734",
+   "plastic": "PLA",
+   "minutes": 693,
+   "grams": 551.9,
+   "whole": {
+    "frame_deck_1": [
+     100,
+     36.0
+    ]
+   },
+   "high_at_stop": 5.4,
+   "missing": [
+    "frame_deck_1"
+   ],
+   "again": 693
+  },
+  {
+   "plate": "3_launcher_motor_side_PLA_2_of_4_with_brim.3mf",
+   "label": "motor side 2",
+   "sign": "6d8c285447c201eee6b6192f6b99d4c0c378565bf8f7af3e789c38e25c8b3078",
+   "plastic": "PLA",
+   "minutes": 458,
+   "grams": 313.3,
+   "whole": {
+    "lever_3": [
+     61,
+     8.0
+    ],
+    "motor_shaft": [
+     100,
+     55.2
+    ],
+    "winch_bracket": [
+     98,
+     42.8
+    ]
+   },
+   "high_at_stop": 8.2,
+   "missing": [
+    "lever_3",
+    "motor_shaft",
+    "winch_bracket"
+   ],
+   "again": 458
+  },
+  {
+   "plate": "3_launcher_motor_side_PLA_4a_gears_and_main_shaft.3mf",
+   "label": "motor side 4a gears and main shaft",
+   "sign": "eadf680c03f5ff8c6907055e08969f3aede65bcd9f48ceaeebbe1b0c944ca207",
+   "plastic": "PLA",
+   "minutes": 296,
+   "grams": 163.1,
+   "whole": {
+    "drum_shaft": [
+     100,
+     97.0
+    ],
+    "frame_ebay_esp_clamp": [
+     29,
+     4.0
+    ],
+    "winch_gear": [
+     82,
+     28.0
+    ],
+    "winch_idler_1": [
+     73,
+     12.0
+    ],
+    "winch_idler_3": [
+     72,
+     12.0
+    ]
+   },
+   "high_at_stop": 10.0,
+   "missing": [
+    "drum_shaft",
+    "winch_gear",
+    "winch_idler_1",
+    "winch_idler_3"
+   ],
+   "again": 292
+  },
+  {
+   "plate": "3_launcher_motor_side_PLA_4b_electronics_box.3mf",
+   "label": "motor side 4b electronics box",
+   "sign": "314736c9acc94741c8e9d020ea49d666590d5393f4a8fdfe4978d7e9bd72b974",
+   "plastic": "PLA",
+   "minutes": 277,
+   "grams": 169.6,
+   "whole": {
+    "frame_ebay": [
+     100,
+     58.0
+    ]
+   },
+   "high_at_stop": 21.8,
+   "missing": [
+    "frame_ebay"
+   ],
+   "again": 277
+  },
+  {
+   "plate": "3_launcher_motor_side_PLA_1_of_4_with_brim.3mf",
+   "label": "motor side 1",
+   "sign": "739a82d65f58b5183c0de935dd98fbbc965ce8b8180e21f45b87ed857d614da6",
+   "plastic": "PLA",
+   "minutes": 467,
+   "grams": 319.3,
+   "whole": {
+    "frame_ebay_lid": [
+     42,
+     3.6
+    ],
+    "motor_plate": [
+     100,
+     45.0
+    ],
+    "winch_idler_2": [
+     78,
+     12.0
+    ]
+   },
+   "high_at_stop": 7.0,
+   "missing": [
+    "motor_plate",
+    "winch_idler_2"
+   ],
+   "again": 388
+  },
+  {
+   "plate": "3_launcher_motor_side_PLA_3_of_4_with_brim.3mf",
+   "label": "motor side 3",
+   "sign": "d978bf4ee0de950d3ca0b1fd5c6ab8e1badc0d99b0065f041e3ff999fb6802bd",
+   "plastic": "PLA",
+   "minutes": 515,
+   "grams": 313.8,
+   "whole": {
+    "drum_coupler": [
+     100,
+     60.0
+    ],
+    "lever_1": [
+     48,
+     8.0
+    ],
+    "lever_2": [
+     48,
+     8.0
+    ],
+    "motor_pinion": [
+     72,
+     28.0
+    ],
+    "winch_idler_bar": [
+     45,
+     7.0
+    ]
+   },
+   "high_at_stop": 17.0,
+   "missing": [
+    "drum_coupler",
+    "motor_pinion"
+   ],
+   "again": 418
+  },
+  {
+   "plate": "4_launcher_after_motor_photos_PLA.3mf",
+   "label": "after motor photos PLA",
+   "sign": "0f6efe3a25b2622ee5ee1be9335a936f7c8024d7756e38f512375253fb289953",
+   "plastic": "PLA",
+   "minutes": 325,
+   "grams": 206.5,
+   "whole": {
+    "check_sheet": [
+     17,
+     1.6
+    ],
+    "drill_guide": [
+     71,
+     11.0
+    ],
+    "motor_cover": [
+     99,
+     25.6
+    ],
+    "motor_disc": [
+     80,
+     14.8
+    ],
+    "motor_puck": [
+     72,
+     11.6
+    ],
+    "ring_04": [
+     6,
+     0.4
+    ],
+    "ring_08": [
+     11,
+     0.8
+    ],
+    "test_arm": [
+     100,
+     28.0
+    ]
+   },
+   "high_at_stop": 9.0,
+   "missing": [
+    "drill_guide",
+    "motor_cover",
+    "motor_disc",
+    "motor_puck",
+    "test_arm"
+   ],
+   "again": 314
+  },
+  {
+   "plate": "5_launcher_strong_parts_PPACF_a_sled_and_small_parts.3mf",
+   "label": "strong parts black a sled and small parts",
+   "sign": "94a07aa5554c29b7a52851bfd1e0874278f24b905dde8cbbf8df7ae9b13a0411",
+   "plastic": "PPA-CF",
+   "minutes": 374,
+   "grams": 119.3,
+   "whole": {
+    "bearing_key_1": [
+     46,
+     13.6
+    ],
+    "bearing_key_2": [
+     46,
+     13.6
+    ],
+    "launch_carriage": [
+     92,
+     42.4
+    ],
+    "launch_gear_stub": [
+     100,
+     80.4
+    ],
+    "spring_pin_1": [
+     34,
+     7.4
+    ],
+    "spring_pin_2": [
+     34,
+     7.4
+    ],
+    "spring_pin_3": [
+     34,
+     7.4
+    ],
+    "spring_pin_4": [
+     34,
+     7.4
+    ]
+   },
+   "high_at_stop": 21.2,
+   "missing": [
+    "launch_carriage",
+    "launch_gear_stub"
+   ],
+   "again": 336
+  },
+  {
+   "plate": "5_launcher_strong_parts_PPACF_b_tall_parts.3mf",
+   "label": "strong parts black b tall parts",
+   "sign": "d6877286c6d24ca8a044c7cc5b55fa6ac08670d7c51395f66d0cdc3789ad5154",
+   "plastic": "PPA-CF",
+   "minutes": 625,
+   "grams": 219.0,
+   "whole": {
+    "launch_carriage_yoke": [
+     100,
+     140.0
+    ],
+    "launch_sleeve": [
+     92,
+     106.4
+    ],
+    "winch_collar": [
+     57,
+     23.0
+    ],
+    "winch_shaft": [
+     100,
+     144.4
+    ]
+   },
+   "high_at_stop": 30.6,
+   "missing": [
+    "launch_carriage_yoke",
+    "launch_sleeve",
+    "winch_shaft"
+   ],
+   "again": 554
+  },
+  {
+   "plate": "5_launcher_strong_parts_PPACF_c_motor_side.3mf",
+   "label": "strong parts black c motor side",
+   "sign": "ca83415927ad9ac470e928d6540d019bb4ead5665e2dce5c8ae136473158ab7d",
+   "plastic": "PPA-CF",
+   "minutes": 341,
+   "grams": 119.7,
+   "whole": {
+    "drum_shaft": [
+     100,
+     97.0
+    ],
+    "motor_pinion": [
+     74,
+     28.0
+    ],
+    "motor_shaft": [
+     91,
+     55.2
+    ],
+    "winch_gear": [
+     74,
+     28.0
+    ]
+   },
+   "high_at_stop": 20.0,
+   "missing": [
+    "drum_shaft",
+    "motor_pinion",
+    "motor_shaft",
+    "winch_gear"
+   ],
+   "again": 341
+  },
+  {
+   "plate": "6_motor_strong_parts_PPACF.3mf",
+   "label": "6 motor strong parts black",
+   "sign": "23cab5b17e880dbc90b4224dd072a80070c98830db22313cd3e1d40386846dcc",
+   "plastic": "PPA-CF",
+   "minutes": 318,
+   "grams": 118.0,
+   "whole": {
+    "motor_cover": [
+     100,
+     25.6
+    ],
+    "motor_disc": [
+     77,
+     14.8
+    ],
+    "motor_puck": [
+     70,
+     11.6
+    ]
+   },
+   "high_at_stop": 9.0,
+   "missing": [
+    "motor_cover",
+    "motor_disc",
+    "motor_puck"
+   ],
+   "again": 318
+  }
+ ],
+ "alone": {
+  "bearing_key": {
+   "minutes": 11,
+   "grams": 0.6
+  },
+  "key_try_plug": {
+   "minutes": 25,
+   "grams": 7.7
+  },
+  "key_try_ring": {
+   "minutes": 26,
+   "grams": 10.9
+  },
+  "winch_bushing": {
+   "minutes": 20,
+   "grams": 7.7
+  },
+  "winch_collar": {
+   "minutes": 53,
+   "grams": 29.0
+  },
+  "winch_drum": {
+   "minutes": 73,
+   "grams": 40.1
+  },
+  "winch_shaft": {
+   "minutes": 128,
+   "grams": 68.5
+  },
+  "hand_crank": {
+   "minutes": 127,
+   "grams": 68.8
+  },
+  "launch_drive_gear": {
+   "minutes": 68,
+   "grams": 26.9
+  },
+  "winch_frame": {
+   "minutes": 225,
+   "grams": 123.3
+  },
+  "bumper": {
+   "minutes": 107,
+   "grams": 22.7
+  },
+  "soft_finger": {
+   "minutes": 18,
+   "grams": 2.7
+  },
+  "crank_extension": {
+   "minutes": 52,
+   "grams": 26.1
+  },
+  "launch_carriage": {
+   "minutes": 156,
+   "grams": 63.7
+  },
+  "launch_gear_stub": {
+   "minutes": 93,
+   "grams": 53.3
+  },
+  "launch_sleeve": {
+   "minutes": 113,
+   "grams": 59.8
+  },
+  "launch_big_gear": {
+   "minutes": 263,
+   "grams": 152.5
+  },
+  "launch_side_r": {
+   "minutes": 304,
+   "grams": 214.2
+  },
+  "launch_spacer_big": {
+   "minutes": 25,
+   "grams": 13.1
+  },
+  "launch_spacer_drive": {
+   "minutes": 27,
+   "grams": 14.5
+  },
+  "launch_side_l": {
+   "minutes": 319,
+   "grams": 228.1
+  },
+  "spring_pin": {
+   "minutes": 12,
+   "grams": 2.5
+  },
+  "square_block": {
+   "minutes": 12,
+   "grams": 1.8
+  },
+  "launch_rail_rear": {
+   "minutes": 374,
+   "grams": 216.1
+  },
+  "safety_bar": {
+   "minutes": 61,
+   "grams": 38.8
+  },
+  "dummy_dart": {
+   "minutes": 339,
+   "grams": 249.9
+  },
+  "launch_rail_front": {
+   "minutes": 526,
+   "grams": 327.0
+  },
+  "launch_carriage_yoke": {
+   "minutes": 220,
+   "grams": 79.7
+  },
+  "frame_deck_2": {
+   "minutes": 199,
+   "grams": 142.5
+  },
+  "frame_deck_1": {
+   "minutes": 693,
+   "grams": 551.9
+  },
+  "lever": {
+   "minutes": 17,
+   "grams": 4.7
+  },
+  "motor_shaft": {
+   "minutes": 61,
+   "grams": 30.3
+  },
+  "winch_bracket": {
+   "minutes": 399,
+   "grams": 278.4
+  },
+  "drum_shaft": {
+   "minutes": 82,
+   "grams": 42.1
+  },
+  "frame_ebay_esp_clamp": {
+   "minutes": 10,
+   "grams": 1.8
+  },
+  "winch_gear": {
+   "minutes": 70,
+   "grams": 33.2
+  },
+  "winch_idler": {
+   "minutes": 79,
+   "grams": 43.0
+  },
+  "frame_ebay": {
+   "minutes": 277,
+   "grams": 169.6
+  },
+  "frame_ebay_lid": {
+   "minutes": 84,
+   "grams": 55.0
+  },
+  "motor_plate": {
+   "minutes": 315,
+   "grams": 221.4
+  },
+  "drum_coupler": {
+   "minutes": 367,
+   "grams": 229.4
+  },
+  "motor_pinion": {
+   "minutes": 55,
+   "grams": 23.9
+  },
+  "winch_idler_bar": {
+   "minutes": 80,
+   "grams": 51.1
+  },
+  "check_sheet": {
+   "minutes": 14,
+   "grams": 4.2
+  },
+  "drill_guide": {
+   "minutes": 11,
+   "grams": 1.2
+  },
+  "motor_cover": {
+   "minutes": 147,
+   "grams": 95.3
+  },
+  "motor_disc": {
+   "minutes": 43,
+   "grams": 19.6
+  },
+  "motor_puck": {
+   "minutes": 27,
+   "grams": 12.7
+  },
+  "ring_04": {
+   "minutes": 6,
+   "grams": 0.3
+  },
+  "ring_08": {
+   "minutes": 7,
+   "grams": 0.6
+  },
+  "test_arm": {
+   "minutes": 113,
+   "grams": 72.6
+  }
+ },
+ "ready": [
+  {
+   "file": "winch_shaft.3mf",
+   "pieces": [
+    "winch_shaft"
+   ],
+   "why": "tall and narrow, falls over first",
+   "minutes": 128,
+   "grams": 68.5,
+   "sign": "3de7f38ece315a159d9ffe7ee7d1e56f8287c1d8908bf9f4ab2e286b38e17253"
+  },
+  {
+   "file": "yoke.3mf",
+   "pieces": [
+    "launch_carriage_yoke"
+   ],
+   "why": "two thin arms, they move most while it prints",
+   "minutes": 219,
+   "grams": 79.7,
+   "sign": "248c8fd4a2f40fd7aa9d76d67aa459f9c977a2d16e31bf2957759f14be9a43f4"
+  },
+  {
+   "file": "hand_crank.3mf",
+   "pieces": [
+    "hand_crank"
+   ],
+   "why": "the handle breaks first when the winch falls",
+   "minutes": 127,
+   "grams": 68.8,
+   "sign": "85f03517db23fab04d48938b08482ecb2edb07c9dc4c19f5ac8d1ea255247341"
+  },
+  {
+   "file": "main_shaft.3mf",
+   "pieces": [
+    "drum_shaft"
+   ],
+   "why": "tall and narrow",
+   "minutes": 82,
+   "grams": 42.1,
+   "sign": "760eacf43cfe8ed3c890fec2692ba9f5762f8237dcdcf16620b6b77405ac9917"
+  },
+  {
+   "file": "small_ones_that_get_lost.3mf",
+   "pieces": [
+    "bearing_key_1",
+    "bearing_key_2",
+    "spring_pin_1",
+    "spring_pin_2",
+    "spring_pin_3",
+    "spring_pin_4",
+    "square_block_1",
+    "square_block_2"
+   ],
+   "why": "tiny, and the pins and blocks print without a rim",
+   "minutes": 42,
+   "grams": 14.7,
+   "sign": "eb9edbb0704293940ad81f1fc1721c3676ad508a482f1da53cc421439fb87c4c"
+  }
+ ]
+}

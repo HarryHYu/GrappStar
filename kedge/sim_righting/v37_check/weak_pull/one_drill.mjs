@@ -243,9 +243,9 @@ function runOne(opts, maxT = 120) {
   if (opts.gamma != null) Ld.gammaDeg = opts.gamma;   // v35: a fixed arrival path angle (e.g. from the flight check), the seed's roll, yaw and spin
   const s = new SimV34({ ...opts, ...Ld });
   // turn of the dart since the pull began, seen from above, + = the nose swings toward the side of the L drill; lean + = the L side goes down; nose + = up
-  const TR = []; let nx = 0, f0 = null; const _st = s.step.bind(s); s.step = () => { _st(); if (s.phase === 'tow' && s.t >= nx) { nx = s.t + 0.05; const q = s.hull.rotation(), f = qrot(q, V(lx(0) - lx(100), 0, 0)), n = norm(f), L = qrot(q, V(0, 0, -1)); f0 ??= { n, L, y: s.headingErrDeg() };
+  const TR = []; let nx = 0, f0 = null; const _st = s.step.bind(s); s.step = () => { _st(); if (s.phase === 'tow' && s.t >= nx) { nx = s.t + 0.05; const q = s.hull.rotation(), f = qrot(q, V(lx(0) - lx(100), 0, 0)), n = norm(f), L = qrot(q, V(0, 0, -1)); const tipW = s.worldPt(s.hull, V(lx(-240), 0.022, 0)); f0 ??= { n, L, y: s.headingErrDeg(), tip: tipW };
     const side = dot(V(n.x, 0, n.z), norm(V(f0.L.x, 0, f0.L.z))), fwd = dot(V(n.x, 0, n.z), norm(V(f0.n.x, 0, f0.n.z))); const h = s.hull.translation();
-    TR.push([s.T, Math.atan2(side, fwd) / DEG, -Math.asin(L.y) / DEG + Math.asin(f0.L.y) / DEG, (Math.asin(n.y) - Math.asin(f0.n.y)) / DEG, s.headingErrDeg(), s.moveMM || 0, ...['L', 'R'].map(k => len(s.pods[k].soil.F))].map(v => +v.toFixed(1))); } };
+    TR.push([s.T, Math.atan2(side, fwd) / DEG, -Math.asin(L.y) / DEG + Math.asin(f0.L.y) / DEG, (Math.asin(n.y) - Math.asin(f0.n.y)) / DEG, s.headingErrDeg(), s.moveMM || 0, ...['L', 'R'].map(k => len(s.pods[k].soil.F)), 1000 * dot(sub(tipW, f0.tip), norm(V(f0.L.x, 0, f0.L.z)))].map(v => +v.toFixed(1))); } };
   while (!s.finished && s.phase !== 'stuck' && s.t < maxT && !s.result.blowup) s.step();
   const r = { ...s.result, t: +s.t.toFixed(2), phase: s.phase, roll0: Ld.rollDeg, gamma0: Ld.gammaDeg, peak: JSON.parse(JSON.stringify(s.peak)), rec: s.recd,
     th: s.axle === 'separate' ? [s.pods.L.deg, s.pods.R.deg] : [s.pods.L.deg, s.pods.R.deg], events: s.events.map(e => `${e.t.toFixed(2)} ${e.s}`), rec: 0, peak: 0, tr: TR };

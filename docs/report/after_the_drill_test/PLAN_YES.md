@@ -17,7 +17,7 @@
 
 **Next film shots:** the garden (shot 1), the leg by hand (shot 3). After both hand-ins shot 2, one drill with its motor, same ground, same push. Shot 4, the whole dart, waits for the black dart: no battery cell goes into the plastic one.
 
-**Where the sheets are.** Rod test (NAIL_TEST): sheet 5 here. Garden pull test: sheets 6, 7, 12 and 15 here. Safety card for all of them: envelope 1, sheet 3. Dart dry and leg by hand: envelope 3, sheets 1 and 2. T1 and T2: envelope 6, sheets 5 and 6. Wiring: `kedge/pack_v37/wire_guide.html`, bench test: `firmware/dart/BENCH_TEST.md`. **Any battery: first the battery card (envelope 6, sheet 4), an adult beside you. In the dart only after all 12 ticks on envelope 6, sheet 3.** Shots 0 to 4: `docs/report/FILMING_PLAN_2.pdf`. Print files: sheet 13 here.
+**Where the sheets are.** Rod test (NAIL_TEST): sheet 5 here. Garden pull test: sheets 6 to 9 here. Safety card for all of them: envelope 1, sheet 3. Dart dry and leg by hand: envelope 3, sheets 1 and 2. Drill with its motor (T1) and ONE_MOTOR: envelope 6, sheets 3 and 4. **Any battery: first the battery card (envelope 4, sheet 4), an adult beside you. Never a battery cell in the plastic dart.** Shots: `docs/report/FILMING_PLAN_2.pdf`. Print files: `Print_these_next.zip`, its page 2 shows them all.
 
 | In the calendar | What you do behind this door | Printer |
 |---|---|---|

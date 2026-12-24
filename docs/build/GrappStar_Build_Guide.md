@@ -4,7 +4,7 @@ One guide from parts to first mission: print, wire, flash, calibrate, test. Ever
 wiring step starts with the battery unplugged.
 
 
-Built 2026-12-24 12:13 Sydney time from commit `45933839`.
+Built 2026-12-24 12:17 Sydney time from commit `139964a8`.
 
 
 How to use it: read section 1 and 2 first, then work through the "Order of work" list in section 1. Where a section
@@ -141,7 +141,7 @@ All the base's guesses: [`base/spec/ASSUMPTIONS.md`](../../base/spec/ASSUMPTIONS
 | Launcher: the same in 24 small files, one folder for each stage; a picture of every file: [`WHAT_IS_IN_EACH_FILE.pdf`](../../base/stages/WHAT_IS_IN_EACH_FILE.pdf) | [`base/stages`](../../base/stages) |
 | Wiring, with every wire's length and a picture of the pads | [`docs/build/ELECTRONICS_BUILD.pdf`](ELECTRONICS_BUILD.pdf); every dart wire at its true length, to cut on: [`KEDGE_round10_wire_cutting_sheet.pdf`](../../kedge/pack_v38/KEDGE_round10_wire_cutting_sheet.pdf) |
 | **Building it step by step in 3D**, dart and launcher, 69 steps, made for the phone next to you on the table | [open it](https://claude.ai/artifact/MuPtm1Wj6R8qgop6avRWrA) |
-| **Three small electronics evenings** without dart and launcher: camera, small board, first solder joints | [`ELECTRONICS_BENCH.pdf`](ELECTRONICS_BENCH.pdf), also in envelopes 3 and 4 |
+| **Three small electronics evenings** without dart and launcher: camera, small board, first solder joints | [`ELECTRONICS_BENCH.pdf`](ELECTRONICS_BENCH.pdf), also in envelope 4 |
 | Practise first: solder joints, meter, wires, on the screen | [open it](https://claude.ai/artifact/9Y5CgCco9NP8KcFaSdmUcc) |
 | Wire the dart, one wire a page, with a test for each | [open it](https://claude.ai/artifact/FuGN2Fn2k51Vdsd3LozFMX) |
 | Wire the launcher, the same way | [open it](https://claude.ai/artifact/RuB2cGGjK6ikA7UkaSpUuk) |
@@ -745,10 +745,10 @@ Print 2a to 2d in PLA first. If everything fits and the test is passed, print 2e
 - The small screws that held the steel cover.
 - Pieces of plain PLA filament (1.75 mm), cut 40 mm long.
 - A wooden board about 40 x 20 cm (a shelf, a chopping board) and 4 wood screws 3 mm thick; or two screw clamps that hold the foot of the plate on the edge of a table.
-- A kitchen scale, some books, sticky tape, the 12 V battery with its fuse, vaseline or the old grease.
+- A kitchen scale, some books, sticky tape, the 12 V battery and its wire with the 20 A fuse, vaseline or the old grease.
 - Tools: soldering iron, the key or screwdriver for the M3 screws, a screwdriver for the wood screws, side cutters; perhaps a drill with a 2.5 mm bit, and then safety glasses.
 
-> **Safety.** This motor does not stop for a finger. While the battery is connected nobody touches the shaft, the arm or the wheel, sleeves and hair tied back. Connect the battery last and take it off before you touch anything. Always through the fuse.
+> **Safety.** This motor does not stop for a finger. While the battery is connected nobody touches the shaft, the arm or the wheel, sleeves and hair tied back. Connect the battery last and take it off before you touch anything. Always through the fuse. **How to join the wires:** battery out. Twist 2 cm of bare wire of the battery wire (the one with the 20 A fuse) and of the motor together, tape round each joint by itself. No thin clip leads: this motor can take over 10 A, they get hot. The yellow battery plug is the switch. One person holds it and does nothing else.
 
 ### Put it together
 

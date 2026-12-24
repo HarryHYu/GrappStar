@@ -13,13 +13,13 @@
 | Print next | Do NOT print |
 |---|---|
 | **four drill ends:** `DRILL_ENDS_1_with_knob_PLA.3mf`, 1.9 h, 58 g. Today's end, the thin core, the two cutting lips, the wire. Two sums say the thin core gets in better | **the strong black dart parts:** they have today's drill |
-| road B, only if you can get to dry sand: **first the salt test** (sheet 9), its pieces are in wheels_and_scoops, 3.4 h. The small scoop digs in? Then the big scoop, one piece, `middle_scoop_PLA.3mf` (folder one_scoop), 4.4 h, 119 g | **launcher plates 2 to 7:** the next anchor may need another launcher. On free days, started at 7:00, the key test (50 minutes) and plate 1 (the winch) at most |
+| road B, only if you can get to dry sand: **first the salt test** (sheet 11), its pieces are in wheels_and_scoops, 3.4 h. The small scoop digs in? Then the big scoop, one piece, `middle_scoop_PLA.3mf` (folder one_scoop), 4.4 h, 119 g | **launcher plates 2 to 7:** the next anchor may need another launcher. On free days, started at 7:00, the key test (50 minutes) and plate 1 (the winch) at most |
 
 **The story.** Conrad: "In a dug bed it went in __ of __ times, in ordinary ground __ of __. We measured why: the ground pushes back with __ kilos on a thin rod. We drew a new end: __ of __." Diamond: "Our drill only went into soft soil. We measured why, and tested a new end." **Tell it also if the new end is not better.** "Changed" only if the new one is in the picture.
 
 **Next film shot:** the ends side by side, same push, same ground, order drawn from a cup.
 
-**Where the sheets are.** Rod test (NAIL_TEST): sheet 5 here. Garden pull test: sheets 6, 7, 12 and 15 here. Safety card for all of them: envelope 1, sheet 3. New drill ends: sheet 8 here. Salt test and sand test: sheets 9, 10 and 11 here. Dart dry and leg by hand: envelope 3, sheets 1 and 2. Drill with a motor (T1), T2: envelope 6, sheets 5 and 6. Wiring: `kedge/pack_v37/wire_guide.html`, bench test: `firmware/dart/BENCH_TEST.md`. **Any battery: first the battery card (envelope 6, sheet 4), an adult beside you. In the dart only after all 12 ticks on envelope 6, sheet 3.** Shots 0 to 4: `docs/report/FILMING_PLAN_2.pdf`. Print files: sheet 13 here.
+**Where the sheets are.** Rod test (NAIL_TEST): sheet 5 here. Garden pull test: sheets 6 to 9 here. Safety card for all of them: envelope 1, sheet 3. New drill ends: sheet 10 here. Salt test: sheet 11 here. Sand test: envelope 3, sheets 8 and 9. Dart dry and leg by hand: envelope 3, sheets 1 and 2. Drill with its motor (T1) and ONE_MOTOR: envelope 6, sheets 3 and 4. **Any battery: first the battery card (envelope 4, sheet 4), an adult beside you. Never a battery cell in the plastic dart.** Shots: `docs/report/FILMING_PLAN_2.pdf`. Print files: `Print_these_next.zip`, its page 2 shows them all.
 
 | In the calendar | What you do behind this door | Printer |
 |---|---|---|

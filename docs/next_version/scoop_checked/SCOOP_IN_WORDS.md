@@ -1,5 +1,7 @@
 # The scoop, the soil and the question, in words only
 
+> **Wrong in one line, found by the makers of the scoop on 24 December after the blind program had run.** The middle rib ("keel") is not a blunt 2.6 or 2 mm. It is 4.9 and 3.5 mm thick, 8 mm wide, and runs out over the last 21 mm as a wedge of about 14 and 8 degrees, down to the thin edge. The text below is left as the program got it.
+
 For somebody who writes the sum again without seeing ours. No results here.
 
 **The scoop.** One stiff plastic piece. A flat blade, pointed in front, like a small shovel. A straight arm stands on it and goes forward and up. The line is tied to the end of the arm. Blade and arm keep a fixed angle of 28 degrees. The line pulls forward, the blade's nose points forward and down, so the pull drives the blade into the ground. It can turn and rise as a whole.

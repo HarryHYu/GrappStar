@@ -141,13 +141,13 @@ def scoop_and_cord():
 
 def main():
     out, w, h, spp = sys.argv[1], int(sys.argv[2]), int(sys.argv[3]), int(sys.argv[4]); t = time.time(); tall = h > w
-    CAM = np.array(o("cam", (-0.420, -0.230, 0.330) if tall else (-0.400, -0.265, 0.235))); TGT = np.array(o("tgt", (0.005, -0.004, 0.022) if tall else (0.006, 0.000, 0.018)))
+    CAM = np.array(o("cam", (-0.420, -0.230, 0.330) if tall else (-0.400, -0.265, 0.235))); TGT = np.array(o("tgt", (0.008, -0.025, 0.022) if tall else (0.006, 0.000, 0.018)))
     fwd = (TGT - CAM)[:2] / np.linalg.norm((TGT - CAM)[:2]); right = np.array([fwd[1], -fwd[0]])
     G.OPT["layers"] = 1.0; G.OPT["bevel_samples"] = 4; R.clean(); R.setup(w, h, spp, threads=int(o("threads", os.cpu_count())), exposure=o("ev", 0.35), noise=0.012)
     ground(); heap = on_blade(); grains(heap); scoop_and_cord()
     az = math.degrees(math.atan2(right[1] - 0.25 * fwd[1], right[0] - 0.25 * fwd[0])) % 360                     # low evening sun from the right, a little in front
     E.sun_sky(o("az", float(az)), o("el", 13.0), o("sun", 5.0), o("skyk", 0.9), warm=(1.0, 0.64, 0.38))
-    E.camera(tuple(CAM), tuple(TGT), o("lens", 80.0 if tall else 62.0), o("f", 7.1), focus=o("focus", (XC, -0.015, 0.012)))
+    E.camera(tuple(CAM), tuple(TGT), o("lens", 60.0 if tall else 62.0), o("f", 7.1), focus=o("focus", (XC, -0.015, 0.012)))
     bpy.context.scene.cycles.use_light_tree = False; print("built in %.0f s, sun at %.0f degrees" % (time.time() - t, az), flush=True); R.render(out)
 
 

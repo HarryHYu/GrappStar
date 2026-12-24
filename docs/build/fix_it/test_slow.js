@@ -1,0 +1,9 @@
+// A slow phone on a slow line: how long until the buttons work? node test_slow.js        Simulated: processor 4 times slower, 1.6 Mbit/s, 150 ms, from a small web server on this machine
+const { chromium } = require('playwright'), http = require('http'), fs = require('fs'), path = require('path'), B = fs.readFileSync(path.join(__dirname, 'fix_it.html'));
+(async () => {
+  const s = http.createServer((q, r) => { r.setHeader('content-type', 'text/html'); r.end(B) }).listen(0), b = await chromium.launch(), p = await b.newPage({ viewport: { width: 390, height: 844 } }), c = await p.context().newCDPSession(p), bad = []; p.on('pageerror', e => bad.push(e.message));
+  await c.send('Network.enable'); await c.send('Network.emulateNetworkConditions', { offline: false, latency: 150, downloadThroughput: 2e5, uploadThroughput: 9e4 }); await c.send('Emulation.setCPUThrottlingRate', { rate: 4 });
+  const t0 = Date.now(), t = () => (Date.now() - t0) / 1e3; p.goto(`http://localhost:${s.address().port}/`).catch(() => 0);
+  await p.waitForFunction(() => document.querySelector('#m button'), null, { timeout: 60000, polling: 50 }); await p.click('#dang'); await p.waitForFunction(() => document.querySelector('#m').dataset.page == 'danger', null, { polling: 50 }); const a = t();
+  await p.waitForFunction(() => [...document.querySelectorAll('#m img')].length && [...document.querySelectorAll('#m img')].every(i => i.complete && i.naturalWidth > 20), null, { timeout: 60000, polling: 100 }); const z = t();
+  if (await p.getAttribute('#m', 'data-page') != 'danger') bad.push('the page jumped when the pictures came'); console.log(`Danger now works after ${a.toFixed(1)} s, its pictures are there after ${z.toFixed(1)} s`); if (a > 8) bad.push('too slow'); console.log(bad.length ? bad.join('\n') + '\nWRONG' : 'ALL PASS'); await b.close(); s.close(); process.exit(bad.length ? 1 : 0) })();

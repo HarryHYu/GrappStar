@@ -8,7 +8,7 @@
 
 | In the calendar | What you do behind this door | Have ready |
 |---|---|---|
-| The drill again | 10 tries at 45 degrees and 10 flat, 150 g; rod test on the same spots (NAIL_TEST) | a nail 4 mm thick, point filed flat; board. Print spare stick and spare screw, not the four drill ends |
+| The drill again | 10 tries at 45 degrees and 10 flat, 150 g; rod test on the same spots (NAIL_TEST). **After the first 5 leaning tries each time once only pressed, not turned** (last page of `BITE_TEST`, 6 minutes) | a nail 4 mm thick, point filed flat; board. Print spare stick and spare screw, not the four drill ends |
 | Garden, first morning | garden pull test, rounds 1 to 6: 18 pulls. Do not skip it: your drill goes in, this test says what the ground can hold | garden plate, spares |
 | Garden, second morning | garden pull test, rounds 7 to 12: 18 pulls, 1.5 h. Rain: one day later | second form |
 | The small screw | as the sheet says. It is the other way to hold a rover | envelope 1, sheet 10 |

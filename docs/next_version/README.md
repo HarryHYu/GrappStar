@@ -49,6 +49,7 @@ States: *idea* = text and sums. *Drawn* = the shape exists. *Printable* = a prin
 | My small rover may get stuck. What should I do? | [DECIDE](which_way/DECIDE.md), one page with seven questions: [PDF](which_way/DECIDE.pdf) | ready, calculated and guessed | read it once. It says which test would change which answer |
 | How is the scoop used without any launcher? | [USE_THE_SCOOP](use_the_scoop/USE_THE_SCOOP.md), one page and a form | ready, calculated | nothing yet. Read it after the second sand morning |
 | Does a second, blind program agree on the scoop? | [SCOOP_IN_WORDS](scoop_checked/SCOOP_IN_WORDS.md), result in its [README](scoop_checked/README.md) | sums | nothing. Answer: about 30 N when it digs in, but it may only slide on top |
+| Does a measured anchor of the same size say the same as our scoop sums? | [SCOOP_AGAINST_A_SHIP](which_way/SCOOP_AGAINST_A_SHIP.md) | sums from two measured anchors | nothing. Answer: the hold stands, if it digs in |
 | A screw that the rover sets before it drives in? | [KIT](set_before/KIT.md), sheet [TEST_SHEET](set_before/TEST_SHEET.md) | printable, 1.2 h | nothing yet. Next in line after the sand test |
 | A fork with screws and a hammer? | [ANCHOR_B](anchor_b/ANCHOR_B.md), its numbers in [HARDNESS](soil_hardness/HARDNESS.md) | drawn | nothing |
 | Does a landing drive a spike in? | [LANDING](drop_test/LANDING.md), sheet [DROP_TEST](drop_test/DROP_TEST.md) | printable, 3 h | nothing yet |

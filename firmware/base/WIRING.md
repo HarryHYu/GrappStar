@@ -89,8 +89,7 @@ ESP32 power: USB from the Jetson (from the Mac on the bench)
 Each contact is a printed green lever with two screws: when the lever is pressed, the two screw heads touch. A wire end sits
 under each head.
 
-- One wire of each contact goes to its pin, the other to GND. All the GND wires may share one GND pin.
-- No resistors needed. Telemetry `sw` shows only the closed ones.
+- One wire of each contact goes to its pin, the other to GND. All the GND wires may share one GND pin. No resistors. Telemetry `sw` shows only the closed ones.
 
 | Contact | Pin | Letter in `sw` | Closed means |
 |---|---|---|---|
@@ -102,17 +101,17 @@ A broken wire looks like an open contact, and an open `SW_HOME` counts as a draw
 
 ## 6. Build order, step by step
 
-You need: multimeter, the 20 A fuse lead (XT60 lead #2), resistors 2 x 10 k, 1 k, 680 R, 100 k, 22 k, a 1 uF to 2.2 uF capacitor.
+You need: multimeter, the 20 A fuse lead (XT60 lead #2), resistors 2 x 10 k, 1 k, 680 R, 100 k, 22 k, a 1 uF capacitor.
 
 ### Part A: build
 
-1. Battery unplugged. Solder the two 10 k pull-downs on the underside of the BTS7960 board: R_EN to GND and L_EN to GND.
+1. Battery unplugged. Solder the two 10 k under the BTS7960 board: R_EN to GND, L_EN to GND.
 2. Battery unplugged. Check the BTS7960 for an onboard IS resistor (section 4). Write the number down.
 3. Battery unplugged. Wire the IS divider: R_IS and L_IS tied, 1 k to GPIO1, 680 R from GPIO1 to GND, and the 1 uF
    capacitor from GPIO1 to GND at the ESP32 end.
 4. Battery unplugged. BTS7960 logic: RPWM GPIO4, LPWM GPIO5, R_EN GPIO6, L_EN GPIO7, VCC 3V3, GND to ESP32 GND.
 5. Battery unplugged. Battery divider: solder the 100 k right at the BTS7960 B+ screw, run the long wire from its
-   other end to GPIO2, 22 k from GPIO2 to GND. Optional 100 nF from GPIO2 to GND.
+   other end to GPIO2, 22 k from GPIO2 to GND.
 6. Battery unplugged. Contacts: one wire to the pin from section 5, the other to GND. Launcher not built yet: a wire from pin
    21 to GND and one from pin 41 to GND instead.
 7. Battery unplugged. USB check with no power wiring yet: plug USB into the port labelled USB, do "First look" in
@@ -132,9 +131,8 @@ You need: multimeter, the 20 A fuse lead (XT60 lead #2), resistors 2 x 10 k, 1 k
 13. Ohms: GPIO2 to GND about 22 k (a bit less is fine). R_EN to GND and L_EN to GND about 10 k.
 14. Every motor and power screw terminal tight, no bare strand touching its neighbour.
 
-### Part C: first power
+### Part C: first power (then BENCH_TEST.md)
 
 15. Battery unplugged. Plug USB in first. The Serial Monitor shows telemetry with `"state":"IDLE"`.
 16. The very first time with the motor's wires off M+ and M-; when all is good, battery out, motor on, and once more. Hands clear of the motor. Plug the battery in, last. Nothing should move. Compare the battery voltage at the XT60
     with `vbat` in telemetry. If anything is hot, smells or the motor moves on its own: unplug the battery at once.
-17. Go on with BENCH_TEST.md.

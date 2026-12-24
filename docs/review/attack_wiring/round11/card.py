@@ -48,7 +48,7 @@ ROWS = [
  (6, "ohms", "VIN (1)", "3V3", "over 1 000", "3V3 on a battery pad kills the computer"),
  (7, "diode", "OUT+", "5V", "0.15 to 0.45", "diode turned round or missing"),
  (8, "volts", "red clip", "black clip", "8.0, no minus", "clips touch nothing yet; then battery out"),
- ("B", "The frame, NO cell in it, ON plug out. BEFORE the cells go in (step D12).", None),
+ ("B", "The frame, NO cell in it, ON plug out. BEFORE the cells go in (step D12). Only the NEW body (slot in the tail cover): the plastic test body never gets cells.", None),
  (9, "beep", "wide 1, 2, 3", "spring, strip, plate", "each its own", "1 spring, 2 strip, 3 plate. Other pairs: no beep"),
  (10, "volts", "cell's button", "cell's flat end", "3.7 to 4.2", "both cells the same within 0.05; tape rings on"),
  ("C", "Cells in, last joints done, ON plug still out. BEFORE the ON plug goes in (step D15). Volts only.", None),

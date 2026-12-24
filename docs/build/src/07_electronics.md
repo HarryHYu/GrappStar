@@ -9,17 +9,19 @@ the solder skills, a picture and a meter check after every group of wires (its s
 2. **The whole rover** (7.1, the system page): the XT60 Y harness, the fuses, the Jetson and video, and the first
    power-on of everything together (its part 4). Do this when the Jetson joins (order of work step 8), and again after any rewiring.
 
-One-page printable pin sheets for the bench: `docs/build/Wiring_Cheat_Sheet_Base.pdf` (base ESP32-S3) and
-`docs/build/Wiring_Cheat_Sheet_Dart.pdf` (dart XIAO).
-
-Where the two differ, the system page adds the rover parts (Y harness, tap fuses, Jetson, RC832); the ESP32 pins
-always come from WIRING.md.
+One page to print for the bench: `docs/build/Wiring_Cheat_Sheet_Base.pdf`. Where 7.1 and 7.2 differ, the ESP32 pins always come from 7.2.
 
 ## 7.1 The whole system
 
 @include docs/build/SYSTEM_ELECTRICAL.md
 
-@image docs/build/system_electrical.png Whole system electrical diagram (bold = battery power, dashed = signal, dotted = radio)
+The rover's side in three parts. The whole system on one sheet, to zoom in on a screen: `docs/build/system_electrical.svg`.
+
+@image docs/build/electronics/rover_a.png Part A: power
+
+@image docs/build/electronics/rover_b.png Part B: cables
+
+@image docs/build/electronics/rover_c.png Part C: radio and WiFi
 
 ## 7.2 Base ESP32 wiring (pin by pin)
 

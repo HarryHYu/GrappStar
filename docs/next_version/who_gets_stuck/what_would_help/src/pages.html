@@ -9,7 +9,7 @@ ul,ol{margin:0;padding-left:5mm}li{margin-bottom:1mm}table{border-collapse:colla
 <div class="p"><h1>If we started again from the stuck robots</h1>
 <p class="lead">We took 25 real robots that got stuck and asked: which simple thing would have helped the most of them? This page has three options. <b>It does not choose. You do.</b></p>
 <h2>How many of the 25 it would have helped (our judgement, not a test)</h2>{{BARS}}
-<p style="margin-top:2mm">In {{NN}} of the 25, none of our nine ideas would have helped, as far as the reports tell.</p>
+<p style="margin-top:2mm">In {{NN}} of the 25, none of our nine ideas would have helped, as far as the reports tell. (The picture shows five of the nine.)</p>
 <h2>Three options</h2><div class="o">
 <div><h3>A. Know it earlier</h3><p>The robot notices that its wheels slip, stops, and drives back before it is dug in.</p><p><b>For:</b> helps the most cases. Weighs nothing extra if a camera is there. The weight of the robot does not matter. Can be tried on a table and in a sandpit.</p><p><b>Against:</b> only a few seconds of time. False alarms. No help with rails, holes and broken tracks. Less to see on a stage. Our program says "stuck" today, which is too late for this.</p></div>
 <div><h3>B. Two help each other</h3><p>A second robot brings a rope or a hook and pulls.</p><p><b>For:</b> it really worked in two of the cases, once with a rope and once by a lucky bump. Nobody has to go there. Good to watch.</p><p><b>Against:</b> the helper must be heavy enough or stand on firm ground. Two robots cost twice. Catching the hook is hard. A university team has already built such a pair.</p></div>
@@ -22,13 +22,13 @@ ul,ol{margin:0;padding-left:5mm}li{margin-bottom:1mm}table{border-collapse:colla
 
 <div class="p"><h1>A. Know it earlier: the physics</h1>
 <p class="lead">A wheel that begins to slip digs. The deeper it is, the harder it gets.</p>
-<h2>How hard must one pull or push? (in newtons, 10 N is about 1 kg on a scale)</h2>{{P1}}
+<h2>How hard must one pull or push? (in newtons, 10 N is about 1 kg on a scale)</h2>{{P1}}<p>Dead wheels, 5 kg: the sand test says about 50 N for its printed cart. That cart has narrow wheels, 1.4 cm. The numbers here are for wheels 5.4 cm wide, which push more sand.</p>
 <p>The number in front is our best guess, the brackets show how far off it can be. All calculated. The first line is a guess.</p>
 <h2>What the wheels can do themselves</h2><p>On loose test soil a rover could push itself with about a quarter of its weight (measured by a space laboratory). That is enough at the start. Dug in, it may not be enough.</p>
 <h2>How much time is there?</h2><p>A team warned a 90 kg robot on snow before it got stuck. On average the warning came 2.9 seconds and 1.8 m before the stop. In the worst ones only 1 second and 0.4 m (measured, 17 times). Our own program needs about 3.6 seconds to say "stuck" (simulated). At 0.3 m a second the wheels rub over {{S2}} m of ground in that time.</p>
 <h2>Needed on the robot</h2><p>No line. No extra weight, if a camera and a computer are there. Today a person drives our rover, so the program can only warn.</p>
 <h2>What can go wrong</h2><ul><li>False alarms, above all in turns.</li><li>The camera sees nothing: dark, dust, sun.</li><li>The ground behind is just as soft.</li><li>The trap is a hole, a rail or a broken track. Then there is no slow start.</li></ul>
-<h2>A test with things we have</h2><ol><li>Do the desk demo with the webcam and a blanket.</li><li>Put any toy vehicle in a sandpit. Not the good rover: sand ruins motors.</li><li>Hold a ruler beside a wheel and film from the side.</li><li>Let the wheel spin for 1, 2, 4 and 8 turns. Each time: how deep is it, and can it still drive back?</li></ol>
+<h2>A test with things we have</h2><ol><li>Do the desk demo with the webcam and a blanket (jetson_smart/DESK_PLAN.md).</li><li>Put any toy vehicle in a sandpit. Not the good rover: sand ruins motors.</li><li>Hold a ruler beside a wheel and film from the side.</li><li>Let the wheel spin for 1, 2, 4 and 8 turns. Each time: how deep is it, and can it still drive back?</li></ol>
 <p><b>The number to find:</b> after how many turns can it not get out alone? We found no page that tells it for a small rover in sand.</p></div>
 
 <div class="p"><h1>B. Two help each other: the physics</h1>

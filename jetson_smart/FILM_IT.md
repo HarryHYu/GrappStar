@@ -1,5 +1,7 @@
 # Film it: how fast does a small rover dig in?
 
+*Do `DIG_IN.md` first: one wheel in a tin of salt, and the program reads the film by itself. This page is the bigger test on real sand, read by eye.*
+
 One page, 30 minutes, no launcher and no dart. **Why:** by our sums a rover on sand has a quarter of a second to 2 seconds before it can't back out any more. Nobody has measured it for a rover like ours. Your film decides whether our warning comes in time.
 
 **You need:** a toy car with a motor, or the printed cart. Dry sand, 10 cm deep, in a box or on a beach. Two phones or one phone and the webcam. A ruler, white tape, a lamp or the sun.

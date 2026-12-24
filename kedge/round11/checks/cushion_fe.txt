@@ -1,6 +1,4 @@
-leaf | push per mm, soft plastic 10 / 26 / 50 MPa | squeezed 0.6 / 1.2 / 1.8 mm at 26 MPa | 1.2 at 50 MPa | stretch at 1.2 | feet spread at 1.2
- 0.8 |   1.5   4.0   7.7 N/mm |   2.4   4.8   7.2 N |   9.2 N | 14 % | 0.21 mm
- 1.0 |   2.1   5.5  10.7 N/mm |   3.3   6.6  10.0 N |  12.8 N | 15 % | 0.29 mm
- 1.2 |   2.7   7.0  13.5 N/mm |   4.2   8.4  12.7 N |  16.2 N | 16 % | 0.36 mm
- 1.4 |   3.3   8.5  16.4 N/mm |   5.1  10.2  15.4 N |  19.7 N | 17 % | 0.42 mm
- 1.6 |   3.9  10.1  19.4 N/mm |   6.1  12.1  18.2 N |  23.3 N | 18 % | 0.47 mm
+leaf | push per mm, soft plastic 10 / 26 / 50 MPa | squeezed 0.5 / 1.0 / 1.5 mm at 26 MPa | 1.0 at 50 MPa | stretch at 1.0 | feet spread at 1.0
+ 1.0 |   2.5   6.6  12.7 N/mm |   3.3   6.6   9.9 N |  12.7 N | 14 % | 0.22 mm
+ 1.2 |   3.3   8.5  16.3 N/mm |   4.2   8.5  12.7 N |  16.3 N | 15 % | 0.27 mm
+ 1.4 |   4.0  10.3  19.8 N/mm |   5.1  10.3  15.4 N |  19.8 N | 16 % | 0.32 mm

@@ -1,0 +1,9 @@
+ball 1.3 mm: room at the holder 936 points, joined to the outside at the tail: True
+   and only through the battery bay, below z = -4: True
+ball 1.7 mm: room at the holder 554 points, joined to the outside at the tail: True
+   and only through the battery bay, below z = -4: True
+ball 2.6 mm: room at the holder 347 points, joined to the outside at the tail: True
+   and only through the battery bay, below z = -4: False
+first wire: way of 134 mm; second wire beside it: way of 142 mm
+   first: x 41 y -6 z -8, x 52 y -10 z -8, x 67 y -10 z -8, x 81 y -9 z -8, x 96 y -9 z -8, x 111 y -9 z -8, x 126 y -9 z -8, x 140 y -9 z -8, x 151 y -5 z -9, x 166 y -5 z -9
+   second: x 41 y -6 z -10, x 49 y -10 z -7, x 64 y -10 z -7, x 80 y -10 z -7, x 96 y -10 z -7, x 111 y -10 z -7, x 127 y -10 z -7, x 142 y -10 z -7, x 150 y -5 z -10, x 165 y -5 z -10

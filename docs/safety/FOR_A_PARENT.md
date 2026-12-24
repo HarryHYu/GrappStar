@@ -14,15 +14,15 @@ Everything here comes from the project's own papers. State of 24 December 2026.
 | **And the batteries?** | They come later. Lithium batteries can burn, also when nothing is switched on. Smoke or fire: everybody out, close the door, call 000. |
 | **Is it allowed?** | **We do not know.** It may count as a firearm or a weapon in New South Wales. An adult asks the police Firearms Registry in writing, also whether the parts may be made and kept at home. The letter is in this folder. No spring goes on before they have answered in writing and allow it. |
 | **What does it cost?** | All parts together about A$956 in shops, from our own price list. The papers do not say how much of that is already bought: ask. |
-| **How much time?** | The plans count 1 to 4 hours a day until the middle of January, with free days between. The launcher by hand alone is 76 hours of printing, and about 15 hours of work (a guess, 9 to 27). |
+| **How much time?** | The plans count 1 to 4 hours a day until the middle of January, with free days between. The launcher by hand alone is 77 hours of printing, and about 15 hours of work (a guess, 9 to 27). |
 
 ## What an adult must do, and when
 
 <!-- widths 24 76 -->
 | When | What |
 |---|---|
-| **Now** | Fill in the letter to the police and send it. Say which ground may be used: no pipes or cables below. |
-| **At a test on sand, at any pull over 5 kg, and when a motor turns the small screw** | Be there all the time. |
+| **Now** | Fill in the letter to the police and send it. Show a spot without pipes or cables for the drill test (5 cm deep). Order the free plans at byda.com.au for the garden test: some days. |
+| **On sand, pulls over 5 kg, any motor** | Be there all the time. The garden test goes up to 15 kg. |
 | **Whenever a battery is charging** | Be at home and awake. Somebody awake stays in the room. Never at night. |
 | **Before the first spring** | Read the police's answer. Check and sign the risk form. Fill in the emergency card. Find private ground, 20 x 10 m, and the owner's yes. |
 | **At every shot, and at the 10 minute brake test** | Be there from start to end. You keep the four spring pins: without them nobody can load it. Look round and say "Clear". Anybody may shout "Stop". |

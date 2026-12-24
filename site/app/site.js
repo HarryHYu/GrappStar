@@ -65,6 +65,9 @@ async function bench(root, mode) {
     if (b) pick.scrollTo({ left: b.offsetLeft - (pick.clientWidth - b.offsetWidth) / 2, top: b.offsetTop - (pick.clientHeight - b.offsetHeight) / 2, behavior: calm ? 'auto' : 'smooth' });
     tags();
   };
+  // the row of names goes on to the right: an arrow says so until its end is reached
+  const edge = () => pick.classList.toggle('end', pick.scrollLeft + pick.clientWidth > pick.scrollWidth - 8);
+  pick.addEventListener('scroll', edge, { passive: true }); new ResizeObserver(edge).observe(pick); edge();
   pick.addEventListener('click', e => {
     const b = e.target.closest('button');
     if (!b) return;
@@ -112,7 +115,7 @@ async function bench(root, mode) {
   const fail = () => {
     root.classList.add('off');
     const img = $('.poster', root), v = document.createElement('video');
-    Object.assign(v, { src: img.dataset.film, muted: true, loop: true, playsInline: true, controls: true, autoplay: !calm, poster: img.src, className: 'poster' });
+    Object.assign(v, { preload: calm || thin ? 'none' : 'auto', autoplay: !calm && !thin, src: img.dataset.film, muted: true, loop: true, playsInline: true, controls: true, poster: img.src, className: 'poster' });
     v.setAttribute('aria-label', img.alt + ', turning');
     v.addEventListener('error', () => v.replaceWith(img), { once: true });
     img.replaceWith(v);
@@ -377,7 +380,7 @@ for (const table of $$('table.open')) {
 });
 grappstar.def('js/data-sheets.js', (__out, __use, __load, fetch) => { 'use strict';
 // Made by src/build.py: the pages of the paper sheets, width and height in pixels.
-__out.default = {"know-your-machine":{"title":"Know your machine","pages":[[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500]],"from":"102d27d73f56"},"test-sheets":{"title":"Test sheets","pages":[[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500]],"from":"2614cfeb62df"},"mounting-sheet":{"title":"The launcher on the rover","pages":[[1060,1500],[1060,1500]],"from":"64f7eecfbc59"},"test-day-card":{"title":"Test day card","pages":[[1061,1500]],"from":"285e1b7cab15"},"table-test":{"title":"Kitchen table test","pages":[[1060,1500]],"from":"35d6ccc954c8"},"hazards":{"title":"What can go wrong","pages":[[1725,1220],[1725,1220],[1725,1220],[1725,1220],[1725,1220]],"from":"8fc74dc7c42e"}};
+__out.default = {"know-your-machine":{"title":"Know your machine","pages":[[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500]],"from":"4287fe7a58f6"},"test-sheets":{"title":"Test sheets","pages":[[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500]],"from":"88106d4382d6"},"mounting-sheet":{"title":"The launcher on the rover","pages":[[1060,1500],[1060,1500]],"from":"64f7eecfbc59"},"test-day-card":{"title":"Test day card","pages":[[1061,1500]],"from":"285e1b7cab15"},"table-test":{"title":"Kitchen table test","pages":[[1060,1500]],"from":"15a5728cc310"},"hazards":{"title":"What can go wrong","pages":[[1725,1220],[1725,1220],[1725,1220],[1725,1220],[1725,1220]],"from":"8fc74dc7c42e"}};
 });
 grappstar.def('js/data-throws.js', (__out, __use, __load, fetch) => { 'use strict';
 // Made with physics.js: 1, 2 and 3 springs, rail at 34 degrees. p = path of the dart, f = the rope every 0.04 s, all in metres.
@@ -574,16 +577,16 @@ const update = () => {
   if (i < 0) i = last;
   const t = clamp((L - spots[i].a) / spots[i].h), [a, b] = PLAN[i].text, on = (i ? smooth(t, a, a + FADE) : 1) * (1 - smooth(t, b - FADE, b));
   caps.forEach((c, k) => {
-    const o = k === i ? on : 0;
-    c.style.setProperty('--o', o.toFixed(3));
+    const o = k === i && on > .5 ? 1 : 0;               // the words are there or not: whoever stops scrolling half way never reads half a caption
+    c.style.setProperty('--o', o);
     c.style.visibility = o < .01 ? 'hidden' : '';
   });
   const over = i === last ? smooth(t, .86, .93) : 0;
   end.style.setProperty('--o', over.toFixed(3));
   end.style.visibility = over < .01 ? 'hidden' : '';
   side.classList.toggle('gone', over > .3);
-  film.style.setProperty('--h', (i ? 0 : on).toFixed(3));
-  film.style.setProperty('--v', (i ? on : 0).toFixed(3));
+  film.style.setProperty('--h', i || on < .5 ? 0 : 1);
+  film.style.setProperty('--v', i && on > .5 ? 1 : 0);
   place = i + t;
   stage?.setScroll(i, t);
   knots.style.setProperty('--f', clamp((i + t) / last).toFixed(4));
@@ -909,7 +912,7 @@ const bottle = x => `<path d="M${x} 6l7-14v-9h12v9l7 14v52h-26z" fill="#9fb4bf"/
 const flight = Array.from({ length: 8 }, (_, i) => `M-38 ${120 + i * 26}l76-15v8l-76 15z`).join('');
 $('#g-turn').innerHTML = `${soil}<g transform="translate(150 0)"><path d="M-8 58h16V318L0 344l-8-26z" fill="var(--rope)"/><path d="${flight}" fill="var(--rope)"/>
   <path d="M-46 58h92v10h-92z" fill="#d8b27a"/>${bottle(-34)}${bottle(8)}</g>${pull(200, 82, 378)}
-  <g font-size="20"><text x="215" y="40">1.5 kg of water as push</text><text x="402" y="89">then pull, scale</text><text x="215" y="230">10 cm screw</text></g>`;
+  <g font-size="20"><text x="215" y="40">press as the rover can</text><text x="402" y="89">then pull, scale</text><text x="215" y="230">10 cm screw</text></g>`;
 
 // the scoop: it lies on the ground, is dragged to the left and goes down as it goes
 const share = (x, y, a, o) => `<path d="M0 0L36-54L142-114L168-80Z" transform="translate(${x} ${y}) rotate(${a})" fill="var(--rope)" opacity="${o}"/>`;
@@ -1161,31 +1164,31 @@ function programPull({ springs, dist, rail = 34 }) {
 
 // Do the drills get into the ground at all? Two teams worked it out separately and do not agree. Nothing here is measured.
 // PUSH: what one drill has along its own length, in N, for a pull on the rope of 0, 1 and 3 N (second sum; the first says 0.2 and 1.6).
-// need: the push one drill needs, in N. share: how many of 100 such soils let it in, middle values, at a rope pull of `at` N.
-// one = docs/next_version/soil_hardness/HARDNESS.md, table 2 and books.txt (both drills all the way in; 0, 200 and 300 g on the rope)
-// two = docs/review/attack_dart/SOIL_SECOND_OPINION.md and its evidence (one drill past the first 20 mm). At 1 N: middle of its two runs.
-// Hard, dry ground was in neither sum. It counts as a no, because in firm lawn, which is softer, both already say "mostly not" with a slack rope.
+// need: the push one drill needs for its first 2 cm in 90 seconds, in N, 8 of 10 soils. share: in how many of 100 such soils it gets past 2 cm, at a rope pull of `at` N.
+// Both sums are read from docs/next_version/drill_bite/turning/expect.json (corrected on 24 December: how much turning helps was measured by others).
+// A pull that drags the dart away counts as let go. That is why a harder pull does not help more.
+// Hard, dry ground counts as a no: in firm lawn both sums already say "mostly not" at every pull.
 const PUSH = { at: [0, 1, 3], lo: [.17, .3, 1.3], hi: [.25, .7, 1.8] };
-const AT1 = [0, 1.96, 2.94], AT2 = [0, 1, 3];
+const AT = [0, 1, 2, 3];
 const BITE = {
-  loam: { one: { need: [5, 30], at: AT1, lo: [0, 0, 0], hi: [0, 0, 0] }, two: { need: [.1, 6], at: AT2, share: [10, 22, 50] } },
-  bed:  { one: { need: [1.9, 11], at: AT1, lo: [0, 0, 0], hi: [0, 7, 35] }, two: { need: [0, 2.5], at: AT2, share: [30, 53, 85] } },
-  damp: { one: { need: [0, 2.2], at: AT1, lo: [8, 28, 42], hi: [80, 88, 93] }, two: { need: [0, .7], at: AT2, share: [50, 81, 95] } },
-  sand: { one: { need: [.5, 2.2], at: AT1, lo: [2, 23, 38], hi: [27, 68, 80] }, two: { need: [0, .1], at: AT2, share: [100, 100, 100] } },
+  loam: { one: { need: [0.8, 7.1], share: [3, 15, 6, 3] }, two: { need: [0.1, 3.1], share: [16, 26, 25, 16] } },
+  bed:  { one: { need: [0.3, 2.9], share: [15, 40, 16, 15] }, two: { need: [0, 1], share: [46, 81, 61, 46] } },
+  damp: { one: { need: [0, 0], share: [100, 100, 100, 100] }, two: { need: [0, 0.7], share: [71, 94, 71, 71] } },
+  sand: { one: { need: [0, 0.2], share: [97, 100, 97, 97] }, two: { need: [0, 0.2], share: [99, 100, 99, 99] } },
 };
 const along = (x, xs, ys) => { let i = 1; while (i < xs.length - 1 && x > xs[i]) i++; const t = Math.max(0, Math.min(1, (x - xs[i - 1]) / (xs[i] - xs[i - 1]))); return ys[i - 1] + (ys[i] - ys[i - 1]) * t; };
 const YES = 50, NO = 20;                              // both sums at least YES: it probably gets in. Both at most NO: it probably stays out. Our choice.
 function bite({ soil, pull }) {
   const push = [along(pull, PUSH.at, PUSH.lo), along(pull, PUSH.at, PUSH.hi)], b = BITE[soil];
   if (!b) return { push, end: 'out' };
-  const one = (along(pull, b.one.at, b.one.lo) + along(pull, b.one.at, b.one.hi)) / 2, two = along(pull, b.two.at, b.two.share);
+  const one = along(pull, AT, b.one.share), two = along(pull, AT, b.two.share);
   return { push, one: { need: b.one.need, share: one }, two: { need: b.two.need, share: two }, end: Math.min(one, two) >= YES ? 'in' : Math.max(one, two) <= NO ? 'out' : 'open' };
 }
 
 // ---------- "Would any of this help my robot?"  The numbers in HELP are written by  python3 site/src/check_physics.py --write
 // out of the reports and their programs. Do not type into the line: the check stops when it differs from the reports.
 // HELP-BEGIN
-const HELP = {rover:{m:[2,3,5,10],base:[0.2,0.24,0.3,0.4],wheel:[0.1,0.11,0.12,0.15]},turning:[0.0,0.3,0.8],locked:{m:[2,5,10,30],r:[[0.9,1.6,3.0],[0.8,1.3,2.3],[0.8,1.2,2.1],[0.8,1.0,1.8]]},firmRoll:[0.05,0.1,0.2],firmLocked:[0.3,0.5,0.8],uphill:{deg:15,f:0.65},reserve:1.5,scoop:[30.0,55.0,90.0],thrown:[0,30,55],light:{mass:0.87,line:12,winch:30,deck:40.0,way:[0.76,1.6],wayNeeded:0.5},set:{mass:0.45,winch:21},wiper:{mass:1.7,winch:50.0},screw:{loam:{m:[2.0,3.0,5.0],low:[7.0,28.0,36.0],best:[52.0,84.0,107.0],high:[104.0,109.0,116.0],two:[0.78,0.86,0.94],harsh:[0.68,0.75,0.84]},bed:{m:[2.0,3.0,5.0],low:[15.0,15.0,17.0],best:[36.0,38.0,43.0],high:[40.0,40.0,43.0],two:[0.93,0.94,0.92],harsh:[0.81,0.71,0.43]},damp:{m:[2.0,3.0,5.0],low:[19.0,19.0,20.0],best:[54.0,54.0,54.0],high:[54.0,54.0,54.0],two:[1.0,0.99,0.96],harsh:[0.94,0.82,0.51]}},lawnTurn:0.16,lift:30.0,slip:[0.04,0.1,0.2],drive:0.25,cases:{all:25,early:[6,5],scoop:[0,0],second:[2,13]},stuck:{hard:9,mud:5,loose:3,snow:3,water:2,sea:1,wood:1,unknown:1},today:{mass:6.6,line:55.0},second:[5,10,17],pass:25.0};
+const HELP = {rover:{m:[2,3,5,10],base:[0.2,0.24,0.3,0.4],wheel:[0.1,0.11,0.12,0.15]},turning:[0.0,0.3,0.8],locked:{m:[2,5,10,30],r:[[0.9,1.6,3.0],[0.8,1.3,2.3],[0.8,1.2,2.1],[0.8,1.0,1.8]]},firmRoll:[0.05,0.1,0.2],firmLocked:[0.3,0.5,0.8],uphill:{deg:15,f:0.65},reserve:1.5,scoop:[30.0,55.0,90.0],thrown:[0,30,55],light:{mass:0.87,line:12,winch:30,deck:40.0,way:[0.76,1.6],wayNeeded:0.5},set:{mass:0.45,winch:21},wiper:{mass:1.7,winch:50.0},screw:{loam:{m:[2,3,5],low:[0.0,0.0,3.0],best:[1.0,3.0,11.0],high:[7.0,19.0,49.0]},bed:{m:[2,3,5],low:[1.0,2.0,8.0],best:[5.0,13.0,25.0],high:[32.0,49.0,49.0]},damp:{m:[2,3,5],low:[19.0,19.0,20.0],best:[54.0,54.0,54.0],high:[54.0,54.0,54.0]}},lawnTurn:0.16,lift:30.0,slip:[0.04,0.1,0.2],drive:0.25,cases:{all:25,early:[6,5],scoop:[0,0],second:[2,13]},stuck:{hard:9,mud:5,loose:3,snow:3,water:2,sea:1,wood:1,unknown:1},today:{mass:6.6,line:55.0},second:[5,10,17],pass:25.0};
 // HELP-END
 
 const interp = (x, xs, ys) => { if (x <= xs[0]) return ys[0]; for (let i = 1; i < xs.length; i++) if (x <= xs[i]) return ys[i - 1] + (ys[i] - ys[i - 1]) * (x - xs[i - 1]) / (xs[i] - xs[i - 1]); return ys[ys.length - 1]; };
@@ -1223,9 +1226,9 @@ const setFirst = o => {
   const q = { ...o, ground: 'sand', up: -1 }, sandy = o.ground === 'sand', at = HELP.screw[o.ground];
   if (!sandy && !at) return null;
   const small = { extra: HELP.set.mass, winch: HELP.set.winch };
-  if (!sandy) {                                             // which hold is right only the hand test can say, so a screw is never more than "open". The limit counts with its pass mark
-    const low = Math.min(...at.low), high = Math.max(...at.high), r = weigh({ ...q, ...small, hold: [low, HELP.pass, high] }), most = limitOf({ ...q, ...small, hold: high }).share;
-    return { ...r, limit: r.limit, verdict: r.range[1] <= most ? 'open' : 'no' };
+  if (!sandy) {                                             // only the hand test can say what it holds, so a screw is never more than "open". The limit then counts with the pass mark of that test
+    const hold = [at.low, at.best, at.high].map(h => interp(o.mass, at.m, h)), r = weigh({ ...q, ...small, hold });          // at the depth to which a robot of this weight can press it
+    return r.verdict === 'no' ? r : { ...weigh({ ...q, ...small, hold: [hold[0], HELP.pass, hold[2]] }), hold, verdict: 'open' };
   }
   const r = weigh({ ...q, ...small, hold: HELP.scoop });
   return r.verdict === 'yes' ? r : { ...weigh({ ...q, extra: HELP.wiper.mass, winch: HELP.wiper.winch, hold: HELP.scoop }), big: true };
@@ -1239,7 +1242,7 @@ function advise({ share = null, ...rest }) {
   const free = o.locked ? advise({ ...o, locked: false, share: null }) : null, ground = o.stuck ? o.ground : 'sand', range = share === null ? shareOf({ ...o, ground, total: o.mass }) : [share, share, share];
   return { way: 'none', tried: r ? way : '', ...(r || { range, need: range.map(d => Math.max(0, o.mass * G * (d + (o.stuck ? 1 : -1) * sin(o.slope)))), hold: null }), verdict: 'no', free };
 }
-Object.assign(__out, { MODEL, fingerDrag, launch, fly, shoot, pullNeeded, heaviest, tipsAt, SOILS, PULL_STOP, programPull, PUSH, BITE, YES, NO, bite, HELP, shareOf, limitOf, advise });
+Object.assign(__out, { MODEL, fingerDrag, launch, fly, shoot, pullNeeded, heaviest, tipsAt, SOILS, PULL_STOP, programPull, PUSH, AT, BITE, YES, NO, bite, HELP, shareOf, limitOf, advise });
 });
 grappstar.def('js/proof-page.js', (__out, __use, __load, fetch) => { 'use strict';
 // The old darts, all to the same scale, drills down as if at work.
@@ -1476,7 +1479,8 @@ document.querySelectorAll('video[data-play]').forEach(v => {
   if (!still) new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? v.ended || v.play().catch(() => {}) : v.pause()), { threshold: .4 }).observe(v);
 });
 // the loop behind a page's head lies over the picture and shows itself once it runs
-if (!still) document.querySelectorAll('video[data-src]').forEach(v => {
+const ready = fn => document.readyState === 'complete' ? fn() : addEventListener('load', fn, { once: true });      // the picture and the words first, then the film
+if (!still) ready(() => document.querySelectorAll('video[data-src]').forEach(v => {
   const hush = v.parentElement.querySelector('.hush');
   let held = false;
   v.addEventListener('playing', () => { v.classList.add('on'); hush.hidden = false; }, { once: true });
@@ -1491,7 +1495,7 @@ if (!still) document.querySelectorAll('video[data-src]').forEach(v => {
     if (!v.src) v.src = v.dataset.small && innerWidth * devicePixelRatio < 1300 ? v.dataset.small : v.dataset.src;
     if (!held && !v.ended) v.play().catch(() => {});
   })).observe(v);
-});
+}));
 
 function whileSeen(el, on, off) {
   const io = new IntersectionObserver(es => { for (const e of es) (e.isIntersecting ? on : off)(); });
@@ -1537,7 +1541,7 @@ function dartSVG({ arm = 49.75, leg = 0, body = 'currentColor', skin = body, dri
     const dec = (m[2].split('.')[1] || '').length, val = +m[2].replace(/,/g, ''), t0 = performance.now(), len = 1100;
     el.style.minWidth = el.offsetWidth + 'px'; el.style.display = 'inline-block';
     const step = now => {
-      const t = clamp((now - t0) / len), s = 1 - Math.exp(-5.2 * t) * Math.cos(5.4 * t) * (1 - t);
+      const t = clamp((now - t0) / len), s = 1 - (1 - t) ** 4;                 // never past the number: a figure that is too high for a moment is a wrong figure
       el.textContent = t < 1 ? m[1] + (val * s).toLocaleString('en-AU', { minimumFractionDigits: dec, maximumFractionDigits: dec }) + m[3] : end;
       if (t < 1) requestAnimationFrame(step);
     };
@@ -1890,16 +1894,16 @@ const TOP = 6, nice = n => n < 10 ? String(+n.toFixed(1)) : n.toFixed(0), span =
 const TELL = { in: 'It probably gets in', open: 'Open question', out: 'It probably stays out' };
 const meter = (fill = 1) => {
   const { B, G } = S, pc = n => Math.min(100, n / TOP * 100).toFixed(2) + '%', p = B.push.map(n => n * fill);
-  const need = (t, s) => `<div class="hrow"><b>${t} <span>${s ? span(s.need) : 'no number'}</span></b><div class="lane">${s ? `<i class="range${s.need[1] > TOP ? ' on' : ''}" style="left:${pc(s.need[0])};width:${pc(Math.min(s.need[1], TOP) - s.need[0])}"></i>` : ''}</div></div>`;
+  const need = (t, s) => `<div class="hrow"><b>${t} <span>${s ? s.need[1] < .05 ? 'almost none' : span(s.need) : 'no number'}</span></b><div class="lane">${s ? `<i class="range${s.need[1] > TOP ? ' on' : ''}" style="left:${pc(s.need[0])};width:${pc(Math.min(s.need[1], TOP) - s.need[0])}"></i>` : ''}</div></div>`;
   $('.push', box).innerHTML = `<div class="hrow"><b>Each drill can push <span>${S.soft ? span(B.push) : 'about 0.2 N'}</span></b><div class="lane"><i class="has" style="width:${pc(p[1])}"></i><i class="has sure" style="width:${pc(p[0])}"></i></div></div>${need('It needs, first sum', B.one)}${need('It needs, second sum', B.two)}
     <div class="hrow axis" aria-hidden="true"><b></b><div class="lane">${[0, 2, 4, 6].map(k => `<span style="left:${pc(k)}">${k}${k === TOP ? ' N' : ''}</span>`).join('')}</div></div>`;
   const row = (t, s) => `<div class="ten"><span>${t}</span><span class="dots" aria-hidden="true">${Array.from({ length: 10 }, (_, i) => `<i${i < tens(s.share) ? ' class="y"' : ''}></i>`).join('')}</span><b>${tens(s.share)} of 10</b></div>`;
-  $('.fate', box).innerHTML = fill < 1 ? '<h3>Does it get in?</h3>' : `<h3>${TELL[B.end]}</h3>` + (B.one ? `<p>Ten soils like ${G.short}: how many let the drills in?</p>${row('First sum', B.one)}${row('Second sum', B.two)}` : '<p>Neither sum covers hard, dry ground. It is harder than a lawn, and in a lawn the drills already mostly fail with a loose rope. So we count it as a no.</p>');
+  $('.fate', box).innerHTML = fill < 1 ? '<h3>Does it get in?</h3>' : `<h3>${TELL[B.end]}</h3>` + (B.one ? `<p>Ten soils like ${G.short}: how many let a drill past 2 cm?</p>${row('First sum', B.one)}${row('Second sum', B.two)}` : '<p>Neither sum covers hard, dry ground. It is harder than a lawn, and in a lawn the drills already mostly fail with a loose rope. So we count it as a no.</p>');
 };
 const decided = () => {
   const { B, G, soft } = S, w = soft ? `With ${soft} N on the rope` : 'With a loose rope';
-  return `<b>${TELL[B.end]}.</b> ` + (!B.one ? 'The drills scrape over hard, dry ground.' : B.end === 'in' ? `${w} both sums let the drills into ${G.short} at least every second time.` : B.end === 'out' ? `${w} both sums say the drills mostly scrape over ${G.short}.${soft < 1 ? ' Pull a little harder while it drills.' : ''}`
-    : `${w} the drills get into ${tens(B.one.share)} of 10 soils like ${G.short} by one sum, and into ${tens(B.two.share)} by the other.`) + ' Calculated, never tested.';
+  return `<b>${TELL[B.end]}.</b> ` + (!B.one ? 'The drills scrape over hard, dry ground.' : B.end === 'in' ? `${w} both sums let the drills start in ${G.short} at least every second time.` : B.end === 'out' ? `${w} both sums say the drills mostly scrape over ${G.short}.${soft < 1 ? ' Pull a little harder while it drills.' : soft > 1 ? ' Pull more softly, about 1 N: a harder pull drags it away.' : ''}`
+    : `${w} the drills get past 2 cm in ${tens(B.one.share)} of 10 soils like ${G.short} by one sum, and in ${tens(B.two.share)} by the other.`) + ' Calculated, never tested.';
 };
 
 const ready = { f: 0, arm: 0, tight: 0, go: 0 };
@@ -1976,7 +1980,8 @@ change();
     if (a.way === 'back') return `<b>How early you notice.</b> A wheel that only begins to slip needs a small pull. Dug in to the axles, the same robot needs about ${N(o.mass * 9.81 * HELP.turning[1])}, and its own wheels give no more than about ${N(o.mass * 9.81 * HELP.drive)} on loose ground.`;
     const way = a.way === 'none' ? a.tried : a.way, t = a.turns;
     if (!a.hold) return `<b>Neither guess.</b> Nothing we have drawn gets a grip in ${called[o.ground]}.${o.ground === 'lawn' && !o.stuck ? ` The screw needs ${HELP.lawnTurn} N m there, more than its small motor may give. A person with a crank could turn it in.` : ''}`;
-    if (way === 'screw' && a.way !== 'none') return `<b>The hold.</b> Nobody knows how deep the screw gets and what it holds there: our sums say ${N(a.hold[0])} to ${N(a.hold[2])}. If it passes its garden test with ${N(HELP.pass)}, the pull may be up to ${T(a.limit)} of the weight.`;
+    if (way === 'screw' && a.way !== 'none') return `<b>The hold.</b> Nobody knows how deep the screw gets and what it holds there: our sums say ${N(a.hold[0])} to ${N(a.hold[2])}. If it passes its garden test with ${N(HELP.pass)}, the pull may be up to ${T(a.limit)} of the weight.${o.ground === 'damp' ? ' For damp sand we only have an older sum, and it is probably too kind.' : ''}`;
+    if (way === 'screw') return `<b>How deep it gets.</b> By our sums a robot like yours can press the screw only part of the way in. There it holds about ${N(a.hold[1])}, somewhere between ${N(a.hold[0])} and ${N(a.hold[2])}. That is too little.`;
     if (way === 'today' && a.way !== 'none') return '<b>The hold.</b> It counts only if the drills get past the first 2 cm of soil, and that is an open question.';
     if (!t.need && !t.hold) return a.way === 'none' ? '<b>Neither guess.</b> Even at its good end each of them still leaves a no.' : '<b>Neither guess alone.</b> Even at its bad end each of them still leaves the same answer.';
     return t.need >= t.hold ? `<b>The pull it needs:</b> ${NEEDS(o)}.` : `<b>The hold:</b> ${way === 'today' ? 'what the drills hold, and whether they get in at all' : way === 'throw' ? 'what the small scoop holds after the little way it can dig' : 'what the scoop holds'}. Our sums say ${N(a.hold[0])} to ${N(a.hold[2])}.`;

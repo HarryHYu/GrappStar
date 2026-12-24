@@ -1,6 +1,6 @@
 # The winch alone, turned by hand, pulls a stuck cart
 
-24 December 2026. **Everything is calculated or measured in the drawing. Nothing has been printed, pulled or tried.** Sheet for the test: [WINCH_RESCUE.pdf](WINCH_RESCUE.pdf). Sums: `sums.py`, `sums.txt`. Shapes: `parts.py`.
+24 December 2026. **Everything is calculated or measured in the drawing. Nothing has been printed, pulled or tried.** Sheet for the test, two sides: [WINCH_RESCUE.pdf](WINCH_RESCUE.pdf). It is part 2 of the [sand day](../test_days/SAND_DAY_PLAN.pdf). On 24 December, before any pull, two rows went out: locked wheels (the sand test of the same morning asks that) and the screw or scoop as anchor (another day). The old guesses stay below. Sums: `sums.py`, `sums.txt`. Shapes: `parts.py`.
 
 ![The winch on a cart](img/cart.jpg)
 
@@ -48,6 +48,8 @@ Friction and the pencil's strength (40 MPa) are GUESSED. One turn brings 14 cm o
 |---|---|---|
 | Wheels free, dug in | 15 (6 to 29) | 25 (10 to 49) |
 | Wheels locked | 34 (24 to 68) | 56 (39 to 113) |
+
+> **Changed on 24 December, before any pull: the cart sinks only 2.5 cm, not to its axles.** Dug in to the axles (4.75 cm) the crank's handle dips 20 mm into the sand, measured in the shapes, and the line runs in the sand's surface. A board under the winch does not help: the line then cuts into the winch's floor. New guess for 3 kg at 2.5 cm: wheels free 1 kg (0.3 to 2), locked 2.7 (2 to 4.5). Locked comes from a [measured wheel that had sunk 2 to 4.5 cm](../which_ground/WHICH_GROUND.md), free is a judgement. The table above stays for a cart dug in to the axles.
 
 | Anchor set by hand | Dry sand | Dug bed | Settled soil | From |
 |---|---|---|---|---|

@@ -1,23 +1,30 @@
 # Sand test
 
-Two versions. **Do the short one. The long one is for a second day, if you feel like it.** Both are in [SAND_DAY.pdf](SAND_DAY.pdf): page 1 short, page 2 long, page 3 how to turn the wheels by hand, page 4 the rest of the second day. Everything so far is calculated, nobody has pulled any of this.
+Two versions. **Do the short one, on two mornings. The long one is for another day, if you feel like it.** All are in [SAND_DAY.pdf](SAND_DAY.pdf): page 1 the first morning (cart), page 2 long, page 3 how to turn the wheels by hand, page 4 the rest of the long one, page 5 the second morning (scoop). Everything so far is calculated, nobody has pulled any of this.
 
-# Page one: 20 pulls, almost 4 hours
+# Page one: 20 pulls with the cart, 10 with the scoop, on two mornings
 
-> **Nothing printed yet? Start today.** A pram or a toy truck with four wheels, a school bag with water bottles, 5 kg together. Leave out the scoop: 15 pulls. By our guesses this answers the first question nearly as well as the printed cart (right side of the door in 84 instead of 89 of 100 cases, `../which_way/tree.py`).
+| | What | Pulls | Time, guessed |
+|---|---|---|---|
+| **Morning 1** | only the cart: locked, free, half speed, turned | 5 rounds of 4 = 20 | 3 to 3.5 hours |
+| **Morning 2** | the scoop, and the locked cart once in every round as yardstick. Then the hand winch, if it is printed | 5 rounds of 2 = 10, then 5 tries | 3 to 3.5 hours |
+
+> **Changed on 24 December 2026, before any pull:** one morning became two, and a kind "half speed" was added. **Why the locked cart comes again on morning 2:** the scoop is compared with the cart round by round, in the same sand. Another day has other sand.
+
+> **Nothing printed yet? Start today.** A pram or a toy truck with four wheels, a school bag with water bottles, 5 kg together. Do morning 1, 20 pulls (15 without half speed). By our guesses this answers the first question nearly as well as the printed cart (right side of the door in 84 instead of 89 of 100 cases, `../which_way/tree.py`).
 > **What you lose:** the second question (the scoop) completely, and that is most of the answer to "which machine". Also: tied wheels instead of pins, and wheels of another size than in our sums, so write their size down.
 
 > **Added on 23 December 2026, before any pull: a fourth kind of pull, wheels TURNED by a helper.** A rover drives its wheels. Freely turning ones judge it too hard: they put it on the right side of the door in only 63 of 100 cases, turned ones in 89 (our guesses).
 
-**The plan of the day** (packing list, times, who does what): [SAND_DAY_PLAN.pdf](../test_days/SAND_DAY_PLAN.pdf). This page explains the test.
+**The plan of the day** (packing list, times, who does what): [SAND_DAY_PLAN.pdf](../test_days/SAND_DAY_PLAN.pdf). This page explains the test. **One plan since 24 December:** page 2 of the wheel test (blocked and turning, 8 rounds, the same 5 kg cart) asked the same as these pulls and is gone. The hand winch ([WINCH_RESCUE](../winch_rescue/WINCH_RESCUE.pdf)) comes on morning 2, after the scoop, also when no scoop is printed.
 
-**Two questions, in the same loose dry sand:**
+**Two questions, in loose dry sand:**
 1. **How much easier does a stuck 5 kg cart come out when its wheels can turn?** This is the most useful question of the morning.
 2. Does our scoop hold more than the cart needs?
 
 > **Corrected on 24 December, before any pull.** The first version said that the cart needs 3.1 / 4.1 / 6.6 kg (wheels of 5 / 10 / 15 cm). **Withdrawn:** it rested on one car pulled out with a jerk. A laboratory dragged one locked wheel through dry sand and needed 0.84 to 0.97 times its weight [measured, paper](https://link.springer.com/article/10.1186/s40648-020-00183-0). So a cart with locked wheels needs more than I said, and it must be dragged further than 5 cm.
 
-**Print one piece:** `../one_scoop/middle_scoop_PLA.3mf`, 4.4 hours, **119 g**, about 140 g with coins. File both front edges thin from the lower side. Tape on 10 g of coins near the nose and 5 g on each side of the line end. **Does Bambu Studio say about 71 g? Then it is the old file. Do not print it:** its arm breaks when the cord pulls from the side (calculated by its team). The strong one is the file in that folder now. The `quick_scoop` (27 g) is only for the drop test, not for this.
+**Print one piece:** `../one_scoop/middle_scoop_PLA.3mf`, 4.4 hours, **119 g**, about 140 g with coins. File both front edges and the 10 mm wide tip thin, from below, to 0.3 mm: as thin as three sheets of paper. Take off only blobs from the middle rib, do not make it thinner: it carries the nose. Tape on 10 g of coins near the nose and 5 g on each side of the line end. **Does Bambu Studio say about 71 g? Then it is the old file. Do not print it:** its arm breaks when the cord pulls from the side (calculated by its team). The strong one is the file in that folder now. The `quick_scoop` (27 g) is only for the drop test, not for this.
 
 **The cart comes from the house:**
 
@@ -37,30 +44,34 @@ Two versions. **Do the short one. The long one is for a second day, if you feel 
 |---|---|---|
 | Wheels **locked**, printed cart (wheels 9.5 cm high, 1.4 cm wide) | **5 (4 to 11.5)** | 4.5 (3.5 to 6) |
 | Wheels **locked**, cart from the house, wheels 10 cm high, 3 cm wide | 5.7 (4 to 11.5) | 4.5 (3.5 to 6) |
-| Wheels **free** | **2.5 (1 to 5)** | 1 (0.3 to 2.5) |
+| Wheels **free** | **2.8 (1.3 to 5.5)** | 2 (0.5 to 4) |
 | Scoop, 60 to 120 cm | **5.5 (3 to 7)** | |
 
-- **Why two numbers** (24 December, before any pull): for 3 cm wide wheels we said 5.7 kg. The printed cart has 1.4 cm wide wheels and pushes less sand, so the guess is about 5.0 kg (4 to 11.5). The old number stays beside it. The guess for free wheels was not changed.
+- **Why two numbers** (24 December, before any pull): for 3 cm wide wheels we said 5.7 kg. The printed cart has 1.4 cm wide wheels and pushes less sand, so the guess is about 5.0 kg (4 to 11.5). The old number stays beside it. For free wheels we first said 2.5 (1 to 5), at the end 1 (0.3 to 2.5), for wheels 10 cm high. The newer sum was made for the printed cart itself and gives 2.8 and 2 (`../wheel_test/predict.txt`). Since 24 December both sheets say that, still before any pull.
 - Locked with 5 cm wheels 4.7, with 15 cm wheels 8.2: a wheel dug in to its axle pushes a wall of sand, and a bigger one stands deeper. In the laboratory, where each wheel sank only as deep as it wanted, a bigger wheel needed a little *less*. So wheel size is not settled. Measure yours and write it down.
 - The end value for locked wheels is the best known number here: it comes from the measured wheel. **The numbers for free wheels are only my judgement.** Nobody we know has measured it.
-- **We expect** with the printed cart: free wheels need about half (locked divided by free 2.0). The scoop about ties with locked wheels (1.1) and wins clearly with free wheels (2.2).
+- **We expect** with the printed cart: free wheels need a bit more than half (locked divided by free 1.8). The scoop about ties with locked wheels (1.1) and wins with free wheels (2.0).
 
 **On the sand:** the place, safety and care rules are the ones of the long version (sections 2 and 4). In short: ask the owner, look for glass, an adult is there, glasses on, nobody in line with the cord.
+
+**Small towel over the middle of the cord, in every pull of both mornings.** It slows the cord if something lets go.
 
 1. Hang 2 litres of water on the scale: about 2.0 kg. **The number must fall again when you lift the water a little.** It stays? That is the hold function: switch it off, or you cannot read the pull at the end. Lay the scale flat and set it to zero. Loosen a lane 20 cm deep, smooth it.
 2. Draw the order of the three from a cup, new for each round.
 3. **Cart, wheels locked** (pins in, levers up): tie the cord on first, then wiggle it in to the axles, or dig slots and push the sand back. Pull level and slowly, 1 cm a second, **at least 40 cm far**. Two numbers: the **highest**, and the one **at the end** while it still moves. Stop at 15 kg.
-4. **Cart, wheels free:** pull the pins out, turn each wheel once by hand to shake the sand out. Dig in just as deep. The same two numbers.
+4. **Cart, wheels free:** turn each wheel once by hand to shake the sand out. **Put all four pins in, dig it in just as deep, and only then pull the pins out.** So both kinds get the same bed (24 December, taken over from the wheel test. Before, this page said pins out first). The same two numbers.
 5. **Scoop:** set it down on its nose and its line end, nose toward you. Cord 2 m: **your 1 mm line, or a cord of which 2 m get less than 2 cm longer at 5 kg. No nylon,** it snaps back. Low and level, never from the side: a line at 30 degrees costs about a third of the hold (simulated). Pull 120 cm, 1 cm a second. Highest kg between 60 and 120 cm. It only slides on top: write 0. **Stop at 7 kg.** Lay it down by hand, never drop or throw it: its nose can break (calculated).
-6. **Cart, wheels turned:** see "Wheels turned by hand" below. In every round, order from the cup.
+6. **Cart, wheels turned, and at half speed:** see "Wheels turned by hand" below. In every round of morning 1, order from the cup.
 7. Five rounds. Fresh or freshly loosened sand each time. Then stop, good or bad. Fill the holes.
 
 | Kg | 1 | 2 | 3 | 4 | 5 | our guess |
 |---|---|---|---|---|---|---|
 | locked, highest / end | / | / | / | / | / | 5 / 4.5 |
-| free, highest / end | / | / | / | / | / | 2.5 / 1 |
+| free, highest / end | / | / | / | / | / | 2.8 / 2 |
 | turned, highest on the scale | | | | | | 1.0 (0 to 3.5) |
-| scoop | | | | | | 5.5 |
+| half speed, highest up to 4 cm / up to 10 cm | / | / | / | / | / | 3.5 / 4.5 |
+| morning 2: scoop | | | | | | 5.5 |
+| morning 2: locked, highest / end | / | / | / | / | / | 5 / 4.5 |
 | each pull: which one in the round (1, 2, 3), and how it ended: out, limit, broke, stone | | | | | | |
 
 ## Wheels turned by hand
@@ -69,25 +80,35 @@ Two versions. **Do the short one. The long one is for a second day, if you feel 
 
 - **Never by the top of the wheel.** Who pushes there pushes the cart with the same force, about 4 kg for four wheels (calculated, `../wheel_test/turned.py`). The scale does not see it.
 - **So with sticks:** 32 cm long, one along the thick spoke of every wheel, locking pins out, free end 28 cm above the axle and 4 cm below it, a cross stick joins the two of each side. One helper turns all four. The hands need only a sixth: about 0.7 kg.
-- **Which way, how fast:** top end forward, from 10 to 2 o'clock in 4 seconds, while the cart is pulled 4 cm. The rim then runs 2.5 times as fast as the cart. One number: the highest. It rolls out by itself: 0. **Stop at 6 kg,** because the helper is near.
+- **Which way, how fast:** top end forward, from 10 to 2 o'clock in 4 seconds, while the cart is pulled 4 cm. **Turn the wheels a little faster than you pull:** the rim then runs 10 cm, 2.5 times as fast as the cart. Slower than the cart, and the wheels brake. One number: the highest. It rolls out by itself: 0. **Stop at 6 kg,** because the helper is near.
 - **Dry run on a smooth floor, the evening before.** D = kg to drag the cart with locked wheels. S = kg on a scale tied *behind* the cart while the helper turns the wheels and they slip on the spot. **Helper's push in the sand = 4 x (S - D) / D.** We guess 0.7 kg. Over 1.3: the helper pushes, practise again.
 - **Prediction:** on the scale 1.0 kg (0 to 3.5), with the push added **1.7 kg (0.7 to 4.2)**. The middle one of five **under 2.5 kg = the door to a machine for a 3 kg rover stays open** (`../which_way/`). Between 2.1 and 2.9 it is too close to call.
 - **What it does not show:** only the first 4 cm, not the whole way out.
 
+**Half speed (added 24 December 2026, before any pull).** The same cart and sticks, pins out. The tops go only **from 11 to 1 o'clock, while the cart is pulled 10 cm in 10 seconds.** The rim runs 5 cm: half as fast as the cart. This is what happens when a rover's wheels turn too slowly for its winch.
+- **Two numbers, both from the film:** the highest up to 4 cm, and the highest up to 10 cm. **Only the first is compared with "turned",** because that one also ends at 4 cm. A pull still rises on longer ways.
+- **The hand holds back here.** The sand wants to turn the wheels faster than the helper lets them. So the scale shows too much, by about 0.3 kg (0 to 0.5, calculated once, `../which_way/wheels_while.py`). The dry run does not measure this: there the hand pushes. The program takes off 0.5, the careful side.
+- **Our guess, on the scale:** up to 4 cm **3.5 kg (2 to 7)**, up to 10 cm **4.5 kg (2.5 to 8)**. Stop at 6 kg: write 6 and "limit".
+- **What it can show:** too slow is much worse than fast enough. **What it cannot show:** whether half speed is better than locked. With five rounds 4.5 and 5.0 look the same.
+- Not the same as the mark "slow": that is a *turned* pull that went wrong.
+
 **What the numbers decide** (highest pulls, divided round by round):
 - **Locked divided by free:** over 1 in all 5 rounds and 2 or more in the middle one = turning wheels help as much as an anchor twice as strong. Then "let the wheels turn" becomes the first rule of every rescue. Over 1 in 2 rounds or fewer = it does not help, and we were wrong.
-- **Scoop divided by locked, scoop divided by free:** yes = over 1 in all 5 and 1.5 or more in the middle one. No = over 1 in 2 or fewer. In between: just about.
+- **Scoop divided by locked, both on morning 2:** yes = over 1 in all 5 and 1.5 or more in the middle one. No = over 1 in 2 or fewer. In between: just about.
+- **Half speed divided by turned** (both up to 4 cm, corrected for the hands): over 1 in all 5 and 1.5 or more in the middle one = the wheels must run faster than the line comes in. Over 1 in 2 or fewer = it does not matter. We expect 1.8, and with that five rounds say a clear yes in only 5 to 8 of 10 cases.
 - **End value of the locked cart under 0.7 times its weight** (3.5 kg): then the laboratory number does not fit your sand.
 
 **Free is not the same as driven.** A rover turns its wheels with motors. That should help more than free wheels if they turn slowly, and it can dig the rover deeper if they spin. That is why the wheels are also turned by hand here, but only for the first 4 cm.
 
-**Time, guessed again on 24 December:** 45 minutes to look for glass, check the scale and practise, 100 for 15 pulls, 10 for a break, 20 to tidy up. **The five turned pulls and their practice add about 45.** The first version said 50 minutes for 15 pulls. That forgot the digging: about 60 to 90 litres of sand are loosened for every pull.
+**Time, guessed again on 24 December:** morning 1: 45 minutes to look for glass, check the scale and practise, 7 for each of 20 pulls, 10 for a break, 20 to tidy up: about 3 and a half hours. The first version said 50 minutes for 15 pulls. That forgot the digging: about 60 to 90 litres of sand are loosened for every pull.
+
+**What a good scoop on morning 2 means.** A yes counts for this scoop laid out by hand. For the lighter one (104 g) that would be thrown it is a good sign, not a proof: right in 83 to 96 of 100 by three sums, and throwing and landing are not in them. So the 104 g scoop is the next test, and only if morning 2 says yes. Why: [scoop_checked](../scoop_checked/README.md).
 
 **What is lost against the long version:** you learn nothing about firm sand beside the trap, nothing about lighter or heavier carts, and you have no second anchor to compare with.
 
 **The film, in one sentence:** *Film every pull from before the cord gets tight until the sand lies still, in one go without a cut, with a slip showing the date, the round and "locked" or "free", the scale's display, the ruler beside the lane, and the smooth sand before and the hole after it in the picture.* The adult walks beside it with the phone, never in line with the cord.
 
-**At home:** 20 lines into `sand_short.csv`, columns as in section 8. Pieces: `cart locked`, `cart free`, `cart turned` (one number only), `one scoop`. Above the table one line with the helper's push: `# helper_push_kg=0.7`. For the cart the first number is the highest and the second the end value. Then `python3 sand_short.py sand_short.csv` for the printed cart, or `python3 sand_short.py sand_short.csv 10` for a cart from the house (10 = its wheel in cm). It draws the picture and answers the questions. **The paper form counts.** You may type it in on the phone page [ENTER_PULLS.html](../anchor_tests/results/ENTER_PULLS.html), under "sand test". It asks for the same things and saves `sand_short.csv`.
+**At home:** 30 lines into `sand_short.csv`, columns as in section 8. Rounds of morning 2 get the numbers 6 to 10. Pieces: `cart locked`, `cart free`, `cart turned` (one number only), `cart half speed` (first number up to 4 cm, second up to 10 cm), `one scoop`. Above the table one line with the helper's push: `# helper_push_kg=0.7`. For the cart the first number is the highest and the second the end value. Then `python3 sand_short.py sand_short.csv` for the printed cart, or `python3 sand_short.py sand_short.csv 10` for a cart from the house (10 = its wheel in cm). It draws the picture and answers the questions. **The paper form counts.** You may type it in on the phone page [ENTER_PULLS.html](../anchor_tests/results/ENTER_PULLS.html), under "sand test". It asks for the same things and saves `sand_short.csv`.
 
 ---
 

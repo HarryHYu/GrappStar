@@ -305,7 +305,8 @@ const TESTS = {
     { num: "mm10", q: ["How deep after 10 turns?", "In mm along the drill. Not in at all is 0."] },
     { num: "mm20", q: ["10 more turns. How deep after 20?", "The same push. No cable plans yet? Stop at 5 cm and type 50."] },
     { num: "mm40", q: ["20 more turns. How deep after 40?", "The same push. Stopped at 5 cm? Type 50."] },
-    { pick: "going", when: v => !shallow(v, "mm10", "mm20", "mm40"), q: "It is past 2 cm. Is it still going deeper?" }]; });
+    { pick: "going", when: v => !shallow(v, "mm10", "mm20", "mm40"), q: "It is past 2 cm. Is it still going deeper?" },
+    { num: "pull_kg", skip: "Not pulled", when: v => part === "first" && v.ground === "ordinary" && !flat(v) && v.turned !== "wrong", q: ["Pull it there: how many kg?", "Leave the drill in. Glasses on. Cord round it at the ground, pull level and low, on the side the point looks to. Highest number. Falls over: 0. Stop at 3 kg or 2 cm. It may stay empty."] }]; });
 }
 /* the first hour: ten more tries with the push that held two of three */
 const hourGoal = (m, k) => { const o = doS5(clean({ S5: m }).rows.S5, LAST ? LAST.R.T0 : {})[0]; return o && o.more === k ? P.SMALL.hour_first + P.SMALL.hour_more : P.SMALL.hour_first; };

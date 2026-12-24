@@ -569,7 +569,7 @@ def do_s2(rows):
     for (part, ground, push, lean, turned), g in groups(use(rows), "part", "ground", "push_g", "lean_deg", "turned").items():
         b, key = [bite_of(q) for q in g], f"{ground}|{push:.0f}|{lean:.0f}" + ("|wrong" if turned == "wrong" else "")
         w = S["bite"].get(key)
-        L[part, key] = dict(part=part, ground=ground, push=push, lean=lean, turned=turned, n=len(g), yes=b.count("yes"), no=b.count("no"), moist=sum(q.get("wet") in MOIST for q in g), dry=sum(q.get("wet") == "dry" for q in g), deep=size([max(q.get(k, 0) for k in ("mm10", "mm20", "mm40")) for q in g]), want=w,
+        L[part, key] = dict(part=part, ground=ground, push=push, lean=lean, turned=turned, n=len(g), yes=b.count("yes"), no=b.count("no"), moist=sum(q.get("wet") in MOIST for q in g), dry=sum(q.get("wet") == "dry" for q in g), deep=size([max(q.get(k, 0) for k in ("mm10", "mm20", "mm40")) for q in g]), pull=[q["pull_kg"] for q in g if "pull_kg" in q], want=w,
                             guess=next((q["guess"] for q in g if "guess" in q), None))
         out["lines"].append(L[part, key])
     done = lambda k: k in L and L[k]["n"] >= S["few"]
@@ -1268,6 +1268,7 @@ def small_report(R):
         o += ["### S2 One drill, turned by hand", "", f"**{DOOR[b['door']]}.**" + ({"A": " Road A.", "B": " Road B.", "open": " Road A or B: the dug bed is not finished."}.get(b["road"], "")), ""]
         o += table(["Round", "Ground", "Push (g)", "Degrees", "Yes", "Under 1 cm", "Middle depth (mm)", "Own guess", "Predicted yes of 3"],
                    [["three tries" if q["part"] == "first" else "ten more", q["ground"] + (", wrong way" if q["turned"] == "wrong" else ""), f"{q['push']:.0f}", f"{q['lean']:.0f}", f"{q['yes']} of {q['n']}", q["no"], f"{q['deep']['median']:.0f}", "" if q["guess"] is None else f"{q['guess']:g}", f"{q['want'][0]} to {q['want'][1]}" if q["want"] else ""] for q in b["lines"]])
+        o += [f"- Pulled where it stopped, {q['ground']}, {q['push']:.0f} g: {', '.join(f'{x:g}' for x in q['pull'])} kg on the scale. One drill, not the dart." for q in b["lines"] if q["pull"]]
         o += (["- " + b["more"]] if b["more"] else []) + [""]
     for a in R["S3"]:
         o += [f"### S3 Three small screws by hand, soil {a['soil_no']:.0f}, {SOIL[a['soil']]}, for a rover of {a['rover']} kg", "", f"Pressed with {a['push']:g} kg, all that this rover can give. It has to hold {a['mark']:g} kg.", ""]

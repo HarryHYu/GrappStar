@@ -1,0 +1,300 @@
+# What scripts/run_all_checks.sh runs. One line: kind | time limit in s | needs | folder | command | saved output to compare with what it prints
+# kind: sums = a calculation behind a number of the reports, tests = a test, more = other calculations of the project, and tests of drawing tools and film pages that take long, only with the word more or all, pages = tests of the pages in a browser, the same. needs: programs (node, pdftotext, prusa-slicer), file:PATH, node:PACKAGE, light = mostly waits, - = nothing more.
+# {sums} {rover} {cad} are the three Python environments. Files that a program writes again are always compared with the saved ones.
+# Some programs only find their files from the top folder: there the folder is a dot.
+
+# ---- the launcher: throw, winch, strength (report, sections 5 and 7.1)
+sums  |  470 | - | base/physics | {sums} d51.py | -
+sums  |  230 | - | base/physics | {sums} motor_chain.py | -
+sums  |  230 | - | base/physics | {sums} holds.py | -
+sums  |  230 | - | base/physics | {sums} backstop.py | -
+sums  |  230 | - | base/physics | {sums} let_go.py | -
+more  |  420 | - | base/physics | {sums} stand_lean.py | -
+more  |  750 | - | base/physics | {sums} kick.py | -
+# ---- launcher on the rover (7.6): the meshes first, then every sum in its order
+sums  |  1350 | cc | docs/rover/sums | {sums} a_export.py && cc -O2 -o recoil recoil.c -lm && for s in tipover recoil_run rule12; do echo "== $s"; if [ $s = rope ]; then {sums} rope.py build || exit 1; else {sums} $s.py || exit 1; fi; done | -
+more  |  1350 | cc | docs/rover/sums | {sums} a_export.py && cc -O2 -o recoil recoil.c -lm && for s in model tipover pull who_first better wheels maypull power mission recoil_run recoil_back rule12 low_eye rope fix reach holes low_rope; do echo "== $s"; if [ $s = rope ]; then {sums} rope.py build || exit 1; else {sums} $s.py || exit 1; fi; done | -
+# ---- the dart: weight, drill entry (Appendix A, 7.3)
+sums  |  370 | - | kedge | {sums} mass37.py out37 | -
+sums  |  370 | - | kedge | {sums} entry37.py out37 phys37 | -
+sums  |  1350 | - | kedge | {sums} calc37.py | -
+# ---- landings (7.2): all 1410 on smooth ground with program 4.8, and the rough ones the report names
+sums  |  1350 | node:@dimforge/rapier3d-compat | . | {sums} scripts/reproduce/landings.py 0 4 | -
+sums  |  1350 | node:@dimforge/rapier3d-compat | . | {sums} scripts/reproduce/landings.py 1 4 | -
+sums  |  1350 | node:@dimforge/rapier3d-compat | . | {sums} scripts/reproduce/landings.py 2 4 | -
+sums  |  1350 | node:@dimforge/rapier3d-compat | . | {sums} scripts/reproduce/landings.py 3 4 | -
+# ---- soil, second sums, drills, next machines, guesses
+sums  |  240 | - | docs/learn | {sums} sums.py | -
+sums  |  240 | - | docs/next_version/anchor_tests/hands | {sums} hands.py | hands.txt
+sums  |  240 | - | docs/next_version/anchor_tests | {sums} howmany.py | -
+sums  |  390 | prusa-slicer | docs/next_version/anchor_tests | {sums} pieces.py | -
+sums  |  240 | - | docs/next_version/anchor_tests | {sums} predict.py | -
+sums  |  240 | - | docs/next_version/drill_bite | {sums} bite.py | bite.txt
+sums  |  240 | - | docs/next_version/drill_bite | {sums} breaks.py | breaks.txt
+sums  |  300 | - | docs/next_version/drill_bite/hold_there | {sums} hold.py | hold.txt
+sums  |  240 | - | docs/next_version/drill_bite/pull_there | {sums} pull.py | pull.txt
+sums  |  240 | - | docs/next_version/drill_bite | {sums} rank.py | rank.txt
+more  |  310 | - | docs/next_version/drill_bite | {sums} search.py | search.txt
+more  |  390 | - | docs/next_version/drill_bite | {sums} second.py | second.txt
+more  |  240 | - | docs/next_version/drill_bite/timeline | {sums} giveup.py | giveup.txt
+more  |  280 | - | docs/next_version/drill_bite/timeline | {sums} giveup2.py | giveup2.txt
+sums  |  240 | - | docs/next_version/drill_bite/timeline | {sums} hand_turns.py | hand_turns.txt
+sums  |  240 | - | docs/next_version/drill_bite/timeline | {sums} heat.py | heat.txt
+more  |  240 | - | docs/next_version/drill_bite/timeline | {sums} life.py | life.txt
+more  |  250 | - | docs/next_version/drill_bite/timeline | {sums} plan.py | plan.txt
+sums  |  280 | - | docs/next_version/drill_bite | {sums} tips.py | tips.txt
+sums  |  240 | - | docs/next_version/drill_bite/tricks | {sums} one_drill.py | one_drill.txt
+sums  |  240 | - | docs/next_version/drill_bite/tricks | {sums} sit.py | sit.txt
+sums  |  240 | - | docs/next_version/drill_bite/tricks | {sums} tricks.py | tricks.txt
+more  |  270 | - | docs/next_version/drill_bite/turning | {sums} checks.py | checks.txt
+more  |  270 | - | docs/next_version/drill_bite/turning | {sums} ends.py | ends.txt
+more  |  1125 | - | docs/next_version/drill_bite/turning | {sums} expect.py | expect.txt
+more  |  320 | - | docs/next_version/drill_bite/turning | {sums} press_only.py | press_only.txt
+sums  |  460 | - | docs/next_version/drill_bite/turning | {sums} turned.py | turned.txt
+more  |  240 | - | docs/next_version/light_launcher/round2 | {cad} check.py | -
+sums  |  660 | - | docs/next_version/light_launcher/round2 | {sums} how_far.py | how_far.txt
+more  |  240 | - | docs/next_version/light_launcher/round2 | {cad} line_path.py | -
+more  |  795 | - | . | {sums} docs/next_version/light_launcher/round2/steep.py | docs/next_version/light_launcher/round2/steep.txt
+sums  |  240 | - | docs/next_version/light_launcher/round2 | {sums} sums.py | -
+sums  |  240 | - | docs/next_version/light_launcher/round2 | {sums} throw.py | -
+more  |  540 | - | . | {sums} docs/next_version/light_launcher/round2/way.py | -
+more  |  240 | - | docs/next_version/light_launcher/src | {cad} check.py | -
+sums  |  240 | - | docs/next_version/light_launcher/src | {sums} halfway.py | -
+sums  |  240 | - | docs/next_version/light_launcher/src | {sums} planb.py | -
+sums  |  240 | - | docs/next_version/light_launcher/src | {sums} sums.py | -
+more  |  750 | - | . | {sums} docs/next_version/one_scoop/final.py | -
+more  |  990 | - | . | {sums} docs/next_version/one_scoop/land.py | -
+sums  |  250 | - | docs/next_version/one_scoop | {sums} nose.py | -
+more  |  360 | - | . | {sums} docs/next_version/one_scoop/nose_cost.py | -
+more  |  240 | - | . | {sums} docs/next_version/one_scoop/old_c.py | -
+more  |  240 | - | docs/next_version/one_scoop | {sums} predict.py | -
+more  |  885 | - | . | {sums} docs/next_version/one_scoop/shape.py | -
+more  |  360 | - | . | {sums} docs/next_version/one_scoop/smallest.py | -
+sums  |  240 | - | docs/next_version/one_scoop | {sums} strength.py | -
+more  |  500 | - | . | {sums} docs/next_version/one_scoop/swap.py | -
+more  |  240 | - | docs/next_version/set_before/attack_forces/src | {sums} after.py | after.txt
+more  |  250 | - | docs/next_version/set_before/attack_forces/src | {sums} own.py | own.txt
+more  |  240 | - | docs/next_version/set_before/attack_forces/src | {sums} sticky.py | sticky.txt
+more  |  280 | - | docs/next_version/set_before/attack_forces/src | {sums} theirs_changed.py | theirs_changed.txt
+more  |  240 | - | docs/next_version/set_before/attack_hands | {sums} plays.py | plays.txt
+more  |  240 | - | docs/next_version/set_before/attack_hands | {sums} repairs.py | repairs.txt
+more  |  240 | - | docs/next_version/set_before/hold_checked | {sums} cases.py | cases.txt
+more  |  240 | - | docs/next_version/set_before/hold_checked | {sums} cross_check.py | cross_check.txt
+more  |  240 | - | docs/next_version/set_before/hold_checked | {sums} hole_attack.py | hole_attack.txt
+more  |  240 | - | docs/next_version/set_before/hold_checked | {sums} lever_check.py | lever_check.txt
+more  |  280 | - | docs/next_version/set_before/hold_checked | {sums} new_numbers.py | new_numbers.txt
+more  |  280 | - | docs/next_version/set_before | {sums} kit.py | -
+more  |  440 | - | docs/next_version/set_before/machine | {sums} check.py | -
+more  |  380 | - | docs/next_version/set_before/machine | {sums} deeper.py | deeper.txt
+more  |  280 | - | docs/next_version/set_before/machine | {sums} holds.py | holds.txt
+more  |  240 | - | docs/next_version/set_before/machine | {sums} sums.py | sums.txt
+more  |  240 | - | docs/next_version/set_before | {sums} points.py | points.txt
+more  |  240 | - | docs/next_version/set_before | {sums} sums.py | sums.txt
+more  |  555 | - | docs/next_version/soil_hardness | {sums} books.py | books.txt
+sums  |  240 | - | docs/next_version/soil_hardness | {sums} model.py | -
+sums  |  240 | - | docs/next_version/soil_hardness | {sums} t1a.py | t1a.txt
+sums  |  240 | - | . | {sums} docs/next_version/system_sum/compare.py | docs/next_version/system_sum/compare.txt
+more  |  675 | - | . | {sums} docs/next_version/system_sum/dig.py | docs/next_version/system_sum/dig.txt
+more  |  270 | - | . | {sums} docs/next_version/system_sum/how_far_check.py | docs/next_version/system_sum/how_far_check.txt
+more  |  270 | - | . | {sums} docs/next_version/system_sum/how_far_own.py | docs/next_version/system_sum/how_far_own.txt
+sums  |  240 | - | docs/next_version/system_sum | {sums} limits.py | limits.txt
+sums  |  240 | - | docs/next_version/system_sum | {sums} one_motor.py | one_motor.txt
+more  |  340 | - | . | {sums} docs/next_version/system_sum/reached.py | docs/next_version/system_sum/reached.txt
+more  |  270 | - | . | {sums} docs/next_version/system_sum/reached_harsh.py | docs/next_version/system_sum/reached_harsh.txt
+sums  |  240 | - | . | {sums} docs/next_version/system_sum/set_before.py | docs/next_version/system_sum/set_before.txt
+sums  |  240 | - | . | {sums} docs/next_version/system_sum/system.py | docs/next_version/system_sum/system.txt
+sums  |  735 | - | . | {sums} docs/next_version/wheel_test/predict.py | docs/next_version/wheel_test/predict.txt
+sums  |  240 | - | docs/next_version/wheel_test | {sums} turned.py | turned.txt
+sums  |  240 | - | docs/next_version/which_ground | {sums} pull.py | -
+more  |  240 | - | docs/next_version/which_ground/pull_check | {sums} own_pull.py | own_pull.txt
+sums  |  240 | - | docs/next_version/which_ground/pull_check | {sums} table.py | table.txt
+sums  |  240 | - | docs/next_version/which_ground | {cad} sand_cart.py | -
+sums  |  240 | - | docs/next_version/which_ground | {sums} sand_day.py | -
+sums  |  240 | - | docs/next_version/which_ground | {sums} sand_short.py | -
+sums  |  240 | - | docs/next_version/which_way | {sums} break_it.py | break_it.txt
+more  |  320 | - | docs/next_version/which_way | {sums} january.py | january.txt
+sums  |  240 | - | docs/next_version/which_way | {sums} one_rule.py | one_rule.txt
+sums  |  240 | - | docs/next_version/which_way | {sums} places.py | places.txt
+sums  |  240 | - | docs/next_version/which_way | {sums} scoop_ship.py | scoop_ship.txt
+sums  |  240 | - | docs/next_version/which_way | {sums} second_program.py | second_program.txt
+sums  |  240 | - | docs/next_version/which_way | {sums} today.py | today.txt
+sums  |  240 | - | docs/next_version/which_way | {sums} tree.py | tree.txt
+sums  |  240 | - | docs/next_version/which_way | {sums} wheels_new_fit.py | wheels_new_fit.txt
+sums  |  240 | - | docs/next_version/which_way | {sums} wheels_while.py | wheels_while.txt
+sums  |  240 | - | docs/next_version/which_way | {sums} where_dart.py | where_dart.txt
+sums  |  240 | - | docs/next_version/who_gets_stuck/own_wheels/src | {sums} out.py | out.txt
+sums  |  280 | - | docs/next_version/who_gets_stuck/point_of_no_return/src | {sums} dig.py | dig.txt
+sums  |  240 | - | docs/report/paper/experiment | {sums} anchors_figure.py | -
+sums  |  350 | prusa-slicer | docs/report/paper/experiment | {sums} check_print.py | -
+sums  |  240 | - | docs/report/paper/experiment | {sums} power.py | -
+sums  |  240 | - | docs/report/paper/experiment | {sums} predict.py | -
+sums  |  240 | - | docs/report/paper/garden_pulls | {sums} third_morning.py | third_morning.txt
+sums  |  250 | - | docs/report/paper/garden_pulls | {sums} two_steps.py | two_steps.txt
+sums  |  240 | - | docs/report/paper | {sums} rules_checked.py | rules_checked.txt
+sums  |  240 | - | . | {sums} docs/review/attack_dart/evidence/bite_compare.py | docs/review/attack_dart/evidence/bite_compare.txt
+sums  |  240 | - | . | {sums} docs/review/attack_dart/evidence/bite_own.py | docs/review/attack_dart/evidence/bite_own.txt
+more  |  750 | - | . | {sums} docs/review/attack_dart/evidence/hub_ring.py | docs/review/attack_dart/evidence/hub_ring.txt
+more  |  390 | - | . | {sums} docs/review/attack_dart/evidence/landing.py | docs/review/attack_dart/evidence/landing.txt
+more  |  360 | - | . | {sums} docs/review/attack_dart/evidence/landing_real.py | docs/review/attack_dart/evidence/landing_real.txt
+more  |  240 | - | . | {sums} docs/review/attack_dart/evidence/pull_angle.py | docs/review/attack_dart/evidence/pull_angle.txt
+more  |  310 | - | . | {sums} docs/review/attack_dart/evidence/sums.py | docs/review/attack_dart/evidence/sums.txt
+more  |  300 | - | . | {sums} docs/review/attack_dart/evidence/sums2.py | docs/review/attack_dart/evidence/sums2.txt
+sums  |  240 | - | . | {sums} docs/review/attack_dart/evidence/tip_push.py | docs/review/attack_dart/evidence/tip_push.txt
+more  |  470 | - | . | {sums} docs/review/attack_dart/evidence/warp.py | docs/review/attack_dart/evidence/warp.txt
+more  |  460 | - | . | {sums} docs/review/attack_dart/evidence/warp_fat.py | docs/review/attack_dart/evidence/warp_fat.txt
+sums  |  240 | - | docs/review/peer_review/sums | {sums} experiments.py | experiments.txt
+sums  |  260 | - | docs/review/peer_review/sums | {sums} power.py | power.txt
+sums  |  240 | - | docs/review/peer_review/sums | {sums} redo.py | redo.txt
+sums  |  240 | - | docs/review/second_sums | {sums} a_spring_shot_flight.py | a_out.txt
+sums  |  240 | - | docs/review/second_sums | {sums} b_landing.py | b_out.txt
+sums  |  240 | - | docs/review/second_sums | {sums} c_soil.py | c_out.txt
+sums  |  240 | - | docs/review/second_sums | {sums} d_machine.py | d_out.txt
+sums  |  240 | - | docs/review/second_sums | {sums} e_after_comparison.py | e_out.txt
+sums  |  240 | - | docs/safety | {sums} small_tests.py | -
+sums  |  240 | - | docs/safety | {sums} thrown_points.py | -
+more  |  460 | - | kedge/soil | {sums} changes.py | -
+sums  |  240 | - | kedge/soil | {sums} check_published.py | -
+more  |  280 | - | kedge/soil | {sums} combo.py | -
+sums  |  240 | - | kedge/soil | {sums} dart_hold.py | -
+sums  |  240 | - | kedge/soil | {sums} drill_in.py | -
+more  |  240 | - | kedge/soil | {sums} extra.py | -
+sums  |  240 | - | kedge/soil | {sums} geom.py | -
+sums  |  240 | - | kedge/soil | {sums} need.py | -
+sums  |  320 | - | kedge/soil | {sums} ranges.py | -
+more  |  250 | - | kedge/soil | {sums} ratio.py | -
+sums  |  240 | - | kedge/soil | {sums} soil.py | -
+sums  |  240 | - | kedge/soil | {sums} stick.py | -
+sums  |  290 | - | docs/next_version/wheels_first | {sums} wheels_first.py | wheels_first.txt
+sums  |  350 | - | docs/next_version/wheels_first | {sums} ribs.py | ribs.txt
+sums  |  240 | - | docs/next_version/which_way | {sums} dig_in.py | dig_in.txt
+sums  |  240 | - | docs/next_version/light_launcher/src | {sums} weigh_present.py | -
+more  |  350 | - | jetson_smart | {rover} -m smart_rover.sim.early_trials | results/early.json
+sums  |  240 | - | docs/report/predictions | {sums} collect.py | -
+sums  |  270 | g++ bash | . | T=t1_home_sticks.cpp bash docs/review/firmware_base_tests/run.sh | -
+more  |  400 | - | docs/next_version/scoop_edge | {sums} blunt.py | blunt.txt
+sums  |  240 | - | . | {sums} scripts/reproduce/scoop_edge.py | -
+sums  |  240 | - | docs/next_version/scoop_edge | {sums} lip.py | lip.txt
+more  |  400 | - | docs/next_version/scoop_drop | {sums} by_hand.py | by_hand.txt
+more  |  300 | - | docs/next_version/scoop_drop | {sums} hold10.py | hold10.txt
+more  |  240 | - | docs/next_version/scoop_checked | {sums} bite.py | bite.txt
+sums  |  260 | - | docs/next_version/drill_bite/turning | {sums} start70.py | start70.txt
+sums  |  260 | - | docs/next_version/which_ground | {sums} careful.py | careful.txt
+sums  |  240 | - | docs/next_version/proof_holes | {sums} luck.py | luck.txt
+sums  |  240 | - | docs/next_version/wheels_first/rib_ring | {sums} no_printer.py | no_printer.txt
+sums  |  240 | - | docs/report/is_it_normal | {sums} outliers.py | -
+more  |  300 | - | docs/next_version/scoop_checked | {sums} edge_check.py | edge_check.txt
+more  |  240 | - | docs/next_version/rope_from_the_start | {sums} sums.py | sums.txt
+sums  |  300 | - | docs/next_version/drill_bite/tricks | {sums} leg_cases.py | leg_cases.txt
+more  |  300 | - | docs/next_version/drill_bite/tricks | {sums} more_push.py | more_push.txt
+more  |  300 | - | docs/next_version/drill_bite/tricks | {sums} how_many_grams.py | how_many_grams.txt
+more  |  400 | - | docs/next_version/drill_bite/tricks | {sums} table_check.py | table_check.txt
+more  |  240 | - | docs/next_version/which_ground | {sums} push_needed.py | push_needed.txt
+more  |  300 | - | docs/next_version/which_ground | {sums} turned_decides.py | turned_decides.txt
+more  |  900 | pdftotext | . | {sums} -m pytest -q scripts/test_after_a_test.py | -
+more  |  400 | pdftotext | . | {sums} -m pytest -q docs/report/rough_cut/test_phone_files.py | -
+# ---- do the sentences of the reports still agree with the files they name?
+tests |  100 | - | . | {sums} -c "import sys; sys.path.insert(0, 'docs/report'); import make_report as m; sys.exit(not m.check_numbers())" | -
+tests |  100 | - | . | {sums} -c "import sys; sys.path.insert(0, 'docs/report/short'); import make_short as m; sys.exit(not m.check(open('docs/report/short/SHORT_REPORT.md', encoding='utf8').read()))" | -
+tests |  100 | - | . | {sums} docs/report/paper/check_paper.py | -
+# ---- tests of the programs
+tests |  500 | g++ make | . | sh firmware/base/test/run_tests.sh | -
+tests |  700 | g++ make node | . | sh firmware/dart/test/run_tests.sh | -
+tests |  700 | light | jetson | {rover} -m pytest tests/test_app_sim.py tests/test_comms_base.py tests/test_drag_in.py tests/test_paper_commands.py tests/test_rope_clear.py tests/test_terrain_flight.py tests/test_video_quality.py | -
+tests |  700 | light | jetson | {rover} -m pytest tests/test_app_unit.py tests/test_comms_dart.py tests/test_flight.py tests/test_realistic_flight.py tests/test_rover_tips.py tests/test_textures.py tests/test_video_record.py | -
+tests |  700 | light | jetson | {rover} -m pytest tests/test_arms_halfway.py tests/test_comms_serial.py tests/test_learn.py tests/test_review2_findings.py tests/test_shot_lock.py tests/test_ui.py tests/test_xcheck_findings.py | -
+tests |  700 | light | jetson | {rover} -m pytest tests/test_ballistics.py tests/test_console_words.py tests/test_lens.py tests/test_review3_findings.py tests/test_sim_flight.py tests/test_ui_page.py | -
+tests |  700 | light | jetson | {rover} -m pytest tests/test_base_308.py tests/test_dart_realsim.py tests/test_mission.py tests/test_review4_findings.py tests/test_stop_too_late.py tests/test_video_camera.py | -
+tests |  700 | light | jetson | {rover} -m pytest tests/test_base_realsim.py tests/test_dart_v31.py tests/test_mission_realsim.py tests/test_review5_findings.py tests/test_target.py tests/test_video_capture.py | -
+tests |  700 | light | jetson | {rover} -m pytest tests/test_campose.py tests/test_dart_v4_round11.py tests/test_mosaic.py tests/test_review6_findings.py tests/test_targeting_realistic.py tests/test_video_deinterlace.py | -
+tests |  700 | light | jetson | {rover} -m pytest tests/test_cli.py tests/test_desk_window_ends.py tests/test_page_shot_lock.py tests/test_review_round1.py tests/test_terrain.py tests/test_video_discover.py | -
+tests |  900 | light g++ make | jetson | make -s -C ../firmware/dart/sim && make -s -C tools/basesim && {rover} -m pytest -m slow tests/test_app_sim.py | -
+tests |  900 | light g++ make | jetson | make -s -C ../firmware/dart/sim && make -s -C tools/basesim && {rover} -m pytest -m slow --ignore=tests/test_app_sim.py | -
+# ---- whole missions, all three programs together, one line each
+tests |  700 | light g++ make | . | {rover} systest/harness.py --scenario brownout_tow | -
+tests |  700 | light g++ make | . | {rover} systest/harness.py --scenario coast_40ms | -
+tests |  700 | light g++ make | . | {rover} systest/harness.py --scenario dart_drags20 | -
+tests |  700 | light g++ make | . | {rover} systest/harness.py --scenario dart_never_anchors | -
+tests |  700 | light g++ make | . | {rover} systest/harness.py --scenario dart_silent_drilling | -
+tests |  700 | light g++ make | . | {rover} systest/harness.py --scenario dart_wifi_drop | -
+tests |  700 | light g++ make | . | {rover} systest/harness.py --scenario no_drag_in | -
+tests |  700 | light g++ make | . | {rover} systest/harness.py --scenario nogo_reshoot | -
+tests |  700 | light g++ make | . | {rover} systest/harness.py --scenario nominal | -
+tests |  700 | light g++ make | . | {rover} systest/harness.py --scenario nominal_uncal | -
+tests |  700 | light g++ make | . | {rover} systest/harness.py --scenario power_cock | -
+tests |  700 | light g++ make | . | {rover} systest/harness.py --scenario power_cock_late | -
+tests |  700 | light g++ make | . | {rover} systest/harness.py --scenario power_creep | -
+tests |  700 | light g++ make | . | {rover} systest/harness.py --scenario power_fire | -
+tests |  700 | light g++ make | . | {rover} systest/harness.py --scenario power_hold | -
+tests |  700 | light g++ make | . | {rover} systest/harness.py --scenario power_retrieve | -
+tests |  700 | light g++ make | . | {rover} systest/harness.py --scenario power_tow | -
+tests |  700 | light g++ make | . | {rover} systest/harness.py --scenario serial_garbage | -
+tests |  700 | light g++ make | . | {rover} systest/harness.py --scenario snag_retrieve | -
+tests |  700 | light g++ make | . | {rover} systest/harness.py --scenario stall_cock | -
+tests |  700 | light g++ make | . | {rover} systest/harness.py --scenario tow_stiff | -
+tests |  700 | light g++ make | . | {rover} systest/harness.py --scenario usb_glitch_retrieve | -
+tests |  700 | light g++ make | . | {rover} systest/harness.py --scenario usb_unplug_tow | -
+# ---- tests of the drawing tools. One file each: run together, an earlier one leaves its launcher behind for the next
+tests |  500 | - | base | {sums} -m pytest -q tools/tests/test_audit_perf.py | -
+tests |  500 | - | base | {sums} -m pytest -q tools/tests/test_bearing_keys.py | -
+more |  500 | - | base | {sums} -m pytest -q tools/tests/test_build3d.py | -
+tests |  500 | - | base | {sums} -m pytest -q tools/tests/test_build_check.py | -
+tests |  500 | - | base | {sums} -m pytest -q tools/tests/test_core_audit.py | -
+tests |  500 | - | base | {sums} -m pytest -q tools/tests/test_coupon.py | -
+tests |  500 | - | base | {sums} -m pytest -q tools/tests/test_measure_photo.py | -
+tests |  500 | - | base | {sums} -m pytest -q tools/tests/test_meshcheck.py | -
+more |  500 | - | base | {sums} -m pytest -q tools/tests/test_outputs.py | -
+tests |  500 | - | base | {sums} -m pytest -q tools/tests/test_risk_coupon.py | -
+tests |  500 | - | base | {sums} -m pytest -q tools/tests/test_stage_parts.py | -
+more |  500 | - | base | {sums} -m pytest -q tools/tests/test_steps_plan.py | -
+tests |  500 | - | base | {sums} -m pytest -q tools/tests/test_web.py | -
+more |  500 | - | base | {sums} -m pytest -q tools/tests/test_wiper_hub_and_tether.py | -
+tests |  300 | - | base/physics | {sums} -m pytest -q | -
+# ---- tests of the papers, the test kit, the website
+tests |  300 | pdftotext | . | {sums} -m pytest -q docs/build/answers/test_answers.py | -
+tests |  300 | pdftotext | . | {sums} -m pytest -q docs/build/test_black_plastic.py | -
+tests |  300 | pdftotext | . | {sums} -m pytest -q docs/build/test_doors.py | -
+tests |  300 | pdftotext | . | {sums} -m pytest -q docs/build/test_drill_sheets.py | -
+tests |  300 | pdftotext | . | {sums} -m pytest -q docs/build/test_four_papers.py | -
+tests |  300 | pdftotext | . | {sums} -m pytest -q docs/build/test_make_guide.py | -
+tests |  300 | pdftotext | . | {sums} -m pytest -q docs/build/test_parent_page.py | -
+tests |  300 | pdftotext | . | {sums} -m pytest -q docs/build/test_predictions.py | -
+tests |  300 | pdftotext | . | {sums} -m pytest -q docs/build/test_print_bundle.py | -
+tests |  300 | pdftotext | . | {sums} -m pytest -q docs/build/test_safety_words.py | -
+tests |  300 | pdftotext | . | {sums} -m pytest -q docs/build/test_same_numbers.py | -
+tests |  300 | pdftotext | . | {sums} -m pytest -q docs/build/test_settings_inside.py | -
+tests |  300 | pdftotext | . | {sums} -m pytest -q docs/build/test_student_set.py | -
+tests |  300 | pdftotext | . | {sums} -m pytest -q docs/build/test_wire_guide_launcher.py --deselect=docs/build/test_wire_guide_launcher.py::test_the_file_is_up_to_date | -
+tests |  300 | pdftotext | . | {sums} -m pytest -q docs/build/test_wire_lists.py | -
+tests |  300 | pdftotext | . | {sums} -m pytest -q docs/build/today_page/test_today_page.py | -
+tests |  300 | pdftotext | . | {sums} -m pytest -q docs/learn/judges/test_judges.py | -
+more |  300 | pdftotext | . | {sums} -m pytest -q docs/next_version/anchor_tests/first_numbers/test_from_phone.py | -
+tests |  300 | pdftotext | . | {sums} -m pytest -q docs/next_version/anchor_tests/first_numbers/test_small_tests.py | -
+tests |  300 | pdftotext | . | cd docs/next_version/anchor_tests/results && {sums} test_results.py | -
+tests |  300 | pdftotext | . | {sums} -m pytest -q docs/next_version/anchor_tests/tests/test_all.py | -
+tests |  300 | pdftotext | . | {sums} -m pytest -q docs/next_version/drop_test/tests/test_drop.py | -
+tests |  300 | pdftotext | . | {sums} -m pytest -q docs/next_version/anchor_tests/strip/test_strip.py | -
+more |  300 | - | . | {rover} -m pytest -q testkit/photo_sizes/test_photo_sizes.py | -
+tests |  300 | pdftotext | . | {sums} -m pytest -q testkit/sled/tests/test_sled.py | -
+tests |  300 | pdftotext | . | {sums} -m pytest -q docs/build/test_thin.py | -
+tests |  300 | pdftotext | . | {sums} -m pytest -q docs/next_version/moon_mars/table_test/tests/test_table.py | -
+tests |  300 | pdftotext | . | {sums} -m pytest -q docs/next_version/soil_hardness/test_predict.py | -
+tests |  300 | pdftotext | . | {sums} -m pytest -q docs/next_version/which_way/test_january.py | -
+tests |  300 | pdftotext | . | {sums} -m pytest -q docs/report/paper/cart_paper/test_cart.py | -
+tests |  300 | pdftotext | . | cd docs/report/paper/experiment && {sums} test_analyse.py | -
+tests |  300 | pdftotext | . | {sums} -m pytest -q docs/report/paper/garden_pulls/test_fill.py | -
+tests |  300 | pdftotext | . | {sums} -m pytest -q docs/report/paper/test_rules_checked.py | -
+more |  300 | pdftotext | . | {sums} -m pytest -q docs/report/rough_cut/test_put_in.py | -
+tests |  300 | - | . | {sums} -m pytest -q testkit/tests | -
+tests |  900 | - | jetson_smart | {rover} -m pytest -q tests | -
+tests |  120 | node | . | node testkit/tests/enter_sums_test.js | -
+tests |  120 | node | . | node docs/build/fix_it/test_tree.js | -
+tests |  120 | node | . | node docs/build/fix_it/test_search.js | -
+tests |  120 | node | . | node docs/learn/practice/test.js | -
+pages |  300 | node:playwright | . | node testkit/tests/enter_app_test.js | -
+pages |  300 | node:playwright | . | node testkit/tests/enter_page_test.js | -
+pages |  300 | node:playwright | . | node docs/learn/practice/browser_test.js | -
+tests |  100 | - | . | {sums} site/src/check.py | -
+tests |  300 | - | . | {sums} site/src/check_physics.py | -
+tests |  100 | git file:.git | . | {sums} scripts/check_links.py . | -
+# ---- tests of the pages in a browser that need something before them: the website behind a small web server on port 8123. docs/next_version/anchor_tests/results/browser_test.js runs inside test_results.py beside it
+pages |  900 | light node:playwright | . | {sums} -m http.server 8123 --bind 127.0.0.1 -d site >/dev/null 2>&1 & W=$!; sleep 2; R=0; for t in robot_question_test sound_button_test walk_test; do echo "== $t"; node docs/review/attack_claims/$t.js || R=1; done; for a in '["phone",360,740,0,0]' '["desk",1280,800,0,0]' '["frame",390,740,1,0]'; do node docs/review/attack_claims/try_page_test.js "$a" || R=1; done; kill $W; exit $R | -

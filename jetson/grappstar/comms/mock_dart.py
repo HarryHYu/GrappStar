@@ -1,4 +1,4 @@
-"""Simulated KEDGE dart HTTP API, faithful to firmware kedge-dart-v4.8 for the v37 dart (firmware/dart/API.md, contract C2).
+"""Simulated KEDGE dart HTTP API, faithful to firmware kedge-dart-v5.0 for the v37 dart (firmware/dart/API.md, contract C2).
 
   python3 -m grappstar mockdart --port 8780      # then: python3 -m grappstar dart --host 127.0.0.1:8780 status
 
@@ -23,7 +23,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from typing import Callable, Optional
 from urllib.parse import parse_qs, urlparse
 
-# firmware v4.8 seq names and motors per step (deploy, kick = the righting leg, drills; foot is always 0)
+# firmware v5.0 seq names and motors per step (deploy, kick = the righting leg, drills; foot is always 0)
 ANCHOR_SEQ = [(0.0, "deploy + drills"), (2.0, "drills finishing")]     # belly down: no righting. Then "anchored" (drill_s)
 RIGHT_LEG = [(0.0, "righting: leg out"), (1.0, "righting: leg folding"), (1.8, "righting: settling"),   # belly up: leg flip,
              (2.0, "righting: pods out, drills off"), (2.6, "righting: settling")]                       # lands on a flank, pods roll
@@ -104,6 +104,9 @@ class MockDart:
         self.arms_seen = False       # firmware not podsAssumed: a full swing or a fold since the start
         self.arms_end: Optional[bool] = True    # how the next anchor ends (depth_limited alone while the drills finish: still true)
         self.old_fw = False          # firmware before v4.7: no field arms_on_stops
+        self.leg_front = False       # API v5.0: the switch "leg out in front first"
+        self.ground: Optional[str] = None      # API v4.9 verdict: None = from the warnings and the arms; or "in", "not_sure", "not_in"
+        self.ground_why = ""
         self.drill_s = 3.4           # from the start of the drilling to anchored (dart time; the real one takes 8 to 28 s)
         self.warnings: list = []
         self.anchor_plan: list = []
@@ -285,7 +288,7 @@ class MockDart:
             ph = self.phase
             mot = SEQ_MOTORS.get(self.seq, (0, 0, 0)) if self.seq_t0 is not None else (0, 0, 0)
             tilt = {"upright": 0, "leaning": 38, "side": 90, "inverted": 175, "nose_down": 30, "nose_up": 20}.get(self.orient, 0)
-            d = {"fw": "kedge-dart-v4.8-mock", "t_ms": self.millis(), "phase": ph, "fault": self.fault,
+            d = {"fw": "kedge-dart-v5.0-mock", "t_ms": self.millis(), "phase": ph, "fault": self.fault,
                     "rail_V": self.rail_V, "current_mA": self.current_mA, "peak_mA": self.peak_mA, "speed": 255,
                     "motors": {"deploy": mot[0], "kick": mot[1], "drills": mot[2], "foot": 0}, "seq": self.seq,
                     "armed": self.armed, "auto_on_landing": self.auto_on_landing, "landed": self.landed,
@@ -295,10 +298,28 @@ class MockDart:
                     "batt": self.batt, "batt_V": self.rail_V, "orient": self.orient, "tilt_deg": tilt,
                     "roll_g": round(self.roll), "pitch_g": round(self.pitch), "soil_mA": self.current_mA if mot[0] or mot[2] else 0,
                     "warnings": list(self.warnings), "moving": bool(self.moving and ph == "ANCHORED"), "video": True}
+            d["ground"], d["ground_why"] = self._ground(ph)
+            d["leg_front"], d["rest_s"], d["restarted_in_flight"] = self.leg_front, 0, False
             if self.old_fw:
+                del d["ground"], d["ground_why"], d["leg_front"], d["rest_s"], d["restarted_in_flight"]
                 d["fw"] = "kedge-dart-v4.6-mock"
                 del d["arms_on_stops"]
             return d
+
+    def _ground(self, ph: str) -> tuple:
+        if ph != "ANCHORED":
+            return None, ""
+        if self.ground:
+            return self.ground, self.ground_why
+        if "tail_up" in self.warnings:
+            return "not_in", "the tail is still up, the drills are not in"
+        if "drills_stalled" in self.warnings:
+            return "not_sure", "a drill was stopped by something hard"
+        if "depth_limited" in self.warnings:
+            return "not_sure", "the drills stopped early"
+        if self.arms_on_stops is not True:
+            return "not_sure", "the arms may not be all the way down"
+        return "in", "arms down, not pulled yet"
 
     def log_frozen(self) -> bool:
         if self._flightlog is None:

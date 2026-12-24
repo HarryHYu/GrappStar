@@ -21,6 +21,7 @@ import time
 import tkinter as tk
 import urllib.error
 import urllib.request
+import uuid
 
 from PIL import Image, ImageTk
 
@@ -41,6 +42,7 @@ class Api:
 
     def __init__(self, url: str):
         self.url = url.rstrip("/")
+        self.page = "desk" + uuid.uuid4().hex[:12]          # like the page on the phone: who pressed the last button must stay (App.operator_gone)
         self.token = ""
 
     def _get(self, path: str, timeout: float = 2.0) -> bytes:
@@ -52,7 +54,7 @@ class Api:
         self.token = m.group(1) if m else ""
 
     def status(self) -> dict:
-        return json.loads(self._get("/api/status", 2.0))
+        return json.loads(self._get(f"/api/status?page={self.page}", 2.0))
 
     def snapshot(self, cam: str) -> bytes:
         return self._get(f"/snapshot/{cam}.jpg", 3.0)
@@ -60,7 +62,7 @@ class Api:
     def action(self, name: str, args: dict | None = None, _retry: bool = True) -> dict:
         req = urllib.request.Request(self.url + "/api/action/" + name, data=json.dumps(args or {}).encode(),
                                      method="POST", headers={"Content-Type": "application/json",
-                                                             "X-GrappStar-Token": self.token, "Origin": self.url})
+                                                             "X-GrappStar-Token": self.token, "X-GrappStar-Page": self.page, "Origin": self.url})
         try:
             with urllib.request.urlopen(req, timeout=30) as r:
                 return json.loads(r.read())
@@ -148,12 +150,13 @@ class Desk:
         left.rowconfigure(3, weight=2)
         self.lab_rover = tk.Label(left, text="Rover camera (click to set the target)", bg=BG, fg=DIM, font=FONT, anchor="w")
         self.lab_rover.grid(row=0, column=0, sticky="ew")
-        self.img_rover = tk.Label(left, bg="black", cursor="crosshair")
+        self.img_rover = tk.Label(left, bg="black", cursor="crosshair", bd=0, highlightthickness=0, padx=0, pady=0)      # no border: with one
+        # the label asks for 2 pixels more than its picture, the next picture fills them, and the window grows with every frame
         self.img_rover.grid(row=1, column=0, sticky="nsew")
         self.img_rover.bind("<Button-1>", self.click_rover)
         self.lab_dart = tk.Label(left, text="Dart camera", bg=BG, fg=DIM, font=FONT, anchor="w")
         self.lab_dart.grid(row=2, column=0, sticky="ew", pady=(8, 0))
-        self.img_dart = tk.Label(left, bg="black")
+        self.img_dart = tk.Label(left, bg="black", bd=0, highlightthickness=0, padx=0, pady=0)
         self.img_dart.grid(row=3, column=0, sticky="nsew")
         self.feeds = {"rover": Feed(api, "rover"), "dart": Feed(api, "dart")}
         self.shown = {"rover": (-1, None), "dart": (-1, None)}
@@ -193,7 +196,7 @@ class Desk:
         for txt, name, conf in (("Cock", "cock", "Cock: about a minute of small moves. Treat it as LOADED from "
                                                  "the first move on: the spring stays drawn until a shot. "
                                                  "Everyone clear of the rail?"),
-                                ("Retrieve", "retrieve", "The winch pulls the rope now and brings the dart home. Is everybody 2 m away from the rope and behind the launcher?"),
+                                ("Retrieve", "retrieve", "The winch pulls the rope now and brings the dart home. Is everybody 3 m away from the rope, to the side, and behind the launcher?"),
                                 ("Recover dart", "recover", "Recover the dart now? It releases if needed and the base reels it home."),
                                 ("Clear fault", "clear", None)):
             self.button(row2, txt, name, conf)
@@ -476,7 +479,8 @@ class Desk:
             lines = [f"phase {fmt(d.get('phase'))}   {fmt(d.get('seq'))}   armed {fmt(d.get('armed'))}",
                      f"battery {fmt(d.get('batt_V'))} V ({fmt(d.get('batt'))})   {fmt(d.get('orient'))}   "
                      f"tilt {fmt(d.get('tilt_deg'))} deg",
-                     f"fault {fmt(d.get('fault'))}   warnings {', '.join(d.get('warnings') or []) or '-'}"]
+                     f"fault {fmt(d.get('fault'))}   warnings {', '.join(d.get('warnings') or []) or '-'}",
+                     f"in the ground: {fmt(d.get('ground'))} {d.get('ground_why') or ''}"]
             self.dart.configure(text="\n".join(lines), fg=BAD if d.get("fault") else FG)
 
         log = "\n".join(st.get("log", [])[-40:])

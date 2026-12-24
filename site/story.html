@@ -12,14 +12,14 @@
 <link rel="stylesheet" href="css/edges.css">
 <link rel="stylesheet" href="css/site.css">
 <link rel="stylesheet" href="css/story.css">
-<noscript><style>video[data-play],svg.draw:empty,body:not(.p-try) label.c,body:not(.p-try) .seg,.bench .open,.bench .told,.bench .pick,.again,.arrows,.stage,.pick.big{display:none!important}</style></noscript>
+<noscript><style>video[data-play],svg.draw:empty,body:not(.p-try) label.c,body:not(.p-try) .seg,.bench .open,.bench .told,.bench .pick,.again,.arrows,.stage,.pick.big,.cap .pick{display:none!important}[data-for][hidden]{display:block!important}</style></noscript>
 </head>
 <body class="p-story" data-kg="6" data-ready="6.6">
 <a class="skip" href="#main">Skip to the text</a>
 <header class="bar">
   <a class="name" href="index.html">GrappStar</a>
-  <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
-  <nav id="nav" aria-label="Pages"><ul><li><a href="dart.html">Dart</a></li><li><a href="launcher.html">Launcher</a></li><li><a href="films.html">Films</a></li><li><a href="proof.html">Proof</a></li><li><a href="why.html">Why</a></li><li><a href="build.html">Build</a></li><li><a href="next.html">Next</a></li><li><a href="try.html">Try it</a></li></ul></nav>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="nav" onclick="var n=document.getElementById('nav'),o=n.classList.toggle('open');this.setAttribute('aria-expanded',o);this.textContent=o?'Close':'Menu'">Menu</button>
+  <nav id="nav" aria-label="Pages"><ul><li><a href="dart.html">Dart</a></li><li><a href="launcher.html">Launcher</a></li><li><a href="films.html">Films</a></li><li><a href="proof.html">Proven?</a></li><li><a href="why.html">Why</a></li><li><a href="build.html">Build</a></li><li><a href="next.html">Next</a></li><li><a href="try.html">Try it</a></li></ul></nav>
   <div class="tow" aria-hidden="true"></div>
 </header>
 <main id="main">
@@ -79,7 +79,7 @@
         <h3>The rope pulled the arms open</h3>
         <p><b>We had:</b> drill tips pointing forward.</p>
         <p><b>What showed the problem:</b> a sum. The pull took the arms off their stops: about 0.9 N m on a motor that drives 0.21.</p>
-        <p><b>What changed:</b> the arms turned round, tips raked back like a tent peg. The simulated hold went down a little, from 55 to about 49 N, but the load moved from a small gear to solid plastic.</p>
+        <p><b>What changed:</b> the arms turned round, tips raked back like a tent peg. The simulated hold went down a little, but the load moved from a small gear to solid plastic.</p>
         <p class="proof dim">Commit 34cfac8d</p>
       </li>
       <li data-v="36">
@@ -93,7 +93,7 @@
       <li data-v="36">
         <img class="inline" src="media/story-v36.webp" alt="Version 36: one black frame with clear covers" width="730" height="730" loading="lazy" decoding="async"><p class="when"><b>20 December</b><span class="tag real">Seen on a printed part</span></p>
         <h3>The first full size print</h3>
-        <p><b>We had:</b> version 36, printed in plain plastic and put together.</p>
+        <p><b>We had:</b> version 36, printed in plain plastic, parts tried for fit.</p>
         <p><b>What showed the problem:</b> building it. Small tabs snapped off, a motor holder printed badly and sat loose, joints barely fitted, nothing held the nose, the rope pulled on a removable end cap, and it was hard to open.</p>
         <p><b>What changed:</b> version 37: more play in every joint, screws where clicks were, the rope tied to the frame, small fit tests to print first. Not yet proven on a print.</p>
         <p class="proof dim">Commit 4128dcc7</p>
@@ -110,7 +110,7 @@
         <img class="inline" src="media/story-v37.webp" alt="Version 37: the present design" width="730" height="730" loading="lazy" decoding="async"><p class="when"><b>20 to 22 December</b><span class="tag sums">Calculation only, not tried</span></p>
         <h3>A rope nobody could thread</h3>
         <p><b>We had:</b> a new bar for the rope, and drills held only by their own thread.</p>
-        <p><b>What showed the problem:</b> reviews of the drawing. The rope could not be got round the bar, and a drill could walk off its arm once it bit.</p>
+        <p><b>What showed the problem:</b> reviews of the drawing by the AI tool. The rope could not be got round the bar, and a drill could walk off its arm once it bit.</p>
         <p><b>What changed:</b> a round post with a U shaped tunnel, and a wire ring that locks each drill. The rope tie took three tries.</p>
         <p class="proof dim">Commits 2d159633, 39a87d16</p>
       </li>
@@ -167,7 +167,7 @@
         <p class="when"><b>23 December</b><span class="tag sums">Calculation only, not tried</span></p>
         <h3>Shots nobody had ordered</h3>
         <p><b>We had:</b> a launcher program that passed its own tests.</p>
-        <p><b>What showed the problem:</b> a reviewer's second model of the machine. With a sticking contact, 112 of 610 draws ended in a shot nobody had ordered.</p>
+        <p><b>What showed the problem:</b> a second model of the machine, made by another run of the AI tool. With a sticking contact, 112 of 610 draws ended in a shot nobody had ordered.</p>
         <p><b>What changed:</b> eleven weak places closed. Same fault afterwards: 0 of 2,440.</p>
         <p class="proof dim">Commit 3ba76b4c</p>
       </li>
@@ -188,8 +188,8 @@
   <a class="nextup" href="proof.html"><span class="dim">What was checked, what broke, and what nobody has tested yet.</span><b>What is proven</b></a>
   <div class="hole" aria-hidden="true"></div>
   <div class="cols">
-    <div class="small dim m"><p>State of 24 December 2026. No complete machine exists yet, nothing of this version has been fired, and no drill of it has been in soil. Hollow figures on this site are calculated, solid ones are real.</p><p>Pictures are rendered from the drawings. Built with the help of AI.</p></div>
-    <ul class="small"><li><a href="dart.html">Dart</a></li><li><a href="launcher.html">Launcher</a></li><li><a href="films.html">Films</a></li><li><a href="proof.html">Proof</a></li></ul>
+    <div class="small dim m"><p>State of 24 December 2026. No complete machine exists yet, nothing has ever been fired, and no drill has been in soil. Hollow figures on this site are calculated, solid ones are real.</p><p>Pictures are rendered from the drawings. An AI tool made most of the drawings, the programs and the sums.</p></div>
+    <ul class="small"><li><a href="dart.html">Dart</a></li><li><a href="launcher.html">Launcher</a></li><li><a href="films.html">Films</a></li><li><a href="proof.html">Proven?</a></li></ul>
     <ul class="small"><li><a href="why.html">Why</a></li><li><a href="build.html">Build</a></li><li><a href="next.html">Next</a></li><li><a href="try.html">Try it</a></li><li><a href="proof.html#made">How it was made</a></li><li><a href="story.html">How it got here</a></li><li><a href="data.html">Open data</a></li></ul>
   </div>
 </footer>

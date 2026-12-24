@@ -10,8 +10,8 @@
 
 <img src="img/plate.png" width="215" align="right" style="float:right;margin:0 0 4pt 8pt" alt="The plate">
 
-- **First: 01a_garden_first_three.3mf** (thick stick, long screw, middle stick), about **2.9 hours, 110 g**. It is all you need for both garden mornings. **Print it twice:** without spares one crack ends the day.
-- **Later: 01b_garden_other_six.3mf**, about **2.9 hours, 95 g**. All in one instead: GARDEN_PULL_TEST_plate_PLA.3mf (picture), it should say about **5.7 hours and 205 g**.
+- **First: 01a_garden_first_three.3mf** (thick stick, long screw, middle stick), about **2 h 52, 110 g**. It is all you need for both garden mornings. **Print it twice:** without spares one crack ends the day.
+- **Later: 01b_garden_other_six.3mf**, about **2 h 58, 95 g**. All in one instead: GARDEN_PULL_TEST_plate_PLA.3mf (picture), it should say about **5.7 hours and 205 g**.
 - **Every setting is inside.** Drag the file into Bambu Studio, choose **Open as project**, change nothing, turn nothing.
 - Inside are: plain PLA, 0.4 nozzle, layers **0.28 mm**, **4 walls**, 100 % full, **brim 5 mm**, **no supports**, textured plate (another plate? choose yours).
 - Faster, but weaker: **15 % grid** for all nine pieces, that is **4.0 hours and 132 g**. The stop numbers stay the same. Never mix the two in one test.
@@ -33,7 +33,7 @@ Luggage scale (none: PULL_WITHOUT_A_SCALE), two phones (one films, one ticks), p
 | Dug not long ago. The thumb goes in several cm, easily | dug bed |
 | Moist, not dug for months. The thumb goes in several cm with a good push | settled soil |
 | Full of roots. The thumb only makes a dent | firm lawn |
-| Only a fingernail marks it, or it is full of stones | do not test here |
+| Only a fingernail marks it, or it is full of stones | do not test here. Dry: GARDEN_DAY, water |
 
 **Jar test** (start first): fill a third of the jar with soil, add water to three quarters and a drop of washing-up liquid. Shake for 3 minutes, put it down. Mark the height after 1 minute (that is the sand) and after 2 days (that is all). Write both on the form. **Each morning also one closed jar of soil from beside the patch,** five presses of the thin rod, weight of a litre (GARDEN_DAY).
 
@@ -61,11 +61,11 @@ Luggage scale (none: PULL_WITHOUT_A_SCALE), two phones (one films, one ticks), p
 
 ## 5. In which order, and how many
 
-- **One round = every piece of that list once**, all in the same corner of the garden, in an order drawn by lot, so drying soil or tired arms help no piece. Rounds 1 to 12 with a die: 1 = thick, long, middle; 2 = thick, middle, long; 3 = long, thick, middle; 4 = long, middle, thick; 5 = middle, thick, long; 6 = middle, long, thick. Later rounds: names on slips, from a cup. Always **fresh ground**, 40 cm from any hole and footprint.
+- **One round = every piece of that list once**, all in the same corner of the garden, in the order printed on the page of the day (GARDEN_DAY): each of the six orders once a morning, so drying soil or tired arms help no piece. Rounds 41 to 48 begin again with the order of round 1. Later rounds, other pieces: names on slips, from a cup. Always **fresh ground**, 40 cm from any hole and footprint.
 - **Rounds 1 to 12: thick stick, long screw, middle stick.** 36 pulls on two mornings: rounds 1 to 6 on day one, 7 to 12 on day two, about 1.5 hours of pulling each (a guess: 4 to 5 minutes a pull). **Never split a round.** Summer: done by 10. Step by step: GARDEN_DAY.pdf. Question: does the thread count, or only the core?
 - **In the last two rounds (11 and 12) one pull more, "stick in screw hole":** turn the long screw into fresh ground and out again, press the thick stick into that hole, pull.
 - Rounds 13 to 15, if you want them: thick stick and long screw **straight up**, cord through the hole in the head. We expect the screw a little ahead, not surely. A **second form, "straight up" at the top**.
-- **After round 12 the program works out the 97 % range of both ratios.** Yes, no or between: finished. **Not decided and under half way = stop, answer: no clear difference in this ground. From half way on: rounds 41 to 48, thick stick, long screw, middle stick,** 24 pulls on a third morning. The phone page says which. Fresh ground beside the first patch, order from the die, the same reader without the form. After round 48 nobody pulls another one.
+- **The answer comes after 12 rounds, not earlier. At least 8 of them whole.** **Then the program works out the 97 % range of both ratios.** Yes, no or between: finished. **Not decided and under half way = stop, answer: no clear difference in this ground. From half way on: rounds 41 to 48, thick stick, long screw, middle stick,** 24 pulls on a third morning. Fresh ground beside the first patch, the printed order, the same reader without the form. After round 48 nobody pulls another one.
 - **Hours left? Rounds 16 to 25: long screw, wide screw, thin stick, dart's drill.** 40 pulls. Question: does the long screw hold more than the wide one? Same front, but 8 cm deep against 5.5. **Stop thin stick and drill both at 5 kg**, else the drill can only lose. Only two hours? Rounds 16 to 20, 20 pulls. Decide that before you start.
 - **Have a steel tent peg or a big nail at home (4 to 8 mm thick)?** Hammer it in 8 cm deep, upright, once in each of rounds 16 to 20. Cord right at the ground, **stop at 6 kg**, more can bend it. **Later, rounds 26 to 30 or more:** plate and ploughs, best in sand.
 - Stone, or a piece broke: the **whole round** again, new number. Keep both, the film reader decides.
@@ -116,12 +116,12 @@ Luggage scale (none: PULL_WITHOUT_A_SCALE), two phones (one films, one ticks), p
 
 **What would prove the sums wrong**
 
-- The middle one of at least 5 pulls lies outside the range in the first table.
+- After 12 rounds the middle pull of a piece lies outside the range in the first table.
 - The long screw divided by the wide screw comes out clearly under 1.1 in moist soil.
 - The long screw clearly beats the thick stick. The sums say that a thread is worth at most its full width against a level pull. **Clearly under the thick stick and level with the middle one: then only the core counts.** The same question for the dart's drill and the thin stick.
 - The plate holds less than the thick stick. The sums say about 4 to 6 times more, because it cannot tip over. Do not change the prediction afterwards.
 
-**What the rounds can show.** Road posts pulled twice in the same soil by others differed so much that one pull scatters by 28 %. Both steps together (12 rounds, 8 more from half way on) find the calculated difference of 1.21 in 74 / 46 / 25 of 100 gardens if one pull scatters by 20 / 28 / 40 %. In 24 / 52 / 73 the answer stays "not decided". The third morning is needed in 42 / 48 / 43. The smallest difference found in 80 of 100 gardens is 1.23 / 1.33 / 1.51 times. Whoever looks twice is fooled more often by luck. So the range is 97 %, not 95 %: over both steps two equal pieces look different in 5 of 100 gardens, a wrong yes in 2 or 3. Fewer than 5 rounds: no verdict.
+**What the rounds can show.** Road posts pulled twice in the same soil by others differed so much that one pull scatters by 28 %. Both steps together (12 rounds, 8 more from half way on) find the calculated difference of 1.21 in 74 / 46 / 25 of 100 gardens if one pull scatters by 20 / 28 / 40 % (with lost films, rain and swapped slips in 47 / 28 / 13). In 24 / 52 / 73 the answer stays "not decided". The third morning is needed in 42 / 48 / 43. The smallest difference found in 80 of 100 gardens is 1.23 / 1.33 / 1.51 times. Whoever looks twice is fooled more often by luck. So the range is 97 %, not 95 %: over both steps two equal pieces look different in 5 of 100 gardens, a wrong yes in 2 or 3. Fewer than 5 rounds: no verdict.
 
 ## 8. From the form to the chart
 

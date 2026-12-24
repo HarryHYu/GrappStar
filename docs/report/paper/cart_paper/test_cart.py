@@ -41,7 +41,7 @@ def test_the_range_of_six_rounds_by_hand():
     m, lo, hi = cart.analyse(t)["outdoor"]["ratio"]; assert m == pytest.approx(4) and hi == pytest.approx(4 * math.exp(1.0494 * math.log(4) * .4 ** .5), rel=1e-3)
 
 def test_rounds_are_the_ones_on_the_sheets():
-    S = open(os.path.join(H, "../../../next_version/which_ground/SAND_DAY.md"), encoding="utf-8").read(); assert "| **Morning 1** | only the cart: locked, free, turned | 6 rounds of 3 = 18 |" in S and "Draw the order of the three from a cup, new for each round" in S
+    S = open(os.path.join(H, "../../../next_version/which_ground/SAND_DAY.md"), encoding="utf-8").read(); P = open(os.path.join(H, "../CART_PAPER_PROTOCOL.md"), encoding="utf-8").read(); assert "| **Morning 1** | only the cart: turned | 6 rounds of 1 = 6, and locked as the first and the last pull |" in S and "the outside part is on no calendar any more" in P and "locked first in rounds 1, 4 and 5, free first in rounds 2, 3 and 6" in P          # the sand day no longer gives the outside part: it needs a morning of its own
     X = " ".join(open(os.path.join(H, "cart_paper.tex"), encoding="utf-8").read().split()); assert "eight rounds at the table and six outside" in X and "28 pulls in all" in X and "2.571" in X and cart.ROUNDS == {"table": 8, "outdoor": 6}
     t = rows(3, .05); [q.update(limit=1) for q in t if q["kind"] == "blocked"]; assert cart.analyse(t)["outdoor"]["verdict"] == "not decided"      # six rounds, all at the limit, and two carts: counting alone is not enough
 
@@ -53,3 +53,14 @@ def test_order_is_the_one_on_the_sheet():
 def test_pretend_is_marked_and_not_in_the_paper():
     assert all("PRETEND" in r["note"] for r in csv.DictReader(open(os.path.join(H, "pretend/PRETEND_pulls.csv"))))
     pypdf = pytest.importorskip("pypdf"); t = " ".join(q.extract_text() for q in pypdf.PdfReader(os.path.join(H, "cart_paper.pdf")).pages); assert "PRETEND" not in t.upper().replace("PRETEND DATA IS NOT", "") and "[MEASURE" in t
+
+def test_the_sand_file_becomes_the_table_of_the_paper():
+    t = "# helper_push_kg=0.7\nsoil,round,piece,kg_first_5cm,kg_60_to_120cm,end,note\n" + "".join(f"dry sand,{r},cart locked,5.0,4.0,out,INVENTED\ndry sand,{r},cart free,2.5,1.8,out,INVENTED\ndry sand,{r},cart turned,1.0,,out,INVENTED\n" for r in range(1, 7))
+    q = cart.from_sand(t, 5.0); assert len(q) == 12 and {r["note"] for r in q} == {"PRETEND"} and [r["place"] for r in q[:2]] == [1, 2] and [r["place"] for r in q[2:4]] == [3, 2]
+    r = cart.analyse(q)["outdoor"]; assert r["n"] == 6 and r["ratio"][0] == pytest.approx(2) and r["blocked"][0] == pytest.approx(1)
+
+def test_too_few_rounds_still_gives_figures_and_says_so(tmp_path):
+    """rain after three rounds: the figures show what was pulled, not which was more, and the paper gets no number to compare"""
+    R = cart.analyse(rows(2, .1, carts=("outdoor",), n=3)); assert R["outdoor"]["n"] == 3 and len(R["outdoor"]["had"]) == 6 and "ratio" not in R["outdoor"]
+    f = tmp_path / "PRETEND_rain.csv"; cart.save(str(f), rows(2, .1, carts=("outdoor",), n=3)); cart.main(["analyse", str(f), str(tmp_path / "out")])
+    assert "noresult" in (tmp_path / "out" / "numbers.tex").read_text() and all((tmp_path / "out" / f"{n}.pdf").exists() for n in ("fig_pulls", "fig_ratio", "fig_end"))

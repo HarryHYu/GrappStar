@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import argparse
 import glob
+import importlib
 import os
 import re
 import sys
@@ -269,6 +270,12 @@ def users(i, root="/proc"):
     return out
 
 
+def shut(i):
+    """The camera is there, but this user may not open it (not in the group video)."""
+    d = f"/dev/video{i}"
+    return os.path.exists(d) and not os.access(d, os.R_OK | os.W_OK)
+
+
 def number(src):
     """camera number of "0" or "/dev/video0", None for a file"""
     m = re.fullmatch(r"(?:/dev/video)?(\d+)", str(src))
@@ -299,6 +306,9 @@ def why_none(want):
     have = found()
     if not have:
         return "NO CAMERA", ["I see no camera on the USB plugs.", "Pull the webcam's USB plug and put it in again.", "I keep looking. q ends."]
+    if all(shut(i) for i in have):
+        return "NOT ALLOWED", ["Ubuntu does not let you use the camera yet.", "q ends. Then type: sudo adduser $USER video",
+                               "Restart the Jetson, then start me again."]
     for i in have:
         u = users(i)
         if u and "grappstar serve" in u[0]:
@@ -425,26 +435,52 @@ def was_closed(before, now):
     return before[0] >= 0 > now[0] or before[1] >= 1 > now[1]
 
 
+def typed(t):
+    """a number behind a word like --turn: a comma is a point"""
+    t = t.strip().replace(",", ".")
+    if not re.fullmatch(r"[+-]?(\d*\.?\d+|\d+\.)", t):
+        raise ValueError(t)
+    return float(t)
+
+
 def main(argv=None, show="demo"):
     from . import watch
     is_watch = show == "watch"
-    p = argparse.ArgumentParser(prog="python3 -m smart_rover " + show, description=watch.__doc__ if is_watch else __doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    text = watch.__doc__ if is_watch else importlib.import_module("." + show, __package__).__doc__ if show in ("ruler", "slip") else __doc__
+    p = argparse.ArgumentParser(prog="python3 -m smart_rover " + show, description=text, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--camera", help="number of the camera, or a video file (default: the first one that gives a picture)")
-    p.add_argument("--height", type=float, default=.40 if is_watch else .20, help="lens above the ground, m")
+    p.add_argument("--height", type=typed, default=.40 if is_watch else .20, help="lens above the ground, m")
     p.add_argument("--pitch", type=float, default=15 if is_watch else 20, help="camera looks down by this many degrees")
     p.add_argument("--window", action="store_true", help="a window, not the whole screen")
-    p.add_argument("--save", help="also write the screen into this video file (.mp4)")
+    p.add_argument("--save", help="also write the screen into this video file (.mp4 or .avi; only an .avi can still be opened after a power cut)")
     p.add_argument("--seconds", type=float, default=1e9, help=argparse.SUPPRESS)
     if is_watch:
         p.add_argument("--read", nargs="+", metavar="FILE", help="read notes of earlier walks, no camera needed")
         p.add_argument("--speed", type=float, default=.2, help="walking speed, m/s")
         p.add_argument("--quiet", action="store_true", help="no clicks from the speaker")
+    if show == "slip":
+        p.add_argument("--turn", type=typed, default=7.5, help="string for one full turn of the stick, cm: measure ten turns and divide by ten")
+        p.add_argument("--hand", action="store_true", help="only the books and two lines, no stick: your hand pushes 30 cm, then lets go")
+        p.add_argument("--factor", type=typed, default=1, help="30 divided by the middle number of round 1 of the ruler")
+        p.add_argument("--read", nargs="*", metavar="FILE", help="read the tables of the last day, or these files. No camera needed")
+    if show == "ruler":
+        p.add_argument("--way", type=typed, default=30, help="how far you push, cm")
+        p.add_argument("--read", nargs="*", metavar="FILE", help="read the tables of the last day, or these files. No camera needed")
     a = p.parse_args(argv)
+    if show == "slip" and a.read is not None:
+        from . import slip_read
+        return slip_read.main(a.read)
+    if show == "ruler" and a.read is not None:
+        from . import eye_read
+        return eye_read.main(a.read)
     if is_watch and not .02 <= a.speed <= 1:
         print("--speed must be 0.02 to 1 (metres each second).")
         return 2
     if is_watch and a.read:
         return watch.read(a.read, a.speed)
+    if show == "slip" and not (3 <= a.turn <= 30 and .5 <= a.factor <= 2) or show == "ruler" and not 5 <= a.way <= 1000:
+        print("--turn must be 3 to 30 (ONE turn, not ten), --way 5 to 1000 (centimetres), --factor 0.5 to 2. Measure again.")
+        return 2
     if a.camera is not None and number(a.camera) is None:
         if not os.path.isfile(a.camera):
             print(f"I find no video file {a.camera}. Look at its name, or leave out --camera.")
@@ -472,37 +508,51 @@ def main(argv=None, show="demo"):
         if demo.log.problem:
             print(demo.log.problem)
     else:
-        demo, tick = {"rescue": Rescue, "probe": ProbeShow}.get(show, Demo)(a.height, a.pitch), None
+        from .ruler import Ruler
+        from .slip import Slip
+        more = {"way": a.way} if show == "ruler" else {"turn": a.turn, "factor": a.factor} if show == "slip" else {}
+        demo, tick = {"rescue": Rescue, "probe": ProbeShow, "ruler": Ruler, "slip": Slip}.get(show, Demo)(a.height, a.pitch, **more), None
+        if show == "slip" and a.hand:
+            demo.by_hand()
     src, last, t0, film, said = Source(a.camera), 0, time.monotonic(), None, ""
     win = None
     fresh = time.monotonic()
+    from .check import HOT, chip_c
+    look_heat, told_hot = fresh, False
     screen = message("ONE MOMENT", ["looking for the camera"], BLUE)
     try:
         while time.monotonic() - t0 < a.seconds:
             img, t, n = src.newest()
+            todo = ""
             if n != last:
                 last, fresh = n, time.monotonic()
                 screen = demo.step(img, t)
                 if src.note:
-                    words(screen, src.note, 30, 50 if show in ("demo", "watch") else 130, 28, (0, 225, 255))
+                    words(screen, src.note, 30, 50 if show in ("demo", "watch", "ruler") else 230 if show == "slip" else 130, 28, (0, 225, 255))
                 word = demo.word
             elif src.state == "ended":
                 break
             elif src.state == "none":
                 word, lines = why_none(a.camera)
-                screen = message(word, lines)
+                screen, todo = message(word, lines), " ".join(lines)
                 demo.reset()
             elif time.monotonic() - fresh > 1.5 and last:
                 screen, word = message("CAMERA GONE", ["No new picture from it.", "Is the plug still in? I keep looking."]), "CAMERA GONE"
                 demo.reset()
             else:
                 word = said or "ONE MOMENT"
+            if time.monotonic() > look_heat:                     # two hours of camera on a hot day
+                look_heat, c = time.monotonic() + 20, chip_c()
+                if c is not None and c >= HOT and not told_hot:
+                    told_hot = True
+                    print(f"The Jetson is hot: {c:.0f} degrees. From 99 it slows down, at 104 it switches off. End with q and let it cool: out of the sun, its fan free.", flush=True)
             if word != said:
-                print(f"{time.monotonic() - t0:6.1f} s  {word}  {demo.why if word == demo.word else ''}".rstrip(), flush=True)
+                more = todo or (demo.why if word == demo.word else "")
+                print(f"{time.monotonic() - t0:6.1f} s  {word}  {more}".rstrip(), flush=True)
                 said = word
             if a.save:
                 if film is None:
-                    film, due = cv2.VideoWriter(a.save, cv2.VideoWriter_fourcc(*"mp4v"), 15, (W, H)), time.monotonic()
+                    film, due = cv2.VideoWriter(a.save, cv2.VideoWriter_fourcc(*("MJPG" if a.save.lower().endswith(".avi") else "mp4v")), 15, (W, H)), time.monotonic()
                     if not film.isOpened():
                         print(f"I can't write the film {a.save}. I go on without it.")
                         a.save, film = None, None
@@ -520,7 +570,9 @@ def main(argv=None, show="demo"):
                 demo.key("again")
             if k == ord("s"):
                 demo.key("stop")
-            if k in (ord("1"), ord("2"), ord("3")):
+            if k == ord("u"):
+                demo.key("undo")
+            if ord("0") <= k <= ord("8"):
                 demo.key(chr(k))
             if tick is not None and time.monotonic() - t0 > 2 and not tick.playing():
                 print("No sound comes out. Walk by the yellow dot on the screen: one blink = one second.")

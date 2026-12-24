@@ -220,7 +220,7 @@ Old:
 New:
 
 ```
-**The answer today: most likely, build none of our machines.** For a rover of 3 kg we put all our guesses into one sum. In 58 of 100 imagined places no machine of ours is worth building, in 32 it is a scoop, half of them only laid out by hand, and in 10 a small screw that is set before the crossing. The thrown dart is not among them. These are guesses, not measured chances. Good wheels help more than any of the machines (section 8).
+**The answer today: most likely, build none of our machines.** For a rover of 3 kg we put all our guesses into one sum. In 58 of 100 imagined places no machine of ours is worth building, in 32 it is a scoop laid out by hand (corrected on 24 December: not thrown), and in 10 a small screw that is set before the crossing. The thrown dart is not among them. These are guesses, not measured chances. Good wheels help more than any of the machines (section 8).
 
 **What we wanted.** A small rover that is stuck
 ```
@@ -254,7 +254,7 @@ Old:
 New:
 
 ```
-**What comes first.** Not more design. One drill of the dart turned into the garden by hand, 20 minutes. The small screw the same way, and pulled, one hour. Then a stuck cart of 5 kg in dry sand on two mornings, with locked, free and turned wheels, and the scoop beside it. These tests decide which machine is worth building, or that none is. More than 200 guesses for them were written down before the first test.
+**What comes first.** Not more design. One drill of the dart turned into the garden by hand, 20 minutes. The small screw the same way, and pulled, one hour. Then a stuck cart of 5 kg in dry sand on two mornings, with locked wheels and wheels turned by hand, and the scoop beside it. These tests decide which machine is worth building, or that none is. More than 200 guesses for them were written down before the first test.
 ```
 
 ### 16. Section 8, after the 58, 32, 10

@@ -1,13 +1,13 @@
-@title Stuck robots and small anchors
-@desc Two open tables: public reports of robots that got stuck, and small anchors that somebody measured, each line with its source, to sort, filter and download.
-@search Open data for robot teams: a table of public reports of stuck robots with ground, mass, how it ended and what would have helped, and a table of measured small anchors with mass, soil, direction, force and source. Both can be sorted, filtered and downloaded as CSV. It could also be found as a data set, a collection of cases or a reference list.
+@title Stuck robots, small anchors, hard pulls
+@desc Three open tables: public reports of robots that got stuck, small anchors that somebody measured, and how hard stuck vehicles must be pulled, each line with its source, to sort, filter and download.
+@search Open data for robot teams: a table of public reports of stuck robots with ground, mass, how it ended and what would have helped, and a table of measured small anchors with mass, soil, direction, force and source. A third table gives the pull on stuck vehicles divided by their weight, measured or as a rule of thumb. All can be sorted, filtered and downloaded as CSV. It could also be found as a data set, a collection of cases or a reference list.
 @run js/data-page.js
 <section class="band topsoil">
   <div class="in"><div class="head"><h1>Stuck robots and small anchors</h1>
-    <p class="lead">This is a collection, not a survey: <!--n cases--> public reports of robots that got stuck, and <!--n anchors--> anchors that somebody pulled and measured. It does not show how often anything happens.</p>
-    <p class="lead">We searched the web in English in December 2026, opened every page ourselves and wrote down what it says. What is our own judgement is marked as ours.</p>
+    <p class="lead">This is a collection, not a survey: <!--n cases--> public reports of robots that got stuck, and <!--n anchors--> anchors that somebody pulled and measured. It does not show how often anything happens. A third table says how hard stuck vehicles had to be pulled.</p>
+    <p class="lead">We searched the web in English in December 2026, opened every page and wrote down what it says. An AI tool did this reading. What is our own judgement is marked as ours.</p>
     <p class="lead">You found a mistake, or a case is missing? Tell the person who showed you this page, and give a link to a public source.</p>
-    <p style="margin-top:22px"><a href="#robots">The robots</a> &nbsp; <a href="#anchors">The anchors</a></p></div></div>
+    <p style="margin-top:22px"><a href="#robots">The robots</a> &nbsp; <a href="#anchors">The anchors</a> &nbsp; <a href="#pulls">The pulls</a></p></div></div>
 </section>
 
 <section class="band loam ground" id="robots">
@@ -37,6 +37,20 @@
     <!--table small_anchors-->
     <p class="get"><a class="btn hot" href="data/small_anchors.csv" download="small_anchors.csv">Download the table, CSV</a></p>
     <details><summary>The same file as text, if the download is blocked</summary><!--file small_anchors--></details>
+  </div>
+</section>
+
+<section class="band clay ground g2" id="pulls">
+  <div class="in one">
+    <div class="head"><h2>How hard must a stuck vehicle be pulled?</h2>
+      <p class="lead"><!--n pulls--> lines, <!--n pulls_real--> of them measured, the rest rules of thumb. <!--n pulls_stuck--> are about something that was stuck, the others are there to compare.</p>
+      <p class="lead"><b>A collection, not a survey. None of it is from us, and none is a small dug in rover.</b> That number is still missing.</p></div>
+    <div class="tools" hidden><label>Search<input type="search" id="q-pulls" autocomplete="off"></label><label>Kind<select id="p-kind" data-by="state"><option value="">both</option><option>measured</option><option>rule of thumb</option></select></label><label>Was it stuck<select id="p-was" data-by="stuck"><option value="">all lines</option><option>yes</option><option>no</option></select></label></div>
+    <p class="count dim" role="status"></p>
+    <!--table pull_to_weight-->
+    <p class="get"><a class="btn hot" href="data/pull_to_weight.csv" download="pull_to_weight.csv">Download the table, CSV</a></p>
+    <details><summary>The same file as text, if the download is blocked</summary><!--file pull_to_weight--></details>
+    <p style="margin-top:22px;max-width:46em">What we make of it for a small rover: <a href="#sheet-how-hard">How hard must I pull?</a></p>
     <p class="small dim" style="max-width:52em;margin-top:26px">Each number belongs to the source beside it. We have not chosen a licence for our own words yet. In the files, every column is explained at the top, and what is our judgement says so.</p>
   </div>
 </section>

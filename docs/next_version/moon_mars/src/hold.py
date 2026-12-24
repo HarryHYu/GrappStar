@@ -75,7 +75,7 @@ if __name__ == "__main__":
     out = {}
     d = D0; print("plough of 250 g: 75 N measured in dry sand means a depth of %.0f mm (worked back with method 1)" % (1e3 * d)); out["plough_depth"] = d
     k = 2 ** (1 / 3.); W2, D2 = .08 * k, d * k
-    kinds = {"present dart (252 g)": (dart1, dart2),
+    kinds = {"present dart (253 g)": (dart1, dart2),
              "plough 0.25 kg, 80 mm wide": (lambda s: m1(s, .08, d, 45), lambda s: m2(s, .08, d, 45)),
              "plough 0.5 kg, %.0f mm wide" % (1e3 * W2): (lambda s: m1(s, W2, D2, 45), lambda s: m2(s, W2, D2, 45)),
              "the same, but only half as deep": (lambda s: m1(s, W2, D2 / 2, 45), lambda s: m2(s, W2, D2 / 2, 45)),
@@ -85,13 +85,13 @@ if __name__ == "__main__":
     for n, (a, b) in kinds.items():
         row = {s: (a(s), b(s)) for s in SOILS}; out[n] = row
         print("%-50s" % n + "".join("%24s" % ("%.1f / %.1f" % v) for v in row.values()))
-    print("\nlevel pull a rover needs, freely rolling wheels, N")
+    print("\npull a rover needs, N: wheels turn slowly (0.3 of the weight), half dug in (0.6), dug in to the hubs with locked wheels (1.0)")
     out["need"] = {}
     for w in G:
         for m in (10, 20, 185):
             r = [need(m, G[w], *q) for q in ((0, .3), (20, .3), (30, .3), (20, .6), (0, 1.))]; out["need"][f"{w} {m}"] = r
             print("  %-6s %4d kg: level loose %5.0f | 20 deg %5.0f | 30 deg %5.0f | 20 deg half dug in %5.0f | sunk to the hubs %5.0f" % (w, m, *r))
-    print("\nheaviest rover (kg) on a 20 degree soft slope with freely rolling wheels, middle of the two methods")
+    print("\nheaviest rover (kg) on a 20 degree soft slope, wheels turn slowly (0.3), middle of the two methods")
     out["kg20"] = {}
     for n in kinds:
         q = {s: mean(*[max(v, .01) for v in out[n][s]]) / need(1, G[SOILS[s][0]], 20, .3) for s in SOILS}; out["kg20"][n] = q

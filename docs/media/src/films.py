@@ -12,8 +12,8 @@ FR = os.environ.get("GS_FRAMES") or os.path.join(os.path.expanduser("~"), "gs_re
 FPS = 24
 FILMS = {}
 heaps = []                                                    # where the ground itself changes
-EV = dict(turn_dart=0.0, turn_launcher=0.0, a_draw=0.5, b_shot=0.5, c_flight=0.6, b_shot2=0.5, c_flight2=0.6, j_gears=0.9, k_glass=0.0, m_glass_launcher=0.2, g_home3=0.9, e_drills2=0.9, d_righting2=0.9, a_draw2=0.5, o_scoop_cut=0.4)
-POSTER = dict(turn_dart=0, turn_launcher=0, a_draw=150, b_shot=100, c_flight=60, d_righting=120, e_drills=150, f_pull=120, g_home=60, h_build_dart=165, i_build_launcher=280, j_gears=96, k_glass=70, m_glass_launcher=72, f_pull2=110, g_home2=120, g_home3=88, e_drills2=110, d_righting2=96, a_draw2=120, b_shot2=100, c_flight2=60, h_build_dart2=165, i_build_launcher2=280, o_scoop_cut=108)                                                   # which frame is shown before the film runs (else the middle one)
+EV = dict(turn_dart=0.0, turn_launcher=0.0, a_draw=0.5, b_shot=0.5, c_flight=0.6, b_shot2=0.5, c_flight2=0.6, j_gears=0.9, k_glass=0.0, m_glass_launcher=0.2, g_home3=0.9, e_drills2=0.9, d_righting2=0.9, a_draw2=0.5, o_scoop_cut=0.4, p_drill_cut=0.7, r_two_grounds=0.7, r_two_grounds_tall=0.7)
+POSTER = dict(turn_dart=0, turn_launcher=0, a_draw=150, b_shot=100, c_flight=60, d_righting=120, e_drills=150, f_pull=120, g_home=60, h_build_dart=165, i_build_launcher=280, j_gears=96, k_glass=70, m_glass_launcher=72, f_pull2=110, g_home2=120, g_home3=88, e_drills2=110, d_righting2=96, a_draw2=120, b_shot2=100, c_flight2=60, h_build_dart2=165, i_build_launcher2=280, o_scoop_cut=108, p_drill_cut=132, r_two_grounds=184, r_two_grounds_tall=184)                                                   # which frame is shown before the film runs (else the middle one)
 OPT = S.OPT
 
 
@@ -441,7 +441,7 @@ def k_glass():
         x = -0.012 + 0.200 * (up(s, 0.6, 1.9) - up(s, 6.8, 7.9))
         for v in front: v.default_value = x
         leg = 178 * (up(s, 2.8, 4.0) - up(s, 6.35, 7.4)); pod = 49.75 * (up(s, 3.9, 4.7) - up(s, 6.1, 6.75)); a = float(np.interp(s, tt, ang))
-        d.pose(leg=leg, podL=pod, podR=pod, augL=a, augR=-a)
+        d.pose(leg=leg, podL=pod, podR=pod, augL=-a, augR=a)                     # going in: left drill left-hand thread, right drill right-hand (check_drill_hand.py)
         for k, (p, q, r, h) in dict(leg=(2.4, 2.9, 3.9, 4.3), arm=(3.6, 4.0, 4.6, 5.0), drill=(4.4, 4.8, 6.0, 6.5)).items():
             y = up(s, p, q) - up(s, r, h)
             for j, l in enumerate(lamp[k]): l.data.energy = max(1e-6, P * y * (1.0, 0.5)[j]); l.hide_render = y <= 0
@@ -754,6 +754,49 @@ def o_scoop_cut():
     return fr
 
 
+@film(6.0, blur=True)
+def p_drill_cut():
+    """garden soil cut open along the near drill: the dart lies on the ground, the arms swing down, the drills turn in until they are all the way in, the line gets tight, and the wedge of soil
+    that would have to be pushed out is tinted. Arm angle and turns from the mission's data"""
+    import drillcut as K, scoopcut
+    m = Mission(near=S.NEAR); e = m.ev; tm = tmap([(0, e["deploy0"] - 0.05), (0.35, e["deploy0"]), (4.15, e["anchored"]), (6.0, e["anchored"] + 0.01)]); TIGHT, GLOW = (4.30, 4.70), (4.85, 5.35); arm = lambda s: m.joints(tm(s))["dart_pod_L"]; turn = lambda s: m.joints(tm(s))["dart_auger_L"]          # sounds read these times
+    G.rope(col=CORD); d = D.Dart(dirt=0.10); soil = K.Soil(); line = K.Cord(soil, CORD); ride = K.Riders(soil, arm, turn, next(q / 50 for q in range(300) if arm(q / 50) > 19.0), 4.1); scoopcut.behind(); E.sun_sky(float(OPT.get("az", 306.0)), float(OPT.get("el", 27.0)), 4.4, 1.0); cam = E.camera((-0.01, -0.6, 0.08), (-0.01, 0, 0), 70, 13.0, (-0.01, K.CUT, 0)); A = [d.g[k] for k in ("podL", "podR", "augL", "augR")]
+    def dart(s): a, b = arm(max(s, 0)), turn(max(s, 0)); d.pose(podL=a, podR=a, augL=b, augR=-b, root=K.ROOT)
+    def fr(i):
+        s = i / FPS; u = ease((s - 0.3) / 4.2); w = 0.330 - 0.085 * u; x, z = 0.004 - 0.016 * u, -0.004 - 0.008 * u; y = K.CUT - w * 70 / 36; cam_key(cam, (x, y, z + 0.075), (x, K.CUT, z), 70, (x, K.CUT, z)); g = arm(s); k = min(1.0, max(0.0, (g - 17) / 26)); blurred(A, i, dart, s); bpy.context.scene.frame_set(i + 10)
+        soil.set(g, 0.85 * ease((s - GLOW[0]) / (GLOW[1] - GLOW[0]))); ride.set(s); line.set(1 - ease((s - TIGHT[0]) / (TIGHT[1] - TIGHT[0])), g); d.set_dirt(0.10, 0.0, {q: 0.10 + 0.45 * k for q in ("drill_leg_L_auger", "drill_leg_R_auger")})
+    return fr
+
+
+@film(8.0, blur=True, still="halves")
+def r_two_grounds():
+    """two halves with the same camera, the same dart and the same line: left a freshly dug bed, right settled soil with grass. The arms swing out and lift the tail; left the drill works itself in and the
+    tail sinks, right the point stays at the top and the dart goes on standing on its drills"""
+    import twogrounds as K, scoopcut
+    tm = tmap([(0, 0), (0.40, 0), (1.75, 3.4), (2.7, 10), (4.4, 25), (7.0, 75), (8.0, 80)]); clock = [(0, 0), (0.40, 0), (1.75, 3.4), (2.7, 10), (4.4, 25), (7.0, 75), (8.0, 80)]; TIGHT = (1.75, 2.15)          # film second -> second of the calculation
+    G.rope(col=CORD); d = D.Dart(dirt=0.10); gr = [K.Ground(k, K.Way(n, clock, float(OPT.get("nose", 0.107)))) for k, n in (("bed", "dug bed"), ("lawn", "settled loam"))]; ride = [K.Riders(gr[0], 1.8, 7.2, 1500, 0.016, 5), K.Riders(gr[1], 1.7, 7.3, 90, 0.004, 6)]; line = K.Cord(); scoopcut.behind(); E.sun_sky(float(OPT.get("az", 306.0)), float(OPT.get("el", 27.0)), 4.4, 1.0); cam = E.camera((0, -0.6, 0.08), (0, 0, 0), 70, 13.0, (0, K.CUT, 0)); A = [d.root] + [d.g[k] for k in ("podL", "podR", "augL", "augR")]
+    def fr(i, k):
+        s = i / FPS; g = gr[k]; w = g.way; [q.show(j == k) for j, q in enumerate(gr)]
+        def dart(v): v = min(max(v, 0.0), 8.0); a, b = float(w.at(w.arm, v)), float(w.at(w.turn, v)); d.pose(podL=a, podR=a, augL=b, augR=-b, root=w.root(v))
+        u = ease(s / 8.0); h = 0.264 - 0.010 * u; x, z = 0.026, 0.006 - 0.004 * u; y = K.CUT - h * 70 / 36; cam_key(cam, (x, y, z + 0.075), (x, K.CUT, z), 70, (x, K.CUT, z)); blurred(A, i, dart, s); bpy.context.scene.frame_set(i + 10); g.set(s); ride[k].set(s); line.set(g, 1 - ease((s - TIGHT[0]) / (TIGHT[1] - TIGHT[0])), s)
+        q = min(1.0, float(w.at(w.L, s)) / 0.05); d.set_dirt(0.10, 0.0, {n: 0.08 + 0.5 * q for n in ("drill_leg_L_auger", "drill_leg_R_auger")})
+    return fr
+
+
+@film(8.0, blur=True, still="halves")
+def r_two_grounds_tall():
+    """the same for a phone held upright, 1080 x 1920: the two grounds one above the other"""
+    return r_two_grounds()
+
+
+def halves(fr, i, o, w, h):
+    """one picture out of two: the same camera on two grounds, a thin dark line between them; side by side, or in a tall picture one above the other (loose soil on top)"""
+    from PIL import Image
+    s = bpy.context.scene; tall = h > w; s.render.resolution_x, s.render.resolution_y = (w, h // 2) if tall else (w // 2, h); P = Image.new("RGB", (w, h), (26, 22, 19)); gap = max(1, round(max(w, h) / 640))
+    for k in (0, 1): fr(i, k); q = f"{o}.half{k}.png"; R.render(q); m = Image.open(q).convert("RGB"); box = [(0, 0, w, h // 2 - gap), (0, gap, w, h // 2)] if tall else [(0, 0, w // 2 - gap, h), (gap, 0, w // 2, h)]; P.paste(m.crop(box[k]), (0, 0) if k == 0 else (0, h // 2 + gap) if tall else (w // 2 + gap, 0)); os.remove(q)
+    P.save(o + ".tmp.png"); os.replace(o + ".tmp.png", o)
+
+
 def project(cam, p, W, H):
     """metres -> pixels from the top left"""
     q = (np.array(cam.matrix_world.inverted()) @ np.c_[p, np.ones(len(p))].T).T; q = q[q[:, 2] < -0.02]; z = -q[:, 2]; k = cam.data.lens / cam.data.sensor_width * W; return np.c_[W / 2 + k * q[:, 0] / z, H / 2 - k * q[:, 1] / z]
@@ -862,10 +905,10 @@ def main():
             at = y + 1
         if at != n: sys.exit(f"frames {at}..{n - 1} of {a[1]} are missing")
         print("all", n, "frames are there"); return
-    pos = [q for q in a[1:] if "=" not in q]; w, h, spp = (int(pos[0]), int(pos[1]), int(pos[2])) if len(pos) >= 3 else (1920, 1080, 24 if name.startswith('turn') or name == 'c_flight2' else 9 if name == 'o_scoop_cut' else 18)
+    pos = [q for q in a[1:] if "=" not in q]; w, h, spp = (int(pos[0]), int(pos[1]), int(pos[2])) if len(pos) >= 3 else (1280, 720, 18) if name == 'q_garden_round' else (*((1080, 1920) if name.endswith('_tall') else (1920, 1080)), 12 if name == 'turn_launcher' else 24 if name.startswith('turn') or name == 'c_flight2' else 9 if name in ('o_scoop_cut', 'p_drill_cut', 'r_two_grounds', 'r_two_grounds_tall') else 18)
     for q in a[1:]:
         if "=" in q: k, v = q.split("=", 1); OPT[k] = v
-    f, n, blur, still = FILMS[name]; out = OPT.get("dir") or os.path.join(FR, name); os.makedirs(out, exist_ok=True); fl = [int(x) for x in OPT["frames"].split(",")] if "frames" in OPT else list(range(int(OPT.get("from", 0)), min(n, int(OPT.get("to", n - 1)) + 1))); todo = [i for i in fl if not os.path.exists(f"{out}/{i:04d}.png")]
+    f, n, blur, still = FILMS[name]; two = still == "halves"; still = None if two else still; out = OPT.get("dir") or os.path.join(FR, name); os.makedirs(out, exist_ok=True); fl = [int(x) for x in OPT["frames"].split(",")] if "frames" in OPT else list(range(int(OPT.get("from", 0)), min(n, int(OPT.get("to", n - 1)) + 1))); todo = [i for i in fl if not os.path.exists(f"{out}/{i:04d}.png")]
     if not todo: print(name, "is complete"); return
     W, H = (int(round(w * 1.0833 / 2)) * 2, int(round(h * 1.0833 / 2)) * 2) if still and still != "shots" else (w, h); G.OPT["layers"] = float(OPT.get("layers", 0.8)); G.OPT["bevel_samples"] = 2; t0 = time.time(); R.clean(); s = R.setup(W, H, spp, threads=int(OPT.get("threads", 2)), exposure=float(OPT.get("ev", EV.get(name, 0.9))), noise=float(OPT.get("noise", 0.03)), bounces=(4, 2, 3, 6, 6)); s.cycles.denoising_quality = "BALANCED"; s.cycles.denoising_prefilter = "ACCURATE" if name == "c_flight2" else "FAST"; s.render.use_motion_blur = blur
     fr = f(); s.cycles.use_light_tree = "sun" not in bpy.data.objects; print(f"{name}: scene in {time.time() - t0:.0f} s, {len(todo)} frames to do", flush=True); plate = f"{out}/plate_{W}.png"; extra = None
@@ -886,10 +929,13 @@ def main():
     for i in todo:
         o = f"{out}/{i:04d}.png"
         if os.path.exists(o): continue
-        c0 = os.times(); fr(i)
-        if not still: R.render(o + ".tmp.png"); os.replace(o + ".tmp.png", o)
+        c0 = os.times()
+        if not two: fr(i)
+        if two: halves(fr, i, o, w, h)
+        elif not still: R.render(o + ".tmp.png"); os.replace(o + ".tmp.png", o)
         else: q = rect(W, H, extra); region(W, H, q); R.render(o + ".part.png"); region(W, H, None); u = i / (n - 1); compose(plate, o + ".part.png", q, o, W, H, w, h, z0 + (z1 - z0) * (0.35 * u + 0.65 * ease(u)), cx, cy); os.remove(o + ".part.png"); print("  part of the picture", q, f"{(q[2] - q[0]) * (q[3] - q[1]) / W / H:.2f}")
         c1 = os.times(); print(f"  processor {c1.user + c1.system - c0.user - c0.system:.0f} s", flush=True)
 
 
+import film_q; film_q.register(globals())                             # q_garden_round, the instruction film of one garden pull
 if __name__ == "__main__": main()

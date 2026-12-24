@@ -1,176 +1,168 @@
 1
 00:00:00,000 --> 00:00:04,960
-A rover can get stuck in soft ground.
-Nobody can push it.
+The problem: stuck in soft ground, and
+nobody there to push
 
 2
 00:00:05,000 --> 00:00:09,960
-Our idea: it throws a small anchor on a
-rope.
+The idea: a small anchor, thrown on a rope
 
 3
 00:00:10,000 --> 00:00:14,960
-The anchor drills itself in. Then a winch
-pulls.
+It should drill in, then a winch should
+pull
 
 4
 00:00:15,000 --> 00:00:17,960
-What we built
+What is printed, what is drawn
 
 5
-00:00:18,000 --> 00:00:24,450
-This is our model of the anchor, a plain
-plastic test
+00:00:18,000 --> 00:00:29,960
+The dart, a model of the anchor: a plain
+plastic test print, 16 cm long
 
 6
-00:00:24,490 --> 00:00:29,960
-print. We call it the dart. It is 16 cm
-long.
-
-7
 00:00:30,000 --> 00:00:37,960
 Planned inside: two batteries, a small
 computer, four motors.
 
-8
+7
 00:00:38,000 --> 00:00:49,960
-It can land on its back. Then the leg
-turns it over. Here we move it by hand.
+Landed on its back? The leg should turn it
+over. Here it is moved by hand.
+
+8
+00:00:50,000 --> 00:00:57,960
+The launcher, a drawing: springs should
+throw, a winch should pull
 
 9
-00:00:50,000 --> 00:00:57,960
-The launcher: springs throw the dart, the
-winch winds the rope in.
+00:00:58,000 --> 00:01:05,960
+Printed so far: the dart and these test
+pieces. The launcher is still a drawing.
 
 10
-00:00:58,000 --> 00:01:05,960
-These launcher parts are printed. The rest
-is still a drawing.
-
-11
 00:01:06,000 --> 00:01:08,960
 What we measured
 
-12
+11
 00:01:09,000 --> 00:01:16,960
-Does the drill pull itself in? First with
-150 grams of push.
+Question: does the drill pull itself in?
+Push: 150 grams
 
-13
+12
 00:01:17,000 --> 00:01:24,960
 The same drill, now with [1 kilogram, or
-150 g in dug soil].
+150 g in dug soil]
 
-14
+13
 00:01:25,000 --> 00:01:31,960
 At 150 g: [mm deep, measured on ...] [Shot
 E, how]: [mm deep, measured on ...]
 
+14
+00:01:32,000 --> 00:01:37,368
+Question: how much does the soil hold?
+Shapes pulled:
+
 15
-00:01:32,000 --> 00:01:37,592
-How much does the soil hold? We pulled
-[how many]
+00:01:37,408 --> 00:01:41,960
+[how many]. The guess was written down
+first.
 
 16
-00:01:37,632 --> 00:01:41,960
-shapes. We wrote down our guess first.
+00:01:42,000 --> 00:01:50,734
+Pulled slowly until the ground lets go.
+The highest
 
 17
-00:01:42,000 --> 00:01:50,381
-We pull slowly until the ground lets go.
-The number that counts is the
+00:01:50,774 --> 00:01:57,960
+number on the scale counts, bad pulls too.
 
 18
-00:01:50,421 --> 00:01:57,960
-highest one on the scale. Every pull
-counts, also the bad ones.
-
-19
 00:01:58,000 --> 00:02:03,060
 Long screw, settled soil our guess,
 calculated: 6.1
 
-20
+19
 00:02:03,100 --> 00:02:07,960
 kg, from 1.1 to 11 kg measured: [measured
 on ...]
 
-21
+20
 00:02:08,000 --> 00:02:15,960
-How hard is the soil? A thin rod and a
-kitchen scale tell us.
+How hard is the soil? A thin rod on a
+kitchen scale
 
-22
+21
 00:02:16,000 --> 00:02:18,960
 What failed
 
-23
+22
 00:02:19,000 --> 00:02:33,960
-This went wrong. [Say in your own words
-what you expected and what happened.]
+This went wrong: [say in your own words
+what you expected and what happened]
 
-24
+23
 00:02:34,000 --> 00:02:39,415
 Why? [the reason, with a number measured
 on ...]
 
-25
+24
 00:02:39,455 --> 00:02:43,960
 What we changed: [only if it is changed]
 
-26
+25
 00:02:44,000 --> 00:02:46,960
 What comes next
 
-27
+26
 00:02:47,000 --> 00:02:54,960
 What works for which rover, in dry sand?
 This map is calculated, not tested.
 
-28
+27
 00:02:55,000 --> 00:03:01,960
-Three ideas for the next version. None of
-them is built.
+Three ideas for the next version, only
+drawings
+
+28
+00:03:02,000 --> 00:03:11,960
+The next test: [day]
 
 29
-00:03:02,000 --> 00:03:11,960
-The next test is on [day]. The ground
-decides, not the computer.
-
-30
 00:03:12,000 --> 00:03:14,960
 Who did what
 
-31
+30
 00:03:15,000 --> 00:03:24,960
-We set the goals, made the choices,
-printed the parts and built them.
+By hand: printing, cleaning and fitting
+the parts
+
+31
+00:03:25,000 --> 00:03:34,960
+By hand: the tests, and every number on
+the form
 
 32
-00:03:25,000 --> 00:03:34,960
-We did the tests and wrote down every
-number.
-
-33
-00:03:35,000 --> 00:03:41,009
+00:03:35,000 --> 00:03:41,160
 An AI tool made most of the drawings,
 programs, sums and these
 
-34
-00:03:41,049 --> 00:03:46,960
-computer films. We found mistakes in its
+33
+00:03:41,200 --> 00:03:46,960
+computer films. Mistakes found in its
 work: [your example]
 
+34
+00:03:47,000 --> 00:03:54,382
+Not done yet: nothing fired, no rover
+pulled
+
 35
-00:03:47,000 --> 00:03:54,481
-What does not work yet: nothing has been
-fired. No rover has been
+00:03:54,422 --> 00:04:00,960
+free, the whole dart not tested in soil
 
 36
-00:03:54,521 --> 00:04:00,960
-pulled free. The whole dart has not been
-tested in soil.
-
-37
 00:04:01,000 --> 00:04:07,960
 GrappStar Next: [your next test]

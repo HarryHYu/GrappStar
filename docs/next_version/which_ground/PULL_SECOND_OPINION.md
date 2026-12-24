@@ -22,7 +22,7 @@
 |---|---|---|
 | One **locked** wheel, 17 cm, 24.5 N, dragged through loose silica sand ([Sensors 2020, figure 20](https://www.mdpi.com/1424-8220/20/16/4434/pdf)) | **22 N (19 to 25)**, when it had sunk 33 mm. Read off the figure | **0.9 times its weight**, and that was much shallower than the axle |
 | A car bogged on purpose, from their page (I could not open it) | 0.57 times its weight | one jerk with a stretchy rope, mass guessed. Whether its own wheels helped is not known |
-| Test vehicle of 400 kg, sunk to its hubs in a very light powder ([push-pull driving](https://www-robotics.jpl.nasa.gov/media/documents/JoT%20final%20-%20push-pull%20locomotion%20for%20extrication.pdf)) | got out **by itself**, by moving some wheels while the others stood | what the wheels do can matter more than the pull |
+| Test vehicle of 400 kg, sunk to its hubs in a very light powder ([push-pull driving](https://ntrs.nasa.gov/citations/20150000897)) | got out **by itself**, by moving some wheels while the others stood | what the wheels do can matter more than the pull |
 
 I found **no** measured pull for a small rover sunk to its axles. This is the gap that the first beach test must close.
 
@@ -31,7 +31,7 @@ I found **no** measured pull for a small rover sunk to its axles. This is the ga
 - **Model:** each bit of the rim feels a push from the sand that grows with depth (`own_pull.py`, "resistive force theory"). The wheel may climb out while it is pulled. The strength of the sand is GUESSED on the soft side; published values run from 0.35 (light poppy seeds) to 2 N/cm3 (quartz sand).
 - **By hand**, a wall of sand in front of each wheel plus rubbing: 100 to 122 N for 10 kg. The model says 116 N. They agree.
 - **Tested on the locked wheel above, the model comes out too low** (8 to 11 N against 22). So for dead wheels the truth is more likely above my best guess than below.
-- **For turning wheels the model is no use alone:** it says the rover drives out by itself. A stuck rover has just shown that it does not. So I took 0 to 0.8 times the weight, best 0.3.
+- **For turning wheels the model is no use alone:** it says the rover drives out by itself. A stuck rover has just shown that it does not. So I took 0 to 0.8 times the weight, best 0.3. *Added on 24 December: careful 0.6, two numbers of others, [PULL_TO_WEIGHT](../../report/PULL_TO_WEIGHT.md).*
 - Six wheels need up to 1.4 times more to start, about the same once it moves. A wheel 10 cm across instead of 15 cm: 81 N. One of 20 cm: 252 N, because the axle, and so the hole, is deeper.
 
 ## Where we agree and where not

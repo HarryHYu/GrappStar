@@ -80,10 +80,10 @@ PAPER = {
         dict(title="B. The whole dart. Pull in g, 0 = slack. Notes: on the other side, with the number", head=["No.", "Pull (g)", "Went in?", "Time (s)", "Deep (mm)", "Crept (mm)"] * 2,
              w=[9, 15, 20, 15, 16, 16] * 2, h=9, rows=[[str(i + 1), "", YN, "", "", "", str(i + 16), "", YN, "", "", ""] for i in range(15)])]),
     # back: sections that stand above the table, because you need them while you fill it in. wide: the safety rules take the whole width
-    "T2": dict(back=("Two numbers from every film", "How many, and why"), wide=True, same=["Date", "Place", "Soil number (T7)", "Which soil", "Anchor (dart / plough / scoop)", "Leg (on / off)", "Hook above ground (cm)", "Hook to anchor (cm)", "Limit (kg)"], tables=[
+    "T2": dict(back=("Two numbers from every film", "How many, and why", "Photos and film"), wide=True, same=["Date", "Place", "Soil number (T7)", "Which soil", "Anchor (dart / plough / scoop)", "Leg (on / off)", "Hook above ground (cm)", "Hook to anchor (cm)", "Limit (kg)"], tables=[
         dict(title="One line for each pull. Copy this page for each soil and each anchor.",
-             head=["No.", "Drills deep (mm)", "Number 1: highest before 5 cm (kg)", "Number 2: highest up to 120 cm (kg)", "What ended it (circle)", "Moved at the end (mm)", "Dart: came out by itself?", "Film, note"],
-             w=[9, 16, 24, 24, 50, 15, 19, 25], h=11.3, rows=rows(11, 8, c4=ENDED, c6=YN))]),
+             head=["No.", "Drills deep (mm)", "Stick's tip sideways (mm)", "Number 1: highest before 5 cm (kg)", "Number 2: highest up to 120 cm (kg)", "What ended it (circle)", "Moved at the end (mm)", "Dart: came out by itself?", "Film, note"],
+             w=[9, 14, 17, 20, 20, 50, 15, 17, 20], h=11.3, rows=rows(10, 9, c5=ENDED, c7=YN))]),
     "T9": dict(same=["Date", "Place", "Soil number (T7)", "Which soil", "Stick, thickness (mm)", "How deep (mm)"], tables=[
         dict(title="One line for each pull", head=STICK_HEAD, w=[9, 34, 44, 95], h=9.6, rows=rows(10, 4, c2=TIPPED)),
         dict(title="Second soil, or later the same day. Soil number: .........  Which soil: ............................", head=STICK_HEAD, w=[9, 34, 44, 95], h=9.6, rows=rows(10, 4, c2=TIPPED))]),
@@ -204,7 +204,7 @@ def front(d, tid, st):
     p = PAPER[tid]
     top = Table([[sect("You need") + ([] if "wide" in p else sect("Safety")), sketches.flowable(tid)]], colWidths=[93 * mm, 89 * mm])
     top.setStyle(TableStyle(flat + [("LEFTPADDING", (1, 0), (1, 0), 3 * mm), ("TOPPADDING", (1, 0), (1, 0), 4 * mm)]))
-    low = Table([[sect("What spoils it"), sect("Photos and film") + sect("Stop when")] if "back" in p else [sect("How many, and why") + sect("Photos and film"), sect("What spoils it") + sect("Stop when")]], colWidths=[93 * mm, 89 * mm], hAlign="LEFT")
+    low = Table([[sect("What spoils it"), sect("Stop when")] if "back" in p else [sect("How many, and why") + sect("Photos and film"), sect("What spoils it") + sect("Stop when")]], colWidths=[93 * mm, 89 * mm], hAlign="LEFT")
     low.setStyle(TableStyle(flat + [("RIGHTPADDING", (0, 0), (0, 0), 5 * mm), ("TOPPADDING", (0, 0), (-1, -1), 7)]))
     return s + [now, Spacer(1, 1.5 * mm), top] + (sect("Safety") if "wide" in p else []) + sect("Do it") + [low]
 
@@ -249,13 +249,14 @@ def build_pdf(docs, path, title, st):
     c.setSubject("")
     for tid, d in docs:
         for side, story in (("front: what to do", front(d, tid, st)), ("back: the table", back(d, tid, st))):
-            f = Frame(14 * mm, 12 * mm, 182 * mm, 275 * mm, leftPadding=0, rightPadding=0, topPadding=0, bottomPadding=0)
+            low, high = (10, 280) if tid in ("T1", "T9") else (12, 275)          # these two carry the most words
+            f = Frame(14 * mm, low * mm, 182 * mm, high * mm, leftPadding=0, rightPadding=0, topPadding=0, bottomPadding=0)
             f.addFromList(story, c)
             if story:
                 raise SystemExit(f"{tid} {side}: does not fit on one page, {len(story)} blocks left. Shorten the words or lower a row height.")
             c.setFont("Sans", 7.6)
             c.drawString(14 * mm, 7 * mm, f"{tid}, {side}" + (". What \u201cthe model says\u201d is worked out, not measured." if side[0] == "f" else ". Write every try, also the bad ones."))
-            c.drawRightString(196 * mm, 7 * mm, f"free on this page: {f._y / mm - 12:.0f} mm" if os.environ.get("SHOW_FREE") else "GrappStar test kit")
+            c.drawRightString(196 * mm, 7 * mm, f"free on this page: {f._y / mm - low:.0f} mm" if os.environ.get("SHOW_FREE") else "GrappStar test kit")
             c.showPage()
     c.save()
 
@@ -316,7 +317,18 @@ def enter_html(sc):
                        ("/*WORDS*/null", js(words)), ("/*SUMS*/", src("enter_sums.js")), ("/*GUIDE*/", src("enter_words.js")), ("/*APP*/", src("enter_app.js"))):
         assert page.count(mark) == 1, mark
         page = page.replace(mark, text)
-    return page
+    assert page.count("<!--COPY NOTE-->") == 1
+    return page.replace("<!--COPY NOTE-->", copy_note())
+
+
+def copy_note():
+    """the sentence for a copy that shows up but does not work (file preview of a phone). One text for all pages: scripts/copy_note.html"""
+    f = os.path.join(KIT, "..", "scripts", "copy_note.html")
+    if os.path.isfile(f):
+        return open(f, encoding="utf-8").read().strip()
+    m = re.search(r'<p id="copy_note".*?</script>', open(os.path.join(KIT, "enter.html"), encoding="utf-8").read(), re.S)   # only the test kit is here
+    assert m, "no scripts/copy_note.html and none in enter.html"
+    return m.group(0)
 
 
 def enter_page(sc):

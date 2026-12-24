@@ -1,0 +1,5 @@
+THROWN 104 g: 103 g, the drawn launcher throws it 3.0 m | holds after landing 12 to 17 of 100 | of 100 missions: 0.3 2 kg 10 to 14; 0.3 3 kg 9 to 13; 0.3 5 kg 9 to 13; 0.5 2 kg 9 to 13; 0.5 3 kg 9 to 13; 0.5 5 kg 7 to 10
+THROWN 104 g + 75 g of coins on the blade: 178 g, the drawn launcher throws it 2.5 m | holds after landing 35 to 51 of 100 | of 100 missions: 0.3 2 kg 28 to 41; 0.3 3 kg 27 to 40; 0.3 5 kg 26 to 38; 0.5 2 kg 27 to 40; 0.5 3 kg 25 to 37; 0.5 5 kg 19 to 28
+THROWN 104 g as a flat V + 75 g at the nose: 190 g, the drawn launcher throws it 2.4 m | holds after landing 68 to 84 of 100 | of 100 missions: 0.3 2 kg 54 to 67; 0.3 3 kg 53 to 66; 0.3 5 kg 51 to 63; 0.5 2 kg 53 to 66; 0.5 3 kg 49 to 61; 0.5 5 kg 37 to 46
+LAID BY HAND, 140 g: digs in 86 to 100 of 100 by this sum, before other inputs were tried (then 10 to 100), we plan with 85 | of 100 missions 76, if the wheels need less than half of the weight
+before: 0.85 x 0.78 x 0.9 x 0.9 = 54, 'about half'

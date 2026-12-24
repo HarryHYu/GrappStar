@@ -10,7 +10,7 @@ $('#g-mass').innerHTML = `<g>${Array.from({ length: Math.ceil(now) }, (_, i) => 
   <path d="M0 204H560" stroke="#8a7a69" stroke-width="2"/><g font-size="17" color="#d3bfa6"><text x="4" y="230">today, about ${now} kg, ready to go</text><text x="340" y="230">goal, 0.8 kg</text></g>`;
 const pale = { body: '#e9dcc6', skin: '#5a4c40', nose: '#6b5e52', legc: '#8d7f70', armc: '#b8a68f' };
 // dry sand, N: lowest, best guess, highest. Drills: js/physics.js. Scoops: HELP in js/physics.js, out of docs/next_version/system_sum/limits.py
-bars($('#g-hold'), [['Today\'s drills, if they get in', SOILS.sand.lo, SOILS.sand.hold, SOILS.sand.hi], ['The small scoop, thrown', ...HELP.thrown], ['The big scoop, laid out', ...HELP.scoop]], { max: 100, ticks: [0, 25, 50, 75, 100] });
+bars($('#g-hold'), [['Today\'s drills, if they get in', SOILS.sand.lo, SOILS.sand.hold, SOILS.sand.hi], ['The small scoop, if it digs in (1 throw in&nbsp;7)', ...HELP.thrown], ['The big scoop, laid out', ...HELP.scoop]], { max: 100, ticks: [0, 25, 50, 75, 100] });
 
 const lean = 17 * Math.PI / 180, nx = 92 + 140 * Math.cos(lean) + 553 * Math.sin(lean), ny = 140 * Math.sin(lean) - 553 * Math.cos(lean);
 $('#g-low').innerHTML = `<path d="M-400 0H1040V70H-400Z" fill="#3b2a20"/><g opacity=".22">${machine()}</g><g class="lean">${machine()}</g>
@@ -83,9 +83,11 @@ const first = {
     ${words([[462, 64, '45 degrees'], [40, -76, 'push like 150 g,'], [40, -76 + big * 1.35, 'turn 40 times']])}${words([[40, 160, 'how deep?']], '#f7ead7')}`,
   'f-garden': () => `${floor(330, '#2a1a10')}<path d="M92 34h40V240l-20 26-20-26z" fill="#d3bfa6"/><path d="M570 34h22V240l-11 26-11-26z" fill="#d3bfa6"/><g transform="translate(300 0)"><path d="M-11 34h22V240L0 266l-11-26z" fill="var(--rope)"/><path d="${Array.from({ length: 6 }, (_, i) => `M-28 ${118 + i * 22}l56-12v8l-56 12z`).join('')}" fill="var(--rope)"/></g>
     <path d="M311 58H372" stroke="var(--rope-sky)" stroke-width="4"/>${scale(372, 58)}${words([[56, 306, 'thick stick'], [264, 306, 'screw'], [slim ? 496 : 516, 306, 'middle stick']], '#f7ead7')}`,
-  'f-table': () => `<path d="M0 210H500V236H0Z" fill="#8a6a48"/><path d="M44 130H496V204H44Z" fill="#fbf6ea"/><path d="M40 96V206H500V96" fill="none" stroke="#4c4138" stroke-width="8"/><g fill="#4c4138"><circle cx="170" cy="130" r="38"/><circle cx="320" cy="130" r="38"/><path d="M136 84H354V98H136Z"/></g><path d="M200 66h90v18h-90z" fill="var(--rope)"/>
-    <path d="M354 92L508 82Q532 82 532 104V226" fill="none" stroke="var(--rope-sky)" stroke-width="3"/><circle cx="510" cy="100" r="17" fill="#4c4138"/><path d="M500 226h68l-10 72h-48z" fill="var(--rope)"/>
-    ${words([[60, 190, 'salt'], [206, 52, 'coins'], [582, 256, 'pour salt'], [582, 256 + big * 1.25, 'slowly']])}`,
+  'f-table': () => `<path d="M0 210H500V236H0Z" fill="#8a6a48"/><path d="M44 130H496V204H44Z" fill="#fbf6ea"/><path d="M40 96V206H500V96" fill="none" stroke="#4c4138" stroke-width="8"/>
+    <g transform="translate(110 46) rotate(-14) scale(.62)" opacity=".4"><path d="M0 0L36-54L142-114L168-80Z" fill="var(--rope)" transform="translate(0 60)"/></g><path d="M178 60v40m-9-12l9 13 9-13" fill="none" stroke="${ink}" stroke-width="4"/>
+    <path d="M0 0L36-54L142-114L168-80Z" transform="translate(150 172) scale(-.62 .62) rotate(12) translate(-168 0)" fill="var(--rope)"/>
+    <path d="M250 122L508 82Q532 82 532 104V226" fill="none" stroke="var(--rope-sky)" stroke-width="3"/><circle cx="510" cy="100" r="17" fill="#4c4138"/><path d="M500 226h68l-10 72h-48z" fill="var(--rope)"/>
+    ${words([[60, 190, 'salt'], [206, 62, '30 cm'], [582, 256, 'cup of'], [582, 256 + big * 1.25, '50 g']])}`,
   'g-cart': () => `<g transform="translate(190 104) scale(.42)" color="#4c4138"><path d="M-300-300h360v150h-360z" fill="none" stroke="#4c4138" stroke-width="12"/><g transform="translate(0 30)">${rover()}</g></g>${floor(210, '#a87f4c')}
     ${pull(262, 56, 470).replaceAll('--rope', '--rope-sky')}${scale(482, 56)}${words([[60, 140, 'sunk to the axles'], [60, 140 + big * 1.3, 'wheels blocked, then free']], '#1d120a')}`,
 };

@@ -153,7 +153,7 @@ def test_ends_on_a_lost_dart_link(make):
     assert len(r.sent) - n <= 1                                     # no keep-alive on old news
     m = r.wait_done(90)
     assert m.state == "DONE", m.error
-    assert len(r.creep_events()) == 1                               # not started again when the link came back
+    assert [s[2] for s in r.sent if s[3]].count("ANCHOR") == 1      # not started again when the link came back (the check has its own)
     assert m.shot["drag_in_end"] in ("no answer from the dart", "host silent")
 
 
@@ -230,3 +230,12 @@ def test_stop_ends_it_with_one_stop(make):
     time.sleep(0.3)
     cmds = [c["cmd"] for c in r.mb.received]
     assert r.mb.state == "IDLE" and "creep" not in cmds[cmds.index("stop"):]
+
+
+def test_no_wind_in_with_the_leg_out_first(make):
+    """Dart 5.0 with the switch on: the rope stays loose while the drills go in."""
+    r = make(loose_m=0.2)
+    r.md.leg_front = True
+    m = r.run(90)
+    assert m.state == "DONE", (m.error, r.answers[-3:])
+    assert not [s for s in r.sent if s[3] and s[2] == "ANCHOR"]

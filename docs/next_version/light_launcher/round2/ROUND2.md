@@ -2,13 +2,13 @@
 
 24 December 2026. Everything is calculated or guessed. **Nothing was printed, weighed or thrown.**
 
-> **No spring goes in before the police registry has answered, and an adult is there.** Printing and moving the parts without the spring is fine.
+> **No spring goes in before the police registry has answered, and an adult is there.** Its parts are not printed before that either (decided on 24 December): nobody of us knows what counts as a part.
 
 <img src="img/whole.png" width="80%" alt="The whole launcher, drawn">
 
 ## Does it fit my rover?
 
-**How far must it throw, and is it worth building at all? [HOW_FAR.md](HOW_FAR.md).** Short: 3.0 m if it is built, but not as the next machine. Whether a screw set before the crossing is better is open, the hand test decides.
+**How far must it throw, and is it worth building at all? [HOW_FAR.md](HOW_FAR.md).** Short: 3.0 m if it is built, but not as the next machine: **by the newest sum the scoop holds after only 12 to 17 of 100 throws.** Whether a screw set before the crossing is better is open, the hand test decides.
 
 | | **Drawn here** | Short one | Long one |
 |---|---|---|---|

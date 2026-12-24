@@ -80,10 +80,10 @@ def crank():
 
 
 def crank_place(P, deg=0.0):
-    """Crank on the winch's six sided end -> cart frame."""
+    """Crank on the winch's six sided end -> cart frame. CRANK_FACE: the new shaft (D70) says itself where the crank stands, so that its screw meets the hole."""
     n = W.N(P)
     Md = tf.mul(tf.T(W.U_D, -n["Y0"], n["w_d"]), tf.Rx(-90))
-    return tf.mul(to_cart(), Md, tf.T(0, 0, W.GEAR_HUB_Y0 - 0.5 + 12.5), tf.Rx(180), tf.Rz(deg))
+    return tf.mul(to_cart(), Md, tf.T(0, 0, getattr(W, "CRANK_FACE", W.GEAR_SCR_Y + 6.0)), tf.Rx(180), tf.Rz(deg))
 
 
 # ------------------------------------------------------------------------------------------------ print file, pictures
@@ -163,8 +163,8 @@ def sheet():
     img = lambda n: os.path.join(HERE, "img", n)
     d = tempfile.mkdtemp()
     K.sheet(os.path.join(d, "WINCH_RESCUE.pdf"), "Hand winch pulls a stuck cart: who holds what", [
-        ("p", "One sheet, two sides. Two people, one of them an adult. Glasses on. All calculated, nothing tried. Times and packing: SAND_DAY_PLAN.pdf."),
-        ("img", img("plan.png"), 160),
+        ("p", "One sheet, two sides. Two people, one of them an adult. Glasses on. All calculated, nothing tried. Times and packing: SAND_DAY_PLAN.pdf. **No pipe, no cable where we dig: the owner or byda.com.au says so. No answer yet: no pulls.**"),
+        ("img", img("plan.png"), 148),
         ("img", img("in_sand.jpg"), 112),
         ("t", [["Moment", "A, left of the cart, kneels", "B, left of the line, stands"],
                ["1  Anchor", "presses the stick in until it stands, then hammers", "hands off, 1 m away, checks: upright?"],
@@ -179,7 +179,7 @@ def sheet():
         ("h", "Build it, stop in time, write it down"),
         ("p", "**You need:** the winch of plate 1 with 3 m of line, the two new parts (winch_rescue_PLA, 1 h 55, 55 g), 7 screws M3 x 8, 3 pencils, a luggage scale, the printed test cart with three bags of sand. **Weigh it all together: 3 kg. Lighter? Do not start, it tips too early.** Also: hammer, a stick 2 cm thick and 40 cm long, plastic lid, ruler, brush, cloth, cord to tie the bags, pen, screwdriver, glasses for everybody. No gloves at the crank and the collar."),
         ("imgs", [(img("cart.jpg"), "The crank is on the left."), (img("pencil.jpg"), "The pencil, for a pause only.")], 125),
-        ("n", ["**Build.** Foot to the winch's front wall, 2 screws from inside. Foot to the back of the cart, 4 screws. Short crank on, 1 screw. The line leaves at the BOTTOM of the drum, goes through the left window of the deck and out over the round lip under its front edge. Pen mark on the line 40 cm from its knot: the mark never leaves the drum.",
+        ("n", ["**Build.** Foot to the winch's front wall, 2 screws from inside. Foot to the back of the cart, 4 screws. Short crank on until its hole shows the shaft's hole (not there? turn it one side on), 1 screw. The line leaves at the BOTTOM of the drum, goes through the left window of the deck and out over the round lip under its front edge. Pen mark on the line 40 cm from its knot: the mark never leaves the drum.",
                "**Anchor** 1.5 m in front, by hand: a stick 2 cm thick, 20 cm deep. Scale between line and anchor. **Pull the hook by hand, let go: the number must fall again.** Not? Hold function off.",
                "**Crank** slowly: down at the front, up at the back. The finger on the orange collar only until it takes the drum along, while the line is still LOOSE. Line tight: no finger near it. "]),
         ("box", "**STOP at 5 kg on the scale. Stop means: hold the crank, then turn it slowly BACK until the line is loose.** Also when a rear wheel lifts, the anchor moves or plastic turns white. (Pull 0: 2.5 kg.) "
@@ -187,7 +187,7 @@ def sheet():
                 "**What gives way first** is the anchor or the cart: it tips at about 6 kg on hard ground."),
         ("t", [["Pull, wheels free", "Anchor", "Highest kg", "Moved cm", "Slipped cm", "Gave way"],
                ["0  line tied to the cart itself", "none", "no more than 2.5", "", "", ""], ["1  on the floor, at home", "heavy table", "", "", "", ""], *[[f"2  wheels 2.5 cm in sand, try {k}", "stick", "", "", "", ""] for k in range(1, 6)]], [58, 22, 30, 21, 23, 20]),
-        ("p", "**Pull 0:** the cart must stay, else your hand pushes it. **Pull 1:** a loop of cord low round one leg of a heavy table, scale in the loop. The table moves? Stop. **You pressed on the corner? Write P beside the kilos.** **We expect** for 3 kg: 1 kg (0.3 to 2). **It works** when it comes out (40 cm) in 4 of 5 tries and the anchor slipped less than 10 cm. **Locked wheels are not pulled here:** see the sand test."),
+        ("p", "**Pull 0:** the cart must stay, else your hand pushes it. **Pull 1:** a loop of cord low round one leg of a heavy table, scale in the loop. The table moves? Stop. **You pressed on the corner? Write P beside the kilos.** **We expect** for 3 kg: 1 kg (0.3 to 2). **It works** when it comes out (40 cm) in 4 of 5 tries and the anchor slipped less than 10 cm. **Locked wheels:** see the sand test."),
     ])
     shutil.copy(os.path.join(d, "WINCH_RESCUE.pdf"), HERE)
 

@@ -6,7 +6,7 @@
 
 <img src="img/scoop.png" width="720" alt="The scoop ready to dig, and how it prints">
 
-- **One printed piece, no supports, nothing to buy.** 119 g by the slicer, about 140 g with coins. The rival plough weighs 250 g. The first drawing had 71 g, but its arm could break (section 4), so this one is thicker.
+- **One printed piece, no supports, nothing to buy.** 119 g by the slicer, about 140 g with its small coins, about 260 g with the 120 g on the blade that the sand morning uses ([COINS](../scoop_tips/COINS.md)). The rival plough weighs 250 g. The first drawing had 71 g, but its arm could break (section 4), so this one is thicker.
 - **Dry sand, highest pull between 60 and 120 cm: best guess 55 N, range 30 to 90 N.** Rival, measured: 75 N (58 to 90). For each gram that is only about 1.3 times as much, and the ranges overlap. It is not stronger.
 - **It lands with its nose down in about 70 of 100 simulated drops** from 1 m. The test stops the idea at 5 of 10 or fewer.
 - **The front edge decides the rest.** In dry sand it digs in 78 % as printed (0.5 mm) and 95 % when filed to 0.2 mm. In a dug bed: 0 % as printed, 85 % only with a fresh 0.2 mm edge, and PLA wears.
@@ -77,6 +77,8 @@ It prints standing, so the layers lie across the arm and across the blade. Allow
 - **Real slicer** (Bambu Studio 2.9.2, X2D), no warnings, no supports, brim complete: middle 4.4 hours, 119 g; quick 1.35 hours, 27 g.
 
 ## 5. The test
+
+**Changed on 24 December, before any drop:** the big piece now waits for [ten drops of the small sharp scoop](../which_way/DOES_IT_DIG_IN.md) (42 minutes): does it bite? And it is now printed from [`middle_scoop_sharp_PLA.3mf`](../scoop_edge/EDGE.md), 4.4 hours, 118 g, with an edge that needs no file. The quick piece below only answers how a scoop lands. That matters for throwing, not for a scoop laid down by hand.
 
 **One page: TEST_SHEET.pdf.** First the **quick piece** (1.35 hours, 27 g, same shape at 58 % of the size): ten drops from 1 m on loose ground, nose taped. In the simulation it behaves like the big one (70 % against 71 %). Only if it passes, print the middle one and pull it five times with a filed edge. **Dead if** the nose is down in 5 or fewer of 10 drops, or if it averages under 4.3 kg in dry sand. That is the rival's hold for each gram. If 70 % is right, there is still about 1 chance in 7 that it gets only 5 or fewer by bad luck. We keep the rule anyway. **Passed: 8 or more of 10. With 6 or 7 do ten more: 15 of all 20 must be a yes, or it is dead** (changed on 24 December, before any drop: with "7 of 10 passes" a scoop that works only 5 times in 10 got through in 17 of 100 cases, now in 6, `docs/report/paper/RULES_CHECKED.md`). **So our own guess of 70 % passes in only about half of all tries.** That is meant: the big piece costs 4.4 hours.
 

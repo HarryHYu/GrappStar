@@ -1,4 +1,4 @@
-# KEDGE dart bench test (firmware v4.8, dart v37)
+# KEDGE dart bench test (firmware v5.0, dart v37)
 
 Goal: every motor turns the right way and stops on its own, both sensors work, the current limits are real numbers, the
 dart rights itself from its back and its sides, and one full anchor and release runs on soil. About 1 hour.
@@ -8,6 +8,27 @@ direction is set by the wiring, never in the firmware. LEFT is your left when th
 left" means the nose is on your right.
 
 **First flash and first look: README.md "First flash", then come back here.**
+
+## First: the board alone on a USB cable (20 minutes)
+
+The small computer of the dart, nothing soldered to it, no battery, no motor. A wired dart works too: then the **power loop plug is
+out**. The program is already on the board (not flashed yet? README.md "First flash", parts A and B). Click the flat antenna onto the round gold socket, lay
+the board on wood or paper, plug the USB cable into the computer. In Arduino IDE: Tools > Port (the board), then Tools > Serial
+Monitor, **115200 baud**, "No line ending". Type a letter and press Enter.
+
+| Check | Do | Good (bare board) | If not |
+|---|---|---|---|
+| Is it alive, and which version? | type `h` | two lines of keys, the first starting `KEDGE v5.0 (v37) ready.` | silent: other port, 115200, tap the tiny R button. An older number: flash again |
+| What does it feel? | type `z` | `0 device(s). Expect 0x40 ...`, then `stop` (it stops the motors before it looks) | a wired dart shows `0x40` and `0x4a` or `0x4b` |
+| Does it answer stop? | type `s` | `stop` | |
+| Does the page open? | phone: WiFi `KEDGE`, password `grappstar` ("no internet" is normal), open `http://192.168.4.1` | heading `KEDGE dart v5.0 (v37)`; `IDLE`, `INA219 MISSING`, `BNO085 MISSING` (`rail -1.00 V` and `battery unknown` are normal here) | antenna not clicked on; turn mobile data off |
+| Does the phone's STOP arrive? | press **STOP** on the page | a **new** line `stop` comes in the Serial Monitor | |
+
+On a bare board the line `I2C bus stuck: recovered (9 clocks, Wire restart)` comes again every few seconds. That is right: it looks
+for its two sensors. The board gets warm, 50 to 60 C on the silver lid: unplug when done. Nothing can move: there is no motor power.
+This shows that the computer, its program, its WiFi and STOP work. It shows nothing about the sensors, the motors or the battery.
+
+## When to run each part
 
 When to run each part:
 
@@ -163,7 +184,7 @@ Write down: **left pod ok / slipped at ____ kg, right pod ok / slipped at ____ k
 
 - It holds: good.
 - It slips with less: stop here and send a photo of both couplers. They are the two round shafts (`coupler_L` and
-  `coupler_R`) in `4_dart_real_black_parts_PPA-CF`, 1.5 g each to print again.
+  `coupler_R`) in `round11_black_1_leg_and_small_pieces_PPA-CF`, 8 g and 51 minutes to print again.
 - Afterwards hold `!` until the pods stop by themselves.
 
 **What a slip looks like later, after a hard landing:** the pods hang a little down (up to 3 cm at the tips) although they
@@ -299,7 +320,7 @@ The four-motor arrays are in the order {deploy, leg (the `KICK` channel), drills
 | `legStallMs` | how long the leg may push at its stall | 3000 |
 | `drillPairStallMa` | the drill pair stall itself (step 4.2); the deploy guard is 67 % of it (`drillGuardFrac`) | 700 |
 | `imuUpAxis`, `imuNoseAxis` | from step 7 (1 = x, 2 = y, 3 = z, minus for a minus axis) | 3, 0 (0 = nose not known: tilt check only) |
-| `battLowV`, `battCritV` | leave unless the BMS cuts out earlier than 6.4 V at rest | 6.8, 6.4 |
+| `battLowV`, `battCritV` | leave unless the BMS cuts out earlier than 6.6 V at rest | 6.8, 6.6 |
 
 The PC tests use a motor model with the old bench stall currents (pods and leg 185 mA, drills 700: `Plant` in
 `test/test_logic.cpp`, and the `kStall`, `dStall`, `drStall` ranges in `test/fuzz_logic.cpp`). If a stall you
@@ -331,3 +352,10 @@ Phase `IDLE`, fields present. Or simply `curl http://192.168.4.1/status`.
 4. Camera (after the RC832 is set up): switch on the RC832 and check the picture.
 
 Bring back: the numbers from steps 1 to 5, 7 and 9. They go into `Tuning` and the REPORT.
+
+## The "in the ground" limits (v4.9)
+
+The dart says "in the ground" from the drills' current. Its two numbers are guesses (`soilInMa` 250, `soilInMs` 1500 in `kedge_logic.h`).
+Before trusting them: run `/auto` in real soil and on a hard floor or a board, and write down `soil_mA`, `ground` and `ground_why` each
+time. The limit must lie between the two.
+

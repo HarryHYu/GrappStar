@@ -1,0 +1,98 @@
+== the joint on the white wheel: how deep does each piece sit in the next (mm)? ==
+second pin of the wheel: stands 8.6 above the wheel, the disc is 9.2 thick there, the pin goes 8.6 into it
+room up and down for the whole stack under the closed cover: 1.3. So the disc can never lift off the pin by more than that: 7.3 stay in
+blocks (disc in ring, ring in shaft) 5.6 high in slots 6.0 deep, with all room on one side still 4.0 in
+cover: hole for the shaft 10 long, plate 8 more; plastic under the head of the old screws 2.4
+the plate's screw holes: 3 M3 at radius 29.5; the cover on the gearbox: 3 old screws at radius 40, 37, 35
+
+== how firm? MPa in the plastic (CALCULATED), at 3 springs 2.4, at the two bits of filament breaking, and the motor blocked 6 (guess) and 12 (worst guess) N m at the wheel ==
+    2.4 N m: second pin  175 N, presses  4.4 MPa on the disc; each block   63 N, presses  1.6, shears  0.9; four screws instead of the pin   32 N each ( 2.0 MPa on the nylon); cover screws   21 N, plate screws   27 N each
+    3.9 N m: second pin  285 N, presses  7.1 MPa on the disc; each block  103 N, presses  2.6, shears  1.5; four screws instead of the pin   53 N each ( 3.2 MPa on the nylon); cover screws   35 N, plate screws   44 N each
+    6.0 N m: second pin  438 N, presses 10.9 MPa on the disc; each block  158 N, presses  3.9, shears  2.4; four screws instead of the pin   81 N each ( 4.9 MPa on the nylon); cover screws   54 N, plate screws   68 N each
+   12.0 N m: second pin  876 N, presses 21.8 MPa on the disc; each block  316 N, presses  7.9, shears  4.7; four screws instead of the pin  162 N each ( 9.8 MPa on the nylon); cover screws  107 N, plate screws  136 N each
+   wall of the disc between the pin's slot and the middle hole 6.0 mm, to the outside 5.9 mm
+   plain plastic (PLA) gives way at about 50 to 60 MPa pressed, 30 sheared (book values, whole print less)
+
+== the joint put together wrong: how much too high does the cover then stand (mm)? The sheet's own sign is 'the cover lies on the edge all round' ==
+   all right: disc 0.0, ring 0.0, shaft 0.0, cover 0.0 too high  -> seen
+   disc turned, the second pin not in its slot: disc 8.6, ring 8.4, shaft 8.2, cover 7.6 too high  -> seen
+   disc upside down: disc 8.2, ring 13.6, shaft 13.4, cover 12.8 too high  -> seen
+   ring upside down: disc 0.0, ring 5.4, shaft 10.8, cover 10.2 too high  -> seen
+   ring a quarter turn round: disc 0.0, ring 5.4, shaft 5.2, cover 4.6 too high  -> seen
+   shaft a quarter turn round: disc 0.0, ring 0.0, shaft 5.4, cover 4.8 too high  -> seen
+   ring forgotten: the shaft's foot drops 6.6 too deep on the disc's own blocks, the cover closes: NOTHING shows on the cover
+   the disc on the pin can be turned by hand to and fro 1.6 degrees, that is 0.7 mm at its edge; more: it is not on the pin or the pin is loose
+   the disc's two blocks stand 7.8 above the gearbox's edge: two fingers can lift it out again
+
+== every outline d mm too wide a side (print pose, 0.6 mm layers): overlap in mm3 of parts that must go together. Under 1 = goes ==
+                                             0.00     0.05     0.10     0.15     0.20
+   drive disc over the wheel's pins          -0.0      0.0      0.0      0.0      0.4
+   ring on the disc                          -0.0      0.0      0.0      6.6     20.7
+   shaft on the ring                         -0.0      0.0      0.0      6.0     18.7
+   shaft in the cover's hole                  0.0      0.0      0.0     24.8     76.7
+   shaft in the plate's hole                  0.0      0.0      0.0     26.7     82.1
+   small gear on the shaft                    0.0      0.0      1.2    168.8    338.0
+   main gear on the plate's stub              0.0      0.0      0.0     94.8    282.8
+   main shaft in the main gear                0.0      0.0      0.0    248.9    498.3
+   main shaft in the launch sleeve            0.0      0.0      0.0     40.1    115.9
+   three gears on their posts                 0.0      0.0      0.0     34.3    103.0
+   winch gear on the winch shaft              0.0      0.0      0.0    136.3    274.8
+   long bar on posts and hub                  0.0      0.0      0.3     64.3    162.8
+   small gear's teeth in the main gear        0.0      0.0      0.0      0.0      4.2
+   gears' teeth, 1 and 2                      0.0      0.0      2.0      5.8     11.0
+   gears' teeth, 2 and 3                      0.0      0.0      1.7      5.4     10.5
+   gear 3 and winch gear                      0.0      0.2      2.9      7.2     12.9
+   gear stand between its ridges             -0.0      0.0      0.0      0.0      0.0
+   motor plate between its ridges             0.0      0.0      0.0      0.0      0.0
+   left lever on the rail                     0.0      0.0      0.0      0.0      0.0
+   filament hole drawn 2.2: at 0.00 fat 2.2 wide; the filament is 1.75
+   filament hole drawn 2.2: at 0.05 fat 2.1 wide; the filament is 1.75
+   filament hole drawn 2.2: at 0.10 fat 2.0 wide; the filament is 1.75
+   filament hole drawn 2.2: at 0.15 fat 1.9 wide; the filament is 1.75
+   filament hole drawn 2.2: at 0.20 fat 1.8 wide; the filament is 1.75
+
+== the old cover screws: which tool reaches the head at the bottom of its hole? ==
+   hole 1: 9 wide, 23 deep
+   hole 2: 9 wide, 23 deep
+   hole 3: 9 wide, 23 deep
+   a cross or star bit 6.4 thick, a hex key: yes. A nut spanner (socket) for a six sided head of 7 mm is about 10 thick, for 8 mm about 11: NO, the hole is 9
+   the old steel cover is about 1 mm thick, ours 2.4 under the head: each old screw bites 1.4 mm less, about 3 turns of M3 less  (GUESSED: nobody knows the old screws)
+
+== taking the motor's joint apart, from the finished machine ==
+   motor unit out to the right, all in place: BLOCK motor_cover+motor_disc+motor_puck+motor_shaft+motor_pinion+motor_plate+motor_gearbox+motor_wheel_pin+motor_white_wheel+drum_coupler+drum_shaft: drum_coupler hits winch_sw_index (482 mm3, 24 mm from its place) | in place: drum_coupler already sits in winch_sw_i
+   the same, third lever off first: ok    motor_cover+motor_disc+motor_puck+motor_shaft+motor_pinion+motor_plate+motor_gearbox+motor_wheel_pin+motor_white_wheel+drum_coupler+drum_shaft: free
+   the same, Jetson and third lever off first: ok    motor_cover+motor_disc+motor_puck+motor_shaft+motor_pinion+motor_plate+motor_gearbox+motor_wheel_pin+motor_white_wheel+drum_coupler+drum_shaft: free
+   motor foot x -97, all in place: ok    screw motor foot x -97: bites 5.0 mm, key long 140, short 0 deg
+   motor foot x -97, Jetson out: ok    screw motor foot x -97: bites 5.0 mm, key long 140, short 10 deg
+   motor foot x -63, all in place: ok    screw motor foot x -63: bites 5.0 mm, key long 340, short 0 deg
+   motor foot x -63, Jetson out: ok    screw motor foot x -63: bites 5.0 mm, key long 340, short 40 deg
+   main shaft and main gear off: ok    drum_coupler+drum_shaft: free
+   small gear off: ok    motor_pinion: free
+   plate off: ok    motor_plate: free
+   cover off: ok    motor_cover: free
+   shaft off: ok    motor_shaft: free
+   ring off: ok    motor_puck: free
+   disc off: ok    motor_disc: free
+   screw plate 0 with the small gear still on: ok    screw plate 0: bites 5.0 mm, key long 360, short 180 deg
+   screw plate 1 with the small gear still on: ok    screw plate 1: bites 5.0 mm, key long 360, short 200 deg
+   screw plate 2 with the small gear still on: ok    screw plate 2: bites 5.0 mm, key long 360, short 70 deg
+   brass in the plain cover: 3, they go into the black one
+
+== screws and inserts, step by step ==
+   part A, plate on the cover: 3
+   part A, disc without a second pin (only then): 4
+   gear stand: 2
+   wire screw A of the third lever: 1
+   winch gear: 1
+   long bar: 2
+   left lever A B C: 3
+   right lever A B C: 3
+   motor unit's foot: 2
+   third lever B C: 2
+   bar over the computer board: 1
+   motor driver: 2
+   box tab: 1
+   lid: 1
+   part A 7, part B 21, together 28; inserts 3 + 4 = 7
+   parts list of the drawing: {'screws': 57, 'inserts': 20, 'inserts_all_new': 27}
+   base/spec: inserts in hand 40, dart 7 + its fit test 6

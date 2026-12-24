@@ -5,14 +5,14 @@
   "11 | Nothing with a battery and nothing printed stays in a hot car. | Batteries can burn, prints go soft and bend.",
   "12 | Stopping is a result. Anybody may shout \"Stop\". Write down what you saw. | No number is worth a finger.",
   "2 | Somebody is at home and awake until the print ends. Big plates start at 7 in the morning. Smoke alarm in the room. | A fire at night is noticed too late.",
-  "3 | Before rod, nail or stick go into the ground: an adult opens byda.com.au and shows the spot, 1 m from every likely line. The drill test (5 cm): an adult shows the spot, or use a bucket of soil. | Cables and pipes in a garden can lie shallow.",
+  "3 | Before rod, nail or stick go into the ground: the cable plans are there (byda.com.au, ask some days before) and an adult shows the spot, 1 m from every likely line. Until then nothing deeper than 5 cm. The drill test (5 cm): an adult shows the spot, or use a bucket of soil. | Cables and pipes in a garden can lie shallow.",
   "4 | Glasses on when you pull, hammer, cut, clip wire, solder. | A splinter is faster than your eyelid.",
   "5 | Pulling: nobody in line with the cord. Scale beside your hip, one foot back, nothing behind you. Never the cord round a hand. Never across a path. | What lets go flies along the cord, and you fall backwards.",
   "6 | Stop at the kilos on the sheet. Over 5 kg: an adult is there, towel over the cord. Your 1 mm line, never nylon. | Plastic snaps without a warning, and nylon throws it much harder.",
   "7 | Outside from 6 to 10 in the morning, or after 4. Hat, sleeves, sun cream, a drink every half hour. 35 °C or more: not today. | Heat makes you clumsy first, then ill.",
   "8 | Knife: cut away from the hand that holds the part. Part on the table. Tired? Stop. | The knife slips when the plastic gives way.",
   "9 | Soldering iron: only in its stand, window open. An adult knows it is on. Plug out at the end. | It looks the same hot and cold.",
-  "Battery swells, hisses, smokes | Do not touch it. Everybody out, door closed, 000.",
+  "Battery swells, hisses, smells or smokes | Do not touch it. Everybody out, door closed, 000.",
   "Burn | 20 minutes under cool running water. No ice, no cream.",
   "For garden, printer and kitchen table, until 15 January.",
   "Gas smell, sparks, a cut cable | Far away first, then 000.",
@@ -32,7 +32,7 @@
   "An adult asks for the plans at byda.com.au (free) some days before.",
   "An adult is there for pulls over 5 kg, for the motor and at the beach.",
   "An adult knows what lies under the ground, or you do not dig there.",
-  "Drill by hand | push 1 kg, no pulling | the sharp point in your other hand",
+  "Drill by hand | push 1 kg, pull out 3 kg | the sharp point in your other hand",
   "Garden, the two fork screws | 1.5 kg, with steel rods 4 kg | the same",
   "Garden, thick stick, both big screws, plate, ploughs | 15 kg | not small: piece or cord flies, you fall backwards",
   "Garden, thin stick and dart's drill | 5 kg, drill without a nail 1.5 kg | the piece snaps, a splinter",
@@ -43,9 +43,9 @@
   "Never in dunes, never among wild plants.",
   "Printed cart of 2, 3, 5 kg | hard ground 3.5, 5.5, 9 kg. In sand: 2 kg cart 6 kg, 5 kg cart 15 kg | it tips forward and the bottles fall",
   "Sand, cart | 15 kg, 2 kg cart 6 kg, a helper turns the wheels: 6 kg | not small: cord flies, you fall backwards",
-  "Sand, scoop and the small 15 g plough | scoop 7 kg, plough 3 kg | the scoop jumps out of the sand toward you",
+  "Sand, scoop, stick, small plough | scoop 7 kg, plough 3 kg, stick 6 kg | scoop or stick jumps toward you",
+  "Small red screw (10 cm) | 3 kg, later, short point on the TEST_SHEET: 5 kg | the same, and hair or a finger at the turning screw",
   "Stop over 5 kg?",
-  "Ten centimetre screw | 5 kg, long point 3 kg | the same, and hair or a finger at the turning screw",
   "at 15 kg nylon stores more than ten times as much as your line.",
   "far away, 000.",
   "let go, leave the tool where it is, everybody away, tell an adult.",
@@ -59,7 +59,7 @@
   "An adult is at home and awake whenever one is charging.",
   "Before charging | not swollen, no dent, no smell, cold | the same. The dart's power plug is OUT. That plug never goes into the wide charge socket",
   "Carry it unplugged, plugs taped, in the bag, never loose with tools or keys.",
-  "It smokes, hisses, gets hot or burns | Do not touch it. Everybody out, close the door, call 000. Do not breathe the smoke. Do not try to put it out.",
+  "It swells, hisses, smells, smokes, gets hot or burns | Do not touch it. Everybody out, close the door, call 000. Do not breathe the smoke. Do not try to put it out.",
   "Never at night, never when you go out.",
   "Never below | 9.9 V while working | 6.0 V",
   "Never in a car in the sun.",
@@ -75,9 +75,9 @@
  ],
  "docs/safety/EMERGENCY_CARD.md": [
   "2. A finger, hair or cloth is caught in the gears or the winch | Pull the yellow plug in the motor's battery wire, then the battery. Never turn the motor to get free. Sled at the FRONT: an adult pulls the two bits of filament out of the small gear, now the gears turn by hand. Hair or cloth: cut it. Sled NOT at the front: leave the bits in, take nothing off the launcher, call 000.",
-  "4. It is drawn and nothing works | First nobody touches anything: no button, no hand. Then only with the adult, only in this order (tried in the simulation, never on a real machine). Two people. Yellow plug out, everybody back, nobody in front. Take off no spring, do not carry or tip it.<br>The adult, from behind, one finger on the line between drum and rail:<br>A) It gives way about 1 cm. The gear holds the sled. Red bar in from the left, in the window just in front of the sled. No free window: no hand goes near, ask for help. Then do \"It is drawn and the motor does not run any more\" in the motor building sheet, step 4 and on.<br>B) It is hard like a guitar string. The sled hangs on the line. No button, no filament, no crank. Dart still IN the launcher: is the red bar in? It must come out before the cut. The yoke leans on it: never pull it, never cut, everybody back, ask for help. It does not lean on it: the adult takes it out from behind, on the left. Then the adult, glasses on, behind the board, cuts the line there, between drum and rail, from behind. It shoots at that moment. Dart gone: do not cut, everybody out, ask for help.",
-  "6. A battery hisses, swells, smokes or burns | Do not touch it and do not fight the fire. Everybody out and away from the smoke, close the door behind you, call 000. Outside: 10 m away, wind in your back. This is also true for the battery inside the dart. Only if you do not have to go past it: switch the charger off at the wall. It can start to burn again later, so do not go back before the firefighters say so. A battery that is only dented or a little swollen and is COLD: do not use or charge it, see the battery card.",
-  "CALL 000 for somebody badly hurt, a hurt eye, or any battery that smokes or burns. Say: \"a spring launcher hit a person\" or \"a lithium battery is burning\".<br>We are here (address): ................................................................................................................<br>Adult: .................................................................. Phone: ..........................................................<br>Nearest hospital with an emergency department: ...............................................................................<br>Smoke breathed in or battery liquid on the skin or in the mouth, person awake: Poisons Information 13 11 26 (day and night).",
+  "4. It is drawn and nothing works | First nobody touches anything: no button, no hand. Then only with the adult, only in this order (tried in the simulation, never on a real machine). Two people. Yellow plug out, everybody back, nobody in front. Take off no spring, do not carry or tip it.<br>Glasses on, face behind the board, no hand on gears or rail. The adult, from behind, one finger on the line between drum and rail:<br>A) It gives way about 1 cm. The gear holds the sled. Red bar in from the left, in the window just in front of the sled. No free window: no hand goes near, ask for help. Then do \"It is drawn and the motor does not run any more\" in the motor building sheet, step 4 and on.<br>B) It is hard like a guitar string. The sled hangs on the line. No button, no filament, no crank. Now line, winch, gears and motor hold the springs: if one gives way it shoots by itself, at any moment. The adult goes near only to do the next step. Dart still IN the launcher: is the red bar in? It must come out before the cut. The yoke leans on it: never pull it, never cut, everybody back, ask for help. It does not lean on it: the adult takes it out from behind, on the left. Then the adult, glasses on, behind the board, cuts the line there, between drum and rail, from behind. It shoots at that moment. Dart gone: do not cut, everybody out, ask for help.<br>By hand, no motor side on it: only the adult, everybody else back, one watches the front. Red bar in as in A, by its handle only. Crank broken or off: crank on again, handle to the front, push until the yoke is off the bar, keep pushing, bar out: it shoots. Dummy fell out: bar in, then the adult lays it back from above. No free window: with one spring shoot it empty from behind the board, with two or three no hand, ask for help. Gears locked: everybody out, ask for help.",
+  "6. A battery swells, hisses, smells, smokes or burns | Do not touch it and do not fight the fire. Everybody out and away from the smoke, close the door behind you, call 000. Outside: 10 m away, wind in your back. This is also true for the battery inside the dart. Only if you do not have to go past it: switch the charger off at the wall. It can start to burn again later, so do not go back before the firefighters say so. A battery that is only dented or a little swollen and is COLD: do not use or charge it, see the battery card.",
+  "CALL 000 for somebody badly hurt, a hurt eye, or any battery that smokes or burns. Say: \"a spring launcher hit a person\" or \"a lithium battery is burning\".<br>We are here (address): ........................ ........................ ........................ ........................<br>Adult: ........................ ........................ Phone: ........................ ........................<br>Nearest hospital with an emergency department: ........................ ........................ ........................<br>Smoke breathed in or battery liquid on the skin or in the mouth, person awake: Poisons Information 13 11 26 (day and night).",
   "Tell the adult who signed the risk form."
  ],
  "docs/safety/EVERY_BATTERY_MOMENT.md": [
@@ -87,8 +87,7 @@
   "5 | First charge of the flat pack | no evening says it, only the battery card | wrong program, night, wooden desk | 3 | on the card yes, in evening C no | Before evening C: read the battery card. The pack is charged there, by day, with an adult awake. | 24 Dec: evening C, rules"
  ],
  "docs/report/FILMING_PLAN_2.md": [
-  "2:32 to 2:57 | shot 5: the launcher draws, the red bar goes in | \"This is the launcher. We turn it by hand and there are no springs on it. The gear pulls the slide back and holds it. The red bar locks it. Before we put a spring on, the police must answer our letter, and an adult must be there.\"",
-  "2:32 to 2:57 | whatever launcher parts are printed, in the hand; a_draw and b_shot for 12 s, labelled | \"The launcher is still in the printer. These parts are done. The rest is a computer picture: a gear pulls the springs back, then the dart flies. We have not fired anything. First the police must answer our letter, and an adult must be there.\"",
+  "2:32 to 2:57 | shot 5: the launcher draws, the red bar goes in | Turned by hand, no springs on it. Before a spring goes on: an answer from the police, an adult there. What do the gears do, what does the red bar do?",
   "An adult is there when a motor winds a rope, and always when a spring is on.",
   "An adult puts it online.",
   "Conrad, hand-in 8 January, 4 minutes 15",
@@ -97,8 +96,9 @@
   "the signed risk form, the test day card read aloud, an adult, glasses, the strong black parts, the 10 minute brake test."
  ],
  "docs/next_version/test_days/GARDEN_DAY.md": [
-  "0:45 | Three rounds (9 pulls). Piece in, cord on, pull. | Slip into the picture, starts the film, calls \"STOP\" at 15 kg, writes how it ended. Rounds 1 and 2: a photo of each piece in the ground and of its hole, ruler beside it.",
-  "Ask an adult for the whole morning, and one more person for 45 minutes in the evening, to read the films.",
+  "0:45 | Three rounds (9 pulls). Piece in, cord on, pull. | Says only the slip number aloud, never the piece: the reader hears it. Slip into the picture, starts the film, calls \"STOP\" at 15 kg, writes how it ended. Rounds 1 and 2: a photo of each piece in the ground and of its hole, ruler beside it.",
+  "An adult looks up the water rules first.",
+  "Ask an adult for the whole morning, and one more person for 60 minutes in the evening, to read the films.",
   "Clock | Student | Helper (an adult)",
   "No adult:",
   "Start at 6:00 in summer:",
@@ -109,8 +109,10 @@
   "at 15 kg (sticks and screw), when plastic cracks or turns white, when the cord frays."
  ],
  "docs/next_version/test_days/SAND_DAY_PLAN.md": [
-  "In summer start at 6:00.",
+  "Little time. An adult is there all the same | the same, four rounds count, 6 pulls | the same",
   "Morning 1 | Morning 2 | Student | Helper (an adult)",
-  "cart at 15 kg, but 6 kg with turned wheels or half speed (the helper is near), scoop at 7 kg, or when plastic cracks."
+  "Start at 6:00, last pull at 10:00.",
+  "The adult is the helper and reads page 4 of `SAND_DAY.pdf` first.",
+  "cart at 15 kg, but 6 kg with turned wheels (the helper is near), scoop at 7 kg, wooden stick at 6 kg, or when plastic cracks."
  ]
 }

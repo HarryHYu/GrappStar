@@ -4,7 +4,7 @@ const {chromium}=require('playwright'),S=require('os').tmpdir()+'/',D='file://'+
 await Promise.all([[360,'light',1],[1280,'light',1],[390,'dark',1],[1280,'dark',1],[860,'light',1],[1010,'light',1],[390,'light',0],[1280,'light',0]].map(async([w,c,js])=>{const x=await b.newContext({viewport:{width:w,height:900},colorScheme:c,javaScriptEnabled:!!js,acceptDownloads:true}),p=await x.newPage(),n=`${w}_${c}_${js}`;p.on('pageerror',e=>ok(0,n+e.message));
 await p.goto(D+'data.html');await p.waitForTimeout(500);await p.screenshot({path:S+`data_${n}.png`,fullPage:true});
 const seen=s=>p.locator(s).evaluateAll(e=>e.filter(q=>q.offsetParent!==null).length);
-if(!js){ok(await seen('table.open tbody')===55,'lines without JS');ok(await seen('tr.more')===55,'details without JS '+await seen('tr.more'));ok(!await p.locator('.tools').first().isVisible(),'dead tools');
+if(!js){ok(await seen('table.open tbody')===72,'lines without JS');ok(await seen('tr.more')===72,'details without JS '+await seen('tr.more'));ok(!await p.locator('.tools').first().isVisible(),'dead tools');
  await p.goto(D+'try.html');await p.screenshot({path:S+`try_${n}.png`});ok(await p.locator('#plain').isVisible(),'plain answers');return x.close()}
 ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'overflow '+n);
 ok(await seen('tr.more')===0,'details closed');

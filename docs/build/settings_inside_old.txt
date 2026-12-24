@@ -25,12 +25,10 @@ base/out/display/plates/plate_2_PLA.3mf
 base/out/display/plates/plate_3_PLA.3mf
 base/pack/coupons/risk_plate_1_PLA.3mf
 base/pack/coupons/risk_plate_2_PPA-CF.3mf
-docs/report/paper/experiment/pins/ALL_FIVE_PINS_plate_PLA.3mf
 kedge/pack_v37/1_dart_fit_test_PLA.3mf
 kedge/pack_v37/1_dart_fit_test_socket_piece_only_PLA.3mf
 kedge/pack_v37/1_dart_fit_test_soft_pieces_TPU.3mf
 kedge/pack_v37/2_dart_drills_PLA.3mf
 kedge/pack_v37/3_dart_soft_parts_TPU.3mf
 kedge/pack_v37/3_dart_test_build_PLA.3mf
-kedge/pack_v37/4_dart_real_black_parts_PPA-CF.3mf
 kedge/pack_v37/5_dart_real_covers_PETG.3mf

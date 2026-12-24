@@ -478,7 +478,7 @@ class Camera:
                 "quality_detail": self._latest_q,
                 "bad": None if f is None else bool(f.bad),
                 "bad_frac": round(sum(stats) / len(stats), 3) if stats else None,
-                "recording": self._recorder.requested_path if self._recorder else None,
+                "recording": self._recorder.requested_path if self._recorder and not self._recorder.full else None,
                 "resolution": None if f is None else [int(f.img.shape[1]), int(f.img.shape[0])],
                 "age_s": None if f is None else round(now - self._last_rx, 3),
                 "buffer_frames": len(self._ring),

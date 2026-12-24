@@ -1,0 +1,7 @@
+"""MEASURE_IT.md -> MEASURE_IT.pdf, one side of A4.  python make.py  (needs markdown and node with Playwright)"""
+import os, re, subprocess, markdown
+R = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")); t = R+"/measure_it/_p.html"
+h = re.sub(r'<a href="(?!http)[^"]*">(.*?)</a>', r"\1", markdown.markdown(open(R+"/MEASURE_IT.md", encoding="utf-8").read(), extensions=["tables", "sane_lists"]))
+open(t, "w", encoding="utf-8").write(f'<!DOCTYPE html><html lang=en><meta charset=utf-8><title>Measure it</title><base href="file://{R}/"><style>@page{{size:A4;margin:10mm 13mm}}body{{font:9.4pt/1.24 "Liberation Sans",Arial,sans-serif;color:#111;margin:0}}h1{{font-size:15pt;margin:0 0 4px}}p,ul,ol{{margin:4px 0}}ul,ol{{padding-left:18px}}li{{margin:1.5px 0}}img{{display:block;margin:3px auto;width:128mm}}table{{border-collapse:collapse;margin:5px 0;width:100%}}td,th{{border:1px solid #777;padding:2px 6px;text-align:left;font-size:9.2pt}}td{{height:5.6mm}}td:first-child{{width:52mm}}</style>'+h)
+js = f"const {{chromium}}=require('playwright');(async()=>{{const b=await chromium.launch();const p=await b.newPage();await p.goto('file://{t}');await p.pdf({{path:'{R}/MEASURE_IT.pdf',preferCSSPageSize:true,printBackground:true}});await b.close()}})()"
+subprocess.run(["node", "-e", js], check=True, env={**os.environ, "NODE_PATH": subprocess.check_output(["npm", "root", "-g"], text=True).strip()}); os.remove(t)

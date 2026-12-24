@@ -1,5 +1,10 @@
-// KEDGE dart control logic v4.8 (dart v37): plain C++, no Arduino calls, so it is unit-tested on a PC (see
+// KEDGE dart control logic v4.9 (dart v37): plain C++, no Arduino calls, so it is unit-tested on a PC (see
 // ../test/test_logic.cpp). The sketch supplies the hardware through the Io struct and feeds IMU samples in.
+//
+// v4.9 (24 Dec 2026): ANCHORED has to be earned. "anchored" / ANCHORED only says that the anchor sequence has ended and the arms
+// may be out. Whether the dart is in the ground is a second word, /status "ground": "in" only when everything the dart can see
+// says so (tail down, drills under a load like soil for long enough, pods on their stops, nothing moved it), "not_sure" or "not_in"
+// with the reason in "ground_why". See judge(). The current limits of it are GUESSES until a real drill has turned in real soil.
 //
 // v4.8 (23 Dec 2026, dart v37): righting on a slope. On a slope of about 8 deg or more a dart lying well on its belly was often
 // called not upright (4.7). Now a pod roll goes on for about half of the pods' swing, and it is upright when the dart has turned by
@@ -44,7 +49,15 @@
 
 namespace kedge {
 
-static const char* const FW_VERSION = "kedge-dart-v4.8";
+// THE number of this program, written here and nowhere else in the code. docs/build/test_dart_version.py goes red when a paper or a
+// page that tells somebody what to expect names another one
+#define KEDGE_FW_NUMBER "5.0"
+// THE LEG OUT IN FRONT (v5.0), a switch that is OFF. Set it to 1 and flash again only after BOTH: the 10 minute table test in
+// kedge/round11/LEG_HOLD.md (the worm does not creep) AND a yes in docs/next_version/drill_bite/TABLE_CHECK.md
+#ifndef KEDGE_LEG_FRONT
+#define KEDGE_LEG_FRONT 0
+#endif
+static const char* const FW_VERSION = "kedge-dart-v" KEDGE_FW_NUMBER;
 
 // KICK is the channel of the righting leg (the name stays for the API: /status motors.kick); FOOT is not wired
 enum { DEPLOY = 0, KICK = 1, DRILLS = 2, FOOT = 3, NMOT = 4 };
@@ -88,6 +101,8 @@ struct Io {
   float (*rail_V)();                                // motor rail volts; <= 0 when unknown
   void (*log)(const char* line);
   void (*setVideo)(bool on);                        // optional video power switch (may be nullptr)
+  void (*saveRest)(uint32_t ms);                    // v5.0: the drill motors' rest that is left, kept over a restart (may be nullptr)
+  void (*noteFlight)(bool flying);                  // v5.0: "launch seen", in memory that survives a short restart (may be nullptr)
 };
 
 // Replace the current numbers with bench values (BENCH_TEST.md steps 3 to 6, written in at step 10). Currents are the total read by
@@ -105,7 +120,9 @@ struct Tuning {
   // after the pods: the drills run on until the tail is back down (v4.5, see the top). 107 mm of slide at about 12 mm/s
   // (7.4 V, 60 rpm; 20 mm/s would need 12 V) is 9 s; at most drillAfterMaxMs, long enough for the rover's gentle line pull to arrive (its loose line first).
   // Tail down = tilt under tailDownDeg (or under the tilt at the start of the step, on a slope) for tailHoldMs
-  uint32_t drillAfterMs = 5000, drillAfterMaxMs = 25000, tailHoldMs = 500; float tailDownDeg = 5;
+  // tailHoldMs (v4.9, was 500): a dart that the rope tips back onto its tail reads flat for about 0.6 s on the way (calculated),
+  // and 500 ms took that for "the tail is down"
+  uint32_t drillAfterMs = 5000, drillAfterMaxMs = 25000, tailHoldMs = 2000; float tailDownDeg = 5;
   uint32_t drillSpinMs = 250;                           // the pods wait this long after their lead while the drills spin up
   uint32_t drillLeadMs = 6000;                          // release: drills unscrew alone this long first (going in took them 5 s or more)
   uint32_t autoMaxMs = 240000, releaseMaxMs = 180000;   // whole-sequence limits: room for the 150 s milling deploy (v4.1) and,
@@ -116,7 +133,7 @@ struct Tuning {
   float noCurrentFrac = 0.4f; uint32_t noCurrentMs = 500;   // a lone motor under 40 % of its free current: open wire, or a
                                                         // short chopped by the DRV8833 protection (about 9 mA); worms 20+
   float lowRailV = 5.6f; uint32_t lowRailMs = 500;      // 2S at 2.8 V per cell under load
-  float armMinV = 6.6f;                                 // refuse to arm a flat battery (3.3 V per cell at rest)
+  float armMinV = 7.0f;                                 // v5.0 (was 6.6): no arming with auto on a tired battery, on the ground a "no" costs nothing
   uint32_t armMaxMs = 15UL * 60 * 1000;                 // an arm expires after 15 min without a launch
   uint32_t podLeadMs = 300;                             // pods steps start with the deploy worm alone (open wire, at the stop)
   uint32_t podsWithDrillsMs = 600;                      // release: the drills turn with the lifting pods this long, then the pods go on alone
@@ -134,7 +151,20 @@ struct Tuning {
   // battery (2S 18350) at rest: the INA219 bus voltage with no motor running for battRestMs. Low = 3.4 V per cell (about
   // 10 % left: a warning), critical = 3.2 V per cell (a few percent: /auto refused so an anchor is never left without
   // the charge to release it, and the video is switched off to stretch what is left; /release and keys still work)
-  float battLowV = 6.8f, battCritV = 6.4f, battHystV = 0.1f; uint32_t battRestMs = 1000;
+  // v5.0 (firmware/dart/power/POWER.md, calculated with a guessed discharge curve): /auto is refused under battCritV (was 6.4; at
+  // 6.4 V about 27 mAh are left, a hard anchor and letting go takes 43), the video goes off under battVideoV (was 6.4)
+  float battLowV = 6.8f, battCritV = 6.6f, battVideoV = 6.8f, battHystV = 0.1f; uint32_t battRestMs = 1000;
+  // v5.0 the leg out in front (docs/next_version/drill_bite/LEG_OUT_PROGRAM.md and kedge/round11/LEG_HOLD.md). All CALCULATED,
+  // nothing tried. Off: exactly the anchor of 4.9
+  bool legFront = KEDGE_LEG_FRONT;
+  uint32_t legFrontStallMs = 300,     // the stall line of every leg move (150): the paper said 165, a weak motor never gets there (fuzz)
+           legFrontOutMs = 8000, legWaitMs = 500, legSetMaxMs = 2000;
+  uint32_t legDrillMs = 90000, legMinLeftMs = 100000;
+  // back when the tail has sunk legSinkDeg since the leg stood, or has risen by legRiseDeg and come down legFallDeg again
+  float legSinkDeg = 5, legRiseDeg = 1, legFallDeg = 2, legNoGroundDeg = 2, legTipDeg = 18, legMinTravel = 0.6f;
+  // the drill motors warm by up to 27 K in 90 s (CALCULATED from the stalled current, a worst case; cooling GUESSED): after a
+  // try with more than longDrillMs of drilling, no /auto for restAfterLongMs
+  uint32_t longDrillMs = 30000, restAfterLongMs = 600000;
   // orientation while still, from the BNO085 accelerometer. imuUpAxis = the chip axis that points UP when the dart lies
   // belly down: 1 = x, 2 = y, 3 = z, negative = the minus direction (BENCH_TEST step 7 checks it; default: the BNO085
   // board lies flat on its deck, parts up, so chip +z is up). Tilt = angle between that axis and straight up.
@@ -196,6 +226,13 @@ struct Tuning {
   // than the drills can back them out of after standing (release margin 1.15). Anchor ends ANCHORED, warning depth_limited.
   // (Replaces the v4.1 85 % "drill relax" pause, which this lower line always reached first.)
   float drillPairStallMa = 700, drillGuardFrac = 0.67f;
+  // v4.9 ground verdict. GUESSES, not measured: two drills turning free take about 70 mA on the bench and are assumed under 250 mA
+  // when they only scrape hard ground; in soil about 420 mA is assumed. "Like soil" is from soilInMa up to the depth guard, and
+  // it has to add up to soilInMs while the drills turn forward. All currents at refV. Set both from BENCH_TEST with real soil
+  float soilInMa = 250; uint32_t soilInMs = 1500;
+  // turned more than this between "arms about to go down" and "at rest after drilling": not sure. From the ground check
+  // simulation (kedge/sim_righting/ground_check, slack line): chosen on its own runs, so expect a little worse
+  float turnMaxDeg = 15;
   // release: drills that stall unscrewing are rocked (in for rockInMs, then out again) up to rockMax times before
   // DRILL_JAM; pods that stall on the way up before 60 % back are milled the same way, PODS_JAM only after
   // millNoProgressMs without progress
@@ -216,16 +253,21 @@ static inline const char* faultName(int f) {
 }
 
 // v4.3: RT_* = righting (part of the anchor sequence, phase ANCHORING); the kick / foot steps are gone
-enum Seq { IDLE, RT_LEG_OUT, RT_LEG_BACK, RT_PODS, RT_PODS_BACK, RT_SETTLE, D_DEPLOY, D_AFTER, DONE, ABORTED, R_DRILL, R_PODS, R_KICK, RELEASED, NSEQ };
+enum Seq { IDLE, RT_LEG_OUT, RT_LEG_BACK, RT_PODS, RT_PODS_BACK, RT_SETTLE, D_DEPLOY, D_AFTER, DONE, ABORTED, R_DRILL, R_PODS, R_KICK, RELEASED,
+           D_LEG_OUT, D_LEG_SET, D_LEG_DRILL, D_LEG_BACK, NSEQ };   // v5.0: the leg out in front, only with Tuning::legFront
 static inline const char* seqName(int s) {
   static const char* n[] = {"idle", "righting: leg out", "righting: leg folding", "righting: pods out, drills off", "righting: pods back up",
                             "righting: settling", "deploy + drills", "drills finishing", "anchored", "aborted", "release: drills out",
-                            "release: drills out + pods up", "release: leg folding", "released"};
+                            "release: drills out + pods up", "release: leg folding", "released",
+                            "leg out in front: swinging", "leg out in front: settling", "leg out in front: drilling", "leg out in front: leg back"};
   return (s >= 0 && s < NSEQ) ? n[s] : "?";
 }
 enum Phase { P_IDLE, P_ARMED, P_FLIGHT, P_LANDED, P_ANCHORING, P_ANCHORED, P_RELEASING, P_FAULT };
 enum Batt { B_UNKNOWN, B_NONE, B_OK, B_LOW, B_CRIT };
 static inline const char* battName(int b) { static const char* n[] = {"unknown", "none", "ok", "low", "critical"}; return (b >= 0 && b <= B_CRIT) ? n[b] : "?"; }
+// v4.9: what the dart can say about the ground after an anchor (/status "ground")
+enum Ground { G_NONE = 0, G_IN, G_NOT_SURE, G_NOT_IN };
+static inline const char* groundName(int g) { static const char* n[] = {"null", "\"in\"", "\"not_sure\"", "\"not_in\""}; return (g >= 0 && g <= G_NOT_IN) ? n[g] : "null"; }
 enum Orient { O_UNKNOWN, O_UPRIGHT, O_SIDE, O_INVERTED, O_LEANING, O_NOSE_DOWN, O_NOSE_UP, O_NORIENT };
 static inline const char* orientName(int o) { static const char* n[] = {"unknown", "upright", "side", "inverted", "leaning", "nose_down", "nose_up"}; return (o >= 0 && o < O_NORIENT) ? n[o] : "?"; }
 static inline const char* phaseName(int p) {
@@ -388,7 +430,7 @@ struct Kedge {
   float lastMa = 0, peakMa = 0, fMa = 0; char lastEvent[64] = "boot";   // fMa: filtered current for stall decisions
   int fault = F_NONE;
   bool armed = false, autoOnLanding = true, landed = false, landedFresh = false; uint32_t armT = 0;
-  bool podLead = false; float kickPos = 0; uint32_t lastTickT = 0; bool tickSeen = false;   // kickPos: leg travel estimate, ms at full duty from folded
+  bool podLead = false; float kickPos = 0; uint32_t tickDt = 0; uint32_t lastTickT = 0; bool tickSeen = false;   // kickPos: leg travel estimate, ms at full duty from folded
   float kickRaw = 0;                                    // leg travel like kickPos but not clamped to kickSwingMs
   bool capHit[NMOT] = {false, false, false, false};     // the current stall lock came from the hold cap (refusal text)
   bool leadLowOn = false; uint32_t leadLowT = 0;        // pods lead: deploy drawing nothing
@@ -400,6 +442,14 @@ struct Kedge {
   bool freshHold[NMOT] = {false, false, false, false};  // presses were refused (busy, flight, fault): the next accepted one starts a new hold
   float kickBackStart = 0, kickBackDone = 0;            // leg fold: estimated travel out at the start, real travel counted back
   bool drillsStalled = false;                           // drills stopped for a stall are not re-driven in the next step
+  int ground = G_NONE; const char* groundWhy = "";      // v4.9, see judge(); G_NONE outside ANCHORED
+  uint32_t soilLoadMs = 0, soilReadT = 0; float soilPeak = 0;   // v4.9: time under a load like soil, the highest drill-only current
+  float gDep[3] = {0, 0, 1}; bool gDepOk = false;       // v4.9: gravity just before the arms go down
+  // v5.0 leg out in front
+  float gL1[3] = {0, 0, 1}, gL2[3] = {0, 0, 1}, legTilt2 = 0, legPeak = 0; bool legMoved = false, legResume = false, legSunkOn = false, legTry = false;
+  uint32_t legSunkT = 0, legDrillUsed = 0, restLeftMs = 0, restT = 0, restSaved = 0; bool restSeen = false; char restMsg[64] = "";
+  bool restartedInFlight = false;                      // v5.0: the dart restarted while it flew. Only TOLD, nothing moves by itself
+  bool armsHand = false;                                // v4.9: the arms were pushed out by hand since their last fold: the count is not trusted
   uint32_t warn = 0;                                    // warnings of the last sequence (bits, see warnNames)
   bool inaOk = true, imuOk = true; int inaFails = 0;
   uint32_t tripT = 0, lowT = 0, manT = 0; bool tripOn = false, lowOn = false, manOn = false;
@@ -415,7 +465,7 @@ struct Kedge {
   float accG = 1.0f, peakG = 0;                        // peakG: highest |a| since the last arm
   uint32_t lowT2 = 0; bool lowOn2 = false;
   bool video = true;                                   // video power (camera + VTX), see PIN_VIDEO_GPIO
-  float battV = -1; int batt = B_UNKNOWN; uint32_t lastRunT = 0; bool runSeen = false;   // battery at rest
+  float battV = -1; bool videoLow = false; int batt = B_UNKNOWN; uint32_t lastRunT = 0; bool runSeen = false;   // battery at rest
   float upF = 1; int upN = 0; uint32_t upT = 0;        // orientation: filtered cosine of the tilt, still samples, last one
   bool upSeen = false;                                 // the attitude was known at least once since power-on: the sensor is there
   float gF[3] = {0, 0, 1};                             // filtered gravity direction (unit vector, chip axes) while still
@@ -479,6 +529,7 @@ struct Kedge {
     bool was = moving;
     moving = heldT(m, moveOn, moveT, tu.moveHoldMs, now);
     if (moving && !was) { char b[64]; snprintf(b, sizeof b, "anchor moving (tilt %.1f deg, %.2f g)", ang, nG); ev(b); }
+    if (moving && ground == G_IN) { ground = G_NOT_SURE; groundWhy = "it moved when it was pulled"; }
   }
   // ---- video power
   const char* setVideo(bool on, const char* why) {
@@ -500,16 +551,20 @@ struct Kedge {
       else if (battV < tu.battLowV || (wasLow && battV < tu.battLowV + tu.battHystV)) b = B_LOW;
       else b = B_OK;
     }
+    if (b != B_NONE) {                                 // video off by itself, once each time the battery sinks under the line
+      if (battV >= tu.battVideoV + tu.battHystV) videoLow = false;
+      else if (battV < tu.battVideoV && !videoLow) { videoLow = true; if (video) setVideo(false, "battery low"); }
+    }
     if (b == batt) return;
     batt = b; char m[64];
-    if (b == B_CRIT) { snprintf(m, sizeof m, "battery critical (%.2f V at rest): charge it", battV); ev(m); if (video) setVideo(false, "battery critical"); }
+    if (b == B_CRIT) { snprintf(m, sizeof m, "battery critical (%.2f V at rest): charge it", battV); ev(m); }
     else if (b == B_LOW) { snprintf(m, sizeof m, "battery low (%.2f V at rest)", battV); ev(m); }
     else if (b == B_OK) { snprintf(m, sizeof m, "battery ok (%.2f V at rest)", battV); ev(m); }
     else ev("no battery (rail under 3 V: power loop plug out?)");
   }
 
-  bool seqRunning() const { return (seq >= RT_LEG_OUT && seq <= D_AFTER) || (seq >= R_DRILL && seq <= R_KICK); }
-  bool anchoring() const { return seq >= RT_LEG_OUT && seq <= D_AFTER; }
+  bool seqRunning() const { return anchoring() || releasing(); }
+  bool anchoring() const { return (seq >= RT_LEG_OUT && seq <= D_AFTER) || (seq >= D_LEG_OUT && seq <= D_LEG_BACK); }
   bool releasing() const { return seq >= R_DRILL && seq <= R_KICK; }
   int phase() const {
     if (fault) return P_FAULT;
@@ -523,8 +578,8 @@ struct Kedge {
   }
 
   // bits keep their positions (API); foot_stalled, kick_plant_time_limit and kick_already_down are never raised (no foot)
-  enum { W_FOOT_STALL = 1, W_DRILL_STALL = 2, W_PLANT_LIMIT = 4, W_PODS_LIMIT = 8, W_KICK_ALREADY = 16, W_DEPTH_LIMIT = 32, W_TAIL_UP = 64, W_NBITS = 7 };
-  static const char* warnName(int b) { static const char* n[] = {"foot_stalled", "drills_stalled", "kick_plant_time_limit", "pods_time_limit", "kick_already_down", "depth_limited", "tail_up"}; return n[b]; }
+  enum { W_FOOT_STALL = 1, W_DRILL_STALL = 2, W_PLANT_LIMIT = 4, W_PODS_LIMIT = 8, W_KICK_ALREADY = 16, W_DEPTH_LIMIT = 32, W_TAIL_UP = 64, W_DRILLS_FREE = 128, W_LEG_NO_SINK = 256, W_LEG_BLOCKED = 512, W_LEG_JAM = 1024, W_NBITS = 11 };
+  static const char* warnName(int b) { static const char* n[] = {"foot_stalled", "drills_stalled", "kick_plant_time_limit", "pods_time_limit", "kick_already_down", "depth_limited", "tail_up", "drills_free", "leg_no_sink", "leg_blocked", "leg_jam"}; return n[b]; }
   float guardMa() const { return tu.drillGuardFrac * tu.drillPairStallMa * vScale(); }   // sequences run at full duty
   // share of the free speed left while the arms carry the tail: the load is fixed, the stall torque falls with the rail voltage
   float loadSpeed() const { float v = 1 - (1 - tu.podsLoadSpeed) / vScale(); return v < 0.15f ? 0.15f : v; }
@@ -663,7 +718,8 @@ struct Kedge {
   // boot: called once by the sketch with the reset cause (F_BROWNOUT / F_WATCHDOG / F_NONE)
   // kickStowed: true after a power-on (leg and pods folded, as README asks); false after a brownout, crash, OTA or
   // software reset, when they may be out (the next /auto folds the leg to its stop first; pods checks wait for a release)
-  void boot(int resetFault, uint32_t now, bool kickStowed = true) {
+  void boot(int resetFault, uint32_t now, bool kickStowed = true, bool flightNoted = false, uint32_t restMs = 0) {
+    restartedInFlight = flightNoted; restLeftMs = restMs < tu.restAfterLongMs ? restMs : tu.restAfterLongMs; restSaved = restLeftMs; restSeen = false;
     setVideo(true, nullptr);                          // camera and VTX on (if the switch is fitted)
     stopAll(now); kickKnown = kickStowed; kickPos = 0; kickRaw = 0; deployKnown = podsAssumed = kickStowed; armsOnStops = -1; deployPos = podsPlay = 0; podsExact = false;
     if (resetFault) { fault = resetFault; char b[64]; snprintf(b, sizeof b, "boot after %s reset, motors off", faultName(resetFault)); ev(b); }
@@ -703,12 +759,13 @@ struct Kedge {
     if (seqRunning()) return "busy";
     if (seq == DONE) return "already anchored, release first";
     if (!inaOk) return "no current sensor";          // refuse before changing anything
+    if (restLeftMs) { snprintf(restMsg, sizeof restMsg, "motors hot after a long drilling: wait %lu s", (unsigned long)((restLeftMs + 999) / 1000)); return restMsg; }
     if (batt == B_CRIT) return "battery low: charge it (release still works)";   // never anchor without the charge to let go
     if (millDurMs > tu.hotMillMs && now - millEndT < tu.hotRestMs) return "motors hot after a long milling: wait 60 s";
     if (armed) { armed = false; ev("auto: disarmed first (the launch was not seen)"); }
     stopAll(now); pairReset(now); fault = F_NONE; armed = false; warn = 0; drillsStalled = false;
     millPause = milled = rocking = false; rocks = 0; soilMa = -1; guardHits = 0; guardOn = false;
-    rightN = rightInv = rightSide = 0; forceAnchor = force; rollUp = 0;
+    rightN = rightInv = rightSide = 0; forceAnchor = force; rollUp = 0; ground = G_NONE; groundWhy = ""; legTry = false; legDrillUsed = 0; forget();
     rollOut = !deployKnown || deployPos > 0.05f * tu.podsTravelMs;   // pods left out (a stopped anchor): folded before a righting move
     seqStart = now; peakMa = 0;
     if (!legFolded()) { startLegFold(now, "auto: leg to its fold stop first"); return nullptr; }   // the pods never deploy with the leg out
@@ -724,13 +781,15 @@ struct Kedge {
     podsExact = false;
     stopAll(now); drive(DEPLOY, +1, tu.deployMaxMs, now); podLead = true; seq = D_DEPLOY; armsOnStops = 0; seqT0 = now; pairReset(now); deployOutOk = deployPos;
     deployTilt0 = tiltKnown(now) && !rollOut ? tiltDeg() : 0;   // pods out after a roll: the tilt may be the tail they hold up, not a slope
-    tailOn = podsLoaded = false; ev(why);
+    tailOn = podsLoaded = false; soilLoadMs = 0; soilPeak = 0; soilReadT = lastReadT;
+    gDepOk = tiltKnown(now); for (int i = 0; i < 3; i++) gDep[i] = gF[i];
+    ev(why);
   }
   // the pods are done (down: at their end stop as far as we can tell): the drills finish alone
   void podsDone(bool down, bool stalled, uint32_t now) {
     // the count is read once per pair cycle (400 ms of motor time), so arms that swing fast get 1.5 cycles of allowance instead
     float sure = loadedMs(tu.armsSureFrac, podsLoaded), fast = loadedMs(1, podsLoaded) - 600.f * vScale(); if (fast < sure) sure = fast;
-    armsOnStops = !down ? 0 : deployKnown && (stalled || deployOverPair) && deployOutOk >= sure ? 1 : -1;
+    armsOnStops = !down ? 0 : deployKnown && !armsHand && (stalled || deployOverPair) && deployOutOk >= sure ? 1 : -1;
     if (armsOnStops != 1) warn |= W_PODS_LIMIT;       // never a clean ANCHORED with the arms perhaps short of their stops
     if (deployOutOk >= 0.5f * tu.podsTravelMs) podsAssumed = false;   // the swing was there: the arms did start (nearly) folded
     if (down && (stalled || !deployKnown)) { deployPos = tu.podsTravelMs; podsLoaded = false; podsExact = true; }   // fully out: the release counts the way back from here
@@ -738,12 +797,53 @@ struct Kedge {
     drive(DEPLOY, 0, 0, now);
     if (drillsStalled) drive(DRILLS, 0, 0, now); else drive(DRILLS, +1, tu.drillAfterMaxMs, now);
     millDurMs = now - seqT0; millEndT = now; seq = D_AFTER; seqT0 = now; pairReset(now); guardOn = tailOn = false;
+    // v5.0: the leg out first, only when everything it needs is there; else the anchor goes on as before
+    if (tu.legFront && down && armsOnStops == 1 && !drillsStalled && legFolded() && batt != B_CRIT && tiltKnown(now) &&
+        (int32_t)(tu.autoMaxMs - (now - seqStart)) >= (int32_t)tu.legMinLeftMs) {
+      drive(DRILLS, 0, 0, now); seq = D_LEG_OUT; legMoved = false; legTry = true;
+    }
+  }
+  // v5.0: the leg comes back (drills off, leg alone), then the drills go on (resume) or the anchor ends
+  void legBack(uint32_t now, bool resume, const char* why) {
+    stopAll(now); seq = D_LEG_BACK; seqT0 = now; pairReset(now); legResume = resume;
+    kickBackStart = kickPos; kickBackDone = kickBackOk = 0; drive(KICK, -1, tu.kickMaxMs, now); ev(why);
+  }
+  // back in its groove, or given up (jam): on with the rest
+  void legIsBack(uint32_t now) {
+    stopAll(now); pairReset(now);
+    if (!legResume) { anchored(now, "auto: anchored, holding (worms self-lock)"); return; }
+    uint32_t left = legDrillUsed ? (tu.legDrillMs > legDrillUsed ? tu.legDrillMs - legDrillUsed : 0) : tu.drillAfterMaxMs;
+    if (left < tu.drillAfterMs) left = tu.drillAfterMs;
+    seq = D_AFTER; seqT0 = now; guardOn = tailOn = false; drive(DRILLS, +1, left, now); ev("auto: leg folded, drills finishing");
+  }
+  // v4.9: is the dart in the ground? "in" only when every proof there is says so; the first reason that does not is told
+  void judge(uint32_t now) {
+    bool seen = tiltKnown(now), up = seen && !tailDown(now), free_ = soilPeak < tu.soilInMa;
+    auto say = [&](int g, const char* why) { ground = g; groundWhy = why; };
+    if (free_) say(G_NOT_IN, "the drills turned freely, they did not bite");
+    // after a pod roll on a slope the tail can read up although it is down (v4.8): only believed with a second sign
+    else if (up && (!rightSide || (warn & (W_DEPTH_LIMIT | W_DRILL_STALL)) || armsOnStops != 1)) say(G_NOT_IN, "the tail is still up, the drills are not in");
+    else if (up) say(G_NOT_SURE, "the tail reads up, but after rolling on a slope it cannot tell");
+    else if (!seen) say(G_NOT_SURE, "the motion sensor cannot see the tail");
+    else if (forceAnchor) say(G_NOT_SURE, "the anchor was forced, the dart was not upright");
+    else if (warn & W_DEPTH_LIMIT) say(G_NOT_SURE, "the drills stopped early");
+    else if (warn & W_DRILL_STALL) say(G_NOT_SURE, "a drill was stopped by something hard");
+    else if (armsOnStops != 1) say(G_NOT_SURE, "the arms may not be all the way down");
+    else if (warn & W_LEG_NO_SINK) say(G_NOT_SURE, "the tail did not sink with the leg out");
+    else if (warn & W_LEG_JAM) say(G_NOT_SURE, "the leg did not fold back");
+    else if (gDepOk && turnedDeg(gDep) > tu.turnMaxDeg) say(G_NOT_SURE, "it moved while drilling");
+    else if (soilLoadMs < tu.soilInMs) say(G_NOT_SURE, "the drills were not under load long enough");
+    else say(G_IN, "arms down, not pulled yet");
+    if (free_ && !(warn & (W_TAIL_UP | W_DEPTH_LIMIT))) warn |= W_DRILLS_FREE;   // else no warning at all would say it
   }
   // end of the anchor. A tail still in the air means the screws are not (all the way) in the ground: said, not hidden
   void anchored(uint32_t now, const char* why) {
     seq = DONE;
-    if (!tiltKnown(now) || tailDown(now)) { ev(why); return; }
-    warn |= W_TAIL_UP; char b[64]; snprintf(b, sizeof b, "auto: anchored, but the tail is up (%.0f deg): drills not all in", tiltDeg()); ev(b);
+    bool up = tiltKnown(now) && !tailDown(now);
+    if (up) warn |= W_TAIL_UP;
+    judge(now);
+    if (up) { char b[64]; snprintf(b, sizeof b, "auto: anchored, but the tail is up (%.0f deg): drills not all in", tiltDeg()); ev(b); }
+    else ev(warn & W_DRILLS_FREE ? "auto: arms down, but the drills turned free: not in" : why);
   }
   // release: the pods are up; the leg folds only when it is not known to be folded already
   void releaseLeg(uint32_t now, const char* why) {
@@ -756,7 +856,7 @@ struct Kedge {
   void podsFolded(bool measured) {
     float play = deployBackOk - deployBackStart, T = tu.podsTravelMs;
     if (measured && deployKnown && play > podsPlay && play > tu.podsPlayMin * T) podsPlay = play < tu.podsPlayMax * T ? play : tu.podsPlayMax * T;
-    deployPos = 0 - podsPlay; deployKnown = true; podsAssumed = false; armsOnStops = 0;
+    deployPos = 0 - podsPlay; deployKnown = true; podsAssumed = false; armsOnStops = 0; armsHand = false;
   }
   void released(uint32_t now) {
     (void)now; seq = RELEASED; podsFolded(podsExact && !(warn & W_PODS_LIMIT)); podsExact = false; landedFresh = false;
@@ -809,10 +909,11 @@ struct Kedge {
     if (releasing()) return nullptr;                  // already running
     if (seqRunning()) return "busy";
     if (!inaOk) return "no current sensor";
-    stopAll(now); pairReset(now); fault = F_NONE; armed = false; warn = 0; millPause = milled = rocking = false; rocks = 0; forceAnchor = false;
+    stopAll(now); pairReset(now); fault = F_NONE; armed = false; warn = 0; millPause = milled = rocking = false; rocks = 0; forceAnchor = false; legTry = false; forget();
     seq = R_DRILL; seqT0 = seqStart = now; peakMa = 0; drive(DRILLS, -1, tu.drillLeadMs, now); ev("release: drills out");
     return nullptr;
   }
+  void forget() { restartedInFlight = false; if (io.noteFlight) io.noteFlight(false); }
   const char* arm(bool on, bool withAuto, uint32_t now) {
     if (!on) { armed = false; ev("disarmed"); return nullptr; }
     if (seqRunning()) return "busy";
@@ -823,7 +924,7 @@ struct Kedge {
     if (withAuto && !inaOk) return "no current sensor";
     if (withAuto && !running() && railV >= 0.f && railV < tu.armMinV) return "battery low";   // includes 0 V (plug out); log-only arm still allowed
     // the moment of arming counts as still, so a shot right after the arm is still seen
-    flight.reset(); flight.armedAt(now); armT = now; log.unfreeze(); landed = false; landedFresh = false; peakG = 0; armed = true; autoOnLanding = withAuto; fault = F_NONE;
+    forget(); flight.reset(); flight.armedAt(now); armT = now; log.unfreeze(); landed = false; landedFresh = false; peakG = 0; armed = true; autoOnLanding = withAuto; fault = F_NONE;
     if (seq == ABORTED || seq == RELEASED) seq = IDLE;   // a new shot
     ev(withAuto ? "armed: auto-anchor on landing" : "armed: log only");
     if (!video) setVideo(true, "armed: the flight is filmed");
@@ -880,6 +981,7 @@ struct Kedge {
     if (seq == DONE || seq == RELEASED || seq == ABORTED) { seq = IDLE; landedFresh = false; }   // legs moved by hand: no longer a known state (not LANDED either)
     uint32_t keepT0 = motT0[m];
     lastRunMs[m] = runMs;
+    if (m == DEPLOY && d > 0) armsHand = true;
     drive(m, d, runMs, now);
     if (cont) motT0[m] = keepT0;
     return nullptr;
@@ -900,6 +1002,7 @@ struct Kedge {
   // the last moment the whole window from 2 s before launch still fits in the 12 s ring
   uint32_t freezeCap() const { return flight.tLaunch - 2000 + (LOG_N - 1) * 20; }
   void handleFlight(int e, uint32_t now) {
+    if (io.noteFlight && (e == Flight::LAUNCH || e == Flight::LAND)) io.noteFlight(e == Flight::LAUNCH);
     if (e == Flight::LAUNCH) {
       log.window(flight.tLaunch - 2000);             // modular: fine across the millis() wrap
       log.scheduleFreeze(freezeCap());               // never let the ring overwrite the start of the window
@@ -929,6 +1032,12 @@ struct Kedge {
     log.poll(now);
     if (armed || flight.flying()) handleFlight(flight.poll(now), now);
 
+    {                                                  // v5.0: the drill motors' heat after a long try with the leg out
+      uint32_t dt = restSeen ? now - restT : 0; restT = now; restSeen = true; if (dt > 1000) dt = 1000;
+      if (legTry && dir[DRILLS] > 0) { legDrillUsed += dt; if (legDrillUsed > tu.longDrillMs) restLeftMs = tu.restAfterLongMs; }
+      else if (restLeftMs && !dir[DRILLS]) restLeftMs = restLeftMs > dt ? restLeftMs - dt : 0;
+      if (io.saveRest && (restLeftMs == 0 ? restSaved != 0 : restSaved == 0 || restSaved > restLeftMs + 30000 || restLeftMs > restSaved + 30000)) { restSaved = restLeftMs; io.saveRest(restLeftMs); }
+    }
     float ma = io.current_mA ? io.current_mA() : 0;
     if (!(ma == ma)) {                                // NaN: failed read
       if (inaOk && ++inaFails >= tu.inaFailLimit) {
@@ -944,6 +1053,7 @@ struct Kedge {
     battUpdate(curOk ? v : NAN, now);
     {                                                 // leg travel bookkeeping (only while the leg is really driven)
       uint32_t dt = tickSeen ? now - lastTickT : 0; lastTickT = now; tickSeen = true; if (dt > 50) dt = 50;
+      tickDt = dt;
       // counts only real travel: not while paused, and not while the leg draws stall current
       // stalled in either direction: alone, current over its stall line; in a pair, the last pair reading
       bool alone = dir[KICK] && !dir[DEPLOY] && !dir[DRILLS] && !dir[FOOT];
@@ -959,7 +1069,7 @@ struct Kedge {
           slow = (lim(tu.legFullStallMa) - fMa) / (lim(tu.legFullStallMa) - lim(tu.freeMa[KICK])); slow = slow < 0.05f ? 0.05f : slow > 1.f ? 1.f : slow;
         }
         kickPos += dir[KICK] * step * slow;
-        if ((seq == R_KICK || seq == RT_LEG_BACK) && dir[KICK] < 0) { kickBackDone += step; if (alone) kickBackOk = kickBackDone; }
+        if ((seq == R_KICK || seq == RT_LEG_BACK || seq == D_LEG_BACK) && dir[KICK] < 0) { kickBackDone += step; if (alone) kickBackOk = kickBackDone; }
         if (kickPos < 0) kickPos = 0;
         if (kickPos > tu.kickSwingMs) kickPos = tu.kickSwingMs;
         kickRaw += dir[KICK] * step; if (kickRaw < 0) kickRaw = 0;   // not clamped: the bench measurement of the swing
@@ -1036,7 +1146,7 @@ struct Kedge {
       if (stopMask) {
         bool kickRawOut = dir[KICK] > 0;
         // pods held up by hand until they stop by themselves: folded, whatever was counted before (also the way out of a PODS_JAM)
-        if (nrun == 1 && dir[DEPLOY] < 0) { deployPos = 0 - podsPlay; deployKnown = true; podsAssumed = false; armsOnStops = 0; }
+        if (nrun == 1 && dir[DEPLOY] < 0) { deployPos = 0 - podsPlay; deployKnown = true; podsAssumed = false; armsOnStops = 0; armsHand = false; }
         char b[64]; int n = snprintf(b, sizeof b, "stalled:");
         for (int m = 0; m < NMOT; m++) if (stopMask & (1 << m)) { n += snprintf(b + n, sizeof b - n, " %s", motorName(m)); stallLock[m] = dir[m]; capHit[m] = false; drive(m, 0, 0, now); }
         snprintf(b + n, sizeof b - n, " at %.0f mA, stopped", ma); ev(b); manOn = false;
@@ -1056,6 +1166,17 @@ struct Kedge {
         if (seqRunning()) { setFault(F_NO_CURRENT, b, now); return; }
         stallLock[only] = dir[only]; capHit[only] = false; drive(only, 0, 0, now); ev(b);
       }
+    }
+
+    // v4.9: the drills' own current while they screw in: how long it was like soil. Read with the pods' motor off (every tick),
+    // or from the pair check's reading of the drills alone
+    if ((seq == D_DEPLOY || seq == D_AFTER) && dir[DRILLS] > 0 && now - motT0[DRILLS] > tu.surgeIgnoreMs) {
+      float ma = -1; uint32_t dt = 0;
+      if (seq == D_AFTER || (millPause && !dir[DEPLOY])) { ma = fMa / vScale(); dt = tickDt; }
+      else if (lastReadT != soilReadT) { ma = soloMa / vScale(); uint32_t d = lastReadT - soilReadT; dt = d < 600 ? d : 600; }
+      soilReadT = lastReadT;
+      if (ma > soilPeak) soilPeak = ma;
+      if (ma >= tu.soilInMa && ma < tu.drillGuardFrac * tu.drillPairStallMa) soilLoadMs += dt;
     }
 
     uint32_t t = now - seqT0;
@@ -1155,6 +1276,50 @@ struct Kedge {
         }
         break;
       }
+      // ---- v5.0: the arms are on their stops; the leg swings out in front and presses the nose up, the drills get more weight
+      case D_LEG_OUT: {
+        if (t < tu.legWaitMs) break;
+        if (!legMoved) {
+          if (!tiltKnown(now)) { legBack(now, true, "leg: no tilt reading, not used"); break; }
+          for (int i = 0; i < 3; i++) gL1[i] = gF[i];
+          legMoved = true; drive(KICK, +1, tu.legFrontOutMs, now); ev("leg out in front: swinging"); break;
+        }
+        bool st = dir[KICK] && now - motT0[KICK] > tu.surgeIgnoreMs && held(fMa > stallLim(KICK), tu.legFrontStallMs, now);
+        if (!st && dir[KICK]) break;
+        drive(KICK, 0, 0, now); condT = 0;
+        if (st && kickPos < tu.legMinTravel * tu.kickSwingMs) { warn |= W_LEG_BLOCKED; legBack(now, true, "leg blocked on the way: back"); break; }
+        seq = D_LEG_SET; seqT0 = now; pairReset(now);
+        break;
+      }
+      case D_LEG_SET: {   // at rest on the leg: how far did it turn the dart?
+        if (t < tu.legWaitMs || (!tiltKnown(now) && t < tu.legSetMaxMs)) break;
+        if (!tiltKnown(now)) { legBack(now, true, "leg: no tilt reading, back"); break; }
+        float turned = turnedDeg(gL1);
+        if (turned > tu.legTipDeg) { legBack(now, true, "leg tips the dart: back"); break; }
+        if (turned < tu.legNoGroundDeg) { legBack(now, true, "leg found no ground: back"); break; }
+        for (int i = 0; i < 3; i++) gL2[i] = gF[i];
+        legTilt2 = legPeak = tiltDeg(); legSunkOn = false; seq = D_LEG_DRILL; seqT0 = now; pairReset(now); guardOn = false;
+        drive(DRILLS, +1, tu.legDrillMs, now); ev("leg stands: drilling");
+        break;
+      }
+      case D_LEG_DRILL: {
+        if (dir[DRILLS] && heldT(fMa > guardMa(), guardOn, guardT, tu.stallHoldMs, now)) { warn |= W_DEPTH_LIMIT; legBack(now, false, "drills at the depth limit: leg back"); break; }
+        if (soloStalled(DRILLS, now)) { warn |= W_DRILL_STALL; drillsStalled = true; legBack(now, false, "drills stalled: leg back"); break; }
+        if (!tiltKnown(now)) { legBack(now, true, "no tilt reading: leg back first"); break; }
+        float tilt = tiltDeg(), turned = turnedDeg(gL2); if (tilt > legPeak) legPeak = tilt;
+        if (turned > tu.legTipDeg || tailDown(now)) { legBack(now, true, "tail down or tipping: leg back"); break; }
+        bool fell = legPeak - legTilt2 >= tu.legRiseDeg && legPeak - tilt >= tu.legFallDeg;
+        if (heldT((turned >= tu.legSinkDeg && tilt < legTilt2) || fell, legSunkOn, legSunkT, 500, now)) { legBack(now, true, "tail has sunk: leg back"); break; }
+        if (!dir[DRILLS]) { warn |= W_LEG_NO_SINK; legBack(now, false, "time over, tail not sunk: leg back"); }
+        break;
+      }
+      case D_LEG_BACK:    // as RT_LEG_BACK, but a jam is a warning, not a fault: the drills finish all the same
+        if (soloStalled(KICK, now)) {
+          if (kickBackStart > 0 && kickBackOk < 0.6f * kickBackStart) { warn |= W_LEG_JAM; kickKnown = false; ev("leg jammed on the way back"); }
+          else { kickPos = 0; kickRaw = 0; kickKnown = true; }
+          legIsBack(now);
+        } else if (!dir[KICK]) { warn |= W_LEG_JAM; kickKnown = false; ev("leg did not reach its fold stop"); legIsBack(now); }
+        break;
       case D_AFTER:   // the pods are down; the screws pull the tail back down onto the ground (tilt), then stop
         if (dir[DRILLS] && heldT(fMa > guardMa(), guardOn, guardT, tu.stallHoldMs, now)) { depthLimit(now); break; }   // the same guard as while the pods went down
         if (soloStalled(DRILLS, now)) { drive(DRILLS, 0, 0, now); warn |= W_DRILL_STALL; ev("auto: drills stalled (full depth or stone)"); }
@@ -1233,12 +1398,14 @@ struct Kedge {
     return snprintf(buf, n, "{\"fw\":\"%s\",\"t_ms\":%lu,\"phase\":\"%s\",\"fault\":%s%s%s,\"rail_V\":%.2f,\"current_mA\":%.0f,\"peak_mA\":%.0f,\"speed\":%d,"
                     "\"motors\":{\"deploy\":%d,\"kick\":%d,\"drills\":%d,\"foot\":%d},\"seq\":\"%s\",\"armed\":%s,\"auto_on_landing\":%s,\"landed\":%s,"
                     "\"roll\":%.1f,\"pitch\":%.1f,\"accel_g\":%.2f,\"peak_g\":%.2f,\"ina_ok\":%s,\"imu_ok\":%s,\"t_launch_ms\":%s,\"t_land_ms\":%s,\"log_frozen\":%s,"
-                    "\"reset\":\"%s\",\"arms_on_stops\":%s,\"warnings\":[%s],\"video\":%s,\"batt\":\"%s\",\"batt_V\":%.2f,\"orient\":\"%s\",\"tilt_deg\":%.0f,\"roll_g\":%.0f,\"pitch_g\":%.0f,\"soil_mA\":%.0f,\"moving\":%s,\"event\":\"%s\"}",
+                    "\"reset\":\"%s\",\"arms_on_stops\":%s,\"warnings\":[%s],\"video\":%s,\"batt\":\"%s\",\"batt_V\":%.2f,\"orient\":\"%s\",\"tilt_deg\":%.0f,\"roll_g\":%.0f,\"pitch_g\":%.0f,\"soil_mA\":%.0f,\"moving\":%s,\"ground\":%s,\"ground_why\":\"%s\",\"leg_front\":%s,\"rest_s\":%lu,\"restarted_in_flight\":%s,\"event\":\"%s\"}",
                     FW_VERSION, (unsigned long)now, phaseName(phase()), fault ? "\"" : "", fault ? faultName(fault) : "null", fault ? "\"" : "",
                     fin(railV >= 0 ? railV : (io.rail_V ? io.rail_V() : -1.f)), fin(lastMa), fin(peakMa), spd, dir[0], dir[1], dir[2], dir[3], seqName(seq),
                     armed ? "true" : "false", autoOnLanding ? "true" : "false", landed ? "true" : "false", fin(roll), fin(pitch), fin(accG), fin(peakG),
                     inaOk ? "true" : "false", imuOk ? "true" : "false", tl, td, log.frozen ? "true" : "false", reset, armsOnStops < 0 ? "null" : armsOnStops ? "true" : "false", wl,
-                    video ? "true" : "false", battName(batt), fin(battV), orientName(orient(now)), orient(now) == O_UNKNOWN ? 0.f : fin(tiltDeg()), fin(rg), fin(pg), fin(soilMa), moving ? "true" : "false", lastEvent);
+                    video ? "true" : "false", battName(batt), fin(battV), orientName(orient(now)), orient(now) == O_UNKNOWN ? 0.f : fin(tiltDeg()), fin(rg), fin(pg), fin(soilMa), moving ? "true" : "false",
+                    groundName(seq == DONE ? ground : G_NONE), seq == DONE ? groundWhy : "",
+                    tu.legFront ? "true" : "false", (unsigned long)((restLeftMs + 999) / 1000), restartedInFlight ? "true" : "false", lastEvent);
   }
 };
 

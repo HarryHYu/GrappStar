@@ -326,7 +326,7 @@ def test_version_on_the_board():
     assert [fw_age(v) for v in ("base-3.0.7", "base-3.0.8", None)] == ["", "", ""] == [base_fw_text(v) for v in BASE_FW + (None,)]
     assert [fw_age(v) for v in ("base-3.0.6", "base-2.9.9", "c1-1.0", "base-3.0.10", "base-3.1.0")] == ["old"] * 3 + ["new"] * 2
     assert "base-3.0.6" in base_fw_text("base-3.0.6") and "Load base-3.0.8" in base_fw_text("base-3.0.6")
-    assert [fw_age(v, DART_FW) for v in ("kedge-dart-v4.7", "kedge-dart-v4.8", "kedge-dart-v4.8-mock", "kedge-dart-v4.6", "kedge-dart-v5")] == ["", "", "", "old", "new"]
+    assert [fw_age(v, DART_FW) for v in ("kedge-dart-v4.7", "kedge-dart-v4.9", "kedge-dart-v5.0-mock", "kedge-dart-v4.6", "kedge-dart-v5.1")] == ["", "", "", "old", "new"]
 
 
 def test_arm_and_fire_refusals_and_token(pair):

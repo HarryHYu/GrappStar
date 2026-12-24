@@ -42,12 +42,12 @@ Words like `slid` have to be typed as they stand here.
 | `soil_no` * | Soil number, the same number as in T7 |  | 1 to 99 |
 | `soil_kind` * | Which soil |  | `bed_dug` dug bed: loose, dug not long ago, `loam_settled` settled soil: moist, not dug for months, `sand_dry` dry sand: runs through the fingers, `sand_damp` damp sand: a ball of it holds, `lawn_hard` hard lawn: firm, full of roots, `ground_dry` dry hard ground or gravel, `other` other, see note |
 | `lean_deg` * | Drill against the ground, 0 is flat (only for hand) | deg | 0 to 90 |
-| `push_g` * | Push of your hand (only for hand) | g | 0 to 3000 |
+| `push_g` * | Push of your hand (only for hand) | g | 5 to 3000 |
 | `pull_g` * | Pull on the rope, 0 is slack (only for dart) | g | 0 to 4000 |
 | `nr` * | Number of this try |  | 1 to 999 |
 | `went_in` * | Did it go in? |  | `yes`, `no` |
 | `seconds` | Seconds until it went in, or until you gave up | s | 0 to 300 |
-| `depth_mm` | How deep, along the drill | mm | 0 to 150 |
+| `depth_mm` | How deep, along the drill | mm | 0 to 110 |
 | `tip` | What the tip did |  | `bites`, `wanders`, `digs` only digs a hole |
 | `creep_mm` | The dart crept back (only for dart) | mm | 0 to 1000 |
 | `film` | Name of the film or photo, only the name |  | words |
@@ -74,10 +74,11 @@ Words like `slid` have to be typed as they stand here.
 | `leg` * | The dart's leg |  | `on` on, folded on its back, `off` taken off, `none` plough, scoop or plain anchor, has no leg |
 | `rope_height_cm` * | Height of the scale's hook above the ground | cm | 0 to 250 |
 | `rope_dist_cm` * | From the hook to the dart or plough, along the ground | cm | 50 to 1500 |
-| `limit_kg` * | Your limit: 4 for the PLA dart, 8 for the strong one, plough and scoop the same as the dart on that day | kg | 1 to 8 |
+| `limit_kg` * | Your limit: 4 for both darts, plough and scoop the same | kg | 1 to 4 |
 | `nr` * | Number of this try |  | 1 to 999 |
 | `guess` | Your own guess | kg | 0 to 100 |
 | `depth_mm` | Drills in the ground before the pull | mm | 0 to 150 |
+| `tip_side_mm` | Only the dart: how far the stick's tip went sideways at 1.5 kg, in dry sand at 0.5 kg | mm | 0 to 400 |
 | `peak5_kg` | Number 1: highest number before it had moved 5 cm | kg | 0 to 12 |
 | `peak_kg` | Number 2: highest number in the whole film, up to 120 cm | kg | 0 to 12 |
 | `stopped_by` * | What ended the pull |  | `nose_up` the nose came up first, then it let go, `slid` it slid back flat and came out, `moved_120` it had moved 120 cm, I stopped, `limit` it held, I stopped at the limit, `broke` something broke or slipped in the anchor, `arms_short` arms not fully down on their stops, no pull, `not_in` the drills never went in, no pull |
@@ -257,12 +258,12 @@ Words like `slid` have to be typed as they stand here.
 |---|---|---|---|
 | `date` * | Date |  | 2026-12-28 |
 | `place` | Place |  | words |
-| `kg1` * | Load 1 | kg | 0 to 4 |
-| `kg2` * | Load 2 | kg | 0 to 4 |
-| `kg3` * | Load 3 | kg | 0 to 4 |
-| `kg4` | Load 4 | kg | 0 to 4 |
-| `kg5` | Load 5 | kg | 0 to 4 |
-| `kg6` | Load 6 | kg | 0 to 4 |
+| `kg1` * | Load 1 | kg | 0.1 to 4 |
+| `kg2` * | Load 2 | kg | 0.1 to 4 |
+| `kg3` * | Load 3 | kg | 0.1 to 4 |
+| `kg4` | Load 4 | kg | 0.1 to 4 |
+| `kg5` | Load 5 | kg | 0.1 to 4 |
+| `kg6` | Load 6 | kg | 0.1 to 4 |
 | `nr` * | Number of this try |  | 1 to 999 |
 | `spring` * | Spring number (mark each with a dot of paint) |  | 1 to 9 |
 | `way` * | This run |  | `up` from light to heavy, `down` from heavy to light |
@@ -345,21 +346,22 @@ Words like `slid` have to be typed as they stand here.
 
 | Column | What | Unit | Allowed |
 |---|---|---|---|
-| `part` | Which part of the test | | `first` the first three tries, `repeat` ten more, only behind door yes |
+| `part` | Which part of the test | | `first` the first three tries, `repeat` the drill again, what your door asks for |
 | `date` * | Date |  | 2026-12-28 |
 | `place` | Place |  | words |
-| `wet` | The ground today |  | `dry`, `moist`, `soaked` soaking wet |
+| `wet` | The ground today |  | `dry`, `moist`, `soaked` soaking wet, `watered` watered by us, two evenings before |
 | `dents` * | Dents on the thick end |  | `two` two: turn right, `one` one: turn left |
 | `ground` * | Which ground |  | `bed` bed, just dug, `ordinary` ordinary ground: not dug, no thick grass |
 | `turned` | Turned which way |  | `right` the way it bites, as the dents say, `wrong` the wrong way, on purpose |
-| `push_g` * | Push of your hand | g | 0 to 3000 |
+| `push_g` * | Push of your hand | g | 20 to 1500 |
 | `lean_deg` * | Drill against the ground, 0 is flat | deg | 0 to 90 |
 | `nr` * | Number of this try |  | 1 to 999 |
 | `guess` * | Your own guess, how many go in | tries | 0 to 10 |
-| `mm10` * | Depth after 10 turns | mm | 0 to 150 |
-| `mm20` | Depth after 20 turns | mm | 0 to 150 |
-| `mm40` | Depth after 40 turns | mm | 0 to 150 |
+| `mm10` * | Depth after 10 turns | mm | 0 to 103 |
+| `mm20` | Depth after 20 turns | mm | 0 to 103 |
+| `mm40` | Depth after 40 turns | mm | 0 to 103 |
 | `going` | Was it still going deeper? |  | `yes` yes, or it is all the way in, `no` no, it stopped or only digs a hole |
+| `pull_kg` | Pulled there: the highest number | kg | 0 to 3.5 |
 | `film` | Name of the film or photo, only the name |  | words |
 | `note` | Note |  | words |
 | `left_out` | Leave this try out of the sums? |  | `no`, `yes` |
@@ -411,7 +413,7 @@ Words like `slid` have to be typed as they stand here.
 | `kind` * | Which pull |  | `tied` 0. line tied to the cart itself, `floor` 1. on the floor, line to a table leg, `free` 2 to 6. wheels 2.5 cm in the sand, free, stick, `locked` older sheet: wheels locked, stick, `other` older sheet: wheels free, screw or scoop |
 | `nr` * | Number of this try |  | 1 to 999 |
 | `guess` * | Your own guess | kg | 0 to 50 |
-| `peak_kg` * | Highest pull | kg | 0 to 30 |
+| `peak_kg` * | Highest pull | kg | 0 to 20 |
 | `cart_cm` * | The cart moved | cm | 0 to 300 |
 | `slip_cm` * | The anchor slipped | cm | 0 to 300 |
 | `gave` * | What gave way? |  | `nothing`, `anchor` the anchor, `wheel` a wheel lifted, `line` the line, `part` a printed part, `hand` my hand |
@@ -435,11 +437,11 @@ Words like `slid` have to be typed as they stand here.
 | `place` | Place |  | words |
 | `soil_no` * | Soil number, the same number as in T7 |  | 1 to 99 |
 | `soil_kind` * | Which soil |  | `bed_dug` dug bed: loose, dug not long ago, `loam_settled` settled soil: moist, not dug for months, `sand_dry` dry sand: runs through the fingers, `sand_damp` damp sand: a ball of it holds, `lawn_hard` hard lawn: firm, full of roots, `ground_dry` dry hard ground or gravel, `other` other, see note |
-| `press_kg` * | Push of your hand | kg | 0 to 5 |
+| `press_kg` * | Push of your hand | kg | 0.1 to 5 |
 | `hole` * | Hole made first? |  | `no`, `yes` yes, with the rod |
 | `nr` * | Number of this try |  | 1 to 999 |
 | `guess` * | Your own guess, how deep | cm | 0 to 15 |
-| `depth_cm` * | How deep it went | cm | 0 to 15 |
+| `depth_cm` * | How deep it went | cm | 0 to 11 |
 | `line` * | The line |  | `loose` still loose, `wound` wound up |
 | `turning_g` * | Turning force at the end of the key | g | 0 to 5000 |
 | `key` * | The key |  | `off` slid off by itself, `stuck` |
@@ -491,7 +493,53 @@ Words like `slid` have to be typed as they stand here.
 | `round` * | Round |  | 1 to 99 |
 | `nr` * | Number of this try |  | 1 to 999 |
 | `guess` * | Your own guess | g | 0 to 5000 |
-| `cup_g` * | The full cup, cup included | g | 0 to 5000 |
+| `cup_g` * | The full cup, cup included | g | 5 to 1000 |
+| `film` | Name of the film or photo, only the name |  | words |
+| `note` | Note |  | words |
+| `left_out` | Leave this try out of the sums? |  | `no`, `yes` |
+| `why_left_out` | Why left out |  | words |
+| `spoiled_when` | Marked as spoiled before or after the number was seen, the page writes this by itself |  | leave empty |
+| `odd_ok` | Strange number, looked at twice, the page writes this by itself |  | leave empty |
+| `row_id` | the page writes this by itself |  | leave empty |
+| `who` | Initials of who typed it in |  | words |
+| `entered` | Day and time of typing in, the page writes this by itself |  | leave empty |
+| `asked` | What the page had asked for (spot, load, line), the page writes this by itself |  | leave empty |
+| `changed` | What was put right later, with the old value, the page writes this by itself |  | leave empty |
+
+## S8 Ribs on the wheels: does the cart come farther?: `S8_ribs.csv`
+
+| Column | What | Unit | Allowed |
+|---|---|---|---|
+| `date` * | Date |  | 2026-12-28 |
+| `place` | Place |  | words |
+| `wheels` * | The wheels |  | `smooth`, `ribs` with ribs |
+| `round` * | Pair |  | 1 to 99 |
+| `nr` * | Number of this try |  | 1 to 999 |
+| `guess` * | Your own guess | cm | 0 to 50 |
+| `way_cm` * | How far the axle came | cm | 0 to 100 |
+| `film` | Name of the film or photo, only the name |  | words |
+| `note` | Note |  | words |
+| `left_out` | Leave this try out of the sums? |  | `no`, `yes` |
+| `why_left_out` | Why left out |  | words |
+| `spoiled_when` | Marked as spoiled before or after the number was seen, the page writes this by itself |  | leave empty |
+| `odd_ok` | Strange number, looked at twice, the page writes this by itself |  | leave empty |
+| `row_id` | the page writes this by itself |  | leave empty |
+| `who` | Initials of who typed it in |  | words |
+| `entered` | Day and time of typing in, the page writes this by itself |  | leave empty |
+| `asked` | What the page had asked for (spot, load, line), the page writes this by itself |  | leave empty |
+| `changed` | What was put right later, with the old value, the page writes this by itself |  | leave empty |
+
+## S9 Does the small scoop bite?: `S9_small_scoop_bites.csv`
+
+| Column | What | Unit | Allowed |
+|---|---|---|---|
+| `date` * | Date |  | 2026-12-28 |
+| `place` | Place |  | words |
+| `material` * | What is in the tin? |  | `salt` table salt, `sand` dry sand, `sugar` |
+| `start` * | How it starts |  | `air30` A. dropped from 30 cm, `hand` B. laid down by hand, `coins` C. by hand, 8 g of coins on top, `coins30` E. dropped from 30 cm with the coins, only if A failed, `air100` dropped from 1 m, not asked any more |
+| `nr` * | Number of this try |  | 1 to 999 |
+| `guess` * | Your own guess, how many of 10 | bites | 0 to 10 |
+| `bite` * | Bitten? |  | `yes` yes: mark under 1 cm, stands still, not on its hoop, `upside` no: it lies on its hoop, `slid` no: it slid, still creeps, or in doubt |
 | `film` | Name of the film or photo, only the name |  | words |
 | `note` | Note |  | words |
 | `left_out` | Leave this try out of the sums? |  | `no`, `yes` |

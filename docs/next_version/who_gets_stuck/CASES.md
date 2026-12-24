@@ -4,7 +4,7 @@
 
 ## 1. The answer in short
 
-- **Robots do get stuck, and it costs something.** 5 of the 25 machines were lost for good. In 6 cases people had to go to the machine.
+- **Robots do get stuck, and it costs something.** 5 of the 25 machines were lost for good. In 7 cases people had to go to the machine.
 - **But most were not stuck in our kind of ground.** Only 3 of 25 were in loose soil. 9 were caught on hard things like rails, pipes and rubble. 5 were in mud.
 - **None of the 25 fits our anchor as it is today.** By our own sums it can help in loose sand, up to about 4 kg with dead wheels and about 7 to 19 kg with wheels that turn slowly ([which ground](../which_ground/WHICH_GROUND.md)). The three machines in loose soil weigh 40 kg, 104 kg and 470 kg.
 - **Nobody in these pages asks for an anchor that is thrown.** One owner of a yard robot wishes for "a recovery mechanism" and another jokes about a second robot with a winch (case 9). That is a wish for the job, not for our way to do it.
@@ -50,12 +50,12 @@
 
 | How it got free | Cases of 25 |
 |---|---|
-| people at the machine | 6 |
+| people at the machine | 7 |
 | own drive | 3 |
 | another robot | 2 |
 | special equipment or digging | 2 |
 | never, machine lost | 5 |
-| source does not say | 7 |
+| source does not say | 6 |
 
 | Who tells it | Cases of 25 |
 |---|---|
@@ -117,7 +117,7 @@ If we stop, it is still a good science project: it answers how a light anchor ho
 | | Who | When | Mass, kg | Ground | What happened | What it cost | How it got free | Told by | Place in the source |
 |---|---|---|---|---|---|---|---|---|---|
 | 1 | Polar research robot at a camp on the Greenland ice | July 2011 | 81 (from another paper, link 2) | deep snow | Stopped about 500 m from camp and dug itself in | a snowmobile trip with a group of students | a student steered it by laptop while the group followed; tyre pressure was lowered afterwards | A | [post 'Days 4-5', paragraph Day 5](http://yetibot.blogspot.com/), [link 2](https://norlab.ulaval.ca/pdf/Baril2022.pdf) |
-| 2 | German space agency, small Moon test rover on the volcano Etna | June or July 2022 | about 40 | loose volcanic soil, steep crater wall | On the way up the rope was slack for some seconds; the wheels dug in | the first try at the crater | not by its own wheels and not with its own 4 kg winch (tested to 500 N); how it was fetched is not said | A | [PDF pages 11 (event), 3 (mass)](https://elib.dlr.de/204330/1/20240517_paper_winch_experiment_ELIB_copyright.pdf) |
+| 2 | German space agency, small Moon test rover on the volcano Etna | June or July 2022 | about 40 | loose volcanic soil, steep crater wall | On the way up the rope was slack for some seconds; the wheels dug in | the first try at the crater | a person freed the wheels and pushed it onto firmer gravel. Its own 4 kg winch had not been enough (tested to 500 N; how hard it pulled is not said) | A | [PDF pages 10 to 11 (event), 3 (mass)](https://elib.dlr.de/204330/1/20240517_paper_winch_experiment_ELIB_copyright.pdf) |
 | 3 | Canadian university, large four wheel research robot | paper of 2025 | 470 | mixed sand and dirt, turned loose by its own wheels | Turning on the spot dug the wheels in until the belly carried part of the weight | one stop in a test of 300 steps | the next straight drive command | A | [PDF page 16 (event), 1 (mass)](https://arxiv.org/pdf/2506.16593) |
 | 4 | Ukrainian 33rd Mechanized Brigade, supply robot on tracks | March 2026 | not stated | mud | Bogged down; the crew moved it two metres at a time while cleaning it | soldiers must walk several kilometres under drone attack in such cases | soldiers cleaned the mud away | B | [operator quoted beside the photos of 4 March 2026](https://frontliner.ua/en/supply-shortages-and-drone-threats-how-the-33rd-mechanized-brigades-unmanned-ground-vehicle-crew-operates/) |
 | 5 | Ukrainian 3rd Assault Brigade, supply robot on tracks | reported December 2025 | not stated | black mud road; what held it was not clear on the screen | Tracks spun and threw mud | a short delay | the operators drove it out | B | [reporter in the control room, paragraph 'gets stuck on something'](https://www.kyivpost.com/post/65742) |
@@ -130,7 +130,7 @@ If we stop, it is still a good science project: it answers how a light anchor ho
 | 12 | British university, four legged robot in a wood | paper of June 2026 | about 15 (maker, link 2) | vines, logs, some soft and wet soil | 69 stops in about 1.7 km | an operator beside it all the time | backed out by remote control, or lifted by the operator; some runs ended | A | [PDF page 1 (number), 4 to 5 (levels of help)](https://arxiv.org/pdf/2606.19675), [link 2](https://www.unitree.com/go2) |
 | 13 | Delivery robot in Tallinn, seen by police | December 2021 | not stated | snow at a street crossing | Could not go forward or back | a police patrol stopped the traffic | worked itself free as the officer got out | B | [police post quoted in paragraph 2](https://estonianworld.com/?p=57148) |
 | 14 | Delivery robot in Cambridge, England | reported 19 December 2022 | not stated | icy kerb | Wheels were spinning | one passer-by | helped on by the passer-by | B | [radio text, helper's post quoted](https://www.wlrn.org/2022-12-19/icy-weather-in-cambridge-england-interferes-with-delivery-robots-path) |
-| 15 | German polar institute, sea floor crawler at 2,435 m | January to August 2017 | not stated | soft sea floor | A track broke; it dug itself deeper for weeks | the second half of the mission in one spot; a ship to fetch it | dropped its ballast, floated up, lifted by crane | A | [press text of the institute, paragraphs 1, 2 and 'Because of the broken tread'](https://phys.org/news/2017-09-awi-underwater-robot-tramper-successfully.html) |
+| 15 | German polar institute, sea floor crawler at 2,435 m | January to August 2017 | not stated | soft sea floor | A track broke; it dug itself deeper for weeks | the second half of the mission in one spot; a ship to fetch it | dropped its ballast, floated up, lifted by crane | A | [press text of the institute, paragraphs 1, 2 and 'Because of the broken tread'](https://www.eurekalert.org/news-releases/853726) |
 | 16 | Mine rescue team, crawler at Crandall Canyon, USA | August 2007 | not stated | borehole that had shifted | Could not come back up the hole | the robot, US$35,000 | never; a 400 pound chisel did not free it | B | [paragraph 'permanently trapped 52 feet below the surface'](https://www.scientificamerican.com/article/robot-assisted-rescuers-s/) |
 | 17 | Rescue robot team, World Trade Center | 17 September 2001 | not stated | steel bars in rubble | Caught in a hollow; a fire kept people away | the robot; a new one was built from spare parts | never; the rope broke | A | [paragraph 'On September 17'](https://www.fireengineering.com/firefighting/the-use-of-robots-as-a-search-tool/) |
 | 18 | Japanese universities, reactor robot, Fukushima unit 2 | 20 October 2011 | about 50 as changed for the job | pipes in a building | Its cable caught on pipes and jammed in the reel | the robot; 138 minutes of mission were done | not fetched when the paper was written | A | [PDF page 29, section 7.5 and following page](https://k-nagatani.org/pdf/2013-JFR-Quince-online.pdf) |

@@ -29,10 +29,10 @@
   32.4,
   22.0
  ],
- "printed_cm3": 100.16,
+ "printed_cm3": 100.14,
  "printed_g_solid_PLA": 120.8,
  "printed_g_by_material": {
-  "PPA-CF": 94.9,
+  "PPA-CF": 94.8,
   "PETG": 15.5,
   "TPU": 10.0,
   "PLA": 0.4
@@ -60,9 +60,9 @@
   "leg_coupler_R_up": {},
   "cap_R": {},
   "contact_spring_in": {},
-  "contact_bridge_up": {},
-  "cell_1_up": {},
-  "jst_charge": {},
+  "contact_bridge_in": {},
+  "cell_2_up": {},
+  "jst_loop": {},
   "leg_handle_L_cap": {},
   "leg_handle_L_countersunk": {},
   "leg_handle_R_cap": {},
@@ -77,8 +77,9 @@
   "cap_L": {},
   "drill_leg_R": {},
   "contact_spring_up": {},
-  "cell_2_back": {},
-  "camera_dummy_out": {},
+  "contact_bridge_up": {},
+  "cell_1_up": {},
+  "jst_charge": {},
   "hatch_fwd": {},
   "deck2": {},
   "cell_pad_1_up": {},
@@ -88,9 +89,9 @@
   "leg_coupler_R_out": {},
   "drill_leg_L": {},
   "jst_plug": {},
-  "contact_bridge_in": {},
-  "cell_2_up": {},
-  "jst_loop": {}
+  "spring_collar_up": {},
+  "cell_2_back": {},
+  "camera_dummy_out": {}
  },
  "launcher_zones": {
   "folded_bbox": [
@@ -122,11 +123,11 @@
    "ok": true
   }
  },
- "mass_g": 252.6,
+ "mass_g": 252.5,
  "cg_folded_mm": [
   81.72,
-  0.08,
-  1.16
+  0.09,
+  1.15
  ],
  "note": "v37: check37.py (exact meshes: static, pods and leg at 1 deg, hard stops, insertion slides, launcher zones); printed_g_solid_PLA holds the printed mass (PPA-CF / PETG / TPU solid, PLA too: everything at 100 % infill)"
 }

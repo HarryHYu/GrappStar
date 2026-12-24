@@ -82,7 +82,7 @@ If the old screws of the motor's cover are gone, three more M3 x 8 hold it: 60 s
 | Thickness of the rover's plate, bolts | the same M3 x 8 screws: their heads sink into the deck and 5 mm comes out below, enough for a plastic plate of 5 mm or more (2.5 mm hole) or thin metal with a nut under it | worked out | wood screws or cable ties through the same holes | look |
 | Which way is forward | the launcher throws over the front edge of the rover | guess | turn the base, the holes are its own drill guide | look |
 | How slippery the floor is, for the tests without a board | friction 0.3, like wood on a smooth floor. Then 2 kg on the deck hold the launcher for one spring, 4 kg for two, 6 kg for three | fair, worked out in `base/physics/kick.py` | it slides a few cm back or its rear end hops: more weight | first shots, look from the side |
-| Does it tip the rover | the shot does not (a wheel hops less than 1 cm). **The rope can:** it pulls 40 cm above the deck. A 5 kg rover with 30 cm between its axles tips onto its nose at about 27 N, a 10 kg one at 40 N (`docs/rover/ROVER_FIT.md`) | worked out, the rover is not known | pull limit two thirds of the tipping pull; launcher so that the balance point is midway between the axles; two sticks 20 cm ahead of the front wheels | tipping test by hand with a luggage scale, before the winch ever pulls |
+| Does it tip the rover | the shot does not (a wheel hops about 1 cm at most on level ground, and up to 1.6 cm on a 20 degree slope (3 kg rover, three springs)). **The rope can:** it pulls 40 cm above the deck. A 5 kg rover with 30 cm between its axles tips onto its nose at about 27 N, a 10 kg one at 40 N (`docs/rover/ROVER_FIT.md`) | worked out, the rover is not known | pull limit two thirds of the tipping pull; launcher so that the balance point is midway between the axles; two sticks 20 cm ahead of the front wheels, a flat shoe on each (5 kg: 69 N, not 27; `docs/rover/LOW_ROPE.md`) | tipping test by hand with a luggage scale, before the winch ever pulls |
 
 ## 6. The boards
 
@@ -100,7 +100,7 @@ If the old screws of the motor's cover are gone, three more M3 x 8 hold it: 60 s
 | What it is | Guess | How sure | If it is wrong | Check |
 |---|---|---|---|---|
 | Gaps between parts | 0.20 mm a side where something slides, 0.25 where it turns, 0.15 round steel | guess for your printer | everything too tight or too loose. ONE table (`base/cad/lib/fits.py`) is changed and all parts are made again | stage 1: the whole test is about this |
-| Strength of PPA-CF along the layers, across them | 60 and 30 N per mm2 for one strong pull; 25 and 15 for many | fair, half of the data sheet | wet filament loses a third: dry it | stage 2, arm test; look for white lines |
+| Strength of PPA-CF along the layers, across them | 60 and 30 N per mm2 for one strong pull; 25 and 15 for many | fair, half of the data sheet | wet filament loses a third: dry it. **Printed parts too: damp or 50 degrees warm, the dart's drill socket can fall under 2 times at 40 N. Keep the black dart in the shade and in a closed box; warm or a month in the open, pull 2 kg, not 4** (`docs/review/dart11/DRY_WET_HOT.md`, calculated) | stage 2, arm test; look for white lines |
 | Strength of PLA along the layers, across them | 40 and 15 N per mm2 | fair | the loads on PLA parts stay under half of it | look for white lines round the two bridges on the deck |
 | Strength of the bits of filament that act as a fuse | two of them break between 2.7 and 3.9 N m on the motor shaft; three springs need 1.8, with dry gears up to 2.2 (47 to 81 percent) | guess | too weak: they break while drawing. New ones every 10 shots with three springs. If they still break, put in the third one, there is a hole for it | stage 2, last test |
 | TPU for the bumpers and the soft fingers | about as hard as a car tyre (95 A) | fair | softer: the sled hits harder | press it with a finger nail |
@@ -115,10 +115,10 @@ Everything is printed with 100 % infill. The times come from a slicer with caref
 |---|---|---|---|---|
 | 1 fit test | 124 g | 47 g |  | 6 h, 2 plates |
 | 2 motor | 494 g | 180 g |  | 19 h, 5 plates |
-| 3 winch by hand | 346 g | 179 g | 5 g | 17 h, 4 plates |
-| 4 launcher | 2538 g | 447 g | 46 g | 88 h, 8 plates |
+| 3 winch by hand | 346 g | 178 g | 5 g | 17 h, 4 plates |
+| 4 launcher | 2536 g | 445 g | 46 g | 88 h, 8 plates |
 | 5 all together | 945 g | 42 g |  | 26 h, 5 plates |
-| **Everything** | **4.4 kg** | **895 g** | **51 g** | **157 h** |
+| **Everything** | **4.4 kg** | **892 g** | **51 g** | **157 h** |
 <!-- plates:end -->
 
 Everything is printed with 100 % infill. The older table with 30 % for the deck tiles and rails is gone (D69b): a finite element sum gave a light deck tile only a factor of 1.3 at the bridge and 1.1 when the fuse breaks, our limit is 1.5.

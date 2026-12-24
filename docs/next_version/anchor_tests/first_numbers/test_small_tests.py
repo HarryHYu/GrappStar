@@ -16,16 +16,28 @@ def test_the_rule_stands_on_the_sheet(k):
 def test_every_rule_is_used():
     s = open(H + "/small_tests.py").read(); assert not [k for k in M.RULES if s.count(f'"{k}"') < 1]
 
-def drill(right=30, wrong=5, flat=28, bed=40, kg=45, go="yes", w=True, m40=True):
-    L = []; line = lambda g, p, l, way, d: f"{g},{p},{l},{way},{d // 2},{d * 3 // 4},{d if m40 else ''},{go if d > 20 else ''}"
+def drill(right=30, wrong=5, flat=28, bed=40, kg=45, go="yes", w=True, m40=True, wet="moist"):
+    L = []; line = lambda g, p, l, way, d: f"{g},{p},{l},{way},{d // 2},{d * 3 // 4},{d if m40 else ''},{go if d > 20 else ''},{wet}"
     for d in (0, 1, 2): L += [line("ordinary", 150, 45, "right", right + d), line("ordinary", 150, 20, "right", flat + d), line("ordinary", 1000, 45, "right", kg + d), line("bed", 1000, 45, "right", max(kg, 1) + d), line("bed", 150, 45, "right", bed), line("bed", 150, 20, "right", bed)] + ([line("ordinary", 150, 45, "wrong", wrong + d)] if w else [])
-    return paper("drill", L)[0]["sentence"]
+    return M.from_paper("\n".join([",".join(M.HEADS["drill"]) + ",wet"] + L), T)[0]["sentence"]
+def test_a_no_needs_moist_ground():
+    """no door NO from dry ground alone. The paper table says it in a column wet, a table without it is asked back"""
+    def say(ordinary, bed):
+        L = [f"first,{g},{p},{l},{w},,,4,no,{x}" for g, p, l, w, x in (("ordinary", 150, 45, "right", ordinary), ("ordinary", 150, 20, "right", ordinary), ("ordinary", 150, 45, "wrong", ordinary), ("ordinary", 1000, 45, "right", ordinary), ("bed", 1000, 45, "right", bed)) for _ in range(3)]
+        return M.from_paper("part," + ",".join(M.HEADS["drill"]) + ",wet\n" + "\n".join(L), T)[0]["sentence"]
+    assert "Plan NO" in say("moist", "moist") and "Plan NO" in say("watered", "dry") and "Plan NO" in say("dry", "soaked"); assert "Too dry to say. Water one spot (one can, two evenings before) and try again." in say("dry", "dry"); assert "Not decided" in say("", "")
+    with pytest.raises(M.Bad, match="wet"): say("damp", "damp")
 def test_drill():
     assert "Plan YES" in drill() and "ten more tries" in drill(); assert "does not count yet" in drill(w=False) and "WRONG way" in drill(w=False); assert "Your hand pushed it in" in drill(wrong=24)
     assert "Your hand" in drill(right=30, wrong=21) and "Plan YES" in drill(right=30, wrong=20)                                            # exactly 1 cm deeper counts
     assert "Plan HALF, road A" in drill(right=12) and "Plan HALF, road B" in drill(right=12, bed=12); assert "Plan NO" in drill(right=4, flat=3, kg=5, bed=5); assert "Plan HALF" in drill(flat=8)
     with pytest.raises(M.Bad, match="still going"): paper("drill", ["ordinary,150,45,right,5,25,,"])
     with pytest.raises(M.Bad, match="less deep"): paper("drill", ["ordinary,150,45,right,15,5,,"])
+def test_dry_or_moist_goes_to_the_test_kit():
+    """the word beside the drill lines reaches the test kit, which decides about dry ground (no door NO from dry ground alone)"""
+    head = ",".join(M.HEADS["drill"]) + ",wet\n"; read = lambda w: M.table(head + f"ordinary,1000,45,right,2,3,4,,{w}")
+    assert [read(w)[1][0]["wet"] for w in ("dry", "Moist", "wet", "soaked", "watered", "")] == ["dry", "moist", "soaked", "soaked", "watered", ""]; assert not read("rainy")[1] and "wet" in read("rainy")[2][0]
+    assert M.table(",".join(M.HEADS["drill"]) + "\nordinary,1000,45,right,2,3,4,")[1][0]["wet"] == ""                       # an old table without the column is still read
 def test_drill_ten_more():
     base = M.from_paper("part," + ",".join(M.HEADS["drill"]) + ",note\n" + "\n".join(f"first,ordinary,150,{l},{w},10,20,{d},{'yes' if d > 20 else ''}," for l, w, d in ((45, "right", 40), (20, "right", 40), (45, "wrong", 5)) for _ in range(3)) + "\n" + "\n".join(f"repeat,ordinary,150,{l},right,10,12,{40 if i < k else 12},{'yes' if i < k else ''}," for l, k in ((45, 8), (20, 4)) for i in range(10)), T)[0]; assert "less than 5 times" in base["sentence"] and "Plan HALF" in base["sentence"]
 
@@ -54,15 +66,18 @@ def test_wheel():
     with pytest.raises(M.Bad): paper("wheel", ["outside,1,5,2.5,"])
     two = paper("wheel", [f"table,{i},300,200,240" for i in range(1, 9)] + [f"outside,{i},5,1.5,5" for i in range(1, 7)]); assert len(two) == 2 and "believe the big one" in " ".join(two[1]["notes"])
 def test_sand(tmp_path):
-    def s(lock, free, scoop, turn=None): f = tmp_path / "s.csv"; f.write_text("soil,round,piece,kg_first_5cm,kg_60_to_120cm,end,note\n" + "".join(f"dry sand,{i},cart locked,{lock},4,out,\ndry sand,{i},cart free,{free},1,out,\ndry sand,{i},one scoop,,{scoop},out,\n" + (f"dry sand,{i},cart turned,{turn},,out,\n" if turn is not None else "") for i in range(1, 6))); return {q["test"]: q["sentence"] for q in M.sand(str(f))}
+    def s(lock, free, scoop, turn=None, n=6, top=""): f = tmp_path / "s.csv"; f.write_text(top + "soil,round,piece,kg_first_5cm,kg_60_to_120cm,end,note\n" + "".join(f"dry sand,{i},cart locked,{lock},4,out,\ndry sand,{i},cart free,{free},1,out,\ndry sand,{i},one scoop,,{scoop},out,\n" + (f"dry sand,{i},cart turned,{turn},,out,\n" if turn is not None else "") for i in range(1, n + 1))); return {q["test"]: q["sentence"] for q in M.sand(str(f))}
     a = s(5, 2.4, 5.5, 1); assert "twice as strong" in a["Sand day: free wheels"] and "half as strong again" in s(5, 2.9, 5.5)["Sand day: free wheels"] and "In between" in s(5, 3.6, 5.5)["Sand day: free wheels"] and "first rule" in a["Sand day: free wheels"] and "clearly more" in a["Sand day: the scoop against the cart with free wheels"] and "In between" in a["Sand day: the scoop against the cart with locked wheels"] and "stays open" in a["Sand day: wheels turned by a helper"]
     assert "too close" in s(5, 2.4, 5.5, 1.8)["Sand day: wheels turned by a helper"] and "closed" in s(5, 2.4, 5.5, 2.6)["Sand day: wheels turned by a helper"] and "do not help" in s(4, 4.2, 5)["Sand day: free wheels"]
+    e = s(5, 2.4, 5.5, 1, n=3); assert "a hint for the report" in e["Sand day: free wheels"] and e["Sand day: wheels turned by a helper"] == "3 of 6 rounds, go on, the answer comes after round 6." and e["Sand day: the scoop against the cart with locked wheels"] == "3 of 5 rounds, go on, the answer comes after round 5."      # no tendency before the planned number
+    for n in (4, 5): e = s(5, 2.4, 5.5, 1, n=n, top="# ended: dry sand\n"); assert "Is the morning over" in s(5, 2.4, 5.5, 1, n=n)["Sand day: free wheels"] and "twice as strong" in e["Sand day: free wheels"] and "stays open" in e["Sand day: wheels turned by a helper"]          # 4 or 5 of 6: only when the morning was over
+    assert s(5, 2.4, 5.5, 1, n=3, top="# ended: dry sand\n")["Sand day: wheels turned by a helper"] == "Ended after 3 of 6: no answer, 3 rounds kept."; assert not any(q["notes"] for q in M.sand(str(tmp_path / "s.csv")))
 def test_half_speed(tmp_path):
     def s(h, t=1): f = tmp_path / "s.csv"; f.write_text("soil,round,piece,kg_first_5cm,kg_60_to_120cm,end,note\n" + "".join(f"dry sand,{i},cart half speed,{h},{h},out,\ndry sand,{i},cart turned,{t},,out,\n" for i in range(1, 6))); return {q["test"]: q["sentence"] for q in M.sand(str(f))}["Sand day: wheels turned too slowly"]
     assert "must run faster" in s(4) and "does not matter" in s(2) and "In between" in s(2.5)
 def cup(g, screw=None, n=5, how="dug", mat="salt"): return M.cup(T.do_s1([dict(material=mat, shape="scoop", extra="none", cup_g=float(g), how=how, left_out="no", date="2026-12-28")] * n + ([dict(material=mat, shape="scoop", extra="screw", cup_g=float(screw), how="slid" if screw < 25 else "dug", left_out="no", date="2026-12-28")] * 5 if screw else []))[0])["sentence"]
 def test_table():
-    assert "about 5 kg" in cup(160) and "weaker" in cup(75) and "idea is dead" in cup(45) and "tape the small screw" in cup(20, how="slid") and "do not print it" in cup(20, 20, how="slid") and "may be printed" in cup(20, 90, how="slid") and "3 of 5" in cup(160, n=3); assert "weaker" in cup(96, mat="sand")
+    assert "about 5 kg" in cup(160) and "weaker" in cup(75) and "the ten drops decide" in cup(45) and "tape the small screw" in cup(20, how="slid") and "The ten drops decide" in cup(20, 20, how="slid") and "the ten drops decide" in cup(20, 90, how="slid") and "3 of 5" in cup(160, n=3); assert "weaker" in cup(96, mat="sand")
 def test_three_screws():
     def s(short, long=(), **r): return M.set_before(dict(tips=[dict(tip="short", x=list(short))] + ([dict(tip="long", x=list(long))] if long else []), **r))["sentence"]
     five, three = {}, dict(rover="3", push=.9, mark=2.5)
@@ -83,6 +98,18 @@ def test_wrong_way_on_paper_joins_the_phone(tmp_path):
     import glob; f = tmp_path / "drill.csv"; f.write_text("ground,push_g,lean_deg,way,mm10,mm20,mm40,going,note\n" + "".join(f"ordinary,150,45,wrong,4,5,{6 + i},,PRETEND\n" for i in range(3))); k = glob.glob(H + "/pretend/PRETEND_GrappStar*.txt")[0]
     r = subprocess.run([sys.executable, H + "/from_phone.py", f, k, "--out", tmp_path / "o"], capture_output=True, text=True); assert not r.returncode, r.stderr; assert "Plan YES" in r.stdout and "right way 29 mm, wrong way 7 mm" in r.stdout and r.stdout.count("THE DRILL BY HAND") == 1
 
+def test_ribs_and_bites_of_the_kit():
+    """S8 and S9: every verdict of testkit/analyse.py has its sentence, and the numbers in it are the right ones"""
+    way = lambda s, r: dict(smooth=dict(size=dict(median=s)), ribs=dict(size=dict(median=r)))
+    for v, n, k, w in (("few", 2, 2, "2 of 5 pairs, go on, the answer comes after pair 5."), ("easy", 5, 5, "too easy"), ("helps", 5, 5, "5 of 5 pairs: they help this cart"), ("wrong", 5, 2, "only 2 of 5 pairs: we were wrong"), ("open", 5, 4, "no rule")): assert w in M.ribs(dict(way(2, 8), n=n, wins=k, verdict=v))["sentence"]
+    line = lambda s, y, n=10: dict(start=s, yes=y, n=n)
+    for nx, L, w in (("few", [line("hand", 4, 6)], "Not decided: set down by hand, 4 bitten, 2 misses. Go on until 8 bites or 3 misses"), ("few", [line("air30", 8)], "Not decided: up to ten tries are missing, set down by hand. Only this line decides."), ("strong", [line("hand", 9)], "by hand it bit in 9 of 10: yes"), ("strong", [line("hand", 8, 8)], "8 of 8 so far, that is enough: yes"),
+                     ("no", [line("air30", 8), line("hand", 2), line("coins", 8)], "Set down by hand 8 misses, 8 of 10 cannot be reached: do not print")): assert w in M.bites(dict(material="salt", lines=L, next=nx, row="hand"))["sentence"], nx
+    if hasattr(T, "do_s8"):                                                     # the kit knows them: from its rows to the sentence
+        row = lambda i, **k: dict(date="2000-01-01", left_out="no", nr=float(i), **k); S8 = [row(i, round=float(i), wheels=w, way_cm=c) for i in range(1, 6) for w, c in (("smooth", 2.), ("ribs", 7.))]; S9 = [row(i, material="salt", start=s, bite="yes" if i <= k else "slid") for s, k in (("air30", 6), ("hand", 9)) for i in range(1, 11)]
+        R = dict(S1=[], S3=[], S4=[], S8=T.do_s8(S8), S9=T.do_s9(S9)); o = M.from_kit(R, dict(S8=S8, S9=S9), T); assert "they help this cart" in o[0]["sentence"] and "by hand it bit in 9 of 10" in o[1]["sentence"]
+        g = M.kit_guesses(R); assert g == {"RIBS-smooth": (2, 5), "RIBS-ring": (7, 5), "RIBS-pairs": (5, 5), "DIGIN-SCOOP-30cm-2": (6, 10)}
+    assert M.kit_guesses({}) == {}
 def test_the_new_boxes_of_the_kit():
     """first hour, drops, wheels and three screws typed into the other page: 300 made-up tables get the same verdict here and in testkit/analyse.py"""
     import random; r = random.Random(3); seen = set()

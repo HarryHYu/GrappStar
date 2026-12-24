@@ -8,7 +8,7 @@
 These OBSERVE, they do not pass or fail: the result of each is what the programs said and did, in
 systest/runs/hg_<name>/observed.json. Findings: docs/test_runs/HARD_GROUND.md. Not part of batch.sh.
 
-Operator: "hurried" takes the way forward every time (Anchor, Tow anyway, Pull gently, Retry); "careful" takes
+Operator: "hurried" takes the way forward every time (Anchor, Pull gently, hand anchor, Retry); "careful" takes
 "Release and reshoot" whenever it is offered. The ground stays the same for every new shot.
 The holding force on the line (hold_n) is made up: nobody has measured it for any of these grounds.
 The rover is the harness's pretend rover: after 3 tow rounds it says it is free, whether it moved or not.
@@ -43,11 +43,13 @@ GROUNDS = {
     "c_one_stall": ("(c) one drill goes in, the other stops at 4 mm", ground(FULL, 4, 1), 12.0),
     "d_half_spin": ("(d) both stop going in at 20 mm, keep turning", ground(20, 20), 20.0),
     "d_half_stall": ("(d) both stop turning at 20 mm", ground(20, 20, 1), 20.0),
+    "f_deep": ("(f) stop turning at 44 mm, tail nearly down: the dart is not sure", ground(44, 44, 1), 20.0),
+    "f_deep_drags": ("(f) the same, but the dart drags at 3 N", ground(44, 44, 1), 3.0),
     "e_slip8": ("(e) both in, the anchor slips at 8 N", ground(), 8.0),
     "e_slip25": ("(e) both in, the anchor slips at 25 N", ground(), 25.0),
     "e_slip25_tilts": ("(e) both in, slips at 25 N and the dart tilts 8 degrees", ground(), 25.0),
 }
-SWEEP = [("normal ground (control)", ground())] + [(w, k) for n, (w, k, _) in GROUNDS.items() if not n.startswith("e_")] + \
+SWEEP = [("normal ground (control)", ground())] + [(w, k) for n, (w, k, _) in GROUNDS.items() if not n.startswith("e_") and n != "f_deep_drags"] + \
         [(f"both stop going in at {d} mm, keep turning", ground(d, d)) for d in (30, 38, 42)]
 
 
@@ -70,7 +72,7 @@ def dart_alone(binary: str) -> list:
                     break
                 time.sleep(0.2)
             p = json.loads(d.get("/sim/state"))
-            row = {"ground": what, "knobs": knobs, "phase": s["phase"], "s": round(time.time() - t0, 1), "warnings": s["warnings"],
+            row = {"ground": what, "knobs": knobs, "phase": s["phase"], "verdict": s.get("ground"), "why": s.get("ground_why"), "s": round(time.time() - t0, 1), "warnings": s["warnings"],
                    "arms_on_stops": s["arms_on_stops"], "tilt_deg": s["tilt_deg"], "drill_l_mm": p["drill_l_mm"],
                    "drill_r_mm": p["drill_r_mm"], "soil_mA": s["soil_mA"], "event": s["event"]}
             d.get("/release")
@@ -111,11 +113,11 @@ class Ground(H.Scenario):
                     return c
         if "Anchor" in choices or "Anchor anyway" in choices:
             return "Anchor" if "Anchor" in choices else "Anchor anyway"
-        if "Tow anyway" in choices:
-            return "Tow anyway"
         for c in choices:
             if c.startswith("Pull gently"):
                 return c
+        if "Use a hand anchor" in choices:
+            return "Use a hand anchor"
         return super().answer(rig, step, text, choices)
 
 
@@ -125,14 +127,14 @@ class Watch(H.Rig):
         if kind == "dart" and kw.get("phase") in ("ANCHORED", "FAULT") and getattr(self, "dart", None):
             s = self.dart.status()
             self.anchors = getattr(self, "anchors", []) + [{k: s.get(k) for k in
-                ("phase", "fault", "warnings", "arms_on_stops", "tilt_deg", "soil_mA", "event")}]
+                ("phase", "fault", "warnings", "arms_on_stops", "tilt_deg", "soil_mA", "event", "ground", "ground_why")}]
 
 
 def scenarios() -> dict:
     out = {}
     for n, (what, knobs, hold) in GROUNDS.items():
         out[n] = Ground(n, what, knobs, hold, False)
-    for n in ("a_spin", "b_stall4", "d_half_spin"):
+    for n in ("a_spin", "b_stall4"):
         what, knobs, hold = GROUNDS[n]
         out[n + "_careful"] = Ground(n + "_careful", what, knobs, hold, True)
     return out

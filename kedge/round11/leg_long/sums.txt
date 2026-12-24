@@ -1,0 +1,37 @@
+1  GETTING UP: 60 landings on loam and 60 on dry sand each, same throws for all four feet
+  straight bar, as in all runs so far    up 60 of 60 and 60 of 60; time, middle 6.1 s, longest 18 s; leg used in 58; most at the foot: down 2.4 N, sideways 2.4 N; leg motor 0.27 N m
+  the same, twice as long                up 60 of 60 and 60 of 60; time, middle 5.2 s, longest 18 s; leg used in 51; most at the foot: down 2.7 N, sideways 2.7 N; leg motor 0.25 N m
+  real curved foot                       up 60 of 60 and 60 of 60; time, middle 6.1 s, longest 15 s; leg used in 59; most at the foot: down 3.5 N, sideways 3.5 N; leg motor 0.24 N m
+  real curved foot, twice as long        up 60 of 60 and 60 of 60; time, middle 5.5 s, longest 15 s; leg used in 52; most at the foot: down 2.8 N, sideways 2.2 N; leg motor 0.28 N m
+
+2  SIDE PUSH while it gets up, 3.5 N at the foot (the rubbing taken fully sideways, so rather too much), hand sums:
+  the two rings share it as a pair, one pulled and one pushed along the leg with 22 N: 4.2 MPa between the layers (leg on its back). The motor's full push adds 4.8: together 9.0 of 12
+  the long thin part, 8.5 wide, bends sideways: about 12 MPa ALONG the layers, 80 allowed. It feels it most, 7 times safe, whichever way the leg is printed
+  the small six-sided piece feels nothing of it (it only carries turning); the side plate rubs on the body with 3.5 N
+
+3  FOOT IN SOFT GROUND: how deep the round foot sinks under 0.66 N (rope slack), length 4.35 / 8.7
+  settled soil, lawn 100 kPa  0.01 mm / 0.00 mm
+  dug bed 20 kPa              0.34 mm / 0.09 mm
+  very loose 5 kPa            5.48 mm / 1.37 mm
+  the end of the foot stays 92 mm in front of the nose either way, so the push on the drills does not change (47 g alone, 87 g with 1 N)
+
+4  LEG OUT IN FRONT, ARMS DOWN: turning force at the leg, both sides together, N m (the piece lets go at 0.76 with even sides, 0.54 with 70 % on one)
+  real curved foot                points slide on the ground  winch 6.5 cm/s, 1 s       1 N: 0.11  2 N: 0.11  3 N: 0.11  5 N: 0.11
+  real curved foot                points slide on the ground  winch 6.5 cm/s, 4 s       1 N: 0.11  2 N: 0.11  3 N: 0.11  5 N: 0.11
+  real curved foot                points slide on the ground  pull never eases (worst)  1 N: 0.11  2 N: 0.34  3 N: 0.64 nose 40  5 N: 0.63 nose 88
+  real curved foot                points hold in the ground   winch 6.5 cm/s, 1 s       1 N: 0.11  2 N: 0.45  3 N: 0.52 nose 6  5 N: 0.60 nose 22
+  real curved foot                points hold in the ground   winch 6.5 cm/s, 4 s       1 N: 0.11  2 N: 0.11 nose 56  3 N: 0.11 nose 56  5 N: 0.11 nose 56
+  real curved foot                points hold in the ground   pull never eases (worst)  1 N: 0.11  2 N: 0.50 nose 41  3 N: 0.75 nose 52  5 N: 1.35 nose 56
+  real curved foot, twice as long points slide on the ground  winch 6.5 cm/s, 1 s       1 N: 0.11  2 N: 0.11  3 N: 0.11  5 N: 0.11
+  real curved foot, twice as long points slide on the ground  winch 6.5 cm/s, 4 s       1 N: 0.11  2 N: 0.11  3 N: 0.11  5 N: 0.11
+  real curved foot, twice as long points slide on the ground  pull never eases (worst)  1 N: 0.11  2 N: 0.28  3 N: 0.67 nose 22  5 N: 0.44 nose 81
+  real curved foot, twice as long points hold in the ground   winch 6.5 cm/s, 1 s       1 N: 0.11  2 N: 0.19  3 N: 0.50  5 N: 0.11 nose 23
+  real curved foot, twice as long points hold in the ground   winch 6.5 cm/s, 4 s       1 N: 0.11  2 N: 0.11 nose 56  3 N: 0.11 nose 57  5 N: 0.11 nose 57
+  real curved foot, twice as long points hold in the ground   pull never eases (worst)  1 N: 0.11  2 N: 0.52 nose 35  3 N: 1.06 nose 76  5 N: 1.38 nose 58
+  at 1 N: most 0.11 N m (while the leg swings out). With 70 % on one side the piece is 5 times safe, the ring sees 3.5 MPa of 12: 3.4 times safe
+  at 5 N, winch at its real speed, nose lifted and dropped: 0.60 N m, 70 % on one side: piece 0.9 times, ring 19 MPa: over 12, bad layers would break
+
+5  LEG STILL OUT WHEN THE TAIL TOUCHES DOWN: then the drills screw the dart onto the foot and the tail. The foot carries 16 % of the drills' pull.
+  ring, bad layers of 12 MPa: reached (70 % on one side) at 3.1 N on the foot = 9 N of pull at each drill; a drill can pull about 34 N (calculated in calc37)
+  small piece: reached (70 % on one side) at 4.4 N on the foot = 14 N of pull at each drill; a drill can pull about 34 N (calculated in calc37)
+  before the tail touches, only the dart's weight loads the leg. So the leg must be folded back before the tail is down.

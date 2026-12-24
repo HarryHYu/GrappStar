@@ -1,5 +1,7 @@
 # GrappStar rover software (Jetson)
 
+**State, December 2026:** installed and tried on the real Jetson with its webcam and with bare boards. A whole mission ran only against simulated machines. **Where to begin:** without a Jetson with [the simulator](../README.md#try-it-without-any-hardware), with one with [section 1](#1-get-the-code).
+
 This folder is the software that runs on the rover's Jetson Orin Nano. It talks to the base station (USB serial),
 the KEDGE dart (WiFi), and two cameras, and it serves the operator page in a web browser.
 
@@ -91,18 +93,17 @@ Two things learned in August that this kit works around:
 
 ## 1. Get the code
 
+Only the webcam demo, and never used Linux? One page is enough: `docs/build/JETSON_FIRST.pdf`.
+
 On the Jetson:
 
 ```bash
-cd ~
-GIT_LFS_SKIP_SMUDGE=1 git clone <address of this project> GrappStar
-cd GrappStar
-git checkout dart-v1
-cd jetson
+wget -nv -O- https://raw.githubusercontent.com/HarryHYu/GrappStar/dart-v1/scripts/get.sh | bash -s jetson
+cd ~/GrappStar/jetson
 ```
 
-- `GIT_LFS_SKIP_SMUDGE=1` skips the big caliper photo PDF (145 MB). The Jetson does not need it.
-- To update later: `cd ~/GrappStar && git pull`.
+- The first line gets only what the Jetson needs, about 10 MB (the whole project is more than 6 GB). Wait for the word DONE.
+- After a break: the same line again, it goes on where it stopped. To update later: the same line again.
 
 ## 2. Install
 
@@ -336,7 +337,7 @@ python3 -m grappstar dart release           # release sequence
 python3 -m grappstar dart flightlog         # download the last flight log
 ```
 
-Dart keys (firmware v4.8): `1` pods down, `!` pods up, `2` righting leg out (over the nose), `@` leg back (fold), `3` drills in,
+Dart keys (firmware v5.0): `1` pods down, `!` pods up, `2` righting leg out (over the nose), `@` leg back (fold), `3` drills in,
 `#` drills out. Quote the symbols in the shell, e.g. `dart key '!' --hold 1.0`. `4` and `$` do nothing: `no foot on this dart`.
 
 ### Tell the Jetson how the IMU sits in the dart
@@ -564,6 +565,20 @@ What is on the page (layout may differ a little from this list):
 - **The line under STOP** always says what happens now and what to do next. White: nothing moves. Yellow: something moves, or a
   question is open. Red: the launcher is loaded, or nobody knows. The button to press next has a yellow ring.
 - Set the phone to never lock its screen: a locked phone has no STOP button. Page and phone need no internet.
+- **The phone goes away in the middle** (locked, no WiFi, battery, another app in front): a choice under **Target and settings**, and the page says it before the
+  mission starts. **Stop at once** is set: every motor stops (a locked phone: at once, a lost WiFi: within 3 seconds), the gearbox holds the line, and the mission asks
+  Retry or Abort. Only an answer moves something again. It counts for the page that pressed the last button: another open page that nobody watches does not keep the
+  motor running. **Finish the step, then wait** is the old way: only with a second phone or the window on the Jetson's monitor open, and somebody at it.
+- **What stopping costs.** A WiFi gap of 3 seconds ends a pull that was going well; Retry goes on from there. While the launcher is being drawn it stays half drawn: treat it
+  as loaded. A dart stopped in the middle of its anchoring holds badly. The run back to rest after a shot is not stopped: it ends by itself in the safe state.
+- **On a slope the rover then hangs on the line.** Stopping does not let go: the motor is off and the gearbox holds (firmware/base/PROTOCOL.md; not tried on a real slope).
+  Calculated, without friction: a 5 kg rover on 20 degrees pulls with 17 N, a 15 kg rover with 50 N. The line holds only as well as the dart does, so nobody stands below the
+  rover or beside the tight line. Block the wheels first, then go to the page. Release and Retrieve let the line go loose: never before the wheels are blocked.
+- **STOP on a bad line**: `jetson/STOP_TABLE.md` shows what still moved, and for how long, with late, doubled and lost messages.
+- **The power goes off in the middle:** the launcher stops by itself, and so does the page. Look at the launcher first, from 2 m: it counts as loaded. When the Jetson is on again,
+  type the line that fetches the programs once more (`scripts/get.sh jetson`, it repairs files that were half written), then start the page as always. After a shot that nobody
+  saw it stays locked until somebody has looked. Films and logs are on the disk up to about 5 seconds before the cut, and a film that was cut off can be played.
+- A film you started with **Record** ends by itself when less than 0.5 GB is free on the disk.
 
 Security note: the page needs no setup. The server puts a fresh session token into the page each time it
 starts, and every button press must carry it, so another web site cannot press buttons for you. After a server
@@ -583,12 +598,12 @@ The mission steps, in order (the page highlights the current one; `base/spec/D51
 | FIRE | two confirmations; the base winds the line tight once more, and about 10 seconds later the dart flies | look at the line from 2 m away (closer only with the red safety bar in, in the window just in front of the yoke). Bar out, everyone behind the launcher: Fire, then FIRE NOW |
 | FLIGHT | waits for the dart to say LANDED (or the dart video to go still) | |
 | LANDING_ZONE | landing report, map, verdict; the base is told how much line is out | Anchor, or Retrieve and reshoot |
-| ANCHOR | the dart rights itself if it is not belly down (righting leg from its back, pods from a flank), then the pods go down with the drills turning while the base winds the line in gently | first answer "The winch pulls the rope now. Is everybody 2 m away from the rope and behind the launcher?" **Pull** starts it, **Wait** keeps everything still and asks again, no answer is no yes. From then on nobody goes to the dart. If it reports warnings (for example `tail_up`: the drills are not all the way in), choose Tow anyway or Release and reshoot. A pull over 5 N only when the dart says that its arms are all the way down (`arms_on_stops` true). If it does not (stopped half way, restarted, or a dart program before v4.7), only the small motor that folds the arms may be holding them, and a strong pull could break its gear, so that the dart can no longer let go. Choose Release and reshoot, or Pull gently: at most 5 N until the next shot. If it cannot right itself (NOT_UPRIGHT), Release and reshoot or Force anchor from the camera picture |
-| CHECK | a gentle test pull (15 N, or 5 N after Pull gently) must reach the check tension and hold it | the same question again: **Pull** or **Wait** |
+| ANCHOR | the dart rights itself if it is not belly down (righting leg from its back, pods from a flank), then the pods go down with the drills turning while the base winds the line in gently. Then the dart says whether it is in the ground (dart program 4.9) | first answer "The winch pulls the rope now. Is everybody 3 m away from the rope, to the side and behind the launcher?" **Pull** starts it, **Wait** keeps everything still and asks again, no answer is no yes. From then on nobody goes to the dart. **In the ground:** nothing to do. **NOT SURE** (with the reason): Release and reshoot (best), or Pull gently, at most 5 N until the next shot. A dart with an older program counts as not sure. **NOT in the ground:** Release and reshoot, or Use a hand anchor (the dart comes home and the mission ends). If it cannot right itself (NOT_UPRIGHT), Release and reshoot or Force anchor from the camera picture |
+| CHECK | a test pull (15 N, or 5 N when not sure) that counts only if the pull was really felt and the line stands still. At 12 N or less the base winds in gently instead of towing, because a low tow limit is reached by the motor's own start | the same question again: **Pull** or **Wait**. If it fails: Release and reshoot, or Retry (the dart lets go, anchors again and is checked again). After two failures the page says that the ground is probably too hard |
 | TOW | wind in up to the tow limit and hold; with the dart close the base lowers the limit, because the line then pushes the carriage back (how much it allows: `firmware/base/PROTOCOL.md`, "Close-tow cap"). So the page must know how many springs are really fitted. Never more than two thirds of the tipping pull, 15 N without the tipping test | Start pulling, then turn the wheels slowly while the line winds in, not faster than the line (about 5 cm each second). At each hold: Take up slack or Rover free. One person watches only the rear wheels. They lift: STOP |
 | RELEASE | base stops (the gearbox holds the line), then the dart unscrews and folds (about 12 s, in firm ground up to 3 minutes) | if it is not sure that its arms are up (`pods_time_limit`), the next step asks you to go and look |
 | RETRIEVE | the base reels the dart home at full speed down to 1.5 m, then slowly until it seats tail first in the carriage | if the dart did not say that its arms are folded: walk to it, lift it out and lay it down free, then it comes home with 5 N at most. Before every pull home the same question: **Pull** or **Wait** |
-| DONE | mission over; the log folder is shown | |
+| DONE | mission over; the log folder is shown. A mission that never held the rover ends as ABORTED, not DONE | |
 
 A NO GO verdict comes before the anchor: the dart is not anchored, so it comes straight home by RETRIEVE, and the
 next shot starts at AIM.

@@ -1,7 +1,7 @@
 """Puts the shared head, menu and foot round the pages in src/pages and writes them one folder up.
 python3 site/src/build.py [page ...]
 Also makes the plain scripts in app/ (bundle.py) and, when a sheet has changed, its page pictures in papers/ (needs pdftoppm
-and PIL then). To view the site nothing has to be run. Run it after every change in src/, js/ or scene/."""
+and PIL then). To view the site nothing has to be run. Run it after every change in src/, js/ or site_sources/scene/."""
 import glob, hashlib, json, os, re, subprocess, sys, tempfile
 sys.dont_write_bytecode = True
 W = os.path.dirname(os.path.realpath(__file__)); S = os.path.dirname(W) + '/'; ROOT = os.path.dirname(os.path.dirname(W)) + '/'
@@ -13,8 +13,11 @@ SHEETS = {
     'test-sheets': ('testkit/protocols/ALL_SHEETS.pdf', 'Test sheets', 'tests'),
     'mounting-sheet': ('docs/rover/MOUNTING_SHEET.pdf', 'The launcher on the rover', 'mount'),
     'test-day-card': ('docs/safety/TEST_DAY_CARD_HAND.pdf', 'Test day card', 'day'),
-    'table-test': ('docs/next_version/table_test/TABLE_TEST_SHEET.pdf', 'Kitchen table test', 'weekend'),
+    'table-test': ('docs/next_version/which_way/DOES_IT_DIG_IN.pdf', 'Does the small scoop bite?', 'weekend'),
     'hazards': ('docs/safety/HAZARD_ANALYSIS.pdf', 'What can go wrong', 'hazard'),
+    'wheels-in-sand': ('docs/next_version/wheels_first/one_page/WHEELS_IN_SAND.pdf', 'Small wheels in dry sand', ''),      # no small picture: a link in the text opens it
+    'how-hard': ('docs/report/HOW_HARD_TO_PULL.pdf', 'How hard must I pull?', ''),
+    'is-it-normal': ('docs/report/is_it_normal/IS_IT_NORMAL.pdf', 'Is my number normal?', ''),
 }
 LONG, QUALITY, STACK = 1500, 52, 4                                                  # height of an upright page in pixels, WebP quality
 
@@ -29,7 +32,7 @@ def sheet_pages():
         if not os.path.exists(ROOT + pdf):                                # the site alone, without the project round it
             new[name] = was; continue
         mark = hashlib.sha256(open(ROOT + pdf, 'rb').read()).hexdigest()[:12]
-        if was.get('from') == mark and len(made) == -(-len(was['pages']) // STACK) and os.path.exists(f'{S}media/paper-{thumb}.webp'):
+        if was.get('from') == mark and len(made) == -(-len(was['pages']) // STACK) and (not thumb or os.path.exists(f'{S}media/paper-{thumb}.webp')):
             new[name] = dict(was, title=title); continue
         from PIL import Image
         for f in made: os.remove(f)
@@ -39,7 +42,7 @@ def sheet_pages():
             for i, f in enumerate(sorted(glob.glob(tmp + '/p*.png'))):
                 im = Image.open(f).convert('RGB')
                 k = LONG / im.height if im.height >= im.width else LONG * 1.15 / im.width   # a sheet that lies on its side
-                if i == 0:
+                if i == 0 and thumb:
                     t = max(424 / im.width, 600 / im.height)              # the small picture shows its left part
                     im.resize((round(im.width * t), round(im.height * t)), Image.LANCZOS).crop((0, 0, 424, 600)).save(f'{S}media/paper-{thumb}.webp', quality=80, method=6)
                 im = im.resize((round(im.width * k), round(im.height * k)), Image.LANCZOS)
@@ -56,10 +59,27 @@ def sheet_pages():
     if not os.path.exists(note) or open(note).read() != text: open(note, 'w').write(text)
     return new
 SHEET = sheet_pages()
+def anchor_sum():
+    """js/data-anchor.js: numbers and sum of "Will an anchor free my rover?", word for word out of the project's own page. That one reads every number from its source and has its own tests."""
+    src, to = ROOT + 'docs/next_version/which_way/anchor_page/WILL_AN_ANCHOR_HELP.html', S + 'js/data-anchor.js'
+    if not os.path.exists(src): return                                    # the site alone, without the project round it
+    m = re.search(r'const D = .*?(?=if \(typeof document)', open(src).read(), re.S)
+    assert m, 'WILL_AN_ANCHOR_HELP.html is built in another way'
+    text = '// Made by src/build.py out of docs/next_version/which_way/anchor_page/WILL_AN_ANCHOR_HELP.html. Do not edit.\n' + m[0].strip() + '\nexport { D, answer };\n'
+    if not os.path.exists(to) or open(to).read() != text: open(to, 'w').write(text)
+anchor_sum()
+def wheel_page():
+    """wheels-in-sand.html: the project's own small calculator, with a way back"""
+    src, to = ROOT + 'docs/next_version/wheels_first/one_page/WHEELS_IN_SAND_calculator.html', S + 'wheels-in-sand.html'
+    if not os.path.exists(src): return
+    t = open(src).read(); a = '</style></head><body>'; assert t.count(a) == 1
+    t = t.replace(a, a + '\n<p><a href="try.html" style="display:inline-block;padding:10px 0;color:#111">Back to GrappStar</a></p>').replace('How to test your own rover, and all sources: WHEELS_IN_SAND.pdf.', 'How to test your own rover, and all sources: <a href="next.html#sheet-wheels-in-sand" style="color:#111">the paper</a>.').replace('The sheet WHEELS_IN_SAND.pdf has', 'The paper "Small wheels in dry sand" has')
+    if not os.path.exists(to) or open(to).read() != t: open(to, 'w').write(t)
+wheel_page()
 bundle.write()
-NAV=[('dart','Dart'),('launcher','Launcher'),('proof','Proof'),('why','Why'),('build','Build'),('next','Next'),('try','Try it')]
+NAV=[('dart','Dart'),('launcher','Launcher'),('proof','Proven?'),('why','Why'),('build','Build'),('next','Next'),('try','Try it')]
 FLOW=[('index','Home',''),('dart','The dart','160 mm long, 255 g, and it has to stand up by itself.'),('launcher','The launcher','One motor draws, fires and winds in.'),('proof','What is proven','What was checked, what broke, and what nobody has tested yet.'),
-('why','Who needs it','The problem, the people who have it, and who came close before.'),('build','Build it','The print files in order, the price of the parts, the safety limits.'),('next','What comes next','Four small tests first, then the machine, and three ways to do better.'),('try','Try the numbers','Would any of this help your robot? Weight, ground and slope, and an honest answer.')]
+('why','Who needs it','The problem, the people who have it, and who came close before.'),('build','Build it','The print files in order, the price of the parts, the safety limits.'),('next','What comes next','Four small tests first, then the machine, and three ways to do better.'),('try','Try the numbers','Will an anchor free your rover? Weight, wheels and ground, and an honest answer.')]
 have=lambda f: os.path.exists(S+f)
 FACT=dict(re.findall(r'^(\w+) = (.*?)\s*$',open(f'{W}/facts.txt').read(),re.M))
 FILMS=['cut15','cut60','a_draw','b_shot','c_flight','d_righting','e_drills','f_pull','g_home','h_build_dart','i_build_launcher']                # what the page Films can show
@@ -69,7 +89,8 @@ film_there=lambda n: have(f'media/films/{n}.mp4')
 #   <!--wide NAME|what it shows|title|text-->            the same film as wide as the window, with a title and a text under it
 #   <!--loop NAME-->                                    a silent film behind the head of a page; NAME_small.mp4 is taken on phones.
 #   <!--loop NAME once-->                               one that does not run in a circle: it stops on its last picture for a while
-#   <!--parts dart|ids of the main ones-->              the buttons with the names of all parts, from scene/src/pieces.js
+#   <!--parts dart|ids of the main ones-->              the buttons with the names of all parts, from site_sources/scene/src/pieces.js
+#   <!--loop NAME once wide-->                          not on phones held upright: there the picture alone says it
 #   <!--pic file|alt|caption-->                         a picture
 #   <!--shot file|alt|id|viewBox|what it shows-->       a picture, or until it is there the drawing with this id (js/next-page.js)
 #   <!--if NAME NAME ...--> text <!--fi-->              text for when one of these films is there; <!--unless ...--> for the opposite
@@ -84,42 +105,46 @@ def pic(m):
 def shot(m):                                                              # a picture, or the drawing with this id until the picture is there
     f,alt,i,box,salt=m.group(1).split('|')
     return pic(re.match('(.*)',f'{f}|{alt}|Computer picture, not a photograph. Nobody has done this test yet.')) if have(f) else f'<svg class="draw" id="{i}" viewBox="{box}" role="img" aria-label="{salt}"></svg>'
+MADE={'o_scoop_cut':'Animation from our own calculation, not a test. No second calculation has checked it.',
+      'p_drill_cut':'Animation from our own calculation, not a test. It shows a good case: in loose, freshly dug soil the drills get all the way in in about 6 to 21 of 100 tries.',
+      'r_two_grounds':'Animation from our own calculation, not a test. It follows the kinder of our two sums. All the way in: about 6 to 21 of 100 tries in freshly dug soil, 0 or 1 of 100 in settled garden soil.'}          # what stands under a film; all others:
+made=lambda n: MADE.get(n,'Computer picture from a calculation. Not filmed, not a test.')
 def film(m):
     n,alt,note=(m.group(1).split('|')+['',''])[:3]
     if not film_there(n): return ''
     once='' if n in ('cut15','cut60') else ' loop'
-    return (f'<figure class="late reel"><video data-play data-poster="{poster(n)}"{f' poster="{poster(n)}"' if n=='cut15' else ''} muted{once} playsinline controls preload="none" width="1280" height="720" aria-label="{alt}">'
-            f'<source src="media/films/{n}.mp4" type="video/mp4"></video><figcaption><b>Computer picture from a calculation. Not filmed, not a test.</b> <span class="dim">{note}</span></figcaption></figure>')
+    return (f'<figure class="late reel"><video data-play{'="ask"' if n=='cut60' else ''} data-poster="{poster(n)}"{f' poster="{poster(n)}"' if n=='cut15' else ''} muted{once} playsinline controls preload="none" width="1280" height="720" aria-label="{alt}">'
+            f'<source src="media/films/{n}.mp4" type="video/mp4"></video><figcaption><b>{made(n)}</b> <span class="dim">{note}</span></figcaption></figure>')
 def wide(m):
     n,alt,title,text=(m.group(1).split('|')+['',''])[:4]
     if not film_there(n): return ''
-    return (f'<section class="wide plastic"><video data-play data-poster="{poster(n)}" muted loop playsinline controls preload="none" width="1280" height="720" aria-label="{alt}"><source src="media/films/{n}.mp4" type="video/mp4"></video>'
-            f'<div class="say3"><h2>{title}</h2><p>{text} <span class="dim">Computer picture from a calculation. Not filmed, not a test.</span></p></div></section>')
+    return (f'<section class="wide plastic"><video data-play data-poster="{poster(n)}"{f' poster="{poster(n)}"' if n=='k_glass' else ''} muted loop playsinline controls preload="none" width="1280" height="720" aria-label="{alt}"><source src="media/films/{n}.mp4" type="video/mp4"></video>'
+            f'<div class="say3"><h2>{title}</h2><p>{text} <span class="dim">{made(n)}</span></p></div></section>')
 def parts(m):
     of,main=m.group(1).split('|'); main=main.split()
     js=lambda t: re.sub(r"\\(.)",r"\1",t)
-    all_={i:(js(n),js(w)) for i,n,w in re.findall(r"^\s*"+of[0].upper()+r"\('(\w+)', '((?:[^'\\]|\\.)*)', '((?:[^'\\]|\\.)*)'",open(S+'scene/src/pieces.js').read(),re.M)}
+    all_={i:(js(n),js(w)) for i,n,w in re.findall(r"^\s*"+of[0].upper()+r"\('(\w+)', '((?:[^'\\]|\\.)*)', '((?:[^'\\]|\\.)*)'",open(bundle.X+'scene/src/pieces.js').read(),re.M)}
     assert all(i in all_ for i in main), (of,main,list(all_))
     b=lambda i:f'<button type="button" data-id="{i}" data-what="{all_[i][1]}" aria-pressed="false"{"" if i in main else " hidden"}>{all_[i][0]}</button>'
     return ''.join(map(b,main+[i for i in all_ if i not in main]))+f'<button class="more" type="button" aria-expanded="false">All {len(all_)} parts</button>'
 def loop(m):
     n,end=m.group(1),' data-once' if m.group(2) else ' loop'
-    small=f' data-small="media/films/{n}_small.mp4"' if film_there(n+'_small') else ''
+    small=' data-wide' if m.group(3) else f' data-small="media/films/{n}_small.mp4"' if film_there(n+'_small') else ''
     return f'<video class="bg" data-src="media/films/{n}.mp4"{small} muted{end} playsinline preload="none" aria-hidden="true" tabindex="-1"></video><button class="btn hush" type="button" hidden>Pause</button>' if film_there(n) else ''
 if any(map(film_there,FILMS)):
     NAV.insert(2,('films','Films')); FLOW.insert(3,('films','Watch it work','Every step of a mission as a short film, made by the computer.'))
 def quiet(html):
     """What a visitor without JavaScript gets: the film's picture as a link to it, a sentence for each empty drawing, no dead controls."""
-    html=re.sub(r'(<video data-play data-poster="([^"]+)"[^>]*aria-label="([^"]*)"[^>]*>\s*<source src="([^"]+)"[^>]*></video>)',r'\1<noscript><a href="\4"><img src="\2" alt="Play the film: \3" width="1280" height="720" loading="lazy" style="width:100%"></a></noscript>',html)
+    html=re.sub(r'(<video data-play(?:="ask")? data-poster="([^"]+)"[^>]*aria-label="([^"]*)"[^>]*>\s*<source src="([^"]+)"[^>]*></video>)',r'\1<noscript><a href="\4"><img src="\2" alt="Play the film: \3" width="1280" height="720" loading="lazy" style="width:100%"></a></noscript>',html)
     html=re.sub(r'(<svg class="draw[^>]*aria-label="([^"]*)"[^>]*></svg>)',r'\1<noscript><p class="capn">This drawing needs JavaScript. It shows: \2</p></noscript>',html)
     soils=re.findall(r"\bname: '([^']+)'[^}]*?\blo: ([\d.]+)[^}]*?\bhold: ([\d.]+)[^}]*?\bhi: ([\d.]+)",open(S+'js/physics.js').read())
     html=re.sub(r'(<div class="holds[^>]*id="holds">)</div>',lambda m:m.group(1)+'<noscript><ul>'+''.join(f'<li>{n}: about {b} N, somewhere between {a} and {c}</li>' for n,a,b,c in soils if float(b))+'</ul></noscript></div>',html) if soils else html
-    return html.replace('</head>',f'<noscript><style>video[data-play],svg.draw:empty,body:not(.p-try) label.c,body:not(.p-try) .seg,.bench .open,.bench .told,.bench .pick,.again,.arrows,.stage,.pick.big{{display:none!important}}</style></noscript>\n</head>')
+    return html.replace('</head>',f'<noscript><style>video[data-play],svg.draw:empty,body:not(.p-try) label.c,body:not(.p-try) .seg,.bench .open,.bench .told,.bench .pick,.again,.arrows,.stage,.pick.big,.cap .pick{{display:none!important}}[data-for][hidden]{{display:block!important}}</style></noscript>\n</head>')
 def page(name):
     src=open(f'{W}/pages/{name}.html').read()
     meta=dict(re.findall(r'^@(\w+) (.*)$',src,re.M)); body=re.sub(r'^@\w+ .*\n','',src,flags=re.M)
     body=re.sub(r'<!--(if|unless) ([\w -]+?)-->(.*?)<!--fi-->',lambda m:m.group(3) if any(map(film_there,m.group(2).split()))==(m.group(1)=='if') else '',body,flags=re.S)
-    body=re.sub(r'<!--pic (.*?)-->',pic,body); body=re.sub(r'<!--shot (.*?)-->',shot,body); body=re.sub(r'<!--film (.*?)-->',film,body); body=re.sub(r'<!--loop ([\w-]+)( once)?-->',loop,body); body=re.sub(r'<!--wide (.*?)-->',wide,body); body=re.sub(r'<!--parts (.*?)-->',parts,body)
+    body=re.sub(r'<!--pic (.*?)-->',pic,body); body=re.sub(r'<!--shot (.*?)-->',shot,body); body=re.sub(r'<!--film (.*?)-->',film,body); body=re.sub(r'<!--loop ([\w-]+)( once)?( wide)?-->',loop,body); body=re.sub(r'<!--wide (.*?)-->',wide,body); body=re.sub(r'<!--parts (.*?)-->',parts,body)
     body=re.sub(r'\{\{=(\w+)\}\}',lambda m:FACT[m.group(1)],body)
     body=re.sub(r'\{\{(.*?)\}\}',lambda m:next((f for f in m.group(1).split(',') if have(f)),m.group(1).split(',')[-1]),body)
     body=tables.fill(body)
@@ -127,7 +152,7 @@ def page(name):
     nav=''.join(f'<li><a href="{n}.html"{cur(n)}>{t}</a></li>' for n,t in NAV)
     at=[f[0] for f in FLOW]; nx=FLOW[(at.index(name)+1)%len(FLOW)] if name in at else FLOW[at.index('proof')]   # a page outside the round leads to Proof
     ftxt=nx[2] or 'Back to the beginning.'
-    tit='GrappStar' if name=='index' else meta['title']+', GrappStar'
+    tit='GrappStar, a student project: an anchor that a stuck rover throws for itself' if name=='index' else meta['title']+', GrappStar'
     html=f'''<!DOCTYPE html>
 <html lang="en" class="nojs">
 <head>
@@ -147,7 +172,7 @@ def page(name):
 <a class="skip" href="#main">Skip to the text</a>
 <header class="bar">
   <a class="name" href="index.html"{cur('index')}>GrappStar</a>
-  <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="nav" onclick="var n=document.getElementById('nav'),o=n.classList.toggle('open');this.setAttribute('aria-expanded',o);this.textContent=o?'Close':'Menu'">Menu</button>
   <nav id="nav" aria-label="Pages"><ul>{nav}</ul></nav>
   <div class="tow" aria-hidden="true"></div>
 </header>
@@ -158,7 +183,7 @@ def page(name):
   <a class="nextup" href="{nx[0]}.html"><span class="dim">{ftxt}</span><b>{nx[1]}</b></a>
   <div class="hole" aria-hidden="true"></div>
   <div class="cols">
-    <div class="small dim m"><p>State of 24 December 2026. No complete machine exists yet, nothing of this version has been fired, and no drill of it has been in soil. Hollow figures on this site are calculated, solid ones are real.</p><p>Pictures are rendered from the drawings. Built with the help of AI.</p></div>
+    <div class="small dim m"><p>State of 24 December 2026. No complete machine exists yet, nothing has ever been fired, and no drill has been in soil. Hollow figures on this site are calculated, solid ones are real.</p><p>Pictures are rendered from the drawings. An AI tool made most of the drawings, the programs and the sums.</p></div>
     <ul class="small">{''.join(f'<li><a href="{n}.html">{t}</a></li>' for n,t in NAV[:len(NAV)//2])}</ul>
     <ul class="small">{''.join(f'<li><a href="{n}.html">{t}</a></li>' for n,t in NAV[len(NAV)//2:])}<li><a href="proof.html#made">How it was made</a></li><li><a href="story.html">How it got here</a></li><li><a href="data.html">Open data</a></li></ul>
   </div>

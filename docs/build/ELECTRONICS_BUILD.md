@@ -8,13 +8,13 @@ Step-by-step wiring, soldering, flashing, first power-on and bench tests for the
 3. **The rover side** (section 6): the Jetson Orin Nano, its power, the RC832 video receiver and USB capture for the
    dart camera, and the network links to the base and the dart.
 
-**Dart: which body do you have?** Look at its round tail cover from behind, belly down. **No slot** beside the narrow white socket: the plastic test body. It gets the
-two small motors only and **never a battery cell**. **A slot:** the new body (round 11). Picture and the way from there: section 4.0.
+**Dart: which body do you have?** Only the **strong black body** (printed from `round11_black_3_LAST_the_body_PPA-CF`) ever gets battery cells. Every other body is the plastic test body: it gets the
+two small motors only and **never a battery cell**. The slot in the tail cover is no proof: the small plate has a cover with a slot for the plastic body too. Section 4.0.
 
 Electronics only. The printed parts have their own guides (`base/stages/` for the base, the run sheet in `kedge/pack_v38` for the dart).
 Where a step depends on a printed part, it names the page.
 
-State of the sources (24 Dec 2026): dart firmware v4.8 (`firmware/dart`), dart CAD v37, print round 10 (`kedge/pack_v38`), base spec
+State of the sources (24 Dec 2026): dart firmware v5.0 (`firmware/dart`), dart CAD v37, print round 10 (`kedge/pack_v38`), base spec
 `base/spec/D51.md` with decisions up to D59, base firmware `firmware/base`, Jetson software as in
 `jetson/README.md`. Every pin and voltage here was checked against the firmware source. Section 8 lists every place
 where the documents disagree and which one this guide follows.
@@ -187,15 +187,17 @@ round. "Seen from the LEFT" means the nose points to your right. Every document 
 
 ### 4.0 First question: which body do you have?
 
-Hold the round cover of the tail in front of you, belly down. Look to the right of the narrow white socket's opening.
+**First the plastic, then the slot.** Which file was the big body printed from? Only `round11_black_3_LAST_the_body_PPA-CF` (rough, black, PPA-CF) makes the body that may get cells. Then hold the round cover of the tail in front of you, belly down, and look to the right of the narrow white socket's opening.
+
+**A slot alone proves nothing:** the new cover from the small plate has it, and it fits on the plastic body. The file 3_dart_test_build_PLA has it too.
 
 ![Which body do you have](electronics/which_body.png)
 
 | You see | Your body | What you do now |
 |---|---|---|
-| **no slot** on the right | **PLASTIC TEST BODY** (the big plate you have printed) | only the motors: section **4.0 A**. **Never a battery cell in this body:** a hard landing opens its battery contact, and its cells do not go in from above without force |
-| **a slot** beside the narrow socket | **NEW BODY (round 11)** | everything: steps D1 to D17 in 4.6. Where you read "**NEW BODY**", do the step N in section **4.12** as well |
-| no tail cover yet, or not sure | stop | ask. Do not solder anything into a body before you know |
+| any plastic but the strong black one (PLA), **with or without a slot** | **PLASTIC TEST BODY** (the big plate you have printed) | only the motors: section **4.0 A**. **Never a battery cell in this body:** a hard landing opens its battery contact, and its cells do not go in from above without force |
+| the **strong black body** and **a slot** beside the narrow socket | **NEW BODY (round 11)** | everything: steps D1 to D17 in 4.6. Where you read "**NEW BODY**", do the step N in section **4.12** as well |
+| strong black but no slot, no tail cover yet, or not sure | stop | ask. Do not solder anything into a body before you know |
 
 **One thing, three names:** ON plug, loop plug, shorting plug. It is always the small white plug with 2 holes and a wire loop. It switches the dart on.
 
@@ -264,8 +266,8 @@ From D12 on the cells are live. So start D12 only when you have three hours. If 
 | fresh from the charger | 4.1 to 4.2 V | 8.2 to 8.4 V | both cells the same within 0.05 V |
 | **before the cells go in, and before you start any day** | **3.7 to 4.2 V** | **7.4 to 8.4 V** | **under 7.4 V: charge first** |
 | while you work, motors resting | 3.6 V | 7.2 V | stop and charge again |
-| the page says `battery low` | under 3.4 V | under 6.8 V | charge now. Under 6.6 V the dart refuses to arm |
-| the page says `critical` | under 3.2 V | under 6.4 V | the dart refuses to anchor and switches its video off |
+| the page says `battery low` | under 3.4 V | under 6.8 V | charge now. The video goes off. Under 7.0 V the dart refuses to arm with anchoring on landing |
+| the page says `critical` | under 3.2 V | under 6.6 V | the dart refuses to anchor (it can still let go) |
 | never below, motors running | 3.0 V | 6.0 V | |
 
 Measured currents (v29 bench at 8 V): worm N20 20 to 27 mA free, about 180 mA stall; drill pair 60 to 70 mA free,
@@ -325,7 +327,7 @@ XIAO ESP32S3 pin to GPIO, from the firmware (`kedge_logic.h` `PINS`; the sketch 
 Other firmware facts used below: PWM 20 kHz, 8 bit; INA219 0.1 ohm shunt, 3.2 A range, current read positive for
 VIN+ to VIN-; WiFi access point `KEDGE`, password `grappstar`, address 192.168.4.1; sketch refuses to compile unless
 "USB CDC On Boot" is Enabled (otherwise Serial would use D6 / D7). Battery thresholds: `low` under 6.8 V and
-`critical` under 6.4 V at rest; fault `LOW_RAIL` under 5.6 V while a motor runs; over-current trip 2000 mA.
+`critical` under 6.6 V at rest; fault `LOW_RAIL` under 5.6 V while a motor runs; over-current trip 2000 mA.
 
 **Motor directions** (the firmware convention: key 1 = pods down, key 2 = leg out, key 3 = drills in):
 
@@ -333,7 +335,7 @@ VIN+ to VIN-; WiFi access point `KEDGE`, password `grappstar`, address 192.168.4
 |---|---|---|
 | `1` pods down | seen from the dart's LEFT side (nose to your right), the deploy N20 stub turns **ANTICLOCKWISE**, and the pods swing the drills from lying back along the flanks to pointing down and aft | swap wires 39 and 40 at DRV#1 AOUT1 / AOUT2 |
 | `2` leg out | seen from the LEFT, the leg N20 stub turns **CLOCKWISE**: the leg lifts off the tail and swings over the nose | swap wires 41 and 42 at DRV#1 BOUT1 / BOUT2 |
-| `3` drills in | both augers screw in. Seen from the arm (motor) end looking toward the tip: **LEFT auger (left-hand flights) ANTICLOCKWISE, RIGHT auger (right-hand flights) CLOCKWISE**. | both wrong: swap wires 37 and 38 at DRV#2 AIN1 / AIN2. Only one wrong: swap that drill's own two leads on AOUT1 / AOUT2 |
+| `3` drills in | both augers screw in. Seen from the arm (motor) end looking toward the tip: **LEFT auger (left-hand flights) ANTICLOCKWISE, RIGHT auger (right-hand flights) CLOCKWISE**. | **both wrong: first count the dimples** (one = left drill, two = right: a drill fits on the wrong arm too). Exchanged: change the drills, no wire. Dimples right: swap wires 37 and 38 at DRV#2 AIN1 / AIN2. Only one wrong: swap that drill's own two leads on AOUT1 / AOUT2 |
 
 The direction is set by the leads, not in the firmware (`PINS[DEPLOY]` sign stays +1): the key 1 check above decides.
 
@@ -481,7 +483,7 @@ Each step starts POWER OFF (section 2 rule 1). "Check" lines must all pass befor
 - Check: every reading above as stated; INA219 says R100; you know which pad is SLP on each driver.
 
 **D2. Flash the bare XIAO (USB only, nothing soldered to it).** Section 4.7. Click the FPC antenna on first.
-- Check: Serial Monitor shows `KEDGE v4.8 (v37) ready.` (a higher number is fine); `z` finds `0 device(s)`;
+- Check: Serial Monitor shows `KEDGE v5.0 (v37) ready.` (a higher number is fine); `z` finds `0 device(s)`;
   your phone sees the WiFi network `KEDGE`. This proves the XIAO, the cable and the IDE before any soldering. Unplug
   USB.
 
@@ -628,7 +630,7 @@ and were powered once.
 - Check (DC volts): charge pin 3 (red probe) to pin 1: **7.4 to 8.4 V, positive** (under 7.4 V: charge first, section 4.10). Pin 2 to pin 1: 3.7 to 4.2 V (cell 1).
   Pin 3 to pin 2: 3.7 to 4.2 V (cell 2). Loop pin 1 to the free end of wire 12: the same as pin 3 to pin 1 (0 V: the BMS is asleep,
   section 4.11). Loop pin 2 to the free end of wire 12: **0 V**. A cell the wrong way round shows here, while you can still reach it.
-- Check (5 minutes): both cells stay cold. Only warm: out with a wooden stick, onto concrete. Hot, hissing, smelling: do not touch, everybody out, 000.
+- Check (5 minutes): both cells stay cold. Only warm: out with a wooden stick, onto concrete. Hot, hissing, smelling, smoking or getting bigger: do not touch it, everybody out, door closed, 000.
 - **Cells out again:** only wooden stick and fingers, rings and watch off. Cell 2 first, tape over its button at once, then cell 1.
 
 **D13. Loop plug OUT, USB out. Decks into the frame, then the last joints (wires 8, 12, 39 to 42, 47, 48).** **The cells are in: the BMS and the 3-pin charge
@@ -716,7 +718,7 @@ Upload over USB:
 3. Upload. Wait for "Hard resetting via RTS pin".
    No port, or the upload fails: hold the XIAO's **B** (boot) button, tap **R** (reset), release B, upload again, then
    tap R once.
-4. Tools > Serial Monitor, 115200 baud, "No line ending". Expect `KEDGE v4.8 (v37) ready. 1/! pods down/up  2/@ leg out/back  3/# drills in/out`. Type `z`, Enter: on a wired dart `0x40` and `0x4a` (or `0x4b`).
+4. Tools > Serial Monitor, 115200 baud, "No line ending". Expect `KEDGE v5.0 (v37) ready. 1/! pods down/up  2/@ leg out/back  3/# drills in/out`. Type `z`, Enter: on a wired dart `0x40` and `0x4a` (or `0x4b`).
    Blank monitor: right port, 115200, tap R.
 
 Upload over WiFi (OTA, no need to open anything): USB out, loop plug in, join `KEDGE` (password
@@ -841,7 +843,7 @@ Alternative: cells out as in D12, then the XTAR MC2, button to its plus sign.
 | `rail` far from the meter | INA219 bus reads after the shunt: tens of mV low is normal; more means a bad joint on wire 8, 9 or 10 | reflow those joints |
 | No video on the RC832 | VTX antenna, channel, 5 V missing, camera yellow not on video in | meter VTX 5 V; re-check 20 to 22; step the RC832 channels |
 | VTX very hot | powered without its antenna, or set above 25 mW | antenna on; set 25 mW; let it cool before testing again |
-| `battery low` / `critical` | cells under 6.8 / 6.4 V at rest (table in 4.1) | charge (section 4.10) |
+| `battery low` / `critical` | cells under 6.8 / 6.6 V at rest (table in 4.1) | charge (section 4.10) |
 | WiFi `KEDGE` missing | XIAO not running, or its FPC antenna is off | check the XIAO LED, the antenna; USB serial output |
 | Motor or board gets hot at idle | a short, or 3V3 on a pad tied to VM | pull the plug; the checks of D10 and D14; D1 SLP check |
 
@@ -957,7 +959,8 @@ The pins and resistors here are the ones of `firmware/base/WIRING.md`. If the tw
 ### 5.4 Wiring table
 
 The IDs are those of `docs/build/SYSTEM_ELECTRICAL.md` section 3 (P = power, L = logic, S = USB). "Measure" means: hold the wire along its
-way in the built base, add 50 mm, cut.
+way in the built base, add 50 mm, cut. **Paper flags for both ends of every wire, to print:** `docs/build/wire_flags/FLAGS_launcher.pdf` (the dart's: `FLAGS_dart.pdf`,
+evenings C and D: `FLAGS_evenings.pdf`).
 
 | ID | From | To | Colour | Gauge | Length | Note |
 |---|---|---|---|---|---|---|
@@ -975,9 +978,9 @@ way in the built base, add 50 mm, cut.
 | L1-9 | hole board GND | ESP32 GND | black | 26 AWG | short | |
 | L6-1 | BTS7960 B+ screw: 100 k soldered right at the screw, heat shrunk | hole board, GPIO2 node | pink or red/white | 26 AWG | about 150 mm | the long wire carries only the divided voltage |
 | L6-2 | hole board, GPIO2 node (22 k to GND, optional 100 nF) | ESP32 GPIO2 | pink or red/white | 26 AWG | short | 12.6 V reads 2.27 V |
-| L4-1 | SW_HOME: right lever at the front of the rail | ESP32 GPIO21 and GND | two wires | 26 AWG | 500 mm, plus the 100 mm of the plug half | bare end once round each contact screw, under the head. Calculated from the drawings: down the side plate and over the deck to the computer board it is about 550 mm |
-| L4-2 | SW_SEATED: left lever at the front of the rail | ESP32 GPIO41 and GND | two wires | 26 AWG | 500 mm, plus the plug half | the same |
-| L4-3 | SW_INDEX: lever on the gear stand | ESP32 GPIO40 and GND | two wires | 26 AWG | 400 mm, plus the plug half | the same. Put the wires in before the lever goes on |
+| L4-1 | SW_HOME: right lever at the front of the rail | ESP32 GPIO21 and GND | white to the pin, black to GND | 26 AWG | 500 mm, plus the 100 mm of the plug half | bare end once round each contact screw, under the head. Calculated from the drawings: down the side plate and over the deck to the computer board it is about 550 mm |
+| L4-2 | SW_SEATED: left lever at the front of the rail | ESP32 GPIO41 and GND | white to the pin, black to GND | 26 AWG | 500 mm, plus the plug half | the same |
+| L4-3 | SW_INDEX: lever on the gear stand | ESP32 GPIO40 and GND | white to the pin, black to GND | 26 AWG | 400 mm, plus the plug half | the same. Put the wires in before the lever goes on |
 | S1 | ESP32 socket marked USB | Jetson USB-A | | USB data cable | | not the socket marked UART |
 
 14 AWG carries what the motor takes when it is blocked (12 A by the present guess, the 20 A fuse ends it); the signal wires carry

@@ -1,4 +1,4 @@
-// KEDGE dart firmware v4.8 for the v37 dart (also runs v35 and v36)  (Seeed XIAO ESP32S3)
+// KEDGE dart firmware for the v37 dart (also runs v35 and v36)  (Seeed XIAO ESP32S3)
 // Control logic lives in kedge_logic.h (unit-tested on a PC: ../test/test_logic.cpp). This file is the hardware glue.
 // Full API: ../API.md. Wiring: ../WIRING.md. First flash and tests: ../BENCH_TEST.md.
 //
@@ -23,6 +23,7 @@
 // Safety (trip, stall, deadman timers, sequences, flight detection) and all I2C (except the z scan) run in their own FreeRTOS task every
 // 5 ms under a task watchdog, so a slow web client or a stuck Serial port cannot stop the motors from being stopped.
 // Wireless upload: Arduino IDE > Port > network port "kedge" while joined to KEDGE.
+#include <Preferences.h>
 #include <Wire.h>
 #include <WiFi.h>
 #include <WebServer.h>
@@ -70,6 +71,16 @@ float quat[4] = {1, 0, 0, 0}, accV[3] = {0, 0, 9.81f};
 uint32_t lastImuMs = 0, lastImuRetry = 0, imuNow = 0;   // imuNow: the tick's time, used for every IMU event
 WebServer web(80);
 kedge::Kedge K;
+// v5.0: kept over a restart. The drill motors' rest in flash (also over a pulled plug: it then starts where it was); "launch seen"
+// in RTC memory, which keeps through a short restart only, so a check word says whether it can be believed
+#ifndef RTC_NOINIT_ATTR
+#define RTC_NOINIT_ATTR
+#endif
+RTC_NOINIT_ATTR uint32_t flightNote;
+const uint32_t FLIGHT_NOTE = 0x464C5947;
+Preferences prefs;
+void hwSaveRest(uint32_t ms) { prefs.putUInt("rest", ms); }
+void hwNoteFlight(bool flying) { flightNote = flying ? FLIGHT_NOTE : 0; }
 volatile float railCache = -1;
 volatile bool linkLostFlag = false;
 volatile uint32_t loopBeat = 0; volatile bool otaActive = false;   // web loop heartbeat (watched by the safety task)
@@ -197,7 +208,7 @@ void scanI2C() {
   say(String(n) + " device(s). Expect 0x40 (INA219) and 0x4a or 0x4b (BNO085).");
 }
 void help() {
-  say("KEDGE v4.8 (v37) ready. 1/! pods down/up  2/@ leg out/back  3/# drills in/out");
+  say("KEDGE v" KEDGE_FW_NUMBER " (v37) ready. 1/! pods down/up  2/@ leg out/back  3/# drills in/out");
   say("space/s STOP  +/- speed  i current  b attitude  z I2C scan  p status  f flight log  a auto-anchor  r release  A arm");
 }
 
@@ -273,7 +284,7 @@ int resetFault() {
 
 const char PAGE[] PROGMEM = R"HTML(<!doctype html><html><head><meta name=viewport content="width=device-width,initial-scale=1">
 <title>KEDGE</title><style>body{font:15px Arial;margin:16px;background:#111;color:#eee}button{font:15px Arial;padding:14px;margin:4px;min-width:120px;touch-action:none;user-select:none;-webkit-user-select:none}
-#s{font:13px monospace;white-space:pre-wrap;background:#222;padding:8px}pre{background:#222;padding:8px;height:30vh;overflow:auto}a{color:#8cf}</style></head><body><h3>KEDGE dart v4.6 (v37)</h3>
+#s{font:13px monospace;white-space:pre-wrap;background:#222;padding:8px}pre{background:#222;padding:8px;height:30vh;overflow:auto}a{color:#8cf}</style></head><body><h3>KEDGE dart v)HTML" KEDGE_FW_NUMBER R"HTML( (v37)</h3>
 <p>Hold a key or button to run, release to stop. 1/! pods  2/@ leg  3/# drills  space STOP  a auto  r release  A arm. <a href=/flightlog download=flightlog.json>flight log</a></p>
 <div id=b></div><div id=s></div><pre id=o></pre><script>
 const o=document.getElementById('o'),S=document.getElementById('s');const held=new Map();
@@ -301,7 +312,7 @@ for(const [v,n] of [['1','video on'],['0','video off']]){const x=document.create
 let heard=Date.now(),polling=0,last='';   // no answer for 2 s: say so, never show old lines as if they were live
 setInterval(()=>{const q=(Date.now()-heard)/1000;if(q>2)S.textContent=`NO ANSWER for ${q.toFixed(0)} s: is this device still on the WiFi KEDGE? The lines below are OLD.\n`+last;
 if(polling)return;polling=1;const ac=new AbortController();const to=setTimeout(()=>ac.abort(),1500);
-fetch('/status',{signal:ac.signal}).then(r=>r.json()).then(j=>{heard=Date.now();S.textContent=last=`${j.phase}${j.fault?' '+j.fault:''}   ${j.seq}${j.moving?'   ANCHOR MOVING':''}\nrail ${j.rail_V} V  ${j.current_mA} mA (peak ${j.peak_mA})  roll ${j.roll}  pitch ${j.pitch}  ${j.accel_g} g\nINA219 ${j.ina_ok?'ok':'MISSING'}  BNO085 ${j.imu_ok?'ok':'MISSING'}  ${j.armed?'ARMED':''}\nbattery ${j.batt} ${j.batt_V} V  ${j.orient} (tilt ${j.tilt_deg})${j.phase==='ANCHORED'?'  arms '+(j.arms_on_stops?'on their stops':'NOT on their stops, or not known: pull gently'):''}  video ${j.video?'on':'off'}${j.warnings.length?'\nWARNING '+j.warnings.join(', '):''}\nlast: ${j.event}`}).catch(()=>{}).finally(()=>{clearTimeout(to);polling=0})},400);
+fetch('/status',{signal:ac.signal}).then(r=>r.json()).then(j=>{heard=Date.now();S.textContent=last=`${j.phase}${j.fault?' '+j.fault:''}   ${j.seq}${j.leg_front?'\ndrills: LEG OUT IN FRONT first':'\ndrills: leg folded (as before)'}${j.rest_s?'\nDRILL MOTORS RESTING: '+j.rest_s+' s':''}${j.restarted_in_flight?'\nRESTARTED IN FLIGHT: look, then STOP, RELEASE, AUTO':''}${j.moving?'   ANCHOR MOVING':''}\nrail ${j.rail_V} V  ${j.current_mA} mA (peak ${j.peak_mA})  roll ${j.roll}  pitch ${j.pitch}  ${j.accel_g} g\nINA219 ${j.ina_ok?'ok':'MISSING'}  BNO085 ${j.imu_ok?'ok':'MISSING'}  ${j.armed?'ARMED':''}\nbattery ${j.batt} ${j.batt_V} V  ${j.orient} (tilt ${j.tilt_deg})${j.phase==='ANCHORED'?'\n'+({in:'ARMS DOWN, NOT PULLED YET (looks in)',not_sure:'NOT SURE it is in the ground: '+j.ground_why,not_in:'NOT IN the ground: '+j.ground_why}[j.ground]||'ground not known')+'\narms '+(j.arms_on_stops?'on their stops':'NOT on their stops, or not known: pull gently'):''}  video ${j.video?'on':'off'}${j.warnings.length?'\nWARNING '+j.warnings.join(', '):''}\nlast: ${j.event}`}).catch(()=>{}).finally(()=>{clearTimeout(to);polling=0})},400);
 </script></body></html>)HTML";
 
 void sendResult(const char* why) {
@@ -344,7 +355,8 @@ void setup() {
   for (int m = 0; m < kedge::NMOT; m++) { pwmAttach(PINS[m].gpioA, 2 * m); pwmAttach(PINS[m].gpioB, 2 * m + 1); hwSetMotor(m, 0, 0); }
   pinMode(kedge::PIN_VIDEO_GPIO, OUTPUT); hwVideo(true);   // video on (does nothing when the optional switch is not fitted)
   mtx = xSemaphoreCreateMutex();
-  K.io = {hwSetMotor, hwCurrent, hwRail, hwLog, hwVideo};
+  prefs.begin("kedge", false);
+  K.io = {hwSetMotor, hwCurrent, hwRail, hwLog, hwVideo, hwSaveRest, hwNoteFlight};
   int rf = resetFault();
   Serial.begin(115200);
 #if ARDUINO_USB_CDC_ON_BOOT
@@ -361,7 +373,8 @@ void setup() {
   if (bnoPresent) { sh2_setSensorCallback(imuEvent, nullptr); enableImuReports(); }
   else Serial.println("BNO085 not found: no attitude, no flight log, arming refused");
   K.imuOk = bnoPresent; lastImuMs = millis();
-  K.boot(rf, millis(), esp_reset_reason() == ESP_RST_POWERON);   // only a power-on means "legs stowed"
+  bool wasFlying = esp_reset_reason() != ESP_RST_POWERON && flightNote == FLIGHT_NOTE;
+  K.boot(rf, millis(), esp_reset_reason() == ESP_RST_POWERON, wasFlying, prefs.getUInt("rest", 0));   // only a power-on means "legs stowed"
   Serial.printf("reset reason: %s\n", resetName);
   WiFi.mode(WIFI_AP);
   WiFi.softAP("KEDGE", "grappstar");

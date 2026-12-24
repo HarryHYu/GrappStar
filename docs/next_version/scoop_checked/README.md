@@ -12,7 +12,7 @@
 4. **If the hold is 30 % less, about half of the 32 survive: 17 of 100.** "No machine" goes from 58 to 73.
 5. **What the test on morning 2 can say.** It pulls the 140 g scoop. A yes counts for this scoop laid out by hand. For the lighter one (104 g) that would be thrown it is a good sign, not a proof: right in 83 to 96 of 100 by three sums, and throwing and landing are not in them. (The first version said 63.)
 
-**Decided on 24 December: morning 2 keeps the 140 g scoop,** because the first use is [laid out by hand before the crossing](../use_the_scoop/USE_THE_SCOOP.md). **The 104 g one is the next test, only if morning 2 says yes:** 3.6 h, 90 g of plastic, pass mark 2.5 kg, stop at 4 kg.
+**Decided on 24 December: morning 2 keeps the 140 g scoop,** because the first use is [laid out by hand before the crossing](../use_the_scoop/USE_THE_SCOOP.md). ~~The 104 g one is the next test~~ **Changed the same day, before any pull:** after a yes comes the same 140 g scoop with its coins in sand that was not loosened. Laid by hand, the 104 g one needs 80 g of coins and is then heavier than the big one without ([COINS](../scoop_tips/COINS.md)). Its old numbers, if somebody pulls it: 3.6 h, 90 g of plastic, pass mark 2.5 kg, stop at 4 kg.
 
 ## The three sums
 
@@ -43,6 +43,8 @@ Highest pull so far, N, middle and 10 to 90 %. Filed edge, line level.
 
 So up to 10 degrees nothing is lost, at 20 degrees 10 to 30 %. A line 12 cm above the ground is at 10 degrees when the scoop is 70 cm away.
 
+> **Added on 24 December:** the sums had to foresee 25 lines that others measured ([exam](../../../kedge/soil/SOIL_CHECK.md), part 7b). Pulled level they are rather too low than too high, so the hold stays. **Pulled steeply up, sum C is 2 to 4 times too hopeful: do not trust the table above beyond 10 degrees, keep the line low.**
+
 ## The front edge, by the second sum
 
 | Edge | 0.2 mm | **0.3 mm** | 0.4 mm | 0.5 mm, as printed | 0.7 mm |
@@ -64,7 +66,7 @@ So up to 10 degrees nothing is lost, at 20 degrees 10 to 30 %. A line 12 cm abov
 
 3 kg rover, of 100 imagined places. Screw stays at 10.
 
-| Scoop | Thrown and laid out together | No machine |
+| Scoop | Laid out by hand (thrown is out, [THROWN](../scoop_tips/THROWN.md)) | No machine |
 |---|---|---|
 | **As it is, 30 N, slides in 15 of 100** | **31 to 32** | **58** |
 | **30 % less** | **17** | **73** |
@@ -86,7 +88,7 @@ So up to 10 degrees nothing is lost, at 20 degrees 10 to 30 %. A line 12 cm abov
 | Our dart, settled soil | 255 g | 38 N | 15 | thrown, drills, mostly not deep enough | calculated |
 | Small screw 10 cm, dry sand | about 10 g (guess) | 4 N | not fair | turned by hand | calculated |
 | Two screws on a fork, dry sand | 133 g | 6 N | 5 | drilled | calculated |
-| Stick 2 cm thick, 20 cm deep, dry sand | not weighed | 34 N | | hammered by a person | calculated |
+| Stick 2 cm thick, 20 cm deep, dry sand | not weighed | 24 N (before 24 December 34) | | hammered by a person | calculated |
 | Tent peg 23 cm, sandy soil | 14 g | 108 N | 770 | hammered by a person | **measured** |
 | Root-like device, loose dry soil, 45 cm deep | 300 g | 119 N upward | 40 | grows in, pump not counted | **measured** |
 | Digging soft robot, loose grains, 30 cm deep | 27 g | 35 N upward | 130 | digs, pump not counted | **measured** |

@@ -5,9 +5,9 @@ import collections, glob, os, re, subprocess, sys
 sys.dont_write_bytecode = True; H = os.path.dirname(os.path.abspath(__file__)); R = os.path.abspath(H + "/../../.."); sys.path.insert(0, H)
 SPEED = 130; SET = R + "/docs/student/"; X = R + "/docs/next_version/"
 # day: (sheets the calendar or the sheet itself sends you to, pages of the thin folder)
-DAYS = [("24 Dec", ["1/00", "1/02", "1/03", "1/04", "1/05", "1/06", "1/09"], [1, 2, 4, 10]), ("26 Dec", ["1/04", "1/05", "3/1_", "3/2_"], [4, 10]), ("27 Dec", ["1/05", "2/00", "2/01", "2/03", "2/05", "1/03", "2/08", "2/07"], [5, 6, 7]), ("28 Dec", ["2/08", "2/06", "2/07", "1/03", "2/09", "1/07"], [7, 8, 10]),
-        ("29 Dec", ["2/08", "2/06", "2/07", "2/09"], [7, 8]), ("30 Dec", [X + "wheel_test/WHEEL_TEST_SHEET.pdf", "2/11"], [9]), ("31 Dec", ["2/10"], [11]), ("2 Jan", ["3/0_", "3/1_"], [10]), ("3 to 5 Jan", [R + "/docs/report/rough_cut/SHOT_LIST.pdf", R + "/docs/report/rough_cut/NARRATION.pdf"], [1]),
-        ("9, 10 Jan", ["3/8_", "3/9_", "1/03", X + "test_cart/BUILD_SHEET.pdf"], [12, 2]), ("for an adult", ["1/01", "1/08"], [3])]
+DAYS = [("24 Dec", ["1/00", "1/02", "1/03", "1/04", "1/05", "1/06_", "1/09"], [1, 2, 4, 10]), ("26 Dec", ["1/04", "1/05", "3/1_", "3/2_"], [4, 10]), ("27 Dec", ["1/05", "2/00", "2/01", "2/03", "2/05", "1/03", "2/08", "2/07"], [5, 6, 7]), ("28 Dec", ["2/08", "2/06", "2/07", "1/03", "2/09", "1/07"], [7, 8, 10]),
+        ("29 Dec", ["2/08", "2/06", "2/07", "2/09"], [7, 8]), ("30 Dec", ["3/12"], [9]), ("31 Dec", ["2/10"], []), ("2 Jan", ["3/0_", "3/1_"], [10]), ("3 to 5 Jan", [R + "/docs/report/rough_cut/SHOT_LIST.pdf", R + "/docs/report/rough_cut/NARRATION.pdf"], [1]),
+        ("9, 10 Jan", ["3/8_", "3/9_", "1/03", X + "test_cart/BUILD_SHEET.pdf"], [11, 12, 2]), ("for an adult", ["1/01_", "1/08_"], [3])]
 
 
 def path(s):

@@ -7,11 +7,21 @@ DATA = os.environ.get("GS_DATA") or os.path.join(os.path.dirname(os.path.abspath
 
 class Mission:
     def __init__(self, data=None, near=0.0):
-        """data: folder with mission.npz (export_mission.py cuts it out of the mission page's data)"""
-        z = np.load(os.path.join(data or DATA, "mission.npz")); i = json.loads(str(z["info"])); self.t = z["t"]; self.ev = i["events"]; self.phases = i["phases"]; n = len(self.t)
+        """data: folder with mission.npz (export_mission.py cuts it out of the mission page's data). GS_MISSION: another folder for the movement alone, data/springs is the one with today's springs"""
+        z = np.load(os.path.join(data or os.environ.get("GS_MISSION") or DATA, "mission.npz")); i = json.loads(str(z["info"])); self.t = z["t"]; self.ev = i["events"]; self.phases = i["phases"]; n = len(self.t)
         self.J = {k[2:]: (z[k].astype(float) if len(z[k]) == n else np.full(n, float(z[k][0]))) for k in z.files if k.startswith("j|")}; self.states = {k[2:]: z[k] for k in z.files if k.startswith("s|")}
         self.p = z["p"].astype(float); self.q = z["q"].astype(float); self.line = z["line"].astype(float)              # q: x y z w
+        self._thread()
         if near: self._nearer(near)
+
+    DRILL_IN = dict(L=-1, R=1)          # which way a drill turns to go in, seen along the drill towards its tip (+ = clockwise): the left one has a left-hand thread, the right one a right-hand thread (kedge/out37)
+
+    def _thread(self):
+        """the stored data can still turn the drills as for an older dart, whose threads were the other way round. Corrected here, once, for all films and stills; if the data is right nothing changes.
+        check_drill_hand.py reads the threads from the drawing and compares"""
+        for q, want in self.DRILL_IN.items():
+            k = "dart_auger_" + q; a, b = np.interp([self.ev["drills0"], self.ev["anchored"]], self.t, self.J[k])
+            if (b - a) * want < 0: self.J[k] = -self.J[k]
 
     def _nearer(self, d):
         """the launcher stands d mm nearer to where the dart landed (the newest range, 4.83 m, is shorter than the one in the data); it still stops at the same place"""

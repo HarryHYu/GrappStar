@@ -63,6 +63,7 @@ struct Plant {
   // 10.8 s at 7.2 V, 15.9 s at 6.6 V; 143, 158, 172 mA at refV)
   double podStep() const { return !physV ? (carrying() ? loadSpeed : 1.0) : fmax(0.02, railV / 8.0 - (carrying() ? 1 - loadSpeed : 0.0)); }
   double legStep() const { return !physV ? 1.0 : fmax(0.0, railV / 8.0 - (lifting() ? 0.70 : 0.0)); }
+  bool drillFree = false;                       // v4.9: the drills turn and bite nothing (100 mA)
   bool drillHeavy = false;                      // drills near their stall while the pods push in soil (560 mA)
   bool soilStuck(uint32_t now) const { return (!inv && flankRest == 0 && lowest() >= firmAt && mdir[DEPLOY] > 0) || (!inv && flankRest == 0 && soilAt >= 0 && ((pushes(0) && pod(0) >= soilAt && pod(0) < deployEnd) || (pushes(1) && pod(1) >= soilAt && pod(1) < deployEnd)) && (now - deployOnT > 300 || mdir[DRILLS] <= 0)); }
   bool atDown() const { return (pushes(0) && pod(0) >= deployEnd) || (pushes(1) && pod(1) >= deployEnd); }
@@ -76,6 +77,11 @@ struct Plant {
   bool carrying() const { return tailLift() > 0 && ((pushes(0) && tipAt(pod(0)) > depth) || (pushes(1) && tipAt(pod(1)) > depth)); }
   double tailLift() const { double l = tipBelow() - depth; return ground && !inv && flankRest == 0 && l > 0 ? l : 0; }
   double tailDeg() const { return 26.2 / 46.3 * tailLift(); }
+  // v5.0 the leg out in front (belly down): from legReach on it presses the nose up by legTurn degrees; when the drills have sunk
+  // the tail that far the nose is on the ground again and the leg hangs in the air. legTurn 0 = a hole under it
+  double legTurn = 5, legReach = 3000; bool legJamFwd = false;
+  bool legStands() const { return !inv && flankRest == 0 && ground && lowest() >= deployEnd * 0.9 && kick >= legReach; }
+  double legLiftDeg() const { if (!legStands()) return 0; double t = tailDeg(); return t - legTurn > 26 - 2 * legTurn ? legTurn : fmax(0.0, t - (26 - 2 * legTurn)); }
   void pose(double t, int sd) { tilt = t; side = sd; inv = t >= 110; flankRest = (!inv && t >= 15) ? t : 0; if (inv) invRest = t; rollFrom = -1; }
   bool flank() const { return !inv && flankRest > 0; }
   bool pausing() const { return legPause && lifting() && kick >= 1200; }
@@ -85,6 +91,8 @@ struct Plant {
     int d = mdir[m]; if (!d || m == open) return 0;
     switch (m) {
       case KICK:
+        if (d > 0 && legJamFwd && kick >= 1000) return 185;
+        if (d > 0 && legStands() && kick < legEnd) return 90;
         if (d > 0) return kick >= legEnd || pausing() ? 185 : lifting() ? (flipFails ? 185 : physV ? (float)(25 + 155 * fmin(1.0, 0.76 * 8.0 / railV)) : 90) : 25;
         if (kickJamBackAt >= 0 && kick <= kickJamBackAt) return 185;
         return (kick > 0 || kickNoStow) ? 30 : 185;
@@ -95,6 +103,7 @@ struct Plant {
         return jamBack() || atFold() ? podStall : 30;
       case DRILLS:
         // digging once the augers are in the soil; slightly less while the pods pause (the auger keeps cutting)
+        if (d > 0 && drillFree) return 100;
         if (d > 0 && drillHeavy && lowest() > 200) return 520;
         if (d > 0) return drillStallFwd ? 700 : lowest() > 200 ? ((mdir[DEPLOY] > 0 || lowest() >= deployEnd) ? 420 : drillPaused) : (mdir[DEPLOY] > 0 ? 300 : 140);
         return drillJam ? 750 : 200;
@@ -104,7 +113,7 @@ struct Plant {
   float total() const { float s = 0; for (int m = 0; m < 4; m++) s += motorMa(m) * (duty[m] / 255.f) * (duty[m] / 255.f) * railV / 8.0f; return shortCircuit || spike ? 3000 : s; }
   void step(uint32_t dt) {
     if (mdir[KICK] > 0 && pausing()) legPause = legPause > dt ? legPause - dt : 0;
-    else if (mdir[KICK] > 0 && kick < legEnd && !(flipFails && lifting()) && open != KICK) kick += dt * legStep();
+    else if (mdir[KICK] > 0 && kick < legEnd && !(flipFails && lifting()) && !(legJamFwd && kick >= 1000) && open != KICK) kick += dt * legStep();
     if (mdir[KICK] < 0 && kick > 0 && !kickNoStow && !(kickJamBackAt >= 0 && kick <= kickJamBackAt) && open != KICK) kick -= dt;
     if (kick < 0) kick = 0;
     if (kickNoStow && mdir[KICK] < 0 && kick > 2000) kick -= dt;   // jams half way back
@@ -185,7 +194,7 @@ static void run(uint32_t ms) {
       double s = P.slope / 57.29578, p = P.tailDeg() / 57.29578, l = P.side * P.tilt / 57.29578, x = P.slopeDown ? -sin(s) : 0, y = P.slopeDown ? 0 : P.up * sin(s), z = cos(s);
       double x1 = x * cos(p) - z * sin(p), z1 = x * sin(p) + z * cos(p);
       GRAV[0] = (float)(9.81 * x1); GRAV[1] = (float)(9.81 * (y * cos(l) + z1 * sin(l))); GRAV[2] = (float)(9.81 * (z1 * cos(l) - y * sin(l)));
-    } else if (ATT) { float r = (float)(P.tilt + P.tailDeg()) * 3.14159265f / 180; GRAV[0] = 0; GRAV[1] = P.side * 9.81f * sinf(r); GRAV[2] = 9.81f * cosf(r); }
+    } else if (ATT) { float r = (float)(P.tilt + P.tailDeg() - P.legLiftDeg()) * 3.14159265f / 180; GRAV[0] = 0; GRAV[1] = P.side * 9.81f * sinf(r); GRAV[2] = 9.81f * cosf(r); }
     if (IMU_ON) {
       float a = ACC(NOW); K.onAccel(a, NOW);
       float q[4] = {1, 0, 0, 0}, v[3] = {GRAV[0] / 9.81f * a * 9.81f, GRAV[1] / 9.81f * a * 9.81f, GRAV[2] / 9.81f * a * 9.81f};
@@ -781,11 +790,11 @@ int main() {
     CHECK(K.batt == B_LOW && logged("battery low") && !K.startAuto(NOW), "6.7 V at rest: battery low warning, /auto still runs"); }
   { fresh(); P.railV = 6.3f; run(1500); const char* r = K.startAuto(NOW);
     CHECK(K.batt == B_CRIT && r && std::string(r).find("battery low") == 0 && K.seq == IDLE, "6.3 V at rest: battery critical, /auto refused 'battery low'");
-    CHECK(!K.video && VIDEO_PIN == 0 && logged("video off (battery critical)"), "battery critical switches the video off");
+    CHECK(!K.video && VIDEO_PIN == 0 && logged("video off (battery low)"), "a battery under 6.8 V switches the video off");
     CHECK(!K.startRelease(NOW) && K.seq == R_DRILL, "battery critical: /release still runs"); }
   { fresh(); P.railV = 6.3f; run(1500); P.railV = 6.45f; run(1500);
-    CHECK(K.batt == B_CRIT, "hysteresis: 6.45 V after critical stays critical (0.1 V)"); P.railV = 6.6f; run(1500);
-    CHECK(K.batt == B_LOW, "6.6 V after critical: low"); P.railV = 7.4f; run(1500); CHECK(K.batt == B_OK && logged("battery ok"), "7.4 V: ok again"); }
+    CHECK(K.batt == B_CRIT, "hysteresis: 6.45 V after critical stays critical (0.1 V)"); P.railV = 6.75f; run(1500);
+    CHECK(K.batt == B_LOW, "6.75 V after critical: low"); P.railV = 7.4f; run(1500); CHECK(K.batt == B_OK && logged("battery ok"), "7.4 V: ok again"); }
   { fresh(); K.startAuto(NOW); P.railV = 6.0f; run(300);   // sag under load: not a resting reading
     CHECK(K.batt == B_OK || K.batt == B_UNKNOWN, "a sag while a motor runs is not counted as the resting battery"); }
   { fresh(); P.railV = 0.0f; run(200); CHECK(K.batt == B_NONE, "rail 0 V (plug out, USB only): batt none"); }
@@ -925,7 +934,7 @@ int main() {
 
   // ===================================================================================================== v4.3 (dart v34)
   section("v4.3 (dart v34): righting first, then pods + drills; no foot, no kick");
-  CHECK(std::string(FW_VERSION) == "kedge-dart-v4.8", "fw version kedge-dart-v4.8");
+  CHECK(std::string(FW_VERSION) == "kedge-dart-v5.0", "fw version kedge-dart-v5.0");
   { Tuning t; CHECK(t.rightedMaxDeg == 15 && t.rightTries == 6 && t.legOverDeg == 60 && t.legOverMs == 600 && t.rollLevelDeg == 10 && t.rightInvDeg == 110,
           "righting uses the study sim's policy numbers: belly down under 15 deg, 6 moves, flip until under 60 deg + 0.6 s, pods roll to under 10 deg"); }
   // runs an /auto to its end and records what moved when
@@ -1122,6 +1131,79 @@ int main() {
     CHECK(phases() == "IDLE>ARMED>FLIGHT>ANCHORING>ANCHORED>RELEASING>IDLE", "IDLE > ARMED > FLIGHT > ANCHORING > ANCHORED > RELEASING > IDLE");
     std::string s = statusJson(); save("status_released.json", s);
     fresh(); K.boot(F_BROWNOUT, NOW); save("status_fault.json", statusJson()); }
+
+  section("v4.9: ANCHORED has to be earned (hard ground)");
+  auto said = [&](const char* g, const char* why) { std::string st = statusJson(); return st.find(std::string("\"ground\":\"") + g + "\"") != std::string::npos && st.find(why) != std::string::npos; };
+  { fresh(); CHECK(statusJson().find("\"ground\":null") != std::string::npos, "before an anchor: ground null"); }
+  { fresh(); P.ground = true; K.startAuto(NOW); run(60000);
+    CHECK(K.seq == DONE && said("in", "arms down, not pulled yet"), "normal soil: in the ground, not pulled yet"); }
+  { fresh(); K.gDepOk = true; K.gDep[0] = 0; K.gDep[1] = 0; K.gDep[2] = 1; setGrav(0, 0, 9.81f); run(500); K.soilPeak = 500; K.soilLoadMs = 5000; K.armsOnStops = 1; K.seq = DONE; K.judge(NOW);
+    CHECK(said("in", "not pulled yet"), "has not turned while drilling: in");
+    K.gDep[1] = 0.309f; K.gDep[2] = 0.951f; K.judge(NOW); CHECK(said("not_sure", "moved while drilling"), "turned 18 deg while drilling: not sure"); }
+  { fresh(); K.key('1', 300, NOW); run(1000); P.ground = true; K.startAuto(NOW); run(60000);
+    CHECK(K.seq == DONE && K.armsOnStops != 1 && said("not_sure", "arms may not be all the way down"), "arms pushed out by hand before: they are not taken for surely down"); }
+  { fresh(); P.ground = true; P.biteAt = 0xFFFFFFFF; K.startAuto(NOW); while (K.seq != D_AFTER && NOW < 20000) run(5); run(6000);
+    setGrav(0, 0, 9.81f); run(700); setGrav(0, 6.3f, 7.5f); run(300);
+    CHECK(K.seq == D_AFTER && P.mdir[DRILLS] == 1, "0.7 s of flat tilt while the dart tips onto its tail: the drills go on, not 'tail down'"); }
+  { fresh(); P.ground = true; P.biteAt = 0xFFFFFFFF; P.drillFree = true; K.startAuto(NOW); run(60000);
+    CHECK(K.seq == DONE && ph() == "ANCHORED" && said("not_in", "turned freely"), "drills turning free with the tail up: ANCHORED (arms out), but not in"); }
+  { fresh(); P.drillFree = true; K.startAuto(NOW); run(60000);
+    CHECK(K.seq == DONE && said("not_in", "turned freely") && (K.warn & Kedge::W_DRILLS_FREE) && !(K.warn & Kedge::W_TAIL_UP),
+          "tips slide, tail stays down, drills free: not in, warning drills_free (4.8 said a clean ANCHORED)"); }
+  { fresh(); K.startAuto(NOW); while (K.seq != D_AFTER && NOW < 20000) run(5); run(1000); P.drillStallFwd = true; run(2000);
+    CHECK(K.seq == DONE && said("not_sure", "stopped early"), "depth limit with the tail down: not sure"); }
+  { fresh(); P.ground = true; IMU_ON = false; K.imuOk = false; K.startAuto(NOW); run(60000);
+    CHECK(K.seq == DONE && said("not_sure", "cannot see the tail"), "no attitude sensor: not sure"); }
+  { fresh(); P.ground = true; K.startAuto(NOW); run(60000); setGrav(0, 1.2f, 9.74f); run(1500);
+    CHECK(said("not_sure", "moved when it was pulled"), "in the ground, then it tilts under the pull: not sure any more"); }
+  { fresh(); setGrav(0, 3.36f, 9.22f); run(500); K.rightSide = 1; K.soilPeak = 500; K.soilLoadMs = 5000; K.armsOnStops = 1; K.seq = DONE; K.judge(NOW);
+    CHECK(said("not_sure", "rolling on a slope"), "tail up after a pod roll and nothing else wrong: not sure (it may be the slope)");
+    K.warn = Kedge::W_DEPTH_LIMIT; K.judge(NOW);
+    CHECK(said("not_in", "tail is still up"), "tail up after a pod roll and the drills stopped early: not in"); }
+  { fresh(); P.ground = true; K.startAuto(NOW); run(60000); K.startRelease(NOW); run(40000);
+    CHECK(statusJson().find("\"ground\":null") != std::string::npos, "after a release: ground null again"); }
+
+  section("v5.0: the leg out in front (switch, off by default)");
+  auto legRun = [&](uint32_t ms, bool& both, int& outRuns, double& sunkAt) {   // runs on, watching the motors
+    both = false; int last = 0; for (uint32_t i = 0; i < ms; i += 5) { run(5); if (P.mdir[KICK] && P.mdir[DRILLS]) both = true;
+      if (K.seq == D_LEG_BACK && last == D_LEG_DRILL) sunkAt = P.tailDeg(); if (K.seq == D_LEG_OUT && last != D_LEG_OUT) outRuns++; last = K.seq; } };
+  auto withLeg = [&]() { fresh(); K.tu.legFront = true; P.ground = true; P.biteAt = 15000; run(500); };   // hard at first: the tail is still up when the leg swings
+  { Tuning t; CHECK(!t.legFront, "the switch is off as the program stands"); }
+  { fresh(); P.ground = true; bool both; int n = 0; double at = -1; K.startAuto(NOW); legRun(60000, both, n, at);
+    CHECK(K.seq == DONE && n == 0 && P.kick == 0 && statusJson().find("\"leg_front\":false") != std::string::npos, "switch off: the leg never moves, the anchor of 4.9"); }
+  { withLeg(); bool both; int n = 0; double at = -1; K.startAuto(NOW); legRun(120000, both, n, at);
+    printf("     level: leg back at a tail of %.1f deg, %s\n", at, K.lastEvent);
+    CHECK(K.seq == DONE && n == 1 && !both && P.kick == 0 && K.legFolded(), "level: leg out once, never together with the drills, folded at the end");
+    CHECK(at > 15 && at < 23 && said("in", "not pulled yet") && K.warn == 0, "...back when the tail has sunk about 5 degrees, then drilled in: in"); }
+  { withLeg(); P.biteAt = 0xFFFFFFFF; bool both; int n = 0; double at = -1; K.startAuto(NOW); uint32_t t0 = NOW; legRun(130000, both, n, at);
+    CHECK(K.seq == DONE && (K.warn & Kedge::W_LEG_NO_SINK) && K.legFolded() && !said("in", "pulled") && allOff() && NOW - t0 >= 90000, "the tail never sinks: leg back after 90 s, never 'in'"); }
+  { withLeg(); P.legTurn = 0; bool both; int n = 0; double at = -1; K.startAuto(NOW); legRun(120000, both, n, at);
+    CHECK(K.seq == DONE && logged("found no ground") && K.legFolded() && said("in", "pulled") && !both, "a hole under the leg: back at once, goes on as before"); }
+  { withLeg(); P.legTurn = 15; bool both; int n = 0; double at = -1; K.startAuto(NOW); legRun(130000, both, n, at);
+    CHECK(K.seq == DONE && !logged("tips the dart") && K.legFolded(), "a stone under the leg (15 deg): it goes on"); }
+  { withLeg(); P.legTurn = 22; bool both; int n = 0; double at = -1; K.startAuto(NOW); legRun(130000, both, n, at);
+    CHECK(K.seq == DONE && logged("leg tips the dart") && K.legFolded(), "a stone that would tip the dart (22 deg): leg back at once"); }
+  { withLeg(); P.legJamFwd = true; bool both; int n = 0; double at = -1; K.startAuto(NOW); legRun(120000, both, n, at);
+    CHECK(K.seq == DONE && (K.warn & Kedge::W_LEG_BLOCKED) && K.legFolded() && K.fault == F_NONE, "the swing is blocked half way: back, a warning, no fault"); }
+  { withLeg(); P.kickJamBackAt = 2000; bool both; int n = 0; double at = -1; K.startAuto(NOW); legRun(130000, both, n, at);
+    CHECK(K.seq == DONE && K.fault == F_NONE && (K.warn & Kedge::W_LEG_JAM) && said("not_sure", "did not fold back") && allOff(), "the leg jams on the way back: a warning and not sure"); }
+  { for (int at_ : {D_LEG_OUT, D_LEG_SET, D_LEG_DRILL, D_LEG_BACK}) { withLeg(); K.startAuto(NOW); while (K.seq != at_ && NOW < 100000) run(5); run(700); K.stop(NOW); run(20);
+      bool off = allOff() && K.seq == ABORTED; K.restLeftMs = 0; const char* r = K.startAuto(NOW); bool folds = !r && (K.seq == RT_LEG_BACK || K.legFolded()); run(60000);
+      char m[100]; snprintf(m, sizeof m, "STOP in step %d: all off; the next /auto folds the leg first", at_); CHECK(off && folds && K.fault == F_NONE, m); } }
+  { withLeg(); P.biteAt = 0xFFFFFFFF; K.startAuto(NOW); run(130000); K.startRelease(NOW); run(60000); const char* r = K.startAuto(NOW);
+    CHECK(r && std::string(r).find("motors hot") == 0 && statusJson().find("\"rest_s\":0,") == std::string::npos, "after a long try: /auto refused while the drill motors rest");
+    run(600000); CHECK(K.startAuto(NOW) == nullptr, "...ten minutes later it starts again"); }
+  { fresh(); K.boot(F_NONE, NOW, true, false, 200000); CHECK(K.startAuto(NOW) != nullptr, "the rest survives a restart");
+    fresh(); K.boot(F_NONE, NOW, true, false, 0); CHECK(K.startAuto(NOW) == nullptr, "no rest stored: starts"); }
+
+  section("v5.0: restarted in flight is only told");
+  { fresh(); K.boot(F_BROWNOUT, NOW, false, true); run(3000);
+    CHECK(allOff() && statusJson().find("\"restarted_in_flight\":true") != std::string::npos && !K.armed, "after a restart in flight: told, not armed, nothing moves");
+    K.stop(NOW); CHECK(K.restartedInFlight, "STOP keeps the note"); K.startRelease(NOW); CHECK(!K.restartedInFlight, "RELEASE clears it"); }
+  { fresh(); CHECK(statusJson().find("\"restarted_in_flight\":false") != std::string::npos, "a normal start: false"); }
+  section("v5.0: battery limits");
+  { fresh(); P.railV = 6.9f; run(20); CHECK(K.arm(true, true, NOW) != nullptr, "6.9 V: arming with auto refused (7.0)"); CHECK(K.arm(true, false, NOW) == nullptr, "...log-only arm allowed"); }
+  { fresh(); P.railV = 6.5f; run(1500); const char* r = K.startAuto(NOW); CHECK(r && std::string(r).find("battery low") == 0 && !K.video, "6.5 V: /auto refused, video off"); CHECK(!K.startRelease(NOW), "...release runs"); }
 
   printf("longest event: \"%s\"\n", LONGEST.c_str()); CHECK(LONGEST.size() <= 63, "every event line fits the sketch's queue (63 characters)");
   printf("\n%d checks, %s\n", checks, fails ? "FAILURES" : "ALL PASS");

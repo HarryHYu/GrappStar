@@ -1763,6 +1763,10 @@ def write_notes(out, M, B, D, chk, fx, src):
       "for the carriage stroke shape). Rerun `python -m tools.system_landing --node-path <rapier dir>` when the launch or the dart "
       "changes, then `python -m tools.system_sim --shots`: every number below is recomputed.")
     A("")
+    A("**The page and these notes can differ.** While the landing here was found with older, stronger springs, the page shows the "
+      "mission with today's springs (tools/mission_page_springs.py, called at the end of this program). The numbers below belong to "
+      "the older landing until tools/system_landing.py has found a new one.")
+    A("")
     A("## How the page is put together")
     A("")
     A("- Base: the D51 Assembly (frame, drum, launch, winch) for parts, meshes, joints and kin(); the mission order and "
@@ -2011,6 +2015,20 @@ SHOT_PLAN = {         # (fraction of the phase, camera); "@t" fractions are abso
 }
 
 
+def springs_of_today(a):
+    """The landing in OUT/landing may have been found with older, stronger springs. Then the finished page gets the mission with
+    today's springs instead (tools/mission_page_springs.py); system.json and NOTES.md keep the numbers of the older landing."""
+    pick = os.path.join(BASE, "out", "system", "landing", a.pick)
+    v0 = float(json.load(open(pick))["inputs"]["v0"])
+    now = float(json.load(open(os.path.join(BASE, "out", "d51", "physics", "d51_physics.json")))["at_34"]["v_muzzle"])
+    if abs(v0 - now) < 0.4 or os.path.realpath(a.out) != os.path.realpath(os.path.join(BASE, "out", "system")):
+        return False
+    from tools import mission_page_springs
+    print(f"{a.pick} flies at {v0:.1f} m/s, today's springs give {now:.1f}: the page gets today's mission")
+    mission_page_springs.main()
+    return True
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("out", nargs="?", default=os.path.join(BASE, "out", "system"))
@@ -2028,6 +2046,7 @@ def main(argv=None):
     if a.page_only:
         data = json.load(open(cache))
         dst = write_page(a.out, data)
+        springs_of_today(a)
         print(f"{dst} {os.path.getsize(dst) / 1e6:.2f} MB (cached data)")
         if a.shots:
             for f in shots(a.out, data):
@@ -2055,6 +2074,7 @@ def main(argv=None):
     json.dump(data, open(cache, "w"), separators=(",", ":"))
     json.dump(dict(checks=chk, phases=M.phases), open(os.path.join(a.out, "system.json"), "w"), indent=1, default=float)
     write_notes(a.out, M, B, D, chk, fx, src)
+    springs_of_today(a)
     print(f"{dst} {os.path.getsize(dst) / 1e6:.2f} MB, {len(ts)} samples, {time.time() - t0:.0f} s")
     if a.shots:
         for f in shots(a.out, data):

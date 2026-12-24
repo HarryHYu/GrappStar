@@ -8,9 +8,9 @@
 
 **What this page says**
 
-1. **One number decides, and nobody has measured it: the wheel share.** That is the pull that moves the stuck rover, divided by its weight. My judgement for wheels that turn slowly: 0.3 times the weight. That is judgement (0 to 0.8), no more. For blocked wheels: 1.3 (0.8 to 2.3) at 5 kg, more for lighter ones.
+1. **One number decides, and nobody has measured it: the wheel share.** That is the pull that moves the stuck rover, divided by its weight. My judgement for wheels that turn slowly: 0.3 times the weight. That is judgement (0 to 0.8), no more. **Careful: 0.6,** two numbers of others ([PULL_TO_WEIGHT](../report/PULL_TO_WEIGHT.md)). For blocked wheels: 1.3 (0.8 to 2.3) at 5 kg, more for lighter ones.
 2. **With dead wheels every machine we have or have drawn fails,** for every rover size here.
-3. **The light launcher as it is drawn now can free 2 and 3 kg on level sand if the wheel share is under about 0.7 and 0.5.** At 5 kg it must be under 0.35: that is hardly more than my guess. **On 15 degrees uphill nothing drawn so far works with my 0.3.** Earlier I wrote "yes" there. That was wrong for the scoop that this launcher can throw.
+3. **The light launcher as it is drawn now can free 2 and 3 kg on level sand if the wheel share is under about 0.7 and 0.5.** At 5 kg it must be under 0.35: that is hardly more than my guess. **With the careful 0.6 only 2 kg is left.** **On 15 degrees uphill nothing drawn so far works with my 0.3.** Earlier I wrote "yes" there. That was wrong for the scoop that this launcher can throw.
 4. **It has little way.** It throws 2.1 m. 0.76 m are left for the rover in the middle case, **0.32 m after a short throw**, and about 0.5 m are needed. The longer launcher (3.6 m) has enough.
 5. **Today's machine cannot free a small rover from sand.** The rope leaves 55 cm up, so a light rover tips onto its nose first. For heavier ones the scoop that can be thrown is too weak.
 6. **So the wheel test comes before any new launcher:** at the table in one evening, then outside ([WHEEL_TEST.md](wheel_test/WHEEL_TEST.md)).
@@ -29,7 +29,7 @@
 | light, long throw 3.6 m | 0.73 | 0.54 | 0.36 | 0.19 | 0.22 | 0.10 | no | no |
 
 - In every number: the anchor holds 1.5 times the need, the rear wheels stay down at 1.5 times the need, the winch gives the need itself. "no" = not even with wheels that cost nothing.
-- **Hold used:** every machine here *throws* its anchor, so every row has the **104 g scoop**. Two sums of two teams give it 38 and 25 N after 120 cm of digging ([NOSE.md](one_scoop/NOSE.md)), and 36 and 25 N after the 66 cm that a 2.1 m throw allows (`system_sum/dig.py`). I take **about 30 N. The whole range is 0 to 55:** in 1 to 4 of 10 simulated sands it holds less than 22 N, in some almost nothing. Then no box here helps.
+- **Hold used:** every machine here *throws* its anchor, so every row has the **104 g scoop**. Two sums of two teams give it 38 and 25 N after 120 cm of digging ([NOSE.md](one_scoop/NOSE.md)), and 36 and 25 N after the 66 cm that a 2.1 m throw allows (`system_sum/dig.py`). I take **about 30 N. The whole range is 0 to 55:** in 1 to 4 of 10 simulated sands it holds less than 22 N, in some almost nothing. Then no box here helps. **That is the hold when it digs in. Added on 24 December: after a throw it digs in and holds in only 12 to 17 of 100 cases ([THROWN](scoop_tips/THROWN.md)). So every "yes" for a thrown scoop on this page is worth about 1 in 7.**
 - **The 140 g scoop (55 N, 30 to 90) is in no row.** Its nose can break on landing. It is only for a person who lays it down by hand.
 - The plough of the rival (75 N, measured by its makers, 250 g) is out of this table: this launcher is not drawn for so heavy a piece.
 - **Light machine = 0.84 kg:** 0.76 kg with the 104 g scoop, a motor that is **not there yet** and a guessed driver, plus 0.08 kg of battery. By hand crank 0.69 kg.
@@ -42,6 +42,7 @@
 |---|---|---|---|---|
 | 0.3 | 4.8 kg | 3.8 | 1.8 | no |
 | 0.5 | 2.1 kg | 1.1 | no | no |
+| **0.6, careful** | 1.4 kg | 0.4 | no | no |
 | 0.7 | 0.9 kg | no | no | no |
 
 ## The way: is the throw long enough?
@@ -89,7 +90,7 @@ For rovers up to 5 kg on level sand. On slopes only when the wheel test is good.
 | 6 | Winch stops at two thirds of the tipping pull | tipping sum | the program can do it, **if** the tipping test by hand was done and typed in | the same |
 | 7 | Line leaves **12 cm at most** above the sand | 2 kg on a slope | **no**, 55 | yes, 12, if the deck is 8 cm high at most |
 | 8 | Throws **3.0 m**, 2.4 m even when it falls short | 0.6 way + 0.66 + 0.8 + 0.2 = 2.3, and 20 % in hand | yes, 4.8 | **no**, 2.1 (1.7 to 2.5). The long one yes, 3.6 (2.8 to 4.2) |
-| 9 | Anchor 100 g at most, no more than about 3 J in flight | throw sum | no, 252 g, 6.8 J | yes, 104 g, 1.3 J |
+| 9 | Anchor 100 g at most, no more than about 3 J in flight | throw sum | no, 253 g, 6.8 J | yes, 104 g, 1.3 J |
 | 10 | Stops the wheels early, before they dig to the axles | see below | not checked | not checked |
 
 None of these machines exists in this form.
@@ -161,7 +162,7 @@ Extra weight and chances are **my guesses**, for a 5 kg rover in dry sand. They 
 
 - **The screw prints lying down,** as in the kit. PLA only up to 5 kg of pull, black nylon for more.
 - **The winch: there is only ONE spare drill motor, not two** (3 in hand, 2 belong to the dart). It pulls 17 N on an empty 5 mm drum, 12 N with 10 m of line on it. Round a roller at the anchor and back to the rover: 31 and **21 N**.
-- **What 21 N are good for** (wheels turning): 2 kg everywhere; 3 kg level, and uphill without reserve (19 N needed); 5 kg on the level with little reserve (16 N). **Not 5 kg uphill (30 N), not 10 kg.** All this with a wheel share of 0.3.
+- **What 21 N are good for** (wheels turning): 2 kg everywhere; 3 kg level, and uphill without reserve (19 N needed); 5 kg on the level with little reserve (16 N). **Not 5 kg uphill (30 N), not 10 kg.** All this with a wheel share of 0.3. With the careful 0.6 only 2 kg on the level is left with reserve (14 N needed), 3 kg just so (20 N).
 - **The wiper motor as winch** (1.28 kg, set about 1.7 kg, 50 N): 2 and 3 kg everywhere, 5 kg on the level 2.5 times enough and uphill 1.4 times, 10 kg on the level. Heavy, but strong, and its winch is already drawn.
 - The doubled line also lets the rover pull its line back after a good crossing. The screw stays behind (20 g).
 
@@ -176,7 +177,7 @@ Extra weight and chances are **my guesses**, for a 5 kg rover in dry sand. They 
 **Neither yet. First the hand test of the small screw, before any machine is drawn or built** (and before that the sand test, see "What to do next"). It takes 20 minutes and one hour of printing (`set_before/`, plate 1). The sums for this screw differ between 7 and 95 N in the same soil. No more sums will settle that.
 
 **The hand test, with one change:** do not only write down "all the way in". Turn until it stops at 1.5 kg of push, note the depth, **and pull it at that depth.** First 3 screws by hand in settled soil, as the sheet `set_before/TEST_SHEET.pdf` says (2 of 3 hold 2.5 kg: go on). Then, with the motor, ten in settled soil and five in a dug bed.
-- **At least 2.5 kg in 8 of 10: build "set before".** With a wheel share of 0.3 that is 1.5 times the need of 5 kg on the level.
+- **At least 2.5 kg in 8 of 10: build "set before".** With a wheel share of 0.3 that is 1.5 times the need of 5 kg on the level. At the careful 0.6 it is that of 2 kg.
 - Under 1 kg in half of them: drop the small screw.
 - Between: long thin point and 12 V, then once more.
 
@@ -215,7 +216,7 @@ The same order stands in NEXT_VERSION.md, section 7.
 
 ## How sure
 
-These are my judgements, no calculated chances. Tipping rules out today's machine: 85 % (plain levers, wheelbase guessed). Dead wheels are hopeless for a light thrown anchor: 80 %. Turning wheels need less than half of blocked ones: 60 %. The light launcher frees 3 kg on level sand as it is drawn: 35 %. Set before the crossing as the first machine, if the hand test is good: 65 %.
+These are my judgements, no calculated chances. Tipping rules out today's machine: 85 % (plain levers, wheelbase guessed). Dead wheels are hopeless for a light thrown anchor: 80 %. Turning wheels need less than half of blocked ones: 60 %. The light launcher frees 3 kg on level sand as it is drawn: **about 10 %** (24 December, by the newer landing sum; before I said 35). Set before the crossing as the first machine, if the hand test is good: 65 %.
 
 ## What changed, and what that says
 

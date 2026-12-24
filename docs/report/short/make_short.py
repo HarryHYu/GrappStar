@@ -90,7 +90,7 @@ def pdf(md):
     out = os.path.join(H, "SHORT_REPORT.pdf"); SimpleDocTemplate(out, pagesize=A4, leftMargin=20 * mm, rightMargin=20 * mm, topMargin=17 * mm, bottomMargin=17 * mm, title="What gets a small stuck robot out of sand?", author="", creator="").build(st, onFirstPage=foot, onLaterPages=foot)
     from pypdf import PdfReader; n = len(PdfReader(out).pages); print(f"wrote {os.path.relpath(out, ROOT)}, {n} pages"); return n == 4
 def build(draw=True):
-    md = open(os.path.join(H, "SHORT_REPORT.md"), encoding="utf-8").read(); plain = re.sub(r"^@@STUDENT.*$", "", md, flags=re.M)
+    md = re.sub(r"(?m)^<!--.*?-->\n", "", open(os.path.join(H, "SHORT_REPORT.md"), encoding="utf-8").read()); plain = re.sub(r"^@@STUDENT.*$", "", md, flags=re.M)
     if "\u2014" in md or re.search(r"\b(I|my|me)\b", plain.replace('"I am crooked"', "")): print("ERROR: a long dash, or I and my outside the student's parts"); return False
     if draw: figure(); pictures()
     return check(md) & pdf(md)

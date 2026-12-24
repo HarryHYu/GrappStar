@@ -644,7 +644,7 @@ def sand_trench_scene(tall):
     at, yaw = ((110.0, -470.0), 6.0) if not tall else ((-640.0, -365.0), 0.0)
     moved(spade, Matrix.Translation((at[0] * mm, at[1] * mm, max(float(z(at[0] + a_, at[1] + b_)) for a_ in range(0, 301, 25) for b_ in range(-90, 91, 30)) * mm + 0.001)) @ Matrix.Rotation(math.radians(yaw), 4, "Z"))
     # the small cart of docs/next_version/test_cart with two bottles of water tied on, beside the trench
-    (cx, cy), cyaw = ((-455.0, -500.0), 16.0) if not tall else ((-790.0, 55.0), -24.0)
+    (cx, cy), cyaw = ((-455.0, -500.0), 16.0) if not tall else ((-815.0, -25.0), -20.0)
     M_ = Matrix.Translation((cx * mm, cy * mm, (float(z(cx, cy)) - 7.0) * mm)) @ Matrix.Rotation(math.radians(cyaw), 4, "Z")
     root = cart([G.pla("cartdeck", "#3f6f9a", 0.46), G.pla("cartwheel", "#3a3e45", 0.42), G.pla("cartaxle", "#d8a020", 0.42), G.pla("cartpin", "#c9481f", 0.42)]); root.matrix_world = M_
     water = clear_mat("water", 1.22, (0.93, 0.98, 0.985, 1), 0.008, (0.86, 0.91, 0.93, 1)); water.node_tree.nodes["Principled BSDF"].inputs["Specular IOR Level"].default_value = 0.22; pet = pet_mat(); cap = G.plain("cap", "#2a66b8", 0.35, coat=0.1)

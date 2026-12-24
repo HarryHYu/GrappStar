@@ -2,12 +2,14 @@
 
 State 24 December 2026, for the machine in `docs/next_version/set_before/machine` (40 s for each screw, 4 m of line). Webcam only. **Nothing was tried on a rover.** Each number says where it comes from.
 
+**Corrected the same day:** a screw set by a 3 kg rover holds in only 23 of 100 settled garden soils, not in 67. So setting screws helps much less than I first wrote, **unless a person screws them in by hand** (`SCREWS.md`).
+
 ## The answer
 
 1. **The program can't see soft ground.** It sees that the ground looks *different*, and mostly only when green grass begins or ends.
-2. **Safest: set it before every 4 m** you don't know. In the simulation that halves the rescues and costs about 4 minutes on 20 m.
-3. **Best for its price: a person with one button** who looks at the picture. There is time enough for that.
-4. **The probe is a good check, not a scout.** It feels only the ground under the front wheels. With ribbed wheels it helped hardly at all.
+2. **Safest: set it before every 4 m** you don't know. If the rover sets the screws in settled soil, that saves only every fifth rescue. If a person screws them in by hand, about 7 of 10. It costs 5 to 7 minutes on 20 m.
+3. **A person with one button** who looks at the picture has time enough. In settled soil it helps little, because the screw then mostly doesn't hold. In damp sand it halves the rescues.
+4. **The probe is a good check, not a scout.** It feels only the ground under the front wheels. With ribbed wheels it made things rather worse.
 
 ![Four habits: minutes lost against evenings with a rescue](pictures/6_when_to_set.png)
 
@@ -22,7 +24,7 @@ State 24 December 2026, for the machine in `docs/next_version/set_before/machine
 | Ribbed | **none** | **20 to 23 %** | none |
 
 - So 20 % is the friendly sum for ribbed wheels. **By sum 1 even the probe is too much.** Only a test decides: `TURN_TEST.pdf`.
-- **Why stop early:** in the simulation, a probe that always ran its 15 cm got ribbed rovers stuck by itself: 39 evenings of 100 with a rescue, against 35 without any anchor and 34 with the early stop.
+- **Why stop early:** in the simulation, a probe that always ran its 15 cm got ribbed rovers stuck by itself: 42 evenings of 100 with a rescue, against 35 without any anchor and 38 with the early stop.
 - **First probe on firm ground.** It teaches the program your camera height and motor speed.
 - It takes about 10 s. The screw stands behind the rear wheels, so it still goes into the firm ground.
 
@@ -59,18 +61,18 @@ Enough for anybody who looks. **But a patch that looks like the rest gives 0 sec
 
 | | Smooth wheels: evenings of 100 with a rescue | Minutes lost | Ribbed wheels: evenings with a rescue | Minutes lost | Screws set |
 |---|---|---|---|---|---|
-| Never set | 22 | 1.5 | 36 | 2.4 | 0 |
-| **Always, every 4 m** | **10** | 4.4 | **18** | 4.9 | 5 |
-| Picture, then probe | 15 | 2.4 | 34 | 3.5 | 0.5 |
-| **A person presses a button** | 15 | 2.5 | 25 | 3.2 | 2 |
+| Never set | 20 | 1.4 | 35 | 2.3 | 0 |
+| **Always, every 4 m** | **16** | 4.6 | **28** | 5.4 | 5 |
+| Picture, then probe | 19 | 2.6 | 38 | 3.7 | 0.5 |
+| A person presses a button | 18 | 2.7 | 32 | 3.5 | 2 |
 
-Minutes include 5 for each rescue. If a rescue costs you much more, "always" wins clearly.
+Minutes include 5 for each rescue. This is settled garden soil, screws set by the rover, one try at each place. **The differences are small: the weak screw spoils all of them.**
 
 **What it hangs on:**
-- **All patches look like the rest:** person and probe are nearly worthless (19 and 19 with smooth wheels, against 20 for never). "Always" stays at 10.
-- **All patches are bare spots in green:** person 10, probe 8, as good as "always".
-- **The screw always holds** (I took 67 %, between the two formulas): "always" falls to 4 and 6.
-- **Probe limit 10 or 40 % slip in place of 20:** hardly any difference, 14 and 15 with smooth wheels.
+- **All patches look like the rest:** the probe is worthless and the person nearly (22 and 18 with smooth wheels, against 20 for never). "Always" stays at 16.
+- **All patches are bare spots in green:** person 16, probe 18, about as good as "always".
+- **What the screw holds decides most.** Damp sand (94 of 100): "always" 5 and 8, person 10 and 19. Dug bed (56): "always" 12 and 20, person 14 and 26.
+- **Probe limit 10 or 40 % slip in place of 20:** hardly any difference, 21 and 21 with smooth wheels.
 
 **Honest:** number of patches, how many dig in, what a person sees (95 % in green, 60 % otherwise, awake 85 % of the time), detour and rescue times are **guesses**. How much rim may slip is calculated by others, with ranges of a factor 10. Trust the order of the habits, not the numbers. Who fetches the screws and how many go along: `SCREWS.md`.
 

@@ -25,7 +25,7 @@ class Guess:
     person_sees: tuple = (.95, .6, .05)
     person_awake: float = .85
     person_false_per_m: float = .05
-    holds: float = .67                   # 3 kg rover, settled soil: between the two formulas (0.78 and 0.56)
+    holds: float = .23                   # 3 kg rover, settled soil, corrected sums of set_before/machine/holds.txt: in 23 of 100 soils
     line_m: float = 4.0
     set_s: float = 40.0
     probe_s: float = 10.0
@@ -59,12 +59,13 @@ def evening(patches, habit, wheel, r, g: Guess):
     mid, sd, used, _ = WHEEL[wheel]
     stuck = lost = sets = 0
     anchor = None                                                # where the last screw stands, and whether it holds
+    soil = bool(r.random() < g.holds)                            # the same soil all evening: another screw is no new chance
     soft = lambda x: any(p["at"] <= x <= p["at"] + p["long"] for p in patches)             # noqa: E731
 
     def put(x):
         nonlocal lost, sets, anchor
         lost, sets = lost + g.set_s, sets + 1
-        anchor = (x, bool(r.random() < g.holds) and not soft(x))
+        anchor = (x, soil and not soft(x))
 
     if habit == "probe":
         lost += g.probe_s * r.poisson(g.false_per_m * g.course_m)
@@ -120,7 +121,7 @@ def main():
     p.add_argument("--picture")
     a = p.parse_args()
     T = {"as guessed": play()}
-    for name, kw in (("all patches look the same", {"looks": (0, 0, 1)}), ("all patches are bare in green", {"looks": (1, 0, 0)}), ("the screw always holds", {"holds": 1.0}),
+    for name, kw in (("all patches look the same", {"looks": (0, 0, 1)}), ("all patches are bare in green", {"looks": (1, 0, 0)}), ("the screw always holds", {"holds": 1.0}), ("damp sand", {"holds": .94}), ("dug bed", {"holds": .56}),
                      ("twice as many traps", {"traps": .8}), ("the probe always runs its full 15 cm", {"stop_at_m": 9.}), ("probe limit 10 % slip", {"limit": .10}), ("probe limit 40 % slip", {"limit": .40})):
         T[name] = play(replace(Guess(), **kw), again=8)
     for n, t in T.items():
@@ -144,8 +145,9 @@ def picture(t, f):
             x, y = v["minutes lost, average"], v["evenings of 100 with a rescue"]
             ax.plot([x, x], [v["from"], v["to"]], color="#9c9c9c", lw=1.5, zorder=1)
             ax.plot(x, y, "o", ms=11, color="#257de0", mec="white", mew=2, zorder=2)
-            left, up = h in ("never", "person"), {"probe": 11, "person": -9}.get(h, 0)
-            ax.annotate(name, (x, y), xytext=(-10 if left else 10, up), textcoords="offset points", ha="right" if left else "left", va="center", fontsize=10.5, color="#191919")
+            dx, dy, ha = {"never": (-10, 0, "right"), "always": (10, 0, "left"), "probe": (0, 14, "center"), "person": (0, -14, "center")}[h]
+            end = {"probe": v["to"], "person": v["from"]}.get(h, y)            # above or below its own grey line
+            ax.annotate(name, (x, end), xytext=(dx, dy), textcoords="offset points", ha=ha, va="center", fontsize=10.5, color="#191919")
         ax.set_title(f"{w.capitalize()} wheels, {WHEEL[w][3]:g} m/s", loc="left", fontsize=12, color="#191919")
         ax.set_xlabel("minutes lost in an evening, rescues included", color="#666666")
         ax.grid(color="#e6e6e6", lw=.7)
@@ -153,7 +155,7 @@ def picture(t, f):
         ax.tick_params(length=0, colors="#666666")
         for s in ax.spines.values():
             s.set_visible(False)
-    axs[0].set_xlim(0, 7)
+    axs[0].set_xlim(0, 7.8)
     axs[0].set_ylim(0, 60)
     axs[0].set_ylabel("evenings of 100 in which a\nperson had to rescue the rover", color="#666666")
     fig.suptitle("Lower left is best. 100 simulated courses of 20 m, played 20 times", x=.01, ha="left", fontsize=13)

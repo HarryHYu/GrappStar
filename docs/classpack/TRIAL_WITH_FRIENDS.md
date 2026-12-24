@@ -20,7 +20,7 @@
 |---|---|
 | 0 to 5 | Tell them only the question: "How many kilos will each of these three hold, 5 cm deep?" Show the safety rules. Do not explain more. |
 | 5 to 10 | Everybody writes three guesses in kg and hides them. |
-| 10 to 32 | You are only one group, so you pull all three (in class each group pulls the stick and one other). 15 pulls, 5 for each anchor, in turns: stick, screw, plough, stick, screw, plough. A new spot each time, 20 cm from the last one. The screw goes in with turns to the right until one eye looks at the puller. The plough goes in slanting until its foot lies on the ground. |
+| 10 to 32 | You are only one group, so you pull all three (in class each group pulls the stick and one other). 15 pulls, 5 for each anchor, in turns: stick, screw, plough, stick, screw, plough. A new spot each time, 20 cm from the last one. The screw goes in with turns to the right until one eye looks at the puller. The plough goes in slanting until its foot lies on the ground. The minutes are guessed. Too slow? Then three pulls for each. |
 | 32 to 36 | Put the five numbers of each anchor in order. The one in the middle is the result. Show the guesses. |
 | 36 to 45 | The five questions on the next page. |
 

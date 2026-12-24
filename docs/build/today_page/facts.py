@@ -144,7 +144,7 @@ CART = [dict(t="Cart, deck", id="cart_deck", say="Only when no toy or pram with 
         dict(t="Small sharp scoop", id="small_scoop_sharp", say="For the ten drops in salt, the day before. Only if you get to dry sand in January.", start={"both": "2026-12-29", "diamond": "2026-12-29"}, job="drops"),
         dict(t="The big scoop", id="big_scoop_sharp", say="<b>Only when page 9 says so: 8 Y in line A or B.</b> With Conrad: after both competitions.", start=SEP, job="sand2", need="drops"),
         dict(t="Rib rings for the cart", id="ribs_for_the_cart", say="They fit only our printed cart. For a pram the rib sheet says how. After the hand-in: no step before it needs them.", start={"both": "2027-01-15", "diamond": "2027-01-15"}, job="sand2")]
-CART_SRC = [(OD, "3.6 h, from 7 in the morning"), (OD, "h, from 7 in the morning"), (OD, "big sharp scoop, 4.4"), (SY, "`rib_cart_4_wheels_PLA.3mf`, 4.0 h, 115 g, 8 screws: print before the second sand morning."), (TH, "Print the big scoop: middle_scoop_sharp_PLA (folder scoop_edge), after both competitions."), (RR, "The four ready files fit only their own sizes"), (TH, "cart deck Thu,")]
+CART_SRC = [(OD, "cart deck, 3.6 h"), (OD, "big ones from 7 in the"), (OD, "big sharp scoop, 4.4"), (SY, "`rib_cart_4_wheels_PLA.3mf`, 4.0 h, 115 g, 8 screws: print before the second sand morning."), (TH, "Print the big scoop: middle_scoop_sharp_PLA (zip: 13d), after both competitions."), (RR, "The four ready files fit only their own sizes"), (TH, "cart deck Thu,")]
 
 # "Finished?" of the drill: the rule of page 5 of the thin folder, one question at a time. A result has a door (or part = not finished), why = which test comes next, say, and its words
 FIN = dict(

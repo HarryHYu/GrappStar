@@ -8,7 +8,7 @@ Our guesses are calculated. Nothing has been tested.
 
 | Question | Test that answers it | What we say before |
 |---|---|---|
-| Do the drills get in with the push that the dart really has? | One drill by hand (`BITE_TEST`): first 150 g, on the second day **ten flat tries with 50 g**. At the start the dart has only 26 g, or about 50 with its leg out in front | past 2 cm in 15 to 24 of 100 settled soils, all the way in 0 to 1. The ten with 50 g: rather no |
+| Do the drills get in with the push that the dart really has? | One drill by hand (`BITE_TEST`): first 150 g, on the second day **ten flat tries with 50 g**. At the start the dart has only 26 g, or about 50 with its leg out in front | past 2 cm in 9 to 21 of 100 settled soils with the leg out (2 to 8 as the program is today), all the way in 0 to 1. The ten with 50 g: rather no |
 | How hard does the dart hold at the depth it reaches? | Pull test T2, with the depth written down at every pull | 2 or 10 N in settled soil, by two sums. 38 N only all the way in |
 | How sticky is the soil, and does drilling make it weaker? | Block pull (`is_it_normal/BLOCK_PULL.pdf`), beside the garden pulls. For the drilling part: the thick stick in a screw hole, garden rounds 11 and 12 | 3 to 8 kPa in settled soil. Half of it left after drilling (a guess) |
 | Do our sums for sticks and screws fit a real garden? | Garden pulls, 12 rounds on two mornings | thick stick 6.1 kg (1.5 to 11) |

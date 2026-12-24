@@ -37,16 +37,22 @@ def test_as_if_real(root, tmp_path, t, k):
     """the same numbers without the mark, in the stand-in: kept, written, the second time nothing new, and taken back without a trace"""
     before = own(root); f = give(tmp_path, *I.one(t, k, mark="")); c, text = go(root, f, "--day", "2027-01-03"); assert c == 0 and WANT[t, k] in text and "INVENTED" not in text, text
     five = [l for l in text.splitlines() if re.match(r"[1-5]\. ", l)]; assert [l[3:].split(":")[0] for l in five] == ["What I got", "What came out", "What it means", "What we guessed before", "What comes next"]
+    top = text[:text.index("\n\n")]; assert top.startswith("FOR THE STUDENT") and len(top.splitlines()) == 4 and not re.search(r"\w\.(pdf|md|py|csv)\b", top), top
     r = report(root); assert r.count(X.OPEN) == 1 and WANT[t, k] in r and r.index(X.OPEN) < r.index("## Appendix D."); facts = open(root + "/docs/report/measured/FACTS.md").read(); assert WANT[t, k] in facts and "What I think:" in facts and X.NEVER in facts
     assert ("Your plan now: docs/report/after_the_drill_test/PLAN_" + WANT[t, k][5:] in text) == (t == "drill"); assert os.path.exists(root + "/docs/report/predictions/RESULT.md") and "Traceback" not in text and "did not run" not in text; mid = own(root)
     c, again = go(root, f); assert c == 0 and "I HAVE THESE NUMBERS ALREADY" in again and own(root) == mid
     c, u = go(root, "--undo"); assert c == 0 and "Taken back" in u and own(root) == before; assert "nothing to take back" in stop(root, "--undo")
-def test_garden_names_the_two_commands_for_is_my_number_normal(root, tmp_path):
-    """named, not run: only after real garden pulls, and both programs exist and read the very table that is kept"""
+def test_garden_draws_its_picture_and_names_the_page(root, tmp_path):
+    """the picture comes by itself into measured, the page to print is only named, and only after round 12"""
     page = REAL + "/docs/report/is_it_normal/"; before = tree(page); c, t = go(root, give(tmp_path, *I.one("drill", "yes", mark=""))); assert c == 0 and "is_it_normal" not in t
-    f = give(tmp_path, *I.one("garden", "yes", mark="")); c, t = go(root, f); assert c == 0 and all(q in t.splitlines() for q in ("    " + n for n in X.NORMAL)); assert all(os.path.exists(os.path.join(REAL, n.split()[1])) for n in X.NORMAL)
+    c, t = go(root, give(tmp_path, *I.one("garden", "yes", mark=""))); assert c == 0 and X.NORMAL in t and os.path.exists(root + "/docs/report/measured/normal.png") and "normal.png" in open(root + "/docs/report/measured/FACTS.html").read()
     sys.path.insert(0, page); import picture; own_, fake = picture.mine(root + "/docs/report/predictions/my_pulls.csv"); assert len(own_) == 3 and not fake and picture.PRED.endswith("docs/report/predictions/")
-    c, t = go(root, "--undo"); assert c == 0 and "draw it once more" in t; c, t = go(root, "--undo"); assert c == 0 and "draw it once more" not in t; assert "is_it_normal" not in X.run([give(tmp_path, *I.one("garden", "yes"))], root) and tree(page) == before
+    c, t = go(root, "--undo"); assert c == 0 and "draw it once more" in t and not os.path.exists(root + "/docs/report/measured/normal.png"); c, t = go(root, "--undo"); assert c == 0 and "draw it once more" not in t; assert "is_it_normal" not in X.run([give(tmp_path, *I.one("garden", "yes"))], root) and tree(page) == before
+@pytest.mark.parametrize("name,says,guess,saved", [("S8_ribs", "5 of 5 pairs: they help this cart", "Pairs won by the ribs: we said 5 of 5", "RIBS-pairs,5,5"), ("S9_small_scoop_bites", "by hand it bit in 9 of 10", "Dropped from 30 cm: we said 6", "DIGIN-SCOOP-30cm-2,6,10")])
+def test_a_phone_file_with_only_ribs_or_only_the_small_scoop(root, tmp_path, name, says, guess, saved):
+    """the made-up tables of the phone page: shown but never kept with their mark; without it kept, compared with our guesses, and taken back without a trace"""
+    t = open(REAL + f"/testkit/tests/made_up/MADE_UP_{name}.csv").read(); before = own(root); s = X.run([give(tmp_path, name + ".csv", t)], root); assert "INVENTED" in s and says in s and own(root) == before
+    c, s = go(root, give(tmp_path, name + ".csv", t.replace("MADE UP", ""))); assert c == 0 and says in s and guess in s and "INVENTED" not in s; assert saved in open(root + "/docs/report/predictions/measured.csv").read(); assert go(root, "--undo")[0] == 0 and own(root) == before
 def test_a_whole_month(root, tmp_path):
     before, states = own(root), []
     for t in I.TESTS:
@@ -100,8 +106,8 @@ def test_the_real_folders_are_clean():
 # ---------------------------------------------------------------- filled paper pages, typed in from a photo (docs/build/WHEN_A_PHOTO_COMES.md)
 def fill(name, **cells):
     """the empty table with numbers in it: column = [one value for each line]"""
-    L = X.EMPTY[name].splitlines(); head = L[1].split(","); o = L[:2]
-    for i, l in enumerate(L[2:]):
+    L = X.EMPTY[name].splitlines(); h = next(i for i, l in enumerate(L) if not l.startswith("#")); head = L[h].split(","); o = L[:h + 1]
+    for i, l in enumerate(L[h + 1:]):
         c = l.split(",")
         for k, v in cells.items():
             if i < len(v): c[head.index(k)] = str(v[i])
@@ -139,5 +145,29 @@ def test_an_empty_box_gives_no_result(tmp_path):
 def test_the_page_for_the_photo_names_every_table():
     t = open(REAL + "/docs/build/WHEN_A_PHOTO_COMES.md", encoding="utf-8").read(); assert all(f"`{n}`" in t for n in X.EMPTY)
 def test_the_photo_maker_keeps_its_photos_out_of_the_project(tmp_path):
+    pytest.importorskip("pymupdf", reason="only the photo maker needs it: python3 -m pip install pymupdf")
     p = [sys.executable, REAL + "/docs/build/photos/make_photos.py"]; assert subprocess.run(p + [REAL + "/docs/build/photos/x"], capture_output=True).returncode and not os.path.exists(REAL + "/docs/build/photos/x")
     assert subprocess.run(p + [str(tmp_path / "p"), "--set", "2"], capture_output=True).returncode == 0; T = json.load(open(tmp_path / "p/truth.json")); assert len(T) == 12 and all((tmp_path / "p" / n).exists() for n in T) and any(q["ask"] for v in T.values() for q in v["fields"].values())
+EVE = [6.2, 7.9, 4.6, 5.8, 7.3, 4.4, 6.5, 8.4, 4.9, 6.0, 7.7, 4.3, 6.3, 7.8, 4.7, 5.9, 7.5, 4.5]
+def eve(k=1, two="2.0 kg", note=""): t = fill("garden", kg_first_5cm=[f"{v * k:.1f}" for v in EVE], end=["out"] * 18, note=["", note]); assert "# two litres showed: \n" in t; return t.replace("# two litres showed: ", "# two litres showed: " + two)
+def test_the_evening_after_the_first_garden_morning(root, tmp_path):
+    """six rounds: safe, normal, no answer, and nowhere a word about which piece holds more, not in the report either"""
+    c, t = go(root, give(tmp_path, "a.csv", eve(note='"slip 2; wobbled, garden_0412.mp4"')), "--day", "2026-12-28"); L = t.splitlines(); assert c == 0 and L[0].startswith("FOR THE STUDENT") and len([l for l in L[1:L.index("")]]) == 3
+    assert "6 of 12 rounds" in L[1] and "4.3 and 8.4 kg" in L[2] and "That is normal" in L[2] and X.DONE["garden1"] in L[3] and "Ask what the scale" not in t
+    f = open(root + "/docs/report/measured/FACTS.md").read(); assert "We measured 18 pulls" in f and "**Not yet:** which piece holds more" in f and "long screw: wobbled. The pull stays in" in f
+    assert "Garden test: the first real numbers" not in report(root) and not os.path.exists(root + "/docs/report/measured/garden.html") and X.NORMAL not in t
+    c, u = go(root, "--undo"); assert c == 0 and not os.path.exists(root + "/docs/report/measured")
+def test_a_scale_in_pounds(root, tmp_path):
+    c, t = go(root, give(tmp_path, "a.csv", eve(2.20462, "4.4 lb"))); assert c == 0 and "Your scale showed pounds (lb), so I changed all numbers to kg" in t.splitlines()[1] and "4.3 and 8.4 kg" in t
+    k = open(root + "/docs/report/predictions/my_pulls.csv").read(); assert "scale showed 13.7 lb" in k and "two litres showed" not in k
+    c, t = go(root, give(tmp_path, "a.csv", eve(2.20462, "4.4 lb"))); assert c == 0 and "I HAVE THESE NUMBERS ALREADY" in t                      # not divided twice
+    for two in ("3.1", "2.0 lb", "4.4 kg"): assert "Ask before you use one number" in stop(root, give(tmp_path, "b.csv", eve(1, two)))
+    s = look(tmp_path, eve(1, "4.4 lb, already kg", '"slip 2; wobbled, asked, garden_0412.mp4"')); assert "4.3 and 8.4 kg" in s and "I changed nothing" in s
+    s = look(tmp_path, eve(2.20462, "")); assert "Ask: about 2.0 is kg" in s and "does the scale show lb?" in s
+def test_the_names_on_the_morning_page():
+    t = open(REAL + "/docs/build/today_page/today.html", encoding="utf-8").read(); assert all(n in t for n in X.DONE.values())
+def test_ribs_and_bites_typed_on_the_phone(root, tmp_path):
+    for n, w in (("S8_ribs", "With ribs the cart came farther in"), ("S9_small_scoop_bites", " of 10")):
+        t = open(f"{REAL}/testkit/tests/made_up/MADE_UP_{n}.csv", encoding="utf-8").read(); d = X.run([give(tmp_path, n + ".csv", t)], root); assert "NUMBERS ARE INVENTED" in d and w in d
+def test_an_unfinished_test_gives_no_fact_to_use(root, tmp_path):
+    c, t = go(root, give(tmp_path, "a.csv", fill("salt", blocked=[340] * 7, turning=[165] * 7))); f = open(root + "/docs/report/measured/FACTS.md").read(); assert c == 0 and "**Not yet:** a result of this test" in f and "We measured this on" not in f

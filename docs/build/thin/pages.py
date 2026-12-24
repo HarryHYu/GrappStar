@@ -35,7 +35,8 @@ P = lambda title, body, more, img="": PAGES.append(dict(title=title, body=body, 
 IMG = lambda f, mm: f"<img src='{f}' style='max-height:{mm}mm'>"
 
 P("Start here: all you need until ~15~ January", """
-<p class=b>Read this page and page ~2~ now. <u>Give page ~3~ to a parent today.</u> After that only the page of the day.</p>
+<p class=w><b>First: print ~01a~</b> ([[m01]] min, somebody awake; after ~7~ pm ~02~ instead), <b>then write to the organiser</b>. <b>Away until ~28~ December? An adult asks for the cable plans at byda.com.au today:</b> no plans, no garden.</p>
+<p class=b><u>Give page ~3~ to a parent today.</u> Page ~2~ before the first test.</p>
 <table class="plan days"><tr><th>Day<th>You do<th>Page<th>Printer, file in Print_these_next.zip
 <tr><td>Thu ~24~ Dec<td><b>~1~. Write to the Conrad organiser, a parent in copy: how much AI help is allowed, and how do we say it?</b> No yes by [[go]] January = no Conrad. ~2~. One photo, five things. ~3~. After [[pm]], with an adult: <b>drill, ordinary ground</b><td>~10~, ~4~<td>~01a~, garden pieces, [[m01]] min
 <tr><td>Sat [[bed1]] Dec<td><b>Drill, loose soil.</b> Rain or no cable plans: bucket under a roof. Clean the dart<td>~4~, ~10~<td>~02~, small screw and key, [[m02]] min. Its test: a free hour
@@ -49,11 +50,10 @@ P("Start here: all you need until ~15~ January", """
 <tr><td>Wed [[go]] Jan<td><b>Conrad: go or no go,</b> with a parent. Hand in Thu [[pay]]<td>~3~<td>Sand day fixed and no toy, no pram? <b>~cart_1_deck~</b> Thu, <b>~cart_2_wheels~</b> Fri (folder test_cart, build it with BUILD_SHEET.pdf there)
 <tr><td>Sun [[sandday]] Jan<td>Sand, only with dry sand, a car and an adult. Else free<td>~12~<td>
 <tr><td>Wed [[dia]] Jan<td><b>Hand in Diamond.</b> It must say submitted: screenshot<td><td></table>
-<p><b>Garden not possible?</b> It needs the cable plans, an adult for the whole morning, no rain, under [[hot]] °C. <b>Take the next morning that has all four, also ~1~, ~2~ or ~3~ January. Then it comes first,</b> the dart waits. Days not in the list are free. A bad day: only the first thing. The calendar page counts if it says another day.</p>
-<p><b>What do you hand in, and where?</b> That stands on the official page of each competition. Read both with a parent before [[before]] January.</p>
+<p><b>Garden not possible?</b> It needs the cable plans, an adult for the whole morning, no rain, under [[hot]] °C. <b>Take the next morning that has all four, also ~1~, ~2~ or ~3~ January. Then it comes first,</b> the dart waits. A bad day: only the first thing.</p>
 <p><b>Look for these at home now:</b> [[salt]] kg of salt (or sugar, dry sand), a tin [[tl]] x [[tw]] x [[td]] cm, a steel rod [[rod]] mm thick (or a nail [[nail]] mm), [[wirem]] mm steel wire, cord (page ~2~). <b>No luggage scale:</b> a stick shows the kilos (envelope ~1~, sheet ~06b~).</p>
-<p><b>Write</b> = three things about the last test: what we asked, what came out (the number), what we do not know. <b>After each test: photo of the filled page into the chat.</b> Nobody has done any of this before. A bad answer is a result.</p>
-<p><b>Film:</b> each page says which shot (a letter). Phone sideways, on a stand, a card with the date first. Every try, also bad ones. Film day: <b>A</b> the dart in your hand, <b>C</b> the bearing pieces (NO: leave it out), <b>M</b> you say what does not work yet, <b>N</b> your names. <b>Never in the picture:</b> school, street, faces without a yes.</p>
+<p><b>Write</b> = what we asked, the number, what we do not know. <b>After each test: photo of the filled page into the chat.</b></p>
+<p><b>Film:</b> each page says which shot (a letter). Phone sideways, on a stand, a card with the date first. Film day: <b>A</b> the dart in your hand, <b>C</b> the bearing pieces (NO: leave it out), <b>M</b> you say what does not work yet, <b>N</b> your names. <b>Never in the picture:</b> school, street, faces without a yes.</p>
 <p class=w>Not now, whatever happens: no motor with a battery, no battery in the dart, no spring, no black parts.</p>""", "docs/student, six envelopes")
 
 P("Safe: read once, lies there on every test day", """
@@ -188,7 +188,7 @@ P("Kitchen table: does the small scoop bite?", """
 <table><tr><th>[[dyes]] or more Y in A or in B<td><b>Print the big scoop: middle_scoop_sharp_PLA</b> (folder scoop_edge), after both competitions. Only Diamond? The page "Only Diamond" names the days.
 <tr><th>[[dyes]] or more only in C<td>A weak yes. Print it only if the printer has nothing else to do.
 <tr><th>Fewer than [[dyes]] in all three<td><b>Do not print it.</b> That is a result too: it saves [[dhours]] hours and a morning.</table>
-<p>Stopped in the middle? Go on another evening at the next empty box. <b>Our guess, before any try: [[dguess]] of ~10~ in line A.</b></p>
+<p>Date: <i class=l></i> Stopped in the middle? Go on another evening at the next empty box. <b>Our guess, before any try: [[dguess]] of ~10~ in line A.</b></p>
 <p><b>The small cart in salt</b> (long sheet Wheel test) is not for this evening. It changes nothing you do next: the first sand morning asks the same question with a cart that counts.</p>""", "envelope 3, sheet 12")
 
 ST = [("01", "Clean. Pull out all support, also the deep hole. Shot K"), ("02", "One dent = arm L. One drill sticks out more? Support inside. Bent paperclip through the hole"), ("03", "Brass: ruler first, see below"), ("04", "Holder into the deep hole, one screw"), ("05", "Both round shafts in, [[out]] mm stay outside"), ("06", "Swing the arm, turn the drill. It catches? File [[ecorner]] mm deep, running out"),

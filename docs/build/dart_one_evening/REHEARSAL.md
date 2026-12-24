@@ -66,7 +66,7 @@ Files: `front.py` draws page 1, `paths.py` moves the parts, `pictures.py` draws,
 
 - **The corner, CALCULATED on the printed shapes:** the thread catches in 8 of 18 drill positions. A slope 2 mm deep leaves 3 of 18, one 3 mm deep over 7 mm leaves none.
 - **Only one hour:** the leg needs no motor, no shaft and no brass to swing: the body itself carries the six-sided pieces. CALCULATED free from 0 to 180 degrees (`paths.txt`, "ONE HOUR"). That it takes an hour is a GUESS.
-- **Not repaired here:** TAKE_THE_SUPPORTS_OFF.pdf says "lift each piece away from the belly" (two readers snapped a tab) and "cut the rim off flush" where page 1 wants a photo first. Its program needs a sliced file that is not in this branch.
+- **TAKE_THE_SUPPORTS_OFF.pdf** was repaired by its own team after this: cut the sheet round every belly tab first, never lift. The rim of the covers goes before photo 3, because it hides the gap the photo should show (read from the drawing, not tried). Nobody has played the new version.
 
 ## The second evening
 

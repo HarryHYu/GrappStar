@@ -79,3 +79,9 @@ Not repaired: "page 4" and "sheet 10" need paper, the reader had none; "Rain" is
 
 **25 to 28 December, one more fresh reader** (a program): drill test in ground like stone, phone closed after two questions, rain on Monday. It ended rightly with "too dry to say", but found: the half finished questions were kept and not shown on the first screen; the drill test was offered again the next day although the spot needs two evenings of water; on Monday at 5:45 the open drill test stood **before the garden**; after the rain nobody said when the garden comes. All repaired: "Half finished" on the first screen, "I watered it today" gives the day of the next try, the garden of today is always first, a missed garden morning is offered for the next one (until 3 January), the rain button is in view on such a morning. "Soil like powder?" now stands before the first try. Not walked again.
 
+### 25 December to 3 January: heat, no adult, no cable plans (24 December, night)
+
+A new fresh reader (a program) opened the page 20 times. Nothing outside was offered in the heat. Found: under "No garden today" the first job was outside, with its depth limit hidden; after "no adult" the next job wanted one; four evenings the page said "The cable plans have come"; the ten drops came four times without sand or scoop; two garden mornings on one day; motor photos before the Conrad film. Repaired by rules, not by more text: "No adult today" and "Not yet" (plans) hold until midnight; the sand question is asked once and kept; inside jobs first when the garden falls out; the film counts for one to two hours too; one line "Tomorrow" in the evening; "Tonight: the kilos" after a garden morning.
+
+`test_page.js` now reads every offer of these ten days (three hours, three sizes, five kinds of days, about 3700 offers) and checks that nothing forbidden, nothing done and nothing twice is there. That is the program's check, no reader has walked the repaired page.
+

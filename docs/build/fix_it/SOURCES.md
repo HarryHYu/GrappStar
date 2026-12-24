@@ -184,7 +184,7 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | When do the locking pins come out? (Sand day: what happens?) | `ss_pin` |
 | The scale is at its stop number (Sand day: what happens?) | `ss_max` |
 | The big cart tips forward (Sand day: what happens?) | `ss_tip` |
-| The scoop only slides on the sand (Sand day: what happens?) | `ss_sl` |
+| The scoop does not bite, it slides on the sand (Sand day: what happens?) | `ss_sl` |
 | Bambu Studio asks what to do with the file (Printing: what happens?) | `sr_open` |
 | The first layer does not stick (Printing: what happens?) | `sr_lay` |
 | The thin rim lifts from the plate (Printing: what happens?) | `rp_rim` |
@@ -1624,7 +1624,7 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `sp_o2n` | Answer: Perhaps our sums are wrong. That is a good result | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:3 | Proving them wrong is a good result too. |
 |  |  | docs/next_version/test_days/GARDEN_DAY.md:72 | Never leave a pull out because its number looks odd. |
 |  |  | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:122 | Do not change the prediction afterwards. |
-|  |  | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:124 | Fewer than 5 rounds: no verdict. |
+|  |  | docs/next_version/test_days/GARDEN_DAY.md:7 | after 12 rounds the program works out |
 | `sp_wh` | Answer: Cord slack. This piece is finished | docs/safety/SMALL_TESTS_CARD.md:46 | **White plastic, a crack, a fraying cord, a strange sound:** cord slack, write down the kilos. |
 |  |  | docs/next_version/test_days/GARDEN_DAY.md:70 | when a piece breaks and no spare is left |
 |  |  | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:18 | There you **stop pulling**. |
@@ -1700,8 +1700,12 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `ss_tip` | Answer: Stop the pull. Is it dug in deep enough? | docs/next_version/test_cart/BUILD_SHEET.pdf page 1 | on hard ground at 3.5 kg (2 kg cart), 5.5 (3 kg), 9 (5 kg). The 2 kg cart in sand: 6 kg. |
 |  |  | docs/next_version/test_cart/BUILD_SHEET.pdf page 1 | Tie the cord into the hole under the front edge. Pull level. |
 |  |  | docs/next_version/which_ground/SAND_DAY.pdf page 1 | or when the rear wheels lift |
-| `ss_sl` | Answer: It slides: write 0. That is a result | docs/next_version/test_days/SAND_DAY_PLAN.md:46 | It only slides: 0. |
-|  |  | docs/next_version/test_days/SAND_DAY_PLAN.md:14 | pull threads and blobs off the front edges, no filing. As thick as three sheets of paper? Tape on coins: 10 g near the nose, 5 g on each side of the line end. |
+| `ss_sl` | Answer: The scoop does not bite: look at four things | docs/next_version/scoop_tips/COINS.md:5 | **Tape 120 g of coins flat on top of the blade, 60 g on each side of the arm, in stacks of two, right against the bar at the rear edge. The same coins left and right.** |
+|  |  | docs/next_version/scoop_tips/COINS.md:37 | 4 g of difference do not matter, 10 g already do when all is bad, 20 g always. |
+|  |  | docs/next_version/scoop_tips/COINS.md:11 | **No tape and no coin at the two front edges.** |
+|  |  | docs/next_version/scoop_tips/COINS.md:12 | The 10 g near the nose and the 5 g on each side of the line end stay. |
+|  |  | docs/next_version/scoop_tips/COINS.md:51 | **So do not sharpen, take coins.** |
+|  |  | docs/next_version/test_days/SAND_DAY_PLAN.md:46 | It only slides: 0. |
 |  |  | docs/next_version/test_days/SAND_DAY_PLAN.md:53 | Never drop or throw the scoop |
 | `sr_open` | Answer: Choose Open as project | base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf page 1 | Never "Import geometry only": that throws the settings away. |
 |  |  | base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf page 1 | Do not press Arrange or Auto orient, do not sync the filaments. |

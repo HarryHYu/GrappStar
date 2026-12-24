@@ -58,6 +58,10 @@ function days(a,b){return Math.round(ymd(b)-ymd(a))}function when(n){return n==0
 var T={};D.tasks.forEach(function(t){T["t:"+t.id]=t});T["t:drill"]=D.drill;D.prints.forEach(function(p){T["p:"+p.id]=p});
 /* answers after a test (drops, sand1): S["a:"+job]. The scoop falls away when one of them says so: then its prints, the drops and the scoop part of the second sand morning go */
 function ans(j){return D.ask[j].a.filter(function(x){return x.k==S["a:"+j]})[0]}
+function nosand(){return Object.keys(D.ask).some(function(j){var x=ans(j);return x&&x.sand===0})}
+/* no adult today, no plans today: said once, until midnight */
+function today_(k){return S[k]==iso(new Date())}
+function grown(t){return t.gate||t.spot||t.adult||t.who=="An adult"}
 function noscoop(){return Object.keys(D.ask).some(function(j){var x=ans(j);return x&&x.scoop===0})}
 /* the ribs wait until after the hand-in: without the scoop there is no second sand morning before it */
 function noribs(){return noscoop()&&new Date()<dat("diamond")}
@@ -84,19 +88,21 @@ function starts(t){var n=iso(new Date()),L=D.plan.filter(function(p){return p.jo
 function tomorrow(t){var n=iso(new Date(+new Date()+864e5));if(/^garden/.test(t.id)&&n<="2027-01-03"&&!missing(t).filter(function(k){return k!="t:plans"}).length&&!done("t:"+t.id)&&D.plan.some(function(p){return p.job==t.id&&p.days[1]<n}))return true;return D.plan.some(function(p){return p.job==t.id&&mine(p)&&p.days[0]<=n&&n<=p.days[1]})}
 /* why not now: "" = now is fine */
 function notnow(t){var h=hour(new Date());if(inside&&(t.am||t.out&&!t.bucket))return"Outside. You said: only inside today.";if(t.am)return h>=4&&h<8?"":D.am;if(t.out&&!t.bucket)return h>=6&&h<10||h>=16&&h<20?"":D.out;return""}
-function open_(t){if(!mine(t)||after_(t.id)||done("t:"+t.id)||t.until&&new Date()>=dat(t.until))return false;if(t.id=="film")return which()=="diamond"?starts(t):new Date()>=dat("conrad");if(t.id=="drill")return!S.door&&!rests();if(t.id=="sign"&&S.door||t.id=="sandq"&&done("t:sand1")||t.id=="drops"&&noscoop()||t.id=="sand2"&&noribs())return false;return fits(t)&&(!t.start||starts(t))}
+function open_(t){if(!mine(t)||after_(t.id)||done("t:"+t.id)||t.until&&new Date()>=dat(t.until))return false;if(t.id=="film")return which()=="diamond"?starts(t):new Date()>=dat("conrad");if(t.id=="drill")return!S.door&&!rests();if(t.id=="sign"&&S.door||t.id=="sandq"&&done("t:sand1")||t.id=="drops"&&noscoop()||/^(drops|sand1|sand2)$/.test(t.id)&&nosand()||t.id=="plans"&&today_("plansno")||today_("noadult")&&grown(t)&&jump!=t.id||t.id=="garden2"&&today_("gday")&&hour(new Date())<15||t.id=="sand2"&&noribs())return false;return fits(t)&&(!t.start||starts(t))}
 function jobs(){
- var k=DAY.indexOf(size),L=[D.drill].concat(D.tasks).filter(open_).filter(function(t){return DAY.indexOf(t.size)<=k}),now=[],late=[],shut=[];
+ var k=DAY.indexOf(size),L=[D.drill].concat(D.tasks).filter(open_).filter(function(t){return DAY.indexOf(t.size)<=k||t.also==size}),now=[],late=[],shut=[];
  function here(t){return t.size==size||t.also==size}
- function rank(t){var p=plan(t),end=t.ends&&dat(t.ends)-new Date()<3*864e5;
+ function rank(t){var x=rank0(t);return t.out&&!done("t:plans")&&D.tasks.some(function(g){return/^garden/.test(g.id)&&plan(g)&&!done("t:"+g.id)})?x+20:x}
+ function rank0(t){var p=plan(t),end=t.ends&&dat(t.ends)-new Date()<3*864e5;
   if(size=="10")return t.id=="mail"?0:t.id=="adult"||t.id=="plans"?.5:t.id=="go"||t.id=="chand"?1:t.id=="sign"?2:5;
   if(p&&t.am&&!notnow(t))return-1;if(end)return 0;if(t.id=="chand"&&p)return.5;if(t.size=="10")return 9;if(t.id=="drill")return S.part&&S.partday==iso(new Date())?9.5:1;if(p&&t.am)return 2;if(t.am&&!notnow(t)&&/garden/.test(t.id))return 3;if(p)return 4;if(t.ends)return 5;if(t.am&&!notnow(t))return 6;return here(t)?7:8}
  L.map(function(t,i){return[rank(t),i,t]}).sort(function(a,b){return a[0]-b[0]||a[1]-b[1]}).forEach(function(x){var t=x[2];if(missing(t).length){if(here(t)||t.am)shut.push(t)}else if(notnow(t))late.push(t);else now.push(t)});return{now:now,late:late,shut:shut}}
 function pagelink(t){var w=t.page=="pull"?"Garden pull test":"Small tests",u=D.pages[t.page];return u?link("Type the numbers here: "+w,u):t.page=="pull"?el("p","dim","The link to the phone page Garden pull test is in your calendar page."):null}
 function job(t){
  var c=el("div","card top");c.dataset.task=t.id;if(t.id=="drill")c.id="drill";c.append(el("h3","big",t.t),chips(t));
+ if((t.id=="drill"||t.id=="again"||t.id=="ends")&&!done("t:plans"))c.append(el("p","warn",D.shallow));
  if(t.pic)c.append(img(t.pic,"Picture: "+t.t));if(t.ends){var E=new Date(D.dates.filter(function(d){return d.id==t.ends})[0].at),B=new Date(D.dates.filter(function(d){return d.id==t.ends})[0].handin+"T12:00+11:00"),F={weekday:"long",day:"numeric",month:"long"};c.append(el("p","","Ends "+sy(E,F)+", "+clock(E)+". <b>Hand in on "+sy(B,F)+".</b>"))}
- if(t.gate&&!adult[t.id]){c.append(el("p","","<b>Is an adult with you now, for the whole time?</b> Without one this job does not start."));var g=el("div","ans"),y=btn("","Yes, and stays",function(){adult[t.id]=1;drawDo()}),n=btn("","No",function(){adult[t.id]=0;drawDo();$("alone").scrollIntoView({block:"nearest"})});y.dataset.gate="yes";n.dataset.gate="no";g.append(y,n);c.append(g);if(adult[t.id]===0){var w=el("div","warn","<b>Stop.</b> "+t.alone);w.id="alone";if(t.alone2){var q=el("ul");t.alone2.forEach(function(x){q.append(el("li","",x))});w.append(q)}c.append(w)}return c}
+ if(t.gate&&!adult[t.id]){c.append(el("p","","<b>Is an adult with you now, for the whole time?</b> Without one this job does not start."));var g=el("div","ans"),y=btn("","Yes, and stays",function(){adult[t.id]=1;delete S.noadult;save();drawDo()}),n=btn("","No",function(){adult[t.id]=0;S.noadult=iso(new Date());save();jump=t.id;drawDo();$("alone").scrollIntoView({block:"nearest"})});y.dataset.gate="yes";n.dataset.gate="no";g.append(y,n);c.append(g);if(adult[t.id]===0){var w=el("div","warn","<b>Stop.</b> "+t.alone);w.id="alone";if(t.alone2){var q=el("ul");t.alone2.forEach(function(x){q.append(el("li","",x))});w.append(q)}c.append(w)}return c}
  var hot=t.bucket&&notnow({out:1});if(t.spot)c.append(el("p","",(hot?D.spot+".":"An adult shows the spot.")+" Nobody digs where cables or pipes may lie."));
  if(hot)c.append(el("p","warn",D.out+" Now only with the bucket."));
  if(t.id=="dart"&&(!done("t:thumb")||!done("t:body"))){var f=el("div","warn","<b>First, while the parts are loose, five minutes each:</b>");["thumb","body"].forEach(function(k){if(!done("t:"+k)){var b=btn("tick",T["t:"+k].t,function(){jump=k;drawDo();top_()});b.dataset.jump=k;b.style.cssText="width:100%;margin-top:8px";f.append(b)}});c.append(f)}
@@ -104,13 +110,21 @@ function job(t){
  more("When to stop, all of it",t.stop).dataset.more="stop";more("What to write, and where exactly",t.put,t.page?pagelink(t):null).dataset.more="put";
  var s=el("div","sheets");t.sheets.forEach(function(x){s.append(link(x[0],x[1]))});if(/chat/.test(t.put1))s.append(el("p","dim",D.chat));c.append(s);
  if(t.id=="drill"&&S.part)c.insertBefore(el("p","warn",S.part=="toodry"?"<b>Go on:</b> the three tries with 1 kg again, on the watered spot.":S.part=="partbed"?"<b>Go on:</b> only the lines of loose soil on page 4 are missing. A bucket under a roof will do.":"<b>Go on:</b> only the empty lines of page 4 are missing."),c.children[2]);
- var f=el("div","foot");f.append(el("p","stop1","STOP: "+t.stop1),el("p","put1","<b>Write down:</b> "+t.put1),t.id=="drill"?btn("done","Finished, or stopping for today",function(){fin=S.fin||["a"];drawDo();top_()}):btn("done","Done",function(){if(D.ask[t.id]){asking=t.id;picked=null;drawDo();top_();return}if(!jump)at=0;jump=null;last="t:"+t.id;put(last,1);top_()}));c.append(f);return c}
+ if(t.id=="plans"){var ny=btn("next2","Not yet",function(){S.plansno=iso(new Date());at=0;jump=null;save();draw();top_()});ny.id="notyet";c.append(ny)}else if(t.spot&&!today_("noadult")){var na=btn("tick","No adult today",function(){S.noadult=iso(new Date());at=0;jump=null;save();draw();top_()});na.id="noadult";c.append(na)}
+ var f=el("div","foot");f.append(el("p","stop1","STOP: "+t.stop1),el("p","put1","<b>Write down:</b> "+t.put1),t.id=="drill"?btn("done","Finished, or stopping for today",function(){fin=S.fin||["a"];drawDo();top_()}):btn("done","Done",function(){if(D.ask[t.id]){asking=t.id;picked=null;drawDo();top_();return}if(!jump)at=0;jump=null;last="t:"+t.id;if(/^garden/.test(t.id))S.gday=iso(new Date());put(last,1);top_()}));c.append(f);return c}
 function noplans(){return D.plans[0]+D.plans[done("t:adult")?2:1]+D.plans[3]}
 var last=null,told=false;function tells(){return[D.drill].concat(D.tasks).filter(function(t){return mine(t)&&!done("t:"+t.id)&&fits(t)&&!missing(t).filter(function(k){return k[0]=="t"}).length&&!(t.id=="drops"&&noscoop())}).sort(function(a,b){function r(t){return plan(t)?0:t.am?1:2}return r(a)-r(b)})}
 /* the drill test ended with dry ground: S.wet = the evening of the water. The job rests until two days later */
 function rests(){return S.part=="toodry"&&(!S.wet||iso(new Date())<two())}
 function two(){return iso(new Date(ymd(new Date(S.wet+"T12:00+11:00"))*864e5+2*864e5))}
 function dryline(l){if(S.part!="toodry"||S.door||fin||asking)return;var e=el("p","warn lead");if(!S.wet){e.innerHTML="<b>The drill test:</b> "+D.toodry+" ";var b=btn("tick","I watered it today",function(){S.wet=iso(new Date());save();draw();top_()});b.id="wet";e.append(b)}else if(rests()){e.innerHTML="<b>The drill test:</b> the spot is watered. Try again on "+sy(new Date(two()+"T12:00+11:00"),{weekday:"long",day:"numeric",month:"long"})+"."}else return;l.append(e)}
+/* one line in the evening: what comes tomorrow; the kilos of this morning; no adult today */
+function evening(l){if(fin||asking||told||jump)return;var h=hour(new Date());
+ if(today_("noadult")){var a=el("p","warn lead","<b>No adult today:</b> only jobs that you can do without one. ");var b=btn("tick","An adult is here now",function(){delete S.noadult;at=0;save();draw();top_()});b.id="adulthere";a.append(b);l.append(a)}
+ if(h<17)return;if(today_("gday"))l.append(el("p","warn lead",D.kilos));
+ if(D.tasks.some(function(t){return/^(garden|sand)/.test(t.id)&&open_(t)&&tomorrow(t)}))return;
+ var n=iso(new Date(+new Date()+864e5)),ok=function(t){return t&&mine(t)&&!done("t:"+t.id)&&fits(t)&&!missing(t).length&&!(t.id=="drill"&&(S.door||rests()))&&!(nosand()&&/^(drops|sand)/.test(t.id))},A=D.plan.filter(function(p){return mine(p)&&p.days[0]<=n&&n<=p.days[1]&&p.job!="mail"}).map(function(p){return T["t:"+p.job]}).filter(ok),t=A[0]||[T["t:dart"],T["t:again"]].filter(ok)[0];
+ var e=el("p","dim lead","<b>Tomorrow:</b> "+(t?t.t:"nothing fixed. A free day is fine")+".");e.id="tomorrow";l.append(e)}
 /* the answer of a test: one question, then what it means */
 var asking=null,picked=null;
 function askcard(){var j=asking,n=D.ask[j],c=el("div","card top");c.dataset.ask=j;
@@ -138,10 +152,10 @@ function drawDo(){
  /* the day of a NO: three lines and a button before everything else, also before the question for the time. Two of three tired readers had not found them behind it */
  if(S.door=="no"&&!S.noread&&!done("t:again")&&!jump&&!fin&&!asking&&!told&&!$("do").hidden){$("ask").hidden=$("first").hidden=true;g.style.display="none";var nc=el("div","card top");nc.id="nocard";nc.append(el("h3","big",D.no.t));D.no.say.forEach(function(x){nc.append(el("p","",x))});var ng=btn("done",D.no.go,function(){S.noread=1;save();size=size||"2h";jump="again";drawDo();top_()});var n2=el("small","",D.no.go2);n2.style.cssText="display:block;font-weight:400";ng.append(n2);nc.append(ng);var nr=btn("tick",D.no.rest,function(){S.noread=1;save();drawDo();top_()});nr.style.marginTop="12px";nc.append(nr);l.append(nc);return}
  /* a job that is done but not on the screen now (another hour, another length, not its day): it can be told here */
- if(told){var tc=el("div","card top");tc.id="told";tc.append(el("h3","big","What did you do?"));var td=el("div","doors");queue().slice(0,4).forEach(function(p){var b=btn("","Printed: "+p.t,function(){told=false;last="p:"+p.id;put(last,1);top_()});b.dataset.printed=p.id;td.append(b)});tells().forEach(function(t){var b=btn("",t.t,function(){told=false;if(t.id=="drill"){size=size||"2h";fin=S.fin||["a"]}else if(D.ask[t.id]){size=size||"2h";asking=t.id;picked=null}else{at=0;jump=null;last="t:"+t.id;S[last]=1;save();draw();top_();return}drawDo();top_()});b.dataset.tell=t.id;td.append(b)});tc.append(td);var tb=btn("tick","Back",function(){told=false;drawDo();top_()});tb.style.marginTop="12px";tc.append(tb);l.append(tc);return}
+ if(told){var tc=el("div","card top");tc.id="told";tc.append(el("h3","big","What did you do?"));var td=el("div","doors");queue().slice(0,4).forEach(function(p){var b=btn("","Printed: "+p.t,function(){told=false;last="p:"+p.id;put(last,1);top_()});b.dataset.printed=p.id;td.append(b)});tells().forEach(function(t){var b=btn("",t.t,function(){told=false;if(t.id=="drill"){size=size||"2h";fin=S.fin||["a"]}else if(D.ask[t.id]){size=size||"2h";asking=t.id;picked=null}else{at=0;jump=null;last="t:"+t.id;S[last]=1;if(/^garden/.test(t.id))S.gday=iso(new Date());save();draw();top_();return}drawDo();top_()});b.dataset.tell=t.id;td.append(b)});tc.append(td);var tb=btn("tick","Back",function(){told=false;drawDo();top_()});tb.style.marginTop="12px";tc.append(tb);l.append(tc);return}
  if(!fin&&!asking){var dd=btn("tick","I did a job or a print. Tell the page",function(){told=true;fin=asking=picked=null;drawDo();top_()});dd.id="didit";l.append(dd)}
- if(S.fin&&!S.door&&S.fin.every(function(k){return D.fin[k]})&&!jump&&!fin&&!asking){var hf=btn("first1","<b>Half finished:</b> the questions about your drill",function(){size=size||"2h";fin=S.fin.slice();drawDo();top_()});hf.id="half";l.append(hf)}
- dryline(l);
+ if(S.fin&&!S.door&&S.fin.every(function(k){return D.fin[k]})&&!jump&&!fin&&!asking){var hf=btn("first1",D.fin[S.fin[S.fin.length-1]].q?"<b>Half finished:</b> the questions about your drill":"<b>Your drill result:</b> photo sent?",function(){size=size||"2h";fin=S.fin.slice();drawDo();top_()});hf.id="half";l.append(hf)}
+ dryline(l);evening(l);
  if(!size)return;
  var J=jobs();if(at>=J.now.length)at=0;var t=jump?T["t:"+jump]:J.now[at];cur=t;
  var i=btn("tick","Rain, or 35 degrees: only inside",function(){inside=!inside;at=0;drawDo()});i.id="inside";i.setAttribute("aria-pressed",inside);
@@ -156,7 +170,7 @@ function drawDo(){
  if(!done("t:plans")&&D.tasks.some(function(x){return/garden/.test(x.id)&&plan(x)&&!done("t:"+x.id)})&&hour(new Date())<15&&!jump)l.append(el("p","warn lead","<b>No garden today.</b> "+noplans()));
  /* two evenings before the first garden day */
  if(!jump&&!done("t:garden1")&&hour(new Date())>=15&&D.plan.some(function(p){return p.job=="garden1"&&mine(p)&&p.days[0]==iso(new Date(+new Date()+2*864e5))}))l.append(el("p","warn lead",D.water));
- var AM=hour(new Date())>=15?D.tasks.filter(function(t){return t.am&&open_(t)&&(tomorrow(t)||size=="day")}).sort(function(a,b){return(tomorrow(b)?1:0)-(tomorrow(a)?1:0)}):[],G=AM.filter(function(t){return!missing(t).length})[0];if(!G&&AM.some(function(t){return tomorrow(t)&&missing(t).indexOf("t:plans")>=0}))l.append(el("p","warn lead","<b>Garden tomorrow?</b> "+noplans()));function eve(){if(!G)return;var e=el("p","warn"+(tomorrow(G)?" lead":""),"<b>Tomorrow at 6?</b> "+G.t+". "+D.am+" "),x=G.sheets.filter(function(x){return/step_by_step/.test(x[1])})[0];if(x)e.append(link("Tonight: "+x[0],x[1]));l.append(e)}if(G&&tomorrow(G)&&!jump)eve();
+ var AM=hour(new Date())>=15?D.tasks.filter(function(t){return t.am&&open_(t)&&(tomorrow(t)||size=="day")}).sort(function(a,b){return(tomorrow(b)?1:0)-(tomorrow(a)?1:0)}):[],G=AM.filter(function(t){return!missing(t).length})[0];if(!G&&AM.some(function(t){return tomorrow(t)&&missing(t).indexOf("t:plans")>=0}))l.append(el("p","warn lead","<b>Garden tomorrow?</b> "+noplans()));function eve(){if(!G)return;var e=el("p","warn"+(tomorrow(G)?" lead":""),"<b>Tomorrow at 6?</b> "+G.t+". "+D.am+" "),x=G.sheets.filter(function(x){return/step_by_step/.test(x[1])})[0];if(x)e.append(link("Tonight: "+x[0],x[1]));e.append(" That is enough for tonight.");l.append(e)}if(G&&tomorrow(G)&&!jump)eve();
  if(P&&P.id==T01())free();
  /* rain: above the job when the job, or the plan of today, is outside */
  var gd=D.tasks.some(function(x){return x.am&&plan(x)&&!done("t:"+x.id)});if(inside){i.textContent="Outside again";var ra=el("p","warn lead","<b>Only inside jobs now.</b> "+(gd?"The garden moves to the next morning without rain. ":""));ra.append(i);l.append(ra)}else if(gd||t&&t.am){i.className="tick lead";l.append(i)}else if(t&&t.out)l.append(i);
@@ -188,9 +202,9 @@ function now(p){if(done("p:"+p.id)||after_(p.id))return false;if(p.id=="spares_0
 /* two zips: the first week, and all the rest */
 function zip(p){return D.zips[p.first?0:1]}
 function how(p){var o=el("div");o.append(el("p","",p.say),el("p","","<b>"+hm(p.min)+"</b>, "+p.g+" g, "+p.pl),el("p","",ready(p)));if(!p.newer)o.append(el("p","",D.printhow.replace("{f}",p.file).replace("{z}",zip(p).split("/").pop()).replace("{d}",!p.first&&p.dir?" (in the folder "+p.dir.split("/").join(", then ")+")":"")));var s=el("div","sheets");if(!p.newer)s.append(link(zip(p).split("/").pop(),zip(p)));if(p.newer)o.append(el("p","warn","Take this file, not the one in the print folder: a printed dummy battery or another piece is new in it."));s.append(link("The file: "+p.file,p.path));o.append(s,btn("done","Printed",function(){put("p:"+p.id,1)}));return o}
-function gone(p){return/_scoop_sharp$/.test(p.id)&&noscoop()}
+function gone(p){return nosand()&&D.cart.some(function(x){return x.id==p.id})||/_scoop_sharp$/.test(p.id)&&noscoop()}
 /* the prints of the sand days, each in its time */
-function sandprints(){return D.cart.filter(function(x){x.p=D.prints.filter(function(p){return p.id==x.id})[0];return!done("p:"+x.id)&&iso(new Date())>=x.start[which()]&&!done("t:"+x.job)&&(!x.need||ans(x.need))&&!gone(x.p)})}
+function sandprints(){return D.cart.filter(function(x){x.p=D.prints.filter(function(p){return p.id==x.id})[0];return!nosand()&&!done("p:"+x.id)&&iso(new Date())>=x.start[which()]&&!done("t:"+x.job)&&(!x.need||ans(x.need))&&!gone(x.p)})}
 function queue(){var A=D.prints.filter(now),e=A.filter(function(p){return p.id=="four_drill_ends"});if(e.length){var g1=A.filter(function(p){return p.id==T01()});/* the garden pieces first, as in the box on top */A=g1.concat(e,A.filter(function(p){return p!=e[0]&&p!=g1[0]}))}/* the plate with wheels and scoops left the plan: last, should it come back */var f=A.filter(function(p){return p.id=="wheels_and_scoops"});return A.filter(function(p){return p.id!="wheels_and_scoops"}).concat(f)}
 function drawPrint(){
  var o=$("plates"),A=queue();o.innerHTML="";

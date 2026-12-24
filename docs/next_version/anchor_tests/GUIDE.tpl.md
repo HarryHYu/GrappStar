@@ -10,8 +10,8 @@
 
 <img src="img/plate.png" width="215" align="right" style="float:right;margin:0 0 4pt 8pt" alt="The plate">
 
-- **First: 01a_garden_first_three.3mf** (thick stick, long screw, middle stick), about **2.9 hours, 110 g**. It is all you need for both garden mornings. **Print it twice:** without spares one crack ends the day.
-- **Later: 01b_garden_other_six.3mf**, about **2.9 hours, 95 g**. All in one instead: GARDEN_PULL_TEST_plate_PLA.3mf (picture), it should say about **{{HSOLID}} hours and {{GSOLID}} g**.
+- **First: 01a_garden_first_three.3mf** (thick stick, long screw, middle stick), about **2 h 52, 110 g**. It is all you need for both garden mornings. **Print it twice:** without spares one crack ends the day.
+- **Later: 01b_garden_other_six.3mf**, about **2 h 58, 95 g**. All in one instead: GARDEN_PULL_TEST_plate_PLA.3mf (picture), it should say about **{{HSOLID}} hours and {{GSOLID}} g**.
 - **Every setting is inside.** Drag the file into Bambu Studio, choose **Open as project**, change nothing, turn nothing.
 - Inside are: plain PLA, 0.4 nozzle, layers **0.28 mm**, **4 walls**, 100 % full, **brim 5 mm**, **no supports**, textured plate (another plate? choose yours).
 - Faster, but weaker: **15 % grid** for all nine pieces, that is **{{HOURS}} hours and {{GRAMS}} g**. The stop numbers stay the same. Never mix the two in one test.

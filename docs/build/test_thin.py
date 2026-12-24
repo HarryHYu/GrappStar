@@ -71,10 +71,11 @@ def test_the_short_forms_are_enough_for_the_programs(tmp_path):
 
 
 def test_the_table_for_the_helpers_push(m):
-    """page 11 instead of the formula: every cell is 4 x (S - D) / D, grey where the helper pushes the cart"""
-    b = pages.PAGES[10]["body"]; t = b[b.index("S minus D<th>"):b.index("</table>", b.index("S minus D<th>"))]; D = [float(x) for x in re.findall(r"<th>D ~([\d.]+)~", t)]; rows = re.findall(r"<tr><th>~([\d.]+)~((?:<td[^>]*>~[\d.]+~)+)", t); assert len(D) == 8 and len(rows) == 6
+    """page 11 instead of sums: every cell is 4 x (S - D) / D, half way to our guess 0.7, and "again" where the helper pushes the cart. The sheet and scripts/after_a_test.py say the same"""
+    b = pages.PAGES[10]["body"]; t = b[b.index("S minus D<th>"):b.index("</table>", b.index("S minus D<th>"))]; D = [float(x) for x in re.findall(r"<th>D ~([\d.]+)~", t)]; rows = re.findall(r"<tr><th>~([\d.]+)~((?:<td[^>]*>~?[\w.]+~?)+)", t); assert len(D) == 8 and len(rows) == 6
     for x, c in rows:
-        for d, (g, v) in zip(D, re.findall(r"<td([^>]*)>~([\d.]+)~", c)): w = 4 * float(x) / d; assert abs(float(v) - w) < .0501 and bool(g) == (float(v) > 1.3), (x, d, v)
+        C = re.findall(r"<td[^>]*>~?([\w.]+)~?", c); assert len(C) == 8
+        for d, v in zip(D, C): w = 4 * float(x) / d; assert v == "again" if w >= 1.35 else abs(float(v) - (w + .7) / 2) < .0501, (x, d, v)
 
 
 def test_the_garden_order_is_printed_once_and_the_same():

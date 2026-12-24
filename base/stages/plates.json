@@ -493,7 +493,7 @@
   },
   "4b_rails": {
    "material": "PLA",
-   "time_h": 18.04,
+   "time_h": 18.05,
    "grams": 558.7,
    "infill": "100 %",
    "layer": "0.2 mm",

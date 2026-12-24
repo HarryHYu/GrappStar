@@ -8,10 +8,11 @@ H = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [H, os.path.join(
 sys.path.append(os.path.join(H, "../../build")); from make_student_set import where          # how a sheet is named: folder and file
 import attack as A; from attack import R, ROOT; from settings_inside import add; from sign import sign
 import numpy as np
+sys.path.append(os.path.join(H, "first_week")); import first_week as FW          # the small zip: its page and two sheets
 OUT = os.path.join(H, "print_these_next"); PAGE = "00_READ_THIS_FIRST.pdf"; ZIP = os.path.join(H, "Print_these_next.zip")
 N, RD, DART = "docs/next_version/", "base/print_sets/ready/", "kedge/pack_v39/print_now/ready/"
-MADE = "26 December 2026"          # change it with every zip that goes out: the only way to tell two of them apart on a computer
-TOP = "Print these next, 26 December/"          # the folder a Mac makes from the zip
+MADE = "24 December 2026, 5 pm"          # change it with every zip that goes out: the only way to tell two of them apart on a computer
+TOP = "Print these next, 24 December 5 pm/"          # the folder a Mac makes from the zip
 LATER = "after_15_January"; DOOR = "wait/only_after_the_drill_test_"; KEYS_FIT, DRY = LATER + "/when_the_four_bearing_pieces_fit", LATER + "/when_the_black_roll_dried_12_hours"
 GP = N + "anchor_tests/GARDEN_PULL_TEST_plate_PLA.3mf"; THREE = "#thick_stick,long_screw,middle_stick"; SIX = "#wide_screw,thin_stick,dart_drill,plate,flat_plough,folded_plough"          # behind the #: only these pieces of the file, each where it stands
 # Three groups (docs/review/attack_beginner/DOES_IT_DECIDE.md): the folder says which. "" = the first two weeks, wait/ = only after a result, after_15_January/ = nothing before the hand-in needs it.
@@ -48,7 +49,13 @@ def wider(f, mm, names):
 sha = lambda f: hashlib.sha256(open(f, "rb").read()).hexdigest()
 WORD = "zero one two three four five six seven eight nine ten eleven twelve".split()
 SHEETS = [("Small_dart_plate.pdf", "kedge/pack_v39/print_now/TRY_TODAY_small_plate.pdf"), ("Small_screw.pdf", N + "set_before/machine/FIRST_HOUR.pdf"), ("Ten_drops.pdf", N + "which_way/DOES_IT_DIG_IN.pdf"), ("Drill_guide.pdf", N + "drill_bite/BITE_TEST.pdf"), ("Test_cart.pdf", N + "test_cart/BUILD_SHEET.pdf"), ("Ribs_for_the_wheels.pdf", N + "wheels_first/rib_ring/RIB_RING.pdf"), ("Take_the_supports_off.pdf", N + "faster_print/supports/TAKE_THE_SUPPORTS_OFF.pdf"), ("What_it_should_look_like.pdf", N + "faster_print/look/WHAT_IT_SHOULD_LOOK_LIKE.pdf"), ("White_card_on_paper.pdf", "base/stages/0_measuring_card/measuring_card_paper.pdf"),
-          ("The_dart_in_one_evening.pdf", "docs/build/dart_one_evening/DART_ONE_EVENING.pdf"), ("Second_evening_ask_the_dart.pdf", "docs/build/dart_one_evening/SECOND_EVENING.pdf"), ("PULL_WITHOUT_A_SCALE.pdf", "docs/build/HAVE_IT/PULL_WITHOUT_A_SCALE.pdf"), ("PULL_IT_THERE.pdf", N + "drill_bite/PULL_IT_THERE.pdf"), ("EXPECT.pdf", N + "drill_bite/expect/EXPECT.pdf")]
+          ("The_dart_in_one_evening.pdf", "docs/build/dart_one_evening/DART_ONE_EVENING.pdf"), ("Second_evening_ask_the_dart.pdf", "docs/build/dart_one_evening/SECOND_EVENING.pdf"), ("PULL_WITHOUT_A_SCALE.pdf", "docs/build/HAVE_IT/PULL_WITHOUT_A_SCALE.pdf"), ("PULL_IT_THERE.pdf", N + "drill_bite/PULL_IT_THERE.pdf"), ("EXPECT.pdf", N + "drill_bite/expect/EXPECT.pdf"),
+          ("Drill_test.pdf", N + "faster_print/first_week/Drill_test.pdf"), ("Garden_pull.pdf", N + "faster_print/first_week/Garden_pull.pdf")]
+# The small download, First_week.zip: the plates of the first group (folder "") and these sheets. Everything else lies only in the big one
+SMALL = "Drill_test.pdf Small_screw.pdf Garden_pull.pdf Take_the_supports_off.pdf PULL_WITHOUT_A_SCALE.pdf".split(); ZIP_SMALL = os.path.join(H, "First_week.zip"); TOP_SMALL = "First week, " + TOP.split(", ")[1]
+def content(P):
+    """THE list: (name in the zip, file on the disk, does it also lie in the small zip). First come the two first pages, each in its own zip"""
+    return [(p["file"] if not p["folder"] else os.path.join(p["folder"], p["file"]), file(p), group(p) == 0) for p in P] + [("sheets/" + n, f"{OUT}/sheets/{n}", n in SMALL) for n, _ in SHEETS] + [(n, f, False) for n, f in spares()]
 def spares():
     """the folder spare_dart_pieces: made by spares/make.py, one page and the ready files, not in the order list"""
     d = os.path.join(H, "spares"); return [("spare_dart_pieces/00_THIS_BROKE.pdf", d + "/SPARE_PIECES.pdf")] + [("spare_dart_pieces/" + q["file"], f"{d}/ready/{q['file']}") for q in json.load(open(d + "/spares.json"))["files"]]
@@ -79,7 +86,7 @@ def rows(P):
 # The times in WRONG were read out of the program's own slices of 1a and 1b (Z heights and remaining minutes), the rescue times by slicing the pieces alone.
 # Piece after piece (print_sequence "by object") was tried on the whole plate: Bambu Studio refuses, eight of the nine are taller than the 32.8 mm under the head's rod.
 WRONG_FOR = "a3d69fe91d35854eb562766705c3c7f3fc8e8144f57c3d54a49007a06cc42838"
-WRONG = f"""<h1>If a print goes wrong</h1><p class=t style="border:1.5pt solid #000;padding:1mm 2mm"><b>{R.RULE}</b> Look after 20 minutes, after 1 hour, then every hour. Nothing near the printer that burns, and it does not stand in the way out. <b>Big</b> means more than 4 hours. 01a may start until 7 in the evening.</p><p class=t>Written for the first file, 01a, which ends after 2 h 50. Let the plate cool before you take pieces off. <b>How it should look</b> after 20 minutes, after 1 hour and at the end: What_it_should_look_like in the folder sheets. <b>The very first layer:</b> its last page.</p>
+WRONG = f"""<h1>If a print goes wrong</h1><p class=t style="border:1.5pt solid #000;padding:1mm 2mm"><b>{R.RULE}</b> Look after 20 minutes, after 1 hour, then every hour. Nothing near the printer that burns, and it does not stand in the way out. <b>Big</b> means more than 4 hours. 01a may start until 7 in the evening.</p><p class=t>Written for the first file, 01a, which ends after 2 h 52. Let the plate cool before you take pieces off. <b>How it should look</b> after 20 minutes, after 1 hour and at the end: What_it_should_look_like in the folder sheets. <b>The very first layer:</b> its last page.</p>
 <table><tr><th>What</th><th>After 20 minutes: pieces 7 mm high</th><th>After 1 hour: pieces 3 cm high</th><th>At the end: 10 cm high</th></tr>
 <tr><td><b>The rim lifts</b></td><td>An edge curls up. Stop, wash the plate with dish soap, dry it, start again.</td><td>The piece stands firm? Let it run. It wobbles? Skip it.</td><td>A foot that is a little bent is fine. The stick must be straight.</td></tr>
 <tr><td><b>A stick falls over</b></td><td>Stop, wash the plate, start again.</td><td>One piece is gone or lies beside its place. The middle stick is the likeliest. Skip it.</td><td>The others are good. Print the missing one alone.</td></tr>
@@ -97,7 +104,7 @@ WRONG = f"""<h1>If a print goes wrong</h1><p class=t style="border:1.5pt solid #
 <tr><td><b>01a, middle stick</b></td><td>Not the main question (does the screw hold as much as the thick stick?). Only the second one: does the core alone hold?</td><td>A straight round rod of wood, <b>18 mm</b> thick, not more than 1 mm off. 10 cm long, the lowest 2 cm pointed, a line 8 cm from the tip, a small groove for the cord just above it. An adult helps with the saw. Stop at 15 kg here too. Write "wood" on the form.</td></tr>
 <tr><td><b>01a, thick stick</b></td><td>The main question.</td><td>The same, <b>25 mm</b> thick: some broom handles. Measure first. A branch is too crooked.</td></tr>
 <tr><td><b>01a, long screw</b></td><td>The garden test. Without it there is nothing to compare.</td><td>Nothing. A bought screw is thinner and would lose for that reason alone.</td></tr>
-<tr><td><b>01a, second time</b></td><td>Your spares: one crack ends the garden day.</td><td>Nothing. Go, and take great care.</td></tr>
+<tr><td><b>01a, second time</b></td><td>Your spares: one crack ends the garden day.</td><td>Nothing. You may go. One crack ends the day.</td></tr>
 <tr><td><b>02, screw and key</b></td><td>One free hour. Nothing you hand in waits for it.</td><td>Nothing. Do it later.</td></tr>
 <tr><td><b>03, white card</b></td><td>Nothing.</td><td>White_card_on_paper in the folder sheets. Print it at 100 percent. The line on it must be 100 mm long. It is not? Print it again, "fit to page" off.</td></tr></table>"""
 def hours(P):
@@ -106,12 +113,12 @@ def hours(P):
 def pages(P):
     """page 1 in the shape of a phone: tonight's print in five lines. Then ONE sheet with all prints in three groups, and one page about failed prints"""
     c = rows(P); T = {p["tag"]: p for p in P}; a = P[0]; h = '<!DOCTYPE html><meta charset=utf-8><title>Print these next</title><style>*{box-sizing:border-box;margin:0}body{font-family:"Liberation Sans",Arial;color:#000}'; H1, G1 = hours(P)
-    phone = h + f'''@page{{size:100mm 190mm;margin:6mm}}h1{{font-size:22pt;line-height:1.2}}img{{width:18mm;display:block;margin:0 auto}}p{{font-size:11pt;line-height:1.16;margin-top:1.6mm}}.f{{font:bold 13pt "Liberation Mono",monospace}}.s{{font-size:10pt;border-top:1pt solid #000;padding-top:2mm}}</style>
-<p style="font-size:9pt;margin:0">Made {MADE}. An older folder? Into the bin. What you printed stays good.</p><h1>Print this one first</h1><img src="data:image/png;base64,{a["picture"]}">
-<p class=s style="border:1.5pt solid #000;padding:1.5mm"><b>While it prints:</b> write to the Conrad organiser, a parent in copy: how much AI help is allowed? (Only Diamond: no mail.) <b>Away until 28 December?</b> An adult asks for the cable plans at byda.com.au today.</p>
-<p><b>Which:</b> <span class=f>{a["file"]}</span></p><p><b>How long:</b> about {a["minutes"] / 60:.1f} hours, {a["grams"]:.0f} g of PLA. <b>Start it between 7 am and 7 pm.</b> Later? Print {T["2"]["file"]} instead ({T["2"]["minutes"]} min), this one tomorrow.</p><p><b>What for:</b> {WORD[a["parts"]]} pieces to pull out of garden soil (sheets: {where('2')}). <b>Nothing goes into the ground before the cable plans are there and an adult has shown the place.</b></p>
-<p><b>How:</b> unzip, drag the file into Bambu Studio, <b>Open as project</b>, change nothing, slice, print. Only this: roll says Bambu PLA Basic? Choose it.</p><p><b>Over 30 degrees?</b> Front door open, top glass off.</p><p><b>Stop</b> when time or grams are more than a quarter off, photo into the chat. Only less time, with PLA Basic: fine. Trouble later: page 3.</p>
-<p class=s><b>{R.RULE}</b></p><p class=s style="border:0;padding:0">After it: <b>{T["2"]["file"]}</b>, <b>01a once more</b> (spares), <b>{T["3"]["file"]}</b>. Everything else waits. <b>The plastic dart you have:</b> build it now, sheet The_dart_in_one_evening. No battery in it, no shot.</p>'''
+    phone = h + f'''@page{{size:100mm 190mm;margin:5mm 6mm}}h1{{font-size:22pt;line-height:1.2}}img{{width:13mm;display:block;margin:0 auto}}p{{font-size:11pt;line-height:1.13;margin-top:1.3mm}}.f{{font:bold 13pt "Liberation Mono",monospace}}.s{{font-size:10pt;border-top:1pt solid #000;padding-top:2mm}}</style>
+<p style="font-size:9pt;margin:0">Made {MADE}. <b>This big folder is for later. Until 28 December take the small one, First_week.zip.</b> An older one? Into the bin.</p><h1>Print this one first</h1><img src="data:image/png;base64,{a["picture"]}">
+<p class=s style="border:1.5pt solid #000;padding:1.5mm"><b>While it prints:</b> write to the Conrad organiser, a parent in copy: how much AI help is allowed? (Only Diamond: no mail.) <b>Today, at home or away:</b> an adult sends a request for your garden at byda.com.au.</p>
+<p><b>Which:</b> <span class=f>{a["file"]}</span></p><p><b>How long:</b> {a["minutes"] // 60} h {a["minutes"] % 60:02d}, {a["grams"]:.0f} g of PLA. <b>Start it between 7 am and 7 pm.</b> Later? Print {T["2"]["file"]} instead ({T["2"]["minutes"]} min), this one tomorrow.</p><p><b>What for:</b> {WORD[a["parts"]]} pieces to pull out of garden soil (how: thin folder or phone page). <b>Nothing goes into the ground before the cable plans are there and an adult has shown the place.</b></p>
+<p><b>How:</b> unzip, drag the file into Bambu Studio, <b>Open as project</b>, change nothing, slice, print. Only this: roll says Bambu PLA Basic? Choose it.</p><p><b>Over 30 degrees?</b> Front door open, top glass off.</p><p><b>Stop</b> when time or grams are more than a quarter off, photo into the chat. Only less time, with PLA Basic: fine. Trouble: page 3.</p>
+<p class=s><b>{R.RULE.replace("Big prints start at 7 in the morning.", "Over 4 hours: start at 7 in the morning. This one is shorter.")}</b></p><p class=s style="border:0;padding:0">After it: <b>{T["2"]["file"]}</b>, <b>01a once more</b> (spares), <b>{T["3"]["file"]}</b>. More only when page 1 of the thin folder or the phone page names it. <b>The plastic dart you have:</b> build it now, sheet The_dart_in_one_evening. No battery in it, no shot.</p>'''
     A4 = h + '''@page{size:A4;margin:7mm 8mm 6mm}body{font-size:8.4pt;line-height:1.25}h1{font-size:16pt}.t{font-size:9pt;margin:1mm 0 2mm}</style>'''
     one = f'''<style>body{{font-size:8.2pt;line-height:1.13}}h1{{font-size:15pt}}.t{{font-size:8.6pt;margin:.6mm 0 .8mm}}h2{{font-size:10pt;margin-top:1.3mm}}h2 span{{font-weight:normal;font-size:8.4pt}}table{{border-collapse:collapse;width:100%;table-layout:fixed;margin-top:.5mm}}td{{border-top:.6pt solid #000;padding:.18mm 1.2mm;vertical-align:middle}}.i{{width:15mm;padding:0}}.i img{{max-width:14.5mm;max-height:11mm;display:block;margin:auto}}.a{{width:58mm;font-size:8.6pt}}.f{{font:6.4pt "Liberation Mono",monospace}}.first td{{font-size:9pt}}.first .a{{font-size:9.4pt}}.first .i img{{max-height:13mm}}</style>
 <h1>Print these next</h1><p class=t>In this order. Drag a file into Bambu Studio, choose <b>Open as project</b>, change nothing, slice, print. Every setting is inside, no supports. Main nozzle: the left one. Which roll? The file cannot know: read the label. <b>Time or grams more than a quarter off? Stop, send a photo.</b> The PLA label says Bambu PLA Basic? Choose that: up to a third less time is then right. All sheets named here are in the folder <b>sheets</b>. Times are calculated, nothing here has been printed yet.</p><p class=t><b>Enough on the roll?</b> Weigh it with its spool, take off an empty spool of the same kind (none? 300 g, a careful guess). Less left than the grams of the print plus 100? Take a fuller roll.</p>
@@ -153,8 +160,11 @@ def paper(P):
         subprocess.run(["pdfunite", *[f"{d}/{i}.pdf" for i in range(3)], f"{OUT}/{PAGE}"], check=True)
     os.makedirs(OUT + "/sheets", exist_ok=True); [os.remove(f"{OUT}/sheets/{f}") for f in os.listdir(OUT + "/sheets") if f not in dict(SHEETS)]; [shutil.copyfile(os.path.join(ROOT, f), f"{OUT}/sheets/{n}") for n, f in SHEETS]
     shutil.copyfile(f"{OUT}/{PAGE}", H + "/PRINT_THESE_NEXT.pdf")
-    with zipfile.ZipFile(ZIP, "w", zipfile.ZIP_DEFLATED) as z:
-        for a, f in [(PAGE, f"{OUT}/{PAGE}")] + [("sheets/" + n, f"{OUT}/sheets/{n}") for n, _ in SHEETS] + [(os.path.join(p["folder"], p["file"]), file(p)) for p in P] + spares(): z.writestr(zipfile.ZipInfo(TOP + a, (2026, 12, 24, 0, 0, 0)), open(f, "rb").read(), zipfile.ZIP_DEFLATED)
+    with tempfile.TemporaryDirectory() as d:
+        open(d + "/a.html", "w", encoding="utf-8").write(FW.first([p for p in P if group(p) == 0], MADE, R.RULE.replace(" Big prints start at 7 in the morning.", ""))); subprocess.run(["google-chrome", "--headless", "--no-sandbox", "--disable-gpu", "--no-pdf-header-footer", f"--print-to-pdf={H}/FIRST_WEEK.pdf", d + "/a.html"], check=True, capture_output=True); assert FW.pages(H + "/FIRST_WEEK.pdf") == 1, "the page of the small zip runs over"
+    for z_, top, one, small in ((ZIP, TOP, f"{OUT}/{PAGE}", False), (ZIP_SMALL, TOP_SMALL, H + "/FIRST_WEEK.pdf", True)):
+        with zipfile.ZipFile(z_, "w", zipfile.ZIP_DEFLATED) as z:
+            for a, f in [(PAGE, one)] + [(a, f) for a, f, s in content(P) if s or not small]: z.writestr(zipfile.ZipInfo(top + a, (2026, 12, 24, 0, 0, 0)), open(f, "rb").read(), zipfile.ZIP_DEFLATED)
 
 def said():
     """minutes and grams of every plate as the page says them, read out of the PDF"""
@@ -182,7 +192,11 @@ def quick():
     P = json.load(open(OUT + "/list.json"))["plates"]; S = said(); bad = []
     if sorted(S) != sorted(TAG): bad.append(f"the page names plates {sorted(S)}")
     drawn = {q["tag"]: q["sha256"] for q in json.load(open(H + "/look/look.json"))}; bad += [p["file"] + ": the pictures of look/ are older, run look/make.py, then page" for p in P if p["tag"] in drawn and drawn[p["tag"]] != p["sha256"]]
-    with zipfile.ZipFile(ZIP) as z:
+    if json.load(open(H + "/first_week/sources.json")) != FW.sources(): bad.append("a paper behind Drill_test or Garden_pull has changed: run first_week/first_week.py, then page")
+    with zipfile.ZipFile(ZIP) as z, zipfile.ZipFile(ZIP_SMALL) as y:
+        want = {a: f for a, f, s in content(P) if s}; got = {n[len(TOP_SMALL):] for n in y.namelist()}
+        if got != set(want) | {PAGE}: bad.append(f"the small zip has other files: {sorted(got ^ (set(want) | {PAGE}))}")
+        bad += [a + ": not the same in both zips" for a in want if a in got and not y.read(TOP_SMALL + a) == z.read(TOP + a) == open(want[a], "rb").read()]
         if len(z.namelist()) != len(P) + 1 + len(SHEETS) + len(spares()): bad.append("the zip has another number of files")
         for n, q in spares():
             if z.read(TOP + n) != open(q, "rb").read(): bad.append(n + ": the spare piece has changed, run page again")

@@ -1,6 +1,6 @@
 # Garden day
 
-**Question: does a printed screw, turned in, hold more than a stick, hammered in? Does its thread count, or only its core? 36 level pulls on two mornings, two people. Day one: rounds 1 to 6, 18 pulls. Day two: rounds 7 to 12, 18 pulls. About 1.5 hours of pulling each, about 2.5 to 3 with everything around it. Start at 6:00 in summer: out of the sun by 10.** All times are guesses, nobody has done it yet. Write on the garden test form (folder 2_AFTER_THE_DRILL_TEST, file 07_Garden_test_form), one sheet each day. The first round in pictures: STRIP.pdf.
+**Question: does a printed screw, turned in, hold more than a stick, hammered in? Does its thread count, or only its core? 36 level pulls on two mornings, two people. Day one: rounds 1 to 6, 18 pulls. Day two: rounds 7 to 12, 18 pulls. About 1.5 hours of pulling each, about 2.5 to 3 with everything around it. Start at 6:00 in summer: out of the sun by 10.** All times are guesses, nobody has done it yet. Write on the garden test form (folder 2_AFTER_THE_DRILL_TEST, file 07_Garden_test_form), one sheet each day. Only if you like pictures better: docs/next_version/anchor_tests/strip/STRIP.pdf.
 
 **This page is for the days and the evening before, page 2 is for the garden. The evening takes about 1.5 hours. Not done? Then not tomorrow: take the next free morning.**
 
@@ -8,7 +8,7 @@
 
 ## Some days before
 
-- [ ] **Print:** the file `01a_garden_first_three.3mf`, 2 h 51, 110 g: **thick stick, long screw** and the grey **middle stick**, as thick as the core of the screw. **Print it a second time:** these are your spares, **without spares one crack ends the day.** Cut off the brim.
+- [ ] **Print:** the file `01a_garden_first_three.3mf`, 2 h 52, 110 g: **thick stick, long screw** and the grey **middle stick**, as thick as the core of the screw. **Print it a second time:** these are your spares, **without spares one crack ends the day.** Cut off the brim.
 - [ ] **Cables and pipes:** an adult gets the plans (byda.com.au) and shows the place, 1 m away from every likely line.
 - [ ] **Ask an adult for the whole morning,** and one more person for 45 minutes in the evening, to read the films. No adult: no pulls.
 

@@ -40,12 +40,12 @@ PAGE = f"""<h1>No luggage scale? A stick that shows the kilos</h1>
 <li><b>17 kg for one minute.</b> It cracks, or stays bent afterwards: another stick, mark again.</li></ol></div></div>
 <h2>Pull</h2>
 <ul><li>Stick flat and low, ruler to your hands, thread on 0. <b>The phone films the ruler from straight above.</b> Hold only the hand stick: then the stick turns by itself into the line of the pull. Pull slowly, about 5 seconds, no jerk. <b>Read the highest number on the film.</b></li>
-<li>Only the part from 60 to 120 cm counts (scoop, ploughs)? Read the film only from 60 on.</li>
+<li>Only the part from 60 to 120 cm counts (long pulls)? Read the film only from 60 on.</li>
 <li>Before you go out: 10 kg in the bag. More than 1 mm beside its mark? Mark it again. Wet wood bends more. Keep the cord level: 10 degrees up lifts the piece with 17 % of the pull.</li></ul>
 {rows(["How good", "Thick stick, marked to 15 kg", "Thin stick for small pulls, marked to 3 kg"],
       ["Which", "as above", "10 to 12 mm thick, loops 25 to 35 cm from the middle. 1 kg must bend it 5 to 7 mm. Test it with 3.5 kg"],
       ["One reading is right to about", "<b>1.2 kg at 15 kg, 0.8 kg at 5 kg</b>", "<b>0.3 kg at 3 kg, 0.2 kg at 1 kg</b>"],
-      ["For", "sticks, screws, plate, ploughs, cart, scoop", "one drill, small screw, thin stick. Not under 0.3 kg"])}
+      ["For", "everything that pulls more than 3 kg", "one drill, small screw, thin stick. Not under 0.3 kg"])}
 <p>Write "stick" beside every number. Two pieces that are closer than this: call it a draw. A real luggage scale is better: ask for one all the same.</p>
 <p class="stop"><b>Safe:</b> the rules of the small tests card count, also its stop kilos. An adult is there. Glasses on for everybody. Towel over the cord. Kneel <b>beside</b> the hand stick, never behind it, nobody else within 3 m: when the piece comes out, the stick jumps back. <b>It cracks, or you see a splinter: let go, throw it away.</b> Never hang a bucket over a branch instead: it falls, and rubbing makes the number 17 to 200 % wrong.</p>"""
 
@@ -53,7 +53,7 @@ PAGE = f"""<h1>No luggage scale? A stick that shows the kilos</h1>
 def build():
     css = CSS + ".page{padding-top:7mm!important}h1{font-size:17pt!important}ol{margin:.4mm 0;padding-left:6mm}li{margin:.3mm 0!important}.two{display:flex;gap:4mm;align-items:center}.two>div:first-child{flex:0 0 66mm}"
     html = ('<!DOCTYPE html><html lang="en"><meta charset="utf-8"><title>Pull without a scale</title><style>' + css + '</style><body>'
-            f'<section class="page" style="--f:9.3pt;--g:1.1mm;--p:15mm">{PAGE}<div class="foot"><span>Pull without a luggage scale</span><span>docs/build/HAVE_IT, sums: stick_check.py</span></div></section></body></html>')
+            f'<section class="page" style="--f:9.3pt;--g:1.1mm;--p:15mm">{PAGE}<div class="foot"><span>Pull without a luggage scale</span><span>judged and calculated, not built yet</span></div></section></body></html>')
     assert "\u2014" not in html and "\u2013" not in html
     js = """const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage();await p.goto('file://'+process.argv[2]);
 const r=await p.evaluate(()=>[...document.querySelectorAll('.page')].map(s=>Math.round((s.querySelector('.foot').getBoundingClientRect().top-Math.max(...[...s.children].filter(e=>e.className!='foot').map(e=>e.getBoundingClientRect().bottom)))*25.4/96)));

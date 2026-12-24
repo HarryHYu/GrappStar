@@ -1,7 +1,0 @@
-only gardens with a YES on the first visit; one drill flat, 40 turns, past 2 cm in x of 100
-settled loam  first   70 g  26  90 g  55 | 70 no but 90 yes  30 | of the gardens where 70 g fails, 90 g passes in  40 | middle depth 70 g 11, 90 g 26 mm
-settled loam  second  70 g  58  90 g  69 | 70 no but 90 yes  11 | of the gardens where 70 g fails, 90 g passes in  26 | middle depth 70 g 39, 90 g 61 mm
-dug bed       first   70 g  55  90 g  71 | 70 no but 90 yes  16 | of the gardens where 70 g fails, 90 g passes in  36 | middle depth 70 g 29, 90 g 60 mm
-dug bed       second  70 g  85  90 g  92 | 70 no but 90 yes   7 | of the gardens where 70 g fails, 90 g passes in  48 | middle depth 70 g 61, 90 g 61 mm
-firm lawn     first   70 g  31  90 g  49 | 70 no but 90 yes  18 | of the gardens where 70 g fails, 90 g passes in  26 | middle depth 70 g 11, 90 g 19 mm
-firm lawn     second  70 g  76  90 g  78 | 70 no but 90 yes   2 | of the gardens where 70 g fails, 90 g passes in  10 | middle depth 70 g 61, 90 g 61 mm

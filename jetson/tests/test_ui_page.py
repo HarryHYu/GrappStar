@@ -65,6 +65,9 @@ def test_settings_keys_match_status_config_and_set(tmp_path):
     assert app.cfg.mission.tow_limit_n == 12.0 and app.cfg.mission.range_m == 5.5
     assert app.act_set(key="drag_in", val=False)["ok"] and app.cfg.mission.drag_in is False
     assert not app.act_set(key="tow_limit_n", val=500)["ok"]
+    from grappstar.mission import PHONE_GONE
+    assert re.findall(r'<option value="([a-z_]+)">([^<]+)', HTML[HTML.index('id="in-gone"'):]) == [(k, v[0]) for k, v in PHONE_GONE.items()]
+    assert app.cfg.mission.phone_gone == "stop" and AppConfig().mission.phone_gone == "stop"
     r = app.act_target_range(range_m=4.0, bearing_deg=-3)
     assert r["ok"] and r["target"]["source"] == "manual" and r["target"]["bearing_deg"] == -3.0
     assert r["target"]["in_place"] is False and "closer" not in r["target"]["move"] and "left" in r["target"]["move"]

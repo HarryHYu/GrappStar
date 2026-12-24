@@ -12,7 +12,7 @@
 | Rod test | "The rod of T7", "the stick of T9": he has neither sheet | taken out, with a long nail as the other way |
 | Rod test | "Each ring": which ring? | tape at 30, 60 and 100 mm |
 | Rod test, garden test | The end needs Python | photo in the chat, or the phone page |
-| Garden test | Rounds 16 to 25 in the afternoon of the same day; the plans say 16 to 20 on another day | as in the plans |
+| Garden test | Rounds 16 to 25 in the afternoon of the same day; the plans say 16 to 20 on another day | a third day, only with hours left over |
 | Garden test | Nail, water, bag, pencil and towel are needed but not on the list | on the list |
 | Garden test | Pulls straight up "in a separate table": there is none | a second form, "straight up" at the top |
 | Plans | 30 pulls in 2 hours. At 4 to 5 minutes each it is about 3 hours with setting up (guessed) | stop after a whole round, go on the next garden day |
@@ -23,7 +23,18 @@
 
 ## Not repaired
 
-- The calendar allows 2 hours a day in December. All 50 garden pulls need about 5 hours in all (guessed). They may not be finished by 31 December.
-- `GARDEN_DAY` uses another form (for the scientists' paper). The student has only the form in envelope 1.
+- The garden test now stands on two mornings (36 pulls). The other 20 pulls come only with hours left over.
+- The dates stand only in the calendar page, which is private. The plans give the order of the steps for anybody without it.
 - The picture on THREE_DOORS shows three drill ends, there are four.
 - Plan YES has 8 hours to wire the dart. Nobody has checked that number.
+
+## Second reader, the same day
+
+| Where | Repaired |
+|---|---|
+| Where does the drill for job 1 come from? | one of the two pointed screws of the plastic dart he has printed |
+| Plough: 15 kg or 3 kg? | two ploughs. The garden ploughs 15 kg, the small 15 g plough of the long sand test 3 kg. The card names it so |
+| "The form", GARDEN_DAY, EVENING_CHART without a place | sheets 7, 15 and 12 of envelope 2, written on top of the garden test |
+| Letter: what is attached, and why 18 J and 9 J | the files we have are named, and one sentence says that these are worst cases |
+
+Envelope 1 is now the first three days: 8 sheets, 10 pages without the cover.

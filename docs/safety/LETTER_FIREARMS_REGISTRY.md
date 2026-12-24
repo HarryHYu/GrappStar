@@ -14,7 +14,7 @@ What it is:
 - One to three steel extension springs pull the sled forward, up to about 120 newtons and 18 joules together. No explosive, no gas, no rubber or elastic band.
 - **How it is released:** a gear draws the sled back and has a gap in its teeth. When the gear is turned on past that point, by an electric motor on a command from a computer or by a hand crank, the sled flies forward. There is no trigger to pull with a finger. A printed safety bar can be pushed through the rail to block the sled.
 - **What it throws:** an anchor of about 255 g and 160 mm length with a soft nose, two small motor driven soil drills with sharp tips, and a folding leg. It is tied to a line. [For the first tests with the hand crank a plastic dummy of the same weight, without drills, would be thrown without the line.]
-- **How hard:** calculated, not measured, at most about 8 metres per second and 9 joules in the air, landing 2 to 7 metres away.
+- **How hard:** calculated, not measured, at most about 8 metres per second and 9 joules in the air, landing 2 to 7 metres away. These numbers and the 18 joules are the worst case on purpose. The likely ones are lower: 15 joules in the springs, 6.7 in the air, 4.8 metres.
 - **Where:** private land only, with the owner's permission, an adult present for every shot, and a marked empty zone of 20 by 10 metres.
 - **State on [date, check it again on the day this is sent]:** a plastic test print of an earlier anchor exists, and one of the present anchor, not put together yet. No part of the launcher is printed. It has never been assembled and never been fired.
 
@@ -33,4 +33,4 @@ Thank you for your help.
 
 [Name of the adult, address, phone, date]
 
-Attached: drawing with sizes, photo, risk assessment (draft)
+Attached: [docs/safety/RISK_ASSESSMENT.pdf, a draft. docs/media/launcher_studio.jpg, a picture drawn by a computer. We have no drawing with all sizes and no photo, because nothing is built. Leave out what you do not want to send.]

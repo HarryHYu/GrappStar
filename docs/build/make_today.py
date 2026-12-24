@@ -30,6 +30,8 @@ def words():
     t, g = f"{m // 60} h {m % 60:02d}", f"{r['grams']:.0f} g"
     count = "zero one two three four five six seven eight nine ten eleven twelve".split()[r["parts"]]
     zipped = {p["source"]: p["file"] for p in json.load(open(os.path.join(ROOT, "docs/next_version/faster_print/print_these_next/list.json"), encoding="utf-8"))["plates"]}          # the numbers in the zip move, so the names are read
+    SCREW = "docs/next_version/set_before/machine/FIRST_HOUR_plate_PLA.3mf"
+    small = [p["minutes"] for p in json.load(open(os.path.join(ROOT, "docs/next_version/faster_print/print_these_next/list.json"), encoding="utf-8"))["plates"] if p["source"] == SCREW][0]
     nx = json.load(open(os.path.join(ROOT, "docs/next_version/faster_print/print_these_next/list.json"), encoding="utf-8"))["plates"][0]          # the garden plate as the real program slices it
     assert nx["source"] == GARDEN, nx
     if hashlib.sha256(open(os.path.join(ROOT, GARDEN), "rb").read()).hexdigest() != nx["source_sha256"]:          # the plate is newer than the list: the slicer of its own team counts until print_these_next.py make has run
@@ -42,16 +44,15 @@ def words():
     for w in ("**0.28 mm**", "**4 walls**", "**15 % grid**", "**brim 5 mm**", "**no supports**", "**4.0 hours and 132 g**"):
         assert w in g_md, ("the guide of the garden test has changed", w)
     now = dict(
-        title="Today: one drill, two prints, five photos",
+        title="Today: one drill, three prints, five photos",
         lead="First: one printed drill in the garden, 20 minutes, by hand. Then start a print.",
         lead2="Read sheet 3 first, the safety card. No battery, no springs, no soldering. **The launcher waits: envelope 3.**",
         jobs=[("Now: does one drill bite?", ("bite.png", "Which way to turn the drill"),
-               ["One loose drill from the big dart plate, brim cut off. No motor. **Where? An adult shows you a spot without cables or pipes, or use a bucket of garden soil.**",
-                "Point on the ground, drill leaning about 45 degrees. Push a little (150 g on the kitchen scale) and turn slowly, up to 40 turns (two dents on the thick end: turn right, one: left). Film it, ruler beside it. **Past 2 cm and still going: yes.** Never push harder than 1 kg.",
-                "The table is on sheet 4, `BITE_TEST`. Start with ordinary ground, 150 g."]),
+               ["Take one of the two big pointed screws of the plastic dart you printed, a kitchen scale, cardboard, a ruler, a phone. **Where? An adult shows a spot without cables or pipes, or use a bucket of garden soil.**",
+                "Point on the ground, drill leaning about 45 degrees. Push a little (150 g) and turn slowly, up to 40 turns (two dents on the thick end: turn right, one: left). Film it. **Past 2 cm and still going: yes.** Never push harder than 1 kg. Table: sheet 4, `BITE_TEST`."]),
               ("Print the garden plate", ("garden_pieces.png", "The nine pieces for the garden test"),
                [f"File: `{zipped[GARDEN]}` in `docs/next_version/faster_print/Print_these_next.zip`, nine pieces (sheet 7). **Open as project**, change nothing, slice, print.",
-                f"PLA, about **{gt} and {gg}**. More than a quarter off? Stop, send a photo."]),
+                f"PLA, about **{gt} and {gg}**. Then the small screw, `{zipped[SCREW]}`, {small} minutes. Its test, sheet 8, is for a free hour."]),
               ("While it prints: one photo, five things, one ruler", ("five_things.svg", "Five things and a ruler on white paper"),
                [["White paper on the table. Lay on it: the steel ring bearing, two screws, two brass inserts, the small computer board, the motor driver.",
                  "Put a ruler beside them.", "Phone straight above, 40 cm high. One photo. You measure nothing."]]),

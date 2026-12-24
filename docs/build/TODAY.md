@@ -1,4 +1,4 @@
-# Today: one drill, two prints, five photos
+# Today: one drill, three prints, five photos
 
 **First: one printed drill in the garden, 20 minutes, by hand. Then start a print.**
 
@@ -8,11 +8,9 @@ Read sheet 3 first, the safety card. No battery, no springs, no soldering. **The
 
 ![Which way to turn the drill](today/bite.png)
 
-One loose drill from the big dart plate, brim cut off. No motor. **Where? An adult shows you a spot without cables or pipes, or use a bucket of garden soil.**
+Take one of the two big pointed screws of the plastic dart you printed, a kitchen scale, cardboard, a ruler, a phone. **Where? An adult shows a spot without cables or pipes, or use a bucket of garden soil.**
 
-Point on the ground, drill leaning about 45 degrees. Push a little (150 g on the kitchen scale) and turn slowly, up to 40 turns (two dents on the thick end: turn right, one: left). Film it, ruler beside it. **Past 2 cm and still going: yes.** Never push harder than 1 kg.
-
-The table is on sheet 4, `BITE_TEST`. Start with ordinary ground, 150 g.
+Point on the ground, drill leaning about 45 degrees. Push a little (150 g) and turn slowly, up to 40 turns (two dents on the thick end: turn right, one: left). Film it. **Past 2 cm and still going: yes.** Never push harder than 1 kg. Table: sheet 4, `BITE_TEST`.
 
 ### 2. Print the garden plate
 
@@ -20,7 +18,7 @@ The table is on sheet 4, `BITE_TEST`. Start with ordinary ground, 150 g.
 
 File: `01_garden_pieces.3mf` in `docs/next_version/faster_print/Print_these_next.zip`, nine pieces (sheet 7). **Open as project**, change nothing, slice, print.
 
-PLA, about **5 h 40 and 205 g**. More than a quarter off? Stop, send a photo.
+PLA, about **5 h 40 and 205 g**. Then the small screw, `02_small_screw_and_key.3mf`, 46 minutes. Its test, sheet 8, is for a free hour.
 
 ### 3. While it prints: one photo, five things, one ruler
 

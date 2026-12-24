@@ -19,7 +19,7 @@
 
 **Next film shot:** the rod on the kitchen scale beside the drill that failed. Then shot 1. Shot 3 is the model, card "moved by hand".
 
-**Where the sheets are.** Rod test (NAIL_TEST): sheet 5 here. Garden pull test: sheets 6, 7 and 12 here. Safety card for all of them: envelope 1, sheet 3. New drill ends: sheet 8 here. Salt test and sand test: sheets 9, 10 and 11 here. Dart dry and leg by hand: envelope 3, sheets 1 and 2. Shots 0 to 4: `docs/report/FILMING_PLAN_2.pdf`. Print files: sheet 13 here.
+**Where the sheets are.** Rod test (NAIL_TEST): sheet 5 here. Garden pull test: sheets 6, 7, 12 and 15 here. Safety card for all of them: envelope 1, sheet 3. New drill ends: sheet 8 here. Salt test and sand test: sheets 9, 10 and 11 here. Dart dry and leg by hand: envelope 3, sheets 1 and 2. Shots 0 to 4: `docs/report/FILMING_PLAN_2.pdf`. Print files: sheet 13 here.
 
 | In the calendar | What you do behind this door | Printer |
 |---|---|---|

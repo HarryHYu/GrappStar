@@ -19,7 +19,7 @@
 
 **Next film shot:** the ends side by side, same push, same ground, order drawn from a cup.
 
-**Where the sheets are.** Rod test (NAIL_TEST): sheet 5 here. Garden pull test: sheets 6, 7 and 12 here. Safety card for all of them: envelope 1, sheet 3. New drill ends: sheet 8 here. Salt test and sand test: sheets 9, 10 and 11 here. Dart dry and leg by hand: envelope 3, sheets 1 and 2. Drill with a motor (T1), T2: envelope 6, sheets 5 and 6. Wiring: `kedge/pack_v37/wire_guide.html`, bench test: `firmware/dart/BENCH_TEST.md`. **Any battery: first the battery card (envelope 6, sheet 4), an adult beside you. In the dart only after all 12 ticks on envelope 6, sheet 3.** Shots 0 to 4: `docs/report/FILMING_PLAN_2.pdf`. Print files: sheet 13 here.
+**Where the sheets are.** Rod test (NAIL_TEST): sheet 5 here. Garden pull test: sheets 6, 7, 12 and 15 here. Safety card for all of them: envelope 1, sheet 3. New drill ends: sheet 8 here. Salt test and sand test: sheets 9, 10 and 11 here. Dart dry and leg by hand: envelope 3, sheets 1 and 2. Drill with a motor (T1), T2: envelope 6, sheets 5 and 6. Wiring: `kedge/pack_v37/wire_guide.html`, bench test: `firmware/dart/BENCH_TEST.md`. **Any battery: first the battery card (envelope 6, sheet 4), an adult beside you. In the dart only after all 12 ticks on envelope 6, sheet 3.** Shots 0 to 4: `docs/report/FILMING_PLAN_2.pdf`. Print files: sheet 13 here.
 
 | In the calendar | What you do behind this door | Printer |
 |---|---|---|

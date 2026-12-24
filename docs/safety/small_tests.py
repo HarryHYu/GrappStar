@@ -29,7 +29,7 @@ def rows():
     small = find(g, r"Stop thin stick and drill both at ([\d.]+) kg")
     nail = find(g, r"Without a nail stop at ([\d.]+) kg")
     fork, rods = find(g, r"Pull level, 1 cm every 2 seconds\. Stop at ([\d.]+) kg"), find(g, r"Then you may pull to ([\d.]+) kg")
-    cart, scoop, flat = find(s, r"stop at ([\d.]+) kg for the cart, ([\d.]+) kg for the scoop [^,]*, ([\d.]+) kg for the flat plough")
+    cart, scoop, flat = find(s, r"stop at ([\d.]+) kg for the cart(?: \([^)]*\))?, ([\d.]+) kg for the scoop [^,]*, ([\d.]+) kg for the flat plough")
     short, long = find(k, r"Pull with ([\d.]+) kg at most, with the long point ([\d.]+) kg")
     push = find(d, r"Never push harder than ([\d.]+) kg")
     r = [("Drill by hand", f"push **{push} kg**, no pulling", "the sharp point in your other hand"),
@@ -38,7 +38,7 @@ def rows():
          ("Garden, the two fork screws", f"**{fork} kg**, with steel rods **{rods} kg**", "the same"),
          ("Ten centimetre screw", f"**{short} kg**, long point **{long} kg**", "the same, and hair or a finger at the turning screw"),
          ("Sand, cart", f"**{cart} kg**", "**not small:** cord flies, you fall backwards"),
-         ("Sand, scoop and flat plough", f"scoop **{scoop} kg**, plough **{flat} kg**", "the scoop jumps out of the sand toward you"),
+         ("Sand, scoop and the small 15 g plough", f"scoop **{scoop} kg**, plough **{flat} kg**", "the scoop jumps out of the sand toward you"),
          ("Kitchen table", "grams only", "salt in the eyes")]
     if os.path.exists(os.path.join(N, "test_cart/BUILD_SHEET.md")):
         c = "test_cart/BUILD_SHEET.md"

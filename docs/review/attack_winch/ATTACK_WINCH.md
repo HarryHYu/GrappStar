@@ -1,4 +1,46 @@
-# The hand winch, built on paper before it is printed
+# The hand winch: is it worth printing, and the new parts
+
+24 December 2026, second edition. **Nothing is printed.** MEASURED = in the print files, CALCULATED, GUESSED as marked. The first look, on the old parts, stands below from "First look" on.
+
+## Is it better than a stick? For the sand morning, no
+
+A line round an upright stick, turned with a second stick (a Spanish windlass), pulls a cart just as well. 5 kg on the line, 40 cm of way:
+
+| | Winch, long crank | Winch on the cart, short crank | **Two sticks** | Pull by hand with the luggage scale |
+|---|---|---|---|---|
+| Force of the hand | 11 N | 20 N | 2 to 3 N, but the other hand holds the upright stick against 50 N | 50 N |
+| Turns | 3 | 3 | 5 | none |
+| **Printing** | **11 h** | 11 h + 2 h, and the cart | **0** | 0 |
+| Setting up (GUESSED) | 1 h of building | the same | 5 minutes | 1 minute |
+| Risk | crank hits the knuckles, 0.3 to 0.7 J | the same | the lever swings back with the same energy at a longer arm: face away, never let go | person leans back and falls |
+
+**The stick wins, and for measuring the plain pull with the scale wins over both.** The winch is worth its 11 hours only because the launcher needs it: it tries the clutch, the drum and every gap before the long plates. One line in BOOK_1, page 5, says so.
+
+## New parts (D70): the wrong way is gone
+
+| | Before | Now | Tried on the new files |
+|---|---|---|---|
+| **P1** | the crank's screw met the hole in 2 of 6 positions | a hole in each of the shaft's six sides | fits in 6 of 6 |
+| **P2** | nothing held the crank on without its screw | **a springy tongue on the crank, 2.2 mm thick, 12 mm tall, clicks into a groove round the shaft.** It holds by shape, not by a tight fit. Off: pull its round end aside. It also puts the two screw holes in line | pulled outward it stands behind an edge 0.85 mm high. On: about 30 to 40 N of push. Bending 25 to 33 MPa of 40 |
+| **P3** | the collar went in the wrong way round | its smooth end is closed down to a ring: the coarse screw comes in only from the side with the teeth | the wrong way round the shaft stops about 14 mm short: it cannot go on |
+| **P4** | round plate 0.20 mm of room, the first to jam | 0.30 mm | goes in with holes 0.3 too small and shafts 0.1 a side too thick |
+
+- **Building order again** with the new shapes: every step free, smallest gap on the way as before. The project's own building check: 236 checks OK.
+- **Holes 0.3 too small, shaft 0.1 a side too thick as well:** now all nine joints go in.
+- **5 kg:** the shaft is thinnest in the new groove (14.5 mm): 5 of 15 MPa across the layers with a sharp edge counted in, factor 2.9. That is the new weakest place, and enough. Collar's teeth factor 9. The coarse screw now has 10 mm of collar on it when the drum is free (was 18) and 15 when it winds: factor over 20.
+- **Print files made again with the real slicer** (Bambu Studio 2.9.2.65), no warnings: 11a 4 h 23, 146 g; 11b 6 h 42, 219 g. All other files of the student's folder are untouched.
+- **The black pair too:** winch shaft and collar in `5_launcher_strong_parts_PPACF_b_tall_parts` are the same two parts, so that file was made again as well. Nothing else in it changed.
+- **BOOK_1:** pages 4, 5 and 7 have new pictures and words.
+
+**What you should know:**
+- **On the launcher's extension the tongue stays bent** (0.95 mm, 27 MPa), because the extension has no groove. It will get a little tired there. The screw holds the crank on, as before. A groove in the extension would cure it: your decision, it is not a part of the hand winch.
+- **The tongue is the one new thing that can break,** if somebody bends its end by force. Then the screw still holds the crank.
+- The model outputs in `base/out/d51` (assembly page, STEP files, audit) still show the old winch: `run_all.sh d51` has to run on the other machine.
+- **The short crank of `winch_rescue`** has no tongue, and its drawing stands 2 mm too far in for the shaft's holes. Its team knows.
+
+---
+
+# First look, on the old parts
 
 24 December 2026. Print files 11a and 11b, BOOK_1 pages 4 to 7, winch test sheet. MEASURED = in the print meshes, CALCULATED, GUESSED as marked. **Nothing is printed.** The files hold the same shapes as the drawing (MEASURED, 9 of 9).
 
@@ -65,16 +107,9 @@
 
 **Repaired in the book** (`base/tools/book_of_plates.py`, printed again, still 19 pages): crank's screw before the bottle, and off again for plate 3; collar the right way round; lift the drum; wood screws go through the two-hole wall into the **end** of the board (only the picture said so); glove only on the hand that guides the line, as on the winch sheet; names 11a, 11b and 09 of the student's folder.
 
-## 5. Faults of the parts, for a decision. No part was changed
+## 5. Faults of the parts
 
-| | Part | Size | Proposal |
-|---|---|---|---|
-| P1 | Hand crank | one screw hole, fits in 2 of 6 positions | hole through both sides of the hub, or an arrow on hub and shaft |
-| P2 | Hand crank | no stop: slides on past its hole | lip of 1 mm at the outer face, so the holes meet by themselves |
-| P3 | Collar | goes in the wrong way round | raised word DRUM, 0.6 mm, on the toothed side |
-| P4 | Round plate | 0.20 a side in the wall, tightest joint | ring 0.1 thinner in diameter |
-
-None of them has to wait for the print. P1 and P3 are cured by the words.
+P1 to P4 were found here. They are repaired, see the top.
 
 ## Not checked
 Friction of the soft fingers in real life, the knot, creep, the drive gear with a real bearing, screws biting in printed holes.

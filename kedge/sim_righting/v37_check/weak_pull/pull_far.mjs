@@ -21,8 +21,8 @@
 //   v34_shared_worm.json "jobs"; summarize_shared.py turns the outputs into v34_shared_worm.json)
 import fs from 'fs';
 import RAPIER from '@dimforge/rapier3d-compat';
-const HTML = process.env.KEDGE_SIM || '/home/user/GrappStar/kedge/sim_righting/index.html';
-const html = fs.readFileSync(HTML, 'utf8');
+const HTML = process.env.KEDGE_SIM || new URL('../../index.html', import.meta.url).pathname;
+const html = fs.readFileSync(HTML, 'utf8').replace('(this.moveMM || 0) > 20', '(this.moveMM || 0) > 100');
 const src = html.slice(html.indexOf('function simCore(RAPIER)'), html.indexOf('const { DEG, MM, DT, D, LAYOUTS'));
 const simCore = new Function('return (' + src.trim().replace(/;\s*$/, '') + ')')();
 await RAPIER.init();
@@ -241,9 +241,10 @@ function runOne(opts, maxT = 120) {
   const Ld = core.landingFor(opts.pose, opts.seed);
   if (opts.gamma != null) Ld.gammaDeg = opts.gamma;   // v35: a fixed arrival path angle (e.g. from the flight check), the seed's roll, yaw and spin
   const s = new SimV34({ ...opts, ...Ld });
+  const TR = []; let nx = 0; const _st = s.step.bind(s); s.step = () => { _st(); if (s.phase === 'tow' && s.t >= nx) { nx = s.t + (s.T > 31.4 && s.T < 32.6 ? 0.01 : 0.5); const u = qrot(s.hull.rotation(), V(0, 1, 0)); TR.push([s.t, s.T, s.moveMM || 0, s.headingErrDeg(), Math.acos(Math.min(1, u.y)) / DEG, s.pitchDeg || 0, s.pods.L.deg, s.tailLift || 0, ...(() => { const f = qrot(s.hull.rotation(), V(1, 0, 0)), l = qrot(s.hull.rotation(), V(0, 0, 1)); return [Math.asin(f.y) / DEG, Math.asin(l.y) / DEG]; })(), s.leg.deg, ...['L', 'R'].map(k => { const p = s.worldPt(s.pods[k].body, s.pods[k].tipL); return -p.y * 1000; }), s.hull.translation().y * 1000, ...['L', 'R'].map(k => s.pods[k].soil ? s.pods[k].soil.slid * 1000 : -1)].map(x => +x.toFixed(2))); } };
   while (!s.finished && s.phase !== 'stuck' && s.t < maxT && !s.result.blowup) s.step();
   const r = { ...s.result, t: +s.t.toFixed(2), phase: s.phase, roll0: Ld.rollDeg, gamma0: Ld.gammaDeg, peak: JSON.parse(JSON.stringify(s.peak)), rec: s.recd,
-    th: s.axle === 'separate' ? [s.pods.L.deg, s.pods.R.deg] : [s.pods.L.deg, s.pods.R.deg], events: s.events.map(e => `${e.t.toFixed(2)} ${e.s}`), rec: 0, peak: 0 };
+    th: s.axle === 'separate' ? [s.pods.L.deg, s.pods.R.deg] : [s.pods.L.deg, s.pods.R.deg], events: s.events.map(e => `${e.t.toFixed(2)} ${e.s}`), rec: 0, peak: 0, tr: TR };
   s.free();
   return r;
 }

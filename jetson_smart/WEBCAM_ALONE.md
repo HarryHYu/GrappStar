@@ -1,6 +1,6 @@
 # With the webcam alone: am I stuck, and am I about to be?
 
-State 24 December 2026. The program knows only what the wheels are **told** to do and what the picture shows. No wheel sensor, no tilt sensor. **Never tried on a rover that really got stuck**, nor with our webcam.
+State 24 December 2026. The program knows only what the wheels are **told** to do and what the picture shows. No wheel sensor, no tilt sensor. Tried on pictures of a big robot that really got stuck (`REAL_SLIP.md`), never on ours, nor with our webcam.
 
 ## 1. "STUCK": right and wrong, counted
 
@@ -23,6 +23,8 @@ State 24 December 2026. The program knows only what the wheels are **told** to d
 
 It compares **now** (0.8 s) with **just before** (10 s): how far does the rover come for the same order? It warns when 42 % of the usual way is gone, 28 % if the loss keeps growing, and at once (3 looks) when more than 70 % is gone. So half of the way lost already counts. Grass that always slips a little is "usual" and no alarm. Speeds in wrong units don't matter either. It must have seen the rover drive for about 4 s first; stuck from the start is for the STUCK judge. In code: `smart_rover/early.py`; the desk demo shows it as **DIGGING IN** (orange).
 
+**Tested on real dig-ins of a big robot (`REAL_SLIP.md`): in time in 7 of 18, with real pictures in 1 of 8. The table below is made up and too kind.**
+
 **Can it give 2 seconds? Only when the rover digs in slowly.** Real camera noise from drives that were not used for choosing the limits, with a made-up digging in laid over it. "Stop" means less than 5 % of the way is left. Webcam alone:
 
 | The slip grows from normal to everything in | Runs | Warned before the stop | At least 2 s before | Typical | Way left at 0.2 m/s | Before the word STUCK |
@@ -43,7 +45,7 @@ It compares **now** (0.8 s) with **just before** (10 s): how far does the rover 
 | | Minutes | False alarms | In 10 minutes |
 |---|---|---|---|
 | Real drives, not used for the limits (3 min pavement and indoors with a camera, 6 min on a vineyard slope with satellite speed in place of the camera) | 9.3 | **0** | 0, but up to 3 would still fit so few minutes |
-| The same drives made rough: always up to 30 % slip, and every 5 to 15 s a harmless slip of 15 to 40 % more | made up | | **4.8** |
+| The same drives made rough: always up to 30 % slip, and every 5 to 15 s a harmless slip of 15 to 40 % more | made up | | **4.9** |
 
 So on rough gravel expect a false warning every two minutes or so. It says "stop" for nothing then, which costs time but does no harm.
 

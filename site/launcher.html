@@ -18,7 +18,7 @@
 <a class="skip" href="#main">Skip to the text</a>
 <header class="bar">
   <a class="name" href="index.html">GrappStar</a>
-  <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="nav" onclick="var n=document.getElementById('nav'),o=n.classList.toggle('open');this.setAttribute('aria-expanded',o);this.textContent=o?'Close':'Menu'">Menu</button>
   <nav id="nav" aria-label="Pages"><ul><li><a href="dart.html">Dart</a></li><li><a href="launcher.html" aria-current="page">Launcher</a></li><li><a href="films.html">Films</a></li><li><a href="proof.html">Proof</a></li><li><a href="why.html">Why</a></li><li><a href="build.html">Build</a></li><li><a href="next.html">Next</a></li><li><a href="try.html">Try it</a></li></ul></nav>
   <div class="tow" aria-hidden="true"></div>
 </header>
@@ -26,7 +26,7 @@
 <section class="shot right">
   <picture><source media="(max-width:640px)" srcset="media/photo-launcher-tall.webp" width="1080" height="1920"><img src="media/head-launcher.webp" alt="The launcher on the flat deck of a rover, a field behind it, springs drawn, the dart in its half pipe, blue gears and a silver motor in front" width="1920" height="1080" fetchpriority="high"></picture><video class="bg" data-src="media/films/head-launcher.mp4" data-wide muted data-once playsinline preload="none" aria-hidden="true" tabindex="-1"></video><button class="btn hush" type="button" hidden>Pause</button>
   <div class="in"><h1>One motor, two jobs</h1>
-    <p class="lead">A motor that once moved a car's wipers draws the springs, throws the dart and winds the rope back in. The way it turns decides what it does.</p></div>
+    <p class="lead">The plan: a motor that once moved a car's wipers draws the springs, throws the dart and winds the rope back in. The way it turns decides what it does. <b>No launcher has been built yet.</b></p></div>
   <p class="made">Computer picture, calculated, not filmed<span class="wideonly">. About 8 to 11 times faster than calculated</span></p>
 </section>
 
@@ -54,7 +54,7 @@
         <button type="button" data-m="back" aria-pressed="false">Backward: wind in</button>
       </div>
       <p class="say told" aria-live="polite"></p>
-      <p class="small dim">About 12 to 15 times faster than the real draw, which takes about a minute and stops after each of its 24 steps to wind up loose rope.</p>
+      <p class="small dim">About 12 to 15 times faster than calculated: the draw should take about a minute, with a stop after each of its 24 steps to wind up loose rope.</p>
     </div>
   </div>
 </section>
@@ -74,7 +74,7 @@
 
 <section class="band sand ground g2">
   <div class="in">
-    <div class="two clutch"><div class="head"><h2>The drum locks and lets go by itself</h2>
+    <div class="two clutch"><div class="head"><h2>The drum should lock and let go by itself</h2>
       <p class="lead">Beside the drum, on the same shaft, sits a collar on a coarse screw thread. A soft finger rubs on it, so it lags behind a little when the shaft starts to turn, and the thread moves it sideways. Its teeth grip the drum, or let it go.</p></div>
       <figure class="late"><img src="media/photo-winch.webp" alt="The winch close up: a black drum with yellow rope on it, a thick black ring beside it, and a black gear at the end of the shaft" width="1600" height="900" loading="lazy" decoding="async"><figcaption>The collar is the thick ring to the right of the drum. Rendered from the drawings, not a photograph.</figcaption></figure></div>
     <table class="stack">

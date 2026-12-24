@@ -20,6 +20,8 @@
 
 **Enough for the cart in dry sand?** Of 100 draws from these ranges, wheels turning / dead: thin peg 41 / 0, **2 cm stick 85 / 2**, light scoop 77 / 1. Read only "often, half, hardly". In damp sand the 2 cm stick is enough nearly always, even for dead wheels in about 8 of 10.
 
+**If our low sum for the soil is right** (two sums do not agree, [both ends](../next_version/anchor_tests/LOW_END.md)): the 2 cm stick holds 2.9 kg in damp sand and 5.6 in settled soil, still enough for turning wheels. The thin 6 mm peg holds only 1.0 and 2.3: not enough in damp sand. Dry sand does not change much.
+
 **What decides**
 
 - **Depth decides, not thickness.** 2 cm stick in dry sand: 8 cm deep 0.4 kg, 20 cm deep 2.4, 30 cm deep 6.2 (C).

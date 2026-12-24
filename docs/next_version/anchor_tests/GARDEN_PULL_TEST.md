@@ -112,7 +112,7 @@ Luggage scale (none: PULL_WITHOUT_A_SCALE), two phones (one films, one ticks), p
 | **long screw** / middle stick | **1.3** (0.8 to 1.6) | **1.2** (0.7 to 1.6) | **1.2** (0.8 to 1.5) | **1.2** (0.8 to 1.5) | **1.2** (0.7 to 1.5) |
 | **thick stick** / middle stick | **1.3** (1.1 to 1.6) | **1.2** (1.0 to 1.6) | **1.2** (1.1 to 1.5) | **1.2** (1.0 to 1.5) | **1.2** (1.0 to 1.5) |
 
-**Two methods.** For everything that stands upright: Brinch Hansen (1961) gives the best guess, Broms gives the low end. They differ by up to 4 times in soil that sticks together, and your thick stick can tell which one is right: in settled soil about 6 kg speaks for the first, about 1.5 kg for the second. The plate: a wedge of soil, or Broms for the low end. The ploughs: the same wedge, and in dry sand a scaled down pull of a 250 g plough by others (75 N).
+**Two methods.** For everything that stands upright: Brinch Hansen (1961) gives the best guess, Broms gives the low end. They differ by up to 4 times in soil that sticks together, and your thick stick can tell which one is right: in settled soil about 6 kg speaks for the first, about 1.5 kg for the second. Pulls of others speak both ways ([LOW_END](LOW_END.md)). The plate: a wedge of soil, or Broms for the low end. The ploughs: the same wedge, and in dry sand a scaled down pull of a 250 g plough by others (75 N).
 
 **What would prove the sums wrong**
 

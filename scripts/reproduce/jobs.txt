@@ -190,6 +190,8 @@ more  |  300 | - | docs/next_version/drill_bite/tricks | {sums} how_many_grams.p
 more  |  400 | - | docs/next_version/drill_bite/tricks | {sums} table_check.py | table_check.txt
 more  |  240 | - | docs/next_version/which_ground | {sums} push_needed.py | push_needed.txt
 more  |  300 | - | docs/next_version/which_ground | {sums} turned_decides.py | turned_decides.txt
+more  |  900 | pdftotext | . | {sums} -m pytest -q scripts/test_after_a_test.py | -
+more  |  400 | pdftotext | . | {sums} -m pytest -q docs/report/rough_cut/test_phone_files.py | -
 # ---- do the sentences of the reports still agree with the files they name?
 tests |  100 | - | . | {sums} -c "import sys; sys.path.insert(0, 'docs/report'); import make_report as m; sys.exit(not m.check_numbers())" | -
 tests |  100 | - | . | {sums} -c "import sys; sys.path.insert(0, 'docs/report/short'); import make_short as m; sys.exit(not m.check(open('docs/report/short/SHORT_REPORT.md', encoding='utf8').read()))" | -

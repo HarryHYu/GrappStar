@@ -38,5 +38,6 @@
 /kedge/soil/
 /scripts/
 /site/
+/site_sources/
 /systest/
 /testkit/

@@ -19,3 +19,4 @@ lxml
 ezdxf>=1.4
 playwright>=1.63
 pytest==9.1.1
+pillow-heif

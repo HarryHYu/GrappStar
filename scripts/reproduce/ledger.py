@@ -159,7 +159,7 @@ def claims(F):
         q = [m for m in log("firmware/dart/test/run_tests.sh", r"(\d+) checks, ALL PASS")]
         if not q or not q[0]:
             raise NotRun("the dart's tests")
-        return [f"| {q[0][0]} of {q[0][0]} |"]
+        return [f"Dart program 4.8 | {q[0][0]} of {q[0][0]} |"]
 
     def base_program():
         q = [m for m in log("firmware/base/test/run_tests.sh", r"(\d+) checks[^\n]*(?:PASS|0 fail)|(\d+) of (\d+)")]

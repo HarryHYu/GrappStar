@@ -4,7 +4,7 @@
 
 ## The answer
 
-1. **In dry sand: probably yes, if the front edge is filed to 0.3 mm.** By our strictest sum it then slides in 0 to 2 of 100 sands. **As it comes out of the printer (0.5 mm) the same sum says 63 to 77.**
+1. **In dry sand: probably yes, if the front edge is about 0.3 mm thin.** By our strictest sum it then slides in 0 to 2 of 100 sands. **With the 0.5 mm of the old print files the same sum says 63 to 77.** New: [print files whose edge comes out at about 0.32 mm](../scoop_edge/EDGE.md), no filing. There it slides in 3 to 10.
 2. **That sum is too strict.** A thrown plough of 250 g went under in **20 of 20** pulls, MEASURED. The sum lets it slide in 63 to 100 of 100, unless its edge is as thin as 0.5 mm. Weighed with this, our unfiled scoops slide in about 4 to 8 of 100.
 3. **58 / 32 / 10 stays.** It already counts 15 of 100 slides. We keep 15, because nobody has measured so light a blade.
 4. **For a scoop laid out by hand the question can go away: press its nose 2 to 3 cm into the sand.** On the sand morning do **not** press: there we want to know if it bites alone.
@@ -35,7 +35,8 @@ CALCULATED, strict sum, dry sand, slides in x of 100. The hold counts only when 
 | Change | 104 g | 140 g | Price |
 |---|---|---|---|
 | As printed, edge 0.5 mm | 77 | 63 | |
-| **Edge filed to 0.3 mm** | **2** | **0** | ten minutes with a file. **Do this first** |
+| **Edge 0.3 mm** | **2** | **0** | filed, ten minutes |
+| **Edge 0.32 mm, new print file** | **10** | **3** | **nothing. [Do this](../scoop_edge/EDGE.md)** (another set of 100 sands) |
 | 25 g of coins at the nose | 63 | 52 | weight |
 | 50 g at the nose | 53 | 33 | half as heavy again |
 | 100 g at the nose | 15 | 2 | no longer a light scoop |
@@ -50,9 +51,9 @@ CALCULATED, strict sum, dry sand, slides in x of 100. The hold counts only when 
 
 ## 3. A test of 15 minutes, before the print of 4.4 hours
 
-**The small scoop** from print file `04_wheels_and_scoops`, in the tray of the [table test](../table_test/TABLE_TEST.md): salt or dry sand, 4.5 cm deep. Glasses on, no salt in the eyes. Nothing under the falling scoop but the tray.
+**The small scoop,** in the tray of the [table test](../table_test/TABLE_TEST.md): salt or dry sand, 4.5 cm deep. Glasses on, no salt in the eyes. Nothing under the falling scoop but the tray.
 
-1. **After the table test,** because that one counts with the edge as printed. Now file the front edge as thin as you can. Tie on the thread. Stir and smooth the salt before every drop.
+1. **After the table test,** because that one counts with the thick edge. **Take `small_scoop_sharp_PLA.3mf`** (42 minutes, 5 g, edge about 0.36 mm, no filing). No time to print: file the edge of the old one from below. Tie on the thread. Stir and smooth the salt before every drop.
 2. A die says how you hold it: 1 nose down, 2 flat, 3 upside down, 4 left side, 5 right side, 6 rear down. Let it fall **from 30 cm** into the rear half of the tray, the line toward the front.
 3. Pull the thread by hand, low, level and slowly, **10 cm. Bite = the nose and both front edges are under the salt.** Ten drops.
 4. The same ten times **from 1 m.** Misses the tray: again, does not count.
@@ -64,9 +65,9 @@ CALCULATED, strict sum, dry sand, slides in x of 100. The hold counts only when 
 
 | Bites from 30 cm | It means |
 |---|---|
-| **8 or more** | **Print the big one.** This is a strong yes: the small one is lighter for its blade, and its edge is blunter for its size |
+| **8 or more** | **Print the big one,** `middle_scoop_sharp_PLA.3mf`. This is a strong yes: the small one is lighter for its blade, and its edge is blunter for its size |
 | 4 to 7 | Look why. Lies on its back or side? Then the landing is the problem, not the bite. Set it down by hand ten times and count again |
-| 3 or fewer | **Tape 8 g of coins on the blade near the nose,** five more. Bites now? Then weight for each cm2 counts, and the big one has it: print it, but file it well. Still slides: **do not print the big one** |
+| 3 or fewer | **Tape 8 g of coins on the blade near the nose,** five more. Bites now? Then weight for each cm2 counts, and the big one has it: print it, with the sharp edge. Still slides: **do not print the big one** |
 
 **How often this is wrong** (CALCULATED): a scoop that bites half the time passes in 5 of 100 tests, one that bites 85 of 100 times passes in 82, one with 95 in 99.
 
@@ -77,7 +78,7 @@ CALCULATED, strict sum, dry sand, slides in x of 100. The hold counts only when 
 - It is 3.25 times smaller than the 140 g scoop. In loose grains a true copy would weigh 4.1 g. Printed it weighs 5.3 g, so **for loose sand it needs no coins.**
 - On a hard crust the weight for each cm2 counts: 0.45 g against 1.1. **8 g of coins make that honest.** So the two runs, without and with coins, stand on both sides of the truth.
 - **From 30 cm it lands like the big one from 1 m. From 1 m it lands like the big one from about 3 m,** and that is like being thrown.
-- Its 0.5 mm edge is like 1.6 mm on the big one, and a grain is big for it. **So a yes counts more than a no.**
+- Its 0.36 mm edge is like 1.2 mm on the big one, and a grain is big for it. **So a yes counts more than a no.**
 - **It cannot show** damp sand, stones, a dry crust outside, or if the big one breaks. **Never drop the big one.**
 
 ## 4. What becomes of 58 / 32 / 10
@@ -91,9 +92,9 @@ CALCULATED, strict sum, dry sand, slides in x of 100. The hold counts only when 
 | **15, as it is** | 10 | **32** | **58** |
 | 30 | 10 | 26 | 64 |
 | 50 | 10 | 19 | 71 |
-| 75 (strict sum, edge not filed) | 10 | 9 | 81 |
+| 75 (strict sum, edge 0.5 mm) | 10 | 9 | 81 |
 
-**DECIDE needs no new number.** It already says that the scoop digs in only with a front edge filed to 0.3 mm. That sentence is the most important one on the scoop.
+**DECIDE needs no new number.** It already says that the scoop digs in only with a thin front edge of about 0.3 mm. That sentence is the most important one on the scoop.
 
 ## Weak points
 

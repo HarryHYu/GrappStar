@@ -48,3 +48,29 @@ item("m_laun", "The rope is caught on a root or a stone", "t_field", "gr_s")
 N["pw1y"]["do"][2] = "Dummy dart too light: print it again, else the distances are wrong. A launcher part too light: do not use it, print it again."
 # the student's morning page shows this page for a burning printer too
 N["x_fire"]["do"][1] = "<b>Call 000.</b> Say what burns: a lithium battery, or the 3D printer."
+
+# two things that look alike: only the six dangerous pairs of the list, on one page
+E("alike", "Two things look alike: mark these six today", [
+    "<b>Plastic body or strong black body?</b> All parts fit both. Battery cells go only into the strong black one. Write TEST on the plastic one.",
+    "<b>Socket with 2 pins or 3 pins?</b> The ON plug goes only into the one with 2. Bright paint on the plug and on that socket.",
+    "<b>Dummy battery or real cell?</b> Same size. The dummy is printed and light, 10 g. Write DUMMY on it. No real cell in the open box.",
+    "<b>Two small boards the same?</b> Perhaps the voltage converters. One gives 8.0 volts, the one for the dart 5.04. Not sure which? Measure each one alone, before you join it. Tape on both, with the number: 8 volts kill the small computer.",
+    "<b>Launcher parts, plain or strong black?</b> Yoke, sled, pins, axle, sleeve, keys. Plain ones can break with the first spring. A big S by pen on each black one.",
+    "<b>Charger: LiPo 3S or LiIo 2S?</b> Flat pack: LiPo 3S. Round cells: LiIo 2S. The wrong one can start a fire. A second person reads it aloud.",
+    "<b>Your two are not here?</b> Do not guess. Tap Still wrong and send a photo of both side by side."],
+    [("LK", "**Plastic dart body / strong black body**"), ("LK", "every part of one fits the other"), ("LK", "**ON plug's socket (2 pins) / charge socket (3 pins)**"), ("LK", "dummy is printed plastic, light (10 g)"), ("LK", "**Small converter set to 8.0 V / the dart's one set to 5.04 V**"), ("LK", "8 V on the 5 V line kills the small computer"), ("LK", "plain yoke at its limit already with one spring: can break while drawn"), ("LK", "pen: a big S on each black one."), ("LK", "round cells overcharged, fire"), ("LK", "read aloud by the second person")])
+item("m_dart", "Two things look alike: which is which?", "d_lr", "alike")
+item("m_lr", "Two things look alike: which is which?", "d_lr", "alike", None, False)
+
+# a print that stopped before its end
+E("rp_stop", "The print stopped before the end", [
+    "Let the plate cool, then take everything off.",
+    "<b>A piece with its full height is good.</b> Keep it. The half ones are waste: no glue, do not use them.",
+    "Print only what is missing: open the file again, click each piece you do not need, press Delete, slice.",
+    "File 01a: nothing is whole before the last minutes, print it again. File 01b: the small plate and the flat plough can be good.",
+    "Why? Look at the printer's screen and send a photo of it. Next time: start in the morning, somebody at home and awake until it ends."],
+    [("RF", "a print that stops before leaves nothing whole"), ("RF", "The small plate is whole after 45"), ("RF", "Print only what is missing: open the file again, click each piece you do not need, press Delete, slice."), ("SFW", "**Somebody is at home and awake until the print ends.** Big plates start at 7 in the morning.")], pic="s_plate", still="sr_lay2")
+item("m_print", "The print stopped half way, or in the night", "s_plate", "rp_stop", 2)
+item("m_sprt", "The print stopped half way, or in the night", "s_plate", "rp_stop", None, False)
+# the drills turn the wrong way: one tap from the list of the dart, not hidden behind wires and battery
+item("m_mech", "The drills screw out, not in", "d15b", "m_wrong2", 1)

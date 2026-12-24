@@ -128,8 +128,8 @@
    "folder": "wait/only_after_the_drill_test_HALF_or_NO",
    "source": "docs/next_version/drill_bite/plate/DRILL_ENDS_1_with_knob_PLA.3mf",
    "source_sha256": "93b5af3ac5bdc107db562e412c5806ff077678dfa93c0dcd12f8403675f41e43",
-   "minutes": 112,
-   "grams": 55.6,
+   "minutes": 113,
+   "grams": 56.0,
    "parts": 5,
    "plastic": "PLA",
    "settings": {
@@ -143,7 +143,7 @@
     "enable_support": "0",
     "curr_bed_type": "Textured PEI Plate"
    },
-   "sha256": "93b5af3ac5bdc107db562e412c5806ff077678dfa93c0dcd12f8403675f41e43"
+   "sha256": "f09ee0d4748f515798525afff47831e72476a9d830ef86b5495eed97010aad4b"
   },
   {
    "nr": 7,
@@ -224,8 +224,8 @@
    "folder": "wait/only_when_the_sand_day_is_fixed",
    "source": "docs/next_version/test_cart/cart_1_deck_PLA.3mf",
    "source_sha256": "e94728b48950be285782d736872b25f980ee3f6e7c68cde1ad1be1403004ae11",
-   "minutes": 217,
-   "grams": 135.8,
+   "minutes": 220,
+   "grams": 136.7,
    "parts": 1,
    "plastic": "PLA",
    "settings": {
@@ -239,7 +239,7 @@
     "enable_support": "0",
     "curr_bed_type": "Textured PEI Plate"
    },
-   "sha256": "e94728b48950be285782d736872b25f980ee3f6e7c68cde1ad1be1403004ae11"
+   "sha256": "1e853f5d7f6d2c12632adbcf62ee6fb686f00ec38f2a60334bdd050039c8d225"
   },
   {
    "nr": 11,
@@ -248,8 +248,8 @@
    "folder": "wait/only_when_the_sand_day_is_fixed",
    "source": "docs/next_version/test_cart/cart_2_wheels_PLA.3mf",
    "source_sha256": "150c0c4466cf5439325cae79c27301f97e07ac9d90eb0d472ade83a9a125dfc4",
-   "minutes": 262,
-   "grams": 165.4,
+   "minutes": 266,
+   "grams": 166.6,
    "parts": 12,
    "plastic": "PLA",
    "settings": {
@@ -263,7 +263,7 @@
     "enable_support": "0",
     "curr_bed_type": "Textured PEI Plate"
    },
-   "sha256": "150c0c4466cf5439325cae79c27301f97e07ac9d90eb0d472ade83a9a125dfc4"
+   "sha256": "f1714d444269239597be67473899ba86bae3090a458105cb421648dc2f22365f"
   },
   {
    "nr": 12,
@@ -392,7 +392,7 @@
    "folder": "after_15_January/when_the_four_bearing_pieces_fit",
    "source": "base/print_sets/ready/1_launcher_by_hand_PLA_1a_winch_turning_parts.3mf",
    "source_sha256": "85db0d0108ac5f7bb7cb0b0dd987b3501b225abc6e27259500b61a0b11c7112d",
-   "minutes": 263,
+   "minutes": 262,
    "grams": 146.5,
    "parts": 6,
    "plastic": "PLA",
@@ -416,7 +416,7 @@
    "folder": "after_15_January/when_the_four_bearing_pieces_fit",
    "source": "base/print_sets/ready/1_launcher_by_hand_PLA_1b_winch_frame_and_crank.3mf",
    "source_sha256": "c6e64c4cb9136abac437cadb3ee664468c1c04cef427b44e7d98c6d4fb36969a",
-   "minutes": 401,
+   "minutes": 402,
    "grams": 219.0,
    "parts": 3,
    "plastic": "PLA",

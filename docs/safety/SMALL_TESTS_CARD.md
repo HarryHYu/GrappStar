@@ -20,7 +20,7 @@ For the tests **without springs and without the launcher**. **Three things are n
 <!-- widths 34 30 36 -->
 | Test | Stop at | What can hurt you most |
 |---|---|---|
-| Drill by hand | push **1 kg**, no pulling | the sharp point in your other hand |
+| Drill by hand | push **1 kg**, pull out **3 kg** | the sharp point in your other hand |
 | Garden, thick stick, both big screws, plate, ploughs | **15 kg** | **not small:** piece or cord flies, you fall backwards |
 | Garden, thin stick and dart's drill | **5 kg**, drill without a nail **1.5 kg** | the piece snaps, a splinter |
 | Garden, the two fork screws | **1.5 kg**, with steel rods **4 kg** | the same |

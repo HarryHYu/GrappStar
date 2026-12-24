@@ -19,7 +19,7 @@
 
 | Print next | Do NOT print |
 |---|---|
-| **four drill ends:** `DRILL_ENDS_1_with_knob_PLA.3mf`, 1.9 h | **the strong black dart parts** |
+| **four drill ends:** `DRILL_ENDS_1_with_knob_PLA.3mf`, 1.9 h (in the zip: `12_four_drill_ends`) | **the strong black dart parts** |
 | only with dry sand in reach: **first the salt test** (sheet 11), its pieces are in wheels_and_scoops, 3.4 h. The scoop digs in? Then `small_scoop_sharp_PLA.3mf` (folder scoop_edge), 42 min, and its ten drops (envelope 3, sheet 12). 8 of 10 bite? Then `middle_scoop_sharp_PLA.3mf` (folder scoop_edge), 4.4 h, 118 g, for sand morning 2 | **all launcher plates, also the key test:** the next anchor may need another launcher |
 
 **Is an honest story still strong? We think yes, with three things in it.** 1. A guess written down first, and a test that could prove it wrong. 2. The reason, measured: the rod says __ kg, the dart has 0.16 kg for each drill. 3. **The strongest real test: the garden pull test, 58 pulls, six shapes, prediction beside the result.** 38 of them come on the two garden mornings. No hours left for the other 20? The first 38 are enough. Say aloud: no mission, no shot, the dart does not hold.

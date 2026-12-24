@@ -80,7 +80,11 @@ function roundsWords(whole, planned = PLANNED, ended = false, spoiled = 0, gap =
   if (whole >= planned) return ""; if (ended) return `Ended after ${whole} of ${planned}: no answer, ${whole} round${whole === 1 ? "" : "s"} kept.`;
   return `${whole} of ${planned} rounds, go on, the answer comes after round ${planned}.` + (spoiled ? ` ${spoiled} spoiled.` : "") + (gap ? ` ${gap === 1 ? "Round 1 is" : `Rounds 1 to ${gap} are`} missing here: on another phone, or typed as another ground?` : "");
 }
-const early = (pulls, stopped = false) => { const [w, s, g] = wholeRounds(pulls), [n, all12, k] = begun(pulls); if (w >= PLANNED || all12 && k >= NEED) return "";
+function typing(pulls) {                                          // round 12 is half typed: nobody looks yet. See typing() in ../garden_analyse.py
+  const P = pulls.filter(p => T_MAIN.includes(p.piece) && p.round <= STEP1), R = [...new Set(P.map(p => p.round))].sort((a, b) => a - b), last = P.filter(p => p.round === R[0] + PLANNED - 1), end = R.slice(-4);
+  return last.length > 0 && last.every(good) && P.some(p => end.includes(p.round) && !last.some(q => q.piece === p.piece));
+}
+const early = (pulls, stopped = false) => { const [w, s, g] = wholeRounds(pulls), [n0, all0, k] = begun(pulls), half = all0 && w < PLANNED && typing(pulls), n = n0 - half, all12 = all0 && !half; if (w >= PLANNED || all12 && k >= NEED) return "";
   if (all12 && !stopped) return `All ${PLANNED} rounds are pulled, but only ${k} are whole. At least ${NEED} are needed: ${NEED - k} more on a third morning, then the answer comes.`;
   return roundsWords(stopped ? w : Math.min(n || w, PLANNED - 1), pulls.length && pulls.every(p => scoop(p.piece)) ? PLANNED_SCOOP : PLANNED, stopped, s, g); };
 function twoSteps(pulls) {
@@ -131,7 +135,7 @@ function report(pulls, P, invented, stopped = []) {
     if (nextStep(here)) o.push("  " + nextStep(here).replace("\n", "\n  "));
     if (twoSteps(here)[1]) o.push("  Rounds 1 to 12 had ended the test. The rounds from 41 on are not used for the long screw against the two sticks.");
     for (const [a, b] of PAIRS) { const c = compare(here, a, b); if (!("ratio" in c)) continue; const q = P.ratios[`${PIECES[a]}/${PIECES[b]}`][SOILS[s]];
-      o.push(`  ${a} / ${b}: ${f2(c.ratio)} times (true value between ${f2(c.low)} and ${f2(c.high)}, ${c.rounds} rounds), ${c.low > 1 || c.high < 1 ? "a clear difference" : "no clear difference (not a proof that they are equal)"}. Predicted ${f2(q.best)} (${f2(q.low)} to ${f2(q.high)}): ${c.low > q.high || c.high < q.low ? "SUMS WRONG here" : "fits"}.` + (c.lost ? ` ${c.lost} rounds ended at a limit and are missing here: look at them by hand.` : "")); }
+      o.push(`  ${a} / ${b}: ${f2(c.ratio)} times (true value between ${f2(c.low)} and ${f2(c.high)}, ${c.rounds} rounds), ${c.low > 1 || c.high < 1 ? "a clear difference" : "no clear difference (not a proof that they are equal)"}. Predicted ${f2(q.best)} (${f2(q.low)} to ${f2(q.high)}): ${c.low > q.high || c.high < q.low ? "SUMS WRONG here" : c.ratio >= q.low && c.ratio <= q.high ? "fits" : "our guess was wrong, but the two ranges still touch"}.` + (c.lost ? ` ${c.lost} rounds ended at a limit and are missing here: look at them by hand.` : "")); }
   }
   return o.join("\n").trim();
 }

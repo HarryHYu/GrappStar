@@ -9,7 +9,7 @@ Two versions. **Do the short one. The long one is for a second day, if you feel 
 
 > **Added on 23 December 2026, before any pull: a fourth kind of pull, wheels TURNED by a helper.** A rover drives its wheels. Freely turning ones judge it too hard: they put it on the right side of the door in only 63 of 100 cases, turned ones in 89 (our guesses).
 
-**The plan of the day** (packing list, times, who does what): [SAND_DAY_PLAN.pdf](../test_days/SAND_DAY_PLAN.pdf). This page explains the test.
+**The plan of the day** (packing list, times, who does what): [SAND_DAY_PLAN.pdf](../test_days/SAND_DAY_PLAN.pdf). This page explains the test. **One plan since 24 December:** page 2 of the wheel test (blocked and turning, 8 rounds, the same 5 kg cart) asked the same as these pulls and is gone. The hand winch ([WINCH_RESCUE](../winch_rescue/WINCH_RESCUE.pdf)) is part 2 of the same morning when no scoop is printed.
 
 **Two questions, in the same loose dry sand:**
 1. **How much easier does a stuck 5 kg cart come out when its wheels can turn?** This is the most useful question of the morning.
@@ -50,7 +50,7 @@ Two versions. **Do the short one. The long one is for a second day, if you feel 
 1. Hang 2 litres of water on the scale: about 2.0 kg. **The number must fall again when you lift the water a little.** It stays? That is the hold function: switch it off, or you cannot read the pull at the end. Lay the scale flat and set it to zero. Loosen a lane 20 cm deep, smooth it.
 2. Draw the order of the three from a cup, new for each round.
 3. **Cart, wheels locked** (pins in, levers up): tie the cord on first, then wiggle it in to the axles, or dig slots and push the sand back. Pull level and slowly, 1 cm a second, **at least 40 cm far**. Two numbers: the **highest**, and the one **at the end** while it still moves. Stop at 15 kg.
-4. **Cart, wheels free:** pull the pins out, turn each wheel once by hand to shake the sand out. Dig in just as deep. The same two numbers.
+4. **Cart, wheels free:** turn each wheel once by hand to shake the sand out. **Put all four pins in, dig it in just as deep, and only then pull the pins out.** So both kinds get the same bed (24 December, taken over from the wheel test. Before, this page said pins out first). The same two numbers.
 5. **Scoop:** set it down on its nose and its line end, nose toward you. Cord 2 m: **your 1 mm line, or a cord of which 2 m get less than 2 cm longer at 5 kg. No nylon,** it snaps back. Low and level, never from the side: a line at 30 degrees costs about a third of the hold (simulated). Pull 120 cm, 1 cm a second. Highest kg between 60 and 120 cm. It only slides on top: write 0. **Stop at 7 kg.** Lay it down by hand, never drop or throw it: its nose can break (calculated).
 6. **Cart, wheels turned:** see "Wheels turned by hand" below. In every round, order from the cup.
 7. Five rounds. Fresh or freshly loosened sand each time. Then stop, good or bad. Fill the holes.
@@ -69,7 +69,7 @@ Two versions. **Do the short one. The long one is for a second day, if you feel 
 
 - **Never by the top of the wheel.** Who pushes there pushes the cart with the same force, about 4 kg for four wheels (calculated, `../wheel_test/turned.py`). The scale does not see it.
 - **So with sticks:** 32 cm long, one along the thick spoke of every wheel, locking pins out, free end 28 cm above the axle and 4 cm below it, a cross stick joins the two of each side. One helper turns all four. The hands need only a sixth: about 0.7 kg.
-- **Which way, how fast:** top end forward, from 10 to 2 o'clock in 4 seconds, while the cart is pulled 4 cm. The rim then runs 2.5 times as fast as the cart. One number: the highest. It rolls out by itself: 0. **Stop at 6 kg,** because the helper is near.
+- **Which way, how fast:** top end forward, from 10 to 2 o'clock in 4 seconds, while the cart is pulled 4 cm. **Turn the wheels a little faster than you pull:** the rim then runs 10 cm, 2.5 times as fast as the cart. Slower than the cart, and the wheels brake. One number: the highest. It rolls out by itself: 0. **Stop at 6 kg,** because the helper is near.
 - **Dry run on a smooth floor, the evening before.** D = kg to drag the cart with locked wheels. S = kg on a scale tied *behind* the cart while the helper turns the wheels and they slip on the spot. **Helper's push in the sand = 4 x (S - D) / D.** We guess 0.7 kg. Over 1.3: the helper pushes, practise again.
 - **Prediction:** on the scale 1.0 kg (0 to 3.5), with the push added **1.7 kg (0.7 to 4.2)**. The middle one of five **under 2.5 kg = the door to a machine for a 3 kg rover stays open** (`../which_way/`). Between 2.1 and 2.9 it is too close to call.
 - **What it does not show:** only the first 4 cm, not the whole way out.

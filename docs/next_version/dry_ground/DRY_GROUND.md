@@ -47,7 +47,7 @@ For 15 cm of wet soil: 30 litres for loam, up to 55 for clay. The pull field, 32
 
 > **One table, one ground, one kind of water.** Ground without water, ground after rain and ground that you watered are three grounds. Each gets its own sheet, also in the same garden. Start a new sheet when the word changes.
 > In every sentence with a number the word stands too: "settled soil, **watered**, 2.1 kg". Never write "moist garden soil" for a spot that you watered.
-> **Two mornings of one garden test:** both without water or both watered, the same litres, the same wait. The word has changed by the second morning? Do not add to the old sheet.
+> **Two mornings of one garden test:** both without water or both watered, the same litres, the same wait. Rain between them? Go on when nothing shines or sticks at 8 cm: the pieces are compared inside each round, and by our sum rain makes all of them weaker alike ([sums](../../report/paper/garden_pulls/swap_and_rain.txt)). The kilos of the two days stay apart.
 
 Why its own ground: watered soil is wet above and dry below, and nobody knows if it is as firm as after weeks of rain. The rover will not water its ground either: a yes on a watered spot is no yes for a dry field.
 

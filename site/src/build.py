@@ -77,7 +77,7 @@ def wheel_page():
     if not os.path.exists(to) or open(to).read() != t: open(to, 'w').write(t)
 wheel_page()
 bundle.write()
-NAV=[('dart','Dart'),('launcher','Launcher'),('proof','Proof'),('why','Why'),('build','Build'),('next','Next'),('try','Try it')]
+NAV=[('dart','Dart'),('launcher','Launcher'),('proof','Proven?'),('why','Why'),('build','Build'),('next','Next'),('try','Try it')]
 FLOW=[('index','Home',''),('dart','The dart','160 mm long, 255 g, and it has to stand up by itself.'),('launcher','The launcher','One motor draws, fires and winds in.'),('proof','What is proven','What was checked, what broke, and what nobody has tested yet.'),
 ('why','Who needs it','The problem, the people who have it, and who came close before.'),('build','Build it','The print files in order, the price of the parts, the safety limits.'),('next','What comes next','Four small tests first, then the machine, and three ways to do better.'),('try','Try the numbers','Will an anchor free your rover? Weight, wheels and ground, and an honest answer.')]
 have=lambda f: os.path.exists(S+f)
@@ -183,7 +183,7 @@ def page(name):
   <a class="nextup" href="{nx[0]}.html"><span class="dim">{ftxt}</span><b>{nx[1]}</b></a>
   <div class="hole" aria-hidden="true"></div>
   <div class="cols">
-    <div class="small dim m"><p>State of 24 December 2026. No complete machine exists yet, nothing of this version has been fired, and no drill of it has been in soil. Hollow figures on this site are calculated, solid ones are real.</p><p>Pictures are rendered from the drawings. Built with the help of AI.</p></div>
+    <div class="small dim m"><p>State of 24 December 2026. No complete machine exists yet, nothing has ever been fired, and no drill has been in soil. Hollow figures on this site are calculated, solid ones are real.</p><p>Pictures are rendered from the drawings. An AI tool made most of the drawings, the programs and the sums.</p></div>
     <ul class="small">{''.join(f'<li><a href="{n}.html">{t}</a></li>' for n,t in NAV[:len(NAV)//2])}</ul>
     <ul class="small">{''.join(f'<li><a href="{n}.html">{t}</a></li>' for n,t in NAV[len(NAV)//2:])}<li><a href="proof.html#made">How it was made</a></li><li><a href="story.html">How it got here</a></li><li><a href="data.html">Open data</a></li></ul>
   </div>

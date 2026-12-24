@@ -272,11 +272,11 @@ def circle(c, r, z, k=72): a = np.linspace(0, 2 * math.pi, k, endpoint=False); r
 def cord(name, pts, r, m): v, f = D.tube(D.resample(pts, 1.0), r, 8); return D.obj(name, D.mesh(name, v * D.MM, f, m, smooth=80), "ENV")
 
 
-def grains(name, pts, mat_, size=(0.28, 0.6), seed=1):
+def grains(name, pts, mat_, size=(0.28, 0.6), seed=1, bev=0.12):
     """salt grains: small cubes with broken corners; pts in mm"""
     r = np.random.default_rng(seed); src = []
     for i in range(6):
-        b = D.Build(); b.box((-0.5, -0.5, -0.5), (0.5, 0.5, 0.5), mat_, 0.12 + 0.02 * i, 1); o_ = b.make("gr", "ENV"); o_.data.transform(Matrix.Diagonal((1.0, 0.75 + 0.05 * i, 0.65 + 0.06 * i, 1.0))); src.append(o_)
+        b = D.Build(); b.box((-0.5, -0.5, -0.5), (0.5, 0.5, 0.5), mat_, bev + (0.02 if bev > 0.05 else 0.006) * i, 1); o_ = b.make("gr", "ENV"); o_.data.transform(Matrix.Diagonal((1.0, 0.75 + 0.05 * i, 0.65 + 0.06 * i, 1.0))); src.append(o_)
     k = len(pts); return E.scatter(name, src, np.asarray(pts) * D.MM, r.uniform(0, 6.283, (k, 3)), r.uniform(*size, k), r.integers(0, 6, k))
 
 
@@ -853,8 +853,8 @@ def scoop_salt():
     gm = table_salt("salt_wg", True)
     k = 120000; th, rad = rng.uniform(0, 6.283, k), (R0 - 1.2) * np.sqrt(rng.random(k)); px, py = rad * np.cos(th), rad * np.sin(th); grains("in_tin", np.c_[px, py, zs(px, py) + 0.15], gm, size=(0.45, 0.9), seed=2)
     k = 4200; px, py = rng.normal(sc[0] + 6, 24, k), rng.normal(0, 22, k); ok = np.hypot(px, py) < R0 - 3; px, py = px[ok], py[ok]; grains("crystals", np.c_[px, py, zs(px, py) + 0.35], gm, size=(0.8, 1.5), seed=6)
-    top = L[:, 2] < 0.3; B_ = L[top]; k = 420; u = rng.uniform(8, 36, k); w = rng.uniform(-1, 1, k) * 20 * (1 - u / 44); P3 = np.c_[u, w, np.full(k, 0.35)] @ X[:3, :3].T + X[:3, 3]; grains("on_blade", P3, gm, size=(0.3, 0.7), seed=8)
-    rimk = 260; th = rng.uniform(0, 6.283, rimk); grains("on_table", np.c_[np.r_[rng.normal(-55, 20, rimk)], np.r_[rng.normal(-118, 12, rimk)], np.full(rimk, 0.25)], gm, size=(0.3, 0.7), seed=9)
+    top = L[:, 2] < 0.3; B_ = L[top]; k = 420; u = rng.uniform(8, 36, k); w = rng.uniform(-1, 1, k) * 20 * (1 - u / 44); P3 = np.c_[u, w, np.full(k, 0.35)] @ X[:3, :3].T + X[:3, 3]; grains("on_blade", P3, gm, size=(0.35, 0.75), seed=8, bev=0.02)
+    rimk = 260; th = rng.uniform(0, 6.283, rimk); grains("on_table", np.c_[np.r_[rng.normal(-55, 20, rimk)], np.r_[rng.normal(-118, 12, rimk)], np.full(rimk, 0.25)], gm, size=(0.35, 0.75), seed=9, bev=0.02)
     # the cord: from the eye over the rim and down to the cup
     th_ = G.plain("thread", "#2b5fb0", 0.55, 0.35, bev=0.0)
     end = np.array([XE + 1.2, eye[1] * 0.2 + (eye[1] + (R0 - eye[0]) * u_[1] / u_[0]) * 0.8]); over = [(R0 + 0.3 - 0.8, end[1], RIM + 1.2), (R0 + 0.8, end[1], RIM + 1.5), (R0 + 2.4, end[1], RIM + 0.2), (XE + 1.0, end[1], RIM - 6)]
@@ -864,10 +864,16 @@ def scoop_salt():
     loft("cup", [circle(cc, rz(z) + dr, z) for z, dr in ((bot + 2, -2.5), (bot + 3, -0.7), (top_, -0.7), (top_, 0.0), (bot, 0.0), (bot, -2.5))], paper, cap0=True, smooth=40)
     loft("lip", [circle(cc, rt + 0.2 + 1.5 * math.cos(a_), top_ + 1.5 * math.sin(a_)) for a_ in np.linspace(0, 2 * math.pi, 10, endpoint=False)], paper, loop=True, smooth=80)
     for s_ in (-1, 1): hole = np.array([cc[0], cc[1] + s_ * (rz(top_ - 7) + 0.5), top_ - 7]); cord("bail", np.array([apex, hole, hole - [0, s_ * 2.8, 1.6]]), 0.55, th_)
-    coins = [M("brass"), M("zinc"), G.metal("copper", (0.72, 0.40, 0.24, 1), 0.34, 0.6, (0, 0, 0), scale=0.4)]
-    for k_ in range(150):
-        z = top_ - 48 + 40 * (k_ / 149) ** 1.0; rad = rng.random() ** 0.5 * (rz(z) - 13.0); a_ = rng.uniform(0, 6.283); r_ = rng.uniform(8.5, 12.0); nrm = np.array([rng.normal(0, 0.28), rng.normal(0, 0.28), 1.0]); nrm /= np.linalg.norm(nrm); c_ = np.array([cc[0] + rad * math.cos(a_), cc[1] + rad * math.sin(a_), z])
-        b = D.Build(); b.cyl(c_, c_ + nrm * 1.8, r_, coins[rng.integers(0, 3)], seg=40); b.make("coin", "ENV")
+    coins = [G.metal(n_, c_, 0.36, 0.8, (0, 0, 0), bev=0.0, scale=0.4) for n_, c_ in (("coin_brass", (0.80, 0.60, 0.28, 1)), ("coin_nickel", (0.62, 0.63, 0.64, 1)), ("coin_copper", (0.70, 0.40, 0.25, 1)))]
+    for layer in range(17):
+        z = top_ - 45.0 + 2.45 * layer; room = rz(z) - 1.4; laid = []
+        for _ in range(400):
+            r_ = rng.uniform(8.0, 11.5); rad = math.sqrt(rng.random()) * max(room - r_, 0.0); a_ = rng.uniform(0, 6.283); q_ = np.array([cc[0] + rad * math.cos(a_), cc[1] + rad * math.sin(a_)])
+            if any(np.linalg.norm(q_ - p_) < r_ + s2 for p_, s2 in laid): continue
+            laid.append((q_, r_)); c_ = np.array([q_[0], q_[1], z + rng.uniform(0, 0.25)]); tx, ty = rng.normal(0, 0.012 if layer < 16 else 0.10, 2)
+            Q = Rot((1, 0, 0), math.degrees(tx))[:3, :3] @ Rot((0, 1, 0), math.degrees(ty))[:3, :3]; mt = coins[rng.integers(0, 3)]; seg = 64
+            rings = [circle((0, 0), r_ * k_, h) for k_, h in ((0.97, 0.0), (1.0, 0.25), (1.0, 1.75), (0.97, 2.0), (0.88, 2.0), (0.86, 1.72), (0.45, 1.72), (0.02, 1.76))]
+            loft("coin", [v_ @ Q.T + c_ for v_ in rings], mt, cap0=True, cap1=True, smooth=28)
     # the spatula beside the tin
     flat_spoon(np.array(o("spoon", (-52.0, -128.0))), o("spa", 9.0), beech("beech"))
     # light: the morning sun through a window with a cross bar, warm; the room fills the shadows

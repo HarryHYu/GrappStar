@@ -43,13 +43,17 @@ function go(i,a){if(way[way.length-1][0]==i)return;way.push([i,a||""]);show()}
 function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e}
 function btn(c,t,f){var b=el("button",c,t);b.onclick=f;return b}
 function text(h){var d=el("div","",h);return d.textContent}
-function img(k,alt){var i=el("img");i.width=T.size[k][0];i.height=T.size[k][1];i.alt=alt;i.dataset.pic=k;if(P)i.src=P[k][0];else wait.push(i);return i}
+/* a picture is a photo (WebP), or a drawing: every board is in the file once ("*"), a picture names its boards, the window on them and the pins on top */
+function src(k){var p=P[k][0],B=P["*"],x=0,o="";if(typeof p=="string"&&p.charAt(0)!="<")return p;if(typeof p!="string"){p.forEach(function(q){o+='<svg x="'+x+'" width="'+q[1]+'" height="'+q[2]+'" viewBox="'+q[3]+'" class="'+q[0].charAt(0)+'">'+B.v[q[0]]+q[4]+"</svg>"+(p.length>1?'<rect x="'+(x+.5)+'" y=".5" width="'+(q[1]-1)+'" height="'+(q[2]-1)+'" fill="none" stroke="#999"/>':"");x+=q[1]+6});
+ p='<svg xmlns="http://www.w3.org/2000/svg" width="'+P[k][1]+'" height="'+P[k][2]+'" viewBox="0 0 '+P[k][1]+" "+P[k][2]+'" font-family="Arial,Liberation Sans,sans-serif"><style>'+B.css+"</style>"+o+"</svg>"}
+ return P[k][0]="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(p)}
+function img(k,alt){var i=el("img");i.width=T.size[k][0];i.height=T.size[k][1];i.alt=alt;i.dataset.pic=k;if(P)i.src=src(k);else wait.push(i);return i}
 /* first the start page and all danger pages (tree0), then the program, then the other pages, last the pictures */
 function more(){if(full||!$("tree"))return;T=J("tree");N=T.nodes;full=true;IDX=null;var w=way;if(!ok(way))way=[[T.start,""]];if(w!=way||$("m").dataset.wait)show();else if($("find")&&$("find").value)$("find").oninput()}
 window.fixit={more:more,pics:function(){pics()}};
 /* the pictures stand behind the program: on a slow line every button works long before they are here */
-function pics(){if(P||!$("pics"))return;P=J("pics");wait.forEach(function(i){i.src=P[i.dataset.pic][0]});wait=[]}
-function fig(k,alt){var b=btn("fig","",function(){if(!P)return;$("zi").src=P[k][0];$("zi").alt=alt;$("zi").style.width=Math.max(P[k][1]*1.25,innerWidth*1.9)+"px";$("zoom").className="on";$("zx").focus()});b.append(img(k,alt));b.append(el("small","","Tap to make it bigger"));b.setAttribute("aria-label","Picture: "+alt+". Tap to make it bigger");return b}
+function pics(){if(P||!$("pics"))return;P=J("pics");wait.forEach(function(i){i.src=src(i.dataset.pic)});wait=[]}
+function fig(k,alt){var b=btn("fig","",function(){if(!P)return;$("zi").src=src(k);$("zi").alt=alt;$("zi").style.width=Math.max(P[k][1]*1.25,innerWidth*1.9)+"px";$("zoom").className="on";$("zx").focus()});b.append(img(k,alt));b.append(el("small","","Tap to make it bigger"));b.setAttribute("aria-label","Picture: "+alt+". Tap to make it bigger");return b}
 function list(a){var o=el("ol");a.forEach(function(t){o.append(el("li","",t))});return o}
 var ST={dart_off:"Dart: loop plug OUT, USB OUT",dart_on:"Dart: loop plug IN, USB OUT",dart_usb:"Dart: USB IN, loop plug OUT",base_off:"Launcher: battery OUT, USB OUT",base_usb:"Launcher: USB IN, battery OUT",base_on:"Launcher: USB IN, battery IN. Hands away"};
 var MT={VOLT:"Meter on volts: V with the straight line",OHM:"Meter on ohms: the sign &Omega;",BEEP:"Meter on beep: the sound waves"},TAG={fix:["","Do this"],ok:["ok","This is normal"],stop:["stop","Stop"],help:["","How to"]};

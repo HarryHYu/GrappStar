@@ -1246,6 +1246,7 @@ def cutting_sheet(D, path):
     def t(x, y, s, b=0, pt=9, a="l"): c.setFont("LSB" if b else "LSR", pt / mm); {"l": c.drawString, "r": c.drawRightString, "c": c.drawCentredString}[a](x, y, s)
     for k, P in enumerate(pages_):
         if k: c.scale(mm, mm)
+        said = set()
         c.setFillColor(black); c.setStrokeColor(black); t(10, 197, "Cutting sheet: every wire at its true length", 1, 15); t(287, 197, f"Page {k + 1} of {len(pages_)}", 0, 10, "r")
         t(10, 190.5, "Print at 100 % (not \"fit to page\"). Then measure this line with a ruler. It must be exactly 100 mm long. If not, do not use the sheet.", 0, 9.5)
         c.setLineWidth(.3); c.line(X0, 184, X0 + 100, 184)
@@ -1262,7 +1263,10 @@ def cutting_sheet(D, path):
                     for i in range(int(L // 8) + 1): c.rect(X0 + 8 * i, yb, min(4, max(0, L - 8 * i)), h, stroke=0, fill=1)
                 c.setFillColor(HexColor("#e2e2e2")); c.rect(X0, yb, s0, h, stroke=0, fill=1); c.rect(X0 + L - s1, yb, s1, h, stroke=0, fill=1); c.setLineWidth(.2); c.line(X0 + s0, yb, X0 + s0, yb + h); c.line(X0 + L - s1, yb, X0 + L - s1, yb + h); c.rect(X0, yb, L, h); c.setLineWidth(.3)
                 for x in (X0, X0 + L): c.line(x, yb - .9, x, yb + h + .9)
-                c.setFillColor(black); t(X0 + 1.5, y + 1.0, f"{plain(w['a'])}  to  {plain(w['b'])}", 0, 7.6); done.append((n, k + 1, L))
+                s = f"{plain(w['a'])}  to  {plain(w['b'])}"
+                for a_, b_ in (("front motor driver", "DRV#1"), ("rear motor driver", "DRV#2")):         # the run sheet's name for it, once on every page
+                    if a_ in s and b_ not in said: said.add(b_); s = s.replace(a_, f"{a_} ({b_})", 1)
+                c.setFillColor(black); t(X0 + 1.5, y + 0.9, s, 0, 9.5); done.append((n, k + 1, L))
         t(10, 6, "Lengths are calculated from the drawings of the dart, not measured on a finished one. They already have room for both joints.", 0, 8); c.showPage()
     c.save(); return done
 

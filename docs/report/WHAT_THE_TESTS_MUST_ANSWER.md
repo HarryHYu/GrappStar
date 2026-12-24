@@ -20,6 +20,12 @@ Our guesses are calculated. Nothing has been tested.
 | Does the dart get upright on a real slope? | T3, board and doormat, dart on its side | 10 of 10, in a simulation in which the drills bite easily |
 | How hard can the winch really pull? | T6, winch against a luggage scale, **on a dummy post, before any tow** | the program stops at 50 N. Without it, by our guess of the motor, about 170 N, or less if the filament fuse breaks first (149 N with a full drum, 201 with an empty one) |
 | Does the hold fall when the rover comes near and the line gets steep? | T2, five more pulls with the line 28 degrees up | only 6 % less, by our sum |
+| Does a turned in screw differ from a tapped in peg because of the thread, or because of the way in? | Not in the plan: it would need pegs turned into a hole | we cannot say |
+| How much does one strip of garden differ from the next for the same pin? | The strips of the screw and peg test | 5 to 25 %, a guess |
+| What is lost at the thread guide of the table cart? | Pull a known weight over the guide | a factor 1.3, a guess |
+| Does pulling the pins out of a sunk cart disturb the sand? | Not in the plan: a free cart sunk without pins beside one with | not checked |
+| Do the results hold in a second soil, or at another depth? | A second garden, longer pins | not tested, one of each |
+| What do the launcher and the dart really weigh? | Kitchen scale | about 6 kg and 253 g, from the drawings |
 
 **What these tests cannot say:** anything about 100 soils. One garden speaks for one garden, one beach for one beach.
 

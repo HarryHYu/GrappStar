@@ -46,12 +46,12 @@
 - Never 3 N on the rope at 2 cm: 2.2 N already tips the dart back.
 - With the rope slack or at 1 N the leg's six-sided piece is about 5 times strong enough, its ring 3.4 times, also with bad layers.
 
-**First 10 minutes with a kitchen scale:** arms down, both points on the scale, about 112 g. With the leg out about 188 g. If the second number is not clearly higher, forget the leg.
+**First 15 minutes with a kitchen scale and the plastic dart,** no soil, no motor (the garden team's sheet TABLE_CHECK, today still on its branch `helper/anchor-tests`): arms down, both points on the scale, about 95 g. With the leg out about 180 g. If the second number is not clearly higher, forget the leg.
 
 ## Order
 
 1. Drill test in the garden. It can end this list: if the drills do not go in, the anchor changes and not round 12.
-2. Kitchen scale, 10 minutes.
+2. Kitchen scale, 15 minutes.
 3. Plastic dart: five sizes, cells, spring, upper tray.
 4. Peel test of the black layers, bucket test of a black drill, then the first real pull with the stick (`kedge/DART_PULLTEST.md`).
 5. Then open the files once, for everything above that a measurement asked for.

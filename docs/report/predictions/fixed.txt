@@ -251,3 +251,6 @@ b0bd5279c4fb DIGIN-SCOOP-1m
 dc796a729e47 BUCKET-middle_stick
 31213a0b9ab0 BUCKET-long_screw_by_thick_stick
 3700a93e38b3 BUCKET-long_screw_by_middle_stick
+34c6d710c567 RIBS-smooth
+0247f9852279 RIBS-ring
+0724a857788b RIBS-pairs

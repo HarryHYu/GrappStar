@@ -86,42 +86,42 @@
  "deck": {
   "valid": true,
   "solids": 1,
-  "volume_cm3": 2.524,
+  "volume_cm3": 2.52,
   "stl_diff_pct": 0.0,
   "chamfers_mm3": 0.0
  },
  "deck2": {
   "valid": true,
   "solids": 1,
-  "volume_cm3": 2.422,
+  "volume_cm3": 2.418,
   "stl_diff_pct": 0.0,
   "chamfers_mm3": 0.0
  },
  "drill_leg_L": {
   "valid": true,
   "solids": 1,
-  "volume_cm3": 3.642,
+  "volume_cm3": 3.639,
   "stl_diff_pct": 0.06,
   "chamfers_mm3": 12.68
  },
  "drill_leg_L_auger": {
   "valid": true,
   "solids": 1,
-  "volume_cm3": 5.748,
+  "volume_cm3": 5.74,
   "stl_diff_pct": 0.0,
   "chamfers_mm3": 0.0
  },
  "drill_leg_R": {
   "valid": true,
   "solids": 1,
-  "volume_cm3": 3.642,
+  "volume_cm3": 3.639,
   "stl_diff_pct": 0.06,
   "chamfers_mm3": 12.68
  },
  "drill_leg_R_auger": {
   "valid": true,
   "solids": 1,
-  "volume_cm3": 5.771,
+  "volume_cm3": 5.761,
   "stl_diff_pct": 0.0,
   "chamfers_mm3": 0.0
  },
@@ -130,7 +130,7 @@
   "solids": 1,
   "volume_cm3": 40.651,
   "stl_diff_pct": 0.02,
-  "chamfers_mm3": 107.83
+  "chamfers_mm3": 108.31
  },
  "hatch": {
   "valid": true,
@@ -170,7 +170,7 @@
  "on_key": {
   "valid": true,
   "solids": 1,
-  "volume_cm3": 0.329,
+  "volume_cm3": 0.332,
   "stl_diff_pct": 0.0,
   "chamfers_mm3": 0.0
  },

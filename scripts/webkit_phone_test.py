@@ -18,6 +18,7 @@ PAGES = {                                                       # short name : f
 }
 KEYBOARD = 336                                                  # height of an iPhone's keyboard with its bar, px
 arg = lambda n: sys.argv[sys.argv.index(n) + 1] if n in sys.argv else ''
+ROOT = os.path.abspath(arg('--root')) if arg('--root') else ROOT      # another folder with the same pages, for example the state of another branch
 only, SHOTS = [x for x in arg('--only').split(',') if x], arg('--shots')
 faults = []
 
@@ -147,6 +148,12 @@ def again(tab, url, inner):
 def enter(tab, page, where, high, keeps, back):
     """the stick test by hand: two tries, a comma in the number, then reload and copy"""
     rows = lambda: tab.js("return Object.values(data.rows).flat().length")
+    for g in tab.js("return [...document.querySelectorAll('[id^=go_]')].map(e=>'#'+e.id)"):      # every test once: its first screen and the one after it
+        tab.click(g); time.sleep(.25); look(tab, page, f'{where}, {g}')
+        if tab.js("const b=document.querySelector('#go');return !!b&&b.getAttribute('aria-disabled')!=='true'"): tab.click('#go'); time.sleep(.25); look(tab, page, f'{where}, {g}, begun')
+        for i in range(6):
+            if tab.js("return !!document.querySelector('#go_T9')"): break
+            tab.click('#nav_home' if tab.js("return !!document.querySelector('#nav_home')") else '#back'); time.sleep(.2)
     tab.click('#go_T9'); time.sleep(.3)
     for i in range(60):
         if rows() >= 2: break

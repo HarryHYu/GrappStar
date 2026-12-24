@@ -13,6 +13,7 @@ import os, sys, math, time
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import numpy as np, bpy, trimesh
 from mathutils import Matrix
+from mathutils.bvhtree import BVHTree
 import gs_render as R, gs_mats as G, gs_models as D, gs_env as E, scoopcut as K
 from gs_mats import N, srgb
 from gs_models import mesh, obj
@@ -125,7 +126,11 @@ def grains():
         x, y, sz = x[keep], y[keep], sz[keep]; k = len(x); st = K.Stones(name, k, mat, r, sub=sub); col = np.array([K.rgb(h) for h in pal])[r.integers(0, len(pal), k)] * r.uniform(0.85, 1.12, k)[:, None]
         st.tone(np.clip(col, 0, 0.95)); st.set(np.c_[x, y, height(x, y) + sz * r.uniform(*sink, k)], sz)
     n = 1700; t = r.random(n) ** 1.7; u = TIP - 55.0 - 95.0 * t; v = half_width(u) * r.uniform(-0.93, 0.93, n); sz = 0.0005 + 0.0018 * r.random(n) ** 2.5                  # most where the blade goes into the sand, fewer higher up
-    P = world(np.c_[u - HINGE, v, sz * r.uniform(350.0, 1100.0, n)]); keep = P[:, 2] > height(P[:, 0], P[:, 1]) - 0.001; P, sz = P[keep], sz[keep]; k = len(P); st = K.Stones("on_blade", k, mat, r, sub=1)
+    lift = sz * r.uniform(350.0, 1100.0, n); V, F = scoop_mesh(); tree = BVHTree.FromPolygons(V.tolist(), F.tolist()); top = np.full(n, np.nan)
+    for i in range(n):                                                      # a grain lies only where the printed scoop is under all of it
+        hits = [tree.ray_cast((u[i] - HINGE + du, v[i] + dv, 12.0), (0.0, 0.0, -1.0))[0] for du, dv in ((0, 0), (1.5, 0), (-1.5, 0), (0, 1.5), (0, -1.5))]
+        if all(h is not None for h in hits) and np.ptp([h[2] for h in hits]) < 2.5: top[i] = hits[0][2]
+    P = world(np.c_[u - HINGE, v, top + lift]); keep = np.isfinite(P[:, 2]) & (P[:, 2] > height(P[:, 0], P[:, 1]) - 0.001); P, sz = P[keep], sz[keep]; k = len(P); st = K.Stones("on_blade", k, mat, r, sub=1)
     st.tone(np.clip(np.array([K.rgb(h) for h in ("#d3b688", "#ddc69c", "#c4a577", "#b08f62")])[r.integers(0, 4, k)] * r.uniform(0.85, 1.1, k)[:, None], 0, 0.95)); st.set(P, sz); print("grains on the blade", k, flush=True)
     place("grains", 230000, 0.0004, 0.0015, 3.3, ("#d3b688", "#ddc69c", "#c4a577", "#e9dab8", "#b08f62", "#8a6c4a"), (-0.3, 0.35), 1)
     place("grains_far", 70000, 0.0008, 0.0028, 3.2, ("#d3b688", "#ddc69c", "#c4a577", "#b08f62"), (-0.4, 0.2), 1, rad=2.8)
@@ -139,18 +144,23 @@ def stl(path):
     m = trimesh.load(path); return np.asarray(m.vertices, float), np.asarray(m.faces)
 
 
-def scoop():
-    """the printed file turned back to the frame of the design (scoop_cad.py: printed leaning 14 degrees on its rear edge)"""
+def scoop_mesh():
+    """the printed file turned back to the frame of the design (scoop_cad.py: printed leaning 14 degrees on its rear edge): (u - hinge, v, n) in mm and the faces"""
     v, f = stl(os.path.join(REPO, "docs/next_version/scoop_edge/middle_scoop_sharp.stl")); s = 0.8125; a = math.radians(14.0); base = 0.9 * s; keel = 3.7 * s ** 0.5 * 1.05; hinge = 20 * s
     x, y, z = v[:, 0], v[:, 1] - 128.0, v[:, 2] + base; u, n = -math.sin(a) * x + math.cos(a) * z, math.cos(a) * x + math.sin(a) * z
     tx = (n.min() + keel) / math.cos(a); u, n = u + math.sin(a) * tx, n - math.cos(a) * tx
     nose = u[(n > -0.45) & (n < 0.05)].max(); print(f"scoop: nose tip at {nose:.1f} mm (design {168 * s:.1f}), far end of the arm {u.max():.1f} mm, lowest {n.min():.2f} mm", flush=True); assert abs(nose - 168 * s) < 1.0
-    P = world(np.c_[u - hinge, -y, n]); body = G.tpu("scoop", "#ff6a13"); me = mesh("scoop", P, f, body, smooth=30); q = obj("scoop", me, "SCOOP"); parts = [q]
+    return np.c_[u - hinge, -y, n], f
+
+
+def scoop():
+    V, f = scoop_mesh(); a = math.radians(14.0)
+    P = world(V); body = G.tpu("scoop", "#ff6a13"); me = mesh("scoop", P, f, body, smooth=30); q = obj("scoop", me, "SCOOP"); parts = [q]
     cv, cf = data.d["coins_v"].astype(float), data.d["coins_f"]; coin = G.metal("coin", (0.78, 0.60, 0.34, 1), 0.34, 0.2, (0, 0, 0), dirt=False, scale=0.1)
     for side in (1, -1):
         w = world(cv * [1, side, 1]); parts.append(obj("coins", mesh("coins", w, cf if side < 0 else cf[:, ::-1], coin, smooth=30), "SCOOP"))
     for q in parts: q["print_up"] = (-math.cos(a), 0.0, math.sin(a)); q["dirt"] = 0.0; q["dirt_z"] = -1.0
-    low = world([168 * s - hinge, 0, -0.5])[0]; print(f"nose {-low[2] * 1000:.0f} mm under the sand, blade {math.degrees(-ANG):.0f} degrees, eye {EYE[2] * 1000:.0f} mm over the sand, line {math.degrees(LINE):.1f} degrees, {np.linalg.norm(KNOT - EYE) * 1000:.0f} mm to the cart", flush=True)
+    low = world([TIP - HINGE, 0, -0.5])[0]; print(f"nose {-low[2] * 1000:.0f} mm under the sand, blade {math.degrees(-ANG):.0f} degrees, eye {EYE[2] * 1000:.0f} mm over the sand, line {math.degrees(LINE):.1f} degrees, {np.linalg.norm(KNOT - EYE) * 1000:.0f} mm to the cart", flush=True)
 
 
 # ------------------------------------------------------------------------------------------------ cart and line

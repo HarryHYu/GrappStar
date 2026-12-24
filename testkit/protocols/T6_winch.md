@@ -7,6 +7,7 @@
 ![Sketch](sketches/T6.svg)
 
 ## You need
+- N is newton: 10 N is about 1 kg on the scale
 - A: the winch on its board, a table, bottles
 - B: a box or a sledge with bottles in it, on grass
 - C: a post, 5 m of rope, a bungee cord, safety glasses
@@ -14,7 +15,7 @@
 
 ## Safety
 - No feet and no hands under a hanging bottle. Never let go of the crank while it hangs: it spins back.
-- Beside the rope, never in line with it.
+- Beside the rope, never in line with it. Glasses on for B and C.
 - Never over 4 kg.
 
 ## Do it
@@ -66,15 +67,27 @@ Same for all lines: Date: ______, Place: ______, Battery at start (V): ______, B
 | about 2 kg |   |   |   |   |   |   |
 | about 3 kg |   |   |   |   |   |   |
 
-**C. Scale against current**
+**C. Scale against current. In every box from the top: A = current, N = on the screen, kg = on the scale**
 
-| tow (N) | 1 | 2 | 3 | 4 | 5 |
-|---|---|---|---|---|---|
-| 10 | current ............ A screen ............. N scale .............. kg | current ............ A screen ............. N scale .............. kg | current ............ A screen ............. N scale .............. kg | current ............ A screen ............. N scale .............. kg | current ............ A screen ............. N scale .............. kg |
-| 15 | current ............ A screen ............. N scale .............. kg | current ............ A screen ............. N scale .............. kg | current ............ A screen ............. N scale .............. kg | current ............ A screen ............. N scale .............. kg | current ............ A screen ............. N scale .............. kg |
-| 20 | current ............ A screen ............. N scale .............. kg | current ............ A screen ............. N scale .............. kg | current ............ A screen ............. N scale .............. kg | current ............ A screen ............. N scale .............. kg | current ............ A screen ............. N scale .............. kg |
-| 25 | current ............ A screen ............. N scale .............. kg | current ............ A screen ............. N scale .............. kg | current ............ A screen ............. N scale .............. kg | current ............ A screen ............. N scale .............. kg | current ............ A screen ............. N scale .............. kg |
-| 30 | current ............ A screen ............. N scale .............. kg | current ............ A screen ............. N scale .............. kg | current ............ A screen ............. N scale .............. kg | current ............ A screen ............. N scale .............. kg | current ............ A screen ............. N scale .............. kg |
-| 35 | current ............ A screen ............. N scale .............. kg | current ............ A screen ............. N scale .............. kg | current ............ A screen ............. N scale .............. kg | current ............ A screen ............. N scale .............. kg | current ............ A screen ............. N scale .............. kg |
+| tow (N) |   | 1 | 2 | 3 | 4 | 5 |
+|---|---|---|---|---|---|---|
+| 10 | A |   |   |   |   |   |
+|   | N |   |   |   |   |   |
+|   | kg |   |   |   |   |   |
+| 15 | A |   |   |   |   |   |
+|   | N |   |   |   |   |   |
+|   | kg |   |   |   |   |   |
+| 20 | A |   |   |   |   |   |
+|   | N |   |   |   |   |   |
+|   | kg |   |   |   |   |   |
+| 25 | A |   |   |   |   |   |
+|   | N |   |   |   |   |   |
+|   | kg |   |   |   |   |   |
+| 30 | A |   |   |   |   |   |
+|   | N |   |   |   |   |   |
+|   | kg |   |   |   |   |   |
+| 35 | A |   |   |   |   |   |
+|   | N |   |   |   |   |   |
+|   | kg |   |   |   |   |   |
 
 Type the numbers into `enter.html`, or into a copy of `templates/T6_winch.csv`.

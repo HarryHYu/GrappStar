@@ -156,6 +156,26 @@ async function bench(root, mode) {
 }
 Object.assign(__out, { bench });
 });
+grappstar.def('js/csv.js', (__out, __use, __load, fetch) => { 'use strict';
+// Reads a table file: lines that begin with # are remarks, a field in quotes may hold commas, quotes (doubled) and line ends.
+function readCSV(text) {
+  const rows = [[]]; let field = '', quoted = false, fresh = true;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (fresh && c === '#') { while (i < text.length && text[i] !== '\n') i++; continue; }
+    fresh = false;
+    if (quoted) { if (c !== '"') field += c; else if (text[i + 1] === '"') { field += c; i++; } else quoted = false; }
+    else if (c === '"') quoted = true;
+    else if (c === ',') { rows.at(-1).push(field); field = ''; }
+    else if (c === '\n') { rows.at(-1).push(field); field = ''; rows.push([]); fresh = true; }
+    else if (c !== '\r') field += c;
+  }
+  if (field || rows.at(-1).length) rows.at(-1).push(field); else rows.pop();
+  const [head, ...body] = rows;
+  return body.map(r => Object.fromEntries(head.map((h, i) => [h, r[i]])));
+}
+Object.assign(__out, { readCSV });
+});
 grappstar.def('js/dart-page.js', (__out, __use, __load, fetch) => { 'use strict';
 // The dart's page: the close-up, the way of the pull through the dart, and how it stands up.
 const DART = __use('js/shapes-dart.js').default;
@@ -269,9 +289,95 @@ grappstar.def('js/data-landings.js', (__out, __use, __load, fetch) => { 'use str
 // 80 different random simulated landings of the present dart: [roll at landing in degrees (0 = on its belly), seconds until upright]
 __out.default = [[140,13.0],[-45,5.0],[-66,4.8],[31,3.5],[-103,5.0],[80,8.9],[-120,9.0],[60,3.6],[52,4.4],[-12,4.3],[147,13.5],[-159,15.2],[120,14.5],[111,9.4],[124,13.5],[-32,3.8],[87,16.0],[70,8.8],[121,4.8],[-11,4.1],[172,17.1],[-154,15.8],[143,10.6],[166,16.0],[-147,9.2],[175,15.0],[114,9.2],[-146,11.6],[25,3.3],[-82,6.8],[-134,9.2],[-124,8.9],[137,13.6],[-150,15.7],[38,3.4],[63,8.8],[53,4.6],[-104,3.8],[143,15.8],[92,3.4],[-119,4.4],[-53,4.5],[78,6.7],[141,14.1],[138,14.5],[-174,9.2],[-145,9.1],[21,4.4],[3,1.1],[39,3.5],[122,8.7],[154,13.5],[113,3.8],[-149,8.8],[-124,4.6],[117,14.5],[-97,4.7],[-35,3.4],[-151,14.4],[54,9.0],[-22,5.4],[-177,15.7],[-22,3.2],[-104,4.5],[141,15.8],[-173,15.6],[106,4.2],[50,4.0],[-31,4.5],[156,15.0],[171,16.0],[148,15.7],[-107,4.4],[140,8.7],[-177,15.8],[-83,1.1],[56,9.1],[100,4.6],[118,8.5],[167,15.9]];
 });
+grappstar.def('js/data-page.js', (__out, __use, __load, fetch) => { 'use strict';
+// The open data page. The tables stand in the page already; this sorts and filters them, opens a line,
+// and draws both figures out of the same text that can be downloaded.
+const { $, $$ } = __use('js/site.js');
+const { readCSV } = __use('js/csv.js');
+
+const file = n => readCSV($('#raw-' + n).value), cases = file('stuck_robots'), list = file('small_anchors').map(r => ({ ...r, m: +r.own_mass_kg, f: +r.force_N, lo: +r.low_N || +r.force_N, hi: +r.high_N || +r.force_N, ours: r.state === 'calculated' }));
+const round = x => { const d = 10 ** Math.max(0, Math.floor(Math.log10(x)) - 2); return x < 100 ? String(+x.toPrecision(3)) : String(Math.round(x / d) * d).replace(/\B(?=(\d{3})+$)/g, ' '); };
+
+// ---------- tables
+for (const table of $$('table.open')) {
+  const box = table.closest('.one'), rows = $$('tbody', table), all = rows.length, count = $('.count', box), tools = $('.tools', box), find = $('input[type=search]', box), picks = $$('select', box);
+  tools.hidden = false;
+  let by = 'n', up = true;
+  for (const b of rows) {                                            // the name opens the rest of the line
+    const name = $('th span', b), more = $('.more', b), knob = document.createElement('button');
+    more.id = b.id + '-more'; knob.type = 'button'; knob.innerHTML = name.outerHTML; knob.setAttribute('aria-expanded', 'false'); knob.setAttribute('aria-controls', more.id);
+    name.replaceWith(knob);
+    knob.addEventListener('click', () => knob.setAttribute('aria-expanded', String(b.classList.toggle('on'))));
+  }
+  const order = () => {
+    const key = b => b.dataset[by], n = ['n', 'kg', 'force', 'times'].includes(by);
+    rows.sort((a, b) => {
+      const x = key(a), y = key(b), own = a.classList.contains('ours') - b.classList.contains('ours');
+      if (own) return own;                                           // calculated ones never mix with measured ones
+      if (!x || !y) return !x - !y || a.dataset.n - b.dataset.n;     // no value: at the end, whichever way round
+      return (n ? x - y : x.localeCompare(y)) * (up ? 1 : -1) || a.dataset.n - b.dataset.n;
+    });
+    table.append(...rows);
+    $$('thead th[data-by]', table).forEach(t => t.dataset.by === by ? t.setAttribute('aria-sort', up ? 'ascending' : 'descending') : t.removeAttribute('aria-sort'));
+  };
+  const sift = () => {
+    const words = find.value.toLowerCase().split(/\s+/).filter(Boolean); let n = 0;
+    for (const b of rows) { const t = b.textContent.toLowerCase(); b.hidden = !(words.every(w => t.includes(w)) && picks.every(p => !p.value || b.dataset[p.dataset.by] === p.value)); n += !b.hidden; }
+    count.textContent = n === all ? `All ${all} lines` : n ? `${n} of ${all} lines` : 'Nothing fits. Take a word or a choice away.';
+    table.dispatchEvent(new Event('sift'));
+  };
+  $$('thead th[data-by]', table).forEach(t => {
+    const k = document.createElement('button'); k.type = 'button'; k.textContent = t.textContent; t.replaceChildren(k);
+    k.addEventListener('click', () => { up = by === t.dataset.by ? !up : !['kg', 'force', 'times'].includes(t.dataset.by); by = t.dataset.by; order(); });
+  });
+  tools.addEventListener('input', sift);
+  sift();
+}
+
+// ---------- what they were stuck on: count the lines of the file; a press shows only those in the table
+{
+  const n = {}; cases.forEach(r => { n[r.ground_group] = (n[r.ground_group] || 0) + 1; });
+  const pick = $('#p-ground'), most = Math.max(...Object.values(n)), root = $('#f-ground');
+  root.innerHTML = Object.entries(n).sort((a, b) => b[1] - a[1]).map(([k, v]) => `<li><button type="button" aria-pressed="false" style="--w:${v / most * 100}%"><span></span><b>${v}</b></button></li>`).join('');
+  const names = Object.keys(n).sort((a, b) => n[b] - n[a]), knobs = $$('button', root);
+  knobs.forEach((k, i) => { $('span', k).textContent = names[i]; k.addEventListener('click', () => { pick.value = pick.value === names[i] ? '' : names[i]; pick.dispatchEvent(new Event('input', { bubbles: true })); }); });
+  $('#t-stuck').addEventListener('sift', () => knobs.forEach((k, i) => k.setAttribute('aria-pressed', String(pick.value === names[i]))));
+}
+
+// ---------- force over own mass, both in steps of ten
+{
+  const svg = $('#f-force'), told = $('#f-told'); let W = 0, at = [];
+  // words beside a point: name in the file, words, side, up or down, also on a phone?
+  const SAY = [['Tent stake, loam', 'tent stake', 'start', 0, 1], ['Thrown plough', 'thrown plough', 'start', 4, 1], ['Small screw auger', 'small screw', 'start', 0, 1], ['Hammered earth anchor (Duckbill 138)', 'hammered anchor, 3 m deep', 'end', -4, 0], ['Hammered earth anchor (Duckbill 138)', 'hammered anchor', 'end', -4, 2],
+    ['Soft burrowing robot', 'digging robot', 'start', -14, 0], ['Soft burrowing robot', 'digging robot', 'under', 22, 2], ['Root-like device', 'growing root', 'start', -8, 0], ['Mantus dinghy', 'dinghy anchor', 'start', 0, 1], ['Fortress FX-125', 'boat anchors', 'end', -6, 1], ['Our dart, dry sand', 'our dart, dry sand', 'start', 5, 1], ['Our light scoop, dry sand', 'our light scoop', 'start', 4, 0]];
+  const draw = () => {
+    W = svg.clientWidth; if (!W) return;
+    const slim = W < 620, H = slim ? 430 : 560, L = slim ? 46 : 74, B = slim ? 46 : 54, x0 = Math.log10(.008), x1 = Math.log10(60), y0 = Math.log10(2), y1 = Math.log10(150000), T = 14, R = 14;
+    const X = m => L + (Math.log10(m) - x0) / (x1 - x0) * (W - L - R), Y = f => H - B - (Math.log10(f) - y0) / (y1 - y0) * (H - B - T);
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.style.height = H + 'px';
+    const grid = [10, 100, 1000, 10000, 100000].map(f => `<path d="M${L} ${Y(f)}H${W - R}" stroke="var(--rule)"/><text x="${L - 8}" y="${Y(f) + 5}" text-anchor="end">${slim && f >= 1000 ? f / 1000 + ' k' : round(f)}</text>`).join('') + [.01, .1, 1, 10].map(m => `<text x="${X(m)}" y="${H - B + 22}" text-anchor="middle">${m}</text>`).join('');
+    const times = [10, 100, 1000].map(k => { const f = m => k * m * 9.80665, a = Math.max(.008, 2 / 9.80665 / k), b = Math.min(60, 150000 / 9.80665 / k); return `<path d="M${X(a)} ${Y(f(a))}L${X(b)} ${Y(f(b))}" stroke="var(--rule)" stroke-dasharray="2 6"/>`; }).join('');
+    const kx = (W - L - R) / (x1 - x0), ky = (H - B - T) / (y1 - y0), tilt = -Math.atan2(ky, kx) * 57.2958;
+    const along = [[10, slim ? 4 : 2.6, slim], [100, slim ? 3.4 : .55], [1000, slim ? .06 : .06]].map(([k, m, under]) => `<text class="k" transform="translate(${X(m)} ${Y(k * m * 9.80665) + (under ? 18 : -6)}) rotate(${tilt.toFixed(1)})">${k}${slim ? ' x' : ' times its weight'}</text>`).join('');
+    const shape = (r, big = 0) => { const s = 5.5 + big, x = X(r.m), y = Y(r.f); return r.direction === 'up' ? `M${x} ${y - s * 1.25}L${x + s * 1.15} ${y + s * .85}H${x - s * 1.15}Z` : `M${x - s} ${y}a${s} ${s} 0 1 0 ${2 * s} 0a${s} ${s} 0 1 0 ${-2 * s} 0Z`; };
+    at = list.map(r => ({ r, x: X(r.m), y: Y(r.f), d: shape(r, 3) }));
+    svg.innerHTML = grid + times + along + `<text class="t" x="${W - R}" y="${H - 4}" text-anchor="end">own mass in kg</text><text class="t" x="${L + 6}" y="${T + 6}">force in N</text>`
+      + list.map(r => `<g class="${r.ours ? 'ours' : 'real'}">${r.hi > r.lo ? `<path class="span" d="M${X(r.m)} ${Y(r.lo)}V${Y(r.hi)}"/>` : ''}${r.at_least ? `<path class="span more" d="M${X(r.m) - 4} ${Y(r.hi) - 3}l4-6 4 6"/>` : ''}<path class="dot" d="${shape(r)}"/></g>`).join('')
+      + SAY.filter(s => slim ? s[4] : s[4] < 2 && (W > 950 || s[1] !== 'our light scoop')).map(([n, w, side, dy]) => { const r = list.find(r => r.name === n); return `<text class="n" x="${X(r.m) + ({ start: 12, end: -12, under: -14 })[side]}" y="${Y(r.f) + 5 + dy}" text-anchor="${side === 'end' ? 'end' : 'start'}">${w}</text>`; }).join('') + '<path class="hit" d=""/>';
+  };
+  const tell = i => { const { r, d } = at[i]; $('.hit', svg).setAttribute('d', d); told.textContent = `${r.name}: ${r.at_least ? 'over ' : ''}${round(r.f)} N with ${+r.m.toPrecision(3)} kg, ${round(r.f / r.m / 9.80665)} times its weight. Pulled ${r.direction}, ${r.soil}. ${r.ours ? 'Calculated by us, never tested.' : `Measured by ${r.who}, ${r.year}.`}`; };
+  let now = -1;
+  const near = e => { const b = svg.getBoundingClientRect(), x = e.clientX - b.left, y = e.clientY - b.top; let best = 0, far = 1e9; at.forEach((p, i) => { const q = (p.x - x) ** 2 + (p.y - y) ** 2; if (q < far) { far = q; best = i; } }); if (far < 1600) tell(now = best); };
+  svg.addEventListener('pointermove', near); svg.addEventListener('pointerdown', near);
+  svg.addEventListener('keydown', e => { const s = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (!s) return; e.preventDefault(); now = (now + s + list.length) % list.length; tell(now); });
+  svg.tabIndex = 0;
+  new ResizeObserver(() => { if (svg.clientWidth !== W) { draw(); if (now >= 0) tell(now); } }).observe(svg);
+  draw();
+}
+});
 grappstar.def('js/data-sheets.js', (__out, __use, __load, fetch) => { 'use strict';
 // Made by src/build.py: the pages of the paper sheets, width and height in pixels.
-__out.default = {"know-your-machine":{"title":"Know your machine","pages":[[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500]],"from":"f6269dfe6d85"},"test-sheets":{"title":"Test sheets","pages":[[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500]],"from":"fc546778afc3"},"mounting-sheet":{"title":"The launcher on the rover","pages":[[1060,1500]],"from":"e983e08f42a5"},"test-day-card":{"title":"Test day card","pages":[[1061,1500]],"from":"321b2a16c4ad"},"table-test":{"title":"Kitchen table test","pages":[[1060,1500]],"from":"35d6ccc954c8"},"hazards":{"title":"What can go wrong","pages":[[1725,1220],[1725,1220],[1725,1220],[1725,1220],[1725,1220]],"from":"5978b209f993"}};
+__out.default = {"know-your-machine":{"title":"Know your machine","pages":[[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500]],"from":"23521a82d5d5"},"test-sheets":{"title":"Test sheets","pages":[[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500]],"from":"2614cfeb62df"},"mounting-sheet":{"title":"The launcher on the rover","pages":[[1060,1500],[1060,1500]],"from":"64f7eecfbc59"},"test-day-card":{"title":"Test day card","pages":[[1061,1500]],"from":"285e1b7cab15"},"table-test":{"title":"Kitchen table test","pages":[[1060,1500]],"from":"15a5728cc310"},"hazards":{"title":"What can go wrong","pages":[[1725,1220],[1725,1220],[1725,1220],[1725,1220],[1725,1220]],"from":"8fc74dc7c42e"}};
 });
 grappstar.def('js/data-throws.js', (__out, __use, __load, fetch) => { 'use strict';
 // Made with physics.js: 1, 2 and 3 springs, rail at 34 degrees. p = path of the dart, f = the rope every 0.04 s, all in metres.
@@ -1055,24 +1161,24 @@ function programPull({ springs, dist, rail = 34 }) {
 
 // Do the drills get into the ground at all? Two teams worked it out separately and do not agree. Nothing here is measured.
 // PUSH: what one drill has along its own length, in N, for a pull on the rope of 0, 1 and 3 N (second sum; the first says 0.2 and 1.6).
-// need: the push one drill needs, in N. share: how many of 100 such soils let it in, middle values, at a rope pull of `at` N.
-// one = docs/next_version/soil_hardness/HARDNESS.md, table 2 and books.txt (both drills all the way in; 0, 200 and 300 g on the rope)
-// two = docs/review/attack_dart/SOIL_SECOND_OPINION.md and its evidence (one drill past the first 20 mm). At 1 N: middle of its two runs.
-// Hard, dry ground was in neither sum. It counts as a no, because in firm lawn, which is softer, both already say "mostly not" with a slack rope.
+// need: the push one drill needs for its first 2 cm in 90 seconds, in N, 8 of 10 soils. share: in how many of 100 such soils it gets past 2 cm, at a rope pull of `at` N.
+// Both sums are read from docs/next_version/drill_bite/turning/expect.json (corrected on 24 December: how much turning helps was measured by others).
+// A pull that drags the dart away counts as let go. That is why a harder pull does not help more.
+// Hard, dry ground counts as a no: in firm lawn both sums already say "mostly not" at every pull.
 const PUSH = { at: [0, 1, 3], lo: [.17, .3, 1.3], hi: [.25, .7, 1.8] };
-const AT1 = [0, 1.96, 2.94], AT2 = [0, 1, 3];
+const AT = [0, 1, 2, 3];
 const BITE = {
-  loam: { one: { need: [5, 30], at: AT1, lo: [0, 0, 0], hi: [0, 0, 0] }, two: { need: [.1, 6], at: AT2, share: [10, 22, 50] } },
-  bed:  { one: { need: [1.9, 11], at: AT1, lo: [0, 0, 0], hi: [0, 7, 35] }, two: { need: [0, 2.5], at: AT2, share: [30, 53, 85] } },
-  damp: { one: { need: [0, 2.2], at: AT1, lo: [8, 28, 42], hi: [80, 88, 93] }, two: { need: [0, .7], at: AT2, share: [50, 81, 95] } },
-  sand: { one: { need: [.5, 2.2], at: AT1, lo: [2, 23, 38], hi: [27, 68, 80] }, two: { need: [0, .1], at: AT2, share: [100, 100, 100] } },
+  loam: { one: { need: [0.8, 7.1], share: [3, 15, 6, 3] }, two: { need: [0.1, 3.1], share: [16, 26, 25, 16] } },
+  bed:  { one: { need: [0.3, 2.9], share: [15, 40, 16, 15] }, two: { need: [0, 1], share: [46, 81, 61, 46] } },
+  damp: { one: { need: [0, 0], share: [100, 100, 100, 100] }, two: { need: [0, 0.7], share: [71, 94, 71, 71] } },
+  sand: { one: { need: [0, 0.2], share: [97, 100, 97, 97] }, two: { need: [0, 0.2], share: [99, 100, 99, 99] } },
 };
 const along = (x, xs, ys) => { let i = 1; while (i < xs.length - 1 && x > xs[i]) i++; const t = Math.max(0, Math.min(1, (x - xs[i - 1]) / (xs[i] - xs[i - 1]))); return ys[i - 1] + (ys[i] - ys[i - 1]) * t; };
 const YES = 50, NO = 20;                              // both sums at least YES: it probably gets in. Both at most NO: it probably stays out. Our choice.
 function bite({ soil, pull }) {
   const push = [along(pull, PUSH.at, PUSH.lo), along(pull, PUSH.at, PUSH.hi)], b = BITE[soil];
   if (!b) return { push, end: 'out' };
-  const one = (along(pull, b.one.at, b.one.lo) + along(pull, b.one.at, b.one.hi)) / 2, two = along(pull, b.two.at, b.two.share);
+  const one = along(pull, AT, b.one.share), two = along(pull, AT, b.two.share);
   return { push, one: { need: b.one.need, share: one }, two: { need: b.two.need, share: two }, end: Math.min(one, two) >= YES ? 'in' : Math.max(one, two) <= NO ? 'out' : 'open' };
 }
 
@@ -1133,7 +1239,7 @@ function advise({ share = null, ...rest }) {
   const free = o.locked ? advise({ ...o, locked: false, share: null }) : null, ground = o.stuck ? o.ground : 'sand', range = share === null ? shareOf({ ...o, ground, total: o.mass }) : [share, share, share];
   return { way: 'none', tried: r ? way : '', ...(r || { range, need: range.map(d => Math.max(0, o.mass * G * (d + (o.stuck ? 1 : -1) * sin(o.slope)))), hold: null }), verdict: 'no', free };
 }
-Object.assign(__out, { MODEL, fingerDrag, launch, fly, shoot, pullNeeded, heaviest, tipsAt, SOILS, PULL_STOP, programPull, PUSH, BITE, YES, NO, bite, HELP, shareOf, limitOf, advise });
+Object.assign(__out, { MODEL, fingerDrag, launch, fly, shoot, pullNeeded, heaviest, tipsAt, SOILS, PULL_STOP, programPull, PUSH, AT, BITE, YES, NO, bite, HELP, shareOf, limitOf, advise });
 });
 grappstar.def('js/proof-page.js', (__out, __use, __load, fetch) => { 'use strict';
 // The old darts, all to the same scale, drills down as if at work.
@@ -1784,16 +1890,16 @@ const TOP = 6, nice = n => n < 10 ? String(+n.toFixed(1)) : n.toFixed(0), span =
 const TELL = { in: 'It probably gets in', open: 'Open question', out: 'It probably stays out' };
 const meter = (fill = 1) => {
   const { B, G } = S, pc = n => Math.min(100, n / TOP * 100).toFixed(2) + '%', p = B.push.map(n => n * fill);
-  const need = (t, s) => `<div class="hrow"><b>${t} <span>${s ? span(s.need) : 'no number'}</span></b><div class="lane">${s ? `<i class="range${s.need[1] > TOP ? ' on' : ''}" style="left:${pc(s.need[0])};width:${pc(Math.min(s.need[1], TOP) - s.need[0])}"></i>` : ''}</div></div>`;
+  const need = (t, s) => `<div class="hrow"><b>${t} <span>${s ? s.need[1] < .05 ? 'almost none' : span(s.need) : 'no number'}</span></b><div class="lane">${s ? `<i class="range${s.need[1] > TOP ? ' on' : ''}" style="left:${pc(s.need[0])};width:${pc(Math.min(s.need[1], TOP) - s.need[0])}"></i>` : ''}</div></div>`;
   $('.push', box).innerHTML = `<div class="hrow"><b>Each drill can push <span>${S.soft ? span(B.push) : 'about 0.2 N'}</span></b><div class="lane"><i class="has" style="width:${pc(p[1])}"></i><i class="has sure" style="width:${pc(p[0])}"></i></div></div>${need('It needs, first sum', B.one)}${need('It needs, second sum', B.two)}
     <div class="hrow axis" aria-hidden="true"><b></b><div class="lane">${[0, 2, 4, 6].map(k => `<span style="left:${pc(k)}">${k}${k === TOP ? ' N' : ''}</span>`).join('')}</div></div>`;
   const row = (t, s) => `<div class="ten"><span>${t}</span><span class="dots" aria-hidden="true">${Array.from({ length: 10 }, (_, i) => `<i${i < tens(s.share) ? ' class="y"' : ''}></i>`).join('')}</span><b>${tens(s.share)} of 10</b></div>`;
-  $('.fate', box).innerHTML = fill < 1 ? '<h3>Does it get in?</h3>' : `<h3>${TELL[B.end]}</h3>` + (B.one ? `<p>Ten soils like ${G.short}: how many let the drills in?</p>${row('First sum', B.one)}${row('Second sum', B.two)}` : '<p>Neither sum covers hard, dry ground. It is harder than a lawn, and in a lawn the drills already mostly fail with a loose rope. So we count it as a no.</p>');
+  $('.fate', box).innerHTML = fill < 1 ? '<h3>Does it get in?</h3>' : `<h3>${TELL[B.end]}</h3>` + (B.one ? `<p>Ten soils like ${G.short}: how many let a drill past 2 cm?</p>${row('First sum', B.one)}${row('Second sum', B.two)}` : '<p>Neither sum covers hard, dry ground. It is harder than a lawn, and in a lawn the drills already mostly fail with a loose rope. So we count it as a no.</p>');
 };
 const decided = () => {
   const { B, G, soft } = S, w = soft ? `With ${soft} N on the rope` : 'With a loose rope';
-  return `<b>${TELL[B.end]}.</b> ` + (!B.one ? 'The drills scrape over hard, dry ground.' : B.end === 'in' ? `${w} both sums let the drills into ${G.short} at least every second time.` : B.end === 'out' ? `${w} both sums say the drills mostly scrape over ${G.short}.${soft < 1 ? ' Pull a little harder while it drills.' : ''}`
-    : `${w} the drills get into ${tens(B.one.share)} of 10 soils like ${G.short} by one sum, and into ${tens(B.two.share)} by the other.`) + ' Calculated, never tested.';
+  return `<b>${TELL[B.end]}.</b> ` + (!B.one ? 'The drills scrape over hard, dry ground.' : B.end === 'in' ? `${w} both sums let the drills start in ${G.short} at least every second time.` : B.end === 'out' ? `${w} both sums say the drills mostly scrape over ${G.short}.${soft < 1 ? ' Pull a little harder while it drills.' : soft > 1 ? ' Pull more softly, about 1 N: a harder pull drags it away.' : ''}`
+    : `${w} the drills get past 2 cm in ${tens(B.one.share)} of 10 soils like ${G.short} by one sum, and in ${tens(B.two.share)} by the other.`) + ' Calculated, never tested.';
 };
 
 const ready = { f: 0, arm: 0, tight: 0, go: 0 };

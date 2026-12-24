@@ -773,7 +773,7 @@ On the Jetson, in `~/GrappStar/jetson`. One program on the base port at a time. 
 **Stop:** 1. `stop` or `estop` (or STOP on the operator page). 2. Pull lead #2's XT60 (motor off). 3. Main battery.
 Cutting power does NOT release a drawn launcher or a tight line, and there is no way to let it down: a drawn launcher is emptied by
 firing it. **Before walking up:** `stop`, lead #2 out, `phase` REST and `H` closed, line loose, dart IDLE or its loop
-plug out. Never fire without the dart and the tether. Stand beside, never in line with, a towing line. **Red safety bar:** in
+plug out. Never fire without the dart and the tether. Stand beside, never in line with, a towing line. **Red safety bar:** `stop`, lead #2 out, then the bar in
 before anyone goes near a drawn launcher (into the window just in front of the yoke; none is free: nobody goes near), out before `fire`; it stops the sled, not the dart, so nobody in front.
 
 ## Jetson

@@ -7,7 +7,8 @@ H = os.path.dirname(os.path.abspath(__file__)); R = os.path.abspath(H + "/../../
 F = dict(WI="firmware/dart/WIRING.md", BT="firmware/dart/BENCH_TEST.md", FM="firmware/dart/FAILURE_MODES.md", RD="firmware/dart/README.md", API="firmware/dart/API.md", KL="firmware/dart/kedge_dart/kedge_logic.h",
          BW="firmware/base/WIRING.md", BB="firmware/base/BENCH_TEST.md", BC="firmware/base/CALIBRATION.md", BP="firmware/base/PROTOCOL.md", BR="firmware/base/README.md", EB="docs/build/ELECTRONICS_BUILD.md", SH="docs/build/START_HERE.md",
          TS="docs/build/src/13_troubleshooting.md", PR="docs/build/src/04_printing.md", SF="docs/build/src/02_safety.md", CB="docs/safety/BATTERY_CARD.md", CE="docs/safety/EMERGENCY_CARD.md", TH="docs/safety/TEST_DAY_CARD_HAND.md", TM="docs/safety/TEST_DAY_CARD_MOTOR.md",
-         JR="jetson/README.md", DP="kedge/DART_PULLTEST.md", BI="docs/next_version/drill_bite/BITE_TEST.md", PY="docs/report/after_the_drill_test/PLAN_YES.md", PA="docs/report/after_the_drill_test/PLAN_HALF.md", PN="docs/report/after_the_drill_test/PLAN_NO.md", L5="base/stages/5_all_together/img/5_all_together.md", GC="kedge/sim_righting/ground_check/REPORT.md", T1="testkit/protocols/T1_drill_bite.md", T2="testkit/protocols/T2_pull_out.md", T3="testkit/protocols/T3_righting.md", T6="testkit/protocols/T6_winch.md",
+         JR="jetson/README.md", DP="kedge/DART_PULLTEST.md", HG="docs/test_runs/HARD_GROUND.md", SG="base/tools/stages.py",
+         GT="docs/next_version/anchor_tests/GARDEN_PULL_TEST.md", EW="testkit/tools/enter_words.js", TR="docs/next_version/test_cart/README.md", HT="docs/next_version/anchor_tests/results/HOW_TO.md", GY="docs/next_version/test_days/GARDEN_DAY.md", SY="docs/next_version/test_days/SAND_DAY_PLAN.md", RH="docs/next_version/test_days/REHEARSAL.md", SS="docs/next_version/which_ground/SAND_DAY.pdf", WH="docs/next_version/wheel_test/WHEEL_TEST_SHEET.pdf", TA="docs/next_version/table_test/TABLE_TEST_SHEET.pdf", TB="docs/next_version/table_test/TABLE_TEST.md", TC="docs/next_version/test_cart/BUILD_SHEET.pdf", DX="docs/next_version/drill_bite/plate/DRILL_ENDS_TEST.pdf", NP="docs/next_version/faster_print/PRINT_THESE_NEXT.pdf", BL="docs/next_version/faster_print/BLACK_PLASTIC.md", SC="docs/safety/SMALL_TESTS_CARD.md", EL="docs/build/ELECTRONICS_BENCH.pdf", OM="docs/report/paper/ONE_MORNING.md", PP="docs/report/paper/PLAN.md", DK="jetson_smart/DESK_PLAN.md", WB="jetson_smart/WEBCAM_ALONE.md", DM="jetson_smart/smart_rover/demo.py", CK="jetson_smart/smart_rover/check.py", MN="jetson_smart/smart_rover/__main__.py", ST="jetson_smart/start.py", BI="docs/next_version/drill_bite/BITE_TEST.md", PY="docs/report/after_the_drill_test/PLAN_YES.md", PA="docs/report/after_the_drill_test/PLAN_HALF.md", PN="docs/report/after_the_drill_test/PLAN_NO.md", L5="base/stages/5_all_together/img/5_all_together.md", GC="kedge/sim_righting/ground_check/REPORT.md", T1="testkit/protocols/T1_drill_bite.md", T2="testkit/protocols/T2_pull_out.md", T3="testkit/protocols/T3_righting.md", T6="testkit/protocols/T6_winch.md",
          P10="kedge/pack_v38/img/KEDGE_round10_build_in_pictures.md", FT="kedge/pack_v38/img/KEDGE_round10_fit_test_sheet.md", WT="kedge/pack_v38/wire_cut_list.csv", DE="base/spec/DECISIONS.md", NU="git:origin/helper/brief:NUMBERS.md",
          B1="base/print_sets/BOOK_1_launcher_by_hand.pdf", B3="base/print_sets/BOOK_3_springs_and_shots.pdf", L3="base/stages/3_winch_by_hand/img/3_winch_by_hand.md", L4="base/stages/4_launcher/img/4_launcher.md", H2="base/print_sets/HOW_TO_BUILD_2_motor_side.pdf", OP="base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf",
          PH="kedge/pack_v37/KEDGE_v37_after_the_print.pdf", R10="kedge/pack_v38/KEDGE_round10_run_sheet.pdf", MS="docs/rover/MOUNTING_SHEET.pdf")
@@ -58,9 +59,25 @@ def send(n):
         if [c, d] not in o: o.append([c, d])
     return o
 
+def faults(N, FA):
+    """the list for the search box. w: other words people use. d: under Danger now. via: the red page that has to be read first"""
+    from find_words import WORDS
+    red = {n["go"]: i for i, n in N.items() if n["k"] == "s"}          # menu or page -> the red page in front of it
+    menu = {(x["t"], x["go"]): i for i, n in N.items() if n["k"] == "m" for x in n["items"]}
+    o = []
+    for a, g, m in FA:
+        f = dict(t=a, go=g, m=m); i = menu[a, g]
+        if (a, g) in WORDS or g in WORDS: f["w"] = WORDS.get((a, g), []) + WORDS.get(g, [])
+        if i == "danger": f["d"] = 1
+        if N[g].get("risk") and N[g]["k"] != "s": f["via"] = red[i]
+        o.append(f)
+    bad = [k for k in WORDS if (k if isinstance(k, str) else k[1]) not in {g for _, g, _ in FA}]
+    if bad: raise SystemExit(f"find_words.py: no fault leads to {bad}")
+    return o
+
 def main():
     if "--pics" in sys.argv: subprocess.run([sys.executable, H + "/make_pics.py"], check=True); subprocess.run(["node", H + "/make_pics.js"], check=True)
-    import tree_b; N, FA = tree_b.N, tree_b.FAULTS
+    import tree_c; N, FA = tree_c.N, tree_c.FAULTS
     bad, src = [], {}
     for i, n in N.items():
         if n["k"] == "m": continue
@@ -76,7 +93,7 @@ def main():
     used = sorted({n["pic"] for n in N.values() if n.get("pic")} | {x["pic"] for n in N.values() for x in n.get("items", []) if x["pic"]})
     P = {k: pic(k) for k in used}
     js = lambda o: json.dumps(o, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
-    t = open(H + "/page.html", encoding="utf-8").read().replace("/*TREE*/", js(dict(start="home", danger="danger", faults=[dict(t=a, go=g, m=m) for a, g, m in FA], nodes=N))).replace("/*PICS*/", js(P))
+    t = open(H + "/page.html", encoding="utf-8").read().replace("/*TREE*/", js(dict(start="home", danger="danger", faults=faults(N, FA), nodes=N))).replace("/*PICS*/", js(P))
     open(H + "/fix_it.html", "w", encoding="utf-8").write(t)
     # which questions belong to which fault: the first menu entry that leads there
     kind = dict(q="Question", s="Red page", e="Answer"); M = ["# Where every answer comes from", "",
@@ -86,7 +103,7 @@ def main():
     M += ["## Our own words, not from a paper", "", "Said on the page, but in no paper of this project (general workshop knowledge, please check them once):", "",
           "- Meter ranges (20 volts, 200, 2000, 20 k, 200 k): the smallest range above the expected value.", "- Washing the printer's plate with water and dish soap. The papers only say: wash the plate.",
           "- Test a USB cable with a phone: does the computer show its files?", "- The three bank cards (3 x 0.76 mm = 2.3 mm) for the 2 mm rule.", "- On many chargers red means charging. The page says that our papers do not know this charger's lights.",
-          "- Curly quotes come from phones and text programs.", "- Water hard ground and wait an hour.", "- The pencil test for hard ground.", "- Bend the battery spring a little longer when it does not press.", "- The second voltage converter may replace the first one after it is set to 5.04 volts.", "- Watch or keep cells outside for an hour after a wrong charge or when they warm up without a reason.", ""]
+          "- Curly quotes come from phones and text programs.", "- Small tests: hold the rim cutting knife away from the hand; let a piece get cold first; look for a HOLD button; write both numbers when two people disagree; a scale that ends early sets the stop number; nothing else may move in the webcam's picture (no hands, no cat).", "- Water hard ground and wait an hour.", "- The pencil test for hard ground.", "- Bend the battery spring a little longer when it does not press.", "- The second voltage converter may replace the first one after it is set to 5.04 volts.", "- Watch or keep cells outside for an hour after a wrong charge or when they warm up without a reason.", ""]
     M += ["## The faults", "", "| Fault | First page |", "|---|---|"] + [f"| {a} ({m}) | `{g}` |" for a, g, m in FA] + ["", "## Page by page", "", "| Page | What it says | Source | Words in the source |", "|---|---|---|---|"]
     cell = lambda t: re.sub(r"<[^>]+>", "", t).replace("|", "\\|")
     for i, S in src.items():

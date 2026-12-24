@@ -25,14 +25,19 @@ def M(i, t, items, note=None):
     return put(i, dict(k="m", t=t, items=L, note=note))
 
 # ------------------------------------------------------------------------------------------------ start and danger
-M("home", "What is wrong?", [
-    ("A printed part is bad or does not fit", "k_brim", "m_print"),
-    ("Dart: light, WiFi, motors, battery", "b_boards", "m_elec"),
-    ("Dart: something is stuck, loose or wobbles", "d_drills", "m_mech"),
+M("home", "What are you doing today?", [
+    ("Small tests: drill, garden, table, sand, webcam", "s_pieces", "m_small"),
+    ("Printing: a part is bad or does not fit", "k_brim", "m_print"),
+    ("The dart: building it or testing it", "d_drills", "m_dart"),
+    ("The launcher or the rover computer", "l_whole", "m_lr")])
+M("m_dart", "The dart: what is wrong?", [
+    ("Light, WiFi, motors, battery", "b_boards", "m_elec"),
+    ("Something is stuck, loose or wobbles", "d_drills", "m_mech"),
+    ("Garden test: the dart did not do its job", "t_field", "m_gard")])
+M("m_lr", "Launcher or rover computer: what is wrong?", [
     ("Launcher: sled, springs, gears, winch", "l_whole", "m_laun"),
     ("Launcher: motor, fuse, wires, words on the screen", "l_box", "m_base"),
-    ("Rover computer, WiFi link, camera", "t_rover", "m_jet"),
-    ("Garden test: the dart did not do its job", "t_field", "m_gard")])
+    ("Rover computer, WiFi link, camera", "t_rover", "m_jet")])
 
 M("danger", "Danger now", [
     ("*It smokes, hisses, swells or burns", "t_batt", "x_fire"),
@@ -41,6 +46,7 @@ M("danger", "Danger now", [
     ("*I hold the hand crank and it does not turn light", "w_gears", "x_crank"),
     ("*The hand crank slipped out of my hand", "w_gears", "x_slip"),
     ("*A finger, hair or cloth is caught", "w_gears", "x_caught"),
+    ("*We hit a pipe or a cable while digging", "t_field", "x_dig"),
     ("*Somebody is hurt", None, "x_hurt"),
     ("*A spring broke or came off", "l_spring", "x_spring"),
     ("*The rope is tight and the dart is stuck", "t_field", "x_rope")])
@@ -52,7 +58,7 @@ E("x_fire", "Do not touch it. Everybody out. Call 000", [
 S("x_drawn", "Everybody behind the launcher. Nobody in front", [
     "Nobody goes near. Nobody walks in front, also not later.", "Press STOP. Pull the yellow plug by its string.", "<b>After that: no button, no hand.</b> The screen can say READY although the sled only hangs on the line.",
     "It stays loaded without power. There is no way to let it down gently: only a shot empties it.", "An adult and one more person must be here. Never alone.", "Safety glasses on."],
-    "ld_line", [("TM", "The screen can say READY although the sled only hangs on the line."), ("CE", "Two people. Yellow plug out, everybody back, nobody in front."), ("SF", "A drawn launcher cannot be let down again."), ("TM", "Red bar in from the left, in the window just in front of the sled")], "spring", btn="Plug is out. We all stand behind", pic="l_who")
+    "ld_line", [("TM", "The screen can say READY although the sled only hangs on the line."), ("CE", "Two people. Yellow plug out, everybody back, nobody in front."), ("SF", "A drawn launcher cannot be let down again."), ("CE", "Red bar in from the left, in the window just in front of the sled")], "spring", btn="Plug is out. We all stand behind", pic="l_who")
 E("x_run", "Everybody back, behind the launcher, at once", [
     "If it turns forward it will shoot: after about 1 second when it is drawn, after about 7 seconds when the sled is at the front. Then again and again.",
     "Pull the string of the yellow plug.", "No string? Wait until it has <b>just shot</b>. Then go in from behind and pull the yellow plug.",
@@ -66,6 +72,8 @@ S("x_slip", "Stay behind. Finish this shot with slow hands", ["The springs fell 
 E("xk1", "No spring goes on before you have looked inside", ["Springs off, crank off. Take the gears out.", "Look with a torch: the teeth, the <b>two small keys</b>, and the rib of the gear's axle. White, bent or cracked: new part.", "Put it together again as on the building sheet. Then the pull test with 5, 10 and 15 kg (tap What next)."],
     [("L4", "look at the teeth, the two keys and the axle's rib before you draw again")], risk="spring", pic="w_brake", kind="stop", still="lbp")
 N["xk1"].update(sl="What next")
+E("x_dig", "Let go. Everybody away. Tell an adult", ["Leave the tool where it is. Do not pull it out.", "Everybody away from the place.", "<b>Gas smell, sparks or a cut cable:</b> far away, call <b>000</b>.", "No more digging here today."],
+    [("SC", "let go, leave the tool where it is, everybody away, tell an adult. Gas smell, sparks or a cut cable: far away, **000**.")], kind="stop", still="x_hurt")
 E("x_caught", "Pull the yellow plug, then the battery", [
     "Never turn the motor to get free.", "<b>Sled at the front:</b> an adult pulls the two bits of filament out of the small gear. Now the gears turn by hand.",
     "Hair or cloth: cut it.", "<b>Sled not at the front:</b> leave the bits in, take nothing off the launcher, call 000."],
@@ -86,7 +94,7 @@ E("xs2", "Take all springs off. No more shots today", ["Yellow plug out. Glasses
     "Lay the springs side by side. Throw out every spring that is longer than the others.", "Put a loop of thin rope through each new spring, round both pins: it catches the pieces."],
     [("CE", "Throw out every spring that is longer than the others."), ("H2", "1 screw from above at each end, pull both pins out to the side"), ("B3", "if the steel ever breaks, the line catches the pieces")], pic="l_spring", kind="stop", risk="spring")
 E("x_rope", "Stop the motor. The rope stays tight without power", ["Press STOP.", "Nobody stands in line with the rope. The dart can fly back along it.", "Loosen the rope: drive the rover towards the dart, or press RELEASE on the dart's page.",
-    "Never cut it: the dart is out there, and the rope flies back at you."], [("CE", "Never cut it: the dart is OUT there, and the rope flies back at you."), ("CE", "Loosen it by driving the rover towards the dart or by releasing the dart in the app")], kind="stop", pic="t_field", still="g_norel")
+    "Never cut it: the dart is out there, and the rope flies back at you."], [("CE", "Never cut it: the dart is OUT there, and the rope flies back at you."), ("CE", "Loosen it by driving the rover towards the dart or press RELEASE on the dart's web page")], kind="stop", pic="t_field", still="g_norel")
 
 # drawn launcher: the one way out, shared by every launcher path. First of all: does the gear hold the sled, or only the line?
 Q("ld_line", "Does the line between drum and rail give way about 1 cm?", ["Only the adult, from behind, glasses on. One finger on the line, nothing else.", "<b>Yes:</b> it is soft. The gear holds the sled.", "<b>No:</b> it is hard like a guitar string. The sled hangs on the line.", "No line on it? Answer Yes. No adult there? Answer: I don't know."],
@@ -108,11 +116,17 @@ Q("ld_mot", "Does the big motor still work?", ["No burnt smell, the 20 A fuse is
 Q("ld_motn", "Does the big motor still work?", ["No burnt smell, the 20 A fuse is whole, the screen still shows moving numbers.", "Turning by hand crank, without a motor? Then answer No.", "Without the red bar no hand may go near. Only the motor can empty it now."], "ld_shoot", "ask_s", "ask_s",
     [("H2", "No window is free there: no hand goes near. Everybody out, ask for help in the chat.")], pic="l_motor")
 E("ld_shoot", "Empty it with one shot, by motor", ["Look from 2 m: is the dart or the dummy in the launcher and tied to the rope? <b>Never shoot it empty.</b>", "The space in front is free: 20 m long, 10 m wide. Glasses on.",
-    "Everybody behind. Red bar out if it was in. The cross piece leans on it? <b>Never pull it out</b>: leave it, everybody back, ask for help.", "Yellow plug in. You had sent <code>fire</code> before? Then the rover computer asks what you saw. Type: <code>i looked, the sled is on the gear, the line is soft</code>", "Send <code>clear</code>, then <code>cock</code>. It goes on from where it stopped.",
+    "You had sent <code>fire</code> before? Then the rover computer is locked. With the red bar <b>in</b>, type there two lines: <code>i looked, the sled is on the gear, the line is soft</code> and then <code>i looked from 2 m, the red bar is in</code>. <b>No bar in? It stays locked:</b> everybody back, ask for help.",
+    "Everybody behind. Red bar out if it was in. The cross piece leans on it? <b>Never pull it out</b>: leave it, everybody back, ask for help.", "Yellow plug in. Send <code>clear</code>, then <code>cock</code>. It goes on from where it stopped.",
     "Send <code>arm</code>, then <code>fire</code> with the number. <code>arm</code> says NOT_SEATED? Look again that the dart is in, send <code>cal seated</code>, then <code>arm</code>.",
     "It flies after about 10 seconds, sometimes only after 2 minutes. Nobody moves until then.", "Nothing flew: <b>no second try with clear and cock.</b> Plug out, 2 minutes, then tap Nothing flew.", "It flew: pull the yellow plug, take the springs off, and choose your fault again."],
     [("BB", "Bar out, area clear, dart or dummy in the launcher and tied to the line. `clear`, `cock`."), ("SF", "Never shoot an empty launcher with springs on."), ("TM", "sometimes up to 2 minutes"), ("TH", "The yoke leans on the red bar? Never pull the bar out first."), ("TM", "20 m long, 10 m"), ("BB", "look from 2 m away that the dart is in and tied on, then `cal seated`")],
-    pic="l_who", kind="stop", still="ask_s", risk="spring")
+    pic="l_who", kind="stop", still="ld_again", risk="spring")
+Q("ld_again", "Plug out, 2 minutes over. Feel the rope again: does it give way about 1 cm?", ["The sled may hang on the rope now. So <b>feel the rope first</b>, before any crank.", "Only the adult, from behind, glasses on. One finger on the rope between drum and rail, nothing else.", "Hard like a guitar string: answer No.", "No adult there? Answer: I don't know."], "ld_bar2", "ld_hang", "ask_s",
+    [("SG", "feel the line again first, as in step 2."), ("CE", "The adult, from behind, one finger on the line between drum and rail:")], pic="l_who")
+Q("ld_bar2", "Is a window free in the rail, just in front of the cross piece?", ["Look from the side, 2 m away. Never step in front.", "You need the window <b>in front of</b> the cross piece, never one behind it."], "ld_in2", "ask_s", "ask_s", [("BB", "use the window just in front of the yoke, never one behind it.")], pic="l_bar")
+S("ld_in2", "Red bar in again, from the left", ["One adult goes, from behind, and stands on the left.", "Red bar from the left through both walls, just in front of the cross piece. Let go: it hooks itself in.", "Nobody in front, also now.", "Battery out."], "ld_hand",
+    [("SG", "It gives way: bar in again as in step 3, then go on with step 5."), ("L4", "it slides back 3 mm and its hook sits behind the far wall")], "spring", btn="The bar is in, battery is out", pic="l_mark")
 E("ld_hand", "Empty it with the hand crank. An adult does it", ["No adult here who can do it? Keep everybody out, somebody stays and watches, ask for help.", "Glasses on. <b>The red bar is in, the battery is out.</b>",
     "With a motor: tape off, two bits of filament out of the small gear. Push the plain end in with pliers, grip the melted head on the other side and pull. It may click once.",
     "With a motor: free the drum. Turn the small gear by hand about a quarter turn, the top of the big main gear moves to the <b>front</b>, until it stops. Never push past the stop. Pull lightly at the line: the drum must turn. It does not? No crank, everybody back, ask for help.",

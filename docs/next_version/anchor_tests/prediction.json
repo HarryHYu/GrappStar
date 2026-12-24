@@ -509,8 +509,8 @@
    "soil": "sand_dry",
    "formula": "hansen",
    "depth_mm": 31,
-   "marked_kg": 8,
-   "marked_N": 78
+   "marked_kg": 5,
+   "marked_N": 49
   },
   "dart_drill": {
    "reaches_15_MPa_at_N": 18,
@@ -524,7 +524,7 @@
  "strength_blades_MPa": {
   "plate_at_the_holes": 8.5,
   "flat_plough_blade": 5.5,
-  "folded_plough_blade": 9.9,
+  "folded_plough_blade": 9.8,
   "plough_arm_pulled_sideways_to_itself": 1.8
  },
  "tent_peg_bends_at_kg": 6.3,

@@ -10,7 +10,7 @@ States: *idea* = text and sums. *Drawn* = the shape exists. *Printable* = a prin
 
 | Question | The paper that counts | State | What the student does |
 |---|---|---|---|
-| Does today's drill pull itself in? | [BITE_TEST](drill_bite/BITE_TEST.md), sums in [DRILL_BITE](drill_bite/DRILL_BITE.md) | needs no print | **test, first of all** (envelope 1) |
+| Does today's drill pull itself in? | [BITE_TEST](drill_bite/BITE_TEST.md), sums in [DRILL_BITE](drill_bite/DRILL_BITE.md), **predictions to sign first: [EXPECT](drill_bite/expect/EXPECT.pdf)** | needs no print | **test, first of all** (envelope 1) |
 | Which shape holds best in the garden? | [GARDEN_PULL_TEST](anchor_tests/GARDEN_PULL_TEST.md), phone page [HOW_TO](anchor_tests/results/HOW_TO.md) | printable, 5 h (solid) | **print and test** (envelope 1) |
 | What is dangerous in the small tests, and all stop kilos? | [SMALL_TESTS_CARD](../safety/SMALL_TESTS_CARD.md) | ready | **read before the first pull** (envelope 1) |
 | How hard is the ground? | [NAIL_TEST](soil_hardness/NAIL_TEST.md), sums in [HARDNESS](soil_hardness/HARDNESS.md) | needs no print | **test** (envelope 1) |
@@ -24,6 +24,7 @@ States: *idea* = text and sums. *Drawn* = the shape exists. *Printable* = a prin
 | Which light anchor for dry sand? | [ONE_SCOOP](one_scoop/ONE_SCOOP.md), sheet [TEST_SHEET](one_scoop/TEST_SHEET.pdf) | printable, 1.4 h small, 4.4 h big | print and test only with dry sand in reach (envelope 2) |
 | Does a small scoop dig in at all? | [TABLE_TEST in table_test](table_test/TABLE_TEST.md), one page: [TABLE_TEST_SHEET](table_test/TABLE_TEST_SHEET.pdf). Indoors, in a tin of salt | printable, 1.4 h | nothing yet. If somebody does it: **before** the big scoop is printed, because its result can say "do not print the big one" |
 | How much pull does a stuck cart need, and does the scoop beat it? | [SAND_DAY](which_ground/SAND_DAY.md), page 1 | printable (the same scoop) | test only with dry sand in reach (envelope 2) |
+| How does a test day run, who does what, what is packed? | [GARDEN_DAY](test_days/GARDEN_DAY.md), [SAND_DAY_PLAN](test_days/SAND_DAY_PLAN.md), how they were checked: [REHEARSAL](test_days/REHEARSAL.md) | pages to take along | take one along on the day |
 | No toy cart at home for the sand test? | [BUILD_SHEET](test_cart/BUILD_SHEET.md), numbers in its [README](test_cart/README.md) | printable, 8 h | print only if the sand day is fixed and no cart is there |
 | Where do rovers get stuck, how much pull? | [WHICH_GROUND](which_ground/WHICH_GROUND.md), checked in [PULL_SECOND_OPINION](which_ground/PULL_SECOND_OPINION.md) | sums and sources | nothing |
 | Smaller scoops, scoops that may land? | [SMALLEST](one_scoop/SMALLEST.md), [NOSE](one_scoop/NOSE.md) | printable | nothing yet |

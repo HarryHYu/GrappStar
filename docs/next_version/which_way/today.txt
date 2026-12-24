@@ -1,0 +1,52 @@
+Fixed 24 December 2026 before the first run with today's numbers. My expectation: "screw first" falls from 41 to about 30 of 100, "no machine" rises to about 50; the order stays.
+Reason: the turning factor stops the screw of a 3 kg rover earlier; the better formula helps those that get in.
+Version 5, 24 December: wheels from WHEELS_MEASURED.md (expectation there). Older output with the guessed wheels: git history of this file.
+
+of 100 places: screw set first / thrown scoop / scoop laid out by hand / no machine
+  3 kg rover, tests as on the sheet (1.5 kg of push):  27 /  11 /  11 /  50 | 7.7 h, 490 g | before: 41 / 10 / 10 / 39
+  TRUTH by these numbers: screw strong enough for 3 kg 15, thrown scoop 76, one of them 78. The tests say 'build the screw' and it is strong enough for 3 kg: only 37 of 100. Wrongly none 31
+  3 kg rover, pushed with 0.9 kg like the rover itself:     9 /  16 /  16 /  58 | 7.3 h, 468 g | right when it says build the screw 88 of 100 | wrongly none 38
+
+WHEELS, 3 kg
+  my old guess (version 4)                           share 0.34 (0.17 to 0.67) |  10 /  18 /  18 /  54
+  from measured pieces (now)                         share 0.37 (0.08 to 0.68) |   9 /  16 /  16 /  58
+  turned slower than the winch pulls, 0.27 to 0.37   share 0.32 (0.28 to 0.36) |  13 /  23 /  23 /  41
+  blocked, 0.71 to 0.97                              share 0.84 (0.74 to 0.94) |   0 /   1 /   1 /  98
+  own push 0.35, drag at most 0.55                   share 0.10 (0.02 to 0.18) |  13 /  24 /  24 /  39
+
+ROVERS: strong enough (screw / thrown scoop), pushed as the rover can
+   2 kg: strong enough  14 /  84 | ends   4 /  23 /  24 /  49
+   3 kg: strong enough  22 /  76 | ends   9 /  16 /  16 /  58
+   5 kg: strong enough  28 /  53 | ends  17 /   7 /   7 /  69
+  10 kg: strong enough  19 /  28 | ends   9 /   4 /   4 /  84
+  20 kg: strong enough  10 /  15 | ends   5 /   2 /   2 /  92
+
+ONE INPUT AT A TIME, 3 kg, pushed with 0.9 kg: low / high
+  ground: settled soil -> dug bed                    9 /  16 /  16 /  58  ||   17 /  14 /  14 /  55
+  turning leaves 43 / 65 % of the push              14 /  15 /  15 /  56  ||    4 /  17 /  17 /  61
+  drag of the dug-in rover 0.12-0.55 / 0.55-0.97    13 /  23 /  23 /  40  ||    6 /  10 /  10 /  74
+  own push of the wheels 0.35 / 0.09                11 /  19 /  19 /  52  ||    8 /  14 /  14 /  64
+  scoop never holds in 5 / 40 % of the sands         9 /  18 /  18 /  55  ||    9 /  11 /  12 /  68
+  letter yes 20 / 80 %                               9 /   6 /  26 /  58  ||    9 /  26 /   7 /  58
+
+WHICH ONE GARDEN MEASUREMENT: share of the doubt "is the screw strong enough here?" it takes away (long point)
+  3 kg rover, half settled soil, half dug bed: strong enough in 37 of 100
+     pull the screw at the depth it reached, 3 times     29 %
+     only read the depth, 3 times                        23 %
+     (sand day: wheels turned by hand)                   19 %
+     push a rod in and read the kg (hardness)             9 %
+     stickiness with a shear tool                         0 %
+  5 kg rover, half settled soil, half dug bed: strong enough in 37 of 100
+     (sand day: wheels turned by hand)                   48 %
+     pull the screw at the depth it reached, 3 times      9 %
+     only read the depth, 3 times                         6 %
+     push a rod in and read the kg (hardness)             2 %
+     stickiness with a shear tool                         0 %
+
+DOUBT about which of the two is strong enough, 3 kg, for each student hour
+  sand_turned   42 % in all, 7.0 % an hour
+  screw         11 % in all, 10.8 % an hour
+  table         13 % in all, 4.4 % an hour
+  ten           12 % in all, 5.0 % an hour
+  garden         0 % in all, 0.0 % an hour
+  drill          0 % in all, 0.0 % an hour

@@ -1,6 +1,6 @@
 # One morning: does the thread help?
 
-**Question:** pulled level, does a printed screw hold more than a plain stick of the same outside width and depth? **24 pulls level, 6 straight up.** You and one helper, 3 to 4 hours (a guess). Nothing was tested before.
+**Question:** pulled level, does a printed screw hold more than a plain stick of the same outside width and depth? **24 pulls level, 6 straight up.** You and one helper, 3 to 4 hours (a guess). **Two short mornings are fine:** rounds 1 to 6, then 7 to 15. Never split a round. Nothing was tested before.
 
 **The evening before.** Print the plate of the garden pull test (folder `docs/next_version/anchor_tests`, `GARDEN_PULL_TEST_plate_PLA.3mf`): 4.0 hours, 132 g. You need only the **thick stick** and the **long screw** today (alone: 1.2 hours, 44 g). Same settings for both. Is the ground dry? Water it, 10 litres a square metre. Throw a die six times, type `python3 one_morning.py draw` and your six numbers, and copy "who goes first" into the form.
 
@@ -28,7 +28,7 @@
 
 Date, time: ____________ Weather, days since rain: ____________ Soil name: ____________ Dice: __ __ __ __ __ __ Signed before the first pull: ____________
 
-**The one sentence:** "On one morning in one garden, a printed screw pulled level held ____ times as much as a plain stick of the same outside width and depth (95 % range ____ to ____, ____ rounds)."
+**The one sentence:** "On ____ morning(s) in one garden, a printed screw pulled level held ____ times as much as a plain stick of the same outside width and depth (95 % range ____ to ____, ____ rounds)."
 
 <!-- behind the sheet -->
 
@@ -43,7 +43,7 @@ Calculated by `one_morning.py plan` (invented experiments, and a formula as a se
 | 35 % | by 1.37 | 71 % | 29 % | 24 % |
 
 - So with a result of 1.00 you would write "0.78 to 1.29". **That rules out "the screw holds half as much again". It does not prove that both are the same.** Never write "no difference". Write "no clear difference" and the range.
-- It cannot tell 1.00 (the outside width counts) from 0.82 (only the core counts). That takes a third stick as thick as the core. It is on the plate (middle stick): pull it in rounds 1 to 12 too, as the garden guide says, and note it on the garden form. Even then 12 rounds find a difference that small in only about half of the tries.
+- It cannot tell 1.00 (the outside width counts) from 0.82 (only the core counts). That takes a third stick as thick as the core. It is on the plate (middle stick): pull it in rounds 1 to 12 too, as the garden guide says, and note it on the garden form. Decide before the first pull if you take it. It makes 12 pulls more, drawn by lot into the same rounds. The one sentence stays the screw against the thick stick. Even then 12 rounds find a difference that small only in about 1 of 3 tries (1 of 2 if your pulls scatter little).
 - It says nothing about other soils, other days, other sizes, or the dart.
 - Fewer than 12 rounds? With 8 the range is 1.38. Decide the number **before** you start. Do not stop because it looks good.
 
@@ -63,7 +63,7 @@ These rules decide whether a reader can trust the result. The rules of the compe
 | Films kept | **yes** | A judge may ask |
 | Somebody who did not watch reads the films, without the list of who went first | very good | Else write: "The reader knew which piece was pulled" |
 | Scale checked with a known weight, before and after | very good | Else write it under limits |
-| Strips, dug and undug halves, two sizes | **no** | That is the big plan. Write: "one patch, one day, one size" |
+| Strips, dug and undug halves, two sizes | **no** | That is the big plan. Write: "one patch, one or two days, one size" |
 
 Write also: the person who pulls always sees the piece. Nobody can hide a screw from the hand that turns it in.
 

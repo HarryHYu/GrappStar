@@ -49,6 +49,8 @@ Friction and the pencil's strength (40 MPa) are GUESSED. One turn brings 14 cm o
 | Wheels free, dug in | 15 (6 to 29) | 25 (10 to 49) |
 | Wheels locked | 34 (24 to 68) | 56 (39 to 113) |
 
+> **Changed on 24 December, before any pull: the cart sinks only 2.5 cm, not to its axles.** Dug in to the axles (4.75 cm) the crank's handle dips 20 mm into the sand, measured in the shapes, and the line runs in the sand's surface. A board under the winch does not help: the line then cuts into the winch's floor. New guess for 3 kg at 2.5 cm: wheels free 1 kg (0.3 to 2), locked 2.7 (2 to 4.5). Locked comes from a [measured wheel that had sunk 2 to 4.5 cm](../which_ground/WHICH_GROUND.md), free is a judgement. The table above stays for a cart dug in to the axles.
+
 | Anchor set by hand | Dry sand | Dug bed | Settled soil | From |
 |---|---|---|---|---|
 | Stick 2 cm, 20 cm deep | 34 (15 to 65) | 85 (26 to 155) | 250 (57 to 460) | `kedge/soil/SOIL_CHECK.md` |
@@ -72,3 +74,5 @@ Friction and the pencil's strength (40 MPa) are GUESSED. One turn brings 14 cm o
 ## Not known
 
 The need with free wheels, the soil, the friction, how the line lies when nobody guides it, whether the soft fingers are needed (the finger on the collar does their work here), and whether a wet sandy line wears the drum.
+
+**What fails first, how it shows, play and a fall from the table:** [HANDS.md](HANDS.md).

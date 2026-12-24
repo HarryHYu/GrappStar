@@ -2,7 +2,7 @@
 
 24 December 2026. The machine: [MACHINE.md](../machine/MACHINE.md). **Everything here is calculated or guessed. Nothing was built or tried.**
 
-> **This page attacks the first drawing (commit 9d52987f), with the long spindle.** The machine's team is replacing it with a lower one: the screw runs through a small nut, the line sits on a loose ring. I have not seen the new drawing. **Still open for it:** rows 1, 2, 3b, 3c and 6, and the first test in section 7. **Only for the old one:** rows 3a, 4 and 5. A nut on the screw eats turning force too, that must be calculated again.
+> **This page attacks the first drawing (commit 9d52987f), with the long spindle.** If the drawing changes: rows 1, 2, 3b, 3c and 6 and the first test in section 7 stay open for any machine; rows 3a, 4 and 5 are only about this one.
 
 | | Question | Verdict | The number |
 |---|---|---|---|
@@ -69,6 +69,8 @@ Their "53 of 100" is a 2 kg rover in settled soil that lifts itself first. What 
 | Motor allowed 0.25 N m | 38 | 55 | 83 | 42 |
 
 **So:** more push does little, a stronger limit for the motor helps more, and the turning force of the real soil matters most.
+
+**Added after the check of the hold** ([hold_checked](https://github.com/HarryHYu/GrappStar/tree/helper/attack-dart/docs/next_version/set_before/hold_checked)): seven Danish fields had a stickiness of 9.7 to 16.8 kPa. The model for the depth already draws such soils (middle 11 kPa). Only with soils inside that band, 3 kg gets all the way in 40 of 100, the same as before. Above 17 kPa it is 10 of 100 at 0.13 N m and 58 at 0.25: there the motor stops first, not the rover ([sticky.txt](src/sticky.txt)). **By that check (as mended in 0f54c6e7) a screw that the motor gets all the way in holds about 75 N (39 to 131), mostly more than the 49 N the plastic allows. So the depth decides, and the depth hangs on the turning force.**
 
 ## 3. The motor
 

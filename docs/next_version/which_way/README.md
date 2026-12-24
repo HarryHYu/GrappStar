@@ -6,13 +6,60 @@ The page: [WHICH_WAY.pdf](WHICH_WAY.pdf), one A4.
 
 **Nothing has been tested. The shares are our guesses pushed through a sum, no chances measured in the world.** They are good for one thing: to see which test is worth doing first.
 
-## What the sum found
+**What is different from the sheet you have:** there "set a screw first" won with 41 of 100. Now it gets 9, the scoop is in front of it, and "no machine" is in front of both.
 
-1. **Do the small screw by hand first, then the sand day.** Together 7 hours. Then most of what can be decided is decided.
-2. **The sand day removes most doubt for each hour,** and it needs an extra kind of pull: a second person turns the wheels with sticks (`../which_ground/SAND_DAY.md`). In the sum these are 8 pulls, on the sheet 5, one in every round: that changes little (30 % scatter gives 13 instead of 11 % error of the middle).
-3. **The table evening does not help this decision enough.** With it: 10.1 hours, 33 wrong "no" in 100. Without: 7.9 hours, 29. This is my own test, so I looked twice. It stays useful for a rainy day, or without dry sand in reach.
-4. **"No machine" comes out 40 times in 100.** In 29 of them one would have been just strong enough. The doors are strict on purpose.
-5. **The dart's drill test decides nothing here.** This follows from how the question is put: today's machine tips a 3 kg rover before it frees it, whether the drill bites or not. For the dart itself and for the first film it stays the first test.
+**Do not trust it yet.** [BREAK_IT.md](BREAK_IT.md): the five sentences it stands on, and the cheapest look that proves each one false.
+
+## One sentence for your logbook
+
+> On 23 December we believed that a small screw, set before the crossing, was the best next machine (41 of 100 imagined places); on the 24th we believe that most likely no machine is worth building for a 3 kg rover (58), then a scoop (32), and the screw last (9), because turning helps a screw into the ground less than we had thought (measured by others) and a 3 kg rover can press with only 0.9 kg; what would change it again is a screw that holds 2.5 kg at the depth it reaches, or a sand day on which a cart with turning wheels needs clearly less, or more, than half of its weight.
+
+## Today's answer, 24 December, version 5, 3 kg rover, level sand
+
+| Of 100 imagined places | Old sheet | This morning, version 4 | **Now, version 5** |
+|---|---|---|---|
+| Screw, set before the crossing | 41 | 10 | **9** |
+| Scoop, thrown after getting stuck | 10 | 18 | **16** |
+| Scoop, laid out by hand before | 10 | 18 | **16** |
+| No machine | 39 | 54 | **58** |
+
+1. **No machine wins, and the order below it has turned round.** Which half of the scoop's 32 may be thrown depends only on the letter.
+2. **Two reasons.** Turning leaves about half of the push (45 to 64 %), not almost nothing. And a 3 kg rover can press with 0.9 kg, not with the 1.5 kg of the first test sheet. With 1.5 kg the screw would get 27, but in only 37 of 100 of those places would it really be strong enough for a 3 kg rover.
+3. **New in version 5: the wheels.** My guess is replaced by limits that others measured: [WHEELS_MEASURED.md](WHEELS_MEASURED.md). "No machine" goes from 54 to 58. **It depends most on what the wheels do while the winch pulls: 98 if they are blocked, 39 to 41 if they turn.** So let them turn a little faster than the line comes in.
+4. **The better formula for the hold does not save the screw.** It holds well where it is deep, but it does not get deep.
+5. **The order of the tests stays.** The small screw by hand is the cheapest door: one hour, 11 % of the doubt. The sand day takes away 42 % in 6 hours.
+6. **In 38 of the 58 "no machine" places one would have been just strong enough,** nearly always the scoop. The doors are strict on purpose.
+7. **The dart's drill test decides nothing here,** as before: the machine tips a 3 kg rover before it frees it.
+
+**One input at a time** (screw / thrown / laid out / none):
+
+| Least certain input | One end | Other end |
+|---|---|---|
+| The dug-in rover drags with 0.12 to 0.55 / 0.55 to 0.97 of its weight | 13 / 23 / 23 / 40 | 6 / 10 / 10 / 74 |
+| Its turning wheels push with 0.35 / 0.09 | 11 / 19 / 19 / 52 | 8 / 14 / 14 / 64 |
+| Scoop never holds in 5 / 40 of 100 sands | 9 / 18 / 18 / 55 | 9 / 11 / 12 / 68 |
+| Turning leaves 43 / 65 % of the push | 14 / 15 / 15 / 56 | 4 / 17 / 17 / 61 |
+| Ground: settled soil / dug bed | 9 / 16 / 16 / 58 | 17 / 14 / 14 / 55 |
+
+"No machine" stays between 40 and 74. The screw never gets ahead of the scoop as a whole.
+
+**Rovers of other weights,** pressed as each can (0.6, 0.9, then at most 1.5 kg):
+
+| Rover | Screw / thrown / laid out / no machine | Pull needed, middle |
+|---|---|---|
+| 2 kg | 4 / 23 / 24 / 49 | 9 N |
+| 3 kg | 9 / 16 / 16 / 58 | 13 N |
+| 5 kg | 17 / 7 / 7 / 69 | 20 N |
+| **10 kg** | 9 / 4 / 4 / **84** | 38 N |
+| **20 kg** | 5 / 2 / 2 / **92** | 75 N |
+
+The pull includes 0.45 kg of machine on top. The small winch gives 21 N, the light launcher 30.
+
+**The one garden measurement that settles most: pull the screw at the depth it reached, three times, pressed as hard as your rover can.** If half of the gardens are settled soil and half dug beds, it takes away 29 % of the doubt about the screw for a 3 kg rover, the depth alone 23, the sand day 19. For a 5 kg rover the wheels matter more (48) than the screw (9).
+
+**The whole sum in words:** [RULES.md](RULES.md). A second program, written blind from it, gives the same shares within 1.
+
+*From here on: the first three versions, with their old numbers. The wheel, screw and rover values below are replaced by RULES.md.*
 
 ## How the tree was changed, openly
 
@@ -26,7 +73,7 @@ The inputs stayed the same. Three were added: what the garden pulls say about th
 
 ## The inputs
 
-**None of them was measured, by us or by others.** "Calculated" = by a team of this project. "Guess" = mine.
+**In these older versions none of them was measured, by us or by others.** "Calculated" = by a team of this project. "Guess" = mine.
 
 | Input | Value | Label |
 |---|---|---|
@@ -57,15 +104,15 @@ Rounded, so a row can add up to 101. For a 2 kg rover (door at 0.7): 49 / 12 / 1
 
 ## Bigger rovers
 
-Same two machines, doors moved with the weight (25 N / 1.5 / weight). Screw / thrown / laid out / no machine, of 100:
+Same machines, doors moved with the weight. **Version 4, replaced by the table at the top.** The 2 kg row was wrong: it pressed the screw with 0.9 kg instead of 0.6.
 
-| Rover | Door for the wheel share | Ends | Pull needed, middle | 
-|---|---|---|---|
-| 2 kg | 0.69 | 49 / 12 / 12 / 28 | 8 N |
-| 3 kg | 0.49 | 40 / 10 / 10 / 40 | 12 N |
-| 5 kg | 0.31 | 24 / 6 / 6 / 64 | 18 N |
-| **10 kg** | 0.16 | 7 / 2 / 2 / **90** | 35 N |
-| **20 kg** | 0.08 | 1 / 0 / 0 / **98** | 69 N |
+| Rover | Ends | Pull needed, middle |
+|---|---|---|
+| 2 kg | 12 / 21 / 22 / 45 | 8 N |
+| 3 kg | 10 / 18 / 18 / 54 | 12 N |
+| 5 kg | 18 / 7 / 7 / 68 | 18 N |
+| **10 kg** | 5 / 2 / 2 / **91** | 35 N |
+| **20 kg** | 1 / 0 / 0 / **98** | 69 N |
 
 The small winch pulls 21 N, the light launcher 30. A stronger machine for 17 to 20 kg (goal 2 kg and 150 N) is only an idea, so it is not in the tree. **The sand day still counts for a big rover:** it gives the share of the weight.
 
@@ -77,4 +124,4 @@ A pram or toy truck with 5 kg, wheels tied, free and turned. It puts the wheel d
 
 Slopes. Landing, breaking, knots. The rover's push that turns the screw in with a motor. Bad weather. That people stop when they are tired. Whether somebody needs such a machine: by [our reading of 25 real cases](../who_gets_stuck/what_would_help/WHAT_WOULD_HELP.md) noticing the slip early would have helped most.
 
-`tree.py` (sum), `tree.txt` (result), `inputs.txt`, `make_page.py`.
+`places.py` and `today.py` (today's numbers), `places.txt`, `today.txt`. Older: `tree.py`, `tree.txt`, `inputs.txt`. Page: `make_page.py`.

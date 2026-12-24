@@ -7,11 +7,11 @@
 1. 24 throws (one to three springs, brake 0.25 to 1.5 N, rail 20 to 50 degrees) against base/physics/d51.py
 2. the program's pull limit near the launcher against base/out/d51/physics/d51_physics.json (tow_push)
 3. 12 tipping cases against the table in docs/rover/ROVER_FIT.md, part 5 (rounded to 1 N there)
-4. the first 2 cm of the drills: every number read out of docs/next_version/soil_hardness (HARDNESS.md, books.txt) and
-   docs/review/attack_dart (SOIL_SECOND_OPINION.md, evidence/*.txt), and the outcomes that follow from them
+4. the first 2 cm of the drills: every number read out of docs/next_version/drill_bite/turning/expect.json (both sums, corrected) and
+   docs/review/attack_dart/SOIL_SECOND_OPINION.md (the push), and the outcomes that follow from them
 5. the page "What comes next": every number on it, with the sentence of the report it comes from
 """
-import ast, json, math, os, re, subprocess, sys
+import json, math, os, re, subprocess, sys
 
 sys.dont_write_bytecode = True
 os.environ['GRAPPSTAR_BUILD'] = 'D51'
@@ -54,26 +54,9 @@ def row(text, head, file='a report'):
     for l in text.splitlines():
         if l.replace('*', '').startswith('| ' + head): return [c.strip(' *') for c in l.strip('| ').split('|')][1:]
     sys.exit(f'DIFFERENT: {file} has no row that begins with "{head}" any more. Look what it is called now, then change site/src/check_physics.py')
-hard, books, second = read('next_version/soil_hardness/HARDNESS.md'), read('next_version/soil_hardness/books.txt'), read('review/attack_dart/SOIL_SECOND_OPINION.md')
-own, comp = read('review/attack_dart/evidence/bite_own.txt'), read('review/attack_dart/evidence/bite_compare.txt')
-want, soils = {}, dict(sand='dry sand', damp='damp sand', bed='dug bed', loam='settled loam')
-table2 = hard[hard.index('table 2)'):]
-need1, slack1, g300 = (row(table2, h) for h in ("Today's dart:", 'both drills in, rope slack', 'both drills in, 300 g'))
-for i, (k, name) in enumerate(soils.items()):
-    # 200 g is only in books.txt: lowest strict and highest kind of the two runs with the hardness from the books
-    runs = [b[b.index(name):][:1500] for b in books.split('== ') if b.startswith('BOOKS')]
-    g200 = [[float(re.search(kind + r'\s+dart both drills in: slack \d+ %, 200 g (\d+) %', b)[1]) for b in runs] for kind in ('strict', 'kind')]
-    one = [nums(slack1[i]), [min(g200[0]), max(g200[1])], nums(g300[i])]
-    one = [[v[0], v[-1]] for v in one]
-    sec = second[second.index('**Share of soils'):]
-    line = row(sec, name.capitalize())
-    share = [100. if 'nearly all' in c else nums(c)[0] for c in line[:2]]
-    mine = ast.literal_eval(re.search('^' + name + ' ({.*})$', own, re.M)[1])
-    spread, at1 = [mine['need'][0], mine['need'][2]], [mine['share']['1 N']]
-    part = re.search('  ' + name + r' q .*?my turning help.*?push needed \[(.*?)\] N; gets in ({.*?})', comp, re.S)
-    if part:
-        lo, _, hi = nums(part[1].replace('. ', '.0 ')); spread = [min(spread[0], lo), max(spread[1], hi)]; at1.append(ast.literal_eval(part[2])['1 N'])
-    want[k] = dict(need1=nums(need1[i]), one=one, need2=spread, share=[share[0], sum(at1) / len(at1), share[1]])
+second, expect = read('review/attack_dart/SOIL_SECOND_OPINION.md'), json.loads(read('next_version/drill_bite/turning/expect.json'))
+want = {k: {t: dict(need=[expect[f'dart|{name}|{w}|0|True']['need'][i] for i in (0, 2)], share=[expect[f'dart|{name}|{w}|{p}|True']['past20'] for p in range(4)]) for t, w in (('one', 'first'), ('two', 'second'))}
+        for k, name in dict(sand='dry sand', damp='damp sand', bed='dug bed', loam='settled loam').items()}
 push2 = [nums(c) for c in row(second, 'Along the drill, leg folded')]
 JS = """import { BITE, PUSH, bite } from %s;
 const ends = {}; for (const soil of ['loam', 'bed', 'damp', 'sand', 'hard']) ends[soil] = [0, .5, 1, 1.5, 2, 2.5, 3].map(pull => bite({ soil, pull }).end);
@@ -86,18 +69,15 @@ def same(what, a, b, tol):
         count += 1
         if abs(x - y) > tol: bad.append(f'{what}: page {x}, report {y}')
 for k, w in want.items():
-    b = g['BITE'][k]
-    same(k + ' need, first sum', b['one']['need'], w['need1'], 0)
-    same(k + ' share low, first sum', b['one']['lo'], [v[0] for v in w['one']], 0)
-    same(k + ' share high, first sum', b['one']['hi'], [v[1] for v in w['one']], 0)
-    same(k + ' need, second sum', b['two']['need'], w['need2'], 0.06)      # rounded to 0.1 N on the page
-    same(k + ' share, second sum', b['two']['share'], w['share'], 0.6)
+    for t, n in (('one', 'first'), ('two', 'second')):
+        same(f'{k} need, {n} sum', g['BITE'][k][t]['need'], w[t]['need'], 0.06)      # rounded to 0.1 N on the page
+        same(f'{k} share, {n} sum', g['BITE'][k][t]['share'], w[t]['share'], 0.6)
 same('push low', g['PUSH']['lo'], [v[0] for v in push2], 0)
 same('push high', g['PUSH']['hi'], [v[1] for v in push2], 0)
 for got, first in zip(g['at'], (0.2, 1.15, 1.6)):                          # the first report's own push must lie inside the band
     count += 1
     if not got[0] <= first <= got[1]: bad.append(f'push {first} of the first report is outside {got}')
-print(f'first 2 cm: {count} numbers compared with the two reports, {len(bad)} different', *bad, sep='\n  ')
+print(f'first 2 cm: {count} numbers compared with the sums, {len(bad)} different', *bad, sep='\n  ')
 for k, v in g['ends'].items(): print(f'  {k:5s} rope 0 to 3 N:', ' '.join(v))
 ok = ok and not bad
 
@@ -274,5 +254,43 @@ for got, right in zip(cells, (boxes('today', 0), light(0), light(15)), strict=Tr
     if got != right: wrong.append(f'table: page {got}, report {right}')
 print(f'What comes next: {len(NEXT)} sentences, 12 cells of the table and 10 other numbers compared with the reports, {len(wrong)} different', *wrong, sep='\n  ')
 ok = ok and not wrong
+# ---- 8. the open data page: every line and every figure against the project's own lists; the page's own reader against Python's
+import html as H_, tables as TB  # noqa: E402
+bad8, pg, DP = [], open(SITE + '/data.html', encoding='utf8').read(), 'file://' + SITE + '/js/csv.js'
+raw = {n: H_.unescape(re.search(rf'id="raw-{n}"[^>]*>\n(.*?)</textarea>', pg, re.S)[1]) for n in TB.SOURCES}
+seen = json.loads(subprocess.run(['node', '--input-type=module', '-e', f'import {{readCSV}} from "{DP}"; let t = ""; for await (const c of process.stdin) t += c; console.log(JSON.stringify(Object.values(JSON.parse(t)).map(readCSV)))'], input=json.dumps(raw), capture_output=True, text=True, check=True).stdout)
+cs = lambda f: list(csv8.DictReader(open(DOCS + '/' + f, encoding='utf8', newline='')))
+import csv as csv8  # noqa: E402
+S1, S2, S3 = cs('next_version/who_gets_stuck/cases.csv'), cs('next_version/who_gets_stuck/what_would_help/helps.csv'), cs('report/paper/anchors_table.csv')
+for (n, text), rows, src in zip(raw.items(), seen, (S1, S3), strict=True):
+    if text != open(f'{SITE}/data/{n}.csv', encoding='utf8').read(): bad8.append(f'{n}: the text in the page is not the file')
+    if len(rows) != len(src) or any(q[k] != v for q, r in zip(rows, src) for k, v in r.items()): bad8.append(f'{n}: the file is not the list of the project, run build.py')
+for q, r in zip(seen[0], S2, strict=True):
+    if any(q['ours: ' + k] != v for k, v in r.items() if k not in ('no', 'who', 'ground_group', 'mass_group')): bad8.append(f'case {r["no"]}: our judgement differs')
+flat = lambda t: re.sub(r'\s+', ' ', H_.unescape(re.sub(r'<[^>]+>', ' ', t)))
+def body8(i):
+    m = re.search(rf'<tbody id="{i}"(.*?)</tbody>', pg, re.S)
+    if not m: bad8.append('no line ' + i); return '', ''
+    return m[1], flat(m[1])
+for r, h in zip(S1, S2):
+    t, w = body8('case-' + r['no'])
+    if any(x not in w for x in (r['who'], r['what_happened'], r['ground'], r['cost'], r['how_free'], r['place_in_source'], h['why'])) or any(H_.escape(u) not in t for u in r['link'].split(' ; ')) or f'data-ground="{r["ground_group"]}"' not in t or f'data-end="{r["freed_group"]}"' not in t: bad8.append(f'case {r["no"]} is not on the page as in the list')
+    kg = re.search(r'data-kg="([^"]*)"', t)[1]
+    if (kg == '') != ('not stated' in r['mass_kg']) or not r['mass_kg'].replace('about ', '').startswith(kg): bad8.append(f'case {r["no"]}: mass {kg}, list {r["mass_kg"]}')
+for i, r in enumerate(S3):
+    t, w = body8(f'anchor-{i + 1}')
+    d = dict(re.findall(r'data-([a-z]+)="([^"]*)"', t))
+    if any(x not in w for x in (r['name'], r['soil'], r['mass_as_printed'], r['note'].rstrip('.'))) or float(d['kg']) != float(r['own_mass_kg']) or float(d['force']) != float(r['force_N']) or d['state'] != r['state'] or (r['state'] == 'measured' and H_.escape(r['link']) not in t): bad8.append(f'{r["name"]} is not on the page as in the list')
+n8 = [len(S1), sum(r['state'] == 'measured' for r in S3), sum(r['freed_group'].startswith('never') for r in S1), sum('not stated' in r['mass_kg'] for r in S1)]
+for w in (f'{n8[0]} public reports of robots that got stuck, and {n8[1]} anchors that somebody', f'{n8[2]} of the {n8[0]} were never recovered', f'{n8[3]} reports give no mass', 'A tent stake of 14 g held 243 N in loam, a thrown plough of 250 g held 75 N'):
+    if w not in flat(pg) + pg: bad8.append('not on the data page: ' + w)
+if len(re.findall('<tbody ', pg)) != len(S1) + len(S3): bad8.append('the page has another number of lines')
+# the three answers of "Try it" for a browser without JavaScript
+plain = json.loads(subprocess.run(['node', '--input-type=module', '-e', f'import {{advise}} from "file://{JSF}"; const q = {{mass: 3, slope: 0, locked: false, ground: "sand"}}; console.log(JSON.stringify([true, false].map(stuck => advise({{...q, stuck}})).map(a => [a.way, a.verdict, a.limit.toFixed(2)])))'], capture_output=True, text=True, check=True).stdout)
+t8 = open(SITE + '/try.html', encoding='utf8').read(); t8 = flat(t8[t8.index('id="plain"'):t8.index('More numbers are on')])
+for (way, verdict, limit), want, words in zip(plain, ('throw', 'lay'), ('throw a scoop with the light launcher', 'lay out a scoop by hand before you drive in'), strict=True):
+    if (way, verdict) != (want, 'yes') or f'{words}. It works while the pull stays under {limit} of the weight' not in t8: bad8.append(f'Try it without JavaScript: the page calculates {way}, {verdict}, {limit}')
+print(f'open data: {len(S1)} robots, {len(S3)} anchors, both files and 2 plain answers, {len(bad8)} different', *bad8, sep='\n  ')
+ok = ok and not bad8
 print('all agree' if ok else 'DIFFERENT')
 sys.exit(not ok)

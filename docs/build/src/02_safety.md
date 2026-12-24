@@ -59,7 +59,7 @@ Read this before any hands-on step.
   559 N. The base refuses it, but look yourself: dart or dummy in, tied to the line.
 - **Line under tension:** the motor's gearbox holds the line, also with the power off. During any pull (hand test or tow) stand beside or behind the rover, never in line
   with the dart, glasses on. To slacken it, release the dart or drive the rover toward the dart.
-  Calibrate the pull (firmware/base/CALIBRATION.md section 4) before any tow.
+  Calibrate the pull (firmware/base/CALIBRATION.md section 4) before any tow. The first real pull is on a strong post with the luggage scale in the rope, never on the dart, nobody in line with the rope: only the program keeps the pull low, the motor could pull several times as hard.
 - Chock or brake the rover during every shot and every pull test. When the rover itself is to be pulled: wheels free and turning slowly, tipping test done before (`docs/rover/MOUNTING_SHEET.pdf`), one person watches the rear wheels. Strap the LiPo down under a cover on the rover.
 - **Picking up a landed dart:** send dart STOP, check it reads IDLE (an armed dart can start anchoring when moved),
   then pull its loop plug before you touch it.

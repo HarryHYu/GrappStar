@@ -82,3 +82,32 @@ Hinge caps, arms, holder, leg and nose on the wrong side or turned: 31 to 1,108 
 ## For the owner of the shapes
 
 Marks as listed at the end of `LOOK_ALIKES.md`. A thicker ring over the paperclip is not asked for: from 0.75 to 0.90 mm it gains only 3 % (`kedge/round11/checks/ring_wall.txt`).
+
+---
+
+# Third part: the program fails and the winch pulls on
+
+24 December 2026. **"The winch stalls at about 75 N" was wrong** and is corrected everywhere it stood. 75 N is what the winch parts are drawn for. The rope test of 80 N stays: the post is not made for more. All numbers CALCULATED (`evidence/out/pull_chain.txt`), the motor GUESSED (6 N m, 4.5 to 12), nothing measured.
+
+**How hard can it pull?** With the program: 40 N, never over 50. Without it: about 175 N with a full drum (131 to 350), 236 N with a nearly empty one (177 to 472). But there is a fuse already: **two bits of plain filament in the small gear cut at 104 to 149 N (full drum), 141 to 202 N (nearly empty).** So about 200 N is the most, as long as filament is in there and not a screw or a nail.
+
+| What gives, lowest first | At, N in the rope | What happens |
+|---|---|---|
+| Soil lets go | 3 to 14 dry sand, 10 to 28 dug bed, 20 to 60 settled | the whole dart comes back along the rope: 1.7 m/s from 40 N, 2.6 from 60 N |
+| Rover tips onto its nose (30 cm between axles, level) | 22 / 27 / 40 / 53 for 3 / 5 / 10 / 15 kg | falls forward in 5 to 8 seconds, rope goes slack |
+| Drill's sleeve over the paperclip | 32 to 48 if one drill holds alone, 64 to 96 with both | drill stays in the ground, **the dart flies back without it**, 3 to 4 m/s |
+| **Two bits of filament** | **104 to 202** | drum turns free, rope goes slack, nothing flies |
+| Rope post in the dart | 124 to 250 | the dart stays, the bare rope end whips back |
+| Arms' stop 208, knot in the rope 270 to 330 (GUESSED), winch's gears about 390, frame screws 560, motor plate over 700 | | never, the filament goes first |
+
+**Is the first thing that breaks harmless?**
+- In nearly every real case nothing breaks: the soil lets go or the rover tips first. The dart then flies back at 40 to 60 N, program or not. The rule for that is there: 3 m to the side, glasses.
+- Only with a root or stone, a rover that can not tip and a dead program does a part break, and it is the **sleeve, not the post**. The dart comes back a little faster (3 to 4 m/s, 1 to 2 J), at the same people, who stand at the side anyway.
+- A post already cracked by a jerk can go earlier. So: pull test again after every jerk (in the run sheet).
+
+**A cheap change? No.**
+- *A printed link that breaks at 70 N:* not worth it. The soil lets go below 60 N, a link breaking at 70 N throws the rope end just as the sleeve does, and it is one more part to forget.
+- *One bit of filament in place of two* costs nothing and would cut at 52 to 100 N, before the post and about where the sleeve goes. **I advise against it:** it holds the draw of one spring (2.2 times), of two hardly (1.1), of three not (0.7). Forgotten before a day with more springs it cuts in the middle of a draw, and then a half loaded launcher stands there. That is worse than what it cures.
+- **What must stay: filament, plain PLA, two bits. Never a screw or a nail.** It is already in the building sheets.
+
+**Added to the papers that speak of pulling** (run sheet, pull test, motor card, safety chapter, mounting sheet): the first real pull is on a strong post with the luggage scale, never on the dart, nobody in line with the rope.

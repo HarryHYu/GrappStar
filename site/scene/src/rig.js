@@ -21,6 +21,9 @@ export class Rig {
       return { name: j.name, parent: j.parent, kind: j.kind, axis: V(...j.axis), pre, col: j.t, c: j.c || 0, val: 0, world: new Matrix4(), rest: new Matrix4(), delta: new Matrix4() };
     });
     this.byName = Object.fromEntries(this.joints.map((j, i) => [j.name, i]));
+    // The stored course can still turn the drills as for an older dart, whose threads were the other way round. Going in, the left drill (left-hand thread) turns
+    // anticlockwise seen towards its tip, the right one clockwise. If the data is right nothing changes. docs/media/src/check_drill_hand.py reads the threads from the drawing
+    for (const [n, want] of [['dart_auger_L', -1], ['dart_auger_R', 1]]) { const e = h.events, j = this.joints[this.byName[n]]; j.sign = (this.value(n, e.anchored) - this.value(n, e.drills0)) * want < 0 ? -1 : 1; }
     this.dartRoot = this.byName.dart_root;
     this.dart = { p: V(0, 0, 0), q: new Quaternion() };
     this.rover = 0; this.lift = 0;
@@ -75,7 +78,7 @@ export class Rig {
           v /= 7;
         } else { const a = this.jv[i * this.jc + j.col], b = this.jv[(i + 1) * this.jc + j.col]; v = (a + (b - a) * f) / 100; }
       }
-      j.val = v;
+      j.val = s.values && j.name in s.values ? v : v * (j.sign || 1);
     }
     if (s.dart) { this.dart.p.copy(s.dart.p); this.dart.q.copy(s.dart.q); } else this.dartAt(s.t, this.dart.p, this.dart.q);
     for (const j of this.joints) {

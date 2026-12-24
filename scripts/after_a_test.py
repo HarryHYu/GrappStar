@@ -398,7 +398,7 @@ def five(q, tag=""):
     return [f"{tag}What I got: {q['title'][0].lower() + q['title'][1:]}, {a}{q['n']}" + (f", {q['day']}" if q["day"] else "") + "." + out_of(0, q["lost"]), f"{tag}What came out: {q['out']}", f"{tag}What it means: {q['means']}", f"{tag}What we guessed before: {q['guess']}", f"{tag}What comes next: {q['next']}"]
 
 
-DONE = dict(garden1="First garden morning: pull three pieces out of the soil", garden2="Second garden morning: 18 more pulls", sand1="First sand morning: a stuck cart", sand2="Second sand morning: the scoop, then ribs")                 # the names on the page for the morning
+DONE = dict(garden1="First garden morning: pull three pieces out of the soil", garden2="Second garden morning: 18 more pulls", sand1="First sand morning: a stuck cart", sand2="Second sand morning: the scoop, later also ribs")                 # the names on the page for the morning
 def plain(t):
     """no names of files in the three lines"""
     t = re.sub(r" Its rule: .*$| The rule after that stands in .*$", "", t); t = re.sub(r"PLAN_(YES|HALF|NO)\.pdf", r"the page Plan \1", t); return re.sub(r"\b\w+\.pdf\b", "the sheet", t)

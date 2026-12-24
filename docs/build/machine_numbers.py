@@ -61,8 +61,7 @@ OTHER = [("docs/next_version/", r"\b49 N\b|5\.8 m\b"), ("docs/classpack/", r"49 
          ("docs/safety/HAZARD_ANALYSIS.md", r"18\.1 J \(6\.0 J each\)|4\.2, 6\.8, 8\.2 m/s"),      # too strong on purpose, the page says so above its table
          ("docs/report/GrappStar_Report.md", r"It turns upright in all 170 runs")]                 # the column "We said"
 # still old, told to their owners on 24 December 2026; take the line out when it is repaired
-KNOWN = {"site/src/pages/story.html", "site/story.html", "docs/build/today_page/template.html", "docs/build/today_page/today.html", "docs/next_version/which_way/dig_in.py", "docs/next_version/which_way/dig_in.txt",
-         "kedge/flight37.py"}
+KNOWN = set()
 MARK = re.compile(r"\bold\b|older|\bwas\b|\bwere\b|before|\bnot\b|instead|said|stood|say|corrected|withdrawn|until|weaker|too strong|on purpose|wrong|became|came|trap|echo|error|counted|no longer|left the plan", re.I)
 HISTORY = re.compile(r"^(docs/(LOG|README_|review/|test_runs/|report/logbook/|report/WHAT_THE_TESTS|student/)|docs/build/(REPORT|README_draft|REPO_SIZE|machine_numbers|test_)|review/|knowledge/|originals/|render/|kedge/(dist_|out|pack_|pub|gs/|site/|round10/|reports/|review/|CLAUDE|HANDOVER|proto/|DART_|V3[0-9]_|calc|phys|sim_|fw/|kedge_v)"
                      r"|base/(out|site|pack|cad|physics)/|base/spec/(DECISIONS|BASE_|REVIEW|panel|proposals|ref)|firmware/.*(REPORT|PROTOCOL)\.md|docs/NUMBERS\.md|base/tools/(mechanisms|explainer))")

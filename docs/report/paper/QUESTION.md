@@ -7,12 +7,12 @@ One printer, one luggage scale, one garden, one place with dry sand. All force v
 - **Who gets stuck?** Of 25 public reports only 3 were in loose soil, 9 on hard things and 5 in mud. So the pull out of loose ground must be known before anybody builds an anchor for it.
 - **What others measured:** a locked wheel in dry sand needed 0.84 to 0.97 of its load. For a small cart that is dug in and has free wheels we found nothing.
 - **Where our sums were wrong:** for that locked wheel our own sum gave 2 to 2.7 times too little. The share for turning wheels, 0.3, is only our judgement, and all our tables hang on it.
-- It is 32 pulls with no digging of strips, and it is one of the first two tests of the big report anyway.
+- It is 26 pulls with no digging of strips, and it is one of the first two tests of the big report anyway.
 
 | | Question | For | Against |
 |---|---|---|---|
 | **1. Second** | Pulled **level**, does a printed screw hold like a **full peg** of its outside width, or like a **thin peg** of its core? Do two classic formulas foresee it? | Five cheap prints (about 107 g a set). Every answer is useful. Two clear answers to choose from, and both pegs are pulled beside the screw. By a formula the thin peg holds about 0.82 of the full one. The dart of this project hangs on the answer | Needs about 26 to 36 m2 of ground and 120 to 168 pulls. There is a first step for one morning: ONE_MORNING.md |
-| **4. First** | **How hard must you pull a small wheeled cart out of dry sand, wheels locked and free?** (CART_PAPER_PROTOCOL.md) | 32 pulls, two prints of 3 and 8 hours. Useful for everybody with a small robot in sand. Needs no anchor and no launcher | Needs dry loose sand, 18 cm deep. Old army reports on towed and braked wheels must be read first. Two carts, one sand |
+| **4. First** | **How hard must you pull a small wheeled cart out of dry sand, wheels locked and free?** (CART_PAPER_PROTOCOL.md) | 26 pulls, two prints of 3 and 8 hours. Useful for everybody with a small robot in sand. Needs no anchor and no launcher | Needs dry loose sand, 18 cm deep. Old army reports on towed and braked wheels must be read first. Two carts, one sand |
 | 2 | How much does the hold of one and the same peg change with rain and drying over four weeks? | Only one pin and a scale. Useful for everybody who plants a tent or a sensor | The weather decides, not you. No lot is possible, so cause and chance are hard to tell apart |
 | 3 | Small self drilling anchor (the dart) against a plough of the same weight, in soil that sticks together | **The strongest question about this project.** Another check of the project found no published pulls of this kind (about ten searches, English only). The table is useful whichever anchor wins | The dart must first be finished, and its drills must bite: nobody has tried. The test sheet must first be made fair to the plough (below). One student journal does not take papers that only compare inventions |
 

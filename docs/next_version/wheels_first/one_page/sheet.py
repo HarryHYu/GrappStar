@@ -1,4 +1,4 @@
-"""WHEELS_IN_SAND.html and .pdf, one A4 page.   python page.py   (needs node with Playwright). The numbers in the table come from sums.py"""
+"""WHEELS_IN_SAND.html and .pdf, one A4 page.   python sheet.py   (needs node with Playwright). The numbers in the table come from sums.py"""
 import subprocess
 from sums import *
 SIZES = ((60, 25), (80, 30), (100, 25), (100, 50), (150, 50), (200, 80)); KG = (.25, .5, 1, 2.5)

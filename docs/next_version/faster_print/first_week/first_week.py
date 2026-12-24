@@ -22,7 +22,7 @@ def sheets():
         # the same letters and margins as in the long papers: drill_bite/pull_there/make_sheet.py and expect/make_expect.py
         for n, t, c in (("a", swap(one, DRILL), css),
                         ("b", swap(text("drill_bite/PULL_IT_THERE.md"), PULL), css.replace("font:9.8pt/1.28", "font:9.6pt/1.25").replace("height:16pt", "height:15pt") + 'img[src*="pull.png"]{width:70%}'),
-                        ("c", swap(text("drill_bite/expect/EXPECT.md"), EXPECT), css.replace("font:9.8pt/1.28", "font:9.2pt/1.22").replace("height:16pt", "height:11pt").replace("padding:2.6pt 5pt", "padding:1.6pt 5pt").replace("margin:12mm 15mm", "margin:10mm 14mm"))):
+                        ("c", swap(text("drill_bite/expect/EXPECT.md"), EXPECT), css.replace("font:9.8pt/1.28", "font:9.2pt/1.22").replace("height:15pt", "height:11pt").replace("padding:2pt 5pt", "padding:1.6pt 5pt").replace("margin:12mm 15mm", "margin:10mm 14mm"))):
             open(f"{d}/{n}.md", "w", encoding="utf-8").write(t.replace("](pull_there/", f"]({d}/pull_there/")); sheet.CSS = c; sheet.pdf(n); assert pages(f"{d}/{n}.pdf") == 1, (n, "runs over")
         join(H + "/Drill_test.pdf", *[f"{d}/{n}.pdf" for n in "abc"])
     with tempfile.TemporaryDirectory() as d:

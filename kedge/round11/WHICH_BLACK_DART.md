@@ -37,7 +37,7 @@ New black parts fit into the plain dart that is already printed, and old ones in
 | 3 | body | 49.7 | 3 h 34 | |
 | | together | 81.1 | 6 h 08, in one go 5 h 33 | about 6 g more for two more starts (GUESSED) |
 
-**How:** open the big file in the folder `ready`, delete all parts that are not in this go, change nothing else. Checked in the real Bambu Studio: right place, brim and supports stay.
+**Three ready files** in `pack_v39/WAIT_for_the_five_sizes/ready`, with all settings inside, opened and sliced in the real Bambu Studio: `round11_black_1_leg_and_small_pieces`, `round11_black_2_arms_caps_trays`, and in a folder of its own, `LAST_only_when_1_and_2_fit`, `round11_black_3_LAST_the_body`. The old file with everything on one plate is now only the source of the shapes (`source_shapes_do_not_print`).
 **One go does not fit? Stop, send the size.** The numbers in the drawing are changed before go 3, so the body is printed once.
 **Dry the roll again** if more than a day lies between two goes.
 

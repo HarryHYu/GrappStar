@@ -12,13 +12,15 @@ States: *idea* = text and sums. *Drawn* = the shape exists. *Printable* = a prin
 |---|---|---|---|
 | Does today's drill pull itself in? | [BITE_TEST](drill_bite/BITE_TEST.md), sums in [DRILL_BITE](drill_bite/DRILL_BITE.md), **predictions to sign first: [EXPECT](drill_bite/expect/EXPECT.md)** | needs no print | **test, first of all** (folder `1_NOW_the_first_three_days`) |
 | What does one drill hold where it stopped? | [PULL_IT_THERE](drill_bite/PULL_IT_THERE.md), the back side of the drill test | needs no print | **3 pulls, right after the drill test,** same garden visit |
+| The ground is dry and hard: does the test still count? | [DRY_GROUND](dry_ground/DRY_GROUND.md) | sums and published tables | water one spot two evenings before, then test. Dry ground alone never counts as a no |
 | Which shape holds best in the garden? | [GARDEN_PULL_TEST](anchor_tests/GARDEN_PULL_TEST.md), phone page [HOW_TO](anchor_tests/results/HOW_TO.md) | printable, 5 h (solid) | **print and test** (print now, test on the day your plan names, folder `2_AFTER_THE_DRILL_TEST`) |
 | What is dangerous in the small tests, and all stop kilos? | [SMALL_TESTS_CARD](../safety/SMALL_TESTS_CARD.md) | ready | **read before the first pull** (folder `1_NOW_the_first_three_days`) |
 | How hard is the ground? | [NAIL_TEST](soil_hardness/NAIL_TEST.md), sums in [HARDNESS](soil_hardness/HARDNESS.md) | needs no print | **test** (folder `2_AFTER_THE_DRILL_TEST`) |
 | Can the program help the drills without a new part? | [THREE_TRICKS](drill_bite/tricks/THREE_TRICKS.md), sums in [DETAILS](drill_bite/tricks/DETAILS.md) | idea | nothing yet. Drill test first |
 | What would give the drills more push in the first 2 cm? | [MORE_PUSH](drill_bite/MORE_PUSH.md): every way in order, best one: leg out in front and 1 N on the rope | sums | [TABLE_CHECK](drill_bite/TABLE_CHECK.md), 15 minutes with the plastic dart |
 | How would the dart's program put the leg out in front first? | [LEG_OUT_PROGRAM](drill_bite/LEG_OUT_PROGRAM.md): order, currents, what if the leg finds no ground | written down, not coded | nothing |
-| What would make a yes in ordinary ground? | [WHAT_MAKES_A_YES](drill_bite/WHAT_MAKES_A_YES.md): point, weight, water, a hole first, a person | sums | nothing yet, first the flat line with 50 g |
+| What would make a yes in settled garden soil? | [WHAT_MAKES_A_YES](drill_bite/WHAT_MAKES_A_YES.md): point, weight, water, a hole first, a person | sums | nothing yet, first the flat line with 50 g |
+| Is a small hole under the points really worth so much? | [FIRST_HOLE](drill_bite/FIRST_HOLE.md): our own number attacked | sums | five pairs on page 3 of the drill sheet, second day |
 | Does a second, independent sum say the same about the drills? | [SECOND_CHANCE](drill_bite/second_chance/SECOND_CHANCE.md) | calculated, nothing tested | nothing now; write moist or dry and the days since rain beside the drill test |
 | Does a drill hold at the depth it reached? | [PULL_IT_THERE](drill_bite/PULL_IT_THERE.md) (**test, together with the drill test,** folder `1_NOW_the_first_three_days`), sums in [HOLD_THERE](drill_bite/hold_there/HOLD_THERE.md) | sums | nothing |
 | What happens in the hole, second by second? | [LIFE_OF_THE_HOLE](drill_bite/timeline/LIFE_OF_THE_HOLE.md). It corrects THREE_TRICKS: a steady rope helps more than turning longer | idea | nothing |

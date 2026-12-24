@@ -8,7 +8,7 @@ def rows(ratio, scatter, seed=1, carts=("table", "outdoor"), n=None):
     r = np.random.default_rng(seed); out = []
     for c in carts:
         for i in range(n or cart.ROUNDS[c]):
-            for k in ("blocked", "free"): out.append(dict(cart=c, round=i + 1, place=1 if (k == "blocked") == (cart.ORDER[c][i % 8] == "B") else 2, kind=k, peak=cart.WEIGHT[c] * cart.THREAD[c] * .6 * (ratio if k == "blocked" else 1) * math.exp(r.normal(0, scatter)), end="", weight=cart.WEIGHT[c], thread=cart.THREAD[c], limit=0, left_out="", note=""))
+            for k in ("blocked", "free"): out.append(dict(cart=c, round=i + 1, place=1 if (k == "blocked") == ((cart.ORDER[c] or "BFBBFF")[i % 8] == "B") else 2, kind=k, peak=cart.WEIGHT[c] * cart.THREAD[c] * .6 * (ratio if k == "blocked" else 1) * math.exp(r.normal(0, scatter)), end="", weight=cart.WEIGHT[c], thread=cart.THREAD[c], limit=0, left_out="", note=""))
     return out
 
 def test_the_ratio_by_hand():
@@ -41,7 +41,7 @@ def test_the_range_of_six_rounds_by_hand():
     m, lo, hi = cart.analyse(t)["outdoor"]["ratio"]; assert m == pytest.approx(4) and hi == pytest.approx(4 * math.exp(1.0494 * math.log(4) * .4 ** .5), rel=1e-3)
 
 def test_rounds_are_the_ones_on_the_sheets():
-    S = open(os.path.join(H, "../../../next_version/which_ground/SAND_DAY.md"), encoding="utf-8").read(); assert "| **Morning 1** | only the cart: locked, free, turned | 6 rounds of 3 = 18 |" in S and "The order is printed, nobody draws it" in S; import sys as y; y.path.insert(0, os.path.join(H, "../../../next_version/which_ground")); import sand_short as W; assert "".join("B" if W.ORDER[i].index("L") < W.ORDER[i].index("F") else "F" for i in range(1, 7)) == cart.ORDER["outdoor"]
+    S = open(os.path.join(H, "../../../next_version/which_ground/SAND_DAY.md"), encoding="utf-8").read(); assert "| **Morning 1** | only the cart: locked, free, turned | 6 rounds of 3 = 18 |" in S and "**Morning 1: the printed order.**" in S and "| **order, morning 1** | L, F, T | T, F, L | F, L, T | T, L, F | L, F, T | T, F, L |" in S
     X = " ".join(open(os.path.join(H, "cart_paper.tex"), encoding="utf-8").read().split()); assert "eight rounds at the table and six outside" in X and "28 pulls in all" in X and "2.571" in X and cart.ROUNDS == {"table": 8, "outdoor": 6}
     t = rows(3, .05); [q.update(limit=1) for q in t if q["kind"] == "blocked"]; assert cart.analyse(t)["outdoor"]["verdict"] == "not decided"      # six rounds, all at the limit, and two carts: counting alone is not enough
 

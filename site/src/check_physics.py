@@ -82,8 +82,14 @@ for k, w in want.items():
         for how in ('out', 'back'): same(f'{k} leg {how}, {n} sum', [g['BITE'][k][t][how][x] for x in ('past', 'all')], w[t][how], 0)
 for how, line in (('out', 'leg out in front of the nose'), ('back', 'now, slack rope')): same(f'push, leg {how}', g['PUSH'][how], newtons(line), 0.006)
 # the same numbers in the words of the pages
-for page, words in {'index': ['{loam} of 100 places in settled garden soil'], 'dart': ['{loam} of 100 places there', "in {today} with today's program", '{bed} of 100, in damp sand {damp}'], 'proof': ['{loam} of 100 places in settled garden soil, {bed} in a freshly dug bed, {damp} in damp sand']}.items():
-    text = open(f'{SITE}/src/pages/{page}.html', encoding='utf8').read(); sp = lambda k, how='out': '%d to %d' % tuple(sorted(want[k][s][how][0] for s in ('one', 'two')))
+third = read(D + 'second_chance/SECOND_CHANCE.md')
+m = re.search(r'In settled, moist garden soil the black dart gets past 2 cm in roughly (\d+ to \d+) of 100 places by three sums, in lawns in (\d+ to \d+), in dry ground hardly ever', third) or sys.exit('DIFFERENT: SECOND_CHANCE.md has no "Better sentence" like that any more. Look there, then change the pages and site/src/check_physics.py')
+soil3 = f'roughly {m[1]} of 100 places in settled, moist garden soil, in {m[2]} in lawns, in dry ground hardly ever'
+gentle = round(max(expect[f'dart|dug bed|{w}|1|True']['full'] for w in ('first', 'second')))
+own = nums(row(third, 'Settled garden soil, moist', 'SECOND_CHANCE.md')[1]); allbed = '%d to %d' % tuple(sorted(want['bed'][s]['out'][1] for s in ('one', 'two')))
+for page, words in {'index': [soil3], 'dart': [soil3, 'only {today} of 100 in settled, moist soil', '{bed} of 100, in damp sand {damp}', allbed + f' in a dug bed, up to {gentle} with a gentle pull'], 'proof': [soil3 + '. In a freshly dug bed {bed}, in damp sand {damp}'], 'build': [f'about {allbed.split()[0]} to {gentle} of 100 tries'],
+                    'try': ['A third sum, made later on its own, says %d to %d of 100 there, so all three together say roughly %s. In lawns it is %s' % (*own, m[1], m[2])]}.items():
+    text = open(f'{SITE}/src/build.py' if page == 'build' else f'{SITE}/src/pages/{page}.html', encoding='utf8').read(); sp = lambda k, how='out': '%d to %d' % tuple(sorted(want[k][s][how][0] for s in ('one', 'two')))
     for w in words:
         count += 1; w = w.format(loam=sp('loam'), bed=sp('bed'), damp=sp('damp'), today=sp('loam', 'back'))
         if w not in text: bad.append(f'{page}.html does not say "{w}"')
@@ -207,7 +213,7 @@ page = page[page.index('What we test first'):page.index('Three years, if the soi
 if os.path.exists(DOCS + '/next_version/which_ground/careful.txt'): NEXT += [('are about 0.6. If that is right', 'report/HOW_HARD_SOURCES.md', r'0\.57 \(one jerk on a car that drove along\) and 0\.6 \(army rule, tracks up to the hub in mud')]
 if 'Thrown scoop, 104 g' in read('NUMBERS.md'):                          # comes with helper/attack-dart; after that the condition can go
     TH = 'next_version/scoop_tips/THROWN.md'
-    NEXT += [('the light scoop holds after only 12 to 17 of 100 throws', TH, r'\*\*12 to 17 of 100 throws\*\*'), ('about 10 of 100 missions would free the rover', TH, r'\*\*9 to 13\*\* free the rover'), ('it digs in at least 86 times of 100', TH, 'in 86 to 100 of 100')]
+    NEXT += [('the light scoop holds after only 12 to 17 of 100 throws', TH, r'\*\*12 to 17 of 100 throws\*\*'), ('about 10 of 100 missions would free the rover', TH, r'\*\*9 to 13\*\* free the rover'), ('it digs in 10 to 100 times of 100, we plan with 85', TH, 'in 10 to 100 of 100, we plan with 85')]
 wrong = []
 for words, file, there in NEXT:
     if words not in page: wrong.append('not on the page: ' + words)

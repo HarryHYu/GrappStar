@@ -11,7 +11,7 @@ import csv, itertools, math, os, sys
 import numpy as np
 from scipy import stats
 H = os.path.dirname(os.path.abspath(__file__))
-ROUNDS = {"table": 8, "outdoor": 6}; ORDER = {"table": "FFFBBFBB", "outdoor": "BFFBBF"}         # which kind comes first, as printed on the test sheets. Outside the order of all three is printed on SAND_DAY, page 1, and place is 1 to 3: a third kind, wheels turned by a helper, is pulled in the same rounds
+ROUNDS = {"table": 8, "outdoor": 6}; ORDER = {"table": "FFFBBFBB", "outdoor": None}         # which kind comes first, as drawn on the test sheet. Outside the order of each round is printed (SAND_DAY, page 1: LFT TFL FLT TLF LFT TFL), and place is 1 to 3: a third kind, wheels turned by a helper, is pulled in the same rounds
 GUESS = {("table", "blocked"): (1.4, .9, 2.5), ("table", "free"): (.7, .3, 1.3), ("table", "ratio"): (2., 1.2, 3.5), ("outdoor", "blocked"): (1., .7, 1.9), ("outdoor", "free"): (.55, .25, 1.1), ("outdoor", "ratio"): (1.8, 1.1, 3.2)}
 WEIGHT, THREAD, NAME = {"table": 185., "outdoor": 5.}, {"table": 1.3, "outdoor": 1.}, {"table": "Table, 185 g, salt", "outdoor": "Outside, 5 kg, sand"}
 COLS = "cart,round,place,kind,peak,end,weight,thread,limit,left_out,note".split(",")
@@ -34,7 +34,7 @@ def power():
 
 def pretend():
     rng = np.random.default_rng(20); rows = []
-    for c, first in (("table", ORDER["table"]), ("outdoor", ORDER["outdoor"])):                      
+    for c, first in (("table", ORDER["table"]), ("outdoor", "BFBBFF")):                      # outside: an invented draw
         for r, k in enumerate(first, 1):
             bed = rng.normal(0, .1)
             for place, kind in enumerate(("blocked", "free") if k == "B" else ("free", "blocked"), 1):

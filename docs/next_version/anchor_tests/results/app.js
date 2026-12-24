@@ -175,6 +175,7 @@ $("practice").onclick = () => {
     for (let i = 1; i <= 12; i++) { const g = bell() * .2; for (const [n, m] of [["thick stick", 5], ["long screw", 4.8]]) S.rows.push({id: newId(), v: 0, t: 1, way: "level", soil: S.soil, round: String(i), piece: n, kg_first_5cm: f2(m * Math.exp(g + bell() * .3)), kg_60_to_120cm: "0", end: "out", note: "INVENTED"}); } }
   mode(); fresh(); keep(); say(""); scrollTo(0, 0);
 };
+if (location.protocol === "file:") $("door").href = "../../../../testkit/enter.html";
 const mode = () => { $("inv").hidden = !real; $("practice").textContent = real ? "End the practice, back to my own numbers" : "Practise with invented numbers"; };
 KEPT = keepTwice(KEY, t => { try { const d = JSON.parse(t); if (!S.rows.length && !real && !did) adopt(d); news(d); } catch (e) { } }, ok => { kept = ok ? "yes" : "no"; store(); }, (a, b) => JSON.stringify(join(JSON.parse(a), JSON.parse(b))));
 { const d = readStore(); adopt(d); join(S, d); try { const p = JSON.parse(localStorage.getItem(PKEY) || "null"); if (p && Date.now() - p.t < 108e5) { real = S; S = p.S; } else localStorage.removeItem(PKEY); } catch (e) { } mode(); if (startUp()) setTimeout(() => $("next").scrollIntoView(), 0); else fresh(); startUp.done = !!S.rows.length || startUp.done; }

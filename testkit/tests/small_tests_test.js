@@ -28,7 +28,7 @@ let no = 0, checks = 0; const ok = (x, w) => { checks++; assert(x, w); }, is = (
 
   let [c, p] = await phone();
   /* ---- 1. the first page: the three small tests, and the two places */
-  ok(/Test cart/.test(await txt(p, "#app")) && /Winch rescue/.test(await txt(p, "#app")), "places for cart and winch");
+  ok(/Test cart/.test(await txt(p, "#app")) && /Winch rescue/.test(await txt(p, "#app")), "places for cart and winch"); ok(await p.evaluate(p_ => [...document.querySelectorAll(".door")].every(a => a.href.startsWith("file:") && a.href.endsWith("/results/ENTER_PULLS.html")) && document.querySelectorAll(".door").length === 2), "no door to the garden pull test"); ok(fs.existsSync(path.join(KIT, "../docs/next_version/anchor_tests/results/ENTER_PULLS.html")) || !fs.existsSync(path.join(KIT, "../docs/next_version")), "the door leads nowhere");
   await fits(p, "home"); await shot(p, "home");
   /* the stop kilos are the first line of every test and every part */
   for (const [id, parts] of await p.evaluate(() => SCHEMA.tests.map(t => [t.id, t.parts.map(x => x[0])]))) for (const part of parts.length ? parts : [""]) {
@@ -147,7 +147,7 @@ let no = 0, checks = 0; const ok = (x, w) => { checks++; assert(x, w); }, is = (
   await p.evaluate(() => { data = empty(); Object.assign(same("S2"), { dents: "two" }); data.ready.S2first = "x"; at = { s: "home" }; render(); }); await p.tap("#go_S2"); await p.tap("#go"); await number(p, 2); ok(await has(p, "#back2")); const r2 = await p.$eval("#back2", e => { const r = e.getBoundingClientRect(); return [r.width, r.height, r.top / innerHeight]; }); ok(r2[0] >= 44 && r2[1] >= 44 && r2[2] > 0.8, "no way back for the thumb");
   await p.tap("#back2"); ok(/Your own guess/.test(await txt(p, "#app"))); await number(p, ""); await p.tap("#go"); await number(p, 25); await number(p, 26); await number(p, 27); await p.tap("[data-v=yes]"); await fits(p, "back below"); await shot(p, "back_below");
   const had = await p.evaluate(() => rows("S2").length); await p.evaluate(() => { tapGap = 5000; }); const at_ = await p.$eval("#save", e => { const r = e.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; }); await p.touchscreen.tap(...at_); await p.touchscreen.tap(...at_); is(await p.evaluate(() => at.s), "test", "a double tap on save jumps over the result"); is(await p.evaluate(() => rows("S2").length), had + 1, "saved twice"); await p.evaluate(() => { tapGap = 0; }); await p.tap("#go"); is(await p.evaluate(() => at.s), "try");
-  ok(!/https?:\/\/(?!www\.w3\.org)/.test(fs.readFileSync(path.join(KIT, "enter.html"), "utf8").replace(/<meta[^>]*>/g, "")), "the page wants the net");
+  ok(!/https?:\/\/(?!www\.w3\.org|claude\.ai\/artifact\/)/.test(fs.readFileSync(path.join(KIT, "enter.html"), "utf8").replace(/<meta[^>]*>/g, "")), "the page wants the net");
 
   /* ---- 7. everything out, through a chat, and in again: on another phone and in analyse.py */
   const rowsAll = { S1: cup("scoop", [150, 160, 170]).concat(cup("flat", [10, 12, 9], "slid")), S2: all([Y, Y, Y, Y]), S3: screw("short", [2.5, 3, 1]) };

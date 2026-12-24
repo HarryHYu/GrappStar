@@ -57,7 +57,7 @@ main>*,main>textarea,.d>textarea{flex:none}
 .stop::before{content:"Stop";display:inline-block;background:#000;color:#fff;font-weight:800;padding:0 8px;margin-right:8px;border-radius:3px}
 .stop.look::before{content:"Look"}
 .kilos{background:#000;color:#fff;padding:8px 12px;margin:0;border-radius:6px}
-.soon{padding:10px 0;display:grid}.soon .s{font-size:16px}
+.soon{padding:10px 0;display:grid}.soon .s{font-size:16px}.door{color:#000;font-weight:800;text-underline-offset:4px;text-decoration-thickness:2px;min-height:48px;display:inline-flex;align-items:center}
 .safe{border-left:8px solid #000;padding:2px 0 2px 12px;display:grid;gap:6px;list-style:none;font-weight:700}
 .steps{list-style:none;counter-reset:s;display:grid;gap:12px}
 .steps li{counter-increment:s;padding-left:42px;position:relative;min-height:30px}
@@ -149,13 +149,13 @@ details>.d{display:grid;gap:16px;padding:2px 0 20px}
 .f .help{font-size:16px}
 .in{display:flex;align-items:center;gap:8px}
 .in input,.in select,textarea{flex:1 1 0;min-width:0;width:100%;height:56px;padding:6px 12px;border:2px solid #000;border-radius:8px;background:#fff;font-size:20px;-webkit-appearance:none;appearance:none}
-.in select{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%23000' stroke-width='2.5'/%3E%3C/svg%3E") no-repeat right 14px center;padding-right:38px;text-overflow:ellipsis}
+.in select{overflow:hidden;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%23000' stroke-width='2.5'/%3E%3C/svg%3E") no-repeat right 14px center;padding-right:38px;text-overflow:ellipsis}
 .in .u{min-width:34px}
 .in .sign{flex:none;text-align:center}
 .bad input,.bad select{border-width:4px}
 .msg{font-weight:700}
 .msg::before{content:"!";display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#000;color:#fff;font-weight:800;margin-right:8px}
-textarea{height:220px;font:15px/1.4 ui-monospace,Menlo,Consolas,"Liberation Mono",monospace;padding:10px;white-space:pre;overflow:auto}
+textarea{height:220px;font:16px/1.4 ui-monospace,Menlo,Consolas,"Liberation Mono",monospace;padding:10px;white-space:pre;overflow:auto}
 /* ---- the evidence sheet */
 .sheet{display:grid;gap:14px}
 .sheet table{border-collapse:collapse;width:100%}
@@ -996,7 +996,8 @@ const hourGoal = (m, k) => { const o = doS5(clean({ S5: m }).rows.S5, LAST ? LAS
 const wheelRounds = m => { const bad = new Set(m.filter(r => r.left_out === "yes").map(r => +r.round)), by = {}; m.filter(r => r.left_out !== "yes").forEach(r => { (by[+r.round] = by[+r.round] || {})[r.wheels] = 1; }); return { bad, by, lost: k => Object.keys(by).filter(r => bad.has(+r) && by[r][k]).length }; };
 const wheelGoal = (m, k) => { const o = doS7(clean({ S7: m }).rows.S7)[0]; return (o && (o.verdict === "more" || o.rounds > P.SMALL.wheel_n && o.ratio.length && o.middle >= P.SMALL.wheel_low && o.middle <= P.SMALL.wheel_more && o.wins < P.SMALL.wheel_clear) ? 2 : 1) * P.SMALL.wheel_n + wheelRounds(m).lost(k); };
 const FIRST_TURN = [1, 1, 1, 0, 0, 1, 0, 0];                            /* drawn once, on the sheet: rounds that begin with turning wheels */
-const SOON = [["Garden pull test", "Thick stick, long screw, middle stick: not on this page. They have their own page, it is called Garden pull test. First morning rounds 1 to 6, second morning 7 to 12, 90 minutes each. The days stand in your calendar."], ["Test cart in the sand", "Type it into the page Garden pull test, under sand test. Not here, so that no number stands twice."], ["These stay on paper", "How hard is the ground (the thin rod), pulling the drill where it stands, and the five pulls of the big scoop when they are not part of a sand morning. Take a photo of the sheet."]];      /* tests whose sheet is not fixed yet: [name, one line]. They show on the first page, and nothing can be typed in */
+const PULLS = ["../docs/next_version/anchor_tests/results/ENTER_PULLS.html", "https://claude.ai/artifact/2FV5dfQTLadQbFGZfgpnL3"];      /* the other page: beside this one in the folder, or on the phone */
+const SOON = [["Garden pull test", "Thick stick, long screw, middle stick: not on this page. They have their own page, it is called Garden pull test. First morning rounds 1 to 6, second morning 7 to 12, 90 minutes each. The days stand in your calendar.", PULLS], ["Test cart in the sand", "Type it into the page Garden pull test, under sand test. Not here, so that no number stands twice.", PULLS], ["These stay on paper", "How hard is the ground (the thin rod), pulling the drill where it stands, and the five pulls of the big scoop when they are not part of a sand morning. Take a photo of the sheet."]];      /* tests whose sheet is not fixed yet: [name, one line]. They show on the first page, and nothing can be typed in */
 const HOME = [["Small tests", ["S2", "S5", "S3", "S1", "S7", "S6", "S4"]], ["With things from the house", ["T9", "T7", "T0", "T8"]], ["With the dart", ["T1", "T2", "T3"]], ["With the launcher", ["T6", "T4", "T5"]]];
 /* when something goes wrong: one short rule each. The garden sheet and the help page use the same words */
 const TROUBLE = {
@@ -1860,7 +1861,7 @@ const SCREENS = {
     else if (!n && !practice()) put(el("p", { text: "The sums say what should happen. Nobody has pulled yet. A stick, a luggage scale and half an hour are enough for the first result." }), btn("Begin with the stick test", () => open("T9"), { "class": "main", id: "first", style: "flex:none" }));
     Object.values(data.drafts).filter(x => (!d || x.did !== d.did) && TESTS[x.id]).forEach(x => put(btn("Another half " + one(cfg(x.id, x.part).unit) + ": " + TESTS[x.id].name, () => { data.draft = x; go("try", { id: x.id, part: x.part }); }, { "data-draft": x.did, style: "text-align:center;font-weight:700" })));
     HOME.forEach(([title, ids], h) => put(el("section", { "class": "grp" }, el("h2", { text: title }), ids.indexOf("T2") >= 0 ? el("div", { "class": "grp", style: "margin:4px 0 8px" }, el("p", { "class": "big", text: done2 >= goal2 ? "All " + goal2 + " pulls with dart and plough are done." : done2 ? done2 + " of " + goal2 + " pulls are done. Does the dart hold more than a plough of the same weight?" : goal2 + " pulls decide: does the dart hold more than a plough of the same weight?" }), T2.map(s => el("div", { "class": "rings hero" }, el("h3", { text: s.name }), [...rings("T2", "", s.b, { hero: true }).childNodes], s.b.goal && s.b.left <= 0 ? el("p", { text: { dart: "The dart holds more.", other: "The plough holds more.", none: "No clear difference." }[winnerOf(A, s.b.v)] || "Too few pulls to tell." }) : null))) : null,
-      el("ul", { "class": "list" }, ids.map(id => el("li", {}, btn("", () => open(id), { id: "go_" + id }, el("b", { text: TESTS[id].name }), el("span", { "class": "n", text: progress(id) }), el("span", { "class": "s", text: homeLine(id, A) })))), h ? null : SOON.map(([w, s]) => el("li", { "class": "soon" }, el("b", { text: w }), el("span", { "class": "s", text: s })))))));
+      el("ul", { "class": "list" }, ids.map(id => el("li", {}, btn("", () => open(id), { id: "go_" + id }, el("b", { text: TESTS[id].name }), el("span", { "class": "n", text: progress(id) }), el("span", { "class": "s", text: homeLine(id, A) })))), h ? null : SOON.map(([w, s, a]) => el("li", { "class": "soon" }, el("b", { text: w }), el("span", { "class": "s", text: s }), a ? el("a", { "class": "door", href: a[location.protocol === "file:" ? 0 : 1], target: "_blank", rel: "noopener", text: "Open that page" }) : null))))));
     put(more("What this page does with your numbers", false,
       el("p", { text: "The predictions were worked out and written down before the first pull. Nobody can change them here." }),
       el("p", { text: "Every try stays. A spoiled one gets a reason and is not counted, but it stays in the list. A typing mistake can be put right, and the old number stays beside the new one." }),
@@ -2065,6 +2066,8 @@ function startClock(tick, t0) {
   stopWatch(); W = { t0: t0 || Date.now(), t: setInterval(() => { if (W) tick((Date.now() - W.t0) / 1000); }, 50) };
   try { navigator.wakeLock.request("screen").then(l => { if (W) W.lock = l; else l.release(); }).catch(() => {}); } catch (e) { /* the screen may go dark */ }
 }
+/* the moment of the press itself: a slow phone may be busy for a second before it gets to the button, and its clock on the screen may not have moved yet */
+const pressed = e => Date.now() - (e && e.timeStamp > 0 ? Math.min(60000, Math.max(0, performance.now() - e.timeStamp)) : 0);
 let sound = true, audio = null;
 function beep(hz, ms) { if (!sound) return; try { audio = audio || new (window.AudioContext || window.webkitAudioContext)(); audio.resume(); const o = audio.createOscillator(), g = audio.createGain(), t = audio.currentTime; o.frequency.value = hz; g.gain.setValueAtTime(0.25, t); g.gain.exponentialRampToValueAtTime(0.001, t + ms / 1000); o.connect(g); g.connect(audio.destination); o.start(t); o.stop(t + ms / 1000); } catch (e) { /* silent */ } }
 const buzz = p => { try { navigator.vibrate(p); } catch (e) { /* still */ } };
@@ -2103,7 +2106,7 @@ function paceBox(d, o) {
   const run = () => {
     let last = -9, sixty = 0;
     box.textContent = ""; box.append(big, el("div", { "class": "bar" }, fill), words, b2); b2.textContent = "";
-    if (o.sixty) b2.append(btn("It moves", () => { sixty = (Date.now() - W.t0) / 1000; b2.firstChild.remove(); }, { id: "moves" }));
+    if (o.sixty) b2.append(btn("It moves", e => { sixty = (pressed(e) - W.t0) / 1000; b2.firstChild.remove(); }, { id: "moves" }));
     b2.append(btn("Again", () => { stopWatch(); idle(); }));
     show("3", ""); words.textContent = "Hold the scale ready.";
     startClock(s => {
@@ -2123,7 +2126,8 @@ function watchBox(d, w) {
   const box = el("div", { "class": "grp" }, big, words); zero(); put(box);
   const stage = (ends, first) => {
     $act.textContent = "";
-    act(el("div", { "class": "pick", style: "flex:1" }, ends.map(([text, set, f, on], i) => btn(text, () => {
+    act(el("div", { "class": "pick", style: "flex:1" }, ends.map(([text, set, f, on], i) => btn(text, e => {
+      if (d.clock) sec = Math.max(0, (pressed(e) - d.clock.t0) / 1000);
       const s = String(Math.round(10 * sec) / 10); Object.keys(set).forEach(k => { v[k] = set[k]; }); if (f) v[f] = s;
       if (w.late && first && sec > w.late && d.id === "T1" && v.went_in === "yes") v.went_in = "no";
       beep(660, 80); if (on === "on" && w.then) { d.clock.then = true; save(); words.textContent = "Upright after " + s + " s. Now let it drill in."; stage(w.then, false); } else { stopWatch(); if (first) (w.then || []).forEach(e => Object.keys(e[1]).concat(e[2] || []).forEach(k => { v[k] = ""; })); step(1); }
@@ -2131,7 +2135,7 @@ function watchBox(d, w) {
   };
   /* the clock counts from the time of the press, so it goes on while the screen is off, and also when the phone had thrown the page away */
   const run = (t0, then) => { d.clock = { t0, then: !!then }; save(); startClock(s => { sec = s; big.firstChild.textContent = s.toFixed(1); if (w.late && s > w.late && !v._late && !v.upright) { v._late = 1; words.textContent = w.lateText; beep(330, 400); buzz(300); } }, t0); if (then) { words.textContent = "Upright after " + v.upright_s + " s. Now let it drill in."; stage(w.then, false); } else { delete v._late; stage(w.ends, true); } };
-  if (d.clock && Date.now() - d.clock.t0 < 216e5) run(d.clock.t0, d.clock.then); else act(mainBtn(w.start, () => run(Date.now())));
+  if (d.clock && Date.now() - d.clock.t0 < 216e5) run(d.clock.t0, d.clock.then); else act(mainBtn(w.start, e => run(pressed(e))));
   put(btn("No watch? Type it in", () => { stopWatch(); d.clock = null; typeWatch(d, w); }, { "class": "link", id: "nowatch" }));
 }
 function typeWatch(d, w) {                                             /* the same questions without the watch */

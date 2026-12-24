@@ -848,7 +848,7 @@ const SCREENS = {
     else if (!n && !practice()) put(el("p", { text: "The sums say what should happen. Nobody has pulled yet. A stick, a luggage scale and half an hour are enough for the first result." }), btn("Begin with the stick test", () => open("T9"), { "class": "main", id: "first", style: "flex:none" }));
     Object.values(data.drafts).filter(x => (!d || x.did !== d.did) && TESTS[x.id]).forEach(x => put(btn("Another half " + one(cfg(x.id, x.part).unit) + ": " + TESTS[x.id].name, () => { data.draft = x; go("try", { id: x.id, part: x.part }); }, { "data-draft": x.did, style: "text-align:center;font-weight:700" })));
     HOME.forEach(([title, ids], h) => put(el("section", { "class": "grp" }, el("h2", { text: title }), ids.indexOf("T2") >= 0 ? el("div", { "class": "grp", style: "margin:4px 0 8px" }, el("p", { "class": "big", text: done2 >= goal2 ? "All " + goal2 + " pulls with dart and plough are done." : done2 ? done2 + " of " + goal2 + " pulls are done. Does the dart hold more than a plough of the same weight?" : goal2 + " pulls decide: does the dart hold more than a plough of the same weight?" }), T2.map(s => el("div", { "class": "rings hero" }, el("h3", { text: s.name }), [...rings("T2", "", s.b, { hero: true }).childNodes], s.b.goal && s.b.left <= 0 ? el("p", { text: { dart: "The dart holds more.", other: "The plough holds more.", none: "No clear difference." }[winnerOf(A, s.b.v)] || "Too few pulls to tell." }) : null))) : null,
-      el("ul", { "class": "list" }, ids.map(id => el("li", {}, btn("", () => open(id), { id: "go_" + id }, el("b", { text: TESTS[id].name }), el("span", { "class": "n", text: progress(id) }), el("span", { "class": "s", text: homeLine(id, A) })))), h ? null : SOON.map(([w, s]) => el("li", { "class": "soon" }, el("b", { text: w }), el("span", { "class": "s", text: s })))))));
+      el("ul", { "class": "list" }, ids.map(id => el("li", {}, btn("", () => open(id), { id: "go_" + id }, el("b", { text: TESTS[id].name }), el("span", { "class": "n", text: progress(id) }), el("span", { "class": "s", text: homeLine(id, A) })))), h ? null : SOON.map(([w, s, a]) => el("li", { "class": "soon" }, el("b", { text: w }), el("span", { "class": "s", text: s }), a ? el("a", { "class": "door", href: a[location.protocol === "file:" ? 0 : 1], target: "_blank", rel: "noopener", text: "Open that page" }) : null))))));
     put(more("What this page does with your numbers", false,
       el("p", { text: "The predictions were worked out and written down before the first pull. Nobody can change them here." }),
       el("p", { text: "Every try stays. A spoiled one gets a reason and is not counted, but it stays in the list. A typing mistake can be put right, and the old number stays beside the new one." }),
@@ -1053,6 +1053,8 @@ function startClock(tick, t0) {
   stopWatch(); W = { t0: t0 || Date.now(), t: setInterval(() => { if (W) tick((Date.now() - W.t0) / 1000); }, 50) };
   try { navigator.wakeLock.request("screen").then(l => { if (W) W.lock = l; else l.release(); }).catch(() => {}); } catch (e) { /* the screen may go dark */ }
 }
+/* the moment of the press itself: a slow phone may be busy for a second before it gets to the button, and its clock on the screen may not have moved yet */
+const pressed = e => Date.now() - (e && e.timeStamp > 0 ? Math.min(60000, Math.max(0, performance.now() - e.timeStamp)) : 0);
 let sound = true, audio = null;
 function beep(hz, ms) { if (!sound) return; try { audio = audio || new (window.AudioContext || window.webkitAudioContext)(); audio.resume(); const o = audio.createOscillator(), g = audio.createGain(), t = audio.currentTime; o.frequency.value = hz; g.gain.setValueAtTime(0.25, t); g.gain.exponentialRampToValueAtTime(0.001, t + ms / 1000); o.connect(g); g.connect(audio.destination); o.start(t); o.stop(t + ms / 1000); } catch (e) { /* silent */ } }
 const buzz = p => { try { navigator.vibrate(p); } catch (e) { /* still */ } };
@@ -1091,7 +1093,7 @@ function paceBox(d, o) {
   const run = () => {
     let last = -9, sixty = 0;
     box.textContent = ""; box.append(big, el("div", { "class": "bar" }, fill), words, b2); b2.textContent = "";
-    if (o.sixty) b2.append(btn("It moves", () => { sixty = (Date.now() - W.t0) / 1000; b2.firstChild.remove(); }, { id: "moves" }));
+    if (o.sixty) b2.append(btn("It moves", e => { sixty = (pressed(e) - W.t0) / 1000; b2.firstChild.remove(); }, { id: "moves" }));
     b2.append(btn("Again", () => { stopWatch(); idle(); }));
     show("3", ""); words.textContent = "Hold the scale ready.";
     startClock(s => {
@@ -1111,7 +1113,8 @@ function watchBox(d, w) {
   const box = el("div", { "class": "grp" }, big, words); zero(); put(box);
   const stage = (ends, first) => {
     $act.textContent = "";
-    act(el("div", { "class": "pick", style: "flex:1" }, ends.map(([text, set, f, on], i) => btn(text, () => {
+    act(el("div", { "class": "pick", style: "flex:1" }, ends.map(([text, set, f, on], i) => btn(text, e => {
+      if (d.clock) sec = Math.max(0, (pressed(e) - d.clock.t0) / 1000);
       const s = String(Math.round(10 * sec) / 10); Object.keys(set).forEach(k => { v[k] = set[k]; }); if (f) v[f] = s;
       if (w.late && first && sec > w.late && d.id === "T1" && v.went_in === "yes") v.went_in = "no";
       beep(660, 80); if (on === "on" && w.then) { d.clock.then = true; save(); words.textContent = "Upright after " + s + " s. Now let it drill in."; stage(w.then, false); } else { stopWatch(); if (first) (w.then || []).forEach(e => Object.keys(e[1]).concat(e[2] || []).forEach(k => { v[k] = ""; })); step(1); }
@@ -1119,7 +1122,7 @@ function watchBox(d, w) {
   };
   /* the clock counts from the time of the press, so it goes on while the screen is off, and also when the phone had thrown the page away */
   const run = (t0, then) => { d.clock = { t0, then: !!then }; save(); startClock(s => { sec = s; big.firstChild.textContent = s.toFixed(1); if (w.late && s > w.late && !v._late && !v.upright) { v._late = 1; words.textContent = w.lateText; beep(330, 400); buzz(300); } }, t0); if (then) { words.textContent = "Upright after " + v.upright_s + " s. Now let it drill in."; stage(w.then, false); } else { delete v._late; stage(w.ends, true); } };
-  if (d.clock && Date.now() - d.clock.t0 < 216e5) run(d.clock.t0, d.clock.then); else act(mainBtn(w.start, () => run(Date.now())));
+  if (d.clock && Date.now() - d.clock.t0 < 216e5) run(d.clock.t0, d.clock.then); else act(mainBtn(w.start, e => run(pressed(e))));
   put(btn("No watch? Type it in", () => { stopWatch(); d.clock = null; typeWatch(d, w); }, { "class": "link", id: "nowatch" }));
 }
 function typeWatch(d, w) {                                             /* the same questions without the watch */

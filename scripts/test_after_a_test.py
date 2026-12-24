@@ -185,7 +185,7 @@ def beach(T=CART["T"], k=1, skip=(), top="", **head):
     return top + t
 def test_the_first_sand_morning(root, tmp_path):
     c, t = go(root, give(tmp_path, "a.csv", beach()), "--day", "2027-01-02"); f = open(root + "/docs/report/measured/FACTS.md").read(); assert c == 0
-    for w in ("Locked wheels: 5.3 kg, 1.04 times its weight. Measured, 6 pulls. Guessed before: 5.0 kg, 1.00 times.", "Wheels that roll freely: 2.8 kg, 0.55 times", "Wheels turned by a helper with sticks, only the first 4 cm: 1.8 kg, 0.35 times its weight. Measured, 6 pulls, with the helper's own push of 0.8 kg added"): assert w in t and w in f, w
+    for w in ("Locked wheels: 5.3 kg, 1.04 times its weight. Measured, 6 pulls. Guessed before: 4.3 kg, 0.86 times.", "Wheels that roll freely: 2.8 kg, 0.55 times", "Wheels turned by a helper with sticks, only the first 4 cm: 1.8 kg, 0.35 times its weight. Measured, 6 pulls, with the helper's own push of 0.8 kg added"): assert w in t and w in f, w
     assert "0.95 kg on the scale and the helper's push of 0.8 kg, together 1.75" in t and "less than half: the door" in t and "the scoop on sand morning 2" in t and "NOT READY" not in t
 def shore(rounds=6, free=(), top="", form="sand_long", skip=(), T=CART["T"], **head):
     """sand morning 1 as it is printed since the evening of 24 December: TURNED in every round, LOCKED first and last. beach() is the older page, it must still be read"""
@@ -292,7 +292,7 @@ def test_odd_numbers_are_named_and_stay(root, tmp_path):
 def test_guessed_measured_inside(root, tmp_path):
     """the small table fills itself, and has no word about good or bad"""
     go(root, give(tmp_path, "a.csv", beach()), "--day", "2027-01-02"); f = open(root + "/docs/report/measured/FACTS.md").read(); h = open(root + "/docs/report/measured/FACTS.html").read(); L = [l for l in f.splitlines() if l.startswith("| ") and l.endswith(("yes |", "no |", "open |"))]
-    assert len(L) >= 5 and any("wheels locked" in l and "5 (4 to 11.5) kg | 5.3 | yes |" in l for l in L) and "<th>Inside?</th>" in h and "right" not in "".join(L).lower() and "wrong" not in "".join(L).lower()
+    assert len(L) >= 5 and any("wheels locked" in l and "4.3 (2.5 to 11.5) kg | 5.3 | yes |" in l for l in L) and "<th>Inside?</th>" in h and "right" not in "".join(L).lower() and "wrong" not in "".join(L).lower()
     go(root, "--undo"); go(root, give(tmp_path, "b.csv", beach(helper_push_kg="not measured")), "--day", "2027-01-02"); assert "helper's push not measured | open |" in open(root + "/docs/report/measured/FACTS.md").read()
 def test_the_evening_of_the_first_tests(tmp_path):
     """the drill and the drops: one answer, what to do tonight, our guesses and the student's own"""
@@ -540,3 +540,10 @@ def test_the_state_for_a_new_chat(root, tmp_path):
     assert go(root, give(tmp_path, *I.one("drill", "yes", mark="")))[0] == 0; s = X.state(root, "2027-01-16"); assert "- Nothing" not in s and "The drill by hand" in s and "Plan YES" in s and s.count("(over)") == 3
     t = open(REAL + "/docs/build/NEW_CHAT.md", encoding="utf-8").read(); assert len(t) < 9000 and "- 24 Dec 2026: " in s and "@" not in t and not re.search(r"\bHarry\b", t) and "docs/build/NEW_CHAT.md" in open(REAL + "/CLAUDE.md").read()
     for f in re.findall(r"`((?:docs|scripts)/[^` ]+)`", t): assert os.path.exists(REAL + "/" + f), f
+def test_numbers_that_a_photo_gives_wrong(root, tmp_path):
+    """340 for 34, centimetres for mm: refused. One try or pull far from the others: said, never taken out, and silent when nothing is odd"""
+    H = "part,ground,push_g,lean_deg,way,mm10,mm20,mm40,going,pull_kg,note,wet\n"; L = [("150,45,right", (34, 28, 31)), ("150,45,wrong", (5, 6, 4)), ("1000,45,right", (52, 48, 55)), ("150,20,right", (24, 9, 26))]; T_ = lambda ch={}: H + "".join(f"first,ordinary,{k},,,{ch.get((i, j), x)},{'yes' if x > 20 else 'no'},,,moist\n" for i, (k, v) in enumerate(L) for j, x in enumerate(v))
+    say = lambda t: go(root, "--look", give(tmp_path, "t.csv", t))[1]
+    assert "far from" not in say(T_()) and "340 mm cannot be" in stop(root, "--look", give(tmp_path, "t.csv", T_({(0, 0): 340}))) and "Centimetres?" in stop(root, "--look", give(tmp_path, "t.csv", T_({(2, 0): 5.2}))); s = say(T_({(1, 1): 66})); assert "the WRONG way, ordinary ground, try 2: 66 mm, far from the other 2" in s and "It stays in" in s
+    g = X.EMPTY["garden"].replace("two litres showed: ", "two litres showed: 2.0 kg"); V = iter([6.1, 7.6, 4.7, 1.2, 4.4, 5.8, 4.9, 6.3, 7.9, 5.7, 4.2, 7.1, 7.4, 6.6, 4.8, 4.3, 7.7, 6.0]); f = lambda z: "\n".join(",".join(c[:3] + [str(z(next(V)))] + ["", "out"] + c[6:]) if (c := l.split(","))[0] == "settled soil" else l for l in g.split("\n")); a = say(f(lambda x: x))
+    assert "Round 2, long screw: 1.2 kg, far from the other pulls" in a and "slip 4" in a and "18 pulls are in and count" in a

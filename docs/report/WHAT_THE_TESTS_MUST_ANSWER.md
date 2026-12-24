@@ -14,7 +14,7 @@ Our guesses are calculated. Nothing has been tested.
 | Do our sums for sticks and screws fit a real garden? | Garden pulls, 12 rounds on two mornings | thick stick 6.1 kg (1.5 to 11) |
 | How much do pulls scatter in one garden? | The same garden pulls | 30 %, a guess. It decides how many pulls the later tests need |
 | What does a stuck rover need when its wheels turn? | Sand morning 1, wheels **turned by the helper**. Free wheels alone do not answer it | 1.7 kg for a cart of 5 kg |
-| Why do dug-in wheels need more than one measured wheel did? | Sand morning 1, wheels locked | 5 kg. Our sum says: they push a wall of sand |
+| Why do dug-in wheels need more than one measured wheel did? | Sand morning 1, wheels locked | 4.3 kg (2.5 to 11.5). Our sum says: they push a wall of sand |
 | Does so light a scoop dig in, and how hard does it hold? | Ten drops of the small one, then sand morning 2 | 6 of 10 bites. 5.5 kg for the 140 g scoop |
 | Do ribs help our cart? | Sand morning 2, five pairs | farther in 5 of 5 |
 | Does the dart get upright on a real slope? | T3, board and doormat, dart on its side | 10 of 10, in a simulation in which the drills bite easily |

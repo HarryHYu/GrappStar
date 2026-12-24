@@ -65,7 +65,7 @@ SETS = [
                 ("Battery_card", SAFE + "BATTERY_CARD.pdf"), ("Emergency_card", SAFE + "EMERGENCY_CARD.pdf"),
                 ("+The_Jetson_first_ten_minutes", "docs/build/JETSON_FIRST.pdf", [], "Belongs to evening A (sheet 6): do this page first."),
                 ("+How_well_does_the_webcam_see", "docs/build/EYE_TEST.pdf", [], "After sheet 5b. Your first own measurement."),
-                ("Electronics_evenings_when_it_rains", "docs/build/ELECTRONICS_BENCH.pdf", [], "Evening C: read the battery card (sheet 4) first. An adult is in the room."), ("+Flags_for_the_wires_of_the_evenings", "docs/build/wire_flags/FLAGS_evenings.pdf"), ("+Is_there_enough_wire", "docs/build/wire_flags/ENOUGH_WIRE.pdf"), ("Wire_the_launcher", "docs/build/wire_guide_launcher.html"),
+                ("Electronics_evenings_when_it_rains", "docs/build/ELECTRONICS_BENCH.pdf", [], "Evening C: read the battery card (sheet 4) first. An adult is in the room."), ("+Flags_for_the_wires_of_the_evenings", "docs/build/wire_flags/FLAGS_evenings.pdf"), ("+Is_there_enough_wire", "docs/build/wire_flags/ENOUGH_WIRE.pdf"), ("+Evening_D_the_motor_that_stops_by_itself", "firmware/set_before/EVENING_D.pdf", [], "After evening C. Count the parts on its first page before the iron gets hot."), ("Wire_the_launcher", "docs/build/wire_guide_launcher.html"),
                 ("+Flags_for_the_launcher_wires", "docs/build/wire_flags/FLAGS_launcher.pdf", [], "Cut out, fold round both ends of a wire, clear tape over it.")],
          more="A sheet that says HOW_TO_BUILD_2_motor_side means sheet 3, AFTER_EACH_PLATE means sheet 2. Sheet 5, the emergency card: an adult fills it in. From now on it lies beside the launcher, also for the springs."),
     dict(folder="5_LATER_springs_and_shots", title="Folder 5: springs and shots", when=["BOOK_1 is finished: every box is ticked", "the police have answered in writing and allow it", "an adult is beside you", "the emergency card (@(Emergency_card)) is filled in and lies beside the launcher"],
@@ -104,7 +104,7 @@ def number(files):
     for f in files:
         late = f[0].startswith("+")
         i, k = i + (not late), k + 1 if late else 0
-        o.append((i, "abc"[k] if late else "", (f[0].lstrip("+"), *f[1:])))
+        o.append((i, "abcdef"[k] if late else "", (f[0].lstrip("+"), *f[1:])))
     return o
 
 

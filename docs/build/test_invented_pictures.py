@@ -13,7 +13,7 @@ from stamp import stamped  # noqa: E402
 E, C = "docs/report/paper/experiment/invented_results/", "docs/report/paper/cart_paper/pretend/"
 LIST = ["docs/next_version/anchor_tests/results/example_INVENTED_slide.png", "docs/next_version/anchor_tests/img/example_INVENTED.png",
         E + "fig_formulas.png", E + "fig_pulls.png", E + "fig_ratio.png", E + "fig_soil.png", E + "one_morning.png", C + "fig_end.png", C + "fig_pulls.png", C + "fig_ratio.png",
-        "docs/report/predictions/pretend/result.png", "testkit/sled/example_MADE_UP.png"] + [f"docs/build/photos/INVENTED_photo_{n}.jpg" for n in (102, 105, 108)]
+        "docs/report/predictions/pretend/result.png", "testkit/sled/example_MADE_UP.png"] + [f"docs/build/photos/INVENTED_photo_{n}.jpg" for n in (102, 105, 108)] + [f"docs/build/photos/INVENTED_hands_page_{n}.jpg" for n in ("04", "08")]
 
 
 def test_every_picture_with_made_up_numbers_is_in_the_list():

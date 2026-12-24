@@ -63,7 +63,7 @@ None of these was measured on the present machine.
 | Launcher with motor and electronics | about 6 kg, with battery and dart about 6.6 kg, on a plate of 24 x 28 cm | calculated, the motor's weight is a guess |
 | Throw with 1, 2 or 3 springs, launcher on the rover | about 1.7, 3.5 or 4.8 m | calculated, the springs were never measured |
 | Energy with 3 springs | about 14.8 J in the springs, 6.7 J in the dart at 7.2 m/s | calculated |
-| Turns itself upright | on smooth ground, level or sloping by up to 15 degrees: after 1409 of 1410 landings. On 20 degrees: 207 of 240. On clods, in furrows and against walls it fails more often | simulated with dart program 4.8, not tested with a real dart yet |
+| Turns itself upright | on smooth ground, level or sloping by up to 15 degrees: after 1409 of 1410 landings (1410 on some computers). On 20 degrees: 207 of 240. On clods, in furrows and against walls it fails more often | simulated with dart program 4.8, not tested with a real dart yet |
 | Time to drill in | 9 to 15 seconds | calculated |
 | Hold in settled, moist garden soil | about 38 N (4 kg on a luggage scale), likely 20 to 60 N, **only with the drills all the way in**. At the depth they are expected to reach: 2 or 10 N | calculated by two sums from the same tool, never tested |
 | Hold in a freshly dug garden bed | about 17 N, likely 10 to 28 N | calculated, only if the drills get in (open question) |
@@ -119,6 +119,7 @@ This project puts known ideas together in the drawing of a small printed machine
 | [docs/media](docs/media), [site](site) | sources of the pictures and films; a website, still being made |
 | [docs/classpack](docs/classpack) | sheets for a school lesson |
 | [testkit](testkit) | ten tests with things found at home, sheets to print, and a program that compares the results with the predictions |
+| [REPRODUCE.md](REPRODUCE.md) | one command that runs the sums and the program tests again, about half an hour, and says for each: same, differs, or can not run here |
 | [base](base) | the launcher. Print files with every setting inside: [base/print_sets/ready](base/print_sets/ready). The same launcher in small steps, each with a test: [base/stages](base/stages). How it works: [base/spec/D51.md](base/spec/D51.md) |
 | [kedge](kedge) | the dart, called KEDGE. Print files and building sheets of the present one: [kedge/pack_v37](kedge/pack_v37). Lower numbers are older darts. 38 and 39 are the next print rounds, 10 and 11: not printed yet |
 | [firmware](firmware) | the programs of the two small circuit boards, with wiring and bench tests |

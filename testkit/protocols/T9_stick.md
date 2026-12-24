@@ -16,7 +16,7 @@
 - Legs apart, nobody and no wall behind you: the stick lets go suddenly.
 - Glasses on. Never over 15 kg. Adult over 5 kg.
 - Nobody in line with the cord. No nylon. A small towel over it.
-- An adult knows: no pipe or cable there.
+- The cable plans are there and an adult shows the spot.
 
 ## Do it
 1. Measure how thick the stick is and write it down.

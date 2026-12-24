@@ -2,9 +2,9 @@
 
 **About 20 minutes (a guess) for ordinary ground, the first four lines. One printed drill of the dart, your fingers, no motor, no wires.** **Two teams of sums disagree about the first 2 cm. You decide it.**
 
-**You need:** one drill, a kitchen scale, a thick piece of cardboard, a ruler, a phone, somebody to film. **Where? An adult shows a spot without cables or pipes, or use a bucket of garden soil.**
+**You need:** one drill, a kitchen scale, a thick piece of cardboard, a ruler, a phone, somebody to film. **Where? An adult shows a spot without cables or pipes, or use a bucket of garden soil. No cable plans yet: at 5 cm stop, that is enough and a yes.**
 
-**Want it steadier?** Pages 2 and 3 show a printed guide: a water bottle pushes for you. This page works without it.
+**Want it steadier?** Pages 2 and 3 show a printed guide: a water bottle pushes for you.
 
 ![Which way to turn, and how to push](img/bite.png)
 
@@ -14,7 +14,7 @@
 
 **3. Try it.** Point on the ground, drill leaning about 45 degrees. Push along the drill and turn slowly, always with the same push, **up to 40 turns**. Write how deep the point is after **10, 20 and 40 turns**, in mm along the drill. New spot for every try, 10 cm from the last one. For the lines "flat" hold the drill much lower, about 20 degrees to the ground, as in the real dart.
 
-**4. Order.** Ordinary ground first, while your fingers are fresh. Draw lots which line comes next, also for the wrong way, rest when your fingers get tired. **The bed (dug that day, one spade deep) on another day,** but before you choose what to build next. **Film** every try from the side, with the ruler. Before you take the drill out: **`PULL_IT_THERE.pdf`**.
+**4. Order.** Ordinary ground first, while your fingers are fresh. Draw lots which line comes next, also for the wrong way, rest when your fingers get tired. **The bed (dug that day, one spade deep; no cable plans yet: a bucket) on another day,** but before you choose what to build next. **Film** every try from the side, with the ruler. Before you take the drill out: **`PULL_IT_THERE.pdf`**.
 
 **YES** = past **2 cm** and still going. Go on to 40 turns all the same. **NO** = still under **1 cm** after 40 turns. Anything between: only write the mm. Circle the tries that are a yes. **NO counts only if the drill was also tried in moist or watered ground.** Both grounds dry: **Too dry to say. Water one spot (one can, two evenings before) and try again.**
 
@@ -29,14 +29,14 @@
 |  | 1 kg | <small>10:&emsp;&emsp;&ensp;20:&emsp;&emsp;&ensp;40:&emsp;&emsp;&ensp;</small> | <small>10:&emsp;&emsp;&ensp;20:&emsp;&emsp;&ensp;40:&emsp;&emsp;&ensp;</small> | <small>10:&emsp;&emsp;&ensp;20:&emsp;&emsp;&ensp;40:&emsp;&emsp;&ensp;</small> | 2 to 3 of 3 |
 |  | 150 g, **flat, 20°** | <small>10:&emsp;&emsp;&ensp;20:&emsp;&emsp;&ensp;40:&emsp;&emsp;&ensp;</small> | <small>10:&emsp;&emsp;&ensp;20:&emsp;&emsp;&ensp;40:&emsp;&emsp;&ensp;</small> | <small>10:&emsp;&emsp;&ensp;20:&emsp;&emsp;&ensp;40:&emsp;&emsp;&ensp;</small> | 0 to 3 of 3 |
 
-10, 20, 40 are the turns. "Ordinary" = not dug, no thick grass. Date ______ Dents ___ Broken? ___ **At 8 cm deep: dry / moist / wet** (bed or bucket: **dry / moist / wet**). **Water: none / rain ____ days ago / I watered.**
+10, 20, 40 are the turns. "Ordinary" = not dug, no thick grass. Date ______ Dents ___ Broken? ___ **At 8 cm deep (no plans yet: 5): dry / moist / wet** (bed or bucket: **dry / moist / wet**). **Water: none / rain ____ days ago / I watered.**
 
 **What it means.** 150 g is more than the dart has at the start (about 50 g).
 
 - **Mostly yes at 150 g:** the thread works. **A yes counts only if the right way got 1 cm deeper than the wrong way.** Compare after 40 turns: the **middle** of the 3 tries in line 1 with the middle of the 3 WRONG ones. Else your hand pushed it in, not the thread. (Dry sand: both go in.)
 - **Bed, yes only at 300 g:** a gamble. **Only at 1 kg:** the push is missing. **No even at 1 kg:** wrong tip for this soil.
 
-**Careful:** glasses on, garden glove on the other hand, the point is sharp, keep the other hand out of its way. 6 to 10 in the morning or after 4, hat, water. Never push harder than 1 kg. Not where cables or pipes lie. Stone hit? Do that try again. *We expect: calculated. One garden is mostly all yes or all no. Sign `EXPECT.pdf` first.*
+**Careful:** glasses on, garden glove on the other hand, the point is sharp, keep the other hand out of its way. 6 to 10 in the morning or after 4, hat, water. Never push harder than 1 kg. Stone hit? Do that try again. *Expected numbers: calculated. One garden is mostly all yes or all no. Sign `EXPECT.pdf` first.*
 
 <div class="pb"></div>
 

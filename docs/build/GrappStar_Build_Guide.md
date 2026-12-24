@@ -4,7 +4,7 @@ One guide from parts to first mission: print, wire, flash, calibrate, test. Ever
 wiring step starts with the battery unplugged.
 
 
-Built 2026-12-24 17:54 Sydney time from commit `43b28c03`.
+Built 2026-12-24 18:15 Sydney time from commit `d4fe07a7`.
 
 
 How to use it: read section 1 and 2 first, then work through the "Order of work" list in section 1. Where a section
@@ -1338,7 +1338,7 @@ Power loop plug OUT before any wire moves, before USB goes in, and whenever the 
 
 *From `firmware/dart/WIRING.md`:*
 
-### KEDGE dart wiring (firmware v4.8, dart v37)
+### KEDGE dart wiring (firmware v4.9, dart v37)
 
 This sheet is the pin map and the checks. The soldering itself, joint by joint with a picture of every pad, is in
 `docs/build/ELECTRONICS_BUILD.md` section 4. The wire list is `kedge/pack_v38/wire_cut_list.csv`: 48 wires, 47 of them laid
@@ -1366,7 +1366,7 @@ solder on its first 3 mm only. A soft ring lies over each cell's rim, on top of 
 
 #### Pins
 
-Pin map (firmware v4.8, dart v37):
+Pin map (firmware v4.9, dart v37):
 
 | XIAO pin | Goes to | What it drives |
 |---|---|---|
@@ -1463,7 +1463,7 @@ probes off the BMS and off the 3-pin charge socket.** Everything below is measur
 - Meter on volts, in the dart, loop plug still out: loop socket pin 1 (red probe) to MP1584 IN- (black): 7.4 to 8.4 V, no minus sign. 0 V: the BMS is asleep
   (`docs/build/ELECTRONICS_BUILD.md` section 4.11).
 
-#### Optional: video power switch (firmware v4.1, skip it on the first build)
+#### Optional: video power switch (since v4.1, skip it on the first build)
 
 Camera and VTX use about two thirds of the battery while the dart waits. With this switch the Jetson (or the web page
 buttons `video on` / `video off`) can turn them off between shots; the firmware also turns them off when the battery
@@ -1616,6 +1616,27 @@ direction is set by the wiring, never in the firmware. LEFT is your left when th
 left" means the nose is on your right.
 
 **First flash and first look: README.md "First flash", then come back here.**
+
+#### First: the board alone on a USB cable (20 minutes)
+
+The small computer of the dart, nothing soldered to it, no battery, no motor. A wired dart works too: then the **power loop plug is
+out**. The program is already on the board (not flashed yet? README.md "First flash", parts A and B). Click the flat antenna onto the round gold socket, lay
+the board on wood or paper, plug the USB cable into the computer. In Arduino IDE: Tools > Port (the board), then Tools > Serial
+Monitor, **115200 baud**, "No line ending". Type a letter and press Enter.
+
+| Check | Do | Good (bare board) | If not |
+|---|---|---|---|
+| Is it alive, and which version? | type `h` | two lines of keys, the first starting `KEDGE v4.9 (v37) ready.` | silent: other port, 115200, tap the tiny R button. An older number: flash again |
+| What does it feel? | type `z` | `0 device(s). Expect 0x40 ...`, then `stop` (it stops the motors before it looks) | a wired dart shows `0x40` and `0x4a` or `0x4b` |
+| Does it answer stop? | type `s` | `stop` | |
+| Does the page open? | phone: WiFi `KEDGE`, password `grappstar` ("no internet" is normal), open `http://192.168.4.1` | heading `KEDGE dart v4.9 (v37)`; `IDLE`, `INA219 MISSING`, `BNO085 MISSING` (`rail -1.00 V` and `battery unknown` are normal here) | antenna not clicked on; turn mobile data off |
+| Does the phone's STOP arrive? | press **STOP** on the page | a **new** line `stop` comes in the Serial Monitor | |
+
+On a bare board the line `I2C bus stuck: recovered (9 clocks, Wire restart)` comes again every few seconds. That is right: it looks
+for its two sensors. The board gets warm, 50 to 60 C on the silver lid: unplug when done. Nothing can move: there is no motor power.
+This shows that the computer, its program, its WiFi and STOP work. It shows nothing about the sensors, the motors or the battery.
+
+#### When to run each part
 
 When to run each part:
 

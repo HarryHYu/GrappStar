@@ -11,5 +11,5 @@ if __name__ == "__main__":
     for nm in ("104 g", "104 g + 75 g of coins on the blade", "104 g as a flat V + 75 g at the nose"):
         g = J[nm]["grams"]; v = throw.leave(212, g/1e3); x = throw.fly(v, g/1e3)[0]; m = "3.0" if nm == "104 g" else "2.4"; o[nm] = {f"{s} {kg} kg": thrown(nm, s, kg, m) for s in ("0.3", "0.5") for kg in (2, 3, 5)}
         print(f"THROWN {nm}: {g:.0f} g, the drawn launcher throws it {x:.1f} m | holds after landing {lo_hi(nm)[0]} to {lo_hi(nm)[1]} of 100 | of 100 missions: "+"; ".join(f"{k} {a} to {b}" for k, (a, b) in o[nm].items()))
-    o["by hand"] = round(100*HAND*LINE); print(f"LAID BY HAND, 140 g: digs in {lo_hi('140 g', 'laid')[0]} to {lo_hi('140 g', 'laid')[1]} of 100 by this sum, we plan with 85 | of 100 missions {o['by hand']}, if the wheels need less than half of the weight"); print("before: 0.85 x 0.78 x 0.9 x 0.9 = 54, 'about half'")
+    o["by hand"] = round(100*HAND*LINE); print(f"LAID BY HAND, 140 g: digs in {lo_hi('140 g', 'laid')[0]} to {lo_hi('140 g', 'laid')[1]} of 100 by this sum, before other inputs were tried (then 10 to 100), we plan with 85 | of 100 missions {o['by hand']}, if the wheels need less than half of the weight"); print("before: 0.85 x 0.78 x 0.9 x 0.9 = 54, 'about half'")
     json.dump(o, open(H+"/missions.json", "w"), indent=1)

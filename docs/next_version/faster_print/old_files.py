@@ -5,7 +5,7 @@ import sys, os, re, json, hashlib, zipfile, tempfile; from dataclasses import re
 H = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [H, os.path.join(H, "attack")]
 import attack as A; from attack import R, ROOT
 import numpy as np
-K, S, ST, W = "kedge/pack_v38/", "base/print_sets/", "base/stages/", "kedge/pack_v38/WAIT_for_the_five_sizes/"
+K, V, S, ST, W = "kedge/pack_v38/", "kedge/pack_v39/", "base/print_sets/", "base/stages/", "kedge/pack_v38/WAIT_for_the_five_sizes/"
 J = R.Job; T, TB = "tree", "tree, no bridges"
 # job, minutes and grams its paper names (KEDGE_round10_what_is_in_each_file, the building guide, the file's own sheet)
 L = [(J(K + "1_dart_fit_test_PLA.3mf", "PLA", None, T, centre=True), 210, 68), (J(K + "1_dart_fit_test_socket_piece_only_PLA.3mf", "PLA", centre=True), 5, 1), (J(K + "1_dart_fit_test_soft_pieces_TPU.3mf", "TPU", centre=True), 15, 3),
@@ -13,6 +13,9 @@ L = [(J(K + "1_dart_fit_test_PLA.3mf", "PLA", None, T, centre=True), 210, 68), (
      (J(W + "round10_drills_PLA.3mf", "PLA", "plate", TB, brim_mm=5., centre=True), 60, 14), (J(K + "OLD_do_not_print/round10_strong_black_parts_PPA-CF.3mf", "PPA-CF", ["frame", "righting_leg"], TB), 395, 98), (J(W + "round10_covers_PETG.3mf", "PETG", ["cover_*"], TB, centre=True), 95, 16),
      # class pack: 20 percent inside on purpose, its sheet says so. Sled clamp: 10 percent. The rest is solid
      *[(J(f"docs/classpack/print/plate_{n}.3mf", "PLA", walls=6, infill=20), mi, g) for n, mi, g in (("one_kit", 155, 70), ("class_1", 470, 217), ("class_2", 285, 133))], (J("testkit/sled/sled_clamp_PLA.3mf", "PLA", infill=10, more={"layer_height": "0.28"}), 170, 114),
+     # round 11: the fit test has the same shapes as round 10, the test build has new ones. The five pins: settings from docs/report/paper/PLAN.md, day 1
+     (J(V + "1_dart_fit_test_PLA.3mf", "PLA", None, T, centre=True), 210, 68), (J(V + "1_dart_fit_test_socket_piece_only_PLA.3mf", "PLA", centre=True), 5, 1), (J(V + "1_dart_fit_test_soft_pieces_TPU.3mf", "TPU", centre=True), 15, 3), (J(V + "3_dart_test_build_PLA.3mf", "PLA", R.SIX, T), None, None),
+     (J("docs/report/paper/experiment/pins/ALL_FIVE_PINS_plate_PLA.3mf", "PLA", "plate", T, centre=True, brim_mm=4., walls=6, more={"support_threshold_angle": "35"}), 240, 107),
      (J("docs/report/after_the_drill_test/three_drill_ends_PLA.3mf", "PLA", "plate"), 84, 21), (J("docs/review/attack_wiring/plug_key/on_key_x3_PLA.3mf", "PLA", "plate", T, brim_mm=5., more={"layer_height": "0.12"}), None, 1.5)]
 def stages():
     """plastic, brim, time and weight of the step files, read from their table in the building guide"""

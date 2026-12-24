@@ -16,7 +16,7 @@ LONG = {"1.rover_hero": ("25 public reports of stuck robots read: 3 in loose soi
         "2.k_glass": ("Drawn: two batteries, a small computer, four motors. They are not in the plastic dart.", "What should go inside, and why?"),
         "2.leg": ("It may land on its back. The leg should turn it over. In the clip a hand moves it, no motor runs.", "What does your hand show here, and what not?"),
         "2.m_glass_launcher": ("Drawn: springs should throw the dart, a winch should wind in the rope. Nothing was fired.", "How should it work?"),
-        "2.parts": ("Printed: only the parts in the clip, filmed on [day]. The rest is a drawing.", "Which part is it, and what should it do?"),
+        "2.parts": ("Printed so far: the dart and these test pieces, filmed on [day]. The launcher is a drawing.", "Which piece is it, and what will it tell you?"),
         "3.drill150": ("Push: 150 g. By the sums the dart itself has only 26 g, about 50 g with its leg out in front.", "What do you want to know here?"),
         "3.drill1kg": ("The same drill in a fresh spot. Changed: [what is different].", "What did you change, and why?"),
         "3.t1": ("Measured on [day]: [number] mm with the small push, [number] mm the second way.", "What does the difference tell you?"),

@@ -28,7 +28,7 @@ After strip 5 the program tells you: 10 or 14.
 
 **Day 0, half an hour. Teacher.** Show the question. Ask what use of AI is allowed. Start a logbook today, on paper, with dates.
 
-**Day 1. Print.** `experiment/pins/ALL_FIVE_PINS_plate_PLA.3mf`, all lying the right way. PLA, layers 0.2 mm, 100 % infill, 6 walls, brim 4 mm, supports from the bed only, for places flatter than 35 degrees. About 4.0 hours and 107 g a plate (from a slicing program). Print it twice. File the points clean. Print the handle from `docs/next_version/tests/handle.stl` too: the six sided end of every pin is made for it. Measure the width of every pin and write it down. Nobody has printed these pins yet, so print one and look at it before you print all.
+**Day 1. Print.** `experiment/pins/ALL_FIVE_PINS_plate_PLA.3mf`, all lying the right way. PLA, layers 0.2 mm, 100 % infill, 6 walls, brim 4 mm, supports from the bed only, for places flatter than 35 degrees. About 7.3 hours and 104 g a plate (Bambu Studio): over 4 hours, so start at 7 in the morning. Print it twice, on two days. File the points clean. Print the handle from `docs/next_version/tests/handle.stl` too: the six sided end of every pin is made for it. Measure the width of every pin and write it down. Nobody has printed these pins yet, so print one and look at it before you print all.
 
 **Day 2, 3 hours. Tools and a broken pin.**
 

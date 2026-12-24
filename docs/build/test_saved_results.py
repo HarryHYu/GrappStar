@@ -4,7 +4,7 @@ Red? python3 scripts/reproduce/fresh.py changed            shows every number th
 import os, shutil, subprocess, sys
 import pytest
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")); sys.path.insert(0, os.path.join(ROOT, "scripts", "reproduce"))
-if not os.path.exists(os.path.join(ROOT, "scripts", "reproduce", "fresh.py")): pytest.skip("scripts/reproduce is not in this copy", allow_module_level=True)
+if not all(os.path.exists(os.path.join(ROOT, "scripts", "reproduce", f)) for f in ("fresh.py", "jobs.txt", "saved_from.json")): pytest.skip("scripts/reproduce is not in this copy", allow_module_level=True)
 import fresh as F
 SLOW = 60                       # seconds. What takes longer is not run in a test: somebody has to run fresh.py
 B, J = F.book(), {F.name(j): j for j in F.calculations()}

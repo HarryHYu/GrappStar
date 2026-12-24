@@ -30,7 +30,7 @@ def pulls(R, two):
         o = []
         for r in R:
             if (r["round"], r["piece"]) != (n, p): continue
-            a, b = r["kg_first_5cm"].strip(), r["kg_60_to_120cm"].strip(); x = " / ".join(v for v in ((a, b) if two and p != "one scoop" else (b or a,)) if v) or "empty"; end = r["end"].strip()
+            a, b = r["kg_first_5cm"].strip(), r["kg_60_to_120cm"].strip(); x = " / ".join(v for v in ((a, b) if two and p != "one scoop" else (b or a,) if two else (a or b,)) if v) or "empty"; end = r["end"].strip()
             note = re.sub(r"^no\. \d+\s*[;,]?\s*$", "", (r["note"] or "").strip())                 # the number of the slip alone is nothing odd
             if note: notes.append(f"Round {n}, {p}: \"{note}\"")
             o.append(x + (f" ({end})" if end not in ("", "out") else ""))

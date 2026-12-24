@@ -4,7 +4,7 @@ One guide from parts to first mission: print, wire, flash, calibrate, test. Ever
 wiring step starts with the battery unplugged.
 
 
-Built 2026-12-24 12:23 Sydney time from commit `89e2cf23`.
+Built 2026-12-24 12:47 Sydney time from commit `6982e315`.
 
 
 How to use it: read section 1 and 2 first, then work through the "Order of work" list in section 1. Where a section
@@ -230,8 +230,8 @@ Read this before any hands-on step.
   concrete, a LiPo bag), never unattended and never overnight. Recharge when the pack reads 3.6 V per cell at rest
   (10.8 V); never run it below 3.3 V per cell under load (9.9 V).
 - LiPo storage: if it will sit for more than a few days, use the B6 "storage" mode (3.8 V per cell), keep it in a
-  LiPo bag or metal box, away from heat (never in a hot car). A puffed, dented or hot pack: stop, put it outside on
-  concrete, then to battery recycling. Never puncture or short one.
+  LiPo bag or metal box, away from heat (never in a hot car). **Hot, hissing, smelling, smoking or getting bigger: do not touch it, do not carry it, everybody out, door closed, 000.** Only a pack
+  that is found puffed or dented **and cold** goes outside on concrete, then to battery recycling. Never puncture or short one.
 - 18350 cells: never let both cells touch metal at the same time. Charge out of the dart in the XTAR MC2, or through
   the tail balance socket with the loop plug out: on the B6 choose Li-ion (LiIo) 2S balance, 1.0 A or less (not the
   LiPo 3S program). Step by step: `docs/build/ELECTRONICS_BUILD.pdf` section 4.10, and the `BATTERY_CARD.pdf` in `docs/safety`. Check each cell's
@@ -751,7 +751,7 @@ Print 2a to 2d in PLA first. If everything fits and the test is passed, print 2e
 - A kitchen scale, some books, sticky tape, the 12 V battery and its wire with the 20 A fuse, vaseline or the old grease.
 - Tools: soldering iron, the key or screwdriver for the M3 screws, a screwdriver for the wood screws, side cutters; perhaps a drill with a 2.5 mm bit, and then safety glasses.
 
-> **Safety.** This motor does not stop for a finger. While the battery is connected nobody touches the shaft, the arm or the wheel, sleeves and hair tied back. Connect the battery last and take it off before you touch anything. Always through the fuse. **How to join the wires:** battery out. Twist 2 cm of bare wire of the battery wire (the one with the 20 A fuse) and of the motor together, tape round each joint by itself. No thin clip leads: this motor can take over 10 A, they get hot. The yellow battery plug is the switch. One person holds it and does nothing else.
+> **Safety.** This motor does not stop for a finger. While the battery is connected nobody touches the shaft, the arm or the wheel, sleeves and hair tied back. Connect the battery last and take it off before you touch anything. Always through the fuse. **How to join the wires:** battery out. Twist 2 cm of bare wire of the battery wire (the one with the 20 A fuse) and of the motor together, tape round each joint by itself, and over every bare end that stays free. No thin clip leads: this motor can take over 10 A, they get hot. The yellow battery plug is the switch: battery out before any hand goes near. One person holds it and does nothing else.
 
 ### Put it together
 
@@ -1308,7 +1308,7 @@ camera's three (20 to 22) may stay out.
 **Which body?** Look at the round tail cover from behind, belly down. **No slot** right of the narrow socket: the PLASTIC TEST BODY. It gets the two small motors only and
 **never a battery cell** (`docs/build/ELECTRONICS_BUILD.md` 4.0 A). **A slot** there: the NEW BODY (round 11). This sheet is for it, with the changes in ELECTRONICS_BUILD 4.12.
 For the new body: wire 1 is 40 mm and wire 3 is 65 mm long. The rear plate lies on a soft bridge and must be free to move 1 mm, so wire 3 gets a loose bow and
-solder on its first 3 mm only. A soft ring lies over each cell's rim, on top of the Kapton. The ON plug sits in the key with the crossbar.
+solder on its first 3 mm only. A soft ring lies over each cell's rim, on top of the Kapton. A soft collar sits over the battery spring. The ON plug sits in the key with the crossbar.
 
 **LEFT is your left when the NOSE POINTS AT YOU.** "Seen from the LEFT" = the nose is on your right.
 
@@ -1616,6 +1616,9 @@ pods stop by themselves also tells it that they are folded.)
 
 Every test in this sheet runs on the dart's own cells with the power loop plug. "Insert the plug" switches it on, "battery unplugged" means the
 plug is out.
+New body (round 11): the plug sits in its printed key. It goes in only with the tail cover on, so test the open dart with the plug **and** its key in
+the 2-pin socket, never in the 3-pin one: without the cover the key alone does not stop it. Keep the cap on the 3-pin socket. Soft collar, soft rings and soft
+bridge are in place before any cell goes in (`docs/build/ELECTRONICS_BUILD.md` 4.12).
 
 Only the very first power of all is on the **bench supply**: the two decks alone on the table, before they go into the frame
 (`docs/build/ELECTRONICS_BUILD.md` section 4.8, part A). The bench supply is the spare MP1584 (#2) set to **8.0 V**, fed

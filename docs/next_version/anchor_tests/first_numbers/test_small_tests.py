@@ -40,7 +40,8 @@ def test_first_hour():
     r = hour(lo, no, lo, no, turn=250, key="stuck"); t = " ".join(r["notes"]); assert "more than 200 g to turn in 12" in t and "stuck 9 times" in t; assert "Plan" not in r["sentence"] and "1.5" in hour((.1, .1, .1), no, (3, 3, 3), no)["notes"][2] and "drop the small screw" in hour((.1, .1, .1), no, (3, 3, 3), no)["sentence"]      # a pass at 1.5 kg helps no rover of 2 or 3 kg
 
 def test_drops():
-    s = lambda k, n=10: paper("drops", [f"{i + 1},{'yes' if i < k else 'no'}" for i in range(n)])[0]["sentence"]; assert "dead" in s(5) and "ten more" in s(6) and "passed" in s(7) and "go on to ten" in s(4, 6) and "does not say how many" in s(16, 20) or "passed" in s(16, 20)
+    s = lambda k, n=10: paper("drops", [f"{i + 1},{'yes' if i < k else 'no'}" for i in range(n)])[0]["sentence"]; assert "dead" in s(5) and "ten more" in s(6) and "ten more" in s(7) and "passed" in s(8) and "go on to ten" in s(4, 6)
+    two = lambda a, b, n=10: paper("drops", [f"{i + 1},{'yes' if i < a or 10 <= i < 10 + b else 'no'}" for i in range(10 + n)])[0]["sentence"]; assert "passed" in two(7, 8) and "dead" in two(7, 7) and "passed" in two(6, 9) and "dead" in two(6, 8) and "4 of the ten more" in two(7, 4, 4)
 def test_scoop_pulls():
     s = lambda v, e="out": paper("scoop_pulls", [f"{i + 1},{x},{e}" for i, x in enumerate(v)])[0]["sentence"]; assert "dead" in s([4, 4, 4, 4, 5]) and "stays in the race" in s([4.3] * 5) and "go on to five" in s([5] * 4)
     r = paper("scoop_pulls", ["1,0,out", "2,0,out", "3,0,out", "4,7,limit", "5,7,limit"])[0]["sentence"]; assert "no rule for that" in r
@@ -51,7 +52,7 @@ def test_wheel():
     two = paper("wheel", [f"table,{i},300,200,240" for i in range(1, 9)] + [f"outside,{i},5,1.5,5" for i in range(1, 9)]); assert len(two) == 2 and "believe the big one" in " ".join(two[1]["notes"])
 def test_sand(tmp_path):
     def s(lock, free, scoop, turn=None): f = tmp_path / "s.csv"; f.write_text("soil,round,piece,kg_first_5cm,kg_60_to_120cm,end,note\n" + "".join(f"dry sand,{i},cart locked,{lock},4,out,\ndry sand,{i},cart free,{free},1,out,\ndry sand,{i},one scoop,,{scoop},out,\n" + (f"dry sand,{i},cart turned,{turn},,out,\n" if turn is not None else "") for i in range(1, 6))); return {q["test"]: q["sentence"] for q in M.sand(str(f))}
-    a = s(5, 2.4, 5.5, 1); assert "first rule" in a["Sand day: free wheels"] and "clearly more" in a["Sand day: the scoop against the cart with free wheels"] and "In between" in a["Sand day: the scoop against the cart with locked wheels"] and "stays open" in a["Sand day: wheels turned by a helper"]
+    a = s(5, 2.4, 5.5, 1); assert "twice as strong" in a["Sand day: free wheels"] and "half as strong again" in s(5, 2.9, 5.5)["Sand day: free wheels"] and "In between" in s(5, 3.6, 5.5)["Sand day: free wheels"] and "first rule" in a["Sand day: free wheels"] and "clearly more" in a["Sand day: the scoop against the cart with free wheels"] and "In between" in a["Sand day: the scoop against the cart with locked wheels"] and "stays open" in a["Sand day: wheels turned by a helper"]
     assert "too close" in s(5, 2.4, 5.5, 1.8)["Sand day: wheels turned by a helper"] and "closed" in s(5, 2.4, 5.5, 2.6)["Sand day: wheels turned by a helper"] and "do not help" in s(4, 4.2, 5)["Sand day: free wheels"]
 def cup(g, screw=None, n=5, how="dug", mat="salt"): return M.cup(T.do_s1([dict(material=mat, shape="scoop", extra="none", cup_g=float(g), how=how, left_out="no", date="2026-12-28")] * n + ([dict(material=mat, shape="scoop", extra="screw", cup_g=float(screw), how="slid" if screw < 25 else "dug", left_out="no", date="2026-12-28")] * 5 if screw else []))[0])["sentence"]
 def test_table():

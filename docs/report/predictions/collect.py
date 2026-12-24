@@ -92,6 +92,9 @@ add("WHEELCHECK-ribs", "WHEEL_CHECK", "1", "Kitchen table: in how many of 5 roun
 add("WHEELCHECK-cup", "WHEEL_CHECK", "1", "Which cup stops the plain wheel after 5 to 12 cm?", "cup with salt", "g", 6, 3, 10, 60, "wheel rule", WC, "T 2 g, P 6 g, M 10 g, W 12 g", rng="today", err=.5, tries=1)
 add("DIGIN-cup", "DIG_IN", "1", "With which cup does the wheel just dig itself in?", "cup with salt", "g", 6, 3, 10, 60, "wheel rule", DI, "We guess 6 g, cup included", "neither", "today", .5, 1)
 add("DIGIN-turns", "DIG_IN", "1", "How many turns from the first slip until the wheel is stuck?", "middle of 3 films", "turns", 1.5, .5, 3.5, 65, "digging sums", DI, "Our guess: 0.5 to 3.5 turns", rng="sheet, best today")
+WF = N+"wheels_first/WHEELS_FIRST.md"
+add("TWOWEIGHTS-ratio", "WHEELS_FIRST", "1", "One small wheel in the tray, 170 g on it and then 47 g: how many times the cup does the heavy one pull?", "heaviest cup, heavy divided by light", "times", 1.7, .6, 2.8, 65, "wheel rule, new", WF, "the heavy wheel pulls 1.7 times the cup of the light one (0.6 to 2.8)", "neither", err=.3, tries=1)
+add("TWOWEIGHTS-cup", "WHEELS_FIRST", "1", "The small wheel with 170 g on it: which is the heaviest cup it pulls 20 cm far?", "cup with salt", "g", 10, 3, 18, 60, "wheel rule, new", WF, "about 10 g (3 to 18)", err=1, tries=1)
 TU, WO = N+"who_gets_stuck/point_of_no_return/TURN_TEST.pdf", N+"who_gets_stuck/own_wheels/WAY_OUT_TEST.pdf"
 for t, a, b in ((0, 1, .2), (.25, 1.5, .3), (.5, 1.5, .3), (1, 1.6, .4), (2, 1.6, .4)):
     for s, v, c in ((1, a, 40), (2, b, 45)): add(f"TURN-{g(t)}-sum{s}", "TURN_TEST", "1", f"2 kg cart, two wheels turned {g(t)} times on the spot, pulled back: highest pull? Sum {s}", "middle of 3 pulls", "kg", v, v/2, v*2, c, f"digging sum {s}", TU, f"{g(t)} {a:.1f} {b:.1f}", "less", "sheet, factor 2", .05)

@@ -321,7 +321,7 @@ class MissionConfig:
     imu_axes: str = "x,y,z"         # BNO085 chip axes to dart body axes (BENCH_TEST.md step 7 finds this)
     dart_lens: Any = None           # vision.lens.DartLens of the dart camera (settings: dart_cam_calib, dart_hfov_deg)
     video_latency_s: float = 0.06   # dart video capture delay (settings dart_video_latency_s; learn latency measures it)
-    dart_rail_min_v: float = 6.6    # dart rail below this at rest: the dart refuses auto arming (API v4 battery low)
+    dart_rail_min_v: float = 7.0    # dart rail below this at rest: the dart refuses auto arming (dart 5.0; older: 6.6)
 
 
 @dataclass
@@ -1424,8 +1424,8 @@ class Mission:
                 if "already anchored" not in e.reason:
                     self.shot["arms_out"] = before          # nothing has moved
                 if e.reason.startswith("motors hot"):
-                    raise StepFailed(f"dart refused auto: {e.reason} (after a long milling deploy). Wait a minute, "
-                                     "then Retry", choices=["Retry", "Release and reshoot"])
+                    raise StepFailed(f"dart refused auto: {e.reason}. Its motors are hot: wait that long (a minute if it names no "
+                                     "time), then Retry", choices=["Retry", "Release and reshoot"])
                 elif e.reason.startswith("battery low"):
                     raise StepFailed(f"dart refused auto: {e.reason} (it keeps enough charge to let go)",
                                      choices=["Release and reshoot"])
@@ -1866,7 +1866,8 @@ class _DragIn:
         if self.state == "done":
             return
         drilling = bool(s) and s.get("phase") == "ANCHORING" and s.get("seq") in DRILL_SEQS
-        if not (drilling and m.cfg.drag_in and m.shot.get("rope_asked")):
+        # v5.0: with the leg out in front first the rope stays loose (a taut rope can slip the leg's six-sided piece)
+        if not (drilling and m.cfg.drag_in and m.shot.get("rope_asked") and not s.get("leg_front")):
             if self.state == "running":
                 self.end("no answer from the dart" if s is None else "switched off" if drilling else
                          f"dart {s.get('phase')}: {s.get('seq')}")

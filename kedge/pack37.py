@@ -93,7 +93,7 @@ for p in J["parts"]:
                            orient=p.get("orient", ""), brim_mm=8 if n in ("cover_top", "cover_belly", "frame") else (5 if n in ("righting_leg", "drill_leg_L_auger", "drill_leg_R_auger") else 0))
     if n in ("cover_top", "cover_belly"): rep["parts"][n]["supports"] = "none (prismatic, standing on its tail end); 8 mm brim: tall and 1.2 thick"
 # round 5: the two leg couplers are the same shape and the part meant to give first (0.1 g): plate B carries two spares
-SPARE = {"A_PPA-CF_real": {"leg_coupler_spare_1": "leg_coupler_L", "leg_coupler_spare_2": "leg_coupler_L"}}
+SPARE = {"A_PPA-CF_real": {"leg_coupler_spare_1": "leg_coupler_L", "leg_coupler_spare_2": "leg_coupler_L"}, "K_PLA_key": {"on_key_spare": "on_key"}}          # round 11: a key with a broken finger still switches on but no longer protects, so two
 LAY = {n: (x, y) for n, x, y in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "one_plate37.json")))}      # checked by pack37_one.py
 GAPS = {"C": 20.0, "D": 9.0, "E": 14.0, "K": 9.0}
 if "contact_bridge" in MS:      # drawn squeezed in the dart, printed at its full height

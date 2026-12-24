@@ -86,13 +86,17 @@ YES and NO mean the same as on page 1. Write the numbers as you read them, take 
 
 **The last line, "Long turn", asks if patience helps:** go on to 90 turns. 5 mm or more deeper between turn 40 and 90: the dart should simply drill longer. No change: it needs more push. *Written before any try: past 2 cm in 21 % of tries after 40 turns and 28 % after 90 (first team), or in 63 % and 69 % (second team). Corrected twice before any try; the first version said 0 and 0, or 62 and 76 %.*
 
-**The second drill day: 5 times only press.** Is it the turning, or just the push? After each of the first 5 leaning tries, 10 cm beside it: the same drill, the same push, the same lean, as long as the turning took (about 1 minute), but **do not turn.** Write the depth. All five together: 6 more minutes, a guess.
+**The second drill day, only behind door YES: 10 leaning with 150 g, 10 FLAT WITH 70 g.** By hand, a new spot each time. The dart starts nearly flat, and then the rope may only pull gently: **65 g on each drill.** About 130 g come later, with 2 N on the rope, when the drills are 2 cm in (calculated). Learn 70 g on the scale first. **5 or more of 10 in the 70 g line: the start is possible. Fewer: Plan HALF, "the push is missing at the start", and ten more flat with 90 g in the last line: about what the dart has with its leg out in front and a gentle rope.** *Guess, before any try, for ground that said yes at 150 g: 11 mm (7 to 61) by the first sum, 39 mm (11 to 61) by the second. 5 of 10 in 26 or 58 of 100 such gardens. So we rather expect a no. Where 70 g fails, 90 g gets through in 40 or 26 of 100 gardens.*
 
-| Pair | 1 | 2 | 3 | 4 | 5 |
-|---|---|---|---|---|---|
-| Turned 40 times, mm | | | | | |
-| Only pressed, mm | | | | | |
+**And 5 times only press.** Is it the turning, or just the push? After each of the first 5 leaning tries, 10 cm beside it: the same drill, push and lean, as long as the turning took (about 1 minute), but **do not turn.** Write the depth. All five together: 6 more minutes, a guess.
+
+| 40 turns, mm | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | Yes |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Leaning 45°, 150 g | | | | | | | | | | | |
+| **Flat 20°, 70 g** | | | | | | | | | | | |
+| Leaning, only pressed | | | | | | | | | | | |
+| Only if 70 g failed: flat, 90 g | | | | | | | | | | | |
 
 **Turning helps if the turned one is at least 5 mm deeper in 5 of 5 pairs.** 4 of 5: probably. 3 or fewer: not shown. *Guess, before any try, ordinary ground, 150 g: only pressed 2 to 5 mm.*
 
-**Good to know.** The drill can still wobble about 2 degrees in the tube. Leaning, rubbing in the tube takes up to 6 % of the push. The dart itself starts even flatter, at about 20 to 24 degrees: the guide cannot do that, so keep the "flat" lines of page 1.
+**Good to know.** Leaning, rubbing in the tube takes up to 6 % of the push. Flat tries: always by hand.

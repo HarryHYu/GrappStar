@@ -55,6 +55,7 @@ jobs:
             /kedge/*
             !/kedge/*/
             /scripts/copy_note.html
+            /scripts/get.sh
             /base/cad/
             /base/out/d51/physics/
             /base/print_sets/
@@ -69,6 +70,7 @@ jobs:
             /docs/safety/
             /docs/student/
             /firmware/
+            /kedge/out37/mass_props.json
             /kedge/pack_v37/
             /kedge/pack_v38/
             /kedge/pack_v39/
@@ -119,6 +121,7 @@ jobs:
           sparse-checkout: |
             /scripts/
             /site/
+            /site_sources/
             /base/cad/
             /base/out/d51/physics/
             /base/physics/

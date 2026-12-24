@@ -108,8 +108,29 @@ MOTOR = dict(rim=(78.0, 104.0, 31.0, 73.0), rim_in=(78.0, 104.0, 31.0, 67.4), ea
              wheel=(81.2, 105.1, 23.4, 56.2), pin=(81.2, 105.1, 27.0, 6.3))
 
 
-def motor_photo(fn, shot, card_scale=1.0, dots=None, **how):
-    """The card (printed card_scale times its size, dots = small errors of the holes) with the motor in it. Returns the true edge pixels of every circle."""
+def lay(m, at=(95.0, 104.0), rim=31.0, slack=2.0):
+    """A motor in the names of base/spec/params.py MOTOR (seen from the wheel's pin) -> laid into the card, its can out of the open side, not quite straight.
+    Returns circles like MOTOR and "can": (x, y, height, across, direction, length)."""
+    a = math.radians(90.0 + slack - m["can_dir_deg"])
+    R = np.array([[math.cos(a), -math.sin(a)], [math.sin(a), math.cos(a)]])
+    pin = np.array(at) - R @ (m["rim_dx"], m["rim_dy"])
+    q = lambda x, y, below, d: (*(pin + R @ (x, y)), rim - below, d)
+    o = dict(rim=q(m["rim_dx"], m["rim_dy"], 0, m["rim_d"]), rim_in=q(m["rim_dx"], m["rim_dy"], 0, m["rim_in_d"]))
+    o.update({f"ear{i + 1}": q(x, y, 0, d) for i, (x, y, d) in enumerate(m["ears"])})
+    o.update(wheel=q(0, 0, m["wheel_below_rim"], m["wheel_d"]), pin=q(0, 0, m["pin_below_rim"], m["pin_d"]))
+    if m.get("crank"):
+        c = math.radians(m.get("crank_at_deg", 200.0))                       # the wheel stopped somewhere
+        o["crank"] = q(m["crank_r"] * math.cos(c), m["crank_r"] * math.sin(c), m["crank_below_rim"], m["crank_d"])
+    d = math.radians(m["can_dir_deg"])
+    u, n = np.array([math.cos(d), math.sin(d)]), np.array([-math.sin(d), math.cos(d)])
+    c = pin + R @ (n * m["can_offset"] + u * (18.0 + 0.5 * (m["can_len"] + 18.0)))
+    o["can"] = (*c, rim - 1.0, m["can_d"], 90.0 + slack, m["can_len"] + 18.0)
+    return o
+
+
+def motor_photo(fn, shot, card_scale=1.0, dots=None, motor=None, **how):
+    """The card (printed card_scale times its size, dots = small errors of the holes) with the motor in it (MOTOR, or one from lay()). Returns the true
+    edge pixels of every circle, and of the can's two long sides when the motor comes from lay()."""
     P, D = MP.pattern()
     mid = np.array([105.0, 90.0])
     real = lambda p: (np.asarray(p, float) - mid) * card_scale + mid
@@ -128,18 +149,20 @@ def motor_photo(fn, shot, card_scale=1.0, dots=None, **how):
         s.im[top > 0] = 140
         s.fill(ring(x, y, d / 2 * card_scale, 90), 0.0, tab, top)
     # the motor: can, gearbox with three ears, white wheel, pin. Its place is the true one, its edges are rounded
-    M = MOTOR
-    can = lambda k: box(104.0, 212.0, 38.0 - 2 * k, 120.0)
-    s.shadow(can(0), 0, 30, 0.45, 4)
-    s.solid(can, 2, 30, 150, 80, 8.0)
+    M = dict(motor or MOTOR)
+    cx, cy, ch, cd, cdeg, cl = M.pop("can", (104.0, 212.0, 30.0, 38.0, 90.0, 120.0))
+    ears = sorted(n for n in M if n.startswith("ear"))
+    can = lambda k: box(cx, cy, cd - 2 * k, cl, cdeg - 90.0)
+    s.shadow(can(0), 0, ch, 0.45, 4)
+    s.solid(can, 2, ch, 150, 80, 8.0)
     x, y, h, d = M["rim"]
     s.shadow(ring(x, y, d / 2), 0, h, 0.5, 4)
     s.solid(lambda k: ring(x, y, d / 2 - k), 0, h - 6, 120, 70)
-    for n in ("ear1", "ear2", "ear3"):
+    for n in ears:
         ex, ey, eh, ed = M[n]
         s.solid(lambda k: ring(ex, ey, 5.4 - k, 90), h - 6, eh, 172, 95, 0.5)
     s.solid(lambda k: ring(x, y, d / 2 - k), h - 6, h, 176, 85, 0.5)
-    for n in ("ear1", "ear2", "ear3"):
+    for n in ears:
         ex, ey, eh, ed = M[n]
         hole = s.mask(ring(ex, ey, ed / 2, 60), eh)
         s.im[hole > 0] = 60
@@ -154,8 +177,18 @@ def motor_photo(fn, shot, card_scale=1.0, dots=None, **how):
     px_, py_, ph, pd = M["pin"]
     s.shadow(ring(px_, py_, pd / 2, 90), wh, ph, 0.35, 0.8, open_)
     s.solid(lambda k: ring(px_, py_, pd / 2 - k, 90), wh, ph, 130, 60, 0.3)
+    if "crank" in M:
+        kx, ky, kh, kd = M["crank"]
+        s.shadow(ring(kx, ky, kd / 2, 90), wh, kh, 0.35, 0.8, open_)
+        s.solid(lambda k: ring(kx, ky, kd / 2 - k, 90), wh, kh, 138, 60, 0.3)
     s.finish(fn, **how)
-    return {n: s.px(ring(q[0], q[1], q[3] / 2, 72), q[2]) for n, q in M.items()}
+    px = {n: s.px(ring(q[0], q[1], q[3] / 2, 72), q[2]) for n, q in M.items()}
+    if motor:
+        a = math.radians(cdeg)
+        u, n = np.array([math.cos(a), math.sin(a)]), np.array([-math.sin(a), math.cos(a)])
+        for k, t in (("can_edge_a", 0.5), ("can_edge_b", -0.5)):
+            px[k] = s.px([np.array([cx, cy]) + n * t * cd + u * v * cl for v in (-0.05, 0.12)], 0.6 * M["rim"][2])
+    return px
 
 
 # ---------------------------------------------------------------------------------------------- small things on white paper, a ruler beside them

@@ -20,8 +20,8 @@ SHARED = [
     ("the rover all this is counted for, kg", (3,), 0, [(SHORT, rf"all our guesses for a robot of {X} kilograms"), (WAY, rf"By our guesses, for a {X} kg rover")]),
     ("of 100 places: no machine", (58,), 0, [(SHORT, rf"In {X} of 100 imagined places no machine"), (WAY, rf"No machine {X}(?: |$)"), (REPORT, rf"In {X} of 100 imagined places no machine"), (WORK, rf"the likeliest answer \({X}\)")]),
     ("of 100 places: the screw", (10,), 0, [(SHORT, rf"the scoop, in {X} the screw"), (REPORT, rf"laid out by hand, and in {X} the screw"), (WORK, rf"it is last \({X}\)"), (WAY, rf"Set a screw first {X} of 100")]),
-    ("of 100 places: the scoop, thrown and laid out together", (32,), 0, [(SHORT, rf"in {X} it is the scoop"), (REPORT, rf"in {X} it is the scoop")]),
-    ("of 100 places: the scoop, each way", (16,), 0, [(WAY, rf"Throw a scoop {X}"), (WAY, rf"no launcher\) {X}")]),
+    ("of 100 places: the scoop, laid out by hand", (32,), 0, [(SHORT, rf"in {X} it is the scoop"), (REPORT, rf"in {X} it is the scoop"), (WAY, rf"no launcher\) {X}")]),
+    ("of 100 places: the scoop, thrown", (0,), 0, [(WAY, rf"holds after 1 throw in 7\) {X}")]),
     ("weight of the test cart, kg", (5,), 0, [(SHORT, rf"A cart of {X} kilograms, sunk in dry sand"), (WAY, rf"Cart of {X} kg, 6 rounds"), (SAND, rf"\*\*Prediction in kg, {X} kg cart")]),
     ("guess, cart with locked wheels, kg", (5,), 0, [(SHORT, rf"locked wheels {X} kilograms"), (SAND, rf"\*\*locked\*\*, printed cart [^|]*\| \*\*{X} \(")]),
     ("guess, cart with free wheels, kg", (2.8,), 0, [(WHEEL, rf"Turning freely \|[^|]*\|[^|]*= {X} kg"), (WHEELP, rf"turning {X} \(1\.3 to 5\.5\)"), (SHORT, rf"wheels free {X} kilograms"), (SAND, rf"Wheels \*\*free\*\* \| \*\*{X} \("), (SANDP, rf"Free,? highest(?: / / / / /)? ?{X} \(1\.3 to 5\.5\)")]),
@@ -37,7 +37,7 @@ SHARED = [
     ("push in the first hour for a rover of 3, 2, 5 kg, g", (900, 600, 1500), 0, [(HOUR, rf"until it shows {X} g\. That is all a 3 kg rover can give\. A 2 kg rover: {X} g\. A 5 kg rover: {X} g")]),
     ("guess, depth of the small screw, cm", (2, 4), 0, [(SHORT, rf"gets it only {X} to {X} centimetres deep"), (SHORT, rf"How deep\? {X} to {X} cm"), (WAY, rf"We guess {X} to {X} cm"), (REPORT, rf"gets it only {X} to {X} cm into settled soil")]),
     ("print of the screws of the test sheet, g", (33,), 0, [(SCREW, rf"by_hand_PLA\.3mf \(1\.2 hours, {X} g")]),
-    ("print of the screw of the first hour, minutes, g", (46, 21), 0, [(PRINT, rf"One small screw and a key .{{0,60}}? {X} minutes, {X} g"), (HOUR, rf"plate_PLA\.3mf, {X} minutes, {X} g"), (WAY, rf"Print {X} min, {X} g")]),
+    ("print of the screw of the first hour, minutes, g", (46, 21), 0, [(PRINT, rf"One small screw and a key .{{0,60}}?{X} minutes, {X} g"), (HOUR, rf"plate_PLA\.3mf, {X} minutes, {X} g"), (WAY, rf"Print {X} min, {X} g")]),
     ("push in the first hour, g, like a rover of kg", (900, 3), 0, [(HOUR, rf"until it shows {X} g\. That is all a {X} kg rover can give")]),
     ("print of the garden pieces, g", (205,), 1, [(PRINT, rf"Both files together 5\.8 hours, {X} g"), (GARDEN, rf"about 5\.7 hours and {X} g")]),
     ("print of the garden pieces, hours", (5.65,), .1, [(GARDEN, rf"about {X} hours and 205 g")]),          # one plate, rim 5 mm: 205 g. The two halves in the zip have a rim of 8 mm: 206 g
@@ -63,8 +63,8 @@ def test_the_papers_share_one_set_of_numbers():
 
 def test_the_two_scoops_add_up():
     v = {n: w[0] for n, w, _, _ in SHARED}
-    assert 2 * v["of 100 places: the scoop, each way"] == v["of 100 places: the scoop, thrown and laid out together"]
-    assert 99 <= sum(v["of 100 places: " + k] for k in ("no machine", "the screw", "the scoop, thrown and laid out together")) <= 101      # rounded
+    assert v["of 100 places: the scoop, thrown"] == (0,)[0]
+    assert 99 <= sum(v["of 100 places: " + k] for k in ("no machine", "the screw", "the scoop, laid out by hand")) <= 101      # rounded
 
 
 @pytest.mark.parametrize("paper, a, b", [(SHORT, "In 58 of 100", "In 39 of 100"), (WAY, "Scoop under 4.3 kg", "Scoop under 3.4 kg"), (SHORT, "wheels free 2.8 kilograms", "wheels free 2.5 kilograms"), (SHORT, "gets it only 2 to 4", "gets it only 4 to 10"), (PRINT, "5.8 hours, 206 g", "5.8 hours, 132 g")])

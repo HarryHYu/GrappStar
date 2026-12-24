@@ -19,6 +19,10 @@ The launcher changed a little while the pictures were being made. i_build_launch
 | flight.jpg | The dart in the air, seen from the front, the line behind it and the launcher on the ground below. The camera flies along, so the field is blurred. The far part of the line is drawn thicker so that you can still see it. |
 | drills.jpg | The dart in the soil from the side, with its leg swung over. |
 | dart_studio.jpg | The dart alone, folded the way it flies. |
+| dart_table.jpg | Every piece of the plastic dart on a workbench, with the tools of one evening. Scene: `src/dart_table.py`. Nothing on the table is a photo. |
+| ribs.jpg, ribs_tall.jpg | Why wheels get ribs: left a smooth wheel that has dug itself in, right the same wheel with the ring of ribs. Wheel, axle and ring are the print files; hole, heap and track are drawn as we imagine them. **Not tested.** Scene: `src/ribs.py`. |
+| garden_pull.jpg | A garden pull: stick, cord, scale. Drawn, the scale's display is blank on purpose. |
+| table_test.jpg, table_test_tall.jpg | The small cart in a tin of salt, a paper cup pulls it. |
 | dart_exploded.jpg | The dart taken apart. The wires are left out. |
 | dart_cut.jpg | The dart cut open along the middle. The orange faces are where the shell is cut; the parts inside are whole. The drill on the near side is left out. The wires follow the paths worked out in the drawing: 47 of the 48; one very short one is missing. |
 | rover_hero.jpg | The loaded launcher on a stand-in rover, on a gentle slope of 8 degrees in low sun. The rover is not our design. |
@@ -37,7 +41,6 @@ The launcher changed a little while the pictures were being made. i_build_launch
 | a_draw2.mp4 | The launcher on the stand-in rover. The motor draws the three springs: it turns the big gear, the sled with the dart goes back and the springs get long until the hook holds the sled | much faster: 6 seconds in the film, about 45 seconds in the calculation used here, about 60 in the newest one |
 | b_shot2.mp4 | The catch lets go and the dart leaves the launcher on the stand-in rover at about 7.2 m/s (three springs) | about 35 times slower |
 | f_pull2.mp4 | The launcher stands on a stand-in rover. The line goes tight, then the launcher winds it in and the rover rolls 42 cm towards the dart, at about 11 cm a second. The winch is calculated to pull at only about 5. The ground is flat here | first slow motion, then about twice as fast as calculated |
-| g_home2.mp4 | The way home, seen from beside the rover: the drills turn back, the dart lets go and the winch pulls it home | faster |
 | d_righting2.mp4 | In two parts. The dart hits the soil with its nose, jumps, tumbles and lies on its back. The leg pushes it over, folds in again, and the two drill arms turn it upright | The landing is shown at half speed, the leg and the arms 1 to 2 times faster than in the calculation, folding the leg 4 times faster. Where the picture changes, less than a second of lying still is left out |
 | e_drills2.mp4 | Second version of e_drills, in two parts: first the dart, the line and the stand-in rover far behind, then one drill from near by. The arms swing down, the drills turn and cut their way into the soil | 6 seconds in the film, about 11 seconds in the calculation: twice as fast |
 | g_home3.mp4 | The way home from close by, in two parts. First near the dart: the drills turn back, crumbs of soil fly, the arms fold in, and the line drags the dart away and leaves a small furrow. Then beside the stand-in rover: the dart arrives, is lifted by its tail, hangs, goes over the roller and slides down into the rail | 8 seconds in the film, about 41 seconds in the calculation. The parts run about 3 to 6.5 times faster. Where the picture changes, about 3 seconds (60 cm of the way) are left out |
@@ -49,12 +52,11 @@ The launcher changed a little while the pictures were being made. i_build_launch
 | cut60.mp4 | About one minute out of all films, with short lines of text and a card at the end that says what is calculated and not tested | as in each film |
 | cut15.mp4 | 15 seconds out of the films above, with the words "Designed and simulated. Nothing has been fired yet." at the end | as in each film |
 | loop_dart.mp4, loop_dart_small.mp4 | One full turn of the dart, made small for the top of a web page (1920 and 1080 wide). The end leads into the start | |
-| loop_shot.mp4, loop_shot_small.mp4 | The shot and the flight as a loop; the end fades into the start. Only there if it was made | as in b_shot2 and c_flight2 |
 | turn_dart.mp4, turn_launcher.mp4 | One full turn, for a loop | |
 
-The names keep their numbers. The first versions of eight films (a_draw, b_shot, c_flight, d_righting, f_pull, g_home, h_build_dart, i_build_launcher) were taken out on 24 December 2026, because newer ones show the present parts. `src/films.py` still knows them: the newer building films use their code, and the sound uses their names.
+The names keep their numbers. The first versions of eight films (a_draw, b_shot, c_flight, d_righting, f_pull, g_home, h_build_dart, i_build_launcher), the second way home (g_home2) and the loop of the shot (loop_shot) were taken out on 24 December 2026: newer films show the present parts, and nothing played the last two. `src/films.py` still knows them: the newer building films use their code, and the sound uses their names.
 
-The finished cut15 and cut60 are older than their lists: a_draw, d_righting and e_drills are still in them. The lists in `src/cut15.py` and `src/cut60.py` name only films with a 2 and g_home3, so the next cut has no old scene. Make both again when e_drills2 is there with drills that turn the right way; until then e_drills stays too. `src/loop.py` also takes the films with a 2; the finished loop_shot of 23 December still shows the first shot and flight.
+The finished cut15 and cut60 are older than their lists: a_draw, d_righting and e_drills are still in them. The lists in `src/cut15.py` and `src/cut60.py` name only films with a 2 and g_home3, so the next cut has no old scene. Make both again when e_drills2 is there with drills that turn the right way; until then e_drills stays too. `src/loop.py shot` can make the loop of the shot again, out of the films with a 2.
 
 In the newer versions (names with a 2 or a 3) the line is orange and drawn thicker than it is, so that you can see it against the sky at any distance. The real line is 1 mm thick. The trees, the soil and the wheel tracks are made up.
 

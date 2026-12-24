@@ -1,7 +1,7 @@
 """Puts the shared head, menu and foot round the pages in src/pages and writes them one folder up.
 python3 site/src/build.py [page ...]
 Also makes the plain scripts in app/ (bundle.py) and, when a sheet has changed, its page pictures in papers/ (needs pdftoppm
-and PIL then). To view the site nothing has to be run. Run it after every change in src/, js/ or scene/."""
+and PIL then). To view the site nothing has to be run. Run it after every change in src/, js/ or site_sources/scene/."""
 import glob, hashlib, json, os, re, subprocess, sys, tempfile
 sys.dont_write_bytecode = True
 W = os.path.dirname(os.path.realpath(__file__)); S = os.path.dirname(W) + '/'; ROOT = os.path.dirname(os.path.dirname(W)) + '/'
@@ -13,9 +13,10 @@ SHEETS = {
     'test-sheets': ('testkit/protocols/ALL_SHEETS.pdf', 'Test sheets', 'tests'),
     'mounting-sheet': ('docs/rover/MOUNTING_SHEET.pdf', 'The launcher on the rover', 'mount'),
     'test-day-card': ('docs/safety/TEST_DAY_CARD_HAND.pdf', 'Test day card', 'day'),
-    'table-test': ('docs/next_version/table_test/TABLE_TEST_SHEET.pdf', 'Kitchen table test', 'weekend'),
+    'table-test': ('docs/next_version/which_way/DOES_IT_DIG_IN.pdf', 'Does the small scoop bite?', 'weekend'),
     'hazards': ('docs/safety/HAZARD_ANALYSIS.pdf', 'What can go wrong', 'hazard'),
     'wheels-in-sand': ('docs/next_version/wheels_first/one_page/WHEELS_IN_SAND.pdf', 'Small wheels in dry sand', ''),      # no small picture: a link in the text opens it
+    'how-hard': ('docs/report/HOW_HARD_TO_PULL.pdf', 'How hard must I pull?', ''),
     'is-it-normal': ('docs/report/is_it_normal/IS_IT_NORMAL.pdf', 'Is my number normal?', ''),
 }
 LONG, QUALITY, STACK = 1500, 52, 4                                                  # height of an upright page in pixels, WebP quality
@@ -88,7 +89,8 @@ film_there=lambda n: have(f'media/films/{n}.mp4')
 #   <!--wide NAME|what it shows|title|text-->            the same film as wide as the window, with a title and a text under it
 #   <!--loop NAME-->                                    a silent film behind the head of a page; NAME_small.mp4 is taken on phones.
 #   <!--loop NAME once-->                               one that does not run in a circle: it stops on its last picture for a while
-#   <!--parts dart|ids of the main ones-->              the buttons with the names of all parts, from scene/src/pieces.js
+#   <!--parts dart|ids of the main ones-->              the buttons with the names of all parts, from site_sources/scene/src/pieces.js
+#   <!--loop NAME once wide-->                          not on phones held upright: there the picture alone says it
 #   <!--pic file|alt|caption-->                         a picture
 #   <!--shot file|alt|id|viewBox|what it shows-->       a picture, or until it is there the drawing with this id (js/next-page.js)
 #   <!--if NAME NAME ...--> text <!--fi-->              text for when one of these films is there; <!--unless ...--> for the opposite
@@ -103,27 +105,29 @@ def pic(m):
 def shot(m):                                                              # a picture, or the drawing with this id until the picture is there
     f,alt,i,box,salt=m.group(1).split('|')
     return pic(re.match('(.*)',f'{f}|{alt}|Computer picture, not a photograph. Nobody has done this test yet.')) if have(f) else f'<svg class="draw" id="{i}" viewBox="{box}" role="img" aria-label="{salt}"></svg>'
+MADE={'o_scoop_cut':'Animation from our own calculation, not a test. No second calculation has checked it.'}          # what stands under a film; all others:
+made=lambda n: MADE.get(n,'Computer picture from a calculation. Not filmed, not a test.')
 def film(m):
     n,alt,note=(m.group(1).split('|')+['',''])[:3]
     if not film_there(n): return ''
     once='' if n in ('cut15','cut60') else ' loop'
     return (f'<figure class="late reel"><video data-play{'="ask"' if n=='cut60' else ''} data-poster="{poster(n)}"{f' poster="{poster(n)}"' if n=='cut15' else ''} muted{once} playsinline controls preload="none" width="1280" height="720" aria-label="{alt}">'
-            f'<source src="media/films/{n}.mp4" type="video/mp4"></video><figcaption><b>Computer picture from a calculation. Not filmed, not a test.</b> <span class="dim">{note}</span></figcaption></figure>')
+            f'<source src="media/films/{n}.mp4" type="video/mp4"></video><figcaption><b>{made(n)}</b> <span class="dim">{note}</span></figcaption></figure>')
 def wide(m):
     n,alt,title,text=(m.group(1).split('|')+['',''])[:4]
     if not film_there(n): return ''
     return (f'<section class="wide plastic"><video data-play data-poster="{poster(n)}" muted loop playsinline controls preload="none" width="1280" height="720" aria-label="{alt}"><source src="media/films/{n}.mp4" type="video/mp4"></video>'
-            f'<div class="say3"><h2>{title}</h2><p>{text} <span class="dim">Computer picture from a calculation. Not filmed, not a test.</span></p></div></section>')
+            f'<div class="say3"><h2>{title}</h2><p>{text} <span class="dim">{made(n)}</span></p></div></section>')
 def parts(m):
     of,main=m.group(1).split('|'); main=main.split()
     js=lambda t: re.sub(r"\\(.)",r"\1",t)
-    all_={i:(js(n),js(w)) for i,n,w in re.findall(r"^\s*"+of[0].upper()+r"\('(\w+)', '((?:[^'\\]|\\.)*)', '((?:[^'\\]|\\.)*)'",open(S+'scene/src/pieces.js').read(),re.M)}
+    all_={i:(js(n),js(w)) for i,n,w in re.findall(r"^\s*"+of[0].upper()+r"\('(\w+)', '((?:[^'\\]|\\.)*)', '((?:[^'\\]|\\.)*)'",open(bundle.X+'scene/src/pieces.js').read(),re.M)}
     assert all(i in all_ for i in main), (of,main,list(all_))
     b=lambda i:f'<button type="button" data-id="{i}" data-what="{all_[i][1]}" aria-pressed="false"{"" if i in main else " hidden"}>{all_[i][0]}</button>'
     return ''.join(map(b,main+[i for i in all_ if i not in main]))+f'<button class="more" type="button" aria-expanded="false">All {len(all_)} parts</button>'
 def loop(m):
     n,end=m.group(1),' data-once' if m.group(2) else ' loop'
-    small=f' data-small="media/films/{n}_small.mp4"' if film_there(n+'_small') else ''
+    small=' data-wide' if m.group(3) else f' data-small="media/films/{n}_small.mp4"' if film_there(n+'_small') else ''
     return f'<video class="bg" data-src="media/films/{n}.mp4"{small} muted{end} playsinline preload="none" aria-hidden="true" tabindex="-1"></video><button class="btn hush" type="button" hidden>Pause</button>' if film_there(n) else ''
 if any(map(film_there,FILMS)):
     NAV.insert(2,('films','Films')); FLOW.insert(3,('films','Watch it work','Every step of a mission as a short film, made by the computer.'))
@@ -138,7 +142,7 @@ def page(name):
     src=open(f'{W}/pages/{name}.html').read()
     meta=dict(re.findall(r'^@(\w+) (.*)$',src,re.M)); body=re.sub(r'^@\w+ .*\n','',src,flags=re.M)
     body=re.sub(r'<!--(if|unless) ([\w -]+?)-->(.*?)<!--fi-->',lambda m:m.group(3) if any(map(film_there,m.group(2).split()))==(m.group(1)=='if') else '',body,flags=re.S)
-    body=re.sub(r'<!--pic (.*?)-->',pic,body); body=re.sub(r'<!--shot (.*?)-->',shot,body); body=re.sub(r'<!--film (.*?)-->',film,body); body=re.sub(r'<!--loop ([\w-]+)( once)?-->',loop,body); body=re.sub(r'<!--wide (.*?)-->',wide,body); body=re.sub(r'<!--parts (.*?)-->',parts,body)
+    body=re.sub(r'<!--pic (.*?)-->',pic,body); body=re.sub(r'<!--shot (.*?)-->',shot,body); body=re.sub(r'<!--film (.*?)-->',film,body); body=re.sub(r'<!--loop ([\w-]+)( once)?( wide)?-->',loop,body); body=re.sub(r'<!--wide (.*?)-->',wide,body); body=re.sub(r'<!--parts (.*?)-->',parts,body)
     body=re.sub(r'\{\{=(\w+)\}\}',lambda m:FACT[m.group(1)],body)
     body=re.sub(r'\{\{(.*?)\}\}',lambda m:next((f for f in m.group(1).split(',') if have(f)),m.group(1).split(',')[-1]),body)
     body=tables.fill(body)
@@ -146,7 +150,7 @@ def page(name):
     nav=''.join(f'<li><a href="{n}.html"{cur(n)}>{t}</a></li>' for n,t in NAV)
     at=[f[0] for f in FLOW]; nx=FLOW[(at.index(name)+1)%len(FLOW)] if name in at else FLOW[at.index('proof')]   # a page outside the round leads to Proof
     ftxt=nx[2] or 'Back to the beginning.'
-    tit='GrappStar' if name=='index' else meta['title']+', GrappStar'
+    tit='GrappStar, a student project: an anchor that a stuck rover throws for itself' if name=='index' else meta['title']+', GrappStar'
     html=f'''<!DOCTYPE html>
 <html lang="en" class="nojs">
 <head>

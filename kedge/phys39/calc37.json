@@ -17,36 +17,36 @@
    "overlap_at_4deg_mm3": 37.76,
    "lever_eff_mm": 14.43,
    "lever_range_mm": [
-    8.0,
-    17.7
+    7.9,
+    17.6
    ],
    "radius_range_mm": [
     9.7,
-    18.4
+    18.3
    ],
    "contact_area_mm2": 48.2,
    "Int_t_dA_mm3": 619.5,
    "t_max_mm": 17.78,
    "patch_x": [
     38.3,
-    44.8
+    44.7
    ],
    "patch_y": [
     13.5,
     19.0
    ],
    "patch_z": [
-    -5.2,
-    3.1
+    -5.3,
+    2.9
    ]
   },
   "v37": {
    "wedge_3to4deg_mm3": 9.99,
    "overlap_at_4deg_mm3": 33.87,
-   "lever_eff_mm": 14.65,
+   "lever_eff_mm": 14.6,
    "lever_range_mm": [
     8.7,
-    17.7
+    17.6
    ],
    "radius_range_mm": [
     11.4,
@@ -64,7 +64,7 @@
     18.8
    ],
    "patch_z": [
-    -3.7,
+    -4.0,
     2.6
    ]
   }
@@ -108,42 +108,42 @@
    "55N": {
     "stop_N": 145.0,
     "stop_vec_N": [
-     115.6,
-     -87.1
+     116.0,
+     -87.4
     ],
     "pivot_reaction_on_axle_N": [
-     102.1,
-     -105.8
+     102.5,
+     -106.1
     ],
     "pivot_reaction_N": 147.0,
     "mean_pressure_MPa": 3.7,
     "peak_pressure_MPa": 4.5
    },
    "75N": {
-    "stop_N": 197.0,
+    "stop_N": 198.0,
     "stop_vec_N": [
-     157.6,
-     -118.8
+     158.1,
+     -119.2
     ],
     "pivot_reaction_on_axle_N": [
-     139.2,
-     -144.3
+     139.7,
+     -144.7
     ],
-    "pivot_reaction_N": 200.0,
-    "mean_pressure_MPa": 5.0,
+    "pivot_reaction_N": 201.0,
+    "mean_pressure_MPa": 5.1,
     "peak_pressure_MPa": 6.1
    }
   }
  },
  "stresses_75N_and_landing": {
   "arm horn root bending (in layers)": {
-   "M_Nmm": 1409,
+   "M_Nmm": 1406,
    "sigma_MPa": 28.8,
    "SF": 2.8
   },
   "stop face contact, arm and lobe (compression)": {
    "peak_MPa": 6.1,
-   "mean_MPa": 5.0,
+   "mean_MPa": 5.1,
    "SF_vs_80": 13.1
   },
   "frame lobe root (bending along y, in the x-y layers)": {
@@ -152,16 +152,16 @@
    "SF": 33.0
   },
   "coupler bending, held both sides (in layers)": {
-   "R_axle_N": 200,
+   "R_axle_N": 201,
    "inner_journal_N": 99,
    "cap_bore_N": 102,
-   "M_max_Nmm": 435,
+   "M_max_Nmm": 436,
    "sigma_MPa": 6.1,
-   "SF": 13.2
+   "SF": 13.1
   },
   "cap bore bearing (layers in x-z, in-plane)": {
-   "p_MPa": 7.9,
-   "SF_vs_80": 10.1
+   "p_MPa": 8.0,
+   "SF_vs_80": 10.0
   },
   "rail journal (2.0) + U-slot journal (5.0) bearing": {
    "p_MPa": 1.6

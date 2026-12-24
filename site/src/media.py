@@ -9,10 +9,10 @@ OUT = os.path.join(os.path.dirname(HERE), 'media')
 IN = os.path.join(os.path.dirname(os.path.dirname(HERE)), 'docs', 'media')
 # picture in docs/media : (name on the site, width, quality)
 PICTURES = {
-    'hero': ('photo-hero', 1920, 80), 'hero_tall': ('photo-hero-tall', 1080, 78), 'dart_studio': ('photo-dart', 1920, 90), 'dart_cut': ('photo-cut', 1920, 86), 'flight': ('photo-flight', 1920, 82),
-    'launcher': ('photo-launcher', 1920, 80), 'launcher_night': ('photo-night', 1800, 84), 'rover_hero': ('photo-rover', 1920, 80), 'drill_macro': ('photo-earth', 1800, 80),
+    'hero': ('photo-hero', 2560, 78), 'hero_tall': ('photo-hero-tall', 1080, 78), 'dart_cut': ('photo-cut', 1920, 86), 'flight': ('photo-flight', 1920, 82),
+    'launcher_tall': ('photo-launcher-tall', 1080, 80), 'dart_table': ('photo-parts', 1920, 82), 'ribs': ('photo-ribs', 1240, 74), 'launcher_night': ('photo-night', 1800, 84), 'rover_hero': ('photo-rover', 1920, 80), 'drill_macro': ('photo-earth', 1800, 80),
     'winch': ('photo-winch', 1600, 80), 'next_ways': ('next-ways', 1200, 84),
-    'garden_pull': ('first-garden', 1200, 78), 'table_test': ('first-table', 1200, 78), 'cart_sand': ('first-cart', 1200, 78),      # the first tests, page Next: a drawing stands there until they come
+    'garden_pull': ('first-garden', 1200, 78), 'cart_sand': ('first-cart', 1200, 78),      # the first tests, page Next: a drawing stands there until they come
 }
 # pictures without a background, cut to what is in them: they lie on any colour
 CUTOUTS = {'dart_cutout': ('cut-dart', 1400, 82)}
@@ -81,10 +81,10 @@ def ffmpeg(files, filters, out, *more):
     subprocess.run(['nice', '-n', '10', 'ffmpeg', '-hide_banner', '-loglevel', 'error', '-y', *[x for f in files for x in ('-i', f)], '-filter_complex', chain, '-map', '[v]', *more, out], check=True)
 
 
-def h264(files, filters, out, limit, sound=False):
+def h264(files, filters, out, limit, sound=False, first=26):
     new = out + '.new.mp4'                             # the old film stays until the new one is whole
-    for crf in (25, 27, 29, 31, 33):
-        ffmpeg(files, filters, new, *(['-map', '0:a?', '-c:a', 'aac', '-b:a', '80k'] if sound and len(files) == 1 else []), '-c:v', 'libx264', '-preset', 'slow', '-threads', '2', '-crf', str(crf), '-pix_fmt', 'yuv420p', '-movflags', '+faststart')
+    for crf in (c for c in (26, 27, 28, 30, 32) if c >= first):
+        ffmpeg(files, filters, new, *(['-map', '0:a?', '-c:a', 'aac', '-b:a', '80k'] if sound and len(files) == 1 else []), '-c:v', 'libx264', '-preset', 'veryslow', '-threads', '4', '-crf', str(crf), '-pix_fmt', 'yuv420p', '-movflags', '+faststart')
         if os.path.getsize(new) < limit:
             break
     os.replace(new, out)
@@ -95,7 +95,7 @@ os.makedirs(f'{OUT}/films', exist_ok=True)
 for name in FILMS:
     src, b = source(name), f'{OUT}/films/{name}.mp4'
     if src and any(newer(f, b) for f in src) and name in SHOWN:
-        h264(src, "scale=854:-2" if name == 'cut60' else "scale=1280:-2", b, 2_100_000 if name == 'cut60' else LIMIT, sound=True)      # the long one a little smaller: a host advises to stay under 50 MB in all
+        h264(src, "scale=854:-2" if name in ('cut60', 'turn_launcher') else "scale=1280:-2", b, 2_900_000 if name == 'cut60' else 1_900_000 if name == 'cut15' else 600_000 if name == 'turn_launcher' else LIMIT, sound=True)      # the long one a little smaller: a host advises to stay under 50 MB in all
         j, k = f'{IN}/film/{SECOND.get(name, name)}.jpg', f'{OUT}/films/{name}.jpg'
         if name == 'turn_launcher':                                         # the launcher page shows media/launcher.webp first, so no still here (the site has a limit of 250 files)
             continue
@@ -113,8 +113,8 @@ for name, (film, box, circle) in HEADS.items():
     if not src or not any(newer(f, b) for f in src):
         continue
     cut = 'crop=%d:%d:%d:%d,' % box if box else ''
-    h264(src, cut + "scale=1600:-2", b, 2_300_000)
-    h264(src, cut + "scale=960:-2", b.replace('.mp4', '_small.mp4'), 800_000)
+    h264(src, cut + "scale=1600:-2", b, 2_300_000, first=28)           # behind words and a shade
+    if name != 'head-launcher': h264(src, cut + "scale=960:-2", b.replace('.mp4', '_small.mp4'), 800_000)
     at, png = 0 if circle else FILMS[film] - 1, f'{OUT}/films/{name}.png'
     ffmpeg(src, f"{cut}select=eq(n\\,{at})", png, '-frames:v', '1')
     im = Image.open(png).convert('RGB')

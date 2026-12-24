@@ -9,6 +9,7 @@
 | Number | From |
 |---|---|
 | Pull, wheels sunk to the middle | [RULES](../RULES.md) step 1, drag as in `tree.py`. Range = 10 to 90 of 100. The push of the wheels: the rule of the [wheel calculator](../../wheels_first/one_page/SOURCES.md) |
+| "Careful" pull | 0.6 of the weight, two numbers of others: [PULL_TO_WEIGHT](../../../report/PULL_TO_WEIGHT.md). It is only said, the colours use the whole range, and 0.6 lies inside |
 | Pull, belly on the ground | "wheels dead" of `which_ground/pull.py`. **That the belly counts like dead wheels is our own step, nobody has a sum for it** |
 | Pull, only slipping | rolling share 0.05 to 0.2 of `dig.py`, less the wheels' push |
 | Other ground than dry sand | **no number for the pull.** The one of dry sand stands in, the page says so |

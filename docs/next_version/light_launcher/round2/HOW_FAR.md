@@ -2,11 +2,13 @@
 
 24 December 2026. One page of sums by two teams: the light launcher team and the system team. **Everything is calculated or guessed. Nothing was built, thrown or pulled.** Dry loose sand, level ground, wheels turning slowly.
 
+> **Corrected on 24 December: far too kind to the landing.** The old page said "all together about half". By a [newer sum in 3D](../../scoop_tips/THROWN.md) today's 104 g scoop holds after only **12 to 17 of 100 throws**, so of 100 missions with a 3 kg rover **about 10** work, not 54. The tables below say what happens **after** the scoop has dug in. Laid down by hand before the crossing: about 76 of 100.
+
 ## The answer
 
 1. **As a help for real stuck rovers: no thrown scoop as the next machine; whether set-before is better is open, the hand test decides (System team, 24 December).** Setting a screw *before* the crossing is lighter, throws nothing, and can be tested by its own pull. But new sums say a 2 to 5 kg rover is mostly too light to push the screw into settled soil ([MACHINE.md](../../set_before/machine/MACHINE.md)). A person with a rope is better wherever a person can stand.
 2. **If the thrown scoop is still built, as the idea this project began with: 3.0 m.** It is the smallest throw that still leaves enough way when two things go wrong at once: a short throw and slow digging. More throw brings almost nothing. The new drawing is this one.
-3. **One number decides more than the throw:** how hard the stuck rover must be pulled, divided by its weight (the *wheel share*). Nobody has measured it. **So the wheel test comes first.**
+3. **One number decides more than the throw:** how hard the stuck rover must be pulled, divided by its weight (the *wheel share*). Nobody has measured it. Our middle guess is 0.3, two numbers of others say about 0.6 ([PULL_TO_WEIGHT](../../../report/PULL_TO_WEIGHT.md)). **So the wheel test comes first.**
 
 ## Four throws, same launcher, 104 g scoop
 
@@ -50,6 +52,9 @@ Of 100 sands and throws, both drag sums count half. The scoop drags until it hol
 | 0.3, 3 kg | 68 (61) | 84 (81) | **86 (86)** | 86 (86) |
 | 0.5, 3 kg | 54 (45) | 72 (57) | **81 (68)** | 81 (68) |
 | 0.5, 5 kg | 44 (27) | 51 (33) | **68 (47)** | 68 (48) |
+| **0.6, careful,** 3 kg | 51 (43) | 67 (49) | **77 (67)** | 77 (67) |
+
+At 0.6 a 5 kg rover needs 35 N. The winch gives 30, so it does not come out ([careful.txt](../../which_ground/careful.txt)). The 3.0 m stay the right throw.
 
 - **Counted once more on 24 December with a new sum for a steep line** (`steep.py`, `steep.txt`, first team's drag sum only). A dug-in scoop keeps its whole hold up to 12 degrees, 0.83 at 17, 0.66 at 22, 0.43 at 31, a quarter at 45. Our older numbers came from a lighter scoop: too strict for flat lines, too kind for steep ones. **No answer changes.** Most places move by 3 or less. The biggest changes: 5 kg at 0.5, 3.0 m, harsh: 45, not 35. 2 kg at 0.5, 2.1 m, harsh: 61, not 69. So 2.1 m looks a little worse than before, 3.0 m a little better. The table above keeps the old numbers.
 - **Nearer than 40 cm to the scoop the rover should never come:** there the line is steeper than 17 degrees.
@@ -61,7 +66,7 @@ Of 100 sands and throws, both drag sums count half. The scoop drags until it hol
 - **Light scoop, 69 g:** the same up to 3 kg at 0.3. Worse for 5 kg (73 at 3.0 m) and at 0.5 (67 for 3 kg).
 - **Other shape, 104 g:** steeper blades were tried. 33 degrees holds more in the good sands but skates in more of them: 80 for 3 kg at 0.3, 62 at 0.5. 37 degrees: about 50. **The present 28 degrees stays.**
 - **About 15 of 100 sands never hold it, at any throw.**
-- **This is not the chance of a rescue.** The scoop must also land right (about 78 of 100 in a simulation on hard ground), the line must run free and the nose must stay whole (I guess 90 of 100 each). **All together about half,** and only if the wheel share is about 0.5 or less.
+- **This is not the chance of a rescue.** The scoop must also land so that it digs in, the line must run free and the nose must stay whole (I guess 90 of 100 each). **New, of 100 missions, 3 kg rover, wheel share 0.3 and 0.5** ([missions.txt](../../scoop_tips/missions.txt)): today's scoop **9 to 13**, with 75 g of coins on it 25 to 40, as a flat V with a heavy nose 49 to 66 (not drawn, 190 g, flies 2.4 m instead of 3.0). Laid down by hand 76. (Old and wrong: 78 of 100 land right, all together about half.)
 - **Uphill 15 degrees: nothing.** The rover needs about twice as much and the scoop holds a third less.
 
 ## Against the other two

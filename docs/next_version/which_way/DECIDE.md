@@ -25,9 +25,11 @@ One page for the owner of a small rover: [DECIDE.pdf](DECIDE.pdf). 24 December 2
 | | turning leaves about half of the push | measured by others | [TURNING](../drill_bite/turning/TURNING.md) | |
 | 7 Everything else | no job where the dart is best for pulling | one list, one judge | [WHERE_THE_DART](WHERE_THE_DART.md) | |
 
-**The 32 counts the scoop thrown and laid out together.** Laid out by hand needs no letter and no launcher, so on this page all 32 count for it.
+**The 32 are a scoop laid out by hand.** It needs no letter and no launcher. A thrown one is out: today's light scoop holds after only 12 to 17 of 100 throws, calculated ([THROWN](../scoop_tips/THROWN.md)).
 
 **The ends of 3 and the ends of 4 to 6 count different things:** crossings there, imagined places here. Do not add or compare them.
+
+**Careful: all shares of 100 stand on a middle of about 0.4 of the weight for turning wheels.** Two numbers of others say about 0.6 ([PULL_TO_WEIGHT](../../report/PULL_TO_WEIGHT.md)). Then "no machine" comes out in 80 of 100 at 3 kg and not in 58, the scoop in 15 and not in 32, the small screw in 5 and not in 10. At 5 kg it is 98 and not 76 (last lines of [one_rule.txt](one_rule.txt)). The order of the questions stays.
 
 **Weak points:** the order of the questions is one person's judgement. "Over about 3 kg" is a line drawn through a slope: 58 of 100 at 3 kg, 76 at 5. Nobody outside the project has tried the page. **Best check: give it to somebody with a small rover and watch where they stop reading.**
 

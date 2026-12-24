@@ -1,5 +1,5 @@
 """Second version of the field: real trees in two depths with haze, a plain stand-in rover, soft ground with wheel tracks under it, the line on the rover.
-The rover has the size of the one in the moving model of the website (site/scene/src/rover.js); it is only a stand-in, not a design."""
+The rover has the size of the one in the moving model of the website (site_sources/scene/src/rover.js); it is only a stand-in, not a design."""
 import math, json, os
 import numpy as np, bpy
 from mathutils import Matrix
@@ -9,7 +9,7 @@ from gs_models import obj, mesh, tube
 from mission import T, Rot
 
 MIDY, TRACK, R_, AXLES = 68.0, 208.0, 72.0, (-268.0, -88.0, 92.0)  # its middle beside the launcher's main shaft, half the track, wheel radius, places of the axles
-SINK, DECK = 7.0, 142.0                                           # the wheels stand this deep in the loose soil; the deck above the lowest point of the wheels (site/scene/src/rover.js: DECK)
+SINK, DECK = 7.0, 142.0                                           # the wheels stand this deep in the loose soil; the deck above the lowest point of the wheels (site_sources/scene/src/rover.js: DECK)
 LIFT = DECK - SINK                                                # so much higher than on the ground stands the launcher (mm)
 
 
@@ -326,4 +326,4 @@ class Higher:
         r = s.m.rope(t); q = r + [0, 0, LIFT]; b = (s.dart(t) @ s.END)[:3]; a = math.atan2(q[33, 2] - b[2], b[0] - q[33, 0]); k = s.m.rope(float(np.interp(a, s.ang, s.ta))) if a < s.ang[-1] else r; k = k if a < s.ang[-1] else s.m.rope(float(s.ta[-1])); dx = s.m.joints(t)["rover"] - s.m.joints(float(s.ta[-1]))["rover"]; q[25:34] = k[25:34] + [dx, 0, LIFT]; u = np.linspace(0, 1, len(q) - 33)[:, None]; q[33:] = q[33] * (1 - u) + b * u; return q
 
 
-def write_json(path): json.dump(dict(what="stand-in rover of the films, same as site/scene/src/rover.js; millimetres, x forward, 0 is under the launcher's main shaft", deck=DECK, deck_x=[-344, 158], deck_y=[MIDY - 158, MIDY + 158], body_x=[-352, 196], wheel_radius=R_, wheel_width=52, axles=AXLES, half_track=TRACK, middle_y=MIDY), open(path, "w"), indent=1)
+def write_json(path): json.dump(dict(what="stand-in rover of the films, same as site_sources/scene/src/rover.js; millimetres, x forward, 0 is under the launcher's main shaft", deck=DECK, deck_x=[-344, 158], deck_y=[MIDY - 158, MIDY + 158], body_x=[-352, 196], wheel_radius=R_, wheel_width=52, axles=AXLES, half_track=TRACK, middle_y=MIDY), open(path, "w"), indent=1)

@@ -113,15 +113,15 @@ P1 = f"""<h1>Three electronics evenings</h1>
       ["<b>C</b>", "<b>The soldering</b>, page 4", "iron, one converter, one spare motor, meter", "yes", "yes, with fuse", "2 to 3 hours", "a motor turns through your joints"])}
 <p><b>Afterwards: evening D</b>, the motor that stops by itself. Its page: <code>firmware/set_before/EVENING_D.pdf</code>.</p>
 <h2>First, once: the newest files (Jetson on the home WiFi)</h2>
-<p>{c("Lines like this")} go into the Terminal, on the Jetson's own monitor. One line, Enter, wait until the {c("$")} comes back.</p>
+<p>{c("Lines like this")} go into the Terminal, on the Jetson's own monitor. It opens with Ctrl + Alt + T. One line, Enter, wait until the {c("$")} comes back.</p>
 <pre>wget -nv -O- https://raw.githubusercontent.com/HarryHYu/GrappStar/\\
 dart-v1/scripts/get.sh | bash -s jetson</pre>
-<p><b>Good:</b> at the end it says <b>DONE</b>. It broke in the middle: the same again, it goes on where it stopped.</p>
+<p><b>Good:</b> at the end it says <b>DONE</b>. (The {c(chr(92))} at the end of the first row: type it, no blank after it.) It broke in the middle: the same again, it goes on where it stopped.</p>
 {rows(["You see", "Do this"],
       ["<b>unable to resolve host</b>", "No internet. Join the home WiFi, then the same again. No WiFi today: steps 1 and 2 of evening A work without it."],
       ["<b>cannot verify</b> ... <b>certificate</b>", "The Jetson's clock is wrong. On the WiFi it sets itself in a few minutes. Then the same again."],
-      ["<b>a file was changed here</b>", f"Type {c('cd ~/GrappStar && git stash')}, then the same again."],
-      ["<b>this folder is on another branch</b>, or it runs for more than 20 minutes", f"Your copy is an old one. {c('Ctrl')} and {c('C')}, then page 5, part 2."],
+      ["<b>a file was changed here</b>", "Type the line it names (it begins with mv), then the same again. Your folder goes aside, nothing is lost."],
+      ["<b>this folder is on another branch</b>, or it runs for more than 20 minutes", f"Your copy is an old one. {c('Ctrl')} and {c('C')}, then the line it names, or page 5, part 2."],
       ["<b>something else</b>", "Photo of the screen for whoever helps you. Go on with evening A, steps 1 and 2."])}
 <h2>Rules for all three</h2>
 <ul>
@@ -206,7 +206,7 @@ In the window DART is no longer red, with the webcam's picture beside it. Close 
 <h2>The most likely faults</h2>
 {rows(["You see", "Do this"],
       ["<b>no /dev/ttyACM</b>", "Another USB socket of the Jetson, wait 5 seconds, line 1 again. Another number, like ttyACM1: type that number in line 2."],
-      ["<b>Permission denied</b>", f"{c('sudo usermod -aG dialout $USER')}, your password (you do not see it while you type), then restart the Jetson."],
+      ["<b>Permission denied</b>", f"{c('sudo adduser $USER dialout')}, your password (you do not see it while you type), then restart the Jetson."],
       ["<b>it opens, but h gives nothing</b>", f"{c('Ctrl')} and {c(']')}. Cable out, in again, wait 5 seconds, both lines again. Still nothing: the program is not on it, page 5 again."],
       ["<b>KEDGE not found</b>, no WiFi KEDGE", "Cable out. Antenna clicked on? Count to 10, cable in, wait 10 seconds, the same line again. Phone and Jetson within 2 m."],
       ["<b>the Jetson cannot reach the board, or has no internet afterwards</b>", f"{c('bash setup/field.sh status')} shows which WiFi it is on. {c('field')} goes to the board, {c('home')} goes back."])}
@@ -284,7 +284,7 @@ code{white-space:nowrap}pre,code{font-family:'Liberation Mono';font-size:.94em}p
 .fetch{display:flex;justify-content:space-between;gap:1.5mm;margin:1mm 0}.fetch div{flex:1;text-align:center;font-size:.86em;line-height:1.15}.fetch>div>b,.fetch>div>span{display:block}.pic{width:100%;max-height:var(--p);font-family:'Liberation Sans'}
 .wide{width:100%;height:33mm;font-family:'Liberation Sans'}.stop{border:.7mm solid #000;padding:1.2mm 2mm;margin-top:1.5mm}.foot{position:absolute;bottom:5mm;left:12mm;right:12mm;font-size:8pt;display:flex;justify-content:space-between}"""
 
-LOOK = [("9.2pt", "1mm", "17mm"), ("8.9pt", ".7mm", "11mm"), ("9.2pt", "1.4mm", "13mm"), ("9.2pt", "1.3mm", "12.5mm"), ("9.4pt", "1.5mm", "12mm")]
+LOOK = [("8.9pt", ".7mm", "17mm"), ("8.9pt", ".7mm", "11mm"), ("9.2pt", "1.4mm", "13mm"), ("9.2pt", "1.3mm", "12.5mm"), ("9.4pt", "1.5mm", "12mm")]
 
 
 def build():

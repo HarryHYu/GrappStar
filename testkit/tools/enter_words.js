@@ -250,10 +250,10 @@ const TESTS = {
     kilos: "No pull here. Never drop the big scoop, never throw one.",
     name: "Ten drops of the small scoop", q: "Does its nose come down first?", now: "Possible when the small scoop is printed and there is dry or loose ground.", time: "10 minutes", unit: "drops",
     setup: ["ground"], setupHelp: "Tape 3 screws M3 x 8 flat on the blade near the nose, 3 more at the line end. Nose wrapped twice with tape.",
-    steps: ["Only on dry sand, or on soil that you loosened 5 cm deep.", "Hold it at arm's length, 1 m above the ground, feet well back. Each time another way up. Let go, do not help it.", "Yes: the nose touches the ground, and the screws on the nose look up or sideways.", "Look at the front of the blade after every drop: a crack ends the test."],
+    steps: ["Only on dry sand, or on soil that you loosened 5 cm deep.", "Hold it at arm's length, 1 m above the ground, feet well back. Each time another way up. Let go, do not help it.", "Yes: the nose touches the ground, and the screws on the nose look up or sideways.", "Look at the front of the blade after every drop: a crack ends the test.", "8 or more of 10: passed. 5 or fewer: dead. 6 or 7: ten more, and 15 of all 20 must be a yes."],
     safe: ["Glasses on. Closed shoes, nobody else within 2 m."],
     spoils: ["I threw it or helped it", "It hit my foot or a stick"],
-    rows: [["Drop", {}, m => { const g = m.filter(r => r.left_out !== "yes"); return g.length >= 10 && g.slice(0, 10).filter(r => r.nose === "yes").length === P.SMALL.drop_again ? 20 : 10; }]],
+    rows: [["Drop", {}, m => { const g = m.filter(r => r.left_out !== "yes"); return g.length >= 10 && (k => k > P.SMALL.drop_dead && k < P.SMALL.drop_pass)(g.slice(0, 10).filter(r => r.nose === "yes").length) ? 20 : 10; }]],
     flow: [{ num: "guess", q: () => ["Your own guess first", "In how many of 10 drops does the nose come down first? Then you see ours."], when: v => !v._guessed },
       { do: v => ({ title: "Drop " + v.nr, lines: ["1 m high, arm's length. Another way up than before.", "Let go. Do not help it."], stop: "Feet well back. A crack in the blade ends the test.", done: "It lies there" }) },
       { pick: "nose", q: "Is the nose on the ground, its screws up or sideways?" }]

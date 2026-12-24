@@ -81,7 +81,7 @@ SMALL = dict(cup=dict(scoop=(160, 90, 220), plough=(155, 80, 210), plate=(240, 1
              # the first hour, twelve tries (docs/next_version/set_before/machine/FIRST_HOUR.md): how deep we expect it, by push and hole. first: tries of each kind, more: the ten more, pass: 8 of them
              hour_depth_cm={"0.6|no": 2.4, "0.9|no": 3.6, "1.5|no": 5.2, "0.9|yes": None}, hour_stop_kg=3, hour_low_kg=1.5, hour_first=3, hour_more=10, hour_pass=8, hour_turn_g=200,
              # ten drops of the small scoop (docs/next_version/one_scoop/TEST_SHEET.md) and the wheel test at the table (docs/next_version/wheel_test/WHEEL_TEST_SHEET.pdf): grams best, low, high in salt
-             drop_n=10, drop_guess=7, drop_dead=5, drop_again=6, wheel=dict(blocked=(340, 215, 600), turning=(170, 70, 310)), wheel_n=8, wheel_clear=7, wheel_two=2.0, wheel_low=1.2, wheel_more=1.6, wheel_stop_g=650, wheel_g=185, wheel_thread_g=85, wheel_share=(0.35, 0.5, 0.7),
+             drop_n=10, drop_guess=7, drop_dead=5, drop_pass=8, drop_all=15, wheel=dict(blocked=(340, 215, 600), turning=(170, 70, 310)), wheel_n=8, wheel_clear=7, wheel_two=2.0, wheel_low=1.2, wheel_more=1.6, wheel_stop_g=650, wheel_g=185, wheel_thread_g=85, wheel_share=(0.35, 0.5, 0.7),
              # the hand winch and the stuck cart, highest pull in kg: best, low, high (docs/next_version/winch_rescue/WINCH_RESCUE.pdf). floor: a guess
              winch=dict(tied=None, floor=(0.5, 0, 0.5), free=(1, 0.3, 2), locked=(2.7, 2, 4.5), other=(1, 0.3, 2)), winch_out_cm=40, winch_slip_cm=10, winch_tied_cm=1, winch_n=5, winch_yes=0.8, winch_no=0.4,
              winch_stop_kg=dict(tied=2.5, floor=5, free=5, locked=5, other=5))
@@ -622,12 +622,12 @@ def do_s5(rows, t0):
 
 
 def do_s6(rows):
-    """Ten drops of the small scoop. 5 or fewer: dead. 6: ten more. The sheet does not say how many of the second ten are needed."""
+    """Ten drops of the small scoop. 8 or more: passed. 5 or fewer: dead. 6 or 7: ten more, and 15 of all 20 must be a yes (rule of 24 December 2026, before any drop)."""
     S, g = SMALL, sorted(use(rows), key=lambda q: q.get("nr", 0))
     x = [q["nose"] == "yes" for q in g]
     k, n = sum(x[:S["drop_n"]]), len(x)
     return dict(n=n, k=sum(x), first=k, guess=next((q["guess"] for q in g if "guess" in q), None), date=dates(g) if g else "",
-                verdict="few" if n < S["drop_n"] else "dead" if k <= S["drop_dead"] else "again" if k == S["drop_again"] and n < 2 * S["drop_n"] else "open" if k == S["drop_again"] else "passed")
+                verdict="few" if n < S["drop_n"] else "dead" if k <= S["drop_dead"] else "passed" if k >= S["drop_pass"] else "again" if n < 2 * S["drop_n"] else "passed" if sum(x[:2 * S["drop_n"]]) >= S["drop_all"] else "dead")
 
 
 def do_s7(rows):
@@ -1174,7 +1174,7 @@ def small_report(R):
 HOUR = dict(few="Not all twelve tries are there yet.", ten="Two of three held: ten more with that push.", go="8 of 10 or more held it: go on.", cannot="Under 8 of 10: a rover of that size cannot set this screw in this soil.", hole="8 of 10 or more with the hole: \"hole first\" is worth a drawing.",
             nohole="Under 8 of 10 with the hole: not worth a drawing.", drop="A rover of 3 kg cannot set this screw in this soil, and the hole does not help: drop the small screw, and this machine with it.",
             wheel="At 0.9 kg most pulls lie between 1.5 and 2.5 kg: do the wheel test first. With the hole it did not hold either: drop the small screw, and this machine with it.", mixed="The three pulls at 0.9 kg lie in three classes, the sheet has no rule for that. With the hole it did not hold: drop the small screw.")
-DROPS = dict(few="Fewer than ten drops yet.", dead="5 or fewer: dead. Do not print the big one.", again="6: do ten more.", open="6 of the first ten. The sheet does not say how many of the second ten are needed. Send the numbers.", passed="Passed. Then the big scoop.")
+DROPS = dict(few="Fewer than ten drops yet.", dead="Dead. Do not print the big one.", again="6 or 7 of 10: ten more, and 15 of all 20 must be a yes.", passed="Passed. Then the big scoop.")
 WHEELS = dict(few="Fewer than eight whole rounds yet.", over="Rounds with 650 g or more are not in the sum. Send the numbers.", low="Turning does not help much. We were wrong.", two="Turning wheels really help, as much as an anchor twice as strong. First rule of every rescue.", helps="Turning wheels really help.",
               more="Not shown. Do eight more rounds on another day.", open="Not shown. Either it helps little, or the pulls scatter too much.")
 

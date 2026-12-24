@@ -560,7 +560,7 @@ const JUDGE = {
   },
   S6(A) {
     const o = A.R.S6; if (!o.n) return null;
-    return { n: o.n, more: ["It does not show how much the scoop holds. That comes from the pulls."], stop: [], verdict: "", facts: [], big: { few: "Go on to ten drops.", dead: "Nose first in only " + o.first + " of 10. This scoop is dead: do not print the big one.", again: "6 of 10. Do ten more drops.", open: "6 of the first ten, " + (o.k - o.first) + " of the others. The sheet does not say how many of the second ten are needed: send the numbers in the chat.", passed: "Passed: nose first in " + o.first + " of 10. Then print the big scoop." }[o.verdict],
+    return { n: o.n, more: ["It does not show how much the scoop holds. That comes from the pulls."], stop: [], verdict: "", facts: [], big: { few: "Go on to ten drops.", dead: "Nose first in only " + (o.first > P.SMALL.drop_dead ? o.k + " of " + o.n + ", 15 of 20 were needed" : o.first + " of 10") + ". This scoop is dead: do not print the big one.", again: o.first + " of the first 10. Ten more drops, and 15 of all 20 must be a yes.", passed: "Passed: nose first in " + (o.first >= P.SMALL.drop_pass ? o.first + " of 10" : o.k + " of " + o.n) + ". Then print the big scoop." }[o.verdict],
       say: "Nose first in " + o.k + " of " + o.n + ". " + (o.guess === null ? "Type your own guess, then you see ours." : "You guessed " + o.guess + " of 10. We had predicted " + P.SMALL.drop_guess + " of 10."), row: ["nose first " + o.k + " of " + o.n, o.guess === null ? "after your guess" : P.SMALL.drop_guess + " of 10"] };
   },
   S7(A, ctx, b) {

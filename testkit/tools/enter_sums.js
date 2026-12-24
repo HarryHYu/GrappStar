@@ -464,7 +464,7 @@ function doS5(rows, t0) {
 }
 function doS6(rows) {
   const S = P.SMALL, g = use(rows).slice().sort((a, b) => (a.nr || 0) - (b.nr || 0)), x = g.map(q => q.nose === "yes"), k = x.slice(0, S.drop_n).filter(Boolean).length, n = x.length;
-  return { n, k: x.filter(Boolean).length, first: k, guess: firstGuess(g), date: g.length ? dates(g) : "", verdict: n < S.drop_n ? "few" : k <= S.drop_dead ? "dead" : k === S.drop_again ? n < 2 * S.drop_n ? "again" : "open" : "passed" };
+  return { n, k: x.filter(Boolean).length, first: k, guess: firstGuess(g), date: g.length ? dates(g) : "", verdict: n < S.drop_n ? "few" : k <= S.drop_dead ? "dead" : k >= S.drop_pass ? "passed" : n < 2 * S.drop_n ? "again" : x.slice(0, 2 * S.drop_n).filter(Boolean).length >= S.drop_all ? "passed" : "dead" };
 }
 function doS7(rows) {
   const S = P.SMALL, spoiled = new Set(rows.filter(q => q.left_out === "yes").map(q => q.material + "|" + q.round));

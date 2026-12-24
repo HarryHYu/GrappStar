@@ -525,7 +525,7 @@ def test_the_first_hour(tmp_path, a, b, c, want):
     assert small(tmp_path, "S5", hour(a=a, b=b, c=c))[0]["next"] == want
 
 
-@pytest.mark.parametrize("yes, n, want", [(9, 9, "few"), (5, 10, "dead"), (6, 10, "again"), (6, 20, "open"), (7, 10, "passed")])
+@pytest.mark.parametrize("yes, n, want", [(9, 9, "few"), (5, 10, "dead"), (6, 10, "again"), (7, 10, "again"), (8, 10, "passed")])
 def test_the_ten_drops(tmp_path, yes, n, want):
     assert small(tmp_path, "S6", [dict(ground="sand", nr=str(i + 1), guess="6", nose="yes" if i < yes else "no") for i in range(n)])["verdict"] == want
 
@@ -535,6 +535,11 @@ def test_the_wheel_test(tmp_path, ratio, want):
     rows = [dict(material="salt", friction_g="85", wheels=k, round=str(i + 1), nr=str(i + 1), guess="9", cup_g=str(round(100 * (x if k == "blocked" else 1)))) for i, x in enumerate(ratio) for k in ("turning", "blocked")]
     a = small(tmp_path, "S7", rows)[0]
     assert a["verdict"] == want and a["share"] == near(100 / (185 * 1.7 ** 0.5))
+
+
+@pytest.mark.parametrize("a, b, want", [(7, 8, "passed"), (7, 7, "dead"), (6, 9, "passed"), (6, 8, "dead")])
+def test_twenty_drops(tmp_path, a, b, want):
+    assert small(tmp_path, "S6", [dict(ground="sand", nr=str(i + 1), guess="6", nose="yes" if i < a or 10 <= i < 10 + b else "no") for i in range(20)])["verdict"] == want
 
 
 def test_a_spoiled_pull_takes_its_whole_round_with_it(tmp_path):
@@ -579,7 +584,7 @@ def test_small_predictions_are_those_of_the_sheets():
     s = open(os.path.join(d, "set_before", "TEST_SHEET.md"), encoding="utf-8").read()
     assert "0.6 kg for a 2 kg rover, 0.9 kg for 3 kg, 1.5 kg for 5 kg" in s and "For 2 kg it is 1.8 kg. A 5 kg rover would need 4 kg" in s and "2.5 kg: passed" in s and "0.4 (0 to 1.5) / 0.9 (0.2 to 3+)" in s and "1.0 (0.2 to 5) / 2.4 (0.6 to 3+)" in s
     q = open(os.path.join(d, "one_scoop", "make_sheet.py"), encoding="utf-8").read()
-    assert "7 of 10" in q and "5 or fewer: dead" in q.replace("*", "") and "6: do ten more" in q.replace("*", "")
+    assert "7 of 10" in q and "8 or more: passed. 5 or fewer: dead.</b> 6 or 7: ten more drops, and 15 of all 20 must be a yes. Fewer: dead." in q
 
 
 def test_committed_made_up_files_are_marked_and_fresh(made):

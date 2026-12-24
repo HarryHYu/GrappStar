@@ -1,6 +1,6 @@
 # A smarter rover: what the program can see, and what it can't
 
-State 24 December 2026. This is the thinking part only. It **looks, counts and suggests**. It can't throw, pull or drive: the package has no connection to the launcher, the winch, the dart or the wheels, and a test checks that. **Nothing here has run on our rover.** The numbers come from drawn gardens, sums, free photos and videos of another robot.
+State 24 December 2026. This is the thinking part only. It **looks, counts and suggests**. It can't throw, pull or drive: the package has no connection to the launcher, the winch, the dart or any real motor, and a test checks that. **Nothing here has run on our rover.** The numbers come from drawn gardens, sums, free photos and videos of another robot.
 
 ## 1. In plain words
 
@@ -26,8 +26,10 @@ State 24 December 2026. This is the thinking part only. It **looks, counts and s
 |---|---|
 | Real videos, 4 drives, 411 s | 0 false alarms. Two of the drives (160 s) were never used to improve the program. The other two were: at first they gave 2 false alarms |
 | Real pictures of standing still, wheel speed made up | 8 of 8 called stuck, after 3.0 s. This is the easy case |
-| 400 simulated drives, half of them stuck, with broken sensors | found 180 of 182 with a working camera, usually after 3.6 s. 0 false alarms in 195 moving drives |
+| 400 simulated drives, half of them stuck, with broken sensors | found 182 of 182 with a working camera, usually after 3.7 s. 0 false alarms in 195 moving drives |
 | A simple rule, "seen speed under 30 % for 1 s", in the same drives | found 170 of 182, but faster (2.2 s). Also 0 false alarms |
+
+**New: an earlier warning,** "you are beginning to dig in", and all tests with the webcam alone: `WEBCAM_ALONE.md`. In short: 2 s before the stop if the rover digs in slowly. On sand drive at most 0.2 m/s with smooth wheels and 0.05 m/s with ribbed ones.
 
 **Weak points.** I found no free video of a rover that is really stuck. The videos show paving and parquet, not grass. Camera speed was 4 to 19 % too high on average. Between 5 % and 95 % the chance is too careful: when it says 10 %, the rover in the simulator was mostly stuck already.
 
@@ -90,8 +92,8 @@ Not tested: speed on the Jetson. On a rented computer one look at the motion tak
 
 ```bash
 cd jetson_smart
-python3 -m pytest                          # 49 tests, about a minute
-python3 -m smart_rover demo                # the desk demo, see DESK_PLAN.md
+python3 -m pytest                          # 108 tests, about two minutes
+python3 -m smart_rover demo                # also: check, rescue. See HOW_TO.md
 python3 -m smart_rover.sim.compare         # section 5
 python3 -m smart_rover.sim.stuck_trials    # section 2
 python3 -m smart_rover.sim.spot_trials     # section 3, some minutes

@@ -36,7 +36,7 @@ PARTS = [
 ("12 Nov to 7 Dec", "No record", "Nothing in the files.", "", "To be filled in.", "?", "Q6.", "No commit between 11 Nov and 8 Dec"),
 ]),
 ("December 2026: simpler, then real plastic", [
-("8 Dec", "Choice", "Launcher of 197 printed parts.", "Too much to build.", "Only two jobs left: throw it and wind it in. Fixed angle, one motor, its direction picks the job. 55 printed parts. The rope must run straight, without a bend.", "B", "Student decided. AI tool drew.", "base/spec/DECISIONS.md D51, D51g"),
+("8 Dec", "Choice", "Launcher of 197 different printed parts (202 pieces).", "Too much to build.", "Only two jobs left: throw it and wind it in. Fixed angle, one motor, its direction picks the job. 55 printed parts. The rope must run straight, without a bend.", "B", "Student decided. AI tool drew.", "base/spec/DECISIONS.md D51, D51g"),
 ("10 to 11 Dec", "Choice", "A reel like a fishing reel behind the rail.", "19 more parts than a plain drum, and the line does not leave it as straight.", "A plain winch drum, held by a clutch that screws itself in and out.", "B", "The drum with its own clutch is the student's idea, says the file. AI tool worked it out and drew.", "D52; 39f84b35"),
 ("11 to 13 Dec", "Real measurement", "First programs on the real boards: rover computer, launcher board, dart board, video receiver. No motors connected.",
  "Launcher board: about 22,000 orders in 10 minutes, 0 errors. Dart board: 127 answers, 0 errors, but very hot after about 40 minutes. A page with buttons did nothing. The home network kept dropping.",
@@ -68,7 +68,7 @@ MINE = [
 ("A rope needs no screw. Print it in strong plastic, smooth", "21 Dec", "No steel part for the rope"),
 ("Nothing that must stay may be held only by a tight fit", "23 Dec", "Rule for the dart and for the launcher"),
 ("The 20 cm gear is too big and will wobble", "22 Dec", "Three gears of 7 cm"),
-("Too many parts. It only has to throw and wind in", "8 Dec", "197 printed parts became 55"),
+("Too many parts. It only has to throw and wind in", "8 Dec", "197 different printed parts became 55"),
 ("Why would the pull go through the drills? It belongs on hard stops", "16 Dec", "The arms keep pressing on stops in the frame"),
 ("One strong frame carries everything, covers only cover", "16 Dec", "The present build of the dart"),
 ("The motors go inside the drills, and the drills are tapered", "7 Nov", "The present drills"),

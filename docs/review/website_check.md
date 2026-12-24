@@ -22,7 +22,7 @@
 A jump under 0.1 counts as good. On slow 3G the pages were stopped after 75 s, so front page, dart and launcher were not finished before the repair. The front page's 3D film (4 MB) still loads by itself on 4G: it is the page.
 The dart page on a 390 x 844 phone still loads its model at once, because the model is already half on the first screen. On a 1280 x 800 window it now waits.
 
-**Files in site/: 249 before, 217 after.** The 46 paper pictures are 14.
+**Files in site/: 249 before, 218 after** (counted after the merge with dart-v1). The 46 paper pages are in 15 pictures.
 
 ## The five biggest files of each page, KB, nobody scrolling
 
@@ -64,7 +64,7 @@ scene-NN.js are the pieces of the 3D model.
 ## Not repaired
 
 1. **Try it** does nothing without JavaScript, and no sentence says so. The team that owns the page has been told.
-2. **Test day card** on the page Build is the old one: docs/safety/TEST_DAY_CARD.pdf no longer exists, there is a card for the hand and one for the motor. Somebody has to choose.
+2. The table above was measured before the last merge. Try it, Next and Build were measured again after it: the same within 0.1 s and 0.1 MB.
 3. Twice as large letters **without** page zoom: big figures and some bar labels run out of the window on the front page, Proof and Dart.
 4. head-launcher.webp (177 KB) is the same picture for phones and desktops. A small one would cost one more file and save about 2 s on slow 3G (estimate).
 5. The page Films starts a film of 2 MB at once. It is what one came for, but on slow 3G it takes a minute.

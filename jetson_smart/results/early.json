@@ -1,0 +1,136 @@
+{
+ "with wheel speed": {
+  "rough ground, made up: false alarms in 10 minutes": 4.8,
+  "false alarms": 0,
+  "minutes driven": 9.3,
+  "false alarms in 10 minutes": 0.0,
+  "drives": {
+   "outdoors": {
+    "false": 0,
+    "minutes driven": 0.9,
+    "at_s": []
+   },
+   "indoors 2": {
+    "false": 0,
+    "minutes driven": 0.9,
+    "at_s": []
+   },
+   "indoors 3": {
+    "false": 0,
+    "minutes driven": 1.2,
+    "at_s": []
+   },
+   "vineyard, satellite speed": {
+    "false": 0,
+    "minutes driven": 6.3,
+    "at_s": []
+   }
+  },
+  "digging in": {
+   "1 to 2 s": {
+    "runs": 71,
+    "warned before the stop": 59.0,
+    "at least 2 s before": 0.0,
+    "seconds before the stop, median": 0.2,
+    "worst tenth": 0.0,
+    "cm before the stop, median": 0.0,
+    "seconds before the word STUCK, median": 2.5
+   },
+   "2 to 4 s": {
+    "runs": 72,
+    "warned before the stop": 71.0,
+    "at least 2 s before": 2.0,
+    "seconds before the stop, median": 0.9,
+    "worst tenth": 0.4,
+    "cm before the stop, median": 2.0,
+    "seconds before the word STUCK, median": 3.0
+   },
+   "4 to 8 s": {
+    "runs": 66,
+    "warned before the stop": 66.0,
+    "at least 2 s before": 59.0,
+    "seconds before the stop, median": 2.6,
+    "worst tenth": 1.9,
+    "cm before the stop, median": 12.0,
+    "seconds before the word STUCK, median": 4.2
+   },
+   "all": {
+    "runs": 209,
+    "warned before the stop": 196.0,
+    "at least 2 s before": 61.0,
+    "seconds before the stop, median": 0.8,
+    "worst tenth": 0.1,
+    "cm before the stop, median": 2.0,
+    "seconds before the word STUCK, median": 2.9
+   },
+   "runs with a warning before the digging began": 0
+  }
+ },
+ "webcam alone": {
+  "rough ground, made up: false alarms in 10 minutes": 4.8,
+  "false alarms": 0,
+  "minutes driven": 9.3,
+  "false alarms in 10 minutes": 0.0,
+  "drives": {
+   "outdoors": {
+    "false": 0,
+    "minutes driven": 0.9,
+    "at_s": []
+   },
+   "indoors 2": {
+    "false": 0,
+    "minutes driven": 0.9,
+    "at_s": []
+   },
+   "indoors 3": {
+    "false": 0,
+    "minutes driven": 1.2,
+    "at_s": []
+   },
+   "vineyard, satellite speed": {
+    "false": 0,
+    "minutes driven": 6.3,
+    "at_s": []
+   }
+  },
+  "digging in": {
+   "1 to 2 s": {
+    "runs": 71,
+    "warned before the stop": 59.0,
+    "at least 2 s before": 0.0,
+    "seconds before the stop, median": 0.2,
+    "worst tenth": 0.0,
+    "cm before the stop, median": 0.0,
+    "seconds before the word STUCK, median": 3.4
+   },
+   "2 to 4 s": {
+    "runs": 72,
+    "warned before the stop": 71.0,
+    "at least 2 s before": 2.0,
+    "seconds before the stop, median": 0.9,
+    "worst tenth": 0.4,
+    "cm before the stop, median": 2.0,
+    "seconds before the word STUCK, median": 3.8
+   },
+   "4 to 8 s": {
+    "runs": 66,
+    "warned before the stop": 66.0,
+    "at least 2 s before": 58.0,
+    "seconds before the stop, median": 2.6,
+    "worst tenth": 1.9,
+    "cm before the stop, median": 12.0,
+    "seconds before the word STUCK, median": 5.0
+   },
+   "all": {
+    "runs": 209,
+    "warned before the stop": 196.0,
+    "at least 2 s before": 60.0,
+    "seconds before the stop, median": 0.8,
+    "worst tenth": 0.1,
+    "cm before the stop, median": 2.0,
+    "seconds before the word STUCK, median": 3.7
+   },
+   "runs with a warning before the digging began": 0
+  }
+ }
+}

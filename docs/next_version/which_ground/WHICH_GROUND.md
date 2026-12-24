@@ -23,7 +23,7 @@
 2. **What does the anchor hold?** Lay it on the same sand, pull it level and slowly for 1.2 m, 10 times. Write the pull at 5, 30, 60 and 120 cm.
 3. **The unkind half:** the same 10 pulls on firm ground next to the soft place: damp, trodden sand, and sand with a dry crust.
 
-It works if number 2 beats number 1 in at least 8 of 10 pulls. If step 3 fails, the anchor needs a place chosen by a camera, not a longer throw.
+It works if number 2 beats number 1 by the rule on the sheet: in all 5 rounds, and 1.5 times or more in the middle one. (Here stood "8 of 10 pulls"; the sheet is newer.) If step 3 fails, the anchor needs a place chosen by a camera, not a longer throw.
 
 **A sentence for the judges that is true:** *"Mars rovers have been trapped in loose sand: Opportunity lost about five weeks in one ripple, and Spirit never got out. Our anchor is meant for that kind of ground. By our sums it does not hold in a firm lawn, and in sand we still have to test it."*
 

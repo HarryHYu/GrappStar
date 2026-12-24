@@ -1,7 +1,7 @@
 """Turns every part the way it is printed, looks for faces that hang in the air, and slices it (PrusaSlicer, 100 % full).  python slice.py settings.ini"""
 import json, os, re, subprocess, sys, tempfile, numpy as np, trimesh
 from concurrent.futures import ThreadPoolExecutor
-H = os.path.dirname(os.path.abspath(__file__)); INI = sys.argv[1]; T_ = "_long" if os.environ.get("STROKE") == "241" else ""; Q = json.load(open(f"{H}/parts{T_}.json"))
+H = os.path.dirname(os.path.abspath(__file__)); INI = sys.argv[1]; T_ = {"241": "_long", "163": "_short"}.get(os.environ.get("STROKE"), ""); Q = json.load(open(f"{H}/parts{T_}.json"))
 TURN = {"rail_rear": ("x", 180), "rail_front": ("x", 180), "splice": ("x", -90), "sled": ("y", -90), "pusher": ("x", 90), "hook": ("x", 90), "spring_pin": ("x", -90), "hook_pin": ("x", 0), "red_bar": ("y", -90), "front_leg": ("y", 90), "winch_box": ("x", -90), "winch_cheek": ("x", 90), "drum": ("x", -90), "crank": ("x", -90), "pawl": ("x", 90)}
 os.makedirs(H+"/print"+T_, exist_ok=True)
 def one(n):

@@ -100,7 +100,8 @@ CUT = {
     _B + "7_of_7_with_brim": [(_B + "7a_rear_rail_and_red_bar", ["launch_rail_rear", "safety_bar"]), (_B + "7b_dummy_dart", ["dummy_dart"])],
     _M + "4_of_4_with_brim": [(_M + "4a_gears_and_main_shaft", ["drum_shaft", "winch_gear", "winch_idler_1", "winch_idler_3", "frame_ebay_esp_clamp"]), (_M + "4b_electronics_box", ["frame_ebay"])],
     _K + "with_brim": [(_K + "a_sled_and_small_parts", ["launch_carriage", "launch_gear_stub", "spring_pin_1", "spring_pin_2", "spring_pin_3", "spring_pin_4", "bearing_key_1", "bearing_key_2"]),
-                       (_K + "b_tall_parts", ["launch_carriage_yoke", "launch_sleeve", "winch_shaft", "winch_collar"]), (_K + "c_motor_side", ["drum_shaft", "motor_shaft", "motor_pinion", "winch_gear"])],
+                       (_K + "b1_yoke_and_sleeve", ["launch_carriage_yoke", "launch_sleeve"]), (_K + "b2_winch_shaft_and_collar", ["winch_shaft", "winch_collar"]),          # two goes: one 750 g roll can not lose all four at once (faster_print/black_roll)
+                       (_K + "c_motor_side", ["drum_shaft", "motor_shaft", "motor_pinion", "winch_gear"])],
 }
 TABLE += [Job(j.file, j.plastic, j.brim, only=ps, name=n + ".3mf") for j in TABLE for n, ps in CUT.get(os.path.basename(j.file)[:-4], [])]
 
@@ -677,7 +678,7 @@ def order(D):
     from tools import after_each_plate as A
     nr = {n + ".3mf": str(i + 1) for i, n in enumerate(n for _, f in A.ORDER for n in prints(f))}
     assert set(nr) <= set(D), set(nr) - set(D)
-    return {n: nr.get(n, "first" if n.startswith("0_") else "any" if n.startswith("3_dart") else "last" if "c_motor_side" in n else "later") for n in D}
+    return {n: nr.get(n, "first" if n.startswith("0_") else "any" if n.startswith("3_dart") else "last" if n.startswith("6_motor") else "later") for n in D}
 
 
 def sheet():

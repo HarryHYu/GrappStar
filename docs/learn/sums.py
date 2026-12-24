@@ -157,7 +157,7 @@ def work():
     say("dry sand: together", sand["all"], "8 N")
     say("turning moment on the nose", 38 * .043, "1.6 N m")
     rt = [v_ for k_, v_ in load("kedge/sim_righting/ground_check/ground_check.json")["cases"].items() if (m_ := re.match(r"v48_(slope|thrown)_(loam|drysand)_(\d+)_", k_)) and int(m_[3]) <= 15]
-    say("landings up to 15 degrees, got up", sum(v_["ok"] for v_ in rt), "1409 of 1410")
+    say("landings up to 15 degrees, got up", sum(v_["ok"] for v_ in rt), "1409 or 1410 of 1410")
     say("landings up to 15 degrees, all", sum(v_["n"] for v_ in rt), "1410 landings on smooth ground")
     src = open(os.path.join(ROOT, "kedge/sim_righting/index.html"), encoding="utf-8").read()
     cap = {k_: float(v_) for k_, v_ in re.findall(r"(sand|loam): \{ cap: (\d+)", src)}
@@ -197,7 +197,7 @@ def work():
     say("times heavier than the 2025 launcher", 6.0 / .543, "11 times")
 
     # in the parts about the machine --------------------------------------------------------------------------
-    say("torque at one stop of the arms", 197 * .0147, "2.9 N m")
+    say("torque at one stop of the arms", 198 * .0146, "2.9 N m")
     say("drum radius with 9 m of line", math.sqrt(20 ** 2 + (29 ** 2 - 20 ** 2) * 9 / 12), "27 mm")
     win = d["best"]["0.5"]["range_m"] - s34["range_m"]
     assert 0 <= win < .10, "the guide says: the best angle would throw less than 10 cm further"

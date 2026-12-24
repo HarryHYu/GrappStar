@@ -878,8 +878,8 @@
    "Detected missing Voronoi vertex, input polygons will be rotated back and forth."
   ],
   "moved_in_program_mm": 0.0,
-  "time_h": 10.62,
-  "grams": 355.45,
+  "time_h": 10.65,
+  "grams": 353.76,
   "filament": "PLA",
   "printer": "Bambu Lab X2D",
   "nozzle": "1",
@@ -900,7 +900,7 @@
   },
   "filled": {
    "crank_extension": 0.999,
-   "launch_big_gear": 1.007,
+   "launch_big_gear": 1.008,
    "launch_carriage": 0.988,
    "launch_gear_stub": 0.998,
    "launch_sleeve": 1.001
@@ -908,7 +908,7 @@
   "supports": {},
   "on_the_plate_mm2": {
    "crank_extension": 266.9,
-   "launch_big_gear": 5635.5,
+   "launch_big_gear": 5558.4,
    "launch_carriage": 1438.7,
    "launch_gear_stub": 2188.2,
    "launch_sleeve": 1074.5
@@ -954,8 +954,8 @@
   ],
   "bad": [],
   "prusaslicer": {
-   "time_h": 11.53,
-   "grams": 367.8
+   "time_h": 11.61,
+   "grams": 366.1
   }
  },
  "1_launcher_by_hand_PLA_6a_sled_and_axles.3mf": {
@@ -980,7 +980,7 @@
    "Detected missing Voronoi vertex, input polygons will be rotated back and forth."
   ],
   "moved_in_program_mm": 0.0,
-  "time_h": 6.3,
+  "time_h": 6.31,
   "grams": 202.92,
   "filament": "PLA",
   "printer": "Bambu Lab X2D",
@@ -1067,8 +1067,8 @@
   "warnings": [],
   "log": [],
   "moved_in_program_mm": 0.0,
-  "time_h": 4.39,
-  "grams": 152.53,
+  "time_h": 4.42,
+  "grams": 150.84,
   "filament": "PLA",
   "printer": "Bambu Lab X2D",
   "nozzle": "1",
@@ -1088,11 +1088,11 @@
    "curr_bed_type": "Textured PEI Plate"
   },
   "filled": {
-   "launch_big_gear": 1.007
+   "launch_big_gear": 1.008
   },
   "supports": {},
   "on_the_plate_mm2": {
-   "launch_big_gear": 5635.5
+   "launch_big_gear": 5558.4
   },
   "brim": {
    "launch_big_gear": {
@@ -2171,12 +2171,12 @@
   "bad": [],
   "prusaslicer": {}
  },
- "5_launcher_strong_parts_PPACF_b_tall_parts.3mf": {
-  "file": "5_launcher_strong_parts_PPACF_b_tall_parts.3mf",
+ "5_launcher_strong_parts_PPACF_b1_yoke_and_sleeve.3mf": {
+  "file": "5_launcher_strong_parts_PPACF_b1_yoke_and_sleeve.3mf",
   "folder": ".",
   "cut_from": "5_launcher_strong_parts_PPACF_with_brim.3mf",
   "plastic": "PPA-CF",
-  "parts": 4,
+  "parts": 2,
   "moved_mm": 0.0,
   "changed": [
    "brim_type",
@@ -2189,8 +2189,8 @@
   "warnings": [],
   "log": [],
   "moved_in_program_mm": 0.0,
-  "time_h": 10.42,
-  "grams": 218.96,
+  "time_h": 6.5,
+  "grams": 128.93,
   "filament": "PPA-CF",
   "printer": "Bambu Lab X2D",
   "nozzle": "1",
@@ -2211,39 +2211,23 @@
   },
   "filled": {
    "launch_carriage_yoke": 0.99,
-   "launch_sleeve": 1.0,
-   "winch_collar": 1.002,
-   "winch_shaft": 0.993
+   "launch_sleeve": 1.0
   },
   "supports": {},
   "on_the_plate_mm2": {
    "launch_carriage_yoke": 3364.3,
-   "launch_sleeve": 1069.8,
-   "winch_collar": 978.7,
-   "winch_shaft": 429.2
+   "launch_sleeve": 1069.8
   },
   "brim": {
    "launch_carriage_yoke": {
     "wide": 7.67,
-    "to_other_part": 18.14,
+    "to_other_part": 36.76,
     "two_brims_on_top_of_each_other_mm2": 0.0,
     "ring_there": 1.0
    },
    "launch_sleeve": {
     "wide": 7.6,
-    "to_other_part": 20.95,
-    "two_brims_on_top_of_each_other_mm2": 0.0,
-    "ring_there": 1.0
-   },
-   "winch_collar": {
-    "wide": 7.62,
-    "to_other_part": 20.89,
-    "two_brims_on_top_of_each_other_mm2": 0.0,
-    "ring_there": 1.0
-   },
-   "winch_shaft": {
-    "wide": 7.6,
-    "to_other_part": 18.14,
+    "to_other_part": 99.0,
     "two_brims_on_top_of_each_other_mm2": 0.0,
     "ring_there": 1.0
    }
@@ -2252,6 +2236,77 @@
   "printed_box": [
    62.9,
    4.4,
+   206.3,
+   197.4
+  ],
+  "bad": [],
+  "prusaslicer": {}
+ },
+ "5_launcher_strong_parts_PPACF_b2_winch_shaft_and_collar.3mf": {
+  "file": "5_launcher_strong_parts_PPACF_b2_winch_shaft_and_collar.3mf",
+  "folder": ".",
+  "cut_from": "5_launcher_strong_parts_PPACF_with_brim.3mf",
+  "plastic": "PPA-CF",
+  "parts": 2,
+  "moved_mm": 0.0,
+  "changed": [
+   "brim_type",
+   "brim_width",
+   "sparse_infill_density",
+   "sparse_infill_pattern",
+   "wall_loops"
+  ],
+  "program": "02.09.02.65",
+  "warnings": [],
+  "log": [],
+  "moved_in_program_mm": 0.0,
+  "time_h": 4.19,
+  "grams": 90.04,
+  "filament": "PPA-CF",
+  "printer": "Bambu Lab X2D",
+  "nozzle": "1",
+  "gcode_says": {
+   "printer_model": "Bambu Lab X2D",
+   "printer_settings_id": "Bambu Lab X2D 0.4 nozzle",
+   "print_settings_id": "0.20mm Standard @BBL X2D",
+   "filament_settings_id": "\"Generic PPA-CF @BBL X2D 0.4 nozzle\"",
+   "filament_type": "PPA-CF",
+   "nozzle_diameter": "0.4,0.4",
+   "layer_height": "0.2",
+   "sparse_infill_density": "100%",
+   "wall_loops": "4",
+   "brim_type": "outer_only",
+   "brim_width": "8",
+   "enable_support": "0",
+   "curr_bed_type": "Textured PEI Plate"
+  },
+  "filled": {
+   "winch_collar": 1.002,
+   "winch_shaft": 0.993
+  },
+  "supports": {},
+  "on_the_plate_mm2": {
+   "winch_collar": 978.7,
+   "winch_shaft": 429.2
+  },
+  "brim": {
+   "winch_collar": {
+    "wide": 7.62,
+    "to_other_part": 99.0,
+    "two_brims_on_top_of_each_other_mm2": 0.0,
+    "ring_there": 1.0
+   },
+   "winch_shaft": {
+    "wide": 7.6,
+    "to_other_part": 99.0,
+    "two_brims_on_top_of_each_other_mm2": 0.0,
+    "ring_there": 1.0
+   }
+  },
+  "notes": [],
+  "printed_box": [
+   114.4,
+   71.7,
    248.0,
    250.8
   ],

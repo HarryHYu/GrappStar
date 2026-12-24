@@ -4,13 +4,17 @@ Writes beside the table: my_pulls_slide.png, my_pulls_A4.png, my_pulls_phone.png
 Reading, sums and rules come from ../analyse.py, unchanged. The predictions come from the prediction files beside it, made before any pull."""
 import argparse, json, os, statistics as st, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.dirname(HERE))
-from garden_analyse import ALL, G, PIECES, SOILS, PAIRS, MAIN, SCOOPS, ENOUGH, compare, level, next_step, two_steps, prediction, read, report
+from garden_analyse import ALL, G, PIECES, SOILS, PAIRS, MAIN, SCOOPS, ENOUGH, PLANNED, compare, early, ended, rounds_words, level, next_step, two_steps, prediction, read, report
 P = prediction(); ASK_FIRST = (1, 0, 2, 3, 4, 5); f2 = lambda x: f"{x:.2f}"
 good = lambda p: p["end"] in ("out", "limit")
 
 
-def model(pulls, invented, soil, pair=None):
-    here = [p for p in pulls if p["soil"] == soil]; order = [PAIRS[i] for i in ASK_FIRST]
+def model(pulls, invented, soil, pair=None, stopped=()):
+    here = [p for p in pulls if p["soil"] == soil]
+    if e := early(here, soil in stopped):                    # before 12 rounds, 8 of them whole: how many pulls, and nothing that shows a tendency
+        n = {x: sum(p["piece"] == x and good(p) for p in here) for x in ALL}; k = ", ".join(f"{x} {v}" for x, v in n.items() if v)
+        return dict(invented=invented, soil=soil, early=True, pair=list(pair or PAIRS[ASK_FIRST[0]]), rows=[], ratio=None, rounds=0, line=e, sentences=[f"In {soil}, pulled level: {e}", f"Pulls kept: {k or 'none'}."])
+    order = [PAIRS[i] for i in ASK_FIRST]
     a, b = pair or next((x for x in order if "ratio" in compare(here, *x)), order[0]); here = two_steps(here)[0] if level(a, b) == 97 else here; c = compare(here, a, b); q = P["ratios"][f"{PIECES[a]}/{PIECES[b]}"][SOILS[soil]]; rows = []
     for n in ALL:
         g = sorted((p for p in here if p["piece"] == n and good(p)), key=lambda p: p["round"]); r = P["pieces"][ALL[n]][SOILS[soil]]
@@ -25,10 +29,10 @@ def model(pulls, invented, soil, pair=None):
     elif alone:                                              # nothing was pulled as a pair: say the middles, compare nothing
         m = [x for x in rows if x["middle"]]; S = [f"In {soil}, pulled level, the middle pulls were: " + ", ".join(f"{x['piece']} {x['middle']} kg ({x['pulls']} pulls)" for x in m) + "." if m else f"In {soil} no piece has {ENOUGH} pulls yet.", "None of the four planned pairs was pulled, so there is no verdict on which one holds more." + (" A scoop digs in or skates: look at the dots, not only at the middle." if any(x["piece"] in SCOOPS for x in m) else "")]
     else:
-        S = [f"In {soil} there are {c['rounds']} complete rounds of {a} and {b} so far" + (f", and {c['lost']} that ended at a stop number" if c["lost"] else "") + ".", f"That is too few to say which one holds more: under {ENOUGH} rounds there is no verdict."]
+        S = [f"In {soil} there are {c['rounds']} complete rounds of {a} and {b} so far" + (f", and {c['lost']} that ended at a stop number" if c["lost"] else "") + ".", f"That is too few to say which one holds more: under {PLANNED} rounds there is no verdict."]
     S.append("It does not show what happens in another garden, on another day or with another size, and it is no number for the whole dart.")
-    line = f"{a} / {b}: {f2(c['ratio'])} times ({level(a, b)} % range {f2(c['low'])} to {f2(c['high'])}, {c['rounds']} rounds)" if done else "None of the four planned pairs was pulled: no verdict" if alone else f"{a} / {b}: {c['rounds']} complete rounds, no verdict under {ENOUGH}"
-    return dict(invented=invented, soil=soil, pair=[a, b], rows=rows, ratio=[f2(c[k]) for k in ("ratio", "low", "high")] if done else None, rounds=c["rounds"], line=line, sentences=S)
+    line = f"{a} / {b}: {f2(c['ratio'])} times ({level(a, b)} % range {f2(c['low'])} to {f2(c['high'])}, {c['rounds']} rounds)" if done else "None of the four planned pairs was pulled: no verdict" if alone else f"{a} / {b}: {c['rounds']} complete rounds, no verdict under {PLANNED}"
+    return dict(invented=invented, soil=soil, early=False, pair=[a, b], rows=rows, ratio=[f2(c[k]) for k in ("ratio", "low", "high")] if done else None, rounds=c["rounds"], line=line, sentences=S)
 
 
 def up_line(pulls):
@@ -36,6 +40,7 @@ def up_line(pulls):
     for p in pulls:
         if good(p): R.setdefault((p["soil"], p["round"]), {})[p["piece"]] = p["kg"]
     v = [r for r in R.values() if r.get("thick stick") and r.get("long screw")]
+    if v and len(v) < 3: return "Pulled straight up: " + rounds_words(len(v), 3)
     return f"Pulled straight up, the long screw held more than the thick stick in {sum(r['long screw'] > r['thick stick'] for r in v)} of {len(v)} rounds." if v else None
 
 
@@ -68,19 +73,19 @@ def picture(M, size, fn):
 
 def main():
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); a.add_argument("table"); a.add_argument("--up"); a.add_argument("--pair"); a.add_argument("--soil", choices=list(SOILS)); a.add_argument("--json", action="store_true", help="only print what the picture shows (for the test)"); o = a.parse_args()
-    try: pulls, inv = read(o.table); up, inv2 = read(o.up) if o.up else ([], False)
+    try: pulls, inv = read(o.table); stopped = ended(o.table); up, inv2 = read(o.up) if o.up else ([], False)
     except ValueError as e: sys.exit(f"Please look at the table, {e}")
     if not pulls: sys.exit("The table is empty.")
     pair = tuple(o.pair.split("/")) if o.pair else None; soils = [s for s in SOILS if any(p["soil"] == s and good(p) for p in pulls)]
     if pair and pair not in PAIRS: sys.exit("--pair must be one of: " + ", ".join("/".join(p) for p in PAIRS))
     if o.soil: soils = [s for s in soils if s == o.soil]
     if not soils: sys.exit("No good pull for that soil.")
-    M = [model(pulls, inv or inv2, s, pair) for s in soils]
-    if o.json: print(json.dumps(dict(models=M, up=up_line(up), report=report(pulls, P, inv or inv2)))); return
+    M = [model(pulls, inv or inv2, s, pair, stopped) for s in soils]
+    if o.json: print(json.dumps(dict(models=M, up=up_line(up), report=report(pulls, P, inv or inv2, stopped)))); return
     base = os.path.splitext(o.table)[0]; t = ["INVENTED DATA, NOT A MEASUREMENT\n"] if inv or inv2 else []
     for m in M:
-        for z in SIZES: picture(m, z, f"{base}{'_' + m['soil'].replace(' ', '_') if len(M) > 1 else ''}_{z}.png")
-        t.append("\n".join(f"{i}. {s}" for i, s in enumerate(m["sentences"], 1)) + "\n"); n = next_step([p for p in pulls if p["soil"] == m["soil"]]); t += [n + "\n"] if n else []
+        for z in SIZES if not m["early"] else (): picture(m, z, f"{base}{'_' + m['soil'].replace(' ', '_') if len(M) > 1 else ''}_{z}.png")
+        t.append("\n".join(f"{i}. {s}" for i, s in enumerate(m["sentences"], 1)) + "\n"); n = None if m["early"] else next_step([p for p in pulls if p["soil"] == m["soil"]]); t += [n + "\n"] if n else []
     if o.up and up_line(up): t.append(up_line(up) + "\n")
     t = "\n".join(t); open(base + "_sentences.txt", "w").write(t); print(t)
 if __name__ == "__main__": main()

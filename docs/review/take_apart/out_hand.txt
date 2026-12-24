@@ -1,0 +1,12 @@
+cart: locking pin, lever turned to the middle: way free; push finger 64, push pencil 28, push driver 69, hook finger 100, pull fingers 74, pull pliers 80, lever driver 155
+cart: locking pin, lever still up (must be blocked): BLOCKED 199 mm3 after 10 mm; push finger 63, push pencil 84, push driver 118, hook finger 56, pull fingers 34, pull pliers 91, lever driver 123
+cart: axle, screw out, wheel on: way free; push driver 3, hook finger 72, pull pliers 5, lever driver 137
+   axle head and wheel, y: [109.7, 104.8]  axle's inner end and inner face of the ear: [78.3, 78.0]
+cart: wheel, axle out: way free; push finger 102, push pencil 123, push driver 139, hook finger 115, pull fingers 37, pull pliers 167, lever driver 198
+rib ring of the cart: one half off, 2 screws out: way free; push driver 6, pull fingers 163, pull pliers 143, lever driver 79
+small screw, box [[-7.0, -3.7, -100.0], [7.0, 7.0, 19.3]]  key, box [[-44.0, -9.4, 10.5], [44.0, 11.6, 24.5]]
+   key sits at 0.0
+small screw: key off toward (0, 1, 0): way free; push finger 123, push pencil 141, push driver 165, hook finger 150, pull fingers 194, pull pliers 226, lever driver 174
+small screw: key off toward (0, -1, 0): BLOCKED 646 mm3 after 8 mm; push finger 117, push pencil 134, push driver 188, hook finger 163, pull fingers 194, pull pliers 220, lever driver 200
+turning rod out of the drill: way free; pull fingers 178, pull pliers 165, lever driver 124
+stand off the drill: way free; push finger 82, push pencil 99, push driver 163, hook finger 98, pull fingers 172, pull pliers 120, lever driver 200

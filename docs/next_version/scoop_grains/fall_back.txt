@@ -1,0 +1,42 @@
+no coins on the blade: 140 g, balance point 6 mm behind the nose on hard ground
+120 g at the rear bar: 260 g, balance point 29 mm behind the nose on hard ground
+120 g, middle of the blade: 260 g, balance point 19 mm behind the nose on hard ground
+120 g, 95 mm from the rear edge: 260 g, balance point 14 mm behind the nose on hard ground
+no coins on the blade           | as planned   | hand  1 cm | held   | holds  99 /  96 /  83 | loosened sand, middle: line end   6 mm high before the pull,  -4 after 5 cm; nose 58 / 84 mm deep after 10 / 20 cm; pull 0.97
+no coins on the blade           | as planned   | hand  1 cm | let go | holds 100 /  99 /  73 | loosened sand, middle: line end  22 mm high before the pull,  -9 after 5 cm; nose 62 / 87 mm deep after 10 / 20 cm; pull 1.00
+no coins on the blade           | as planned   | hand 15 cm | held   | holds  90 /  89 /  89 | loosened sand, middle: line end   6 mm high before the pull,  -2 after 5 cm; nose 57 / 80 mm deep after 10 / 20 cm; pull 0.85
+no coins on the blade           | as planned   | hand 15 cm | let go | holds  95 /  93 /  84 | loosened sand, middle: line end  22 mm high before the pull,  -5 after 5 cm; nose 61 / 83 mm deep after 10 / 20 cm; pull 0.87
+no coins on the blade           | all three bad| hand  1 cm | held   | holds  39 / 100 /   1 | loosened sand, middle: line end   6 mm high before the pull,  -4 after 5 cm; nose 47 / 56 mm deep after 10 / 20 cm; pull 0.08
+no coins on the blade           | all three bad| hand  1 cm | let go | holds  18 /  86 /   1 | loosened sand, middle: line end  35 mm high before the pull,  -8 after 5 cm; nose 43 / 48 mm deep after 10 / 20 cm; pull 0.06
+no coins on the blade           | all three bad| hand 15 cm | held   | holds  55 / 100 /   0 | loosened sand, middle: line end   6 mm high before the pull,  -3 after 5 cm; nose 47 / 59 mm deep after 10 / 20 cm; pull 0.66
+no coins on the blade           | all three bad| hand 15 cm | let go | holds  31 /  94 /   0 | loosened sand, middle: line end  35 mm high before the pull,  -5 after 5 cm; nose 43 / 49 mm deep after 10 / 20 cm; pull 0.06
+120 g at the rear bar           | as planned   | hand  1 cm | held   | holds  99 /  96 / 100 | loosened sand, middle: line end   6 mm high before the pull,  11 after 5 cm; nose 56 / 83 mm deep after 10 / 20 cm; pull 0.96
+120 g at the rear bar           | as planned   | hand  1 cm | let go | holds  99 /  98 / 100 | loosened sand, middle: line end  85 mm high before the pull,  17 after 5 cm; nose 52 / 80 mm deep after 10 / 20 cm; pull 0.93
+120 g at the rear bar           | as planned   | hand 15 cm | held   | holds  91 /  89 / 100 | loosened sand, middle: line end   6 mm high before the pull,  21 after 5 cm; nose 54 / 78 mm deep after 10 / 20 cm; pull 0.83
+120 g at the rear bar           | as planned   | hand 15 cm | let go | holds  93 /  91 / 100 | loosened sand, middle: line end  85 mm high before the pull,  24 after 5 cm; nose 51 / 76 mm deep after 10 / 20 cm; pull 0.81
+120 g at the rear bar           | all three bad| hand  1 cm | held   | holds  86 / 100 /  71 | loosened sand, middle: line end   6 mm high before the pull,   6 after 5 cm; nose 50 / 73 mm deep after 10 / 20 cm; pull 1.07
+120 g at the rear bar           | all three bad| hand  1 cm | let go | holds  65 / 100 /  46 | loosened sand, middle: line end  98 mm high before the pull,  37 after 5 cm; nose 40 / 65 mm deep after 10 / 20 cm; pull 0.84
+120 g at the rear bar           | all three bad| hand 15 cm | held   | holds  86 / 100 /  86 | loosened sand, middle: line end   6 mm high before the pull,  17 after 5 cm; nose 48 / 70 mm deep after 10 / 20 cm; pull 0.96
+120 g at the rear bar           | all three bad| hand 15 cm | let go | holds  65 / 100 /  56 | loosened sand, middle: line end  98 mm high before the pull,  41 after 5 cm; nose 39 / 62 mm deep after 10 / 20 cm; pull 0.71
+120 g, middle of the blade      | as planned   | hand  1 cm | held   | holds  99 /  99 / 100 | loosened sand, middle: line end   6 mm high before the pull,  -7 after 5 cm; nose 60 / 86 mm deep after 10 / 20 cm; pull 0.98
+120 g, middle of the blade      | as planned   | hand  1 cm | let go | holds 100 /  99 / 100 | loosened sand, middle: line end  47 mm high before the pull,  -8 after 5 cm; nose 64 / 89 mm deep after 10 / 20 cm; pull 1.01
+120 g, middle of the blade      | as planned   | hand 15 cm | held   | holds  94 /  91 / 100 | loosened sand, middle: line end   6 mm high before the pull,  -3 after 5 cm; nose 58 / 81 mm deep after 10 / 20 cm; pull 0.86
+120 g, middle of the blade      | as planned   | hand 15 cm | let go | holds  96 /  94 / 100 | loosened sand, middle: line end  47 mm high before the pull,  -4 after 5 cm; nose 63 / 85 mm deep after 10 / 20 cm; pull 0.89
+120 g, middle of the blade      | all three bad| hand  1 cm | held   | holds 100 / 100 /  62 | loosened sand, middle: line end   6 mm high before the pull,  -6 after 5 cm; nose 54 / 78 mm deep after 10 / 20 cm; pull 1.36
+120 g, middle of the blade      | all three bad| hand  1 cm | let go | holds  86 / 100 /  56 | loosened sand, middle: line end  66 mm high before the pull,  -7 after 5 cm; nose 51 / 75 mm deep after 10 / 20 cm; pull 1.10
+120 g, middle of the blade      | all three bad| hand 15 cm | held   | holds 100 / 100 /  68 | loosened sand, middle: line end   6 mm high before the pull,  -5 after 5 cm; nose 53 / 75 mm deep after 10 / 20 cm; pull 1.21
+120 g, middle of the blade      | all three bad| hand 15 cm | let go | holds  89 / 100 /  67 | loosened sand, middle: line end  66 mm high before the pull,  -3 after 5 cm; nose 51 / 73 mm deep after 10 / 20 cm; pull 1.02
+120 g, 95 mm from the rear edge | as planned   | hand  1 cm | held   | holds 100 /  99 / 100 | loosened sand, middle: line end   6 mm high before the pull,  -8 after 5 cm; nose 61 / 87 mm deep after 10 / 20 cm; pull 0.99
+120 g, 95 mm from the rear edge | as planned   | hand  1 cm | let go | holds 100 / 100 / 100 | loosened sand, middle: line end  23 mm high before the pull,  -9 after 5 cm; nose 67 / 92 mm deep after 10 / 20 cm; pull 1.04
+120 g, 95 mm from the rear edge | as planned   | hand 15 cm | held   | holds  95 /  93 / 100 | loosened sand, middle: line end   6 mm high before the pull,  -4 after 5 cm; nose 60 / 83 mm deep after 10 / 20 cm; pull 0.87
+120 g, 95 mm from the rear edge | as planned   | hand 15 cm | let go | holds  96 /  95 / 100 | loosened sand, middle: line end  23 mm high before the pull,  -5 after 5 cm; nose 65 / 87 mm deep after 10 / 20 cm; pull 0.91
+120 g, 95 mm from the rear edge | all three bad| hand  1 cm | held   | holds 100 / 100 /  49 | loosened sand, middle: line end   6 mm high before the pull,  -9 after 5 cm; nose 56 / 80 mm deep after 10 / 20 cm; pull 1.38
+120 g, 95 mm from the rear edge | all three bad| hand  1 cm | let go | holds  98 / 100 /  50 | loosened sand, middle: line end  36 mm high before the pull, -10 after 5 cm; nose 59 / 82 mm deep after 10 / 20 cm; pull 1.38
+120 g, 95 mm from the rear edge | all three bad| hand 15 cm | held   | holds 100 / 100 /  59 | loosened sand, middle: line end   6 mm high before the pull,  -5 after 5 cm; nose 55 / 76 mm deep after 10 / 20 cm; pull 1.23
+120 g, 95 mm from the rear edge | all three bad| hand 15 cm | let go | holds 100 / 100 /  58 | loosened sand, middle: line end  36 mm high before the pull,  -5 after 5 cm; nose 58 / 79 mm deep after 10 / 20 cm; pull 1.26
+120 g at the rear bar | as planned   | drawn  5 cm by hand, then let go for 5 s | holds  99 /  96 / 100 | line end 17 mm high, after letting go 21; hand needs 10 N, 9 of 10 under 11
+120 g at the rear bar | as planned   | drawn 10 cm by hand, then let go for 5 s | holds  98 /  96 / 100 | line end -1 mm high, after letting go -1; hand needs 14 N, 9 of 10 under 18
+120 g at the rear bar | as planned   | drawn 15 cm by hand, then let go for 5 s | holds  96 /  96 / 100 | line end -3 mm high, after letting go -3; hand needs 28 N, 9 of 10 under 37
+120 g at the rear bar | all three bad| drawn  5 cm by hand, then let go for 5 s | holds  87 / 100 /  59 | line end 12 mm high, after letting go 19; hand needs 11 N, 9 of 10 under 12
+120 g at the rear bar | all three bad| drawn 10 cm by hand, then let go for 5 s | holds  85 / 100 /  75 | line end -1 mm high, after letting go -0; hand needs 15 N, 9 of 10 under 22
+120 g at the rear bar | all three bad| drawn 15 cm by hand, then let go for 5 s | holds  87 / 100 /  75 | line end -2 mm high, after letting go -2; hand needs 29 N, 9 of 10 under 46

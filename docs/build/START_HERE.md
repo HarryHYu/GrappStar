@@ -29,9 +29,9 @@ Wait for the word DONE. The files are then in the folder `GrappStar` in your hom
 | Plate | Now? |
 |---|---|
 | garden pieces, the first three: `01a_garden_first_three.3mf` in the zip above (2 h 52, 110 g). Then the other six, `01b_garden_other_six.3mf` | **yes, first** |
-| white card, dart's soft parts, launcher's soft parts | yes |
-| the key test, [`0_try_the_keys_first_PLA_with_brim.3mf`](../../base/print_sets/ready/0_try_the_keys_first_PLA_with_brim.3mf) | **yes, the first launcher print** (50 minutes, 20 g), not after a NO in the drill test. With its sheet [`TRY_THE_KEYS_FIRST.pdf`](../../base/print_sets/TRY_THE_KEYS_FIRST.pdf) |
-| by hand 1a and 1b, the winch | when the keys fit |
+| white card, dart's soft parts | yes |
+| the key test, [`0_try_the_keys_first_PLA_with_brim.3mf`](../../base/print_sets/ready/0_try_the_keys_first_PLA_with_brim.3mf) | **only after the police have answered** and both competitions are handed in. Then it is the first launcher print (50 minutes, 20 g), not after a NO in the drill test. With its sheet [`TRY_THE_KEYS_FIRST.pdf`](../../base/print_sets/TRY_THE_KEYS_FIRST.pdf) |
+| launcher's soft parts, and by hand 1a and 1b, the winch | **only after the police have answered** and both competitions are handed in, then after the key test, when the keys fit |
 | all other files "by hand" | only after all checks of the winch are good, after the answer to the photo of the five things, and when your plan after the drill test allows it (now: after 8 January) |
 | motor side, four plates | after BOOK_1, and after the answer to the photo of the five things |
 | the fit test, [`1a`](../../base/stages/1_fit_test/1a_fit_test_PLA.3mf) (4 h 20, 124 g) and 1b (black) | before the first black launcher part. Sooner if plate 1 is too tight |
@@ -39,7 +39,7 @@ Wait for the word DONE. The files are then in the folder `GrappStar` in your hom
 | black file 5c | later, with the motor. **Not needed before the first spring** |
 | after motor photos, black file 6 | wait for the photos of the motor |
 
-[`TODAY_2.pdf`](TODAY_2.pdf) starts the launcher: first the key test, then the winch in two prints. **Files of the launcher from before 24 December 2026 (evening) do not fit the steel bearings: throw them away.** What you do before 8 January stands in your plan after the drill test (folder `2_AFTER_THE_DRILL_TEST`).
+[`TODAY_2.pdf`](TODAY_2.pdf) starts the launcher, only after the police have answered: first the key test, then the winch in two prints. **Files of the launcher from before 24 December 2026 (evening) do not fit the steel bearings: throw them away.** What you do before 8 January stands in your plan after the drill test (folder `2_AFTER_THE_DRILL_TEST`).
 
 State of 24 December 2026. The big plate of the dart is printed. No machine part has to be bought. The short version of this page, with ticks and pictures for the phone: [GrappStar today](https://claude.ai/artifact/S2bbqVftDPjXAJat3d7cAq).
 
@@ -59,7 +59,7 @@ Look at the table above first: it says when. All files in the folder `ready` ope
 | 8 | [`5_launcher_strong_parts_PPACF`](../../base/print_sets/ready), 3 prints | PPA-CF | 0.46 kg | 6 h 15, 10 h 25, 5 h 40 | the loaded parts again in strong plastic, once the PLA ones fit and turn well. a and b go in **before the first spring**, c is for the motor |
 | 9 | [`6_motor_strong_parts_PPACF`](../../base/print_sets/ready/6_motor_strong_parts_PPACF.3mf) | PPA-CF | 0.12 kg | 5 h 20 | **last, after the photos too**: the three parts on the wiper motor in strong plastic |
 
-**The best order for row 4 and 5 is not the order of the numbers.** By hand 1a and 1b, then the soft bumpers, then by hand 6a, 6b, 4, 3, 7a, 7b, 5a, 5b, 5c and 2. Start each print at 7 in the morning, nobody sleeps while it prints. So the winch works after two days and the gears turn after 26 hours of printing. What to look at while it prints, when to stop and what to save: [`PRINT_DOCTOR.pdf`](../next_version/faster_print/doctor/PRINT_DOCTOR.pdf). The big flat tile, which can wait, comes last. Two pages for every plate show what to clean, what to check, what to build and how to test it: [`BOOK_1_launcher_by_hand.pdf`](../../base/print_sets/BOOK_1_launcher_by_hand.pdf).
+**The best order for row 4 and 5 is not the order of the numbers.** By hand 1a and 1b, then the soft bumpers, then by hand 6a, 6b, 4, 3, 7a, 7b, 5a, 5b, 5c and 2. Start each print at 7 in the morning, nobody sleeps while it prints. So the winch should work after two days, and the gears should turn after 26 hours of printing. What to look at while it prints, when to stop and what to save: [`PRINT_DOCTOR.pdf`](../next_version/faster_print/doctor/PRINT_DOCTOR.pdf). The big flat tile, which can wait, comes last. Two pages for every plate show what to clean, what to check, what to build and how to test it: [`BOOK_1_launcher_by_hand.pdf`](../../base/print_sets/BOOK_1_launcher_by_hand.pdf).
 
 **Weigh your rolls first:** the launcher needs about 4.3 kg of PLA. Too little? Say so in the chat before you start. Make nothing lighter by yourself: every part stays at 100 % (a newer sum of 24 December 2026 shows that a light deck tile without solid blocks is too weak). The launcher files are in [`base/print_sets/ready`](../../base/print_sets/ready), the books one folder higher: BOOK_1, then [`HOW_TO_BUILD_2_motor_side.pdf`](../../base/print_sets/HOW_TO_BUILD_2_motor_side.pdf), and [`BOOK_3_springs_and_shots.pdf`](../../base/print_sets/BOOK_3_springs_and_shots.pdf) for later. The dart's building steps in pictures: [`KEDGE_v37_build_in_pictures.pdf`](../../kedge/pack_v37/KEDGE_v37_build_in_pictures.pdf).
 
@@ -81,12 +81,12 @@ tube and the groove round it (the paperclip runs there). Trim the brim of both c
 **Put these on the table first. Most of it is in the house:** soldering iron, sharp knife, fine flat file, pliers, side cutters, tweezers, the key for the small screws, a caliper or a ruler, kitchen scale, luggage scale, multimeter, vaseline, sticky tape, a thick glove, safety glasses for everybody, a board about 60 x 40 cm, 13 wood screws 3 x 20 mm, a round stick 20 mm thick, a full 2 litre bottle, paperclips. And the two steel one-way bearings: rings, 47 mm wide, with a 20 mm hole.
 
 1. **Garden tests.** First one printed drill, by hand: [`BITE_TEST.pdf`](../next_version/drill_bite/BITE_TEST.pdf). Then the nine printed pieces: [`GARDEN_PULL_TEST.pdf`](../next_version/anchor_tests/GARDEN_PULL_TEST.pdf), pages 1 to 3, with [`PULL_FORM.pdf`](../next_version/anchor_tests/PULL_FORM.pdf). Page 4 is for later. Later one drill on its motor and arm in your hand: [`T1_drill_bite.pdf`](../../testkit/protocols/T1_drill_bite.pdf), part A. Solder two 50 cm wires to the drill motor's tabs before it goes into its arm. Power: the small spare supply board set to 8.0 V, on the battery wire with the 10 A fuse ([`docs/build/ELECTRONICS_BUILD.pdf`](ELECTRONICS_BUILD.pdf), step D3), never bare cells. Battery out before you touch the drill.
-2. **The letter.** An adult asks the police Firearms Registry in writing whether the launcher needs a licence or a permit ([`docs/safety/LETTER_FIREARMS_REGISTRY.md`](../safety/LETTER_FIREARMS_REGISTRY.md) is ready to fill in). The answer has to be there before the first spring goes on. Everything else can go on meanwhile.
+2. **The letter.** An adult asks the police Firearms Registry in writing whether the launcher needs a licence or a permit ([`docs/safety/LETTER_FIREARMS_REGISTRY.md`](../safety/LETTER_FIREARMS_REGISTRY.md) is a draft to fill in). First ask a lawyer or a free legal line, then sign and send it. No hurry. The answer has to be there before the first spring goes on. **Also before any part of the launcher is printed, the winch too:** the letter says that nothing of it is printed. All tests with dart, soil, sand and motor photos go on meanwhile.
 3. **Wiper motor photos**, sheet [`0_measuring_card.pdf`](../../base/stages/0_measuring_card/0_measuring_card.pdf). Four parts of the motor drive wait for them.
 4. **Take the supports off and put the dart together** in plastic, without the electronics first: [`KEDGE_v37_after_the_print.pdf`](../../kedge/pack_v37/KEDGE_v37_after_the_print.pdf) shows what to clean, five things to measure and the dry build. Does the right-angle motor (its two metal tabs cut and folded first) drop into its place and hang on its shaft?
 5. **Count your M3 x 8 screws.** The launcher needs 57 (3 more if the old screws of the wiper motor's cover are gone), the dart 5. 11 more screws if the rover's plate is plastic or thin metal. Inserts: 19 for the launcher, 7 for the dart, 1 more if you print the launcher's small fit test. Parts you print a second
    time in strong plastic need their inserts again (7 for the launcher, 5 for the dart): take them out of the PLA parts or use new ones, your 40 are enough. **Send the photo of the five things** (TODAY, job 3) before you melt any insert in. About 4 mm wide is right. About 5 mm wide: melt nothing in.
-6. **Springs**, safety glasses on: count them. Measure one from hook to hook, then hang 1, 2 and 3 kg of water bottles on it and measure each time.
+6. **Springs:** count them, then an adult keeps them, in their bag, apart from everything else. **Hang nothing on them before the police have answered.** After that, safety glasses on: measure one from hook to hook, then with 1, 2 and 3 kg of water bottles.
 7. **Real numbers without any launcher:** [`testkit/README.md`](../../testkit/README.md). Three tests work with things from the house: how right is the scale, what soil is it, how strong is it today. The lists are on the sheets. Start the soil jar first, it stands for 2 days; the oven only with an adult. The stick shows which soil is stronger and by how much, it does not say what the dart will hold.
 8. If there is time, flash both small boards on the USB cable, no battery: [`firmware/dart/README.md`](../../firmware/dart/README.md) and [`firmware/base/README.md`](../../firmware/base/README.md), parts A to C.
    The dart's board got very hot on USB last time. Most of that is normal: with its WiFi on all the time it runs at 50 to 60 C. Too hot to touch within ONE minute is not normal: unplug it, use the spare, and do the small test in [`firmware/dart/README.md`](../../firmware/dart/README.md), "Is this board too hot?".
@@ -99,7 +99,7 @@ tube and the groove round it (the paperclip runs there). Trim the brim of both c
 - The file "after motor photos" waits for the photos.
 - No springs before the launcher has passed its tests without them, and before the answer to the letter. Nothing is ever fired without the line tied on, except the dummy in BOOK_3.
 - An adult is there for the ten minute brake test and for every shot. The two test day cards (by hand, with the motor), the emergency card and the risk form in [`docs/safety`](../safety) are one page each: print them.
-- No pull with the winch on the rover before the tipping test ([`docs/rover/MOUNTING_SHEET.pdf`](../rover/MOUNTING_SHEET.pdf)): the rope pulls high up, and a light rover falls onto its nose.
+- No pull with the winch on the rover before the tipping test ([`docs/rover/MOUNTING_SHEET.pdf`](../rover/MOUNTING_SHEET.pdf)): the rope would pull high up, and by our sums a light rover falls onto its nose.
 - Battery unplugged before you touch, add or move a wire. On the dart: the plug in the tail out, and never in together with the USB cable.
 - No battery cell goes into the dart before every tick of steps 1 to 4 is on [`CHECK_BEFORE_POWER.pdf`](../review/attack_wiring/CHECK_BEFORE_POWER.pdf). The plug in the tail must never go into the wide white socket beside it.
 
@@ -108,11 +108,11 @@ tube and the groove round it (the paperclip runs there). Trim the brim of both c
 - **The dart you printed in PLA could not have held its two right-angle motors.** They were drawn turned by a quarter turn, with the shaft 2 mm off. I found
   it by measuring your photos again, and the makers' drawings of this motor say the same. The new frame is built round their true shape, and the plastic test build shows whether it is right.
 - The drills are held on by a bent paperclip, the rope runs round a printed post in the frame, the nose clicks on, there is no glue. Five screws in the whole dart.
-- The launcher's giant gear wheel is gone. Three small gears, held on both sides, carry the turn from the motor to the winch. They turn on three plain posts, so these need vaseline. If you kept older launcher files, throw them away.
+- The launcher's giant gear wheel is gone. Three small gears, held on both sides, are to carry the turn from the motor to the winch. They turn on three plain posts, so these need vaseline. If you kept older launcher files, throw them away.
 - The order of building the dart is new: you switch it on and test the motors while everything is still open. The lid, the covers and the tail go on after that.
-- The drills cannot be pushed into the ground by the dart itself, it is too light. A gentle pull on the rope (200 to 300 g) makes the tips dig in, so the
-  base winds in slowly while the dart drills.
-- The base uses only the white wheel of your wiper motor: a printed cover replaces the steel one, a disc sits on the wheel. One motor does it all: one way
+- By our sums the dart is too light to push its drills into the ground. A gentle pull on the rope (200 to 300 g) should help the tips a little, so the
+  program winds in slowly while the dart drills. By our newest sums the winch cannot hold so gentle a pull, and in most garden soil the drills will not get in. Nothing is tested.
+- The base uses only the white wheel of your wiper motor: a printed cover replaces the steel one, a disc sits on the wheel. One motor is to do it all: one way
   it draws and fires the springs, the other way it winds the rope.
 
 ## 5. The guesses that matter most
@@ -153,12 +153,12 @@ All the base's guesses: [`base/spec/ASSUMPTIONS.md`](../../base/spec/ASSUMPTIONS
 | Garden test day: stopwatch, keypad and result picture | [open it](https://claude.ai/artifact/QGF86sda5SYdfYjXH2otcT) |
 | Judge practice: one of you asks, the others answer aloud | [open it](https://claude.ai/artifact/PLkg1axqvYhsxKxjED5QpB) |
 | Dart in 3D: turn it, take it apart, cut it open | [open it](https://claude.ai/artifact/Sqt8tF67veTYfxQjUFTZ5f) |
-| The whole mission as a film: load, fire, land, dig in, pull, come home | [open it](https://claude.ai/artifact/1ViGrPqAX8p8bqLS6EPbs1) |
-| How the launcher works, seven small moving models | [open it](https://claude.ai/artifact/4FS4cuki8LGmEv3vkZhPgt) |
+| The whole mission as a computer film, nothing of it has happened yet: load, fire, land, dig in, pull, come home | [open it](https://claude.ai/artifact/1ViGrPqAX8p8bqLS6EPbs1) |
+| How the launcher should work, seven small moving models | [open it](https://claude.ai/artifact/4FS4cuki8LGmEv3vkZhPgt) |
 | Garden and pull tests of the dart | [`kedge/DART_PULLTEST.md`](../../kedge/DART_PULLTEST.md); with tables to print and a program that does the sums: [`testkit`](../../testkit) |
 | Safety: two test day cards, emergency card, battery card, risk form | [`docs/safety`](../safety) |
 | The launcher on the rover | [`docs/rover/MOUNTING_SHEET.pdf`](../rover/MOUNTING_SHEET.pdf) |
-| How everything works, ten sums by hand, fifty questions and answers | [`docs/learn/KNOW_YOUR_MACHINE.pdf`](../learn/KNOW_YOUR_MACHINE.pdf) |
+| How everything should work, ten sums by hand, fifty questions and answers | [`docs/learn/KNOW_YOUR_MACHINE.pdf`](../learn/KNOW_YOUR_MACHINE.pdf) |
 | How the design got here, sixteen steps with their proof | [`docs/report/HOW_IT_GOT_HERE.md`](../report/HOW_IT_GOT_HERE.md) |
 | Dart, next version: what changed and what the checks said | [`docs/test_runs/2026-12-23_dart_round10.md`](../test_runs/2026-12-23_dart_round10.md) |
 | How well the dart should hold, and why | [`kedge/soil/SOIL_CHECK.md`](../../kedge/soil/SOIL_CHECK.md) |

@@ -12,14 +12,14 @@
 <link rel="stylesheet" href="css/edges.css">
 <link rel="stylesheet" href="css/site.css">
 
-<noscript><style>video[data-play],svg.draw:empty,body:not(.p-try) label.c,body:not(.p-try) .seg,.bench .open,.bench .told,.bench .pick,.again,.arrows,.stage,.pick.big{display:none!important}</style></noscript>
+<noscript><style>video[data-play],svg.draw:empty,body:not(.p-try) label.c,body:not(.p-try) .seg,.bench .open,.bench .told,.bench .pick,.again,.arrows,.stage,.pick.big,.cap .pick{display:none!important}[data-for][hidden]{display:block!important}</style></noscript>
 </head>
 <body class="p-launcher" data-kg="6" data-ready="6.6">
 <a class="skip" href="#main">Skip to the text</a>
 <header class="bar">
   <a class="name" href="index.html">GrappStar</a>
   <button class="menu" type="button" aria-expanded="false" aria-controls="nav" onclick="var n=document.getElementById('nav'),o=n.classList.toggle('open');this.setAttribute('aria-expanded',o);this.textContent=o?'Close':'Menu'">Menu</button>
-  <nav id="nav" aria-label="Pages"><ul><li><a href="dart.html">Dart</a></li><li><a href="launcher.html" aria-current="page">Launcher</a></li><li><a href="films.html">Films</a></li><li><a href="proof.html">Proof</a></li><li><a href="why.html">Why</a></li><li><a href="build.html">Build</a></li><li><a href="next.html">Next</a></li><li><a href="try.html">Try it</a></li></ul></nav>
+  <nav id="nav" aria-label="Pages"><ul><li><a href="dart.html">Dart</a></li><li><a href="launcher.html" aria-current="page">Launcher</a></li><li><a href="films.html">Films</a></li><li><a href="proof.html">Proven?</a></li><li><a href="why.html">Why</a></li><li><a href="build.html">Build</a></li><li><a href="next.html">Next</a></li><li><a href="try.html">Try it</a></li></ul></nav>
   <div class="tow" aria-hidden="true"></div>
 </header>
 <main id="main">
@@ -47,7 +47,7 @@
     <svg class="draw" viewBox="-276 -272 640 448" role="img" aria-label="Side view of the launcher's gears, its sled on the slanted rail, a spring, and the drum with the rope"></svg><noscript><p class="capn">This drawing needs JavaScript. It shows: Side view of the launcher's gears, its sled on the slanted rail, a spring, and the drum with the rope</p></noscript>
     <div class="side">
       <h2>Turn the motor and watch</h2>
-      <p class="lead">The real gears, tooth for tooth, seen from the side, in the colours they are printed in. The blue ones are to carry the motor's turning: to the right to the sled, to the left to the winch. The orange piece on the big gear is the gap.</p>
+      <p class="lead">The gears as they are drawn, tooth for tooth, seen from the side, in the colours they are to be printed in. The blue ones are to carry the motor's turning: to the right to the sled, to the left to the winch. The orange piece on the big gear is the gap.</p>
       <div class="pick big" role="group" aria-label="Motor">
         <button type="button" data-m="fwd" aria-pressed="false">Forward: draw and fire</button>
         <button type="button" data-m="stop" aria-pressed="true">Off</button>
@@ -68,7 +68,7 @@
       <li><b>A fuse made of printer filament.</b> Two bits of 1.75 mm filament hold the smallest gear on its shaft. If something jams, they should break first, at about two and a half times what the draw needs.</li>
       <li><b>No way back.</b> Once the springs are drawn, only a shot empties the launcher. A bar through both walls of the rail holds the sled until everybody stands behind.</li>
     </ul>
-    <figure class="late reel"><video data-play data-poster="media/films/b_shot.jpg" muted loop playsinline controls preload="none" width="1280" height="720" aria-label="The springs throw the sled forward and the dart leaves the rail"><source src="media/films/b_shot.mp4" type="video/mp4"></video><noscript><a href="media/films/b_shot.mp4"><img src="media/films/b_shot.jpg" alt="Play the film: The springs throw the sled forward and the dart leaves the rail" width="1280" height="720" loading="lazy" style="width:100%"></a></noscript><figcaption><b>Computer picture from a calculation. Not filmed, not a test.</b> <span class="dim">The same moment from outside, about 35 times slower than calculated. The rover is a stand-in.</span></figcaption></figure>
+    <figure class="late reel"><video data-play data-poster="media/films/b_shot.jpg" muted loop playsinline controls preload="none" width="1280" height="720" aria-label="The springs throw the sled forward and the dart leaves the rail"><source src="media/films/b_shot.mp4" type="video/mp4"></video><noscript><a href="media/films/b_shot.mp4"><img src="media/films/b_shot.jpg" alt="Play the film: The springs throw the sled forward and the dart leaves the rail" width="1280" height="720" loading="lazy" style="width:100%"></a></noscript><figcaption><b>Computer picture from a calculation. Not filmed, not a test.</b> <span class="dim">The same moment from outside, about 35 times slower than calculated. Drawn from an older sum with stronger springs, 8.1 metres a second. The rover is a stand-in.</span></figcaption></figure>
   </div>
 </section>
 
@@ -84,7 +84,7 @@
         <tr><th scope="row">Backward</th><td data-l="Springs:">that bearing slips, a second one keeps the big gear still</td><td data-l="Winch:">the collar screws itself in, the drum winds</td><td>pull the rover, bring the dart home</td></tr>
         <tr><th scope="row">Off</th><td data-l="Springs:">worm gear and second bearing hold the springs</td><td data-l="Winch:">the worm gear holds the drum</td><td>hold, without current</td></tr>
       </tbody></table>
-    <p class="m" style="margin-top:30px">When the motor changes direction it turns 36 degrees without doing anything. The collar needs 29 of them. So the drum is always free before the sled moves. In the drawing, that is. No launcher of this version has been built.</p>
+    <p class="m" style="margin-top:30px">When the motor changes direction it turns 36 degrees without doing anything. The collar needs 29 of them. So the drum is always free before the sled moves. In the drawing, that is. No launcher has been built yet.</p>
   </div>
 </section>
 
@@ -103,7 +103,7 @@
   </div>
 </section>
 
-<section class="wide plastic"><video data-play data-poster="media/films/m_glass_launcher.jpg" muted loop playsinline controls preload="none" width="1280" height="720" aria-label="The plates of the launcher become clear like glass and show the gears, the shafts, the springs, the battery and the boards while it turns"><source src="media/films/m_glass_launcher.mp4" type="video/mp4"></video><noscript><a href="media/films/m_glass_launcher.mp4"><img src="media/films/m_glass_launcher.jpg" alt="Play the film: The plates of the launcher become clear like glass and show the gears, the shafts, the springs, the battery and the boards while it turns" width="1280" height="720" loading="lazy" style="width:100%"></a></noscript><div class="say3"><h2>With walls of glass</h2><p>The plates turn clear, so you can look at the gears, the shafts, the battery and the boards behind them. The real one is printed in solid plastic. <span class="dim">Computer picture from a calculation. Not filmed, not a test.</span></p></div></section>
+<section class="wide plastic"><video data-play data-poster="media/films/m_glass_launcher.jpg" muted loop playsinline controls preload="none" width="1280" height="720" aria-label="The plates of the launcher become clear like glass and show the gears, the shafts, the springs, the battery and the boards while it turns"><source src="media/films/m_glass_launcher.mp4" type="video/mp4"></video><noscript><a href="media/films/m_glass_launcher.mp4"><img src="media/films/m_glass_launcher.jpg" alt="Play the film: The plates of the launcher become clear like glass and show the gears, the shafts, the springs, the battery and the boards while it turns" width="1280" height="720" loading="lazy" style="width:100%"></a></noscript><div class="say3"><h2>With walls of glass</h2><p>The plates turn clear, so you can look at the gears, the shafts, the battery and the boards behind them. The real one is to be printed in solid plastic. <span class="dim">Computer picture from a calculation. Not filmed, not a test.</span></p></div></section>
 <section class="band topsoil ground">
   <div class="in">
     <figure class="late"><img src="media/photo-night.webp" alt="The launcher from the motor side in front of black: a silver wiper motor, a row of blue gears, long springs along the slanted rail, the orange and black dart in its half pipe" width="1800" height="1012" loading="lazy" decoding="async"><figcaption>The motor side. The silver motor turns the blue gears. The long coil beside the rail is one of the springs. Rendered from the drawings, not a photograph.</figcaption></figure>
@@ -112,7 +112,7 @@
   <div class="in two">
     <div class="head" style="margin:0"><h2>How it fits together</h2>
       <p class="lead">Two flat side plates are to carry the rail and the axles. Square lugs sit in square holes, so the shape takes the load and the screws only keep things in place.</p>
-      <p class="dim">Nobody has measured the motor. Three springs ask it for about 2 newton metres. We guess that it can give 6, until somebody hangs a scale on it. If it turns out weak, two springs should do.</p>
+      <p class="dim">Nobody has measured the motor. Three springs ask it for about 2 newton metres. We guess that it can give 6, until somebody hangs a scale on it. If it turns out weak, two springs should do. By our sums five shots warm it by about 33 degrees, so after five it is to rest for half an hour.</p>
       <p><b>The rope pulls too high up.</b> It leaves the launcher about 55 cm above the ground, so by our sums a light rover tips on to its nose before the full pull. That was found in December, after the parts were drawn.</p>
       <p><b>It is too heavy.</b> By the drawings it weighs about 6 kg empty, about 6.6 kg with battery and dart. That can only sit on a rover that is much heavier than our dart can pull. Making it lighter is the first goal of the next version.</p></div>
     <table>
@@ -137,8 +137,8 @@
   <a class="nextup" href="films.html"><span class="dim">Every step of a mission as a short film, made by the computer.</span><b>Watch it work</b></a>
   <div class="hole" aria-hidden="true"></div>
   <div class="cols">
-    <div class="small dim m"><p>State of 24 December 2026. No complete machine exists yet, nothing of this version has been fired, and no drill of it has been in soil. Hollow figures on this site are calculated, solid ones are real.</p><p>Pictures are rendered from the drawings. Built with the help of AI.</p></div>
-    <ul class="small"><li><a href="dart.html">Dart</a></li><li><a href="launcher.html">Launcher</a></li><li><a href="films.html">Films</a></li><li><a href="proof.html">Proof</a></li></ul>
+    <div class="small dim m"><p>State of 24 December 2026. No complete machine exists yet, nothing has ever been fired, and no drill has been in soil. Hollow figures on this site are calculated, solid ones are real.</p><p>Pictures are rendered from the drawings. An AI tool made most of the drawings, the programs and the sums.</p></div>
+    <ul class="small"><li><a href="dart.html">Dart</a></li><li><a href="launcher.html">Launcher</a></li><li><a href="films.html">Films</a></li><li><a href="proof.html">Proven?</a></li></ul>
     <ul class="small"><li><a href="why.html">Why</a></li><li><a href="build.html">Build</a></li><li><a href="next.html">Next</a></li><li><a href="try.html">Try it</a></li><li><a href="proof.html#made">How it was made</a></li><li><a href="story.html">How it got here</a></li><li><a href="data.html">Open data</a></li></ul>
   </div>
 </footer>

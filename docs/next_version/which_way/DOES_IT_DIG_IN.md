@@ -51,30 +51,34 @@ CALCULATED, strict sum, dry sand, slides in x of 100. The hold counts only when 
 
 ## 3. A test of half an hour for each row, before the print of 4.4 hours
 
-**The small scoop,** print 13c, `small_scoop_sharp_PLA.3mf` (42 minutes, 5 g, edge about 0.36 mm, no filing). **You need:** a tin, 30 x 14 x 5 cm inside, 4.5 cm of dry table salt or dry sand in it. Smooth thread, a round smooth pencil or stick taped across the rim (or the printed guide), a paper cup, kitchen scale, a die, coins, a stool with a towel. **Damp or lumpy salt says yes too easily:** spread it out to dry first, and look for a damp crust on top. Glasses on, no salt in the eyes. **Cup and salt together weigh 50 g.** Tape the tin to the table.
+*Changed on 24 December, before any try: **only row B decides, so do B first.** Until then A came first, then B, then C. A is about a thrown scoop, and that is out. In pretend data A alone would have changed the print in 2 of 100 cases ([WHAT_IS_EACH_TEST_WORTH](../../report/WHAT_IS_EACH_TEST_WORTH.md)). A, C and E are for fun, another evening.*
+
+**The small scoop,** print 13c, `small_scoop_sharp_PLA.3mf` (42 minutes, 5 g, edge about 0.36 mm, no filing). **You need:** a tin, 30 x 14 x 5 cm inside, 4.5 cm of dry table salt or dry sand in it. Smooth thread, a round smooth pencil or stick taped across the rim (or the printed guide), a paper cup, kitchen scale, a die, coins, a stool with a towel. **Look along the front edge first: a hair or a blob there can turn a yes into a no.** Pull it off, no file, and begin the row again. **Damp or lumpy salt says yes too easily:** spread it out to dry first, and look for a damp crust on top. Glasses on, no salt in the eyes. **Cup and salt together weigh 50 g.** Tape the tin to the table.
 
 1. Thread through the hole at the line end, over the stick, about 30 cm in all, a loop at its other end for the cup. Stir and smooth the salt before every drop.
-2. A die says which side looks **down** when you let go: 1 nose, 2 flat blade, 3 hoop, 4 left side, 5 right side, 6 rear edge. Let it fall **from 30 cm above the salt,** close to the wall far from the stick.
+2. A die says which side looks **down** when you let go: 1 nose, 2 flat blade, 3 hoop, 4 left side, 5 right side, 6 rear edge. Let it fall **from 30 cm above the salt,** close to the wall far from the stick. **Leave it as it lies,** also on its side: that is the test.
 3. Pull the thread down with two fingers, slowly, until the **scoop** has moved **10 cm,** or stops by itself.
 4. **Hang the cup on the loop, well above the stool. Let go gently, wait until it hangs still for a moment, and make a pen mark on the thread at the stick. Count slowly to ten.**
 
 > **Bitten = the mark has moved less than a finger's width (1 cm), and stands still after the ten seconds.** Still creeping: not bitten. It does not matter how the scoop looks, also on its side. Only upside down, hoop below, is never a bite. The cup runs away at once: not bitten. **In doubt: not bitten.**
+
+**Laid down by hand (B and C):** at the far wall, on nose and line end, **nose toward the stick,** both sides equally high, nose 5 mm in. **It falls back when you let go. So keep one finger on the line end, draw the thread with the other hand, and let go only when the scoop moves.** It fell over before the thread was tight: set it down again, does not count. After that every try counts, also when it tips onto its side.
 
 It hits a wall, misses the tin, or its nose touches the wall by the stick: again, does not count. Write **1** for bitten, **U** for upside down, **S** for slid.
 
 | | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | Bites |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | **A.** From 30 cm | | | | | | | | | | | ___ |
-| **B.** Set down by hand at the far wall, blade below, nose 5 mm in, then steps 3 and 4 | | | | | | | | | | | ___ |
+| **B.** Laid down by hand (see above), then steps 3 and 4 | | | | | | | | | | | ___ |
 | **C.** Like B, 8 g of coins taped on top of the blade, behind the edges, same left and right | | | | | | | | | | | ___ |
 | **E.** From 30 cm again, with the coins: only if A failed | | | | | | | | | | | ___ |
 
 
-**Stop early. 8 bites in a line: enough, you are done.** More tries cannot undo it. **3 misses in a line: over,** 8 of 10 cannot be reached any more, go to the next line.
+**Stop early. 8 bites in a line: enough, you are done.** More tries cannot undo it. **3 misses in a line: over,** 8 of 10 cannot be reached any more, stop too.
 
-- **A: 8 or more: print the big one,** 13d, `middle_scoop_sharp_PLA.3mf`, 4.4 h, 118 g. This is a strong yes. Fewer: do B.
-- **B: 8 or more: print the big one.** It is laid down by hand on the sand morning too. It bites, it only does not land well. Fewer: do C.
-- **C: 8 or more: you may print the big one, but it is a weak yes.** The weight for each cm2 counts, and the big one has it. **Fewer: do not print it.**
+- **B: 8 or more: print the big one,** 13d, `middle_scoop_sharp_PLA.3mf`, 4.4 h, 118 g. It is laid down by hand on the sand morning too. **Fewer: do not print it.**
+- **A decides nothing.** It tells if a dropped scoop lands well.
+- **C decides nothing.** With coins the weight for each cm2 is that of the big one: many bites in C and few in B would be worth a question in the chat.
 - **E does not decide the print. It tells if weight stops the tipping:** 8 or more, after A failed: the big one gets 120 g of coins, flat on top of the blade, half on each side of the arm.
 
 **How often this is wrong** (CALCULATED): a scoop that bites half the time passes one row in 5 of 100 tests, and one of the three rows in 16. One that bites 85 of 100 times passes row A in 82, one with 95 in 99.
@@ -89,7 +93,8 @@ It hits a wall, misses the tin, or its nose touches the wall by the stick: again
 
 **Row B is the test at home of "laid by hand it digs in"** (added on 24 December, before any drop; the printed sheet stays as it is).
 
-- The sum for the big one says [10 to 100 of 100, we plan with 85](../scoop_tips/THROWN.md#laid-by-hand-how-sure-is-that). For the small one in salt the same sum says: **row B 8 of 10 (5 to 10), row C 10 of 10 (8 to 10)** ([how_sure_small.txt](../scoop_tips/how_sure_small.txt)).
+- The sum for the big one says [10 to 100 of 100, we plan with 85](../scoop_tips/THROWN.md#laid-by-hand-how-sure-is-that). For the small one in salt the same sum says: **row B 9 of 10 (6 to 10), row C 10 of 10 (8 to 10)**.
+- **Row B was 8 of 10 (5 to 10) until 24 December, changed before any try,** because the sheet now says how it is laid. The older sum let go of the scoop ([how_sure_small.txt](../scoop_tips/how_sure_small.txt)). Without coins it then falls back in salt too, line end about 3 cm up. Bitten, of 100 salts: **held until the thread is tight 100, let go 86. In salt twice as firm: held 100, let go only 35,** there it rolls onto its side ([fall_back_small.txt](../scoop_grains/fall_back_small.txt)). I say 9 and not 10, because the sum knows no fingers. With 8 g of coins it is 100 both ways.
 - **Ten tries are enough to tell 86 from 50:** a scoop that bites 50 of 100 times gets 8 of 10 only in 5 of 100 tests, one that bites 86 of 100 times in 84 (CALCULATED). It can not tell 86 from 70: that one still passes in 38.
 - **The tin is big enough:** the sand it pushes reaches 1.9 times its depth in front and 1.2 times to each side. For a nose 18 to 29 mm deep that is 3.5 to 5.5 cm in front and 2 to 3.5 cm beside it. Smaller than 30 x 14 x 5 cm: the walls help it ([TABLE_TEST](../table_test/TABLE_TEST.md)).
 - **Salt or dry sand, not rice:** a grain of rice is far too big for this piece. Not a milk carton or a tin instead of the print: a carton gets soft and its edge is another one, a cut tin cuts hands.

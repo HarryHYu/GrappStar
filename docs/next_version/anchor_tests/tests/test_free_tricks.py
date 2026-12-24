@@ -29,7 +29,7 @@ def test_small_things():
     assert f"loses {J['angle_loss'][0]:.0f} to {J['angle_loss'][2]:.0f} %, middle {J['angle_loss'][1]:.0f} %" in T
     assert "70 to 95 %" in line("Head leaning 15 degrees away") and "113 to 152 %" in line("Head leaning 15 degrees towards") and (min(F.LEAN["away"]), max(F.LEAN["to_the_pull"])) == (.70, 1.52)
     assert J["lean_sum"]["-15"] < J["lean_sum"]["-5"] < 1 < J["lean_sum"]["5"] < J["lean_sum"]["15"]
-    assert howmany.need(1.7, round(howmany.scatter(), 2)) == 7 and "in 7 rounds" in T and f"{100 * J['own_scatter']:.0f} %" in T
+    assert howmany.need(1.7, round(howmany.scatter(), 2)) == 7 and "in 7 rounds" in T and "87 of 100" in T and f"{100 * J['own_scatter']:.0f} %" in T
 
 
 def test_program_gives_the_file():
@@ -37,4 +37,4 @@ def test_program_gives_the_file():
     assert float(F.np.percentile(o, 10)) == pytest.approx(x["one"]) and float(F.np.percentile(t, 10)) == pytest.approx(x["two"])
 
 
-def test_plain_page(): assert "\u2014" not in T and "Not in rounds 1 to 12" in T and "We have pulled nothing yet" in T and all(os.path.exists(os.path.join(H, p)) for p in re.findall(r"\]\(([^)h][^)]*)\)", T))
+def test_plain_page(): assert "\u2014" not in T and "Not in rounds 1 to 12" in T and "We have pulled nothing yet" in T and not [p for p in re.findall(r"\]\(([^)h][^)]*)\)", T) if not os.path.exists(os.path.join(H, p)) and not ("docs/media/" in p and not os.path.isdir(os.path.join(H, "../../media")))]          # GitHub's own test copy comes without the pictures

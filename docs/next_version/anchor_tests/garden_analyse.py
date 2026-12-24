@@ -1,7 +1,8 @@
 """Your pulls against the prediction.   python3 analyse.py my_pulls.csv        needs matplotlib (pip install matplotlib)
 Reads a table like empty_table.csv, prints the results in words, writes my_pulls_chart.png and my_pulls_result.txt beside it.
 The prediction comes from prediction.json, made before any pull. Do not change that file afterwards."""
-import csv, json, math, os, statistics as st, sys
+import csv, json, math, os, re, statistics as st, sys
+sys.path.append(os.path.dirname(os.path.abspath(__file__))); import number_limits as limits          # what is possible at all: limits.json, the same for paper, phone and laptop
 HERE = os.path.dirname(os.path.abspath(__file__)); G = 9.81
 PIECES = {"thick stick": "thick_stick", "long screw": "long_screw", "wide screw": "wide_screw", "middle stick": "middle_stick", "thin stick": "thin_stick", "dart's drill": "dart_drill", "plate": "plate", "flat plough": "flat_plough", "folded plough": "folded_plough"}
 SOILS = {"dry sand": "sand_dry", "damp sand": "sand_damp", "dug bed": "bed_dug", "settled soil": "loam_settled", "firm lawn": "lawn_hard"}
@@ -27,7 +28,46 @@ T985 = [0, 21.205, 5.643, 3.896, 3.298, 3.003, 2.829, 2.715, 2.634, 2.574, 2.527
 TWO_STEPS, STEP1 = (("long screw", "thick stick"), ("long screw", "middle stick")), 40      # these two are looked at twice: after 12 rounds, and once more with rounds 41 to 48 if the first look decided nothing. So 97 %, not 95 % (docs/report/paper/garden_pulls/two_steps.py)
 level = lambda a, b: 97 if (a, b) in TWO_STEPS else 95
 SAME_STOP = {("dart's drill", "thin stick"): 5.0}          # both stop here: with 8 and 5 kg the drill could only lose
-ENOUGH = 5                                                  # fewer pulls than this: no verdict
+ENOUGH = 5                                                  # fewer usable pulls than this: no verdict
+PLANNED = 12                                                # no answer before so many rounds were pulled in the same ground, each ground alone. Not a middle, not a ratio, not a picture: who sees a tendency stops too early
+NEED = 8                                                    # so many of them must be whole for each stick: a bad film is seen only in the evening. Fewer: a third morning. Few whole rounds make the range wider by themselves, a wrong answer does not come more often: docs/report/paper/garden_pulls/eight_whole.py. Fixed on 24 December 2026, before any pull
+PLANNED_SCOOP = 5                                           # only scoops in this ground: the scoop morning has five rounds
+MAIN3 = ("thick stick", "long screw", "middle stick")
+
+
+def ended(fn):
+    """the grounds in which the student ended the test early: lines like "# ended: settled soil" in the table"""
+    return {s for s in re.findall(r"^#\s*ended:\s*(.+?)[\s,;]*$", open(fn, encoding="utf-8-sig").read().lower(), re.M) if s in SOILS}
+def whole_rounds(pulls):
+    """(whole, spoiled, gap) for the pulls of ONE ground, rounds 1 to 40. Rounds are counted, not read off the highest number: a spoiled one is done again, and a second phone has only its own.
+    Whole: nothing in it broke or hit a stone, and the long screw and a stick were pulled (other pieces: two of them, or the only one there is). A stick that is still being pulled (seen in one of the last four rounds) may not be missing either: a film that nobody has is a missing pull, a stick that broke for good is not. A pull that stopped at the limit counts. gap: so many rounds are missing before the first"""
+    P = [p for p in pulls if p["piece"] in MAIN3]; K = {p["piece"] for p in P}; main = "long screw" in K and len(K) > 1; P = [p for p in (P if main else pulls) if p["round"] <= STEP1]
+    if not P: return 0, 0, 0
+    R = {}; [R.setdefault(p["round"], {}).setdefault(p["piece"], []).append(p["end"] in ("out", "limit")) for p in P]; lost = [r for r, q in R.items() if not all(any(v) for v in q.values())]; need = min(2, len({p["piece"] for p in P})); going = {n for r in sorted(R)[-4:] for n in R[r] if main}
+    return sum(r not in lost and len(q) >= need and (not main or "long screw" in q and going <= set(q)) for r, q in R.items()), len(lost), max(min(R) - 1, 0)
+def begun(pulls):
+    """(how many of the 12 planned rounds were pulled, whole or not; are all of them pulled; whole rounds for the stick that has the fewest). ONE ground, rounds 1 to 40.
+    A round done again (16, 17) stands for a planned one that has no line at all, but only for one that is over: the twelfth must be there"""
+    P = [p for p in pulls if p["piece"] in MAIN3 and p["round"] <= STEP1]; D = {n: {p["round"] for p in P if p["piece"] == n and p["end"] in ("out", "limit")} for n in MAIN3}; R = sorted({p["round"] for p in P})
+    if not D["long screw"] or not (D["thick stick"] or D["middle stick"]): return 0, False, 0
+    late = {p["piece"] for p in P if p["round"] in R[-4:]}; k = [len(D["long screw"] & D[n]) for n in ("thick stick", "middle stick") if D[n] and n in late]; N = [r for r in R if r < R[0] + PLANNED]; n = len(N) + min(N[-1] - N[0] + 1 - len(N), len(R) - len(N))
+    return n, n >= PLANNED, min(k, default=0)
+def rounds_words(whole, planned=PLANNED, ended=False, spoiled=0, gap=0):
+    """the one sentence before the planned number of rounds, the same on every page and in every program. Empty when the number is reached"""
+    if whole >= planned: return ""
+    if ended: return f"Ended after {whole} of {planned}: no answer, {whole} round{'' if whole == 1 else 's'} kept."
+    return f"{whole} of {planned} rounds, go on, the answer comes after round {planned}." + (f" {spoiled} spoiled." if spoiled else "") + (f" {'Round 1 is' if gap == 1 else f'Rounds 1 to {gap} are'} missing here: on another phone, or typed as another ground?" if gap else "")
+def typing(pulls):
+    """the first pull of round 12 is typed, the others are not: nobody looks yet. A spoiled round 12 is not typing: its other pulls were left out"""
+    P = [p for p in pulls if p["piece"] in MAIN3 and p["round"] <= STEP1]; R = sorted({p["round"] for p in P}); last = [p for p in P if p["round"] == R[0] + PLANNED - 1] if R else []
+    return bool(last) and all(p["end"] in ("out", "limit") for p in last) and not {p["piece"] for p in P if p["round"] in R[-4:]} <= {p["piece"] for p in last}
+def early(pulls, stopped=False, on=False):
+    """the sentence for the pulls of ONE ground, or "" when there may be an answer: all 12 rounds pulled, at least NEED of them whole for each stick. on: the numbers of this ground just go on from another one"""
+    w, s, g = whole_rounds(pulls); g = 0 if on else g; n, all12, k = begun(pulls)
+    if all12 and w < PLANNED and typing(pulls): n, all12 = n - 1, False
+    if w >= PLANNED or all12 and k >= NEED: return ""
+    if all12 and not stopped: return f"All {PLANNED} rounds are pulled, but only {k} are whole. At least {NEED} are needed: {NEED - k} more on a third morning, then the answer comes."
+    return rounds_words(w if stopped else min(n or w, PLANNED - 1), PLANNED_SCOOP if pulls and all(p["piece"] in SCOOPS for p in pulls) else PLANNED, stopped, s, g)
 
 
 def read(fn):
@@ -44,17 +84,16 @@ def read(fn):
         if end not in ENDS: bad(f"end '{end}' is not one of: {', '.join(ENDS)}")
         v = {}
         for k, c in (("first", "kg_first_5cm"), ("late", "kg_60_to_120cm")):
-            try: v[k] = float(r[c].replace(",", ".")) if r.get(c) else None
-            except ValueError: bad(f"'{r[c]}' is not a number")
-            if v[k] is not None and not 0 <= v[k] <= 20: bad("kg must be between 0 and 20")
+            v[k] = limits.number(r[c]) if r.get(c) else None
+            if r.get(c) and (w := limits.why("garden_kg", r[c])): bad(w)
         if end in ("out", "limit"):
             if v["first"] is None: bad("the number for the first 5 cm is missing")
             if MAIN[piece] == "first" and v["first"] == 0: bad("kg must be over 0")
             if MAIN[piece] == "late" and v["late"] is None:
                 if end == "limit": v["late"] = v["first"]          # held at the limit before it had gone 60 cm
                 else: bad("a plough needs the number for 60 to 120 cm (0 if it came out before)")
-        try: rnd = int(r.get("round", ""))
-        except ValueError: bad("the round must be a whole number")
+        if w := limits.why("round", r.get("round", "")) if r.get("round", "").isdigit() else "the round must be a whole number": bad(w)
+        rnd = int(r["round"])
         if any((rnd, soil, piece) == (p["round"], p["soil"], p["piece"]) and end in ("out", "limit") and p["end"] in ("out", "limit") for p in out): bad(f"{piece} is there twice in round {rnd}")
         out.append(dict(round=rnd, soil=soil, piece=piece, kg=v[MAIN[piece]], first=v["first"], late=v["late"], end=end, note=r.get("note", "")))
     return out, invented
@@ -79,13 +118,12 @@ def goes_on(t, m):
     """not decided after 12 rounds: is it half way or more to an answer? (long screw against thick stick, against middle stick) -> yes or no, the two products in words. The rule: docs/report/paper/garden_pulls"""
     a, b = m["ratio"] * m["low"] if "low" in m else None, t["ratio"] * t["high"] if "high" in t else None; w = [f"long screw / {n}: {c['ratio']:.2f} x {c[k]:.2f} = {p:.3f}, {'1 or more' if p >= 1 else 'under 1'}" if n[0] == "m" else f"long screw / {n}: {c['ratio']:.2f} x {c[k]:.2f} = {p:.3f}, {'1 or less' if p <= 1 else 'over 1'}" for n, c, k, p in (("middle stick", m, "low", a), ("thick stick", t, "high", b)) if p is not None]
     return a is not None and a >= 1 or b is not None and b <= 1, "; ".join(w)
-def next_step(pulls):
+def next_step(pulls, stopped=False):
     """the answer first, in plain words, then a second line with the sums ("Why: "). Go on, finished, stop, or eight more rounds. Nothing if the long screw was not pulled against a stick"""
     main = [p for p in pulls if p["piece"] in ("thick stick", "long screw", "middle stick")]; kinds = {p["piece"] for p in main if p["round"] <= 15}
     if "long screw" not in kinds or len(kinds) < 2: return None
-    first = [p for p in main if p["round"] <= STEP1]; top = max(p["round"] for p in first); good = lambda P: ("between" if t.get("high", 9) < 1 < m.get("low", 0) else "yes" if m.get("low", 0) > 1 else "no" if t.get("high", 9) < 1 else "") if (t := compare(P, *TWO_STEPS[0], steps=False)) and (m := compare(P, *TWO_STEPS[1], steps=False)) else ""
-    kept = {(p["round"], p["piece"]) for p in first if p["end"] in ("out", "limit")}; here = {p["round"] for p in first}; lost = {p["round"] for p in first if (p["round"], p["piece"]) not in kept}; whole = sum(any((r, n) in kept for n in ("thick stick", "middle stick")) and (r, "long screw") in kept for r in here - lost); gap = min(here) - 1      # rounds are counted, not read off the highest number: a spoiled one is done again, and a second phone has only its own
-    if whole < 12 and top == max(p["round"] for p in main): return f"Go on: {whole} of 12 rounds are whole{f', {len(lost)} spoiled' if lost else ''}.{f' Round 1 is' if gap == 1 else f' Rounds 1 to {gap} are' if gap else ''}{' missing here: on another phone, or typed as another ground?' if gap else ''} The answer comes after 12, also if it looks clear now."
+    first = [p for p in main if p["round"] <= STEP1]; good = lambda P: ("between" if t.get("high", 9) < 1 < m.get("low", 0) else "yes" if m.get("low", 0) > 1 else "no" if t.get("high", 9) < 1 else "") if (t := compare(P, *TWO_STEPS[0], steps=False)) and (m := compare(P, *TWO_STEPS[1], steps=False)) else ""
+    if early(pulls, stopped): return early(pulls, stopped)
     if k := good(first): return f"{answer(k, first)} Finished after 12 rounds, no more pulls needed.\nWhy: {sums(first)}."
     on, w = goes_on(*(compare(first, *q, steps=False) for q in TWO_STEPS)); more = {p["round"] for p in main if p["round"] > STEP1 and p["end"] in ("out", "limit")}
     if not on: return f"No clear winner in this ground. {answer('', first)}Stop here, more rounds would hardly change it.\nWhy: not decided and under half way. {w or 'Too few usable rounds'}."
@@ -107,15 +145,20 @@ def compare(pulls, a, b, steps=True):
     if steps and (a, b) in TWO_STEPS: pulls = two_steps(pulls)[0]
     A, B = ({p["round"]: p for p in pulls if p["piece"] == n and p["end"] in ("out", "limit")} for n in (a, b)); R = sorted(set(A) & set(B))
     top = SAME_STOP.get((a, b), 99); ok = [r for r in R if A[r]["end"] == B[r]["end"] == "out" and max(A[r]["kg"], B[r]["kg"]) < top and A[r]["kg"] > 0 and B[r]["kg"] > 0]; lost = len(R) - len(ok)
-    if len(ok) < ENOUGH: return dict(rounds=len(ok), lost=lost)
+    if len(R) < PLANNED and not (len(R) >= NEED and {a, b} <= set(MAIN3) and begun(pulls)[1]) or len(ok) < ENOUGH: return dict(rounds=len(ok), lost=lost)
     d = [math.log(A[r]["kg"] / B[r]["kg"]) for r in ok]; n = len(d); m, s = st.mean(d), st.stdev(d); w = (T985 if (a, b) in TWO_STEPS else T975)[min(n - 1, 30)] * s / math.sqrt(n)
     return dict(rounds=n, lost=lost, wins=sum(x > 0 for x in d), below=sum(x < 0 for x in d), ratio=math.exp(m), low=math.exp(m - w), high=math.exp(m + w), scatter=s / math.sqrt(2))
 
 
-def report(pulls, P, invented):
+def report(pulls, P, invented, stopped=()):
     o = ["INVENTED DATA, NOT A MEASUREMENT"] if invented else []
     for s in [s for s in SOILS if any(p["soil"] == s for p in pulls)]:
         o.append(f"\n{s.upper()}"); here = [p for p in pulls if p["soil"] == s]
+        if e := early(here, s in stopped):
+            for n in ALL:
+                k = [p["end"] in ("out", "limit") for p in here if p["piece"] == n]
+                if k: o.append(f"  {n}: {sum(k)} pull{'' if sum(k) == 1 else 's'} kept{f', {len(k) - sum(k)} left out (broke or stone)' if sum(k) < len(k) else ''}.")
+            o.append("  " + e); continue
         for n in ALL:
             mine = [p for p in here if p["piece"] == n]; good = [p for p in mine if p["end"] in ("out", "limit")]
             if not mine: continue
@@ -135,13 +178,16 @@ def report(pulls, P, invented):
             c = compare(here, a, b)
             if "ratio" not in c: continue
             q = P["ratios"][f"{PIECES[a]}/{PIECES[b]}"][SOILS[s]]; clear = "a clear difference" if c["low"] > 1 or c["high"] < 1 else "no clear difference (not a proof that they are equal)"
-            fits = "SUMS WRONG here" if c["low"] > q["high"] or c["high"] < q["low"] else "fits"
+            fits = "SUMS WRONG here" if c["low"] > q["high"] or c["high"] < q["low"] else "fits" if q["low"] <= c["ratio"] <= q["high"] else "our guess was wrong, but the two ranges still touch"
             o.append(f"  {a} / {b}: {c['ratio']:.2f} times (true value between {c['low']:.2f} and {c['high']:.2f}, {c['rounds']} rounds), {clear}. Predicted {q['best']:.2f} ({q['low']:.2f} to {q['high']:.2f}): {fits}." +
                      (f" {c['lost']} rounds ended at a limit and are missing here: look at them by hand." if c["lost"] else ""))
     return "\n".join(o).strip()
 
 
 def chart(pulls, P, fn, invented):
+    """draws only the grounds that may have an answer. None of them? Then no picture, and False"""
+    pulls = [p for p in pulls if not early([q for q in pulls if q["soil"] == p["soil"]])]
+    if not pulls: return False
     import logging, matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt; logging.getLogger("matplotlib.font_manager").setLevel(logging.ERROR)      # a missing font is no reason to shout
     plt.rcParams["font.family"] = ["Liberation Sans", "Arial", "DejaVu Sans"]; S = [s for s in SOILS if any(p["soil"] == s for p in pulls)]; rows = {s: [n for n in ALL if any(p["soil"] == s and p["piece"] == n for p in pulls)] for s in S}
     fig, axs = plt.subplots(len(S), 1, figsize=(8, 1.5 + sum(.42 * len(rows[s]) + .75 for s in S)), squeeze=False, sharex=True, gridspec_kw=dict(height_ratios=[len(rows[s]) + .8 for s in S]))
@@ -165,6 +211,7 @@ def chart(pulls, P, fn, invented):
     if invented: fig.text(.5, 1 - .08 / fig.get_figheight(), "INVENTED DATA, NOT A MEASUREMENT", ha="center", va="top", fontsize=13, fontweight="bold", color="#b3261e")
     fig.savefig(fn, dpi=160, facecolor="white"); plt.close(fig)
     if invented and fn.lower().endswith(".png"): sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../../testkit")); from stamp import stamp; stamp(fn)
+    return True
 
 
 def main(fn):
@@ -172,5 +219,5 @@ def main(fn):
     try: pulls, inv = read(fn)
     except ValueError as e: sys.exit(f"Please look at the table, {e}")
     if not pulls: sys.exit("The table is empty.")
-    t = report(pulls, P, inv); print(t); b = os.path.splitext(fn)[0]; open(b + "_result.txt", "w").write(t + "\n"); chart(pulls, P, b + "_chart.png", inv); print(f"\nChart: {b}_chart.png")
+    t = report(pulls, P, inv, ended(fn)); print(t); b = os.path.splitext(fn)[0]; open(b + "_result.txt", "w").write(t + "\n"); print(f"\nChart: {b}_chart.png" if chart(pulls, P, b + "_chart.png", inv) else f"\nNo chart before {PLANNED} rounds in one ground, at least {NEED} of them whole.")
 if __name__ == "__main__": main(sys.argv[1]) if len(sys.argv) == 2 else sys.exit(__doc__)

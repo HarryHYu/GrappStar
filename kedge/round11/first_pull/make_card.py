@@ -22,8 +22,8 @@ row = lambda k, look: f"<tr><td><b>{k}</b></td><td>{look}</td><td></td><td></td>
 page = f"""<h1>The strong black dart: its first real pull in the ground</h1>
 <p>About 40 minutes, two people, one of them an adult. <b>Never more than 4 kg.</b> Nothing here was tried before: all numbers are calculated or simulated.</p>
 <div class=two><div><h2>Before. One box empty? Then not today</h2><ul class=t>
-<li>{B} An adult knows: no cable and no pipe under this spot</li><li>{B} Black layers: the small piece did not peel apart</li><li>{B} Drills: both held 3 kg in the bucket, all four sides</li><li>{B} Leg held the bottle, rope held 8 kg by hand</li>
-<li>{B} It has drilled itself in once, with no pull after it</li><li>{B} The scale's number does not freeze while you pull</li><li>{B} Settled, moist soil. Not dry sand on the first day</li></ul></div>
+<li>{B} The cable plans are there, an adult shows the spot</li><li>{B} Black layers: the small piece did not peel apart</li><li>{B} Drills: both held 3 kg in the bucket, all four sides</li><li>{B} Leg held the bottle, rope held 8 kg by hand</li>
+<li>{B} It has drilled itself in once, with no pull after it</li><li>{B} The scale's number does not freeze while you pull</li><li>{B} Settled, moist soil. Not dry sand on the first day</li><li>{B} The dart lay in the shade, not warm in your hand</li></ul></div>
 <div><h2>Take with you</h2><ul class=t><li>{B} Glasses and gloves for both, small towel, torch</li><li>{B} Luggage scale, 5 m of the rover's rope, 7 m cord</li><li>{B} Strong stake, 50 cm of it above the ground</li><li>{B} Light stick of 40 cm, tape, 2 pegs, ruler, tape measure</li>
 <li>{B} Two phones, two boxes to stand them on</li><li>{B} Spare drills, this page, a pen</li></ul></div></div>
 {pic}
@@ -31,7 +31,7 @@ page = f"""<h1>The strong black dart: its first real pull in the ground</h1>
 <li>Dart on its belly, tail to the stake, rope slack. ON plug in, hands away. Phone: WiFi KEDGE, password grappstar, http://192.168.4.1. Press <b>{W.AUTO}</b> once. Wait up to 4 minutes. The tail lifts, the dart creeps back 10 cm: that is right.</li>
 <li><b>The phone must say {W.PHASE}, "{W.GOOD}" and "{W.ARMS}", and your eyes must agree.</b> Anything else, also "{W.NOT_SURE}" or "{W.GENTLY}", or a tail that stays up: no pull today at this spot. RELEASE, wait a minute, new spot. "{W.MOTOR}" is a motor button: do not press it.</li></ul>
 <h2>2. Set up. ON plug out first, then hands may go to the dart</h2><ul>
-<li>Belly flat on the ground, both arms on their stops? Then the drills are about 46 mm deep, all the way. A gap under the tail: no pull.</li>
+<li>Belly flat on the ground, both arms on their stops? Then the drills are about 50 mm deep, all the way. A gap under the tail: no pull.</li>
 <li>Tape the stick on its back, beside the leg, one end level with the tail. A peg 3 cm to the side of its tip. The ruler lies across under the tip. A second peg 10 cm beside the tail, outside the drill arm.</li>
 <li>Cord round the stake 40 cm above the ground. Pull at the stake by hand: it must not move. Towel over the rope. Phone 1 films the scale. <b>Phone 2 stands in front of the nose and looks along the stick,</b> so that sideways is sideways. Start both films, go to your places.</li></ul>
 <h2>3. Pull. Gloves on. Slowly, no jerks, 10 seconds at each step</h2>

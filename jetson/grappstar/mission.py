@@ -48,6 +48,11 @@ STEPS = ["PREFLIGHT", "AIM", "COCK", "ARM", "FIRE", "FLIGHT", "LANDING_ZONE", "A
          "RETRIEVE", "DONE"]
 RESHOOT_STEPS = ["RELEASE", "RETRIEVE"]
 SKIPPABLE = {"CHECK", "LANDING_ZONE"}
+MOTOR_STEPS = ("COCK", "FIRE", "ANCHOR", "CHECK", "TOW", "RELEASE", "RETRIEVE")     # the steps that turn a motor by themselves
+PHONE_GONE = {"stop": ("stop at once", "If this phone goes away (locked, no WiFi, battery): everything stops within 3 seconds, the gearbox holds the line, and it "
+                       "asks before it goes on."),
+              "go_on": ("finish the step, then wait", "If this phone goes away (locked, no WiFi, battery): THE STEP GOES ON TO ITS END and nobody can press STOP here. "
+                        "A second phone or the window on the rover's monitor must be open.")}
 DRAWN_STEPS = ("COCK", "FIRE")      # a failure here can leave the launcher drawn (only a shot empties it)
 RETRIEVE_MAX_S = 600.0           # the longest retrieve the firmware allows (it computes its own limit from line_m)
 DRILL_SEQS = ("deploy + drills", "drills finishing")     # the dart's anchor steps in which the drills go into the ground
@@ -163,7 +168,7 @@ EMERGENCY = ("The spring is drawn, and the sled may hang on the line: it can sho
              "READY. Do not touch it, treat it as loaded. Everybody back, nobody in front, yellow plug out. Take the EMERGENCY CARD, box 4 (docs/safety/EMERGENCY_CARD.pdf): the adult, one finger on the line. "
              "Red safety bar in only if the line gives way. This page does not shoot again")
 # before every pull of the winch after a shot: somebody who looked at the drills may still stand at the rope
-ROPE_Q = "The winch pulls the rope now. Is everybody 2 m away from the rope and behind the launcher?"
+ROPE_Q = "The winch pulls the rope now. Is everybody 3 m away from the rope, to the side, and behind the launcher?"
 DRILLS_PULL = "The drills go in, and the winch winds the rope in at the same time, up to 4 minutes. It can jerk. Nobody goes to the dart meanwhile."
 SHORT_LINE_M = 0.6          # about 0.3 m of the line lies inside the launcher: the dart is right in front of the rail then
 SEATED_Q = ("The launcher does not know whether the dart is still in it (it restarted while drawn, or a shot was stopped in the last moment). "
@@ -291,6 +296,7 @@ class MissionConfig:
     vbat_min: float = 10.8          # 3S: 3.6 V per cell under light load
     cock_timeout_s: float = 130.0   # READY after about a minute; the firmware gives up after 120 s
     fire_now_timeout_s: float = 60.0   # FIRE NOW not pressed for this long: ask "area clear?" again
+    phone_gone: str = "stop"        # the page that pressed the last button falls silent while a motor turns (PHONE_GONE)
     disk_min_gb: float = 0.5        # preflight refuses under this much free space for the videos and logs,
     disk_low_gb: float = 3.0        # and warns under this (both cameras together: up to about 0.25 GB a minute)
     fire_timeout_s: float = 130.0   # FIRED after about 10 s, up to 30 s (one spring: a minute); the firmware gives up after 120 s
@@ -321,7 +327,7 @@ class MissionConfig:
     imu_axes: str = "x,y,z"         # BNO085 chip axes to dart body axes (BENCH_TEST.md step 7 finds this)
     dart_lens: Any = None           # vision.lens.DartLens of the dart camera (settings: dart_cam_calib, dart_hfov_deg)
     video_latency_s: float = 0.06   # dart video capture delay (settings dart_video_latency_s; learn latency measures it)
-    dart_rail_min_v: float = 6.6    # dart rail below this at rest: the dart refuses auto arming (API v4 battery low)
+    dart_rail_min_v: float = 7.0    # dart rail below this at rest: the dart refuses auto arming (dart 5.0; older: 6.6)
 
 
 @dataclass
@@ -368,6 +374,7 @@ class Mission:
         self._pid = 0
         self.cancel = threading.Event()
         self.fire_lock = threading.RLock()
+        self.away = ""                   # why the mission was paused: the phone is gone (pause)
         self.dart_crossed = False        # a dart command was on its way when STOP came (dart_go)
         self.go = _Motion(self)          # every motion command goes through self.go
         self.thread: Optional[threading.Thread] = None
@@ -402,16 +409,33 @@ class Mission:
 
     def abort(self, why: str = "operator STOP", base_stop: bool = True) -> None:
         """base_stop=False (ESTOP): the page already sent the estop; the mission sends no stop of its own."""
-        if not base_stop:
-            self._skip_base_stop = True
+        self.cancel_now(base_stop)      # before the log line: a slow or full disk must not hold up a STOP
         if not self.running():
             return
-        self.cancel.set()         # before the log line: a slow or full disk must not hold up a STOP
         with self.fire_lock:      # wait out an arm+fire already in progress (a few ms), so STOP comes after it
             pass
         with self._pcv:
             self._pcv.notify_all()
         self.log.warn(f"abort requested: {why}")
+
+    def cancel_now(self, base_stop: bool = True) -> bool:
+        """The first thing of every STOP: from now on no new command. True: one is on its way at this moment, so the stop that is
+        sent now may overtake it and has to be sent once more after abort() has waited for it."""
+        if not base_stop:
+            self._skip_base_stop = True
+        if not self.running():
+            return False
+        self.cancel.set()
+        free = self.fire_lock.acquire(blocking=False)
+        if free:
+            self.fire_lock.release()
+        return not free
+
+    def pause(self, why: str) -> None:
+        """Nobody is there who could press STOP: no new command, the step ends and asks (Retry, Abort). The caller stops the motors."""
+        self.away = why
+        with self._pcv:
+            self._pcv.notify_all()
 
     def answer(self, prompt_id: str, choice: str, text: Optional[str] = None) -> bool:
         """text (optional, sent by the page): the prompt text the operator saw; it must match (review r2_H #9)."""
@@ -422,6 +446,7 @@ class Mission:
             if text is not None and text != p.text:
                 return False
             p.answer = choice
+            self.away = ""              # somebody is there again
             self._pcv.notify_all()
         return True
 
@@ -465,10 +490,13 @@ class Mission:
     def check_cancel(self) -> None:
         if self.cancel.is_set():
             raise Aborted("operator STOP")
+        if self.away:
+            raise StepFailed(self.away)
 
     def sleep(self, s: float) -> None:
         if self.cancel.wait(s):
             raise Aborted("operator STOP")
+        self.check_cancel()
 
     def tel(self) -> dict:
         return self.base.tel or {}
@@ -621,10 +649,12 @@ class Mission:
             except (BaseError, BaseTimeout, BaseDisconnected, DartError, TimeoutError, StepFailed) as e:
                 if self.cancel.is_set():
                     raise Aborted("operator STOP")      # STOP/ESTOP caused this error: never answer it with a stop
-                msg = f"{name} failed: {e}"
+                is_fault = isinstance(e, BaseError) and e.err in BASE_FAULTS
+                if self.away and not is_fault:          # the stop made the step end: say why, not how
+                    e = StepFailed(self.away)
+                msg = f"{name} {'stopped' if self.away and not is_fault else 'failed'}: {e}"
                 self.error = msg
                 self.log.error(msg)
-                is_fault = isinstance(e, BaseError) and e.err in BASE_FAULTS
                 st = self.tel().get("state")
                 if not is_fault and st != "FAULT":
                     self.base.safe_stop()      # a fault already stopped the wiper. Link down: the stop stays owed
@@ -927,8 +957,8 @@ class Mission:
             raise StepFailed("; ".join(problems))
         if warnings:
             self.ask("Preflight warnings: " + "; ".join(warnings) + ". Continue?", ["Continue", "Abort"])
-        self.ask("Preflight OK. From now on the base moves by itself between prompts (cock, wind in, reel). Area "
-                 "clear and hands off the base?", ["Base may move", "Abort"], danger=True)
+        self.ask("Preflight OK. From now on the base moves by itself between prompts (cock, wind in, reel). "
+                 + PHONE_GONE[self.cfg.phone_gone][1] + " Area clear and hands off the base?", ["Base may move", "Abort"], danger=True)
         self.log.info("preflight ok")
 
     def disk_free_gb(self) -> Optional[float]:
@@ -1424,8 +1454,8 @@ class Mission:
                 if "already anchored" not in e.reason:
                     self.shot["arms_out"] = before          # nothing has moved
                 if e.reason.startswith("motors hot"):
-                    raise StepFailed(f"dart refused auto: {e.reason} (after a long milling deploy). Wait a minute, "
-                                     "then Retry", choices=["Retry", "Release and reshoot"])
+                    raise StepFailed(f"dart refused auto: {e.reason}. Its motors are hot: wait that long (a minute if it names no "
+                                     "time), then Retry", choices=["Retry", "Release and reshoot"])
                 elif e.reason.startswith("battery low"):
                     raise StepFailed(f"dart refused auto: {e.reason} (it keeps enough charge to let go)",
                                      choices=["Release and reshoot"])
@@ -1866,7 +1896,8 @@ class _DragIn:
         if self.state == "done":
             return
         drilling = bool(s) and s.get("phase") == "ANCHORING" and s.get("seq") in DRILL_SEQS
-        if not (drilling and m.cfg.drag_in and m.shot.get("rope_asked")):
+        # v5.0: with the leg out in front first the rope stays loose (a taut rope can slip the leg's six-sided piece)
+        if not (drilling and m.cfg.drag_in and m.shot.get("rope_asked") and not s.get("leg_front")):
             if self.state == "running":
                 self.end("no answer from the dart" if s is None else "switched off" if drilling else
                          f"dart {s.get('phase')}: {s.get('seq')}")

@@ -1,5 +1,5 @@
-"""The short sand test: one 5 kg cart from the house, wheels LOCKED, FREE and TURNED by a helper with sticks (morning 1, rounds 1 to 6), and one scoop beside the locked cart (morning 2, rounds 7 to 11). 28 pulls. HALF SPEED is for another day, the program still reads it.
-Yes = over 1 in 5 of 6 rounds (in all 5, when only 5 can be used) and 1.5 or more in the middle one. No = over 1 in 2 or fewer.
+"""The short sand test: one 5 kg cart from the house, wheels TURNED by a helper with sticks (morning 1, rounds 1 to 6), LOCKED as the first and the last pull, then one pull with a plain stick if there is time (a line above the table), and one scoop beside the locked cart (morning 2, rounds 7 to 11). 18 pulls and the stick. HALF SPEED is for another day, the program still reads it.
+Yes = over 1 in 5 of 6 rounds (in all of them, when only 4 or 5 can be used; the scoop needs its 5) and 1.5 or more in the middle one. No = over 1 in 2 or fewer.
 python sand_short.py                          the prediction (prediction_sand_short.json, written once)
 python sand_short.py sand_short.csv           your numbers against it, printed cart (its wheels are read from ../test_cart/cart.json).  Makes sand_short.png       --selftest
 python sand_short.py sand_short.csv 10        the same for a cart from the house; 10 = its wheel size in cm
@@ -8,10 +8,12 @@ cart half speed (added 24 Dec 2026): first number = highest up to 4 cm, second =
 cart turned: first number = highest kg in the first 4 cm (0 is allowed), second number empty. The helper's own push from the dry run stands in a line above the table:  # helper_push_kg=0.7
 It is added to every cart turned, because the scale does not see it. Tables without cart turned still work.
 For the cart the first number is the HIGHEST pull and the second the pull AT THE END (40 cm). For the scoop the second number counts."""
-# The printed order in each round, for every sand paper, since 24 December, before any pull: L locked, F free, T turned; S scoop, C cart. It is not drawn on the day: paper slips blew away in both rehearsals.
-# Locked stands before free three times, after it three times. The sticks stay on from round 1 to 2, 3 to 4, 5 to 6.
-ORDER = {1: "LFT", 2: "TFL", 3: "FLT", 4: "TLF", 5: "LFT", 6: "TFL", 7: "SC", 8: "CS", 9: "CS", 10: "SC", 11: "SC"}
+# The printed order in each round, for every sand paper, since 24 December, before any pull: L locked, T turned; S scoop, C cart. It is not drawn on the day: paper slips blew away in both rehearsals.
+# A round is one TURNED pull. LOCKED is only the first and the last pull of the morning: is the sand still the same? The sticks stay on all morning. FREE is no part of the morning any more. Were some pulled at the end all the same (piece "cart free", rounds 1 to 3), they are only a hint.
+# Tables with the older order (L, F, T in every round) are read as before.
+ORDER = {1: "LT", 2: "T", 3: "T", 4: "T", 5: "T", 6: "TL", 7: "SC", 8: "CS", 9: "CS", 10: "SC", 11: "SC"}
 import csv, json, math, os, statistics as st, sys
+sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../anchor_tests")); import number_limits as limits          # what is possible at all, the same for paper, phone and laptop
 H = os.path.dirname(os.path.abspath(__file__)); F = os.path.join(H, "prediction_sand_short.json"); G = 9.81
 PUSH = .7; HOLD = .5; PIECES = ("cart locked", "cart free", "cart turned", "cart half speed", "one scoop"); COL = "soil,round,piece,kg_first_5cm,kg_60_to_120cm,end,note".split(","); PRINTED = json.load(open(os.path.join(H, "../test_cart/cart.json"))); WIDTH = {5: 2.0, 10: 3.0, 15: 4.0}   # wheel widths in cm, GUESSED
 def wall(d_cm, b_cm, wheels=4):
@@ -34,9 +36,9 @@ def push(fn):
     """kg the helper pushes himself, from the dry run; None = not written down"""
     for l in open(fn, encoding="utf-8-sig"):
         if l.startswith("#") and "helper_push_kg=" in l:
-            v = float(l.split("helper_push_kg=")[1].split()[0].strip(",").replace(",", "."))
-            if not 0 <= v <= 3: raise ValueError("helper_push_kg must be 0 to 3")
-            return v
+            t = l.split("helper_push_kg=")[1].split()[0].strip(",")
+            if w := limits.why("helper_push", t): raise ValueError(f"helper_push_kg: {w}")
+            return limits.number(t)
 def read(fn):
     rows = []; extra = push(fn); extra = PUSH if extra is None else extra
     for i, r in enumerate(csv.DictReader(l for l in open(fn, encoding="utf-8-sig") if l.strip() and not l.startswith("#")), 2):
@@ -46,11 +48,13 @@ def read(fn):
         if r["soil"] != "dry sand": raise bad("this test is for dry sand. Rounds in damp or firm sand are another test: take them out here and write above the table which rounds they were")
         if r["end"] not in ("out", "limit", "broke", "stone"): raise bad("end must be out, limit, broke or stone")
         if r["end"] in ("broke", "stone"): continue
-        n = lambda k: float(r[k].replace(",", ".")) if r[k] else None
-        try: a, b = n("kg_first_5cm"), n("kg_60_to_120cm")
-        except ValueError: raise bad("not a number")
+        if w := limits.why("round", r["round"]): raise bad(w)
+        lim = "scoop_kg" if r["piece"] == "one scoop" else "sand_kg"; n = lambda k: limits.number(r[k]) if r[k] else None
+        for k in ("kg_first_5cm", "kg_60_to_120cm"):
+            if r[k] and (w := limits.why(lim, r[k])): raise bad(w)
+        a, b = n("kg_first_5cm"), n("kg_60_to_120cm")
         kg = a if r["piece"] != "one scoop" else b if b is not None else a if r["end"] == "limit" else None
-        if kg is None or any(x is not None and not 0 <= x <= 20 for x in (a, b)) or (kg == 0 and r["piece"] not in ("one scoop", "cart turned")): raise bad("number missing or impossible (scoop skated: second number 0)")
+        if kg is None or (kg == 0 and r["piece"] not in ("one scoop", "cart turned")): raise bad("number missing or impossible (scoop skated: second number 0)")
         if r["piece"] == "cart half speed":
             if b is not None and b < a: raise bad("cart half speed: the highest up to 10 cm cannot be lower than the highest up to 4 cm")
         elif r["piece"] != "one scoop" and b is not None and b > a: raise bad("the end value cannot be higher than the highest value")
@@ -66,25 +70,35 @@ def ratio(rows, a, b):
 def enough(n):
     """in how many of n rounds a must be over b: one round may go the other way, but only from 6 rounds on"""
     return n if n < 6 else n-1
-def says(v, yes, need):
-    if len(v) < 5: return f"only {len(v)} complete rounds, no verdict"
-    w = sum(x > 1 for x in v); m = st.median(v); return f"middle {m:.2f}, over 1 in {w} of {len(v)}: "+(f"YES, {yes}" if w >= enough(len(v)) and m >= need else "NO" if w <= 2 else "a little, not enough to rely on")
+OLD_ORDER = {1: "LFT", 2: "TFL", 3: "FLT", 4: "TLF", 5: "LFT", 6: "TFL"}          # page 12 until the morning of 24 December, FREE in every round
+def plan(there):
+    """which kinds make a round of the first morning whole. there = {piece: rounds}. TURNED alone: LOCKED in one or two rounds only is the first and the last pull, free wheels in rounds 1 to 3 only are the extra pulls at the end. Older tables with LOCKED or FREE in other rounds too, or without TURNED, keep their own rule"""
+    k = [n for n in PIECES[:3] if there.get(n)]
+    if "cart turned" not in k: return k
+    at = lambda n: {int(r) for r in there.get(n, ())}; return [n for n in k if not (n == "cart free" and at(n) <= {1, 2, 3} or n == "cart locked" and len(at(n)) < 3 and at("cart free") <= {1, 2, 3})]
+def few(n):
+    """over 1 in so many rounds or fewer = a no. Half of four rounds would be a wrong no too often"""
+    return 1 if n == 4 else 2
+CART4 = 4                                       # so many whole rounds of the cart count when the morning ended before the sixth: four_rounds.py
+def says(v, yes, need, least=5):
+    if len(v) < least: return f"only {len(v)} complete rounds, no verdict"
+    w = sum(x > 1 for x in v); m = st.median(v); return f"middle {m:.2f}, over 1 in {w} of {len(v)}: "+(f"YES, {yes}" if w >= enough(len(v)) and m >= need else "NO" if w <= few(len(v)) else "a little, not enough to rely on")
 KEY = lambda d: f"cart locked {d}"+(" cm" if d != "printed" else "")
 def report(rows, P, d):
     o = []
     for n in PIECES:
         v = [p["kg"] for p in rows if p["piece"] == n]; q = P[KEY(d)] if n == "cart locked" else P[n]
-        if v: m = st.median(v); o.append(f"{n}: middle {m:.1f} kg, {len(v)} pulls, predicted {q[0]} ({q[1]:g} to {q[2]:g})"+("" if len(v) < 5 or q[1] <= m <= q[2] else ": OUR SUMS ARE WRONG"))
+        if v: m = st.median(v); o.append(f"{n}: middle {m:.1f} kg, {len(v)} pulls, predicted {q[0]} ({q[1]:g} to {q[2]:g})"+("" if len(v) < (5 if n == "one scoop" else CART4) or q[1] <= m <= q[2] else ": OUR SUMS ARE WRONG"))
         e = [p["end_kg"] for p in rows if p["piece"] == n and p["end_kg"] is not None]
         if e and n == "cart half speed": o.append(f"   up to 10 cm: middle {st.median(e):.1f} kg, predicted {P['half speed to 10 cm'][0]}")
         elif e and n != "one scoop": o.append(f"   at the end of the way: middle {st.median(e):.1f} kg = {st.median(e)/5:.2f} times the weight of the cart")
     t5 = [p["kg"] for p in rows if p["piece"] == "cart turned"]
-    if len(t5) >= 5: m = st.median(t5)/5; o.append(f"wheels turned by hand: {m:.2f} of the weight (helper's push added). "+("Under half: the door stays open for a 3 kg rover" if m < .5 else "Half or more: no machine of ours for a 3 kg rover")); v, lost = ratio(rows, "cart free", "cart turned"); o.append(f"cart free / cart turned: {says(v, 'wheels turned slowly need less than wheels that only roll', 1.5)}. We expect 1.6") if v else None
+    if len(t5) >= CART4: m = st.median(t5)/5; o.append(f"wheels turned by hand: {m:.2f} of the weight (helper's push added). "+("Under half: the door stays open for a 3 kg rover" if m < .5 else "Half or more: no machine of ours for a 3 kg rover")); v, lost = ratio(rows, "cart free", "cart turned"); o.append(f"cart free / cart turned: {says(v, 'wheels turned slowly need less than wheels that only roll', 1.5)}. We expect 1.6") if v else None
     A, B = ({p["round"]: p for p in rows if p["piece"] == n} for n in ("cart half speed", "cart turned")); v = [max(A[r]["kg"]-HOLD, 0)/B[r]["kg"] for r in A if r in B and B[r]["end"] == "out" and B[r]["kg"] > 0]
     if v: o.append(f"half speed / turned, both up to 4 cm, {HOLD} kg taken off for the hands: {says(v, 'the wheels must run faster than the line comes in', 1.5)}. We expect {P['half speed / turned']}")
     for a, b, t, k in (("cart locked", "cart free", "wheels that turn help at least as much as an anchor half as strong again", 1.5), ("one scoop", "cart locked", "the scoop frees it even with dead wheels", 1.5), ("one scoop", "cart free", "the scoop frees it with free wheels", 1.5)):
         if (a, b) == ("one scoop", "cart free") and {p["piece"] for p in rows} >= {a, b} and not {p["round"] for p in rows if p["piece"] == a} & {p["round"] for p in rows if p["piece"] == b}: o.append("one scoop / cart free: pulled on two mornings, never in one round, so not compared"); continue
-        v, lost = ratio(rows, a, b); o.append(f"{a} / {b}: {says(v, t, k)}"+(f" ({lost} rounds at the limit left out)" if lost else ""))
+        v, lost = ratio(rows, a, b); o.append(f"{a} / {b}: {says(v, t, k, 5 if a == 'one scoop' else CART4)}"+(f" ({lost} rounds at the limit left out)" if lost else ""))
     return o
 def picture(rows, P, d, fn):
     import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt

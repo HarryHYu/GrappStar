@@ -12,7 +12,7 @@ The simplest thing that works, in this order: drive back, throw a scoop, helper 
 
 | Row | Need, share of the weight | What gives it | Colour, and why |
 |---|---|---|---|
-| Not yet stuck, level | 0 | own wheels: 0.25 to 0.27, [measured by others](https://www-robotics.jpl.nasa.gov/media/documents/JoT%20final%20-%20push-pull%20locomotion%20for%20extrication.pdf) on a much bigger rover | measured |
+| Not yet stuck, level | 0 | own wheels: 0.25 to 0.27, [measured by others](https://ntrs.nasa.gov/citations/20150000897) on a much bigger rover | measured |
 | Not yet stuck, 15 degrees | 0.26 | the same wheels: just equal | calculated once |
 | Begins to slip, level | 0.05 to 0.2 (guess) | the wheels give more than the whole range | calculated once |
 | Begins to slip, 15 degrees | 0.12 more than the wheels give (guess) | scoop, 2 to 10 kg | guess |
@@ -36,4 +36,4 @@ The simplest thing that works, in this order: drive back, throw a scoop, helper 
 
 The [wheel test](../../wheel_test/WHEEL_TEST.md). If freely turning wheels need under 0.35 of the weight, "throw a scoop" stays from 2 to 5 kg and gets a real colour. From 0.35 to 0.5 it shrinks to 2 and 3 kg, up to 0.7 to 2 kg. Above that it is gone from the level row.
 
-**Short versions,** level sand only, from 2 kg up: `what_works.png` (film, 1920 x 1080) and `map-ways.webp` (website, readable on a phone). `small.py` makes both.
+**Short versions,** level sand only, from 2 kg up: `what_works.png` (film, 1920 x 1080) and `map-ways.webp` (website, readable on a phone). `small.py` makes both. Since 24 December both say under "Throw a scoop" that it holds after only 12 to 17 of 100 throws (the 104 g scoop of the light launcher; the 140 g one: 9 to 20, but it is too fragile to be thrown). The website does not show `map-ways.webp` any more.

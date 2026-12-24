@@ -5,6 +5,7 @@ The rules were written down on 24 December 2026, before the first push."""
 import csv
 import glob
 import os
+import re
 import statistics as st
 
 NAMES = {"1": "pattern, 5 s", "2": "pattern, 10 s", "3": "pattern, 20 s", "4": "only the monitor's light", "5": "not touched", "6": "plain cloth", "7": "bare table", "8": "carpet"}
@@ -15,6 +16,16 @@ SAW = 80                                                 # percent of the time
 
 class Bad(Exception):
     """one sentence that says what is wrong with the table"""
+
+
+def num(t, lo, hi, what="that number"):
+    """the number as it was typed, a comma is a point. The limits stand in docs/next_version/anchor_tests/limits.json too, a test there holds both together"""
+    t = str(t).strip().replace(",", ".")
+    if not re.fullmatch(r"[+-]?(\d*\.?\d+|\d+\.)", t):
+        raise ValueError
+    if not lo <= float(t) <= hi:
+        raise Bad("%%s: %s cannot be, %s lies between %g and %g. Look at the paper again." % (t, what, lo, hi))
+    return float(t)
 
 
 def read(fn):
@@ -32,14 +43,14 @@ def check(rows):
         if (r["counts"] or "yes").strip().lower() == "no" or not (r["came_cm"] or "").strip():
             continue
         try:
-            q = dict(round=r["round"].strip(), cm=float(r["came_cm"]), saw=float(r.get("saw_percent") or 100), word=(r.get("word") or "").strip().upper(), light=float(r["light"]) if r.get("light") else None,
-                     s=float(r["seconds"]) if r.get("seconds") else None)
+            q = dict(round=r["round"].strip(), cm=num(r["came_cm"], -100, 200, "the centimetres"), saw=num(r.get("saw_percent") or 100, 0, 100, "the share it saw"), word=(r.get("word") or "").strip().upper(), light=num(r["light"], 0, 255, "the light") if r.get("light") else None,
+                     s=num(r["seconds"], .5, 120, "the seconds") if r.get("seconds") else None)
+        except Bad as e:
+            raise Bad(str(e) % ("Push %d" % i))
         except ValueError:
             raise Bad("Push %d: a number is no number. Look at the paper again." % i)
         if q["round"] not in NAMES:
             raise Bad("Push %d: round %s does not exist. There are 1 to 8." % (i, q["round"]))
-        if not -100 <= q["cm"] <= 200:
-            raise Bad("Push %d: %g cm cannot be. Look at the paper again." % (i, q["cm"]))
         if (r.get("true_cm") or "30").strip() not in ("30", "0"):
             raise Bad("These are pushes of %s cm. This rule is only for the page with 30 cm." % r["true_cm"].strip())
         out.append(q)
@@ -74,7 +85,7 @@ def words(rows):
             more.append(t + (". Not finished." if len(q) < NEED[k] else "."))
     q = of(rows, "5")
     if q:
-        more.append("Not touched for 10 s: it said %s cm." % " and ".join("%.1f" % x["cm"] for x in q))
+        more.append("Not touched for 10 s: it said %s cm." % " and ".join("%.1f" % (x["cm"] + 0) for x in q))
     low = sum(q["saw"] < SAW for q in a)
     more.append("Round 1: it saw the ground at least 80 % of the time in " + ("every push." if not low else "%d of %d pushes." % (len(a) - low, len(a))))
     more.append("This says what the camera sees on a table. It does not say that it notices a stuck rover: on 8 real recordings of a big robot the webcam alone noticed none in time.")

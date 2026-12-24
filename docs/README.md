@@ -10,6 +10,7 @@
 | a teacher | [a lesson about soil and anchors](classpack/README.md) |
 | a rover club, your rover gets stuck | [wheels in sand, one page](next_version/wheels_first/one_page/WHEELS_IN_SAND.pdf) |
 | the builder | [start here](build/START_HERE.md) |
+| the AI in the student's chat | [what a message means](build/answers/ANSWERS.md), [when a photo or a film comes](build/WHEN_A_PHOTO_COMES.md) |
 
 **Everything else, only if you want to know more:**
 

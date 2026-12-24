@@ -1,7 +1,9 @@
 /* The page itself: keeping, screens, charts, copying. The sums stand in enter_sums.js, the words in enter_words.js. */
 const KEY = "grappstar_testkit_1", $ = id => document.getElementById(id), $app = $("app"), $act = $("act"), $bar = $("bar");
-const empty = () => ({ rows: {}, same: {}, part: {}, plan: {}, ticks: {}, ready: {}, soils: [], jar: {}, draft: null, drafts: {}, gone: {}, half: {}, who: "" });
-let data = empty(), pdata = null, real = null, canStore = false, at = { s: "home" }, just = null, touched = new Set();      /* touched: tries that are new or changed since the last copy */
+const empty = () => ({ rows: {}, same: {}, part: {}, plan: {}, ticks: {}, ready: {}, soils: [], jar: {}, draft: null, drafts: {}, gone: {}, half: {}, out: {}, who: "" });
+let data = empty(), pdata = null, real = null, canStore = false, at = { s: "home" }, just = null;
+/* touched: tries that are new or changed since the last copy. Which version of a try has left the phone stands in data.out, so it is still known after the page was loaded again */
+const version = r => 1000 * fixes(r) + filled(r), touched = { get size() { return Object.values(data.rows).flat().filter(r => !(data.out[r.row_id] >= version(r))).length; }, clear() { Object.values(data.rows).flat().forEach(r => { data.out[r.row_id] = version(r); }); save(); } };
 
 /* ---- where are we? In a frame no download, no file picker and no sharing can be trusted, so they are not offered there */
 const FRAMED = (() => { try { return window.self !== window.top || (/^http/.test(location.protocol) && window.origin === "null"); } catch (e) { return true; } })();
@@ -55,7 +57,7 @@ function absorb(me, d) {
     const have = new Map((me.rows[t] = me.rows[t] || []).map(r => [r.row_id, r]));
     d.rows[t].forEach(r => { if (!r.row_id) r.row_id = newId(); const m = have.get(r.row_id); if (!m) { me.rows[t].push(r); have.set(r.row_id, r); } else if (fixes(r) > fixes(m) || (fixes(r) === fixes(m) && filled(r) > filled(m))) Object.assign(m, r); });
   });
-  Object.assign(me.gone, d.gone);
+  Object.assign(me.gone, d.gone); Object.entries(d.out || {}).forEach(([k, v]) => { if (!(me.out[k] >= v)) me.out[k] = v; });
   const old = d.draft && !d.draft.did ? Object.assign(d.draft, { did: "old" + (d.draft.v && d.draft.v.nr) }) : null;                  /* from the page before 24 December */
   Object.entries(Object.assign({}, d.drafts, old && { [old.did]: old })).forEach(([k, x]) => { if (!me.drafts[k] || (x.t || 0) > (me.drafts[k].t || 0)) { if (me.draft && me.draft.did === k) { if (at.s !== "try") Object.assign(me.draft, x); } else me.drafts[k] = x; } });      /* never under the finger: a question that is on the screen stays */
   Object.keys(me.gone).forEach(k => { delete me.drafts[k]; });
@@ -82,10 +84,10 @@ function load() {
   KEPT = keepTwice(KEY, t => {                                         /* the second copy knows more than this visit saw */
     let d = null; try { d = JSON.parse(t); } catch (e) { return; } const mine = practice() ? real.data : data; absorb(mine, d);
     if (!practice()) { if (!data.draft && at.s !== "try") data.draft = newest(); if (at.s === "home" || at.s === "sheet") render(true); }
-  }, ok => { if (ok === canStore) return; canStore = ok; if (at.s === "home") render(true); }, (mine, theirs) => JSON.stringify(absorb(JSON.parse(mine), JSON.parse(theirs))));
+  }, ok => { if (ok === canStore) return; canStore = ok; if (["home", "test", "sheet", "copy"].includes(at.s)) render(true); else strip(); }, (mine, theirs) => JSON.stringify(absorb(JSON.parse(mine), JSON.parse(theirs))));
   try { window.localStorage.setItem(KEY + "_try", "1"); window.localStorage.removeItem(KEY + "_try"); canStore = true; } catch (e) { canStore = false; }
   absorb(data, readStore()); data.draft = newest();
-  try { const p = JSON.parse(window.localStorage.getItem(PKEY) || "null"); if (p && Date.now() - p.t < 108e5) { real = { data, touched }; data = pdata = absorb(empty(), p.d); data.draft = newest(); touched = new Set(); } else window.localStorage.removeItem(PKEY); } catch (e) { /* no practice open */ }
+  try { const p = JSON.parse(window.localStorage.getItem(PKEY) || "null"); if (p && Date.now() - p.t < 108e5) { real = { data }; data = pdata = absorb(empty(), p.d); data.draft = newest(); } else window.localStorage.removeItem(PKEY); } catch (e) { /* no practice open */ }
 }
 function save() {
   const d = data.draft; if (d) { if (!d.did) d.did = newId(); d.t = Date.now(); data.drafts[d.did] = d; }
@@ -220,7 +222,8 @@ function wateredSpot(good) { const k = kiloLine(good); return k.length > 3 && k.
 /* the drill again: what the door of the first tries asks for, from the same sums as analyse.py */
 function drillAgain() { return doS2(clean({ S2: rows("S2") }).rows.S2 || []).need; }
 function againGoal(k, mine) { const n = drillAgain().filter(q => q.slice(0, 4).join() === k.join())[0]; return n ? n[4] : mine.filter(r => r.left_out !== "yes" && r.ground === k[0] && like(r.push_g, k[1]) && like(r.lean_deg, k[2]) && (r.turned || "right") === k[3]).length; }
-/* line E is offered when the print is decided and line A had failed */
+/* lines A and C are for fun, once line B has decided the print. Line E comes behind a line A that failed */
+function funLines(good) { return doS9(clean({ S9: good }).rows.S9).some(o => o.next !== "few"); }
 function lineE(good) { return doS9(clean({ S9: good }).rows.S9).some(o => o.next !== "few" && o.lines.some(l => l.start === "air30" && l.over && l.yes < P.SMALL.bite_pass)); }
 const ringText = (id, l) => { const n = l.done.length, y = l.done.filter(r => r.bite === "yes").length; return id !== "S9" ? Math.min(n, 999) + " of " + l.goal : l.set.start === "air100" ? plural(n, "tries") : n < l.goal ? y + " bitten, " + (n - y) + " not" : !n ? "" : y >= P.SMALL.bite_pass ? y + " bitten, enough" : n - y + " not bitten, over"; };
 /* lines of the small tests that are there only when they are needed. Tries that are already there always show */
@@ -233,7 +236,7 @@ function extraLine(q, mine) {
   if (q[3] === "dry") return wateredSpot(good);
   if (q[3] === "again2") return drillAgain().some(n => n[0] === q[1].ground && like(n[1], q[1].push_g) && like(n[2], q[1].lean_deg) && n[3] === q[1].turned);
   if (q[3] === "again") return same("S9")._more === "yes" && lineE(good);
-  if (q[3] === "hand" || q[3] === "coins") return doS9(clean({ S9: good }).rows.S9).some(o => o.row === "coins" || o.row === q[3]);
+  if (q[3] === "fun") return same("S9")._more === "yes" && funLines(good);
   if (q[3] === "screw") { const g = of("shape", "scoop"); return g.length >= 5 && doS1(clean({ S1: good }).rows.S1).some(o => o.shapes.some(a => a.shape === "scoop" && a.extra === "none" && a.verdict === "slides")); }
   if (q[3] === "long") return of("tip", "short").length >= 3 && doS3(clean({ S3: good }).rows.S3, ana().R.T0).some(o => o.next === "long");
   return false;
@@ -294,6 +297,7 @@ function check(t, part, r) {
       const x = num(s); v[c.name] = x;
       if (isNaN(x)) stop[c.name] = "Only a number, please.";
       else if (c.type === "whole" && x !== Math.round(x)) stop[c.name] = "A whole number, please.";
+      else if (c.gap && x > 0 && x < c.gap) stop[c.name] = c.unit === "g" ? "In grams, please: " + s + " kg are " + +(x * 1000).toFixed(3) + " g." : "In millimetres, please: " + s + " cm are " + +(x * 10).toFixed(3) + " mm.";
       else if (("min" in c && x < c.min) || ("max" in c && x > c.max)) stop[c.name] = "Only " + c.min + " to " + c.max + " " + c.unit + " is possible.";
       else if (("usual_min" in c && x < c.usual_min) || ("usual_max" in c && x > c.usual_max)) odd[c.name] = "Unusual. We expected " + c.usual_min + " to " + c.usual_max + " " + c.unit + ".";
     }
@@ -328,6 +332,7 @@ function check(t, part, r) {
     const many = part === "repeat" ? againGoal([r.ground, num(r.push_g), num(r.lean_deg), r.turned || "right"], []) || 10 : 3; if (v.guess > many) stop.guess = "There are " + many + " tries. So 0 to " + many + ".";
     ["mm10", "mm20", "mm40"].reduce((a, k) => { if (v[k] === null || v[k] === undefined || isNaN(v[k])) return a; if (a !== null && v[k] < a) odd[k] = "Less deep than before? Look again."; return v[k]; }, null);
     if (v.mm10 !== null && !isNaN(v.mm10) && !String(r.mm40 || "").trim()) odd.mm40 = "Go on to 40 turns, also past 2 cm.";
+    if (r.going === "yes" && v.mm40 > 0 && v.mm40 < 10) odd.mm40 = "Millimetres? " + v.mm40 + " cm would be " + v.mm40 * 10 + ".";
     if (deepest(r) > P.SMALL.bite_yes_mm && !r.going) odd.going = "Was it still going deeper?";
     if (v.push_g > 1000) odd.push_g = "Never push harder than 1 kg.";
   }
@@ -507,6 +512,8 @@ const f0 = v => Math.round(v).toFixed(0), guessWords = (own, ours, unit) => own 
 const DOORS = { dry: "Too dry to say. Water one spot (one can, two evenings before) and try again.", ask: "No door yet. Was the ground dry or moist? Tap a try with 1 kg in the list below and put it right.", yes: "Door YES. The drill pulls itself in with 150 g. Page 5 of the thin folder says what comes now.", half: "Door HALF. It goes in, but only sometimes or with more push. Page 5 of the thin folder says what comes now.", no: "Door NO. Not even with 1 kg. First check: turned the right way? Point not broken? Then the other drill in a second place. Page 5 of the thin folder says what comes now.", check: "Look at the list again: it went in with 150 g, but never with 1 kg. That does not fit together.", few: "Too few tries for a door.", hand: "Door HALF. Turned the wrong way it went in nearly as deep, so perhaps your hand pushed it in, not the thread. The drill again, 150 g: 5 times the right way, 5 times the wrong way. Page 5 of the thin folder says what comes now." };
 
 /* every result has: say (the sentence), more (lines), draw (the chart), facts, stop, key (the short line of the table in the evidence sheet) */
+/* before the planned number nothing shows a tendency: no middle, no share, no chart. The same sentence as in ENTER_PULLS.html and garden_analyse.py, rounds_words() */
+const notYet = (n, goal, unit) => n + " of " + goal + " " + unit + "s, go on, the answer comes after " + unit + " " + goal + ".";
 const JUDGE = {
   S1(A, ctx, b) {
     const S = P.SMALL, o = A.R.S1.filter(z => z.material === ctx.material)[0], g = b.mine.filter(r => r.left_out !== "yes");
@@ -539,12 +546,12 @@ const JUDGE = {
     const line_ = b.lines.filter(l => fitsRow("S2", part, l.set, last))[0], goal = part === "repeat" ? (line_ ? line_.goal : 10) : 3, ours = w => part === "repeat" ? Math.round(goal * w[0] / 3) + " to " + Math.round(goal * w[1] / 3) + " of " + goal : w[0] + " to " + w[1] + " of 3";
     const bed = o.lines.some(z => z.ground === "bed"), road = !bed ? "" : { A: " Take road A: in the dug bed it goes in at 150 g.", B: " Take road B.", open: " Road A or B? Finish the dug bed at 150 g, also flat." }[o.road] || "", said = { yes: "Yes: past 2 cm and still going.", no: "No: under 1 cm after 40 turns.", between: "In between: " + deepest(last) + " mm." }[biteOf(last)];
     /* no door yet: say how far it is, or that the bed comes next */
-    const early = () => part === "repeat" ? "These ten decide nothing without the first twelve tries." : needBed(g) ? "No door yet. Not even 1 kg went in, so now the dug bed, on another day: one spade deep, or a bucket of loose soil." : b.goal - b.left + " of " + b.goal + " tries. Too early for a door.";
+    const early = () => part === "repeat" ? "These ten decide nothing without the first twelve tries." : needBed(g) ? "No door yet. Not even 1 kg went in, so now the dug bed, on another day: one spade deep, or a bucket of loose soil." : b.goal - b.left + " of " + b.goal + " tries. Too early for a door." + (l => l.length ? " Still open: " + l.join(", ") + "." : "")(b.lines.filter(l => l.set.ground === "ordinary" && !l.set.wet && l.done.length < 3).map(l => l.label.replace("Ordinary ground, ", "") + (l.done.length ? " (" + l.done.length + " of 3)" : " (empty)")));
     const out = { n: g.length, more: [], stop: [], facts: [], verdict: "", say: (line_ ? line_.label : "Other settings") + ". " + said + " So far " + q.yes + " of " + q.n + " went in. " + (q.want ? (q.guess !== null && q.want[0] === 0 && q.want[1] === 3 ? "You guessed " + q.guess + " of " + goal + ". Our sums cannot say it: anything from none to all." : guessWords(q.guess, ours(q.want), "of " + goal)) : q.guess !== null ? "You guessed " + q.guess + " of " + goal + ". We have no number for this one." : ""),
       big: o.again === "fell" && o.start === "missing" ? "The push is missing at the start: flat with 50 g it went in under 5 of 10 times. So it is door HALF. Page 5 of the thin folder says what comes now." + road : o.again === "fell" ? "Under 5 of 10. So it is door HALF. Page 5 of the thin folder says what comes now." + road : o.again === "held" && o.door === "yes" ? "Door YES, and it held ten times. Page 5 of the thin folder says what comes now." : (o.door === "few" ? early() : DOORS[o.door]) + road, row: [(o.door === "few" || o.door === "ask" ? "No door yet" : o.door === "dry" ? "Too dry to say" : o.door === "check" ? "Look again" : o.door === "hand" ? "Door HALF, perhaps the hand did it" : "Door " + o.door.toUpperCase()) + ", " + b.lines.map(l => l.done.filter(r => biteOf(r) === "yes").length).reduce((x, y) => x + y, 0) + " of " + g.length + " tries went in", ""] };
     { const z = o.lines.filter(z => z.part === part && z.want && z.guess !== null && z.ground === "ordinary" && z.push === 150 && z.lean === 45)[0]; out.row[1] = z ? "150 g: " + ours(z.want) : "see the test"; }
     if (part === "repeat" && o.more) { if (o.again !== "held" && o.start !== "missing") out.big = o.more; else out.more.unshift(o.more); }
-    if (part === "first" && last.turned !== "wrong" && num(last.lean_deg) === 45 && last.ground === "ordinary") out.more.push("Leave the drill in: page 4 also asks how many kg it holds here. Write them on the paper, this page has no box for them.");
+    if (q.pull.length) out.more.push("Pulled where it stopped: " + q.pull.map(x => +x.toFixed(2)).join(", ") + " kg. That is one drill, not the dart.");
     if (o.door === "few") out.more.push("The door needs three tries each in ordinary ground: 150 g leaning, 150 g flat, 150 g the wrong way, and 1 kg. The dug bed only if every try with 1 kg stayed under 1 cm.");
     if (o.thread === "pulls") out.more.push("Turned the right way it gets at least 1 cm deeper than the wrong way. So the thread does it, not only your hand.");
     if (o.thread === "hand" && o.door !== "hand") out.more.push("Turned the wrong way it gets nearly as deep. The thread does not help yet.");
@@ -592,24 +599,24 @@ const JUDGE = {
   S8(A, ctx, b) {
     const S = P.SMALL, o = A.R.S8, g = b.mine.filter(r => r.left_out !== "yes"); if (!g.length) return null;
     const last = b.mine.filter(r => r.row_id === just && r.left_out !== "yes")[0] || g[g.length - 1], w = S.rib_cm[last.wheels], own = o[last.wheels].guess, both = o.smooth.guess !== null && o.ribs.guess !== null;
-    return { n: g.length, stop: [], verdict: "", big: { few: "Go on: " + o.n + (o.n === 1 ? " pair is" : " pairs are") + " whole, 5 are planned.", sign: "Ribs farther in " + o.wins + " of " + o.n + ". A good sign, no proof. Go on to 5.", helps: "The ribs help this cart: farther in " + o.wins + " of " + o.n + ".", wrong: "Not farther: only " + o.wins + " of " + o.n + ". We were wrong.", easy: "Both come 8 cm or more: too easy. Let the cart drag a full half litre bottle and start again.", open: "Farther in " + o.wins + " of " + o.n + ", not in all. The sheet has no rule for that: send the numbers in the chat." }[o.verdict],
-      say: (last.wheels === "ribs" ? "Ribs" : "Smooth") + ": " + last.way_cm + " cm. " + guessWords(own, w[1] + " to " + w[2] + " cm", "cm"), more: ["Without any slip it would be 10 cm smooth and 11.5 with ribs."], facts: o.n ? [["Smooth, middle", kgf(o.smooth.size.median), "cm"], ["Ribs, middle", kgf(o.ribs.size.median), "cm"], ["Ribs farther", o.wins + " of " + o.n, ""]] : [],
-      row: [o.n ? "ribs farther in " + o.wins + " of " + o.n : "no whole pair yet", both ? "5 of 5" : "after your guess"] };
+    return { n: g.length, stop: [], verdict: "", big: { few: notYet(o.n, S.rib_n, "pair"), helps: "The ribs help this cart: farther in " + o.wins + " of " + o.n + ".", wrong: "Not farther: only " + o.wins + " of " + o.n + ". We were wrong.", easy: "Both come 8 cm or more: too easy. Let the cart drag a full half litre bottle and start again.", open: "Farther in " + o.wins + " of " + o.n + ", not in all. The sheet has no rule for that: send the numbers in the chat." }[o.verdict],
+      say: (last.wheels === "ribs" ? "Ribs" : "Smooth") + ": " + last.way_cm + " cm. " + guessWords(own, w[1] + " to " + w[2] + " cm", "cm"), more: ["Without any slip it would be 10 cm smooth and 11.5 with ribs."], facts: o.n && o.verdict !== "few" ? [["Smooth, middle", kgf(o.smooth.size.median), "cm"], ["Ribs, middle", kgf(o.ribs.size.median), "cm"], ["Ribs farther", o.wins + " of " + o.n, ""]] : [],
+      row: [o.verdict === "few" ? o.n + " of " + S.rib_n + " pairs" : o.n ? "ribs farther in " + o.wins + " of " + o.n : "no whole pair yet", both ? "5 of 5" : "after your guess"] };
   },
   S9(A, ctx, b) {
     const S = P.SMALL, o = A.R.S9.filter(z => z.material === ctx.material)[0], g = b.mine.filter(r => r.left_out !== "yes"); if (!o || !g.length) return null;
-    const last = b.mine.filter(r => r.row_id === just && r.left_out !== "yes")[0] || g[g.length - 1], at_ = k => o.lines.filter(z => z.start === k)[0], a = at_(last.start), name = k => b.lines.filter(l => l.set.start === k)[0].label, ours = /^air/.test(a.start), now_ = at_(o.row), letter = { air30: "A", hand: "B", coins: "C" }[o.row], miss = k => k + " not bitten", big = "Print the big one, middle_scoop_sharp_PLA in the folder scoop_edge, after both competitions.";
-    const enough = now_ && now_.yes + " of " + (now_.yes + now_.no) + (now_.n < S.bite_n ? " so far, that is enough. " : ". "), before = at_(o.row === "coins" ? "hand" : "air30");
-    return { n: g.length, stop: [], verdict: "", facts: [], big: { few: now_ ? "Line " + letter + ": " + now_.yes + " bitten, " + now_.no + " not. Go on." : before ? miss(before.no) + ": 8 of 10 cannot be reached. Next line: " + (o.row === "hand" ? "B, laid down by hand." : "C, by hand with 8 g of coins.") : "Line A is missing here. Is it on another phone? Bring its numbers back in, on the page Copy.", strong: enough + "A strong yes. " + big, lies: enough + "It bites, it only does not land well. " + big, weak: enough + "A weak yes. Print the big one only if the printer has nothing else to do.", no: "Also in line C " + (now_ && miss(now_.no)) + ". Do not print the big one. That is a result too: it saves 4.4 hours." }[o.next],
+    const last = b.mine.filter(r => r.row_id === just && r.left_out !== "yes")[0] || g[g.length - 1], at_ = k => o.lines.filter(z => z.start === k)[0], a = at_(last.start), name = k => b.lines.filter(l => l.set.start === k)[0].label, ours = /^air/.test(a.start), now_ = at_(o.row), miss = k => k + " not bitten", big = "Print the big one, middle_scoop_sharp_PLA in the folder scoop_edge, after both competitions.";
+    const enough = now_ && now_.yes + " of " + (now_.yes + now_.no) + (now_.n < S.bite_n ? " so far, that is enough. " : ". ");
+    return { n: g.length, stop: [], verdict: "", facts: [], big: { few: now_ ? "Line B: " + now_.yes + " bitten, " + now_.no + " not. Go on." : "Line B, laid down by hand, is missing here. Only that line decides. Is it on another phone? Bring its numbers back in, on the page Copy.", strong: enough + "Yes. " + big, no: "Line B: " + (now_ && miss(now_.no)) + ". Do not print the big one. That is a result too: it saves 4.4 hours." }[o.next],
       say: name(a.start).replace(/^([A-E])\. (.*)$/, "Line $1, $2") + ": " + (a.yes + " of " + (a.yes + a.no)) + " bitten" + (a.upside ? ", " + a.upside + " on its hoop" : "") + ". " + (a.guess === null ? "Type your own guess, then you see ours." : "You guessed " + a.guess + " of 10. " + (ours ? "We had guessed " + S.bite_guess[0] + " of 10 (" + S.bite_guess[1] + " to " + S.bite_guess[2] + ")." : "We have no number for this line.")),
-      more: (o.tips ? [o.tips === "yes" ? "Line E: weight stops the tipping. The big one gets 120 g of coins, flat on top of the blade, half on each side of the arm." : "Line E: weight alone does not stop the tipping."] : at_("coins30") ? ["Line E does not decide the print. It tells if weight stops the tipping."] : []).concat(["Film one try from the side: shot R.", "Does it lean to one side when it has bitten? Then write L into the note.", "It cannot show damp sand, stones or a dry crust outside."]).concat(at_("air100") ? ["The tries from 1 m decide nothing. They are only about landing."] : []), row: [o.lines.map(z => (z.start === "air100" ? "from 1 m" : name(z.start).slice(0, 1)) + " " + z.yes + " of " + (z.yes + z.no)).join(", ") + " bitten", o.lines.some(z => z.start === "air30" && z.guess !== null) ? "6 of 10 (2 to 9)" : "after your guess"] };
+      more: (o.tips ? [o.tips === "yes" ? "Line E: weight stops the tipping. The big one gets 120 g of coins, flat on top of the blade, half on each side of the arm." : "Line E: weight alone does not stop the tipping."] : at_("coins30") ? ["Line E does not decide the print. It tells if weight stops the tipping."] : /^(air30|coins)$/.test(a.start) ? ["This line is for fun. Only line B decides the print."] : []).concat(["Film one try from the side: shot R.", "Does it lean to one side when it has bitten? Then write L into the note.", "It cannot show damp sand, stones or a dry crust outside."]).concat(at_("air100") ? ["The tries from 1 m decide nothing. They are only about landing."] : []), row: [o.lines.map(z => (z.start === "air100" ? "from 1 m" : name(z.start).slice(0, 1)) + " " + z.yes + " of " + (z.yes + z.no)).join(", ") + " bitten", o.lines.some(z => z.start === "air30" && z.guess !== null) ? "6 of 10 (2 to 9)" : "after your guess"] };
   },
   S7(A, ctx, b) {
     const S = P.SMALL, o = A.R.S7.filter(z => z.material === ctx.material)[0], g = b.mine.filter(r => r.left_out !== "yes"); if (!o || !g.length) return null;
     const last = b.mine.filter(r => r.row_id === just && r.left_out !== "yes")[0] || g[g.length - 1], a = o[last.wheels], w = S.wheel[last.wheels].map(f0), both = o.blocked.guess !== null && o.turning.guess !== null, sh = S.wheel_share;
-    const out = { n: g.length, more: [], stop: [], verdict: "", big: { few: "Do all eight rounds before you read them. " + o.rounds + (o.rounds === 1 ? " is" : " are") + " whole.", over: "Rounds with 650 g are not in the sum, so eight are not there. Send the numbers in the chat.", low: "Turning does not help much. We were wrong.", two: "Turning wheels really help, as much as an anchor twice as strong: the first rule of every rescue.", helps: "Turning wheels really help.", more: "Not shown. Do eight more rounds on another day.", open: "Not shown. Either it helps little, or the pulls scatter too much." }[o.verdict],
-      say: cap(last.wheels) + ": " + last.cup_g + " g. " + guessWords(a.guess, w[0] + " g (" + w[1] + " to " + w[2] + ")", "g"), facts: o.ratio.length ? [["Blocked", f0(o.blocked.size.median), "g"], ["Turning", f0(o.turning.size.median), "g"], ["Blocked / turning", o.middle.toFixed(1), "times"]] : [],
-      row: [o.ratio.length ? "blocked higher in " + o.wins + " of " + o.used + ", " + o.middle.toFixed(1) + " times" : "no whole round yet", both ? "2.0 (1.2 to 3.5)" : "after your guess"] };
+    const out = { n: g.length, more: [], stop: [], verdict: "", big: { few: notYet(o.rounds, S.wheel_n, "round"), over: "Rounds with 650 g are not in the sum, so eight are not there. Send the numbers in the chat.", low: "Turning does not help much. We were wrong.", two: "Turning wheels really help, as much as an anchor twice as strong: the first rule of every rescue.", helps: "Turning wheels really help.", more: "Not shown. Do eight more rounds on another day.", open: "Not shown. Either it helps little, or the pulls scatter too much." }[o.verdict],
+      say: cap(last.wheels) + ": " + last.cup_g + " g. " + guessWords(a.guess, w[0] + " g (" + w[1] + " to " + w[2] + ")", "g"), facts: o.ratio.length && o.verdict !== "few" ? [["Blocked", f0(o.blocked.size.median), "g"], ["Turning", f0(o.turning.size.median), "g"], ["Blocked / turning", o.middle.toFixed(1), "times"]] : [],
+      row: [o.verdict === "few" ? o.rounds + " of " + S.wheel_n + " rounds" : o.ratio.length ? "blocked higher in " + o.wins + " of " + o.used + ", " + o.middle.toFixed(1) + " times" : "no whole round yet", both ? "2.0 (1.2 to 3.5)" : "after your guess"] };
     if (both && o.ratio.length) out.more.push("Blocked divided by turning: we had predicted 2.0 (1.2 to 3.5). Material salt.");
     if (o.used >= S.wheel_n) out.more.push("Wheel share, turning: " + o.share.toFixed(2) + ". " + (o.share < sh[0] ? "The light launcher as drawn is enough, in our sums, for rovers of 2, 3 and 5 kg on level sand." : o.share <= sh[1] ? "The light launcher is enough, in our sums, for 2 and 3 kg." : o.share <= sh[2] ? "The light launcher is enough, in our sums, only for 2 kg." : "Nothing drawn so far is enough. First test wheels that a motor turns."));
     if (o.over) out.more.push(plural(o.over, "rounds") + " reached 650 g and " + (o.over === 1 ? "is" : "are") + " not in the sum.");
@@ -674,10 +681,10 @@ const JUDGE = {
     if (c) {
       const all = b.left <= 0, same1 = d && q && d.number === 1 && q.number === 1, t = c.numbers[1], z = t.test, luck = z && (z.p < 0.001 ? "less than once in 1000 times" : z.p < 0.0015 ? "about once in 1000 times" : z.p < 0.1 ? "about " + (1000 * z.p).toFixed(0) + " times in 1000" : "about " + (100 * z.p).toFixed(0) + " times in 100");
       out.against = t; const span = "In the whole pull";
-      out.versus = !z ? "Dart against plough: too early to say. It needs 3 of each at the very least." : !all ? span + " the dart is ahead in " + Math.round(100 * z.more) + " of 100 pairs so far. That counts only when all " + b.goal + " pulls are done."
+      out.versus = !all ? "Dart against plough: " + notYet(b.goal - b.left, b.goal, "pull") : !z ? "Dart against plough: too few pulls of one of the two."
         : t.winner === "dart" ? span + " the dart holds more than the plough. If both were equally good, luck alone would give this " + luck + "." : t.winner === "other" ? span + " the plough holds more than the dart. If both were equally good, luck alone would give this " + luck + ". A result is a result." : t.winner === "none" ? span + " there is no clear difference between dart and plough. That does not mean both are equally good." : "Dart and plough: too few different pulls to tell.";
       if (z && all) out.more.push(ctx.soil_kind === "loam_settled" ? "Dart against plough in this soil is main question 1, chosen before the first pull." : ctx.soil_kind === "sand_dry" ? "Dart against plough and against scoop in dry sand is main question 2, chosen before the first pull." : "Dart against plough is a side result here. The two main questions, chosen before the first pull, are settled moist soil and loose dry sand.");
-      if (z) out.pair = [kgf(KG(median(t.number === 1 ? d.x : d.whole.x))) + " against " + kgf(KG(median(t.number === 1 ? q.x : q.whole.x))) + " kg", !all ? "Not all pulls are done" : { dart: "The dart holds more", other: "The plough holds more", none: "No clear difference" }[t.winner] || "Too few pulls to tell"];
+      if (z && all) out.pair = [kgf(KG(median(t.number === 1 ? d.x : d.whole.x))) + " against " + kgf(KG(median(t.number === 1 ? q.x : q.whole.x))) + " kg", { dart: "The dart holds more", other: "The plough holds more", none: "No clear difference" }[t.winner] || "Too few pulls to tell"];
       if (all && same1 && c.numbers[0].test) { const u = c.numbers[0]; out.more.push("Before 5 cm: " + ({ dart: "the dart holds more.", other: "the plough holds more.", none: "no clear difference." }[u.winner] || "too few pulls to tell.")); }
       if (all && c.mass[0] && c.mass[1] && Math.abs(c.mass[0] - c.mass[1]) > 5) out.stop.push("The dart weighs " + c.mass[0].toFixed(0) + " g and the plough " + c.mass[1].toFixed(0) + " g. They may differ by 5 g at most, so the comparison is not fair.");
       if (!c.same_days && all) out.more.push("Dart and plough were not pulled on the same days. Then the weather may make the difference.");
@@ -687,7 +694,7 @@ const JUDGE = {
     if (ts && ts.test) out.more.push(b.left > 0 ? "Dart against scoop counts only when all " + b.goal + " pulls are done." : ({ dart: "The dart holds more than the scoop.", other: "The scoop holds more than the dart.", none: "Dart against scoop: no clear difference." }[ts.winner] || "Dart and scoop: too few pulls to tell.") + " The scoop is pulled as it is, lighter than the dart.");
     const w2 = q && d && d.number === 2 ? 2 : q && q.number, qq = q && (w2 === 2 ? q.whole : q);                 /* like against like */
     const pts = (g, z) => g.pulled.map((r, i) => ({ v: KG(z.x[i]), kind: z.held[i] ? "held" : "", fresh: freshOf(r), label: f2(KG(z.x[i])) })).concat(g.g.filter(r => NO_PULL.includes(r.stopped_by)).map(r => ({ v: 0, kind: "zero", fresh: freshOf(r), label: "no pull" })));
-    out.draw = () => strip([d && { name: "Dart, " + nm(d), pts: pts(d, d), band: d.want ? [KG(d.want.low), KG(d.want.high)] : null, mid: d.x.length ? KG(d.size.median) : null }, q && { name: "Plough, " + nm({ number: w2 }), pts: pts(q, qq), mid: KG(qq.size.median) }, sc && sc.whole.x.length && { name: "Scoop, in the whole pull", pts: pts(sc, sc.whole), mid: KG(sc.whole.size.median) }].filter(Boolean), { unit: "kg", aria: "Pulls of the anchors" });
+    if (!q || b.left <= 0) out.draw = () => strip([d && { name: "Dart, " + nm(d), pts: pts(d, d), band: d.want ? [KG(d.want.low), KG(d.want.high)] : null, mid: d.x.length ? KG(d.size.median) : null }, q && { name: "Plough, " + nm({ number: w2 }), pts: pts(q, qq), mid: KG(qq.size.median) }, sc && sc.whole.x.length && { name: "Scoop, in the whole pull", pts: pts(sc, sc.whole), mid: KG(sc.whole.size.median) }].filter(Boolean), { unit: "kg", aria: "Pulls of the anchors" });
     const w = A.R.T2.winch.filter(z => like(z.soil_no, ctx.soil_no) && z.soil === ctx.soil_kind)[0];
     if (w && full) out.more.push("For the winch: at most " + w.n.toFixed(0) + " N here. That is 80 % of the lowest pull, never over 40 N.");
     if (b.mine.some(r => r.left_out !== "yes" && r.stopped_by === "broke")) out.stop.push("Something broke or slipped. Photo, repair, then start the count again.");
@@ -848,7 +855,7 @@ function render(keep) {
   document.body.classList.toggle("practice", practice());
   $app.textContent = ""; $act.textContent = ""; $bar.textContent = "";
   const y = window.scrollY;
-  SCREENS[at.s](); screenNo++; stayAwake();
+  SCREENS[at.s](); strip(); screenNo++; stayAwake();
   if (at.s === "try" && data.draft && !data.draft.cards && data.draft.i < flowOf(data.draft).length && !(flowOf(data.draft)[data.draft.i].num === "guess")) $app.append(btn("This try is spoiled", () => { at = { s: "spoil", id: at.id, part: at.part, half: true, from: "try" }; render(); }, { "class": "link", id: "spoilnow" }));
   if (at.s === "try" && data.draft && data.draft.i > 0 && $act.querySelector("#go,#save")) $act.firstChild.prepend(btn("", () => $("back").click(), { "class": "side", id: "back2", "aria-label": "Back" }, icon("back")));      /* for the thumb */
   if (!keep) window.scrollTo(0, 0); else window.scrollTo(0, y);
@@ -873,18 +880,33 @@ const tell = s => { $("live").textContent = ""; setTimeout(() => { $("live").tex
 
 function notKept() {
   if (canStore || practice()) return null;
-  return el("p", { "class": "stop look", id: "notkept", text: "This page cannot keep anything here. When you close it, the numbers are gone. Copy them before you close it" + (touched.size ? ": " + plural(touched.size, "tries") + " not copied yet." : ".") });
+  return el("p", { "class": "stop look", id: "notkept", text: "THIS PLACE CANNOT KEEP YOUR NUMBERS. When you close the page, they are gone. Copy them before you close it" + (touched.size ? ": " + plural(touched.size, "tries") + " not copied yet." : ".") });
+}
+/* on the screens of one try there is only room for one line */
+function strip() { const s = $("strip"); if (s) s.remove(); if (!canStore && !practice() && !$("notkept")) $bar.append(el("p", { id: "strip", role: "alert", text: "NOT KEPT. Copy before you close." })); }
+const FIRST = "Write every number on the paper form first. This page is only the second copy.";
+/* a page inside another page (the Claude app, a chat): Safari and every browser on an iPhone throw its numbers away when the app is closed. Tried on 24 December with WebKitGTK: 0 of 1 left, opened directly 1 of 1 */
+const WHERE = () => FRAMED ? "This place may forget all numbers as soon as the app or the browser is closed. Copy everything after every round." : "They live only in this browser on this phone. A private window forgets them when you close it, and some phones empty the browser after a week without a visit. The Claude app and the browser do not know each other's numbers: always open the page in the same place.";
+/* everything as text, in sight: the text stays on the screen, so that it can also be marked by hand */
+function copyBlock() {
+  if (practice() || !touched.size) return null;
+  const told = el("p", { id: "alltold", role: "status", style: "font-weight:700" }), b = btn("Copy everything as text: " + plural(touched.size, "tries") + " not copied yet", () => {
+    let a = $("alltext"); if (!a) { a = el("textarea", { id: "alltext", readonly: true, "aria-label": "Everything as text", style: "height:140px" }); told.after(a); } a.value = allText();
+    copyText(a, ok => { if (ok) touched.clear(); told.textContent = ok ? "Copied. Paste it into a chat or a mail to yourself, now." : "Copying is not allowed here. Press long on the text below and choose Copy."; if (ok) b.textContent = "Copy everything as text once more"; });
+  }, { id: "copyall", style: "text-align:center;font-weight:700" });
+  return el("div", { "class": "grp" }, b, told);
 }
 const SCREENS = {
   home() {
     bar("Garden tests", { top: true });
     const n = total(), A = ana(), T2 = board2(), done2 = T2.reduce((a, s) => a + s.b.done, 0), goal2 = T2.reduce((a, s) => a + s.b.goal, 0);
-    put(notKept());
-    if (canStore && !practice() && n) put(el("p", { "class": "look", id: "tonight", text: "These numbers live only on this phone. A private window forgets them when you close it, and some phones empty the browser after some days. Press Copy tonight" + (touched.size ? ": " + plural(touched.size, "tries") + " not copied yet." : ".") }));
-    if (/^http/.test(location.protocol) && !FRAMED) put(el("p", { "class": "sm", id: "nonet", text: "No net in the garden? Open this page at home and leave it open. Loading it again needs the net. Your numbers stay on the phone." }));
+    put(el("p", { id: "paperfirst", style: "font-weight:700", text: FIRST }), notKept());
+    if (canStore && !practice() && n) put(el("p", { "class": "look", id: "tonight", text: (touched.size ? plural(touched.size, "tries") + " not copied yet. " : "All copied. ") + WHERE() + (FRAMED ? "" : " Copy them tonight.") }));
+    if (/^http/.test(location.protocol) && !FRAMED) put(el("p", { "class": "sm", id: "nonet", text: "No net in the garden? Open this page at home and leave it open. Loading it again needs the net." }));
     if (n && !practice()) { const told = el("p", { id: "outtold", role: "status", style: "font-weight:700" }); put(btn(OUT[howOut()], () => allOut(told), { id: "allout", style: "text-align:center;font-weight:700" }), told); }
     put(el("h1", { text: n ? plural(n, "tries") + " measured." : practice() ? "Practice as much as you like." : "Nothing is measured yet. Your number is what is missing." }));
     { const all = Object.keys(TESTS).flatMap(k => rows(k).map(r => [r.entered || "", k, r])), z = all.sort((a, b) => a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0).pop(); if (z && z[0] && z[1] !== "T7" && !practice()) put(el("p", { "class": "sm", id: "lastsaved", text: "Last one saved: " + TESTS[z[1]].name + ", " + titleOf(z[1], z[2].part || "", z[2]) + ", " + z[0].slice(11) + "." })); }
+    if (!n && !practice()) put(el("p", { "class": "sm", id: "gone", text: "Did you have numbers here before? Then this browser has forgotten them, or you opened another place: the Claude app and the browser do not know each other's numbers. Nothing is lost if you copied them or have the paper." }), btn("Bring my numbers back", () => { at = { s: "copy", bring: true }; render(); const e = $("readin"); if (e) e.scrollIntoView(); }, { id: "bring", style: "text-align:center;font-weight:700" }));
     const d = data.draft;
     if (d && TESTS[d.id]) put(btn("Go on with your " + one(cfg(d.id, d.part).unit) + ": " + TESTS[d.id].name, () => go("try", { id: d.id, part: d.part }), { "class": "main", id: "resume", style: "flex:none" }));
     else if (!n && !practice()) put(el("p", { text: "The sums say what should happen. Nobody has pulled yet. A stick, a luggage scale and half an hour are enough for the first result." }), btn("Begin with the stick test", () => open("T9"), { "class": "main", id: "first", style: "flex:none" }));
@@ -894,7 +916,7 @@ const SCREENS = {
     put(more("What this page does with your numbers", false,
       el("p", { text: "The predictions were worked out and written down before the first pull. Nobody can change them here." }),
       el("p", { text: "Every try stays. A spoiled one gets a reason and is not counted, but it stays in the list. A typing mistake can be put right, and the old number stays beside the new one." }),
-      el("p", { text: "Nothing is sent anywhere. " + (canStore ? "The numbers live only in this browser on this phone. A private window forgets them when you close it, and some phones empty the browser after some days. So copy everything every evening." : "This page cannot keep them, so copy them.") }),
+      el("p", { text: "Nothing is sent anywhere. " + (canStore ? WHERE() + " " + FIRST : "This page cannot keep them, so copy them.") }),
       practice() ? null : btn("Practice first, with invented numbers", startPractice, { id: "practice", style: "text-align:center;font-weight:700" })));
     nav("home");
   },
@@ -913,6 +935,7 @@ const SCREENS = {
     if (j) {
       const wasJust = just && b.mine.filter(r => r.row_id === just)[0];
       put(el("div", { "class": "grp", id: "result" }, wasJust ? el("p", { "class": "sm", id: "saved" }, "Saved. ", el("b", { text: titleOf(id, part, wasJust) })) : null, j.big ? el("h1", { "class": "big", id: "verdict", text: j.big }) : null, el(j.big ? "p" : "h1", { "class": j.big ? null : "big", id: "say", text: j.say }), j.both ? el("p", { id: "both", text: j.both }) : null));
+      put(copyBlock());
       put(stops(j.stop, !halted(id, part, b)));
       const few = b.lines.length < 3; if (few) put(rings(id, part, b, { next }));
       if (j.draw) put(j.draw());
@@ -933,7 +956,7 @@ const SCREENS = {
     if (TROUBLE_AT[id]) put(more("When something goes wrong", false, el("ul", { "class": "do", id: "trouble", style: "font-size:18px" }, TROUBLE_AT[id].map(k => { const m = /^\*\*(.+?)\*\* ?(.*)$/.exec(TROUBLE[k]); return el("li", {}, el("b", { text: m[1] }), " " + m[2]); }))));
     if (practice() && (id === "T9" || id === "T2") && known && b.left > 0) put(btn("Invent the rest, to see how it looks", () => { inventRest(id, part); render(); }, { id: "invent", style: "text-align:center;font-weight:700" }));
     if (id === "S2" && part === "repeat" && !b.lines.length) { put(el("p", { "class": "big", id: "nodoor", text: "First the twelve tries. Their door says which ones to do again." })); return act(mainBtn("To the first tries", () => { data.part[id] = "first"; at = { s: "test", id, part: "first" }; render(); })); }
-    if (id === "S9" && known && same(id)._more !== "yes" && b.left <= 0 && !b.lines.some(l => l.set.start === "coins30") && lineE(b.mine.filter(r => r.left_out !== "yes"))) put(btn("Line E too, if you have half an hour: does weight stop it from tipping over?", () => { same(id)._more = "yes"; save(); render(); }, { id: "line_e", style: "text-align:center;font-weight:700" }));
+    if (id === "S9" && known && same(id)._more !== "yes" && b.left <= 0 && funLines(b.mine.filter(r => r.left_out !== "yes"))) put(btn("Only for fun, another evening: line A, dropped, and line C, with coins. They decide nothing", () => { same(id)._more = "yes"; save(); render(); }, { id: "fun", style: "text-align:center;font-weight:700" }));
     if (id === "S1" && known && same(id)._more !== "yes" && b.lines.slice(0, 4).every(l => l.done.length >= 5) && b.lines.every(l => l.set.shape !== "small")) put(btn("I have a second hour: small scoop and flat scoop too", () => { same(id)._more = "yes"; save(); render(); }, { id: "second", style: "text-align:center;font-weight:700" }));
     if (b.mine.length) put(tries(id, part, b));
     put(el("div", {}, more("How it is done", !b.mine.length, SKETCH[id] ? drawing(SKETCH[id]) : null, el("ol", { "class": "steps" }, c.steps.map(s => el("li", { text: s }))), safe(c.safe)),
@@ -982,7 +1005,7 @@ const SCREENS = {
     const note = w => { (data.ticks[id + part + " stop"] = data.ticks[id + part + " stop"] || []).push({ when: now(), row: h.r.row_id, ticks: [h.why, w] }); save(); };
     bar(TESTS[id].name);
     put(el("h1", { text: "Stop first" }), stops([h.why]), el("p", { text: "After a repair the count starts again, because the thing you test is not the same any more. The tries so far stay in the list." }),
-      el("div", { "class": "pick low" }, btn("Repaired. Start a new count", () => { const w = "Before the repair on " + nice(today()) + ". The count started again"; b.mine.filter(r => r.left_out !== "yes" && (id !== "T2" || r.anchor === h.r.anchor)).forEach(r => { log(r, "left_out", "yes"); r.why_left_out = w; r.spoiled_when = "after"; touched.add(r.row_id); }); note("Repaired, new count."); at = { s: "test", id, part }; render(); }, { id: "newcount" }),
+      el("div", { "class": "pick low" }, btn("Repaired. Start a new count", () => { const w = "Before the repair on " + nice(today()) + ". The count started again"; b.mine.filter(r => r.left_out !== "yes" && (id !== "T2" || r.anchor === h.r.anchor)).forEach(r => { log(r, "left_out", "yes"); r.why_left_out = w; r.spoiled_when = "after"; }); note("Repaired, new count."); at = { s: "test", id, part }; render(); }, { id: "newcount" }),
         btn("Nothing had to be repaired. Go on", () => { note("Nothing had to be repaired."); begin(id, part); }, { id: "goon" }), btn("Stop for today", () => { at = { s: "home" }; render(); }, { id: "enough" })));
   },
   gate() {
@@ -1229,16 +1252,16 @@ function checkScreen(d) {
 }
 const SHORTL = { S4peak_kg: "Highest pull", cart_cm: "The cart moved", slip_cm: "The anchor slipped", gave: "What gave way", S3peak_kg: "Highest pull", S3depth_cm: "Depth", S3stopped: "Why it stopped", S3ended: "The pull ended", guess: "Your guess", cup_g: "Full cup", how: "What it did", mm10: "After 10 turns", mm20: "After 20 turns", mm40: "After 40 turns", going: "Still going", T6distance_cm: "Rope wound in", peak_kg: "Highest number", peak5_kg: "Number 1, before 5 cm", stopped_by: "How it ended", slide_mm: "Moved at the end", went_in: "Went in", seconds: "Time", depth_mm: "Depth", tip_side_mm: "Stick's tip sideways", came_free: "Came out by itself", true_kg: "True mass", shown_kg: "The scale shows", upright: "Upright", upright_s: "Time until upright", anchored: "Drilled in", anchored_s: "Time until drilled in", distance_cm: "First touch", side_cm: "Beside the string", amps: "Current", shown_n: "On the screen", scale_kg: "On the scale", load_kg: "Load", creep_mm: "Crept back", tip: "The tip" };
 /* is there a result in this half try already? A depth before the pull, or the own guess, is none */
-const RESULTS = { S1: ["cup_g", "how"], S2: ["mm10", "mm20", "mm40", "going"], S3: ["stopped", "depth_cm", "ended", "peak_kg"], S4: ["peak_kg", "cart_cm", "slip_cm", "gave"], S5: ["depth_cm", "line", "turning_g", "key", "ended", "peak_kg"], S6: ["nose"], S7: ["cup_g"], S8: ["way_cm"], S9: ["bite"], T1: ["went_in", "seconds"], T2: ["stopped_by", "peak_kg", "peak5_kg", "slide_mm"], T3: ["upright"], T9: ["stopped_by", "peak_kg"] };
+const RESULTS = { S1: ["cup_g", "how"], S2: ["mm10", "mm20", "mm40", "going", "pull_kg"], S3: ["stopped", "depth_cm", "ended", "peak_kg"], S4: ["peak_kg", "cart_cm", "slip_cm", "gave"], S5: ["depth_cm", "line", "turning_g", "key", "ended", "peak_kg"], S6: ["nose"], S7: ["cup_g"], S8: ["way_cm"], S9: ["bite"], T1: ["went_in", "seconds"], T2: ["stopped_by", "peak_kg", "peak5_kg", "slide_mm"], T3: ["upright"], T9: ["stopped_by", "peak_kg"] };
 const resultSeen = d => (RESULTS[d.id] || cols(test(d.id), d.part).filter(c => c.scope === "try" && ["nr", "guess"].indexOf(c.name) < 0 && c.type !== "text" && c.type !== "hidden").map(c => c.name)).some(k => String(d.v[k] || "") !== "");
 function commit(d, r) {
   let id; absorb(data, practice() ? null : readStore());
   if (data.gone[d.did]) { id = data.gone[d.did]; data.draft = null; tell("This try was already saved on the other open page."); return id; }
   if (d.rowId) { const q = rows(d.id).filter(x => x.row_id === d.rowId)[0]; d.cards.forEach(n => log(q, n, r[n])); if (r.odd_ok) q.odd_ok = "yes"; id = d.rowId; }
   else { r.row_id = id = newId(); r.entered = now(); r.changed = ""; if (!d.cards) data.who = r.who || ""; rows(d.id).push(r); }
-  closeDraft(id); touched.add(id); save(); tell("Saved."); return id;
+  closeDraft(id); save(); tell("Saved."); return id;
 }
-const keep = r => { touched.add(r.row_id); save(); };
+const keep = r => { save(); };
 /* the log of a try in plain words */
 const changes = (id, r) => r.changed.split("; ").map(s => { const m = /^(\S+ \S+) (\w+) was (.*)$/.exec(s), c = m && col(test(id), m[2]); return !c ? s : nice(m[1]) + ", " + m[1].slice(11) + ": " + (m[2] === "left_out" ? (m[3] === "no" ? "marked as spoiled" : "counted again. It had been spoiled" + m[3].slice(3)) : (SHORTL[id + m[2]] || SHORTL[m[2]] || c.label.split(":")[0]) + " was " + say(c, m[3]) + (c.unit ? " " + c.unit : "")); });
 /* a number is put right: the old one stays beside it. Filling an empty field is no change */
@@ -1331,12 +1354,12 @@ function evidence(A) {                                                 /* [{id, 
 }
 const ORDER = ["S2", "S5", "S3", "S1", "S9", "S7", "S6", "S8", "S4", "T0", "T8", "T7", "T9", "T1", "T2", "T3", "T6", "T4", "T5"];
 function rawLines(id, part, b) {                                       /* the raw numbers as they were typed, spoiled ones too */
-  const val = r => r.left_out === "yes" && r.spoiled_when === "before" ? "no number" : ({ S5: r.depth_cm + " cm " + (r.turning_g || "?") + " g " + r.line + "/" + r.key + " " + r.peak_kg + (r.ended === "limit" ? "+" : ""), S6: r.nose, S7: r.round + ": " + r.cup_g, S8: r.round + ": " + r.way_cm, S9: { yes: "1", upside: "U", slid: "S" }[r.bite], S4: r.peak_kg + " kg " + r.cart_cm + "/" + r.slip_cm, S1: r.cup_g + (r.how === "slid" ? "S" : ""), S2: [r.mm10, r.mm20, r.mm40].map(x => x || "").join("/").replace(/\/+$/, "") + (r.going === "yes" ? "+" : ""), S3: r.depth_cm + " cm " + r.peak_kg + (r.ended === "limit" ? "+" : r.ended === "snapped" ? " snapped" : ""), T9: r.peak_kg + (r.stopped_by === "limit" ? "+" : ""), T2: NO_PULL.includes(r.stopped_by) ? "0 (" + (r.stopped_by === "not_in" ? "never went in" : "arms not down") + ")" : (r.peak5_kg || (num(r.slide_mm) !== null && num(r.slide_mm) <= 50 ? r.peak_kg : "?")) + "/" + r.peak_kg + (r.stopped_by === "limit" ? "+" : ""), T1: (r.went_in === "yes" ? "yes" : "no") + (r.seconds ? " " + r.seconds + " s" : "") + (r.depth_mm ? " " + r.depth_mm + " mm" : ""), T3: (r.upright === "yes" ? "up" : "not up") + (r.upright_s ? " " + r.upright_s + " s" : ""), T4: r.distance_cm + "/" + r.side_cm, T5: MARKS.map(c => r["f" + c] || "?").join("-"), T0: { scale: r.true_kg + ">" + r.shown_kg, phone: r.frames, mass: r.mass_g }[part], T6: { lift: r.lifted, speed: r.load_kg + " kg " + r.seconds + " s", pull: r.amps + " A " + r.scale_kg + " kg" }[part], T8: r.way + " " + [r.free_mm, 1, 2, 3, 4, 5, 6].map((k, i) => i ? r["mm" + k] : k).filter(Boolean).join("-") })[id];
+  const val = r => r.left_out === "yes" && r.spoiled_when === "before" ? "no number" : ({ S5: r.depth_cm + " cm " + (r.turning_g || "?") + " g " + r.line + "/" + r.key + " " + r.peak_kg + (r.ended === "limit" ? "+" : ""), S6: r.nose, S7: r.round + ": " + r.cup_g, S8: r.round + ": " + r.way_cm, S9: { yes: "1", upside: "U", slid: "S" }[r.bite], S4: r.peak_kg + " kg " + r.cart_cm + "/" + r.slip_cm, S1: r.cup_g + (r.how === "slid" ? "S" : ""), S2: [r.mm10, r.mm20, r.mm40].map(x => x || "").join("/").replace(/\/+$/, "") + (r.going === "yes" ? "+" : "") + (r.pull_kg ? " " + r.pull_kg + " kg" : ""), S3: r.depth_cm + " cm " + r.peak_kg + (r.ended === "limit" ? "+" : r.ended === "snapped" ? " snapped" : ""), T9: r.peak_kg + (r.stopped_by === "limit" ? "+" : ""), T2: NO_PULL.includes(r.stopped_by) ? "0 (" + (r.stopped_by === "not_in" ? "never went in" : "arms not down") + ")" : (r.peak5_kg || (num(r.slide_mm) !== null && num(r.slide_mm) <= 50 ? r.peak_kg : "?")) + "/" + r.peak_kg + (r.stopped_by === "limit" ? "+" : ""), T1: (r.went_in === "yes" ? "yes" : "no") + (r.seconds ? " " + r.seconds + " s" : "") + (r.depth_mm ? " " + r.depth_mm + " mm" : ""), T3: (r.upright === "yes" ? "up" : "not up") + (r.upright_s ? " " + r.upright_s + " s" : ""), T4: r.distance_cm + "/" + r.side_cm, T5: MARKS.map(c => r["f" + c] || "?").join("-"), T0: { scale: r.true_kg + ">" + r.shown_kg, phone: r.frames, mass: r.mass_g }[part], T6: { lift: r.lifted, speed: r.load_kg + " kg " + r.seconds + " s", pull: r.amps + " A " + r.scale_kg + " kg" }[part], T8: r.way + " " + [r.free_mm, 1, 2, 3, 4, 5, 6].map((k, i) => i ? r["mm" + k] : k).filter(Boolean).join("-") })[id];
   const lines = id === "T4" || id === "T5" || id === "T9" ? [{ label: "", all: b.mine }] : b.lines.map(l => ({ label: l.label, all: l.all })), known = new Set(lines.flatMap(l => l.all));
   const rest = b.mine.filter(r => !known.has(r)); if (rest.length) lines.push({ label: "Other settings", all: rest });
   return lines.filter(l => l.all.length).map(l => ({ label: l.label, cells: l.all.map(r => ({ text: val(r), out: r.left_out === "yes", why: r.why_left_out, changed: r.changed, date: r.date })) }));
 }
-const RAW_WORDS = { S5: "Depth, grams to turn, line, key, highest pull in kg. + means held to 3 kg.", S6: "Did the nose come down first?", S7: "Round, then grams of the full cup.", S8: "Pair, then cm.", S9: "1 bitten, U upside down, S slid.", S4: "Highest pull, then how far the cart moved / the anchor slipped, in cm.", S1: "Grams of the full cup. S means it slid on top.", S2: "Depth in mm after 10/20/40 turns. + means still going.", S3: "Depth, then the highest pull in kg as the scale showed it. + means held to the stop.", T9: "Highest pull in kg as the scale showed it. + means it held to the limit.", T2: "Number 1 / number 2 in kg as the scale showed them. + means held to the limit, ? means not read from the film yet.", T4: "From the edge of the deck / beside the string, in cm.", T5: "Number of the first picture past 0, 10, 20, 30, 40, 50 cm.", T0: "", T8: "Lengths in mm with nothing on it and with each load.", T1: "", T3: "", T6: "" };
+const RAW_WORDS = { S5: "Depth, grams to turn, line, key, highest pull in kg. + means held to 3 kg.", S6: "Did the nose come down first?", S7: "Round, then grams of the full cup.", S8: "Pair, then cm.", S9: "1 bitten, U upside down, S slid.", S4: "Highest pull, then how far the cart moved / the anchor slipped, in cm.", S1: "Grams of the full cup. S means it slid on top.", S2: "Depth in mm after 10/20/40 turns. + means still going. Kg: pulled where it stopped.", S3: "Depth, then the highest pull in kg as the scale showed it. + means held to the stop.", T9: "Highest pull in kg as the scale showed it. + means it held to the limit.", T2: "Number 1 / number 2 in kg as the scale showed them. + means held to the limit, ? means not read from the film yet.", T4: "From the edge of the deck / beside the string, in cm.", T5: "Number of the first picture past 0, 10, 20, 30, 40, 50 cm.", T0: "", T8: "Lengths in mm with nothing on it and with each load.", T1: "", T3: "", T6: "" };
 function counts() { let spoiled = 0, fixed = 0; SCHEMA.tests.forEach(t => rows(t.id).forEach(r => { if (r.left_out === "yes") spoiled++; if (r.changed) fixed++; })); return { n: total(), spoiled, fixed }; }
 const T_PART = id => !!TESTS[id].parts;
 const sumTable = (ev, tight) => el("div", { "class": "sheet" }, el("table", { id: "table" }, el("tr", {}, ["Test", "Measured", "Predicted"].map(w => el("th", { scope: "col", style: "border-top-width:0", text: w }))), ev.flatMap(e => e.items.filter(i => i.j).map(i => [el("tr", {}, el("th", { scope: "row" }, e.id === "T2" ? "Pull of the dart" : tight && T_PART(e.id) ? "" : e.name, i.name ? el(tight ? "span" : "div", { style: "font-weight:400", text: (tight && !(T_PART(e.id) && e.id !== "T2") ? ", " : "") + i.name + (i.b && i.b.goal && !(tight && i.b.left <= 0) ? ", " + (e.id === "T2" ? i.b.lines[0].done.length + " of " + i.b.lines[0].goal : Math.min(i.b.done, i.b.goal) + " of " + i.b.goal) : "") }) : null), el("td", {}, el("b", { text: i.j.row[0] }), i.j.verdict ? el(tight ? "span" : "div", { text: (tight ? ". " : "") + { in: i.j.n < 2 ? "It lies inside" : "The sum fits", inEdge: "Fits, not sure yet", outEdge: "Does not fit, not sure yet", out: "The sum is wrong", open: "Held to the limit" }[verdictClass(i.j.verdict)] }) : null), el("td", { text: i.j.row[1] })), i.j.pair ? el("tr", {}, el("th", { scope: "row" }, "Dart or plough?", el(tight ? "span" : "div", { style: "font-weight:400", text: (tight ? " " : "") + i.name + (tight && i.b.left <= 0 ? "" : ", " + Math.min(i.b.done, i.b.goal) + " of " + i.b.goal) })), el("td", {}, el("b", { text: i.j.pair[0] }), el(tight ? "span" : "div", { text: (tight ? ". " : "") + i.j.pair[1] })), el("td", { text: "open question" })) : null]))));
@@ -1428,10 +1451,10 @@ function copyScreen() {
     put(el("p", { "class": "sm", text: "On the laptop put it into the folder testkit/data and run analyse.py. It works out the same sums again. Check code " }, el("b", { "class": "code", text: checkCode(data.rows) })));
   }
   const paste = el("textarea", { id: "paste", "aria-label": "Saved text", style: "height:120px", placeholder: "", spellcheck: "false" }), told2 = el("p", { id: "told2", role: "status", style: "font-weight:700" }), pick = el("input", { type: "file", accept: ".json,application/json,text/plain", id: "load", hidden: true });
-  const done = s => { const x = readIn(s); told2.textContent = x === null ? (/^soil,round,piece/m.test(s) ? "These are the numbers of the other page, the Garden pull test. Read them in there: Paste numbers back in." : "This is not a text of this page.") : plural(x.n, "tries") + " read in" + (x.old ? ", " + x.old + " were here already" : "") + "."; paste.value = ""; if (x && x.n) { const t = told2.textContent; render(true); $("told2").textContent = t; $("readin").open = true; } };
+  const done = s => { const x = readIn(s); told2.textContent = x === null ? (/^soil,round,piece/m.test(s) ? "These are the numbers of the other page, the Garden pull test. Read them in there: Paste numbers back in." : "This is not a text of this page.") : plural(x.n, "tries") + " read in" + (x.old ? ", " + x.old + " were here already" : "") + (x.fixed ? ", " + x.fixed + " put right" : "") + "."; paste.value = ""; if (x && (x.n || x.fixed)) { const t = told2.textContent; render(true); $("told2").textContent = t; $("readin").open = true; } };
   paste.addEventListener("paste", e => { const s = e.clipboardData && e.clipboardData.getData("text"); if (s && readable(s)) { e.preventDefault(); done(s); } });
   pick.addEventListener("change", () => { if (!pick.files[0]) return; const r = new FileReader(); r.onload = () => done(r.result); r.readAsText(pick.files[0]); });
-  put(el("details", { id: "readin", open: !n && !canStore }, el("summary", { text: "Bring numbers back in" }), el("div", { "class": "d" }, el("p", { text: "Paste the text of \"Everything\" from another day or another phone. Nothing that is here gets lost." }), paste, btn("Read this text in", () => done(paste.value), { id: "readgo", style: "text-align:center;font-weight:700" }), FRAMED ? null : [pick, btn("Choose a file", () => pick.click(), { id: "choose", style: "text-align:center;font-weight:700" })], told2)));
+  put(el("details", { id: "readin", open: !n && !canStore || !!at.bring }, el("summary", { text: "Bring numbers back in" }), el("div", { "class": "d" }, el("p", { text: "Paste the text of \"Everything\" from another day or another phone. Nothing that is here gets lost." }), paste, btn("Read this text in", () => done(paste.value), { id: "readgo", style: "text-align:center;font-weight:700" }), FRAMED ? null : [pick, btn("Choose a file", () => pick.click(), { id: "choose", style: "text-align:center;font-weight:700" })], told2)));
   nav("copy");
 }
 function canShare() { try { return !!(navigator.canShare && navigator.canShare({ files: [new File(["x"], "x.txt", { type: "text/plain" })] })); } catch (e) { return false; } }
@@ -1460,21 +1483,22 @@ function findKit(s) {
 const readable = s => !!findKit(s);
 function readIn(s) {
   const d = findKit(s); if (!d) return null;
-  let n = 0, old = 0;
+  let n = 0, old = 0, fixed = 0;
   SCHEMA.tests.forEach(t => {
-    const have = new Set(rows(t.id).map(r => r.row_id)), ok = (t.parts.length ? ["part"] : []).concat(t.columns.map(c => c.name)), sig = r => ok.map(k => r[k] || "").join("|"), sigs = new Set(rows(t.id).map(sig));
+    const have = new Map(rows(t.id).map(r => [r.row_id, r])), ok = (t.parts.length ? ["part"] : []).concat(t.columns.map(c => c.name)), sig = r => ok.map(k => r[k] || "").join("|"), sigs = new Set(rows(t.id).map(sig));
     (Array.isArray((d.rows || {})[t.id]) ? d.rows[t.id] : []).forEach(q => {
       if (!q || typeof q !== "object") return;
       if (/^practice/.test(q.row_id || "")) return;                    /* never */
       const c = {}; ok.forEach(k => { if (q[k] !== undefined && q[k] !== null) c[k] = String(q[k]); });
-      if ((c.row_id && have.has(c.row_id)) || (!c.row_id && sigs.has(sig(c)))) { old++; return; }
+      const m = c.row_id && have.get(c.row_id); if (m && fixes(c) > fixes(m)) { Object.assign(m, c); fixed++; return; }      /* put right on the other phone */
+      if (m || (!c.row_id && sigs.has(sig(c)))) { old++; return; }
       if (!c.row_id) c.row_id = newId();
       rows(t.id).push(c); n++;
     });
   });
   ["plan", "ticks"].forEach(k => { if (d[k] && typeof d[k] === "object") Object.keys(d[k]).forEach(x => { if (!data[k][x] && Array.isArray(k === "plan" ? d[k][x].order : d[k][x])) data[k][x] = d[k][x]; }); });
   (Array.isArray(d.soils) ? d.soils : []).forEach(x => { if (x && SOIL_SHORT[x.kind] && !data.soils.some(y => y.no === String(x.no) && y.kind === x.kind)) data.soils.push({ no: String(x.no), kind: x.kind, place: String(x.place || "") }); });
-  save(); return { n, old };
+  save(); return { n, old, fixed };
 }
 
 /* ---- the whole sheet, from protocols/*.md */
@@ -1494,8 +1518,8 @@ function wordsOf(md, id) {
 }
 
 /* ---- practice: its own numbers, only in memory, no way out */
-function startPractice() { real = { data, touched }; data = pdata = empty(); touched = new Set(); save(); at = { s: "home" }; render(); }
-function endPractice() { if (!real) return; ({ data, touched } = real); real = null; try { window.localStorage.removeItem(PKEY); } catch (e) { /* nothing there */ } absorb(data, readStore()); if (!data.draft) data.draft = newest(); at = { s: "home" }; render(); }
+function startPractice() { real = { data }; data = pdata = empty(); save(); at = { s: "home" }; render(); }
+function endPractice() { if (!real) return; ({ data } = real); real = null; try { window.localStorage.removeItem(PKEY); } catch (e) { /* nothing there */ } absorb(data, readStore()); if (!data.draft) data.draft = newest(); at = { s: "home" }; render(); }
 $("endpractice").addEventListener("click", endPractice);
 function inventRest(id, part) {
   if (!practice()) return;

@@ -72,12 +72,20 @@ jobs:
             /docs/student/
             /firmware/
             /kedge/out37/mass_props.json
+            /kedge/out37/parts.json
+            /kedge/out37/drill_leg_L_auger.npz
+            /kedge/out39/parts.json
+            /kedge/out39/mass_props.json
+            /kedge/out39/drill_leg_L_auger.npz
+            /kedge/round11/checks/
             /kedge/pack_v37/
             /kedge/pack_v38/
             /kedge/pack_v39/
             /kedge/phys37/
             /kedge/round11/first_pull/
             /testkit/
+            /site/*.html
+            /site/data/
             /jetson/
             /docs/**/*.csv
             /docs/**/*.json
@@ -94,10 +102,10 @@ jobs:
       - run: pip install -q $DESK_PACKAGES
       - run: sudo apt-get install -y -q poppler-utils      # pdffonts and pdftotext, to look into the finished papers
       - run: python3 -m pytest -q testkit/tests
-      # it stood still twice on 23 December (nobody knows why): stop after 4 minutes, and say after one minute where it stands
-      - run: python3 -m pytest -q -o faulthandler_timeout=60 docs/build --deselect=docs/build/test_wire_guide_launcher.py::test_the_file_is_up_to_date
+      # it stood still twice on 23 December (nobody knows why): stop after 6 minutes, and say after one minute where it stands. Four at a time: one after the other took 4 minutes
+      - run: pip install -q pytest-xdist==3.8.0 && python3 -m pytest -q -n 4 --dist loadfile -o faulthandler_timeout=60 docs/build --deselect=docs/build/test_wire_guide_launcher.py::test_the_file_is_up_to_date
         if: ${{ !cancelled() }}      # also when a step before it is red
-        timeout-minutes: 4
+        timeout-minutes: 6
       # the sums behind the garden pulls, behind the paper about ground screws and behind the two phone pages, about 20 s
       - run: python3 -m pytest -q docs/next_version/anchor_tests/tests docs/report/paper/experiment
         if: ${{ !cancelled() }}
@@ -131,6 +139,7 @@ jobs:
           sparse-checkout: |
             /*
             !/*/
+            /docs/report/free_with_programs/
             /jetson/
             /jetson_smart/
             /scripts/

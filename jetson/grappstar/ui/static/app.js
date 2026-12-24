@@ -12,6 +12,9 @@ const DART_MS = 350;
 const ESTOP_HOLD_MS = 1000;
 const STOP_WAIT_MS = 2500;   // no answer to a STOP for this long: it is sent again
 const STOP_TRIES = 60;
+// This page's own number. The page that pressed the last button must stay in sight: when it falls silent the rover stops (App.operator_gone).
+const PAGE = Array.from(crypto.getRandomValues(new Uint8Array(9)), (b) => b.toString(36).padStart(2, "0")).join("");
+const STATUS = (seen) => "/api/status?page=" + PAGE + "&seen=" + (seen ? 1 : 0);
 
 // Default mission steps (used when status.mission.steps is not provided by the App).
 const DEFAULT_STEPS = [   // used only until the first status arrives (status.mission.steps is the truth)
@@ -23,7 +26,8 @@ const BASE_FIELDS = [["state", "State"], ["launcher", "Launcher"], ["phase", "Sh
   ["vbat", "Battery V"], ["seated", "Dart seated"], ["fault", "Fault"]];
 const DART_FIELDS = [["phase", "Phase"], ["seq", "Sequence"], ["rail_V", "Battery V"], ["current_mA", "Current mA"],
   ["armed", "Armed"], ["landed", "Landed"], ["arms_on_stops", "Arms all the way down"], ["ground", "In the ground"],
-  ["ground_why", "Why not sure or not in"], ["event", "Last event"]];
+  ["ground_why", "Why not sure or not in"], ["leg_front", "Leg out first"], ["rest_s", "Motors rest s"],
+  ["restarted_in_flight", "Restarted in flight"], ["event", "Last event"]];
 // dart keys: 2/@ drive the righting leg (the old kick channel); no foot (the dart refuses 4/$)
 const DART_KEYS = [["1", "pods down"], ["!", "pods up"], ["2", "leg out"], ["@", "leg back"],
   ["3", "drills in"], ["#", "drills out"]];
@@ -90,7 +94,7 @@ async function action(name, args, quiet) {
   const to = halt ? setTimeout(() => ac.abort(), STOP_WAIT_MS) : 0;     // a dead connection must not swallow a STOP
   try {
     const r = await fetch("/api/action/" + encodeURIComponent(name), {
-      method: "POST", headers: { "Content-Type": "application/json", "X-GrappStar-Token": TOKEN },
+      method: "POST", headers: { "Content-Type": "application/json", "X-GrappStar-Token": TOKEN, "X-GrappStar-Page": PAGE },
       body: JSON.stringify(args || {}), credentials: "same-origin", signal: ac.signal,
     });
     let j;
@@ -227,6 +231,12 @@ $("in-dragin").addEventListener("change", async (e) => {
   const r = await action("set", { key: "drag_in", val: e.target.checked });
   if (!r.ok) e.target.checked = !e.target.checked;
 });
+$("in-gone").addEventListener("change", async (e) => {
+  const v = e.target.value;
+  if (v !== "stop" && !(await sure("Nobody can press STOP while the phone is away, and the motor goes on to the end of its step. Is a second phone or the window on the rover's monitor open, with somebody at it?", "Yes, go on"))) { e.target.value = "stop"; return; }
+  const r = await action("set", { key: "phone_gone", val: v });
+  if (!r.ok) e.target.value = "stop";
+});
 function renderConfig(cfg) {
   cfg = cfg || {};
   for (const inp of document.querySelectorAll("input[data-key]")) {
@@ -234,10 +244,12 @@ function renderConfig(cfg) {
     if (typeof v === "number" && !inp.dataset.dirty && document.activeElement !== inp) inp.value = String(v);
   }
   if (typeof cfg.drag_in === "boolean" && document.activeElement !== $("in-dragin")) $("in-dragin").checked = cfg.drag_in;
+  if (cfg.phone_gone && document.activeElement !== $("in-gone")) $("in-gone").value = cfg.phone_gone;
   $("cfg-info").textContent = "Now: the line pulls with " + fmt(cfg.pull_max_n) + " N at most (tow limit " + fmt(cfg.tow_limit_n) + " N), the shot lands about " + num(cfg.expected_m, 1) +
     " m out (" + (cfg.range_m ? "measured" : "computed for " + num(cfg.springs, 0) + " springs, not measured yet") + ").";
   const warn = [];
   if (cfg.tip_pull_n === 0) warn.push("The tipping test is missing: the line pulls with " + fmt(cfg.pull_max_n) + " N at most until it is done.");
+  if (cfg.phone_gone === "go_on") warn.push("If this phone goes away the motor goes ON to the end of its step.");
   if (cfg.cam_uncalibrated) warn.push("Rover camera NOT calibrated: ranges from the video are rough guesses.");
   $("cfg-warn").textContent = warn.join(" ");
   $("cfg-warn").classList.toggle("hidden", !warn.length);
@@ -314,6 +326,10 @@ addEventListener("keydown", (e) => {
   }
 });
 addEventListener("keyup", (e) => { if (holds.has("key" + e.code)) endHold("key" + e.code); });
+// Locked, or another app in front: say so at once, the rover must not wait for the silence
+function tellSeen() { fetch(STATUS(!document.hidden), { keepalive: true, cache: "no-store" }).catch(() => {}); }
+document.addEventListener("visibilitychange", tellSeen);
+addEventListener("pagehide", () => { fetch(STATUS(false), { keepalive: true, cache: "no-store" }).catch(() => {}); });
 function lost() { if (holds.size) stopHolds(); }
 addEventListener("blur", lost);
 addEventListener("pagehide", lost);
@@ -797,7 +813,7 @@ async function poll() {
   const ac = new AbortController();
   const to = setTimeout(() => ac.abort(), 2500);
   try {
-    const r = await fetch("/api/status", { signal: ac.signal, cache: "no-store" });
+    const r = await fetch(STATUS(!document.hidden), { signal: ac.signal, cache: "no-store" });
     if (r.status === 401) { location.reload(); return; }
     if (!r.ok) throw new Error("HTTP " + r.status);
     const st = await r.json();

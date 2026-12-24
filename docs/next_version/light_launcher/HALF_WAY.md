@@ -1,6 +1,6 @@
 # The half way launcher: only from what he owns
 
-**Answer: do not start a new launcher before the hand-ins of 8 and 15 January. Print the winch now, it fits every way below. After that, B is the better road, if the winch test and the motor photos are good.** Everything is calculated or guessed; nothing of any launcher is printed. Hours: machine time from the project's slicer list for parts that exist, a line through that list for new parts (`src/halfway.py`).
+**Answer: do not start a new launcher before the hand-ins of 8 and 15 January. Print the winch first, it fits every way below, but only after the police have answered. After that, B is the better road, if the winch test and the motor photos are good.** Everything is calculated or guessed; nothing of any launcher is printed. Hours: machine time from the project's slicer list for parts that exist, a line through that list for new parts (`src/halfway.py`).
 
 | | **A. Finish the present one** | **B. The line draws the sled, motor sits on the winch** | **C. Like B, but wound by hand** |
 |---|---|---|---|
@@ -8,7 +8,7 @@
 | Printing | **143 h** (131 with lighter deck and rails) | **about 60 h** (guess 52 to 70) | about 50 h |
 | Mass | 6.0 kg (5.1) | **about 3.2 kg** | about 1.5 kg |
 | Printed parts | 49 | about 32, 13 of them exist | about 28, 9 of them exist |
-| Throw, 3 springs, 252 g dart | 4.8 m | about the same: same springs, same draw | about the same |
+| Throw, 3 springs, 253 g dart | 4.8 m | about the same: same springs, same draw | about the same |
 | Line leaves at | 55 cm | about 15 cm (guess), when the barrel is down | does not tow |
 | Motor for the draw | 2.0 N m | 2.3 to 3.2 N m, that is 38 to 53 % of a **guessed** 6 N m | about 3 N m by hand |
 | Two separate actions | yes | yes: free the drum, then lift the hook. Each alone holds the sled | yes, by hand |

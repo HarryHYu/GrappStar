@@ -5,21 +5,21 @@ css = "@page{size:A4;margin:7mm 10mm}body{font:10.2pt/1.25 'Liberation Sans',Ari
 import sys; sys.path.insert(0, H + "/../black_roll"); sys.dont_write_bytecode = True; import plan as P          # grams out of the sliced files
 MORE = 20          # grams more than the print, the rule of BLACK_ROLL.md
 row = lambda *c: "<tr>"+"".join(f"<td{' class=x' if x == B else ''}>{x}</td>" for x in c)+"</tr>"
-SHOW = [("piece", "small piece"), ("go1", "dart go 1"), ("go2", "dart go 2"), ("drills", "drills, twice"), ("body", "body"), ("fit", "fit test"), ("sled", "sled plate"), ("tall", "tall plate"), ("motor", "motor side"), ("wiper", "wiper parts")]
+SHOW = [("piece", "small piece"), ("go1", "dart go 1"), ("go2", "dart go 2"), ("drills", "drills, twice"), ("body", "body"), ("fit", "fit test"), ("sled", "sled plate"), ("yoke", "yoke, sleeve"), ("shaft", "shaft, collar"), ("motor", "motor side"), ("wiper", "wiper parts")]
 line = lambda head, f: f"<tr><td><b>{head}</b></td>" + "".join(f"<td>{f(n, w)}</td>" for n, w in SHOW) + "</tr>"
 late = lambda n: n in ("motor", "wiper")
 plan = "<table class=s>" + line("In this order", lambda n, w: f"<b>{w}</b>") + line("Roll must hold", lambda n, w: f"{P.grams(n) + MORE:.0f} g") + line("It fails once: left over*", lambda n, w: "waits" if late(n) else f"{P.fails(n):.0f} g" if P.fails(n) >= 0 else f"<b>{-P.fails(n):.0f} g short</b>") + "</table>"
-top = f"""<h1>The black roll: dry it, then keep it dry</h1><p>Wet black plastic can look fine, and its layers still come apart. <b>Dry it before every print, 12 hours, on the printer's own hot bed.</b></p>
+top = f"""<h1>The black roll: dry it, then keep it dry</h1><p>Wet black plastic can look fine, and its layers still come apart. <b>Dry it 12 hours on the day before a black print, on the printer's own hot bed.</b> More: page BLACK_DRYING.</p>
 <table>{row(B, "<b>The spool.</b> The maker's cardboard spool may get this hot. Another brand: its label must say 120 °C or more. No label: ask first.")}
 {row(B, "<b>7 in the morning.</b> Plate empty, also under it. Printer's screen: Settings, Toolbox, Dry Filament. <b>110 to 120 °C, 12 hours.</b> Lay the roll flat on the plate, its cardboard box upside down over it, door closed, start.")}
 {row(B, "<b>1 in the afternoon.</b> Turn the roll over. Gloves, it is hot.")}
 {row(B, "<b>7 in the evening.</b> Let it cool 5 to 10 minutes. Now print the small black piece (44 minutes), or put the roll away at once.")}
-{row(B, "<b>Put away:</b> closed box or bag with drying bags in it. Write the date on it. Next print: dry it again.")}</table>
+{row(B, "<b>Put away:</b> closed box or bag with drying bags in it. Write the date on it. More than one day in the box: dry it again.")}</table>
 <div class=b><b>Never the kitchen oven or the microwave,</b> the maker says so. The filament box on the printer (AMS) does not get it dry, and this plastic must not run through it. Somebody is at home and awake all 12 hours, smoke alarm in the room.</div>
 <p><b>The judge is the small piece.</b> Glasses, gloves. Try to peel and snap it apart between the layers.</p>
 <table>{row(f"{B} nothing opens, no popping while it printed, dull black, about 10 g", "dry enough. On to dart go 1, if the other sheets say so")}{row(f"{B} it opens, or it popped, strings, bubbles", "dry 12 hours more, print it again. Opens again: stop, send a photo")}</table>
 <p style="line-height:1.15"><b>One 750 g roll: the dart and the launcher worked by hand, {P.hand:.0f} g.</b> Weigh it before every print, without the spool. Less than the second line? Do not start.</p>
-{plan}<p style="line-height:1.15">* Of the roll, when everything for the launcher by hand is printed too. Calculated. <b>So the tall plate comes last,</b> only its loss is too much. Better in two goes: yoke and sleeve, then the other two. Motor side and wiper parts wait.<br><b>Empty in the middle?</b> The printer should pause. Do not go on with a new roll: stop, throw the unfinished pieces away. They all carry load, and nobody knows how strong such a seam is. Only the fit test may go on.</p>"""
+{plan}<p style="line-height:1.15">* When the launcher by hand is all printed too. Calculated. <b>Keep the order:</b> one failed print then never empties the roll.<br><b>Empty in the middle?</b> The printer should pause. Do not go on with a new roll: stop, throw the unfinished pieces away. They carry load, nobody knows how strong such a seam is. Only the fit test may go on.</p>"""
 bot = f"""<h1>Black dart: these pulls come before the first shot</h1><p><b>1 to 3: the dart is built dry, no motor, no wire, no cell in it.</b> Right after 3 come the first drops (page FIRST_DROPS). In this order. <b>One gives way? Good that it was here. Stop, photo, dry the roll. Trust no black part from that roll: print again</b> and start at 1. Glasses on, an adult is there, nobody in line with the rope.</p>
 <table><tr><th></th><th style="width:20%">What</th><th>How</th><th style="width:31%">Good</th></tr>
 {row(B, "<b>1 Small black piece</b>", "peel and snap it by hand, gloves on", "nothing opens between the layers")}

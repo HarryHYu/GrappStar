@@ -84,21 +84,35 @@ for _, _, W in IDX:
     for w in W: DF[w] = DF.get(w, 0) + 1
 def best(q, W):
     return max((max(near(q, w), .7 if w in GROUP.get(q, ()) else 0) for w in W), default=0)
+VAGUE = (("first_no", "nah nope no not didnt doesnt dont wont work worked go went going fail failed"), ("first_must", "even need needed needs necessary must bother bothered cant tired why worth point still"), ("first_film", "film filmed video vid clip mov here heres attached"))          # words without a thing in them
+def no(raw): return set(raw.split()) & set("nah nope no not didnt doesnt dont wont isnt fail failed nothing".split())
+GO_IN = re.compile(r"\b(go|goes|went|going|gone) in\b")
+def vague(raw):
+    """nah didnt go / is all this even needed / filmed it / not going in: nothing in it but yes, no or a film. The table would only match by chance"""
+    W = {w for w in raw.split() if w not in STOP}; n = no(raw); k = {r["id"]: r for r in ROWS}; small = W <= set(" ".join(v for _, v in VAGUE).split()) | {"gone", "works", "easy"}
+    if not W and not GO_IN.search(raw) or not small: return None
+    if GO_IN.search(raw): return k["drill_no" if n else "first_page4"]
+    if not n and W <= {"worked", "works", "work"}: return k["first_page4"]
+    return next((k[i] for i, v in VAGUE if W <= set(v.split()) and (i != "first_no" or n)), None)
 def find(text, n=3):
     raw = " ".join(re.findall(r"[a-z0-9]+", re.sub(r"['\u2019]", "", text.lower())))
     for r in ROWS:
         if raw and raw in [" ".join(re.findall(r"[a-z0-9]+", x.lower().replace("'", ""))) for x in r["say"]]: first = r; break
-    else: first = None
+    else: first = vague(raw)
     Q = words(text); out = []
     for k, (r, S, W) in enumerate(IDX):
         p = 0
         for q in Q:
             h = best(q, W)
             if h: p += h * math.log(1 + len(IDX) / min(DF.get(w, 1) for w in W if max(near(q, w), .7 if w in GROUP.get(q, ()) else 0) == h))
-        if Q: p += 2.5 * max(sum(best(w, Q) for w in s) / max(len(s), len(Q)) for s in S if s)
+        if r["id"] == "first_no" and not no(raw): p = 0; Q_ = []
+        else: Q_ = Q
+        if Q_: p += 2.5 * max(sum(best(w, Q) for w in s) / max(len(s), len(Q)) for s in S if s)
         if p and r["id"].startswith("danger") and any(best(q, W) >= .7 for q in Q): p *= 1.15
         out.append((p, -k, r))
+    if not first and re.search(r"\b(bleed\w*|blood|burnt? my|burned my|(my|his|her|the|their) eyes?|(my|his|her) (foot|toe|hand|thumb|finger) (is|hurts)|hurts)\b", text.lower()): out = [(p + 99 if r["id"] == "danger_hurt" else p, k, r) for p, k, r in out]          # somebody is hurt: that comes first, whatever else is said
     o = [(p, r) for p, _, r in sorted(out, key=lambda x: x[:2], reverse=True) if p > .8]
+    if first and first["id"].startswith("first_") and first["id"] != "first_page4": return [(99, first)]          # two or three words: the others would only match by chance
     return ([(99, first)] + [x for x in o if x[1] is not first] if first else o)[:n]          # word for word as in the table
 def show(r):
     o = [f"[{r['id']}] {r['means']}"]

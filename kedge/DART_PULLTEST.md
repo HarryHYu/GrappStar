@@ -95,7 +95,7 @@ much. After five pulls with the stick and five with the dart in the same soil yo
 5. Watch the dart's nose. Stop at the first of these and note the scale reading (most scales hold the peak):
    - the dart slides back (the tail moves toward you). **It may slide 3 to 5 cm once, with one small jerk, before it holds** (simulated): note the scale, then go on pulling. Slides on, or slides a second time: stop, or
    - the nose lifts more than about 15 degrees (the web page pitch, or by eye: the nose clearly off the ground), or
-   - the scale reaches **4 kg (about 40 N), black or plastic dart**: stop there and write "held 4 kg". That is all the winch's program ever pulls. Above it the drill's thin sleeve can break (calculated: our limit of 20 MPa from 39 N on, `round11/checks/SLEEVE_OWN.md`). It was 8 kg here before.
+   - the scale reaches **4 kg (about 40 N), black or plastic dart**: stop there and write "held 4 kg". That is all the winch's program ever pulls. Above it the drill's thin sleeve can break (calculated: our limit of 20 MPa from 39 N on, `round11/checks/SLEEVE_OWN.md`). It was 8 kg here before. **Black dart warmer than your hand, or a month in the open: stop at 2 kg** (calculated, `../docs/review/dart11/DRY_WET_HOT.md`).
 6. Pull the line slack. Look at the pods: both should still be at their deploy stops, the caps tight, nothing cracked.
 7. Repeat 10 times in new spots in the same soil (3 give only a first look). Then the other soil. The full sheet is `testkit/protocols/T2_pull_out.pdf`. **The very first pull of the strong dart has its own page: `round11/first_pull/FIRST_REAL_PULL.pdf`.**
 
@@ -109,7 +109,7 @@ much. After five pulls with the stick and five with the dart in the same soil yo
 - Take the lowest peak in a soil and set the reel's tension limit to about 80 percent of it (reel firmware: `l<N>`,
   for example `l30` for 30 N). Over the D51 base's 50 N cap there is nothing to change.
 - If the result is below the range in the table, look at the stick test first: is the soil just weak? If the stick was near its middle value
-  and the dart was far below its own, check how deep the drills went (about 46 mm is all the way) and send the video.
+  and the dart was far below its own, check how deep the drills went (about 50 mm is all the way, 46 mm for the plastic dart) and send the video.
 - 35 N or more in a dug bed, or 16 N or more in dry sand: the calculation is too careful. Good news, write it down.
 - If anything on the pods cracked or a cap loosened, stop and send photos before pulling again.
 

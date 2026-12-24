@@ -35,7 +35,7 @@ SHARED = [
     ("guess, depth of the small screw, cm", (2, 4), 0, [(SHORT, rf"gets it only {X} to {X} centimetres deep"), (SHORT, rf"How deep\? {X} to {X} cm"), (WAY, rf"We guess {X} to {X} cm")]),
     ("print of the screws of the test sheet, g", (33,), 0, [(WAY, rf"Print 1\.2 h, {X} g"), (SCREW, rf"by_hand_PLA\.3mf \(1\.2 hours, {X} g")]),
     ("print of the screw of the first hour, minutes, g", (46, 21), 0, [(PRINT, rf"One small screw and a key .{{0,60}}? {X} minutes, {X} g"), (HOUR, rf"plate_PLA\.3mf, {X} minutes, {X} g")]),
-    ("push in the first hour for a rover of 2, 3, 5 kg, kg", (.6, .9, 1.5), 0, [(HOUR, rf"kitchen scale: {X} kg is all a 2 kg rover can give, {X} a 3 kg rover, {X} a 5 kg rover")]),
+    ("push in the first hour, g, like a rover of kg", (900, 3), 0, [(HOUR, rf"until it shows {X} g\. That is all a {X} kg rover can give")]),
     ("print of the garden pieces, g", (205,), 0, [(PRINT, rf"Both files together 5\.8 hours, {X} g"), (GARDEN, rf"about 5\.7 hours and {X} g")]),
     ("print of the garden pieces, hours", (5.65,), .1, [(GARDEN, rf"about {X} hours and 205 g")]),
 ]

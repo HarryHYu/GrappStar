@@ -89,7 +89,7 @@ def cup(a):
     g = s["size"]["median"] / f; notes.append(f"Middle pull of the scoop: {s['size']['median']:.0f} g in the cup.")
     if s["verdict"] == "slides":
         if not w or w["size"]["n"] < 5: return one(name, "The scoop slides on top, it is too light to bite: tape the small screw to its line end and try 5 more.", "cup_slides", notes=notes)
-        if w["verdict"] == "slides": return one(name, "It still slides with the screw: the big scoop will most likely slide in loose sand too. The ten drops decide if it is printed.", "cup_slides", "cup_still", notes=notes)
+        if w["verdict"] == "slides": return one(name, "It still slides with the screw: the big scoop will most likely slide in loose sand too. The ten drops decide, not this test.", "cup_slides", "cup_still", notes=notes)
         return one(name, "With the small screw it does not slide any more: the big scoop has coins there, so it may be printed.", "cup_slides", notes=notes)
     if g < 60: return one(name, "The scoop is not clearly better than the block: it digs too little to be worth it. A bad sign, but the ten drops decide.", "cup_dead", notes=notes)
     if g < 90: return one(name, "The scoop digs in, but weaker than we thought.", "cup_digs", "cup_weak", notes=notes)
@@ -112,17 +112,20 @@ def ribs(a):
     if a["verdict"] == "wrong": return one(name, f"With ribs the cart came farther in only {k} of {n} pairs: we were wrong.", "ribs_no", notes=notes)
     return one(name, f"With ribs the cart came farther in {k} of {n} pairs, not in all: the sheet has no rule for that, tell the chat.", "ribs_yes", notes=notes)
 def bites(a):
-    """the small scoop, does it bite: row A (dropped) decides, then B (by hand), then C (by hand, with coins). The verdict is the one of testkit/analyse.py"""
-    L = {q["start"]: q for q in a["lines"]}; name = f"Does the small scoop bite, {a['material']}"; way = dict(air30="dropped from 30 cm", hand="set down by hand", coins="set down by hand with 8 g of coins", air100="dropped from 1 m"); R = dict(air30="bites_a", hand="bites_b", coins="bites_c")[a["row"]]
-    notes = ["Bitten: " + ", ".join(f"{way[k]} {L[k]['yes']} of {min(L[k]['n'], 10)}" for k in way if k in L) + "."] + (["The drops from 1 m decide nothing."] if "air100" in L else [])
-    if a["next"] == "few": n = L.get(a["row"], {}).get("n", 0); return one(name, ("" if a["row"] == "air30" else "Not decided: ") + (f"{n} of 10 tries are done: " if n else "now ") + f"{'go on to ten' if n else 'ten tries'}, {way[a['row']]}.", dict(air30="bites_a", hand="bites_a", coins="bites_b")[a["row"]], notes=notes)
-    k = L[a["row"]]["yes"]
-    if a["next"] == "strong": return one(name, f"It bit in {k} of 10 drops: a strong yes, print the big scoop.", R, notes=notes)
-    if a["next"] == "lies": return one(name, f"Set down by hand it bit in {k} of 10: it bites, it only does not land well. Print the big scoop.", R, notes=notes)
-    if a["next"] == "weak": return one(name, f"With coins it bit in {k} of 10: a weak yes, you may print the big scoop.", R, notes=notes)
-    return one(name, f"Also with coins it bit in only {k} of 10: do not print the big scoop.", "bites_no", notes=notes)
+    """the small scoop, does it bite: line A (dropped) decides, then B (by hand), then C (by hand, with coins). A line is over at 8 bitten (more tries cannot undo it) or at 3 misses (8 of 10 cannot be reached). The verdict is the one of testkit/analyse.py"""
+    L = {q["start"]: q for q in a["lines"]}; name = f"Does the small scoop bite, {a['material']}"; way = dict(air30="dropped from 30 cm", hand="set down by hand", coins="set down by hand with 8 g of coins", air100="dropped from 1 m"); before = dict(hand="air30", coins="hand"); R = dict(air30="bites_a", hand="bites_b", coins="bites_c")[a["row"]]
+    of = lambda k: (L[k]["yes"], min(L[k]["n"], 10)); miss = lambda k: (lambda y, n: "1 miss" if n - y == 1 else f"{n - y} misses")(*of(k)); so_far = lambda k: "{} of {}".format(*of(k)) + (" so far, that is enough" if of(k)[1] < 10 else "")
+    notes = ["Bitten: " + ", ".join(f"{way[k]} {of(k)[0]} of {of(k)[1]}" for k in way if k in L) + "."] + (["The drops from 1 m decide nothing."] if "air100" in L else [])
+    if a["next"] == "few":
+        k = a["row"]; r = dict(air30="bites_a", hand="bites_a", coins="bites_b")[k]
+        if k in L: return one(name, f"Not decided: {way[k]}, {of(k)[0]} bitten, {miss(k)}. Go on until 8 bites or 3 misses.", r, notes=notes)
+        return one(name, "Not decided: " + (f"{miss(before[k])}, 8 of 10 cannot be reached. Now" if before.get(k) in L else "first") + f" up to ten tries, {way[k]}.", r, notes=notes)
+    if a["next"] == "strong": return one(name, f"Dropped it bit in {so_far('air30')}: a strong yes, print the big scoop.", R, notes=notes)
+    if a["next"] == "lies": return one(name, f"Set down by hand it bit in {so_far('hand')}: it bites, it only does not land well. Print the big scoop.", R, notes=notes)
+    if a["next"] == "weak": return one(name, f"With coins it bit in {so_far('coins')}: a weak yes, you may print the big scoop.", R, notes=notes)
+    return one(name, f"Also with coins {miss('coins')}, 8 of 10 cannot be reached: do not print the big scoop.", "bites_no", notes=notes)
 def kit_guesses(R):
-    """S8 and S9 of the phone page for the list of guesses: {id: (value, tries)}. Only whole tests: five pairs, ten tries"""
+    """S8 and S9 of the phone page for the list of guesses: {id: (value, tries)}. Only whole tests: five pairs, ten tries. A line that stopped early at 8 bites or 3 misses has no "of 10", so it is not compared"""
     a, o = R.get("S8", {}), {}
     if a.get("n", 0) >= 5: o = {"RIBS-smooth": (a["smooth"]["size"]["median"], a["n"]), "RIBS-ring": (a["ribs"]["size"]["median"], a["n"]), "RIBS-pairs": (a["wins"], a["n"])}
     L = {q["start"]: q for q in next((b["lines"] for b in R.get("S9", [])), [])}

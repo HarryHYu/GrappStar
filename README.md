@@ -30,7 +30,7 @@ Only five minutes? Read the summary of the [report](docs/report/GrappStar_Report
 
 ![The same place, but the drills have only just bitten into the soil and the dart stands on them](docs/media/hero_settled.jpg)
 
-*The same picture as our sums expect it in settled garden soil: the points stop after about 1 cm, the dart stands on its drills and holds almost nothing. Whether that is true is the first thing we test. Nothing is tested yet.*
+*The same picture as our sums expect it in settled garden soil: the points stop after about 1 cm, the dart stands on its drills and holds almost nothing. Whether that is true is the first thing we want to test.*
 
 ## How it should work
 

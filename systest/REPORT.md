@@ -1,4 +1,32 @@
-# System test report (23 Dec 2026)
+# System test report (24 Dec 2026)
+
+## Dart program 4.9 against 4.7
+
+Both ran on 24 December on one computer, each with the launcher's and rover's program of its own day: the rover's program of today refuses a
+full pull with an older dart, so the two must be loaded together. **23 of 23 passed with 4.9, and 23 of 23 with 4.7. No mission became worse.**
+The table is [results/COMPARED.md](results/COMPARED.md). All of it is simulated. Where they differ, and why, read from the logs:
+
+| Mission | Different | Why | Real or chance |
+|---|---|---|---|
+| `power_fire` | the mission now ends locked, with the spring still drawn. Before it shot again | the rover's program, on purpose: nobody saw the shot, so a person looks. The test was rewritten with it | a decision, not better or worse |
+| `dart_never_anchors` | jammed drills: before, the test pull found it. Now the dart says "not sure" and nobody pulls until the second shot | dart 4.9 and the rover's program. The test was rewritten with it | better |
+| `dart_silent_drilling` | one shot instead of two, 2 minutes shorter | 4.7 ended with "the arms may have stopped half way", 4.9 with "arms down". The test freezes the pretend dart for 6 s, and a real dart that loses its radio goes on working. So this may be the test and not the dart | 3 of 3 runs each |
+| `power_creep`, `power_tow` | half a minute longer | the rover's program makes weak pulls in many small steps now | the program, not the dart |
+| `usb_unplug_tow` | 40 N instead of 14 N | the moment when the cable comes out: when the winch was turning, the launcher forgets how much rope is out and pulls weakly | chance: 4.7 came to 40 N in 1 of 3 runs, 4.9 in 3 of 3 |
+| `dart_drags20` | one more "TOW failed" | see below | chance: 1 of 3 runs with each |
+| `power_hold` | the launcher reports one stop less | the pulls are the same | not looked into |
+
+**Three weak places in both versions. The missions pass all the same:**
+
+- **A dart that is dragged through the ground at 20 N is noticed only after two minutes.** The winch pulls until the rope is nearly in (119 s) or its
+  limit of 120 s ends the pull, whichever is first. In the second case the person reads "TOW failed: base refused wait: ABORTED". That does
+  not say that the dart is coming. The check "dragging reported" passes with this sentence too.
+- **"Passed" does not mean "pulled hard".** After a power cut while the winch turns, the pull on the dart stays at 11 N or less, because nobody knows how much
+  rope is out (`power_creep`, `power_tow`). The dart comes home, a stuck rover may stay where it is.
+- **`brownout_tow` does not do what its name says.** It is meant to try "Retry" after the battery has sagged. The pretend person presses "Release the
+  dart" instead, so nobody has simulated a tow that goes on after a sag. The highest pull was 15 N, the test pull.
+
+What follows is the report of 23 December, with dart program 4.7.
 
 What it is: a whole GrappStar mission on a PC, without any hardware. The three programs are the real ones and talk over their
 real kind of link; only the machines around them are models. Older reports (D50 base, dart v34) are in git history.

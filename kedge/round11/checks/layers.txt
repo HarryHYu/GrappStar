@@ -16,7 +16,7 @@ leg's ring, fat by 0.3 (leg_hex 0.15), dart rocks back on the leg, 70 % on one s
    the same, motor alone lifts the dart (0.21 N m together)                                                        5.01    3.34    2.00 
    the same, hand test 0.25 kg at the leg's end (0.30 N m together)                                                3.51    2.34    1.40 
 arm's round shafts at a hard landing (only partly between the layers)                                              2.07    1.38    0.83!
-drill's sleeve at the end of the arm's neck, 20 N on one drill = 2 kg bucket (13 MPa, checks/SLEEVE_OWN.md of the dart team)   2.31    1.54    0.92!
+drill's sleeve at the end of the arm's neck, bucket test 3.0 kg (21 MPa, PROOF_LOAD.md of the dart team)           1.43    0.95!   0.57!
    the same, 3.8 kg bucket (26 MPa)                                                                                1.15!   0.77!   0.46!
 ! = under 1.2 times safe. The rope's post is the careful case (ends free to turn); with stiff ends it sees a third to a half less.
 

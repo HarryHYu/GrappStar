@@ -2,7 +2,7 @@
 
 Made by `build.py`: it looks for the quoted words in the paper and stops when they are gone. Line = line of the text file, page = page of the sheet.
 
-1048 pages: 43 choices, 354 questions, 89 red pages, 562 answers. 302 fault buttons.
+1051 pages: 43 choices, 354 questions, 89 red pages, 565 answers. 306 fault buttons.
 
 All numbers in these papers are CALCULATED or taken from data sheets unless the paper says measured. Nothing here has been tried on a finished machine.
 
@@ -160,6 +160,7 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | The rover tips forward or its wheels lift (Garden: what happened?) | `gt_s` |
 | The rope is caught on something (Garden: what happened?) | `gr_s` |
 | The page of the dart is gone (Garden: what happened?) | `gw1` |
+| It went in a bit: how deep is good? (The drill by hand: what happens?) | `sd_deep` |
 | The drill skates away over the ground (The drill by hand: what happens?) | `sd1` |
 | The drill only scratches, it does not go in (The drill by hand: what happens?) | `sd1` |
 | The point of the drill broke (The drill by hand: what happens?) | `sd_br` |
@@ -168,7 +169,7 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | The piece turns, but it does not go in (Garden pulls: what happened?) | `sp_t1` |
 | The cord slips off the piece (Garden pulls: what happened?) | `sp_cord` |
 | The piece comes out at once (Garden pulls: what happened?) | `sp_o1` |
-| The plastic turns white or cracks (Garden pulls: what happened?) | `sp_wh` |
+| The plastic turns white, cracks or snaps (Garden pulls: what happened?) | `sp_wh` |
 | The number on the scale jumps or stays (Garden pulls: what happened?) | `sp_j1` |
 | I hit a stone, a root or something hard (Garden pulls: what happened?) | `sp_st` |
 | Two people read two different numbers (Garden pulls: what happened?) | `sp_two` |
@@ -329,6 +330,9 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | A drill comes off its arm (The plastic dart tonight: what is wrong?) | `mo1` |
 | The fuse in the battery lead is blown (Dart with one motor on a cable: what do you see?) | `ee_fu` |
 | The rope is caught on a root or a stone (Launcher: what is wrong?) | `gr_s` |
+| Two things look alike: which is which? (The dart: what is wrong?) | `alike` |
+| The print stopped half way, or in the night (What is wrong with the print?) | `rp_stop` |
+| The drills screw out, not in (Dart: what is stuck, loose or wobbles?) | `m_wrong2` |
 
 ## Page by page
 
@@ -770,7 +774,7 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | docs/safety/BATTERY_CARD.md:21 | Hot, bigger or smelly: hands off, switch off at the wall |
 | `sb3` | Question: Does a cell have a dent, a bulge or torn skin? | docs/safety/BATTERY_CARD.md:30 | A dent: never use that cell again. |
 | `sb3y` | Answer: Do not charge it, do not use it | docs/safety/BATTERY_CARD.md:43 | Keep it outside on concrete, away from the house. |
-| `sb4` | Question: Did it get warm while charging or while the motors ran? | docs/safety/BATTERY_CARD.md:21 | Touch it every 15 minutes. Warm is fine. |
+| `sb4` | Question: Was it charging, or did the motors run? | docs/safety/BATTERY_CARD.md:21 | Touch it every 15 minutes. Warm is fine. |
 | `sb4y` | Answer: Warm is normal | docs/safety/BATTERY_CARD.md:21 | Touch it every 15 minutes. Warm is fine. |
 |  |  | docs/safety/BATTERY_CARD.md:8 | LiIo, BALANCE, 2S, 0.5 A (1.0 A at most) |
 | `sb5` | Answer: Warm without a reason: a cell may short itself | docs/build/ELECTRONICS_BUILD.md:633 | both cells stay cold. Only warm: out with a wooden stick, onto concrete |
@@ -1567,6 +1571,9 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `ss_s` | Red page: Cord slack first. Then ask | docs/next_version/test_days/SAND_DAY_PLAN.md:53 | **Glasses on, both. Nobody in line with the cord. Never wrap it round a hand. |
 |  |  | docs/safety/SMALL_TESTS_CARD.md:15 | before 10 or after 4 |
 |  |  | docs/safety/SMALL_TESTS_CARD.md:48 | **Confused, or cannot go on: 000** |
+| `sd_deep` | Answer: Past 2 cm and still going is a yes | docs/next_version/drill_bite/BITE_TEST.md:19 | **YES** = past **2 cm** and still going. Go on to 40 turns all the same. |
+|  |  | docs/next_version/drill_bite/BITE_TEST.md:19 | **NO** = still under **1 cm** after 40 turns. |
+|  |  | docs/next_version/drill_bite/BITE_TEST.md:19 | Anything between: only write the mm. |
 | `sd_dir` | Answer: Look for the small dents on the thick end | docs/next_version/drill_bite/BITE_TEST.md:11 | **two = turn right, one = turn left**, seen from the thick end. No dents to find? Look at the thread, as in the picture. |
 |  |  | docs/next_version/drill_bite/plate/DRILL_ENDS_TEST.pdf page 1 | All drills here turn right, like a clock. |
 | `sd1` | Question: Do you turn it the right way? | docs/next_version/drill_bite/BITE_TEST.md:11 | **two = turn right, one = turn left**, seen from the thick end |
@@ -1693,8 +1700,8 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `sr_open` | Answer: Choose Open as project | base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf page 1 | Never "Import geometry only": that throws the settings away. |
 |  |  | base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf page 1 | Do not press Arrange or Auto orient, do not sync the filaments. |
 |  |  | base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf page 1 | The PLA roll says Bambu PLA Basic? |
-| `sr_lay` | Question: Is it already the second try with a washed plate? | docs/next_version/faster_print/BLACK_PLASTIC.md:35 | a line that does not stick or gets dragged along, gaps between lines, a corner or the brim that lifts |
-| `sr_lay1` | Answer: Stop, wash the plate, print again | docs/next_version/faster_print/BLACK_PLASTIC.md:35 | Stop at once, wash, glue again. |
+| `sr_lay` | Question: Is it already the second try with a washed plate? | docs/next_version/faster_print/BLACK_PLASTIC.md:37 | a line that does not stick or gets dragged along, gaps between lines, a corner or the brim that lifts |
+| `sr_lay1` | Answer: Stop, wash the plate, print again | docs/next_version/faster_print/BLACK_PLASTIC.md:37 | Stop at once, wash, glue again. |
 |  |  | base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf page 2 | Thin coat of glue stick on the plate. |
 |  |  | base/print_sets/BOOK_1_launcher_by_hand.pdf page 8 | Wash the plate |
 | `sr_lay2` | Answer: Look at roll, plate and nozzle | base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf page 1 | It must feed the main nozzle. |
@@ -1711,7 +1718,7 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `sr_brim` | Answer: Cut it, do not tear it | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:18 | Cut off the brim, and the thin foot under the folded plough. |
 |  |  | docs/next_version/faster_print/print_these_next/00_READ_THIS_FIRST.pdf page 3 | Hold the thick end, never the thread. |
 |  |  | docs/build/START_HERE.md:75 | with a sharp knife |
-|  |  | docs/next_version/test_days/SAND_DAY_PLAN.md:14 | knock blobs off the front edges. |
+|  |  | docs/next_version/scoop_edge/EDGE.md:9 | **Glasses on. No filing, no sandpaper, no finger along the edge.** Only pull off loose threads and blobs with scissors or tweezers. |
 |  |  | docs/next_version/scoop_edge/EDGE.md:35 | You have the old scoop already? Then file it |
 | `sr_time` | Question: Is it more than a quarter away from the sheet? | docs/next_version/faster_print/PRINT_THESE_NEXT.pdf page 2 | Time or grams more than a quarter off? Stop, send a photo. |
 |  |  | docs/next_version/faster_print/PRINT_THESE_NEXT.pdf page 1 | about 2.9 hours, 110 g of PLA |
@@ -2183,3 +2190,17 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | docs/review/attack_smart_rover/WEBCAM_PAGE.md:18 | Do not trust it today. |
 | `ev_d0` | Question: Is a motor already inside the dart? | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:243 | **Do not swing them by hand any more, that breaks the gears.** |
 | `ev_g0` | Question: Is a motor already inside the dart? | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:243 | **Do not swing them by hand any more, that breaks the gears.** |
+| `alike` | Answer: Two things look alike: mark these six today | docs/review/attack_dart11/LOOK_ALIKES.md:9 | **Plastic dart body / strong black body** |
+|  |  | docs/review/attack_dart11/LOOK_ALIKES.md:9 | every part of one fits the other |
+|  |  | docs/review/attack_dart11/LOOK_ALIKES.md:10 | **ON plug's socket (2 pins) / charge socket (3 pins)** |
+|  |  | docs/review/attack_dart11/LOOK_ALIKES.md:11 | dummy is printed plastic, light (10 g) |
+|  |  | docs/review/attack_dart11/LOOK_ALIKES.md:12 | **Small converter set to 8.0 V / the dart's one set to 5.04 V** |
+|  |  | docs/review/attack_dart11/LOOK_ALIKES.md:12 | 8 V on the 5 V line kills the small computer |
+|  |  | docs/review/attack_dart11/LOOK_ALIKES.md:13 | plain yoke at its limit already with one spring: can break while drawn |
+|  |  | docs/review/attack_dart11/LOOK_ALIKES.md:13 | pen: a big S on each black one. |
+|  |  | docs/review/attack_dart11/LOOK_ALIKES.md:14 | round cells overcharged, fire |
+|  |  | docs/review/attack_dart11/LOOK_ALIKES.md:14 | read aloud by the second person |
+| `rp_stop` | Answer: The print stopped before the end | docs/next_version/faster_print/print_these_next/00_READ_THIS_FIRST.pdf page 3 | a print that stops before leaves nothing whole |
+|  |  | docs/next_version/faster_print/print_these_next/00_READ_THIS_FIRST.pdf page 3 | The small plate is whole after 45 |
+|  |  | docs/next_version/faster_print/print_these_next/00_READ_THIS_FIRST.pdf page 3 | Print only what is missing: open the file again, click each piece you do not need, press Delete, slice. |
+|  |  | docs/safety/SAFE_THIS_WEEK.md:9 | **Somebody is at home and awake until the print ends.** Big plates start at 7 in the morning. |

@@ -28,6 +28,7 @@ table{border-collapse:collapse;width:100%;font-size:16px;table-layout:fixed}td{o
 <div id="half"></div>
 <p id="lastpull" class="msg" role="status" hidden></p>
 <h2 id="next"></h2>
+<p class="small" id="newphone">Pulled some rounds already, on another phone or on paper? Then type the next round number, not 1.</p>
 <form id="f" autocomplete="off" novalidate>
 <div id="whichBox"><div class="lab" id="whichl"></div><div class="row" id="which"></div></div>
 <div class="row"><div><label for="round">Round</label><input id="round" inputmode="numeric"></div><div><label for="piece">Piece</label><select id="piece"></select></div></div>
@@ -337,6 +338,7 @@ function draw() {
 }
 function form() {
   const p = $("piece").value, n = $("round").value, bad = end === "stone" || end === "broke", has = kindsIn(n), miss = setFor(n).filter(x => !has.includes(x) || editing); [...$("end").children].forEach(b => b.setAttribute("aria-pressed", b.textContent === end));
+  $("newphone").hidden = !!part("level").length || S.way !== "level";
   $("next").textContent = (editing ? "Change: " : "Next: ") + `round ${n}, ${p}` + (S.way === "up" ? ", straight up" : ""); $("lateBox").hidden = sand() ? turned(p) : !late(p) || S.way === "up";
   $("whichBox").hidden = miss.length < 2; $("whichl").textContent = `Which piece now? Your ${sand() ? S.morn === 2 ? "coin" : "slip from the cup" : "die"} says it`; buttons("which", miss, t => t === p, t => { $("piece").value = t; picked = true; sure = ""; form(); });
   $("latel").textContent = sand() && half(p) ? "Highest kg up to 10 cm, never lower than the first" : sand() && cart(p) ? "Kg at the end of the way" : `Highest kg from 60 to 120 cm (0 if it ${sand() ? "only slid on top" : "came out before"})`; $("kgl").textContent = (sand() && !cart(p) ? "Highest kg in the first 5 cm, may stay empty" : sand() && turned(p) ? "Highest kg on the scale in the first 4 cm (0 if it rolled out by itself)" : sand() && half(p) ? "Highest kg up to 4 cm" : S.way === "up" || sand() ? "Highest kg" : "Highest kg in the first 5 cm") + (bad ? " (may stay empty)" : `. Stop at ${sand() ? SAND[p] : STOP[p]} kg`); $("save").textContent = editing ? "Save the change" : "Save this pull";
@@ -421,7 +423,8 @@ function readSand(t) {
 }
 function readText(t, name = "") {
   try {
-    const k = findKit(t); if (k) { const n = S.rows.length, rows = k.rows.filter(r => r && r.id && r.way in WAYS && (real || !/^practice/.test(r.id))).map(clean); rows.forEach(r => { delete S.del[r.id]; }); if (!real) { const d = readStore(); if (d) { join(S, d); rows.forEach(r => { delete S.del[r.id]; }); } } join(S, {rows, push: typeof k.push === "string" && !wrongPush(k.push) ? k.push : "", pt: +k.pt || 0}); if (did) draw(); else fresh(); if (real) keep(); else { KEPT.write(JSON.stringify(S)); store(); } say(`${rows.length} pulls read, ${S.rows.length - n} of them new. Nothing that was here is lost.`); return; }
+    const k = findKit(t); if (k) { const n = S.rows.length, rows = k.rows.filter(r => r && r.id && r.way in WAYS && (real || !/^practice/.test(r.id))).map(clean); rows.forEach(r => { delete S.del[r.id]; }); if (!real) { const d = readStore(); if (d) { join(S, d); rows.forEach(r => { delete S.del[r.id]; }); } } join(S, {rows, push: typeof k.push === "string" && !wrongPush(k.push) ? k.push : "", pt: +k.pt || 0}); if (did) draw(); else fresh(); if (real) keep(); else { KEPT.write(JSON.stringify(S)); store(); } say(`${rows.length} pulls read, ${S.rows.length - n} of them new. Nothing that was here is lost.`); $("msg").scrollIntoView({block: "center"}); return; }
+    if (/"grappstar_testkit"/.test(t)) { say("These are the numbers of the other page, Garden test day. Read them in there: Copy, then Bring numbers back in.", true); $("msg").scrollIntoView({block: "center"}); return; }
     if (/^[^,\n]*,[^,\n]*,(cart |"?cart )/m.test(t) || /sand/i.test(name)) { readSand(t); return; }
     const r = read(t, name); if (!r.pulls.length) throw new Error("The table is empty");
     putIn(/_up\b/.test(name) ? "up" : "level", r.pulls.map(p => ({soil: p.soil, way: /_up\b/.test(name) ? "up" : "level", round: String(p.round), piece: p.piece, kg_first_5cm: p.first === null ? "" : String(p.first), kg_60_to_120cm: p.late === null ? "" : String(p.late), end: p.end, note: (r.invented && !/INVENTED/i.test(p.note) ? "INVENTED " : "") + p.note})), () => S.soil = r.pulls[0].soil);

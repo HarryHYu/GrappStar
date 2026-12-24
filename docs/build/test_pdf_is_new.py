@@ -10,7 +10,7 @@ import pytest
 R = os.path.abspath(os.path.dirname(os.path.abspath(__file__)) + "/../.."); W = "docs/next_version/which_ground/"
 if not shutil.which("pdftotext"): pytest.skip("needs poppler-utils", allow_module_level=True)
 FIVE = ("docs/safety", "docs/next_version/test_days", "docs/next_version/which_ground", "docs/next_version/drill_bite", "docs/next_version/anchor_tests")          # only these: elsewhere many a PDF is a short page with its own text, and its .md is the long paper behind it
-OTHER = {W + "SAND_DAY.pdf": "its text stands in make_sand_pdf.py, see the last test"}                 # a PDF that is NOT the print of the .md beside it: with its reason
+OTHER = {W + "SAND_DAY.pdf": "its text stands in make_sand_pdf.py, see the last test", "base/pack/coupons/COUPON_TEST.pdf": "a short sheet with its own words, made by base/tools/risk_coupon.py; its drying numbers are read by test_black_plastic.py"}                 # a PDF that is NOT the print of the .md beside it: with its reason
 NO_TEXT = {W + "LONG_TEST.pdf": "the last test"}                 # no .md beside it, and who looks at it. The sheets in BUILT are built again below
 N = "docs/next_version/"          # sheets whose program writes its own words: built again in a mirror of the repository, then the words are compared. (program, arguments, folder it writes in, sheets)
 BUILT = [(N + "test_days/ten_minutes.py", ("page",), N + "test_days", ("TEN_MINUTES.pdf",)), (N + "anchor_tests/evening_chart.py", (), N + "anchor_tests", ("EVENING_CHART.pdf",)), (N + "anchor_tests/strip/make_strip.py", (), N + "anchor_tests", ("strip/STRIP.pdf",)),
@@ -20,7 +20,7 @@ BUILT = [(N + "test_days/ten_minutes.py", ("page",), N + "test_days", ("TEN_MINU
          ("docs/report/paper/one_morning_page.py", (), "docs/report/paper", ("ONE_MORNING.pdf",)), ("docs/business/src/print.js", (), "docs/business", ("WHO_TO_ASK_FIRST.pdf", "AFTER_THE_FINDINGS.pdf")), ("docs/report/how_we_worked/make_pdf.py", (), "docs/report/how_we_worked", ("HOW_WE_WORKED.pdf",)),
          ("docs/report/logbook/make_logbook.py", (), "docs/report/logbook", ("LOGBOOK.pdf", "QUESTIONS.pdf")), ("testkit/tools/make_sheets.py", (), "testkit", tuple(f"protocols/{n}.pdf" for n in ("T0_check_tools", "T1_drill_bite", "T2_pull_out", "T3_righting", "T4_distance", "T5_speed", "T6_winch", "T7_soil", "T8_springs", "T9_stick")))]
 MADE = {f"{d}/{p}" for _, _, d, ps in BUILT for p in ps}
-SKIP = {"base/pack/coupons/COUPON_TEST.pdf": "OLD on 24 December: it still has the old, too cold drying of the black plastic, its text has the new one. Its team was told. Take this line out when it is built again"}
+SKIP = {}          # a sheet that is known to be old: file and reason. Empty is good
 
 
 def words(t): return Counter(re.findall(r"[a-z]+|[0-9]+", t.lower().replace("\u00ad", "").replace("\ufb01", "fi").replace("\ufb02", "fl")))

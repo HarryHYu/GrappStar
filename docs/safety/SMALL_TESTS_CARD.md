@@ -35,7 +35,7 @@ For the tests **without springs and without the launcher**. Most of them are as 
 ## During
 
 1. **Stop over 5 kg? Hang a small towel over the middle of the cord** before the pull. If something lets go, it slows the cord down. The same towel for every pull of that day, or the numbers do not compare.
-2. Scale in a gloved hand beside your body, never the cord round a hand. One foot back, nothing behind you. Pull with the arms, do not lean. Never jerk. Who films stands beside the scale, glasses on, never in line. Everybody else stays 3 m away.
+2. Glove on, never the cord round a hand, never jerk, pull with the arms and not with your weight. **Garden:** the scale slides on its board, one knee down **beside** the board, never behind it, your head not over the cord. **Sand:** stand beside the cord, one foot back. Nothing behind you. Who films stays beside the scale, glasses on, never in line. Everybody else 3 m away.
 3. Bring your face near only when the cord is slack. That is also when you read the depth.
 4. Points: the other hand is never in front of them. Hammer: hold the stick low, first taps gentle, nobody within an arm and a hammer.
 5. Motor: only with a fuse. **It stands still: plug out in 2 seconds.** Plug out before a hand goes near.

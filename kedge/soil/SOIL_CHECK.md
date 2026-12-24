@@ -28,7 +28,7 @@ Measured in the meshes of the drawing (geom.py).
 | Drill thread outside, core | 16.0 mm, 9.6 falling to 5.8 mm |
 | Thread pitch, point | 12 mm, last 14 mm taper to a 0.6 mm point |
 | Arm angle fully out | 49.75 degrees below level, tips lean back toward the rover |
-| Drill length in the soil, depth of the tip | 61 mm, 46 mm |
+| Drill length in the soil, depth of the tip | 61 mm, 46 mm (round 11: 65 mm, 50 mm, not summed again; deeper holds a little more) |
 | Distance between the two drills | 46 mm |
 | Rope leaves the dart | 18 mm above the ground, 3 to 8 degrees upward |
 | Drill motor | stall 0.13 to 0.18 N m (worked out from current, never measured), 100 turns a minute at 12 V |

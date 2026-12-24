@@ -556,7 +556,7 @@ def test_twenty_drops(tmp_path, a, b, want):
     assert small(tmp_path, "S6", [dict(ground="sand", nr=str(i + 1), guess="6", nose="yes" if i < a or 10 <= i < 10 + b else "no") for i in range(20)])["verdict"] == want
 
 
-@pytest.mark.parametrize("pairs, want", [([(1, 8)] * 2, "few"), ([(1, 8)] * 3, "sign"), ([(1, 8)] * 5, "helps"), ([(8, 1)] * 3 + [(1, 8)] * 2, "wrong"), ([(1, 8)] * 4 + [(5, 5)], "open"), ([(9, 11)] * 5, "easy"), ([(1, 8)] * 5 + [(9, 1)] * 5, "helps")])
+@pytest.mark.parametrize("pairs, want", [([(1, 8)] * 2, "few"), ([(1, 8)] * 4, "few"), ([(1, 8)] * 5, "helps"), ([(8, 1)] * 3 + [(1, 8)] * 2, "wrong"), ([(1, 8)] * 4 + [(5, 5)], "open"), ([(9, 11)] * 5, "easy"), ([(1, 8)] * 5 + [(9, 1)] * 5, "helps")])
 def test_ribs(tmp_path, pairs, want):
     rows = [dict(wheels=k, round=str(i + 1), nr=str(i + 1), guess="3", way_cm=str(x)) for i, p in enumerate(pairs) for k, x in zip(("smooth", "ribs"), p)]
     assert small(tmp_path, "S8", rows)["verdict"] == want

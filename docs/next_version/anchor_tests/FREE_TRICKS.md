@@ -6,11 +6,11 @@
 
 ![Two sticks on one cord](img/two_on_one_cord.png)
 
-1. Hammer the **back** one in, down to the ring. Cord into its groove.
-2. The front one 25 cm nearer to you, exactly in line with the pull. One turn of the same cord round its groove, **the cord between them tight.**
+1. Hammer **both** in, down to the ring, 25 cm apart, exactly in line with the pull. Only then tie.
+2. Cord round the back one, pull it straight, two turns round the front one, on to the scale. **The cord between them tight:** pushed with a finger in the middle it moves 1 cm at most. Why: [SLACK](SLACK.md).
 3. Pull level. **Stop at the number of one piece, 15 kg, also with two.** Above 5 kg an adult is there.
 
-**Not in rounds 1 to 12.** They ask what *one* piece holds. Afterwards: one alone against two on one cord, in 7 rounds. That is enough to see a factor of 1.7 (C).
+**Not in rounds 1 to 12.** They ask what *one* piece holds. Afterwards: one against two in 7 rounds, sheet [ONE_OR_TWO](ONE_OR_TWO.pdf). That shows a factor of 1.7 as a real difference in 87 of 100 cases (C).
 
 ## What it brings
 
@@ -58,7 +58,7 @@ Long screw: the same, a little less sure (one 42 to 46, two 74 to 85), because n
 
 ## Where the sum is weak
 
-- **The 15 % for uneven sharing is a guess.** With 1 cm of slack the front stick may give way before the back one pulls. Then you have little more than one stick.
+- **The 15 % for uneven sharing** was a guess. A sum with guessed curves says: fair with a tight cord. With 1 cm of slack and bad luck you have little more than one stick ([SLACK](SLACK.md)).
 - The factors come from long, slender piles that bend. Ours are short, stiff and tip over. The army posts are the nearest, but they are tied another way, and their number is a round one.
 - "Of 100" rests on scatter from road posts, 28 % from pull to pull (M), and a guessed 17 % error of the formula.
 - Two pieces do not help against a wrong name for the soil. Both stand in the same ground.

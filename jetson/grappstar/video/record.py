@@ -17,6 +17,7 @@ flight.avi_jpg.frames.jsonl. rec.path always tells you what was really written.
 """
 import json
 import os
+import shutil
 import threading
 from typing import Optional
 
@@ -26,6 +27,7 @@ from .frame import Frame
 
 
 SIDECAR_FLUSH_EVERY = 30   # sidecar lines between flushes (1 s at 30 fps)
+DISK_MIN_GB = 0.5          # a film ends by itself under this much free space: with a full disk the Jetson may not start its desktop any more
 
 
 def sidecar_path(path: str) -> str:
@@ -48,6 +50,7 @@ class Recorder:
         self._side = None
         self._lock = threading.Lock()
         self._closed = False
+        self.full = False           # ended by itself: the disk
         d = os.path.dirname(os.path.abspath(path))
         os.makedirs(d, exist_ok=True)
 
@@ -91,6 +94,13 @@ class Recorder:
             self.count += 1
             if self.count % SIDECAR_FLUSH_EVERY == 0:
                 self._side.flush()      # a crash or power cut keeps all but the last few timestamps
+                try:
+                    self.full = shutil.disk_usage(os.path.dirname(os.path.abspath(self.path))).free < DISK_MIN_GB * 1e9
+                except OSError:
+                    pass
+        if self.full:
+            self.close()
+            raise OSError("the disk is nearly full, the film ended here")
 
     def close(self) -> Optional[str]:
         """Finish the files. Returns the path written (None if no frame came)."""

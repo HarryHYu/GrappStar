@@ -98,7 +98,7 @@ let no = 0, checks = 0; const ok = (x, w) => { checks++; assert(x, w); }, is = (
   await S2(all([[30, 4, 4], Y, Y, Y]), /Door HALF/, "S2 half"); await S2(all([N, N, N, N]), /Door NO/, "S2 no"); await shot(p, "S2_no", true); await S2(all([N, N, N, [3, 3, 14]]), /Door HALF/, "S2 half, one of them 14 mm"); await S2(all([N, N, N, [3]]), /Too few/, "S2 no is not sure yet"); await S2(all([Y, Y, N, N]), /does not fit together/, "S2 check");
   await S2(all([Y, Y, Y, Y]).slice(3), /Too few/, "S2 yes without the wrong way"); await S2(wrong([25, 26, 27]).concat(all([Y, Y, Y, Y]).slice(3)), /your hand pushed it in/, "S2 the hand did it"); await shot(p, "S2_hand", true); await S2(wrong([18, 19, 20]).concat(all([Y, Y, Y, Y]).slice(3)), /Door YES/, "S2 one cm deeper");
   await S2(all([N, N, Y, Y], bite("bed", 150, 45, Y).concat(bite("bed", 150, 20, Y))), /road A/, "S2 road A"); await S2(all([N, N, Y, Y], bite("bed", 150, 45, N)), /road B/, "S2 road B");
-  const ten = k => Array.from({ length: 10 }, (_, i) => i < k ? 30 : 5), again = (a, z) => bite("ordinary", 150, 45, ten(a), "repeat").concat(bite("ordinary", 70, 20, ten(z), "repeat"));
+  const ten = k => Array.from({ length: 10 }, (_, i) => i < k ? 30 : 5), again = (a, z) => bite("ordinary", 150, 45, ten(a), "repeat").concat(bite("ordinary", 50, 20, ten(z), "repeat"));
   await S2(all([Y, Y, Y, Y], again(5, 7)), /held ten times/, "S2 held", "repeat"); await S2(all([Y, Y, Y, Y], again(8, 4)), /missing at the start/, "S2 the push is missing at the start", "repeat"); await S2(all([Y, Y, Y, Y], again(4, 8)), /Under 5 of 10/, "S2 fell", "repeat");
 
   /* ---- 6. S3 by thumb, then every verdict */

@@ -35,7 +35,7 @@ Both rovers have the same weight and the same wheels: 10, 12 and 15 cm high for 
 | Brings the scoop, 3 / 5 / 10 kg | 91 / 76 / 37 | 20 / 1 / 0 |
 
 - **Tied nose down: no number.** The weight stays the same, so rubbing stays the same. Only an edge that goes into the sand adds something, and that is the row with the blade.
-- **Laid down is not thrown.** Our scoop holds in 92 to 100 of 100 cases when it is set down straight, and in 14 to 25 when it is thrown ([THROWN](../next_version/scoop_tips/THROWN.md), C). That is what a second rover would buy with a scoop. The scoop must still slip 60 to 120 cm first.
+- **Laid down is not thrown.** The light scoop (104 g) holds after 12 to 17 of 100 throws. Laid down by hand our scoops hold in 86 to 100 of 100 ([THROWN](../next_version/scoop_tips/THROWN.md), C). That is what a second rover would buy with a scoop. The scoop must still slip 60 to 120 cm first.
 - **The rope must be low,** or the second rover tips toward the stuck one. Axles 20 cm apart: under 12 cm high for 0.8 of its weight, under 8 cm for 1.2 (C).
 - **On firm ground beside the sand** its grip is about 0.5 (0.35 to 0.7) of its weight, driving (G, [older sum](../next_version/who_gets_stuck/what_would_help/WHAT_WOULD_HELP.md)). And it does not get stuck itself.
 

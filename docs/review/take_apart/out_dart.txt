@@ -1,2 +1,8 @@
 
 == out39, only the printed parts (first and second build)
+          ON plug with its key: pull pliers 48, lever driver 196
+          rope: pull pliers 1, lever driver 115
+          soft nose: lever driver 65
+          pod cap left (screw out): pull fingers 27, pull pliers 43, lever driver 87
+          six-sided piece left: lever driver 20
+          pod cap right (screw out): pull fingers 6, pull pliers 31, lever driver 81

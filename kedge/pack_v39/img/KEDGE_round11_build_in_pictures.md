@@ -266,16 +266,16 @@ First throws: put the soft dummy into the camera's place, round knob into the ho
 
 **Third build: loop plug out first, USB out, the cap on the 3-pin socket. The cells stay live inside.** Then follow the run sheet, section 5: it has the wires too. The list here is for the first and second build.
 
-1. Rope: untie it and pull one end.
+1. Nothing is glued. Something sticks? First look for a screw you forgot. Rope: untie it and pull one end.
 2. Leg, one side after the other: cap off (one screw, pull it straight out). Turn that screw 3 or 4 turns into the six-sided piece. With a motor inside, stop when you feel the shaft. Pull the piece straight out with pliers.
-3. Both pieces out? Then lift the leg straight up.
+3. Both pieces out? The leg lies flush, no finger gets under it. Turn the dart over, the leg falls into your hand.
 4. Slide the arms off sideways. Pull the two round shafts straight out (pliers, with tape round the shaft).
 5. Tail cover: two screws, pull it back.
 6. Both covers: slide them off over the tail.
 7. Lid: 4 mm back, then up. Do not lever at its tongues.
 8. Lift the card roll or the motor out of its pocket.
-9. Holder: one screw from below, pull it down.
-10. Trays: push the front edge of the upper tray toward the tail with a small screwdriver, then pull it out. The lower one follows.
+9. Holder: one screw from below. Then hook a small screwdriver into the open slot at the nose end of its foot and lever it out.
+10. Trays: push the front edge of the upper tray toward the tail with a small screwdriver, then pull it out. The lower one the same way. Never pull at the thin tongues at the tail, they snap.
 11. Drill off its arm: lift the end of the paperclip out of its slot with a knife tip and pull the wire out with pliers.
 
 **From the first build to the second build:** do all of this, only the trays may stay in. Then start the second build at step 2. The five inserts stay in. If a paperclip wire breaks, take a new one. The black body of the third build needs five new inserts.

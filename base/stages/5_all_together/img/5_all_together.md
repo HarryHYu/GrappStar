@@ -154,11 +154,11 @@ Everything comes apart in the reverse order of the steps. These five wear out fi
 
 | Part | How |
 |---|---|
-| A spring | 1 screw from above at each end, pull both pins out to the side. |
+| A spring | 1 screw from above at each end, pull both pins out to the side, pliers on the flat plate. The screw does not bite any more? A new pin. |
 | A soft bumper | Springs off. Push the sled back by a hand's width. 1 screw from outside, pull the bumper to the rear and off. |
 | A contact lever | Left: screw C out, then up and out. Right: first the springs on that side off, screw C out, off to the side. Third: first the Jetson out, screw C out, then the way it came. |
 | The two bits of filament | Tape off, push the plain end in, pull at the head. The new ones do not go in? Something is in front of the hole: springs off, let the motor turn for a moment, unplug it, try again. |
-| The line | Its knot sits inside the drum. Springs off. Take out the screw in the hub of the winch gear, then the screw of the round bearing plate, and that plate. Pull the winch's shaft out to the left and turn the collar with your other hand meanwhile. Lift the drum out. New line and knot as when you built the winch, vaseline on the screw, everything back in the same way. |
+| The line | Its knot sits inside the drum. Springs off. Take out the screw in the hub of the winch gear, then the screw of the round bearing plate. Push the winch's shaft out to the left and turn the collar with your other hand meanwhile: the shaft pushes that plate out. Lift the drum out. New line and knot as when you built the winch, vaseline on the screw, everything back in the same way. |
 
 ## Send back
 

@@ -51,7 +51,7 @@ FACTS = [
     ("Drill test, no: still under", (1,), "cm", [(BT, rf"still under \*\*{X} cm\*\* after"), (DE, rf"under {X} cm after"), (NO, rf"stayed under {X} cm after"), (D + "THREE_DOORS.pdf", rf"under {X} cm after")]),
     ("Drill test, turns by hand at most", (40,), "turns", [(BT, r"\*\*up to (\d+) turns\*\*"), (TODAY, r"up to (\d+) turns"), (TODAYP, r"up to (\d+) turns"), (DE, r"up to (\d+) turns"), (NO, r"after (\d+) turns"), (D + "THREE_DOORS.pdf", r"after (\d+) turns")]),
     ("The same with the motor", (40,), "seconds", [(T1, r"within (\d+) seconds"), (T1P, r"within (\d+) seconds"), (WORDS, r"within (\d+) seconds"), (WORDS, r'late: (\d+), lateText: "\d+ seconds are over\. Not past'), ("testkit/tools/enter_app.js", r"means within (\d+) seconds"), ("docs/build/TEST_PLAN.md", r"still going within (\d+) s"), ("kedge/pack_v38/KEDGE_round10_run_sheet.pdf", r"Good: within (\d+) s")]),
-    ("Push the dart can give one drill, tested first", (150,), "g", [(BT, rf"\*\*What it means\.\*\* {X} g is about the most"), (TODAY, rf"Push a little \({X} g"), (DE, rf"Start with {X} g"), (YES, rf"at \*\*{X} g on ordinary ground\*\*")]),
+    ("Push the dart can give one drill, tested first", (150,), "g", [(BT, rf"\*\*What it means\.\*\* {X} g is more than the dart has"), (TODAY, rf"Push a little \({X} g"), (DE, rf"Start with {X} g"), (YES, rf"at \*\*{X} g on ordinary ground\*\*")]),
     ("Flat line of the drill test", (20,), "degrees", [(BT, rf"about {X} degrees to the ground"), (T1, rf"at {X} degrees with 150 g"), (WORDS, r'lean_deg: "(20)"')]),
     ("Time of the drill test by hand", (20,), "minutes", [(BT, r"About (\d+) minutes"), (TODAY, r"in the garden, (\d+) minutes"), (START, r"the (\d+) minute drill test"), ("docs/safety/FOR_A_PARENT.md", r"The first test, (\d+) minutes by hand"), (KIT, r"A test of (\d+) minutes by hand"), ("README.md", r"A test of (\d+) minutes by hand"), ("site/index.html", r"A (twenty) minute test by hand"), (REP, r"into the garden by hand, (\d+) minutes"), ("docs/learn/KNOW_YOUR_MACHINE.md", r"a (twenty) minute test by hand")]),
     ("Pull on the rope while the dart drills", (200, 300), "g", [(T1, r"keep it at (\d+) to (\d+) g"), (DP, r"about (\d+) to (\d+) g on the luggage scale"), (START, r"gentle pull on the rope \((\d+) to (\d+) g\)"), ("docs/build/TEST_PLAN.md", r"by hand (\d+) to (\d+) g on the rope"), (WORDS, r"gentle pull of (\d+) to (\d+) g")]),
@@ -202,7 +202,7 @@ def test_no_old_rule_is_left():
 def test_the_student_holds_the_same_sheets():
     """the copies in docs/student: the pages with a limit on them"""
     d = os.path.join(ROOT, S)
-    want = {"Garden_test.pdf": r"both at 5 kg", "Does_one_drill_bite.pdf": r"past 2 cm and still going", "Pull_the_dart_out.pdf": r"The scoop: same limit as the dart, never over 7 kg", "One_drill_in_the_soil.pdf": r"within 40 seconds", "Sand_test_two_mornings.pdf": r"Stop at 7 kg", "Sand_days_step_by_step.pdf": r"scoop at 7 kg"}
+    want = {"Small_tests_card_read_before_you_pull.pdf": r"5 kg, drill without a nail 1\.5 kg", "Does_one_drill_bite.pdf": r"past 2 cm and still going", "Pull_the_dart_out.pdf": r"The scoop: same limit as the dart, never over 7 kg", "One_drill_in_the_soil.pdf": r"within 40 seconds", "Sand_test_two_mornings.pdf": r"Stop at 7 kg", "Sand_days_step_by_step.pdf": r"scoop at 7 kg"}
     have = [os.path.relpath(os.path.join(a, q), ROOT) for a, _, c in os.walk(d) for q in c if q.endswith(".pdf")]
     for w, p in want.items():
         f = [q for q in have if q.endswith(w)]

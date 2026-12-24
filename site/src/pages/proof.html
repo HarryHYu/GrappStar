@@ -3,7 +3,7 @@
 @search An honest status page of the GrappStar project: what is measured, what is only calculated, a test table that is empty on purpose, 23 simulated missions, old versions of the dart that failed, and how AI was used. It could also be found as a validation report, a test plan or lessons learned. Layers of soil, hollow and solid figures.
 @run js/proof-page.js
 <section class="shot half" style="--at:66%">
-  <img src="media/head-proof.webp" alt="The dart lies on bare soil, its two drills in the ground, the rope running off to the left" width="1920" height="1080" fetchpriority="high"><!--loop head-proof once-->
+  <img src="media/head-proof.webp" alt="The dart on bare soil from close by, its orange drill deep in the ground, the rope running off to the left" width="1920" height="1080" fetchpriority="high"><!--loop head-proof once-->
   <div class="in"><h1>What is proven, and what is not</h1>
     <p class="lead">Short version: a lot was calculated and simulated, a few things were measured on the bench, one full size dart was printed and put together. Nothing of the present version has been fired, and no drill has been in soil.</p>
     <p class="key"><span><b class="calc">hollow</b>figures are calculated</span><span><b>solid</b>figures are real</span></p></div>
@@ -38,9 +38,9 @@
   <div class="in">
     <!--unless c_flight--><div class="head"><h2>What the computer has checked</h2></div><!--fi-->
     <div class="figs">
-      <div><div class="num calc"><span data-roll>{{=missions}}</span></div><p>whole missions in one run on {{=missions_on}}, all three programs working together. The launcher's was version {{=missions_program}}. All of them are in the list below.</p></div>
-      <div><div class="num calc"><span data-roll>7,600</span></div><p>shots in 497 simulated hours, with random orders, broken contacts and power cuts. That was the launcher's older program, {{=fuzz_program}}. One of them left 15 mm of loose rope where 11.5 were allowed. That was the one miss of this search. It did not find everything, see below.</p></div>
-      <div><div class="num calc"><span data-roll>{{=launcher_positions}}</span></div><p>positions of the launcher's {{=launcher_parts}} parts in the run of {{=launcher_positions_on}}, looking for parts that touch. None do, after two repairs: a lever cut into the rail, and a wire loop of the dart rubbed on the sled. Some shapes changed after that run, so it has to be done again.</p></div>
+      <div><div class="num calc"><span>{{=missions}}</span></div><p>whole missions in one run on {{=missions_on}}, all three programs working together. The launcher's was version {{=missions_program}}. All of them are in the list below.</p></div>
+      <div><div class="num calc"><span>7,600</span></div><p>shots in 497 simulated hours, with random orders, broken contacts and power cuts. That was the launcher's older program, {{=fuzz_program}}. One of them left 15 mm of loose rope where 11.5 were allowed. That was the one miss of this search. It did not find everything, see below.</p></div>
+      <div><div class="num calc"><span>{{=launcher_positions}}</span></div><p>positions of the launcher's {{=launcher_parts}} parts in the run of {{=launcher_positions_on}}, looking for parts that touch. None do, after two repairs: a lever cut into the rail, and a wire loop of the dart rubbed on the sled. Some shapes changed after that run, so it has to be done again.</p></div>
     </div>
     <details class="fold"><summary>All 23 missions, from "All goes well" to "Motor runs on after every stop"</summary>
     <ol class="missions">

@@ -138,7 +138,7 @@ const play = from => {
   plays.forEach(p => { p.textContent = 'Stop'; });
   side.hidden = false;
   const step = t => {
-    y += Math.min(60, t - then) / 1000 * spots[Math.max(0, now)].h / PLAN[Math.max(0, now)].secs;
+    y += Math.min(400, t - then) / 1000 * spots[Math.max(0, now)].h / PLAN[Math.max(0, now)].secs;
     then = t;
     scrollTo(0, y);
     if (y < end) playing = requestAnimationFrame(step); else stop();
@@ -147,7 +147,7 @@ const play = from => {
 };
 plays.forEach(p => p.addEventListener('click', () => { if (playing) stop(); else play(); }));
 $('[data-again]', film).addEventListener('click', () => { stop(); scrollTo({ top: 0, behavior: 'instant' }); measure(); play(true); });
-for (const ev of ['wheel', 'touchstart', 'keydown']) addEventListener(ev, e => { if (!e.target.closest?.('[data-play],[data-again]')) stop(); }, { passive: true });
+for (const ev of ['wheel', 'touchstart', 'keydown']) addEventListener(ev, e => { if (e.key === 'Escape' || !e.target.closest?.('[data-play],[data-again]')) stop(); }, { passive: true });
 
 // What the scene says about each picture: the pull in the rope for the needle, the moment of the shot for the sound.
 const hum = sound($('.hear', film));
@@ -191,5 +191,7 @@ else {
     for (const ev of ['touchstart', 'pointerdown', 'keydown', 'scroll']) addEventListener(ev, go, { passive: true });
   } else if (document.readyState === 'complete') begin(); else addEventListener('load', begin, { once: true });
 }
+if (plays.some(p => p.dataset.early) && !film.classList.contains('flat')) play();
+plays.forEach(p => { p.onclick = null; });
 throwsChart($('.throws'));
 holds($('#holds'), { rival: true });

@@ -1,4 +1,4 @@
-"""KEDGE v37 round 2 (Harry: no sharp edges): 0.6 chamfers on every edge the edge scan (edges37.py) found on the folded dart's OUTER
+"""KEDGE v37 round 2 (the builder: no sharp edges): 0.6 chamfers on every edge the edge scan (edges37.py) found on the folded dart's OUTER
 SHAPE, listed per part in edges_fix37.json (segments in the part's own frame; merge_edges37.py builds it from a scan).
 
 Why on the mesh: most of those edges sit on faceted surfaces (arcs made of 0.5 mm polygon facets from the 2D profile tools), where the

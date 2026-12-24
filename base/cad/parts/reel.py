@@ -6,7 +6,7 @@ Two groups:
   gear meshing cad-drum's wrap idler (with SW_ARM on its track), and three take-offs: countershaft C (22T m2 driven
   by the REEL gear through a 41T idler), K2 (the cup drive, raised by a 1:1 riser from the cup shaft) and T2 (40T on
   the 40T clutch hub). Each ends in a bevel pair that turns the drive into a shaft along world X (lanes C, K, T).
-- REEL UNIT (world frame, on the bolt-on deck extension behind the launcher, params REEL_UNIT): Harry's v7 capstan
+- REEL UNIT (world frame, on the bolt-on deck extension behind the launcher, params REEL_UNIT): the builder's v7 capstan
   drum and wrap cup on a capstan axis along +X in the rail plane y 140 (cup and its AXIAL eyelet in front, ring at the
   bottom at home), sprag #2 on the capstan tube in P1, the rear trains (C plane, K plane), and the free storage spool
   (d40 / d62 x 20, axis along world Y) between two cheeks, driven by lane T through a bevel and a 45T pair.
@@ -665,7 +665,7 @@ def _rocker():
 
 
 def _cap_clip():
-    """Harry's v7 C-clip (4.6 bore, 3.8 opening toward -Y, 2 thick) on the 4.5 neck of K; dia 14 so it bears on
+    """The builder's v7 C-clip (4.6 bore, 3.8 opening toward -Y, 2 thick) on the 4.5 neck of K; dia 14 so it bears on
     the cup hub face (the cup's 10.3 bore mouth is wider than v7's)."""
     return prim.tube(7.0, 2.3, 2.0) - prim.box(-1.9, 1.9, -8, 0, -1, 3)
 
@@ -1337,7 +1337,7 @@ def parts(P):
     add("reel_c", _capstan_tube(), "PPA-CF", None, joint="reel_capstan", color=COL["ppa"], step=17,
         notes="Capstan tube C: key rib in the sprag and the drum, D flat for G_c. Print standing")
     add("reel_drum", v7.drum(mouth=(14.2, COLLAR_CONE + 0.2)), "PPA-CF", joint="reel_capstan", place=tf.T(0, 0, X_D0),
-        color=COL["drum"], step=19, notes="Capstan drum dia 40 x 40 (Harry v7), keyed on the tube. Print flange down")
+        color=COL["drum"], step=19, notes="Capstan drum dia 40 x 40 (the builder v7), keyed on the tube. Print flange down")
     add("reel_gc2", _gear(M_RC, Z_RC[2], X_CPL[1] - X_CPL[0], 20.0, 2.0, phase=ph["gc2"]), "PPA-CF", joint="reel_capstan",
         place=tf.T(0, 0, X_CPL[0]), color=COL["gear"], step=19, notes=f"G_c m{M_RC:g} z{Z_RC[2]} on the capstan tube")
     add("reel_c_clip", clips.c_clip(20.0), "PLA", joint="reel_capstan", place=tf.T(0, 0, _clip_z(20.0, X_CPL[0])),
@@ -1347,9 +1347,9 @@ def parts(P):
     add("reel_kc", kc, "PPA-CF", None, joint="reel_cupr", color=COL["ppa"], step=19,
         notes="Rear cup shaft K': cup in front, G_k behind, journal in P2. Print standing")
     add("reel_cup", v7.cup(), "PLA", joint="reel_cupr", place=tf.T(0, 0, X_RIM) @ tf.Rz(180), color=COL["cup"], step=19,
-        notes="Wrap cup (Harry v7, ring hole turned axial): ring at the bottom at home, the line passes straight through it. Print open end down")
+        notes="Wrap cup (the builder v7, ring hole turned axial): ring at the bottom at home, the line passes straight through it. Print open end down")
     add("reel_cup_clip", _cap_clip(), "PLA", joint="reel_cupr", place=tf.T(0, 0, X_RIM + v7.CUP_D + 0.3) @ tf.Rz(180),
-        color=COL["clip"], step=19, notes="Harry's v7 C-clip on the cup shaft neck in front of the cup")
+        color=COL["clip"], step=19, notes="the builder's v7 C-clip on the cup shaft neck in front of the cup")
     add("reel_gkc", prim.place(_gear(M_RK, Z_RK[2], X_KPL[1] - X_KPL[0], K_D, 1.2, phase=ph["gkc"]), tf.Rz(180)),
         "PPA-CF", joint="reel_cupr", place=tf.T(0, 0, X_KPL[0]), color=COL["gear"], step=20,
         notes=f"G_k m{M_RK:g} z{Z_RK[2]} on the cup shaft K'")
@@ -2108,7 +2108,7 @@ def steps(P):
         dict(title="Drum, cup and the C plane",
              text="Slide the green drum onto the front of the capstan tube, flange first, key slot on the rib. Push "
                   "the rear cup shaft through the tube from the FRONT, plain end first. Slide the wrap cup onto its "
-                  "front end, flat on the flat, eyelet at the BOTTOM, and push Harry's small C-clip onto the neck. "
+                  "front end, flat on the flat, eyelet at the BOTTOM, and push the builder's small C-clip onto the neck. "
                   "Behind P1: slide G_c (20 teeth, m2) onto the tube's flat and clip it; slide G_a onto lane C's flat. "
                   "Press sprag #2 (CSK20PP) into the 58-tooth idler's hub, key slot on the printed rib. Check the arrow: "
                   "the idler must turn freely the way it turns when the capstan winds in and lock the other way (turn "

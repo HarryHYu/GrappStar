@@ -2,7 +2,7 @@
 
 1. AS5600 angle sensor (Adafruit PID 6357, STEMMA QT) facing the diametric magnet in drum_magnet_cap (magnet face
    y 201.5, params DRUM.magnet_face_y). Printed carrier screwed to the aim housing spine, 4 printed pegs through the
-   board's corner holes, 2 printed clamp strips with M3 screws (Harry has no M2.5 screws).
+   board's corner holes, 2 printed clamp strips with M3 screws (the builder has no M2.5 screws).
 2. SW_RAIL_LOW (GPIO 40): cad.lib.switch.contact_switch on a printed bracket on the aim housing foot, closed by the
    cam lobe on the aim crank (launch_aim.swl_cam_joint) around the LOW dead point (pitch 6 deg).
 3. SW_GAP (GPIO 39): cad.lib.switch.contact_switch on a printed bracket screwed to the right rail cheek, closed by

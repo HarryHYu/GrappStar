@@ -1,4 +1,4 @@
-"""Snap pins and printed C clips (style of Harry's v10 desk launcher).
+"""Snap pins and printed C clips (style of the builder's v10 desk launcher).
 
 v10 reference, measured from originals/grappstar_desk_v10_handtest_stl (pin d 12):
 head 18 x 2.0, groove core 10.2 (0.85 d) x 1.95 wide, 1.0 land past the groove; clip 12_clip.stl:

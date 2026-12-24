@@ -1,7 +1,7 @@
 """Pose every part of the present launcher in the world frame for a few states and save the triangle meshes (scratch only)."""
 import os, sys, json, time
 os.environ["GRAPPSTAR_BUILD"]="D51"; os.environ.setdefault("OMP_NUM_THREADS","1")
-B="/home/user/grappstar/base"; sys.dont_write_bytecode=True
+B=os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)),"..","..","..","base")); sys.dont_write_bytecode=True
 sys.path[:0]=[B, B+"/cad/parts"]
 import numpy as np
 OUT=os.path.dirname(os.path.abspath(__file__))

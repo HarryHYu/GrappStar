@@ -11,6 +11,7 @@
 3. Tape over them, flat and tight. **No tape and no coin at the two front edges.**
 4. The 10 g near the nose and the 5 g on each side of the line end stay.
 5. **Lay the scoop straight in line with the cord, and keep your hand low: 2 m away, not more than 15 cm above the ground.** Pulled 10 degrees sideways or 15 degrees upwards it falls under 70 of 100 ([the attack on this page](COINS_ATTACK.md)).
+6. **It leans back when you let go.** One finger on top of the line end, never in a loop. With the other hand draw the cord slowly 10 cm, half a metre in front of the scoop. Now it stays down: walk to the end of the cord and pull (page FALL_BACK in the folder scoop_grains).
 
 ## Why no new print
 
@@ -21,9 +22,9 @@
 
 ## What the sum says
 
-Holds, of 100 sands: loosened / with a skin, kind count / with a skin, strict count ([what these are](THROWN.md#laid-by-hand-how-sure-is-that)). "All three bad" = edge 0.4 mm, sand 1.5 times as firm, laid up to 10 degrees off. Numbers: [coins_140g.txt](coins_140g.txt), [coins_edge.txt](coins_edge.txt), [coins_uneven.txt](coins_uneven.txt), [coins_104g.txt](coins_104g.txt), program [coins.py](coins.py).
+Holds, of 100 sands: loosened / with a skin, kind count / with a skin, strict count ([what these are](THROWN.md#laid-by-hand-how-sure-is-that)). "All three bad" = edge 0.4 mm, sand 1.5 times as firm, laid up to 10 degrees off. **The last column is too kind:** it began to pull 0.2 s after letting go, in the middle of the fall. It is being calculated again. Numbers: [coins_140g.txt](coins_140g.txt), [coins_edge.txt](coins_edge.txt), [coins_uneven.txt](coins_uneven.txt), [coins_104g.txt](coins_104g.txt), program [coins.py](coins.py).
 
-| 140 g scoop | As it should be | Edge 0.4 mm | All three bad |
+| 140 g scoop | As it should be | Edge 0.4 mm | All three bad, too kind |
 |---|---|---|---|
 | No coins on the blade | 100 / 99 / 86 | 94 / 99 / 10 | 15 / 95 / 0 |
 | 60 g, middle of the blade | 100 / 99 / 100 | 100 / 100 / 84 | 64 / 100 / 10 |
@@ -37,7 +38,7 @@ Holds, of 100 sands: loosened / with a skin, kind count / with a skin, strict co
 
 - **Uneven is the one mistake that spoils it:** 4 g of difference do not matter, 10 g already do when all is bad, 20 g always. The same coins left and right, then it is even by itself.
 - **The pull hardly changes:** 0.94 to 1.0 times as much in the loosened sand. So the guess of 5.5 kg (3 to 7) and the pass mark of 4.3 kg stay.
-- **It lies right:** it still stands on nose and line end, both sides equally high. The cord goes to the same hole, so its line does not change.
+- **It lies right only while somebody holds it.** Corrected on 24 December: with the coins the balance point is 29 mm behind the nose. Let go, and in about half a second the blade lies nearly flat, line end about 8 cm up. As planned that does no harm (99 / 98 / 100). With all three bad it does: **65 / 100 / 46 let go, 86 / 100 / 71 held until the cord is tight.** Two programs give the same.
 - **Strength:** the coins weigh 1.2 N, the pull at 4.3 kg is 42 N. The older sum of the printed shape gives the arm 5.4 MPa at 8 kg, 25 are allowed ([strength.py](../one_scoop/strength.py)). Coins add nothing worth counting.
 - **Weight without coins: as today.** With them about 260 g. That is no matter for a hand, but it is too much for the launcher.
 - **Not in the sum:** how the sand flows round the coins (5 to 6 mm high), and how well wet tape sticks. What happens when coins come off: [COINS_ATTACK](COINS_ATTACK.md).

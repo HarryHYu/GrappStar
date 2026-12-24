@@ -10,7 +10,7 @@ from mission import DATA
 NEAR = 1105.0                                                   # mm: the launcher stands this much nearer than in the mission data (range 4.83 m with the newest springs, base/out/d51/physics)
 GZ = -173.0                                                     # the ground in the base's frame (mm)
 SHOTS = {}
-EV = dict(hero=0.9, hero_tall=0.9, drills=0.9, launcher=0.5, launcher_motor=0.5, winch=0.5, flight=0.6, dart_exploded=0.05, dart_cut=0.35, dart_cutout=0.2, launcher_cutout=0.1, rover_hero=0.6, rover_shot=0.6, cart_sand=0.0, drill_macro=0.8, launcher_night=0.3)      # exposure in stops
+EV = dict(hero=0.9, hero_tall=0.9, drills=0.9, launcher=0.5, launcher_motor=0.5, winch=0.5, flight=0.6, dart_exploded=0.05, dart_cut=0.35, dart_cutout=0.2, launcher_cutout=0.1, rover_hero=0.6, rover_shot=0.6, cart_sand=0.0, cart_sand_tall=0.0, drill_macro=0.8, launcher_night=0.3)      # exposure in stops
 OPT = {}
 
 
@@ -406,13 +406,13 @@ def sand_mat(name="sand", grain=False):
     n = N(name); p = n.geo().outputs["Position"]; mm = n.vm("SCALE", p, scale=1000.0)
     speck = n.voro(mm, 1.3, "F1", "Color"); g = n.sep(speck)[0]; fine = n.noise(mm, 1.1, 3.0, 0.7); soft = n.noise(mm, 0.02, 4.0, 0.6)
     dry = n.ramp(g, [(0.0, srgb("#8d7658")), (0.25, srgb("#c2a983")), (0.6, srgb("#d8c29b")), (0.9, srgb("#e8d9ba")), (1.0, srgb("#f4ecda"))]); wet = n.ramp(g, [(0.0, srgb("#4c3c2a")), (0.4, srgb("#786044")), (0.8, srgb("#8f7453")), (1.0, srgb("#b09a78"))])
-    d = n.attr("moist") if not grain else n.math("GREATER_THAN", n.rnd(), 0.72); d = n.remap(n.add(d, n.mul(n.sub(n.noise(mm, 0.05, 6.0, 0.72), 0.5), 0.7)), 0.25, 0.80, smooth=True)
+    d = n.attr("moist") if not grain else n.math("GREATER_THAN", n.rnd(), 0.88); d = n.remap(n.add(d, n.mul(n.sub(n.noise(mm, 0.05, 6.0, 0.72), 0.5), 0.7)), 0.25, 0.80, smooth=True)
     c = n.mix(d, dry, wet); c = n.mix(n.mul(n.remap(soft, 0.45, 0.7), 0.25), c, srgb("#b79a70"))
     h = n.add(n.mul(n.voro(mm, 1.3, "SMOOTH_F1"), -0.7), fine); return n.finish(n.bsdf(base=c, rough=n.add(0.82, n.mul(d, -0.2)), spec=0.28, normal=n.bump(h, 0.0006, 0.9)))
 
 
 class Sand:
-    """loose sand (mm): ripples across the wind, a damp side, sand up to the hubs, heaps before the wheels, hollows behind"""
+    """loose sand (mm): ripples across the wind, dry, sand up to the hubs, heaps before the wheels, hollows behind"""
     def __init__(s, seed=5):
         s.a = E.fft_noise(1024, 1024, 0.004, 2.8, 0.03, 0.9, seed); s.b = E.fft_noise(1024, 1024, 0.0015, 2.0, 0.005, 0.05, seed + 1); s.F = E.Field(seed, near=(0.1, 0.1), step=0.004)
 
@@ -420,7 +420,7 @@ class Sand:
 
     def base(s, x, y):
         warp = s.noise(s.a, x * 0.35 + 900, y * 0.35, 0.004); u = (x * 0.80 + y * 0.60) / 74.0 + warp * 0.45 + 0.10 * s.noise(s.a, x * 1.1, y * 1.1 + 500, 0.004); t = u % 1.0; rip = np.where(t < 0.68, t / 0.68, (1 - t) / 0.32); rip = rip * rip * (3 - 2 * rip)
-        calm = (1 - 0.55 * np.exp(-((x - 120) / 420.0) ** 2 - (y / 210.0) ** 2)); h = SAND + calm * 11.0 * (rip - 0.5) + 5.0 * s.noise(s.a, x * 0.3, y * 0.3, 0.004) * np.clip((np.hypot(x, y) - 250) / 500, 0, 1) + 0.22 * s.noise(s.b, x, y, 0.0015)
+        calm = (1 - 0.55 * np.exp(-((x - 120) / 420.0) ** 2 - (y / 210.0) ** 2)); h = 90.0 * s.noise(s.a, x * 0.06 + 2000, y * 0.06, 0.004) * np.clip((np.hypot(x, y) - 2500) / 5000, 0, 1) + SAND + calm * 11.0 * (rip - 0.5) + 5.0 * s.noise(s.a, x * 0.3, y * 0.3, 0.004) * np.clip((np.hypot(x, y) - 250) / 500, 0, 1) + 0.22 * s.noise(s.b, x, y, 0.0015)
         return h
 
     def z(s, x, y):
@@ -434,13 +434,10 @@ class Sand:
         bx = np.maximum(np.maximum(BOARD[0] - x, x - BOARD[1]), np.maximum(BOARD[2] - y, y - BOARD[3])); w = np.clip(1 - bx / 45.0, 0, 1); w = w * w * (3 - 2 * w); h = h * (1 - w) + (np.where(bx < 0, 28.0, 33.0 + 1.5 * lump)) * w
         return h
 
-    def moist(s, x, y):
-        n = s.noise(s.a, x * 1.6 + 3000, y * 1.6, 0.004); m = np.clip((n - 0.9) * 0.6, 0, 0.6); edge = 70 * s.noise(s.a, x * 0.7, y * 0.7 + 2000, 0.004) + 14 * s.noise(s.b, x * 0.5, y * 0.5, 0.0015); m = np.maximum(m, np.clip(((-x * 0.45 - y * 0.89) - 215 + edge) / 120.0 + 0.5, 0, 1))
-        m = np.maximum(m, np.exp(-((x + 40) / 260.0) ** 2 - ((y + 40) / 150.0) ** 2) * 0.56)                                                  # where the wheels have dug, darker sand comes up
-        return np.clip(m, 0, 1)
+    def moist(s, x, y): return np.zeros(np.shape(x))                                                             # plain dry sand: a wet patch looked like spilled oil
 
     def build(s):
-        X = E.graded(100, 1.6, 620, 45000, 1.045); Y = E.graded(0, 1.6, 420, 45000, 1.045); gx, gy = np.meshgrid(X, Y); v = np.c_[gx.ravel(), gy.ravel(), s.z(gx, gy).ravel()]; n, m = len(X), len(Y); i = np.arange(m - 1)[:, None] * n + np.arange(n - 1)[None]
+        X = E.graded(100, 1.6, 620, 400000, 1.045); Y = E.graded(0, 1.6, 420, 400000, 1.045); gx, gy = np.meshgrid(X, Y); v = np.c_[gx.ravel(), gy.ravel(), s.z(gx, gy).ravel()]; n, m = len(X), len(Y); i = np.arange(m - 1)[:, None] * n + np.arange(n - 1)[None]
         me = D.mesh("sandground", v * D.MM, np.stack([i, i + 1, i + n + 1, i + n], -1).reshape(-1, 4), sand_mat(), smooth=0); me.shade_smooth(); me.attributes.new("moist", "FLOAT", "POINT").data.foreach_set("value", s.moist(v[:, 0], v[:, 1]).astype(np.float32)); D.obj("sand", me, "ENV")
 
     def grains(s, seed=17):
@@ -473,7 +470,7 @@ def board_scale(eye_z):
     box("ruler", (x0 + 6, ry, top + 0.05), (x1 - 8, ry + 30, top + 4.0), rl, 0.6)
     for k in range(int((x1 - x0 - 30) / 2)):
         x = x0 + 14 + 2 * k; L = 11.0 if k % 50 == 0 else (8.0 if k % 5 == 0 else 4.5); box("tick", (x - 0.22, ry + 30 - L - 0.4, top + 3.9), (x + 0.22, ry + 29.6, top + 4.15), ink, 0.05, 1)
-    body = G.plain("scale_body", (0.020, 0.022, 0.026, 1), 0.34, coat=0.25, tex=0.5); steel = M("steel"); sx0, cy, z = 462.0, 14.0, top
+    body = G.plain("scale_body", (0.020, 0.022, 0.026, 1), 0.34, coat=0.25, tex=0.5); steel = M("steel"); sx0, cy, z = 440.0, 14.0, top
     box("scale", (sx0, cy - 24, z + 0.3), (sx0 + 112, cy + 24, z + 24), body, 10.0, 6)
     box("face", (sx0 + 34, cy - 16, z + 23.6), (sx0 + 92, cy + 16, z + 24.8), G.plain("bezel", (0.35, 0.36, 0.37, 1), 0.3, metal_=1.0), 0.6)
     box("lcd", (sx0 + 37, cy - 13.5, z + 24.2), (sx0 + 89, cy + 13.5, z + 25.1), G.plain("lcd", "#3a3d3c", 0.12, coat=0.5), 0.3)          # switched off: no reading, nothing has been measured
@@ -484,15 +481,17 @@ def board_scale(eye_z):
     web = G.plain("strap", (0.015, 0.016, 0.018, 1), 0.8, 0.2, tex=1.6, sheen=0.3)                                                               # its own strap, held by a screw in the board
     for dy in (-9.0, 9.0): cord("strap", [(sx0 + 108, cy + dy * 0.5, hz), (sx0 + 135, cy + dy, z + 6), (sx0 + 165, cy + dy * 0.7, z + 2.6), (sx0 + 196, cy + dy * 0.15, z + 3.0)], 2.4, web)
     b = D.Build(); b.cyl((sx0 + 198, cy, z - 1), (sx0 + 198, cy, z + 9), 3.0, steel); b.cyl((sx0 + 198, cy, z + 8), (sx0 + 198, cy, z + 11.5), 7.0, steel); b.make("screw", "CART")
-    for y in (y0 + 52.0, y1 - 14.0): cord("peg", [(x1 + 22, y, top - 45), (x1 + 8, y, top - 6), (x1 + 3.5, y, top + 7), (x1 - 4, y, top + 8.5), (x1 - 13, y, top + 4.5), (x1 - 15, y, top + 2.4)], 2.6, M("zinc"))
+    for y in (y0 + 24.0, y1 - 20.0): cord("peg", [(x0 - 7, y, top - 55), (x0 - 3.6, y, top - 12), (x0 - 3.4, y, top + 16), (x0 - 4.6, y, top + 25), (x0 - 9, y, top + 30), (x0 - 16, y, top + 28), (x0 - 18, y, top + 21)], 3.6, M("zinc"))
+    v, f = E.ico(5, 923, 0.17, 0.9, 1.4); v = v * [33.0, 47.0, 28.0]; v[:, 2] = np.maximum(v[:, 2], -13.0); v += [x1 - 28.0, (y0 + y1) / 2 + 4, top + 4.0 - v[:, 2].min()]; q = D.obj("stone", D.mesh("stone", v * D.MM, f, E.stone_mat(), smooth=60), "CART")
     return np.array([sx0 - 25.0, cy, hz])
 
 
 @shot
 def cart_sand():
     """the printed cart dug in to its axles in dry sand, three bottles of water tied on top, the cord level to a luggage scale"""
-    mats = [G.pla("cartdeck", "#3f6f9a", 0.46), G.pla("cartwheel", "#2b2d31", 0.5), G.pla("cartaxle", "#d8a020", 0.42), G.pla("cartpin", "#c9481f", 0.42)]
+    mats = [G.pla("cartdeck", "#3f6f9a", 0.46), G.pla("cartwheel", "#3a3e45", 0.42), G.pla("cartaxle", "#d8a020", 0.42), G.pla("cartpin", "#c9481f", 0.42)]
     cart(mats)
+    lamp = E.area("wheel_fill", (0.45, -0.80, 0.30), (0.0, -0.1, 0.06), 0.45, o("fill", 1.6), (1.0, 0.93, 0.85)); only = bpy.data.collections.new("wheels_only"); [only.objects.link(q) for q in bpy.data.collections["CART"].objects if q.name.startswith("wheel")]; lamp.light_linking.receiver_collection = only
     water = clear_mat("water", 1.22, (0.93, 0.98, 0.985, 1), 0.008, (0.86, 0.91, 0.93, 1)); water.node_tree.nodes["Principled BSDF"].inputs["Specular IOR Level"].default_value = 0.22; pet = pet_mat(); cap = G.plain("cap", "#2a66b8", 0.35, coat=0.1)
     zc = 60.0 + 44.2; centres = [(-44.3, zc), (44.3, zc), (0.0, zc + math.sqrt(88.6 ** 2 - 44.3 ** 2))]
     for i, ((cy, cz), dx) in enumerate(zip(centres, (2.0, -5.0, -1.0))): bottle(np.array([dx - 6.0, cy, cz]), i * 1.9, water, cap, pet)
@@ -508,6 +507,13 @@ def cart_sand():
     E.sun_sky(o("az", 318.0), o("el", 13.0), o("sun", 4.6), o("sky", 0.9))
     c = bpy.context.scene.cycles; c.max_bounces, c.transmission_bounces, c.glossy_bounces = 14, 14, 8
     E.camera(o("cam", (0.82, -1.38, 0.56)), o("tgt", (0.285, 0.0, 0.085)), o("lens", 60.0), o("f", 6.3), focus=o("focus", (0.09, -0.09, 0.09)))
+
+
+@shot
+def cart_sand_tall():
+    """the same test upright, for a phone: from behind the cart, the cord leading away to the scale, the cart in the lower third"""
+    for k, v in (("cam", "-0.90,-0.67,0.62"), ("tgt", "0.095,0.001,0.289"), ("lens", "43"), ("focus", "0.0,-0.09,0.10")): OPT.setdefault(k, v)
+    cart_sand()
 
 
 def main():

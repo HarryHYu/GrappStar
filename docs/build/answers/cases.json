@@ -347,5 +347,7 @@
 ["it worked", ["drill_yes", "first_page4"]],
 ["it doesnt go in", ["drill_no"]],
 ["not going in", ["drill_no"]],
-["cant be bothered", ["first_must"]]]
+["cant be bothered", ["first_must"]],
+["found a tiny six sided thing on the plate can i throw it away",["which_piece"]],
+["what are all these little parts called",["which_piece"]]]
 }

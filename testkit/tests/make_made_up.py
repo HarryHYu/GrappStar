@@ -123,6 +123,10 @@ def main(out=OUT):
                                        ("ordinary", 150, 45, (4, 7, 23)), ("ordinary", 300, 45, (15, 26, 25)), ("ordinary", 1000, 45, (33, 38, 29)), ("ordinary", 150, 20, (3, 5, 2))):
         for i, d in enumerate(depths):
             add("S2", part="first", wet="moist", dents="two", ground=ground, push_g=push, lean_deg=lean, nr=i + 1, guess=2, mm10=round(d / 3), mm20=round(d / 1.6), mm40=d, going="yes" if d > 20 else "")
+    for i, d in enumerate((3, 6, 5)):
+        add("S2", part="first", wet="moist", dents="two", ground="ordinary", push_g=150, lean_deg=45, turned="wrong", nr=i + 1, guess=0, mm10=1, mm20=2, mm40=d)
+    add("S1", material="salt", tin_l=34, tin_w=22, tin_d=4.5, friction_g=80, shape="scoop", extra="none", nr=6, guess=100, left_out="yes", why_left_out="It touched the wall", spoiled_when="before")
+    add("S1", material="salt", tin_l=34, tin_w=22, tin_d=4.5, friction_g=80, shape="flat", extra="none", nr=6, guess=100, cup_g=95, how="dug", left_out="yes", why_left_out="I forgot to stir", spoiled_when="after")
     for ground, lean, k in (("ordinary", 45, 3), ("ordinary", 20, 1)):
         for i in range(10):
             add("S2", part="repeat", wet="moist", dents="two", ground=ground, push_g=150, lean_deg=lean, nr=i + 1, guess=5, mm10=5, mm20=12, mm40=26 if i < k else 13, going="yes" if i < k else "")

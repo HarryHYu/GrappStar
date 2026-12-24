@@ -44,7 +44,7 @@ time, with one spring in most: BENCH_TEST.md part 2 says what to do when it does
 ## Decisions
 
 1. **The angle is counted on the main shaft** with the six bumps of the main gear, and the speed between two bumps is worked out from current
-   and battery. The draw goes in about 25 small steps; after each the drum winds the loose line in. How wide
+   and battery. The draw goes in 24 small steps; after each the drum winds the loose line in. How wide
    the bumps are at the lever is learned while line is wound in, and kept.
 2. **Number of springs is a setting** (`springs` 0 to 3). With 2 or 3 the firmware expects to feel the springs early in the draw and
    stops when it does not; with 0 or 1 it only counts.

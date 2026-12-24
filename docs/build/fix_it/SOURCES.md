@@ -2,7 +2,7 @@
 
 Made by `build.py`: it looks for the quoted words in the paper and stops when they are gone. Line = line of the text file, page = page of the sheet.
 
-825 pages: 32 choices, 314 questions, 83 red pages, 396 answers. 167 fault buttons.
+972 pages: 38 choices, 345 questions, 86 red pages, 503 answers. 240 fault buttons.
 
 All numbers in these papers are CALCULATED or taken from data sheets unless the paper says measured. Nothing here has been tried on a finished machine.
 
@@ -179,12 +179,19 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | The cup or the thread sticks, or runs away (Kitchen table: what happens?) | `st_th` |
 | The sand is wet (Sand day: what happens?) | `ss_w1` |
 | Locked wheels turn when we pull (Sand day: what happens?) | `ss_l1` |
+| Our wheels turned too slowly, or stopped (Sand day: what happens?) | `ss_slow` |
+| When do the locking pins come out? (Sand day: what happens?) | `ss_pin` |
 | The scale is at its stop number (Sand day: what happens?) | `ss_max` |
 | The big cart tips forward (Sand day: what happens?) | `ss_tip` |
 | The scoop only slides on the sand (Sand day: what happens?) | `ss_sl` |
 | Bambu Studio asks what to do with the file (Printing: what happens?) | `sr_open` |
 | The first layer does not stick (Printing: what happens?) | `sr_lay` |
+| The thin rim lifts from the plate (Printing: what happens?) | `rp_rim` |
+| Loose threads in the air (Printing: what happens?) | `rp_sp` |
 | The tall thin plough fell over (Printing: what happens?) | `sr_fall` |
+| One stick fell over, the others print on (Printing: what happens?) | `rp_skip` |
+| All pieces have a step sideways (Printing: what happens?) | `rp_step` |
+| The point snapped when the rim came off (Printing: what happens?) | `rp_tip` |
 | The thin rim (brim) will not come off (Printing: what happens?) | `sr_brim` |
 | Time or weight is different from the sheet (Printing: what happens?) | `sr_time` |
 | The camera picture is black or there is none (Webcam game: what do you see?) | `sc_no` |
@@ -194,6 +201,72 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | The game says GIVE UP in red (Webcam game: what do you see?) | `sc_gu` |
 | The game says DIGGING IN (Webcam game: what do you see?) | `sc_dig` |
 | The game does not start, only lines of text (Webcam game: what do you see?) | `sc_ck` |
+| Support plastic sits deep in the body (The plastic dart tonight: what is wrong?) | `ev_s1` |
+| The brass insert does not fit (The plastic dart tonight: what is wrong?) | `ev_b1` |
+| A cap, a tongue or another part broke (The plastic dart tonight: what is wrong?) | `ev_k` |
+| Are left and right swapped? (The plastic dart tonight: what is wrong?) | `ev_l1` |
+| The paperclip will not go into the drill (The plastic dart tonight: what is wrong?) | `ev_c1` |
+| The leg jams or will not swing (The plastic dart tonight: what is wrong?) | `ev_g1` |
+| A part stops or is too tight (The plastic dart tonight: what is wrong?) | `ev_t1` |
+| A drill catches at the corner of the body (The plastic dart tonight: what is wrong?) | `ev_e1` |
+| The lid will not go down (The plastic dart tonight: what is wrong?) | `ev_d1` |
+| A round shaft falls out (The plastic dart tonight: what is wrong?) | `ev_r1` |
+| The screw goes no deeper (The small screw: what happens?) | `fs_d1` |
+| The small screw only turns on the spot (The small screw: what happens?) | `fs_sp` |
+| The key does not go over the head of the screw (The small screw: what happens?) | `fs_k` |
+| The key sticks and does not slide off (The small screw: what happens?) | `fs_st` |
+| The line winds round the screw (The small screw: what happens?) | `fs_w` |
+| The screw is very hard to turn (The small screw: what happens?) | `fs_h` |
+| The screw comes out with a light pull (The small screw: what happens?) | `fs_o` |
+| The small screw hit a stone (The small screw: what happens?) | `fs_r` |
+| The screw bends, turns white or snaps (The small screw: what happens?) | `fs_b` |
+| A drill still catches at a corner (The second evening: which answer is not good?) | `e2_co` |
+| The six-sided piece falls out by itself (The second evening: which answer is not good?) | `e2_hx` |
+| A cover or a tray rattles or is stiff (The second evening: which answer is not good?) | `e2_cv` |
+| The arm wobbles too much on its shaft (The second evening: which answer is not good?) | `e2_ar` |
+| The drill comes off when we pull it (The second evening: which answer is not good?) | `e2_dr` |
+| The two drill points are not at the same height (The second evening: which answer is not good?) | `e2_pt` |
+| The whole dart weighs too little (The second evening: which answer is not good?) | `e2_wt` |
+| It cracks when we pull the rope (The second evening: which answer is not good?) | `e2_rp` |
+| Something got warm or smelled (Electronics evening: what do you see?) | `ee_hot` |
+| The computer shows no port for the small board (Electronics evening: what do you see?) | `ee_p1` |
+| Is this the wrong USB cable? (Electronics evening: what do you see?) | `ee_cab` |
+| Only one red lamp lights on the small board (Electronics evening: what do you see?) | `ee_red` |
+| The small board says MISSING or I2C bus stuck (Electronics evening: what do you see?) | `ee_mis` |
+| The meter shows 0 volts (Electronics evening: what do you see?) | `ee_v0` |
+| The meter shows a minus sign (Electronics evening: what do you see?) | `ee_min` |
+| It beeps where it should be silent (Electronics evening: what do you see?) | `ee_be` |
+| It is silent where it should beep (Electronics evening: what do you see?) | `ee_si` |
+| The battery will not charge (Electronics evening: what do you see?) | `sc1` |
+| The small screw does not give 8 volts (Electronics evening: what do you see?) | `ee_8` |
+| 8 volts are there, but the motor stands still (Electronics evening: what do you see?) | `ee_mot` |
+| The motor turns the other way (Electronics evening: what do you see?) | `ee_rev` |
+| The solder is dull, a ball, or comes off (Electronics evening: what do you see?) | `ee_sol` |
+| The fuse in the battery lead is blown (Electronics evening: what do you see?) | `ee_fu` |
+| The window says: no current (Electronics evening: what do you see?) | `ee_nc` |
+| The window says: no turn was counted (Electronics evening: what do you see?) | `ee_nt` |
+| It says too hard, but the motor is free (Electronics evening: what do you see?) | `ee_th` |
+| The motor turns on after I let go (Electronics evening: what do you see?) | `ee_on` |
+| The winch crank got away and spun back (Hand winch on the cart: what happens?) | `wi_go` |
+| The crank or my knuckles hit the sand (Hand winch on the cart: what happens?) | `wi_deep` |
+| How deep may the cart sit in the sand? (Hand winch on the cart: what happens?) | `wi_25` |
+| The scale shows 5 kg (Hand winch on the cart: what happens?) | `wi_5` |
+| I need a break and the line is tight (Hand winch on the cart: what happens?) | `wi_pau` |
+| The pencil snapped or slipped out (Hand winch on the cart: what happens?) | `wi_pen` |
+| The cart tips or a rear wheel lifts (Hand winch on the cart: what happens?) | `wi_tip` |
+| The anchor stick leans or slides (Hand winch on the cart: what happens?) | `wi_anc` |
+| The crank turns but the line does not come in (Hand winch on the cart: what happens?) | `wi_col` |
+| The line will not pull out of the drum (Hand winch on the cart: what happens?) | `wi_free` |
+| The line drags in the sand (Hand winch on the cart: what happens?) | `wi_low` |
+| Line tied to the cart itself, and the cart moves (Hand winch on the cart: what happens?) | `wi_0` |
+| The pen mark on the line comes off the drum (Hand winch on the cart: what happens?) | `wi_mark` |
+| The crank is loose or falls off (Hand winch on the cart: what happens?) | `wi_scr` |
+| Something on the winch or cart turned white or broke (Hand winch on the cart: what happens?) | `wi_wh` |
+| The cart does not come out (Hand winch on the cart: what happens?) | `wi_out` |
+| The crank on the little cart slipped or spins (Danger now) | `wi_s` |
+| What do we do on which morning? (Sand day: what happens?) | `ss_two` |
+| How does the half speed pull go? (Sand day: what happens?) | `ss_half` |
+| The scoop broke (Sand day: what happens?) | `ss_brk` |
 
 ## Page by page
 
@@ -235,9 +308,11 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `ld_in` | Red page: Red bar in, from the left | base/stages/4_launcher/img/4_launcher.md:75 | it slides back 3 mm and its hook sits behind the far wall |
 |  |  | firmware/base/BENCH_TEST.md:65 | Nobody in front, also not with the bar in: |
 | `ld_nobar` | Red page: No bar. No hand goes near the rail | firmware/base/BENCH_TEST.md:60 | No window is free in front of the yoke: nobody goes near.** Do not force the bar, do not turn the crank for it. |
-| `ld_mot` | Question: Does the big motor still work? | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 10 | Try to find the fault. If the motor runs again: bar out, everybody away, shoot. |
+| `ld_mot` | Question: Does the big motor still work? | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 10 | Try to find the fault. If the motor runs again |
 | `ld_motn` | Question: Does the big motor still work? | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 10 | No window is free there: no hand goes near. Everybody out, ask for help in the chat. |
-| `ld_shoot` | Answer: Empty it with one shot, by motor | firmware/base/BENCH_TEST.md:150 | Bar out, area clear, dart or dummy in the launcher and tied to the line. `clear`, `cock`. |
+| `ld_shoot` | Answer: Empty it with one shot, by motor | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 10 | the rover computer is locked, and only its console opens it. Type two lines while the bar is still IN: i looked, the sled is on the gear, the line is soft, then i looked from 2 m, the red bar is in. Then bar out, everybody away, shoot. |
+|  |  | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 10 | Never pull it out: leave it, everybody back, ask for help.) Nothing flew again: no second try with clear and cock. Plug out, wait 2 minutes, then feel the line again first, as in step 2. |
+|  |  | firmware/base/BENCH_TEST.md:150 | Bar out, area clear, dart or dummy in the launcher and tied to the line. `clear`, `cock`. |
 |  |  | docs/build/src/02_safety.md:56 | Never shoot an empty launcher with springs on. |
 |  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:21 | sometimes up to 2 minutes |
 |  |  | docs/safety/TEST_DAY_CARD_HAND.md:23 | The yoke leans on the red bar? Never pull the bar out first. |
@@ -251,7 +326,7 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `ld_hand` | Answer: Empty it with the hand crank. An adult does it | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 10 | push the plain end in with the pliers |
 |  |  | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 10 | Never push on past the stop: behind it are the springs. |
 |  |  | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 10 | Push the crank first until it comes off, keep pushing, then the bar out. |
-|  |  | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 10 | Never bring the handle up again: that locks the drum |
+|  |  | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 11 | Never bring the handle up again: that locks the drum |
 |  |  | docs/safety/EMERGENCY_CARD.md:16 | No free window: no hand goes near, ask for help. |
 |  |  | docs/safety/TEST_DAY_CARD_HAND.md:23 | Push the crank until the yoke comes off the bar, keep |
 | `ask` | Answer: Our papers have no further answer | kedge/pack_v37/KEDGE_v37_after_the_print.pdf page 5 | A photo of every place where something stopped, with a ruler beside the gap. |
@@ -1347,7 +1422,7 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | firmware/dart/BENCH_TEST.md:249 | drags the dart out of its holes instead |
 |  |  | testkit/protocols/T1_drill_bite.md:47 | 5 misses in a row at 300 g in a dug bed: keep the film. |
 | `gbt0` | Answer: One drill, your fingers, a kitchen scale | docs/next_version/drill_bite/BITE_TEST.md:11 | **two = turn right, one = turn left**, seen from the thick end |
-|  |  | docs/next_version/drill_bite/BITE_TEST.md:40 | Never push harder than 1 kg. Not where cables or pipes lie. |
+|  |  | docs/next_version/drill_bite/BITE_TEST.md:39 | Never push harder than 1 kg. Not where cables or pipes lie. |
 |  |  | docs/next_version/drill_bite/BITE_TEST.md:15 | turn slowly, always with the same push, **up to 40 turns** |
 | `gbt1` | Answer: Yes: the drill pulls itself in | docs/report/after_the_drill_test/PLAN_YES.md:7 | **This is your plan if** at **150 g on ordinary ground** at least 2 of 3 tries were a yes |
 | `gbt2` | Answer: Half: the thread works, the push is missing | docs/report/after_the_drill_test/PLAN_HALF.md:9 | The thread works, the push is missing. The dart can give about 160 g on each drill (calculated). |
@@ -1419,12 +1494,12 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `gr2` | Answer: Free it by hand | testkit/protocols/T2_pull_out.md:56 | a frayed rope: photo, repair, start the count again |
 |  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:16 | The rope lies straight, nobody stands on it or in a loop. |
 | `sd_s` | Red page: Before the drill goes into the ground | docs/safety/SMALL_TESTS_CARD.md:5 | An adult knows what lies under the ground, or you do not dig there. |
-|  |  | docs/next_version/drill_bite/BITE_TEST.md:40 | the point is sharp, keep the other hand out of its way. Never push harder than 1 kg. |
+|  |  | docs/next_version/drill_bite/BITE_TEST.md:39 | the point is sharp, keep the other hand out of its way. Never push harder than 1 kg. |
 | `sp_s` | Red page: Cord slack first. Then ask | docs/safety/SMALL_TESTS_CARD.md:39 | Bring your face near only when the cord is slack. |
 |  |  | docs/safety/SMALL_TESTS_CARD.md:6 | Glasses on. Nobody in line with a tight cord. |
 |  |  | docs/safety/SMALL_TESTS_CARD.md:13 | **No nylon, no elastic:** |
 |  |  | docs/safety/SMALL_TESTS_CARD.md:37 | Hang a small towel over the middle of the cord |
-| `ss_s` | Red page: Cord slack first. Then ask | docs/next_version/test_days/SAND_DAY_PLAN.md:48 | **Glasses on, both. Nobody in line with the cord. Never wrap it round a hand. |
+| `ss_s` | Red page: Cord slack first. Then ask | docs/next_version/test_days/SAND_DAY_PLAN.md:50 | **Glasses on, both. Nobody in line with the cord. Never wrap it round a hand. |
 |  |  | docs/safety/SMALL_TESTS_CARD.md:15 | before 10 or after 4 |
 |  |  | docs/safety/SMALL_TESTS_CARD.md:48 | **Confused, or cannot go on: 000** |
 | `sd_dir` | Answer: Look for the small dents on the thick end | docs/next_version/drill_bite/BITE_TEST.md:11 | **two = turn right, one = turn left**, seen from the thick end. No dents to find? Look at the thread, as in the picture. |
@@ -1432,19 +1507,19 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `sd1` | Question: Do you turn it the right way? | docs/next_version/drill_bite/BITE_TEST.md:11 | **two = turn right, one = turn left**, seen from the thick end |
 | `sd2` | Question: Is the point whole and sharp? | docs/report/after_the_drill_test/PLAN_NO.md:7 | Point not broken? Then the other drill, in a second place. |
 | `sd3` | Question: Do you push along the drill, always with the same push? | docs/next_version/drill_bite/BITE_TEST.md:15 | Push along the drill and turn slowly, always with the same push |
-|  |  | docs/next_version/drill_bite/BITE_TEST.md:13 | Close your eyes and try again until you hit it. |
+|  |  | docs/next_version/drill_bite/BITE_TEST.md:13 | Then **300 g**, then **1 kg**. |
 | `sd3n` | Answer: Learn the push first | docs/next_version/drill_bite/BITE_TEST.md:13 | Press the point on it, upright, until it shows **150 g**. Then **300 g**, then **1 kg**. |
 |  |  | docs/next_version/drill_bite/BITE_TEST.md:15 | New spot for every try, 10 cm from the last one. |
 | `sd4` | Question: Is it still under 1 cm deep after 40 turns? | docs/next_version/drill_bite/BITE_TEST.md:19 | **NO** = still under **1 cm** after 40 turns. |
 | `sd4y` | Answer: This is a NO. A NO is a result | docs/next_version/drill_bite/BITE_TEST.md:15 | Write how deep the point is after **10, 20 and 40 turns** |
 |  |  | testkit/tools/enter_words.js:240 | In mm along the drill. Not in at all is 0. |
 |  |  | docs/next_version/drill_bite/BITE_TEST.md:3 | Two teams of sums disagree about the first 2 cm. You decide it. |
-| `sd4n` | Answer: It goes in a little. Write only the mm | docs/next_version/drill_bite/BITE_TEST.md:19 | **YES** = past **2 cm** and still going (then you may stop). |
+| `sd4n` | Answer: It goes in a little. Write only the mm | docs/next_version/drill_bite/BITE_TEST.md:19 | **YES** = past **2 cm** and still going. Go on to 40 turns all the same. |
 |  |  | docs/next_version/drill_bite/BITE_TEST.md:19 | Anything between: only write the mm. |
 | `sd_br` | Answer: Do not go on with a broken point | docs/report/after_the_drill_test/PLAN_NO.md:7 | Point not broken? Then the other drill, in a second place. |
-|  |  | docs/next_version/drill_bite/BITE_TEST.md:40 | Stone hit? Do that try again. |
+|  |  | docs/next_version/drill_bite/BITE_TEST.md:39 | Stone hit? Do that try again. |
 |  |  | docs/next_version/drill_bite/BITE_TEST.md:32 | Point broken? ____ |
-| `sd_cl` | Answer: Clean it before every try | docs/next_version/test_days/REHEARSAL.md:39 | take out and clean 0.7 |
+| `sd_cl` | Answer: Clean it before every try | docs/next_version/test_days/REHEARSAL.md:54 | take out and clean 0.7 |
 |  |  | docs/next_version/drill_bite/BITE_TEST.md:32 | Date, moist or dry: |
 | `sp_t1` | Question: Is it a piece with a thread, a screw? | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:47 | **Sticks and screws.** Push a stick in by hand until it stands upright, then hammer it down to the ring, wood on top. |
 | `sp_t1n` | Answer: A stick is not turned. It is hammered in | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:47 | Push a stick in by hand until it stands upright, then hammer it down to the ring, wood on top. |
@@ -1455,9 +1530,10 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `sp_t3` | Question: Does your thumb go several cm into this ground? | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:37 | \| Only a fingernail marks it, or it is full of stones \| do not test here \| |
 | `sp_t3n` | Answer: Do not test here | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:37 | \| Only a fingernail marks it, or it is full of stones \| do not test here \| |
 |  |  | docs/next_version/test_days/GARDEN_DAY.md:9 | **Water the ground** if it is dry: 10 litres a square metre |
-| `sp_t4` | Answer: Nobody knows why. Stop and write to the chat | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:72 | Stone, or a piece broke: the **whole round** again, new number. Keep both, the film reader decides. |
+| `sp_t4` | Answer: That is a result. It counts | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:72 | Stone, or a piece broke: the **whole round** again, new number. Keep both, the film reader decides. |
+|  |  | docs/next_version/test_days/GARDEN_DAY.md:44 | Never leave a pull out because its number looks odd. |
 | `sp_cord` | Answer: Loop into the groove, then the whole round again | docs/report/paper/ONE_MORNING.md:11 | Cord in the groove, scale flat on the board. Pull **level**, 1 cm every 2 seconds. |
-|  |  | docs/next_version/test_days/GARDEN_DAY.md:44 | Broke, stopped, or perhaps a stone: write it down, photo of the hole, do the whole round again with a new number. **Both rounds go to the reader.** |
+|  |  | docs/next_version/test_days/GARDEN_DAY.md:44 | Broke, stopped (rain), cord slipped off, or perhaps a stone: write that word down, photo of the hole, do the whole round again with a new number. **Both rounds go to the reader.** |
 |  |  | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:80 | when the cord frays |
 | `sp_o1` | Question: Was it all the way in, upright, in fresh ground? | docs/report/paper/ONE_MORNING.md:9 | New ground for every pull, 40 cm from every old hole and footprint. |
 |  |  | docs/report/paper/ONE_MORNING.md:10 | down to its ring |
@@ -1476,7 +1552,7 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:19 | There you **stop pulling**. |
 | `sp_j1` | Question: Hang up a bottle and lift it a little. Does the number fall again? | docs/next_version/test_days/GARDEN_DAY.md:12 | The number must fall again. It stays? Switch the hold function off. |
 |  |  | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:26 | hang up 2 litres of water in a bag, it should show about 2.0 kg |
-| `sp_j1n` | Answer: Switch the hold function off | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:61 | Take them from the film, the scale's hold function often locks too early. |
+| `sp_j1n` | Answer: Switch the hold function off | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:61 | Take them from the film, the scale's hold function can lock too early. |
 |  |  | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:26 | Then lay the scale flat and set it to zero. |
 | `sp_j2` | Question: Do you pull slowly and evenly, one centimetre every two ticks? | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:59 | Slide the scale along the board, **one centimetre every two ticks**. For the ploughs one centimetre every tick. Never jerk. |
 | `sp_j2n` | Answer: Slower, with a ticking clock | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:59 | Turn on a ticking clock app (60 ticks a minute). |
@@ -1518,30 +1594,33 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | docs/next_version/table_test/TABLE_TEST_SHEET.pdf page 1 | Stop when the piece has moved 20 cm, when it runs away, or at 1 kg in the cup. |
 | `ss_w1` | Question: Dig 18 cm deep. Does all the sand run through your fingers? | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:32 | \| Runs through the fingers \| dry sand \| |
 |  |  | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:33 | \| A ball holds together, but falls apart when you poke it. No ribbon when you press it flat \| damp sand \| |
-| `ss_w1y` | Answer: This is dry sand. Go on | docs/next_version/test_days/SAND_DAY_PLAN.md:31 | Loosens the next lane 20 cm deep and smooths it |
+| `ss_w1y` | Answer: This is dry sand. Go on | docs/next_version/test_days/SAND_DAY_PLAN.md:37 | Loosens the next lane 20 cm deep and smooths it |
 |  |  | docs/next_version/which_ground/SAND_DAY.pdf page 1 | Dry since ______ days |
 | `ss_w1n` | Answer: Not today, or in another place | docs/next_version/which_ground/SAND_DAY.pdf page 1 | sand 18 cm deep |
-|  |  | docs/next_version/test_days/SAND_DAY_PLAN.md:14 | Dry sand: no rain for some days. |
-|  |  | docs/next_version/wheel_test/WHEEL_TEST_SHEET.pdf page 2 | Sand: dry / a little damp |
+|  |  | docs/next_version/test_days/SAND_DAY_PLAN.md:20 | Dry sand: no rain for some days. |
+|  |  | docs/next_version/which_ground/SAND_DAY.pdf page 1 | Dry since ______ days |
 | `ss_l1` | Question: Are all four pins in as far as they go, levers up? | docs/next_version/test_cart/BUILD_SHEET.pdf page 1 | Hold the pin with its lever to the middle and push it in as far as it goes. |
 |  |  | docs/next_version/which_ground/SAND_DAY.pdf page 1 | wheels LOCKED (pins in or tied) |
 | `ss_l1n` | Answer: Pins in, levers up. The whole round again | docs/next_version/test_cart/BUILD_SHEET.pdf page 1 | Turn the lever up. The pin now cannot fall out. |
-|  |  | docs/next_version/test_days/SAND_DAY_PLAN.md:47 | the whole round again |
+|  |  | docs/next_version/test_days/SAND_DAY_PLAN.md:49 | the whole round again |
 | `ss_l2` | Question: Does the rim move only 2 to 3 mm to and fro? | docs/next_version/test_cart/README.md:52 | a locked wheel moves 2 to 3 mm at its rim before it holds |
 |  |  | docs/next_version/test_cart/BUILD_SHEET.pdf page 1 | A locked wheel will probably still wiggle a little, that does no harm. |
 | `ss_l2y` | Answer: This is normal. The pull counts | docs/next_version/test_cart/BUILD_SHEET.pdf page 1 | A locked wheel will probably still wiggle a little, that does no harm. |
 | `ss_l2n` | Answer: The pin is not all the way in, or it is damaged | docs/next_version/test_cart/README.md:42 | \| Locking pin, pull of 70 N held by **one** wheel \| 8.1 MPa \| 6 \| |
 |  |  | docs/next_version/test_cart/README.md:55 | The rounded sides of pins and axles print a little rough. Scrape them if they do not go in. |
 |  |  | docs/next_version/which_ground/SAND_DAY.pdf page 1 | Another cart: cord to tie them |
-| `ss_max` | Answer: Stop. That is a result: write limit | docs/next_version/test_days/SAND_DAY_PLAN.md:45 | **One pull: cart at 15 kg, but 6 kg with turned wheels (the helper is near), scoop at 7 kg,** |
+| `ss_slow` | Answer: Write slow beside the number | docs/next_version/test_days/SAND_DAY_PLAN.md:43 | **Turn the wheels a little faster than you pull:** |
+|  |  | docs/next_version/which_ground/SAND_DAY.pdf page 1 | the sticks from 10 to 2 o'clock |
+| `ss_pin` | Answer: Pins in while you dig, always | docs/next_version/test_days/SAND_DAY_PLAN.md:43 | **All pins in while you dig,** also for "free": only then pull them out. |
+| `ss_max` | Answer: Stop. That is a result: write limit | docs/next_version/test_days/SAND_DAY_PLAN.md:47 | **One pull: cart at 15 kg, but 6 kg with turned wheels or half speed (the helper is near), scoop at 7 kg,** |
 |  |  | docs/safety/SMALL_TESTS_CARD.md:30 | hard ground **3.5, 5.5, 9 kg**. In sand: 2 kg cart **6 kg**, 5 kg cart **15 kg** |
 |  |  | docs/safety/SMALL_TESTS_CARD.md:7 | Stopping is a result. |
 | `ss_tip` | Answer: Stop the pull. Is it dug in deep enough? | docs/next_version/test_cart/BUILD_SHEET.pdf page 1 | on hard ground at 3.5 kg (2 kg cart), 5.5 (3 kg), 9 (5 kg). The 2 kg cart in sand: 6 kg. |
 |  |  | docs/next_version/test_cart/BUILD_SHEET.pdf page 1 | Tie the cord into the hole under the front edge. Pull level. |
-|  |  | docs/next_version/wheel_test/WHEEL_TEST_SHEET.pdf page 2 | or when the rear wheels lift |
-| `ss_sl` | Answer: It slides: write 0. That is a result | docs/next_version/test_days/SAND_DAY_PLAN.md:41 | It only slides: 0. |
-|  |  | docs/next_version/test_days/SAND_DAY_PLAN.md:8 | file both front edges thin from below. Tape on coins: 10 g near the nose, 5 g on each side of the line end |
-|  |  | docs/next_version/test_days/SAND_DAY_PLAN.md:48 | Never drop or throw the scoop |
+|  |  | docs/next_version/which_ground/SAND_DAY.pdf page 1 | or when the rear wheels lift |
+| `ss_sl` | Answer: It slides: write 0. That is a result | docs/next_version/test_days/SAND_DAY_PLAN.md:43 | It only slides: 0. |
+|  |  | docs/next_version/test_days/SAND_DAY_PLAN.md:13 | file both front edges thin from below. Tape on coins: 10 g near the nose, 5 g on each side of the line end |
+|  |  | docs/next_version/test_days/SAND_DAY_PLAN.md:50 | Never drop or throw the scoop |
 | `sr_open` | Answer: Choose Open as project | base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf page 1 | Never "Import geometry only": that throws the settings away. |
 |  |  | base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf page 1 | Do not press Arrange or Auto orient, do not sync the filaments. |
 |  |  | base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf page 1 | The PLA roll says Bambu PLA Basic? |
@@ -1552,7 +1631,7 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `sr_lay2` | Answer: Look at roll, plate and nozzle | base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf page 1 | It must feed the main nozzle. |
 |  |  | base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf page 1 | Textured PEI Plate, or yours |
 |  |  | base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf page 1 | The roll must be dry. |
-| `sr_fall` | Question: Are the other pieces on the plate good? | docs/next_version/faster_print/PRINT_THESE_NEXT.pdf page 2 | The screws stand straight, no layer |
+| `sr_fall` | Question: Are the other pieces on the plate good? | docs/next_version/faster_print/PRINT_THESE_NEXT.pdf page 2 | All stand straight, no layer splits |
 | `sr_fall1` | Answer: Keep them. You do not need the plough yet | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:71 | **Later, rounds 26 to 30 or more:** plate and ploughs, best in sand. |
 |  |  | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:15 | **brim 5 mm**, **no supports** |
 |  |  | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:16 | Never mix the two in one test. |
@@ -1561,10 +1640,12 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:15 | **brim 5 mm** |
 |  |  | base/print_sets/BOOK_1_launcher_by_hand.pdf page 8 | Wash the plate |
 | `sr_brim` | Answer: Cut it, do not tear it | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:18 | Cut off the brim, and the thin foot under the folded plough. |
+|  |  | docs/next_version/faster_print/print_these_next/00_READ_THIS_FIRST.pdf page 3 | Hold the thick end, never the thread. |
 |  |  | docs/build/START_HERE.md:56 | with a sharp knife |
-|  |  | docs/next_version/test_days/SAND_DAY_PLAN.md:8 | file both front edges thin from below |
+|  |  | docs/next_version/test_days/SAND_DAY_PLAN.md:13 | file both front edges thin from below |
 | `sr_time` | Question: Is it more than a quarter away from the sheet? | docs/next_version/faster_print/PRINT_THESE_NEXT.pdf page 2 | Time or grams more than a quarter off? Stop, send a photo. |
-|  |  | docs/next_version/faster_print/PRINT_THESE_NEXT.pdf page 1 | about 5.6 hours, 205 g of PLA |
+|  |  | docs/next_version/faster_print/PRINT_THESE_NEXT.pdf page 1 | about 2.9 hours, 110 g of PLA |
+|  |  | docs/next_version/faster_print/PRINT_THESE_NEXT.pdf page 2 | 176 minutes (2 h 56), 95 g, PLA |
 |  |  | docs/next_version/faster_print/PRINT_THESE_NEXT.pdf page 2 | up to a third less time, the same grams |
 | `sr_timey` | Answer: Do not print yet | base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf page 1 | If not: close without saving, open the file again. |
 |  |  | docs/next_version/faster_print/PRINT_THESE_NEXT.pdf page 2 | Time or grams more than a quarter off? Stop, send a photo. |
@@ -1595,4 +1676,283 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | jetson_smart/DESK_PLAN.md:42 | type it on the Jetson's own screen, not over ssh |
 |  |  | jetson_smart/start.py:1 | start.py demo     (or: check) |
 | `sc_end` | Answer: Photo of the screen. Enough for today | docs/build/ELECTRONICS_BENCH.pdf page 2 | Or when the same fault comes back three times: photo of the |
-|  |  | jetson_smart/smart_rover/__main__.py:85 | smart_rover_problem.txt |
+|  |  | jetson_smart/smart_rover/__main__.py:88 | smart_rover_problem.txt |
+| `ev_s1` | Question: Can you see the floor of the deep square hole near the nose? | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 1 | the deep hole goes 38 mm down |
+|  |  | docs/build/dart_one_evening/REHEARSAL.md:12 | Support sits 38 mm deep in a hole of 15 x 19 mm and 27 mm deep in each drill |
+| `ev_s1n` | Answer: Pull it out in small pieces | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 1 | Glasses on. Pull all support out of the orange |
+|  |  | docs/build/START_HERE.md:54 | Pull sideways, in small pieces, never lever against a thin wall. |
+| `ev_s2` | Question: Are the undersides of the long lips smooth? | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 1 | and scrape under the long lips |
+| `ev_s2n` | Answer: Scrape along the lips | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 1 | and scrape under the long lips |
+|  |  | kedge/pack_v37/KEDGE_v37_after_the_print.pdf page 5 | scrape along them, do not lever |
+| `ev_s2y` | Answer: It is clean. Go on with step 2 | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 1 | Clean |
+| `ev_s3` | Answer: Leave that place. Build what works | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 1 | leave it out: the arms still work, leave the leg off |
+|  |  | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 1 | One drill or one arm |
+| `ev_b1` | Question: Put a cold insert on the ruler. Is it about 4 mm wide? | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 1 | Ruler first: about 4 mm wide, melt five in at |
+|  |  | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 1 | undone: melted brass, filed corners |
+| `ev_b1n` | Answer: Melt none in. Use tape tonight | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 1 | about 5 mm wide, melt none and use |
+|  |  | kedge/pack_v38/KEDGE_round10_run_sheet.pdf page 2 | insert melted into a 4 mm hole can split the part |
+| `ev_b2` | Question: Is the iron at 220 °C and does the insert stand straight on its hole? | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 1 | 220 °C |
+| `ev_b2n` | Answer: 220 °C, straight, almost no force | kedge/pack_v38/img/KEDGE_round10_build_in_pictures.md:70 | soldering iron at 220 C (280 C for the black parts of the third build) |
+|  |  | kedge/pack_v38/img/KEDGE_round10_build_in_pictures.md:70 | hold something flat and metal on it for 10 seconds |
+| `ev_b3` | Answer: Now look how it sits | kedge/pack_v38/img/KEDGE_round10_build_in_pictures.md:62 | That is 2 mm deeper than the outside of the body. |
+| `ev_k1` | Answer: Tape over the lid, build on | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 1 | tape over the lid, build on |
+|  |  | kedge/pack_v37/KEDGE_v37_after_the_print.pdf page 5 | If something snaps, keep the piece and photograph the broken face. |
+| `ev_k2` | Answer: Leave both trays out tonight | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 1 | leave both trays out tonight, nothing else needs them |
+|  |  | kedge/pack_v37/KEDGE_v37_after_the_print.pdf page 5 | If something snaps, keep the piece and photograph the broken face. |
+| `ev_k3` | Answer: Tape over that side | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 1 | tape over that side: arm and leg still |
+|  |  | kedge/pack_v37/KEDGE_v37_after_the_print.pdf page 5 | If something snaps, keep the piece and photograph the broken face. |
+| `ev_k4` | Answer: Take a spare. The plate has two | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 1 | the plate has two spares |
+|  |  | docs/build/dart_one_evening/REHEARSAL.md:17 | the two round shafts, the six-sided pieces |
+| `ev_k5` | Answer: Build and swing everything else | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 1 | everything else can be built and swung |
+|  |  | kedge/pack_v37/KEDGE_v37_after_the_print.pdf page 5 | If something snaps, keep the piece and photograph the broken face. |
+| `ev_k6` | Answer: Build the other side and the leg | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 1 | build the other side and the leg. The good drill can still |
+|  |  | kedge/pack_v37/KEDGE_v37_after_the_print.pdf page 5 | If something snaps, keep the piece and photograph the broken face. |
+| `ev_k7` | Answer: Leave it out | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 1 | leave it out, the rest holds without it |
+|  |  | kedge/pack_v37/KEDGE_v37_after_the_print.pdf page 5 | If something snaps, keep the piece and photograph the broken face. |
+| `ev_k8` | Answer: Leave the holder out, and the leg off | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 1 | leave it out: the arms still work, leave the leg off |
+|  |  | kedge/pack_v37/KEDGE_v37_after_the_print.pdf page 5 | If something snaps, keep the piece and photograph the broken face. |
+| `ev_k9` | Answer: No spare. Build the other side | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 1 | no spare. Build the other side |
+|  |  | docs/build/dart_one_evening/REHEARSAL.md:17 | the two round shafts, the six-sided pieces |
+| `ev_k0` | Answer: Stop for tonight | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 1 | stop. Photo of the broken face, keep the piece |
+| `ev_l1` | Question: Do the drill with ONE small dent and the arm L sit on YOUR left, when the nose points at you? | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 1 | One small dent on the drill = left, two = right. Left is on YOUR left when the nose points at |
+| `ev_l1y` | Answer: Right. Nothing is swapped | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 1 | First: write L and R on drills, arms and caps. |
+| `ev_l1n` | Answer: Swap them now. It is easy tonight | docs/build/dart_one_evening/REHEARSAL.md:13 | drills and arms swapped: the threads turn the wrong way |
+|  |  | docs/build/dart_one_evening/REHEARSAL.md:17 | **The same and may be swapped:** the two round shafts, the six-sided pieces. |
+| `ev_c1` | Question: Is the drill pushed all the way onto its arm? | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 1 | Drill onto its arm until it stops, then push the |
+| `ev_c1n` | Answer: First the drill, then the wire | docs/build/dart_one_evening/REHEARSAL.md:12 | 27 mm deep in each drill |
+|  |  | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 1 | Drill onto its arm until it stops, then push the |
+| `ev_c2` | Question: Does the wire go in about 10 mm and then stop? | kedge/pack_v38/img/KEDGE_round10_build_in_pictures.md:154 | If it stops after 10 mm: |
+| `ev_c3` | Answer: Clean the small hole | kedge/pack_v38/img/KEDGE_round10_build_in_pictures.md:154 | If it stops after 10 mm: |
+|  |  | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 1 | must turn, but not come off |
+| `ev_g1` | Question: Did you lay the leg in from above, its two ears in the gaps at the front? | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 1 | Lay it down from above. |
+|  |  | kedge/pack_v38/img/KEDGE_round10_build_in_pictures.md:212 | the two ears into the gaps at the front |
+| `ev_g1n` | Answer: Caps off, leg out, once more | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 1 | Lay it down from above. |
+|  |  | kedge/pack_v38/img/KEDGE_round10_build_in_pictures.md:212 | the two ears into the gaps at the front |
+| `ev_g2` | Question: Did both six-sided pieces go in with a firm thumb push? | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 1 | sided piece through the leg with a screw as |
+|  |  | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 1 | six-sided piece in the leg, arm on its |
+| `ev_g2n` | Answer: Scrape the hole, file the piece | kedge/pack_v37/KEDGE_v37_after_the_print.pdf page 5 | firm thumb push |
+| `ev_g3` | Question: Take both caps off. Does the leg swing freely now? | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 1 | over the nose and back. |
+| `ev_g3y` | Answer: A cap presses on it | kedge/pack_v38/img/KEDGE_round10_build_in_pictures.md:62 | That is 2 mm deeper than the outside of the body. |
+|  |  | docs/build/dart_one_evening/REHEARSAL.md:21 | feet of the caps |
+| `ev_g3n` | Answer: Find the shiny spot, file only there | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 1 | find the shiny spot, file there |
+|  |  | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 1 | everything else can be built and swung |
+|  |  | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 1 | swing arms or leg by hand, that breaks the gears |
+| `ev_t1` | Question: Is it the upper tray, right at the end of its way? | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 1 | then the upper one, which jams at the |
+| `ev_t1y` | Answer: That is right | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 1 | That is right. |
+| `ev_t2` | Answer: Out again. File the shiny spot | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 1 | Thumbs only, never a hammer. It stops? Out again, |
+|  |  | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 1 | six-sided piece in the leg, arm on its |
+| `ev_e1` | Answer: Mark the spot, file the corner to a slope | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 1 | drill a little, swing again: where the thread |
+|  |  | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 1 | undone: melted brass, filed corners |
+| `ev_d1` | Answer: Turn the round shafts: flat side up | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 1 | Then a round shaft does not have its flat side |
+|  |  | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 1 | Straight down, then 4 mm forward; it stops? |
+| `ev_r1` | Answer: Normal until lid and caps are on | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 1 | 33 mm wide, to 10 mm thick: they stand in for the motors |
+|  |  | docs/build/dart_one_evening/REHEARSAL.md:19 | the shafts until the caps are on |
+| `fs_s` | Red page: Hands off the line first. Then ask | docs/next_version/set_before/machine/FIRST_HOUR.md:11 | An adult is there. Ask first: no cable or pipe under that spot. Nobody in line with the pull. **Stop at 3 kg:** the plastic can snap. |
+| `fs_d1` | Question: Did it stand still for two whole turns, with the push of this try? | docs/next_version/set_before/machine/FIRST_HOUR.md:18 | **Stop when it goes no deeper** in two turns, or when it is all the way in. |
+| `fs_dn` | Answer: Learn the push once more, then go on | docs/next_version/set_before/machine/FIRST_HOUR.md:13 | Do it again before each try. **Never press harder to get it in.** |
+| `fs_d2` | Answer: This is what we expect. Measure the depth | docs/next_version/set_before/machine/FIRST_HOUR.md:5 | 0.6 kg goes 2.4 cm deep, 0.9 kg 3.6 cm, 1.5 kg 5.2 cm |
+|  |  | docs/next_version/set_before/machine/FIRST_HOUR.md:21 | **Pull at the depth it reached.** Scale into the line, level, slowly. |
+| `fs_sp` | Answer: That is a result. It counts | docs/next_version/set_before/machine/FIRST_HOUR.md:18 | **Stop when it goes no deeper** in two turns |
+|  |  | docs/next_version/set_before/machine/FIRST_HOUR.md:15 | Every stick is one try, in that order, and stays in the table. |
+| `fs_k` | Answer: Scrape the roof of the slot flat | docs/next_version/set_before/machine/FIRST_HOUR.md:7 | If not, scrape the roof of the slot flat with a knife. |
+|  |  | docs/next_version/set_before/machine/FIRST_HOUR.md:7 | Break the thin stand off the screw, file the point sharp. |
+| `fs_st` | Answer: Write stuck. That is a result | docs/next_version/set_before/machine/FIRST_HOUR.md:20 | **Let go:** pull the key gently toward its open side. Does it slide off by itself? |
+|  |  | docs/next_version/set_before/machine/FIRST_HOUR.md:54 | The key sticks or the line winds up more than once in 12 |
+| `fs_w` | Answer: Write wound up. Then make the loop looser | docs/next_version/set_before/machine/FIRST_HOUR.md:17 | a loop that turns easily but cannot slip over the head. Let the rest lie loose on the ground |
+|  |  | docs/next_version/set_before/machine/FIRST_HOUR.md:15 | stays in the table |
+| `fs_h` | Answer: Measure it: 200 g is the limit | docs/next_version/set_before/machine/FIRST_HOUR.md:19 | Hook the luggage scale into the hole at **one end** of the key, square to it. |
+|  |  | docs/next_version/set_before/machine/FIRST_HOUR.md:19 | **200 g is the limit:** |
+|  |  | docs/next_version/set_before/machine/FIRST_HOUR.md:55 | It needs more than 200 g to turn |
+| `fs_o` | Answer: Write the highest kg, also when it is small | docs/next_version/set_before/machine/FIRST_HOUR.md:5 | At 0.9 kg only about 1 of 10 holds 2.5 kg. |
+|  |  | docs/next_version/set_before/machine/FIRST_HOUR.md:45 | **Needed pull: 2.5 kg for a 3 kg rover, 1.8 kg for a 2 kg rover.** |
+|  |  | docs/next_version/set_before/machine/FIRST_HOUR.md:5 | **With the hole:** nearly all the way in, and about 7 of 10 hold it. |
+| `fs_r` | Question: Are you sure that it is a stone or a root? | docs/safety/SMALL_TESTS_CARD.md:47 | **You hit something that is not a stone:** let go |
+| `fs_ry` | Answer: It counts as it is. Write stone beside it | docs/next_version/set_before/machine/FIRST_HOUR.md:15 | A stone counts as it is: the rover would have met it too. |
+|  |  | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:72 | Stone, or a piece broke: the **whole round** again, new number. |
+| `fs_b` | Answer: Stop. Do not pull this screw again | docs/next_version/set_before/machine/FIRST_HOUR.md:21 | At 3 kg stop and write "3+". |
+|  |  | docs/next_version/set_before/machine/FIRST_HOUR.md:7 | `FIRST_HOUR_plate_PLA.3mf`, 46 minutes, 21 g |
+| `rp_rim` | Question: Is it still in the first 20 minutes? | docs/next_version/faster_print/print_these_next/00_READ_THIS_FIRST.pdf page 3 | Look three times: after 20 minutes, after 1 hour, at the end (2 h 50). |
+| `rp_rim1` | Answer: Stop, wash the plate, start again | docs/next_version/faster_print/print_these_next/00_READ_THIS_FIRST.pdf page 3 | wash the plate with dish |
+|  |  | docs/next_version/faster_print/print_these_next/00_READ_THIS_FIRST.pdf page 3 | soap, dry it, start again. |
+| `rp_rim2` | Question: Does the piece still stand firm? | docs/next_version/faster_print/print_these_next/00_READ_THIS_FIRST.pdf page 3 | The piece stands firm? Let it run. |
+| `rp_rim3` | Answer: Let it run | docs/next_version/faster_print/print_these_next/00_READ_THIS_FIRST.pdf page 3 | The piece stands firm? Let it run. |
+|  |  | docs/next_version/faster_print/print_these_next/00_READ_THIS_FIRST.pdf page 3 | A foot that is a little bent is fine. |
+| `rp_skip` | Answer: Skip this one piece, the others go on | docs/next_version/faster_print/print_these_next/00_READ_THIS_FIRST.pdf page 3 | Skip means: stop one piece, the others go on. Look for "Skip Objects" on the printer's screen or in the phone app. |
+|  |  | docs/next_version/faster_print/print_these_next/00_READ_THIS_FIRST.pdf page 3 | Print only what is missing: open the file again, click each piece you do not need, press Delete, slice. |
+|  |  | docs/next_version/faster_print/print_these_next/00_READ_THIS_FIRST.pdf page 3 | The first garden day does not need any of them. |
+| `rp_sp` | Question: Do the threads come from one piece only? | docs/next_version/faster_print/print_these_next/00_READ_THIS_FIRST.pdf page 3 | tweezers, the nozzle is very hot. |
+|  |  | docs/next_version/faster_print/print_these_next/00_READ_THIS_FIRST.pdf page 3 | Fine hairs on the soft |
+| `rp_sp1` | Answer: Threads out with tweezers, skip that piece | docs/next_version/faster_print/print_these_next/00_READ_THIS_FIRST.pdf page 3 | Pieces without threads are good. |
+| `rp_sp2` | Answer: Stop the print | docs/next_version/faster_print/print_these_next/00_READ_THIS_FIRST.pdf page 3 | clean the plate, start |
+|  |  | docs/next_version/faster_print/print_these_next/00_READ_THIS_FIRST.pdf page 3 | The small plate is whole after 45 |
+|  |  | docs/next_version/faster_print/print_these_next/00_READ_THIS_FIRST.pdf page 3 | a print that stops before leaves nothing whole |
+| `rp_step` | Answer: Stop. Those pieces are weak at the step | docs/next_version/faster_print/print_these_next/00_READ_THIS_FIRST.pdf page 3 | Do not pull a stick or screw with a step: it is weak |
+|  |  | docs/next_version/faster_print/print_these_next/00_READ_THIS_FIRST.pdf page 3 | Stop, start again. Nothing is whole yet. |
+| `rp_tip` | Question: Is only the very tip gone? | docs/next_version/faster_print/print_these_next/00_READ_THIS_FIRST.pdf page 3 | Only the tip gone? |
+| `rp_tip1` | Answer: File it sharp and write it down | docs/next_version/faster_print/print_these_next/00_READ_THIS_FIRST.pdf page 3 | sharp and write it down. |
+|  |  | docs/next_version/faster_print/print_these_next/00_READ_THIS_FIRST.pdf page 3 | Hold the thick end, never the thread. |
+| `rp_tip2` | Answer: Print that one again | docs/next_version/faster_print/print_these_next/00_READ_THIS_FIRST.pdf page 3 | Broken in the thread? Print |
+|  |  | docs/next_version/faster_print/print_these_next/00_READ_THIS_FIRST.pdf page 3 | One piece of 01a takes 1 h to 1 h |
+| `e2_co` | Answer: Count it. Four times on each side | docs/build/dart_one_evening/SECOND_EVENING.pdf page 1 | never catches |
+|  |  | docs/build/dart_one_evening/SECOND_EVENING.pdf page 1 | important ones first. Tired after number 5? Stop there and send it. A bad answer is a good one: it costs a line in the drawing |
+| `e2_hx` | Answer: Write falls out. The hole gets smaller in the drawing | docs/build/dart_one_evening/SECOND_EVENING.pdf page 1 | falls out by itself |
+|  |  | docs/build/dart_one_evening/SECOND_EVENING.pdf page 1 | firm thumb push |
+| `e2_cv` | Answer: Write how it felt. Take nothing apart for it | docs/build/dart_one_evening/SECOND_EVENING.pdf page 1 | not take the dart apart for this. |
+|  |  | docs/build/dart_one_evening/SECOND_EVENING.pdf page 1 | stiff in the middle |
+| `e2_ar` | Answer: Measure how far the point goes | docs/build/dart_one_evening/SECOND_EVENING.pdf page 1 | about 4 mm, swings |
+|  |  | docs/build/dart_one_evening/SECOND_EVENING.pdf page 1 | over 8: tighter hole. |
+| `e2_dr` | Answer: Stop. Write at how many kg | docs/build/dart_one_evening/SECOND_EVENING.pdf page 1 | white line |
+|  |  | docs/build/dart_one_evening/SECOND_EVENING.pdf page 1 | came off at ___ kg |
+| `e2_pt` | Answer: Measure both again, tail held down | docs/build/dart_one_evening/SECOND_EVENING.pdf page 1 | 46 mm (43 to 49) |
+|  |  | docs/build/dart_one_evening/SECOND_EVENING.pdf page 1 | both the same |
+| `e2_wt` | Answer: Was it printed 100 % full? | docs/build/dart_one_evening/SECOND_EVENING.pdf page 1 | about 125 g (115 to |
+|  |  | docs/build/dart_one_evening/SECOND_EVENING.pdf page 1 | under 110 g: gaps |
+| `e2_rp` | Answer: Stop at once. Write the kg | docs/build/dart_one_evening/SECOND_EVENING.pdf page 1 | back, slowly to 4 kg, not more. |
+|  |  | docs/build/dart_one_evening/SECOND_EVENING.pdf page 1 | thicker post for the rope |
+| `ee_s` | Red page: Battery out first. Then the USB cable | docs/build/ELECTRONICS_BENCH.pdf page 4 | Stop at once, battery out, when it smells or smokes |
+|  |  | firmware/set_before/EVENING_D.pdf page 1 | Battery out first, then USB. |
+| `ee_hot` | Question: Was it the big flat battery that got warm or thick? | docs/build/ELECTRONICS_BENCH.pdf page 4 | or when the battery is warm or puffed up. Puffed up: outside, on stone, tell the adult. |
+| `ee_hotb` | Answer: Outside, on stone. Tell the adult | docs/build/ELECTRONICS_BENCH.pdf page 4 | Puffed up: outside, on stone, tell the adult. |
+|  |  | docs/safety/BATTERY_CARD.md:43 | Do not charge it and do not use it. |
+|  |  | docs/safety/BATTERY_CARD.md:44 | Do not touch it. Everybody out, close the door, call 000. |
+| `ee_hotn` | Answer: Let it get cold. Find it before any power | docs/build/ELECTRONICS_BENCH.pdf page 4 | Stop at once, battery out, when it smells or smokes, when the converter is too hot to touch |
+|  |  | firmware/set_before/EVENING_D.pdf page 1 | Battery out at once when it smells, when the motor or the driver gets too hot to touch |
+| `ee_cab` | Answer: Try it with a phone | docs/build/ELECTRONICS_BUILD.md:805 | charge-only cable; XIAO not in boot mode |
+|  |  | docs/build/ELECTRONICS_BENCH.pdf page 3 | USB-C cable that carries |
+| `ee_p1` | Question: Did you test this cable with a phone? | docs/build/ELECTRONICS_BUILD.md:805 | charge-only cable; XIAO not in boot mode |
+|  |  | docs/build/ELECTRONICS_BENCH.pdf page 3 | USB-C cable that carries |
+| `ee_p2` | Question: Hold B, tap R, let go of B. Is there a port now? | firmware/dart/README.md:26 | No port, or an error: hold the tiny **B** button on the XIAO, tap **R**, let go of B |
+|  |  | docs/build/ELECTRONICS_BENCH.pdf page 3 | ls /dev/ttyACM* |
+| `ee_p2y` | Answer: Good. Load the program now | firmware/dart/README.md:26 | upload again, then tap R once |
+|  |  | docs/build/ELECTRONICS_BENCH.pdf page 3 | Good: Hard resetting via RTS pin. |
+| `ee_p2n` | Answer: Another socket, another board, another computer | firmware/dart/README.md:60 | another cable or socket |
+| `ee_red` | Answer: A lamp only says: there is power | firmware/set_before/EVENING_D.pdf page 1 | 5V and 3V3 of the XIAO stay empty. |
+| `ee_mis` | Answer: Right for a bare board | docs/build/ELECTRONICS_BENCH.pdf page 3 | Right for a bare board: it looks for its sensors |
+|  |  | docs/build/ELECTRONICS_BENCH.pdf page 3 | INA219 MISSING, BNO085 MISSING (the two sensors, right tonight) |
+| `ee_v0` | Question: Is the meter set to volts, with the red wire in the socket marked V? | docs/build/ELECTRONICS_BENCH.pdf page 4 | Meter on volts, red on E, black on F, nothing else there. |
+| `ee_v0n` | Answer: Set the meter first | docs/build/ELECTRONICS_BENCH.pdf page 4 | Meter on volts, red on E, black on F, nothing else there. |
+|  |  | docs/build/ELECTRONICS_BUILD.md:181 | volts chosen; one try on a loose battery |
+| `ee_v1` | Question: Clip the meter to A and B, battery in, read, battery out. Does it show 11 to 12.6? | docs/build/ELECTRONICS_BENCH.pdf page 4 | clip the meter to A and B, battery in, read, battery out. |
+|  |  | docs/build/ELECTRONICS_BENCH.pdf page 4 | 11.1 to 12.6, no |
+| `ee_v1y` | Answer: Then it is a joint at the small board | docs/build/ELECTRONICS_BENCH.pdf page 4 | 11 to 12? Then it is a joint at the converter. |
+|  |  | docs/build/ELECTRONICS_BENCH.pdf page 4 | Read the printed names, on your board they can sit in other corners than in the |
+| `ee_v1n` | Answer: A clip slipped, or the fuse is gone | docs/build/ELECTRONICS_BENCH.pdf page 4 | Nothing? A clip has slipped, or the fuse is gone |
+| `ee_min` | Answer: Red and black are swapped somewhere | docs/build/ELECTRONICS_BENCH.pdf page 4 | red and black are swapped somewhere. Follow each wire with the finger, A to E, B to F. |
+|  |  | docs/build/ELECTRONICS_BENCH.pdf page 4 | minus sign: the lead is turned |
+| `ee_be` | Question: All power out. Is it one short chirp and then silence? | docs/build/ELECTRONICS_BENCH.pdf page 4 | silent, or one short |
+|  |  | docs/build/ELECTRONICS_BENCH.pdf page 4 | a steady beep: solder touches |
+| `ee_bey` | Answer: That is right | docs/build/ELECTRONICS_BENCH.pdf page 4 | silent, or one short |
+| `ee_ben` | Answer: Something touches. No power until it is silent | docs/build/ELECTRONICS_BENCH.pdf page 4 | a steady beep: solder touches |
+|  |  | docs/build/ELECTRONICS_BENCH.pdf page 4 | where it should not |
+| `ee_si` | Answer: The joint is not through. Heat it again | docs/build/ELECTRONICS_BENCH.pdf page 4 | silent: joint not through, heat it |
+|  |  | docs/build/ELECTRONICS_BENCH.pdf page 4 | Iron on wire and ring, count 1, solder in, count 2, solder away, iron away. |
+| `ee_sol` | Answer: Good is shiny, like a small cone | docs/build/ELECTRONICS_BENCH.pdf page 4 | Good: shiny, like a small cone. Dull or like |
+|  |  | docs/build/ELECTRONICS_BENCH.pdf page 4 | Under 3 seconds each. Pull gently on each wire. |
+| `ee_8` | Question: Does the number change while you turn the small screw? | docs/build/ELECTRONICS_BENCH.pdf page 4 | Turn the small screw slowly until the meter says 8.0. It can take many turns, mostly to the left. |
+| `ee_8y` | Answer: Go on slowly to 8.0 | docs/build/ELECTRONICS_BENCH.pdf page 4 | Battery out. Write 8.0 V on tape and stick it on. |
+| `ee_8n` | Answer: Battery out. Do not use it above 10 volts | docs/build/ELECTRONICS_BENCH.pdf page 4 | when the meter will not go below |
+|  |  | docs/build/ELECTRONICS_BENCH.pdf page 4 | 10 V at E and F |
+| `ee_mot` | Question: Battery out, motor off the clips. Tips on its two tabs, meter on ohms: about 20 to 60? | docs/build/ELECTRONICS_BENCH.pdf page 4 | about 20 to 60 |
+|  |  | docs/build/ELECTRONICS_BENCH.pdf page 4 | are the clips on bare metal of the tabs? Ohms again (step 3). |
+| `ee_moty` | Answer: The motor is good. It is a clip | docs/build/ELECTRONICS_BENCH.pdf page 4 | Fingers away. Battery |
+|  |  | docs/build/ELECTRONICS_BENCH.pdf page 4 | in for one second, out. Good: the shaft turns slowly. |
+| `ee_motn` | Answer: Take another spare motor | docs/build/ELECTRONICS_BENCH.pdf page 4 | 0.0, or OL: another motor |
+|  |  | docs/build/ELECTRONICS_BENCH.pdf page 4 | Still nothing: another spare motor. |
+| `ee_rev` | Answer: Swap two wires. That is all | docs/build/ELECTRONICS_BENCH.pdf page 4 | Swap the two clips, again one second: it turns the other way. |
+|  |  | firmware/set_before/EVENING_D.pdf page 1 | other way round: battery out, swap wires 6 and 7. |
+| `ee_fu` | Answer: First find the short, then a new fuse | docs/build/ELECTRONICS_BENCH.pdf page 4 | (find the short before a new one goes in) |
+|  |  | firmware/base/BENCH_TEST.md:160 | never fit a bigger fuse |
+| `ee_nc` | Answer: Battery out. Three places to look | firmware/set_before/EVENING_D.pdf page 1 | battery empty, a clip off, wire 6 or 7 off, or the cut at AISEN is missing |
+|  |  | firmware/set_before/EVENING_D.pdf page 1 | 0.0: cut forgotten. OL: wire 8 is |
+| `ee_nt` | Answer: Bend the two spring wires and rub them bright | firmware/set_before/EVENING_D.pdf page 1 | spring wires do not touch, or are dirty: rub them bright |
+|  |  | firmware/set_before/EVENING_D.pdf page 1 | beeps twice a turn |
+| `ee_th` | Answer: Measure the long wire 8 | firmware/set_before/EVENING_D.pdf page 1 | wire 8 is too long or has a bad joint. Measure it again |
+|  |  | firmware/set_before/EVENING_D.pdf page 1 | 3.76 m of thin |
+| `ee_on` | Answer: Battery out at once. Not again tonight | firmware/set_before/EVENING_D.pdf page 1 | or when the motor turns on after you let go |
+|  |  | firmware/set_before/README.md:41 | pull the battery |
+| `wi_s` | Red page: Hold the crank. Turn slowly back until the line is loose | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 2 | never let go of a tight crank. It spins back and hits. |
+|  |  | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 1 | says LOOSE. Only now somebody goes to the |
+|  |  | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 2 | It got away? Hand off, let it spin. |
+|  |  | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 1 | Two people and an adult, glasses on. |
+| `wi_go` | Question: Look at the hand. Does every finger move, and is there no cut? | docs/review/attack_winch_rescue/ATTACK_WINCH_RESCUE.md:9 | That is about a hard slap with a wooden ruler. |
+|  |  | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 2 | never let go of a tight crank. It spins back and hits. |
+| `wi_goy` | Answer: Look at the crank, then do that pull again | docs/next_version/winch_rescue/HANDS.md:17 | \| Crank: handle, arm \| 25 / 19 \| 41 \| root of the handle \| white ring \| |
+|  |  | testkit/tools/enter_words.js:225 | "I let go of the crank" |
+| `wi_deep` | Question: Put the ruler at a wheel. Is it deeper than 2.5 cm in the sand? | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 1 | wiggles the cart 2.5 cm into the sand, no |
+|  |  | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 1 | measures with the ruler |
+| `wi_deepy` | Answer: Too deep. Lift it out, new sand, only 2.5 cm | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 1 | The crank or the knuckles hit the sand: the cart sits too |
+|  |  | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 1 | wiggles the cart 2.5 cm into the sand, no |
+|  |  | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 1 | deeper. Scoops a groove under the handle, |
+|  |  | docs/next_version/winch_rescue/HANDS.md:53 | So the cart may sink 2.5 cm at most, not to its axles. |
+| `wi_deepn` | Answer: Then the groove is missing or too short | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 1 | deeper. Scoops a groove under the handle, |
+|  |  | docs/next_version/winch_rescue/HANDS.md:53 | the handle comes down to 28 mm above the wheels' foot |
+| `wi_25` | Answer: With the winch: 2.5 cm, never to the axles | docs/next_version/winch_rescue/README.md:52 | the cart sinks only 2.5 cm, not to its axles. |
+|  |  | docs/next_version/winch_rescue/README.md:52 | the crank's handle dips 20 mm into the sand |
+|  |  | docs/next_version/which_ground/SAND_DAY.pdf page 5 | dug in to the axles, as on page 1 |
+| `wi_5` | Answer: Stop. That is a result | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 2 | STOP at 5 kg on the scale. |
+|  |  | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 2 | (Pull 0: 2.5 kg.) |
+|  |  | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 2 | it tips at about 6 kg on hard ground |
+|  |  | docs/safety/SMALL_TESTS_CARD.md:32 | \| Hand winch on a cart \| **5 kg** |
+|  |  | docs/safety/SMALL_TESTS_CARD.md:7 | Stopping is a result. |
+| `wi_pau` | Question: Does the scale show 3 kg or less? | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 2 | only up to 3 kg. Stop with the arm level to the back, the second person puts the pencil in |
+|  |  | docs/safety/SMALL_TESTS_CARD.md:32 | pencil holds the crank only up to **3 kg** |
+| `wi_pauy` | Answer: Arm level to the back, B brings the pencil | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 1 | holds the arm level to the back. |
+|  |  | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 1 | walks round behind A, pencil in, hand away. |
+|  |  | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 2 | Never let it run into the pencil, it snaps. |
+| `wi_paun` | Answer: No pencil. Turn back until the line is loose | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 1 | crank slowly back until the line is |
+|  |  | docs/next_version/winch_rescue/HANDS.md:11 | \| **Pencil** \| not allowed \| **4.6**, laid on slowly. |
+| `wi_pen` | Answer: The pencil is only for a pause, never a brake | docs/next_version/winch_rescue/HANDS.md:11 | A running crank snaps it at once |
+|  |  | docs/next_version/winch_rescue/HANDS.md:11 | wood creaks, pencil bends. Take a new one after every day |
+|  |  | docs/next_version/winch_rescue/README.md:23 | It meets the winch's wall only when the arm points level to the back |
+|  |  | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 2 | The pencil, for a pause only. |
+| `wi_tip` | Question: Are both bags tied on, with the heavy one at the back? | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 1 | Tie both bags, the |
+|  |  | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 1 | The front bag slides forward: 2 cm bring tipping down from 6.3 to 5 kg. |
+| `wi_tipy` | Answer: It lifted: this pull is over. Write lifts | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 2 | Also when a rear wheel lifts, the anchor moves or plastic turns white. |
+|  |  | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 2 | The line leaves at the BOTTOM of the drum |
+|  |  | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 1 | straight down |
+| `wi_tipn` | Answer: Tie them. Heavy one at the back | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 1 | Tie both bags, the |
+|  |  | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 2 | Never press the bags forward. |
+|  |  | testkit/tools/enter_words.js:223 | Cart, winch and sand bags: 3 kg together. |
+| `wi_anc` | Question: Is the stick 2 cm thick, 20 cm deep, and did it stand upright before the pull? | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 2 | a stick 2 cm thick, 20 cm deep. |
+|  |  | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 1 | hammers |
+| `wi_ancy` | Answer: Stop this try, measure how far it slipped | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 2 | the anchor moves or plastic turns white |
+|  |  | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 1 | in, or a second stick behind it |
+|  |  | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 2 | the anchor slipped less than 10 cm |
+| `wi_ancn` | Answer: Set it again in fresh sand | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 1 | presses the stick in until it stands, then |
+|  |  | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 1 | hands off, 1 m away, checks: upright? |
+|  |  | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 2 | a stick 2 cm thick, 20 cm deep. |
+| `wi_col` | Question: Line loose. One finger lightly on the orange collar: does the drum come along when you crank? | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 2 | Crank slowly: down at the front, up at the back. |
+|  |  | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 2 | The finger on the orange collar only until it takes |
+| `wi_coly` | Answer: Right. But finger off before the line is tight | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 2 | the drum along, while the line is still LOOSE. Line tight: no finger near it. |
+| `wi_coln` | Answer: The collar sticks. Clean it | docs/next_version/winch_rescue/HANDS.md:41 | must run down by its own weight. Else turn it to and fro with some candle wax |
+|  |  | docs/next_version/winch_rescue/HANDS.md:15 | the crank jumps, the drum stands |
+| `wi_free` | Answer: Turn the crank a bit backward. Then the drum is free | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 1 | turns the crank backward: the drum is free |
+|  |  | docs/next_version/winch_rescue/HANDS.md:44 | hold the shaft upright, collar and drum must slide by themselves. |
+|  |  | docs/next_version/winch_rescue/HANDS.md:40 | it must turn **by itself**. Else sand the shaft |
+| `wi_low` | Answer: Keep it out of the sand while it is loose | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 1 | keeps the line out of the sand, brushes it, lets |
+|  |  | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 1 | lays the lid |
+|  |  | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 1 | cloth over |
+| `wi_0` | Answer: Then your hand pushes the cart. Practise this | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 2 | Pull 0: the cart must stay, else your hand pushes it. |
+|  |  | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 2 | (Pull 0: 2.5 kg.) |
+|  |  | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 1 | straight down |
+| `wi_mark` | Answer: Stop. Too little line on the drum | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 2 | from its knot: the mark never leaves the drum. |
+|  |  | docs/next_version/winch_rescue/HANDS.md:25 | The drum has one sharp place: the 2 mm hole where the line goes in. |
+|  |  | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 2 | Anchor 1.5 m in front |
+| `wi_scr` | Answer: Tighten the one screw, not hard | docs/next_version/winch_rescue/HANDS.md:21 | it only keeps the crank from sliding off. |
+|  |  | docs/next_version/winch_rescue/HANDS.md:21 | Tighten, not harder than two fingers on a short key. |
+|  |  | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 2 | Short crank on, 1 screw. |
+| `wi_wh` | Answer: Stop. That part is finished | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 2 | plastic turns white. |
+|  |  | docs/next_version/winch_rescue/HANDS.md:50 | **Take the crank off when you carry the winch,** |
+|  |  | docs/next_version/winch_rescue/HANDS.md:14 | a gap opens at the front wall |
+|  |  | docs/next_version/winch_rescue/HANDS.md:12 | flat place, knocking when it rolls |
+| `wi_out` | Answer: Write it down. It counts | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 2 | Pull, wheels free |
+|  |  | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 2 | when it comes out (40 cm) in 4 of 5 tries and the anchor slipped less than 10 cm |
+| `ss_two` | Answer: First morning the cart, second the scoop and the winch | docs/next_version/test_days/SAND_DAY_PLAN.md:7 | \| **Morning 1** \| Only the cart: locked, free, turned, half speed. 5 rounds, **20 pulls** \| |
+|  |  | docs/next_version/test_days/SAND_DAY_PLAN.md:8 | 5 rounds, **10 pulls**. Then the winch, 5 tries |
+|  |  | docs/next_version/which_ground/SAND_DAY.pdf page 5 | Another morning has other sand |
+|  |  | docs/next_version/test_days/SAND_DAY_PLAN.md:8 | One of them not printed? Do the other |
+| `ss_half` | Answer: Half speed: 11 to 1 o'clock while the cart comes 10 cm | docs/next_version/which_ground/SAND_DAY.pdf page 1 | Count to ten: pull 10 cm, the helper brings the sticks only from 11 to 1 o'clock, evenly |
+|  |  | docs/next_version/which_ground/SAND_DAY.pdf page 1 | the highest up to 4 cm and the highest up to |
+|  |  | docs/next_version/test_days/SAND_DAY_PLAN.md:43 | **Half speed is its own kind:** |
+| `ss_brk` | Answer: Stop the scoop rounds. Go on with the winch | docs/next_version/test_days/SAND_DAY_PLAN.md:49 | **Scoop broken? Stop the rounds, go on with the winch.** |
+|  |  | docs/next_version/test_days/SAND_DAY_PLAN.md:48 | Fewer than 5 full rounds: no answer. |

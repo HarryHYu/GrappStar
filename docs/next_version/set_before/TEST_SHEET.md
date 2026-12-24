@@ -1,5 +1,7 @@
 # Set the anchor first: ten screws in one afternoon
 
+**Only when the first hour was unclear.** Start with the sheet of the first hour, `machine/FIRST_HOUR.pdf`: one screw, twelve tries by hand.
+
 **The idea:** a careful rover stops on firm ground, turns a small screw in, pulls on it as a test, drives on and pays out line. If it gets stuck, it winds itself back. **The question today:** how deep does a 10 cm screw go with the push of your rover, and does it hold 2.5 kg there? Everything below is calculated. Nobody has tried it.
 
 ![The kit for part 2](img/together.png)
@@ -12,7 +14,9 @@
 
 **Part 1, by hand, 30 minutes, settled garden soil (not dug, no thick grass).** **Press only as hard as your own rover can: 0.6 kg for a 2 kg rover, 0.9 kg for 3 kg, 1.5 kg for 5 kg.** Learn on the kitchen scale how that feels. Handle on, press, turn **right** until it goes no deeper, 13 turns at most. **Write how deep it is.** **Pull the screw at the depth it reached,** as in steps 3 and 4. 3 screws, new spot each time.
 
-- 2 of 3 hold 2.5 kg: passed, print the slide. If not: three more with the long point, and now **all 3 must hold 2.5 kg,** because it is a second chance. **If not, stop here.**
+- 2 of 3 hold 2.5 kg: passed, print the slide. That is the mark for a 3 kg rover. For 2 kg it is 1.8 kg. A 5 kg rover would need 4 kg, and only the short point may be pulled that far. If not: three more with the long point, and now **all 3 must hold it,** because it is a second chance. **If not, stop here.**
+
+<div class="pb"></div>
 
 **Part 2, with the motor, 10 screws, new spot each time, 50 cm apart.**
 
@@ -22,11 +26,24 @@
 4. Hook the scale in. Pull level, slowly. Write the highest kg. At the limit stop and write "5+" (long point "3+").
 5. **Out again:** handle on, turn left about 13 turns, then lift.
 
-| Screw | a | b | c | A | B | C | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| **How deep, cm** | | | | | | | | | | | | | | | | |
-| Stopped: in / stood / hole | | | | | | | | | | | | | | | | |
-| Highest pull, kg | | | | | | | | | | | | | | | | |
+| Screw | How deep, cm | Why it stopped: in / stood / dug a hole | Highest pull, kg | Note: stone, snapped, where |
+|---|---|---|---|---|
+| a | | | | |
+| b | | | | |
+| c | | | | |
+| A | | | | |
+| B | | | | |
+| C | | | | |
+| 1 | | | | |
+| 2 | | | | |
+| 3 | | | | |
+| 4 | | | | |
+| 5 | | | | |
+| 6 | | | | |
+| 7 | | | | |
+| 8 | | | | |
+| 9 | | | | |
+| 10 | | | | |
 
 a to c: by hand, short point. A to C: by hand, long point, only if needed. 1 to 10: motor. Push used: ________ kg
 

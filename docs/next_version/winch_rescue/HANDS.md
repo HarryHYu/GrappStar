@@ -50,6 +50,8 @@ Try this **before** the line goes on: hold the shaft upright, collar and drum mu
 - No thicker handle: twice as thick would still not be enough. **Take the crank off when you carry the winch,** and print a second crank with the plate if there is time (31 g).
 - After a fall: bend the handle gently, look at its root, turn everything once without a line.
 
+- **In the sand:** the handle comes down to 28 mm above the wheels' foot. So the cart may sink 2.5 cm at most, not to its axles. Who holds what: [WINCH_RESCUE.pdf](WINCH_RESCUE.pdf), page 1.
+
 ## 5. On a garden table 25 to 40 mm thick
 
 **There is no clamp. The foot was drawn for screws.** Two ways:

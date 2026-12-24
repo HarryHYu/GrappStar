@@ -1,0 +1,79 @@
+
+== light 104 g, dry sand, 100 soils; pull in N, middle (10 to 90 %)
+  after  20 cm 1.0 (1.0 to 1.0)   highest so far 1.0 (1.0 to 1.0)   nose depth mm 0 (0 to 0)  blade angle 56 (56 to 56)  line end depth mm -0 (-0 to -0)
+  after  40 cm 1.0 (1.0 to 1.0)   highest so far 1.0 (1.0 to 1.0)   nose depth mm 0 (0 to 0)  blade angle 56 (56 to 56)  line end depth mm -0 (-0 to -0)
+  after  66 cm 1.0 (1.0 to 1.0)   highest so far 1.0 (1.0 to 1.0)   nose depth mm 0 (0 to 0)  blade angle 56 (56 to 56)  line end depth mm -0 (-0 to -0)
+  after 120 cm 1.0 (1.0 to 1.0)   highest so far 1.0 (1.0 to 1.0)   nose depth mm 0 (0 to 0)  blade angle 56 (56 to 56)  line end depth mm -0 (-0 to -0)
+  highest between 60 and 120 cm 1.0 (1.0 to 1.0)
+  never holds (highest < 5 N): 100 of 100;  steps without balance: 120000 of 120000
+
+== middle 141 g, dry sand, 100 soils; pull in N, middle (10 to 90 %)
+  after  20 cm 1.0 (1.0 to 1.0)   highest so far 1.0 (1.0 to 1.0)   nose depth mm 0 (0 to 0)  blade angle 56 (56 to 56)  line end depth mm -0 (-0 to -0)
+  after  40 cm 1.0 (1.0 to 1.0)   highest so far 1.0 (1.0 to 1.0)   nose depth mm 0 (0 to 0)  blade angle 56 (56 to 56)  line end depth mm -0 (-0 to -0)
+  after  66 cm 1.0 (1.0 to 1.0)   highest so far 1.0 (1.0 to 1.0)   nose depth mm 0 (0 to 0)  blade angle 56 (56 to 56)  line end depth mm -0 (-0 to -0)
+  after 120 cm 1.0 (1.0 to 1.0)   highest so far 1.0 (1.0 to 1.0)   nose depth mm 0 (0 to 0)  blade angle 56 (56 to 56)  line end depth mm -0 (-0 to -0)
+  highest between 60 and 120 cm 1.0 (1.0 to 1.0)
+  never holds (highest < 5 N): 100 of 100;  steps without balance: 118801 of 120000
+
+== rival 250 g, dry sand, 100 soils; pull in N, middle (10 to 90 %)
+  after  20 cm 1.0 (1.0 to 1.0)   highest so far 1.0 (1.0 to 1.0)   nose depth mm 0 (0 to 0)  blade angle 27 (27 to 27)  line end depth mm -0 (-0 to -0)
+  after  40 cm 1.0 (1.0 to 1.0)   highest so far 1.0 (1.0 to 1.0)   nose depth mm 0 (0 to 0)  blade angle 27 (27 to 27)  line end depth mm -0 (-0 to -0)
+  after  66 cm 1.0 (1.0 to 1.0)   highest so far 1.0 (1.0 to 1.0)   nose depth mm 0 (0 to 0)  blade angle 27 (27 to 27)  line end depth mm -0 (-0 to -0)
+  after 120 cm 1.0 (1.0 to 1.0)   highest so far 1.0 (1.0 to 1.0)   nose depth mm 0 (0 to 0)  blade angle 27 (27 to 27)  line end depth mm -0 (-0 to -0)
+  highest between 60 and 120 cm 1.0 (1.0 to 1.0)
+  never holds (highest < 5 N): 100 of 100;  steps without balance: 120000 of 120000
+
+== light 104 g, damp sand, 100 soils; pull in N, middle (10 to 90 %)
+  after  20 cm 1.0 (1.0 to 1.0)   highest so far 1.0 (1.0 to 1.0)   nose depth mm 0 (0 to 0)  blade angle 56 (56 to 56)  line end depth mm -0 (-0 to -0)
+  after  40 cm 1.0 (1.0 to 1.0)   highest so far 1.0 (1.0 to 1.0)   nose depth mm 0 (0 to 0)  blade angle 56 (56 to 56)  line end depth mm -0 (-0 to -0)
+  after  66 cm 1.0 (1.0 to 1.0)   highest so far 1.0 (1.0 to 1.0)   nose depth mm 0 (0 to 0)  blade angle 56 (56 to 56)  line end depth mm -0 (-0 to -0)
+  after 120 cm 1.0 (1.0 to 1.0)   highest so far 1.0 (1.0 to 1.0)   nose depth mm 0 (0 to 0)  blade angle 56 (56 to 56)  line end depth mm -0 (-0 to -0)
+  highest between 60 and 120 cm 1.0 (1.0 to 1.0)
+  never holds (highest < 5 N): 100 of 100;  steps without balance: 120000 of 120000
+
+== middle 141 g, damp sand, 100 soils; pull in N, middle (10 to 90 %)
+  after  20 cm 1.0 (1.0 to 1.0)   highest so far 1.0 (1.0 to 1.0)   nose depth mm 0 (0 to 0)  blade angle 56 (56 to 56)  line end depth mm -0 (-0 to -0)
+  after  40 cm 1.0 (1.0 to 1.0)   highest so far 1.0 (1.0 to 1.0)   nose depth mm 0 (0 to 0)  blade angle 56 (56 to 56)  line end depth mm -0 (-0 to -0)
+  after  66 cm 1.0 (1.0 to 1.0)   highest so far 1.0 (1.0 to 1.0)   nose depth mm 0 (0 to 0)  blade angle 56 (56 to 56)  line end depth mm -0 (-0 to -0)
+  after 120 cm 1.0 (1.0 to 1.0)   highest so far 1.0 (1.0 to 1.0)   nose depth mm 0 (0 to 0)  blade angle 56 (56 to 56)  line end depth mm -0 (-0 to -0)
+  highest between 60 and 120 cm 1.0 (1.0 to 1.0)
+  never holds (highest < 5 N): 100 of 100;  steps without balance: 120000 of 120000
+
+== light 104 g, loose bed, 100 soils; pull in N, middle (10 to 90 %)
+  after  20 cm 1.0 (1.0 to 1.0)   highest so far 1.0 (1.0 to 1.0)   nose depth mm 0 (0 to 0)  blade angle 56 (56 to 56)  line end depth mm -0 (-0 to -0)
+  after  40 cm 1.0 (1.0 to 1.0)   highest so far 1.0 (1.0 to 1.0)   nose depth mm 0 (0 to 0)  blade angle 56 (56 to 56)  line end depth mm -0 (-0 to -0)
+  after  66 cm 1.0 (1.0 to 1.0)   highest so far 1.0 (1.0 to 1.0)   nose depth mm 0 (0 to 0)  blade angle 56 (56 to 56)  line end depth mm -0 (-0 to -0)
+  after 120 cm 1.0 (1.0 to 1.0)   highest so far 1.0 (1.0 to 1.0)   nose depth mm 0 (0 to 0)  blade angle 56 (56 to 56)  line end depth mm -0 (-0 to -0)
+  highest between 60 and 120 cm 1.0 (1.0 to 1.0)
+  never holds (highest < 5 N): 100 of 100;  steps without balance: 120000 of 120000
+
+== middle 141 g, loose bed, 100 soils; pull in N, middle (10 to 90 %)
+  after  20 cm 1.0 (1.0 to 1.0)   highest so far 1.0 (1.0 to 1.0)   nose depth mm 0 (0 to 0)  blade angle 56 (56 to 56)  line end depth mm -0 (-0 to -0)
+  after  40 cm 1.0 (1.0 to 1.0)   highest so far 1.0 (1.0 to 1.0)   nose depth mm 0 (0 to 0)  blade angle 56 (56 to 56)  line end depth mm -0 (-0 to -0)
+  after  66 cm 1.0 (1.0 to 1.0)   highest so far 1.0 (1.0 to 1.0)   nose depth mm 0 (0 to 0)  blade angle 56 (56 to 56)  line end depth mm -0 (-0 to -0)
+  after 120 cm 1.0 (1.0 to 1.0)   highest so far 1.0 (1.0 to 1.0)   nose depth mm 0 (0 to 0)  blade angle 56 (56 to 56)  line end depth mm -0 (-0 to -0)
+  highest between 60 and 120 cm 1.0 (1.0 to 1.0)
+  never holds (highest < 5 N): 100 of 100;  steps without balance: 120000 of 120000
+
+== free choices, light scoop, dry sand, 60 soils, pull after 66 cm; nose depth mm
+  base  1.0 (1.0 to 1.0)  depth 0 (0 to 0)
+  step 0.5 mm 1.0 (1.0 to 1.0)  depth 0 (0 to 0)
+  step 2 mm 1.0 (1.0 to 1.0)  depth 0 (0 to 0)
+  eps   0.03: 1.0 (1.0 to 1.0)  depth 0 (0 to 0)   |  0.3: 1.0 (1.0 to 1.0)  depth 0 (0 to 0)
+  side  0.0: 1.0 (1.0 to 1.0)  depth 0 (0 to 0)   |  1.5: 1.0 (1.0 to 1.0)  depth 0 (0 to 0)
+  arm   0.5: 1.0 (1.0 to 1.0)  depth 0 (0 to 0)   |  2.0: 1.0 (1.0 to 1.0)  depth 0 (0 to 0)
+  line  0.2: 2.5 (1.0 to 2.8)  depth 0 (0 to 0)   |  1.5: 1.0 (1.0 to 1.0)  depth 0 (0 to 0)
+  edge  0.5: 1.0 (1.0 to 1.0)  depth 0 (0 to 0)   |  2.0: 1.0 (1.0 to 1.0)  depth 0 (0 to 0)
+  keel  0.0: 1.0 (1.0 to 1.0)  depth 0 (0 to 0)   |  1.0: 1.0 (1.0 to 1.0)  depth 0 (0 to 0)
+  K0    0.4: 1.0 (1.0 to 1.0)  depth 0 (0 to 0)   |  1.0: 1.0 (1.0 to 1.0)  depth 0 (0 to 0)
+  bear  0.5: 1.0 (1.0 to 1.0)  depth 0 (0 to 0)   |  2.0: 1.0 (1.0 to 1.0)  depth 0 (0 to 0)
+  adh   0.0: 1.0 (1.0 to 1.0)  depth 0 (0 to 0)   |  1.0: 1.0 (1.0 to 1.0)  depth 0 (0 to 0)
+  mul   0.2: 1.0 (1.0 to 1.0)  depth 0 (0 to 0)   |  0.6: 1.0 (1.0 to 1.0)  depth 0 (0 to 0)
+  dr    0.6: 1.0 (1.0 to 1.0)  depth 0 (0 to 0)   |  0.7: 1.0 (1.0 to 1.0)  depth 0 (0 to 0)
+  rival with rod at 14 mm from rear, highest 60 to 120 cm 4.6 (1.0 to 4.7)
+
+== hand check, dry sand, middle soil (15.75 kN/m3, 35 deg, 0.15 kPa), after 66 cm
+  light 104 g: depth 0 mm, angle 56, area 0 cm2: wedge 0.0 N x side factor nan = nan; edge 0.0; face friction 0.0; sum nan N; program 1.0 N
+  middle 141 g: depth 0 mm, angle 56, area 0 cm2: wedge 0.0 N x side factor nan = nan; edge 0.0; face friction 0.0; sum nan N; program 1.0 N
+
+time 103 s

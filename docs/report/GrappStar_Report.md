@@ -163,7 +163,7 @@ This is the largest doubt. Only the weight of the dart pushes a drill, and along
 | damp sand | 100 % | 69 % | 93 % | 29 % |
 | dry sand | 100 % | 46 % | 100 % | 31 % |
 
-Before that they said 0 and 50 % for settled loam. A turning cone kept 10 to 50 % of its push in those tests. Nobody we found has measured a small turning screw in garden soil. If loam behaves like stiff clay, 62 to 72 of 100 pass 2 cm. **Read the table as an opinion with a sum behind it, not as a chance.** Every holding force in this report is true only if the drills get in, **and the 38 N need both drills about 5 cm deep. In settled soil only 1 and 8 of 100 get there, by the two sums.** One change of the program is worth trying, by our sums: a **steady** pull on the line instead of pulses. 1 N as soon as the arms are down, 2 N only when the drills are 2 cm in. Earlier, 2 N can drag the dart away [S49]. Turning longer helps little.
+Before that they said 0 and 50 % for settled loam. A turning cone kept 10 to 50 % of its push in those tests. Nobody we found has measured a small turning screw in garden soil. If loam behaves like stiff clay, 62 to 72 of 100 pass 2 cm. **Read the table as an opinion with a sum behind it, not as a chance.** Every holding force in this report is true only if the drills get in, **and the 38 N are for drills about 5 cm deep. In settled soil only 1 and 8 of 100 get that deep, by the two sums. Where they really stop, the middle hold is only 2 and 10 N, and 8 and 6 of 100 soils hold 38 N. If the top 2 cm are firm and not loose, 14 and 42 of 100 [S51].** One change of the program is worth trying, by our sums: a **steady** pull on the line instead of pulses. 1 N as soon as the arms are down, 2 N only when the drills are 2 cm in. Earlier, 2 N can drag the dart away [S49]. Turning longer helps little.
 
 ### 7.4 How hard does the dart hold?
 
@@ -202,9 +202,9 @@ The launcher's own mass comes on top. This gives four conclusions [S43]:
 Two next machines are drawn, none is built.
 
 - **A light launcher** [S41] throws a scoop of 104 g for 3.0 m with one steel spring. It weighs about 0.8 kg and pulls 12 cm above the sand. The scoop holds about 30 N by our sums, not 55, and in 1 to 4 of 10 simulated sands it slips. With that it frees a rover of 2, 3 or 5 kg on the level only if turning wheels need less than 0.72, 0.53 or 0.35 of the weight. At 5 kg that is hardly more than our guess of 0.3. On a slope of 15 degrees it is not enough.
-- **A screw that the rover sets before it drives in** throws nothing. It is lighter, and its own pull tests it before the rover takes a risk. It helps only a rover that has set it, and it can only pull it back.
+- **A screw that the rover sets before it drives in** throws nothing. It is lighter, and its own pull tests it before the rover takes a risk. It helps only a rover that has set it, and it can only pull it back. The weak point is the depth: by our newest sums a rover of 3 kg gets it only 2 to 4 cm into settled soil [S50].
 
-**Our own launcher team now writes that no thrown scoop is worth building as the next machine** [S41]. The screw should come first, and a person with a rope is better wherever a person can stand. That speaks against the idea this project began with, so it belongs into this report.
+**The likeliest answer is: none of them.** We put our guesses for a rover of 3 kg into one sum. In 58 of 100 imagined places no machine of ours is worth building, in 32 it is the scoop, half of them only laid out by hand, and in 10 the screw [S51]. One day earlier the screw was in front with 41. Then we found measurements by others which show that turning helps a screw into soil less than we had thought. A person with a rope is better wherever a person can stand. That speaks against the idea this project began with, so it belongs into this report.
 
 **On the Moon** none of the garden numbers may be used. The dart would weigh 0.4 N there, and nothing would push its drills in.
 
@@ -478,6 +478,8 @@ Paths start at the top of the project folder. S29 is a private note of the team 
 | S48 | `jetson_smart/WEBCAM_ALONE.md` | early warning with the camera alone, simulated |
 | S49 | `docs/next_version/drill_bite/timeline/LIFE_OF_THE_HOLE.md`, `docs/next_version/drill_bite/tricks/THREE_TRICKS.md` | the drill hole second by second, tricks for the drills |
 | S50 | `docs/next_version/drill_bite/turning/TURNING.md` | how much turning helps, measured by others; the corrected depths |
+| S51 | `docs/next_version/drill_bite/hold_there/HOLD_THERE.md` | the hold at the depth really reached, beside a peg, the small screw and the scoop |
+| S51 | `docs/next_version/which_way/README.md` | which machine is worth building, by our guesses |
 
 ## Appendix E. References
 

@@ -1,0 +1,8 @@
+[23:48] 1 CAD
+[23:56] 2 drill turned, needle, mass, belly steps, key
+L: touches in 0 of 18 turns
+R: touches in 0 of 18 turns
+threader sweep 0..360 deg (cover on): CLEAR | least clearance: paperclip 0.246 to frame at 340 deg, printed 0.069 to frame at 150 deg
+folded {'mass_g': 252.5, 'cg_mm': [81.73, 0.08, 1.16]}
+deployed {'mass_g': 252.5, 'cg_mm': [79.82, 0.08, -2.9]}
+[23:59] steps 1 to 2 done

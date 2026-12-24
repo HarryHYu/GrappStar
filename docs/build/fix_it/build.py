@@ -4,10 +4,12 @@ this program looks for them and stops when a paper no longer says so."""
 import base64, io, json, os, re, subprocess, sys
 from PIL import Image, ImageChops
 H = os.path.dirname(os.path.abspath(__file__)); R = os.path.abspath(H + "/../../.."); sys.path.insert(0, H)
-F = dict(WI="firmware/dart/WIRING.md", BT="firmware/dart/BENCH_TEST.md", FM="firmware/dart/FAILURE_MODES.md", RD="firmware/dart/README.md", API="firmware/dart/API.md", KL="firmware/dart/kedge_dart/kedge_logic.h",
+F = dict(WR="docs/next_version/winch_rescue/WINCH_RESCUE.pdf", WQ="docs/next_version/winch_rescue/README.md", HA="docs/next_version/winch_rescue/HANDS.md", AW="docs/review/attack_winch_rescue/ATTACK_WINCH_RESCUE.md",
+         WI="firmware/dart/WIRING.md", BT="firmware/dart/BENCH_TEST.md", FM="firmware/dart/FAILURE_MODES.md", RD="firmware/dart/README.md", API="firmware/dart/API.md", KL="firmware/dart/kedge_dart/kedge_logic.h",
          BW="firmware/base/WIRING.md", BB="firmware/base/BENCH_TEST.md", BC="firmware/base/CALIBRATION.md", BP="firmware/base/PROTOCOL.md", BR="firmware/base/README.md", EB="docs/build/ELECTRONICS_BUILD.md", SH="docs/build/START_HERE.md",
          TS="docs/build/src/13_troubleshooting.md", PR="docs/build/src/04_printing.md", SF="docs/build/src/02_safety.md", CB="docs/safety/BATTERY_CARD.md", CE="docs/safety/EMERGENCY_CARD.md", TH="docs/safety/TEST_DAY_CARD_HAND.md", TM="docs/safety/TEST_DAY_CARD_MOTOR.md",
-         JR="jetson/README.md", DP="kedge/DART_PULLTEST.md", HG="docs/test_runs/HARD_GROUND.md", SG="base/tools/stages.py",
+         JR="jetson/README.md", DP="kedge/DART_PULLTEST.md", HG="docs/test_runs/HARD_GROUND.md", ED="firmware/set_before/EVENING_D.pdf", SBR="firmware/set_before/README.md", SG="base/tools/stages.py", LS="git:origin/helper/launcher-fix:docs/next_version/which_ground/SAND_DAY.pdf", LP="git:origin/helper/launcher-fix:docs/next_version/test_days/SAND_DAY_PLAN.md",
+         ON="docs/build/dart_one_evening/DART_ONE_EVENING.pdf", RE="docs/build/dart_one_evening/REHEARSAL.md", SE="docs/build/dart_one_evening/SECOND_EVENING.pdf", FH="docs/next_version/set_before/machine/FIRST_HOUR.md", RF="docs/next_version/faster_print/print_these_next/00_READ_THIS_FIRST.pdf",
          GT="docs/next_version/anchor_tests/GARDEN_PULL_TEST.md", EW="testkit/tools/enter_words.js", TR="docs/next_version/test_cart/README.md", HT="docs/next_version/anchor_tests/results/HOW_TO.md", GY="docs/next_version/test_days/GARDEN_DAY.md", SY="docs/next_version/test_days/SAND_DAY_PLAN.md", RH="docs/next_version/test_days/REHEARSAL.md", SS="docs/next_version/which_ground/SAND_DAY.pdf", WH="docs/next_version/wheel_test/WHEEL_TEST_SHEET.pdf", TA="docs/next_version/table_test/TABLE_TEST_SHEET.pdf", TB="docs/next_version/table_test/TABLE_TEST.md", TC="docs/next_version/test_cart/BUILD_SHEET.pdf", DX="docs/next_version/drill_bite/plate/DRILL_ENDS_TEST.pdf", NP="docs/next_version/faster_print/PRINT_THESE_NEXT.pdf", BL="docs/next_version/faster_print/BLACK_PLASTIC.md", SC="docs/safety/SMALL_TESTS_CARD.md", EL="docs/build/ELECTRONICS_BENCH.pdf", OM="docs/report/paper/ONE_MORNING.md", PP="docs/report/paper/PLAN.md", DK="jetson_smart/DESK_PLAN.md", WB="jetson_smart/WEBCAM_ALONE.md", DM="jetson_smart/smart_rover/demo.py", CK="jetson_smart/smart_rover/check.py", MN="jetson_smart/smart_rover/__main__.py", ST="jetson_smart/start.py", BI="docs/next_version/drill_bite/BITE_TEST.md", PY="docs/report/after_the_drill_test/PLAN_YES.md", PA="docs/report/after_the_drill_test/PLAN_HALF.md", PN="docs/report/after_the_drill_test/PLAN_NO.md", L5="base/stages/5_all_together/img/5_all_together.md", GC="kedge/sim_righting/ground_check/REPORT.md", T1="testkit/protocols/T1_drill_bite.md", T2="testkit/protocols/T2_pull_out.md", T3="testkit/protocols/T3_righting.md", T6="testkit/protocols/T6_winch.md",
          P10="kedge/pack_v38/img/KEDGE_round10_build_in_pictures.md", FT="kedge/pack_v38/img/KEDGE_round10_fit_test_sheet.md", WT="kedge/pack_v38/wire_cut_list.csv", DE="base/spec/DECISIONS.md", NU="git:origin/helper/brief:NUMBERS.md",
          B1="base/print_sets/BOOK_1_launcher_by_hand.pdf", B3="base/print_sets/BOOK_3_springs_and_shots.pdf", L3="base/stages/3_winch_by_hand/img/3_winch_by_hand.md", L4="base/stages/4_launcher/img/4_launcher.md", H2="base/print_sets/HOW_TO_BUILD_2_motor_side.pdf", OP="base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf",
@@ -75,9 +77,14 @@ def faults(N, FA):
     if bad: raise SystemExit(f"find_words.py: no fault leads to {bad}")
     return o
 
+def same():
+    """word -> the numbers of its groups, words cut as in the page (stem)"""
+    from find_words import SAME
+    return [l.split() for l in SAME.strip().split("\n")]
+
 def main():
     if "--pics" in sys.argv: subprocess.run([sys.executable, H + "/make_pics.py"], check=True); subprocess.run(["node", H + "/make_pics.js"], check=True)
-    import tree_c; N, FA = tree_c.N, tree_c.FAULTS
+    import tree_f; N, FA = tree_f.N, tree_f.FAULTS
     bad, src = [], {}
     for i, n in N.items():
         if n["k"] == "m": continue
@@ -85,6 +92,7 @@ def main():
         S = n.pop("src", []); o = []
         if not S: bad.append(f"{i}: no source")
         for k, q in S:
+            if k == "ANY": k, q = next((x for x in q if find(*x)), q[0])      # a sheet that is just being changed: old or new words
             p = find(k, q)
             if not p: bad.append(f"{i}: {F[k]} does not say: {q}")
             else: o.append((k, p, q))
@@ -93,7 +101,7 @@ def main():
     used = sorted({n["pic"] for n in N.values() if n.get("pic")} | {x["pic"] for n in N.values() for x in n.get("items", []) if x["pic"]})
     P = {k: pic(k) for k in used}
     js = lambda o: json.dumps(o, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
-    t = open(H + "/page.html", encoding="utf-8").read().replace("/*TREE*/", js(dict(start="home", danger="danger", faults=faults(N, FA), nodes=N))).replace("/*PICS*/", js(P))
+    t = open(H + "/page.html", encoding="utf-8").read().replace("/*TREE*/", js(dict(start="home", danger="danger", faults=faults(N, FA), same=same(), nodes=N))).replace("/*PICS*/", js(P))
     open(H + "/fix_it.html", "w", encoding="utf-8").write(t)
     # which questions belong to which fault: the first menu entry that leads there
     kind = dict(q="Question", s="Red page", e="Answer"); M = ["# Where every answer comes from", "",

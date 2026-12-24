@@ -1,0 +1,36 @@
+line, degrees:    2     5   8.5    12    17    22    31    45
+after  40 cm, 36 sands, stays    1.07  1.05  1.04  1.00  0.80  0.64  0.40  0.25   low tenth 1.07  1.05  1.03  0.95  0.74  0.57  0.29  0.21
+after  40 cm, 36 sands, digs on  1.76  1.31  1.04  1.00  0.80  0.64  0.42  0.25   low tenth 1.69  1.24  1.03  0.95  0.74  0.57  0.34  0.21
+after  66 cm, 36 sands, stays    1.04  1.02  1.00  1.00  0.83  0.66  0.43  0.25   low tenth 1.04  1.01  0.99  0.96  0.75  0.58  0.31  0.21
+after  66 cm, 36 sands, digs on  1.54  1.17  1.00  1.00  0.83  0.66  0.45  0.27   low tenth 1.50  1.10  0.99  0.96  0.75  0.58  0.35  0.21
+after 100 cm, 36 sands, stays    1.03  1.01  1.00  1.00  0.84  0.67  0.44  0.25   low tenth 1.03  1.01  0.99  0.96  0.76  0.58  0.32  0.21
+after 100 cm, 36 sands, digs on  1.48  1.12  1.00  1.00  0.84  0.67  0.46  0.29   low tenth 1.44  1.07  0.99  0.96  0.76  0.58  0.36  0.22
+
+of 100 simulated sands and throws, 104 g: plain 60 cm (harsh).  Rover may come to 10 cm (plain) or 50 cm (harsh) before the scoop
+  share 0.3, 2 kg, old                           : 2.1 m  87 ( 85) | 2.4 m  87 ( 85) | 3.0 m  87 ( 85) | 3.6 m  87 ( 85)
+  share 0.3, 2 kg, new                           : 2.1 m  88 ( 85) | 2.4 m  88 ( 85) | 3.0 m  88 ( 85) | 3.6 m  88 ( 85)
+  share 0.3, 2 kg, new, worst tenth of the sands : 2.1 m  88 ( 82) | 2.4 m  88 ( 85) | 3.0 m  88 ( 85) | 3.6 m  88 ( 85)
+  share 0.3, 3 kg, old                           : 2.1 m  85 ( 81) | 2.4 m  85 ( 81) | 3.0 m  85 ( 84) | 3.6 m  85 ( 84)
+  share 0.3, 3 kg, new                           : 2.1 m  85 ( 77) | 2.4 m  85 ( 84) | 3.0 m  85 ( 85) | 3.6 m  85 ( 85)
+  share 0.3, 3 kg, new, worst tenth of the sands : 2.1 m  85 ( 66) | 2.4 m  85 ( 84) | 3.0 m  85 ( 85) | 3.6 m  85 ( 85)
+  share 0.3, 5 kg, old                           : 2.1 m  81 ( 50) | 2.4 m  81 ( 63) | 3.0 m  81 ( 69) | 3.6 m  81 ( 70)
+  share 0.3, 5 kg, new                           : 2.1 m  81 ( 51) | 2.4 m  81 ( 64) | 3.0 m  81 ( 72) | 3.6 m  81 ( 72)
+  share 0.3, 5 kg, new, worst tenth of the sands : 2.1 m  81 ( 46) | 2.4 m  81 ( 58) | 3.0 m  81 ( 72) | 3.6 m  81 ( 72)
+  share 0.5, 2 kg, old                           : 2.1 m  85 ( 69) | 2.4 m  85 ( 76) | 3.0 m  85 ( 79) | 3.6 m  85 ( 79)
+  share 0.5, 2 kg, new                           : 2.1 m  85 ( 61) | 2.4 m  85 ( 78) | 3.0 m  85 ( 81) | 3.6 m  85 ( 81)
+  share 0.5, 2 kg, new, worst tenth of the sands : 2.1 m  85 ( 57) | 2.4 m  85 ( 76) | 3.0 m  85 ( 81) | 3.6 m  85 ( 81)
+  share 0.5, 3 kg, old                           : 2.1 m  79 ( 46) | 2.4 m  79 ( 59) | 3.0 m  81 ( 66) | 3.6 m  81 ( 66)
+  share 0.5, 3 kg, new                           : 2.1 m  81 ( 45) | 2.4 m  81 ( 57) | 3.0 m  81 ( 67) | 3.6 m  81 ( 67)
+  share 0.5, 3 kg, new, worst tenth of the sands : 2.1 m  81 ( 40) | 2.4 m  81 ( 48) | 3.0 m  81 ( 66) | 3.6 m  81 ( 67)
+  share 0.5, 5 kg, old                           : 2.1 m  54 ( 20) | 2.4 m  59 ( 25) | 3.0 m  64 ( 35) | 3.6 m  65 ( 39)
+  share 0.5, 5 kg, new                           : 2.1 m  60 ( 21) | 2.4 m  66 ( 30) | 3.0 m  67 ( 45) | 3.6 m  67 ( 49)
+  share 0.5, 5 kg, new, worst tenth of the sands : 2.1 m  56 ( 14) | 2.4 m  64 ( 25) | 3.0 m  66 ( 40) | 3.6 m  67 ( 44)
+  share 0.8, 2 kg, old                           : 2.1 m   0 (  0) | 2.4 m   0 (  0) | 3.0 m   0 (  0) | 3.6 m   0 (  0)
+  share 0.8, 2 kg, new                           : 2.1 m   0 (  0) | 2.4 m   0 (  0) | 3.0 m   0 (  0) | 3.6 m   0 (  0)
+  share 0.8, 2 kg, new, worst tenth of the sands : 2.1 m   0 (  0) | 2.4 m   0 (  0) | 3.0 m   0 (  0) | 3.6 m   0 (  0)
+  share 0.8, 3 kg, old                           : 2.1 m  40 ( 15) | 2.4 m  53 ( 21) | 3.0 m  61 ( 33) | 3.6 m  64 ( 37)
+  share 0.8, 3 kg, new                           : 2.1 m  48 ( 17) | 2.4 m  63 ( 25) | 3.0 m  65 ( 40) | 3.6 m  66 ( 44)
+  share 0.8, 3 kg, new, worst tenth of the sands : 2.1 m  47 ( 12) | 2.4 m  59 ( 23) | 3.0 m  65 ( 37) | 3.6 m  65 ( 41)
+  share 0.8, 5 kg, old                           : 2.1 m   0 (  0) | 2.4 m   0 (  0) | 3.0 m   0 (  0) | 3.6 m   0 (  0)
+  share 0.8, 5 kg, new                           : 2.1 m   0 (  0) | 2.4 m   0 (  0) | 3.0 m   0 (  0) | 3.6 m   0 (  0)
+  share 0.8, 5 kg, new, worst tenth of the sands : 2.1 m   0 (  0) | 2.4 m   0 (  0) | 3.0 m   0 (  0) | 3.6 m   0 (  0)

@@ -4,12 +4,14 @@ import signal
 import sys
 import traceback
 
+START = "python3 ~/GrappStar/jetson_smart/start.py"               # works from any folder; "python3 -m smart_rover" only from one
 HELP = """python3 -m smart_rover check     what can this machine do?
 python3 -m smart_rover demo      the desk demo: MOVING, STUCK, CANNOT TELL
 python3 -m smart_rover rescue    the same, and what it would tell the motors: OFF, then slowly back
 python3 -m smart_rover probe     try the ground: 15 cm asked, how far did it come?
 python3 -m smart_rover watch     a person with one button: when would you set the screw? It writes down the times
-python3 -m smart_rover --camera 0 --slope 2     what does it say about a spot on the lawn? (all choices: --help)"""
+python3 -m smart_rover digin --film x.mp4     how fast does a wheel dig in? Read from a film from the side
+python3 -m smart_rover --camera 0 --slope 2     what does it say about a spot on the lawn? (all choices: --help)""".replace("python3 -m smart_rover", START)
 
 
 def say(text):
@@ -52,18 +54,22 @@ def main(argv):
     if not argv or what in ("help", "-h"):
         say(HELP)
         return 0
-    if what not in ("check", "demo", "rescue", "probe", "watch") and not what.startswith("-"):
+    if what not in ("check", "demo", "rescue", "probe", "watch", "digin") and not what.startswith("-"):
         say("I don't know the word \"%s\". These work:\n%s" % (what, HELP))
         return 2
     try:
         if what == "check":
             from smart_rover.check import main as go
         else:
+            if what in ("demo", "rescue", "probe", "watch") and not {"--read", "--help", "-h"} & set(argv):
+                say("One moment, the picture comes in up to 20 seconds. To end it: click into the picture, then press q.")
             m = missing()
             if m:
                 say(m)
                 return 2
-            if what in ("demo", "rescue", "probe", "watch"):
+            if what == "digin":
+                from smart_rover.digin import main as go
+            elif what in ("demo", "rescue", "probe", "watch"):
                 from smart_rover.demo import main as show
 
                 def go(a):
@@ -71,7 +77,7 @@ def main(argv):
             else:
                 from smart_rover.desk import main as go
         signal.signal(signal.SIGINT, old if callable(old) else signal.default_int_handler)
-        r = go(argv[1:] if what in ("check", "demo", "rescue", "probe", "watch") else argv)
+        r = go(argv[1:] if what in ("check", "demo", "rescue", "probe", "watch", "digin") else argv)
         return r if isinstance(r, int) else 0
     except KeyboardInterrupt:
         say("Stopped.")

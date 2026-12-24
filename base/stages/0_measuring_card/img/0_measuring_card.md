@@ -16,7 +16,7 @@ No time to print? measuring_card_paper.pdf has the same dots for a normal paper 
 2. Take off the flat round steel cover, if it is still on. Keep it, and the small screws that held it, if you still have them.
 3. Wipe the grease off the top edge of the gearbox and off the top of the white wheel, so the edges can be seen. Leave the grease in the teeth.
 4. Lay the card on a table that has another colour than the card: a white card on a dark table, a dark card on white paper.
-5. Lay the motor in the big opening of the card, open side up, with the long round can pointing out through the open end. The motor may not cover the four big holes in the corners.
+5. Lay the motor in the big opening of the card, open side up, with the long round can pointing out through the open end. The motor must not cover the four big holes in the corners.
 
 ## Take the photos
 
@@ -43,4 +43,4 @@ The pictures above are drawn by a computer to show the idea. Your motor will loo
 - **The two or three holes round the gearbox's edge:** hold one of your M3 x 8 screws to them. Does it screw in, drop through, or not go in? And how thick is the metal there? (Without the old screws the new cover is held by three of your M3 x 8, from above or from below. The answer decides which.)
 - If you have a caliper: lay a ruler across the open gearbox and measure from the ruler's lower edge down to the flat top of the white wheel, and to its middle if that stands up. The photos give the same depths; two ways are better than one.
 
-Then the cover and the disc that touch your motor are made to fit. The motor stays unplugged until building sheet 2.
+Then the cover and the disc that touch your motor are made to fit. The motor stays unplugged until the sheet of stage 2 (base/stages/2_motor/2_motor.pdf) says so.

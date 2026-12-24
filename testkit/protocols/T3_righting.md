@@ -2,7 +2,7 @@
 
 **Why:** the dart can land on any side and works only if it gets onto its belly by itself.
 
-**Now?** Yes, with the plastic (PLA) dart, wired and bench tested. It is laid down by hand here. The 30 real landings of the report need the launcher; use the same sheet for them later and write "real shot".
+**Now?** Not yet: only with the **black** dart, wired and bench tested. **Never a battery cell in the plastic dart** (its own sheet: ONE_MOTOR). The dart is laid down by hand here. For the 30 real landings later use the same sheet and write "real shot".
 
 ![Sketch](sketches/T3.svg)
 

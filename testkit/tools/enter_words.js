@@ -195,21 +195,21 @@ const TESTS = {
   S2: {
     name: "The drill by hand", q: "Does one drill pull itself into the ground?", now: "Possible today with one printed drill. No motor.", time: "20 minutes",
     parts: {
-      first: { kilos: "Stop at 1 kg of push. Never harder.", name: "Three tries each", unit: "tries", setup: ["dents", "wet"], setupHelp: "Seen from the thick end: two dents turn right, one dent turns left.",
-        steps: ["Cardboard on the kitchen scale, set it to zero. Press the point on it until it shows 150 g, then 300 g, then 1 kg. Learn how each feels.", "Point on the ground, always the same push along the drill, turn slowly, up to 40 turns.", "Write how deep the point is after 10, 20 and 40 turns, in mm along the drill.", "New spot for every try, 10 cm from the last one. Film from the side, with the ruler beside it."],
+      first: { kilos: "Stop at 1 kg of push. Never harder.", name: "Three tries each", unit: "tries", mix: true, setup: ["dents", "wet"], setupHelp: "Seen from the thick end: two dents turn right, one dent turns left.",
+        steps: ["Cardboard on the kitchen scale, set it to zero. Press the point on it until it shows 150 g, then 300 g, then 1 kg. Learn how each feels.", "Point on the ground, always the same push along the drill, turn slowly, up to 40 turns.", "Write how deep the point is after 10, 20 and 40 turns, in mm along the drill.", "Three tries are turned the wrong way, on purpose. They show what your hand does alone. A yes counts only if the right way gets 1 cm deeper. The page draws which one is next.", "New spot for every try, 10 cm from the last one. Film from the side, with the ruler beside it."],
         safe: ["The point is sharp. Keep the other hand out of its way.", "Not where cables or pipes lie."], spoils: ["I hit a stone", "I pushed harder than planned", "I turned the wrong way", "It was an old hole"],
-        rows: [["ordinary", "Ordinary ground"], ["bed", "Dug bed"]].flatMap(([g, w]) => [[150, 45], [150, 20], [300, 45], [1000, 45]].map(([p, l]) => [w + ", " + (p === 1000 ? "1 kg" : p + " g") + (l === 20 ? ", flat" : ""), { ground: g, push_g: String(p), lean_deg: String(l) }, 3])), flow: null },
-      repeat: { kilos: "Stop at 150 g of push here.", name: "Ten more", now: "Only behind door YES, on 27 December.", unit: "tries", setup: ["dents", "wet"], setupHelp: "Seen from the thick end: two dents turn right, one dent turns left.",
+        rows: [["ordinary", "Ordinary ground"], ["bed", "Dug bed"]].flatMap(([g, w]) => [[150, 45], [150, 20], [300, 45], [1000, 45]].map(([p, l]) => [w + ", " + (p === 1000 ? "1 kg" : p + " g") + (l === 20 ? ", flat" : ""), { ground: g, push_g: String(p), lean_deg: String(l), turned: "right" }, 3]).concat(g === "ordinary" ? [[w + ", 150 g, WRONG WAY", { ground: g, push_g: "150", lean_deg: "45", turned: "wrong" }, 3]] : [])), flow: null },
+      repeat: { kilos: "Stop at 150 g of push here.", name: "Ten more", now: "Only behind door YES, when your calendar says \"The drill again\".", unit: "tries", setup: ["dents", "wet"], setupHelp: "Seen from the thick end: two dents turn right, one dent turns left.",
         steps: ["Only when the first three tries say door YES.", "The same as before: 150 g in ordinary ground, ten times at 45 degrees and ten times flat.", "Under 5 of 10 on one of the two lines? Then door HALF."], safe: ["The point is sharp. Keep the other hand out of its way."], spoils: ["I hit a stone", "I pushed harder than planned", "It was an old hole"],
-        rows: [["Ordinary ground, 150 g", { ground: "ordinary", push_g: "150", lean_deg: "45" }, 10], ["Ordinary ground, 150 g, flat", { ground: "ordinary", push_g: "150", lean_deg: "20" }, 10]], flow: null }
+        rows: [["Ordinary ground, 150 g", { ground: "ordinary", push_g: "150", lean_deg: "45", turned: "right" }, 10], ["Ordinary ground, 150 g, flat", { ground: "ordinary", push_g: "150", lean_deg: "20", turned: "right" }, 10]], flow: null }
     }
   },
   S3: {
     kilos: "Stop at 5 kg, with the long point at 3 kg. The plastic can snap.",
     name: "The small screw by hand", q: "Does it hold 2.5 kg?", now: "Possible today with the two printed screws and a luggage scale.", time: "30 minutes", unit: "screws", soil: true,
-    steps: ["Settled garden soil, not dug, no thick grass. Learn on the kitchen scale how 1.5 kg of push feels.", "Handle on, press with 1.5 kg, turn right. 13 turns are enough.", "All the way in: eye over the head, handle on top, screwed tight. Not all the way: no eye. Tie a cord round the screw right at the ground.", "Hook the scale in. Pull level and slowly. Write the highest kg.", "Out again: turn left about 13 turns, then lift. New spot, 50 cm away."],
+    steps: ["Settled garden soil, not dug, no thick grass. Learn on the kitchen scale how 1.5 kg of push feels.", "Handle on, press with 1.5 kg, turn right. 13 turns are enough.", "All the way in: eye over the head, handle on top, screwed tight. Not all the way: no eye. Tie a cord round the screw right at the ground.", "Hook the scale in. Pull level and slowly. Write the highest kg.", "2 of 3 must hold 2.5 kg. If not: three with the long point, and then all 3 must hold, because it is a second chance.", "Out again: turn left about 13 turns, then lift. New spot, 50 cm away."],
     safe: ["Glasses on. Nobody in line with the pull.", "Ask first: no cable or pipe under that spot."],
-    spoils: ["I hit a stone", "I pushed much harder than 1.5 kg", "The cord slipped off"],
+    spoils: ["I hit a stone", "I pushed much harder than 1.5 kg"],
     rows: [["Short point", { tip: "short" }, 3], ["Long point", { tip: "long" }, 3, "long"]],
     flow: [{ num: "guess", q: v => ["Your own guess first", v._label + ": how many kg will it hold? Then you see ours."], when: v => !v._guessed },
       { do: v => ({ title: v._label + ", screw " + v.nr, lines: ["New spot. Press with 1.5 kg, turn right, 13 turns.", "Do not pull yet."], stop: "Glasses on. Stop at " + P.SMALL.screw_stop_kg[v.tip] + " kg when you pull.", done: "It is in, or it stopped" }) },
@@ -236,12 +236,23 @@ const TESTS = {
   const many = d => d.part === "repeat" ? "10" : "3";
   Object.keys(TESTS.S2.parts).forEach(part => { TESTS.S2.parts[part].flow = [
     { num: "guess", q: v => ["Your own guess first", v._label + ": how many of " + many({ part }) + " tries go in past 2 cm? Then you see ours."], when: v => !v._guessed },
-    { do: v => ({ title: v._label, lines: ["New spot, 10 cm from the last one.", flat(v) ? "Hold the drill low, about 20 degrees to the ground." : "Lean the drill to about 45 degrees.", "Push along the drill with " + kg(v) + ". Turn " + (v.dents === "one" ? "left" : "right") + ", slowly, 10 turns."], stop: "Stop at " + kg(v) + " of push. Never harder when it does not go in.", done: "10 turns are done" }) },
+    { do: v => ({ title: v._label, lines: ["New spot, 10 cm from the last one.", flat(v) ? "Hold the drill low, about 20 degrees to the ground." : "Lean the drill to about 45 degrees.", "Push along the drill with " + kg(v) + ". Turn " + ((v.dents === "one") === (v.turned !== "wrong") ? "LEFT" : "RIGHT") + ", slowly, 10 turns." + (v.turned === "wrong" ? " That is the wrong way, on purpose. The same push as always." : "")], stop: "Stop at " + kg(v) + " of push. Never harder when it does not go in.", done: "10 turns are done" }) },
     { num: "mm10", q: ["How deep after 10 turns?", "In mm along the drill. Not in at all is 0."] },
     { num: "mm20", when: v => shallow(v, "mm10"), q: ["10 more turns. How deep after 20?", "The same push. In mm along the drill."] },
     { num: "mm40", when: v => shallow(v, "mm10", "mm20"), q: ["20 more turns. How deep after 40?", "The same push. In mm along the drill."] },
     { pick: "going", when: v => !shallow(v, "mm10", "mm20", "mm40"), q: "It is past 2 cm. Is it still going deeper?" }]; });
 }
-const SOON = [["Test cart in the sand", "Type it into the page of the garden pull test (ENTER_PULLS), under sand test. Not here, so that no number stands twice."]];      /* tests whose sheet is not fixed yet: [name, one line]. They show on the first page, and nothing can be typed in */
+const SOON = [["Garden pull test", "It has its own page (ENTER_PULLS). First morning rounds 1 to 6, second morning 7 to 12, 90 minutes each. The days stand in your calendar."], ["Test cart in the sand", "Type it into the page of the garden pull test (ENTER_PULLS), under sand test. Not here, so that no number stands twice."]];      /* tests whose sheet is not fixed yet: [name, one line]. They show on the first page, and nothing can be typed in */
 const HOME = [["Small tests", ["S1", "S2", "S3", "S4"]], ["With things from the house", ["T9", "T7", "T0", "T8"]], ["With the dart", ["T1", "T2", "T3"]], ["With the launcher", ["T6", "T4", "T5"]]];
-const SPOILS = ["The scale froze or slipped", "Somebody touched it", "I typed the wrong try in"];
+/* when something goes wrong: one short rule each. The garden sheet and the help page use the same words */
+const TROUBLE = {
+  slipped: "**The cord slips off:** press \"This try is spoiled\", reason \"slipped\". One more in its place. Both stay in the list.",
+  numbers: "**Two people read two numbers:** the one who does not look at this page decides. Your own number goes into the note.",
+  rain: "**Rain in the middle of a round:** press \"This try is spoiled\", reason \"stopped, rain\". Another day the whole round again, as another soil: wet ground has its own number. Nothing is deleted.",
+  spot: "**The screw turns on the spot:** that is a result, it counts. Choose \"it only dug a hole\", pull it there all the same. Photo of the depth, the thread and the hole."
+};
+const TROUBLE_AT = { S1: ["slipped", "numbers"], S2: ["numbers", "rain"], S3: ["slipped", "numbers", "rain", "spot"], S4: ["slipped", "numbers", "rain"], T1: ["numbers", "rain"], T2: ["slipped", "numbers", "rain"], T9: ["slipped", "numbers", "rain"] };
+/* what the answers are called, for "with and without the spoiled tries" */
+const END_WORDS = { digs: "digs in", weak: "digs too little", slides: "slides", held: "held", yes: "door YES", no: "door NO", hand: "the hand did it, no door", check: "does not fit together", "half A": "door HALF, road A", "half B": "door HALF, road B", "half open": "door HALF", slide: "passed", slide_long: "passed with the long point", long: "short point not passed", stop: "both points failed", works: "it works", fails: "it does not work", open: "open", cure: "the hand pushes the cart",
+  in: "the sum fits", out: "the sum is wrong", unclear: "not clear", limit: "held to the limit", dart: "the dart holds more", other: "the other one holds more", none: "no clear difference", few: "too few" };
+const SPOILS = ["Slipped: the cord came off", "Stopped, rain", "The scale froze or slipped", "Somebody touched it", "I typed the wrong try in"];

@@ -121,9 +121,9 @@ The program then shows the fault `SWITCH_DISAGREE` ("SW_HOME closed while cocked
 - `duty` below 0.27 is raised to 0.27 (below that the current reading is not good enough).
 - `max_n` is the pull at the DART. Over 50 N: `BAD_ARG`.
 - **Close-tow cap.** With the dart close, the line turns over the front of the launcher and pushes the carriage back. The
-  base lowers `max_n` so that this push stays under what the springs hold. With the present params and two or three
-  springs: 11 N with `line_m` unknown, 13 N at 0.5 m, 23 N at 1 m, 31 N at 1.5 m, 40 N from 2.3 m, 50 N from 3.9 m. With one
-  spring half of that. `get tow_cap_n` gives the present cap; `LIMIT` then carries `"capped":true`. `retrieve` is not capped (20 N).
+  base lowers `max_n` so that this push stays under what the springs hold. With the present params and three springs
+  (by `line_m`, about 0.3 m of the line lies inside the launcher): 11 N with `line_m` unknown, 13 N at 0.5 m, 23 N at 1 m, 31 N at 1.5 m, 40 N from 2.3 m, 50 N from 3.9 m. With two
+  springs two thirds of that, with one spring a third: the setting `springs` must be right. `get tow_cap_n` gives the present cap; `LIMIT` then carries `"capped":true`. `retrieve` is not capped (20 N).
 - A pull ends at `max_n` when the 200 ms average reaches it, or the raw value stays over it for 30 ms, or it rises so fast
   that it will be there in 60 ms (a stiff line).
 - `until:"stop"`: at `max_n` `LIMIT` with `holding:false` and back to `IDLE`. After 240 s: `ABORTED` `why:"timeout"`.
@@ -280,7 +280,7 @@ way out is a shot. Look, `clear`, repeat the action.
 After "no release seen" or "fire cycle took too long" the base no longer believes that a dart is in the launcher: `arm` answers
 `NOT_SEATED`. **Go and look.** Has it flown, with the carriage at the front: `cal rest`, `clear`, and repair the contact on the right-hand lever.
 Is the line between drum and rail **hard like a guitar string**, with the sled about 20 cm back: the sled hangs on it (jammed collar). Then **no command helps**, and
-`clear`, `cock` would even answer `COCKED`, `READY`: keep away, the line has to be cut (`docs/build/src/13_troubleshooting.md`). Is the line soft, and it is
+`clear`, `cock` would even answer `COCKED`, `READY`: keep away, the line has to be cut (section 13 of the build guide, `docs/build/GrappStar_Build_Guide.pdf`). Is the line soft, and it is
 still drawn with the dart in it: `clear`, `cock`, `cal seated`, then `arm` and `fire`. The Jetson's console refuses all of them until somebody has typed what they saw.
 
 A `stop` in the first half second after a real shot also ends in doubt (with one spring or rubber bands until the big gear is back at rest): fault `SWITCH_DISAGREE`, look, `cal rest`, `clear`.

@@ -60,10 +60,10 @@ def three_doors():
     text("**Test not done when you have to choose? Take the middle door, road B,** and do the test in the first dry hour.", 415, y, PW - 415 - m, 11.5)
     gap = 14; w = (PW - 2 * m - 2 * gap) / 3; top, bot = PH - 240, 26
     doors = [("YES", "It goes in at 150 g in ordinary ground, also held flat.", H + "/img/dart.png", None, "the dart's soft parts, 40 min",
-              "The two garden mornings. After both hand-ins: one drill with its motor, then wire the dart.", "PLAN_YES"),
-             ("HALF", "Only with more push, or only in a bed dug today.", R + "/docs/next_version/drill_bite/tips.png", (150, 60, 1235, 630), "four drill ends, 1.9 h. Road B, with dry sand in reach: also the scoop, 4.4 h",
+              "The two garden mornings. After both hand-ins: one drill with its motor, then the plastic dart with one motor on a cable.", "PLAN_YES"),
+             ("HALF", "Only with more push, or only in a bed dug today.", R + "/docs/next_version/drill_bite/tips.png", (150, 60, 1235, 630), "four drill ends, 1.9 h. Road B, with dry sand in reach: first the salt test, 3.4 h",
               "Measure why with the rod. Then try four ends side by side.", "PLAN_HALF"),
-             ("NO", "Not even at 1 kg, also not in the bed. Check first: turned the right way?", R + "/docs/next_version/anchor_tests/img/pieces.png", None, "four drill ends, 1.9 h. With dry sand in reach: also the scoop, 4.4 h",
+             ("NO", "Not even at 1 kg, also not in the bed. Check first: turned the right way?", R + "/docs/next_version/anchor_tests/img/pieces.png", None, "four drill ends, 1.9 h. With dry sand in reach: first the salt test, 3.4 h",
               "Wire nothing. Pull other shapes out of the garden, 58 times.", "PLAN_NO")]
     for i, (name, when, fn, crop, prints, do, page) in enumerate(doors):
         x = m + i * (w + gap); cx = x + w / 2

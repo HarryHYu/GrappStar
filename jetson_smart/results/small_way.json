@@ -1,0 +1,66 @@
+{
+ "0 cm, added up": {
+  "tries": 34,
+  "blind": 0,
+  "says cm (middle)": -0.02,
+  "from": -0.05,
+  "to": 0.03,
+  "says 2 cm or more": 0
+ },
+ "0 cm, still pictures": {
+  "tries": 34,
+  "blind": 0,
+  "says cm (middle)": 0.0,
+  "from": -0.01,
+  "to": 0.01,
+  "says 2 cm or more": 0
+ },
+ "1 cm, added up": {
+  "tries": 34,
+  "blind": 0,
+  "says cm (middle)": 0.98,
+  "from": 0.93,
+  "to": 1.02,
+  "says 2 cm or more": 0
+ },
+ "1 cm, still pictures": {
+  "tries": 34,
+  "blind": 0,
+  "says cm (middle)": 0.99,
+  "from": 0.95,
+  "to": 1.03,
+  "says 2 cm or more": 0
+ },
+ "2 cm, added up": {
+  "tries": 34,
+  "blind": 0,
+  "says cm (middle)": 1.98,
+  "from": 1.91,
+  "to": 2.08,
+  "says 2 cm or more": 15
+ },
+ "2 cm, still pictures": {
+  "tries": 34,
+  "blind": 0,
+  "says cm (middle)": 1.99,
+  "from": 1.92,
+  "to": 2.05,
+  "says 2 cm or more": 13
+ },
+ "4 cm, added up": {
+  "tries": 34,
+  "blind": 0,
+  "says cm (middle)": 3.98,
+  "from": 3.85,
+  "to": 4.12,
+  "says 2 cm or more": 34
+ },
+ "4 cm, still pictures": {
+  "tries": 34,
+  "blind": 0,
+  "says cm (middle)": 3.96,
+  "from": 3.81,
+  "to": 4.18,
+  "says 2 cm or more": 34
+ }
+}

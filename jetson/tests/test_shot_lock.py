@@ -10,7 +10,7 @@ import pytest
 
 from basesim_transport import find_basesim, start_basesim
 from grappstar import cli
-from grappstar.comms.shot_lock import FRONT, GEAR, HARD, LEVER, Locked, ShotLock
+from grappstar.comms.shot_lock import BAR, FRONT, GEAR, HARD, LEVER, Locked, ShotLock
 
 MOVES = ("clear", "cock", "arm", "fire", "jog", "reel", "tow", "retrieve", "creep", "cal")
 OK = ("status", "ping", "get", "set", "stop", "estop")
@@ -98,7 +98,10 @@ def test_only_the_right_sentence_opens_and_it_must_fit_the_lever():
     assert k.looked("cock") is None and k.looked("status") is None
     assert "20 cm" in k.looked(FRONT)
     assert "cuts the line BETWEEN DRUM AND RAIL" in k.looked(HARD) and not tried(k, "clear")
-    assert "LOADED" in k.looked("I looked. The sled is on the gear, the line is soft!")
+    assert "Not opened" in k.looked(BAR) and not tried(k, "clear")          # the bar alone says nothing about the sled
+    assert "Not opened yet" in k.looked("I looked. The sled is on the gear, the line is soft!") and not tried(k, "clear")
+    k = ShotLock(b)                                             # the next single command: it remembers the first sentence
+    assert not tried(k, "cock") and "LOADED" in k.looked("I looked from 2 m, the red bar is in.")
     assert tried(k, "clear")                                    # the base still shows the old fault: it must not lock again
     assert tried(ShotLock(b), "clear")                          # nor in the next single command
     b.why = ""
@@ -127,9 +130,9 @@ def test_not_while_the_shot_runs_and_not_without_data():
 def test_in_the_console():
     b = Base(); ShotLock(b).cmd("fire", token=1); b.sent.clear()
     out = io.StringIO()
-    cli.base_console(b, io.StringIO(f"clear\ncock\ncal seatd\nstop\n{GEAR}\nclear\nquit\n"), out)
+    cli.base_console(b, io.StringIO(f"clear\ncock\ncal seatd\nstop\n{GEAR}\nclear\n{BAR}\nclear\nquit\n"), out)
     t = out.getvalue()
-    assert b.sent == ["stop", "clear"] and t.count("LOCKED") == 3 and "LOOKED Opened" in t and "ERROR" in t and "seated" in t
+    assert b.sent == ["stop", "clear"] and t.count("LOCKED") == 4 and "LOOKED Opened" in t and "ERROR" in t and "seated" in t
 
 
 def _run(port, *args):
@@ -187,3 +190,50 @@ def test_with_the_real_program():
                 assert "Opened" in k.looked(LEVER) and tried(k, "clear")
     finally:
         c.close()
+
+
+def test_every_refusal_names_the_card():
+    from grappstar.comms.shot_lock import HARD_HELP, HELP
+    from grappstar.mission import EMERGENCY, base_err_text
+    from grappstar.comms.base import BaseError
+    for t in (HELP, HARD_HELP, EMERGENCY, base_err_text(BaseError("cock", "NO_SHOT_SEEN"))):
+        assert "docs/safety/EMERGENCY_CARD.pdf" in t
+    for t in (HELP, EMERGENCY, base_err_text(BaseError("cock", "NO_SHOT_SEEN"))):
+        assert "do not touch it, treat it as loaded" in t.lower()
+
+
+def test_the_page_never_empties_what_the_console_began():
+    """Both sentences typed, cleared, then the console is closed before the shot: the page still refuses, until RESET."""
+    b = Base(why="no release seen (SW_HOME did not close)"); k = ShotLock(b)
+    k.shut(b.why); k.looked(GEAR); k.looked(BAR)
+    assert tried(k, "clear")
+    b.why = ""
+    assert tried(k, "cock")
+    page = Base(); g = ShotLock(page).guard()
+    with pytest.raises(Exception, match="NO_SHOT_SEEN"):
+        page.cmd("fire", token=1)
+    assert not page.sent and tried(ShotLock(b), "cock")         # a new console may go on
+    page.evt(evt="RESET", ok=True)
+    assert page.cmd("cock")["ok"] and not g.why and not os.path.exists(g.path)
+
+
+@pytest.mark.parametrize("key,sent", [("\n", True), ("\x03", False), ("\x04", False)])
+@pytest.mark.parametrize("words", [("tow",), ("cmd", "jog", "dir=-1", "ms=200")])
+def test_a_single_pull_asks_the_person_at_the_keyboard(words, key, sent):
+    """Enter pulls, Ctrl+C and Ctrl+D do not. A script (no keyboard) is not asked: test_single_commands."""
+    import pty
+    from grappstar.comms.mock_base import serve_pty
+    mb = serve_pty(time_scale=10)
+    a, z = pty.openpty()
+    try:
+        p = subprocess.Popen([sys.executable, "-m", "grappstar", "base", *words, "--port", mb.pty_path], stdin=z, stdout=subprocess.PIPE,
+                             stderr=subprocess.STDOUT, text=True, cwd=os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                             preexec_fn=lambda: (os.setsid(), __import__("fcntl").ioctl(0, __import__("termios").TIOCSCTTY, 0)))
+        time.sleep(2.5)
+        assert p.poll() is None                                 # it waits, nothing was sent
+        os.write(a, key.encode())
+        t = p.communicate(timeout=40)[0]
+        assert "Everybody 2 m away from the rope?" in t and ("not sent" in t) != sent and ('"ok"' in t) == sent, t
+        assert sent or p.returncode == 1
+    finally:
+        os.close(a); os.close(z); mb.stop()

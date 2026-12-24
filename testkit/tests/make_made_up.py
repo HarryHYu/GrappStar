@@ -129,6 +129,9 @@ def main(out=OUT):
     for tip, l in (("short", ((6, "stood", 1.8, "moved"), (10, "in", 3.1, "moved"), (5, "hole", 0.9, "moved"))), ("long", ((10, "in", 3.0, "limit"), (9, "stood", 2.8, "moved"), (10, "in", 2.7, "snapped")))):
         for i, (d, w, kg_, e) in enumerate(l):
             add("S3", soil_no=1, soil_kind="loam_settled", tip=tip, nr=i + 1, guess=4, depth_cm=d, stopped=w, peak_kg=kg_, ended=e)
+    for i, (k, kg_, cart, slip, w) in enumerate((("tied", 2.5, 0, 0, "nothing"), ("floor", 0.3, 60, 0, "nothing"), ("free", 1.9, 55, 2, "nothing"), ("free", 2.4, 48, 4, "nothing"), ("free", 1.6, 61, 1, "nothing"), ("free", 2.8, 44, 14, "anchor"),
+                                                 ("free", 2.1, 50, 3, "nothing"), ("locked", 4.6, 12, 30, "anchor"), ("other", 0.5, 5, 40, "anchor"))):
+        add("S4", soil_no=2, soil_kind="sand_dry", kind=k, nr=1 if k != "free" else i - 1, guess=2, peak_kg=kg_, cart_cm=cart, slip_cm=slip, gave=w)
     for t, rs in rows.items():
         names = (["part"] if sc[t]["parts"] else []) + [c["name"] for c in sc[t]["columns"]]
         with open(os.path.join(out, "MADE_UP_" + sc[t]["file"] + ".csv"), "w", newline="", encoding="utf-8") as f:

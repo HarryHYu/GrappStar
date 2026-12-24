@@ -4,7 +4,7 @@
 
 ![system](system_sum/system.png)
 
-**The whole result in one picture, for a judge:** [the map](system_sum/map/README.md).
+**The whole result in one picture, for a judge:** [the map](system_sum/map/README.md). **One machine worth building, or none? The tests that decide it, in order:** [which way](which_way/README.md).
 
 **What this page says**
 
@@ -114,6 +114,8 @@ Extra weight and chances are **my guesses**, for a 5 kg rover in dry sand. They 
 
 ## Set before the crossing: the missing row
 
+> **Corrected on 24 December: the depths below are too kind.** Turning helps a screw into soil less than we thought (measured by others, `drill_bite/turning/TURNING.md`). In settled soil the screw of a 2 / 3 / 5 kg rover stops after about 18 / 26 / 36 mm with the short point and 26 / 36 / 52 with the long one, and holds 2.5 kg in 0 / 1 / 8 and 3 / 7 / 26 of 100 imagined places. **So "set before" is no longer the first choice for a small rover:** see [which way](which_way/README.md). The hand test still decides, pressed only as hard as the rover can.
+
 *My guess was committed (5a670e80) before I read path A in NEXT_VERSION.md. All calculated.*
 
 **The idea.** The rover stops on firm ground, turns a small screw in, pulls on it as a test, drives into the doubtful patch and pays out line. If it gets stuck, it winds itself **back**. Nothing is thrown: no springs, no question to the police registry. The way back is known.
@@ -129,7 +131,8 @@ Extra weight and chances are **my guesses**, for a 5 kg rover in dry sand. They 
 | **25 N, the pass mark of the hand test** | **0.69 / 0.49 / 0.31** | 0.95 / 0.75 / 0.57 | 0.19 / 0.06 / no |
 | 52 N and more: now the winch is the limit | 0.87 / 0.62 / 0.39 | 1.13 / 0.88 / 0.65 | 0.61 / 0.36 / 0.13 |
 
-- **The sums for the same screw in the same soil go from 7 to 95 N, because of one assumption. So no box says "yes".** The hand test picks the row, the wheel test the number.
+- **24 December: checked with 44 cases (66 pulls) measured by others ([hold_checked](set_before/hold_checked/README.md)).** Our high formula fits (1.1 times), the low one gives a quarter. All the way in, settled soil holds about 82 N (42 to 181), more than the plastic may bear. **Open is only how deep the screw gets.** The rows with 7 and 15 N now stand for a screw that stopped early, or for dry crumbly ground.
+- **So still no box says "yes".** The hand test picks the row, the wheel test the number.
 - Screw in dry sand, 4 N: almost useless. The 140 g scoop, **laid down by a person** and pulled tight first: about 55 N (30 to 90), so the last row.
 - With dead wheels: no, everywhere on the level.
 
@@ -177,7 +180,7 @@ Extra weight and chances are **my guesses**, for a 5 kg rover in dry sand. They 
 - Under 1 kg in half of them: drop the small screw.
 - Between: long thin point and 12 V, then once more.
 
-**If it passes, "set before" is still the one to build first: 65 % sure** (my judgement, no calculation; it was 75 and 70 before). Nothing flies, nothing waits for a letter, and the anchor is **tested by its own pull before the rover takes a risk**. That last point now matters more than before: a screw that stopped at 5 cm shows at once whether it holds. The thrown one still needs bought parts, and its scoop has not held anything either.
+**If it passes, pressed only with what your rover can give, "set before" is the one to build first: 65 % sure** (my judgement, no calculation; it was 75 and 70 before). Nothing flies, nothing waits for a letter, and the anchor is **tested by its own pull before the rover takes a risk**. That last point now matters more than before: a screw that stopped at 5 cm shows at once whether it holds. The thrown one still needs bought parts, and its scoop has not held anything either.
 
 | Way with one spare motor | Good | Bad | Use it |
 |---|---|---|---|

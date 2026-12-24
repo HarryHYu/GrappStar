@@ -1,6 +1,6 @@
 # Hazard analysis: launcher, rope and dart, from the printer to the shelf
 
-For an engineer, a parent, a teacher or an ethics board. State of 23 December 2026: launcher D65, base program 3.0.8, dart v37. **Every number is calculated or simulated. Nothing of this version has been fired, pulled or tested on soil.** The one page papers for the day itself are `RISK_ASSESSMENT`, `TEST_DAY_CARD_HAND`, `TEST_DAY_CARD_MOTOR`, `EMERGENCY_CARD` and `BATTERY_CARD`. For the small tests without springs: `SMALL_TESTS_CARD` and part 3b.
+For an engineer, a parent, a teacher or an ethics board. State of 24 December 2026: launcher D65, base program 3.0.8, dart v37. **Every number is calculated or simulated. Nothing of this version has been fired, pulled or tested on soil.** The one page papers for the day itself are `RISK_ASSESSMENT`, `TEST_DAY_CARD_HAND`, `TEST_DAY_CARD_MOTOR`, `EMERGENCY_CARD` and `BATTERY_CARD`. For the small tests without springs: `SMALL_TESTS_CARD` and part 3b.
 
 ## 1. What must be done before the first spring goes on
 
@@ -12,7 +12,7 @@ Points 1 to 4 and 7 stand in the building sheets since 23 December. Doing them i
 4. **MUST. The free zone.** The free zone is 20 m long and 10 m wide, on every ground. 15 m is enough only if a solid end closes it over the whole width: a brick wall, an earth bank or a closed wooden fence, at least 2 m high, with no window and nobody behind it. See part 5. (Until 24 December 2026 it said 15 m on grass. An older building sheet said 4 m of width.)
 5. **MUST. The emergency card is filled in and printed.** Before this file no paper for the test day had an emergency number, first aid, a fire plan, or a rule for "it did not fly".
 6. **MUST. Program base-3.0.8 or newer on the launcher's computer board**, and two rules for people: after any shot that the program did not report, STOP, plug out, go and look from behind before any new command; and nobody works alone at a drawn launcher. In base-3.0.4 one flickering or dead contact at the front could lead to an unwanted or an empty shot, and a second reviewer found more such ways in base-3.0.6 (part 4).
-7. **SHOULD. A time limit and shade.** Nothing said how long it may stay drawn. PLA gets soft from about 60 C, a dark part in summer sun comes near that. Limit: 10 minutes, in the shade.
+7. **SHOULD. A time limit and shade.** Nothing said how long it may stay drawn. PLA gets soft from about 55 to 60 C, a dark part in summer sun comes near that. Limit: 10 minutes, in the shade.
 8. **DONE in the program (base-3.0.5, 23 December), still to be tested on the board: motor driver off when nothing runs.** Both enable wires go low 0.5 s after each stop and high again only for a run (BENCH_TEST step 10c). So one stuck input alone can no longer fire it; a driver that is broken inside still can, that is why the string stays a MUST. Still to do: measure the ohms from RPWM to GND and from LPWM to GND at the driver: open means fit 10 k there as well.
 
 ## 2. How much energy, and what it does to an eye
@@ -128,7 +128,7 @@ A simple sum: ballistics without air drag and without the rope (the case that go
 | 2 | 4.4 m, 4.9 m | 7.0 m | 10.0 m | 14.2 m | 3.3 m |
 | 3 | 5.9 m, 6.7 m | 9.9 m | 14.1 m | 20.3 m | 4.6 m |
 
-With the weaker springs of the maker's list three springs should land at 4.8 m (rope on) or 5.5 m (no rope), and 999 of 1000 stop within 11.3 m on grass and 16.2 m on a hard floor. The zone is not made smaller for that.
+With the weaker springs of the maker's list one spring should land at 1.6 m (rope on) or 1.8 m (no rope), as test sheet T4 says. Three springs should land at 4.8 m (rope on) or 5.5 m (no rope), and 999 of 1000 stop within 11.3 m on grass and 16.2 m on a hard floor. The zone is not made smaller for that.
 
 **The free zone is 20 m long and 10 m wide, on every ground. 15 m is enough only if a solid end closes it over the whole width: a brick wall, an earth bank or a closed wooden fence, at least 2 m high, with no window and nobody behind it.** On grass 15 m would cover 999 of 1000 throws of this sum, but not our own worst case below, and the spreads are guesses. The sides need 5 m each. With 4 m of width, 4 of 100 throws with 3 springs end outside on grass and 11 of 100 on a hard floor. With the rope tied to the drum it cannot go beyond its 9 m. Worst case by hand (25 % more speed, 47 degrees): lands at 10.9 m, stops at about 16 m.
 

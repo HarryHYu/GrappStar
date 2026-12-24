@@ -1,0 +1,127 @@
+control, way 0: same depth as holds.py in 100 of 100 cases
+control, way 1: same depth as holds.py in 100 of 100 cases
+settled garden soil, 480 cases each.  Middle depth (half of the cases lie between), 7 cm or deeper, middle hold in kg, share that holds 1.5 kg; turning force; pull at the neck that breaks the core when it stands as deep as the middle case
+  as drawn
+     0.6 kg:  24 mm (20 to 32), 7 cm in   1 %,  0.3 kg, 1.5 kg in   5 %, 0.003 N m, breaks at  2.7 kg
+     0.9 kg:  36 mm (28 to 44), 7 cm in   4 %,  0.7 kg, 1.5 kg in  23 %, 0.007 N m, breaks at  3.1 kg
+     1.5 kg:  52 mm (42 to 64), 7 cm in  19 %,  1.9 kg, 1.5 kg in  59 %, 0.021 N m, breaks at  4.0 kg
+  core 7 mm
+     0.6 kg:  32 mm (24 to 44), 7 cm in  11 %,  0.5 kg, 1.5 kg in  23 %, 0.006 N m, breaks at  1.7 kg
+     0.9 kg:  46 mm (36 to 66), 7 cm in  22 %,  1.3 kg, 1.5 kg in  48 %, 0.017 N m, breaks at  2.1 kg
+     1.5 kg: 100 mm (56 to 100), 7 cm in  53 %,  5.0 kg, 1.5 kg in  79 %, 0.057 N m, breaks at 11.4 kg
+  core 6 mm
+     0.6 kg:  42 mm (30 to 100), 7 cm in  29 %,  1.0 kg, 1.5 kg in  41 %, 0.013 N m, breaks at  1.2 kg
+     0.9 kg:  66 mm (46 to 100), 7 cm in  47 %,  4.0 kg, 1.5 kg in  69 %, 0.044 N m, breaks at  1.9 kg
+     1.5 kg: 100 mm (100 to 100), 7 cm in  79 %,  5.0 kg, 1.5 kg in  92 %, 0.085 N m, breaks at  7.2 kg
+  core 5 mm
+     0.6 kg: 100 mm (42 to 100), 7 cm in  58 %,  5.0 kg, 1.5 kg in  67 %, 0.071 N m, breaks at  4.2 kg
+     0.9 kg: 100 mm (100 to 100), 7 cm in  77 %,  5.0 kg, 1.5 kg in  85 %, 0.088 N m, breaks at  4.2 kg
+     1.5 kg: 100 mm (100 to 100), 7 cm in  94 %,  5.0 kg, 1.5 kg in 100 %, 0.092 N m, breaks at  4.2 kg
+  point as long as the screw, 100 mm
+     0.6 kg:  36 mm (28 to 52), 7 cm in  15 %,  0.7 kg, 1.5 kg in  32 %, 0.006 N m, breaks at  3.1 kg
+     0.9 kg:  54 mm (42 to 80), 7 cm in  32 %,  2.0 kg, 1.5 kg in  60 %, 0.016 N m, breaks at  4.1 kg
+     1.5 kg:  84 mm (64 to 100), 7 cm in  68 %,  5.0 kg, 1.5 kg in  89 %, 0.040 N m, breaks at  8.5 kg
+  point only 48 mm
+     0.6 kg:  18 mm (14 to 22), 7 cm in   0 %,  0.1 kg, 1.5 kg in   0 %, 0.002 N m, breaks at  2.5 kg
+     0.9 kg:  26 mm (20 to 30), 7 cm in   1 %,  0.3 kg, 1.5 kg in   2 %, 0.004 N m, breaks at  2.8 kg
+     1.5 kg:  36 mm (30 to 44), 7 cm in  12 %,  0.8 kg, 1.5 kg in  25 %, 0.012 N m, breaks at  3.1 kg
+  thread 15 mm wide
+     0.6 kg:  26 mm (20 to 34), 7 cm in   6 %,  0.3 kg, 1.5 kg in  14 %, 0.005 N m, breaks at  2.8 kg
+     0.9 kg:  37 mm (28 to 50), 7 cm in  12 %,  0.9 kg, 1.5 kg in  34 %, 0.015 N m, breaks at  3.2 kg
+     1.5 kg:  56 mm (44 to 100), 7 cm in  32 %,  2.7 kg, 1.5 kg in  70 %, 0.047 N m, breaks at  4.2 kg
+  step 5 mm
+     0.6 kg:  28 mm (22 to 36), 7 cm in   4 %,  0.4 kg, 1.5 kg in  13 %, 0.004 N m, breaks at  2.8 kg
+     0.9 kg:  40 mm (32 to 52), 7 cm in  10 %,  1.0 kg, 1.5 kg in  34 %, 0.010 N m, breaks at  3.3 kg
+     1.5 kg:  60 mm (46 to 100), 7 cm in  33 %,  2.7 kg, 1.5 kg in  70 %, 0.029 N m, breaks at  4.6 kg
+  step 12 mm
+     0.6 kg:  22 mm (18 to 28), 7 cm in   0 %,  0.2 kg, 1.5 kg in   2 %, 0.002 N m, breaks at  2.6 kg
+     0.9 kg:  32 mm (26 to 40), 7 cm in   1 %,  0.5 kg, 1.5 kg in  14 %, 0.006 N m, breaks at  3.0 kg
+     1.5 kg:  48 mm (40 to 58), 7 cm in  10 %,  1.5 kg, 1.5 kg in  49 %, 0.016 N m, breaks at  3.7 kg
+  hole 4 mm made before
+     0.6 kg:  54 mm (48 to 64), 7 cm in  18 %,  2.1 kg, 1.5 kg in  66 %, 0.024 N m, breaks at  4.1 kg
+     0.9 kg:  62 mm (54 to 100), 7 cm in  36 %,  3.4 kg, 1.5 kg in  80 %, 0.034 N m, breaks at  4.7 kg
+     1.5 kg: 100 mm (66 to 100), 7 cm in  68 %,  5.0 kg, 1.5 kg in  96 %, 0.067 N m, breaks at 19.8 kg
+  hole 6 mm made before
+     0.6 kg: 100 mm (68 to 100), 7 cm in  70 %,  5.0 kg, 1.5 kg in  98 %, 0.073 N m, breaks at 19.8 kg
+     0.9 kg: 100 mm (100 to 100), 7 cm in  88 %,  5.0 kg, 1.5 kg in 100 %, 0.082 N m, breaks at 19.8 kg
+     1.5 kg: 100 mm (100 to 100), 7 cm in  99 %,  5.0 kg, 1.5 kg in 100 %, 0.084 N m, breaks at 19.8 kg
+  hole 8 mm made before
+     0.6 kg: 100 mm (100 to 100), 7 cm in 100 %,  5.0 kg, 1.5 kg in 100 %, 0.084 N m, breaks at 19.8 kg
+     0.9 kg: 100 mm (100 to 100), 7 cm in 100 %,  5.0 kg, 1.5 kg in 100 %, 0.084 N m, breaks at 19.8 kg
+     1.5 kg: 100 mm (100 to 100), 7 cm in 100 %,  5.0 kg, 1.5 kg in 100 %, 0.084 N m, breaks at 19.8 kg
+  core 6 mm and point 100 mm
+     0.6 kg: 100 mm (52 to 100), 7 cm in  67 %,  5.0 kg, 1.5 kg in  75 %, 0.062 N m, breaks at  7.2 kg
+     0.9 kg: 100 mm (90 to 100), 7 cm in  85 %,  5.0 kg, 1.5 kg in  90 %, 0.071 N m, breaks at  7.2 kg
+     1.5 kg: 100 mm (100 to 100), 7 cm in  98 %,  5.0 kg, 1.5 kg in 100 %, 0.074 N m, breaks at  7.2 kg
+  core 7 mm, point 100 mm, hole 4 mm
+     0.6 kg: 100 mm (100 to 100), 7 cm in 100 %,  5.0 kg, 1.5 kg in 100 %, 0.069 N m, breaks at 11.4 kg
+     0.9 kg: 100 mm (100 to 100), 7 cm in 100 %,  5.0 kg, 1.5 kg in 100 %, 0.070 N m, breaks at 11.4 kg
+     1.5 kg: 100 mm (100 to 100), 7 cm in 100 %,  5.0 kg, 1.5 kg in 100 %, 0.070 N m, breaks at 11.4 kg
+  two screws, turning against each other, each half the push
+     0.6 kg:  12 mm (8 to 14), 7 cm in   0 %,  0.1 kg, 1.5 kg in   0 %, 0.000 N m, breaks at  2.4 kg
+     0.9 kg:  18 mm (14 to 24), 7 cm in   0 %,  0.3 kg, 1.5 kg in   4 %, 0.001 N m, breaks at  2.5 kg
+     1.5 kg:  30 mm (24 to 38), 7 cm in   2 %,  0.9 kg, 1.5 kg in  31 %, 0.005 N m, breaks at  2.9 kg
+dug bed, 480 cases each.  Middle depth (half of the cases lie between), 7 cm or deeper, middle hold in kg, share that holds 1.5 kg; turning force; pull at the neck that breaks the core when it stands as deep as the middle case
+  as drawn
+     0.6 kg:  54 mm (42 to 68), 7 cm in  24 %,  0.7 kg, 1.5 kg in  28 %, 0.008 N m, breaks at  4.1 kg
+     0.9 kg: 100 mm (56 to 100), 7 cm in  54 %,  1.9 kg, 1.5 kg in  56 %, 0.020 N m, breaks at 19.8 kg
+     1.5 kg: 100 mm (100 to 100), 7 cm in  86 %,  3.4 kg, 1.5 kg in  83 %, 0.030 N m, breaks at 19.8 kg
+  core 7 mm
+     0.6 kg: 100 mm (54 to 100), 7 cm in  55 %,  2.1 kg, 1.5 kg in  56 %, 0.022 N m, breaks at 11.4 kg
+     0.9 kg: 100 mm (100 to 100), 7 cm in  80 %,  3.4 kg, 1.5 kg in  79 %, 0.030 N m, breaks at 11.4 kg
+     1.5 kg: 100 mm (100 to 100), 7 cm in  98 %,  3.8 kg, 1.5 kg in  94 %, 0.033 N m, breaks at 11.4 kg
+  core 6 mm
+     0.6 kg: 100 mm (100 to 100), 7 cm in  79 %,  3.4 kg, 1.5 kg in  78 %, 0.031 N m, breaks at  7.2 kg
+     0.9 kg: 100 mm (100 to 100), 7 cm in  92 %,  3.7 kg, 1.5 kg in  89 %, 0.034 N m, breaks at  7.2 kg
+     1.5 kg: 100 mm (100 to 100), 7 cm in 100 %,  3.9 kg, 1.5 kg in  97 %, 0.035 N m, breaks at  7.2 kg
+  core 5 mm
+     0.6 kg: 100 mm (100 to 100), 7 cm in  92 %,  3.7 kg, 1.5 kg in  88 %, 0.035 N m, breaks at  4.2 kg
+     0.9 kg: 100 mm (100 to 100), 7 cm in 100 %,  3.9 kg, 1.5 kg in  97 %, 0.036 N m, breaks at  4.2 kg
+     1.5 kg: 100 mm (100 to 100), 7 cm in 100 %,  3.9 kg, 1.5 kg in  97 %, 0.036 N m, breaks at  4.2 kg
+  point as long as the screw, 100 mm
+     0.6 kg:  88 mm (64 to 100), 7 cm in  68 %,  2.2 kg, 1.5 kg in  62 %, 0.015 N m, breaks at  9.9 kg
+     0.9 kg: 100 mm (86 to 100), 7 cm in  90 %,  3.3 kg, 1.5 kg in  79 %, 0.021 N m, breaks at 19.8 kg
+     1.5 kg: 100 mm (100 to 100), 7 cm in 100 %,  3.8 kg, 1.5 kg in  95 %, 0.024 N m, breaks at 19.8 kg
+  point only 48 mm
+     0.6 kg:  38 mm (30 to 46), 7 cm in  16 %,  0.3 kg, 1.5 kg in  15 %, 0.005 N m, breaks at  3.2 kg
+     0.9 kg:  48 mm (40 to 100), 7 cm in  42 %,  0.7 kg, 1.5 kg in  40 %, 0.013 N m, breaks at  3.7 kg
+     1.5 kg: 100 mm (100 to 100), 7 cm in  79 %,  3.2 kg, 1.5 kg in  76 %, 0.032 N m, breaks at 19.8 kg
+  thread 15 mm wide
+     0.6 kg:  58 mm (44 to 100), 7 cm in  35 %,  1.0 kg, 1.5 kg in  42 %, 0.019 N m, breaks at  4.4 kg
+     0.9 kg: 100 mm (60 to 100), 7 cm in  61 %,  3.0 kg, 1.5 kg in  67 %, 0.043 N m, breaks at 19.8 kg
+     1.5 kg: 100 mm (100 to 100), 7 cm in  90 %,  4.3 kg, 1.5 kg in  90 %, 0.055 N m, breaks at 19.8 kg
+  step 5 mm
+     0.6 kg:  62 mm (46 to 100), 7 cm in  36 %,  1.1 kg, 1.5 kg in  42 %, 0.012 N m, breaks at  4.7 kg
+     0.9 kg: 100 mm (62 to 100), 7 cm in  66 %,  2.7 kg, 1.5 kg in  66 %, 0.025 N m, breaks at 19.8 kg
+     1.5 kg: 100 mm (100 to 100), 7 cm in  92 %,  3.7 kg, 1.5 kg in  88 %, 0.031 N m, breaks at 19.8 kg
+  step 12 mm
+     0.6 kg:  48 mm (38 to 60), 7 cm in  15 %,  0.5 kg, 1.5 kg in  19 %, 0.007 N m, breaks at  3.7 kg
+     0.9 kg:  64 mm (52 to 100), 7 cm in  40 %,  1.3 kg, 1.5 kg in  46 %, 0.013 N m, breaks at  4.9 kg
+     1.5 kg: 100 mm (98 to 100), 7 cm in  79 %,  3.2 kg, 1.5 kg in  79 %, 0.027 N m, breaks at 19.8 kg
+  hole 4 mm made before
+     0.6 kg: 100 mm (66 to 100), 7 cm in  68 %,  2.8 kg, 1.5 kg in  69 %, 0.025 N m, breaks at 19.8 kg
+     0.9 kg: 100 mm (100 to 100), 7 cm in  90 %,  3.6 kg, 1.5 kg in  85 %, 0.030 N m, breaks at 19.8 kg
+     1.5 kg: 100 mm (100 to 100), 7 cm in 100 %,  3.8 kg, 1.5 kg in  96 %, 0.032 N m, breaks at 19.8 kg
+  hole 6 mm made before
+     0.6 kg: 100 mm (100 to 100), 7 cm in  98 %,  3.8 kg, 1.5 kg in  92 %, 0.032 N m, breaks at 19.8 kg
+     0.9 kg: 100 mm (100 to 100), 7 cm in 100 %,  3.9 kg, 1.5 kg in  97 %, 0.032 N m, breaks at 19.8 kg
+     1.5 kg: 100 mm (100 to 100), 7 cm in 100 %,  3.9 kg, 1.5 kg in  97 %, 0.032 N m, breaks at 19.8 kg
+  hole 8 mm made before
+     0.6 kg: 100 mm (100 to 100), 7 cm in 100 %,  3.9 kg, 1.5 kg in  97 %, 0.032 N m, breaks at 19.8 kg
+     0.9 kg: 100 mm (100 to 100), 7 cm in 100 %,  3.9 kg, 1.5 kg in  97 %, 0.032 N m, breaks at 19.8 kg
+     1.5 kg: 100 mm (100 to 100), 7 cm in 100 %,  3.9 kg, 1.5 kg in  97 %, 0.032 N m, breaks at 19.8 kg
+  core 6 mm and point 100 mm
+     0.6 kg: 100 mm (100 to 100), 7 cm in  97 %,  3.7 kg, 1.5 kg in  89 %, 0.028 N m, breaks at  7.2 kg
+     0.9 kg: 100 mm (100 to 100), 7 cm in 100 %,  3.8 kg, 1.5 kg in  97 %, 0.029 N m, breaks at  7.2 kg
+     1.5 kg: 100 mm (100 to 100), 7 cm in 100 %,  3.9 kg, 1.5 kg in  97 %, 0.029 N m, breaks at  7.2 kg
+  core 7 mm, point 100 mm, hole 4 mm
+     0.6 kg: 100 mm (100 to 100), 7 cm in 100 %,  3.9 kg, 1.5 kg in  97 %, 0.027 N m, breaks at 11.4 kg
+     0.9 kg: 100 mm (100 to 100), 7 cm in 100 %,  3.9 kg, 1.5 kg in  97 %, 0.027 N m, breaks at 11.4 kg
+     1.5 kg: 100 mm (100 to 100), 7 cm in 100 %,  3.9 kg, 1.5 kg in  97 %, 0.027 N m, breaks at 11.4 kg
+  two screws, turning against each other, each half the push
+     0.6 kg:  31 mm (24 to 40), 7 cm in   3 %,  0.3 kg, 1.5 kg in   9 %, 0.002 N m, breaks at  2.9 kg
+     0.9 kg:  44 mm (34 to 54), 7 cm in  11 %,  0.8 kg, 1.5 kg in  29 %, 0.005 N m, breaks at  3.5 kg
+     1.5 kg:  62 mm (48 to 100), 7 cm in  38 %,  2.4 kg, 1.5 kg in  62 %, 0.013 N m, breaks at  4.7 kg
+MAKING THE HOLE in settled garden soil, 10 cm deep: energy, blows (10 / 50 / 90 of 100 soils)
+  rod 6 mm, hammer 0.5 kg from 30 cm: 2.9 / 4.2 / 6.1 J, 4 / 6 / 8 blows
+  rod 8 mm, hammer 0.5 kg from 30 cm: 5.2 / 7.5 / 10.8 J, 7 / 10 / 15 blows

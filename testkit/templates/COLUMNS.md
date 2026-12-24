@@ -12,7 +12,7 @@ Words like `slid` have to be typed as they stand here.
 | `place` | Place |  | words |
 | `which_scale` * | Which scale (only for scale) |  | `luggage` luggage scale, `kitchen` kitchen scale |
 | `fps` * | Pictures a second, as set on the phone (only for phone) | 1/s | 20 to 2000 |
-| `item` * | What is weighed (only for mass) |  | `dart` dart, ready to fly, no rope, `dummy`, `plough` the plough to compare, `scoop` the light scoop, `plain` plain anchor to compare |
+| `item` * | What is weighed (only for mass) |  | `dart` dart, ready to fly, no rope, `dummy`, `plough` the plough to compare, `scoop` the one scoop, `plain` plain anchor to compare |
 | `nr` * | Number of this try |  | 1 to 999 |
 | `true_kg` * | True mass (only for scale) | kg | 0 to 30 |
 | `shown_kg` * | The scale shows (only for scale) | kg | 0 to 50 |
@@ -68,12 +68,13 @@ Words like `slid` have to be typed as they stand here.
 | `place` | Place |  | words |
 | `soil_no` * | Soil number, the same number as in T7 |  | 1 to 99 |
 | `soil_kind` * | Which soil |  | `bed_dug` dug bed: loose, dug not long ago, `loam_settled` settled soil: moist, not dug for months, `sand_dry` dry sand: runs through the fingers, `sand_damp` damp sand: a ball of it holds, `lawn_hard` hard lawn: firm, full of roots, `ground_dry` dry hard ground or gravel, `other` other, see note |
-| `anchor` * | Which anchor |  | `dart` the dart, drilled in, `plough` the printed plough, same mass, `scoop` the light scoop, only in dry sand, weighed as it is, `plain` plain anchor of the same mass |
+| `anchor` * | Which anchor |  | `dart` the dart, drilled in, `plough` the printed plough, same mass, `scoop` the one scoop, only in dry sand, weighed as it is, `plain` plain anchor of the same mass |
 | `leg` * | The dart's leg |  | `on` on, folded on its back, `off` taken off, `none` plough, scoop or plain anchor, has no leg |
 | `rope_height_cm` * | Height of the scale's hook above the ground | cm | 0 to 250 |
 | `rope_dist_cm` * | From the hook to the dart or plough, along the ground | cm | 50 to 1500 |
 | `limit_kg` * | Your limit: 4 for the PLA dart, 8 for the strong one, plough and scoop the same as the dart on that day | kg | 1 to 8 |
 | `nr` * | Number of this try |  | 1 to 999 |
+| `guess` | Your own guess | kg | 0 to 100 |
 | `depth_mm` | Drills in the ground before the pull | mm | 0 to 150 |
 | `peak5_kg` | Number 1: highest number before it had moved 5 cm | kg | 0 to 12 |
 | `peak_kg` | Number 2: highest number in the whole film, up to 120 cm | kg | 0 to 12 |
@@ -287,6 +288,7 @@ Words like `slid` have to be typed as they stand here.
 | `deep_mm` * | Stick: how deep in the ground | mm | 30 to 400 |
 | `limit_kg` * | Your limit | kg | 1 to 40 |
 | `nr` * | Number of this try |  | 1 to 999 |
+| `guess` | Your own guess | kg | 0 to 100 |
 | `peak_kg` * | Highest number on the scale | kg | 0 to 45 |
 | `stopped_by` * | What ended the pull |  | `moved` the stick tipped over, `limit` it held, I stopped at the limit |
 | `film` | Name of the film or photo, only the name |  | words |
@@ -372,6 +374,32 @@ Words like `slid` have to be typed as they stand here.
 | `stopped` * | Why it stopped |  | `in` all the way in, `stood` it did not go deeper, `hole` it only dug a hole |
 | `peak_kg` * | Highest pull | kg | 0 to 20 |
 | `ended` * | What ended the pull |  | `moved` it came out or moved, `limit` it held to the limit, I stopped, `snapped` the screw snapped |
+| `film` | Name of the film or photo, only the name |  | words |
+| `note` | Note |  | words |
+| `left_out` | Leave this try out of the sums? |  | `no`, `yes` |
+| `why_left_out` | Why left out |  | words |
+| `odd_ok` | Strange number, looked at twice, the page writes this by itself |  | leave empty |
+| `row_id` | the page writes this by itself |  | leave empty |
+| `who` | Initials of who typed it in |  | words |
+| `entered` | Day and time of typing in, the page writes this by itself |  | leave empty |
+| `asked` | What the page had asked for (spot, load, line), the page writes this by itself |  | leave empty |
+| `changed` | What was put right later, with the old value, the page writes this by itself |  | leave empty |
+
+## S4 The winch, turned by hand, pulls the stuck cart: `S4_winch_rescue.csv`
+
+| Column | What | Unit | Allowed |
+|---|---|---|---|
+| `date` * | Date |  | 2026-12-28 |
+| `place` | Place |  | words |
+| `soil_no` * | Soil number, the same number as in T7 |  | 1 to 99 |
+| `soil_kind` * | Which soil |  | `bed_dug` dug bed: loose, dug not long ago, `loam_settled` settled soil: moist, not dug for months, `sand_dry` dry sand: runs through the fingers, `sand_damp` damp sand: a ball of it holds, `lawn_hard` hard lawn: firm, full of roots, `ground_dry` dry hard ground or gravel, `other` other, see note |
+| `kind` * | Which pull |  | `tied` 0. line tied to the cart itself, `floor` 1. on the floor, line to a table leg, `free` 2. dug in, wheels free, stick, `locked` 3. dug in, wheels locked, stick, `other` 4. dug in, wheels free, screw or scoop |
+| `nr` * | Number of this try |  | 1 to 999 |
+| `guess` * | Your own guess | kg | 0 to 50 |
+| `peak_kg` * | Highest pull | kg | 0 to 30 |
+| `cart_cm` * | The cart moved | cm | 0 to 300 |
+| `slip_cm` * | The anchor slipped | cm | 0 to 300 |
+| `gave` * | What gave way? |  | `nothing`, `anchor` the anchor, `wheel` a wheel lifted, `line` the line, `part` a printed part, `hand` my hand |
 | `film` | Name of the film or photo, only the name |  | words |
 | `note` | Note |  | words |
 | `left_out` | Leave this try out of the sums? |  | `no`, `yes` |

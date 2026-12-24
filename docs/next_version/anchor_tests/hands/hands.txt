@@ -1,0 +1,43 @@
+1. UPRIGHT PIECES at their stop weight, cord 5 mm above the ground
+   thick_stick   in earth 13.9 times; worst: 15 kg:  2.8 MPa at 35 mm under the ground (sand), 9.0 times to break = 135 kg; groove of the cord  0.9 MPa; 15 % grid, only the walls:  6.3 MPa, 4.0 times
+   long_screw    in earth  4.0 times; worst: 15 kg:  9.6 MPa at 35 mm under the ground (sand), 2.6 times to break =  39 kg; groove of the cord  1.3 MPa; 15 % grid, only the walls: 17.0 MPa, 1.5 times
+   middle_stick  in earth  5.2 times; worst: 15 kg:  7.5 MPa at 35 mm under the ground (sand), 3.4 times to break =  50 kg; groove of the cord  2.2 MPa; 15 % grid, only the walls: 13.2 MPa, 1.9 times
+   wide_screw    in earth  5.5 times; worst: 15 kg:  6.9 MPa at 23 mm under the ground (sand), 3.6 times to break =  54 kg; groove of the cord  1.3 MPa; 15 % grid, only the walls: 12.1 MPa, 2.1 times
+   thin_stick    in earth  6.8 times; worst:  5 kg:  5.6 MPa at 30 mm under the ground (sand), 4.5 times to break =  22 kg; groove of the cord  1.9 MPa; 15 % grid, only the walls:  8.0 MPa, 3.1 times
+   dart_drill    in earth  2.4 times; worst:  5 kg: 29.9 MPa at 58 mm under the ground (sand), 0.8 times to break =   4 kg; groove of the cord  2.9 MPa; 15 % grid, only the walls: 29.9 MPa, 0.8 times; nail 250 MPa
+   dart_drill, 5 kg, without its thin last 14 mm: 24.6 MPa at 49 mm, 1.0 times. The weak place is just under the end of the nail, and the point below it
+   dart_drill without the nail, 1.5 kg: 12.9 MPa at 38 mm, breaks at 2.9 kg
+2. PLATE AND PLOUGHS at 15 kg
+   plate: bends across the two holes 8 MPa, times 2.5 at the hole's edge 21 of 50 (along the layers): 2.4 times
+   flat plough: arm's eye 13 MPa with the notch, 3.9 times; foot of the arm 3 MPa; pulled 20 degrees to the side: 11 MPa of 25 (across the layers of the flat one), 2.3 times
+   folded plough: arm's eye 13 MPa with the notch, 2.0 times; foot of the arm 3 MPa; pulled 20 degrees to the side: 11 MPa of 25 (across the layers of the flat one), 2.3 times
+3. TURNING. A screwdriver 8 mm goes ACROSS through the head (hole 9 mm), it is a lever: no slot that could round off
+   long_screw  dug bed       needs up to 0.39 N m (stickiness 5 kPa GUESSED); two hands 5 cm from the middle:   4 N each; twists off at 17.2 N m, 1 mm under the ground
+   long_screw  settled soil  needs up to 1.18 N m (stickiness 15 kPa GUESSED); two hands 5 cm from the middle:  12 N each; twists off at 17.2 N m, 1 mm under the ground
+   long_screw  lawn          needs up to 3.14 N m (stickiness 40 kPa GUESSED); two hands 5 cm from the middle:  31 N each; twists off at 17.2 N m, 1 mm under the ground
+   wide_screw  dug bed       needs up to 0.57 N m (stickiness 5 kPa GUESSED); two hands 5 cm from the middle:   6 N each; twists off at 17.2 N m, 1 mm under the ground
+   wide_screw  settled soil  needs up to 1.71 N m (stickiness 15 kPa GUESSED); two hands 5 cm from the middle:  17 N each; twists off at 17.2 N m, 1 mm under the ground
+   wide_screw  lawn          needs up to 4.57 N m (stickiness 40 kPa GUESSED); two hands 5 cm from the middle:  46 N each; twists off at 17.2 N m, 1 mm under the ground
+   dart_drill  dug bed       needs up to 0.09 N m (stickiness 5 kPa GUESSED); two hands 5 cm from the middle:   1 N each; twists off at 1.3 N m, 48 mm under the ground
+   dart_drill  settled soil  needs up to 0.26 N m (stickiness 15 kPa GUESSED); two hands 5 cm from the middle:   3 N each; twists off at 1.3 N m, 48 mm under the ground
+   dart_drill  lawn          needs up to 0.69 N m (stickiness 40 kPa GUESSED); two hands 5 cm from the middle:   7 N each; twists off at 1.3 N m, 48 mm under the ground
+   at 0.25 N m the screwdriver presses the hole's two ends with 16 N: 0.9 MPa of 50
+   at 1.0 N m the screwdriver presses the hole's two ends with 62 N: 3.5 MPa of 50
+   at 3.0 N m the screwdriver presses the hole's two ends with 188 N: 10.4 MPa of 50
+   THE 10 cm SCREW of set_before (core 8.4, flat side), six sided head 7.4 in the handle:
+   0.13 N m: each corner 6 N on a strip 15 x 0.8 mm: 0.5 MPa of 50; head twisted 1.5 MPa; if the handle is 0.4 loose and touches only 2 corners: 1.6 MPa
+   0.25 N m: each corner 12 N on a strip 15 x 0.8 mm: 1.0 MPa of 50; head twisted 3.0 MPa; if the handle is 0.4 loose and touches only 2 corners: 3.1 MPa
+4. THE CORD, 1 mm Dyneema, breaks at about 100 kg new (GUESSED from the packet, 70 to 120)
+   groove of the sticks                    5 kg:  25 N a side, round a corner of 10.0 mm it presses the PLA with    3 MPa
+   groove of the sticks                   15 kg:  74 N a side, round a corner of 10.0 mm it presses the PLA with    9 MPa
+   two holes of the plate, printed edge    5 kg:  25 N a side, round a corner of 0.3 mm it presses the PLA with   61 MPa  -> the plastic gives way and rounds itself, a dent of about half a mm
+   two holes of the plate, printed edge   15 kg:  74 N a side, round a corner of 0.3 mm it presses the PLA with  184 MPa  -> the plastic gives way and rounds itself, a dent of about half a mm
+   eye of the plough                       5 kg:  25 N a side, round a corner of 0.4 mm it presses the PLA with   61 MPa  -> the plastic gives way and rounds itself, a dent of about half a mm
+   eye of the plough                      15 kg:  74 N a side, round a corner of 0.4 mm it presses the PLA with  184 MPa  -> the plastic gives way and rounds itself, a dent of about half a mm
+5. DRILL STAND
+   gap a side: rod in tube 0.40 mm; drill's thick end in tube 0.30; rod's six sided end in the nut pocket 0.17. With 0.2 of print error the six sided end sticks, with 0.3 the thick end too: file them
+   leg: 6.8 mm thick, stands out 52 mm, prints leaning 39 degrees; bends at its root and breaks at 1.5 kg on ONE foot (25 MPa); 8.4 mm thick: 2.8 kg
+   falls over with 0.17 kg: about 0.22 J; a leg takes 0.08 J before it breaks
+   falls over with 0.45 kg: about 0.57 J; a leg takes 0.08 J before it breaks
+   falls over with 1.1 kg: about 1.40 J; a leg takes 0.08 J before it breaks
+   cap: M3 x 8 through a cap of 1.5 to 2 mm: 6 mm left, 5 of them in the insert. Turning right at the cap tightens this screw and loosens the BOTTLE in its cap a little: screw it tight first

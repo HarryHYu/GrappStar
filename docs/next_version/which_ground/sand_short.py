@@ -9,7 +9,7 @@ cart turned: first number = highest kg in the first 4 cm (0 is allowed), second 
 It is added to every cart turned, because the scale does not see it. Tables without cart turned still work.
 For the cart the first number is the HIGHEST pull and the second the pull AT THE END (40 cm). For the scoop the second number counts."""
 # The printed order in each round, for every sand paper, since 24 December, before any pull: L locked, T turned; S scoop, C cart. It is not drawn on the day: paper slips blew away in both rehearsals.
-# A round is one TURNED pull. LOCKED is only the first and the last pull of the morning: was the cart really stuck, and is the sand still the same? The sticks stay on all morning. FREE is no part of the morning any more. Were some pulled at the end all the same (piece "cart free", rounds 1 to 3), they are only a hint.
+# A round is one TURNED pull. LOCKED is only the first and the last pull of the morning: is the sand still the same? The sticks stay on all morning. FREE is no part of the morning any more. Were some pulled at the end all the same (piece "cart free", rounds 1 to 3), they are only a hint.
 # Tables with the older order (L, F, T in every round) are read as before.
 ORDER = {1: "LT", 2: "T", 3: "T", 4: "T", 5: "T", 6: "TL", 7: "SC", 8: "CS", 9: "CS", 10: "SC", 11: "SC"}
 import csv, json, math, os, statistics as st, sys
@@ -77,7 +77,6 @@ def plan(there):
     k = [n for n in PIECES[:3] if there.get(n)]
     if "cart turned" not in k: return k
     at = lambda n: {int(r) for r in there.get(n, ())}; return [n for n in k if not (n == "cart free" and at(n) <= {1, 2, 3} or n == "cart locked" and len(at(n)) < 3 and at("cart free") <= {1, 2, 3})]
-STUCK = 2.1          # kg. A LOCKED pull under this: the cart was hardly stuck, the morning says nothing about the machine (a guess, the same number as in SAND_40_MINUTES)
 def few(n):
     """over 1 in so many rounds or fewer = a no. Half of four rounds would be a wrong no too often"""
     return 1 if n == 4 else 2

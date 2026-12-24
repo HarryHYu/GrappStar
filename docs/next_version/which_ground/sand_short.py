@@ -8,6 +8,9 @@ cart half speed (added 24 Dec 2026): first number = highest up to 4 cm, second =
 cart turned: first number = highest kg in the first 4 cm (0 is allowed), second number empty. The helper's own push from the dry run stands in a line above the table:  # helper_push_kg=0.7
 It is added to every cart turned, because the scale does not see it. Tables without cart turned still work.
 For the cart the first number is the HIGHEST pull and the second the pull AT THE END (40 cm). For the scoop the second number counts."""
+# The printed order in each round, for every sand paper, since 24 December, before any pull: L locked, F free, T turned; S scoop, C cart. It is not drawn on the day: paper slips blew away in both rehearsals.
+# Locked stands before free three times, after it three times. The sticks stay on from round 1 to 2, 3 to 4, 5 to 6.
+ORDER = {1: "LFT", 2: "TFL", 3: "FLT", 4: "TLF", 5: "LFT", 6: "TFL", 7: "SC", 8: "CS", 9: "CS", 10: "SC", 11: "SC"}
 import csv, json, math, os, statistics as st, sys
 H = os.path.dirname(os.path.abspath(__file__)); F = os.path.join(H, "prediction_sand_short.json"); G = 9.81
 PUSH = .7; HOLD = .5; PIECES = ("cart locked", "cart free", "cart turned", "cart half speed", "one scoop"); COL = "soil,round,piece,kg_first_5cm,kg_60_to_120cm,end,note".split(","); PRINTED = json.load(open(os.path.join(H, "../test_cart/cart.json"))); WIDTH = {5: 2.0, 10: 3.0, 15: 4.0}   # wheel widths in cm, GUESSED

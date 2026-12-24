@@ -112,6 +112,6 @@ It hits a wall, misses the tin, or its nose touches the wall by the stick: again
 
 - How thick the plough's edge is, nobody told us. I took 0.5 to 2 mm, all equally likely.
 - 20 of 20 is one kind of sand on one court. Counted as one sand or as twenty, the answer is nearly the same.
-- The strict sum has no heap and no furrow. The grain by grain sum of another team was asked and had not answered when this was written.
+- The strict sum has no heap and no furrow. **Grain by grain: not calculated.** That program of another team failed its own check first (a plate pushed straight down came out 46 % too low), so it says nothing about any scoop, for or against.
 - **It may lie over on one side. Worked out since then: [TIPS](../scoop_tips/TIPS.md).** All our digging sums look from the side and think it stands upright. In a simulation on hard ground ([leans.txt](../scoop_drop/leans.txt)) the pulled scoop tips by about 50 degrees onto one slanted edge, also when set down nearly straight. Pressing the nose into the sand should help, nobody has tried. The table test and the cup above see it.
 - **Mistake on the way:** my first run said 50 of 100 for the filed 104 g scoop. I had left the blunt rib of the first, wrong description in. Seen because the older check says 4.

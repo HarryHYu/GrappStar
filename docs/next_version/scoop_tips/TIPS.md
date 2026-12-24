@@ -51,7 +51,7 @@ Big scoop, 140 g with its coins. **Digs in, of 100,** started at 3 / 15 / 30 / 4
 
 1. Before the pull: are both sides equally high?
 2. In the first 5 cm: does the nose go down, or does the scoop roll onto one edge?
-3. Rolled: does it come up again after 10 to 20 cm, or slide on? **Write T for tipped.** T and a low number belong together? Then this page is right.
+3. Rolled: does it come up again after 10 to 20 cm, or slide on? **After 20 cm: is the nose under the sand or on top?** That is the most useful look of all. **Write T for tipped.** T and a low number belong together? Then this page is right.
 
 ## How sure is this?
 
@@ -60,5 +60,5 @@ Big scoop, 140 g with its coins. **Digs in, of 100,** started at 3 / 15 / 30 / 4
 - **The sum holds too much:** about three times what our older sums say. So only compare its numbers with each other, never read them as kilos.
 - **How hard sand pushes** when something is pressed down, pushed level or lifted: ratio 1 to 0.37 to 0.25, MEASURED by others in [dry grains](https://arxiv.org/pdf/1303.7065). How I put them together for a tipped blade is my own choice.
 - **Left out:** the heap in front, the furrow, stones, damp sand, a crust that breaks, the cord cutting into the sand. Friction 0.35 to 0.55 is a guess.
-- **Other sums:** our three older ones look from the side and cannot see tipping. The simulation on hard ground ([leans.txt](../scoop_drop/leans.txt)) said the same 50 degrees. The grain by grain sum has not answered yet.
+- **Other sums:** our three older ones look from the side and cannot see tipping. The simulation on hard ground ([leans.txt](../scoop_drop/leans.txt)) said the same 50 degrees. Grain by grain: not calculated, that program of another team failed its own check on a simple plate. So nothing independent confirms this page or speaks against it.
 - **Changed on the way:** the first V had no place for the printer's plate. The V that can be printed did a little worse, those numbers stand here.

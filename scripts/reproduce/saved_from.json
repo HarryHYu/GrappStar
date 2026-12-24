@@ -2048,7 +2048,7 @@
 }
 },
 "docs/rover/sums: python3 a_export.py && cc -O2 -o recoil recoil.c -lm && for s in model tipover pull who_first better wheels maypull power mission recoil_run recoil_back rule12 low_eye rope fix reach holes low_rope; do echo \"== $s\"; if [ $s = rope ]; then python3 rope.py build || exit 1; else python3 $s.py || exit 1; fi; done": {
-"seconds": 156,
+"seconds": 141,
 "saved": [
 "docs/rover/sums/better.json",
 "docs/rover/sums/fix.json",
@@ -2100,7 +2100,7 @@
 "base/cad/parts/hardware.py": "9805ca4a39ce5772",
 "base/cad/parts/launch.py": "c32154d9aa4d34b6",
 "base/cad/parts/launch_aim.py": "9463362e3d71bb80",
-"base/cad/parts/launch_d54.py": "9bc4341399b36067",
+"base/cad/parts/launch_d54.py": "e1f7696bc6b2bca1",
 "base/cad/parts/launch_dart_v37.json": "0c66f5ab97bef661",
 "base/cad/parts/launch_dart_v37_solid.npz": "36ebfe93e42ae982",
 "base/cad/parts/launch_gears.py": "af2741b9071f5cd2",
@@ -2112,9 +2112,9 @@
 "base/cad/parts/launch_switch.py": "9f9cd8855d50ea3a",
 "base/cad/parts/motor.py": "f3ea3a70d0e20af0",
 "base/cad/parts/rig.py": "39f9b0d3970bf3fe",
-"base/cad/parts/steps_d54.py": "9245294c601343f7",
+"base/cad/parts/steps_d54.py": "af428dc5e9175477",
 "base/cad/parts/winch.py": "c71306deb55be4f8",
-"base/out/d51/asm.json": "de318658770e9681",
+"base/out/d51/asm.json": "101fc7ff2c78b4ef",
 "base/out/d51/physics/d51_physics.json": "3e84bcb75e0874b9",
 "base/spec/params.py": "06cfb026698da8a1",
 "base/tools/__init__.py": "e3b0c44298fc1c14",
@@ -2146,7 +2146,7 @@
 }
 },
 "docs/rover/sums: python3 a_export.py && cc -O2 -o recoil recoil.c -lm && for s in tipover recoil_run rule12; do echo \"== $s\"; if [ $s = rope ]; then python3 rope.py build || exit 1; else python3 $s.py || exit 1; fi; done": {
-"seconds": 82,
+"seconds": 78,
 "saved": [
 "docs/rover/sums/parts.json",
 "docs/rover/sums/recoil.json",
@@ -2183,7 +2183,7 @@
 "base/cad/parts/hardware.py": "9805ca4a39ce5772",
 "base/cad/parts/launch.py": "c32154d9aa4d34b6",
 "base/cad/parts/launch_aim.py": "9463362e3d71bb80",
-"base/cad/parts/launch_d54.py": "9bc4341399b36067",
+"base/cad/parts/launch_d54.py": "e1f7696bc6b2bca1",
 "base/cad/parts/launch_dart_v37.json": "0c66f5ab97bef661",
 "base/cad/parts/launch_dart_v37_solid.npz": "36ebfe93e42ae982",
 "base/cad/parts/launch_gears.py": "af2741b9071f5cd2",
@@ -2195,9 +2195,9 @@
 "base/cad/parts/launch_switch.py": "9f9cd8855d50ea3a",
 "base/cad/parts/motor.py": "f3ea3a70d0e20af0",
 "base/cad/parts/rig.py": "39f9b0d3970bf3fe",
-"base/cad/parts/steps_d54.py": "9245294c601343f7",
+"base/cad/parts/steps_d54.py": "af428dc5e9175477",
 "base/cad/parts/winch.py": "c71306deb55be4f8",
-"base/out/d51/asm.json": "de318658770e9681",
+"base/out/d51/asm.json": "101fc7ff2c78b4ef",
 "base/out/d51/physics/d51_physics.json": "3e84bcb75e0874b9",
 "base/spec/params.py": "06cfb026698da8a1",
 "base/tools/__init__.py": "e3b0c44298fc1c14",

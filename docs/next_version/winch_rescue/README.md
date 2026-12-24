@@ -72,3 +72,5 @@ Friction and the pencil's strength (40 MPa) are GUESSED. One turn brings 14 cm o
 ## Not known
 
 The need with free wheels, the soil, the friction, how the line lies when nobody guides it, whether the soft fingers are needed (the finger on the collar does their work here), and whether a wet sandy line wears the drum.
+
+**What fails first, how it shows, play and a fall from the table:** [HANDS.md](HANDS.md).

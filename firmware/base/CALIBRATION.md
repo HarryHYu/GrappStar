@@ -63,24 +63,25 @@ pull at the dart = k_n_per_a x (27 / radius of the line on the drum in mm) x (am
 
 The operator page refuses a tow until this is calibrated. You need: a luggage scale; a solid post (a tree, a fence post) about 5 m in front of
 the launcher; **something springy** that gives 5 to 15 cm when you pull it with 2.5 kg (a bungee cord, or strong rubber bands side by side:
-try it by hand first); two or three springs fitted, launcher empty, carriage at the front; safety glasses. Without the springy part the line
+try it by hand first); **no springs:** strong cord tied tight from the front spring pins to the pins on the fork, where the springs would sit (as in `docs/rover/MOUNTING_SHEET.pdf`, step 4), it
+holds the carriage at the front and nothing is loaded; launcher empty; a towel to lay over the line; safety glasses. Without the springy part the line
 goes tight with a jerk, and the numbers come out wrong. Do it with the launcher on its board and a heavy crate on it. Already on the rover?
 Then one person holds the rover from behind: 25 N at the rope can tip a small rover onto its nose.
 
 1. **Free current.** Section 3b once more, now that everything has run in.
 2. Free the drum: `set require_seated false`, `{"id":4,"cmd":"jog","dir":1,"ms":800}`, one time each time the drum has to be freed, never twice in a row.
    Look at the carriage after every jog: it must stand at the front against the soft bumpers. It has moved: no more jog, the launcher counts as
-   loaded, BENCH_TEST.md "When something binds". Pull about 5 m of line out. In a row: line, scale, springy part, post. Leave the line about 30 cm loose. Measure from the front of the launcher to the scale, for
+   loaded, BENCH_TEST.md "When something binds". **`stop` and yellow plug out before a hand goes to the line or the drum.** Pull about 5 m of line out. In a row: line, scale, springy part, post. Leave the line about 30 cm loose. Measure from the front of the launcher to the scale, for
    example 4.8 m: `{"id":5,"cmd":"set","key":"line_m","val":4.8}`.
-3. Stand beside the line, never in line with it. First a gentle one: `{"id":6,"cmd":"tow","max_n":10}`, wait for `LIMIT`. The scale should show about
+3. Towel over the line, 3 m to the side of it, nobody in line with it on either end: if something lets go, scale and rubber fly. Yellow plug in. First a gentle one: `{"id":6,"cmd":"tow","max_n":10}`, wait for `LIMIT`. The scale should show about
    1 kg. Over 2 kg the motor is much stronger than planned: `stop`, and send the numbers before you go on.
-4. Now the pull that counts. `stop`, free the drum, pull the line 30 cm loose again (hold it: it lets go with a jerk), set `line_m` again, then
+4. Now the pull that counts. `stop`, free the drum, yellow plug out, pull the line 30 cm loose again (hold it: it lets go with a jerk), set `line_m` again, then
    `{"id":7,"cmd":"tow","max_n":25}`. At `LIMIT` write down its `tension_n` and what the scale shows. The gearbox holds the line, so there is time.
 5. Step 4 three times, always from a loose line. Each time work out: scale in kg x 9.81 / `tension_n`. Take the middle one of the three.
 6. New value = old value x that number. Example: the scale shows 2.31 kg, `tension_n` 25.4: 2.31 x 9.81 / 25.4 = 0.89, and 16.6 x 0.89 = 14.8. `stop`, then
    `{"id":8,"cmd":"set","key":"k_n_per_a","val":14.8}` (your number, not this one).
 7. Check, again from a loose line: `{"id":9,"cmd":"tow","max_n":20}`. The scale should show 1.6 to 2.4 kg. If not: steps 4 to 6 once more.
-8. `stop`, free the drum, untie the scale, `set require_seated true`.
+8. `stop`, free the drum, yellow plug out, untie the scale, `set require_seated true`. **Take the cord off.** Two people look and say "cord off".
 
 `tension_offset_n` stays as it is.
 

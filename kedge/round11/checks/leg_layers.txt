@@ -1,0 +1,30 @@
+ALL CALCULATED (grid 0.3 mm, 99.5 % value; with 0.2 mm the ring is 5 % higher). The piece gives at 0.38 N m a side (with rubbing). Bad layers hold 12 MPa.
+
+HAND SUM, ring: about 4 flats share 297 N at 0.305 N m, so 93 N each at 0.38; section 2.55 x 3.4 = 8.7 mm2: 10.7 MPa before any bending. No room for error at 12.
+HAND SUM, foot: 6.2 N at 123 mm from the hinge, all on one end 13 mm out: 80 N mm; section 4.35 x 2.2: 23 MPa; on both ends evenly 11; length for 12 MPa 8.3 mm
+
+RING, layers as printed today (leg on its back), worst of both turning ways, pull / shear between layers
+  as it is                                   13.3 / 12.7 at 0.305  ->  16.6 at the piece's limit  over 12
+  as it is, finer grid 0.2 mm                13.5 / 13.9 at 0.305  ->  17.3 at the piece's limit  over 12
+  shaft slot 3.2 wide                        13.3 / 12.7 at 0.305  ->  16.6 at the piece's limit  over 12
+  no shaft slot at all (cannot be put on)    11.7 / 11.0 at 0.305  ->  14.6 at the piece's limit  over 12
+  side plate 0.3 thicker                     12.2 / 11.4 at 0.305  ->  15.2 at the piece's limit  over 12
+  same, slot 0.3 shorter                     11.9 / 11.0 at 0.305  ->  14.8 at the piece's limit  over 12
+  ring 0.3 thicker                           11.8 / 12.2 at 0.305  ->  15.2 at the piece's limit  over 12
+  all of these together                      10.6 / 10.6 at 0.305  ->  13.2 at the piece's limit  over 12
+  smaller six-sided piece                    13.8 / 15.4 at 0.305  ->  19.2 at the piece's limit  over 12
+  much smaller six-sided piece               10.3 / 14.2 at 0.305  ->  17.7 at the piece's limit  over 12
+  as it is, PRINTED ON ITS SIDE               5.0 /  5.5 at 0.305  ->   6.9 at the piece's limit  1.75 times safe
+  the same, finer grid 0.2 mm                 4.5 /  6.3 at 0.305  ->   7.8 at the piece's limit  1.53 times safe
+
+TILTED ROUND ITS LONG AXIS (0 = on its back, 90 = on its side): ring / foot, MPa between the layers at the piece's limit
+    0 deg   16.6 /   5.0  
+   10 deg   17.1 /   7.3  
+   20 deg   16.4 /  10.1  
+   30 deg   15.1 /  13.1  
+   40 deg   14.5 /  16.2  
+   50 deg   12.6 /  19.4  
+   60 deg   11.4 /  21.7  
+   70 deg    9.7 /  22.8  
+   80 deg    8.1 /  22.6  
+   90 deg    6.9 /  20.9  

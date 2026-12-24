@@ -1,0 +1,33 @@
+<plate>
+    <metadata key="index" value="1" />
+    <metadata key="extruder_type" value="0 1" />
+    <metadata key="nozzle_volume_type" value="0 0" />
+    <metadata key="printer_model_id" value="" />
+    <metadata key="nozzle_diameters" value="0.4,0.4" />
+    <metadata key="timelapse_type" value="0" />
+    <metadata key="prediction" value="3059" />
+    <metadata key="weight" value="8.38" />
+    <metadata key="pause_count" value="0" />
+    <metadata key="first_layer_time" value="16533687299867672576.000000" />
+    <metadata key="outside" value="false" />
+    <metadata key="support_used" value="true" />
+    <metadata key="label_object_enabled" value="true" />
+    <metadata key="support_material_on_wipe_tower" value="false" />
+    <metadata key="enable_filament_dynamic_map" value="false" />
+    <metadata key="has_filament_switcher" value="false" />
+    <metadata key="multi_nozzle_diameter_mode" value="0" />
+    <metadata key="filament_maps" value="1" />
+    <metadata key="limit_filament_maps" value="2" />
+    <object identify_id="100" name="righting_leg" skipped="false" />
+    <object identify_id="101" name="coupler_L" skipped="false" />
+    <object identify_id="102" name="coupler_R" skipped="false" />
+    <object identify_id="103" name="leg_coupler_L" skipped="false" />
+    <object identify_id="104" name="leg_coupler_R" skipped="false" />
+    <object identify_id="105" name="leg_coupler_spare_1" skipped="false" />
+    <object identify_id="106" name="leg_coupler_spare_2" skipped="false" />
+    <filament id="1" tray_info_idx="GFN97" type="PPA-CF" color="#262626" used_m="2.98" used_g="8.38" group_id="0" nozzle_diameter="0.40" volume_type="Standard" used_for_object="true" used_for_support="true" directly_used="true" total_load_time="29.00" total_unload_time="0.00" />
+    <nozzle id="0" extruder_id="1" nozzle_diameter="0.4" volume_type="Standard" />
+    <layer_filament_lists>
+      <layer_filament_list filament_list="0" layer_ranges="0 59" />
+    </layer_filament_lists>
+  </plate>

@@ -30,6 +30,8 @@
 
 ## Pack
 
+**Printed pieces lie in the shade under a light towel, never in a closed bag. Before each pull hold the piece in your hand: it feels warm? Back into the shade until it does not.**
+
 | For the pull | For the ground | To write and film | For you |
 |---|---|---|---|
 | both sticks, screw, spares, 2 cords (your 1 mm line, or a cord that hardly stretches: **no nylon, no elastic**), a small towel to hang over the cord, luggage scale (none: PULL_WITHOUT_A_SCALE, folder docs/build/HAVE_IT), spare battery for it, board (60 cm or longer) with ruler, screwdriver up to 8 mm, hammer, block of soft wood, garden trowel, old cloth to wipe the pieces | spade, old knife, second ruler, a stick cut to 40 cm, tall jar with lid, washing-up liquid, a second jar that closes, thin rod (rod test sheet), kitchen scale and a litre tin, 32 twigs, 2 litres of water in bottles, bag to hang them | form on a hard board, **safety card** (folder 1_NOW_the_first_three_days, file 03_Small_tests_card_read_before_you_pull), 2 pens, pencil, the slips, tape, 2 phones, power bank, a stand from which the phone looks down on the scale (a box and tape will do), **a plastic bag for phones, scale and form if it rains** | **safety glasses for everyone there**, gloves, closed shoes, hat, sun cream, drinking water, soap and water for the hands, plasters, phone number of an adult |

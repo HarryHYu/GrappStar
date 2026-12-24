@@ -135,8 +135,8 @@ def line_obj(name, p, col, d=1.0, near=None, m=None, parent=None, grow=0.0):
 
 # ---------------------------------------------------------------------------------------------- the dart
 class Dart:
-    def __init__(s, col="DART", inside=True, skip=(), wires=True, drill="#ff6a13", tpu="#ff6a13", dirt=0.0, ways=False):
-        s.ways = {} if ways else None; s.dir = os.path.join(REPO, "kedge", "out37"); J = json.load(open(os.path.join(s.dir, "parts.json"))); s.P = J["P"]; s.PJ = {p["name"]: p for p in J["parts"]}; s.col = col; s.O = {}
+    def __init__(s, col="DART", inside=True, skip=(), wires=True, drill="#ff6a13", tpu="#ff6a13", dirt=0.0, ways=False, kit="out37"):
+        s.ways = {} if ways else None; s.dir = os.path.join(REPO, "kedge", kit); J = json.load(open(os.path.join(s.dir, "parts.json"))); s.P = J["P"]; s.PJ = {p["name"]: p for p in J["parts"]}; s.col = col; s.O = {}
         e = lambda n, par=None: s._empty(n, par)
         s.root = e("dart"); s.g = dict(root=s.root, leg=e("dart_leg", s.root), podL=e("dart_podL", s.root), podR=e("dart_podR", s.root), axle=e("dart_axle", s.root)); s.g["augL"] = e("dart_augL", s.g["podL"]); s.g["augR"] = e("dart_augR", s.g["podR"])
         s.piv = dict(leg=s.PJ["righting_leg"]["pos"], podL=s.PJ["drill_leg_L"]["pos"], podR=s.PJ["drill_leg_R"]["pos"], axle=s.PJ["coupler_L"]["pos"])

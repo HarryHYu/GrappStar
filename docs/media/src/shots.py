@@ -234,6 +234,76 @@ def flight_tall():
     flight(tall=True)
 
 
+# ------------------------------------------------------------------------------------------------ the black dart (print round 11) opened on a workbench
+def _wood():
+    m = bpy.data.materials.new("bench"); m.use_nodes = True; t = m.node_tree; L = t.links.new; N_ = lambda k: t.nodes.new("ShaderNode" + k); B = t.nodes["Principled BSDF"]
+    co = N_("TexCoord"); mp = N_("Mapping"); mp.inputs["Scale"].default_value = (5.0, 90.0, 90.0); L(co.outputs["Object"], mp.inputs["Vector"])
+    no = N_("TexNoise"); no.inputs["Scale"].default_value = 1.0; no.inputs["Detail"].default_value = 9.0; no.inputs["Roughness"].default_value = 0.65; no.inputs["Distortion"].default_value = 0.6; L(mp.outputs["Vector"], no.inputs["Vector"])
+    cr = N_("ValToRGB"); e = cr.color_ramp.elements; e[0].position, e[0].color = 0.34, (0.012, 0.0065, 0.0035, 1); e[1].position, e[1].color = 0.68, (0.085, 0.045, 0.022, 1); L(no.outputs["Fac"], cr.inputs["Fac"]); L(cr.outputs["Color"], B.inputs["Base Color"])
+    bp = N_("Bump"); bp.inputs["Strength"].default_value = 0.35; bp.inputs["Distance"].default_value = 0.0004; L(no.outputs["Fac"], bp.inputs["Height"]); L(bp.outputs["Normal"], B.inputs["Normal"]); B.inputs["Roughness"].default_value = 0.42
+    return m
+
+
+def _lie(obs, at, yaw=0.0, flip=False):
+    """takes things off the dart and lays them on the bench: their middle at `at` (mm), turned by yaw, upside down if flip"""
+    bpy.context.view_layer.update(); W = [q.matrix_world.copy() for q in obs]; P = np.array([w @ v.co for q, w in zip(obs, W) for v in q.data.vertices]); c = (P.max(0) + P.min(0)) / 2
+    R = Matrix.Rotation(math.radians(yaw), 4, "Z") @ Matrix.Rotation(math.pi if flip else 0.0, 4, "X") @ Matrix.Translation(-Vector(c)); z = min((R @ Vector(p))[2] for p in P)
+    for q, w in zip(obs, W): q.parent = None; q.matrix_world = Matrix.Translation((at[0] / 1000, at[1] / 1000, -z)) @ R @ w
+
+
+def _screwdriver(at, yaw):
+    grip = G.plain("grip", "#1d4f8f", 0.45, bev=0.0004); steel = M("steel_x"); blk = M("black"); b = D.Build()
+    b.cyl((0, 0, 8), (48, 0, 8), 8.0, grip, seg=8); b.cyl((48, 0, 8), (54, 0, 8), 8.0, blk, 4.5, seg=32); b.ball((0, 0, 8), 7.4, grip, (0.45, 1, 1)); b.cyl((54, 0, 8), (112, 0, 8), 2.0, steel, seg=24); b.cyl((112, 0, 8), (119, 0, 8), 2.0, blk, 0.6, seg=6)
+    o_ = b.make("screwdriver", "ENV"); o_.matrix_world = D.mat(T((at[0], at[1], 0)) @ Rot((0, 0, 1), yaw))
+
+
+def _bowl(at, seed=3):
+    steel = G.plain("bowl_steel", (0.20, 0.21, 0.22, 1), 0.28, 0.5, metal_=1.0); brass = M("brass"); b = D.Build()
+    prof = [(0.01, 0.0), (15, 0.0), (20, 2.5), (25, 9), (27, 15), (26, 16), (24.6, 15), (23, 9.5), (18.5, 4.5), (13, 2.6), (0.01, 2.2)]; n = 72; m = len(prof)
+    V = [(r * math.cos(a), r * math.sin(a), z) for a in np.arange(n) / n * 2 * math.pi for r, z in prof]; F = [[i * m + j, ((i + 1) % n) * m + j, ((i + 1) % n) * m + j + 1, i * m + j + 1] for i in range(n) for j in range(m - 1)]; b._add(V, F, steel)
+    r = np.random.default_rng(seed)
+    for i in range(34):
+        lay = i // 20; q = (15.5 - 5 * lay) * math.sqrt(r.random()); a = r.uniform(0, 2 * math.pi); c = np.array([q * math.cos(a), q * math.sin(a), 4.6 + 3.4 * lay + max(0, q - 11) * 0.45]); d = r.normal(size=3); d[2] *= 0.35; d /= np.linalg.norm(d)
+        for k, rad in ((-2.0, 2.2), (-0.9, 1.85), (0.0, 2.3), (0.9, 1.85)): b.cyl(tuple(c + d * k), tuple(c + d * (k + 1.0)), rad, brass, seg=16)
+        b.cyl(tuple(c + d * 1.85), tuple(c + d * 1.95), 1.2, M("black"), seg=16)
+    o_ = b.make("bowl", "ENV"); o_.matrix_world = D.mat(T((at[0], at[1], 0)))
+
+
+def _lamp(foot, head, aim, power):
+    """a desk lamp: foot and head in mm, shining at aim"""
+    paint = G.plain("lamp_paint", (0.022, 0.024, 0.027, 1), 0.35, 0.5, coat=0.2); b = D.Build(); f, h, t = np.array(foot, float), np.array(head, float), np.array(aim, float); d = (t - h) / np.linalg.norm(t - h); el = np.array([f[0], f[1], 0.0]) / 2 + h / 2 + np.array([-45.0, 25.0, 45.0])
+    b.cyl((f[0], f[1], 0), (f[0], f[1], 9), 34, paint, seg=64); b.cyl((f[0], f[1], 8), tuple(el), 4.0, paint, seg=20); b.cyl(tuple(el), tuple(h - d * 26), 4.0, paint, seg=20); b.ball(tuple(el), 7.0, paint, (1, 1, 1))
+    b.cyl(tuple(h - d * 30), tuple(h - d * 14), 11, paint, 16, seg=48); b.cyl(tuple(h - d * 14), tuple(h + d * 24), 17, paint, 34, seg=48); b.ball(tuple(h + d * 4), 11.0, G.plain("bulb", (1.0, 0.62, 0.30, 1), 0.5, emit=14.0), (1, 1, 1))
+    b.make("lamp", "ENV"); E.area("lamp_light", Vector(tuple((h + d * 30) / 1000)), Vector(tuple(t / 1000)), (0.055, 0.055), power, (1.0, 0.70, 0.42), 180)
+
+
+BENCH = dict(wide=dict(yaw=0.0, leg=((4, 98), 3), belly=((-10, 62), -2), top=((124, 44), -62), hatch=((113, -5), 20), augL=((-55, -70), 8), augR=((-32, -94), 3), driver=((22, -92), 6), bowl=(134, -46), foot=(-148, 82), head=(-118, 46, 78)),
+             tall=dict(yaw=58.0, leg=((-58, 52), 62), belly=((-30, 86), 55), top=((58, -2), 60), hatch=((60, 68), 20), augL=((24, -82), 50), augR=((50, -68), 55), driver=((-64, -148), 8), bowl=(-52, -94), foot=(62, 172), head=(22, 132, 128)))
+
+
+def bench(kind):
+    A = BENCH[kind]; d = D.Dart(kit="out39", drill="#ff6a13", tpu="#17181b", skip=("cell_1", "cell_2", "cell_ring_1", "cell_ring_2", "camera_dummy", "on_key", "tow_line", "jst_plug", "drill_lead_L_span"))
+    R = Rot((0, 0, 1), A["yaw"]); d.root.matrix_basis = D.mat(R @ T((-80, 0, 21))); bpy.context.view_layer.update()
+    lg = [q for n, q in d.O.items() if n in ("righting_leg", "leg_coupler_L", "leg_coupler_R", "leg_shaft")]; _lie(lg, *A["leg"])
+    for n, k, fl in (("cover_belly", "belly", True), ("cover_top", "top", False), ("hatch", "hatch", False), ("drill_leg_L_auger", "augL", False), ("drill_leg_R_auger", "augR", False)): _lie([d.O[n]], *A[k], flip=fl)
+    dr = G.pla("drill", "#ff6a13", 0.34)                                                              # the drills beside it are the orange PLA ones for dry tries
+    for n in ("drill_leg_L_auger", "drill_leg_R_auger"): me = d.O[n].data; me.materials.clear(); me.materials.append(dr)
+    _screwdriver(*A["driver"]); _bowl(A["bowl"])
+    E.world((0.0035, 0.003, 0.0028), 1.0); v = [(-1.5, -1.5, 0), (1.5, -1.5, 0), (1.5, 1.5, 0), (-1.5, 1.5, 0)]; me = bpy.data.meshes.new("benchtop"); me.from_pydata(v, [], [[0, 1, 2, 3]]); me.materials.append(_wood()); q = bpy.data.objects.new("benchtop", me); D.coll("ENV").objects.link(q)
+    _lamp(A["foot"], A["head"], (0, -5, 10), o("lamp", 2.2))
+    E.area("fill", Vector((0.35, -0.45, 0.45)), Vector((0, 0, 0)), (0.5, 0.4), o("fill", 1.7), (0.72, 0.82, 1.0), 180); E.area("over", Vector((0.05, 0.1, 0.6)), Vector((0, 0, 0)), (0.4, 0.3), o("over", 1.3), (1.0, 0.92, 0.84), 180)
+
+
+@shot
+def dart_bench():
+    bench("wide"); E.camera(o("cam", (-0.04, -0.44, 0.49)), o("tgt", (-0.006, 0.010, 0.016)), o("lens", 66.0), o("f", 16.0), focus=(0.0, -0.01, 0.025))
+
+
+@shot
+def dart_bench_tall():
+    bench("tall"); E.camera(o("cam", (0.0, -0.50, 0.66)), o("tgt", (-0.008, 0.012, 0.02)), o("lens", 85.0), o("f", 18.0), focus=(0.0, -0.01, 0.025))
+
+
 def Launcher_behind(m, t, c):
     """the launcher just after the shot, seen from the flying dart (c: the dart's place, mm)"""
     L = D.Launcher(DATA); J = m.joints(m.ev["sep"] + t); J.pop("rover"); L.set(J, off=-c); put_block(L); return L

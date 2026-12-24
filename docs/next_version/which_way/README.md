@@ -14,6 +14,8 @@ The page: [WHICH_WAY.pdf](WHICH_WAY.pdf), one A4.
 
 **What is different from the sheet you have:** there "set a screw first" won with 41 of 100. Now it gets 10, the scoop is in front of it, and "no machine" is in front of both.
 
+**The whole January played on paper:** [JANUARY.md](JANUARY.md). Sand before garden answers "which machine" in 59 of 100 months, the order of the calendar in 33.
+
 **Do not trust it yet.** [BREAK_IT.md](BREAK_IT.md): the five sentences it stands on, and the cheapest look that proves each one false.
 
 ## One sentence for your logbook

@@ -1,6 +1,6 @@
 # Sand test
 
-**Do the short one, on two mornings:** [SAND_DAY.pdf](SAND_DAY.pdf), page 1 the first morning (cart), page 2 what the answers mean, page 3 how to turn the wheels by hand, page 4 boxes for sums and spare rounds, page 5 the second morning (scoop). Only 40 minutes at the beach: [SAND_40_MINUTES.pdf](SAND_40_MINUTES.pdf). The long test is on no calendar: [LONG_TEST.pdf](LONG_TEST.pdf). Everything so far is calculated, nobody has pulled any of this.
+**Do the short one, on two mornings:** [SAND_DAY.pdf](SAND_DAY.pdf), page 1 the first morning (cart), page 2 what the answers mean, page 3 how to turn the wheels by hand, page 4 boxes for sums and spare rounds, page 5 the second morning (scoop). Little time at the beach, about 50 minutes: [SAND_40_MINUTES.pdf](SAND_40_MINUTES.pdf). The long test is on no calendar: [LONG_TEST.pdf](LONG_TEST.pdf). Everything so far is calculated, nobody has pulled any of this.
 
 # Page one: 18 pulls with the cart, 10 with the scoop, on two mornings
 
@@ -56,7 +56,7 @@
 - The end value for locked wheels is the best known number here: it comes from the measured wheel. **The numbers for free wheels are only my judgement.** Nobody we know has measured it.
 - **We expect** with the printed cart: free wheels need a bit more than half (locked divided by free 1.8). The scoop about ties with locked wheels (1.1) and wins with free wheels (2.0).
 
-**On the sand:** the place, safety and care rules are the ones of the long version (sections 2 and 4). In short: ask the owner, look for glass, an adult is there, glasses on, nobody in line with the cord.
+**On the sand:** the place, safety and care rules are the ones of the long version (sections 2 and 4). In short: ask the owner. **No pipe, no cable where we dig: the owner or byda.com.au says so. No answer yet: no pulls.** Look for glass, an adult is there, glasses on, nobody in line with the cord.
 
 **Printed pieces lie in the shade under a light towel, never on the sand, never in a closed bag. Before each pull hold the piece in your hand: it feels warm? Back into the shade until it does not. In every break take the bottles off the cart. Last pull at 10.** Nothing printed, no battery in a closed car. Why: at 40 degrees printed PLA has lost 25 to 40 % of its strength (measured by others), and a dark piece on dry sand gets there between 9 and 11 (calculated, paper PLA_IN_THE_SUN, folder faster_print/sun).
 
@@ -150,7 +150,7 @@ Tie one cord from both low front holes to one point 50 cm ahead: there the scale
 ## 2. Which place
 
 - **A beach above the tide line** (best: loose and firm sand lie side by side), **a sand volleyball court** or **a big sandpit**. Dry sand at least 18 cm deep: dig one hole and look.
-- **Ask who owns it, and ask for a yes.** Not in dunes with plants, not where animals nest, not where others play or lie. Early in the morning is empty and cool.
+- **Ask who owns it, and ask for a yes. No pipe, no cable where we dig: the owner or byda.com.au says so. No answer yet: no pulls.** Not in dunes with plants, not where animals nest, not where others play or lie. Early in the morning is empty and cool.
 - Rake through every lane with a stick first: **no glass, no wire.** Fill every hole and pick up every piece of plastic at the end.
 - Not in rain, storm or strong wind. Stay away from the water. Shade and a drink after every round.
 

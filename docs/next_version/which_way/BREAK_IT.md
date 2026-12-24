@@ -1,18 +1,18 @@
 # Break it: what would prove this page wrong?
 
-24 December 2026, version 5. The answer has turned round twice, so do not trust it before somebody has tried this. **Nothing here has been tested.**
+24 December 2026, version 5 with the one pass rule. The answer has turned round twice, so do not trust it before somebody has tried this. **Nothing here has been tested.**
 
 ## The five sentences it stands on
 
-As it is now, 3 kg rover, of 100 imagined places: screw 9, scoop thrown 16, scoop laid out 16, **no machine 58**.
+As it is now, 3 kg rover, of 100 imagined places: screw 10, scoop thrown 16, scoop laid out 16, **no machine 58**.
 
 | | The sentence | Cheapest look that proves it false | If it is false |
 |---|---|---|---|
 | 1 | **A 3 kg rover can press a screw down with only about 0.9 kg.** | 10 minutes, nothing printed. Load your rover or a toy truck to 3 kg. Kitchen scale beside its end wheels, push a stick from its deck down on the scale until those wheels lift. **False if the scale shows 1.5 kg or more.** | no machine 50, screw 27 |
-| 2 | **Pressed like that, the small screw stops 2 to 6 cm deep in settled soil.** | Half an hour, one printed screw (long point). Three places in a lawn or path edge, 0.9 kg of push. **False if 2 of 3 go in 8 cm or more.** | about as in a dug bed: no machine 55, screw 17 |
-| 3 | **At that depth it holds less than 2.5 kg in 4 of 5 places.** | The same half hour: pull each with a luggage scale. **False if all 3 hold 2.5 kg.** | if it held everywhere: no machine 31, screw 69 |
-| 4 | **A dug-in rover that turns its wheels still needs about a third of its weight, sometimes two thirds.** | One hour, nothing printed: toy truck or pram, 5 kg, sunk to the axles in dry sand. Wheels turned a little faster than you pull, 8 pulls. **False if most need under 0.75 kg.** | no machine 39, scoop 48. If they need as much as blocked wheels: **no machine 98** |
-| 5 | **The 104 g scoop holds about 3 kg in loose dry sand after 66 cm of dragging, and nothing in 15 of 100 sands.** | The dearest look. Print the scoop, 5 pulls. **False if the middle one holds under 1 kg, or over 6 kg.** With the 140 g scoop of the sand day: under 1.7 or over 10 kg. | it never holds: no machine 91. It always holds, twice as hard: 34 |
+| 2 | **Pressed like that, the small screw stops 2 to 6 cm deep in settled soil.** | The first hour, one printed screw (`02_small_screw_and_key`, 46 minutes, 21 g). Three places in a lawn or path edge, 0.9 kg of push. **False if 2 of 3 go in 8 cm or more.** | about as in a dug bed: no machine 55, screw 18 |
+| 3 | **At that depth it holds less than 2.5 kg in 4 of 5 places.** | The same hour: pull each with a luggage scale. **False if all 3 hold 2.5 kg.** | if it held everywhere: no machine 32, screw 68 |
+| 4 | **A dug-in rover that turns its wheels still needs about a third of its weight, sometimes two thirds.** | One hour, nothing printed: toy truck or pram, 5 kg, sunk to the axles in dry sand. Wheels turned a little faster than you pull, 8 pulls. **False if most need under 0.75 kg.** | no machine 39, scoop 46. If they need as much as blocked wheels: **no machine 98** |
+| 5 | **The 104 g scoop holds about 3 kg in loose dry sand after 66 cm of dragging, and nothing in 15 of 100 sands.** | The dearest look. Print the scoop, 5 pulls. **False if the middle one holds under 1 kg, or over 6 kg.** With the 140 g scoop of the sand day: under 1.7 or over 10 kg. | it never holds: no machine 90. It always holds, twice as hard: 34 |
 
 **Sentences 4 and 5 move the answer most, and both are answered by the sand day.** 1 costs nothing. Do it today. From [break_it.txt](break_it.txt).
 
@@ -31,11 +31,13 @@ The second one, screw / thrown / laid out / no machine:
 
 | Rover | Ours | The second program |
 |---|---|---|
-| 2 kg | 4 / 23 / 24 / 49 | 4 / 24 / 24 / 49 |
-| 3 kg | 9 / 16 / 16 / 58 | 9 / 16 / 16 / 58 |
-| 5 kg | 17 / 7 / 7 / 69 | 17 / 7 / 7 / 69 |
-| 10 kg | 9 / 4 / 4 / 84 | 9 / 4 / 4 / 84 |
-| 20 kg | 5 / 2 / 2 / 92 | 5 / 2 / 2 / 92 |
+| 2 kg | 5 / 17 / 17 / 60 | 5 / 17 / 17 / 61 |
+| 3 kg | 10 / 16 / 16 / 58 | 10 / 16 / 16 / 58 |
+| 5 kg | 0 / 12 / 12 / 76 | 0 / 12 / 12 / 76 |
+| 10 kg | 0 / 6 / 6 / 88 | 0 / 6 / 6 / 88 |
+| 20 kg | 0 / 3 / 3 / 94 | 0 / 3 / 3 / 94 |
+
+It was written twice: for the rules of this morning, and again after the one pass rule. Both times within 1.
 
 **What the first try was good for:**
 - The README never said where the doors are. Now RULES.md says everything.

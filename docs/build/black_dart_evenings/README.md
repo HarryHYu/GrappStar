@@ -23,6 +23,6 @@
 
 ## Papers that contradict each other
 
-ELECTRONICS_BUILD 4.0 and the building guide say: **never a battery cell in the plastic test body.** These say or need the opposite: `after_the_drill_test/PLAN_YES.md` ("first the plastic dart must stand up and drill in"), `testkit/protocols/T1` part B, `testkit/protocols/T3`, `make_year_2027.py` (18 April). The page follows the stricter one, because it is about a battery. **Then plan YES cannot be fulfilled as it stands:** the black parts wait for a test that the plastic dart may not do.
+ELECTRONICS_BUILD 4.0 and the building guide say: **never a battery cell in the plastic test body.** These say or need the opposite: `after_the_drill_test/PLAN_YES.md` ("first the plastic dart must stand up and drill in"), `testkit/protocols/T1_drill_bite.md` part B, `testkit/protocols/T3_righting.md`, `make_year_2027.py` (18 April). The page follows the stricter one, because it is about a battery. **Then plan YES cannot be fulfilled as it stands:** the black parts wait for a test that the plastic dart may not do.
 
 **A way between, for the owner to decide:** the round 11 body in plain plastic (9.4 h of printing, the battery bay is repaired there). It would save the black print until something has got up on the lawn. Whether round 11 allows cells in plain plastic is not said in its report.

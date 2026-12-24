@@ -97,7 +97,7 @@ P("For a parent", """
 <tr><td>Mon [[g1]], Tue [[g2]] Dec, early<td>Garden: [[pulls]] pulls a morning, up to [[big]] kg. Or sand, if its owner said yes<td><b>Only when the cable plans have come. There all the time, about [[ghours]] hours each morning.</b> You work? The next free morning, also ~1~ to ~3~ January. Safety glasses on. In the evening one more person, [[reader]] minutes, reads the kilos from the films
 <tr><td>Sat [[dartday]], Sun ~3~ Jan<td>The dart is put together, with a knife and a hot iron<td>at home
 <tr><td>Wed [[go]] Jan, evening<td>Conrad, go or no go<td>decide with them
-<tr><td>Sun [[sandday]] Jan, early<td>Sand: a stuck cart, up to [[cartsand]] kg<td><b>there all the time, about [[shours]] hours.</b> And the evening before, about ~2~ hours: the same adult
+<tr><td>Sun [[sandday]] Jan, early<td>Sand: a stuck cart, up to [[cartsand]] kg<td><b>there all the time, about [[shours]] hours.</b> And the evening before, about ~3~ hours: the same adult
 <tr><td>On printing days<td>Printer runs, big prints from [[seven]] in the morning<td>somebody is at home and awake until it ends</table>
 <h2>Decide</h2>
 <p><b>Conrad costs US$[[usd]].</b> Six questions on [[go]] January, one bad answer means no: Is the page in order? Did the organiser say yes to the AI help (no answer = no)? Is all there, and their own work? Two real tests? Can everyone explain it? Do you pay? Diamond costs nothing. Read both sets of rules before [[before]] January, also what a parent must sign.</p>

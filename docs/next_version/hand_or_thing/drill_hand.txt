@@ -1,0 +1,22 @@
+
+SUM A, 100 gardens. Perfect hand: doors {'YES': 26, 'HALF': 74, 'NO': 0} | 5 of 10 leaning 150 g: 31 | 5 of 10 flat 50 g: 7 | turning 5 mm deeper in 5 / 4 / 3 of 5: 42 49 54
+   perfect hand, other spots of the same garden            other door   6 (wrongly YES  2) | 5 of 10, 150 g   9 | 5 of 10, 50 g   4 | turned against pressed, 5 mm in 5 of 5:   6, in 4 of 5:   7, in 3 of 5:   8
+   the student as guessed                                  other door   6 (wrongly YES  5) | 5 of 10, 150 g   9 | 5 of 10, 50 g   4 | turned against pressed, 5 mm in 5 of 5:  11, in 4 of 5:  14, in 3 of 5:  19
+   the same hand, but steady within a try                  other door   4 (wrongly YES  3) | 5 of 10, 150 g   7 | 5 of 10, 50 g   4 | turned against pressed, 5 mm in 5 of 5:  11, in 4 of 5:  13, in 3 of 5:  19
+   a careful student, half the errors                      other door   3 (wrongly YES  2) | 5 of 10, 150 g   4 | 5 of 10, 50 g   2 | turned against pressed, 5 mm in 5 of 5:   8, in 4 of 5:   6, in 3 of 5:   9
+   a careless student, one and a half times                other door   7 (wrongly YES  6) | 5 of 10, 150 g  11 | 5 of 10, 50 g   6 | turned against pressed, 5 mm in 5 of 5:  13, in 4 of 5:  14, in 3 of 5:  24
+   RULE: presses the scale again before every try          other door   2 (wrongly YES  1) | 5 of 10, 150 g   5 | 5 of 10, 50 g   2 | turned against pressed, 5 mm in 5 of 5:  13, in 4 of 5:   8, in 3 of 5:  11
+   that rule with the careless student                     other door   4 (wrongly YES  3) | 5 of 10, 150 g   7 | 5 of 10, 50 g   2 | turned against pressed, 5 mm in 5 of 5:  15, in 4 of 5:  15, in 3 of 5:  17
+   other rule: checks blind after each try, 120 to 180 g counts other door   2 (wrongly YES  2) | 5 of 10, 150 g   4 | 5 of 10, 50 g   3 | turned against pressed, 5 mm in 5 of 5:  10, in 4 of 5:  11, in 3 of 5:  11 | tries done again 32 %
+   other rule with the careless student                    other door   7 (wrongly YES  6) | 5 of 10, 150 g   7 | 5 of 10, 50 g   2 | turned against pressed, 5 mm in 5 of 5:  15, in 4 of 5:  16, in 3 of 5:  20 | tries done again 42 %
+
+SUM B, 100 gardens. Perfect hand: doors {'YES': 47, 'HALF': 53, 'NO': 0} | 5 of 10 leaning 150 g: 52 | 5 of 10 flat 50 g: 25 | turning 5 mm deeper in 5 / 4 / 3 of 5: 61 72 77
+   perfect hand, other spots of the same garden            other door   8 (wrongly YES  2) | 5 of 10, 150 g   7 | 5 of 10, 50 g   9 | turned against pressed, 5 mm in 5 of 5:  15, in 4 of 5:  14, in 3 of 5:  11
+   the student as guessed                                  other door  10 (wrongly YES  9) | 5 of 10, 150 g   8 | 5 of 10, 50 g   3 | turned against pressed, 5 mm in 5 of 5:  11, in 4 of 5:  12, in 3 of 5:  12
+   the same hand, but steady within a try                  other door   6 (wrongly YES  5) | 5 of 10, 150 g   7 | 5 of 10, 50 g   2 | turned against pressed, 5 mm in 5 of 5:  13, in 4 of 5:  10, in 3 of 5:  12
+   a careful student, half the errors                      other door   3 (wrongly YES  2) | 5 of 10, 150 g   5 | 5 of 10, 50 g   1 | turned against pressed, 5 mm in 5 of 5:  12, in 4 of 5:   3, in 3 of 5:   8
+   a careless student, one and a half times                other door  14 (wrongly YES 12) | 5 of 10, 150 g  17 | 5 of 10, 50 g   6 | turned against pressed, 5 mm in 5 of 5:  16, in 4 of 5:  15, in 3 of 5:  17
+   RULE: presses the scale again before every try          other door   6 (wrongly YES  4) | 5 of 10, 150 g   6 | 5 of 10, 50 g   2 | turned against pressed, 5 mm in 5 of 5:  14, in 4 of 5:   6, in 3 of 5:   6
+   that rule with the careless student                     other door   7 (wrongly YES  5) | 5 of 10, 150 g  12 | 5 of 10, 50 g   2 | turned against pressed, 5 mm in 5 of 5:  17, in 4 of 5:  11, in 3 of 5:   9
+   other rule: checks blind after each try, 120 to 180 g counts other door   1 (wrongly YES  1) | 5 of 10, 150 g   0 | 5 of 10, 50 g   3 | turned against pressed, 5 mm in 5 of 5:   8, in 4 of 5:   6, in 3 of 5:  10 | tries done again 31 %
+   other rule with the careless student                    other door   5 (wrongly YES  4) | 5 of 10, 150 g   5 | 5 of 10, 50 g   2 | turned against pressed, 5 mm in 5 of 5:  14, in 4 of 5:  11, in 3 of 5:  11 | tries done again 41 %

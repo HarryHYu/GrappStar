@@ -14,6 +14,7 @@ For the AI session that gets it. The student only sends the photo. You read, ask
 | "Sand test, morning 1", 18 pulls, with turned wheels | `sand_long` | cart 0 to 15 kg, turned 0 to 6 |
 | Second sand morning, the scoop | `scoop_morning` | scoop 0 to 7 kg, cart 0 to 15 |
 | One motor, step 0 | `motor` | 10 to 400 mA |
+| "How well does the webcam see?" (EYE_TEST) | its own, see 8 | -5 to 60 cm, light 0 to 255 |
 
 **2. Read twice.** Turn the picture straight, cut it into strips, enlarge. Write down every box, an empty one as "empty". Then read all again from new, larger cuts, last box first. Say what you see, not what you remember. Compare the two lists, and each number with the other tries in its row and with its tick. Several photos of one page: take each box from the photo that shows it best, a thumb on one is no reason to ask.
 
@@ -44,6 +45,29 @@ The last line only when every answer is in. A test that is not finished may be g
 **6. Tell the student.** The command begins with three lines for the student. Send them as they are, with the picture "Is it normal?" after a garden morning. Add one of its questions. A PDF that could not be made changes nothing in the facts. Say which numbers were left out. Still open boxes? No result yet, also if `--look` shows one. Too few rounds or tries? Say only how many are missing. After the sand: the block "Numbers for the letter" is ready to copy, only the lines that say measured. No block (damp, rounds missing)? Then no number goes into the letter, say so. A stop number on the motor page counts only after a GO. A no is a result: say it as calmly as a yes.
 
 **7. What changes.** The command writes the page FACTS.html and says where it lies (what they may use now with the word **measured**, what not yet, the picture, the logbook line, the plan) and a table in the report. By hand: the line it names under "FOR THE CHAT", if there is one: read it first, change it only if this test makes it untrue. The drill changes the plan: name that one page, YES, HALF or NO, and from now on that way through the calendar. The first sand morning says if the scoop morning stays, a damp one leaves it open. When they can go again is for the calendar page. "Done" on the morning page lives in the student's phone, only they can tap it. Then save to git and say so.
+
+**8. The webcam page (EYE_TEST), another way.** The Jetson has written every push into a table already. So first ask: "Type `python3 ~/GrappStar/jetson_smart/start.py ruler --read` and send me what it says, also the last lines." The photo is only the second witness: compare a few numbers. Different? Ask. The table is gone: read the photo as in 2 to 4 and type it in:
+
+    python3 jetson_smart/smart_rover/eye_read.py --empty > typed.csv       fill in came_cm, word, light, day
+    python3 jetson_smart/smart_rover/eye_read.py typed.csv                 the sentence, and the lines for our guesses
+
+- **S or 5?** An S behind the number in rounds 2 and 3 means "thought STUCK": write STUCK into `word`, never a digit. In a hurried hand both look the same, so **count:** the program always gives **one** digit behind the point. 34.15 is 34.1 and S. Only one sign behind the point and it looks like S or 5 (25.5): always ask, "and did it say STUCK?"
+- **3 and 8, 4 and 6, 8 and 9** cost more questions in our trial than 1 and 7. No help from the other pushes here either.
+- **1 and 7** decide here: 27.1 or 21.7? The other pushes of the round do **not** help, a push may be far off. Compare with the printed small push numbers? No, with sure digits of the same hand.
+- **"light"** is the fourth blank of round 4, a whole number, no centimetres. It goes into `light` of the pushes of round 4.
+- **A plain 0 is a result in every round,** not an empty box. No point where one is expected (315): ask, do not put it in.
+- The small printed 1 to 5 before each line is the number of the push, not a digit.
+- Numbers around 32 to 37 are what we expected, 27 too: no reason to doubt. Do not say "too high".
+- "Is the cross still on it?" has no mark, or no: ask once, and write it into your answer. Not on it: rounds before it may be off, say that, leave out nothing.
+- Rounds 6 to 8 empty: fine, they are for another day. An empty box in rounds 1 to 5: ask "did you push?".
+- Boxes still open in round 1: the program says "not finished" and holds everything back. Send no result then. `day` needs the year.
+- Lens height and the answer about the cross have no place in the table: write them into your answer.
+- More than three boxes to ask? Do not send a long list: ask for a new photo, straight from above, or once more for `ruler --read`.
+- **Tried with three invented photos** (`docs/build/photos/make_eye_photos.py`), one fresh reader: 75 pushes, no wrong number typed, 10 asked, 3 of them had to be asked. This list was made better afterwards and not tried again.
+
+- **Round 1 is finished? Now send him two more pages,** not sooner: `docs/build/EYE_MEANS.pdf` (what his numbers are good for: tell him his row) and `docs/build/SLIP_EVENING.pdf` (the second evening, good for the film).
+
+**9. "Slip, live" (SLIP_EVENING)** works the same way: first ask for `start.py slip --read`. Only the column "Ruler, cm" stands nowhere but on the paper: add a column `ruler_cm` to his table, then `python3 jetson_smart/smart_rover/slip_read.py FILE`. The ruler numbers must be read as in 2 to 4.
 
 **Never:** repair a number, or leave one out because it looks odd. Write why something happened, what the student felt or learned, or one sentence of a competition text. Say "it works" or "the first". Put a name, a face or an address into the project.
 

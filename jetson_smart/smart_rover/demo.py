@@ -448,9 +448,17 @@ def main(argv=None, show="demo"):
         p.add_argument("--read", nargs="+", metavar="FILE", help="read notes of earlier walks, no camera needed")
         p.add_argument("--speed", type=float, default=.2, help="walking speed, m/s")
         p.add_argument("--quiet", action="store_true", help="no clicks from the speaker")
+    if show == "slip":
+        p.add_argument("--turn", type=float, default=7.5, help="string for one full turn of the stick, cm: measure ten turns and divide by ten")
+        p.add_argument("--factor", type=float, default=1, help="30 divided by the middle number of round 1 of the ruler")
+        p.add_argument("--read", nargs="*", metavar="FILE", help="read the tables of the last day, or these files. No camera needed")
     if show == "ruler":
+        p.add_argument("--way", type=float, default=30, help="how far you push, cm")
         p.add_argument("--read", nargs="*", metavar="FILE", help="read the tables of the last day, or these files. No camera needed")
     a = p.parse_args(argv)
+    if show == "slip" and a.read is not None:
+        from . import slip_read
+        return slip_read.main(a.read)
     if show == "ruler" and a.read is not None:
         from . import eye_read
         return eye_read.main(a.read)
@@ -459,6 +467,9 @@ def main(argv=None, show="demo"):
         return 2
     if is_watch and a.read:
         return watch.read(a.read, a.speed)
+    if show == "slip" and not (1 <= a.turn <= 100 and .5 <= a.factor <= 2) or show == "ruler" and not 5 <= a.way <= 1000:
+        print("--turn must be 1 to 100, --way 5 to 1000 (centimetres), --factor 0.5 to 2. Measure again.")
+        return 2
     if a.camera is not None and number(a.camera) is None:
         if not os.path.isfile(a.camera):
             print(f"I find no video file {a.camera}. Look at its name, or leave out --camera.")
@@ -487,7 +498,9 @@ def main(argv=None, show="demo"):
             print(demo.log.problem)
     else:
         from .ruler import Ruler
-        demo, tick = {"rescue": Rescue, "probe": ProbeShow, "ruler": Ruler}.get(show, Demo)(a.height, a.pitch), None
+        from .slip import Slip
+        more = {"way": a.way} if show == "ruler" else {"turn": a.turn, "factor": a.factor} if show == "slip" else {}
+        demo, tick = {"rescue": Rescue, "probe": ProbeShow, "ruler": Ruler, "slip": Slip}.get(show, Demo)(a.height, a.pitch, **more), None
     src, last, t0, film, said = Source(a.camera), 0, time.monotonic(), None, ""
     win = None
     fresh = time.monotonic()
@@ -502,7 +515,7 @@ def main(argv=None, show="demo"):
                 last, fresh = n, time.monotonic()
                 screen = demo.step(img, t)
                 if src.note:
-                    words(screen, src.note, 30, 50 if show in ("demo", "watch", "ruler") else 130, 28, (0, 225, 255))
+                    words(screen, src.note, 30, 50 if show in ("demo", "watch", "ruler") else 230 if show == "slip" else 130, 28, (0, 225, 255))
                 word = demo.word
             elif src.state == "ended":
                 break

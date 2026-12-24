@@ -97,6 +97,8 @@ Its relative: `dpkg was interrupted, you must manually run 'sudo dpkg --configur
 
 The first own measurement: [EYE_TEST.pdf](EYE_TEST.pdf), 40 minutes, nothing to solder or to buy. He sends one sentence and a photo. Never ask him to repeat a push because its number looks odd.
 
+Only after his first numbers: [EYE_MEANS.pdf](EYE_MEANS.pdf) says what the numbers are good for (three rows, first that fits), then the second evening [SLIP_EVENING.pdf](SLIP_EVENING.pdf): a stick turns, the cart stands, the screen says STUCK. Two people, 2 hours. His factor is 30 divided by the middle number of round 1.
+
 ## It is none of these
 
 - `Something went wrong that I did not expect (...)`: **Next:** `cat ~/smart_rover_problem.txt` and a photo of it. The last line says what broke. That is a fault of ours: tell the project's assistant, do not let him try things.

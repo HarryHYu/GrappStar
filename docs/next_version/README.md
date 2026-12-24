@@ -68,6 +68,8 @@ States: *idea* = text and sums. *Drawn* = the shape exists. *Printable* = a prin
 | Question | The paper that counts | State | What the student does |
 |---|---|---|---|
 | **One machine worth building, or none?** | [WHICH_WAY](which_way/README.md), one page: [PDF](which_way/WHICH_WAY.pdf). The sum in words: [RULES](which_way/RULES.md). What would prove it wrong: [BREAK_IT](which_way/BREAK_IT.md). Wheels measured by others: [WHEELS_MEASURED](which_way/WHEELS_MEASURED.md). Measured while they pull: [WHEELS_WHILE_PULLING](which_way/WHEELS_WHILE_PULLING.md) | guesses pushed through a sum | nothing. It says which test decides most: small screw, then sand day |
+| My rover is stuck, what now? | [STUCK_CARD](which_way/STUCK_CARD.pdf), paper card, two on one page. Sources and test: [README](which_way/stuck_card/README.md) | calculated, read by six invented readers, never used outside | print it, one into the bag |
+| Will an anchor free my rover? | [the page for a phone](which_way/anchor_page/WILL_AN_ANCHOR_HELP.html), where its numbers come from: [README](which_way/anchor_page/README.md) | calculated from guesses, tested against the sources at 30 places | nothing. Try your rover in it |
 | **How does January end, and in which order are the tests best?** | [JANUARY](which_way/JANUARY.md), one page: [PDF](which_way/JANUARY.pdf) | a game on paper, calculated from guesses | nothing. The two real calendars are in it |
 | Which system for a rover of 2 to 10 kg? | [SYSTEM_SUM](SYSTEM_SUM.md), as a picture: [map](system_sum/map/README.md) | idea | nothing |
 | Which system for a robot of 17 kg, and **in which order are all tests done?** | [NEXT_VERSION](NEXT_VERSION.md), section 7. What is a guess in it: [CHECK](CHECK.md) | idea | nothing |

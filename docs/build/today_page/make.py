@@ -7,7 +7,7 @@ from PIL import Image, ImageChops
 H = os.path.dirname(os.path.abspath(__file__)); R = os.path.abspath(H + "/../../.."); FP = "docs/next_version/faster_print/"; NOW = "kedge/pack_v39/print_now/ready"
 sys.path[:0] = [H, os.path.join(H, "../fix_it"), os.path.join(H, "..")]
 import facts
-from make_student_set import where
+import make_student_set as MS
 CUT = ("gbt", "m_fit", "fit_ask")           # here the short help ends and the big help page goes on
 used = {}                                   # every picture file and its fingerprint, for the test
 
@@ -44,10 +44,11 @@ def pic(f, size=520):
 def sheet(k):
     """[words for the student, path]. The number comes from the folder, so a new order there changes the page"""
     if "/" in k: need(os.path.exists(f"{R}/{k}"), "no paper " + k); return [facts.NAMES[k], k]
-    f = [x for x in sorted(glob.glob(f"{R}/docs/student/*/*")) if k in os.path.basename(x)]
-    need(len(f) == 1, f"docs/student has {len(f)} sheets called {k}")
-    n, name = re.match(r"(\d+b?)_(.*)\.\w+$", os.path.basename(f[0])).groups()
-    return [f"{name.replace('_', ' ')} (folder {os.path.basename(os.path.dirname(f[0]))}, file {n})", os.path.relpath(f[0], R)]
+    A = [f[0].lstrip("+") for q in MS.SETS for f in q["files"]]; w = k if k in A else next(iter([a for a in A if k in a] if sum(k in a for a in A) == 1 else []), None); need(w, f"no sheet, or more than one, is called {k}")
+    name = w.replace("_", " ")
+    if hasattr(MS, "place"): p = MS.place(w); need(os.path.exists(f"{R}/{p[1].split('#')[0]}"), f"{k}: no file {p[1]}"); return [f"{name} ({p[0]})", p[1]]          # also for a sheet that left the folder: the zip, or a page of the thin folder
+    f = [x for x in sorted(glob.glob(f"{R}/docs/student/*/*")) if re.fullmatch(r"\d+[a-c]?_" + w, os.path.basename(x).rsplit(".", 1)[0])]; need(len(f) == 1, f"docs/student has {len(f)} sheets called {w}")
+    return [f"{name} (folder {os.path.basename(os.path.dirname(f[0]))}, file {os.path.basename(f[0]).split('_')[0]})", os.path.relpath(f[0], R)]
 
 def prints():
     P = json.load(open(f"{R}/{FP}print_these_next/list.json"))["plates"]
@@ -114,7 +115,7 @@ def news():
 
 def fill(o):
     """@(Name) in a sentence = where that sheet lies, folder and file as on the disk. Asked from make_student_set.py, so a new number there changes the page"""
-    if isinstance(o, str): return re.sub(r"@\((\w+)\)", lambda m: where(m[1], zip_first=False), o)
+    if isinstance(o, str): return re.sub(r"@\((\w+)\)", lambda m: MS.place(m[1])[0] if hasattr(MS, "place") else MS.where(m[1], zip_first=False), o)
     return {k: fill(v) for k, v in o.items()} if isinstance(o, dict) else [fill(v) for v in o] if isinstance(o, list) else tuple(fill(v) for v in o) if isinstance(o, tuple) else o
 
 def build_page(pictures=True): return fill(_page(pictures))
@@ -132,7 +133,7 @@ def _page(pictures=True):
         for x in [facts.DRILL, *facts.TASKS]:
             y = {k: v for k, v in {**C[x["id"]], **x}.items() if k not in ("src", "sheet", "sheet2", "sheet3", "pic")}
             y["needs"] = [n if n[0] == "t" else "p:" + next((i for i in ids if n[2:] in i), "") for n in x.get("needs", [])]; need("p:" not in y["needs"], f"{x['t']}: its print is gone")
-            l = facts.LINE[x["id"]]; y["stop1"], y["put1"] = l[:2]; y["sheets"] = [[f"Thin folder, page {l[2]}", f"{facts.FOLDER}#page={l[2]}"]] * bool(l[2]) + ([["The page Only Diamond", facts.OD]] if x["id"] == "sand2" else []) + [sheet(x[k]) for k in ("sheet3", "sheet", "sheet2") if x.get(k)]
+            l = facts.LINE[x["id"]]; y["stop1"], y["put1"] = l[:2]; y["sheets"] = [[f"Thin folder, page {l[2]}", f"{facts.FOLDER}#page={l[2]}"]] * bool(l[2]) + ([["The page Only Diamond", facts.OD]] if x["id"] == "sand2" else []) + [sheet(x[k]) for k in ("sheet3", "sheet", "sheet2") if x.get(k)]; y["sheets"] = [q for n, q in enumerate(y["sheets"]) if q[1] not in [z[1] for z in y["sheets"][:n]]]
             if x.get("pic"): y["pic"] = pic(x["pic"])
             X.append(y)
         return dict(drill=X[0], tasks=X[1:], doors=[{**{k: v for k, v in d.items() if k != "src"}, "plan": sheet(d["plan"])} for d in facts.DOORS], first=facts.FIRST[0], chat=facts.CHAT[0], out=facts.OUT[0], am=facts.AM[0], spot=facts.SPOT, pages=dict(pull="docs/next_version/anchor_tests/results/ENTER_PULLS.html", measure="testkit/enter.html"), prints=P, wait=[{k: v for k, v in n.items() if k != "src"} for n in facts.NOT_YET],

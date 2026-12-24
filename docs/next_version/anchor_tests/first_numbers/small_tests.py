@@ -7,7 +7,7 @@ BITE, YES, HALF, NO, HOUR, SET, TABLE, WHEEL, WHEELMD, SCOOP, SAND, WINCH = "doc
 RIBS, DIGS = "docs/next_version/wheels_first/rib_ring/RIB_RING.pdf", "docs/next_version/which_way/DOES_IT_DIG_IN.md"
 RULES = dict(
     bite_yes=(YES, "at least 2 of 3 tries were a yes (past 2 cm and still going), and at least 2 of 3 on the \"flat\" line"), bite_way=(BITE, "A yes counts only if the right way got 1 cm deeper than the wrong way."),
-    bite_half=(HALF, "neither YES nor NO fits"), bite_no=(NO, "every try stayed under 1 cm after 40 turns, in ordinary ground and in the dug bed"), bite_ten=(YES, "leaning with 150 g, **flat with only 70 g**"), bite_five=(YES, "Under 5 of 10? Plan HALF."), bite_start=(HALF, "The push is missing at the start."),
+    bite_half=(HALF, "neither YES nor NO fits"), bite_no=(NO, "every try stayed under 1 cm after 40 turns, in ordinary ground and in the dug bed"), bite_ten=(YES, "leaning with 150 g, **flat with only 50 g**"), bite_five=(YES, "Under 5 of 10? Plan HALF."), bite_start=(HALF, "The push is missing at the start."),
     hour_yes=(HOUR, "ten more sticks with that push. 8 of 10 hold it: go on. Fewer: a rover of that size cannot set this screw in this soil"), hour_two=(HOUR, "2 of 3 at 0.9 kg hold 2.5 kg (3 kg rover), or 2 of 3 at 0.6 kg hold 1.8 kg (2 kg rover)"), hour_no=(HOUR, "0 or 1 of 3, and most pulls at 0.9 kg under 1.5 kg"), hour_mid=(HOUR, "0 or 1 of 3, but most pulls at 0.9 kg lie between 1.5 and 2.5 kg"),
     hour_hole=(HOUR, "ten more with the hole. 8 of 10: \"hole first\" is worth a drawing"), hour_nohole=(HOUR, "drop the small screw, and this machine with it"), hour_key=(HOUR, "The key sticks or the line winds up more than once in 12"), hour_turn=(HOUR, "It needs more than 200 g to turn"), hour_stone=(HOUR, "A stone counts as it is"),
     set_short=(SET, "2 of 3 hold 2.5 kg: passed, print the slide. That is the mark for a 3 kg rover."), set_long=(SET, "If not: three more with the long point, and now all 3 must hold it, because it is a second chance."), set_push=(SET, "0.6 kg for a 2 kg rover, 0.9 kg for 3 kg, 1.5 kg for 5 kg"), set_five=(SET, "A 5 kg rover would need 4 kg, and only the short point may be pulled that far."),
@@ -34,13 +34,13 @@ def bite(rows, T):
         if a is None: return one(name, "The drill goes in at 150 g, but the depth after 40 turns is missing, so I cannot compare it with the wrong way: go on to 40 turns in every try.", "bite_yes", "bite_way", notes=notes)
         if a - b < 10: return one(name, f"Your hand pushed it in, not the thread (right way {a:.0f} mm, wrong way {b:.0f} mm): this is no yes, take Plan HALF.", "bite_way", "bite_half", notes=notes)
         notes.append(f"After 40 turns, middle of three: right way {a:.0f} mm, wrong way {b:.0f} mm.")
-    if door == "yes": return one(name, "The drill gets into your ground with the push the dart has: Plan YES. " + ("The ten more tries held, go on with the plan." if o["again"] == "held" else "Next, ten more tries at 45 degrees with 150 g and ten flat with only 70 g."), "bite_yes", "bite_way", "bite_ten", notes=notes)
-    if o["again"] == "fell" and o.get("start") == "missing": return one(name, "The push is missing at the start: flat with 70 g, which is about what the dart has there, it went in less than 5 of 10 times. Plan HALF.", "bite_five", "bite_start", notes=notes)
+    if door == "yes": return one(name, "The drill gets into your ground with the push the dart has: Plan YES. " + ("The ten more tries held, go on with the plan." if o["again"] == "held" else "Next, ten more tries at 45 degrees with 150 g and ten flat with only 50 g."), "bite_yes", "bite_way", "bite_ten", notes=notes)
+    if o["again"] == "fell" and o.get("start") == "missing": return one(name, "The push is missing at the start: flat with 50 g, which is about what the dart has there, it went in less than 5 of 10 times. Plan HALF.", "bite_five", "bite_start", notes=notes)
     if o["again"] == "fell": return one(name, "In the ten more tries it went in less than 5 times on one of the two lines: Plan HALF.", "bite_five", notes=notes)
-    if door == "half": return one(name, "The thread works, but the push of the dart is not enough here: Plan HALF" + {"A": ", road A.", "B": ", road B.", "open": ". Do the dug bed next, it decides between road A and B."}.get(o["road"], "."), "bite_half", notes=notes)
+    if door == "half": return one(name, "The thread works, but the push of the dart is not enough here: Plan HALF" + {"A": ", road A.", "B": ", road B.", "open": ". Finish the dug bed, it decides between road A and B." if any(q["ground"] == "bed" for q in o["lines"]) else "."}.get(o["road"], "."), "bite_half", notes=notes)
     if door == "no": return one(name, "Not even 1 kg of push gets this drill in, also not in the dug bed: Plan NO. First check that you turned the right way and that the point is whole, then try the other drill in a second place.", "bite_no", notes=notes)
     if door == "check": return one(name, "These numbers do not fit together (in at 150 g, never at 1 kg): look at the lines again before you choose a plan.", "bite_yes", "bite_no", notes=notes)
-    return one(name, "Not enough tries for a plan yet: finish three tries on every line of ordinary ground, then the dug bed.", "bite_yes", "bite_no", notes=notes)
+    return one(name, "Not enough tries for a plan yet: finish three tries on every line of ordinary ground. The dug bed only if every try with 1 kg stayed under 1 cm.", "bite_yes", "bite_no", notes=notes)
 
 
 # ------------------------------------------------------------------------------------------------ the first hour with the small screw, 12 tries and ten more
@@ -206,7 +206,7 @@ def table(text):
             if "left out" in note or (k == "drill" and "stone" in note): said.append(f"Line {i}: left out, as the note says ({r['note']})."); continue      # the drill sheet: "Stone hit? Do that try again."
             if k == "drill":
                 q = dict(ground=word(r, "ground", "ordinary", "bed"), push_g=num(r, "push_g"), lean_deg=num(r, "lean_deg", hi=90), way=word(r, "way", "right", "wrong", ""), part=word(r, "part", "first", "repeat", "") or "first", going=word(r, "going", "yes", "no", ""))
-                if q["push_g"] not in (70, 150, 300, 1000) or q["lean_deg"] not in (20, 45): raise Bad("the push is 70, 150, 300 or 1000 g, the drill leans 45 or 20 degrees")
+                if q["push_g"] not in (50, 70, 90, 150, 300, 1000) or q["lean_deg"] not in (20, 45): raise Bad("the push is 50, 70, 90, 150, 300 or 1000 g, the drill leans 45 or 20 degrees")
                 q.update({m: v for m in ("mm10", "mm20", "mm40") for v in [num(r, m, True, hi=110)] if v is not None}); m = [q[a] for a in ("mm10", "mm20", "mm40") if a in q]
                 if not m or m != sorted(m): raise Bad("the depths are missing, or it got less deep")
                 if max(m) > 20 and not q["going"]: raise Bad("past 2 cm, but it does not say if it was still going")
@@ -254,7 +254,7 @@ def from_kit(R, rows, T, drill=()):
 def write_paper():
     P = lambda n: open(os.path.join(H, "paper", n + ".csv"), "w", encoding="utf-8")
     with P("drill") as f:
-        f.write("# way: right or wrong. going: yes or no, was it still going deeper after 2 cm? part: first or repeat (the ten more: leaning with 150 g, flat with 70 g). A stone: write it in the note, then do that try again.\npart,ground,push_g,lean_deg,way,mm10,mm20,mm40,going,note\n")
+        f.write("# way: right or wrong. going: yes or no, was it still going deeper after 2 cm? part: first or repeat (the ten more: leaning with 150 g, flat with 50 g). A stone: write it in the note, then do that try again.\npart,ground,push_g,lean_deg,way,mm10,mm20,mm40,going,note\n")
         for g, p, l, w in (("ordinary", 150, 45, "right"), ("ordinary", 150, 45, "wrong"), ("ordinary", 1000, 45, "right"), ("ordinary", 150, 20, "right"), ("bed", 150, 45, "right"), ("bed", 300, 45, "right"), ("bed", 1000, 45, "right"), ("bed", 150, 20, "right")): f.write(f"first,{g},{p},{l},{w},,,,,\n" * 3)
     with P("first_hour") as f: f.write("# line: loose or wound. key: off or stuck. 3+ = stopped at 3 kg. A stone counts as it is. Ten more tries: write them below, with the same push.\ntry,press_kg,hole,depth_cm,turning_g,line,key,peak_kg,note\n" + "".join(f"{i},{(.6, .9, 1.5)[(i - 1) % 3] if i < 10 else .9},{'yes' if i > 9 else 'no'},,,,,,\n" for i in range(1, 13)))
     with P("drops") as f: f.write("# yes = the nose touched the ground with the screws on the nose looking up or sideways\ndrop,nose_down,note\n" + "".join(f"{i},,\n" for i in range(1, 11)))

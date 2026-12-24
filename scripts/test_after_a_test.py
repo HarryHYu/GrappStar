@@ -253,10 +253,31 @@ def test_the_evening_of_the_first_tests(tmp_path):
     """the drill and the drops: one answer, what to do tonight, our guesses and the student's own"""
     d = lambda mm, g: fill("drill", mm40=mm, going=g).replace("own guess, how many of 3 go in: ", "own guess, how many of 3 go in: 2")
     t = look(tmp_path, d([34, 28, 31, 6, 4, 5, 58, 60, 55, 24, 27, 22, 40, 44, 38, 61, 61, 61, 30, 33, 29], ["yes"] * 3 + ["no"] * 3 + ["yes"] * 15))
-    assert "ten flat with only 70 g" in t and "ten flat, 150 g" not in t and "TONIGHT" in t and "That is enough for today" in t
+    assert "ten flat with only 50 g" in t and "ten flat, 150 g" not in t and "TONIGHT" in t and "That is enough for today" in t
     assert "Your own guess on the page: 2 of 3 go in at 150 g. Past 2 cm it was 3 of 3." in t and "written down no guess" not in t and "we said 9 (4 to 61) mm, you measured 31" in t
     t = look(tmp_path, fill("drops", dropped=list("YNYYYYNYYY"))); assert "10 tries" in t and "Nothing to print today" in t and "TONIGHT" in t
     t = look(tmp_path, fill("drops", dropped=list("NNYN"), set_by_hand=list("NYNN"), by_hand_coins=list("YNNN"))); assert "Next: Do not print the big scoop." in t
 def test_a_guessed_push_is_not_a_measured_one(tmp_path):
     t = look(tmp_path, beach(helper_push_kg="0.7 guess")); assert "GUESSED, not measured" in t and "The helper's push was not measured" in t
     assert "GUESSED" not in look(tmp_path, beach())
+def test_the_push_goes_half_way(tmp_path):
+    """own number of the dry run, half way to 0.7, once; 2.1 and 2.9 belong to "too close" """
+    assert [X.halfway(x) for x in (.2, .7, 1.6)] == [.5, .7, 1.2]
+    said = lambda t: "possible" if "the door to a machine for a 3 kg rover stays open" in t else "too close" if "too close to call" in t else "none" if "not worth building" in t else "?"
+    want = {.2: ("possible", "too close", "too close"), .7: ("possible", "too close", "none"), 1.6: ("too close", "too close", "none")}
+    for own, W in want.items():
+        for t, w in zip((1.2, 1.7, 2.3), W):
+            D = 1.6; S = D + own * D / 4
+            ways = {"plain": beach(T=[t] * 6, helper_push_kg=f"{own} plain", cart_and_load_kg="5.0"), "halved": beach(T=[t] * 6, helper_push_kg=str(X.halfway(own)), cart_and_load_kg="5.0"), "D and S": beach(T=[t] * 6, helper_push_kg=str(X.halfway(own)), cart_and_load_kg="5.0").replace("# dry run D and S kg: ", f"# dry run D and S kg: {D} {S:.4f}")}
+            for name, x in ways.items():
+                o = look(tmp_path, x); assert said(o) == w, (own, t, name, o); assert f"helper's push of {X.halfway(own):g} kg" in o and "half way" in o, name; assert ("Practise the dry run" in o) == (own > 1.3), (own, name)
+    o = look(tmp_path, beach(T=[2.2] * 6, cart_and_load_kg="5.1", helper_push_kg="0.7")); assert said(o) == "too close"        # 2.9, and the cart is not exactly 5 kg
+    o = look(tmp_path, beach().replace("# dry run D and S kg: ", "# dry run D and S kg: 1.8 1.5")); assert "measure again" in o and "GUESSED, not measured" in o
+    o = look(tmp_path, beach(helper_push_kg="1.1").replace("# dry run D and S kg: ", "# dry run D and S kg: 1.5 1,8")); assert "helper's push of 0.8 kg" in o and "The page says 1.1" in o
+def test_two_grounds_are_asked_and_kept_apart(root, tmp_path):
+    t = re.sub(r"^settled soil,(\d+),", lambda m: ("dug bed," if int(m[1]) > 6 else "settled soil,") + m[1] + ",", I.one("garden", "yes", mark="")[1], flags=re.M); assert "dug bed,7," in t; f = give(tmp_path, "my_pulls.csv", t); before = own(root)
+    for k in (dict(look=True), {}):
+        with pytest.raises(X.Stop, match="slip of the finger"): X.run([f], root, **k)
+    assert own(root) == before; b = X.run([f], root, look=True, ground="two"); assert re.search(r"That is [67] of 12 rounds", b) and "Two grounds, asked and answered" in b, b; a = X.run([f], root, look=True, ground="settled soil"); assert "not finished" not in a
+    X.run([f], root, ground="settled soil"); s = open(X.Places(root).garden).read(); assert "asked and answered" in s and "dug bed" not in s
+    assert "ALREADY" in X.run([f], root, ground="settled soil") or "settled soil" in open(X.Places(root).garden).read()

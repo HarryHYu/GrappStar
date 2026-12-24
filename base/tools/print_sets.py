@@ -456,7 +456,7 @@ PLAIN = [("The files: 4h and 3d; the black parts of the motor side are 2e and 5e
 # these files are printed in another order than the stages: the big deck tile comes last (tools/book_of_plates.py), so step 3 needs a second stand
 STAND = [("The big deck tile alone, without the small one, is your stand. Slide the foot of the right side plate (1, the one with the big SQUARE hole) back under the bridge on the tile until it stops, lower its front: "
           "the foot drops behind the low step. 1 screw at the front of the foot, and the plate stands by itself.",
-          "The right side plate (1, the one with the big SQUARE hole) needs a stand: the big deck tile or two equal piles of heavy books. **Books:** the plate stands upright between the two piles. "
+          "The right side plate (1, the one with the big SQUARE hole) needs a stand: the big deck tile or two piles of heavy books. **Books:** the plate stands upright between the two piles, right up to 14 cm high, left only 8 cm: the gears pass over it. The left pile goes away before the left plate comes. "
           "**Tile:** alone, without the small one. Slide the foot of the plate back under the bridge on the tile until it stops, lower its front: the foot drops behind the low step. 1 screw at the front of the foot, and the plate stands by itself."),
          ("Now take the screw out of the foot, slide the launcher forward and lift it off the tile: it stands on its own two feet.",
           "Now it stands on its own two feet: take the books away, or take the screw out of the foot, slide the launcher forward and lift it off the tile.")]

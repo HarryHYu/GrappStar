@@ -491,6 +491,8 @@ def main(argv=None, show="demo"):
     src, last, t0, film, said = Source(a.camera), 0, time.monotonic(), None, ""
     win = None
     fresh = time.monotonic()
+    from .check import HOT, chip_c
+    look_heat, told_hot = fresh, False
     screen = message("ONE MOMENT", ["looking for the camera"], BLUE)
     try:
         while time.monotonic() - t0 < a.seconds:
@@ -513,6 +515,11 @@ def main(argv=None, show="demo"):
                 demo.reset()
             else:
                 word = said or "ONE MOMENT"
+            if time.monotonic() > look_heat:                     # two hours of camera on a hot day
+                look_heat, c = time.monotonic() + 20, chip_c()
+                if c is not None and c >= HOT and not told_hot:
+                    told_hot = True
+                    print(f"The Jetson is hot: {c:.0f} degrees. From 99 it slows down, at 104 it switches off. End with q and let it cool: out of the sun, its fan free.", flush=True)
             if word != said:
                 more = todo or (demo.why if word == demo.word else "")
                 print(f"{time.monotonic() - t0:6.1f} s  {word}  {more}".rstrip(), flush=True)

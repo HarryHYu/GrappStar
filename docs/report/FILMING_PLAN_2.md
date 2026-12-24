@@ -4,7 +4,7 @@
 
 This replaces FILMING_PLAN.md. State of 24 December 2026: the plastic dart is printed, nothing of the launcher is printed, no soil test is done, nothing has been fired. So the first film shows **real tests on the ground, not a mission**.
 
-**All spoken words in this plan are only a draft.** The competition wants the students' own words. Read a part once, put the paper away, say it your way. The words only show what fits into the time (2.4 words a second).
+**There is no text to read aloud in this plan.** The competition wants the students' own words. The tables say what is true and ask a question. Read a line, put the paper away, answer it your way.
 
 **Old rules that no longer count:** three phones, a drone, 30 m of free ground, the old launcher parts. Now it is one phone, and the free zone for a shot is **20 m long and 10 m wide on every ground**, with everybody behind the launcher. 15 m is enough only in front of a solid end, see the test day card.
 
@@ -26,7 +26,7 @@ This replaces FILMING_PLAN.md. State of 24 December 2026: the plastic dart is pr
 - **Phone:** on a stand, 40 cm to the side, close to the ground. About a minute a try, 3 tries for each push, fresh soil each time.
 - **Readable:** ruler upright beside the drill, push and soil on the card.
 - **Proves:** "In this soil, with this push, it goes in this deep." By hand only: the motor is shot 2.
-- **Failure:** it scratches, stops after a few millimetres, or falls over. At 150 g in settled soil one of our sums says about 3 tries of 10, the other about 6. Nobody has tried it. Keep it: **this shot decides the story of the film**, see "Two stories".
+- **Failure:** it scratches, stops after a few millimetres, or falls over. At 150 g in settled soil one of our sums says about 3 tries of 10, the other about 6 (calculated). Nobody has tried it. Keep it: **this shot decides the story of the film**, see "Two stories".
 
 **1. Garden pull test. On the two garden mornings: one plate, about 5.7 hours of printing (4 with a light inside).** Sheet: GARDEN_PULL_TEST.
 
@@ -41,7 +41,7 @@ This replaces FILMING_PLAN.md. State of 24 December 2026: the plastic dart is pr
 - **Picture:** drill in the hand, leaning at 45 degrees, ruler beside it, garden bed.
 - **Phone:** 40 cm to the side, close to the ground. The helper may hold it, no gloves, hair back. 15 seconds a try, 5 tries for each push.
 - **Readable:** ruler, the push you learned on the kitchen scale (on the card), seconds.
-- **Proves:** "This drill pulls itself into this soil when we push this hard."
+- **Proves:** how deep this drill goes into this soil, with this push. Not more.
 - **Failure:** it scratches and does not bite. Keep it: it is the largest doubt in the dart.
 
 **3. The plastic dart stands up, moved by hand. After the dry build, no battery.**
@@ -95,28 +95,28 @@ Allowed only for what cannot be filmed yet, never for something that failed. **L
 | cut15 | the whole mission, 15 s | the idea at the beginning |
 | c_flight, d_righting, e_drills | flight, standing up, drills, 5 to 8 s | next to the real shots 2 to 4 |
 | f_pull, g_home | pull and way home, 6 to 8 s | only if there is time. Say that the rover is a stand-in |
-| a_draw, b_shot | the launcher draws and shoots, 6 s each | only in the version with shots 0 to 3 |
-| h_build_dart, k_glass | the dart's parts, 8 to 10 s | what is inside |
+| a_draw, b_shot | how the launcher should draw and shoot, 6 s each | only in the version with shots 0 to 3 |
+| h_build_dart, k_glass | the dart's parts as drawn, 8 to 10 s | what is inside |
 
 ## Cut A: Conrad, hand-in 8 January, 4 minutes 15
 
-**The film to cut is the rough cut of 4:00** (`rough_cut/`, words in NARRATION.pdf, shots A to N in SHOT_LIST.pdf, and there also the extra ones in sand and salt, O to R). A shot you can not film goes with its sentence: write `leave out = C` in WORDS.txt. The table below is the older draft. Days, safety and how to film stay as in this plan.
+**The film to cut is the rough cut of 4:00** (`rough_cut/`, words in NARRATION.pdf, shots A to N in SHOT_LIST.pdf, and there also the extra ones in sand and salt, O to R). A shot you can not film goes with its facts: write `leave out = C` in WORDS.txt. The table below is the older draft. Days, safety and how to film stay as in this plan.
 
 **The rules, from the project's notes:** 3 to 5 minutes, not one second over 5:00. A model must be seen (a sketch counts; we show the plastic dart). Hand in a working YouTube or Vimeo link, public or unlisted, **and** the MP4 file under 800 MB. Say what does not work yet and what the AI tool did.
 
-| Time | Picture | Draft words |
+| Time | Picture | What is true, and the question for you |
 |---|---|---|
-| 0:00 to 0:12 | shot 1: a piece comes out of the soil | "This is garden soil and this is a luggage scale. We pull until the ground lets go. A computer can only guess this number. We measure it." |
-| 0:12 to 0:37 | speaker; cut15 for 10 s, labelled | "A rover far away gets stuck in soft ground. Nobody can push it. Our idea is a small anchor on a rope. The rover throws it. The anchor stands up and drills into the soil. Then a winch pulls the rover out. This is a computer picture. We have not done a whole mission yet." |
-| 0:37 to 1:02 | the real plastic dart in the hand, leg and arms moved; k_glass for 8 s, labelled | "This is our model of the anchor. We call it the dart. It is sixteen centimetres long. This one is a plain plastic test print. A leg turns it over when it lands on its back. Two arms carry a drill each. Inside there is room for a battery and a small computer." |
-| 1:02 to 1:37 | shot 1: one whole pull, then the form with guess and result | "First question: how much does the soil hold? We printed test pieces and pulled them all the same way. We wrote down our guess before the first pull. For the long screw we guessed __ kilos. We measured __ kilos in the middle, the worst was __, the best __. That was in __ soil, __ pulls. Every pull counts, also the bad ones." |
-| 1:37 to 2:02 | shot 0, then shot 2, one whole try each | "Second question: does the drill go in? The dart is light, so it cannot push hard." Then story A or B, see below |
-| 2:02 to 2:32 | shot 4: standing up with the motor, in one piece. Else shot 3 | "Third question: can it get up? It may land on its back or on its side. We put it down and take our hands away. The leg swings over the nose and turns it onto its belly. It got up __ of __ times, on __ ground. On a computer it worked on smooth ground. Real grass is harder." |
-| 2:32 to 2:57 | shot 5: the launcher draws, the red bar goes in | "This is the launcher. We turn it by hand and there are no springs on it. The gear pulls the slide back and holds it. The red bar locks it. Before we put a spring on, the police must answer our letter, and an adult must be there." |
-| 2:57 to 3:27 | shot 6: board pulled by hand, then tipping | "We have no finished rover, so a wooden board does its job. With __ kilos on it, it needs a pull of __ kilos on __. The rope pulls high up, so it can tip onto its nose. That happened at __ kilos. Our launcher is about 6 kilos, by our sums. That is too heavy, and the next one must be much lighter." |
-| 3:27 to 3:45 | the best failure, whole | "This went wrong. We thought __. What really happened was __. So we changed __. Without the test we would not have seen it." |
-| 3:45 to 4:05 | speaker, dart and laptop on the table | "What does not work yet: nothing has been fired, and no rover was pulled free. An AI tool made most of the drawings, programs and sums. We set the goals, made the choices, printed, built and tested. We found mistakes in its work, like __." |
-| 4:05 to 4:15 | shot 1 or 2, date slip in view | "Next we test __ (a test you really plan). The ground decides, not the computer." |
+| 0:00 to 0:12 | shot 1: a piece comes out of the soil | What do we see, and why is it measured and not only calculated? |
+| 0:12 to 0:37 | speaker; cut15 for 10 s, labelled | Computer film, calculated: throw, stand up, drill in, pull. No whole mission has happened. Who is stuck, and what is your idea? |
+| 0:37 to 1:02 | the real plastic dart in the hand, leg and arms moved; k_glass for 8 s, labelled | Printed: the dart, 16 cm, a plain plastic test print. Drawn: battery and computer inside. What is each part for? |
+| 1:02 to 1:37 | shot 1: one whole pull, then the form with guess and result | Guess, calculated: 6.1 kg for the long screw, from 1.1 to 11. Measured: middle __, worst __, best __ kg, __ pulls, soil __. What does the difference tell you? |
+| 1:37 to 2:02 | shot 0, then shot 2, one whole try each | By our sums the dart is light and can hardly push. What do you want to know? Then story A, B or C, see below |
+| 2:02 to 2:32 | shot 4: standing up with the motor, in one piece. Else shot 3 | Simulated: it stands up on smooth ground, less often on rough ground. Measured: __ of __ times, on __ ground. What helps it, what stops it? |
+| 2:32 to 2:57 | shot 5: the launcher draws, the red bar goes in | Turned by hand, no springs on it. Before a spring goes on: an answer from the police, an adult there. What do the gears do, what does the red bar do? |
+| 2:57 to 3:27 | shot 6: board pulled by hand, then tipping | A board stands in for the rover. Measured: pull __ kg with __ kg on it, tips at __ kg. Calculated: launcher about 6 kg. What must change in the next one? |
+| 3:27 to 3:45 | the best failure, whole | What did you expect, what happened, what do you do now? |
+| 3:45 to 4:05 | speaker, dart and laptop on the table | Nothing fired, no rover pulled free. An AI tool made most drawings, programs and sums. What did you do yourselves? Which mistake of the tool did you find? |
+| 4:05 to 4:15 | shot 1 or 2, date slip in view | Your next test, one you really plan. Which question does it answer? |
 
 Computer picture: 18 of 255 seconds.
 
@@ -124,19 +124,19 @@ Computer picture: 18 of 255 seconds.
 
 | Story | For Conrad, 1:37 to 2:02 | For Diamond, 0:35 to 0:47 |
 |---|---|---|
-| A: it goes in | "We pressed with only __ grams. It went in __ of 5 times, __ millimetres deep. Two sums had disagreed, one was too strict." | "We were not sure that the drill goes in. In our soil it did, __ of 5 times." |
-| C: only sometimes | "In dug soil it went in __ of __ times, in ordinary ground __ of __. The dart can only push gently. The thin rod says why: __ kilos. Now we try new ends." | "Our drill went in __ of __ times here, and __ of __ there. We measured why: __." |
-| B: it does not go in | "It did not go in, __ of 5 times. Garden soil is harder than we had guessed. Then we found out why: __. And we changed it: __." | "Our drill did not go in. Then we found out why: the soil was harder than we guessed. So we changed __." |
+| A: it goes in | Push __ g, __ of __ times, __ mm deep. Which sum was closer? | __ of __ times. Did you expect it? |
+| C: only sometimes | Dug soil __ of __, ordinary ground __ of __. Rod: __ kg. Why the difference? | Here __ of __, there __ of __. Why? |
+| B: it does not go in | 0 of __ times. What did the rod show? What do you change? | 0 of __ times. What comes next? |
 
-Say "found out why" only with a measured number behind it, and "changed it" only when it is changed. Not yet? Then say: "We think it is because of __. Next we try __." Plan YES tells A, NO tells B, HALF tells C.
+A reason needs a measured number behind it, else say that it is only what you think. "Changed" only when it is changed. Plan YES tells A, NO tells B, HALF tells C.
 
 **Only shots 0, 1 and 3 are ready? The calendar plans for exactly that. Same times, change three parts:**
 
-| Time | Picture | Draft words |
+| Time | Picture | What is true, and the question for you |
 |---|---|---|
-| 2:02 to 2:32 | shot 3, the card "moved by hand" in view all the time | "Third question: can it get up? It may land on its back. Here we move the leg by hand, there is no motor running. The leg is long enough to turn the dart onto its belly. That is all this film shows. If the motor can do it too, we do not know yet. That is our next test." |
-| 2:32 to 2:57 | whatever launcher parts are printed, in the hand; a_draw and b_shot for 12 s, labelled | "The launcher is still in the printer. These parts are done. The rest is a computer picture: a gear pulls the springs back, then the dart flies. We have not fired anything. First the police must answer our letter, and an adult must be there." |
-| 2:57 to 3:27 | shot 1: thick stick and long screw, side by side | "One more thing from the garden. One is hammered in, one is turned in. We guessed that __ holds more. In our soil it held __ kilos, the other one __." |
+| 2:02 to 2:32 | shot 3, the card "moved by hand" in view all the time | A hand moves the leg, no motor runs. It shows only that the leg is long enough. What do you still not know? |
+| 2:32 to 2:57 | whatever launcher parts are printed, in the hand; a_draw and b_shot for 12 s, labelled | Printed: only the parts in the hand. The rest is a computer film: the gear should draw the springs, then the dart should fly. Nothing fired. What must happen before the first spring? |
+| 2:57 to 3:27 | shot 1: thick stick and long screw, side by side | One is hammered in, one is turned in. Guess before: about the same, 6.1 kg each. Measured: __ and __ kg. What did you learn? |
 
 Computer picture: 30 of 255 seconds.
 
@@ -146,17 +146,17 @@ Computer picture: 30 of 255 seconds.
 
 **The rules, from the project's notes. Check the official page before you send:** 60 seconds at most, one second over and the team is out. The link must open for anybody without a login. It must show the names of the members, the name of the concept, the problem, for whom, and the solution. Our own rule: no school name, no school shirt.
 
-| Time | Picture | Draft words |
+| Time | Picture | What is true, and the question for you |
 |---|---|---|
-| 0:00 to 0:08 | **problem:** shot 1, a piece comes out of the soil | "A rover gets stuck in soft ground. Far from people, nobody can push it." |
-| 0:08 to 0:15 | card with the **name of the concept**: GrappStar; speaker, dart in the hand | **for whom:** "GrappStar is for everybody who drives rovers where nobody can go." |
-| 0:15 to 0:25 | **solution:** cut15, labelled | "It throws an anchor. The anchor drills in, and a winch pulls the rover out. This is a computer picture." |
-| 0:25 to 0:35 | shot 1: scale and result | "We test the parts in the garden. We guessed __ kilos, we measured __." |
-| 0:35 to 0:47 | shot 0 or 2, one whole try | story A or B |
-| 0:47 to 0:55 | card with the **names of the members**, large, 8 seconds | "Nothing has been fired yet. Next we test __." |
+| 0:00 to 0:08 | **problem:** shot 1, a piece comes out of the soil | Who is stuck, and why can nobody help? |
+| 0:08 to 0:15 | card with the **name of the concept**: GrappStar; speaker, dart in the hand | **for whom?** |
+| 0:15 to 0:25 | **solution:** cut15, labelled | A computer film, calculated. What should the anchor do? |
+| 0:25 to 0:35 | shot 1: scale and result | Guess __ kg, measured __ kg. How did you test? |
+| 0:35 to 0:47 | shot 0 or 2, one whole try | story A, B or C |
+| 0:47 to 0:55 | card with the **names of the members**, large, 8 seconds | Nothing fired yet. What comes next? |
 
 Computer picture: 10 of 55 seconds. Look at the length of the finished file, not at the cutting program.
 
 **Pitch round:** only if we are chosen. One video of at most 5:00. Start from cut A, add who needs it and what we ask for.
 
-**Never say:** "the first in the world" or "the only one", "it works" without a count, "it holds" because the screen says anchored, a calculated number without the word "calculated". Fill a gap `__` only with a number from your own form. No number yet? Leave the sentence out.
+**Never say:** "the first in the world" or "the only one", "it works" without a count, "it holds" because the screen says anchored, a calculated number without the word "calculated". Fill a gap `__` only with a number from your own form. No number yet? Leave that part out.

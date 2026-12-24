@@ -2,25 +2,39 @@
 
 24 December 2026. **Everything of ours is CALCULATED. Nothing was thrown.** Same 3D sum as [TIPS](TIPS.md), now from the landing on: thrown 3 to 5 m, comes down at 5 to 6.6 m/s in any pose, then the line pulls it 50 cm from the front. 100 throws for each line and each of three sands ([thrown.txt](thrown.txt), [thrown2.txt](thrown2.txt)).
 
+## If a throw does not work, what is the project then?
+
+Facts and questions. **You decide, not this page.**
+
+1. **Laid down by hand, the scoop holds** in 86 to 100 of 100 (sum). Is "set it before you drive in" a project you like?
+2. **By the rover's own arm:** nobody has drawn one. Can a small rover lay 140 g down straight?
+3. **The dart** stands up by itself on smooth ground (simulated), but in dry sand it holds only about 6 N. In which soil is it the best answer?
+4. **A plough that rolls upright** exists, made by others. Our own flat V with a heavy nose does best of our shapes, on paper only. What would be new in yours?
+
 ## The answer
 
-1. **Thrown is a different thing from laid down. Today's scoop holds after 14 to 25 of 100 throws.** Laid down straight by hand: 92 to 100.
-2. **Weight helps, but does not cure it:** 38 to 53 with 120 g of coins, 53 to 58 with 240 g.
-3. **A flat V with a heavy nose is best:** 50 to 58 with 40 g, 67 to 73 with 100 g. It weighs 254 g then, like the published plough, and holds about 20 to 25 % less when it holds.
-4. **Two blades, so that there is no wrong side: no.** The nose often goes under, but it holds almost nothing.
-5. **So the numbers for "laid out by hand" must not be used for "thrown".**
+1. **Thrown is a different thing from laid down.** The light scoop drawn for the launcher (104 g) holds after **12 to 17 of 100 throws**, the 140 g one after 9 to 20.
+2. **Of 100 missions** with a 3 kg rover and that launcher **9 to 13** free the rover. Our old number was 54, "about half". Laid down by hand before the crossing: about 76.
+3. **Weight helps, but does not cure it:** 35 to 51 with 75 g of coins on the light one.
+4. **A flat V with a heavy nose is best:** 68 to 84 (light one, 190 g), so 49 to 66 of 100 missions. **It is not drawn for printing in that size, and nobody has tested one.** The launcher throws it 2.4 m instead of 3.0.
+5. **Two blades, so that there is no wrong side: no.** The nose often goes under, but it holds almost nothing.
 
-| Shape | Weight | Holds, of 100 throws | Nose under the sand | Hold when it holds |
-|---|---|---|---|---|
-| **Today's scoop** | 140 g | **14 to 25** | 7 to 35 | 0.7 to 1.4 |
-| 120 g of coins on the blade | 260 g | 38 to 53 | 41 to 71 | 0.9 to 1.0 |
-| 240 g of coins | 380 g | 53 to 58 | 70 | |
-| Flat V, 40 g at the nose | 194 g | 50 to 58 | 57 to 76 | 0.7 to 0.8 |
-| **Flat V, 100 g at the nose** | 254 g | **67 to 73** | 82 | 0.7 to 0.8 (middle of all throws) |
-| Two blades | 161 g | 0 to 9 | 22 to 77 | the middle throw holds 0.07 |
-| Two blades, 60 g on each | 281 g | 0 to 9 | 55 to 95 | |
+| Shape | Weight | **Thrown: holds, of 100** | Laid down by hand, up to 5 degrees off straight |
+|---|---|---|---|
+| **104 g scoop** | 103 g | **12 to 17** | 47 to 99 |
+| with 75 g of coins on the blade | 178 g | 35 to 51 | 100 |
+| **as a flat V, 75 g at the nose** | 190 g | **68 to 84** | 96 to 100 |
+| **140 g scoop** | 140 g | **9 to 20** | 86 to 100 |
+| with 120 g of coins on the blade | 260 g | 35 to 46 | 100 |
+| as a flat V, 40 g at the nose | 194 g | 45 to 54 | 88 to 100 |
+| as a flat V, 100 g at the nose | 254 g | 56 to 68 | 92 to 100 |
+| Two blades | 161 g | 0 to 9 | not done |
 
-"Holds" = after 50 cm at least half of what today's scoop holds when it is set down straight in the same sand. The hold is compared with that too.
+Lowest and highest of three sands, 100 throws in each ([holds.txt](holds.txt), two blades: [thrown.txt](thrown.txt)). **Holds** = the nose is under the sand, and the line carries at least half of what the same scoop without extras carries in the middle when it is set down straight. (The first version of this page, a few hours older, counted a bit more kindly: 14 to 25 for the 140 g scoop.)
+
+**How the missions are made** ([missions.txt](missions.txt)): holds after the landing x the rover still gets its 60 cm ([HOW_FAR](../light_launcher/round2/HOW_FAR.md)) x line runs free 0.9 x nose stays whole 0.9, both guessed. By hand: digs in 0.85, our careful planning number, x line 0.9.
+
+**The light scoop is touchy even by hand:** it holds in only 47 to 61 of 100 when the sand is stirred or has a hard skin. So the 140 g one stays the scoop for the sand morning.
 
 - **How it lies after landing,** today's scoop: about 20 of 100 within 15 degrees of straight, 40 tipped, 23 on edge or steeper, 17 to 23 on its back. In sand it stays the way it stuck, it does not tumble on as on hard ground.
 - **On its back it hardly ever comes round** within 50 cm. The hoop does not do its job in soft sand, in this sum.

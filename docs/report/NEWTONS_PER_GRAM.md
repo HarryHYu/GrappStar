@@ -38,7 +38,7 @@
 |---|---|---|---|---|---|
 | Our dart | 252 g | 6 N (3 to 14) | **2.4** (1 to 6) | thrown, then two drills | its drills can turn back. Never tried |
 | Our scoop, laid out by hand | 140 g | 54 N (30 to 90) | **39** (21 to 64) | pulled in, 60 to 120 cm | not planned |
-| Our light scoop, thrown | 104 g (the older table has a smaller one, 70 g and 33 N) | 30 N (0 to 55) | **29** (0 to 53) | thrown, then pulled in | not planned |
+| Our light scoop, thrown. **It holds after only 12 to 17 of 100 throws,** then: | 104 g (the older table has a smaller one, 70 g and 33 N) | 30 N (0 to 55) | **29** (0 to 53) | thrown, then pulled in | not planned |
 
 ## What the numbers show, and what not
 

@@ -25,7 +25,7 @@ One page for the owner of a small rover: [DECIDE.pdf](DECIDE.pdf). 24 December 2
 | | turning leaves about half of the push | measured by others | [TURNING](../drill_bite/turning/TURNING.md) | |
 | 7 Everything else | no job where the dart is best for pulling | one list, one judge | [WHERE_THE_DART](WHERE_THE_DART.md) | |
 
-**The 32 counts the scoop thrown and laid out together.** Laid out by hand needs no letter and no launcher, so on this page all 32 count for it.
+**The 32 are a scoop laid out by hand.** It needs no letter and no launcher. A thrown one is out: today's light scoop holds after only 12 to 17 of 100 throws, calculated ([THROWN](../scoop_tips/THROWN.md)).
 
 **The ends of 3 and the ends of 4 to 6 count different things:** crossings there, imagined places here. Do not add or compare them.
 

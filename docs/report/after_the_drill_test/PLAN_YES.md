@@ -2,19 +2,19 @@
 
 **Good, your ground says yes to the hardest question.** It has said yes to one drill in your hand, and to nothing more yet. **Behind this door the danger is to start too early.**
 
-**This is your plan if** at **150 g on ordinary ground** at least 2 of 3 tries were a yes (past 2 cm and still going), **and** at least 2 of 3 on the "flat" line. The dart starts flat, so that line counts. **And turned the WRONG way the drill stayed at least 1 cm less deep.** Else your hand pushed it in, not the thread: Plan HALF. Repeat both 10 times ("The drill again" in the calendar). Under 5 of 10? Plan HALF.
+**This is your plan if** at **150 g on ordinary ground** at least 2 of 3 tries were a yes (past 2 cm and still going), **and** at least 2 of 3 on the "flat" line. The dart starts flat, so that line counts. **And turned the WRONG way the drill stayed at least 1 cm less deep.** Else your hand pushed it in, not the thread: Plan HALF. Then ten more of each ("The drill again" in the calendar): leaning with 150 g, **flat with only 70 g**. Under 5 of 10? Plan HALF.
 
-**What is true now.** The thread works in your soil with about the push the dart can give while the rope pulls gently (160 g on each drill, calculated). **Not true yet:** that the motor does the same, that the whole dart gets in, or how much it holds. The 38 N were calculated for a dart that is fully in. **A drill can go in and still not hold.** Look at your pull numbers (envelope 1, sheet 6): 5 cm deep and under 0.2 kg? Then no black dart for this soil.
+**What is true now.** The thread works in your soil with about the push the dart can give **later**, when the drills are 2 cm in and the rope pulls with 2 to 3 N (130 to 180 g on each drill, calculated). **At the start it has only about 65 g.** That is why the flat line comes again with 70 g. **Not true yet:** that the motor does the same, that the whole dart gets in, or how much it holds. The 38 N were calculated for a dart that is fully in. **A drill can go in and still not hold.** Look at your pull numbers (envelope 1, sheet 6): 5 cm deep and under 0.2 kg? Then no black dart for this soil.
 
 | In the calendar | What you do behind this door | Have ready |
 |---|---|---|
-| The drill again | 10 tries at 45 degrees and 10 flat, 150 g; rod test on the same spots (NAIL_TEST). **After the first 5 leaning tries each time once only pressed, not turned** (last page of `BITE_TEST`, 6 minutes) | a nail 4 mm thick, point filed flat; board. Print spare stick and spare screw, not the four drill ends |
+| The drill again | 10 tries at 45 degrees with 150 g and 10 flat **with 70 g**; rod test on the same spots (NAIL_TEST). **After the first 5 leaning tries each time once only pressed, not turned** (last page of `BITE_TEST`, 6 minutes) | a nail 4 mm thick, point filed flat; board. Print spare stick and spare screw, not the four drill ends |
 | Garden, first morning | garden pull test, rounds 1 to 6: 18 pulls. Do not skip it: your drill goes in, this test says what the ground can hold | garden plate, spares |
 | Garden, second morning | garden pull test, rounds 7 to 12: 18 pulls, 1.5 h. Rain: one day later | second form |
 | The small screw | as the sheet says. It is the other way to hold a rover | envelope 1, sheet 10 |
 | The four drill ends | not for you, this time is free. **No motor, no battery today:** rest, or write | |
 | Clean the plastic dart | also file the two rear corners. Leg by hand | |
-| Sand day | dry sand in reach: morning 1, only the cart. Every anchor needs that number. No sand: a free day | pram or toy truck with 5 kg, or the printed cart, 8 h |
+| Sand day | dry sand in reach: morning 1, only the cart: locked, free, turned. Every anchor needs that number. No sand: a free day | pram or toy truck with 5 kg, or the printed cart, 8 h |
 | Only with hours left over | garden pull test, rounds 16 to 20: 20 pulls, 1.5 h | `01b_garden_other_six`, 2 h 56, and `PULL_FORM` page 2 |
 | After both hand-ins, not in the calendar | In this order. 1. One drill with its motor, T1 part A (shot 2). 2. The plastic dart turns over with one motor on a cable (ONE_MOTOR). **No battery cell ever goes into the plastic dart**. 3. The black dart, evening by evening (envelope 6, sheet 1) | battery card read, an adult beside you |
 

@@ -121,6 +121,7 @@ def demote(md, base_level, src_dir):
         if not in_code:
             line = re.sub(r"!\[([^\]]*)\]\((?!http)([^)]+)\)",
                           lambda mm: f"![{mm.group(1)}]({rel(os.path.join(src_dir, mm.group(2)))})", line)
+            line = re.sub(r"\[([^\]]+)\]\((?!http)[^)\s]*#[^)\s]*\)", r"\1", line)      # a link to a heading means nothing inside the guide: only its words stay
         out.append(line)
     return "\n".join(out)
 
@@ -730,7 +731,7 @@ def build_pdf(md, out=None, doc_title=TITLE):
                 story.append(p)
             i += 1
             continue
-        if s == "@@toc":
+        if s in ("@@toc", "<!-- contents -->"):          # the second one is not seen on GitHub
             flush()
             story.append(toc)
             i += 1

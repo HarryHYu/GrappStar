@@ -27,6 +27,8 @@ s = "| Lawn, or dry and hard | 14 (4 to 61) | 13 (8 to 61) | 61 (12 to 61) | 61 
 s = "| Bed, dug that day | 61 (21 to 61) | 61 | 61 | 61 |"; drill("bed dug that day", "bed", "bed", 300, ((61, 21, 61), (61, 61, 61)), (75, 50), s); drill("bed dug that day", "bed", "bed", 1000, ((61, 61, 61),)*2, (70, 70), s)
 for s, b, l, h, c in (("A", 5, 3, 8, 45), ("B", 8, 5, 14, 50)): add(f"EXPECT-wrongway-{s}", EX, "1", f"The same drill turned the WRONG way, ordinary ground, 150 g, 40 turns: how deep? Sum {s}", "middle depth of 3 tries", "mm", b, l, h, c, f"drill sum {s}", E, "ordinary ground 5 (3 to 8) mm (A), 8 (5 to 14) mm (B)", "neither", err=1, read="S2|mm40|ground=ordinary;push_g=150;lean_deg=45;turned=wrong")
 B = N+"drill_bite/BITE_TEST.md"
+for s, v, c in (("A", (11, 7, 61), 75), ("B", (39, 11, 61), 75)): add(f"AGAIN-flat-70-{s}", "BITE_TEST", "3", f"Second drill day, only where 150 g said yes: one drill held flat, 20 degrees, with only 70 g, 40 turns: how deep? Sum {s}", "middle depth of 10 tries, 61 = all the way in", "mm", *v, c, f"drill sum {s}", B, f"{v[0]} mm ({v[1]} to {v[2]}) by the {'first' if s == 'A' else 'second'}" if s == "B" else "11 mm (7 to 61) by the first sum", err=1, tries=10, read="S2|mm40|ground=ordinary;push_g=70;lean_deg=20;turned=right")
+add("AGAIN-flat-70-start", "BITE_TEST", "3", "The same ten tries: do 5 or more go in, so that the start is possible? 0 = no, 1 = yes", "ten tries", "yes or no", 0, 0, 0, 58, "mean of both drill sums", B, "So we rather expect a no.", "neither", tries=10)
 for id, q, k, b, l, h, c, sn in (("wrongway", "ordinary ground, 150 g, WRONG way", "ground=ordinary;push_g=150;lean_deg=45;turned=wrong", 0, 0, 0, 75, "| | 150 g, **WRONG way** |"), ("ordinary-1000", "ordinary ground, 1 kg", "ground=ordinary;push_g=1000;lean_deg=45;turned=right", 3, 2, 3, 70, "| | 1 kg |"),
                                  ("bed-300", "bed dug that day, 300 g", "ground=bed;push_g=300;lean_deg=45;turned=right", 3, 2, 3, 75, "| | 300 g |"), ("bed-1000", "bed dug that day, 1 kg", "ground=bed;push_g=1000;lean_deg=45;turned=right", 3, 2, 3, 90, "| | 1 kg |")):
     add(f"BITE-{id}", "BITE_TEST", "1", f"One drill by hand, {q}: how many of 3 tries get past 2 cm in 40 turns?", "tries past 20 mm", "of 3", b, l, h, c, "both drill sums", B, f"{sn}~~| {'0 of 3' if h == 0 else '2 to 3 of 3'} |", "neither" if h == 0 else "more", read=f"S2|count mm40>20|{k}")
@@ -61,6 +63,7 @@ add("FIRSTHOUR-turning", "FIRST_HOUR", "1", "How hard does the red screw turn at
 # ------------------------------------------------ sand test
 S = N+"which_ground/SAND_DAY.md"; ss = "SAND_DAY"
 def sand(id, page, q, m, u, b, l, h, c, pr, sn, good="less", rd="", rng="sheet", f=S, sh=ss, err=.1, tries=5): add(f"SAND-{id}", sh, page, q, m, u, b, l, h, c, pr, f, sn, good, rng, err, tries, rd)
+add("SAND-turned-others", "SAND_DAY", "1", "If the numbers of others fit: stuck 5 kg cart, wheels turned by a helper, helper's push added: highest pull?", "middle of 5 pulls", "kg", 3.0, 2.3, 4.5, 40, "two numbers of others", "docs/report/PULL_TO_WEIGHT.md", "careful: 0.6", "less", "today", .1, 5, read="sand|turned|")
 sand("locked", "1", "Stuck 5 kg cart, wheels locked, dry sand: highest pull?", "middle of 5 pulls", "kg", 5, 4, 11.5, 65, "cart sum", "| Wheels **locked**, printed cart (wheels 9.5 cm high, 1.4 cm wide) | **5 (4 to 11.5)** | 4.5 (3.5 to 6) |", rd="sand|first|piece=cart locked")
 sand("locked-end", "1", "The same cart, still moving at the end of the way?", "middle of 5 pulls", "kg", 4.5, 3.5, 6, 60, "cart sum", "| Wheels **locked**, printed cart (wheels 9.5 cm high, 1.4 cm wide) | **5 (4 to 11.5)** | 4.5 (3.5 to 6) |", rd="sand|second|piece=cart locked")
 sand("free", "1", "Stuck 5 kg cart, wheels free: highest pull?", "middle of 5 pulls", "kg", 2.8, 1.3, 5.5, 70, "judgement", "| Wheels **free** | **2.8 (1.3 to 5.5)** | 2 (0.5 to 4) |", rd="sand|first|piece=cart free")
@@ -110,6 +113,7 @@ add("RIBS-taped", "RIBS", "1", "The taped wheel with 170 g on it: how far does i
 DG = N+"which_way/DOES_IT_DIG_IN.md"; s = "6 of 10 from 30 cm (2 to 9), 6 of 10 from 1 m (2 to 9)"
 for h, c in (("30cm", "30 cm"), ("1m", "1 m")): add(f"DIGIN-SCOOP-{h}", "DOES_IT_DIG_IN", "1", f"Small scoop dropped from {c} into the tray, then 10 cm of line pulled: how often does it bite?", "bites", "of 10", 6, 2, 9, 65, "judgement, two sums disagree", DG, s, tries=10)
 for h, c in (("30cm", "30 cm"), ("1m", "1 m")): add(f"DIGIN-SCOOP-{h}-2", "DOES_IT_DIG_IN", "1", f"Small sharp scoop dropped from {c}, pulled 10 cm, then a cup of 50 g on the thread: how often does it stay for ten seconds?", "bites", "of 10", 6, 2, 9, 65, "judgement, two sums disagree", DG, "For the new rule with the cup we keep the same guess: 6 of 10 (2 to 9)", tries=10, rep=f"DIGIN-SCOOP-{h}")
+for h, w, b, l, u, sn in (("A", "without coins", 1, 0, 6, "row A 1 of 10 (0 to 6)"), ("E", "with 8 g of coins on the blade", 10, 7, 10, "row E 10 of 10 (7 to 10)")): add(f"DIGIN-3D-{h}", "DOES_IT_DIG_IN", "1", f"Small sharp scoop {w}, dropped from 30 cm, pulled 10 cm, then a cup of 50 g on the thread: how often does it stay for ten seconds? Sum in 3D", "bites", "of 10", b, l, u, 60, "3D scoop sum", DG, sn, tries=10)
 TU, WO = N+"who_gets_stuck/point_of_no_return/TURN_TEST.pdf", N+"who_gets_stuck/own_wheels/WAY_OUT_TEST.pdf"
 for t, a, b in ((0, 1, .2), (.25, 1.5, .3), (.5, 1.5, .3), (1, 1.6, .4), (2, 1.6, .4)):
     for s, v, c in ((1, a, 40), (2, b, 45)): add(f"TURN-{g(t)}-sum{s}", "TURN_TEST", "1", f"2 kg cart, two wheels turned {g(t)} times on the spot, pulled back: highest pull? Sum {s}", "middle of 3 pulls", "kg", v, v/2, v*2, c, f"digging sum {s}", TU, f"{g(t)} {a:.1f} {b:.1f}", "less", "sheet, factor 2", .05)
@@ -157,6 +161,28 @@ add("SPRING-stiff", "T8_springs", "1", "Launcher spring: how many N for each mm 
 RR = N+"wheels_first/rib_ring/RIB_RING.md"; s = "smooth 0 to 4 cm, ribs 6 to 10"
 for id, q, b, l, h, c in (("smooth", "smooth wheels", 2, 0, 4, 50), ("ring", "with the printed ribs", 8, 6, 10, 45)): add(f"RIBS-{id}", "RIB_RING", "1", f"Test cart, 3 kg, on loose dry sand, its wheels turned by sticks from 10 to 2 o'clock, {q}: how far does it come?", "middle of 5 drives", "cm", b, l, h, c, "wheel rule, new", RR, s, "neither" if id == "smooth" else "more", "sheet, best = middle", .3, 5)
 add("RIBS-pairs", "RIB_RING", "1", "The same cart, smooth against ribs: in how many of 5 pairs do the ribs bring it farther?", "pairs", "of 5", 5, 5, 5, 70, "wheel rule, new", RR, "We expect ribs farther in 5 of 5", "more", "sheet", 0, 5)
+# ------------------------------------------------ the webcam as a ruler
+ET, ES = "docs/build/EYE_TEST.pdf", "EYE_TEST"; W3 = "jetson_smart/tools/ruler_sim.py, made wider"
+for id, q, m, u, b, l, h, c, sn, good, err, n in (
+    ("30cm", "Webcam pushed exactly 30 cm in 5 s over a pattern: how far does the program say?", "middle of 5 pushes", "cm", 32, 27, 37, 65, "middle 32 cm (27 to 37), highest", "neither", .1, 5),
+    ("spread", "The same five pushes: highest minus lowest?", "highest minus lowest", "cm", 2.5, .5, 6, 65, "lowest 2.5 cm (0.5 to 6)", "less", .1, 5),
+    ("10s", "The same 30 cm in 10 s: how far does the program say?", "middle of 3 pushes", "cm", 32, 26, 39, 60, "middle 32 cm (26 to 39)", "neither", .1, 3),
+    ("10s-stuck", "The same in 10 s: in how many of 3 pushes does it think STUCK although the camera moves?", "pushes", "of 3", 0, 0, 1, 60, "STUCK in 0 of 3 (0 to 1)", "less", 0, 3),
+    ("20s", "The same 30 cm in 20 s: how far does the program say?", "middle of 3 pushes", "cm", 32, 22, 42, 60, "middle 32 cm (22 to 42)", "neither", .1, 3),
+    ("20s-stuck", "The same in 20 s: in how many of 3 pushes does it think STUCK although the camera moves?", "pushes", "of 3", 3, 2, 3, 70, "STUCK in 3 of 3 (2 to 3)", "less", 0, 3),
+    ("cloth", "Plain cloth: how many of 3 pushes come out as good as on the pattern (to 3 cm)?", "pushes", "of 3", 3, 2, 3, 45, "3 of 3 (2 to 3)", "more", 0, 3),
+    ("table", "Bare table: how many of 3 pushes come out as good as on the pattern?", "pushes", "of 3", 1, 0, 2, 60, "1 of 3 (0 to 2)", "more", 0, 3),
+    ("carpet", "Carpet or door mat: how many of 3 pushes come out as good as on the pattern?", "pushes", "of 3", 3, 2, 3, 55, "3 of 3 (2 to 3)", "more", 0, 3),
+    ("dark", "Only the monitor gives light: how many of 3 pushes come out as good as with the lamp?", "pushes", "of 3", 0, 0, 1, 65, "0 of 3 (0 to 1)", "more", 0, 3),
+    ("still", "Webcam not touched for 10 s: how far does the program say?", "bigger one of 2", "cm", .3, 0, 1, 70, "not more than 0.3 cm (0 to 1)", "less", .1, 2)):
+    add(f"EYE-{id}", ES, "1", q, m, u, b, l, h, c, "drawn pushes" if id not in ("cloth", "table", "carpet", "dark") else "judgement, drawn floors are too easy", ET, sn, good, "sheet", err, n)
+SV, SS = "docs/build/SLIP_EVENING.pdf", "SLIP_EVENING"; ds = "drawn runs, made wider"
+add("SLIP-free", SS, "1", "Broomstick turns 8 times, the cart may roll: how much slip does the webcam program say?", "middle of 3 runs", "%", 0, -12, 12, 60, ds, SV, "middle slip 0 % (-12 to 12)", "neither", "sheet", 1, 3)
+add("SLIP-held", SS, "1", "The stick turns, the cart is held by a stop: in how many of 3 runs does it say STUCK?", "runs", "of 3", 3, 2, 3, 80, ds, SV, "says STUCK in 3 of 3 (2 to 3)", "more", "sheet", 0, 3)
+add("SLIP-turns", SS, "1", "The cart bumps into the stop on the way: how many turns until the word STUCK?", "middle of 3 runs, from the film", "turns", 1.5, 1, 2.5, 60, ds, SV, "STUCK 1.5 turns after the bump (1 to 2.5)", "less", "sheet", .25, 3)
+add("SLIP-ruler", SS, "1", "Way of the cart by webcam and by ruler: biggest difference in six runs, rounds 1 and 3?", "biggest of 6", "cm", 3, 1, 6, 55, ds, SV, "at most 3 cm (1 to 6)", "less", "sheet", .1, 6)
+for k, nm, b, l, h, c in (("carpet", "carpet", 208, 180, 240, 55), ("lawn", "short lawn, no wind", 210, 160, 260, 50), ("sand", "sand", 210, 170, 250, 50)):
+    add(f"EYECART-{k}", "EYE_MEANS", "1", f"Webcam on a small cart, pulled 200 cm over {nm}: how far does the program say?", "middle of 3 pulls", "cm", b, l, h, c, "judgement: real videos of another robot read 4 to 19 % too much", "docs/build/EYE_MEANS.pdf", f"middle {b} cm ({l} to {h})", "neither", "sheet", 1, 3)
 # ================================================================================================
 @functools.lru_cache(None)
 def text(f):

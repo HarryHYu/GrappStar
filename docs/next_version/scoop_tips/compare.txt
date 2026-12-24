@@ -1,0 +1,69 @@
+starts at 3, 15, 30, 45, 60 degrees; 'digs in' = nose more than a third of the blade deep between 30 and 60 cm of way, not on its back
+as it is                         edge x0.4  digs in, of 100: 100 100 100  67  67   of them upright: 100  42   0   0   0   rests at 65, ends at 31 degrees; hold from 3 degrees 1.00, from 60 0.67  (balance error 0.22)
+                                 edge x1.0  digs in, of 100:  92   0   0   0   0   of them upright:  79   0   0   0   0   rests at 70, ends at nan degrees; hold from 3 degrees 0.78, from 60 0.13  (balance error 0.07)
+line end 20 % shorter arm        edge x0.4  digs in, of 100: 100 100  67  38  21   of them upright: 100  42   0   0   0   rests at 76, ends at 33 degrees; hold from 3 degrees 1.04, from 60 0.12
+                                 edge x1.0  digs in, of 100:  46   0   0   0   0   of them upright:   8   0   0   0   0   rests at 82, ends at nan degrees; hold from 3 degrees 0.03, from 60 0.11
+arm 20 % longer                  edge x0.4  digs in, of 100: 100 100 100 100 100   of them upright: 100  46   0   0   0   rests at 59, ends at 36 degrees; hold from 3 degrees 0.99, from 60 0.87
+                                 edge x1.0  digs in, of 100: 100   0   0   0   0   of them upright:  92   0   0   0   0   rests at 63, ends at nan degrees; hold from 3 degrees 0.99, from 60 0.13  (balance error 0.54)
+arm fixed 25 mm further forward  edge x0.4  digs in, of 100: 100 100  79  62  67   of them upright:  88  25   0   0   0   rests at 56, ends at 38 degrees; hold from 3 degrees 0.80, from 60 0.52
+                                 edge x1.0  digs in, of 100:  25   0   0   0   0   of them upright:  25   0   0   0   0   rests at 60, ends at nan degrees; hold from 3 degrees 0.04, from 60 0.11
+steeper, 34 degrees              edge x0.4  digs in, of 100: 100 100  75  46  42   of them upright: 100  46   4   0   0   rests at 72, ends at 34 degrees; hold from 3 degrees 1.40, from 60 0.20  (balance error 0.23)
+                                 edge x1.0  digs in, of 100:  88   8   0   0   0   of them upright:   0   0   0   0   0   rests at 77, ends at nan degrees; hold from 3 degrees 0.07, from 60 0.12
+flatter, 22 degrees              edge x0.4  digs in, of 100: 100 100 100  92  92   of them upright: 100  38   0   0   0   rests at 56, ends at 31 degrees; hold from 3 degrees 0.56, from 60 0.48  (balance error 0.30)
+                                 edge x1.0  digs in, of 100:  83   0   0   0   0   of them upright:  62   0   0   0   0   rests at 61, ends at nan degrees; hold from 3 degrees 0.54, from 60 0.13  (balance error 0.09)
+blade 20 % wider                 edge x0.4  digs in, of 100: 100 100 100 100 100   of them upright: 100  62  29   0   0   rests at 59, ends at 26 degrees; hold from 3 degrees 1.15, from 60 1.10
+                                 edge x1.0  digs in, of 100:  79   8   0   0   0   of them upright:  71   0   0   0   0   rests at 61, ends at nan degrees; hold from 3 degrees 0.91, from 60 0.11  (balance error 0.28)
+blade 20 % narrower              edge x0.4  digs in, of 100: 100  96  67  25   0   of them upright: 100  12   0   0   0   rests at 74, ends at nan degrees; hold from 3 degrees 0.82, from 60 0.14  (balance error 0.86)
+                                 edge x1.0  digs in, of 100: 100   0   0   0   0   of them upright:  67   0   0   0   0   rests at 77, ends at nan degrees; hold from 3 degrees 0.64, from 60 0.14
+20 g more at the nose            edge x0.4  digs in, of 100: 100 100 100 100 100   of them upright: 100  71  29   0   0   rests at 61, ends at 26 degrees; hold from 3 degrees 1.01, from 60 0.96  (balance error 0.10)
+                                 edge x1.0  digs in, of 100: 100  17   0   0   0   of them upright: 100   0   0   0   0   rests at 67, ends at nan degrees; hold from 3 degrees 1.02, from 60 0.14
+40 g more at the nose            edge x0.4  digs in, of 100: 100 100 100 100 100   of them upright: 100 100  54  17   0   rests at 57, ends at 22 degrees; hold from 3 degrees 1.02, from 60 0.98
+                                 edge x1.0  digs in, of 100: 100  58  17  29  17   of them upright: 100  29   0   0   0   rests at 61, ends at 36 degrees; hold from 3 degrees 1.05, from 60 0.15  (balance error 0.13)
+no coins at the line end         edge x0.4  digs in, of 100: 100 100 100  71  67   of them upright: 100   0   0   0   0   rests at 65, ends at 31 degrees; hold from 3 degrees 0.97, from 60 0.66  (balance error 0.26)
+                                 edge x1.0  digs in, of 100:  88   0   0   0   0   of them upright:  71   0   0   0   0   rests at 70, ends at nan degrees; hold from 3 degrees 0.75, from 60 0.13  (balance error 0.14)
+hoop 30 % lower                  edge x0.4  digs in, of 100: 100 100 100  71  67   of them upright: 100  29   0   0   0   rests at 64, ends at 33 degrees; hold from 3 degrees 1.00, from 60 0.66
+                                 edge x1.0  digs in, of 100:  96   0   0   0   0   of them upright:  75   0   0   0   0   rests at 69, ends at nan degrees; hold from 3 degrees 0.79, from 60 0.09
+hoop 30 % higher                 edge x0.4  digs in, of 100: 100 100 100  67  58   of them upright: 100  54   0   0   0   rests at 66, ends at 30 degrees; hold from 3 degrees 1.00, from 60 0.64
+                                 edge x1.0  digs in, of 100: 100   0   0   0   0   of them upright:  75   0   0   0   0   rests at 71, ends at nan degrees; hold from 3 degrees 0.84, from 60 0.17
+V, sides 10 degrees up           edge x0.4  digs in, of 100: 100 100 100 100 100   of them upright: 100  29   0   0   0   rests at 64, ends at 33 degrees; hold from 3 degrees 0.86, from 60 0.84
+                                 edge x1.0  digs in, of 100: 100  29   0   0   0   of them upright: 100  29   0   0   0   rests at 68, ends at nan degrees; hold from 3 degrees 0.82, from 60 0.10
+V, sides 20 degrees up           edge x0.4  digs in, of 100: 100 100 100 100 100   of them upright:  67   0   0   0   0   rests at 64, ends at 49 degrees; hold from 3 degrees 0.82, from 60 0.74
+                                 edge x1.0  digs in, of 100:  96  88  17   8   4   of them upright:  83  79  17   8   4   rests at 67, ends at 17 degrees; hold from 3 degrees 0.78, from 60 0.08
+sides 10 degrees down            edge x0.4  digs in, of 100: 100 100 100  50  42   of them upright: 100  92  50   0   0   rests at 67, ends at 31 degrees; hold from 3 degrees 1.10, from 60 0.24  (balance error 0.62)
+                                 edge x1.0  digs in, of 100:  92  88   0   0   0   of them upright:  83   0   0   0   0   rests at 73, ends at nan degrees; hold from 3 degrees 0.88, from 60 0.15
+sides 20 degrees down            edge x0.4  digs in, of 100: 100 100  83  17   0   of them upright: 100 100  79   0   0   rests at 71, ends at nan degrees; hold from 3 degrees 1.22, from 60 0.16
+                                 edge x1.0  digs in, of 100: 100 100   0   0   0   of them upright:  54   0   0   0   0   rests at 76, ends at nan degrees; hold from 3 degrees 0.82, from 60 0.13
+fins 20 mm down                  edge x0.4  digs in, of 100: 100 100 100  79  71   of them upright: 100  54   0   0   0   rests at 64, ends at 26 degrees; hold from 3 degrees 1.03, from 60 0.72
+                                 edge x1.0  digs in, of 100: 100   0   0   0   0   of them upright:  88   0   0   0   0   rests at 70, ends at nan degrees; hold from 3 degrees 0.84, from 60 0.13
+fins 40 mm down                  edge x0.4  digs in, of 100: 100 100 100 100 100   of them upright: 100  71  46   0   0   rests at 63, ends at 26 degrees; hold from 3 degrees 1.06, from 60 1.02
+                                 edge x1.0  digs in, of 100: 100  54   0   0   0   of them upright: 100  38   0   0   0   rests at 69, ends at nan degrees; hold from 3 degrees 0.84, from 60 0.12
+wings 20 mm out                  edge x0.4  digs in, of 100: 100 100 100 100 100   of them upright: 100  46   0   0   0   rests at 63, ends at 26 degrees; hold from 3 degrees 1.03, from 60 0.98  (balance error 0.22)
+                                 edge x1.0  digs in, of 100: 100   0   0   0   0   of them upright:  75   0   0   0   0   rests at 67, ends at nan degrees; hold from 3 degrees 0.86, from 60 0.12
+wings 40 mm out                  edge x0.4  digs in, of 100: 100 100 100 100 100   of them upright: 100  50  33  29   0   rests at 58, ends at 22 degrees; hold from 3 degrees 1.04, from 60 1.03
+                                 edge x1.0  digs in, of 100: 100  38  25   8   4   of them upright:  83   0   0   0   0   rests at 61, ends at 63 degrees; hold from 3 degrees 0.88, from 60 0.11
+V 15 up + arm 20 % longer        edge x0.4  digs in, of 100: 100 100 100 100 100   of them upright: 100   0   0   0   0   rests at 59, ends at 43 degrees; hold from 3 degrees 0.78, from 60 0.74
+                                 edge x1.0  digs in, of 100: 100  83  12   0   0   of them upright:  79  75   0   0   0   rests at 62, ends at nan degrees; hold from 3 degrees 0.79, from 60 0.11
+V 20 up + 20 g nose              edge x0.4  digs in, of 100: 100 100 100 100 100   of them upright: 100   0   0   0   0   rests at 61, ends at 44 degrees; hold from 3 degrees 0.83, from 60 0.77  (balance error 0.35)
+                                 edge x1.0  digs in, of 100: 100 100  71  54  50   of them upright:  79  92  71  54  50   rests at 64, ends at 15 degrees; hold from 3 degrees 0.85, from 60 0.18
+V 15 up + arm longer + 20 g nose edge x0.4  digs in, of 100: 100 100 100 100 100   of them upright: 100  54   0   0   0   rests at 56, ends at 36 degrees; hold from 3 degrees 0.78, from 60 0.77
+                                 edge x1.0  digs in, of 100: 100 100  50  25  46   of them upright: 100 100  29  17  38   rests at 58, ends at 15 degrees; hold from 3 degrees 0.80, from 60 0.23
+V 20 up + arm longer + 20 g nose edge x0.4  digs in, of 100: 100 100 100 100 100   of them upright: 100   0   0   0   0   rests at 57, ends at 50 degrees; hold from 3 degrees 0.81, from 60 0.72
+                                 edge x1.0  digs in, of 100: 100 100  83  58  58   of them upright:  75   8   8   8  12   rests at 58, ends at 21 degrees; hold from 3 degrees 0.82, from 60 0.51
+wider + arm longer + 20 g nose   edge x0.4  digs in, of 100: 100 100 100 100 100   of them upright: 100 100  42  29   0   rests at 48, ends at 25 degrees; hold from 3 degrees 1.15, from 60 1.11
+                                 edge x1.0  digs in, of 100: 100  50  17  12  17   of them upright: 100  25   0   0   0   rests at 44, ends at 36 degrees; hold from 3 degrees 1.20, from 60 0.04
+V 15 up + wider + arm longer + 20 g nose edge x0.4  digs in, of 100: 100 100 100 100 100   of them upright: 100  62   0   0   0   rests at 49, ends at 32 degrees; hold from 3 degrees 0.93, from 60 0.94
+                                 edge x1.0  digs in, of 100: 100 100  79  88  75   of them upright: 100 100  79  88  75   rests at 47, ends at 14 degrees; hold from 3 degrees 0.95, from 60 0.71
+V 30 up                          edge x0.4  digs in, of 100: 100 100 100 100 100   of them upright:  21   0   0   0   0   rests at 64, ends at 61 degrees; hold from 3 degrees 0.74, from 60 0.61
+                                 edge x1.0  digs in, of 100:  96  96  75  58  62   of them upright:  12   0   0   0   0   rests at 66, ends at 26 degrees; hold from 3 degrees 0.70, from 60 0.25  (balance error 2.55)
+V 20 up + 40 g nose              edge x0.4  digs in, of 100: 100 100 100 100 100   of them upright: 100  17   0   0   0   rests at 57, ends at 39 degrees; hold from 3 degrees 0.84, from 60 0.80
+                                 edge x1.0  digs in, of 100: 100 100 100  92 100   of them upright: 100  92  92  79  96   rests at 60, ends at 15 degrees; hold from 3 degrees 0.86, from 60 0.64  (balance error 0.09)
+arm longer + 40 g nose           edge x0.4  digs in, of 100: 100 100 100 100 100   of them upright: 100 100  33   0   0   rests at 52, ends at 25 degrees; hold from 3 degrees 1.00, from 60 0.96
+                                 edge x1.0  digs in, of 100: 100  71  17  12  17   of them upright: 100  29   0   0   0   rests at 51, ends at 34 degrees; hold from 3 degrees 1.05, from 60 0.06
+80 g more at the nose            edge x0.4  digs in, of 100: 100 100 100 100 100   of them upright: 100 100  92  71  75   rests at 48, ends at 17 degrees; hold from 3 degrees 1.03, from 60 1.01  (balance error 0.61)
+                                 edge x1.0  digs in, of 100: 100 100  71  62  71   of them upright: 100  88  17  17  50   rests at 47, ends at 17 degrees; hold from 3 degrees 1.08, from 60 0.79
+80 g of coins on the middle of the blade edge x0.4  digs in, of 100: 100 100 100 100 100   of them upright: 100  62  50   0   0   rests at 56, ends at 22 degrees; hold from 3 degrees 1.01, from 60 0.99
+                                 edge x1.0  digs in, of 100: 100  46  42  29  42   of them upright: 100   0   0   0   0   rests at 59, ends at 32 degrees; hold from 3 degrees 1.05, from 60 0.22  (balance error 0.15)
+120 g of coins on the middle of the blade edge x0.4  digs in, of 100: 100 100 100 100 100   of them upright: 100  62  62  46  38   rests at 52, ends at 21 degrees; hold from 3 degrees 1.01, from 60 1.01  (balance error 0.64)
+                                 edge x1.0  digs in, of 100: 100  79  67  62  67   of them upright: 100  12   8   0  12   rests at 52, ends at 23 degrees; hold from 3 degrees 1.06, from 60 0.74
+V 15 up + arm longer + 40 g nose edge x0.4  digs in, of 100: 100 100 100 100 100   of them upright: 100  71   0   0   0   rests at 53, ends at 31 degrees; hold from 3 degrees 0.79, from 60 0.78
+                                 edge x1.0  digs in, of 100: 100 100  88  79  79   of them upright: 100 100  79  58  75   rests at 53, ends at 15 degrees; hold from 3 degrees 0.81, from 60 0.60

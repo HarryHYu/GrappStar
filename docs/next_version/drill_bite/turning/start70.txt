@@ -1,0 +1,18 @@
+1. The dart: push on each drill in grams, along the drill. Arms on their stops
+depth along the drill mm   lean of the drill deg   rope 0 N   rope 1 N   rope 2 N   rope 3 N
+         0                        24                  23         64        137        182
+         5                        25                  24         65        137        182
+        10                        26                  26         66        137        183
+        15                        28                  28         67        137        183
+        20                        29                  30         68        136        184
+        30                        33                  34         71        134        185
+        40                        37                  41         74        131        185
+        50                        42                  48         76        125        173
+
+2. One drill in the hand, 40 turns. Past 2 cm in x of 100 gardens. Last columns: only gardens with a YES on the first visit (150 g, past 2 cm at 45 and at 20 degrees)
+settled loam  first   150 g 45 deg  29 | 150 g flat  31 | 70 g flat   8 | 20 g flat   2 || YES  29, of these 70 g flat passes  26, depth there [ 7. 11. 61.] mm; 150 g flat passes but 70 g not: 24
+settled loam  second  150 g 45 deg  62 | 150 g flat  63 | 70 g flat  36 | 20 g flat  18 || YES  62, of these 70 g flat passes  58, depth there [11. 39. 61.] mm; 150 g flat passes but 70 g not: 27
+dug bed       first   150 g 45 deg  70 | 150 g flat  73 | 70 g flat  39 | 20 g flat   6 || YES  70, of these 70 g flat passes  55, depth there [ 8. 29. 61.] mm; 150 g flat passes but 70 g not: 34
+dug bed       second  150 g 45 deg  95 | 150 g flat  97 | 70 g flat  81 | 20 g flat  35 || YES  95, of these 70 g flat passes  85, depth there [14. 61. 61.] mm; 150 g flat passes but 70 g not: 16
+firm lawn     first   150 g 45 deg  24 | 150 g flat  26 | 70 g flat   8 | 20 g flat   2 || YES  24, of these 70 g flat passes  31, depth there [ 5. 11. 61.] mm; 150 g flat passes but 70 g not: 18
+firm lawn     second  150 g 45 deg  26 | 150 g flat  29 | 70 g flat  19 | 20 g flat  12 || YES  26, of these 70 g flat passes  76, depth there [13. 61. 61.] mm; 150 g flat passes but 70 g not: 10

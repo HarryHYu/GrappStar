@@ -10,9 +10,9 @@ IN = os.path.join(os.path.dirname(os.path.dirname(HERE)), 'docs', 'media')
 # picture in docs/media : (name on the site, width, quality)
 PICTURES = {
     'hero': ('photo-hero', 1920, 80), 'hero_tall': ('photo-hero-tall', 1080, 78), 'dart_studio': ('photo-dart', 1920, 90), 'dart_cut': ('photo-cut', 1920, 86), 'flight': ('photo-flight', 1920, 82),
-    'launcher': ('photo-launcher', 1920, 80), 'launcher_night': ('photo-night', 1800, 84), 'rover_hero': ('photo-rover', 1920, 80), 'drill_macro': ('photo-earth', 1800, 80),
+    'launcher_tall': ('photo-launcher-tall', 1080, 80), 'dart_table': ('photo-parts', 1920, 82), 'launcher_night': ('photo-night', 1800, 84), 'rover_hero': ('photo-rover', 1920, 80), 'drill_macro': ('photo-earth', 1800, 80),
     'winch': ('photo-winch', 1600, 80), 'next_ways': ('next-ways', 1200, 84),
-    'garden_pull': ('first-garden', 1200, 78), 'table_test': ('first-table', 1200, 78), 'cart_sand': ('first-cart', 1200, 78),      # the first tests, page Next: a drawing stands there until they come
+    'garden_pull': ('first-garden', 1200, 78), 'cart_sand': ('first-cart', 1200, 78),      # the first tests, page Next: a drawing stands there until they come
 }
 # pictures without a background, cut to what is in them: they lie on any colour
 CUTOUTS = {'dart_cutout': ('cut-dart', 1400, 82)}
@@ -114,7 +114,7 @@ for name, (film, box, circle) in HEADS.items():
         continue
     cut = 'crop=%d:%d:%d:%d,' % box if box else ''
     h264(src, cut + "scale=1600:-2", b, 2_300_000)
-    h264(src, cut + "scale=960:-2", b.replace('.mp4', '_small.mp4'), 800_000)
+    if name != 'head-launcher': h264(src, cut + "scale=960:-2", b.replace('.mp4', '_small.mp4'), 800_000)
     at, png = 0 if circle else FILMS[film] - 1, f'{OUT}/films/{name}.png'
     ffmpeg(src, f"{cut}select=eq(n\\,{at})", png, '-frames:v', '1')
     im = Image.open(png).convert('RGB')

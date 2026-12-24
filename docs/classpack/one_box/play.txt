@@ -1,0 +1,23 @@
+Out of 1000 lessons, six pairs, clear = 6 of 6:
+as calculated, one pull spreads 20%                                plough clear  778, stick clear   0, not clear  222; 5 of 6 for the plough 194; six times '=' 0
+as calculated, one pull spreads 30%                                plough clear  441, stick clear   0, not clear  559; 5 of 6 for the plough 371; six times '=' 0
+as calculated, one pull spreads 50%                                plough clear  166, stick clear   0, not clear  834; 5 of 6 for the plough 389; six times '=' 0
+no difference at all between the two                               plough clear    2, stick clear   6, not clear  992; 5 of 6 for the plough 25; six times '=' 0
+plough only 1.2 times                                              plough clear   32, stick clear   0, not clear  968; 5 of 6 for the plough 150; six times '=' 0
+plough 2.5 times                                                   plough clear  842, stick clear   0, not clear  158; 5 of 6 for the plough 150; six times '=' 0
+we do not know the plough well (times or divided by 1.6)           plough clear  481, stick clear   4, not clear  515; 5 of 6 for the plough 172; six times '=' 0
+one pull is jerked (reads 1.3 to 2 times too much)                 plough clear  416, stick clear   0, not clear  584; 5 of 6 for the plough 387; six times '=' 0
+two pulls are jerked                                               plough clear  343, stick clear   0, not clear  657; 5 of 6 for the plough 396; six times '=' 0
+the scale freezes once (shows 30 to 90 % of the pull)              plough clear  368, stick clear   0, not clear  632; 5 of 6 for the plough 400; six times '=' 0
+the scale freezes every time                                       plough clear  185, stick clear   0, not clear  815; 5 of 6 for the plough 357; six times '=' 0
+sand too dry (stick 0.07, plough 0.3 kg)                           plough clear  821, stick clear   0, not clear  179; 5 of 6 for the plough 169; six times '=' 0
+sand too dry, scale with steps of 0.2 kg                           plough clear  639, stick clear   0, not clear  361; 5 of 6 for the plough 296; six times '=' 0
+scale with steps of 0.2 kg                                         plough clear  394, stick clear   0, not clear  606; 5 of 6 for the plough 407; six times '=' 0
+Two classes added up, 12 pairs, clear = 10 of 12 (9 of 10, 8 of 9 when some are '='):
+as calculated, spreads 30%                                         plough clear  917, stick clear   0, not clear   83;  six times '=' 0
+as calculated, spreads 50%                                         plough clear  471, stick clear   0, not clear  529;  six times '=' 0
+no difference at all                                               plough clear    5, stick clear  13, not clear  982;  six times '=' 0
+one jerk, one freeze                                               plough clear  862, stick clear   0, not clear  138;  six times '=' 0
+Time (guessed), quick, 2.6 minutes a pair, the first 1.5 more: pairs done in 17 minutes: 6 in 410 of 1000 lessons, 5 in 435, 4 in 143, 3 or fewer in 12
+Time (guessed), as we expect, 3.2, the first 1.5 more: pairs done in 17 minutes: 6 in 53 of 1000 lessons, 5 in 334, 4 in 491, 3 or fewer in 122
+Time (guessed), as the reader said, 4, the first 1.5 more: pairs done in 17 minutes: 6 in 1 of 1000 lessons, 5 in 31, 4 in 340, 3 or fewer in 628

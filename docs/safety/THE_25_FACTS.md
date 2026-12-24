@@ -19,7 +19,7 @@ Made by [facts_25.py](facts_25.py). It reads the words of every text, program, w
 | 13 | Push on a drill in the hand | never more than 1 kg | BITE_TEST.pdf, THIN_FOLDER.pdf | none found |  |
 | 14 | Dart, drills in the ground | stop at 4 kg, also the strong black one | T2_pull_out.md | `testkit/README.md` (test kit) |  |
 | 15 | Winch | its program stops at 40 N, never over 50 N | DART_PULLTEST.md | none found |  |
-| 16 | Scoop in the sand | stop at 7 kg | TEST_SHEET.pdf, THIN_FOLDER.pdf | none found |  |
+| 16 | Scoop in the sand | the one scoop: stop at 7 kg. The smaller one (104 g with its coins): never over 4 kg | TEST_SHEET.pdf, USE_THE_SCOOP.pdf, THIN_FOLDER.pdf | none found |  |
 | 17 | Big garden pieces | stop at 15 kg | PULL_FORM.pdf, THIN_FOLDER.pdf | none found |  |
 | 18 | Small red screw | stop at 3 kg | SMALL_TESTS_CARD.md, THIN_FOLDER.pdf | none found | 1 |
 | 19 | Behind and beside a tight rope | 3 m to the side, never in line | TEST_DAY_CARD_MOTOR.md, DART_PULLTEST.md, SMALL_TESTS_CARD.pdf | `docs/build/GrappStar_Build_Guide.md` (follows the rover program); `docs/build/GrappStar_Build_Guide.pdf` (follows the rover program); `jetson/README.md` (rover program); `jetson/grappstar/cli.py` (rover program); `jetson/grappstar/desk.py` (rover program); `jetson/grappstar/mission.py` (rover program); `jetson/grappstar/ui/static/index.html` (rover program) | 1 |

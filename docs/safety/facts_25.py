@@ -38,7 +38,7 @@ FACTS = [
     ("Push on a drill in the hand", "never more than 1 kg", [(BITE, r"Never push harder than 1 kg"), (THIN, r"your push 1 kg")], r"never push harder than (?!1 kg)[\d.]+ kg"),
     ("Dart, drills in the ground", "stop at 4 kg, also the strong black one", [("testkit/protocols/T2_pull_out.md", r"4 kg on PLA, 4 kg on the strong dart\. Never more")], r"strong dart gets 8|[1-9]\d* kg on PLA, (?!4 kg)\d+ kg on the strong"),
     ("Winch", "its program stops at 40 N, never over 50 N", [(PULL, r"only its program stops it, at 40 N, never over 50 N")], r"program stops it, at (?!40 N)\d+ N"),
-    ("Scoop in the sand", "stop at 7 kg", [(SCOOP, r"Stop at 7 kg"), (THIN, r"[Ss]coop 7 kg")], r"scoop[^.|;]{0,30}never over (?!7 kg)[\d.]+ kg"),
+    ("Scoop in the sand", "the one scoop: stop at 7 kg. The smaller one (104 g with its coins): never over 4 kg", [(SCOOP, r"Stop at 7 kg"), (N + "use_the_scoop/USE_THE_SCOOP.pdf", r"Smaller scoop \(104 g with coins\): stop at 2\.5 kg too, never over 4 kg"), (THIN, r"[Ss]coop 7 kg")], r"scoop[^.|;]{0,30}never over (?!7 kg)[\d.]+ kg|smaller scoop \(104 g[^|;]{0,50}never over (?!4 kg)[\d.]+ kg"),
     ("Big garden pieces", "stop at 15 kg", [(FORM, r"stop 15 kg"), (THIN, r"big pieces 15 kg")], r"three big pieces (?!15 kg)[\d.]+ kg"),
     ("Small red screw", "stop at 3 kg", [(CARD, r"[Ss]mall red screw \(10 cm\) \| 3 kg"), (THIN, r"red screw 3 kg")], r"(?:small red|ten centimetre) screw,? (?!3 kg)[\d.]+ kg"),
     ("Behind and beside a tight rope", "3 m to the side, never in line", [(TM, r"Stand 3 m to the side"), (PULL, r"from 3 m to the side"), (S + "SMALL_TESTS_CARD.pdf", r"All others 3 m away")], r"\b[12] m away from the rope"),

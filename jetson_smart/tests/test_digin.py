@@ -95,6 +95,16 @@ def test_the_whole_command(tmp_path, capsys):
     assert os.path.getsize(tmp_path / "a_digin.png") > 10000 and os.path.getsize(tmp_path / "a_digin.csv") > 500
 
 
+def test_counts_turns(tmp_path, capsys):
+    v = cv2.VideoWriter(str(tmp_path / "c.mp4"), cv2.VideoWriter_fourcc(*"mp4v"), 30, (dig_film.W, dig_film.H))
+    for _, im in dig_film.frames(dig_film.truth(n_turns=8), fps=30):
+        v.write(im)
+    v.release()
+    assert main(["digin", "--count", "--film", str(tmp_path / "c.mp4")]) == 0
+    out = capsys.readouterr().out
+    assert abs(float(out.split(": ")[1].split(" turns")[0]) - 8) <= .11 and not os.path.exists(tmp_path / "c_digin.csv")
+
+
 def test_wrong_files_and_numbers(tmp_path, capsys):
     (tmp_path / "x.mp4").write_text("no film")
     assert main(["digin", "--film", "nothing.mp4"]) == 2 and "I find no film" in capsys.readouterr().out

@@ -633,14 +633,14 @@
   },
   "EDGE_FIX": {
    "frame": {
-    "edges": 962,
-    "mm": 542.6,
+    "edges": 960,
+    "mm": 538.0,
     "at_0p6": 813,
     "at_0p4": 74,
-    "at_0p25": 75,
-    "skipped": 283,
-    "expected_mm3": 94.81,
-    "removed_mm3": 98.99,
+    "at_0p25": 73,
+    "skipped": 285,
+    "expected_mm3": 94.67,
+    "removed_mm3": 98.51,
     "pass2_edges": 0,
     "extended": 764
    },
@@ -1503,6 +1503,41 @@
     14.0
    ],
    "print_dir": "z"
+  },
+  {
+   "name": "spring_collar",
+   "file": "spring_collar.stl",
+   "group": "hull",
+   "color": "#2b2b2b",
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "axis": null,
+   "deg": [
+    0,
+    0
+   ],
+   "note": "Soft collar (round 11) over the battery spring: only the spring's thin front end comes through its 6 mm hole. A cell put in backwards touches the spring with its button only, never with its minus rim: no short through the spring",
+   "parent": null,
+   "printable": true,
+   "orient": "flat, four layers of 0.2, brim 3 mm, TPU 95A",
+   "dims": [
+    0.8,
+    13.3,
+    9.9
+   ],
+   "volume_cm3": 0.06,
+   "watertight": true,
+   "nsolids": 1,
+   "material": "TPU",
+   "explode": [
+    0.0,
+    0.0,
+    20.0
+   ],
+   "print_dir": "x"
   },
   {
    "name": "cell_ring_1",
@@ -2844,7 +2879,7 @@
     9.0,
     9.0
    ],
-   "volume_cm3": 0.22,
+   "volume_cm3": 0.19,
    "watertight": true,
    "nsolids": 1
   },

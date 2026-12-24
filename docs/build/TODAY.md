@@ -24,7 +24,7 @@ Next: the same file once more, spares for the garden. Then `02_small_screw_and_k
 
 ![Five things and a ruler on white paper](today/five_things.svg)
 
-1. White paper on the table. Lay on it: the steel ring bearing, two screws, two brass inserts, the small computer board, the motor driver.
+1. White paper on the table. Lay on it: the steel ring bearing, two screws, two brass inserts, the small computer board, the motor driver. **One is missing? Photo without it, and write which.**
 2. Put a ruler beside them.
 3. Phone straight above, 40 cm high. One photo. You measure nothing.
 

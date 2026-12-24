@@ -1,0 +1,25 @@
+CALCULATED, nothing was tried. Strength and soil numbers are GUESSES, see the head of way_out.py
+
+1. TURNING IT OUT, N m. A hand on a screwdriver, 10 cm from the middle: 1 N m = 1 kg of push, 5 N m = 5 kg
+   thick_stick   head breaks at  3.4 (in the hole's wall, 9 mm under the top; the bar presses with 191 N a side), the rest twists off at 23.5   |   the soil asks: dug bed 0.1 to 2.8; settled soil 0.5 to 3.6; firm lawn 0.8 to 5.6; dry hard loam 1.2 to 7.1
+   long_screw    head breaks at  3.9 (in the hole's wall, 9 mm under the top; the bar presses with 199 N a side), the rest twists off at 17.2   |   the soil asks: dug bed 0.1 to 2.8; settled soil 0.5 to 3.6; firm lawn 0.8 to 5.6; dry hard loam 1.2 to 7.1
+   middle_stick  head breaks at  1.8 (in the hole's wall, 9 mm under the top; the bar presses with 149 N a side), the rest twists off at  9.9   |   the soil asks: dug bed 0.1 to 1.9; settled soil 0.3 to 2.4; firm lawn 0.4 to 3.4; dry hard loam 0.6 to 4.2
+   wide_screw    head breaks at  3.9 (in the hole's wall, 9 mm under the top; the bar presses with 199 N a side), the rest twists off at 17.2   |   the soil asks: dug bed 0.2 to 4.1; settled soil 0.8 to 5.2; firm lawn 1.1 to 8.1; dry hard loam 1.7 to 10.4
+   thin_stick    head breaks at  1.0 (in the hole's wall, 9 mm under the top; the bar presses with 116 N a side), the rest twists off at  3.9   |   the soil asks: dug bed 0.0 to 0.5; settled soil 0.1 to 0.7; firm lawn 0.2 to 1.1; dry hard loam 0.3 to 1.5
+   dart_drill    head breaks at  2.3 (in the groove, 15 mm under the top; the bar presses with 162 N a side), the rest twists off at  1.3   |   the soil asks: dug bed 0.0 to 0.5; settled soil 0.1 to 0.7; firm lawn 0.2 to 1.1; dry hard loam 0.3 to 1.5
+
+2. LIFTING IT STRAIGHT UP with the bar through the head, kg
+   thick_stick   the head stands   93   |   the soil holds, if it was not turned before: dug bed 1 to 3; settled soil 4 to 10; firm lawn 6 to 26; dry hard loam 9 to 38
+   long_screw    the head stands   94   |   the soil holds, if it was not turned before: dug bed 1 to 3; settled soil 4 to 10; firm lawn 6 to 26; dry hard loam 9 to 38
+   middle_stick  the head stands   75   |   the soil holds, if it was not turned before: dug bed 1 to 2; settled soil 3 to 7; firm lawn 5 to 18; dry hard loam 7 to 28
+   wide_screw    the head stands   94   |   the soil holds, if it was not turned before: dug bed 1 to 3; settled soil 4 to 10; firm lawn 6 to 26; dry hard loam 9 to 38
+   thin_stick    the head stands   56   |   the soil holds, if it was not turned before: dug bed 0 to 1; settled soil 2 to 4; firm lawn 3 to 11; dry hard loam 4 to 16
+   dart_drill    the head stands   66   |   the soil holds, if it was not turned before: dug bed 0 to 1; settled soil 2 to 4; firm lawn 3 to 11; dry hard loam 4 to 16
+
+3. HAMMER, wood on top. The wood gives way first: soft wood presses with about 10 MPa at most (GUESS), so no blow gets through that is harder than 10 MPa x the face of the head
+   thick_stick   most that gets through the wood 3.7 kN; the head is crushed at 5.6 kN, a layer opens beside the hole at 4.5 kN. Blows, 300 g hammer, half of the energy lost: settled soil 40 (1 MPa, taps of 3 m/s); settled soil 14 (good blows, 5 m/s); dry hard loam 43 (3 MPa, good blows)
+      without wood, steel on plastic, 3 m/s: about 6.1 kN
+   middle_stick  most that gets through the wood 2.1 kN; the head is crushed at 2.8 kN, a layer opens beside the hole at 2.4 kN. Blows, 300 g hammer, half of the energy lost: settled soil 21 (1 MPa, taps of 3 m/s); settled soil 7 (good blows, 5 m/s); dry hard loam 22 (3 MPa, good blows)
+      without wood, steel on plastic, 3 m/s: about 4.4 kN
+   thin_stick    most that gets through the wood 1.4 kN; the head is crushed at 1.6 kN, a layer opens beside the hole at 1.3 kN. Blows, 300 g hammer, half of the energy lost: settled soil 11 (1 MPa, taps of 3 m/s); settled soil 4 (good blows, 5 m/s); dry hard loam 12 (3 MPa, good blows)
+      without wood, steel on plastic, 3 m/s: about 3.2 kN

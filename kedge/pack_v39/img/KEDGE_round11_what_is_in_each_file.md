@@ -30,7 +30,7 @@ One picture for each print file of the dart, seen from the front of the printer.
 
 ## round11 soft parts TPU
 
-![The soft parts: nose and battery clamps as before; new are the soft bridge, two soft rings for the battery cells and the soft dummy for the camera's place. **TPU**, no supports, brim 3 mm, slow, 55 min, 10 g.](../pictures/3_dart_soft_parts_TPU.jpg "120 mm")
+![The soft parts: nose and battery clamps as before; new are the soft bridge, the soft collar for the battery spring, two soft rings for the battery cells and the soft dummy for the camera's place. Only the prints: no battery cell now. **TPU**, no supports, brim 3 mm, slow, 55 min, 10 g.](../pictures/3_dart_soft_parts_TPU.jpg "120 mm")
 
 ## 3 dart test build PLA
 

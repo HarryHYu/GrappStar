@@ -7,7 +7,7 @@
 | File | What |
 |---|---|
 | `facts.py` | the sentences (`TASKS` = the jobs, `CARDS` = take, stop, write down, adult), each with the exact words of its paper. The program stops when a paper no longer says them |
-| `dates.json` | the days of both ways (`plan`), each with the words of the thin folder (page 1) or of `ONLY_DIAMOND.pdf`, and the ends of the two competitions. **The only facts typed by hand:** the clock times stand in no paper of the repository, they come from the project's calendar page. The days are compared with `FILMING_PLAN_2.md` |
+| `dates.json` | the days of both ways (`plan`), each with the words of the thin folder (page 1) or of `ONLY_DIAMOND.pdf` (one day, 23 January, stands in no paper yet: `paper` is null), and the ends of the two competitions. **The only facts typed by hand:** the clock times stand in no paper of the repository, they come from the project's calendar page. The days are compared with `FILMING_PLAN_2.md` |
 | `make.py` | reads names, minutes, grams and pictures of the prints from `print_these_next`, sheet numbers from `docs/student`, short answers from `docs/build/fix_it` |
 | `template.html` | the page itself |
 | `test_today_page.py` | fails when a fact, a print, a sheet number, a picture or the help page is newer than the page |

@@ -84,6 +84,15 @@
    "q": "Kitchen table, salt"
   },
   {
+   "job": "drops",
+   "days": [
+    "2026-12-30",
+    "2026-12-31"
+   ],
+   "paper": "diamond",
+   "q": "Salt, and the drops of the small scoop"
+  },
+  {
    "job": "ends",
    "days": [
     "2026-12-31",
@@ -201,6 +210,16 @@
    "way": "both",
    "paper": "thin",
    "q": "Hand in Diamond."
+  },
+  {
+   "job": "sand2",
+   "days": [
+    "2027-01-23",
+    "2027-01-23"
+   ],
+   "way": "both",
+   "paper": null,
+   "q": "given by the main session on 24 December 2026, in no paper yet"
   }
  ]
 }

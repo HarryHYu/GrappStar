@@ -22,14 +22,14 @@
 | 24 Dec | drill test, film it (shot 0); photos. An adult sends the letter to the police | 1.5 | garden plate, about 5 h; then white card, 1 h |
 | 25 to 26 Dec | rest | 0 | |
 | 27 Dec | other drill, second place, 10 tries at 1 kg; rod test there (NAIL_TEST) | 2 | four drill ends; scoop, 4.4 h |
-| 28 Dec | garden pull test, rounds 1 to 12: 36 pulls (shot 1) | 2 | |
-| 29 Dec | **write:** Conrad, how it works, 1.25 h. Type the numbers in, 0.5 h | 1.75 | |
-| 30 Dec | garden pull test, rounds 16 to 20: 20 pulls, 1 h. The new drill ends at 1 kg, 1 h | 2 | |
+| 28 Dec | garden pull test, day one, rounds 1 to 6: 18 pulls (shot 1) | 2 | |
+| 29 Dec | garden pull test, day two, rounds 7 to 12: 18 pulls, 1.5 h. Type the numbers in, 0.5 h | 2 | |
+| 30 Dec | **write:** Conrad, how it works, 1.25 h. **Rain on 28 or 29: the garden test comes today** | 1.25 | |
 | 31 Dec | **write:** how it works, again, 1 h. Scoop: file both front edges thin, 1 h | 2 | |
 | 1 Jan | free | 0 | |
 | 2 Jan | **write:** tests and progress, 2 h. Dart dry, leg by hand (shot 3), 2 h | 4 | |
-| 3 Jan | dry sand in reach: the short sand test, 15 pulls (sheet SAND_DAY). No sand: plate and ploughs in a bed dug today | 3 | |
-| 4 Jan | reserve for rain, or for the sand test | 3 | |
+| 3 Jan | dry sand in reach: the short sand test, 20 pulls, almost 4 hours (sheet SAND_DAY). No sand: plate and ploughs in a bed dug today | 4 | |
+| 4 Jan | garden pull test, rounds 16 to 20: 20 pulls, 1.5 h. The new drill ends at 1 kg, 1 h. Rain: swap with another day | 3 | |
 | 5 Jan | film what is missing, then cut the film | 4 | |
 | 6 Jan | read all answers aloud and rewrite, 3 h, all together; finish the film, 1 h. **6 pm: go or no go for Conrad** | 4 | |
 | 7 Jan | helper checks length and link; hand in and pay | 2 | |

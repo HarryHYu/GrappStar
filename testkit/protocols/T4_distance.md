@@ -2,7 +2,7 @@
 
 **Why:** the rover has to know where the dart comes down, and how much that changes from shot to shot.
 
-**Now?** No. It needs the launcher with its hand crank and the dummy (first building sheet), all its tests without springs passed, and the written answer about the law that an adult asks for. Every spring, also the first one, needs the strong black parts.
+**Now?** No. It needs the launcher with its hand crank and the dummy (first building sheet), all its tests without springs passed, and the police's written answer that it is allowed (an adult asks for it). Every spring, also the first one, needs the strong black parts.
 
 ![Sketch](sketches/T4.svg)
 
@@ -16,7 +16,7 @@
 - Glasses for everybody. An adult at every shot.
 - Nobody in front, ever. Free zone: 20 m long, 10 m wide. 15 m only in front of a solid end (see the test day card).
 - Never shoot with an empty half pipe.
-- Red bar in, or sled at the front, before anyone goes near.
+- With the motor: STOP and yellow plug out first. Look from behind. Sled not at the front: it is loaded, red bar in before a hand comes near, see the test day card.
 
 ## Do it
 1. Lay a string on the ground from the middle of the rail straight ahead. Put the towel with a little flour at 2 m.

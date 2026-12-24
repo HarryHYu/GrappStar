@@ -5,8 +5,8 @@ Made by `docs/build/test_same_numbers.py` from its list. **Change nothing here b
 ## Which test first?
 
 - **One free hour:** 1. the drill test by hand, 20 minutes (`BITE_TEST.pdf`). 2. the rod on the same spot, 30 minutes (`NAIL_TEST.pdf`): it says why. 3. start the garden plate and the soil jar, 10 minutes.
-- **One free afternoon:** 1. the drill test, if it is not done. 2. garden test, rounds 1 to 12: thick stick, long screw, middle stick, 36 pulls, about 3 hours. Not all done? Stop after a whole round and go on another day. 3. nothing more: in summer do it in the early morning.
-- **One free day:** 1. drill test and rod in both grounds. 2. garden test, rounds 1 to 12, early in the morning. Rounds 16 to 25 wait for another day: tired arms spoil them. 3. only with dry sand in reach: the short sand test, 20 pulls, almost 4 hours, so on its own day. Without sand: plate and ploughs in a bed dug that day.
+- **One free afternoon:** 1. the drill test, if it is not done. 2. garden test, rounds 1 to 6: thick stick, long screw, middle stick, 18 pulls. Rounds 7 to 12 on the next free afternoon. In summer do it in the early morning instead.
+- **One free day:** 1. drill test and rod in both grounds. 2. garden test, rounds 1 to 6, early in the morning. Rounds 7 to 12 the next day, 16 to 25 later: tired arms spoil them. 3. only with dry sand in reach: the short sand test, 20 pulls, almost 4 hours, so on its own day. Without sand: plate and ploughs in a bed dug that day.
 
 ## The same everywhere
 
@@ -15,15 +15,15 @@ Made by `docs/build/test_same_numbers.py` from its list. **Change nothing here b
 | Stop: plastic (PLA) dart | **4 kg** | T2_pull_out.md, T2_pull_out.pdf, testkit/README.md, DART_PULLTEST.md, enter_words.js, GrappStar_Report.md, PLAN_YES.md, PLAN_HALF.md |
 | Stop: strong black dart | **8 kg** | T2_pull_out.md, T2_pull_out.pdf, testkit/README.md, DART_PULLTEST.md, enter_words.js |
 | Stop while the dart's arms are not down on their stops | **0.5 kg** | T1_drill_bite.md, T2_pull_out.md, testkit/README.md, enter_words.js, DART_PULLTEST.md |
-| Stop: light scoop | **5 kg** | prediction_scoop.json, anchor_c/TEST_SHEET.pdf, HOW_TO.md, T2_pull_out.md, T2_pull_out.pdf, testkit/README.md, enter_words.js, LIGHT_SET.md, ONE_SCOOP.md |
-| Stop: one scoop | **7 kg** | prediction_one_scoop.json, one_scoop/TEST_SHEET.pdf, HOW_TO.md, SAND_DAY.md, SAND_DAY.pdf, ONE_SCOOP.md, sand_short.py |
+| Stop: light scoop | **5 kg** | prediction_scoop.json, anchor_c/TEST_SHEET.pdf, HOW_TO.md, LIGHT_SET.md, ONE_SCOOP.md |
+| Stop: one scoop | **7 kg** | prediction_one_scoop.json, T2_pull_out.md, T2_pull_out.pdf, testkit/README.md, enter_words.js, one_scoop/TEST_SHEET.pdf, HOW_TO.md, SAND_DAY.md, SAND_DAY.pdf, ONE_SCOOP.md, sand_short.py |
 | Stop: carts on sand | **15 kg** | SAND_DAY.md, SAND_DAY.pdf |
 | Stop: big garden pieces | **15 kg** | PULL_FORM.pdf, ONE_MORNING.md, core.js |
 | Stop: thin stick and dart's drill, both | **5 kg** | GARDEN_PULL_TEST.md, GARDEN_PULL_TEST.pdf, ONE_MORNING.md, core.js, analyse.py |
 | Stop: dart's drill without its nail | **1.5 kg** | GARDEN_PULL_TEST.md, PULL_FORM.pdf |
 | Stop: two fork screws, plain plastic / with steel rods | **1.5 / 4 kg** | GARDEN_PULL_TEST.md, ANCHOR_B.md |
 | Stop: screws set before the crossing, short / long point | **5 / 3 kg** | set_before/TEST_SHEET.md, set_before/TEST_SHEET.pdf, KIT.md |
-| Stop: wooden stick | **20 kg** | T9_stick.md, WEEKEND_TEST.md |
+| Stop: wooden stick | **15 kg** | T9_stick.md, WEEKEND_TEST.md |
 | Most push on a drill in the hand | **1 kg** | BITE_TEST.md, BITE_TEST.pdf, TODAY.md, TODAY.pdf, DRILL_ENDS_TEST.pdf |
 | Drill test, yes: past | **2 cm** | BITE_TEST.md, BITE_TEST.pdf, TODAY.md, TODAY.pdf, DRILL_ENDS_TEST.pdf, T1_drill_bite.md, T1_drill_bite.pdf, enter_words.js, schema.json, PLAN_YES.md, THREE_DOORS.pdf, TEST_PLAN.md, KEDGE_round10_run_sheet.pdf |
 | Drill test, no: still under | **1 cm** | BITE_TEST.md, DRILL_ENDS_TEST.pdf, PLAN_NO.md, THREE_DOORS.pdf |
@@ -43,9 +43,14 @@ Made by `docs/build/test_same_numbers.py` from its list. **Change nothing here b
 | The same in the older pull sheet: stake behind the scale, scale away, scale high | **2 / 4 / 40 m, m, cm** | DART_PULLTEST.md |
 | Sand, dry and loose, deep at least | **18 cm** | testkit/README.md, anchor_c/TEST_SHEET.pdf, one_scoop/TEST_SHEET.pdf, SAND_DAY.md |
 | From one pull to the next: garden and sand pieces | **40 cm** | GARDEN_PULL_TEST.md, ONE_MORNING.md, SAND_DAY.md, anchor_c/TEST_SHEET.pdf |
+| Stop: cart with wheels turned by a helper | **6 kg** | SAND_DAY.md, app.js, HOW_TO.md |
+| From one pull to the next: dropped pieces, 8.5 cm deep | **40 cm** | DROP_TEST.md, DROP_TEST.pdf |
+| From one pull to the next: screws set before, 10 cm deep | **50 cm** | set_before/TEST_SHEET.md, set_before/TEST_SHEET.pdf, FIRST_HOUR.md, enter_words.js |
 | From one pull to the next: dart and wooden stick | **0.5 m** | T2_pull_out.md, T9_stick.md, WEEKEND_TEST.md, DART_PULLTEST.md |
 | Scale check: 2 litres of water show | **2 kg** | GARDEN_PULL_TEST.md, ONE_MORNING.md, SAND_DAY.md, anchor_c/TEST_SHEET.pdf |
-| Morning: rounds, pulls of the three pieces | **12 / 36** | GARDEN_PULL_TEST.md, PLAN_YES.md, PLAN_HALF.md, PLAN_NO.md |
+| Garden, day one: rounds, pulls | **6 / 18** | GARDEN_PULL_TEST.md, GARDEN_DAY.md, PLAN_YES.md, PLAN_HALF.md, PLAN_NO.md, ONE_MORNING.md |
+| Garden, day two: rounds, pulls | **7 / 12 / 18** | GARDEN_PULL_TEST.md, GARDEN_DAY.md, PLAN_YES.md, PLAN_HALF.md, PLAN_NO.md |
+| Garden, both mornings: rounds, pulls of the three pieces | **12 / 36** | GARDEN_PULL_TEST.md |
 | The same in the paper's page: pulls level, straight up | **24 / 6** | ONE_MORNING.md |
 | Afternoon, short: rounds, pulls | **16 / 20 / 20** | GARDEN_PULL_TEST.md, PLAN_YES.md, PLAN_HALF.md, PLAN_NO.md |
 | Stop: steel tent peg or big nail from the house | **6 kg** | GARDEN_PULL_TEST.md, PULL_FORM.pdf, core.js |
@@ -57,10 +62,10 @@ Made by `docs/build/test_same_numbers.py` from its list. **Change nothing here b
 | Plate of the one scoop: hours, weight | **4.4 / 119 h, g** | one_scoop/TEST_SHEET.pdf, SAND_DAY.md, ONE_SCOOP.md, PLAN_HALF.md, PLAN_NO.md |
 | Small scoop for the drops: weight | **27 g** | one_scoop/TEST_SHEET.pdf, ONE_SCOOP.md, SAND_DAY.md |
 | Plate of the light scoop: hours, weight | **1.7 / 59 h, g** | anchor_c/TEST_SHEET.pdf |
-| Garden plate full, 100 %: hours, weight | **5.5 / 211 h, g** | GARDEN_PULL_TEST.md, GARDEN_PULL_TEST.pdf |
+| Garden plate full, 100 %: hours, weight | **5.7 / 205 h, g** | GARDEN_PULL_TEST.md, GARDEN_PULL_TEST.pdf |
 | Plate with four drill ends: hours, weight | **1.9 / 58 h, g** | PLAN_HALF.md, DRILL_ENDS_TEST.md |
-| Expected: light scoop in dry sand, best, lowest, highest | **3.4 / 0.6 / 5 kg** | prediction_scoop.json, anchor_c/TEST_SHEET.pdf, testkit/README.md |
-| Expected: one scoop in dry sand, best, lowest, highest until the stop | **5.5 / 3 / 7 kg** | prediction_one_scoop.json, SAND_DAY.md, SAND_DAY.pdf, one_scoop/TEST_SHEET.pdf |
+| Expected: light scoop in dry sand, best, lowest, highest | **3.4 / 0.6 / 5 kg** | prediction_scoop.json, anchor_c/TEST_SHEET.pdf |
+| Expected: one scoop in dry sand, best, lowest, highest until the stop | **5.5 / 3 / 7 kg** | testkit/README.md, prediction_one_scoop.json, SAND_DAY.md, SAND_DAY.pdf, one_scoop/TEST_SHEET.pdf |
 | Expected: dart in dry sand | **0.6 / 0.3 / 1.4 kg** | T2_pull_out.md, testkit/README.md |
 | Expected: dart in settled soil | **38 / 20 / 60 N** | testkit/README.md, analyse.py |
 | Measured by others: the 2025 plough, average, lowest, highest | **75 / 58 / 90 N** | README.md, ONE_SCOOP.md, GrappStar_Report.md |
@@ -71,8 +76,6 @@ Made by `docs/build/test_same_numbers.py` from its list. **Change nothing here b
 
 | Question | Who says what | Proposed answer, and why |
 |---|---|---|
-| Which scoop is pulled beside the dart (T2, dry sand)? | T2 and the phone page: light scoop, 70 g, stop 5 kg. The newer papers print only the one scoop, 119 g, 140 g with coins, stop 7 kg | **The one scoop.** It is the piece the student prints anyway, and the light one has the thin arm. The plastic dart stops at 4 kg, so the scoop gets 4 kg too. Must be decided before the first pull in sand, because it is one of the two main questions |
-| How far apart are the pulls? | garden pieces, 8 cm deep: 40 cm. Wooden stick, 10 cm deep: 50 cm. Screws set before the crossing, 10 cm deep: 30 cm. Drop test, 8.5 cm deep: 20 cm | **Five times the depth, 50 cm at most**, wherever something is pulled. So 50 cm for the screws set before and 40 cm for the drop test. The soil breaks out about 2 to 3 depths wide (rule of thumb, not measured here). The drill test in the hand keeps 10 cm: nothing is pulled there |
 | Second number of a plough: 0 to 120 cm or 60 to 120 cm? | T2: the highest of the whole way. Garden test, scoops, sand test: the highest after 60 cm | **Leave both, never mix them.** T2 compares with the dart, which holds at once. The others compare with the 2025 plough, which was measured after 60 cm. For a plough the first is never lower than the second |
 | Flat plough: stop at 15 or 3 kg? | garden test 15 kg, sand test 3 kg | **15 kg for the garden plate, 3 kg for the sand plate.** Same shape, but the sand plate is printed with 3 walls and 10 % inside. Do not take that one to the garden. Expected in sand: under 1 kg, so 3 kg is never reached |
 | Speed: 1 cm every 2 seconds or half a kilo each second? | garden pieces: by way. Dart and wooden stick: by force | **Leave it.** The garden pieces sit on a marked board, the dart is pulled round a stake. Within one test all pieces are pulled the same way, and only those are compared |

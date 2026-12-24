@@ -41,6 +41,12 @@ python3 ~/GrappStar/jetson_smart/start.py demo
 python3 ~/GrappStar/jetson_smart/start.py rescue
 ```
 
+**7. Is the ground firm enough?** A sheet of paper with a pattern (newspaper) and two lines 15 cm apart. It counts down, then push the camera from line to line in 4 s: **FIRM**. Next time push it only half as far: **SET ANCHOR**.
+
+```bash
+python3 ~/GrappStar/jetson_smart/start.py probe
+```
+
 **If something is wrong,** the program says so in one sentence and what to do. Special cases:
 
 The webcam has another number (try 0, 1, 2):

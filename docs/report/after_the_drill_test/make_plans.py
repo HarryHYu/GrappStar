@@ -56,7 +56,7 @@ def three_doors():
     pic(R + "/docs/next_version/drill_bite/img/bite.png", m, PH - 208, 370, 158)
     y = text("Turn one drill into the ground: 150 g, 300 g, 1 kg.", 415, PH - 56, PW - 415 - m, 13, True, 6)
     y = text("Sheet: BITE_TEST. **Yes** = past 2 cm and still going. **No** = under 1 cm after 40 turns.", 415, y, PW - 415 - m, 11.5, gap=6)
-    y = text("Three tries are few. So do it again another day, then choose your door. The calendar's day counts.", 415, y, PW - 415 - m, 11.5, gap=6)
+    y = text("Three tries are few. So do it again another day, then choose your door. **A no counts only when a bed, dug that day, said no too.** The calendar's day counts.", 415, y, PW - 415 - m, 11.5, gap=6)
     text("**Test not done when you have to choose? Take the middle door, road B,** and do the test in the first dry hour.", 415, y, PW - 415 - m, 11.5)
     gap = 14; w = (PW - 2 * m - 2 * gap) / 3; top, bot = PH - 240, 26
     doors = [("YES", "It goes in at 150 g in ordinary ground, also held flat.", H + "/img/dart.png", None, "the dart's soft parts, 40 min",

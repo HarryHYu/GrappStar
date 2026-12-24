@@ -26,7 +26,7 @@ First: `base/print_sets/ready/1_launcher_by_hand_PLA_1a_winch_turning_parts.3mf`
 
 PLA. **Stop only when it is more than a quarter off,** then send a photo. (Roll says Bambu PLA Basic? Choose that: up to a third less time.) Is there 100 g more than that on the roll? Print.
 
-**The printer runs only while somebody is at home and awake. Big plates start at 7 in the morning. Smoke alarm in the room. An adult knows about it.**
+**Somebody is at home and awake until it ends. Big prints start at 7 in the morning. Smoke alarm in the room. An adult knows about it.**
 
 ### 4. The day after: the winch in your hand
 

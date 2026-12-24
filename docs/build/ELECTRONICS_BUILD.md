@@ -608,6 +608,9 @@ solder from above. No wire longer than the list says: every spare loop has to fi
 
 Every line passes, or you do not go on. Look over every joint with the magnifier once more, also between the decks from the side.
 
+**Then ask the wires themselves, on USB only:** `firmware/dart/harness_check/HARNESS_CHECK.pdf`. A small program tests the signal wires, the sensors' wires and the grounds, and names the wire that is
+missing, swapped or touching another one. It cannot see everything, the back of its sheet has the meter list for the rest. No LOOK HERE, all ticks: go on. Afterwards load the dart's program again (4.7).
+
 **D11. First power of the two decks alone, on the bench supply.** First measurements 1 to 8 of the card `BEFORE_THE_FIRST_BATTERY.pdf`, all ticked. Then section 4.8, part A, still in the racks. A mistake is easy to
 mend here, and only here you reach the video sender's button. Then LiPo out, clips off, and slide the racks off at the front end.
 
@@ -656,6 +659,8 @@ or the charge socket.
 | XIAO 3V3 to GND | no steady beep |
 | **DC volts:** loop pin 1 (red probe) to MP1584 IN- | the pack: 7.4 to 8.4 V, positive (it proves wire 12 too). 0 V: the battery board is asleep, wake it: loop plug OUT, USB out, touch a 1 k resistor for one second between charge socket pin 1 (B-) and MP1584 IN- (P-), then measure again (the charger on the 3-pin socket does not wake it: that socket sits on the cells' side) |
 | **DC volts:** loop pin 2 to MP1584 IN- | 0 V |
+
+**The wire check a second time** (`firmware/dart/harness_check/HARNESS_CHECK.pdf`): ON plug out, USB in, no LOOK HERE. Then the dart's program again, USB out.
 
 **D15. First power in the dart, on its cells, and the direction test.** First measurements 11 and 12 of the card `BEFORE_THE_FIRST_BATTERY.pdf`: only with all twelve ticked does the ON plug go in. Then section 4.8, part B, then section 4.9, tests T1 to T6 without the drills (key `3` waits for D16). Everything is still
 open: **keep a finger on top of the deploy motor while it runs**, so it stays down in its pocket (the lid does that later), and

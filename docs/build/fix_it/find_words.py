@@ -1,6 +1,8 @@
 """Other words for the faults, as people type them. Used only by the search box.
 Key: the page a fault leads to, or (words of the button, page) when one page has several buttons. One entry = one thing somebody types."""
 WORDS = {
+    # late start
+    "m_late": ["starting late", "started late", "only two days left", "not much time", "what can i still do", "is it too late", "begin in january", "no time left"], "la_print": ["printer broken", "my printer is dead", "cant print anything"], "la_adult": ["no adult in the morning", "parents work in the morning"], "la_plans": ["no cable plans", "byda didnt answer"], "la_two": ["only two mornings"],
     # danger
     "x_fire": ["fire", "on fire", "smoke", "smoking", "burning smell", "flames", "battery exploded", "battery is fat", "battery puffed up", "battery hissing", "melting"],
     ("The launcher is drawn and something is wrong", "x_drawn"): ["launcher stuck loaded", "loaded and wont shoot", "spring still loaded", "cant unload it", "cocked and stuck"],

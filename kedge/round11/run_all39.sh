@@ -27,6 +27,6 @@ if on 5; then say "5 wires"; rm -f $O/wirepath.json; $PY wires37.py $O $K | tail
 if on 6; then say "6 print files and sheets"; rm -rf $K/*.stl $K/*.3mf $K/coupon $K/WAIT_for_the_five_sizes; mkdir -p $K/WAIT_for_the_five_sizes $K/print_now; $PY coupon37.py $O $K/coupon && $PY pack37.py $O $K > $O.pack.log && $PY pack37_one.py $K || die pack
   $PY cleanmesh.py $K/*.3mf $K/WAIT_for_the_five_sizes/*.3mf $K/print_now/*.3mf || die mesh; $PY sliceall37.py $K || die slices
   set -o pipefail; $PY fitsheet37.py $O $K | tail -1 & a=$!; ($PY filepics37.py $O $K | tail -1 && $PY buildsheet37.py $O $K | tail -1) & b=$!; wait $a || die "fit test sheet"; wait $b || die "picture sheets"; $PY audit37.py $O | tail -2; $PY runsheet37.py $O $K && $PY retired37.py $O $K || die "words or hardware"
-  $PY round11/ready.py || die ready; fi
+  $PY wireguide37.py $O $K || say 'WIRE GUIDE: it needs section 4.12 of docs/build/ELECTRONICS_BUILD.md; the pages themselves are written'; $PY round11/ready.py || die ready; fi
 if on 7; then say "7 pictures"; timeout 2400 node shots.js $O > /dev/null; $PY sheet.py $O; rm -f $O/_c*.png $O/_s*.png $O/_shots.json; ./mkpub.sh $O $U > /dev/null & timeout 3600 node review37.js $O views37.json > /dev/null; wait; $PY lockwire37.py $O $O/review/c22_lock_wire_section_y23.png 2> /dev/null; $PY runsheet37.py $O $K && $PY retired37.py $O $K || die 'words or hardware'; fi
 say "steps $FROM to $TO done"

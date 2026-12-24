@@ -61,21 +61,22 @@ Two versions. **Do the short one, on two mornings. The long one is for another d
 **Small towel over the middle of the cord, in every pull of both mornings.** It slows the cord if something lets go.
 
 1. Hang 2 litres of water on the scale: about 2.0 kg. **The number must fall again when you lift the water a little.** It stays? That is the hold function: switch it off, or you cannot read the pull at the end. Lay the scale flat and set it to zero. Loosen a lane 20 cm deep, smooth it.
-2. Draw the order of the three from a cup, new for each round.
+2. **Morning 1: the printed order.** L locked, F free, T turned. Round 1: L, F, T. Round 2: T, F, L. Round 3: F, L, T. Round 4: T, L, F. Round 5: L, F, T. Round 6: T, F, L. The sticks stay on from round 1 to 2, 3 to 4 and 5 to 6. Every two rounds mirror each other, so sand that slowly dries helps none of the three. (Changed on 24 December, before any pull: before, a cup of slips decided.) Morning 2: a coin.
 3. **Cart, wheels locked** (pins in, levers up): tie the cord on first, then wiggle it in to the axles, or dig slots and push the sand back. Pull level and slowly, 1 cm a second, **at least 40 cm far**. Two numbers: the **highest**, and the one **at the end** while it still moves. Stop at 15 kg.
 4. **Cart, wheels free:** turn each wheel once by hand to shake the sand out. **Put all four pins in, dig it in just as deep, and only then pull the pins out.** So both kinds get the same bed (24 December, taken over from the wheel test. Before, this page said pins out first). The same two numbers.
 5. **Scoop:** set it down on its nose and its line end, nose toward you, **straight: both sides equally high.** It tips onto one side while you pull: write T beside the number ([why](../scoop_tips/TIPS.md)). Cord 2 m: **your 1 mm line, or a cord of which 2 m get less than 2 cm longer at 5 kg. No nylon,** it snaps back. Low and level, never from the side: a line at 30 degrees costs about a third of the hold (simulated). Pull 120 cm, 1 cm a second. Highest kg between 60 and 120 cm. It only slides on top: write 0. **Stop at 7 kg.** Lay it down by hand, never drop or throw it: its nose can break (calculated).
-6. **Cart, wheels turned:** see "Wheels turned by hand" below. In every round of morning 1, order from the cup.
+6. **Cart, wheels turned:** see "Wheels turned by hand" below. In every round of morning 1, in the printed order.
 7. Morning 1 six rounds, morning 2 five. Fresh or freshly loosened sand each time. Then stop, good or bad. Fill the holes.
 
 | Kg | 1 | 2 | 3 | 4 | 5 | 6 | our guess |
 |---|---|---|---|---|---|---|---|
-| locked, highest / end | / | / | / | / | / | / | 5 / 4.5 |
+| **order, morning 1** | L, F, T | T, F, L | F, L, T | T, L, F | L, F, T | T, F, L | |
+| locked, highest / end | / | / | / | / | / | / | 5 / 4.5 (printed cart; from the house, wheels 3 cm wide: 5.7) |
 | free, highest / end | / | / | / | / | / | / | 2.8 / 2 |
 | turned, highest on the scale | | | | | | | 1.0 (0 to 3.5) |
 | morning 2 (rounds 7 to 11): scoop | | | | | | - | 5.5 |
 | morning 2: locked, highest / end | / | / | / | / | / | - | 5 / 4.5 |
-| each pull: which one in the round (1, 2, 3), and how it ended: out, limit, broke, stone | | | | | | | |
+| each pull: how it ended: out, limit, broke, stone | | | | | | | |
 
 ## Wheels turned by hand
 
@@ -113,7 +114,11 @@ Two versions. **Do the short one, on two mornings. The long one is for another d
 
 **The film, in one sentence:** *Film every pull from before the cord gets tight until the sand lies still, in one go without a cut, with a slip showing the date, the round and "locked" or "free", the scale's display, the ruler beside the lane, and the smooth sand before and the hole after it in the picture.* The adult walks beside it with the phone, never in line with the cord.
 
-**At home:** 28 lines into `sand_short.csv`, columns as in section 8. Rounds of morning 2 get the numbers 7 to 11. Pieces: `cart locked`, `cart free`, `cart turned` (one number only), `cart half speed` (only on another day; first number up to 4 cm, second up to 10 cm), `one scoop`. Above the table one line with the helper's push: `# helper_push_kg=0.7`. For the cart the first number is the highest and the second the end value. Then `python3 sand_short.py sand_short.csv` for the printed cart, or `python3 sand_short.py sand_short.csv 10` for a cart from the house (10 = its wheel in cm). It draws the picture and answers the questions. **The paper form counts.** You may type it in on the phone page [ENTER_PULLS.html](../anchor_tests/results/ENTER_PULLS.html), under "sand test". It asks for the same things and saves `sand_short.csv`.
+**Take home one closed jar of the loosened sand** (at least a litre): weighed, dried and weighed again it says how damp and how tightly packed the sand was.
+
+**The evening of morning 1:** [SAND_EVENING.pdf](SAND_EVENING.pdf), five steps, 25 minutes (a guess). What somebody from field robotics would ask afterwards: [ASKED_BACK.md](ASKED_BACK.md).
+
+**At home, if you type it in yourself:** 28 lines into `sand_short.csv`, columns as in section 8. Rounds of morning 2 get the numbers 7 to 11. Pieces: `cart locked`, `cart free`, `cart turned` (one number only), `cart half speed` (only on another day; first number up to 4 cm, second up to 10 cm), `one scoop`. Above the table one line with the helper's push: `# helper_push_kg=0.7`. For the cart the first number is the highest and the second the end value. Then `python3 sand_short.py sand_short.csv` for the printed cart, or `python3 sand_short.py sand_short.csv 10` for a cart from the house (10 = its wheel in cm). It draws the picture and answers the questions. **The paper form counts.** You may type it in on the phone page [ENTER_PULLS.html](../anchor_tests/results/ENTER_PULLS.html), under "sand test". It asks for the same things and saves `sand_short.csv`.
 
 ---
 

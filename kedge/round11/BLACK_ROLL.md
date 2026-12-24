@@ -42,11 +42,11 @@ The three goes, 81 g: body 50 g, both arms 9 g, two trays, tail cover, motor hol
 | Print | Plastic | Printer |
 |---|---|---|
 | Launcher's black fit test | 47 g | 2 h 15 |
-| Launcher: sled and small parts | 119 g | 6 h 14 |
+| Launcher: sled and small parts | 119 g | 6 h 16 |
 | Launcher: tall parts | 219 g | 10 h 25 |
 | Launcher: motor side | 120 g | 5 h 41 |
 | Launcher: three parts on the wiper motor | 118 g | 5 h 19 |
-| **Together, with 3 g for each start** | **638 g** | **29 h 54** |
+| **Together, with 3 g for each start** | **638 g** | **29 h 56** |
 
 ## How much is on your roll?
 

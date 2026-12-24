@@ -19,7 +19,7 @@
    ]
   },
   "kedge/pack_v39/3_dart_test_build_PLA.3mf": {
-   "sign": "1e4e57c2e7f90fa8b955ac923093a50c189ef6ecd09b116e3a5be86827c2f1c6",
+   "sign": "5f98f3517ffd09db422ff8b93dc1508348d72424fa0ce0008f31233280e5c880",
    "support_g": 6.2,
    "pieces": [
     "cap_L",
@@ -49,7 +49,7 @@
    ]
   },
   "kedge/pack_v39/WAIT_for_the_five_sizes/ready/round11_drills_PLA_only_for_dry_tries.3mf": {
-   "sign": "08ebddeac516a4a4161f8949f3e514d115219aad83eb014a40d950d235ebf918",
+   "sign": "340087b4aa7211c61b837c57df99248ee17101e945ccdca82a9a3e498eee8f92",
    "support_g": 0.1,
    "pieces": [
     "drill_leg_L_auger",
@@ -57,7 +57,7 @@
    ]
   },
   "kedge/pack_v39/WAIT_for_the_five_sizes/ready/round11_drills_PPA-CF.3mf": {
-   "sign": "9f44d5d9e35bd1f5f1ad17021862115330ac91d95f7cf32532cc0b01447d4a37",
+   "sign": "8db73ef6aa0b8c93925c08219c7db261475bc540cce7f0043fa0a303606b966f",
    "support_g": 0.1,
    "pieces": [
     "drill_leg_L_auger",
@@ -72,7 +72,7 @@
    ]
   },
   "kedge/pack_v39/WAIT_for_the_five_sizes/ready/round11_black_2_arms_caps_trays_PPA-CF.3mf": {
-   "sign": "d0e62551db65bc646b1b158d24143e4ec7f07b010d5f0f9545957abf0a6f858b",
+   "sign": "1478a902728102132665b6b8100a3a9e57b70e7f158e814c3df6253c5492fade",
    "support_g": 0.7,
    "pieces": [
     "cap_L",

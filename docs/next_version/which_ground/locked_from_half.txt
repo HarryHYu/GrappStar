@@ -1,0 +1,43 @@
+MEASURED by others, one locked wheel, pull / weight on it, and how deep it stood in wheel heights (to the axle = 0.50)
+  Fujiwara 2020, 17 cm wheel   0.84 to 0.97, middle 0.90   0.12 to 0.26 deep
+  Ding 2013, 31 cm             0.71 to 0.82, middle 0.77   0.06 to 0.08 deep
+  Jia 2024, 25 cm              0.51 to 0.68, middle 0.61   0.11 to 0.11 deep
+  mean of the three middles 0.76 (we took 0.9)
+
+LOCKED CART of 5 kg, best (low to high): before 5.0 (4.0 to 11.5), now 4.3 (2.5 to 11.5) kg.  0.9 -> 0.76 takes 0.7 kg off
+
+PAGE 12: 'Both L 2.1 kg or more? Less: the cart was hardly stuck.'  One pull scatters 24 % / 30 % / 35 %
+  cart dug in, truly 2.5 kg: one locked pull under 2.1 in 23 / 28 / 31 of 100, one of the two in 41 / 48 / 52
+  cart dug in, truly 3.0 kg: one locked pull under 2.1 in 6 / 12 / 15 of 100, one of the two in 12 / 22 / 28
+  cart dug in, truly 3.5 kg: one locked pull under 2.1 in 1 / 4 / 7 of 100, one of the two in 3 / 9 / 14
+  cart dug in, truly 4.3 kg: one locked pull under 2.1 in 0 / 1 / 2 of 100, one of the two in 0 / 2 / 4
+  cart dug in, truly 5.0 kg: one locked pull under 2.1 in 0 / 0 / 1 of 100, one of the two in 0 / 0 / 1
+  GOOD mornings thrown away, cart dug in, all truths we hold possible:  before 0 / 1 / 2, now 10 / 13 / 15 of 100
+  BAD mornings let through, cart hardly sunk, wheels locked, as deep as in the laboratories: 93 / 88 / 84 of 100
+
+WHOLE ROVER, of 100 imagined places: screw / scoop / none
+  3 kg  as it is: blocked end 0.97                                              10 /  32 /  58
+  5 kg  as it is: blocked end 0.97                                               0 /  24 /  76
+  3 kg  blocked end anywhere from 0.5 to 0.97                                   13 /  41 /  46
+  5 kg  blocked end anywhere from 0.5 to 0.97                                    0 /  35 /  65
+  3 kg  blocked end 0.5 everywhere (as kind as it can be)                       15 /  46 /  39
+  5 kg  blocked end 0.5 everywhere (as kind as it can be)                        0 /  50 /  50
+  3 kg  blocked end as we guess for the DUG IN cart, 0.5 to 2.3, middle 0.86    10 /  32 /  58
+  5 kg  blocked end as we guess for the DUG IN cart, 0.5 to 2.3, middle 0.86     0 /  28 /  72
+  3 kg  the same with the guess until now, 0.8 to 2.3, middle 1.0                9 /  27 /  64
+  5 kg  the same with the guess until now, 0.8 to 2.3, middle 1.0                0 /  20 /  80
+  3 kg  wheels blocked while we pull, 0.71 to 0.97 (old)                         1 /   2 /  98
+  5 kg  wheels blocked while we pull, 0.71 to 0.97 (old)                         0 /   0 / 100
+  3 kg  wheels blocked while we pull, 0.5 to 0.97 (new)                          3 /   8 /  89
+  5 kg  wheels blocked while we pull, 0.5 to 0.97 (new)                          0 /   0 / 100
+  3 kg  careful, turning wheels need 0.6                                         5 /  15 /  80
+  5 kg  careful, turning wheels need 0.6                                         0 /   2 /  98
+
+HEAVIEST ROVER with DEAD wheels that a pull frees, level, dug in: best (low end 0.8 of the weight / low end 0.5), kg in all
+   30 N: 2  (4 / 6)
+   40 N: 3  (5 / 8)
+   55 N: 4  (7 / 11)
+   75 N: 6  (10 / 15)
+  150 N: 13  (19 / 31)
+
+THE SCOOP'S 4.3 kg = 1.5 x half the weight of 3 kg and what stands on it. No locked wheel is in it. Scoop 5.5 kg / locked cart: before 1.1, now 1.3

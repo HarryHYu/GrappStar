@@ -294,7 +294,7 @@ The springs do not push the dart alone. They also move the sled, the drum and pa
 
 ### 4. Force on a slope
 
-Weight pulls straight down. Split it: **m g sin** pulls down the slope, **m g cos** presses into it. Wheels that roll freely eat about 0.2 of the pressing force. (Locked wheels eat 0.84 to 0.97 of it in dry sand, measured by others.) Take the launcher alone, 6 kg, on 30 degrees:
+Weight pulls straight down. Split it: **m g sin** pulls down the slope, **m g cos** presses into it. Wheels that roll freely eat about 0.2 of the pressing force. (Locked wheels eat 0.5 to 0.97 of it in dry sand, measured by three laboratories.) Take the launcher alone, 6 kg, on 30 degrees:
 
 1. Weight: 6 x 9.81 = 58.9 N.
 2. Down the slope: 58.9 x sin 30° = 29.4 N. Into the slope: 58.9 x cos 30° = 51.0 N.

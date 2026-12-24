@@ -33,6 +33,16 @@ PLANNED = 12                                                # no answer before s
 NEED = 8                                                    # so many of them must be whole for each stick: a bad film is seen only in the evening. Fewer: a third morning. Few whole rounds make the range wider by themselves, a wrong answer does not come more often: docs/report/paper/garden_pulls/eight_whole.py. Fixed on 24 December 2026, before any pull
 PLANNED_SCOOP = 5                                           # only scoops in this ground: the scoop morning has five rounds
 MAIN3 = ("thick stick", "long screw", "middle stick")
+HOUR, HOUR_LEAST = range(81, 96), 5                         # the one hour test, ONE_HOUR.md: only the thick stick, pulls 81 to 87. It never counts in the twelve rounds
+HOUR_LIMIT = {"dug bed": (1.0, 2.2, .7), "settled soil": (2.7, 6.4, 1.6), "firm lawn": (6.4, 16, 3.5)}      # kg: the limit between our two sums, the middle of the high one, of the low one (one_hour.py). Fixed on 24 December 2026, before any pull
+def hour(pulls): return [p for p in pulls if p["round"] in HOUR and p["piece"] == "thick stick"]
+def hour_words(pulls):
+    """the one sentence for the one hour test in one ground: all pulls on one side of the limit, or no answer"""
+    k = sorted(p["kg"] for p in pulls if p["end"] in ("out", "limit")); n = len(k); s = pulls[0]["soil"]
+    if n < HOUR_LEAST: return f"One hour test: {n} pull{'' if n == 1 else 's'} of the thick stick count{'s' if n == 1 else ''}, under {HOUR_LEAST} there is no answer."
+    if s not in HOUR_LIMIT: return f"One hour test: {n} pulls of the thick stick count. We have no limit for {s}, so no answer."
+    lim, hi, lo = HOUR_LIMIT[s]; up = sum(x > lim for x in k)
+    return f"One hour test, {n} pulls of the thick stick: " + (f"all over {lim:g} kg. Nearer to our high sum ({hi:g} kg) than to our low sum ({lo:g} kg)." if up == n else f"none over {lim:g} kg. Nearer to our low sum ({lo:g} kg) than to our high sum ({hi:g} kg)." if not up else f"{up} over {lim:g} kg, {n - up} not. Not decided which of our two sums is nearer.")
 
 
 def ended(fn):
@@ -63,6 +73,8 @@ def typing(pulls):
     return bool(last) and all(p["end"] in ("out", "limit") for p in last) and not {p["piece"] for p in P if p["round"] in R[-4:]} <= {p["piece"] for p in last}
 def early(pulls, stopped=False, on=False):
     """the sentence for the pulls of ONE ground, or "" when there may be an answer: all 12 rounds pulled, at least NEED of them whole for each stick. on: the numbers of this ground just go on from another one"""
+    h = hour(pulls); pulls = [p for p in pulls if p not in h]
+    if h and not pulls: return hour_words(h)
     w, s, g = whole_rounds(pulls); g = 0 if on else g; n, all12, k = begun(pulls)
     if all12 and w < PLANNED and typing(pulls): n, all12 = n - 1, False
     if w >= PLANNED or all12 and k >= NEED: return ""
@@ -120,7 +132,7 @@ def goes_on(t, m):
     return a is not None and a >= 1 or b is not None and b <= 1, "; ".join(w)
 def next_step(pulls, stopped=False):
     """the answer first, in plain words, then a second line with the sums ("Why: "). Go on, finished, stop, or eight more rounds. Nothing if the long screw was not pulled against a stick"""
-    main = [p for p in pulls if p["piece"] in ("thick stick", "long screw", "middle stick")]; kinds = {p["piece"] for p in main if p["round"] <= 15}
+    main = [p for p in pulls if p["piece"] in ("thick stick", "long screw", "middle stick")]; main = [p for p in main if p["round"] not in HOUR]; kinds = {p["piece"] for p in main if p["round"] <= 15}
     if "long screw" not in kinds or len(kinds) < 2: return None
     first = [p for p in main if p["round"] <= STEP1]; good = lambda P: ("between" if t.get("high", 9) < 1 < m.get("low", 0) else "yes" if m.get("low", 0) > 1 else "no" if t.get("high", 9) < 1 else "") if (t := compare(P, *TWO_STEPS[0], steps=False)) and (m := compare(P, *TWO_STEPS[1], steps=False)) else ""
     if early(pulls, stopped): return early(pulls, stopped)
@@ -153,7 +165,8 @@ def compare(pulls, a, b, steps=True):
 def report(pulls, P, invented, stopped=()):
     o = ["INVENTED DATA, NOT A MEASUREMENT"] if invented else []
     for s in [s for s in SOILS if any(p["soil"] == s for p in pulls)]:
-        o.append(f"\n{s.upper()}"); here = [p for p in pulls if p["soil"] == s]
+        o.append(f"\n{s.upper()}"); here = [p for p in pulls if p["soil"] == s]; h = hour(here)
+        if h and len(h) < len(here): here = [p for p in here if p not in h]; o.append("  " + hour_words(h) + " These pulls are not in the numbers below.")
         if e := early(here, s in stopped):
             for n in ALL:
                 k = [p["end"] in ("out", "limit") for p in here if p["piece"] == n]
@@ -186,7 +199,7 @@ def report(pulls, P, invented, stopped=()):
 
 def chart(pulls, P, fn, invented):
     """draws only the grounds that may have an answer. None of them? Then no picture, and False"""
-    pulls = [p for p in pulls if not early([q for q in pulls if q["soil"] == p["soil"]])]
+    pulls = [p for p in pulls if p["round"] not in HOUR]; pulls = [p for p in pulls if not early([q for q in pulls if q["soil"] == p["soil"]])]
     if not pulls: return False
     import logging, matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt; logging.getLogger("matplotlib.font_manager").setLevel(logging.ERROR)      # a missing font is no reason to shout
     plt.rcParams["font.family"] = ["Liberation Sans", "Arial", "DejaVu Sans"]; S = [s for s in SOILS if any(p["soil"] == s for p in pulls)]; rows = {s: [n for n in ALL if any(p["soil"] == s and p["piece"] == n for p in pulls)] for s in S}

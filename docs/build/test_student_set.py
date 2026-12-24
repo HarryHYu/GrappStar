@@ -286,10 +286,10 @@ def test_sheet_numbers_on_today_and_the_covers():
     top = {f[0]: f[3] for s in MS.SETS for f in s["files"] if len(f) > 3}
     card, bat, emer = n("1", "Small_tests_card_read_before_you_pull"), n("4", "Battery_card"), n("4", "Emergency_card")
     says = [(t, [f"First read sheet {card}, the safety card, and sign sheet {n('1', 'Sign_this_before_the_drill_test')}.", f"Sheets {n('1', 'Does_one_drill_bite')} and {n('1', 'Pull_it_before_you_take_it_out')}.", f"(sheet {n('1', 'Print_this_first')})", f"sheet {n('1', 'Small_screw_for_a_free_hour')}, is for a free hour",
-                 f"sheets {n('1', 'For_a_parent')} and {n('1', 'For_an_adult_letter_to_the_police')}.", "The launcher waits: " + MS.where("3"), "Your plan: " + MS.where("2")]),
-            (c["1"], [f"Today: sheets {card}, {n('1', 'Does_one_drill_bite')} and {n('1', 'Photos_of_the_wiper_motor')}.", f"sheets {n('1', 'For_a_parent')} and {n('1', 'For_an_adult_letter_to_the_police')}."]),
+                 f"For an adult today: sheet {n('1', 'For_a_parent')}.", "The launcher waits: " + MS.where("3"), "Your plan: " + MS.where("2")]),
+            (c["1"], [f"Today: sheets {card}, {n('1', 'Does_one_drill_bite')} and {n('1', 'Photos_of_the_wiper_motor')}.", f"sheet {n('1', 'For_a_parent')}. Sheet {n('1', 'For_an_adult_letter_to_the_police')}, the letter: first ask a lawyer"]),
             (c["2"], [MS.where("Does_one_drill_bite"), "sheet 2, 3 or 4", "Page 5 of the thin folder", f"(sheet {n('2', 'Four_new_drill_ends')})", MS.where("Ten_drops_of_the_small_scoop"), MS.where("Small_tests_card_read_before_you_pull")]),
-            (c["3"], [f"for the launcher (sheets {n('3', 'Start_the_launcher')} to {n('3', 'BOOK_1_the_rules')}): the police have answered", f"sheets {n('3', 'Start_the_launcher')} to {n('3', 'BOOK_1_the_rules')} alone", f"sheets {n('3', 'Sand_test_two_mornings')} and {n('3', 'Sand_days_step_by_step')}, with the safety card ({MS.where('Small_tests_card_read_before_you_pull')})"]),
+            (c["3"], [f"for the launcher (sheets {n('3', 'Start_the_launcher')} to {n('3', 'BOOK_1_the_rules')}): the police have said yes in writing", f"sheets {n('3', 'Start_the_launcher')} to {n('3', 'BOOK_1_the_rules')} alone", f"sheets {n('3', 'Sand_test_two_mornings')} and {n('3', 'Sand_days_step_by_step')}, with the safety card ({MS.where('Small_tests_card_read_before_you_pull')})"]),
             (c["4"], [f"Sheets {n('4', 'The_four_plates')}, {n('4', 'Build_the_motor_side')} and {n('4', 'Wire_the_launcher')} only when", f"read sheet {bat} first", f"Sheet {emer}, the emergency card", "open " + MS.where("5")]),
             (c["5"], [f"emergency card ({MS.where('Emergency_card')})"]),
             (c["6"], [f"({MS.where('Second_evening_ask_the_dart')})", f"battery card ({MS.where('Battery_card')})", f"tipping test (sheet {n('6', 'Launcher_on_the_rover')})"]),
@@ -416,7 +416,7 @@ def test_envelope_1_is_the_first_three_days_and_nothing_else():
     assert "Never push harder than 1 kg" in PdfReader(R("docs/next_version/drill_bite/BITE_TEST.pdf")).pages[0].extract_text().replace("\n", " "), "the safety line of the drill sheet belongs on page 1"
     assert len(MS.SETS) == 6 and len(MS.SETS[0]["files"]) <= 12
     days = " ".join(text(f"docs/report/after_the_drill_test/PLAN_{n}.pdf") for n in ("YES", "HALF", "NO"))
-    assert days.count("NAIL_TEST") >= 3 and any("NAIL_TEST" in f[1] for f in MS.SETS[1]["files"])
+    assert days.count("05_How_hard_is_the_ground") >= 3 and any("NAIL_TEST" in f[1] for f in MS.SETS[1]["files"])
 
 
 def test_the_page_for_a_parent_says_what_the_papers_say():

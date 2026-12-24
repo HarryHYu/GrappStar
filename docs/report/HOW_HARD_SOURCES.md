@@ -6,7 +6,7 @@ The sheet itself: [HOW_HARD_TO_PULL.md](HOW_HARD_TO_PULL.md). Here are all numbe
 
 **Does our range hold?**
 
-- **Wheels dead, dug in to the axles: it fits the rules of thumb, but no measurement tests it.** Ours is 0.8 to 2.3, middle 1.3 (5 kg rover). The army says 1 up to the hub and 2 above it, a winch maker 1.25 for dead wheels in soft sand. Everything measured is 1.07 or less, but there the wheels sat shallow or nobody says how deep.
+- **Wheels dead, dug in to the axles: it fits the rules of thumb, but no measurement tests it.** Ours is 0.5 to 2.3, middle 1.3 (5 kg rover; the low end was 0.8 until the evening of 24 December, rows 9 to 11). The army says 1 up to the hub and 2 above it, a winch maker 1.25 for dead wheels in soft sand. Everything measured is 1.07 or less, but there the wheels sat shallow or nobody says how deep.
 - **Wheels turning slowly: open, the evidence points both ways.** Ours is 0 to 0.8, middle 0.3. Above our middle lie 0.57 (one jerk on a car that drove along) and 0.6 (army rule, tracks up to the hub in mud, **not for wheels**. Deeper it would be 1.2, outside our range). For one small wheel in a laboratory, not dug in, 0.27 to 0.37 and less. **So we say 0.3 and beside it "careful: 0.6".** The 0.6 is our choice, no proof.
 - **Wheels rolling freely: weak, but nothing clear against it.** Ours is 0.25 to 1.1, middle 0.55 (5 kg cart). Two rules for wheels that can roll give 0.5 and 1. If the army's 2 for "over the hub" also counts for wheels that roll, we are too kind there.
 
@@ -44,7 +44,7 @@ All on level ground, as far as the source says. **Slope** comes on top: the winc
 
 | | 5 kg rover | 5 tonne truck |
 |---|---|---|
-| Our sums, wheels dead, to the axles | 1.3 (0.8 to 2.3), about 60 N (40 to 110) | no sum of ours. At 30 kg: 1.0 (0.8 to 1.8) |
+| Our sums, wheels dead, to the axles | 1.3 (0.5 to 2.3), about 60 N (25 to 110) | no sum of ours. At 30 kg: 1.0 (0.8 to 1.8) |
 | Army rule, up to the hub / over it | 1 / 2, about 50 / 100 N **if** it holds that small | 1 / 2, about 50 / 100 kN |
 
 - **For it (C):** in clean dry sand the push grows with depth times area, so with size x size x size, just as weight does. What counts is the depth **in wheel heights, not in cm**. Then small and big need the same share. Our own sums give 1.3 at 5 kg and 1.0 at 30 kg, because our small rovers have bigger wheels for their weight, so they push more sand for each kilogram.
@@ -55,7 +55,7 @@ All on level ground, as far as the source says. **Slope** comes on top: the winc
 
 ## 3. If somebody asks for the best published value
 
-- **Measured, small and close to ours: about 0.9 times the weight** (0.78 to 1.07), one locked wheel in dry sand, not deep (row 9).
+- **Measured, small and close to ours: 0.5 to 0.97 times the weight,** one locked wheel, not deep, three laboratories: about 0.9, 0.77 and 0.6 (rows 9 to 11).
 - **Rule of thumb: 1 times the weight** up to the hub, 2 above it (rows 1 and 2). The army of 1962 stayed at 1 up to the top of the wheels.
 - **Measured on a whole stuck vehicle in sand: 0.8, and 0.57 with its own drive,** single jerks by a car magazine, not a laboratory (rows 7 and 12).
 - **A whole small rover, dug in, with a measured pull: we found none.** A slow pull on a dug in vehicle while its wheels turn slowly: none for any size.
@@ -98,7 +98,7 @@ Level loose ground, wheels turning, **with a set of 0.8 kg on top** (C from G). 
 ## 6. What a soil laboratory would say against the first page
 
 **1. "Dividing by the weight does not make two rovers alike."** The sand that a wheel must push away grows with its depth times its depth times its width. A big wheel sunk to its middle pushes far more sand than a small one under the same weight. So one share for all rovers is wrong.
-*Our answer:* true, and our own sum says so. The same 5 kg rover with dead wheels needs 0.9 of its weight on wheels of 10 cm, 1.2 on 12 cm, 2.2 on 15 cm, and 1.7 on six wheels of 12 cm (C). Our 1.3 (0.8 to 2.3) is for four wheels of about 12 cm. The first page asks only for the weight, because that is the one number everybody knows. [MEASURE_IT](MEASURE_IT.md) asks for the wheels too, and a result may only be laid beside the guess for its own size.
+*Our answer:* true, and our own sum says so. The same 5 kg rover with dead wheels needs 0.9 of its weight on wheels of 10 cm, 1.2 on 12 cm, 2.2 on 15 cm, and 1.7 on six wheels of 12 cm (C). Our 1.3 (0.5 to 2.3) is for four wheels of about 12 cm. The first page asks only for the weight, because that is the one number everybody knows. [MEASURE_IT](MEASURE_IT.md) asks for the wheels too, and a result may only be laid beside the guess for its own size.
 
 **The whole table (C): wheel size times weight, wheels that do not turn,** pull divided by weight, in brackets the soft end and the hard end of the same sum:
 
@@ -116,7 +116,7 @@ Level loose ground, wheels turning, **with a set of 0.8 kg on top** (C from G). 
 - Below about 10 cm the size hardly matters: 0.8 to 1.2 of the weight on four wheels. The wheel climbs on the sand instead of pushing it. From about 12 cm (3 kg) or 15 cm (10 kg) on, the pull grows fast.
 - The wheels are 0.45 times as wide as high, a guess. Narrow wheels need much less. The numbers over 3 are mostly for light rovers on big wheels. Nobody should pull that hard by hand, and there we trust the sum least.
 - **Wheels that turn: 0.3 (0 to 0.8) in every box.** That is a judgement. The sum can not do turning wheels (it lets every rover drive out by itself). A second sum, the usual textbook one for turning wheels, [failed its exam](../next_version/which_ground/turning_sum/README.md) at 3 of 4 laboratories. So we do not know what wheel size does there.
-- **What our sand morning can measure:** two boxes only, 5 kg on four wheels of about 10 cm, not turning and turning. Even there not quite: the cart's wheels are 9.5 cm high but only 1.4 cm wide. For them this sum says 0.8 (0.5 to 0.9), the [guess written for that morning](../next_version/which_ground/SAND_DAY.md) says 1.0 (0.8 to 2.3). That guess stays.
+- **What our sand morning can measure:** two boxes only, 5 kg on four wheels of about 10 cm, not turning and turning. Even there not quite: the cart's wheels are 9.5 cm high but only 1.4 cm wide. For them this sum says 0.8 (0.5 to 0.9), the [guess written for that morning](../next_version/which_ground/SAND_DAY.md) says 0.86 (0.5 to 2.3), new on the evening of 24 December, before any pull.
 - **What one more printed wheel size would buy:** the test of objection 1 itself, but only if the wheel gets wider too. On the same 5 kg cart (C): 15 cm high and 1.4 cm wide 0.9, a difference too small for three pairs of pulls. 15 cm high and 4 cm wide 1.3 (0.9 to 2.0), and 1.6 by the other sum. If three pairs of pulls show no difference there, wheel size matters less than we say. Not planned, and nobody checked whether such wheels fit the cart.
 
 *Sum: [wheels.py](how_hard/wheels.py), numbers: [wheels.txt](how_hard/wheels.txt).*

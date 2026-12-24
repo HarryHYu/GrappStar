@@ -6,6 +6,8 @@
 ```bash
 python3 systest/again.py                          # a new program came: all 23 again, and what is different, 45 minutes (25 with -n 4 behind it)
 python3 systest/again.py --minutes 9              # the same in small parts: type it again until it is done
+python3 systest/again.py --real-time -n 4         # the same with the launcher at its true speed, 40 minutes
+python3 systest/known_gaps.py                     # three weak places, known and not repaired: how far off are they? 20 minutes
 python3 systest/again.py --check                  # did a program change since the last run? one second
 python3 systest/harness.py --scenario nominal     # one mission, about 3 minutes
 sh systest/batch.sh 2                             # all 23, 40 to 50 minutes

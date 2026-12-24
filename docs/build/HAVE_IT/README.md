@@ -1,5 +1,8 @@
 # Have it?
 
+![Everything for the small tests on one table: cart, white card with the motor, forms, glasses, plastic dart, three garden pieces, small screw, scoop in a tray, luggage scale](../../media/what_is_in_the_box.jpg)
+*Computer picture, not a photograph. What the small tests by hand need, at true size.*
+
 `HAVE_IT.pdf`, two sides, made by `make_page.py`: 21 things that no paper of the project calls certain. Drawings in true size. The student looks for them, puts them beside the page and sends one photo. When the photo is there, write the answer here and take the thing off the page.
 
 **Counted as certain, so not on the page:** motors, small boards, converters, cells, chargers, big battery and its two fused wires, 1 mm line, 40 inserts, camera and video sender (`kedge/CLAUDE.md` part 3, `base/spec/D51.md` part 8, `docs/LOG.md`). The inserts are drawn only because their width is not known.
@@ -34,7 +37,7 @@ Looked at and fine, they name a way out themselves: drill test, garden test, gar
 | bucket, cord over one round edge | 15 kg | 17 to 73 % (rubbing 0.10 to 0.35) | the pull is not level, the bucket falls |
 | bucket over a low post and a branch | 15 kg | 37 to 200 % | the same |
 | printed spring | not calculated | plastic creeps under load, and breaks without a warning | not tried |
-| the launcher's own springs | 3.5 kg each | good | not before the police have answered |
+| the launcher's own springs | 3.5 kg each | good | not before a yes from the police |
 
 It bends wood to 23 to 34 N/mm2 at 15 kg. A poor stick breaks at about 55, a good one at 110 (guessed): so no knot, tape round the middle, and the test with 17 kg.
 

@@ -151,7 +151,7 @@ E("h_volt", "How to measure volts", ["Black wire of the meter into COM, red wire
 E("h_ohm", "How to measure ohms", ["Everything off first: plug out, battery out, USB out.", "Knob on the sign Ω. Choose the smallest number that is bigger than the value you expect.", "Hold the tips at the plastic. Your fingers count too.",
     "Touch the two tips together: about 0. Hold them apart: OL or 1. That means open, no way through.", "Then tap <b>Back</b> and answer the question."],
     [("EB", "`OL` = open circuit (nothing connected)"), ("EB", "Beep and ohms only **with the power OFF**.")], kind="help", pic="t_meter")
-E("h_beep", "How to measure with the beep", ["Everything off first: plug out, battery out, USB out.", "Knob on the sign that looks like sound waves. Touch the two tips together: it beeps. No beep: the meter's own battery is empty.",
+E("h_beep", "How to measure with the beep", ["Everything off first: plug out, battery out, USB out.", "Knob on the sign that looks like sound waves. Touch the two tips together: it beeps. No beep: the red lead must be in the socket <b>V</b>, not in 10 A or mA, the black one in COM. Still none: the meter's own battery is empty.",
     "A steady beep: the two points are joined.", "A short chirp, then silence: a capacitor fills up. That counts as silent.", "A weak beep in one direction only: a part inside the board. That counts as silent. A real short beeps both ways.",
     "Then tap <b>Back</b> and answer the question."], [("EB", "a short chirp then silence = a capacitor charging, fine"), ("EB", "Swap the probes: a real short beeps both ways.")], kind="help", pic="t_meter")
 

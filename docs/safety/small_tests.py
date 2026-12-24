@@ -31,7 +31,7 @@ def rows():
     fork, rods = find(g, r"Pull level, 1 cm every 2 seconds\. Stop at ([\d.]+) kg"), find(g, r"Then you may pull to ([\d.]+) kg")
     cart, two, scoop, flat = find(s, r"stop at ([\d.]+) kg for the cart \(([\d.]+) kg for the 2 kg cart[^)]*\), ([\d.]+) kg for the scoop \([^)]*\), ([\d.]+) kg for the flat plough")
     turned = find(s, r"Stop at ([\d.]+) kg, because the helper is near")
-    wood = find(s, r"one pull with a plain stick, .*?Stop at ([\d.]+) kg")
+    wood = find(s, r"[Oo]ne pull with a plain stick, .*?Stop at (?:\*\*)?([\d.]+) kg")
     short, long = find(k, r"Pull with ([\d.]+) kg at most, with the long point ([\d.]+) kg")
     push = find(d, r"Never push harder than ([\d.]+) kg")
     out = find("drill_bite/PULL_IT_THERE.md", r"Stop at ([\d.]+) kg,")

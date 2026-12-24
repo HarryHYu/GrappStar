@@ -27,7 +27,7 @@ In this order. The times are guesses, nobody has done the tests yet.
 | Test | Question | Time | Possible now? |
 |---|---|---|---|
 | [T0](protocols/T0_check_tools.md) | Are scale and phone right? | 1 hour | **yes, today** |
-| [T8](protocols/T8_springs.md) | How stiff are the springs? | 1.5 hours | **no, only after the police have answered** |
+| [T8](protocols/T8_springs.md) | How stiff are the springs? | 1.5 hours | **no, only after a yes from the police** |
 | [T7](protocols/T7_soil.md) | What soil is it? | 1 hour a soil, the jar stands 2 days | **yes, today** |
 | [T9](protocols/T9_stick.md) | How strong is the soil? A stick and a scale | half an hour a soil | **yes, today** |
 | [T1](protocols/T1_drill_bite.md) part A | Does one drill bite? | 45 minutes a soil | when a drill sits on its motor and arm, and the small supply board is set to 8.0 V |
@@ -52,7 +52,7 @@ In this order. The times are guesses, nobody has done the tests yet.
 | S6 | How does the scoop land? Ten drops from 1 m | `docs/next_version/one_scoop/TEST_SHEET.pdf`, test 1 | passed, dead, or ten more |
 | S7 | Wheel test at the table | `docs/next_version/wheel_test/WHEEL_TEST_SHEET.pdf` | in whole rounds: turning helps, does not, or eight more |
 | S8 | Ribs on the wheels: does the cart come farther? | `docs/next_version/wheels_first/rib_ring/RIB_RING.pdf`, part 3 | in whole pairs: they help, a good sign, or we were wrong |
-| S9 | Does the small scoop bite? | `docs/next_version/which_way/DOES_IT_DIG_IN.pdf` | line A, then B, then C: print the big one or not. A line ends at 8 bites or at 3 misses |
+| S9 | Does the small scoop bite? | `docs/next_version/which_way/DOES_IT_DIG_IN.pdf` | only line B, laid down by hand, decides: print the big one or not. It ends at 8 bites or at 3 misses. Lines A and C are for fun |
 
 - **S2 has three tries turned the wrong way,** like the paper sheet, and always goes on to 40 turns. Door YES counts only if the right way gets at least 1 cm deeper: else the hand did it, not the thread. **S3:** push and mark belong together: 0.6 kg and 1.8 kg for a 2 kg rover, 0.9 and 2.5 for 3 kg, 1.5 and 4 for 5 kg. A line without a rover counts as 5 kg, because the older page said 1.5 kg of push. The long point is a second chance, so all 3 have to hold.
 - **Only on paper:** the thin rod (How hard is the ground), pulling the drill where it stands, and the five pulls of the big scoop outside a sand morning.

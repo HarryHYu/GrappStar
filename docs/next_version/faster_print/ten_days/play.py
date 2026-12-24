@@ -82,7 +82,7 @@ def paper():
          "| Start | Way | Late, no print fails |", "|---|---|---|"]
     T += [f"| {s} | {w} | {words(late(play(p, v)))} |" for s, v in STARTS.items() for w, p in OLD.items()]
     T += ["", "The old Saturday also said \"first 02\". Who had not printed 01a yet would have put the garden behind a print that can wait. And 13c stood on Monday 28, but its zip comes only after that day.", "", "## The new order", "",
-          "Thu 24: 01a, then 02 (after 7 pm: 02 tonight, 01a on Friday). Sat 26, 7 am: what is missing, 01a before 02, else 01a again. Sun 27: spares, white card. Tue 29: 13c, then 12 (only Diamond: 13a). Wed 30: free for a repeat (only Diamond: 13b, 7 am). Nothing of the launcher, also not 10: it waits until the police have answered.", "",
+          "Thu 24: 01a, then 02 (after 7 pm: 02 tonight, 01a on Friday). Sat 26, 7 am: what is missing, 01a before 02, else 01a again. Sun 27: spares, white card. Tue 29: 13c, then 12 (only Diamond: 13a). Wed 30: free for a repeat (only Diamond: 13b, 7 am). Nothing of the launcher, also not 10: it waits for a yes from the police.", "",
           "| Start | Way | Late, no print fails | Late when this one print fails once |", "|---|---|---|---|"]
     for s, v in STARTS.items():
         for w, p in NEW.items():
@@ -94,6 +94,7 @@ def paper():
     T += ["", "**02 on the 26th:** whoever starts on the 26th has the small screw only that day. Then its hour in the garden moves to Tuesday 29 after 4, as it does without cable plans. Nothing waits for it.",
           "", "**13b fails (only Diamond):** it is over 4 hours, so it runs again on Thursday at 7 and is ready at 11:25. The sticks and the dry run are an evening job: still in time for the sand on Saturday.", "", "## Hour by hour", "", "Start on 26 December, door HALF, and the garden pieces fail once:", "", table(play(NEW["HALF"], STARTS["26 December, 7 am"], "1a")), "",
           "Start on 24 December at 5 pm, only Diamond:", "", table(play(NEW["only Diamond"], STARTS["24 December, 5 pm"]))]
+    T += ["", "## Sand before garden?", "", "Since 24 December the sand goes first on every morning on which it is allowed, also on the 28th or 29th. **For the printer nothing changes:** a toy or pram with four smooth wheels needs no print, and the garden pieces are then used later, never earlier. A printed cart (13a, 13b) can not be ready for the 28th or 29th: its zip comes after the 28th. No toy: garden first. Chances and price: docs/report/SAND_FIRST.md."]
     T += ["", "## Is one roll enough?", "", "| Way | All prints, normal colour | and the heaviest one twice | The roll must hold at the start (100 g more) |", "|---|---|---|---|"]
     for w, p in NEW.items():
         g = [grams(t) for _, L in p for t in L if t != "3"]; T.append(f"| {w} | {sum(g):.0f} g | {sum(g) + max(g):.0f} g | {sum(g) + max(g) + SPOOL:.0f} g |")

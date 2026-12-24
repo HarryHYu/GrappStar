@@ -1,6 +1,6 @@
 # Taking the supports off
 
-[TAKE_THE_SUPPORTS_OFF.pdf](TAKE_THE_SUPPORTS_OFF.pdf): four pages for the big dart plate that is printed (`kedge/pack_v37/3_dart_test_build_PLA.3mf`). Blue is the piece, red is support, the most dangerous piece first. Nobody has tried the sheet on the real pieces yet.
+[TAKE_THE_SUPPORTS_OFF.pdf](TAKE_THE_SUPPORTS_OFF.pdf): five pages for the big dart plate that is printed (`kedge/pack_v37/3_dart_test_build_PLA.3mf`). Blue is the piece, red is support, the most dangerous piece first. Nobody has tried the sheet on the real pieces yet.
 
 ## Where supports are, and where not
 
@@ -20,6 +20,18 @@ Read from the G-code of the real Bambu Studio, tree supports from the plate only
 3. **Body.** The red sheet under the belly holds on to eight tabs, 1.2 mm thick. Each breaks at about 11 N, 1.2 kg. That may be how the small tabs of the December print snapped: a guess, nobody saw it.
 
 The forces are CALCULATED with a GUESSED strength of the plastic (50 MPa along the lines, 25 MPa between layers), good only for comparing. The place of the drills is a judgement from the 0.6 mm wall, not from a force. Thickness is MEASURED in the drawing of the pieces.
+
+## Page 5: the two faults of the old dart
+
+| December, version 36 ([notes](../../../../kedge/V36_TEST_NOTES.md), points 1 and 10) | Did pages 1 to 4 cover it? | Now |
+|---|---|---|
+| **The lid's tabs snapped** when the supports came off | half: "leave them alone", no thickness, no force | tongues marked, 1.6 mm, about 1.4 kg |
+| **The small box (holder of the leg motor) was "cooked" inside** | no: only the pad under its foot | cut open: the new box has no ceiling and no support inside, so nothing there has to come out |
+| the soft nose, asked for as well | no | cut open: no support, no ceiling |
+
+`ceilings.py` looks in every piece for ceilings printed into the air, wider than 1.6 mm, without support ([ceilings.json](ceilings.json)). Box, nose, lid, leg, drills, trays, caps: none. The body has short ones up to 9 mm, each drill arm one of 7 mm. There loose lines are normal.
+
+Forces on page 5: leg, tabs, trays, lid, box and caps from `measure.snap` (a cut at the weakest place). Drill wall and cover edge are rougher hand sums: a strip 5 mm wide, 3 and 2 mm high. A round wall is stronger than such a strip. Strength GUESSED, thickness MEASURED.
 
 ## Would another way on the plate be better?
 

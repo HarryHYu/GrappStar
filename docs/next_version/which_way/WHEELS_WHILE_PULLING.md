@@ -2,13 +2,13 @@
 
 24 December 2026, written **before any pull**. Everything is calculated or guessed. **It is morning 1 of the [sand test](../which_ground/SAND_DAY.md),** agreed with the owner of the plan: only the cart, 20 pulls, 3 to 3.5 hours. Form: `SAND_DAY.pdf`, page 1.
 
-**Why it matters.** For a 3 kg rover "no machine" comes out in 98 of 100 imagined places if its wheels are blocked, and in about 40 if they turn. No other guess moves the answer so much for so little work.
+**Why it matters.** For a 3 kg rover "no machine" comes out in 89 to 98 of 100 imagined places if its wheels are blocked, and in about 40 if they turn. No other guess moves the answer so much for so little work.
 
 ## The test: two people, the printed 5 kg cart, the same afternoon
 
 | Pull | What the helper does with the sticks | Rim against cart | Our guess, highest kg |
 |---|---|---|---|
-| **Locked** (in the plan) | nothing, pins in | 0 | **5.0** (4 to 11.5) |
+| **Locked** (in the plan) | nothing, pins in | 0 | **4.3** (2.5 to 11.5) |
 | **Half speed** (new) | tops from 11 to 1 o'clock while the cart is pulled **10 cm in 10 seconds** | half as fast | on the scale up to 4 cm **3.5** (2 to 7), up to 10 cm **4.5** (2.5 to 8) |
 | Free (in the plan) | nothing, pins out | nearly as fast | 2.8 (1.3 to 5.5) |
 | **Turned** (in the plan, fast) | tops from 10 to 2 o'clock while the cart is pulled **4 cm in 4 seconds** | 2.5 times as fast | **1.7** (0.7 to 4.2), helper's push added |

@@ -5,7 +5,7 @@ import sys, os, json, base64, io, shutil, subprocess, tempfile; H = os.path.dirn
 import numpy as np, state as T, first_layer, print_these_next as B; from attack import R
 PDF = H + "/WHAT_IT_SHOULD_LOOK_LIKE.pdf"
 # tag: normal, not normal
-SAY = {"1a": ("After 20 minutes each piece has a round valley. It becomes the hole for the rope. The rims are wide and very thin.", "A piece lies on its side. The rim or a foot curls up. A step sideways in all three pieces."),
+SAY = {"1a": ("After 20 minutes each piece has a round valley. It becomes the hole for the screwdriver. The cord lies in the smooth groove above it. The rims are wide and very thin.", "A piece lies on its side. The rim or a foot curls up. A step sideways in all three pieces."),
  "1b": ("Small gaps in the first layers: that is writing on the underside. One plough stands on a thin foot, you cut it off later. The flat plough has a post in the middle.", "The two thin sticks shake when the nozzle passes, or lean. A corner of the plate curls up."),
  "2": ("The screw lies on its back and looks like a saw at first. A thin stand under it holds it, you break it off later. The key has a slot in front.", "The narrow tip of the screw comes off the plate. Threads hang in the slot of the key."),
  "3": ("After 20 minutes only the first layer, one corner is still open. The card stays very thin: 1.2 mm at the end. It has no rim.", "A corner curls up: the photos need a flat card. Holes that are closed or full of threads."),

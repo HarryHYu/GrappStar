@@ -72,8 +72,8 @@ def page():
       ["battery side, before the converter", "a loud, bright spark, a small burnt spot. Then everything is dead: the fuse has done its work", "Plug out. Find the place <b>first</b>. Then a new fuse of the same size, never a bigger one"],
       ["motor side, behind the converter", "often no spark at all. The motor stops, the meter falls to almost 0, the converter gets hot in seconds", "<b>Plug out at once.</b> Do not touch the converter for a minute. Meter 8.0 volts again before you go on"],
       ["between battery and fuse", "sparks that do not stop: <b>no fuse helps here.</b> So never open or cut this short piece", "plug out if you can do it safely"],
-      ["battery warm, swollen, hissing", "", "hands off, everybody out, battery card: <b>000</b>"])}
-<p><b>Always: plug out first, think then.</b> Nobody has tried this page yet. What a short looks like is what we expect, do not test it.</p>"""
+      ["the battery itself", "hot, swells, hisses, smells or smokes", "do not touch, everybody out, door closed, <b>000</b>"])}
+<p><b>Battery cold? Plug out first, think then.</b> Nobody has tried this page yet. What a short looks like is what we expect, do not test it.</p>"""
 
 
 def build():

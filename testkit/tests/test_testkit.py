@@ -480,11 +480,13 @@ def test_the_three_doors(tmp_path, a, flat, one, bed, door):
     assert small(tmp_path, "S2", [dict(q, turned="wrong") for q in bites("ordinary", 150, 45, (2, 3, 4))] + bites("ordinary", 150, 45, a) + bites("ordinary", 150, 20, flat) + bites("ordinary", 1000, 45, one) + bites("bed", 1000, 45, bed))["door"] == door
 
 
-def test_no_door_while_a_line_of_ordinary_ground_is_open(tmp_path):
-    """page 5 of the thin folder: a line of ordinary ground still empty, no door yet, do it first"""
-    L = {"150": bites("ordinary", 150, 45, (30,) * 3), "flat": bites("ordinary", 150, 20, (30,) * 3), "kilo": bites("ordinary", 1000, 45, (30,) * 3), "wrong": [dict(q, turned="wrong") for q in bites("ordinary", 150, 45, (3,) * 3)]}
-    assert small(tmp_path, "S2", sum(L.values(), []))["door"] == "yes"
-    for k in L: assert small(tmp_path, "S2", sum((v[:2] if n == k else v for n, v in L.items()), []))["door"] == "few", k
+def test_no_half_while_a_line_of_ordinary_ground_is_open(tmp_path):
+    """page 5 of the thin folder, in this order: YES, NO, a line of ordinary ground still empty: no door yet, else HALF"""
+    wrong = lambda d: [dict(q, turned="wrong") for q in bites("ordinary", 150, 45, (d,) * 3)]; say = lambda *L: small(tmp_path, "S2", sum(L, []))["door"]; a, b, c = (lambda d: bites("ordinary", 150, 45, (d,) * 3)), (lambda d: bites("ordinary", 150, 20, (d,) * 3)), (lambda d: bites("ordinary", 1000, 45, (d,) * 3))
+    assert say(a(30), b(30), wrong(3)) == "yes" and say(c(3), bites("bed", 1000, 45, (3,) * 3)) == "no"                       # these two do not wait for the rest
+    H = [a(12), b(12), c(30), wrong(3)]; assert say(*H) == "half"
+    for k in range(4): assert say(*[q[:2] if i == k else q for i, q in enumerate(H)]) == "few", k
+    assert say(a(30), b(30), wrong(28)) == "few" and say(a(30), b(30), c(30), wrong(28)) == "hand"
 
 
 @pytest.mark.parametrize("ordinary, bed, door", [("dry", "dry", "dry"), ("", "", "ask"), ("dry", "moist", "no"), ("watered", "dry", "no")])

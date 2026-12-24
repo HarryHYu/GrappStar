@@ -24,13 +24,13 @@ def check(X):
             elif not build.find(p, q): bad.append(f"{x.get('t')}: {p} does not say: {q}")
     need(not bad, "\n".join(bad))
 
-def shrink(im, size, q=58):
+def shrink(im, size, q=58, high=0):
     im = im.convert("RGBA"); w = Image.new("RGBA", im.size, "white"); w.alpha_composite(im); im = w.convert("RGB")
     bb = ImageChops.difference(im, Image.new("RGB", im.size, "white")).point(lambda v: 255 if v > 14 else 0).getbbox()
     if bb: im = im.crop((max(0, bb[0] - 8), max(0, bb[1] - 8), min(im.width, bb[2] + 8), min(im.height, bb[3] + 8)))
-    im.thumbnail((size, size), Image.LANCZOS); b = io.BytesIO(); im.save(b, "WEBP", quality=q, method=6)
+    im.thumbnail((size, high or size), Image.LANCZOS); b = io.BytesIO(); im.save(b, "WEBP", quality=q, method=6)
     return ["data:image/webp;base64," + base64.b64encode(b.getvalue()).decode(), im.width, im.height]
-def pic(f, size=520):
+def pic(f, size=520, high=0):
     d = open(f"{R}/{f}", "rb").read(); used[f] = hashlib.sha256(d).hexdigest()[:16]
     if f.endswith(".svg"):
         c = f"{H}/svg_{os.path.basename(f)[:-4]}_{used[f][:8]}.png"          # drawn once by the browser and kept: GitHub's quick test has no browser. Another drawing has another name
@@ -38,8 +38,8 @@ def pic(f, size=520):
             js = "const{chromium}=require('playwright');(async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:900,height:700}});await p.goto('file://'+process.argv[1]);await p.screenshot({path:process.argv[2]});await b.close()})()"
             for o in glob.glob(f"{H}/svg_{os.path.basename(f)[:-4]}_*.png"): os.remove(o)
             subprocess.run(["node", "-e", js, f"{R}/{f}", c], check=True)
-        return shrink(Image.open(c), size)
-    return shrink(Image.open(io.BytesIO(d)), size)
+        return shrink(Image.open(c), size, high=high)
+    return shrink(Image.open(io.BytesIO(d)), size, high=high)
 
 short = lambda w: re.sub(r"(file \d+[a-c]?)_\w+", r"\1", w)          # the number is enough, the name stands beside it
 def sheet(k):
@@ -133,7 +133,7 @@ def _page(pictures=True):
             y = {k: v for k, v in {**C[x["id"]], **x}.items() if k not in ("src", "sheet", "sheet2", "sheet3", "pic")}
             y["needs"] = [n if n[0] == "t" else "p:" + next((i for i in ids if n[2:] in i), "") for n in x.get("needs", [])]; need("p:" not in y["needs"], f"{x['t']}: its print is gone")
             l = facts.LINE[x["id"]]; y["stop1"], y["put1"] = l[:2]; y["sheets"] = [[f"Thin folder, page {l[2]}", f"{facts.FOLDER}#page={l[2]}"]] * bool(l[2]) + ([["The page Only Diamond", facts.OD]] if x["id"] == "sand2" else []) + [sheet(x[k]) for k in ("sheet3", "sheet", "sheet2") if x.get(k)]; y["sheets"] = [q for n, q in enumerate(y["sheets"]) if q[1] not in [z[1] for z in y["sheets"][:n]]]
-            if x.get("pic"): y["pic"] = pic(x["pic"])
+            if x.get("pic"): y["pic"] = pic(x["pic"], high=320)          # the page shows a job picture at most 150 high: twice that is sharp on a phone, more is only weight
             X.append(y)
         return dict(drill=X[0], tasks=X[1:], doors=[{**{k: v for k, v in d.items() if k != "src"}, "plan": sheet(d["plan"])} for d in facts.DOORS], first=facts.FIRST[0], late=facts.LATE[0], askplans=facts.ASKPLANS, chat=facts.CHAT[0], out=facts.OUT[0], am=facts.AM[0], spot=facts.SPOT, pages=dict(pull="docs/next_version/anchor_tests/results/ENTER_PULLS.html", measure="testkit/enter.html"), prints=P, wait=[{k: v for k, v in n.items() if k != "src"} for n in facts.NOT_YET],
                     dates=[{k: v for k, v in d.items() if k != "paper"} for d in D], plan=[{k: v for k, v in p.items() if k in ("job", "days", "way")} for p in J["plan"]], fin={k: {a: b for a, b in n.items() if a != "src"} for k, n in facts.FIN.items()}, send=facts.FIN_SEND[0], ask={k: dict(q=n["q"], look=n["look"], a=[{a: b for a, b in x.items() if a != "src"} for x in n["a"]]) for k, n in facts.ASK.items()}, printhow=facts.PRINTHOW[0], plans=facts.PLANS[0], water=facts.WATER[0], shallow=facts.NOPLANS[0], kilos=facts.KILOS[0], toodry=facts.TOODRY, spares={k: v for k, v in facts.SPARES.items() if k != "src"}, zips=[FP + "First_week.zip", FP + "Print_these_next.zip"], no={k: v for k, v in facts.NO.items() if k != "src"}, ribs={k: v for k, v in facts.RIBS.items() if k != "src"}, cart=facts.CART, news=news(), help=help_(), how="base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf", helppage="docs/build/fix_it/fix_it.html", used=dict(sorted(used.items())))
@@ -147,6 +147,9 @@ def main():
     for k in d["pages"]: d["pages"][k] = sys.argv[sys.argv.index(f"--{k}-page") + 1] if f"--{k}-page" in sys.argv else d["pages"][k] if base.startswith("..") else ""
     t = open(H + "/template.html", encoding="utf-8").read(); need(t.count("/*DATA*/") == 1, "template.html without /*DATA*/")
     note = H + "/../../../scripts/copy_note.html"; need(not os.path.exists(note) or open(note, encoding="utf-8").read().strip() in t, "template.html: take the sentence of scripts/copy_note.html again")
+    seen = {}          # the same picture on two jobs: once in the file, the second job names the first
+    for x in d["tasks"]:
+        if x.get("pic"): x["pic"] = [f"@{seen[x['pic'][0]]}" if x["pic"][0] in seen else x["pic"][0], *x["pic"][1:]]; seen.setdefault(x["pic"][0], x["id"])
     t = t.replace("/*DATA*/", json.dumps(d, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")); open(out, "w", encoding="utf-8").write(t)
     print(f"{len(d['tasks']) + 1} things to do, {len(d['prints'])} prints, {len(d['wait'])} not yet, {len(d['help']['first'])} faults with {len(d['help']['nodes'])} pages, {len(t.encode()) / 1e6:.2f} MB: {out}"); need(len(t.encode()) < 4e5, "over 0.4 MB")
 if __name__ == "__main__": main()

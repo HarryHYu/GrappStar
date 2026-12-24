@@ -48,7 +48,7 @@ try{localStorage.setItem(KEY+"t","1");localStorage.removeItem(KEY+"t");S=JSON.pa
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e}
 function btn(c,t,f){var b=el("button",c,t);b.type="button";b.onclick=f;return b}
-function img(p,a){var i=el("img");i.src=p[0];i.width=p[1];i.height=p[2];i.alt=a;return i}
+function img(p,a){var i=el("img");i.src=p[0][0]=="@"?T["t:"+p[0].slice(1)].pic[0]:p[0];i.width=p[1];i.height=p[2];i.alt=a;return i}
 function link(t,p){var a=el("a","",t);a.href=p.indexOf("://")>0?p:D.base+p;a.target="_blank";a.rel="noopener";return a}
 function hm(m){return m<100?m+" minutes":Math.floor(m/60)+" h "+("0"+m%60).slice(-2)}
 var TZ="Australia/Sydney";function sy(d,o){o.timeZone=TZ;try{return new Intl.DateTimeFormat("en-AU",o).format(d)}catch(e){delete o.timeZone;return new Intl.DateTimeFormat("en-AU",o).format(d)}}

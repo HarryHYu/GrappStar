@@ -18,10 +18,15 @@ import analyse as A
 THREE = ("thick stick", "long screw", "middle stick"); QUESTIONS = (("long screw", "thick stick"), ("long screw", "middle stick")); STOP, PLAN, DAY_TWO, ODD = 15.0, 12, 7, 2.5
 FAKE = re.compile(r"PRETEND|INVENTED|PRACTI[CS]E|MADE.?UP", re.I); MARK = ("### Garden test: the first real numbers", "*The garden numbers end here. The program from_phone.py wrote them, do not change them by hand.*")
 NAMES = {"thick": "thick stick", "thick peg": "thick stick", "long": "long screw", "screw": None, "stick": None, "mid": "middle stick", "middle": "middle stick", "mid stick": "middle stick", "middle peg": "middle stick", "thin": "thin stick", "wide": "wide screw", "drill": "dart's drill"}
-ENDS = {"out": "out", "limit": "limit", "broke": "broke", "broken": "broke", "stone": "stone", "jerk": "stone", "stopped": "limit"}
+ENDS = {"out": "out", "limit": "limit", "broke": "broke", "broken": "broke", "stone": "stone", "jerk": "stone", "slipped": "stone", "stopped": "limit"}
 class Stop(Exception): pass
 
 
+def why(t):
+    """the phone page has only the button "stone" for a pull that does not count; the note says what it really was"""
+    for w, s in (("jerk", "it was called a jerk."), ("slip", "the cord slipped off."), ("rain", "it was stopped by rain."), ("spot", "the screw turned on the spot.")):
+        if w in t.lower(): return s
+    return "it was called a stone."
 def rows_of(text):
     """the lines of a saved or pasted table as dictionaries, whatever a spreadsheet did to them"""
     L = [(i, l) for i, l in enumerate(text.replace("\ufeff", "").splitlines(), 1) if l.strip() and not l.lstrip().startswith("#")]
@@ -73,7 +78,7 @@ def clean(text, up=False):
             said.append(f"{who}: no known soil written. I took {soils[0]}, as in all other lines."); soil = soils[0]
         if end is None: said.append(f'{who}: it does not say how the pull ended (out, limit, broke or stone). Left out.'); continue
         p = dict(line=i, soil=soil, round=int(r["round"]), piece=piece, end=end, note=r.get("note", ""), kg=None)
-        if end in ("broke", "stone"): said.append(f"{who}: left out, " + ("something broke." if end == "broke" else "it was called a jerk." if "jerk" in (r["end"] + p["note"]).lower() else "it was called a stone.")); P.append(p); continue
+        if end in ("broke", "stone"): said.append(f"{who}: left out, " + ("something broke." if end == "broke" else why(r["end"] + " " + p["note"]))); P.append(p); continue
         v, w = kilos(r["kg_first_5cm"]) if r["kg_first_5cm"] else (None, "the kilos are missing")
         if w: said.append(f"{who}: {w}." + ("" if v else " Left out."))
         if not v:

@@ -64,7 +64,7 @@ def test_swapped_names(tmp_path):
     r = go(tmp_path, change(Y, 6, "middle stick", L(6, "thick stick", 3.6))); said(r, "Round 6: the thick stick is there 2 times", "the middle stick is missing. One of the two names is probably wrong", "both are left out")
     said(go(tmp_path, change(Y, 6, "middle stick", L(6, "MID", 3.6))), '"MID" read as middle stick'); said(go(tmp_path, change(Y, 6, "middle stick", L(6, "stick", 3.6))), 'I do not know a piece called "stick"')
 def test_stone_jerk_and_broken(tmp_path):
-    r = go(tmp_path, change(Y, 6, "middle stick", L(6, "middle stick", 3.6, "stone"))); said(r, "round 6, middle stick): left out, it was called a stone"); said(go(tmp_path, change(Y, 6, "middle stick", L(6, "middle stick", 3.6, "jerk"))), "it was called a jerk")
+    r = go(tmp_path, change(Y, 6, "middle stick", L(6, "middle stick", 3.6, "stone"))); said(r, "round 6, middle stick): left out, it was called a stone"); said(go(tmp_path, change(Y, 6, "middle stick", L(6, "middle stick", 3.6, "jerk"))), "it was called a jerk"); said(go(tmp_path, change(Y, 6, "middle stick", L(6, "middle stick", "", "stone", note="PRETEND slipped"))), "the cord slipped off")
     t = change(Y, 8, "middle stick", L(8, "middle stick", "", "broke"))
     for i in range(9, 14): t = change(t, i, "middle stick", None)
     r = go(tmp_path, t); said(r, "round 8, middle stick): left out, something broke", "The middle stick has no line in rounds 9, 10, 11, 12, 13"); assert r["Q"][1]["rounds"] == 7 and r["Q"][0]["rounds"] == 12

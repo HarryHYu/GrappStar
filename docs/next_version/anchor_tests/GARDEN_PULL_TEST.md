@@ -21,7 +21,7 @@
 
 ## 2. You need
 
-Luggage scale, two phones (one films, one ticks), power bank. **Cord: your 1 mm line, or a cord of which 2 m get less than 2 cm longer at 5 kg. No nylon, no elastic**, they store a dangerous jump. How to make the loops: picture in GARDEN_DAY.pdf. A small towel to hang over the cord. Screwdriver up to 8 mm thick as a handle, hammer, block of wood, spade, old knife, ruler, board with a mark every centimetre, nail 3 x 75 mm, sticks to mark holes and lanes, tall jar, 2 litres of water and a bag, slips, cup, die, tape, pens, pencil, the form. Safety glasses, gloves, closed shoes, hat, drinking water.
+Luggage scale, two phones (one films, one ticks), power bank. **Cord: your 1 mm line, or a cord of which 2 m get less than 2 cm longer at 5 kg. No nylon, no elastic**, they store a dangerous jump. How to make the loops: picture in GARDEN_DAY.pdf. A small towel to hang over the cord. Screwdriver up to 8 mm thick as a handle, hammer, block of wood, spade, old knife, ruler, board with a mark every centimetre, nail 3 x 75 mm, twigs to mark holes and lanes, tall jar, 2 litres of water and a bag, slips, cup, die, tape, pens, pencil, the form. Safety glasses, gloves, closed shoes, hat, drinking water.
 
 **Check the scale:** hang up 2 litres of water in a bag, it should show about 2.0 kg. Lift the bag a little: the number must fall. It stays? Switch the hold function off. Then lay the scale flat and set it to zero.
 
@@ -52,13 +52,13 @@ Luggage scale, two phones (one films, one ticks), power bank. **Cord: your 1 mm 
 
 <img src="img/how_plate.png" width="270" alt="The plate stands upright in a spade cut, the cord leaves through a narrow slit">
 
-**Ploughs.** They need a free lane of 1.5 m. Lay sticks beside it at 5, 60 and 120 cm. The first 60 cm are only for digging in.
+**Ploughs.** They need a free lane of 1.5 m. Lay three twigs beside it at 5, 60 and 120 cm. The first 60 cm are only for digging in.
 
 <img src="img/how_plough.png" width="262" alt="A plough with its point in the ground, pulled level">
 
 **The same speed every time.** Turn on a ticking clock app (60 ticks a minute). Slide the scale along the board, **one centimetre every two ticks**. For the ploughs one centimetre every tick. Never jerk.
 
-**Reading the number.** Film the scale and a slip with the number of the pull, **not the piece**: who reads the film sees no form and does not know which one it is. Before that one practice pull that does not count, with the piece in the picture. **Two numbers for every piece:** the highest one in the first 5 cm of way, and the highest one between 60 and 120 cm. A stick or screw has come out long before that: then the second number is 0. Take them from the film, the scale's hold function often locks too early.
+**Reading the number.** Film the scale and a slip with the number of the pull, **not the piece**: who reads the film sees no form and does not know which one it is. Before that one practice pull that does not count, with the piece in the picture. **Two numbers for every piece:** the highest one in the first 5 cm of way, and the highest one between 60 and 120 cm. A stick or screw has come out long before that: then the second number is 0. Take them from the film, the scale's hold function can lock too early.
 
 ## 5. In which order, and how many
 

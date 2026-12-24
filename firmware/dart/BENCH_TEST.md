@@ -1,4 +1,4 @@
-# KEDGE dart bench test (firmware v4.8, dart v37)
+# KEDGE dart bench test (firmware v4.9, dart v37)
 
 Goal: every motor turns the right way and stops on its own, both sensors work, the current limits are real numbers, the
 dart rights itself from its back and its sides, and one full anchor and release runs on soil. About 1 hour.

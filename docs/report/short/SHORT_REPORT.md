@@ -1,7 +1,7 @@
 # What gets a small stuck robot out of sand?
 
 <!-- DECIDE (any): the line under the title says nothing was tried. What was tried, on which day, in how many gardens and sandboxes? -->
-*A project about an anchor that a robot can throw, and about finding out where our own sums were wrong. December 2026. Two plastic darts were printed, the parts of one were tried for fit. Nothing has been tried in soil or sand yet. The pictures are made by a computer.*
+*A project about an anchor that a robot can throw, and about finding out where our own sums were wrong. December 2026. Two plastic darts were printed, the parts of one were tried for fit. Nothing has been tried in soil or sand yet. The pictures are made by a computer. An AI tool (Claude) made most drawings, the sums and this text. No expert has checked them.*
 
 Sand is a trap for wheels. A car driver who is stuck gets out, hammers something into the ground, hooks a rope to it and winds the car free. A robot on Mars has nobody who can get out. In 2009 the Mars robot Spirit broke into soft sand and never left it. Its twin Opportunity needed more than five weeks to climb out of one small dune.
 

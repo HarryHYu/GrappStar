@@ -172,7 +172,7 @@ P("Garden form. Print it twice, one for each morning", """
 <p>Day two, stick in the screw's hole, round [[eleven]]: no. ~37~ <i></i> kg &nbsp; round [[r12]]: no. ~38~ <i></i> kg</p>
 """ + FIELD + """<h2>The evening, about [[evening]] minutes</h2>
 <ol><li><b>Cut the strip off.</b> Somebody who was <b>not</b> there and does <b>not</b> see this form reads the films: highest kg in the first [[first5]] cm after ~0.0~.
-<li>Only then copy the kilos to the same slip numbers, not into void rounds. A round with j, s or x is not whole. Nothing else is taken out. <b>Two people check the kilos by slip number.</b> Photo of form and strip into the chat.</ol>
+<li>Only then copy the kilos to the same slip numbers, not into void rounds. A round with j, s or x is not whole. Nothing else is taken out. <b>One reads the strip aloud, one looks at the form.</b> Photo of form and strip into the chat.</ol>
 <p><b>The answer comes after [[nofive]] rounds, not earlier. At least [[need]] of them whole.</b> The chat says: finished, stop, or up to [[more]] more rounds.</p>
 <div style="clear:both;border-top:1.4pt dashed #000;margin-top:1.5mm;padding-top:1mm"><p><b>Strip for the reader. Day one / day two</b> (circle it: left or right number). Not film P. Ruler: always the same edge of the scale. Circle: ok / j = jerk, the ruler jumps / s = stone, it stops hard, the number shoots up / x = scale dark, cord slipped. No film: empty line.</p>
 <table class="form rd"><tr>""" + "<tr>".join("".join(f"<td>{RD[r + 7 * c]} <i></i> kg ok j s x" for c in range(4)) for r in range(7)) + """</table></div>""", "sheet Garden_pull in First_week.zip")

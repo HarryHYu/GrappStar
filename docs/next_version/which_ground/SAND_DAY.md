@@ -7,7 +7,7 @@ Two versions. **Do the short one, on two mornings. The long one is for another d
 | | What | Pulls | Time, guessed |
 |---|---|---|---|
 | **Morning 1** | only the cart: locked, free, turned | 6 rounds of 3 = 18 | 3 to 3.5 hours |
-| **Morning 2** | the scoop, and the locked cart once in every round as yardstick. Then the hand winch, if it is printed | 5 rounds of 2 = 10, then 5 tries | 3 to 3.5 hours |
+| **Morning 2** | the scoop, and the locked cart once in every round as yardstick. Then the ribs, if the rings are printed | 5 rounds of 2 = 10, then 5 pairs of short drives | up to 4.5 hours |
 
 > **Changed on 24 December 2026, before any pull:** one morning became two. **Why the locked cart comes again on morning 2:** the scoop is compared with the cart round by round, in the same sand. Another day has other sand.
 
@@ -18,7 +18,7 @@ Two versions. **Do the short one, on two mornings. The long one is for another d
 
 > **Added on 23 December 2026, before any pull: wheels TURNED by a helper.** A rover drives its wheels. Freely turning ones judge it too hard: they put it on the right side of the door in only 63 of 100 cases, turned ones in 89 (our guesses).
 
-**The plan of the day** (packing list, times, who does what): [SAND_DAY_PLAN.pdf](../test_days/SAND_DAY_PLAN.pdf). This page explains the test. **One plan since 24 December:** page 2 of the wheel test (blocked and turning, 8 rounds, the same 5 kg cart) asked the same as these pulls and is gone. The hand winch ([WINCH_RESCUE](../winch_rescue/WINCH_RESCUE.pdf)) comes on morning 2, after the scoop, also when no scoop is printed.
+**The plan of the day** (packing list, times, who does what): [SAND_DAY_PLAN.pdf](../test_days/SAND_DAY_PLAN.pdf). This page explains the test. **One plan since 24 December:** page 2 of the wheel test (blocked and turning, 8 rounds, the same 5 kg cart) asked the same as these pulls and is gone. On morning 2, after the scoop, come [ribs on the wheels](../wheels_first/rib_ring/RIB_RING.pdf), also when no scoop is printed. They took the place of the [hand winch](../winch_rescue/WINCH_RESCUE.pdf) on 24 December, before any pull. The winch is for another day.
 
 **Two questions, in loose dry sand:**
 1. **How much easier does a stuck 5 kg cart come out when its wheels can turn?** This is the most useful question of the morning.
@@ -26,7 +26,9 @@ Two versions. **Do the short one, on two mornings. The long one is for another d
 
 > **Corrected on 24 December, before any pull.** The first version said that the cart needs 3.1 / 4.1 / 6.6 kg (wheels of 5 / 10 / 15 cm). **Withdrawn:** it rested on one car pulled out with a jerk. A laboratory dragged one locked wheel through dry sand and needed 0.84 to 0.97 times its weight [measured, paper](https://link.springer.com/article/10.1186/s40648-020-00183-0). So a cart with locked wheels needs more than I said, and it must be dragged further than 5 cm.
 
-**Print one piece:** `../one_scoop/middle_scoop_PLA.3mf`, 4.4 hours, **119 g**, about 140 g with coins. File both front edges and the 10 mm wide tip thin, from below, to 0.3 mm: as thin as three sheets of paper. Take off only blobs from the middle rib, do not make it thinner: it carries the nose. Tape on 10 g of coins near the nose and 5 g on each side of the line end. **Does Bambu Studio say about 71 g? Then it is the old file. Do not print it:** its arm breaks when the cord pulls from the side (calculated by its team). The strong one is the file in that folder now. The `quick_scoop` (27 g) is only for the drop test, not for this.
+**First the small one: `../scoop_edge/small_scoop_sharp_PLA.3mf`, 42 minutes. Ten drops from 30 cm into salt or dry sand, [one page](../which_way/DOES_IT_DIG_IN.pdf). 8 of 10 bite, or as that page says: then the big one.**
+
+**The big one:** `../scoop_edge/middle_scoop_sharp_PLA.3mf`, 4.4 hours, **118 g**, about 140 g with coins. Its edge should come out thin enough, about 0.32 mm: no filing, only knock off the blobs, five light strokes on each side. Check: about as thick as [three sheets of paper](../scoop_edge/EDGE.md). Do not make the middle rib thinner: it carries the nose. (Changed on 24 December: before, this was the file `middle_scoop_PLA.3mf`, and you had to file.) Tape on 10 g of coins near the nose and 5 g on each side of the line end. **Does Bambu Studio say about 71 g? Then it is the old file. Do not print it:** its arm breaks when the cord pulls from the side (calculated by its team). The strong one is the file in that folder now. The `quick_scoop` (27 g) is only for the question how a scoop lands, not for this.
 
 **The cart comes from the house:**
 
@@ -125,10 +127,10 @@ Two versions. **Do the short one, on two mornings. The long one is for another d
 
 | File | Settings | Time |
 |---|---|---|
-| `../one_scoop/middle_scoop_PLA.3mf`, the one scoop, the same as on page one | as it is, no supports | 4.4 h, 119 g |
+| `../scoop_edge/middle_scoop_sharp_PLA.3mf`, the one scoop, the same as on page one | as it is, no supports | 4.4 h, 118 g |
 | `stl/sand_day_plate.stl`: two cart sides and the flat plough | PLA, 0.28 mm layers, 3 walls, 10 % grid, brim 3 mm, no supports. Do not turn it | about 3.3 h, 142 g |
 
-Times are from slicing programs. The second is scaled from another program, at worst 4.4 h. File both front edges of the scoop thin. Tape on 10 g of coins near the nose and 5 g on each side of the line end.
+Times are from slicing programs. The second is scaled from another program, at worst 4.4 h. Knock the blobs off the scoop's front edges. Tape on 10 g of coins near the nose and 5 g on each side of the line end.
 
 **The cart:** lay a board or a flat box (about 25 x 30 cm) on the two sides, 20 cm apart. Tie cord through the three holes in each beam and round the board, tight. The wheels are fixed on purpose: a stuck rover with its motors off does not roll. ![The cart](img/cart.png)
 

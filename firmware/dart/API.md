@@ -1,4 +1,4 @@
-# KEDGE dart HTTP API (contract C2, firmware kedge-dart-v5.0, dart v37)
+# KEDGE dart HTTP API (contract C2, firmware kedge-dart-v5.1, dart v37)
 
 In one paragraph: the dart has three motor channels: the pods (`deploy`), the righting leg (`kick`, the name of an older
 part that used the same channel) and the drills. There is no foot: `motors.foot` is always 0 and keys `4` / `$` are
@@ -46,7 +46,7 @@ in `/status`). To line it up with the Jetson clock, read `t_ms` from `/status`.
 JSON, always 200. Example (written by the host test to `test/out/status_anchoring.json`):
 
 ```json
-{"fw":"kedge-dart-v5.0","t_ms":5535,"phase":"ANCHORING","fault":null,"rail_V":7.60,"current_mA":24,"peak_mA":24,
+{"fw":"kedge-dart-v5.1","t_ms":5535,"phase":"ANCHORING","fault":null,"rail_V":7.60,"current_mA":24,"peak_mA":24,
  "speed":255,"motors":{"deploy":1,"kick":0,"drills":0,"foot":0},"seq":"deploy + drills","armed":false,
  "auto_on_landing":true,"landed":true,"roll":1.5,"pitch":-3.2,"accel_g":1.01,"peak_g":8.00,"ina_ok":true,"imu_ok":true,
  "t_launch_ms":3000,"t_land_ms":4010,"log_frozen":false,"reset":"poweron","arms_on_stops":false,"warnings":[],"video":true,"batt":"ok",
@@ -417,6 +417,13 @@ dart goes from `FLIGHT` straight to `ANCHORING`. A client waiting for `ANCHORED`
   foul the tether, and the landing detector starts the sequence itself on landing. If detection fails, the 15 s timeout
   ends FLIGHT, and `/stop` ends it at once.
 - Manual keys and `/release` are refused during FLIGHT for the same reason.
+
+## Changes from v5.0 to v5.1 (24 Dec 2026, for client authors)
+
+- `fw` is `kedge-dart-v5.1`. One new status field, `link_stopped` (string or null).
+- A sequence started by `/auto` or `/release` (or the keys `a`, `r`) over WiFi needs to be asked for at least every 3 s, any request will do
+  (`/status` is enough). Else the motors stop, `seq` is `aborted`, `link_stopped` names the step, and `/auto` or `/release` goes on. A one-shot
+  client that sends `/auto` and then nothing gets 3 s of motor. Not affected: the anchor on landing, the USB console, manual keys.
 
 ## Changes from v4.9 to v5.0 (24 Dec 2026, for client authors)
 

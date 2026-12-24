@@ -396,7 +396,7 @@ ok:   after a pod roll from 30 deg the pods hold the tail up: not read as a slop
 ok:   after a pod roll from 90 deg the pods hold the tail up: not read as a slope, the drills go on until it is down (49 mm in)
 
 == v4.3 (dart v34): righting first, then pods + drills; no foot, no kick
-ok:   fw version kedge-dart-v5.0
+ok:   fw version kedge-dart-v5.1
 ok:   righting uses the study sim's policy numbers: belly down under 15 deg, 6 moves, flip until under 60 deg + 0.6 s, pods roll to under 10 deg
 ok:   belly up: /auto starts a leg flip (seq 'righting: leg out')
        1705 ms  righting 1: leg flip (tilt 175 deg)
@@ -543,7 +543,17 @@ ok:   6.9 V: arming with auto refused (7.0)
 ok:   ...log-only arm allowed
 ok:   6.5 V: /auto refused, video off
 ok:   ...release runs
+
+== v5.1: a STOP must be able to reach a running step (the WiFi is away)
+     13 steps cut off, slowest stop 3005 ms after the last word
+ok:   link away in every step: motors off within 3 s of the last word, none later
+ok:   ...nothing moves by itself after it, and AUTO / RELEASE goes on when asked
+ok:   a step from the USB console or the landing runs on without WiFi
+ok:   asked every 0.4 s: no stop
+ok:   gaps of 2.9 s: no stop
+ok:   3 s of silence: stopped, and the status says in which step
+ok:   STOP clears the note
 longest event: "auto: anchored, but the tail is up (28 deg): drills not all in"
 ok:   every event line fits the sketch's queue (63 characters)
 
-456 checks, ALL PASS
+463 checks, ALL PASS

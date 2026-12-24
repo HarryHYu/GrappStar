@@ -15,7 +15,7 @@ top = f"""<h1>The black roll: dry it, then keep it dry</h1><p>Wet black plastic 
 bot = f"""<h1>Black dart: these pulls come before the first shot</h1><p>In this order. <b>One gives way? Good that it was here. Stop, photo, dry the roll, print that part again,</b> and start at 1. Glasses on, an adult is there, nobody in line with the rope.</p>
 <table><tr><th></th><th style="width:20%">What</th><th>How</th><th style="width:31%">Good</th></tr>
 {row(B, "<b>1 Small black piece</b>", "peel and snap it by hand, gloves on", "nothing opens between the layers")}
-{row(B, "<b>2 Each drill</b>, before it goes on the dart", "arm in a vice, bucket on a string 78 mm from the hinge. Ten times 2 kg, then ten times 3.8 kg, bucket weighed, just above the floor", "no white line at the ring")}
+{row(B, "<b>2 Drills</b>, before they go on the dart. Only with a second set printed", "arm in a vice, bucket on a string 78 mm from the hinge. Bucket and water together <b>2 kg</b>, ten times, just above the floor. Never more", "no white line round the drill's sleeve. Look most at 17 mm from its open end")}
 {row(B, "<b>3 Leg</b>", "leg half way up by its motor, power off. Dart on its tail, 250 ml bottle on the leg's end, 10 seconds. Then dart nose down, the same. Never more weight", "slots at the hinge stay closed, no creak, leg comes back")}
 {row(B, "<b>4 Rope</b>", "luggage scale 30 cm behind the tail, towel over the rope. Somebody holds the body. Pull straight back, slowly, to <b>8 kg</b>, 5 seconds. Never more", "no creak. Rope slack again, then look through the small window: nothing white at the post")}</table>
 <p>Date ____________ &nbsp; Black parts printed on ____________ &nbsp; Roll dried on ____________</p>

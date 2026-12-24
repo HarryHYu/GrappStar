@@ -17,3 +17,8 @@ def test_the_garden_program_gives_the_same_range():
         assert ("ratio" in c) == (n[g] >= E.NEED) == (A.early(P) == "")
         if "ratio" in c: seen.add(c["rounds"]); assert np.allclose(np.log([c["low"], c["ratio"], c["high"]]), [lo[g], m[g], hi[g]], atol=2e-3)
     assert {8, 9, 10, 11} <= seen
+def test_the_verdict_of_the_real_program_is_true():
+    """known truth, clean and with mishaps: a false sentence in at most 5 of 100, and the numbers printed in README.md"""
+    import whole_way as W
+    for rough, right in ((False, 45), (True, 28)): v = W.play(1., 1.21, .28, rough, 1500, 4); assert v[0] < 6 and abs(v[3] - right) < 5, v
+    for st, sm in ((1 / 1.4, 1 / 1.4 * 1.21), (1.4, 1.4 * 1.21)): assert W.play(st, sm, .28, True, 600, 4)[0] < 1.5

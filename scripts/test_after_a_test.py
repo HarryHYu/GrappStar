@@ -274,3 +274,25 @@ def test_the_push_goes_half_way(tmp_path):
     o = look(tmp_path, beach(T=[2.2] * 6, cart_and_load_kg="5.1", helper_push_kg="0.7")); assert said(o) == "too close"        # 2.9, and the cart is not exactly 5 kg
     o = look(tmp_path, beach().replace("# dry run D and S kg: ", "# dry run D and S kg: 1.8 1.5")); assert "measure again" in o and "GUESSED, not measured" in o
     o = look(tmp_path, beach(helper_push_kg="1.1").replace("# dry run D and S kg: ", "# dry run D and S kg: 1.5 1,8")); assert "helper's push of 0.8 kg" in o and "The page says 1.1" in o
+def test_push_on_page_sheet_and_program():
+    """one rule in three places. The table of thin page 11 is looked at from the day on which it prints the halved number"""
+    sheet = open(REAL + "/docs/next_version/which_ground/SAND_DAY.md").read(); assert "4 x (S - D) / D" in sheet and "add 0.7, divide by 2, once" in sheet
+    sys.path.insert(0, REAL + "/docs/build/thin"); import pages
+    b = pages.PAGES[10]["body"]; t = b[b.index("S minus D<th>"):]; t = t[:t.index("</table>")]; D = [float(x) for x in re.findall(r"<th>D ~([\d.]+)~", t)]; rows = [(float(x), [float(v) for v in re.findall(r">~([\d.]+)~", c)]) for x, c in re.findall(r"<tr><th>~([\d.]+)~((?:<td[^>]*>~[\d.]+~)+)", t)]; assert len(D) > 4 and len(rows) > 4
+    if rows[0][1][0] == 0: pytest.skip("thin page 11 still prints the plain 4 x (S - D) / D: type D and S")
+    for x, v in rows:
+        for d, w in zip(D, v): assert abs(X.halfway(4 * x / d) - w) < .101 and abs((4 * x / d + .7) / 2 - w) < .051, (x, d, w)
+def test_the_letter_is_ready_or_says_why_not(tmp_path):
+    """each line of the letter: ready to copy, or NOT READY in front with the reason"""
+    def lines(t): o = look(tmp_path, t); return [l[2:] for l in o[o.index("NUMBERS FOR THE LETTER"):].split("\n\n")[0].splitlines()[1:]]
+    cut = lambda t, r: "\n".join(l for l in t.splitlines() if not any(l.startswith(f"dry sand,{q},") for q in r)) + "\n"; bad = lambda L: [l.startswith("NOT READY") for l in L]
+    L = lines(beach()); assert bad(L) == [False] * 5 and L[0] == "Cart with its load: 5.1 kg." and L[1].startswith("Locked wheels: 5.3 kg, 1.04 times its weight. Measured, 6 pulls") and "push of 0.8 kg" in L[3] and "locked wheels needed 1.8 times as much pull as free wheels: more in 6 of 6 rounds" in L[4]
+    assert bad(lines(beach(helper_push_kg="0.7 guess"))) == [False] * 3 + [True, False] and bad(lines(beach(helper_push_kg="1.2"))) == [False] * 3 + [True, False]
+    assert bad(lines(beach(two_litres_showed=""))) == [False, True, True, True, False]        # kilos or pounds? The ratio does not mind
+    L = lines(beach(cart_and_load_kg="")); assert bad(L) == [True] * 4 + [False] and "times its weight" not in L[1]
+    assert bad(lines(beach(dry_and_loose_down_to_cm=""))) == [False] + [True] * 4
+    for t in (cut(beach(), [5, 6]), "# no more rounds\n" + cut(beach(), [5, 6]), beach(dry_and_loose_down_to_cm="5")): L = lines(t); assert len(L) == 1 and L[0].startswith("NOT READY") and not re.search(r"\d kg", L[0])
+    assert "turned wheels were not pulled" in " ".join(lines("\n".join(l for l in beach().splitlines() if "cart turned" not in l) + "\n"))
+    t = beach()
+    for a in ("5.4", "4.7", "5.6"): t = t.replace(f"cart locked,{a},,out", "cart locked,15,,limit", 1)
+    L = lines(t); assert L[1].startswith("NOT READY") and "at least" in L[1]

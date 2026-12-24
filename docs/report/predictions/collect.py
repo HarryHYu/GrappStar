@@ -176,6 +176,13 @@ for id, q, m, u, b, l, h, c, sn, good, err, n in (
     ("dark", "Only the monitor gives light: how many of 3 pushes come out as good as with the lamp?", "pushes", "of 3", 0, 0, 1, 65, "0 of 3 (0 to 1)", "more", 0, 3),
     ("still", "Webcam not touched for 10 s: how far does the program say?", "bigger one of 2", "cm", .3, 0, 1, 70, "not more than 0.3 cm (0 to 1)", "less", .1, 2)):
     add(f"EYE-{id}", ES, "1", q, m, u, b, l, h, c, "drawn pushes" if id not in ("cloth", "table", "carpet", "dark") else "judgement, drawn floors are too easy", ET, sn, good, "sheet", err, n)
+SV, SS = "docs/build/SLIP_EVENING.pdf", "SLIP_EVENING"; ds = "drawn runs, made wider"
+add("SLIP-free", SS, "1", "Broomstick turns 8 times, the cart may roll: how much slip does the webcam program say?", "middle of 3 runs", "%", 0, -12, 12, 60, ds, SV, "middle slip 0 % (-12 to 12)", "neither", "sheet", 1, 3)
+add("SLIP-held", SS, "1", "The stick turns, the cart is held by a stop: in how many of 3 runs does it say STUCK?", "runs", "of 3", 3, 2, 3, 80, ds, SV, "says STUCK in 3 of 3 (2 to 3)", "more", "sheet", 0, 3)
+add("SLIP-turns", SS, "1", "The cart bumps into the stop on the way: how many turns until the word STUCK?", "middle of 3 runs, from the film", "turns", 1.5, 1, 2.5, 60, ds, SV, "STUCK 1.5 turns after the bump (1 to 2.5)", "less", "sheet", .25, 3)
+add("SLIP-ruler", SS, "1", "Way of the cart by webcam and by ruler: biggest difference in six runs, rounds 1 and 3?", "biggest of 6", "cm", 3, 1, 6, 55, ds, SV, "at most 3 cm (1 to 6)", "less", "sheet", .1, 6)
+for k, nm, b, l, h, c in (("carpet", "carpet", 208, 180, 240, 55), ("lawn", "short lawn, no wind", 210, 160, 260, 50), ("sand", "sand", 210, 170, 250, 50)):
+    add(f"EYECART-{k}", "EYE_MEANS", "1", f"Webcam on a small cart, pulled 200 cm over {nm}: how far does the program say?", "middle of 3 pulls", "cm", b, l, h, c, "judgement: real videos of another robot read 4 to 19 % too much", "docs/build/EYE_MEANS.pdf", f"middle {b} cm ({l} to {h})", "neither", "sheet", 1, 3)
 # ================================================================================================
 @functools.lru_cache(None)
 def text(f):

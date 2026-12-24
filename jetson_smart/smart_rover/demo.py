@@ -448,7 +448,12 @@ def main(argv=None, show="demo"):
         p.add_argument("--read", nargs="+", metavar="FILE", help="read notes of earlier walks, no camera needed")
         p.add_argument("--speed", type=float, default=.2, help="walking speed, m/s")
         p.add_argument("--quiet", action="store_true", help="no clicks from the speaker")
+    if show == "ruler":
+        p.add_argument("--read", nargs="*", metavar="FILE", help="read the tables of the last day, or these files. No camera needed")
     a = p.parse_args(argv)
+    if show == "ruler" and a.read is not None:
+        from . import eye_read
+        return eye_read.main(a.read)
     if is_watch and not .02 <= a.speed <= 1:
         print("--speed must be 0.02 to 1 (metres each second).")
         return 2
@@ -481,7 +486,8 @@ def main(argv=None, show="demo"):
         if demo.log.problem:
             print(demo.log.problem)
     else:
-        demo, tick = {"rescue": Rescue, "probe": ProbeShow}.get(show, Demo)(a.height, a.pitch), None
+        from .ruler import Ruler
+        demo, tick = {"rescue": Rescue, "probe": ProbeShow, "ruler": Ruler}.get(show, Demo)(a.height, a.pitch), None
     src, last, t0, film, said = Source(a.camera), 0, time.monotonic(), None, ""
     win = None
     fresh = time.monotonic()
@@ -494,7 +500,7 @@ def main(argv=None, show="demo"):
                 last, fresh = n, time.monotonic()
                 screen = demo.step(img, t)
                 if src.note:
-                    words(screen, src.note, 30, 50 if show in ("demo", "watch") else 130, 28, (0, 225, 255))
+                    words(screen, src.note, 30, 50 if show in ("demo", "watch", "ruler") else 130, 28, (0, 225, 255))
                 word = demo.word
             elif src.state == "ended":
                 break
@@ -531,7 +537,9 @@ def main(argv=None, show="demo"):
                 demo.key("again")
             if k == ord("s"):
                 demo.key("stop")
-            if k in (ord("1"), ord("2"), ord("3")):
+            if k == ord("u"):
+                demo.key("undo")
+            if ord("1") <= k <= ord("8"):
                 demo.key(chr(k))
             if tick is not None and time.monotonic() - t0 > 2 and not tick.playing():
                 print("No sound comes out. Walk by the yellow dot on the screen: one blink = one second.")

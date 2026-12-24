@@ -1,6 +1,6 @@
 # What gets a small stuck robot out of sand?
 
-*A project about an anchor that a robot can throw, and about finding out where our own sums were wrong. December 2026. Two plastic darts were printed, one is put together. Nothing has been tried in soil or sand yet. The pictures are made by a computer.*
+*A project about an anchor that a robot can throw, and about finding out where our own sums were wrong. December 2026. Two plastic darts were printed, the parts of one were tried for fit. Nothing has been tried in soil or sand yet. The pictures are made by a computer.*
 
 Sand is a trap for wheels. A car driver who is stuck gets out, hammers something into the ground, hooks a rope to it and winds the car free. A robot on Mars has nobody who can get out. In 2009 the Mars robot Spirit broke into soft sand and never left it. Its twin Opportunity needed more than five weeks to climb out of one small dune.
 
@@ -14,7 +14,7 @@ The anchor looks like a small torpedo, 16 centimetres long, about as long as a p
 
 ![The dart, folded as it flies. The orange screws are the drills. A computer picture.](pic_dart.jpg "right")
 
-All of it is made to come out of a hobby 3D printer. A first plastic dart was really printed and put together. It showed nine faults that no computer had seen: a motor sat loose, small tabs broke off, there was no room for the wires. The next version is printed too. The launcher is only a drawing.
+All of it is made to come out of a hobby 3D printer. A first plastic dart was really printed, and its parts were tried for fit. It showed nine faults that no computer had seen: a motor sat loose, small tabs broke off, there was no room for the wires. The next version is printed too. The launcher is only a drawing.
 
 Is it a good idea? On paper it looked like one. Then we began to check, and our own sums took it apart, piece by piece.
 
@@ -24,7 +24,7 @@ Is it a good idea? On paper it looked like one. Then we began to check, and our 
 
 *Forces here are in newtons (N). Ten newtons is about the weight of a litre of water in your hand.*
 
-**1. The number that came out was the number we had put in.** For weeks a computer model said that the dart holds 49 N in garden soil. That sounded good, and it stood in many of our texts. Then somebody asked where the 49 came from. We opened the model and searched. There it was: a line that said that each drill can hold 25 N. Two drills make 50 N, a little less because the body drags on the ground. The model had not found out anything. It had only given back what was typed into it. Worked out again from the soil itself, it is about 38 N in settled garden soil, and only about 6 N in dry sand, and that only if the drills get all the way in. That is the weight of three big apples, for an anchor that was meant for sand.
+**1. The number that came out was the number we had put in.** For weeks a computer model said that the dart holds 49 N in garden soil. That sounded good, and it stood in many of our texts. Then somebody asked where the 49 came from. We opened the model and searched. There it was: a line that said that each drill can hold 25 N. Two drills make 50 N, a little less because the body drags on the ground. The model had not found out anything. It had only given back what was typed into it. Worked out again from the soil itself, it is about 38 N in settled garden soil, and only about 6 N in dry sand, and that only if the drills get all the way in. By our newest sum they mostly will not. That is the weight of three big apples, for an anchor that was meant for sand.
 
 **2. Our rule broke the maker's limit.** The maker of our springs gives two limits: pull no further than 302 millimetres, and no harder than 38.4 N. Our own rule for the spring gave 44.8 N at 302 millimetres. So our rule was wrong. We had never put the one number into the other. With the right rule the three springs should store 14.8 joules, not 18.1, and the dart should fly 4.8 metres, not 5.8. One line of school maths took a metre away from us.
 

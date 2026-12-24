@@ -11,6 +11,7 @@
 | Can a second rover be the anchor? | [TWO_ROVERS.md](TWO_ROVERS.md) |
 | Is a stake set by hand before the drive enough? | [STAKE.md](STAKE.md) |
 | What must the tests answer? | [what only tests can say](WHAT_THE_TESTS_MUST_ANSWER.md) |
+| Garden or sand first? What does it cost the paper? | [SAND_FIRST.md](SAND_FIRST.md) |
 | How many hours does the plan cost until 15 January? | [PLAN_HOURS.md](PLAN_HOURS.md) |
 | Which planned test decides something, and which can be left out? | [WHAT_IS_EACH_TEST_WORTH.md](WHAT_IS_EACH_TEST_WORTH.md) |
 | What would change the answer "build none"? | [WHAT_WOULD_CHANGE_THE_ANSWER.md](WHAT_WOULD_CHANGE_THE_ANSWER.md) |

@@ -17,12 +17,12 @@
 | 2 to 7 Jan: write | 3 | 3 |
 | 3 to 5 Jan: film, cut, online. Only Diamond: the short film | 5 | 3 |
 | 6, 7 Jan: Conrad, go or no go, hand in | 3 | 0 |
-| Sand, the evening before and the morning (pages 11, 12) | 5.5 | 5.5 |
+| Sand, the evening before and the morning, 8 pulls (pages 11, 12) | 4.75 | 4.75 |
 | Starting and cleaning about ten prints | 1.5 | 1.5 |
 | Until the end: Diamond, last text and hand in | 4 | 4 |
-| **Together, about** | **45** | **38** |
+| **Together, about** | **44** | **38** |
 | with the second sand morning | not in the plan | 42 |
-| if the garden is left out | 36 | 30 |
+| if the garden is left out | 35 | 29 |
 <!--end-->
 - **What is not in it any more** since 24 December: the nail (0.75 hours), the salt lines A and C (about 1 hour), three pulls with free wheels in the sand (about 0.5). The ten more tries at door HALF are there only if you like (up to 1). Which test decides what: [WHAT_IS_EACH_TEST_WORTH](WHAT_IS_EACH_TEST_WORTH.md).
 - **The hard days** are 2 to 7 January if you hand in for both: 16 hours in six days. Only Diamond spreads 11 of them over two weeks.

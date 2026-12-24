@@ -63,7 +63,7 @@ Made by `docs/build/test_same_numbers.py` from its list. **Change nothing here b
 | Stop: thick stick in a screw hole | **15 kg** | PULL_FORM.pdf, core.js |
 | Morning with the two pulls in a screw hole, and short afternoon together | **58 pulls** | PLAN_NO.md, THREE_DOORS.pdf |
 | Pulls with the dart and with the plough in each soil | **10** | T2_pull_out.md, DART_PULLTEST.md, enter_words.js, GrappStar_Report.md |
-| Sand test, short, morning 1: rounds, pulls | **6 / 18** | SAND_DAY.md |
+| Sand test, short, morning 1: rounds, pulls | **6 / 8** | SAND_DAY.md, SAND_DAY_PLAN.md |
 | Garden plate at 15 % inside: hours, weight | **4 / 132 h, g** | GARDEN_PULL_TEST.md, GARDEN_PULL_TEST.pdf, ONE_MORNING.md |
 | Plate of the one scoop: hours, weight | **4.4 / 118 h, g** | one_scoop/TEST_SHEET.pdf, SAND_DAY.md, ONE_SCOOP.md, PLAN_HALF.md, PLAN_NO.md |
 | Small scoop for the drops: weight | **27 g** | one_scoop/TEST_SHEET.pdf, ONE_SCOOP.md, SAND_DAY.md |

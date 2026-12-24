@@ -22,7 +22,7 @@ Changes = of 100 imagined months, in so many we would do something else after th
 | Small red screw | sheet Small_screw | 73 | Which machine? None | 17 | 0.14 |
 | Dry run with the sticks | 11 | 45 | The word on page 12, against writing 0.7 | 10 | 0.14 |
 | Big scoop, sand morning 2 | sand sheet | 240 | Which machine? None | 53 | 0.13 |
-| **Stuck cart, sand morning 1** | 11, 12 | 330 | Which machine? None | **59** | 0.11 |
+| **Stuck cart, sand morning 1** (8 pulls) | 11, 12 | 285 | Which machine? None | **59** | 0.13 |
 | Ribs on the cart | sand sheet | 60 | Ribs on real wheels? Yes | 10 | 0.10 |
 | Broomstick evening | sheet Slip_evening | 120 | Show it in a film? Yes | 20 G | 0.10 |
 | Springs with water bottles | sheet T8 | 75 | Throw one spring away? No | 5 G | 0.04 |
@@ -65,7 +65,7 @@ By decisions it stands nearly last: 9 hours, 19 changes, and it says nothing abo
 
 - Half a garden gives no answer. It is both mornings or none ([LESS](after_the_drill_test/LESS.md)).
 - Conrad: our own go or no go list asks for two real tests. Drill and small screw would be two.
-- If one free morning is left for garden or sand, the sand decides more.
+- The sand decides more, so it goes first where it is allowed: [SAND_FIRST](SAND_FIRST.md).
 
 What do you want to be able to say on 15 January?
 

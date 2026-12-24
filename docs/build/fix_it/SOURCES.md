@@ -1639,7 +1639,7 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `sp_rain` | Answer: Stop at once. Do this round again another day | docs/next_version/test_days/GARDEN_DAY.md:70 | **Stop at once, also in the middle of a round:** in a thunderstorm or rain |
 |  |  | docs/next_version/test_days/GARDEN_DAY.md:72 | do the whole round again with a new number. **Both rounds go to the reader.** |
 |  |  | docs/next_version/test_days/GARDEN_DAY.md:3 | one sheet each day |
-|  |  | docs/next_version/test_days/GARDEN_DAY.md:46 | Day two: the patch beside it. |
+|  |  | docs/next_version/test_days/GARDEN_DAY.md:46 | Day two: 4 new rows behind the old ones |
 | `st_salt` | Answer: Stir it down to the bottom before every pull | docs/next_version/table_test/TABLE_TEST_SHEET.pdf page 1 | stir with the fork down to the bottom, smooth it with the ruler, do not press or shake |
 |  |  | docs/next_version/table_test/TABLE_TEST_SHEET.pdf page 1 | dry salt can stick together in damp air |
 |  |  | docs/next_version/table_test/TABLE_TEST_SHEET.pdf page 1 | Dry sand: guesses times 1.2. Sugar: times 0.77. |

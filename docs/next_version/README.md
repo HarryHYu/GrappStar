@@ -39,6 +39,8 @@ States: *idea* = text and sums. *Drawn* = the shape exists. *Printable* = a prin
 | Which light anchor for dry sand? | [ONE_SCOOP](one_scoop/ONE_SCOOP.md), sheet [TEST_SHEET](one_scoop/TEST_SHEET.pdf) | printable, 1.4 h small, 4.4 h big | print and test only with dry sand in reach (envelope 2) |
 | Does a small scoop dig in at all? | [TABLE_TEST in table_test](table_test/TABLE_TEST.md), one page: [TABLE_TEST_SHEET](table_test/TABLE_TEST_SHEET.pdf). Indoors, in a tin of salt | printable, 1.4 h | **print and test before the big scoop,** only with dry sand in reach (envelope 2). Its result can say "do not print the big one" |
 | How much pull does a stuck cart need, and does the scoop beat it? | [SAND_DAY](which_ground/SAND_DAY.md), page 1 | printable (the same scoop) | test only with dry sand in reach (envelope 2) |
+| What to do in the evening after the sand? | [SAND_EVENING](which_ground/SAND_EVENING.md) | half a page, about 25 minutes (a guess) | do it on the evening of sand morning 1 |
+| What would somebody from field robotics ask back after 18 pulls? | [ASKED_BACK](which_ground/ASKED_BACK.md) | ten questions with the gaps, nobody was asked | read it before showing the result |
 | After how many turns can a rover not back out any more? | [POINT_OF_NO_RETURN](who_gets_stuck/point_of_no_return/POINT_OF_NO_RETURN.md), sheet [TURN_TEST](who_gets_stuck/point_of_no_return/TURN_TEST.pdf) | needs a cart and dry sand | nothing yet |
 | Can a rover get out with its own wheels? | [OWN_WHEELS](who_gets_stuck/own_wheels/OWN_WHEELS.md) | sums, and a 30 minute test | nothing yet |
 | Can the scoop be laid by hand before a crossing? | [USE_THE_SCOOP](use_the_scoop/USE_THE_SCOOP.md) | calculated | nothing yet |
@@ -52,6 +54,8 @@ States: *idea* = text and sums. *Drawn* = the shape exists. *Printable* = a prin
 | No toy cart at home for the sand test? | [BUILD_SHEET](test_cart/BUILD_SHEET.md), numbers in its [README](test_cart/README.md), in your hands: [HANDS](test_cart/HANDS.md) | printable, 8 h | print only if the sand day is fixed and no cart is there |
 | In which order do the test mornings give an answer most often? | [JANUARY](which_way/JANUARY.md), one page | played 1,000 times, chances guessed | follows the calendar, sand early if the days are free |
 | Where do rovers get stuck, how much pull? | [WHICH_GROUND](which_ground/WHICH_GROUND.md), checked in [PULL_SECOND_OPINION](which_ground/PULL_SECOND_OPINION.md) | sums and sources | nothing |
+| Can a sum say the pull when the wheels turn? No, it failed its exam | [turning_sum](which_ground/turning_sum/README.md) | sums and sources | nothing |
+| Will the pull with turned wheels give the right answer? | [TURNED_DECIDES](which_ground/TURNED_DECIDES.md) | played 20,000 times, guesses | a proposal: half way for the helper's push |
 | Smaller scoops, scoops that may land? | [SMALLEST](one_scoop/SMALLEST.md), [NOSE](one_scoop/NOSE.md) | printable | nothing yet |
 | Does the scoop dig in, grain by grain? | [SCOOP_GRAINS](scoop_grains/SCOOP_GRAINS.md) | sum failed its check, stopped before our scoop | nothing: the pull on sand morning 2 decides |
 | My small rover may get stuck. What should I do? | [DECIDE](which_way/DECIDE.md), one page with seven questions: [PDF](which_way/DECIDE.pdf) | ready, calculated and guessed | read it once. It says which test would change which answer |

@@ -58,11 +58,11 @@ By everything we know today, in this order:
 1. **Good wheels.** By our sums a robot of 3 kilograms on ribbed wheels, 15 centimetres high and 5 wide, needs help in at most about 1 of 100 crossings of dry sand, on narrow, smooth ones in about half. Ribs do much of it, but it takes many: tests by others show that 6 bring little and 24 a lot.
 2. **Stop early.** By our sums it can be too late after a tenth of a turn of its wheels, or after a few. We tried our camera warning on other people's films: it came in time in 1 of 8 cases at best.
 3. **A person,** wherever a person can walk. Nothing we drew beats that.
-4. **Slowly turning wheels and a light pull together.** The pull could come from a scoop, a small shovel that digs itself in. One of 104 grams can be thrown. By our sums it holds about 30 N, but only if so light a blade digs in at all. Nobody knows that yet.
+4. **Slowly turning wheels and a light pull together.** The pull could come from a scoop, a small shovel that digs itself in. A person must lay it down straight. Thrown, by our sums, it holds only about 1 time in 7. When it digs in, it holds about 30 N. Nobody has tested that yet.
 5. **A small screw, set before the crossing.** The robot turns it into firm ground, drives on, and winds itself back if it gets stuck. By our sums a robot of 3 kilograms gets it only 2 to 4 centimetres deep.
 6. **Not our present machine.** It weighs about 6 kilograms, and its line pulls so high up that a small robot would tip over.
 
-**So the likeliest answer is: build none of them.** We put all our guesses for a robot of 3 kilograms into one sum. In 58 of 100 imagined places no machine of ours is worth building, in 32 it is the scoop, in 10 the screw. These are guesses: if the scoop holds 30 percent less, only 17 of its 32 are left. For heavier robots it looks worse.
+**So the likeliest answer is: build none of them.** We put all our guesses for a robot of 3 kilograms into one sum. In 58 of 100 imagined places no machine of ours is worth building, in 32 it is the scoop, in 10 the screw. Both must be set by hand or by the robot before it gets stuck. These are guesses: if the scoop holds 30 percent less, only 17 of its 32 are left. For heavier robots it looks worse.
 
 ## What will be measured in January
 

@@ -183,7 +183,7 @@ NEXT = [
     ('0.8 kg at most', SYS, r'\*\*0\.8 kg at most\*\*'), ('For rovers up to 5 kg in sand', SYS, 'For rovers up to 5 kg on level sand'), ('A line at most 12 cm', SYS, r'\*\*12 cm at most\*\* above the sand'),
     ('55 cm above the ground', ROVER, '55 cm above the ground'), ('at about 27 N, one of 3 kg at 22', ROVER, r'\| 3 kg \| 14 \| 22 \|.*\n\| 5 kg \| 17 \| 27 \|'), ('holds 50 N in dry sand', SYS, r'\*\*50 N\*\* on level dry sand'),
     ('With locked wheels every machine we have or have drawn fails', SYS, 'With dead wheels every machine we have or have drawn fails'), ('with half as much again in reserve', SYS, 'the anchor holds 1.5 times the need'),
-    ('For slowly turning wheels we guess 0.3', SYS, 'for wheels that turn slowly: 0.3 times the weight'), ('anything from 0 to 0.8', SYS, r'judgement \(0 to 0\.8\)'), ('It holds about 30 N, and anything from 0 to 55 is possible', SYS, r'about 30 N\. The whole range is 0 to 55'),
+    ('For slowly turning wheels we guess 0.3', SYS, 'for wheels that turn slowly: 0.3 times the weight'), ('anything from 0 to 0.8', SYS, r'judgement \(0 to 0\.8\)'), ('it holds about 30 N, and anything from 0 to 55 is possible', SYS, r'about 30 N\. The whole range is 0 to 55'),
     ('a 10 cm screw', SET, '11.5 x 100 mm'), ('0.45 kg', SYS, r'0\.45 kg \(GUESSED\)'), ('only about 4 N', SYS, 'Screw in dry sand, 4 N'), ('one printed piece of 119 g, about 140 with coins', ONE, '119 g by the slicer, about 140 g with coins'),
     ('55 N, somewhere between 30 and 90', ONE, 'best guess 55 N, range 30 to 90 N'), ('0.87, 0.62 and 0.39 of the weight', SYS, r'now the winch is the limit \| 0\.87 / 0\.62 / 0\.39'), ('60 to 120 cm to reach its highest pull', ONE, 'between 60 and 120 cm'),
     ('held 75 N, measured', ONE, r'Rival, measured: 75 N'), ('It needs 0.5 to 0.6 m to climb out', LL, r'0\.5 to 0\.6 m are needed'), ('0.5 to 0.6 m to climb out of its own hole', SYS, r'Only out of its own hole \(0\.6 m\)'), 
@@ -195,6 +195,9 @@ NEXT = [
 page = re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', open(SITE + '/next.html', encoding='utf8').read().replace('&nbsp;', ' ')))
 page = page[page.index('What we test first'):page.index('Three years, if the soil agrees')]
 if os.path.exists(DOCS + '/next_version/which_ground/careful.txt'): NEXT += [('are about 0.6. If that is right', 'report/HOW_HARD_SOURCES.md', r'0\.57 \(one jerk on a car that drove along\) and 0\.6 \(army rule, tracks up to the hub in mud')]
+if 'Thrown scoop, 104 g' in read('NUMBERS.md'):                          # comes with helper/attack-dart; after that the condition can go
+    TH = 'next_version/scoop_tips/THROWN.md'
+    NEXT += [('the light scoop holds after only 12 to 17 of 100 throws', TH, r'\*\*12 to 17 of 100 throws\*\*'), ('about 10 of 100 missions would free the rover', TH, r'\*\*9 to 13\*\* free the rover'), ('it digs in at least 86 times of 100', TH, 'in 86 to 100 of 100')]
 wrong = []
 for words, file, there in NEXT:
     if words not in page: wrong.append('not on the page: ' + words)
@@ -217,7 +220,7 @@ for words in (f'{hand / 1000:.2f} kg as drawn', f'about {far:.1f} m far, somewhe
 R9 = [[nums(p) for p in c.replace('3+', '3').split(' / ')] for c in row(read(SHEET), '0.9 kg, by hand', SHEET)[:4]]
 W9 = [nums(row(read(WHY9), n, WHY9)[k])[0] for k in (0, 2) for n in ('Screw, set before', 'Scoop, thrown after', 'Scoop, laid out', 'No machine')]
 for words in (f'stops after about {R9[1][0][0]:g} cm and holds about {R9[2][0][0]:g} kg there, somewhere between {R9[2][0][1]:g} and {R9[2][0][2]:g}', f'With a longer point it is {R9[1][1][0]:g} cm and {R9[2][1][0]:g} kg',
-              f'In {W9[7]:.0f} of them the answer was that no machine is worth building, in {W9[5] + W9[6]:.0f} a scoop, and in {W9[4]:.0f} the screw', f'On 23 December the screw was still in front, with {W9[0]:.0f}'):
+              f'In {W9[7]:.0f} of them the answer was that no machine is worth building, in {W9[5] + W9[6]:.0f} a scoop that a person lays out by hand first, and in {W9[4]:.0f} the screw', f'On 23 December the screw was still in front, with {W9[0]:.0f}'):
     if words not in page: wrong.append(f'the screw or the decision changed in {SHEET} or {WHY9}. The page should now say: "{words}"')
 # who really gets stuck: the bars and the words
 whole = re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', open(SITE + '/next.html', encoding='utf8').read().replace('&nbsp;', ' ')))

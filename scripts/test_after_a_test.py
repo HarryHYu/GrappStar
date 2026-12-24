@@ -236,3 +236,16 @@ def test_the_slip_evening(root, tmp_path):
     assert "already have other numbers" in stop(root, give(tmp_path, "slip_a.csv", slip(ruler="57"))) and "needs its day" in stop(root, give(tmp_path, "slip_c.csv", slip(day="29 Dec"))); c, t = go(root, give(tmp_path, "slip_a.csv", slip(ruler="57")), "--replace"); assert c == 0 and "All rounds are done" in t and "SLIP-ruler" in open(root + "/docs/report/predictions/measured.csv").read()
     s = X.run([give(tmp_path, "slip_d.csv", slip(day="2026-12-30", held=()))], root, look=True); assert "Not finished: 3 of 3 free runs and 0 of 3" in s and "Do not tap Done" in s
     [go(root, "--undo") for _ in range(2)]; assert own(root) == before
+def test_odd_numbers_are_named_and_stay(root, tmp_path):
+    """one pull far off, a note, a pull left out: each is said, nothing is thrown away, and whether the answer hangs on that round"""
+    t = beach().replace("cart locked,5.4,,out,", "cart locked,14.8,,out,"); assert t != beach(); c, o = go(root, give(tmp_path, "a.csv", t), "--day", "2027-01-02"); f = open(root + "/docs/report/measured/FACTS.md").read()
+    assert c == 0 and "LOOK TWICE" in o and "Round 3, locked: 14.8 kg, but the middle one of the others is 5.2 kg, 2.8 times as much" in o and "Without this round the answers stay the same" in o and "**Look twice:** Round 3, locked: 14.8 kg" in f and "18 pulls, 6 whole rounds" in o and "14.8" in open(root + "/docs/report/predictions/sand_short.csv").read()
+    s = look(tmp_path, beach().replace("cart locked,4.9,,out,", "cart locked,3.1,,out,wheels came free by themselves")); assert "Did locked wheels turn? Then this was not a locked pull: ask" in s and "It stays in" in s
+    s = look(tmp_path, beach().replace("cart locked,4.9,,out,", "cart locked,3.1,,broke,wheels came free by themselves")); assert "The scale had shown 3.1 kg. Note: wheels came free by themselves" in s and "5 of 6 rounds are whole" in s
+    T = [1.7, 1.7, 1.7, 2.1, 2.1, 2.1]; s = look(tmp_path, beach(T=T).replace("cart turned,1.7,,out,", "cart turned,0,,out,", 1)); assert "hangs on one round: say both" in s or "stay the same" in s
+    assert "LOOK TWICE" not in look(tmp_path, beach())
+def test_guessed_measured_inside(root, tmp_path):
+    """the small table fills itself, and has no word about good or bad"""
+    go(root, give(tmp_path, "a.csv", beach()), "--day", "2027-01-02"); f = open(root + "/docs/report/measured/FACTS.md").read(); h = open(root + "/docs/report/measured/FACTS.html").read(); L = [l for l in f.splitlines() if l.startswith("| ") and l.endswith(("yes |", "no |", "open |"))]
+    assert len(L) >= 5 and any("wheels locked" in l and "5 (4 to 11.5) kg | 5.3 | yes |" in l for l in L) and "<th>Inside?</th>" in h and "right" not in "".join(L).lower() and "wrong" not in "".join(L).lower()
+    go(root, "--undo"); go(root, give(tmp_path, "b.csv", beach(helper_push_kg="")), "--day", "2027-01-02"); assert "helper's push not measured | open |" in open(root + "/docs/report/measured/FACTS.md").read()

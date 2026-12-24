@@ -10,7 +10,7 @@
 
 - [ ] **Print:** the file `01a_garden_first_three.3mf`, 2 h 51, 110 g: **thick stick, long screw** and the grey **middle stick**, as thick as the core of the screw. **Print it a second time:** these are your spares, **without spares one crack ends the day.** Cut off the brim.
 - [ ] **Cables and pipes:** an adult gets the plans (byda.com.au) and shows the place, 1 m away from every likely line.
-- [ ] **Ask an adult for the whole morning,** and one more person for 45 minutes in the evening, to read the films. No adult: no pulls.
+- [ ] **Ask an adult for the whole morning,** and one more person for 60 minutes in the evening, to read the films. No adult: no pulls.
 
 ## The evening before
 

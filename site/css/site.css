@@ -749,3 +749,4 @@ table.guess{margin:18px 0 14px;font-size:16px}.guess caption{padding-bottom:4px}
 
 .sharebar{position:relative;display:block;height:14px;min-width:90px;background:color-mix(in srgb,currentColor 12%,transparent)}.sharebar::after{content:"";position:absolute;top:0;bottom:0;left:var(--a);width:max(5px,var(--b));background:var(--rope)}.sharebar.rule::after{background:repeating-linear-gradient(115deg,currentColor 0 2px,#0000 2px 5px);outline:1.5px solid currentColor}
 #t-pulls td.r{white-space:normal}
+.ask .late{max-width:620px;margin:18px 0 0}

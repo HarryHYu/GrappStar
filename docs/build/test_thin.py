@@ -61,11 +61,11 @@ def test_plain(m, f):
 def test_the_short_forms_are_enough_for_the_programs(tmp_path):
     """one number for each try is left. The programs must still give their answer"""
     sys.path[:0] = [R + "/testkit", R + "/docs/next_version/anchor_tests/first_numbers"]; import analyse as A, small_tests as S
-    row = lambda g, p, l, mm, go, way="right": dict(part="first", ground=g, push_g=p, lean_deg=l, way=way, wet="moist", mm10=None, mm20=None, mm40=mm, going=go)
+    row = lambda g, p, l, mm, go, way="right", wet="moist": dict(wet=wet, part="first", ground=g, push_g=p, lean_deg=l, way=way, mm10=None, mm20=None, mm40=mm, going=go)
     three = lambda *a, **k: [row(*a, **k)] * 3; clean = lambda rows: [{k: x for k, x in r.items() if x is not None} for r in rows]; say = lambda rows: S.bite(clean(rows), A)["sentence"]
     low = three("ordinary", 150, 45, 4, "no") + three("ordinary", 150, 20, 3, "no") + three("ordinary", 150, 45, 3, "no", way="wrong")
     assert "Plan YES" in say(three("ordinary", 150, 45, 41, "yes") + three("ordinary", 150, 20, 33, "yes") + three("ordinary", 150, 45, 4, "no", way="wrong") + three("ordinary", 1000, 45, 60, "yes"))
-    assert "Plan NO" in say(low + three("ordinary", 1000, 45, 8, "no") + three("bed", 1000, 45, 9, "no")) and "Plan HALF" in say(low + three("ordinary", 1000, 45, 30, "yes") + three("bed", 1000, 45, 60, "yes"))
+    assert "Plan NO" in say(low + three("ordinary", 1000, 45, 8, "no") + three("bed", 1000, 45, 9, "no")) and "Too dry to say" in say(low + three("ordinary", 1000, 45, 8, "no", wet="dry") + three("bed", 1000, 45, 9, "no", wet="dry")) and "Plan HALF" in say(low + three("ordinary", 1000, 45, 30, "yes") + three("bed", 1000, 45, 60, "yes"))
     assert "really help" in str(S.wheel([dict(blocked=340, turning=170, weight=240)] * 8, "table"))
     sand = load("sand_short_thin", R + "/docs/next_version/which_ground/sand_short.py"); f = tmp_path / "s.csv"; f.write_text(",".join(sand.COL) + "\n" + "".join(",".join(dict(round=str(i), soil="dry sand", piece=p, kg_first_5cm=k, end="out").get(c, "") for c in sand.COL) + "\n" for i in range(1, 6) for p, k in (("cart locked", "5.1"), ("cart free", "2.6")))); rows = sand.read(str(f)); assert len(rows) == 10 and "YES" in sand.says(sand.ratio(rows, "cart locked", "cart free")[0], "yes", 1.5)
 

@@ -10,7 +10,7 @@ from mission import DATA
 NEAR = 1105.0                                                   # mm: the launcher stands this much nearer than in the mission data (range 4.83 m with the newest springs, base/out/d51/physics)
 GZ = -173.0                                                     # the ground in the base's frame (mm)
 SHOTS = {}
-EV = dict(hero=0.9, hero_tall=0.9, drills=0.9, launcher=0.5, launcher_motor=0.5, winch=0.5, flight=0.6, dart_exploded=0.05, dart_cut=0.35, dart_cutout=0.2, launcher_cutout=0.1, rover_hero=0.6, rover_shot=0.6, drill_macro=0.8, launcher_night=0.3, garden_pull=0.45, garden_pull_tall=0.45)      # exposure in stops
+EV = dict(hero=0.9, hero_tall=0.9, drills=0.9, launcher=0.5, launcher_motor=0.5, winch=0.5, flight=0.6, dart_exploded=0.05, dart_cut=0.35, dart_cutout=0.2, launcher_cutout=0.1, rover_hero=0.6, rover_shot=0.6, drill_macro=0.8, launcher_night=0.3, garden_pull=0.45, garden_pull_tall=0.45, first_drop=0.85, first_drop_tall=0.85)      # exposure in stops
 OPT = {}
 
 
@@ -413,6 +413,50 @@ def garden_pull():
 def garden_pull_tall():
     """the same set up, upright: the screw in front, the cord running back to the scale"""
     OPT["tall"] = "1"; garden_pull()
+
+
+# ------------------------------------------------------------------------------------------------ the first drop of the black dart (docs/build/first_drops): nothing printed or dropped yet
+def paper_tape(d, x, width=19.0):
+    """one turn of paper tape round arms and leg at x mm from the nose: the outline of what is there, a little loose, one end over the other"""
+    bpy.context.view_layer.update(); R_ = np.array(d.root.matrix_world.inverted()); pts = []
+    for o_ in d.O.values():
+        if o_.type != "MESH" or o_.name.startswith("dart_tow"): continue
+        n = len(o_.data.vertices); v = np.empty(n * 3, np.float32); o_.data.vertices.foreach_get("co", v); m = R_ @ np.array(o_.matrix_world); q = (v.reshape(-1, 3) @ m[:3, :3].T + m[:3, 3]) * 1000
+        o_.data.calc_loop_triangles(); t = np.empty(len(o_.data.loop_triangles) * 3, np.int32); o_.data.loop_triangles.foreach_get("vertices", t); e = q[t.reshape(-1, 3)]; e = np.concatenate([e[:, [0, 1]], e[:, [1, 2]], e[:, [2, 0]]])
+        for xx in np.linspace(x - width / 2, x + width / 2, 7):                              # where the edges cross the planes of the tape
+            a, b = e[:, 0], e[:, 1]; k = (a[:, 0] - xx) * (b[:, 0] - xx) < 0; u = (xx - a[k, 0]) / (b[k, 0] - a[k, 0]); pts.append((a[k] + (b[k] - a[k]) * u[:, None])[:, 1:])
+    from scipy.spatial import ConvexHull
+    q = np.vstack(pts); h = q[ConvexHull(q).vertices]; c = h.mean(0); h = np.vstack([h, h[:1]]); L = np.r_[0, np.cumsum(np.linalg.norm(np.diff(h, axis=0), axis=1))]; a = np.linspace(0, L[-1] * 1.09, 400); y, z = np.interp(a % L[-1], L, h[:, 0]), np.interp(a % L[-1], L, h[:, 1])
+    out = np.c_[y - c[0], z - c[1]]; out /= np.linalg.norm(out, axis=1)[:, None]; lift = 0.35 + 0.25 * np.clip((a - L[-1]) / 6.0, 0, 1); y, z = y + out[:, 0] * lift, z + out[:, 1] * lift
+    w = 9; xs = np.linspace(x - width / 2, x + width / 2, w); V = np.array([(xs[j] + 0.25 * math.sin(a[i] / 7), y[i], z[i]) for i in range(len(a)) for j in range(w)]); F = [[i * w + j, i * w + j + 1, (i + 1) * w + j + 1, (i + 1) * w + j] for i in range(len(a) - 1) for j in range(w - 1)]
+    m = G.plain("masking", (0.62, 0.50, 0.28, 1), 0.75, 0.25, tex=9.0, bev=0.0); ob = D.obj("papertape", D.mesh("papertape", V * D.MM, F, m, smooth=40), "DART", d.root)
+    return ob
+
+
+@shot
+def first_drop():
+    """the black dart hangs nose down from its own rope, half a metre above a dug bed, taped round arms and leg, in early light"""
+    tall = bool(OPT.get("tall")); G.rope(col=CORD)
+    skip = [p_["name"] for p_ in json.load(open(os.path.join(D.REPO, "kedge", "out37", "parts.json")))["parts"] if p_["name"].startswith(("cell_", "n20_", "drv", "ina", "bno", "mp1584", "vtx", "bms", "xiao", "jst", "contacts", "antenna", "capacitor", "ballast", "camera", "drill_lead")) or p_["name"].endswith(("_motor", "_lead", "_shaft"))]
+    d = D.Dart(inside=True, wires=False, skip=skip, drill="#17171a", tpu="#1b1b1e"); d.pose()
+    for n, ob in list(d.O.items()):
+        if n.startswith("dart_span"): bpy.data.objects.remove(ob); del d.O[n]
+    paper_tape(d, o("tape", 74.0))
+    H = 500.0; M0 = Rot((0, 0, 1), o("yaw", 72.0)) @ Rot((0, 1, 0), -90.0); d.root.matrix_basis = D.mat(T((0, 0, H)) @ M0)                 # nose down: the nose tip H mm over the bed
+    kn = (T((0, 0, H)) @ M0 @ [163.5, 1.5, -3.0, 1])[:3]; far = np.array([0.0, 0.0, 2200.0]); u = np.linspace(0, 1, 80)[:, None]; rope = kn + (far - kn) * u; rope[:, :2] = kn[:2] * (1 - np.clip(u * 12, 0, 1)) ; D.line_obj("rope", rope, "DART", 1.6)
+    f = E.Field(17, near=(1.3, 2.0), step=0.0028, rough=1.9); f.build(); keep = E.soil_mat; E.soil_mat = lambda *a_, **k_: keep("bed")                  # crumbs of the bed's own colour: no stones are left in it
+    try: f.crumbs(int(o("crumbs", 70000)), R=0.85, smin=0.0014, smax=0.015, p=2.6, stones=0, straws=160)
+    finally: E.soil_mat = keep
+    meadow2(f, 0.80, 1.6)
+    E.sun_sky(o("az", 228.0), o("el", 11.0), o("sun", 5.0), o("sky", 1.1))
+    cam, tgt, lens = ((-0.08, -1.20, 0.60), (0.0, 0.0, 0.392), 60.0) if tall else ((-0.12, -1.34, 0.62), (0.085, 0.0, 0.385), 40.0)
+    E.camera(o("cam", cam), o("tgt", tgt), o("lens", lens), o("f", 4.5), focus=o("focus", (0.0, -0.02, 0.57)))
+
+
+@shot
+def first_drop_tall():
+    """the same, upright"""
+    OPT["tall"] = "1"; first_drop()
 
 
 def main():

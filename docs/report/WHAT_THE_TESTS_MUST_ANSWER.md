@@ -8,7 +8,7 @@ Our guesses are calculated. Nothing has been tested.
 
 | Question | Test that answers it | What we say before |
 |---|---|---|
-| Do the drills get in with the push that the dart really has? | One drill by hand (`BITE_TEST`). **It uses 150 g. At the start the dart has only 20 to 60 g** (see below) | past 2 cm in 15 to 24 of 100 settled soils, all the way in 0 to 1 |
+| Do the drills get in with the push that the dart really has? | One drill by hand (`BITE_TEST`): first 150 g, on the second day **ten flat tries with 70 g**. At the start the dart has only 20 to 65 g | past 2 cm in 15 to 24 of 100 settled soils, all the way in 0 to 1. The ten with 70 g: rather no |
 | How hard does the dart hold at the depth it reaches? | Pull test T2, with the depth written down at every pull | 2 or 10 N in settled soil, by two sums. 38 N only all the way in |
 | How sticky is the soil, and does drilling make it weaker? | Block pull (`is_it_normal/BLOCK_PULL.pdf`), beside the garden pulls. For the drilling part: the thick stick in a screw hole, garden rounds 11 and 12 | 3 to 8 kPa in settled soil. Half of it left after drilling (a guess) |
 | Do our sums for sticks and screws fit a real garden? | Garden pulls, 12 rounds on two mornings | thick stick 6.1 kg (1.5 to 11) |
@@ -18,7 +18,7 @@ Our guesses are calculated. Nothing has been tested.
 | Does so light a scoop dig in, and how hard does it hold? | Ten drops of the small one, then sand morning 2 | 6 of 10 bites. 5.5 kg for the 140 g scoop |
 | Do ribs help our cart? | Sand morning 2, five pairs | farther in 5 of 5 |
 | Does the dart get upright on a real slope? | T3, board and doormat, dart on its side | 10 of 10, in a simulation in which the drills bite easily |
-| How hard can the winch really pull? | T6, winch against a luggage scale, **on a dummy post, before any tow** | the program stops at 50 N. By our guess of the motor about 170 N without it |
+| How hard can the winch really pull? | T6, winch against a luggage scale, **on a dummy post, before any tow** | the program stops at 50 N. Without it, by our guess of the motor, about 170 N, or less if the filament fuse breaks first (149 N with a full drum, 201 with an empty one) |
 | Does the hold fall when the rover comes near and the line gets steep? | T2, five more pulls with the line 28 degrees up | only 6 % less, by our sum |
 
 **What these tests cannot say:** anything about 100 soils. One garden speaks for one garden, one beach for one beach.
@@ -45,7 +45,7 @@ Our guesses are calculated. Nothing has been tested.
 
 **Checked, and not a mistake:** the steep line was in our sum (6 degrees). The garden rule already uses 97 % for its two looks, so luck alone fools it in at most 5 of 100, not 8. The older reader's report is in `docs/review/peer_review`.
 
-## Two things that are not repaired here
+## Two things decided afterwards
 
-1. **The sheet of the first test still uses 150 g.** A row with 70 g on ordinary ground, three tries, would ask what the dart can do at the start. The owner of that sheet decides.
-2. **The run sheet of the dart gives "the winch stalls at about 75 N" as the reason for the rope test of 80 N.** The test itself is still sensible, the post is not made for more. But the reason is wrong: only the program keeps the pull low.
+1. **The first drill visit stays at 150 g:** a no there saves everything else. Behind a yes the second visit now asks for the start: ten flat tries with 70 g (`BITE_TEST`, last page).
+2. **The run sheet of the dart gives "the winch stalls at about 75 N" as the reason for the rope test of 80 N.** The test itself is still sensible, the post is not made for more. But the reason is wrong: only the program keeps the pull low. Another session repairs it in the dart's papers.

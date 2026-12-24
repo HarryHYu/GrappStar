@@ -258,7 +258,7 @@ Our sums have done what they can. More than 200 guesses for these tests are writ
 
 | | Test | Time | What it decides |
 |---|---|---|---|
-| **1** | **One printed drill, turned into the garden by hand** with 150 g, 300 g and 1 kg of push [S45] | 20 minutes | if the drills are out. 150 g is the most the dart can give, and only later. At the start it has 20 to 60 g. So a no at 150 g counts, a yes (past 2 cm in 2 of 3, then ten more) is only a first step |
+| **1** | **One printed drill, turned into the garden by hand** with 150 g, 300 g and 1 kg of push [S45] | 20 minutes | if the drills are out. 150 g is the most the dart can give, and only later. At the start it has 20 to 65 g. So a no at 150 g counts, a yes (past 2 cm in 2 of 3) is a first step. Then ten more, and ten flat with 70 g |
 | **1b** | **The small screw, turned in by hand**, pressed with 0.9 kg like a rover of 3 kg can, then pulled where it stopped | one hour | if the screw stays in the race: it must hold 2.5 kg in 2 of the first 3 tries, then in 8 of 10 more. A screw that holds in 80 of 100 places still fails this in 39 |
 | **2** | **Garden pulls.** A printed thick stick, a long screw and a middle stick as thick as the screw's core, 12 rounds, 36 pulls [S60] | two mornings | if a thread holds more than its core. Undecided after round 12: from half way on eight more rounds, else "no clear difference". By luck alone it says yes or no in at most 5 of 100 |
 | **3** | **The wheel test** [S47]. A small cart of 185 g in salt on the kitchen table, dug in, pulled with locked and with free wheels. Then 5 kg in dry sand: morning 1 the wheels, morning 2 the scoop and ribs [S45] | one evening, two mornings | if any light anchor can free a rover from sand. Only the wheels turned by a helper decide that. At the table we expect 0.7 for free wheels and 1.4 for locked ones |
@@ -284,7 +284,7 @@ In the sand a helper also turns the wheels, because a real rover drives them whi
 
 | Weak point of the present drawings | What is known |
 |---|---|
-| Line post in the tail | factor 1.65 to 2.5 at 75 N. The allowed stress of the printed nylon is taken from data sheets with a cut for the layers. Our own rope test will pull 80 N, not 150 as planned before: that could start a hidden crack. **Only the program keeps the pull under 50 N.** By our guess of the motor the winch could reach about 170 N |
+| Line post in the tail | factor 1.65 to 2.5 at 75 N. The allowed stress of the printed nylon is taken from data sheets with a cut for the layers. Our rope test will pull 80 N, not 150 as planned: that could start a crack. **Only the program keeps the pull under 50 N.** By our guess of the motor the winch could reach 150 N and more, until the filament fuse breaks |
 | Small socket between leg motor and leg | gives first at the hardest push, factor 0.78 without friction. Made to be replaced |
 | Leg on its back | needs up to 0.14 of the motor's 0.21 N m. On a 15 degree slope a motor 30 % weaker fails |
 | Earth on the arm stops | 1 mm leaves an arm 4 degrees short. The stops must be brushed after every throw |

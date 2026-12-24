@@ -23,7 +23,7 @@
     "enable_support": "0",
     "curr_bed_type": "Textured PEI Plate"
    },
-   "sha256": "79c3cecef4678652c7df22a37c77d9932d621de750edb17b3b93e243433eab6a"
+   "sha256": "05f59cb024fbaf245d3f0b999c97ba23ffc82c8d0389f196861d1f57c62f8c7a"
   },
   {
    "nr": 2,
@@ -47,7 +47,7 @@
     "enable_support": "0",
     "curr_bed_type": "Textured PEI Plate"
    },
-   "sha256": "53da985a99777183c2917d997d16ecab985e3153c009dbca99f88fa45ffc2299"
+   "sha256": "b4f3f44c62c5abab2b7c9b2cf7c7ef0d7f51379678982e958499adf772d54d9d"
   },
   {
    "nr": 3,
@@ -150,11 +150,11 @@
    "tag": "6",
    "file": "06_small_dart_plate_hard.3mf",
    "folder": "",
-   "source": "docs/next_version/faster_print/from_dart11/round11_try_today_hard_pieces_PLA.3mf",
-   "source_sha256": "41b3d8a408f729366b04f42211528ec1aa0a53e3990dd7fb855e35d45221f425",
-   "minutes": 37,
-   "grams": 10.3,
-   "parts": 3,
+   "source": "kedge/pack_v39/print_now/ready/round11_try_today_hard_pieces_PLA.3mf",
+   "source_sha256": "12099e2864409f72dc9875861b46e6d2a84fea86afe8dfc0920549b9a3d4983b",
+   "minutes": 55,
+   "grams": 22.2,
+   "parts": 4,
    "plastic": "PLA",
    "settings": {
     "printer_settings_id": "Bambu Lab X2D 0.4 nozzle",
@@ -167,15 +167,15 @@
     "enable_support": "0",
     "curr_bed_type": "Textured PEI Plate"
    },
-   "sha256": "a0b470e266600398338701838becf303d78270c4f9bf7bb030c6adfc712f0abb"
+   "sha256": "12099e2864409f72dc9875861b46e6d2a84fea86afe8dfc0920549b9a3d4983b"
   },
   {
    "nr": 8,
    "tag": "7",
    "file": "07_small_dart_plate_soft.3mf",
    "folder": "",
-   "source": "docs/next_version/faster_print/from_dart11/round11_try_today_soft_pieces_TPU.3mf",
-   "source_sha256": "94ae34dd3a6253ba0e9ff708491593b1a7dd65fb67869e52a24808cbb42e941f",
+   "source": "kedge/pack_v39/print_now/ready/round11_try_today_soft_pieces_TPU.3mf",
+   "source_sha256": "ccd0f8b0a0afb7a4a3cdbe196cdf11558936f1dbed26800fa0eb3c012fede086",
    "minutes": 26,
    "grams": 3.8,
    "parts": 6,
@@ -191,7 +191,7 @@
     "enable_support": "0",
     "curr_bed_type": "Textured PEI Plate"
    },
-   "sha256": "3d26a673387eecb913d19cbfb4742dc4b1976a929169e60c148a3f574d9c7dc6"
+   "sha256": "ccd0f8b0a0afb7a4a3cdbe196cdf11558936f1dbed26800fa0eb3c012fede086"
   },
   {
    "nr": 9,
@@ -272,7 +272,7 @@
    "folder": "wait/only_when_the_four_bearing_pieces_fit",
    "source": "base/print_sets/ready/1_launcher_by_hand_PLA_1a_winch_turning_parts.3mf",
    "source_sha256": "b6b6bf2d20974ad4081e7f6133df1c8c445ea29d3eb4db2d5fc4449a1990eef9",
-   "minutes": 263,
+   "minutes": 262,
    "grams": 147.6,
    "parts": 6,
    "plastic": "PLA",

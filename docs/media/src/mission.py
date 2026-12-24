@@ -11,7 +11,7 @@ class Mission:
         z = np.load(os.path.join(data or os.environ.get("GS_MISSION") or DATA, "mission.npz")); i = json.loads(str(z["info"])); self.t = z["t"]; self.ev = i["events"]; self.phases = i["phases"]; n = len(self.t)
         self.J = {k[2:]: (z[k].astype(float) if len(z[k]) == n else np.full(n, float(z[k][0]))) for k in z.files if k.startswith("j|")}; self.states = {k[2:]: z[k] for k in z.files if k.startswith("s|")}
         self.p = z["p"].astype(float); self.q = z["q"].astype(float); self.line = z["line"].astype(float)              # q: x y z w
-        self._thread()
+        self._thread(); self.soft = "GS_MISSION" in os.environ and not data
         if near: self._nearer(near)
 
     DRILL_IN = dict(L=-1, R=1)          # which way a drill turns to go in, seen along the drill towards its tip (+ = clockwise): the left one has a left-hand thread, the right one a right-hand thread (kedge/out37)
@@ -51,8 +51,15 @@ class Mission:
         return M
 
     def rope(self, t):
-        i, u = self._i(t)
-        return self.line[i] * (1 - u) + self.line[i + 1] * u
+        i, u = self._i(t); q = self.line[i] * (1 - u) + self.line[i + 1] * u
+        return self._soften(q) if self.soft and self.ev["release"] < t < self.ev["impact"] else q
+
+    def _soften(self, q, n=40):
+        """only with GS_MISSION: just after the shot the line behind the dart is loose, and its 26 calculated points make sharp corners. A real line of 1 mm bends in curves (the website's scene does the same).
+        Both ends stay where they are"""
+        q = q.copy()
+        for _ in range(n): q[34:-1] += 0.5 * ((q[33:-2] + q[35:]) / 2 - q[34:-1])
+        return q
 
 
 class Flight:

@@ -24,6 +24,9 @@ Pens, pencil (for the 7 mm gap), 2 litres of water and a bag for the scale check
 
 ## Still open
 
+- Added later: a fourth kind of pull, wheels turned by hand with sticks. It is in the plan of the sand day (20 pulls, almost 4 hours). The table above speaks of the 15 pulls before.
+- The garden page now belongs to the owner of the garden test, who planned it again with a third piece on two mornings. The finds above are the ones of the first plan.
+
 - `ONE_MORNING` (the garden form) has no line for the scale check, the jar and the thumb test. For now they go to the top and the back of the page.
 - 30 places, 40 cm apart, and the board beside each: 3 x 3 m is tight. 4 x 4 m is easier, but then watering takes 160 litres.
 - The scoop's own sheet gives 3 to 9 kg as its range and 7 kg as its stop. SAND_DAY says 3 to 7. Sent to its owner.

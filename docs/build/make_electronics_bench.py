@@ -111,6 +111,7 @@ P1 = f"""<h1>Three electronics evenings</h1>
       ["<b>A</b>", "<b>The camera</b>, page 2", "Jetson, webcam", "no", "no", "1 hour", "the Jetson tells if the camera really moves"],
       ["<b>B</b>", "<b>The small board</b>, page 3", "A, one small board, USB cable, phone, Mac", "no", "no", "1 to 2 hours", "Jetson and phone talk to the board by WiFi"],
       ["<b>C</b>", "<b>The soldering</b>, page 4", "iron, one converter, one spare motor, meter", "yes", "yes, with fuse", "2 to 3 hours", "a motor turns through your own solder joints"])}
+<p><b>Afterwards: evening D</b>, the motor that stops by itself. It has its own page, <code>EVENING_D.pdf</code> in the folder <code>firmware/set_before</code>.</p>
 <h2>Rules for all three</h2>
 <ul>
 <li><b>Hands off wires while there is power.</b> USB cable or battery out, then change something.</li>
@@ -154,6 +155,9 @@ python3 -m smart_rover demo</pre>
 {rows(["You do", "It should say", "Right, out of 10 tries"], ["nothing, for 3 seconds", "<b>STUCK</b>, red", ""], ["push the books slowly forward, about a hand's width each second", "<b>MOVING</b>, green", ""],
       ["hold your hand over the lens", "<b>CANNOT TELL</b>, grey", ""])}
 <p>The key {c("q")} ends it. Want a film? Say in it: "The wheels are only pretended. The camera is real."</p>
+<h2>4. Another day: when do you press? (no rover)</h2>
+<p>Somebody else lays ten patches in the garden and films them by day with a phone on a stick, 40 cm up, walking 1 metre in 5 seconds. You have not seen the garden. Watch the film once and press the space bar when you would set a screw:
+{c("python3 ~/GrappStar/jetson_smart/start.py watch --camera film.mp4")} All steps: {c("jetson_smart/PRESS_TEST.md")}. Tried only with made-up films.</p>
 <h2>The three most likely faults</h2>
 {rows(["You see", "Do this"],
       ["<b>no cameras found</b>, or NO CAMERA", "Plug out, count to 5, into another USB socket. Straight into the Jetson, not through a hub. Then try again."],
@@ -232,7 +236,7 @@ code{white-space:nowrap}pre,code{font-family:'Liberation Mono';font-size:.94em}p
 .fetch{display:flex;justify-content:space-between;gap:1.5mm;margin:1mm 0}.fetch div{flex:1;text-align:center;font-size:.86em;line-height:1.15}.fetch>div>b,.fetch>div>span{display:block}.pic{width:100%;max-height:var(--p);font-family:'Liberation Sans'}
 .wide{width:100%;height:33mm;font-family:'Liberation Sans'}.stop{border:.7mm solid #000;padding:1.2mm 2mm;margin-top:1.5mm}.foot{position:absolute;bottom:5mm;left:12mm;right:12mm;font-size:8pt;display:flex;justify-content:space-between}"""
 
-LOOK = [("10.6pt", "3.4mm", "17mm"), ("10.2pt", "2.4mm", "16mm"), ("9.8pt", "2.2mm", "15mm"), ("9.2pt", "1.3mm", "12.5mm")]
+LOOK = [("10.3pt", "2.7mm", "17mm"), ("9.4pt", "1.4mm", "13mm"), ("9.8pt", "2.2mm", "15mm"), ("9.2pt", "1.3mm", "12.5mm")]
 
 
 def build():

@@ -3,10 +3,10 @@ import os; from playwright.sync_api import sync_playwright
 H = os.path.dirname(os.path.abspath(__file__)); LOT = {'A': 'FB FB FB BF BF FB BF BF'.split(), 'B': 'BF FB FB BF FB BF BF FB'.split()}; N = dict(B='blocked', F='turning')      # drawn once by computer: numpy default_rng(231226), four of each order
 def tab(k, u): return f'<table class=f><tr><th>round</th><th>first</th><th>{u}</th><th>second</th><th>{u}</th><th>blocked divided by turning</th></tr>'+''.join(f'<tr><td>{i+1}</td><td>{N[o[0]]}</td><td></td><td>{N[o[1]]}</td><td></td><td></td></tr>' for i, o in enumerate(LOT[k]))+'</table>'
 h = f"""<!DOCTYPE html><meta charset=utf-8><title>Wheel test</title><style>@page{{size:A4;margin:7mm 11mm}}body{{font:8.8pt/1.22 "Liberation Sans",Arial,sans-serif;color:#000;margin:0}}h1{{font-size:16pt;margin:0}}h2{{font-size:11pt;margin:5pt 0 1pt}}p{{margin:2pt 0}}ol,ul{{margin:1pt 0;padding-left:15pt}}li{{margin:.6pt 0}}
-table{{border-collapse:collapse;width:99.7%;margin:3pt 0}}td,th{{border:.6pt solid #000;padding:1.2pt 4pt;font-size:8.2pt;text-align:left}}.f td{{height:12.5pt}}</style>
+table{{border-collapse:collapse;width:99.7%;margin:3pt 0}}td,th{{border:.6pt solid #000;padding:1.2pt 4pt;font-size:8.2pt;text-align:left}}.f td{{height:20.5pt}}</style>
 <h1>Wheel test 1, at the table: blocked or turning?</h1><p>One hour, 16 pulls. Everything on this page is calculated, nobody has pulled it yet. Do not change our guesses afterwards.</p>
 <img src="file://{H}/img/cart.png" style="width:78%;display:block"><img src="file://{H}/img/setup.png" style="width:54%;float:right;margin-left:6pt">
-<p><b>Print</b> table_plate_common_PLA.3mf: 3.2 hours, 79 g. It holds the seven pieces of the scoop test <b>and</b> this cart. No supports. Cut the brims off the scoops.</p>
+<p><b>Print</b> table_plate_common_PLA.3mf: 3.4 hours, 82 g. It holds the seven pieces of the scoop test <b>and</b> this cart. No supports. Cut the brims off the scoops. Snap the thin post off the plough's long arm, file the three stubs flat.</p>
 <p><b>You need:</b> tin, salt, guide, thread, cup, scale, fork and ruler of the scoop test (inside at least 30 x 14 x 5 cm). And: 4 screws M3 x 8, 4 pieces of paperclip wire 5 cm long, about 130 g of coins, tape.</p>
 <p><b>Safety:</b> glasses on, wire ends are sharp, no salt in the eyes. Do not eat the salt afterwards.</p>
 <h2>Build</h2><ol><li>Screw the wheels on, the small hole toward the frame, until they just turn freely. Bend each wire into an L.</li><li>Tape coins on the middle until the cart weighs <b>185 g</b> without the wires.</li>
@@ -35,7 +35,7 @@ table{{border-collapse:collapse;width:99.7%;margin:3pt 0}}td,th{{border:.6pt sol
 <p>Order drawn already. Broken or a stone: the whole round again. Stop after round 8, good or bad. Fill the holes.</p>
 <p>Date ____________ Place ______________________ Sand: dry / a little damp &nbsp; Cart with load: ______ kg</p>
 {tab('B', 'kg, highest / end')}
-<table><tr><th></th><th>middle of 8, highest / end</th><th>our guess, highest, kg</th><th>at the end, kg</th><th>older guess in SAND_DAY, highest</th></tr><tr><td>blocked</td><td></td><td>5.0 (3.5 to 9.5)</td><td>4.3 (3 to 6)</td><td>5.7 (4 to 11.5)</td></tr><tr><td>turning</td><td></td><td>2.8 (1.3 to 5.5)</td><td>2 (0.5 to 4)</td><td>2.5 (1 to 5)</td></tr><tr><td>blocked divided by turning</td><td></td><td>1.8 (1.1 to 3.2)</td><td></td><td>2.3</td></tr></table>
+<table><tr><th></th><th>middle of 8, highest / end</th><th>our guess, highest, kg</th><th>at the end, kg</th><th>older guess in SAND_DAY, highest</th></tr><tr><td>blocked</td><td></td><td>5.0 (3.5 to 9.5)</td><td>4.3 (3 to 6)</td><td>5.0 (4 to 11.5)</td></tr><tr><td>turning</td><td></td><td>2.8 (1.3 to 5.5)</td><td>2 (0.5 to 4)</td><td>2.5 (1 to 5)</td></tr><tr><td>blocked divided by turning</td><td></td><td>1.8 (1.1 to 3.2)</td><td></td><td>2.0</td></tr></table>
 <p><b>Wheel share</b> = highest kg divided by the weight of the cart with load.</p>
 <h2>What the numbers mean, for both tests</h2><table><tr><th style="width:40%">You see</th><th>It means</th></tr>
 <tr><td>Blocked is higher in 7 or 8 of 8 rounds</td><td>Turning wheels really help. By pure luck that happens in about 4 of 100 tests.</td></tr>

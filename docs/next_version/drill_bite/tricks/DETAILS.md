@@ -33,7 +33,7 @@
 | Settled moist soil | 0 / 48 / 57 % | 0 / 77 / 85 % | 0 / 72 / 79 % |
 | Dry hard soil | 0 / 40 / 48 % | 0 / 50 / 59 % | 0 / 48 / 56 % |
 
-In my sum **no trick is enough** in settled soil. The second team's columns count half of the gain seen in sand: guessed. Second by second: `../timeline/LIFE_OF_THE_HOLE.md`.
+In my sum **no trick is enough** in settled soil. The second team's columns count half of the gain seen in sand: guessed. **Newer: `../turning/TURNING.md`** uses what others measured. Whole dart, 90 s with the rope, first / second team: dug bed 39 / 79 %, settled soil 15 / 24 %. The second team's columns above are too kind for settled soil.
 
 **One drill at a time, worked out** (`one_drill.py`), for the case that the left drill gets its own driver output. The dart stands on three points: the nose and the two drill points. So levers alone decide the weight on each point, whoever turns. **At the start the gain is nothing: 0.22 N, the same as now.** Only when the turning drill is already ahead does the dart roll towards it: 1.2 times at 5 mm ahead, 1.4 times at 10 mm, 1.75 times (0.39 N) at 20 mm. A steady rope gives 1.3 N without new wires. And one drill alone is not balanced: from about 25 N mm its twist can roll the dart, while the program allows a drill up to 87. **So it is not a reason to change the wiring.**
 
@@ -57,4 +57,4 @@ In my sum **no trick is enough** in settled soil. The second team's columns coun
 
 ## 5. The one row in the hand test
 
-Same stand, upright, 150 g, but **90 turns and not 40**. It shows if patience helps in real soil. **Prediction, corrected before any try:** settled soil, past 2 cm: second team's sum 83 % at 40 turns and 86 % at 90 (first version: 62 and 76 %), mine 0 % at both. If the drill gains 5 mm or more between turn 40 and 90, time is the best trick. If it stands still, only more push helps. Rocking gets no row: the tests above say that it does not beat steady turning.
+Same stand, upright, 150 g, but **90 turns and not 40**. It shows if patience helps in real soil. **Prediction, corrected before any try:** settled soil, past 2 cm: first team 21 % at 40 turns and 28 % at 90, second team 63 % and 69 % (third version, now with the measured turning gain). If the drill gains 5 mm or more between turn 40 and 90, time is the best trick. If it stands still, only more push helps. Rocking gets no row: the tests above say that it does not beat steady turning.

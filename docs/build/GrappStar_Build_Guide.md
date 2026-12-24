@@ -4,7 +4,7 @@ One guide from parts to first mission: print, wire, flash, calibrate, test. Ever
 wiring step starts with the battery unplugged.
 
 
-Built 2026-12-24 10:55 Sydney time from commit `f2c41eb8`.
+Built 2026-12-24 11:38 Sydney time from commit `dad2c1f8`.
 
 
 How to use it: read section 1 and 2 first, then work through the "Order of work" list in section 1. Where a section
@@ -20,6 +20,8 @@ guide after any change, from the repo folder: `kedge/.venv/bin/python docs/build
 **Today: read only [`TODAY.pdf`](TODAY.pdf) and do what it says. All sheets you need lie in one folder, [`docs/student`](../student). This page is for looking things up.**
 
 **Which plate may be printed?**
+
+**The easy way: one folder with the next prints in order, plain names, every setting inside:** [`Print_these_next.zip`](../next_version/faster_print/Print_these_next.zip). The page in front shows each one with time and weight. What must wait lies in the folder "wait", with the reason in its name.
 
 | Plate | Now? |
 |---|---|
@@ -74,7 +76,7 @@ tube and the groove round it (the paperclip runs there). Trim the brim of both c
 
 **Put these on the table first. Most of it is in the house:** soldering iron, sharp knife, fine flat file, pliers, side cutters, tweezers, the key for the small screws, a caliper or a ruler, kitchen scale, luggage scale, multimeter, vaseline, sticky tape, a thick glove, safety glasses for everybody, a board about 60 x 40 cm, 13 wood screws 3 x 20 mm, a round stick 20 mm thick, a full 2 litre bottle, paperclips. And the two steel one-way bearings: rings, 47 mm wide, with a 20 mm hole.
 
-1. **Garden tests.** First one printed drill, by hand: [`BITE_TEST.pdf`](../next_version/drill_bite/BITE_TEST.pdf). Then the eight printed pieces: [`GARDEN_PULL_TEST.pdf`](../next_version/anchor_tests/GARDEN_PULL_TEST.pdf), pages 1 to 3, with [`PULL_FORM.pdf`](../next_version/anchor_tests/PULL_FORM.pdf). Page 4 is for later. Later one drill on its motor and arm in your hand: [`T1_drill_bite.pdf`](../../testkit/protocols/T1_drill_bite.pdf), part A. Solder two 50 cm wires to the drill motor's tabs before it goes into its arm. Power: the small spare supply board set to 8.0 V, on the battery wire with the 10 A fuse ([`docs/build/ELECTRONICS_BUILD.pdf`](ELECTRONICS_BUILD.pdf), step D3), never bare cells. Battery out before you touch the drill.
+1. **Garden tests.** First one printed drill, by hand: [`BITE_TEST.pdf`](../next_version/drill_bite/BITE_TEST.pdf). Then the nine printed pieces: [`GARDEN_PULL_TEST.pdf`](../next_version/anchor_tests/GARDEN_PULL_TEST.pdf), pages 1 to 3, with [`PULL_FORM.pdf`](../next_version/anchor_tests/PULL_FORM.pdf). Page 4 is for later. Later one drill on its motor and arm in your hand: [`T1_drill_bite.pdf`](../../testkit/protocols/T1_drill_bite.pdf), part A. Solder two 50 cm wires to the drill motor's tabs before it goes into its arm. Power: the small spare supply board set to 8.0 V, on the battery wire with the 10 A fuse ([`docs/build/ELECTRONICS_BUILD.pdf`](ELECTRONICS_BUILD.pdf), step D3), never bare cells. Battery out before you touch the drill.
 2. **The letter.** An adult asks the police Firearms Registry in writing whether the launcher needs a licence or a permit ([`docs/safety/LETTER_FIREARMS_REGISTRY.md`](../safety/LETTER_FIREARMS_REGISTRY.md) is ready to fill in). The answer has to be there before the first spring goes on. Everything else can go on meanwhile.
 3. **Wiper motor photos**, sheet [`0_measuring_card.pdf`](../../base/stages/0_measuring_card/0_measuring_card.pdf). Four parts of the motor drive wait for them.
 4. **Take the supports off and put the dart together** in plastic, without the electronics first: [`KEDGE_v37_after_the_print.pdf`](../../kedge/pack_v37/KEDGE_v37_after_the_print.pdf) shows what to clean, five things to measure and the dry build. Does the right-angle motor (its two metal tabs cut and folded first) drop into its place and hang on its shaft?
@@ -119,7 +121,7 @@ I guessed these because nobody has measured them. If one is wrong, only the part
 | Size of the wiper motor's gearbox and white wheel | 71.4 mm across, wheel 7 mm deep | the parts of files 7 and 9 that touch the motor | the photos |
 | Strength of the wiper motor | 6 N m, that is 4 kg on the scale | less than 2.2 kg on the scale: two springs instead of three | the scale test on the second building sheet |
 | Number and strength of the springs | 2 or 3, 4 N to open them and 11.4 N more per 10 cm | distance and pull: about 1.7, 3.5 or 4.8 m with 1, 2 or 3 springs | section 2, step 6 |
-| The drill tip bites in your soil at 150 g | worked out by hand | only the two drills | garden test |
+| The drill tip bites in your soil at 150 g | open: two sums disagree | the drills, maybe the whole anchor | the 20 minute drill test |
 | Size of the dart's small battery board | 40.8 x 8 x 2.1 mm, from the shop's page | its pocket in the frame | hold a ruler to it |
 | Size of the brass inserts | 4 mm wide, 5 mm long | all insert holes (one number each) | hold one to a ruler |
 | Where the thread stops on the drill motors | within 2.5 mm of the box | the nut's place | run sheet step 4.14 |
@@ -261,7 +263,7 @@ Read this before any hands-on step.
 - The launch springs store energy. Cocked carriage = loaded. Never put a hand in front of the rail or the carriage.
   There is no guard over the springs: the free zone is 20 m long and 10 m wide (15 m only in front of a solid end, see the test day card), and nobody is in it while the launcher is drawn, except the one person at the hand crank, with a thick board between the springs and the face, look at the loops of all springs every
   session, draw only as part of a shot. The springs are pulled close to their rated load at full draw (34 N of 38 N): a spring that stays
-  longer than the others is thrown away. **The red safety bar goes in before any hand comes near a drawn sled**, from
+  longer than the others is thrown away. **`stop` and the yellow plug (lead #2) out, then the red safety bar in, only then a hand comes near a drawn sled.** It goes in from
   the left through both walls of the rail, into the window just in front of the sled's cross piece (there are two windows: never one behind it).
   No window is free in front of it: nobody goes near. Out again before `fire`. Nobody in front, also not with the bar in: it stops the sled, not the dart.
 - **Never shoot an empty launcher with springs on.** Without a dart the rubber bumpers at the front would have to take 530 to 870 N; they are made for
@@ -3035,7 +3037,7 @@ The mission steps, in order (the page highlights the current one; `base/spec/D51
 A NO GO verdict comes before the anchor: the dart is not anchored, so it comes straight home by RETRIEVE, and the
 next shot starts at AIM.
 
-If you abort after COCK and before FIRE, the launcher stays drawn and the red **LAUNCHER LOADED** line shows. Red safety bar in before anyone goes near. Press
+If you abort after COCK and before FIRE, the launcher stays drawn and the red **LAUNCHER LOADED** line shows. Yellow plug out, then the red safety bar in, before anyone goes near. Press
 **Recover dart** and fire into a clear area with the tether on, or Start a new mission.
 
 Dry mission in sim, step by step:
@@ -3104,7 +3106,7 @@ Before the first real launch:
 | No `/dev/grappstar-base` | base serial not saved yet, rules not installed, cable in the UART port, charge-only cable, or a different USB ID | `ls /dev/ttyACM* /dev/ttyUSB*`, `lsusb` (expect 303a:1001). Use the DevKitC port marked USB and a data cable. With only the base plugged in, rerun `bash setup/install.sh --no-apt`, answer `y`, and replug (step 4). If lsusb shows another ID, edit `setup/99-grappstar.rules` |
 | Only `/dev/grappstar-base-uart` | cable in the UART/COM port | move it to the port marked USB |
 | "The dart probably flew", base fault `SWITCH_DISAGREE` after a STOP | a STOP less than about 0.2 s before the shot can come too late | go and look, from 2 m away first, and treat the launcher as loaded until you see it empty. Then **Recover dart** and answer what you saw. Is the dart still in it: press nothing, take the emergency card, box 4 |
-| The console says `LOCKED` and "NO SHOT SEEN" | a `fire` was sent and the launcher never said `RESET` with ok. The sled may hang on the tight line, about 20 cm back; after `clear` and `cock` the launcher would even say READY | keep away, look from 2 m, from behind. Then type what you saw: `i looked, the sled is at the front`, or `i looked, the sled is on the gear, the line is soft`, or `the line is hard`. `stop` and `status` always work. In a terminal: `python3 -m grappstar base looked "i looked, the sled is at the front"`. The lock is the file `jetson/shot_not_seen.json`: never delete it by hand. The operator page has the same lock and the same file |
+| The console says `LOCKED` and "NO SHOT SEEN" | a `fire` was sent and the launcher never said `RESET` with ok. The sled may hang on the tight line, about 20 cm back; after `clear` and `cock` the launcher would even say READY | keep away, look from 2 m, from behind. Then type what you saw: `i looked, the sled is at the front`, or `the line is hard`, or `i looked, the sled is on the gear, the line is soft` and after that `i looked from 2 m, the red bar is in`. Only these two together let the console empty a loaded launcher. No red bar in: it stays locked, do not touch it, treat it as loaded, `docs/safety/EMERGENCY_CARD.pdf`. `stop` and `status` always work. In a terminal: `python3 -m grappstar base looked "i looked, the sled is at the front"`. The lock is the file `jetson/shot_not_seen.json`: never delete it by hand. The operator page has the same lock and the same file |
 | A typed command is "not a command" or "not complete" | a typing mistake: nothing was sent | the answer shows the right spelling. `cal seated`, `set springs 1`, `get free_a`, all others `name=value`, like `jog dir=-1 ms=500` |
 | The operator page refuses every move after a shot | the same lock: `fire` was sent and nobody saw the shot end. A STOP during the shot locks as well | look from 2 m, from behind. Press **Recover dart**. "I looked: the sled is at the front" is asked twice, then it goes on. "Dart is still in it" ends with the emergency card, box 4: the page never offers another shot. The line gives way and the motor works: close the page's program and use the console, it asks for the typed sentence |
 | "GO AND LOOK AT THE LAUNCHER" | the launcher does not know whether its spring is drawn: a stuck contact at the front, no shot seen, or the two motor wires swapped | look from 2 m away first, treat it as loaded. Then **Recover dart** and answer what you see. **Clear fault** does not help here, on purpose |
@@ -3464,7 +3466,7 @@ send `cock` the launcher counts as loaded, and only a shot empties it.**
   (yoke 209 mm back or more), with one spring the front window (169 mm or more).
 - **No window is free in front of the yoke: nobody goes near.** Do not force the bar, do not turn the crank for it. Look from the side, 2 m away
   and behind the front end, or with the zoom of a phone.
-- **Bar in before anyone goes near a drawn launcher**, also just to look at the line. Whoever puts it in stands on the left, behind the front
+- **`stop`, yellow plug out, then the bar in, only then anyone goes near a drawn launcher**, also just to look at the line. Whoever puts it in stands on the left, behind the front
   end, and touches nothing else.
 - **Bar out before `fire`**, then everybody behind the launcher.
 - **Nobody in front, also not with the bar in:** it stops the carriage, not the dart.
@@ -3518,9 +3520,9 @@ For every shot:
 1. The left lever: `S` is off in `sw` while the launcher is empty. Dart or dummy in, tied to the line: `S` comes on. `S` always on: the lever is
    stuck, bend it free before anything else.
 2. `cock`, wait for `READY`.
-3. Look at the line, from 2 m away, or close up only with the **red safety bar in**: from the drum to the dart it must lie straight, not in
+3. Look at the line, from 2 m away, or with the zoom of a phone. Closer only with `stop`, yellow plug out and the **red safety bar in**: from the drum to the dart it must lie straight, not in
    loops. A loop at the shot can catch the dart.
-4. **Red safety bar out**, if it was in. Everybody behind the launcher, nobody in front.
+4. **Red safety bar out**, if it was in. Everybody behind the launcher, nobody in front. Only then the plug in again, if it was out.
 5. `arm`, `fire` with the number. After the shot wait for `RESET` before anyone goes near.
 
 | Springs | draw | highest `amps` in the draw (`peak_a` in `status`) | shot after `fire` | how far |
@@ -3549,7 +3551,7 @@ Then `set require_seated true` again.
 #### When something binds
 
 A draw stops with `STALL` or `OVERCURRENT`, or the 20 A fuse blows. **The launcher is loaded, also half drawn: hands off the hand crank and
-the gears.** Near the end of a draw a small turn of the crank lets the carriage go. If anyone has to go near: red safety bar in
+the gears.** Near the end of a draw a small turn of the crank lets the carriage go. If anyone has to go near: `stop`, yellow plug out, then the red safety bar in
 first, into the window just in front of the yoke. No window is free in front of it: hands off the rail and the springs.
 
 1. Bar out, area clear, dart or dummy in the launcher and tied to the line. `clear`, `cock`. It carries on: `arm`, `fire`, now it is empty.
@@ -3604,7 +3606,7 @@ A1, A5 and part B belong to the dart, the others to the base. Neither waits for 
 
 | Step | What | Sheet | Go on when |
 |---|---|---|---|
-| B1 | One drill in your hand | `testkit/protocols/T1_drill_bite.pdf`, part A | it pulls itself in within about 5 s at 150 g in soft soil |
+| B1 | One drill in your hand | `testkit/protocols/T1_drill_bite.pdf`, part A | past 2 cm and still going within 40 s, at 150 g in soft soil |
 | B2 | It turns itself upright and drills in | `BENCH_TEST.md` step 9 | upright from its back and both sides, `ANCHORED`, comes out again after `RELEASE` |
 | B3 | How hard can you pull | `kedge/DART_PULLTEST.md` test 2 | you know the lowest pull that moved it, for each soil |
 

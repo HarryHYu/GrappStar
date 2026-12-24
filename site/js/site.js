@@ -22,6 +22,8 @@ export function whenNear(el, fn, margin = '60%') {
 // films in the text play while they are on the screen, silently, unless less motion is wanted
 // (and unless data are to be saved). Before that not even their picture is loaded.
 const still = calm || navigator.connection?.saveData;
+// a very slow line, or somebody who saves data: big things load only when they are asked for
+export const thin = navigator.connection?.saveData || /2g|3g/.test(navigator.connection?.effectiveType || '');
 document.querySelectorAll('video[data-play]').forEach(v => {
   whenNear(v, () => { if (v.dataset.poster) v.poster = v.dataset.poster; });
   if (!still) new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? v.ended || v.play().catch(() => {}) : v.pause()), { threshold: .4 }).observe(v);

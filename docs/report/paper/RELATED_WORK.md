@@ -1,4 +1,4 @@
-# Related work: 36 sources that were opened
+# Related work: 37 sources that were opened
 
 Opened on 23 and 24 December 2026 by the AI helper. **"Text"** means: the whole text was open, and the summary and the parts used here were read. It does not mean that every page was read. **"Summary"** means: only the page with the summary was open. Before you cite one, read it yourself. Several journals demand exactly that (VENUES.md).
 
@@ -91,6 +91,14 @@ Both were seen only as a summary. Read them in full, with help for the Chinese, 
 | 36 | Bai and others 2025, [Threaded and plain model piles](https://www.mdpi.com/2075-5309/15/19/3581) | text, the end as a summary | Pressed **down**: about 1.5 times as much as a plain pile of the same outside width |
 
 **Source 35 does not close the gap, but it must be cited.** Its formula used the shaft without the thread. On average it gave 19 % too little, 34 % too much and 16 % too little at the three sites. From this the author concludes that the effect of the thread is minimal. Three reasons why this does not answer our question: there was no plain pile beside the threaded ones. The errors are as large as the 18 % we look for. And the top 5 to 24 pile widths have **no thread at all**, while the author says that a level pull is held by about the top 10.
+
+## The pull that is needed
+
+| # | Source | Opened | What they measured |
+|---|---|---|---|
+| 37 | Fujiwara and others 2020, [Locked wheels in dry sand](https://www.springerprofessional.de/estimation-of-resistance-force-at-steady-state-sinkage-for-cylin/18527786) | text | Single locked wheels of 17 to 35 cm: 0.84 to 0.97 of the load on them, read off the figures |
+
+The sources about carts and wheels, and those we could not open, stand in CART_PAPER_PROTOCOL.md.
 
 ## Not opened, so not counted
 

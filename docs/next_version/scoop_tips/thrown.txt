@@ -1,0 +1,12 @@
+as it is: 140 g
+120 g of coins on the blade: 260 g
+flat V + 40 g at the nose: 194 g
+two blades, no wrong side: 161 g
+two blades + 60 g on each: 281 g
+tumbling     as it is                     stirred    holds  16, nose under  20; hold when it holds 0.70; lies after landing: within 15 degrees of straight 21, 15 to 75 41, 75 to 120 22, on its back 16; balance error 1.30
+tumbling     as it is                     skin x0.4  holds  24, nose under  35; hold when it holds 0.81; lies after landing: within 15 degrees of straight 21, 15 to 75 41, 75 to 120 22, on its back 16; balance error 1.21
+tumbling     as it is                     skin x1.0  holds  20, nose under  16; hold when it holds 0.74; lies after landing: within 15 degrees of straight 20, 15 to 75 40, 75 to 120 23, on its back 17; balance error 1.27
+tumbling     120 g of coins on the blade  stirred    holds  38, nose under  59; hold when it holds 0.88; lies after landing: within 15 degrees of straight 32, 15 to 75 43, 75 to 120 12, on its back 13; balance error 2.26
+tumbling     120 g of coins on the blade  skin x0.4  holds  48, nose under  71; hold when it holds 0.89; lies after landing: within 15 degrees of straight 31, 15 to 75 44, 75 to 120 12, on its back 13; balance error 2.34
+tumbling     120 g of coins on the blade  skin x1.0  holds  46, nose under  52; hold when it holds 0.88; lies after landing: within 15 degrees of straight 32, 15 to 75 43, 75 to 120 12, on its back 13; balance error 2.22
+tumbling     flat V + 40 g at the nose    stirred    holds  54, nose under  76; hold when it holds 0.71; lies after landing: within 15 degrees of straight 21, 15 to 75 53, 75 to 120 14, on its back 12; balance error 2.67

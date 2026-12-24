@@ -633,14 +633,14 @@
   },
   "EDGE_FIX": {
    "frame": {
-    "edges": 960,
-    "mm": 538.0,
+    "edges": 962,
+    "mm": 542.6,
     "at_0p6": 813,
     "at_0p4": 74,
-    "at_0p25": 73,
-    "skipped": 285,
-    "expected_mm3": 94.67,
-    "removed_mm3": 98.51,
+    "at_0p25": 75,
+    "skipped": 283,
+    "expected_mm3": 94.81,
+    "removed_mm3": 98.99,
     "pass2_edges": 0,
     "extended": 764
    },
@@ -1872,7 +1872,7 @@
     18.7,
     18.7
    ],
-   "volume_cm3": 5.75,
+   "volume_cm3": 5.74,
    "watertight": true,
    "nsolids": 1,
    "material": "PPA-CF",
@@ -2146,7 +2146,7 @@
     18.7,
     18.7
    ],
-   "volume_cm3": 5.77,
+   "volume_cm3": 5.76,
    "watertight": true,
    "nsolids": 1,
    "material": "PPA-CF",

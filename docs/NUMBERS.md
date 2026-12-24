@@ -33,7 +33,7 @@ Made by `docs/build/machine_numbers.py`. **Change nothing here by hand.** Each n
 | Pull for a rover dug in to its axles, wheels dead | **1.3 times its weight (0.8 to 2.3)** | calculated from guesses | [HOW_HARD_SOURCES.md](report/HOW_HARD_SOURCES.md) | 24 Dec 2026 |
 | The same, wheels turning slowly | **0.3 times its weight (0 to 0.8)** | calculated from guesses | [HOW_HARD_SOURCES.md](report/HOW_HARD_SOURCES.md) | 24 Dec 2026 |
 | Thrown scoop, 104 g, dry sand: holds after | **12 to 17 of 100 throws** | calculated | [THROWN.md](next_version/scoop_tips/THROWN.md) | 24 Dec 2026 |
-| Scoop laid down by hand, 140 g, dry sand: holds | **86 to 100 of 100** | calculated | [THROWN.md](next_version/scoop_tips/THROWN.md) | 24 Dec 2026 |
+| Scoop laid down by hand, 140 g, dry sand: holds | **10 to 100 of 100, we plan with 85** | calculated | [THROWN.md](next_version/scoop_tips/THROWN.md) | 24 Dec 2026 |
 | Missions with the thrown 104 g scoop, 3 kg rover | **9 to 13 of 100 free it** | calculated, two of the four factors guessed | [missions.txt](next_version/scoop_tips/missions.txt) | 24 Dec 2026 |
 | Of 100 imagined places, 3 kg rover | **no machine 58, scoop laid by hand 32, screw 10** | calculated from guesses | [README.md](next_version/which_way/README.md) | 24 Dec 2026 |
 | Plough of a university team, dry sand | **75 N (58 to 90)** | measured by others | [README.md](../README.md) | 2025 |
@@ -56,3 +56,5 @@ You find one of these in a paper, and it does not say "old"? Then the paper is b
 | the small cart in salt, print 04 | left the plan |
 | a thrown scoop frees the rover in about half of the missions, 54 of 100 | 9 to 13 of 100 with today's light scoop |
 | of the scoop's 32 places 16 are for throwing | none, all 32 are laid down by hand |
+| a scoop laid down by hand holds in 86 to 100 of 100 | 10 to 100 of 100, we plan with 85 |
+| the drills get past 2 cm in 9 to 21 of 100 settled garden soils | roughly 10 to 30 of 100 places, settled and moist, by three sums |

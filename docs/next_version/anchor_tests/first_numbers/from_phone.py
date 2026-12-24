@@ -18,7 +18,7 @@ Made-up numbers (the word PRETEND, INVENTED or PRACTICE anywhere in the file, or
 Needs numpy, scipy, matplotlib, Pillow."""
 import argparse, base64, csv, glob, html, io, json, math, os, re, shutil, statistics as st, subprocess, sys
 H = os.path.dirname(os.path.abspath(__file__)); K = os.path.dirname(H); REPO = os.path.abspath(os.path.join(H, *[".."] * 4)); sys.path.insert(0, K)
-import analyse as A
+import garden_analyse as A
 THREE = ("thick stick", "long screw", "middle stick"); QUESTIONS = (("long screw", "thick stick"), ("long screw", "middle stick")); STOP, PLAN, DAY_TWO, ODD, STEP1, LAST = 15.0, 12, 7, 2.5, A.STEP1, 48
 FAKE = re.compile(r"PRETEND|INVENTED|PRACTI[CS]E|MADE.?UP", re.I); KIT = re.compile(r'\{\s*"kit"\s*:\s*"grappstar_testkit"'); HEAD_114 = "**Results (table 11.4 of the test kit)**"; MARK = ("### Garden test: the first real numbers", "*The garden numbers end here. The program from_phone.py wrote them, do not change them by hand.*")
 NAMES = {"thick": "thick stick", "thick peg": "thick stick", "long": "long screw", "screw": None, "stick": None, "mid": "middle stick", "middle": "middle stick", "mid stick": "middle stick", "middle peg": "middle stick", "thin": "thin stick", "wide": "wide screw", "drill": "dart's drill"}

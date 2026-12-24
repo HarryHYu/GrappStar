@@ -19,20 +19,20 @@
 
 | In the calendar | What you do behind this door | Have ready |
 |---|---|---|
-| The drill again | the lowest push that said yes, 10 times, in the ground where it said yes; **after the first 5 each time once only pressed, not turned** (last page of `BITE_TEST`, 6 minutes). No yes at all? Then 1 kg in the bed. Your hand did it? 150 g, 5 times the right way and 5 times the WRONG way, and let a water bottle push (print 05_drill_guide). After that the rod test in both grounds (NAIL_TEST): the "why". Bed not tried yet? That comes first: cable plans there and an adult shows the place, else a bucket of loose garden soil | a nail 4 mm thick, point filed flat; board |
+| The drill again | the lowest push that said yes, 10 times, in the ground where it said yes; **after the first 5 each time once only pressed, not turned** (last page of `BITE_TEST`, 6 minutes). No yes at all? Then 1 kg in the bed. Your hand did it? 150 g, 5 times the right way and 5 times the WRONG way, and let a water bottle push (print 05_drill_guide). After that the rod test in both grounds (NAIL_TEST): the "why". Bed not tried yet? Do it before these ten: cable plans there and an adult shows the place, else a bucket of loose garden soil | a nail 4 mm thick, point filed flat; board |
 | Garden, first morning | garden pull test, rounds 1 to 6: 18 pulls | garden plate, spare stick and spare screw |
 | Garden, second morning | garden pull test, rounds 7 to 12: 18 pulls, 1.5 h. Rain: one day later | second form |
 | The four drill ends (only Diamond: after the hand-in) | **in the morning, before the writing:** later it is too hot. Ordinary ground, 150 g. In round 1 all four under 1 cm? Write it down, then start again with 300 g, and if needed with 1 kg. 5 rounds with the push where one gets in | the four ends; one form for each push |
 | Clean the plastic dart | leg by hand. The dart is the model in the film | |
 | Sand day | dry sand in reach: morning 1, only the cart: locked, free, turned. No sand: a free day | pram or toy truck with 5 kg, or the printed cart, 8 h |
-| Only with hours left over | the small screw (the zip, folder sheets, file Small_screw). Or garden pull test, rounds 16 to 20: 20 pulls, 1.5 h | `01b_garden_other_six`, 2 h 56, and `PULL_FORM` page 2 |
+| Only with hours left over | the small screw (First_week.zip, folder sheets, file Small_screw). Or garden pull test, rounds 16 to 20: 20 pulls, 1.5 h | `01b_garden_other_six`, 2 h 56, and `PULL_FORM` page 2 |
 | After both hand-ins, not in the calendar | Only now choose a road. **In the DUG BED at 150 g, at least 2 of 3 yes at 45 degrees and 2 of 3 flat?** **Road A:** the plastic dart turns over with one motor on a cable (ONE_MOTOR), then the black dart, only for dug soil. **No battery cell ever goes into the plastic dart**. Else **road B:** the dart gets no wires. One motor turns the best new end (T1 part A) | battery card read, an adult beside you |
 
 | Print next | Do NOT print |
 |---|---|
-| **four drill ends:** `DRILL_ENDS_1_with_knob_PLA.3mf`, 1.9 h, 58 g (in the zip: `12_four_drill_ends`) | **the strong black dart parts:** they have today's drill |
+| **four drill ends:** `DRILL_ENDS_1_with_knob_PLA.3mf`, 1.9 h, 58 g (in the big zip: `12_four_drill_ends`) | **the strong black dart parts:** they have today's drill |
 | the key test (50 minutes): it is in the film, shot C | **launcher plates, also the winch, before both hand-ins:** the next anchor may need another launcher |
-| after both hand-ins, only with dry sand in reach and only if the small sharp scoop (42 min) bit in 8 of 10 drops (the zip, folder sheets, file Ten_drops): `middle_scoop_sharp_PLA.3mf` (folder scoop_edge), 4.4 h, 118 g | a second drill of the old kind |
+| after both hand-ins, only with dry sand in reach and only if the small sharp scoop (42 min) bit in 8 of 10 drops (the big zip that comes later, folder sheets, file Ten_drops): `middle_scoop_sharp_PLA.3mf` (folder scoop_edge), 4.4 h, 118 g | a second drill of the old kind |
 
 **For the competitions, in your own words.** The facts you now have: how often it went in where the bed was dug, how often in ordinary ground, how hard the thin rod was to push, what the new ends did. **Always both numbers, where it went in and where not.** Tell it also if the new end is not better. The new ends were drawn by the AI tool: say "we tried", not "we drew".
 

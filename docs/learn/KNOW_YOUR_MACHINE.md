@@ -111,7 +111,7 @@ Soft rubber-like plastic. It takes the hit and protects the camera that looks ou
 
 A small computer board with WiFi, two motor drivers (each can run two motors both ways), a tilt sensor that feels which way is down, a current sensor, a small camera with its own video sender, two lithium cells and a converter that makes 5 V. **No wire runs along the line.** In a bench test the board became very hot after about 40 minutes, and nobody knows why yet.
 
-![The dart taken apart. Grey: frame and trays. Red: drills on their arms. Orange: leg and soft nose. Pale blue: covers.](../report/fig/fig04_dart_exploded.jpg "96 mm")
+![The dart taken apart. The covers, the frame and trays, the two arms with their drills, the leg and the soft nose, pulled apart.](../report/fig/fig04_dart_exploded.jpg "96 mm")
 
 **Say it in one sentence**
 
@@ -123,7 +123,7 @@ A small computer board with WiFi, two motor drivers (each can run two motors bot
 
 # 3. The launcher
 
-![The launcher with the dart in place. Green: the two side plates that carry everything.](../report/fig/fig02_launcher.jpg "106 mm")
+![The launcher with the dart in place. The two tall side plates carry everything.](../report/fig/fig02_launcher.jpg "106 mm")
 
 ### Springs, rail and sled
 
@@ -174,7 +174,7 @@ It goes through a window in both walls of the rail, just in front of the drawn y
 
 # 4. One motor, two directions
 
-![Orange is the way that does the work. The direction of the motor alone decides.](fig/two_ways.png "138 mm")
+![The strongly drawn boxes do the work, the pale ones do nothing. The direction of the motor alone decides.](fig/two_ways.png "138 mm")
 
 **What it does.** The motor is a 12 V wiper motor from a car. Gears with 16 and 44 teeth make it slower and stronger. They turn the main shaft, a six sided bar. Two things sit on it.
 
@@ -203,7 +203,7 @@ It goes through a window in both walls of the rail, just in front of the drawn y
 
 # 5. The computers and the radio
 
-![Three computers. Orange boxes think, dashed lines are radio.](fig/talk.png "168 mm")
+![Three computers. The shaded boxes think, dashed lines are radio.](fig/talk.png "168 mm")
 
 **What they do.** Three computers share the work, and each one keeps itself safe.
 
@@ -345,7 +345,7 @@ The most important number, and the least certain. The simple school picture: a d
 | freshly dug garden bed | 2 kPa, 12.5 kN/m³, 28° | 19 N | **17 N** | 10 to 28 N |
 | dry sand | 0 kPa, 16 kN/m³, 32° | 8 N | **6 N** | 3 to 14 N |
 
-**True only if the drills get in.** By two sums the drill passes the first 2 cm in only about 15 to 25 of 100 settled garden soils, and where the drills really stop, only 6 to 8 of 100 such soils hold 38 N (14 to 42 if the top 2 cm are firm); a twenty minute test by hand decides. **The better sum** does two things more. It looks at the whole wedge of soil that the leaning drill has to push up and out. And it balances the whole dart. The line pulls 18 mm above the ground, the drills hold about 25 mm below it: 38 N x 0.043 m = 1.6 N m tip the **nose up**. When the nose rises, the drills come out a little and hold less. In this sum that ends the hold in every soil, not a broken part. A second sum says that the soil gives way first. The last column comes from 200 made up soils of each kind, and is a little wider still, because the formulas are not exact.
+**True only if the drills get in.** In settled, moist garden soil the black dart gets past 2 cm in roughly 10 to 30 of 100 places by three sums, in lawns in 4 to 11, in dry ground hardly ever, and all the way in in 0 or 1. Nothing is tested. That is with the leg out in front and the rope loose. Where the drills really stop, only 6 to 8 of 100 such soils hold 38 N (14 to 42 if the top 2 cm are firm); a twenty minute test by hand decides. **The better sum** does two things more. It looks at the whole wedge of soil that the leaning drill has to push up and out. And it balances the whole dart. The line pulls 18 mm above the ground, the drills hold about 25 mm below it: 38 N x 0.043 m = 1.6 N m tip the **nose up**. When the nose rises, the drills come out a little and hold less. In this sum that ends the hold in every soil, not a broken part. A second sum says that the soil gives way first. The last column comes from 200 made up soils of each kind, and is a little wider still, because the formulas are not exact.
 
 **The simulation is no help here, and this is the best lesson of the project.** Older papers say 49 N in loam and 17 N in dry sand "from the simulation". But the simulation had been **told** that one drill holds 25 N in loam and 7 N in sand. Two drills and a rubbing belly, and out come 49 and 17. Nobody found a source for the 25 and the 7. A simulation gives back what you put in. Only a pull test with a luggage scale can settle this number.
 

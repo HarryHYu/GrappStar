@@ -314,7 +314,7 @@ def held(e):
     s = MS.SETS[int(e) - 1]
     o = [("cover", " ".join([s["goal"], s["not_yet"], s.get("more", ""), *s["when"]]))]
     if e in "123":          # what he holds beside the folder: the thin folder, and the sheets that lie in the zip and so left the folder
-        o += [("card for every test", t) for t in pages("docs/safety/SMALL_TESTS_CARD.pdf")] + [("thin folder", t) for t in pages("docs/build/thin/THIN_FOLDER.pdf")] + [(f[0], t) for f in s["files"] if MS.GONE.get(f[0].lstrip("+"), [""])[0] == "zip" for t in pages(zipped(f[1]))]
+        o += [("card for every test", t) for t in pages("docs/safety/SMALL_TESTS_CARD.pdf")] + [("thin folder", t) for t in pages("docs/build/thin/THIN_FOLDER.pdf")] + [(f[0], t) for f in s["files"] if MS.GONE.get(f[0].lstrip("+"), [""])[0] == "zip" for t in pages(zipped(f[1]))] + [("Drill_test", t) for t in pages("docs/next_version/faster_print/print_these_next/sheets/Drill_test.pdf")]
     for _, f in MS.names(s):
         pp = [text(f[1])] if not f[1].endswith(".pdf") else [t for t in pages(f[1]) if not any(h in t[:300] for h in (f[2] if len(f) > 2 else []))]
         o += [(f[0], " ".join(t.split())) for t in pp] + ([(f[0], f[3])] if len(f) > 3 else [])
@@ -351,7 +351,7 @@ def test_no_sheet_twice_and_not_too_many():
 
 
 # ---- the diet (docs/build/DIET.md): what a sheet that left the folder said about stopping, and in which words he holds it now. (sentence of the old sheet, words now)
-MOVED = [("Stop at 3 kg, or when the drill has moved 2 cm", "Stop at 3 kg, or when it has moved 2 cm"), ("Without a nail stop at 1.5 kg", "drill without a nail 1.5 kg"), ("Stop thin stick and drill both at 5 kg", "Garden, thin stick and dart's drill 5 kg"), ("stop at 6 kg, more can bend it", "A steel tent peg: stop at 6 kg"),
+MOVED = [("Without a nail stop at 1.5 kg", "drill without a nail 1.5 kg"), ("Stop thin stick and drill both at 5 kg", "Garden, thin stick and dart's drill 5 kg"), ("stop at 6 kg, more can bend it", "A steel tent peg: stop at 6 kg"),
          ("Soft wood, never steel", "Wood on the stick, never steel"), ("Never jerk", "never jerk"), ("Never wrap the cord round your hand", "Never wrap the cord round a hand"), ("beside the board, never behind it", "beside the board, never behind it"),
          ("Only the screw, never hammer it", "Never hammer the screw, turn it clockwise, never back"), ("adult calls STOP at 15 kg", "One pull: at 15 kg"), ("STOP at 15 kg, a crack", "One pull: at 15 kg"), ("lift it by the screwdriver, never twist", "never twist"),
          ("never at the top: the drills stand on a wall", "Never lever against the wall")]
@@ -365,7 +365,7 @@ def left_pages():
     o = []
     for s in MS.SETS[:3]:
         for f in s["files"]:
-            if f[0].lstrip("+") in MS.GONE and MS.GONE[f[0].lstrip("+")][0] not in ("zip", "the zip, file 00_READ_THIS_FIRST"):
+            if f[0].lstrip("+") in MS.GONE and MS.GONE[f[0].lstrip("+")][0] not in ("zip", "First_week.zip, file 00_READ_THIS_FIRST"):
                 o += [(f[0], t) for t in pages(f[1]) if not any(h in t[:300] for h in (f[2] if len(f) > 2 else []))]
             elif f[0] in ("Photos_of_the_wiper_motor", "Dart_clean_and_try"):
                 o += [(f[0], t) for t in pages(f[1]) if any(h in t[:300] for h in f[2])]
@@ -382,7 +382,7 @@ def test_the_diet_loses_no_stop_number_and_no_never():
                 new = [b for a, b in MOVED if a in q]
                 if not (q in now or new and all(b in now for b in new)):
                     bad.append((w, q[:160], new or "write into MOVED in which words he holds this now"))
-    assert seen >= 12 and not bad, (seen, bad)
+    assert seen >= 11 and not bad, (seen, bad)
 
 
 def test_what_left_for_the_zip_is_whole_in_the_zip():
@@ -397,10 +397,13 @@ def test_what_left_for_the_zip_is_whole_in_the_zip():
                 keep = [t for t in pages(f[1]) if not any(h in t[:300] for h in (f[2] if len(f) > 2 else []))]
                 have = pages(zipped(f[1]))
                 assert len(have) >= len(keep) and all(a[:400] in " ".join(have) for a in keep), (f[0], "the sheet in the zip is another one: run print_these_next.py page")
-    assert set(MS.NOT_IN_HIS_ZIP) <= set(MS.in_zip().values()) and not any(MS.GONE[f[0].lstrip("+")][0] == "zip" and f[1] not in MS.in_his_zip() for s in MS.SETS for f in s["files"] if f[0].lstrip("+") in MS.GONE), "the zip he holds does not have it"
+    small = {os.path.basename(n) for n in zipfile.ZipFile(R("docs/next_version/faster_print/First_week.zip")).namelist()}
+    assert {n + ".pdf" for n in MS.in_small_zip()} <= small
+    drill = pages("docs/next_version/faster_print/print_these_next/sheets/Drill_test.pdf")
+    assert len(drill) == 3 and "Pull it there" in drill[1][:60] and "Stop at 3 kg" in drill[1] and "What we expect in your garden before you try" in drill[2][:80] and "What proves us wrong" in drill[2], "the covers and the plans send him to pages 2 and 3 of Drill_test"
     assert set(MS.GONE) <= {f[0].lstrip("+") for s in MS.SETS for f in s["files"]}
     for w in MS.GONE:
-        assert MS.where(w) in ("not needed", "the phone page Garden pull test") or re.match(r"the zip, |the thin folder, page |folder ", MS.where(w)), w
+        assert MS.where(w) in ("not needed", "the phone page Garden pull test") or re.match(r"First_week.zip, |the big zip |the thin folder, page ", MS.where(w)), w
         assert os.path.exists(R(MS.place(w)[1].split("#")[0])), w
 
 
@@ -462,7 +465,7 @@ def test_no_old_words():
     for f in SHEETS:
         t = text(f)
         assert not re.search("\u2014", t), (f, "long dash")
-        assert not re.search(r"print_now|HOW_TO_BUILD_1|AFTER_EACH_PLATE(?!_motor)|TEST_DAY_CARD(?!_HAND|_MOTOR)", t), f
+        assert not re.search(r"(?<!pack_v39/)print_now|HOW_TO_BUILD_1|AFTER_EACH_PLATE(?!_motor)|TEST_DAY_CARD(?!_HAND|_MOTOR)", t), f          # print_now of round 11 (soft parts, key) is the right folder, the older one is not
 
 
 # ------------------------------------------------------------------------------------------------ 3. the folder
@@ -516,8 +519,8 @@ def test_the_folder_is_up_to_date():
 
 
 # ---- sheets are called by folder and file (or by their place in the zip), never "envelope 4". Papers that still say it, with who repairs them. The list may only get shorter
-STILL = {"docs/build/thin/THIN_FOLDER.pdf": "helper/attack-beginner", "docs/build/thin/ONLY_DIAMOND.pdf": "helper/attack-beginner"}
-READS = sorted({f[1] for s in MS.SETS for f in s["files"]} | set(STILL) | {"docs/build/fix_it/fix_it.html", "docs/build/START_HERE.pdf", "docs/build/GrappStar_Build_Guide.pdf", "docs/next_version/faster_print/print_these_next/00_READ_THIS_FIRST.pdf"})
+STILL = {}          # paper: who repairs it
+READS = sorted({f[1] for s in MS.SETS for f in s["files"]} | set(STILL) | {"docs/build/thin/THIN_FOLDER.pdf", "docs/build/thin/ONLY_DIAMOND.pdf", "docs/build/fix_it/fix_it.html", "docs/build/START_HERE.pdf", "docs/build/GrappStar_Build_Guide.pdf", "docs/next_version/faster_print/print_these_next/00_READ_THIS_FIRST.pdf"})
 
 
 @pytest.mark.parametrize("f", [f for f in READS if os.path.exists(R(f))])
@@ -548,10 +551,10 @@ def test_every_folder_and_file_that_a_paper_names_is_there():
         MS.where("No_such_sheet")
 
 
-def test_the_evenings_page_stays_three_pages_and_names_the_two_dart_papers_like_the_folder():
+def test_the_evenings_page_stays_four_pages_and_names_the_two_dart_papers_like_the_folder():
     import os, subprocess
     p = os.path.join(os.path.dirname(os.path.abspath(__file__)), "black_dart_evenings", "BLACK_DART_EVENINGS.pdf")
-    assert "Pages:           3\n" in subprocess.run(["pdfinfo", p], capture_output=True, text=True, check=True).stdout
+    assert "Pages:           4\n" in subprocess.run(["pdfinfo", p], capture_output=True, text=True, check=True).stdout
     t = " ".join(subprocess.run(["pdftotext", p, "-"], capture_output=True, text=True, check=True).stdout.split())
     for w in ("sheet 1c, First drops of the black dart", "sheet 4b, First real pull of the black dart"):
         assert w in t, w

@@ -88,7 +88,7 @@ Picture: `fig3_drill_ring.png`.
 
 CALCULATED with a 3D finite element model (`hub_ring.py`; a finer mesh changes it by under 5 %; the force pair agrees with a hand sum). What it does not have: the hole for the paperclip and shocks (worse), and the steel motor shaft, which touches the inside of the drill and takes maybe a third of the load (better). So the true margin is about 1 to 1.5, not the 3.8 in the old table. If the play prints as 0.35 instead of 0.2 the stress grows by a quarter. If it prints as 0.1 it falls by a fifth.
 
-**Smallest repair.** Print the two drills in the black nylon too (about 14 g, 1 hour). It is about twice as strong across the layers, and it does not go soft in a hot car, which PLA does from about 55 C. Until then: PLA drills only up to 40 N, and look for white lines at the ring after each session.
+**Smallest repair.** Print the two drills in the black nylon too (about 14 g, 1 hour). It is about twice as strong across the layers, and it does not go soft in a hot car, which PLA does from about 55 C. Until then: PLA drills only up to 40 N, and look for white lines after each session, 17 mm from the sleeve's open end first, then at the ring.
 
 **10 minute test.** One PLA drill on its arm, arm in a vice, a bucket on a string 78 mm from the hinge. 2 kg is a 40 N pull, 3.8 kg a 75 N pull. Ten times each. No crack at 3.8 kg: I am wrong.
 

@@ -136,7 +136,7 @@ class BackOut:
         self._begin()
 
     def _begin(self):
-        self.t0, self.pushes, self.bad, self.came = None, 0, 0, 0.0
+        self.t0, self.pushes, self.bad, self.came, self.looks = None, 0, 0, 0.0, 0
         self.pics = deque(maxlen=3)
         self._push_begins()
 
@@ -154,8 +154,10 @@ class BackOut:
         self._go(GAVE_UP, "Stopped by a person. The wheels are off.")
 
     def _go(self, state, say):
+        if state != ASK:                                         # asking goes on where the waiting ended: what was seen counts
+            self.looks = 0
+            self.pics.clear()
         self.state, self.t0, self.say = state, self.t, say
-        self.pics.clear()
         self.motors.order(0.0, 0.0)
 
     def _curve(self):
@@ -180,11 +182,15 @@ class BackOut:
             self.motors.order(0.0, 0.0)
             if picture is not None:
                 self.pics.append(picture)
-            self.blind = 0.0 if ok else self.blind + dt
+            ok_now = ok and (self.eye is None or len(self.pics) > 0)
+            self.blind = 0.0 if ok_now else self.blind + dt
+            self.looks += ok_now
             if self.state == REST and ok:
                 self.way -= motion.v * dt                        # it may still roll a little
             if self.blind > 1.0:
                 self._go(GAVE_UP, "I can't see whether I move. The wheels stay off. Clean the camera or help by hand.")
+            elif not ok_now or self.looks < 3:
+                pass                                             # no push, not even a short one, while nothing measures the way since the stop
             elif self.state == REST and t - self.t0 >= r.rest_s:
                 self._judge()
             elif self.state != REST and t - self.t0 >= (r.wait_s if self.state == STOPPED else 0.0):

@@ -124,3 +124,22 @@ def test_replay_realtime(tmp_path):
 def test_missing_file():
     with pytest.raises(FileNotFoundError):
         FileSource("/nonexistent/nothing.avi")
+
+
+def test_a_forgotten_film_ends_before_the_disk_is_full(tmp_path, monkeypatch):
+    """Record was pressed and the phone went away: nobody stops the film. It ends by itself and can still be read."""
+    from types import SimpleNamespace
+    from grappstar.video import record
+    free = [2e9]
+    monkeypatch.setattr(record.shutil, "disk_usage", lambda d: SimpleNamespace(free=free[0]))
+    rec, frames = Recorder(str(tmp_path / "a.avi"), fps=30), make_frames(100)
+    for f in frames[:59]:
+        rec.write(f)
+    free[0] = 0.4e9
+    with pytest.raises(OSError, match="disk is nearly full"):
+        rec.write(frames[59])
+    size = os.path.getsize(rec.path)
+    for f in frames[60:]:
+        rec.write(f)                    # said once, then quiet
+    assert rec.full and os.path.getsize(rec.path) == size and rec.close() == rec.path
+    assert len(open(sidecar_path(rec.path)).read().splitlines()) == 60

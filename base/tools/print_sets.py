@@ -95,6 +95,50 @@ def items():
     return I
 
 
+S_DEEP = 0.4                                              # two layers of 0.2
+# The S of the strong black parts: part -> (its middle on the part, the face's direction, up of the letter, height). Found by a search over every flat face (docs/review/attack_dart11/evidence/s_faces.py):
+# at least 3 mm of air to every other part in all four states of the machine, at least 1.4 mm of plastic behind it, never looking down on the bed. The other black parts
+# (bearing keys, collar, winch gear, motor disc and ring) touch something on every face that is big enough: they get none.
+S_AT = {"launch_carriage_yoke": ((-7.5, 0.0, 94.0), (0, 0, 1), (1, 0, 0), 8.0), "launch_carriage": ((149.5, 0.0, 57.2), (0, 0, 1), (1, 0, 0), 7.5), "spring_pin": ((0.0, 39.4, 0.5), (0, 1, 0), (1, 0, 0), 6.0),
+        "launch_gear_stub": ((0.0, 0.0, 40.5), (0, 0, 1), (0, 1, 0), 8.0), "launch_sleeve": ((0.0, 0.0, 59.0), (0, 0, 1), (0, 1, 0), 8.0), "winch_shaft": ((0.0, 0.0, 19.5), (0, 0, -1), (0, 1, 0), 8.0),
+        "motor_shaft": ((0.0, 0.0, 30.5), (0, 0, 1), (0, 1, 0), 8.0), "drum_shaft": ((0.0, -11.0, 82.8), (0, -1, 0), (0, 0, 1), 7.5), "motor_pinion": ((-12.10, 5.39, 30.0), (0, 0, 1), (0.407, 0.914, 0), 5.5),
+        "motor_cover": ((-33.5, -0.4, 0.0), (0, 0, -1), (0, 1, 0), 7.0)}
+
+
+def strong_s(name, solid):
+    """The same part with a sunk S on a face that carries nothing. Only for the black files, so that a plain yoke never gets a spring by mistake. Every shape else is untouched."""
+    if name not in S_AT:
+        return solid
+    from shapely.geometry import LineString
+    c, n, up, h = S_AT[name]
+    n, up = np.asarray(n, float), np.asarray(up, float)
+    r, w = 0.25 * h - 0.25, max(1.0, 0.14 * h)                    # two bows one over the other
+    a = [(1.15 * r * math.cos(q), 0.25 * h - 0.25 + r * math.sin(q)) for q in np.radians(np.arange(25, 271, 9))]
+    line = LineString(a + [(-x, -y) for x, y in a[::-1]]).buffer(w / 2, 8)
+    return sunk(name, solid, line, c, n, up)
+
+
+def front_arrow(name, solid):
+    """An arrow to the front on the sled, in plain and in black: it also goes into the rail backward, and only a test shows it (docs/review/attack_launcher/WORST_TEN_BOOK_1.md)."""
+    if name != "launch_carriage":
+        return solid
+    from shapely.geometry import Polygon
+    return sunk(name, solid, Polygon([(0, 7), (4.2, 1.5), (1.1, 1.5), (1.1, -7), (-1.1, -7), (-1.1, 1.5), (-4.2, 1.5)]), (222.0, 0.0, 57.2), np.array([0.0, 0, 1]), np.array([1.0, 0, 0]))
+
+
+def sunk(name, solid, line, c, n, up):
+    """The part with an outline sunk into a flat face: middle c, face's direction n, up of the outline. Stops when it does not lie whole on the face or leaves less than 1 mm of plastic."""
+    B = np.eye(4)
+    B[:3, 0], B[:3, 1], B[:3, 2], B[:3, 3] = np.cross(up, n), up, n, np.asarray(c, float) - n * S_DEEP
+    s = solid - prim.place(prim.extrude(prim.poly_cs(list(line.exterior.coords)[:-1]), S_DEEP + 0.5), B)
+    lost, want = solid.volume() - s.volume(), line.area * S_DEEP
+    assert abs(lost - want) < 0.03 * want + 0.05, (name, "the mark does not lie whole on its face", lost, want)
+    B[:3, 3] = np.asarray(c, float) - n * (S_DEEP + 1.0)          # round the letter and behind it at least 1 mm of plastic is left
+    wall = prim.place(prim.extrude(prim.poly_cs(list(line.buffer(1.0).exterior.coords)[:-1]), S_DEEP + 1.0 - 0.02), B)
+    assert (wall - solid).volume() < 0.05, (name, "less than 1 mm of plastic beside or behind the mark", (wall - solid).volume())
+    return s
+
+
 def _items():
     """{set: [Item]}. Every printed part of the model is in 'test' or 'motor'; the loaded ones again in 'strong'."""
     from tools import stages as S
@@ -224,6 +268,8 @@ def pack(its, brim, tries=48, name="set", material="PLA"):
     with ProcessPoolExecutor(max_workers=os.cpu_count()) as ex:
         best = min(ex.map(one_try, [(sh, s, 0) for s in range(tries)]), key=lambda r: r[:2])
     by = {it.name: it for it in its}
+    if any(k in S_AT for k in by):                                    # packed as they were, so no part moves; only then the marks go in
+        by = {k: K.Item(k, front_arrow(k, strong_s(k, i.solid) if material == "PPA-CF" else i.solid), i.print_tf, i.qty, brim=i.brim, model=i.model) for k, i in by.items()}
     out = []
     for i in range(best[0]):
         pl = K.Plate(f"{name}_{i + 1}_of_{best[0]}" if best[0] > 1 else name, material, [])
@@ -361,19 +407,25 @@ def plan(only=None, tries=None):
 
 def make(only=None):
     """Pack, write, check that nothing touches and nothing is missing, slice for real, draw."""
-    if not only or set(only) & {"motor", "motor_strong"}:
+    if not only or {w.split(":")[0] for w in only} & {"motor", "motor_strong"}:
         from cad.parts import motor as MO
         from tools import stages as S
         MO.must_fit(S._P())
     os.makedirs(os.path.join(OUT, "pictures"), exist_ok=True)
     fn = os.path.join(OUT, "sets.json")
     res = json.load(open(fn)) if os.path.exists(fn) else {}
-    for k, pls in plan(only).items():
+    which = {w.split(":")[0]: int(w.split(":")[1]) for w in only or [] if ":" in w}          # "hand:6": only the sixth plate of this set is written again
+    for k, pls in plan([w.split(":")[0] for w in only] if only else None).items():
         want = sorted(f"{i.name}_{c + 1}" if i.qty > 1 else i.name for i in groups()[k] for c in range(i.qty))
         have = sorted(n for p in pls for n, *_ in p.placed)
         assert want == have, (k, set(want) ^ set(have))
+        before = res.get(k, [])
         res[k] = []
-        for p in pls:
+        for i, p in enumerate(pls):
+            if k in which and i + 1 != which[k]:
+                assert before[i]["parts"] == [n for n, *_ in p.placed], (p.name, "is packed in another way than the file that lies there")
+                res[k].append(before[i])
+                continue
             for a in range(len(p.placed)):
                 for b in range(a):
                     g = p.placed[a][2].min_gap(p.placed[b][2], 12.0)
@@ -399,11 +451,12 @@ PLAIN = [("The files: 4h and 3d; the black parts of the motor side are 2e and 5e
          ("the small gear from stage 2", "the small gear from part A"), ("(as in stage 2)", "(as in part A)"), ("from stage 4", "from BOOK_3"), ("Winch gear from stage 3", "Winch gear"),
          ("goes back as in stage 4", "goes back as in BOOK_1"), ("as in stage 4", "as in BOOK_3"),
          ("did in stages 3 and 4", "did in BOOK_1"), ("This stage joins", "This part joins"), ("In this stage only", "On this sheet only"), ("In this stage", "On this sheet"), ("This stage shows", "This part shows"),
+         ("**No spring on the plain plastic parts.**", "**No spring on the plain plastic parts. Look for the small sunk S** on the sled, the yoke, all four spring pins, the gear axle, the launch sleeve and the winch shaft: **no S, no spring.** (The two keys and the collar have no room for one.)"),
          ("this stage works without the line", "this part works without the line"), ("from stage 2", "from part A"), ("Winch gear from stage 3", "Winch gear")]
 # these files are printed in another order than the stages: the big deck tile comes last (tools/book_of_plates.py), so step 3 needs a second stand
 STAND = [("The big deck tile alone, without the small one, is your stand. Slide the foot of the right side plate (1, the one with the big SQUARE hole) back under the bridge on the tile until it stops, lower its front: "
           "the foot drops behind the low step. 1 screw at the front of the foot, and the plate stands by itself.",
-          "The right side plate (1, the one with the big SQUARE hole) needs a stand: the big deck tile or two equal piles of heavy books. **Books:** the plate stands upright between the two piles. "
+          "The right side plate (1, the one with the big SQUARE hole) needs a stand: the big deck tile or two piles of heavy books. **Books:** the plate stands upright between the two piles, right up to 14 cm high, left only 8 cm: the gears pass over it. The left pile goes away before the left plate comes. "
           "**Tile:** alone, without the small one. Slide the foot of the plate back under the bridge on the tile until it stops, lower its front: the foot drops behind the low step. 1 screw at the front of the foot, and the plate stands by itself."),
          ("Now take the screw out of the foot, slide the launcher forward and lift it off the tile: it stands on its own two feet.",
           "Now it stands on its own two feet: take the books away, or take the screw out of the foot, slide the launcher forward and lift it off the tile.")]

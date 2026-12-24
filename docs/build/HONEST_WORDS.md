@@ -1,0 +1,72 @@
+# Sentences that may stand without "should" or "by our sums"
+
+Read by `test_honest_words.py`. Each one is true as it stands: a thing somebody did, a fact of the drawing, or an instruction. Add a line only after reading it.
+
+- `docs/business/AFTER_THE_FINDINGS.md` - 3 of 10 people tell a real case with a date and a cost, and one of them lets you test on their ground.
+- `docs/business/AFTER_THE_FINDINGS.md` - The sand mornings: the 5 kg cart with turned wheels needs under 2.5 kg, and the 140 g scoop holds 4.3 kg or more.
+- `docs/business/AFTER_THE_FINDINGS.md` 3 of 25 public cases were in loose soil, and those robots weigh 40, 104 and 470 kg.
+- `docs/business/AFTER_THE_FINDINGS.md` 77 h of printing and about 15 h of work for the hand version alone
+- `docs/business/AFTER_THE_FINDINGS.md` Most robots that cost real money are that heavy (g)
+- `docs/business/AFTER_THE_FINDINGS.md` Opened on 23 December 2026: robot day for children (a day in July 2026), insurance for makers, about A$110 a month (2023 to 2024; I count A$115), who needs a check to work with children.
+- `docs/business/AFTER_THE_FINDINGS.md` Or the first hour: the screw holds 2.5 kg where it stops, in 2 of 3 and then in 8 of 10 pulls.
+- `docs/business/AFTER_THE_FINDINGS.md` The consumer law holds for every business that sells here, also a tiny one.
+- `docs/business/AFTER_THE_FINDINGS.md` The rover that throws an anchor
+- `docs/business/AFTER_THE_FINDINGS.md` Things must be safe, work, and do what you said.
+- `docs/business/AFTER_THE_FINDINGS.md` Warning: "you are beginning to dig in"
+- `docs/business/AFTER_THE_FINDINGS.md` When it digs in fast (1 to 2 s), in 0 of 71.
+- `docs/business/AFTER_THE_FINDINGS.md` Yes, once something is measured.
+- `docs/business/AFTER_THE_FINDINGS.md` the adult who runs it needs a check to work with children.
+- `docs/business/WHO_TO_ASK_FIRST.md` The first garden days come before any answer: keep one closed jar of soil from each spot now, then it can still be measured
+- `docs/business/src/page.html` They weigh 40, 104 and 470 kg.
+- `docs/business/src/page.html` Warning "you dig in"
+- `docs/business/src/page.html` Yes, once something is measured
+- `docs/business/src/page.html` risk form, insurance, check to work with children
+- `docs/classpack/BOTTLE_METHOD.md` - Bottle full (1.5 kg) and it still holds: stop, write "more than 1.5".
+- `docs/classpack/BOTTLE_METHOD.md` Example: the bottle weighs 0.80 kg, the edge number is 0.7.
+- `docs/classpack/BOTTLE_METHOD.md` One person holds the scale firmly down.
+- `docs/classpack/BOTTLE_METHOD.md` Tape the pen along the rim, so that the string runs over something smooth and round.
+- `docs/classpack/BOTTLE_METHOD.md` The string rubs on the pen, so the anchor feels less than the bottle weighs.
+- `docs/classpack/BOTTLE_METHOD.md` Weigh the bottle with the water.
+- `docs/classpack/BOTTLE_METHOD.md` What it is good for: even dry sand can be measured like this.
+- `docs/classpack/TEACHER.md` - Dry sand cannot be used with a scale: the stick holds less than 0.3 kg there.
+- `docs/classpack/TEACHER.md` Damp sand (long jump pit) works too.
+- `docs/classpack/TEACHER.md` Pupils measure how hard the ground holds a small anchor.
+- `docs/classpack/TRIAL_WITH_FRIENDS.md` - Plastic turns white, cracks or bends: throw it away, take a photo first.
+- `docs/classpack/TRIAL_WITH_FRIENDS.md` All three hold about the same
+- `docs/classpack/TRIAL_WITH_FRIENDS.md` Damp sand works too.
+- `docs/classpack/TRIAL_WITH_FRIENDS.md` Explain to me why the ground holds the anchor.<br>&nbsp;<br>&nbsp;
+- `docs/classpack/TRIAL_WITH_FRIENDS.md` They like it, but cannot say why the ground holds
+- `docs/classpack/TRIAL_WITH_FRIENDS.md` Water it a little until a ball of soil just holds.
+- `docs/report/GrappStar_Report.md` A launched anchor that turns upright and drills in, for bridging rivers: a US application that was abandoned [R2].
+- `docs/report/GrappStar_Report.md` A root-like device that pushes itself into the soil and holds about 120 N upward: 2025 [R4].
+- `docs/report/GrappStar_Report.md` A spring launcher on a rover of half a metre throws a 250 g plough on a line.
+- `docs/report/GrappStar_Report.md` A winch winds the springs, pulls the rover and brings the plough home.
+- `docs/report/GrappStar_Report.md` Five equal screws hold the dart together.
+- `docs/report/GrappStar_Report.md` Hold in dry sand
+- `docs/report/GrappStar_Report.md` It was built and measured.
+- `docs/report/GrappStar_Report.md` It works in made-up clips [S48].
+- `docs/report/GrappStar_Report.md` Section 10 lists the few things that were built and measured.
+- `docs/report/GrappStar_Report.md` So the speed of the wheels must be measured.
+- `docs/report/GrappStar_Report.md` Still, in dry sand the plough is clearly better, simpler and proven.
+- `docs/report/GrappStar_Report.md` The big gear comes to a gap without teeth, the sled is free, the springs throw the dart.
+- `docs/report/GrappStar_Report.md` The closest work is the Resettable Land Anchor Launcher of 2025 [R1].
+- `docs/report/GrappStar_Report.md` The dart must work however it lands
+- `docs/report/GrappStar_Report.md` The line runs off the drum.
+- `docs/report/GrappStar_Report.md` This works only when the arms are all the way down.
+- `docs/report/GrappStar_Report.md` Those three weigh 40, 104 and 470 kg, too heavy for our anchor.
+- `docs/report/GrappStar_Report.md` Turn upright.
+- `docs/report/GrappStar_Report.md` Where our own reviewers proved us wrong.
+- `docs/report/GrappStar_Report.md` built and measured
+- `docs/report/short/SHORT_REPORT.md` ## What will be measured in January
+- `docs/report/short/SHORT_REPORT.md` *A project about an anchor that a robot can throw, and about finding out where our own sums were wrong.
+- `docs/report/short/SHORT_REPORT.md` - A plain tent stake of 14 grams, set by hand, held 108 N in sandy soil and 243 N in firmer garden soil.
+- `docs/report/short/SHORT_REPORT.md` A car driver who is stuck gets out, hammers something into the ground, hooks a rope to it and winds the car free.
+- `docs/report/short/SHORT_REPORT.md` A first plastic dart was really printed, and its parts were tried for fit.
+- `docs/report/short/SHORT_REPORT.md` In dry beach sand it held 75 N on average.
+- `docs/report/short/SHORT_REPORT.md` Measured
+- `docs/report/short/SHORT_REPORT.md` Mostly further runs of the same AI tool that had made the drawings and the sums, told to attack them.
+- `docs/report/short/SHORT_REPORT.md` Only the black marks are measured, by other people.
+- `docs/report/short/SHORT_REPORT.md` That works surprisingly well.
+- `docs/report/short/SHORT_REPORT.md` There it was: a line that said that each drill can hold 25 N.
+- `docs/report/short/SHORT_REPORT.md` Two plastic darts were printed, the parts of one were tried for fit.
+- `docs/report/short/SHORT_REPORT.md` We tried our camera warning on other people's films: it came in time in 1 of 8 cases at best.

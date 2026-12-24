@@ -28,9 +28,9 @@ def test_missing_include_gives_placeholder():
 def test_dart_printlist_lists_plates():
     """the dart's files are those of its newest print folder, with the warning that the strong black body waits for the measurements"""
     out = mg.printlist_dart()
-    for must in ("round10_strong_black_parts", "3_dart_soft_parts_TPU", ".3mf", "not yet"):
+    for must in ("round11_black_1_leg", "round11_black_3_LAST_the_body", "round11_soft_parts_TPU", ".3mf", "not yet"):
         assert must in out, must
-    assert "4_dart_real_black_parts" not in out, "the file of the round before"
+    assert "4_dart_real_black_parts" not in out and "strong_black_parts" not in out, "the file of the round before"
 
 
 def test_parts_section_has_no_codes():

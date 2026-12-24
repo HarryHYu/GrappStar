@@ -6,7 +6,7 @@ Everything in this folder is a **computer picture of the design, not a photo**. 
 
 What we chose ourselves: the colours, how shiny the plastic is, the soil, the grass, the trees and the light. The motor and the small parts on the circuit boards are simple shapes in the right place and size. The dark block under the launcher only stands for "something that carries it". So does the plain dark rover in the second versions (names with a 2) and in g_home3: it is a stand-in, not a design of ours, and has the size of the rover in the moving model of our website.
 
-The launcher changed a little while the pictures were being made. i_build_launcher2, j_gears and m_glass_launcher show its last shapes. In the older pictures and films the corner of the side plates, the two bridges on the deck, the sled's cross piece and the floor of the winch still have their earlier shape; the differences are a few millimetres.
+The launcher changed a little while the pictures were being made. turn_launcher shows it as drawn on 24 December 2026; i_build_launcher2, j_gears and m_glass_launcher show the shapes of 23 December. In the older pictures and films the corner of the side plates, the two bridges on the deck, the sled's cross piece and the floor of the winch still have their earlier shape; the differences are a few millimetres.
 
 ## Pictures
 
@@ -29,6 +29,9 @@ The launcher changed a little while the pictures were being made. i_build_launch
 | winch_bench_tall.jpg | The same winch, upright for a phone. Drawn, **not built, not tested**. |
 | scoop_beach_tall.jpg | The cart and the scoop on the beach, upright for a phone. Posed by hand, not calculated; **not built, not tested**. |
 | first_drop.jpg, first_drop_tall.jpg | The dart hangs nose down on its cord over a dug bed, drills taped to the body, just before a drop from the hand. Drawn, **not dropped yet**. The plastic test dart has other colours. |
+| drill_tip.jpg, drill_tip_tall.jpg | One drill from near by, its sharp point just going into loose crumbs, soil lying on the thread, the dart's body behind it. Drawn: no drill has been in soil yet. |
+| scoop_edge.jpg, scoop_edge_tall.jpg | The big sharp scoop laid by hand on dry sand, its nose just digging in, with the coins that the test needs taped on: flat against the rear bar, at the nose and beside the line. Drawn, not printed yet. The coins are plain discs. |
+| coins_on_the_scoop.jpg, coins_on_the_scoop_tall.jpg | The big sharp scoop on a wooden table with the coins taped on where the test needs them, beside a kitchen scale, tape and scissors. The scale is blank on purpose, the coins are plain discs. Drawn, not printed yet. |
 | two_mornings.jpg, two_mornings_tall.jpg | The table before the garden test: empty form, pencil, luggage scale, water, the thick, the screw and the long stick. Drawn, **nothing pulled yet**. |
 | two_ways.jpg | Two stuck rovers in the sand: one pulls on a scoop laid down by hand (still without its coins), one on a plain wooden stick. Drawn, **nothing pulled yet**. |
 | one_hole.jpg | The first drill test: two printed drills, a pencil and the 1 cm hole on settled garden soil. The standing one needs a hand in real life. Drawn, **not tried yet**. |
@@ -65,6 +68,7 @@ All of them are computer animations. The sentences say what one sees in the film
 | p_drill_cut.mp4 | The dart on garden soil that is cut open along the near drill. The arms swing down, the drills turn in all the way, the line gets tight, and the wedge of soil that would have to give way is tinted. Text: "The drills turn in, and a whole wedge of soil has to give way. A good case in freshly dug soil, from our own calculation: it works in about 6 to 21 of 100 such beds. Not tested." The words are not in the film itself | 6 seconds in the film; the drilling takes about 11 seconds in the calculation, shown about 3 times faster |
 | q_garden_round.mp4 | One pull of the garden test from start to end: hammer the thick stick in with a piece of soft wood on top, cord round its neck, towel over the cord, scale and ruler on the board, pull until it lets go, lay it on the cloth. Text: "How one garden pull goes. Drawn, not filmed." The hands are not drawn, so the loop and the hammer float. No sound | 10 seconds |
 | r_two_grounds.mp4 | The same dart with the same line on two grounds, side by side, both cut open. The arms swing out and lift the tail, the line gets tight. Left a freshly dug garden bed: the drill works itself in and the tail sinks down. Right settled garden soil with thin grass: the point gets about 5 mm deep, the drill turns in one place and the dart goes on standing on its nose and its drills. Text: "The same dart on two grounds: loose soil lets it in, settled soil does not. Calculated, by the kinder of our two sums: by the other it stops in loose soil too. Not tested." The words are not in the film itself | 8 seconds for about 80 seconds of the calculation: about 2 times faster at first, 20 times at the end |
+| r_two_grounds_tall.mp4 | The same film for a phone held upright, 1080 wide and 1920 high: the loose soil above, the settled soil below. Same movement, same sound | as r_two_grounds |
 | cut60.mp4 | About one minute out of all films, with short lines of text and a card at the end that says what is calculated and not tested | as in each film |
 | cut15.mp4 | 15 seconds out of the films above, with the words "Designed and simulated. Nothing has been fired yet." at the end | as in each film |
 | loop_dart.mp4, loop_dart_small.mp4 | One full turn of the dart, made small for the top of a web page (1920 and 1080 wide). The end leads into the start | |
@@ -78,7 +82,7 @@ The names keep their numbers. The first versions of eight films (a_draw, b_shot,
 
 e_drills.mp4 is out of this list since 24 December 2026: its drills turn the wrong way for their thread; e_drills2 takes its place everywhere (cut15, cut60, the rough cut in docs/report, and the website, where the file is still called e_drills). The old file is deleted. `src/loop.py shot` can make the loop of the shot again, out of the films with a 2.
 
-turn_launcher still shows the earlier launcher, a few millimetres different (see the top of this page). The launcher page of the website plays it. m_glass_launcher shows the newest shapes, but it is another film: the plates become clear and it fires.
+turn_launcher was made again on 24 December 2026 with the launcher as it is drawn that day (`src/data/today`, written by `src/export_base.py`): the two big gears, the winch shaft and two small keys are newer there than in every other film.
 
 In the newer versions (names with a 2 or a 3) the line is orange and drawn thicker than it is, so that you can see it against the sky at any distance. The real line is 1 mm thick. The trees, the soil and the wheel tracks are made up.
 
@@ -131,7 +135,7 @@ The glass in k_glass is only a way to look inside: the real shell is black plast
 * The pose is worked out from the depth: the arms swing to their stops, the dart stands on the edge of its nose and on its drills, so its tail goes up by about 26 degrees; the more of the drill is in, the lower it sinks. The drill goes only along itself and takes the dart with it.
 * Drawn: the drills turn about 11 times here, in reality more than 60 times in 80 seconds. Soil, grass, roots, stones, the crumbs and how high the soil comes up are made up.
 
-**Which way the drills turn.** The left drill has a left-hand thread, the right one a right-hand thread. The stored mission data turned both the wrong way round, as for an older dart. `src/mission.py` corrects this since 24 December, and `src/check_drill_hand.py` checks it against the drawings. Films made before that show the drills turning the wrong way.
+**Which way the drills turn.** The left drill has a left-hand thread, the right one a right-hand thread. The stored mission data turned both the wrong way round, as for an older dart. `src/mission.py` corrects this since 24 December, and `src/check_drill_hand.py` checks it against the drawings. Films made before that show the drills turning the wrong way. The table of all films and 3D pages, looked through one by one: [src/DRILL_DIRECTIONS.md](src/DRILL_DIRECTIONS.md).
 
 ## Sound
 

@@ -29,5 +29,5 @@ Nothing has been fired yet, every number is calculated. Read the five rules out 
 2. **Not at the front: it is still loaded.** No button, no hand. Emergency card, box 4: first the adult's finger on the line, then the red bar. No free window: nobody goes near.
 3. **At the front:** walk up. Look for cracks, white lines, loose screws. Note the distance. Outside the table of the building sheet: stop.
 4. Rope loose? Press STOP on the dart's web page, pull its power plug, hold it by the body. The drills are sharp.
-5. First pull ever: **on a post, with the scale.** The anchor can let go at any pull and fly back. Stand 3 m to the side, glasses on, nobody below the rover.
-6. End of the day: sled at the front, springs OFF, battery out. Never carry or store it with a spring on. **Never leave it in a car in the sun:** the plastic warps without looking broken.
+5. First pull ever: **on a post, with the scale.** The anchor can let go and fly back. Stand 3 m to the side, glasses on, nobody below the rover.
+6. **After 5 shots the motor rests 30 minutes.** End of the day: sled at the front, springs OFF, battery out. Never carry or store it with a spring on. **Never leave it in a car in the sun:** the plastic warps without looking broken.

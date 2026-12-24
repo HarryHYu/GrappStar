@@ -84,6 +84,26 @@ Start on 24 December at 5 pm, only Diamond:
 
 The white card needs 23 g from a white roll. How much is on the rolls nobody has told us.
 
+## How many grams are left?
+
+**Weigh the roll with its spool on the kitchen scale, take off 300 g. The rest is plastic.** Nothing is unwound. No kitchen scale: hang it in a light bag on the luggage scale.
+
+- 300 g is a careful GUESS for the empty spool: too much rather than too little, so there is more on the roll than you think. One maker writes 154 g, 10 more or less, for its 1 kg spool ([Elegoo](https://www.elegoo.com/products/pla-filament-1-75mm-colored-1kg), opened 24 December 2026). We found no number of Bambu Lab that we could open. **An empty spool of the same kind in the house? Weigh that one instead.**
+- The number that the printer shows is a guess, and only for Bambu Lab's own rolls in the filament box (AMS). Its program says: "AMS will attempt to estimate the remaining capacity of the Bambu Lab filaments." Another roll, or a roll outside the box: no number.
+- Two half rolls are fine. Each print needs one roll with its own grams and 100 more.
+
+**Not enough? This falls away first:**
+
+| On the roll | Print |
+|---|---|
+| 540 g or more | all, and one print may fail |
+| 430 to 540 g | no spares of 01a. You may go into the garden without: one crack ends the day |
+| 330 to 430 g | also no 02, 10 and 12. 01a and 13c stay, and 01a may fail once. Nothing that is handed in waits for the others; without 10 the film has no shot C |
+| 210 to 330 g | the same, but a second try of 01a needs another roll |
+| under 210 g | not even 01a: another roll, any colour of PLA |
+
+Only Diamond, and the cart must be printed (13a, 13b): 310 g more, from the same or another roll. Not there? A toy or pram with four wheels does the same job. The big scoop 13d is another 120 g, later.
+
 ## Heat
 
 30 to 38 degrees outside. Prints over 4 hours start at 7 and end before noon. On the 29th everybody is outside until 10, so the prints of that day run through the hot hours: over 30 degrees in the room the front door stays open and the top glass off, as the first page says. Printed pieces wait in the shade, never in a car.

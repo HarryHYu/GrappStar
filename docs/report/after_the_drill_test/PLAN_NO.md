@@ -26,7 +26,7 @@
 
 **The story.** Conrad: "Our drill did not go in, 0 of __ times. We measured why. So we stopped building it and pulled __ shapes out of the ground. The best held __ kilos." Diamond: "Our first anchor failed in real soil. We measured why. Now the ground decides about the next one." Not "we changed it" before something new has held.
 
-**The film.** You already have the best part: the drill that stopped is shots D, E and I. Shot H: the rod on the scale beside that drill. Shot J: the four new ends. **Shot C asks for printed launcher parts. You have none: leave it out.** Write "door NO" when you send the clips. Then shot C goes, and the last words of the short film change: they still promise the whole anchor in soil.
+**The film.** You already have the best part: the drill that stopped is shots D, E and I. Shot H: the rod on the scale beside that drill. Shot J: the four new ends. **Shot C asks for printed launcher parts. You have none: leave it out.** Write "leave out = C" when you send the clips: it goes, with its sentence. Both films end with a gap for your next test, in your own words.
 
 **Where the sheets are.** Rod test (NAIL_TEST): sheet 5 here. Garden pull test: sheets 6 to 9 here. Safety card for all of them: envelope 1, sheet 3. New drill ends: sheet 10 here. Salt test: sheet 11 here. Sand test: envelope 3, sheets 8 and 9. Dart dry and leg by hand: envelope 3, sheets 1 and 2. Envelopes 4 to 6 stay closed until an anchor has held in your ground. Print files: `Print_these_next.zip`. **The dates are in your calendar page: https://claude.ai/artifact/KvsHZYmqf85m4P4q1DJeeL . The calendar's day counts.** No calendar at hand? The order in the table holds, the small screw goes into any free hour, the sand comes last.
 

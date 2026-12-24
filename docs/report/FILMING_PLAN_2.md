@@ -100,7 +100,7 @@ Allowed only for what cannot be filmed yet, never for something that failed. **L
 
 ## Cut A: Conrad, hand-in 8 January, 4 minutes 15
 
-**The film to cut is the rough cut of 4:00** (`rough_cut/`, words in NARRATION.pdf, shots A to N in SHOT_LIST.pdf). The table below is the older draft. Use it only for ideas. Days, safety and how to film stay as in this plan.
+**The film to cut is the rough cut of 4:00** (`rough_cut/`, words in NARRATION.pdf, shots A to N in SHOT_LIST.pdf). A shot you can not film goes with its sentence: write `leave out = C` in WORDS.txt. The table below is the older draft. Days, safety and how to film stay as in this plan.
 
 **The rules, from the project's notes:** 3 to 5 minutes, not one second over 5:00. A model must be seen (a sketch counts; we show the plastic dart). Hand in a working YouTube or Vimeo link, public or unlisted, **and** the MP4 file under 800 MB. Say what does not work yet and what the AI tool did.
 
@@ -116,7 +116,7 @@ Allowed only for what cannot be filmed yet, never for something that failed. **L
 | 2:57 to 3:27 | shot 6: board pulled by hand, then tipping | "We have no finished rover, so a wooden board does its job. With __ kilos on it, it needs a pull of __ kilos on __. The rope pulls high up, so it can tip onto its nose. That happened at __ kilos. Our launcher is about 6 kilos, by our sums. That is too heavy, and the next one must be much lighter." |
 | 3:27 to 3:45 | the best failure, whole | "This went wrong. We thought __. What really happened was __. So we changed __. Without the test we would not have seen it." |
 | 3:45 to 4:05 | speaker, dart and laptop on the table | "What does not work yet: nothing has been fired, and no rover was pulled free. An AI tool made most of the drawings, programs and sums. We set the goals, made the choices, printed, built and tested. We found mistakes in its work, like __." |
-| 4:05 to 4:15 | shot 1 or 2, date slip in view | "Next we test the whole dart in the soil. The ground decides, not the computer." |
+| 4:05 to 4:15 | shot 1 or 2, date slip in view | "Next we test __ (a test you really plan). The ground decides, not the computer." |
 
 Computer picture: 18 of 255 seconds.
 
@@ -152,7 +152,7 @@ Computer picture: 30 of 255 seconds.
 | 0:15 to 0:25 | **solution:** cut15, labelled | "It throws an anchor. The anchor drills in, and a winch pulls the rover out. This is a computer picture." |
 | 0:25 to 0:35 | shot 1: scale and result | "We test the parts in the garden. We guessed __ kilos, we measured __." |
 | 0:35 to 0:47 | shot 0 or 2, one whole try | story A or B |
-| 0:47 to 0:55 | card with the **names of the members**, large, 8 seconds | "Nothing has been fired yet. Next we test the whole anchor in soil." |
+| 0:47 to 0:55 | card with the **names of the members**, large, 8 seconds | "Nothing has been fired yet. Next we test __." |
 
 Computer picture: 10 of 55 seconds. Look at the length of the finished file, not at the cutting program.
 

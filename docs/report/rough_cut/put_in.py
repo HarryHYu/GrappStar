@@ -10,6 +10,7 @@ FOLDER   all your clips together, named by the letter of the shot: A.mov, D_take
 In a note on that page:   from 12  (or from 0:12) = the good part starts at second 12.   turn 180 = the picture stands on its head (also 90 and 270).
          Without "from" the film takes the clip from second 3 on, after the date card.
 WORDS.txt is made in FOLDER by the first run: there you fill the gaps like [measured on ...] and choose the opening of the short film.
+         leave out = C, F, G   in WORDS.txt: these shots go, with their sentence, their result and their voice text. The films stay inside the rules, or you are told what is missing.
 
 The films come out in docs/report/rough_cut/my_films, each with its subtitles (.srt) and with SAY_....txt, what is said at which second. The film before is kept beside them. If something is wrong, the last good film stays as it is.
 Your clips are only read, never changed, and nothing goes to the internet. Needs ffmpeg and Pillow (Mac: brew install ffmpeg, pip3 install pillow)."""
@@ -154,15 +155,31 @@ def read_words(folder):
     fn = os.path.join(folder, "WORDS.txt"); got = {}
     if os.path.exists(fn):
         for l in open(fn, encoding="utf-8-sig", errors="replace").read().splitlines():
-            m = re.match(r"\s*([\w.]+)\s*=\s*(.*\S)", l)
-            if m: got[m[1].lower()] = m[2]
+            m = re.match(r"\s*(leave[ _]?out|[\w.]+)\s*=\s*(.*\S)", l, re.I)
+            if m: got["leave out" if re.fullmatch(r"leave[ _]?out", m[1], re.I) else m[1].lower()] = m[2]
     return got
+
+
+def left_out(folder):
+    """the line  leave out = C, F  in WORDS.txt -> keys of the shots, what to tell"""
+    keys, say = [], []
+    for x in re.split(r"[\s,;.+]+|\band\b", read_words(folder).get("leave out", "").strip(), flags=re.I):
+        for a in ([x] if len(x) == 1 or not re.fullmatch(r"[A-R]+", x) else x):      # C F G, C,F,G and CFG
+            k = LET.get(a.upper()) if a else None
+            if not a: continue
+            if not k: say.append(f"WORDS.txt, leave out: I do not know {a}. Write letters, for example  leave out = C, F")
+            elif k in r.MUST: say.append(f"WORDS.txt, leave out: shot {a.upper()} stays, {r.MUST[k]}.")
+            elif k in r.EXTRA: say.append(f"WORDS.txt, leave out: {a.upper()} only comes in when its clip is there. Take the clip out of the folder.")
+            elif k not in keys: keys.append(k)
+    return keys, say
 
 
 def words(folder, cuts):
     """fills the gaps from WORDS.txt; new gaps are added at its end, nothing in it is ever changed; -> what to tell, how many are open"""
     fn = os.path.join(folder, "WORDS.txt"); g = gaps(cuts); say = []; got = read_words(folder); new = not os.path.exists(fn); old = "" if new else open(fn, encoding="utf-8-sig", errors="replace").read(); l = []
-    if new: l += ["Write your own words behind the = sign. / starts a new line. Only numbers you measured, with the day. Empty: the gap stays.", "", "# how the short film begins: rover, hand or words, see OPENINGS.png", "opening = ", ""]
+    if new: l += ["Write your own words behind the = sign. / starts a new line. Only numbers you measured, with the day. Empty: the gap stays.", "", "# how the short film begins: rover, hand or words, see OPENINGS.png", "opening = ", "",
+                   "# shots you can not film, for example: C, F. They go with their sentence. A, M and N must stay", "leave out = ", "",
+                   "# your next test: what do we not know yet, and which test answers it? Only one you really plan. Your door (YES, HALF, NO) names it", ""]
     for key, nm, _, _, t, x in g:
         if not re.search(rf"^\s*{re.escape(key)}\s*=", old, re.M): l += [f"# {nm} film, {int(t) // 60}:{int(t) % 60:02d}: " + x.replace("\n", " / "), f"{key} = ", ""]
     if l:
@@ -193,7 +210,9 @@ def voice(folder, nm, want):
 def main(folder):
     if not os.path.isdir(folder): print(f"Stop: there is no folder {folder}."); return 2
     if not shutil.which("ffmpeg") or not shutil.which("ffprobe"): print("Stop: the program ffmpeg is missing. On a Mac: brew install ffmpeg"); return 2
-    pick, say = choose(folder); [print(t) for t in say]; kept = "Nothing was changed, the last good film is still there."
+    pick, say = choose(folder); kept = "Nothing was changed, the last good film is still there."; out, t = left_out(folder); say += t
+    for k in [k for k in pick if LET[k] in out]: say.append(f"Shot {k}: you left it out, so {pick.pop(k)['file']} is not used.")
+    [print(t) for t in say]
     if not pick: print("\nNo clip I can use in this folder. " + kept); return 1
     parts = OUT + "/parts"; os.makedirs(parts, exist_ok=True); r.CACHE = parts; tone = filters(); used = []
     with tempfile.TemporaryDirectory(dir=OUT) as tmp:
@@ -205,7 +224,9 @@ def main(folder):
         if begin not in r.OPENING: print(f"WORDS.txt: opening can be rover, hand or words, not {begin}. I take rover."); begin = "rover"
         for _, ks, _ in r.OPTIONAL:
             if any(k in keys for k in ks) and not all(k in keys for k in ks): print("Shots " + " and ".join(k for k in LET if LET[k] in ks) + " only work together, one of them is missing.")
-        cuts = dict(long=r.long_cut(keys), short=r.short_cut(begin)); ids = {nm: r.sid(c) for nm, c in cuts.items()}; t, left = words(folder, cuts); [print(q) for q in t]
+        full = dict(long=r.long_cut(keys), short=r.short_cut(begin)); cuts = {nm: r.leave_out(c, out) for nm, c in full.items()}; bad = [q for nm in cuts for q in r.too_much(nm, cuts[nm], full[nm])]
+        if bad: print("\nToo much is left out. " + kept); [print("  " + q) for q in bad]; return 1
+        ids = {nm: r.sid(c) for nm, c in cuts.items()}; t, left = words(folder, cuts); [print(q) for q in t]
         try:
             quiet = []
             for nm, cut in cuts.items():
@@ -220,8 +241,9 @@ def main(folder):
             if os.path.exists(o): os.replace(o, o.replace(".mp4", "_before.mp4"))
             for x, b in ((".mp4", o), (".srt", o.replace(".mp4", ".srt")), (".txt", f"{OUT}/SAY_{nm}.txt")): os.replace(f"{tmp}/{nm}{x}", b)
     for f in sorted(os.scandir(parts), key=lambda e: -e.stat().st_mtime)[80:]: os.remove(f.path)      # only our own parts, the oldest
-    miss = [k for k in LET if k not in used and LET[k] in r.SHOT]; more = [k for k in LET if k not in used and LET[k] in r.EXTRA]
+    miss = [k for k in LET if k not in used and LET[k] in r.SHOT and LET[k] not in out]; more = [k for k in LET if k not in used and LET[k] in r.EXTRA]
     print(f"\nDone: {len(used)} shots are in ({', '.join(used)}). Your films: docs/report/rough_cut/my_films")
+    if out: print("Left out, with their words: " + ", ".join(k for k in LET if LET[k] in out) + ".")
     if miss: print("Still a card, still to film:"); [print(f"  {k}  {r.SHOT[LET[k]][0]}, {need(LET[k])} s") for k in miss]
     else: print("No card is left.")
     if more: print("Extra, only if you do these tests: " + ", ".join(more) + ".")

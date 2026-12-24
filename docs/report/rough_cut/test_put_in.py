@@ -110,7 +110,7 @@ def test_film_before_is_kept_and_picture_works(quick):
 
 
 def test_words(quick):
-    out, inn, _ = quick; new = lambda ks=(): dict(long=r.long_cut(ks), short=r.short_cut()); c = new(); g = p.gaps(c); assert p.words(str(inn), c)[1] == len(g); w = inn / "WORDS.txt"; t = w.read_text(); assert sum(l.endswith(" = ") for l in t.splitlines()) == len(g) + 1
+    out, inn, _ = quick; new = lambda ks=(): dict(long=r.long_cut(ks), short=r.short_cut()); c = new(); g = p.gaps(c); assert p.words(str(inn), c)[1] == len(g); w = inn / "WORDS.txt"; t = w.read_text(); assert sum(l.endswith(" = ") for l in t.splitlines()) == len(g) + 2
     w.write_text(t.replace("long.3.t1 = ", "long.3.t1 = At 150 g: 4 mm, 27 December / At 1 kg: 31 mm, 27 December").replace("long.3.t2 = ", "long.3.t2 = " + "word " * 90)); c = new(); say, left = p.words(str(inn), c)
     has = lambda c: any(r.cap(s) == "At 150 g: 4 mm, 27 December\nAt 1 kg: 31 mm, 27 December" for _, q in c["long"] for s in q); assert left == len(g) - 1 and "too much to read" in say[0] and has(c)
     before = w.read_text(); c = new(("table", "locked", "free")); say, left = p.words(str(inn), c); assert w.read_text().startswith(before) and "long.3.x_small = " in w.read_text() and "New gaps" in say[0] and has(c)      # other shots came in: his words stay where they belong
@@ -120,6 +120,27 @@ def test_extra_shots_and_opening(quick, capsys):
     out, inn, _ = quick; f = lambda n: (out / p.NAME[n]).read_text(); clip(inn / "A.mp4", sec=9); clip(inn / "O.mp4", sec=9); (inn / "WORDS.txt").write_text("opening = hand\n"); assert p.main(str(inn)) == 0
     assert "only work together" in capsys.readouterr().out and "stuck cart in dry sand" not in f("long") and "an anchor for stuck rovers" in f("short")
     clip(inn / "P.mp4", sec=9); clip(inn / "R.mp4", sec=9); r.FILM.clear(); assert p.main(str(inn)) == 0 and "stuck cart in dry sand" in f("long") and "tin of salt" in f("long") and "tin of salt" in (out / "SAY_long.txt").read_text()
+
+
+def test_left_out(quick, capsys):
+    out, inn, _ = quick; f = lambda n: (out / p.NAME[n]).read_text(); clip(inn / "A.mp4", sec=9); clip(inn / "C.mp4", sec=9); w = inn / "WORDS.txt"; go = lambda t: (w.write_text(t), r.FILM.clear(), p.main(str(inn)), capsys.readouterr().out)[2:]
+    code, t = go("leave out = \n"); assert code == 0 and "'parts'" in f("long") and "Left out" not in t                                          # an empty line changes nothing
+    code, t = go("leave out = c and F\n"); say = (out / "SAY_long.txt").read_text(); assert code == 0 and "C.mp4 is not used" in t and "Left out, with their words: C, F." in t and "\n  C " not in t and "\n  F " not in t
+    for a in ("launcher parts", "how many"): assert a not in f("long")
+    assert "These parts are real" not in say and "shapes" not in say and "I pull slowly" in say and "[number] kilos, on [day]" in say
+    old = f("long"); code, t = go("leave out = CFG\n"); assert code == 1 and "opening = hand" in t and "last good film" in t and f("long") == old          # the short film: too many computer pictures
+    code, t = go("Leave_out = C, F, G\nopening = hand\n"); assert code == 0 and "Long screw" not in f("long") and "It held" not in f("short") and "kilos" not in (out / "SAY_short.txt").read_text() and "measured [number] kilos" not in (out / "SAY_long.txt").read_text()
+    code, t = go("leave out = B C D E F G I\nopening = hand\n"); assert code == 1 and "at least 3:00" in t and "seconds are missing" in t and "G (26 s, one whole pull" in t
+    code, t = go("leave out = A, M, N, O, S, C\n"); assert code == 0 and "A stays" in t and "M stays" in t and "N stays" in t and "O only comes in" in t and "do not know S" in t and "'hand'" in f("long")
+
+
+def test_words_stay_with_their_place_when_shots_go(quick):
+    out, inn, _ = quick; (inn / "WORDS.txt").write_text("long.3.t2 = Long screw / measured: 5 kg, 28 December\nlong.3.t1 = WRONG\n"); c = dict(long=r.leave_out(r.long_cut(), ["drill150", "drill1kg"]), short=r.short_cut()); p.words(str(inn), c)
+    assert "5 kg, 28 December" in str(c["long"]) and "WRONG" not in str(c["long"]) and "What failed" not in str(r.leave_out(r.long_cut(), ["fail"]))      # a chapter without a shot goes too
+
+
+def test_no_film_promises_what_a_door_does_not_have():
+    t = str([r.LONG, r.SHORT_REST, na.LONG, na.SHORT]); assert "whole anchor in soil" not in t and "five shapes" not in t and t.count("[your next test]") == 4
 
 
 def band(fn, hz, at, n): return r.level(fn, f"atrim={at}:{at + n},bandpass=f={hz}:width_type=q:w=8")[0]
@@ -135,7 +156,7 @@ def test_loud_and_voice_on_top(tmp_path, monkeypatch):
 
 def test_every_film_we_can_build():
     for n, c in [("long", r.long_cut()), ("long", r.long_cut(r.EXTRA)), *(("short", r.short_cut(k)) for k in r.OPENING)]: r.check(n, c); r.srt(c); assert na.say(c, n).count("\n") > 10
-    assert all(sum(r.dur(s) for s in q) == 8 for q, _, _ in r.OPENING.values())
+    assert all(sum(r.dur(s) for s in q) == 8 for q, _, _ in r.OPENING.values()) and r.seconds(r.short_cut()) == 55
 
 
 def test_check_finds_what_is_wrong(tmp_path):

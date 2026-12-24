@@ -8,7 +8,7 @@ AUG = ["drill_leg_?_auger"]
 TMP = tempfile.mkdtemp()                                      # one drill file for both plastics; ready to print it needs two, each with its own settings
 JOBS = [J(W + "round11_strong_black_parts_PPA-CF.3mf", "PPA-CF", ["frame", "righting_leg"], "tree, no bridges", out=W + "ready"), J(W + "round11_covers_PETG.3mf", "PETG", ["cover_*"], "tree, no bridges", centre=True, out=W + "ready"),
         J(TMP + "/round11_drills_PPA-CF.3mf", "PPA-CF", AUG, "tree, no bridges", centre=True, brim_mm=5.0, out=W + "ready"), J(TMP + "/round11_drills_PLA_only_for_dry_tries.3mf", "PLA", AUG, "tree, no bridges", centre=True, brim_mm=5.0, out=W + "ready"),
-        J(N + "round11_soft_parts_TPU.3mf", "TPU", ["contact_bridge", "cell_ring_*", "camera_dummy"], brim_mm=3.0, centre=True, out=N + "ready"), J(N + "round11_key_PLA.3mf", "PLA", centre=True, out=N + "ready"),
+        J(N + "round11_soft_parts_TPU.3mf", "TPU", ["contact_bridge", "cell_ring_*", "spring_collar", "camera_dummy"], brim_mm=3.0, centre=True, out=N + "ready"), J(N + "round11_key_PLA.3mf", "PLA", centre=True, out=N + "ready"),
         J(N + "round11_try_today_hard_pieces_PLA.3mf", "PLA", out=N + "ready"), J(N + "round11_try_today_soft_pieces_TPU.3mf", "TPU", "plate", brim_mm=3.0, out=N + "ready")]
 if __name__ == "__main__":
     ok = True; JOBS = [j for j in JOBS if len(sys.argv) < 2 or sys.argv[1] in j.file]          # a word from the file name: only that one

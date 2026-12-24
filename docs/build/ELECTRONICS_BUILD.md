@@ -842,7 +842,7 @@ Alternative: take the cells out (opening the dart) and charge them in the XTAR M
 ### 4.12 For the NEW BODY (round 11): the steps that are different
 
 Only for the body with the slot in its tail cover (4.0). All other steps stay as they are. What is new: the cells stand against a hard wall at the nose end, a **soft
-bridge** behind the rear plate pushes the plate after them, a **soft ring** covers the minus rim of each cell, and the ON plug has a **key**. All of it is calculated,
+bridge** behind the rear plate pushes the plate after them, a **soft ring** covers the minus rim of each cell, a **soft collar** sits over the battery spring, and the ON plug has a **key**. All of it is calculated,
 nothing is tested yet.
 
 **Wires.** Two lengths are different from the table in 4.4. A wire 3 that is already cut to 70 mm may be used.
@@ -855,7 +855,9 @@ nothing is tested yet.
 **N6. With step D6.** Instead of its point 1:
 1. Wire 1 (black, 40 mm) on the spring's plate, wire 2 (white) on the outer end of the thin strip's tab, wire 3 (red, 65 mm) on the top edge of the flat rear plate, leaving to the left.
    **Wire 3: solder only the first 3 mm.** Solder that creeps up makes the wire a stiff bar, and this plate has to move.
-2. The spring goes from above into the round pocket in the front wall, its flat side first, its wire up and out to the LEFT.
+2. The spring goes from above into the round pocket in the front wall, its flat side first, its wire up and out to the LEFT. **The soft collar goes over
+   its thin end first:** the end stands through the 6 mm hole, the higher side of the collar points up, its longer corner to the LEFT. Never leave it out: without tape, ring and collar a cell
+   put in backwards shorts on this spring, and nothing switches that off. The spring's end does not fit through the hole? Stop and ask, do not cut the collar.
 3. The soft bridge goes into the pocket in the rear wall: its two legs to the wall, the open side of its raised edge up. The flat plate lies on it, between the raised edges.
 4. Leave wire 3 a **loose bow** beside the rear wall. Check: push the plate 1 mm to the tail with a fingernail and let go. It comes back by itself, the wire does not hold it.
 5. 1 to B-, 2 to BM, 3 to B+, then go on with point 2 of D6.
@@ -875,8 +877,7 @@ Do the USB test at the end of D8 before you go on: both sensors must answer.
    a shoehorn: cell down, strip out. No metal tool.
 5. The two soft clamps.
 - Check: push both cells 0.5 mm to the tail with a plastic stick and let go. **They come back by themselves**, ten times. They stay away or rattle: cells out, a slip of card (0.3 to 0.5 mm)
-  under the bridge's two legs, again. Then the volts of D12. With a second person: one holds the probes in the wide socket (pins 3 and 1), one pushes. The volts
-  must not go away while you push. Alone: leave this out, never hold two probes and a stick at once.
+  under the bridge's two legs, again. Only look and feel here: no meter and no metal while you push. Then the volts of D12, hands off the cells.
 
 **N17. With step D17.** The key goes into its own socket only with the tail cover on: its finger needs the slot. Key in: the dart is ON and the charge socket is covered. Key out: the cap goes on
 the charge socket. First throws: the soft dummy in the camera's place, not the camera.

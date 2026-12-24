@@ -32,9 +32,9 @@ PLATES = [("A_PPA-CF_real", "PPA-CF", ["frame", "righting_leg", "tail_plate",   
           ("C_PETG_case", "PETG", ["cover_belly", "cover_top", "hatch"]), ("D_TPU_nose_clamps", "TPU", ["nose", "cell_pad_1", "cell_pad_2"]),
           ("E_PLA_augers", "PLA", ["drill_leg_L_auger", "drill_leg_R_auger"])]
 if any(p["name"] == "contact_bridge" for p in J["parts"]):      # round 11: the new soft parts on the soft plate, the key alone (PLA), the drills in black (the same file in PLA for dry tries)
-    PLATES[2] = ("D_TPU_nose_clamps", "TPU", ["nose", "cell_pad_1", "cell_pad_2", "contact_bridge", "cell_ring_1", "cell_ring_2", "camera_dummy"])
+    PLATES[2] = ("D_TPU_nose_clamps", "TPU", ["nose", "cell_pad_1", "cell_pad_2", "contact_bridge", "cell_ring_1", "cell_ring_2", "spring_collar", "camera_dummy"])
     PLATES[3] = ("E_PLA_augers", "PPA-CF", PLATES[3][2]); PLATES.append(("K_PLA_key", "PLA", ["on_key"]))
-    ORI.update({"contact_bridge": None, "cell_ring_1": RM(math.pi / 2, Y), "cell_ring_2": RM(math.pi / 2, Y), "camera_dummy": RM(math.pi / 2, Y), "on_key": None})
+    ORI.update({"contact_bridge": None, "cell_ring_1": RM(math.pi / 2, Y), "cell_ring_2": RM(math.pi / 2, Y), "spring_collar": RM(math.pi / 2, Y), "camera_dummy": RM(math.pi / 2, Y), "on_key": None})
 rep = dict(printer="Bambu X2D (256 x 256 bed assumed)", infill="100 % for every part and material (Harry 20 Dec 2026)", notes=__doc__.split("\n")[1:], parts={}, plates={})
 def place(MS, names, bed=250.0, gap=6.0):
     out, x, y, row = {}, 0.0, 0.0, 0.0

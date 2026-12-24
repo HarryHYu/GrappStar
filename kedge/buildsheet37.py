@@ -58,7 +58,7 @@ SC = screws()
 def screw_near(p): return min(SC, key=lambda m: np.linalg.norm(m.centroid - np.array(p)))
 IN = ["frame"] + E0 + ["bms_2s"]
 ELF = "contact_bridge" in PJ                                          # print round 11: soft bridge, soft rings, key, camera dummy
-if ELF: IN += ["contact_bridge"]
+if ELF: IN += ["contact_bridge", "spring_collar"]
 P = {}
 # what is what: the labelled picture of the plate (filepics37.py), and left or right
 P["names"] = f"{IMG}/names.jpg"
@@ -75,7 +75,7 @@ P["0a"] = pic("0a", ["frame"], [(q, (0, 0, 0)) for q in INS], (47, 20, 6), 112, 
 P["0b"] = pic("0b", ["frame"], [(q, (0, 0, 0)) for q in INS], (152, 0, 0), 125, 25, 22, (), [("two inserts, level", (420, 40), tuple(ins_near((153, 15, 3)).centroid + np.array([2.5, 0, 0])))], w=800, h=700, size=32)
 P["0c"] = pic("0c", [], [(flip(M("frame")), (0, 0, 0), COL["frame"])] + [(flip(q), (0, 0, 0)) for q in INS], (44, 0, 6), 175, 238, 50, (),
               [("one insert, on the floor of the hollow", (400, 40), tuple(flip(ins_near((23, 0, -12))).centroid + np.array([0, 0, 2.5]))), ("nose", (110, 420), (15, 0, 8))], w=800, h=700, size=32)
-P["1"] = pic("1", ["frame"], [("contacts_front_spring", (0, 0, 26)), ("contacts_rear_plate", (0, 0, 26)), *([("contact_bridge", (0, 0, 26))] if ELF else []), ("bms_2s", (0, -3, 30), NEW2)], (100, 0, 6), 300, 62, 38,
+P["1"] = pic("1", ["frame"], [("contacts_front_spring", (0, 0, 26)), ("contacts_rear_plate", (0, 0, 26)), *([("contact_bridge", (0, 0, 26)), ("spring_collar", (0, 0, 14))] if ELF else []), ("bms_2s", (0, -3, 30), NEW2)], (100, 0, 6), 300, 62, 38,
              [((61, 0, 34), (61, 0, 20)), ((138, 0, 34), (138, 0, 20))], [("plate on the soft bridge" if ELF else "plate (rear)", (260, 60), (138, 0, 22)), ("thin battery board, on edge", (600, 60), (88, 8, 27)), ("spring (front)", (960, 60), (61, 0, 22))])
 hold = ["leg_carrier", "n20_leg", "leg_shaft"]
 P["3"] = pic("3", IN, [("leg_carrier", (0, 0, -34)), ("n20_leg", (0, 0, -34), NEW2), ("leg_shaft", (0, 0, -34), "#8f979f"), (screw_near((23, 0, -14)), (0, 0, -52), "#8f979f")], (52, 0, -14), 270, 240, -14,

@@ -49,6 +49,9 @@ pods stop by themselves also tells it that they are folded.)
 
 Every test in this sheet runs on the dart's own cells with the power loop plug. "Insert the plug" switches it on, "battery unplugged" means the
 plug is out.
+New body (round 11): the plug sits in its printed key. It goes in only with the tail cover on, so test the open dart with the plug **and** its key in
+the 2-pin socket, never in the 3-pin one: without the cover the key alone does not stop it. Keep the cap on the 3-pin socket. Soft collar, soft rings and soft
+bridge are in place before any cell goes in (`docs/build/ELECTRONICS_BUILD.md` 4.12).
 
 Only the very first power of all is on the **bench supply**: the two decks alone on the table, before they go into the frame
 (`docs/build/ELECTRONICS_BUILD.md` section 4.8, part A). The bench supply is the spare MP1584 (#2) set to **8.0 V**, fed

@@ -1866,6 +1866,8 @@ for i_, (xm, s) in enumerate(CELL_PADS):
 add("contact_bridge", R11.bridge(X_D2[0] + 0.8, R11.SQ), "hull", "#2b2b2b", material="TPU", print_dir="z", explode=(6, 0, 14),
     orient="standing on its lower end, brim 3 mm, no supports, TPU 95A",
     note="Soft bridge (round 11): two legs in a pocket in the rear wall, a leaf, a ridge the rear contact plate lies on, a collar round the plate. Squeezed %.1f (as drawn here) it pushes the plate after the cells, about 7 N; it follows them if they move, so the contact stays closed at launch and landing. Put in before the cells" % R11.SQ)
+add("spring_collar", R11.collar(X_SEAT), "hull", "#2b2b2b", material="TPU", print_dir="x", explode=(0, 0, 20), orient="flat, four layers of 0.2, brim 3 mm, TPU 95A",
+    note="Soft collar (round 11) over the battery spring: only the spring's thin front end comes through its 6 mm hole. A cell put in backwards touches the spring with its button only, never with its minus rim: no short through the spring")
 for i_, x_ in enumerate((X_C1[1] - 0.72, X_C2[1] - 0.72)):
     add("cell_ring_%d" % (i_ + 1), R11.disc(x_), "hull", "#2b2b2b", material="TPU", print_dir="x", explode=(0, 0, 20), orient="flat, two layers of 0.2, brim 3 mm, TPU 95A",
         note="Soft ring (round 11) on cell %d's button: covers its whole rim (minus), so neither strip nor plate can touch it. The button stands through it and holds it, the cells hold it from both sides; its corner stands between the solder joint and the cell" % (i_ + 1))
@@ -2142,7 +2144,7 @@ env("camera", bx(cx0, cx0 + P["CAM_D"] - P["CAM_LENS"], -P["CAM_W"] / 2, P["CAM_
     "#1d3557", "Caddx Ant (optional for the MVP: fit, do not wire yet)")
 def hw(name, solid, color, note, parent=None, pos=(0, 0, 0), axis=None, deg=(0, 0), **kw):
     add(name, solid, "electronics", color, note=note, printable=False, parent=parent, step=False, pos=pos, axis=axis, deg=deg, **kw)
-spr = cylx(9.0, R11.SPRING_ROOM - 0.02, X_SEAT - R11.SPRING_ROOM + 0.01, z=cz)
+spr = cylx(9.0, R11.SPRING_ROOM - 0.9, X_SEAT - R11.SPRING_ROOM + 0.01, z=cz) + cylx(5.4, R11.SPRING_ROOM - 0.02, X_SEAT - R11.SPRING_ROOM + 0.01, z=cz)      # its wide coils behind the soft collar, its thin end through the hole
 hw("contacts_front_spring", spr, "#c0c0c0", "battery spring (B-) in its round pocket in the hard seat (3.5 deep, no glue)")
 hw("contacts_mid_strip", cylx(9.0, 0.3, X_MID[0], z=cz) + bx(X_MID[0], X_MID[1], -1.5, 1.5, cz + 4.3, cz + 8.8), "#c0c0c0", "BM tap strip between the cells (clamped between them; its tab 0.4 under the cell tops)")
 hw("contacts_rear_plate", cylx(9.0, R11.PLATE_T - 0.01, X_C2[1] + 0.005, z=cz), "#c0c0c0", "flat contact plate (B+, 0.3 to 0.8 thick) on the soft bridge, between its raised edges (no glue)")

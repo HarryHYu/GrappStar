@@ -368,19 +368,22 @@ def project(v, pts):
     return [(v["w"] / 2 + k * a / c, v["h"] / 2 - k * b / c) for a, b, c in zip(q @ r, q @ u, z)]
 
 
-def label_view(v, marks, size=26):
+def label_view(v, marks, size=38):
     """Labels on a picture made with view v: marks = [(text, (x, y) of the text in pixels, (X, Y, Z) place in the model)]."""
     ps = project(v, [m[2] for m in marks])
     label_image(v["out"], [(m[0], m[1], p) for m, p in zip(marks, ps)], size=size)
 
 
-def label_image(fn, marks, title=None, out=None, size=26):
+def label_image(fn, marks, title=None, out=None, size=38):
     """Write numbers or words on a picture with a thin line to the place: marks = [(text, (x, y) text, (x, y) place)]."""
     from PIL import Image, ImageDraw, ImageFont
     im = Image.open(fn).convert("RGB")
     d = ImageDraw.Draw(im)
     f = ImageFont.truetype("/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf", size)
     for t, (x, y), p in marks:
+        b = d.textbbox((x, y), t, font=f, anchor="mm")
+        dx, dy = max(0, 8 - b[0]) - max(0, b[2] + 8 - im.width), max(0, 6 - b[1]) - max(0, b[3] + 6 - im.height)      # never over the edge
+        x, y = x + dx, y + dy
         b = d.textbbox((x, y), t, font=f, anchor="mm")
         if p is not None:
             d.line([(x, y), p], fill="black", width=2)
@@ -461,7 +464,7 @@ def sheet_md(fn, title, blocks):
 
 def sheet(fn, title, blocks):
     """Plain black PDF. blocks: ("h", text) heading, ("p", text), ("n", [texts]) numbered, ("b", [texts]) bullets,
-    ("img", path, width mm[, caption]), ("t", rows, widths) table, ("pb",) page break, ("box", text) framed warning."""
+    ("img", path, width mm[, caption]), ("t", rows, widths[, size of the letters]) table, ("pb",) page break, ("box", text) framed warning."""
     from reportlab.lib import colors
     from reportlab.lib.styles import ParagraphStyle
     from reportlab.lib.units import mm
@@ -502,7 +505,7 @@ def sheet(fn, title, blocks):
                        style=TableStyle([("LEFTPADDING", (0, 0), (-1, -1), 1), ("RIGHTPADDING", (0, 0), (-1, -1), 3), ("VALIGN", (0, 0), (-1, -1), "TOP"), ("NOSPLIT", (0, 0), (-1, -1))]))]
         elif k == "t":
             rows = [[c.replace("**", "").replace("`", "") if isinstance(c, str) else c for c in row] for row in b[1]]     # no marks in cells
-            x = [tbl(rows, b[2], 9.5), Spacer(1, 7)]
+            x = [tbl(rows, b[2], b[3] if len(b) > 3 else 9.5), Spacer(1, 7)]
         elif k == "box":
             x = [Table([[Paragraph(esc(b[1]), st["B"])]], colWidths=[174 * mm], style=TableStyle([("BOX", (0, 0), (-1, -1), 1.2, colors.black),
                  ("LEFTPADDING", (0, 0), (-1, -1), 6), ("BOTTOMPADDING", (0, 0), (-1, -1), 5)])), Spacer(1, 7)]

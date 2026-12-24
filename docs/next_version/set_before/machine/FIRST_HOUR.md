@@ -2,7 +2,7 @@
 
 **Page to print: [FIRST_HOUR.pdf](FIRST_HOUR.pdf).** This page says the same.
 
-**Print:** `FIRST_HOUR_plate_PLA.3mf`, about 45 minutes, 22 g (calculated): the red screw and the hand key. Every setting is inside: PLA, 0.28 mm layers, 4 walls, 100 % full, brim 5 mm, no supports. Break the thin stand off the screw, file the point sharp. No motor, no machine.
+**Print:** `FIRST_HOUR_plate_PLA.3mf`, 46 minutes, 21 g (Bambu Studio): the red screw and the hand key. Every setting is inside: PLA, 0.28 mm layers, 4 walls, 100 % full, brim 5 mm, no supports. Break the thin stand off the screw, file the point sharp. **Does the head slide into the key?** If not, scrape the roof of the slot flat with a knife. No motor, no machine.
 
 ![The key on the screw](img/first_hour.png)
 

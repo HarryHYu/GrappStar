@@ -1686,9 +1686,10 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | docs/next_version/wheel_test/WHEEL_TEST_SHEET.pdf page 1 | Wiggle it down sideways until the salt reaches the middle of the screw holes. |
 |  |  | docs/next_version/wheel_test/WHEEL_TEST_SHEET.pdf page 1 | Stop at 650 g in the cup |
 |  |  | docs/next_version/wheel_test/WHEEL_TEST_SHEET.pdf page 1 | Something went wrong (thread off, wheel hits the wall)? Do the whole round again. |
-| `st_dr` | Question: Are you doing the ten drops, line A, B or C? | docs/next_version/which_way/DOES_IT_DIG_IN.md:56 | Cup and salt together weigh 50 g |
+| `st_dr` | Question: Are you doing the ten drops of page 9, line B? | docs/next_version/which_way/DOES_IT_DIG_IN.md:56 | Cup and salt together weigh 50 g |
 | `st_dry` | Answer: Write N and go on. That is a result | docs/next_version/which_way/DOES_IT_DIG_IN.md:63 | In doubt: not bitten. |
 |  |  | docs/next_version/which_way/DOES_IT_DIG_IN.md:79 | Fewer: do not print it. |
+|  |  | docs/build/thin/THIN_FOLDER.pdf page 9 | Only line B decides. |
 | `st_sc1` | Question: Did you start with its nose 5 mm in the salt? | docs/next_version/table_test/TABLE_TEST_SHEET.pdf page 1 | Scoops and plough: nose 5 mm in the salt, line end on the salt. |
 | `st_sc1n` | Answer: Set the nose 5 mm in | docs/next_version/table_test/TABLE_TEST_SHEET.pdf page 1 | nose 5 mm in the salt, line end on the salt |
 |  |  | docs/next_version/table_test/TABLE_TEST_SHEET.pdf page 1 | Pour salt slowly into the cup, a teaspoon each second. |
@@ -2274,7 +2275,7 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `f_white` | Answer: Wait ten seconds. Then load it once more | scripts/copy_note.html:1 | This copy may not work here. Use the link from the chat, or a laptop. |
 |  |  | docs/build/fix_it/README.md:61 | a page that is already open keeps working |
 | `f_num` | Answer: Type nothing. Close the page, open the same link again | testkit/tests/STORED_INPUT.md:3 | `localStorage` sometimes answers "empty" for a whole visit, although the numbers are there. |
-|  |  | docs/next_version/anchor_tests/results/HOW_TO.md:12 | **Send all results** (or **Save all results as a file**) when you are done: one tap, one text file with everything. Send it to yourself. |
+|  |  | docs/next_version/anchor_tests/results/HOW_TO.md:13 | **Send all results** (or **Save all results as a file**) when you are done: one tap, one text file with everything. Send it to yourself. |
 | `f_tick` | Answer: The page asks you: What is done already? | docs/build/today_page/remember.js:53 | What is done already? |
 |  |  | docs/build/today_page/remember.js:33 | It begins with TODAY PAGE. |
 | `la_27` | Answer: The drill first | docs/build/started_late/STARTED_LATE.md:7 | Thursday's row of page 1 today, all of it. Then page 1 day by day. |

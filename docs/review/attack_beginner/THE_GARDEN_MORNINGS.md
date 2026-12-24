@@ -54,7 +54,7 @@ Each of the six possible orders comes once a morning. In rounds 1 to 3, and agai
 | The strip had 2 empty lines, they needed 3 and 5. The parent wrote in the margin | A line for every slip, also 51 to 56, 61 to 66, 37 and 38 |
 | A round was done again, the old kilos stood there as if they counted | A box "void" beside each round, and the rule on the form itself |
 | The far row is over 1 m away. Both stepped or knelt on fresh places, one on the wet rows of day two | A path of 60 cm between the two fields, with a small picture. Pieces go in from the path. Both fields and the path need 3.0 m (calculated) |
-| 6 square metres and 17 cans did not fit their 9 litre cans | 5 square metres (3.2 x 1.6 m, calculated) = 17 cans of 9 litres |
+| 6 square metres and 17 cans did not fit their 9 litre cans | 5 square metres (3.2 x 1.6 m, calculated) = 16 cans of 10 litres, said on the page |
 | The water rules stood on a page for Sunday, the water is on Saturday | Page 1: read page 7 on Saturday |
 | The hole came last, everything was packed already | The hole is first. "10 litres more on every square metre, dig again. Both days move." |
 | "Cord slipped" had no letter on the strip, "lost track" no word on the form | x on the strip, "lost track" under "other" |

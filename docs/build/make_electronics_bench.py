@@ -221,11 +221,11 @@ P4 = f"""<h1>C. The soldering: a motor turns through your own joints</h1>
 <p>Cut six wires, 10 cm: red A, C, E and black B, D, F. Bare 4 mm at each end. Into the hole board: C and E in two holes side by side, D and F in two other holes, at least 5 holes away. Solder each wire to its hole, then join C with E and D with F with a little more solder.
 Iron on wire and ring, count 1, solder in, count 2, solder away, iron away. <b>Good:</b> shiny, like a small cone. Dull or like a ball: heat it again.</p>
 <h2>2. Four joints on the converter (20 minutes)</h2>
-<p>A on <b>IN+</b>, B on <b>IN-</b>, C on <b>OUT+</b>, D on <b>OUT-</b>. Read the printed names: on your board they can sit elsewhere. Under 3 seconds each. Pull gently.</p>
+<p>A on <b>IN+</b>, B on <b>IN-</b>, C on <b>OUT+</b>, D on <b>OUT-</b>: go by the printed names. Under 3 seconds each. Pull gently on each wire.</p>
 <h2>3. The meter (10 minutes). Battery out, only the last row needs it for a moment</h2>
 {rows(["Meter", "Red and black tip on", "Good", "Not good: do not go on"],
       ["beep", "A and B, then E and F", "silent, or one short chirp", "a steady beep: solder touches where it should not"], ["beep", "C at the converter and E's free end, then D and F", "beep", "silent: joint not through, heat it again"],
-      ["ohms", "the motor's two tabs, or its two old wires", "about 20 to 60", "0.0, or OL: another motor"], ["volts", "meter's red wire in the socket <b>V</b>, never 10 A. The lead's bare ends taped down 10 cm apart. Red tip on red, black on black, battery in, read, out", "11.1 to 12.6, <b>no minus sign</b>", "minus sign: the lead is turned round. Do not use it"])}
+      ["ohms", "the motor's two tabs, or its two old wires", "about 20 to 60", "0.0, or OL: another motor"], ["volts", "<b>red meter lead in the socket V, never in 10 A.</b> The lead's bare ends taped down, 10 cm apart. Red on red, black on black, battery in, read, out", "11.1 to 12.6, <b>no minus sign</b>", "minus sign: do not use the lead"])}
 <h2>4. Set 8.0 volts (15 minutes)</h2>
 <p>Battery out. Clips: lead red to A, lead black to B. Meter on volts, red on E, black on F, nothing else there. No bare metal touches other bare metal. <b>Battery in.</b> Turn the small screw slowly until the meter says <b>8.0</b>. Many turns, mostly to the left. <b>Battery out.</b> Write 8.0 V on tape and stick it on.</p>
 <h2>5. The motor (10 minutes)</h2>
@@ -233,11 +233,11 @@ Iron on wire and ring, count 1, solder in, count 2, solder away, iron away. <b>G
 <p><b>A bench supply?</b> Then no battery, no steps 2 and 4: 8.0 V, at most 0.5 A, clip it to C and D, on for one second.</p>
 <h2>The three most likely faults</h2>
 {rows(["You see", "Battery out, then"],
-      ["<b>0 volts</b> at E and F", "meter to A and B, battery in, read, out. Nothing? A clip slipped, or the fuse is gone (find the short first). 11 to 12? A joint at the converter."],
+      ["<b>0 volts</b> at E and F", "clip the meter to A and B, battery in, read, battery out. Nothing: a clip slipped, or the fuse is gone (find the short first). 11 to 12: a joint at the converter."],
       ["<b>a minus sign</b> at E and F", "red and black are swapped somewhere. Follow each wire with the finger, A to E, B to F."],
-      ["<b>8.0 volts, but the motor stands still</b>", "are the clips on bare metal of the tabs? Ohms again (step 3). Still nothing: another spare motor."])}
-<p class="stop"><b>Stop at once, battery out,</b> when a part smells, smokes or is too hot to touch, when E and F stay above 10 V, when the battery is warm. <b>The battery itself gets hot, swells, hisses, smells or smokes: do not touch it, do not carry it. Everybody out, door closed, 000.</b>
-<b>Finished:</b> it has turned both ways. Battery out, lead off, battery into its bag, away from bed and door. Bare ends taped, iron off, wash hands.</p>"""
+      ["<b>8.0 volts, but the motor stands still</b>", "clips on bare metal? Ohms again (step 3). Still nothing: another motor."])}
+<p class="stop"><b>Stop at once, battery out,</b> when a part smells, smokes or is too hot to touch, when E and F stay above 10 V, when the battery is warm. <b>The battery itself swells, hisses, smells or smokes: do not touch it, do not carry it. Everybody out, door closed, 000.</b>
+<b>Finished:</b> it has turned both ways. Battery out, lead off the battery, bare ends taped. It goes into its bag, away from beds and the way out. Iron off, wash hands.</p>"""
 
 CSS = """@page{size:A4;margin:0}*{box-sizing:border-box}body{margin:0;font-family:'Liberation Sans';color:#000;background:#fff}
 .page{width:210mm;height:297mm;padding:9mm 12mm 11mm;position:relative;page-break-after:always;overflow:hidden;font-size:var(--f);line-height:1.27}.page:last-child{page-break-after:auto}

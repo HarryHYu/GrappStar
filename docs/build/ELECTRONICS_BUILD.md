@@ -628,11 +628,12 @@ and were powered once.
 - Check (DC volts): charge pin 3 (red probe) to pin 1: **7.4 to 8.4 V, positive** (under 7.4 V: charge first, section 4.10). Pin 2 to pin 1: 3.7 to 4.2 V (cell 1).
   Pin 3 to pin 2: 3.7 to 4.2 V (cell 2). Loop pin 1 to the free end of wire 12: the same as pin 3 to pin 1 (0 V: the BMS is asleep,
   section 4.11). Loop pin 2 to the free end of wire 12: **0 V**. A cell the wrong way round shows here, while you can still reach it.
-- Check (5 minutes): both cells stay cold. One gets warm: out with it at once, onto concrete, with a wooden stick. Hot, hissing or smelling: do not touch it, everybody out, 000.
+- Check (5 minutes): both cells stay cold. Only warm: out with a wooden stick, onto concrete. Hot, hissing, smelling: do not touch, everybody out, 000.
+- **Cells out again:** only wooden stick and fingers, rings and watch off. Cell 2 first, tape over its button at once, then cell 1.
 
 **D13. Loop plug OUT, USB out. Decks into the frame, then the last joints (wires 8, 12, 39 to 42, 47, 48).** **The cells are in: the BMS and the 3-pin charge
 socket are LIVE, also with the loop plug out.** The cap stays on the 3-pin socket, tape over the BMS's pads. With the iron and with the probes touch only the pads
-named below. **Lay a piece of card over the cells while you solder and cut. Shake the dart out afterwards.** Lay the frame's own wires up over the front wall and forward, out of the way, 47 and 48 hanging out of the tail at
+named below. **A piece of card over the cells while you solder and cut; shake the dart out afterwards.** Lay the frame's own wires up over the front wall and forward, out of the way, 47 and 48 hanging out of the tail at
 the right. **One layer of Kapton over wires 3, 4 and 6 on the cells**, and a finger along the lower deck's underside: no sharp point.
 Both decks slide in from the tail together (run sheet step 4.9), never by force. Then charge pin 3 to pin 1 once more: the volts of D12, cells cold, cap back on. Then, on top of deck 2 (step 4.10; which way each wire lies: 4.4):
 1. 8 to MP1584 **IN+** (same pad as 9). 12 to MP1584 **IN-**.
@@ -657,7 +658,7 @@ or the charge socket.
 | DRV#1 VIN to GND, DRV#2 VIN to GND | no steady beep |
 | XIAO 5V to GND | chirp (the capacitor), then silence |
 | XIAO 3V3 to GND | no steady beep |
-| **DC volts:** loop pin 1 (red probe) to MP1584 IN- | the pack: 7.4 to 8.4 V, positive (it proves wire 12 too). 0 V: the battery board is asleep, wake it: loop plug OUT, USB out, **tape over pins 2 and 3 of the charge socket, only the ends of the resistor's legs bare, two people,** touch a 1 k resistor for one second between charge socket pin 1 (B-) and MP1584 IN- (P-), then measure again (the charger on the 3-pin socket does not wake it: that socket sits on the cells' side) |
+| **DC volts:** loop pin 1 (red probe) to MP1584 IN- | the pack: 7.4 to 8.4 V, positive (it proves wire 12 too). 0 V: the battery board is asleep, wake it: loop plug OUT, USB out, **tape over charge pins 2 and 3, heat shrink on the resistor's legs, only the ends bare, two people,** touch a 1 k resistor for one second between charge socket pin 1 (B-) and MP1584 IN- (P-), then measure again (the charger on the 3-pin socket does not wake it: that socket sits on the cells' side) |
 | **DC volts:** loop pin 2 to MP1584 IN- | 0 V |
 
 **The wire check a second time** (`firmware/dart/harness_check/HARNESS_CHECK.pdf`): ON plug out, USB in, no LOOK HERE. Then the dart's program again, USB out.
@@ -801,9 +802,11 @@ leave 8 mm showing (for the B6's crocodile clips). Mark the red tail "+". Cut tw
 **while this lead is in the dart, its two bare ends are the cells themselves, with no fuse and no protection. They must never touch.**
 
 Check the lead: both caps on, then plug it into the dart's charge socket (loop plug out). Take one cap off at a time and hold the ends well apart. Meter the red tail (red probe) to the black tail:
-**pack voltage, positive**. The balance plug end: pin 3 to pin 1 the same. Negative: lead out of the dart, it is wired the other way round, fix it first.
+**pack voltage, positive**. The balance plug end: pin 3 to pin 1 the same. Negative: the extension is wired the other
+way round from the socket; lead out of the dart, and fix it before the charger ever sees it.
 
-The right lead of the B6 has two **round banana plugs** at the charger's end: that is the OUTPUT. The one with a round barrel plug is the charger's own 12 V INPUT: never near the dart.
+The right lead of the B6: the one with two **round banana plugs** at the charger's end and crocodile clips at the other is the OUTPUT. The one with a round
+barrel plug and crocodile clips is the charger's own 12 V INPUT: never near the dart.
 
 Charging:
 
@@ -815,7 +818,9 @@ Charging:
 4. Stay nearby. When it finishes: stop the B6, **the lead out of the dart FIRST**, then the clips. Cap back on the charge
    socket: its pins are the bare cells with no fuse.
 
-**Cells out of the dart** (the other way: charge them in the XTAR MC2, button to its plus sign): loop plug and USB out, rings and watch off. **Only a wooden stick and fingers, no metal tool in the bay.** Cell 2 first, tape over its button at once, then cell 1.
+The two crocodile clips lie on wood, taped down 10 cm apart, before the lead goes into the dart.
+
+Alternative: cells out as in D12, then the XTAR MC2, button to its plus sign.
 
 ### 4.11 Troubleshooting
 
@@ -828,8 +833,8 @@ Charging:
 | `z` finds only 0x40 or only 0x4a | that board's four wires | beep wires 26, 28, 30, 32 (BNO085) or 25, 27, 29, 31 (INA219) |
 | Page: `INA219 MISSING` while `z` sees 0x40 | VIN+ and VIN- swapped (negative current) | swap wires 9 and 10 at the INA219 |
 | `current` reads about 10 times too high or low | INA219 shunt is not R100 | fit a board with R100 (the firmware assumes 0.1 ohm) |
-| Nothing powers on from the cells, but B+ to B- is right | BMS output off (asleep after the cells went in) or loop plug not making contact | meter P+ to P-; if 0 V, wake it with the 1 k resistor exactly as in D14 (in step D12, before the decks are in: the free end of wire 12 instead of IN-); re-seat the plug |
-| Pack reads 0 V or one cell 0 V at the charge socket | a cell in backwards, a contact not touching | cells out; check the spring and plates, cell direction (base forward). Out only with a wooden stick and fingers (4.10) |
+| Nothing powers on from the cells, but B+ to B- is right | BMS output off (asleep after the cells went in) or loop plug not making contact | meter P+ to P-; if 0 V, wake it with the 1 k resistor exactly as in D14, last line (in step D12, before the decks are in: the free end of wire 12 instead of IN-); re-seat the plug |
+| Pack reads 0 V or one cell 0 V at the charge socket | a cell in backwards, a contact not touching | cells out; check the spring and plates, cell direction (base forward) |
 | XIAO resets when a motor starts | weak contact at the cells or the loop plug; capacitor missing | press the cells, check the plug; check the capacitor (47, 48) |
 | A motor does not run, others do | its two output wires, its input pair, or SLP not at 3.3 V | beep the pair; meter SLP to ground with power on: 3.3 V |
 | Neither DRV8833 runs any motor | SLP at 0 V, motor rail open (wire 10), or a missing driver GND (13, 14) | meter VM and SLP with power on |
@@ -872,7 +877,7 @@ Do the USB test at the end of D8 before you go on: both sensors must answer.
 **N12. With step D12.** Instead of its points 2 and 4:
 1. On each cell the ring of Kapton over the rim (D12, point 2). **On top of it the soft ring**, over the button: its corner up and to the LEFT. The button must stand a little above the ring: feel it
    with a fingernail. No Kapton? One layer of black electrical tape, never two: the button would disappear.
-2. Cell 1 (the better skin) from above, flat end to the nose, to the spring. Always: the other way round the spring itself can short the cell. Push it forward until the flat end touches the hard wall round the spring.
+2. Cell 1 (the better skin) from above, flat end to the nose, always: turned round, the spring itself can short it. Push it forward until the flat end touches the hard wall round the spring.
 3. The thin strip with wire 2 behind its button, its tab up and to the left. The solder joint stays outside the cell's edge.
 4. Cell 2: push the rear plate back with the button, then press the front end down behind the strip. Hard to get in? A strip of clear plastic packaging in front of the plate works like
    a shoehorn: cell down, strip out. No metal tool, no foil, no tweezers in the battery bay.

@@ -69,7 +69,22 @@ Small numbers: three readers each, one invented hand, and set 2 is not the same 
 
 **One fresh reader** with only the page, on the trap evening: 1.2 minutes, all 30 boxes right, five questions in one message, no trap taken. They found one more hidden guess (the push, in the damp case) and unclear places. Repaired after that, not played again.
 
-**Wishes for the sand page:** a box "Cart and load ____ kg" (all "times its weight" hang on it), "Dry down to ____ cm" beside "loose down to", "2 litres show ____ kg / lb", and more than 3 mm between the two strokes in "how it ended": a ring that touches a stroke looks like a b for broke.
+**Asked for, and on the sand page since the same day:** a box "Cart and load ____ kg" (all "times its weight" hang on it), "Dry down to ____ cm" beside "loose down to", "2 litres show ____ kg / lb", and more than 3 mm between the two strokes in "how it ended": a ring that touches a stroke looks like a b for broke.
+
+## Page 9, and the days that go well
+
+**The new page 9** (three lines of Y and N), one fresh reader, two photos: 0.8 minutes, all boxes right. The trap: try 7 lay on its hoop, the student wrote Y. With that Y the command says "print the big scoop", 4.4 hours. The reader asked, typed N by the page's own rule, and said: not yet, line C comes next. Repaired afterwards: "tap Done" no longer comes for an unfinished test, and our guess (6 of 10) is no longer denied.
+
+**Two garden mornings and the first sand morning in a row**, believable invented numbers. What did not fit together:
+
+| Found | Now |
+|---|---|
+| The same comparison stood there as 1.25 and as 1.26 (two ways to take the middle) | one number, 1.25. The list of our guesses still uses the middle round, 1.26, because its ranges were written for that |
+| Our guess ended at 11.0 on one page and at 11.2 on the other | 11 |
+| 5.25 became 5.2, and "0.9 on the scale plus 0.8" was called 1.8 | rounded as at school, 5.3. The sum is written out: 0.95 + 0.8 = 1.75 |
+| Two garden days, only the first one named | both days |
+| The numbers for the letter stood there twice | once |
+| Five sections before a student finds what to write | the first page is "One page to write from": facts, our guesses, sentences that may not be written, the plan. The details begin on page two |
 
 ## Boxes that make reading hard: a list for the owners of the pages
 
@@ -85,6 +100,6 @@ Small numbers: three readers each, one invented hand, and set 2 is not the same 
 | 6 | Thin folder, 12 | the "kg" of "Cart and load" falls into the next line | a shorter date line |
 | 7 | Thin folder, 8 and 12 | no place for what the scale shows with 2 litres | "2 litres showed ____ kg / lb" beside the date |
 
-**Repaired by the owners on the same day** (the picture shows the old pages): 14 mm lines and a printed point on page 4, wider lines on page 8, a date at each table, one row for "Cart and load", six boxes on the motor page. Page 9 is now only the drops, with Y and N. Still small: the six boxes of the motor page stand 2.8 mm apart. Still open: "2 litres showed".
+**Repaired by the owners on the same day** (the picture shows the old pages): 14 mm lines and a printed point on page 4, wider lines on page 8, a date at each table, one row for "Cart and load", six boxes on the motor page. Page 9 is now only the drops, with Y and N. The six boxes of the motor page stand 5 mm apart now. Still open: "2 litres showed" on pages 8 and 12.
 
 The forms of the test kit were looked at too: units and day are printed, the boxes are wide enough. Nothing changed there.

@@ -1,7 +1,7 @@
 printed 120.8 g {'PPA-CF': np.float64(94.9), 'PETG': np.float64(15.5), 'TPU': np.float64(10.0), 'PLA': np.float64(0.4)} | bought + extras 131.8 g | putty 0.0
 folded {'mass_g': 252.6, 'cg_mm': [81.72, 0.08, 1.16]}
 deployed {'mass_g': 252.6, 'cg_mm': [79.82, 0.08, -2.9]}
-leg_out {'mass_g': 252.6, 'cg_mm': [79.79, 0.08, 1.05]}
+leg_out {'mass_g': 252.6, 'cg_mm': [79.8, 0.08, 1.05]}
   frame              PPA-CF  48.64 g   40.54 cm3
   cover_belly        PETG     8.14 g    6.41 cm3
   drill_leg_R_auger  PPA-CF   6.93 g    5.77 cm3

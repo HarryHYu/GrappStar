@@ -13,16 +13,16 @@ One page. For the files in [Print_these_next.zip](../Print_these_next.zip). Noth
 | 06 | small key, dummy battery | none, **5 mm** | 1.1, **5.8 N** |
 | 07 | two small soft bridges | 3, **5 mm** | 1.9, **4.7 N** |
 
-Only the rim changed: no shape, no place, still as solid as before. All six files together take 5 minutes more. Not changed: 02, 03, 08 to 14. Their standing pieces already hold 3 N or more. The two clamps in 08 have 2.2 N but are only 3 mm high.
+Only the rim changed: no shape, no place, still as solid as before. All six files together take 5 minutes more. Not changed: 02, 03, 08 to 14. Their standing pieces already hold 3 N or more. The two clamps in 08 and the four axles in 13b have only 2.2 N, but they are low (3 and 15 mm).
 
-**Can snap when the rim is cut:** the scoops in 04 (thinnest place 7 to 13 mm²) and the small scoop 13 (43 mm²). Hold the foot, cut in small bits, do not twist.
+**Can snap when the rim is cut:** the scoops in 04 and the small sharp scoop 13c (thinnest place 7 to 13 mm²). Hold the foot, cut in small bits, do not twist.
 
 The wider rims are only in the zip. The single files of the garden plate, the cart and the drill guide in their own folders still have the narrow rim.
 
 ## 2. First layer, plate and roll
 
 - **Most sensitive to a dirty plate:** 07 (the bridges stand on 31 mm² each), then 01a and 01b. Wash the plate with dish soap before these.
-- **Plate type** is inside all 16 files: textured PEI, bed 55 °C for PLA. Another plate on the printer? Choose it in the program before slicing.
+- **Plate type** is inside all 20 files: textured PEI, bed 55 °C for PLA. Another plate on the printer? Choose it in the program before slicing.
 - **Roll:** every file uses one plastic, and it is fixed to nozzle 1. In the program's printer file nozzle 1 is the direct one, and that is the **left** head ([Bambu Lab](https://blog.bambulab.com/two-extruders-one-purpose-what-is-x2d-direct-drive-extrusion-and-auxiliary-extrusion/)). No file can take a second roll by itself. But a file only knows "PLA", "TPU" or "PPA-CF", not which roll lies where. So the wrong **colour** is possible (03 wants white), and so is a wrong label in the AMS.
 - **Not found out:** what exactly the printer's screen asks. Bambu's help pages refuse to be read by a program, so nothing is quoted from them.
 
@@ -42,6 +42,7 @@ The wider rims are only in the zip. The single files of the garden plate, the ca
 | 09 | 3 h 55 | No. The fingers are whole after 1 h 52. The bumpers are low and wide. |
 | 04 | 3 h 25 | No. If a scoop falls, skip it: the cart goes on. |
 | 01b, 01a | 2 h 58, 2 h 52 | No. One piece alone takes 1 h to 1 h 20, so three single prints take longer. 01a is printed twice anyway. |
+| 13d, 13b, 13e, 13a | 4 h 25, 4 h 21, 3 h 56, 3 h 37 | No. The big scoop is one piece. The others are low and stand firmly. |
 | all others | under 2 h | No. Print it again. |
 
 A split costs one more start, one more first layer and one more visit to the printer. The first layer is where most of these prints would fail (GUESSED), so more starts would not make them safer.

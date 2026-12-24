@@ -67,6 +67,7 @@
 - [Does it decide anything? The plan until 15 January, way "only Diamond"](attack_beginner/DOES_IT_DECIDE.md)
 - [The sand morning, played by a careful and a lazy reader](attack_beginner/THE_SAND_MORNING.md)
 - [The garden mornings, played by a careful and a lazy reader; minutes of the thin folder](attack_beginner/THE_GARDEN_MORNINGS.md)
+- [Only Diamond, two weeks played day by day, with hours](attack_beginner/ONLY_DIAMOND.md)
 - [The smallest set of sheets](attack_beginner/SHEETS.md)
 - [Envelopes 1 to 6: what went out, and where every safety sentence stands now](attack_beginner/ENVELOPES_CUT.md)
 - [Papers that contradicted each other](attack_beginner/WHICH_PAPER_COUNTS.md)

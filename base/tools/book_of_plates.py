@@ -282,6 +282,9 @@ def springs():
     t = "\n".join(md)
     t = re.sub(r" \((?:17|18)\)", "", t).replace("a pin through from outside", "a spring pin through from outside")      # the numbers of the parts belong to BOOK_1's picture
     t = re.sub(r"\n\| 1  ?(sled|ten turns|backstop|red bar)[^\n]*", "", t)            # these results belong to BOOK_1
+    one = re.compile(r'(!\[One spring on the right side[^)]*spring\.jpg )"130 mm"\)')          # a little smaller here: it fits on the page of its steps
+    assert len(one.findall(t)) == 1, "the picture of the first spring has changed"
+    t = one.sub(r'\1"100 mm")', t)
     assert "\u2014" not in t and "\u2013" not in t
     MG.build_pdf(t, SPRINGS, "The springs and the first shots")
     print("written:", SPRINGS)

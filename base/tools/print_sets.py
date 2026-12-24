@@ -418,6 +418,10 @@ def _stage_md(name, title):
     s = s.replace(WHICH[1] + "\n\n", "")
     for a, b in PLAIN:
         s = s.replace(a, b)
+    if name == "5_all_together":                             # the emergency list: the whole of it on one page
+        h = "\n## It is drawn and the motor does not run any more\n"
+        assert s.count(h) == 1, "the emergency list has another heading"
+        s = s.replace(h, "\n@@pagebreak\n" + h)
     for a, b in STAND if name == "4_launcher" else ():
         assert s.count(a) == 1, ("the text about the stand has changed", a)
         s = s.replace(a, b)

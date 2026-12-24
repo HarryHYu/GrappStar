@@ -22,8 +22,6 @@ import re
 import shutil
 import sys
 import tempfile
-import zipfile
-import xml.etree.ElementTree as ET
 
 import numpy as np
 
@@ -203,17 +201,9 @@ def _pics():
 def plate_solids(f):
     """[(name, solid)] as they lie on the plate."""
     import manifold3d as m3
-    ns = {"m": "http://schemas.microsoft.com/3dmanufacturing/core/2015/02"}
-    with zipfile.ZipFile(os.path.join(PS.OUT, f + ".3mf")) as z:
-        r = ET.fromstring(z.read("3D/3dmodel.model"))
-    out = []
-    for o in r.iter("{%s}object" % ns["m"]):
-        me = o.find("m:mesh", ns)
-        if me is None:
-            continue
-        v = np.array([[float(q.get(a)) for a in "xyz"] for q in me.find("m:vertices", ns)])
-        t = np.array([[int(q.get(a)) for a in ("v1", "v2", "v3")] for q in me.find("m:triangles", ns)], np.uint64)
-        out.append((o.get("name"), m3.Manifold(m3.Mesh64(vert_properties=v, tri_verts=t))))
+    from tools import ready_to_print as R        # reads both kinds of file: only the shapes, or a project with every setting inside
+    out = [(n, m3.Manifold(m3.Mesh64(vert_properties=np.asarray(v, float), tri_verts=np.asarray(t, np.uint64)))) for n, v, t in R.read(os.path.join(PS.OUT, f + ".3mf"))]
+    assert out and all(q.volume() > 0 for _, q in out), f"{f}.3mf: no solid parts read"
     return out
 
 

@@ -1,0 +1,26 @@
+hand test, 150 g upright, dug bed       first  team: past 20 mm 58 % after 40 turns, 64 % after 90; middle depth 37 and 61 mm; 5 mm or more between them in 16 %
+hand test, 150 g upright, dug bed       second team: past 20 mm 94 % after 40 turns, 95 % after 90; middle depth 61 and 61 mm; 5 mm or more between them in 11 %
+hand test, 150 g upright, settled loam  first  team: past 20 mm 21 % after 40 turns, 28 % after 90; middle depth 8 and 8 mm; 5 mm or more between them in 11 %
+hand test, 150 g upright, settled loam  second team: past 20 mm 63 % after 40 turns, 69 % after 90; middle depth 44 and 61 mm; 5 mm or more between them in 22 %
+softer soil, half as hard (wet)    dug bed       first   middle  54 mm, past 20 mm  61 %, slides 19 %
+softer soil, half as hard (wet)    dug bed       second  middle  55 mm, past 20 mm  92 %, slides 22 %
+softer soil, half as hard (wet)    settled loam  first   middle   8 mm, past 20 mm  32 %, slides 0 %
+softer soil, half as hard (wet)    settled loam  second  middle  28 mm, past 20 mm  57 %, slides 0 %
+softer soil, half as hard (wet)    firm lawn     first   middle   6 mm, past 20 mm  28 %, slides 0 %
+softer soil, half as hard (wet)    firm lawn     second  middle   9 mm, past 20 mm  23 %, slides 0 %
+floor as in stiff clay, 0.11       dug bed       first   middle  54 mm, past 20 mm  89 %, slides 4 %
+floor as in stiff clay, 0.11       dug bed       second  middle  54 mm, past 20 mm  99 %, slides 4 %
+floor as in stiff clay, 0.11       settled loam  first   middle  26 mm, past 20 mm  62 %, slides 0 %
+floor as in stiff clay, 0.11       settled loam  second  middle  27 mm, past 20 mm  72 %, slides 0 %
+rope never over 1 N, dry sand first: middle 55 mm, past 20 mm 100 %, slides 0 %
+rope never over 1 N, dry sand second: middle 54 mm, past 20 mm 100 %, slides 0 %
+2 N only after 5 degrees and a 5 s stop, dry sand first: middle 55 mm, past 20 mm 100 %, fully in 46 %, slides 5 %
+2 N only after 5 degrees and a 5 s stop, dry sand second: middle 54 mm, past 20 mm 100 %, fully in 31 %, slides 8 %
+2 N only after 5 degrees and a 5 s stop, damp sand first: middle 61 mm, past 20 mm 100 %, fully in 69 %, slides 0 %
+2 N only after 5 degrees and a 5 s stop, damp sand second: middle 54 mm, past 20 mm 93 %, fully in 29 %, slides 3 %
+2 N only after 5 degrees and a 5 s stop, dug bed first: middle 11 mm, past 20 mm 39 %, fully in 21 %, slides 2 %
+2 N only after 5 degrees and a 5 s stop, dug bed second: middle 54 mm, past 20 mm 81 %, fully in 13 %, slides 0 %
+2 N only after 5 degrees and a 5 s stop, settled loam first: middle 4 mm, past 20 mm 15 %, fully in 0 %, slides 0 %
+2 N only after 5 degrees and a 5 s stop, settled loam second: middle 11 mm, past 20 mm 24 %, fully in 1 %, slides 0 %
+2 N only after 5 degrees and a 5 s stop, firm lawn first: middle 3 mm, past 20 mm 10 %, fully in 0 %, slides 0 %
+2 N only after 5 degrees and a 5 s stop, firm lawn second: middle 6 mm, past 20 mm 6 %, fully in 0 %, slides 0 %

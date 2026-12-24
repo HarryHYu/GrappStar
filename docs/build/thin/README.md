@@ -13,16 +13,16 @@
 |---|---|---|
 | 24 Dec | 7, 22 | 4, 11 |
 | 26 Dec | 8, 24 | 2, 6 |
-| 27 Dec | 9, 43 | 3, 9 |
-| 28 Dec | 9, 40 | 3, 10 |
-| 29 Dec | 6, 29 | 2, 7 |
+| 27 Dec | 9, 44 | 3, 10 |
+| 28 Dec | 9, 42 | 3, 10 |
+| 29 Dec | 6, 31 | 2, 7 |
 | 30 Dec | 3, 10 | 1, 3 |
 | 31 Dec | 2, 6 | 1, 2 |
 | 2 Jan | 2, 6 | 1, 3 |
 | 3 to 5 Jan | 3, 14 | 1, 3 |
 | 9, 10 Jan | 6, 30 | 2, 6 |
 | for an adult | 2, 11 | 1, 3 |
-| **each sheet once** | **41, 156** | **12, 35** |
+| **each sheet once** | **41, 157** | **12, 36** |
 
 The same thing said in how many of the 29 long sheets, and on how many thin pages:
 
@@ -32,7 +32,7 @@ The same thing said in how many of the 29 long sheets, and on how many thin page
 - scale: the number must fall, hold function: 4 and 2
 - stop kilos of the garden, 15 kg: 7 and 4
 - 150 g, 40 turns, 45 degrees: 5 and 3
-- only outside early or late: 6 and 1
+- only outside early or late: 4 and 1
 - nothing was tried yet: 11 and 2
 
 ## Fields nobody uses
@@ -49,11 +49,11 @@ The same thing said in how many of the 29 long sheets, and on how many thin page
 
 ## What got lost, on purpose
 
-1. **Sand: the pulls with wheels TURNED by a helper and at half speed.** They decide if a machine for a 3 kg rover is possible. The thin page only answers "locked against free" and says where the rest stands. This is the biggest loss.
+1. **Sand: the pulls with wheels TURNED by a helper.** They decide if a machine for a 3 kg rover is possible. The thin page only answers "locked against free" and says where the rest stands. This is the biggest loss.
 2. Drill in the bed with 300 g (3 tries). No door needs it.
 3. Rod: hardness at 100 mm. The drill is only 6 cm long.
 4. Salt: whether another shape beats the scoop, and grams turned into a wheel share without the thread check (the ratio does not need it).
-5. Garden: the jar test, rounds 13 to 15 straight up, the third morning after "not decided".
+5. Garden: the jar test, the soil sample, the thin rod and the litre of soil in the break (new since tonight, 10 minutes), rounds 13 to 15 straight up, the third morning after "not decided".
 6. All our own guesses beside the forms. They stay in the long sheets, dated before the first test. The student writes his own guess first.
 7. The small red screw, the electronics evenings, the ten questions to the dart: free hours, long sheets.
 
@@ -66,4 +66,4 @@ Programs, not people. Only the twelve pages, and something went wrong on every d
 - Sugar or dry sand instead of salt. Watering cans "this evening". More slips for day two. Wrong way round. Point snapped. Door HALF: which ground. Bent end: go on without that one.
 - **Nobody, also no long sheet, says how a piece comes out that still sits at 15 kg.** New: cord off first, then dig it out or turn the screw back, never yank.
 
-Not tried again after these repairs.
+Not tried again after these repairs. While the folder was made two long sheets changed (six sand rounds with another rule, 30 flat twigs): the test went red, the pages follow.

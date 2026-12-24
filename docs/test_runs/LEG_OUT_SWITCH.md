@@ -110,3 +110,6 @@ The heading test ("one drill may hold alone") was not built either.
 - Rover program, fast and slow: 746 passed.
 - Whole missions (`systest/batch.sh 2`): 23 of 23 passed.
 - Paper tests (`docs/build`, `kedge/round11`): 555 passed, 1 failed because this machine lacks the package `trimesh`.
+
+After the last merge of `dart-v1` (rover program changes there): rover tests 767 passed, dart tests passed, and six of the whole
+missions run again, all passed. The paper tests have the one `trimesh` failure left.

@@ -119,6 +119,7 @@ Every sheet of the envelopes was asked: who holds it, when, and what happens if 
 | A piece of the plastic dart broke: print it again, or build on? | [SPARE_PIECES](faster_print/spares/SPARE_PIECES.pdf), also in the zip, folder spare_dart_pieces | when something snapped |
 | One piece of the launcher broke, or a long print stopped half way | [LAUNCHER_PIECES](faster_print/launcher_pieces/LAUNCHER_PIECES.pdf), any single piece: [README](faster_print/launcher_pieces/README.md) | when it happens |
 | Which piece falls over first, hot days, which roll | [PRINT_RISKS](faster_print/risks/PRINT_RISKS.md) | before a print, only if you want to know why |
+| Which print fails first, and is one roll enough until 15 January? | [TEN_RISKIEST](faster_print/risks/TEN_RISKIEST.md) | when the roll gets thin |
 | The drill test with a bottle that pushes | [BITE_TEST](drill_bite/BITE_TEST.pdf), pages 2 and 3 | only if you print the drill guide |
 | Garden test: all predictions, and what the numbers prove | [GARDEN_PULL_TEST](anchor_tests/GARDEN_PULL_TEST.pdf), page 3 | after the last garden morning |
 | Garden form for the other six pieces | [PULL_FORM](anchor_tests/PULL_FORM.pdf), page 2 | only for a third garden day |

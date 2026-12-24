@@ -30,7 +30,7 @@ Calculated for a rope pull of 80 N: hardest screw 62 N (a screw holds about 300)
 
 Hook the scale to the board, level. Pull slowly and read it **while the board slides**. 3 times empty, 3 times with 10 kg, 3 times with 15 kg. Weigh board and bottles first. Then the same on the skateboard or wagon. The front edge digs in? Tape a strip of a plastic bottle round it.
 
-Sum: pull = weight in kg x 9.81 x friction. On a slope add weight x 9.81 x sine of the angle (the phone shows the angle). The table has the rope's slant in it too.
+Sum: pull = weight in kg x 9.81 x friction. On a slope add weight x 9.81 x sine of the angle (the phone shows the angle, the program does this sum). The table has the rope's slant in it too.
 
 | Pull needed (N), middle and range | 10 kg | 15 kg |
 |---|---|---|
@@ -69,7 +69,7 @@ Hammer two pegs in front of the board so that it cannot move. Rope to the scale,
 
 ![The anchor](img/5_anchor.png)
 
-Sled with weight to 15 kg or more, against the two pegs. Put the dart on the ground **by hand**, 3 to 4 m ahead, tail to the launcher. Let it stand up and drill in. **Both arms fully down on their stops? If not: no pull.** Our sums disagree if today's drills get into settled soil at all. If they do not, take damp sand or a freshly dug bed. Lay a ruler beside it and film it. Let the winch pull 5, 10, then 15 N, and wait 10 seconds each time.
+Sled with weight to 15 kg or more, against the two pegs. Put the dart on the ground **by hand**, 3 to 4 m ahead, tail to the launcher. Let it stand up and drill in. **Both arms fully down on their stops? If not: no pull.** Our two calculations do not agree whether today's drills get into settled soil at all. If they do not, take damp sand or a freshly dug bed. Lay a ruler beside it and film it. Let the winch pull 5, 10, then 15 N, and wait 10 seconds each time.
 
 It still holds? Then plug out, hook the scale into the rope near the launcher (the rope behind it hangs loose) and go on **by hand with the scale**, as in test sheet T2, up to 4 kg. 5 tries, each in fresh ground.
 
@@ -105,9 +105,10 @@ A sled that is really stuck (plain board on grass, 52 N) is more than this machi
 
 **Only when the police registry has answered in writing and allows it, with an adult and the test day card (with the motor).** Board flat on the ground, not on wheels. The cord at the pins is off. The launcher has passed its own tests on the launcher sheet, with the strong black parts in. The program knows: 1 spring. Free zone 20 x 10 m (15 m only in front of a solid end, see the test day card). **Everybody behind the machine.**
 
-1. Five shots with the dummy. Calculated: about 1.6 m far, the board hops less than 1 mm. Look at bars, cords and wedges after each shot.
-2. Five shots with the dart on soft ground. Does it land, stand up, drill in?
-3. Then a pull of at most 10 N. The dart is only about 1.6 m away, so the program allows about 12 N. This shows the chain works, not how strong it is.
+1. Five shots with the dummy. Calculated: about 1.6 m far, the board hops less than 1 mm.
+2. **After each shot nobody goes near yet.** STOP, yellow plug out with the string, look from 3 m behind. Sled at the front: go, and look at bars, cords and wedges. **Not at the front: it is still loaded.** No button, no hand. Emergency card, box 4: the adult, finger on the line, then the red bar.
+3. Five shots with the dart on soft ground. Does it land, stand up, drill in?
+4. Then a pull of at most 10 N. The dart is only about 1.6 m away, so the program allows about 12 N. This shows the chain works, not how strong it is.
 
 **Stop** if the board hops over 5 mm, a wedge falls out, or a bar shows a white line or crack.
 
@@ -122,13 +123,13 @@ A sled that is really stuck (plain board on grass, 52 N) is more than this machi
 | 4b motor | none | in | 1.5 kg | the scale agrees with the screen |
 | 5 anchor | none | in, then out | 1.5 kg motor, 4 kg by hand | 5 tries |
 | 6 together | none | in | 1.5 kg | 5 runs on the level |
-| 7 one spring | one | in | 1 kg | the letter is there |
+| 7 one spring, **start only with the police letter** | one | in | 1 kg | 5 clean shots |
 
 ## Measuring and the form
 
 - **Scale:** check it with a full 1 litre bottle (1 kg and the bottle). Film its number, do not trust your memory. Read the highest number for the anchor, the steady one for a sliding board.
 - **Phone:** on a stool, from the side, ruler or tape marks in the picture. Time between two marks: play the film slowly and read the clock of the film.
-- **Form:** print `FORM.pdf`, one page a day. Every try gets a line, also the bad ones. A line you leave out needs a reason.
+- **Form:** print `FORM.pdf`, 3 pages for one day: steps 2, then 3 and 4, then 5 and 6. Every try gets a line, also the bad ones. A line you leave out needs a reason.
 - **Computer:** type the lines into a copy of `template.csv`, then `python3 testkit/sled/sled.py my_day.csv`. You get one picture and one sentence that says if the sled should come free, and what gives way first.
 
 **What we do not know:** all frictions here are guesses. The launcher's motor, its weight and the holding of the dart were never measured. The strength of the screws in the bars is an estimate, that is why step 1 has a pull test.

@@ -1226,12 +1226,10 @@
   "warnings": [
    "It seems object launch_carriage has floating cantilever. Please re-orient the object or enable support generation."
   ],
-  "log": [
-   "ZFiller: encounter idx from clip: 17"
-  ],
+  "log": [],
   "moved_in_program_mm": 0.0,
-  "time_h": 21.82,
-  "grams": 458.85,
+  "time_h": 21.78,
+  "grams": 458.95,
   "filament": "PPA-CF",
   "printer": "Bambu Lab X2D",
   "nozzle": "1",
@@ -1253,149 +1251,149 @@
   "filled": {
    "bearing_key_1": 0.978,
    "bearing_key_2": 0.978,
-   "drum_shaft": 0.993,
-   "launch_carriage": 0.988,
+   "drum_shaft": 0.995,
+   "launch_carriage": 0.989,
    "launch_carriage_yoke": 0.99,
-   "launch_gear_stub": 0.998,
-   "launch_sleeve": 1.001,
-   "motor_pinion": 1.004,
+   "launch_gear_stub": 0.999,
+   "launch_sleeve": 1.0,
+   "motor_pinion": 1.003,
    "motor_shaft": 1.0,
-   "spring_pin_1": 0.996,
-   "spring_pin_2": 0.995,
-   "spring_pin_3": 0.993,
-   "spring_pin_4": 0.995,
+   "spring_pin_1": 0.995,
+   "spring_pin_2": 0.996,
+   "spring_pin_3": 0.996,
+   "spring_pin_4": 0.996,
    "winch_collar": 1.002,
-   "winch_gear": 1.005,
-   "winch_shaft": 0.994
+   "winch_gear": 1.004,
+   "winch_shaft": 0.993
   },
   "supports": {},
   "on_the_plate_mm2": {
-   "bearing_key_1": 17.2,
-   "bearing_key_2": 18.7,
-   "drum_shaft": 332.0,
-   "launch_carriage": 1429.3,
-   "launch_carriage_yoke": 3175.5,
-   "launch_gear_stub": 2189.1,
-   "launch_sleeve": 1074.1,
-   "motor_pinion": 620.8,
-   "motor_shaft": 1209.1,
-   "spring_pin_1": 182.2,
-   "spring_pin_2": 182.2,
-   "spring_pin_3": 188.6,
-   "spring_pin_4": 181.9,
-   "winch_collar": 915.1,
-   "winch_gear": 1228.6,
-   "winch_shaft": 428.7
+   "bearing_key_1": 17.6,
+   "bearing_key_2": 18.3,
+   "drum_shaft": 333.1,
+   "launch_carriage": 1293.8,
+   "launch_carriage_yoke": 3364.1,
+   "launch_gear_stub": 2186.8,
+   "launch_sleeve": 1069.7,
+   "motor_pinion": 621.2,
+   "motor_shaft": 1193.6,
+   "spring_pin_1": 170.3,
+   "spring_pin_2": 170.5,
+   "spring_pin_3": 169.8,
+   "spring_pin_4": 170.6,
+   "winch_collar": 912.4,
+   "winch_gear": 1230.3,
+   "winch_shaft": 429.1
   },
   "brim": {
    "bearing_key_1": {
     "wide": 7.79,
-    "to_other_part": 7.92,
+    "to_other_part": 15.39,
     "two_brims_on_top_of_each_other_mm2": 0.0,
     "ring_there": 1.0
    },
    "bearing_key_2": {
-    "wide": 7.76,
-    "to_other_part": 8.06,
+    "wide": 7.78,
+    "to_other_part": 9.0,
     "two_brims_on_top_of_each_other_mm2": 0.0,
     "ring_there": 1.0
    },
    "drum_shaft": {
-    "wide": 7.61,
-    "to_other_part": 9.74,
+    "wide": 7.62,
+    "to_other_part": 8.54,
     "two_brims_on_top_of_each_other_mm2": 0.0,
     "ring_there": 1.0
    },
    "launch_carriage": {
     "wide": 7.64,
-    "to_other_part": 7.64,
-    "two_brims_on_top_of_each_other_mm2": 0.0,
+    "to_other_part": 7.51,
+    "two_brims_on_top_of_each_other_mm2": 0.19,
     "ring_there": 1.0
    },
    "launch_carriage_yoke": {
-    "wide": 7.72,
-    "to_other_part": 7.64,
-    "two_brims_on_top_of_each_other_mm2": 0.0,
+    "wide": 7.67,
+    "to_other_part": 7.24,
+    "two_brims_on_top_of_each_other_mm2": 0.27,
     "ring_there": 1.0
    },
    "launch_gear_stub": {
     "wide": 7.6,
-    "to_other_part": 9.3,
-    "two_brims_on_top_of_each_other_mm2": 0.0,
+    "to_other_part": 7.52,
+    "two_brims_on_top_of_each_other_mm2": 0.27,
     "ring_there": 1.0
    },
    "launch_sleeve": {
-    "wide": 7.61,
-    "to_other_part": 8.98,
-    "two_brims_on_top_of_each_other_mm2": 0.0,
+    "wide": 7.6,
+    "to_other_part": 7.42,
+    "two_brims_on_top_of_each_other_mm2": 0.19,
     "ring_there": 1.0
    },
    "motor_pinion": {
     "wide": 7.7,
-    "to_other_part": 9.32,
+    "to_other_part": 8.66,
     "two_brims_on_top_of_each_other_mm2": 0.0,
     "ring_there": 1.0
    },
    "motor_shaft": {
     "wide": 7.8,
-    "to_other_part": 8.5,
+    "to_other_part": 8.32,
     "two_brims_on_top_of_each_other_mm2": 0.0,
     "ring_there": 1.0
    },
    "spring_pin_1": {
     "wide": 7.78,
-    "to_other_part": 8.82,
+    "to_other_part": 8.41,
     "two_brims_on_top_of_each_other_mm2": 0.0,
     "ring_there": 1.0
    },
    "spring_pin_2": {
-    "wide": 7.78,
-    "to_other_part": 11.3,
+    "wide": 7.75,
+    "to_other_part": 8.93,
     "two_brims_on_top_of_each_other_mm2": 0.0,
     "ring_there": 1.0
    },
    "spring_pin_3": {
-    "wide": 7.75,
-    "to_other_part": 9.68,
+    "wide": 7.78,
+    "to_other_part": 7.61,
     "two_brims_on_top_of_each_other_mm2": 0.0,
     "ring_there": 1.0
    },
    "spring_pin_4": {
     "wide": 7.78,
-    "to_other_part": 10.82,
+    "to_other_part": 7.5,
     "two_brims_on_top_of_each_other_mm2": 0.0,
     "ring_there": 1.0
    },
    "winch_collar": {
-    "wide": 7.6,
-    "to_other_part": 8.86,
+    "wide": 7.62,
+    "to_other_part": 8.99,
     "two_brims_on_top_of_each_other_mm2": 0.0,
     "ring_there": 1.0
    },
    "winch_gear": {
     "wide": 7.69,
-    "to_other_part": 9.23,
+    "to_other_part": 10.34,
     "two_brims_on_top_of_each_other_mm2": 0.0,
     "ring_there": 1.0
    },
    "winch_shaft": {
-    "wide": 7.61,
-    "to_other_part": 13.54,
+    "wide": 7.6,
+    "to_other_part": 11.83,
     "two_brims_on_top_of_each_other_mm2": 0.0,
     "ring_there": 1.0
    }
   },
   "notes": [],
   "printed_box": [
-   1.8,
-   1.4,
-   250.2,
-   252.5
+   4.6,
+   4.4,
+   251.6,
+   251.1
   ],
   "bad": [],
   "prusaslicer": {
-   "time_h": 20.98,
-   "grams": 497.5
+   "time_h": 21.0,
+   "grams": 497.6
   }
  },
  "6_motor_strong_parts_PPACF.3mf": {

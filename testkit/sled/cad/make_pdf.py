@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""SLED.md -> SLED.pdf (3 pages) and FORM.pdf (1 page). The Markdown is the text.   python testkit/sled/cad/make_pdf.py   (needs reportlab, pypdf)"""
+"""SLED.md -> SLED.pdf (3 pages) and FORM.pdf (3 pages). The Markdown is the text.   python testkit/sled/cad/make_pdf.py   (needs reportlab, pypdf)"""
 import os
 import re
 import sys
@@ -13,7 +13,7 @@ from reportlab.lib.utils import ImageReader
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.pdfmetrics import registerFontFamily
 from reportlab.pdfbase.ttfonts import TTFont
-from reportlab.platypus import Image, Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle, KeepTogether
+from reportlab.platypus import Image, Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle, KeepTogether, PageBreak
 
 rl_config.canvas_basefontname = "Sans"
 HERE = os.path.dirname(os.path.abspath(__file__)); SLED = os.path.dirname(HERE); K = colors.black
@@ -88,17 +88,18 @@ def form_pdf():
           Paragraph("Weighed: launcher ______ kg, board ______ kg, one bottle or brick ______ kg. &nbsp; Scale check: 1 kg shows ______ kg. &nbsp; Springs fitted: ____ (none before step 7). &nbsp; Program knows it: \u25a1", b),
           Paragraph("Before each pull: \u25a1 plug out while hands are near &nbsp; \u25a1 glasses &nbsp; \u25a1 everybody behind the machine and 3 m beside the rope &nbsp; \u25a1 cords and wedges tight &nbsp; \u25a1 film runs &nbsp; \u25a1 arms of the dart fully down", b)]
     head = ["test", "kg_total<br/>(all on the board)", "slope_deg", "scale_kg", "metres", "seconds", "result (circle one)", "note, film number", "left_out?<br/>(why)"]
-    rows = [("needs", "steady number while it slides", 6, ""), ("tips", "rear just lifts", 3, ""), ("winch", "steady number", 6, ""), ("anchor", "highest number", 5, "slipped / held"), ("free", "highest number", 6, "free / slipped / tipped / stuck")]
-    d = [[Paragraph(x, h) for x in head]]
-    for t, _, n, r in rows:
-        for _ in range(n): d.append([Paragraph(f"<b>{t}</b>", c), "", "", "", "", "", Paragraph(r, c), "", ""])
-    cross = []; i = 1
-    for t, _, n, r in rows:                                    # grey: not needed for this test
-        for col in dict(needs=(4, 5, 6), tips=(4, 5, 6), winch=(1, 2, 6), anchor=(1, 2, 4, 5), free=(4, 5))[t]: cross.append(("BACKGROUND", (col, i), (col, i + n - 1), colors.HexColor("#dddddd")))
-        cross.append(("LINEABOVE", (0, i), (-1, i), 1.4, K)); i += n
-    wd = [16, 27, 19, 20, 17, 18, 56, 74, 30]; t = Table(d, colWidths=[W * x / sum(wd) for x in wd], rowHeights=[9 * mm] + [5.8 * mm] * (len(d) - 1))
-    t.setStyle(TableStyle([("GRID", (0, 0), (-1, -1), .5, K), ("VALIGN", (0, 0), (-1, -1), "MIDDLE"), ("TOPPADDING", (0, 0), (-1, -1), 0), ("BOTTOMPADDING", (0, 0), (-1, -1), 1), ("LEFTPADDING", (0, 0), (-1, -1), 3), ("RIGHTPADDING", (0, 0), (-1, -1), 2)] + cross))
-    st += [t, Spacer(1, 3), Paragraph("scale_kg: <b>needs</b> and <b>winch</b> the steady number while it moves, <b>tips</b> when the rear just lifts, <b>anchor</b> and <b>free</b> the highest number. Held = you stopped before it moved 5 cm. Grey: leave empty. The names are the columns of template.csv.", style("s", fontSize=8, leading=9.6, spaceAfter=0))]
+    pages = [("Page 1: step 2, how hard is it to move", [("needs", 18, "")]), ("Page 2: steps 3 and 4, tipping and winch", [("tips", 3, ""), ("winch", 12, "")]), ("Page 3: steps 5 and 6, anchor, all together", [("anchor", 5, "slipped / held"), ("free", 10, "free / slipped / tipped / stuck")])]
+    top, st = st, []
+    for no, (name, rows) in enumerate(pages):
+        d = [[Paragraph(x, h) for x in head]]; cross = []; i = 1
+        for t, n, r in rows:
+            for _ in range(n): d.append([Paragraph(f"<b>{t}</b>", c), "", "", "", "", "", Paragraph(r, c), "", ""])
+            for col in dict(needs=(4, 5, 6), tips=(4, 5, 6), winch=(1, 2, 6), anchor=(1, 2, 4, 5), free=(4, 5))[t]: cross.append(("BACKGROUND", (col, i), (col, i + n - 1), colors.HexColor("#dddddd")))      # grey: not needed for this test
+            cross.append(("LINEABOVE", (0, i), (-1, i), 1.4, K)); i += n
+        wd = [16, 27, 19, 20, 17, 18, 56, 74, 30]; t = Table(d, colWidths=[W * x / sum(wd) for x in wd], rowHeights=[9 * mm] + [8 * mm] * (len(d) - 1))
+        t.setStyle(TableStyle([("GRID", (0, 0), (-1, -1), .5, K), ("VALIGN", (0, 0), (-1, -1), "MIDDLE"), ("TOPPADDING", (0, 0), (-1, -1), 0), ("BOTTOMPADDING", (0, 0), (-1, -1), 1), ("LEFTPADDING", (0, 0), (-1, -1), 3), ("RIGHTPADDING", (0, 0), (-1, -1), 2)] + cross))
+        st += ([PageBreak()] if no else top) + [Paragraph(f"<b>{name}</b>" + ("" if not no else " &nbsp; Date: ____________ &nbsp; Ground: ______________________ &nbsp; Before each pull: the boxes on page 1"), b), t, Spacer(1, 3)]
+    st += [Paragraph("scale_kg: <b>needs</b> and <b>winch</b> the steady number while it moves, <b>tips</b> when the rear just lifts, <b>anchor</b> and <b>free</b> the highest number. Held = you stopped before it moved 5 cm. Grey: leave empty. The names are the columns of template.csv.", style("s", fontSize=8, leading=9.6, spaceAfter=0))]
     SimpleDocTemplate(SLED + "/FORM.pdf", pagesize=P, leftMargin=10 * mm, rightMargin=10 * mm, topMargin=8 * mm, bottomMargin=6 * mm, title="Test sled form", author="", invariant=1).build(st)
 
 
@@ -106,4 +107,4 @@ if __name__ == "__main__":
     from pypdf import PdfReader
     fonts(); sled_pdf(); form_pdf()
     n, m = (len(PdfReader(SLED + f).pages) for f in ("/SLED.pdf", "/FORM.pdf")); print("SLED.pdf", n, "pages, FORM.pdf", m)
-    assert n == 3 and m == 1
+    assert n == 3 and m == 3

@@ -5,10 +5,10 @@ Nothing has been fired yet, every number is calculated. Read the five rules out 
 !! 1. Nobody in front, from the first push until the sled is seen at the front. An adult is there.
 !! 2. Glasses on. A board between springs and faces.
 !! 3. Never shoot it empty.
-!! 4. Red bar in before a hand comes near. No window free: no hand.
+!! 4. Yellow plug out first, then the red bar in, only then a hand. No window free: no hand.
 !! 5. Nothing happens? Nobody moves for 2 minutes. Then the plug, from behind.
 
-![Where everybody stands, seen from above](img/who_stands_where.png "88 mm")
+![Where everybody stands, seen from above](img/who_stands_motor.png "102 mm")
 
 <!-- widths 50 50 -->
 | The evening before | At the place |
@@ -25,9 +25,9 @@ Nothing has been fired yet, every number is calculated. Read the five rules out 
 
 ## After every shot
 
-1. Sled not at the front: it is still loaded. Red bar in from the left, in the window just in front of the sled. No free window: nobody goes near.
-2. Look for cracks, white lines, loose screws. Write down the distance. Outside the table of the building sheet: stop.
-3. Before you walk up: STOP, **yellow plug out**, sled seen at the FRONT.
-4. Rope loose? Stop the dart in the app, pull its power plug, hold it by the body. The drills are sharp.
+1. **STOP. Yellow plug out with the string.** Everybody is still behind it. Now look from 3 m behind: is the sled at the FRONT?
+2. **Not at the front: it is still loaded.** No button, no hand. Emergency card, box 4: first the adult's finger on the line, then the red bar. No free window: nobody goes near.
+3. **At the front:** walk up. Look for cracks, white lines, loose screws. Write down the distance. Outside the table of the building sheet: stop.
+4. Rope loose? Press STOP on the dart's web page, pull its power plug, hold it by the body. The drills are sharp.
 5. Pulling on the rope: the anchor can let go at any pull and fly back. Stand 3 m to the side, glasses on, nobody below the rover.
 6. End of the day: sled at the front, springs OFF, battery out. Never carry or store it with a spring on. **Never leave it in a car in the sun:** the plastic warps without looking broken.

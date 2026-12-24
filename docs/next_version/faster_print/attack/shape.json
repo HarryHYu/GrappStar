@@ -4755,5 +4755,2206 @@
    "motor_puck",
    "motor_cover"
   ]
+ },
+ "cart_1_deck_PLA.3mf": {
+  "settings": {
+   "printer_settings_id": "Bambu Lab X2D 0.4 nozzle",
+   "filament_settings_id": "Generic PLA @BBL X2D 0.4 nozzle",
+   "layer_height": "0.28",
+   "wall_loops": "4",
+   "sparse_infill_density": "100%",
+   "brim_type": "no_brim",
+   "brim_width": "5",
+   "enable_support": "0",
+   "curr_bed_type": "Textured PEI Plate"
+  },
+  "parts": {
+   "deck": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     232.0,
+     176.0,
+     23.5
+    ],
+    "z": 0.0,
+    "cm3": 113.08,
+    "contact_mm2": 22170.8,
+    "foot": [
+     232.0,
+     176.0
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 22170.8,
+    "starts_in_air": [],
+    "steepest_layer": [
+     493.8,
+     17.9
+    ],
+    "thin": null,
+    "tall": 0.1
+   }
+  },
+  "box": [
+   [
+    10.0,
+    40.0,
+    0.0
+   ],
+   [
+    242.0,
+    216.0,
+    23.5
+   ]
+  ],
+  "nearest": null
+ },
+ "cart_2_wheels_PLA.3mf": {
+  "settings": {
+   "printer_settings_id": "Bambu Lab X2D 0.4 nozzle",
+   "filament_settings_id": "Generic PLA @BBL X2D 0.4 nozzle",
+   "layer_height": "0.28",
+   "wall_loops": "4",
+   "sparse_infill_density": "100%",
+   "brim_type": "no_brim",
+   "brim_width": "5",
+   "enable_support": "0",
+   "curr_bed_type": "Textured PEI Plate"
+  },
+  "parts": {
+   "wheel_1": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     95.0,
+     95.0,
+     16.0
+    ],
+    "z": 0.0,
+    "cm3": 25.82,
+    "contact_mm2": 2110.2,
+    "foot": [
+     95.0,
+     95.0
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 2110.2,
+    "starts_in_air": [],
+    "steepest_layer": [
+     0,
+     0
+    ],
+    "thin": null,
+    "tall": 0.2
+   },
+   "wheel_2": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     95.0,
+     95.0,
+     16.0
+    ],
+    "z": 0.0,
+    "cm3": 25.82,
+    "contact_mm2": 2110.2,
+    "foot": [
+     95.0,
+     95.0
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 2110.2,
+    "starts_in_air": [],
+    "steepest_layer": [
+     0,
+     0
+    ],
+    "thin": null,
+    "tall": 0.2
+   },
+   "wheel_3": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     95.0,
+     95.0,
+     16.0
+    ],
+    "z": 0.0,
+    "cm3": 25.82,
+    "contact_mm2": 2110.2,
+    "foot": [
+     95.0,
+     95.0
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 2110.2,
+    "starts_in_air": [],
+    "steepest_layer": [
+     0,
+     0
+    ],
+    "thin": null,
+    "tall": 0.2
+   },
+   "wheel_4": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     95.0,
+     95.0,
+     16.0
+    ],
+    "z": 0.0,
+    "cm3": 25.82,
+    "contact_mm2": 2110.2,
+    "foot": [
+     95.0,
+     95.0
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 2110.2,
+    "starts_in_air": [],
+    "steepest_layer": [
+     0,
+     0
+    ],
+    "thin": null,
+    "tall": 0.2
+   },
+   "pin_1": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     34.9,
+     43.0,
+     8.0
+    ],
+    "z": 0.0,
+    "cm3": 5.0,
+    "contact_mm2": 542.7,
+    "foot": [
+     34.0,
+     43.0
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 542.7,
+    "starts_in_air": [],
+    "steepest_layer": [
+     2.3,
+     0.3
+    ],
+    "thin": null,
+    "tall": 0.2
+   },
+   "pin_2": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     34.9,
+     43.0,
+     8.0
+    ],
+    "z": 0.0,
+    "cm3": 5.0,
+    "contact_mm2": 542.7,
+    "foot": [
+     34.0,
+     43.0
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 542.7,
+    "starts_in_air": [],
+    "steepest_layer": [
+     2.3,
+     0.3
+    ],
+    "thin": null,
+    "tall": 0.2
+   },
+   "pin_3": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     34.9,
+     43.0,
+     8.0
+    ],
+    "z": 0.0,
+    "cm3": 5.0,
+    "contact_mm2": 542.7,
+    "foot": [
+     34.0,
+     43.0
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 542.7,
+    "starts_in_air": [],
+    "steepest_layer": [
+     2.3,
+     0.3
+    ],
+    "thin": null,
+    "tall": 0.2
+   },
+   "pin_4": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     34.9,
+     43.0,
+     8.0
+    ],
+    "z": 0.0,
+    "cm3": 5.0,
+    "contact_mm2": 542.7,
+    "foot": [
+     34.0,
+     43.0
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 542.7,
+    "starts_in_air": [],
+    "steepest_layer": [
+     2.3,
+     0.3
+    ],
+    "thin": null,
+    "tall": 0.2
+   },
+   "axle_1": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     31.4,
+     20.0,
+     14.6
+    ],
+    "z": 0.0,
+    "cm3": 3.76,
+    "contact_mm2": 277.0,
+    "foot": [
+     31.4,
+     17.9
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 277.0,
+    "starts_in_air": [],
+    "steepest_layer": [
+     1.3,
+     0.3
+    ],
+    "thin": null,
+    "tall": 0.8
+   },
+   "axle_2": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     31.4,
+     20.0,
+     14.6
+    ],
+    "z": 0.0,
+    "cm3": 3.76,
+    "contact_mm2": 277.0,
+    "foot": [
+     31.4,
+     17.9
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 277.0,
+    "starts_in_air": [],
+    "steepest_layer": [
+     1.3,
+     0.3
+    ],
+    "thin": null,
+    "tall": 0.8
+   },
+   "axle_3": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     31.4,
+     20.0,
+     14.6
+    ],
+    "z": 0.0,
+    "cm3": 3.76,
+    "contact_mm2": 277.0,
+    "foot": [
+     31.4,
+     17.9
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 277.0,
+    "starts_in_air": [],
+    "steepest_layer": [
+     1.3,
+     0.3
+    ],
+    "thin": null,
+    "tall": 0.8
+   },
+   "axle_4": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     31.4,
+     20.0,
+     14.6
+    ],
+    "z": 0.0,
+    "cm3": 3.76,
+    "contact_mm2": 277.0,
+    "foot": [
+     31.4,
+     17.9
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 277.0,
+    "starts_in_air": [],
+    "steepest_layer": [
+     1.3,
+     0.3
+    ],
+    "thin": null,
+    "tall": 0.8
+   }
+  },
+  "box": [
+   [
+    10.0,
+    6.0,
+    0.0
+   ],
+   [
+    248.9,
+    240.0,
+    16.0
+   ]
+  ],
+  "nearest": [
+   4.0,
+   "pin_2",
+   "pin_1"
+  ]
+ },
+ "table_plate_common_PLA.3mf": {
+  "settings": {
+   "printer_settings_id": "Bambu Lab X2D 0.4 nozzle",
+   "filament_settings_id": "Generic PLA @BBL X2D 0.4 nozzle",
+   "layer_height": "0.24",
+   "wall_loops": "2",
+   "sparse_infill_density": "10%",
+   "brim_type": "no_brim",
+   "brim_width": "4",
+   "enable_support": "0",
+   "curr_bed_type": "Textured PEI Plate"
+  },
+  "parts": {
+   "scoop": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     38.9,
+     46.0,
+     70.9
+    ],
+    "z": 0.0,
+    "cm3": 4.28,
+    "contact_mm2": 139.4,
+    "foot": [
+     6.4,
+     46.0
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 139.4,
+    "starts_in_air": [],
+    "steepest_layer": [
+     2.5,
+     70.1
+    ],
+    "thin": {
+     "layers": 28,
+     "first": [
+      [
+       1.9,
+       2.2,
+       3.6
+      ],
+      [
+       1.9,
+       2.2,
+       3.6
+      ]
+     ],
+     "biggest": [
+      39.5,
+      3.7,
+      5.3
+     ]
+    },
+    "tall": 11.1
+   },
+   "small_scoop": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     28.3,
+     33.1,
+     51.1
+    ],
+    "z": 0.0,
+    "cm3": 1.87,
+    "contact_mm2": 82.1,
+    "foot": [
+     4.8,
+     33.1
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 82.1,
+    "starts_in_air": [],
+    "steepest_layer": [
+     1.3,
+     50.5
+    ],
+    "thin": {
+     "layers": 23,
+     "first": [
+      [
+       1.3,
+       1.6,
+       2.7
+      ],
+      [
+       1.3,
+       1.6,
+       2.7
+      ]
+     ],
+     "biggest": [
+      28.3,
+      3.5,
+      5.1
+     ]
+    },
+    "tall": 10.6
+   },
+   "flat_scoop": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     38.9,
+     46.0,
+     66.7
+    ],
+    "z": 0.0,
+    "cm3": 4.03,
+    "contact_mm2": 139.9,
+    "foot": [
+     6.5,
+     46.0
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 139.9,
+    "starts_in_air": [],
+    "steepest_layer": [
+     2.5,
+     65.9
+    ],
+    "thin": {
+     "layers": 28,
+     "first": [
+      [
+       1.9,
+       2.2,
+       3.6
+      ],
+      [
+       1.9,
+       2.2,
+       3.6
+      ]
+     ],
+     "biggest": [
+      39.5,
+      3.7,
+      5.3
+     ]
+    },
+    "tall": 10.3
+   },
+   "plough": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     24.6,
+     28.0,
+     80.1
+    ],
+    "z": 0.0,
+    "cm3": 2.37,
+    "contact_mm2": 50.8,
+    "foot": [
+     5.1,
+     28.0
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 50.8,
+    "starts_in_air": [],
+    "steepest_layer": [
+     1.8,
+     79.3
+    ],
+    "thin": null,
+    "tall": 15.7
+   },
+   "plate": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     40.0,
+     25.0,
+     3.0
+    ],
+    "z": 0.0,
+    "cm3": 2.99,
+    "contact_mm2": 996.9,
+    "foot": [
+     40.0,
+     25.0
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 996.9,
+    "starts_in_air": [],
+    "steepest_layer": [
+     0,
+     0
+    ],
+    "thin": null,
+    "tall": 0.1
+   },
+   "block": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     44.0,
+     44.0,
+     6.0
+    ],
+    "z": 0.0,
+    "cm3": 3.95,
+    "contact_mm2": 1936.0,
+    "foot": [
+     44.0,
+     44.0
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 1936.0,
+    "starts_in_air": [],
+    "steepest_layer": [
+     1.1,
+     4.9
+    ],
+    "thin": null,
+    "tall": 0.1
+   },
+   "guide": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     18.0,
+     25.0,
+     14.0
+    ],
+    "z": 0.0,
+    "cm3": 4.13,
+    "contact_mm2": 295.2,
+    "foot": [
+     18.0,
+     25.0
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 295.2,
+    "starts_in_air": [],
+    "steepest_layer": [
+     0,
+     0
+    ],
+    "thin": null,
+    "tall": 0.8
+   },
+   "cart_frame": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     130.0,
+     44.0,
+     21.5
+    ],
+    "z": 0.0,
+    "cm3": 21.16,
+    "contact_mm2": 5720.0,
+    "foot": [
+     130.0,
+     44.0
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 5720.0,
+    "starts_in_air": [],
+    "steepest_layer": [
+     10.8,
+     18.3
+    ],
+    "thin": null,
+    "tall": 0.5
+   },
+   "cart_wheel_1": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     40.0,
+     40.0,
+     18.0
+    ],
+    "z": 0.0,
+    "cm3": 20.55,
+    "contact_mm2": 1167.9,
+    "foot": [
+     40.0,
+     40.0
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 1167.9,
+    "starts_in_air": [],
+    "steepest_layer": [
+     0,
+     0
+    ],
+    "thin": null,
+    "tall": 0.5
+   },
+   "cart_wheel_2": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     40.0,
+     40.0,
+     18.0
+    ],
+    "z": 0.0,
+    "cm3": 20.55,
+    "contact_mm2": 1167.9,
+    "foot": [
+     40.0,
+     40.0
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 1167.9,
+    "starts_in_air": [],
+    "steepest_layer": [
+     0,
+     0
+    ],
+    "thin": null,
+    "tall": 0.5
+   },
+   "cart_wheel_3": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     40.0,
+     40.0,
+     18.0
+    ],
+    "z": 0.0,
+    "cm3": 20.55,
+    "contact_mm2": 1167.9,
+    "foot": [
+     40.0,
+     40.0
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 1167.9,
+    "starts_in_air": [],
+    "steepest_layer": [
+     0,
+     0
+    ],
+    "thin": null,
+    "tall": 0.5
+   },
+   "cart_wheel_4": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     40.0,
+     40.0,
+     18.0
+    ],
+    "z": 0.0,
+    "cm3": 20.55,
+    "contact_mm2": 1167.9,
+    "foot": [
+     40.0,
+     40.0
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 1167.9,
+    "starts_in_air": [],
+    "steepest_layer": [
+     0,
+     0
+    ],
+    "thin": null,
+    "tall": 0.5
+   }
+  },
+  "box": [
+   [
+    37.0,
+    14.0,
+    0.0
+   ],
+   [
+    218.0,
+    238.0,
+    80.1
+   ]
+  ],
+  "nearest": [
+   7.0,
+   "cart_wheel_2",
+   "cart_wheel_1"
+  ]
+ },
+ "table_test_plate_PLA.3mf": {
+  "settings": {
+   "printer_settings_id": "Bambu Lab X2D 0.4 nozzle",
+   "filament_settings_id": "Generic PLA @BBL X2D 0.4 nozzle",
+   "layer_height": "0.24",
+   "wall_loops": "2",
+   "sparse_infill_density": "100%",
+   "brim_type": "no_brim",
+   "brim_width": "4",
+   "enable_support": "0",
+   "curr_bed_type": "Textured PEI Plate"
+  },
+  "parts": {
+   "scoop": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     38.9,
+     46.0,
+     70.9
+    ],
+    "z": -0.0,
+    "cm3": 4.28,
+    "contact_mm2": 139.4,
+    "foot": [
+     6.4,
+     46.0
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 139.4,
+    "starts_in_air": [],
+    "steepest_layer": [
+     2.5,
+     70.1
+    ],
+    "thin": {
+     "layers": 28,
+     "first": [
+      [
+       1.9,
+       2.2,
+       3.6
+      ],
+      [
+       1.9,
+       2.2,
+       3.6
+      ]
+     ],
+     "biggest": [
+      39.5,
+      3.7,
+      5.3
+     ]
+    },
+    "tall": 11.1
+   },
+   "small_scoop": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     28.3,
+     33.1,
+     51.1
+    ],
+    "z": -0.0,
+    "cm3": 1.87,
+    "contact_mm2": 82.1,
+    "foot": [
+     4.8,
+     33.1
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 82.1,
+    "starts_in_air": [],
+    "steepest_layer": [
+     1.3,
+     50.5
+    ],
+    "thin": {
+     "layers": 23,
+     "first": [
+      [
+       1.3,
+       1.6,
+       2.7
+      ],
+      [
+       1.3,
+       1.6,
+       2.7
+      ]
+     ],
+     "biggest": [
+      28.3,
+      3.5,
+      5.1
+     ]
+    },
+    "tall": 10.6
+   },
+   "flat_scoop": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     38.9,
+     46.0,
+     66.7
+    ],
+    "z": 0.0,
+    "cm3": 4.03,
+    "contact_mm2": 139.9,
+    "foot": [
+     6.5,
+     46.0
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 139.9,
+    "starts_in_air": [],
+    "steepest_layer": [
+     2.5,
+     65.9
+    ],
+    "thin": {
+     "layers": 28,
+     "first": [
+      [
+       1.9,
+       2.2,
+       3.6
+      ],
+      [
+       1.9,
+       2.2,
+       3.6
+      ]
+     ],
+     "biggest": [
+      39.5,
+      3.7,
+      5.3
+     ]
+    },
+    "tall": 10.3
+   },
+   "plough": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     24.6,
+     28.0,
+     80.1
+    ],
+    "z": 0.0,
+    "cm3": 2.37,
+    "contact_mm2": 50.8,
+    "foot": [
+     5.1,
+     28.0
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 50.8,
+    "starts_in_air": [],
+    "steepest_layer": [
+     1.8,
+     79.3
+    ],
+    "thin": null,
+    "tall": 15.7
+   },
+   "plate": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     40.0,
+     25.0,
+     3.0
+    ],
+    "z": 0.0,
+    "cm3": 2.99,
+    "contact_mm2": 996.9,
+    "foot": [
+     40.0,
+     25.0
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 996.9,
+    "starts_in_air": [],
+    "steepest_layer": [
+     0,
+     0
+    ],
+    "thin": null,
+    "tall": 0.1
+   },
+   "block": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     44.0,
+     44.0,
+     6.0
+    ],
+    "z": 0.0,
+    "cm3": 3.95,
+    "contact_mm2": 1936.0,
+    "foot": [
+     44.0,
+     44.0
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 1936.0,
+    "starts_in_air": [],
+    "steepest_layer": [
+     1.1,
+     4.9
+    ],
+    "thin": null,
+    "tall": 0.1
+   },
+   "guide": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     18.0,
+     25.0,
+     14.0
+    ],
+    "z": 0.0,
+    "cm3": 4.13,
+    "contact_mm2": 295.2,
+    "foot": [
+     18.0,
+     25.0
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 295.2,
+    "starts_in_air": [],
+    "steepest_layer": [
+     0,
+     0
+    ],
+    "thin": null,
+    "tall": 0.8
+   }
+  },
+  "box": [
+   [
+    60.7,
+    67.5,
+    -0.0
+   ],
+   [
+    195.3,
+    188.5,
+    80.1
+   ]
+  ],
+  "nearest": [
+   8.5,
+   "flat_scoop",
+   "small_scoop"
+  ]
+ },
+ "TABLE_TEST_plate_PLA.3mf": {
+  "settings": {
+   "printer_settings_id": "Bambu Lab X2D 0.4 nozzle",
+   "filament_settings_id": "Generic PLA @BBL X2D 0.4 nozzle",
+   "layer_height": "0.12",
+   "wall_loops": "3",
+   "sparse_infill_density": "100%",
+   "brim_type": "outer_only",
+   "brim_width": "3",
+   "enable_support": "0",
+   "curr_bed_type": "Textured PEI Plate"
+  },
+  "parts": {
+   "wheel_stand": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     102.0,
+     56.0,
+     48.0
+    ],
+    "z": 0.0,
+    "cm3": 25.92,
+    "contact_mm2": 4472.8,
+    "foot": [
+     80.1,
+     56.0
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 4472.8,
+    "starts_in_air": [],
+    "steepest_layer": [
+     3.2,
+     39.3
+    ],
+    "thin": null,
+    "tall": 0.9
+   },
+   "winch_stand": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     86.0,
+     70.0,
+     40.0
+    ],
+    "z": 0.0,
+    "cm3": 30.56,
+    "contact_mm2": 6012.1,
+    "foot": [
+     86.0,
+     70.0
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 6012.1,
+    "starts_in_air": [],
+    "steepest_layer": [
+     0,
+     0
+    ],
+    "thin": null,
+    "tall": 0.6
+   },
+   "crank": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     52.0,
+     52.0,
+     43.0
+    ],
+    "z": 0.0,
+    "cm3": 12.61,
+    "contact_mm2": 2089.0,
+    "foot": [
+     52.0,
+     52.0
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 2089.0,
+    "starts_in_air": [],
+    "steepest_layer": [
+     0.0,
+     27.5
+    ],
+    "thin": null,
+    "tall": 0.8
+   },
+   "wheel": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     38.0,
+     38.0,
+     10.8
+    ],
+    "z": -0.0,
+    "cm3": 5.16,
+    "contact_mm2": 912.9,
+    "foot": [
+     37.8,
+     37.8
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 912.9,
+    "starts_in_air": [],
+    "steepest_layer": [
+     0,
+     0
+    ],
+    "thin": null,
+    "tall": 0.3
+   },
+   "knob": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     10.0,
+     10.0,
+     4.6
+    ],
+    "z": 0.0,
+    "cm3": 0.26,
+    "contact_mm2": 68.2,
+    "foot": [
+     10.0,
+     10.0
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 68.2,
+    "starts_in_air": [],
+    "steepest_layer": [
+     0,
+     0
+    ],
+    "thin": null,
+    "tall": 0.5
+   },
+   "screw": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     13.8,
+     13.8,
+     59.0
+    ],
+    "z": 0.0,
+    "cm3": 1.85,
+    "contact_mm2": 146.4,
+    "foot": [
+     13.8,
+     13.8
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 146.4,
+    "starts_in_air": [],
+    "steepest_layer": [
+     0,
+     0
+    ],
+    "thin": null,
+    "tall": 4.3
+   },
+   "mini_dart": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     26.7,
+     10.4,
+     13.2
+    ],
+    "z": 0.0,
+    "cm3": 1.18,
+    "contact_mm2": 220.0,
+    "foot": [
+     26.7,
+     10.4
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 220.0,
+    "starts_in_air": [],
+    "steepest_layer": [
+     0,
+     0
+    ],
+    "thin": null,
+    "tall": 1.3
+   },
+   "plough_4": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     25.2,
+     41.7,
+     22.2
+    ],
+    "z": 0.0,
+    "cm3": 1.64,
+    "contact_mm2": 793.8,
+    "foot": [
+     25.2,
+     37.8
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 793.8,
+    "starts_in_air": [],
+    "steepest_layer": [
+     0,
+     0
+    ],
+    "thin": null,
+    "tall": 0.9
+   },
+   "plough_6": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     16.8,
+     28.5,
+     15.5
+    ],
+    "z": 0.0,
+    "cm3": 0.54,
+    "contact_mm2": 352.8,
+    "foot": [
+     16.8,
+     25.2
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 352.8,
+    "starts_in_air": [],
+    "steepest_layer": [
+     0,
+     0
+    ],
+    "thin": null,
+    "tall": 0.9
+   },
+   "plough_8": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     12.6,
+     21.9,
+     12.1
+    ],
+    "z": -0.0,
+    "cm3": 0.28,
+    "contact_mm2": 198.5,
+    "foot": [
+     12.6,
+     18.9
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 198.5,
+    "starts_in_air": [],
+    "steepest_layer": [
+     0,
+     0
+    ],
+    "thin": null,
+    "tall": 1.0
+   },
+   "plough_6b": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     16.8,
+     28.5,
+     15.5
+    ],
+    "z": 0.0,
+    "cm3": 0.54,
+    "contact_mm2": 352.8,
+    "foot": [
+     16.8,
+     25.2
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 352.8,
+    "starts_in_air": [],
+    "steepest_layer": [
+     0,
+     0
+    ],
+    "thin": null,
+    "tall": 0.9
+   },
+   "plough_8b": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     12.6,
+     21.9,
+     12.1
+    ],
+    "z": -0.0,
+    "cm3": 0.28,
+    "contact_mm2": 198.5,
+    "foot": [
+     12.6,
+     18.9
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 198.5,
+    "starts_in_air": [],
+    "steepest_layer": [
+     0,
+     0
+    ],
+    "thin": null,
+    "tall": 1.0
+   }
+  },
+  "box": [
+   [
+    14.0,
+    4.0,
+    -0.0
+   ],
+   [
+    223.0,
+    180.9,
+    59.0
+   ]
+  ],
+  "nearest": [
+   7.1,
+   "winch_stand",
+   "wheel_stand"
+  ]
+ },
+ "DRILL_GUIDE_PLA.3mf": {
+  "settings": null,
+  "parts": {
+   "stand": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     130.8,
+     94.3,
+     84.0
+    ],
+    "z": 0.0,
+    "cm3": 19.2,
+    "contact_mm2": 345.4,
+    "foot": [
+     37.5,
+     25.2
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 345.4,
+    "starts_in_air": [],
+    "steepest_layer": [
+     44.9,
+     16.1
+    ],
+    "thin": null,
+    "tall": 3.3
+   },
+   "rod": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 2,
+    "size": [
+     18.5,
+     18.5,
+     102.5
+    ],
+    "z": 0.0,
+    "cm3": 12.98,
+    "contact_mm2": 227.9,
+    "foot": [
+     17.5,
+     17.5
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 227.9,
+    "starts_in_air": [],
+    "steepest_layer": [
+     27.7,
+     56.7
+    ],
+    "thin": null,
+    "tall": 5.9
+   }
+  },
+  "box": [
+   [
+    44.6,
+    46.6,
+    0.0
+   ],
+   [
+    175.4,
+    179.2,
+    102.5
+   ]
+  ],
+  "nearest": [
+   23.0,
+   "rod",
+   "stand"
+  ]
+ },
+ "winch_rescue_PLA.3mf": {
+  "settings": {
+   "printer_settings_id": "Bambu Lab X2D 0.4 nozzle",
+   "filament_settings_id": "Generic PLA @BBL X2D 0.4 nozzle",
+   "layer_height": "0.2",
+   "wall_loops": "4",
+   "sparse_infill_density": "100%",
+   "brim_type": "outer_only",
+   "brim_width": "8",
+   "enable_support": "0",
+   "curr_bed_type": "Textured PEI Plate"
+  },
+  "parts": {
+   "rescue_crank": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     87.5,
+     34.0,
+     50.0
+    ],
+    "z": 0.0,
+    "cm3": 24.74,
+    "contact_mm2": 1424.6,
+    "foot": [
+     87.5,
+     34.0
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 1424.6,
+    "starts_in_air": [],
+    "steepest_layer": [
+     50.5,
+     0.9
+    ],
+    "thin": null,
+    "tall": 1.5
+   },
+   "rescue_foot": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     108.2,
+     18.0,
+     30.0
+    ],
+    "z": 0.0,
+    "cm3": 19.23,
+    "contact_mm2": 649.2,
+    "foot": [
+     108.2,
+     6.0
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 649.2,
+    "starts_in_air": [],
+    "steepest_layer": [
+     27.3,
+     12.3
+    ],
+    "thin": null,
+    "tall": 5.0
+   }
+  },
+  "box": [
+   [
+    20.1,
+    111.0,
+    0.0
+   ],
+   [
+    235.8,
+    145.0,
+    50.0
+   ]
+  ],
+  "nearest": [
+   21.9,
+   "rescue_foot",
+   "rescue_crank"
+  ]
+ },
+ "DROP_TEST_plate_PLA.3mf": {
+  "settings": {
+   "printer_settings_id": "Bambu Lab X2D 0.4 nozzle",
+   "filament_settings_id": "Generic PLA @BBL X2D 0.4 nozzle",
+   "layer_height": "0.3",
+   "wall_loops": "4",
+   "sparse_infill_density": "30%",
+   "brim_type": "outer_only",
+   "brim_width": "2",
+   "enable_support": "0",
+   "curr_bed_type": "Textured PEI Plate"
+  },
+  "parts": {
+   "frame": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     190.0,
+     88.0,
+     2.1
+    ],
+    "z": 0.0,
+    "cm3": 9.9,
+    "contact_mm2": 4712.6,
+    "foot": [
+     190.0,
+     88.0
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 4712.6,
+    "starts_in_air": [],
+    "steepest_layer": [
+     0,
+     0
+    ],
+    "thin": null,
+    "tall": 0.0
+   },
+   "body": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     71.2,
+     39.6,
+     90.0
+    ],
+    "z": 0.0,
+    "cm3": 35.98,
+    "contact_mm2": 679.0,
+    "foot": [
+     35.2,
+     35.2
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 679.0,
+    "starts_in_air": [],
+    "steepest_layer": [
+     279.3,
+     20.3
+    ],
+    "thin": null,
+    "tall": 2.6
+   },
+   "top_bar": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     76.0,
+     14.0,
+     5.0
+    ],
+    "z": 0.0,
+    "cm3": 4.73,
+    "contact_mm2": 947.0,
+    "foot": [
+     76.0,
+     14.0
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 947.0,
+    "starts_in_air": [],
+    "steepest_layer": [
+     0,
+     0
+    ],
+    "thin": null,
+    "tall": 0.4
+   },
+   "spike_8": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     20.0,
+     105.0,
+     8.0
+    ],
+    "z": 0.0,
+    "cm3": 7.17,
+    "contact_mm2": 659.9,
+    "foot": [
+     20.0,
+     105.0
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 659.9,
+    "starts_in_air": [],
+    "steepest_layer": [
+     0,
+     0
+    ],
+    "thin": null,
+    "tall": 0.4
+   },
+   "spike_10": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     20.0,
+     105.0,
+     10.0
+    ],
+    "z": 0.0,
+    "cm3": 10.18,
+    "contact_mm2": 726.1,
+    "foot": [
+     20.0,
+     105.0
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 726.1,
+    "starts_in_air": [],
+    "steepest_layer": [
+     0,
+     0
+    ],
+    "thin": null,
+    "tall": 0.5
+   },
+   "spike_barbs": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     20.0,
+     105.0,
+     10.0
+    ],
+    "z": 0.0,
+    "cm3": 10.47,
+    "contact_mm2": 726.2,
+    "foot": [
+     20.0,
+     105.0
+    ],
+    "feet": 9,
+    "smallest_foot_mm2": 0.0,
+    "starts_in_air": [],
+    "steepest_layer": [
+     0.1,
+     0.3
+    ],
+    "thin": null,
+    "tall": 0.5
+   },
+   "spike_14": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     20.0,
+     105.0,
+     14.0
+    ],
+    "z": 0.0,
+    "cm3": 17.4,
+    "contact_mm2": 854.4,
+    "foot": [
+     20.0,
+     105.0
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 854.4,
+    "starts_in_air": [],
+    "steepest_layer": [
+     0,
+     0
+    ],
+    "thin": null,
+    "tall": 0.7
+   },
+   "blade": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     26.0,
+     105.0,
+     4.4
+    ],
+    "z": -0.0,
+    "cm3": 10.0,
+    "contact_mm2": 2271.6,
+    "foot": [
+     26.0,
+     105.0
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 2271.6,
+    "starts_in_air": [],
+    "steepest_layer": [
+     0,
+     0
+    ],
+    "thin": null,
+    "tall": 0.2
+   },
+   "shim_8": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     20.0,
+     19.0,
+     3.1
+    ],
+    "z": 0.0,
+    "cm3": 1.08,
+    "contact_mm2": 347.6,
+    "foot": [
+     20.0,
+     19.0
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 347.6,
+    "starts_in_air": [],
+    "steepest_layer": [
+     0,
+     0
+    ],
+    "thin": null,
+    "tall": 0.2
+   },
+   "shim_8b": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     20.0,
+     19.0,
+     3.1
+    ],
+    "z": 0.0,
+    "cm3": 1.08,
+    "contact_mm2": 347.6,
+    "foot": [
+     20.0,
+     19.0
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 347.6,
+    "starts_in_air": [],
+    "steepest_layer": [
+     0,
+     0
+    ],
+    "thin": null,
+    "tall": 0.2
+   },
+   "shim_10": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     20.0,
+     19.0,
+     2.1
+    ],
+    "z": 0.0,
+    "cm3": 0.73,
+    "contact_mm2": 347.6,
+    "foot": [
+     20.0,
+     19.0
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 347.6,
+    "starts_in_air": [],
+    "steepest_layer": [
+     0,
+     0
+    ],
+    "thin": null,
+    "tall": 0.1
+   },
+   "shim_10b": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     20.0,
+     19.0,
+     2.1
+    ],
+    "z": 0.0,
+    "cm3": 0.73,
+    "contact_mm2": 347.6,
+    "foot": [
+     20.0,
+     19.0
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 347.6,
+    "starts_in_air": [],
+    "steepest_layer": [
+     0,
+     0
+    ],
+    "thin": null,
+    "tall": 0.1
+   },
+   "shim_blade": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     20.0,
+     19.0,
+     4.9
+    ],
+    "z": -0.0,
+    "cm3": 1.7,
+    "contact_mm2": 347.6,
+    "foot": [
+     20.0,
+     19.0
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 347.6,
+    "starts_in_air": [],
+    "steepest_layer": [
+     0,
+     0
+    ],
+    "thin": null,
+    "tall": 0.3
+   },
+   "shim_bladeb": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     20.0,
+     19.0,
+     4.9
+    ],
+    "z": -0.0,
+    "cm3": 1.7,
+    "contact_mm2": 347.6,
+    "foot": [
+     20.0,
+     19.0
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 347.6,
+    "starts_in_air": [],
+    "steepest_layer": [
+     0,
+     0
+    ],
+    "thin": null,
+    "tall": 0.3
+   }
+  },
+  "box": [
+   [
+    15.0,
+    11.0,
+    -0.0
+   ],
+   [
+    244.0,
+    237.5,
+    90.0
+   ]
+  ],
+  "nearest": [
+   5.0,
+   "shim_10",
+   "shim_8"
+  ]
+ },
+ "WEEKEND_TEST_all_parts_PLA.3mf": {
+  "settings": {
+   "printer_settings_id": "Bambu Lab X2D 0.4 nozzle",
+   "filament_settings_id": "Generic PLA @BBL X2D 0.4 nozzle",
+   "layer_height": "0.2",
+   "wall_loops": "6",
+   "sparse_infill_density": "100%",
+   "brim_type": "no_brim",
+   "brim_width": "5",
+   "enable_support": "0",
+   "curr_bed_type": "Textured PEI Plate"
+  },
+  "parts": {
+   "big_screw": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 2,
+    "size": [
+     208.4,
+     208.4,
+     21.6
+    ],
+    "z": 0.0,
+    "cm3": 62.83,
+    "contact_mm2": 3385.1,
+    "foot": [
+     205.6,
+     205.6
+    ],
+    "feet": 2,
+    "smallest_foot_mm2": 332.5,
+    "starts_in_air": [],
+    "steepest_layer": [
+     7.4,
+     0.5
+    ],
+    "thin": {
+     "layers": 27,
+     "first": [
+      [
+       0.7,
+       3.4,
+       3.7
+      ],
+      [
+       0.7,
+       6.2,
+       6.2
+      ]
+     ],
+     "biggest": [
+      0.7,
+      6.2,
+      6.2
+     ]
+    },
+    "tall": 0.1
+   },
+   "handle": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     146.2,
+     146.2,
+     54.0
+    ],
+    "z": 0.0,
+    "cm3": 75.3,
+    "contact_mm2": 3685.0,
+    "foot": [
+     141.4,
+     141.4
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 3685.0,
+    "starts_in_air": [],
+    "steepest_layer": [
+     5.9,
+     19.7
+    ],
+    "thin": null,
+    "tall": 0.4
+   },
+   "ground_ring_for_stick": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     47.4,
+     74.0,
+     10.0
+    ],
+    "z": 0.0,
+    "cm3": 16.06,
+    "contact_mm2": 1249.1,
+    "foot": [
+     44.6,
+     71.2
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 1249.1,
+    "starts_in_air": [],
+    "steepest_layer": [
+     0.0,
+     1.5
+    ],
+    "thin": null,
+    "tall": 0.2
+   },
+   "rope_ring_for_screw": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     33.0,
+     55.0,
+     12.0
+    ],
+    "z": 0.0,
+    "cm3": 13.24,
+    "contact_mm2": 836.8,
+    "foot": [
+     30.2,
+     52.2
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 836.8,
+    "starts_in_air": [],
+    "steepest_layer": [
+     0,
+     0
+    ],
+    "thin": null,
+    "tall": 0.4
+   },
+   "plough": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     66.5,
+     100.0,
+     109.7
+    ],
+    "z": -0.0,
+    "cm3": 78.54,
+    "contact_mm2": 1105.7,
+    "foot": [
+     50.0,
+     100.0
+    ],
+    "feet": 3,
+    "smallest_foot_mm2": 82.4,
+    "starts_in_air": [],
+    "steepest_layer": [
+     11.1,
+     6.3
+    ],
+    "thin": null,
+    "tall": 2.2
+   },
+   "plough_arm": {
+    "closed": true,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     164.4,
+     164.4,
+     14.0
+    ],
+    "z": 0.0,
+    "cm3": 54.6,
+    "contact_mm2": 3243.8,
+    "foot": [
+     161.6,
+     161.6
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 3243.8,
+    "starts_in_air": [],
+    "steepest_layer": [
+     7.4,
+     5.7
+    ],
+    "thin": null,
+    "tall": 0.1
+   },
+   "plough_lid": {
+    "closed": false,
+    "solid": "NoError",
+    "bodies": 1,
+    "size": [
+     99.2,
+     43.6,
+     3.6
+    ],
+    "z": 0.0,
+    "cm3": 14.27,
+    "contact_mm2": 3993.4,
+    "foot": [
+     99.2,
+     43.6
+    ],
+    "feet": 1,
+    "smallest_foot_mm2": 3993.4,
+    "starts_in_air": [],
+    "steepest_layer": [
+     0,
+     0
+    ],
+    "thin": null,
+    "tall": 0.1
+   }
+  },
+  "box": [
+   [
+    6.3,
+    6.3,
+    -0.0
+   ],
+   [
+    248.5,
+    248.5,
+    109.7
+   ]
+  ],
+  "nearest": [
+   5.5,
+   "plough_lid",
+   "big_screw"
+  ]
  }
 }

@@ -4,6 +4,7 @@ The program PRETENDS that the rover's wheels turn. Push the camera: MOVING. Stop
 Keys: q or Esc ends, f full screen on and off.
 
 "rescue" in place of "demo" shows also what the program would tell the motors: forward, OFF when it digs in, then slowly back.
+"probe": the program asks for 15 cm and looks how far the camera really came.
 The motors are pretended. More keys there: space begins again, s = stop."""
 from __future__ import annotations
 
@@ -18,7 +19,7 @@ import time
 import cv2
 import numpy as np
 
-from .backout import ASK, BACK, DRIVE, FREE, REST, STOPPED, BackOut, PretendMotors, Rule
+from .backout import ASK, BACK, DRIVE, FREE, REST, STOPPED, BackOut, PretendMotors, Probe, Rule
 from .camera_motion import MotionEye
 from .desk import camera
 from .early import DigInWatch
@@ -123,7 +124,7 @@ class Demo:
                     continue
                 cv2.arrowedLine(out, a, b, (0, 0, 0), 9, cv2.LINE_AA, tipLength=.3)
                 cv2.arrowedLine(out, a, b, (0, 225, 255) if ground else (200, 200, 200), 4, cv2.LINE_AA, tipLength=.3)
-        col = {"MOVING": GREEN, "STUCK": RED, "DIGGING IN": AMBER, "BACKING OFF": BLUE, "FREE": GREEN, "GIVE UP": RED, "CANNOT TELL": GREY}.get(self.word, BLUE)
+        col = {"MOVING": GREEN, "STUCK": RED, "DIGGING IN": AMBER, "BACKING OFF": BLUE, "FREE": GREEN, "GIVE UP": RED, "FIRM": GREEN, "SET ANCHOR": AMBER, "CANNOT TELL": GREY}.get(self.word, BLUE)
         out[H - BAND:] = col
         percent = self.percent and self.word != "CANNOT TELL"
         words(out, self.word, 40, H - 82, 125, right=W - 330 if percent else W - 40)
@@ -178,11 +179,53 @@ class Rescue(Demo):
         self.word, self.why = "PUSH ME", ""
 
     def draw(self, img, m, p):
-        out = super().draw(img, m, p)
-        cv2.rectangle(out, (0, 0), (W, 92), (25, 25, 25), -1)
-        words(out, self.said, 40, 68, 50, {"MOTORS OFF": (110, 110, 255), "MOTORS FORWARD": (120, 235, 120)}.get(self.said, (255, 190, 90)), right=W - 260)
-        words(out, "(pretended)", W - 235, 62, 26, (190, 190, 190))
-        return out
+        return top_strip(super().draw(img, m, p), self.said)
+
+
+class ProbeShow(Demo):
+    """Try the ground: the program asks for 15 cm, the person pushes the camera, the camera says how far it came."""
+    percent = False
+
+    def reset(self):
+        super().reset()
+        self.motors = PretendMotors()
+        self.probe, self.t_ready, self.t_done, self.word = Probe(self.motors), None, None, "GET READY"
+
+    def after(self, t, m):
+        p = self.probe
+        if self.t_ready is None:
+            self.t_ready = t
+        if p.state == "ready":
+            left = 4 - (t - self.t_ready)
+            self.word, self.why = "GET READY", f"put the camera on the first line. In {max(0, left):.0f} s: push it 15 cm, in 4 s"
+            if left <= 0:
+                p.start()
+        r = p.update(t, m)
+        if p.state == "forward":
+            self.word, self.why = "PUSH", f"asked {100 * p.asked:.0f} cm, came {100 * max(0, p.came):.0f} cm"
+        elif r or p.state in ("looking", "back", "done"):
+            self.word = {"firm": "FIRM", "soft": "SET ANCHOR"}.get(p.result, "CANNOT TELL")
+            self.why = (f"asked {100 * p.asked:.0f} cm, came {100 * max(0, p.came):.0f} cm: " + {"firm": "drive on", "soft": "3 cm are missing, it is soft here"}.get(p.result, "")
+                        if p.result != "blind" else "I did not see the ground: more light, more pattern")
+        if p.state == "done":
+            self.t_done = self.t_done or t
+            if t - self.t_done > 7:
+                self.key("again")
+
+    def key(self, k):
+        self.probe.stop()
+        if k == "again":
+            self.t_ready = self.t_done = None
+
+    def draw(self, img, m, p):
+        return top_strip(super().draw(img, m, p), self.motors.words)
+
+
+def top_strip(out, said):
+    cv2.rectangle(out, (0, 0), (W, 92), (25, 25, 25), -1)
+    words(out, said, 40, 68, 50, {"MOTORS OFF": (110, 110, 255), "MOTORS FORWARD": (120, 235, 120)}.get(said, (255, 190, 90)), right=W - 260)
+    words(out, "(pretended)", W - 235, 62, 26, (190, 190, 190))
+    return out
 
 
 def message(title, lines, col=GREY):
@@ -354,8 +397,8 @@ class Source:
 NAME = "GrappStar desk demo"
 
 
-def main(argv=None, rescue=False):
-    p = argparse.ArgumentParser(prog="python3 -m smart_rover " + ("rescue" if rescue else "demo"), description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+def main(argv=None, show="demo"):
+    p = argparse.ArgumentParser(prog="python3 -m smart_rover " + show, description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--camera", help="number of the camera, or a video file (default: the first one that gives a picture)")
     p.add_argument("--height", type=float, default=.20, help="lens above the blanket, m")
     p.add_argument("--pitch", type=float, default=20, help="camera looks down by this many degrees")
@@ -383,7 +426,7 @@ def main(argv=None, rescue=False):
     cv2.resizeWindow(NAME, W, H)
     full = not a.window
     cv2.setWindowProperty(NAME, cv2.WND_PROP_FULLSCREEN, cv2.WINDOW_FULLSCREEN if full else cv2.WINDOW_NORMAL)
-    src, demo, last, t0, film, said = Source(a.camera), (Rescue if rescue else Demo)(a.height, a.pitch), 0, time.time(), None, ""
+    src, demo, last, t0, film, said = Source(a.camera), {"rescue": Rescue, "probe": ProbeShow}.get(show, Demo)(a.height, a.pitch), 0, time.time(), None, ""
     fresh = time.time()
     screen = message("ONE MOMENT", ["looking for the camera"], BLUE)
     try:
@@ -393,7 +436,7 @@ def main(argv=None, rescue=False):
                 last, fresh = n, time.time()
                 screen = demo.step(img, t)
                 if src.note:
-                    words(screen, src.note, 30, 130 if rescue else 50, 28, (0, 225, 255))
+                    words(screen, src.note, 30, 50 if show == "demo" else 130, 28, (0, 225, 255))
                 word = demo.word
             elif src.state == "ended":
                 break

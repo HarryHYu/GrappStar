@@ -55,8 +55,8 @@ def webp(f):                                                               # wid
 leaves=set()
 for n,d in SHEETS.items():
     if n not in opened: print('sheet that no page opens',n)
-    for i,size in enumerate(d['pages'],1):
-        q=f'papers/{n}-{i:02d}.webp';leaves.add(q)
+    for i in range(0,len(d['pages']),4):
+        four=d['pages'][i:i+4];size=[four[0][0],four[0][1]*len(four)];q=f'papers/{n}-{i//4+1:02d}.webp';leaves.add(q)
         if not os.path.exists(S+q): print('sheet page missing',q)
         elif webp(S+q)!=size: print('sheet page has another size',q,webp(S+q),size)
 if len(SHEETS)!=6: print('sheets',len(SHEETS))
@@ -65,7 +65,7 @@ for q in glob.glob(S+'papers/*'):
 every=[os.path.join(r,x) for r,_,fs in os.walk(S) for x in fs if '__pycache__' not in r]
 for q in every:
     if q.lower().endswith('.pdf'): print('PDF in the site',q[len(S):])
-    if q.endswith(('.html','.js','.css')) and re.search(r'\.pdf\b',open(q).read(),re.I): print('names a PDF',q[len(S):])
+    if q.endswith(('.html','.js','.css')) and re.search(r'\.pdf\b',re.sub(r'https?://[^\s"<]+|docs/[^\s"<,]+|kedge/[^\s"<,]+','',open(q).read()),re.I): print('names a PDF',q[len(S):])
 paper=sum(os.path.getsize(q) for q in glob.glob(S+'papers/*'))
 if paper>5_000_000: print('sheets too heavy',paper)
 if len(every)>=250: print('too many files',len(every))
@@ -86,5 +86,5 @@ for r,_,fs in os.walk(S):
             s=open(os.path.join(r,x),errors='replace').read()
             for w in ('\u2014','\u2013'):
                 if w in s.lower(): print('DASH',os.path.join(r,x)[len(S):],repr(w))
-builtins.print(f'{len(pages)} pages, {len(leaves)} sheet pages {paper/1e6:.2f} MB, {len(every)} files {sum(map(os.path.getsize,every))/1e6:.1f} MB; faults: {faults}')
+builtins.print(f'{len(pages)} pages, {sum(len(d['pages']) for d in SHEETS.values())} sheet pages in {len(leaves)} pictures {paper/1e6:.2f} MB, {len(every)} files {sum(map(os.path.getsize,every))/1e6:.1f} MB; faults: {faults}')
 sys.exit(bool(faults))

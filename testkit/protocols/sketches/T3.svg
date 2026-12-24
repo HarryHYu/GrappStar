@@ -82,5 +82,5 @@
 <polyline points="261.2,169.8 256.0,179.3" fill="none" stroke="#000" stroke-width="1.40" stroke-linejoin="round"/>
 <polyline points="255.6,168.2 250.4,177.7" fill="none" stroke="#000" stroke-width="1.40" stroke-linejoin="round"/>
 <text x="274.0" y="228.0" font-size="11.6" text-anchor="middle">6 back, nose down</text>
-<text x="4.0" y="16.0" font-size="11.6" text-anchor="start">Seen from the tail. Dark: the drills. Grey: the leg.</text>
+<text x="4.0" y="16.0" font-size="11.6" text-anchor="start">From the tail (6: from the side). Dark: drills. Grey: leg.</text>
 </svg>

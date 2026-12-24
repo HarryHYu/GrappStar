@@ -4,7 +4,7 @@
 - **How to start it:** at the top of the project, on Linux or a Mac, with a C++ compiler and Python with numpy, opencv-python-headless and pyserial:
 
 ```bash
-python3 systest/again.py                          # a new program came: all 23 again, and what is different, 45 minutes
+python3 systest/again.py                          # a new program came: all 23 again, and what is different, 45 minutes (25 with -n 4 behind it)
 python3 systest/again.py --minutes 9              # the same in small parts: type it again until it is done
 python3 systest/again.py --check                  # did a program change since the last run? one second
 python3 systest/harness.py --scenario nominal     # one mission, about 3 minutes

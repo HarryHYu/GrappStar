@@ -3,17 +3,17 @@
 ## Dart program 4.9 against 4.7
 
 Both ran on 24 December on one computer, each with the launcher's and rover's program of its own day: the rover's program of today refuses a
-full pull with an older dart, so the two must be loaded together. **23 of 23 passed with 4.9, and 23 of 23 with 4.7. No mission became worse.**
+full pull with an older dart, so the two must be loaded together. **23 of 23 passed with 4.9, twice, and 23 of 23 with 4.7. No mission became worse.**
 The table is [results/COMPARED.md](results/COMPARED.md). All of it is simulated. Where they differ, and why, read from the logs:
 
 | Mission | Different | Why | Real or chance |
 |---|---|---|---|
 | `power_fire` | the mission now ends locked, with the spring still drawn. Before it shot again | the rover's program, on purpose: nobody saw the shot, so a person looks. The test was rewritten with it | a decision, not better or worse |
 | `dart_never_anchors` | jammed drills: before, the test pull found it. Now the dart says "not sure" and nobody pulls until the second shot | dart 4.9 and the rover's program. The test was rewritten with it | better |
-| `dart_silent_drilling` | one shot instead of two, 2 minutes shorter | 4.7 ended with "the arms may have stopped half way", 4.9 with "arms down". The test freezes the pretend dart for 6 s, and a real dart that loses its radio goes on working. So this may be the test and not the dart | 3 of 3 runs each |
+| `dart_silent_drilling` | one shot instead of two, 2 minutes shorter | 4.7 ended with "the arms may have stopped half way", 4.9 with "arms down". The test freezes the pretend dart for 6 s, and a real dart that loses its radio goes on working. So this may be the test and not the dart | every run: 3 with 4.7, 4 with 4.9 |
 | `power_creep`, `power_tow` | half a minute longer | the rover's program makes weak pulls in many small steps now | the program, not the dart |
-| `usb_unplug_tow` | 40 N instead of 14 N | the moment when the cable comes out: when the winch was turning, the launcher forgets how much rope is out and pulls weakly | chance: 4.7 came to 40 N in 1 of 3 runs, 4.9 in 3 of 3 |
-| `dart_drags20` | one more "TOW failed" | see below | chance: 1 of 3 runs with each |
+| `usb_unplug_tow` | 40 N instead of 14 N | the moment when the cable comes out: when the winch was turning, the launcher forgets how much rope is out and pulls weakly | chance: 4.7 came to 40 N in 1 of 3 runs, 4.9 in 4 of 4 |
+| `dart_drags20` | one more "TOW failed" | see below | chance: 1 of 3 runs with 4.7, 2 of 4 with 4.9 |
 | `power_hold` | the launcher reports one stop less | the pulls are the same | not looked into |
 
 **Three weak places in both versions. The missions pass all the same:**

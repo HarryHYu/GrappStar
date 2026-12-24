@@ -3,10 +3,10 @@
   "dart": "4.9",
   "launcher": "3.0.8",
   "dart_mark": "02542430b6",
-  "rest_mark": "e2c2bcf57d",
-  "started": "2026-12-24 08:42 UTC",
-  "commit": "265a177c",
-  "older": false
+  "rest_mark": "6f562490e5",
+  "older": false,
+  "started": "2026-12-24 10:01 UTC",
+  "commit": "9198ee00"
  },
  "missions": {
   "nominal": {
@@ -39,8 +39,8 @@
    "checks_ok": 20,
    "checks": 20,
    "failed": [],
-   "seconds": 168.9,
-   "highest_pull_n": 42.22,
+   "seconds": 168.0,
+   "highest_pull_n": 42.93,
    "steps": [
     "PREFLIGHT",
     "AIM",
@@ -88,10 +88,10 @@
     "COCK: Cock the launcher now? It takes about a minute of small moves; STOP works at any time. Fro -> Cock",
     "FIRE: FIRE? The dart lands about 4.8 m out. Go near only with the yellow plug out and the red sa -> Fire",
     "FIRE: Second confirmation: FIRE NOW? The launcher draws the last few millimetres first: the shot -> FIRE NOW",
-    "LANDING_ZONE: Landing zone: sand dust, score 54/100, verdict UNSURE. Dart lies level: judged on the grou -> Anchor anyway",
-    "ANCHOR: The winch pulls the rope now. Is everybody 2 m away from the rope and behind the launcher? -> Pull",
-    "CHECK: The winch pulls the rope now. Is everybody 2 m away from the rope and behind the launcher? -> Pull",
-    "RETRIEVE: The winch pulls the rope now. Is everybody 2 m away from the rope and behind the launcher? -> Pull"
+    "LANDING_ZONE: Landing zone: hard ground, score 57/100, verdict UNSURE. Dart lies level: judged on the gr -> Anchor anyway",
+    "ANCHOR: The winch pulls the rope now. Is everybody 3 m away from the rope, to the side, and behind -> Pull",
+    "CHECK: The winch pulls the rope now. Is everybody 3 m away from the rope, to the side, and behind -> Pull",
+    "RETRIEVE: The winch pulls the rope now. Is everybody 3 m away from the rope, to the side, and behind -> Pull"
    ]
   },
   "no_drag_in": {
@@ -124,8 +124,8 @@
    "checks_ok": 20,
    "checks": 20,
    "failed": [],
-   "seconds": 228.3,
-   "highest_pull_n": 39.5,
+   "seconds": 229.3,
+   "highest_pull_n": 39.55,
    "steps": [
     "PREFLIGHT",
     "AIM",
@@ -172,9 +172,9 @@
     "COCK: Cock the launcher now? It takes about a minute of small moves; STOP works at any time. Fro -> Cock",
     "FIRE: FIRE? The dart lands about 4.8 m out. Go near only with the yellow plug out and the red sa -> Fire",
     "FIRE: Second confirmation: FIRE NOW? The launcher draws the last few millimetres first: the shot -> FIRE NOW",
-    "LANDING_ZONE: Landing zone: hard ground, score 57/100, verdict UNSURE. Dart lies level: judged on the gr -> Anchor anyway",
-    "CHECK: The winch pulls the rope now. Is everybody 2 m away from the rope and behind the launcher? -> Pull",
-    "RETRIEVE: The winch pulls the rope now. Is everybody 2 m away from the rope and behind the launcher? -> Pull"
+    "LANDING_ZONE: Landing zone: hard ground, score 56/100, verdict UNSURE. Dart lies level: judged on the gr -> Anchor anyway",
+    "CHECK: The winch pulls the rope now. Is everybody 3 m away from the rope, to the side, and behind -> Pull",
+    "RETRIEVE: The winch pulls the rope now. Is everybody 3 m away from the rope, to the side, and behind -> Pull"
    ]
   },
   "nominal_uncal": {
@@ -195,7 +195,7 @@
    "checks_ok": 8,
    "checks": 8,
    "failed": [],
-   "seconds": 174.6,
+   "seconds": 172.6,
    "highest_pull_n": 14.33,
    "steps": [
     "PREFLIGHT",
@@ -239,11 +239,11 @@
     "COCK: Cock the launcher now? It takes about a minute of small moves; STOP works at any time. Fro -> Cock",
     "FIRE: FIRE? The dart lands about 4.8 m out. Go near only with the yellow plug out and the red sa -> Fire",
     "FIRE: Second confirmation: FIRE NOW? The launcher draws the last few millimetres first: the shot -> FIRE NOW",
-    "LANDING_ZONE: Landing zone: hard ground, score 58/100, verdict UNSURE. Dart lies level: judged on the gr -> Anchor anyway",
-    "ANCHOR: The winch pulls the rope now. Is everybody 2 m away from the rope and behind the launcher? -> Pull",
-    "CHECK: The winch pulls the rope now. Is everybody 2 m away from the rope and behind the launcher? -> Pull",
+    "LANDING_ZONE: Landing zone: sand dust, score 55/100, verdict UNSURE. Dart lies level: judged on the grou -> Anchor anyway",
+    "ANCHOR: The winch pulls the rope now. Is everybody 3 m away from the rope, to the side, and behind -> Pull",
+    "CHECK: The winch pulls the rope now. Is everybody 3 m away from the rope, to the side, and behind -> Pull",
     "TOW: TOW failed: TOW refused: the pull measurement is not calibrated (k_n_per_a 16.6), so the t -> Release the dart",
-    "RETRIEVE: The winch pulls the rope now. Is everybody 2 m away from the rope and behind the launcher? -> Pull"
+    "RETRIEVE: The winch pulls the rope now. Is everybody 3 m away from the rope, to the side, and behind -> Pull"
    ]
   },
   "tow_stiff": {
@@ -276,8 +276,8 @@
    "checks_ok": 20,
    "checks": 20,
    "failed": [],
-   "seconds": 138.4,
-   "highest_pull_n": 40.9,
+   "seconds": 137.8,
+   "highest_pull_n": 40.96,
    "steps": [
     "PREFLIGHT",
     "AIM",
@@ -325,10 +325,10 @@
     "COCK: Cock the launcher now? It takes about a minute of small moves; STOP works at any time. Fro -> Cock",
     "FIRE: FIRE? The dart lands about 3.0 m out. Go near only with the yellow plug out and the red sa -> Fire",
     "FIRE: Second confirmation: FIRE NOW? The launcher draws the last few millimetres first: the shot -> FIRE NOW",
-    "LANDING_ZONE: Landing zone: hard ground, score 66/100, verdict GO. Dart lies level: judged on the ground -> Anchor",
-    "ANCHOR: The winch pulls the rope now. Is everybody 2 m away from the rope and behind the launcher? -> Pull",
-    "CHECK: The winch pulls the rope now. Is everybody 2 m away from the rope and behind the launcher? -> Pull",
-    "RETRIEVE: The winch pulls the rope now. Is everybody 2 m away from the rope and behind the launcher? -> Pull"
+    "LANDING_ZONE: Landing zone: hard ground, score 70/100, verdict GO. Dart lies level: judged on the ground -> Anchor",
+    "ANCHOR: The winch pulls the rope now. Is everybody 3 m away from the rope, to the side, and behind -> Pull",
+    "CHECK: The winch pulls the rope now. Is everybody 3 m away from the rope, to the side, and behind -> Pull",
+    "RETRIEVE: The winch pulls the rope now. Is everybody 3 m away from the rope, to the side, and behind -> Pull"
    ]
   },
   "stall_cock": {
@@ -362,8 +362,8 @@
    "checks_ok": 21,
    "checks": 21,
    "failed": [],
-   "seconds": 219.5,
-   "highest_pull_n": 39.57,
+   "seconds": 218.8,
+   "highest_pull_n": 39.54,
    "steps": [
     "PREFLIGHT",
     "AIM",
@@ -415,10 +415,10 @@
     "COCK: Cock the launcher now? It takes about a minute of small moves; STOP works at any time. Fro -> Cock",
     "FIRE: FIRE? The dart lands about 4.8 m out. Go near only with the yellow plug out and the red sa -> Fire",
     "FIRE: Second confirmation: FIRE NOW? The launcher draws the last few millimetres first: the shot -> FIRE NOW",
-    "LANDING_ZONE: Landing zone: hard ground, score 56/100, verdict UNSURE. Dart lies level: judged on the gr -> Anchor anyway",
-    "ANCHOR: The winch pulls the rope now. Is everybody 2 m away from the rope and behind the launcher? -> Pull",
-    "CHECK: The winch pulls the rope now. Is everybody 2 m away from the rope and behind the launcher? -> Pull",
-    "RETRIEVE: The winch pulls the rope now. Is everybody 2 m away from the rope and behind the launcher? -> Pull"
+    "LANDING_ZONE: Landing zone: hard ground, score 58/100, verdict UNSURE. Dart lies level: judged on the gr -> Anchor anyway",
+    "ANCHOR: The winch pulls the rope now. Is everybody 3 m away from the rope, to the side, and behind -> Pull",
+    "CHECK: The winch pulls the rope now. Is everybody 3 m away from the rope, to the side, and behind -> Pull",
+    "RETRIEVE: The winch pulls the rope now. Is everybody 3 m away from the rope, to the side, and behind -> Pull"
    ]
   },
   "power_cock": {
@@ -440,8 +440,8 @@
    "checks_ok": 9,
    "checks": 9,
    "failed": [],
-   "seconds": 216.6,
-   "highest_pull_n": 39.43,
+   "seconds": 219.9,
+   "highest_pull_n": 39.56,
    "steps": [
     "PREFLIGHT",
     "AIM",
@@ -495,10 +495,10 @@
     "FIRE: The launcher does not know whether the dart is still in it (it restarted while drawn, or a -> Dart is in and tied on",
     "FIRE: FIRE? The dart lands about 4.8 m out. Go near only with the yellow plug out and the red sa -> Fire",
     "FIRE: Second confirmation: FIRE NOW? The launcher draws the last few millimetres first: the shot -> FIRE NOW",
-    "LANDING_ZONE: Landing zone: hard ground, score 61/100, verdict GO. Dart lies level: judged on the ground -> Anchor",
-    "ANCHOR: The winch pulls the rope now. Is everybody 2 m away from the rope and behind the launcher? -> Pull",
-    "CHECK: The winch pulls the rope now. Is everybody 2 m away from the rope and behind the launcher? -> Pull",
-    "RETRIEVE: The winch pulls the rope now. Is everybody 2 m away from the rope and behind the launcher? -> Pull"
+    "LANDING_ZONE: Landing zone: hard ground, score 56/100, verdict UNSURE. Dart lies level: judged on the gr -> Anchor anyway",
+    "ANCHOR: The winch pulls the rope now. Is everybody 3 m away from the rope, to the side, and behind -> Pull",
+    "CHECK: The winch pulls the rope now. Is everybody 3 m away from the rope, to the side, and behind -> Pull",
+    "RETRIEVE: The winch pulls the rope now. Is everybody 3 m away from the rope, to the side, and behind -> Pull"
    ]
   },
   "power_cock_late": {
@@ -520,8 +520,8 @@
    "checks_ok": 9,
    "checks": 9,
    "failed": [],
-   "seconds": 217.4,
-   "highest_pull_n": 39.5,
+   "seconds": 220.3,
+   "highest_pull_n": 39.63,
    "steps": [
     "PREFLIGHT",
     "AIM",
@@ -575,10 +575,10 @@
     "FIRE: The launcher does not know whether the dart is still in it (it restarted while drawn, or a -> Dart is in and tied on",
     "FIRE: FIRE? The dart lands about 4.8 m out. Go near only with the yellow plug out and the red sa -> Fire",
     "FIRE: Second confirmation: FIRE NOW? The launcher draws the last few millimetres first: the shot -> FIRE NOW",
-    "LANDING_ZONE: Landing zone: sand dust, score 55/100, verdict UNSURE. Dart lies level: judged on the grou -> Anchor anyway",
-    "ANCHOR: The winch pulls the rope now. Is everybody 2 m away from the rope and behind the launcher? -> Pull",
-    "CHECK: The winch pulls the rope now. Is everybody 2 m away from the rope and behind the launcher? -> Pull",
-    "RETRIEVE: The winch pulls the rope now. Is everybody 2 m away from the rope and behind the launcher? -> Pull"
+    "LANDING_ZONE: Landing zone: hard ground, score 57/100, verdict UNSURE. Dart lies level: judged on the gr -> Anchor anyway",
+    "ANCHOR: The winch pulls the rope now. Is everybody 3 m away from the rope, to the side, and behind -> Pull",
+    "CHECK: The winch pulls the rope now. Is everybody 3 m away from the rope, to the side, and behind -> Pull",
+    "RETRIEVE: The winch pulls the rope now. Is everybody 3 m away from the rope, to the side, and behind -> Pull"
    ]
   },
   "power_creep": {
@@ -600,8 +600,8 @@
    "checks_ok": 9,
    "checks": 9,
    "failed": [],
-   "seconds": 277.6,
-   "highest_pull_n": 10.74,
+   "seconds": 278.0,
+   "highest_pull_n": 10.89,
    "steps": [
     "PREFLIGHT",
     "AIM",
@@ -653,10 +653,10 @@
     "COCK: Cock the launcher now? It takes about a minute of small moves; STOP works at any time. Fro -> Cock",
     "FIRE: FIRE? The dart lands about 4.8 m out. Go near only with the yellow plug out and the red sa -> Fire",
     "FIRE: Second confirmation: FIRE NOW? The launcher draws the last few millimetres first: the shot -> FIRE NOW",
-    "LANDING_ZONE: Landing zone: hard ground, score 59/100, verdict UNSURE. Dart lies level: judged on the gr -> Anchor anyway",
-    "ANCHOR: The winch pulls the rope now. Is everybody 2 m away from the rope and behind the launcher? -> Pull",
-    "CHECK: The winch pulls the rope now. Is everybody 2 m away from the rope and behind the launcher? -> Pull",
-    "RETRIEVE: The winch pulls the rope now. Is everybody 2 m away from the rope and behind the launcher? -> Pull"
+    "LANDING_ZONE: Landing zone: sand dust, score 54/100, verdict UNSURE. Dart lies level: judged on the grou -> Anchor anyway",
+    "ANCHOR: The winch pulls the rope now. Is everybody 3 m away from the rope, to the side, and behind -> Pull",
+    "CHECK: The winch pulls the rope now. Is everybody 3 m away from the rope, to the side, and behind -> Pull",
+    "RETRIEVE: The winch pulls the rope now. Is everybody 3 m away from the rope, to the side, and behind -> Pull"
    ]
   },
   "power_tow": {
@@ -678,8 +678,8 @@
    "checks_ok": 9,
    "checks": 9,
    "failed": [],
-   "seconds": 270.3,
-   "highest_pull_n": 10.83,
+   "seconds": 271.7,
+   "highest_pull_n": 10.89,
    "steps": [
     "PREFLIGHT",
     "AIM",
@@ -733,12 +733,12 @@
     "COCK: Cock the launcher now? It takes about a minute of small moves; STOP works at any time. Fro -> Cock",
     "FIRE: FIRE? The dart lands about 4.8 m out. Go near only with the yellow plug out and the red sa -> Fire",
     "FIRE: Second confirmation: FIRE NOW? The launcher draws the last few millimetres first: the shot -> FIRE NOW",
-    "LANDING_ZONE: Landing zone: hard ground, score 58/100, verdict UNSURE. Dart lies level: judged on the gr -> Anchor anyway",
-    "ANCHOR: The winch pulls the rope now. Is everybody 2 m away from the rope and behind the launcher? -> Pull",
-    "CHECK: The winch pulls the rope now. Is everybody 2 m away from the rope and behind the launcher? -> Pull",
+    "LANDING_ZONE: Landing zone: hard ground, score 57/100, verdict UNSURE. Dart lies level: judged on the gr -> Anchor anyway",
+    "ANCHOR: The winch pulls the rope now. Is everybody 3 m away from the rope, to the side, and behind -> Pull",
+    "CHECK: The winch pulls the rope now. Is everybody 3 m away from the rope, to the side, and behind -> Pull",
     "CHECK: CHECK failed: base refused wait: BASE_RESET. The base restarted (power or USB): check it b -> Retry",
-    "CHECK: The winch pulls the rope now. Is everybody 2 m away from the rope and behind the launcher? -> Pull",
-    "RETRIEVE: The winch pulls the rope now. Is everybody 2 m away from the rope and behind the launcher? -> Pull"
+    "CHECK: The winch pulls the rope now. Is everybody 3 m away from the rope, to the side, and behind -> Pull",
+    "RETRIEVE: The winch pulls the rope now. Is everybody 3 m away from the rope, to the side, and behind -> Pull"
    ]
   },
   "power_hold": {
@@ -760,8 +760,8 @@
    "checks_ok": 9,
    "checks": 9,
    "failed": [],
-   "seconds": 218.9,
-   "highest_pull_n": 39.61,
+   "seconds": 217.8,
+   "highest_pull_n": 39.47,
    "steps": [
     "PREFLIGHT",
     "AIM",
@@ -811,11 +811,11 @@
     "COCK: Cock the launcher now? It takes about a minute of small moves; STOP works at any time. Fro -> Cock",
     "FIRE: FIRE? The dart lands about 4.8 m out. Go near only with the yellow plug out and the red sa -> Fire",
     "FIRE: Second confirmation: FIRE NOW? The launcher draws the last few millimetres first: the shot -> FIRE NOW",
-    "LANDING_ZONE: Landing zone: hard ground, score 56/100, verdict UNSURE. Dart lies level: judged on the gr -> Anchor anyway",
-    "ANCHOR: The winch pulls the rope now. Is everybody 2 m away from the rope and behind the launcher? -> Pull",
-    "CHECK: The winch pulls the rope now. Is everybody 2 m away from the rope and behind the launcher? -> Pull",
+    "LANDING_ZONE: Landing zone: hard ground, score 60/100, verdict GO. Dart lies level: judged on the ground -> Anchor",
+    "ANCHOR: The winch pulls the rope now. Is everybody 3 m away from the rope, to the side, and behind -> Pull",
+    "CHECK: The winch pulls the rope now. Is everybody 3 m away from the rope, to the side, and behind -> Pull",
     "TOW: TOW failed: base refused wait: BASE_RESET. The base restarted (power or USB): check it bef -> Retry",
-    "RETRIEVE: The winch pulls the rope now. Is everybody 2 m away from the rope and behind the launcher? -> Pull"
+    "RETRIEVE: The winch pulls the rope now. Is everybody 3 m away from the rope, to the side, and behind -> Pull"
    ]
   },
   "power_retrieve": {
@@ -837,8 +837,8 @@
    "checks_ok": 9,
    "checks": 9,
    "failed": [],
-   "seconds": 243.7,
-   "highest_pull_n": 39.59,
+   "seconds": 244.6,
+   "highest_pull_n": 39.45,
    "steps": [
     "PREFLIGHT",
     "AIM",
@@ -889,12 +889,12 @@
     "COCK: Cock the launcher now? It takes about a minute of small moves; STOP works at any time. Fro -> Cock",
     "FIRE: FIRE? The dart lands about 4.8 m out. Go near only with the yellow plug out and the red sa -> Fire",
     "FIRE: Second confirmation: FIRE NOW? The launcher draws the last few millimetres first: the shot -> FIRE NOW",
-    "LANDING_ZONE: Landing zone: hard ground, score 57/100, verdict UNSURE. Dart lies level: judged on the gr -> Anchor anyway",
-    "ANCHOR: The winch pulls the rope now. Is everybody 2 m away from the rope and behind the launcher? -> Pull",
-    "CHECK: The winch pulls the rope now. Is everybody 2 m away from the rope and behind the launcher? -> Pull",
-    "RETRIEVE: The winch pulls the rope now. Is everybody 2 m away from the rope and behind the launcher? -> Pull",
+    "LANDING_ZONE: Landing zone: sand dust, score 54/100, verdict UNSURE. Dart lies level: judged on the grou -> Anchor anyway",
+    "ANCHOR: The winch pulls the rope now. Is everybody 3 m away from the rope, to the side, and behind -> Pull",
+    "CHECK: The winch pulls the rope now. Is everybody 3 m away from the rope, to the side, and behind -> Pull",
+    "RETRIEVE: The winch pulls the rope now. Is everybody 3 m away from the rope, to the side, and behind -> Pull",
     "RETRIEVE: RETRIEVE failed: base refused wait: BASE_RESET. The base restarted (power or USB): check i -> Retry",
-    "RETRIEVE: The winch pulls the rope now. Is everybody 2 m away from the rope and behind the launcher? -> Pull"
+    "RETRIEVE: The winch pulls the rope now. Is everybody 3 m away from the rope, to the side, and behind -> Pull"
    ]
   },
   "power_fire": {
@@ -913,7 +913,7 @@
    "checks_ok": 6,
    "checks": 6,
    "failed": [],
-   "seconds": 46.2,
+   "seconds": 46.8,
    "highest_pull_n": 0,
    "steps": [
     "PREFLIGHT",
@@ -959,8 +959,8 @@
    "checks_ok": 7,
    "checks": 7,
    "failed": [],
-   "seconds": 361.1,
-   "highest_pull_n": 39.3,
+   "seconds": 357.9,
+   "highest_pull_n": 39.08,
    "steps": [
     "PREFLIGHT",
     "AIM",
@@ -996,6 +996,7 @@
     "ANCHORED",
     "RELEASING",
     "FAULT",
+    "LANDED",
     "RELEASING",
     "IDLE",
     "ARMED",
@@ -1034,20 +1035,20 @@
     "COCK: Cock the launcher now? It takes about a minute of small moves; STOP works at any time. Fro -> Cock",
     "FIRE: FIRE? The dart lands about 4.8 m out. Go near only with the yellow plug out and the red sa -> Fire",
     "FIRE: Second confirmation: FIRE NOW? The launcher draws the last few millimetres first: the shot -> FIRE NOW",
-    "LANDING_ZONE: Landing zone: sand dust, score 54/100, verdict UNSURE. Dart lies level: judged on the grou -> Anchor anyway",
-    "ANCHOR: The winch pulls the rope now. Is everybody 2 m away from the rope and behind the launcher? -> Pull",
+    "LANDING_ZONE: Landing zone: hard ground, score 56/100, verdict UNSURE. Dart lies level: judged on the gr -> Anchor anyway",
+    "ANCHOR: The winch pulls the rope now. Is everybody 3 m away from the rope, to the side, and behind -> Pull",
     "ANCHOR: The dart is NOT SURE it is in the ground (the drills stopped early; its arms may have stop -> Release and reshoot",
     "RELEASE: RELEASE failed: dart release did not finish: dart FAULT DRILL_JAM: release: drills jammed  -> Retry",
-    "RETRIEVE: The winch pulls the rope now. Is everybody 2 m away from the rope and behind the launcher? -> Pull",
+    "RETRIEVE: The winch pulls the rope now. Is everybody 3 m away from the rope, to the side, and behind -> Pull",
     "AIM: Dart is home. Check the dart and the line, set the new target if needed, then shoot again. -> Shoot again",
     "AIM: Drive the rover 0.8 m closer to the target (it is 5.6 m away, the shot lands about 4.8 m o -> Rover in place",
     "COCK: Cock the launcher now? It takes about a minute of small moves; STOP works at any time. Fro -> Cock",
     "FIRE: FIRE? The dart lands about 4.8 m out. Go near only with the yellow plug out and the red sa -> Fire",
     "FIRE: Second confirmation: FIRE NOW? The launcher draws the last few millimetres first: the shot -> FIRE NOW",
-    "LANDING_ZONE: Landing zone: hard ground, score 56/100, verdict UNSURE. Dart lies level: judged on the gr -> Anchor anyway",
-    "ANCHOR: The winch pulls the rope now. Is everybody 2 m away from the rope and behind the launcher? -> Pull",
-    "CHECK: The winch pulls the rope now. Is everybody 2 m away from the rope and behind the launcher? -> Pull",
-    "RETRIEVE: The winch pulls the rope now. Is everybody 2 m away from the rope and behind the launcher? -> Pull"
+    "LANDING_ZONE: Landing zone: hard ground, score 58/100, verdict UNSURE. Dart lies level: judged on the gr -> Anchor anyway",
+    "ANCHOR: The winch pulls the rope now. Is everybody 3 m away from the rope, to the side, and behind -> Pull",
+    "CHECK: The winch pulls the rope now. Is everybody 3 m away from the rope, to the side, and behind -> Pull",
+    "RETRIEVE: The winch pulls the rope now. Is everybody 3 m away from the rope, to the side, and behind -> Pull"
    ]
   },
   "dart_drags20": {
@@ -1065,7 +1066,7 @@
    "checks_ok": 5,
    "checks": 5,
    "failed": [],
-   "seconds": 251.2,
+   "seconds": 251.3,
    "highest_pull_n": 20.0,
    "steps": [
     "PREFLIGHT",
@@ -1115,11 +1116,11 @@
     "FIRE: FIRE? The dart lands about 4.8 m out. Go near only with the yellow plug out and the red sa -> Fire",
     "FIRE: Second confirmation: FIRE NOW? The launcher draws the last few millimetres first: the shot -> FIRE NOW",
     "LANDING_ZONE: Landing zone: hard ground, score 57/100, verdict UNSURE. Dart lies level: judged on the gr -> Anchor anyway",
-    "ANCHOR: The winch pulls the rope now. Is everybody 2 m away from the rope and behind the launcher? -> Pull",
-    "CHECK: The winch pulls the rope now. Is everybody 2 m away from the rope and behind the launcher? -> Pull",
+    "ANCHOR: The winch pulls the rope now. Is everybody 3 m away from the rope, to the side, and behind -> Pull",
+    "CHECK: The winch pulls the rope now. Is everybody 3 m away from the rope, to the side, and behind -> Pull",
     "TOW: TOW failed: base refused wait: ABORTED -> Retry",
     "TOW: Only 0.5 m of line is left, so the pull cannot get stronger. Look: did the rover drive to  -> Rover came to the dart",
-    "RETRIEVE: The winch pulls the rope now. Is everybody 2 m away from the rope and behind the launcher? -> Pull"
+    "RETRIEVE: The winch pulls the rope now. Is everybody 3 m away from the rope, to the side, and behind -> Pull"
    ]
   },
   "snag_retrieve": {
@@ -1153,8 +1154,8 @@
    "checks_ok": 21,
    "checks": 21,
    "failed": [],
-   "seconds": 190.4,
-   "highest_pull_n": 38.99,
+   "seconds": 193.9,
+   "highest_pull_n": 39.51,
    "steps": [
     "PREFLIGHT",
     "AIM",
@@ -1202,14 +1203,14 @@
     "COCK: Cock the launcher now? It takes about a minute of small moves; STOP works at any time. Fro -> Cock",
     "FIRE: FIRE? The dart lands about 4.8 m out. Go near only with the yellow plug out and the red sa -> Fire",
     "FIRE: Second confirmation: FIRE NOW? The launcher draws the last few millimetres first: the shot -> FIRE NOW",
-    "LANDING_ZONE: Landing zone: sand dust, score 54/100, verdict UNSURE. Dart lies level: judged on the grou -> Anchor anyway",
-    "ANCHOR: The winch pulls the rope now. Is everybody 2 m away from the rope and behind the launcher? -> Pull",
-    "CHECK: The winch pulls the rope now. Is everybody 2 m away from the rope and behind the launcher? -> Pull",
-    "RETRIEVE: The winch pulls the rope now. Is everybody 2 m away from the rope and behind the launcher? -> Pull",
+    "LANDING_ZONE: Landing zone: hard ground, score 55/100, verdict UNSURE. Dart lies level: judged on the gr -> Anchor anyway",
+    "ANCHOR: The winch pulls the rope now. Is everybody 3 m away from the rope, to the side, and behind -> Pull",
+    "CHECK: The winch pulls the rope now. Is everybody 3 m away from the rope, to the side, and behind -> Pull",
+    "RETRIEVE: The winch pulls the rope now. Is everybody 3 m away from the rope, to the side, and behind -> Pull",
     "RETRIEVE: RETRIEVE failed: the dart did not come home (DART_STUCK final approach: tension over 20 N) -> Retry",
-    "RETRIEVE: The winch pulls the rope now. Is everybody 2 m away from the rope and behind the launcher? -> Pull",
+    "RETRIEVE: The winch pulls the rope now. Is everybody 3 m away from the rope, to the side, and behind -> Pull",
     "RETRIEVE: RETRIEVE failed: the dart did not come home (DART_STUCK final approach: tension over 20 N) -> Retry",
-    "RETRIEVE: The winch pulls the rope now. Is everybody 2 m away from the rope and behind the launcher? -> Pull"
+    "RETRIEVE: The winch pulls the rope now. Is everybody 3 m away from the rope, to the side, and behind -> Pull"
    ]
   },
   "usb_unplug_tow": {
@@ -1239,12 +1240,12 @@
    ],
    "pass": true,
    "end": "DONE",
-   "error": "TOW failed: base not connected (SerialException: [Errno 2] could not open port /home/user/GrappStar/systest/runs/again/dart4.9_025424_e2c2bc/systest/runs/usb_unplug_tow/base_tty: [Errno 2] No such file or directory: '/home/user/GrappStar/systest/runs/again/dart4.9_025424_e2c2bc/systest/runs/usb_unplug_tow/base_tty')",
+   "error": "TOW failed: base not connected (SerialException: [Errno 2] could not open port /home/user/GrappStar/systest/runs/again/dart4.9_025424_6f5624/systest/runs/usb_unplug_tow/base_tty: [Errno 2] No such file or directory: '/home/user/GrappStar/systest/runs/again/dart4.9_025424_6f5624/systest/runs/usb_unplug_tow/base_tty')",
    "checks_ok": 21,
    "checks": 21,
    "failed": [],
-   "seconds": 220.9,
-   "highest_pull_n": 39.55,
+   "seconds": 223.0,
+   "highest_pull_n": 39.63,
    "steps": [
     "PREFLIGHT",
     "AIM",
@@ -1295,12 +1296,12 @@
     "COCK: Cock the launcher now? It takes about a minute of small moves; STOP works at any time. Fro -> Cock",
     "FIRE: FIRE? The dart lands about 4.8 m out. Go near only with the yellow plug out and the red sa -> Fire",
     "FIRE: Second confirmation: FIRE NOW? The launcher draws the last few millimetres first: the shot -> FIRE NOW",
-    "LANDING_ZONE: Landing zone: sand dust, score 54/100, verdict UNSURE. Dart lies level: judged on the grou -> Anchor anyway",
-    "ANCHOR: The winch pulls the rope now. Is everybody 2 m away from the rope and behind the launcher? -> Pull",
-    "CHECK: The winch pulls the rope now. Is everybody 2 m away from the rope and behind the launcher? -> Pull",
+    "LANDING_ZONE: Landing zone: hard ground, score 57/100, verdict UNSURE. Dart lies level: judged on the gr -> Anchor anyway",
+    "ANCHOR: The winch pulls the rope now. Is everybody 3 m away from the rope, to the side, and behind -> Pull",
+    "CHECK: The winch pulls the rope now. Is everybody 3 m away from the rope, to the side, and behind -> Pull",
     "TOW: TOW failed: base refused wait: BASE_RESET. The base restarted (power or USB): check it bef -> Retry",
     "TOW: TOW failed: base not connected (SerialException: [Errno 2] could not open port /home/user/ -> Retry",
-    "RETRIEVE: The winch pulls the rope now. Is everybody 2 m away from the rope and behind the launcher? -> Pull"
+    "RETRIEVE: The winch pulls the rope now. Is everybody 3 m away from the rope, to the side, and behind -> Pull"
    ]
   },
   "usb_glitch_retrieve": {
@@ -1332,8 +1333,8 @@
    "checks_ok": 19,
    "checks": 19,
    "failed": [],
-   "seconds": 216.5,
-   "highest_pull_n": 39.54,
+   "seconds": 216.1,
+   "highest_pull_n": 39.48,
    "steps": [
     "PREFLIGHT",
     "AIM",
@@ -1383,12 +1384,12 @@
     "COCK: Cock the launcher now? It takes about a minute of small moves; STOP works at any time. Fro -> Cock",
     "FIRE: FIRE? The dart lands about 4.8 m out. Go near only with the yellow plug out and the red sa -> Fire",
     "FIRE: Second confirmation: FIRE NOW? The launcher draws the last few millimetres first: the shot -> FIRE NOW",
-    "LANDING_ZONE: Landing zone: sand dust, score 54/100, verdict UNSURE. Dart lies level: judged on the grou -> Anchor anyway",
-    "ANCHOR: The winch pulls the rope now. Is everybody 2 m away from the rope and behind the launcher? -> Pull",
-    "CHECK: The winch pulls the rope now. Is everybody 2 m away from the rope and behind the launcher? -> Pull",
-    "RETRIEVE: The winch pulls the rope now. Is everybody 2 m away from the rope and behind the launcher? -> Pull",
+    "LANDING_ZONE: Landing zone: hard ground, score 56/100, verdict UNSURE. Dart lies level: judged on the gr -> Anchor anyway",
+    "ANCHOR: The winch pulls the rope now. Is everybody 3 m away from the rope, to the side, and behind -> Pull",
+    "CHECK: The winch pulls the rope now. Is everybody 3 m away from the rope, to the side, and behind -> Pull",
+    "RETRIEVE: The winch pulls the rope now. Is everybody 3 m away from the rope, to the side, and behind -> Pull",
     "RETRIEVE: RETRIEVE failed: base refused wait: BASE_RESET. The base restarted (power or USB): check i -> Retry",
-    "RETRIEVE: The winch pulls the rope now. Is everybody 2 m away from the rope and behind the launcher? -> Pull"
+    "RETRIEVE: The winch pulls the rope now. Is everybody 3 m away from the rope, to the side, and behind -> Pull"
    ]
   },
   "serial_garbage": {
@@ -1421,8 +1422,8 @@
    "checks_ok": 20,
    "checks": 20,
    "failed": [],
-   "seconds": 215.8,
-   "highest_pull_n": 39.63,
+   "seconds": 212.7,
+   "highest_pull_n": 39.44,
    "steps": [
     "PREFLIGHT",
     "AIM",
@@ -1473,9 +1474,9 @@
     "FIRE: FIRE? The dart lands about 4.8 m out. Go near only with the yellow plug out and the red sa -> Fire",
     "FIRE: Second confirmation: FIRE NOW? The launcher draws the last few millimetres first: the shot -> FIRE NOW",
     "LANDING_ZONE: Landing zone: hard ground, score 59/100, verdict UNSURE. Dart lies level: judged on the gr -> Anchor anyway",
-    "ANCHOR: The winch pulls the rope now. Is everybody 2 m away from the rope and behind the launcher? -> Pull",
-    "CHECK: The winch pulls the rope now. Is everybody 2 m away from the rope and behind the launcher? -> Pull",
-    "RETRIEVE: The winch pulls the rope now. Is everybody 2 m away from the rope and behind the launcher? -> Pull"
+    "ANCHOR: The winch pulls the rope now. Is everybody 3 m away from the rope, to the side, and behind -> Pull",
+    "CHECK: The winch pulls the rope now. Is everybody 3 m away from the rope, to the side, and behind -> Pull",
+    "RETRIEVE: The winch pulls the rope now. Is everybody 3 m away from the rope, to the side, and behind -> Pull"
    ]
   },
   "nogo_reshoot": {
@@ -1509,8 +1510,8 @@
    "checks_ok": 21,
    "checks": 21,
    "failed": [],
-   "seconds": 340.5,
-   "highest_pull_n": 39.25,
+   "seconds": 341.3,
+   "highest_pull_n": 39.27,
    "steps": [
     "PREFLIGHT",
     "AIM",
@@ -1575,16 +1576,16 @@
     "FIRE: FIRE? The dart lands about 4.8 m out. Go near only with the yellow plug out and the red sa -> Fire",
     "FIRE: Second confirmation: FIRE NOW? The launcher draws the last few millimetres first: the shot -> FIRE NOW",
     "LANDING_ZONE: Landing zone: water void, score 0/100, verdict NO GO. Dart lies level: judged on the groun -> Retrieve and reshoot",
-    "RETRIEVE: The winch pulls the rope now. Is everybody 2 m away from the rope and behind the launcher? -> Pull",
+    "RETRIEVE: The winch pulls the rope now. Is everybody 3 m away from the rope, to the side, and behind -> Pull",
     "AIM: Dart is home. Check the dart and the line, set the new target if needed, then shoot again. -> Shoot again",
     "AIM: Drive the rover 0.8 m closer to the target (it is 5.6 m away, the shot lands about 4.8 m o -> Rover in place",
     "COCK: Cock the launcher now? It takes about a minute of small moves; STOP works at any time. Fro -> Cock",
     "FIRE: FIRE? The dart lands about 4.8 m out. Go near only with the yellow plug out and the red sa -> Fire",
     "FIRE: Second confirmation: FIRE NOW? The launcher draws the last few millimetres first: the shot -> FIRE NOW",
-    "LANDING_ZONE: Landing zone: hard ground, score 57/100, verdict UNSURE. Dart lies level: judged on the gr -> Anchor anyway",
-    "ANCHOR: The winch pulls the rope now. Is everybody 2 m away from the rope and behind the launcher? -> Pull",
-    "CHECK: The winch pulls the rope now. Is everybody 2 m away from the rope and behind the launcher? -> Pull",
-    "RETRIEVE: The winch pulls the rope now. Is everybody 2 m away from the rope and behind the launcher? -> Pull"
+    "LANDING_ZONE: Landing zone: hard ground, score 56/100, verdict UNSURE. Dart lies level: judged on the gr -> Anchor anyway",
+    "ANCHOR: The winch pulls the rope now. Is everybody 3 m away from the rope, to the side, and behind -> Pull",
+    "CHECK: The winch pulls the rope now. Is everybody 3 m away from the rope, to the side, and behind -> Pull",
+    "RETRIEVE: The winch pulls the rope now. Is everybody 3 m away from the rope, to the side, and behind -> Pull"
    ]
   },
   "dart_wifi_drop": {
@@ -1616,8 +1617,8 @@
    "checks_ok": 19,
    "checks": 19,
    "failed": [],
-   "seconds": 215.9,
-   "highest_pull_n": 39.63,
+   "seconds": 215.3,
+   "highest_pull_n": 39.5,
    "steps": [
     "PREFLIGHT",
     "AIM",
@@ -1665,10 +1666,10 @@
     "COCK: Cock the launcher now? It takes about a minute of small moves; STOP works at any time. Fro -> Cock",
     "FIRE: FIRE? The dart lands about 4.8 m out. Go near only with the yellow plug out and the red sa -> Fire",
     "FIRE: Second confirmation: FIRE NOW? The launcher draws the last few millimetres first: the shot -> FIRE NOW",
-    "LANDING_ZONE: Landing zone: sand dust, score 54/100, verdict UNSURE. Dart lies level: judged on the grou -> Anchor anyway",
-    "ANCHOR: The winch pulls the rope now. Is everybody 2 m away from the rope and behind the launcher? -> Pull",
-    "CHECK: The winch pulls the rope now. Is everybody 2 m away from the rope and behind the launcher? -> Pull",
-    "RETRIEVE: The winch pulls the rope now. Is everybody 2 m away from the rope and behind the launcher? -> Pull"
+    "LANDING_ZONE: Landing zone: hard ground, score 56/100, verdict UNSURE. Dart lies level: judged on the gr -> Anchor anyway",
+    "ANCHOR: The winch pulls the rope now. Is everybody 3 m away from the rope, to the side, and behind -> Pull",
+    "CHECK: The winch pulls the rope now. Is everybody 3 m away from the rope, to the side, and behind -> Pull",
+    "RETRIEVE: The winch pulls the rope now. Is everybody 3 m away from the rope, to the side, and behind -> Pull"
    ]
   },
   "dart_silent_drilling": {
@@ -1701,8 +1702,8 @@
    "checks_ok": 20,
    "checks": 20,
    "failed": [],
-   "seconds": 226.9,
-   "highest_pull_n": 39.42,
+   "seconds": 230.7,
+   "highest_pull_n": 39.57,
    "steps": [
     "PREFLIGHT",
     "AIM",
@@ -1750,10 +1751,10 @@
     "COCK: Cock the launcher now? It takes about a minute of small moves; STOP works at any time. Fro -> Cock",
     "FIRE: FIRE? The dart lands about 4.8 m out. Go near only with the yellow plug out and the red sa -> Fire",
     "FIRE: Second confirmation: FIRE NOW? The launcher draws the last few millimetres first: the shot -> FIRE NOW",
-    "LANDING_ZONE: Landing zone: sand dust, score 53/100, verdict UNSURE. Dart lies level: judged on the grou -> Anchor anyway",
-    "ANCHOR: The winch pulls the rope now. Is everybody 2 m away from the rope and behind the launcher? -> Pull",
-    "CHECK: The winch pulls the rope now. Is everybody 2 m away from the rope and behind the launcher? -> Pull",
-    "RETRIEVE: The winch pulls the rope now. Is everybody 2 m away from the rope and behind the launcher? -> Pull"
+    "LANDING_ZONE: Landing zone: hard ground, score 57/100, verdict UNSURE. Dart lies level: judged on the gr -> Anchor anyway",
+    "ANCHOR: The winch pulls the rope now. Is everybody 3 m away from the rope, to the side, and behind -> Pull",
+    "CHECK: The winch pulls the rope now. Is everybody 3 m away from the rope, to the side, and behind -> Pull",
+    "RETRIEVE: The winch pulls the rope now. Is everybody 3 m away from the rope, to the side, and behind -> Pull"
    ]
   },
   "brownout_tow": {
@@ -1786,8 +1787,8 @@
    "checks_ok": 20,
    "checks": 20,
    "failed": [],
-   "seconds": 176.3,
-   "highest_pull_n": 15.17,
+   "seconds": 179.1,
+   "highest_pull_n": 15.2,
    "steps": [
     "PREFLIGHT",
     "AIM",
@@ -1831,12 +1832,12 @@
     "COCK: Cock the launcher now? It takes about a minute of small moves; STOP works at any time. Fro -> Cock",
     "FIRE: FIRE? The dart lands about 4.8 m out. Go near only with the yellow plug out and the red sa -> Fire",
     "FIRE: Second confirmation: FIRE NOW? The launcher draws the last few millimetres first: the shot -> FIRE NOW",
-    "LANDING_ZONE: Landing zone: hard ground, score 56/100, verdict UNSURE. Dart lies level: judged on the gr -> Anchor anyway",
-    "ANCHOR: The winch pulls the rope now. Is everybody 2 m away from the rope and behind the launcher? -> Pull",
-    "CHECK: The winch pulls the rope now. Is everybody 2 m away from the rope and behind the launcher? -> Pull",
+    "LANDING_ZONE: Landing zone: sand dust, score 55/100, verdict UNSURE. Dart lies level: judged on the grou -> Anchor anyway",
+    "ANCHOR: The winch pulls the rope now. Is everybody 3 m away from the rope, to the side, and behind -> Pull",
+    "CHECK: The winch pulls the rope now. Is everybody 3 m away from the rope, to the side, and behind -> Pull",
     "TOW: TOW failed: base refused wait: BROWNOUT. The base is in FAULT: check it, then Retry clears -> Release the dart",
     "RETRIEVE: RETRIEVE failed: base refused wait: BROWNOUT. The base is in FAULT: check it, then Retry c -> Retry",
-    "RETRIEVE: The winch pulls the rope now. Is everybody 2 m away from the rope and behind the launcher? -> Pull"
+    "RETRIEVE: The winch pulls the rope now. Is everybody 3 m away from the rope, to the side, and behind -> Pull"
    ]
   },
   "coast_40ms": {
@@ -1869,8 +1870,8 @@
    "checks_ok": 20,
    "checks": 20,
    "failed": [],
-   "seconds": 218.5,
-   "highest_pull_n": 39.67,
+   "seconds": 215.7,
+   "highest_pull_n": 39.47,
    "steps": [
     "PREFLIGHT",
     "AIM",
@@ -1918,10 +1919,10 @@
     "COCK: Cock the launcher now? It takes about a minute of small moves; STOP works at any time. Fro -> Cock",
     "FIRE: FIRE? The dart lands about 4.8 m out. Go near only with the yellow plug out and the red sa -> Fire",
     "FIRE: Second confirmation: FIRE NOW? The launcher draws the last few millimetres first: the shot -> FIRE NOW",
-    "LANDING_ZONE: Landing zone: hard ground, score 59/100, verdict UNSURE. Dart lies level: judged on the gr -> Anchor anyway",
-    "ANCHOR: The winch pulls the rope now. Is everybody 2 m away from the rope and behind the launcher? -> Pull",
-    "CHECK: The winch pulls the rope now. Is everybody 2 m away from the rope and behind the launcher? -> Pull",
-    "RETRIEVE: The winch pulls the rope now. Is everybody 2 m away from the rope and behind the launcher? -> Pull"
+    "LANDING_ZONE: Landing zone: sand dust, score 55/100, verdict UNSURE. Dart lies level: judged on the grou -> Anchor anyway",
+    "ANCHOR: The winch pulls the rope now. Is everybody 3 m away from the rope, to the side, and behind -> Pull",
+    "CHECK: The winch pulls the rope now. Is everybody 3 m away from the rope, to the side, and behind -> Pull",
+    "RETRIEVE: The winch pulls the rope now. Is everybody 3 m away from the rope, to the side, and behind -> Pull"
    ]
   }
  }

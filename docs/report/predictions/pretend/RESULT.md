@@ -130,7 +130,7 @@
 | WHEELCHECK-cup-2 | 5 to 16 g | 12.6 | 1 | right |
 | DIGIN-cup-2 | 5 to 16 g | 11.9 | 1 | right |
 | SAND-free_by_turned | 0.8 to 3.2 times | 1.94 | 6 | right |
-| DIGIN-SCOOP-30cm | 2 to 9 of 10 | 5 | 10 | right |
-| DIGIN-SCOOP-1m | 2 to 9 of 10 | 6 | 10 | right |
+| DIGIN-SCOOP-30cm-2 | 2 to 9 of 10 | 5 | 10 | right |
+| DIGIN-SCOOP-1m-2 | 2 to 9 of 10 | 6 | 10 | right |
 
 **What this cannot say:** one garden, one sand, one pair of hands. A wrong guess is a result, not a failure. Write down what we should change in the sum, and why.

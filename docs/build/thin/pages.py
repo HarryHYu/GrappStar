@@ -179,7 +179,7 @@ P("Kitchen table: does a stuck cart come out easier when its wheels turn?", """
 <h2>Still awake? The small scoop, [[srounds]] pulls</h2>
 <p>Same tin. Scoop on the salt [[start]] cm from the back wall, nose [[nose]] mm in, line end on the salt. Pour until it has moved [[way]] cm, runs away, or [[scup]] kg. It never dug in: write <b>S</b>. Shot <b>R</b>.</p>
 <table class=form><tr><th>Scoop, g""" + "<td>~{}~: <i></i>".replace("{}", "{}") * 0 + "".join(f"<td>~{i}~: <i></i>" for i in range(1, 6)) + """</table>
-<p>With salt: [[slo]] to [[shi]] g: it digs in, the big scoop is worth printing after both competitions. Under [[slide]] g: it slides, do not print it.</p>""", "wheel test sheet, and envelope 2, sheet 11")
+<p>With salt: [[slo]] to [[shi]] g: it digs in: after both competitions print the small sharp scoop, drop it ten times, and only if ~8~ of ~10~ bite the big one. Under [[slide]] g: it slides, do not print it.</p>""", "wheel test sheet, and envelope 2, sheet 11")
 
 ST = [("01", "Clean. Pull out all support, also the deep hole. Shot K"), ("02", "Drill onto its arm, paperclip through the small hole"), ("03", "Brass: ruler first, see below"), ("04", "Holder into the deep hole, one screw"), ("05", "Both round shafts in, [[out]] mm stay outside"), ("06", "Swing the arm, turn the drill. It catches? File the corner"),
       ("07", "Lower tray, then the upper one"), ("08", "Lid: down, then forward"), ("09", "Covers from the tail"), ("10", "Leg on from above"), ("11", "Sides: arm, six-sided piece, cap, screw"), ("12", "Swing the leg by hand, slowly. Shot B")]

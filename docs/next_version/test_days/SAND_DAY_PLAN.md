@@ -1,6 +1,6 @@
 # Sand days: two mornings
 
-**Morning 1: how much easier does a stuck 5 kg cart come out when its wheels can turn? Morning 2: does the scoop hold more than the cart needs? Does the winch pull a cart out?** Two people, 3 to 3.5 hours each. In summer start at 6:00. All times are guesses, nobody has done it yet. (Changed on 24 December, before any pull: two mornings instead of one, and on morning 1 six rounds of three kinds instead of five of four.) **In the hand:** `SAND_DAY.pdf` (folder which_ground), page 1 on morning 1, page 5 on morning 2, and `WINCH_RESCUE.pdf` (folder winch_rescue). This page stays with the helper.
+**Morning 1: how much easier does a stuck 5 kg cart come out when its wheels can turn? Morning 2: does the scoop hold more than the cart needs? Does the winch pull a cart out?** Two people, 3 to 3.5 hours each. In summer start at 6:00. All times are guesses, nobody has done it yet. (Two mornings instead of one since 24 December, before any pull.) **In the hand:** `SAND_DAY.pdf` (folder which_ground), page 1 on morning 1, page 5 on morning 2, and `WINCH_RESCUE.pdf` (folder winch_rescue). This page stays with the helper.
 
 | | What | Needs |
 |---|---|---|
@@ -9,8 +9,8 @@
 
 ## The days before
 
-- [ ] **Print:** cart deck 3.6 h, cart wheels 4.4 h. For morning 2: scoop (`middle_scoop_PLA.3mf`) 4.4 h, `winch_rescue_PLA.3mf` 1.9 h (the winch itself is plate 1 of the launcher, 10 h 45). Build the cart with 4 screws M3 x 8 (`BUILD_SHEET.pdf`, folder test_cart).
-- [ ] **Scoop:** file both front edges thin from below. Tape on coins: 10 g near the nose, 5 g on each side of the line end.
+- [ ] **Print:** cart deck 3.6 h, cart wheels 4.4 h. For morning 2: **first `small_scoop_sharp`, 42 min, and its ten drops** (`DOES_IT_DIG_IN.pdf`). 8 of 10 bite: `middle_scoop_sharp`, 4.4 h. Winch: `winch_rescue_PLA.3mf` 1.9 h (the winch itself is plate 1 of the launcher, 10 h 45). Build the cart with 4 screws M3 x 8 (`BUILD_SHEET.pdf`, folder test_cart).
+- [ ] **Scoop:** knock blobs off the front edges. As thick as three sheets of paper? Tape on coins: 10 g near the nose, 5 g on each side of the line end.
 - [ ] **Load the cart on the floor** with three full 1.5 litre bottles, tie them down. Cart and load: **5 kg** on the scale. Try the four locking pins.
 - [ ] **Try the scale:** hang up a bottle, then lift it a little. **The number must fall again.** It stays? Switch the hold function off, else you cannot read the pull at the end.
 - [ ] **One pull on the kitchen floor, filmed. Stop at 9 kg:** on hard ground the cart tips forward at about 10. Can you read every number?
@@ -27,7 +27,7 @@
 
 <img src="img/cord.png" alt="Cord, no knot to untie" style="width:33%">
 
-**Nothing with a battery and nothing printed stays in a closed car:** it bends or burns. Into the shade.
+**Nothing printed, no battery in a closed car:** it bends or burns.
 
 ## The day
 

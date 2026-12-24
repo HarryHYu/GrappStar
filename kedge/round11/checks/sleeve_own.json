@@ -1,0 +1,2862 @@
+{
+"what": "Second, independent sum for the drill's sleeve over the paperclip groove (round 11). Not the reviewer's model: here the sleeve really touches the arm's",
+"textbook": {
+"tube_bending_MPa_sum_and_textbook": [
+3.595,
+3.595
+],
+"ring_squeezed_mm_sum_and_textbook": [
+0.5904,
+0.5769
+]
+},
+"columns": "N = side force on one drill; stresses: MPa, x from the hinge, radius, degrees from the pressed side",
+"runs": [
+{
+"case": {
+"neck": "soft"
+},
+"loads": [
+{
+"N": 5.0,
+"xs": 74.0,
+"mouth_N": 14,
+"neck_end_N": 19,
+"mouth_touch": [
+9.4,
+9.4
+],
+"neck_touch_from": 26.17,
+"layers_at_groove": [
+1.6,
+11.2,
+8.9,
+145
+],
+"layers_at_neck_end": [
+5.0,
+26.0,
+9.2,
+5
+],
+"ring_at_mouth": [
+9.3,
+8.9,
+9.2,
+175
+],
+"ring_at_neck_end": [
+5.5,
+26.0,
+9.2,
+5
+],
+"beam_check_fe_and_textbook": [
+0.57,
+0.77
+]
+},
+{
+"N": 10.0,
+"xs": 74.0,
+"mouth_N": 29,
+"neck_end_N": 39,
+"mouth_touch": [
+9.4,
+9.52
+],
+"neck_touch_from": 26.17,
+"layers_at_groove": [
+3.0,
+11.2,
+8.9,
+135
+],
+"layers_at_neck_end": [
+7.4,
+26.0,
+9.2,
+5
+],
+"ring_at_mouth": [
+14.6,
+8.9,
+9.2,
+175
+],
+"ring_at_neck_end": [
+8.0,
+26.0,
+9.2,
+5
+],
+"beam_check_fe_and_textbook": [
+1.0,
+1.54
+]
+},
+{
+"N": 15.0,
+"xs": 74.0,
+"mouth_N": 43,
+"neck_end_N": 58,
+"mouth_touch": [
+9.4,
+9.79
+],
+"neck_touch_from": 26.17,
+"layers_at_groove": [
+4.4,
+11.4,
+8.9,
+125
+],
+"layers_at_neck_end": [
+9.9,
+26.0,
+9.2,
+25
+],
+"ring_at_mouth": [
+19.8,
+9.9,
+8.3,
+95
+],
+"ring_at_neck_end": [
+10.4,
+26.0,
+9.2,
+5
+],
+"beam_check_fe_and_textbook": [
+1.39,
+2.31
+]
+},
+{
+"N": 20.0,
+"xs": 74.0,
+"mouth_N": 57,
+"neck_end_N": 77,
+"mouth_touch": [
+9.4,
+9.93
+],
+"neck_touch_from": 25.58,
+"layers_at_groove": [
+6.1,
+11.4,
+8.9,
+125
+],
+"layers_at_neck_end": [
+12.6,
+26.0,
+9.2,
+35
+],
+"ring_at_mouth": [
+25.5,
+9.9,
+8.3,
+95
+],
+"ring_at_neck_end": [
+12.8,
+26.0,
+9.2,
+5
+],
+"beam_check_fe_and_textbook": [
+1.76,
+3.08
+]
+},
+{
+"N": 25.0,
+"xs": 74.0,
+"mouth_N": 72,
+"neck_end_N": 97,
+"mouth_touch": [
+9.4,
+11.82
+],
+"neck_touch_from": 25.58,
+"layers_at_groove": [
+6.8,
+11.4,
+8.9,
+125
+],
+"layers_at_neck_end": [
+16.0,
+26.0,
+9.2,
+45
+],
+"ring_at_mouth": [
+30.5,
+9.9,
+8.3,
+95
+],
+"ring_at_neck_end": [
+15.2,
+26.0,
+9.2,
+5
+],
+"beam_check_fe_and_textbook": [
+2.14,
+3.85
+]
+},
+{
+"N": 30.0,
+"xs": 74.0,
+"mouth_N": 87,
+"neck_end_N": 117,
+"mouth_touch": [
+9.4,
+12.06
+],
+"neck_touch_from": 25.0,
+"layers_at_groove": [
+7.3,
+11.2,
+8.9,
+175
+],
+"layers_at_neck_end": [
+19.6,
+26.0,
+9.2,
+45
+],
+"ring_at_mouth": [
+34.8,
+8.9,
+9.2,
+175
+],
+"ring_at_neck_end": [
+18.1,
+26.0,
+9.2,
+45
+],
+"beam_check_fe_and_textbook": [
+2.53,
+4.62
+]
+},
+{
+"N": 40.0,
+"xs": 74.0,
+"mouth_N": 118,
+"neck_end_N": 158,
+"mouth_touch": [
+9.4,
+12.3
+],
+"neck_touch_from": 24.25,
+"layers_at_groove": [
+9.7,
+11.2,
+8.9,
+175
+],
+"layers_at_neck_end": [
+26.0,
+26.0,
+9.2,
+45
+],
+"ring_at_mouth": [
+44.4,
+8.9,
+9.2,
+175
+],
+"ring_at_neck_end": [
+25.6,
+26.0,
+9.2,
+55
+],
+"beam_check_fe_and_textbook": [
+3.36,
+6.16
+]
+},
+{
+"N": 50.0,
+"xs": 74.0,
+"mouth_N": 150,
+"neck_end_N": 200,
+"mouth_touch": [
+9.4,
+12.75
+],
+"neck_touch_from": 23.5,
+"layers_at_groove": [
+12.0,
+11.2,
+8.9,
+175
+],
+"layers_at_neck_end": [
+31.8,
+26.0,
+9.2,
+45
+],
+"ring_at_mouth": [
+53.8,
+8.9,
+9.2,
+175
+],
+"ring_at_neck_end": [
+33.0,
+25.6,
+9.2,
+55
+],
+"beam_check_fe_and_textbook": [
+4.22,
+7.7
+]
+},
+{
+"N": 65.0,
+"xs": 74.0,
+"mouth_N": 199,
+"neck_end_N": 264,
+"mouth_touch": [
+9.4,
+13.2
+],
+"neck_touch_from": 22.25,
+"layers_at_groove": [
+15.4,
+11.2,
+8.9,
+175
+],
+"layers_at_neck_end": [
+39.9,
+26.0,
+9.2,
+55
+],
+"ring_at_mouth": [
+68.0,
+8.9,
+9.2,
+175
+],
+"ring_at_neck_end": [
+44.5,
+25.4,
+9.2,
+55
+],
+"beam_check_fe_and_textbook": [
+5.55,
+10.01
+]
+},
+{
+"N": 5.0,
+"xs": 78.0,
+"mouth_N": 15,
+"neck_end_N": 20,
+"mouth_touch": [
+9.4,
+9.4
+],
+"neck_touch_from": 26.17,
+"layers_at_groove": [
+1.7,
+11.2,
+8.9,
+145
+],
+"layers_at_neck_end": [
+5.2,
+26.0,
+9.2,
+5
+],
+"ring_at_mouth": [
+9.7,
+8.9,
+9.2,
+175
+],
+"ring_at_neck_end": [
+5.7,
+26.0,
+9.2,
+5
+],
+"beam_check_fe_and_textbook": [
+0.62,
+0.84
+]
+},
+{
+"N": 10.0,
+"xs": 78.0,
+"mouth_N": 31,
+"neck_end_N": 41,
+"mouth_touch": [
+9.4,
+9.52
+],
+"neck_touch_from": 26.17,
+"layers_at_groove": [
+3.2,
+11.2,
+8.9,
+135
+],
+"layers_at_neck_end": [
+7.8,
+26.0,
+9.2,
+5
+],
+"ring_at_mouth": [
+15.5,
+8.9,
+9.2,
+175
+],
+"ring_at_neck_end": [
+8.3,
+26.0,
+9.2,
+5
+],
+"beam_check_fe_and_textbook": [
+1.09,
+1.69
+]
+},
+{
+"N": 15.0,
+"xs": 78.0,
+"mouth_N": 47,
+"neck_end_N": 62,
+"mouth_touch": [
+9.4,
+9.79
+],
+"neck_touch_from": 26.17,
+"layers_at_groove": [
+4.8,
+11.4,
+8.9,
+125
+],
+"layers_at_neck_end": [
+10.5,
+26.0,
+9.2,
+25
+],
+"ring_at_mouth": [
+21.2,
+9.9,
+8.3,
+95
+],
+"ring_at_neck_end": [
+10.9,
+26.0,
+9.2,
+5
+],
+"beam_check_fe_and_textbook": [
+1.52,
+2.53
+]
+},
+{
+"N": 20.0,
+"xs": 78.0,
+"mouth_N": 62,
+"neck_end_N": 82,
+"mouth_touch": [
+9.4,
+9.93
+],
+"neck_touch_from": 25.58,
+"layers_at_groove": [
+6.7,
+11.4,
+8.9,
+125
+],
+"layers_at_neck_end": [
+13.3,
+26.0,
+9.2,
+35
+],
+"ring_at_mouth": [
+27.4,
+9.9,
+8.3,
+95
+],
+"ring_at_neck_end": [
+13.4,
+26.0,
+9.2,
+5
+],
+"beam_check_fe_and_textbook": [
+1.93,
+3.37
+]
+},
+{
+"N": 25.0,
+"xs": 78.0,
+"mouth_N": 79,
+"neck_end_N": 104,
+"mouth_touch": [
+9.4,
+12.06
+],
+"neck_touch_from": 25.58,
+"layers_at_groove": [
+6.7,
+11.2,
+8.9,
+175
+],
+"layers_at_neck_end": [
+17.2,
+26.0,
+9.2,
+45
+],
+"ring_at_mouth": [
+32.3,
+9.9,
+8.3,
+95
+],
+"ring_at_neck_end": [
+16.0,
+26.0,
+9.2,
+5
+],
+"beam_check_fe_and_textbook": [
+2.36,
+4.22
+]
+},
+{
+"N": 30.0,
+"xs": 78.0,
+"mouth_N": 95,
+"neck_end_N": 125,
+"mouth_touch": [
+9.4,
+12.06
+],
+"neck_touch_from": 25.0,
+"layers_at_groove": [
+7.9,
+11.2,
+8.9,
+175
+],
+"layers_at_neck_end": [
+21.0,
+26.0,
+9.2,
+45
+],
+"ring_at_mouth": [
+37.2,
+8.9,
+9.2,
+175
+],
+"ring_at_neck_end": [
+19.4,
+26.0,
+9.2,
+45
+],
+"beam_check_fe_and_textbook": [
+2.8,
+5.06
+]
+},
+{
+"N": 40.0,
+"xs": 78.0,
+"mouth_N": 129,
+"neck_end_N": 169,
+"mouth_touch": [
+9.4,
+12.75
+],
+"neck_touch_from": 24.25,
+"layers_at_groove": [
+10.4,
+11.2,
+8.9,
+175
+],
+"layers_at_neck_end": [
+27.7,
+26.0,
+9.2,
+45
+],
+"ring_at_mouth": [
+47.4,
+8.9,
+9.2,
+175
+],
+"ring_at_neck_end": [
+27.5,
+26.0,
+9.2,
+55
+],
+"beam_check_fe_and_textbook": [
+3.73,
+6.74
+]
+},
+{
+"N": 50.0,
+"xs": 78.0,
+"mouth_N": 163,
+"neck_end_N": 213,
+"mouth_touch": [
+9.4,
+13.2
+],
+"neck_touch_from": 23.5,
+"layers_at_groove": [
+12.9,
+11.2,
+8.9,
+175
+],
+"layers_at_neck_end": [
+33.7,
+26.0,
+9.2,
+45
+],
+"ring_at_mouth": [
+57.7,
+8.9,
+9.2,
+175
+],
+"ring_at_neck_end": [
+35.5,
+25.4,
+9.2,
+55
+],
+"beam_check_fe_and_textbook": [
+4.69,
+8.43
+]
+},
+{
+"N": 65.0,
+"xs": 78.0,
+"mouth_N": 216,
+"neck_end_N": 281,
+"mouth_touch": [
+9.4,
+13.2
+],
+"neck_touch_from": 14.1,
+"layers_at_groove": [
+16.7,
+11.2,
+8.9,
+175
+],
+"layers_at_neck_end": [
+42.4,
+26.0,
+9.2,
+55
+],
+"ring_at_mouth": [
+73.0,
+8.9,
+9.2,
+175
+],
+"ring_at_neck_end": [
+47.4,
+25.4,
+9.2,
+55
+],
+"beam_check_fe_and_textbook": [
+6.18,
+10.96
+]
+},
+{
+"N": 5.0,
+"xs": 85.0,
+"mouth_N": 18,
+"neck_end_N": 23,
+"mouth_touch": [
+9.4,
+9.52
+],
+"neck_touch_from": 26.17,
+"layers_at_groove": [
+1.9,
+11.2,
+8.9,
+145
+],
+"layers_at_neck_end": [
+5.5,
+26.0,
+9.2,
+5
+],
+"ring_at_mouth": [
+10.6,
+8.9,
+9.2,
+175
+],
+"ring_at_neck_end": [
+6.0,
+26.0,
+9.2,
+5
+],
+"beam_check_fe_and_textbook": [
+0.7,
+0.97
+]
+},
+{
+"N": 10.0,
+"xs": 85.0,
+"mouth_N": 35,
+"neck_end_N": 45,
+"mouth_touch": [
+9.4,
+9.65
+],
+"neck_touch_from": 26.17,
+"layers_at_groove": [
+3.6,
+11.2,
+8.9,
+135
+],
+"layers_at_neck_end": [
+8.3,
+26.0,
+9.2,
+5
+],
+"ring_at_mouth": [
+17.0,
+8.9,
+9.2,
+175
+],
+"ring_at_neck_end": [
+8.8,
+26.0,
+9.2,
+5
+],
+"beam_check_fe_and_textbook": [
+1.24,
+1.94
+]
+},
+{
+"N": 15.0,
+"xs": 85.0,
+"mouth_N": 53,
+"neck_end_N": 68,
+"mouth_touch": [
+9.4,
+9.93
+],
+"neck_touch_from": 25.58,
+"layers_at_groove": [
+5.6,
+11.4,
+8.9,
+125
+],
+"layers_at_neck_end": [
+11.3,
+26.0,
+9.2,
+25
+],
+"ring_at_mouth": [
+23.6,
+9.9,
+8.3,
+95
+],
+"ring_at_neck_end": [
+11.7,
+26.0,
+9.2,
+5
+],
+"beam_check_fe_and_textbook": [
+1.74,
+2.91
+]
+},
+{
+"N": 20.0,
+"xs": 85.0,
+"mouth_N": 71,
+"neck_end_N": 91,
+"mouth_touch": [
+9.4,
+11.82
+],
+"neck_touch_from": 25.58,
+"layers_at_groove": [
+6.7,
+11.4,
+8.9,
+125
+],
+"layers_at_neck_end": [
+15.0,
+26.0,
+9.2,
+45
+],
+"ring_at_mouth": [
+30.0,
+9.9,
+8.3,
+95
+],
+"ring_at_neck_end": [
+14.5,
+26.0,
+9.2,
+5
+],
+"beam_check_fe_and_textbook": [
+2.23,
+3.88
+]
+},
+{
+"N": 25.0,
+"xs": 85.0,
+"mouth_N": 90,
+"neck_end_N": 115,
+"mouth_touch": [
+9.4,
+12.06
+],
+"neck_touch_from": 25.0,
+"layers_at_groove": [
+7.5,
+11.2,
+8.9,
+175
+],
+"layers_at_neck_end": [
+19.3,
+26.0,
+9.2,
+45
+],
+"ring_at_mouth": [
+35.5,
+8.9,
+9.2,
+175
+],
+"ring_at_neck_end": [
+17.7,
+26.0,
+9.2,
+45
+],
+"beam_check_fe_and_textbook": [
+2.75,
+4.85
+]
+},
+{
+"N": 30.0,
+"xs": 85.0,
+"mouth_N": 108,
+"neck_end_N": 138,
+"mouth_touch": [
+9.4,
+12.3
+],
+"neck_touch_from": 24.25,
+"layers_at_groove": [
+8.9,
+11.2,
+8.9,
+175
+],
+"layers_at_neck_end": [
+23.5,
+26.0,
+9.2,
+45
+],
+"ring_at_mouth": [
+41.3,
+8.9,
+9.2,
+175
+],
+"ring_at_neck_end": [
+21.9,
+26.0,
+9.2,
+55
+],
+"beam_check_fe_and_textbook": [
+3.27,
+5.82
+]
+},
+{
+"N": 40.0,
+"xs": 85.0,
+"mouth_N": 147,
+"neck_end_N": 187,
+"mouth_touch": [
+9.4,
+12.75
+],
+"neck_touch_from": 24.25,
+"layers_at_groove": [
+11.7,
+11.2,
+8.9,
+175
+],
+"layers_at_neck_end": [
+30.5,
+26.0,
+9.2,
+45
+],
+"ring_at_mouth": [
+52.8,
+8.9,
+9.2,
+175
+],
+"ring_at_neck_end": [
+30.9,
+26.0,
+9.2,
+55
+],
+"beam_check_fe_and_textbook": [
+4.37,
+7.76
+]
+},
+{
+"N": 50.0,
+"xs": 85.0,
+"mouth_N": 186,
+"neck_end_N": 236,
+"mouth_touch": [
+9.4,
+13.2
+],
+"neck_touch_from": 23.5,
+"layers_at_groove": [
+14.6,
+11.2,
+8.9,
+175
+],
+"layers_at_neck_end": [
+37.0,
+26.0,
+9.2,
+45
+],
+"ring_at_mouth": [
+64.4,
+8.9,
+9.2,
+175
+],
+"ring_at_neck_end": [
+39.7,
+25.6,
+9.2,
+55
+],
+"beam_check_fe_and_textbook": [
+5.52,
+9.71
+]
+},
+{
+"N": 65.0,
+"xs": 85.0,
+"mouth_N": 244,
+"neck_end_N": 309,
+"mouth_touch": [
+9.4,
+13.2
+],
+"neck_touch_from": 14.1,
+"layers_at_groove": [
+18.6,
+11.2,
+8.9,
+175
+],
+"layers_at_neck_end": [
+46.6,
+26.0,
+9.2,
+55
+],
+"ring_at_mouth": [
+81.3,
+8.9,
+9.2,
+175
+],
+"ring_at_neck_end": [
+52.5,
+25.6,
+9.2,
+55
+],
+"beam_check_fe_and_textbook": [
+7.28,
+12.62
+]
+},
+{
+"N": 5.0,
+"xs": 92.0,
+"mouth_N": 20,
+"neck_end_N": 25,
+"mouth_touch": [
+9.4,
+9.52
+],
+"neck_touch_from": 26.17,
+"layers_at_groove": [
+2.1,
+11.2,
+8.9,
+145
+],
+"layers_at_neck_end": [
+5.7,
+26.0,
+9.2,
+5
+],
+"ring_at_mouth": [
+11.4,
+8.9,
+9.2,
+175
+],
+"ring_at_neck_end": [
+6.2,
+26.0,
+9.2,
+5
+],
+"beam_check_fe_and_textbook": [
+0.79,
+1.1
+]
+},
+{
+"N": 10.0,
+"xs": 92.0,
+"mouth_N": 39,
+"neck_end_N": 49,
+"mouth_touch": [
+9.4,
+9.79
+],
+"neck_touch_from": 26.17,
+"layers_at_groove": [
+3.9,
+11.4,
+8.9,
+125
+],
+"layers_at_neck_end": [
+8.9,
+26.0,
+9.2,
+15
+],
+"ring_at_mouth": [
+18.5,
+8.9,
+9.2,
+175
+],
+"ring_at_neck_end": [
+9.3,
+26.0,
+9.2,
+5
+],
+"beam_check_fe_and_textbook": [
+1.39,
+2.2
+]
+},
+{
+"N": 15.0,
+"xs": 92.0,
+"mouth_N": 59,
+"neck_end_N": 74,
+"mouth_touch": [
+9.4,
+9.93
+],
+"neck_touch_from": 25.58,
+"layers_at_groove": [
+6.3,
+11.4,
+8.9,
+125
+],
+"layers_at_neck_end": [
+12.3,
+26.0,
+9.2,
+35
+],
+"ring_at_mouth": [
+26.1,
+9.9,
+8.3,
+95
+],
+"ring_at_neck_end": [
+12.4,
+26.0,
+9.2,
+5
+],
+"beam_check_fe_and_textbook": [
+1.96,
+3.29
+]
+},
+{
+"N": 20.0,
+"xs": 92.0,
+"mouth_N": 80,
+"neck_end_N": 100,
+"mouth_touch": [
+9.4,
+12.06
+],
+"neck_touch_from": 25.58,
+"layers_at_groove": [
+6.8,
+11.2,
+8.9,
+175
+],
+"layers_at_neck_end": [
+16.7,
+26.0,
+9.2,
+45
+],
+"ring_at_mouth": [
+32.5,
+9.9,
+8.3,
+95
+],
+"ring_at_neck_end": [
+15.5,
+26.0,
+9.2,
+5
+],
+"beam_check_fe_and_textbook": [
+2.54,
+4.39
+]
+},
+{
+"N": 25.0,
+"xs": 92.0,
+"mouth_N": 101,
+"neck_end_N": 126,
+"mouth_touch": [
+9.4,
+12.3
+],
+"neck_touch_from": 25.0,
+"layers_at_groove": [
+8.4,
+11.2,
+8.9,
+175
+],
+"layers_at_neck_end": [
+21.4,
+26.0,
+9.2,
+45
+],
+"ring_at_mouth": [
+38.9,
+8.9,
+9.2,
+175
+],
+"ring_at_neck_end": [
+19.6,
+26.0,
+9.2,
+45
+],
+"beam_check_fe_and_textbook": [
+3.14,
+5.49
+]
+},
+{
+"N": 30.0,
+"xs": 92.0,
+"mouth_N": 122,
+"neck_end_N": 152,
+"mouth_touch": [
+9.4,
+12.75
+],
+"neck_touch_from": 24.25,
+"layers_at_groove": [
+9.9,
+11.2,
+8.9,
+175
+],
+"layers_at_neck_end": [
+25.6,
+26.0,
+9.2,
+45
+],
+"ring_at_mouth": [
+45.4,
+8.9,
+9.2,
+175
+],
+"ring_at_neck_end": [
+24.5,
+26.0,
+9.2,
+55
+],
+"beam_check_fe_and_textbook": [
+3.76,
+6.59
+]
+},
+{
+"N": 40.0,
+"xs": 92.0,
+"mouth_N": 165,
+"neck_end_N": 205,
+"mouth_touch": [
+9.4,
+13.2
+],
+"neck_touch_from": 23.5,
+"layers_at_groove": [
+13.1,
+11.2,
+8.9,
+175
+],
+"layers_at_neck_end": [
+33.2,
+26.0,
+9.2,
+45
+],
+"ring_at_mouth": [
+58.3,
+8.9,
+9.2,
+175
+],
+"ring_at_neck_end": [
+34.2,
+25.4,
+9.2,
+55
+],
+"beam_check_fe_and_textbook": [
+5.04,
+8.79
+]
+},
+{
+"N": 50.0,
+"xs": 92.0,
+"mouth_N": 210,
+"neck_end_N": 260,
+"mouth_touch": [
+9.4,
+13.2
+],
+"neck_touch_from": 23.5,
+"layers_at_groove": [
+16.2,
+11.2,
+8.9,
+175
+],
+"layers_at_neck_end": [
+40.3,
+26.0,
+9.2,
+55
+],
+"ring_at_mouth": [
+71.1,
+8.9,
+9.2,
+175
+],
+"ring_at_neck_end": [
+44.0,
+25.6,
+9.2,
+55
+],
+"beam_check_fe_and_textbook": [
+6.34,
+10.98
+]
+},
+{
+"N": 65.0,
+"xs": 92.0,
+"mouth_N": 272,
+"neck_end_N": 337,
+"mouth_touch": [
+9.4,
+13.2
+],
+"neck_touch_from": 14.1,
+"layers_at_groove": [
+18.9,
+11.2,
+8.9,
+175
+],
+"layers_at_neck_end": [
+50.8,
+26.0,
+9.2,
+55
+],
+"ring_at_mouth": [
+88.1,
+8.9,
+9.2,
+175
+],
+"ring_at_neck_end": [
+57.8,
+25.4,
+9.2,
+55
+],
+"beam_check_fe_and_textbook": [
+8.39,
+14.28
+]
+}
+]
+},
+{
+"case": {
+"neck": "hard"
+},
+"loads": [
+{
+"N": 5.0,
+"xs": 78.0,
+"mouth_N": 15,
+"neck_end_N": 20,
+"mouth_touch": [
+9.4,
+9.4
+],
+"neck_touch_from": 26.17,
+"layers_at_groove": [
+1.7,
+11.2,
+8.9,
+145
+],
+"layers_at_neck_end": [
+7.5,
+26.0,
+9.2,
+5
+],
+"ring_at_mouth": [
+9.8,
+8.9,
+9.2,
+175
+],
+"ring_at_neck_end": [
+8.1,
+26.0,
+9.2,
+5
+],
+"beam_check_fe_and_textbook": [
+0.7,
+0.84
+]
+},
+{
+"N": 10.0,
+"xs": 78.0,
+"mouth_N": 31,
+"neck_end_N": 41,
+"mouth_touch": [
+9.4,
+9.52
+],
+"neck_touch_from": 26.17,
+"layers_at_groove": [
+3.2,
+11.2,
+8.9,
+135
+],
+"layers_at_neck_end": [
+10.5,
+26.0,
+9.2,
+5
+],
+"ring_at_mouth": [
+15.6,
+9.9,
+8.3,
+95
+],
+"ring_at_neck_end": [
+11.0,
+26.0,
+9.2,
+5
+],
+"beam_check_fe_and_textbook": [
+1.42,
+1.69
+]
+},
+{
+"N": 15.0,
+"xs": 78.0,
+"mouth_N": 47,
+"neck_end_N": 62,
+"mouth_touch": [
+9.4,
+9.79
+],
+"neck_touch_from": 26.17,
+"layers_at_groove": [
+4.9,
+11.4,
+8.9,
+125
+],
+"layers_at_neck_end": [
+13.2,
+26.0,
+9.2,
+5
+],
+"ring_at_mouth": [
+22.0,
+9.9,
+8.3,
+95
+],
+"ring_at_neck_end": [
+13.6,
+26.0,
+9.2,
+5
+],
+"beam_check_fe_and_textbook": [
+1.99,
+2.53
+]
+},
+{
+"N": 20.0,
+"xs": 78.0,
+"mouth_N": 62,
+"neck_end_N": 82,
+"mouth_touch": [
+9.4,
+11.82
+],
+"neck_touch_from": 26.17,
+"layers_at_groove": [
+6.5,
+11.4,
+8.9,
+125
+],
+"layers_at_neck_end": [
+15.9,
+26.0,
+9.2,
+5
+],
+"ring_at_mouth": [
+28.0,
+9.9,
+8.3,
+95
+],
+"ring_at_neck_end": [
+16.1,
+26.0,
+9.2,
+5
+],
+"beam_check_fe_and_textbook": [
+2.45,
+3.37
+]
+},
+{
+"N": 25.0,
+"xs": 78.0,
+"mouth_N": 78,
+"neck_end_N": 103,
+"mouth_touch": [
+9.4,
+12.06
+],
+"neck_touch_from": 26.17,
+"layers_at_groove": [
+6.8,
+9.8,
+9.2,
+125
+],
+"layers_at_neck_end": [
+18.6,
+26.0,
+9.2,
+5
+],
+"ring_at_mouth": [
+32.4,
+9.9,
+8.3,
+95
+],
+"ring_at_neck_end": [
+18.8,
+26.0,
+9.2,
+5
+],
+"beam_check_fe_and_textbook": [
+2.89,
+4.22
+]
+},
+{
+"N": 30.0,
+"xs": 78.0,
+"mouth_N": 95,
+"neck_end_N": 125,
+"mouth_touch": [
+9.4,
+12.06
+],
+"neck_touch_from": 26.17,
+"layers_at_groove": [
+7.6,
+9.8,
+9.2,
+125
+],
+"layers_at_neck_end": [
+21.4,
+26.0,
+9.2,
+5
+],
+"ring_at_mouth": [
+36.4,
+9.9,
+8.3,
+95
+],
+"ring_at_neck_end": [
+21.4,
+26.0,
+9.2,
+5
+],
+"beam_check_fe_and_textbook": [
+3.33,
+5.06
+]
+},
+{
+"N": 40.0,
+"xs": 78.0,
+"mouth_N": 128,
+"neck_end_N": 168,
+"mouth_touch": [
+9.4,
+12.75
+],
+"neck_touch_from": 26.17,
+"layers_at_groove": [
+9.5,
+11.2,
+8.9,
+175
+],
+"layers_at_neck_end": [
+27.3,
+26.0,
+9.2,
+35
+],
+"ring_at_mouth": [
+44.6,
+9.9,
+8.3,
+85
+],
+"ring_at_neck_end": [
+26.8,
+26.0,
+9.2,
+5
+],
+"beam_check_fe_and_textbook": [
+4.22,
+6.74
+]
+},
+{
+"N": 50.0,
+"xs": 78.0,
+"mouth_N": 161,
+"neck_end_N": 211,
+"mouth_touch": [
+9.4,
+12.75
+],
+"neck_touch_from": 26.17,
+"layers_at_groove": [
+11.6,
+11.2,
+8.9,
+175
+],
+"layers_at_neck_end": [
+35.4,
+26.0,
+9.2,
+45
+],
+"ring_at_mouth": [
+52.9,
+8.9,
+9.2,
+175
+],
+"ring_at_neck_end": [
+32.3,
+26.0,
+9.2,
+5
+],
+"beam_check_fe_and_textbook": [
+5.11,
+8.43
+]
+},
+{
+"N": 65.0,
+"xs": 78.0,
+"mouth_N": 212,
+"neck_end_N": 277,
+"mouth_touch": [
+9.4,
+13.2
+],
+"neck_touch_from": 25.58,
+"layers_at_groove": [
+13.3,
+11.2,
+8.9,
+175
+],
+"layers_at_neck_end": [
+47.2,
+26.0,
+9.2,
+45
+],
+"ring_at_mouth": [
+64.6,
+9.9,
+8.3,
+85
+],
+"ring_at_neck_end": [
+42.8,
+26.0,
+9.2,
+45
+],
+"beam_check_fe_and_textbook": [
+6.45,
+10.96
+]
+}
+]
+},
+{
+"case": {
+"neck": "soft",
+"E": 6000.0
+},
+"loads": [
+{
+"N": 5.0,
+"xs": 78.0,
+"mouth_N": 15,
+"neck_end_N": 20,
+"mouth_touch": [
+9.4,
+9.4
+],
+"neck_touch_from": 26.17,
+"layers_at_groove": [
+1.8,
+11.2,
+8.9,
+165
+],
+"layers_at_neck_end": [
+7.5,
+26.0,
+9.2,
+5
+],
+"ring_at_mouth": [
+13.3,
+8.9,
+9.2,
+175
+],
+"ring_at_neck_end": [
+8.3,
+26.0,
+9.2,
+5
+],
+"beam_check_fe_and_textbook": [
+0.63,
+0.84
+]
+},
+{
+"N": 10.0,
+"xs": 78.0,
+"mouth_N": 31,
+"neck_end_N": 41,
+"mouth_touch": [
+9.4,
+9.4
+],
+"neck_touch_from": 26.17,
+"layers_at_groove": [
+3.4,
+11.2,
+8.9,
+145
+],
+"layers_at_neck_end": [
+10.4,
+26.0,
+9.2,
+5
+],
+"ring_at_mouth": [
+19.5,
+8.9,
+9.2,
+175
+],
+"ring_at_neck_end": [
+11.4,
+26.0,
+9.2,
+5
+],
+"beam_check_fe_and_textbook": [
+1.24,
+1.69
+]
+},
+{
+"N": 15.0,
+"xs": 78.0,
+"mouth_N": 46,
+"neck_end_N": 61,
+"mouth_touch": [
+9.4,
+9.52
+],
+"neck_touch_from": 26.17,
+"layers_at_groove": [
+4.9,
+11.2,
+8.9,
+135
+],
+"layers_at_neck_end": [
+12.9,
+26.0,
+9.2,
+5
+],
+"ring_at_mouth": [
+25.3,
+8.9,
+9.2,
+175
+],
+"ring_at_neck_end": [
+14.0,
+26.0,
+9.2,
+5
+],
+"beam_check_fe_and_textbook": [
+1.73,
+2.53
+]
+},
+{
+"N": 20.0,
+"xs": 78.0,
+"mouth_N": 62,
+"neck_end_N": 82,
+"mouth_touch": [
+9.4,
+9.52
+],
+"neck_touch_from": 26.17,
+"layers_at_groove": [
+6.4,
+11.2,
+8.9,
+135
+],
+"layers_at_neck_end": [
+15.5,
+26.0,
+9.2,
+5
+],
+"ring_at_mouth": [
+30.9,
+8.9,
+9.2,
+175
+],
+"ring_at_neck_end": [
+16.6,
+26.0,
+9.2,
+5
+],
+"beam_check_fe_and_textbook": [
+2.18,
+3.37
+]
+},
+{
+"N": 25.0,
+"xs": 78.0,
+"mouth_N": 78,
+"neck_end_N": 103,
+"mouth_touch": [
+9.4,
+9.79
+],
+"neck_touch_from": 26.17,
+"layers_at_groove": [
+7.8,
+11.4,
+8.9,
+125
+],
+"layers_at_neck_end": [
+18.1,
+26.0,
+9.2,
+15
+],
+"ring_at_mouth": [
+36.5,
+8.9,
+9.2,
+175
+],
+"ring_at_neck_end": [
+19.1,
+26.0,
+9.2,
+5
+],
+"beam_check_fe_and_textbook": [
+2.6,
+4.22
+]
+},
+{
+"N": 30.0,
+"xs": 78.0,
+"mouth_N": 93,
+"neck_end_N": 123,
+"mouth_touch": [
+9.4,
+9.79
+],
+"neck_touch_from": 26.17,
+"layers_at_groove": [
+9.6,
+11.4,
+8.9,
+125
+],
+"layers_at_neck_end": [
+20.9,
+26.0,
+9.2,
+25
+],
+"ring_at_mouth": [
+42.3,
+9.9,
+8.3,
+95
+],
+"ring_at_neck_end": [
+21.7,
+26.0,
+9.2,
+5
+],
+"beam_check_fe_and_textbook": [
+3.03,
+5.06
+]
+},
+{
+"N": 40.0,
+"xs": 78.0,
+"mouth_N": 125,
+"neck_end_N": 165,
+"mouth_touch": [
+9.4,
+9.93
+],
+"neck_touch_from": 25.58,
+"layers_at_groove": [
+13.3,
+11.4,
+8.9,
+125
+],
+"layers_at_neck_end": [
+26.6,
+26.0,
+9.2,
+35
+],
+"ring_at_mouth": [
+54.7,
+9.9,
+8.3,
+95
+],
+"ring_at_neck_end": [
+26.8,
+26.0,
+9.2,
+5
+],
+"beam_check_fe_and_textbook": [
+3.85,
+6.74
+]
+},
+{
+"N": 50.0,
+"xs": 78.0,
+"mouth_N": 157,
+"neck_end_N": 207,
+"mouth_touch": [
+9.4,
+12.06
+],
+"neck_touch_from": 25.58,
+"layers_at_groove": [
+13.3,
+11.2,
+8.9,
+175
+],
+"layers_at_neck_end": [
+34.5,
+26.0,
+9.2,
+45
+],
+"ring_at_mouth": [
+64.5,
+9.9,
+8.3,
+95
+],
+"ring_at_neck_end": [
+31.9,
+26.0,
+9.2,
+5
+],
+"beam_check_fe_and_textbook": [
+4.71,
+8.43
+]
+},
+{
+"N": 65.0,
+"xs": 78.0,
+"mouth_N": 207,
+"neck_end_N": 272,
+"mouth_touch": [
+9.4,
+12.3
+],
+"neck_touch_from": 25.0,
+"layers_at_groove": [
+17.1,
+11.2,
+8.9,
+175
+],
+"layers_at_neck_end": [
+45.8,
+26.0,
+9.2,
+45
+],
+"ring_at_mouth": [
+79.6,
+8.9,
+9.2,
+175
+],
+"ring_at_neck_end": [
+42.8,
+26.0,
+9.2,
+55
+],
+"beam_check_fe_and_textbook": [
+6.05,
+10.96
+]
+}
+]
+},
+{
+"case": {
+"neck": "soft",
+"outer": 9.75
+},
+"loads": [
+{
+"N": 5.0,
+"xs": 78.0,
+"mouth_N": 15,
+"neck_end_N": 20,
+"mouth_touch": [
+9.4,
+9.4
+],
+"neck_touch_from": 26.17,
+"layers_at_groove": [
+1.5,
+11.2,
+8.9,
+175
+],
+"layers_at_neck_end": [
+4.7,
+26.2,
+9.8,
+5
+],
+"ring_at_mouth": [
+8.9,
+8.9,
+9.8,
+175
+],
+"ring_at_neck_end": [
+4.8,
+26.0,
+9.8,
+5
+],
+"beam_check_fe_and_textbook": [
+0.47,
+0.84
+]
+},
+{
+"N": 10.0,
+"xs": 78.0,
+"mouth_N": 31,
+"neck_end_N": 41,
+"mouth_touch": [
+9.4,
+9.52
+],
+"neck_touch_from": 26.17,
+"layers_at_groove": [
+2.6,
+11.2,
+8.9,
+155
+],
+"layers_at_neck_end": [
+7.0,
+26.0,
+9.8,
+5
+],
+"ring_at_mouth": [
+12.5,
+8.9,
+9.8,
+175
+],
+"ring_at_neck_end": [
+6.9,
+26.0,
+9.8,
+5
+],
+"beam_check_fe_and_textbook": [
+0.89,
+1.69
+]
+},
+{
+"N": 15.0,
+"xs": 78.0,
+"mouth_N": 46,
+"neck_end_N": 61,
+"mouth_touch": [
+9.4,
+9.52
+],
+"neck_touch_from": 26.17,
+"layers_at_groove": [
+3.7,
+11.4,
+8.9,
+145
+],
+"layers_at_neck_end": [
+9.2,
+26.0,
+9.8,
+5
+],
+"ring_at_mouth": [
+16.0,
+8.9,
+9.8,
+175
+],
+"ring_at_neck_end": [
+8.8,
+26.0,
+9.8,
+5
+],
+"beam_check_fe_and_textbook": [
+1.27,
+2.53
+]
+},
+{
+"N": 20.0,
+"xs": 78.0,
+"mouth_N": 62,
+"neck_end_N": 82,
+"mouth_touch": [
+9.4,
+9.65
+],
+"neck_touch_from": 25.58,
+"layers_at_groove": [
+4.9,
+11.2,
+8.9,
+145
+],
+"layers_at_neck_end": [
+11.3,
+26.0,
+9.8,
+5
+],
+"ring_at_mouth": [
+19.4,
+8.9,
+9.8,
+175
+],
+"ring_at_neck_end": [
+10.6,
+26.0,
+9.8,
+5
+],
+"beam_check_fe_and_textbook": [
+1.67,
+3.37
+]
+},
+{
+"N": 25.0,
+"xs": 78.0,
+"mouth_N": 78,
+"neck_end_N": 103,
+"mouth_touch": [
+9.4,
+9.79
+],
+"neck_touch_from": 25.58,
+"layers_at_groove": [
+5.9,
+11.4,
+8.9,
+135
+],
+"layers_at_neck_end": [
+13.4,
+26.0,
+9.8,
+5
+],
+"ring_at_mouth": [
+23.0,
+8.9,
+9.8,
+175
+],
+"ring_at_neck_end": [
+12.4,
+26.0,
+9.8,
+5
+],
+"beam_check_fe_and_textbook": [
+2.05,
+4.22
+]
+},
+{
+"N": 30.0,
+"xs": 78.0,
+"mouth_N": 94,
+"neck_end_N": 124,
+"mouth_touch": [
+9.4,
+9.93
+],
+"neck_touch_from": 25.58,
+"layers_at_groove": [
+7.0,
+11.4,
+8.9,
+135
+],
+"layers_at_neck_end": [
+16.0,
+26.0,
+9.8,
+45
+],
+"ring_at_mouth": [
+26.5,
+8.9,
+9.8,
+175
+],
+"ring_at_neck_end": [
+14.1,
+26.0,
+9.8,
+5
+],
+"beam_check_fe_and_textbook": [
+2.44,
+5.06
+]
+},
+{
+"N": 40.0,
+"xs": 78.0,
+"mouth_N": 126,
+"neck_end_N": 166,
+"mouth_touch": [
+9.4,
+9.93
+],
+"neck_touch_from": 24.25,
+"layers_at_groove": [
+9.2,
+11.2,
+8.9,
+175
+],
+"layers_at_neck_end": [
+21.7,
+26.0,
+9.8,
+45
+],
+"ring_at_mouth": [
+33.5,
+8.9,
+9.8,
+175
+],
+"ring_at_neck_end": [
+18.7,
+26.0,
+9.8,
+45
+],
+"beam_check_fe_and_textbook": [
+3.21,
+6.74
+]
+},
+{
+"N": 50.0,
+"xs": 78.0,
+"mouth_N": 160,
+"neck_end_N": 210,
+"mouth_touch": [
+9.4,
+12.06
+],
+"neck_touch_from": 24.25,
+"layers_at_groove": [
+11.4,
+11.2,
+8.9,
+175
+],
+"layers_at_neck_end": [
+26.6,
+26.0,
+9.8,
+45
+],
+"ring_at_mouth": [
+40.4,
+8.9,
+9.8,
+175
+],
+"ring_at_neck_end": [
+23.3,
+26.0,
+9.8,
+45
+],
+"beam_check_fe_and_textbook": [
+4.01,
+8.43
+]
+},
+{
+"N": 65.0,
+"xs": 78.0,
+"mouth_N": 212,
+"neck_end_N": 277,
+"mouth_touch": [
+9.4,
+12.75
+],
+"neck_touch_from": 23.5,
+"layers_at_groove": [
+14.5,
+11.2,
+8.9,
+175
+],
+"layers_at_neck_end": [
+33.5,
+26.0,
+9.8,
+45
+],
+"ring_at_mouth": [
+50.5,
+8.9,
+9.8,
+175
+],
+"ring_at_neck_end": [
+32.1,
+25.2,
+9.8,
+55
+],
+"beam_check_fe_and_textbook": [
+5.23,
+10.96
+]
+}
+]
+},
+{
+"case": {
+"neck": "soft",
+"groove": 8.45
+},
+"loads": [
+{
+"N": 5.0,
+"xs": 78.0,
+"mouth_N": 15,
+"neck_end_N": 20,
+"mouth_touch": [
+9.4,
+9.4
+],
+"neck_touch_from": 26.17,
+"layers_at_groove": [
+1.4,
+13.0,
+8.3,
+95
+],
+"layers_at_neck_end": [
+5.1,
+26.2,
+9.2,
+5
+],
+"ring_at_mouth": [
+8.5,
+8.9,
+9.2,
+175
+],
+"ring_at_neck_end": [
+5.6,
+26.0,
+9.2,
+5
+],
+"beam_check_fe_and_textbook": [
+0.65,
+0.84
+]
+},
+{
+"N": 10.0,
+"xs": 78.0,
+"mouth_N": 31,
+"neck_end_N": 41,
+"mouth_touch": [
+9.4,
+9.52
+],
+"neck_touch_from": 26.17,
+"layers_at_groove": [
+2.5,
+11.4,
+8.6,
+135
+],
+"layers_at_neck_end": [
+7.7,
+26.0,
+9.2,
+5
+],
+"ring_at_mouth": [
+13.0,
+8.9,
+9.2,
+175
+],
+"ring_at_neck_end": [
+8.2,
+26.0,
+9.2,
+5
+],
+"beam_check_fe_and_textbook": [
+1.16,
+1.69
+]
+},
+{
+"N": 15.0,
+"xs": 78.0,
+"mouth_N": 46,
+"neck_end_N": 61,
+"mouth_touch": [
+9.4,
+9.65
+],
+"neck_touch_from": 26.17,
+"layers_at_groove": [
+3.7,
+11.4,
+8.6,
+125
+],
+"layers_at_neck_end": [
+10.4,
+26.0,
+9.2,
+15
+],
+"ring_at_mouth": [
+17.4,
+8.9,
+9.2,
+175
+],
+"ring_at_neck_end": [
+10.7,
+26.0,
+9.2,
+5
+],
+"beam_check_fe_and_textbook": [
+1.64,
+2.53
+]
+},
+{
+"N": 20.0,
+"xs": 78.0,
+"mouth_N": 62,
+"neck_end_N": 82,
+"mouth_touch": [
+9.4,
+9.93
+],
+"neck_touch_from": 25.58,
+"layers_at_groove": [
+4.8,
+11.2,
+8.6,
+175
+],
+"layers_at_neck_end": [
+13.1,
+26.0,
+9.2,
+35
+],
+"ring_at_mouth": [
+21.9,
+8.9,
+9.2,
+175
+],
+"ring_at_neck_end": [
+13.2,
+26.0,
+9.2,
+5
+],
+"beam_check_fe_and_textbook": [
+2.11,
+3.37
+]
+},
+{
+"N": 25.0,
+"xs": 78.0,
+"mouth_N": 78,
+"neck_end_N": 103,
+"mouth_touch": [
+9.4,
+9.93
+],
+"neck_touch_from": 25.0,
+"layers_at_groove": [
+6.1,
+11.2,
+8.6,
+175
+],
+"layers_at_neck_end": [
+16.8,
+26.0,
+9.2,
+45
+],
+"ring_at_mouth": [
+26.4,
+8.9,
+9.2,
+175
+],
+"ring_at_neck_end": [
+15.7,
+26.0,
+9.2,
+5
+],
+"beam_check_fe_and_textbook": [
+2.59,
+4.22
+]
+},
+{
+"N": 30.0,
+"xs": 78.0,
+"mouth_N": 94,
+"neck_end_N": 124,
+"mouth_touch": [
+9.4,
+11.82
+],
+"neck_touch_from": 25.0,
+"layers_at_groove": [
+7.3,
+11.2,
+8.6,
+175
+],
+"layers_at_neck_end": [
+20.5,
+26.0,
+9.2,
+45
+],
+"ring_at_mouth": [
+30.8,
+8.9,
+9.2,
+175
+],
+"ring_at_neck_end": [
+19.0,
+26.0,
+9.2,
+45
+],
+"beam_check_fe_and_textbook": [
+3.07,
+5.06
+]
+},
+{
+"N": 40.0,
+"xs": 78.0,
+"mouth_N": 128,
+"neck_end_N": 168,
+"mouth_touch": [
+9.4,
+12.3
+],
+"neck_touch_from": 24.25,
+"layers_at_groove": [
+9.8,
+11.2,
+8.6,
+175
+],
+"layers_at_neck_end": [
+26.9,
+26.0,
+9.2,
+45
+],
+"ring_at_mouth": [
+39.6,
+8.9,
+9.2,
+175
+],
+"ring_at_neck_end": [
+26.8,
+26.0,
+9.2,
+55
+],
+"beam_check_fe_and_textbook": [
+4.1,
+6.74
+]
+},
+{
+"N": 50.0,
+"xs": 78.0,
+"mouth_N": 162,
+"neck_end_N": 212,
+"mouth_touch": [
+9.4,
+12.75
+],
+"neck_touch_from": 23.5,
+"layers_at_groove": [
+12.3,
+11.2,
+8.6,
+175
+],
+"layers_at_neck_end": [
+32.7,
+26.0,
+9.2,
+45
+],
+"ring_at_mouth": [
+48.3,
+8.9,
+9.2,
+175
+],
+"ring_at_neck_end": [
+34.5,
+25.4,
+9.2,
+55
+],
+"beam_check_fe_and_textbook": [
+5.16,
+8.43
+]
+},
+{
+"N": 65.0,
+"xs": 78.0,
+"mouth_N": 215,
+"neck_end_N": 280,
+"mouth_touch": [
+9.4,
+13.2
+],
+"neck_touch_from": 22.25,
+"layers_at_groove": [
+15.7,
+11.2,
+8.6,
+175
+],
+"layers_at_neck_end": [
+40.8,
+26.0,
+9.2,
+45
+],
+"ring_at_mouth": [
+61.2,
+8.9,
+9.2,
+175
+],
+"ring_at_neck_end": [
+46.6,
+25.2,
+9.2,
+55
+],
+"beam_check_fe_and_textbook": [
+6.79,
+10.96
+]
+}
+]
+}
+]
+}

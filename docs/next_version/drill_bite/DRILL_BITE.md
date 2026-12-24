@@ -1,5 +1,7 @@
 # How does a drill get in with almost no push?
 
+*24 December: the turning gain below was guessed. `turning/TURNING.md` has it from tests by others. For today's drill that gives 29 and 62 of 100 settled soils at 150 g by hand (here 0 and about 50), so inside the range below. The other drill ends are not worked out again.*
+
 23 December 2026. **All calculated, nothing printed or tested.** Hardness ranges from `../soil_hardness`. Every range here holds two open doubts: does the thread carry the soil of the core up, and is hard soil also stickier.
 
 ## 1. The answer first

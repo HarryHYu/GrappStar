@@ -9,7 +9,7 @@ The page to print is [BUILD_SHEET.pdf](BUILD_SHEET.pdf). ![The cart](img/cart.pn
 | | |
 |---|---|
 | Length, width over the axles | 291 mm, 219 mm |
-| Wheels | 95 mm high, 14 mm wide, smooth, on printed axles 11.6 mm thick, 0.35 mm of play all round |
+| Wheels | 95 mm high, 14 mm wide, smooth, on printed axles 11.6 mm thick, 0.35 mm of play all round (0.3 mm where the axle sits in the deck) |
 | Front axle to rear axle | 196 mm |
 | Belly | flat, 50 mm above hard ground, 2.5 mm above the axle line. Dug in to the axles it is just free. **The four ears (each 10 mm thick) reach 13.5 mm lower, the eye for the cord 10 mm lower. They do dip into the sand** |
 | Hole for the cord | 50 mm above hard ground, in the middle of the front |
@@ -23,9 +23,9 @@ Bambu Studio 2.9.2.65, PLA, layers 0.28 mm, 4 walls, 100 % full, no supports, no
 
 | File | Time | Plastic |
 |---|---|---|
-| `cart_1_deck_PLA.3mf` | 3.63 h | 136 g |
+| `cart_1_deck_PLA.3mf` | 3.62 h | 136 g |
 | `cart_2_wheels_PLA.3mf` | 4.35 h | 165 g |
-| **Together** | **7.98 h** | **302 g** |
+| **Together** | **7.97 h** | **302 g** |
 
 ![Parts](img/parts.png)
 
@@ -50,7 +50,7 @@ The deck and the eye come from `deck_fe.py`, the rest from hand sums in `strengt
 ## What is weak
 
 - **Locked is not stiff.** The pins have about 1 mm of play, so a locked wheel moves 2 to 3 mm at its rim before it holds. In a pull of 40 cm this does not matter.
-- **Sand gets into the axles.** Shake it out before each pull with free wheels. The play is a guess: if a wheel sticks, sand the axle.
+- **Sand gets into the axles.** Shake it out before each pull with free wheels. The play is a guess: if a wheel sticks, sand the axle. (24 December: the axles now have 0.30 mm of play a side in the deck, before 0.15. They would not have gone in.)
 - The wheels are narrow and smooth. A real rover wheel is often wider and has ribs, so the cart does not stand for every rover.
 - The rounded sides of pins and axles print a little rough. Scrape them if they do not go in.
 
@@ -61,3 +61,5 @@ Four holes for M3 x 8 screws are ready in the deck, 63 mm behind the middle, 20 
 ## Files
 
 `cart.py` draws all parts and pushes every pin through its whole way in to find overlaps (292 checks, none). `plate.py` makes and slices the print files, `strength.py` and `deck_fe.py` do the sums, `pictures.py` the pictures, `make_pdf.py` the page.
+
+**What fails first, how it shows, ballast, a fall:** [HANDS.md](HANDS.md). With the hand winch: [who holds what](../rescue_day/RESCUE_DAY.pdf).

@@ -1,4 +1,4 @@
-"""Three questions with the measured turning gain: the hand test (150 g, upright), the rope in dry sand, softer (wetter) ground, a smaller floor. Run: python checks.py > checks.txt (about a minute)"""
+"""Three questions (fixed pulls are in expect.py) with the measured turning gain: the hand test (150 g, upright), softer (wetter) ground, a smaller floor. Run: python checks.py > checks.txt (about a minute)"""
 import sys, turned as t, life, numpy as np, math
 from turned import *
 def hand(a):
@@ -25,10 +25,3 @@ if __name__ == "__main__":
     with Pool() as p: a, b = p.map_async(hand, [(g, s, .150 * 9.81) for g in ("dug bed", "settled loam") for s in (False, True)], chunksize=1), p.map(more, J, chunksize=1)
     for (g, s, _), o in a.get(): print(f"hand test, 150 g upright, {g:13s} {'second' if s else 'first '} team: past 20 mm {100*(o[:,0]>=20).mean():.0f} % after 40 turns, {100*(o[:,1]>=20).mean():.0f} % after 90; middle depth {np.median(o[:,0]):.0f} and {np.median(o[:,1]):.0f} mm; 5 mm or more between them in {100*((o[:,1]-o[:,0])>=5).mean():.0f} %")
     for x, m, s, sl in b: print(f"{x[0]:34s} {x[1]:13s} {x[2]:7s} middle {m:3.0f} mm, past 20 mm {s:3.0f} %, slides {sl:.0f} %")
-    # rope limited to 1 N in dry sand
-    import types; src = open(t.__file__).read().replace("p = 2. if f(TILT, 0) - f(TILT, L) >= 5. else 1.", "p = 1."); m = types.ModuleType("m"); m.__file__ = t.__file__; exec(compile(src, t.__file__, "exec"), m.__dict__)
-    for w in ("first", "second"): O = m.job(("dry sand", w, None))[1]["90 s, rope"]; e = np.array([o[0][-1][1] for o in O]); print(f"rope never over 1 N, dry sand {w}: middle {np.median(e):.0f} mm, past 20 mm {100*(e>=20).mean():.0f} %, slides {100*np.mean([o[2] for o in O]):.0f} %")
-    # 2 N only when the tail has sunk 5 degrees AND then stood still (under 1 degree) for 5 s
-    src = open(t.__file__).read().replace("p = 2. if f(TILT, 0) - f(TILT, L) >= 5. else 1.", "p = 2. if p == 2. or (f(TILT, 0) - f(TILT, L) >= 5. and len(tr) > 20 and f(TILT, tr[-20][1]) - f(TILT, L) < 1.) else 1."); m = types.ModuleType("m"); m.__file__ = t.__file__; exec(compile(src, t.__file__, "exec"), m.__dict__)
-    for g in GROUND:
-        for w in ("first", "second"): O = m.job((g, w, None))[1]["90 s, rope"]; e = np.array([o[0][-1][1] for o in O]); print(f"2 N only after 5 degrees and a 5 s stop, {g} {w}: middle {np.median(e):.0f} mm, past 20 mm {100*(e>=20).mean():.0f} %, fully in {100*(e>=55).mean():.0f} %, slides {100*np.mean([o[2] for o in O]):.0f} %")

@@ -4,7 +4,7 @@
 
 ## The answer
 
-1. **As a help for real stuck rovers: no thrown scoop is worth it as the next machine.** Whether a screw set *before* the crossing is better is **open**: it is lighter, throws nothing and is tested by its own pull, but a 3 kg rover can hardly press it deep enough into settled soil. The hand test decides (corrected by the system team, 24 December, [which way](../../which_way/README.md)). A person with a rope is better wherever a person can stand.
+1. **As a help for real stuck rovers: no thrown scoop as the next machine; whether set-before is better is open, the hand test decides (System team, 24 December).** Setting a screw *before* the crossing is lighter, throws nothing, and can be tested by its own pull. But new sums say a 2 to 5 kg rover is mostly too light to push the screw into settled soil ([MACHINE.md](../../set_before/machine/MACHINE.md)). A person with a rope is better wherever a person can stand.
 2. **If the thrown scoop is still built, as the idea this project began with: 3.0 m.** It is the smallest throw that still leaves enough way when two things go wrong at once: a short throw and slow digging. More throw brings almost nothing. The new drawing is this one.
 3. **One number decides more than the throw:** how hard the stuck rover must be pulled, divided by its weight (the *wheel share*). Nobody has measured it. **So the wheel test comes first.**
 
@@ -67,10 +67,10 @@ Of 100 sands and throws, both drag sums count half. The scoop drags until it hol
 | | Thrown scoop, 3.0 m | Screw set before the crossing | A person with a rope |
 |---|---|---|---|
 | Extra mass on the rover | about 0.87 kg with motor and battery | 0.45 kg (guess) | an eye to hook in |
-| Ground | loose dry sand only | dug bed, perhaps settled garden soil: **a 3 kg rover gets it to hold 2.5 kg in only 7 of 100 imagined places there** (long point). **Not dry sand** | any |
+| Ground | loose dry sand only | damp sand, about half of dug beds. **Settled garden soil mostly not, dry sand not.** Set by a person: settled soil too, by the sum | any |
 | Slope | no | yes, back downhill | yes |
 | Already stuck, nobody near | **yes, its only strong point** | no, must be set before | no |
-| Known to hold before it is needed | no | **yes, by its own pull** | yes |
+| Known to hold before it is needed | no | **yes, by its own pull, if it gets in** | yes |
 | Something flies, letter to the police | yes | **no** | no |
 | Must be bought | motor, driver | nothing for the first test | nothing |
 | 25 real stuck robots: likely / maybe helped (judged by one person) | **0 / 0** | 0 / 5 | 2 / 9 |
@@ -90,8 +90,9 @@ The same for all four throws, only the numbers change. **The present draft descr
 
 ## Would change our mind
 
+- **The hand test of the screw** ([FIRST_HOUR.md](../../set_before/machine/FIRST_HOUR.md)): pressed as a 3 kg rover can, 2 of the first 3 tries hold 2.5 kg and then 8 of 10 more: then set-before comes first. Otherwise no such rover sets it in that soil.
 - **Wheel share under 0.35 in the test, and the scoop holds 2.5 kg in 8 of 10 pulls after 66 cm,** and the letter is answered with yes: then the thrown one is worth building, 3.0 m.
 - Wheel share over 0.7: drop it, whatever the throw. It might still work for 3 kg, but without any reserve.
 - The scoop's nose breaks in the drop test from 2.5 m on loose sand: drop it, or go back to 2.1 m for rovers up to 3 kg.
 
-**Sums:** `how_far.py`, results `how_far.txt`. **Signed:** light launcher team, yes. System team: yes, with its three corrections, which are in.
+**Sums:** `how_far.py`, results `how_far.txt`. **Signed:** light launcher team, yes. System team: yes, with its three corrections, which are in, and with the new wording of point 1. An earlier version said that set-before is better; both teams took that back on 24 December.

@@ -921,7 +921,7 @@ def stage5():
               "the other end left as it is, then one turn of tape round the hub over their ends, so that they cannot shake out. Do NOT cut them shorter: about 4 mm must stand out, so that you can get them out if the motor ever dies while the launcher is drawn. They are the "
               "fuse of the whole machine: if anything jams, they break first. **Always plain PLA filament, never a screw or a nail.** With three springs a draw takes up to 70 percent of what they hold, so then put two new ones in every 10 shots. Now the crank only moves by about a tenth of a turn: the motor holds everything. Crank and extension off: they stay off when the motor runs."),
         ("h", "Electronics"),
-        ("img", img("box.jpg"), 150, "The box from above, lid off, no wires drawn."),
+        ("img", img("box.jpg"), 114, "The box from above, lid off, no wires drawn."),
         ("n", ["Fill the box on the table. Computer board into its place, plugs to the outside, the small bar (8) over its end: one end in the slot, 1 screw at the other. "
                "The computer board does not go straight down: hold it about 6 mm away from the wall with the opening, lower it, slide its plugs into the opening, then press it down. "
                "Motor driver on its two pins, 2 screws in the other two corners. "

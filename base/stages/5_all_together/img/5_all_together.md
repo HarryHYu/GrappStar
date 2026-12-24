@@ -1,8 +1,10 @@
 # Stage 5: all together
 
+The folder base/print_sets has the same launcher in the fewest files. **To build it, follow base/print_sets** (BOOK_1 first). This sheet is for testing one piece at a time, or for printing one part again.
+
 Everything comes together. The motor now does what your hand did in stages 3 and 4: turning one way it draws the launcher and lets it go, turning the other way it winds the line. It never does both, because of the one-way bearings and the collar on the coarse screw. First the parts, then every test again from the harmless one to the full one. **Left, right, front and rear** are meant as you see them when you stand behind the launcher and look the way the dart flies.
 
-> **Rules.** Battery unplugged whenever a hand, a wire or a tool is in the machine. The emergency switch is **the yellow plug in the motor's battery wire, outside the box** (not the fuse inside it): know where it is. Safety glasses from the first spring on. Nobody in front. Free zone 20 x 10 m (15 m only in front of a solid end, see the test day card); only the person at the crank is beside it, behind a board. From the moment the draw begins the launcher counts as loaded, and only a shot empties it. Red safety bar in before a hand comes near a drawn sled, into the window just in front of the yoke; if it does not go in, nobody goes near. With springs on, no shot without the dart or the dummy **tied to the line**; nobody holds the line or stands on it. An adult is with you for every shot.
+> **Rules.** Battery unplugged whenever a hand, a wire or a tool is in the machine. The emergency switch is **the yellow plug in the motor's battery wire, outside the box** (not the fuse inside it): know where it is. Safety glasses from the first spring on. Nobody in front. Free zone 20 x 10 m (15 m only in front of a solid end, see the test day card); only the adult who gives the command is near it, behind the launcher and behind a board. From the moment the draw begins the launcher counts as loaded, and only a shot empties it. Red safety bar in before a hand comes near a drawn sled, into the window just in front of the yoke; if it does not go in, nobody goes near. With springs on, no shot without the dart or the dummy **tied to the line**; nobody holds the line or stands on it. An adult is with you for every shot.
 
 ![Everything in its place, seen from the right.](right.jpg "128 mm")
 
@@ -29,9 +31,13 @@ Everything comes together. The motor now does what your hand did in stages 3 and
 | 5d_box.3mf | PLA | A = the electronics box | 0.2 mm, 100 % infill, no support | 5 h 30 min, 173 g |
 | 5e_main_shaft.3mf | PPA-CF | A = the main shaft (six sided) | 0.2 mm, 100 % infill, no support, brim 5 mm | 1 h 35 min, 42 g |
 
-| ![](5a_gear_stand.jpg "33 mm") | ![](5b_three_gears.jpg "33 mm") | ![](5c_main_gear_lid.jpg "33 mm") | ![](5d_box.jpg "33 mm") | ![](5e_main_shaft.jpg "33 mm") |
-|---|---|---|---|---|
-| 5a_gear_stand | 5b_three_gears | 5c_main_gear_lid | 5d_box | 5e_main_shaft |
+| ![](5a_gear_stand.jpg "56 mm") | ![](5b_three_gears.jpg "56 mm") | ![](5c_main_gear_lid.jpg "56 mm") |
+|---|---|---|
+| 5a_gear_stand | 5b_three_gears | 5c_main_gear_lid |
+
+| ![](5d_box.jpg "56 mm") | ![](5e_main_shaft.jpg "56 mm") |
+|---|---|
+| 5d_box | 5e_main_shaft |
 
 All of this stays at 100 % infill: the gear stand, the gears and the shaft carry the motor's full force, and the box, the lid and the levers have such thin walls that less infill would save only 26 g.
 
@@ -80,7 +86,7 @@ The small gear and the motor's shaft have three pairs of small holes. Turn the g
 
 ## Electronics
 
-![The box from above, lid off, no wires drawn.](box.jpg "112 mm")
+![The box from above, lid off, no wires drawn.](box.jpg "114 mm")
 
 1. Fill the box on the table. Computer board into its place, plugs to the outside, the small bar (8) over its end: one end in the slot, 1 screw at the other. The computer board does not go straight down: hold it about 6 mm away from the wall with the opening, lower it, slide its plugs into the opening, then press it down. Motor driver on its two pins, 2 screws in the other two corners. Small hole board down into its two grooves. Fuse with a cable tie.
 2. Box onto the deck from the LEFT, about 1 cm behind its place (the winch hangs in the way from behind). Then push it forward: its two tongues go under the two bridges. 1 screw through the tab on its left.
@@ -92,6 +98,8 @@ The small gear and the motor's shaft have three pairs of small holes. Turn the g
 
 The commands and what the screen must show are in firmware/base/BENCH_TEST.md. Do them in this order. Go on only when a test is good.
 
+**Where to type a command:** in the Serial Monitor of the Arduino program, on the computer that is plugged into the box with the USB cable (line ending "Newline"). One line, then Enter. It wants the long form with the brackets, as in BENCH_TEST.md. On the rover computer use its console instead (`python3 -m grappstar base console`): there the short words `clear`, `cock`, `arm`, `fire`, `stop` are enough.
+
 | Test | BENCH_TEST.md | Good when |
 |---|---|---|
 | 0  Was the motor tested on the table with its electronics? | part 1, and CALIBRATION.md, 1 and 2 | both done. **Not done: no spring goes on.** Before that the current limit could act anywhere between 3 and 13 A |
@@ -101,7 +109,7 @@ The commands and what the screen must show are in firmware/base/BENCH_TEST.md. D
 | 5  Two springs (the normal case), three only after 20 good shots with two, and only for 5 to 10 counted shots | part 2, C | 3.4 m (2.6 to 4.6) with about 4 A; 4.7 m (3.7 to 6.2) with about 5 A; 5 shots each |
 | 6  Pulling | CALIBRATION.md, 4 | the scale shows what the screen says; the frame of the winch does not bend |
 
-**Does it stand still?** Now it weighs about 6 kg: with one or two springs it stands by itself. With three springs the rear end hops about 2 cm just after the dart has gone. That does no harm; screwed to a board it stays down.
+**Does it stand still?** Now, with the motor side on, it weighs about 6 kg: with one or two springs it stands by itself. (Only now. By hand, without the motor side, it always needs weight on the deck.) With three springs the rear end hops about 2 cm just after the dart has gone. That does no harm; screwed to a board it stays down.
 
 **Before test 3: a string on the yellow plug.** Tie the half of the yellow plug that comes from the battery to the deck, and a string of 3 m or more to the other half; leave that wire a little loose. Test it with the springs off: motor running, one pull at the string, the motor stops. (If the motor driver itself breaks, it can start the motor and shoot, and the program cannot stop that.) From now on: after every shot and before anybody walks up, pull the string first.
 
@@ -109,7 +117,7 @@ The commands and what the screen must show are in firmware/base/BENCH_TEST.md. D
 
 **Before test 4:** same place, same free space (20 m long, 10 m wide) and same box with the blanket as in stage 4. Take the tape off the line, lead its end forward through the hole in the yoke and tie it to the dummy: through the hole in the flat end, a thick knot in the window; pull hard at it once. Before every shot the line must lie straight from the drum to the dummy, no loops. (The line keeps the dart straight in the air, so the real dart never flies without it.)
 
-**A look before every shot:** the spring pins, flat plate tight and every screw in. The LEFT contact lever stands free as long as the half pipe is empty (stuck closed, the base believes a dart is there and shoots empty). **The drum must run free. Test it before the first draw of a day and after every pull:** sled at the front, dart in, then `{"id":4,"cmd":"jog","dir":1,"ms":800}` once. Not longer and not twice, or the gear takes the sled. STOP, yellow plug out. Now pull 10 cm of line off the drum by hand: it must run off easily. It does not: **no shot.** Grease the coarse screw and the ring at its end. **And before you wind in:** no loop of line hangs over the rim of the drum. If one does, yellow plug out, lay it back by hand.
+**A look before every shot:** the spring pins, flat plate tight and every screw in. The LEFT contact lever stands free as long as the half pipe is empty (stuck closed, the base believes a dart is there and shoots empty). **The drum must run free. Test it before the first draw of a day and after every pull:** sled at the front, dart in, then type `{"id":4,"cmd":"jog","dir":1,"ms":800}`. **Once. Not longer and never a second time, or the gear takes the sled.** The sled must still stand at the front. STOP, yellow plug out. Now pull 10 cm of line off the drum by hand: it must run off easily. It does not: **no shot.** Grease the coarse screw and the ring at its end. **And before you wind in:** no loop of line hangs over the rim of the drum. If one does, yellow plug out, lay it back by hand.
 
 Stop and send a photo when: the two bits of filament break (they should not, but see the 10 shots above), the current goes over 7 A, the motor gets too hot to touch, a gear jumps a tooth, or anything turns white or cracks. When the dummy flies well every time, use the real dart, first with one spring.
 
@@ -118,14 +126,23 @@ Stop and send a photo when: the two bits of filament break (they should not, but
 It happens: empty battery, broken wire, a fault, or no shot after `fire`. Mostly the one-way bearing holds the sled. Sometimes only the line does.
 
 1. **First nobody touches anything: no button, no hand.** Then only with the adult, and only in this order. (Worked out and tried in the simulation, never on a real machine.) Yellow plug out, everybody back, nobody in front, glasses on, two people. Only the adult goes on, from behind.
-2. **Is the line hard like a guitar string?** The adult puts one finger on it from behind, between drum and rail. It gives way about 1 cm: normal, go to step 3. **It is hard: the sled hangs on the line, not on the gear.** No button helps, and filament and crank stay as they are. The dart still lies in the half pipe? **Is the red bar in? It must come out before the cut**, or the springs stay loaded. The yoke leans on the bar: never pull it, never cut, everybody back, ask for help. It does not lean on it: the adult takes the bar out from behind, on the left. Then the adult, glasses on, behind the board, cuts the line there, between drum and rail, from behind, with side cutters. **It shoots at that moment.** The dart is not in it any more: do not cut, everybody out, ask for help in the chat.
+2. **Is the line hard like a guitar string?** The adult puts one finger on it from behind, between drum and rail. **It gives way about 1 cm:** normal, go to step 3. **It is hard: the sled hangs on the line, not on the gear.** Do nothing of this list, go to the table **The line is hard**, right below it.
 3. The line gives way: red bar in from the left, into the window just in front of the yoke. No window is free there: no hand goes near. Everybody out, ask for help in the chat.
-4. Try to find the fault. If the motor runs again: bar out, everybody away, shoot. (The yoke leans on the bar? Never pull it out: leave it, everybody back, ask for help.) You had sent `fire` before? Then the rover computer asks what you saw, and only its console opens the lock. Type: `i looked, the sled is on the gear, the line is soft`. Nothing flew again: no second try with `clear` and `cock`. Plug out, wait 2 minutes, go on with step 5.
+4. Try to find the fault. If the motor runs again, and you had sent `fire` before: the rover computer is locked, and only its console opens it. Type two lines while the bar is still IN: `i looked, the sled is on the gear, the line is soft`, then `i looked from 2 m, the red bar is in`. Then bar out, everybody away, shoot. (The yoke leans on the bar? Never pull it out: leave it, everybody back, ask for help.) Nothing flew again: no second try with `clear` and `cock`. Plug out, wait 2 minutes, then **feel the line again first, as in step 2.** Hard: the table **The line is hard** below, no crank. It gives way: bar in again as in step 3, then go on with step 5.
 5. If not: tape off, and the two bits of filament out of the small gear: push the plain end in with the pliers, the head comes out on the other side, grip it there and pull. No room on that side: cut the head off and pull the plain end. It may click once.
 6. **Free the drum.** Turn the small gear by hand, about a quarter turn, so that the top of the big main gear moves to the FRONT, until it stops. Never push on past the stop: behind it are the springs. Now pull lightly at the line between drum and rail: **the drum must turn.** It does not: no crank, everybody back, ask for help in the chat.
 7. Extension onto the six sided end on the left, with its screw. Crank on, handle to the front, **without its screw**. Something must lie in the half pipe: dart or dummy.
 8. Everybody behind the launcher. Bar out. (The yoke leans on the bar? Push the crank first until it comes off, keep pushing, then the bar out.) Push the handle down: it shoots.
 9. Not shot yet? **Never bring the handle up again:** that locks the drum, and the shot then throws the crank round. Pull the crank off, put it on again with the handle to the front, push down.
+
+**The line is hard.** No button helps. The bits of filament and the crank stay as they are. One question after the other, from the top:
+
+| Question | Yes | No |
+|---|---|---|
+| A  Does the dart or the dummy still lie in the half pipe? | go to B | Do not cut. Everybody out, ask for help in the chat. |
+| B  Is the red bar in? | go to C | go to D |
+| C  Does the yoke lean on the red bar? | Never pull the bar, never cut the line. Everybody back, ask for help in the chat. | The adult takes the bar out, from behind, on the left. With the bar in, the springs would stay loaded after the cut. Go to D. |
+| D  Is everybody else back, is nobody in front, has the adult glasses on and a board in front of the face? | The adult cuts the line between drum and rail, from behind, with side cutters. It shoots at that moment. | Do that first. |
 
 ## Taking apart
 

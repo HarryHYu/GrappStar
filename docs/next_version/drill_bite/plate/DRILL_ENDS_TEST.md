@@ -53,4 +53,4 @@ Write the mm behind the number of turns. **o** = which one it was in this round 
 - **WIRE starts at once and stops at 1 to 1.5 cm:** the wire goes in by itself, the plastic behind it does not.
 - **5 tries only show big differences,** for example 0 against 4 of 5. The depth in mm says more than yes or no.
 
-**Careful:** glasses on, garden glove on the other hand, points and wire ends are sharp, keep the other hand out of the way. 6 to 10 in the morning or after 4, hat, water. Never push harder than 1 kg. Not where cables or pipes lie. A bent or cracked end: stop, take a photo, write it down.
+**Careful:** glasses on, garden glove on the other hand, points and wire ends are sharp, keep the other hand out of the way. 6 to 10 in the morning or after 4, hat, water. Never push harder than 1 kg. An adult shows the spot. No cable plans yet: at 5 cm stop, and a bucket is your bed. A bent or cracked end: stop, take a photo, write it down.

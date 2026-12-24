@@ -10,7 +10,7 @@
 
 - [ ] **Print:** the file `01a_garden_first_three.3mf`, 2 h 52, 110 g: **thick stick, long screw** and the grey **middle stick**, as thick as the core of the screw. **Print it a second time:** these are your spares, **without spares one crack ends the day.** Cut off the brim.
 - [ ] **Cables and pipes:** an adult gets the plans (byda.com.au) and shows the place, 1 m away from every likely line.
-- [ ] **Is the ground dry 8 cm down? Water it two evenings before:** 30 litres a square metre, in three goes, an hour apart. The field of one day with its edge is about 5 square metres (3.2 x 1.6 m): a hose, or 16 cans of 10 litres. An adult looks up the water rules first. On the morning cut one hole beside the field: dark and moist down to 15 cm? Go. Else no pulls: 10 litres more on every square metre, wait a day, dig again. Both days move. **Watered is its own ground:** write it on the form, and **the field of day two gets the same water, two evenings before day two,** else the two days have different ground.
+- [ ] **Is the ground dry 8 cm down (no plans yet: look 5 cm deep)? Water it two evenings before:** 30 litres a square metre, in three goes, an hour apart. The field of one day with its edge is about 5 square metres (3.2 x 1.6 m): a hose, or 16 cans of 10 litres. An adult looks up the water rules first. On the morning cut one hole beside the field: dark and moist down to 15 cm? Go. Else no pulls: 10 litres more on every square metre, wait a day, dig again. Both days move. **Watered is its own ground:** write it on the form, and **the field of day two gets the same water, two evenings before day two,** else the two days have different ground.
 - [ ] **Ask an adult for the whole morning,** and one more person for 60 minutes in the evening, to read the films. No adult: no pulls.
 
 ## The evening before
@@ -69,7 +69,7 @@
 ## Stop
 
 - **One pull: at 15 kg** (sticks and screw), when plastic cracks or turns white, when the cord frays.
-- **The day:** after the rounds of that day, good or bad. Finish the round you have begun. **Stop at once, also in the middle of a round:** in a thunderstorm or rain, when a piece breaks and no spare is left, when somebody is hurt, dizzy or too tired, or when strangers or children walk in. Fewer than 5 rounds: no result.
+- **The day:** after the rounds of that day, good or bad. Finish the round you have begun. **Stop at once, also in the middle of a round:** in a thunderstorm or rain, when a piece breaks and no spare is left, when somebody is hurt, dizzy or too tired, or when strangers or children walk in. No answer before 12 whole rounds in the same ground.
 - **After rain** the ground is another ground. Wait until it feels like before (thumb test), then begin with a whole new round and fill in the water line on a new form.
 - Broke, stopped (rain), cord slipped off, or perhaps a stone: write that word down, photo of the hole, do the whole round again with a new number. **Both rounds go to the reader.** A jerk you felt yourself: the same. Never leave a pull out because its number looks odd.
 - **Glasses on, both. Nobody in line with the cord, nobody leans over the piece. Never wrap the cord round a hand. Hammer: nobody else within reach.** Who films stands beside the cord, everybody else 3 m away.

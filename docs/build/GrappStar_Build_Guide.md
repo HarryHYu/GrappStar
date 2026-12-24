@@ -4,7 +4,7 @@ One guide from parts to first mission: print, wire, flash, calibrate, test. Ever
 wiring step starts with the battery unplugged.
 
 
-Built 2026-12-24 14:21 Sydney time from commit `46a1a21c`.
+Built 2026-12-24 14:31 Sydney time from commit `b7ad4f14`.
 
 
 How to use it: read section 1 and 2 first, then work through the "Order of work" list in section 1. Where a section
@@ -3707,6 +3707,7 @@ params.py version: `1.5.0`.
 | WIPER | assumed, not measured yet | MEASURE_LIST |
 | SPRING | assumed, not measured yet | MEASURE_LIST |
 | MOTOR | assumed, not measured yet | MEASURE_LIST |
+| MOTOR_GUESS | assumed, not measured yet | MEASURE_LIST |
 
 
 # 15. Sources

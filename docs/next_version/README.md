@@ -12,6 +12,7 @@ States: *idea* = text and sums. *Drawn* = the shape exists. *Printable* = a prin
 |---|---|---|---|
 | Does today's drill pull itself in? | [BITE_TEST](drill_bite/BITE_TEST.md), sums in [DRILL_BITE](drill_bite/DRILL_BITE.md), **predictions to sign first: [EXPECT](drill_bite/expect/EXPECT.md)** | needs no print | **test, first of all** (folder `1_NOW_the_first_three_days`) |
 | What does one drill hold where it stopped? | [PULL_IT_THERE](drill_bite/PULL_IT_THERE.md), the back side of the drill test | needs no print | **3 pulls, right after the drill test,** same garden visit |
+| The ground is dry and hard: does the test still count? | [DRY_GROUND](dry_ground/DRY_GROUND.md) | sums and published tables | water one spot two evenings before, then test. Dry ground alone never counts as a no |
 | Which shape holds best in the garden? | [GARDEN_PULL_TEST](anchor_tests/GARDEN_PULL_TEST.md), phone page [HOW_TO](anchor_tests/results/HOW_TO.md) | printable, 5 h (solid) | **print and test** (print now, test on the day your plan names, folder `2_AFTER_THE_DRILL_TEST`) |
 | What is dangerous in the small tests, and all stop kilos? | [SMALL_TESTS_CARD](../safety/SMALL_TESTS_CARD.md) | ready | **read before the first pull** (folder `1_NOW_the_first_three_days`) |
 | How hard is the ground? | [NAIL_TEST](soil_hardness/NAIL_TEST.md), sums in [HARDNESS](soil_hardness/HARDNESS.md) | needs no print | **test** (folder `2_AFTER_THE_DRILL_TEST`) |

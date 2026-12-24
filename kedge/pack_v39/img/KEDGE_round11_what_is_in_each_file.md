@@ -38,7 +38,7 @@ One picture for each print file of the dart, seen from the front of the printer.
 
 ## round11 black 1 leg and small pieces PPA-CF
 
-![**Go 1 of 3:** the leg, four six-sided pieces, two round shafts. **Go on only when** a black six-sided piece goes into the black leg by thumb, and both black shafts turn in the plain dart. Not? Stop, send the size. **PPA-CF**, tree supports, build plate only, 8 mm brim, dry filament, all inside the file in the folder ready, 50 min, 8 g.](../pictures/round11_black_1_leg_and_small_pieces_PPA-CF.jpg "120 mm")
+![**Go 1 of 3:** the leg, four six-sided pieces, two round shafts. **Go on only when** a black six-sided piece goes into the black leg by thumb, and both black shafts turn in the plain dart. Not? Stop, send the size. **The four tiny six-sided pieces have no brim: watch the first layers, two are spares.** **PPA-CF**, tree supports, build plate only, 8 mm brim, dry filament, all inside the file in the folder ready, 50 min, 8 g.](../pictures/round11_black_1_leg_and_small_pieces_PPA-CF.jpg "120 mm")
 
 ## round11 black 2 arms caps trays PPA-CF
 

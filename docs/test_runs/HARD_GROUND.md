@@ -13,6 +13,10 @@ Simulation only. Every current limit and every holding force is a **guess** unti
   `ground` is `in`, `not_sure` or `not_in`, with `ground_why` in plain words. `in` needs all of: tail down, drills under a load like
   soil (250 mA up to the depth guard) for 1.5 s, arms on their stops, no stall, no depth limit, not moved since. New warning
   `drills_free`. The motion sensor cannot see a tip that slides over flat ground, so the drill current is the proof against that.
+- **Added later the same day, from the rough ground simulation (`kedge/sim_righting/ground_check`):** not sure also when the dart
+  turned by more than 15 degrees while drilling. `in` now reads "arms down, not pulled yet". Arms pushed out by hand and not folded
+  again are not taken for surely down. The drills stop for "tail down" only after 2 s of it, not 0.5 s: a dart that tips onto its
+  tail reads flat for about 0.6 s on the way, and 4.8 would have called that anchored.
 - **Rover program** (`jetson/`): `not_in` is never pulled (shoot again, or "Use a hand anchor"). `not_sure`, and any dart program
   older than 4.9, gets 5 N at most. "Tow anyway" is gone. A check counts only if the pull was really felt and the line stands still.
   At 12 N or less the base winds in gently (`creep`) and does not tow. "Retry" after a failed check lets go, anchors and checks again.
@@ -65,6 +69,28 @@ raised tail can also mean a slope, so some cases say `not_sure` here and `not_in
 4. The limits `soilInMa` 250 mA and `soilInMs` 1.5 s are guesses (`firmware/dart/BENCH_TEST.md` says how to measure them).
 5. `tail down` counts from about 41 of 49 mm in the model. Nobody knows how much a 41 mm drill holds.
 
+6. **"Arms on their stops" can still be wrong.** The dart counts motor time. With a low battery, a cold or weak motor the count runs
+   ahead of the arms; then a stone under one drill, met late in the count, reads as the stop. The turn rule and the tail test catch
+   part of this. No sensor sees the arms. Not fixed.
+7. The 15 degree turn rule was simulated with a slack line. A winch that pulls while drilling may turn the dart too. Test it with
+   the pull before trusting it.
+
+### Proposals from the other studies, not built (all calculated, nothing tried)
+
+They change how the dart drills or how the rover pulls. Somebody has to decide, best after a first try by hand.
+
+| Proposal | Where |
+|---|---|
+| Rope 1 N steady while drilling, 2 N only later; give up a hole after 45 s without progress; cap 90 s; drag 10 cm and try again | `helper/anchor-b`, `docs/next_version/drill_bite/` |
+| Leg out in front after the arms, for more push on the drills; fold it back before "tail down" counts | `helper/anchor-tests`, `MORE_PUSH.md`; `helper/anchor-a` |
+| Nose up over 35 degrees: rope loose at once, drills go on | same |
+| Heading test under the first pull: "one drill may hold alone" (report only) | `helper/dart11`, `kedge/round11/ONE_DRILL_ALONE.md` |
+| Battery limits for arm, `/auto` and video a little higher (needs a measured cell) | `firmware/dart/power/POWER.md` |
+| After a restart in flight, only say so; never arm again by itself | same |
+
+The same wiring study asks what the rover does after fault `CURRENT_SENSOR` during an anchor: it tells the operator and offers
+Retry, which sends `/auto` again. It does not send it by itself.
+
 ### What the launcher's program would need (not changed)
 
 1. `tow` with a low `max_n` must not be reached by the motor's own start: take up the loose line first, and judge a low limit only when
@@ -77,7 +103,8 @@ raised tail can also mean a slope, so some cases say `not_sure` here and `not_in
 ### Things that came in from `dart-v1` while this was done
 
 The new "no shot seen" lock is a file in `jetson/`. The whole-mission tests shared it: `power_fire` left it locked and every later
-mission refused to start. The harness now gives each run its own file, its operator answers "did you look?" with what the model
+mission refused to start. `power_fire` also failed on GitHub for the same reason, and because the pretend operator did not know the new
+question: not a slow machine, and no fault in the launcher program. The harness now gives each run its own file, its operator answers "did you look?" with what the model
 really shows, and `power_fire` now expects the new, deliberate end: locked, spring drawn, nothing moves.
 
 `dart-v1` also asks "is everybody 2 m away from the rope?" before every pull; that question is kept. It found that with friction in
@@ -87,8 +114,9 @@ the winch even an 8 N tow can say "holds" on a loose line, so here the gentle wi
 
 - Rover program, fast and slow tests together, after merging `dart-v1` again: 740 passed (one test was corrected
   and its file run again).
-- Dart program: 426 logic checks, the random tests, 19 simulator tests, 10 client tests and 13 web page checks passed.
-- Whole missions (`systest/batch.sh 2`) on the merged code: 23 of 23 passed. The hard-ground missions above were run on it too.
+- Dart program: 430 logic checks, the random tests, 19 simulator tests, 10 client tests and 13 web page checks passed.
+- Whole missions (`systest/batch.sh 2`) after the added rules: 23 of 23 passed, rover tests 740 passed, dart logic checks 430. The
+  hard-ground missions above ran before those rules; the dart-alone verdicts were run again after them and are the same.
 - `jetson/tests/test_ground.py` has one test or more for each of the six findings. 10 of its 12 fail on the old rover program; the
   other two are the normal-ground controls. The dart's verdict has 10 checks in `firmware/dart/test/test_logic.cpp`.
 - Expected results changed on purpose in some older tests and in the missions `power_fire` and `dart_never_anchors`, because the

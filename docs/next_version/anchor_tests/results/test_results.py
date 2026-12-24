@@ -2,7 +2,7 @@
    python3 test_results.py        needs matplotlib, node, and playwright for the page. About half a minute."""
 import csv, json, math, os, random, subprocess, sys, tempfile
 H = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [H, os.path.dirname(H)]
-import analyse as A, build, results as R
+import garden_analyse as A, build, results as R
 HEAD = "soil,round,piece,kg_first_5cm,kg_60_to_120cm,end,note\n"
 NODE = """const c=require('./core.js'),fs=require('fs'),[P,T]=JSON.parse(fs.readFileSync(0));const o=T.map(t=>{try{const r=c.read(t);return{report:c.report(r.pulls,P,r.invented),up:c.upLine(r.pulls),models:c.soilsOf(r.pulls.filter(p=>['out','limit'].includes(p.end))).flatMap(s=>[null,...c.PAIRS].map(q=>c.model(r.pulls,P,r.invented,s,q)))}}catch(e){return{error:e.message}}});console.log(JSON.stringify(o))"""
 def dice(seed):

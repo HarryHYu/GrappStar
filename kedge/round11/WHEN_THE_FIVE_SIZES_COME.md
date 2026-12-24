@@ -69,7 +69,7 @@ Keep `KOV_FIT` set in the same window for all steps. Minutes with two chains sid
 
 **Did the sizes really arrive?** `python3 -c "import json; print(json.load(open('kedge/out39/parts.json'))['P']['FIT'])"` must show your numbers. The covers must be 26.30 minus twice `cover_side` wide.
 
-**Look at one strength number yourself:** in `phys39/calc37.json` under "leg drive chain", link "4 cheek ring", `SF_70pc`: 1.61 in the drawing, 1.6 with a normal printer. Under 1.4: ask the dart session before anything is printed. No step stops for it. It falls when `leg_hex` grows.
+**Look at one strength number yourself:** in `phys39/calc37.json` under "leg drive chain", link "4 cheek ring", `SF_70pc`: 1.61 in the drawing, 1.56 with a normal printer. Under 1.4: ask the dart session before anything is printed. No step stops for it. It falls when `leg_hex` grows.
 
 **These lines are not faults:** the known ceiling warning in one arm's motor tube; the note about wire 9; `divide by zero` from trimesh; "nose first False" at 4.24 m/s.
 

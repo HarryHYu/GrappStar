@@ -4,7 +4,7 @@ One guide from parts to first mission: print, wire, flash, calibrate, test. Ever
 wiring step starts with the battery unplugged.
 
 
-Built 2026-12-24 12:33 Sydney time from commit `b3e20d41`.
+Built 2026-12-24 12:34 Sydney time from commit `b1469764`.
 
 
 How to use it: read section 1 and 2 first, then work through the "Order of work" list in section 1. Where a section
@@ -230,7 +230,7 @@ Read this before any hands-on step.
   concrete, a LiPo bag), never unattended and never overnight. Recharge when the pack reads 3.6 V per cell at rest
   (10.8 V); never run it below 3.3 V per cell under load (9.9 V).
 - LiPo storage: if it will sit for more than a few days, use the B6 "storage" mode (3.8 V per cell), keep it in a
-  LiPo bag or metal box, away from heat (never in a hot car). A puffed, dented or hot pack: stop, put it outside on
+  LiPo bag or metal box, away from heat (never in a hot car). A pack that is warm, hissing, smelling or getting bigger: do not touch it, everybody out, door closed, 000. Only one that is puffed or dented and COLD goes outside on
   concrete, then to battery recycling. Never puncture or short one.
 - 18350 cells: never let both cells touch metal at the same time. Charge out of the dart in the XTAR MC2, or through
   the tail balance socket with the loop plug out: on the B6 choose Li-ion (LiIo) 2S balance, 1.0 A or less (not the
@@ -751,7 +751,7 @@ Print 2a to 2d in PLA first. If everything fits and the test is passed, print 2e
 - A kitchen scale, some books, sticky tape, the 12 V battery and its wire with the 20 A fuse, vaseline or the old grease.
 - Tools: soldering iron, the key or screwdriver for the M3 screws, a screwdriver for the wood screws, side cutters; perhaps a drill with a 2.5 mm bit, and then safety glasses.
 
-> **Safety.** This motor does not stop for a finger. While the battery is connected nobody touches the shaft, the arm or the wheel, sleeves and hair tied back. Connect the battery last and take it off before you touch anything. Always through the fuse. **How to join the wires:** battery out. Twist 2 cm of bare wire of the battery wire (the one with the 20 A fuse) and of the motor together, tape round each joint by itself. No thin clip leads: this motor can take over 10 A, they get hot. The yellow battery plug is the switch. One person holds it and does nothing else.
+> **Safety.** This motor does not stop for a finger. While the battery is connected nobody touches the shaft, the arm or the wheel, sleeves and hair tied back. Connect the battery last and take it off before you touch anything. Always through the fuse. **How to join the wires:** battery out. Twist 2 cm of bare wire of the battery wire (the one with the 20 A fuse) and of the motor together, tape round each joint by itself, and over every bare end that stays free. No thin clip leads: this motor can take over 10 A, they get hot. The yellow battery plug is the switch. One person holds it and does nothing else.
 
 ### Put it together
 

@@ -22,7 +22,7 @@ sh scripts/run_all_checks.sh
 
 If git says that `git lfs` is missing: put `GIT_LFS_SKIP_SMUDGE=1` in front of each git command. Those big files are not needed.
 
-It took under 30 minutes on 4 cores of 2.1 GHz, and about 2 minutes more the first time, for the packages. At the end a table stands on the screen and in `.reproduce/RESULT.md`.
+It took 28 minutes on 4 cores of 2.1 GHz, and about 2 minutes more the first time, for the packages. At the end a table stands on the screen and in `.reproduce/RESULT.md`.
 
 | Only a part, or more | |
 |---|---|
@@ -42,13 +42,15 @@ It installs its packages into `.reproduce/`, not into your computer. It works on
 
 ## What came out on 24 December 2026
 
-In the long report, the short report and the papers about 105 pieces of text were built again out of new results. These did not come out the same:
+219 jobs, no test failed. 72 calculations gave the saved numbers, 28 have nothing saved to compare with, 4 gave other numbers, 3 could not run (two need a slicer, one needs OpenCV).
+
+In the long report, the short report and the papers 103 pieces of text were built again out of new results. These did not come out the same:
 
 | It says | The program says now | Why |
 |---|---|---|
 | upright after 1409 of 1410 landings (short report: 639 of 640 on slopes) | 1410 of 1410 (640 of 640) | one landing on a 12 degree slope slides away on one computer and stands on another. Such a landing hangs on the last digits |
-| rover program: 579 fast and 29 slow tests; dart program: 416 checks | 696 and 32; 426 | tests were added later, all pass |
-| each arm stop takes about 197 N | 197 or 198 N | the program throws random points into the contact and does not fix the start |
+| rover program: 579 fast and 29 slow tests; dart program: 416 checks | 701 and 32; 430 | tests were added later, all pass |
+| each arm stop would take about 197 N | 197 to 199 N | the program throws random points into the contact and does not fix the start |
 
 These saved files are older than their programs. No number of the reports hangs on the difference: `docs/rover/sums/recoil.json`, `rule12.json`, `maypull.json` and `holes.json`, `base/out/d51/physics/motor_chain.json`. With the word `more` also three outputs under `docs/next_version/set_before`.
 

@@ -1,0 +1,31 @@
+depth in mm, middle (8 of 10): turned 40 times | only pressed | turned is deeper by | at least 5 / 10 / 15 mm deeper in, of 100 soils
+settled loam A  150 g 45 deg |  9 (4 to 61)    |  2 (2 to 3)   |  7 (2 to 59)    | 59 / 38 / 31
+settled loam B  150 g 45 deg | 35 (10 to 61)   |  5 (4 to 8)   | 29 (5 to 57)    | 89 / 69 / 62
+settled loam A  150 g 20 deg |  9 (4 to 61)    |  2 (2 to 3)   |  7 (2 to 59)    | 61 / 39 / 32
+settled loam B  150 g 20 deg | 43 (10 to 61)   |  5 (4 to 8)   | 35 (5 to 57)    | 89 / 71 / 63
+settled loam A  300 g 45 deg | 37 (7 to 61)    |  4 (3 to 5)   | 32 (4 to 57)    | 79 / 66 / 62
+settled loam B  300 g 45 deg | 61 (19 to 61)   |  7 (5 to 11)  | 51 (12 to 55)   | 98 / 91 / 88
+settled loam A 1000 g 45 deg | 61 (41 to 61)   | 10 (7 to 16)  | 50 (21 to 54)   | 99 / 96 / 92
+settled loam B 1000 g 45 deg | 61 (61 to 61)   | 14 (10 to 39) | 47 (22 to 51)   | 99 / 98 / 94
+dug bed      A  150 g 45 deg | 61 (8 to 61)    |  5 (3 to 6)   | 53 (4 to 56)    | 86 / 73 / 69
+dug bed      B  150 g 45 deg | 61 (45 to 61)   |  9 (6 to 14)  | 50 (35 to 54)   | 99 / 96 / 95
+dug bed      A  150 g 20 deg | 61 (9 to 61)    |  5 (3 to 7)   | 54 (4 to 56)    | 88 / 74 / 73
+dug bed      B  150 g 20 deg | 61 (52 to 61)   |  9 (6 to 15)  | 51 (37 to 54)   | 99 / 97 / 96
+dug bed      A  300 g 45 deg | 61 (21 to 61)   |  8 (6 to 11)  | 52 (15 to 55)   | 97 / 91 / 90
+dug bed      B  300 g 45 deg | 61 (61 to 61)   | 13 (9 to 38)  | 47 (23 to 52)   | 99 / 98 / 96
+dug bed      A 1000 g 45 deg | 61 (61 to 61)   | 34 (14 to 61) | 25 (0 to 47)    | 60 / 59 / 56
+dug bed      B 1000 g 45 deg | 61 (61 to 61)   | 52 (20 to 61) |  9 (0 to 41)    | 53 / 49 / 46
+
+RULE, 5 pairs, ordinary ground, 150 g, 45 degrees. Each reading scatters by 25 % and 1.5 mm (a guess)
+  sum A: at least  3 mm deeper in 4 of 5: says yes  66 of 100 | if turning did NOTHING:  0.0 | turning really brings under 3 mm:  6.5
+  sum A: at least  3 mm deeper in 5 of 5: says yes  52 of 100 | if turning did NOTHING:  0.0 | turning really brings under 3 mm:  1.1
+  sum A: at least  5 mm deeper in 4 of 5: says yes  51 of 100 | if turning did NOTHING:  0.0 | turning really brings under 5 mm:  3.4
+  sum A: at least  5 mm deeper in 5 of 5: says yes  42 of 100 | if turning did NOTHING:  0.0 | turning really brings under 5 mm:  0.3
+  sum A: at least 10 mm deeper in 4 of 5: says yes  34 of 100 | if turning did NOTHING:  0.0 | turning really brings under 10 mm:  0.8
+  sum A: at least 10 mm deeper in 5 of 5: says yes  31 of 100 | if turning did NOTHING:  0.0 | turning really brings under 10 mm:  0.1
+  sum B: at least  3 mm deeper in 4 of 5: says yes  90 of 100 | if turning did NOTHING:  0.2 | turning really brings under 3 mm:  6.5
+  sum B: at least  3 mm deeper in 5 of 5: says yes  79 of 100 | if turning did NOTHING:  0.0 | turning really brings under 3 mm:  0.5
+  sum B: at least  5 mm deeper in 4 of 5: says yes  80 of 100 | if turning did NOTHING:  0.0 | turning really brings under 5 mm:  9.5
+  sum B: at least  5 mm deeper in 5 of 5: says yes  71 of 100 | if turning did NOTHING:  0.0 | turning really brings under 5 mm:  1.0
+  sum B: at least 10 mm deeper in 4 of 5: says yes  65 of 100 | if turning did NOTHING:  0.0 | turning really brings under 10 mm:  2.3
+  sum B: at least 10 mm deeper in 5 of 5: says yes  60 of 100 | if turning did NOTHING:  0.0 | turning really brings under 10 mm:  0.3

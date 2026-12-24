@@ -1,0 +1,11 @@
+of 100 places where a 3 kg rover is dug in, settled soil and sand as in one_rule.py: screw / thrown scoop / laid out by hand / no machine
+  any wheel, own push 0.09 to 0.35 (the page)       10 /  16 /  16 /  58
+
+wheel, own push | ends | help needed, of 100 crossings | of 100 crossings: stuck AND one of our machines is the answer
+  narrow, smooth           0.00 to 0.11 |   8 /  13 /  13 /  65 |  53.0 | 18.5
+  narrow, low ribs         0.00 to 0.25 |   9 /  14 /  14 /  62 |  10.5 |  4.0
+  wide, smooth             0.00 to 0.18 |   9 /  14 /  14 /  64 |  20.6 |  7.5
+  wide, low ribs           0.13 to 0.33 |  10 /  16 /  16 /  58 |   0.9 |  0.4
+  wide, high ribs          0.17 to 0.41 |  11 /  17 /  17 /  55 |   0.3 |  0.1
+  big and wide, low ribs   0.22 to 0.39 |  11 /  17 /  17 /  54 |   0.0 |  0.0
+  big and wide, high ribs  0.26 to 0.47 |  12 /  19 /  19 /  51 |   0.0 |  0.0

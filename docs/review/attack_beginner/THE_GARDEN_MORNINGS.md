@@ -38,4 +38,4 @@ Each of the six possible orders comes once a morning. In rounds 1 to 3, and agai
 
 ## How long is the thin folder?
 
-`docs/build/thin/measure.py`: about 6,200 words, **about 43 minutes for all 12 pages** at 130 words a minute (words CALCULATED, speed GUESSED). The long sheets for the same days: 162 minutes. Page 1 now says which pages to read when: today 1, 2, 4, 10 (about 13 minutes), Sunday 27 December 5 to 8 (14), Tuesday 9 (4), Friday 8 January 11 and 12 (6). Page 3 is for a parent (3 to 4).
+`docs/build/thin/measure.py`: about 6,200 words, **about 43 minutes for all 12 pages** at 130 words a minute (words CALCULATED, speed GUESSED). The long sheets for the same days: 162 minutes. Page 1 now says which pages to read when: today 1, 2, 4, 10 (about 14 minutes), Sunday 27 December 5 to 8 (15), Tuesday 9 (4), Friday 8 January 11 and 12 (6). Page 3 is for a parent (3 to 4).

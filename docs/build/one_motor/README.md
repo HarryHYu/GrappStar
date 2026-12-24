@@ -27,7 +27,7 @@
 
 **Not covered by the sums:** the cable's stiffness, a cable that gets under the leg, layers of the print that split, a six-sided piece that sits loose, play in the motor's gears.
 
-**Contradiction:** `ELECTRONICS_BUILD.md` 4.0 A says for this body "nothing on the motor shafts: no arms, no leg". This sheet is an exception to that line. The dart team adds it.
+**Contradiction, solved 24 Dec:** `ELECTRONICS_BUILD.md` 4.0 A now names this sheet as the one exception to "nothing on the motor shafts".
 
 ## Step 0: is the motor strong enough? (`arm.py`, `arm.txt`)
 
@@ -44,7 +44,7 @@ From that current also follows the unknown strength: 12.6 / (mA - 23) N m (CALCU
 
 The mA at 82 g are the student's own stop number for the dart. It replaces the 120 mA above. At that current the six-sided pieces carry 0.08 N m, under the 0.09 that one of them holds alone without rubbing.
 
-**The board of evening D** can switch instead of the hand: word `wheel` (hold to run, own limit 0.05 to 0.15 A). On 24 December that word is only on branch helper/attack-wiring, 766b2c99.
+**The board of evening D** can switch instead of the hand: word `wheel` (hold to run, own limit 0.05 to 0.15 A).
 
 ## Can the shaft stay uncut? No (`uncut.py`, `uncut.txt`, checked against the CAD)
 

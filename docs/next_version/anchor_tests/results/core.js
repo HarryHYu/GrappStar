@@ -111,14 +111,14 @@ function upLine(pulls) {
   return `Pulled straight up, the long screw held more than the thick stick in ${v.filter(r => r["long screw"] > r["thick stick"]).length} of ${v.length} rounds.`;
 }
 
-const SIZES = {slide: [1600, 900, 30], A4: [2008, 1240, 36], phone: [1080, 1350, 34]};      // width, height, letters
+const SIZES = {slide: [1600, 900, 30], A4: [2008, 1240, 36], phone: [1080, 1350, 34], page: [800, 1000, 36]};      // width, height, letters
 function axisEnd(M) { const top = Math.max(...M.rows.flatMap(r => [...r.dots.map(d => +d[0]), Math.min(+r.band[1], 20)])) * 1.06; return top; }
 function ticks(end) { const step = [.05, .1, .2, .5, 1, 2, 5].find(s => end / s <= 8) || 5, o = []; for (let i = 0; i * step <= end; i++) o.push(+(i * step).toFixed(2)); return o; }
 function svg(M, size) {
-  const [W, H, F] = SIZES[size], narrow = size === "phone", INK = "#111111", SOFT = "#555555", BLUE = "#257de0", esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
+  const [W, H, F] = SIZES[size], onPage = size === "page", narrow = size === "phone" || onPage, INK = "#111111", SOFT = "#555555", BLUE = "#257de0", esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
   const x0 = narrow ? 50 : 8.6 * F, x1 = narrow ? W - 50 : W - 9.4 * F, y0 = (M.invented ? 5.9 : 4.4) * F, y1 = H - 5.4 * F, end = axisEnd(M), X = v => x0 + (x1 - x0) * v / end, h = (y1 - y0) / M.rows.length, o = [];
   const T = (x, y, s, a = "start", f = F, c = INK, w = 400) => o.push(`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" font-size="${f}" fill="${c}" text-anchor="${a}" font-weight="${w}">${esc(s)}</text>`);
-  o.push(`<rect width="${W}" height="${H}" fill="#ffffff"/>`); let y = 1.6 * F; if (M.invented) { T(W / 2, y, "INVENTED DATA, NOT A MEASUREMENT", "middle", F * 1.1, "#b3261e", 700); y += 1.5 * F; }
+  o.push(`<rect width="${W}" height="${H}" fill="#ffffff"/>`); let y = 1.6 * F; if (M.invented) { T(W / 2, y, "INVENTED DATA, NOT A MEASUREMENT", "middle", F * 1.1, "#8c1d18", 700); y += 1.5 * F; }
   T(40, y, `Pulled level in ${M.soil}`, "start", F * 1.2, INK, 700);
   let lx = 40; const ly = y + 1.45 * F, f = F * .8; o.push(`<rect x="${lx}" y="${ly - f * .75}" width="${f * 1.6}" height="${f * .8}" fill="#d5d3cc"/>`); T(lx + f * 2, ly, "predicted before", "start", f, SOFT); lx += f * 10; o.push(`<circle cx="${lx}" cy="${ly - f * .33}" r="${F * .24}" fill="${BLUE}"/>`); T(lx + f * .7, ly, "one pull", "start", f, SOFT); lx += f * 5.6; o.push(`<path d="M${lx - F * .2} ${ly - f * .33 - F * .28}l${F * .48} ${F * .28}l${-F * .48} ${F * .28}z" fill="#ffffff" stroke="${BLUE}" stroke-width="3"/>`); T(lx + f * .8, ly, "stopped", "start", f, SOFT); lx += f * 5.4; o.push(`<path d="M${lx} ${ly - f * .85}v${f * 1.1}" stroke="${INK}" stroke-width="${F * .16}"/>`); T(lx + f * .5, ly, "middle", "start", f, SOFT);
   for (const t of ticks(end)) { o.push(`<path d="M${X(t).toFixed(1)} ${y0}V${y1}" stroke="#e4e4e4" stroke-width="2"/>`); T(X(t), y1 + 1.2 * F, String(t), "middle", F * .85, SOFT); }
@@ -127,9 +127,9 @@ function svg(M, size) {
     r.dots.forEach((d, k) => { const x = X(+d[0]), yy = c + b * .27 * ((k % 3) - 1), s = F * .26; o.push(d[1] === "limit" ? `<path d="M${(x - s * .8).toFixed(1)} ${(yy - s).toFixed(1)}l${s * 1.8} ${s}l${-s * 1.8} ${s}z" fill="#ffffff" stroke="${BLUE}" stroke-width="3"/>` : `<circle cx="${x.toFixed(1)}" cy="${yy.toFixed(1)}" r="${s}" fill="${BLUE}" stroke="#ffffff" stroke-width="2.5"/>`); });
     if (r.middle) o.push(`<path d="M${X(+r.middle).toFixed(1)} ${(c - b * .78).toFixed(1)}v${(b * 1.56).toFixed(1)}" stroke="${INK}" stroke-width="${F * .16}"/>`);
     const n = `${r.pulls} pull${r.pulls === 1 ? "" : "s"}`; if (narrow) { T(x0, c - b * .5 - F * .75, r.piece, "start", F, INK, 700); T(x1, c - b * .5 - F * .75, `${r.label}, ${n}`, "end", F * .85, SOFT); } else { T(x0 - F * .7, c + F * .35, r.piece, "end", F, INK, 700); T(x1 + F * .5, c - F * .1, r.label, "start", F * .85); T(x1 + F * .5, c + F * .95, n, "start", F * .75, SOFT); } });
-  T((x0 + x1) / 2, y1 + 2.5 * F, M.rows.some(r => late(r.piece)) ? (M.rows.some(r => scoop(r.piece)) ? "kg in the first 5 cm, ploughs and scoop after 60 cm of dragging" : "kg in the first 5 cm, ploughs after 60 cm of dragging") : "highest pull in the first 5 cm, kg", "middle", F * .85, SOFT);
-  T(40, H - 1.1 * F, M.line, "start", narrow ? F * .84 : F, INK, 700);
-  if (M.invented) o.push(`<text x="${W / 2}" y="${(y0 + y1) / 2}" font-size="${F * 3.4}" fill="#b3261e" fill-opacity=".2" font-weight="700" text-anchor="middle" transform="rotate(-18 ${W / 2} ${(y0 + y1) / 2})">INVENTED</text>`);
+  T((x0 + x1) / 2, y1 + 2.5 * F, onPage && M.rows.some(r => late(r.piece)) ? "kg, ploughs and scoop after 60 cm" : M.rows.some(r => late(r.piece)) ? (M.rows.some(r => scoop(r.piece)) ? "kg in the first 5 cm, ploughs and scoop after 60 cm of dragging" : "kg in the first 5 cm, ploughs after 60 cm of dragging") : "highest pull in the first 5 cm, kg", "middle", F * .85, SOFT);
+  if (!onPage) T(40, H - 1.1 * F, M.line, "start", narrow ? F * .84 : F, INK, 700);
+  if (M.invented) o.push(`<text x="${W / 2}" y="${(y0 + y1) / 2}" font-size="${F * 3.4}" fill="#8c1d18" fill-opacity=".2" font-weight="700" text-anchor="middle" transform="rotate(-18 ${W / 2} ${(y0 + y1) / 2})">INVENTED</text>`);
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" font-family="Arial, Liberation Sans, sans-serif" role="img" aria-label="${esc(M.line)}">${o.join("")}</svg>`;
 }
 if (typeof module !== "undefined") module.exports = {read, writeCsv, report, model, compare, svg, wrong, upLine, soilsOf, f2, PAIRS, axisEnd, ticks};

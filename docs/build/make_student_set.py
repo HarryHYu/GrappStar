@@ -34,7 +34,7 @@ SETS = [
                 ("For_an_adult_letter_to_the_police", SAFE + "LETTER_FIREARMS_REGISTRY.md"),
                 ("Print_this_first", "docs/next_version/faster_print/PRINT_THESE_NEXT.pdf", ["Print these next In this order", "If a print goes wrong"]),
                 ("Small_screw_for_a_free_hour", "docs/next_version/set_before/machine/FIRST_HOUR.pdf")],
-         more="Today: sheets 3, 5 and 7. Before the drill touches the ground: sign EXPECT (the zip, folder sheets). For an adult: sheets 1 and 8. The drill test is done? Open @(2), your plan is in there. It names the step for everything else, also for the garden test."),
+         more="Today: sheets 3, 5 and 7. Before the drill touches the ground: write your guess into the box, thin folder, page 4. For an adult: sheets 1 and 8. The drill test is done? Open @(2), your plan is in there. It names the step for everything else, also for the garden test."),
     dict(folder="2_AFTER_THE_DRILL_TEST", title="Folder 2: after the drill test", when=["the drill test (@(Does_one_drill_bite)) is done"], pic="docs/next_version/drill_bite/plate/ends.png",
          goal="Page 5 of the thin folder shows three doors. Take the one that fits your result, then read only that plan: sheet 2, 3 or 4. The dates are in your calendar page: https://claude.ai/artifact/KvsHZYmqf85m4P4q1DJeeL . Print it from there, 2 pages, and lay it on top.",
          not_yet="Print no strong black dart parts. Launcher plates only as your plan says. The safety card (@(Small_tests_card_read_before_you_pull)) comes along to every test.",
@@ -57,7 +57,7 @@ SETS = [
                 ("Take_the_supports_off_break_nothing", "docs/next_version/faster_print/supports/TAKE_THE_SUPPORTS_OFF.pdf"),
                 ("Ribs_for_the_wheels", "docs/next_version/wheels_first/rib_ring/RIB_RING.pdf"),
                 ("Ten_drops_of_the_small_scoop", "docs/next_version/which_way/DOES_IT_DIG_IN.pdf")],
-         more="The dart: @(Take_the_supports_off_break_nothing). Then The_dart_in_one_evening, then Second_evening_ask_the_dart, same place. Only with dry sand in reach: sheets 8 and 9, with the safety card (@(Small_tests_card_read_before_you_pull)). The second sand morning also needs @(Ribs_for_the_wheels)."),
+         more="The dart: @(Take_the_supports_off_break_nothing). Then sheet 1, then sheet 3. Only with dry sand in reach: sheets 8 and 9, with the safety card (@(Small_tests_card_read_before_you_pull)). The second sand morning also needs @(Ribs_for_the_wheels)."),
     dict(folder="4_LATER_motor_side", title="Folder 4: the launcher, then its motor", when=["plate 1 of BOOK_1 works in your hand", "your competitions are handed in, both (only Diamond: Diamond)"], pic="base/stages/2_motor/img/test.jpg",
          goal="At the end the launcher works by hand. Then the motor draws and lets go with two rubber bands.",
          not_yet="Sheets 2, 3 and 7 only when every box of BOOK_1 is ticked and the new motor parts are back. Any battery: read sheet 4 first, an adult is at home and awake. Stop after test 3. Tests 4 to 6 need springs: open @(5) first.",
@@ -85,12 +85,12 @@ SETS = [
 THIN = "the thin folder, page "
 GONE = {
     "TODAY": (THIN + "1", "pages 1, 4 and 10 say all of it: what to print, the drill, both photo jobs"),
-    "Sign_this_before_the_drill_test": ("zip", "the same sheet"), "Pull_it_before_you_take_it_out": ("zip", "the same sheet, and the form is on page 4 of the thin folder"),
-    "No_luggage_scale_a_stick_shows_the_kilos": ("zip", "the same sheet"), "Print_this_first": ("the zip, file 00_READ_THIS_FIRST", "it is page 1 of the file on top of the zip"), "Small_screw_for_a_free_hour": ("zip", "the same sheet"),
+    "Sign_this_before_the_drill_test": (THIN + "4", "the box for the guess is there. The long sheet with our numbers comes with the next zip"), "Pull_it_before_you_take_it_out": (THIN + "4", "the pull and its boxes are there. The long sheet comes with the next zip"),
+    "Print_this_first": ("the zip, file 00_READ_THIS_FIRST", "it is page 1 of the file on top of the zip"), "Small_screw_for_a_free_hour": ("zip", "the same sheet"),
     "Three_doors": (THIN + "5", "the same three doors"), "Garden_test": (THIN + "7", "for the two mornings the garden day sheet and pages 7 and 8 say all of it. Its other six pieces are for a third day that nobody has planned"),
     "Evening_chart_for_the_garden_test": ("the phone page Garden pull test", "the page draws the same chart with our guesses"), "Salt_test_before_the_big_scoop": ("not needed", "it decides nothing: the ten drops do"),
     "First_garden_round_in_pictures": ("folder 2_AFTER_THE_DRILL_TEST, file 08_Garden_day_step_by_step", "the same round in words"),
-    "The_dart_in_one_evening": ("zip", "the same sheet"), "Second_evening_ask_the_dart": ("zip", "the same sheet"), "Small_dart_plate_only_if_the_printer_is_free": ("zip", "the same sheet"),
+    "Small_dart_plate_only_if_the_printer_is_free": ("zip", "the same sheet"),
     "Take_the_supports_off_break_nothing": ("zip", "the same sheet"), "Ribs_for_the_wheels": ("zip", "the same sheet"), "Ten_drops_of_the_small_scoop": ("zip", "the same sheet"),
 }
 
@@ -145,6 +145,15 @@ HAND = [AFTER + f"PLAN_{x}.md" for x in ("YES", "HALF", "NO")] + ["docs/next_ver
 NAMED = r"(folder `?(?:docs/student/)?)([1-6]_\w+)(`?, file `?)(\d+[a-c]?_)([A-Za-z]\w+)"
 
 
+# The zip the student holds is the one of 24 December, 4 pm (commit 06f2db69). These sheets came into the zip later: until the newer zip has gone out, nobody may be sent to the zip for them.
+# The newer zip is out? Then empty this list.
+NOT_IN_HIS_ZIP = ["EXPECT", "PULL_IT_THERE", "PULL_WITHOUT_A_SCALE", "The_dart_in_one_evening", "Second_evening_ask_the_dart"]
+
+
+def in_his_zip():
+    return {q: n for q, n in in_zip().items() if n not in NOT_IN_HIS_ZIP}
+
+
 def in_zip():
     """{source: name} of the sheets that lie in Print_these_next.zip, folder sheets (from the list in print_these_next.py, nothing is started there)"""
     import ast
@@ -163,11 +172,11 @@ def where(w, zip_first=True):
         f = next(f for s in SETS for _, _, f in number(s["files"]) if f[0] == w)
         if GONE[w][0] != "zip":
             return GONE[w][0]
-        return f"the zip, folder sheets, file {in_zip()[f[1]]}"          # KeyError: it left the zip too, then it must come back into the folder
+        return f"the zip, folder sheets, file {in_his_zip()[f[1]]}"          # KeyError: it left the zip too, then it must come back into the folder
     for s in SETS:
         for n, f in names(s):
             if f[0] == w:
-                z = in_zip().get(f[1]) if zip_first and not (len(f) > 2 and f[2]) else None
+                z = in_his_zip().get(f[1]) if zip_first and not (len(f) > 2 and f[2]) else None
                 return f"the zip, folder sheets, file {z}" if z else f"folder {s['folder']}, file {os.path.splitext(n)[0]}"
     raise KeyError(f"no sheet is called {w}")
 

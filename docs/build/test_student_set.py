@@ -343,7 +343,7 @@ def test_no_sheet_twice_and_not_too_many():
         for _, f in MS.names(s):
             pp = pages(f[1]) if f[1].endswith(".pdf") else [f[1]]
             keep = [i for i, t in enumerate(pp) if not any(h in t[:300] for h in (f[2] if len(f) > 2 else []))]
-            count[e] = count.get(e, 1) + (0 if f[1].endswith(".html") else len(keep))          # 1: the cover
+            count[e] = count.get(e, 0) + (0 if f[1].endswith(".html") else len(keep))          # without the cover
             for i in keep:
                 assert (f[1], i) not in seen, (f[1], "page", i + 1, "lies in envelope", seen[(f[1], i)], "and", e)
                 seen[(f[1], i)] = e
@@ -351,7 +351,7 @@ def test_no_sheet_twice_and_not_too_many():
 
 
 # ---- the diet (docs/build/DIET.md): what a sheet that left the folder said about stopping, and in which words he holds it now. (sentence of the old sheet, words now)
-MOVED = [("Without a nail stop at 1.5 kg", "drill without a nail 1.5 kg"), ("Stop thin stick and drill both at 5 kg", "Garden, thin stick and dart's drill 5 kg"), ("stop at 6 kg, more can bend it", "A steel tent peg: stop at 6 kg"),
+MOVED = [("Stop at 3 kg, or when the drill has moved 2 cm", "Stop at 3 kg, or when it has moved 2 cm"), ("Without a nail stop at 1.5 kg", "drill without a nail 1.5 kg"), ("Stop thin stick and drill both at 5 kg", "Garden, thin stick and dart's drill 5 kg"), ("stop at 6 kg, more can bend it", "A steel tent peg: stop at 6 kg"),
          ("Soft wood, never steel", "Wood on the stick, never steel"), ("Never jerk", "never jerk"), ("Never wrap the cord round your hand", "Never wrap the cord round a hand"), ("beside the board, never behind it", "beside the board, never behind it"),
          ("Only the screw, never hammer it", "Never hammer the screw, turn it clockwise, never back"), ("adult calls STOP at 15 kg", "One pull: at 15 kg"), ("STOP at 15 kg, a crack", "One pull: at 15 kg"), ("lift it by the screwdriver, never twist", "never twist"),
          ("never at the top: the drills stand on a wall", "Never lever against the wall")]
@@ -397,6 +397,7 @@ def test_what_left_for_the_zip_is_whole_in_the_zip():
                 keep = [t for t in pages(f[1]) if not any(h in t[:300] for h in (f[2] if len(f) > 2 else []))]
                 have = pages(zipped(f[1]))
                 assert len(have) >= len(keep) and all(a[:400] in " ".join(have) for a in keep), (f[0], "the sheet in the zip is another one: run print_these_next.py page")
+    assert set(MS.NOT_IN_HIS_ZIP) <= set(MS.in_zip().values()) and not any(MS.GONE[f[0].lstrip("+")][0] == "zip" and f[1] not in MS.in_his_zip() for s in MS.SETS for f in s["files"] if f[0].lstrip("+") in MS.GONE), "the zip he holds does not have it"
     assert set(MS.GONE) <= {f[0].lstrip("+") for s in MS.SETS for f in s["files"]}
     for w in MS.GONE:
         assert MS.where(w) in ("not needed", "the phone page Garden pull test") or re.match(r"the zip, |the thin folder, page |folder ", MS.where(w)), w

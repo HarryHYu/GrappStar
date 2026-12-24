@@ -112,7 +112,7 @@ Two versions. **Do the short one, on two mornings. The long one is for another d
 
 **What is lost against the long version:** you learn nothing about firm sand beside the trap, nothing about lighter or heavier carts, and you have no second anchor to compare with.
 
-**The film, in one sentence:** *Film every pull from before the cord gets tight until the sand lies still, in one go without a cut, with a slip showing the date, the round and "locked" or "free", the scale's display, the ruler beside the lane, and the smooth sand before and the hole after it in the picture.* The adult walks beside it with the phone, never in line with the cord.
+**The film, in one sentence:** *Put the ruler upright beside a front wheel for 3 seconds, so that one can read how deep it sits, then film every pull from before the cord gets tight until the sand lies still, in one go without a cut, with a slip showing the date, the round and "locked" or "free", the scale's display, the ruler beside the lane, and the smooth sand before and the hole after it in the picture.* The adult walks beside it with the phone, never in line with the cord.
 
 **Take home one closed jar of the loosened sand** (at least a litre): weighed, dried and weighed again it says how damp and how tightly packed the sand was.
 

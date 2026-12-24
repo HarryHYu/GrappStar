@@ -24,7 +24,7 @@
 
 | For the pull | For the sand | To write and film | For you |
 |---|---|---|---|
-| **Forgotten most easily: the 4 locking pins, 3 full bottles 1.5 l, two full half litre bottles, strong tape, screwdriver.** Cart, string, 4 sticks 32 cm, 2 cross sticks 30 cm, **morning 2:** scoop, spare coins, 4 rib rings (8 halves), 10 screws M3 x 8 (2 spare) in a box, thin tool; 2 cords (your 1 mm line, or a cord that hardly stretches: **no nylon, no elastic**), a small towel to hang over the cord, luggage scale (or the stick, sheet 06b) | spade, stick to search for glass, ruler, stick with marks at 40, 60 and 120 cm, brush, **empty jar with a lid, 1 litre** | form on a hard board, **safety card** (`SMALL_TESTS_CARD.pdf`, folder docs/safety), 2 pens, 3 slips for the film (locked, free, turned), a coin, cards with the round, tape, 2 phones, power bank | **2 safety glasses**, closed shoes, gloves, hat, sun cream, drinking water, plasters, bag for all plastic |
+| **Forgotten most easily: the 4 locking pins, 3 full bottles 1.5 l, two full half litre bottles, strong tape, screwdriver.** Cart, string, 4 sticks 32 cm, 2 cross sticks 30 cm, **morning 2:** scoop, spare coins, 4 rib rings (8 halves), 10 screws M3 x 8 (2 spare) in a box, thin tool; 2 cords (your 1 mm line, or a cord that hardly stretches: **no nylon, no elastic**), a small towel to hang over the cord, luggage scale (or the stick, sheet 06b) | spade, stick to search for glass, ruler, stick with marks at 40, 60 and 120 cm, brush, **dry empty jar with a lid, 1 litre** | form on a hard board, **safety card** (`SMALL_TESTS_CARD.pdf`, folder docs/safety), 2 pens, 3 slips for the film (locked, free, turned), a coin, cards with the round, tape, 2 phones, power bank | **2 safety glasses**, closed shoes, gloves, hat, sun cream, drinking water, plasters, bag for all plastic |
 
 <img src="img/cord.png" alt="Cord, no knot to untie" style="width:33%">
 
@@ -37,7 +37,7 @@
 | **0:00** | **0:00** | Digs one hole: sand dry 18 cm deep? Marks lanes 40 cm apart: 18 of 1 m, or 5 of 1 m, 5 of 2 m and a loose patch of 1 x 2 m for the ribs. | Searches every lane for glass and wire with the stick. |
 | **0:20** | **0:20** | Hangs up the bottle and the half litre: about 2.0 kg. Writes it down. Lays the scale flat, sets it to zero. | Writes date, place, wheels (9.5 cm high, 1.4 cm wide). |
 | **0:30** | **0:30** | **Practice pull with the cart, does not count.** | Films it, plays it: scale, ruler and slip can be read? |
-| **0:45** | **0:45** | **Rounds 1 to 3** (morning 2: **7 to 11**). Morning 1: printed order. Morning 2: coin. | Loosens the next lane 20 cm deep and smooths it. |
+| **0:45** | **0:45** | **Rounds 1 to 3** (morning 2: **7 to 11**). Morning 1: printed order. Morning 2: coin. **Every film starts with the ruler upright beside a front wheel, 3 seconds.** | Loosens the next lane 20 cm deep and smooths it. |
 | 1:50 | 1:55 | Break, shade, drink. | **Only morning 2:** sticks on, cart 3 kg: 1 big, 2 small bottles. Morning 1: stays 5 kg. |
 | **2:00** | | **Rounds 4 to 6.** | the same |
 | | **2:10** | **Ribs, 5 pairs** (`RIB_RING.pdf`, part 3). Changes the rings, measures. | Turns the wheels with the sticks. |

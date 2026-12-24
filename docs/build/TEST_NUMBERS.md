@@ -30,7 +30,7 @@ Made by `docs/build/test_same_numbers.py` from its list. **Change nothing here b
 | Drill test, no: still under | **1 cm** | BITE_TEST.md, DRILL_ENDS_TEST.pdf, PLAN_NO.md, THREE_DOORS.pdf |
 | Drill test, turns by hand at most | **40 turns** | BITE_TEST.md, TODAY.md, TODAY.pdf, DRILL_ENDS_TEST.pdf, PLAN_NO.md, THREE_DOORS.pdf |
 | The same with the motor | **40 seconds** | T1_drill_bite.md, T1_drill_bite.pdf, enter_words.js, enter_app.js, TEST_PLAN.md, KEDGE_round10_run_sheet.pdf |
-| Push the dart can give one drill, tested first | **150 g** | BITE_TEST.md, TODAY.md, DRILL_ENDS_TEST.pdf, PLAN_YES.md |
+| First push on one drill by hand, more than the dart has at the start | **150 g** | BITE_TEST.md, TODAY.md, DRILL_ENDS_TEST.pdf, PLAN_YES.md |
 | Black dart past 2 cm: moist garden soil, lawns, all the way in (one sentence, the same words) | **10 / 30 / 4 / 11 / 0 / 1 of 100** | README.md, testkit/README.md, AGAINST.md, KNOW_YOUR_MACHINE.md, HARDNESS.md, WHAT_THE_TESTS_MUST_ANSWER.md, WHAT_IS_IT_FOR.md, WHICH_SUM_WINS.md, LEG_OUT_PROGRAM.md |
 | The first two sums alone, settled moist garden soil | **9 / 21 of 100** | WHAT_MAKES_A_YES.md, LEG_OUT_PROGRAM.md, HOW_WE_WORKED.md |
 | Black dart past 2 cm in a freshly dug bed | **31 / 71 of 100** | README.md, testkit/README.md, AGAINST.md, HARDNESS.md |

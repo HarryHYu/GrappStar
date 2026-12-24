@@ -16,7 +16,7 @@ def main(O, R):
         if ask: say("FIVE_SIZES is not complete:", *ask, sep="\n - "); return 1
         for n, g, k, lim in gaps(m, F):
             if g >= .10: say(f"  good      {n}: {g:.2f} mm free on each side"); continue
-            need = (F[k] if k else .30)+(.10-g); t = f"{n}: " + (f"still {-g:.2f} mm a side too wide, it does not go in" if g < -.004 else f"only {max(g, 0):.2f} mm free on each side, " + ("it does not go in by hand" if g < .03 else "it will need filing"))
+            need = (F[k] if k else .30)+(.10-g); t = f"{n}: " + (f"still {-g:.2f} mm a side too wide, it does not go in" if g < -.004 else f"only {abs(max(g, 0)):.2f} mm free on each side, " + ("it does not go in by hand" if g < .03 else "it will need filing"))
             fix = "" if not k else f" Change: {k} from {F[k]:.2f} to {need:.2f}, then the chain again." if need <= lim else f" {k} may not go over {lim:.2f} (it would need {need:.2f}): the printer must get better first."
             if k is None: fix = " No number in the table for it: ask the dart session."
             (bad if g < .03 else warn).append(t); say(f"  {'STOP' if g < .03 else 'look':9s} {t}.{fix}")

@@ -110,7 +110,7 @@ def find(text, n=3):
         if Q_: p += 2.5 * max(sum(best(w, Q) for w in s) / max(len(s), len(Q)) for s in S if s)
         if p and r["id"].startswith("danger") and any(best(q, W) >= .7 for q in Q): p *= 1.15
         out.append((p, -k, r))
-    if not first and re.search(r"\b(bleed\w*|blood|burnt? my|burned my|(my|his|her|the|their) eyes?|(my|his|her) (foot|toe|hand|thumb|finger) (is|hurts)|hurts)\b", text.lower()): out = [(p + 99 if r["id"] == "danger_hurt" else p, k, r) for p, k, r in out]          # somebody is hurt: that comes first, whatever else is said
+    if not first and re.search(r"\b(bleed\w*|blood|burnt? my|burned my|(my|his|her|the|their) eyes?|(my|his|her) (foot|toe|hand|thumb|finger) (hurts|is (?!fine|ok|better)|has a hole|got cut)|hurts)\b", text.lower()): out = [(p + 99 if r["id"] == "danger_hurt" else p, k, r) for p, k, r in out]          # somebody is hurt: that comes first, whatever else is said
     o = [(p, r) for p, _, r in sorted(out, key=lambda x: x[:2], reverse=True) if p > .8]
     if first and first["id"].startswith("first_") and first["id"] != "first_page4": return [(99, first)]          # two or three words: the others would only match by chance
     return ([(99, first)] + [x for x in o if x[1] is not first] if first else o)[:n]          # word for word as in the table

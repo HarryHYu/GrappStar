@@ -1,6 +1,10 @@
 """Other words for the faults, as people type them. Used only by the search box.
 Key: the page a fault leads to, or (words of the button, page) when one page has several buttons. One entry = one thing somebody types."""
 WORDS = {
+    # five sheets of 24 December
+    "one_h": ["only one hour", "adult has just an hour", "one hour in the garden", "short garden test"], "pr_a": ["pushed too hard", "was it my hand", "did i press too much", "how hard did i push"],
+    "sh_h": ["friend wants to hold it", "show the dart", "can i hand it round", "teacher wants to touch it", "little brother wants to play with it"], "lt_h": ["leg test on the table", "does it fall on its belly", "does the leg work without a motor", "tip over test"],
+    "ft_n": ["volts drop to zero at once", "number fell when i plugged in"], "ft_p": ["popped when i plugged it in", "bang when the power came on"], "ft_w": ["board gets hot after plugging in"], "ft_k": ["no kedge wifi after plugging in"],
     # late start
     "m_late": ["starting late", "started late", "only two days left", "not much time", "what can i still do", "is it too late", "begin in january", "no time left"], "la_print": ["printer broken", "my printer is dead", "cant print anything"], "la_adult": ["no adult in the morning", "parents work in the morning"], "la_plans": ["no cable plans", "byda didnt answer"], "la_two": ["only two mornings"],
     # danger

@@ -205,7 +205,7 @@ const contrast = p => p.evaluate(() => { const L = c => { const v = c.match(/[\d
   });
   // the help: every fault, every answer
   parts.push(async () => {
-  { const p = await open(320, 'dark', T0); await p.click('#broke'); const G = await p.$$eval('.faults button', L => L.map(e => e.dataset.go)); ok(G.length == 19, 'faults: ' + G.length); let seen = new Set();
+  { const p = await open(320, 'dark', T0); await p.click('#broke'); const G = await p.$$eval('.faults button', L => L.map(e => e.dataset.go)); ok(G.length == 20, 'faults: ' + G.length); let seen = new Set();
     for (const g of G) { const Q = [[]], did = new Set(); while (Q.length) { const w = Q.pop(); await p.click('#broke'); await p.click(`[data-go="${g}"]`); for (const j of w) await p.locator('#walk .card button').nth(j).click(); if (!await p.locator('#walk .card').count()) continue; const id = await p.getAttribute('#walk .card', 'data-page'); if (did.has(id)) continue; did.add(id); seen.add(id); ok(await wide(p) <= 0, 'help ' + id + ' too wide');
         const L = await p.$$eval('#walk .card button', B => B.map(e => e.textContent)); L.forEach((t, j) => { if (t != 'Back' && !(j == 0 && /^(Good|Understood|Written)/.test(t))) Q.push([...w, j]) }) } }
     ok(seen.size >= 40, 'help pages seen: ' + seen.size); if (dir) { await p.click('#broke'); await p.click('[data-go="sp_t1"]'); await p.screenshot({ path: dir + '/help.png' }) } console.log(seen.size + ' help pages seen'); await p.context().close() }

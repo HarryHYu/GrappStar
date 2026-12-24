@@ -1,4 +1,4 @@
-# KEDGE dart firmware v5.0 (dart v37, also runs v35 and v36)
+# KEDGE dart firmware v5.1 (dart v37, also runs v35 and v36)
 
 This is the program for the small computer in the dart (a Seeed XIAO ESP32S3, the thumbnail-sized board with the USB-C
 socket). After landing it turns the dart onto its belly if needed, drills it in, holds, lets go again when asked, records
@@ -29,7 +29,7 @@ the flight, and takes commands over WiFi.
 
 | Do | You should see | If not |
 |---|---|---|
-| Tools > Serial Monitor, 115200 baud, "No line ending", tap R | `KEDGE v5.0 (v37) ready. 1/! pods down/up  2/@ leg out/back  3/# drills in/out` | wrong port, or not 115200 |
+| Tools > Serial Monitor, 115200 baud, "No line ending", tap R | `KEDGE v5.1 (v37) ready. 1/! pods down/up  2/@ leg out/back  3/# drills in/out` | wrong port, or not 115200 |
 | type `z`, Enter | bare board: `0 device(s). Expect ...`. Wired dart: `I2C device at 0x40` (current sensor) and `0x4a` or `0x4b` (tilt sensor) | plug and USB out, check wires 25 to 32 |
 | type `b`, Enter (wired dart) | roll, pitch and about `1.00 g` when still | as above |
 | type `4`, Enter | `refused: no foot on this dart` | |
@@ -127,6 +127,9 @@ refuses to compile, on purpose).
   waits up to 4 s for a silent tilt sensor before it decides.
 - **Power on with the leg and the pods folded** (drive them to stall toward fold with `@` and `!` before loading the
   dart). The firmware counts their travel from power-on to tell a jam from the fold stop.
+
+A step that was started over WiFi stops when the dart has heard nothing for 3 seconds (motors off, leg and arms stay as
+they are), says in which step when the link is back, and goes on only at AUTO or RELEASE. So keep the page open meanwhile.
 
 ## Leg out in front (v5.0, a switch, off)
 

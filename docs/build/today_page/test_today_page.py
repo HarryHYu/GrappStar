@@ -37,7 +37,7 @@ def test_a_print_with_new_pieces_takes_the_newer_file():
 def test_every_job_says_take_stop_write_and_a_pull_has_its_adult():
     for t in [D["drill"], *D["tasks"]]:
         assert t["take"] and t["do"] and t["stop"] and t["put"], t["id"]
-        if t["id"] in ("garden1", "garden2", "sand1", "screw", "oneleg"): assert t["gate"] and t["alone"], t["id"] + " without its adult"
+        if t["id"] in ("garden1", "garden2", "sand1", "screw", "oneleg", "onehour"): assert t["gate"] and t["alone"], t["id"] + " without its adult"
 def test_a_copy_online_has_no_dead_link(tmp_path):
     import subprocess
     out = tmp_path / "x.html"; subprocess.run([sys.executable, H + "/make.py", "--base", "https://example.org/r", str(out)], check=True, capture_output=True)

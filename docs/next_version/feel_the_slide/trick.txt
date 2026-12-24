@@ -1,0 +1,9 @@
+Current of both drills in a short turn forward, mA, middle value (10 to 90 of 100). Alarm line: 1 of 100 darts that hold cross it
+ground              holds, not turned before   holds, turned 5 times before              slides   slides caught, line fits the 1st / the 2nd
+dry sand                    235 (192 to 288)               230 (188 to 282)    230 (187 to 284)                                 2 / 1 of 100
+damp sand                   322 (263 to 399)               295 (238 to 367)    296 (238 to 366)                                 7 / 1 of 100
+dug bed                     366 (296 to 461)               329 (262 to 417)    329 (264 to 415)                                 9 / 1 of 100
+settled loam                700 (580 to 700)               640 (458 to 700)    640 (466 to 700)                                29 / 1 of 100
+
+The shortest turn that gives an answer: 0.45 s = 0.53 turns = 6 mm of thread (12 mm a turn). A quarter turn is over before the program looks.
+One such turn every 3 s in a pull of 60 s: 10 turns in a hole that is 4 threads deep, with arms that cannot go deeper: the thread cuts its own soil loose.

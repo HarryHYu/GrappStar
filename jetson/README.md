@@ -95,14 +95,15 @@ On the Jetson:
 
 ```bash
 cd ~
-GIT_LFS_SKIP_SMUDGE=1 git clone <address of this project> GrappStar
+git clone -b dart-v1 --depth 1 --filter=blob:none --sparse <address of this project> GrappStar
 cd GrappStar
-git checkout dart-v1
+git sparse-checkout set jetson jetson_smart firmware
 cd jetson
 ```
 
-- `GIT_LFS_SKIP_SMUDGE=1` skips the big caliper photo PDF (145 MB). The Jetson does not need it.
-- To update later: `cd ~/GrappStar && git pull`.
+- **`-b dart-v1` must stand there.** The project's front page on GitHub (branch `main`) is an old one without `jetson_smart`.
+- This is a small copy, about 25 MB: only the three folders the Jetson needs. The whole project has several GB.
+- To update later: `cd ~/GrappStar && git pull origin dart-v1`. This works on an old copy of `main` too, but then it loads several GB.
 
 ## 2. Install
 

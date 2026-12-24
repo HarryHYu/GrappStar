@@ -278,17 +278,17 @@ python3 setup/check_env.py                     # lists WiFi links, KEDGE signal,
 
 ```bash
 cd ~
-GIT_LFS_SKIP_SMUDGE=1 git clone <repository URL> GrappStar
+git clone -b dart-v1 --depth 1 --filter=blob:none --sparse <repository URL> GrappStar
 cd GrappStar
-git checkout dart-v1
+git sparse-checkout set jetson jetson_smart firmware
 cd jetson
 ```
 
 - `<repository URL>` is the GrappStar GitHub repository address, the same one the Mac uses (on the Mac:
   `git remote get-url origin` inside your checkout). A private repository asks for your GitHub user name and a
   personal access token as the password.
-- `GIT_LFS_SKIP_SMUDGE=1` skips the large photo and CAD files the Jetson does not need.
-- `dart-v1` is the branch this guide was written against. Use `main` once the work is merged there.
+- **`-b dart-v1` must stand there.** The project's front page on GitHub (branch `main`) is an old one without `jetson_smart`.
+- This is a small copy, about 25 MB: only the three folders the Jetson needs. The whole project has several GB.
 
 ### 6.2 Install
 
@@ -576,14 +576,14 @@ on the Mac) and delete old folders now and then (`df -h /` shows free space).
 sudo systemctl stop grappstar         # only if the service is installed
 cd ~/GrappStar
 git status                            # must say "nothing to commit"; see below if not
-git pull
+git pull origin dart-v1
 cd jetson
 bash setup/install.sh --no-apt        # only if requirements.txt or setup/ changed (safe to run anyway)
 python3 -m grappstar selftest         # quick check
 sudo systemctl start grappstar        # or: python3 -m grappstar serve
 ```
 
-- The Jetson needs internet for `git pull`: switch to home WiFi or Ethernet first (section 5.1).
+- The Jetson needs internet for `git pull origin dart-v1`: switch to home WiFi or Ethernet first (section 5.1).
 - `settings.json`, `calib/` files you made (`calib/*.local.json`), and `runs/` are not touched by a pull.
   `settings.json` and `runs/` are in `.gitignore`.
 - If `git status` lists files you changed on the Jetson by accident, `git stash` puts them aside before the pull.

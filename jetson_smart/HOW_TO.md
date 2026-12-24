@@ -6,7 +6,7 @@ Only the Jetson, its monitor and the webcam. Type each box, then press Enter. It
 
 ```bash
 cd ~/GrappStar
-git pull
+git pull origin dart-v1
 ls jetson_smart/start.py
 ```
 

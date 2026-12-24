@@ -8,7 +8,7 @@ No soldering, no launcher, no battery, no dart. The program **pretends** that th
 
 ```bash
 cd ~/GrappStar
-git pull
+git pull origin dart-v1
 cd jetson_smart
 ```
 

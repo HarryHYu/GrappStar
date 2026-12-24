@@ -69,6 +69,8 @@ Keep `KOV_FIT` set in the same window for all steps. Minutes with two chains sid
 
 **Did the sizes really arrive?** `python3 -c "import json; print(json.load(open('kedge/out39/parts.json'))['P']['FIT'])"` must show your numbers. The covers must be 26.30 minus twice `cover_side` wide.
 
+**Look at one strength number yourself:** in `phys39/calc37.json` under "leg drive chain", link "4 cheek ring", `SF_70pc`: 1.61 in the drawing, 1.6 with a normal printer. Under 1.4: ask the dart session before anything is printed. No step stops for it. It falls when `leg_hex` grows.
+
 **These lines are not faults:** the known ceiling warning in one arm's motor tube; the note about wire 9; `divide by zero` from trimesh; "nose first False" at 4.24 m/s.
 
 ## 4. What the rehearsal gave
@@ -84,7 +86,7 @@ Keep `KOV_FIT` set in the same window for all steps. Minutes with two chains sid
 | Righting, version 0.14.0 | 170 of 170 | 170 of 170 |
 | Print files | closed meshes, opened in Bambu Studio | the same |
 | Weight | 252.4 g (was 252.5) | 252.1 g |
-| Strength | the leg's piece turns a little more in its hole; nothing else over 4 % | still being calculated on 24 December, 03:00 |
+| Strength | the leg's piece turns a little more in its hole; nothing else over 4 % | **the leg gets weaker at its hole:** safety 1.23 instead of 1.61 with 70 % of the load on one side (1.72 instead of 2.26 with equal load). The piece turns 12 degrees in its hole instead of 5. Hinge caps: 9 mm3 thinner than 1.2 mm, was 0. **The chain still ends green** |
 | Picture book, screws | word for word the same: 5 screws, 7 inserts, 2 nuts, 4 paperclips | the same |
 
 **Green does not mean it fits.** The checks look at the drawing. They were green for the fat printer too, whose tray would jam. Only the sum in step 1 knows the printer.

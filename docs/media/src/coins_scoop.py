@@ -92,7 +92,7 @@ def tape_mat():
 
 
 def tape_edge():
-    n = N("tape_edge"); gl = n.bsdf(base=(0.95, 0.97, 1.0, 1), rough=0.2, spec=1.0, alpha=0.26); return n.finish(gl)
+    n = N("tape_edge"); gl = n.bsdf(base=(0.95, 0.97, 1.0, 1), rough=0.2, spec=1.0, alpha=0.13); return n.finish(gl)
 
 
 def tape(name, F, stacks, a, b, width, vmin=8.0, step=0.6):
@@ -110,7 +110,7 @@ def tape(name, F, stacks, a, b, width, vmin=8.0, step=0.6):
     edge = tape_edge(); g = V.reshape(ni, nj, 3)
     for k, (line, on) in enumerate([(g[:, 0], keep[:, 0]), (g[:, -1], keep[:, -1]), (g[0], keep[0]), (g[-1], keep[-1])]):
         pts = line[on]
-        if len(pts) > 3: v_, f_ = D.tube(pts + [0, 0, 0.02], 0.16, 6); D.obj(f"{name}_edge{k}", D.mesh("edge", v_ * MM, [list(q) for q in f_], [edge], smooth=60.0), "ENV")
+        if len(pts) > 3: v_, f_ = D.tube(pts + [0, 0, 0.02], 0.09, 6); D.obj(f"{name}_edge{k}", D.mesh("edge", v_ * MM, [list(q) for q in f_], [edge], smooth=60.0), "ENV")
 
 
 # ------------------------------------------------------------------------------------------------ the things beside it
@@ -203,6 +203,8 @@ def main():
                 n = len(T_[a].overlap(T_[b]))
                 if n: print("overlap:", a, b, n)
         print("checked", keys)
+    if "border" in OPT:                                          # only this part (x0,x1,y0,y1 from the lower left), the rest stays empty
+        r = bpy.context.scene.render; r.use_border = True; r.use_crop_to_border = False; r.border_min_x, r.border_max_x, r.border_min_y, r.border_max_y = [float(x) for x in OPT["border"].split(",")]
     R.render(out)
 
 

@@ -184,7 +184,7 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | When do the locking pins come out? (Sand day: what happens?) | `ss_pin` |
 | The scale is at its stop number (Sand day: what happens?) | `ss_max` |
 | The big cart tips forward (Sand day: what happens?) | `ss_tip` |
-| The scoop only slides on the sand (Sand day: what happens?) | `ss_sl` |
+| The scoop does not bite, it slides on the sand (Sand day: what happens?) | `ss_sl` |
 | Bambu Studio asks what to do with the file (Printing: what happens?) | `sr_open` |
 | The first layer does not stick (Printing: what happens?) | `sr_lay` |
 | The thin rim lifts from the plate (Printing: what happens?) | `rp_rim` |
@@ -1500,7 +1500,7 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | docs/next_version/drill_bite/BITE_TEST.md:39 | Never push harder than 1 kg. Not where cables or pipes lie. |
 |  |  | docs/next_version/drill_bite/BITE_TEST.md:15 | turn slowly, always with the same push, **up to 40 turns** |
 | `gbt1` | Answer: Yes: the drill pulls itself in | docs/report/after_the_drill_test/PLAN_YES.md:5 | **This is your plan if** at **150 g on ordinary ground** at least 2 of 3 tries were a yes |
-| `gbt2` | Answer: Half: the thread works, the push is missing | docs/report/after_the_drill_test/PLAN_HALF.md:18 | The thread works, the push is missing. At the start the dart can give about 50 g on each drill, with its leg out in front (calculated). |
+| `gbt2` | Answer: Half: the thread works, the push is missing | docs/report/after_the_drill_test/PLAN_HALF.md:18 | The thread works, the push is missing. At the start the dart gives each drill about 25 g today, about 50 g at best, with its leg out in front (calculated). |
 |  |  | docs/report/after_the_drill_test/PLAN_HALF.md:33 | **four drill ends:** `DRILL_ENDS_1_with_knob_PLA.3mf` |
 | `gbt3` | Answer: No: do not believe it yet | docs/report/after_the_drill_test/PLAN_NO.md:11 | right way round (two dents: right, one dent: left)? Point not broken? Then the other drill, in a second place. |
 |  |  | docs/report/after_the_drill_test/PLAN_NO.md:7 | **So the dart as it is cannot anchor here.** |
@@ -1624,7 +1624,7 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `sp_o2n` | Answer: Perhaps our sums are wrong. That is a good result | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:3 | Proving them wrong is a good result too. |
 |  |  | docs/next_version/test_days/GARDEN_DAY.md:74 | Never leave a pull out because its number looks odd. |
 |  |  | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:122 | Do not change the prediction afterwards. |
-|  |  | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:124 | Fewer than 5 rounds: no verdict. |
+|  |  | docs/next_version/test_days/GARDEN_DAY.md:7 | after 12 rounds the program works out |
 | `sp_wh` | Answer: Cord slack. This piece is finished | docs/safety/SMALL_TESTS_CARD.md:46 | **White plastic, a crack, a fraying cord, a strange sound:** cord slack, write down the kilos. |
 |  |  | docs/next_version/test_days/GARDEN_DAY.md:72 | when a piece breaks and no spare is left |
 |  |  | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:18 | There you **stop pulling**. |
@@ -1700,8 +1700,12 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `ss_tip` | Answer: Stop the pull. Is it dug in deep enough? | docs/next_version/test_cart/BUILD_SHEET.pdf page 1 | on hard ground at 3.5 kg (2 kg cart), 5.5 (3 kg), 9 (5 kg). The 2 kg cart in sand: 6 kg. |
 |  |  | docs/next_version/test_cart/BUILD_SHEET.pdf page 1 | Tie the cord into the hole under the front edge. Pull level. |
 |  |  | docs/next_version/which_ground/SAND_DAY.pdf page 1 | or when the rear wheels lift |
-| `ss_sl` | Answer: It slides: write 0. That is a result | docs/next_version/test_days/SAND_DAY_PLAN.md:45 | It only slides: 0. |
-|  |  | docs/next_version/test_days/SAND_DAY_PLAN.md:14 | pull threads and blobs off the front edges, no filing. As thick as three sheets of paper? Tape on coins: 10 g near the nose, 5 g on each side of the line end. |
+| `ss_sl` | Answer: The scoop does not bite: look at four things | docs/next_version/scoop_tips/COINS.md:5 | **Tape 120 g of coins flat on top of the blade, 60 g on each side of the arm, in stacks of two, right against the bar at the rear edge. The same coins left and right.** |
+|  |  | docs/next_version/scoop_tips/COINS.md:38 | 4 g of difference do not matter, 10 g already do when all is bad, 20 g always. |
+|  |  | docs/next_version/scoop_tips/COINS.md:11 | **No tape and no coin at the two front edges.** |
+|  |  | docs/next_version/scoop_tips/COINS.md:12 | The 10 g near the nose and the 5 g on each side of the line end stay. |
+|  |  | docs/next_version/scoop_tips/COINS.md:52 | **So do not sharpen, take coins.** |
+|  |  | docs/next_version/test_days/SAND_DAY_PLAN.md:45 | It only slides: 0. |
 |  |  | docs/next_version/test_days/SAND_DAY_PLAN.md:52 | Never drop or throw the scoop |
 | `sr_open` | Answer: Choose Open as project | base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf page 1 | Never "Import geometry only": that throws the settings away. |
 |  |  | base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf page 1 | Do not press Arrange or Auto orient, do not sync the filaments. |

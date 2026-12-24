@@ -40,27 +40,45 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          # whole folders, and of all others the small text files: a paper may read any of them
           sparse-checkout: |
-            base/cad
-            base/out/d51/physics
-            base/print_sets
-            base/spec
-            base/stages
-            base/tools
-            docs/build
-            docs/learn
-            docs/next_version
-            docs/report
-            docs/rover
-            docs/safety
-            docs/student
-            firmware
-            jetson/grappstar
-            kedge/pack_v37
-            kedge/pack_v38
-            kedge/pack_v39
-            kedge/phys37
-            testkit
+            /*
+            !/*/
+            /base/*
+            !/base/*/
+            /base/out/*
+            !/base/out/*/
+            /base/out/d51/*
+            !/base/out/d51/*/
+            /docs/*
+            !/docs/*/
+            /kedge/*
+            !/kedge/*/
+            /base/cad/
+            /base/out/d51/physics/
+            /base/print_sets/
+            /base/spec/
+            /base/stages/
+            /base/tools/
+            /docs/build/
+            /docs/learn/
+            /docs/next_version/
+            /docs/report/
+            /docs/rover/
+            /docs/safety/
+            /docs/student/
+            /firmware/
+            /kedge/pack_v37/
+            /kedge/pack_v38/
+            /kedge/pack_v39/
+            /kedge/phys37/
+            /testkit/
+            /jetson/
+            /docs/**/*.csv
+            /docs/**/*.json
+            *.md
+            *.py
+          sparse-checkout-cone-mode: false
           persist-credentials: false
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:

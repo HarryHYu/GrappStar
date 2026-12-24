@@ -139,8 +139,9 @@ def test_time_and_weight_of_every_plate():
                 bad.append((f, stem, h, mi, g))
     assert seen >= 25 and not bad, (seen, bad)
     t = text("docs/build/TODAY_2.pdf")
-    r = ready["1_launcher_by_hand_PLA_1_of_7_with_brim.3mf"]
-    assert hm(r["time_h"]) in t and f"{r['grams']:.0f} g" in t
+    for p in ("1a_winch_turning_parts", "1b_winch_frame_and_crank"):
+        r = ready[f"1_launcher_by_hand_PLA_{p}.3mf"]
+        assert hm(r["time_h"]) in t and f"{r['grams']:.0f} g" in t
 
 
 # (what, pattern with the numbers in brackets, how many sheets must say it). All sheets have to say the same.
@@ -158,7 +159,7 @@ SAME = [
     ("longest time it may stay drawn", r"(?:drawn for more|never longer|drawn longer) than (\d+) minutes", 3),
     ("the brake test", r"(?:launcher, for|Brake test,|The) (\d+)[ -]minutes?(?: brake)?(?: test)?\b", 2),
     ("pull limit of the plastic dart", r"(?:no more than|with|up to|never over|at) (\d) kg(?: at most|\.? \(?(?:on(?! ordinary)|Enough))", 2),
-    ("scale for three springs", r"(\d\.\d) kg (?:or more(?! = the scoop)|on the scale: two)", 2),
+    ("scale for three springs", r"(\d\.\d) kg (?:or more, or the three pieces|on the scale: two)", 2),
     ("stick, how deep", r"(\d{3}) mm deep", 1),
     ("stick, how thick", r"round (?:wooden )?stick,? (?:best )?(\d\d) mm thick", 2),
     ("jog that frees the drum", r"(?:\"ms\":|forward )(\d{3})(?: ms|\})", 2),
@@ -284,7 +285,7 @@ def test_sheet_numbers_on_today_and_the_covers():
     c = {s["folder"][0]: " ".join([s["goal"], s["not_yet"], s.get("more", ""), *s["when"]]) for s in MS.SETS}
     top = {f[0]: f[3] for s in MS.SETS for f in s["files"] if len(f) > 3}
     card, bat, emer = n("1", "Small_tests_card_read_before_you_pull"), n("4", "Battery_card"), n("4", "Emergency_card")
-    says = [(t, [f"First read sheet {card}, the safety card, and sign sheet {n('1', 'Sign_this_before_the_drill_test')}.", f"Sheets {n('1', 'Does_one_drill_bite')} and {n('1', 'Pull_it_before_you_take_it_out')}.", f"(sheet {n('1', 'Tonight_print_this')})", f"sheet {n('1', 'Small_screw_for_a_free_hour')}, is for a free hour",
+    says = [(t, [f"First read sheet {card}, the safety card, and sign sheet {n('1', 'Sign_this_before_the_drill_test')}.", f"Sheets {n('1', 'Does_one_drill_bite')} and {n('1', 'Pull_it_before_you_take_it_out')}.", f"(sheet {n('1', 'Print_this_first')})", f"sheet {n('1', 'Small_screw_for_a_free_hour')}, is for a free hour",
                  f"sheets {n('1', 'For_a_parent')} and {n('1', 'For_an_adult_letter_to_the_police')}.", "The launcher waits: envelope 3", "Envelope 2 says how it goes on"]),
             (c["1"], [f"Today: sheets 2 to {n('1', 'Photos_of_the_wiper_motor')}.", f"sheets {n('1', 'For_a_parent')} and {n('1', 'For_an_adult_letter_to_the_police')}."]),
             (c["2"], [f"envelope 1, sheet {n('1', 'Does_one_drill_bite')})", "sheet 2, 3 or 4", f"(sheet {n('2', 'Four_new_drill_ends')})", f"in a tin (sheet {n('2', 'Salt_test_before_the_big_scoop')})", f"(envelope 1, sheet {card})"]),
@@ -358,7 +359,7 @@ def test_the_page_for_a_parent_says_what_the_papers_say():
         assert w in t, w
     assert "Up to 8.5 J: over 100 times" in risk and "20 m long and 10 m wide" in zone
     ready = json.load(open(R("base/print_sets/ready/ready.json"), encoding="utf-8"))
-    h = sum(q["time_h"] for f, q in ready.items() if f.startswith("1_launcher_by_hand") or f.startswith("2_launcher_soft"))
+    h = sum(q["time_h"] for f, q in ready.items() if f.startswith(("1_launcher_by_hand", "2_launcher_soft")) and q.get("folder", ".") == ".")          # the long plates hold the same parts once more
     assert f"{h:.0f} hours of printing" in t, h
 
 
@@ -368,7 +369,7 @@ def test_the_launcher_starts_with_the_small_print():
     f = json.load(open(R("base/print_sets/ready/ready.json"), encoding="utf-8"))["0_try_the_keys_first_PLA_with_brim.3mf"]
     for n in (t, text("docs/build/START_HERE.md"), b1, text("base/print_sets/TRY_THE_KEYS_FIRST.pdf")):
         assert f"{10 * round(f['time_h'] * 6)} minutes" in n and f"{f['grams']:.0f} g" in n and "0_try_the_keys_first" in n
-    assert t.index("0_try_the_keys_first") < t.index("1_launcher_by_hand_PLA_1_of_7") and "two small keys" in t and "two small keys" in b1
+    assert t.index("0_try_the_keys_first") < t.index("1_launcher_by_hand_PLA_1a_winch_turning_parts") and "two small keys" in t and "two small keys" in b1
     for w in ("the two small keys", "20 good shots", "Never let go of the crank", "5 kg before you use one spring, 10 kg before two, 15 kg before three", "the police have answered in writing"):
         assert w in b3, w
     hand = text("docs/safety/TEST_DAY_CARD_HAND.pdf")

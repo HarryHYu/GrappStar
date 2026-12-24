@@ -7,7 +7,7 @@ import numpy as np
 H = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(H, "../../../..")); sys.path.insert(0, ROOT + "/base")
 from tools import ready_to_print as R
 NV, RD = "docs/next_version/", "base/print_sets/ready/"
-D11 = os.environ.get("DART11", "kedge/pack_v39/print_now")          # until helper/dart11 is merged: a folder with its two files
+D11 = os.environ.get("DART11", "kedge/pack_v39/print_now/ready")
 FILES = [NV + "anchor_tests/GARDEN_PULL_TEST_plate_PLA.3mf", NV + "anchor_tests/do_not_print/LONG_SCREW_TEST_plate_PLA.3mf", NV + "set_before/set_before_1_by_hand_PLA.3mf", NV + "set_before/set_before_1b_long_point_PLA.3mf",
          NV + "set_before/set_before_2_slide_PLA.3mf", NV + "one_scoop/quick_scoop_PLA.3mf", NV + "one_scoop/middle_scoop_PLA.3mf", NV + "drill_bite/plate/DRILL_ENDS_1_with_knob_PLA.3mf",
          NV + "drill_bite/plate/DRILL_ENDS_2_real_hub_PLA.3mf", NV + "faster_print/black/FIRST_BLACK_PIECE_PPACF_with_brim.3mf", "base/stages/0_measuring_card/measuring_card.3mf",
@@ -16,7 +16,8 @@ FILES = [NV + "anchor_tests/GARDEN_PULL_TEST_plate_PLA.3mf", NV + "anchor_tests/
         + [RD + "2_launcher_soft_parts_TPU.3mf"] + [RD + f"3_launcher_motor_side_PLA_{i}_of_4_with_brim.3mf" for i in range(1, 5)] + [RD + "4_launcher_after_motor_photos_PLA.3mf", RD + "5_launcher_strong_parts_PPACF_with_brim.3mf", RD + "6_motor_strong_parts_PPACF.3mf"] \
         + [NV + f for f in ("test_cart/cart_1_deck_PLA.3mf", "test_cart/cart_2_wheels_PLA.3mf", "wheel_test/table_plate_common_PLA.3mf", "table_test/table_test_plate_PLA.3mf", "moon_mars/table_test/TABLE_TEST_plate_PLA.3mf",
                              "drill_bite/guide/DRILL_GUIDE_PLA.3mf", "winch_rescue/winch_rescue_PLA.3mf", "drop_test/DROP_TEST_plate_PLA.3mf", "tests/WEEKEND_TEST_all_parts_PLA.3mf")]
-path = lambda f: f if os.path.isabs(f) else os.path.join(ROOT, f)
+def path(f):          # the long launcher plates moved into a folder of their own on 24 Dec 2026
+    g = f if os.path.isabs(f) else os.path.join(ROOT, f); h = os.path.join(os.path.dirname(g), "long_plates_only_if_you_want", os.path.basename(g)); return h if not os.path.exists(g) and os.path.exists(h) else g
 KEYS = ("printer_settings_id", "filament_settings_id", "layer_height", "wall_loops", "sparse_infill_density", "brim_type", "brim_width", "enable_support", "curr_bed_type")
 
 def inside(f):

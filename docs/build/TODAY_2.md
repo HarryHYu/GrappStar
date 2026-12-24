@@ -1,6 +1,6 @@
 # The launcher starts: 50 minutes first
 
-**When the printer is free, after the garden plate. A very small print. The winch, two big prints, waits until both competitions are handed in.**
+**Only when the police have answered in writing and both competitions are handed in. First a very small print, then the winch, two big ones.**
 
 Drill test said NO? Then not yet: read your plan, folder 2_AFTER_THE_DRILL_TEST. **Launcher files from before 24 December (evening) are wrong: throw them away.**
 
@@ -18,7 +18,7 @@ Then the sheet `Try_the_keys` with one steel bearing (47 mm wide, 20 mm hole). *
 
 Each one joins a steel bearing to its gear. Without it the gear does not turn along. One nose is wide, one is narrow: use the one that fits the slot. Tiny, so do not lose them.
 
-### 3. When the police have answered, and after both hand-ins: the winch
+### 3. All three good? Then the winch
 
 ![The nine parts of the first plate](today/first_plate.jpg)
 
@@ -40,6 +40,6 @@ Let the plate get cold. Take the sheet `The_winch_evening`: clean, build, try, f
 - [ ] All three good
 - [ ] Winch, both prints
 
-**Then stop.** Before both hand-ins only the keys, your hands stay with the tests. The winch and all other plates wait for the hand-ins **and for the written answer of the police.** No spring goes on before it, and an adult is there.
+**Then stop.** Nothing on this page is printed before both hand-ins **and the written answer of the police,** also not the keys. No spring goes on before BOOK_1 says so, and an adult is there.
 
 Times and weights are calculated. The pictures are drawn by a computer.

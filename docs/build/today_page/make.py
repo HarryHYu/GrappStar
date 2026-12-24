@@ -63,7 +63,7 @@ def prints():
             k = re.sub(r"^\d+[a-e]?_|\.3mf$", "", p["file"]); need(k in W, f"no words for the print {k}"); w = W[k]
             t_, say = (x.format(n=num[p["parts"]], both="", bearing="") if x else "" for x in (w[3], w[5])); say = say.replace(" Both files together .", "")
             need(re.sub(r"\s", "", t_[1:]) in re.sub(r"\s", "", subprocess.run(["pdftotext", "-raw", f"{R}/{FP}PRINT_THESE_NEXT.pdf", "-"], capture_output=True, text=True).stdout), f"the print page does not know: {t_}")
-            why = p["folder"].split("/")[-1].replace("_", " ")
+            why = " ".join(p["folder"].split("/")[1:] or [p["folder"]]).replace("_", " ")
             o.append(dict(id=k, tag=p["tag"], file=p["file"], path=FP + "print_these_next/" + (p["folder"] + "/" if p["folder"] else "") + p["file"], t=t_[0].upper() + t_[1:], say=say, min=p["minutes"], g=round(p["grams"]), pl={"PLA": "normal plastic (PLA)", "TPU": "soft plastic (TPU)"}.get(p["plastic"], "black plastic, dried first"),
                           wait=w[4].format(bearing=10) if w[4] and "police" in w[4] else why[:1].upper() + why[1:], dir=p["folder"], pic=shrink(Image.open(I[i + 1]), 300, 52)))
     return o

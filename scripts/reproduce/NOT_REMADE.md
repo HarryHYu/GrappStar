@@ -29,7 +29,7 @@ Made by scripts/reproduce/ledger.py. S and R marks: appendix D and E of the repo
 | 2. What others did | 60 60 | MEASURED by others: R1 (docs/report/paper/anchors_table.csv) | How that number was made / five level pulls: dragged 60 cm to bury it, then the highest force in up to 60 cm more / calculated pull at which the dart starts to move |
 | 2. What others did | 1974, | MEASURED OR WRITTEN by others: R4, R25 | A rocket thrown anchor that rights itself, so that an armoured vehicle can winch itself out: 1974, expired [R25]. |
 | 2. What others did | 120 | MEASURED OR WRITTEN by others: R4, R25 | A root-like device that pushes itself into the soil and holds about 120 N upward: 2025 [R4]. |
-| 3. How it is drawn to work, step | 24 | DRAWING: S3, S11, S37 | The motor turns forward and pulls a sled back against one to three springs, in 24 small steps. |
+| 3. How it is drawn to work, step | 24 | DRAWING: S3, S11, S37 | The motor should turn forward and pull a sled (the slider that carries the dart) back against one to three springs, in 24 small steps. |
 | 3. How it is drawn to work, step | 40 50 | A LIMIT chosen for the program or the test, see base/spec/D51.md and docs/safety | The program stops at 40 N and never allows more than 50 N. |
 | 4. The dart | 50 | DRAWING: S3, S11, S37 | They swing down by 50 degrees, and the tips point back toward the rover. |
 | 4. The dart | 75 | the slope, load or size put into the sum; the answer is checked | At 75 N each stop would take about 197 N. |

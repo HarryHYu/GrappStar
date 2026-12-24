@@ -70,7 +70,7 @@ def claims(F):
     def there():
         t = F.text(D + "hold_there/hold.txt").split("== settled loam")[1].split("\n==")[0]
         q = [re.search(rf"where the dart stops, {w}\s+sum: .*?holds ([\d.]+) .*?38 N in (\d+) %; with a firm top .*?38 N in (\d+) %", t).groups() for w in ("first", "second")]
-        return [f"the middle hold is only {float(q[0][0]):.0f} and {float(q[1][0]):.0f} N, and {q[0][1]} and {q[1][1]} of 100 soils hold 38 N", f"{float(q[0][0]):.0f} or {float(q[1][0]):.0f} N at the depth the drills reach, by two sums", f"{float(q[0][0]):.0f} or {float(q[1][0]):.0f} N at the depth reached"]
+        return [f"the middle hold is only {float(q[0][0]):.0f} and {float(q[1][0]):.0f} N, and {q[0][1]} and {q[1][1]} of 100 soils hold 38 N", f"{float(q[0][0]):.0f} or {float(q[1][0]):.0f} N (newtons; 10 N is about the weight of a litre of water) at the depth the drills reach, by two sums", f"{float(q[0][0]):.0f} or {float(q[1][0]):.0f} N at the depth reached"]
 
     def tips():
         t = F.json("docs/rover/sums/tipover.json"); q = {k: f"{t[f'{k}_300']['steps']['0'][0]:.0f}" for k in (3, 5, 10, 15)}

@@ -38,11 +38,11 @@ def ended(fn):
     return {s for s in re.findall(r"^#\s*ended:\s*(.+?)[\s,;]*$", open(fn, encoding="utf-8-sig").read().lower(), re.M) if s in SOILS}
 def whole_rounds(pulls):
     """(whole, spoiled, gap) for the pulls of ONE ground, rounds 1 to 40. Rounds are counted, not read off the highest number: a spoiled one is done again, and a second phone has only its own.
-    Whole: nothing in it broke or hit a stone, and the long screw and a stick were pulled (other pieces: two of them, or the only one there is). A pull that stopped at the limit counts. gap: so many rounds are missing before the first"""
+    Whole: nothing in it broke or hit a stone, and the long screw and a stick were pulled (other pieces: two of them, or the only one there is). A stick that is still being pulled (seen in one of the last four rounds) may not be missing either: a film that nobody has is a missing pull, a stick that broke for good is not. A pull that stopped at the limit counts. gap: so many rounds are missing before the first"""
     P = [p for p in pulls if p["piece"] in MAIN3]; K = {p["piece"] for p in P}; main = "long screw" in K and len(K) > 1; P = [p for p in (P if main else pulls) if p["round"] <= STEP1]
     if not P: return 0, 0, 0
-    R = {}; [R.setdefault(p["round"], {}).setdefault(p["piece"], []).append(p["end"] in ("out", "limit")) for p in P]; lost = [r for r, q in R.items() if not all(any(v) for v in q.values())]; need = min(2, len({p["piece"] for p in P}))
-    return sum(r not in lost and len(q) >= need and (not main or "long screw" in q) for r, q in R.items()), len(lost), max(min(R) - 1, 0)
+    R = {}; [R.setdefault(p["round"], {}).setdefault(p["piece"], []).append(p["end"] in ("out", "limit")) for p in P]; lost = [r for r, q in R.items() if not all(any(v) for v in q.values())]; need = min(2, len({p["piece"] for p in P})); going = {n for r in sorted(R)[-4:] for n in R[r] if main}
+    return sum(r not in lost and len(q) >= need and (not main or "long screw" in q and going <= set(q)) for r, q in R.items()), len(lost), max(min(R) - 1, 0)
 def rounds_words(whole, planned=PLANNED, ended=False, spoiled=0, gap=0):
     """the one sentence before the planned number of whole rounds, the same on every page and in every program. Empty when the number is reached"""
     if whole >= planned: return ""

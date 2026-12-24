@@ -10,3 +10,5 @@
 | **Less load on the belly or the deep wheels** | **Unknown** | MEASURED by others: a [75 kg test rover](https://arxiv.org/pdf/2606.06790) that shifts load between its wheels climbed 20 degrees of wet sand where the same rover without it dug in. It has motors for that, and it was not stuck before. CALCULATED by us: with less load on the deep wheels the pull falls by a quarter to a third (the same page, 3.3) |
 
 What to do step by step, and the test for it: [OWN_WHEELS](../next_version/who_gets_stuck/own_wheels/OWN_WHEELS.md), sections 5 and 6. Wheels in to the axles is no job for programs: then a rope, a hand or a spade.
+
+**The first trick as a small program:** [free_with_programs](free_with_programs/README.md): notice slip, stop at once, creep back, give up in time. Tried on made up rovers only.

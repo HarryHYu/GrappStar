@@ -4,7 +4,7 @@ One guide from parts to first mission: print, wire, flash, calibrate, test. Ever
 wiring step starts with the battery unplugged.
 
 
-Built 2026-12-24 13:54 Sydney time from commit `657ed064`.
+Built 2026-12-24 14:02 Sydney time from commit `260ef032`.
 
 
 How to use it: read section 1 and 2 first, then work through the "Order of work" list in section 1. Where a section
@@ -66,7 +66,7 @@ Look at the table above first: it says when. All files in the folder `ready` ope
 
 **The dart's fit test was skipped.** That is fine for a plastic test build. If parts are too tight or too loose, write down which ones; the numbers are then changed before the strong plastic is printed. [`1_dart_fit_test_PLA.3mf`](../../kedge/pack_v37/1_dart_fit_test_PLA.3mf) (3 h 30) still shows the right gaps if you want them sooner.
 
-**The dart's drills can catch.** New on 23 December: on the way out a drill's thread can touch the body's rear corner. File both corners to a slope before you try the arms, the cleaning sheet shows where. The next version has this slope in its drawing, longer drills and a coarser thread. It passed all checks on 23 December and waits for your five measurements, which set its gaps. So **do not print the strong black dart yet**, and never put the new drills on the first plastic body: they only fit the new one.
+**The dart's drills can catch.** New on 23 December: on the way out a drill's thread can touch the body's rear corner. File both corners to a slope before you try the arms, the cleaning sheet shows where. The next version has this slope in its drawing, longer drills and a coarser thread. It passed all checks on 23 December and waits for your three photos of the dart evening, which decide its gaps. So **do not print the strong black dart yet**, and never put the new drills on the first plastic body: they only fit the new one.
 
 **Settings for the big dart plate.** Tree supports, *on build plate only*, and an 8 mm brim on six parts: the frame, both covers, the leg and the two drills (orange in the picture of the file).
 In Bambu Studio: click these six parts with Ctrl (Mac: Cmd) held, then Others, Brim type "Outer brim only", width 8. Do not press "arrange": everything is already in its place.
@@ -94,7 +94,7 @@ tube and the groove round it (the paperclip runs there). Trim the brim of both c
 
 ### 3. Not yet
 
-- No strong plastic (PPA-CF) for the big parts before the plain ones fit. The first black print is one small piece of 44 minutes, after drying the roll for 12 hours: [the page about the black plastic](../next_version/faster_print/BLACK_PLASTIC.pdf). The strong black dart waits for the five measurements and for round 11.
+- No strong plastic (PPA-CF) for the big parts before the plain ones fit. The first black print is one small piece of 44 minutes, after drying the roll for 12 hours: [the page about the black plastic](../next_version/faster_print/BLACK_PLASTIC.pdf). The strong black dart waits for your three photos and for round 11.
 - The file "after motor photos" waits for the photos.
 - No springs before the launcher has passed its tests without them, and before the answer to the letter. Nothing is ever fired without the line tied on, except the dummy in BOOK_3.
 - An adult is there for the ten minute brake test and for every shot. The two test day cards (by hand, with the motor), the emergency card and the risk form in [`docs/safety`](../safety) are one page each: print them.
@@ -477,7 +477,7 @@ The order of the first prints is in "Start here" at the front of this guide.
 
 ## Dart prints
 
-**Do not print the strong black dart yet, nor its covers and drills.** They wait for five measurements of the plastic dart (`kedge/pack_v37/KEDGE_v37_after_the_print.pdf`) and lie in the folder `WAIT_for_the_five_sizes`. "Start here" says what is next.
+**Do not print the strong black dart yet, nor its covers and drills.** They wait for the three photos of the plastic dart (`docs/build/dart_one_evening/DART_ONE_EVENING.pdf`; a size only when a photo is not enough) and lie in the folder `WAIT_for_the_five_sizes`. "Start here" says what is next.
 
 The dart's print files (in `kedge/pack_v38`; `KEDGE_round10_what_is_in_each_file.pdf` in that folder shows each one):
 
@@ -488,9 +488,9 @@ The dart's print files (in `kedge/pack_v38`; `KEDGE_round10_what_is_in_each_file
 | `1_dart_fit_test_PLA.3mf` | only if parts of the plastic dart did not fit: it shows which gaps your printer needs |
 | `1_dart_fit_test_socket_piece_only_PLA.3mf` | only if the holes for the white plug sockets were wrong |
 | `1_dart_fit_test_soft_pieces_TPU.3mf` | together with the fit test |
-| `round10_strong_black_parts_PPA-CF.3mf` | **not yet**: the five measurements of the plastic dart come first, they set its gaps |
+| `round10_strong_black_parts_PPA-CF.3mf` | **not yet**: the three photos of the plastic dart come first, they decide its gaps |
 | `round10_covers_PETG.3mf` | **not yet**: together with the strong black parts |
-| `round10_drills_PLA.3mf` | **not yet**: after the drill test in the garden and the five measurements |
+| `round10_drills_PLA.3mf` | **not yet**: after the drill test in the garden and the three photos |
 
 What is in them (look up the size or the supports of one part here, nothing to set):
 
@@ -1277,7 +1277,7 @@ LEFT is your left when the dart's NOSE POINTS AT YOU. "Seen from the LEFT" means
 ## Order of work
 
 1. The test build in PLA (`3_dart_test_build_PLA`, everything hard on one plate, printed already, and `3_dart_soft_parts_TPU`): put the whole dart together once without electronics and
-   write down the five measurements (`kedge/pack_v37/KEDGE_v37_after_the_print.pdf`). This plastic body gets only its two small motors and **never a battery cell**. Steps 3 to 9 are for the next body.
+   take the three photos of the dart evening ([the sheet](../dart_one_evening/DART_ONE_EVENING.pdf)), one word with each: tight, good or loose. No measuring: only if a photo is not enough you are asked for one of the five sizes at a time. This plastic body gets only its two small motors and **never a battery cell**. Steps 3 to 9 are for the next body.
 2. Parts do not fit? Only then print the two fit test files (`1_dart_fit_test_PLA`, `1_dart_fit_test_soft_pieces_TPU`) and find your notch numbers (the fit test sheet, short form in run sheet section 0). The motor
    gauge first: it says whether the two right-angle motors fit.
 3. Flash the bare XIAO (section 8.2 of this guide), set the MP1584 to 5.04 V, prepare the motors (electronics guide, steps D1 to D5).

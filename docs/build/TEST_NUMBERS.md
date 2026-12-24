@@ -12,7 +12,7 @@ Made by `docs/build/test_same_numbers.py` from its list. **Change nothing here b
 
 | What | Number | Papers that say it |
 |---|---|---|
-| Stop: plastic (PLA) dart | **4 kg** | T2_pull_out.md, T2_pull_out.pdf, testkit/README.md, DART_PULLTEST.md, enter_words.js, GrappStar_Report.md, PLAN_YES.md, PLAN_HALF.md |
+| Stop: plastic (PLA) dart | **4 kg** | T2_pull_out.md, T2_pull_out.pdf, testkit/README.md, DART_PULLTEST.md, enter_words.js, GrappStar_Report.md |
 | Stop: strong black dart | **8 kg** | T2_pull_out.md, T2_pull_out.pdf, testkit/README.md, DART_PULLTEST.md, enter_words.js |
 | Stop while the dart's arms are not down on their stops | **0.5 kg** | T1_drill_bite.md, T2_pull_out.md, testkit/README.md, enter_words.js, DART_PULLTEST.md |
 | Stop: light scoop | **5 kg** | prediction_scoop.json, anchor_c/TEST_SHEET.pdf, HOW_TO.md, LIGHT_SET.md, ONE_SCOOP.md |

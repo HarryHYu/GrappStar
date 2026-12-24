@@ -23,7 +23,9 @@ import make_student_set as MS  # noqa: E402
 
 import pypdf  # noqa: E402
 R = lambda *p: os.path.join(ROOT, *p)
-SHEETS = sorted({f[1] for s in MS.SETS for f in s["files"]} | {"docs/build/START_HERE.md", "docs/build/TODAY.md", "docs/build/TODAY_2.md", "testkit/README.md", "kedge/DART_PULLTEST.md"})
+SHEETS = sorted({f[1] for s in MS.SETS for f in s["files"]} | {"docs/build/START_HERE.md", "docs/build/TODAY.md", "docs/build/TODAY_2.md", "testkit/README.md", "kedge/DART_PULLTEST.md",
+                 # in no envelope, but he may open them: their numbers must fit all the same
+                 "kedge/pack_v37/KEDGE_v37_build_in_pictures.pdf", "kedge/pack_v38/KEDGE_round10_build_in_pictures.pdf", "kedge/pack_v38/KEDGE_round10_run_sheet.pdf", "base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf", "docs/next_version/one_scoop/TEST_SHEET.pdf"})
 
 
 @functools.lru_cache(None)
@@ -109,11 +111,11 @@ def page_marks(t):
 
 
 def test_pages_that_are_named_exist():
-    pdf = {os.path.splitext(os.path.basename(f))[0]: f for f in tracked()[0] if f.endswith(".pdf") and f.startswith(("base/print_sets", "docs/build", "docs/safety", "docs/rover", "kedge/pack_v3", "testkit"))}
+    pdf = {os.path.splitext(os.path.basename(f))[0]: f for f in tracked()[0] if f.endswith(".pdf") and f.startswith(("base/print_sets", "docs/build", "docs/safety", "docs/rover", "kedge/pack_v3", "testkit", "docs/next_version/which_ground", "docs/next_version/anchor_tests"))}
     seen, bad = 0, []
     for f in SHEETS:
         for n, m in page_marks(text(f)):
-            hit = [q for s, q in pdf.items() if s == m or s.startswith(m + "_")]
+            hit = [q for s, q in pdf.items() if s == m] or [q for s, q in pdf.items() if s.startswith(m + "_")]
             seen += 1
             if not hit or n > len(pages(hit[0])):
                 bad.append((f, n, m))
@@ -156,7 +158,7 @@ SAME = [
     ("longest time it may stay drawn", r"(?:drawn for more|never longer|drawn longer) than (\d+) minutes", 3),
     ("the brake test", r"(?:launcher, for|Brake test,|The) (\d+)[ -]minutes?(?: brake)?(?: test)?\b", 2),
     ("pull limit of the plastic dart", r"(?:no more than|with|up to|never over|at) (\d) kg(?: at most|\.? \(?(?:on(?! ordinary)|Enough))", 2),
-    ("scale for three springs", r"(\d\.\d) kg (?:or more|on the scale: two)", 2),
+    ("scale for three springs", r"(\d\.\d) kg (?:or more, or the three pieces|on the scale: two)", 2),
     ("stick, how deep", r"(\d{3}) mm deep", 1),
     ("stick, how thick", r"round (?:wooden )?stick,? (?:best )?(\d\d) mm thick", 2),
     ("jog that frees the drum", r"(?:\"ms\":|forward )(\d{3})(?: ms|\})", 2),
@@ -279,22 +281,65 @@ def test_sheet_numbers_on_today_and_the_covers():
     files = {s["folder"][0]: [f[0] for f in s["files"]] for s in MS.SETS}
     n = lambda e, w: files[e].index(w) + 1
     t = text("docs/build/TODAY.pdf")
-    assert f"Read sheet {n('1', 'Small_tests_card_read_before_you_pull')} first" in t and f"sheets {n('1', 'For_a_parent')} and {n('1', 'For_an_adult_letter_to_the_police')}." in t
-    assert "The launcher waits: envelope 3" in t and "Envelope 2 says how it goes on" in t and "Start_the_launcher" in files["3"] and "Three_doors" in files["2"]
     c = {s["folder"][0]: " ".join([s["goal"], s["not_yet"], s.get("more", ""), *s["when"]]) for s in MS.SETS}
-    assert f"envelope 1, sheet {n('1', 'Does_one_drill_bite')}" in c["2"] and n("2", "Plan_YES_it_bites") == 2 and "sheet 2, 3 or 4" in c["2"]
-    assert f"(sheet {n('2', 'Four_new_drill_ends')})" in c["2"] and f"sheets {n('2', 'One_scoop_for_dry_sand')} and {n('2', 'If_you_can_get_to_dry_sand')}" in c["2"]
-    assert f"salt test in a tin (sheet {n('2', 'Salt_test_before_the_big_scoop')})" in c["2"] and f"(sheet {n('1', 'Tonight_print_this')})" in t
-    assert f"Today: sheets 2 to {n('1', 'Photos_of_the_wiper_motor')}." in c["1"] and f"sheets {n('1', 'For_a_parent')} and {n('1', 'For_an_adult_letter_to_the_police')}." in c["1"]
+    top = {f[0]: f[3] for s in MS.SETS for f in s["files"] if len(f) > 3}
+    card, bat, emer = n("1", "Small_tests_card_read_before_you_pull"), n("4", "Battery_card"), n("4", "Emergency_card")
+    says = [(t, [f"First read sheet {card}, the safety card, and sign sheet {n('1', 'Sign_this_before_the_drill_test')}.", f"Table: sheet {n('1', 'Does_one_drill_bite')},", f"(sheet {n('1', 'Tonight_print_this')})", f"sheet {n('1', 'Small_screw_for_a_free_hour')}, is for a free hour",
+                 f"sheets {n('1', 'For_a_parent')} and {n('1', 'For_an_adult_letter_to_the_police')}.", "The launcher waits: envelope 3", "Envelope 2 says how it goes on"]),
+            (c["1"], [f"Today: sheets 2 to {n('1', 'Photos_of_the_wiper_motor')}.", f"sheets {n('1', 'For_a_parent')} and {n('1', 'For_an_adult_letter_to_the_police')}."]),
+            (c["2"], [f"envelope 1, sheet {n('1', 'Does_one_drill_bite')})", "sheet 2, 3 or 4", f"(sheet {n('2', 'Four_new_drill_ends')})", f"in a tin (sheet {n('2', 'Salt_test_before_the_big_scoop')})", f"(envelope 1, sheet {card})"]),
+            (c["3"], [f"only sheet {n('3', 'Start_the_launcher')}", f"sheets {n('3', 'Start_the_launcher')} to {n('3', 'BOOK_1_rules_and_plate_1')} alone", f"sheets {n('3', 'Sand_test_two_mornings')} and {n('3', 'Sand_days_step_by_step')}, with the safety card (envelope 1, sheet {card})"]),
+            (c["4"], [f"Sheets {n('4', 'The_four_plates')}, {n('4', 'Build_the_motor_side')} and {n('4', 'Wire_the_launcher')} only when", f"read sheet {bat} first", f"Sheet {emer}, the emergency card", "open envelope 5"]),
+            (c["5"], [f"emergency card (envelope 4, sheet {emer})"]),
+            (c["6"], [f"(envelope 3, sheet {n('3', 'Second_evening_ask_the_dart')})", f"battery card (envelope 4, sheet {bat})", f"tipping test (sheet {n('6', 'Launcher_on_the_rover')})"]),
+            (top["Garden_test"], [f"form is sheet {n('2', 'Garden_test_form')},", f"step by step sheet {n('2', 'Garden_day_step_by_step')},", f"for the evening sheet {n('2', 'Evening_chart_for_the_garden_test')} "]),
+            (top["Electronics_evenings_when_it_rains"], [f"battery card (sheet {bat}) first"]), (top["BOOK_1_plates_2_to_8"], [f"(envelope 3, sheet {n('3', 'BOOK_1_rules_and_plate_1')})"])]
     for p in ("YES", "HALF", "NO"):          # the plans say in which envelope a sheet lies
-        q = text(f"docs/report/after_the_drill_test/PLAN_{p}.pdf")
-        assert f"sheets {n('2', 'Garden_test')}, {n('2', 'Garden_test_form')}, {n('2', 'Evening_chart_for_the_garden_test')} and {n('2', 'Garden_day_step_by_step')} here" in q and f"(NAIL_TEST): sheet {n('2', 'How_hard_is_the_ground')} here" in q and f"envelope 1, sheet {n('1', 'Small_tests_card_read_before_you_pull')}." in q and f"Print files: sheet {n('2', 'What_to_print_next')} here" in q, p
-        assert p == "NO" or (f"envelope 6, sheets {n('6', 'One_drill_in_the_soil')} and {n('6', 'Pull_the_dart_out')}." in q and f"envelope 6, sheet {n('6', 'Before_the_first_battery')}." in q and f"battery card (envelope 6, sheet {n('6', 'Battery_card')})" in q), p
-    assert f"only sheet {n('3', 'Start_the_launcher')}" in c["3"] and f"sheets {n('3', 'Start_the_launcher')} to {n('3', 'BOOK_1_launcher_by_hand')}" in c["3"]
-    assert f"rainy evening: then only sheet {n('3', 'Rainy_evening_camera_and_small_board')}" in c["3"] and MS.SETS[3]["files"][n("4", "Battery_card") - 1][0] == "Battery_card" and f"battery card (sheet {n('4', 'Battery_card')})" in [f for f in MS.SETS[3]["files"] if f[0] == "First_solder_joints"][0][3]
-    top = [f for f in MS.SETS[1]["files"] if f[0] == "Garden_test"][0][3]
-    assert f"form is sheet {n('2', 'Garden_test_form')}." in top and f"sheet {n('2', 'Garden_day_step_by_step')}." in top and f"evening is sheet {n('2', 'Evening_chart_for_the_garden_test')}." in top and f"sheet {n('1', 'Small_screw_for_a_free_hour')}, is for a free hour" in t
-    assert f"tipping test (sheet {n('6', 'Launcher_on_the_rover')})" in c["6"] and "open envelope 5" in c["4"]
+        w = [f"(NAIL_TEST): sheet {n('2', 'How_hard_is_the_ground')} here", f"sheets {n('2', 'Garden_test')} to {n('2', 'Evening_chart_for_the_garden_test')} here", f"envelope 1, sheet {card}.", f"envelope 3, sheets {n('3', 'The_dart_in_one_evening')} and {n('3', 'Dart_clean_and_try')}."]
+        w += [] if p == "YES" else [f"drill ends: sheet {n('2', 'Four_new_drill_ends')} here", f"Salt test: sheet {n('2', 'Salt_test_before_the_big_scoop')} here", f"envelope 3, sheets {n('3', 'Sand_test_two_mornings')} and {n('3', 'Sand_days_step_by_step')}."]
+        w += [] if p == "NO" else [f"(T1): envelope 6, sheet {n('6', 'One_drill_in_the_soil')}.", f"battery card (envelope 4, sheet {bat})", "Never a battery cell in the plastic dart."]
+        says.append((text(f"docs/report/after_the_drill_test/PLAN_{p}.pdf"), w))
+    bad = [(x[:40], w) for x, ws in says for w in ws if w not in x]
+    assert not bad, bad
+
+
+def held(e):
+    """What the student holds from envelope e: (name, text) of every page that is not left out, and the line on top."""
+    s = MS.SETS[int(e) - 1]
+    o = [("cover", " ".join([s["goal"], s["not_yet"], s.get("more", ""), *s["when"]]))]
+    for f in s["files"]:
+        pp = [text(f[1])] if not f[1].endswith(".pdf") else [t for t in pages(f[1]) if not any(h in t[:300] for h in (f[2] if len(f) > 2 else []))]
+        o += [(f[0], " ".join(t.split())) for t in pp] + ([(f[0], f[3])] if len(f) > 3 else [])
+    return o
+
+
+# envelope, sentence. The list with the reasons: docs/review/attack_beginner/ENVELOPES_CUT.md
+SAFETY = [("1", "Never push harder than 1 kg"), ("1", "An adult knows what lies under the ground, or you do not dig there"), ("1", "Nobody in line with a tight cord"), ("1", "Stop at the kilos in the table"), ("1", "No nylon, no elastic"), ("1", "000"),
+          ("2", "Glasses on"), ("2", "An adult is there for every pull above 5 kg"), ("2", "Never wrap the cord round your hand"), ("2", "Stop the pull"), ("2", "Never a battery cell in the plastic dart"), ("2", "Stop at 4.5 kg"), ("2", "No nylon"),
+          ("3", "Never a battery cell in the plastic dart"), ("3", "never swing arms or leg by hand, that breaks the gears"), ("3", "never a hammer"), ("3", "about 5 mm wide, melt none"), ("3", "No spring goes on in this book"), ("3", "away from your fingers"), ("3", "Never drop or throw"), ("3", "Stop at 15 kg"), ("3", "Stop at 6 kg"), ("3", "An adult is there"),
+          ("4", "an adult is at home and awake"), ("4", "CALL 000"), ("4", "Never USB and battery on the same board"), ("4", "count for every plate"), ("4", "Tests 4 to 6 need springs"),
+          ("5", "the police have answered in writing"), ("5", "Nobody in front"), ("5", "20 m long and 10 m wide"), ("5", "The adult keeps the four spring pins"), ("5", "Never let go of the crank"), ("5", "emergency card (envelope 4"), ("5", "Risk assessment: spring launcher"),
+          ("6", "Never a battery cell in the plastic dart"), ("6", "first the battery card"), ("6", "No pull on the rover before the tipping test"), ("6", "All twelve ticked"), ("6", "No gloves, no long hair"), ("6", "Battery out before you touch the drill")]
+
+
+@pytest.mark.parametrize("e,w", SAFETY)
+def test_no_safety_sentence_is_lost(e, w):
+    assert any(w in t for _, t in held(e)), (e, w, "stands on no sheet of this envelope any more")
+
+
+def test_no_sheet_twice_and_not_too_many():
+    from pypdf import PdfReader
+    seen, count = {}, {}
+    for s in MS.SETS:
+        e = s["folder"][0]
+        for f in s["files"]:
+            pp = pages(f[1]) if f[1].endswith(".pdf") else [f[1]]
+            keep = [i for i, t in enumerate(pp) if not any(h in t[:300] for h in (f[2] if len(f) > 2 else []))]
+            count[e] = count.get(e, 1) + (0 if f[1].endswith(".html") else len(keep))          # 1: the cover
+            for i in keep:
+                assert (f[1], i) not in seen, (f[1], "page", i + 1, "lies in envelope", seen[(f[1], i)], "and", e)
+                seen[(f[1], i)] = e
+    assert count["1"] <= 12 and count["2"] <= 14 and count["3"] <= 20, count
 
 
 def test_envelope_1_is_the_first_three_days_and_nothing_else():
@@ -302,7 +347,7 @@ def test_envelope_1_is_the_first_three_days_and_nothing_else():
     for f in ("docs/safety/FOR_A_PARENT.pdf", "docs/safety/SMALL_TESTS_CARD.pdf", "docs/build/TODAY.pdf", "docs/next_version/soil_hardness/NAIL_TEST.pdf"):
         assert len(PdfReader(R(f)).pages) == 1, (f, "must stay one page")
     assert "Never push harder than 1 kg" in PdfReader(R("docs/next_version/drill_bite/BITE_TEST.pdf")).pages[0].extract_text().replace("\n", " "), "the safety line of the drill sheet belongs on page 1"
-    assert len(MS.SETS) == 6 and len(MS.SETS[0]["files"]) <= 8 and sum(len(PdfReader(os.path.join(MS.OUT, MS.SETS[0]["folder"], f)).pages) for f in os.listdir(os.path.join(MS.OUT, MS.SETS[0]["folder"]))) <= 12
+    assert len(MS.SETS) == 6 and len(MS.SETS[0]["files"]) <= 9
     days = " ".join(text(f"docs/report/after_the_drill_test/PLAN_{n}.pdf") for n in ("YES", "HALF", "NO"))
     assert days.count("NAIL_TEST") >= 3 and any("NAIL_TEST" in f[1] for f in MS.SETS[1]["files"])
 

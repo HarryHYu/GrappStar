@@ -1,18 +1,18 @@
-"""The still "scoop_beach" for the website and the class lesson: the middle scoop with the sharp edge, dug into dry beach sand, its line running to the test cart.
+"""The still "scoop_beach" for the website and the class lesson: the middle scoop with the sharp edge, biting into dry beach sand, its line running to the test cart.
     python beach.py OUT.png W H SAMPLES [key=value ...]        (cam=x,y,z tgt=x,y,z lens= f= az= el= sun= ev= shift= threads=)
+    wide, for the website:  python beach.py wide.png 3840 2160 128
+    tall, for phones:       python beach.py tall.png 2160 3840 128 cam=0.721,-0.773,0.706 tgt=-0.2,0,0.152 lens=43 shift=0.07
 
 From the repository: the scoop is docs/next_version/scoop_edge/middle_scoop_sharp.stl (its coins: data/scoop_cut.npz), the cart is docs/next_version/test_cart/stl
-(95 mm wheels, a third of each in the sand, eye 50 mm above hard ground). Blade angle 27 degrees, nose 78 mm deep and the line's 5.2 degrees are the last moment of
-data/scoop_cut.npz (export_scoop.py), as is the shape of the furrow and of the heap along the middle.
-DRAWN, NOT CALCULATED: all the sand round the scoop. In that flat calculation the sand covers the blade and the arm (the eye is 20 mm below the sand). Here a hollow is
-drawn by the scoop, so that the blade's edge is seen going down into the sand, with low banks of sand beside it. Only the furrow behind follows the calculation along the
-middle. The V the line cuts, the ripples, the sea and the grass are drawn too. Do not read a depth of sand off this picture.
+(95 mm wheels, a third of each in the sand, eye 50 mm above hard ground), the line's 5.2 degrees are the last moment of data/scoop_cut.npz.
+DRAWN, NOT CALCULATED: how the scoop sits and all the sand. It is posed as at the beginning of a bite (bite_salt.png, "laid down by hand: nose just in, blade below",
+then pulled a little further): blade 38 degrees, nose 38 mm under the sand. It is NOT the end of the calculated pull (27 degrees, 78 mm, where the sand covers the
+blade). The wall of sand in front, the drag mark behind, the grains on the blade, the ripples, the sea and the grass are drawn too. Do not read numbers off this picture.
 Metres. The pull goes toward -x. x = 0 where the arm leaves the blade."""
 import os, sys, math, time
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import numpy as np, bpy, trimesh
 from mathutils import Matrix
-from scipy.ndimage import gaussian_filter, gaussian_filter1d
 import gs_render as R, gs_mats as G, gs_models as D, gs_env as E, scoopcut as K
 from gs_mats import N, srgb
 from gs_models import mesh, obj
@@ -27,14 +27,29 @@ SINK = 0.095 / 3                                                   # the wheels 
 
 # ------------------------------------------------------------------------------------------------ where things are
 data = K.Data()
-HX, HZ, ANG, _, LINE = data.pose(data.last)                        # hinge: way x, height; blade angle (below 0: nose down); angle of the line
+LINE = data.pose(data.last)[4]                                     # angle of the line at the eye, from the pull calculation
+ANG = -math.radians(38.0)                                          # nose down: "laid down by hand, nose just in" (docs/build/thin/bite_salt.png), then pulled a little further
+DEEP = 0.038                                                       # the nose under the sand, m
+S_ = 0.8125; HINGE, TIP = 20 * S_, 168 * S_                        # of the middle scoop (scoop_cad.py), mm
 _c, _s = math.cos(ANG), math.sin(ANG)
 TURN = np.array([[_c, 0, _s], [0, 1, 0], [-_s, 0, _c]])
+_t = (np.array([-(TIP - HINGE), 0.0, -0.5]) / 1000.0) @ TURN.T     # the nose tip from the hinge
+AT = np.array([-_t[0], 0.0, -DEEP - _t[2]])                        # the hinge in the scene: the nose stands at x = 0
 
 
 def world(p):
     """scoop frame (mm: u - hinge toward the nose, v, n) -> scene (m)"""
-    q = np.atleast_2d(p) / 1000.0; return (q * [-1, 1, 1]) @ TURN.T + [0, 0, HZ]
+    q = np.atleast_2d(p) / 1000.0; return (q * [-1, 1, 1]) @ TURN.T + AT
+
+
+def blade_z(x):
+    """height of the blade's flat upper face over the place x"""
+    return AT[2] + (x - AT[0]) * math.tan(-ANG)
+
+
+def half_width(u):
+    """half the width of the blade, u mm from its rear edge"""
+    return np.where(u < 0.18 * TIP, 92 * S_, 2.0 + (92 * S_ - 2.0) * (TIP - u) / (0.82 * TIP))
 
 
 EYE = world([data.d["eye"][0], 0, data.d["eye"][1]])[0]
@@ -44,17 +59,8 @@ KNOT = EYE + Q * (EYE_H - EYE[2]) / Q[2]
 CART_X = KNOT[0] - 0.016 - 0.106                                   # the middle of the cart: its tie hole is 106 mm ahead of it
 
 
-def profile():
-    """height of the sand along the middle, from the grains of the last moment (as scoopcut.Sand does it)"""
-    X = data.grains(data.last); r = 0.0011 + data.grain; x0, z0 = data.home[:, 0].min(), -0.23; nx, nz = int((data.home[:, 0].max() - x0) / r) + 2, int(0.42 / r)
-    M, _, _ = np.histogram2d(X[:, 0], X[:, 1], bins=(nx, nz), range=((x0, x0 + nx * r), (z0, z0 + nz * r))); xc, zc = x0 + (np.arange(nx) + 0.5) * r, z0 + (np.arange(nz) + 0.5) * r
-    sandy = gaussian_filter(M / (r * r / data.grain ** 2), (1.0, 0.7)) > 0.42; h = np.where(sandy.any(1), zc[nz - 1 - sandy[:, ::-1].argmax(1)] + 0.35 * r, -0.2); h = np.minimum(gaussian_filter1d(h, 1.0), h + 0.0015)
-    far = (xc < x0 + 0.02) | (xc > xc[-1] - 0.02); h[far] = np.median(h[~far][:20]); h -= np.median(h[~far][:20]); x = HX - xc; k = np.argsort(x); return x[k], gaussian_filter1d(h[k], 3.0)
-
-
-PX, PH = profile()
 noise = E.Field(17, rough=1.0)
-CAM = np.array(o("cam", (0.350, -0.666, 0.336))); TGT = np.array(o("tgt", (-0.240, 0.0, 0.166)))
+CAM = np.array(o("cam", (0.100, -0.820, 0.305))); TGT = np.array(o("tgt", (-0.215, 0.0, 0.100)))
 FWD = (TGT - CAM)[:2] / np.linalg.norm((TGT - CAM)[:2]); RIGHT = np.array([FWD[1], -FWD[0]])
 
 
@@ -65,16 +71,13 @@ def seen(x, y):
 
 def height(x, y):
     x, y = np.asarray(x, float), np.asarray(y, float); a = noise._s(noise.a, x, y, noise.dx); b = noise._s(noise.b, x, y, noise.dx); c = noise._s(noise.c, x, y, noise.dx)
-    ay = np.abs(y + 0.010 * a); side = 1 - ss(0.050, 0.105, ay); p = np.interp(x, PX, PH)
-    run = ss(0.02, 0.07, x) * (1 - ss(0.38, 0.46, x))
-    cut = np.where(x > 0.05, p * side, 0.0)                                                   # the furrow behind, as calculated along the middle
-    # the sand still open where the scoop has just gone through (drawn: the flat calculation lets it cover the blade)
-    pit = (1 - ss(0.045, 0.105, np.hypot(np.maximum(x - 0.05, 0) * 0.8 + np.maximum(-0.085 - x, 0) * 1.6, y * 0.92 + 0.004 * b))); cut = cut * (1 - pit) + np.minimum(cut, -0.027 - 0.05 * x * (x < 0)) * pit
-    # the low heap in front of the blade, pushed to both sides of the arm
-    d = np.hypot((x + 0.128 + 0.25 * y * y / 0.09) / 0.040, y / 0.085); cut = cut + np.where(y < 0, 0.012, 0.030) * np.exp(-d ** 2.4) * ss(0.008, 0.032, ay)
-    # soft banks of the sand that ran off to both sides
-    bank = ss(-0.07, 0.0, x) * (1 - ss(0.36, 0.46, x)); cut = cut + 0.0150 * np.exp(-((ay - 0.108 - 0.004 * b) / 0.025) ** 2) * bank
-    dug = np.clip(np.maximum(side * run, pit) + np.exp(-d ** 2.4) + np.exp(-((ay - 0.112) / 0.035) ** 2) * bank, 0, 1)
+    ay = np.abs(y + 0.006 * a)
+    # behind: a shallow drag mark with low banks
+    run = ss(0.030, 0.075, x) * (1 - ss(0.30, 0.42, x)); cut = -0.009 * (1 - ss(0.040, 0.080, ay)) * run + 0.0065 * np.exp(-((ay - 0.082 - 0.004 * b) / 0.016) ** 2) * run
+    # the small wall of sand pushed up in front, on the cart's side, lying up against the blade; the arm goes through it
+    wall = np.exp(-(((x - 0.022 + 0.30 * y * y / 0.09) / np.where(x < 0.022, 0.034, 0.022)) ** 2)) * np.exp(-((ay / 0.092) ** 6))
+    cut = cut + 0.027 * wall * (1 + 0.09 * b)
+    dug = np.clip(wall * 1.4 + run * (1 - ss(0.075, 0.105, ay)), 0, 1)
     # wind ripples where nothing has moved the sand
     ph = (x * 0.55 + y * 0.83) / 0.085 * 6.283 + 2.2 * noise._s(noise.a2, x * 9, y * 9, 0.02); u = (ph / 6.283) % 1.0; rip = np.where(u < 0.7, u / 0.7, (1 - u) / 0.3); rip = 0.0058 * (rip - 0.5) * (0.65 + 0.35 * np.clip(a, -1.5, 1.5))
     h = 0.0014 * a + 0.0004 * b + rip * (1 - dug) + cut + dug * (0.0014 * b + 0.0005 * c) + 0.00018 * c
@@ -84,17 +87,9 @@ def height(x, y):
     # sand pushed up round the wheels
     for sx in (-1, 1):
         for s in (-1, 1): d = np.hypot((x - CART_X - sx * 0.098) / 0.050, (y - s * 0.112) / 0.020); h = h + 0.0050 * np.exp(-((d - 0.95) / 0.30) ** 2)
-    # the hollow round the eye and the slit of the taut line
-    zl = EYE[2] + (EYE[0] - x) * math.tan(LINE)                    # height of the line over this place
-    d = np.hypot((x - EYE[0] - 0.004) / 0.040, y / 0.030); hole = 1 - ss(0.45, 1.25, d); h = np.where(hole > 0, h * (1 - hole) + np.minimum(h, EYE[2] - 0.0095) * hole, h)
-    arm = (1 - ss(0.010, 0.026, np.abs(y))) * ss(EYE[0] - 0.02, EYE[0], x) * (1 - ss(-0.08, -0.05, x)); h = h * (1 - arm) + np.minimum(h, -0.026) * arm
-    # the near side of the hollow has slid down, so that the arm and the nose lie open to the eye of the camera
-    near = (1 - ss(0.55, 1.15, np.hypot((x + 0.110) / 0.105, (y + 0.040) / 0.062))); h = h * (1 - near) + np.minimum(h, -0.0255 + 0.0016 * b) * near
-    # the hollow by the blade: here its cutting edge is seen going down into the sand. The wall on the camera's side is flat enough to see over
-    d = np.hypot(np.maximum(np.abs(x + 0.040) - 0.042, 0) * np.where(x > -0.040, 0.24, 0.70), np.where(y < 0, np.maximum(-y - 0.088, 0) * 0.20, np.maximum(y - 0.062, 0) * 0.85))
-    h = np.minimum(h, o("dip", -0.056) + d + 0.0022 * b + 0.0008 * c)
-    # a V along the line, flat enough on the near side that the line is seen all the way down to the eye
-    on = ss(KNOT[0] - 0.01, KNOT[0] + 0.02, x) * (x < EYE[0] + 0.012); lid = zl - 0.0040 + np.maximum(np.abs(y) - 0.004, 0) * np.where(y < 0, 0.17, 0.55) * (1 + 0.12 * b); h = h - on * np.maximum(h - lid, 0)
+    # the sand stays just clear of the eye and of the line
+    d = np.hypot((x - EYE[0] - 0.004) / 0.030, y / 0.022); hole = 1 - ss(0.45, 1.3, d); h = h * (1 - hole) + np.minimum(h, EYE[2] - 0.0070) * hole
+    zl = EYE[2] + (EYE[0] - x) * math.tan(LINE); on = ss(KNOT[0] - 0.01, KNOT[0] + 0.02, x) * (x < EYE[0] + 0.012); h = h - on * np.maximum(h - (zl - 0.0030 + np.maximum(np.abs(y) - 0.004, 0) * 0.3), 0)
     # far away: low dunes, then the beach falls to the sea
     f, s = seen(x, y); dune = ss(1.4, 2.6, f) * (1 - ss(3.8, 5.0, f)) * ss(0.9, 1.6, np.abs(s - 0.1)); h = h + dune * (0.08 + 0.05 * noise._s(noise.a2, x * 2, y * 2, 0.02))
     return h - 0.6 * ss(4.6, 6.5, f)
@@ -124,11 +119,14 @@ def grains():
     def place(name, n, lo, hi, p, pal, sink, sub, centre=(-0.17, 0.0), rad=1.0):
         th = r.uniform(0, 6.283, n); d = rad * r.random(n) ** 0.85; x, y = centre[0] + d * np.cos(th), centre[1] + d * np.sin(th); u = r.random(n); q = 1 - p; sz = (lo ** q + u * (hi ** q - lo ** q)) ** (1 / q)
         keep = ~((np.abs(y) < 0.006) & (x < EYE[0] + 0.01) & (x > KNOT[0]))                                      # nothing lies in the slit of the line
-        keep &= np.hypot(x - EYE[0], y) > 0.022
+        keep &= np.hypot(x - EYE[0], y) > 0.016
         for sx in (-1, 1):
             for s in (-1, 1): keep &= ~((np.abs(x - CART_X - sx * 0.098) < 0.045) & (np.abs(y - s * 0.112) < 0.009) & (sz > 0.002))
         x, y, sz = x[keep], y[keep], sz[keep]; k = len(x); st = K.Stones(name, k, mat, r, sub=sub); col = np.array([K.rgb(h) for h in pal])[r.integers(0, len(pal), k)] * r.uniform(0.85, 1.12, k)[:, None]
         st.tone(np.clip(col, 0, 0.95)); st.set(np.c_[x, y, height(x, y) + sz * r.uniform(*sink, k)], sz)
+    n = 1700; t = r.random(n) ** 1.7; u = TIP - 55.0 - 95.0 * t; v = half_width(u) * r.uniform(-0.93, 0.93, n); sz = 0.0005 + 0.0018 * r.random(n) ** 2.5                  # most where the blade goes into the sand, fewer higher up
+    P = world(np.c_[u - HINGE, v, sz * r.uniform(350.0, 1100.0, n)]); keep = P[:, 2] > height(P[:, 0], P[:, 1]) - 0.001; P, sz = P[keep], sz[keep]; k = len(P); st = K.Stones("on_blade", k, mat, r, sub=1)
+    st.tone(np.clip(np.array([K.rgb(h) for h in ("#d3b688", "#ddc69c", "#c4a577", "#b08f62")])[r.integers(0, 4, k)] * r.uniform(0.85, 1.1, k)[:, None], 0, 0.95)); st.set(P, sz); print("grains on the blade", k, flush=True)
     place("grains", 230000, 0.0004, 0.0015, 3.3, ("#d3b688", "#ddc69c", "#c4a577", "#e9dab8", "#b08f62", "#8a6c4a"), (-0.3, 0.35), 1)
     place("grains_far", 70000, 0.0008, 0.0028, 3.2, ("#d3b688", "#ddc69c", "#c4a577", "#b08f62"), (-0.4, 0.2), 1, rad=2.8)
     place("lumps", 450, 0.0018, 0.0045, 3.0, ("#cdb084", "#d8bf92", "#bd9c6c"), (-0.45, 0.05), 2, centre=(0.0, 0.0), rad=0.42)
@@ -152,7 +150,7 @@ def scoop():
     for side in (1, -1):
         w = world(cv * [1, side, 1]); parts.append(obj("coins", mesh("coins", w, cf if side < 0 else cf[:, ::-1], coin, smooth=30), "SCOOP"))
     for q in parts: q["print_up"] = (-math.cos(a), 0.0, math.sin(a)); q["dirt"] = 0.0; q["dirt_z"] = -1.0
-    tip = world([168 * s - hinge, 0, -0.5])[0]; print(f"nose {-tip[2] * 1000:.0f} mm deep, blade {math.degrees(-ANG):.0f} degrees, eye {-EYE[2] * 1000:.0f} mm deep, line {math.degrees(LINE):.1f} degrees, {np.linalg.norm(KNOT - EYE) * 1000:.0f} mm to the cart", flush=True)
+    low = world([168 * s - hinge, 0, -0.5])[0]; print(f"nose {-low[2] * 1000:.0f} mm under the sand, blade {math.degrees(-ANG):.0f} degrees, eye {EYE[2] * 1000:.0f} mm over the sand, line {math.degrees(LINE):.1f} degrees, {np.linalg.norm(KNOT - EYE) * 1000:.0f} mm to the cart", flush=True)
 
 
 # ------------------------------------------------------------------------------------------------ cart and line
@@ -205,7 +203,7 @@ def main():
     ground(); grains(); scoop(); cart(); line(); sea(); dune_grass()
     az = math.degrees(math.atan2(-RIGHT[1] - 0.55 * FWD[1], -RIGHT[0] - 0.55 * FWD[0])) % 360                    # low sun from the left side
     E.sun_sky(o("az", float(az)), o("el", 12.0), o("sun", 5.2), o("skyk", 1.0))
-    E.camera(tuple(CAM), tuple(TGT), o("lens", 34.0), o("f", 2.8), focus=(-0.07, -0.02, 0.0), shift=(0.0, o("shift", -0.073)))
+    E.camera(tuple(CAM), tuple(TGT), o("lens", 38.0), o("f", 2.8), focus=o("focus", (-0.01, -0.03, 0.015)), shift=(0.0, o("shift", 0.0)))
     bpy.context.scene.cycles.use_light_tree = False; print("built in %.0f s, sun at %.0f degrees" % (time.time() - t, az), flush=True); R.render(out)
 
 

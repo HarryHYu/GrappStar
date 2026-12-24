@@ -8,7 +8,7 @@
 
 **What is true now.** The thread works, the push is missing. The dart can give about 160 g on each drill (calculated). **So do not say the 38 N for settled soil** without "if it gets in".
 
-**First question: in the DUG BED at 150 g, at least 2 of 3 yes at 45 degrees and 2 of 3 flat?** Then road A. Otherwise, or without a test, road B.
+**First question: in the DUG BED at 150 g, at least 2 of 3 yes at 45 degrees and 2 of 3 flat?** Then road A. Otherwise, or without a test, road B. Bed not tried yet? It is the first thing on the day "The drill again".
 
 | Print next | Do NOT print |
 |---|---|
@@ -23,7 +23,7 @@
 
 | In the calendar | What you do behind this door | Printer |
 |---|---|---|
-| The drill again | the lowest push that said yes, 10 times; rod test in both grounds (NAIL_TEST): the "why" | four drill ends, 1.9 h |
+| The drill again | bed not tried yet: dig one, 3 tries leaning and 3 flat at 150 g. Then the lowest push that said yes, 10 times; rod test in both grounds (NAIL_TEST): the "why" | four drill ends, 1.9 h |
 | Garden, first morning | garden pull test, rounds 1 to 6: 18 pulls (shot 1) | |
 | Garden, second morning | garden pull test, rounds 7 to 12: 18 pulls, 1.5 h. Rain: one day later | |
 | The four drill ends | 150 g in ordinary ground, 5 tries each, depth after 10, 20, 40 turns. Time left: 300 g | |

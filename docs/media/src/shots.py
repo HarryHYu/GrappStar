@@ -10,7 +10,7 @@ from mission import DATA
 NEAR = 1105.0                                                   # mm: the launcher stands this much nearer than in the mission data (range 4.83 m with the newest springs, base/out/d51/physics)
 GZ = -173.0                                                     # the ground in the base's frame (mm)
 SHOTS = {}
-EV = dict(hero=0.9, hero_tall=0.9, drills=0.9, launcher=0.5, launcher_tall=0.5, launcher_motor=0.5, winch=0.5, flight=0.6, dart_exploded=0.05, dart_cut=0.35, dart_cutout=0.2, launcher_cutout=0.1, rover_hero=0.6, rover_shot=0.6, cart_sand=0.0, cart_sand_tall=0.0, drill_macro=0.8, launcher_night=0.3, sticks=0.8, sticks_tall=0.8, stake=0.45, stake_tall=0.45, garden=0.3, garden_tall=0.3, table_test=0.0, table_test_tall=0.0)      # exposure in stops
+EV = dict(hero=0.9, hero_tall=0.9, drills=0.9, launcher=0.5, launcher_tall=0.5, launcher_motor=0.5, winch=0.5, flight=0.6, dart_exploded=0.05, dart_cut=0.35, dart_cutout=0.2, launcher_cutout=0.1, rover_hero=0.6, rover_shot=0.6, cart_sand=0.0, cart_sand_tall=0.0, drill_macro=0.8, launcher_night=0.3, sticks=0.8, sticks_tall=0.8, stake=0.45, stake_tall=0.45, garden=0.3, garden_tall=0.3, drill_by_hand=0.5, drill_by_hand_tall=0.5, table_test=0.0, table_test_tall=0.0)      # exposure in stops
 OPT = {}
 
 
@@ -890,6 +890,99 @@ def garden_tall():
     """the same for a phone"""
     for k, v in (("cam", "-1.90,-0.40,0.85"), ("tgt", "0.75,0.29,-0.37"), ("lens", "46")): OPT.setdefault(k, v)
     garden()
+
+
+# ------------------------------------------------------------------------------------------------ the drill test by hand (docs/next_version/drill_bite/BITE_TEST.md)
+def printed_drill(T_, mat):
+    """one big pointed screw of the plastic dart as it is printed (kedge/out37, the right-hand one: two dents). T_: 4 x 4, its own mm (axis x, point at 102.63) -> the scene"""
+    a = np.fromfile(os.path.join(HERE, "..", "..", "..", "kedge", "out37", "drill_leg_R_auger.stl"), dtype=np.dtype([("n", "<f4", 3), ("v", "<f4", (3, 3)), ("a", "<u2")]), offset=84)
+    v, i = np.unique(a["v"].reshape(-1, 3).round(4), axis=0, return_inverse=True); v = v.astype(float); f = i.reshape(-1, 3)
+    p = v[f]; c = p.mean(1); n = np.cross(p[:, 1] - p[:, 0], p[:, 2] - p[:, 0]); r = np.hypot(c[:, 1], c[:, 2]); k = (r > 8.85) & (r < 9.3) & (c[:, 0] > 17) & (c[:, 0] < 29) & (n[:, 1] * c[:, 1] + n[:, 2] * c[:, 2] > 0); d_ = c[k, 1:].mean(0)
+    roll = math.pi - math.atan2(d_[1], d_[0]); Q = np.array([[1, 0, 0, 0], [0, math.cos(roll), -math.sin(roll), 0], [0, math.sin(roll), math.cos(roll), 0], [0, 0, 0, 1.0]])      # the dents turned toward -y, where the camera is
+    return D.obj("drill", D.mesh("drill", v * D.MM, f, mat, smooth=30), "CART", matrix=T_ @ Q)
+
+
+def weed(name, x, y, z, k, size, mat, r):
+    """a small broad-leaved weed: k leaves in a rosette (mm)"""
+    for i in range(k):
+        a = i * 2 * math.pi / k + r.uniform(-0.4, 0.4); L = size * r.uniform(0.6, 1.1); u = np.linspace(0, 1, 12); w = L * 0.24 * np.sin(math.pi * u ** 0.75) + 0.3; rise = L * (0.55 * u - 0.32 * u ** 2); mid = np.stack([x + math.cos(a) * L * u, y + math.sin(a) * L * u, z + rise], 1); side = np.array([-math.sin(a), math.cos(a), 0])
+        v = np.vstack([mid + side * w[:, None], mid - [0, 0, 1.2] * np.ones((12, 1)) * np.sin(math.pi * u)[:, None], mid - side * w[:, None]]); j = np.arange(11); f = np.r_[np.stack([j, j + 1, j + 13, j + 12], 1), np.stack([j + 12, j + 13, j + 25, j + 24], 1)]
+        D.obj(name, D.mesh(name, v * D.MM, f, mat, smooth=60), "CART")
+
+
+def glove(name, chains, mat):
+    """a gloved hand: round limbs ([points], [radii], mm) joined into one smooth skin"""
+    V, F, n = [], [], 0; sv, sf = E.ico(2, 1, 0.0, 1.0); sv = np.asarray(sv, float); sv /= np.linalg.norm(sv, axis=1)[:, None]; sf = np.asarray(sf)
+    for pts, rad in chains:
+        pts = np.asarray(pts, float)
+        for a, b, ra, rb in zip(pts[:-1], pts[1:], rad[:-1], rad[1:]):
+            for u in np.linspace(0, 1, max(2, int(np.linalg.norm(b - a) / 1.6) + 1)): V.append(a + (b - a) * u + sv * (ra + (rb - ra) * u)); F.append(sf + n); n += len(sv)
+    o_ = D.obj(name, D.mesh(name, np.vstack(V) * D.MM, np.vstack(F), mat, smooth=80), "CART")
+    m = o_.modifiers.new("skin", "REMESH"); m.mode = "VOXEL"; m.voxel_size = 0.0009; m.use_smooth_shade = True
+    m = o_.modifiers.new("soft", "SMOOTH"); m.factor = 0.6; m.iterations = 8
+    return o_
+
+
+def hands(E0, d):
+    """one finger pushes on the thick end along the screw; thumb and two fingers of the other hand turn it. E0: middle of the thick end (mm), d: the way along the screw"""
+    n = np.array([d[2] * -1, 0.0, d[0]]); n = n if n[2] > 0 else -n; y = np.array([0.0, 1.0, 0.0]); P = lambda a, b=0.0, c=0.0: E0 + d * a + n * b + y * c      # a: along the screw, b: up and right of it, c: away from the camera
+    k = G.N("glove_knit"); p = k.mm(); w = k.voro(p, 0.8, "SMOOTH_F1"); t = k.noise(p, 0.15, 4.0, 0.6); knit = k.finish(k.bsdf(base=k.mix(t, srgb("#565d50"), srgb("#6d7466")), rough=0.92, spec=0.12, normal=k.bump(w, 0.0011, 1.0)))
+    c_ = G.N("glove_cuff"); p = c_.mm(); rib = c_.math("SINE", c_.mul(c_.sep(p)[2], 2.6)); cuff = c_.finish(c_.bsdf(base=srgb("#a63d22"), rough=0.9, spec=0.12, normal=c_.bump(rib, 0.0006, 1.0)))
+    wr = P(-132, 44, -4)
+    glove("hand_push", [([P(-8.6), P(-29, 3), P(-52, 9), P(-76, 16)], [8.2, 9.0, 9.8, 11.5]),                                           # the finger that pushes
+                        ([P(-76, 16), P(-104, 32, -2), wr], [13, 19, 21]), ([P(-78, 3, 13), P(-106, 24, 10), wr], [11, 17, 19]), ([P(-80, -12, 22), P(-104, 14, 18), wr], [10, 15, 18]),
+                        ([P(-70, -8, 8), P(-48, -16, 10), P(-55, -28, 16)], [10, 9, 8]), ([P(-74, -22, 19), P(-54, -30, 22), P(-62, -40, 26)], [9.5, 8.5, 7.5]), ([P(-82, -30, 28), P(-66, -40, 30), P(-74, -47, 32)], [9, 8, 7]),      # three curled under
+                        ([P(-103, 18, -10), P(-78, 0, -16), P(-55, -6, -13)], [14, 11, 8.5]), ([wr, wr + (-d) * 40 + n * 16], [21, 23])], knit)
+    glove("cuff_push", [([wr + (-d) * 30 + n * 12, wr + (-d) * 62 + n * 25], [25, 26])], cuff)
+    glove("arm_push", [([wr + (-d) * 62 + n * 25, wr + (-d) * 190 + n * 74], [26, 33])], G.plain("sleeve", (0.05, 0.085, 0.13, 1), 0.85, 0.15, tex=2.0))
+    g = 15.0; w2 = P(30, 58, 86)                                                                                                        # where thumb and two fingers hold the thick end
+    glove("hand_turn", [([P(g, -15.5, 3), P(g + 2, -24, 22), P(g + 6, -12, 50), P(g + 8, 24, 70)], [7.8, 9.5, 11.5, 14]),                  # thumb, from below
+                        ([P(g - 5, 15.5, 3), P(g - 3, 29, 19), P(g + 4, 40, 39), P(g + 10, 40, 62)], [7.2, 8.2, 9, 11]), ([P(g + 9, 14.5, 7), P(g + 14, 26, 24), P(g + 18, 34, 46), P(g + 20, 34, 68)], [7.0, 8.0, 9, 11]),      # first and middle finger, from above
+                        ([P(g + 22, 28, 38), P(g + 28, 22, 34), P(g + 27, 20, 48)], [8, 7.5, 7]), ([P(g + 34, 30, 50), P(g + 40, 26, 48), P(g + 37, 22, 60)], [7.5, 7, 6.5]),
+                        ([P(g + 10, 40, 62), w2], [13, 20]), ([P(g + 20, 34, 68), w2], [13, 19]), ([P(g + 8, 24, 70), w2], [15, 19]), ([P(g + 36, 30, 62), w2], [11, 18])], knit)
+    a2 = w2 + d * 8 + n * 30 + y * 34
+    glove("cuff_turn", [([w2, a2], [21, 24])], cuff); glove("arm_turn", [([a2, a2 + d * -15 + n * 95 + y * 160], [25, 31])], M("sleeve") if "sleeve" in G.MATS else knit)
+
+
+@shot
+def drill_by_hand():
+    """page 4 as a photograph: one of the dart's printed screws leaning 45 degrees with its point 1 cm in settled garden soil, a ruler upright beside it, the kitchen scale with a piece of cardboard and a phone behind. Drawn, not tried"""
+    c_ = math.sqrt(0.5); d = np.array([c_, 0.0, -c_]); tip = 10.0 * d                       # along the screw, from its thick end to its point
+    R_ = np.eye(4); R_[:3, 0] = d; R_[:3, 1] = (0, 1, 0); R_[:3, 2] = (c_, 0, c_); T_ = T(tip) @ R_ @ T((-102.63, 0, 0))
+    f = E.Field(17, near=(0.42, 0.34), step=0.001, rough=0.65, heaps=[(0.009, 0.001, 0.015, 0.0022)], flat=[(-0.03, 0.04, -0.025, 0.025, -0.0008, 0.035), (-0.14, 0.04, 0.17, 0.34, -0.002, 0.03)]); ground = f.build()
+    at = ground.data.attributes["moist"]; q = np.empty(len(ground.data.vertices) * 3, np.float32); ground.data.vertices.foreach_get("co", q); q = q.reshape(-1, 3); at.data.foreach_set("value", np.clip(0.62 + 0.25 * f._s(f.a2, q[:, 0] * 14, q[:, 1] * 14, 0.02), 0, 1).astype(np.float32))      # moist all over
+    f.crumbs(30000, R=0.5, smax=0.0046, clear=[(-0.015, 0.024, -0.012, 0.012), (-0.14, 0.04, 0.17, 0.34)], stones=110, straws=260)
+    body = D.Build()
+    mg = G.N("grey_screw"); x_ = mg.sep(mg.mm())[0]; lines = mg.math("SINE", mg.mul(x_, 2 * math.pi / 0.28)); fine = mg.noise(mg.mm(), 2.5, 3.0, 0.7); grey = mg.finish(mg.bsdf(base=srgb("#8a8c8e"), rough=0.60, spec=0.35, normal=mg.bump(mg.add(lines, mg.mul(fine, 0.5)), 0.00007, 1.0)))      # printed upright: the layers lie across the axis
+    printed_drill(T_, grey)
+    if o("hands", 1.0): hands(tip + (8.7 - 102.63) * d, d)
+
+    def box(name, lo, hi, m, bev=1.0, seg=3): b = D.Build(); b.box(lo, hi, m, bev, seg); return b.make(name, "CART")
+    n = N("ruler_wood"); p = n.vm("MULTIPLY", n.mm(), (1.0, 1.0, 0.06)); g = n.noise(p, 0.3, 4.0, 0.6); ruler = n.finish(n.bsdf(base=n.ramp(g, [(0.35, srgb("#d9b660")), (0.55, srgb("#e9cb77")), (0.7, srgb("#f0d68a"))]), rough=0.5, spec=0.35, normal=n.bump(g, 0.0001, 0.6)))
+    ink = G.plain("ink", (0.015, 0.012, 0.01, 1), 0.5); rx, ry = 40.0, 16.0; box("ruler", (rx, ry, -14.0), (rx + 25.0, ry + 3.0, 158.0), ruler, 0.6)
+    for k in range(151): L = 11.0 if k % 10 == 0 else (8.0 if k % 5 == 0 else 5.0); box("tick", (rx + 0.3, ry - 0.12, k - 0.14), (rx + L, ry + 0.05, k + 0.14), ink, 0.03, 1)
+
+    white = G.plain("scale_white", (0.55, 0.56, 0.57, 1), 0.35, coat=0.2); steel = M("steel"); sx, sy = -52.0, 255.0; g0 = float(f.z(sx / 1000, sy / 1000)) * 1000      # the kitchen scale, its display dark
+    box("kscale", (sx - 75, sy - 90, g0 - 1), (sx + 75, sy + 90, g0 + 26), white, 9.0, 5); box("kplate", (sx - 68, sy - 52, g0 + 26), (sx + 68, sy + 82, g0 + 30), steel, 1.5, 3); box("kdisplay", (sx - 30, sy - 90.8, g0 + 6), (sx + 30, sy - 89.6, g0 + 21), G.plain("kdisp", "#2a302c", 0.1, coat=0.6), 0.4)
+    card = G.plain("card", "#9a7748", 0.85, 0.15, tex=1.8); box("cardboard", (sx - 55, sy - 40, g0 + 30), (sx + 55, sy + 70, g0 + 36), card, 0.8, 2)
+    stand = G.plain("stand", (0.05, 0.052, 0.058, 1), 0.38, 0.5, metal_=0.5); px_, py_ = -168.0, 235.0; g1 = float(f.z(px_ / 1000, py_ / 1000)) * 1000
+    b = D.Build(); b.cyl((px_, py_, g1 - 2), (px_, py_, g1 + 8), 38.0, stand); b.cyl((px_, py_, g1 + 6), (px_, py_, g1 + 24), 5.0, stand); b.make("stand", "CART")
+    box("phone", (px_ - 72, py_ - 6, g1 + 18), (px_ + 72, py_ + 2, g1 + 86), stand, 3.5, 5); box("screen", (px_ - 66, py_ - 7, g1 + 22), (px_ + 66, py_ - 5.6, g1 + 82), G.plain("screen", (0.004, 0.005, 0.007, 1), 0.06, 0.5, coat=0.6), 0.6, 2)
+
+    r = np.random.default_rng(8); nl = N("weedleaf"); v_ = nl.noise(nl.mm(), 0.12, 3.0, 0.6); leaf = nl.finish(nl.bsdf(base=nl.mix(v_, srgb("#35621f"), srgb("#6f9433")), rough=0.5, spec=0.35))
+    for x, y, k, size in ((-112, 55, 6, 24), (96, 70, 5, 20), (-150, -30, 4, 16), (58, -62, 4, 11), (150, 170, 6, 30), (-190, 180, 6, 28), (-70, 420, 7, 34), (110, 480, 6, 30), (-40, -95, 3, 9)):
+        weed("weed", x, y, float(f.z(x / 1000, y / 1000)) * 1000, k, size, leaf, r)
+    def patchy(x, y): n_ = f._s(f.a2, x * 9 + 2, y * 9, 0.02); return np.clip(2.2 * n_ - 0.35, 0, 1) * ((np.abs(x) > 0.14) | (y > 0.4)) * (np.hypot(x, y) > 0.12)
+    f.grass(900, (-1.0, 1.0, -0.2, 0.9), patchy, 0.022, 16, 51, "tufts", 0.6, 1.3, 0.008, 0.0012); f.grass(7000, (-2.5, 2.5, 0.8, 3.2), lambda x, y: np.clip(0.6 + f._s(f.a2, x * 4, y * 4, 0.02), 0, 1), 0.035, 22, 52, "behind", 0.7, 1.3, 0.02, 0.002); E.far_grass(3.0)
+    E.sun_sky(o("az", 212.0), o("el", 17.0), o("sun", 4.6), o("sky", 1.0))
+    cam = E.camera(o("cam", (0.02, -0.54, 0.22)), o("tgt", (-0.016, 0.0, 0.064)), o("lens", 62.0), o("f", 4.0), focus=o("focus", (-0.02, -0.008, 0.03)))
+
+
+@shot
+def drill_by_hand_tall():
+    """the same for a phone"""
+    for k, v in (("cam", "0.02,-0.58,0.30"), ("tgt", "-0.036,0.03,0.064"), ("lens", "58")): OPT.setdefault(k, v)
+    drill_by_hand()
 
 
 def main():

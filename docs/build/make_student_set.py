@@ -18,26 +18,33 @@ OUT = os.path.join(ROOT, "docs", "student")
 PS, K37, K38, SAFE, TK = "base/print_sets/", "kedge/pack_v37/", "kedge/pack_v38/", "docs/safety/", "testkit/protocols/"
 AFTER = "docs/report/after_the_drill_test/"
 SETS = [
-    dict(folder="1_NOW_the_first_week", title="Envelope 1: the first week", when=["today"], pic="docs/build/today/garden_pieces.png",
-         goal="At the end you know if one drill bites, how hard your ground is, and which of eight shapes holds best.", not_yet="No battery, no springs, no launcher.",
-         files=[("For_a_parent", SAFE + "FOR_A_PARENT.pdf"), ("TODAY", "docs/build/TODAY.pdf"), ("Small_tests_card_read_before_you_pull", SAFE + "SMALL_TESTS_CARD.pdf"), ("Does_one_drill_bite", "docs/next_version/drill_bite/BITE_TEST.pdf", [], "Do page 1 now. Pages 2 and 3 are an extra, for later."), ("Photos_of_the_wiper_motor", "base/stages/0_measuring_card/0_measuring_card.pdf"),
-                ("Garden_test", "docs/next_version/anchor_tests/GARDEN_PULL_TEST.pdf", ["9. One more hour"]), ("Garden_test_form", "docs/next_version/anchor_tests/PULL_FORM.pdf"), ("How_hard_is_the_ground", "docs/next_version/soil_hardness/NAIL_TEST.pdf"),
-                ("For_an_adult_letter_to_the_police", SAFE + "LETTER_FIREARMS_REGISTRY.md")],
-         more="The drill test is done? Then open envelope 2, it says which way to go. Everything else can wait."),
+    dict(folder="1_NOW_the_first_three_days", title="Envelope 1: the first three days", when=["today"], pic="docs/build/today/garden_pieces.png",
+         goal="At the end you know if one drill bites, the pieces for the garden test are printed, and the motor has its photos.", not_yet="No battery, no springs, no launcher.",
+         files=[("For_a_parent", SAFE + "FOR_A_PARENT.pdf"), ("TODAY", "docs/build/TODAY.pdf"), ("Small_tests_card_read_before_you_pull", SAFE + "SMALL_TESTS_CARD.pdf"), ("Does_one_drill_bite", "docs/next_version/drill_bite/BITE_TEST.pdf", ["The same test with the printed guide", "With the guide: what changes"], "This page is enough. Pages 2 and 3, a printed guide, are left out here."), ("Photos_of_the_wiper_motor", "base/stages/0_measuring_card/0_measuring_card.pdf"),
+                ("For_an_adult_letter_to_the_police", SAFE + "LETTER_FIREARMS_REGISTRY.md"),
+                ("Tonight_print_this", "docs/next_version/faster_print/PRINT_THESE_NEXT.pdf", ["Print these next In this order"]),
+                ("Small_screw_for_a_free_hour", "docs/next_version/set_before/machine/FIRST_HOUR.pdf")],
+         more="Today: sheets 2 to 5. For an adult: sheets 1 and 6. The drill test is done? Open envelope 2, your plan is in there. It names the day for everything else, also for the garden test."),
     dict(folder="2_AFTER_THE_DRILL_TEST", title="Envelope 2: after the drill test", when=["the drill test (envelope 1, sheet 4) is done"], pic="docs/next_version/drill_bite/plate/ends.png",
-         goal="Sheet 1 shows three doors. Take the one that fits your result, then read only that plan: sheet 2, 3 or 4. It says what you do on which day.", not_yet="Print no strong black dart parts. Launcher plates only as your plan says.",
-         files=[("Three_doors", AFTER + "THREE_DOORS.pdf"), ("Plan_YES_it_bites", AFTER + "PLAN_YES.pdf"), ("Plan_HALF_only_sometimes", AFTER + "PLAN_HALF.pdf"), ("Plan_NO_it_does_not", AFTER + "PLAN_NO.pdf"), ("Four_new_drill_ends", "docs/next_version/drill_bite/plate/DRILL_ENDS_TEST.pdf"),
-                ("One_scoop_for_dry_sand", "docs/next_version/one_scoop/TEST_SHEET.pdf"), ("If_you_can_get_to_dry_sand", "docs/next_version/which_ground/SAND_DAY.pdf", ["Second day: one morning on sand"])],
-         more="HALF or NO, print: DRILL_ENDS_1_with_knob_PLA (sheet 5). Only for dry sand, a beach for example (sheets 6 and 7): middle_scoop_PLA, 119 g, 4.4 hours. The small quick_scoop_PLA, 27 g, is for the ten drops only."),
-    dict(folder="3_NEXT_dart_and_winch", title="Envelope 3: the dart and the winch, by hand", any=True, when=["envelope 1 is done (about 1 January)", "the printer has nothing to do: then only sheet 4, a print of 50 minutes"], pic="base/stages/3_winch_by_hand/img/bench.jpg",
+         goal="Sheet 1 shows three doors. Take the one that fits your result, then read only that plan: sheet 2, 3 or 4. The dates are in your calendar page: https://claude.ai/artifact/KvsHZYmqf85m4P4q1DJeeL . Print it from there, 2 pages, and lay it on top.", not_yet="Print no strong black dart parts. Launcher plates only as your plan says.",
+         files=[("Three_doors", AFTER + "THREE_DOORS.pdf"), ("Plan_YES_it_bites", AFTER + "PLAN_YES.pdf"), ("Plan_HALF_only_sometimes", AFTER + "PLAN_HALF.pdf"), ("Plan_NO_it_does_not", AFTER + "PLAN_NO.pdf"), ("How_hard_is_the_ground", "docs/next_version/soil_hardness/NAIL_TEST.pdf"), ("Garden_test", "docs/next_version/anchor_tests/GARDEN_PULL_TEST.pdf", ["9. One more hour"], "The form is sheet 7. The day step by step (GARDEN_DAY) is sheet 15. The chart for the evening is sheet 12."), ("Garden_test_form", "docs/next_version/anchor_tests/PULL_FORM.pdf"),
+                ("Four_new_drill_ends", "docs/next_version/drill_bite/plate/DRILL_ENDS_TEST.pdf"),
+                ("Salt_test_before_the_big_scoop", "docs/next_version/table_test/TABLE_TEST_SHEET.pdf", [], "The file with wheels_and_scoops in its name (zip, 3.4 h, with a small cart) holds the same pieces."), ("One_scoop_for_dry_sand", "docs/next_version/one_scoop/TEST_SHEET.pdf", [], "For the sand day: only file the edges and tape on the coins (test 2). Leave out the ten drops."), ("If_you_can_get_to_dry_sand", "docs/next_version/which_ground/SAND_DAY.pdf", ["Second day: one morning on sand", "Second day: what the numbers mean"], "Pages 1 and 3. Pages 2 and 4 are a longer test, they are left out here."),
+                ("Evening_chart_for_the_garden_test", "docs/next_version/anchor_tests/EVENING_CHART.pdf"),
+                ("What_to_print_next", "docs/next_version/faster_print/PRINT_THESE_NEXT.pdf", ["Tonight: print one file"], "Your plan decides what is next. The word Now only means: nothing stands in its way."),
+                ("Drill_guide_with_a_bottle", "docs/next_version/drill_bite/BITE_TEST.pdf", ["Does one drill pull itself into the ground"], "An extra for the second drill test. It works without it, too."),
+                ("Garden_day_step_by_step", "docs/next_version/test_days/GARDEN_DAY.pdf")],
+         more="HALF or NO, print: the four_drill_ends (sheet 8). Dry sand in reach? First the salt test in a tin (sheet 9). The small scoop digs in: print middle_scoop_PLA, 119 g, 4.4 hours (sheets 10 and 11). It only slides: do not."),
+    dict(folder="3_NEXT_dart_and_winch", title="Envelope 3: the dart and the winch, by hand", any=True, when=["envelope 1 is done and your plan says so (about 2 January)", "the printer has nothing to do: then only sheet 4, a print of 50 minutes", "a rainy evening: then only sheet 8, the camera"], pic="base/stages/3_winch_by_hand/img/bench.jpg",
          goal="At the end the plastic dart swings by hand and the launcher works with a hand crank.", not_yet="No battery, no springs, no motor. The drill test said NO? Then leave sheets 4 to 7 alone.",
          files=[("Dart_clean_and_try", K37 + "KEDGE_v37_after_the_print.pdf"), ("Dart_build_the_first_time", K37 + "KEDGE_v37_build_in_pictures.pdf", ["1 Battery contacts", "5 Sockets and capacitor"]),
                 ("Small_dart_plate_only_if_the_printer_is_free", "kedge/pack_v39/print_now/TRY_TODAY_small_plate.pdf", [], "NOW: only pieces 3 and 4 (1 and 2 need a battery cell: later, with an adult). Files: kedge/pack_v39/print_now"),
-                ("Start_the_launcher", "docs/build/TODAY_2.pdf"), ("Try_the_keys", PS + "TRY_THE_KEYS_FIRST.pdf"), ("How_to_open_a_print_file", PS + "ready/HOW_TO_OPEN_AND_PRINT.pdf"), ("BOOK_1_launcher_by_hand", PS + "BOOK_1_launcher_by_hand.pdf")]),
+                ("Start_the_launcher", "docs/build/TODAY_2.pdf"), ("Try_the_keys", PS + "TRY_THE_KEYS_FIRST.pdf"), ("How_to_open_a_print_file", PS + "ready/HOW_TO_OPEN_AND_PRINT.pdf"), ("BOOK_1_launcher_by_hand", PS + "BOOK_1_launcher_by_hand.pdf"),
+                ("Rainy_evening_camera_and_small_board", "docs/build/ELECTRONICS_BENCH.pdf", ["C. The soldering"], "Evenings A and B: no solder, no battery. Evening C lies in envelope 4.")]),
     dict(folder="4_LATER_motor_side", title="Envelope 4: the motor", when=["BOOK_1 is finished: every box is ticked", "the photos of the motor are sent, and the new motor parts are back"], pic="base/stages/2_motor/img/test.jpg",
          goal="At the end the motor draws and lets go with two rubber bands.", not_yet="Stop after test 3. Tests 4 to 6 need springs: open envelope 5 first.",
          files=[("The_four_plates", PS + "AFTER_EACH_PLATE_motor_side.pdf"), ("Build_the_motor_side", PS + "HOW_TO_BUILD_2_motor_side.pdf"), ("Battery_card", SAFE + "BATTERY_CARD.pdf"), ("Emergency_card", SAFE + "EMERGENCY_CARD.pdf"),
-                ("Wire_the_launcher", "docs/build/wire_guide_launcher.html")]),
+                ("First_solder_joints", "docs/build/ELECTRONICS_BENCH.pdf", ["A. The camera", "B. The small board"], "Evening C: read the battery card (sheet 3) first. An adult is in the room."), ("Wire_the_launcher", "docs/build/wire_guide_launcher.html")]),
     dict(folder="5_LATER_springs_and_shots", title="Envelope 5: springs and shots", when=["BOOK_1 is finished: every box is ticked", "the police have answered in writing and allow it", "an adult is beside you"],
          pic="base/stages/4_launcher/img/spring.jpg", goal="At the end the dummy flies, first with one spring.", not_yet="No spring goes on before the strong black parts are in. Sheets 1 and 2 show how to print them. One of the five big rules on the card is not true: no shot today.",
          files=[("Fit_test_before_the_black_parts", "base/stages/1_fit_test/1_fit_test.pdf"), ("First_the_black_plastic", "docs/next_version/faster_print/BLACK_PLASTIC.pdf"), ("BOOK_3_springs_and_shots", PS + "BOOK_3_springs_and_shots.pdf"), ("Test_day_card_by_hand", SAFE + "TEST_DAY_CARD_HAND.pdf"), ("Test_day_card_with_the_motor", SAFE + "TEST_DAY_CARD_MOTOR.pdf"), ("Emergency_card", SAFE + "EMERGENCY_CARD.pdf"), ("Risk_form_for_the_adult", SAFE + "RISK_ASSESSMENT.pdf")]),
@@ -126,11 +133,14 @@ def cover(b, s, rows, dst):
     from pypdf import PdfReader
     q = b.new_page()
     q.goto("file://" + tmp)
-    for mm in (72, 60, 50, 40):                              # a long list: the picture gets smaller until all is on one page
+    for mm in (72, 60, 50, 40, 30):                              # a long list: the picture gets smaller until all is on one page
         q.add_style_tag(content=f"img{{max-height:{mm}mm!important}}")
         q.pdf(path=dst, prefer_css_page_size=True, print_background=True)
         if len(PdfReader(dst).pages) == 1:
             break
+        if mm == 30:                                          # still too long: smaller letters
+            q.add_style_tag(content="body{font-size:12.4pt!important}h2{margin:3mm 0 1mm!important}img{max-height:26mm!important}")
+            q.pdf(path=dst, prefer_css_page_size=True, print_background=True)
     q.close()
     os.remove(tmp)
     assert len(PdfReader(dst).pages) == 1, (dst, "the cover must be one page")

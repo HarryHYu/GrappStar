@@ -75,8 +75,8 @@ def light(az, el, sun, fill):
 def scene(o):
     cord = o("cord", "#e25d08"); room(); W = winch(cord, o("turn", 12.0)); P, F = W["winch_line_pack"], W["winch_frame"]
     zl = float(P[:, 2].max()) - 0.5; y = float((P[:, 1].min() + P[:, 1].max()) / 2); x0 = float((P[:, 0].min() + P[:, 0].max()) / 2)   # the cord: off the top of the drum, level
-    xs = x0 + 215.0 + 103.0; xw = float(F[:, 0].max())                               # the scale's middle; the frame's front wall
-    b = D.Build(); b.box((xw, -70, 0), (xw + 118, 92, BOARD), wood_mat("board", 1.05), 1.5, 2); b.make("board", "BASE")     # screwed to the front wall
+    xs = x0 + o("gap", 215.0) + 103.0; xw = float(F[:, 0].max())                               # the scale's middle; the frame's front wall
+    b = D.Build(); b.box((xw, -70, 0), (xw + min(118.0, o("gap", 215.0) - 40.0), 92, BOARD), wood_mat("board", 1.05), 1.5, 2); b.make("board", "BASE")     # screwed to the front wall
     for q in scale_thing(): q.location = (xs * D.MM, y * D.MM, (zl - 2.0) * D.MM)
     a = np.linspace(x0, xs - 103.0, 200); D.line_obj("cord", np.c_[a, np.full(200, y), np.full(200, zl)], "LINE", 1.25, m=G.rope("cord", cord))
     t = np.linspace(0, 6 * math.pi, 120); v, f = D.tube(np.c_[xs - 102.4 + 2.3 * np.sin(t), y + t * 0.16 - 1.5, zl + 2.4 * np.cos(t) - 0.6], 0.55, 8); D.obj("knot", D.mesh("knot", v * D.MM, f, G.rope("cord", cord), smooth=80), "LINE")
@@ -92,4 +92,10 @@ def register(g):
         scene(o); light(o("az", 58.0), o("el", 19.0), o("sun", 4.2), o("fill", 1.0))
         E.camera(o("cam", (0.070, -0.730, 0.335)), o("tgt", (-0.010, 0.030, 0.092)), o("lens", 52.0), o("f", 5.6), focus=o("focus", (-0.155, -0.04, 0.09)))
 
+    def winch_bench_tall():
+        """the same upright, seen from behind the crank: the post a little closer, the same light"""
+        g["OPT"].setdefault("gap", "150"); g["OPT"].setdefault("turn", "65"); scene(o); light(o("az", 58.0), o("el", 19.0), o("sun", 4.2), o("fill", 1.0))
+        E.camera(o("cam", (-0.640, -0.790, 0.520)), o("tgt", (-0.045, 0.020, 0.110)), o("lens", 62.0), o("f", 6.3), focus=o("focus", (-0.155, -0.04, 0.09)))
+
+    g["SHOTS"]["winch_bench_tall"] = winch_bench_tall; g["EV"]["winch_bench_tall"] = o("ev", 0.2)
     g["SHOTS"]["winch_bench"] = winch_bench; g["EV"]["winch_bench"] = o("ev", 0.2)

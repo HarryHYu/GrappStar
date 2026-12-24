@@ -127,9 +127,9 @@ Luggage scale, two phones (one films, one ticks), power bank. **Cord: your 1 mm 
 
 ## 8. From the form to the chart
 
-1. Type the form into a copy of `empty_table.csv` (any spreadsheet, save as CSV). Fill in the column `soil` with your soil.
-2. Run `python3 analyse.py my_pulls.csv`. It needs Python with matplotlib.
-3. You get a chart with prediction and pulls side by side, and a text that says for every piece "inside the predicted range" or "SUMS WRONG". `img/example_INVENTED.png` shows an example with **invented** numbers.
+1. Type the kilos into the phone page `results/ENTER_PULLS.html` (or a copy of `empty_table.csv`) and save the table.
+2. `python3 first_numbers/from_phone.py my_pulls.csv`. It needs Python with matplotlib, scipy and Pillow. Then open the result page it names.
+3. You get a table, a figure, what was left out and why, and the sentences you may write (SENTENCES.pdf). For the other pieces: `analyse.py`.
 
 **No computer? EVENING_CHART.pdf:** one page, a pencil dot for every pull, our guesses behind it in grey.
 

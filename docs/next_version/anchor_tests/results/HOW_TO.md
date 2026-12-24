@@ -3,7 +3,7 @@
 You come in with a filled form. **Nothing here has been measured yet. The example picture shows invented numbers.**
 
 1. Open **ENTER_PULLS.html** on the phone. It is one file and needs no internet. If the page does nothing on an iPhone, the Files app only shows a preview: open it on a laptop instead.
-2. Choose the soil and the pieces of your rounds. For the one morning test: settled soil, thick stick, long screw. That is how the page starts.
+2. Choose the soil and the pieces of your rounds. The page starts with settled soil and thick stick, long screw, middle stick. Only two pieces today? Tap the third away.
 3. Type the kg, press the return key. The page goes to the next piece and the next round by itself. "Out" is set already, tap **limit**, **stone** or **broke** if it was that. After stone or broke it goes on with a new round. The order of typing does not matter.
 4. It stops impossible numbers. It asks once about strange ones, for example 40 instead of 4.0.
 5. Rounds 13 to 15: tap **straight up**. They get their own table.
@@ -24,6 +24,10 @@ Try **Practise with invented numbers** first. Your own numbers are not touched.
 - A round in which one piece reached its stop number is not in the ratio. The page says how many there were. Look at them by hand.
 
 The **two scoops** have their own plates and sheets. Like a plough each needs two numbers: the first 5 cm, and 60 to 120 cm. Stop the light scoop at 5 kg, the one scoop at 7 kg. **The scoops are anchors for dry sand only.** In garden soil their team expects them to skate (simulated with published hardness values, not measured in this garden). A scoop digs in or it skates over the ground. If the dots fall into two groups, say both and do not use the middle.
+
+## From the saved table to the finished result, one command
+
+`python3 ../first_numbers/from_phone.py my_pulls.csv` says in plain words what it left out, and makes the table, the figure and the sentences you may write. Open the RESULT.html it names. The sentences for each kind of garden, and the ones never to write: `../first_numbers/SENTENCES.pdf`.
 
 ## On a laptop
 

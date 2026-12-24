@@ -4,7 +4,7 @@ Made by [facts_25.py](facts_25.py). It reads the words of every text, program, w
 
 | | Fact | Right value | Stands in | An old one, in use | Old folders |
 |---|---|---|---|---|---|
-| 1 | Black plastic: drying | 110 to 120 °C, 12 hours, on the printer's bed. Never the kitchen oven | BLACK_PLASTIC.md, HOW_TO_OPEN_AND_PRINT.pdf | none found | 3 |
+| 1 | Black plastic: drying | 110 to 120 °C, 12 hours, on the printer's bed. Never the kitchen oven | BLACK_PLASTIC.md, HOW_TO_OPEN_AND_PRINT.pdf | none found | 2 |
 | 2 | Black plastic: nozzle and bed | 290 and 100 °C (the maker allows 280 to 310 and 100 to 120) | BLACK_PLASTIC.md | `base/tools/pack.py` (launcher prints) | 7 |
 | 3 | Black plastic: which nozzle | hardened steel, 0.4 mm, never brass | BLACK_PLASTIC.md, HOW_TO_OPEN_AND_PRINT.pdf | no old one known |  |
 | 4 | Black plastic: first layer | thin coat of glue stick, door closed | BLACK_PLASTIC.md, HOW_TO_OPEN_AND_PRINT.pdf | no old one known |  |
@@ -22,7 +22,7 @@ Made by [facts_25.py](facts_25.py). It reads the words of every text, program, w
 | 16 | Scoop in the sand | the one scoop: stop at 7 kg. The smaller one (104 g with its coins): never over 4 kg | TEST_SHEET.pdf, USE_THE_SCOOP.pdf, THIN_FOLDER.pdf | none found |  |
 | 17 | Big garden pieces | stop at 15 kg | PULL_FORM.pdf, THIN_FOLDER.pdf | none found |  |
 | 18 | Small red screw | stop at 3 kg | SMALL_TESTS_CARD.md, THIN_FOLDER.pdf | none found | 1 |
-| 19 | Behind and beside a tight rope | 3 m to the side, never in line | TEST_DAY_CARD_MOTOR.md, DART_PULLTEST.md, SMALL_TESTS_CARD.pdf | `docs/build/GrappStar_Build_Guide.md` (follows the rover program); `docs/build/GrappStar_Build_Guide.pdf` (follows the rover program); `jetson/README.md` (rover program); `jetson/grappstar/cli.py` (rover program); `jetson/grappstar/desk.py` (rover program); `jetson/grappstar/mission.py` (rover program); `jetson/grappstar/ui/static/index.html` (rover program) | 1 |
+| 19 | Behind and beside a tight rope | 3 m to the side, never in line | TEST_DAY_CARD_MOTOR.md, DART_PULLTEST.md, SMALL_TESTS_CARD.pdf | none found | 1 |
 | 20 | Free space in front of the launcher | 20 m long, 10 m wide. Everybody 3 m behind | BOOK_3_springs_and_shots.pdf, TEST_DAY_CARD_MOTOR.md, TEST_DAY_CARD_HAND.pdf | none found | 2 |
 | 21 | Glasses | on everybody before the first spring, and when you pull, hammer, cut, solder | BOOK_3_springs_and_shots.pdf, SAFE_THIS_WEEK.pdf | no old one known |  |
 | 22 | Each spring before it is used | hung with 3 kg it is 36 to 42 cm long. Shorter: nobody draws | BOOK_3_springs_and_shots.pdf, TEST_DAY_CARD_HAND.pdf | none found |  |
@@ -37,7 +37,6 @@ Nobody should print or test from them. The number in the table is how many files
 - Behind and beside a tight rope: `docs/test_runs/HARD_GROUND.md` (1)
 - Black plastic: drying: `base/out/base` (1)
 - Black plastic: drying: `base/out/show` (1)
-- Black plastic: drying: `base/pack/coupons` (1)
 - Black plastic: nozzle and bed: `base/out/base` (2)
 - Black plastic: nozzle and bed: `base/out/d51` (3)
 - Black plastic: nozzle and bed: `base/out/show` (2)

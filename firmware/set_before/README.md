@@ -6,7 +6,7 @@ For the machine in [set_before](../../docs/next_version/set_before/machine/MACHI
 
 | File | What |
 |---|---|
-| [EVENING_D.pdf](EVENING_D.pdf) | one sheet, two sides: build it, then the motor turns both ways, stops by itself and shows how much it can lift |
+| [EVENING_D.pdf](EVENING_D.pdf) | three pages: count and wires, build it, then the motor turns both ways, stops by itself and shows how much it can lift |
 | [WIRING.md](WIRING.md) | wires, drawing, supply, limits, counting |
 | `set_before/` | the program: `set_logic.h` (all rules), `set_before.ino` (pins) |
 | `tools/panel.py` | the window with the buttons to hold. `--pretend` tries it without any parts |
@@ -41,6 +41,7 @@ No turn contact on your motor? `nocount` ("table, no counter") does the same wit
 | TIME | 45 s for one press, 150 s for winding | |
 
 - **It never starts by itself.** After power on it is OFF. After every stop that was not your own, the button must be up once.
+- They are typed in the line at the bottom of the window (`set ohm 0.60`, Enter), with the USB cable in.
 - Settings (`set limit 0.19`, `turns`, `min`, `wind`, `wheel`, `ohm`) are forgotten at power off, on purpose.
 - **A hanging program** restarts after 1 s with the motor off. Until then the chip's own limit still works, the button does not: pull the battery.
 

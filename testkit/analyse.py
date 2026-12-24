@@ -74,11 +74,11 @@ LONG_MM = 1200.0                                                    # 60 cm to d
 SMALL = dict(cup=dict(scoop=(160, 90, 220), plough=(155, 80, 210), plate=(240, 120, 480), block=(30, 20, 45), small=(65, 35, 120), flat=(110, 70, 150)),
              grains=dict(salt=1.0, sand=1.2, sugar=0.77, rice=0.8), slide=dict(scoop=25, plough=25, flat=25, small=9), dig=dict(scoop=60, plough=60, flat=60, small=22),
              g_per_kg=30.0, few=3, plough_over=1.3, cubed=(1.9, 2.0, 3.2), cup_stop_g=1000,
-             bite={"bed|150|45": (0, 3), "bed|300|45": (0, 3), "bed|1000|45": (1, 3), "bed|150|20": (0, 3), "ordinary|150|45": (0, 2), "ordinary|300|45": (0, 3), "ordinary|1000|45": (0, 3), "ordinary|150|20": (0, 2)},
+             bite={"bed|150|45": (0, 3), "bed|300|45": (2, 3), "bed|1000|45": (2, 3), "bed|150|20": (0, 3), "ordinary|150|45": (0, 3), "ordinary|300|45": (0, 3), "ordinary|1000|45": (2, 3), "ordinary|150|20": (0, 3)},
              bite_yes_mm=20, bite_no_mm=10, wrong_mm=10, bite_share=0.66, again_n=10, again_share=0.5,
              screw=dict(short=(1, 10), long=None), screw_hold_kg=2.5, screw_stop_kg=dict(short=5, long=3), screw_depth_cm=(4, 10),
              # the hand winch and the stuck cart, highest pull in kg: best, low, high (docs/next_version/winch_rescue/WINCH_RESCUE.pdf). floor: a guess
-             winch=dict(tied=None, floor=(0.5, 0, 0.5), free=(1.5, 0.6, 3), locked=(3.5, 2.4, 7), other=(1.5, 0.6, 3)), winch_out_cm=40, winch_slip_cm=10, winch_tied_cm=1, winch_n=5, winch_yes=0.8, winch_no=0.4,
+             winch=dict(tied=None, floor=(0.5, 0, 0.5), free=(1, 0.3, 2), locked=(2.7, 2, 4.5), other=(1, 0.3, 2)), winch_out_cm=40, winch_slip_cm=10, winch_tied_cm=1, winch_n=5, winch_yes=0.8, winch_no=0.4,
              winch_stop_kg=dict(tied=2.5, floor=5, free=5, locked=5, other=5))
 CLEAR = 0.05                                                         # below this p a difference counts as clear
 # The main questions, both about number 2, the highest pull of the whole film. The first: settled moist soil, dart against plough.

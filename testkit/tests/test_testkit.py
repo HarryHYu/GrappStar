@@ -534,8 +534,11 @@ def test_small_predictions_are_those_of_the_sheets():
     assert [A.SMALL["grains"][k] for k in ("sand", "sugar", "rice")] == [p["other_materials_times"][k] for k in ("dry sand", "sugar", "rice")]
     b = open(os.path.join(d, "drill_bite", "BITE_TEST.md"), encoding="utf-8").read()
     on_sheet = re.findall(r"\| (\d to \d of 3) \|", b)
-    assert b.index("| **Ordinary ground**") < b.index("| **Bed,**") and len(on_sheet) == 8          # the sheet starts with ordinary ground, the list in analyse.py with the bed
-    assert [f"{x} to {y} of 3" for x, y in A.SMALL["bite"].values()] == on_sheet[4:] + on_sheet[:4]
+    assert b.index("| **Ordinary ground**") < b.index("| **Bed,**") and len(on_sheet) == 7          # the sheet starts with ordinary ground, the list in analyse.py with the bed
+    # since 24 December the sheet has three tries turned the WRONG way in place of ordinary ground at 300 g; analyse.py still knows that push, the phone page does not know the wrong way
+    assert re.search(r"\| 150 g, \*\*WRONG way\*\* \|.*\| 0 of 3 \|", b)
+    bite = [f"{x} to {y} of 3" for x, y in A.SMALL["bite"].values()]
+    assert bite[:4] + [bite[4]] + bite[6:] == on_sheet[3:] + on_sheet[:3]
 
 
 def test_committed_made_up_files_are_marked_and_fresh(made):

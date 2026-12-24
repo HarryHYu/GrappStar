@@ -10,7 +10,7 @@ Read sheet 3 first, the safety card. No battery, no springs, no soldering. **The
 
 Take one of the two big pointed screws of the plastic dart you printed, a kitchen scale, cardboard, a ruler, a phone. **Where? An adult shows a spot without cables or pipes, or use a bucket of garden soil.**
 
-Point on the ground, drill leaning about 45 degrees. Push a little (150 g) and turn slowly, up to 40 turns (two dents on the thick end: turn right, one: left). Film it. **Past 2 cm and still going: yes.** Never push harder than 1 kg. Table: sheet 4, `BITE_TEST`.
+Point on the ground, drill leaning about 45 degrees. Push a little (150 g) and turn slowly, up to 40 turns (two dents on the thick end: turn right, one: left). Film it. **Past 2 cm and still going: ONE yes of 3.** Never push harder than 1 kg. Table: sheet 4, `BITE_TEST`.
 
 ### 2. Print the garden plate
 

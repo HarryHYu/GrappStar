@@ -1,8 +1,10 @@
 # Stage 4: the launcher
 
+The folder base/print_sets has the same launcher in the fewest files. **To build it, follow base/print_sets** (BOOK_1 first). This sheet is for testing one piece at a time, or for printing one part again.
+
 The launcher throws the dart. Two or three long springs pull a sled forward along a rail; a yoke on the sled pushes the dart. To draw the springs, a gear pulls the sled back tooth by tooth. The gear has a gap without teeth: when the gap comes round, the sled is free and shoots forward by itself. In this stage you turn that gear by hand with the crank. No motor, no electronics. **Left, right, front and rear** are always meant as you see them when you stand behind the launcher and look the way the dart flies; the crank is on the left.
 
-> **Springs hurt.** Three springs hold about as much energy as a hammer blow. Safety glasses on, always, for everybody in the room, from the moment the first spring is on. Nobody and nothing in front of the launcher, ever, **also not when the red bar is in**: it goes in only for the last part of the draw, and it stops the sled, not the dart. Fingers never on the rail, between yoke and ears, or on the springs while the sled is drawn back. Never shoot with an empty half pipe. In this stage only the dummy flies, never the real dart. An adult is with you for every shot.
+> **Springs hurt.** Three springs hold about as much energy as a hammer blow. Safety glasses on, always, for everybody in the room, from the moment the first spring is on. Nobody and nothing in front of the launcher, ever, **also not when the red bar is in**: it goes in only for the last part of the draw, and it stops the sled, not the dart. Fingers never on the rail, between yoke and ears, or on the springs while the sled is drawn back. Never shoot with an empty half pipe. In this stage only the dummy flies, never the real dart. By hand the dummy flies **without a line**: that is right here. Later, with the motor, it is tied to the line for every shot, and the real dart never flies without the line. An adult is with you for every shot.
 
 ![Finished, with one spring on, the crank on its extension and the winch from stage 3 on the rear end.](ready.jpg "96 mm")
 
@@ -11,7 +13,7 @@ The launcher throws the dart. Two or three long springs pull a sled forward alon
 - 26 screws M3 x 8 and 12 brass inserts M3.
 - The two one-way bearings (47 mm wide steel rings, 20 mm hole).
 - The winch and the hand crank from stage 3. Tape the line's end to the drum: this stage works without the line.
-- The springs, a thick glove, vaseline, and 1 m of the thin line of the dart (it catches a spring that breaks).
+- The springs, a thick glove, vaseline, and 2 m of the thin line of the dart (three loops of about 60 cm: one for each spring, it catches a spring that breaks).
 - Tools: soldering iron, the key or screwdriver for the M3 screws, a screwdriver for the wood screws, pliers, side cutters.
 - A board about 60 x 40 cm, 11 wood screws 3 mm thick and 20 to 25 mm long, a crate of water or something else heavy to stand on the board. Or none of that: see **No board, no screws** below.
 - A big cardboard box with a blanket in it, a tape measure, sticky tape (red if you have it: once round the handle of the red bar), safety glasses for everybody.
@@ -33,13 +35,21 @@ Order: 4a to 4g first. With the PLA parts of 4f do every test WITHOUT springs. T
 
 **Everything at 100 % infill**, also the big flat parts. An older sheet allowed 30 % for some: that sum was too good, do not use it.
 
-| ![](4a_deck_big.jpg "35 mm") | ![](4b_rails.jpg "35 mm") | ![](4c_deck_small_and_tools.jpg "35 mm") | ![](4d_side_left.jpg "35 mm") |
-|---|---|---|---|
-| 4a_deck_big | 4b_rails | 4c_deck_small_and_tools | 4d_side_left |
+| ![](4a_deck_big.jpg "85 mm") | ![](4b_rails.jpg "85 mm") |
+|---|---|
+| 4a_deck_big | 4b_rails |
 
-| ![](4e_side_right.jpg "35 mm") | ![](4f_moving_try.jpg "35 mm") | ![](4g_bumpers.jpg "35 mm") |
-|---|---|---|
-| 4e_side_right | 4f_moving_try, 4h | 4g_bumpers |
+| ![](4c_deck_small_and_tools.jpg "85 mm") | ![](4d_side_left.jpg "85 mm") |
+|---|---|
+| 4c_deck_small_and_tools | 4d_side_left |
+
+| ![](4e_side_right.jpg "85 mm") | ![](4f_moving_try.jpg "85 mm") |
+|---|---|
+| 4e_side_right | 4f_moving_try, 4h |
+
+| ![](4g_bumpers.jpg "85 mm") |
+|---|
+| 4g_bumpers |
 
 ## Put it together
 
@@ -49,7 +59,7 @@ Order: 4a to 4g first. With the PLA parts of 4f do every test WITHOUT springs. T
 
 **Every part has its screw.** Nothing in the launcher stays in place by a tight fit alone. A hole in the plan with no screw in it at the end means that one was forgotten.
 
-1. **Inserts.** 2 into the deck (the two 4 mm holes just behind the two low steps at the front edge), 2 into the rear end of the rear rail (2), 4 into the LEFT flanks of the two rails (2 and 3; the right flanks have smaller holes, the screws go straight in there), 4 into the underside of the yoke (12). Iron at about 220 C for PLA, 280 C for PPA-CF; slowly, straight, level with the surface.
+1. **Inserts.** 2 into the deck (the two 4 mm holes just behind the two low steps at the front edge), 2 into the rear end of the rear rail (2), 4 into the LEFT flanks of the two rails (2 and 3; the right flanks have smaller holes, the screws go straight in there), 4 into the underside of the yoke (12). Iron at about 220 °C for PLA, 280 °C for PPA-CF; slowly, straight, level with the surface. **The iron burns:** hold only its handle, put it back in its stand each time, open a window.
 2. **Bearings into the gears.** A small loose key joins each bearing to its gear. Hold the wide nose of a key to the slot on the bearing's outside. It goes in: that side looks at the bearing. It does not go in: turn the key round, the narrow nose fits. Never the narrow nose in a wide slot. Lay the big gear (4) down with its open seat up, put the key into the pocket from inside, the right nose to the middle, and push the bearing in with your thumbs, its slot over the nose. The last bit goes a little harder: two small bumps press the key into the slot. The same with the drive gear (6). The bearing now keeps the key in. For the springs the keys must be the strong black ones. **Now look with a torch along the slot of each bearing:** plastic must fill it from side to side. A gap of more than half a millimetre means: no key, or the wrong nose. Each bearing grips in one direction only. Look at the open side with the bearing and hold the gear still. DRIVE GEAR: the inner ring must grip when you turn it clockwise. BIG GEAR: the inner ring must slip when you turn it clockwise and grip counter-clockwise. Wrong way round? Pull the bearing out and put it in the other way up.
 3. **Rails.** The big deck tile alone, without the small one, is your stand. Slide the foot of the right side plate (1, the one with the big SQUARE hole) back under the bridge on the tile until it stops, lower its front: the foot drops behind the low step. 1 screw at the front of the foot, and the plate stands by itself. Hold the rear rail (2) against the flat inner face of the plate, its square lugs in the square holes, 2 screws from outside. Then the front rail (3) in the same way, 2 screws. Turn each screw slowly and stop when the head touches: it cuts its thread in the plastic.
 4. **Big gear.** Hold it in the slot under the rail, bearing towards the right side plate. Push the gear axle (5) in from outside: its square goes into the plate, its rib into the slot in the bearing. 2 screws through its round flange into the plate: **never leave these out, this axle carries the brake that holds the drawn springs.** Seen from the left, the gear must now turn clockwise only. **Against play in the brake:** the axle goes in with its rib to the FRONT. Take it out again and stick thin packing tape on the UNDERSIDE of the rib only (picture), one strip on the other, until the axle just still goes in by hand. The top side stays bare: there the steel presses when springs are drawn. Hold the axle and rock the gear: it moves less than before.
@@ -62,9 +72,9 @@ Order: 4a to 4g first. With the PLA parts of 4f do every test WITHOUT springs. T
 
 ![Step 4: the axle in its bearing, cut through, seen from the crank. Tape (orange, drawn too thick) only on the underside of the rib.](tape.jpg "92 mm")
 
-![One foot: its rear tab is under the bridge, its front edge behind the low step, one screw.](feet.jpg "80 mm")
+![One foot: its rear tab is under the bridge, its front edge behind the low step, one screw.](feet.jpg "110 mm")
 
-**No board, no screws?** Leave them out in step 9 and stand the launcher on the floor with weight on the deck: at least **2 kg for one spring, 4 kg for two, 6 kg for three.** A full 2 litre bottle is 2 kg. The first one stands in the right rear corner of the deck, close to the right edge; the next 2 kg (sugar, flour, sand in a flat bag) lie under the rail at the rear; the last bottle stands in front of the first. Nothing may touch the yoke or the springs when the sled goes back. Two screw clamps, or a belt pulled tight over the rear of the deck and round a table, hold just as well. Without weight the rear end jumps up by 2 cm with one spring and by 9 cm with three, just after the dart has gone.
+**No board, no screws?** Leave them out in step 9 and stand the launcher on the floor with weight on the deck: at least **2 kg for one spring, 4 kg for two, 6 kg for three.** A full 2 litre bottle is 2 kg. The first one stands in the right rear corner of the deck, close to the right edge; the next 2 kg (sugar, flour, sand in a flat bag) lie under the rail at the rear; the last bottle stands in front of the first. Nothing may touch the yoke or the springs when the sled goes back. Two screw clamps, or a belt pulled tight over the rear of the deck and round a table, hold just as well. Without weight the rear end jumps up by 2 cm with one spring and by 9 cm with three, just after the dart has gone. **By hand always weigh it down**, also with one spring. (With the motor side on it the launcher is heavier: then other words hold, on the sheet of the motor side.)
 
 ## Test 1: without springs
 
@@ -75,18 +85,18 @@ Order: 4a to 4g first. With the PLA parts of 4f do every test WITHOUT springs. T
 5. Do this ten times. Then once more, slowly, with the red bar (18). At the rear end two lines are cut into the left edge of the rail, with the word BAR between them. When the front edge of the yoke stands between the lines, stop and push the bar from the left through the REAR window of the rail and out on the other side, right in front of the yoke. Hold it against the front edge of the window while it goes in, then let go: it slides back 3 mm and its hook sits behind the far wall. Now it cannot be knocked out. To take it out, push it forward and pull. Pull at the yoke: it cannot come forward any more.
 6. Try the bar in the FRONT window too. It is for a draw that ends early, as the motor does it later with one spring. Rule: **the window just in front of the yoke, never one behind it. None free: no hand goes near.**
 
-![Seen from the left and from above. The second line is still under the yoke: when the yoke's front edge reaches it, the sled flies.](mark.jpg "62 mm")
+![Seen from the left and from above. The second line is still under the yoke: when the yoke's front edge reaches it, the sled flies.](mark.jpg "130 mm")
 
-![There the red bar goes through both walls of the rail, in front of the yoke. The front window is the free one.](bar.jpg "66 mm")
+![There the red bar goes through both walls of the rail, in front of the yoke. The front window is the free one.](bar.jpg "130 mm")
 
 **What the bar cannot do.** It goes in only for the last part of the draw: into the front window from 169 mm on, into the rear one from 210 mm on, and at 241 mm the sled flies. One push of the crank moves the yoke 50 mm. Before that nothing but the gears holds the springs: hands on the crank only. The bar stops the sled, not the dart. And it is made to hold the sled, not to catch a shot: if the sled ever hit it, look for cracks.
 
 ## Changing to the strong black parts
 
-When: the tests without springs are passed, and **before the first spring goes on**. A calculation of the shot says why: when the bumpers stop the sled, the plain yoke is loaded up to its limit in the corner beside its middle block, already with one spring. The black one holds that more than twice over. Print the parts for the launcher in the strong black plastic (PPA-CF; dry the filament first). They are: the sled, the yoke, the four spring pins, the gear axle, the launch sleeve, **the two small keys**, and the winch's shaft and collar (the shafts and gears of the motor side are on the same plates: keep those for later). The two big gears, the two rings and the drum stay as they are.
+When: the tests without springs are passed, and **before the first spring goes on**. A calculation of the shot says why: when the bumpers stop the sled, the plain yoke is loaded up to its limit in the corner beside its middle block, already with one spring. The black one holds that more than twice over. Print the parts for the launcher in the strong black plastic (PPA-CF; dry the filament first). They are: the sled, the yoke, the four spring pins, the gear axle, the launch sleeve, **the two small keys**, and the winch's shaft and collar. The files: 4h and 3d; the black parts of the motor side are 2e and 5e, for later. The two big gears, the two rings and the drum stay as they are.
 
 1. Springs off (sled at the front), crank off. Take the launcher off the deck, then apart in the reverse order of the steps.
-2. The new yoke needs 4 brass inserts: take new ones, or pull the old ones out of the plain yoke (a screw half way in, the hot iron on the brass, pull the screw with pliers). Iron at about 280 C for the black plastic.
+2. The new yoke needs 4 brass inserts: take new ones, or pull the old ones out of the plain yoke (a screw half way in, the hot iron on the brass, pull the screw with pliers). Iron at about 280 °C for the black plastic. **The iron burns:** hold only its handle, put it back in its stand each time, open a window.
 3. Put everything together again with the black parts, fresh vaseline where it was before.
 4. Do tests 1 and 2 of the winch and test 1 of the launcher once more. Then the first spring, see below.
 
@@ -100,9 +110,9 @@ When: the tests without springs are passed, and **before the first spring goes o
 2. The first spring goes on the RIGHT, away from the person at the crank. Its loop into the slot at the very front of the rail, the slot nearer to the rail. Push a pin (17) through from outside until its flat plate touches.
 3. Now lock the pin: 1 screw from above, right behind the pin's flat plate, down into the pin.
 4. Glove on. Pull the other loop back to the fork of the yoke with pliers (about 1 kg). Pin and screw the same way. Then thread a loop of the thin line (about 60 cm, a thick knot) through the whole spring and round both pins, loose: if the steel ever breaks, the line catches the pieces.
-5. **Stop here and go on to "A shot".** When five shots with one spring are good: the second spring goes on the left side in the same way. **Two springs are the normal case.** A third one not before 20 good shots with two, and only for a counted series of 5 to 10 shots: it loads the plastic above the rear feet the most. Do the 10 minute test again with every spring you add. The third one goes on the right again, outside the first one and on the same two pins: take the pins out, hang both loops into their slots, and push each pin through both.
+5. **Stop here. First do the 10 minute test (the next part), once. Only when it is good go on to "A shot".** When five shots with one spring are good: the second spring goes on the left side in the same way. **Two springs are the normal case.** A third one not before 20 good shots with two, and only for a counted series of 5 to 10 shots: it loads the plastic above the rear feet the most. **Do the 10 minute test again with every spring you add.** The third one goes on the right again, outside the first one and on the same two pins: take the pins out, hang both loops into their slots, and push each pin through both.
 
-![One spring on the right side: a pin at each end, a screw from above right behind each flat plate.](spring.jpg "68 mm")
+![One spring on the right side: a pin at each end, a screw from above right behind each flat plate.](spring.jpg "130 mm")
 
 ## The 10 minute test, once, before the first shot
 
@@ -128,11 +138,13 @@ Where: outside on grass, or a hall, in daylight. Free space in front: **20 m lon
 5. Red bar out. Call "Shot". Push on: it flies before this push is over. Your hand is low and far from the springs.
 6. Bar in, or sled at the front, before anybody goes near. Then measure from the front edge of the deck to where it first touched the ground.
 
-| Springs | Moving parts | Should fly | Good if between | Shots |
+| Springs | Moving parts | Should fly (no line) | Good if between | Shots |
 |---|---|---|---|---|
 | 1 (right) | PPA-CF (4h) | 1.8 m | 1.3 and 2.6 m | 5 |
 | 2 | PPA-CF (4h) | 3.9 m | 3.0 and 5.2 m | 5 |
 | 3, if you have a third one | PPA-CF (4h) | 5.4 m | 4.2 and 7.0 m | 5 |
+
+These distances are calculated, nobody has measured them yet: the dummy without a line, the launcher on the ground. Later, tied to the line, it flies a little less far, because the drum brakes it.
 
 After every shot look at: **the inner corner above each rear foot** of the two side plates, the yoke's fork and lugs, the two ears of the front rail, the bumpers, the bridges on the deck, the screws, and the teeth of the sled. White lines, cracks or a gap that was not there before: stop and send a photo. A film from the side in slow motion with a ruler in the picture shows the speed (about 4, 6 and 7 m a second for 1, 2 and 3 springs).
 

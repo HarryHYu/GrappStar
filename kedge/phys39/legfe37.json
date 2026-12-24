@@ -1,0 +1,105 @@
+{
+ "what": "v37 round 4 (coordinator: the leg cheek at the held righting peak): a voxel finite-element model of ONE leg cheek driven by its rigid",
+ "args": {
+  "nflat": 6,
+  "hex_f": 2.81,
+  "hex_rot": 30.0,
+  "top_f": null,
+  "drive_deg": [
+   30.0,
+   150.0,
+   210.0,
+   330.0
+  ],
+  "dgap": null,
+  "bore_r": 3.05,
+  "gap": 0.06,
+  "slot_deg": -90.0,
+  "slot_w": 3.5,
+  "slot_y": [
+   7.3,
+   9.9
+  ],
+  "y0": 7.8,
+  "y1": 11.2,
+  "R": 5.6,
+  "h": 0.3,
+  "T": 305.0,
+  "fix_x": 10.0
+ },
+ "res": {
+  "CCW (righting)": {
+   "T": 305.0,
+   "theta": 0.09215,
+   "p1": [
+    25.4,
+    58.2
+   ],
+   "across_z_tension": [
+    10.8,
+    14.8
+   ],
+   "across_z_shear": [
+    12.4,
+    38.3
+   ],
+   "across_y_tension": [
+    3.7,
+    12.0
+   ],
+   "across_y_shear": [
+    4.3,
+    10.0
+   ],
+   "worst_at": [
+    -1.45,
+    10.05,
+    -2.95
+   ],
+   "F_flat_N": 297.7,
+   "F_round_N": 0.0,
+   "contact_nodes": 52,
+   "coupler_t": [
+    -0.0204,
+    -0.0208
+   ]
+  },
+  "CW": {
+   "T": -305.0,
+   "theta": -0.10565,
+   "p1": [
+    35.2,
+    73.9
+   ],
+   "across_z_tension": [
+    13.3,
+    19.0
+   ],
+   "across_z_shear": [
+    12.7,
+    50.6
+   ],
+   "across_y_tension": [
+    5.0,
+    11.4
+   ],
+   "across_y_shear": [
+    5.5,
+    13.3
+   ],
+   "worst_at": [
+    -0.55,
+    10.05,
+    -3.25
+   ],
+   "F_flat_N": 293.3,
+   "F_round_N": 0.0,
+   "contact_nodes": 52,
+   "coupler_t": [
+    -0.0476,
+    0.0396
+   ]
+  }
+ },
+ "seconds": 145
+}

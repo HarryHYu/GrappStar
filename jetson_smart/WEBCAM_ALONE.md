@@ -63,7 +63,7 @@ The paper [point of no return](../docs/next_version/who_gets_stuck/point_of_no_r
 | 0.30 m/s | ribbed | 0.2 s | 0.3 s | **no** | no | no (28 of 5 cm) |
 
 - **Speed on sand:** smooth wheels up to **0.2 m/s**, ribbed wheels at most **0.05 m/s**, and there only if the program itself stops the wheels.
-- **A person is too slow for ribbed wheels** at any of these speeds.
+- **A person is too slow for ribbed wheels** at any of these speeds. Still, ribs are better: they slip much less often (`WHICH_WHEEL.md`).
 - **What it did to the limits:** the 42 % stayed. New is the "at once" rule: for a sudden stop the warning used to need 0.75 s, now 0.3 s, with no more false alarms on the tuning drives.
 - **Slower is harder to see:** at 0.05 m/s there were 10 false warnings in 600 simulated runs, at 0.1 m/s 1, faster none.
 - The warning for the snow robot (17 field events) came 2.9 s and 1.8 m before the stop on average, 1.0 s and 0.4 m in the worst. It was measured; ours is simulated.
@@ -82,7 +82,7 @@ The rule comes from `docs/next_version/who_gets_stuck/own_wheels/OWN_WHEELS.md` 
 - By that paper it helps only in a shallow hole: a few millimetres deeper than the normal track.
 - **Can the webcam see such a small way? Yes, in clean made-up clips** (34 tries each, on photos of real ground): 0 cm was read as 0.0, 2 cm as 1.9 to 2.1, 4 cm as 3.8 to 4.2. It compares still pictures before and after the push, so dust and shaking during the push don't matter. A camera height that is wrong by 20 % makes the way wrong by 20 %.
 - It works only with **pretended motors**. With real ones it asks a person before the first push: way behind free, belly off the sand, wheels less than half under? The webcam sees none of that.
-- See it on a table: `python3 start.py rescue`. Push the camera: MOVING. Shake it on the spot: DIGGING IN, MOTORS OFF. Pull it slowly back: FREE. Don't: GIVE UP.
+- See it on a table: `python3 ~/GrappStar/jetson_smart/start.py rescue`. Push the camera: MOVING. Shake it on the spot: DIGGING IN, MOTORS OFF. Pull it slowly back: FREE. Don't: GIVE UP.
 
 ## 5. Do it again
 

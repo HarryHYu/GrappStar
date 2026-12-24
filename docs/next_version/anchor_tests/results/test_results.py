@@ -39,6 +39,7 @@ def main():
         sys.path.insert(0, os.path.join(H, "..", "..", "which_ground")); import sand_short as W; w = W.read(os.path.join(out, "INVENTED_sand_short.csv")); assert len(w) == 30 and [x['end_kg'] for x in w if x['piece'] == 'cart half speed'] == [4.5]*5 and [round(x["kg"], 2) for x in w if x["piece"] == "cart turned"] == [2, 2.1, .9, 2.3, 2.4] and [round(x["kg"], 2) for x in W.read(os.path.join(out, "INVENTED_sand_no_push.csv")) if x["piece"] == "cart turned"][2] == .7 and len(W.read(os.path.join(out, "INVENTED_old_sand.csv"))) == 20 and [x["kg"] for x in w if x["piece"] == "one scoop"] == [5, 0, 5, 5, 5] and len(W.ratio(w, "cart locked", "cart free")[0]) == len(W.ratio(w, "one scoop", "cart locked")[0]) == 5
         try: A.read(os.path.join(out, "INVENTED_sand_short.csv")); assert False, "the garden program must refuse the sand table"
         except ValueError: pass
+        sys.path.insert(0, os.path.join(H, "..", "first_numbers")); import from_phone as FP; S = FP.sort_files([os.path.join(out, "INVENTED_all.txt")]); assert S["level"]; got = [FP.run(q, u, os.path.join(d, k)) for k, q, u in (("a", S["level"], None), ("b", f, os.path.join(out, "INVENTED_page_up.csv")))]; assert got[0]["Q"] == got[1]["Q"] and got[0]["kind"] == got[1]["kind"], "the one file gives another answer than the table"
         from matplotlib.image import imread
         for z, (w, h, _) in R.SIZES.items():
             for n in (f"INVENTED_page_{z}.png",): i = imread(os.path.join(out, n)); assert i.shape[:2] == (h, w), (n, i.shape)

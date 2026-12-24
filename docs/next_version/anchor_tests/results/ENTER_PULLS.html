@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Garden pulls</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Garden pull test</title>
 <style>
 *{box-sizing:border-box}html{overscroll-behavior:none;-webkit-text-size-adjust:100%}summary{min-height:52px;padding:12px 0;font-weight:700;cursor:pointer}button{touch-action:manipulation}body{margin:0 auto;max-width:680px;padding:14px 14px 80px;background:#fff;color:#111;font:18px/1.4 Arial,Helvetica,sans-serif}
 h1{font-size:25px;margin:4px 0 6px}h2{font-size:21px;margin:30px 0 8px;border-top:3px solid #111;padding-top:14px}p{margin:8px 0}
@@ -12,7 +12,8 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:4px solid 
 table{border-collapse:collapse;width:100%;font-size:16px;table-layout:fixed}td{overflow-wrap:anywhere}th:nth-child(1){width:15%}th:nth-child(3){width:21%}th:nth-child(4){width:14%}th:last-child{width:92px}td,th{border-bottom:1px solid #bbb;text-align:left;padding:4px}td button{min-height:50px;padding:4px 6px;font-size:15px;width:78px;margin:2px 0}#chart svg{width:100%;height:auto;border:1px solid #bbb}ol{padding-left:24px}li{margin:8px 0}[hidden]{display:none!important}
 </style></head><body>
 <div id="inv" hidden>PRACTICE. INVENTED DATA, NOT A MEASUREMENT</div>
-<h1>Garden pulls</h1>
+<h1>Garden pull test</h1>
+<p class="small">Here: thick stick, long screw, middle stick, and the cart in the sand. The drill by hand, the small screw and the kitchen table are on the other page, Garden test day.</p>
 <p class="small" id="store" role="status"></p><button id="allout0" hidden></button><div id="twice" class="msg bad" role="status" hidden></div>
 <div class="lab">Which test</div><div class="row" id="way"></div>
 <div id="garden"><div class="lab">Soil</div><div class="row" id="soil"></div>
@@ -29,7 +30,7 @@ table{border-collapse:collapse;width:100%;font-size:16px;table-layout:fixed}td{o
 <div class="row"><div><label for="round">Round</label><input id="round" inputmode="numeric"></div><div><label for="piece">Piece</label><select id="piece"></select></div></div>
 <label for="kg" id="kgl">Highest kg in the first 5 cm</label><input id="kg" class="big" inputmode="decimal" enterkeyhint="done">
 <div id="lateBox" hidden><label for="late" id="latel">Highest kg from 60 to 120 cm (0 if it came out before)</label><input id="late" class="big" inputmode="decimal"></div>
-<div class="lab">How did it end?</div><div class="row" id="end"></div>
+<div class="lab">How did it end?</div><div class="row" id="end"></div><p class="small">Cord slipped off, a jerk, or stopped by rain: tap stone and write the word in the note.</p>
 <label for="note">Note (may stay empty)</label><input id="note" maxlength="120">
 <div id="msg" class="msg" role="alert" hidden></div>
 <button class="main" id="save">Save this pull</button><button type="button" id="cancel" hidden style="margin-top:8px">Clear the form</button>
@@ -320,7 +321,7 @@ $("f").onsubmit = e => {
   const t = id => $(id).value.trim(), piece = $("piece").value, r = {way: S.way, soil: sand() ? "dry sand" : S.soil, round: t("round"), piece, kg_first_5cm: t("kg").replace(",", "."), kg_60_to_120cm: sand() && turned(piece) ? "" : sand() || late(piece) && S.way === "level" ? t("late").replace(",", ".") : end === "out" && t("kg") ? "0" : "", end, note: t("note")}; if (real) r.note = "INVENTED " + r.note.replace(/^INVENTED ?/, "");
   const w = sand() ? wrongSand(r, part("sand").filter(o => o !== editing)) : wrong(r, parsed(S.way, editing)); if (w) { say(w[0].toUpperCase() + w.slice(1) + ".", true); return; }
   const d = doubt(r), k = JSON.stringify([r.round, r.piece, r.kg_first_5cm, r.kg_60_to_120cm, r.end]); if (d && sure !== k) { sure = k; say(d + " A typing mistake? Correct it. Is it right? Press save again."); return; }
-  delete r.ok; r.t = Date.now(); const old = editing; if (old) { const a = wasOf(old); if (a !== wasOf(r)) r.was = (old.was ? old.was + "; " : "") + a; Object.assign(old, r, {v: (old.v || 0) + 1}); } else S.rows.push(Object.assign(r, {id: did || newId(), v: 0})); drop(did);
+  delete r.ok; r.t = Date.now(); const old = editing; r.typed = old && old.typed || today(); if (old) { const a = wasOf(old); if (a !== wasOf(r)) r.was = (old.was ? old.was + "; " : "") + a; Object.assign(old, r, {v: (old.v || 0) + 1}); } else S.rows.push(Object.assign(r, {id: did || newId(), v: 0})); drop(did);
   const full = !old && setFor(r.round).every(p => inRound(r.round).some(q => q.piece === p && good(q))), day = sand() ? {5: "the first morning", 10: "the second morning"}[r.round] : S.way === "level" && T3.every(p => S.set.includes(p)) ? {6: "the first morning", 12: "the second morning"}[r.round] : ""; fresh(); keep(); say(!old && !good(r) ? `Written down. Do the whole round again: it is round ${$("round").value} now.` : full && day ? `Round ${r.round} is complete, that was ${day}. Send or save all results tonight.` : ""); $("kg").focus({preventScroll: true});
 };
 let pushWas = ""; $("push").onfocus = () => pushWas = S.push; const setPush = t => { S.push = t; S.pt = Date.now(); keep(); }; $("push").oninput = () => { const t = $("push").value.trim().replace(",", "."); if (t !== S.push && !wrongPush(t)) setPush(t); };
@@ -342,7 +343,9 @@ function result() {
 }
 $("rs").onchange = () => { auto = true; result(); }; $("rp").onchange = () => { auto = false; result(); };
 const pre = () => flagged() ? "INVENTED_" : "", today = () => { const d = new Date(), p = n => String(n).padStart(2, "0"); return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`; };
-const table = way => (flagged() ? "# INVENTED DATA, NOT A MEASUREMENT\n" : "") + (way === "sand" && S.push ? `# helper_push_kg=${S.push}\n` : "") + writeCsv(part(way).map(r => r.was ? {...r, note: [r.note, "changed, was " + r.was].filter(Boolean).join("; ")} : r));
+// the day on which each round was typed stands in a line above the garden table: the result needs to know which rounds belong to day one and which to day two
+const typed = () => { const D = {}; part("level").forEach(r => { if (r.typed) (D[r.typed] = D[r.typed] || new Set()).add(+r.round); }); const k = Object.keys(D).sort(); return k.length ? `# typed on ${k.map(d => `${d} rounds ${[...D[d]].sort((a, b) => a - b).join(" ")}`).join("; ")}\n` : ""; };
+const table = way => (flagged() ? "# INVENTED DATA, NOT A MEASUREMENT\n" : "") + (way === "sand" && S.push ? `# helper_push_kg=${S.push}\n` : "") + (way === "level" ? typed() : "") + writeCsv(part(way).map(r => r.was ? {...r, note: [r.note, "changed, was " + r.was].filter(Boolean).join("; ")} : r));
 
 // ---- out of the phone. The pulls are safe only when they have left it: remember which ones were saved or copied last
 const safe = way => { S.rows.forEach(r => { if (!way || r.way === way) S.out[r.id] = r.v || 0; }); keep(); };
@@ -357,9 +360,10 @@ async function give(data, name, type) {                           // true: it is
 const tell = t => { $("told").textContent = t; if (t) $("told").scrollIntoView({block: "nearest"}); };
 async function copy(t, b) { $("text").hidden = false; $("text").value = t; let ok = false; try { await navigator.clipboard.writeText(t); ok = true; } catch (e) { $("text").focus(); $("text").select(); try { ok = document.execCommand("copy"); } catch (x) { } } tell(ok ? "Copied. Paste it into a chat or a mail to yourself." : "Copying is not allowed here. Press long on the text below and choose Copy."); if (ok) $("text").hidden = true; return ok; }
 for (const [id, w, f] of [["csv", "level", "my_pulls.csv"], ["csvup", "up", "my_pulls_up.csv"], ["csvsand", "sand", "sand_short.csv"]]) $(id).onclick = async () => { if (await give(table(w), pre() + f, "text/csv")) safe(w); };
-const tables = () => [["level", "Garden, level. my_pulls.csv"], ["up", "Garden, straight up. my_pulls_up.csv"], ["sand", "Sand test. sand_short.csv"]].filter(x => part(x[0]).length).map(([w, t]) => `${t}:\n${table(w)}`).join("\n");
-// one file with everything: first what to read, then the tables, last the lines this page can read back. As .txt, because phones do not pass every other kind on
-const allName = () => `${pre()}garden_pulls_${today()}.txt`, allText = () => [`${flagged() ? "INVENTED DATA, NOT A MEASUREMENT\n" : ""}Garden pulls and sand test, ${today()}. ${$("count").textContent}`, ...(M ? M.sentences : []), $("up").textContent, $("rep").textContent, S.push && `Helper's push from the dry run: ${S.push} kg`, tables(), "For this page, please do not change:", JSON.stringify({kit: "garden_pulls", rows: S.rows, push: S.push, pt: S.pt})].filter(Boolean).join("\n\n") + "\n";
+const tables = () => [["level", ""], ["up", "straight up:\n"], ["sand", "sand test, sand_short.csv:\n"]].filter(x => part(x[0]).length).map(([w, h], i) => (i ? h : "") + table(w)).join("\n");
+// one file with everything: what to read stands behind #, so first_numbers/from_phone.py takes the same file; the last line is for this page. As .txt, because phones do not pass every other kind on
+const allName = () => `${pre()}garden_pulls_${today()}.txt`, behind = L => L.filter(Boolean).join("\n\n").split("\n").map(l => ("# " + l).trim()).join("\n") + "\n";
+const allText = () => behind([`${flagged() ? "INVENTED DATA, NOT A MEASUREMENT\n" : ""}Garden pull test and sand test, ${today()}. ${$("count").textContent}`, ...(M ? M.sentences : []), $("up").textContent, $("rep").textContent, S.push && `Helper's push from the dry run: ${S.push} kg`]) + "\n" + tables() + "\n" + behind(["For the phone page, please do not change: " + JSON.stringify({kit: "garden_pulls", rows: S.rows, push: S.push, pt: S.pt})]);
 async function allOut() {
   tell(""); const how = howOut(), n = S.rows.length; if (how === "send") { try { await navigator.share({files: [new File([allText()], allName(), {type: "text/plain"})], title: allName()}); safe(); tell(`Handed over: ${n} pulls. Look if they have arrived.`); } catch (e) { tell("Not sent. Press again, or use Copy the table."); } return; }
   if (how === "copy") { if (await copy(allText())) safe(); } else if (await give(allText(), allName(), "text/plain")) { safe(); if (FRAMED ? SAVER : true) tell(`Saved: ${allName()}. Look into your downloads and send it to yourself.`); } else if (!$("told").textContent) tell("Not saved. Press again, or use Copy the table.");
@@ -369,7 +373,7 @@ for (const z of ["slide", "A4", "phone"]) $("p_" + z).onclick = () => { const i 
 
 // ---- back in
 function findKit(s) { const a = s.search(/\{\s*"kit"\s*:\s*"garden_pulls"/); if (a < 0) return null; let deep = 0, q = false; for (let i = a; i < s.length; i++) { const c = s[i]; if (q) { if (c === "\\") i++; else if (c === '"') q = false; } else if (c === '"') q = true; else if (c === "{") deep++; else if (c === "}" && !--deep) try { const d = JSON.parse(s.slice(a, i + 1)); return Array.isArray(d.rows) ? d : null; } catch (e) { return null; } } return null; }
-const clean = r => { const o = {}; for (const k of ["id", "way", "was", ...COLUMNS]) if (r[k] !== undefined) o[k] = String(r[k]); for (const k of ["v", "t"]) o[k] = +r[k] || 0; for (const k of COLUMNS) o[k] = o[k] || ""; return o; };
+const clean = r => { const o = {}; for (const k of ["id", "way", "was", "typed", ...COLUMNS]) if (r[k] !== undefined) o[k] = String(r[k]); for (const k of ["v", "t"]) o[k] = +r[k] || 0; for (const k of COLUMNS) o[k] = o[k] || ""; return o; };
 function putIn(way, rows, more) {                                  // a whole table: it takes the place of the one that is here
   const go = () => { aside(); part(way).forEach(r => S.del[r.id] = 1); S.rows = S.rows.filter(r => r.way !== way).concat(rows.map(r => Object.assign(r, {id: newId(), v: 0, t: Date.now()}))); S.way = way; if (more) more(); fresh(); keep(); say(`${rows.length} pulls read.`); };
   const n = part(way).length; if (n) ask(`Replace the ${n} pulls that are here by the ${rows.length} of the file?`, "Replace them", go); else go();

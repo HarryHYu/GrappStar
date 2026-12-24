@@ -122,7 +122,7 @@ def in_zip():
     """{source: name} of the sheets that lie in Print_these_next.zip, folder sheets (from the list in print_these_next.py, nothing is started there)"""
     import ast
     t = open(os.path.join(ROOT, "docs/next_version/faster_print/print_these_next.py"), encoding="utf-8").read()
-    v = eval(compile(ast.Expression(ast.parse(re.search(r"(?m)^SHEETS = (\[.*\])$", t)[1], mode="eval").body), "SHEETS", "eval"), {"N": "docs/next_version/"})          # our own file: a list of names
+    v = eval(compile(ast.Expression(ast.parse(re.search(r"(?ms)^SHEETS = (\[.*?\])$", t)[1], mode="eval").body), "SHEETS", "eval"), {"N": "docs/next_version/"})          # our own file: a list of names
     return {q: os.path.splitext(n)[0] for n, q in v}
 
 

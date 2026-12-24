@@ -193,7 +193,9 @@ def chart(pulls, P, fn, invented):
     H = [Line2D([], [], color=BAND, lw=10, label="predicted range"), Line2D([], [], color=SOFT, lw=0, marker="|", ms=12, mew=2, label="best guess"), Line2D([], [], color=BLUE, lw=0, marker="o", ms=6, label="your pull"), Line2D([], [], color=BLUE, lw=0, marker=">", ms=6, label="stopped at the limit")]
     fig.tight_layout(rect=(0, 0, 1, 1 - (.75 if invented else .4) / fig.get_figheight())); fig.legend(handles=H, loc="upper center", ncol=4, frameon=False, fontsize=9.5, bbox_to_anchor=(.5, 1 - (.32 if invented else 0) / fig.get_figheight()))
     if invented: fig.text(.5, 1 - .08 / fig.get_figheight(), "INVENTED DATA, NOT A MEASUREMENT", ha="center", va="top", fontsize=13, fontweight="bold", color="#b3261e")
-    fig.savefig(fn, dpi=160, facecolor="white"); plt.close(fig); return True
+    fig.savefig(fn, dpi=160, facecolor="white"); plt.close(fig)
+    if invented and fn.lower().endswith(".png"): sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../../testkit")); from stamp import stamp; stamp(fn)
+    return True
 
 
 def main(fn):

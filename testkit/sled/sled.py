@@ -177,6 +177,7 @@ def chart(rows, R, fn, title):
     if R["made_up"]:
         ax.text(0.5, 0.5, "MADE UP DATA", transform=ax.transAxes, fontsize=34, color="#c8c8c8", ha="center", va="center", rotation=12, zorder=0, fontweight="bold")
     fig.tight_layout(); fig.savefig(fn); plt.close(fig)
+    if R["made_up"] and str(fn).lower().endswith(".png"): __import__("sys").path.insert(0, __import__("os").path.join(__import__("os").path.dirname(__import__("os").path.abspath(__file__)), "..")); from stamp import stamp; stamp(str(fn), "MADE UP")
 
 
 def main(argv=None):

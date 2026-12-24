@@ -19,7 +19,7 @@
 - [ ] **Slips:** write 1 to 18 big on 18 slips, and P for practice. Day two: 19 to 38. A round again gets new numbers: 51 and up, on day two 61 and up. Never the same number twice.
 - [ ] **Phones:** charge both and the power bank. 5 GB free on the one that films. On the other a ticking clock app (60 ticks a minute), try it, screen set to stay on.
 - [ ] **Phone page:** open the page "Garden pull test" (the link is in your calendar page) once on the phone you will type on. It is the file `ENTER_PULLS.html`. Nothing happens? Take a laptop.
-- [ ] **Try the scale:** hang up a bottle, then lift it a little. The number must fall again. It stays? Switch the hold function off. Leave it lying: after how many minutes does it switch itself off? New battery in it? Nothing printed and nothing with a battery stays in a closed car.
+- [ ] **Try the scale:** hang up a bottle, then lift it a little. The number must fall again. It stays? Switch the hold function off. When does it switch itself off? New battery in it? Nothing printed and nothing with a battery stays in a closed car.
 - [ ] **Make the cord** (picture): 2 m, a loop in each end. Make two. It goes round the neck under the head, not through the hole. Tape a ruler on the board.
 
 ![Cord, no knot to untie](img/cord.png)
@@ -42,7 +42,7 @@
 
 | Clock | Student | Helper (an adult) |
 |---|---|---|
-| **0:00** | Thumb test: goes in with a good push? Write it down. Later all three pieces go 8 cm deep. | Day one: fills the jar: soil, water, a drop of washing-up liquid. Shakes 3 min, marks the sand after 1 min. Washes hands. |
+| **0:00** | Thumb test: goes in with a good push? Write it down. **Only a fingernail marks it? No hammering, no pulls today.** Water it, and take the morning after next. Later all three pieces go 8 cm deep. | Day one: fills the jar: soil, water, a drop of washing-up liquid. Shakes 3 min, marks the sand after 1 min. Washes hands. |
 | **0:15** | Marks 32 places with short twigs, laid flat so that the cord passes over them: 4 rows of 8, 40 cm apart, a field 2.8 m wide and 1.2 m deep. Begins with the far row. Board and puller stay outside, at the near edge. Walks round the field, never through it. Day two: 4 new rows behind the old ones, kneeling on the old field. Both fit into 3 x 3 m. | Hangs up 2 litres, writes the kg on the form. Lays the scale flat, sets it to zero. Phone 1 on its stand, in flight mode. Phone 2 ticks 60 a minute. |
 | **0:35** | **Practice pull with the thick stick, does not count,** at the last twig of the near row. Push it in by hand until it stands, then hammer, soft wood on top.  | Films this one **with the piece in the picture**. Plays the film: can you read every number? The slip and the ruler too? Then sets the phone close to the scale, as for the real pulls, and films 10 seconds more. |
 | **0:45** | **Three rounds** (9 pulls). Piece in, cord on, pull. | Says only the slip number aloud, never the piece: the reader hears it. Slip into the picture, starts the film, calls "STOP" at 15 kg, writes how it ended. Rounds 1 and 2: a photo of each piece in the ground and of its hole, ruler beside it. |

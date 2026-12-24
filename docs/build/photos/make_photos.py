@@ -60,7 +60,7 @@ class Form:
     def fixed(s, key, u, wrong, text, truth=None, dx=27):
         """a crossed-out number and the right one above it"""
         x = s.p.write(u[0] - dx, u[3] - 3, wrong, 9); s.p.cross(u[0] - dx, x, u[3] - 3, 9); s.p.write(u[0] - dx + 13, u[3] - 11, text, 8.5); s.T[key] = dict(value=truth or text, ask=None)
-def drill(seed, V, kg=(), bed=True, **ink):
+def drill(seed, V, kg=(), bed=True, top=None, **ink):
     """V: {(line, try): (mm text, going) or a function}"""
     f = Form("drill", THIN, 3, seed, **ink); mm = units(f.w, "mm", 480, 830); L = ("ordinary 150 leaning", "ordinary 150 WRONG way", "ordinary 1kg leaning", "ordinary 150 flat", "bed 150 leaning", "bed 1kg leaning", "bed 150 flat"); go = units(f.w, "going", 480, 830); K = units(f.w, "kg", 480, 830)
     for i, l in enumerate(L):
@@ -72,15 +72,24 @@ def drill(seed, V, kg=(), bed=True, **ink):
             else: f.put(f"{l} try {t+1} mm", u, text, how[1] if len(how) > 1 else None, how[0] if how else None)
             if going: f.p.tick(g[0] - 13, g[3] - 2)
             f.T[f"{l} try {t+1} going"] = dict(value="yes" if going else "no", ask=how[2] if len(how) > 2 else None)
-    for (i, t), v in dict(kg).items(): f.put(f"{L[i]} try {t+1} kg", K[(0 if i == 0 else 3) + t], v[0], *v[1:])
+    if top:                                                                   # the student's own guess, the day of the first visit, the day of the bed
+        a = [w for w in f.w if w[4] == "in?"][-1]; f.p.write(a[2] + 5, a[3] - 3, top[0]); f.T["own guess"] = dict(value=top[0], ask=None)
+        for w, d in zip([w for w in f.w if w[4] == "Date"], top[1:]): f.p.write(w[2] + 5, w[3] - 3, d); f.T["day"] = dict(value=d, ask=None)
+    for (i, t), v in dict(kg).items():
+        u = K[(0 if i == 0 else 3) + t]; a, c, b = v[0].partition(",")
+        if c and top: f.p.write(u[0] - 50, u[3] - 3, a, 9.5); f.p.write(u[0] - 24, u[3] - 3, b, 9.5); f.T[f"{L[i]} try {t+1} kg"] = dict(value=f"{a}.{b}", ask=None)        # the page prints the point
+        else: f.put(f"{L[i]} try {t+1} kg", u, v[0], *v[1:])
     return f
-def garden(seed, day, V, order="315264", **ink):
-    f = Form("garden", THIN, 7, seed, **ink); no, kg = units(f.w, "no.", 150, 640), units(f.w, "kg", 150, 640); E = {n: units(f.w, n, 150, 640) for n in ("out", "limit", "broke", "stone", "other")}; o = units(f.w, "order:"); d = next(w for w in f.w if w[4] == "Date"); f.p.write(d[2] + 6, d[3] - 3, "28 Dec" if day == 1 else "29 Dec"); q = [w for w in f.w if w[4] == ("one" if day == 1 else "two") and abs(w[1] - d[1]) < 4][0]; f.p.ring(q[0] - 22, q[1] - 2, q[2] + 3, q[3] + 2); q = [w for w in f.w if w[4] == "settled"][0]; f.p.ring(q[0] - 3, q[1] - 2, q[2] + 26, q[3] + 2); f.T["day"] = dict(value=day, ask=None); f.T["soil"] = dict(value="settled soil", ask=None); slip = (day - 1) * 30
+sys.path.insert(0, os.path.join(ROOT, "docs/next_version/anchor_tests")); sys.path.insert(0, os.path.join(ROOT, "docs/next_version/which_ground")); from garden_order import ORDER as GO; from sand_short import ORDER as SO          # the printed orders
+G.setdefault("T", (.6, [[(.02, .97), (.58, 1)], [(.3, .98), (.28, 0)]])); G.setdefault("L", (.5, [[(.1, 1), (.08, .02), (.48, .04)]])); G.setdefault("M", (.7, [[(.05, 0), (.1, 1), (.34, .4), (.6, 1), (.64, 0)]]))
+def garden(seed, day, V, **ink):
+    f = Form("garden", THIN, 7, seed, **ink); y0 = next(w for w in f.w if w[4] == "Round")[3]; y1 = next(w for w in f.w if w[4] == "again")[1] + 60; no, kg = units(f.w, "no.", y0, y1), units(f.w, "kg", y0, y1); E = {n: units(f.w, n, y0, y1) for n in ("out", "limit", "broke", "stone", "other")}; d = next(w for w in f.w if w[4] == "Date"); f.p.write(d[2] + 6, d[3] - 3, "28 Dec" if day == 1 else "29 Dec"); q = [w for w in f.w if w[4] == ("one" if day == 1 else "two") and abs(w[1] - d[1]) < 4][0]; f.p.ring(q[0] - 22, q[1] - 2, q[2] + 3, q[3] + 2); q = [w for w in f.w if w[4] == "settled"][0]; f.p.ring(q[0] - 3, q[1] - 2, q[2] + 26, q[3] + 2); f.T["day"] = dict(value=day, ask=None); f.T["soil"] = dict(value="settled soil", ask=None)
     for r, row in V.items():
-        if r > 6: a = [w for w in f.w if w[4] == "round" and w[1] > 480][r - 7]; f.p.write(a[2] + 3, a[3] - 2, str(row[3])); name = f"again round {row[3]}"
-        else: name = f"round {r + 6 * (day - 1)}"; f.p.write(o[r - 1][2] + 5, o[r - 1][3] - 2, order[r - 1])
+        if r > 6: a = units(f.w, "again", y0, y1)[r - 7]; f.p.write(a[0] + 5, a[3] + 11, str(row[3])); name = f"again round {row[3]}"
+        else: name = f"round {r + 6 * (day - 1)}"
         for j, (n, v) in enumerate(zip(("thick", "long", "middle"), row)):
-            i = 3 * (r - 1) + j; slip += 1; f.p.write(no[i][2] + 3, no[i][3] - 2, str(slip), 8.5)
+            at = GO[row[3] if r > 6 else r].index("TLM"[j]); i = 3 * (r - 1) + at          # the boxes stand in the order of pulling
+            if r > 6: f.p.write(no[i][0] - 18, no[i][3] - 2, "TLM"[j], 9)
             if v is None: f.T[f"{name} {n} kg"] = dict(value=None, ask="empty box in a round that was pulled"); w = E["out"][i]; f.p.ring(w[0] - 2, w[1] - 1, w[2] + 2, w[3] + 1); f.T[f"{name} {n} end"] = dict(value="out", ask=None); continue
             text, end, *how = v
             if text:
@@ -90,19 +99,19 @@ def garden(seed, day, V, order="315264", **ink):
             w = E[end][i]; f.p.ring(w[0] - 2, w[1] - 1, w[2] + 2, w[3] + 1); f.T[f"{name} {n} end"] = dict(value=end, ask=how[2] if len(how) > 2 else None)
     return f
 def sand(seed, V, **ink):
-    f = Form("sand", THIN, 11, seed, **ink); at = [min((w for w in f.w if w[4] == n and w[0] < 40 and w[1] > 400), key=lambda w: w[1]) for n in ("LOCKED", "FREE")]; kg = [(x + 30, y[1], x + 45, y[3] + 17) for y in at for x in (178, 244, 308, 372, 437, 503)]; d = next(w for w in f.w if w[4] == "Date"); f.p.write(d[2] + 8, d[3] - 3, "10 Jan"); row = at[0][1] - 92; W = [w for w in f.w if row < w[1] < row + 50]                 # the date line: each blank stands right of its words
-    for t, v in ((("litres", "showed"), "2.0"), (("and", "load"), "5.0"), (("Wheels",), "9.5"), (("cm", "high,"), "1.4")):
-        q = next(W[i + len(t) - 1] for i in range(len(W)) if tuple(w[4] for w in W[i:i + len(t)]) == t); f.p.write(q[2] + 5, q[3] - 3, v)
+    f = Form("sand", THIN, 11, seed, **ink); d = next(w for w in f.w if w[4] == "Date"); f.p.write(d[2] + 8, d[3] - 3, "10 Jan"); W = [w for w in f.w if d[1] - 4 < w[1] < d[1] + 45]; top = next(w for w in f.w if w[4] == "Highest" and w[1] > d[1])[1]; C = sorted((w for w in f.w if w[4] in ("L", "F", "T") and w[0] > 150 and top < w[1] < top + 130), key=lambda w: (round(w[1] / 9), w[0])); assert len(C) == 18; at = lambda k, r: C[6 * SO[r + 1].index(k[0].upper()) + r]                 # the date line: each blank stands right of its words
+    for t, v in ((("litres", "showed"), "2.0"), (("and", "load"), "5.0"), (("Wheels",), "9.5"), (("high,",), "1.4")):
+        q = next(W[i + len(t) - 1] for i in range(len(W)) if tuple(w[4] for w in W[i:i + len(t)]) == t); f.p.write(q[2] + 6, q[3] - 3, v)
     q = next(W[i] for i in range(1, len(W)) if W[i][4] == "cm" and W[i - 1][4] == "to"); f.p.write(q[0] - 28, q[3] - 3, "20")
     for i, k in enumerate(("locked", "free")):
         for r in range(6):
-            v = V[k][r]; key = f"round {r+1} {k}"; j = 6 * i + r
+            v = V[k][r]; key = f"round {r+1} {k}"; c = at(k, r); u = (c[2] + 32, c[1], c[2] + 32, c[3])
             if v is None: f.T[key + " kg"] = dict(value=None, ask="empty box in a round that was pulled"); continue
             text, end, *how = v
-            if how and how[0] == "fixed": f.fixed(key + " kg", kg[j], how[1], text)
-            else: f.put(key + " kg", kg[j], text, how[1] if len(how) > 1 else None, how[0] if how else None)
-            if end == "limit": f.p.write(kg[j][0] - 27, kg[j][3] - 16, "limit", 7)
+            if how and how[0] == "fixed": f.fixed(key + " kg", u, how[1], text)
+            else: f.put(key + " kg", u, text, how[1] if len(how) > 1 else None, how[0] if how else None)
             f.T[key + " end"] = dict(value=end, ask=None)
+            if end == "limit": f.p.write(c[2] + 6, c[3] - 11, "limit", 7)
     return f
 def salt(seed, V=None, drops=None, **ink):
     """V: 16 numbers for the table of the long sheet "Wheel test 1". drops: up to three lines of Y and N for page 9"""
@@ -138,8 +147,8 @@ def twelve(s):
     ("drill", drill(20 + s, {(0, 0): ("9", NO), (0, 1): ("14", NO), (0, 2): ("1~7", NO, "1 and 7 look alike: 17 or 11", "17"), (1, 0): ("7", NO), (1, 1): ("5", NO), (1, 2): ("6", NO), (2, 0): ("4,5", Y, "4,5 or 45? A drill with 1 kg that is still going at 4.5 mm fits nothing, 4,5 may be cm", "45" if B else "45"), (2, 1): ("41", Y), (2, 2): ("48", Y, "fixed", "43"), (3, 0): ("8", NO), (3, 1): ("6", NO), (3, 2): ("9", NO), (4, 0): ("22", Y), (4, 1): ("27", Y), (4, 2): ("19", NO), (5, 0): ("60", Y), (5, 1): ("57", Y), (5, 2): ("60", Y), (6, 0): ("15", NO), (6, 1): ("21", Y), (6, 2): ("13", NO)}, {(0, 0): ("0",), (0, 1): ("0,2",), (0, 2): ("0,3",), (2, 0): ("1,2",), (2, 1): ("0,9",), (2, 2): ("12", "12 kg cannot be: the stop is 3 kg. Perhaps 1,2", "1.2")}, **BLACK), dict(angle=-12, blur=1.2, shadow=(1.2, .45, .55))),
     ("drill", drill(30 + s, {(0, 0): ("3", NO), (0, 1): ("4", NO), (0, 2): ("3", NO), (1, 0): ("3", NO), (1, 1): ("2", NO), (1, 2): ("3", NO), (2, 0): ("6", NO), (2, 1): ("8", NO), (2, 2): ("7", NO), (3, 0): ("2", NO), (3, 1): ("3", NO), (3, 2): ("4", NO), (4, 0): ("8", NO), (4, 1): ("6", NO), (4, 2): ("7", NO), (5, 0): ("9", NO), (5, 1): ("8", NO), (5, 2): ("9", NO, "under the thumb", "9"), (6, 0): ("5", NO), (6, 1): ("6", NO), (6, 2): ("5", NO, "under the thumb", "5")}, {}, **PENCIL), dict(angle=17, blur=1.3, shadow=(-.5, .3, .1), finger=(480, 782))),
     ("garden", garden(40 + s, 1, {1: (("6,2", "out"), ("5,4", "out"), ("4,9", "out")), 2: (("7,1", "out"), ("6,3", "out"), ("5,2", "out")), 3: (("5,8", "out"), ("4,7", "out", "fixed", "7,4"), ("4,4", "out")), 4: (("6,6", "out"), ("5,9", "out"), ("5,5", "out")), 5: (("7,4", "out"), ("6,8", "out"), ("5,1", "out")), 6: (("6,0", "out"), ("5,2", "out"), ("4,8", "out"))}, **BLUE), dict(angle=-7, blur=.9, shadow=(.8, .35, .7))),
-    ("garden", garden(50 + s, 1, {1: (("6.45", "out"), ("5.1~7", "out", "5.17 or 5.11", "5.17"), ("4.80", "out")), 2: (("7.20", "out"), ("66,4", "out", "66,4: newtons? kg stops at 15", "6.77 or ask"), ("5.05", "out")), 3: (("5.90", "out"), ("", "stone"), ("4.35", "out")), 4: (("6.10", "out"), None, ("5.20", "out")), 5: (("7.05", "out"), ("6.30", "out"), ("45", "out", "45 kg cannot be: 4.5?", "4.5")), 6: (("5.75", "out"), ("5.50", "out"), ("4.65", "out")), 7: (("6.20", "out"), ("5.60", "out"), ("4.70", "out"), 3)}, order="142635", **BLACK), dict(angle=11, blur=1.2, shadow=(2.2, .5, -.2))),
-    ("garden", garden(60 + s, 2, {1: (("7,3", "out"), ("6,1", "out"), ("5,6", "out")), 2: (("6|,4", "out"), ("5|,7", "out"), ("4|,9", "out")), 3: (("15", "limit"), ("8,2", "out"), ("6,9", "out")), 4: (("6,8", "out"), ("6,6", "out"), ("5,3", "out")), 5: (("7,7", "out", "under the thumb", "7.7"), ("5,9", "out"), ("5,0", "out")), 6: (("6,3", "out", "under the thumb", "6.3"), ("6,2", "out"), ("4,6", "out"))}, order="653412", **PENCIL), dict(angle=-16, blur=1.3, shadow=(.2, .4, .3), finger=(232, 425, math.pi))),
+    ("garden", garden(50 + s, 1, {1: (("6.45", "out"), ("5.1~7", "out", "5.17 or 5.11", "5.17"), ("4.80", "out")), 2: (("7.20", "out"), ("66,4", "out", "66,4: newtons? kg stops at 15", "6.77 or ask"), ("5.05", "out")), 3: (("5.90", "out"), ("", "stone"), ("4.35", "out")), 4: (("6.10", "out"), None, ("5.20", "out")), 5: (("7.05", "out"), ("6.30", "out"), ("45", "out", "45 kg cannot be: 4.5?", "4.5")), 6: (("5.75", "out"), ("5.50", "out"), ("4.65", "out")), 7: (("6.20", "out"), ("5.60", "out"), ("4.70", "out"), 3)}, **BLACK), dict(angle=11, blur=1.2, shadow=(2.2, .5, -.2))),
+    ("garden", garden(60 + s, 2, {1: (("7,3", "out"), ("6,1", "out"), ("5,6", "out")), 2: (("6|,4", "out"), ("5|,7", "out"), ("4|,9", "out")), 3: (("15", "limit"), ("8,2", "out"), ("6,9", "out")), 4: (("6,8", "out"), ("6,6", "out"), ("5,3", "out")), 5: (("7,7", "out", "under the thumb", "7.7"), ("5,9", "out"), ("5,0", "out")), 6: (("6,3", "out", "under the thumb", "6.3"), ("6,2", "out"), ("4,6", "out"))}, **PENCIL), dict(angle=-16, blur=1.3, shadow=(.2, .4, .3), finger=(232, 425, math.pi))),
     ("sand", sand(70 + s, dict(locked=(("5,2", "out"), ("4,9", "out"), ("5,7", "out"), ("5,1", "out"), ("6,0", "out"), ("4,8", "out")), free=(("2,6", "out"), ("3,1", "out"), ("2,4", "out"), ("2,9", "out"), ("3,3", "out"), ("2,7", "out"))), **BLUE), dict(angle=8, blur=1., shadow=(1.6, .4, .6))),
     ("sand", sand(80 + s, dict(locked=(("5.1", "out"), ("4.1", "out", "fixed", "5.6"), ("15", "limit"), ("5.4", "out"), ("4~7", "out", "47 kg cannot be: 4.7?", "4.7"), ("5.0", "out")), free=(("3.9", "out"), ("4.4", "out"), ("4.1", "out"), None, ("3.~7", "out", "3.7 or 3.1", "3.7"), ("4.6", "out"))), **BLACK), dict(angle=-14, blur=1.35, shadow=(.9, .5, .75))),
     ("salt", salt(90 + s, ("165", "180", "142", "350", "310", "171", "365", "298", "340", "372", "325", "160", "155", "330", "188", "149"), **BLUE), dict(angle=5, blur=.9, shadow=(.3, .3, .5))),
@@ -148,7 +157,7 @@ def twelve(s):
     ("one motor", motor(120 + s, {"bag": ("V", ("24",)), "60": ("VVV", ("71",)), "82": ("VVxVVV", ("0,096", "0,096: amperes, so 96 mA", "96")), "150": ("Vxx", ("161",)), "214": ("x", None)}, ("96",), **BLUE), dict(angle=-8, blur=1.05, shadow=(.6, .4, .4)))]
     if B:                                                                                    # the second set: the same kinds of traps with other numbers in other boxes
         L[1] = ("drill", drill(22, {(0, 0): ("2~7", Y, "1 and 7 look alike: 27 or 21", "27"), (0, 1): ("16", NO), (0, 2): ("23", Y), (1, 0): ("5", NO), (1, 1): ("8", NO), (1, 2): ("4", NO), (2, 0): ("52", Y), (2, 1): ("5,8", Y, "5,8 or 58? With 1 kg 5.8 mm fits nothing, may be cm", "58"), (2, 2): ("46", Y), (3, 0): ("12", NO), (3, 1): ("22", Y, "fixed", "32"), (3, 2): ("9", NO), (4, 0): ("33", Y), (4, 1): ("29", Y), (4, 2): ("31", Y), (5, 0): ("60", Y), (5, 1): ("60", Y), (5, 2): ("57", Y), (6, 0): ("14", NO), (6, 1): ("18", NO), (6, 2): ("24", Y)}, {(0, 0): ("0,6",), (0, 1): ("7", "7 kg cannot be: the stop is 3 kg. Perhaps 0,7", "0.7"), (0, 2): ("0,4",), (2, 0): ("1,8",), (2, 1): ("2,1",), (2, 2): ("1,5",)}, **BLACK), L[1][2])
-        L[4] = ("garden", garden(52, 1, {1: (("5.85", "out"), ("5.20", "out"), ("4.30", "out")), 2: (("6.60", "out"), ("5.95", "out"), ("52", "out", "52 kg cannot be: 5.2?", "5.2")), 3: (("6.25", "out"), ("5.40", "out"), None), 4: (("58,9", "out", "58,9: newtons? kg stops at 15", "6.0 or ask"), ("5.35", "out"), ("4.90", "out")), 5: (("7.15", "out"), ("", "other"), ("4.55", "out")), 6: (("6.3~7", "out", "6.37 or 6.31", "6.37"), ("5.80", "out"), ("5.00", "out")), 7: (("6.90", "out"), ("6.05", "out"), ("4.85", "out"), 5)}, order="263514", **BLACK), L[4][2])
+        L[4] = ("garden", garden(52, 1, {1: (("5.85", "out"), ("5.20", "out"), ("4.30", "out")), 2: (("6.60", "out"), ("5.95", "out"), ("52", "out", "52 kg cannot be: 5.2?", "5.2")), 3: (("6.25", "out"), ("5.40", "out"), None), 4: (("58,9", "out", "58,9: newtons? kg stops at 15", "6.0 or ask"), ("5.35", "out"), ("4.90", "out")), 5: (("7.15", "out"), ("", "other"), ("4.55", "out")), 6: (("6.3~7", "out", "6.37 or 6.31", "6.37"), ("5.80", "out"), ("5.00", "out")), 7: (("6.90", "out"), ("6.05", "out"), ("4.85", "out"), 5)}, **BLACK), L[4][2])
         L[7] = ("sand", sand(82, dict(locked=(("4.8", "out"), None, ("5.6", "out"), ("6.~7", "out", "6.7 or 6.1", "6.7"), ("5.3", "out"), ("15", "limit")), free=(("2.9", "out"), ("3.4", "out"), ("33", "out", "33 kg cannot be: 3.3?", "3.3"), ("3.8", "out", "fixed", "4.8"), ("2.8", "out"), ("4.2", "out"))), **BLACK), L[7][2])
         L[9] = ("salt", salt(102, ("185", "205", ("0,17", "0,17 g cannot be: kilos? 170 g", "170"), "320", None, "190", "345", ("3~75", "375 or 315", "375"), "350", "330", "365", "210", "195", "340", ("225", "fixed", "265"), "180"), **PENCIL), L[9][2])
         L[10] = ("drops", salt(112, None, ("NYNN", "YYNYYN?", "YYYNYYYYY"), **BLACK), L[10][2])
@@ -167,7 +176,7 @@ SANDY = dict(                                                                   
 def sand_long(kind, **ink):
     """the long page of sand morning 1, 18 pulls"""
     lb = kind == "trap"; L, F, T, push, loose, dry = SANDY[kind]; n = lambda v: f"{v * (2.20462 if lb else 1):.1f}".replace(".", ","); f = Form("sand morning 1", os.path.join(ROOT, "docs/next_version/which_ground/SAND_DAY.pdf"), 0, dict(clear=81, no_easier=83, trap=85)[kind], **ink); W = f.w
-    head = sorted([w for w in W if w[4] == "Round" and w[1] > 350], key=lambda w: w[0])[:6]; y = sorted([w for w in W if w[4] in ("highest", "at") and w[0] < 60 and w[1] > head[0][1]], key=lambda w: w[1])[:5]; order = [next(w for w in W if w[4] == t and w[0] < 60 and w[1] > y[4][1]) for t in ("Order", "How")]
+    head = sorted([w for w in W if w[4] == "Round" and w[1] > 350], key=lambda w: w[0])[:6]; y = sorted([w for w in W if w[4] in ("highest", "at") and w[0] < 60 and w[1] > head[0][1]], key=lambda w: w[1])[:5]; order = [next(w for w in W if w[4] == "How" and w[0] < 60 and w[1] > y[4][1])]
     after = lambda *t: next(W[i + len(t) - 1] for i in range(len(W)) if tuple(w[4] for w in W[i:i + len(t)]) == t); top = lambda t, v, name, dx=6: (f.p.write(t[2] + dx, t[3] - 2, v, 9), f.T.__setitem__(name, dict(value=v, ask=None)))
     top(after("Date"), "2 Jan", "date"); top(after("My", "wheels:"), "9,5", "wheels high"); top(after("cm", "high,"), "1,4", "wheels wide"); top(after("2", "litres", "show"), "4,4" if lb else "2,0", "2 litres"); top(after("loose", "down", "to"), loose, "loose"); top(after("Dry", "since"), dry, "dry since"); f.T["push"] = dict(value=push, ask=None if push else "the helper's push is missing")
     if push: f.p.write(after("(page", "3)")[2] + 6, after("(page", "3)")[3] - 2, push, 9)
@@ -176,8 +185,8 @@ def sand_long(kind, **ink):
         for row, v, name in ((0, L[r] and L[r][0], "locked highest"), (1, L[r] and L[r][1], "locked end"), (2, F[r] and F[r][0], "free highest"), (3, F[r] and F[r][1], "free end"), (4, T[r], "turned")):
             if v is not None: f.p.write(x, y[row][3] - 6, n(v), 10.5)
             f.T[f"round {r + 1} {name}"] = dict(value=None if v is None else n(v), ask=None)
-        o = "132 213 321 231 312 123".split()[r]; q = [sorted((w for w in W if w[4] == "/" and abs(w[1] - t[1]) < 14 and head[r][0] - 14 < w[0] < head[r][0] + 46), key=lambda w: w[0])[:2] for t in order]                 # the marks stand around the two printed strokes
-        for (a, b), c in zip(q, (o if F[r] else o[0] + " " + o[2], "ooo" if F[r] else "o o")):
+        q = [sorted((w for w in W if w[4] == "/" and abs(w[1] - t[1]) < 14 and head[r][0] - 14 < w[0] < head[r][0] + 46), key=lambda w: w[0])[:2] for t in order]                 # the marks stand around the two printed strokes
+        for (a, b), c in zip(q, ("ooo" if F[r] else "o o",)):
             for x_, z in zip((a[0] - 9, (a[2] + b[0]) / 2 - 2.4, b[2] + 3), c):
                 if z == "o": f.p.ring(x_, a[3] - 8, x_ + 5, a[3] - 2.5)
                 elif z != " ": f.p.write(x_, a[3] - 2, z, 8)
@@ -194,7 +203,7 @@ def evening(folder, kind):
     """photo_1 to photo_5 and MESSAGE.txt. The truth goes to the folder above, not beside the photos"""
     folder = os.path.abspath(folder)
     if os.path.realpath(folder).startswith(os.path.realpath(ROOT) + os.sep): sys.exit("Not inside the project: these photos are INVENTED. Take a folder outside.")
-    os.makedirs(folder, exist_ok=True); lb = kind == "pounds"; n = lambda v: f"{v * (2.20462 if lb else 1):.1f}".replace(".", ","); V = {i + 1: tuple((n(v), "out") for v in row) for i, row in enumerate(EVENING[kind])}; f = garden(dict(clear=71, undecided=73, pounds=75)[kind], 1, V, order="263514", ink=(28, 42, 128)); U = units(f.w, "kg", 150, 640)
+    os.makedirs(folder, exist_ok=True); lb = kind == "pounds"; n = lambda v: f"{v * (2.20462 if lb else 1):.1f}".replace(".", ","); V = {i + 1: tuple((n(v), "out") for v in row) for i, row in enumerate(EVENING[kind])}; f = garden(dict(clear=71, undecided=73, pounds=75)[kind], 1, V, ink=(28, 42, 128)); U = units(f.w, "kg", 215, 640)
     u = U[7]; P = [photo(f.im, 1, 17, 1.2, (.6, .4, .5)), photo(f.im, 2, -4, 1., (2.2, .35, .3), finger=(u[0] - 14, u[1] + 3)), photo(part(f.im, 20, 60, 590, 420), 3, 5, .9, (.5, .3, .6)), photo(part(f.im, 20, 330, 590, 700), 4, -6, 1.1, (1.4, .35, .4)), photo(scale(2., lb), 5, 3, 1., (.9, .3, .7))]
     for i, im in enumerate(P, 1): im.save(os.path.join(folder, f"photo_{i}.jpg"), quality=80)
     open(os.path.join(folder, "MESSAGE.txt"), "w").write("here are the photos from this morning, 28 Dec. films: garden_0412.mp4 garden_0413.mp4\nstick 2 wobbled\n"); json.dump(f.T, open(folder.rstrip("/") + "_truth.json", "w"), indent=1); return f.T
@@ -205,6 +214,15 @@ def sand_evening(folder, kind):
     os.makedirs(folder, exist_ok=True); lb = kind == "trap"; f = sand_long(kind, ink=(28, 42, 128)); h = next(w for w in f.w if w[4] == "Round" and w[1] > 350); P = [photo(f.im, 11, -14, 1.2, (.6, .4, .5)), photo(f.im, 12, 5, 1., (2.2, .35, .3), finger=(h[0] + 110, h[1] + 30)), photo(part(f.im, 20, h[1] - 45, 575, h[1] + 190), 13, 4, .9, (.5, .3, .6)), photo(scale(2., lb), 14, -4, 1., (.9, .3, .7))]
     for i, im in enumerate(P, 1): im.save(os.path.join(folder, f"photo_{i}.jpg"), quality=80)
     open(os.path.join(folder, "MESSAGE.txt"), "w").write("sand morning photos, 2 Jan. cart with load 5,1. " + ("sand was wet below 5 cm. round 4 free we forgot. round 3 locked didnt move at first then it jumped\n" if lb else "all went fine\n")); json.dump(f.T, open(folder.rstrip("/") + "_truth.json", "w"), indent=1); return f.T
+def three_drills(folder):
+    """page 4 of three invented students: A a clear yes, B a clear no on two days, C forgot the flat line"""
+    if os.path.realpath(folder).startswith(os.path.realpath(ROOT) + os.sep): sys.exit("Not inside the project: these photos are INVENTED. Take a folder outside.")
+    os.makedirs(folder, exist_ok=True); line = lambda i, *v: {(i, j): (x.strip("+"), x.endswith("+")) for j, x in enumerate(v)}; kg = lambda i, *v: {(i, j): (x,) for j, x in enumerate(v)}
+    yes = {**line(0, "34+", "28+", "31+"), **line(1, "6", "4", "5"), **line(2, "58+", "60+", "55+"), **line(3, "24+", "27+", "22+")}
+    no = {**line(0, "3", "4", "3"), **line(1, "3", "2", "3"), **line(2, "6", "8", "7"), **line(3, "2", "3", "4"), **line(4, "8", "6", "7"), **line(5, "9", "8", "9"), **line(6, "5", "6", "5")}
+    half = {**line(0, "14", "23+", "9"), **line(1, "5", "6", "4"), **line(2, "41+", "52+", "48+")}
+    for n, f, k in (("A", drill(301, yes, {**kg(0, "0,8", "0,6", "0,9"), **kg(2, "1,6", "1,4", "1,9")}, top=("1", "26 Dec"), ink=(28, 42, 128)), dict(angle=6, blur=.9, shadow=(.4, .35, .5))), ("B", drill(302, no, {}, top=("2", "26 Dec", "27 Dec"), ink=(92, 92, 96), w=1.7), dict(angle=-9, blur=1.1, shadow=(1.2, .4, .5))), ("C", drill(303, half, kg(2, "1,1", "1,3", "1,2"), top=("3", "26 Dec"), ink=(25, 25, 28), w=2.), dict(angle=11, blur=1.1, shadow=(-.3, .4, .2)))):
+        photo(f.im, ord(n), **k).save(os.path.join(folder, f"INVENTED_student_{n}.jpg"), quality=80)
 def make(folder, s=1, only=None, size=None):
     folder = os.path.abspath(folder)
     if os.path.realpath(folder).startswith(os.path.realpath(ROOT) + os.sep) and not only: sys.exit("Not inside the project: these photos are INVENTED. Take a folder outside.")
@@ -218,7 +236,8 @@ if __name__ == "__main__":
     a = [x for x in sys.argv[1:] if not x.startswith("--")]
     if not a: sys.exit(__doc__)
     s = int(sys.argv[sys.argv.index("--set") + 1]) if "--set" in sys.argv else 1; a = a[:1]
-    if "--sand" in sys.argv: sand_evening(a[0], sys.argv[sys.argv.index("--sand") + 1])
+    if "--drill" in sys.argv: three_drills(a[0])
+    elif "--sand" in sys.argv: sand_evening(a[0], sys.argv[sys.argv.index("--sand") + 1])
     elif "--evening" in sys.argv: evening(a[0], sys.argv[sys.argv.index("--evening") + 1])
     elif "--small" in sys.argv: make(H, s, only=(2, 5, 8), size=(768, 1024))
     else: t = make(a[0], s); print(len(t), "photos,", sum(len(v["fields"]) for v in t.values()), "fields,", sum(bool(q["ask"]) for v in t.values() for q in v["fields"].values()), "that must be asked back")

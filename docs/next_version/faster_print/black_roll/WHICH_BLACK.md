@@ -4,7 +4,7 @@
 
 **Answered: all of them. No black part of the launcher becomes ordinary plastic.** This page began as a proposal to save seven. The launcher team checked it part by part and said no: [WHICH_BLACK_ANSWER](../../../review/attack_launcher/WHICH_BLACK_ANSWER.md). The first version of this page was wrong.
 
-**So one 750 g roll is 112 g short for dart and launcher together (852 g). But it covers the dart, its three reprints and everything black that the launcher needs for the first spring by hand: 608 g, 132 g left.** The motor side comes after that, disc, loose ring and cover last.
+**So one 750 g roll is 112 g short for dart and launcher together (852 g). But it covers the dart, its three reprints and everything black that the launcher needs for the first spring by hand: 608 g, 132 g left.** The motor side comes after that, disc, loose ring and cover last. **A second roll is bought only when the police have said yes and the first is nearly used up.**
 
 ## Why the seven stay black
 

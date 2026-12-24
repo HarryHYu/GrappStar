@@ -278,10 +278,12 @@ def test_push_on_page_sheet_and_program():
     """one rule in three places. The table of thin page 11 is looked at from the day on which it prints the halved number"""
     sheet = open(REAL + "/docs/next_version/which_ground/SAND_DAY.md").read(); assert "4 x (S - D) / D" in sheet and "half way" in sheet
     sys.path.insert(0, REAL + "/docs/build/thin"); import pages
-    b = pages.PAGES[10]["body"]; t = b[b.index("S minus D<th>"):]; t = t[:t.index("</table>")]; D = [float(x) for x in re.findall(r"<th>D ~([\d.]+)~", t)]; rows = [(float(x), [float(v) for v in re.findall(r">~([\d.]+)~", c)]) for x, c in re.findall(r"<tr><th>~([\d.]+)~((?:<td[^>]*>~[\d.]+~)+)", t)]; assert len(D) > 4 and len(rows) > 4
+    b = pages.PAGES[10]["body"]; t = b[b.index("S minus D<th>"):]; t = t[:t.index("</table>")]; D = [float(x) for x in re.findall(r"<th>D ~([\d.]+)~", t)]; rows = [(float(x), [None if v == "again" else float(v) for v in re.findall(r"<td[^>]*>~?([\w.]+)~?", c)]) for x, c in re.findall(r"<tr><th>~([\d.]+)~((?:<td[^>]*>~?[\w.]+~?)+)", t)]; assert len(D) > 4 and len(rows) > 4 and all(len(v) == len(D) for _, v in rows)
     if rows[0][1][0] == 0: pytest.skip("thin page 11 still prints the plain 4 x (S - D) / D: type D and S")
     for x, v in rows:
-        for d, w in zip(D, v): assert abs(X.halfway(4 * x / d) - w) < .101 and abs((4 * x / d + .7) / 2 - w) < .051, (x, d, w)
+        for d, w in zip(D, v):
+            if w is None: assert 4 * x / d > 1.3, (x, d); continue          # "again": the helper pushes the cart, no number
+            assert 4 * x / d < 1.35 and abs(X.halfway(4 * x / d) - w) < .101 and abs((4 * x / d + .7) / 2 - w) < .051, (x, d, w)
 def test_the_letter_is_ready_or_says_why_not(tmp_path):
     """each line of the letter: ready to copy, or NOT READY in front with the reason"""
     def lines(t): o = look(tmp_path, t); return [l[2:] for l in o[o.index("NUMBERS FOR THE LETTER"):].split("\n\n")[0].splitlines()[1:]]
@@ -312,3 +314,16 @@ def test_the_logbook_page_is_only_facts(root, tmp_path):
     import html as H
     t = H.unescape(re.sub(r"<style>.*?</style>|<p class=[bm]>.*?</p>|<[^>]+>", " ", h, flags=re.S)); assert '"slip 2; I think it was a root"' in t and '"wheels came free"' in t and "14.8" in t and "The cart was not weighed" in t
     t = re.sub(r'"[^"]*"', "", t); bad = re.findall(r".{25}\b(?:I|we|our|us|my|me|proved?|works|failed|learned|lesson|should|must|better|good|bad|door|next)\b.{25}", t, re.I); assert not bad, bad
+def test_the_drill_chain_two_visits(root, tmp_path):
+    """photo by photo: page 5's order (YES, NO, a line empty = no door yet, else HALF), the second visit stays beside the first, and nothing is asked twice"""
+    def step(t, *a): return go(root, give(tmp_path, "d.csv", t), "--day", "2026-12-26", *a)
+    G = lambda v: [("yes" if x != "" and x > 20 else "") for x in v]; F = lambda v: fill("drill", mm40=v + [""] * (21 - len(v)), going=G(v) + [""] * (21 - len(v)))
+    c = [14, 23, 9, 5, 6, 4, 41, 52, 48]; o = step(F(c))[1]; assert "No door yet" in o and "150 g flat (3 tries)" in o and "Plan HALF" not in o and "Do not tap Done" in o
+    c, o = step(F(c + [8, 12, 6])); assert c == 0 and "Plan HALF" in o and "10 tries with the lowest push that said yes" in o
+    again = lambda R: "\n".join(X.EMPTY["drill_again"].splitlines()[:3]) + "\n" + "".join(f"repeat,{g},{p},{l},right,,,{m},{'yes' if m > 20 else 'no'},,\n" for g, p, l, m in R)
+    c, o = step(again([("ordinary", 1000, 45, 40)] * 10)); assert c == 0 and "22 tries" in o and "in 10 of 10" in o and "four drill ends" in o
+    c, o = step(F([14, 23, 9, 5, 6, 4, 41, 52, 48, 8, 12, 6])); assert c == 0 and "ALREADY" in o and "in 10 of 10" in o        # the first photo once more: the second visit is not lost
+def test_a_no_asks_only_once(tmp_path):
+    n = fill("drill", mm40=[3, 4, 3, 3, 2, 3, 6, 8, 7, 2, 3, 4, 8, 6, 7, 9, 8, 9, 5, 6, 5]); assert "First check: two dents" in look(tmp_path, n)
+    o = look(tmp_path, n.replace("(only for a NO): ", "(only for a NO): two dents, right, whole")); assert "First check" not in o and "Plan NO" in o and "The other drill in a second place" in o and "In the dug bed or bucket: with 150 g in 0 of 3" in o and "you measured 3. That fits, within what a ruler" in o
+    again = "".join(f"repeat,{g},1000,45,right,,,{m},no,,\n" for g, m in (("ordinary", 6), ("bed", 12))); assert "Plan HALF" in look(tmp_path, n + again)

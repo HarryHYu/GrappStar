@@ -315,7 +315,7 @@ textarea { display: block; width: 100%; min-height: 58px; margin-top: 6px; paddi
  "x": "Do not say \"the anchor works\". A drill can go in and still not hold.", "own": ["other"], "s": ["docs/report/after_the_drill_test/LESS.md", "docs/report/GrappStar_Report.md 11"]},
 {"id": "e-guess", "j": "e", "q": "Which one of your guesses could turn the whole answer round?",
  "f": [["0.3", "of its weight: the pull for a dug in rover with slowly turning wheels. Judged, it may be 0 to 0.8", "g"],
-       ["98 of 100", "places without a machine worth building, if turning wheels need as much as locked ones. Now: 58", "c"],
+       ["89 of 100", "places without a machine worth building, if turning wheels need as much as locked ones. Now: 58", "c"],
        ["", "Nobody was found who has measured it on a dug in rover", ""],
        ["5 kg", "the cart that decides it, in dry sand, with wheels locked, free and turned by a helper", ""]],
  "x": "Do not say \"all guesses are listed\". Name the one that matters most, and its test.", "own": ["other"], "s": ["docs/report/GrappStar_Report.md 8", "docs/next_version/which_way/README.md"]},
@@ -701,6 +701,7 @@ function facts() {
     h('div', { class: 'had-to' }, h('h2', null, 'What had to be in it'), h('ul', null, mine.map(k => h('li', { class: 'fact mine' }, h('p', null, B.own[k][0]), h('p', { class: 'v' }, S.own[k].trim()))), q.f.map(factRow)),
       h('div', { class: 'trap' }, h('h2', null, 'The trap'), h('p', null, q.x)),
       h('p', { class: 'quiet src' }, 'Notes, not a speech: say it in your own words. Where it stands: ' + q.s.map(where).join(', and ') + '.'),
+      q.f.some(f => /university/.test(f[1])) ? h('p', { class: 'quiet src' }, 'The university team of 2025: their paper, ICRA 2025, pages 13443 to 13449. To find it, type: doi 10.1109/ICRA55743.2025.11128100') : null,
       q.own ? h('div', { class: 'own' }, h('h2', null, 'Your own numbers'), h('p', { class: 'quiet' }, 'Tested or asked since? Write it here. It is saved on this phone, and next time it leads the list above.'), q.own.map(field)) : null),
     h('div', { class: 'marks', role: 'group', 'aria-label': 'How was your answer?' }, Object.entries(MARKS).map(([m, name]) => h('button', { type: 'button', 'data-m': m, on: () => give(m) }, dot(m), name)))));
 }

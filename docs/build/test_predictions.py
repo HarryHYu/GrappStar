@@ -59,7 +59,7 @@ def test_judging():
 def test_pretend_run_reads_every_kind_of_file(tmp_path):
     pytest.importorskip("matplotlib")
     o = score.main(["--data", os.path.join(PR, "pretend"), "--out", str(tmp_path)]); seen = {q["id"]: q for q in o if q["value"] is not None}
-    for i in ("EXPECT-ordinary-150-A", "BITE-bed-300", "SHOT-far-3-yes", "WINCH-free", "WINCH-works", "GARDEN-thick_stick-settled_soil", "GARDEN-long_screw_by_thick_stick-settled_soil", "SAND-turned", "SAND-free_by_turned", "SAND-scoop_by_locked", "ONEMOTOR-82g"):
+    for i in ("EXPECT-ordinary-150-A", "BITE-bed-300", "SHOT-far-3-yes", "WINCH-free", "WINCH-works", "GARDEN-thick_stick-settled_soil", "GARDEN-long_screw_by_thick_stick-settled_soil", "SAND-turned", "SAND-free_by_turned", "SAND-scoop_by_locked-2", "ONEMOTOR-82g"):
         assert i in seen, i
     t = (tmp_path/"RESULT.md").read_text(encoding="utf-8")
     assert "> **PRETEND." in t and t == open(os.path.join(PR, "pretend/RESULT.md"), encoding="utf-8").read()

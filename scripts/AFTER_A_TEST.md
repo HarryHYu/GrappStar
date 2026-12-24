@@ -15,7 +15,7 @@ FILE is what the phone page saved ("Send all results" or "Save the table"), with
 | Garden pulls: is my number normal? | At its end it names two more commands. They draw your middle pulls beside pulls that others measured. It does not run them, because `--undo` could not take them back |
 | The PDF of the report too | `--pdf` |
 
-**The numbers come as a photo of a filled page?** First [WHEN_A_PHOTO_COMES.md](../docs/build/WHEN_A_PHOTO_COMES.md): how to read it, what to ask back, and `--empty drill`, the empty table for each paper page.
+**The numbers come as a photo of a filled page?** First [WHEN_A_PHOTO_COMES.md](../docs/build/WHEN_A_PHOTO_COMES.md): how to read it, what to ask back, that every number is read back to the student before it is kept, and `--empty drill`, the empty table for each paper page.
 
 **Afterwards open** the page FACTS.html. The command says where it lies. On it: the plan now, the facts you may use now, the picture "Is it normal?", the sentences, the lines for the logbook, and three questions for you.
 
@@ -28,6 +28,7 @@ FILE is what the phone page saved ("Send all results" or "Save the table"), with
 ## What it refuses
 
 - **Invented numbers.** The word INVENTED, PRETEND, PRACTICE or MADE UP anywhere, or our own examples without their mark: it shows the sentences and keeps nothing.
+- A number that cannot be, from a badly read photo: 340 mm, 5.2 mm beside 48 and 55, 72 kg, a cart of 50 kg, sand dry down to 200 cm. A try or pull far from its neighbours is named ("read the box and the film once more") and stays in. **It cannot find a 35 read as 36.** Only the student with the paper can.
 - A torn number it cannot be sure about (5,3,4), an empty or cut off file, a spreadsheet file, a photo, a file with an e-mail address. Each with one sentence that says what to do.
 - The boxes "place" and "who" are emptied before the file is kept: this project is open for everybody.
 

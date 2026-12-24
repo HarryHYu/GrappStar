@@ -26,7 +26,7 @@
 
 ## Does this day count? Look here first
 
-**Three good T, two good L, and the film shows the sand up to the axles before every pull.** A low L is a result. Else say only: "The day did not count, because ..."
+**Three good T, two good L, and before every pull the sand reached the axles** (the film with the ruler shows it). A low L is a result, not a mistake. Else say only: "The day did not count, because ..."
 
 ## What you may say. Use the line "Together"
 

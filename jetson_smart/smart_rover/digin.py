@@ -201,7 +201,8 @@ def curve(k: Track, wheel_mm=40.0) -> Curve:
             if (lost[i:i + hold] >= limit).all():
                 return i
         return None
-    j = stays(STUCK)
+    rolls = [i for i in range(len(q) - 6) if (lost[i:i + 6] < .5).all()]           # it may spin a little before it gets going:
+    j = stays(STUCK, rolls[-1] if rolls else 0)                                    # stuck is only what comes after it rolled for the last time
     if j is None:
         i = stays(FIRST)
         if i is None:
@@ -326,7 +327,7 @@ def report(curves, mid, rover_mm, tell=print):
         w = lambda n: ("YES" if n >= 90 else "NO " if n < 50 else "MAYBE") + f" ({n} of 100)"      # noqa: E731
         tell(f"{q['speed']:.1f} m/s  {q['seconds']:5.1f}     {w(a['in time']):18s} {w(b['in time']):18s}   {a['deeper_mm']:4.0f} mm       {a['back']['smooth']:3d} / {a['back']['ribbed']} of 100")
     tell(f"\nWhat then? Stop, and back at once: 20 cm take about {back_s():.0f} s. Stop alone only keeps it from getting worse. Never go on forward.")
-    tell("\"Way back works\" comes from sums that nobody has tested. Your own try with the motor turned round (DIG_IN.md, step 6) is worth more.")
+    tell("\"Way back works\" comes from sums that nobody has tested. Your own try with the motor turned round (DIG_IN.md, step 7) is worth more.")
     return J
 
 

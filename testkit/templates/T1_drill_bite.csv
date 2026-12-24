@@ -1,1 +1,1 @@
-part,date,place,soil_no,soil_kind,lean_deg,push_g,pull_g,nr,went_in,seconds,depth_mm,tip,creep_mm,film,note,left_out,why_left_out,odd_ok,row_id,who,entered,asked,changed
+part,date,place,soil_no,soil_kind,lean_deg,push_g,pull_g,nr,went_in,seconds,depth_mm,tip,creep_mm,film,note,left_out,why_left_out,spoiled_when,odd_ok,row_id,who,entered,asked,changed

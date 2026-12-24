@@ -89,11 +89,11 @@ int main(int argc, char** argv) {
     b.press("lift"); b.until(60000); OK((b.L.why == S_LIMIT || b.L.why == S_NO_COUNT) && b.L.step == LIFT); b.up(); b.ms(400); b.press("wind"); b.ms(500); OK(b.L.move == M_NONE);
   }
   { // words, settings and noise while it runs: stop, never go on
-    for (const char* s : {"ready", "table", "letgo", "off", "set limit 0.2", "set limit", "hold", "hold up", "hold left", "holdright", "xyz", "hold right "}) {
+    for (const char* s : {"ready", "table", "wheel", "letgo", "off", "set limit 0.2", "set limit", "hold", "hold up", "hold left", "holdright", "xyz", "hold right "}) {
       Bench b = fresh("table"); b.press("right"); b.ms(1000); OK(b.L.move == M_RIGHT); b.button = ""; b.say(s); OK(b.L.move == M_NONE); OK(b.L.needRelease);
     }
     Bench b = fresh("table"); OK(b.say("set limit 0.25").rfind("NO", 0) == 0); OK(b.say("set limit nan").rfind("NO", 0) == 0); OK(b.say("set limit 0.1x").rfind("NO", 0) == 0);
-    OK(b.say("set limit 0.10") == "OK set limit 0.10"); OK(fabs(b.L.set.limitA - .1) < 1e-6); OK(b.say("set trip 9").rfind("NO", 0) == 0); OK(b.say("set ohm 0.1").rfind("NO", 0) == 0);
+    OK(b.say("set limit 0.10") == "OK set limit 0.10"); OK(fabs(b.L.set.limitA - .1) < 1e-6); OK(b.say("set wheel 0.2").rfind("NO", 0) == 0); OK(b.say("set trip 9").rfind("NO", 0) == 0); OK(b.say("set ohm 0.1").rfind("NO", 0) == 0);
   }
   { // the clock runs over after 49 days
     Bench b; b.now = 0xFFFFFFFFu - 6000; b.say("table"); b.ms(400); b.press("right"); b.ms(12000); OK(b.L.move == M_RIGHT); b.up(); b.ms(400); b.press("left"); b.ms(2000); OK(b.L.move == M_LEFT);
@@ -110,16 +110,41 @@ int main(int argc, char** argv) {
       OK(L.why == S_TIME); OK(t - t0 == (mv == M_WIND ? L.fix.windMaxMs : L.fix.maxMs));
     }
   }
+  { // the wheel: no turn contact, light load. Runs while held, both ways, starts slowly
+    Bench b = fresh("wheel"); b.m.contactOff = true; b.load = [](double) { return 0.006; }; b.press("right"); b.ms(500); double w5 = b.m.w; b.ms(1500); OK(w5 < 0.72 * b.m.w);
+    b.ms(18000); OK(b.L.move == M_RIGHT && b.turned > 15); printf("wheel: 20 s forward, %.1f turns, peak %.0f mA\n", b.turned, b.L.peakA * 1000);
+    b.up(); b.ms(2); OK(b.L.move == M_NONE); double a = b.turned; b.press("left"); b.ms(3000); OK(b.L.move == M_LEFT && b.turned < a - 1);
+    b.vanish(); OK(b.until(5000) <= 301);
+    Bench f = fresh("wheel"); f.press("left"); f.ms(5000); OK(f.L.turnsNow() < -3 && fabs(f.L.turnsNow() - f.turned) < .6);                 // with the contact it counts, backward is minus
+    Bench t = fresh("wheel"); t.m.contactOff = true; t.press("right"); OK(t.until(60000) == (int)t.L.fix.maxMs + 1 && t.L.why == S_TIME);
+    Bench n0 = fresh("wheel"); n0.m.wireOff = true; n0.press("right"); OK(n0.until(9000) < 700 && n0.L.why == S_NO_CURRENT);
+    for (const char* k : {"in", "out", "lift", "wind"}) { Bench q = fresh("wheel"); q.press(k); q.ms(1000); OK(q.L.move == M_NONE); }
+  }
+  { // the wheel blocked, without contact: at the start and on the way, for every chip and the highest setting
+    for (double tr : {0.16, 0.20, 0.24}) for (float lim : {0.10f, 0.15f}) for (int when : {0, 3000}) {
+      Bench b = fresh("wheel"); b.m.contactOff = true; b.m.trip = tr; b.L.set.wheelA = lim; bool wall = when == 0; b.load = [&](double) { return wall ? 9.0 : 0.006; };
+      b.press("right"); b.ms(1); if (when) { b.ms(when); OK(b.L.move == M_RIGHT); wall = true; } int k = b.until(9000); OK(b.L.why == S_LIMIT); OK(k <= (when ? 200 : 610));
+    }
+    Bench b = fresh("wheel"); b.m.contactOff = true; b.load = [](double t) { return 0.01 * std::max(0.0, t); }; b.press("right"); b.until(60000); OK(b.L.why == S_LIMIT);
+    printf("wheel, harder and harder: stop at %.3f N m\n", 0.01 * b.turned);
+  }
+  { // table without the turn contact: runs, stops at the limit for every chip, and a higher limit is not allowed there
+    Bench b = fresh("nocount"); b.m.contactOff = true; b.press("right"); b.ms(8000); OK(b.L.move == M_RIGHT); b.up(); b.ms(400); b.press("left"); b.ms(8000); OK(b.L.move == M_LEFT);
+    for (double tr : {0.16, 0.20, 0.24}) { Bench q = fresh("nocount"); q.m.contactOff = true; q.m.trip = tr; q.load = [](double) { return 9.0; }; q.press("right"); OK(q.until(9000) < 700 && q.L.why == S_LIMIT); }
+    Bench c; c.say("set limit 0.20"); OK(c.say("nocount").rfind("NO the limit", 0) == 0 && c.L.step == OFF);
+    Bench d = fresh("nocount"); d.say("set limit 0.24"); d.ms(400); d.press("right"); d.ms(500); OK(d.L.step == OFF && d.L.move == M_NONE);     // raising it afterwards leaves the table
+    Bench e = fresh("nocount"); e.say("table"); e.ms(400); e.m.contactOff = true; e.press("right"); e.until(9000); OK(e.L.why == S_NO_COUNT);
+  }
   { // chance: 3000 lives with any lines, loads, faults. Rules that must hold in every millisecond
     std::mt19937 g(24); auto R = [&](int k) { return (int)(g() % k); };
-    const char* ws[] = {"ready", "table", "letgo", "letgo anyway", "off", "stop", "status", "set limit 0.24", "set turns 3", "set limit 0.05", "hold in", "hold out", "hold lift", "hold wind", "hold right", "hold left", "", "zz", "hold"};
+    const char* ws[] = {"nocount", "wheel", "set wheel 0.15", "ready", "table", "letgo", "letgo anyway", "off", "stop", "status", "set limit 0.24", "set turns 3", "set limit 0.05", "hold in", "hold out", "hold lift", "hold wind", "hold right", "hold left", "", "zz", "hold"};
     long ran = 0; int stops[9] = {0};
     for (int life = 0; life < lives; life++) {
       Logic L; Motor m; m.trip = .16 + .01 * R(9); Upper U; uint32_t now = g(), lastHold = now, upSince = now; bool sent = false; std::string held; double wall = R(3) ? 99 : R(12), slope = R(20) * .002; uint32_t overT = 0; double w0 = m.ang;
-      int nextEv = 400 + R(3000); { char o[200]; const char* w[] = {"ready", "table"}; int q = R(2); L.line(w[q], now, o, sizeof o); const char* b[] = {"in", "right", "left"}; held = q ? b[1 + R(2)] : b[0]; }
+      int nextEv = 400 + R(3000); { char o[200]; const char* w[] = {"ready", "table", "wheel"}; int q = R(3); L.line(w[q], now, o, sizeof o); const char* b[] = {"in", "right", "left"}; held = q ? b[1 + R(2)] : b[0]; }
       for (int k = 0; k < 9000; k++) {
         now++; Move before = L.move; bool holdNow = false; char o[200];
-        if (k >= nextEv) { nextEv = k + 20 + R(3000); int q = R(5); if (q == 0) held = ""; else if (q == 1) { const char* b[] = {"in", "out", "lift", "wind", "right", "left"}; held = b[R(6)]; } else if (q == 2 && R(2)) { const char* w = ws[R(19)]; L.line(w, now, o, sizeof o); if (!strncmp(w, "hold ", 5)) { holdNow = true; } } else { m.wireOff = !R(8); m.contactOff = !R(8); } }
+        if (k >= nextEv) { nextEv = k + 20 + R(3000); int q = R(5); if (q == 0) held = ""; else if (q == 1) { const char* b[] = {"in", "out", "lift", "wind", "right", "left"}; held = b[R(6)]; } else if (q == 2 && R(2)) { const char* w = ws[R(22)]; L.line(w, now, o, sizeof o); if (!strncmp(w, "hold ", 5)) { holdNow = true; } } else { m.wireOff = !R(8); m.contactOff = !R(8); } }
         if (!held.empty() && k % 100 == 0) { L.line(("hold " + held).c_str(), now, o, sizeof o); holdNow = true; }
         if (holdNow) { lastHold = now; sent = true; }
         double t = fabs(m.ang - w0) / 2 / M_PI, ld = t > wall ? 9 : slope * t;
@@ -127,7 +152,7 @@ int main(int argc, char** argv) {
         L.tick(now, U.get(), m.closed());
         if (before == M_NONE && L.move != M_NONE && !holdNow) { OK(!"started without a hold"); }
         if (L.move != M_NONE) { ran++; if (!sent || now - lastHold > 300) OK(!"ran without the button"); if (L.step == OFF) OK(!"ran in OFF"); }
-        if (L.move != M_NONE && now - L.t0 > 450 && L.amps >= L.set.limitA) { if (++overT > 152) OK(!"over the limit too long"); } else overT = 0;
+        if (L.move != M_NONE && now - L.t0 > 450 && L.amps >= (L.step == WHEEL ? L.set.wheelA : L.set.limitA)) { if (++overT > 152) OK(!"over the limit too long"); } else overT = 0;
         if (before != M_NONE && L.move == M_NONE) stops[L.why]++;
       }
       (void)upSince;

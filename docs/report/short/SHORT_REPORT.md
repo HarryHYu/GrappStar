@@ -68,7 +68,7 @@ No more drawing until these boxes are full. Our guess stands beside each box, wr
 
 | Test | Our guess | Measured | Date |
 |---|---|---|---|
-| **One drill of the dart, turned into the garden by hand,** pushed with 150 grams. Does it pull itself in? | 0 to 2 of 3 tries | ____ of ____ | |
+| **One drill of the dart, turned into the garden by hand,** pushed with 150 grams. Does it pull itself in? | 0 to 3 of 3 tries | ____ of ____ | |
 | **The small screw, turned in by hand,** pushed like a 3 kilogram robot can, 0.9 kilograms. How deep? | 2 to 4 cm | ____ cm | |
 | **A cart of 5 kilograms, sunk in dry sand.** Pull with locked wheels | 5.0 kilograms | ____ kg | |
 | The same cart, wheels free | 2.8 kilograms | ____ kg | |

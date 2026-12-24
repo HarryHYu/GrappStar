@@ -5,7 +5,7 @@ shows a placeholder; re-run the script after it lands.
 
 @status
 
-Print separately: the sheets of the base's stages (`base/stages`, one PDF in each folder, the same text as section 5), the dart run sheet
+Print separately: the sheets of the base's stages (`base/stages`, one PDF in each folder, the same text as section 5), the dart's run sheet
 (`kedge/pack_v38/KEDGE_round10_run_sheet.pdf`) and the electronics guide `docs/build/ELECTRONICS_BUILD.pdf`.
 
 Printable one-pagers next to this guide: `docs/build/START_HERE.md`, `Wiring_Cheat_Sheet_Base.pdf`,

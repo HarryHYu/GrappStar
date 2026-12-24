@@ -13,11 +13,11 @@
 
 namespace setb {
 
-enum Step { OFF = 0, TABLE, IN_, SET, LIFT, WIND };              // OFF after power on. SET: the screw is in, waiting for "letgo"
+enum Step { OFF = 0, TABLE, IN_, SET, LIFT, WIND, WHEEL };       // OFF after power on. SET: the screw is in, waiting for "letgo"
 enum Move { M_NONE = 0, M_RIGHT, M_LEFT, M_IN, M_OUT, M_LIFT, M_WIND };
 enum Stop { S_NONE = 0, S_BUTTON, S_SILENT, S_TURNS, S_LIMIT, S_NO_COUNT, S_NO_CURRENT, S_TIME, S_BAD };
 
-static inline const char* stepName(int s) { static const char* n[] = {"OFF", "TABLE", "IN", "SET", "LIFT", "WIND"}; return n[s]; }
+static inline const char* stepName(int s) { static const char* n[] = {"OFF", "TABLE", "IN", "SET", "LIFT", "WIND", "WHEEL"}; return n[s]; }
 static inline const char* moveName(int m) { static const char* n[] = {"-", "right", "left", "in", "out", "lift", "wind"}; return n[m]; }
 static inline const char* stopName(int s) {
   static const char* n[] = {"-", "BUTTON", "SILENT", "TURNS", "LIMIT", "NO_COUNT", "NO_CURRENT", "TIME", "BAD_READING"}; return n[s];
@@ -28,12 +28,14 @@ struct Settings {                                                // change with 
   float turns = 14.f;                                            // how far the screw goes in
   float minTurns = 10.f;                                         // under this (8 cm at 8 mm a turn) "letgo" is refused
   float windTurns = 60.f;                                        // 4 m of line on the drum
+  float wheelA = 0.10f;                                          // GUESSED: about 0.05 N m, for a small wheel. The turn contact may be missing there
   float shuntOhm = 0.80f;                                        // the long thin wire: 3.76 m of 28 AWG
 };
 
 struct Fixed {                                                   // not to be set from outside
   float limitMaxA = 0.24f;                                       // the motor stands still at about 0.35 A
   uint32_t silentMs = 300;                                       // no "hold" for this long: stop
+  uint32_t wheelRampMs = 1000;                                   // a wheel starts slowly, else it digs at once
   uint32_t rampMs = 300, blankMs = 450;                          // softly on; the current is not judged while the motor speeds up
   uint32_t limitMs = 150;                                        // over the limit for this long: stop
   uint32_t noCountMs = 2000;                                     // half a turn takes 0.45 s free and about 0.9 s at the limit
@@ -48,6 +50,7 @@ struct Logic {
   Step step = OFF;
   Move move = M_NONE;                                            // what the motor does now
   Stop why = S_NONE;                                             // why it stopped last
+  bool counter = true;                                           // false after the word "nocount": table without a turn contact
   bool needRelease = true;                                       // the button must be up once
   uint32_t lastHold = 0, t0 = 0, lastCount = 0, overSince = 0, underSince = 0;
   bool heard = false, over = false, under = false, wasClosed = true, lowOnce = false, counted = false;
@@ -57,13 +60,14 @@ struct Logic {
   char msg[120] = "";
 
   float turnsNow() const { return (step == WIND ? windHalf : half) * 0.5f; }
+  float limit() const { return step == WHEEL ? set.wheelA : set.limitA; }
   static int dirOf(Move m) { return (m == M_RIGHT || m == M_IN) ? 1 : (m == M_NONE ? 0 : -1); }
   int dir() const { return dirOf(move); }
 
   // 0 to 1: how much of the voltage the motor gets
   float duty(uint32_t now) const {
     if (move == M_NONE) return 0.f;
-    float d = 0.25f + 0.75f * (float)(now - t0) / fix.rampMs;
+    float d = 0.25f + 0.75f * (float)(now - t0) / (step == WHEEL ? fix.wheelRampMs : fix.rampMs);
     return d > 1.f ? 1.f : d;
   }
 
@@ -78,8 +82,8 @@ struct Logic {
   }
 
   const char* refuse(Move m) const {
-    if (step == OFF) return "say ready or table";
-    if (m == M_RIGHT || m == M_LEFT) return step == TABLE ? nullptr : "only in table";
+    if (step == OFF) return "say ready, table or wheel";
+    if (m == M_RIGHT || m == M_LEFT) return (step == TABLE || step == WHEEL) ? nullptr : "only in table or wheel";
     if (m == M_IN) return step == IN_ ? nullptr : "not now";
     if (m == M_OUT) return (step == IN_ || step == SET) ? nullptr : "not now";
     if (m == M_LIFT) return step == LIFT ? nullptr : "say letgo first";
@@ -103,12 +107,18 @@ struct Logic {
 
   void release(uint32_t now) { (void)now; halt(S_BUTTON); needRelease = false; }
 
-  const char* word(const char* w) {                              // ready, table, letgo, letgo anyway, off
+  const char* word(const char* w) {                              // ready, table, nocount, wheel, letgo, letgo anyway, off
     if (move != M_NONE) { halt(S_BAD); return "stopped: a word came while the motor ran"; }
     needRelease = true;                                          // a word never starts anything, and the next press must be a new one
     if (!strcmp(w, "off")) { step = OFF; return nullptr; }
     if (!strcmp(w, "ready")) { step = IN_; half = windHalf = 0; why = S_NONE; return nullptr; }
-    if (!strcmp(w, "table")) { step = TABLE; half = windHalf = 0; why = S_NONE; return nullptr; }
+    if (!strcmp(w, "nocount")) {
+      // without counting, only the limit notices a blocked motor. So it must lie under everything the chip can cut at (0.16 V)
+      if (set.limitA * set.shuntOhm > 0.155f) return "the limit is too high for that: set limit lower";
+      step = TABLE; counter = false; half = windHalf = 0; why = S_NONE; return nullptr;
+    }
+    if (!strcmp(w, "table")) { step = TABLE; counter = true; half = windHalf = 0; why = S_NONE; return nullptr; }
+    if (!strcmp(w, "wheel")) { step = WHEEL; half = windHalf = 0; why = S_NONE; return nullptr; }
     if (!strcmp(w, "letgo") || !strcmp(w, "letgo anyway")) {
       if (step != SET && step != IN_) return "nothing to let go";
       if (half <= 0) return "the screw is not in";
@@ -123,9 +133,9 @@ struct Logic {
     needRelease = true;
     if (!isfinite(v)) return "not a number";
     struct { const char* k; float* p; float lo, hi; } q[] = {
-      {"limit", &set.limitA, 0.05f, fix.limitMaxA}, {"turns", &set.turns, 1.f, 40.f}, {"min", &set.minTurns, 0.f, 40.f},
+      {"limit", &set.limitA, 0.05f, fix.limitMaxA}, {"wheel", &set.wheelA, 0.05f, 0.15f}, {"turns", &set.turns, 1.f, 40.f}, {"min", &set.minTurns, 0.f, 40.f},
       {"wind", &set.windTurns, 1.f, 100.f}, {"ohm", &set.shuntOhm, 0.40f, 1.20f}};
-    for (auto& e : q) if (!strcmp(k, e.k)) { if (v < e.lo || v > e.hi) return "out of range"; *e.p = v; return nullptr; }
+    for (auto& e : q) if (!strcmp(k, e.k)) { if (v < e.lo || v > e.hi) return "out of range"; if (step == TABLE && !counter) step = OFF; *e.p = v; return nullptr; }
     return "unknown setting";
   }
 
@@ -148,14 +158,15 @@ struct Logic {
     uint32_t run = now - t0;
     if (run >= fix.blankMs) {
       if (amps > peakA) peakA = amps;
-      bool o = amps >= set.limitA, u = amps < fix.noCurrentA;
+      bool o = amps >= limit(), u = amps < fix.noCurrentA;
       if (o && !over) overSince = now;
       if (u && !under) underSince = now;
       over = o; under = u;
       if (o && now - overSince >= fix.limitMs) { Move m = move; halt(S_LIMIT); after(m); return; }
       if (u && now - underSince >= fix.limitMs) { halt(S_NO_CURRENT); return; }
     }
-    if (now - lastCount >= fix.noCountMs) { halt(S_NO_COUNT); return; }
+    // a wheel needs no contact: its limit lies under everything the chip lets through (0.20 A), so a blocked wheel always meets the limit
+    if (step != WHEEL && !(step == TABLE && !counter) && now - lastCount >= fix.noCountMs) { halt(S_NO_COUNT); return; }
     if (run >= (move == M_WIND ? fix.windMaxMs : fix.maxMs)) { halt(S_TIME); return; }
 
     bool there = (move == M_IN && half * 0.5f >= set.turns) || (move == M_OUT && half <= 0) || (move == M_LIFT && half <= -1) ||
@@ -196,7 +207,7 @@ struct Logic {
   void status(char* b, size_t n, uint32_t now) const {
     (void)now;
     snprintf(b, n, "S step=%s run=%s turns=%.1f mA=%.0f peak=%.0f limit=%.0f stop=%s release=%d", stepName(step), moveName(move),
-             (double)turnsNow(), (double)(amps * 1000), (double)(peakA * 1000), (double)(set.limitA * 1000), stopName(why), needRelease ? 1 : 0);
+             (double)turnsNow(), (double)(amps * 1000), (double)(peakA * 1000), (double)(limit() * 1000), stopName(why), needRelease ? 1 : 0);
   }
 };
 

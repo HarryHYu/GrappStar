@@ -124,6 +124,10 @@ def window(board):
     word(2, 1, "table", "table")
     held(2, 2, "HOLD: right", "right")
     held(2, 3, "HOLD: left", "left")
+    tk.Label(root, text="One small wheel", font=mid).grid(row=6, column=0, sticky="w")
+    word(6, 1, "wheel", "wheel")
+    held(6, 2, "HOLD: forward", "right")
+    held(6, 3, "HOLD: back", "left")
     tk.Label(root, text="The work", font=mid).grid(row=3, column=0, sticky="w")
     word(3, 1, "1 ready", "ready")
     held(3, 2, "2 HOLD: screw in", "in")
@@ -132,6 +136,7 @@ def window(board):
     held(4, 2, "4 HOLD: lift", "lift")
     held(4, 3, "5 HOLD: wind", "wind")
     word(5, 1, "off", "off")
+    word(5, 2, "table, no counter", "nocount")
     root.bind("<FocusOut>", lambda e: hold.up())
 
     seen = [None]
@@ -143,6 +148,8 @@ def window(board):
             s = read_status(ln)
             if s:
                 top.config(text="%s   %s turns   %s mA" % (s["step"] if s["run"] == "-" else "TURNING " + s["run"], s["turns"], s["mA"]), bg="white" if s["run"] == "-" else "#ffe070")
+                if s["step"] == "WHEEL" and seen[0] != "WHEEL":
+                    info.config(text="A small wheel. It starts slowly. Without a turn contact the turns stay at 0.0: the film counts them.")
                 if s["step"] == "SET" and seen[0] != "SET":
                     info.config(text=info.cget("text") + "\n" + LOOK)
                 seen[0] = s["step"]

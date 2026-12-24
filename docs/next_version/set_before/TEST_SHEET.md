@@ -12,7 +12,7 @@
 
 **Part 1, by hand, 30 minutes, settled garden soil (not dug, no thick grass).** Learn on the kitchen scale how 1.5 kg of push feels. Handle on, press with 1.5 kg, turn **right**, 13 turns are enough. **Pull the screw at the depth it reached,** as in steps 3 and 4. 3 screws, new spot each time.
 
-- 2 of 3 hold 2.5 kg: passed, print the slide. If not: the same with the long point. **If that fails too, stop here.**
+- 2 of 3 hold 2.5 kg: passed, print the slide. If not: three more with the long point, and now **all 3 must hold 2.5 kg,** because it is a second chance. **If not, stop here.**
 
 **Part 2, with the motor, 10 screws, new spot each time, 50 cm apart.**
 
@@ -28,7 +28,7 @@
 | Why it stopped: in / motor stood / dug a hole | | | | | | | | | | |
 | Highest pull, kg | | | | | | | | | | |
 
-**Our guess, written before any try.** Two formulas for the pull differ about 5 times. That is why you test.
+**Our guess, written before any try.** How deep the screw gets is what our sums know least. That is why you test.
 
 | With 1.5 kg of push | All the way in | Middle depth | Pull at the depth it reached |
 |---|---|---|---|

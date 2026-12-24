@@ -41,7 +41,7 @@ in soil.
 
 10
 00:00:47,000 --> 00:00:50,960
-We built and tested. An AI tool drew and
+We print and test. An AI tool drew and
 calculated.
 
 11

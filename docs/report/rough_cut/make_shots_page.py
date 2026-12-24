@@ -18,7 +18,7 @@ FLAGS = [dict(key="dart", text="Dart printed", reason="The dart has to be printe
          dict(key="scoop", text="Scoop printed (4.4 hours)", reason="The scoop has to be printed first, 4.4 hours."),
          dict(key="salt", text="Small plate printed (1.4 hours), tin and salt there", reason="You need the small plate (1.4 hours), a tin and 2.5 kg of salt."),
          dict(key="sand", text="Dry sand to go to, with an adult", reason="You need a place with deep dry sand, an owner who says yes, and an adult."),
-         dict(key="parts", text="Launcher parts printed", reason="No launcher part is printed yet. Wait for the new files.")]
+         dict(key="parts", text="Launcher parts printed", reason="No launcher part is printed yet. Print the repaired parts first.")]
 NEEDS = dict(hand=["dart"], leg=["dart", "dry"], parts=["parts"], drill150=["dart"], drill1kg=["dart"], setup=["plate"], pull=["plate"], rod=["rod"], fail=["drill"],
              next=["drill"], print=["dart"], measure=["dart"], talk=["drill"], names=[], locked=["cart", "sand"], free=["cart", "sand"], scoop=["scoop", "sand"], table=["salt"])
 SPARE = "It comes into the long film by itself when the clip is there."

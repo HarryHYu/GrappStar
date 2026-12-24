@@ -30,7 +30,7 @@ FILM = {}                                              # own shots: key of a car
 SHOT = dict(
     hand=("the plastic dart in your hand, turned slowly", "table, window light", "helper holds it", "50 cm in front, a little above", "whole dart, both drills, the leg, a ruler", "YES", "dart"),
     leg=("the leg turns the dart over, moved by hand", "short grass or towel", "on a stand", "as high as the dart, 80 cm to the side", "whole dart, your hand, card MOVED BY HAND", "YES, if it is cleaned and put together dry", "leg"),
-    parts=("launcher parts that are really printed by then", "table", "helper holds it", "from above, 60 cm", "only real parts, card with the date", "no, first the new files", "parts"),
+    parts=("launcher parts that are really printed by then", "table", "helper holds it", "from above, 60 cm", "only real parts, card with the date", "no, print the repaired parts first", "parts"),
     drill150=("drill turned into the ground by hand, push 150 g", "garden, not dug", "on a stand, helper starts it", "level with the ground, 40 cm to the side", "drill, ruler standing beside it, card with date, soil and push", "YES", "drill"),
     drill1kg=("the same drill, the same way, push 1 kg", "garden, not dug", "on a stand, helper starts it", "level with the ground, 40 cm to the side", "drill, ruler, card with the new push", "YES", "drill"),
     setup=("garden pull test: a piece goes into the soil", "garden", "on a stand", "1 m to the side, 30 cm high", "piece, hammer or screwdriver, card with its name", "no, the plate prints 5 h. Practice pull", "setup"),
@@ -108,7 +108,7 @@ SHORT_REST = [
                           (T, 4, "It held [measured on ...]\nOur guess was [...] kg")]),
     ("What failed", [(C, "fail", 5, "This went wrong, and we learned [why].")]),
     ("What comes next", [(T, 4, "Nothing fired yet.\nNext: the whole anchor in soil.")]),
-    ("Who did what", [(T, 4, "We built and tested.\nAn AI tool drew and calculated."), (C, "names", 4, "The team: [names of the members]")]),
+    ("Who did what", [(T, 4, "We print and test.\nAn AI tool drew and calculated."), (C, "names", 4, "The team: [names of the members]")]),
 ]
 
 
@@ -121,7 +121,7 @@ def long_cut(clips=()):
     out = [(t, list(p)) for t, p in LONG]
     for ch, keys, parts in OPTIONAL:
         if all(k in clips for k in keys): dict(out)[ch].extend(parts)
-    if os.path.exists(MED + MAP): dict(out)["What comes next"].insert(1, (P, MAP, 8, "What works for which rover? This map is calculated, not tested."))
+    if os.path.exists(MED + MAP): dict(out)["What comes next"].insert(1, (P, MAP, 8, "What works for which rover, in dry sand? This map is calculated, not tested."))
     return out
 
 

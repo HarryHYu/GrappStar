@@ -32,12 +32,12 @@ LONG = {"1.rover_hero": "Rovers get stuck in soft ground. Nobody can push them."
         "3.x_small": "It took [number] grams. We calculated one hundred and sixty.",
         "3.locked": "This cart is stuck in dry sand. Its wheels are locked. We pull slowly.", "3.free": "The same cart, just as deep. Now the wheels can turn.",
         "3.x_locked": "Locked, it took [number] kilos. Free, it took [number] kilos.", "3.scoop": "This scoop is one idea for the next anchor. Watch if it digs in.",
-        "5.what_works": "This map shows what works for which rover. It is calculated, not tested."}
+        "5.what_works": "This map is for dry sand: what works for which rover. It is calculated, not tested."}
 LONG["1.g_home3"] = LONG["1.rover_hero"]
 SHORT = {"1.rover_hero": "Rovers get stuck. Nobody can push them.", "1.g_home3": "Rovers get stuck. Nobody can push them.", "1.hand": "This is an anchor for stuck rovers.", "1.t1": "A rover is stuck. Who pulls it?",
          "1.c_flight2": "GrappStar throws an anchor on a rope.", "1.e_drills": "It drills in, a winch pulls. This is simulated.", "2.hand": "This is our model, for rovers where nobody can go.", "2.leg": "This leg turns it over. Here I move it by hand.",
          "3.drill150": "Does the drill pull itself in? I push with only one hundred and fifty grams.", "3.pull": "How much does the soil hold? I pull until it lets go.",
-         "3.t1": "It held [number] kilos, [day].", "4.fail": "This failed: [why, 5 words].", "5.t1": "Nothing is fired yet. Next: soil tests.", "6.t1": "We built and tested, an AI tool calculated.", "6.names": "We are [names]."}
+         "3.t1": "It held [number] kilos, [day].", "4.fail": "This failed: [why, 5 words].", "5.t1": "Nothing is fired yet. Next: soil tests.", "6.t1": "We print and test, an AI tool calculated.", "6.names": "We are [names]."}
 
 
 def count(t):

@@ -104,3 +104,5 @@ by our sums 1 in 10 holds | 1 10 2.5 | docs/report/predictions/predictions.csv, 
 Our ranges, in kilograms: stick | 1.5 11 4 11.5 1.3 5.5 0.7 4.2 3 7 | docs/report/predictions/predictions.csv: GARDEN-thick_stick-settled_soil, SAND-locked, SAND-free, SAND-turned, SAND-scoop
 The neck above the ground is 12 mm long | 12 11 13.2 22 | docs/report/paper/experiment/design.py, line 15: NECK, NECK_D, HEX, HEX_L
 pulled in pairs by others scattered by about | 28 | docs/report/paper/garden_pulls/SOURCES.md, row 9 (road posts in Texas)
+two other laboratories needed less | 0.5 0.8 | docs/report/pull_to_weight/pull_to_weight.csv, lines 10 and 11: 0.51 to 0.68 and 0.71 to 0.82, rounded
+Two other laboratories found | 0.5 0.8 | docs/report/pull_to_weight/pull_to_weight.csv, lines 10 and 11: 0.51 to 0.68 and 0.71 to 0.82, rounded

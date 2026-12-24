@@ -11,6 +11,7 @@
 | Can a second rover be the anchor? | [TWO_ROVERS.md](TWO_ROVERS.md) |
 | Is a stake set by hand before the drive enough? | [STAKE.md](STAKE.md) |
 | What must the tests answer? | [what only tests can say](WHAT_THE_TESTS_MUST_ANSWER.md) |
+| Which planned test decides something, and which can be left out? | [WHAT_IS_EACH_TEST_WORTH.md](WHAT_IS_EACH_TEST_WORTH.md) |
 | What would change the answer "build none"? | [WHAT_WOULD_CHANGE_THE_ANSWER.md](WHAT_WOULD_CHANGE_THE_ANSWER.md) |
 | The January numbers are in: what now? | [AFTER_THE_NUMBERS.md](AFTER_THE_NUMBERS.md), and every sentence that will then be false: [NOTHING_YET.md](NOTHING_YET.md) |
 | What did we guess before the first test? | [predictions](predictions/README.md), and a guess about a calculation: [which sum wins](predictions/WHICH_SUM_WINS.md) |

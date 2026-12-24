@@ -42,7 +42,7 @@ def figure():
     import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt; from matplotlib import font_manager as fm
     for n in ("Regular", "Bold"): fm.fontManager.addfont(f"/usr/share/fonts/truetype/liberation/LiberationSans-{n}.ttf")
     plt.rcParams.update({"font.family": "Liberation Sans", "font.size": 10.5}); f = facts(); v = lambda t: [float(x) for x in t]
-    rows = [("NEEDED", None, 0), ("wheels locked", [G * x for x in v(f["locked"])], 0), ("wheels free", [G * x for x in v(f["free"])], 0), ("wheels turned slowly", [G * x for x in v(f["turned"])], 0), ("HOLDS", None, 0), ("our dart", v(f["sand"]), 0), ("our light scoop, if it digs in", v(f["scoop"]), 0),
+    rows = [("NEEDED", None, 0), ("wheels locked", [G * x for x in v(f["locked"])], 0), ("wheels free", [G * x for x in v(f["free"])], 0), ("wheels turned slowly", [G * x for x in v(f["turned"])], 0), ("HOLDS", None, 0), ("our dart, if its drills get in", v(f["sand"]), 0), ("our light scoop, if it digs in", v(f["scoop"]), 0),
             ("plough thrown by others", [float(f["plough"][k]) for k in ("force_N", "low_N", "high_N")], 1), ("tent stake, by hand, 23 cm deep", [float(f["stake"]["force_N"])] * 3, 1)]
     fig, a = plt.subplots(figsize=(6.9, 3.0)); y = 0
     for n, q, m in rows:
@@ -90,7 +90,7 @@ def pdf(md):
     out = os.path.join(H, "SHORT_REPORT.pdf"); SimpleDocTemplate(out, pagesize=A4, leftMargin=20 * mm, rightMargin=20 * mm, topMargin=17 * mm, bottomMargin=17 * mm, title="What gets a small stuck robot out of sand?", author="", creator="").build(st, onFirstPage=foot, onLaterPages=foot)
     from pypdf import PdfReader; n = len(PdfReader(out).pages); print(f"wrote {os.path.relpath(out, ROOT)}, {n} pages"); return n == 4
 def build(draw=True):
-    md = open(os.path.join(H, "SHORT_REPORT.md"), encoding="utf-8").read(); plain = re.sub(r"^@@STUDENT.*$", "", md, flags=re.M)
+    md = re.sub(r"(?m)^<!--.*?-->\n", "", open(os.path.join(H, "SHORT_REPORT.md"), encoding="utf-8").read()); plain = re.sub(r"^@@STUDENT.*$", "", md, flags=re.M)
     if "\u2014" in md or re.search(r"\b(I|my|me)\b", plain.replace('"I am crooked"', "")): print("ERROR: a long dash, or I and my outside the student's parts"); return False
     if draw: figure(); pictures()
     return check(md) & pdf(md)

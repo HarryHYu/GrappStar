@@ -714,6 +714,24 @@ else {
 }
 if (plays.some(p => p.dataset.early) && !film.classList.contains('flat')) play();
 plays.forEach(p => { p.onclick = null; });
+// "As long as a hand": the same scene in dug and in settled soil. The second picture loads when somebody goes near the buttons.
+const hand = $('#hand'), over = $('.over', hand), choice = $('.pick', hand);
+const fetchOver = () => { if (!over.getAttribute('src')) over.src = matchMedia('(max-width:640px)').matches ? over.dataset.tall : over.dataset.wide; return over.decode().catch(() => {}); };
+choice.hidden = false;
+over.hidden = false;
+over.setAttribute('aria-hidden', 'true');
+for (const ev of ['pointerenter', 'focusin']) choice.addEventListener(ev, fetchOver, { once: true });
+let wanted = 'dug';
+$$('button', choice).forEach(b => b.addEventListener('click', async () => {
+  const k = wanted = b.dataset.soil, settled = k === 'settled';
+  $$('button', choice).forEach(q => q.setAttribute('aria-pressed', q === b));
+  if (settled) await fetchOver();
+  if (wanted !== k) return;                                 // somebody was quicker than the picture
+  over.classList.toggle('on', settled);
+  over.setAttribute('aria-hidden', !settled);
+  $$('[data-made]', hand).forEach(p => { p.hidden = p.dataset.made !== k; });
+}));
+
 throwsChart($('.throws'));
 holds($('#holds'), { rival: true });
 });

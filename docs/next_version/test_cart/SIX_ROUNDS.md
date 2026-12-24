@@ -15,7 +15,7 @@ Yes. The question is a share: machine and rover need a pull under **0.49 of thei
 
 Stop: 15 kg locked, 6 kg turned. Our guess for locked is 5 kg (4 to 11.5). Kilos on the scale at which a part breaks, if **one** wheel holds everything:
 
-| Part | New, cold | After 18 pulls (guessed 20 % less) | The same at 40 degrees | How it shows before |
+| Part | New, cold | After a morning of pulls (guessed 20 % less) | The same at 40 degrees | How it shows before |
 |---|---|---|---|---|
 | **Wheel rim on a stone or root** | **13** | **10** | **7** | flat place, knocking, a white line or crack across the rim |
 | Wheel rim, only sand | 29 | 23 | 15 | the same |
@@ -34,10 +34,10 @@ Two wheels share: twice as much. Four: four times.
 
 ## 3. Pins and sticks do not fit as we wrote it
 
-The pin meets its hole only when the **thick spoke lies level**. The sheet ties the stick along that thick spoke and leans it back to 10 o'clock. Then the pin still goes in, but **between two spokes**. The wheel rolls on by 1.1 to 1.4 cm and then leans on a thin spoke. Checked in the drawing.
+The pin meets its hole only when the **thick spoke lies level**. The sheet of 24 December, morning, tied the stick along that thick spoke and leaned it back to 10 o'clock. Then the pin still goes in, but **between two spokes**. The wheel rolls on by 1.1 to 1.4 cm and then leans on a thin spoke. Checked in the drawing.
 
 - For **TURNED** this does no harm: the pins hold only while you dig, then they come out.
-- For **LOCKED with the sticks on** (the short sheet, five pulls of 4 cm) it is bad: a third of the way is rolling, and the thin spoke breaks at 5 kg if one wheel holds, at 10 if two share. We expect 5.
+- For **LOCKED with the sticks on** (now all morning, and in the short sheet) it is bad: the wheel rolls before it holds, and the thin spoke breaks at 5 kg if one wheel holds, at 10 if two share. We expect 5.
 
 **Repair, costs nothing:** sticks off, all pins into their holes. Now every wheel has two **thin** spokes in one line that leans a little back, like a clock hand at 11. **Tie the stick along these two,** a finger beside the axle's head.
 

@@ -58,14 +58,14 @@ def prints():
     num = "zero one two three four five six seven eight nine ten eleven twelve".split(); o = []
     with tempfile.TemporaryDirectory() as t:
         subprocess.run(["pdfimages", "-png", f"{R}/{FP}PRINT_THESE_NEXT.pdf", t + "/i"], check=True); I = sorted(glob.glob(t + "/i-*.png"))
-        need(len(I) == len(P) + 1, f"PRINT_THESE_NEXT.pdf has {len(I)} pictures for {len(P)} prints"); used[FP + "PRINT_THESE_NEXT.pdf"] = hashlib.sha256(open(f"{R}/{FP}PRINT_THESE_NEXT.pdf", "rb").read()).hexdigest()[:16]
+        need(len(I) == len(P), f"PRINT_THESE_NEXT.pdf has {len(I)} pictures for {len(P)} prints"); used[FP + "PRINT_THESE_NEXT.pdf"] = hashlib.sha256(open(f"{R}/{FP}PRINT_THESE_NEXT.pdf", "rb").read()).hexdigest()[:16]
         for i, p in enumerate(P):
             k = re.sub(r"^\d+[a-e]?_|\.3mf$", "", p["file"]); need(k in W, f"no words for the print {k}"); w = W[k]
             t_, say = (x.format(n=num[p["parts"]], both="", bearing="") if x else "" for x in (w[3], w[5])); say = say.replace(" Both files together .", "")
             need(re.sub(r"\s", "", t_[1:]) in re.sub(r"\s", "", subprocess.run(["pdftotext", "-raw", f"{R}/{FP}PRINT_THESE_NEXT.pdf", "-"], capture_output=True, text=True).stdout), f"the print page does not know: {t_}")
             why = " ".join(p["folder"].split("/")[1:] or [p["folder"]]).replace("_", " ")
             o.append(dict(id=k, tag=p["tag"], file=p["file"], path=FP + "print_these_next/" + (p["folder"] + "/" if p["folder"] else "") + p["file"], t=t_[0].upper() + t_[1:], say=say, min=p["minutes"], g=round(p["grams"]), pl={"PLA": "normal plastic (PLA)", "TPU": "soft plastic (TPU)"}.get(p["plastic"], "black plastic, dried first"),
-                          wait=w[4].format(bearing=10) if w[4] and "police" in w[4] else why[:1].upper() + why[1:], dir=p["folder"], pic=shrink(Image.open(I[i + 1]), 300, 52)))
+                          wait=w[4].format(bearing=10) if w[4] and "police" in w[4] else why[:1].upper() + why[1:], dir=p["folder"], pic=shrink(Image.open(I[i]), 300, 52)))
     return o
 
 def shapes(f):
@@ -136,7 +136,7 @@ def _page(pictures=True):
             if x.get("pic"): y["pic"] = pic(x["pic"], high=320)          # the page shows a job picture at most 150 high: twice that is sharp on a phone, more is only weight
             X.append(y)
         return dict(drill=X[0], tasks=X[1:], doors=[{**{k: v for k, v in d.items() if k != "src"}, "plan": sheet(d["plan"])} for d in facts.DOORS], first=facts.FIRST[0], late=facts.LATE[0], askplans=facts.ASKPLANS, roll=facts.ROLL[0], chat=facts.CHAT[0], out=facts.OUT[0], am=facts.AM[0], spot=facts.SPOT, pages=dict(pull="docs/next_version/anchor_tests/results/ENTER_PULLS.html", measure="testkit/enter.html"), prints=P, wait=[{k: v for k, v in n.items() if k != "src"} for n in facts.NOT_YET],
-                    dates=[{k: v for k, v in d.items() if k != "paper"} for d in D], plan=[{k: v for k, v in p.items() if k in ("job", "days", "way")} for p in J["plan"]], fin={k: {a: b for a, b in n.items() if a != "src"} for k, n in facts.FIN.items()}, send=facts.FIN_SEND[0], ask={k: dict(q=n["q"], look=n["look"], a=[{a: b for a, b in x.items() if a != "src"} for x in n["a"]]) for k, n in facts.ASK.items()}, printhow=facts.PRINTHOW[0], plans=facts.PLANS[0], water=facts.WATER[0], shallow=facts.NOPLANS[0], kilos=facts.KILOS[0], films=facts.FILMS[0], sunday=facts.SUNDAY[0], toodry=facts.TOODRY, spares={k: v for k, v in facts.SPARES.items() if k != "src"}, zips=[FP + "First_week.zip", FP + "Print_these_next.zip"], no={k: v for k, v in facts.NO.items() if k != "src"}, ribs={k: v for k, v in facts.RIBS.items() if k != "src"}, cart=facts.CART, news=news(), help=help_(), how="base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf", helppage="docs/build/fix_it/fix_it.html", used=dict(sorted(used.items())))
+                    dates=[{k: v for k, v in d.items() if k != "paper"} for d in D], plan=[{k: v for k, v in p.items() if k in ("job", "days", "way")} for p in J["plan"]], fin={k: {a: b for a, b in n.items() if a != "src"} for k, n in facts.FIN.items()}, send=facts.FIN_SEND[0], ask={k: dict(q=n["q"], look=n["look"], a=[{a: b for a, b in x.items() if a != "src"} for x in n["a"]]) for k, n in facts.ASK.items()}, printhow=facts.PRINTHOW[0], plans=facts.PLANS[0], water=facts.WATER[0], shallow=facts.NOPLANS[0], kilos=facts.KILOS[0], films=facts.FILMS[0], sunday=facts.SUNDAY[0], toodry=facts.TOODRY, spares={k: v for k, v in facts.SPARES.items() if k != "src"}, zips=[FP + "First_week.zip", FP + "Print_these_next.zip", FP + "Later.zip"], no={k: v for k, v in facts.NO.items() if k != "src"}, ribs={k: v for k, v in facts.RIBS.items() if k != "src"}, cart=facts.CART, news=news(), help=help_(), how="base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf", helppage="docs/build/fix_it/fix_it.html", used=dict(sorted(used.items())))
     finally: pic, shrink = keep
 
 def with_remember(t):

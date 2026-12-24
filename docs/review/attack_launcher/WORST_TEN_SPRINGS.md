@@ -35,6 +35,27 @@
 
 It exists: `EMERGENCY_CARD`, box 4, and the first two lines under "After every shot" on both test day cards. Tried against the list above: bad brake, yoke leaning on the bar, sled hanging on the line, no free window, broken spring were there. **Missing were the cases by hand** (number 4). They are in box 4 now; the letters became 7 % smaller for it, still one page. "One spring: shoot it empty" is CALCULATED: about 500 N on the stop, made for 559. With two it would be about 710: so no.
 
+## The slack line after the shot (sum: `springs/springs.py`, CALCULATED)
+
+**It can get caught between two turns, and that does no harm.** The line is 48 cm long, the pins stand 43 cm apart drawn and 19 cm with the sled at the front: 29 cm of slack. That fits inside the spring, lying round about 11 times against the inner wall. Drawn, the turns stand 2.7 mm apart, so the 1 mm line can slip between them. When the spring closes the gaps go down to 0.24 mm: the caught line is squeezed with about 8 N, it breaks at 667. It lets go again in the next draw, as soon as the spring is longer than 26 cm. The real danger is a loop that hangs **out** at an end: on the left the crank turns there. So one sentence stands after every shot: look at the line, sled at the front, pull it straight and push it back in.
+
+## How strong are his springs?
+
+**Nothing in the student's papers asked.** The hang test (1, 2, 3 kg) stood only in papers for us. It is now step 1 before any spring, and a box on the hand card.
+
+| 3 kg on one spring | Stronger than counted by | What then |
+|---|---|---|
+| 39 cm long | 0 | go on |
+| 36 cm | 12 % | still go on: the brake, which has a factor of only 1.4 against a let go crank with three springs, keeps about 1.25 |
+| **35 cm** | 15 % | **nobody draws**, send the number |
+| 30 cm | 50 % | another spring. Two of them are like three of ours, three are beyond the front stop (made for 559 N) and the brake |
+| over 42 cm | 11 % weaker | worn: not used |
+
+## Two fresh readers (24 December, after the repair)
+
+- **The student** stalled at the pull test: the luggage scale was not on the list, and nothing said how the sled gets to the front again. Also: our new line on the emergency card forgot the yoke that leans on the bar; the shield had nothing to lean on; a third hand was missing for the line's loop. All repaired.
+- **The adult** did not know their job: the card said only "an adult is there", the book once put them at the crank, and "nobody touches anything" fought with "never let go of the crank". Now one paragraph on the hand card: the adult watches, says "Clear" and "Stop", and takes the crank only when something went wrong. After "Stop" the hand at the crank holds on.
+
 ## Not checked
 
-Whether 27 to 30 cm of slack line inside a closed spring gets pinched between its coils (look at it after every shot). Real friction, real springs, how a pin behaves when a line pulls at it. The program was not touched.
+Real friction, real springs, how a pin behaves when a line pulls at it. The program was not touched.

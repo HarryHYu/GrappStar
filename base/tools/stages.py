@@ -4,6 +4,7 @@
 """
 from __future__ import annotations
 
+import subprocess
 import json
 import math
 import os
@@ -1059,6 +1060,9 @@ def main(argv=None):
                         items=[dict(name=i.name, qty=i.qty, volume_mm3=round(i.solid.volume(), 1), model=list(i.model or (i.name,))) for i in q["plate"].items]) for n, q in r.items()}
         with open(fn, "w") as fh:
             json.dump(dict(sorted(d.items())), fh, indent=1)
+        # write_plate writes bare shapes; this puts plastic, 100 % and brim back INTO the files (24 Dec: a run only for the text had taken them out)
+        old = os.path.join(STAGES, "../../docs/next_version/faster_print/old_files.py")
+        subprocess.run([sys.executable, old, "make", f"stages/{k}_"], check=True)
 
 
 if __name__ == "__main__":

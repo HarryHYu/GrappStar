@@ -55,7 +55,7 @@ From a terminal: `arduino-cli compile -u -p <port> --fqbn esp32:esp32:esp32s3:CD
 | FORWARD (`dir` 1) | the big gear, through a one-way bearing | draw the launcher (`cock`), let it go (`fire`), back to rest |
 | BACKWARD (`dir` -1) | the line drum, through a screw collar; a second one-way bearing holds the big gear | wind line in: between the draw steps, the tow, bringing the dart home |
 
-A shot: `cock` draws the carriage in about 25 small steps and winds the loose line in after each one (about a minute), then
+A shot: `cock` draws the carriage in 24 small steps and winds the loose line in after each one (about a minute), then
 `READY`. `arm` gives a six-digit token that lives 3 seconds, `fire` with that token winds the line tight once more and lets go:
 the shot comes about 10 s after the command. After the landing: a gentle wind-in while the dart drills (`creep`), `tow` to
 pull the rover, `stop`, and `retrieve` to bring the dart home into the launcher.

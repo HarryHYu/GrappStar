@@ -24,9 +24,12 @@ async function fits(f, name) {
 const keys = async (f, s) => { for (const c of String(s)) await f.tap(`[data-k="${c}"]`); };
 async function number(f, s) { await keys(f, s); await f.tap("#go"); if (await has(f, "#msg:not([hidden])")) await f.tap("#go"); }
 
+/* before the first try of a kind the page asks for the own guess, and shows no prediction yet */
+async function guess(f) { if (await has(f, "#num")) { const t = await text(f, "#app"); assert(/Your own guess first/.test(t) && !/predict/i.test(t), t); await number(f, "2"); } }
+
 /* one pull with dart or plough; p: {end, slide, n2, n1} */
 async function pull(f, p) {
-  await f.tap("#go");                                                  /* it is drilled in, or it lies there */
+  await guess(f); await f.tap("#go");                                  /* it is drilled in, or it lies there */
   if (p.anchor === "dart") { await f.tap(`[data-opt="${p.end === "arms_short" ? 1 : p.end === "not_in" ? 2 : 0}"]`); }
   if (p.end === "arms_short") { await f.tap("#skip"); return; }
   if (p.end === "not_in") return;
@@ -61,7 +64,7 @@ async function stick(f, p, tag) {
   await fits(f, "setup"); await f.tap("#go"); assert(await has(f, "#box_stick_mm.bad"), "goes on without the thickness of the stick"); await f.fill("#f_stick_mm", "20"); await f.tap("#go");
   const kg = ["1.4", "1.9", "2.1", "1.75", "1.6", "2.05", "1.5", "3.2", "1.85", "1.7"], typed = [];
   for (let i = 0; i < 10; i++) {
-    if (i) await f.tap("#go");                                         /* the settings lead straight to the first pull */
+    if (i) await f.tap("#go"); else await guess(f);                    /* the settings lead straight to the first pull */
     if (i === 3) {                                                     /* this one goes wrong */
       await f.tap("#go"); await f.tap("[data-v=moved]"); await number(f, "0.4"); await f.tap("#savespoil"); await fits(f, "spoil"); if (tag) await shot(p, tag + "_spoil"); await f.tap(".pick button");
       assert(/spoiled/i.test(await text(f, "#list li")), "the spoiled try is gone"); assert(/7 more pulls/.test(await text(f, "#left"))); await f.tap("#go");
@@ -123,7 +126,8 @@ async function sand(f, p) {
   assert.deepStrictEqual(js, py.results.T2.compare.map(c => [c.other, c.numbers[1].winner])); assert.strictEqual(js.length, 2);
   assert.deepStrictEqual(await f.evaluate(() => [...new Set(data.rows.T2.filter(r => r.stopped_by === "moved_120").map(r => String(r.slide_mm)))]), ["1200"], "a pull over 120 cm is not written down as 1200 mm");
   /* begun before the scoop was in the plan: the drawn order stays, the scoop comes at the end */
-  const late = await f.evaluate(() => { const k = Object.keys(data.plan)[0]; data.plan[k] = { order: Array.from({ length: 20 }, (_, i) => i % 2), names: ["Dart", "Plough"] }; return plan("T2", "", board("T2", "")).order; });
+  const late = await f.evaluate(() => { KEPT = { read: () => null, write: () => {} };      /* the store of an older page: it does not know the newer plan */
+    const k = Object.keys(data.plan)[0]; data.plan[k] = { order: Array.from({ length: 20 }, (_, i) => i % 2), names: ["Dart", "Plough"] }; return plan("T2", "", board("T2", "")).order; });
   assert(late.length === 30 && late.slice(20).every(i => i === 2) && late[1] === 1, "an old order is lost");
 }
 /* what the page shows against what analyse.py says about the text that was copied out */

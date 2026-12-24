@@ -22,7 +22,8 @@ STAGES = [   # folder, heading, why it is there
     ("4_launcher", "4  Launcher", "The deck, the rail and the sled, drawn by hand, no motor yet."),
     ("5_all_together", "5  All together", "The gears between motor and winch, and the box for the electronics."),
 ]
-LATER = {"2d_cover_and_disc": "Only after the photos of the motor.", "2e_final_set": "The strong set. Only after the PLA one is good.", "3d_winch_final": "The strong set. Only after the PLA one is good.",
+WHICH_ALL = ("p", "The folder base/print_sets has the same launcher in the fewest files. **To build it, follow base/print_sets** (BOOK_1 first). The files here are for testing one piece at a time, or for printing one part again.")
+LATER = {"2c_check_sheet": "Only after the photos of the motor.", "2d_cover_and_disc": "Only after the photos of the motor.", "2e_final_set": "The strong set. Only after the PLA one is good.", "3d_winch_final": "The strong set. Only after the PLA one is good.",
          "4h_moving_final": "The strong set. After the PLA one turns well, and before the first spring.", "4f_moving_try": "The try-out in cheap PLA. Never a spring on these."}
 
 
@@ -37,7 +38,7 @@ def rows(folder):
 
 
 def main():
-    bl = [("p", "One picture for each print file of the launcher. The first number is the stage: 1 comes before 2, and so on. The sheet in each folder says how to build and test that stage.")]
+    bl = [("p", "One picture for each print file of the launcher. The first number is the stage: 1 comes before 2, and so on. The sheet in each folder says how to build and test that stage. The measuring card has no picture here: it is on its own sheet, base/stages/0_measuring_card/0_measuring_card.pdf."), WHICH_ALL]
     n = 0
     tmp = tempfile.mkdtemp()                                           # copies: K.sheet cuts the white border off the picture files
     for folder, head, why in STAGES:

@@ -22,12 +22,15 @@ export function whenNear(el, fn, margin = '60%') {
 // films in the text play while they are on the screen, silently, unless less motion is wanted
 // (and unless data are to be saved). Before that not even their picture is loaded.
 const still = calm || navigator.connection?.saveData;
+// a very slow line, or somebody who saves data: big things load only when they are asked for
+export const thin = navigator.connection?.saveData || /2g|3g/.test(navigator.connection?.effectiveType || '');
 document.querySelectorAll('video[data-play]').forEach(v => {
   whenNear(v, () => { if (v.dataset.poster) v.poster = v.dataset.poster; });
   if (!still) new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? v.ended || v.play().catch(() => {}) : v.pause()), { threshold: .4 }).observe(v);
 });
 // the loop behind a page's head lies over the picture and shows itself once it runs
-if (!still) document.querySelectorAll('video[data-src]').forEach(v => {
+const ready = fn => document.readyState === 'complete' ? fn() : addEventListener('load', fn, { once: true });      // the picture and the words first, then the film
+if (!still) ready(() => document.querySelectorAll('video[data-src]').forEach(v => {
   const hush = v.parentElement.querySelector('.hush');
   let held = false;
   v.addEventListener('playing', () => { v.classList.add('on'); hush.hidden = false; }, { once: true });
@@ -42,7 +45,7 @@ if (!still) document.querySelectorAll('video[data-src]').forEach(v => {
     if (!v.src) v.src = v.dataset.small && innerWidth * devicePixelRatio < 1300 ? v.dataset.small : v.dataset.src;
     if (!held && !v.ended) v.play().catch(() => {});
   })).observe(v);
-});
+}));
 
 export function whileSeen(el, on, off) {
   const io = new IntersectionObserver(es => { for (const e of es) (e.isIntersecting ? on : off)(); });
@@ -88,7 +91,7 @@ export function dartSVG({ arm = 49.75, leg = 0, body = 'currentColor', skin = bo
     const dec = (m[2].split('.')[1] || '').length, val = +m[2].replace(/,/g, ''), t0 = performance.now(), len = 1100;
     el.style.minWidth = el.offsetWidth + 'px'; el.style.display = 'inline-block';
     const step = now => {
-      const t = clamp((now - t0) / len), s = 1 - Math.exp(-5.2 * t) * Math.cos(5.4 * t) * (1 - t);
+      const t = clamp((now - t0) / len), s = 1 - (1 - t) ** 4;                 // never past the number: a figure that is too high for a moment is a wrong figure
       el.textContent = t < 1 ? m[1] + (val * s).toLocaleString('en-AU', { minimumFractionDigits: dec, maximumFractionDigits: dec }) + m[3] : end;
       if (t < 1) requestAnimationFrame(step);
     };

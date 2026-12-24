@@ -1,0 +1,11 @@
+dry sand     first   good 160 of 160; lost when waiting (10, 20, 30, 45, 60) s: [np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(0)]; the bad ones then run [0, 0, 0, 0, 0] s
+dry sand     second  good 160 of 160; lost when waiting (10, 20, 30, 45, 60) s: [np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(0)]; the bad ones then run [0, 0, 0, 0, 0] s
+damp sand    first   good 160 of 160; lost when waiting (10, 20, 30, 45, 60) s: [np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(0)]; the bad ones then run [0, 0, 0, 0, 0] s
+damp sand    second  good 149 of 160; lost when waiting (10, 20, 30, 45, 60) s: [np.int64(13), np.int64(3), np.int64(2), np.int64(0), np.int64(0)]; the bad ones then run [17, 34, 44, 59, 75] s
+dug bed      first   good  62 of 160; lost when waiting (10, 20, 30, 45, 60) s: [np.int64(16), np.int64(4), np.int64(1), np.int64(0), np.int64(0)]; the bad ones then run [16, 27, 37, 54, 69] s
+dug bed      second  good 129 of 160; lost when waiting (10, 20, 30, 45, 60) s: [np.int64(19), np.int64(9), np.int64(2), np.int64(0), np.int64(0)]; the bad ones then run [16, 27, 37, 53, 69] s
+settled loam first   good  24 of 160; lost when waiting (10, 20, 30, 45, 60) s: [np.int64(17), np.int64(8), np.int64(2), np.int64(0), np.int64(0)]; the bad ones then run [15, 26, 36, 53, 68] s
+settled loam second  good  38 of 160; lost when waiting (10, 20, 30, 45, 60) s: [np.int64(15), np.int64(6), np.int64(3), np.int64(1), np.int64(0)]; the bad ones then run [15, 26, 35, 49, 61] s
+firm lawn    first   good  16 of 160; lost when waiting (10, 20, 30, 45, 60) s: [np.int64(12), np.int64(5), np.int64(0), np.int64(0), np.int64(0)]; the bad ones then run [15, 26, 37, 52, 67] s
+firm lawn    second  good   9 of 160; lost when waiting (10, 20, 30, 45, 60) s: [np.int64(4), np.int64(1), np.int64(0), np.int64(0), np.int64(0)]; the bad ones then run [16, 25, 35, 48, 60] s
+all together: 907 good, lost [96, 36, 10, 1, 0]

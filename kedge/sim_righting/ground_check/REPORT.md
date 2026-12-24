@@ -51,7 +51,7 @@ Counted: the program says upright, but the belly is more than 20 degrees off the
 
 So on rough ground 4.8 is worse here. That is the price for the slopes: it now accepts up to 32 degrees. 37 of these 56 still drilled in well, 19 did not. Landings that began under 42 degrees and first got worse: 122 with 4.8, of these 3 false (all in furrows).
 
-**An extra proof for the next version**, worked out from the same runs, not built in yet: after drilling the dart says "not sure" when the arms did not reach their stops, or when it has turned by more than 10 degrees while it drilled. On rough ground that finds 74 of the 86 that were accepted without both drills deep, and wrongly doubts 37 of 434 good ones. On smooth slopes it doubts 4 of 2089. The rest angle alone is no proof: a good dart on a 20 degree slope reads the same.
+**An extra proof for the next version** (not built in yet): after drilling the dart says "not sure" when the arms did not reach their stops, or when it has turned by more than 15 degrees while it drilled. On rough ground 86 landings were accepted without both drills deep: this finds 78 of them and wrongly doubts 35 of 434 good ones. With the shaking sensor: 35 of 37, and 20 of 216. On smooth slopes it doubts 0 of 423. The 15 was chosen on these same runs. The simulation knows the true arm angle; the real program only counts motor time, so it will do a little worse. The rest angle alone is no proof: a good dart on a 20 degree slope reads the same.
 
 ## Soil, line and leg motor
 - Lawn, loam, dug bed, sand, mud, all level: 4.7 360 of 360, 4.8 120 of 120.
@@ -72,4 +72,4 @@ Slopes of 20 degrees across, and everything steeper: it slides or rolls away. Cl
 ## Test this first
 The board test in `testkit/protocols/T3_righting.md`: board of 60 cm with a doormat, dart on its side, nose downhill, line loose, ten tries with the upper end 5 cm up, ten with 10 cm. The simulation says 10 of 10 both times.
 
-**Run it again:** `fw/build.sh` (makes both programs), `node run_ground.mjs RUNS 0 1`, `python3 summarize_ground.py RUNS` (writes `ground_check.json`), `figures.py`, `validate.mjs` for the checks, `node trace.mjs T.json` and `strips.py T.json fig_why.png` for the pictures.
+**Run it again:** `fw/build.sh` (makes both programs), `node run_ground.mjs RUNS 0 1`, `python3 summarize_ground.py RUNS` (writes `ground_check.json`), `python3 proof.py RUNS` (the extra proof), `figures.py`, `validate.mjs` for the checks, `node trace.mjs T.json` and `strips.py T.json fig_why.png` for the pictures.

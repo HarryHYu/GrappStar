@@ -16,14 +16,15 @@ table{border-collapse:collapse;width:100%;font-size:16px;table-layout:fixed}td{o
 <p class="small" id="store"></p>
 <div class="lab">Which test</div><div class="row" id="way"></div>
 <div id="garden"><div class="lab">Soil</div><div class="row" id="soil"></div>
-<div class="lab">Pieces in your rounds</div><div class="row" id="set"></div></div>
-<p id="sandtext" class="small" hidden>The short sand test: loose dry sand, five rounds of three pulls. It gets its own table, sand_short.csv. Its result comes from the program sand_short.py on a laptop, not from this page.</p>
+<div class="lab">Pieces in your rounds</div><div class="row" id="set"></div><p class="small">The garden days: rounds 1 to 6 on day one, 7 to 12 on day two, with thick stick, long screw and middle stick. They are chosen already. Never split a round.</p></div>
+<p id="sandtext" class="small" hidden>The short sand test: loose dry sand, five rounds of four pulls. No turned wheels or no scoop that day? Choose the piece you pull below. For <b>cart turned</b> our guess on the scale is 1.0 kg (0 to 3.5), with the helper's push added 1.7 kg (0.7 to 4.2). Type what the scale shows, the program adds the push. The test gets its own table, sand_short.csv. Its result comes from the program sand_short.py on a laptop, not from this page.</p>
 <h2 id="next"></h2>
 <form id="f" autocomplete="off" novalidate>
 <div class="row"><div><label for="round">Round</label><input id="round" inputmode="numeric"></div><div><label for="piece">Piece</label><select id="piece"></select></div></div>
 <label for="kg" id="kgl">Highest kg in the first 5 cm</label><input id="kg" class="big" inputmode="decimal" enterkeyhint="done">
+<div id="pushBox" hidden><label for="push">Helper's push from the dry run, kg, once a day (0 to 3, our guess 0.7). Empty: the program takes 0.7</label><input id="push" class="big" inputmode="decimal"></div>
 <div id="lateBox" hidden><label for="late" id="latel">Highest kg from 60 to 120 cm (0 if it came out before)</label><input id="late" class="big" inputmode="decimal"></div>
-<div class="lab">How did it end?</div><div class="row" id="end"></div>
+<div class="lab">How did it end?</div><div class="row" id="end"></div><p class="small">Cord slipped off, a jerk, or stopped by rain: tap stone and write the word in the note. Type the kilos all the same if you saw them: the result is checked with and without these pulls.</p>
 <label for="note">Note (may stay empty)</label><input id="note" maxlength="120">
 <div id="msg" class="msg" role="alert" hidden></div>
 <button class="main" id="save">Save this pull</button><button type="button" id="cancel" hidden style="margin-top:8px">Do not change it</button>

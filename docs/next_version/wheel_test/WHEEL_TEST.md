@@ -2,8 +2,8 @@
 
 **Nobody has pulled any of this yet.** The guesses were fixed before the parts and the sheet were made ([predict.txt](predict.txt), commits 2d98b115 and 641fc7cb).
 
-- **Print:** `table_plate_common_PLA.3mf`. One plate, 3.2 h, 79 g PLA, no supports: this cart **and** the seven pieces of the [scoop test](../table_test/TABLE_TEST.md). Print this one *instead of* theirs. Opened and sliced with Bambu Studio 2.9.2.65, no warnings.
-- **Do:** [WHEEL_TEST_SHEET.pdf](WHEEL_TEST_SHEET.pdf). Page 1 at the table, page 2 outside. For the scoops, their own sheet.
+- **Print:** `table_plate_common_PLA.3mf`. One plate, 3.4 h, 82 g PLA, no supports: this cart **and** the seven pieces of the [scoop test](../table_test/TABLE_TEST.md). Print this one *instead of* theirs. Opened and sliced with Bambu Studio 2.9.2.65, no warnings.
+- **Do:** [WHEEL_TEST_SHEET.pdf](WHEEL_TEST_SHEET.pdf). Page 1 at the table, page 2 what the numbers mean. For the scoops, their own sheet. **Outside:** since 24 December these pulls are part 1 of the [sand day](../test_days/SAND_DAY_PLAN.md), 5 rounds instead of 8, with pins in while digging as here. What that costs: without any real difference "blocked higher in all 5" still happens in 3 of 100 tests, "7 or 8 of 8" in 4. So the luck is the same, but a small difference is found less often: one bad round spoils five. The guesses below did not change.
 - **One evening:** set up 20 minutes, wheels 1 hour, scoops 1 hour (guessed). Wheels first: they decide more.
 
 ![The small cart](img/cart.png)

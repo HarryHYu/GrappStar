@@ -97,7 +97,7 @@ def test_the_papers_use_the_same_numbers():
     B = os.path.join(g.ROOT, "firmware/dart/BENCH_TEST.md"); T_ = {f: g.flat(g.read(f)) for f in (g.WIRING, B, g.EBUILD)}
     for f, t in T_.items():
         assert not re.search(r"50 ohms|tens of kilohm|may also be left out|\(SLP\) may be left out|7 to 8\.4 V|6(?:\.0)? to 8\.4 V|firmware v4\.[0-6], dart|KEDGE v4\.[0-6]\b", t), f
-        assert "6.8 to 8.4 V" in t and "7.4 V: charge first" in t and re.search(r"10 kilohm or more", t), f
+        assert "7.4 to 8.4 V" in t and "must read 6.8" not in t and "7.4 V: charge first" in t and re.search(r"10 kilohm or more", t), f
 def test_no_beep_test_on_the_battery_board_once_the_cells_are_in(data):
     P = data["pages"]; k = [p["id"] for p in P].index("cells")
     for p in P[k + 1:]:

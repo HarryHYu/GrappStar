@@ -1,0 +1,14 @@
+# line: loose or wound. key: off or stuck. 3+ = stopped at 3 kg. A stone counts as it is. Ten more tries: write them below, with the same push.
+try,press_kg,hole,depth_cm,turning_g,line,key,peak_kg,note
+1,0.6,no,,,,,,
+2,0.9,no,,,,,,
+3,1.5,no,,,,,,
+4,0.6,no,,,,,,
+5,0.9,no,,,,,,
+6,1.5,no,,,,,,
+7,0.6,no,,,,,,
+8,0.9,no,,,,,,
+9,1.5,no,,,,,,
+10,0.9,yes,,,,,,
+11,0.9,yes,,,,,,
+12,0.9,yes,,,,,,

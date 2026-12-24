@@ -13,6 +13,7 @@ import io
 import json
 import os
 import re
+import signal
 import subprocess
 import sys
 import threading
@@ -505,26 +506,35 @@ def main(argv=None) -> int:
     if "--port" in argv:
         port = int(argv[argv.index("--port") + 1])
     api = Api(f"http://127.0.0.1:{port}")
+    try:                                         # the screen first: without one no server may stay behind and keep the camera
+        root = tk.Tk()
+    except tk.TclError:
+        print("I find no monitor. Sit at the Jetson's own screen, open a terminal there and type the same line (over ssh it can't work).")
+        return 1
+    root.withdraw()                              # not shown before the server answers
     proc = None
-    if not server_up(api):
-        logf = open(os.path.join(JETSON_DIR, "runs", "desk_server.log"), "a") if os.path.isdir(
-            os.path.join(JETSON_DIR, "runs")) else subprocess.DEVNULL
-        print("starting the rover server: serve " + " ".join(argv))
-        proc = subprocess.Popen([sys.executable, "-m", "grappstar", "serve", *argv], cwd=JETSON_DIR,
-                                stdout=logf, stderr=subprocess.STDOUT)
-        t0 = time.time()
-        while not server_up(api):
-            if proc.poll() is not None or time.time() - t0 > 40:
-                print("the rover server did not start (see jetson/runs/desk_server.log)")
-                return 1
-            time.sleep(0.5)
-    elif argv:
-        print("a rover server is already running: the options given here are ignored (close it to change them)")
-    api.refresh_token()
-    root = tk.Tk()
-    Desk(root, api)
     try:
+        if not server_up(api):
+            os.makedirs(os.path.join(JETSON_DIR, "runs"), exist_ok=True)
+            print("starting the rover server: serve " + " ".join(argv))
+            with open(os.path.join(JETSON_DIR, "runs", "desk_server.log"), "a") as logf:
+                proc = subprocess.Popen([sys.executable, "-m", "grappstar", "serve", *argv], cwd=JETSON_DIR,
+                                        stdout=logf, stderr=subprocess.STDOUT)
+            t0 = time.monotonic()
+            while not server_up(api):
+                if proc.poll() is not None or time.monotonic() - t0 > 40:
+                    print("the rover server did not start (see jetson/runs/desk_server.log)")
+                    return 1
+                time.sleep(0.5)
+        elif argv:
+            print("a rover server is already running: the options given here are ignored (close it to change them)")
+        api.refresh_token()
+        root.deiconify()
+        Desk(root, api)
+        signal.signal(signal.SIGINT, lambda *_: root.quit())       # Ctrl+C in the terminal closes the window too
         root.mainloop()
+    except KeyboardInterrupt:
+        print("Stopped.")
     finally:
         if proc:
             proc.terminate()

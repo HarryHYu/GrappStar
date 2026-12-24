@@ -164,6 +164,8 @@ def main(a=None):
     fn = os.path.abspath(a.out or "print_only_" + "_".join(re.sub(r"\W+", "_", w) for w in a.piece)[:60] + ".3mf")
     job, names = make(a.piece, fn, a.black)
     print(f"{fn}\n   {job.plastic}, from {os.path.basename(job.file)}: {', '.join(names)}")
+    if job.plastic == "PPA-CF":
+        print("   strong black piece: a big S on it with a light pen as soon as it is clean, the plain one has the same shape")
     if os.environ.get("BAMBU_STUDIO"):
         r = sliced(fn)
         print(f"   {r['minutes']} minutes, {r['grams']} g", "" if not r["warnings"] and not r["outside"] else f"NOT OK {r['warnings']} {'outside the bed' if r['outside'] else ''}")

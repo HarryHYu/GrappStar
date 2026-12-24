@@ -6,7 +6,7 @@
 |---|---|---|
 | **Morning 1** | Only the cart, **turned by the helper**: 6 rounds, and locked as first and last pull, **8 pulls**. Still fresh: one pull with a plain wooden stick. Turned decides | the printed cart, or a pram or toy truck with 5 kg, 4 sticks, a helper |
 | Little time. **An adult is there all the same** | the same, four rounds count, **6 pulls** | the same |
-| **Morning 2** | Scoop, and the locked cart as yardstick in every round: 5 rounds, **10 pulls**. Then ribs, **5 pairs of short drives**, smooth against ribs. (only Diamond: after 15 January) | cart, scoop, 4 rib rings. One of them not printed? Do the other |
+| **Morning 2** | Scoop, and the locked cart as yardstick in every round: 5 rounds, **10 pulls**. Then the ribs, **5 pairs of short drives**, smooth against ribs. (only Diamond: after 15 January) | cart, scoop, 4 rib rings. One of them not printed? Do the other |
 
 ## The days before
 

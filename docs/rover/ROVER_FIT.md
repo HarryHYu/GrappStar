@@ -10,7 +10,7 @@ State 24 Dec 2026, base D59, all sums run again with the weaker springs (three s
 | Does the winch throw it over? | **Yes, it can.** The rope pulls 55 cm above the ground. A 5 kg rover with 30 cm wheel base tips forward at about 27 N. The program's limit is 40 N. |
 | Does the program notice? | **No.** The pull falls while the rover tips, so the limit is never reached and the winch goes on. About 5 to 8 seconds from "rear wheels lift" to "on its nose". |
 | What gives way first? | Dry sand and a dug bed: the dart. Settled moist soil: rovers under about 9 kg tip first. |
-| Can it pull the rover free? | Firm ground: yes. Loose sand with freely rolling wheels: **no**, it tips before it moves, whatever the weight. Loose sand, level, all wheels turning slowly: probably yes. Loose sand on a slope of 10 degrees: a toss-up, 20 degrees: no. **Wheels half dug in: not without the sticks of 5.4, and with them probably not either.** All of this about turning wheels is an estimate, see 5.3b. |
+| Can it pull the rover free? | Firm ground: yes. Loose sand with freely rolling wheels: **no**, it tips before it moves, whatever the weight. Loose sand, level, all wheels turning slowly: probably yes. Loose sand on a slope of 10 degrees: a toss-up, 20 degrees: no. **Wheels sunk to the axles: not without the sticks of 5.4, and with them a toss-up at best, only if the anchor is all the way in.** All of this about turning wheels is an estimate, see 5.3b. |
 | Is a new printed part needed? | No. |
 
 ## 2. What is known about the rover, and what is not
@@ -136,19 +136,20 @@ A slowly slipping wheel pushes with its thrust and loses its rolling drag. What 
 | Own formula (Bekker, Janosi), small smooth wheel, 22 to 52 N on it: thrust 0.11 to 0.26, drag 0.24 to 0.43 | -0.25 to -0.05 |
 | Measured by others: rover wheel with 35 N on three sands ([arXiv 2202.08495](https://arxiv.org/abs/2202.08495), figure 11, read off the plot): 1.5 to 5.5 N | +0.04 to +0.16 |
 | **Used here** (the middle is my choice between the two lines above, not a result) | **0, range -0.25 to +0.15** |
-| Used for wheels half dug in (drag 0.6) | -0.4, range -0.5 to -0.25 |
+| Stuck, sunk to the axles: the number of the [report](../report/GrappStar_Report.md), section 8 | **-0.3, range -0.8 to 0** |
 
 In words: **slowly turning wheels about carry their own drag. They don't push the rover up a slope.** Needed pull in N, middle value and range. "May pull" is the smaller of two thirds of the tipping pull and 30 N (80 % of what the dart holds in settled soil).
 
-| Rover | Level: needs | may pull, launcher in the middle / 9 cm back / with sticks | 10 degrees uphill: needs | may pull, middle / 9 cm back / sticks | Half dug in, level: needs |
+| Rover | Level: needs | may pull, launcher in the middle / 9 cm back / with sticks | 10 degrees uphill: needs | may pull, middle / 9 cm back / sticks | Sunk to the axles, level: needs |
 |---|---|---|---|---|---|
-| 3 kg | 0 (0 to 23) | 16 / 20 / 30 | 15 (2 to 39) | 20 / 24 / 30 | 38 (23 to 48) |
-| 5 kg | 0 (0 to 28) | 19 / 24 / 30 | 19 (3 to 47) | 23 / 28 / 30 | 46 (28 to 58) |
-| 10 kg | 0 (0 to 41) | 28 / 30 / 30 | 27 (4 to 69) | 30 / 30 / 30 | 67 (41 to 85) |
+| 3 kg | 0 (0 to 23) | 16 / 20 / 30 | 15 (2 to 39) | 20 / 24 / 30 | 28 (0 to 75) |
+| 5 kg | 0 (0 to 28) | 19 / 24 / 30 | 19 (3 to 47) | 23 / 28 / 30 | 34 (0 to 91) |
+| 10 kg | 0 (0 to 41) | 28 / 30 / 30 | 27 (4 to 69) | 30 / 30 / 30 | 49 (0 to 130) |
 
 - **Level, loose, not dug in: probably yes**, also without sticks. But 0 N means that the rover drives out by itself. One that is really stuck sits in the upper half of the range. There the sticks are needed: 5 kg needs up to 28 N and may pull 19 N without them, 30 N with them.
 - **10 degrees: a toss-up.** Without the sticks it can also tip. **20 degrees: no** (5 kg needs 37 N, range 21 to 65).
-- **Half dug in: not without the sticks, and with them probably not either.** With the sticks the rover doesn't tip any more, but at the middle value the dart lets go first (5 kg needs 46 N, the dart holds 38). Only at the best end of the range (23 to 28 N) would a 3 to 5 kg rover just come out. Dig the wheels free by hand first.
+- **Sunk to the axles: not without the sticks, and with them a toss-up at best.** With the sticks the program may pull 30 N. A 3 kg rover then needs 28 N, a 5 kg one 34, and it can be nothing or three times as much. And 30 N only hold if the drills are all the way in, which should be rare: where they really stop they hold a few newtons ([HOLD_THERE](../next_version/drill_bite/hold_there/HOLD_THERE.md)). Dig the wheels free by hand first.
+- > **One number since 24 December, not two.** Here stood 0.4 of the weight (0.25 to 0.5) for wheels "half dug in", and 0.3 (0 to 0.8) in the report for wheels sunk to the axles. That was the same thing guessed twice, and the deeper case came out easier. The 0.4 was a drag of 0.6 less a push of 0.2, and that 0.6 rested on [one car pulled out with a jerk](../next_version/which_ground/WHICH_GROUND.md), withdrawn since. So 0.3 with its wide range counts here too. It is a guess. The careful number is 0.6.
 - **If only the rear wheels are driven they give nothing.** The rope lifts the load off them: a 5 kg rover has 51 N on the rear axle at rest, 4 N at a pull of 25 N, none at 27 N. It is then the same as freely rolling wheels.
 - A wheel that spins fast pushes a little more (measured 0.22 to 0.28 at slip 0.8), but it digs itself in and makes the rope loose.
 - **Test that decides it:** rover on the real ground, hand scale level at the height of the plate. Pull it slowly with freely rolling wheels, then with slowly turning wheels. The difference is what the wheels are worth.

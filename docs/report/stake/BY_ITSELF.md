@@ -13,6 +13,7 @@
 | All 20 cm in: holds | 1.1 kg | 4.7 | 3.4 | about 11, then it bends |
 
 - **Too kind:** only the point is counted, no rubbing at the sides. Take two or three times as many blows. The ground's hardness is the big doubt: [others measured](../../next_version/soil_hardness/HARDNESS.md) a factor of 10 and more between two places.
+- **Too kind perhaps in all but dry sand:** the holds are from our high sum. By the low one a 6 mm peg all the way in holds 1.0 kg in damp sand and in a dug bed, 2.3 in settled soil. Then only settled soil is left, for a 3 kg rover, and with the hammer ([both ends](../../next_version/anchor_tests/LOW_END.md)).
 - **A 2 cm stick is out for pressing:** 14 to 37 kg of push. With the hammer 90 to 340 blows (C).
 - **Screwing it in like our drill** does not help in settled soil: the rover lifts itself first, a 3 kg one gets about 4 cm deep ([MACHINE](../../next_version/set_before/machine/MACHINE.md), C). In damp sand it works on paper.
 - **Why a hammer helps:** the rover only lifts the small weight. It does not have to press with its own.

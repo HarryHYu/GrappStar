@@ -57,7 +57,7 @@ Long screw: the same, a little less sure (one 42 to 46, two 74 to 85), because n
 - **Depth first.** The last centimetre is worth a third. It costs one more blow.
 - **Upright, checked with a set square.** Leaning towards the pull looks better, but the numbers come from long piles ([Korean paper, 2017](https://koreascience.or.kr/article/JAKO201730049610637.page), figure 12; we read the direction off its drawing). **Only half checked again:** its summary page names the same order, with a load that comes again and again. The percentages stand in the paper itself, and the site asks programs not to open that. The army book leans its posts the other way, 15 degrees **away** from the pull. So which way is better for our short stick is open. A stick of 8 cm can tip out. Upright is the angle our guess is made for.
 - **Damp the dry sand.** Our guess is 0.4 kg dry and 2.1 kg damp (C). Damp, not soaked: in the stake tests above the hold fell as the ground got wetter (M).
-- **Tread the dug bed firm** before you set the stick. Dug 2.0 kg, settled 6.1 kg (C). How much of that a foot brings: nobody knows.
+- **Tread the dug bed firm** before you set the stick. Dug 2.0 kg, settled 6.1 kg (C, our high sum. By the low one 0.7 and 1.5). How much of that a foot brings: nobody knows.
 
 ## Where the sum is weak
 

@@ -30,15 +30,16 @@ Both are rules of engineers for a post in the ground: the high one from Brinch H
 
 **One term makes the low sum low: how much the stickiness of the soil (cohesion) counts.** The low rule was made for wet clay without friction and counts it 3 to 5 times. The high rule lets friction help and counts it 11 to 30 times. Put only this factor from the high sum into the low one, and 1.5 kg becomes 5.8, the same as the high sum. The weight of the soil changes nothing ([two_sums.txt](two_sums.txt)).
 
-**What others measured points both ways:**
+**What others measured points both ways.** (Corrected on 24 December: the first version of this table left out the second line, a test that fits the high sum and was already in our own papers.)
 
 | Measured by others | How near to our pull | Which sum fits |
 |---|---|---|
 | 20 shafts, over 1 m deep, same proportions as our stick (`kedge/soil/stick.py`) | right shape, much bigger | **high** (0.8 to 1.4 times). The low one 3 times too low |
-| Steel tines 10 and 51 mm wide, upright, **15 cm deep, pulled sideways,** sandy clay loam, strength of the soil measured ([Manuwa and Ademosun 2007](https://cigrjournal.org/index.php/Ejounral/article/download/843/837/837), Table 3) | nearest in depth with a known soil. But a tine is held upright and goes on at 1 m/s, our stick tips over slowly | **low** (0.9 to 2.0 times). The high one 3 to 6 times too high |
+| Steel tines 25 to 102 mm wide, upright, 5 to 15 cm deep, pushed along, strength of the soil measured, 7 kinds (1984, [our table](../set_before/hold_checked/README.md)) | same depth, known soil, but wider than our stick and held upright | **high** (1.0 to 2.0 times). The low one 3 to 9 times too low |
+| Steel tines 10 and 51 mm wide, upright, **15 cm deep, pulled sideways,** sandy clay loam, strength of the soil measured ([Manuwa and Ademosun 2007](https://cigrjournal.org/index.php/Ejounral/article/download/843/837/837), Table 3) | nearest in depth and width with a known soil. But a tine is held upright and goes on at 1 m/s, our stick tips over slowly | **low** (0.9 to 2.0 times). The high one 3 to 6 times too high |
 | Tent stakes, 6 inch, pulled at right angles, loamy ground 83 N, sandy 32 N, mean of 6 places ([Jordan 2024](https://backpackinglight.com/how-do-tent-stakes-interact-with-soils-to-create-holding-power/)) | nearest in how it moves. But thickness, depth, water and strength of the soil are not written | **high,** if the ground was like our settled soil and damp sand. It can not be checked |
 
-In a short search we found nothing under 15 cm deep that was pulled at the ground line in a soil with known strength. That is why the hour is worth it: nobody can say now what comes out. **Found after our guesses were fixed. After the test this table may stand beside the result, not before in place of a guess.** One reason that may lie behind the tines: strength measured under a heavy load often counts too much stickiness for the first few centimetres (our idea, not checked).
+So more speaks for the high one, but one test speaks clearly against it. What the low one would change in our decisions: [LOW_END](LOW_END.md). In a short search we found nothing under 15 cm deep that was pulled over at the ground line, like our stick, in a soil with known strength. That is why the hour is worth it: nobody can say now what comes out. **Found after our guesses were fixed. After the test this table may stand beside the result, not before in place of a guess.** One reason that may lie behind the tines: strength measured under a heavy load often counts too much stickiness for the first few centimetres (our idea, not checked).
 
 **Best in settled soil.** In a dug bed the two sums nearly touch at 1 kg, and a luggage scale reads badly there.
 

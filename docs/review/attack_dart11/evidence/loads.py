@@ -12,7 +12,7 @@ print("   the program stops the winch at 40 N, never over 50; without it: pull_c
 print("WHAT 4 kg ON THE PLASTIC DART SAY ABOUT 8 kg ON THE BLACK ONE")
 print(f"   rope post: 40 N use {post*40/15*100:.0f} % of the PLA's limit, 80 N use {post*80/20*100:.0f} % of the black one's. To say the same the plastic post would have to hold {post*80/20*15/post:.0f} N")
 print(f"   sleeve: old PLA at 40 N {ring9*40/15*100:.0f} %, black at 80 N {ring11*80/20*100:.0f} %")
-print("   pull ALONG the drill (second evening, number 6), 2 kg: ring behind the groove %.2f MPa across the layers. The real load is SIDEWAYS: %.1f MPa at 4 kg of rope\n" % (2.93*20/100, ring9*40))
+print("   pull ALONG the drill (second evening, number 11), 2 kg: ring behind the groove %.2f MPa across the layers. The real load is SIDEWAYS: %.1f MPa at 4 kg of rope\n" % (2.93*20/100, ring9*40))
 print("THE ROPE STOPS THE DART IN FLIGHT (a knot, a loop on the drum, the end of the rope)")
 m = .253; EA = 25000                                                 # thin braided Dyneema 1 mm: about 900 N at 3.6 % (G)
 for v in (4.24, 6.83, 8.16):

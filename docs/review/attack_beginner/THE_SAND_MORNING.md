@@ -152,3 +152,19 @@ Two came to 2.0 kg, "possible", the third could not finish the sum without a pus
 **Clock with the trench** (CALCULATED from guesses, four_rounds.py, first round later by the trench). Of 100 mornings six rounds are done in 100 with 20 minutes, 99 with 40. Helper one hour late as well: six in 73 or 27, four in 97 or 84.
 
 These last words were not played again.
+
+## The ruler cut on page 12: two last readers
+
+24 December 2026, on paper, invented kilos. A student on a beach with 6 cm of dry sand, and a helper. **Nothing dangerous found.** Verdicts right: 3.25 kg "none", and 2.05 kg "possible". The trench took 43 and 50 minutes in their play (GUESSED), all six rounds were done before 10 o'clock.
+
+| What | Happened? | What is different now |
+|---|---|---|
+| Sand was swapped after a step: cut again? Does "none" still count? | to both | "cut again", and "if every cut ran flat at last". A mended cut that then ran flat counts |
+| No box for the cut on the form | could happen | "Every cut flat? yes / no". The program and the phone form ask too: without a yes, over 2.9 kg is "too close to call" |
+| Gloves stood only on the adult's sheet, the cut only on page 12 | both | on both now |
+| The push could be added twice, on page 12 and in the sum boxes | could happen | the boxes take the kilos of the scale, the push comes once, at the middle one |
+| Stick hammered without soft wood | could happen | on page 12 |
+
+**Left as it is:** "dry sand 20 to 40 minutes" (both needed a little more), the scale back on lb in the middle of the morning, a last locked pull much heavier than the first.
+
+These words were not played again.

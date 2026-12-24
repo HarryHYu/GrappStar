@@ -2,7 +2,7 @@
 
 Made by `build.py`: it looks for the quoted words in the paper and stops when they are gone. Line = line of the text file, page = page of the sheet.
 
-1074 pages: 45 choices, 354 questions, 89 red pages, 586 answers. 329 fault buttons.
+1075 pages: 45 choices, 354 questions, 89 red pages, 587 answers. 330 fault buttons.
 
 All numbers in these papers are CALCULATED or taken from data sheets unless the paper says measured. Nothing here has been tried on a finished machine.
 
@@ -356,9 +356,10 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | I begin on 5 January (You begin later? Which line fits?) | `la_5` |
 | I begin on 8 January (You begin later? Which line fits?) | `la_8` |
 | Only two free mornings (You begin later? Which line fits?) | `la_two` |
-| Only one free hour (You begin later? Which line fits?) | `la_adult` |
-| No adult is free in the morning (You begin later? Which line fits?) | `la_plans` |
-| No cable plans came (You begin later? Which line fits?) | `la_print` |
+| Only one free hour (You begin later? Which line fits?) | `la_hour` |
+| No adult is free in the morning (You begin later? Which line fits?) | `la_adult` |
+| No cable plans yet (You begin later? Which line fits?) | `la_plans` |
+| The printer is broken (You begin later? Which line fits?) | `la_print` |
 | I begin late, or have little time (Small tests: which one?) | `m_late` |
 
 ## Page by page
@@ -1705,7 +1706,7 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | docs/next_version/table_test/TABLE_TEST_SHEET.pdf page 1 | Stop when the piece has moved 20 cm, when it runs away, or at 1 kg in the cup. |
 | `ss_w1` | Question: Dig in your trench: cart 12 cm deep, scoop 18 cm. Does all the sand run through your fingers? | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:31 | \| Runs through the fingers \| dry sand \| |
 |  |  | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:32 | \| A ball holds together, but falls apart when you poke it. No ribbon when you press it flat \| damp sand \| |
-| `ss_w1y` | Answer: This is dry sand. Go on | docs/next_version/test_days/SAND_DAY_PLAN.md:39 | stirs the trench, cuts it with the ruler, it must run flat at once (morning 2: fills the last hole, loosens the next lane 20 cm deep). |
+| `ss_w1y` | Answer: This is dry sand. Go on | docs/next_version/test_days/SAND_DAY_PLAN.md:39 | stirs the trench, cuts it with the ruler: flat? (morning 2: fills the last hole, loosens the next lane 20 cm deep). |
 |  |  | docs/next_version/which_ground/SAND_DAY.pdf page 1 | Dry since ______ days |
 | `ss_w1n` | Answer: Make a trench of dry sand | docs/next_version/which_ground/SAND_DAY.pdf page 5 | Dry sand 18 cm deep |
 |  |  | docs/next_version/which_ground/SAND_DAY.pdf page 1 | One trench of dry sand, 12 cm deep |
@@ -1918,16 +1919,16 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | docs/build/dart_one_evening/SECOND_EVENING.pdf page 1 | firm thumb push |
 | `e2_cv` | Answer: Write how it felt. Take nothing apart for it | docs/build/dart_one_evening/SECOND_EVENING.pdf page 1 | not take the dart apart for this. |
 |  |  | docs/build/dart_one_evening/SECOND_EVENING.pdf page 1 | stiff in the middle |
-| `e2_ar` | Answer: Measure how far the point goes | docs/build/dart_one_evening/SECOND_EVENING.pdf page 1 | about 4 mm, swings |
-|  |  | docs/build/dart_one_evening/SECOND_EVENING.pdf page 1 | Stiff: wider hole |
-| `e2_dr` | Answer: Stop. Write at how many kg | docs/build/dart_one_evening/SECOND_EVENING.pdf page 1 | white line |
-|  |  | docs/build/dart_one_evening/SECOND_EVENING.pdf page 1 | came off at ___ kg |
-| `e2_pt` | Answer: Measure both again, tail held down | docs/build/dart_one_evening/SECOND_EVENING.pdf page 1 | 46 mm (43 to 49) |
-|  |  | docs/build/dart_one_evening/SECOND_EVENING.pdf page 1 | both the same |
-| `e2_wt` | Answer: Was it printed 100 % full? | docs/build/dart_one_evening/SECOND_EVENING.pdf page 1 | about 125 g (115 to |
-|  |  | docs/build/dart_one_evening/SECOND_EVENING.pdf page 1 | under 110 g: gaps |
-| `e2_rp` | Answer: Stop at once. Write the kg | docs/build/dart_one_evening/SECOND_EVENING.pdf page 1 | back, slowly to 4 kg, not more. |
-|  |  | docs/build/dart_one_evening/SECOND_EVENING.pdf page 1 | thicker post for the rope |
+| `e2_ar` | Answer: Look how far the point goes | docs/build/dart_one_evening/SECOND_EVENING.pdf page 1 | pencil is wide, both |
+|  |  | docs/build/dart_one_evening/SECOND_EVENING.pdf page 1 | the hole for the round shaft |
+| `e2_dr` | Answer: Stop. Write at how many kg | docs/build/dart_one_evening/SECOND_EVENING.pdf page 2 | white line |
+|  |  | docs/build/dart_one_evening/SECOND_EVENING.pdf page 2 | came off at ___ kg |
+| `e2_pt` | Answer: Measure both again, tail held down | docs/build/dart_one_evening/SECOND_EVENING.pdf page 2 | 46 mm (43 to 49) |
+|  |  | docs/build/dart_one_evening/SECOND_EVENING.pdf page 2 | both the same |
+| `e2_wt` | Answer: Was it printed 100 % full? | docs/build/dart_one_evening/SECOND_EVENING.pdf page 2 | about 125 g (115 to |
+|  |  | docs/build/dart_one_evening/SECOND_EVENING.pdf page 2 | under 110 g: gaps |
+| `e2_rp` | Answer: Stop at once. Write the kg | docs/build/dart_one_evening/SECOND_EVENING.pdf page 2 | back, slowly to 4 kg, not more. |
+|  |  | docs/build/dart_one_evening/SECOND_EVENING.pdf page 2 | thicker post for the rope |
 | `ee_s` | Red page: Battery out first. Then the USB cable | docs/build/ELECTRONICS_BENCH.pdf page 4 | Stop at once, battery out, when a part smells, smokes or is too hot to touch |
 |  |  | firmware/set_before/EVENING_D.pdf page 3 | Battery out first, then USB. |
 | `ee_hot` | Question: Look at the big flat battery, do not touch it. Is it swollen, hissing, smoking, smelly or hot? | docs/build/ELECTRONICS_BENCH.pdf page 4 | The battery itself swells, hisses, smells or smokes: do not touch it, do not carry it. |
@@ -2281,20 +2282,22 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `f_tick` | Answer: The page asks you: What is done already? | docs/build/today_page/remember.js:53 | What is done already? |
 |  |  | docs/build/today_page/remember.js:33 | It begins with TODAY PAGE. |
 | `la_27` | Answer: The drill first | docs/build/started_late/STARTED_LATE.md:7 | Thursday's row of page 1 today, all of it. Then page 1 day by day. |
-|  |  | docs/build/started_late/STARTED_LATE.md:7 | Diamond. Conrad: write the letter today. It still fits in about 54 of 100 cases |
+|  |  | docs/build/started_late/STARTED_LATE.md:7 | Diamond. Conrad: letter today, fits in about 54 of 100 cases |
 | `la_30` | Answer: The one that is allowed first | docs/build/started_late/STARTED_LATE.md:8 | Drill, red screw, dart, film, text. Then sand or garden. |
-|  |  | docs/build/started_late/STARTED_LATE.md:8 | Diamond. Conrad hardly: 5 to 15 of 100 |
+|  |  | docs/build/started_late/STARTED_LATE.md:8 | Diamond. Conrad hardly, 5 to 15 of 100: better no letter |
 | `la_2` | Answer: The red screw as soon as the cable plans are there | docs/build/started_late/STARTED_LATE.md:9 | Drill, dart, film, text. |
 |  |  | docs/build/started_late/STARTED_LATE.md:9 | Diamond with two tests |
 | `la_5` | Answer: The red screw only when film and text are safe | docs/build/started_late/STARTED_LATE.md:9 | Drill, dart, film, text. |
 |  |  | docs/build/started_late/STARTED_LATE.md:10 | Diamond with one test or two |
 | `la_8` | Answer: One test, told well | docs/build/started_late/STARTED_LATE.md:11 | Drill today or tomorrow. Film, text. Of the dart only the leg, with tape. |
 |  |  | docs/build/started_late/STARTED_LATE.md:11 | Diamond with one test. About 73 of 100 get it done |
-| `la_two` | Answer: No third thing | docs/build/started_late/STARTED_LATE.md:12 | First: page 4, all lines, film two tries. Second: write, open the account, hand in. |
+| `la_two` | Answer: No third thing | docs/build/started_late/STARTED_LATE.md:12 | First: page 4, ordinary ground, film two tries. Second: write, open the account, hand in the same day. |
 |  |  | docs/build/started_late/STARTED_LATE.md:12 | Diamond, small: one test, one clip |
-| `la_adult` | Answer: One piece | docs/build/started_late/STARTED_LATE.md:13 | Drill done, plans there: loose page "One hour". |
+| `la_hour` | Answer: One piece | docs/build/started_late/STARTED_LATE.md:13 | Drill done, plans there: loose page "One hour". |
 |  |  | docs/build/started_late/STARTED_LATE.md:13 | One small test more |
-| `la_plans` | Answer: No adult, no garden and no sand | docs/build/started_late/STARTED_LATE.md:14 | Drill and red screw after 4 pm, with an adult. |
+| `la_adult` | Answer: No adult, no garden and no sand | docs/build/started_late/STARTED_LATE.md:14 | Drill and red screw after 4 pm, with an adult. |
 |  |  | docs/build/started_late/STARTED_LATE.md:9 | Diamond with two tests |
-| `la_print` | Answer: Nothing deeper than 5 cm | docs/build/started_late/STARTED_LATE.md:15 | Drill, at most 5 cm deep: enough for a yes. The dart, film, text. |
+| `la_plans` | Answer: Nothing deeper than 5 cm | docs/build/started_late/STARTED_LATE.md:15 | Drill to 5 cm: past 2 cm and still going = it goes in. The dart, film, text. |
 |  |  | docs/build/started_late/STARTED_LATE.md:10 | Diamond with one test |
+| `la_print` | Answer: Do what needs no print, do not wait | docs/build/started_late/STARTED_LATE.md:16 | Drill and dart are printed already. Take the supports off. Sand with a toy cart needs no print. |
+|  |  | docs/build/started_late/STARTED_LATE.md:10 | Diamond with one test or two |

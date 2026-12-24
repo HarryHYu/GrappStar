@@ -16,6 +16,8 @@ As it is now, 3 kg rover, of 100 imagined places: screw 10, scoop laid out by ha
 
 **Sentences 4 and 5 move the answer most, and both are answered by the sand day.** 1 costs nothing. Do it today. From [break_it.txt](break_it.txt).
 
+**A sixth sentence, found later the same day: our high sum for the hold in soil is the right one.** If the low one is, the screw falls from 10 to 0, the scoop has 37, no machine 63. The first hour asks this too, and so does the thick stick in the garden ([both ends](../anchor_tests/LOW_END.md)).
+
 **And one choice of ours, which no look can prove false:** the doors are strict. If the wheels need more than half of the weight, the page stops, before the scoop is even asked. Without that one stop "no machine" would be 39 instead of 58. We keep it, because a machine without reserve fails on the first bad day. You may decide otherwise.
 
 ## Somebody else did the sum again

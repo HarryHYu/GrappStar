@@ -1,34 +1,34 @@
 of 100 plays: garden first / sand first
 
 as we guess
-   sand done before Conrad                            0 /  17
+   sand done before Conrad                            0 /  16
    garden whole (12 rounds) before Conrad            60 /  54
    garden half (6 rounds, no answer) before Conrad   20 /  22
-   both before Conrad                                 0 /   6
+   both before Conrad                                 0 /   5
    neither has an answer before Conrad               40 /  35
-   sand done before Diamond                          25 /  34
-   garden whole before Diamond                       66 /  63
-   both before Diamond                               15 /  19
+   sand done before Diamond                          24 /  33
+   garden whole before Diamond                       66 /  62
+   both before Diamond                               14 /  18
 
 an owner already says yes on the 28th, toy there
-   sand done before Conrad                            0 /  92
-   garden whole (12 rounds) before Conrad            60 /  30
-   garden half (6 rounds, no answer) before Conrad   20 /  30
-   both before Conrad                                 0 /  30
-   neither has an answer before Conrad               40 /   8
-   sand done before Diamond                          47 /  96
-   garden whole before Diamond                       60 /  48
-   both before Diamond                               28 /  48
+   sand done before Conrad                            0 /  90
+   garden whole (12 rounds) before Conrad            60 /  29
+   garden half (6 rounds, no answer) before Conrad   20 /  29
+   both before Conrad                                 0 /  29
+   neither has an answer before Conrad               40 /  10
+   sand done before Diamond                          44 /  94
+   garden whole before Diamond                       60 /  46
+   both before Diamond                               26 /  46
 
 both allowed on the 28th, toy there
-   sand done before Conrad                            0 /  92
-   garden whole (12 rounds) before Conrad            81 /  38
-   garden half (6 rounds, no answer) before Conrad   16 /  34
-   both before Conrad                                 0 /  38
-   neither has an answer before Conrad               19 /   8
-   sand done before Diamond                          47 /  96
-   garden whole before Diamond                       81 /  58
-   both before Diamond                               38 /  58
+   sand done before Conrad                            0 /  90
+   garden whole (12 rounds) before Conrad            81 /  36
+   garden half (6 rounds, no answer) before Conrad   16 /  33
+   both before Conrad                                 0 /  36
+   neither has an answer before Conrad               19 /  10
+   sand done before Diamond                          44 /  94
+   garden whole before Diamond                       81 /  56
+   both before Diamond                               36 /  56
 
 no owner before 10 January
    sand done before Conrad                            0 /   0
@@ -36,9 +36,9 @@ no owner before 10 January
    garden half (6 rounds, no answer) before Conrad   20 /  20
    both before Conrad                                 0 /   0
    neither has an answer before Conrad               40 /  40
-   sand done before Diamond                          25 /  25
+   sand done before Diamond                          24 /  24
    garden whole before Diamond                       66 /  66
-   both before Diamond                               15 /  15
+   both before Diamond                               14 /  14
 
 only 28 and 29 December and the 10th free
    sand done before Conrad                            0 /   7
@@ -46,16 +46,16 @@ only 28 and 29 December and the 10th free
    garden half (6 rounds, no answer) before Conrad   35 /  33
    both before Conrad                                 0 /   0
    neither has an answer before Conrad               80 /  75
-   sand done before Diamond                          25 /  29
+   sand done before Diamond                          24 /  27
    garden whole before Diamond                       30 /  29
    both before Diamond                                5 /   5
 
 both allowed, only 28, 29 December and the 10th
-   sand done before Conrad                            0 /  70
+   sand done before Conrad                            0 /  67
    garden whole (12 rounds) before Conrad            33 /   0
-   garden half (6 rounds, no answer) before Conrad   50 /  26
+   garden half (6 rounds, no answer) before Conrad   50 /  25
    both before Conrad                                 0 /   0
-   neither has an answer before Conrad               67 /  30
-   sand done before Diamond                          47 /  84
-   garden whole before Diamond                       33 /  16
-   both before Diamond                               16 /  16
+   neither has an answer before Conrad               67 /  33
+   sand done before Diamond                          44 /  82
+   garden whole before Diamond                       33 /  15
+   both before Diamond                               15 /  15

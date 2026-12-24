@@ -2,6 +2,8 @@
 
 **For a 3 kg rover most likely none: 58 of 100 imagined places. A scoop comes next with 32, but if it holds 30 % less than we think only 17 of them are left. The small screw has 10.** Nothing has been tested.
 
+**The 10 of the screw hang on one of two sums that do not agree.** They use our high sum for the hold in soil. With the low one the screw has 0, the scoop 37 and no machine 63. So "most likely none" stands with both, the screw does not ([both ends](../anchor_tests/LOW_END.md)).
+
 > **Corrected on 24 December: all 32 are a scoop that a hand lays down. None of them is thrown any more.** The program splits them by the letter to the police, 16 and 16, and took a thrown scoop to be as good as a laid one. The [newest sum](../scoop_tips/THROWN.md) says: laid down by hand it holds in 10 to 100 of 100, we plan with 85 ([why so wide](../scoop_tips/THROWN.md#laid-by-hand-how-sure-is-that)), the light one to be thrown after only 12 to 17 of 100 throws. **In every table below add "thrown" and "laid out": the sum is "laid out".**
 
 The page: [WHICH_WAY.pdf](WHICH_WAY.pdf), one A4.
@@ -12,6 +14,8 @@ The page: [WHICH_WAY.pdf](WHICH_WAY.pdf), one A4.
 *Computer picture, not a photograph. A scoop laid down by hand, still without its coins, or a plain wooden stick. Nobody has pulled yet.*
 
 **Nothing has been tested. The shares are our guesses pushed through a sum, no chances measured in the world.** They are good for one thing: to see which test is worth doing first.
+
+**Is the 58 right? A second look:** the sum comes out the same, but 58 means "our tests would say do not build". In 33 of these 58 places the scoop or the screw would have held. [second_look](second_look/README.md)
 
 **A stranger with a small rover?** One page, seven questions: [DECIDE.pdf](DECIDE.pdf), sources in [DECIDE.md](DECIDE.md).
 

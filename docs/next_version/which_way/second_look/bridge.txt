@@ -1,0 +1,40 @@
+columns of places_main.csv: short_hand0.6kg, short_hand0.9kg, short_hand1.5kg, short_motor1.6kg, short_rover2, short_rover3, short_rover5, short_rover10, short_rover20, long_hand0.6kg, long_hand0.9kg, long_hand1.5kg, long_motor1.6kg, long_rover2, long_rover3, long_rover5, long_rover10, long_rover20
+used: ['long_hand0.9kg', 'long_rover3']
+
+none / scoop by hand / screw, of 100 places, 3 kg rover.  TRUTH = the anchor holds 1.5 times the need and the winch gives it.  TESTS = our pass marks say so
+1 my tree, truth                                                                              35 /  34 /  31   (needs under 0.05 of its weight: 3)
+2 the same places, but judged by the pass marks of our tests                                  58 /  31 /  11
+3 as 2, wheels as in RULES.md (drag from 0.12 to 0.97 minus the push of the wheels)           58 /  31 /  11   (needs under 0.05 of its weight: 6)
+4 as 3, screw from their table of places: that is the project's own number                    58 /  32 /  10
+5 the places of 4, truth instead of tests                                                     27 /  56 /  17   (needs under 0.05 of its weight: 6)
+6 as 5, light 104 g scoop                                                                     36 /  47 /  17
+
+Of the 58 places where our tests say 'none', the screw or the hand-laid scoop would hold (1.5 times) in 33. In 3 the rover needs next to nothing.
+Of the 42 where our tests say 'build', it would hold in 39, and in 4 it needs next to nothing: nobody needed a machine there.
+Which pass mark says no?  wheels 34  scoop under 43 N 44  screw under 24.5 N 80
+
+One input at a time, the project's sum (tests), low end | high end
+pull with turning wheels: 0.2 | 0.6 of the weight in the middle, low                          40 /  45 /  15
+pull with turning wheels: 0.2 | 0.6 of the weight in the middle, high                         74 /  20 /   6
+the scoop digs in: 100 | 10 of 100, low                                                       53 /  37 /  10
+the scoop digs in: 100 | 10 of 100, high                                                      86 /   4 /  10
+scoop holds: 1.4 times | 0.7 times, low                                                       48 /  42 /  10
+scoop holds: 1.4 times | 0.7 times, high                                                      73 /  17 /  10
+screw at its depth: 2 times | a quarter (low sum), low                                        52 /  24 /  24
+screw at its depth: 2 times | a quarter (low sum), high                                       63 /  37 /   0
+
+pull with turning wheels as much as blocked ones, 0.5 to 0.97 (dead motors)                  89 /   8 /   3
+
+Which test moves the answer most for each hour?  Chance of 'none' for THIS place, before and after the test, how far it moves on average (points). Hours: our guesses, printing not counted
+  the scoop digs in in 85 of 100, as planned: before 'none' 58
+    sand morning 1, wheels turned (page 12), with the evening before   moves 17.6 in 6 h =  2.9 an hour   [58 of 100: none 43]  [20 of 100: none 70]  [22 of 100: none 87]
+    small red screw, first three tries                                 moves  7.2 in 1.5 h =  4.8 an hour   [79 of 100: none 63]  [21 of 100: none 41]
+    scoop in salt, line B (page 9)                                     moves  5.7 in 1 h =  5.7 an hour   [29 of 100: none 68]  [71 of 100: none 54]
+    garden pulls, two mornings (pages 7, 8)                            moves  0.0 in 9 h =  0.0 an hour   [100 of 100: none 58]
+    drill by hand (pages 4 to 6)                                       moves  0.0 in 3 h =  0.0 an hour   [100 of 100: none 58]
+  in 50 of 100, the middle of 10 to 100 or so: before 'none' 71
+    sand morning 1, wheels turned (page 12), with the evening before   moves 12.2 in 6 h =  2.0 an hour   [58 of 100: none 61]  [20 of 100: none 79]  [22 of 100: none 91]
+    small red screw, first three tries                                 moves 10.6 in 1.5 h =  7.1 an hour   [79 of 100: none 78]  [21 of 100: none 45]
+    scoop in salt, line B (page 9)                                     moves 11.2 in 1 h = 11.2 an hour   [50 of 100: none 82]  [50 of 100: none 60]
+    garden pulls, two mornings (pages 7, 8)                            moves  0.0 in 9 h =  0.0 an hour   [100 of 100: none 71]
+    drill by hand (pages 4 to 6)                                       moves  0.0 in 3 h =  0.0 an hour   [100 of 100: none 71]

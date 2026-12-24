@@ -63,5 +63,5 @@ Repaired on the way: "stop at 5 cm without cable plans" stood behind a tap; the 
 
 - `facts.ASK`: after "Done" at the ten drops and at the first sand morning the page asks for the result. No line with 8 Y, or turned wheels that needed more than 2.9 kg: the scoop, its prints and the scoop part of the second sand morning go, the ribs stay. 2.1 to 2.9 kg is too close to call, nothing goes. The answer can be changed under What have I done.
 - "I did a job. Tell the page": a list of all open jobs, today's first. Five of five fresh readers had found no way to report a sand morning after 8 o'clock; two of two did afterwards. See the README of `fix_it`.
-- Only Diamond: drill ends (print and job) and bearing pieces come after 15 January.
+- Before 15 January there is no second sand morning without the scoop: the ribs come after the hand-in.
 

@@ -4,7 +4,7 @@ One guide from parts to first mission: print, wire, flash, calibrate, test. Ever
 wiring step starts with the battery unplugged.
 
 
-Built 2026-12-24 15:07 Sydney time from commit `30062636`.
+Built 2026-12-24 15:15 Sydney time from commit `b72fa3e9`.
 
 
 How to use it: read section 1 and 2 first, then work through the "Order of work" list in section 1. Where a section
@@ -2454,6 +2454,8 @@ below 2 and do not pip install opencv-python (both broke things in August).
 *From `jetson/README.md`:*
 
 ## GrappStar rover software (Jetson)
+
+**State, December 2026:** installed and tried on the real Jetson with its webcam and with bare boards. A whole mission ran only against simulated machines. **Where to begin:** without a Jetson with the simulator, with one with section 9.1.
 
 This folder is the software that runs on the rover's Jetson Orin Nano. It talks to the base station (USB serial),
 the KEDGE dart (WiFi), and two cameras, and it serves the operator page in a web browser.

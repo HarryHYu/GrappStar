@@ -23,6 +23,31 @@ Small numbers: three readers each, one invented hand, and set 2 is not the same 
 
 **The bigger find was behind the reading.** Without the page nobody could tell how a photo becomes a table. For three tables the command had no way in (scoop pulls, scoop drops, one motor), the kilos of the drill had no place, and the scoop's drops would have been judged by the rule of another test. Day two of the garden alone was called "finished". All repaired, with tests.
 
+## The whole evening after the first garden morning, played with invented photos
+
+`make_photos.py FOLDER --evening clear` (or `undecided`, `pounds`) draws the five photos of one evening, one crooked, one with a thumb over a number, two close-ups and the scale with a bottle, and a message: two names of films and "stick 2 wobbled".
+
+| | Clear | Undecided | Scale in pounds |
+|---|---|---|---|
+| Command, all of it | 3 s | 3 s | 3 s |
+| Answer to the student | none before round 12 | the same | the same, numbers changed to kg |
+
+**After one morning clear and undecided sound the same.** That is right: six of twelve rounds, nobody looks yet.
+
+| Where I had to guess or do it twice | Now |
+|---|---|
+| **After six rounds the command wrote "held 0.87 times as much, a clear difference" into the report**, and named two commands that show the same | nothing of this before round 12, neither in the report nor in the picture |
+| Pounds: 6.2 kg stood as 13.7 kg in the table, nothing stopped it | the line `# two litres showed:`. 4.4 is pounds, 20 is newtons, 3.1 is asked back |
+| Two commands for "Is my number normal?" | none: the picture comes with the first command, all pulls together until round 12 |
+| Which sentences go to the student? | the first three lines |
+| Which facts may they use now? | a list on FACTS.html, with "measured" and "not yet" |
+| Which plan page changes? | said each time. Only the drill changes it |
+| "Done" on the morning page | only the student's phone can do that. The third line asks for it by name |
+| "stick 2 wobbled" | goes into the note and the logbook line, the pull stays in. Slip 2 or the middle stick must be asked |
+| The report's PDF, "about a minute" | takes 3 s, one word more in the same command: `--pdf` |
+
+**One fresh reader** with only the page, on the pounds evening: 1.4 minutes, 18 of 18 numbers right, one message with two questions. One of them was not on the page: were the numbers perhaps changed to kg already? It is there now, with six smaller repairs. That last version was not played again.
+
 ## Boxes that make reading hard: a list for the owners of the pages
 
 ![Four places where the form itself causes the trouble](narrow_boxes.png)
@@ -35,5 +60,6 @@ Small numbers: three readers each, one invented hand, and set 2 is not the same 
 | 4 | One motor | "3 tries", but after one miss the rule needs three more | print six small boxes, 3 + 3 |
 | 5 | Thin folder, 4 and 9 | no line for the day at the table (page 4 only inside the box of the guess, for one day) | "Date ____" above each table |
 | 6 | Thin folder, 12 | the "kg" of "Cart and load" falls into the next line | a shorter date line |
+| 7 | Thin folder, 8 and 12 | no place for what the scale shows with 2 litres | "2 litres showed ____ kg / lb" beside the date |
 
 The forms of the test kit were looked at too: units and day are printed, the boxes are wide enough. Nothing changed there.

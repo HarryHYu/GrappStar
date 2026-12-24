@@ -20,7 +20,7 @@ fieldset{border:0;padding:0;margin:8px 0;display:flex;gap:8px}fieldset label{fle
 <p class="s">Loose dry sand only. Not wet sand, mud, grass, stones, soft tyres, or a belly that touches the ground. One rule, fitted to 18 published wheel tests. Done with the help of an AI tool, checked by no expert. How to test your own rover, and all sources: <a href="next.html#sheet-wheels-in-sand" style="color:#111">the paper</a>.</p>
 <script>
 /* made by calculator.py from sums.py, do not edit. Each row: form, smooth, ribs 3 %, ribs 10 %, slope. The first two are fitted to all wheels, the page shows the lower one */
-const FITS = [["root", 0.23617869252206902, 0.3973307017708145, 0.4483203481062912, 0.13455826167467655], ["log", 0.08850706296667916, 0.24485430344320808, 0.30726713333318856, 0.07834912702252267], ["root", 0.33394030810910386, 0.4723722882671465, 0.5614884884905135, 0.2516789946027741], ["log", 0.07731229940196964, 0.21591146652427856, 0.3126005925571944, 0.10315766013696008]], SAND = 14700.0, TESTED = [[0.48809929589228335, 2.221253822629969], [0.4796483834958116, 7.55]];
+const FITS = [["root", 0.2361786925, 0.3973307018, 0.4483203481, 0.1345582617], ["log", 0.08850706297, 0.2448543034, 0.3072671333, 0.07834912702], ["root", 0.3339403081, 0.4723722883, 0.5614884885, 0.2516789946], ["log", 0.0773122994, 0.2159114665, 0.3126005926, 0.1031576601]], SAND = 14700.0, TESTED = [[0.4880992959, 2.221253823], [0.4796483835, 7.55]];
 function push(c, D, b, ribs, kg) {
   const load = kg * 9.81 / (SAND * b / 1000 * (D / 1000) ** 2), q = .02 / .07, s = ribs ? c[2] + (c[3] - c[2]) * q : c[1];
   return s - c[4] * (c[0] === "root" ? Math.sqrt(load) : Math.log(load));

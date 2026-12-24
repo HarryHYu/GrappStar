@@ -59,10 +59,10 @@ SHEET = sheet_pages()
 bundle.write()
 NAV=[('dart','Dart'),('launcher','Launcher'),('proof','Proof'),('why','Why'),('build','Build'),('next','Next'),('try','Try it')]
 FLOW=[('index','Home',''),('dart','The dart','160 mm long, 255 g, and it has to stand up by itself.'),('launcher','The launcher','One motor draws, fires and winds in.'),('proof','What is proven','What was checked, what broke, and what nobody has tested yet.'),
-('why','Who needs it','The problem, the people who have it, and who came close before.'),('build','Build it','The print files in order, the price of the parts, the safety limits.'),('next','What comes next','Six tests, three ways to do better, and the small tests that decide.'),('try','Try the numbers','Would any of this help your robot? Weight, ground and slope, and an honest answer.')]
+('why','Who needs it','The problem, the people who have it, and who came close before.'),('build','Build it','The print files in order, the price of the parts, the safety limits.'),('next','What comes next','Four small tests first, then the machine, and three ways to do better.'),('try','Try the numbers','Would any of this help your robot? Weight, ground and slope, and an honest answer.')]
 have=lambda f: os.path.exists(S+f)
 FACT=dict(re.findall(r'^(\w+) = (.*?)\s*$',open(f'{W}/facts.txt').read(),re.M))
-FILMS=['cut15','a_draw','b_shot','c_flight','d_righting','e_drills','f_pull','g_home','h_build_dart','i_build_launcher']                # what the page Films can show
+FILMS=['cut15','cut60','a_draw','b_shot','c_flight','d_righting','e_drills','f_pull','g_home','h_build_dart','i_build_launcher']                # what the page Films can show
 film_there=lambda n: have(f'media/films/{n}.mp4')
 # Places that stay hidden until a file is there. Drop media/films/NAME.mp4 and NAME.jpg in and run this program again.
 #   <!--film NAME|what it shows|how fast it runs-->     a player; nothing is loaded before it is on the screen
@@ -71,6 +71,7 @@ film_there=lambda n: have(f'media/films/{n}.mp4')
 #   <!--loop NAME once-->                               one that does not run in a circle: it stops on its last picture for a while
 #   <!--parts dart|ids of the main ones-->              the buttons with the names of all parts, from scene/src/pieces.js
 #   <!--pic file|alt|caption-->                         a picture
+#   <!--shot file|alt|id|viewBox|what it shows-->       a picture, or until it is there the drawing with this id (js/next-page.js)
 #   <!--if NAME NAME ...--> text <!--fi-->              text for when one of these films is there; <!--unless ...--> for the opposite
 #   {{better.webp,older.webp}} the first that exists    {{=name}} a number out of facts.txt
 def poster(n): return next((f'media/films/{n}.{e}' for e in ('jpg','webp') if have(f'media/films/{n}.{e}')),'')
@@ -80,17 +81,20 @@ def size(f):                                                              # of a
 def pic(m):
     f,alt,cap=m.group(1).split('|')
     return f'<figure class="late"><img src="{f}" alt="{alt}" width="{size(f)[0]}" height="{size(f)[1]}" loading="lazy" decoding="async"><figcaption>{cap}</figcaption></figure>' if have(f) else ''
+def shot(m):                                                              # a picture, or the drawing with this id until the picture is there
+    f,alt,i,box,salt=m.group(1).split('|')
+    return pic(re.match('(.*)',f'{f}|{alt}|Computer picture, not a photograph. Nobody has done this test yet.')) if have(f) else f'<svg class="draw" id="{i}" viewBox="{box}" role="img" aria-label="{salt}"></svg>'
 def film(m):
     n,alt,note=(m.group(1).split('|')+['',''])[:3]
     if not film_there(n): return ''
-    once='' if n=='cut15' else ' loop'
-    return (f'<figure class="late reel"><video data-play data-poster="{poster(n)}" muted{once} playsinline controls preload="none" width="1280" height="720" aria-label="{alt}">'
-            f'<source src="media/films/{n}.mp4" type="video/mp4"></video><figcaption><b>Computer picture, calculated, not filmed.</b> <span class="dim">{note}</span></figcaption></figure>')
+    once='' if n in ('cut15','cut60') else ' loop'
+    return (f'<figure class="late reel"><video data-play data-poster="{poster(n)}"{f' poster="{poster(n)}"' if n=='cut15' else ''} muted{once} playsinline controls preload="none" width="1280" height="720" aria-label="{alt}">'
+            f'<source src="media/films/{n}.mp4" type="video/mp4"></video><figcaption><b>Computer picture from a calculation. Not filmed, not a test.</b> <span class="dim">{note}</span></figcaption></figure>')
 def wide(m):
     n,alt,title,text=(m.group(1).split('|')+['',''])[:4]
     if not film_there(n): return ''
     return (f'<section class="wide plastic"><video data-play data-poster="{poster(n)}" muted loop playsinline controls preload="none" width="1280" height="720" aria-label="{alt}"><source src="media/films/{n}.mp4" type="video/mp4"></video>'
-            f'<div class="say3"><h2>{title}</h2><p>{text} <span class="dim">Computer picture, calculated, not filmed.</span></p></div></section>')
+            f'<div class="say3"><h2>{title}</h2><p>{text} <span class="dim">Computer picture from a calculation. Not filmed, not a test.</span></p></div></section>')
 def parts(m):
     of,main=m.group(1).split('|'); main=main.split()
     js=lambda t: re.sub(r"\\(.)",r"\1",t)
@@ -115,7 +119,7 @@ def page(name):
     src=open(f'{W}/pages/{name}.html').read()
     meta=dict(re.findall(r'^@(\w+) (.*)$',src,re.M)); body=re.sub(r'^@\w+ .*\n','',src,flags=re.M)
     body=re.sub(r'<!--(if|unless) ([\w -]+?)-->(.*?)<!--fi-->',lambda m:m.group(3) if any(map(film_there,m.group(2).split()))==(m.group(1)=='if') else '',body,flags=re.S)
-    body=re.sub(r'<!--pic (.*?)-->',pic,body); body=re.sub(r'<!--film (.*?)-->',film,body); body=re.sub(r'<!--loop ([\w-]+)( once)?-->',loop,body); body=re.sub(r'<!--wide (.*?)-->',wide,body); body=re.sub(r'<!--parts (.*?)-->',parts,body)
+    body=re.sub(r'<!--pic (.*?)-->',pic,body); body=re.sub(r'<!--shot (.*?)-->',shot,body); body=re.sub(r'<!--film (.*?)-->',film,body); body=re.sub(r'<!--loop ([\w-]+)( once)?-->',loop,body); body=re.sub(r'<!--wide (.*?)-->',wide,body); body=re.sub(r'<!--parts (.*?)-->',parts,body)
     body=re.sub(r'\{\{=(\w+)\}\}',lambda m:FACT[m.group(1)],body)
     body=re.sub(r'\{\{(.*?)\}\}',lambda m:next((f for f in m.group(1).split(',') if have(f)),m.group(1).split(',')[-1]),body)
     body=tables.fill(body)
@@ -154,7 +158,7 @@ def page(name):
   <a class="nextup" href="{nx[0]}.html"><span class="dim">{ftxt}</span><b>{nx[1]}</b></a>
   <div class="hole" aria-hidden="true"></div>
   <div class="cols">
-    <div class="small dim m"><p>State of 23 December 2026. No complete machine exists yet, nothing of this version has been fired, and no drill of it has been in soil. Hollow figures on this site are calculated, solid ones are real.</p><p>Pictures are rendered from the drawings. Built with the help of AI.</p></div>
+    <div class="small dim m"><p>State of 24 December 2026. No complete machine exists yet, nothing of this version has been fired, and no drill of it has been in soil. Hollow figures on this site are calculated, solid ones are real.</p><p>Pictures are rendered from the drawings. Built with the help of AI.</p></div>
     <ul class="small">{''.join(f'<li><a href="{n}.html">{t}</a></li>' for n,t in NAV[:len(NAV)//2])}</ul>
     <ul class="small">{''.join(f'<li><a href="{n}.html">{t}</a></li>' for n,t in NAV[len(NAV)//2:])}<li><a href="proof.html#made">How it was made</a></li><li><a href="story.html">How it got here</a></li><li><a href="data.html">Open data</a></li></ul>
   </div>

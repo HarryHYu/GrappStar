@@ -145,37 +145,49 @@ def fit(P):
 def pictures(P):
     img = lambda n: os.path.join(HERE, "img", n)
     H = 60.0
-    sand = [("back", prim.box(-114, -73, -80, 80, 0.2, 95), "#8fc4ea"), ("front", prim.box(48, 112, -84, -4, 0.2, 80), "#8fc4ea")]
+    sand = [("back", prim.box(-114, -73, -80, 80, 0.2, 95), "#8fc4ea"), ("front", prim.box(48, 112, -84, -4, 0.2, 80), "#8fc4ea"), ("top", prim.box(-114, -73, -80, 80, 95.6, 150), "#8fc4ea")]
     ms = winch(P) + cart() + sand + [("line", prim.union(line(P, r_line=1.4, far=440.0)), "#d01818"), ("ground", prim.box(-190, 520, -190, 210, -H - 6, -H - 0.2), "#b99a6b"), ("stick", prim.cyl(10.0, 160.0, x=440.0, y=-SHIFT, z=-H - 100.0), "#8a5a2b")]
     v = K.view(img("cart.jpg"), (130, 0, -10), 1500, 62, 24, w=1400, h=760, fov=18)
     K.shots(ms, [v])
     K.label_view(v, [("winch of plate 1", (330, 50), (16, 12, 62)), ("short crank (new)", (1080, 50), (-58, 135, 38)), ("line", (250, 300), (300, 12, -16)), ("anchor, set by hand", (260, 700), (440, 12, 0)),
-                     ("foot (new)", (690, 50), (-48, 52, 17)), ("bags of sand", (1230, 330), (-93, 70, 92))], size=36)
+                     ("foot (new)", (690, 50), (-48, 52, 17)), ("bags of sand", (1230, 330), (-93, 70, 92))], size=46)
     v = K.view(img("pencil.jpg"), (-15, 90, 25), 760, 62, 20, w=1100, h=760, fov=22)
     K.shots(winch(P) + [q for q in cart() if q[0] == "deck"] + [("line", prim.union(line(P, r_line=1.2)), "#d01818")], [v])
-    K.label_view(v, [("pencil through the hole in the crank", (640, 50), (-22, 140, 42)), ("it leans on the wall of the winch: stop", (480, 710), (-20, 100, 36))], size=36)
+    K.label_view(v, [("pencil through the hole in the crank", (640, 50), (-22, 140, 42)), ("it leans on the wall of the winch: stop", (480, 710), (-20, 100, 36))], size=46)
 
 
 def sheet():
-    """The one page for the test."""
+    """One sheet, two sides: who holds what (pictures: day.py), then building, stop rules and the form."""
     import shutil
     import tempfile
     img = lambda n: os.path.join(HERE, "img", n)
     d = tempfile.mkdtemp()
-    K.sheet(os.path.join(d, "WINCH_RESCUE.pdf"), "Hand winch pulls a stuck cart", [
-        ("p", "All calculated, nothing tried. You need: the winch of plate 1 with 3 m of line, the two new parts (winch_rescue_PLA, 1 h 55, 55 g), 7 screws M3 x 8, a pencil, a luggage scale, a glove, the printed test cart with bags of sand, 3 kg together."),
-        ("imgs", [(img("cart.jpg"), "The crank is on the left."), (img("pencil.jpg"), "The pencil, for a pause only.")], 92),
+    K.sheet(os.path.join(d, "WINCH_RESCUE.pdf"), "Hand winch pulls a stuck cart: who holds what", [
+        ("p", "One sheet, two sides. Two people, one of them an adult. Glasses on. All calculated, nothing tried. Times and packing: SAND_DAY_PLAN.pdf."),
+        ("img", img("plan.png"), 160),
+        ("img", img("in_sand.jpg"), 112),
+        ("t", [["Moment", "A, left of the cart, kneels", "B, left of the line, stands"],
+               ["1  Anchor", "presses the stick in until it stands, then hammers", "hands off, 1 m away, checks: upright?"],
+               ["2  Sink it", "wiggles the cart 2.5 cm into the sand, no deeper. Scoops a groove under the handle, half a metre forward", "first searches the lane for glass with a stick. Measures with the ruler, lays the lid"],
+               ["3  Line", "turns the crank backward: the drum is free", "pulls the line out, hooks in the scale, cloth over the line"],
+               ["4  Slack out", "waits for HANDS OFF. Then right: crank. Left: a finger on the orange collar", "brushes the sand off the line, lets go, steps back, says HANDS OFF"],
+               ["5  Line tight", "right: crank, slowly. Left: flat on the front LEFT corner of the deck, in front of the crank's circle. Press only when the left wheels get light (from about 2.5 kg)", "both hands free. Calls every kilo, says when to stop"],
+               ["6  A pause", "right: holds the arm level to the back. Left: stays on the corner", "walks round behind A, pencil in, hand away. Then A lowers the crank"],
+               ["7  End", "pencil out, crank slowly back until the line is loose", "says LOOSE. Only now somebody goes to the anchor"]], [30, 70, 74]),
+        ("p", "**What goes wrong first, we think:** (1) The crank or the knuckles hit the sand: the cart sits too deep. (2) The bags slide forward: if all slide 2 cm, the cart tips at 5 kg and not at 6.3. Tie all three down, two at the back. (3) The stick leans over: 5 cm further in, or a second stick behind it."),
+        ("pb",),
+        ("h", "Build it, stop in time, write it down"),
+        ("p", "**You need:** the winch of plate 1 with 3 m of line, the two new parts (winch_rescue_PLA, 1 h 55, 55 g), 7 screws M3 x 8, 3 pencils, a luggage scale, the printed test cart with three bags of sand. **Weigh it all together: 3 kg. Lighter? Do not start, it tips too early.** Also: hammer, a stick 2 cm thick and 40 cm long, plastic lid, ruler, brush, cloth, cord to tie the bags, pen, screwdriver, glasses for everybody. No gloves at the crank and the collar."),
+        ("imgs", [(img("cart.jpg"), "The crank is on the left."), (img("pencil.jpg"), "The pencil, for a pause only.")], 125),
         ("n", ["**Build.** Foot to the winch's front wall, 2 screws from inside. Foot to the back of the cart, 4 screws. Short crank on, 1 screw. The line leaves at the BOTTOM of the drum, goes through the left window of the deck and out over the round lip under its front edge. Pen mark on the line 40 cm from its knot: the mark never leaves the drum.",
-               "**Anchor** 1.5 m in front, by hand: a stick 2 cm thick, 20 cm deep. Scale between line and anchor, cloth over the line. **Cart only 2.5 cm into the sand,** else the crank hits it. For your knuckles a groove under the handle, half a metre forward.",
-               "**Two people, glasses on.** One cranks and presses the sand bags down with the other hand, straight down, never forward. The other one stands a step beside the line, reads the scale and calls every kilo. Nobody in front, behind the anchor or over the line.",
-               "**Crank** slowly: down at the front, up at the back. For the first turn one finger on the orange collar until it takes the drum along, while the line is still LOOSE. Line tight: no finger near it."]),
-        ("box", "**STOP at 5 kg on the scale.** Also when a rear wheel lifts, the anchor moves or plastic turns white. (Pull 0: stop at 2.5 kg.) "
-                "**There is no ratchet: never let go of a tight crank.** It spins back and hits. **A pause: only up to 3 kg.** Stop with the arm level to the back, the second person puts the pencil in, lower the crank on to it. Never let it run into the pencil, it snaps. It got away? Hand off, let it spin. "
-                "To end: pencil out, turn back by hand until the line is loose. **What gives way first** is the anchor or the cart: it tips at about 6 kg on hard ground."),
-        ("t", [["Pull", "Wheels", "Anchor", "Highest kg", "Moved cm", "Slipped cm", "Gave way"],
-               ["0  line tied to the cart itself", "free", "none", "stop at 2.5", "", "", ""], ["1  on the floor", "free", "table leg", "", "", "", ""], *[[f"2  wheels 2.5 cm in sand, try {k}", "free", "stick", "", "", "", ""] for k in range(1, 6)],
-               ["3  wheels 2.5 cm in sand", "locked", "stick", "", "", "", ""], ["4  wheels 2.5 cm in sand", "free", "screw or scoop", "", "", "", ""]], [52, 15, 27, 22, 19, 21, 18]),
-        ("p", "**Pull 0:** the cart must stay, else your hand pushes it. **We expect** for 3 kg: wheels free 1 kg (0.3 to 2), locked 2.7 (2 to 4.5). **It works** when it comes out (40 cm) in 4 of 5 tries with free wheels and the anchor slipped less than 10 cm."),
+               "**Anchor** 1.5 m in front, by hand: a stick 2 cm thick, 20 cm deep. Scale between line and anchor. **Pull the hook by hand, let go: the number must fall again.** Not? Hold function off.",
+               "**Crank** slowly: down at the front, up at the back. The finger on the orange collar only until it takes the drum along, while the line is still LOOSE. Line tight: no finger near it. "]),
+        ("box", "**STOP at 5 kg on the scale. Stop means: hold the crank, then turn it slowly BACK until the line is loose.** Also when a rear wheel lifts, the anchor moves or plastic turns white. (Pull 0: 2.5 kg.) "
+                "**There is no ratchet: never let go of a tight crank on purpose.** It spins back and hits. Face never over the crank, no loose sleeve or string near it. **It slips out of your hand? Do not grab it, pull hand and face away.** **A pause: only up to 3 kg, above that no pencil.** Stop with the arm level to the back, the second person puts the pencil in, lower the crank on to it. Never let it run into the pencil, it snaps. "
+                "**What gives way first** is the anchor or the cart: it tips at about 6 kg on hard ground."),
+        ("t", [["Pull, wheels free", "Anchor", "Highest kg", "Moved cm", "Slipped cm", "Gave way"],
+               ["0  line tied to the cart itself", "none", "no more than 2.5", "", "", ""], ["1  on the floor, at home", "heavy table", "", "", "", ""], *[[f"2  wheels 2.5 cm in sand, try {k}", "stick", "", "", "", ""] for k in range(1, 6)]], [58, 22, 30, 21, 23, 20]),
+        ("p", "**Pull 0:** the cart must stay, else your hand pushes it. **Pull 1:** a loop of cord low round one leg of a heavy table, scale in the loop. The table moves? Stop. **You pressed on the corner? Write P beside the kilos.** **We expect** for 3 kg: 1 kg (0.3 to 2). **It works** when it comes out (40 cm) in 4 of 5 tries and the anchor slipped less than 10 cm. **Locked wheels are not pulled here:** see the sand test."),
     ])
     shutil.copy(os.path.join(d, "WINCH_RESCUE.pdf"), HERE)
 

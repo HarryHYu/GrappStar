@@ -1,0 +1,53 @@
+rule: push / weight = [0.089 0.245 0.307 0.078] (smooth, 3 % ribs, 10 % ribs, slope)
+
+1. LIMITS of the number L = kg on one wheel / (width x height x height in dm)
+  smooth: goes under L 0.9, digs in over 2.7
+  ribs 3 %: goes under L 6.4, digs in over 19.6
+  ribs 5 %: goes under L 8.0, digs in over 24.6
+  measured smooth wheels: L from 0.50 to 2.17, 5 of them
+  measured ribs wheels: L from 0.49 to 7.50, 13 of them
+  the three words against the measured wheels: right 16 of 18 [('struggles', 'goes', ('Tohoku 2012', 150, 100, 0, 19.6, 0.18)), ('struggles', 'digs in', ('smooth 200 x 75', 200, 75, 0, 63.9, 0.025665101721439747))]
+  error: middle 0.020, largest 0.060
+  the careful one of two forms, smooth: green under L 0.86, red over 2.7
+  the careful one of two forms, ribs 5 %: green under L 6.50, red over 11.2
+  pull / weight at the borders: 0.044 and 0.132
+
+2. TABLE, degrees of loose dry sand it can climb: best (lowest to highest of four fits), word, L
+  6 x 2.5 cm, 0.25 kg a wheel, L  2.78 | smooth   2 (0 to 3) digs in   [digs in .. struggles] | ribs 5 %  12 (9 to 13) goes      [goes .. goes]
+  6 x 2.5 cm, 0.5 kg a wheel, L  5.56 | smooth   0 (0 to 0) digs in   [digs in .. digs in] | ribs 5 %   9 (1 to 9) goes      [digs in .. goes]
+  6 x 2.5 cm, 1 kg a wheel, L 11.11 | smooth   0 (0 to 0) digs in   [digs in .. digs in] | ribs 5 %   6 (0 to 6) struggles [digs in .. struggles]
+  6 x 2.5 cm, 2.5 kg a wheel, L 27.78 | smooth   0 (0 to 0) digs in   [digs in .. digs in] | ribs 5 %   2 (0 to 2) digs in   [digs in .. digs in]
+  8 x 3 cm, 0.25 kg a wheel, L  1.30 | smooth   6 (5 to 6) struggles [struggles .. struggles] | ribs 5 %  15 (14 to 16) goes      [goes .. goes]
+  8 x 3 cm, 0.5 kg a wheel, L  2.60 | smooth   3 (0 to 3) struggles [digs in .. struggles] | ribs 5 %  12 (9 to 13) goes      [goes .. goes]
+  8 x 3 cm, 1 kg a wheel, L  5.21 | smooth   0 (0 to 0) digs in   [digs in .. digs in] | ribs 5 %   9 (2 to 9) goes      [digs in .. goes]
+  8 x 3 cm, 2.5 kg a wheel, L 13.02 | smooth   0 (0 to 0) digs in   [digs in .. digs in] | ribs 5 %   5 (0 to 5) struggles [digs in .. struggles]
+  10 x 2.5 cm, 0.25 kg a wheel, L  1.00 | smooth   7 (7 to 7) struggles [struggles .. struggles] | ribs 5 %  16 (16 to 17) goes      [goes .. goes]
+  10 x 2.5 cm, 0.5 kg a wheel, L  2.00 | smooth   4 (2 to 5) struggles [digs in .. struggles] | ribs 5 %  13 (12 to 14) goes      [goes .. goes]
+  10 x 2.5 cm, 1 kg a wheel, L  4.00 | smooth   1 (0 to 1) digs in   [digs in .. digs in] | ribs 5 %  11 (5 to 11) goes      [struggles .. goes]
+  10 x 2.5 cm, 2.5 kg a wheel, L 10.00 | smooth   0 (0 to 0) digs in   [digs in .. digs in] | ribs 5 %   7 (0 to 7) struggles [digs in .. struggles]
+  10 x 5 cm, 0.25 kg a wheel, L  0.50 | smooth  10 (9 to 11) goes      [goes .. goes] | ribs 5 %  19 (18 to 20) goes      [goes .. goes]
+  10 x 5 cm, 0.5 kg a wheel, L  1.00 | smooth   7 (7 to 7) struggles [struggles .. struggles] | ribs 5 %  16 (16 to 17) goes      [goes .. goes]
+  10 x 5 cm, 1 kg a wheel, L  2.00 | smooth   4 (2 to 5) struggles [digs in .. struggles] | ribs 5 %  13 (12 to 14) goes      [goes .. goes]
+  10 x 5 cm, 2.5 kg a wheel, L  5.00 | smooth   0 (0 to 0) digs in   [digs in .. digs in] | ribs 5 %  10 (2 to 10) goes      [digs in .. goes]
+  15 x 5 cm, 0.25 kg a wheel, L  0.22 | smooth  13 (10 to 15) goes      [goes .. goes] | ribs 5 %  22 (20 to 24) goes      [goes .. goes]
+  15 x 5 cm, 0.5 kg a wheel, L  0.44 | smooth  10 (9 to 11) goes      [goes .. goes] | ribs 5 %  20 (19 to 20) goes      [goes .. goes]
+  15 x 5 cm, 1 kg a wheel, L  0.89 | smooth   7 (7 to 8) struggles [struggles .. goes] | ribs 5 %  17 (17 to 17) goes      [goes .. goes]
+  15 x 5 cm, 2.5 kg a wheel, L  2.22 | smooth   3 (2 to 4) struggles [digs in .. struggles] | ribs 5 %  13 (11 to 14) goes      [goes .. goes]
+  20 x 8 cm, 0.25 kg a wheel, L  0.08 | smooth  18 (12 to 21) goes      [goes .. goes] | ribs 5 %  26 (21 to 29) goes      [goes .. goes]
+  20 x 8 cm, 0.5 kg a wheel, L  0.16 | smooth  15 (11 to 17) goes      [goes .. goes] | ribs 5 %  24 (20 to 25) goes      [goes .. goes]
+  20 x 8 cm, 1 kg a wheel, L  0.31 | smooth  12 (10 to 13) goes      [goes .. goes] | ribs 5 %  21 (19 to 22) goes      [goes .. goes]
+  20 x 8 cm, 2.5 kg a wheel, L  0.78 | smooth   8 (8 to 9) goes      [goes .. goes] | ribs 5 %  17 (17 to 18) goes      [goes .. goes]
+
+3. WHAT ONE CHANGE ADDS. Measured on pairs that differ in one thing (push / weight, and degrees near 10)
+  ('Harbin 2013', 315, 165, 0) -> ('Harbin 2013', 315, 165, 10): 0.190 -> 0.310 = +0.120, 11 -> 17 degrees
+  ('Harbin 2013', 315, 165, 10) -> ('Harbin 2013', 315, 165, 15): 0.310 -> 0.350 = +0.040, 17 -> 19 degrees
+  ('Tohoku 2012', 150, 100, 0) -> ('Tohoku 2012', 150, 100, 5): 0.180 -> 0.270 = +0.090, 10 -> 15 degrees
+  ('Tohoku 2012', 150, 100, 5) -> ('Tohoku 2012', 150, 100, 15): 0.270 -> 0.360 = +0.090, 15 -> 20 degrees
+  ('nine wheels', 116, 50, 5) -> ('nine wheels', 116, 100, 5): 0.144 -> 0.175 = +0.031, 8 -> 10 degrees
+  ('nine wheels', 116, 100, 5) -> ('nine wheels', 116, 150, 5): 0.175 -> 0.222 = +0.047, 10 -> 13 degrees
+  ('nine wheels', 202, 50, 9) -> ('nine wheels', 202, 100, 9): 0.272 -> 0.325 = +0.053, 15 -> 18 degrees
+  ('nine wheels', 202, 100, 9) -> ('nine wheels', 202, 150, 9): 0.325 -> 0.370 = +0.045, 18 -> 20 degrees
+  ('nine wheels', 116, 50, 5) -> ('nine wheels', 202, 50, 9): 0.144 -> 0.272 = +0.128, 8 -> 15 degrees
+  ('nine wheels', 116, 100, 5) -> ('nine wheels', 202, 100, 9): 0.175 -> 0.325 = +0.150, 10 -> 18 degrees
+  ('nine wheels', 116, 150, 5) -> ('nine wheels', 202, 150, 9): 0.222 -> 0.370 = +0.148, 13 -> 20 degrees
+  by the rule: ribs 5 % +0.17, twice the width or half the weight +0.054, 1.75 times the height +0.088, twice the height +0.109

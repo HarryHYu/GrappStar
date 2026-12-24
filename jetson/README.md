@@ -51,7 +51,7 @@ intrinsics (`calib/intrinsics.json`). Found there:
 12. Re-learn on your own footage
 13. How well the dart vision works (synthetic tests)
 
-Command summary:
+## Command summary
 
 | Command | What it does |
 |---|---|
@@ -95,7 +95,7 @@ On the Jetson:
 
 ```bash
 cd ~
-GIT_LFS_SKIP_SMUDGE=1 git clone https://github.com/HarryHYu/GrappStar.git
+GIT_LFS_SKIP_SMUDGE=1 git clone <address of this project> GrappStar
 cd GrappStar
 git checkout dart-v1
 cd jetson
@@ -578,14 +578,14 @@ The mission steps, in order (the page highlights the current one; `base/spec/D51
 |---|---|---|
 | PREFLIGHT | links, faults, dart seated, battery, videos, a target set | fix what it lists, then Retry; then confirm "Base may move" |
 | AIM | the rail is fixed at 34 degrees; the page says how far to turn the rover and how far to drive it so the target is at the landing range | turn and place the rover, press Rover in place |
-| COCK | the base draws the launcher in about 25 small steps and winds the loose line in after each one, about a minute | confirm Cock |
+| COCK | the base draws the launcher in 24 small steps and winds the loose line in after each one, about a minute | confirm Cock |
 | ARM | the dart's landing detector is armed (it only records; you decide on anchoring) | |
 | FIRE | two confirmations; the base winds the line tight once more, and about 10 seconds later the dart flies | look at the line from 2 m away (closer only with the red safety bar in, in the window just in front of the yoke). Bar out, everyone behind the launcher: Fire, then FIRE NOW |
 | FLIGHT | waits for the dart to say LANDED (or the dart video to go still) | |
 | LANDING_ZONE | landing report, map, verdict; the base is told how much line is out | Anchor, or Retrieve and reshoot |
 | ANCHOR | the dart rights itself if it is not belly down (righting leg from its back, pods from a flank), then the pods go down with the drills turning while the base winds the line in gently | first answer "The winch pulls the rope now. Is everybody 2 m away from the rope and behind the launcher?" **Pull** starts it, **Wait** keeps everything still and asks again, no answer is no yes. From then on nobody goes to the dart. If it reports warnings (for example `tail_up`: the drills are not all the way in), choose Tow anyway or Release and reshoot. A pull over 5 N only when the dart says that its arms are all the way down (`arms_on_stops` true). If it does not (stopped half way, restarted, or a dart program before v4.7), only the small motor that folds the arms may be holding them, and a strong pull could break its gear, so that the dart can no longer let go. Choose Release and reshoot, or Pull gently: at most 5 N until the next shot. If it cannot right itself (NOT_UPRIGHT), Release and reshoot or Force anchor from the camera picture |
 | CHECK | a gentle test pull (15 N, or 5 N after Pull gently) must reach the check tension and hold it | the same question again: **Pull** or **Wait** |
-| TOW | wind in up to the tow limit and hold; with the dart close the base lowers the limit, because the line then pushes the carriage back (about 0.3 m of the line lies inside the launcher. With three springs 40 N only from 2.3 m of line, 50 N from 3.8 m. With two springs 25 N at 2 m and 34 N at 4 m. So the page must know how many springs are really fitted). Never more than two thirds of the tipping pull, 15 N without the tipping test | Start pulling, then turn the wheels slowly while the line winds in, not faster than the line (about 5 cm each second). At each hold: Take up slack or Rover free. One person watches only the rear wheels. They lift: STOP |
+| TOW | wind in up to the tow limit and hold; with the dart close the base lowers the limit, because the line then pushes the carriage back (how much it allows: `firmware/base/PROTOCOL.md`, "Close-tow cap"). So the page must know how many springs are really fitted. Never more than two thirds of the tipping pull, 15 N without the tipping test | Start pulling, then turn the wheels slowly while the line winds in, not faster than the line (about 5 cm each second). At each hold: Take up slack or Rover free. One person watches only the rear wheels. They lift: STOP |
 | RELEASE | base stops (the gearbox holds the line), then the dart unscrews and folds (about 12 s, in firm ground up to 3 minutes) | if it is not sure that its arms are up (`pods_time_limit`), the next step asks you to go and look |
 | RETRIEVE | the base reels the dart home at full speed down to 1.5 m, then slowly until it seats tail first in the carriage | if the dart did not say that its arms are folded: walk to it, lift it out and lay it down free, then it comes home with 5 N at most. Before every pull home the same question: **Pull** or **Wait** |
 | DONE | mission over; the log folder is shown | |

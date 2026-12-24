@@ -25,6 +25,13 @@ def test_reads_what_is_in_the_film(turns, k):
     assert (c.unsure > 0) == bool(k.get("gap"))
 
 
+@pytest.mark.parametrize("k", [dict(slow_start=1.0), dict(slow_start=1.0, start_slip=.25, direction=-1)])
+def test_a_slow_start_is_no_slip(k):
+    """the motor board of evening D needs a second to full speed, 66 turns a minute, and the wheel may spin a little before it gets going"""
+    c, true, t, _ = read(1.0, turns_s=1.1, **k)
+    assert c.stuck == pytest.approx(true, abs=.08) and not c.from_start
+
+
 def test_long_cover_is_told():
     c, _, _, _ = read(.6, gap=.4)
     assert c.unsure > .3
@@ -86,6 +93,16 @@ def test_the_whole_command(tmp_path, capsys):
     assert "SECONDS FROM THE FIRST SLIP TO STUCK" in out and "0.4 m/s" in out and "NO" in out
     assert len(json.load(open(tmp_path / "a_digin.json"))["stuck_after_turns"]) == 2
     assert os.path.getsize(tmp_path / "a_digin.png") > 10000 and os.path.getsize(tmp_path / "a_digin.csv") > 500
+
+
+def test_counts_turns(tmp_path, capsys):
+    v = cv2.VideoWriter(str(tmp_path / "c.mp4"), cv2.VideoWriter_fourcc(*"mp4v"), 30, (dig_film.W, dig_film.H))
+    for _, im in dig_film.frames(dig_film.truth(n_turns=8), fps=30):
+        v.write(im)
+    v.release()
+    assert main(["digin", "--count", "--film", str(tmp_path / "c.mp4")]) == 0
+    out = capsys.readouterr().out
+    assert abs(float(out.split(": ")[1].split(" turns")[0]) - 8) <= .11 and not os.path.exists(tmp_path / "c_digin.csv")
 
 
 def test_wrong_files_and_numbers(tmp_path, capsys):

@@ -10,13 +10,13 @@ OR, YE, GR, BL, RE, WH, CE = "#f0932b", "#f2c200", "#8a93a3", "#a9c7e8", "#c0392
 ld = lambda n: trimesh.load(f"{H}/small/{n}.stl")
 def pieces():
     bxs, q = S.test_box(); xf = q["xr"] + .8; cy = lambda r, a, b, n=72: SP.back(m3.Manifold.cylinder(b - a, r, r, n).rotate((0, 90, 0)).translate((a, 0, S.ZC)))
-    xb = xf - (S.BR["leg"] - S.SQ + S.BR["leaf"] + S.BR["ridge"]); spring = trimesh.util.concatenate([SP.back(m3.Manifold.revolve(m3.CrossSection.circle(.35, 12).translate((r, 0)), 40).rotate((0, 90, 0)).translate((x, 0, S.ZC))) for x, r in ((57.9, 4.3), (58.8, 4.0), (59.6, 3.6), (60.4, 3.2))])
-    return dict(box=SP.tm(bxs, "sb"), cell=trimesh.util.concatenate([cy(9.33, 61, 97.15)]), btn=cy(3, 97.15, 97.87), wash=SP.tm(S.disc(97.15), "sd"), plate=cy(4.5, xb - .5, xb), bridge=SP.tm(S.bridge(xf, S.SQ), "sr"), spring=spring)
+    xb = xf - (S.BR["leg"] - S.SQ + S.BR["leaf"] + S.BR["ridge"]); spring = trimesh.util.concatenate([SP.back(m3.Manifold.revolve(m3.CrossSection.circle(.35, 12).translate((r, 0)), 40).rotate((0, 90, 0)).translate((x, 0, S.ZC))) for x, r in ((57.9, 4.1), (58.6, 3.9), (59.4, 3.4), (60.5, 2.3))])
+    return dict(box=SP.tm(bxs, "sb"), cell=trimesh.util.concatenate([cy(9.33, 61, 97.15)]), btn=cy(3, 97.15, 97.87), wash=SP.tm(S.disc(97.15), "sd"), plate=cy(4.5, xb - .5, xb), bridge=SP.tm(S.bridge(xf, S.SQ), "sr"), spring=spring, collar=SP.tm(S.collar(61.0), "sco"))
 def go(k):
     if k in "abcd":
         p = pieces(); mv = lambda n, x=0, z=0: p[n].copy().apply_translation([x, 0, z])
-        if k == "a": return D.shade([(p["box"], BL), (mv("spring", -13, 27), GR), (mv("cell", 0, 27), CE), (mv("btn", 0, 27), WH), (mv("wash", 3.5, 27), OR), (mv("plate", 6.5, 27), GR), (mv("bridge", 12, 27), OR)], (-52, 24), (1000, 760))
-        if k == "b": return D.shade([(p["box"], BL), (p["spring"], GR), (p["cell"], CE), (p["btn"], WH), (p["wash"], OR), (p["plate"], GR), (p["bridge"], OR)], (-90, 0), (1000, 480), cut=("y", 0.02), keep=1)
+        if k == "a": return D.shade([(p["box"], BL), (mv("spring", -13, 27), GR), (mv("collar", -8, 27), OR), (mv("cell", 0, 27), CE), (mv("btn", 0, 27), WH), (mv("wash", 3.5, 27), OR), (mv("plate", 6.5, 27), GR), (mv("bridge", 12, 27), OR)], (-52, 24), (1000, 760))
+        if k == "b": return D.shade([(p["box"], BL), (p["spring"], GR), (p["collar"], OR), (p["cell"], CE), (p["btn"], WH), (p["wash"], OR), (p["plate"], GR), (p["bridge"], OR)], (-90, 0), (1000, 480), cut=("y", 0.02), keep=1)
     if k == "c": p = pieces(); return D.shade([(p["cell"], CE), (p["btn"], WH), (p["wash"], OR)], (28, 22), (800, 700), box=((84, -10, -20), (98, 10, 1)))
     if k == "d": return D.shade([(ld("_key_dart"), YE), (ld("_loop_dart"), RE)], (38, 38), (900, 700))
     if k in "ef":
@@ -37,30 +37,31 @@ if __name__ == "__main__":
             y -= .5
         return y
     def lab(x, y, t, px, py): c.setLineWidth(.5); c.setFont("A", 8); w = pdfmetrics.stringWidth(t, "A", 8) / mm; c.drawString(x * mm, y * mm, t); c.line((x + (w + .8 if px > x + w else -.8 if px < x else w / 2)) * mm, (y + (1 if px > x + w or px < x else (-.8 if py < y else 3))) * mm, px * mm, py * mm); c.circle(px * mm, py * mm, .45 * mm, fill=1)
-    txt(14, 285, 180, ["*Small plate: print it today, try it on your plastic test dart"], 15)
-    txt(14, 278, 184, ["Two files: the hard pieces (PLA, 34 minutes, 11 g) and the soft pieces (TPU, 24 minutes, 4 g, brim 3 mm). 100 % filled, no supports. These pieces do not wait for your five measurements. Everything here is calculated, nothing was ever printed: please write down what does not fit."])
+    txt(14, 285, 180, ["*Small plate: try it on your plastic test dart. No battery cell anywhere"], 14)
+    txt(14, 278, 184, ["Two files in the folder ready: hard pieces with the dummy cell (PLA, about 54 minutes, 23 g) and soft pieces (TPU, 24 minutes, 4 g). Open each as a project, change nothing: all settings are inside. No need to wait for your five measurements. All calculated, nothing printed yet: please write down what does not fit."])
     c.setLineWidth(.4); [c.line(14 * mm, y * mm, 196 * mm, y * mm) for y in (267.5, 177, 105)]
     # 1
-    txt(14, 262.5, 180, ["*1. The open box for ONE battery cell, with the soft bridge"], 11); pic("a", 14, 256, 60); pic("b", 14, 206.5, 58)
+    txt(14, 262.5, 180, ["*1. The open box, with the soft bridge. Use the printed DUMMY, never a real battery cell"], 11); pic("a", 14, 256, 60); pic("b", 14, 206.5, 58)
     lab(16, 257.5, "battery spring", 18.5, 249); lab(56, 257.5, "soft bridge", 71, 238); lab(14, 178.6, "nose end: hard wall", 19.4, 184); lab(52, 178.6, "bridge, squeezed", 68, 189)
-    txt(88, 257.5, 108, ["Why: at a landing the cells flew off their rear contact, and the battery clamps could hold them off. Now the cell sits against a hard wall at the nose end. The bridge pushes the metal plate after it, so the contact stays closed.",
-      "1. Put the battery spring into the round hole. Put the bridge into the pocket at the other end, its two legs to the wall.", "2. Lay the flat metal plate on the bridge, between its raised edges.", "3. Put a soft washer on the cell's button.",
-      "4. Button end first: push against the plate, then press the flat end down in front of the spring. Hard? Hold a strip of thin clear packaging in front of the plate like a shoehorn, push the cell down, pull the strip out.",
-      "*Right when", "a. the flat end touches the wall. A gap? Tell me how wide it is: then your spring is too long.", "b. you push the cell 0.5 mm to the button end and it comes back by itself, ten times out of ten.", "c. your meter (volts, one probe on the spring, one on the plate) never drops while you knock the box, nose end down, on a folded towel.",
-      "Never let one piece of metal touch spring and plate together."], 8.8, 3.85)
+    txt(88, 257.5, 108, ["*NO REAL CELL in this open box. A bare cell can short here: the spring or a slipped tool touches its button and its rim together. It turns red hot in seconds. No dummy printed? Leave part 1 out.",
+      "Why the box: at a landing the cells flew off their rear contact. Now the cell sits against a hard wall at the nose end, and the soft bridge pushes the metal plate after it, so the contact stays closed.",
+      "1. Battery spring into the round pocket (none? one from a dead torch), the soft collar over its thin end: the end stands through the 6 mm hole. It does not? Tell me, do not cut. Bridge into the pocket at the other end, its two legs to the wall.", "2. Flat metal plate on the bridge, between its raised edges. None? Card.", "3. A soft ring on the dummy's button.",
+      "4. The dummy's button end first: push against the plate, then press the flat end down in front of the spring.",
+      "5. Out again: push it up with a finger through the window in the floor.",
+      "*Right when", "a. the flat end touches the wall. A gap? Tell me how wide it is.", "b. you push the dummy 0.5 mm to the button end and it comes back by itself, ten times out of ten. Loose? A slip of card under the bridge's two legs, then tell me."], 8.8, 3.85)
     # 2
-    txt(14, 172, 80, ["*2. The soft washer"], 11); pic("c", 14, 168, 31)
-    txt(48, 166, 50, ["A thin ring with one corner, one on the button of each cell. It covers the rim, because the rim is minus. The corner points up, to the side where the battery board is. One of the three is a spare."], 8.8, 3.85)
-    txt(14, 136, 84, ["*Right when", "the button stands through the hole and a little above the ring: lay a ruler on the button, you see light over the ring.", "Hole too small for your button? Do not cut it, tell me the button's width.", "The brown tape ring from the battery sheet still goes on first. The washer is the second safety, not the only one."], 8.8, 3.85)
+    txt(14, 172, 80, ["*2. The soft ring"], 11); pic("c", 14, 168, 31)
+    txt(48, 166, 50, ["Thin, with one corner. Later one goes on the button of each cell. It covers the rim, because the rim is minus. The corner points up, to the side where the battery board is. One of the three is a spare."], 8.8, 3.85)
+    txt(14, 136, 84, ["*Right when", "the button stands through the hole and a little above the ring: lay a strip of card on the button (nothing metal), you see light over the ring.", "Try it on the dummy. On a real cell only later, in the finished dart: brown tape ring first, soft ring on top."], 8.8, 3.85)
     # 3
     txt(108, 172, 88, ["*3. The soft dummy for the camera's place"], 11); pic("g", 108, 168, 31.5); lab(147, 163, "dummy (orange)", 118, 155)
     txt(147, 157, 49, ["A soft block with a round knob. It closes the hole in the nose for the first throws: no earth goes in, nothing hits the lens."], 8.8, 3.85)
-    txt(108, 132, 88, ["Pull the soft nose off. Knob first into the nose, open end to the body, nose back on. The camera stays at home.", "*Right when", "the nose snaps on as before, and you can not push the knob in more than half a millimetre."], 8.8, 3.85)
+    txt(108, 132, 88, ["No soft nose printed yet? Leave this out. Pull the soft nose off. Knob first into the nose, open end to the body, nose back on. The camera stays at home.", "*Right when", "the nose snaps on as before, and you can not push the knob in more than a millimetre."], 8.8, 3.85)
     # 4
     txt(14, 100, 180, ["*4. The key for the ON plug, and the new tail cover"], 11); pic("d", 16, 95, 40); lab(56, 91, "wire loop", 41, 80)
     pic("e", 14, 55, 36); pic("f", 54, 55, 36); lab(14, 57.5, "slot, beside the small socket", 40.5, 32); lab(58, 57.5, "key pushed in", 72, 34)
     txt(98, 95, 99, ["Why: the ON plug is small enough to go into the charge socket beside it. There it would short a bare cell. With this key it stops before it gets in.",
-      "*NO CELLS in the dart for this.", "1. Put the new tail cover on your test dart. Its opening has a slot beside the small socket.", "2. Make the ON plug's wire loop round the bar in the middle of the key: one wire under the bar, one over it, then join them behind it. After that the key can not come off.",
-      "3. Push it in: the plug into the small socket, the thin finger into the slot, the big block over the charge socket.", "*Right when", "a. it goes in by hand until the plug clicks, and comes out when you pull the key.",
-      "b. at the charge socket it stops, turned any way, before the plug goes in. It goes in there? Do not use it, tell me.", "No sockets yet? Then only try the finger in the slot and the block in the opening."], 8.8, 3.85)
-    c.setFont("A", 8); c.drawString(14 * mm, 9 * mm, "The box, the new cover and the dummy are for trying. The real dart gets the wall and the pocket built in."); c.save(); print(pdf)
+      "*NO CELLS in the dart for this.", "1. Put the new tail cover on your test dart, keep the old one. Its opening has a slot beside the small socket.", "2. Cut the ON plug's wire loop once. One end goes under the crossbar in the middle of the key, one over it. Heat shrink on, solder the ends together behind it (an adult is there), shrink. Then the key can not come off.",
+      "3. Push it in: the plug into the small socket, the thin finger into the slot, the big block over the charge socket.", "*Right when", "a. it goes in by hand until the plug clicks, and comes out when you pull the key. Tight? A few strokes with a file on the flat side of the finger, not on its end.",
+      "b. at the charge socket it stops, turned any way, before the plug goes in. Only with the NEW cover: on the old one it can get in. It goes in there? Do not use it, tell me.", "No sockets yet? Then only try the finger in the slot and the block in the opening."], 8.8, 3.85)
+    c.setFont("A", 8); c.drawString(14 * mm, 9 * mm, "The box, the new cover and both dummies are for trying. The real dart gets the wall and the pocket built in."); c.save(); print(pdf)

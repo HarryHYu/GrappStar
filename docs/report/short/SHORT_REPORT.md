@@ -4,7 +4,7 @@
 
 Sand is a trap for wheels. A car driver who is stuck gets out, hammers something into the ground, hooks a rope to it and winds the car free. A robot on Mars has nobody who can get out. In 2009 the Mars robot Spirit broke into soft sand and never left it. Its twin Opportunity needed more than five weeks to climb out of one small dune.
 
-So here is the question: **can a small robot carry its own anchor, throw it, and pull itself out?**
+So here is the question: **can a small robot carry its own anchor, throw it, and pull itself out?** Our answer today: **by our own sums, probably not.** Good wheels, stopping early and a person with a rope come first, and for a small rover the best machine may be none. We have not tested this yet. Here is how a project about an anchor came to argue against its own idea.
 
 ## What we drew
 
@@ -16,7 +16,7 @@ The anchor looks like a small torpedo, 16 centimetres long, about as long as a p
 
 All of it is made to come out of a hobby 3D printer. A first plastic dart was really printed and put together. It showed nine faults that no computer had seen: a motor sat loose, small tabs broke off, there was no room for the wires. The next version is printed too. The launcher is only a drawing.
 
-Is it a good idea? On paper it looked like one. Then we began to check.
+Is it a good idea? On paper it looked like one. Then we began to check, and our own sums took it apart, piece by piece.
 
 @@STUDENT Why did I want to build this? What was my first idea, and what did I build with my own hands? (5 to 8 sentences)
 
@@ -24,7 +24,7 @@ Is it a good idea? On paper it looked like one. Then we began to check.
 
 *Forces here are in newtons (N). Ten newtons is about the weight of a litre of water in your hand.*
 
-**1. The number that came out was the number we had put in.** For weeks a computer model said that the dart holds 49 N in garden soil. That sounded good, and it stood in many of our texts. Then somebody asked where the 49 came from. We opened the model and searched. There it was: a line that said that each drill can hold 25 N. Two drills, 50 N, a little less for the belly. The model had not found out anything. It had only given back what was typed into it. Worked out again from the soil itself, it is about 38 N in settled garden soil, and only about 6 N in dry sand. That is the weight of three big apples, for an anchor that was meant for sand.
+**1. The number that came out was the number we had put in.** For weeks a computer model said that the dart holds 49 N in garden soil. That sounded good, and it stood in many of our texts. Then somebody asked where the 49 came from. We opened the model and searched. There it was: a line that said that each drill can hold 25 N. Two drills, 50 N, a little less for the belly. The model had not found out anything. It had only given back what was typed into it. Worked out again from the soil itself, it is about 38 N in settled garden soil, and only about 6 N in dry sand, and that only if the drills get all the way in. That is the weight of three big apples, for an anchor that was meant for sand.
 
 **2. Two numbers on the same card did not fit.** The maker of our springs gives two limits: pull no further than 302 millimetres, and no harder than 38.4 N. Our own rule for the spring gave 44.8 N at 302 millimetres. Both cannot be true. We had never put the one number into the other. With the right rule the three springs store 14.8 joules, not 18.1, and the dart flies 4.8 metres, not 5.8. One line of school maths took a metre away from us.
 
@@ -34,31 +34,34 @@ Who found the mistakes? Mostly further runs of the same AI tool that had made th
 
 @@STUDENT Which of these mistakes surprised me most, and what do I do differently now? Where did I not believe the AI tool, and who was right? (5 to 8 sentences)
 
+## Who gets stuck at all?
+
+We read 25 public reports. Only 3 of those robots were in loose soil. Most hung on pipes, rails and rubble, or sat in mud. Our anchor would have helped none of the 25.
+
 ## What others have measured
 
 Some of the best numbers are not ours. They come from people who really pulled.
 
 ![Needed: our test cart of 5 kilograms, sunk to its axles in level dry sand. Black marks: measured by others. White marks: our own guesses and sums, never tested. The bars show how far each number may be off.](fig_short.png "full")
 
-- In 2025 a university team working with the space agency NASA threw a small plough from a robot. In dry beach sand it held **75 N** on average. In sand it is far better than our dart, and simpler.
+- In 2025 a university team working with the space agency NASA threw a small plough from a robot. In dry beach sand it held **75 N** on average. Far better than our dart, and simpler.
 - A plain tent stake of 14 grams, set by hand, held **108 N** in sandy soil and 243 N in firmer garden soil. That is more than anything we have drawn. But it needs a person who pushes it in.
 - A wheel that is locked and dragged through dry sand needs nearly its whole weight as pull: 0.84 to 0.97 of it.
 
-The last number changed our view. A robot whose wheels are locked is very hard to free, for any small anchor. If the wheels roll freely, it may need a bit more than half as much, and if something turns them slowly while the rope pulls, about a third. **May:** that is our judgement. We have found nobody who measured it on a robot that is dug in.
-
-Who gets stuck at all? We read 25 public reports. Only 3 of those robots were in loose soil. Most hung on pipes, rails and rubble, or sat in mud. Our anchor would have helped none of the 25.
+The last number changed our view. A robot whose wheels are locked is very hard to free, for any small anchor. If the wheels roll freely, it may need a bit more than half as much, and if something turns them slowly while the rope pulls, about a third. **May:** we found nobody who measured it on a robot that is dug in.
 
 ## So what gets it out?
 
 By everything we know today, in this order:
 
-1. **Stop early.** A robot that notices that its wheels turn but it does not move can drive back. By our sums it has only about one turn of its wheels to notice.
-2. **A person,** wherever a person can walk. Nothing we drew beats that.
-3. **Slowly turning wheels and a light pull together.** The pull could come from a scoop, a small shovel that digs itself in when the line pulls. One of 104 grams can be thrown. By our sums it holds about 30 N, but in some sands nearly nothing.
-4. **A small screw, set before the crossing.** The robot turns it into firm ground, drives on and pays out line. If it gets stuck, it winds itself back. For one day this was our favourite. But by newer sums a robot of 3 kilograms gets it only 2 to 4 centimetres deep.
-5. **Not our present machine.** It weighs about 6 kilograms, and its line pulls from so high up that a small robot would fall on its nose first.
+1. **Good wheels.** By our sums 3 kilograms on ribbed wheels, 15 centimetres high and 5 wide, need help in at most about 1 of 100 crossings of dry sand, on narrow, smooth ones in about half.
+2. **Stop early.** A robot that notices that its wheels turn but it does not move can drive back. But by our sums it can be too late after a tenth of a turn of its wheels, or after a few, so it must stop at once.
+3. **A person,** wherever a person can walk. Nothing we drew beats that.
+4. **Slowly turning wheels and a light pull together.** The pull could come from a scoop, a small shovel that digs itself in when the line pulls. One of 104 grams can be thrown. By our sums it holds about 30 N, but in some sands nearly nothing.
+5. **A small screw, set before the crossing.** The robot turns it into firm ground, drives on, and winds itself back if it gets stuck. By our sums a robot of 3 kilograms gets it only 2 to 4 centimetres deep.
+6. **Not our present machine.** It weighs about 6 kilograms, and its line pulls so high up that a small robot would tip over.
 
-We put all our guesses for a robot of 3 kilograms into one sum. In 54 of 100 imagined places no machine of ours is worth building, in 36 it is the scoop, in 10 the screw. For heavier robots it looks worse. That is not the answer we hoped for. But we found it before the launcher was built.
+**So the likeliest answer is: build none of them.** We put all our guesses for a robot of 3 kilograms into one sum. In 58 of 100 imagined places no machine of ours is worth building, in 32 it is the scoop, in 10 the screw. These are guesses: if the scoop holds 30 percent less, only 17 of its 32 are left. For heavier robots it looks worse.
 
 ## What will be measured in January
 
@@ -68,12 +71,14 @@ No more drawing until these boxes are full. Our guess stands beside each box, wr
 
 | Test | Our guess | Measured | Date |
 |---|---|---|---|
-| **One drill of the dart, turned into the garden by hand,** pushed with 150 grams. Does it pull itself in? | 0 to 2 of 3 tries | ____ of ____ | |
+| **One drill of the dart, turned into the garden by hand,** pushed with 150 grams. Does it pull itself in? | 0 to 3 of 3 tries | ____ of ____ | |
 | **The small screw, turned in by hand,** pushed like a 3 kilogram robot can, 0.9 kilograms. How deep? | 2 to 4 cm | ____ cm | |
 | **A cart of 5 kilograms, sunk in dry sand.** Pull with locked wheels | 5.0 kilograms | ____ kg | |
 | The same cart, wheels free | 2.8 kilograms | ____ kg | |
 | The same cart, a helper turns the wheels | 1.7 kilograms | ____ kg | |
 | **A heavier scoop, 140 grams, laid out by hand** in the same sand | 5.5 kilograms | ____ kg | |
+
+**If you remember one thing:** we wanted to build an anchor that frees a robot. Our own sums now say: good wheels first, stop early, and most likely no anchor. January shows if that is true.
 
 @@STUDENT What did the tests show, and what will I do next? (after January; with photos)
 

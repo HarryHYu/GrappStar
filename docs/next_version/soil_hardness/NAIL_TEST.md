@@ -1,20 +1,20 @@
-# T7, part 2: how hard is the soil? A rod and a kitchen scale
+# How hard is the soil? A rod and a kitchen scale
 
-**Why:** the drills must push themselves in. This number says if they can. It adds to the dropped rod (test T7 of the test kit). The stick (test T9) says how much the soil holds, this one says if anything gets in. **Time:** about 30 minutes a soil (a guess).
+**Why:** the drills must push themselves in. This number says if they can. **Time:** about 30 minutes a soil (a guess).
 
 ![Sketch](nail_test.png)
 
-**You need:** the 8 mm steel rod of the dropped rod test (about 20 cm long, flat or blunt end), a 4 mm rod or long nail for hard ground, a piece of board with a hole half way through that fits the rod, kitchen scale up to 5 kg, luggage scale, ruler, pen. Weigh scale and board together first: **own weight ______ g**.
+**You need:** a steel rod 8 mm thick, about 20 cm long, flat or blunt end. **None at home?** A long nail about 4 mm thick, point filed flat, does it alone. No nail: a steel knitting needle or tent peg, end filed flat, 3 to 8 mm thick. Rings of tape on it, 30, 60 and 100 mm from the end. Then a piece of board with a hole half way through that fits the rod, kitchen scale up to 5 kg, luggage scale (none: leave step 4 out and write "no pull"), ruler, pen. Weigh scale and board together first: **own weight ______ g**.
 
-**Safety:** nothing under your hand but the scale. Glasses on. Stop at 4.5 kg. Never press where a cable or pipe may lie.
+**Safety:** nothing under your hand but the scale. Glasses on. Stop at 4.5 kg. No cable, no pipe: An adult has opened byda.com.au and shows the spot, 1 m away from any likely line. Glove on the hand that keeps the rod straight, low at the ground. It bends? New nail. 6 to 10 in the morning or after 4, hat, water.
 
 1. Rod upright, board on it, scale on the board, set to zero. The other hand keeps the rod straight.
-2. Press slowly, 1 to 2 cm a second. Read the scale when each ring reaches the ground. It sinks by itself? Write 0.
+2. Press slowly, 1 to 2 cm a second. Read the scale when each ring reaches the ground (a nail that is too short: only 30 and 60 mm). It sinks by itself? Write 0.
 3. Over 4.5 kg with the 8 mm rod: take the 4 mm rod for the whole soil.
 4. At 3 of the 10 spots: hang the luggage scale on the rod and pull it straight out. Read it at 100, 60 and 30 mm. That is only the rubbing.
 5. 10 spots, 20 cm apart, where the dart will be used. A stone or root: write it down, take a new spot. Do it again after rain or after a dry week.
 
-**Reading to hardness:** kg = scale + own weight - rubbing. MPa = kg x 0.195 with an 8 mm rod, kg x 0.78 with a 4 mm rod.
+**Reading to hardness:** kg = scale + own weight - rubbing. MPa = kg x 0.195 with an 8 mm rod, kg x 0.78 with a 4 mm rod. Another rod: kg x 64, divided twice by its thickness in mm, then read it as an 8 mm rod.
 
 **What it means** (kg after that sum, middle of your 10 spots; calculated, not tested)
 
@@ -43,4 +43,4 @@ Between 4 and 6 kg nobody can say. In dry sand use only the reading at 100 mm: u
 | 9 | | | | | |
 | 10 | | | | | |
 
-Type it in like `nail_readings_example.csv` (one line for each depth), then `python predict.py my_readings.csv`.
+**Easiest: send a photo of this form in the chat.** Or type it in like `nail_readings_example.csv` (one line for each depth), then `python predict.py my_readings.csv`.

@@ -91,7 +91,8 @@ OWN = {("deploy_shaft", "n20_deploy"), ("leg_shaft", "n20_leg"), ("inserts", "fr
        ("drill_leg_L_shaft", "drill_leg_L_auger"), ("drill_leg_R_shaft", "drill_leg_R_auger"),
        ("coupler_L", "deploy_shaft"), ("coupler_R", "deploy_shaft"), ("leg_coupler_L", "leg_shaft"), ("leg_coupler_R", "leg_shaft"),
        ("cell_pad_1", "cell_1"), ("cell_pad_2", "cell_2"), ("leg_carrier", "screws"),
-       ("frame", "capacitor"), ("jst_plug", "jst_loop"),                  # round 8: the sockets sit free in their pockets now (checked); the plug's pins in the socket
+       ("frame", "capacitor"), ("jst_plug", "jst_loop"), ("camera", "camera_dummy"),      # round 11: the dummy OR the camera
+                         # round 8: the sockets sit free in their pockets now (checked); the plug's pins in the socket
        ("deck", "cell_pad_1"), ("deck", "cell_pad_2"),                   # round 3: deck 1 rides over the TPU clamps going in (0.3, reported under zones)
        ("drill_lead_L_span", "drill_leg_L_lead"), ("drill_lead_R_span", "drill_leg_R_lead"), ("drill_lead_L_span", "drill_lead_L"), ("drill_lead_R_span", "drill_lead_R"),
        }                                                                   # (the leads' parts meet end to end)
@@ -233,8 +234,15 @@ if A.slides:
         SL.append((pod, fam, [n for n in fixed_all if n not in (cp, "screws")] + [cpl, "deploy_shaft"], (0, s_, 0), 22.0))
     # round 7 (new order): the deploy couplers go in before the lid, the covers and the tail cover, so those must pass them, on and off
     # round 8: the pods too (their leads are pulled in and soldered from above, before the lid); the ON plug is out until the end
-    SL = [(t[0], t[1], [n for n in t[2] if n != "jst_plug"] + (["coupler_L", "coupler_R", "deploy_shaft"] + dep_fams if t[0] in ("hatch", "hatch_fwd", "cover_top", "cover_belly", "tail_plate", "cover_top_leg_at_90") else []), *t[3:]) for t in SL]
-    SL.append(("jst_plug", ["jst_plug"], [n for n in fixed_all if n not in ("jst_plug", "tow_line")] + dep_fams, (1, 0, 0), 12.0))
+    SL = [(t[0], t[1], [n for n in t[2] if n not in ("jst_plug", "on_key")] + (["coupler_L", "coupler_R", "deploy_shaft"] + dep_fams if t[0] in ("hatch", "hatch_fwd", "cover_top", "cover_belly", "tail_plate", "cover_top_leg_at_90") else []), *t[3:]) for t in SL]
+    SL.append(("jst_plug", ["jst_plug"] + [n for n in ("on_key",) if n in PP], [n for n in fixed_all if n not in ("jst_plug", "on_key")] + dep_fams, (1, 0, 0), 14.0))     # round 11: with its key; the line stays tied
+    if "contact_bridge" in PP:                                    # round 11, in this order: spring, bridge with the plate, cell 2, ring and strip, cell 1 (its bay is open from above; the soft bridge gives way)
+        BAY = [n for n in ("frame", "capacitor", "bms_2s", "jst_loop", "jst_charge", "n20_deploy") if n in PP]; PLA = ["contact_bridge", "contacts_rear_plate"]
+        SL += [("contact_spring_in", ["contacts_front_spring"], BAY, (1, 0, 0), 5.0), ("contact_spring_up", ["contacts_front_spring"], BAY, (0, 0, 1), 25.0, (5.0, 0, 0)), ("spring_collar_up", ["spring_collar"], BAY, (0, 0, 1), 25.0),
+               ("contact_bridge_in", PLA, BAY, (-1, 0, 0), 2.0), ("contact_bridge_up", PLA, BAY, (0, 0, 1), 25.0, (-2.0, 0, 0)),
+               ("cell_2_back", ["cell_2", "cell_ring_2"], BAY + PLA + ["spring_collar"], (-1, 0, 0), 6.0), ("cell_2_up", ["cell_2", "cell_ring_2"], BAY + PLA, (0, 0, 1), 25.0, (-6.0, 0, 0)),
+               ("cell_1_up", ["cell_1", "cell_ring_1", "contacts_mid_strip"], BAY + PLA + ["cell_2", "cell_ring_2"], (0, 0, 1), 25.0),
+               ("camera_dummy_out", ["camera_dummy"], ["frame"], (-1, 0, 0), 20.0)]
     SL += [(n, [n], ["frame", "capacitor", "deck", "cell_2", "tow_line"] + [m for m in ("jst_loop", "jst_charge") if m != n], (1, 0, 0), 15.0) for n in ("jst_loop", "jst_charge")]   # in from behind
     MF = {n: to_mf(*FOLD[n]) for n in PP}
     FOLD["righting_leg@90"] = world("righting_leg", leg=90.0); MF["righting_leg@90"] = to_mf(*FOLD["righting_leg@90"])

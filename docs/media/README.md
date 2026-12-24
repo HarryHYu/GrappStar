@@ -40,6 +40,7 @@ The launcher changed a little while the pictures were being made. i_build_launch
 | e_drills.mp4 | The drills swing down and drill in. In reality they turn about 60 times a minute and need 9 to 15 seconds | about 1.5 to 2.5 times faster |
 | f_pull.mp4 | The line goes tight and the launcher pulls itself towards the dart. The far part of the line is drawn thicker | first slow motion, then faster |
 | g_home.mp4 | The drills turn back, the dart lets go and is wound home | faster |
+| a_draw2.mp4 | Second version of a_draw, on the stand-in rover. The motor turns the big gear, the sled with the dart goes back and the springs get long until the hook holds the sled | much faster: 6 seconds in the film, about 45 seconds in the calculation used here, about 60 in the newest one |
 | b_shot2.mp4 | Second version of b_shot: the catch lets go and the dart leaves the launcher on the stand-in rover | about 35 times slower |
 | f_pull2.mp4 | Second version of f_pull, with the launcher on a stand-in rover. The line goes tight, then the launcher winds it in and the rover rolls 42 cm towards the dart, at about 11 cm a second. The winch is calculated to pull at only about 5. The ground is flat here | first slow motion, then about twice as fast as calculated |
 | g_home2.mp4 | Second version of g_home, seen from beside the rover: the drills turn back, the dart lets go and the winch pulls it home | faster |
@@ -59,7 +60,7 @@ The launcher changed a little while the pictures were being made. i_build_launch
 | loop_shot.mp4, loop_shot_small.mp4 | The shot and the flight as a loop; the end fades into the start. Only there if it was made | as in b_shot and c_flight |
 | turn_dart.mp4, turn_launcher.mp4 | One full turn, for a loop | |
 
-The lists in `src/cut15.py`, `src/cut60.py` and `src/loop.py` are already those of the coming second cut, made of the films with a 2 and g_home3. The finished cut15, cut60 and loop_shot of 23 December, evening, are still the first cut, made of the films without a 2.
+The lists in `src/cut15.py` and `src/cut60.py` are already those of the next cut, made only of the films with a 2 and g_home3; in cut15 the landing comes in three short pieces. As long as a_draw2, d_righting2 or e_drills2 is not finished, both scripts stop without changing anything, and the finished cut15 and cut60 are still made with a_draw, d_righting and e_drills. `src/loop.py` too takes the films with a 2; the finished loop_shot of 23 December is still made of b_shot and c_flight.
 
 In the newer versions (names with a 2 or a 3) the line is orange and drawn thicker than it is, so that you can see it against the sky at any distance. The real line is 1 mm thick. The trees, the soil and the wheel tracks are made up.
 

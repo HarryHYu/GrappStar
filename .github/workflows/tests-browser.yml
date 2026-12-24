@@ -1,4 +1,4 @@
-# The test kit's page and the practice page in a real browser. Starts when a file in the folders below changes. See tests.yml.
+# The test kit's page, the practice page and the morning page in a real browser, and all phone pages: how soon they work, and the 3D pages by finger. Starts when a file in the folders below changes. See tests.yml.
 name: Tests in a browser
 
 on:
@@ -8,12 +8,36 @@ on:
     paths:
       - testkit/**
       - docs/learn/**
+      - docs/next_version/anchor_tests/results/**
+      - docs/build/today_page/**
+      - docs/build/fix_it/**
+      - docs/build/wire_guide_launcher.html
+      - docs/report/rough_cut/shots.html
+      - base/print_sets/BUILD_IN_3D.html
+      - kedge/pub39/**
+      - site/*.html
+      - site/app/**
+      - site/css/**
+      - scripts/phone_budget_test.js
+      - scripts/touch_3d_test.js
       - base/out/d51/physics/**
       - .github/workflows/tests-browser.yml
   pull_request:
     paths:
       - testkit/**
       - docs/learn/**
+      - docs/next_version/anchor_tests/results/**
+      - docs/build/today_page/**
+      - docs/build/fix_it/**
+      - docs/build/wire_guide_launcher.html
+      - docs/report/rough_cut/shots.html
+      - base/print_sets/BUILD_IN_3D.html
+      - kedge/pub39/**
+      - site/*.html
+      - site/app/**
+      - site/css/**
+      - scripts/phone_budget_test.js
+      - scripts/touch_3d_test.js
       - base/out/d51/physics/**
       - .github/workflows/tests-browser.yml
 
@@ -41,7 +65,9 @@ jobs:
         with:
           sparse-checkout: |
             base/out/d51/physics
+            docs/build/today_page
             docs/learn
+            docs/next_version/anchor_tests/results
             testkit
           persist-credentials: false
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
@@ -62,5 +88,45 @@ jobs:
       - run: node testkit/tests/small_tests_test.js
       - run: node testkit/tests/kill_test.js
         if: ${{ !cancelled() }}
+      - run: node docs/next_version/anchor_tests/results/kill_test.js
+        if: ${{ !cancelled() }}
       - run: node docs/learn/practice/browser_test.js
+        if: ${{ !cancelled() }}
+      - run: node docs/build/today_page/test_page.js      # the student's morning page, about 25 s
+        if: ${{ !cancelled() }}
+
+  phone:
+    name: Phone pages, first button within 5 seconds, 3D pages by finger
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          sparse-checkout-cone-mode: false      # single files: the folders round them are big
+          sparse-checkout: |
+            /scripts/phone_budget_test.js
+            /scripts/touch_3d_test.js
+            /base/print_sets/BUILD_IN_3D.html
+            /base/tools/web/
+            /docs/build/fix_it/fix_it.html
+            /docs/build/today_page/today.html
+            /docs/build/wire_guide_launcher.html
+            /docs/learn/judges/
+            /docs/learn/practice/
+            /docs/next_version/anchor_tests/results/
+            /docs/report/rough_cut/shots.html
+            /kedge/pub39/
+            /site/
+            /testkit/enter.html
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "22"
+      - name: A browser without a window
+        run: |
+          npm install --no-save --no-audit --no-fund --prefix "$RUNNER_TEMP/browser" "$PLAYWRIGHT"
+          "$RUNNER_TEMP/browser/node_modules/.bin/playwright" install --with-deps --only-shell chromium
+          echo "NODE_PATH=$RUNNER_TEMP/browser/node_modules" >> "$GITHUB_ENV"
+      - run: node scripts/phone_budget_test.js        # about 1 minute, simulated: slow phone, slow line
+      - run: node scripts/touch_3d_test.js            # about 1 minute
         if: ${{ !cancelled() }}

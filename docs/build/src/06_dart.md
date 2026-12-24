@@ -2,9 +2,9 @@
 
 The dart is the KEDGE v37. It is built from three documents:
 
-- **KEDGE v37 run sheet** (`kedge/pack_v38/KEDGE_round10_run_sheet.pdf`, a separate PDF: print it alongside this guide): the fit
-  coupon, printing, every assembly step in order, taking it apart, the wire cut list, first power-up, motor direction
-  test.
+- **The run sheet** (`kedge/pack_v38/KEDGE_round10_run_sheet.pdf`, a separate PDF: print it alongside this guide): printing, every assembly step
+  in order, taking it apart, the wire cut list, first power-up, motor direction test. It is the newest one and the steps here have its numbers. The plastic dart that is
+  printed already is the version before: what is different on it stands in `ELECTRONICS_BUILD.pdf` section 4.0 ("which body do you have?").
 - **`docs/build/ELECTRONICS_BUILD.md`** (also as PDF): soldering skills, the pad to pad wiring table, a meter check
   after every group of wires, flashing, first power-on, bench tests with pass numbers, charging, troubleshooting. Its
   section 4 is the dart.
@@ -14,9 +14,10 @@ LEFT is your left when the dart's NOSE POINTS AT YOU. "Seen from the LEFT" means
 
 ## Order of work
 
-1. Print the two fit test files (`1_dart_fit_test_PLA`, `1_dart_fit_test_soft_pieces_TPU`) and find your notch numbers (the fit test sheet, short form in run sheet section 0). The motor gauge
-   first: it says whether the two right-angle motors fit. The same print also has the small tools, among them the two tray racks for soldering.
-2. The test build in PLA (`3_dart_test_build_PLA`, everything hard on one plate, and `3_dart_soft_parts_TPU`): put the whole dart together once without electronics.
+1. The test build in PLA (`3_dart_test_build_PLA`, everything hard on one plate, printed already, and `3_dart_soft_parts_TPU`): put the whole dart together once without electronics and
+   take the three photos of the dart evening ([the sheet](../dart_one_evening/DART_ONE_EVENING.pdf)), one word with each: tight, good or loose. No measuring: only if a photo is not enough you are asked for one of the five sizes at a time. This plastic body gets only its two small motors and **never a battery cell**. Steps 3 to 9 are for the next body.
+2. Parts do not fit? Only then print the two fit test files (`1_dart_fit_test_PLA`, `1_dart_fit_test_soft_pieces_TPU`) and find your notch numbers (the fit test sheet, short form in run sheet section 0). The motor
+   gauge first: it says whether the two right-angle motors fit.
 3. Flash the bare XIAO (section 8.2 of this guide), set the MP1584 to 5.04 V, prepare the motors (electronics guide, steps D1 to D5).
 4. The frame: brass inserts (run sheet section 3), then the battery contacts with their wires and the battery board, both right-angle motors, sockets and capacitor
    (its steps 4.1 to 4.5, electronics guide step D6). **No battery cells yet.**
@@ -33,13 +34,25 @@ Power loop plug OUT before any wire moves, before USB goes in, and whenever the 
 
 ## Dart wiring (pin map)
 
-@include firmware/dart/WIRING.md
+@include firmware/dart/WIRING.md without Why these pins (for whoever changes them)
 
-@image docs/build/electronics/dart_v37.png Dart wiring (numbers match the cut list). To zoom in, open docs/build/electronics/dart_v37.svg on a screen.
+The wiring in five parts (the numbers match the cut list). The whole drawing on one sheet, to zoom in on a screen: `docs/build/electronics/dart_v37.svg`.
+
+@image docs/build/electronics/dart_v37_a.png Part A: cells, battery board and the two white sockets
+
+@image docs/build/electronics/dart_v37_b.png Part B: motor supply and grounds
+
+@image docs/build/electronics/dart_v37_c.png Part C: 5 volts and video
+
+@image docs/build/electronics/dart_v37_d.png Part D: 3.3 volts and the two sensors
+
+@image docs/build/electronics/dart_v37_e.png Part E: orders to the motor drivers, and the motors
 
 ### Dart wire cut list
 
-@csv kedge/pack_v38/wire_cut_list.csv
+Which way each wire runs inside the dart: the run sheet and the 3D wire guide show it.
+
+@csv kedge/pack_v38/wire_cut_list.csv without route
 
 ## Dart bench tests
 

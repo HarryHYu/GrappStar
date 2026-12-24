@@ -1,8 +1,8 @@
-# Two small papers that need no launcher
+# Two small papers that need no launcher, and a short first step
 
 **Nothing here has been measured.** These are frames for two real papers: question, sources, plan, program and text, with red gaps where numbers are missing. Both follow the order of the big report: the question, who gets stuck, what others measured, our sums and where they were wrong, the test planned. Most of it was written by an AI helper. Read "The hard truth first" in VENUES.md before you use a sentence of it.
 
-**Which one first? The cart.** The report (section 11) puts the wheel test before all pulls on anchors, because it decides if a light anchor can help at all. It is 32 pulls and two prints.
+**Which one first? The cart.** The report (section 11) puts the wheel test before all pulls on anchors, because it decides if a light anchor can help at all. It is 28 pulls and two prints.
 
 | The cart: how hard must you pull it out of dry sand, wheels locked and free? | |
 |---|---|
@@ -10,6 +10,13 @@
 | cart_paper/cart_paper.pdf | the empty paper, 3 pages (`cart_paper.tex`, `make_cart_paper.sh`) |
 | cart_paper/cart.py | the power sum, the empty table for your pulls, all figures. `test_cart.py` checks it |
 | cart_paper/pretend/ | invented pulls and their figures, every one marked PRETEND. They only show that the program works. Nothing of them is in the paper |
+
+| RULES_CHECKED.md | how often each yes / no rule of the first weeks fools us, and three to mend |
+|---|---|
+
+| The garden pulls: the short first step of the pins, with the two mornings of the garden day | |
+|---|---|
+| **garden_pulls/garden_pulls.pdf** | registered plan and empty paper in one, 4 pages: 36 pulls of three pieces, and 24 more only if they do not decide. Can be finished first. Start with garden_pulls/README.md |
 
 | The pins: does a printed screw hold like a full peg or like its core? | |
 |---|---|

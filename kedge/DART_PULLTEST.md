@@ -69,7 +69,7 @@ much. After five pulls with the stick and five with the dart in the same soil yo
 
 - Luggage scale, 0 to 50 kg (reads in kg: N = kg x 9.8). A phone to film the scale and the dart.
 - The same Dyneema line the rover uses, a 2 m piece, tied round the printed post inside the tail as on the run sheet (steps 4.18, 4.19).
-- The line pull test at the end of run sheet section 9 done first (40 N on a PLA frame, 150 N on PPA-CF). On a PLA frame stop test 2 at 4 kg.
+- The line pull test at the end of run sheet section 9 done first (40 N on a PLA frame, 80 N on PPA-CF; not 150 N any more: the winch stalls at about 75 N, and 150 N could start a crack you do not see, up to 24 MPa across the layers with 20 allowed, calculated). On a PLA frame stop test 2 at 4 kg.
 - A tent peg or a stake to tie the far end of a guide line to, a tape measure, gloves.
 - The dart charged, the pods and leg fitted, WiFi on (the web page shows its pitch, the "b" key on Serial too).
 
@@ -79,6 +79,7 @@ much. After five pulls with the stick and five with the dart in the same soil yo
 2. Lay the dart on its belly, pull the power loop plug in, run the auto sequence from the web page (or keys 1 then 3:
    pods down, drills in; pull the line gently as in test 1c if that worked better) until both drills stop. Check that both augers
    are in about 40 mm.
+2b. **Does the tail point to the pull, within about 20 degrees?** A rope 30 degrees to the side leaves only 57 to 65 % of the hold (calculated, docs/review/attack_dart). Write the angle down with every pull.
 2a. **Look at both arms from the side: are they all the way down, resting on their printed stops?** If the web page said that the
    drills stopped early, or the arms look half way, do not pull harder than 0.5 kg. Then the pull lands on the small gear of the
    arm motor and can break it, and the dart cannot let go any more. Fold it up and try a softer or wetter spot.
@@ -90,7 +91,7 @@ much. After five pulls with the stick and five with the dart in the same soil yo
 
 4. Start the phone video. Pull slowly and steadily, so the reading climbs about 5 N (0.5 kg) a second. Do not jerk.
 5. Watch the dart's nose. Stop at the first of these and note the scale reading (most scales hold the peak):
-   - the dart slides back (the tail moves toward you), or
+   - the dart slides back (the tail moves toward you). **It may slide 3 to 5 cm once, with one small jerk, before it holds** (simulated): note the scale, then go on pulling. Slides on, or slides a second time: stop, or
    - the nose lifts more than about 15 degrees (the web page pitch, or by eye: the nose clearly off the ground), or
    - the scale reaches 8 kg (about 80 N; 4 kg on a PLA frame): stop there, that is past the stops' design load (75 N).
 6. Pull the line slack. Look at the pods: both should still be at their deploy stops, the caps tight, nothing cracked.

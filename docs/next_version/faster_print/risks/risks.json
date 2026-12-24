@@ -1,0 +1,3481 @@
+[
+ {
+  "tag": "1a",
+  "file": "01a_garden_first_three.3mf",
+  "minutes": 172,
+  "settings": {
+   "curr_bed_type": "Textured PEI Plate",
+   "filament_settings_id": [
+    "Generic PLA @BBL X2D 0.4 nozzle"
+   ],
+   "filament_type": [
+    "PLA"
+   ],
+   "filament_colour": [
+    "#D9D9D9"
+   ],
+   "filament_map": [
+    "1"
+   ],
+   "filament_map_mode": "Manual",
+   "nozzle_diameter": [
+    "0.4",
+    "0.4"
+   ],
+   "extruder_nozzle_volume_type": [
+    "Standard",
+    "Standard"
+   ],
+   "nozzle_volume_type": [
+    "Standard",
+    "Standard"
+   ],
+   "default_nozzle_volume_type": [
+    "Standard",
+    "Standard"
+   ],
+   "print_extruder_id": [
+    "1",
+    "1",
+    "1",
+    "2",
+    "2",
+    "2"
+   ],
+   "printer_extruder_id": [
+    "1",
+    "1",
+    "1",
+    "2",
+    "2",
+    "2"
+   ],
+   "printer_extruder_variant": [
+    "Direct Drive Standard",
+    "Direct Drive High Flow",
+    "Direct Drive E3D High Flow",
+    "Bowden Standard",
+    "Bowden High Flow",
+    "Bowden E3D High Flow"
+   ],
+   "nozzle_temperature_initial_layer": [
+    "220",
+    "220",
+    "220",
+    "220",
+    "220",
+    "220"
+   ],
+   "nozzle_temperature": [
+    "220",
+    "220",
+    "220",
+    "220",
+    "220",
+    "220"
+   ],
+   "textured_plate_temp_initial_layer": [
+    "55"
+   ],
+   "textured_plate_temp": [
+    "55"
+   ],
+   "hot_plate_temp": [
+    "55"
+   ],
+   "cool_plate_temp": [
+    "35"
+   ],
+   "supertack_plate_temp": [
+    "45"
+   ],
+   "eng_plate_temp": [
+    "55"
+   ],
+   "chamber_temperatures": [
+    "0"
+   ],
+   "enable_prime_tower": "1",
+   "initial_layer_print_height": "0.2",
+   "initial_layer_speed": [
+    "50",
+    "50",
+    "50",
+    "50",
+    "50",
+    "50"
+   ],
+   "seam_position": "aligned",
+   "temperature_vitrification": [
+    "45"
+   ],
+   "slow_down_layer_time": [
+    "8"
+   ],
+   "auxiliary_fan": "1",
+   "brim_object_gap": "0.1"
+  },
+  "parts": {
+   "thick_stick": {
+    "high": 101.5,
+    "foot_mm2": 347.8,
+    "narrow": 22.2,
+    "brim": 8.0,
+    "hold_N": 5.39,
+    "hold_without_brim_N": 1.0,
+    "top_moves_mm": 0.04,
+    "neck_mm2": 214.0
+   },
+   "long_screw": {
+    "high": 101.5,
+    "foot_mm2": 384.2,
+    "narrow": 23.2,
+    "brim": 8.0,
+    "hold_N": 5.82,
+    "hold_without_brim_N": 1.15,
+    "top_moves_mm": 0.07,
+    "neck_mm2": 138.4
+   },
+   "middle_stick": {
+    "high": 101.5,
+    "foot_mm2": 204.2,
+    "narrow": 17.2,
+    "brim": 8.0,
+    "hold_N": 3.54,
+    "hold_without_brim_N": 0.46,
+    "top_moves_mm": 0.13,
+    "neck_mm2": 99.6
+   }
+  },
+  "extruders": [
+   "1"
+  ],
+  "plate": {
+   "plater_id": "1",
+   "plater_name": "",
+   "locked": "false",
+   "filament_map_mode": "Manual",
+   "filament_maps": "1",
+   "gcode_file": "",
+   "thumbnail_file": "Metadata/plate_1.png"
+  }
+ },
+ {
+  "tag": "1b",
+  "file": "01b_garden_other_six.3mf",
+  "minutes": 178,
+  "settings": {
+   "curr_bed_type": "Textured PEI Plate",
+   "filament_settings_id": [
+    "Generic PLA @BBL X2D 0.4 nozzle"
+   ],
+   "filament_type": [
+    "PLA"
+   ],
+   "filament_colour": [
+    "#D9D9D9"
+   ],
+   "filament_map": [
+    "1"
+   ],
+   "filament_map_mode": "Manual",
+   "nozzle_diameter": [
+    "0.4",
+    "0.4"
+   ],
+   "extruder_nozzle_volume_type": [
+    "Standard",
+    "Standard"
+   ],
+   "nozzle_volume_type": [
+    "Standard",
+    "Standard"
+   ],
+   "default_nozzle_volume_type": [
+    "Standard",
+    "Standard"
+   ],
+   "print_extruder_id": [
+    "1",
+    "1",
+    "1",
+    "2",
+    "2",
+    "2"
+   ],
+   "printer_extruder_id": [
+    "1",
+    "1",
+    "1",
+    "2",
+    "2",
+    "2"
+   ],
+   "printer_extruder_variant": [
+    "Direct Drive Standard",
+    "Direct Drive High Flow",
+    "Direct Drive E3D High Flow",
+    "Bowden Standard",
+    "Bowden High Flow",
+    "Bowden E3D High Flow"
+   ],
+   "nozzle_temperature_initial_layer": [
+    "220",
+    "220",
+    "220",
+    "220",
+    "220",
+    "220"
+   ],
+   "nozzle_temperature": [
+    "220",
+    "220",
+    "220",
+    "220",
+    "220",
+    "220"
+   ],
+   "textured_plate_temp_initial_layer": [
+    "55"
+   ],
+   "textured_plate_temp": [
+    "55"
+   ],
+   "hot_plate_temp": [
+    "55"
+   ],
+   "cool_plate_temp": [
+    "35"
+   ],
+   "supertack_plate_temp": [
+    "45"
+   ],
+   "eng_plate_temp": [
+    "55"
+   ],
+   "chamber_temperatures": [
+    "0"
+   ],
+   "enable_prime_tower": "1",
+   "initial_layer_print_height": "0.2",
+   "initial_layer_speed": [
+    "50",
+    "50",
+    "50",
+    "50",
+    "50",
+    "50"
+   ],
+   "seam_position": "aligned",
+   "temperature_vitrification": [
+    "45"
+   ],
+   "slow_down_layer_time": [
+    "8"
+   ],
+   "auxiliary_fan": "1",
+   "brim_object_gap": "0.1"
+  },
+  "parts": {
+   "wide_screw": {
+    "high": 76.5,
+    "foot_mm2": 383.4,
+    "narrow": 23.2,
+    "brim": 8.0,
+    "hold_N": 7.72,
+    "hold_without_brim_N": 1.54,
+    "top_moves_mm": 0.03,
+    "neck_mm2": 102.4
+   },
+   "thin_stick": {
+    "high": 86.2,
+    "foot_mm2": 138.3,
+    "narrow": 14.2,
+    "brim": 8.0,
+    "hold_N": 3.13,
+    "hold_without_brim_N": 0.3,
+    "top_moves_mm": 0.26,
+    "neck_mm2": 51.1
+   },
+   "dart_drill": {
+    "high": 86.2,
+    "foot_mm2": 256.6,
+    "narrow": 19.2,
+    "brim": 8.0,
+    "hold_N": 4.96,
+    "hold_without_brim_N": 0.72,
+    "top_moves_mm": 0.61,
+    "neck_mm2": 27.7
+   },
+   "plate": {
+    "high": 4.0,
+    "foot_mm2": 1929.9,
+    "narrow": 44.7,
+    "brim": 8.0,
+    "hold_N": 686.01,
+    "hold_without_brim_N": 263.93,
+    "top_moves_mm": 0,
+    "neck_mm2": 1929.9
+   },
+   "flat_plough": {
+    "high": 43.0,
+    "foot_mm2": 1961.1,
+    "narrow": 40.0,
+    "brim": 8.0,
+    "hold_N": 58.65,
+    "hold_without_brim_N": 22.23,
+    "top_moves_mm": 0.06,
+    "neck_mm2": 72.9
+   },
+   "folded_plough": {
+    "high": 70.0,
+    "foot_mm2": 1461.3,
+    "narrow": 33.0,
+    "brim": 8.0,
+    "hold_N": 22.13,
+    "hold_without_brim_N": 7.08,
+    "top_moves_mm": 0.07,
+    "neck_mm2": 108.6
+   }
+  },
+  "extruders": [
+   "1"
+  ],
+  "plate": {
+   "plater_id": "1",
+   "plater_name": "",
+   "locked": "false",
+   "filament_map_mode": "Manual",
+   "filament_maps": "1",
+   "gcode_file": "",
+   "thumbnail_file": "Metadata/plate_1.png"
+  }
+ },
+ {
+  "tag": "2",
+  "file": "02_small_screw_and_key.3mf",
+  "minutes": 46,
+  "settings": {
+   "curr_bed_type": "Textured PEI Plate",
+   "filament_settings_id": [
+    "Generic PLA @BBL X2D 0.4 nozzle"
+   ],
+   "filament_type": [
+    "PLA"
+   ],
+   "filament_colour": [
+    "#D9D9D9"
+   ],
+   "filament_map": [
+    "1"
+   ],
+   "filament_map_mode": "Manual",
+   "nozzle_diameter": [
+    "0.4",
+    "0.4"
+   ],
+   "extruder_nozzle_volume_type": [
+    "Standard",
+    "Standard"
+   ],
+   "nozzle_volume_type": [
+    "Standard",
+    "Standard"
+   ],
+   "default_nozzle_volume_type": [
+    "Standard",
+    "Standard"
+   ],
+   "print_extruder_id": [
+    "1",
+    "1",
+    "1",
+    "2",
+    "2",
+    "2"
+   ],
+   "printer_extruder_id": [
+    "1",
+    "1",
+    "1",
+    "2",
+    "2",
+    "2"
+   ],
+   "printer_extruder_variant": [
+    "Direct Drive Standard",
+    "Direct Drive High Flow",
+    "Direct Drive E3D High Flow",
+    "Bowden Standard",
+    "Bowden High Flow",
+    "Bowden E3D High Flow"
+   ],
+   "nozzle_temperature_initial_layer": [
+    "220",
+    "220",
+    "220",
+    "220",
+    "220",
+    "220"
+   ],
+   "nozzle_temperature": [
+    "220",
+    "220",
+    "220",
+    "220",
+    "220",
+    "220"
+   ],
+   "textured_plate_temp_initial_layer": [
+    "55"
+   ],
+   "textured_plate_temp": [
+    "55"
+   ],
+   "hot_plate_temp": [
+    "55"
+   ],
+   "cool_plate_temp": [
+    "35"
+   ],
+   "supertack_plate_temp": [
+    "45"
+   ],
+   "eng_plate_temp": [
+    "55"
+   ],
+   "chamber_temperatures": [
+    "0"
+   ],
+   "enable_prime_tower": "1",
+   "initial_layer_print_height": "0.2",
+   "initial_layer_speed": [
+    "50",
+    "50",
+    "50",
+    "50",
+    "50",
+    "50"
+   ],
+   "seam_position": "aligned",
+   "temperature_vitrification": [
+    "45"
+   ],
+   "slow_down_layer_time": [
+    "8"
+   ],
+   "auxiliary_fan": "1",
+   "brim_object_gap": "0.1"
+  },
+  "parts": {
+   "red_screw": {
+    "high": 10.7,
+    "foot_mm2": 751.6,
+    "narrow": 13.0,
+    "brim": 5.0,
+    "hold_N": 51.06,
+    "hold_without_brim_N": 5.21,
+    "top_moves_mm": 0,
+    "neck_mm2": 54.6
+   },
+   "hand_key": {
+    "high": 14.0,
+    "foot_mm2": 1035.4,
+    "narrow": 21.0,
+    "brim": 5.0,
+    "hold_N": 46.37,
+    "hold_without_brim_N": 11.77,
+    "top_moves_mm": 0,
+    "neck_mm2": 401.8
+   }
+  },
+  "extruders": [
+   "1"
+  ],
+  "plate": {
+   "plater_id": "1",
+   "plater_name": "",
+   "locked": "false",
+   "filament_map_mode": "Manual",
+   "filament_maps": "1",
+   "thumbnail_file": "Metadata/plate_1.png"
+  }
+ },
+ {
+  "tag": "3",
+  "file": "03_white_card.3mf",
+  "minutes": 56,
+  "settings": {
+   "curr_bed_type": "Textured PEI Plate",
+   "filament_settings_id": [
+    "Generic PLA @BBL X2D 0.4 nozzle"
+   ],
+   "filament_type": [
+    "PLA"
+   ],
+   "filament_colour": [
+    "#D9D9D9"
+   ],
+   "filament_map": [
+    "1"
+   ],
+   "filament_map_mode": "Manual",
+   "nozzle_diameter": [
+    "0.4",
+    "0.4"
+   ],
+   "extruder_nozzle_volume_type": [
+    "Standard",
+    "Standard"
+   ],
+   "nozzle_volume_type": [
+    "Standard",
+    "Standard"
+   ],
+   "default_nozzle_volume_type": [
+    "Standard",
+    "Standard"
+   ],
+   "print_extruder_id": [
+    "1",
+    "1",
+    "1",
+    "2",
+    "2",
+    "2"
+   ],
+   "printer_extruder_id": [
+    "1",
+    "1",
+    "1",
+    "2",
+    "2",
+    "2"
+   ],
+   "printer_extruder_variant": [
+    "Direct Drive Standard",
+    "Direct Drive High Flow",
+    "Direct Drive E3D High Flow",
+    "Bowden Standard",
+    "Bowden High Flow",
+    "Bowden E3D High Flow"
+   ],
+   "nozzle_temperature_initial_layer": [
+    "220",
+    "220",
+    "220",
+    "220",
+    "220",
+    "220"
+   ],
+   "nozzle_temperature": [
+    "220",
+    "220",
+    "220",
+    "220",
+    "220",
+    "220"
+   ],
+   "textured_plate_temp_initial_layer": [
+    "55"
+   ],
+   "textured_plate_temp": [
+    "55"
+   ],
+   "hot_plate_temp": [
+    "55"
+   ],
+   "cool_plate_temp": [
+    "35"
+   ],
+   "supertack_plate_temp": [
+    "45"
+   ],
+   "eng_plate_temp": [
+    "55"
+   ],
+   "chamber_temperatures": [
+    "0"
+   ],
+   "enable_prime_tower": "1",
+   "initial_layer_print_height": "0.2",
+   "initial_layer_speed": [
+    "50",
+    "50",
+    "50",
+    "50",
+    "50",
+    "50"
+   ],
+   "seam_position": "aligned",
+   "temperature_vitrification": [
+    "45"
+   ],
+   "slow_down_layer_time": [
+    "8"
+   ],
+   "auxiliary_fan": "1",
+   "brim_object_gap": "0.1"
+  },
+  "parts": {
+   "measuring_card": {
+    "high": 1.2,
+    "foot_mm2": 15731.7,
+    "narrow": 199.0,
+    "brim": 0,
+    "hold_N": 34684.39,
+    "hold_without_brim_N": 34684.39,
+    "top_moves_mm": 0,
+    "neck_mm2": 15731.7
+   }
+  },
+  "extruders": [
+   "1"
+  ],
+  "plate": {
+   "plater_id": "1",
+   "plater_name": "",
+   "locked": "false",
+   "filament_map_mode": "Manual",
+   "filament_maps": "1",
+   "gcode_file": "",
+   "thumbnail_file": "Metadata/plate_1.png"
+  }
+ },
+ {
+  "tag": "4",
+  "file": "04_wheels_and_scoops.3mf",
+  "minutes": 205,
+  "settings": {
+   "curr_bed_type": "Textured PEI Plate",
+   "filament_settings_id": [
+    "Generic PLA @BBL X2D 0.4 nozzle"
+   ],
+   "filament_type": [
+    "PLA"
+   ],
+   "filament_colour": [
+    "#D9D9D9"
+   ],
+   "filament_map": [
+    "1"
+   ],
+   "filament_map_mode": "Manual",
+   "nozzle_diameter": [
+    "0.4",
+    "0.4"
+   ],
+   "extruder_nozzle_volume_type": [
+    "Standard",
+    "Standard"
+   ],
+   "nozzle_volume_type": [
+    "Standard",
+    "Standard"
+   ],
+   "default_nozzle_volume_type": [
+    "Standard",
+    "Standard"
+   ],
+   "print_extruder_id": [
+    "1",
+    "1",
+    "1",
+    "2",
+    "2",
+    "2"
+   ],
+   "printer_extruder_id": [
+    "1",
+    "1",
+    "1",
+    "2",
+    "2",
+    "2"
+   ],
+   "printer_extruder_variant": [
+    "Direct Drive Standard",
+    "Direct Drive High Flow",
+    "Direct Drive E3D High Flow",
+    "Bowden Standard",
+    "Bowden High Flow",
+    "Bowden E3D High Flow"
+   ],
+   "nozzle_temperature_initial_layer": [
+    "220",
+    "220",
+    "220",
+    "220",
+    "220",
+    "220"
+   ],
+   "nozzle_temperature": [
+    "220",
+    "220",
+    "220",
+    "220",
+    "220",
+    "220"
+   ],
+   "textured_plate_temp_initial_layer": [
+    "55"
+   ],
+   "textured_plate_temp": [
+    "55"
+   ],
+   "hot_plate_temp": [
+    "55"
+   ],
+   "cool_plate_temp": [
+    "35"
+   ],
+   "supertack_plate_temp": [
+    "45"
+   ],
+   "eng_plate_temp": [
+    "55"
+   ],
+   "chamber_temperatures": [
+    "0"
+   ],
+   "enable_prime_tower": "1",
+   "initial_layer_print_height": "0.2",
+   "initial_layer_speed": [
+    "50",
+    "50",
+    "50",
+    "50",
+    "50",
+    "50"
+   ],
+   "seam_position": "aligned",
+   "temperature_vitrification": [
+    "45"
+   ],
+   "slow_down_layer_time": [
+    "8"
+   ],
+   "auxiliary_fan": "1",
+   "brim_object_gap": "0.1"
+  },
+  "parts": {
+   "scoop": {
+    "high": 70.9,
+    "foot_mm2": 139.4,
+    "narrow": 6.4,
+    "brim": 8.0,
+    "hold_N": 4.24,
+    "hold_without_brim_N": 0.07,
+    "top_moves_mm": 0.89,
+    "neck_mm2": 12.8
+   },
+   "small_scoop": {
+    "high": 51.1,
+    "foot_mm2": 82.1,
+    "narrow": 4.8,
+    "brim": 8.0,
+    "hold_N": 4.45,
+    "hold_without_brim_N": 0.05,
+    "top_moves_mm": 1.06,
+    "neck_mm2": 6.8
+   },
+   "flat_scoop": {
+    "high": 66.7,
+    "foot_mm2": 139.9,
+    "narrow": 6.5,
+    "brim": 8.0,
+    "hold_N": 4.5,
+    "hold_without_brim_N": 0.08,
+    "top_moves_mm": 0.58,
+    "neck_mm2": 13.2
+   },
+   "plough": {
+    "high": 80.1,
+    "foot_mm2": 96.2,
+    "narrow": 27.6,
+    "brim": 8.0,
+    "hold_N": 7.2,
+    "hold_without_brim_N": 0.22,
+    "top_moves_mm": 0.28,
+    "neck_mm2": 38.5
+   },
+   "plate": {
+    "high": 3.0,
+    "foot_mm2": 996.9,
+    "narrow": 25.0,
+    "brim": 0,
+    "hold_N": 110.3,
+    "hold_without_brim_N": 110.3,
+    "top_moves_mm": 0,
+    "neck_mm2": 996.9
+   },
+   "block": {
+    "high": 6.0,
+    "foot_mm2": 1936.0,
+    "narrow": 44.0,
+    "brim": 0,
+    "hold_N": 167.32,
+    "hold_without_brim_N": 167.32,
+    "top_moves_mm": 0,
+    "neck_mm2": 268.6
+   },
+   "guide": {
+    "high": 14.0,
+    "foot_mm2": 295.2,
+    "narrow": 18.0,
+    "brim": 0,
+    "hold_N": 4.52,
+    "hold_without_brim_N": 4.52,
+    "top_moves_mm": 0,
+    "neck_mm2": 295.2
+   },
+   "cart_frame": {
+    "high": 21.5,
+    "foot_mm2": 5720.0,
+    "narrow": 44.0,
+    "brim": 0,
+    "hold_N": 160.61,
+    "hold_without_brim_N": 160.61,
+    "top_moves_mm": 0,
+    "neck_mm2": 152.1
+   },
+   "cart_wheel_1": {
+    "high": 18.0,
+    "foot_mm2": 1167.9,
+    "narrow": 39.8,
+    "brim": 0,
+    "hold_N": 30.9,
+    "hold_without_brim_N": 30.9,
+    "top_moves_mm": 0,
+    "neck_mm2": 1136.5
+   },
+   "cart_wheel_2": {
+    "high": 18.0,
+    "foot_mm2": 1167.9,
+    "narrow": 39.8,
+    "brim": 0,
+    "hold_N": 30.9,
+    "hold_without_brim_N": 30.9,
+    "top_moves_mm": 0,
+    "neck_mm2": 1136.5
+   },
+   "cart_wheel_3": {
+    "high": 18.0,
+    "foot_mm2": 1167.9,
+    "narrow": 39.8,
+    "brim": 0,
+    "hold_N": 30.9,
+    "hold_without_brim_N": 30.9,
+    "top_moves_mm": 0,
+    "neck_mm2": 1136.5
+   },
+   "cart_wheel_4": {
+    "high": 18.0,
+    "foot_mm2": 1167.9,
+    "narrow": 39.8,
+    "brim": 0,
+    "hold_N": 30.9,
+    "hold_without_brim_N": 30.9,
+    "top_moves_mm": 0,
+    "neck_mm2": 1136.5
+   }
+  },
+  "extruders": [
+   "1"
+  ],
+  "plate": {
+   "plater_id": "1",
+   "plater_name": "",
+   "locked": "false",
+   "filament_map_mode": "Manual",
+   "filament_maps": "1",
+   "gcode_file": "",
+   "thumbnail_file": "Metadata/plate_1.png"
+  }
+ },
+ {
+  "tag": "5",
+  "file": "05_drill_guide.3mf",
+  "minutes": 86,
+  "settings": {
+   "curr_bed_type": "Textured PEI Plate",
+   "filament_settings_id": [
+    "Generic PLA @BBL X2D 0.4 nozzle"
+   ],
+   "filament_type": [
+    "PLA"
+   ],
+   "filament_colour": [
+    "#D9D9D9"
+   ],
+   "filament_map": [
+    "1"
+   ],
+   "filament_map_mode": "Manual",
+   "nozzle_diameter": [
+    "0.4",
+    "0.4"
+   ],
+   "extruder_nozzle_volume_type": [
+    "Standard",
+    "Standard"
+   ],
+   "nozzle_volume_type": [
+    "Standard",
+    "Standard"
+   ],
+   "default_nozzle_volume_type": [
+    "Standard",
+    "Standard"
+   ],
+   "print_extruder_id": [
+    "1",
+    "1",
+    "1",
+    "2",
+    "2",
+    "2"
+   ],
+   "printer_extruder_id": [
+    "1",
+    "1",
+    "1",
+    "2",
+    "2",
+    "2"
+   ],
+   "printer_extruder_variant": [
+    "Direct Drive Standard",
+    "Direct Drive High Flow",
+    "Direct Drive E3D High Flow",
+    "Bowden Standard",
+    "Bowden High Flow",
+    "Bowden E3D High Flow"
+   ],
+   "nozzle_temperature_initial_layer": [
+    "220",
+    "220",
+    "220",
+    "220",
+    "220",
+    "220"
+   ],
+   "nozzle_temperature": [
+    "220",
+    "220",
+    "220",
+    "220",
+    "220",
+    "220"
+   ],
+   "textured_plate_temp_initial_layer": [
+    "55"
+   ],
+   "textured_plate_temp": [
+    "55"
+   ],
+   "hot_plate_temp": [
+    "55"
+   ],
+   "cool_plate_temp": [
+    "35"
+   ],
+   "supertack_plate_temp": [
+    "45"
+   ],
+   "eng_plate_temp": [
+    "55"
+   ],
+   "chamber_temperatures": [
+    "0"
+   ],
+   "enable_prime_tower": "1",
+   "initial_layer_print_height": "0.2",
+   "initial_layer_speed": [
+    "50",
+    "50",
+    "50",
+    "50",
+    "50",
+    "50"
+   ],
+   "seam_position": "aligned",
+   "temperature_vitrification": [
+    "45"
+   ],
+   "slow_down_layer_time": [
+    "8"
+   ],
+   "auxiliary_fan": "1",
+   "brim_object_gap": "0.1"
+  },
+  "parts": {
+   "stand": {
+    "high": 84.0,
+    "foot_mm2": 345.4,
+    "narrow": 24.3,
+    "brim": 8.0,
+    "hold_N": 9.53,
+    "hold_without_brim_N": 1.1,
+    "top_moves_mm": 0.01,
+    "neck_mm2": 158.7
+   },
+   "rod": {
+    "high": 102.5,
+    "foot_mm2": 227.9,
+    "narrow": 17.5,
+    "brim": 8.0,
+    "hold_N": 3.6,
+    "hold_without_brim_N": 0.51,
+    "top_moves_mm": 0.13,
+    "neck_mm2": 66.4
+   }
+  },
+  "extruders": [
+   "1"
+  ],
+  "plate": {
+   "plater_id": "1",
+   "plater_name": "",
+   "locked": "false",
+   "filament_map_mode": "Manual",
+   "filament_maps": "1",
+   "gcode_file": "",
+   "thumbnail_file": "Metadata/plate_1.png"
+  }
+ },
+ {
+  "tag": "6",
+  "file": "06_small_dart_plate_hard.3mf",
+  "minutes": 55,
+  "settings": {
+   "curr_bed_type": "Textured PEI Plate",
+   "filament_settings_id": [
+    "Generic PLA @BBL X2D 0.4 nozzle"
+   ],
+   "filament_type": [
+    "PLA"
+   ],
+   "filament_colour": [
+    "#D9D9D9"
+   ],
+   "filament_map": [
+    "1"
+   ],
+   "filament_map_mode": "Manual",
+   "nozzle_diameter": [
+    "0.4",
+    "0.4"
+   ],
+   "extruder_nozzle_volume_type": [
+    "Standard",
+    "Standard"
+   ],
+   "nozzle_volume_type": [
+    "Standard",
+    "Standard"
+   ],
+   "default_nozzle_volume_type": [
+    "Standard",
+    "Standard"
+   ],
+   "print_extruder_id": [
+    "1",
+    "1",
+    "1",
+    "2",
+    "2",
+    "2"
+   ],
+   "printer_extruder_id": [
+    "1",
+    "1",
+    "1",
+    "2",
+    "2",
+    "2"
+   ],
+   "printer_extruder_variant": [
+    "Direct Drive Standard",
+    "Direct Drive High Flow",
+    "Direct Drive E3D High Flow",
+    "Bowden Standard",
+    "Bowden High Flow",
+    "Bowden E3D High Flow"
+   ],
+   "nozzle_temperature_initial_layer": [
+    "220",
+    "220",
+    "220",
+    "220",
+    "220",
+    "220"
+   ],
+   "nozzle_temperature": [
+    "220",
+    "220",
+    "220",
+    "220",
+    "220",
+    "220"
+   ],
+   "textured_plate_temp_initial_layer": [
+    "55"
+   ],
+   "textured_plate_temp": [
+    "55"
+   ],
+   "hot_plate_temp": [
+    "55"
+   ],
+   "cool_plate_temp": [
+    "35"
+   ],
+   "supertack_plate_temp": [
+    "45"
+   ],
+   "eng_plate_temp": [
+    "55"
+   ],
+   "chamber_temperatures": [
+    "0"
+   ],
+   "enable_prime_tower": "1",
+   "initial_layer_print_height": "0.2",
+   "initial_layer_speed": [
+    "50",
+    "50",
+    "50",
+    "50",
+    "50",
+    "50"
+   ],
+   "seam_position": "aligned",
+   "temperature_vitrification": [
+    "45"
+   ],
+   "slow_down_layer_time": [
+    "8"
+   ],
+   "auxiliary_fan": "1",
+   "brim_object_gap": "0.1"
+  },
+  "parts": {
+   "battery_box_1": {
+    "high": 19.2,
+    "foot_mm2": 799.2,
+    "narrow": 21.8,
+    "brim": 0,
+    "hold_N": 14.75,
+    "hold_without_brim_N": 14.75,
+    "top_moves_mm": 0,
+    "neck_mm2": 76.0
+   },
+   "on_key_2": {
+    "high": 7.5,
+    "foot_mm2": 96.2,
+    "narrow": 13.0,
+    "brim": 5.0,
+    "hold_N": 16.2,
+    "hold_without_brim_N": 1.07,
+    "top_moves_mm": 0,
+    "neck_mm2": 14.9
+   },
+   "tail_cover_3": {
+    "high": 4.0,
+    "foot_mm2": 913.0,
+    "narrow": 36.6,
+    "brim": 0,
+    "hold_N": 83.71,
+    "hold_without_brim_N": 83.71,
+    "top_moves_mm": 0,
+    "neck_mm2": 831.9
+   },
+   "dummy_cell_4": {
+    "high": 36.9,
+    "foot_mm2": 254.4,
+    "narrow": 18.0,
+    "brim": 5.0,
+    "hold_N": 5.84,
+    "hold_without_brim_N": 1.55,
+    "top_moves_mm": 0.0,
+    "neck_mm2": 265.8
+   }
+  },
+  "extruders": [
+   "1"
+  ],
+  "plate": {
+   "plater_id": "1",
+   "plater_name": "",
+   "locked": "false",
+   "filament_map_mode": "Manual",
+   "filament_maps": "1",
+   "gcode_file": "",
+   "thumbnail_file": "Metadata/plate_1.png"
+  }
+ },
+ {
+  "tag": "7",
+  "file": "07_small_dart_plate_soft.3mf",
+  "minutes": 26,
+  "settings": {
+   "curr_bed_type": "Textured PEI Plate",
+   "filament_settings_id": [
+    "Generic TPU @BBL X2D 0.4 nozzle"
+   ],
+   "filament_type": [
+    "TPU"
+   ],
+   "filament_colour": [
+    "#8FB4D9"
+   ],
+   "filament_map": [
+    "1"
+   ],
+   "filament_map_mode": "Manual",
+   "nozzle_diameter": [
+    "0.4",
+    "0.4"
+   ],
+   "extruder_nozzle_volume_type": [
+    "Standard",
+    "Standard"
+   ],
+   "nozzle_volume_type": [
+    "Standard",
+    "Standard"
+   ],
+   "default_nozzle_volume_type": [
+    "Standard",
+    "Standard"
+   ],
+   "print_extruder_id": [
+    "1",
+    "1",
+    "1",
+    "2",
+    "2",
+    "2"
+   ],
+   "printer_extruder_id": [
+    "1",
+    "1",
+    "1",
+    "2",
+    "2",
+    "2"
+   ],
+   "printer_extruder_variant": [
+    "Direct Drive Standard",
+    "Direct Drive High Flow",
+    "Direct Drive E3D High Flow",
+    "Bowden Standard",
+    "Bowden High Flow",
+    "Bowden E3D High Flow"
+   ],
+   "nozzle_temperature_initial_layer": [
+    "240",
+    "240",
+    "240",
+    "240",
+    "240",
+    "240"
+   ],
+   "nozzle_temperature": [
+    "240",
+    "240",
+    "240",
+    "240",
+    "240",
+    "240"
+   ],
+   "textured_plate_temp_initial_layer": [
+    "35"
+   ],
+   "textured_plate_temp": [
+    "35"
+   ],
+   "hot_plate_temp": [
+    "35"
+   ],
+   "cool_plate_temp": [
+    "30"
+   ],
+   "supertack_plate_temp": [
+    "0"
+   ],
+   "eng_plate_temp": [
+    "35"
+   ],
+   "chamber_temperatures": [
+    "0"
+   ],
+   "enable_prime_tower": "1",
+   "initial_layer_print_height": "0.2",
+   "initial_layer_speed": [
+    "50",
+    "50",
+    "50",
+    "50",
+    "50",
+    "50"
+   ],
+   "seam_position": "aligned",
+   "temperature_vitrification": [
+    "30"
+   ],
+   "slow_down_layer_time": [
+    "8"
+   ],
+   "auxiliary_fan": "1",
+   "brim_object_gap": "0.1"
+  },
+  "parts": {
+   "soft_bridge_1": {
+    "high": 10.8,
+    "foot_mm2": 31.4,
+    "narrow": 3.8,
+    "brim": 5.0,
+    "hold_N": 4.69,
+    "hold_without_brim_N": 0.1,
+    "top_moves_mm": 0,
+    "neck_mm2": 25.7
+   },
+   "soft_bridge_2": {
+    "high": 10.8,
+    "foot_mm2": 31.4,
+    "narrow": 3.8,
+    "brim": 5.0,
+    "hold_N": 4.69,
+    "hold_without_brim_N": 0.1,
+    "top_moves_mm": 0,
+    "neck_mm2": 25.7
+   },
+   "soft_ring_3": {
+    "high": 0.4,
+    "foot_mm2": 223.5,
+    "narrow": 18.2,
+    "brim": 3.0,
+    "hold_N": 349.83,
+    "hold_without_brim_N": 142.83,
+    "top_moves_mm": 0,
+    "neck_mm2": 223.5
+   },
+   "soft_ring_4": {
+    "high": 0.4,
+    "foot_mm2": 223.5,
+    "narrow": 18.2,
+    "brim": 3.0,
+    "hold_N": 349.83,
+    "hold_without_brim_N": 142.83,
+    "top_moves_mm": 0,
+    "neck_mm2": 223.5
+   },
+   "soft_ring_5": {
+    "high": 0.4,
+    "foot_mm2": 223.5,
+    "narrow": 18.2,
+    "brim": 3.0,
+    "hold_N": 349.83,
+    "hold_without_brim_N": 142.83,
+    "top_moves_mm": 0,
+    "neck_mm2": 223.5
+   },
+   "spring_collar_6": {
+    "high": 0.8,
+    "foot_mm2": 74.4,
+    "narrow": 9.9,
+    "brim": 3.0,
+    "hold_N": 57.28,
+    "hold_without_brim_N": 11.36,
+    "top_moves_mm": 0,
+    "neck_mm2": 74.4
+   },
+   "camera_dummy_7": {
+    "high": 19.0,
+    "foot_mm2": 86.2,
+    "narrow": 13.6,
+    "brim": 3.0,
+    "hold_N": 5.03,
+    "hold_without_brim_N": 1.19,
+    "top_moves_mm": 0,
+    "neck_mm2": 66.4
+   }
+  },
+  "extruders": [
+   "1"
+  ],
+  "plate": {
+   "plater_id": "1",
+   "plater_name": "",
+   "locked": "false",
+   "filament_map_mode": "Manual",
+   "filament_maps": "1",
+   "gcode_file": "",
+   "thumbnail_file": "Metadata/plate_1.png"
+  }
+ },
+ {
+  "tag": "8",
+  "file": "08_soft_nose_of_the_dart.3mf",
+  "minutes": 40,
+  "settings": {
+   "curr_bed_type": "Textured PEI Plate",
+   "filament_settings_id": [
+    "Generic TPU @BBL X2D 0.4 nozzle"
+   ],
+   "filament_type": [
+    "TPU"
+   ],
+   "filament_colour": [
+    "#8FB4D9"
+   ],
+   "filament_map": [
+    "1"
+   ],
+   "filament_map_mode": "Manual",
+   "nozzle_diameter": [
+    "0.4",
+    "0.4"
+   ],
+   "extruder_nozzle_volume_type": [
+    "Standard",
+    "Standard"
+   ],
+   "nozzle_volume_type": [
+    "Standard",
+    "Standard"
+   ],
+   "default_nozzle_volume_type": [
+    "Standard",
+    "Standard"
+   ],
+   "print_extruder_id": [
+    "1",
+    "1",
+    "1",
+    "2",
+    "2",
+    "2"
+   ],
+   "printer_extruder_id": [
+    "1",
+    "1",
+    "1",
+    "2",
+    "2",
+    "2"
+   ],
+   "printer_extruder_variant": [
+    "Direct Drive Standard",
+    "Direct Drive High Flow",
+    "Direct Drive E3D High Flow",
+    "Bowden Standard",
+    "Bowden High Flow",
+    "Bowden E3D High Flow"
+   ],
+   "nozzle_temperature_initial_layer": [
+    "240",
+    "240",
+    "240",
+    "240",
+    "240",
+    "240"
+   ],
+   "nozzle_temperature": [
+    "240",
+    "240",
+    "240",
+    "240",
+    "240",
+    "240"
+   ],
+   "textured_plate_temp_initial_layer": [
+    "35"
+   ],
+   "textured_plate_temp": [
+    "35"
+   ],
+   "hot_plate_temp": [
+    "35"
+   ],
+   "cool_plate_temp": [
+    "30"
+   ],
+   "supertack_plate_temp": [
+    "0"
+   ],
+   "eng_plate_temp": [
+    "35"
+   ],
+   "chamber_temperatures": [
+    "0"
+   ],
+   "enable_prime_tower": "1",
+   "initial_layer_print_height": "0.2",
+   "initial_layer_speed": [
+    "50",
+    "50",
+    "50",
+    "50",
+    "50",
+    "50"
+   ],
+   "seam_position": "aligned",
+   "temperature_vitrification": [
+    "30"
+   ],
+   "slow_down_layer_time": [
+    "8"
+   ],
+   "auxiliary_fan": "1",
+   "brim_object_gap": "0.1"
+  },
+  "parts": {
+   "nose": {
+    "high": 20.0,
+    "foot_mm2": 245.3,
+    "narrow": 19.5,
+    "brim": 0,
+    "hold_N": 3.2,
+    "hold_without_brim_N": 3.2,
+    "top_moves_mm": 0,
+    "neck_mm2": 154.0
+   },
+   "cell_pad_1": {
+    "high": 3.0,
+    "foot_mm2": 97.9,
+    "narrow": 5.1,
+    "brim": 0,
+    "hold_N": 2.24,
+    "hold_without_brim_N": 2.24,
+    "top_moves_mm": 0,
+    "neck_mm2": 23.6
+   },
+   "cell_pad_2": {
+    "high": 3.0,
+    "foot_mm2": 97.9,
+    "narrow": 5.1,
+    "brim": 0,
+    "hold_N": 2.24,
+    "hold_without_brim_N": 2.24,
+    "top_moves_mm": 0,
+    "neck_mm2": 23.6
+   }
+  },
+  "extruders": [
+   "1"
+  ],
+  "plate": {
+   "plater_id": "1",
+   "plater_name": "",
+   "locked": "false",
+   "filament_map_mode": "Manual",
+   "filament_maps": "1",
+   "gcode_file": "",
+   "thumbnail_file": "Metadata/plate_1.png"
+  }
+ },
+ {
+  "tag": "9",
+  "file": "09_soft_bumpers.3mf",
+  "minutes": 235,
+  "settings": {
+   "curr_bed_type": "Textured PEI Plate",
+   "filament_settings_id": [
+    "Generic TPU @BBL X2D 0.4 nozzle"
+   ],
+   "filament_type": [
+    "TPU"
+   ],
+   "filament_colour": [
+    "#8FB4D9"
+   ],
+   "filament_map": [
+    "1"
+   ],
+   "filament_map_mode": "Manual",
+   "nozzle_diameter": [
+    "0.4",
+    "0.4"
+   ],
+   "extruder_nozzle_volume_type": [
+    "Standard",
+    "Standard"
+   ],
+   "nozzle_volume_type": [
+    "Standard",
+    "Standard"
+   ],
+   "default_nozzle_volume_type": [
+    "Standard",
+    "Standard"
+   ],
+   "print_extruder_id": [
+    "1",
+    "1",
+    "1",
+    "2",
+    "2",
+    "2"
+   ],
+   "printer_extruder_id": [
+    "1",
+    "1",
+    "1",
+    "2",
+    "2",
+    "2"
+   ],
+   "printer_extruder_variant": [
+    "Direct Drive Standard",
+    "Direct Drive High Flow",
+    "Direct Drive E3D High Flow",
+    "Bowden Standard",
+    "Bowden High Flow",
+    "Bowden E3D High Flow"
+   ],
+   "nozzle_temperature_initial_layer": [
+    "240",
+    "240",
+    "240",
+    "240",
+    "240",
+    "240"
+   ],
+   "nozzle_temperature": [
+    "240",
+    "240",
+    "240",
+    "240",
+    "240",
+    "240"
+   ],
+   "textured_plate_temp_initial_layer": [
+    "35"
+   ],
+   "textured_plate_temp": [
+    "35"
+   ],
+   "hot_plate_temp": [
+    "35"
+   ],
+   "cool_plate_temp": [
+    "30"
+   ],
+   "supertack_plate_temp": [
+    "0"
+   ],
+   "eng_plate_temp": [
+    "35"
+   ],
+   "chamber_temperatures": [
+    "0"
+   ],
+   "enable_prime_tower": "1",
+   "initial_layer_print_height": "0.2",
+   "initial_layer_speed": [
+    "50",
+    "50",
+    "50",
+    "50",
+    "50",
+    "50"
+   ],
+   "seam_position": "aligned",
+   "temperature_vitrification": [
+    "30"
+   ],
+   "slow_down_layer_time": [
+    "8"
+   ],
+   "auxiliary_fan": "1",
+   "brim_object_gap": "0.1"
+  },
+  "parts": {
+   "bumper_1": {
+    "high": 23.0,
+    "foot_mm2": 897.8,
+    "narrow": 28.0,
+    "brim": 0,
+    "hold_N": 17.22,
+    "hold_without_brim_N": 17.22,
+    "top_moves_mm": 0,
+    "neck_mm2": 694.3
+   },
+   "bumper_2": {
+    "high": 23.0,
+    "foot_mm2": 897.8,
+    "narrow": 28.0,
+    "brim": 0,
+    "hold_N": 17.22,
+    "hold_without_brim_N": 17.22,
+    "top_moves_mm": 0,
+    "neck_mm2": 694.3
+   },
+   "soft_finger_1": {
+    "high": 9.0,
+    "foot_mm2": 263.7,
+    "narrow": 18.5,
+    "brim": 0,
+    "hold_N": 4.75,
+    "hold_without_brim_N": 4.75,
+    "top_moves_mm": 0,
+    "neck_mm2": 217.3
+   },
+   "soft_finger_2": {
+    "high": 9.0,
+    "foot_mm2": 263.7,
+    "narrow": 18.5,
+    "brim": 0,
+    "hold_N": 4.75,
+    "hold_without_brim_N": 4.75,
+    "top_moves_mm": 0,
+    "neck_mm2": 217.3
+   }
+  },
+  "extruders": [
+   "1"
+  ],
+  "plate": {
+   "plater_id": "1",
+   "plater_name": "",
+   "locked": "false",
+   "filament_map_mode": "Manual",
+   "filament_maps": "1",
+   "gcode_file": "",
+   "thumbnail_file": "Metadata/plate_1.png"
+  }
+ },
+ {
+  "tag": "10",
+  "file": "10_bearing_pieces.3mf",
+  "minutes": 47,
+  "settings": {
+   "curr_bed_type": "Textured PEI Plate",
+   "filament_settings_id": [
+    "Generic PLA @BBL X2D 0.4 nozzle"
+   ],
+   "filament_type": [
+    "PLA"
+   ],
+   "filament_colour": [
+    "#D9D9D9"
+   ],
+   "filament_map": [
+    "1"
+   ],
+   "filament_map_mode": "Manual",
+   "nozzle_diameter": [
+    "0.4",
+    "0.4"
+   ],
+   "extruder_nozzle_volume_type": [
+    "Standard",
+    "Standard"
+   ],
+   "nozzle_volume_type": [
+    "Standard",
+    "Standard"
+   ],
+   "default_nozzle_volume_type": [
+    "Standard",
+    "Standard"
+   ],
+   "print_extruder_id": [
+    "1",
+    "1",
+    "1",
+    "2",
+    "2",
+    "2"
+   ],
+   "printer_extruder_id": [
+    "1",
+    "1",
+    "1",
+    "2",
+    "2",
+    "2"
+   ],
+   "printer_extruder_variant": [
+    "Direct Drive Standard",
+    "Direct Drive High Flow",
+    "Direct Drive E3D High Flow",
+    "Bowden Standard",
+    "Bowden High Flow",
+    "Bowden E3D High Flow"
+   ],
+   "nozzle_temperature_initial_layer": [
+    "220",
+    "220",
+    "220",
+    "220",
+    "220",
+    "220"
+   ],
+   "nozzle_temperature": [
+    "220",
+    "220",
+    "220",
+    "220",
+    "220",
+    "220"
+   ],
+   "textured_plate_temp_initial_layer": [
+    "55"
+   ],
+   "textured_plate_temp": [
+    "55"
+   ],
+   "hot_plate_temp": [
+    "55"
+   ],
+   "cool_plate_temp": [
+    "35"
+   ],
+   "supertack_plate_temp": [
+    "45"
+   ],
+   "eng_plate_temp": [
+    "55"
+   ],
+   "chamber_temperatures": [
+    "0"
+   ],
+   "enable_prime_tower": "1",
+   "initial_layer_print_height": "0.2",
+   "initial_layer_speed": [
+    "50",
+    "50",
+    "50",
+    "50",
+    "50",
+    "50"
+   ],
+   "seam_position": "aligned",
+   "temperature_vitrification": [
+    "45"
+   ],
+   "slow_down_layer_time": [
+    "8"
+   ],
+   "auxiliary_fan": "1",
+   "brim_object_gap": "0.1"
+  },
+  "parts": {
+   "bearing_key_1": {
+    "high": 13.6,
+    "foot_mm2": 22.7,
+    "narrow": 4.5,
+    "brim": 8.0,
+    "hold_N": 7.61,
+    "hold_without_brim_N": 0.07,
+    "top_moves_mm": 0,
+    "neck_mm2": 28.3
+   },
+   "bearing_key_2": {
+    "high": 13.6,
+    "foot_mm2": 22.7,
+    "narrow": 4.5,
+    "brim": 8.0,
+    "hold_N": 7.61,
+    "hold_without_brim_N": 0.07,
+    "top_moves_mm": 0,
+    "neck_mm2": 28.4
+   },
+   "key_try_plug": {
+    "high": 22.0,
+    "foot_mm2": 593.8,
+    "narrow": 30.0,
+    "brim": 8.0,
+    "hold_N": 43.42,
+    "hold_without_brim_N": 11.73,
+    "top_moves_mm": 0,
+    "neck_mm2": 195.7
+   },
+   "key_try_ring": {
+    "high": 17.5,
+    "foot_mm2": 1084.1,
+    "narrow": 52.4,
+    "brim": 8.0,
+    "hold_N": 178.9,
+    "hold_without_brim_N": 58.36,
+    "top_moves_mm": 0,
+    "neck_mm2": 410.0
+   }
+  },
+  "extruders": [
+   "1"
+  ],
+  "plate": {
+   "plater_id": "1",
+   "plater_name": "",
+   "locked": "false",
+   "filament_map_mode": "Manual",
+   "filament_maps": "1",
+   "gcode_file": "",
+   "thumbnail_file": "Metadata/plate_1.png"
+  }
+ },
+ {
+  "tag": "11a",
+  "file": "11a_winch_turning_parts.3mf",
+  "minutes": 262,
+  "settings": {
+   "curr_bed_type": "Textured PEI Plate",
+   "filament_settings_id": [
+    "Generic PLA @BBL X2D 0.4 nozzle"
+   ],
+   "filament_type": [
+    "PLA"
+   ],
+   "filament_colour": [
+    "#D9D9D9"
+   ],
+   "filament_map": [
+    "1"
+   ],
+   "filament_map_mode": "Manual",
+   "nozzle_diameter": [
+    "0.4",
+    "0.4"
+   ],
+   "extruder_nozzle_volume_type": [
+    "Standard",
+    "Standard"
+   ],
+   "nozzle_volume_type": [
+    "Standard",
+    "Standard"
+   ],
+   "default_nozzle_volume_type": [
+    "Standard",
+    "Standard"
+   ],
+   "print_extruder_id": [
+    "1",
+    "1",
+    "1",
+    "2",
+    "2",
+    "2"
+   ],
+   "printer_extruder_id": [
+    "1",
+    "1",
+    "1",
+    "2",
+    "2",
+    "2"
+   ],
+   "printer_extruder_variant": [
+    "Direct Drive Standard",
+    "Direct Drive High Flow",
+    "Direct Drive E3D High Flow",
+    "Bowden Standard",
+    "Bowden High Flow",
+    "Bowden E3D High Flow"
+   ],
+   "nozzle_temperature_initial_layer": [
+    "220",
+    "220",
+    "220",
+    "220",
+    "220",
+    "220"
+   ],
+   "nozzle_temperature": [
+    "220",
+    "220",
+    "220",
+    "220",
+    "220",
+    "220"
+   ],
+   "textured_plate_temp_initial_layer": [
+    "55"
+   ],
+   "textured_plate_temp": [
+    "55"
+   ],
+   "hot_plate_temp": [
+    "55"
+   ],
+   "cool_plate_temp": [
+    "35"
+   ],
+   "supertack_plate_temp": [
+    "45"
+   ],
+   "eng_plate_temp": [
+    "55"
+   ],
+   "chamber_temperatures": [
+    "0"
+   ],
+   "enable_prime_tower": "1",
+   "initial_layer_print_height": "0.2",
+   "initial_layer_speed": [
+    "50",
+    "50",
+    "50",
+    "50",
+    "50",
+    "50"
+   ],
+   "seam_position": "aligned",
+   "temperature_vitrification": [
+    "45"
+   ],
+   "slow_down_layer_time": [
+    "8"
+   ],
+   "auxiliary_fan": "1",
+   "brim_object_gap": "0.1"
+  },
+  "parts": {
+   "bearing_key_1": {
+    "high": 13.6,
+    "foot_mm2": 22.7,
+    "narrow": 4.5,
+    "brim": 8.0,
+    "hold_N": 7.61,
+    "hold_without_brim_N": 0.07,
+    "top_moves_mm": 0,
+    "neck_mm2": 28.3
+   },
+   "bearing_key_2": {
+    "high": 13.6,
+    "foot_mm2": 22.7,
+    "narrow": 4.5,
+    "brim": 8.0,
+    "hold_N": 7.61,
+    "hold_without_brim_N": 0.07,
+    "top_moves_mm": 0,
+    "neck_mm2": 28.4
+   },
+   "winch_bushing": {
+    "high": 9.0,
+    "foot_mm2": 1248.9,
+    "narrow": 48.0,
+    "brim": 8.0,
+    "hold_N": 285.68,
+    "hold_without_brim_N": 107.04,
+    "top_moves_mm": 0,
+    "neck_mm2": 388.7
+   },
+   "winch_collar": {
+    "high": 23.0,
+    "foot_mm2": 1106.1,
+    "narrow": 44.2,
+    "brim": 8.0,
+    "hold_N": 93.12,
+    "hold_without_brim_N": 32.92,
+    "top_moves_mm": 0,
+    "neck_mm2": 252.6
+   },
+   "winch_drum": {
+    "high": 30.5,
+    "foot_mm2": 2559.4,
+    "narrow": 62.9,
+    "brim": 8.0,
+    "hold_N": 158.41,
+    "hold_without_brim_N": 77.78,
+    "top_moves_mm": 0.0,
+    "neck_mm2": 252.6
+   },
+   "winch_shaft": {
+    "high": 144.5,
+    "foot_mm2": 530.7,
+    "narrow": 26.0,
+    "brim": 8.0,
+    "hold_N": 5.03,
+    "hold_without_brim_N": 1.19,
+    "top_moves_mm": 0.08,
+    "neck_mm2": 244.4
+   }
+  },
+  "extruders": [
+   "1"
+  ],
+  "plate": {
+   "plater_id": "1",
+   "plater_name": "",
+   "locked": "false",
+   "filament_map_mode": "Manual",
+   "filament_maps": "1",
+   "gcode_file": "",
+   "thumbnail_file": "Metadata/plate_1.png"
+  }
+ },
+ {
+  "tag": "11b",
+  "file": "11b_winch_frame_and_crank.3mf",
+  "minutes": 397,
+  "settings": {
+   "curr_bed_type": "Textured PEI Plate",
+   "filament_settings_id": [
+    "Generic PLA @BBL X2D 0.4 nozzle"
+   ],
+   "filament_type": [
+    "PLA"
+   ],
+   "filament_colour": [
+    "#D9D9D9"
+   ],
+   "filament_map": [
+    "1"
+   ],
+   "filament_map_mode": "Manual",
+   "nozzle_diameter": [
+    "0.4",
+    "0.4"
+   ],
+   "extruder_nozzle_volume_type": [
+    "Standard",
+    "Standard"
+   ],
+   "nozzle_volume_type": [
+    "Standard",
+    "Standard"
+   ],
+   "default_nozzle_volume_type": [
+    "Standard",
+    "Standard"
+   ],
+   "print_extruder_id": [
+    "1",
+    "1",
+    "1",
+    "2",
+    "2",
+    "2"
+   ],
+   "printer_extruder_id": [
+    "1",
+    "1",
+    "1",
+    "2",
+    "2",
+    "2"
+   ],
+   "printer_extruder_variant": [
+    "Direct Drive Standard",
+    "Direct Drive High Flow",
+    "Direct Drive E3D High Flow",
+    "Bowden Standard",
+    "Bowden High Flow",
+    "Bowden E3D High Flow"
+   ],
+   "nozzle_temperature_initial_layer": [
+    "220",
+    "220",
+    "220",
+    "220",
+    "220",
+    "220"
+   ],
+   "nozzle_temperature": [
+    "220",
+    "220",
+    "220",
+    "220",
+    "220",
+    "220"
+   ],
+   "textured_plate_temp_initial_layer": [
+    "55"
+   ],
+   "textured_plate_temp": [
+    "55"
+   ],
+   "hot_plate_temp": [
+    "55"
+   ],
+   "cool_plate_temp": [
+    "35"
+   ],
+   "supertack_plate_temp": [
+    "45"
+   ],
+   "eng_plate_temp": [
+    "55"
+   ],
+   "chamber_temperatures": [
+    "0"
+   ],
+   "enable_prime_tower": "1",
+   "initial_layer_print_height": "0.2",
+   "initial_layer_speed": [
+    "50",
+    "50",
+    "50",
+    "50",
+    "50",
+    "50"
+   ],
+   "seam_position": "aligned",
+   "temperature_vitrification": [
+    "45"
+   ],
+   "slow_down_layer_time": [
+    "8"
+   ],
+   "auxiliary_fan": "1",
+   "brim_object_gap": "0.1"
+  },
+  "parts": {
+   "hand_crank": {
+    "high": 75.0,
+    "foot_mm2": 2848.3,
+    "narrow": 40.0,
+    "brim": 8.0,
+    "hold_N": 39.54,
+    "hold_without_brim_N": 11.76,
+    "top_moves_mm": 0.01,
+    "neck_mm2": 329.9
+   },
+   "launch_drive_gear": {
+    "high": 17.5,
+    "foot_mm2": 1891.2,
+    "narrow": 68.6,
+    "brim": 8.0,
+    "hold_N": 332.22,
+    "hold_without_brim_N": 106.37,
+    "top_moves_mm": 0,
+    "neck_mm2": 687.2
+   },
+   "winch_frame": {
+    "high": 82.0,
+    "foot_mm2": 2625.8,
+    "narrow": 32.4,
+    "brim": 8.0,
+    "hold_N": 39.83,
+    "hold_without_brim_N": 12.6,
+    "top_moves_mm": 0.0,
+    "neck_mm2": 866.2
+   }
+  },
+  "extruders": [
+   "1"
+  ],
+  "plate": {
+   "plater_id": "1",
+   "plater_name": "",
+   "locked": "false",
+   "filament_map_mode": "Manual",
+   "filament_maps": "1",
+   "gcode_file": "",
+   "thumbnail_file": "Metadata/plate_1.png"
+  }
+ },
+ {
+  "tag": "12",
+  "file": "12_four_drill_ends.3mf",
+  "minutes": 112,
+  "settings": {
+   "curr_bed_type": "Textured PEI Plate",
+   "filament_settings_id": [
+    "Generic PLA @BBL X2D 0.4 nozzle"
+   ],
+   "filament_type": [
+    "PLA"
+   ],
+   "filament_colour": [
+    "#D9D9D9"
+   ],
+   "filament_map": [
+    "1"
+   ],
+   "filament_map_mode": "Manual",
+   "nozzle_diameter": [
+    "0.4",
+    "0.4"
+   ],
+   "extruder_nozzle_volume_type": [
+    "Standard",
+    "Standard"
+   ],
+   "nozzle_volume_type": [
+    "Standard",
+    "Standard"
+   ],
+   "default_nozzle_volume_type": [
+    "Standard",
+    "Standard"
+   ],
+   "print_extruder_id": [
+    "1",
+    "1",
+    "1",
+    "2",
+    "2",
+    "2"
+   ],
+   "printer_extruder_id": [
+    "1",
+    "1",
+    "1",
+    "2",
+    "2",
+    "2"
+   ],
+   "printer_extruder_variant": [
+    "Direct Drive Standard",
+    "Direct Drive High Flow",
+    "Direct Drive E3D High Flow",
+    "Bowden Standard",
+    "Bowden High Flow",
+    "Bowden E3D High Flow"
+   ],
+   "nozzle_temperature_initial_layer": [
+    "220",
+    "220",
+    "220",
+    "220",
+    "220",
+    "220"
+   ],
+   "nozzle_temperature": [
+    "220",
+    "220",
+    "220",
+    "220",
+    "220",
+    "220"
+   ],
+   "textured_plate_temp_initial_layer": [
+    "55"
+   ],
+   "textured_plate_temp": [
+    "55"
+   ],
+   "hot_plate_temp": [
+    "55"
+   ],
+   "cool_plate_temp": [
+    "35"
+   ],
+   "supertack_plate_temp": [
+    "45"
+   ],
+   "eng_plate_temp": [
+    "55"
+   ],
+   "chamber_temperatures": [
+    "0"
+   ],
+   "enable_prime_tower": "1",
+   "initial_layer_print_height": "0.2",
+   "initial_layer_speed": [
+    "50",
+    "50",
+    "50",
+    "50",
+    "50",
+    "50"
+   ],
+   "seam_position": "aligned",
+   "temperature_vitrification": [
+    "45"
+   ],
+   "slow_down_layer_time": [
+    "8"
+   ],
+   "auxiliary_fan": "1",
+   "brim_object_gap": "0.1"
+  },
+  "parts": {
+   "today_knob": {
+    "high": 85.6,
+    "foot_mm2": 409.7,
+    "narrow": 24.1,
+    "brim": 5.0,
+    "hold_N": 4.56,
+    "hold_without_brim_N": 1.38,
+    "top_moves_mm": 0.46,
+    "neck_mm2": 26.7
+   },
+   "thin_knob": {
+    "high": 85.6,
+    "foot_mm2": 415.4,
+    "narrow": 24.1,
+    "brim": 5.0,
+    "hold_N": 4.56,
+    "hold_without_brim_N": 1.4,
+    "top_moves_mm": 0.96,
+    "neck_mm2": 8.7
+   },
+   "lips_knob": {
+    "high": 85.6,
+    "foot_mm2": 417.1,
+    "narrow": 24.1,
+    "brim": 5.0,
+    "hold_N": 4.56,
+    "hold_without_brim_N": 1.4,
+    "top_moves_mm": 0.59,
+    "neck_mm2": 24.2
+   },
+   "wire_knob": {
+    "high": 75.4,
+    "foot_mm2": 411.3,
+    "narrow": 24.1,
+    "brim": 5.0,
+    "hold_N": 5.17,
+    "hold_without_brim_N": 1.58,
+    "top_moves_mm": 0.26,
+    "neck_mm2": 22.3
+   },
+   "winding_tool": {
+    "high": 36.6,
+    "foot_mm2": 127.3,
+    "narrow": 12.1,
+    "brim": 5.0,
+    "hold_N": 3.14,
+    "hold_without_brim_N": 0.51,
+    "top_moves_mm": 0.04,
+    "neck_mm2": 43.0
+   }
+  },
+  "extruders": [
+   "1"
+  ],
+  "plate": {
+   "plater_id": "1",
+   "plater_name": "",
+   "locked": "false",
+   "filament_map_mode": "Manual",
+   "filament_maps": "1",
+   "gcode_file": "",
+   "thumbnail_file": "Metadata/plate_1.png"
+  }
+ },
+ {
+  "tag": "13a",
+  "file": "13a_cart_deck.3mf",
+  "minutes": 217,
+  "settings": {
+   "curr_bed_type": "Textured PEI Plate",
+   "filament_settings_id": [
+    "Generic PLA @BBL X2D 0.4 nozzle"
+   ],
+   "filament_type": [
+    "PLA"
+   ],
+   "filament_colour": [
+    "#D9D9D9"
+   ],
+   "filament_map": [
+    "1"
+   ],
+   "filament_map_mode": "Manual",
+   "nozzle_diameter": [
+    "0.4",
+    "0.4"
+   ],
+   "extruder_nozzle_volume_type": [
+    "Standard",
+    "Standard"
+   ],
+   "nozzle_volume_type": [
+    "Standard",
+    "Standard"
+   ],
+   "default_nozzle_volume_type": [
+    "Standard",
+    "Standard"
+   ],
+   "print_extruder_id": [
+    "1",
+    "1",
+    "1",
+    "2",
+    "2",
+    "2"
+   ],
+   "printer_extruder_id": [
+    "1",
+    "1",
+    "1",
+    "2",
+    "2",
+    "2"
+   ],
+   "printer_extruder_variant": [
+    "Direct Drive Standard",
+    "Direct Drive High Flow",
+    "Direct Drive E3D High Flow",
+    "Bowden Standard",
+    "Bowden High Flow",
+    "Bowden E3D High Flow"
+   ],
+   "nozzle_temperature_initial_layer": [
+    "220",
+    "220",
+    "220",
+    "220",
+    "220",
+    "220"
+   ],
+   "nozzle_temperature": [
+    "220",
+    "220",
+    "220",
+    "220",
+    "220",
+    "220"
+   ],
+   "textured_plate_temp_initial_layer": [
+    "55"
+   ],
+   "textured_plate_temp": [
+    "55"
+   ],
+   "hot_plate_temp": [
+    "55"
+   ],
+   "cool_plate_temp": [
+    "35"
+   ],
+   "supertack_plate_temp": [
+    "45"
+   ],
+   "eng_plate_temp": [
+    "55"
+   ],
+   "chamber_temperatures": [
+    "0"
+   ],
+   "enable_prime_tower": "1",
+   "initial_layer_print_height": "0.2",
+   "initial_layer_speed": [
+    "50",
+    "50",
+    "50",
+    "50",
+    "50",
+    "50"
+   ],
+   "seam_position": "aligned",
+   "temperature_vitrification": [
+    "45"
+   ],
+   "slow_down_layer_time": [
+    "8"
+   ],
+   "auxiliary_fan": "1",
+   "brim_object_gap": "0.1"
+  },
+  "parts": {
+   "deck": {
+    "high": 23.5,
+    "foot_mm2": 22170.8,
+    "narrow": 176.0,
+    "brim": 0,
+    "hold_N": 2315.9,
+    "hold_without_brim_N": 2315.9,
+    "top_moves_mm": 0,
+    "neck_mm2": 1210.7
+   }
+  },
+  "extruders": [
+   "1"
+  ],
+  "plate": {
+   "plater_id": "1",
+   "plater_name": "",
+   "locked": "false",
+   "filament_map_mode": "Manual",
+   "filament_maps": "1",
+   "gcode_file": "",
+   "thumbnail_file": "Metadata/plate_1.png"
+  }
+ },
+ {
+  "tag": "13b",
+  "file": "13b_cart_wheels.3mf",
+  "minutes": 261,
+  "settings": {
+   "curr_bed_type": "Textured PEI Plate",
+   "filament_settings_id": [
+    "Generic PLA @BBL X2D 0.4 nozzle"
+   ],
+   "filament_type": [
+    "PLA"
+   ],
+   "filament_colour": [
+    "#D9D9D9"
+   ],
+   "filament_map": [
+    "1"
+   ],
+   "filament_map_mode": "Manual",
+   "nozzle_diameter": [
+    "0.4",
+    "0.4"
+   ],
+   "extruder_nozzle_volume_type": [
+    "Standard",
+    "Standard"
+   ],
+   "nozzle_volume_type": [
+    "Standard",
+    "Standard"
+   ],
+   "default_nozzle_volume_type": [
+    "Standard",
+    "Standard"
+   ],
+   "print_extruder_id": [
+    "1",
+    "1",
+    "1",
+    "2",
+    "2",
+    "2"
+   ],
+   "printer_extruder_id": [
+    "1",
+    "1",
+    "1",
+    "2",
+    "2",
+    "2"
+   ],
+   "printer_extruder_variant": [
+    "Direct Drive Standard",
+    "Direct Drive High Flow",
+    "Direct Drive E3D High Flow",
+    "Bowden Standard",
+    "Bowden High Flow",
+    "Bowden E3D High Flow"
+   ],
+   "nozzle_temperature_initial_layer": [
+    "220",
+    "220",
+    "220",
+    "220",
+    "220",
+    "220"
+   ],
+   "nozzle_temperature": [
+    "220",
+    "220",
+    "220",
+    "220",
+    "220",
+    "220"
+   ],
+   "textured_plate_temp_initial_layer": [
+    "55"
+   ],
+   "textured_plate_temp": [
+    "55"
+   ],
+   "hot_plate_temp": [
+    "55"
+   ],
+   "cool_plate_temp": [
+    "35"
+   ],
+   "supertack_plate_temp": [
+    "45"
+   ],
+   "eng_plate_temp": [
+    "55"
+   ],
+   "chamber_temperatures": [
+    "0"
+   ],
+   "enable_prime_tower": "1",
+   "initial_layer_print_height": "0.2",
+   "initial_layer_speed": [
+    "50",
+    "50",
+    "50",
+    "50",
+    "50",
+    "50"
+   ],
+   "seam_position": "aligned",
+   "temperature_vitrification": [
+    "45"
+   ],
+   "slow_down_layer_time": [
+    "8"
+   ],
+   "auxiliary_fan": "1",
+   "brim_object_gap": "0.1"
+  },
+  "parts": {
+   "wheel_1": {
+    "high": 16.0,
+    "foot_mm2": 2110.2,
+    "narrow": 95.0,
+    "brim": 0,
+    "hold_N": 161.59,
+    "hold_without_brim_N": 161.59,
+    "top_moves_mm": 0,
+    "neck_mm2": 170.3
+   },
+   "wheel_2": {
+    "high": 16.0,
+    "foot_mm2": 2110.2,
+    "narrow": 95.0,
+    "brim": 0,
+    "hold_N": 161.59,
+    "hold_without_brim_N": 161.59,
+    "top_moves_mm": 0,
+    "neck_mm2": 170.3
+   },
+   "wheel_3": {
+    "high": 16.0,
+    "foot_mm2": 2110.2,
+    "narrow": 95.0,
+    "brim": 0,
+    "hold_N": 161.59,
+    "hold_without_brim_N": 161.59,
+    "top_moves_mm": 0,
+    "neck_mm2": 170.3
+   },
+   "wheel_4": {
+    "high": 16.0,
+    "foot_mm2": 2110.2,
+    "narrow": 95.0,
+    "brim": 0,
+    "hold_N": 161.59,
+    "hold_without_brim_N": 161.59,
+    "top_moves_mm": 0,
+    "neck_mm2": 170.3
+   },
+   "pin_1": {
+    "high": 8.0,
+    "foot_mm2": 542.7,
+    "narrow": 33.4,
+    "brim": 0,
+    "hold_N": 22.55,
+    "hold_without_brim_N": 22.55,
+    "top_moves_mm": 0,
+    "neck_mm2": 558.0
+   },
+   "pin_2": {
+    "high": 8.0,
+    "foot_mm2": 542.7,
+    "narrow": 33.4,
+    "brim": 0,
+    "hold_N": 22.55,
+    "hold_without_brim_N": 22.55,
+    "top_moves_mm": 0,
+    "neck_mm2": 558.0
+   },
+   "pin_3": {
+    "high": 8.0,
+    "foot_mm2": 542.7,
+    "narrow": 33.4,
+    "brim": 0,
+    "hold_N": 22.55,
+    "hold_without_brim_N": 22.55,
+    "top_moves_mm": 0,
+    "neck_mm2": 558.0
+   },
+   "pin_4": {
+    "high": 8.0,
+    "foot_mm2": 542.7,
+    "narrow": 33.4,
+    "brim": 0,
+    "hold_N": 22.55,
+    "hold_without_brim_N": 22.55,
+    "top_moves_mm": 0,
+    "neck_mm2": 558.0
+   },
+   "axle_1": {
+    "high": 14.6,
+    "foot_mm2": 277.0,
+    "narrow": 17.9,
+    "brim": 0,
+    "hold_N": 2.17,
+    "hold_without_brim_N": 2.17,
+    "top_moves_mm": 0,
+    "neck_mm2": 51.4
+   },
+   "axle_2": {
+    "high": 14.6,
+    "foot_mm2": 277.0,
+    "narrow": 17.9,
+    "brim": 0,
+    "hold_N": 2.17,
+    "hold_without_brim_N": 2.17,
+    "top_moves_mm": 0,
+    "neck_mm2": 51.4
+   },
+   "axle_3": {
+    "high": 14.6,
+    "foot_mm2": 277.0,
+    "narrow": 17.9,
+    "brim": 0,
+    "hold_N": 2.17,
+    "hold_without_brim_N": 2.17,
+    "top_moves_mm": 0,
+    "neck_mm2": 51.4
+   },
+   "axle_4": {
+    "high": 14.6,
+    "foot_mm2": 277.0,
+    "narrow": 17.9,
+    "brim": 0,
+    "hold_N": 2.17,
+    "hold_without_brim_N": 2.17,
+    "top_moves_mm": 0,
+    "neck_mm2": 51.4
+   }
+  },
+  "extruders": [
+   "1"
+  ],
+  "plate": {
+   "plater_id": "1",
+   "plater_name": "",
+   "locked": "false",
+   "filament_map_mode": "Manual",
+   "filament_maps": "1",
+   "gcode_file": "",
+   "thumbnail_file": "Metadata/plate_1.png"
+  }
+ },
+ {
+  "tag": "13c",
+  "file": "13c_small_scoop_sharp.3mf",
+  "minutes": 42,
+  "settings": {
+   "curr_bed_type": "Textured PEI Plate",
+   "filament_settings_id": [
+    "Generic PLA @BBL X2D 0.4 nozzle"
+   ],
+   "filament_type": [
+    "PLA"
+   ],
+   "filament_colour": [
+    "#D9D9D9"
+   ],
+   "filament_map": [
+    "1"
+   ],
+   "filament_map_mode": "Manual",
+   "nozzle_diameter": [
+    "0.4",
+    "0.4"
+   ],
+   "extruder_nozzle_volume_type": [
+    "Standard",
+    "Standard"
+   ],
+   "nozzle_volume_type": [
+    "Standard",
+    "Standard"
+   ],
+   "default_nozzle_volume_type": [
+    "Standard",
+    "Standard"
+   ],
+   "print_extruder_id": [
+    "1",
+    "1",
+    "1",
+    "2",
+    "2",
+    "2"
+   ],
+   "printer_extruder_id": [
+    "1",
+    "1",
+    "1",
+    "2",
+    "2",
+    "2"
+   ],
+   "printer_extruder_variant": [
+    "Direct Drive Standard",
+    "Direct Drive High Flow",
+    "Direct Drive E3D High Flow",
+    "Bowden Standard",
+    "Bowden High Flow",
+    "Bowden E3D High Flow"
+   ],
+   "nozzle_temperature_initial_layer": [
+    "220",
+    "220",
+    "220",
+    "220",
+    "220",
+    "220"
+   ],
+   "nozzle_temperature": [
+    "220",
+    "220",
+    "220",
+    "220",
+    "220",
+    "220"
+   ],
+   "textured_plate_temp_initial_layer": [
+    "55"
+   ],
+   "textured_plate_temp": [
+    "55"
+   ],
+   "hot_plate_temp": [
+    "55"
+   ],
+   "cool_plate_temp": [
+    "35"
+   ],
+   "supertack_plate_temp": [
+    "45"
+   ],
+   "eng_plate_temp": [
+    "55"
+   ],
+   "chamber_temperatures": [
+    "0"
+   ],
+   "enable_prime_tower": "1",
+   "initial_layer_print_height": "0.2",
+   "initial_layer_speed": [
+    "50",
+    "50",
+    "50",
+    "50",
+    "50",
+    "50"
+   ],
+   "seam_position": "aligned",
+   "temperature_vitrification": [
+    "45"
+   ],
+   "slow_down_layer_time": [
+    "8"
+   ],
+   "auxiliary_fan": "1",
+   "brim_object_gap": "0.1"
+  },
+  "parts": {
+   "small_scoop_sharp": {
+    "high": 70.9,
+    "foot_mm2": 136.2,
+    "narrow": 6.4,
+    "brim": 8.0,
+    "hold_N": 4.21,
+    "hold_without_brim_N": 0.07,
+    "top_moves_mm": 0.91,
+    "neck_mm2": 12.8
+   }
+  },
+  "extruders": [
+   "1"
+  ],
+  "plate": {
+   "plater_id": "1",
+   "plater_name": "",
+   "locked": "false",
+   "filament_map_mode": "Manual",
+   "filament_maps": "1",
+   "gcode_file": "",
+   "thumbnail_file": "Metadata/plate_1.png"
+  }
+ },
+ {
+  "tag": "13d",
+  "file": "13d_big_scoop_sharp.3mf",
+  "minutes": 265,
+  "settings": {
+   "curr_bed_type": "Textured PEI Plate",
+   "filament_settings_id": [
+    "Generic PLA @BBL X2D 0.4 nozzle"
+   ],
+   "filament_type": [
+    "PLA"
+   ],
+   "filament_colour": [
+    "#D9D9D9"
+   ],
+   "filament_map": [
+    "1"
+   ],
+   "filament_map_mode": "Manual",
+   "nozzle_diameter": [
+    "0.4",
+    "0.4"
+   ],
+   "extruder_nozzle_volume_type": [
+    "Standard",
+    "Standard"
+   ],
+   "nozzle_volume_type": [
+    "Standard",
+    "Standard"
+   ],
+   "default_nozzle_volume_type": [
+    "Standard",
+    "Standard"
+   ],
+   "print_extruder_id": [
+    "1",
+    "1",
+    "1",
+    "2",
+    "2",
+    "2"
+   ],
+   "printer_extruder_id": [
+    "1",
+    "1",
+    "1",
+    "2",
+    "2",
+    "2"
+   ],
+   "printer_extruder_variant": [
+    "Direct Drive Standard",
+    "Direct Drive High Flow",
+    "Direct Drive E3D High Flow",
+    "Bowden Standard",
+    "Bowden High Flow",
+    "Bowden E3D High Flow"
+   ],
+   "nozzle_temperature_initial_layer": [
+    "220",
+    "220",
+    "220",
+    "220",
+    "220",
+    "220"
+   ],
+   "nozzle_temperature": [
+    "220",
+    "220",
+    "220",
+    "220",
+    "220",
+    "220"
+   ],
+   "textured_plate_temp_initial_layer": [
+    "55"
+   ],
+   "textured_plate_temp": [
+    "55"
+   ],
+   "hot_plate_temp": [
+    "55"
+   ],
+   "cool_plate_temp": [
+    "35"
+   ],
+   "supertack_plate_temp": [
+    "45"
+   ],
+   "eng_plate_temp": [
+    "55"
+   ],
+   "chamber_temperatures": [
+    "0"
+   ],
+   "enable_prime_tower": "1",
+   "initial_layer_print_height": "0.2",
+   "initial_layer_speed": [
+    "50",
+    "50",
+    "50",
+    "50",
+    "50",
+    "50"
+   ],
+   "seam_position": "aligned",
+   "temperature_vitrification": [
+    "45"
+   ],
+   "slow_down_layer_time": [
+    "8"
+   ],
+   "auxiliary_fan": "1",
+   "brim_object_gap": "0.1"
+  },
+  "parts": {
+   "middle_scoop_sharp": {
+    "high": 230.5,
+    "foot_mm2": 1015.5,
+    "narrow": 15.4,
+    "brim": 8.0,
+    "hold_N": 4.5,
+    "hold_without_brim_N": 0.35,
+    "top_moves_mm": 0.43,
+    "neck_mm2": 123.8
+   }
+  },
+  "extruders": [
+   "1"
+  ],
+  "plate": {
+   "plater_id": "1",
+   "plater_name": "",
+   "locked": "false",
+   "filament_map_mode": "Manual",
+   "filament_maps": "1",
+   "gcode_file": "",
+   "thumbnail_file": "Metadata/plate_1.png"
+  }
+ },
+ {
+  "tag": "13e",
+  "file": "13e_ribs_for_the_cart.3mf",
+  "minutes": 236,
+  "settings": {
+   "curr_bed_type": "Textured PEI Plate",
+   "filament_settings_id": [
+    "Generic PLA @BBL X2D 0.4 nozzle"
+   ],
+   "filament_type": [
+    "PLA"
+   ],
+   "filament_colour": [
+    "#D9D9D9"
+   ],
+   "filament_map": [
+    "1"
+   ],
+   "filament_map_mode": "Manual",
+   "nozzle_diameter": [
+    "0.4",
+    "0.4"
+   ],
+   "extruder_nozzle_volume_type": [
+    "Standard",
+    "Standard"
+   ],
+   "nozzle_volume_type": [
+    "Standard",
+    "Standard"
+   ],
+   "default_nozzle_volume_type": [
+    "Standard",
+    "Standard"
+   ],
+   "print_extruder_id": [
+    "1",
+    "1",
+    "1",
+    "2",
+    "2",
+    "2"
+   ],
+   "printer_extruder_id": [
+    "1",
+    "1",
+    "1",
+    "2",
+    "2",
+    "2"
+   ],
+   "printer_extruder_variant": [
+    "Direct Drive Standard",
+    "Direct Drive High Flow",
+    "Direct Drive E3D High Flow",
+    "Bowden Standard",
+    "Bowden High Flow",
+    "Bowden E3D High Flow"
+   ],
+   "nozzle_temperature_initial_layer": [
+    "220",
+    "220",
+    "220",
+    "220",
+    "220",
+    "220"
+   ],
+   "nozzle_temperature": [
+    "220",
+    "220",
+    "220",
+    "220",
+    "220",
+    "220"
+   ],
+   "textured_plate_temp_initial_layer": [
+    "55"
+   ],
+   "textured_plate_temp": [
+    "55"
+   ],
+   "hot_plate_temp": [
+    "55"
+   ],
+   "cool_plate_temp": [
+    "35"
+   ],
+   "supertack_plate_temp": [
+    "45"
+   ],
+   "eng_plate_temp": [
+    "55"
+   ],
+   "chamber_temperatures": [
+    "0"
+   ],
+   "enable_prime_tower": "1",
+   "initial_layer_print_height": "0.2",
+   "initial_layer_speed": [
+    "50",
+    "50",
+    "50",
+    "50",
+    "50",
+    "50"
+   ],
+   "seam_position": "aligned",
+   "temperature_vitrification": [
+    "45"
+   ],
+   "slow_down_layer_time": [
+    "8"
+   ],
+   "auxiliary_fan": "1",
+   "brim_object_gap": "0.1"
+  },
+  "parts": {
+   "ring_1_piece_1": {
+    "high": 18.9,
+    "foot_mm2": 932.9,
+    "narrow": 53.8,
+    "brim": 0,
+    "hold_N": 35.43,
+    "hold_without_brim_N": 35.43,
+    "top_moves_mm": 0,
+    "neck_mm2": 528.7
+   },
+   "ring_1_piece_2": {
+    "high": 18.9,
+    "foot_mm2": 932.9,
+    "narrow": 53.8,
+    "brim": 0,
+    "hold_N": 35.43,
+    "hold_without_brim_N": 35.43,
+    "top_moves_mm": 0,
+    "neck_mm2": 528.7
+   },
+   "ring_2_piece_1": {
+    "high": 18.9,
+    "foot_mm2": 932.9,
+    "narrow": 53.8,
+    "brim": 0,
+    "hold_N": 35.43,
+    "hold_without_brim_N": 35.43,
+    "top_moves_mm": 0,
+    "neck_mm2": 528.7
+   },
+   "ring_2_piece_2": {
+    "high": 18.9,
+    "foot_mm2": 932.9,
+    "narrow": 53.8,
+    "brim": 0,
+    "hold_N": 35.43,
+    "hold_without_brim_N": 35.43,
+    "top_moves_mm": 0,
+    "neck_mm2": 528.7
+   },
+   "ring_3_piece_1": {
+    "high": 18.9,
+    "foot_mm2": 932.9,
+    "narrow": 53.8,
+    "brim": 0,
+    "hold_N": 35.43,
+    "hold_without_brim_N": 35.43,
+    "top_moves_mm": 0,
+    "neck_mm2": 528.7
+   },
+   "ring_3_piece_2": {
+    "high": 18.9,
+    "foot_mm2": 932.9,
+    "narrow": 53.8,
+    "brim": 0,
+    "hold_N": 35.43,
+    "hold_without_brim_N": 35.43,
+    "top_moves_mm": 0,
+    "neck_mm2": 528.7
+   },
+   "ring_4_piece_1": {
+    "high": 18.9,
+    "foot_mm2": 932.9,
+    "narrow": 53.8,
+    "brim": 0,
+    "hold_N": 35.43,
+    "hold_without_brim_N": 35.43,
+    "top_moves_mm": 0,
+    "neck_mm2": 528.7
+   },
+   "ring_4_piece_2": {
+    "high": 18.9,
+    "foot_mm2": 932.9,
+    "narrow": 53.8,
+    "brim": 0,
+    "hold_N": 35.43,
+    "hold_without_brim_N": 35.43,
+    "top_moves_mm": 0,
+    "neck_mm2": 528.7
+   }
+  },
+  "extruders": [
+   "1"
+  ],
+  "plate": {
+   "plater_id": "1",
+   "plater_name": "",
+   "locked": "false",
+   "filament_map_mode": "Manual",
+   "filament_maps": "1",
+   "gcode_file": "",
+   "thumbnail_file": "Metadata/plate_1.png"
+  }
+ },
+ {
+  "tag": "14",
+  "file": "14_first_black_piece.3mf",
+  "minutes": 44,
+  "settings": {
+   "curr_bed_type": "Textured PEI Plate",
+   "filament_settings_id": [
+    "Generic PPA-CF @BBL X2D 0.4 nozzle"
+   ],
+   "filament_type": [
+    "PPA-CF"
+   ],
+   "filament_colour": [
+    "#262626"
+   ],
+   "filament_map": [
+    "1"
+   ],
+   "filament_map_mode": "Manual",
+   "nozzle_diameter": [
+    "0.4",
+    "0.4"
+   ],
+   "extruder_nozzle_volume_type": [
+    "Standard",
+    "Standard"
+   ],
+   "nozzle_volume_type": [
+    "Standard",
+    "Standard"
+   ],
+   "default_nozzle_volume_type": [
+    "Standard",
+    "Standard"
+   ],
+   "print_extruder_id": [
+    "1",
+    "1",
+    "1",
+    "2",
+    "2",
+    "2"
+   ],
+   "printer_extruder_id": [
+    "1",
+    "1",
+    "1",
+    "2",
+    "2",
+    "2"
+   ],
+   "printer_extruder_variant": [
+    "Direct Drive Standard",
+    "Direct Drive High Flow",
+    "Direct Drive E3D High Flow",
+    "Bowden Standard",
+    "Bowden High Flow",
+    "Bowden E3D High Flow"
+   ],
+   "nozzle_temperature_initial_layer": [
+    "290",
+    "290",
+    "290",
+    "290",
+    "290",
+    "290"
+   ],
+   "nozzle_temperature": [
+    "290",
+    "290",
+    "290",
+    "290",
+    "290",
+    "290"
+   ],
+   "textured_plate_temp_initial_layer": [
+    "100"
+   ],
+   "textured_plate_temp": [
+    "100"
+   ],
+   "hot_plate_temp": [
+    "100"
+   ],
+   "cool_plate_temp": [
+    "0"
+   ],
+   "supertack_plate_temp": [
+    "0"
+   ],
+   "eng_plate_temp": [
+    "100"
+   ],
+   "chamber_temperatures": [
+    "60"
+   ],
+   "enable_prime_tower": "1",
+   "initial_layer_print_height": "0.2",
+   "initial_layer_speed": [
+    "50",
+    "50",
+    "50",
+    "50",
+    "50",
+    "50"
+   ],
+   "seam_position": "aligned",
+   "temperature_vitrification": [
+    "70"
+   ],
+   "slow_down_layer_time": [
+    "2"
+   ],
+   "auxiliary_fan": "1",
+   "brim_object_gap": "0.1"
+  },
+  "parts": {
+   "short_plug": {
+    "high": 22.0,
+    "foot_mm2": 642.0,
+    "narrow": 28.6,
+    "brim": 8.0,
+    "hold_N": 39.58,
+    "hold_without_brim_N": 10.43,
+    "top_moves_mm": 0,
+    "neck_mm2": 304.6
+   }
+  },
+  "extruders": [
+   "1"
+  ],
+  "plate": {
+   "plater_id": "1",
+   "plater_name": "",
+   "locked": "false",
+   "filament_map_mode": "Manual",
+   "filament_maps": "1",
+   "gcode_file": "",
+   "thumbnail_file": "Metadata/plate_1.png"
+  }
+ }
+]

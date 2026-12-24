@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Next, GrappStar</title>
-<meta name="claude:search" content="The roadmap of GrappStar: the six tests that matter most, why the present launcher is only a test machine, a table of which rover would come free, three drawn ways (a screw set first, a scoop laid out first, a light launcher that throws the scoop), three small tests that decide between them, goals for 2027 to 2029, a list of guesses with what happens if they are wrong, and stop signs agreed in advance. It could also be found as a project plan or a research agenda. A rope with knots runs down the page.">
-<meta name="description" content="What comes next for GrappStar: six tests, what a launcher that frees a rover must weigh, three ways to do it, a plan for three years, the guesses that matter most, and the points where we would stop.">
+<meta name="claude:search" content="The roadmap of GrappStar: four small tests that come first with our guesses and empty boxes for the results, six tests of the machine, why the present launcher is only a test machine, a table of which rover would come free, three drawn ways (a screw set first, a scoop laid out first, a light launcher that throws the scoop), the small tests that decide between them, goals for 2027 to 2029, a list of guesses with what happens if they are wrong, and stop signs agreed in advance. It could also be found as a project plan or a research agenda. A rope with knots runs down the page.">
+<meta name="description" content="What comes next for GrappStar: four small tests first, six tests of the machine, what a launcher that frees a rover must weigh, three ways to do it, a plan for three years, the guesses that matter most, and the points where we would stop.">
 <meta name="theme-color" content="#141210">
 <link rel="icon" href="media/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/fonts.css">
@@ -30,10 +30,38 @@
   <p class="made">Computer picture, calculated, not filmed. About twice as fast as calculated</p>
 </section>
 
+<section class="band sand ground g3" id="first">
+  <div class="in">
+    <div class="head"><h2>What we test first</h2>
+      <p class="lead">Four small tests. Nothing is thrown, and nobody has done one yet. Our guesses were written down on 24 December 2026, and nobody may change them after the test. The boxes are empty until somebody has measured.</p></div>
+    <div class="goal"><svg class="draw" id="f-drill" viewBox="0 -130 700 340" role="img" aria-label="One drill leans on the ground at 45 degrees. A finger pushes along it, the other hand turns it."></svg><noscript><p class="capn">This drawing needs JavaScript. It shows: One drill leans on the ground at 45 degrees. A finger pushes along it, the other hand turns it.</p></noscript>
+      <div><h3>Does one drill go into the soil?</h3><p>Push as gently as the dart would, like 150 g resting on it, and turn the drill 40 times by hand. Then measure how deep it is.</p>
+        <table class="guess"><caption>Garden ground, not dug. All the way in is 61 mm</caption><thead><tr><td></td><th scope="col">Guess</th><th scope="col">Range</th><th scope="col">Measured</th></tr></thead>
+          <tbody><tr data-guess="EXPECT-ordinary-150-A"><th scope="row">By our first sum</th><td><b>9 mm</b></td><td>4 to 61</td><td class="box"><span class="vh">not measured yet</span></td></tr><tr data-guess="EXPECT-ordinary-150-B"><th scope="row">By our second sum</th><td><b>35 mm</b></td><td>10 to 61</td><td class="box"><span class="vh">not measured yet</span></td></tr></tbody></table>
+        <p class="dim"><b>A no is a result:</b> then the tip of the drill changes before anything else is built.</p></div></div>
+    <div class="goal"><svg class="draw" id="f-garden" viewBox="0 0 700 330" role="img" aria-label="Three printed pieces stand in the soil: a thick stick, a long screw and a middle stick. A luggage scale pulls the screw sideways."></svg><noscript><p class="capn">This drawing needs JavaScript. It shows: Three printed pieces stand in the soil: a thick stick, a long screw and a middle stick. A luggage scale pulls the screw sideways.</p></noscript>
+      <div><h3>Does a screw hold more than a stick?</h3><p>Hammer in two sticks and turn in one screw. Pull each one sideways with a luggage scale until it gives way. The middle stick is as thick as the core of the screw. Twelve rounds on two mornings.</p>
+        <table class="guess"><caption>Settled garden soil, highest pull in the first 5 cm</caption><thead><tr><td></td><th scope="col">Guess</th><th scope="col">Range</th><th scope="col">Measured</th></tr></thead>
+          <tbody><tr data-guess="GARDEN-thick_stick-settled_soil"><th scope="row">Thick stick</th><td><b>6.1 kg</b></td><td>1.5 to 11.0</td><td class="box"><span class="vh">not measured yet</span></td></tr><tr data-guess="GARDEN-long_screw-settled_soil"><th scope="row">Long screw</th><td><b>6.1 kg</b></td><td>1.1 to 11.0</td><td class="box"><span class="vh">not measured yet</span></td></tr><tr data-guess="GARDEN-middle_stick-settled_soil"><th scope="row">Middle stick</th><td><b>5.0 kg</b></td><td>1.2 to 9.4</td><td class="box"><span class="vh">not measured yet</span></td></tr></tbody></table>
+        <p class="dim"><b>A no is a result:</b> if the screw holds no more, its thread only helps it to get in. By our own guess it holds just as much as the thick stick.</p></div></div>
+    <div class="goal"><svg class="draw" id="f-table" viewBox="0 20 700 290" role="img" aria-label="A small cart stands in a tray of salt. A thread runs over the rim to a cup that hangs beside the table."></svg><noscript><p class="capn">This drawing needs JavaScript. It shows: A small cart stands in a tray of salt. A thread runs over the rim to a cup that hangs beside the table.</p></noscript>
+      <div><h3>Do turning wheels make it easier?</h3><p>A cart of 185 g is stuck in a tray of salt. Pour salt into a cup on a thread until the cart comes out. Eight times with blocked wheels, eight times with wheels that turn.</p>
+        <table class="guess"><caption>Weight in the cup</caption><thead><tr><td></td><th scope="col">Guess</th><th scope="col">Range</th><th scope="col">Measured</th></tr></thead>
+          <tbody><tr data-guess="WHEEL-table-locked"><th scope="row">Wheels blocked</th><td><b>340 g</b></td><td>215 to 600</td><td class="box"><span class="vh">not measured yet</span></td></tr><tr data-guess="WHEEL-table-turning"><th scope="row">Wheels turn freely</th><td><b>170 g</b></td><td>70 to 310</td><td class="box"><span class="vh">not measured yet</span></td></tr></tbody></table>
+        <p class="dim"><b>A no is a result:</b> if both need the same, turning wheels save nothing and the winch has to do it all.</p></div></div>
+    <div class="goal"><svg class="draw" id="g-cart" viewBox="0 -30 700 240" role="img" aria-label="A cart sunk to its axles in dry sand is pulled out with a luggage scale."></svg><noscript><p class="capn">This drawing needs JavaScript. It shows: A cart sunk to its axles in dry sand is pulled out with a luggage scale.</p></noscript>
+      <div><h3>How hard is a stuck cart to pull out?</h3><p>The same question outside: a cart of 5 kg, sunk to its axles in dry sand, and a luggage scale.</p>
+        <table class="guess"><caption>Dry sand, highest pull</caption><thead><tr><td></td><th scope="col">Guess</th><th scope="col">Range</th><th scope="col">Measured</th></tr></thead>
+          <tbody><tr data-guess="SAND-locked"><th scope="row">Wheels blocked</th><td><b>5 kg</b></td><td>4 to 11.5</td><td class="box"><span class="vh">not measured yet</span></td></tr><tr data-guess="SAND-free"><th scope="row">Wheels turn freely</th><td><b>2.8 kg</b></td><td>1.3 to 5.5</td><td class="box"><span class="vh">not measured yet</span></td></tr></tbody></table>
+        <p class="dim"><b>A no is a result:</b> if wheels that turn still need more than 0.8 times the weight, none of our ideas will free a rover from sand.</p></div></div>
+    <p class="small dim" style="margin-top:26px;max-width:46em">These are guesses from sums and from judgement, not chances. Our two sums for the drill do not agree, so both stand here. More guesses, 240 in all, are on the list we sign before the first test.</p>
+  </div>
+</section>
+
 <section class="band topsoil ground">
   <div class="in">
-    <div class="head"><h2>Six tests that matter most</h2>
-      <p class="lead">The number of tries is fixed before the start. Every failure counts and gets written down.</p></div>
+    <div class="head"><h2>Then the machine: six tests</h2>
+      <p class="lead">They need the real dart, and most of them the launcher too. The number of tries is fixed before the start. Every failure counts and gets written down.</p></div>
     <ol class="rope-list" id="tests">
       <li><b>Throw</b><p>Speed and distance. Ten shots for each number of springs, filmed at 240 pictures a second.</p></li>
       <li><b>Stand up</b><p>Thirty landings from real throws or drops.</p></li>
@@ -112,7 +140,8 @@
 
 <section class="band sky idea" id="turn">
   <div class="in head"><h2>Three ways to do better</h2>
-    <p class="lead">Each one is a drawing with its sums. None of them is built. They stand in the order in which we would build them. The first throws nothing at all, and the picture shows how it would work.</p></div>
+    <p class="lead">Each one is a drawing with its sums. None of them is built, and by our newest sum most likely none should be. The first throws nothing at all, and the picture shows how it would work.</p>
+    <p class="lead" style="margin-top:14px">We took a rover of 3 kg on level sand and let a program walk through our own tests in 100 imagined places. <b>In 58 of them the answer was that no machine is worth building, in 32 a scoop, and in 10 the screw.</b> These are guesses pushed through a sum, not chances. On 23 December the screw was still in front, with 41.</p></div>
   <svg class="draw ahead" role="img" aria-label="Side view: a rover turns an anchor screw into firm ground, tests it with a pull, drives on into loose sand, gets stuck and winds itself back"></svg><noscript><p class="capn">This drawing needs JavaScript. It shows: Side view: a rover turns an anchor screw into firm ground, tests it with a pull, drives on into loose sand, gets stuck and winds itself back</p></noscript>
 </section>
 <section class="band loam ground g2">
@@ -121,15 +150,15 @@
     <div class="ways">
       <article><img src="media/next-ways.webp" alt="Drawing: a small orange screw goes 10 cm into the soil under a slide with a motor, pressed down by a water bottle" width="1200" height="2400" loading="lazy" style="object-position:0 0">
         <h3>1. Set a screw first</h3>
-        <p><b>This is the next one to build,</b> if its hand test is good. </p><p>For soil that sticks together. The robot stops on firm ground, turns a 10 cm screw in, pulls on it as a test, and only then drives into the soft part with the line running out. If it gets stuck, it winds itself back. The whole set might weigh 0.45 kg. That is a guess.</p>
-        <p class="dim"><b>Its weak side.</b> It helps only a robot that set it in time, and it brings the robot back, not across. In settled garden soil the motor should turn the screw all the way in 1 to 6 times out of 10. What it holds there is anybody's guess: our sums say 1 to 10 kg. The small motor we have gives the winch about 21 N, or 31 at 12 volts, enough for a robot of 2 or 3 kg. The picture is the garden kit that tests the screw.</p></article>
+        <p><b>Our favourite until 24 December.</b> Now it comes last, but its test is the cheapest, so we still do it first.</p><p>For soil that sticks together. The robot stops on firm ground, turns a 10 cm screw in, pulls on it as a test, and only then drives into the soft part with the line running out. If it gets stuck, it winds itself back. The whole set might weigh 0.45 kg. That is a guess.</p>
+        <p class="dim"><b>Its weak side.</b> It helps only a robot that set it in time, and it brings the robot back, not across. Turning helps a screw into the ground less than we had thought. A rover of 3 kg can press with only 0.9 kg. By our sums the screw then stops after about 2.6 cm and holds about 0.4 kg there, somewhere between 0 and 1.5. With a longer point it is 3.6 cm and 0.9 kg. It should hold 2.5. A hole knocked in first would help, but a small rover cannot knock one. The picture is the garden kit that tests the screw.</p></article>
       <article><img src="media/next-ways.webp" alt="Drawing: an orange scoop, a pointed blade with a long arm and a hoop, stands on its nose and the end of its arm" width="1200" height="2400" loading="lazy" style="object-position:0 50%">
         <h3>2. Lay out a scoop first</h3>
         <p>For dry sand, where that screw holds only about 4&nbsp;N. The scoop is one printed piece of 119 g, about 140 with coins. The pull itself makes it dig in. In the simulation it holds 55 N, somewhere between 30 and 90. Pulled tight before the crossing, it could bring back 2, 3 and 5 kg on level sand, if the pull stays under 0.87, 0.62 and 0.39 of the weight.</p>
         <p class="dim"><b>Its weak side.</b> It has to slip 60 to 120 cm to reach its highest pull. It is for dry sand only, never for a lawn or settled soil. Its edge must be filed thin, and plastic wears. A person has to lay it down, how a rover could do that is not drawn. A plough thrown by others held 75 N, measured, so ours is not stronger.</p></article>
       <article><img src="media/next-ways.webp" alt="Drawing: a light launcher, a sloping rail with an orange scoop at its low end and a small winch at the front edge of the deck" width="1200" height="2400" loading="lazy" style="object-position:0 100%">
         <h3>3. Throw the scoop</h3>
-        <p><b>The idea this project began with, but not the next machine to build.</b> A screw set before the crossing is lighter, throws nothing, and can be tested by its own pull.</p>
+        <p><b>The idea this project began with, but not the next machine to build.</b> Laid out or thrown, the scoop is now ahead of the screw. Which of the two it may be depends on the letter to the police registry.</p>
         <p>The throw has one strong point: it is for a rover that is already stuck, with nobody near. This light launcher has one spring, and its line leaves from a winch at the front edge, low down. Worked by hand it comes to 0.72 kg as drawn. It throws slowly, about 3.0 m far, somewhere between 2.4 and 3.5.</p>
         <p class="dim"><b>Its weak side.</b> The scoop needs 40 to 66 cm to dig in, and the winch must stop 80 cm before it, or the steep line lifts it out. That leaves the rover 1.6&nbsp;m if all goes well, and 0.76&nbsp;m after a short throw and slow digging. It needs 0.5 to 0.6 m to climb out of its own hole. The scoop that can be thrown is a small one of 104 g. It holds about 30 N, and anything from 0 to 55 is possible. With a motor and a battery it weighs about 0.87&nbsp;kg, over the goal. A stone or firm sand can break the scoop. The deck must be 40 cm long. And no spring goes in before the police registry has answered.</p>
         <p><b>A second team found mistakes in this drawing. The hooks are mended on paper, and the way the line is laid is changed on paper. None of it has been tried.</b></p></article>
@@ -140,15 +169,13 @@
 
 <section class="band clay ground g3">
   <div class="in">
-    <div class="head"><h2>Three small tests decide</h2>
-      <p class="lead">More sums will not settle it. These tests need no launcher, and nothing is thrown. Glasses are on, and nobody stands in line with the cord. Our guess is written down first, and so is the number that makes us turn round.</p></div>
-    <div class="goal"><svg class="draw" id="g-cart" viewBox="0 0 700 330" role="img" aria-label="A cart sunk to its axles in dry sand is pulled out with a luggage scale."></svg><noscript><p class="capn">This drawing needs JavaScript. It shows: A cart sunk to its axles in dry sand is pulled out with a luggage scale.</p></noscript>
-      <div><h3>A stuck cart: does any of this work in sand?</h3><p>It begins at the table: a small cart of 185 g in a box of dry grains, eight times with blocked wheels and eight times with free ones. Then a cart of 5 kg outside in the sand. There our guess is 5.0 kg blocked and 2.8 kg free.</p><p class="dim">If wheels that turn still need more than 0.8 times the weight, all three ways are off for sand.</p></div></div>
-    <div class="goal"><svg class="draw" id="g-turn" viewBox="0 0 700 430" role="img" aria-label="A printed screw 10 cm long is turned into the soil and then pulled sideways with a luggage scale."></svg><noscript><p class="capn">This drawing needs JavaScript. It shows: A printed screw 10 cm long is turned into the soil and then pulled sideways with a luggage scale.</p></noscript>
-      <div><h3>Ten screws: which way comes first?</h3><p>The 10 cm screw goes into garden soil with 1.5 kg of push, ten times, always in a new spot. Then it is pulled level at the depth it reached. The first three, by hand, take 30 minutes and 1.2 hours of printing.</p><p class="dim">If 8 of 10 hold 2.5 kg, way 1 is built first. We are about 65 percent sure of that order. If half of them hold under 1 kg, the small screw is out.</p></div></div>
+    <div class="head"><h2>Which of the three ways?</h2>
+      <p class="lead">More sums will not settle it. <a href="#first">The stuck cart</a> comes first: if turning wheels do not help enough, all three ways are off for sand. Then these two decide. They need no launcher, and nothing is thrown. Glasses are on, and nobody stands in line with the cord. Our guess is written down first, and so is the number that makes us turn round.</p></div>
+    <div class="goal"><svg class="draw" id="g-turn" viewBox="0 0 700 430" role="img" aria-label="A printed screw 10 cm long is turned into the soil and then pulled level with a luggage scale."></svg><noscript><p class="capn">This drawing needs JavaScript. It shows: A printed screw 10 cm long is turned into the soil and then pulled level with a luggage scale.</p></noscript>
+      <div><h3>One screw, twelve tries: how deep does it go?</h3><p>The 10 cm screw goes into garden soil by hand, pressed only as hard as the rover could. Then it is pulled level at the depth it reached. The last three go into a hole knocked in first. It takes an hour, and 46 minutes of printing.</p><p class="dim">For a rover of 3 kg it is passed if 2 of the first 3 hold 2.5 kg and then 8 of 10 more. By our sums that happens in 15 of 100 places. If not, a rover of that size cannot set this screw in this soil.</p></div></div>
     <div class="goal"><svg class="draw" id="g-plough" viewBox="0 0 700 430" role="img" aria-label="A scoop is dragged 1.2 metres through dry sand on a low line and digs itself in."></svg><noscript><p class="capn">This drawing needs JavaScript. It shows: A scoop is dragged 1.2 metres through dry sand on a low line and digs itself in.</p></noscript>
       <div><h3>One scoop: is the throw worth it?</h3><p>Dragged 120 cm through dry sand on a low line. It counts with its highest pull.</p><p class="dim">Way 3 is worth building only if the scoop holds 2.5 kg in 8 of 10 pulls after 66 cm, turning wheels need under 0.35 of the weight, and the letter about the spring is answered with yes. If its highest pull averages under 4.3 kg, the plough of the others is the better choice.</p></div></div>
-    <p class="lead m" style="margin-top:clamp(26px,3vw,44px)">So the screws decide between setting and throwing, and the cart decides whether sand is possible at all. If everything fails, we say so and publish the data. A clear no is a good result.</p>
+    <p class="lead m" style="margin-top:clamp(26px,3vw,44px)">The screw is the cheaper of the two, so it comes first. The cart decides the most: whether sand is possible at all. If everything fails, and that is what our sums expect, we say so and publish the data. A clear no is a good result.</p>
     <p class="dim" style="margin-top:18px;max-width:46em">A robot of 17 to 20 kg is another job. It needs a set of about 2 kg and 125 to 145 N on a 30 degree slope, with wheels that roll freely. Its own tests, a broom handle, a 25 cm screw and a plough of 500 g, wait until the small ones are done.</p>
   </div>
 </section>
@@ -158,7 +185,7 @@
     <div class="head"><h2>Three years, if the soil agrees</h2></div>
     <ol class="years">
       <li><h3>2027: prove it in soil</h3><p>The six tests are done. Five rover teams have been asked how often they get stuck and what they do then. The question of the law is answered in writing.</p></li>
-      <li><h3>2028: make it useful for one real rover</h3><p>The way the small tests point to is built for a rover of 2 to 5 kg, 0.8 kg at most, with a low line. One team outside the project uses it for a season. A robot of 17 to 20 kg comes after that.</p></li>
+      <li><h3>2028: make it useful for one real rover</h3><p>If one of the ways passes its tests, it is built for a rover of 2 to 5 kg, 0.8 kg at most, with a low line. One team outside the project uses it for a season. A robot of 17 to 20 kg comes after that.</p></li>
       <li><h3>2029: choose one way</h3><p>Research at a university, open hardware as a kit, or a company, but only if somebody has already paid. Stopping is also fine, with everything written up.</p></li>
     </ol>
   </div>
@@ -168,7 +195,7 @@
   <div class="in">
     <div class="head"><h2>The guesses that matter most</h2>
       <p class="lead">Nobody has measured these yet. If one is wrong, only the parts named here are made again.</p></div>
-    <table class="stack">
+    <table class="stack" aria-label="The guesses that matter most">
       <thead><tr><th scope="col">We assumed</th><th scope="col">If that is wrong</th><th scope="col">How we find out</th></tr></thead>
       <tbody>
         <tr><th scope="row">The wiper motor gives 6 N m</th><td>two springs instead of three</td><td>hang a scale on it</td></tr>
@@ -196,7 +223,7 @@
   <a class="nextup" href="try.html"><span class="dim">Would any of this help your robot? Weight, ground and slope, and an honest answer.</span><b>Try the numbers</b></a>
   <div class="hole" aria-hidden="true"></div>
   <div class="cols">
-    <div class="small dim m"><p>State of 23 December 2026. No complete machine exists yet, nothing of this version has been fired, and no drill of it has been in soil. Hollow figures on this site are calculated, solid ones are real.</p><p>Pictures are rendered from the drawings. Built with the help of AI.</p></div>
+    <div class="small dim m"><p>State of 24 December 2026. No complete machine exists yet, nothing of this version has been fired, and no drill of it has been in soil. Hollow figures on this site are calculated, solid ones are real.</p><p>Pictures are rendered from the drawings. Built with the help of AI.</p></div>
     <ul class="small"><li><a href="dart.html">Dart</a></li><li><a href="launcher.html">Launcher</a></li><li><a href="films.html">Films</a></li><li><a href="proof.html">Proof</a></li></ul>
     <ul class="small"><li><a href="why.html">Why</a></li><li><a href="build.html">Build</a></li><li><a href="next.html">Next</a></li><li><a href="try.html">Try it</a></li><li><a href="proof.html#made">How it was made</a></li><li><a href="story.html">How it got here</a></li><li><a href="data.html">Open data</a></li></ul>
   </div>

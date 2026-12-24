@@ -25,11 +25,14 @@ def expected(q, lost, first=.20, stuck=.95):
     return q[np.argmax(lost >= stuck)] - q[np.argmax(lost >= first)]
 
 
-def frames(tr, fps=60, turns_s=1.0, shake=0.0, light=1.0, warm=0.0, gap=0.0, green=True, wheel=40.0, seed=0, direction=1, tilt=0.0, noise=3.0):
-    """shake: mm of the hand. light: 1 = good, .25 = dim. gap: seconds in which a hand covers the wheel (three times)."""
+def frames(tr, fps=60, turns_s=1.0, shake=0.0, light=1.0, warm=0.0, gap=0.0, green=True, wheel=40.0, seed=0, direction=1, tilt=0.0, noise=3.0, slow_start=0.0, start_slip=0.0):
+    """shake: mm of the hand. light: 1 = good, .25 = dim. gap: seconds in which a hand covers the wheel (three times).
+    slow_start: seconds until the motor has its full speed. start_slip: turns that the wheel spins on the spot before it gets going."""
     r = np.random.default_rng(seed)
     q, way, sink, _ = tr
-    T = q[-1] / turns_s
+    if start_slip:
+        q, way, sink = np.r_[0, q + start_slip], np.r_[0, way], np.r_[0, sink]
+    T = q[-1] / turns_s + slow_start / 2
     ph, fr = r.uniform(0, 6.28, (3, 3)), r.uniform(.4, 3.0, (3, 3))
     bed = np.clip(r.normal(232, 10, (H, W, 1)) + r.normal(0, 2, (H, W, 3)), 0, 255).astype(np.uint8)
     back = cv2.GaussianBlur(cv2.resize(r.integers(60, 170, (9, 16, 3), np.uint8).astype(np.uint8), (W, H), interpolation=cv2.INTER_CUBIC), (0, 0), 9)
@@ -39,7 +42,7 @@ def frames(tr, fps=60, turns_s=1.0, shake=0.0, light=1.0, warm=0.0, gap=0.0, gre
     covers = [T * f for f in (.3, .55, .8)] if gap else []
     for i in range(int(T * fps)):
         t = i / fps
-        a = t * turns_s
+        a = turns_s * (t * t / (2 * slow_start) if t < slow_start else t - slow_start / 2)
         x, z = np.interp(a, q, way), np.interp(a, q, sink)
         im = back.copy()
         im[level:] = bed[level:]

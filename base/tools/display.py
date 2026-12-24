@@ -66,7 +66,7 @@ GROUPS = [
 ]
 REAL = {   # real parts for the fit check: display name -> (source patterns, bought ref)
     "real_dart": (["launch_dart"], "KEDGE v34 dart (built separately)"),
-    "real_wiper_motor": (["frame_wiper_motor"], "12 V wiper motor (Harry's)"),
+    "real_wiper_motor": (["frame_wiper_motor"], "12 V wiper motor (the builder's)"),
     "real_wiper_shaft": (["frame_wiper_shaft"], "(part of the wiper motor)"),
 }
 SPRING_PATS = ["launch_spring_l_*", "launch_spring_r_*"]
@@ -296,7 +296,7 @@ class Builder:
                  "on 4 standoffs (M3 inserts or self tap), DRV8833 and MP1584 pockets with cable-tie slots")
         bm = EB.board_models()
         for n, ref in BOARDS.items():
-            self.add("real_" + n.replace("frame_pcb_", "pcb_"), bm[n], M, None, f"{ref} (Harry's)",
+            self.add("real_" + n.replace("frame_pcb_", "pcb_"), bm[n], M, None, f"{ref} (the builder's)",
                      material="bought", color="#2e7d4f", bought=ref)
 
     def real_parts(self):
@@ -306,7 +306,7 @@ class Builder:
             self.add(nm, p.solid, self.W[n], None, ref, [n], material="bought", color=p.color, bought=ref)
         for n in self.match(SPRING_PATS):
             p = self.A.parts[n]
-            self.add("real_" + n.replace("launch_", ""), p.solid, self.W[n], None, "Century C-243 spring (Harry's)", [n],
+            self.add("real_" + n.replace("launch_", ""), p.solid, self.W[n], None, "Century C-243 spring (the builder's)", [n],
                      material="bought", color=p.color, bought="Century C-243" if n.endswith("hook_a") else "")
 
     # ------------------------------------------------------------------------------------------------ dummies
@@ -555,7 +555,7 @@ def note(out, asm, rep, audit_line):
     L.append("  Main axle: its hub end goes onto the real wiper motor shaft through the motor plate; the d12 spigot "
              "carries the sleeve. Motor plate: drops into the leg's slot (glue), leg screwed to the board.")
     L.append("")
-    L.append("HARRY'S REAL PARTS (checked in the model: no clashes)")
+    L.append("THE BUILDER'S REAL PARTS (checked in the model: no clashes)")
     L.append("  Springs: two Century C-243 hang from the printed anchor pins in the rail front posts (or 8 mm rod) to "
              "the pegs under the yoke arms, at their HOME length (slightly stretched, about 10 N each).")
     L.append("  Wiper motor: bolts to the rear face of the motor plate with 3 x M6 through the slots (+-4 mm: the D50 "

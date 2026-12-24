@@ -2,7 +2,7 @@
 
 board_view(lens, rvec, tvec, pattern=(9, 6), square_m=0.025, rng=None) -> BGR uint8
 random_views(lens, n, rng) -> list of pictures with the board at random distances, tilts and places, many near the
-edges of the picture (as README section 7b asks Harry to record them).
+edges of the picture (as README section 7b asks the builder to record them).
 """
 from __future__ import annotations
 

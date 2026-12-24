@@ -1,8 +1,8 @@
 # What we expect in your garden before you try
 
-**Written on 24 December 2026, before any drill of ours was in soil.** Read it, sign it, then dig. After that nobody changes a number here. Code of the numbers: c649f3f6ab.
+**Written on 24 December 2026, before any drill of ours was in soil.** Read it, sign it, then dig. After that nobody changes a number here. Code of the numbers: 7917fe352c.
 
-**The test:** one drill by hand, leaning 45 degrees, always the same push (`BITE_TEST.pdf`; 90 turns only in its last row). Go on to 40 turns even after a yes. Take the **middle of your 3 tries**. **How to read it:** depth along the drill in mm. First the middle, then the range for 8 of 10 gardens. **61 = all the way in.** A and B are our two sums. They disagree, and we show both.
+**The test:** one drill by hand, leaning 45 degrees, always the same push (`BITE_TEST.pdf`; 90 turns only in its last row). Go on to 40 turns. Take the **middle of your 3 tries**. **How to read it:** depth along the drill in mm. First the middle, then the range for 8 of 10 gardens. **61 = all the way in.** A and B are our two sums. They disagree, and we show both.
 
 ## Push 150 g, like the dart with a gentle pull on the rope
 
@@ -41,6 +41,7 @@ Under this depth after 40 turns, **both** sums are wrong there. One line can be 
 | Lawn, hard ground | 1 kg | **12 mm** | |
 
 - **Ordinary ground at 150 g cannot prove us both wrong.** The range goes from 4 mm to all the way in. That is how little we know. But it can choose: **under 10 mm speaks against B.** Going in all the way does not refute A, it only makes A unlikely.
+- **Turned the wrong way, 150 g, 40 turns:** ordinary ground 5 (3 to 8) mm (A), 8 (5 to 14) mm (B). A yes there: about 0 in 100. Of 100 ordinary gardens with a yes the right way, 100 and 99 go at least 1 cm deeper than the wrong way. **If the wrong way goes as deep, the test says nothing about the thread.**
 - **From 40 to 90 turns** we expect 5 mm or more only in 11 (A) to 24 (B) of 100 ordinary gardens. Most others stand still by then, or are all the way in.
 - **One garden is one soil.** So expect nearly all tries yes, or nearly all no. Half and half would surprise us.
 

@@ -2,17 +2,17 @@
 
 **Page to print: [FIRST_HOUR.pdf](FIRST_HOUR.pdf).** This page says the same.
 
-**What the sums expect, so that you can prove them wrong:** 0.6 kg goes 2.4 cm deep, 0.9 kg 3.6 cm, 1.5 kg 5.2 cm. At 0.9 kg only about 1 of 10 holds 2.5 kg. **With the hole:** nearly all the way in, and 9 of 10 hold it. Nobody has tried it.
+**What the sums expect, so that you can prove them wrong:** 0.6 kg goes 2.4 cm deep, 0.9 kg 3.6 cm, 1.5 kg 5.2 cm. At 0.9 kg only about 1 of 10 holds 2.5 kg. **With the hole:** nearly all the way in, and about 7 of 10 hold it. Nobody has tried it.
 
 **Print:** `FIRST_HOUR_plate_PLA.3mf`, 46 minutes, 21 g (Bambu Studio): the red screw and the hand key. Every setting is inside: PLA, 0.28 mm layers, 4 walls, 100 % full, brim 5 mm, no supports. Break the thin stand off the screw, file the point sharp. **Does the head slide into the key?** If not, scrape the roof of the slot flat with a knife. No motor, no machine.
 
 ![The key on the screw](img/first_hour.png)
 
-**You need:** 2 m of your 1 mm line, luggage scale, ruler, kitchen scale, glasses. For the last three tries a hammer and a steel rod or old screwdriver, 6 mm thick. An adult is there. Ask first: no cable or pipe under that spot. Nobody in line with the pull. **Stop at 3 kg:** the plastic can snap.
+**You need:** 2 m of your 1 mm line, luggage scale (none: the thin stick of PULL_WITHOUT_A_SCALE, folder docs/build/HAVE_IT, and leave step 3, the turning, out), ruler, kitchen scale, glasses. For the last three tries a hammer and a steel rod or old screwdriver, 6 mm thick. An adult is there. **No cable, no pipe:** An adult has opened byda.com.au and shows the spot, 1 m away from any likely line. Glasses on, glove on the hand that holds the rod. From 6 to 10 in the morning or after 4, hat, water. Nobody in line with the pull. **Stop at 3 kg:** the plastic can snap.
 
 **Learn three pushes:** press the key on the kitchen scale until it shows **0.6 kg** (all a 2 kg rover can give), **0.9 kg** (3 kg rover), **1.5 kg** (5 kg rover). Do it again before each try. **Never press harder to get it in.**
 
-**Settled garden soil, not dug. Before the first screw: twelve sticks in one straight row, each time a new spot 50 cm away.** Every stick is one try, in that order, and stays in the table. A stone counts as it is: the rover would have met it too.
+**Settled garden soil, not dug. Before the first screw: twelve sticks in one straight row, 50 cm apart.** Every stick is one try, in that order, and stays in the table. A stone counts as it is: the rover would have met it too.
 
 1. Tie the line round the round neck of the screw, a loop that turns easily but cannot slip over the head. Let the rest lie loose on the ground.
 2. Slide the key over the head from the side. Press with the push of this try, turn **right**. **Stop when it goes no deeper** in two turns, or when it is all the way in. Measure the depth. Is the line still loose, or wound round the neck?

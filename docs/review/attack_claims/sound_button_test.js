@@ -1,0 +1,4 @@
+// The sound button on the first screen of the front page can be pressed, with the 3D film running (slow without a graphics card).
+// First a web server in the folder site on port 8123, then: node sound_button_test.js
+const {chromium}=require('playwright');(async()=>{let bad=0;const g=await chromium.launch({args:['--use-angle=swiftshader','--enable-unsafe-swiftshader']});for(const w of [390,1280]){const r=await g.newPage({viewport:{width:w,height:800}});r.setDefaultTimeout(100000);await r.goto('http://localhost:8123/index.html');for(let i=0;i<60&&!await r.locator('.film.whole').count();i++)await r.waitForTimeout(500);
+await r.locator('.hear').click({timeout:20000}).catch(()=>{});await r.waitForTimeout(500);const t=await r.locator('.hear').innerText();if(!/on/i.test(t)){bad++}console.log(w,t);await r.close()}console.log('bad',bad);await g.close();process.exit(bad?1:0)})()

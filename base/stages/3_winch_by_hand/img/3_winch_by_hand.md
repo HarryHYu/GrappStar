@@ -1,5 +1,7 @@
 # Stage 3: the winch by hand
 
+The folder base/print_sets has the same launcher in the fewest files. **To build it, follow base/print_sets** (BOOK_1 first). This sheet is for testing one piece at a time, or for printing one part again.
+
 The winch pulls the line in and also has to let it go in an instant when the dart flies. A collar on a coarse screw does both: turn the shaft one way and the collar walks into the drum's six teeth and takes it along, turn it the other way and the collar walks out again and the drum spins freely. This stage shows by hand that it works, without motor and without springs.
 
 ![All the parts in the order they go together. The numbers are used in the steps; the letters below only show where each part lies on its plate.](explode.jpg "114 mm")
@@ -8,16 +10,20 @@ The winch pulls the line in and also has to let it go in an instant when the dar
 
 | File | Material | What is on it | Settings | Time, weight |
 |---|---|---|---|---|
-| 3a_frame_and_crank.3mf | PLA | A = the hand crank; B = the frame with three walls | 0.2 mm, 100 % infill, no support | 5 h 50 min, 196 g |
-| 3b_winch_try.3mf | PLA | A = the round bearing plate; B = the collar with six teeth; C = the drum; D = the shaft with the coarse screw | 0.2 mm, 100 % infill, no support, brim 5 mm | 4 h 15 min, 150 g |
+| 3a_frame_and_crank.3mf | PLA | A = the hand crank; B = the frame with three walls | 0.2 mm, 100 % infill, no support | 6 h, 196 g |
+| 3b_winch_try.3mf | PLA | A = the round bearing plate; B = the collar with six teeth; C = the drum; D = the shaft with the coarse screw | 0.2 mm, 100 % infill, no support, brim 5 mm | 4 h 15 min, 149 g |
 | 3c_soft_fingers.3mf | TPU | A = the soft rubbing fingers (x2) | 0.2 mm, 100 % infill, no support | 30 min, 5 g |
-| 3d_winch_final.3mf | PPA-CF | A = the round bearing plate; B = the collar with six teeth; C = the drum; D = the winch gear (for stage 5); E = the shaft with the coarse screw | 0.2 mm, 100 % infill, no support, brim 5 mm | 6 h 55 min, 179 g |
+| 3d_winch_final.3mf | PPA-CF | A = the round bearing plate; B = the collar with six teeth; C = the drum; D = the winch gear (for stage 5); E = the shaft with the coarse screw | 0.2 mm, 100 % infill, no support, brim 5 mm | 6 h 55 min, 178 g |
 
 Print 3a, 3b and 3c first and do all the tests with them. 3a and 3c are final parts. When everything works, print 3d (the same parts in PPA-CF, dry the filament first) and do tests 1 and 2 once more with them: these are the ones that stay in the machine.
 
-| ![](3a_frame_and_crank.jpg "42 mm") | ![](3b_winch_try.jpg "42 mm") | ![](3c_soft_fingers.jpg "42 mm") | ![](3d_winch_final.jpg "42 mm") |
-|---|---|---|---|
-| 3a_frame_and_crank | 3b_winch_try | 3c_soft_fingers | 3d_winch_final |
+| ![](3a_frame_and_crank.jpg "85 mm") | ![](3b_winch_try.jpg "85 mm") |
+|---|---|
+| 3a_frame_and_crank | 3b_winch_try |
+
+| ![](3c_soft_fingers.jpg "85 mm") | ![](3d_winch_final.jpg "85 mm") |
+|---|---|
+| 3c_soft_fingers | 3d_winch_final |
 
 ## You need as well
 
@@ -35,7 +41,7 @@ Print 3a, 3b and 3c first and do all the tests with them. 3a and 3c are final pa
 4. Hold the drum and the collar (4) side by side in the WIDE space of the frame, teeth to teeth: the drum next to the wall with the big round opening, the collar on the side where the crank will be. (The narrow space between the other two walls stays empty.)
 5. Push the shaft (5) in through the big round opening, six sided end first: through the drum, then turn it so that the collar climbs onto the coarse screw, then through both walls until the six sided end sticks out on the other side.
 6. Round bearing plate (6) over the thick end of the shaft, its small peg into the hole in the wall, 1 screw M3 x 8 straight into the plastic. Stop when the head touches.
-7. Hand crank (7) onto the six sided end. Turn it slowly: nothing may scrape.
+7. Push the hand crank (7), handle outward, onto the six sided end until its tongue clicks: any of the six sides. Off again: pull the round end of the tongue away from the crank. Turn it slowly: nothing may scrape.
 
 ## Test 1: in and out
 

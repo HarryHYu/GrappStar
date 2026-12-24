@@ -1,13 +1,19 @@
 {
  "round11_try_today_soft_pieces_TPU": {
-  "time": "23m 24s",
-  "grams": 3.78,
+  "time": "24m 0s",
+  "grams": 3.89,
   "brim": 3,
   "says": []
  },
  "round11_try_today_hard_pieces_PLA": {
-  "time": "33m 22s",
-  "grams": 10.77,
+  "time": "54m 16s",
+  "grams": 23.11,
+  "brim": 0,
+  "says": []
+ },
+ "round11_dummy_cell_alone_PLA": {
+  "time": "23m 41s",
+  "grams": 12.35,
   "brim": 0,
   "says": []
  }

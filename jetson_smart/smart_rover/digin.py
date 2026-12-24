@@ -201,7 +201,8 @@ def curve(k: Track, wheel_mm=40.0) -> Curve:
             if (lost[i:i + hold] >= limit).all():
                 return i
         return None
-    j = stays(STUCK)
+    rolls = [i for i in range(len(q) - 6) if (lost[i:i + 6] < .5).all()]           # it may spin a little before it gets going:
+    j = stays(STUCK, rolls[-1] if rolls else 0)                                    # stuck is only what comes after it rolled for the last time
     if j is None:
         i = stays(FIRST)
         if i is None:
@@ -326,7 +327,7 @@ def report(curves, mid, rover_mm, tell=print):
         w = lambda n: ("YES" if n >= 90 else "NO " if n < 50 else "MAYBE") + f" ({n} of 100)"      # noqa: E731
         tell(f"{q['speed']:.1f} m/s  {q['seconds']:5.1f}     {w(a['in time']):18s} {w(b['in time']):18s}   {a['deeper_mm']:4.0f} mm       {a['back']['smooth']:3d} / {a['back']['ribbed']} of 100")
     tell(f"\nWhat then? Stop, and back at once: 20 cm take about {back_s():.0f} s. Stop alone only keeps it from getting worse. Never go on forward.")
-    tell("\"Way back works\" comes from sums that nobody has tested. Your own try with the motor turned round (DIG_IN.md, step 6) is worth more.")
+    tell("\"Way back works\" comes from sums that nobody has tested. Your own try with the motor turned round (DIG_IN.md, step 7) is worth more.")
     return J
 
 
@@ -354,6 +355,7 @@ def main(argv=None):
     p.add_argument("--wheel", type=float, default=40, help="height of the filmed wheel, mm")
     p.add_argument("--dot", type=float, default=11, help="middle of the blue dot to middle of the red dot, mm")
     p.add_argument("--rover-wheel", type=float, default=100, help="height of the real rover's wheel, mm")
+    p.add_argument("--count", action="store_true", help="only count the turns of the wheel in each film (blue dot in the middle, red dot beside it)")
     p.add_argument("--out", help="write the results here (default: beside the first film)")
     a = p.parse_args(argv)
     if not (5 <= a.wheel <= 1000 and 5 <= a.rover_wheel <= 1000 and 1 <= a.dot <= a.wheel / 2):
@@ -366,6 +368,10 @@ def main(argv=None):
             return 2
         try:
             k = follow(film_pictures(f), a.dot)
+            if a.count:
+                T = float(k.t[-1] - k.t[0])
+                print(f"{os.path.basename(f)}: {k.turn[-1]:.1f} turns in {T:.1f} s, {60 * k.turn[-1] / max(T, .1):.0f} a minute. Both dots seen in {100 * k.seen:.0f} % of the pictures.")
+                continue
             c = curve(k, a.wheel)
         except Bad as e:
             print(f"{f}: {e}")
@@ -378,6 +384,8 @@ def main(argv=None):
         elif k.seen < .4:
             print(f"{c.name}: both dots were seen in only {100 * k.seen:.0f} % of the pictures. Trust this film less.")
         C.append(c)
+    if a.count:
+        return 0
     mid = middle(C) if len(C) > 1 else C[0]
     J = report(C, mid, a.rover_wheel)
     out = a.out or os.path.splitext(a.film[0])[0]

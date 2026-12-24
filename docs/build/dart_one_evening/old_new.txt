@@ -1,0 +1,50 @@
+PIECE BY PIECE. printed file against the pictures of the evening (out37), then against the newest drawing (round 11): plastic only in the old one / only in the new one
+  frame              evening pictures the same | round 11: old 616 / new 317, biggest at x 42..61 y -8..8 z -19..-4
+  cover_top          evening pictures the same | round 11: old 23 / new 2, biggest at x 62..152 y 12..13 z 15..17
+  cover_belly        evening pictures the same | round 11: old 35 / new 3, biggest at x 20..156 y 12..13 z -17..-15
+  tail_plate         evening pictures the same | round 11: old 69 / new 0, biggest at x 156..160 y 7..15 z -19..-9
+  righting_leg       evening pictures the same | round 11: old 2 / new 0
+  deck               evening pictures the same | round 11: old 11 / new 0, biggest at x 59..156 y 5..11 z 0..2
+  drill_leg_L        evening pictures the same | round 11: old 83 / new 0, biggest at x 63..76 y 28..29 z 8..14
+  drill_leg_R        evening pictures the same | round 11: old 83 / new 0, biggest at x 63..76 y -29..-28 z 8..14
+  drill_leg_L_auger  evening pictures the same | round 11: old 1675 / new 597, biggest at x 91..150 y 15..31 z 3..19
+  drill_leg_R_auger  evening pictures the same | round 11: old 1675 / new 597, biggest at x 91..150 y -31..-15 z 3..19
+  deck2              evening pictures the same | round 11: the same
+  hatch              evening pictures the same | round 11: the same
+  leg_carrier        evening pictures the same | round 11: the same
+  coupler_L          evening pictures the same | round 11: the same
+  coupler_R          evening pictures the same | round 11: the same
+  leg_coupler_L      evening pictures the same | round 11: the same
+  leg_coupler_R      evening pictures the same | round 11: the same
+  cap_L              evening pictures the same | round 11: the same
+  cap_R              evening pictures the same | round 11: the same
+DRILL AGAINST THE REAR CORNER, positions of 18 that touch: old drill old body 8 (most 5 mm3), NEW drill OLD body 14 (most 17 mm3), new drill new body 0 (most 0 mm3)
+WRONG WAY ROUND, smallest overlap. 0 = goes in and nobody notices, over 2 = it stops
+  lower tray upside down                 0.0
+  lower tray back to front               5.8
+  upper tray upside down                 0.0
+  upper tray back to front               0.0
+  right drill on left arm                0.0
+  round shaft, wrong end first           0.0
+  round shaft, flat side down, lid on    1.8
+  six-sided piece, wrong end first       0.0
+  lid back to front                      5.3
+  holder turned round                    378.3
+  belly cover back to front              0.9
+  top cover back to front                45.3
+  tail cover upside down, trays in       6.7
+ROOM ON ONE SIDE, mm
+  six-sided piece in the leg             0.02
+  top cover, sideways, last 4 mm         0.05
+  arm on the round shaft                 0.09
+  leg between its two walls              0.09
+  cap's feet                             0.09
+  belly cover, sideways                  0.14
+  lower tray, sideways                   0.14
+  drill on its arm                       0.19
+  holder, sideways                       0.19
+  upper tray, sideways                   0.28
+WHAT SNAPS, by hand (plain plastic 50 MPa along the layers, 27 across, bending at the root)
+  a lid tongue (2.05 x 1.6, 4.4 long)          1.0 kg at its tip
+  a tray's end tongue (2.0 x 1.2, 2 long)      1.2 kg at its tip
+  the cap's long finger (6 x 4.7, 13.5 long)   4.5 kg at its tip

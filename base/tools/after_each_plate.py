@@ -22,8 +22,6 @@ import re
 import shutil
 import sys
 import tempfile
-import zipfile
-import xml.etree.ElementTree as ET
 
 import numpy as np
 
@@ -34,6 +32,7 @@ if BASE not in sys.path:
 from cad.lib import prim, tf                       # noqa: E402
 from tools import print_sets as PS                 # noqa: E402
 from tools import stage_kit as K                   # noqa: E402
+from tools.ready_to_print import RULE, prints      # noqa: E402
 
 OUT = os.path.join(PS.OUT, "AFTER_EACH_PLATE_motor_side.pdf")
 STAGES = os.path.join(BASE, "stages")
@@ -104,6 +103,7 @@ def gaps():
     hole = lambda *a: _round(*a)[0]
     rod = lambda *a: _round(*a)[1]
     flat = lambda *a: _round(*a)[0]
+    crank = A["hand_crank"] + prim.box(-20.0, 20.0, -20.0, -8.7, 7.0, 11.0)      # the slots of its tongue closed, so that the six sides are one outline (D70)
     cd, ax = n["cd"], (W.U_D, w["w_d"])
     ch = W._cheeks(m["P"])
     g = {}
@@ -112,7 +112,7 @@ def gaps():
     g["shaft in frame"] = hole(A["winch_frame"], sum(ch["mid"]) / 2, ax, "y") - rod(A["winch_shaft"], 88.0)
     g["round plate in frame"] = hole(A["winch_frame"], sum(ch["far"]) / 2, ax, "y") - max(np.hypot(*q.T).max() for q in _sec(A["winch_bushing"], "z", 157.0))
     g["collar on screw"] = hole(A["winch_collar"], 105.0) - flat(A["winch_shaft"], 105.0)
-    g["crank on winch"] = flat(A["hand_crank"], 9.0) - flat(A["winch_shaft"], 30.0)
+    g["crank on winch"] = flat(crank, 9.0) - flat(A["winch_shaft"], 36.0)
     seat = [np.hypot(*q[q[:, 0] < 0].T).max() for q in _sec(A["launch_drive_gear"], "z", 10.0) if (q[:, 0] < 0).any()]      # not on the side of the key's pocket
     g["bearing in drive gear"] = sorted(seat)[0] - 23.5                      # the steel ring is 47.0 wide
     g["bearing in big gear"] = sorted(np.hypot(*q[q[:, 0] < 0].T).max() for q in _sec(A["launch_big_gear"], "z", 0.0) if (q[:, 0] < 0).any())[0] - 23.5
@@ -121,7 +121,7 @@ def gaps():
     g["axle in bearing"] = 10.0 - max(math.hypot(*p) for p in stub.exterior.coords)
     g["big gear on axle"] = hole(A["launch_big_gear"], 15.0) - rod(A["launch_gear_stub"], 15.0)
     g["extension on sleeve"] = flat(A["crank_extension"], 55.0) - flat(A["launch_sleeve"], 55.0)
-    g["crank on extension"] = flat(A["hand_crank"], 9.0) - flat(A["crank_extension"], 90.0)
+    g["crank on extension"] = flat(crank, 9.0) - flat(A["crank_extension"], 90.0)
     g["axle square in plate"] = flat(A["launch_side_r"], -32.0, (cd, 0.0), "y") - flat(A["launch_gear_stub"], -32.0)
     sl = [q for q in _sec(A["launch_sleeve"], "z", -32.0)]
     g["sleeve in right plate"] = hole(A["launch_side_r"], -32.0, (0.0, 0.0), "y") - max(np.hypot(*q.T).max() for q in sl)
@@ -165,7 +165,7 @@ def _wall(rail, u):
     return float(y0)
 
 
-WANT = {"shaft in round plate": 0.25, "drum on shaft": 0.30, "shaft in frame": 0.25, "round plate in frame": 0.20, "collar on screw": 0.40, "crank on winch": 0.30,
+WANT = {"shaft in round plate": 0.25, "drum on shaft": 0.30, "shaft in frame": 0.25, "round plate in frame": 0.30, "collar on screw": 0.40, "crank on winch": 0.30,
         "bearing in drive gear": 0.15, "bearing in big gear": 0.15, "axle in bearing": 0.15, "big gear on axle": 0.25, "extension on sleeve": 0.20, "crank on extension": 0.20,
         "axle square in plate": 0.20, "sleeve in right plate": 0.25, "rings": 0.35, "axle in left plate": 0.20, "sleeve in left plate": 0.25, "blocks in frame": 0.20,
         "blocks in rail": 0.20, "lugs in plate": 0.20, "sled in rail, sideways": 0.80, "yoke tongue in sled": 0.20, "red bar in window, along the rail": 0.40, "pin in fork": 0.25,
@@ -203,17 +203,9 @@ def _pics():
 def plate_solids(f):
     """[(name, solid)] as they lie on the plate."""
     import manifold3d as m3
-    ns = {"m": "http://schemas.microsoft.com/3dmanufacturing/core/2015/02"}
-    with zipfile.ZipFile(os.path.join(PS.OUT, f + ".3mf")) as z:
-        r = ET.fromstring(z.read("3D/3dmodel.model"))
-    out = []
-    for o in r.iter("{%s}object" % ns["m"]):
-        me = o.find("m:mesh", ns)
-        if me is None:
-            continue
-        v = np.array([[float(q.get(a)) for a in "xyz"] for q in me.find("m:vertices", ns)])
-        t = np.array([[int(q.get(a)) for a in ("v1", "v2", "v3")] for q in me.find("m:triangles", ns)], np.uint64)
-        out.append((o.get("name"), m3.Manifold(m3.Mesh64(vert_properties=v, tri_verts=t))))
+    from tools import ready_to_print as R        # reads both kinds of file: only the shapes, or a project with every setting inside
+    out = [(n, m3.Manifold(m3.Mesh64(vert_properties=np.asarray(v, float), tri_verts=np.asarray(t, np.uint64)))) for n, v, t in R.read(os.path.join(PS.OUT, f + ".3mf"))]
+    assert out and all(q.volume() > 0 for _, q in out), f"{f}.3mf: no solid parts read"
     return out
 
 
@@ -450,7 +442,7 @@ def _parts():
     for nm, yc, back in W.fingers(m["P"]):
         L["finger_" + nm] = (A["soft_finger"], tf.mul(tf.inv(RW), W.finger_place(m["P"], yc, back)))
     L["crank"] = (A["hand_crank"], D.crank_place(m["P"], 60.0))
-    L["winch_crank"] = (A["hand_crank"], tf.mul(tf.T(W.U_D, W.GEAR_HUB_Y0 - 0.5 + 12.5 - Y0, w["w_d"]), tf.Rx(90), tf.Rz(-55)))
+    L["winch_crank"] = (A["hand_crank"], tf.mul(tf.T(W.U_D, W.CRANK_FACE - Y0, w["w_d"]), tf.Rx(90), tf.Rz(-60)))
     uc = n["u_c_home"]
     dart = tf.mul(tf.T(uc + D.dart_info(m["P"])["L"], 0, n["w_dart"] - 0.4), tf.Rz(180))
     slide = lambda u: {"sled": (A["launch_carriage"], tf.T(uc - u, 0, 0)), "yoke": (A["launch_carriage_yoke"], tf.T(uc - u, 0, 0)), "dummy": (A["dummy_dart"], tf.mul(tf.T(-u, 0, 0), dart))}
@@ -666,9 +658,9 @@ TEXT = dict(
 )
 
 # what the overview says about each plate: (when, after it you can try)
-TRY = dict(p1=("1st night", "**The winch**, turned by hand. And every size of gap in the launcher: this plate is the test for all others"), soft=("1st day", "**The complete winch**, all its tests, also with the 2 litre bottle"),
-           p6=("2nd night", "**The brake** and the crank as a ratchet, in your hand"), p4=("2nd day", "**Both gears turn** on their plate, one way only"), p3=("3rd night", "The closed gearbox, held together by hand"),
-           p7=("4th night", "The gearbox stands by itself and **pulls the sled**"), p5=("5th night", "**The whole launcher** draws and lets go, no springs"), p2=("6th night", "The same on its deck. Sheet 1 is done, except the springs"),
+TRY = dict(p1=("1st day", "**The winch**, turned by hand. And every size of gap in the launcher: this plate is the test for all others"), soft=("2nd day", "**The complete winch**, all its tests, also with the 2 litre bottle"),
+           p6=("2nd day", "**The brake** and the crank as a ratchet, in your hand"), p4=("3rd day", "**Both gears turn** on their plate, one way only"), p3=("3rd day", "The closed gearbox, held together by hand"),
+           p7=("4th day", "The gearbox stands by itself and **pulls the sled**"), p5=("5th day", "**The whole launcher** draws and lets go, no springs"), p2=("6th day", "The same on its deck. Sheet 1 is done, except the springs"),
            m2=("", "Gear stand on the deck, one contact lever"), m4=("", "Two gears turn the winch"), m1=("", "Three gears in a row, motor plate on the deck"), m3=("", "**All gears by hand**, Test 1 of sheet 2"))
 
 
@@ -706,14 +698,14 @@ def markdown(pic):
     md = [f"# {TITLE}", "",
           "One page for every plate of the launcher: what to clean, what to try by hand, what you can already build with it, and when to stop. So a hole that is too tight shows up after the first plate and not after three days of printing. Nothing here needs to be bought.", "",
           "**Print the plates in this order, not in the order of the numbers in their names.** "
-          f"By the numbers you would print {by_number:.0f} hours before the first gear can turn. In this order it is {hours(keys[:3]):.0f}, and the winch works after the first night. The big deck tile, large and simple, comes last. Do not rename the files.", "",
+          f"By the numbers you would print {by_number:.0f} hours before the first gear can turn. In this order it is {hours(keys[:3]):.0f}, and the winch works after the first day. The big deck tile, large and simple, comes last. Do not rename the files.", "",
           "| Done | Order | Plate | When | Time | Weight | After it you can try |", "|---|---|---|---|---|---|---|"]
     for k in keys:
         md.append(f"| □ | **{nr[k]}** | {short(k)} | {TRY[k][0] or 'later'} | {_hm(r[k]['time_h'])} | {r[k]['grams']:.0f} g | {TRY[k][1]} |")
     strip = [("p1", "after plate 1"), ("p6", "after plate 3"), ("p4", "after plate 4"), ("p7", "after plate 6"), ("p5", "after plate 7")]
     assert all(q.endswith(f" {nr[k]}") for k, q in strip)
     md += ["", "| " + " | ".join(f"![]({pic('small', k)} \"32 mm\")" for k, _ in strip) + " |", "|" + "---|" * len(strip), "| " + " | ".join(q for _, q in strip) + " |"]
-    md += ["", f"Plates 1 to 8 are the launcher by hand crank: {hours(hand):.0f} hours of printing. One long plate each night and a short one by day make about a week, with the evenings free for the tests. Plates 9 to 12 are the motor side, {hours(motor):.0f} hours more. They can wait until the launcher works by hand.", "",
+    md += ["", f"Plates 1 to 8 are the launcher by hand crank: {hours(hand):.0f} hours of printing. Started at 7 in the morning they take 6 days, and no plate prints while everybody sleeps. Plates 9 to 12 are the motor side, {hours(motor):.0f} hours more. They can wait until the launcher works by hand.", "",
            "**Three rules**", "",
            "1. The next plate starts only when all checks of the last one are ticked.",
            "2. A check fails and cleaning does not help: stop, take a photo of the two parts with a ruler beside them, send it in the chat, and do not print on. Every gap is one number in the drawing. Changing it and sending new files is quick, filing for a week is not.",
@@ -724,7 +716,7 @@ def markdown(pic):
            "**Cleaning**", "",
            "1. Let the plate get cold before you take the parts off. They come off by themselves or when you bend the steel sheet a little. Warm parts bend.",
            "2. There are no supports on any plate, so there is nothing to break out of holes.",
-           "3. Files with \"with_brim\" in the name have a thin skirt round every part, 8 mm wide and one layer thick (sand colour in the pictures). Pull it off and cut the rest with the knife flat along the part, away from your fingers. No bit of it may stay between gear teeth.",
+           "3. Files with \"with_brim\" in the name have a thin rim (brim) round every part, 8 mm wide and one layer thick (sand colour in the pictures). Pull it off and cut the rest with the knife flat along the part, away from your fingers. No bit of it may stay between gear teeth.",
            "4. The first layer gets pressed a little wider than drawn. On most edges that does no harm. **The red edges in the pictures have to fit onto something:** go round them once with the knife held at a slant, until your nail feels no lip. Take off that lip and nothing more.",
            "5. Nothing else gets scraped, filed or sanded. Never file gear teeth because of a tight hole.", "",
            f"![]({pic('lip', 'lip')} \"110 mm\")", "",
@@ -743,20 +735,19 @@ def markdown(pic):
         t, f, first[0] = TEXT[k], FILE[k], True
         full = k in hand
         md += ["@@pagebreak"] if full or k != "m4" else [""]
-        md += [f"## {nr[k]}. {t['title'][0].upper()}{t['title'][1:]}", "", f"File: **{f}**. {_hm(r[k]['time_h'])}, {r[k]['grams']:.0f} g.", ""]
+        md += [f"## {nr[k]}. {t['title'][0].upper()}{t['title'][1:]}", "", " ".join(f"File: **{n}**. {_hm(ready[n + '.3mf']['time_h'])}, {ready[n + '.3mf']['grams']:.0f} g." for n in prints(f)), ""]
         top, under, build = pic("top", k), pic("under", k), pic("build", k)
         if full:
             md += [f"| ![]({top} \"{t.get('w', 66)} mm\") | ![]({under or build} \"{t.get('w', 66) if under else 88} mm\") |", "|---|---|",
                    "| On the plate, from above | " + ("Turned over" + (": sand = brim, red = scrape" if "brim" in f else ": red = scrape") if under else "What you can build now") + " |", ""]
         else:
-            c = [(top, "From above")] + ([(under, "Sand = brim, red = scrape")] if under else []) + [(build, "What you can build now")]
-            w = 40 if k in ("m2", "m4") else 52
-            md += ["| " + " | ".join(f"![]({p} \"{w if q != 'What you can build now' else w + (0 if k in ('m2', 'm4', 'm3') else 14)} mm\")" for p, q in c) + " |", "|" + "---|" * len(c), "| " + " | ".join(q for _, q in c) + " |", ""]
+            c = [(top, "From above")] + ([(under, "Sand = brim, red = scrape")] if under else [(build, "What you can build now")])      # two in a row: the names on them must be readable; the last plate shares its page with "And then"
+            md += ["| " + " | ".join(f"![]({p} \"{(61 if k == 'm3' else 78) if under else 84} mm\")" for p, q in c) + " |", "|" + "---|" * len(c), "| " + " | ".join(q for _, q in c) + " |", ""]
         md += [f"**Clean.** {fill(t['clean'])}", "", "**Check**", ""]
         md += [f"{i}. □ **{a}.** {fill(b)} **Must:** {fill(c)} **If not:** {fill(d)}" for i, (a, b, c, d) in enumerate(t["checks"], 1)]
         md += ["", "**With this plate you can already build and try**", ""]
-        if full and under:
-            md += [f"![]({build} \"{t.get('bw', 84)} mm\")"]
+        if under:
+            md += [f"![]({build} \"{t.get('bw', 84) if full else 46 if k == 'm3' else 72} mm\")"]
         md += ["", fill(t["build"]), ""]
         if t.get("extra"):
             md += [fill(t["extra"]), ""]
@@ -834,8 +825,8 @@ def main(again=None):
         md = md.replace(a, b)
     md = md.replace("## 10. ", "@@pagebreak\n## 10. ", 1)
     assert not re.search(r"[Ss]heet [12]\b", md), re.findall(r".{40}[Ss]heet [12]\b.{20}", md)
-    md = ("# The four plates of the motor side: clean, check, try\n\nOne after the other, when BOOK_1 is finished. The rules are the same as there: cold plate, skirt off, knife round the red edges, "
-          "the next plate only when all boxes are ticked. Stop means: a photo into the chat.\n\n") + md
+    md = ("# The four plates of the motor side: clean, check, try\n\nOne after the other, when BOOK_1 is finished. The rules are the same as there: cold plate, brim (the thin rim) off, knife round the red edges, "
+          "the next plate only when all boxes are ticked. Stop means: a photo into the chat.\n\n" f"**{RULE}**\n\n") + md
     assert "\u2014" not in md and "\u2013" not in md, "no long dashes"
     MG.build_pdf(md, OUT, "The four plates of the motor side")
     print("written:", OUT)

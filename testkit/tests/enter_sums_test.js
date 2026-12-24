@@ -5,8 +5,8 @@ const fs = require("fs"), path = require("path"), vm = require("vm"), os = requi
 const KIT = path.resolve(__dirname, ".."), page = fs.readFileSync(path.join(KIT, "enter.html"), "utf8"), PY = process.env.PYTHON || "python3";
 const take = (a, b) => page.slice(page.indexOf(a), page.indexOf(b));
 const box = vm.createContext({ TextEncoder, console });
-vm.runInContext(take("const SCHEMA = ", "const SKETCH = ") + take("const G = P.G;", "/* What the page says and asks") + "\nthis.api = { SCHEMA, analyseRows, checkCode };", box);
-const { SCHEMA, analyseRows, checkCode } = box.api;
+vm.runInContext(take("const SCHEMA = ", "const SKETCH = ") + take("const G = P.G;", "/* What the page says and asks") + "\nthis.api = { SCHEMA, analyseRows, checkCode, conclude, allCounted };", box);
+const { SCHEMA, analyseRows, checkCode, conclude, allCounted } = box.api;
 
 function csvRows(text) {
   const [h, ...l] = text.trim().split("\n").map(x => x.split(","));
@@ -35,6 +35,7 @@ function hold(rows, name) {
   const py = analysePy(rows, name), js = JSON.parse(JSON.stringify(analyseRows(JSON.parse(JSON.stringify(rows)))));
   assert.strictEqual(js.madeUp, py.made_up);
   assert.strictEqual(js.bad.length, py.notes.filter(n => /NOT USED/.test(n)).length, name + ": not the same lines left out");
+  assert.deepStrictEqual(JSON.parse(JSON.stringify({ without: conclude(analyseRows(rows).R), with: conclude(analyseRows(allCounted(rows)).R) })), py.results.ends, name + ": other answers with or without the spoiled tries"); delete py.results.ends;
   Object.keys(py.results).forEach(t => { const j = js.R[t]; sameAs(py.results[t], j, name + " " + t); });
   return py;
 }
@@ -53,6 +54,11 @@ for (let k = 0; k < 40; k++) {
     T2.push({ date: "2000-01-0" + pick([1, 2]), soil_no: "1", soil_kind: kind, anchor: a, leg: a === "dart" ? "on" : "none", rope_height_cm: "40", rope_dist_cm: "300", limit_kg: String(lim), nr: String(i + 1), peak5_kg: none || rnd() < 0.05 ? "" : slide !== "" && slide <= 50 ? p : (p * pick([0.5, 0.9, 1])).toFixed(2), peak_kg: none ? "" : p, stopped_by: end, slide_mm: none ? "" : String(slide), came_free: pick(["yes", "no", ""]), left_out: rnd() < 0.08 ? "yes" : "no", why_left_out: "MADE UP", row_id: k + a + i });
   }
   for (let i = 0, n = pick([1, 3, 10, 12]); i < n; i++) T9.push({ date: "2000-01-01", soil_no: String(pick([1, 1, 2])), soil_kind: kind, stick_mm: pick(["20", "25", "40"]), deep_mm: pick(["100", "90"]), limit_kg: "20", nr: String(i + 1), peak_kg: rnd() < 0.05 ? "MADE UP" : (mid * 2 * (0.5 + rnd())).toFixed(2), stopped_by: pick(["moved", "moved", "moved", "limit"]), left_out: "no", row_id: "s" + k + i });
-  hold({ T0, T2, T9 }, "random " + k);
+  const S3 = [], S5 = [], S6 = [], S7 = [], out = () => rnd() < 0.08 ? "yes" : "no", base = i => ({ date: "2000-01-01", soil_no: "1", soil_kind: kind, row_id: "q" + k + i, left_out: out(), why_left_out: "MADE UP" }); let id = 0;
+  for (const tip of ["short", "long"]) for (let i = 0, n = pick([0, 2, 3, 5]); i < n; i++) S3.push(Object.assign(base(id++), { rover_kg: pick(["2", "3", "5", ""]), tip, nr: String(i + 1), guess: "2", depth_cm: "5", stopped: "stood", peak_kg: pick([1, 1.8, 2.5, 3, 4, 4.2]), ended: "moved" }));
+  const good = rnd(); for (const [p, h] of [["0.6", "no"], ["0.9", "no"], ["1.5", "no"], ["0.9", "yes"]]) for (let i = 0, n = pick([3, 3, 7, 13, 14]) - (k % 9 === 0); i < n; i++) S5.push(Object.assign(base(id++), { press_kg: p, hole: h, nr: String(i + 1), guess: rnd() < 0.2 ? "" : "3", depth_cm: String(pick([2, 3.5, 10])), line: pick(["loose", "loose", "wound"]), turning_g: pick(["", "90", "210"]), key: pick(["off", "stuck"]), peak_kg: rnd() < good ? "3" : pick(["0.4", "1.5", "1.9"]), ended: "moved" }));
+  for (let i = 0, n = pick([0, 5, 10, 12, 20]); i < n; i++) S6.push(Object.assign(base(id++), { ground: "sand", nr: String(i + 1), guess: "5", nose: rnd() < 0.62 ? "yes" : "no" }));
+  const help = pick([1, 1.3, 1.5, 2.2]); for (let r = 1, n = pick([3, 8, 9, 16]); r <= n; r++) for (const w of ["blocked", "turning"]) if (rnd() > 0.04) S7.push(Object.assign(base(id++), { material: pick(["salt", "salt", "salt", "salt", "salt", "sand"]), friction_g: k % 3 ? "80" : "", wheels: w, round: String(r), nr: String(r), guess: "200", cup_g: String(Math.round((w === "blocked" ? help : 1) * (150 + 60 * rnd()) * pick([1, 1, 1, 1, 1, 1, 1, 1, 1, 4]))) }));
+  hold({ T0, T2, T9, S3, S5, S6, S7 }, "random " + k);
 }
 console.log("The sums of enter.html are the same as in analyse.py: " + compared + " values compared.");

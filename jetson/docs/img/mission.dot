@@ -7,7 +7,7 @@ digraph mission {
 
   PREFLIGHT    [style=bold, label="PREFLIGHT\nlinks, faults, dart seated, batteries, target\n[Base may move]"];
   AIM          [style=bold, label="AIM\nturn and drive the rover: the shot always lands\nat the same distance  [Rover in place]"];
-  COCK         [style=bold, label="COCK\nabout 25 small steps, line wound in after each\n[Cock]"];
+  COCK         [style=bold, label="COCK\nabout 24 small steps, line wound in after each\n[Cock]"];
   ARM          [label="ARM\nthe dart listens for launch and landing,\nrecording on"];
   FIRE         [style=bold, label="FIRE\n[Fire] then [FIRE NOW]: token, fire,\nthe shot about 10 s later"];
   FLIGHT       [label="FLIGHT\ndart says LANDED, or the video goes still"];

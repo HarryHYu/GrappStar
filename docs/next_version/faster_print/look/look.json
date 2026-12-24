@@ -1,0 +1,328 @@
+[
+ {
+  "tag": "1a",
+  "file": "01a_garden_first_three.3mf",
+  "sha256": "2a4775d684ece6670dd375cd05b53b8d1f518530a5d733ecdbba5293aba3197c",
+  "first_line_min": 5,
+  "states": [
+   {
+    "name": "After 20 minutes",
+    "minute": 20,
+    "mm": 7.5,
+    "layer": 27,
+    "layers": 363
+   },
+   {
+    "name": "After 1 hour",
+    "minute": 60,
+    "mm": 30.7,
+    "layer": 110,
+    "layers": 363
+   },
+   {
+    "name": "Half way",
+    "minute": 86,
+    "mm": 45.3,
+    "layer": 162,
+    "layers": 363
+   },
+   {
+    "name": "At the end",
+    "minute": 172,
+    "mm": 101.6,
+    "layer": 363,
+    "layers": 363
+   }
+  ]
+ },
+ {
+  "tag": "1b",
+  "file": "01b_garden_other_six.3mf",
+  "sha256": "224362be76c707064a357d10b4d303b80478b89f5f1aa3a7a04f95f08b06be05",
+  "first_line_min": 5,
+  "states": [
+   {
+    "name": "After 20 minutes",
+    "minute": 20,
+    "mm": 0.8,
+    "layer": 3,
+    "layers": 308
+   },
+   {
+    "name": "After 1 hour",
+    "minute": 60,
+    "mm": 10.6,
+    "layer": 38,
+    "layers": 308
+   },
+   {
+    "name": "Half way",
+    "minute": 89,
+    "mm": 26.8,
+    "layer": 96,
+    "layers": 308
+   },
+   {
+    "name": "At the end",
+    "minute": 178,
+    "mm": 86.2,
+    "layer": 308,
+    "layers": 308
+   }
+  ]
+ },
+ {
+  "tag": "2",
+  "file": "02_small_screw_and_key.3mf",
+  "sha256": "6283a1adc2534db41f55fbc6d8898b3bfaf0d9cde8e3d6fbf8144dc787b1fed7",
+  "first_line_min": 5,
+  "states": [
+   {
+    "name": "After 20 minutes",
+    "minute": 20,
+    "mm": 3.0,
+    "layer": 11,
+    "layers": 50
+   },
+   {
+    "name": "At the end",
+    "minute": 46,
+    "mm": 13.9,
+    "layer": 50,
+    "layers": 50
+   }
+  ]
+ },
+ {
+  "tag": "3",
+  "file": "03_white_card.3mf",
+  "sha256": "d8806fcaac3424c0a7dd48198fbf0abcdbc92c0b7180a9ceabb0850ba2766707",
+  "first_line_min": 5,
+  "states": [
+   {
+    "name": "After 20 minutes",
+    "minute": 20,
+    "mm": 0.2,
+    "layer": 1,
+    "layers": 6
+   },
+   {
+    "name": "Half way",
+    "minute": 28,
+    "mm": 0.6,
+    "layer": 3,
+    "layers": 6
+   },
+   {
+    "name": "At the end",
+    "minute": 56,
+    "mm": 1.2,
+    "layer": 6,
+    "layers": 6
+   }
+  ]
+ },
+ {
+  "tag": "4",
+  "file": "04_wheels_and_scoops.3mf",
+  "sha256": "99592e3d787db9bbf7f911aa646dcd216c7e5e9b88c23717be868200345f50ae",
+  "first_line_min": 5,
+  "states": [
+   {
+    "name": "After 20 minutes",
+    "minute": 20,
+    "mm": 0.4,
+    "layer": 2,
+    "layers": 334
+   },
+   {
+    "name": "After 1 hour",
+    "minute": 60,
+    "mm": 3.1,
+    "layer": 13,
+    "layers": 334
+   },
+   {
+    "name": "Half way",
+    "minute": 102,
+    "mm": 9.6,
+    "layer": 40,
+    "layers": 334
+   },
+   {
+    "name": "At the end",
+    "minute": 205,
+    "mm": 80.1,
+    "layer": 334,
+    "layers": 334
+   }
+  ]
+ },
+ {
+  "tag": "5",
+  "file": "05_drill_guide.3mf",
+  "sha256": "b8c321a9062cdc91dcd2b21d93f9fec0bbc19dbfed28c79d89497361b80f8178",
+  "first_line_min": 5,
+  "states": [
+   {
+    "name": "After 20 minutes",
+    "minute": 20,
+    "mm": 12.2,
+    "layer": 44,
+    "layers": 366
+   },
+   {
+    "name": "Half way",
+    "minute": 43,
+    "mm": 38.8,
+    "layer": 139,
+    "layers": 366
+   },
+   {
+    "name": "After 1 hour",
+    "minute": 60,
+    "mm": 60.4,
+    "layer": 216,
+    "layers": 366
+   },
+   {
+    "name": "At the end",
+    "minute": 86,
+    "mm": 102.4,
+    "layer": 366,
+    "layers": 366
+   }
+  ]
+ },
+ {
+  "tag": "6",
+  "file": "06_small_dart_plate_hard.3mf",
+  "sha256": "d069fb034feeeea0bea348c1fe0bbf76d7935e539bd13a638edda1a708f2c6d2",
+  "first_line_min": 5,
+  "states": [
+   {
+    "name": "After 20 minutes",
+    "minute": 20,
+    "mm": 2.6,
+    "layer": 13,
+    "layers": 184
+   },
+   {
+    "name": "Half way",
+    "minute": 28,
+    "mm": 5.4,
+    "layer": 27,
+    "layers": 184
+   },
+   {
+    "name": "At the end",
+    "minute": 55,
+    "mm": 36.8,
+    "layer": 184,
+    "layers": 184
+   }
+  ]
+ },
+ {
+  "tag": "7",
+  "file": "07_small_dart_plate_soft.3mf",
+  "sha256": "9a4fb54f33a5ecb84364c7d53edc932e29d247d7f34c9c24e027c467d545ee4d",
+  "first_line_min": 5,
+  "states": [
+   {
+    "name": "After 20 minutes",
+    "minute": 20,
+    "mm": 12.4,
+    "layer": 62,
+    "layers": 95
+   },
+   {
+    "name": "At the end",
+    "minute": 26,
+    "mm": 19.0,
+    "layer": 95,
+    "layers": 95
+   }
+  ]
+ },
+ {
+  "tag": "8",
+  "file": "08_soft_nose_of_the_dart.3mf",
+  "sha256": "daa5c3cffe1205bef252ecfdb6fdb2a8e0d3fa422fb7f7d3248cb61288e09db8",
+  "first_line_min": 5,
+  "states": [
+   {
+    "name": "After 20 minutes",
+    "minute": 20,
+    "mm": 7.2,
+    "layer": 36,
+    "layers": 100
+   },
+   {
+    "name": "At the end",
+    "minute": 40,
+    "mm": 20.0,
+    "layer": 100,
+    "layers": 100
+   }
+  ]
+ },
+ {
+  "tag": "9",
+  "file": "09_soft_bumpers.3mf",
+  "sha256": "e736410fc97261555e44d5b2e2c50aa9e7e3c9a0c625f188b80d77bd2230f321",
+  "first_line_min": 6,
+  "states": [
+   {
+    "name": "After 20 minutes",
+    "minute": 20,
+    "mm": 1.2,
+    "layer": 6,
+    "layers": 115
+   },
+   {
+    "name": "After 1 hour",
+    "minute": 60,
+    "mm": 4.4,
+    "layer": 22,
+    "layers": 115
+   },
+   {
+    "name": "Half way",
+    "minute": 118,
+    "mm": 9.6,
+    "layer": 48,
+    "layers": 115
+   },
+   {
+    "name": "At the end",
+    "minute": 235,
+    "mm": 23.0,
+    "layer": 115,
+    "layers": 115
+   }
+  ]
+ },
+ {
+  "tag": "10",
+  "file": "10_bearing_pieces.3mf",
+  "sha256": "4c6c889855a9b796ac9b6f73d540f43bada0ec8cb0aeb233eaed5fa930f1f9ba",
+  "first_line_min": 6,
+  "states": [
+   {
+    "name": "After 20 minutes",
+    "minute": 20,
+    "mm": 3.6,
+    "layer": 18,
+    "layers": 110
+   },
+   {
+    "name": "At the end",
+    "minute": 47,
+    "mm": 22.0,
+    "layer": 110,
+    "layers": 110
+   }
+  ]
+ }
+]

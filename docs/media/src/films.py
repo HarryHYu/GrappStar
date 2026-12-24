@@ -729,14 +729,14 @@ def d_righting2():
 @film(6.0, blur=True, still="shots")
 def a_draw2():
     """on the stand-in rover: the crank turns once round, pushes the sled back and stretches the springs until the hook holds it. In truth it takes three quarters of a minute"""
-    G.rope(col=CORD); w = S.World(-66.0, 144.5, S.GZ - O2.LIFT); m = w.m; e = m.ev; t0 = e["cock0"]; CAMS = (((-0.62, -1.02, 0.60), (0.0, 0.0, 0.335), 40),); px, py = 0.066, (O2.MIDY - 144.5) / 1000; L = D.Launcher(S.DATA); rv = O2.Rover(); g = np.array([66.0, -144.5, 0.0]); rv.set(g, 0.0); d = D.Dart(inside=True, wires=True)
-    tm = tmap([(0, t0 - 0.25), (0.25, t0), (5.55, e["cocked"]), (6.0, e["cocked"] + 0.4)]); f = E.Field(5, near=(0.55, 0.55), step=0.003); f.build(); f.crumbs(42000, R=1.0, smax=0.011, stones=900, straws=600); O2.soft_ground(f, px, py, px + 0.092, px - 1.1, px + 1.35); _meadow2(f, 0.60, 1.7); E.sun_sky(float(OPT.get("az", 300.0)), float(OPT.get("el", 16.0)), 4.2, 1.0)
-    if "cam" in OPT: CAMS = ((_opt("cam", ""), _opt("tgt", ""), float(OPT["lens"])),)
-    cam = E.camera(CAMS[0][0], CAMS[0][1], CAMS[0][2], float(OPT.get("f", 9)), focus=_opt("focus", "0.0,-0.10,0.36")); rp = O2.Line2(cam, 2.2); q = w.p(m.rope(e["cocked"])); q0 = w.p(m.rope(t0)); print("the line moves by %.2f mm" % np.abs(q - q0).max())
+    G.rope(col=CORD); w = S.World(-66.0, 144.5, S.GZ - O2.LIFT); m = w.m; e = m.ev; t0 = e["cock0"]; cm = ((-0.50, -1.10, 0.520), (0.0, 0.0, 0.350), 40); px, py = 0.066, (O2.MIDY - 144.5) / 1000; L = D.Launcher(S.DATA); rv = O2.Rover(); g = np.array([66.0, -144.5, 0.0]); rv.set(g, 0.0); d = D.Dart(inside=True, wires=True)
+    tm = tmap([(0, t0 - 0.25), (0.25, t0), (5.55, e["cocked"]), (6.0, e["cocked"] + 0.4)]); f = E.Field(5, near=(0.55, 0.55), step=0.003); f.build(); f.crumbs(42000, R=1.0, smax=0.011, stones=900, straws=600); O2.soft_ground(f, px, py, px + 0.092, px - 1.1, px + 1.35); _meadow2(f, 0.60, 1.7); E.sun_sky(float(OPT.get("az", 292.0)), float(OPT.get("el", 17.0)), 4.4, 1.0)
+    if "cam" in OPT: cm = (_opt("cam", ""), _opt("tgt", ""), float(OPT["lens"]))
+    cam = E.camera(cm[0], cm[1], cm[2], float(OPT.get("f", 9)), focus=_opt("focus", "0.0,-0.10,0.36")); rp = O2.Line2(cam, 2.2); q = w.p(m.rope(e["cocked"])); q0 = w.p(m.rope(t0)); print("the line moves by %.2f mm" % np.abs(q - q0).max())
     def base(t): J = m.joints(t); J.pop("rover"); L.set(J, off=w.p((0, 0, 0)))
     def dart(t): j = m.joints(t); d.pose(augL=j["dart_auger_L"], augR=j["dart_auger_R"], root=w.M(m.dart(t)))
     ts = np.linspace(t0, e["cocked"], 9); print("turning:", sorted(turning("BASE", "base", ts, base))); print("dart:", sorted(turning("DART", "dart", ts, dart)))
-    sh = Shots([(0, 143, float(OPT.get("gridA", 1.35)), ((0.0, 0.50, 0.50, 0.92), (6.0, 0.50, 0.50, 0.70)))])
+    sh = Shots([(0, 143, float(OPT.get("gridA", 1.15)), ((0.0, 0.50, 0.50, 0.97), (6.0, 0.475, 0.49, 0.76)))])
     def fr(i): s = i / FPS; A = [o for o in L.O.values() if "static" not in o]; blurred(A, i, lambda q: base(tm(q)), s); dart(tm(s)); bpy.context.scene.frame_set(i + 10); q = clean_rope(w.p(m.rope(tm(s)))); rp.set(q, w.p(m.rope(tm(s)))[33]); fr.rope = q
     def changed(i): bpy.context.view_layer.update(); return [points(o) for o in moving() if not o.name.startswith("rope")], fr.rope * 0.001
     fr.shots, fr.changed = sh, changed; return fr

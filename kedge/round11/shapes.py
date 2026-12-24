@@ -8,11 +8,11 @@ def cx(d, x0, x1, y=0, z=0): return Pos((x0 + x1) / 2, y, z) * Cylinder(d / 2, x
 def pyz(pts, x0, x1): return Pos(x0, 0, 0) * extrude(Plane.YZ * Polygon(*pts, align=None), amount=x1 - x0, dir=(1, 0, 0))
 def pxz(pts, y0, y1): return Pos(0, y0, 0) * extrude(Plane.XZ * Polygon(*pts, align=None), amount=y1 - y0, dir=(0, 1, 0))
 def pxy(pts, z0, z1): return Pos(0, 0, z0) * extrude(Plane.XY * Polygon(*pts, align=None), amount=z1 - z0, dir=(0, 0, 1))
-def cham(s, f, d):
+def cham(s, f, d, tag=""):
     e = [q for q in s.edges() if f(q)]
     try:
         o = chamfer(e, d); return o if o.is_valid else s
-    except Exception: print("   round 11: chamfer left out"); return s
+    except Exception: print("   round 11: chamfer left out", tag); return s
 def rnd(s, f, d):
     e = [q for q in s.edges() if f(q)]
     try:
@@ -26,8 +26,8 @@ REAR_ROOM = 3.0                                      # from the last button to t
 PLATE_T, STRIP_T, SQ = .5, .3, 1.0                   # thin plate (AA holder, 0.3 to 0.8), strip, how far the bridge is squeezed
 def seat_fill(xw, xs, ztop):
     """the hard seat at the nose end: the wall is filled up to the cell's flat end (xs), so a landing presses the cell on a wide thick ring, not on the spring"""
-    s = bx(xw - .01, xs, -8.7, 8.7, -19.6, ztop)
-    return cham(s, lambda e: abs(e.center().X - xs) < 1e-3 and abs(e.center().Z - ztop) < 1e-3, .8)
+    s = bx(xw - .01, xs, -8.0, 8.0, -19.6, ZC + 5.5)                       # 8.0 wide and no higher than 5.5 over the cells' axis: over and beside it the wires climb over the front wall (wirepath37: higher, they did not all get through)
+    return cham(s, lambda e: abs(e.center().X - xs) < 1e-3 and abs(e.center().Z - ZC - 5.5) < 1e-3, .8)
 def seat_cuts(xw, xs, ztop, mirror=False):
     """the spring's round pocket (its floor SPRING_ROOM behind the seat), open upward so that the spring goes in from above, and its wire's way out to the left"""
     f = xs - SPRING_ROOM; o = cx(9.8, f, xs + 1, z=ZC) + bx(xw, xs + 1, -4.9, 8.9, ZC, ztop + 1) + bx(f, xw + .1, 0.0, 8.9, -7.0, -2.0)
@@ -48,9 +48,16 @@ def bridge(xf, squeezed=0.0):
         o = o + bx(s(h + b["leaf"] - .01), s(h + b["leaf"] + b["collar"]), q * 4.8, q * w, b["z0"], b["z1"])
     o = o + bx(s(h + b["leaf"] - .01), s(h + b["leaf"] + b["collar"]), -w, w, b["z0"], ZC - 4.8) + bx(s(h + b["leaf"] - .01), s(h + b["leaf"] + b["ridge"]), -2, 2, b["z0"], b["z1"])
     return o
+COL = dict(t=.8, hole=6.0, d=9.4)
+def collar(xs):
+    """SOFT COLLAR (TPU, 0.8) over the battery spring, in the mouth of its pocket. Only the spring's thin front end comes through the hole; its wide coils stay behind.
+    A cell put in backwards then meets the spring with its button only, never with the rim (minus) round it. The upper part fills the way in from above, so nothing
+    is open there either; the seat holds it left, right and below, the cell in front, the spring behind"""
+    a, b = xs - .05 - COL["t"], xs - .05; o = cx(COL["d"], a, b, z=ZC) + bx(a, b, -4.65, 8.6, ZC + .25, ZC + 5.2)
+    return o - cx(COL["hole"], a - 1, b + 1, z=ZC)
 DISC = dict(d=18.2, hole=8.0, t=.4)
 def disc(x0):
-    """SOFT WASHER (TPU, 0.4) round a cell's button, on both cells: it covers the whole rim (minus). The button (0.72) stands through its hole and holds it in place;
+    """SOFT RING (TPU, 0.4) round a cell's button, on both cells: it covers the whole rim (minus). The button (0.72) stands through its hole and holds it in place;
     the cells hold it from both sides. Its corner, up and to the left, stands between the solder joint and the cell"""
     r = DISC["d"] / 2; a = math.radians(4); ear = pyz([(0, ZC), (0, ZC + r), (8.6, ZC + r), (8.6, ZC)], x0, x0 + DISC["t"])
     ear = rnd(ear, lambda e: abs(e.center().Y - 8.6) < 1e-3 and abs(e.center().Z - ZC - r) < 1e-3, 1.5)
@@ -60,7 +67,7 @@ def disc(x0):
 KZ0 = -15.9                                          # its flat underside = the print bed
 FINGER_X = 150.5
 def key():
-    """KEY for the ON plug: the plug's own wire loop goes round its BAR (the loop is closed after that, so it can not come off). Its BLOCK covers the charge
+    """KEY for the ON plug: the plug's own wire loop goes round its CROSSBAR (the loop is closed after that, so it can not come off). Its BLOCK covers the charge
     socket. Its FINGER goes into the empty slot at the left beside the ON socket; at the charge socket there is no slot, so there the finger stops the
     plug before it reaches the socket"""
     block = bx(157.2, 159.6, -6.7, -.4, KZ0, -8.4)
@@ -71,6 +78,9 @@ def key():
     fing = bx(FINGER_X, 157.5, 8.35, 9.55, KZ0, -12.95) + pyz([(9.5, -14.25), (10.85, -12.95), (9.5, -12.95)], FINGER_X, 159.3)
     k = block + right + left + bar + fing
     k = cham(k, lambda e: abs(e.center().X - FINGER_X) < 1e-3, .4)
+    k = cham(k, lambda e: abs(e.center().X - 159.6) < 1e-3 and e.center().Z > -13.7 and e.center().Y < 0, .5)          # the block's back, where the finger pulls
+    k = cham(k, lambda e: abs(e.center().Z + 12.95) < 1e-3 and e.center().X > 161 and e.center().Y > 7, .4)
+    k = cham(k, lambda e: abs(e.center().Y + 6.6) < 1e-3 and abs(e.center().Z + 13.75) < 1e-3, .4)
     k = cham(k, lambda e: abs(e.center().X - 165.0) < 1e-3 and e.center().Y < 2.0 and e.center().Z > KZ0 + .1, .5)
     return k
 def cover_cut(x0, x1):

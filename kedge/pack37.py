@@ -1,7 +1,7 @@
 """KEDGE v37 print pack: oriented STLs, one 3MF per plate (by material), the fit coupon plates, print_report.json with grams, hour
 estimates, supports and a PRINT ORIENTATION TABLE (bed contact, overhangs: reachable from the plate, bridged inside, unreachable) for every printed part.
   python3 pack37.py OUT PACK
-Everything prints at 100 % infill (Harry 20 Dec 2026), PLA included. Orientations (also in the generator's notes): frame belly down
+Everything prints at 100 % infill (the builder 20 Dec 2026), PLA included. Orientations (also in the generator's notes): frame belly down
 (8 mm brim: it stands on a 4.8 wide keel strip); tail cover on its inner face (the pusher face up); decks flat; the leg N20 holder
 upright on its flat bottom (the foot and the box share it); deploy lid on its flat underside; covers on their tail end; nose tip
 down; caps outer face down; arms on the head's inner (horn) face; augers on their base; couplers on their D flat;
@@ -26,12 +26,16 @@ ORI = {"frame": None, "tail_plate": RM(-math.pi / 2, Y), "leg_carrier": None, "d
        "righting_leg": RM(math.pi, X), "cell_pad_1": RM(-math.pi / 2, X), "cell_pad_2": RM(math.pi / 2, X)}
 RATE = {"PPA-CF": 3.5, "PETG": 6.0, "TPU": 2.0, "PLA": 8.0}
 RHO = {"PPA-CF": 1.20, "PETG": 1.27, "TPU": 1.21, "PLA": 1.24}
-PLATES = [("A_PPA-CF_real", "PPA-CF", ["frame", "righting_leg", "tail_plate",          # round 4: the leg is PPA-CF; 23 Dec: Harry wants one plate, laid out by one_plate37.json
+PLATES = [("A_PPA-CF_real", "PPA-CF", ["frame", "righting_leg", "tail_plate",          # round 4: the leg is PPA-CF; 23 Dec: the builder wants one plate, laid out by one_plate37.json
                                          "deck", "deck2", "leg_carrier", "drill_leg_L", "drill_leg_R", "cap_L", "cap_R", "coupler_L", "coupler_R",
                                          "leg_coupler_L", "leg_coupler_R"]),
           ("C_PETG_case", "PETG", ["cover_belly", "cover_top", "hatch"]), ("D_TPU_nose_clamps", "TPU", ["nose", "cell_pad_1", "cell_pad_2"]),
           ("E_PLA_augers", "PLA", ["drill_leg_L_auger", "drill_leg_R_auger"])]
-rep = dict(printer="Bambu X2D (256 x 256 bed assumed)", infill="100 % for every part and material (Harry 20 Dec 2026)", notes=__doc__.split("\n")[1:], parts={}, plates={})
+if any(p["name"] == "contact_bridge" for p in J["parts"]):      # round 11: the new soft parts on the soft plate, the key alone (PLA), the drills in black (the same file in PLA for dry tries)
+    PLATES[2] = ("D_TPU_nose_clamps", "TPU", ["nose", "cell_pad_1", "cell_pad_2", "contact_bridge", "cell_ring_1", "cell_ring_2", "spring_collar", "camera_dummy"])
+    PLATES[3] = ("E_PLA_augers", "PPA-CF", PLATES[3][2]); PLATES.append(("K_PLA_key", "PLA", ["on_key"]))
+    ORI.update({"contact_bridge": None, "cell_ring_1": RM(math.pi / 2, Y), "cell_ring_2": RM(math.pi / 2, Y), "spring_collar": RM(math.pi / 2, Y), "camera_dummy": RM(math.pi / 2, Y), "on_key": None})
+rep = dict(printer="Bambu X2D (256 x 256 bed assumed)", infill="100 % for every part and material (the builder 20 Dec 2026)", notes=__doc__.split("\n")[1:], parts={}, plates={})
 def place(MS, names, bed=250.0, gap=6.0):
     out, x, y, row = {}, 0.0, 0.0, 0.0
     for n in sorted(names, key=lambda n: -MS[n].extents[1]):
@@ -91,7 +95,11 @@ for p in J["parts"]:
 # round 5: the two leg couplers are the same shape and the part meant to give first (0.1 g): plate B carries two spares
 SPARE = {"A_PPA-CF_real": {"leg_coupler_spare_1": "leg_coupler_L", "leg_coupler_spare_2": "leg_coupler_L"}}
 LAY = {n: (x, y) for n, x, y in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "one_plate37.json")))}      # checked by pack37_one.py
-GAPS = {"C": 20.0, "D": 9.0, "E": 14.0}
+GAPS = {"C": 20.0, "D": 9.0, "E": 14.0, "K": 9.0}
+if "contact_bridge" in MS:      # drawn squeezed in the dart, printed at its full height
+    from round11 import shapes as R11; from build123d import export_stl; import tempfile
+    with tempfile.TemporaryDirectory() as d_: export_stl(R11.bridge(0.0), d_ + "/b.stl", tolerance=0.02, angular_tolerance=0.15); m = trimesh.load(d_ + "/b.stl", process=True)
+    m.merge_vertices(); assert m.is_watertight; m.apply_translation(-m.bounds[0]); MS["contact_bridge"] = m; m.export(f"{PK}/contact_bridge.stl")
 for pl, mat, names in PLATES:
     sp = SPARE.get(pl, {}); MS.update({k: MS[v] for k, v in sp.items()})
     if pl[0] == "A":

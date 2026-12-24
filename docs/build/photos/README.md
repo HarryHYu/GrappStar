@@ -39,7 +39,7 @@ Fresh AI readers, three for each set, four photos each, never the truth:
 | Asked | 30 (25 were read right) | 70 (48 were read right) |
 | New photo asked for | nobody was told to | 8 of 12, six of them still readable: that rule is clearer now |
 
-Ticks, rings, yes and no, Y and N, empty boxes: no mistake in either set. **Blur is worse than all the rest:** of the 35 wrong readings, asked or not, 24 come from the four blurred photos. Shadow, folds, wet spot, a small file: 11 on eight photos.
+Ticks, rings, yes and no, Y and N, empty boxes: no mistake in either set. **Blur is worse than all the rest:** of the 35 wrong readings, asked or not, 24 come from the four blurred photos. Shadow, folds, wet spot, a small file: 11 on the other twenty photos.
 
 **What catches a wrong reading**
 

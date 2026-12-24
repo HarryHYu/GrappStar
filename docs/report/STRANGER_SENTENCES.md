@@ -87,7 +87,7 @@ Old:
 New:
 
 ```
-1. **Good wheels.** By our sums 3 kilograms on ribbed wheels, 15 centimetres high and 5 wide, need help in at most about 1 of 100 crossings of dry sand, on our narrow cart wheels in 89.
+1. **Good wheels.** By our sums 3 kilograms on ribbed wheels, 15 centimetres high and 5 wide, need help in at most about 1 of 100 crossings of dry sand, on our narrow, smooth cart wheels in about half.
 2. **Stop early.** A robot
 ```
 
@@ -270,7 +270,7 @@ A person with a rope is better wherever a person can stand. That speaks against
 New:
 
 ```
-A person with a rope is better wherever a person can stand. And good wheels may make the anchor needless in sand: by a sum that fits ten wheels measured by others, a rover of 3 kg on ribbed wheels 15 cm high and 5 cm wide would need help in at most about 1 of 100 crossings, on the narrow smooth wheels of our cart in 89 [S53]. All this speaks against
+A person with a rope is better wherever a person can stand. And good wheels may make the anchor needless in sand: by a sum that fits 18 measurements by others, a rover of 3 kg on ribbed wheels 15 cm high and 5 cm wide would need help in at most about 1 of 100 crossings, on the narrow smooth wheels of our cart in about half of them (42 to 84) [S53]. All this speaks against
 ```
 
 ### 17. Section 11, first line

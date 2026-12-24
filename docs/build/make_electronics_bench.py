@@ -120,8 +120,8 @@ dart-v1/scripts/get.sh | bash -s jetson</pre>
 {rows(["You see", "Do this"],
       ["<b>unable to resolve host</b>", "No internet. Join the home WiFi, then the same again. No WiFi today: steps 1 and 2 of evening A work without it."],
       ["<b>cannot verify</b> ... <b>certificate</b>", "The Jetson's clock is wrong. On the WiFi it sets itself in a few minutes. Then the same again."],
-      ["<b>a file was changed here</b>", f"Type {c('cd ~/GrappStar && git stash')}, then the same again."],
-      ["<b>this folder is on another branch</b>, or it runs for more than 20 minutes", f"Your copy is an old one. {c('Ctrl')} and {c('C')}, then page 5, part 2."],
+      ["<b>a file was changed here</b>", "Type the line it names (it begins with mv), then the same again. Your folder goes aside, nothing is lost."],
+      ["<b>this folder is on another branch</b>, or it runs for more than 20 minutes", f"Your copy is an old one. {c('Ctrl')} and {c('C')}, then the line it names, or page 5, part 2."],
       ["<b>something else</b>", "Photo of the screen for whoever helps you. Go on with evening A, steps 1 and 2."])}
 <h2>Rules for all three</h2>
 <ul>
@@ -284,7 +284,7 @@ code{white-space:nowrap}pre,code{font-family:'Liberation Mono';font-size:.94em}p
 .fetch{display:flex;justify-content:space-between;gap:1.5mm;margin:1mm 0}.fetch div{flex:1;text-align:center;font-size:.86em;line-height:1.15}.fetch>div>b,.fetch>div>span{display:block}.pic{width:100%;max-height:var(--p);font-family:'Liberation Sans'}
 .wide{width:100%;height:33mm;font-family:'Liberation Sans'}.stop{border:.7mm solid #000;padding:1.2mm 2mm;margin-top:1.5mm}.foot{position:absolute;bottom:5mm;left:12mm;right:12mm;font-size:8pt;display:flex;justify-content:space-between}"""
 
-LOOK = [("9pt", ".8mm", "17mm"), ("8.9pt", ".7mm", "11mm"), ("9.2pt", "1.4mm", "13mm"), ("9.2pt", "1.3mm", "12.5mm"), ("9.4pt", "1.5mm", "12mm")]
+LOOK = [("8.9pt", ".7mm", "17mm"), ("8.9pt", ".7mm", "11mm"), ("9.2pt", "1.4mm", "13mm"), ("9.2pt", "1.3mm", "12.5mm"), ("9.4pt", "1.5mm", "12mm")]
 
 
 def build():

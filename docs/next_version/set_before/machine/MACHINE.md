@@ -12,7 +12,7 @@
 
 ## 1. The honest question: does the rover hold against its own motor?
 
-**Turning: yes, easily.** The motor gives 0.13 N m, 0.36 when it stands still. The wheels hold 1.0 (2 kg rover), 1.6 (3 kg) and 3.2 N m (5 kg). It will not turn on the spot.
+**Turning: yes, easily.** The motor is stopped at 0.13 N m. Standing still it could give about 0.25, at most 0.32 (calculated from its label). I counted with 0.36, on the safe side. The wheels hold 1.0 (2 kg rover), 1.6 (3 kg) and 3.2 N m (5 kg). It will not turn on the spot.
 
 **Pushing: mostly no.** The screw stands 6 cm behind the rear wheels. Push too hard and the rear wheels lift.
 
@@ -52,7 +52,7 @@ The system team checked the formula with 66 pulls that others measured (`../hold
 ![The head lets go sideways](img/lets_go.png)
 
 1. **Ready.** The ground screw hangs in the slot of the spindle. The nut round it keeps the slot shut.
-2. **Screw in:** motor turns right. The spindle is itself a coarse screw in a fixed nut, with the **same step, 8 mm a turn**, as the ground screw. So it pushes exactly as fast as the screw bites. About 14 turns, 15 seconds. Turns counted = depth.
+2. **Screw in:** motor turns right. The spindle is itself a coarse screw in a fixed nut, with the **same step, 8 mm a turn**, as the ground screw. So it pushes exactly as fast as the screw bites. About 14 turns, 15 to 30 seconds. Turns counted = how far the spindle went down. **That is the depth only if the rover did not lift.** Nothing on the machine notices a lift yet.
 3. **Test it:** motor stands still, the rover drives forward gently. The closed side of the slot pulls at the screw. Wheels slip and the screw stays: good. With 3.5 kg on hard ground that is about 17 N (friction 0.5, guessed).
 4. **Let go:** the motor turns slowly while the rover keeps pulling gently. When the open side of the slot looks back, the head slides out by itself.
 5. **Lift:** motor turns left, the spindle climbs up again and leaves the nut. A rubber band holds it up there.
@@ -88,7 +88,8 @@ The system team checked the formula with 66 pulls that others measured (`../hold
 
 - PLA, 100 % full, from PrusaSlicer, its hours times 0.74 as with the launcher. **Files:** `print/`, turned the right way. `stl/` as drawn.
 - **Only 17 screws M3 x 8 and 9 inserts.** One of your motors: the spare drill motor. A rubber band from the kitchen. Nothing to buy.
-- **Not decided: the driver board.** The spare small one takes 10.8 V at most, a full rover battery gives 12.6. The motor must be stopped at 0.13 N m. **At which current that is, nobody knows:** 0.25 A is not the same, it may already be 0.18 to 0.25 N m.
+- **Not decided: the driver board.** The spare small one takes 10.8 V at most, a full rover battery gives 12.6. The motor must be stopped at 0.13 N m. **At which current that is, nobody has measured.** The electronics team counts 0.19 A at 8 V, which is 0.09 to 0.16 N m.
+- **Not drawn yet: room for the electronics,** about 20 to 30 g, and for a turn counter: a round part of about 15 mm that turns with the motor, with two thin wires that touch it.
 - **Nothing is held by a tight fit alone.** Spindle on the shaft: two screws. Drum: caught between spindle and motor box. Ground screw: T head in the slot.
 
 **Put it together:** drum on the spindle, motor box over it, motor in, two screws on the shaft (inserts first), lid, finger. Slide this into the tower from above. Base from below, turn the spindle into the nut by hand. Four screws. Rollers, line, rubber band over the two pegs on top of the tower and through the ears of the lid. Turn the spindle down two turns by hand, slide the red screw in with its loop of line, turn back up.
@@ -131,7 +132,7 @@ One change at a time, settled garden soil, 480 calculated cases each (`deeper.py
 - **Two screws do not pull each other in.** They only cancel the twist, and the twist was never the problem. Each gets half of the push.
 - **The hole wins because the core is what costs the push.** The rod has already moved that soil aside. The thread still bites into fresh soil round it.
 - **A person makes the hole** with 4 to 8 blows of a 0.5 kg hammer (3 to 6 J).
-- **Not counted:** the soil next to the hole gets firmer or crumbles, a crooked hole, stones, roots. So "100 of 100" is too good. I guess that half of the gain is real.
+- **Not counted:** the soil next to the hole gets firmer or crumbles, a crooked hole, stones, roots. So "100 of 100" is too good. The system team took half of the stickiness and the top 1 cm away: 83 of 100 still hold 1.5 kg, 73 hold 2.5 kg. In a dug bed only 48 and 20 (`hold_checked/hole_attack.py`, branch helper/attack-dart). **So: a help in settled soil, not in a dug bed.**
 
 **Worth a second row in the first hour: the 6 mm hole.** It needs no print, only a steel rod or an old screwdriver. The long point is the next one.
 

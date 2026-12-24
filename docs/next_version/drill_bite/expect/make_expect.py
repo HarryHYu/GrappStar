@@ -39,7 +39,7 @@ Under this depth after 40 turns, **both** sums are wrong there. One line can be 
 |---|---|---|---|
 {W}
 
-- **Ordinary ground at 150 g cannot prove us both wrong.** The range goes from {b('first')[0][2]:.0f} mm to all the way in. That is how little we know. But it can choose: **under {b('second')[0][2]:.0f} mm speaks against B.** Going in all the way does not refute A, it only makes A unlikely.
+- **Ordinary ground at 150 g cannot prove us both wrong.** The range goes from {b('first')[0][2]:.0f} mm to all the way in. That is how little we know. But it can choose: **under {b('second')[0][2]:.0f} mm speaks against B.** The hole after **10 turns** chooses better than after 40: **15 mm or more speaks against A, under 10 mm against B.** Going in all the way does not refute A, it only makes A unlikely.
 - **Turned the wrong way, 150 g, 40 turns:** ordinary ground {wr('settled loam','first')} (A), {wr('settled loam','second')} (B). A yes there: about 0 in 100. Of 100 ordinary gardens with a yes the right way, {J['hand|settled loam|first|150|45|wrong']['deeper']} and {J['hand|settled loam|second|150|45|wrong']['deeper']} go at least 1 cm deeper than the wrong way. **If the wrong way goes as deep, the test says nothing about the thread.**
 - **From 40 to 90 turns** we expect 5 mm or more only in {d('settled loam','first')['more5']:.0f} (A) to {d('settled loam','second')['more5']:.0f} (B) of 100 ordinary gardens. Most others stand still by then, or are all the way in.
 - **One garden is one soil.** So expect nearly all tries yes, or nearly all no. Half and half would surprise us.

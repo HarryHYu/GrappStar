@@ -10,7 +10,7 @@
 4. Pull **level, low and slowly,** about 5 seconds. Film the scale. Write the **highest** number.
 5. **Stop at 3 kg,** or when the drill has moved 2 cm. Write what happened. Then a new spot.
 
-**Time left?** Do the same after the 3 tries with 1 kg. There the drill should sit deeper, and that tells the most.
+**Did it stop before 5 cm at 150 g? Then this is not extra:** do the same after the 3 tries with 1 kg. There the drill should sit deeper, and that tells the most.
 
 | Try | Depth, mm | Highest, kg | What happened | Point whole? |
 |---|---|---|---|---|

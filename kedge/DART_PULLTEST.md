@@ -91,7 +91,7 @@ much. After five pulls with the stick and five with the dart in the same soil yo
 
 4. Start the phone video. Pull slowly and steadily, so the reading climbs about 5 N (0.5 kg) a second. Do not jerk.
 5. Watch the dart's nose. Stop at the first of these and note the scale reading (most scales hold the peak):
-   - the dart slides back (the tail moves toward you), or
+   - the dart slides back (the tail moves toward you). **It may slide 3 to 5 cm once, with one small jerk, before it holds** (simulated): note the scale, then go on pulling. Slides on, or slides a second time: stop, or
    - the nose lifts more than about 15 degrees (the web page pitch, or by eye: the nose clearly off the ground), or
    - the scale reaches 8 kg (about 80 N; 4 kg on a PLA frame): stop there, that is past the stops' design load (75 N).
 6. Pull the line slack. Look at the pods: both should still be at their deploy stops, the caps tight, nothing cracked.

@@ -107,5 +107,5 @@ pulled in pairs by others scattered by about | 28 | docs/report/paper/garden_pul
 two other laboratories needed less | 0.5 0.8 | docs/report/pull_to_weight/pull_to_weight.csv, lines 10 and 11: 0.51 to 0.68 and 0.71 to 0.82, rounded
 Two other laboratories found | 0.5 0.8 | docs/report/pull_to_weight/pull_to_weight.csv, lines 10 and 11: 0.51 to 0.68 and 0.71 to 0.82, rounded
 the low ends for locked wheels are 10 and 49 | 10 49 | 0.5 of the weight: 0.5 x 2 kg x 9.81 and 0.5 x 10 kg x 9.81
-Three laboratories measured what a locked wheel needs | 0.5 0.97 | docs/next_version/which_ground/locked_from_half.txt: 0.51 rounded, and 0.97
+Two others: | 0.5 0.8 | docs/report/pull_to_weight/pull_to_weight.csv, lines 10 and 11: 0.51 to 0.68 and 0.71 to 0.82, rounded
 One locked wheel dragged through dry sand in a laboratory needed | 0.5 0.8 | docs/report/pull_to_weight/pull_to_weight.csv, lines 10 and 11: 0.51 to 0.68 and 0.71 to 0.82, rounded

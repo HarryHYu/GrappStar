@@ -49,7 +49,7 @@ The same thing said in how many of the 29 long sheets, and on how many thin page
 
 ## What got lost, on purpose
 
-1. **Sand: the pulls with wheels TURNED by a helper.** They decide if a machine for a 3 kg rover is possible. The thin page only answers "locked against free" and says where the rest stands. This is the biggest loss.
+1. Sand: the kilos at the end of a pull and the half speed pulls. **The pulls with wheels turned by a helper are back in since 24 December:** they decide if a machine for a 3 kg rover is possible ([DOES_IT_DECIDE.md](../../review/attack_beginner/DOES_IT_DECIDE.md)).
 2. Drill in the bed with 300 g (3 tries). No door needs it.
 3. Rod: hardness at 100 mm. The drill is only 6 cm long.
 4. Salt: whether another shape beats the scoop, and the small cart, blocked against turning. Three readers played the evening: both cost the time of the only part that decides ([THE_SALT_EVENING.md](../../review/attack_beginner/THE_SALT_EVENING.md)).

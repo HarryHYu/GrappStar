@@ -558,6 +558,9 @@ def main():
     sys.path.insert(0, os.path.join(HERE, "short"))
     import make_short                                   # the four pages for a reader who has never seen a robot
     ok &= make_short.build(draw="--pdf-only" not in sys.argv)
+    sys.path.insert(0, os.path.join(HERE, "paper"))
+    import check_paper                                  # the same check for the two small papers and the poster text
+    ok &= check_paper.check()
     if "--filming" in sys.argv:
         ok &= md_to_pdf(guide, "FILMING_PLAN.md", "FILMING_PLAN.pdf", "GrappStar filming plan")
     return 0 if ok else 1

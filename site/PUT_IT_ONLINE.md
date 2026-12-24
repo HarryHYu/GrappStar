@@ -15,7 +15,7 @@ The project on GitHub is public already. A website only makes it much easier to 
 ## Way A: drag the folder (the quick way)
 
 You need the newest folder `site` on your Mac. If your copy of the project has none, open Terminal in the project folder and type `git sparse-checkout add site`, then `git pull`.
-It has about 220 files and 45 MB. Netlify advises to stay under 50 MB.
+It has about 230 files and 48 MB. Netlify advises to stay under 50 MB.
 
 **Netlify**
 1. Make a free account at https://app.netlify.com and stay logged in.

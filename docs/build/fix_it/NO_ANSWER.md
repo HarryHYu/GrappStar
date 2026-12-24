@@ -24,9 +24,34 @@ Found while writing `fix_it.html`. On each of these the page says so and ends wi
 | Dart stuck in the ground (`g_dig`) | "dig it out" | how, without hurting drills and arms |
 | Rope caught on a stone or root (`gr2`) | never cut a tight rope | the rest |
 | Hard dry ground (`gb3n`) | no value, the drills do not bite | nothing for this version |
-| Launcher: nothing flew a second time, motor works, rope soft (`ld_shoot`) | sheet: go on with step 5, the hand crank | whether the rope has to be felt again before that. The page stops there and asks |
 | Slope of more than 20 degrees (`gu2n`) | with program 4.8 up to 15 degrees works in the simulation, steeper the dart slides or rolls away | nothing for this version |
 | Soft nose never clicks (`mn1`) | letter F of the fit test | a repair |
+
+## Small tests: the twelve gaps of 24 December
+
+**Answered by the new garden sheet:** two people read two numbers (`sp_two`: the reader without the form decides), rain in the middle of a round (`sp_rain`: whole round again another day, new number, new sheet).
+
+**Answered by us, calculated or judged, never tried.** The page says so in each case.
+
+| Fault | Our answer | Where it comes from |
+|---|---|---|
+| Cord slips off (`sp_cord`) | write "slipped", whole round again, both rounds to the reader | the rule of the garden sheet for "broke, stopped or a stone", carried over. The sheet does not name this case |
+| Drill skates (`sd4y`) | 0 mm, and "skated" beside it | the phone page: "Not in at all is 0" |
+| Thread full of soil (`sd_cl`) | clean before every try; full while turning counts | a full thread is a smooth rod; the real dart is not cleaned either |
+| Salt cakes (`st_salt`) | new packet, or dry it in the oven at 100 degrees | salt takes water from air of more than about 75 % humidity (general knowledge) |
+| Small cart tips (`st_carty`) | coins off the middle, or crooked wheels | thread x (5 + r) = 185 g x 50 mm, eye 5 mm over the axles, soil pushes back r = 10 mm under them (a guess), on the table r = 20. Thread 617 g and 370 g, times 1.3 for the guide = 800 and 480 g in the cup |
+| Locking pin (`ss_l2n`) | 2 to 3 mm at the rim is normal; scrape, swap, or tie the wheel | `test_cart/README.md`: 6 times enough at 70 N on one wheel |
+| Rim sticks hard (`sr_brim`) | score it with a knife, bend it off | our print file: gap 0.1 mm, layer 0.2 mm |
+| First layer of plain PLA (`sr_lay2`) | plate 55, nozzle 220, first layer 0.2 mm | settings inside `GARDEN_PULL_TEST_plate_PLA.3mf` |
+
+**Nobody knows.** The page says: stop, write to the chat, and names three things to note and photograph.
+
+| Fault | What is missing |
+|---|---|
+| Screw turns on the spot in soft ground (`sp_t4`, `fs_sp`) | why. Our guess: the soil in the thread turns along. Decided: it is a result and counts |
+| One red lamp on the small board (`ee_red`) | what the lamp means. No paper of ours names it, the page says so |
+| How far the luggage scale goes (`ss_max`) | nobody has read its label |
+| Launcher loaded and a loop of rope hangs over the drum's rim (`L9_f`) | if it may be shot like that. The sheets only say: lay the loop back by hand before winding in, plug out. Decided: no shot, no hand, ask for help |
 
 ## Places where our papers contradict each other or the program
 

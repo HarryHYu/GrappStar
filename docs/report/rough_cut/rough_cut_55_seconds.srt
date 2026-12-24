@@ -36,8 +36,7 @@ This went wrong, and we learned [why].
 
 9
 00:00:43,000 --> 00:00:46,960
-Nothing fired yet. Next: the whole anchor
-in soil.
+Nothing fired yet. Next: [your next test]
 
 10
 00:00:47,000 --> 00:00:50,960

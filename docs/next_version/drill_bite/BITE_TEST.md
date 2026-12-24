@@ -2,7 +2,7 @@
 
 **About 20 minutes (a guess) for ordinary ground, the first four lines. One printed drill of the dart, your fingers, no motor, no wires.** **Two teams of sums disagree about the first 2 cm. You decide it.**
 
-**You need:** one drill, a kitchen scale, a thick piece of cardboard, a ruler, a phone, somebody to film.
+**You need:** one drill, a kitchen scale, a thick piece of cardboard, a ruler, a phone, somebody to film. **Where? An adult shows a spot without cables or pipes, or use a bucket of garden soil.**
 
 **Want it steadier?** Pages 2 and 3 show a printed guide: a water bottle pushes for you. This page works without it.
 
@@ -10,34 +10,33 @@
 
 **1. Which way?** Look for the small dents on the thick end: **two = turn right, one = turn left**, seen from the thick end. No dents to find? Look at the thread, as in the picture.
 
-**2. Learn the push.** Cardboard on the scale, set it to zero. Press the point on it, upright, until it shows **150 g**. Then **300 g**, then **1 kg**. Close your eyes and try again until you hit it.
+**2. Learn the push.** Cardboard on the scale, set it to zero. Press the point on it, upright, until it shows **150 g**. Then **300 g**, then **1 kg**.
 
 **3. Try it.** Point on the ground, drill leaning about 45 degrees. Push along the drill and turn slowly, always with the same push, **up to 40 turns**. Write how deep the point is after **10, 20 and 40 turns**, in mm along the drill. New spot for every try, 10 cm from the last one. For the lines "flat" hold the drill much lower, about 20 degrees to the ground: so it lies in the real dart when it starts.
 
-**4. Order.** Ordinary ground first, while your fingers are fresh. Draw lots which line comes next, rest when your fingers get tired. **The bed on another day,** but before you choose what to build next. **Film** every try from the side, ruler standing beside it.
+**4. Order.** Ordinary ground first, while your fingers are fresh. Draw lots which line comes next, also for the wrong way, rest when your fingers get tired. **The bed (dug that day, one spade deep) on another day,** but before you choose what to build next. **Film** every try from the side, with the ruler. Before you take the drill out: **`PULL_IT_THERE.pdf`**.
 
-**YES** = past **2 cm** and still going (then you may stop). **NO** = still under **1 cm** after 40 turns. Anything between: only write the mm. Circle the tries that are a yes.
+**YES** = past **2 cm** and still going. Go on to 40 turns all the same. **NO** = still under **1 cm** after 40 turns. Anything between: only write the mm. Circle the tries that are a yes.
 
 | Ground | Push | Try 1, mm | Try 2, mm | Try 3, mm | We expect |
 |---|---|---|---|---|---|
-| **Ordinary ground** | 150 g | <small>10:&emsp;&emsp;&ensp;20:&emsp;&emsp;&ensp;40:&emsp;&emsp;&ensp;</small> | <small>10:&emsp;&emsp;&ensp;20:&emsp;&emsp;&ensp;40:&emsp;&emsp;&ensp;</small> | <small>10:&emsp;&emsp;&ensp;20:&emsp;&emsp;&ensp;40:&emsp;&emsp;&ensp;</small> | 0 to 2 of 3 |
-|  | 300 g | <small>10:&emsp;&emsp;&ensp;20:&emsp;&emsp;&ensp;40:&emsp;&emsp;&ensp;</small> | <small>10:&emsp;&emsp;&ensp;20:&emsp;&emsp;&ensp;40:&emsp;&emsp;&ensp;</small> | <small>10:&emsp;&emsp;&ensp;20:&emsp;&emsp;&ensp;40:&emsp;&emsp;&ensp;</small> | 0 to 3 of 3 |
-|  | 1 kg | <small>10:&emsp;&emsp;&ensp;20:&emsp;&emsp;&ensp;40:&emsp;&emsp;&ensp;</small> | <small>10:&emsp;&emsp;&ensp;20:&emsp;&emsp;&ensp;40:&emsp;&emsp;&ensp;</small> | <small>10:&emsp;&emsp;&ensp;20:&emsp;&emsp;&ensp;40:&emsp;&emsp;&ensp;</small> | 0 to 3 of 3 |
-|  | 150 g, **flat, 20°** | <small>10:&emsp;&emsp;&ensp;20:&emsp;&emsp;&ensp;40:&emsp;&emsp;&ensp;</small> | <small>10:&emsp;&emsp;&ensp;20:&emsp;&emsp;&ensp;40:&emsp;&emsp;&ensp;</small> | <small>10:&emsp;&emsp;&ensp;20:&emsp;&emsp;&ensp;40:&emsp;&emsp;&ensp;</small> | 0 to 2 of 3 |
+| **Ordinary ground** | 150 g | <small>10:&emsp;&emsp;&ensp;20:&emsp;&emsp;&ensp;40:&emsp;&emsp;&ensp;</small> | <small>10:&emsp;&emsp;&ensp;20:&emsp;&emsp;&ensp;40:&emsp;&emsp;&ensp;</small> | <small>10:&emsp;&emsp;&ensp;20:&emsp;&emsp;&ensp;40:&emsp;&emsp;&ensp;</small> | 0 to 3 of 3 |
+|  | 150 g, **WRONG way** | <small>10:&emsp;&emsp;&ensp;20:&emsp;&emsp;&ensp;40:&emsp;&emsp;&ensp;</small> | <small>10:&emsp;&emsp;&ensp;20:&emsp;&emsp;&ensp;40:&emsp;&emsp;&ensp;</small> | <small>10:&emsp;&emsp;&ensp;20:&emsp;&emsp;&ensp;40:&emsp;&emsp;&ensp;</small> | 0 of 3 |
+|  | 1 kg | <small>10:&emsp;&emsp;&ensp;20:&emsp;&emsp;&ensp;40:&emsp;&emsp;&ensp;</small> | <small>10:&emsp;&emsp;&ensp;20:&emsp;&emsp;&ensp;40:&emsp;&emsp;&ensp;</small> | <small>10:&emsp;&emsp;&ensp;20:&emsp;&emsp;&ensp;40:&emsp;&emsp;&ensp;</small> | 2 to 3 of 3 |
+|  | 150 g, **flat, 20°** | <small>10:&emsp;&emsp;&ensp;20:&emsp;&emsp;&ensp;40:&emsp;&emsp;&ensp;</small> | <small>10:&emsp;&emsp;&ensp;20:&emsp;&emsp;&ensp;40:&emsp;&emsp;&ensp;</small> | <small>10:&emsp;&emsp;&ensp;20:&emsp;&emsp;&ensp;40:&emsp;&emsp;&ensp;</small> | 0 to 3 of 3 |
 | **Bed,** just dug | 150 g | <small>10:&emsp;&emsp;&ensp;20:&emsp;&emsp;&ensp;40:&emsp;&emsp;&ensp;</small> | <small>10:&emsp;&emsp;&ensp;20:&emsp;&emsp;&ensp;40:&emsp;&emsp;&ensp;</small> | <small>10:&emsp;&emsp;&ensp;20:&emsp;&emsp;&ensp;40:&emsp;&emsp;&ensp;</small> | 0 to 3 of 3 |
-|  | 300 g | <small>10:&emsp;&emsp;&ensp;20:&emsp;&emsp;&ensp;40:&emsp;&emsp;&ensp;</small> | <small>10:&emsp;&emsp;&ensp;20:&emsp;&emsp;&ensp;40:&emsp;&emsp;&ensp;</small> | <small>10:&emsp;&emsp;&ensp;20:&emsp;&emsp;&ensp;40:&emsp;&emsp;&ensp;</small> | 0 to 3 of 3 |
-|  | 1 kg | <small>10:&emsp;&emsp;&ensp;20:&emsp;&emsp;&ensp;40:&emsp;&emsp;&ensp;</small> | <small>10:&emsp;&emsp;&ensp;20:&emsp;&emsp;&ensp;40:&emsp;&emsp;&ensp;</small> | <small>10:&emsp;&emsp;&ensp;20:&emsp;&emsp;&ensp;40:&emsp;&emsp;&ensp;</small> | 1 to 3 of 3 |
+|  | 300 g | <small>10:&emsp;&emsp;&ensp;20:&emsp;&emsp;&ensp;40:&emsp;&emsp;&ensp;</small> | <small>10:&emsp;&emsp;&ensp;20:&emsp;&emsp;&ensp;40:&emsp;&emsp;&ensp;</small> | <small>10:&emsp;&emsp;&ensp;20:&emsp;&emsp;&ensp;40:&emsp;&emsp;&ensp;</small> | 2 to 3 of 3 |
+|  | 1 kg | <small>10:&emsp;&emsp;&ensp;20:&emsp;&emsp;&ensp;40:&emsp;&emsp;&ensp;</small> | <small>10:&emsp;&emsp;&ensp;20:&emsp;&emsp;&ensp;40:&emsp;&emsp;&ensp;</small> | <small>10:&emsp;&emsp;&ensp;20:&emsp;&emsp;&ensp;40:&emsp;&emsp;&ensp;</small> | 2 to 3 of 3 |
 |  | 150 g, **flat, 20°** | <small>10:&emsp;&emsp;&ensp;20:&emsp;&emsp;&ensp;40:&emsp;&emsp;&ensp;</small> | <small>10:&emsp;&emsp;&ensp;20:&emsp;&emsp;&ensp;40:&emsp;&emsp;&ensp;</small> | <small>10:&emsp;&emsp;&ensp;20:&emsp;&emsp;&ensp;40:&emsp;&emsp;&ensp;</small> | 0 to 3 of 3 |
 
-The small numbers 10, 20, 40 are the turns. "Ordinary ground" = not dug, no thick grass. Date, moist or dry: ____________ Dents: ____ Point broken? ____
+10, 20, 40 are the turns. "Ordinary" = not dug, no thick grass. Date, moist or dry: ________ Dents: ___ Broken? ___
 
-**What it means.** 150 g is about the most the dart can give each drill while the rope pulls gently.
+**What it means.** 150 g is about the most the dart can give each drill, with a gentle pull on the rope.
 
-- **Mostly yes at 150 g:** the drills can get in with a gentle pull on the rope.
-- **Yes only at 300 g:** a gamble. **Only at 1 kg:** the push is missing, we need another tip or more push.
-- **No even at 1 kg:** this tip does not work in this soil.
+- **Mostly yes at 150 g:** the drills can get in. **A yes counts only if the right way got 1 cm deeper than the wrong way.** Else your hand pushed it in, not the thread. (Dry sand: both go in.)
+- **Bed, yes only at 300 g:** a gamble. **Only at 1 kg:** the push is missing. **No even at 1 kg:** this tip does not work in this soil.
 
-**Careful:** the point is sharp, keep the other hand out of its way. Never push harder than 1 kg. Not where cables or pipes lie. Stone hit? Do that try again. *Expected numbers: range of both teams, calculated or judged, not measured.*
+**Careful:** glasses on, garden glove on the other hand, the point is sharp, keep the other hand out of its way. 6 to 10 in the morning or after 4, hat, water. Never push harder than 1 kg. Not where cables or pipes lie. Stone hit? Do that try again. *We expect: calculated. One garden is mostly all yes or all no. Sign `expect/EXPECT.pdf` first.*
 
 <div class="pb"></div>
 
@@ -66,8 +65,8 @@ The small numbers 10, 20, 40 are the turns. "Ordinary ground" = not dug, no thic
 **These steps change, all others stay as on page 1:**
 
 - **Step 2, the push.** Put bottle, rod and drill **together** on the scale and add water until it shows the number in the column "Scale". For 1 kg fill the bottle with wet sand.
-- **Step 3, the try.** Set the stand down and let the point touch the ground. Read the number at the edge of the tube: that is your start (0 when 1 cm of the drill's thick end still shows). One hand holds the stand down on a leg. Two fingers of the other hand turn **at the cap**, without pushing. Read again after 10, 20 and 40 turns and take off the start.
-- **Leaning 45 degrees:** push the pencil through the side hole until **12.7 cm** stick out. Screw it fast with the second M3 x 8, gently. Tip the stand over onto two feet and the pencil. Here the start is about **20**, not 0. Stop when the scale reads 70 (5 cm deep). Not with 1 kg: it would fall over.
+- **Step 3, the try.** Set the stand down and let the point touch the ground. Read the number at the edge of the tube: that is your start (0 when 1 cm of the drill's thick end still shows). One hand holds the stand down by the TUBE, never on a leg: a leg breaks at about 1.5 kg (calculated). Two fingers of the other hand turn **at the cap**, without pushing. Read again after 10, 20 and 40 turns and take off the start.
+- **Leaning 45 degrees:** push the pencil through the side hole until **12.7 cm** stick out. Screw it fast with the second M3 x 8, gently. Tip the stand over onto two feet and the pencil. Here the start is about **20**, not 0. Stop when the number on the blue rod is 70 (5 cm deep). Not with 1 kg: it would fall over.
 
 | Ground | Stand | Scale | Push | Try 1, mm | Try 2, mm | Try 3, mm |
 |---|---|---|---|---|---|---|
@@ -85,6 +84,15 @@ Date, moist or dry: ______________________ How many days since rain: ______ Poin
 
 YES and NO mean the same as on page 1. Write the numbers as you read them, take off the start later at home.
 
-**The last line, "Long turn", asks if patience helps:** go on to 90 turns. 5 mm or more deeper between turn 40 and 90: the dart should simply drill longer. No change: it needs more push. *Written before any try: past 2 cm in 0 % of tries after 40 and after 90 turns (first team), or in 83 % and 86 % (second team; corrected before any try, first version 62 and 76 %).*
+**The last line, "Long turn", asks if patience helps:** go on to 90 turns. 5 mm or more deeper between turn 40 and 90: the dart should simply drill longer. No change: it needs more push. *Written before any try: past 2 cm in 21 % of tries after 40 turns and 28 % after 90 (first team), or in 63 % and 69 % (second team). Corrected twice before any try; the first version said 0 and 0, or 62 and 76 %.*
 
-**Good to know.** The drill can still wobble about 2 degrees in the tube. Leaning, rubbing in the tube takes up to 6 % of the push. The dart itself starts even flatter, at about 20 degrees: the guide cannot do that, so keep the "flat" lines of page 1.
+**The second drill day: 5 times only press.** Is it the turning, or just the push? After each of the first 5 leaning tries, 10 cm beside it: the same drill, the same push, the same lean, as long as the turning took (about 1 minute), but **do not turn.** Write the depth. All five together: 6 more minutes, a guess.
+
+| Pair | 1 | 2 | 3 | 4 | 5 |
+|---|---|---|---|---|---|
+| Turned 40 times, mm | | | | | |
+| Only pressed, mm | | | | | |
+
+**Turning helps if the turned one is at least 5 mm deeper in 5 of 5 pairs.** 4 of 5: probably. 3 or fewer: not shown. *Guess, before any try, ordinary ground, 150 g: only pressed 2 to 5 mm.*
+
+**Good to know.** The drill can still wobble about 2 degrees in the tube. Leaning, rubbing in the tube takes up to 6 % of the push. The dart itself starts even flatter, at about 20 to 24 degrees: the guide cannot do that, so keep the "flat" lines of page 1.

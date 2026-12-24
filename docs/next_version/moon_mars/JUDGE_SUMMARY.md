@@ -8,7 +8,7 @@
 
 - My present dart is **wrong** for the Moon. It would hold about 5 N. A 20 kg rover needs 20 to 32 N.
 - The idea can still work, for a reason I did not expect. On the Moon the rover is six times lighter, but the soil's stickiness is not. A 500 g plough could hold about 90 N if it digs 20 cm deep, but only about 20 N at half that depth.
-- It fits one job: a small rover on a soft slope of 15 to 25 degrees. For cliffs a fixed tether is right. On level soft ground "inching" is better, and careful driving always comes first.
+- It fits one job: a small rover on a soft slope of 15 to 25 degrees. For cliffs a rope fixed at the top is right. On level soft ground "inching" is better (pushing and pulling the wheels in turn, like a caterpillar), and careful driving always comes first.
 
 ![Hold against need](img/hold.png)
 
@@ -16,7 +16,7 @@
 
 **What nobody has shown yet, as far as I found:** does a light plough dig in where the soil is sticky and gravity is low?
 
-**How I can test it at home.** A model six times smaller, in a powder with the right stickiness (damp fine sand or flour, chosen with a simple test), behaves on Earth like the big one on the Moon. The plough is then 17 mm wide and weighs 2.3 g. My prediction, written down before the test: **about 2.2 N** on the scale in sand if it digs in fully, **0.6 N** if it stops half way. If it digs in fewer than 7 of 10 pulls, I drop the throwing and let the rover set a deep screw first.
+**How I can test it at home.** A model six times smaller, in a powder with the right stickiness (damp fine sand or flour, chosen with a simple test), behaves on Earth like the big one on the Moon. The plough is then 17 mm wide and should weigh 2.3 g (the printed one weighs 0.7 g, so its first bite is harder). My prediction, written down before the test: **about 2.2 N** on the scale in sand if it digs in fully, **0.6 N** if it stops half way. If it digs in fewer than 7 of 10 pulls, I drop the throwing and let the rover set a deep screw first.
 
 ![The small model](img/model.png)
 

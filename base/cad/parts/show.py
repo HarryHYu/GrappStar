@@ -1,8 +1,7 @@
 """SHOW build of the base station (dart-v1, from the D50 design at tag base-parked-d50): hand operated, no logic.
 
-Harry: "the launcher from before but this is just for show. Basically full function except forget the one way
-bearings, just have everything hanging, have a place for the wiper motor but I'm not gonna actually link it up. Make
-everything manually operable."
+The builder's wish: the earlier launcher, only to look at. Everything works by hand, the one-way bearings are left out, and there is a
+place for the wiper motor without connecting it.
 
 What this module does (the owners' modules carry the small geometry edits, each marked "show build"):
 - adds the HAND CRANK on the free end of the main shaft (the d12 spigot now runs on to y 255, past the aim housing):

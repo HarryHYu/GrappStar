@@ -65,7 +65,7 @@ for q in glob.glob(S+'papers/*'):
 every=[os.path.join(r,x) for r,_,fs in os.walk(S) for x in fs if '__pycache__' not in r]
 for q in every:
     if q.lower().endswith('.pdf'): print('PDF in the site',q[len(S):])
-    if q.endswith(('.html','.js','.css')) and re.search(r'\.pdf\b',open(q).read(),re.I): print('names a PDF',q[len(S):])
+    if q.endswith(('.html','.js','.css')) and re.search(r'\.pdf\b',re.sub(r'https?://[^\s"<]+|docs/[^\s"<,]+|kedge/[^\s"<,]+','',open(q).read()),re.I): print('names a PDF',q[len(S):])
 paper=sum(os.path.getsize(q) for q in glob.glob(S+'papers/*'))
 if paper>5_000_000: print('sheets too heavy',paper)
 if len(every)>=250: print('too many files',len(every))
@@ -73,6 +73,16 @@ if len(every)>=250: print('too many files',len(every))
 for f in pages:
     t=open(S+f).read()
     for m in re.findall(r'<script[^>]*type="module"[^>]*src="[^"]*"',t): print(f,'a module from a file does not load in a frame',m)
+def whole(f):                                                              # a film cut off while it was made has no index ("moov"), or its last block is too long
+    b=open(f,'rb').read(); i=0; seen=set()
+    while i+8<=len(b):
+        n=int.from_bytes(b[i:i+4],'big'); seen.add(b[i+4:i+8])
+        if n==1: n=int.from_bytes(b[i+8:i+16],'big')
+        if n<8 or i+n>len(b): return False
+        i+=n
+    return {b'moov',b'mdat'}<=seen and i==len(b)
+for q in every:
+    if q.endswith('.mp4') and (not whole(q) or '.new' in q): print('film is not whole',q)
 for q in glob.glob(S+'js/*.js')+glob.glob(S+'scene/*.js')+glob.glob(S+'scene/src/*.js'):
     t=re.sub(r'/\*.*?\*/|//[^\n]*','',open(q).read(),flags=re.S)
     for m in re.findall(r'\b(?:alert|confirm|prompt|print|eval)\(|window\.open|pushState|replaceState|new Worker|document\.cookie|localStorage|sessionStorage|clipboard',t): print(q[len(S):],'not possible in a frame:',m)

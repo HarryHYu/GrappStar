@@ -19,14 +19,14 @@ def test_folder_page_and_zip_belong_together():
 
 def test_the_check_finds_a_wrong_number(monkeypatch):
     real = B.said()
-    monkeypatch.setattr(B, "said", lambda: {**real, 1: (real[1][0] + 20, real[1][1])})
-    assert any("01_" in q for q in B.quick())
+    monkeypatch.setattr(B, "said", lambda: {**real, "1a": (real["1a"][0] + 20, real["1a"][1])})
+    assert any("01a_" in q for q in B.quick())
 
 
 def test_what_must_wait_lies_in_the_wait_folder():
     for p in json.load(open(os.path.join(B.OUT, "list.json")))["plates"]:
         top = p["folder"].split("/")[0]
-        assert top in ("", "wait") and (top == "wait") == (p["nr"] >= 8), p["file"]
+        assert top in ("", "wait") and (top == "wait") == (p["nr"] > sum(not l[1] for l in B.L)), p["file"]
 
 
 def test_nobody_is_sent_to_the_long_screw_plate():

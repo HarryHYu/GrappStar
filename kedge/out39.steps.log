@@ -1,0 +1,4 @@
+front: nose -> belly cover       y  0.0  r ahead 20.398  r behind 20.237  step -0.160
+tail: belly cover -> tail cover  y  0.0  r ahead 20.700  r behind 8.950  step -11.750
+front: nose -> belly cover       y  8.0  r ahead 20.407  r behind 20.247  step -0.160
+tail: belly cover -> tail cover  y  8.0  r ahead 20.710  r behind 14.967  step -5.743

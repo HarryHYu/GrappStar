@@ -1,0 +1,223 @@
+<title>KEDGE Dart Viewer</title>
+<meta name="claude:search" content="3D viewer of the KEDGE anchor dart. Turn and zoom the dart, pull all parts apart, cut it open, tap a part to see what it is, swing the drills and the leg, or play the whole landing. A parts list with plain names sits beside the 3D view. Also known as CAD viewer or exploded view of the dart.">
+<style>
+  :root{--bg:#f3f4f6;--panel:#ffffff;--ink:#15171a;--mute:#5b6470;--line:#d7dae0;--acc:#c8642a}
+  @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#15171a;--panel:#1e2126;--ink:#e8eaed;--mute:#9aa3ad;--line:#2c3036;--acc:#e07b39}}
+  :root[data-theme="dark"]{--bg:#15171a;--panel:#1e2126;--ink:#e8eaed;--mute:#9aa3ad;--line:#2c3036;--acc:#e07b39}
+  html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:13px/1.45 -apple-system,Segoe UI,Helvetica,Arial,sans-serif}
+  #c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+  #ui{position:fixed;top:0;left:0;bottom:0;width:310px;background:var(--panel);border-right:1px solid var(--line);overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;padding:12px 14px;box-sizing:border-box}
+  h1{font-size:15px;margin:0 0 4px}h2{font-size:11px;margin:14px 0 6px;color:var(--mute);text-transform:uppercase;letter-spacing:.06em}
+  .row{display:flex;align-items:center;gap:8px;margin:3px 0}.row label{flex:1}
+  button{background:var(--line);color:var(--ink);border:0;padding:5px 8px;border-radius:4px;cursor:pointer;font-size:12px;margin:2px 2px 2px 0}
+  input[type=range]{width:100%}
+  .part{display:flex;gap:6px;align-items:flex-start;padding:3px 0;border-bottom:1px solid var(--line);cursor:pointer}
+  .part .sw{width:10px;height:10px;border-radius:2px;margin-top:4px;flex:none}.part .n{font-weight:600}.part .d{color:var(--mute);font-size:11px}.part.off{opacity:.45}
+  .d{color:var(--mute);font-size:12px}summary{cursor:pointer;color:var(--mute)}.v{font-variant-numeric:tabular-nums}
+  .ok{color:#2e9d5b;font-weight:600}.bad{color:#d0443a;font-weight:600}
+  #hint{position:fixed;right:12px;bottom:10px;color:var(--mute);font-size:11px;text-align:right;max-width:60vw}
+  #toggle{position:fixed;left:10px;top:10px;background:var(--panel);border:1px solid var(--line);color:var(--ink);padding:5px 9px;border-radius:4px;cursor:pointer;display:none;z-index:3}
+  #tip{position:fixed;pointer-events:none;background:var(--panel);border:1px solid var(--line);padding:6px 8px;border-radius:4px;max-width:270px;display:none;font-size:12px}
+  @media (max-width:760px){#ui{width:82vw;transform:translateX(-100%);transition:.2s;z-index:2;padding-top:44px}#ui.open{transform:none}#toggle{display:block;left:auto;right:10px}#hint{max-width:70vw;font-size:10px}}
+  #back{position:fixed;right:10px;top:64px;background:var(--panel);border:1px solid var(--line);display:none;z-index:1}
+  /* a phone or a tablet: letters to read and buttons to touch */
+  @media (max-width:760px),(pointer:coarse){html,body,button,#tip,.d,.part .d{font-size:16px}h1{font-size:19px}h2{font-size:16px;text-transform:none;letter-spacing:0}button,select{min-height:44px;font-size:16px}button{padding:8px 13px;margin:3px 4px 3px 0}select{padding:0 8px;max-width:58%}input[type=range]{height:44px;margin:0}input[type=checkbox]{width:24px;height:24px;flex:none}.row{min-height:44px;margin:0}.part{padding:10px 0}summary{padding:11px 0}#hint{font-size:16px!important;max-width:none!important;left:12px;bottom:8px;line-height:1.3}#ui{padding-top:64px}#toggle{min-width:88px;font-weight:600}#back{display:block}}
+  body.shot #ui,body.shot #hint,body.shot #toggle,body.shot #back{display:none!important}
+</style>
+<p id="copy_note" style="margin:0;padding:14px 16px;border-bottom:3px solid #b3261e;background:#fff;color:#111;font:700 18px/1.4 Arial,Helvetica,sans-serif">This copy may not work here. Use the link from the chat, or a laptop.</p><script>/* a page whose program runs needs no such sentence. In the file preview of an iPhone no program runs, so it stays. Source: scripts/copy_note.html */document.getElementById("copy_note").remove()</script>
+<canvas id="c" tabindex="0"></canvas>
+<button id="toggle">panel</button><button id="back">Turn back</button>
+<div id="ui">
+  <h1 id="ttl">KEDGE dart</h1>
+  <div class="d" id="sub"></div>
+  <h2>Pose</h2>
+  <div class="row"><label id="klab">Kick leg <span class="v" id="kv">0°</span></label></div><input type="range" id="kick" min="0" max="200" value="0" step="0.25">
+  <div class="row"><label>Drill pair <span class="v" id="dv">0°</span></label></div><input type="range" id="dep" min="0" max="38" value="0" step="0.25">
+  <div class="row"><label>Explode</label></div><input type="range" id="exp" min="0" max="100" value="0">
+  <div class="row"><label>Section cut</label><select id="cax"><option value="y">across (Y)</option><option value="x">along (X)</option><option value="z">level (Z)</option></select></div>
+  <input type="range" id="cut" min="-45" max="160" value="160">
+  <div class="row"><input type="checkbox" id="ground" checked><label for="ground">Ground plane (dart lying flat)</label></div>
+  <div class="row"><input type="checkbox" id="rope" checked><label for="rope">Tether (line to the rover)</label></div>
+  <div class="row"><input type="checkbox" id="elec" checked><label for="elec">Bought parts (motors, boards, cells)</label></div>
+  <div class="row"><input type="checkbox" id="hull" checked><label for="hull">Body and nose</label></div>
+  <h2>Simulation</h2>
+  <div><button id="play">Play deployment</button><button id="stopplay">Stop</button></div>
+  <div class="d" id="phase">Kick swings out, the foot auger spins in as it lands, then the pods swing down with the drills spinning.</div>
+  <h2>Views</h2>
+  <div><button data-v="all">Whole dart</button><button data-v="dep">Deployed</button><button data-v="kick">Kick drive</button><button data-v="pod">Drill pod</button><button data-v="tray">Inside</button><button data-v="tail">Tail</button></div>
+  <h2>Audit (this exact geometry)</h2>
+  <div id="aud" class="d"></div>
+  <h2>Parts</h2>
+  <div id="list"></div>
+</div>
+<div id="tip"></div>
+<div id="hint">drag = orbit · right-drag / two fingers = pan · wheel / pinch = zoom · hover a part = what it is · click a part = hide it</div>
+<script>const noModel=()=>{document.getElementById("hint").textContent="The model did not load. Use the link from the chat, or a laptop."};addEventListener("unhandledrejection",noModel)</script>
+<script onerror="noModel()" src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const $=s=>document.querySelector(s);
+const canvas=$('#c');
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true,preserveDrawingBuffer:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.localClippingEnabled=true;
+const scene=new THREE.Scene();
+const css=getComputedStyle(document.documentElement);
+scene.background=new THREE.Color(css.getPropertyValue('--bg').trim()||'#f3f4f6');
+const dark=scene.background.getHSL({}).l<0.5;
+const cam=new THREE.PerspectiveCamera(35,1,1,6000);cam.up.set(0,0,1);
+scene.add(new THREE.HemisphereLight(0xffffff,0x555566,0.85));
+const dl=new THREE.DirectionalLight(0xffffff,0.75);dl.position.set(120,-220,320);scene.add(dl);
+const dl2=new THREE.DirectionalLight(0xffffff,0.35);dl2.position.set(-150,200,-80);scene.add(dl2);
+const clip=new THREE.Plane(new THREE.Vector3(0,-1,0),160);
+const parts=[];let J,P,ground,ROPE=null;
+// plain names (Harry, 22 Dec 2026: no part codes): name -> [title, what it does]; anything else shows its own name and note
+const PLAIN={"contact_bridge":["Soft bridge","Pushes the rear battery plate after the cells, so the contact stays closed when it lands."],"cell_ring_1":["Soft ring, battery 1","Covers the rim round the button. The rim is minus."],"cell_ring_2":["Soft ring, battery 2","Covers the rim round the button. The rim is minus."],"on_key":["Key of the ON plug","Fits only its own socket and covers the charge socket."],"camera_dummy":["Soft dummy","Sits in the camera place for the first throws and closes the hole in the nose."],"frame":["Frame (main body)","The strong black body. Everything sits in it and the rope pulls on it."],"tail_plate":["Tail cover","The round lid at the back, two screws. The launcher pushes on it. It keeps the plug sockets in."],"cover_top":["Top cover","Clear cover over the top. Slides on from the tail."],"hatch":["Lid","Small lid over the motor that lowers the drills."],"cover_belly":["Belly cover","Clear cover under the belly. Slides on from the tail."],"nose":["Nose","Soft rubbery nose. Clicks on and takes the hit when it lands."],"cap_L":["Left hinge cap","Holds the left drill's hinge, and its long finger keeps the leg's small six-sided piece in. One screw."],"cap_R":["Right hinge cap","Holds the right drill's hinge, and its long finger keeps the leg's small six-sided piece in. One screw."],"leg_carrier":["Holder of the leg motor","The leg motor stands in it. Goes in from below, one screw."],"deck":["Lower tray","Carries the video sender, the tilt sensor and the current sensor."],"deck2":["Upper tray","Carries the small computer, the two motor drivers and the 5 V board."],"cell_pad_1":["Battery clamp, front","Soft wedge so the battery cannot rattle."],"cell_pad_2":["Battery clamp, rear","Soft wedge so the battery cannot rattle."],"righting_leg":["Righting leg","Lies flat along the back. Swings over the nose and turns the dart the right way up."],"leg_coupler_L":["Six-sided piece, left","Joins the leg to its motor. Made to break first: two spares are printed."],"leg_coupler_R":["Six-sided piece, right","Joins the leg to its motor. Made to break first: two spares are printed."],"coupler_L":["Round shaft, left","Joins the left drill arm to the motor in the middle."],"coupler_R":["Round shaft, right","Joins the right drill arm to the motor in the middle."],"cell_1":["Battery 1 (front)","One 18350 cell."],"cell_2":["Battery 2 (rear)","One 18350 cell."],"n20_leg":["Leg motor","Right-angle motor that swings the leg."],"leg_shaft":["Leg motor's shaft","Comes out on both sides."],"n20_deploy":["Motor that lowers the drills","Right-angle motor. Only moves the drills, the frame's stops take the pull of the rope."],"deploy_shaft":["Its shaft","Comes out on both sides."],"drv8833_1":["Motor driver 1","Switches the leg motor and the motor that lowers the drills."],"drv8833_2":["Motor driver 2","Switches the two drill motors."],"ina219":["Current sensor","Feels when a motor is stuck."],"bno085":["Tilt sensor","Knows which way is up."],"mp1584":["5 V board","Makes 5 V from the batteries."],"vtx":["Video sender","Sends the camera picture by radio."],"bms_2s":["Battery protection board","Thin board standing on edge beside the front battery."],"xiao":["Small computer (XIAO)","Runs everything, talks over WiFi."],"camera":["Camera","Later: the first build works without it."],"contacts_front_spring":["Battery spring","Presses on the front battery's flat end."],"contacts_mid_strip":["Middle contact","Thin metal strip between the two batteries."],"contacts_rear_plate":["Battery plate","The rear battery's button rests on it."],"jst_loop":["White 2-pin socket","The ON switch: plug in means on."],"jst_charge":["White 3-pin socket","For charging."],"jst_plug":["ON plug","Small white plug with a wire loop. In = on."],"antenna":["Video antenna","Lies under the clear top cover."],"xiao_antenna":["WiFi antenna","Stands beside the small computer."],"capacitor":["Capacitor","Small round can, keeps the 5 V steady."],"screws":["The five screws","All M3 x 8."],"inserts":["The five brass inserts","Melted into the frame, the screws go into them."],"ballast":["Putty (not needed)","Only if the nose should be heavier."],"tow_line":["Rope","Runs round a thick post that is part of the frame."],"drill_leg_L":["Drill arm, left","Hinged on the frame. Holds the left drill's motor."],"drill_leg_L_auger":["Drill, left","Screws itself into the ground. One dimple on its thick end, the thread goes the unusual way."],"drill_leg_L_motor":["Drill motor, left","Sits inside the drill."],"drill_leg_L_shaft":["Its threaded shaft","Reaches far into the drill."],"drill_leg_L_nut":["Nut on the shaft","Turns the drill."],"drill_leg_L_wire":["Bent paperclip","Keeps the drill on its arm while it turns."],"drill_leg_L_lead":["Drill motor's wires in the arm",""],"drill_lead_L_span":["Drill motor's wires outside","They bend when the drill swings."],"drill_lead_L":["Drill motor's wires inside",""],"drill_leg_R":["Drill arm, right","Hinged on the frame. Holds the right drill's motor."],"drill_leg_R_auger":["Drill, right","Screws itself into the ground. Two dimples on its thick end, normal thread."],"drill_leg_R_motor":["Drill motor, right","Sits inside the drill."],"drill_leg_R_shaft":["Its threaded shaft","Reaches far into the drill."],"drill_leg_R_nut":["Nut on the shaft","Turns the drill."],"drill_leg_R_wire":["Bent paperclip","Keeps the drill on its arm while it turns."],"drill_leg_R_lead":["Drill motor's wires in the arm",""],"drill_lead_R_span":["Drill motor's wires outside","They bend when the drill swings."],"drill_lead_R":["Drill motor's wires inside",""]};
+const TTL=p=>(PLAIN[p.name]||[p.name])[0],WHAT=p=>PLAIN[p.name]&&P.LAYOUT==='frame_v36'?PLAIN[p.name][1]:p.note;
+
+let BRIDLE_L=80;   // each bridle leg, eye to knot (mm); v34 cad5: P.BRIDLE_L
+function seg(m,a,b){const d=b.clone().sub(a),L=d.length();m.scale.set(1,L,1);m.position.copy(a).addScaledVector(d,0.5);m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize());}
+// orbit camera
+const orb={t:new THREE.Vector3(75,0,0),r:330,az:-1.05,el:0.42};
+function place(){const c=Math.cos(orb.el),R=orb.r*Math.max(1,0.95/cam.aspect);   // a tall phone screen: further back, so every view shows the whole width
+  cam.position.set(orb.t.x+R*c*Math.cos(orb.az),orb.t.y+R*c*Math.sin(orb.az),orb.t.z+R*Math.sin(orb.el));cam.lookAt(orb.t);}
+const SPIN={kick_leg:-1};
+const MOVE=(n,p)=>p&&p.joint?(p.joint==='leg'?'k':'d'):(n==='kick_leg'?'k':(n.startsWith('drill_leg')||n.startsWith('coupler')||n==='deploy_shaft')?'d':null);
+const SGN=(n,p)=>p&&p.sgn!=null?p.sgn:(n==='kick_leg'?-1:1);
+const LEGN=()=>J.parts.find(p=>p.joint==='leg'&&!p.parent)?.name||'kick_leg';
+Promise.all([fetch('parts.json').then(r=>r.json()),fetch('meshes.json').then(r=>r.json()),fetch('audit.json').then(r=>r.ok?r.json():null).catch(()=>null)]).then(([j,M,A])=>{
+  J=j;P=J.P;
+  $('#ttl').textContent='KEDGE dart '+(J.version||'');
+  const isLeg=J.parts.some(p=>p.joint==='leg');if(isLeg){$('#klab').firstChild.textContent='Righting leg ';$('#phase').textContent=P.POD_DIR===1?'The righting leg swings out over the nose and back, then the pods swing down and back with the drills spinning: the drills rake back toward the tether.':'The righting leg swings out over the nose and back, then the pods swing down at the tail with the drills spinning.';}
+  $('#sub').textContent=(P.LAYOUT==='frame_v36'?`PPA-CF frame, PETG covers, TPU nose. ${P.L} long, 65 wide folded. `:`Ø${2*P.R_OUT} hull, 1.5 walls, ${P.L} long. `)+`${isLeg?'Righting leg':'Kick'} 0 to ${P.KICK_DEG}°, drills 0 to ${P.DEPLOY_DEG}°. The shapes are the files that print, to 0.02 mm.`;
+  $('#kick').max=P.KICK_DEG;$('#dep').max=Math.max(38,P.DEPLOY_DEG);
+  const gp=new THREE.GridHelper(700,35,dark?0x3a3f46:0xb9bec6,dark?0x2a2e34:0xd5d8de);gp.rotation.x=Math.PI/2;gp.position.set(P.L/2,0,J.ground);
+  const gs=new THREE.Mesh(new THREE.PlaneGeometry(700,450),new THREE.MeshStandardMaterial({color:dark?0x1b1e22:0xe2e5ea,side:THREE.DoubleSide,transparent:true,opacity:0.92}));
+  gs.position.set(P.L/2,0,J.ground-0.15);ground=new THREE.Group();ground.add(gp,gs);scene.add(ground);
+  J.parts.forEach(p=>{
+    const md=M[p.name];const g=new THREE.BufferGeometry();
+    g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(md.v),3));g.setAttribute('normal',new THREE.BufferAttribute(new Float32Array(md.n),3));g.setIndex(md.f);
+    const mat=new THREE.MeshStandardMaterial({color:p.color,metalness:0.05,roughness:0.62,clippingPlanes:[clip],side:THREE.DoubleSide});
+    const m=new THREE.Mesh(g,mat);const piv=new THREE.Group();piv.position.set(...p.pos);piv.add(m);
+    if(p.parent){parts.find(x=>x.p.name===p.parent).piv.add(piv);}else scene.add(piv);
+    const e=document.createElement('div');e.className='part';
+    e.innerHTML=`<div class="sw" style="background:${p.color}"></div><div><div class="n">${TTL(p)}${p.printable?'':' <span class="d">(bought part)</span>'}</div><div class="d">${WHAT(p)}${WHAT(p)!==p.note?`<details><summary>numbers</summary>${p.name}, `:' '}${p.dims.join(' × ')} mm${p.printable?' · '+p.volume_cm3+' cm³':''}${p.orient?'<br>print: '+p.orient:''}${WHAT(p)!==p.note?'<br>'+p.note+'</details>':''}</div></div>`;
+    const de=e.querySelector('details');if(de)de.onclick=ev=>ev.stopPropagation();
+    $('#list').appendChild(e);
+    const q={p,piv,m,ui:e,base:new THREE.Vector3(...p.pos),hidden:false};m.userData.q=q;parts.push(q);
+    if(p.name.endsWith('_auger')){                       // spin axis: drill augers along the pod x axis, foot auger vertical through its centre
+      g.computeBoundingBox();const c=new THREE.Vector3();g.boundingBox.getCenter(c);
+      const spin=new THREE.Group();piv.remove(m);piv.add(spin);
+      if(p.name==='foot_auger'){spin.position.set(c.x,c.y,0);m.position.set(-c.x,-c.y,0);q.spinAxis='z';}else{q.spinAxis='x';}
+      spin.add(m);q.spin=spin;}
+    e.onmouseenter=()=>{mat.emissive.set(0xffffff);mat.emissiveIntensity=0.45};e.onmouseleave=()=>{mat.emissiveIntensity=0};e.onclick=()=>{q.hidden=!q.hidden;pose()};
+  });
+  if(A){const ok=A.clean!==false&&Object.keys(A.collisions||{}).length===0;
+    $('#aud').innerHTML=`<span class="${ok?'ok':'bad'}">${ok?'Collision sweep clean':'Collisions found'}</span>: ${J.parts.some(p=>p.joint==='leg')?'righting leg':'kick'} 0 to ${A.kick_range[1]}° in ${A.kick_steps} steps, drills 0 to ${A.deploy_range[1]}° in ${A.deploy_steps} steps, every sub-part on its own, exact meshes.<br>`+
+    `Ground: nothing but the augers goes below z = ${J.ground}. ${A.foot_housing_clear_mm!=null&&A.auger_depth_mm.foot_auger!=null?'Foot housing clear '+A.foot_housing_clear_mm+' mm, ':''}pods clear ${Object.values(A.pod_clear_mm)[0]} mm. Auger depth: ${A.auger_depth_mm.foot_auger!=null?'foot '+A.auger_depth_mm.foot_auger+' mm, ':''}drills ${A.auger_depth_mm.drill_leg_L_auger} mm.<br>`+
+    `${J.parts.some(p=>p.joint==='leg')?'Belly: nothing in the launcher cradle zone (below z -5, out to r 26).':'Belly below the centreline: plain Ø42 cylinder.'} Folded envelope ${(A.folded_bbox[3]-A.folded_bbox[0]).toFixed(0)} × ${(A.folded_bbox[4]-A.folded_bbox[1]).toFixed(0)} × ${(A.folded_bbox[5]-A.folded_bbox[2]).toFixed(0)} mm (incl. tether eye and folded legs).<br>Printed ${A.printed_cm3} cm³ ≈ ${A.printed_g_solid_PLA} g PLA if solid.`;}
+  if(J.parts.some(p=>p.joint==='leg')){const kb=document.querySelector('[data-v=kick]');if(kb)kb.textContent='Leg hinge';}
+  if(P.TIE){                                                       // simple tether: line through the two tail holes, knot at the tail, straight back
+    const rm=new THREE.MeshStandardMaterial({color:0xf2b705,roughness:0.5,clippingPlanes:[clip]});const cg=new THREE.CylinderGeometry(0.6,0.6,1,10);
+    ROPE={tie:true,g:new THREE.Group(),line:new THREE.Mesh(cg,rm),knot:new THREE.Mesh(new THREE.SphereGeometry(P.TIE.knot_r,16,12),rm),eyes:[]};
+    const K=new THREE.Vector3(...P.TIE.knot);ROPE.knot.position.copy(K);seg(ROPE.line,K,K.clone().add(new THREE.Vector3(Math.cos(0.05),0,Math.sin(0.05)).multiplyScalar(170)));
+    ROPE.g.add(ROPE.line,ROPE.knot);for(const h of P.TIE.holes){const m=new THREE.Mesh(cg,rm);seg(m,new THREE.Vector3(h[0]-3,h[1],h[2]),K);ROPE.g.add(m);}scene.add(ROPE.g);
+  } else if(P.EYE_FWD!=null&&J.parts.some(p=>p.joint==='leg')){          // v34 tether: a 1 mm Dyneema bridle from the two arm-head eye lugs to a knot, then the line to the rover
+    const rm=new THREE.MeshStandardMaterial({color:0xf2b705,roughness:0.5,clippingPlanes:[clip]});
+    const cg=new THREE.CylinderGeometry(0.6,0.6,1,10);ROPE={g:new THREE.Group(),legs:[new THREE.Mesh(cg,rm),new THREE.Mesh(cg,rm)],line:new THREE.Mesh(cg,rm),knot:new THREE.Mesh(new THREE.SphereGeometry(1.8,16,12),rm),eyes:[]};
+    ROPE.g.add(...ROPE.legs,ROPE.line,ROPE.knot);scene.add(ROPE.g);if(P.BRIDLE_L)BRIDLE_L=P.BRIDLE_L;
+    if(P.ROPE&&P.ROPE.left){ROPE.stow=[];for(const sg of [1,-1]){const cp=new THREE.CurvePath();const pts=P.ROPE.left.concat([P.ROPE.knot_stowed]).map(q=>new THREE.Vector3(q[0],sg*q[1],q[2]));
+      for(let i=0;i<pts.length-1;i++)cp.add(new THREE.LineCurve3(pts[i],pts[i+1]));const tm=new THREE.Mesh(new THREE.TubeGeometry(cp,240,P.ROPE.rope_d/2,8,false),rm);
+      const ek=new THREE.Mesh(new THREE.SphereGeometry(P.ROPE.eye_knot_r,14,10),rm);ek.position.set(P.ROPE.eye_knot[0],sg*P.ROPE.eye_knot[1],P.ROPE.eye_knot[2]);
+      ROPE.g.add(tm,ek);ROPE.stow.push(tm,ek);}}   // stowed legs in the tail grooves (folded pods only)
+    for(const n of ['drill_leg_L','drill_leg_R']){const q=parts.find(x=>x.p.name===n);if(!q)continue;const e=new THREE.Object3D();
+      e.position.set(-P.EYE_FWD,Math.sign(q.p.pos[1])*0.5,-P.EYE_DROP);q.piv.add(e);ROPE.eyes.push(e);}
+  }
+  pose();view('all');
+});
+function pose(){
+  const k=+$('#kick').value,d=+$('#dep').value,ex=+$('#exp').value/100;
+  $('#kv').textContent=k+'°';$('#dv').textContent=d+'°';
+  const ax=$('#cax').value,c=+$('#cut').value;
+  clip.normal.set(ax==='x'?-1:0,ax==='y'?-1:0,ax==='z'?-1:0);clip.constant=c;
+  if(ground)ground.visible=$('#ground').checked;
+  for(const q of parts){const {p,piv}=q,n=p.name;
+    const gok=!(p.group==='electronics'&&!$('#elec').checked)&&!(p.group==='hull'&&!$('#hull').checked);
+    piv.visible=gok&&!q.hidden;q.ui.classList.toggle('off',!piv.visible);
+    if(p.parent)continue;
+    const off=new THREE.Vector3();
+    if(p.explode)off.set(...p.explode);else if(n==='hull_top')off.set(0,0,55);else if(n==='hull_bottom')off.set(0,0,-55);else if(n==='nose')off.set(-45,0,0);else if(n==='tail_cap')off.set(45,0,0);
+    else if(n==='kick_leg'||p.joint==='leg')off.set(0,0,40);else if(n.startsWith('drill_leg'))off.set(0,Math.sign(p.pos[1])*40,0);else if(n==='coupler_L')off.set(0,25,0);else if(n==='coupler_R')off.set(0,-25,0);
+    piv.position.copy(q.base).addScaledVector(off,ex);
+    const mv=MOVE(n,p);if(mv==='k')piv.rotation.y=SGN(n,p)*THREE.MathUtils.degToRad(k);else if(mv==='d')piv.rotation.y=SGN(n,p)*THREE.MathUtils.degToRad(d);
+  }
+  if(ROPE&&ROPE.tie)ROPE.g.visible=$('#rope').checked&&ex===0;
+  if(ROPE&&ROPE.eyes.length===2){ROPE.g.visible=$('#rope').checked&&ex===0;
+    if(ROPE.g.visible){scene.updateMatrixWorld(true);const E=ROPE.eyes.map(e=>e.getWorldPosition(new THREE.Vector3()));
+      const mid=E[0].clone().add(E[1]).multiplyScalar(0.5),h=E[0].distanceTo(E[1])/2,K=mid.clone();K.x+=Math.sqrt(Math.max(1,BRIDLE_L*BRIDLE_L-h*h));
+      const stow=ROPE.stow&&d<0.5;if(ROPE.stow)ROPE.stow.forEach(m=>m.visible=stow);ROPE.legs.forEach(m=>m.visible=!stow);
+      if(stow)K.set(...P.ROPE.knot_stowed);else{seg(ROPE.legs[0],E[0],K);seg(ROPE.legs[1],E[1],K);}ROPE.knot.position.copy(K);
+      const T=K.clone().add(new THREE.Vector3(Math.cos(0.05),0,Math.sin(0.05)).multiplyScalar(170));seg(ROPE.line,K,T);}}
+}
+const VIEWS={all:[75,0,0,330,-1.05,0.42,0,0],dep:[40,0,-5,360,-0.75,0.25,1,1],kick:[30,10,25,120,-0.6,0.35,0,0],pod:[80,30,5,170,0.9,0.25,0,1],tray:[85,0,0,200,-1.2,0.5,0,0],tail:[150,0,0,140,-0.4,0.25,0,0]};
+function view(v){const a=VIEWS[v];orb.t.set(a[0],a[1],a[2]);orb.r=a[3];orb.az=a[4];orb.el=a[5];
+  const isLeg=J.parts.some(p=>p.joint==='leg');
+  if(isLeg&&v==='dep')orb.t.set(95,0,-5);if(isLeg&&v==='kick')orb.t.set(P.LEG_X,0,15);if(isLeg&&v==='pod')orb.t.set(P.POD_DIR===1?P.DRILL_X+12:P.DRILL_X-12,P.DRILL_PIV_Y,5);
+  if(v==='dep'){$('#kick').value=isLeg?0:P.KICK_DEG;$('#dep').value=P.DEPLOY_DEG;}else if(v==='all'){$('#kick').value=0;$('#dep').value=0;}
+  if(v==='tray'){$('#hull').checked=false;}else $('#hull').checked=true;pose();}
+$('#rope').onchange=pose;
+document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>view(b.dataset.v));
+['kick','dep','exp','cut','ground','elec','hull','cax'].forEach(id=>$('#'+id).addEventListener('input',pose));
+$('#cax').addEventListener('change',()=>{const ax=$('#cax').value;const r=ax==='x'?[-5,160,160]:ax==='y'?[-45,45,45]:[-30,80,80];$('#cut').min=r[0];$('#cut').max=r[1];$('#cut').value=r[2];pose();});
+// controls. Mouse: left drag turns, right drag (or shift) moves, wheel zooms, click a part hides it.
+// Touch: one finger turns, two fingers move and pinch to zoom, tap a part shows what it is.
+const ray=new THREE.Raycaster(),tip=$('#tip');const ptr=new Map();let g=null;
+canvas.addEventListener('contextmenu',e=>e.preventDefault());
+function panBy(dx,dy){const s=orb.r*Math.max(1,0.95/cam.aspect)*0.63/Math.max(innerHeight,1);const rx=new THREE.Vector3(-Math.sin(orb.az),Math.cos(orb.az),0);orb.t.addScaledVector(rx,-dx*s).addScaledVector(new THREE.Vector3(0,0,1),dy*s);}
+function two(){const [a,b]=[...ptr.values()];return {x:(a.x+b.x)/2,y:(a.y+b.y)/2,d:Math.max(1,Math.hypot(a.x-b.x,a.y-b.y))};}
+function pick(e){const r=canvas.getBoundingClientRect();ray.setFromCamera({x:(e.clientX-r.left)/r.width*2-1,y:-((e.clientY-r.top)/r.height*2-1)},cam);
+  return ray.intersectObjects(parts.filter(q=>q.piv.visible).map(q=>q.m),false).find(h=>{const p=h.point;const ax=$('#cax').value;const c=+$('#cut').value;return (ax==='x'?p.x:ax==='y'?p.y:p.z)<=c;});}
+function showTip(e,h){const q=h.object.userData.q;tip.style.display='block';tip.style.left=Math.max(4,Math.min(e.clientX+14,innerWidth-284))+'px';tip.style.top=Math.max(4,Math.min(e.clientY+14,innerHeight-120))+'px';tip.innerHTML=`<b>${TTL(q.p)}</b><br>${WHAT(q.p)}<br><span class="d">${q.p.dims.join(' × ')} mm</span>`;}
+canvas.addEventListener('pointerdown',e=>{try{canvas.setPointerCapture(e.pointerId)}catch(_){}
+  ptr.set(e.pointerId,{x:e.clientX,y:e.clientY});tip.style.display='none';
+  if(ptr.size===1)g={mode:(e.button===2||e.shiftKey)?'pan':'orbit',moved:0};
+  else if(ptr.size===2){const t=two();g={mode:'two',moved:99,cx:t.x,cy:t.y,d:t.d};}
+  e.preventDefault();});
+canvas.addEventListener('pointermove',e=>{
+  const p=ptr.get(e.pointerId);
+  if(!p){if(e.pointerType==='mouse'){const h=pick(e);if(h)showTip(e,h);else tip.style.display='none';}return;}
+  const dx=e.clientX-p.x,dy=e.clientY-p.y;p.x=e.clientX;p.y=e.clientY;if(!g)return;
+  if(g.mode==='two'){if(ptr.size<2)return;const t=two();panBy(t.x-g.cx,t.y-g.cy);orb.r=Math.max(30,Math.min(1500,orb.r*g.d/t.d));g.cx=t.x;g.cy=t.y;g.d=t.d;return;}
+  g.moved+=Math.abs(dx)+Math.abs(dy);
+  if(g.mode==='rest')return;if(g.mode==='pan')panBy(dx,dy);else{orb.az-=dx*0.006;orb.el=Math.max(-1.5,Math.min(1.5,orb.el+dy*0.006));}});
+function lift(e){if(!ptr.has(e.pointerId))return;ptr.delete(e.pointerId);
+  if(e.type==='pointerup'&&g&&g.mode!=='two'&&ptr.size===0&&g.moved<8){const h=pick(e);
+    if(h){if(e.pointerType==='mouse'){if(e.button===0){h.object.userData.q.hidden=true;pose();}}else showTip(e,h);}}
+  if(ptr.size===0)g=null;else if(g&&g.mode==='two')g={mode:'rest',moved:99};}   // after a pinch, wait for both fingers to lift
+canvas.addEventListener('pointerup',lift);canvas.addEventListener('pointercancel',lift);
+canvas.addEventListener('wheel',e=>{e.preventDefault();orb.r=Math.max(30,Math.min(1500,orb.r*Math.exp(e.deltaY*0.001)))},{passive:false});
+if(matchMedia('(pointer:coarse)').matches)$('#hint').textContent='one finger = turn · two fingers = move · pinch = zoom · tap a part = what it is';
+$('#back').onclick=()=>document.querySelector('[data-v=all]').click();
+$('#toggle').onclick=()=>{const o=$('#ui').classList.toggle('open');$('#toggle').textContent=o?'close':'panel';tip.style.display='none';$('#hint').style.visibility=o?'hidden':'';};
+function resize(){const w=innerWidth,h=innerHeight;if(canvas.width!==Math.floor(w*renderer.getPixelRatio())||canvas.height!==Math.floor(h*renderer.getPixelRatio())){renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();}}
+function loop(){resize();place();renderer.render(scene,cam);requestAnimationFrame(loop);}loop();
+// deployment animation
+let anim=null;
+function spinAll(on,dt){for(const q of parts){if(!q.spin)continue;const isFoot=q.p.name==='foot_auger';const run=isFoot?on.foot:on.drill;if(run)q.spin.rotation[q.spinAxis]+=(q.p.name.includes('_R_')?-1:1)*dt*9;}}
+function frame(t0){const T=(performance.now()-t0)/1000;const K=P.KICK_DEG,D=P.DEPLOY_DEG;let k,d,on={foot:false,drill:false},ph;
+  if(J.parts.some(p=>p.joint==='leg')){if(T<4){k=K*(T/4);d=0;ph='righting leg swinging out over the nose (this is what flips it upright)';}else if(T<8){k=K*(1-(T-4)/4);d=0;ph='righting leg folding back flush into the groove';}else if(T<12){k=0;d=D*((T-8)/4);on.drill=true;ph=P.POD_DIR===1?'pods swinging down and back, drills spinning and cutting in':'pods swinging down at the tail, drills spinning and cutting in';}else if(T<13.5){k=0;d=D;on.drill=true;ph='drills finishing, pods on their hard stops';}else{k=0;d=D;ph=P.TIE?'anchored: the tow pulls the pods onto their stops':'anchored: the tow on the eye lugs holds the pods on their stops';}
+  $('#kick').value=k;$('#dep').value=d;pose();spinAll(on,1/60);$('#phase').textContent=ph;if(T<14)anim=requestAnimationFrame(()=>frame(t0));else anim=null;return;}
+  if(T<6){k=K*Math.min(T/6,1)*Math.min(1,(T/6))**0+0;k=K*(T/6);on.foot=k>175;ph=k<175?'kick leg swinging out over the nose':'foot auger spinning in while the kick pushes it down';d=0;}
+  else if(T<7.5){k=K;d=0;on.foot=T<7;ph='foot finishing';}
+  else if(T<11.5){k=K;d=D*((T-7.5)/4);on.drill=true;ph='pods swinging down, drill augers spinning and cutting in';}
+  else if(T<13.5){k=K;d=D;on.drill=true;ph='drills finishing';}
+  else{k=K;d=D;ph='anchored: worms hold every position with the power off';}
+  $('#kick').value=k;$('#dep').value=d;pose();spinAll(on,1/60);$('#phase').textContent=ph;
+  if(T<14)anim=requestAnimationFrame(()=>frame(t0));else anim=null;}
+$('#play').onclick=()=>{if(anim)cancelAnimationFrame(anim);$('#ground').checked=true;orb.t.set(40,0,-5);orb.r=380;orb.az=-1.05;orb.el=0.3;const t0=performance.now();frame(t0);};
+$('#stopplay').onclick=()=>{if(anim)cancelAnimationFrame(anim);anim=null;};
+// automation hooks for the audit sheet
+window.AUD={pose:(k,d)=>{$('#kick').value=k;$('#dep').value=d;pose();},cam:(t,r,az,el)=>{orb.t.set(...t);orb.r=r;orb.az=az;orb.el=el;},
+  cut:(ax,c)=>{$('#cax').value=ax;$('#cut').min=-200;$('#cut').max=400;$('#cut').value=c;pose();},flags:(h,e,g)=>{$('#hull').checked=h;$('#elec').checked=e;$('#ground').checked=g;pose();},
+  hide:(names)=>{for(const q of parts)q.hidden=names.includes(q.p.name);pose();},
+  exp:(v)=>{$('#exp').value=v;pose();},show:(names)=>{for(const q of parts)q.hidden=!names.includes(q.p.name);pose();},
+  ready:()=>parts.length>0};
+</script>

@@ -2,11 +2,15 @@
 
 Only the Jetson, its monitor and the webcam. Type each box, then press Enter. It works from any folder and needs no internet after box 1.
 
-**1. Get the newest version** (skip it without internet)
+**1. Get the newest version.** One line at a time. The first time you need the internet for this, later you can skip it.
 
 ```bash
-cd ~/GrappStar && git pull
+cd ~/GrappStar
+git pull
+ls jetson_smart/start.py
 ```
+
+Good: a list of file names or `Already up to date`, and at the end `jetson_smart/start.py`. Something else? Page 1 of `docs/build/ELECTRONICS_BENCH.pdf` says what to do.
 
 **2. What can this machine do?** Plug the webcam in first.
 
@@ -33,7 +37,7 @@ python3 ~/GrappStar/jetson_smart/start.py demo
 | stop | first **DIGGING IN** (orange), then **STUCK**, after 2 to 4 s |
 | cover the lens | **CANNOT TELL** |
 
-`q` ends it. Ctrl+C works too.
+To end it: click into the picture, then press `q`. Ctrl+C in the Terminal works too.
 
 **6. And the motors?** The same show, with what the program would tell them (pretended). Push the camera, then shake it on the spot: it says **MOTORS OFF**. Then pull the camera slowly back.
 
@@ -41,10 +45,16 @@ python3 ~/GrappStar/jetson_smart/start.py demo
 python3 ~/GrappStar/jetson_smart/start.py rescue
 ```
 
-**7. Is the ground firm enough?** A sheet of paper with a pattern (newspaper) and two lines 15 cm apart. It counts down, then push the camera from line to line in 4 s: **FIRM**. Next time push it only half as far: **SET ANCHOR**.
+**7. Is the ground firm enough?** A sheet of paper with a pattern (newspaper) and two lines 15 cm apart. It counts down. At `In 0 s` begin to push the camera from line to line, in 4 s: **FIRM**. Begin a second late and it says **SET ANCHOR**: wait, it starts again by itself. Next time push it only half as far: **SET ANCHOR**.
 
 ```bash
 python3 ~/GrappStar/jetson_smart/start.py probe
+```
+
+**8. A person with one button.** When would *you* set a screw? The test with a film of the garden is in `PRESS_TEST.md`.
+
+```bash
+python3 ~/GrappStar/jetson_smart/start.py watch
 ```
 
 **If something is wrong,** the program says so in one sentence and what to do. Special cases:
@@ -55,7 +65,7 @@ The webcam has another number (try 0, 1, 2):
 python3 ~/GrappStar/jetson_smart/start.py demo --camera 1
 ```
 
-The lens is not 20 cm up (here 12 cm):
+The lens is not 20 cm up (here 12 cm). Don't point it steeper than 20 degrees down when it is that low: it sees too little ground and is blind half of the time.
 
 ```bash
 python3 ~/GrappStar/jetson_smart/start.py demo --height 0.12

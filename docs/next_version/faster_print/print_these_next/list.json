@@ -3,13 +3,62 @@
  "plates": [
   {
    "nr": 1,
-   "file": "01_garden_pieces.3mf",
+   "tag": "1a",
+   "file": "01a_garden_first_three.3mf",
    "folder": "",
-   "source": "docs/next_version/anchor_tests/GARDEN_PULL_TEST_plate_PLA.3mf",
-   "source_sha256": "054086d7cbfd6096453093da8cb2d51958d0b75fdbc3c752340377d520187369",
-   "minutes": 307,
-   "grams": 185.0,
-   "parts": 8,
+   "source": "docs/next_version/anchor_tests/GARDEN_PULL_TEST_plate_PLA.3mf#thick_stick,long_screw,middle_stick",
+   "source_sha256": "a3d69fe91d35854eb562766705c3c7f3fc8e8144f57c3d54a49007a06cc42838",
+   "minutes": 172,
+   "grams": 110.2,
+   "parts": 3,
+   "plastic": "PLA",
+   "settings": {
+    "printer_settings_id": "Bambu Lab X2D 0.4 nozzle",
+    "filament_settings_id": "Generic PLA @BBL X2D 0.4 nozzle",
+    "layer_height": "0.28",
+    "wall_loops": "4",
+    "sparse_infill_density": "100%",
+    "brim_type": "outer_only",
+    "brim_width": "8",
+    "enable_support": "0",
+    "curr_bed_type": "Textured PEI Plate"
+   },
+   "sha256": "2a4775d684ece6670dd375cd05b53b8d1f518530a5d733ecdbba5293aba3197c"
+  },
+  {
+   "nr": 2,
+   "tag": "1b",
+   "file": "01b_garden_other_six.3mf",
+   "folder": "",
+   "source": "docs/next_version/anchor_tests/GARDEN_PULL_TEST_plate_PLA.3mf#wide_screw,thin_stick,dart_drill,plate,flat_plough,folded_plough",
+   "source_sha256": "a3d69fe91d35854eb562766705c3c7f3fc8e8144f57c3d54a49007a06cc42838",
+   "minutes": 178,
+   "grams": 95.3,
+   "parts": 6,
+   "plastic": "PLA",
+   "settings": {
+    "printer_settings_id": "Bambu Lab X2D 0.4 nozzle",
+    "filament_settings_id": "Generic PLA @BBL X2D 0.4 nozzle",
+    "layer_height": "0.28",
+    "wall_loops": "4",
+    "sparse_infill_density": "100%",
+    "brim_type": "outer_only",
+    "brim_width": "8",
+    "enable_support": "0",
+    "curr_bed_type": "Textured PEI Plate"
+   },
+   "sha256": "224362be76c707064a357d10b4d303b80478b89f5f1aa3a7a04f95f08b06be05"
+  },
+  {
+   "nr": 3,
+   "tag": "2",
+   "file": "02_small_screw_and_key.3mf",
+   "folder": "",
+   "source": "docs/next_version/set_before/machine/FIRST_HOUR_plate_PLA.3mf",
+   "source_sha256": "6283a1adc2534db41f55fbc6d8898b3bfaf0d9cde8e3d6fbf8144dc787b1fed7",
+   "minutes": 46,
+   "grams": 20.9,
+   "parts": 2,
    "plastic": "PLA",
    "settings": {
     "printer_settings_id": "Bambu Lab X2D 0.4 nozzle",
@@ -22,14 +71,15 @@
     "enable_support": "0",
     "curr_bed_type": "Textured PEI Plate"
    },
-   "sha256": "054086d7cbfd6096453093da8cb2d51958d0b75fdbc3c752340377d520187369"
+   "sha256": "6283a1adc2534db41f55fbc6d8898b3bfaf0d9cde8e3d6fbf8144dc787b1fed7"
   },
   {
-   "nr": 2,
-   "file": "02_white_card.3mf",
+   "nr": 4,
+   "tag": "3",
+   "file": "03_white_card.3mf",
    "folder": "",
    "source": "base/stages/0_measuring_card/measuring_card.3mf",
-   "source_sha256": "65f2b2cb5fefe94bddc548c0064a06bc0a812fd9ba404a759d1ada921976a425",
+   "source_sha256": "d8806fcaac3424c0a7dd48198fbf0abcdbc92c0b7180a9ceabb0850ba2766707",
    "minutes": 56,
    "grams": 23.0,
    "parts": 1,
@@ -45,17 +95,66 @@
     "enable_support": "0",
     "curr_bed_type": "Textured PEI Plate"
    },
-   "sha256": "5ca3e1d0b52e2e079765bd631f8bb76620f79b1e79d4f317ac81e36b339b8846"
+   "sha256": "d8806fcaac3424c0a7dd48198fbf0abcdbc92c0b7180a9ceabb0850ba2766707"
   },
   {
-   "nr": 3,
-   "file": "03_small_dart_plate_hard.3mf",
+   "nr": 5,
+   "tag": "4",
+   "file": "04_wheels_and_scoops.3mf",
    "folder": "",
-   "source": "docs/next_version/faster_print/from_dart11/round11_try_today_hard_pieces_PLA.3mf",
-   "source_sha256": "41b3d8a408f729366b04f42211528ec1aa0a53e3990dd7fb855e35d45221f425",
-   "minutes": 37,
-   "grams": 10.3,
-   "parts": 3,
+   "source": "docs/next_version/wheel_test/table_plate_common_PLA.3mf",
+   "source_sha256": "1c2b5af41c657a206864b71d7f5bb275e182e75a65445fd250c7e6b3510b9d25",
+   "minutes": 205,
+   "grams": 82.9,
+   "parts": 12,
+   "plastic": "PLA",
+   "settings": {
+    "printer_settings_id": "Bambu Lab X2D 0.4 nozzle",
+    "filament_settings_id": "Generic PLA @BBL X2D 0.4 nozzle",
+    "layer_height": "0.24",
+    "wall_loops": "2",
+    "sparse_infill_density": "10%",
+    "brim_type": "no_brim",
+    "brim_width": "4",
+    "enable_support": "0",
+    "curr_bed_type": "Textured PEI Plate"
+   },
+   "sha256": "99592e3d787db9bbf7f911aa646dcd216c7e5e9b88c23717be868200345f50ae"
+  },
+  {
+   "nr": 6,
+   "tag": "5",
+   "file": "05_drill_guide.3mf",
+   "folder": "",
+   "source": "docs/next_version/drill_bite/guide/DRILL_GUIDE_PLA.3mf",
+   "source_sha256": "b766f3491647d1c25e52c7bf39b2e42f6f19303dbdd0afad6528f7e83dbc123c",
+   "minutes": 86,
+   "grams": 38.7,
+   "parts": 2,
+   "plastic": "PLA",
+   "settings": {
+    "printer_settings_id": "Bambu Lab X2D 0.4 nozzle",
+    "filament_settings_id": "Generic PLA @BBL X2D 0.4 nozzle",
+    "layer_height": "0.28",
+    "wall_loops": "4",
+    "sparse_infill_density": "100%",
+    "brim_type": "outer_only",
+    "brim_width": "8",
+    "enable_support": "0",
+    "curr_bed_type": "Textured PEI Plate"
+   },
+   "sha256": "b8c321a9062cdc91dcd2b21d93f9fec0bbc19dbfed28c79d89497361b80f8178"
+  },
+  {
+   "nr": 7,
+   "tag": "6",
+   "file": "06_small_dart_plate_hard.3mf",
+   "folder": "",
+   "source": "kedge/pack_v39/print_now/ready/round11_try_today_hard_pieces_PLA.3mf",
+   "source_sha256": "12099e2864409f72dc9875861b46e6d2a84fea86afe8dfc0920549b9a3d4983b",
+   "minutes": 55,
+   "grams": 22.4,
+   "parts": 4,
    "plastic": "PLA",
    "settings": {
     "printer_settings_id": "Bambu Lab X2D 0.4 nozzle",
@@ -68,14 +167,15 @@
     "enable_support": "0",
     "curr_bed_type": "Textured PEI Plate"
    },
-   "sha256": "895cbe8130ee967f04af478e1c0fff356a27c4a954f7f29fb35a62bd1cab81fc"
+   "sha256": "d069fb034feeeea0bea348c1fe0bbf76d7935e539bd13a638edda1a708f2c6d2"
   },
   {
-   "nr": 4,
-   "file": "04_small_dart_plate_soft.3mf",
+   "nr": 8,
+   "tag": "7",
+   "file": "07_small_dart_plate_soft.3mf",
    "folder": "",
-   "source": "docs/next_version/faster_print/from_dart11/round11_try_today_soft_pieces_TPU.3mf",
-   "source_sha256": "94ae34dd3a6253ba0e9ff708491593b1a7dd65fb67869e52a24808cbb42e941f",
+   "source": "kedge/pack_v39/print_now/ready/round11_try_today_soft_pieces_TPU.3mf",
+   "source_sha256": "ccd0f8b0a0afb7a4a3cdbe196cdf11558936f1dbed26800fa0eb3c012fede086",
    "minutes": 26,
    "grams": 3.8,
    "parts": 6,
@@ -91,11 +191,12 @@
     "enable_support": "0",
     "curr_bed_type": "Textured PEI Plate"
    },
-   "sha256": "aebb424219f1fccbdd59b719ae3e0f6664e8d38ed8c37733c6afba81d5bfc9a6"
+   "sha256": "b54f3463b85a1e73c5af330e6a45d8db95ea7695970d33c454d288125a0242af"
   },
   {
-   "nr": 5,
-   "file": "05_soft_nose_of_the_dart.3mf",
+   "nr": 9,
+   "tag": "8",
+   "file": "08_soft_nose_of_the_dart.3mf",
    "folder": "",
    "source": "base/print_sets/ready/3_dart_soft_parts_TPU.3mf",
    "source_sha256": "daa5c3cffe1205bef252ecfdb6fdb2a8e0d3fa422fb7f7d3248cb61288e09db8",
@@ -117,8 +218,9 @@
    "sha256": "daa5c3cffe1205bef252ecfdb6fdb2a8e0d3fa422fb7f7d3248cb61288e09db8"
   },
   {
-   "nr": 6,
-   "file": "06_soft_bumpers.3mf",
+   "nr": 10,
+   "tag": "9",
+   "file": "09_soft_bumpers.3mf",
    "folder": "",
    "source": "base/print_sets/ready/2_launcher_soft_parts_TPU.3mf",
    "source_sha256": "e736410fc97261555e44d5b2e2c50aa9e7e3c9a0c625f188b80d77bd2230f321",
@@ -140,8 +242,9 @@
    "sha256": "e736410fc97261555e44d5b2e2c50aa9e7e3c9a0c625f188b80d77bd2230f321"
   },
   {
-   "nr": 7,
-   "file": "07_bearing_pieces.3mf",
+   "nr": 11,
+   "tag": "10",
+   "file": "10_bearing_pieces.3mf",
    "folder": "",
    "source": "base/print_sets/ready/0_try_the_keys_first_PLA_with_brim.3mf",
    "source_sha256": "4c6c889855a9b796ac9b6f73d540f43bada0ec8cb0aeb233eaed5fa930f1f9ba",
@@ -163,14 +266,15 @@
    "sha256": "4c6c889855a9b796ac9b6f73d540f43bada0ec8cb0aeb233eaed5fa930f1f9ba"
   },
   {
-   "nr": 8,
-   "file": "08_winch.3mf",
+   "nr": 12,
+   "tag": "11a",
+   "file": "11a_winch_turning_parts.3mf",
    "folder": "wait/only_when_the_four_bearing_pieces_fit",
-   "source": "base/print_sets/ready/1_launcher_by_hand_PLA_1_of_7_with_brim.3mf",
-   "source_sha256": "25218d6e4e878b5c6a79360f6c618a6c012692d4eb1f244dda30bd14d40f2777",
-   "minutes": 647,
-   "grams": 365.5,
-   "parts": 9,
+   "source": "base/print_sets/ready/1_launcher_by_hand_PLA_1a_winch_turning_parts.3mf",
+   "source_sha256": "b6b6bf2d20974ad4081e7f6133df1c8c445ea29d3eb4db2d5fc4449a1990eef9",
+   "minutes": 262,
+   "grams": 147.6,
+   "parts": 6,
    "plastic": "PLA",
    "settings": {
     "printer_settings_id": "Bambu Lab X2D 0.4 nozzle",
@@ -183,11 +287,36 @@
     "enable_support": "0",
     "curr_bed_type": "Textured PEI Plate"
    },
-   "sha256": "25218d6e4e878b5c6a79360f6c618a6c012692d4eb1f244dda30bd14d40f2777"
+   "sha256": "b6b6bf2d20974ad4081e7f6133df1c8c445ea29d3eb4db2d5fc4449a1990eef9"
   },
   {
-   "nr": 9,
-   "file": "09_four_drill_ends.3mf",
+   "nr": 13,
+   "tag": "11b",
+   "file": "11b_winch_frame_and_crank.3mf",
+   "folder": "wait/only_when_the_four_bearing_pieces_fit",
+   "source": "base/print_sets/ready/1_launcher_by_hand_PLA_1b_winch_frame_and_crank.3mf",
+   "source_sha256": "0bf245dd1825c3543c7772de5ee527be41fd8030412cc58a5df3a52322e8dfd4",
+   "minutes": 397,
+   "grams": 218.0,
+   "parts": 3,
+   "plastic": "PLA",
+   "settings": {
+    "printer_settings_id": "Bambu Lab X2D 0.4 nozzle",
+    "filament_settings_id": "Generic PLA @BBL X2D 0.4 nozzle",
+    "layer_height": "0.2",
+    "wall_loops": "4",
+    "sparse_infill_density": "100%",
+    "brim_type": "outer_only",
+    "brim_width": "8",
+    "enable_support": "0",
+    "curr_bed_type": "Textured PEI Plate"
+   },
+   "sha256": "0bf245dd1825c3543c7772de5ee527be41fd8030412cc58a5df3a52322e8dfd4"
+  },
+  {
+   "nr": 14,
+   "tag": "12",
+   "file": "12_four_drill_ends.3mf",
    "folder": "wait/only_if_the_drill_did_not_bite",
    "source": "docs/next_version/drill_bite/plate/DRILL_ENDS_1_with_knob_PLA.3mf",
    "source_sha256": "93b5af3ac5bdc107db562e412c5806ff077678dfa93c0dcd12f8403675f41e43",
@@ -209,31 +338,9 @@
    "sha256": "93b5af3ac5bdc107db562e412c5806ff077678dfa93c0dcd12f8403675f41e43"
   },
   {
-   "nr": 10,
-   "file": "10_ground_screws.3mf",
-   "folder": "wait/only_if_the_chat_asks_for_it",
-   "source": "docs/next_version/set_before/set_before_1_by_hand_PLA.3mf",
-   "source_sha256": "5500c65d56e906ec19d99d512ace6df01286a59f4ce6dd2b8d7ab53c5376a3f0",
-   "minutes": 73,
-   "grams": 33.3,
-   "parts": 4,
-   "plastic": "PLA",
-   "settings": {
-    "printer_settings_id": "Bambu Lab X2D 0.4 nozzle",
-    "filament_settings_id": "Generic PLA @BBL X2D 0.4 nozzle",
-    "layer_height": "0.28",
-    "wall_loops": "4",
-    "sparse_infill_density": "100%",
-    "brim_type": "no_brim",
-    "brim_width": "5",
-    "enable_support": "0",
-    "curr_bed_type": "Textured PEI Plate"
-   },
-   "sha256": "5500c65d56e906ec19d99d512ace6df01286a59f4ce6dd2b8d7ab53c5376a3f0"
-  },
-  {
-   "nr": 11,
-   "file": "11_small_scoop.3mf",
+   "nr": 15,
+   "tag": "13",
+   "file": "13_small_scoop.3mf",
    "folder": "wait/only_for_a_day_on_dry_sand",
    "source": "docs/next_version/one_scoop/quick_scoop_PLA.3mf",
    "source_sha256": "9f9327c588ed1997197e3d55fcf83256a8d4aa1e9e36cd2b1bccbda17d62c1b6",
@@ -255,8 +362,9 @@
    "sha256": "9f9327c588ed1997197e3d55fcf83256a8d4aa1e9e36cd2b1bccbda17d62c1b6"
   },
   {
-   "nr": 12,
-   "file": "12_first_black_piece.3mf",
+   "nr": 16,
+   "tag": "14",
+   "file": "14_first_black_piece.3mf",
    "folder": "wait/only_after_the_black_roll_dried_12_hours",
    "source": "docs/next_version/faster_print/black/FIRST_BLACK_PIECE_PPACF_with_brim.3mf",
    "source_sha256": "817bec4fa790df0dd6582629684da3d3767dcc883b3712781c2c75a023ed5ecb",

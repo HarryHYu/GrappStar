@@ -45,7 +45,7 @@ def test_rover_targeting_at_real_reach(r, b):
 
 
 def test_deck_height_error_effect_is_bounded():
-    """2 cm of deck height error (Harry measures it with a tape) moves a 4 m target by under 6 percent."""
+    """2 cm of deck height error (the builder measures it with a tape) moves a 4 m target by under 6 percent."""
     m_true = camera_model(None, (W, H), deck_height_m=0.15)
     rc, bc = _marker_cam_coords(m_true, 4.0, 0.0)
     img = render_ground(m_true, [(rc, bc)])

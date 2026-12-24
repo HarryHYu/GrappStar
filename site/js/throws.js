@@ -35,7 +35,7 @@ export function throwsChart(svg) {
     };
     requestAnimationFrame(step);
   };
-  const ro = new ResizeObserver(draw); ro.observe(svg);
+  const ro = new ResizeObserver(() => requestAnimationFrame(draw)); ro.observe(svg);
   if (!calm) whenNear(svg, () => { if (!started) { started = true; setTimeout(fly, 300); } }, '-25%');
   return { fly };
 }

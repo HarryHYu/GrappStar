@@ -1304,7 +1304,7 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | firmware/dart/BENCH_TEST.md:249 | drags the dart out of its holes instead |
 |  |  | testkit/protocols/T1_drill_bite.md:47 | 5 misses in a row at 300 g in a dug bed: keep the film. |
 | `gbt0` | Answer: One drill, your fingers, a kitchen scale | docs/next_version/drill_bite/BITE_TEST.md:11 | **two = turn right, one = turn left**, seen from the thick end |
-|  |  | docs/next_version/drill_bite/BITE_TEST.md:42 | Never push harder than 1 kg. Not where cables or pipes lie. |
+|  |  | docs/next_version/drill_bite/BITE_TEST.md:40 | Never push harder than 1 kg. Not where cables or pipes lie. |
 |  |  | docs/next_version/drill_bite/BITE_TEST.md:15 | turn slowly, always with the same push, **up to 40 turns** |
 | `gbt1` | Answer: Yes: the drill pulls itself in | docs/report/after_the_drill_test/PLAN_YES.md:5 | **This is your plan if** at **150 g on ordinary ground** at least 2 of 3 tries were a yes |
 | `gbt2` | Answer: Half: the thread works, the push is missing | docs/report/after_the_drill_test/PLAN_HALF.md:7 | The thread works, the push is missing. The dart can give about 160 g on each drill (calculated). |

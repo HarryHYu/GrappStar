@@ -279,30 +279,30 @@ def test_sheet_numbers_on_today_and_the_covers():
     files = {s["folder"][0]: [f[0] for f in s["files"]] for s in MS.SETS}
     n = lambda e, w: files[e].index(w) + 1
     t = text("docs/build/TODAY.pdf")
-    assert f"garden test, sheet {n('1', 'Garden_test')} in" in t and f"sheets {n('1', 'For_a_parent')} and {n('1', 'For_an_adult_letter_to_the_police')}." in t
+    assert f"Read sheet {n('1', 'Small_tests_card_read_before_you_pull')} first" in t and f"sheets {n('1', 'For_a_parent')} and {n('1', 'For_an_adult_letter_to_the_police')}." in t
     assert "The launcher waits: envelope 3" in t and "Envelope 2 says how it goes on" in t and "Start_the_launcher" in files["3"] and "Three_doors" in files["2"]
     c = {s["folder"][0]: " ".join([s["goal"], s["not_yet"], s.get("more", ""), *s["when"]]) for s in MS.SETS}
     assert f"envelope 1, sheet {n('1', 'Does_one_drill_bite')}" in c["2"] and n("2", "Plan_YES_it_bites") == 2 and "sheet 2, 3 or 4" in c["2"]
     assert f"(sheet {n('2', 'Four_new_drill_ends')})" in c["2"] and f"sheets {n('2', 'One_scoop_for_dry_sand')} and {n('2', 'If_you_can_get_to_dry_sand')}" in c["2"]
     assert f"salt test in a tin (sheet {n('2', 'Salt_test_before_the_big_scoop')})" in c["2"] and f"(sheet {n('1', 'What_to_print_next')})" in t
-    assert f"days for sheets {n('1', 'Garden_test')}, {n('1', 'Garden_test_form')} and {n('1', 'How_hard_is_the_ground')}" in c["1"] and f"Today: sheets 2 to {n('1', 'Photos_of_the_wiper_motor')}" in c["1"]
+    assert f"Today: sheets 2 to {n('1', 'Photos_of_the_wiper_motor')}." in c["1"] and f"sheets {n('1', 'For_a_parent')} and {n('1', 'For_an_adult_letter_to_the_police')}." in c["1"]
     for p in ("YES", "HALF", "NO"):          # the plans say in which envelope a sheet lies
         q = text(f"docs/report/after_the_drill_test/PLAN_{p}.pdf")
-        assert f"envelope 1, sheets {n('1', 'Garden_test')} and {n('1', 'Garden_test_form')}." in q and f"envelope 1, sheet {n('1', 'How_hard_is_the_ground')}." in q and f"Print files: envelope 1, sheet {n('1', 'What_to_print_next')}" in q, p
+        assert f"sheets {n('2', 'Garden_test')} and {n('2', 'Garden_test_form')} here" in q and f"(NAIL_TEST): sheet {n('2', 'How_hard_is_the_ground')} here" in q and f"envelope 1, sheet {n('1', 'Small_tests_card_read_before_you_pull')}." in q and f"Print files: envelope 1, sheet {n('1', 'What_to_print_next')}" in q, p
         assert p == "NO" or (f"envelope 6, sheets {n('6', 'One_drill_in_the_soil')} and {n('6', 'Pull_the_dart_out')}." in q and f"envelope 6, sheet {n('6', 'Before_the_first_battery')}." in q and f"battery card (envelope 6, sheet {n('6', 'Battery_card')})" in q), p
     assert f"only sheet {n('3', 'Start_the_launcher')}" in c["3"] and f"sheets {n('3', 'Start_the_launcher')} to {n('3', 'BOOK_1_launcher_by_hand')}" in c["3"]
     assert f"rainy evening: then only sheet {n('3', 'Rainy_evening_camera_and_small_board')}" in c["3"] and MS.SETS[3]["files"][n("4", "Battery_card") - 1][0] == "Battery_card" and f"battery card (sheet {n('4', 'Battery_card')})" in [f for f in MS.SETS[3]["files"] if f[0] == "First_solder_joints"][0][3]
     assert f"tipping test (sheet {n('6', 'Launcher_on_the_rover')})" in c["6"] and "open envelope 5" in c["4"]
 
 
-def test_envelope_1_is_the_first_week_and_nothing_else():
+def test_envelope_1_is_the_first_three_days_and_nothing_else():
     from pypdf import PdfReader
     for f in ("docs/safety/FOR_A_PARENT.pdf", "docs/safety/SMALL_TESTS_CARD.pdf", "docs/build/TODAY.pdf", "docs/next_version/soil_hardness/NAIL_TEST.pdf"):
         assert len(PdfReader(R(f)).pages) == 1, (f, "must stay one page")
     assert "Never push harder than 1 kg" in PdfReader(R("docs/next_version/drill_bite/BITE_TEST.pdf")).pages[0].extract_text().replace("\n", " "), "the safety line of the drill sheet belongs on page 1"
-    assert len(MS.SETS) == 6 and len(MS.SETS[0]["files"]) <= 10
+    assert len(MS.SETS) == 6 and len(MS.SETS[0]["files"]) <= 7 and sum(len(PdfReader(os.path.join(MS.OUT, MS.SETS[0]["folder"], f)).pages) for f in os.listdir(os.path.join(MS.OUT, MS.SETS[0]["folder"]))) <= 12
     days = " ".join(text(f"docs/report/after_the_drill_test/PLAN_{n}.pdf") for n in ("YES", "HALF", "NO"))
-    assert days.count("NAIL_TEST") >= 3 and any("NAIL_TEST" in f[1] for f in MS.SETS[0]["files"])
+    assert days.count("NAIL_TEST") >= 3 and any("NAIL_TEST" in f[1] for f in MS.SETS[1]["files"])
 
 
 def test_the_page_for_a_parent_says_what_the_papers_say():

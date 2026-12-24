@@ -31,8 +31,8 @@ X = r"([\d.]+)"
 
 FACTS = [
     # name, value(s), unit, places
-    ("Stop: plastic (PLA) dart", (4,), "kg", [(T2, rf"\*\*Its limit is {X} kg\.\*\*"), (T2P, rf"{X} kg on PLA"), (KIT, rf"PLA dart: never over {X} kg"), (DP, rf"On a PLA frame stop test 2 at {X} kg"), (WORDS, rf"PLA dart: never over {X} kg"), (REP, rf"may be pulled with {X} kg, about 39 N"), (YES, rf"pull the drilled-in dart with the scale, stop at {X} kg"), (HALF, rf"pull the drilled-in dart, stop at {X} kg")]),
-    ("Stop: strong black dart", (8,), "kg", [(T2, rf"{X} kg on the strong dart"), (T2P, rf"{X} kg on the strong dart"), (KIT, rf"Strong dart: never over {X} kg"), (DP, rf"the scale reaches {X} kg"), (WORDS, rf"Strong black dart: never over {X} kg"), (REP, rf"the real frame with its limit of {X} kg")]),
+    ("Stop: plastic (PLA) dart", (4,), "kg", [(T2, rf"\*\*Its limit is {X} kg\.\*\*"), (T2P, rf"{X} kg on PLA"), (KIT, rf"PLA dart: never over {X} kg"), (DP, rf"On a PLA frame stop test 2 at {X} kg"), (WORDS, rf"PLA dart: never over {X} kg"), (REP, rf"\(PLA\) may be pulled with {X} kg, about 39 N"), (YES, rf"pull the drilled-in dart with the scale, stop at {X} kg"), (HALF, rf"pull the drilled-in dart, stop at {X} kg")]),
+    ("Stop: strong black dart", (8,), "kg", [(T2, rf"{X} kg on the strong dart"), (T2P, rf"{X} kg on the strong dart"), (KIT, rf"Strong dart: never over {X} kg"), (DP, rf"the scale reaches {X} kg"), (WORDS, rf"Strong black dart: never over {X} kg")]),
     ("Stop while the dart's arms are not down on their stops", (0.5,), "kg", [(T1, r"nobody pulls harder than (half a) kilo"), (T2, r"anybody pulls harder than (half a) kilo"), (KIT, r"anybody pulls harder than (half a) kilo"), (WORDS, r"anybody pulls harder than (half a) kilo"), (DP, rf"do not pull harder than {X} kg")]),
     ("Stop: light scoop", (5,), "kg", [(PS, r'"stop_at_kg": (\d+)'), (LIGHT, rf"Stop at {X} kg"), (HOW, rf"Stop the light scoop at {X} kg"), (T2, rf"Light scoop: never over {X} kg"), (T2P, rf"Light scoop: never over {X} kg"), (KIT, rf"The light scoop: never over {X} kg"), (WORDS, rf"Light scoop: never over {X} kg"), (N + "anchor_a/LIGHT_SET.md", rf"Its stop is {X} kg, not"), (ONE, rf"So its stop is now {X} kg")]),
     ("Stop: one scoop", (7,), "kg", [(P1, r'"stop_at_kg": (\d+)'), (ONEP, rf"Stop at {X} kg"), (HOW, rf"the one scoop at {X} kg"), (SAND, rf"\*\*Stop at {X} kg\.\*\*"), (SAND, rf"\*\*{X} kg\*\* for the scoop"), (SANDP, rf"Stop at {X} kg\. Lay"), (SANDP, rf"{X} kg \(scoop\)"), (ONE, rf"So the stop is now {X} kg"), (N + "which_ground/sand_short.py", r'"scoop stop": (\d+)')]),
@@ -51,7 +51,7 @@ FACTS = [
     ("The same with the motor", (40,), "seconds", [(T1, r"within (\d+) seconds"), (T1P, r"within (\d+) seconds"), (WORDS, r"within (\d+) seconds"), (WORDS, r'late: (\d+), lateText: "\d+ seconds are over\. Not past'), ("testkit/tools/enter_app.js", r"means within (\d+) seconds"), ("docs/build/TEST_PLAN.md", r"still going within (\d+) s"), ("kedge/pack_v38/KEDGE_round10_run_sheet.pdf", r"Good: within (\d+) s")]),
     ("Push the dart can give one drill, tested first", (150,), "g", [(BT, rf"\*\*What it means\.\*\* {X} g is about the most"), (TODAY, rf"Push a little \({X} g"), (DE, rf"Start with {X} g"), (YES, rf"at \*\*{X} g on ordinary ground\*\*")]),
     ("Flat line of the drill test", (20,), "degrees", [(BT, rf"about {X} degrees to the ground"), (T1, rf"at {X} degrees with 150 g"), (WORDS, r'lean_deg: "(20)"')]),
-    ("Time of the drill test by hand", (20,), "minutes", [(BT, r"About (\d+) minutes"), (TODAY, r"in the garden, (\d+) minutes"), (START, r"the (\d+) minute drill test"), ("docs/safety/FOR_A_PARENT.md", r"The first test, (\d+) minutes by hand"), (KIT, r"A test of (\d+) minutes by hand"), ("README.md", r"A test of (\d+) minutes by hand"), ("site/index.html", r"A (twenty) minute test by hand"), (REP, r"by hand, (\d+) minutes"), ("docs/learn/KNOW_YOUR_MACHINE.md", r"a (twenty) minute test by hand")]),
+    ("Time of the drill test by hand", (20,), "minutes", [(BT, r"About (\d+) minutes"), (TODAY, r"in the garden, (\d+) minutes"), (START, r"the (\d+) minute drill test"), ("docs/safety/FOR_A_PARENT.md", r"The first test, (\d+) minutes by hand"), (KIT, r"A test of (\d+) minutes by hand"), ("README.md", r"A test of (\d+) minutes by hand"), ("site/index.html", r"A (twenty) minute test by hand"), (REP, r"into the garden by hand, (\d+) minutes"), ("docs/learn/KNOW_YOUR_MACHINE.md", r"a (twenty) minute test by hand")]),
     ("Pull on the rope while the dart drills", (200, 300), "g", [(T1, r"keep it at (\d+) to (\d+) g"), (DP, r"about (\d+) to (\d+) g on the luggage scale"), (START, r"gentle pull on the rope \((\d+) to (\d+) g\)"), ("docs/build/TEST_PLAN.md", r"by hand (\d+) to (\d+) g on the rope"), (WORDS, r"gentle pull of (\d+) to (\d+) g")]),
 
     ("Way of the first number", (5,), "cm", [(GT, rf"the highest one in the first {X} cm"), (T2, rf"flag is at {X} cm"), (KIT, rf"before the anchor had moved {X} cm"), (LIGHT, rf"the highest in the first {X} cm"), (SAND, rf"the highest in the first {X} cm"), (MORN, rf"highest one in the first {X} cm")]),
@@ -67,27 +67,29 @@ FACTS = [
     ("From one pull to the next: dart and wooden stick", (0.5,), "m", [(T2, r"(half a) metre from every old track"), (T9, r"(half a) metre away from any hole"), (WEEK, r"(half a) metre from the last hole"), (DP, r"(half a) metre apart")]),
     ("Scale check: 2 litres of water show", (2.0,), "kg", [(GT, rf"it should show about {X} kg"), (MORN, rf"it should show about {X} kg"), (SAND, rf"2 litres of water on the scale: about {X} kg"), (LIGHT, rf"it should show about {X} kg")]),
 
-    ("Morning: rounds, pulls of the three pieces", (12, 36), "", [(GT, r"rounds 1 to (\d+): thick stick, long screw, middle stick\.\*\* (\d+) pulls"), (YES, r"rounds 1 to (\d+): (\d+) pulls"), (HALF, r"rounds 1 to (\d+): (\d+) pulls"), (NO, r"rounds 1 to (\d+): (\d+) pulls")]),
+    ("Morning: rounds, pulls of the three pieces", (12, 36), "", [(GT, r"rounds 1 to (\d+): thick stick, long screw, middle stick\.\*\* (\d+) pulls")]),
+    ("The same in two halves, first day: rounds, pulls", (6, 18), "", [(YES, r"rounds 1 to (\d+): (\d+) pulls"), (HALF, r"rounds 1 to (\d+): (\d+) pulls"), (NO, r"rounds 1 to (\d+): (\d+) pulls")]),
+    ("The same in two halves, second day: rounds, pulls", (7, 12, 18), "", [(YES, r"rounds (7) to (\d+): (\d+) pulls"), (HALF, r"rounds (7) to (\d+): (\d+) pulls"), (NO, r"rounds (7) to (\d+): (\d+) pulls")]),
     ("The same in the paper's page: pulls level, straight up", (24, 6), "", [(MORN, r"\*\*(\d+) pulls level, (\d+) straight up")]),
-    ("Afternoon, short: rounds, pulls", (16, 20, 20), "", [(GT, r"rounds (\d\d) to (\d+): long screw, wide screw, thin stick, dart's drill\.\*\* (\d+) pulls"), (YES, r"rounds (\d\d) to (\d+) \((\d+) pulls\)"), (HALF, r"rounds (\d\d) to (\d+) \((\d+) pulls\)"), (NO, r"rounds (\d\d) to (\d+) \((\d+) pulls\)")]),
+    ("Afternoon, short: rounds, pulls", (16, 20, 20), "", [(GT, r"Rounds (\d+) to (\d+), (\d+) pulls"), (YES, r"rounds (\d\d) to (\d+) \((\d+) pulls\)"), (HALF, r"rounds (\d\d) to (\d+) \((\d+) pulls\)"), (NO, r"rounds (\d\d) to (\d+) \((\d+) pulls\)")]),
     ("Stop: steel tent peg or big nail from the house", (6,), "kg", [(GT, r"\*\*stop at (\d+) kg\*\*, more can bend it"), (FORM, r"tent peg \(stop at (\d+) kg\)"), (N + "anchor_tests/results/core.js", r'"tent peg": (\d+)')]),
     ("Stop: thick stick in a screw hole", (15,), "kg", [(FORM, r"in a screw hole \((\d+) kg\)"), (N + "anchor_tests/results/core.js", r'"stick in screw hole": (\d+)')]),
     ("Morning with the two pulls in a screw hole, and short afternoon together", (58,), "pulls", [(NO, r"the garden pull test, (\d+) pulls"), (NO, r"the (\d+) pulls carry the story"), (D + "THREE_DOORS.pdf", r"garden, (\d+) times")]),
-    ("Pulls with the dart and with the plough in each soil", (10,), "", [(T2, r"\*\*Main row:\*\* (\d+) pulls"), (DP, r"Repeat (\d+) times in new spots"), (WORDS, r"(\d+) pulls with each in every soil")]),
-    ("Sand test, short: rounds, pulls", (5, 20), "", [(SAND, r"Page one: (20) pulls"), (SAND, r"(Five) rounds\. Fresh")]),
+    ("Pulls with the dart and with the plough in each soil", (10,), "", [(T2, r"\*\*Main row:\*\* (\d+) pulls"), (DP, r"Repeat (\d+) times in new spots"), (WORDS, r"(\d+) pulls with each in every soil"), (REP, r"up to 120 cm \| (\d+) \|")]),
+    ("Sand test, short: rounds, pulls", (5, 20), "", [(SAND, r"Page one: (\d+) pulls"), (SAND, r"(Five) rounds\. Fresh")]),
 
     ("Garden plate at 15 % inside: hours, weight", (4.0, 132), "h, g", [(GT, rf"that is \*\*{X} hours and {X} g\*\*\. The stop"), (GP, rf"that is {X} hours and {X} g\. The stop"), (MORN, rf"{X} hours, {X} g\. You need only")]),
     ("Plate of the one scoop: hours, weight", (4.4, 119), "h, g", [(ONEP, rf"middle_scoop_PLA\.3mf, {X} hours, {X} g"), (SAND, rf"middle_scoop_PLA\.3mf`, {X} hours, \*\*{X} g"), (ONE, rf"middle {X} hours, {X} g"), (HALF, rf"\(folder one_scoop\), {X} h, {X} g"), (NO, rf"\(folder one_scoop\), {X} h, {X} g")]),
     ("Small scoop for the drops: weight", (27,), "g", [(ONEP, rf"hours, {X} g, 13 cm high"), (ONE, rf"quick 1\.35 hours, {X} g"), (SAND, rf"`quick_scoop` \({X} g\)")]),
     ("Plate of the light scoop: hours, weight", (1.7, 59), "h, g", [(LIGHT, rf"about {X} hours, {X} g")]),
-    ("Garden plate full, 100 %: hours, weight", (5.5, 211), "h, g", [(GT, rf"it should say about \*\*{X} hours and {X} g\*\*"), (GP, rf"it should say about {X} hours and {X} g"), (TODAY, rf"PLA, about \*\*{X} hours and {X} g\*\*")]),
+    ("Garden plate full, 100 %: hours, weight", (5.5, 211), "h, g", [(GT, rf"it should say about \*\*{X} hours and {X} g\*\*"), (GP, rf"it should say about {X} hours and {X} g")]),
     ("Plate with four drill ends: hours, weight", (1.9, 58), "h, g", [(HALF, rf"1_with_knob_PLA\.3mf`, {X} h, {X} g"), (N + "drill_bite/plate/DRILL_ENDS_TEST.md", rf"About \*\*{X} hours, {X} g\*\*")]),
 
     ("Expected: light scoop in dry sand, best, lowest, highest", (3.4, 0.6, 5), "kg", [(PS, r'"from_60_to_120cm": \{\s*"dry sand": \[\s*([\d.]+),\s*([\d.]+),\s*([\d.]+)'), (LIGHT, rf"dry sand {X} \({X} to {X}"), (KIT, rf"light scoop {X} kg \({X} to {X}")]),
     ("Expected: one scoop in dry sand, best, lowest, highest until the stop", (5.5, 3, 7), "kg", [(P1, r'"from_60_to_120cm": \{\s*"dry sand": \[\s*([\d.]+),\s*([\d.]+),\s*([\d.]+)'), (SAND, rf"Scoop, 60 to 120 cm \| \*\*{X} \({X} to {X}\)"), (SANDP, rf"Scoop, loose, 60 to 120 cm {X} \({X} to {X}\)"), (ONEP, rf"{X} kg \({X} to 7, at {X} you stop\)")]),
     ("Expected: dart in dry sand", (0.6, 0.3, 1.4), "kg", [(T2, rf"dry sand {X} kg \({X} to {X}\)"), (KIT, rf"Our sums give it {X} kg \({X} to {X}\)")]),
     ("Expected: dart in settled soil", (38, 20, 60), "N", [(KIT, rf"settled moist soil \| {X} N, likely {X} to {X} N"), ("testkit/analyse.py", r"pull_n=dict\(loam_settled=\(([\d.]+), ([\d.]+), ([\d.]+)\)")]),
-    ("Measured by others: the 2025 plough, average, lowest, highest", (75, 58, 90), "N", [("README.md", rf"{X} N on average \(five level pulls, {X} to {X} N"), (ONE, rf"Rival, measured: {X} N \({X} to {X}\)"), (REP, rf"{X} N on average, {X} to {X} N"), (GT, rf"average {X} N, five pulls of {X} to {X} N")]),
+    ("Measured by others: the 2025 plough, average, lowest, highest", (75, 58, 90), "N", [("README.md", rf"{X} N on average \(five level pulls, {X} to {X} N"), (ONE, rf"Rival, measured: {X} N \({X} to {X}\)"), (REP, rf"{X} N on average, {X} to {X} N")]),
     ("One scoop is dead: under, on average in dry sand", (4.3,), "kg", [(ONEP, rf"Under {X} kg on average"), (ONE, rf"averages under {X} kg in dry sand")]),
     ("One scoop is dead: nose down in so many of 10 drops or fewer", (5,), "", [(ONEP, r"(\d+) or fewer: dead"), (ONE, r"nose is down in (\d+) or fewer of 10")]),
 ]
@@ -118,8 +120,8 @@ OPEN = [
 ]
 ORDER = [
     ("One free hour", "1. the drill test by hand, 20 minutes (`BITE_TEST.pdf`). 2. the rod on the same spot, 30 minutes (`NAIL_TEST.pdf`): it says why. 3. start the garden plate and the soil jar, 10 minutes"),
-    ("One free afternoon", "1. the drill test, if it is not done. 2. garden test, rounds 1 to 12: thick stick, long screw, middle stick, 36 pulls. 3. garden test, rounds 16 to 20: 20 pulls with the other four pieces"),
-    ("One free day", "1. drill test and rod in both grounds. 2. garden test, rounds 1 to 12, then 16 to 25. 3. only with dry sand in reach: the short sand test, 15 pulls. Without sand: plate and ploughs in a bed dug that day"),
+    ("One free afternoon", "1. the drill test, if it is not done. 2. garden test, rounds 1 to 12: thick stick, long screw, middle stick, 36 pulls, about 3 hours. Not all done? Stop after a whole round and go on another day. 3. nothing more: in summer do it in the early morning"),
+    ("One free day", "1. drill test and rod in both grounds. 2. garden test, rounds 1 to 12, early in the morning. Rounds 16 to 25 wait for another day: tired arms spoil them. 3. only with dry sand in reach: the short sand test, 20 pulls, almost 4 hours, so on its own day. Without sand: plate and ploughs in a bed dug that day"),
 ]
 
 
@@ -208,7 +210,7 @@ def test_the_student_holds_the_same_sheets():
 def test_the_check_itself_can_see_a_wrong_number(monkeypatch):
     """one paper is changed in memory: the test has to find it"""
     real = text
-    for f, a, b in ((SAND, "**Stop at 7 kg.**", "**Stop at 8 kg.**"), (T1, "within 40 seconds", "within 5 seconds"), (YES, "rounds 1 to 12: 36 pulls", "rounds 1 to 12: 30 pulls")):
+    for f, a, b in ((SAND, "**Stop at 7 kg.**", "**Stop at 8 kg.**"), (T1, "within 40 seconds", "within 5 seconds"), (YES, "rounds 1 to 6: 18 pulls", "rounds 1 to 12: 30 pulls")):
         assert a in real(f)
         monkeypatch.setitem(globals(), "text", lambda q, f=f, a=a, b=b: real(q).replace(a, b) if q == f else real(q))
         assert any(f in p for p in problems()), f

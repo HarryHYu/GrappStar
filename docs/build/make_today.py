@@ -5,6 +5,7 @@
 
 One page each, black Liberation Sans or Arial, one picture for each job. Time and weight of the first plate come from base/print_sets/ready/ready.json,
 its picture from base/print_sets/pictures. Needs playwright. The words are here: change them here, never in the four files."""
+import hashlib
 import html
 import json
 import os
@@ -28,6 +29,12 @@ def words():
     m = 5 * round(r["time_h"] * 12)
     t, g = f"{m // 60} h {m % 60:02d}", f"{r['grams']:.0f} g"
     count = "zero one two three four five six seven eight nine ten eleven twelve".split()[r["parts"]]
+    nx = json.load(open(os.path.join(ROOT, "docs/next_version/faster_print/print_these_next/list.json"), encoding="utf-8"))["plates"][0]          # the garden plate as the real program slices it
+    assert nx["source"] == GARDEN, nx
+    if hashlib.sha256(open(os.path.join(ROOT, GARDEN), "rb").read()).hexdigest() != nx["source_sha256"]:          # the plate is newer than the list: the slicer of its own team counts until print_these_next.py make has run
+        q = json.load(open(os.path.join(ROOT, os.path.dirname(GARDEN), "checks.json"), encoding="utf-8"))["slicer_solid"]
+        nx = dict(nx, minutes=round(q["hours"] * 60), grams=q["grams"])
+    gt, gg = (f"{nx['minutes'] // 60} h {5 * round(nx['minutes'] % 60 / 5):02d}" if nx["minutes"] % 60 < 58 else f"{nx['minutes'] // 60 + 1} h"), f"{nx['grams']:.0f} g"
     for f in (CARD, GARDEN, BITE, f"base/print_sets/ready/{PLATE}.3mf"):
         assert os.path.exists(os.path.join(ROOT, f)), f
     g_md = open(os.path.join(ROOT, GARDEN_MD), encoding="utf-8").read()                    # settings, time and weight as the guide of the garden test says them
@@ -36,25 +43,25 @@ def words():
     now = dict(
         title="Today: one drill, two prints, five photos",
         lead="First: one printed drill in the garden, 20 minutes, by hand. Then start a print.",
-        lead2="No battery, no springs, no soldering. **The launcher waits: envelope 3.**",
+        lead2="Read sheet 3 first, the safety card. No battery, no springs, no soldering. **The launcher waits: envelope 3.**",
         jobs=[("Now: does one drill bite?", ("bite.png", "Which way to turn the drill"),
                ["One loose drill from the big dart plate, brim cut off. No motor. **Where? An adult shows you a spot without cables or pipes, or use a bucket of garden soil.**",
                 "Point on the ground, drill leaning about 45 degrees. Push a little (150 g on the kitchen scale) and turn slowly, up to 40 turns (two dents on the thick end: turn right, one: left). Film it, ruler beside it. **Past 2 cm and still going: yes.** Never push harder than 1 kg.",
-                "The table is on sheet 4, `BITE_TEST`. Start with its lines for 150 g."]),
+                "The table is on sheet 4, `BITE_TEST`. Start with ordinary ground, 150 g."]),
               ("Print the garden plate", ("garden_pieces.png", "The nine pieces for the garden test"),
                [f"File: `{GARDEN}`, new since today, nine pieces. **Open as project**, change nothing, slice, print.",
-                f"PLA, about **5.5 hours and 211 g**. More than a quarter off? Stop, send a photo."]),
+                f"PLA, about **{gt} and {gg}**. More than a quarter off? Stop, send a photo."]),
               ("While it prints: one photo, five things, one ruler", ("five_things.svg", "Five things and a ruler on white paper"),
                [["White paper on the table. Lay on it: the steel ring bearing, two screws, two brass inserts, the small computer board, the motor driver.",
                  "Put a ruler beside them.", "Phone straight above, 40 cm high. One photo. You measure nothing."]]),
               ("After the plate: white card, four motor photos", ("motor_in_card.jpg", "The motor lies in the card"),
-               ["File: `02_white_card.3mf` in `Print_these_next.zip` (sheet 10). White PLA, 1 hour. More: sheet 5.", ["Unplug the wiper motor. Steel cover off, keep its screws. Wipe the grease off the top edge and off the white wheel.",
+               ["File: `02_white_card.3mf` in `Print_these_next.zip` (sheet 7). White PLA, 1 hour. More: sheet 5.", ["Unplug the wiper motor. Steel cover off, keep its screws. Wipe the grease off the top edge and off the white wheel.",
                  "Lay the motor in the card, open side up. The four big corner holes stay free.",
                  "Photos from 40 cm, no flash, the whole card in the picture: from above, from the left, from the front. Do not move anything in between.",
                  "Then steel cover and screws in the card, the fourth photo, from above. If the white wheel lifts out easily, a fifth: the wheel upside down in the card."]])],
         done=["Drill test", "Garden plate", "Photo of five things", "White card", "Four photos"],
         end=["**Send the film and all photos in the chat. Then stop.** Job 4 can wait until tomorrow.",
-             "Drill test done? Envelope 2 says how it goes on and names the day of the garden test, sheet 6 in this folder. Read sheet 3 first. Adult: sheets 1 and 9."],
+             "Drill test done? Envelope 2 says how it goes on. For an adult today: sheets 1 and 6."],
         small="Printing times are calculated. The pictures are drawn by a computer.")
     f = json.load(open(os.path.join(ROOT, "base/print_sets/ready/ready.json"), encoding="utf-8"))[KEYS + ".3mf"]
     t1, g1 = f"{10 * round(f['time_h'] * 6)} minutes", f"{f['grams']:.0f} g"

@@ -2,7 +2,7 @@
 
 **First: one printed drill in the garden, 20 minutes, by hand. Then start a print.**
 
-No battery, no springs, no soldering. **The launcher waits: envelope 3.**
+Read sheet 3 first, the safety card. No battery, no springs, no soldering. **The launcher waits: envelope 3.**
 
 ### 1. Now: does one drill bite?
 
@@ -12,7 +12,7 @@ One loose drill from the big dart plate, brim cut off. No motor. **Where? An adu
 
 Point on the ground, drill leaning about 45 degrees. Push a little (150 g on the kitchen scale) and turn slowly, up to 40 turns (two dents on the thick end: turn right, one: left). Film it, ruler beside it. **Past 2 cm and still going: yes.** Never push harder than 1 kg.
 
-The table is on sheet 4, `BITE_TEST`. Start with its lines for 150 g.
+The table is on sheet 4, `BITE_TEST`. Start with ordinary ground, 150 g.
 
 ### 2. Print the garden plate
 
@@ -20,7 +20,7 @@ The table is on sheet 4, `BITE_TEST`. Start with its lines for 150 g.
 
 File: `docs/next_version/anchor_tests/GARDEN_PULL_TEST_plate_PLA.3mf`, new since today, nine pieces. **Open as project**, change nothing, slice, print.
 
-PLA, about **5.5 hours and 211 g**. More than a quarter off? Stop, send a photo.
+PLA, about **5 h 30 and 211 g**. More than a quarter off? Stop, send a photo.
 
 ### 3. While it prints: one photo, five things, one ruler
 
@@ -34,7 +34,7 @@ PLA, about **5.5 hours and 211 g**. More than a quarter off? Stop, send a photo.
 
 ![The motor lies in the card](today/motor_in_card.jpg)
 
-File: `02_white_card.3mf` in `Print_these_next.zip` (sheet 10). White PLA, 1 hour. More: sheet 5.
+File: `02_white_card.3mf` in `Print_these_next.zip` (sheet 7). White PLA, 1 hour. More: sheet 5.
 
 1. Unplug the wiper motor. Steel cover off, keep its screws. Wipe the grease off the top edge and off the white wheel.
 2. Lay the motor in the card, open side up. The four big corner holes stay free.
@@ -51,6 +51,6 @@ File: `02_white_card.3mf` in `Print_these_next.zip` (sheet 10). White PLA, 1 hou
 
 **Send the film and all photos in the chat. Then stop.** Job 4 can wait until tomorrow.
 
-Drill test done? Envelope 2 says how it goes on and names the day of the garden test, sheet 6 in this folder. Read sheet 3 first. Adult: sheets 1 and 9.
+Drill test done? Envelope 2 says how it goes on. For an adult today: sheets 1 and 6.
 
 Printing times are calculated. The pictures are drawn by a computer.

@@ -2,13 +2,16 @@
 // On a wide screen the pages stand side by side (buttons, arrow keys), on a phone one under the other. A tap zooms.
 // The pictures come out of src/build.py and load only once a sheet is opened.
 import SHEETS from './data-sheets.js';
+const STACK = 4;                                                          // pages in one picture, the same number as in src/build.py
 
 export function sheets() {
   const calm = matchMedia('(prefers-reduced-motion:reduce)').matches, wide = matchMedia('(min-width:801px)');
   let box = null, strip, zoom, big, name = '', at = 0, zoomed = false, y = 0;
   const q = s => box.querySelector(s), leaves = () => [...strip.children];
   const wanted = () => { const m = location.hash.match(/^#sheet-([\w-]+)$/); return m && SHEETS[m[1]] ? m[1] : ''; };
-  const file = i => `papers/${name}-${String(i + 1).padStart(2, '0')}.webp`;
+  const file = i => `papers/${name}-${String(Math.floor(i / STACK) + 1).padStart(2, '0')}.webp`;
+  const many = i => Math.min(STACK, SHEETS[name].pages.length - Math.floor(i / STACK) * STACK);      // how many pages its picture holds
+  const frame = ([w, h], i) => `--r:${(w / h).toFixed(4)};--n:${many(i)};--k:${i % STACK}`;
 
   const make = () => {
     box = document.createElement('dialog');
@@ -16,7 +19,7 @@ export function sheets() {
     box.setAttribute('aria-labelledby', 'sheet-title');
     box.innerHTML = `<div class="sheetbar"><h2 id="sheet-title"></h2><p aria-live="polite"></p>
       <div><button class="btn line sheet-prev" type="button">Back</button><button class="btn line sheet-next" type="button">Next</button><button class="btn hot sheet-shut" type="button">Close</button></div></div>
-      <div class="sheetrow" tabindex="-1"></div><div class="sheetzoom" tabindex="-1" hidden><img alt=""></div>`;
+      <div class="sheetrow" tabindex="-1"></div><div class="sheetzoom" tabindex="-1" hidden><span class="leafpic"><img alt=""></span></div>`;
     document.body.append(box);
     strip = q('.sheetrow'); zoom = q('.sheetzoom'); big = q('.sheetzoom img');
     q('.sheet-shut').addEventListener('click', () => box.close());
@@ -71,8 +74,8 @@ export function sheets() {
     if (zoomed) { at = i; tell(); picture(); zoom.scrollTo(0, 0); place(i, 'instant'); } else place(i, calm || Math.abs(i - at) > 2 ? 'instant' : 'smooth');
   };
   const picture = () => {
-    const [w, h] = SHEETS[name].pages[at];
-    big.width = w; big.height = h; big.src = file(at); big.alt = `Page ${at + 1}, large`;
+    big.parentElement.style = frame(SHEETS[name].pages[at], at);
+    big.src = file(at); big.alt = `Page ${at + 1}, large`;
   };
   const grow = (i, x, z) => {                                             // the place under the finger stays under the finger
     at = i; zoomed = true; zoom.hidden = false; tell(); picture();
@@ -87,7 +90,7 @@ export function sheets() {
     name = n; at = 0; zoomed = false; zoom.hidden = true;
     const s = SHEETS[n];
     q('h2').textContent = s.title;
-    strip.innerHTML = s.pages.map(([w, h], i) => `<div class="sheetleaf" style="--r:${(w / h).toFixed(4)}"><button type="button"><img src="${file(i)}" width="${w}" height="${h}" loading="lazy" decoding="async" alt="${s.title}, page ${i + 1} of ${s.pages.length}. Zoom in"></button></div>`).join('');
+    strip.innerHTML = s.pages.map(([w, h], i) => `<div class="sheetleaf" style="${frame([w, h], i)}"><button type="button"><span class="leafpic"><img src="${file(i)}" loading="lazy" decoding="async" alt="${s.title}, page ${i + 1} of ${s.pages.length}. Zoom in"></span></button></div>`).join('');
     if (!box.open) box.showModal();
     strip.scrollTo(0, 0); place(0, 'instant'); tell();
     q('.sheet-shut').focus({ preventScroll: true });

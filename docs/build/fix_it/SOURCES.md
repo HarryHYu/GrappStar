@@ -2,7 +2,7 @@
 
 Made by `build.py`: it looks for the quoted words in the paper and stops when they are gone. Line = line of the text file, page = page of the sheet.
 
-1006 pages: 40 choices, 349 questions, 87 red pages, 530 answers. 266 fault buttons.
+1011 pages: 40 choices, 349 questions, 87 red pages, 535 answers. 271 fault buttons.
 
 All numbers in these papers are CALCULATED or taken from data sheets unless the paper says measured. Nothing here has been tried on a finished machine.
 
@@ -293,6 +293,11 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | The ON plug goes into the wide socket (Small new pieces on the plastic dart: what do you see?) | `r1_wide` |
 | The soft knob in the nose can be pushed in (Small new pieces on the plastic dart: what do you see?) | `r1_nose` |
 | Do the new drills fit my plastic dart? (Small new pieces on the plastic dart: what do you see?) | `r1_mix` |
+| The scale switched itself off (Garden pulls: what happened?) | `sp_off` |
+| Which number does a repeated round get? (Garden pulls: what happened?) | `sp_num` |
+| We have only one phone (Garden pulls: what happened?) | `sp_1ph` |
+| Only one person is here (Garden pulls: what happened?) | `sp_one` |
+| It is getting late (Garden pulls: what happened?) | `sp_late` |
 
 ## Page by page
 
@@ -1522,7 +1527,7 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `gr2` | Answer: Free it by hand | testkit/protocols/T2_pull_out.md:56 | a frayed rope: photo, repair, start the count again |
 |  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:16 | The rope lies straight, nobody stands on it or in a loop. |
 | `sd_s` | Red page: Before the drill goes into the ground | docs/safety/SMALL_TESTS_CARD.md:5 | An adult knows what lies under the ground, or you do not dig there. |
-|  |  | docs/next_version/drill_bite/BITE_TEST.md:39 | glasses on, garden glove on the other hand, the point is sharp, keep the other hand out of its way. |
+|  |  | docs/next_version/drill_bite/BITE_TEST.md:39 | glasses on, garden glove on the other hand, the point is sharp, keep the other hand out of its way. 6 to 10 in the morning or after 4, hat, water. Never push harder than 1 kg. |
 | `sp_s` | Red page: Cord slack first. Then ask | docs/safety/SMALL_TESTS_CARD.md:39 | Bring your face near only when the cord is slack. |
 |  |  | docs/safety/SMALL_TESTS_CARD.md:6 | Glasses on. Nobody in line with a tight cord. |
 |  |  | docs/safety/SMALL_TESTS_CARD.md:13 | **No nylon, no elastic:** |
@@ -1777,7 +1782,7 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `ev_r1` | Answer: Normal until lid and caps are on | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 1 | 33 mm wide, to 10 mm thick: they stand in for the motors |
 |  |  | docs/build/dart_one_evening/REHEARSAL.md:19 | the shafts until the caps are on |
 | `fs_s` | Red page: Hands off the line first. Then ask | docs/next_version/set_before/machine/FIRST_HOUR.md:11 | An adult has opened byda.com.au and shows the spot, 1 m away from any likely line. |
-|  |  | docs/next_version/set_before/machine/FIRST_HOUR.pdf page 1 | Stop at 3 kg |
+|  |  | docs/next_version/set_before/machine/FIRST_HOUR.md:11 | glove on the hand that holds the rod. From 6 to 10 in the morning or after 4, hat, water. Nobody in line with the pull. **Stop at 3 kg:** the plastic can snap. |
 | `fs_d1` | Question: Did it stand still for two whole turns, with the push of this try? | docs/next_version/set_before/machine/FIRST_HOUR.md:18 | **Stop when it goes no deeper** in two turns, or when it is all the way in. |
 | `fs_dn` | Answer: Learn the push once more, then go on | docs/next_version/set_before/machine/FIRST_HOUR.md:13 | Do it again before each try. **Never press harder to get it in.** |
 | `fs_d2` | Answer: This is what we expect. Measure the depth | docs/next_version/set_before/machine/FIRST_HOUR.md:5 | 0.6 kg goes 2.4 cm deep, 0.9 kg 3.6 cm, 1.5 kg 5.2 cm |
@@ -2066,3 +2071,9 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `r1_mix` | Answer: No. Old and new do not mix | kedge/pack_v39/KEDGE_round11_what_changed.pdf page 1 | drills do not fit the old body. |
 |  |  | kedge/pack_v39/KEDGE_round11_what_changed.pdf page 1 | One more slot beside the small socket. |
 |  |  | kedge/pack_v39/KEDGE_round11_what_changed.pdf page 1 | All motors, boards, screws, inserts and nuts. |
+| `sp_off` | Answer: The kilos of this pull are lost. The whole round again | git:origin/helper/anchor-tests:docs/next_version/test_days/GARDEN_DAY.md:51 | the kilos of this pull are lost. Cord slack, scale on, wait for 0.0. |
+|  |  | git:origin/helper/anchor-tests:docs/next_version/test_days/GARDEN_DAY.md:51 | Then switch it on last, just before you pull. |
+| `sp_num` | Answer: It gets the next new number, and new places | git:origin/helper/anchor-tests:docs/next_version/test_days/GARDEN_DAY.md:53 | it gets the next new number, and new places. Then day one has 7 rounds and day two begins with round 8. |
+| `sp_1ph` | Answer: The phone films. The helper counts aloud | git:origin/helper/anchor-tests:docs/next_version/test_days/GARDEN_DAY.md:54 | It films. The helper counts aloud "one and two and", tried against a clock before. |
+| `sp_one` | Answer: No pulls today | git:origin/helper/anchor-tests:docs/next_version/test_days/GARDEN_DAY.md:55 | No pulls today. Alone you can do the jar, the twigs, the slips and the water. |
+| `sp_late` | Answer: After 9:15 no new round | git:origin/helper/anchor-tests:docs/next_version/test_days/GARDEN_DAY.md:56 | Start no new round. Half a day is fine: three rounds today, the others on another morning. Never split a round. |

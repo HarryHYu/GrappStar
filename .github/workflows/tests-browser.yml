@@ -88,6 +88,8 @@ jobs:
       - run: node testkit/tests/small_tests_test.js
       - run: node testkit/tests/kill_test.js
         if: ${{ !cancelled() }}
+      - run: node testkit/tests/lose_test.js      # can a morning's numbers get lost?
+        if: ${{ !cancelled() }}
       - run: node docs/next_version/anchor_tests/results/kill_test.js
         if: ${{ !cancelled() }}
       - run: node docs/learn/practice/browser_test.js

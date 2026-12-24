@@ -70,34 +70,13 @@ All of them are computer animations. The sentences say what one sees in the film
 | loop_dart.mp4, loop_dart_small.mp4 | One full turn of the dart, made small for the top of a web page (1920 and 1080 wide). The end leads into the start | |
 | turn_dart.mp4, turn_launcher.mp4 | One full turn, for a loop | |
 
-### Words burnt into finished films, for the next cut
+### Words in the finished films
 
-On 24 December 2026 every word in a film was read again: calculated, printed, measured or guessed, and does it say so? The new words already stand in `src/cut60.py` and `docs/report/rough_cut/rough_cut.py`. **The finished films still show the old ones.** Nothing was rendered for this. Times are those of the finished files.
-
-| Film | Seconds | It says now | New words |
-|---|---|---|---|
-| cut60.mp4 | 4.6 to 13.8 | So we designed a dart that can hold on. All plastic parts are made for one hobby printer. | So we designed a dart that should hold on. All plastic parts are drawn for one hobby printer. |
-| cut60.mp4 | 13.4 to 23.2 | And a launcher that shoots it and pulls on its line. | And a launcher that should throw it and pull on its line. Drawn, not built. |
-| cut60.mp4 | 22.8 to 28.5 | The motor draws the springs. About 60 seconds, shown much faster. | The motor should draw the springs. Calculated: about 60 seconds, shown much faster. |
-| cut60.mp4 | 28.2 to 33.8 | It shoots the dart on its line. Calculated 7.2 m/s, shown in slow motion. | The springs should throw the dart on its line. Calculated: 7.2 m/s, shown in slow motion. |
-| cut60.mp4 | 33.4 to 38.2 | The dart flies 4.8 m. 0.9 seconds, shown in slow motion. | By our sums the dart flies 4.8 m in 0.9 seconds, shown in slow motion. |
-| cut60.mp4 | 37.8 to 43.7 | If it lands on its back, a leg and both drill arms turn it upright. | If it lands on its back, a leg and both drill arms should turn it upright. |
-| **cut60.mp4** | **43.3 to 49.1** | Two drills swing down and dig in. 9 to 15 seconds, shown faster. | Two drills should swing down and dig in. Calculated: 9 to 15 seconds, if the soil lets them in. Shown faster. |
-| cut60.mp4 | 48.8 to 54.5 | Drilled all the way in, it would hold about 38 N. Calculated for settled soil. It may stop far earlier. Never tested. | The same, but: Most likely it stops far earlier. |
-| cut60.mp4 | 54.1 to 61.7 | The drills turn back and the line pulls it home. About 40 seconds, shown faster. | The drills should turn back and the line pull it home. Calculated: about 40 seconds, shown faster. |
-| rough_cut_4_minutes.mp4 | 5 to 15 | Our idea: it throws a small anchor on a rope. The anchor drills itself in. Then a winch pulls. | The idea: a small anchor, thrown on a rope. It should drill in, then a winch should pull |
-| rough_cut_4_minutes.mp4 | 15 to 18 | What we built | What is printed, what is drawn |
-| rough_cut_4_minutes.mp4 | 38 to 58 | Then the leg turns it over. The launcher: springs throw the dart, the winch winds the rope in. | The leg should turn it over. The launcher, a drawing: springs should throw, a winch should pull |
-| rough_cut_4_minutes.mp4 | 167 to 175, the picture what_works.png | Throw a scoop | Throw a scoop, by our sums it holds after only 12 to 17 of 100 throws. The picture is drawn again since 24 December, the film still shows the old one |
-| rough_cut_4_minutes.mp4 | 195 to 205 | We set the goals, made the choices, printed the parts and built them. | By hand: printing, cleaning and fitting the parts |
-| rough_cut_55_seconds.mp4 | 4 to 13 | GrappStar throws an anchor on a rope. It drills in. A winch pulls the rover out. | The idea: an anchor, thrown on a rope. It should drill in, and a winch should pull |
-| rough_cut_55_seconds.mp4 | 47 to 51 | We print and test. An AI tool drew and calculated. | By hand: printing, tests. AI tool: drawings, sums. |
-
-No change: cut15.mp4 ("Designed and simulated. Nothing has been fired yet."), the first part and the end card of cut60.mp4. No other film in this folder has words in it. All other captions of the two rough films became short labels too, because finished sentences about the project have to come from the students. `put_in.py` uses the new ones by itself when it makes a film with real clips.
+On 24 December 2026 every word in a film was read again: calculated, printed, measured or guessed, and does it say so? cut60.mp4 and both rough cuts (docs/report/rough_cut) were then made again with the new words, and every text card was looked at in the finished film. The map in the long rough cut (seconds 167 to 175) is the new one, which says how seldom a thrown scoop holds. cut15.mp4 needed no change ("Designed and simulated. Nothing has been fired yet."). No other film in this folder has words in it. The words stand in `src/cut60.py` and `docs/report/rough_cut/rough_cut.py`; whoever changes them there has to make the film again. In the rough films they are short labels, because finished sentences about the project have to come from the students. `put_in.py` uses the same labels when it makes a film with real clips.
 
 The names keep their numbers. The first versions of eight films (a_draw, b_shot, c_flight, d_righting, f_pull, g_home, h_build_dart, i_build_launcher), the second way home (g_home2) and the loop of the shot (loop_shot) were taken out on 24 December 2026: newer films show the present parts, and nothing played the last two. `src/films.py` still knows them: the newer building films use their code, and the sound uses their names.
 
-e_drills.mp4 is out of this list since 24 December 2026: its drills turn the wrong way for their thread; e_drills2 takes its place everywhere (cut15, cut60, the rough cut in docs/report, and the website, where the file is still called e_drills). The old file is still in the folder, but nothing plays it. `src/loop.py shot` can make the loop of the shot again, out of the films with a 2.
+e_drills.mp4 is out of this list since 24 December 2026: its drills turn the wrong way for their thread; e_drills2 takes its place everywhere (cut15, cut60, the rough cut in docs/report, and the website, where the file is still called e_drills). The old file is deleted. `src/loop.py shot` can make the loop of the shot again, out of the films with a 2.
 
 turn_launcher still shows the earlier launcher, a few millimetres different (see the top of this page). The launcher page of the website plays it. m_glass_launcher shows the newest shapes, but it is another film: the plates become clear and it fires.
 

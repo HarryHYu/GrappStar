@@ -33,6 +33,7 @@ NUMBERS = [
     ("Pull limit in the program", "40 N, at most 50 N", L, "base/spec/params.py", r"tow_limit_n=40\.0, tow_limit_max_n=50\.0", "8 Dec 2026"),
     ("The winch without a program", "pulls 149 to 202 N, then pins break or the motor stops", C, RANGE, r"149 N \(full drum\) to 202 N \(empty\)", D),
     ("Rope test of the black dart", "80 N, 5 seconds", L, "kedge/round37.py", r"80 N \(8 kg\) on the PPA-CF frame; hold 5 s", D),
+    ("Drills get past 2 cm in settled, moist garden soil", "roughly 10 to 30 of 100 places, all the way in 0 or 1", C + " by three sums, for the leg out in front", "docs/next_version/drill_bite/second_chance/SECOND_CHANCE.md", r"past 2 cm in roughly 10 to 30 of 100 places by three sums, in lawns in 4 to 11, in dry ground hardly ever, and all the way in in 0 or 1", "24 Dec 2026"),
     ("Hold in settled, moist soil, drills all the way in", "38 N (20 to 60)", C, SOIL, r"Settled moist loam \| \*\*38 N\*\* \| 20 to 60 N", D),
     ("Hold in a dug bed, all the way in", "17 N (10 to 28)", C, SOIL, r"Freshly dug garden bed \| \*\*17 N\*\* \| 10 to 28 N", D),
     ("Hold in damp sand, all the way in", "14 N (8 to 25)", C, SOIL, r"Damp sand \| \*\*14 N\*\* \| 8 to 25 N", D),
@@ -105,7 +106,7 @@ def owner(f): return next((o for a, o in OWNERS if f.startswith(a)), "front page
 def table():
     o = ["# The numbers of the machine, in one list", "",
          "Made by `docs/build/machine_numbers.py`. **Change nothing here by hand.** Each number is read from the one file named beside it, and a test stops when that file says something else.",
-         "", "**None of them was measured on our machine.** The numbers of the soil and sand tests stand in [TEST_NUMBERS.md](build/TEST_NUMBERS.md), more numbers of the dart in [DART_NUMBERS.md](build/DART_NUMBERS.md).", "",
+         "", "**None of them was measured on our machine.** Nothing has been thrown, drilled or pulled yet. A plastic test build of the dart is printed, the launcher is only drawn. \"Calculated\" means a sum, \"simulated\" a computer playing it, \"guessed\" that nobody knows yet. The numbers of the soil and sand tests stand in [TEST_NUMBERS.md](build/TEST_NUMBERS.md), more numbers of the dart in [DART_NUMBERS.md](build/DART_NUMBERS.md).", "",
          "| What | Number | How we know it | Comes from | Since |", "|---|---|---|---|---|"]
     o += [f"| {what} | **{val}** | {kind} | [{os.path.basename(f)}]({os.path.relpath(f, 'docs')}) | {since} |" for what, val, kind, f, _, since in NUMBERS]
     o += ["", "\"Since\" is the day the number came into that file in this form.", "", "## Old numbers", "", "You find one of these in a paper, and it does not say \"old\"? Then the paper is behind.", "", "| Old | Today |", "|---|---|",

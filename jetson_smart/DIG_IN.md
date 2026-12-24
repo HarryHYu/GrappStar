@@ -8,7 +8,7 @@ Our early warning is worth something only if digging in takes long enough. **Nob
 
 **You need:** from the [wheel test](../docs/next_version/wheel_test/WHEEL_TEST.md): one 4 cm wheel, tin with salt, guide, thread, paper cup, coins. **The board and motor of evening D** (`firmware/set_before/EVENING_D.pdf`), finished and tried: the cork comes off, the wheel goes on. Also: 2 nuts M3, a 30 cm ruler, tape, kitchen scale, `DIG_IN_DOTS.pdf` printed at 100 %.
 
-**Safety:** the motor runs at 8 V from the board of evening D, **never straight from the battery. An adult is there. Battery out before a hand goes to the wheel.** Glasses on. Keep salt away from the boards: on a book beside the tin, not over it. Hair tied back. Battery card first.
+**Safety:** the motor runs at 8 V from the board of evening D, **never straight from the battery. An adult is there. Battery out before a hand goes to the wheel.** Glasses on. Keep salt away from the boards: on a book beside the tin, not over it, the battery on another chair. Hair tied back. Battery card first.
 
 **Build, 10 minutes**
 

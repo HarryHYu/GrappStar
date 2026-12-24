@@ -36,3 +36,13 @@ for x in N["m_base"]["items"]:
 FAULTS[:] = [({"The launcher refuses: a word in capitals": "It refuses a command and shows a word in capitals", "The launcher stopped with FAULT": "It stopped and shows a word in capitals (DART_STUCK, STALL ...)"}.get(t, t), g, m) for t, g, m in FAULTS]
 rename("m_base", "The computer does not find the launcher over USB", "The computer does not find the launcher, or its text window stays empty")
 N["m_ref"]["note"] = "Your word is not here? Look in the other list: the launcher stopped."; N["m_flt"]["note"] += " Your word is not here? Look in the other list: the launcher refuses a command."
+
+# after the second round of walks (faults 31 to 60); no walk has tested these yet
+# our papers do not say if a loaded launcher may shoot while a loop hangs over the drum's rim: so no shot, no hand
+N["L9_f"].update(no="ask_s", dk="ask_s")
+N["ld_shoot"]["do"].insert(2, "Look from 2 m at the drum: a loop of rope hangs over its rim? <b>Do not shoot, no hand goes in.</b> Everybody back, ask for help.")
+rename("home", "Small tests: drill, garden, table, sand, webcam", "Small tests: drill, garden, sand, webcam, electronics evening")
+item("m_om", "The fuse in the battery lead is blown", "t_fuse", "ee_fu")
+rename("m_dart", "Garden test: the dart did not do its job", "Garden test: trouble with the dart or its rope")
+item("m_laun", "The rope is caught on a root or a stone", "t_field", "gr_s")
+N["pw1y"]["do"][2] = "Dummy dart too light: print it again, else the distances are wrong. A launcher part too light: do not use it, print it again."

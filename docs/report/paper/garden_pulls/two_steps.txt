@@ -3,9 +3,24 @@ Two equal pieces look clearly different, of 100 gardens, at step 1 or step 2 (th
    96 % range at both steps: 6.59 by dice, 6.57 by integral
    97 % range at both steps: 5.01 by dice, 5.00 by integral   <- the rule
    97.5 % range at both steps: 4.21 by dice, 4.20 by integral
+With the half way rule at the 97 % range: 4.73. Stopping early never adds a wrong answer.
 Marks: t = 2.491 for 12 rounds, 2.346 for 20 rounds. Fewer usable rounds: 8: 2.715, 9: 2.634, 10: 2.574, 11: 2.527, 16: 2.397, 17: 2.382, 18: 2.368, 19: 2.356
 
-Of 100 gardens: yes / no / between / not decided at the end | gardens that need step 2
+THE RULE: step 2 only if step 1 came at least half way. Of 100 gardens: yes / no / between / not decided at the end | gardens that pull step 2
+   scatter 20 %, whole width counts      : 74 / 2 / 0 / 24 | 42
+   scatter 20 %, half way                : 23 / 23 / 1 / 52 | 55
+   scatter 20 %, only the core counts    : 2 / 74 / 0 / 24 | 43
+   scatter 20 %, screw 1.5 x thick stick : 100 / 0 / 0 / 0 | 0
+   scatter 28 %, whole width counts      : 46 / 2 / 0 / 52 | 48
+   scatter 28 %, half way                : 14 / 14 / 0 / 72 | 49
+   scatter 28 %, only the core counts    : 2 / 45 / 0 / 53 | 48
+   scatter 28 %, screw 1.5 x thick stick : 100 / 0 / 0 / 0 | 1
+   scatter 40 %, whole width counts      : 25 / 2 / 0 / 73 | 43
+   scatter 40 %, half way                : 9 / 9 / 0 / 82 | 41
+   scatter 40 %, only the core counts    : 2 / 24 / 0 / 73 | 43
+   scatter 40 %, screw 1.5 x thick stick : 98 / 0 / 0 / 2 | 13
+
+Before that rule: step 2 always, when step 1 did not decide. Of 100 gardens: yes / no / between / not decided at the end | gardens that pull step 2
    scatter 20 %, whole width counts      : 76 / 2 / 0 / 22 | 52
    scatter 20 %, half way                : 24 / 24 / 1 / 51 | 75
    scatter 20 %, only the core counts    : 2 / 76 / 0 / 22 | 52
@@ -20,9 +35,9 @@ Of 100 gardens: yes / no / between / not decided at the end | gardens that need 
    scatter 40 %, screw 1.5 x thick stick : 99 / 0 / 0 / 1 | 14
 
 Smallest difference that the rule finds in 80 of 100 gardens (one ratio, step 1 or 2):
-   scatter 20 %: 1.22 times as much, or 0.82 times
-   scatter 28 %: 1.32 times as much, or 0.76 times
-   scatter 40 %: 1.49 times as much, or 0.67 times
+   scatter 20 %: 1.23 times as much, or 0.82 times
+   scatter 28 %: 1.33 times as much, or 0.75 times
+   scatter 40 %: 1.51 times as much, or 0.66 times
 Ratio known to a factor of, after 12 / 20 rounds:
    scatter 20 %: 1.23 / 1.16
    scatter 28 %: 1.33 / 1.23

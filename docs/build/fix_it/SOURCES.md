@@ -2,7 +2,7 @@
 
 Made by `build.py`: it looks for the quoted words in the paper and stops when they are gone. Line = line of the text file, page = page of the sheet.
 
-1046 pages: 43 choices, 353 questions, 89 red pages, 561 answers. 300 fault buttons.
+1046 pages: 43 choices, 353 questions, 89 red pages, 561 answers. 302 fault buttons.
 
 All numbers in these papers are CALCULATED or taken from data sheets unless the paper says measured. Nothing here has been tried on a finished machine.
 
@@ -327,6 +327,8 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | Launcher: the steel ring does not go in (What is wrong with the print?) | `pg3` |
 | An arm wobbles sideways on its shaft (Dart: what is stuck, loose or wobbles?) | `e2_ar` |
 | A drill comes off its arm (The plastic dart tonight: what is wrong?) | `mo1` |
+| The fuse in the battery lead is blown (Dart with one motor on a cable: what do you see?) | `ee_fu` |
+| The rope is caught on a root or a stone (Launcher: what is wrong?) | `gr_s` |
 
 ## Page by page
 
@@ -1487,8 +1489,8 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | docs/next_version/drill_bite/BITE_TEST.md:39 | Never push harder than 1 kg. Not where cables or pipes lie. |
 |  |  | docs/next_version/drill_bite/BITE_TEST.md:15 | turn slowly, always with the same push, **up to 40 turns** |
 | `gbt1` | Answer: Yes: the drill pulls itself in | docs/report/after_the_drill_test/PLAN_YES.md:5 | **This is your plan if** at **150 g on ordinary ground** at least 2 of 3 tries were a yes |
-| `gbt2` | Answer: Half: the thread works, the push is missing | docs/report/after_the_drill_test/PLAN_HALF.md:9 | The thread works, the push is missing. The dart can give about 160 g on each drill (calculated). |
-|  |  | docs/report/after_the_drill_test/PLAN_HALF.md:15 | **four drill ends:** `DRILL_ENDS_1_with_knob_PLA.3mf` |
+| `gbt2` | Answer: Half: the thread works, the push is missing | docs/report/after_the_drill_test/PLAN_HALF.md:17 | The thread works, the push is missing. The dart can give about 160 g on each drill (calculated). |
+|  |  | docs/report/after_the_drill_test/PLAN_HALF.md:32 | **four drill ends:** `DRILL_ENDS_1_with_knob_PLA.3mf` |
 | `gbt3` | Answer: No: do not believe it yet | docs/report/after_the_drill_test/PLAN_NO.md:11 | right way round (two dents: right, one dent: left)? Point not broken? Then the other drill, in a second place. |
 |  |  | docs/report/after_the_drill_test/PLAN_NO.md:7 | **So the dart as it is cannot anchor here.** |
 | `gb5` | Question: Did a drill hit a stone, a root or an old hole? | firmware/dart/kedge_dart/kedge_logic.h:1126 | auto: drills stalled (stone?), pods carry on |
@@ -1574,7 +1576,7 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | docs/next_version/drill_bite/BITE_TEST.md:15 | New spot for every try, 10 cm from the last one. |
 | `sd4` | Question: Is it still under 1 cm deep after 40 turns? | docs/next_version/drill_bite/BITE_TEST.md:19 | **NO** = still under **1 cm** after 40 turns. |
 | `sd4y` | Answer: This is a NO. A NO is a result | docs/next_version/drill_bite/BITE_TEST.md:15 | Write how deep the point is after **10, 20 and 40 turns** |
-|  |  | testkit/tools/enter_words.js:240 | In mm along the drill. Not in at all is 0. |
+|  |  | testkit/tools/enter_words.js:280 | In mm along the drill. Not in at all is 0. |
 |  |  | docs/next_version/drill_bite/BITE_TEST.md:3 | Two teams of sums disagree about the first 2 cm. You decide it. |
 | `sd4n` | Answer: It goes in a little. Write only the mm | docs/next_version/drill_bite/BITE_TEST.md:19 | **YES** = past **2 cm** and still going. Go on to 40 turns all the same. |
 |  |  | docs/next_version/drill_bite/BITE_TEST.md:19 | Anything between: only write the mm. |
@@ -1591,11 +1593,11 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:64 | Always **fresh ground**, 40 cm from any hole and footprint. |
 | `sp_t3` | Question: Does your thumb go several cm into this ground? | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:36 | \| Only a fingernail marks it, or it is full of stones \| do not test here \| |
 | `sp_t3n` | Answer: Do not test here | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:36 | \| Only a fingernail marks it, or it is full of stones \| do not test here \| |
-|  |  | docs/next_version/test_days/GARDEN_DAY.md:12 | **Water the ground** if it is dry: 10 litres a square metre |
+|  |  | docs/next_version/test_days/GARDEN_DAY.md:14 | **Water the ground** if it is dry: 10 litres a square metre |
 | `sp_t4` | Answer: That is a result. It counts | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:71 | Stone, or a piece broke: the **whole round** again, new number. Keep both, the film reader decides. |
-|  |  | docs/next_version/test_days/GARDEN_DAY.md:64 | Never leave a pull out because its number looks odd. |
+|  |  | docs/next_version/test_days/GARDEN_DAY.md:65 | Never leave a pull out because its number looks odd. |
 | `sp_cord` | Answer: Loop into the groove, then the whole round again | docs/report/paper/ONE_MORNING.md:11 | Cord in the groove, scale flat on the board. Pull **level**, 1 cm every 2 seconds. |
-|  |  | docs/next_version/test_days/GARDEN_DAY.md:64 | Broke, stopped (rain), cord slipped off, or perhaps a stone: write that word down, photo of the hole, do the whole round again with a new number. **Both rounds go to the reader.** |
+|  |  | docs/next_version/test_days/GARDEN_DAY.md:65 | Broke, stopped (rain), cord slipped off, or perhaps a stone: write that word down, photo of the hole, do the whole round again with a new number. **Both rounds go to the reader.** |
 |  |  | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:78 | when the cord frays |
 | `sp_o1` | Question: Was it all the way in, upright, in fresh ground? | docs/report/paper/ONE_MORNING.md:9 | New ground for every pull, 40 cm from every old hole and footprint. |
 |  |  | docs/report/paper/ONE_MORNING.md:10 | down to its ring |
@@ -1606,30 +1608,30 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `sp_o2y` | Answer: That is what we expect. Write it down | docs/report/paper/ONE_MORNING.md:13 | The number is the **highest one in the first 5 cm of way.** |
 |  |  | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:102 | In dry sand the two small pieces are too weak for most luggage scales. Leave them out there. |
 | `sp_o2n` | Answer: Perhaps our sums are wrong. That is a good result | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:3 | Proving them wrong is a good result too. |
-|  |  | docs/next_version/test_days/GARDEN_DAY.md:64 | Never leave a pull out because its number looks odd. |
+|  |  | docs/next_version/test_days/GARDEN_DAY.md:65 | Never leave a pull out because its number looks odd. |
 |  |  | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:122 | Do not change the prediction afterwards. |
 |  |  | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:124 | Fewer than 5 rounds: no verdict. |
 | `sp_wh` | Answer: Cord slack. This piece is finished | docs/safety/SMALL_TESTS_CARD.md:46 | **White plastic, a crack, a fraying cord, a strange sound:** cord slack, write down the kilos. |
-|  |  | docs/next_version/test_days/GARDEN_DAY.md:61 | when a piece breaks and no spare is left |
+|  |  | docs/next_version/test_days/GARDEN_DAY.md:63 | when a piece breaks and no spare is left |
 |  |  | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:18 | There you **stop pulling**. |
-| `sp_j1` | Question: Hang up a bottle and lift it a little. Does the number fall again? | docs/next_version/test_days/GARDEN_DAY.md:17 | The number must fall again. It stays? Switch the hold function off. |
+| `sp_j1` | Question: Hang up a bottle and lift it a little. Does the number fall again? | docs/next_version/test_days/GARDEN_DAY.md:19 | The number must fall again. It stays? Switch the hold function off. |
 |  |  | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:25 | hang up 2 litres of water in a bag, it should show about 2.0 kg |
 | `sp_j1n` | Answer: Switch the hold function off | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:60 | Take them from the film, the scale's hold function can lock too early. |
 |  |  | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:25 | Then lay the scale flat and set it to zero. |
 | `sp_j2` | Question: Do you pull slowly and evenly, one centimetre every two ticks? | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:58 | Slide the scale along the board, **one centimetre every two ticks**. For the ploughs one centimetre every tick. Never jerk. |
 | `sp_j2n` | Answer: Slower, with a ticking clock | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:58 | Turn on a ticking clock app (60 ticks a minute). |
-|  |  | docs/next_version/test_days/GARDEN_DAY.md:38 | Plays the film: can you read every number? |
+|  |  | docs/next_version/test_days/GARDEN_DAY.md:40 | Plays the film: can you read every number? |
 | `sp_j2y` | Answer: A little jumping is normal. Take the highest number | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:60 | the highest one in the first 5 cm of way, and the highest one between 60 and 120 cm |
 | `sp_st` | Question: Are you sure that it is a stone or a root? | docs/safety/SMALL_TESTS_CARD.md:47 | **You hit something that is not a stone:** let go |
 | `sp_sty` | Answer: Write stone. The whole round again | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:71 | Stone, or a piece broke: the **whole round** again, new number. Keep both, the film reader decides. |
 |  |  | docs/report/paper/ONE_MORNING.md:12 | Write "out", "limit", "stone" or "broke" at once. |
 |  |  | docs/next_version/set_before/machine/FIRST_HOUR.md:15 | A stone counts as it is: the rover would have met it too. |
-| `sp_two` | Answer: The reader decides, not the memory | docs/next_version/test_days/GARDEN_DAY.md:47 | **The reader: somebody without the form** reads all films, in the order of the slips, and writes for each: kg, and counts / jerk / stone. **Only then open the form.** |
+| `sp_two` | Answer: The reader decides, not the memory | docs/next_version/test_days/GARDEN_DAY.md:49 | **The reader: somebody without the form** reads all films, in the order of the slips, and writes for each: kg, and counts / jerk / stone. **Only then open the form.** |
 |  |  | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:60 | who reads the film sees no form and does not know which one it is |
-| `sp_rain` | Answer: Stop at once. Do this round again another day | docs/next_version/test_days/GARDEN_DAY.md:61 | **Stop at once, also in the middle of a round:** in a thunderstorm or rain |
-|  |  | docs/next_version/test_days/GARDEN_DAY.md:64 | do the whole round again with a new number. **Both rounds go to the reader.** |
+| `sp_rain` | Answer: Stop at once. Do this round again another day | docs/next_version/test_days/GARDEN_DAY.md:63 | **Stop at once, also in the middle of a round:** in a thunderstorm or rain |
+|  |  | docs/next_version/test_days/GARDEN_DAY.md:65 | do the whole round again with a new number. **Both rounds go to the reader.** |
 |  |  | docs/next_version/test_days/GARDEN_DAY.md:3 | one sheet each day |
-|  |  | docs/next_version/test_days/GARDEN_DAY.md:37 | Day two: the patch beside it. |
+|  |  | docs/next_version/test_days/GARDEN_DAY.md:39 | Day two: the patch beside it. |
 | `st_salt` | Answer: Stir it down to the bottom before every pull | docs/next_version/table_test/TABLE_TEST_SHEET.pdf page 1 | stir with the fork down to the bottom, smooth it with the ruler, do not press or shake |
 |  |  | docs/next_version/table_test/TABLE_TEST_SHEET.pdf page 1 | dry salt can stick together in damp air |
 |  |  | docs/next_version/table_test/TABLE_TEST_SHEET.pdf page 1 | Dry sand: guesses times 1.2. Sugar: times 0.77. |
@@ -1942,7 +1944,7 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `wi_go` | Question: Look at the hand. Does every finger move, and is there no cut? | docs/review/attack_winch_rescue/ATTACK_WINCH_RESCUE.md:9 | That is about a hard slap with a wooden ruler. |
 |  |  | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 2 | never let go of a tight crank on purpose. It spins back and hits. |
 | `wi_goy` | Answer: Look at the crank, then do that pull again | docs/next_version/winch_rescue/HANDS.md:17 | \| Crank: handle, arm \| 25 / 19 \| 41 \| root of the handle \| white ring \| |
-|  |  | testkit/tools/enter_words.js:225 | "I let go of the crank" |
+|  |  | testkit/tools/enter_words.js:226 | "I let go of the crank" |
 | `wi_deep` | Question: Put the ruler at a wheel. Is it deeper than 2.5 cm in the sand? | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 1 | wiggles the cart 2.5 cm into the sand, no |
 |  |  | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 1 | Measures with the ruler |
 | `wi_deepy` | Answer: Too deep. Lift it out, new sand, only 2.5 cm | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 1 | The crank or the knuckles hit the sand: the cart sits too |
@@ -1977,7 +1979,7 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 1 | get light (from about 2.5 kg) |
 | `wi_tipn` | Answer: Tie all three. Two at the back | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 1 | Tie all three |
 |  |  | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 2 | Lighter? Do not start, it tips too early. |
-|  |  | testkit/tools/enter_words.js:223 | Cart, winch and sand bags: 3 kg together. |
+|  |  | testkit/tools/enter_words.js:224 | Cart, winch and sand bags: 3 kg together. |
 | `wi_anc` | Question: Is the stick 2 cm thick, 20 cm deep, and did it stand upright before the pull? | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 2 | a stick 2 cm thick, 20 cm deep. |
 |  |  | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 1 | hammers |
 | `wi_ancy` | Answer: Stop this try, measure how far it slipped | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 2 | the anchor moves or plastic turns white |
@@ -2102,12 +2104,12 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `r1_mix` | Answer: No. Old and new do not mix | kedge/pack_v39/KEDGE_round11_what_changed.pdf page 1 | drills do not fit the old body. |
 |  |  | kedge/pack_v39/KEDGE_round11_what_changed.pdf page 1 | One more slot beside the small socket. |
 |  |  | kedge/pack_v39/KEDGE_round11_what_changed.pdf page 1 | All motors, boards, screws, inserts and nuts. |
-| `sp_off` | Answer: The kilos of this pull are lost. The whole round again | docs/next_version/test_days/GARDEN_DAY.md:51 | the kilos of this pull are lost. Cord slack, scale on, wait for 0.0. |
-|  |  | docs/next_version/test_days/GARDEN_DAY.md:51 | Then switch it on last, just before you pull. |
-| `sp_num` | Answer: It gets the next new number, and new places | docs/next_version/test_days/GARDEN_DAY.md:53 | it gets the next new number, and new places. Then day one has 7 rounds and day two begins with round 8. |
-| `sp_1ph` | Answer: The phone films. The helper counts aloud | docs/next_version/test_days/GARDEN_DAY.md:54 | It films. The helper counts aloud "one and two and", tried against a clock before. |
-| `sp_one` | Answer: No pulls today | docs/next_version/test_days/GARDEN_DAY.md:55 | No pulls today. Alone you can do the jar, the twigs, the slips and the water. |
-| `sp_late` | Answer: After 9:15 no new round | docs/next_version/test_days/GARDEN_DAY.md:56 | Start no new round. Half a day is fine: three rounds today, the others on another morning. Never split a round. |
+| `sp_off` | Answer: The kilos of this pull are lost. The whole round again | docs/next_version/test_days/GARDEN_DAY.md:53 | the kilos of this pull are lost. Cord slack, scale on, wait for 0.0. |
+|  |  | docs/next_version/test_days/GARDEN_DAY.md:53 | Then switch it on last, just before you pull. |
+| `sp_num` | Answer: It gets the next new number, and new places | docs/next_version/test_days/GARDEN_DAY.md:55 | it gets the next new number, and new places. Then day one has 7 rounds and day two begins with round 8. |
+| `sp_1ph` | Answer: The phone films. The helper counts aloud | docs/next_version/test_days/GARDEN_DAY.md:56 | It films. The helper counts aloud "one and two and", tried against a clock before. |
+| `sp_one` | Answer: No pulls today | docs/next_version/test_days/GARDEN_DAY.md:57 | No pulls today. Alone you can do the jar, the twigs, the slips and the water. |
+| `sp_late` | Answer: After 9:15 no new round | docs/next_version/test_days/GARDEN_DAY.md:58 | Start no new round. Half a day is fine: three rounds today, the others on another morning. Never split a round. |
 | `hc_s` | Red page: USB cable out. ON plug out. No other battery | firmware/dart/harness_check/HARNESS_CHECK.pdf page 1 | ON plug out, bench battery away, USB out. |
 |  |  | firmware/dart/harness_check/HARNESS_CHECK.pdf page 1 | USB out, repair the top one only |
 | `hc_look` | Answer: Repair only the top one, then test again | firmware/dart/harness_check/HARNESS_CHECK.pdf page 1 | LOOK HERE: USB out, repair the top one only, test again. |

@@ -10,7 +10,7 @@ Board data (mm). Sources (looked up 3 Nov 2026, see frame_NOTES.md section 2):
 - Adafruit AS5600 STEMMA QT (PID 6357): Adafruit Eagle .brd. 25.4 x 17.78, 4 x 2.5 holes at 2.54 from each edge
   (20.32 x 12.70), sensor at the board centre (12.7, 8.89). NO magnet included: a 6 x 2.5 mm DIAMETRIC magnet is needed.
 - Pololu DRV8833 (2130): 20.32 x 12.70, no holes; fitted without headers, wires soldered to the pads.
-- MP1584EN buck: 22.26 x 16.96 x 3.98 (Harry's calipers), no holes, IN on one short end, OUT on the other.
+- MP1584EN buck: 22.26 x 16.96 x 3.98 (the builder's calipers), no holes, IN on one short end, OUT on the other.
 - HX711: generic green board about 34 x 21 x 3 (seller data); SparkFun 13879 is 30.48 x 22.86. Pocket fits both.
 - Fuse: inline ATO holder envelope 55 x 26 x 16 (typical; the 14 AWG holder is Littelfuse FHAC0003ZXJB).
 - XT60: body 15.7 x 8.1, panel cutout 16.5 x 9.
@@ -36,7 +36,7 @@ BOARD = dict(
     as5600=dict(pcb=(25.4, 17.78, 1.6), holes=[(2.54, 2.54), (22.86, 2.54), (2.54, 15.24), (22.86, 15.24)],
                 hole_d=2.5, chip=(12.7, 8.89), src="Adafruit-AS5600-Magnetic-Angle-Sensor-PCB (Eagle)"),
     drv8833=dict(pcb=(20.32, 12.70, 1.6), top_h=1.5, src="Pololu 2130 product page"),
-    mp1584=dict(pcb=(22.26, 16.96, 1.2), top_h=2.8, src="Harry's calipers (22.26 x 16.96 x 3.98)"),
+    mp1584=dict(pcb=(22.26, 16.96, 1.2), top_h=2.8, src="the builder's calipers (22.26 x 16.96 x 3.98)"),
     hx711=dict(pcb=(34.0, 23.0, 1.6), top_h=1.5, src="seller data (SparkFun 13879: 30.48 x 22.86)"),
     fuse=dict(body=(55.0, 26.0, 16.0), src="typical inline ATO holder"),
     xt60=dict(body=(15.7, 8.1, 16.0), cut=(16.5, 9.0)),
@@ -52,7 +52,7 @@ ESP_Z = FLOOR + 27.0            # ESP32 PCB underside: room for DuPont housings 
 BTS_Z = FLOOR + 24.0            # BTS7960 PCB underside (heatsink below it)
 ESP_CLAMP_Z = ESP_Z + 1.6 + 3.1  # top of the WROOM module = clamp underside
 USB_OPEN = (13.5, 10.0)          # native USB opening (fits a Micro-USB or USB-C plug overmold)
-PERF = (55.0, 31.0, 1.6)        # perfboard Harry cuts from stock: 55 x 31, two 3.2 holes 41 apart
+PERF = (55.0, 31.0, 1.6)        # perfboard the builder cuts from stock: 55 x 31, two 3.2 holes 41 apart
 PERF_HOLES = [(51.0, 40.0), (92.0, 40.0)]   # (x, z) of its M3 screws on the y = 0 wall bosses
 PERF_STAND = 6.0                # boss height off the wall (solder joints behind the board)
 EXIT_MOTOR = (50.0, 62.0)       # x range of the 14 AWG wiper pair window in the y = W wall (world y -17..-5)

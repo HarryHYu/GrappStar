@@ -6,7 +6,7 @@ This replaces FILMING_PLAN.md. State of 24 December 2026: the plastic dart is pr
 
 **All spoken words in this plan are only a draft.** The competition wants the students' own words. Read a part once, put the paper away, say it your way. The words only show what fits into the time (2.4 words a second).
 
-**Old rules that no longer count:** three phones, a drone, 30 m of free ground, the old launcher parts. Now it is one phone, and the free zone for a shot is **20 m long and 10 m wide on every ground**, with everybody behind the launcher. 15 m is enough only in front of a solid end, see the test day card. (Until 24 December this page said 15 m.)
+**Old rules that no longer count:** three phones, a drone, 30 m of free ground, the old launcher parts. Now it is one phone, and the free zone for a shot is **20 m long and 10 m wide on every ground**, with everybody behind the launcher. 15 m is enough only in front of a solid end, see the test day card.
 
 ## Rules for every shot
 
@@ -125,9 +125,10 @@ Computer picture: 18 of 255 seconds.
 | Story | For Conrad, 1:37 to 2:02 | For Diamond, 0:35 to 0:47 |
 |---|---|---|
 | A: it goes in | "We pressed with only __ grams. It went in __ of 5 times, __ millimetres deep. Two sums had disagreed, one was too strict." | "We were not sure that the drill goes in. In our soil it did, __ of 5 times." |
+| C: only sometimes | "In dug soil it went in __ of __ times, in ordinary ground __ of __. The dart can only push gently. The thin rod says why: __ kilos. Now we try new ends." | "Our drill went in __ of __ times here, and __ of __ there. We measured why: __." |
 | B: it does not go in | "It did not go in, __ of 5 times. Garden soil is harder than we had guessed. Then we found out why: __. And we changed it: __." | "Our drill did not go in. Then we found out why: the soil was harder than we guessed. So we changed __." |
 
-Say "found out why" only with a measured number behind it, and "changed it" only when it is changed. Not yet? Then say: "We think it is because of __. Next we try __." Some tries go in and some do not? Then your plan after the drill test decides: plan YES tells A, plan HALF tells B, both with the count.
+Say "found out why" only with a measured number behind it, and "changed it" only when it is changed. Not yet? Then say: "We think it is because of __. Next we try __." Plan YES tells A, NO tells B, HALF tells C.
 
 **Only shots 0, 1 and 3 are ready? The calendar plans for exactly that. Same times, change three parts:**
 
@@ -135,7 +136,7 @@ Say "found out why" only with a measured number behind it, and "changed it" only
 |---|---|---|
 | 2:02 to 2:32 | shot 3, the card "moved by hand" in view all the time | "Third question: can it get up? It may land on its back. Here we move the leg by hand, there is no motor running. The leg is long enough to turn the dart onto its belly. That is all this film shows. If the motor can do it too, we do not know yet. That is our next test." |
 | 2:32 to 2:57 | whatever launcher parts are printed, in the hand; a_draw and b_shot for 12 s, labelled | "The launcher is still in the printer. These parts are done. The rest is a computer picture: a gear pulls the springs back, then the dart flies. We have not fired anything. First the police must answer our letter, and an adult must be there." |
-| 2:57 to 3:27 | shot 1: long screw and wide screw, side by side. Only if both were pulled, else show thick stick and long screw and say your own words | "One more thing from the garden. These two screws show the soil the same front. One goes 8 centimetres deep, the other 5 and a half. We guessed that the deep one holds more. In our soil it held __ kilos, the other one __. So for the next drill we choose __." |
+| 2:57 to 3:27 | shot 1: thick stick and long screw, side by side | "One more thing from the garden. One is hammered in, one is turned in. We guessed that __ holds more. In our soil it held __ kilos, the other one __." |
 
 Computer picture: 30 of 255 seconds.
 
@@ -156,7 +157,6 @@ Computer picture: 30 of 255 seconds.
 
 Computer picture: 10 of 55 seconds. Look at the length of the finished file, not at the cutting program.
 
-**Pitch round:** only if we are chosen. One video of at most 5:00.
-Start from cut A, add who needs it and what we ask for, and use the newest tests.
+**Pitch round:** only if we are chosen. One video of at most 5:00. Start from cut A, add who needs it and what we ask for.
 
 **Never say:** "the first in the world" or "the only one", "it works" without a count, "it holds" because the screen says anchored, a calculated number without the word "calculated". Fill a gap `__` only with a number from your own form. No number yet? Leave the sentence out.

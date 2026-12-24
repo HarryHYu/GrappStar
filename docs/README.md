@@ -8,6 +8,7 @@
 | a robot or soil researcher | [the full report](report/GrappStar_Report.md), with sources and sums |
 | a parent | [is it dangerous?](safety/FOR_A_PARENT.md), 4 minutes |
 | a teacher | [a lesson about soil and anchors](classpack/README.md) |
+| a rover club, your rover gets stuck | [wheels in sand, one page](next_version/wheels_first/one_page/WHEELS_IN_SAND.pdf) |
 | the builder | [start here](build/START_HERE.md) |
 
 **Everything else, only if you want to know more:**

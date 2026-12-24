@@ -19,6 +19,7 @@
 - [Attack on the dart, round 10](attack_dart/ATTACK_DART.md)
 - [Second attack on the dart: earth, warping, crooked inserts, cold](attack_dart/ATTACK_DART_2.md)
 - [Attack on dart round 11: soft collar, hard seat, soft bridge, key of the ON plug](attack_dart11/ATTACK_DART11.md)
+- [Two things that look alike and must not be exchanged](attack_dart11/LOOK_ALIKES.md)
 - [Attack on the launcher and its winch](attack_launcher/ATTACK_LAUNCHER.md)
 - [Second attack on the launcher: motor side, jammed winch, hand shot, a day in the garden](attack_launcher/ATTACK_LAUNCHER_2.md)
 - [Attack on the new keys and the brake](attack_launcher/ATTACK_FIX.md)

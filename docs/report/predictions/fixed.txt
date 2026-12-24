@@ -293,4 +293,5 @@ e6d227a9720b TABLE-back
 3757c8668988 AGAIN-flat-50-B
 f01ef8484ae5 AGAIN-flat-50-start
 c3c750bdf301 AGAIN-flat-90-second
+d88f5414beb1 HOLE-pairs
 8b2d30801c36 SAND-stick

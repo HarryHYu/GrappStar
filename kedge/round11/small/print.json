@@ -6,15 +6,27 @@
   "says": []
  },
  "round11_try_today_hard_pieces_PLA": {
-  "time": "56m 47s",
-  "grams": 23.5,
+  "time": "57m 8s",
+  "grams": 23.47,
   "brim": 0,
-  "says": []
+  "says": [
+   "print warning: Detected print stability issues:",
+   "dummy_cell_4",
+   "Low bed adhesion",
+   "Consider enabling supports.",
+   "Also consider enabling brim."
+  ]
  },
  "round11_dummy_cell_alone_PLA": {
-  "time": "23m 41s",
-  "grams": 12.35,
+  "time": "24m 1s",
+  "grams": 12.31,
   "brim": 0,
-  "says": []
+  "says": [
+   "print warning: Detected print stability issues:",
+   "round11_dummy_cell_alone_PLA",
+   "Low bed adhesion",
+   "Consider enabling supports.",
+   "Also consider enabling brim."
+  ]
  }
 }

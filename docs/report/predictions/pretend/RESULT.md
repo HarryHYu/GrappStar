@@ -2,10 +2,10 @@
 
 > **PRETEND. These numbers are invented to try the program. Nobody has measured them.**
 
-**55 of 72 guesses were right: 76 of 100. Before the tests we said 61 of 100.** "Right" means that the measured middle lies in the range we wrote down.
+**57 of 74 guesses were right: 77 of 100. Before the tests we said 61 of 100.** "Right" means that the measured middle lies in the range we wrote down.
 
-- **Every sheet counted once** (many lines of one sheet come from one garden, so they are right or wrong together): 83 of 100, we said 62. **We were not sure enough.** Our ranges could have been narrower.
-- 7 of these ranges were so wide (10 times or more from end to end) that being right there is easy. Without them: 74 of 100, we said 59.
+- **Every sheet counted once** (many lines of one sheet come from one garden, so they are right or wrong together): 84 of 100, we said 62. **We were not sure enough.** Our ranges could have been narrower.
+- 7 of these ranges were so wide (10 times or more from end to end) that being right there is easy. Without them: 75 of 100, we said 59.
 - Not judged: 167 not measured, 0 with too few tries, 0 where you stopped at the limit before the pull could show who is right.
 
 ![Picture](result.png)
@@ -33,6 +33,7 @@
 | digging sums | 1 | 1 | about right (only 1 line, says little) |
 | landing simulation | 1 | 1 | about right (only 1 line, says little) |
 | launcher sum | 3 | 3 | can only be right or wrong |
+| judgement, two sums disagree | 2 | 2 | about right (only 2 lines, says little) |
 
 **Where two sums disagreed:** drill sum: the first was nearer 2 times, the second 0 times. digging sum: the first was nearer 5 times, the second 0 times.
 
@@ -134,5 +135,7 @@
 | WHEELCHECK-wide-2 | 3 to 5 of 5 | 4 | 5 | right |
 | WHEELCHECK-cup-2 | 5 to 16 g | 11.3 | 1 | right |
 | DIGIN-cup-2 | 5 to 16 g | 6.76 | 1 | right |
+| DIGIN-SCOOP-30cm | 2 to 9 of 10 | 6 | 10 | right |
+| DIGIN-SCOOP-1m | 2 to 9 of 10 | 6 | 10 | right |
 
 **What this cannot say:** one garden, one sand, one pair of hands. A wrong guess is a result, not a failure. Write down what we should change in the sum, and why.

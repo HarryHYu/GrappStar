@@ -128,7 +128,7 @@ def claims(F):
         return [f"{up(q[0])} N instead of 38 and {q[3]:.1f} instead of 6"]
 
     def edge():
-        a = F.find(W + "scoop_checked/bite.txt", r"light 104 g   as printed, 0\.5 mm\s+strict\s+(\d+)"); b = F.find(W + "scoop_edge/blunt.txt", r"light 104 g   edge 0\.32 mm:\s+(\d+)")
+        a, b = F.find("scripts_reproduce_scoop_edge.py.printed", r"0\.5 mm[^\n]* (\d+) of 100\n[^\n]*0\.32 mm[^\n]* (\d+) of 100")
         return [f"slides in {a} of 100 dry sands with an edge of 0.5 mm and in {b} with the new one"]
 
     def wedge():

@@ -16,7 +16,7 @@ You do not need: a slicer, a CAD program, Blender, a rover, a key or an account.
 ```bash
 git clone --depth 1 --filter=blob:none --sparse -b dart-v1 https://github.com/harryhyu/grappstar
 cd grappstar
-git sparse-checkout set --no-cone --stdin < scripts/reproduce/folders.txt     # only what is needed, about 1.4 GB
+git show HEAD:scripts/reproduce/folders.txt | git sparse-checkout set --no-cone --stdin     # only what is needed, about 1.4 GB, a minute or two
 sh scripts/run_all_checks.sh
 ```
 

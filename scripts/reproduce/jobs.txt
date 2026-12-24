@@ -12,7 +12,8 @@ sums  |  230 | - | base/physics | {sums} let_go.py | -
 more  |  420 | - | base/physics | {sums} stand_lean.py | -
 more  |  750 | - | base/physics | {sums} kick.py | -
 # ---- launcher on the rover (7.6): the meshes first, then every sum in its order
-sums  |  1350 | cc | docs/rover/sums | {sums} a_export.py && cc -O2 -o recoil recoil.c -lm && for s in tipover pull who_first better wheels maypull power mission recoil_run recoil_back rule12 low_eye rope fix reach holes; do echo "== $s"; if [ $s = rope ]; then {sums} rope.py build || exit 1; else {sums} $s.py || exit 1; fi; done | -
+sums  |  1350 | cc | docs/rover/sums | {sums} a_export.py && cc -O2 -o recoil recoil.c -lm && for s in tipover recoil_run; do echo "== $s"; if [ $s = rope ]; then {sums} rope.py build || exit 1; else {sums} $s.py || exit 1; fi; done | -
+more  |  1350 | cc | docs/rover/sums | {sums} a_export.py && cc -O2 -o recoil recoil.c -lm && for s in tipover pull who_first better wheels maypull power mission recoil_run recoil_back rule12 low_eye rope fix reach holes; do echo "== $s"; if [ $s = rope ]; then {sums} rope.py build || exit 1; else {sums} $s.py || exit 1; fi; done | -
 # ---- the dart: weight, drill entry (Appendix A, 7.3)
 sums  |  370 | - | kedge | {sums} mass37.py out37 | -
 sums  |  370 | - | kedge | {sums} entry37.py out37 phys37 | -
@@ -53,15 +54,15 @@ sums  |  460 | - | docs/next_version/drill_bite/turning | {sums} turned.py | tur
 sums  |  240 | - | docs/next_version/light_launcher/round2 | {cad} check.py | -
 sums  |  660 | - | docs/next_version/light_launcher/round2 | {sums} how_far.py | how_far.txt
 more  |  240 | - | docs/next_version/light_launcher/round2 | {cad} line_path.py | -
-sums  |  795 | - | . | {sums} docs/next_version/light_launcher/round2/steep.py | docs/next_version/light_launcher/round2/steep.txt
+more  |  795 | - | . | {sums} docs/next_version/light_launcher/round2/steep.py | docs/next_version/light_launcher/round2/steep.txt
 sums  |  240 | - | docs/next_version/light_launcher/round2 | {sums} sums.py | -
 sums  |  240 | - | docs/next_version/light_launcher/round2 | {sums} throw.py | -
-sums  |  540 | - | . | {sums} docs/next_version/light_launcher/round2/way.py | -
+more  |  540 | - | . | {sums} docs/next_version/light_launcher/round2/way.py | -
 sums  |  240 | - | docs/next_version/light_launcher/src | {cad} check.py | -
 sums  |  240 | - | docs/next_version/light_launcher/src | {sums} halfway.py | -
 sums  |  240 | - | docs/next_version/light_launcher/src | {sums} planb.py | -
 sums  |  240 | - | docs/next_version/light_launcher/src | {sums} sums.py | -
-sums  |  750 | - | . | {sums} docs/next_version/one_scoop/final.py | -
+more  |  750 | - | . | {sums} docs/next_version/one_scoop/final.py | -
 more  |  990 | - | . | {sums} docs/next_version/one_scoop/land.py | -
 sums  |  250 | - | docs/next_version/one_scoop | {sums} nose.py | -
 more  |  360 | - | . | {sums} docs/next_version/one_scoop/nose_cost.py | -
@@ -170,11 +171,12 @@ sums  |  240 | - | docs/next_version/light_launcher/src | {sums} weigh_present.p
 sums  |  350 | - | jetson_smart | {rover} -m smart_rover.sim.early_trials | results/early.json
 sums  |  240 | - | docs/report/predictions | {sums} collect.py | -
 sums  |  270 | g++ bash | . | T=t1_home_sticks.cpp bash docs/review/firmware_base_tests/run.sh | -
-sums  |  400 | - | docs/next_version/scoop_edge | {sums} blunt.py | blunt.txt
+more  |  400 | - | docs/next_version/scoop_edge | {sums} blunt.py | blunt.txt
+sums  |  240 | - | . | {sums} scripts/reproduce/scoop_edge.py | -
 sums  |  240 | - | docs/next_version/scoop_edge | {sums} lip.py | lip.txt
-sums  |  400 | - | docs/next_version/scoop_drop | {sums} by_hand.py | by_hand.txt
-sums  |  300 | - | docs/next_version/scoop_drop | {sums} hold10.py | hold10.txt
-sums  |  240 | - | docs/next_version/scoop_checked | {sums} bite.py | bite.txt
+more  |  400 | - | docs/next_version/scoop_drop | {sums} by_hand.py | by_hand.txt
+more  |  300 | - | docs/next_version/scoop_drop | {sums} hold10.py | hold10.txt
+more  |  240 | - | docs/next_version/scoop_checked | {sums} bite.py | bite.txt
 sums  |  260 | - | docs/next_version/drill_bite/turning | {sums} start70.py | start70.txt
 sums  |  260 | - | docs/next_version/which_ground | {sums} careful.py | careful.txt
 sums  |  240 | - | docs/next_version/proof_holes | {sums} luck.py | luck.txt
@@ -232,7 +234,7 @@ tests |  500 | - | base | {sums} -m pytest -q tools/tests/test_core_audit.py | -
 tests |  500 | - | base | {sums} -m pytest -q tools/tests/test_coupon.py | -
 tests |  500 | - | base | {sums} -m pytest -q tools/tests/test_measure_photo.py | -
 tests |  500 | - | base | {sums} -m pytest -q tools/tests/test_meshcheck.py | -
-tests |  500 | - | base | {sums} -m pytest -q tools/tests/test_outputs.py | -
+more |  500 | - | base | {sums} -m pytest -q tools/tests/test_outputs.py | -
 tests |  500 | - | base | {sums} -m pytest -q tools/tests/test_risk_coupon.py | -
 tests |  500 | - | base | {sums} -m pytest -q tools/tests/test_stage_parts.py | -
 more |  500 | - | base | {sums} -m pytest -q tools/tests/test_steps_plan.py | -

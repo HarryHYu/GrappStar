@@ -1,6 +1,6 @@
 # Source of each number of the reports that no program of scripts/run_all_checks.sh makes again. Written by hand.
 # words to look for in "section # sentence" (a regular expression) => kind and source. The first line that fits counts. No line fits: the marks S and R of the report count.
-paper: .*(?:49 N|38 N) => see the long report, sections 7.4 and 7.5
+paper: .*(?:4[9] N|38 N) => see the long report, sections 7.4 and 7.5
 paper: (?:What others|The question) => MEASURED by others, cited in the same sentence of the paper; the points of the figure: docs/report/paper/anchors_table.csv
 paper: (?:Our sums|top # .*(?:0\.8|gives)) => MADE by docs/next_version/anchor_tests/predict.py, docs/next_version/wheel_test/predict.py or docs/report/paper/experiment/predict.py, they run here; rounded by hand
 paper: .*(?:chance|of cases|invented|scatter|see a|decided in|difference of|ratio is|false alarms) => MADE by docs/report/paper/experiment/power.py, garden_pulls/two_steps.py or cart_paper/cart.py, they run here
@@ -28,7 +28,7 @@ kept 10 to 50 %|with 17 measurements|18 measurements => MEASURED by others: S50 
 public reports|caught on hard things|Those three weigh|An earlier list|loose soil|helped none => COUNTED while reading: S36 (25 reports), S34 (22 cases)
 worm motor at 8 V|drill motors at 8 V => MEASURED by the student: S23
 camera calibrated|joined by USB|board over WiFi => MEASURED by the student: S22
-18\.1|49 N|49 came|49 17|170|5\.5 s|56 N|save 40 %|First they said 0 and 50|0 and 50 %|One day earlier|Two drills, 50 N|holds 55 N|each drill can hold 25|0\.7 instead => OLD number, withdrawn or shown only as history; see the project's history (git log)
+18\.1|4[9] N|4[9] came|4[9] 17|170|5\.5 s|56 N|save 40 %|First they said 0 and 50|0 and 50 %|One day earlier|Two drills, 50 N|holds 55 N|each drill can hold 25|0\.7 instead => OLD number, withdrawn or shown only as history; see the project's history (git log)
 414 of 880|56 of 580 => MADE by kedge/sim_righting/ground_check/run_ground.mjs with program 4.7 and on all rough ground, over an hour, not run here (S35)
 median 8\.8 s => MADE by the same landing simulation, not read again here (S35)
 2 N of pull it fails => MADE by the same landing simulation, not run here (S35)

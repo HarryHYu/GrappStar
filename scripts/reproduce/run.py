@@ -251,7 +251,7 @@ def main():
     again = [r for r in R if r["state"] == "failed" and r["kind"] in ("tests", "pages")]                                # some tests race against a clock: once more with an idle computer
     for r in again:
         j = next(j for j in J if all(r[k] == j[k] for k in j)); one = r.get("which") and "-m pytest" in j["cmd"]
-        q = run(dict(j, cmd=j["cmd"].split("-m pytest")[0] + "-m pytest -q -m '' " + " ".join(map(shlex.quote, r["which"])) if one else j["cmd"], title=j["cmd"], again="_again"), copies, order[id(j)]); q["cmd"] = j["cmd"]
+        q = run(dict(j, cmd=j["cmd"].split("-m pytest")[0] + "-m pytest -m '' " + " ".join(map(shlex.quote, r["which"])) if one else j["cmd"], title=j["cmd"], again="_again"), copies, order[id(j)]); q["cmd"] = j["cmd"]
         if q["state"] == "passed":
             q["note"] = f"at the second go, alone. The first time, beside the others: {' '.join(r.get('which') or []) or r['note']}"[:260]
         R[R.index(r)] = q; print(f"{time.strftime('%M:%S', time.gmtime(time.time() - t0))}  {q['state']:<16} {say(q)[:110]}  {q['note'][:110]}", flush=True)

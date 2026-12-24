@@ -25,6 +25,7 @@
 /kedge/out36/*.json
 /kedge/out37/
 /kedge/out38/
+/kedge/out39/*.json
 /kedge/phys37/
 /kedge/phys38/
 /kedge/pack_v37/

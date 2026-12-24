@@ -47,7 +47,7 @@ Every building step as a picture. **Orange and yellow** is what goes in now, the
 |---|---|
 | Nose pointing at you, tubes away from you. The arm's flat finger hangs down on the side of the body. | One small dimple is left, two are right. The threads also lean the other way. |
 
-Arms, caps and drills are mirror images: a left one does not fit on the right. Write L and R on them with a pen now. The two round shafts are the same part, and so are the six-sided pieces.
+Arms and caps are mirror images: a left one does not fit on the right. **The drills are mirror images too, but a drill fits on the wrong arm and nothing stops you:** count the small dimples. Write L and R on all of them with a pen now. The two round shafts are the same part, and so are the six-sided pieces.
 
 ## 0  Five brass inserts (first and third build)
 

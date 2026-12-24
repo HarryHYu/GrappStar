@@ -540,7 +540,7 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `pi3` | Answer: Heat it once more and let it cool under metal | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:70 | soldering iron at 220 °C (280 °C for the black parts of the third build) |
 |  |  | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:70 | hold something flat and metal on it for 10 seconds |
 | `pi4` | Question: Does it stand higher than it should? | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:62 | That is 2 mm deeper than the outside of the body. |
-| `pi5` | Answer: Warm it again and push it deeper | kedge/pack_v39/KEDGE_round11_run_sheet.pdf page 2 | the head of an M3 screw fits into the side pockets |
+| `pi5` | Answer: Warm it again and push it deeper | kedge/pack_v39/KEDGE_round11_run_sheet.pdf page 3 | the head of an M3 screw fits into the side pockets |
 | `pi6` | Answer: Crooked: soften it and set it straight | base/stages/4_launcher/img/4_launcher.md:34 | a screw half way in, the hot iron on the brass, pull the screw with pliers |
 | `pk1` | Question: Did the plastic split? | base/print_sets/BOOK_1_launcher_by_hand.pdf page 4 | It slips, or the plastic splits: stop. |
 | `pk1y` | Answer: Stop. Do not use this part | base/print_sets/BOOK_1_launcher_by_hand.pdf page 4 | It slips, or the plastic splits: stop. |
@@ -726,18 +726,19 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:168 | the nut slips into a six-sided hole inside the drill |
 | `n4n` | Answer: Its own two wires | firmware/dart/FAILURE_MODES.md:16 | both share one wire pair and one reading |
 |  |  | firmware/dart/BENCH_TEST.md:323 | A wire with a cut or a flat spot at the slot: replace it. |
-| `r1` | Answer: Swap wires 39 and 40 | firmware/dart/WIRING.md:176 | swap that motor's two wires at its driver (39 / 40, or 41 / 42) |
-|  |  | firmware/dart/WIRING.md:176 | Always fix a direction in the wiring, never by |
-| `r2` | Answer: Swap wires 41 and 42 | firmware/dart/WIRING.md:176 | swap that motor's two wires at its driver (39 / 40, or 41 / 42) |
-|  |  | firmware/dart/WIRING.md:176 | Always fix a direction in the wiring, never by |
-| `r3` | Answer: Swap the thin wires 37 and 38 | firmware/dart/WIRING.md:171 | swap the two thin wires at DRV#2 AIN1 and AIN2 (37, 38) |
+| `r1` | Answer: Swap wires 39 and 40 | firmware/dart/WIRING.md:177 | swap that motor's two wires at its driver (39 / 40, or 41 / 42) |
+|  |  | firmware/dart/WIRING.md:177 | Always fix a direction in the wiring, never by |
+| `r2` | Answer: Swap wires 41 and 42 | firmware/dart/WIRING.md:177 | swap that motor's two wires at its driver (39 / 40, or 41 / 42) |
+|  |  | firmware/dart/WIRING.md:177 | Always fix a direction in the wiring, never by |
+| `r3` | Answer: First the dimples, then the thin wires 37 and 38 | kedge/pack_v39/KEDGE_round11_run_sheet.pdf page 11 | One is wrong? Count the dimples first: one = left, two = right. |
+|  |  | firmware/dart/WIRING.md:172 | swap the two thin wires at DRV#2 AIN1 and AIN2 (37, 38) |
 |  |  | firmware/dart/BENCH_TEST.md:175 | on BOTH drills the ridges must seem to crawl |
-| `r4` | Answer: Swap only that drill's two wires | firmware/dart/WIRING.md:172 | Only one wrong: battery unplugged, swap that drill's own two wires at AOUT1 / AOUT2. |
+| `r4` | Answer: Swap only that drill's two wires | firmware/dart/WIRING.md:173 | Only one wrong: battery unplugged, swap that drill's own two wires at AOUT1 / AOUT2. |
 |  |  | firmware/dart/WIRING.md:122 | DRV#2 AOUT1 holds the RIGHT drill's red and the LEFT drill's black. |
 |  |  | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:54 | One small dimple is left, two are right. |
 | `r5` | Question: Hold key 3. Do the ridges of BOTH drills crawl from the point toward the motor? | firmware/dart/BENCH_TEST.md:176 | from the sharp tip toward the motor |
 | `r5y` | Answer: The drills are right | firmware/dart/WIRING.md:13 | **LEFT is your left when the NOSE POINTS AT YOU.** |
-| `r5n` | Answer: Look at each drill alone | kedge/pack_v39/KEDGE_round11_run_sheet.pdf page 11 | If one is wrong, swap that motor's two wires on |
+| `r5n` | Answer: Look at each drill alone | kedge/pack_v39/KEDGE_round11_run_sheet.pdf page 11 | One is wrong? Count the dimples first: one = left, two = right. |
 | `ds1` | Question: Did it stop because it reached its end? | firmware/dart/README.md:109 | A motor driven into an end stop stops on stall. |
 |  |  | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:238 | Swing both arms down until they stop (about 50 degrees) |
 | `ds1y` | Answer: This is normal | firmware/dart/README.md:109 | A motor driven into an end stop stops on stall. |
@@ -1861,7 +1862,7 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `rp_tip2` | Answer: Print that one again | docs/next_version/faster_print/print_these_next/00_READ_THIS_FIRST.pdf page 3 | Broken in the thread? Print |
 |  |  | docs/next_version/faster_print/print_these_next/00_READ_THIS_FIRST.pdf page 3 | One piece of 01a takes 1 h to 1 h |
 | `e2_co` | Answer: Count it. Four times on each side | docs/build/dart_one_evening/SECOND_EVENING.pdf page 1 | never catches |
-|  |  | docs/build/dart_one_evening/SECOND_EVENING.pdf page 1 | important ones first. Tired after number 5? Stop there and send it. A bad answer is a good one: it costs a line in the drawing |
+|  |  | docs/build/dart_one_evening/SECOND_EVENING.pdf page 1 | Tired after number 5? Stop there and send |
 | `e2_hx` | Answer: Write falls out. The hole gets smaller in the drawing | docs/build/dart_one_evening/SECOND_EVENING.pdf page 1 | falls out by itself |
 |  |  | docs/build/dart_one_evening/SECOND_EVENING.pdf page 1 | firm thumb push |
 | `e2_cv` | Answer: Write how it felt. Take nothing apart for it | docs/build/dart_one_evening/SECOND_EVENING.pdf page 1 | not take the dart apart for this. |

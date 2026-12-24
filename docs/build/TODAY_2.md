@@ -32,7 +32,7 @@ PLA. **Stop only when it is more than a quarter off,** then send a photo. (Roll 
 
 ![The finished winch lifts a bottle. That is the goal](today/winch_test.jpg)
 
-Let the plate get cold. Open `BOOK_1_launcher_by_hand` at page 4: clean, check, build, test. You turn a crank and the drum turns along. Turn back, and the drum is free.
+Let the plate get cold. Take the sheet `The_winch_evening`: clean, build, try, first pull. You turn a crank and the drum turns along. Turn back, and the drum is free.
 
 ### Done?
 

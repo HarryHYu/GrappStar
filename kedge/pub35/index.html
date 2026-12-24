@@ -175,7 +175,9 @@ function resize(){const w=innerWidth,h=innerHeight;if(canvas.width!==Math.floor(
 function loop(){resize();place();renderer.render(scene,cam);requestAnimationFrame(loop);}loop();
 // deployment animation
 let anim=null;
-function spinAll(on,dt){for(const q of parts){if(!q.spin)continue;const isFoot=q.p.name==='foot_auger';const run=isFoot?on.foot:on.drill;if(run)q.spin.rotation[q.spinAxis]+=(q.p.name.includes('_R_')?-1:1)*dt*9;}}
+function spinAll(on,dt){for(const q of parts){if(!q.spin)continue;const isFoot=q.p.name==='foot_auger';const run=isFoot?on.foot:on.drill;
+  // a right-hand thread goes in clockwise seen towards its tip, a left-hand one the other way. Tips: drills at +x, foot drill at -z. The hand stands in the part's note (since dart 35 the left drill is the left-hand one)
+  if(run)q.spin.rotation[q.spinAxis]+=(/left-hand/.test(q.p.note)?-1:1)*(isFoot?-1:1)*dt*9;}}
 function frame(t0){const T=(performance.now()-t0)/1000;const K=P.KICK_DEG,D=P.DEPLOY_DEG;let k,d,on={foot:false,drill:false},ph;
   if(J.parts.some(p=>p.joint==='leg')){if(T<4){k=K*(T/4);d=0;ph='righting leg swinging out over the nose (this is what flips it upright)';}else if(T<8){k=K*(1-(T-4)/4);d=0;ph='righting leg folding back flush into the groove';}else if(T<12){k=0;d=D*((T-8)/4);on.drill=true;ph=P.POD_DIR===1?'pods swinging down and back, drills spinning and cutting in':'pods swinging down at the tail, drills spinning and cutting in';}else if(T<13.5){k=0;d=D;on.drill=true;ph='drills finishing, pods on their hard stops';}else{k=0;d=D;ph=P.TIE?'anchored: the tow pulls the pods onto their stops':'anchored: the tow on the eye lugs holds the pods on their stops';}
   $('#kick').value=k;$('#dep').value=d;pose();spinAll(on,1/60);$('#phase').textContent=ph;if(T<14)anim=requestAnimationFrame(()=>frame(t0));else anim=null;return;}

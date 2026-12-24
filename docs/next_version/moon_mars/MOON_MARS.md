@@ -4,7 +4,7 @@
 
 ## The answer first
 
-- **The present dart: no.** On the Moon it would hold about 5 N (2 to 6 N). A 20 kg rover on a soft slope needs 20 to 32 N.
+- **The present dart: no.** On the Moon it would hold about 5 N (2 to 6 N). A 20 kg rover needs 20 N on a soft slope with wheels that turn slowly, and about 32 N dug in to the hubs with wheels that do not turn.
 - **The idea behind it, a line and a winch: yes, for small rovers.** The rover gets lighter with gravity. The part of the soil's strength that comes from sticking together (cohesion) does not. So an anchor of the same size helps a heavier rover there than in dry sand on Earth.
 - **The right shape is a plough or a deep screw, not two short drills.** A 500 g plough could hold about 90 N on the Moon if it digs as deep as in beach sand, but only 19 to 24 N if it stops half way, and 8 to 12 N on a soft spot. **Nobody knows which.** That is the question worth testing.
 - **It is not a new idea.** A university and a NASA centre built a launcher with a plough and tested it in 2025 on simulated Moon soil. Their rover climbed 15 degrees alone and 17 degrees with the anchor [1]. A gain of 2 degrees: useful, not a miracle.
@@ -16,7 +16,7 @@
 
 | What happened | Real problem | Would an anchor have helped? |
 |---|---|---|
-| Spirit, Mars, 2009 to 2010: broke through a crust into soft sand and never got out [2] | One of six wheels was dead, a second failed later, winter took the power | **Maybe.** Sunk to the hubs, its 185 kg [3] need up to 690 N. That is a plough of 3 to 6 kg (calculated), not 0.5 kg |
+| Spirit, Mars, 2009 to 2010: broke through a crust into soft sand and never got out [2] | One of six wheels was dead, a second failed later, winter took the power | **Maybe.** Dug in to the hubs, wheels not turning, its 185 kg [3] need about 690 N (taken as its whole weight there). That is a plough of 3 to 6 kg (calculated), not 0.5 kg |
 | Opportunity, Mars, 2005: nearly five weeks in a dune, 192 m of wheel turning [4] | All six wheels dug in | **Cannot be told** ([why](../../report/WHAT_IS_IT_FOR.md)). It got out alone, by patience |
 | Opportunity, 2016, slope of 32 degrees: wheels turned for 20 m, rover moved 9 cm, third try, target given up [5] | Too steep for wheels | **The best case.** A few centimetres were missing. But the soil may be too thin for an anchor |
 | Curiosity, 2015: too much slip in three of four drives, new route [6] | Sand ripples | **No.** Driving round was cheaper, and it is a very heavy rover |
@@ -45,9 +45,11 @@
 | Plough 500 g, 20 cm deep | 150 / 150 (scaled from the measured 75) | 130 / 200 | **91 / 90** | 36 / 45 |
 | Same plough, only 10 cm deep | 25 / 27 | 33 / 60 | **19 / 24** | 8 / 12 |
 | Screw, 45 mm thread, 30 cm deep | 128 / 110 | 220 / 60 | **530 / 50** | 52 / 20 |
-| **Needed: 20 kg rover, freely rolling wheels (locked ones need more), soft 20 degree slope to sunk to the hubs** | 122 to 196 | 46 to 74 | **20 to 32** | 20 to 32 |
+| **Needed: 20 kg rover. First number: soft 20 degree slope, wheels turn slowly (0.3 of the weight, a guess). Second: dug in to the hubs on the level, wheels locked (1.0)** | 122 to 196 | 46 to 74 | **20 to 32** | 20 to 32 |
 
 ![Hold against need](img/hold.png)
+
+**What the wheels do counts most** (corrected on 24 December, before it said "freely rolling wheels" over both numbers). In dry sand on Earth others measured a locked wheel at 0.7 to 0.97 of its weight, one that turns a little too slowly at 0.27 to 0.37, one that rolls along without a motor at about 0.12 to 0.15, and one that turns faster than the line comes in needs nothing ([table](../which_way/WHEELS_MEASURED.md)). All of these stood quite shallow. For a small rover dug in to its axles with locked wheels our own newer sum says 1.3 times the weight (0.8 to 2.3, from guesses, [sources](../../report/HOW_HARD_SOURCES.md)): that would be 42 N (26 to 75) on the Moon in place of 32. Whether these shares hold on the Moon, nobody has measured. The answer does not change: the dart is far too weak, and the plough is enough only if it digs in fully.
 
 What this says:
 

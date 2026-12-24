@@ -1,0 +1,45 @@
+holds, of 100: loosened / skin, kind count / skin, strict count | middle pull against no coins, loosened
+   no coins | edge 0.4 | held                                     100 /  99 /  10 | 0.96
+   no coins | edge 0.4 | let go                                    90 / 100 /  11 | 0.85
+   no coins | all three bad | held                                 39 / 100 /   0 | 0.08
+   no coins | all three bad | let go                               18 /  86 /   1 | 0.06
+   60 g, middle of the blade | edge 0.4 | held                    100 /  99 /  84 | 1.00
+   60 g, middle of the blade | edge 0.4 | let go                  100 / 100 /  85 | 1.03
+   60 g, middle of the blade | all three bad | held                87 / 100 /  12 | 1.11
+   60 g, middle of the blade | all three bad | let go              61 / 100 /   9 | 0.84
+   120 g, middle of the blade | edge 0.4 | held                   100 /  99 / 100 | 1.01
+   120 g, middle of the blade | edge 0.4 | let go                 100 / 100 / 100 | 1.04
+   120 g, middle of the blade | all three bad | held              100 / 100 /  63 | 1.36
+   120 g, middle of the blade | all three bad | let go             86 / 100 /  56 | 1.10
+   80 g against the rear bar | edge 0.4 | held                    100 /  99 / 100 | 0.99
+   80 g against the rear bar | edge 0.4 | let go                  100 /  99 /  93 | 0.97
+   80 g against the rear bar | all three bad | held                77 / 100 /  30 | 0.98
+   80 g against the rear bar | all three bad | let go              49 /  97 /  20 | 0.15
+   120 g against the rear bar | edge 0.4 | held                   100 /  99 / 100 | 0.99
+   120 g against the rear bar | edge 0.4 | let go                 100 /  99 /  97 | 0.96
+   120 g against the rear bar | all three bad | held               86 / 100 /  71 | 1.08
+   120 g against the rear bar | all three bad | let go             65 / 100 /  46 | 0.84
+   the same, 62 left and 58 right | edge 0.4 | held               100 /  99 / 100 | 0.99
+   the same, 62 left and 58 right | edge 0.4 | let go             100 /  99 /  96 | 0.96
+   the same, 62 left and 58 right | all three bad | held           85 / 100 /  73 | 1.05
+   the same, 62 left and 58 right | all three bad | let go         70 / 100 /  51 | 0.88
+   the same, 65 left and 55 right | edge 0.4 | held               100 /  98 / 100 | 0.99
+   the same, 65 left and 55 right | edge 0.4 | let go              94 /  99 /  87 | 0.87
+   the same, 65 left and 55 right | all three bad | held           82 / 100 /  69 | 1.05
+   the same, 65 left and 55 right | all three bad | let go         55 / 100 /  39 | 0.74
+   the same, 70 left and 50 right | edge 0.4 | held               100 /  99 / 100 | 0.98
+   the same, 70 left and 50 right | edge 0.4 | let go              60 /  99 /  50 | 0.61
+   the same, 70 left and 50 right | all three bad | held           75 / 100 /  63 | 0.95
+   the same, 70 left and 50 right | all three bad | let go         25 /  96 /  19 | 0.08
+   40 g more at the nose instead | edge 0.4 | held                100 /  99 /  46 | 1.01
+   40 g more at the nose instead | edge 0.4 | let go              100 / 100 /  52 | 1.05
+   40 g more at the nose instead | all three bad | held           100 / 100 /   1 | 1.22
+   40 g more at the nose instead | all three bad | let go          78 / 100 /   2 | 0.98
+   no coins | as on the page | let go                             100 /  99 /  73 | 1.00
+   60 g, middle of the blade | as on the page | let go            100 /  99 / 100 | 1.01
+   120 g, middle of the blade | as on the page | let go           100 /  99 / 100 | 1.01
+   80 g against the rear bar | as on the page | let go             99 /  99 /  98 | 0.95
+   120 g against the rear bar | as on the page | let go            99 /  98 / 100 | 0.93
+   the same, 62 left and 58 right | as on the page | let go        99 /  98 / 100 | 0.93
+   the same, 65 left and 55 right | as on the page | let go        99 /  98 /  96 | 0.93
+   the same, 70 left and 50 right | as on the page | let go        95 /  98 /  75 | 0.84

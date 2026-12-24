@@ -414,17 +414,11 @@ def joint_map(out=None):
         s = v @ a
         r = np.linalg.norm(v - np.outer(s, a), axis=1)
         th = np.arctan2(v @ e2, v @ e1)
-        lo, hi = s.min() + 0.45 * np.ptp(s), s.min() + 0.75 * np.ptp(s)       # flight zone (v34 D_HOLD 45..79 of 101)
-        band = (s > lo) & (s < hi)
-        m = band & (r > 0.85 * r[band].max())
-        bins = np.linspace(lo, hi, 40)
-        pts = []
-        for b0, b1 in zip(bins[:-1], bins[1:]):
-            k = m & (s >= b0) & (s < b1)
-            if k.sum() > 3:
-                pts.append((0.5 * (b0 + b1), np.angle(np.mean(np.exp(1j * th[k])))))
-        pts = np.array(pts)
-        slope = np.polyfit(pts[:, 0], np.unwrap(pts[:, 1]), 1)[0]
+        band = (s > s.min() + 0.45 * np.ptp(s)) & (s < s.min() + 0.75 * np.ptp(s))       # flight zone (v34 D_HOLD 45..79 of 101)
+        m = band & (r > 0.95 * np.percentile(r[band], 98))                  # the crest of the thread: it must lie on ONE screw line, right-hand (+1) or left-hand (-1)
+        fit, slope = max((abs(np.exp(1j * (th[m] - h * 2 * np.pi * s[m] / p)).mean()), h) for h in (1, -1) for p in np.arange(8.0, 20.01, 0.25))
+        if fit < 0.8:            # until 24 December 2026 a fit through means of angles stood here: it read out37 the wrong way round and gave both drills of out39 the same hand
+            raise ValueError(f"{out}: the hand of the thread of drill {side} cannot be read (fit {fit:.2f})")
         a = np.where(np.abs(a) < 0.02, 0.0, a)
         a = a / np.linalg.norm(a)
         aug[side] = dict(axis=[round(float(x), 6) for x in a], drill_in_sign=1.0 if slope > 0 else -1.0)

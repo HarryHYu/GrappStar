@@ -84,7 +84,7 @@ def words():
                [f"First: `base/print_sets/ready/{PLATE_A}.3mf`, about {tg(ra)}. Then `{PLATE_B}.3mf`, about {tg(rb)}. **Open as project**, change nothing, slice.",
                 "PLA. **Stop only when it is more than a quarter off,** then send a photo. (Roll says Bambu PLA Basic? Choose that: up to a third less time.) Is there 100 g more than that on the roll? Print.", f"**{RULE}**"]),
               ("The day after: the winch in your hand", ("winch_test.jpg", "The finished winch lifts a bottle. That is the goal"),
-               ["Let the plate get cold. Open `BOOK_1_launcher_by_hand` at page 4: clean, check, build, test. You turn a crank and the drum turns along. Turn back, and the drum is free."])],
+               ["Let the plate get cold. Take the sheet `The_winch_evening`: clean, build, try, first pull. You turn a crank and the drum turns along. Turn back, and the drum is free."])],
         done=["Keys printed", "All three good", "Winch, both prints"],
         end=["**Then stop.** Before both hand-ins only the keys, your hands stay with the tests. Plates 2 to 7 come after the winch. No spring goes on: first the police answer in writing, and an adult is there."],
         small="Times and weights are calculated. The pictures are drawn by a computer.")

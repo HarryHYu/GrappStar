@@ -53,7 +53,7 @@ In this order. The times are guesses, nobody has done the tests yet.
 - **Nothing gets lost** when the phone locks, throws the page away, or two pages are open: every key is kept at once, half tries too, and a running clock goes on. A number that was put right on one page is not written over by the other. Tested by killing the page 60 times in a computer browser, **not on a real phone**.
 - **Send all results** on the first page: one tap, one text file for reading and for the program. Where a phone cannot send, it saves the file or copies the text.
 - The limits between "digs", "digs too little" and "slides" are guesses. They stand in `SMALL` of `analyse.py`, beside the predictions.
-- The sand test with the cart has its own page, `docs/next_version/anchor_tests/results/ENTER_PULLS.html`.
+- The garden pull test and the sand test with the cart have their own page, `docs/next_version/anchor_tests/results/ENTER_PULLS.html`.
 
 ## The predictions, fixed before the first pull
 

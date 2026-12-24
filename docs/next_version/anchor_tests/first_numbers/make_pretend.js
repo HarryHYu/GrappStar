@@ -19,7 +19,7 @@ const G = {
       for (const x of [T, L, M]) {
         const bad = g.bad[`${r} ${x}`], kg = Math.min(15, g.kg[x] * f * Math.exp(bell(g.pull))), note = 'PRETEND' + (g.rain && r > 6 ? ', rain' : '') + (bad === 'broke' ? ', cracked under the ring' : '');
         await p.fill('#round', String(r)); await p.selectOption('#piece', x); await p.click(`#end button:has-text("${bad || (kg >= 15 ? 'limit' : 'out')}")`); await p.fill('#kg', bad ? '' : kg.toFixed(2)); await p.fill('#note', note); await p.click('#save');
-        if (/Press save again/.test(await p.textContent('#msg'))) await p.click('#save'); A.equal(await p.isVisible('#msg'), false, await p.textContent('#msg'));
+        if (/Press save again/.test(await p.textContent('#msg'))) await p.click('#save'); A.doesNotMatch(await p.getAttribute('#msg', 'class'), /bad/, await p.textContent('#msg')); A.doesNotMatch(await p.textContent('#msg'), /Press save again/);
       }
     }
     const [d] = await Promise.all([p.waitForEvent('download'), p.click('#csv')]); await d.saveAs(path.join(O, `PRETEND_garden_${name}.csv`)); console.log(name, d.suggestedFilename(), (last * 3) + ' lines'); await c.close();

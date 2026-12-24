@@ -16,7 +16,7 @@ Two versions. **Do the short one, on two mornings. The long one is for another d
 
 > **Added on 23 December 2026, before any pull: a fourth kind of pull, wheels TURNED by a helper.** A rover drives its wheels. Freely turning ones judge it too hard: they put it on the right side of the door in only 63 of 100 cases, turned ones in 89 (our guesses).
 
-**The plan of the day** (packing list, times, who does what): [SAND_DAY_PLAN.pdf](../test_days/SAND_DAY_PLAN.pdf). This page explains the test. **One plan since 24 December:** page 2 of the wheel test (blocked and turning, 8 rounds, the same 5 kg cart) asked the same as these pulls and is gone. The hand winch ([WINCH_RESCUE](../winch_rescue/WINCH_RESCUE.pdf)) is part 2 of the same morning when no scoop is printed.
+**The plan of the day** (packing list, times, who does what): [SAND_DAY_PLAN.pdf](../test_days/SAND_DAY_PLAN.pdf). This page explains the test. **One plan since 24 December:** page 2 of the wheel test (blocked and turning, 8 rounds, the same 5 kg cart) asked the same as these pulls and is gone. The hand winch ([WINCH_RESCUE](../winch_rescue/WINCH_RESCUE.pdf)) comes on morning 2, after the scoop, also when no scoop is printed.
 
 **Two questions, in loose dry sand:**
 1. **How much easier does a stuck 5 kg cart come out when its wheels can turn?** This is the most useful question of the morning.
@@ -24,7 +24,7 @@ Two versions. **Do the short one, on two mornings. The long one is for another d
 
 > **Corrected on 24 December, before any pull.** The first version said that the cart needs 3.1 / 4.1 / 6.6 kg (wheels of 5 / 10 / 15 cm). **Withdrawn:** it rested on one car pulled out with a jerk. A laboratory dragged one locked wheel through dry sand and needed 0.84 to 0.97 times its weight [measured, paper](https://link.springer.com/article/10.1186/s40648-020-00183-0). So a cart with locked wheels needs more than I said, and it must be dragged further than 5 cm.
 
-**Print one piece:** `../one_scoop/middle_scoop_PLA.3mf`, 4.4 hours, **119 g**, about 140 g with coins. File both front edges thin from the lower side. Tape on 10 g of coins near the nose and 5 g on each side of the line end. **Does Bambu Studio say about 71 g? Then it is the old file. Do not print it:** its arm breaks when the cord pulls from the side (calculated by its team). The strong one is the file in that folder now. The `quick_scoop` (27 g) is only for the drop test, not for this.
+**Print one piece:** `../one_scoop/middle_scoop_PLA.3mf`, 4.4 hours, **119 g**, about 140 g with coins. File both front edges and the 10 mm wide tip thin, from below, to 0.3 mm: as thin as three sheets of paper. Take off only blobs from the middle rib, do not make it thinner: it carries the nose. Tape on 10 g of coins near the nose and 5 g on each side of the line end. **Does Bambu Studio say about 71 g? Then it is the old file. Do not print it:** its arm breaks when the cord pulls from the side (calculated by its team). The strong one is the file in that folder now. The `quick_scoop` (27 g) is only for the drop test, not for this.
 
 **The cart comes from the house:**
 
@@ -53,6 +53,8 @@ Two versions. **Do the short one, on two mornings. The long one is for another d
 - **We expect** with the printed cart: free wheels need a bit more than half (locked divided by free 1.8). The scoop about ties with locked wheels (1.1) and wins with free wheels (2.0).
 
 **On the sand:** the place, safety and care rules are the ones of the long version (sections 2 and 4). In short: ask the owner, look for glass, an adult is there, glasses on, nobody in line with the cord.
+
+**Small towel over the middle of the cord, in every pull of both mornings.** It slows the cord if something lets go.
 
 1. Hang 2 litres of water on the scale: about 2.0 kg. **The number must fall again when you lift the water a little.** It stays? That is the hold function: switch it off, or you cannot read the pull at the end. Lay the scale flat and set it to zero. Loosen a lane 20 cm deep, smooth it.
 2. Draw the order of the three from a cup, new for each round.
@@ -91,7 +93,7 @@ Two versions. **Do the short one, on two mornings. The long one is for another d
 - Not the same as the mark "slow": that is a *turned* pull that went wrong.
 
 **What the numbers decide** (highest pulls, divided round by round):
-- **Locked divided by free:** over 1 in all 5 rounds and 2 or more in the middle one = turning wheels help as much as an anchor twice as strong. Then "let the wheels turn" becomes the first rule of every rescue. Over 1 in 2 rounds or fewer = it does not help, and we were wrong.
+- **Locked divided by free:** over 1 in all 5 rounds and 1.5 or more in the middle one = turning wheels help as much as an anchor half as strong again. Then "let the wheels turn" becomes the first rule of every rescue. 2 or more: as much as one twice as strong. (The mark was 2 until 24 December, before any pull. Our own guess is 1.8, and five rounds would have called that a yes in only 25 of 100 mornings, now in 57.) Over 1 in 2 rounds or fewer = it does not help, and we were wrong.
 - **Scoop divided by locked, both on morning 2:** yes = over 1 in all 5 and 1.5 or more in the middle one. No = over 1 in 2 or fewer. In between: just about.
 - **Half speed divided by turned** (both up to 4 cm, corrected for the hands): over 1 in all 5 and 1.5 or more in the middle one = the wheels must run faster than the line comes in. Over 1 in 2 or fewer = it does not matter. We expect 1.8, and with that five rounds say a clear yes in only 5 to 8 of 10 cases.
 - **End value of the locked cart under 0.7 times its weight** (3.5 kg): then the laboratory number does not fit your sand.
@@ -99,6 +101,8 @@ Two versions. **Do the short one, on two mornings. The long one is for another d
 **Free is not the same as driven.** A rover turns its wheels with motors. That should help more than free wheels if they turn slowly, and it can dig the rover deeper if they spin. That is why the wheels are also turned by hand here, but only for the first 4 cm.
 
 **Time, guessed again on 24 December:** morning 1: 45 minutes to look for glass, check the scale and practise, 7 for each of 20 pulls, 10 for a break, 20 to tidy up: about 3 and a half hours. The first version said 50 minutes for 15 pulls. That forgot the digging: about 60 to 90 litres of sand are loosened for every pull.
+
+**What a good scoop on morning 2 means.** A yes counts for this scoop laid out by hand. For the lighter one (104 g) that would be thrown it is a good sign, not a proof: right in 83 to 96 of 100 by three sums, and throwing and landing are not in them. So the 104 g scoop is the next test, and only if morning 2 says yes. Why: [scoop_checked](../scoop_checked/README.md).
 
 **What is lost against the long version:** you learn nothing about firm sand beside the trap, nothing about lighter or heavier carts, and you have no second anchor to compare with.
 

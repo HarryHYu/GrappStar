@@ -32,11 +32,11 @@ def plan():
     a.add_patch(Circle((1600, y), 28, fc="#7a5a34", ec="k", zorder=5))
     T = lambda x, q, t, **k: a.text(x, q, t, fontsize=k.pop("fs", 15), ha=k.pop("ha", "center"), va="center", zorder=9, **k)
     T(1115, y - 110, "scale on a lid"); T(1640, y - 110, "stick"); T(620, y - 70, "line")
-    for x, q, t, c in ((-130, 560, "A", "#2a6fb0"), (1050, 720, "B", "#2f8f4e"), (-560, 800, "adult", "#777777")):
+    for x, q, t, c in ((-130, 560, "A", "#2a6fb0"), (1050, 720, "B", "#2f8f4e")):
         a.add_patch(Ellipse((x, q), 330, 230, fc=c, ec="k", zorder=6)); T(x, q, t, fs=19 if len(t) == 1 else 15, color="w", weight="bold")
-    a.plot([-190, -118], [450, 160], color="#2a6fb0", lw=6, zorder=6); a.plot([-60, 60], [450, 60], color="#2a6fb0", lw=6, zorder=6)
-    T(-300, 370, "right hand:\ncrank", ha="right"); T(110, 400, "left hand: presses\nthe front sand bag", ha="left")
-    T(1240, 720, "reads the scale aloud,\n70 cm beside the line", ha="left")
+    a.plot([-190, -118], [450, 160], color="#2a6fb0", lw=6, zorder=6); a.plot([-40, 100], [450, 70], color="#2a6fb0", lw=6, zorder=6)
+    T(-300, 370, "right hand:\ncrank", ha="right"); T(110, 400, "left hand: front left\ncorner of the deck", ha="left")
+    T(1240, 720, "the adult: reads the scale aloud,\n70 cm beside the line", ha="left")
     a.annotate("", (150, 700), (860, 760), arrowprops=dict(arrowstyle="-|>", lw=2.5, color="#2f8f4e", connectionstyle="arc3,rad=0.12", mutation_scale=22)); T(500, 890, "only for a pause: B brings the pencil", fs=14)
     T(2150, 0, "NOBODY HERE", weight="bold", color=RED, fs=18); T(-700, 0, "NOBODY\nHERE", weight="bold", color=RED, fs=18)
     T(850, -420, "nobody on this side, nobody steps over the line", color=RED)
@@ -49,7 +49,7 @@ def plan():
 def in_sand():
     P, y, z = S._P(), -W.SHIFT, -35.0                              # sand's surface 25 above the wheels' foot; the deck's top is 60. At the axles (47.5) the crank would dip 20 mm into it
     sand = prim.box(-230, 560, -210, 230, -110, z) - prim.box(-20, 520, 122, 180, z - 25, z + 1)                     # hollow for the knuckles
-    ms = W.cart() + W.winch(P, 354.0) + [("sand", sand, "#d9c391"), ("back", prim.box(-114, -73, -80, 80, 0.2, 95), "#8fc4ea"), ("front", prim.box(48, 112, -84, -4, 0.2, 80), "#8fc4ea"),
+    ms = W.cart() + W.winch(P, 354.0) + [("sand", sand, "#d9c391"), ("back", prim.box(-114, -73, -80, 80, 0.2, 95), "#8fc4ea"), ("front", prim.box(48, 112, -84, -4, 0.2, 80), "#8fc4ea"), ("top", prim.box(-114, -73, -80, 80, 95.6, 150), "#8fc4ea"),
                                          ("line", prim.union(W.line(P, r_line=1.4, far=480.0)), RED), ("lid", prim.box(415, 540, y - 55, y + 55, z + 0.1, z + 3), "#5f7f5f"), ("scale", prim.box(425, 530, y - 30, y + 30, z + 3, z + 22), "#eeeeee")]
     v = K.view(IMG("in_sand.jpg"), (130, 20, 0), 1500, 52, 27, w=1400, h=720, fov=19)
     K.shots(ms, [v])

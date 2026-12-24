@@ -84,7 +84,7 @@ The rule comes from `docs/next_version/who_gets_stuck/own_wheels/OWN_WHEELS.md` 
 - By that paper it helps only in a shallow hole: a few millimetres deeper than the normal track.
 - **Can the webcam see such a small way? Yes, in clean made-up clips** (34 tries each, on photos of real ground): 0 cm was read as 0.0, 2 cm as 1.9 to 2.1, 4 cm as 3.8 to 4.2. It compares still pictures before and after the push, so dust and shaking during the push don't matter. A camera height that is wrong by 20 % makes the way wrong by 20 %.
 - It works only with **pretended motors**. With real ones it asks a person before the first push: way behind free, belly off the sand, wheels less than half under? The webcam sees none of that.
-- See it on a table: `python3 start.py rescue`. Push the camera: MOVING. Shake it on the spot: DIGGING IN, MOTORS OFF. Pull it slowly back: FREE. Don't: GIVE UP.
+- See it on a table: `python3 ~/GrappStar/jetson_smart/start.py rescue`. Push the camera: MOVING. Shake it on the spot: DIGGING IN, MOTORS OFF. Pull it slowly back: FREE. Don't: GIVE UP.
 
 ## 5. Do it again
 

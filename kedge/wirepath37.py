@@ -60,7 +60,7 @@ OD = {"22 AWG": 1.7, "24 AWG": 1.6, "26 AWG": 1.3, "28 AWG": 1.2}
 SQ, H = 0.10, float(os.environ.get("WP_H", "0.25"))                                              # (round 7: 0.25; the 0.35 grid lost a wire's width beside the MP1584)
 ZW, ZC = 13.3, 15.3                                                                                 # no wire's middle higher than this over the decks (the boards end at 12.7 to 13.7)
 ORG = np.array([15.0, -14.0, -21.0]); NG = np.ceil(np.array([145.6, 28.35, 42.35]) / H).astype(np.int64)          # x 15..160.3, |y| <= 14, z -21..21
-SKIP = {"screws", "ballast", "tow_line", "antenna"}                                       # (the VTX antenna's cable is flexible: it goes last)
+SKIP = {"screws", "ballast", "tow_line", "antenna", "camera_dummy"}                                       # (the VTX antenna's cable is flexible: it goes last)
 
 # the boards are whole boxes in the CAD (safe for the fit checks). For the wires the real shape counts: free above the rows of pads and
 # between the plugs (measurements.pdf photos: pads along both long edges, the white plugs at the two ends of INA219 and BNO085, the

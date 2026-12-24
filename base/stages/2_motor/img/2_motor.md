@@ -1,5 +1,7 @@
 # Stage 2: the motor
 
+The folder base/print_sets has the same launcher in the fewest files. **To build it, follow base/print_sets** (BOOK_1 first). This sheet is for testing one piece at a time, or for printing one part again.
+
 This stage joins your wiper motor to the printed parts through the white wheel, and measures how strong the motor is. No springs and no launcher yet. The printed cover takes the place of the steel cover. Under it a disc sits on the white wheel and turns with it; a loose ring passes the turning on to the shaft, so nothing jams when the wheel does not sit exactly in the middle.
 
 ![All the parts in the order they go on. The numbers are used in the steps; the letters below only show where each part lies on its plate.](explode.jpg "128 mm")
@@ -32,18 +34,18 @@ Print 2a to 2d in PLA first. If everything fits and the test is passed, print 2e
 - The small screws that held the steel cover.
 - Pieces of plain PLA filament (1.75 mm), cut 40 mm long.
 - A wooden board about 40 x 20 cm (a shelf, a chopping board) and 4 wood screws 3 mm thick; or two screw clamps that hold the foot of the plate on the edge of a table.
-- A kitchen scale, some books, sticky tape, the 12 V battery with its fuse, vaseline or the old grease.
-- Tools: soldering iron, the key or screwdriver for the M3 screws, a screwdriver for the wood screws, side cutters; perhaps a drill with a 2.5 mm bit.
+- A kitchen scale, some books, sticky tape, the 12 V battery and its wire with the 20 A fuse, vaseline or the old grease.
+- Tools: soldering iron, the key or screwdriver for the M3 screws, a screwdriver for the wood screws, side cutters; perhaps a drill with a 2.5 mm bit, and then safety glasses.
 
-> **Safety.** This motor does not stop for a finger. While the battery is connected nobody touches the shaft, the arm or the wheel, sleeves and hair tied back. Connect the battery last and take it off before you touch anything. Always through the fuse.
+> **Safety.** This motor does not stop for a finger. While the battery is connected nobody touches the shaft, the arm or the wheel, sleeves and hair tied back. Connect the battery last and take it off before you touch anything. Always through the fuse. **How to join the wires:** battery out. Twist 2 cm of bare wire of the battery wire (the one with the 20 A fuse) and of the motor together, tape round each joint by itself, and over every bare end that stays free. No thin clip leads: this motor can take over 10 A, they get hot. The yellow battery plug is the switch: battery out before any hand goes near. One person holds it and does nothing else.
 
 ## Put it together
 
 1. **Check sheet first.** Lay the thin sheet on the open gearbox, the word UP on top, its small notch at the long can. All screw holes must line up. Look from straight above: the white wheel shows in the big hole with the same narrow gap all round (about 1 mm). If not, stop and send a photo from straight above.
-2. Melt the 3 inserts into the front face of the new cover (1), the face without the big round hollow. Iron at about 220 C for PLA, 280 C for PPA-CF. They sit flush with the face.
+2. Melt the 3 inserts into the front face of the new cover (1), the face without the big round hollow. Iron at about 220 °C for PLA, 280 °C for PPA-CF. They sit flush with the face. **The iron burns:** hold only its handle, put it back in its stand each time, open a window.
 3. Grease the teeth of the white wheel and the worm again.
 4. Put the drive disc (2) on the white wheel. The pin in the middle of the wheel goes into the middle hole, the second pin of the wheel goes into the slot beside it. The disc must lie flat on the wheel.
-5. If the second pin is loose, or if you want to be sure: push the drill guide into one of the four screw holes of the disc and drill with a 2.5 mm drill through it into the white wheel. Tape round the drill 20 mm from its tip: stop when the tape touches the guide, the hole in the wheel is then 6 mm deep. Screw in an M3 x 8. Do the other three the same way. Clean out all the chips.
+5. If the second pin is loose, or if you want to be sure: **safety glasses on**, push the drill guide into one of the four screw holes of the disc and drill with a 2.5 mm drill through it into the white wheel. Tape round the drill 20 mm from its tip: stop when the tape touches the guide, the hole in the wheel is then 6 mm deep. Screw in an M3 x 8. Do the other three the same way. Clean out all the chips.
 6. Lay the loose ring (3) on the disc: the two blocks of the disc go into its two slots. Then the shaft (4), its two slots over the two blocks of the ring. A little vaseline on all the faces that slide.
 7. Slide the new cover over the shaft down onto the gearbox. It must lie on the gearbox's edge all round without being pressed. If it stands off, something under it is too high: stop and send a photo. Then put the old cover screws back, a little at a time, all round. The holes are deep, no finger gets in there: stick each screw on the tool with a dab of vaseline.
 8. You cannot turn the shaft by hand now: the motor's gearbox holds it, and that is right. But it must still wobble a little, and move up and down when you pull and push it: between 0.3 and 1 mm. More: take the cover off and put a thin ring on the shaft (0.4 or 0.8 mm). Nothing moves: do not switch on, loosen the screws and write it down, the cover then has to be thicker.

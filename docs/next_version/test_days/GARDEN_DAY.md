@@ -8,7 +8,7 @@
 - [ ] **Cables and pipes, some days before:** an adult gets the plans (byda.com.au) and shows the place, 1 m away from every likely line.
 - [ ] **Water the ground** if it is dry: 10 litres a square metre, so 9 watering cans for 3 x 3 m.
 - [ ] **Throw the die** once for each round: 1 = thick, long, middle; 2 = thick, middle, long; 3 = long, thick, middle; 4 = long, middle, thick; 5 = middle, thick, long; 6 = middle, long, thick. Write the order on the form.
-- [ ] **Charge** both phones and the power bank. 5 GB free. New battery in the luggage scale?
+- [ ] **Charge** both phones and the power bank. 5 GB free. New battery in the luggage scale? Nothing printed and nothing with a battery stays in a closed car.
 - [ ] **Try the scale:** hang up a bottle, then lift it a little. The number must fall again. It stays? Switch the hold function off.
 - [ ] **Make the cord** (picture): 2 m, a loop in each end. Tape a ruler on the board.
 

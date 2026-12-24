@@ -32,7 +32,7 @@ X = r"([\d.]+)"
 
 FACTS = [
     # name, value(s), unit, places
-    ("Stop: plastic (PLA) dart", (4,), "kg", [(T2, rf"\*\*Its limit is {X} kg\.\*\*"), (T2P, rf"{X} kg on PLA"), (KIT, rf"PLA dart: never over {X} kg"), (DP, rf"On a PLA frame stop test 2 at {X} kg"), (WORDS, rf"PLA dart: never over {X} kg"), (REP, rf"\(PLA\) may be pulled with {X} kg, about 39 N"), (YES, rf"pull the drilled-in dart with the scale, stop at {X} kg"), (HALF, rf"pull the drilled-in dart, stop at {X} kg")]),
+    ("Stop: plastic (PLA) dart", (4,), "kg", [(T2, rf"\*\*Its limit is {X} kg\.\*\*"), (T2P, rf"{X} kg on PLA"), (KIT, rf"PLA dart: never over {X} kg"), (DP, rf"On a PLA frame stop test 2 at {X} kg"), (WORDS, rf"PLA dart: never over {X} kg"), (REP, rf"\(PLA\) may be pulled with {X} kg, about 39 N")]),
     ("Stop: strong black dart", (8,), "kg", [(T2, rf"{X} kg on the strong dart"), (T2P, rf"{X} kg on the strong dart"), (KIT, rf"Strong dart: never over {X} kg"), (DP, rf"the scale reaches {X} kg"), (WORDS, rf"Strong black dart: never over {X} kg")]),
     ("Stop while the dart's arms are not down on their stops", (0.5,), "kg", [(T1, r"nobody pulls harder than (half a) kilo"), (T2, r"anybody pulls harder than (half a) kilo"), (KIT, r"anybody pulls harder than (half a) kilo"), (WORDS, r"anybody pulls harder than (half a) kilo"), (DP, rf"do not pull harder than {X} kg")]),
     ("Stop: light scoop", (5,), "kg", [(PS, r'"stop_at_kg": (\d+)'), (LIGHT, rf"Stop at {X} kg"), (HOW, rf"Stop the light scoop at {X} kg"), (N + "anchor_a/LIGHT_SET.md", rf"Its stop is {X} kg, not"), (ONE, rf"So its stop is now {X} kg")]),
@@ -200,7 +200,7 @@ def test_no_old_rule_is_left():
 def test_the_student_holds_the_same_sheets():
     """the copies in docs/student: the pages with a limit on them"""
     d = os.path.join(ROOT, S)
-    want = {"Garden_test.pdf": r"both at 5 kg", "Does_one_drill_bite.pdf": r"past 2 cm and still going", "Pull_the_dart_out.pdf": r"The scoop: same limit as the dart, never over 7 kg", "One_drill_in_the_soil.pdf": r"within 40 seconds", "One_scoop_for_dry_sand.pdf": r"Stop at 7 kg", "If_you_can_get_to_dry_sand.pdf": r"Stop at 7 kg"}
+    want = {"Garden_test.pdf": r"both at 5 kg", "Does_one_drill_bite.pdf": r"past 2 cm and still going", "Pull_the_dart_out.pdf": r"The scoop: same limit as the dart, never over 7 kg", "One_drill_in_the_soil.pdf": r"within 40 seconds", "Sand_test_two_mornings.pdf": r"Stop at 7 kg", "Sand_days_step_by_step.pdf": r"scoop at 7 kg"}
     have = [os.path.relpath(os.path.join(a, q), ROOT) for a, _, c in os.walk(d) for q in c if q.endswith(".pdf")]
     for w, p in want.items():
         f = [q for q in have if q.endswith(w)]

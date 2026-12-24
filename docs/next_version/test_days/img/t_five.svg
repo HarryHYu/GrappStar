@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 420" font-family="Liberation Sans, Arial, sans-serif" font-size="21" font-weight="bold">
+<rect width="620" height="420" fill="#6b6259"/><rect x="20" y="16" width="580" height="388" fill="#fff" stroke="#000" stroke-width="2"/>
+<g stroke="#000" stroke-width="2"><circle cx="110" cy="100" r="62" fill="#b9c0c8"/><circle cx="110" cy="100" r="48" fill="#dfe3e7"/><circle cx="110" cy="100" r="27" fill="#fff"/><rect x="104" y="33" width="12" height="12" fill="#fff"/><rect x="105" y="124" width="10" height="9" fill="#fff"/></g>
+<text x="110" y="190" text-anchor="middle">steel ring</text>
+<g stroke="#000" stroke-width="2" fill="#b9c0c8"><rect x="236" y="60" width="16" height="20"/><rect x="240" y="80" width="8" height="42"/><circle cx="296" cy="92" r="13"/><circle cx="296" cy="92" r="6" fill="#fff"/></g>
+<text x="268" y="152" text-anchor="middle">2 screws</text><text x="268" y="175" text-anchor="middle" font-size="16" font-weight="normal"></text>
+<g stroke="#000" stroke-width="2" fill="#d9a93a"><rect x="430" y="80" width="24" height="24"/><circle cx="500" cy="92" r="13"/><circle cx="500" cy="92" r="7" fill="#fff"/></g>
+<path d="M437 80V104M443 80V104M449 80V104" stroke="#7a5a10"/><text x="468" y="152" text-anchor="middle">2 brass rings</text><text x="468" y="175" text-anchor="middle" font-size="16" font-weight="normal"></text>
+<g stroke="#000" stroke-width="2"><rect x="60" y="222" width="180" height="66" fill="#2b2b2b"/><rect x="76" y="237" width="46" height="36" fill="#c8ccd0"/><rect x="232" y="230" width="16" height="16" fill="#c8ccd0"/><rect x="232" y="262" width="16" height="16" fill="#c8ccd0"/></g>
+<text x="150" y="314" text-anchor="middle">small computer board</text>
+<g stroke="#000" stroke-width="2"><rect x="390" y="206" width="104" height="104" fill="#1c5a8a"/><rect x="408" y="222" width="52" height="66" fill="#b9c0c8"/><circle cx="400" cy="216" r="4" fill="#fff"/><circle cx="484" cy="216" r="4" fill="#fff"/><circle cx="400" cy="300" r="4" fill="#fff"/><circle cx="484" cy="300" r="4" fill="#fff"/></g>
+<text x="506" y="250">motor</text><text x="524" y="274">driver</text>
+<rect x="60" y="342" width="500" height="44" fill="#f4e6b5" stroke="#000" stroke-width="2"/><path d="M80 342v18M120 342v18M160 342v18M200 342v18M240 342v18M280 342v18M320 342v18M360 342v18M400 342v18M440 342v18M480 342v18M520 342v18M540 342v18" stroke="#000" stroke-width="2"/><text x="310" y="380" text-anchor="middle" font-size="18">ruler</text>
+</svg>

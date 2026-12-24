@@ -37,6 +37,7 @@ States: *idea* = text and sums. *Drawn* = the shape exists. *Printable* = a prin
 | After how many turns can a rover not back out any more? | [POINT_OF_NO_RETURN](who_gets_stuck/point_of_no_return/POINT_OF_NO_RETURN.md), sheet [TURN_TEST](who_gets_stuck/point_of_no_return/TURN_TEST.pdf) | needs a cart and dry sand | nothing yet |
 | Can a rover get out with its own wheels? | [OWN_WHEELS](who_gets_stuck/own_wheels/OWN_WHEELS.md) | sums, and a 30 minute test | nothing yet |
 | Can the scoop be laid by hand before a crossing? | [USE_THE_SCOOP](use_the_scoop/USE_THE_SCOOP.md) | calculated | nothing yet |
+| Only ten minutes today? | [TEN_MINUTES](test_days/TEN_MINUTES.pdf), six small things, why these: [README](test_days/TEN_MINUTES_README.md) | ready, not tried | **do one, any day** |
 | How does the sand day run, minute by minute? | [SAND_DAY_PLAN](test_days/SAND_DAY_PLAN.md), one plan for the sand test **and** the [hand winch](winch_rescue/WINCH_RESCUE.pdf). What went wrong when both days were played through: [REHEARSAL](test_days/REHEARSAL.md) | ready | read before the sand day |
 | How much easier does a rover come out when its wheels turn? | [WHEEL_TEST](wheel_test/WHEEL_TEST.md), small, on the table. Its plate also holds the pieces of the salt test: 3.2 h for both | printable | nothing yet |
 | No toy cart at home for the sand test? | [BUILD_SHEET](test_cart/BUILD_SHEET.md), numbers in its [README](test_cart/README.md), in your hands: [HANDS](test_cart/HANDS.md) | printable, 8 h | print only if the sand day is fixed and no cart is there |

@@ -1,0 +1,26 @@
+{
+ "mm": [
+  150.0,
+  150.0,
+  50.0
+ ],
+ "closed": true,
+ "one piece": true,
+ "faces hanging in the air mm2": 0,
+ "grams if solid": 154.1,
+ "one wheel, 0.28 mm layers": {
+  "grams": 121.5,
+  "hours, slicer": 5.66,
+  "warnings": []
+ },
+ "calculated for 5 kg": {
+  "N m at each wheel": 0.54,
+  "rib MPa": 2.3,
+  "rim MPa": 2.5
+ },
+ "for 3 kg": {
+  "N m at each wheel": 0.33,
+  "rib MPa": 1.4,
+  "rim MPa": 1.5
+ }
+}

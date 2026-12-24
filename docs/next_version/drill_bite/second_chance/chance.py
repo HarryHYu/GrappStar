@@ -18,13 +18,14 @@ def balance(d, k, push, part=1.):
     Nc = np.minimum(9, 1.2*d["cover"][:, None]*(s[i]-x)[None, :]/(2*np.maximum(crest[:k+1], .5))[None, :]+1.)
     T = su*d["crumb"]*(a[None, :]*Nc).sum(1); return push+T-R, R, T
 def torque(d, k): x = slice(0, k+1); return (d["q"]/d["nk"]*d["rub"])*(2*np.pi*crest[x]**2*.25).sum()/1000                                     # N m
+pct = lambda o: 100*o.mean()
 def run(g, grams, motor=.13, n=N, seed=1, to=20., cuts=False, q=None, **fix):
     r = np.random.default_rng(seed); d = draw(n, r, g); d['q'] = d['q'] if q is None else (q if np.ndim(q) else np.full(n, q)); d['turn'] = r.uniform(.1, .4, n) if cuts else d['turn']; [d.__setitem__(k, np.full(n, v)) for k, v in fix.items()]; ok = ~d["stone"]; P = grams*.00981
     for t in np.arange(1., to+.01, 1.):
         k = int(round(t/.25))-1; b, _, _ = balance(d, k, P); ok &= b > 0; ok &= torque(d, k) < motor*.8
     return ok, d
 if __name__ == "__main__":
-    out = []; say = lambda t="": (print(t), out.append(t)); pct = lambda o: 100*o.mean()
+    out = []; say = lambda t="": (print(t), out.append(t));
     say("one drill, past 2 cm along the drill, in x of 100 places. 47 g = leg out, 26 g = program as it is, 87 g = leg out and 1 N of rope, 150 and 300 g = by hand")
     for g in GROUND: say(f"  {g:32s} middle {GROUND[g][0]:.2f} MPa  "+"  ".join(f"{G} g: {pct(run(g, G)[0]):3.0f}" for G in (26, 47, 87, 150, 300))+f"  | all the way in (9 cm), 47 g: {pct(run(g, 47, to=90.)[0]):.1f}")
     G0 = "ordinary, moist and dry mixed"

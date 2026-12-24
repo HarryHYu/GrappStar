@@ -1,0 +1,8 @@
+shares in % of all places
+  kg  screw thrown   laid   none | true: screw scoop
+   2    3.6   23.6   23.6   49.3 |        13.5  84.0
+   3    9.0   16.2   16.2   58.5 |        22.0  76.6
+   5   17.1    7.1    7.1   68.7 |        28.0  53.1
+  10    8.8    3.7    3.7   83.8 |        19.5  28.5
+  20    4.5    1.9    1.9   91.7 |         9.9  14.8
+3 kg: 'no machine' although screw or scoop was strong enough: 38.0 of 100 places = 65 of 100 'no machine' ends

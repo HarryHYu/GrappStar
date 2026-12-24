@@ -6,7 +6,7 @@
 
 - **The present dart: no.** On the Moon it would hold about 5 N (2 to 6 N). A 20 kg rover on a soft slope needs 20 to 32 N.
 - **The idea behind it, a line and a winch: yes, for small rovers.** The rover gets lighter with gravity. The part of the soil's strength that comes from sticking together (cohesion) does not. So an anchor of the same size helps a heavier rover there than in dry sand on Earth.
-- **The right shape is a plough or a deep screw, not two short drills.** A 500 g plough could hold about 90 N on the Moon if it digs as deep as in beach sand, but only 8 to 24 N if it stops half way. **Nobody knows which.** That is the question worth testing.
+- **The right shape is a plough or a deep screw, not two short drills.** A 500 g plough could hold about 90 N on the Moon if it digs as deep as in beach sand, but only 19 to 24 N if it stops half way, and 8 to 12 N on a soft spot. **Nobody knows which.** That is the question worth testing.
 - **It is not a new idea.** A university and a NASA centre built a launcher with a plough and tested it in 2025 on simulated Moon soil. Their rover climbed 15 degrees alone and 17 degrees with the anchor [1]. A gain of 2 degrees: useful, not a miracle.
 - **A student can test the open question on a kitchen table** with a model 6 times smaller (section 3).
 
@@ -84,9 +84,9 @@ What this says:
 
 **What a student can test**
 
-1. **The small model (my first choice).** If the soil has the same density and stickiness, a model 9.81 / 1.62 = **6 times smaller** behaves on Earth like the big one on the Moon. Forces are 37 times smaller, the mass 222 times. A 500 g plough becomes 2.3 g and 17 mm wide. It must hold about 2.2 N if it digs in fully (the dish has no firmer layer below, so 78 N on the Moon and not 90), 0.6 N if it stops half way. **The kit is ready: `table_test/`.** Its first choice of powder is fine sand made a little damp, then flour (table in `table_test/TABLE_TEST.md`; here stood crushed basalt, which has to be bought). The kit shows how to find the right one with a small column. Dry clean sand is **wrong** here, it has no stickiness. For Mars the model is 2.6 times smaller.
+1. **The small model (my first choice).** If the soil has the same density and stickiness, a model 9.81 / 1.62 = **6 times smaller** behaves on Earth like the big one on the Moon. Forces are 37 times smaller, the mass 222 times. A 500 g plough becomes 2.3 g and 17 mm wide (the printed one weighs only 0.7 g). It must hold about 2.2 N if it digs in fully (the dish has no firmer layer below, so 78 N on the Moon and not 90), 0.6 N if it stops half way. **The kit is ready: `table_test/`.** Its first choice of powder is fine sand made a little damp, then flour (table in `table_test/TABLE_TEST.md`; an older version named crushed basalt, which has to be bought). The kit shows how to find the right one with a small column. Dry clean sand is **wrong** here, it has no stickiness. For Mars the model is 2.6 times smaller.
 2. **Does it dig?** 10 pulls each in loose and in packed dust. Note depth and force. **Stop rule:** if it digs in fewer than 7 of 10 pulls, drop the thrown plough and take the screw that the rover sets first.
-3. **Cohesion or not?** The same plough in dry sand and in basalt dust.
+3. **Cohesion or not?** The same plough in dry sand and in the damp sand or flour of point 1.
 4. **Light rover:** a rig with a counterweight that takes 5/6 of the weight of a rover. Warning: it makes the rover light but not the soil, so results look too good [20].
 5. **Cold:** line, spring and motor in dry ice (minus 78 C), only with an adult, gloves and fresh air. None of these needs a vacuum.
 

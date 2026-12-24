@@ -62,7 +62,7 @@ P("Start here: all you need until ~15~ January", """
 P("Safe: read once, lies there on every test day", """
 <table class=two>
 <tr><td><b>Never alone.</b> Somebody is near. Phone with you.<td><b>Glasses on</b> when you pull, hammer, cut, clip wire, solder.
-<tr><td><b>Before anything goes into the ground:</b> the cable plans are there (byda.com.au) and an adult shows the spot, [[line]] m from every likely line. Until then nothing deeper than [[deep]] cm. Or a bucket of soil.<td><b>Pulling: nobody in line with the cord.</b> Never the cord round a hand. Your ~1~ mm line, never nylon, no elastic. No line? A cord of which ~2~ m get less than [[cordcm]] cm longer at [[cord5]] kg. Nothing behind you. Who watches: [[away]] m away.
+<tr><td><b>Before anything goes into the ground:</b> the cable plans are there (byda.com.au) and an adult shows the spot, [[line]] m from every likely line. Until then nothing deeper than [[deep]] cm. Or a bucket of soil.<td><b>Pulling: nobody in line with the cord.</b> Never the cord round a hand. Your ~1~ mm line, never nylon, no elastic. No line? A cord of which ~2~ m get less than [[cordcm]] cm longer at [[cord5]] kg. A knot, a cut or fluff in it: another one. Nothing behind you. Who watches: [[away]] m away.
 <tr><td><b>Over [[adult]] kg: an adult is there,</b> and a small towel hangs over the middle of the cord.<td><b>White plastic, a crack, a cord that frays:</b> cord slack, stop, write it on the form.
 <tr><td><b>Outside from [[am]] to [[am2]] in the morning, or after [[pm]] in the afternoon.</b> Hat, sun cream, water. [[hot]] °C or more: not today.<td><b>Points are sharp:</b> the other hand is never in front. Knife: cut away from your hand. Hammer: nobody else within reach.
 <tr><td><b>Printer: somebody is at home and awake until the print ends.</b> Over ~4~ hours: start at [[seven]] in the morning. Shorter prints: page ~1~ says how long, start them so that they end before you sleep. Smoke alarm in the room.<td><b>Soldering iron:</b> only in its stand, window open, an adult knows. Plug out at the end.
@@ -90,14 +90,14 @@ P("For a parent", """
 <h2>Today and tomorrow, about an hour</h2>
 <ol><li><b>Two competitions, Conrad and Diamond.</b> Did your child ask the Conrad organiser about the help of the AI tool? Without a yes there is no Conrad.
 <li><b>Show a spot</b> without pipes or cables. Or a bucket of soil.
-<li><b>Send a request at byda.com.au</b> today, opening the page is not enough. It needs some days, Monday ~28~ is a holiday. Before you know what lies there: the small drill [[deep]] cm deep at most, all else in a bucket, and the garden waits.
+<li><b>Send a request at byda.com.au</b> today, opening the page is not enough. It needs some days, Monday ~28~ is a holiday. Before you know what lies there: nothing deeper than [[deep]] cm, or a bucket of soil, and the garden mornings wait.
 <li><b>Read page ~2~.</b> Then the letter to the police: ask your child for it (docs/student, folder ~1~, file ~08~). You sign it. Unsure? Ask a lawyer first.</ol>
 <h2>When you are needed</h2><table class=plan><tr><th>Day<th>What<th>You
-<tr><td>Sat [[bed1]], Sun [[bed2]] Dec<td>Drill in a bed one spade deep, a thin rod in the soil<td>show the spot. No plans yet: only a bucket
+<tr><td>Sat [[bed1]], Sun [[bed2]] Dec<td>Sat: the small red screw. Sun: drill again, a thin rod in the soil<td>Sat <b>there the whole time,</b> Sun show the spot. No plans yet: the red screw waits, the rest [[deep]] cm deep at most, or a bucket
 <tr><td>Mon [[g1]], Tue [[g2]] Dec, early<td>Garden: [[pulls]] pulls a morning, up to [[big]] kg<td><b>Only when the cable plans have come. There all the time, about [[ghours]] hours each morning.</b> You work? The next free morning, also ~1~ to ~3~ January. Safety glasses on. In the evening one more person, [[evening]] minutes, reads the kilos from the films
-<tr><td>Sat [[dartday]] Jan<td>The dart is put together, with a knife and a hot iron<td>at home
+<tr><td>Sat [[dartday]], Sun ~3~ Jan<td>The dart is put together, with a knife and a hot iron<td>at home
 <tr><td>Wed [[go]] Jan, evening<td>Conrad, go or no go<td>decide with them
-<tr><td>Sun [[sandday]] Jan, early<td>Sand: a stuck cart, up to [[cartsand]] kg<td><b>there all the time, about [[shours]] hours</b>
+<tr><td>Sun [[sandday]] Jan, early<td>Sand: a stuck cart, up to [[cartsand]] kg<td><b>there all the time, about [[shours]] hours.</b> And the evening before, about ~2~ hours: the same adult
 <tr><td>On printing days<td>Printer runs, big prints from [[seven]] in the morning<td>somebody is at home and awake until it ends</table>
 <h2>Decide</h2>
 <p><b>Conrad costs US$[[usd]].</b> Six questions on [[go]] January, one bad answer means no: Is the page in order? Did the organiser say yes to the AI help (no answer = no)? Is all there, and their own work? Two real tests? Can everyone explain it? Do you pay? Diamond costs nothing. Read both sets of rules before [[before]] January, also what a parent must sign.</p>
@@ -111,7 +111,7 @@ P("Drill by hand. Two short visits: ordinary ground, dug bed", """
 <p><b>Question: does the drill pull itself in?</b> One big pointed screw of the plastic dart (<b>by hand</b>), the other as spare, kitchen scale, cardboard, ruler, luggage scale, ~1~ m of cord, phone, glasses, garden glove. All ~12~ tries plan ~1~ to ~2~ hours, the rest may wait for another day. <b>Print support on them?</b> Glasses on. First sheet Take_the_supports_off in First_week.zip, page ~1~.</p>
 <p class=f><b>First your guess, before the drill touches the ground.</b> At [[push]] g in ordinary ground, how many of ~3~ go in? <i></i> Date, time, initials: <i class=l></i></p>
 <ol><li><b>Which way?</b> Dents on the thick end: two = turn right, like a clock, one = turn left. "WRONG way round": the other way, on purpose.
-<li><b>Learn the push:</b> cardboard on the scale, scale to zero, press the point on it: [[push]] g. Then [[push3]] kg. <b>Again before every try: eyes shut, press, look.</b> (Not ~300~ g.) <b>Never more than [[handmax]] kg.</b>
+<li><b>Learn the push:</b> cardboard on the scale, scale to zero, press the point on it: [[push]] g. Then [[push3]] kg. <b>Again before every try: eyes shut, press, look.</b> <b>Never more than [[handmax]] kg.</b>
 <li>Draw lots for the next line. Fingers tired? Rest. Film each, ruler in it: shots <b>D</b> ([[push]] g), <b>E</b> ([[push3]] kg), <b>L</b> (you write).
 <li><b>One try:</b> lean the drill about [[lean]] degrees, push along it, turn slowly, always the same push, [[turns]] turns. <b>No cable plans yet: at [[deep]] cm stop, that is enough and a yes. Write [[deep]]~0~, tick "going".</b> "Flat": only about [[flat]] degrees. New spot, [[apart]] cm away (bucket: stir, same spot). Stone, wrong start, push not checked, point snapped: once more beside it (the other drill turns the other way).
 <li><b>Write mm</b> along the drill at [[turns]] turns. Tick "going" if still going, or all the way in ([[full]] cm).

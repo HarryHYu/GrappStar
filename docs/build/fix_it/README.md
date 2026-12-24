@@ -11,7 +11,7 @@ Open **`fix_it.html`** in the browser of the phone. One file, works without inte
 | `test_tree.js` | `node test_tree.js` walks every way: no dead ends, no circles, pictures there, a red page before every danger |
 | `test_page.js` | `node test_page.js 360` presses every button in a phone sized browser |
 | `find_words.py` | other words for the faults ("thing snapped"), for the search box |
-| `search_cases.json`, `test_search.js` | `node test_search.js --list`: 100 sentences as somebody would type them, is a right page among the first three hits? `fresh` was written by somebody who had not seen our words: 34 of 40 before the repair |
+| `search_cases.json`, `test_search.js` | `node test_search.js --list`: 100 sentences as somebody would type them, is a right page among the first three hits? `fresh`, `fresh2`, `fresh3` were written by helpers who had not seen our words. Right before the repair: 34 of 40, 13 of 24 (then came the groups of equal words), 33 of 40 |
 | `SOURCES.md` | file and line for every answer, and which words are our own |
 | `NO_ANSWER.md` | faults without an answer in our papers |
 | `shots/` | sixteen photos of the page |

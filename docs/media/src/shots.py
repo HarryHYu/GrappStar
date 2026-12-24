@@ -10,7 +10,7 @@ from mission import DATA
 NEAR = 1105.0                                                   # mm: the launcher stands this much nearer than in the mission data (range 4.83 m with the newest springs, base/out/d51/physics)
 GZ = -173.0                                                     # the ground in the base's frame (mm)
 SHOTS = {}
-EV = dict(hero=0.9, hero_tall=0.9, drills=0.9, launcher=0.5, launcher_tall=0.5, launcher_motor=0.5, winch=0.5, flight=0.6, dart_exploded=0.05, dart_cut=0.35, dart_cutout=0.2, launcher_cutout=0.1, rover_hero=0.6, rover_shot=0.6, cart_sand=0.0, cart_sand_tall=0.0, drill_macro=0.8, launcher_night=0.3, sticks=0.8, sticks_tall=0.8, table_test=0.0, table_test_tall=0.0, drill_tip=1.2, drill_tip_tall=1.2, gear_disc=0.0, gear_disc_tall=0.0)      # exposure in stops
+EV = dict(hero=0.9, hero_tall=0.9, drills=0.9, launcher=0.5, launcher_tall=0.5, launcher_motor=0.5, winch=0.5, flight=0.6, dart_exploded=0.05, dart_cut=0.35, dart_cutout=0.2, launcher_cutout=0.1, rover_hero=0.6, rover_shot=0.6, cart_sand=0.0, cart_sand_tall=0.0, drill_macro=0.8, launcher_night=0.3, sticks=0.8, sticks_tall=0.8, table_test=0.0, table_test_tall=0.0, drill_tip=1.2, drill_tip_tall=1.2, gear_disc=0.0, gear_disc_tall=0.0, hero_settled=0.9, hero_settled_tall=0.9)      # exposure in stops
 OPT = {}
 
 
@@ -431,6 +431,45 @@ def gear_disc_tall():
     """the same bench upright: the motor above, the disc and the screwdriver below"""
     for k, v in (("az", "88"), ("disc", "24,66"), ("driver", "68,104"), ("driver_a", "184"), ("tgt", "-0.006,-0.014,-0.022"), ("dist", "0.70"), ("el", "52")): OPT.setdefault(k, v)
     gear_disc()
+
+
+@shot
+def hero_settled():
+    """the hero's honest twin: the same dart, light and camera on settled garden soil with short grass. Both drills only 15 mm in along themselves (the film r_two_grounds, right half,
+    calculates 11 mm in settled loam), arms on their stops, the dart on the edge of its nose with the tail up on the line"""
+    import outside2 as O2
+    from twogrounds import lean, STOP
+    G.rope(col=CORD); w, d, X, j, t = anchored(); deep = o("deep", 15.0); phi = lean(STOP, deep / 1000.0); c_, q_ = math.cos(math.radians(phi)), math.sin(math.radians(phi))
+    M0 = np.array([[-c_, 0, q_, 0], [0, -1, 0, 0], [q_, 0, c_, 0], [0, 0, 0, 1.0]]); M0[:3, 3] = -(M0 @ [22.0, 0, -21.0, 0])[:3]; edge = X @ [22.0, 0, -21.0, 1]; yaw = math.degrees(math.atan2(X[1, 0], X[0, 0])) - 180.0
+    X2 = T((edge[0], edge[1], 0.0)) @ Rot((0, 0, 1), yaw) @ M0; d.pose(leg=j["dart_leg"], podL=STOP, podR=STOP, augL=j["dart_auger_L"], augR=j["dart_auger_R"], root=X2)
+    tips = [drill_line(d, X2, s_, STOP)[1] for s_ in "LR"]; en = entry(d, X2, STOP); print("tail up", round(phi, 1), "tips", [np.round(q, 1).tolist() for q in tips])
+    mid = (X2 @ [90.0, 0, 0, 1])[:2] / 1000.0; along = X2[:2, 0] / np.linalg.norm(X2[:2, 0])
+    def off(x, y):                                                                                  # distance from the dart's middle line (m)
+        u = np.clip((x - mid[0]) * along[0] + (y - mid[1]) * along[1], -0.085, 0.085); return np.hypot(x - mid[0] - u * along[0], y - mid[1] - u * along[1])
+    f = E.Field(8, near=(0.5, 0.42), rough=0.30, heaps=[(q[0], q[1], 0.011, o("heap", 0.0024)) for q in en], flat=[(-0.085, 0.07, -0.018, 0.018, -0.0004, 0.035)]); f.build()
+    f.crumbs(int(o("crumbs", 62000)), R=0.62, smin=0.0006, smax=0.0037, clear=[(-0.08, 0.07, -0.016, 0.016)], stones=260, straws=520)
+    r = np.random.default_rng(12); sm = E.soil_mat("crumb5", True); n = int(o("loose", 170.0)); pts, sz = [], []                  # a little loose earth round the points
+    for q in en:
+        th = r.uniform(0, 6.283, n); rad = 0.0035 + 0.011 * r.random(n) ** 1.7; k = 0.0005 + 0.0021 * r.random(n) ** 3; x, y = q[0] + rad * np.cos(th), q[1] + rad * np.sin(th); pts.append(np.c_[x, y, f.z(x, y, False) + k * r.uniform(0.1, 0.6, n)]); sz.append(k)
+    E.scatter("loose", [D.obj("u", D.mesh("u", *E.ico(3, 330 + z, 0.24, 0.72), sm, smooth=0), "ENV") for z in range(6)], np.vstack(pts), r.uniform(0, 6.283, (2 * n, 3)) * [0.3, 0.3, 1], np.concatenate(sz), r.integers(0, 6, 2 * n))
+    def turf(x, y):                                                                                 # short grass in patches, open round the dart and thin in front of it
+        p = f._s(f.a2, x * 9, y * 9, 0.02); return np.clip(0.42 + 0.5 * p, 0.05, 1) * np.clip((off(x, y) - 0.035) / 0.06, 0, 1) * np.where((x > 0.04) & (y < -0.02), 0.22, 1.0)
+    f.grass(int(o("turf", 5200.0)), (-1.3, 0.7, -0.9, 0.9), turf, o("hgt", 0.019), 13, 41, "turf", 0.55, 1.15, 0.008, 0.0012)
+    f.grass(9000, (-5.0, -1.2, -1.4, 1.4), lambda x, y: np.clip(0.30 + 0.5 * f._s(f.a2, x * 4, y * 4, 0.02), 0.03, 0.8), o("hgt", 0.019) * 1.4, 11, 43, "turf_way", 0.55, 1.15, 0.012, 0.0022)
+    n = 16000; x, y = r.uniform(-4.6, -0.45, n), r.normal(0.03, 0.55, n); k = 0.0022 + 0.0075 * r.random(n) ** 3                                # small clods on the way to the rover
+    E.scatter("way", [D.obj("y", D.mesh("y", *E.ico(2, 340 + z, 0.24, 0.72), sm, smooth=0), "ENV") for z in range(6)], np.c_[x, y, f.z(x, y, False)], r.uniform(0, 6.283, (n, 3)) * [0.15, 0.15, 1], k, r.integers(0, 6, n))
+    meadow2(f, o("clear", 0.55), track=(0.03, 0.14), h=o("trees", 11.0))
+    x = float(w.m.joints(t)["rover"]); L = D.Launcher(DATA); J = w.m.joints(t); J.pop("rover"); L.set(J, off=w.p((x, 0, O2.LIFT))); rv = O2.Rover(); rv.set(np.array([x, 0, GZ]) - w.o, 0.0)
+    d.set_dirt(0.12, 0.0, {k: 0.45 for k in ("drill_leg_L_auger", "drill_leg_R_auger")}); E.sun_sky(o("az", 218.0), o("el", 15.0), o("sun", 4.4), o("sky", 1.0))
+    cam = E.camera(o("cam", (0.453, -0.211, 0.098)), o("tgt", (-0.027, -0.073, 0.048)), o("lens", 50.0), o("f", 16.0), focus=o("focus", (0.03, -0.018, 0.045)))
+    q = w.p(O2.rope_up(w.m, t)); tail = (X2 @ [172.0, 3.6, -1.1, 1])[:3]; q = np.vstack([q[:34], q[33] + (tail - q[33]) * np.linspace(0.02, 1, 120)[:, None]]); q = np.array([a for i, a in enumerate(q) if i == 0 or np.linalg.norm(a - q[i - 1]) > 0.05]); O2.Line2(cam, px=o("linepx", 3.4), thin=1.0).set(q)
+
+
+@shot
+def hero_settled_tall():
+    """upright, the view of hero_tall"""
+    for k, v in (("cam", "0.497,-0.152,0.175"), ("tgt", "-0.485,0.035,0.114"), ("lens", "44")): OPT.setdefault(k, v)
+    hero_settled()
 
 
 # ------------------------------------------------------------------------------------------------ cut open

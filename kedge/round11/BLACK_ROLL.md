@@ -14,7 +14,7 @@
 | All of it, with the wiper motor's parts too | 852 g | **no, 362 g short** | **no, 112 g short** |
 | Everything black, not one reprint | 775 g | **no, 285 g short** | **no, 35 g short** |
 
-**So: dart first.** Then weigh the roll again before every launcher print, and start only when it holds the grams of that print and 20 g more.
+**So: dart first,** and its big plate in three goes ([WHICH_BLACK_DART](WHICH_BLACK_DART.md)): a wrong size then costs 8 g, not 81. Then weigh the roll again before every launcher print, and start only when it holds the grams of that print and 20 g more.
 
 ## The dart, print by print
 

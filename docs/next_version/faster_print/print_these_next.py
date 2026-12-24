@@ -11,8 +11,8 @@ import numpy as np
 sys.path.append(os.path.join(H, "first_week")); import first_week as FW          # the small zip: its page and two sheets
 OUT = os.path.join(H, "print_these_next"); PAGE = "00_READ_THIS_FIRST.pdf"; ZIP = os.path.join(H, "Print_these_next.zip")
 N, RD, DART = "docs/next_version/", "base/print_sets/ready/", "kedge/pack_v39/print_now/ready/"
-MADE = "26 December 2026"          # change it with every zip that goes out: the only way to tell two of them apart on a computer
-TOP = "Print these next, 26 December/"          # the folder a Mac makes from the zip
+MADE = "24 December 2026, 5 pm"          # change it with every zip that goes out: the only way to tell two of them apart on a computer
+TOP = "Print these next, 24 December 5 pm/"          # the folder a Mac makes from the zip
 LATER = "after_15_January"; DOOR = "wait/only_after_the_drill_test_"; KEYS_FIT, DRY = LATER + "/when_the_four_bearing_pieces_fit", LATER + "/when_the_black_roll_dried_12_hours"
 GP = N + "anchor_tests/GARDEN_PULL_TEST_plate_PLA.3mf"; THREE = "#thick_stick,long_screw,middle_stick"; SIX = "#wide_screw,thin_stick,dart_drill,plate,flat_plough,folded_plough"          # behind the #: only these pieces of the file, each where it stands
 # Three groups (docs/review/attack_beginner/DOES_IT_DECIDE.md): the folder says which. "" = the first two weeks, wait/ = only after a result, after_15_January/ = nothing before the hand-in needs it.

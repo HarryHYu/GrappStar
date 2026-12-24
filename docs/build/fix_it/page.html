@@ -16,6 +16,7 @@ main{max-width:720px;margin:auto;padding:14px 12px 40px;display:flex;flex-direct
 .menu{display:flex;flex-direction:column;gap:10px}.menu button{display:flex;align-items:center;gap:12px;width:100%;min-height:76px;padding:8px 12px;text-align:left;font-weight:bold;line-height:1.25}.menu button span{flex:1;min-width:0}
 .menu .im{flex:0 0 88px;height:64px;display:flex;align-items:center;justify-content:center}.menu .im img{width:auto;height:auto;max-width:88px;max-height:64px;display:block}
 .fig{border:1px solid #000;border-radius:10px;padding:6px;background:#fff;text-align:center;cursor:zoom-in;width:100%}.fig img{display:block;margin:auto;max-width:100%;height:auto;max-height:340px}.fig small{font-size:14px;color:#444}
+.find{display:flex;flex-direction:column;gap:8px}.find label{font-weight:bold}.find input{font:inherit;width:100%;min-height:56px;border:2px solid #000;border-radius:10px;padding:8px 12px;background:#fff;color:#000}.find input:focus-visible{outline:4px solid #06c;outline-offset:2px}.find small{font-size:15px;color:#444}
 .look{display:flex;flex-direction:column;gap:8px}
 .met{border:2px solid #000;border-radius:10px;padding:10px;display:grid;grid-template-columns:30px 1fr;gap:8px 8px;align-items:start}.met>*{min-width:0}.met .h{grid-column:1/-1;font-weight:bold;font-size:19px}.met u{width:22px;height:22px;border-radius:50%;border:2px solid #000;margin-top:2px;text-decoration:none}.met .a{background:#d00000}.met .b{background:#000}.met .must{grid-column:1/-1;border-top:2px solid #000;padding-top:8px;font-size:18px}.met .must b{font-size:21px}.met .nt{grid-column:1/-1;font-size:16px}
 .ans{display:grid;grid-template-columns:1fr 1fr;gap:10px}.ans button{min-height:68px;font-size:23px;font-weight:bold}.ans .y,.go{background:#000;color:#fff}.ans .d{grid-column:1/-1;font-size:20px;min-height:60px}
@@ -47,6 +48,26 @@ function fig(k,alt){var b=btn("fig","",function(){$("zi").src=P[k][0];$("zi").al
 function list(a){var o=el("ol");a.forEach(function(t){o.append(el("li","",t))});return o}
 var ST={dart_off:"Dart: loop plug OUT, USB OUT",dart_on:"Dart: loop plug IN, USB OUT",dart_usb:"Dart: USB IN, loop plug OUT",base_off:"Launcher: battery OUT, USB OUT",base_usb:"Launcher: USB IN, battery OUT",base_on:"Launcher: USB IN, battery IN. Hands away"};
 var MT={VOLT:"Meter on volts: V with the straight line",OHM:"Meter on ohms: the sign &Omega;",BEEP:"Meter on beep: the sound waves"},TAG={fix:["","Do this"],ok:["ok","This is normal"],stop:["stop","Stop"],help:["","How to"]};
+/*SEARCH*/
+var STOP=" a an the it its is are am was i we you my your our to of on in at and or but so do does did not just keep keeps really all too very this that thing something there theres be been has have had with for when while they them us me lol pls help way out up can will should get got gets than as if ".split(" ");
+function norm(s){return s.toLowerCase().replace(/<[^>]+>/g," ").replace(/['\u2019]/g,"").replace(/[^a-z0-9]+/g," ").trim().split(" ").filter(Boolean)}
+function stem(w){return w.length>5&&/ing$/.test(w)?w.slice(0,-3).replace(/(.)\1$/,"$1"):w.length>4&&/ed$/.test(w)?w.slice(0,-2).replace(/(.)\1$/,"$1"):w.length>3&&/[^s]s$/.test(w)?w.slice(0,-1):w}
+function near(a,b){/* one letter wrong, missing, too many or two swapped */if(Math.abs(a.length-b.length)>1||a.length<5)return false;var i=0,j=a.length-1,k=b.length-1;while(i<a.length&&a[i]==b[i])i++;while(j>=i&&k>=i&&a[j]==b[k]){j--;k--}return j-i<=0&&k-i<=0||j-i==1&&k-i==1&&a[i]==b[k]&&a[j]==b[i]}
+function words(s){return norm(s).map(stem).filter(function(w){return STOP.indexOf(w)<0})}
+var IDX=null;
+function index(){IDX={f:T.faults.map(function(f){return{f:f,t:words(f.t),r:(f.w||[]).map(function(s){return norm(s)}),w:(f.w||[]).map(words),m:words(f.m)}}),n:{}};IDX.f.forEach(function(x){var s={};x.t.concat.apply(x.t,x.w).forEach(function(w){s[w]=1});Object.keys(s).forEach(function(w){IDX.n[w]=(IDX.n[w]||0)+1})})}
+function hit(q,L){var b=0;L.forEach(function(w){b=Math.max(b,w==q?1:q.length>3&&w.indexOf(q)==0||w.length>3&&q.indexOf(w)==0?.8:near(q,w)?.7:0)});return b}
+function search(s){if(!IDX)index();var Q=words(s),R=[],raw=" "+norm(s).join(" ")+" ";if(!Q.length)return R;IDX.f.forEach(function(x,i){var p=0;Q.forEach(function(q){var r=Math.log(1+IDX.f.length/(IDX.n[q]||1)),h=hit(q,x.t);x.w.forEach(function(l){h=Math.max(h,hit(q,l)*.95)});h=Math.max(h,.3*hit(q,x.m));p+=r*h});
+ x.w.forEach(function(l){var k=l.filter(function(w){return hit(w,Q)>=.7}).length;if(l.length>1&&k==l.length)p+=2*l.length});
+ x.r.forEach(function(l){if(l.length>1&&raw.indexOf(" "+l.join(" ")+" ")>=0)p+=1.5*l.length});
+ if(p>1.2)R.push([p+(x.f.d?.4*p:0),i])});
+ R.sort(function(a,b){return b[0]-a[0]||a[1]-b[1]});var seen={},o=[];R.forEach(function(r){var f=IDX.f[r[1]].f;if(!seen[f.go]){seen[f.go]=1;o.push(f)}});return o.slice(0,5)}
+/*END*/
+var want="";
+function open(f){want=f.go;go(f.via||f.go,f.t);if(!f.via)want=""}
+function finder(m){var d=el("div","find"),l=el("label","","Or type what you see"),i=el("input"),o=el("div","menu"),n=el("small");l.htmlFor=i.id="find";i.type="search";i.autocomplete="off";i.setAttribute("autocapitalize","off");i.enterKeyHint="search";i.placeholder="it only spins";o.id="hits";o.setAttribute("aria-live","polite");
+ i.oninput=function(){o.innerHTML="";n.textContent="";if(i.value.trim().length<2)return;var R=search(i.value);R.forEach(function(f){var b=btn("","",function(){open(f)}),s=el("span","");s.append(el("div","",f.t),el("small","",f.m));b.dataset.go=f.go;b.append(s);o.append(b)});n.textContent=R.length?"":"Nothing found. Try one other word, or use the buttons. Danger: the red button."};
+ d.append(l,i,o,n);m.append(d)}
 function show(){
  var i=way[way.length-1][0],n=N[i],m=$("m"),last=way[way.length-1];m.innerHTML="";m.dataset.page=i;$("back").disabled=way.length<2;$("first").disabled=false;
  if(last[1])m.append(el("div","crumb","You said: "+last[1]));
@@ -55,12 +76,13 @@ function show(){
   if(n.m){var d=el("div","met");d.append(el("div","h",MT[n.m[0]]),el("u","a"),el("div","",(n.m[0]=="VOLT"?"Red tip: ":"One tip: ")+"<b>"+n.m[1]+"</b>"),el("u","b"),el("div","",(n.m[0]=="VOLT"?"Black tip: ":"Other tip: ")+"<b>"+n.m[2]+"</b>"),el("div","must","Right is: <b>"+n.m[3]+"</b>"));if(n.m[4])d.append(el("div","nt",n.m[4]));m.append(d)}
   if(n.pic)m.append(fig(n.pic,text(n.q)));
   var a=el("div","ans");[["y","Yes",n.yes],["n","No",n.no],["d","I don't know",n.dk]].forEach(function(x){var b=btn(x[0],x[1],function(){go(x[2],x[1])});b.dataset.e=x[0];a.append(b)});m.append(a)}
- if(n.k=="s"){var r=el("div","redbox");r.append(el("div","stop","STOP. Make it safe first"),el("h1","",n.t),list(n.do));m.append(r);if(n.pic)m.append(fig(n.pic,text(n.t)));var b=btn("big go",n.btn,function(){go(n.go,n.btn)});b.dataset.e="go";m.append(b)}
+ if(n.k=="s"){var r=el("div","redbox");r.append(el("div","stop","STOP. Make it safe first"),el("h1","",n.t),list(n.do));m.append(r);if(n.pic)m.append(fig(n.pic,text(n.t)));var b=btn("big go",n.btn,function(){var w=want;want="";go(w&&N[n.go].k=="m"&&N[n.go].items.some(function(x){return x.go==w})?w:n.go,n.btn)});b.dataset.e="go";m.append(b)}
  if(n.k=="e"){var t=TAG[n.kind];m.append(el("div","tag "+t[0],t[1]));if(n.st)m.append(el("div","st",ST[n.st]));m.append(el("h1","",n.t),list(n.do));if(n.pic)m.append(fig(n.pic,text(n.t)));
   if(n.kind=="help"){var hb=btn("big go","Back to the question",back);hb.dataset.e="back";m.append(hb)}else{var w=btn("big go",n.ol?n.ol:n.kind=="stop"?"Understood. Back to the start":"It works now",function(){way=[[T.start,""]];show()});w.dataset.e="ok";m.append(w)}
   if(n.still){var q=btn("big",n.sl?n.sl:n.kind=="help"?"I cannot measure this":n.kind=="stop"?"What next?":"Still wrong",function(){go(n.still,text(q.innerHTML))});q.dataset.e="still";m.append(q)}}
  if(n.send){var sd=el("details","way"),su=el("ul");sd.append(el("summary","","How do I send these words?"));sd.append(el("p","","Rover computer: <code>python3 -m grappstar base console</code>, then the word as it stands here, Enter. Arduino Serial Monitor (line ending Newline): the long line."));n.send.forEach(function(x){su.append(el("li","","<b>"+x[0]+"</b><br><code>"+x[1]+"</code>"+(x[0].slice(0,4)=="fire"?"<br>Put in the number that <b>arm</b> gave you.":"")))});sd.append(su);m.append(sd)}
  if(way.length>2){var y=el("details","way"),o=el("ul");y.append(el("summary","","My answers so far"));way.slice(1).forEach(function(x,j){o.append(el("li","",text(N[way[j][0]].q||N[way[j][0]].t)+(x[1]?" <b>"+x[1]+"</b>":"")))});y.append(o);m.append(y)}
+ if(i==T.start)finder(m);
  if(i==T.start)m.append(el("p","crumb","Everything in here is calculated or taken from our papers. Nothing has been tried on a finished machine yet. If something looks different: stop and ask."));
  save();window.scrollTo(0,0)}
 function back(){if($("zoom").className)return shut();if(way.length>1){way.pop();show()}}

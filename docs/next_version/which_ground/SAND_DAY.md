@@ -37,13 +37,13 @@ Two versions. **Do the short one. The long one is for a second day, if you feel 
 |---|---|---|
 | Wheels **locked**, printed cart (wheels 9.5 cm high, 1.4 cm wide) | **5 (4 to 11.5)** | 4.5 (3.5 to 6) |
 | Wheels **locked**, cart from the house, wheels 10 cm high, 3 cm wide | 5.7 (4 to 11.5) | 4.5 (3.5 to 6) |
-| Wheels **free** | **2.5 (1 to 5)** | 1 (0.3 to 2.5) |
+| Wheels **free** | **2.8 (1.3 to 5.5)** | 2 (0.5 to 4) |
 | Scoop, 60 to 120 cm | **5.5 (3 to 7)** | |
 
-- **Why two numbers** (24 December, before any pull): for 3 cm wide wheels we said 5.7 kg. The printed cart has 1.4 cm wide wheels and pushes less sand, so the guess is about 5.0 kg (4 to 11.5). The old number stays beside it. The guess for free wheels was not changed.
+- **Why two numbers** (24 December, before any pull): for 3 cm wide wheels we said 5.7 kg. The printed cart has 1.4 cm wide wheels and pushes less sand, so the guess is about 5.0 kg (4 to 11.5). The old number stays beside it. For free wheels we first said 2.5 (1 to 5), at the end 1 (0.3 to 2.5), for wheels 10 cm high. The newer sum was made for the printed cart itself and gives 2.8 and 2 (`../wheel_test/predict.txt`). Since 24 December both sheets say that, still before any pull.
 - Locked with 5 cm wheels 4.7, with 15 cm wheels 8.2: a wheel dug in to its axle pushes a wall of sand, and a bigger one stands deeper. In the laboratory, where each wheel sank only as deep as it wanted, a bigger wheel needed a little *less*. So wheel size is not settled. Measure yours and write it down.
 - The end value for locked wheels is the best known number here: it comes from the measured wheel. **The numbers for free wheels are only my judgement.** Nobody we know has measured it.
-- **We expect** with the printed cart: free wheels need about half (locked divided by free 2.0). The scoop about ties with locked wheels (1.1) and wins clearly with free wheels (2.2).
+- **We expect** with the printed cart: free wheels need a bit more than half (locked divided by free 1.8). The scoop about ties with locked wheels (1.1) and wins with free wheels (2.0).
 
 **On the sand:** the place, safety and care rules are the ones of the long version (sections 2 and 4). In short: ask the owner, look for glass, an adult is there, glasses on, nobody in line with the cord.
 
@@ -58,7 +58,7 @@ Two versions. **Do the short one. The long one is for a second day, if you feel 
 | Kg | 1 | 2 | 3 | 4 | 5 | our guess |
 |---|---|---|---|---|---|---|
 | locked, highest / end | / | / | / | / | / | 5 / 4.5 |
-| free, highest / end | / | / | / | / | / | 2.5 / 1 |
+| free, highest / end | / | / | / | / | / | 2.8 / 2 |
 | turned, highest on the scale | | | | | | 1.0 (0 to 3.5) |
 | scoop | | | | | | 5.5 |
 | each pull: which one in the round (1, 2, 3), and how it ended: out, limit, broke, stone | | | | | | |

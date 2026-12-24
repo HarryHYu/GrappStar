@@ -105,6 +105,8 @@ def test_screws_say_what_the_page_says():
     k = "evenings of 100 with a rescue"
     for w in ("smooth", "ribbed"):
         q = {n: t[f"{w}, {n}"] for n, _ in screws.WAYS}
-        assert q["leave"][k] < q["line"][k] < q["never"][k] and q["press"][k] < q["never"][k] and q["leave"][k] < q["again"][k]
+        assert q["hand"][k] < .5 * q["leave"][k] and q["leave"][k] < q["never"][k]              # a person screws them in, not the rover
         assert q["line"]["minutes lost"] < q["leave"]["minutes lost"] < q["moved"]["minutes lost"]
-        assert q["leave"]["enough for 95 of 100 evenings"] == 5
+        assert q["hand"]["enough for 95 of 100 evenings"] == 5
+    wet = screws.play(g=screws.G(good=.94, good_hand=.98), again=4, width=52)
+    assert abs(wet["smooth, leave"][k] - wet["smooth, hand"][k]) <= 3

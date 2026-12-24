@@ -681,9 +681,9 @@ def e_drills2():
 def d_righting2():
     """the dart lands, jumps and lies on its back; the leg pushes it over, the two arms turn it upright. A landing worked out with the dart's own program 4.8 (export_landing.mjs), at 40 frames
     a second of film for the fall and faster for the rest. Drawn, not calculated: the crumbs and the line, which lies loose"""
-    m = Mission(near=S.NEAR); t1 = m.ev["anchored"]; x0 = (S.NEAR - 6216.888) / 1000; CUT = 40; c = CUT / FPS; CAMS = (((0.46, -0.52, 0.23), (-0.23, 0.02, 0.075), 28), ((0.27, -0.42, 0.155), (-0.012, 0.012, 0.032), 40)); H = Landing(os.path.join(S.DATA, "landing_v48.json"))
+    m = Mission(near=S.NEAR); t1 = m.ev["anchored"]; x0 = (S.NEAR - 6216.888) / 1000; CUT = 40; c = CUT / FPS; CAMS = (((0.46, -0.52, 0.23), (-0.075, 0.02, 0.088), 37), ((0.27, -0.42, 0.155), (-0.012, 0.012, 0.032), 40)); H = Landing(os.path.join(S.DATA, "landing_v48.json"))
     tm = tmap([(0, -0.05), (0.10, 0.0), (1.55, 0.70), (1.6666, 0.80), (1.6667, 1.56), (1.75, 1.66), (2.85, 3.90), (3.80, 5.00), (4.40, 7.60), (4.50, 8.45), (5.40, 9.70), (6.0, 10.2)])
-    G.rope(col=CORD); w, d, X, j, t = S.anchored(t1); f = E.Field(3, near=(0.5, 0.42), flat=[(-0.15, 0.13, -0.12, 0.12, -0.0006, 0.06)]); f.build(); f.crumbs(46000, R=0.62, clear=[(-0.16, 0.14, -0.13, 0.13)], track=(0.0, 0.35, 20000)); py = (O2.MIDY - w.o[1]) / 1000; O2.soft_ground(f, x0, py, x0 + 0.092, x0 - 1.1, x0 + 1.35); _meadow2(f, 0.36, track=(0.03, 0.42), h=11.0)
+    G.rope(col=CORD); w, d, X, j, t = S.anchored(t1); f = E.Field(3, near=(0.5, 0.42), flat=[(-0.11, 0.09, -0.09, 0.09, 0.0022, 0.07)]); f.build(); f.crumbs(46000, R=0.62, clear=[(-0.05, 0.05, -0.04, 0.04)], track=(0.0, 0.35, 20000)); py = (O2.MIDY - w.o[1]) / 1000; O2.soft_ground(f, x0, py, x0 + 0.092, x0 - 1.1, x0 + 1.35); _meadow2(f, 0.36, track=(0.03, 0.42), h=11.0)
     L, rv = _on_rover(w, t1); J_ = m.joints(t1); rx = J_.pop("rover"); L.set(J_, off=w.p((rx, 0, O2.LIFT))); rv.set(np.array([rx, 0, S.GZ]) - w.o, 0.0); E.sun_sky(float(OPT.get("az", 292.0)), float(OPT.get("el", 17.0)), 4.4, 1.0); d.set_dirt(0.12)
     S0 = T((-12.0, -75.0, 0)); v0 = 6.8 * (H.at(0.0)[0][:3, :3] @ [-1000.0, 0, 0]); full = w.p(O2.rope_up(m, t1, 0.0)); tie = np.linalg.inv(X) @ [*full[-1], 1.0]
     def pose(t):
@@ -693,19 +693,22 @@ def d_righting2():
         return Y, max(lg, 0.0), max(pl, 0.0), max(pr, 0.0)
     def dart(s): Y, lg, pl, pr = pose(tm(s)); d.pose(leg=lg, podL=pl, podR=pr, root=Y)
     lip = full[33]; end = lambda t: (pose(t)[0] @ tie)[:3]; rest = end(1.2)
+    def bed(p):
+        """how high the line lies at every one of its points: on top of the lumps, not in the gaps between them (mm)"""
+        g = f.z(p[:, 0] / 1000, p[:, 1] / 1000) * 1000; L_ = np.r_[0, np.cumsum(np.linalg.norm(np.diff(p[:, :2], axis=0), axis=1))]; q = np.arange(0, L_[-1] + 4, 4.0); v = np.interp(q, L_, g); v = np.max([np.roll(v, k) for k in range(-4, 5)], 0); v = np.convolve(np.pad(v, 5, "edge"), np.hanning(13)[1:-1] / np.hanning(13).sum(), "valid"); return np.interp(L_, q, v) + 3.4
     def cord(t):
         """the line in mm from the reel to the dart: it comes down out of the air and lies on the ground in soft bends; when the dart moves, the last bit goes with it"""
-        b = end(t) if t < 0.8 else rest; u = np.linspace(0, 1, 260) ** 0.7; k = np.clip((t - 0.02) / 0.5, 0, 1); p = lip + u[:, None] * (b - lip); h = max(620.0 - 4905.0 * max(t + 0.02, 0.0) ** 2, -620.0); p[:, 2] += 4 * u * (1 - u) * h; p[:, 1] += k * 4 * u * (1 - u) * (38 * np.sin(9.0 * u + 0.6) + 22 * np.sin(23.0 * u))
-        g = f.z(p[:, 0] / 1000, p[:, 1] / 1000, False) * 1000 + 1.4; low = np.minimum(g, b[2]); p[:, 2] = np.maximum(p[:, 2], low); return p
+        b = end(t) if t < 0.8 else rest; u = 1 - np.linspace(1, 0, 900) ** 1.8; k = np.clip((t - 0.02) / 0.5, 0, 1); p = lip + u[:, None] * (b - lip); h = max(620.0 - 4905.0 * max(t + 0.02, 0.0) ** 2, -620.0); p[:, 2] += 4 * u * (1 - u) * h; p[:, 1] += k * 4 * u * (1 - u) * (38 * np.sin(9.0 * u + 0.6) + 22 * np.sin(23.0 * u))
+        p[:, 2] = np.maximum(p[:, 2], np.minimum(bed(p), np.linalg.norm(p - b, axis=1) * 0.5 + b[2])); return p
     lie = cord(1.2); n0 = int(np.flatnonzero(np.linalg.norm(lie - rest, axis=1) > 330.0)[-1])
     def last(t):
         """the last bit of the line, from the place where it lies still to the dart"""
         Y = pose(t)[0]; b = end(t); a = lie[n0]; ta = lie[n0] - lie[n0 - 3]; ta = ta / np.linalg.norm(ta) * 330.0; tb = Y[:3, :3] @ [-1.0, 0, 0] * 260.0; u = np.linspace(0, 1, 70)[:, None]; p = a * (2 * u ** 3 - 3 * u * u + 1) + ta * (u ** 3 - 2 * u * u + u) + b * (3 * u * u - 2 * u ** 3) + tb * (u ** 3 - u * u)
-        g = f.z(p[:, 0] / 1000, p[:, 1] / 1000, False) * 1000 + 1.4; q = np.linalg.norm(p - b, axis=1); p[:, 2] = np.maximum(g, b[2] - q * 0.55); p[-1] = b; return p
+        g = bed(p); q = np.linalg.norm(p - b, axis=1); p[:, 2] = np.maximum(np.minimum(g, b[2] + q * 0.5), b[2] - q * 0.55); p[-1] = b; return p
     if "cam" in OPT: CAMS = tuple((_opt("cam", ""), _opt("tgt", ""), float(OPT["lens"])) if k == int(OPT.get("which", 1)) else c for k, c in enumerate(CAMS))
-    cs = [E.camera(a, b, c, k, focus=v) for (a, b, c), k, v in zip(CAMS, (14.0, 14.0), ((0.0, 0.0, 0.05), (0.02, -0.02, 0.03)))]; far = O2.Line2(cs[1]); far.set(clean_rope(np.vstack([full[:33], lie[:n0 + 1]])), lip, name="rope_far"); far.o["static"] = 1; lines = [O2.Line2(c) for c in cs]
+    cs = [E.camera(a, b, c, k, focus=v) for (a, b, c), k, v in zip(CAMS, (14.0, 14.0), ((0.0, 0.0, 0.05), (0.02, -0.02, 0.03)))]; far = O2.Line2(cs[1]); far.set(clean_rope(np.vstack([full[:33], lie[:n0 + 1]])), lip, name="cord_far"); far.o["static"] = 1; lines = [O2.Line2(c) for c in cs]
     falls = [O2.Falling(d, f, [q], when, seed=88 + k, ride=0, jump=n, up=up) for k, (q, when, n, up) in enumerate((((0.052, -0.076), (0.004, 0.030), 260, (0.35, 1.25)), ((0.030, 0.092), (0.33, 0.42), 150, (0.20, 0.75)), ((-0.035, 0.078), (0.50, 0.58), 130, (0.15, 0.60))))]
-    sh = Shots([(0, CUT - 1, float(OPT.get("gridA", 1.12)), ((0.0, 0.50, 0.47, 0.94), (1.7, 0.53, 0.52, 0.86))), (CUT, 143, float(OPT.get("gridB", 1.12)), ((1.66, 0.5, 0.5, 0.96), (6.0, 0.5, 0.52, 0.88)), "last")])
+    sh = Shots([(0, CUT - 1, float(OPT.get("gridA", 1.12)), ((0.0, 0.50, 0.48, 0.95), (1.7, 0.53, 0.53, 0.84))), (CUT, 143, float(OPT.get("gridB", 1.12)), ((1.66, 0.5, 0.5, 0.96), (6.0, 0.5, 0.52, 0.88)), "last")])
     A = [d.root] + [d.g[k] for k in ("leg", "podL", "podR", "axle")]; turning("DART", "dart", (0.2, 1.0, 3.5, 5.0), dart)
     for o in bpy.data.collections["BASE"].objects: o["static"] = 1
     for q in falls: q.set(9.0); q.done = q.all; q.o["static"] = 1

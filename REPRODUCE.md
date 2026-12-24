@@ -26,7 +26,8 @@ It took 28 minutes on 4 cores of 2.1 GHz, and about 2 minutes more the first tim
 
 | Only a part, or more | |
 |---|---|
-| `sh scripts/run_all_checks.sh all` | also calculations that no number of the reports hangs on, long tests of old drawing tools, and tests of our web pages. Those need `playwright` with its Chromium |
+| `sh scripts/run_all_checks.sh more pages` | only the rest: 85 calculations that no number of the reports hangs on or that take long, long tests of old drawing tools, and 19 tests of our pages in a browser. Those need `playwright` with its Chromium. 38 minutes |
+| `sh scripts/run_all_checks.sh all` | everything together, a little over an hour (the two parts were timed one after the other, never as one) |
 | `sh scripts/run_all_checks.sh sums` | the calculations and the numbers of the reports |
 | `sh scripts/run_all_checks.sh tests` | the tests of the programs |
 | `sh scripts/run_all_checks.sh kedge/soil` | every line of `scripts/reproduce/jobs.txt` with these words |
@@ -38,7 +39,8 @@ It installs its packages into `.reproduce/`, not into your computer. It works on
 
 - A saved result and the new one are compared number by number. The last printed digit may move by one, large numbers by one in a thousand. Another processor rounds in another way.
 - Then the sentences of the reports are built again out of the **new** results and must stand in the report word for word (`scripts/reproduce/ledger.py`).
-- Every number that no program makes again goes on a list with its source: `.reproduce/NOT_REMADE.md`, a copy is [scripts/reproduce/NOT_REMADE.md](scripts/reproduce/NOT_REMADE.md). Such numbers were measured by others, counted while reading, guessed, chosen, or read off a drawing.
+- Every number that no program makes again goes on a list with its source: `.reproduce/NOT_REMADE.md`, a copy is [scripts/reproduce/NOT_REMADE.md](scripts/reproduce/NOT_REMADE.md). Such numbers were measured by others, counted while reading, guessed, chosen, or read off a drawing. The program opens each named file and looks for the number. Where it can not find it, or finds it only by accident, `found_by_eye.txt` says where it is.
+- On 24 December 80 of these numbers were drawn by lot (seed 20261224) and looked up by eye. 14 had a wrong or useless source and 1 was out of date in the report itself. So the whole list was gone through and written new.
 
 ## What came out on 24 December 2026
 
@@ -53,6 +55,8 @@ In the long report, the short report and the papers 103 pieces of text were buil
 | each arm stop would take about 197 N | 197 to 199 N | the program throws random points into the contact and does not fix the start |
 
 These saved files are older than their programs. No number of the reports hangs on the difference: `docs/rover/sums/recoil.json`, `rule12.json`, `maypull.json` and `holes.json`, `base/out/d51/physics/motor_chain.json`. With the word `more` also three outputs under `docs/next_version/set_before`.
+
+With the words `more pages`, in one go: 85 calculations and long tests and 20 tests in a browser. 57 gave the saved numbers, 14 have nothing to compare with, 5 gave other numbers (the old files named above and one of 272 strength values of a warped part), 29 tests ran and 4 of them failed. Two of these four needed a folder that the short copy did not have, one can only run after another test, and one had not followed a change of its page. All four are repaired and pass.
 
 ## What can not run here
 

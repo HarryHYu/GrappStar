@@ -32,6 +32,7 @@
 /kedge/pack_v37/
 /kedge/pack_v38/
 /kedge/pack_v39/
+/kedge/pub39/
 /kedge/round10/
 /kedge/round11/
 /kedge/sim_righting/

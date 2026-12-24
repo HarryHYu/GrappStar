@@ -29,7 +29,7 @@
 | light, long throw 3.6 m | 0.73 | 0.54 | 0.36 | 0.19 | 0.22 | 0.10 | no | no |
 
 - In every number: the anchor holds 1.5 times the need, the rear wheels stay down at 1.5 times the need, the winch gives the need itself. "no" = not even with wheels that cost nothing.
-- **Hold used:** every machine here *throws* its anchor, so every row has the **104 g scoop**. Two sums of two teams give it 38 and 25 N after 120 cm of digging ([NOSE.md](one_scoop/NOSE.md)), and 36 and 25 N after the 66 cm that a 2.1 m throw allows (`system_sum/dig.py`). I take **about 30 N. The whole range is 0 to 55:** in 1 to 4 of 10 simulated sands it holds less than 22 N, in some almost nothing. Then no box here helps.
+- **Hold used:** every machine here *throws* its anchor, so every row has the **104 g scoop**. Two sums of two teams give it 38 and 25 N after 120 cm of digging ([NOSE.md](one_scoop/NOSE.md)), and 36 and 25 N after the 66 cm that a 2.1 m throw allows (`system_sum/dig.py`). I take **about 30 N. The whole range is 0 to 55:** in 1 to 4 of 10 simulated sands it holds less than 22 N, in some almost nothing. Then no box here helps. **That is the hold when it digs in. Added on 24 December: after a throw it digs in and holds in only 12 to 17 of 100 cases ([THROWN](scoop_tips/THROWN.md)). So every "yes" for a thrown scoop on this page is worth about 1 in 7.**
 - **The 140 g scoop (55 N, 30 to 90) is in no row.** Its nose can break on landing. It is only for a person who lays it down by hand.
 - The plough of the rival (75 N, measured by its makers, 250 g) is out of this table: this launcher is not drawn for so heavy a piece.
 - **Light machine = 0.84 kg:** 0.76 kg with the 104 g scoop, a motor that is **not there yet** and a guessed driver, plus 0.08 kg of battery. By hand crank 0.69 kg.
@@ -216,7 +216,7 @@ The same order stands in NEXT_VERSION.md, section 7.
 
 ## How sure
 
-These are my judgements, no calculated chances. Tipping rules out today's machine: 85 % (plain levers, wheelbase guessed). Dead wheels are hopeless for a light thrown anchor: 80 %. Turning wheels need less than half of blocked ones: 60 %. The light launcher frees 3 kg on level sand as it is drawn: 35 %. Set before the crossing as the first machine, if the hand test is good: 65 %.
+These are my judgements, no calculated chances. Tipping rules out today's machine: 85 % (plain levers, wheelbase guessed). Dead wheels are hopeless for a light thrown anchor: 80 %. Turning wheels need less than half of blocked ones: 60 %. The light launcher frees 3 kg on level sand as it is drawn: **about 10 %** (24 December, by the newer landing sum; before I said 35). Set before the crossing as the first machine, if the hand test is good: 65 %.
 
 ## What changed, and what that says
 

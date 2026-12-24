@@ -53,6 +53,8 @@ Every building step as a picture. **Orange and yellow** is what goes in now, the
 |---|---|
 | The soft parts. The soft collar goes over the battery spring, the soft rings on the cells' buttons. | The key of the ON plug, printed twice: one is the spare. |
 
+**No metal tool near the spring or the cells**, only fingers and a wooden stick.
+
 ## Left or right?
 
 | ![](../../out39/review/build/LRa.jpg "85 mm") | ![](../../out39/review/build/LRb.jpg "85 mm") |

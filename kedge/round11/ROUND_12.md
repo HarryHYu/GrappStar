@@ -22,7 +22,7 @@
 | Rounder end on the arm's neck, inside the drill | the drill's sleeve breaks there first, 17 mm from its open end. Rounding may spread the load (GUESSED, no sum yet) | the bucket test: where do white lines come? | small, arms only. First a sum |
 | Motor holder printed lying down | tall walls 2 to 3 times stronger, no support, 7 minutes less | one trial print, push the motor in: the round pocket may sag 0.1 to 0.3 mm (GUESSED) | four flat faces in the pocket, one trial print |
 | Collar as part of the black body | one loose part less | is the collar ever lost or put in wrongly? | hard edge instead of a soft one beside a cell. Rather not |
-| Edge of the front seat against soil | in a soft landing soil can press under it | look at the first throws: is there soil under the edge? | body again, 6 hours of printing |
+| A lip against earth over the mouth of the drill's sleeve | earth that gets into the gap makes the drill turn hard | the 10 minute test of `docs/review/attack_dart/ATTACK_DART_2.md`: wet earth on the mouth, 50 turns by hand, once with vaseline and once without. Under 3 mm of earth inside: leave it | drills only, but thin plastic that can snap. Vaseline and a brush first |
 
 ## Leave it as it is
 
@@ -36,7 +36,7 @@
 
 ## What brings more than any new shape
 
-**Leg out in front of the nose and about 1 N on the rope while the drills start: 87 g on each drill instead of 26** (sums of the garden team, `docs/next_version/drill_bite/MORE_PUSH.md`). Only programs change. First 10 minutes with a kitchen scale: arms down, both points on the scale, about 112 g. With the leg out about 188 g. If the second number is not clearly higher, forget the leg.
+**Leg out in front of the nose and about 1 N on the rope while the drills start: 87 g on each drill instead of 26** (sums of the garden team, paper MORE_PUSH, today still on its own branch `helper/anchor-tests`). Only programs change. First 10 minutes with a kitchen scale: arms down, both points on the scale, about 112 g. With the leg out about 188 g. If the second number is not clearly higher, forget the leg.
 
 **Not checked by us:** whether the leg's six-sided piece likes this load. It is far below the load of turning the dart over (0.08 against 0.61 N m), so we expect no trouble.
 

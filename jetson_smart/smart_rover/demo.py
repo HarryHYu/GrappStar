@@ -18,10 +18,11 @@ import time
 import cv2
 import numpy as np
 
-from .backout import ASK, BACK, DRIVE, FREE, STOPPED, BackOut, PretendMotors
+from .backout import ASK, BACK, DRIVE, FREE, REST, STOPPED, BackOut, PretendMotors, Rule
 from .camera_motion import MotionEye
 from .desk import camera
 from .early import DigInWatch
+from .still import StillEye
 from .stuck import StuckConfig, StuckJudge
 
 W, H, BAND = 1280, 960, 240                              # the canvas; BAND is the strip with the word
@@ -91,6 +92,7 @@ class Demo:
         if self.word == "CANNOT TELL" and a.state != "cannot tell" and m.ok:        # it sees again, but has not decided yet
             self.word = "LOOK"
         self.p, self.m = a.p, m
+        self.img = img
         self.after(t, m)
         return self.draw(img, m, a.p)
 
@@ -141,11 +143,12 @@ class Rescue(Demo):
     def reset(self):
         super().reset()
         self.motors = PretendMotors()
-        self.out, self.t_end, self.moved = BackOut(self.motors), None, False
+        eye = StillEye(camera(self.height, self.pitch, (1280, 720)))
+        self.out, self.t_end, self.moved = BackOut(self.motors, Rule(rover_m=.15), eye), None, False        # a short rover, for a short table
         self.said = self.motors.words
 
     def after(self, t, m):
-        s = self.out.update(t, WANT, 0.0, m)
+        s = self.out.update(t, WANT, 0.0, m, picture=self.img)
         blind = self.word == "CANNOT TELL"
         if s.state == DRIVE:
             self.moved = self.moved or self.word == "MOVING"
@@ -153,8 +156,8 @@ class Rescue(Demo):
                 self.word = "MOVING" if self.word in ("MOVING", "DIGGING IN") else "PUSH ME"
                 self.why = "" if self.word == "MOVING" else "push the camera slowly forward over the cloth"
         else:
-            self.word = {STOPPED: "DIGGING IN", ASK: "LOOK BEHIND", BACK: "BACKING OFF", FREE: "FREE"}.get(s.state, "GIVE UP")
-            self.why = s.say + (" Pull the camera slowly back." if s.state == BACK else "")
+            self.word = {STOPPED: "DIGGING IN", ASK: "LOOK BEHIND", BACK: "BACKING OFF", REST: "BACKING OFF", FREE: "FREE"}.get(s.state, "GIVE UP")
+            self.why = f"push {s.pushes}, came {100 * s.came_m:.0f} cm. Pull the camera slowly back." if s.state in (BACK, REST) else s.say
             if s.state in (FREE,) or self.word == "GIVE UP":
                 self.t_end = t if self.t_end is None else self.t_end
                 if t - self.t_end > self.REST:

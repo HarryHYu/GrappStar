@@ -19,7 +19,7 @@ State 24 December 2026. The program knows only what the wheels are **told** to d
 - **Real videos** of another robot (4 drives, 411 s), webcam alone: no false alarm. That robot never got stuck.
 - **Honest:** the clips are too kind. The ground is flat and still, dust is painted on, nothing moves in the wind, and the picture is never smeared by driving. Real grass will be harder. This test already found one fault: at first a rover rocking hard in its hole was called moving.
 
-## 2. The earlier warning: "You are beginning to dig in. Stop. Drive back the way you came."
+## 2. The earlier warning: "You are beginning to dig in. Stop. Drive back slowly, the way you came. If it does not move, stop again."
 
 It compares **now** (0.8 s) with **just before** (10 s): how far does the rover come for the same order? It warns when 42 % of the usual way is gone, 28 % if the loss keeps growing, and at once (3 looks) when more than 70 % is gone. So half of the way lost already counts. Grass that always slips a little is "usual" and no alarm. Speeds in wrong units don't matter either. It must have seen the rover drive for about 4 s first; stuck from the start is for the STUCK judge. In code: `smart_rover/early.py`; the desk demo shows it as **DIGGING IN** (orange).
 
@@ -70,11 +70,18 @@ The paper [point of no return](../docs/next_version/who_gets_stuck/point_of_no_r
 
 ## 4. What the program does then
 
-`smart_rover/backout.py`: wheels **off at once**, wait 1 s, back off at 0.05 m/s along the same curve, watch with the same webcam whether it comes, and **give up after half a wheel turn for nothing** with one sentence. When the camera goes blind it stops too.
+The rule comes from `docs/next_version/who_gets_stuck/own_wheels/OWN_WHEELS.md` (calculated, never tested) and is in `smart_rover/backout.py`:
 
-- It works only with **pretended motors**. A real drive needs its own small class. Then the program asks a person before every move backwards, because the webcam does not see behind.
-- How to back off best (speed, tries, rocking) is a `Rule` that can be exchanged. **The one inside is a guess** until the sums are there.
-- Half a turn is less than the 1.2 turns of smooth wheels, but more than the 0.17 of ribbed ones.
+1. Wheels **off at once**, wait 1 s.
+2. All wheels straight back in the own track at 4 cm/s, for only **4 cm of rim**. Off. Look.
+3. Came at least half of it? Again, until one rover length (30 cm). Then choose another way.
+4. Came less? **One more try, then off for good: "Call a person."**
+5. Camera blind: off, call a person.
+
+- 4 cm, half and two tries are choices and can be set (`Rule`). **Two pushes for nothing are 8 cm of rim; ribbed wheels may have only 3 to 6 cm.** So it can already be too much there.
+- By that paper it helps only in a shallow hole: a few millimetres deeper than the normal track.
+- **Can the webcam see such a small way? Yes, in clean made-up clips** (34 tries each, on photos of real ground): 0 cm was read as 0.0, 2 cm as 1.9 to 2.1, 4 cm as 3.8 to 4.2. It compares still pictures before and after the push, so dust and shaking during the push don't matter. A camera height that is wrong by 20 % makes the way wrong by 20 %.
+- It works only with **pretended motors**. With real ones it asks a person before the first push: way behind free, belly off the sand, wheels less than half under? The webcam sees none of that.
 - See it on a table: `python3 start.py rescue`. Push the camera: MOVING. Shake it on the spot: DIGGING IN, MOTORS OFF. Pull it slowly back: FREE. Don't: GIVE UP.
 
 ## 5. Do it again
@@ -82,6 +89,7 @@ The paper [point of no return](../docs/next_version/who_gets_stuck/point_of_no_r
 ```bash
 python3 -m smart_rover.sim.early_trials            # section 2, seconds
 python3 -m smart_rover.sim.time_left               # section 3, seconds
+python3 -m smart_rover.sim.small_way               # section 4
 python3 -m smart_rover.sim.slip_clips --n 4        # section 1 on drawn ground, some minutes
 python3 -m smart_rover.sim.slip_clips --dig --n 16 # whole clips for section 2
 ```

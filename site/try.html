@@ -12,6 +12,7 @@
 <link rel="stylesheet" href="css/edges.css">
 <link rel="stylesheet" href="css/site.css">
 
+<noscript><style>video[data-play],svg.draw:empty,body:not(.p-try) label.c,body:not(.p-try) .seg,.bench .open,.bench .told,.bench .pick,.again,.arrows,.stage,.pick.big{display:none!important}</style></noscript>
 </head>
 <body class="p-try" data-kg="6" data-ready="6.6">
 <a class="skip" href="#main">Skip to the text</a>
@@ -25,7 +26,7 @@
 <section class="band sky ask" id="ask">
   <div class="in"><div class="head" style="margin-bottom:22px"><h1>Would any of this help my robot?</h1>
     <p class="lead">Tell us about your robot, and we say honestly what our sums say. Everything is calculated. Nothing on this page has been built or tested, except today's launcher in parts.</p></div></div>
-  <div class="tell"><svg class="draw" id="r-pic" viewBox="0 0 720 270" role="img" aria-label="Your robot"></svg><p id="r-say" aria-live="polite"></p></div>
+  <div class="tell"><svg class="draw" id="r-pic" viewBox="0 0 720 270" role="img" aria-label="Your robot"></svg><noscript><p class="capn">This drawing needs JavaScript. It shows: Your robot</p></noscript><p id="r-say" aria-live="polite"></p></div>
   <div class="in">
     <div class="knobs">
       <fieldset class="seg"><legend>Is it stuck already?</legend><div><label><input type="radio" name="r-state" id="r-state-stuck" value="stuck" checked><span>Stuck now</span></label><label><input type="radio" name="r-state" id="r-state-slip" value="slip"><span>Starts to slip</span></label><label><input type="radio" name="r-state" id="r-state-ahead" value="ahead"><span>Not yet</span></label></div></fieldset>
@@ -47,7 +48,7 @@
       <p class="lead">Set it up, then throw. These are the project's own formulas, the same ones the drawings rest on. Everything here is calculated. No throw and no pull has been tested. Whether the drills get into the ground is the big open question, so the page asks it first.</p></div>
   </div>
   <div class="field">
-    <svg class="draw scene" role="img" aria-label="Side view: on the left the throw on flat ground, on the right the rover on its slope with the rope to the dart"></svg>
+    <svg class="draw scene" role="img" aria-label="Side view: on the left the throw on flat ground, on the right the rover on its slope with the rope to the dart"></svg><noscript><p class="capn">This drawing needs JavaScript. It shows: Side view: on the left the throw on flat ground, on the right the rover on its slope with the rope to the dart</p></noscript>
     <div class="ctl"><div class="two-btn"><button class="btn hot throw" type="button">Throw</button><button class="btn line haul" type="button" hidden>If it gets in: pull</button></div><p class="verdict" aria-live="polite">Pick springs, ground and slope. Then press Throw.</p></div>
   </div>
   <div class="in">
@@ -100,7 +101,7 @@
     <ul class="small"><li><a href="why.html">Why</a></li><li><a href="build.html">Build</a></li><li><a href="next.html">Next</a></li><li><a href="try.html">Try it</a></li><li><a href="proof.html#made">How it was made</a></li><li><a href="story.html">How it got here</a></li></ul>
   </div>
 </footer>
-<script src="app/site.js" data-run="js/try.js" defer></script>
+<script src="app/site.js" data-run="js/try.js" defer onerror="document.documentElement.className='broken'"></script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>

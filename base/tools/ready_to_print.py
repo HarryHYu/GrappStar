@@ -106,7 +106,7 @@ TABLE += [Job(j.file, j.plastic, j.brim, only=ps, name=n + ".3mf") for j in TABL
 
 
 # The rule for every print, word for word rule 2 of docs/safety/SAFE_THIS_WEEK.md, and that an adult knows
-RULE = "The printer runs only while somebody is at home and awake. Big plates start at 7 in the morning. Smoke alarm in the room. An adult knows about it."
+RULE = "Somebody is at home and awake until it ends. Big prints start at 7 in the morning. Smoke alarm in the room. An adult knows about it."
 
 
 def prints(plate):

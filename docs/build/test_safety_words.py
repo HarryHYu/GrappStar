@@ -30,7 +30,7 @@ RULES = {
     "10 no nylon": [(f, r"no nylon, no elastic", r"strong, not elastic") for f in (N + "one_scoop/TEST_SHEET.pdf", N + "anchor_c/TEST_SHEET.pdf")],
 }
 # the owner of the paper has the sentence. When it stands there this test says XPASS: then take the line out
-WAIT = {"1b the print bundle": "faster_print/print_these_next.py"}
+WAIT = {}
 
 
 def words(f):

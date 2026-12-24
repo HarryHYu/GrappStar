@@ -4,7 +4,8 @@ this program looks for them and stops when a paper no longer says so."""
 import base64, io, json, os, re, subprocess, sys
 from PIL import Image, ImageChops
 H = os.path.dirname(os.path.abspath(__file__)); R = os.path.abspath(H + "/../../.."); sys.path.insert(0, H)
-F = dict(WI="firmware/dart/WIRING.md", BT="firmware/dart/BENCH_TEST.md", FM="firmware/dart/FAILURE_MODES.md", RD="firmware/dart/README.md", API="firmware/dart/API.md", KL="firmware/dart/kedge_dart/kedge_logic.h",
+F = dict(WR="docs/next_version/winch_rescue/WINCH_RESCUE.pdf", WQ="docs/next_version/winch_rescue/README.md", HA="docs/next_version/winch_rescue/HANDS.md", AW="docs/review/attack_winch_rescue/ATTACK_WINCH_RESCUE.md",
+         WI="firmware/dart/WIRING.md", BT="firmware/dart/BENCH_TEST.md", FM="firmware/dart/FAILURE_MODES.md", RD="firmware/dart/README.md", API="firmware/dart/API.md", KL="firmware/dart/kedge_dart/kedge_logic.h",
          BW="firmware/base/WIRING.md", BB="firmware/base/BENCH_TEST.md", BC="firmware/base/CALIBRATION.md", BP="firmware/base/PROTOCOL.md", BR="firmware/base/README.md", EB="docs/build/ELECTRONICS_BUILD.md", SH="docs/build/START_HERE.md",
          TS="docs/build/src/13_troubleshooting.md", PR="docs/build/src/04_printing.md", SF="docs/build/src/02_safety.md", CB="docs/safety/BATTERY_CARD.md", CE="docs/safety/EMERGENCY_CARD.md", TH="docs/safety/TEST_DAY_CARD_HAND.md", TM="docs/safety/TEST_DAY_CARD_MOTOR.md",
          JR="jetson/README.md", DP="kedge/DART_PULLTEST.md", HG="docs/test_runs/HARD_GROUND.md", ED="firmware/set_before/EVENING_D.pdf", SBR="firmware/set_before/README.md", SG="base/tools/stages.py", LS="git:origin/helper/launcher-fix:docs/next_version/which_ground/SAND_DAY.pdf", LP="git:origin/helper/launcher-fix:docs/next_version/test_days/SAND_DAY_PLAN.md",
@@ -83,7 +84,7 @@ def same():
 
 def main():
     if "--pics" in sys.argv: subprocess.run([sys.executable, H + "/make_pics.py"], check=True); subprocess.run(["node", H + "/make_pics.js"], check=True)
-    import tree_e; N, FA = tree_e.N, tree_e.FAULTS
+    import tree_f; N, FA = tree_f.N, tree_f.FAULTS
     bad, src = [], {}
     for i, n in N.items():
         if n["k"] == "m": continue

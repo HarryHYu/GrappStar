@@ -2,7 +2,7 @@
 
 Made by `build.py`: it looks for the quoted words in the paper and stops when they are gone. Line = line of the text file, page = page of the sheet.
 
-940 pages: 37 choices, 339 questions, 85 red pages, 479 answers. 220 fault buttons.
+972 pages: 38 choices, 345 questions, 86 red pages, 503 answers. 240 fault buttons.
 
 All numbers in these papers are CALCULATED or taken from data sheets unless the paper says measured. Nothing here has been tried on a finished machine.
 
@@ -247,6 +247,26 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | The window says: no turn was counted (Electronics evening: what do you see?) | `ee_nt` |
 | It says too hard, but the motor is free (Electronics evening: what do you see?) | `ee_th` |
 | The motor turns on after I let go (Electronics evening: what do you see?) | `ee_on` |
+| The winch crank got away and spun back (Hand winch on the cart: what happens?) | `wi_go` |
+| The crank or my knuckles hit the sand (Hand winch on the cart: what happens?) | `wi_deep` |
+| How deep may the cart sit in the sand? (Hand winch on the cart: what happens?) | `wi_25` |
+| The scale shows 5 kg (Hand winch on the cart: what happens?) | `wi_5` |
+| I need a break and the line is tight (Hand winch on the cart: what happens?) | `wi_pau` |
+| The pencil snapped or slipped out (Hand winch on the cart: what happens?) | `wi_pen` |
+| The cart tips or a rear wheel lifts (Hand winch on the cart: what happens?) | `wi_tip` |
+| The anchor stick leans or slides (Hand winch on the cart: what happens?) | `wi_anc` |
+| The crank turns but the line does not come in (Hand winch on the cart: what happens?) | `wi_col` |
+| The line will not pull out of the drum (Hand winch on the cart: what happens?) | `wi_free` |
+| The line drags in the sand (Hand winch on the cart: what happens?) | `wi_low` |
+| Line tied to the cart itself, and the cart moves (Hand winch on the cart: what happens?) | `wi_0` |
+| The pen mark on the line comes off the drum (Hand winch on the cart: what happens?) | `wi_mark` |
+| The crank is loose or falls off (Hand winch on the cart: what happens?) | `wi_scr` |
+| Something on the winch or cart turned white or broke (Hand winch on the cart: what happens?) | `wi_wh` |
+| The cart does not come out (Hand winch on the cart: what happens?) | `wi_out` |
+| The crank on the little cart slipped or spins (Danger now) | `wi_s` |
+| What do we do on which morning? (Sand day: what happens?) | `ss_two` |
+| How does the half speed pull go? (Sand day: what happens?) | `ss_half` |
+| The scoop broke (Sand day: what happens?) | `ss_brk` |
 
 ## Page by page
 
@@ -1402,7 +1422,7 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | firmware/dart/BENCH_TEST.md:249 | drags the dart out of its holes instead |
 |  |  | testkit/protocols/T1_drill_bite.md:47 | 5 misses in a row at 300 g in a dug bed: keep the film. |
 | `gbt0` | Answer: One drill, your fingers, a kitchen scale | docs/next_version/drill_bite/BITE_TEST.md:11 | **two = turn right, one = turn left**, seen from the thick end |
-|  |  | docs/next_version/drill_bite/BITE_TEST.md:40 | Never push harder than 1 kg. Not where cables or pipes lie. |
+|  |  | docs/next_version/drill_bite/BITE_TEST.md:39 | Never push harder than 1 kg. Not where cables or pipes lie. |
 |  |  | docs/next_version/drill_bite/BITE_TEST.md:15 | turn slowly, always with the same push, **up to 40 turns** |
 | `gbt1` | Answer: Yes: the drill pulls itself in | docs/report/after_the_drill_test/PLAN_YES.md:7 | **This is your plan if** at **150 g on ordinary ground** at least 2 of 3 tries were a yes |
 | `gbt2` | Answer: Half: the thread works, the push is missing | docs/report/after_the_drill_test/PLAN_HALF.md:9 | The thread works, the push is missing. The dart can give about 160 g on each drill (calculated). |
@@ -1474,12 +1494,12 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `gr2` | Answer: Free it by hand | testkit/protocols/T2_pull_out.md:56 | a frayed rope: photo, repair, start the count again |
 |  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:16 | The rope lies straight, nobody stands on it or in a loop. |
 | `sd_s` | Red page: Before the drill goes into the ground | docs/safety/SMALL_TESTS_CARD.md:5 | An adult knows what lies under the ground, or you do not dig there. |
-|  |  | docs/next_version/drill_bite/BITE_TEST.md:40 | the point is sharp, keep the other hand out of its way. Never push harder than 1 kg. |
+|  |  | docs/next_version/drill_bite/BITE_TEST.md:39 | the point is sharp, keep the other hand out of its way. Never push harder than 1 kg. |
 | `sp_s` | Red page: Cord slack first. Then ask | docs/safety/SMALL_TESTS_CARD.md:39 | Bring your face near only when the cord is slack. |
 |  |  | docs/safety/SMALL_TESTS_CARD.md:6 | Glasses on. Nobody in line with a tight cord. |
 |  |  | docs/safety/SMALL_TESTS_CARD.md:13 | **No nylon, no elastic:** |
 |  |  | docs/safety/SMALL_TESTS_CARD.md:37 | Hang a small towel over the middle of the cord |
-| `ss_s` | Red page: Cord slack first. Then ask | docs/next_version/test_days/SAND_DAY_PLAN.md:48 | **Glasses on, both. Nobody in line with the cord. Never wrap it round a hand. |
+| `ss_s` | Red page: Cord slack first. Then ask | docs/next_version/test_days/SAND_DAY_PLAN.md:50 | **Glasses on, both. Nobody in line with the cord. Never wrap it round a hand. |
 |  |  | docs/safety/SMALL_TESTS_CARD.md:15 | before 10 or after 4 |
 |  |  | docs/safety/SMALL_TESTS_CARD.md:48 | **Confused, or cannot go on: 000** |
 | `sd_dir` | Answer: Look for the small dents on the thick end | docs/next_version/drill_bite/BITE_TEST.md:11 | **two = turn right, one = turn left**, seen from the thick end. No dents to find? Look at the thread, as in the picture. |
@@ -1487,19 +1507,19 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `sd1` | Question: Do you turn it the right way? | docs/next_version/drill_bite/BITE_TEST.md:11 | **two = turn right, one = turn left**, seen from the thick end |
 | `sd2` | Question: Is the point whole and sharp? | docs/report/after_the_drill_test/PLAN_NO.md:7 | Point not broken? Then the other drill, in a second place. |
 | `sd3` | Question: Do you push along the drill, always with the same push? | docs/next_version/drill_bite/BITE_TEST.md:15 | Push along the drill and turn slowly, always with the same push |
-|  |  | docs/next_version/drill_bite/BITE_TEST.md:13 | Close your eyes and try again until you hit it. |
+|  |  | docs/next_version/drill_bite/BITE_TEST.md:13 | Then **300 g**, then **1 kg**. |
 | `sd3n` | Answer: Learn the push first | docs/next_version/drill_bite/BITE_TEST.md:13 | Press the point on it, upright, until it shows **150 g**. Then **300 g**, then **1 kg**. |
 |  |  | docs/next_version/drill_bite/BITE_TEST.md:15 | New spot for every try, 10 cm from the last one. |
 | `sd4` | Question: Is it still under 1 cm deep after 40 turns? | docs/next_version/drill_bite/BITE_TEST.md:19 | **NO** = still under **1 cm** after 40 turns. |
 | `sd4y` | Answer: This is a NO. A NO is a result | docs/next_version/drill_bite/BITE_TEST.md:15 | Write how deep the point is after **10, 20 and 40 turns** |
 |  |  | testkit/tools/enter_words.js:240 | In mm along the drill. Not in at all is 0. |
 |  |  | docs/next_version/drill_bite/BITE_TEST.md:3 | Two teams of sums disagree about the first 2 cm. You decide it. |
-| `sd4n` | Answer: It goes in a little. Write only the mm | docs/next_version/drill_bite/BITE_TEST.md:19 | **YES** = past **2 cm** and still going (then you may stop). |
+| `sd4n` | Answer: It goes in a little. Write only the mm | docs/next_version/drill_bite/BITE_TEST.md:19 | **YES** = past **2 cm** and still going. Go on to 40 turns all the same. |
 |  |  | docs/next_version/drill_bite/BITE_TEST.md:19 | Anything between: only write the mm. |
 | `sd_br` | Answer: Do not go on with a broken point | docs/report/after_the_drill_test/PLAN_NO.md:7 | Point not broken? Then the other drill, in a second place. |
-|  |  | docs/next_version/drill_bite/BITE_TEST.md:40 | Stone hit? Do that try again. |
+|  |  | docs/next_version/drill_bite/BITE_TEST.md:39 | Stone hit? Do that try again. |
 |  |  | docs/next_version/drill_bite/BITE_TEST.md:32 | Point broken? ____ |
-| `sd_cl` | Answer: Clean it before every try | docs/next_version/test_days/REHEARSAL.md:39 | take out and clean 0.7 |
+| `sd_cl` | Answer: Clean it before every try | docs/next_version/test_days/REHEARSAL.md:54 | take out and clean 0.7 |
 |  |  | docs/next_version/drill_bite/BITE_TEST.md:32 | Date, moist or dry: |
 | `sp_t1` | Question: Is it a piece with a thread, a screw? | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:47 | **Sticks and screws.** Push a stick in by hand until it stands upright, then hammer it down to the ring, wood on top. |
 | `sp_t1n` | Answer: A stick is not turned. It is hammered in | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:47 | Push a stick in by hand until it stands upright, then hammer it down to the ring, wood on top. |
@@ -1574,33 +1594,33 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | docs/next_version/table_test/TABLE_TEST_SHEET.pdf page 1 | Stop when the piece has moved 20 cm, when it runs away, or at 1 kg in the cup. |
 | `ss_w1` | Question: Dig 18 cm deep. Does all the sand run through your fingers? | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:32 | \| Runs through the fingers \| dry sand \| |
 |  |  | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:33 | \| A ball holds together, but falls apart when you poke it. No ribbon when you press it flat \| damp sand \| |
-| `ss_w1y` | Answer: This is dry sand. Go on | docs/next_version/test_days/SAND_DAY_PLAN.md:31 | Loosens the next lane 20 cm deep and smooths it |
+| `ss_w1y` | Answer: This is dry sand. Go on | docs/next_version/test_days/SAND_DAY_PLAN.md:37 | Loosens the next lane 20 cm deep and smooths it |
 |  |  | docs/next_version/which_ground/SAND_DAY.pdf page 1 | Dry since ______ days |
 | `ss_w1n` | Answer: Not today, or in another place | docs/next_version/which_ground/SAND_DAY.pdf page 1 | sand 18 cm deep |
-|  |  | docs/next_version/test_days/SAND_DAY_PLAN.md:14 | Dry sand: no rain for some days. |
+|  |  | docs/next_version/test_days/SAND_DAY_PLAN.md:20 | Dry sand: no rain for some days. |
 |  |  | docs/next_version/which_ground/SAND_DAY.pdf page 1 | Dry since ______ days |
 | `ss_l1` | Question: Are all four pins in as far as they go, levers up? | docs/next_version/test_cart/BUILD_SHEET.pdf page 1 | Hold the pin with its lever to the middle and push it in as far as it goes. |
 |  |  | docs/next_version/which_ground/SAND_DAY.pdf page 1 | wheels LOCKED (pins in or tied) |
 | `ss_l1n` | Answer: Pins in, levers up. The whole round again | docs/next_version/test_cart/BUILD_SHEET.pdf page 1 | Turn the lever up. The pin now cannot fall out. |
-|  |  | docs/next_version/test_days/SAND_DAY_PLAN.md:47 | the whole round again |
+|  |  | docs/next_version/test_days/SAND_DAY_PLAN.md:49 | the whole round again |
 | `ss_l2` | Question: Does the rim move only 2 to 3 mm to and fro? | docs/next_version/test_cart/README.md:52 | a locked wheel moves 2 to 3 mm at its rim before it holds |
 |  |  | docs/next_version/test_cart/BUILD_SHEET.pdf page 1 | A locked wheel will probably still wiggle a little, that does no harm. |
 | `ss_l2y` | Answer: This is normal. The pull counts | docs/next_version/test_cart/BUILD_SHEET.pdf page 1 | A locked wheel will probably still wiggle a little, that does no harm. |
 | `ss_l2n` | Answer: The pin is not all the way in, or it is damaged | docs/next_version/test_cart/README.md:42 | \| Locking pin, pull of 70 N held by **one** wheel \| 8.1 MPa \| 6 \| |
 |  |  | docs/next_version/test_cart/README.md:55 | The rounded sides of pins and axles print a little rough. Scrape them if they do not go in. |
 |  |  | docs/next_version/which_ground/SAND_DAY.pdf page 1 | Another cart: cord to tie them |
-| `ss_slow` | Answer: Write slow beside the number | git:origin/helper/launcher-fix:docs/next_version/test_days/SAND_DAY_PLAN.md:47 | **Turn the wheels a little faster than you pull:** |
+| `ss_slow` | Answer: Write slow beside the number | docs/next_version/test_days/SAND_DAY_PLAN.md:43 | **Turn the wheels a little faster than you pull:** |
 |  |  | docs/next_version/which_ground/SAND_DAY.pdf page 1 | the sticks from 10 to 2 o'clock |
-| `ss_pin` | Answer: Pins in while you dig, always | git:origin/helper/launcher-fix:docs/next_version/test_days/SAND_DAY_PLAN.md:47 | **All pins in while you dig,** also for "free": only then pull them out. |
-| `ss_max` | Answer: Stop. That is a result: write limit | docs/next_version/test_days/SAND_DAY_PLAN.md:45 | **One pull: cart at 15 kg, but 6 kg with turned wheels (the helper is near), scoop at 7 kg,** |
+| `ss_pin` | Answer: Pins in while you dig, always | docs/next_version/test_days/SAND_DAY_PLAN.md:43 | **All pins in while you dig,** also for "free": only then pull them out. |
+| `ss_max` | Answer: Stop. That is a result: write limit | docs/next_version/test_days/SAND_DAY_PLAN.md:47 | **One pull: cart at 15 kg, but 6 kg with turned wheels or half speed (the helper is near), scoop at 7 kg,** |
 |  |  | docs/safety/SMALL_TESTS_CARD.md:30 | hard ground **3.5, 5.5, 9 kg**. In sand: 2 kg cart **6 kg**, 5 kg cart **15 kg** |
 |  |  | docs/safety/SMALL_TESTS_CARD.md:7 | Stopping is a result. |
 | `ss_tip` | Answer: Stop the pull. Is it dug in deep enough? | docs/next_version/test_cart/BUILD_SHEET.pdf page 1 | on hard ground at 3.5 kg (2 kg cart), 5.5 (3 kg), 9 (5 kg). The 2 kg cart in sand: 6 kg. |
 |  |  | docs/next_version/test_cart/BUILD_SHEET.pdf page 1 | Tie the cord into the hole under the front edge. Pull level. |
-|  |  | docs/next_version/wheel_test/WHEEL_TEST_SHEET.pdf page 2 | or when the rear wheels lift |
-| `ss_sl` | Answer: It slides: write 0. That is a result | docs/next_version/test_days/SAND_DAY_PLAN.md:41 | It only slides: 0. |
-|  |  | docs/next_version/test_days/SAND_DAY_PLAN.md:8 | file both front edges thin from below. Tape on coins: 10 g near the nose, 5 g on each side of the line end |
-|  |  | docs/next_version/test_days/SAND_DAY_PLAN.md:48 | Never drop or throw the scoop |
+|  |  | docs/next_version/which_ground/SAND_DAY.pdf page 1 | or when the rear wheels lift |
+| `ss_sl` | Answer: It slides: write 0. That is a result | docs/next_version/test_days/SAND_DAY_PLAN.md:43 | It only slides: 0. |
+|  |  | docs/next_version/test_days/SAND_DAY_PLAN.md:13 | file both front edges thin from below. Tape on coins: 10 g near the nose, 5 g on each side of the line end |
+|  |  | docs/next_version/test_days/SAND_DAY_PLAN.md:50 | Never drop or throw the scoop |
 | `sr_open` | Answer: Choose Open as project | base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf page 1 | Never "Import geometry only": that throws the settings away. |
 |  |  | base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf page 1 | Do not press Arrange or Auto orient, do not sync the filaments. |
 |  |  | base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf page 1 | The PLA roll says Bambu PLA Basic? |
@@ -1622,7 +1642,7 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `sr_brim` | Answer: Cut it, do not tear it | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:18 | Cut off the brim, and the thin foot under the folded plough. |
 |  |  | docs/next_version/faster_print/print_these_next/00_READ_THIS_FIRST.pdf page 3 | Hold the thick end, never the thread. |
 |  |  | docs/build/START_HERE.md:56 | with a sharp knife |
-|  |  | docs/next_version/test_days/SAND_DAY_PLAN.md:8 | file both front edges thin from below |
+|  |  | docs/next_version/test_days/SAND_DAY_PLAN.md:13 | file both front edges thin from below |
 | `sr_time` | Question: Is it more than a quarter away from the sheet? | docs/next_version/faster_print/PRINT_THESE_NEXT.pdf page 2 | Time or grams more than a quarter off? Stop, send a photo. |
 |  |  | docs/next_version/faster_print/PRINT_THESE_NEXT.pdf page 1 | about 2.9 hours, 110 g of PLA |
 |  |  | docs/next_version/faster_print/PRINT_THESE_NEXT.pdf page 2 | 176 minutes (2 h 56), 95 g, PLA |
@@ -1850,3 +1870,89 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | firmware/set_before/EVENING_D.pdf page 1 | 3.76 m of thin |
 | `ee_on` | Answer: Battery out at once. Not again tonight | firmware/set_before/EVENING_D.pdf page 1 | or when the motor turns on after you let go |
 |  |  | firmware/set_before/README.md:41 | pull the battery |
+| `wi_s` | Red page: Hold the crank. Turn slowly back until the line is loose | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 2 | never let go of a tight crank. It spins back and hits. |
+|  |  | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 1 | says LOOSE. Only now somebody goes to the |
+|  |  | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 2 | It got away? Hand off, let it spin. |
+|  |  | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 1 | Two people and an adult, glasses on. |
+| `wi_go` | Question: Look at the hand. Does every finger move, and is there no cut? | docs/review/attack_winch_rescue/ATTACK_WINCH_RESCUE.md:9 | That is about a hard slap with a wooden ruler. |
+|  |  | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 2 | never let go of a tight crank. It spins back and hits. |
+| `wi_goy` | Answer: Look at the crank, then do that pull again | docs/next_version/winch_rescue/HANDS.md:17 | \| Crank: handle, arm \| 25 / 19 \| 41 \| root of the handle \| white ring \| |
+|  |  | testkit/tools/enter_words.js:225 | "I let go of the crank" |
+| `wi_deep` | Question: Put the ruler at a wheel. Is it deeper than 2.5 cm in the sand? | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 1 | wiggles the cart 2.5 cm into the sand, no |
+|  |  | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 1 | measures with the ruler |
+| `wi_deepy` | Answer: Too deep. Lift it out, new sand, only 2.5 cm | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 1 | The crank or the knuckles hit the sand: the cart sits too |
+|  |  | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 1 | wiggles the cart 2.5 cm into the sand, no |
+|  |  | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 1 | deeper. Scoops a groove under the handle, |
+|  |  | docs/next_version/winch_rescue/HANDS.md:53 | So the cart may sink 2.5 cm at most, not to its axles. |
+| `wi_deepn` | Answer: Then the groove is missing or too short | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 1 | deeper. Scoops a groove under the handle, |
+|  |  | docs/next_version/winch_rescue/HANDS.md:53 | the handle comes down to 28 mm above the wheels' foot |
+| `wi_25` | Answer: With the winch: 2.5 cm, never to the axles | docs/next_version/winch_rescue/README.md:52 | the cart sinks only 2.5 cm, not to its axles. |
+|  |  | docs/next_version/winch_rescue/README.md:52 | the crank's handle dips 20 mm into the sand |
+|  |  | docs/next_version/which_ground/SAND_DAY.pdf page 5 | dug in to the axles, as on page 1 |
+| `wi_5` | Answer: Stop. That is a result | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 2 | STOP at 5 kg on the scale. |
+|  |  | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 2 | (Pull 0: 2.5 kg.) |
+|  |  | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 2 | it tips at about 6 kg on hard ground |
+|  |  | docs/safety/SMALL_TESTS_CARD.md:32 | \| Hand winch on a cart \| **5 kg** |
+|  |  | docs/safety/SMALL_TESTS_CARD.md:7 | Stopping is a result. |
+| `wi_pau` | Question: Does the scale show 3 kg or less? | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 2 | only up to 3 kg. Stop with the arm level to the back, the second person puts the pencil in |
+|  |  | docs/safety/SMALL_TESTS_CARD.md:32 | pencil holds the crank only up to **3 kg** |
+| `wi_pauy` | Answer: Arm level to the back, B brings the pencil | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 1 | holds the arm level to the back. |
+|  |  | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 1 | walks round behind A, pencil in, hand away. |
+|  |  | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 2 | Never let it run into the pencil, it snaps. |
+| `wi_paun` | Answer: No pencil. Turn back until the line is loose | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 1 | crank slowly back until the line is |
+|  |  | docs/next_version/winch_rescue/HANDS.md:11 | \| **Pencil** \| not allowed \| **4.6**, laid on slowly. |
+| `wi_pen` | Answer: The pencil is only for a pause, never a brake | docs/next_version/winch_rescue/HANDS.md:11 | A running crank snaps it at once |
+|  |  | docs/next_version/winch_rescue/HANDS.md:11 | wood creaks, pencil bends. Take a new one after every day |
+|  |  | docs/next_version/winch_rescue/README.md:23 | It meets the winch's wall only when the arm points level to the back |
+|  |  | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 2 | The pencil, for a pause only. |
+| `wi_tip` | Question: Are both bags tied on, with the heavy one at the back? | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 1 | Tie both bags, the |
+|  |  | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 1 | The front bag slides forward: 2 cm bring tipping down from 6.3 to 5 kg. |
+| `wi_tipy` | Answer: It lifted: this pull is over. Write lifts | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 2 | Also when a rear wheel lifts, the anchor moves or plastic turns white. |
+|  |  | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 2 | The line leaves at the BOTTOM of the drum |
+|  |  | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 1 | straight down |
+| `wi_tipn` | Answer: Tie them. Heavy one at the back | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 1 | Tie both bags, the |
+|  |  | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 2 | Never press the bags forward. |
+|  |  | testkit/tools/enter_words.js:223 | Cart, winch and sand bags: 3 kg together. |
+| `wi_anc` | Question: Is the stick 2 cm thick, 20 cm deep, and did it stand upright before the pull? | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 2 | a stick 2 cm thick, 20 cm deep. |
+|  |  | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 1 | hammers |
+| `wi_ancy` | Answer: Stop this try, measure how far it slipped | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 2 | the anchor moves or plastic turns white |
+|  |  | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 1 | in, or a second stick behind it |
+|  |  | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 2 | the anchor slipped less than 10 cm |
+| `wi_ancn` | Answer: Set it again in fresh sand | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 1 | presses the stick in until it stands, then |
+|  |  | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 1 | hands off, 1 m away, checks: upright? |
+|  |  | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 2 | a stick 2 cm thick, 20 cm deep. |
+| `wi_col` | Question: Line loose. One finger lightly on the orange collar: does the drum come along when you crank? | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 2 | Crank slowly: down at the front, up at the back. |
+|  |  | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 2 | The finger on the orange collar only until it takes |
+| `wi_coly` | Answer: Right. But finger off before the line is tight | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 2 | the drum along, while the line is still LOOSE. Line tight: no finger near it. |
+| `wi_coln` | Answer: The collar sticks. Clean it | docs/next_version/winch_rescue/HANDS.md:41 | must run down by its own weight. Else turn it to and fro with some candle wax |
+|  |  | docs/next_version/winch_rescue/HANDS.md:15 | the crank jumps, the drum stands |
+| `wi_free` | Answer: Turn the crank a bit backward. Then the drum is free | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 1 | turns the crank backward: the drum is free |
+|  |  | docs/next_version/winch_rescue/HANDS.md:44 | hold the shaft upright, collar and drum must slide by themselves. |
+|  |  | docs/next_version/winch_rescue/HANDS.md:40 | it must turn **by itself**. Else sand the shaft |
+| `wi_low` | Answer: Keep it out of the sand while it is loose | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 1 | keeps the line out of the sand, brushes it, lets |
+|  |  | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 1 | lays the lid |
+|  |  | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 1 | cloth over |
+| `wi_0` | Answer: Then your hand pushes the cart. Practise this | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 2 | Pull 0: the cart must stay, else your hand pushes it. |
+|  |  | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 2 | (Pull 0: 2.5 kg.) |
+|  |  | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 1 | straight down |
+| `wi_mark` | Answer: Stop. Too little line on the drum | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 2 | from its knot: the mark never leaves the drum. |
+|  |  | docs/next_version/winch_rescue/HANDS.md:25 | The drum has one sharp place: the 2 mm hole where the line goes in. |
+|  |  | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 2 | Anchor 1.5 m in front |
+| `wi_scr` | Answer: Tighten the one screw, not hard | docs/next_version/winch_rescue/HANDS.md:21 | it only keeps the crank from sliding off. |
+|  |  | docs/next_version/winch_rescue/HANDS.md:21 | Tighten, not harder than two fingers on a short key. |
+|  |  | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 2 | Short crank on, 1 screw. |
+| `wi_wh` | Answer: Stop. That part is finished | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 2 | plastic turns white. |
+|  |  | docs/next_version/winch_rescue/HANDS.md:50 | **Take the crank off when you carry the winch,** |
+|  |  | docs/next_version/winch_rescue/HANDS.md:14 | a gap opens at the front wall |
+|  |  | docs/next_version/winch_rescue/HANDS.md:12 | flat place, knocking when it rolls |
+| `wi_out` | Answer: Write it down. It counts | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 2 | Pull, wheels free |
+|  |  | docs/next_version/winch_rescue/WINCH_RESCUE.pdf page 2 | when it comes out (40 cm) in 4 of 5 tries and the anchor slipped less than 10 cm |
+| `ss_two` | Answer: First morning the cart, second the scoop and the winch | docs/next_version/test_days/SAND_DAY_PLAN.md:7 | \| **Morning 1** \| Only the cart: locked, free, turned, half speed. 5 rounds, **20 pulls** \| |
+|  |  | docs/next_version/test_days/SAND_DAY_PLAN.md:8 | 5 rounds, **10 pulls**. Then the winch, 5 tries |
+|  |  | docs/next_version/which_ground/SAND_DAY.pdf page 5 | Another morning has other sand |
+|  |  | docs/next_version/test_days/SAND_DAY_PLAN.md:8 | One of them not printed? Do the other |
+| `ss_half` | Answer: Half speed: 11 to 1 o'clock while the cart comes 10 cm | docs/next_version/which_ground/SAND_DAY.pdf page 1 | Count to ten: pull 10 cm, the helper brings the sticks only from 11 to 1 o'clock, evenly |
+|  |  | docs/next_version/which_ground/SAND_DAY.pdf page 1 | the highest up to 4 cm and the highest up to |
+|  |  | docs/next_version/test_days/SAND_DAY_PLAN.md:43 | **Half speed is its own kind:** |
+| `ss_brk` | Answer: Stop the scoop rounds. Go on with the winch | docs/next_version/test_days/SAND_DAY_PLAN.md:49 | **Scoop broken? Stop the rounds, go on with the winch.** |
+|  |  | docs/next_version/test_days/SAND_DAY_PLAN.md:48 | Fewer than 5 full rounds: no answer. |

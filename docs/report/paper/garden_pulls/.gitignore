@@ -1,0 +1,4 @@
+pretend/
+PRETEND_do_not_keep.pdf
+__pycache__/
+*.log

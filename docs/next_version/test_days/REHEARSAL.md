@@ -1,6 +1,6 @@
 # Dress rehearsal on paper: garden day and sand day
 
-24 December 2026. Both days played through minute by minute from the sheets, as the student and as the helper. **Nobody has done either day.** All minutes are guesses. The result is two pages to take along: [GARDEN_DAY.pdf](GARDEN_DAY.pdf) and [SAND_DAY_PLAN.pdf](SAND_DAY_PLAN.pdf).
+24 December 2026. Both days played through minute by minute from the sheets, as the student and as the helper. **Nobody has done either day.** All minutes are guesses. **Changed after this rehearsal, the same day:** the sand day became two mornings (cart, then scoop and winch) with a fourth kind of cart pull, "half speed". The new split was checked for times, lanes and packing, not played through again. The result is two pages to take along: [GARDEN_DAY.pdf](GARDEN_DAY.pdf) and [SAND_DAY_PLAN.pdf](SAND_DAY_PLAN.pdf).
 
 ## What would have gone wrong, worst first
 

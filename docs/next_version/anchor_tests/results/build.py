@@ -3,11 +3,18 @@ Pieces, their stop numbers and all predictions come from ../analyse.py and its f
 import json, os, re, sys
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.dirname(H)); import analyse as A
 R = lambda f: open(os.path.join(H, f), encoding="utf-8").read()
+def order(kinds, n):
+    """the printed order of the cart's pulls, round by round: out of SAND_DAY.md, as long as it is not there out of the thin folder's page 12"""
+    L = "|".join(k[0].upper() for k in kinds); one = rf"[{L}], [{L}], [{L}]"
+    for f in ("../../which_ground/SAND_DAY.md", "../../../build/thin/pages.py"):
+        got = next((g for l in R(f).splitlines() if len(g := re.findall(one, l)) == n), None)
+        if got: o = [[next(k for k in kinds if k[0].upper() == c) for c in g.split(", ")] for g in got]; assert all(sorted(x) == sorted(kinds) for x in o); return o
+    raise SystemExit("the printed order of the sand rounds stands nowhere any more")
 def sand():
     """the plan of the two sand mornings, read out of its paper ../../which_ground/SAND_DAY.md, so that it stands in one place only"""
     s = R("../../which_ground/SAND_DAY.md"); find = lambda p: re.search(p, s).groups()
     kinds, n, each, all_ = find(r"\| \*\*Morning 1\*\* \| only the cart: ([a-z, ]+) \| (\d+) rounds of (\d+) = (\d+) \|"); a, b, scoop = find(r"\| morning 2 \(rounds (\d+) to (\d+)\): scoop \|[ |/-]*\| ([^|]+?) \|"); kinds = kinds.split(", "); assert len(kinds) == int(each) and int(n) * int(each) == int(all_) and int(a) == int(n) + 1
-    return dict(one=kinds, rounds=int(n), two=[int(a), int(b)], guess=dict({k: find(rf"\| {k}, highest[^|]*\|[ |/-]*\| ([^|]+?) \|")[0].split(" / ")[0] for k in kinds}, scoop=scoop))
+    return dict(one=kinds, order=order(kinds, int(n)), rounds=int(n), two=[int(a), int(b)], guess=dict({k: find(rf"\| {k}, highest[^|]*\|[ |/-]*\| ([^|]+?) \|")[0].split(" / ")[0] for k in kinds}, scoop=scoop))
 def settings(): return dict(sand=sand(), all=A.ALL, late=[n for n in A.ALL if A.MAIN[n] == "late"], scoops={n: json.load(open(os.path.join(H, "..", f)))["stop_at_kg"] for n, f in A.SCOOPS.items()})
 def page():
     P = A.prediction(); cut = lambda q: {k: q[k] for k in ("best", "low", "high")}; P = {k: {a: {s: cut(v) for s, v in b.items()} for a, b in P[k].items()} for k in ("pieces", "ratios")}; J = lambda x: json.dumps(x, separators=(",", ":"))

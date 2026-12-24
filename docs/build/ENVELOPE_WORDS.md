@@ -1,4 +1,6 @@
-# Where "envelope" still stands
+# Where "envelope" stood
+
+**Done, 24 December, except the phone page and the thin folder: their owners do them.** The rule below is in `make_student_set.py` (`where()`, and `words` for papers written by hand); `test_student_set.py` goes red on the word and on a file that is not there. The table shows how it was before.
 
 24 December 2026, COUNTED in the finished papers. The student has a project folder and perhaps no envelopes. In the student folder the word stands 69 times in 17 PDFs (the parent's page is repaired already).
 

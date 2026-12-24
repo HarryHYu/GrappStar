@@ -1,5 +1,7 @@
 # From your numbers to one sentence
 
+> **After a real test use the one command `python3 scripts/after_a_test.py FILE`** ([what it does](../../../../scripts/AFTER_A_TEST.md)). It calls the programs of this folder, keeps the file and writes report, plan and logbook lines.
+
 One command for every test of the first weeks. Give it all files you have, in any order, with the names the phone gave them:
 
     python3 from_phone.py my_pulls.csv GrappStar_tests_2026-12-28.txt drops.csv

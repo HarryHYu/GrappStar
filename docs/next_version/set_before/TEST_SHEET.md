@@ -16,6 +16,8 @@
 
 - 2 of 3 hold 2.5 kg: passed, print the slide. If not: three more with the long point, and now **all 3 must hold 2.5 kg,** because it is a second chance. **If not, stop here.**
 
+<div class="pb"></div>
+
 **Part 2, with the motor, 10 screws, new spot each time, 50 cm apart.**
 
 1. Slide on level ground, stone on the foot. Screw into the coupler, tighten its screw. Lower it until the point stands on the ground. Bottle on the tray, only so full that bottle and slide press like your rover: 0.5 litres of water for 2 kg, 0.8 for 3 kg, 1.4 for 5 kg. **Keep one hand loosely round the bottle, it tips easily.**
@@ -24,11 +26,24 @@
 4. Hook the scale in. Pull level, slowly. Write the highest kg. At the limit stop and write "5+" (long point "3+").
 5. **Out again:** handle on, turn left about 13 turns, then lift.
 
-| Screw | a | b | c | A | B | C | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| **How deep, cm** | | | | | | | | | | | | | | | | |
-| Stopped: in / stood / hole | | | | | | | | | | | | | | | | |
-| Highest pull, kg | | | | | | | | | | | | | | | | |
+| Screw | How deep, cm | Why it stopped: in / stood / dug a hole | Highest pull, kg | Note: stone, snapped, where |
+|---|---|---|---|---|
+| a | | | | |
+| b | | | | |
+| c | | | | |
+| A | | | | |
+| B | | | | |
+| C | | | | |
+| 1 | | | | |
+| 2 | | | | |
+| 3 | | | | |
+| 4 | | | | |
+| 5 | | | | |
+| 6 | | | | |
+| 7 | | | | |
+| 8 | | | | |
+| 9 | | | | |
+| 10 | | | | |
 
 a to c: by hand, short point. A to C: by hand, long point, only if needed. 1 to 10: motor. Push used: ________ kg
 

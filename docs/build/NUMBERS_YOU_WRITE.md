@@ -89,9 +89,9 @@ Made by `docs/next_version/anchor_tests/number_limits.py` out of `limits.json`. 
 |---|---|---|---|
 | Wheel base, track, free place, plate | MOUNTING_SHEET | 25 cm or more, 24 x 28 cm | goes by photo into the chat |
 | Five sizes of the dart | SECOND_EVENING | 5.50, 9.00, 26.20, 22.00, 22.30 mm | leave them empty, we ask in the chat for one at a time. More than 1 mm away: measured in the wrong place |
-| Points under the table, left and right | SECOND_EVENING, number 13 | 43 to 49 mm | 4.6 is cm |
-| Weight of the plastic dart | SECOND_EVENING, number 14; TABLE_CHECK | 115 to 135 g | 0.125 is kg |
-| Brass insert, wide and long | SECOND_EVENING, number 12 | 4 and 5 mm | 0.4 is cm |
+| Points under the table, left and right | SECOND_EVENING, number 8 | 43 to 49 mm | 4.6 is cm |
+| Weight of the plastic dart | SECOND_EVENING, number 9; TABLE_CHECK | 115 to 135 g | 0.125 is kg |
+| Brass insert, wide and long | SECOND_EVENING, number 7 | 4 and 5 mm | 0.4 is cm |
 | Minutes, date, weather | all |  | for the logbook |
 
 The launcher's own program is not in this table: it has its own limits.

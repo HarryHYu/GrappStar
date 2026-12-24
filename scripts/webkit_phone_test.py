@@ -181,7 +181,7 @@ def pulls(tab, page, where, high, keeps, back):
     if keeps:
         time.sleep(.4); back()
         if n() != 1: fault(page, f'{where}: 1 pull saved, {n()} there after loading again')
-    tab.js(CATCH); tab.click('#csv'); time.sleep(.6); f = tab.js('return __files'); text = f and f[0]['text'] or ''
+    tab.js(CATCH); tab.click('#csv'); time.sleep(.6); f = tab.js('return __files'); text = f and f[0]['text'] or tab.js("return document.querySelector('#text').value")      # in a frame it copies instead of saving a file
     if '4.5' not in text: fault(page, f'{where}: the saved table does not hold 4.5: {text[:80]!r}')
     tab.click('#copy'); time.sleep(.4); t = tab.js("return [document.querySelector('#copy').textContent,document.querySelector('#text').value]")
     if '4.5' not in t[1]: fault(page, f'{where}: nothing to copy')

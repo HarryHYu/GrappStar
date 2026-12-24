@@ -277,15 +277,16 @@ def o_scoop_cut(kind=None):
     """the line comes up out of the sand and is tight, the scoop tips and its nose bites; then dry sand runs and rubs, deeper and louder the harder the line pulls, the line's note climbs with the calculated force;
     it stops, the last grains trickle, plastic and line creak under the load"""
     D = Desk("o_scoop_cut"); F, n, t, r = D.F, D.n, D.t, D.r; d = np.load(os.path.join(C.SRC, "data", "scoop_cut.npz")); P = d["path"].astype(float); q = np.arange(n // 240 + 2) / 200.0; w = np.array([np.mean([F.tm(a + b) for b in np.linspace(-0.16, 0.16, 17)]) for a in q]) / 1000          # as in the recipe: the times are rounded off
-    at = lambda k: np.interp(t, q, np.interp(w, P[:, 0], P[:, k])); x, z, a, ten = at(1), at(2), at(3), at(4); end = float(P[-1, 0]); v = np.abs(speed(np.interp(t, q, w), 0.03)); turn = np.abs(speed(np.degrees(a), 0.03)); T1, T2, T3 = 0.80, F.at(12.0), F.at(1000 * end - 2)
+    at = lambda k: np.interp(t, q, np.interp(w, P[:, 0], P[:, k])); x, z, a, ten = at(1), at(2), at(3), at(4); end = float(P[-1, 0]); v = np.abs(speed(np.interp(t, q, w), 0.03)); turn = np.abs(speed(np.degrees(a), 0.03)); T1, T2, T3 = float(F.pts[1, 0]), F.at(12.0), F.at(1000 * end - 2)
     B = unit(mix((unit(body(*plate(0.137, 0.150, 0.0035, "PLA", 20, r, 0.10))), 1.0), (unit(body(*plate(0.215, 0.019, 0.0105, "PLA", 12, r, 0.09))), 0.7))); deep = np.clip(ten / 50.0, 0, 1); px = np.clip(-0.25 + 0.0 * t, -1, 1)
     D.run(hp(string(smooth(0.5 / 1.3 * np.sqrt(np.maximum(ten, 0.6) / 0.00062), 0.03), 0.0025 * np.abs(r.standard_normal(n)) * (t > T1) * (0.15 + deep) * np.interp(t, [T3, T3 + 0.7], [1, 0.12]), r, 30, 0.6, 8.0), 200), -35, -0.4)
-    D.run(lp(hp(r.standard_normal(n), 1200), 5200) * smooth(np.interp(t, [T1 - 0.45, T1 - 0.08, T1 + 0.02], [0, 1, 0]), 0.02), -36, -0.4); D.put(T1, knock(0.0010, B, r, 0.3), -17, -0.1); D.put(T2, thump(120, 0.12, r, 0.7), -17, 0.1)          # the line lifts out of the sand; tight; the nose goes in
-    D.run2(soil(smooth(5 * turn * (t < T2 + 0.6) + 2600 * v * (0.25 + deep) * np.exp(0.40 * slow(n, 0.09, r) + 0.25 * slow(n, 0.3, r)), 0.01), r, 0.08, 0.0, 0.30, 1.2, 0.9, 0.55), -19); D.run(D.noise(lambda f, q: hump(f, 2600.0, 9, 8)) * smooth(v * (0.3 + deep), 0.03), -27)          # dry sand: many small light grains, a hiss over them
+    D.run(lp(hp(r.standard_normal(n), 1200), 5200) * smooth(np.interp(t, [T1 - 0.45, T1 - 0.08, T1 + 0.02], [0, 1, 0]), 0.02), -36, -0.4); D.put(T1, knock(0.0010, B, r, 0.3), -12, -0.1); D.put(T2, thump(120, 0.12, r, 0.7), -12, 0.1); D.put(T2, knock(0.0008, B, r, 0.3), -13, 0.1)          # the line lifts out of the sand; tight; the nose goes in
+    quiet = 1 - 0.75 * sum(np.exp(-((t - b - 0.02) / 0.10) ** 2) for b in (T1, T2, T3))          # the sand steps back for a moment where something happens
+    D.run2(quiet[:, None] * soil(smooth(5 * turn * (t < T2 + 0.6) + 2600 * v * (0.25 + deep) * np.exp(0.40 * slow(n, 0.09, r) + 0.25 * slow(n, 0.3, r)), 0.01), r, 0.08, 0.0, 0.30, 1.2, 0.9, 0.55), -19); D.run(D.noise(lambda f, q: hump(f, 2600.0, 9, 8)) * smooth(v * (0.3 + deep), 0.03) * quiet, -27)          # dry sand: many small light grains, a hiss over them
     b = T2 + 0.5
     while b < T3: D.put(b, knock(r.uniform(0.0004, 0.0010), B, r, 0.4), r.uniform(-34, -27), r.uniform(-0.2, 0.2)); b += r.uniform(0.12, 0.40)          # single stones on the blade
-    for b in (T3 - 0.35, T3 - 0.08, T3 + 0.22): D.put(b, creak(r.uniform(0.08, 0.15), r, r.uniform(38, 60), r.uniform(60, 100), B), r.uniform(-28, -23), r.uniform(-0.2, 0.2))
-    D.put(T3, thump(88, 0.18, r, 0.5), -16); put_soil(D, T3, soil(np.interp(np.arange(int(1.1 * SR)) / SR, [0, 0.05, 0.4, 1.1], [300, 120, 24, 2]), r, 0.05, 0.1, 0.3, 1.2, 0.3, 0.2), -25)
+    for b in (T3 - 0.55, T3 - 0.30, T3 + 0.42): D.put(b, creak(r.uniform(0.08, 0.15), r, r.uniform(38, 60), r.uniform(60, 100), B), r.uniform(-28, -23), r.uniform(-0.2, 0.2))
+    D.put(T3, thump(88, 0.18, r, 0.5), -12); D.put(T3, knock(0.0012, B, r, 0.3), -11); put_soil(D, T3, soil(np.interp(np.arange(int(1.1 * SR)) / SR, [0, 0.03, 0.4, 1.1], [300, 160, 24, 2]), r, 0.05, 0.1, 0.3, 1.2, 0.3, 0.2), -25)
     D.log = [(T1, "line tight"), (T2, "nose bites"), (T3, "sand holds")]; return D
 
 

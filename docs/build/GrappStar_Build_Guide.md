@@ -4,7 +4,7 @@ One guide from parts to first mission: print, wire, flash, calibrate, test. Ever
 wiring step starts with the battery unplugged.
 
 
-Built 2026-12-24 14:31 Sydney time from commit `b7ad4f14`.
+Built 2026-12-24 14:34 Sydney time from commit `c18c9c12`.
 
 
 How to use it: read section 1 and 2 first, then work through the "Order of work" list in section 1. Where a section
@@ -2524,6 +2524,8 @@ Two things learned in August that this kit works around:
 - numpy must stay below 2. pip once upgraded it to 2.x and broke system packages. The install keeps it at 1.x.
 
 ### 9.1 Get the code
+
+Only the webcam demo, and never used Linux? One page is enough: `docs/build/JETSON_FIRST.pdf`.
 
 On the Jetson:
 

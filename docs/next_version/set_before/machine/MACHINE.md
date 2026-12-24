@@ -132,7 +132,7 @@ One change at a time, settled garden soil, 480 calculated cases each (`deeper.py
 - **Two screws do not pull each other in.** They only cancel the twist, and the twist was never the problem. Each gets half of the push.
 - **The hole wins because the core is what costs the push.** The rod has already moved that soil aside. The thread still bites into fresh soil round it.
 - **A person makes the hole** with 4 to 8 blows of a 0.5 kg hammer (3 to 6 J).
-- **Not counted:** the soil next to the hole gets firmer or crumbles, a crooked hole, stones, roots. So "100 of 100" is too good. I guess that half of the gain is real.
+- **Not counted:** the soil next to the hole gets firmer or crumbles, a crooked hole, stones, roots. So "100 of 100" is too good. The system team took half of the stickiness and the top 1 cm away: 83 of 100 still hold 1.5 kg, 73 hold 2.5 kg. In a dug bed only 48 and 20 (`hold_checked/hole_attack.py`, branch helper/attack-dart). **So: a help in settled soil, not in a dug bed.**
 
 **Worth a second row in the first hour: the 6 mm hole.** It needs no print, only a steel rod or an old screwdriver. The long point is the next one.
 

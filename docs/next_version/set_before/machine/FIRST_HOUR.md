@@ -2,7 +2,7 @@
 
 **Page to print: [FIRST_HOUR.pdf](FIRST_HOUR.pdf).** This page says the same.
 
-**What the sums expect, so that you can prove them wrong:** 0.6 kg goes 2.4 cm deep, 0.9 kg 3.6 cm, 1.5 kg 5.2 cm. At 0.9 kg only about 1 of 10 holds 2.5 kg. **With the hole:** nearly all the way in, and 9 of 10 hold it. Nobody has tried it.
+**What the sums expect, so that you can prove them wrong:** 0.6 kg goes 2.4 cm deep, 0.9 kg 3.6 cm, 1.5 kg 5.2 cm. At 0.9 kg only about 1 of 10 holds 2.5 kg. **With the hole:** nearly all the way in, and about 7 of 10 hold it. Nobody has tried it.
 
 **Print:** `FIRST_HOUR_plate_PLA.3mf`, 46 minutes, 21 g (Bambu Studio): the red screw and the hand key. Every setting is inside: PLA, 0.28 mm layers, 4 walls, 100 % full, brim 5 mm, no supports. Break the thin stand off the screw, file the point sharp. **Does the head slide into the key?** If not, scrape the roof of the slot flat with a knife. No motor, no machine.
 

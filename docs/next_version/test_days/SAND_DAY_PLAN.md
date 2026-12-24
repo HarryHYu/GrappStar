@@ -36,7 +36,7 @@
 
 **Cart, about 7 minutes:** cord on **first**, towel over its middle. Locked: pins in, levers up. Free: pins out, spin each wheel. Wiggle it in to the axles, or dig slots and push the sand back. **Pull level, 1 cm a second, at least 40 cm.** Two numbers: the highest, and the one at the end while it still moves.
 
-**Cart with wheels turned, about 7 minutes:** pins out, sticks on. The student pulls 4 cm in 4 seconds, the helper kneels beside the cart and swings the tops forward from 10 to 2 o'clock in the same 4 seconds. Phone 1 stands on its own. One number: the highest. It rolls out by itself: 0.
+**Cart with wheels turned, about 7 minutes:** pins out, sticks on. The student pulls 4 cm in 4 seconds, the helper kneels beside the cart and swings the tops forward from 10 to 2 o'clock in the same 4 seconds. Phone 1 stands on its own. One number: the highest. It rolls out by itself: 0. **The wheels must turn faster than the cart moves:** the whole swing in these 4 cm. It was slower or stopped half way? Write "slow" beside the number, else two pulls cannot be compared.
 
 **Scoop, about 7 minutes:** lay it down on its nose and line end, nose toward you, cord low. **Pull 120 cm, 1 cm a second, never from the side.** One number: the highest from 60 to 120 cm. It only slides: 0. The helper walks beside it with phone 1, phone 2 ticks 60 a minute in a pocket.
 

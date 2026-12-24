@@ -210,8 +210,8 @@ def wooden(name, col, rough=0.55):
 def film():
     f = field(); gr = Ground(f); st = stick(); grey = G.plain("q_grey", "#3a3f45", 0.38, 0.5); steel = G.M("steel")
     # soft wood and the hammer
-    wood = rounded("wood", (-0.030, -0.028, 0.0), (0.030, 0.028, 0.022), wooden("q_wood", "#c89a5e"), 0.003)
-    head = cyl("h_head", (0, 0, 0.015), (0, 0, 0.075), 0.017, steel); shaft = cyl("h_shaft", (0.0, 0, 0.045), (0.27, 0, 0.075), 0.0085, wooden("q_handle", "#8a5a2c")); ham = empty("hammer", [head, shaft])
+    wood = rounded("wood", (-0.022, -0.018, 0.0), (0.022, 0.018, 0.021), wooden("q_wood", "#c89a5e"), 0.003)
+    head = cyl("h_head", (0, 0, 0.015), (0, 0, 0.065), 0.014, steel); shaft = cyl("h_shaft", (0.0, 0, 0.040), (0.135, 0, 0.052), 0.0072, wooden("q_handle", "#8a5a2c")); ham = empty("hammer", [head, shaft])
     # the loop round the neck and the cord
     orange = G.rope("q_cord", "#e8650c")
     t = np.linspace(0, 2 * math.pi, 90); r = (RS - 0.0016) * 1000; lp = np.c_[r * np.cos(t), r * np.sin(t), (0.050750 - 0.0215 + NECK) * 1000 + 0.5 * np.sin(t * 2)]
@@ -235,8 +235,8 @@ def film():
     E.sun_sky(236.0, 27.0, 4.2, 1.0)
     cam = E.camera((0.02, -0.38, 0.19), (0.0, 0.0, 0.02), 60.0, 11.0)
     # ------------------------------------------------------------------------------------------ camera: a few slow moves
-    keys = [(0, (0.03, -0.44, 0.23), (0.012, 0.0, 0.052), 54), (46, (0.03, -0.38, 0.19), (0.012, 0.0, 0.028), 58),
-            (88, (0.22, -0.82, 0.48), (0.295, -0.01, 0.0), 47), (104, (0.22, -0.82, 0.48), (0.295, -0.01, 0.0), 47),
+    keys = [(0, (0.035, -0.47, 0.17), (0.040, 0.0, 0.068), 50), (34, (0.035, -0.47, 0.17), (0.040, 0.0, 0.068), 50), (54, (0.03, -0.38, 0.19), (0.012, 0.0, 0.028), 58),
+            (88, (0.27, -0.88, 0.52), (0.350, -0.01, 0.0), 44), (104, (0.27, -0.88, 0.52), (0.350, -0.01, 0.0), 44),
             (130, (-0.06, -0.39, 0.27), (0.012, 0.0, 0.004), 60), (158, (-0.06, -0.37, 0.26), (0.010, 0.0, 0.004), 62),
             (182, (0.04, -0.52, 0.27), (0.060, 0.0, 0.008), 55), (196, (0.04, -0.52, 0.27), (0.060, 0.0, 0.008), 55),
             (222, (0.00, -0.36, 0.33), (0.030, -0.040, 0.0), 55), (239, (0.00, -0.34, 0.31), (0.030, -0.040, 0.0), 55)]
@@ -258,8 +258,8 @@ def film():
         gr.set(th, th / math.radians(LEAN) * (1.0 if i < 172 else 1.0 - 0.35 * part(i, 172, 186)), part(i, 128, 172))
         # wood and hammer: on the head while it is tapped in, then lifted away
         top = matrix(i) @ Vector((0, 0, 0.05075)); away = part(i, 40, 54); wood.location = (away * 0.16, away * 0.02, top.z + away * 0.16)
-        lift = 0.045 * min(1.0, min(abs(i - hit) for hit in (10, 22, 34)) / 5.0)
-        ham.location = (away * 0.22, 0.0, top.z + 0.022 - 0.015 + lift + away * 0.19); show([wood], i < 54); show([head, shaft], i < 54)
+        lift = 0.032 * min(1.0, min(abs(i - hit) for hit in (10, 22, 34)) / 5.0)
+        ham.location = (away * 0.22, 0.0, top.z + 0.021 - 0.015 + lift + away * 0.19); show([wood], i < 54); show([head, shaft], i < 54)
         # the loop, the towel, the scale: brought as if held
         down = 1 - part(i, 56, 70); loop.matrix_world = matrix(min(i, 197)) @ Matrix.Translation((0, 0, down * 0.10)); show([loop], 56 <= i < 206)
         if i >= 198: loop.matrix_world = Matrix.Translation((-0.05 * part(i, 198, 206), 0.02 * part(i, 198, 206), 0.09 * part(i, 198, 206))) @ matrix(197)

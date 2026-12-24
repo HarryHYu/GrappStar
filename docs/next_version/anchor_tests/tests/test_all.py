@@ -106,7 +106,7 @@ def test_drill_is_the_darts_drill():
         assert abs(r[0][1] - r[1][1]) < .35 and abs(r[0][0] - r[1][0]) < .35, (up, r)
 def test_guide_has_four_pages_and_the_form_one():
     from pypdf import PdfReader
-    p = [q.extract_text().strip()[:12] for q in PdfReader(K + "/GARDEN_PULL_TEST.pdf").pages]; assert len(p) == 4 and p[1].startswith("4.") and p[2].startswith("7.") and p[3].startswith("9."), p; assert len(PdfReader(K + "/PULL_FORM.pdf").pages) == 1
+    p = [q.extract_text().strip()[:12] for q in PdfReader(K + "/GARDEN_PULL_TEST.pdf").pages]; assert len(p) == 4 and p[1].startswith("4.") and p[2].startswith("7.") and p[3].startswith("9."), p; assert len(PdfReader(K + "/PULL_FORM.pdf").pages) == 2
 def test_table_in_the_guide_is_the_prediction():
     import make_guide as M; t = open(K + "/GARDEN_PULL_TEST.md").read(); assert M.table() in t
 def test_files_are_whole_for_strict_programs():

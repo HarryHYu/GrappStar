@@ -740,12 +740,12 @@ def markdown(pic):
                    "| On the plate, from above | " + ("Turned over" + (": sand = brim, red = scrape" if "brim" in f else ": red = scrape") if under else "What you can build now") + " |", ""]
         else:
             c = [(top, "From above")] + ([(under, "Sand = brim, red = scrape")] if under else [(build, "What you can build now")])      # two in a row: the names on them must be readable; the last plate shares its page with "And then"
-            md += ["| " + " | ".join(f"![]({p} \"{(64 if k == 'm3' else 78) if under else 84} mm\")" for p, q in c) + " |", "|" + "---|" * len(c), "| " + " | ".join(q for _, q in c) + " |", ""]
+            md += ["| " + " | ".join(f"![]({p} \"{(61 if k == 'm3' else 78) if under else 84} mm\")" for p, q in c) + " |", "|" + "---|" * len(c), "| " + " | ".join(q for _, q in c) + " |", ""]
         md += [f"**Clean.** {fill(t['clean'])}", "", "**Check**", ""]
         md += [f"{i}. □ **{a}.** {fill(b)} **Must:** {fill(c)} **If not:** {fill(d)}" for i, (a, b, c, d) in enumerate(t["checks"], 1)]
         md += ["", "**With this plate you can already build and try**", ""]
         if under:
-            md += [f"![]({build} \"{t.get('bw', 84) if full else 50 if k == 'm3' else 72} mm\")"]
+            md += [f"![]({build} \"{t.get('bw', 84) if full else 46 if k == 'm3' else 72} mm\")"]
         md += ["", fill(t["build"]), ""]
         if t.get("extra"):
             md += [fill(t["extra"]), ""]

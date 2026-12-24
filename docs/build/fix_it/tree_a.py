@@ -32,6 +32,7 @@ M("home", "What are you doing today?", [
     ("The launcher or the rover computer", "l_whole", "m_lr")])
 M("m_dart", "The dart: what is wrong?", [
     ("Building the plastic dart in one evening, no motors", "v_12", "m_eve"),
+    ("The second evening: ten small tries with it", "v_06", "m_ev2"),
     ("Light, WiFi, motors, battery", "b_boards", "m_elec"),
     ("Something is stuck, loose or wobbles", "d_drills", "m_mech"),
     ("Garden test: the dart did not do its job", "t_field", "m_gard")])

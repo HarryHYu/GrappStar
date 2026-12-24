@@ -1,6 +1,6 @@
 """Gets the small files of real slipping wheels for tools/real_slip.py.   python3 tools/fetch_slip.py FOLDER [--pictures]
 
-Without pictures 160 MB, with the pictures of eight dig-ins 1.4 GB more to load (240 MB stay). Never put them into git.
+Without pictures 160 MB, with the pictures of eleven dig-ins 1.9 GB more to load (290 MB stay). Never put them into git.
 Data: "FoMo: A Multi-Season Dataset for Robot Navigation in Foret Montmorency", Boxan et al. 2026, Norlab, Universite Laval, https://arxiv.org/abs/2603.08433
 Licence CC BY 4.0. An open store made for programs, no account: https://registry.opendata.aws/fomo-norlab/"""
 import os
@@ -14,7 +14,8 @@ STORE = "https://fomo-dataset.s3.us-west-2.amazonaws.com/"
 FILES = ("gt.txt", "metadata/velocity_left.csv", "metadata/velocity_right.csv", "metadata/current_left.csv", "metadata/current_right.csv", "metadata/cmd_velocity.csv")
 #        drive, seconds since 1970 of the stop (robot's clock)
 STOPS = (("magenta_2024-11-28-12-31", 1732815538.7), ("yellow_2024-11-28-09-44", 1732807050.7), ("magenta_2025-01-10-11-05", 1736525467.0), ("magenta_2025-01-10-11-05", 1736525730.5),
-         ("magenta_2025-01-30-15-03", 1738267875.6), ("magenta_2025-01-30-15-03", 1738268115.8), ("magenta_2025-03-14-10-27", 1741963006.5), ("orange_2025-03-14-09-07", 1741958748.5))
+         ("magenta_2025-01-30-15-03", 1738267875.6), ("magenta_2025-01-30-15-03", 1738268115.8), ("magenta_2025-03-14-10-27", 1741963006.5), ("orange_2025-03-14-09-07", 1741958748.5),
+         ("magenta_2025-10-14-14-15", 1760466209.5), ("blue_2025-03-10-16-59", 1741640472.4), ("magenta_2025-11-03-20-32", 1762220393.5))
 
 
 def ask(url):

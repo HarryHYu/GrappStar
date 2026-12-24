@@ -2,9 +2,9 @@
 
 > **PRETEND. These numbers are invented to try the program. Nobody has measured them.**
 
-**56 of 70 guesses were right: 80 of 100. Before the tests we said 61 of 100.** "Right" means that the measured middle lies in the range we wrote down.
+**58 of 72 guesses were right: 81 of 100. Before the tests we said 61 of 100.** "Right" means that the measured middle lies in the range we wrote down.
 
-- **Every sheet counted once** (many lines of one sheet come from one garden, so they are right or wrong together): 87 of 100, we said 62. **We were not sure enough.** Our ranges could have been narrower.
+- **Every sheet counted once** (many lines of one sheet come from one garden, so they are right or wrong together): 88 of 100, we said 62. **We were not sure enough.** Our ranges could have been narrower.
 - 7 of these ranges were so wide (10 times or more from end to end) that being right there is easy. Without them: 78 of 100, we said 59.
 - Not judged: 170 not measured, 0 with too few tries, 0 where you stopped at the limit before the pull could show who is right.
 
@@ -33,6 +33,7 @@
 | digging sum 1 | 5 | 5 | about right |
 | landing simulation | 1 | 1 | **too kind:** things were 1.4 times worse than it said (only 1 line, says little) |
 | launcher sum | 3 | 3 | can only be right or wrong |
+| judgement, two sums disagree | 2 | 2 | about right (only 2 lines, says little) |
 
 **Where two sums disagreed:** drill sum: the first was nearer 2 times, the second 0 times. digging sum: the first was nearer 5 times, the second 0 times.
 
@@ -129,5 +130,7 @@
 | WHEELCHECK-cup-2 | 5 to 16 g | 12.6 | 1 | right |
 | DIGIN-cup-2 | 5 to 16 g | 11.9 | 1 | right |
 | SAND-free_by_turned | 0.8 to 3.2 times | 1.94 | 6 | right |
+| DIGIN-SCOOP-30cm | 2 to 9 of 10 | 5 | 10 | right |
+| DIGIN-SCOOP-1m | 2 to 9 of 10 | 6 | 10 | right |
 
 **What this cannot say:** one garden, one sand, one pair of hands. A wrong guess is a result, not a failure. Write down what we should change in the sum, and why.

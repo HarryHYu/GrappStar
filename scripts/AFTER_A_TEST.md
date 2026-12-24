@@ -43,11 +43,11 @@ Commands: `from_phone.py`, `testkit/analyse.py` or `sand_short.py`, `score.py`, 
 
 **What went wrong on the way:**
 
-1. The first hour typed on the phone gave no sentence at all. Repaired. The drops and the salt wheel test had the same hole.
+1. The first hour typed on the phone gave no sentence at all. The drops and the salt wheel test had the same hole. Repaired, by their owner at the same time.
 2. "The numbers stand in the report now" was printed for drill and screw, but **nothing stood there:** table 11.4 has no line for these tests. The message is repaired, and the facts now have their own table before Appendix D.
 3. Garden and sand in one text ("Send all results"): the sand pulls were passed over, with one line in the middle of the output.
 4. A file with the phone's own name in the guesses folder: "Nothing measured yet. That is right before the first test." The same text renamed to `my_pulls.csv`: the program crashed.
-5. A comma in a note was called a torn number, and the pull was left out. 6,67 with a 0 behind it was left out too. Both repaired.
+5. A comma in a note was called a torn number, and the pull was left out. Repaired. 6,67 with a 0 behind it is left out by the older program on purpose; the new command reads it as 6.67, because a stick has nothing or 0 in the second box.
 
 **Messages that a beginner would not understand:** a Python error of ten lines for a missing part, for a wrong name and for a comma in the sand table; "end must be out, limit, broke or stone" for a torn number; "I cannot find the line with the names of the columns" for an empty file; "Lines filled in table 11.4: none".
 

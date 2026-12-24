@@ -63,4 +63,4 @@ Two of these motors together take 60 to 70 mA free and about 700 mA standing at 
 | At 0.19 A | **about 0.13 N m** (0.09 to 0.16) at about 32 turns a minute |
 | Standing at 8 V | at most 0.32, likely 0.25 N m. **0.36 N m, as in the drawing's paper, is not possible at 8 V** if the label is right |
 
-Evening D measures it: grams on a kitchen scale, 5 cm from the middle.
+Evening D measures it: the heaviest water bottle that the motor lifts with a string on a bottle cap. A steady lift is needed: the program judges the current only after 0.45 s. A stick on a scale would read too little (it stops before the scale has settled), a weight on a stick too much (it swings past level before the judging starts).

@@ -38,7 +38,7 @@ For the tests **without springs and without the launcher**. Most of them are as 
 2. Scale in a gloved hand beside your body, never the cord round a hand. One foot back, nothing behind you. Pull with the arms, do not lean. Never jerk. Who films stands beside the scale, glasses on, never in line. Everybody else stays 3 m away.
 3. Bring your face near only when the cord is slack. That is also when you read the depth.
 4. Points: the other hand is never in front of them. Hammer: hold the stick low, first taps gentle, nobody within an arm and a hammer.
-5. Motor: battery only through a fuse. Plug out before a hand goes to the screw.
+5. Motor: only with a fuse. **It stands still: plug out in 2 seconds.** Plug out before a hand goes near.
 6. Dusty soil or compost: wind in your back, do not breathe it in. Wash your hands before you eat.
 
 ## When to stop

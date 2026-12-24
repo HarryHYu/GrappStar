@@ -13,7 +13,7 @@ html = f"""<meta charset=utf-8><style>@page{{size:A4;margin:9mm 12mm}}body{{font
 <h1>Use the scoop: laid by hand, before the crossing</h1>
 <p class=box>For <b>loose dry sand, at least 18 cm deep where the scoop lies</b>, a 2 or 3 kg rover, level ground. <b>Everything is calculated, nobody has done it.</b> Do the sand day first. Scoop: the one of the sand day (119 g print, 140 g with coins, front edges filed). You carry it, so its weight does not matter.</p>
 <div class=g>{pics}</div>
-<h2>Two people, under 3 minutes if it digs in at once (guessed). One is the adult</h2>
+<p><b>Before you go:</b> file both front edges and the 10 mm wide tip thin, from below, <b>to 0.3 mm: three sheets of paper</b>. Take off only blobs from the middle rib, do not make it thinner. By one sum a 0.5 mm edge, as printed, slides on top in 6 of 10 sands.</p><h2>Two people, under 3 minutes if it digs in at once (guessed). One is the adult</h2>
 <table><tr><th style="width:11%">Clock</th><th>A, at the scoop</th><th>B, at the scale and the rover</th></tr>
 <tr><td>before</td><td>searches the way for glass and wire, marks the soft place</td><td>checks the scale: 2 litres of water show 2.0 kg. Pen mark on the rover's line, 0.8 m from its hook</td></tr>
 <tr><td>0:00</td><td>lays the scoop (1), stands aside</td><td>hooks in 2 m of cord and the scale, crouches</td></tr>

@@ -1,8 +1,56 @@
 GrappStar garden tests, 2026-12-28 18:00
-10 tries, 0 spoiled, 0 put right later
-Check code of these numbers: 2175 872C
+58 tries, 0 spoiled, 0 put right later
+Check code of these numbers: 1371 2F4D
 MADE UP DATA. NOT MEASURED.
 Predictions fixed on 23 and 24 December 2026, before the first pull.
+
+S1 KITCHEN TABLE TEST, TABLE SALT
+Block: middle 36 g from 5 pulls. Type your own guess, then you see ours.
+Block: middle 36 g.
+All pieces: plough digs in, scoop digs in.
+The shape works in loose dry grains. By our sum the big scoop would hold about 5.2 kg in loose dry sand. That is no measurement: it can be half or double.
+This says nothing about hard, packed or damp ground.
+20 of 20 planned. Days: 2026-12-28
+Grams of the full cup. S means it slid on top.
+Settings: What is in the tin?: table salt. Tin inside: 34 cm. Tin inside: 20 cm. Grains: 5 cm.
+Scoop: 150, 156, 162, 153, 159
+Plough: 140, 146, 152, 143, 149
+Plate: 230, 236, 242, 233, 239
+Block: 30, 36, 42, 33, 39
+
+S2 THE DRILL BY HAND, THREE TRIES EACH
+Dug bed, 150 g, flat. Yes: past 2 cm and still going. So far 3 of 3 went in. Type your own guess, then you see ours.
+Door YES. The drill pulls itself in with 150 g. Read PLAN_YES.
+Three tries are few. Repeat both lines at 150 g ten times when your calendar says "The drill again": choose "Ten more" at the top.
+This does not say that the motor can do it, or how much the drill holds.
+18 of 24 planned. Days: 2026-12-28
+Depth in mm after 10/20/40 turns. + means still going.
+Settings of 9 tries: Dents on the thick end: two: turn right. The ground today: moist.
+Settings of 9 tries: Dents on the thick end: two: turn right.
+Ordinary ground, 150 g: 10/18/28+, 11/19/29+, 12/20/30+
+Ordinary ground, 150 g, flat: 10/18/24+, 11/19/25+, 12/20/26+
+Ordinary ground, 1 kg: 10/18/50+, 11/19/51+, 12/20/52+
+Dug bed, 150 g: 10/18/40+, 11/19/41+, 12/20/42+
+Dug bed, 150 g, flat: 10/18/35+, 11/19/36+, 12/20/37+
+Dug bed, 1 kg: 10/18/60+, 11/19/61+, 12/20/62+
+
+S3 THE SMALL SCREW BY HAND, SOIL 1, SETTLED MOIST SOIL
+Short point: 2 of 3 held 2.5 kg. Type your own guess, then you see ours.
+Passed. Print the slide for part 2.
+3 of 3 planned. Days: 2026-12-28
+Depth, then the highest pull in kg as the scale showed it. + means held to the stop.
+Short point: 5 cm 2.6, 6 cm 1.4, 7 cm 3.1
+
+S4 WINCH RESCUE, SOIL 2, DRY SAND
+Wheels locked, stick: highest pull 2.9 kg. Type your own guess, then you see ours.
+It works: 4 of 5 times the cart came out.
+One try of this kind gives no verdict.
+Came out means: moved 40 cm or more, and the anchor slipped less than 10 cm.
+7 of 9 planned. Days: 2026-12-28
+Highest pull, then how far the cart moved / the anchor slipped, in cm.
+Line tied to the cart: 2.5 kg 0/0
+Wheels free, stick: 1 kg 45/2, 1.1 kg 45/2, 1.2 kg 45/2, 1.3 kg 12/2, 1.4 kg 45/2
+Wheels locked, stick: 2.9 kg 41/4
 
 T9 THE STICK TEST, SOIL 1, DUG BED
 Your 10 pulls hold 2.4 to 3.3 kg. We had predicted 0.9 to 5.6 kg. The sum is right for this ground.
@@ -12,7 +60,7 @@ Highest pull in kg as the scale showed it. + means it held to the limit.
 Settings: Stick, thickness: 20 mm. Stick, how deep in the ground: 100 mm. Your limit: 15 kg.
 2.4, 3.1, 2.8, 2.5, 3.2, 2.9, 2.6, 3.3, 3, 2.7
 
-Not measured yet: kitchen table test, the drill by hand, the small screw by hand, winch rescue, check scale and phone, the springs, the soil, the drills, dart against plough, getting up, the winch, the distance, the speed
+Not measured yet: check scale and phone, the springs, the soil, the drills, dart against plough, getting up, the winch, the distance, the speed
 
 For the program, please do not change:
 
@@ -20,22 +68,78 @@ For the program, please do not change:
 "kit": "grappstar_testkit",
 "version": 1,
 "saved": "2026-12-28T18:00:00.000Z",
-"check": "2175 872C",
+"check": "1371 2F4D",
 "plan": {},
 "ticks": {},
 "soils": [],
 "rows": {
 "T9": [
-{"date":"2026-12-28","place":"","soil_no":"1","soil_kind":"bed_dug","stick_mm":"20","deep_mm":"100","limit_kg":"15","nr":"1","guess":"","peak_kg":"2.4","stopped_by":"moved","film":"","note":"PRETEND, MADE UP","left_out":"no","why_left_out":"","odd_ok":"","row_id":"my7l16o0jm0","who":"","entered":"2026-12-28 18:00","asked":"","changed":""},
-{"date":"2026-12-28","place":"","soil_no":"1","soil_kind":"bed_dug","stick_mm":"20","deep_mm":"100","limit_kg":"15","nr":"2","guess":"","peak_kg":"3.1","stopped_by":"moved","film":"","note":"PRETEND, MADE UP","left_out":"no","why_left_out":"","odd_ok":"","row_id":"my7l16o0d7f","who":"","entered":"2026-12-28 18:00","asked":"","changed":""},
-{"date":"2026-12-28","place":"","soil_no":"1","soil_kind":"bed_dug","stick_mm":"20","deep_mm":"100","limit_kg":"15","nr":"3","guess":"","peak_kg":"2.8","stopped_by":"moved","film":"","note":"PRETEND, MADE UP","left_out":"no","why_left_out":"","odd_ok":"","row_id":"my7l16o0bjr","who":"","entered":"2026-12-28 18:00","asked":"","changed":""},
-{"date":"2026-12-28","place":"","soil_no":"1","soil_kind":"bed_dug","stick_mm":"20","deep_mm":"100","limit_kg":"15","nr":"4","guess":"","peak_kg":"2.5","stopped_by":"moved","film":"","note":"PRETEND, MADE UP","left_out":"no","why_left_out":"","odd_ok":"","row_id":"my7l16o0g0c","who":"","entered":"2026-12-28 18:00","asked":"","changed":""},
-{"date":"2026-12-28","place":"","soil_no":"1","soil_kind":"bed_dug","stick_mm":"20","deep_mm":"100","limit_kg":"15","nr":"5","guess":"","peak_kg":"3.2","stopped_by":"moved","film":"","note":"PRETEND, MADE UP","left_out":"no","why_left_out":"","odd_ok":"","row_id":"my7l16o0n3a","who":"","entered":"2026-12-28 18:00","asked":"","changed":""},
-{"date":"2026-12-28","place":"","soil_no":"1","soil_kind":"bed_dug","stick_mm":"20","deep_mm":"100","limit_kg":"15","nr":"6","guess":"","peak_kg":"2.9","stopped_by":"moved","film":"","note":"PRETEND, MADE UP","left_out":"no","why_left_out":"","odd_ok":"","row_id":"my7l16o0m5j","who":"","entered":"2026-12-28 18:00","asked":"","changed":""},
-{"date":"2026-12-28","place":"","soil_no":"1","soil_kind":"bed_dug","stick_mm":"20","deep_mm":"100","limit_kg":"15","nr":"7","guess":"","peak_kg":"2.6","stopped_by":"moved","film":"","note":"PRETEND, MADE UP","left_out":"no","why_left_out":"","odd_ok":"","row_id":"my7l16o029x","who":"","entered":"2026-12-28 18:00","asked":"","changed":""},
-{"date":"2026-12-28","place":"","soil_no":"1","soil_kind":"bed_dug","stick_mm":"20","deep_mm":"100","limit_kg":"15","nr":"8","guess":"","peak_kg":"3.3","stopped_by":"moved","film":"","note":"PRETEND, MADE UP","left_out":"no","why_left_out":"","odd_ok":"","row_id":"my7l16o0ad6","who":"","entered":"2026-12-28 18:00","asked":"","changed":""},
-{"date":"2026-12-28","place":"","soil_no":"1","soil_kind":"bed_dug","stick_mm":"20","deep_mm":"100","limit_kg":"15","nr":"9","guess":"","peak_kg":"3","stopped_by":"moved","film":"","note":"PRETEND, MADE UP","left_out":"no","why_left_out":"","odd_ok":"","row_id":"my7l16o0lw5","who":"","entered":"2026-12-28 18:00","asked":"","changed":""},
-{"date":"2026-12-28","place":"","soil_no":"1","soil_kind":"bed_dug","stick_mm":"20","deep_mm":"100","limit_kg":"15","nr":"10","guess":"","peak_kg":"2.7","stopped_by":"moved","film":"","note":"PRETEND, MADE UP","left_out":"no","why_left_out":"","odd_ok":"","row_id":"my7l16o0hh9","who":"","entered":"2026-12-28 18:00","asked":"","changed":""}
+{"date":"2026-12-28","place":"","soil_no":"1","soil_kind":"bed_dug","stick_mm":"20","deep_mm":"100","limit_kg":"15","nr":"1","guess":"","peak_kg":"2.4","stopped_by":"moved","film":"","note":"PRETEND, MADE UP","left_out":"no","why_left_out":"","odd_ok":"","row_id":"my7l16o0kgl","who":"","entered":"2026-12-28 18:00","asked":"","changed":""},
+{"date":"2026-12-28","place":"","soil_no":"1","soil_kind":"bed_dug","stick_mm":"20","deep_mm":"100","limit_kg":"15","nr":"2","guess":"","peak_kg":"3.1","stopped_by":"moved","film":"","note":"PRETEND, MADE UP","left_out":"no","why_left_out":"","odd_ok":"","row_id":"my7l16o0be3","who":"","entered":"2026-12-28 18:00","asked":"","changed":""},
+{"date":"2026-12-28","place":"","soil_no":"1","soil_kind":"bed_dug","stick_mm":"20","deep_mm":"100","limit_kg":"15","nr":"3","guess":"","peak_kg":"2.8","stopped_by":"moved","film":"","note":"PRETEND, MADE UP","left_out":"no","why_left_out":"","odd_ok":"","row_id":"my7l16o0hoa","who":"","entered":"2026-12-28 18:00","asked":"","changed":""},
+{"date":"2026-12-28","place":"","soil_no":"1","soil_kind":"bed_dug","stick_mm":"20","deep_mm":"100","limit_kg":"15","nr":"4","guess":"","peak_kg":"2.5","stopped_by":"moved","film":"","note":"PRETEND, MADE UP","left_out":"no","why_left_out":"","odd_ok":"","row_id":"my7l16o07hp","who":"","entered":"2026-12-28 18:00","asked":"","changed":""},
+{"date":"2026-12-28","place":"","soil_no":"1","soil_kind":"bed_dug","stick_mm":"20","deep_mm":"100","limit_kg":"15","nr":"5","guess":"","peak_kg":"3.2","stopped_by":"moved","film":"","note":"PRETEND, MADE UP","left_out":"no","why_left_out":"","odd_ok":"","row_id":"my7l16o0ece","who":"","entered":"2026-12-28 18:00","asked":"","changed":""},
+{"date":"2026-12-28","place":"","soil_no":"1","soil_kind":"bed_dug","stick_mm":"20","deep_mm":"100","limit_kg":"15","nr":"6","guess":"","peak_kg":"2.9","stopped_by":"moved","film":"","note":"PRETEND, MADE UP","left_out":"no","why_left_out":"","odd_ok":"","row_id":"my7l16o08w5","who":"","entered":"2026-12-28 18:00","asked":"","changed":""},
+{"date":"2026-12-28","place":"","soil_no":"1","soil_kind":"bed_dug","stick_mm":"20","deep_mm":"100","limit_kg":"15","nr":"7","guess":"","peak_kg":"2.6","stopped_by":"moved","film":"","note":"PRETEND, MADE UP","left_out":"no","why_left_out":"","odd_ok":"","row_id":"my7l16o0yg5","who":"","entered":"2026-12-28 18:00","asked":"","changed":""},
+{"date":"2026-12-28","place":"","soil_no":"1","soil_kind":"bed_dug","stick_mm":"20","deep_mm":"100","limit_kg":"15","nr":"8","guess":"","peak_kg":"3.3","stopped_by":"moved","film":"","note":"PRETEND, MADE UP","left_out":"no","why_left_out":"","odd_ok":"","row_id":"my7l16o0433","who":"","entered":"2026-12-28 18:00","asked":"","changed":""},
+{"date":"2026-12-28","place":"","soil_no":"1","soil_kind":"bed_dug","stick_mm":"20","deep_mm":"100","limit_kg":"15","nr":"9","guess":"","peak_kg":"3","stopped_by":"moved","film":"","note":"PRETEND, MADE UP","left_out":"no","why_left_out":"","odd_ok":"","row_id":"my7l16o0z5m","who":"","entered":"2026-12-28 18:00","asked":"","changed":""},
+{"date":"2026-12-28","place":"","soil_no":"1","soil_kind":"bed_dug","stick_mm":"20","deep_mm":"100","limit_kg":"15","nr":"10","guess":"","peak_kg":"2.7","stopped_by":"moved","film":"","note":"PRETEND, MADE UP","left_out":"no","why_left_out":"","odd_ok":"","row_id":"my7l16o0jrg","who":"","entered":"2026-12-28 18:00","asked":"","changed":""}
+],
+"S1": [
+{"date":"2026-12-28","place":"","material":"salt","tin_l":"34","tin_w":"20","tin_d":"5","friction_g":"","shape":"scoop","extra":"none","nr":"1","guess":"","cup_g":"150","how":"dug","film":"","note":"PRETEND, MADE UP","left_out":"no","why_left_out":"","odd_ok":"yes","row_id":"my7l16o0ri1","who":"","entered":"2026-12-28 18:00","asked":"","changed":""},
+{"date":"2026-12-28","place":"","material":"salt","tin_l":"34","tin_w":"20","tin_d":"5","friction_g":"","shape":"scoop","extra":"none","nr":"2","guess":"","cup_g":"156","how":"dug","film":"","note":"PRETEND, MADE UP","left_out":"no","why_left_out":"","odd_ok":"yes","row_id":"my7l16o08jz","who":"","entered":"2026-12-28 18:00","asked":"","changed":""},
+{"date":"2026-12-28","place":"","material":"salt","tin_l":"34","tin_w":"20","tin_d":"5","friction_g":"","shape":"scoop","extra":"none","nr":"3","guess":"","cup_g":"162","how":"dug","film":"","note":"PRETEND, MADE UP","left_out":"no","why_left_out":"","odd_ok":"yes","row_id":"my7l16o03io","who":"","entered":"2026-12-28 18:00","asked":"","changed":""},
+{"date":"2026-12-28","place":"","material":"salt","tin_l":"34","tin_w":"20","tin_d":"5","friction_g":"","shape":"scoop","extra":"none","nr":"4","guess":"","cup_g":"153","how":"dug","film":"","note":"PRETEND, MADE UP","left_out":"no","why_left_out":"","odd_ok":"yes","row_id":"my7l16o0ehj","who":"","entered":"2026-12-28 18:00","asked":"","changed":""},
+{"date":"2026-12-28","place":"","material":"salt","tin_l":"34","tin_w":"20","tin_d":"5","friction_g":"","shape":"scoop","extra":"none","nr":"5","guess":"","cup_g":"159","how":"dug","film":"","note":"PRETEND, MADE UP","left_out":"no","why_left_out":"","odd_ok":"yes","row_id":"my7l16o03um","who":"","entered":"2026-12-28 18:00","asked":"","changed":""},
+{"date":"2026-12-28","place":"","material":"salt","tin_l":"34","tin_w":"20","tin_d":"5","friction_g":"","shape":"plough","extra":"none","nr":"1","guess":"","cup_g":"140","how":"dug","film":"","note":"PRETEND, MADE UP","left_out":"no","why_left_out":"","odd_ok":"yes","row_id":"my7l16o0rbl","who":"","entered":"2026-12-28 18:00","asked":"","changed":""},
+{"date":"2026-12-28","place":"","material":"salt","tin_l":"34","tin_w":"20","tin_d":"5","friction_g":"","shape":"plough","extra":"none","nr":"2","guess":"","cup_g":"146","how":"dug","film":"","note":"PRETEND, MADE UP","left_out":"no","why_left_out":"","odd_ok":"yes","row_id":"my7l16o0qzd","who":"","entered":"2026-12-28 18:00","asked":"","changed":""},
+{"date":"2026-12-28","place":"","material":"salt","tin_l":"34","tin_w":"20","tin_d":"5","friction_g":"","shape":"plough","extra":"none","nr":"3","guess":"","cup_g":"152","how":"dug","film":"","note":"PRETEND, MADE UP","left_out":"no","why_left_out":"","odd_ok":"yes","row_id":"my7l16o040h","who":"","entered":"2026-12-28 18:00","asked":"","changed":""},
+{"date":"2026-12-28","place":"","material":"salt","tin_l":"34","tin_w":"20","tin_d":"5","friction_g":"","shape":"plough","extra":"none","nr":"4","guess":"","cup_g":"143","how":"dug","film":"","note":"PRETEND, MADE UP","left_out":"no","why_left_out":"","odd_ok":"yes","row_id":"my7l16o092k","who":"","entered":"2026-12-28 18:00","asked":"","changed":""},
+{"date":"2026-12-28","place":"","material":"salt","tin_l":"34","tin_w":"20","tin_d":"5","friction_g":"","shape":"plough","extra":"none","nr":"5","guess":"","cup_g":"149","how":"dug","film":"","note":"PRETEND, MADE UP","left_out":"no","why_left_out":"","odd_ok":"yes","row_id":"my7l16o0duy","who":"","entered":"2026-12-28 18:00","asked":"","changed":""},
+{"date":"2026-12-28","place":"","material":"salt","tin_l":"34","tin_w":"20","tin_d":"5","friction_g":"","shape":"plate","extra":"none","nr":"1","guess":"","cup_g":"230","how":"","film":"","note":"PRETEND, MADE UP","left_out":"no","why_left_out":"","odd_ok":"yes","row_id":"my7l16o06em","who":"","entered":"2026-12-28 18:00","asked":"","changed":""},
+{"date":"2026-12-28","place":"","material":"salt","tin_l":"34","tin_w":"20","tin_d":"5","friction_g":"","shape":"plate","extra":"none","nr":"2","guess":"","cup_g":"236","how":"","film":"","note":"PRETEND, MADE UP","left_out":"no","why_left_out":"","odd_ok":"yes","row_id":"my7l16o0lfx","who":"","entered":"2026-12-28 18:00","asked":"","changed":""},
+{"date":"2026-12-28","place":"","material":"salt","tin_l":"34","tin_w":"20","tin_d":"5","friction_g":"","shape":"plate","extra":"none","nr":"3","guess":"","cup_g":"242","how":"","film":"","note":"PRETEND, MADE UP","left_out":"no","why_left_out":"","odd_ok":"yes","row_id":"my7l16o05ec","who":"","entered":"2026-12-28 18:00","asked":"","changed":""},
+{"date":"2026-12-28","place":"","material":"salt","tin_l":"34","tin_w":"20","tin_d":"5","friction_g":"","shape":"plate","extra":"none","nr":"4","guess":"","cup_g":"233","how":"","film":"","note":"PRETEND, MADE UP","left_out":"no","why_left_out":"","odd_ok":"yes","row_id":"my7l16o0epl","who":"","entered":"2026-12-28 18:00","asked":"","changed":""},
+{"date":"2026-12-28","place":"","material":"salt","tin_l":"34","tin_w":"20","tin_d":"5","friction_g":"","shape":"plate","extra":"none","nr":"5","guess":"","cup_g":"239","how":"","film":"","note":"PRETEND, MADE UP","left_out":"no","why_left_out":"","odd_ok":"yes","row_id":"my7l16o0bz8","who":"","entered":"2026-12-28 18:00","asked":"","changed":""},
+{"date":"2026-12-28","place":"","material":"salt","tin_l":"34","tin_w":"20","tin_d":"5","friction_g":"","shape":"block","extra":"none","nr":"1","guess":"","cup_g":"30","how":"","film":"","note":"PRETEND, MADE UP","left_out":"no","why_left_out":"","odd_ok":"yes","row_id":"my7l16o0bm3","who":"","entered":"2026-12-28 18:00","asked":"","changed":""},
+{"date":"2026-12-28","place":"","material":"salt","tin_l":"34","tin_w":"20","tin_d":"5","friction_g":"","shape":"block","extra":"none","nr":"2","guess":"","cup_g":"36","how":"","film":"","note":"PRETEND, MADE UP","left_out":"no","why_left_out":"","odd_ok":"yes","row_id":"my7l16o0crb","who":"","entered":"2026-12-28 18:00","asked":"","changed":""},
+{"date":"2026-12-28","place":"","material":"salt","tin_l":"34","tin_w":"20","tin_d":"5","friction_g":"","shape":"block","extra":"none","nr":"3","guess":"","cup_g":"42","how":"","film":"","note":"PRETEND, MADE UP","left_out":"no","why_left_out":"","odd_ok":"yes","row_id":"my7l16o09pq","who":"","entered":"2026-12-28 18:00","asked":"","changed":""},
+{"date":"2026-12-28","place":"","material":"salt","tin_l":"34","tin_w":"20","tin_d":"5","friction_g":"","shape":"block","extra":"none","nr":"4","guess":"","cup_g":"33","how":"","film":"","note":"PRETEND, MADE UP","left_out":"no","why_left_out":"","odd_ok":"yes","row_id":"my7l16o09hg","who":"","entered":"2026-12-28 18:00","asked":"","changed":""},
+{"date":"2026-12-28","place":"","material":"salt","tin_l":"34","tin_w":"20","tin_d":"5","friction_g":"","shape":"block","extra":"none","nr":"5","guess":"","cup_g":"39","how":"","film":"","note":"PRETEND, MADE UP","left_out":"no","why_left_out":"","odd_ok":"yes","row_id":"my7l16o073j","who":"","entered":"2026-12-28 18:00","asked":"","changed":""}
+],
+"S2": [
+{"part":"first","date":"2026-12-28","place":"","wet":"moist","dents":"two","ground":"ordinary","push_g":"150","lean_deg":"45","nr":"1","guess":"","mm10":"10","mm20":"18","mm40":"28","going":"yes","film":"","note":"PRETEND, MADE UP","left_out":"no","why_left_out":"","odd_ok":"yes","row_id":"my7l16o0l7","who":"","entered":"2026-12-28 18:00","asked":"","changed":""},
+{"part":"first","date":"2026-12-28","place":"","wet":"","dents":"two","ground":"ordinary","push_g":"150","lean_deg":"45","nr":"2","guess":"","mm10":"11","mm20":"19","mm40":"29","going":"yes","film":"","note":"PRETEND, MADE UP","left_out":"no","why_left_out":"","odd_ok":"yes","row_id":"my7l16o0qq1","who":"","entered":"2026-12-28 18:00","asked":"","changed":""},
+{"part":"first","date":"2026-12-28","place":"","wet":"moist","dents":"two","ground":"ordinary","push_g":"150","lean_deg":"45","nr":"3","guess":"","mm10":"12","mm20":"20","mm40":"30","going":"yes","film":"","note":"PRETEND, MADE UP","left_out":"no","why_left_out":"","odd_ok":"yes","row_id":"my7l16o0tim","who":"","entered":"2026-12-28 18:00","asked":"","changed":""},
+{"part":"first","date":"2026-12-28","place":"","wet":"","dents":"two","ground":"ordinary","push_g":"150","lean_deg":"20","nr":"1","guess":"","mm10":"10","mm20":"18","mm40":"24","going":"yes","film":"","note":"PRETEND, MADE UP","left_out":"no","why_left_out":"","odd_ok":"yes","row_id":"my7l16o0wuu","who":"","entered":"2026-12-28 18:00","asked":"","changed":""},
+{"part":"first","date":"2026-12-28","place":"","wet":"moist","dents":"two","ground":"ordinary","push_g":"150","lean_deg":"20","nr":"2","guess":"","mm10":"11","mm20":"19","mm40":"25","going":"yes","film":"","note":"PRETEND, MADE UP","left_out":"no","why_left_out":"","odd_ok":"yes","row_id":"my7l16o0r4a","who":"","entered":"2026-12-28 18:00","asked":"","changed":""},
+{"part":"first","date":"2026-12-28","place":"","wet":"","dents":"two","ground":"ordinary","push_g":"150","lean_deg":"20","nr":"3","guess":"","mm10":"12","mm20":"20","mm40":"26","going":"yes","film":"","note":"PRETEND, MADE UP","left_out":"no","why_left_out":"","odd_ok":"yes","row_id":"my7l16o0q7d","who":"","entered":"2026-12-28 18:00","asked":"","changed":""},
+{"part":"first","date":"2026-12-28","place":"","wet":"moist","dents":"two","ground":"ordinary","push_g":"1000","lean_deg":"45","nr":"1","guess":"","mm10":"10","mm20":"18","mm40":"50","going":"yes","film":"","note":"PRETEND, MADE UP","left_out":"no","why_left_out":"","odd_ok":"yes","row_id":"my7l16o0ir3","who":"","entered":"2026-12-28 18:00","asked":"","changed":""},
+{"part":"first","date":"2026-12-28","place":"","wet":"","dents":"two","ground":"ordinary","push_g":"1000","lean_deg":"45","nr":"2","guess":"","mm10":"11","mm20":"19","mm40":"51","going":"yes","film":"","note":"PRETEND, MADE UP","left_out":"no","why_left_out":"","odd_ok":"yes","row_id":"my7l16o06xj","who":"","entered":"2026-12-28 18:00","asked":"","changed":""},
+{"part":"first","date":"2026-12-28","place":"","wet":"moist","dents":"two","ground":"ordinary","push_g":"1000","lean_deg":"45","nr":"3","guess":"","mm10":"12","mm20":"20","mm40":"52","going":"yes","film":"","note":"PRETEND, MADE UP","left_out":"no","why_left_out":"","odd_ok":"yes","row_id":"my7l16o0bsq","who":"","entered":"2026-12-28 18:00","asked":"","changed":""},
+{"part":"first","date":"2026-12-28","place":"","wet":"","dents":"two","ground":"bed","push_g":"150","lean_deg":"45","nr":"1","guess":"","mm10":"10","mm20":"18","mm40":"40","going":"yes","film":"","note":"PRETEND, MADE UP","left_out":"no","why_left_out":"","odd_ok":"yes","row_id":"my7l16o0ekw","who":"","entered":"2026-12-28 18:00","asked":"","changed":""},
+{"part":"first","date":"2026-12-28","place":"","wet":"moist","dents":"two","ground":"bed","push_g":"150","lean_deg":"45","nr":"2","guess":"","mm10":"11","mm20":"19","mm40":"41","going":"yes","film":"","note":"PRETEND, MADE UP","left_out":"no","why_left_out":"","odd_ok":"yes","row_id":"my7l16o0ocx","who":"","entered":"2026-12-28 18:00","asked":"","changed":""},
+{"part":"first","date":"2026-12-28","place":"","wet":"","dents":"two","ground":"bed","push_g":"150","lean_deg":"45","nr":"3","guess":"","mm10":"12","mm20":"20","mm40":"42","going":"yes","film":"","note":"PRETEND, MADE UP","left_out":"no","why_left_out":"","odd_ok":"yes","row_id":"my7l16o06ow","who":"","entered":"2026-12-28 18:00","asked":"","changed":""},
+{"part":"first","date":"2026-12-28","place":"","wet":"moist","dents":"two","ground":"bed","push_g":"1000","lean_deg":"45","nr":"1","guess":"","mm10":"10","mm20":"18","mm40":"60","going":"yes","film":"","note":"PRETEND, MADE UP","left_out":"no","why_left_out":"","odd_ok":"yes","row_id":"my7l16o0zxg","who":"","entered":"2026-12-28 18:00","asked":"","changed":""},
+{"part":"first","date":"2026-12-28","place":"","wet":"","dents":"two","ground":"bed","push_g":"1000","lean_deg":"45","nr":"2","guess":"","mm10":"11","mm20":"19","mm40":"61","going":"yes","film":"","note":"PRETEND, MADE UP","left_out":"no","why_left_out":"","odd_ok":"yes","row_id":"my7l16o0qsb","who":"","entered":"2026-12-28 18:00","asked":"","changed":""},
+{"part":"first","date":"2026-12-28","place":"","wet":"moist","dents":"two","ground":"bed","push_g":"1000","lean_deg":"45","nr":"3","guess":"","mm10":"12","mm20":"20","mm40":"62","going":"yes","film":"","note":"PRETEND, MADE UP","left_out":"no","why_left_out":"","odd_ok":"yes","row_id":"my7l16o0j1s","who":"","entered":"2026-12-28 18:00","asked":"","changed":""},
+{"part":"first","date":"2026-12-28","place":"","wet":"","dents":"two","ground":"bed","push_g":"150","lean_deg":"20","nr":"1","guess":"","mm10":"10","mm20":"18","mm40":"35","going":"yes","film":"","note":"PRETEND, MADE UP","left_out":"no","why_left_out":"","odd_ok":"yes","row_id":"my7l16o03fz","who":"","entered":"2026-12-28 18:00","asked":"","changed":""},
+{"part":"first","date":"2026-12-28","place":"","wet":"moist","dents":"two","ground":"bed","push_g":"150","lean_deg":"20","nr":"2","guess":"","mm10":"11","mm20":"19","mm40":"36","going":"yes","film":"","note":"PRETEND, MADE UP","left_out":"no","why_left_out":"","odd_ok":"yes","row_id":"my7l16o0njh","who":"","entered":"2026-12-28 18:00","asked":"","changed":""},
+{"part":"first","date":"2026-12-28","place":"","wet":"","dents":"two","ground":"bed","push_g":"150","lean_deg":"20","nr":"3","guess":"","mm10":"12","mm20":"20","mm40":"37","going":"yes","film":"","note":"PRETEND, MADE UP","left_out":"no","why_left_out":"","odd_ok":"yes","row_id":"my7l16o0x3k","who":"","entered":"2026-12-28 18:00","asked":"","changed":""}
+],
+"S3": [
+{"date":"2026-12-28","place":"","soil_no":"1","soil_kind":"loam_settled","tip":"short","nr":"1","guess":"","depth_cm":"5","stopped":"stood","peak_kg":"2.6","ended":"moved","film":"","note":"PRETEND, MADE UP","left_out":"no","why_left_out":"","odd_ok":"yes","row_id":"my7l16o0qfb","who":"","entered":"2026-12-28 18:00","asked":"","changed":""},
+{"date":"2026-12-28","place":"","soil_no":"1","soil_kind":"loam_settled","tip":"short","nr":"2","guess":"","depth_cm":"6","stopped":"stood","peak_kg":"1.4","ended":"moved","film":"","note":"PRETEND, MADE UP","left_out":"no","why_left_out":"","odd_ok":"yes","row_id":"my7l16o0sqr","who":"","entered":"2026-12-28 18:00","asked":"","changed":""},
+{"date":"2026-12-28","place":"","soil_no":"1","soil_kind":"loam_settled","tip":"short","nr":"3","guess":"","depth_cm":"7","stopped":"stood","peak_kg":"3.1","ended":"moved","film":"","note":"PRETEND, MADE UP","left_out":"no","why_left_out":"","odd_ok":"yes","row_id":"my7l16o0kzh","who":"","entered":"2026-12-28 18:00","asked":"","changed":""}
+],
+"S4": [
+{"date":"2026-12-28","place":"","soil_no":"2","soil_kind":"sand_dry","kind":"tied","nr":"1","guess":"","peak_kg":"2.5","cart_cm":"0","slip_cm":"0","gave":"nothing","film":"","note":"PRETEND, MADE UP","left_out":"no","why_left_out":"","odd_ok":"yes","row_id":"my7l16o0drb","who":"","entered":"2026-12-28 18:00","asked":"","changed":""},
+{"date":"2026-12-28","place":"","soil_no":"2","soil_kind":"sand_dry","kind":"free","nr":"1","guess":"","peak_kg":"1","cart_cm":"45","slip_cm":"2","gave":"nothing","film":"","note":"PRETEND, MADE UP","left_out":"no","why_left_out":"","odd_ok":"yes","row_id":"my7l16o0la6","who":"","entered":"2026-12-28 18:00","asked":"","changed":""},
+{"date":"2026-12-28","place":"","soil_no":"2","soil_kind":"sand_dry","kind":"free","nr":"2","guess":"","peak_kg":"1.1","cart_cm":"45","slip_cm":"2","gave":"nothing","film":"","note":"PRETEND, MADE UP","left_out":"no","why_left_out":"","odd_ok":"yes","row_id":"my7l16o04s1","who":"","entered":"2026-12-28 18:00","asked":"","changed":""},
+{"date":"2026-12-28","place":"","soil_no":"2","soil_kind":"sand_dry","kind":"free","nr":"3","guess":"","peak_kg":"1.2","cart_cm":"45","slip_cm":"2","gave":"nothing","film":"","note":"PRETEND, MADE UP","left_out":"no","why_left_out":"","odd_ok":"yes","row_id":"my7l16o0q76","who":"","entered":"2026-12-28 18:00","asked":"","changed":""},
+{"date":"2026-12-28","place":"","soil_no":"2","soil_kind":"sand_dry","kind":"free","nr":"4","guess":"","peak_kg":"1.3","cart_cm":"12","slip_cm":"2","gave":"nothing","film":"","note":"PRETEND, MADE UP","left_out":"no","why_left_out":"","odd_ok":"yes","row_id":"my7l16o0hel","who":"","entered":"2026-12-28 18:00","asked":"","changed":""},
+{"date":"2026-12-28","place":"","soil_no":"2","soil_kind":"sand_dry","kind":"free","nr":"5","guess":"","peak_kg":"1.4","cart_cm":"45","slip_cm":"2","gave":"nothing","film":"","note":"PRETEND, MADE UP","left_out":"no","why_left_out":"","odd_ok":"yes","row_id":"my7l16o012d","who":"","entered":"2026-12-28 18:00","asked":"","changed":""},
+{"date":"2026-12-28","place":"","soil_no":"2","soil_kind":"sand_dry","kind":"locked","nr":"1","guess":"","peak_kg":"2.9","cart_cm":"41","slip_cm":"4","gave":"nothing","film":"","note":"PRETEND, MADE UP","left_out":"no","why_left_out":"","odd_ok":"yes","row_id":"my7l16o0c1z","who":"","entered":"2026-12-28 18:00","asked":"","changed":""}
 ]
 }
 }

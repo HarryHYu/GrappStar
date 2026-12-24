@@ -110,7 +110,7 @@ If a motor on the closed dart does not stop by itself at the end within 8 s (the
 is above its real stall current. So press `i` once BEFORE each hold (it resets the peak), then hold, release, and
 press `i` again: the peak it prints is the stall current.
 
-The SLP pads were checked before they were wired (WIRING.md step B6: SLP to VIN 10 kilohm or more, or `OL`). A driver that
+The SLP pads were checked before they were wired (WIRING.md, "Find the SLP pad": SLP to VIN 10 kilohm or more, or `OL`). A driver that
 does not run any motor now: battery unplugged, look at wires 23 and 24, then with power on SLP must read 3.3 V.
 
 ## Step 3. Pods (DRV#1 A)

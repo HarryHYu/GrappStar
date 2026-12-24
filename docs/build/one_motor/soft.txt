@@ -1,0 +1,12 @@
+soft floor 0.03, grip 0.4, belly cover on, drills on, rolled 0: upright, 0.063 N m, 4.2 s, leg at 148
+soft floor 0.03, grip 0.4, belly cover on, drills on, rolled 10: upright, 0.063 N m, 4.2 s, leg at 148
+soft floor 0.03, grip 0.7, belly cover on, drills on, rolled 0: upright, 0.064 N m, 4.3 s, leg at 148
+soft floor 0.03, grip 0.7, belly cover on, drills on, rolled 10: upright, 0.064 N m, 4.3 s, leg at 148
+soft floor 0.06, grip 0.4, belly cover on, drills on, rolled 0: upright, 0.062 N m, 4.2 s, leg at 147
+soft floor 0.06, grip 0.4, belly cover on, drills on, rolled 10: upright, 0.062 N m, 4.2 s, leg at 147
+soft floor 0.06, grip 0.7, belly cover on, drills on, rolled 0: upright, 0.063 N m, 4.3 s, leg at 147
+soft floor 0.06, grip 0.7, belly cover on, drills on, rolled 10: upright, 0.063 N m, 4.3 s, leg at 147
+soft floor 0.1, grip 0.4, belly cover on, drills on, rolled 0: NOT upright, 0.061 N m, 16.0 s, leg at 178
+soft floor 0.1, grip 0.4, belly cover on, drills on, rolled 10: NOT upright, 0.061 N m, 16.0 s, leg at 178
+soft floor 0.1, grip 0.7, belly cover on, drills on, rolled 0: NOT upright, 0.063 N m, 16.0 s, leg at 178
+soft floor 0.1, grip 0.7, belly cover on, drills on, rolled 10: NOT upright, 0.063 N m, 16.0 s, leg at 178

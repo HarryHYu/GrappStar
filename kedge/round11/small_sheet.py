@@ -45,7 +45,7 @@ if __name__ == "__main__":
     lab(16, 257.5, "battery spring", 18.5, 249); lab(56, 257.5, "soft bridge", 71, 238); lab(14, 178.6, "nose end: hard wall", 19.4, 184); lab(52, 178.6, "bridge, squeezed", 68, 189)
     txt(88, 257.5, 108, ["Why: at a landing the cells flew off their rear contact, and the battery clamps could hold them off. Now the cell sits against a hard wall at the nose end. The bridge pushes the metal plate after it, so the contact stays closed.",
       "1. Put the battery spring into the round hole. Put the bridge into the pocket at the other end, its two legs to the wall.", "2. Lay the flat metal plate on the bridge, between its raised edges.", "3. Put a soft washer on the cell's button.",
-      "4. Button end first: push against the plate, then press the flat end down in front of the spring. Hard? Hold a strip of thin clear packaging in front of the plate like a shoehorn, push the cell down, pull the strip out.",
+      "Before the cell: an adult in the room, rings off, wooden table. No cell with a dent or torn skin. The two probe tips never touch.", "4. Button end first: push against the plate, then press the flat end down in front of the spring. Hard? Hold a strip of thin clear packaging in front of the plate like a shoehorn, push the cell down, pull the strip out.",
       "*Right when", "a. the flat end touches the wall. A gap? Tell me how wide it is: then your spring is too long.", "b. you push the cell 0.5 mm to the button end and it comes back by itself, ten times out of ten.", "c. your meter (volts, one probe on the spring, one on the plate) never drops while you knock the box, nose end down, on a folded towel.",
       "Never let one piece of metal touch spring and plate together."], 8.8, 3.85)
     # 2

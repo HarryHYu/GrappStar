@@ -36,7 +36,7 @@
 - **Mostly yes at 150 g:** the drills can get in. **A yes counts only if the right way got 1 cm deeper than the wrong way.** Else your hand pushed it in, not the thread. (Dry sand: both go in.)
 - **Bed, yes only at 300 g:** a gamble. **Only at 1 kg:** the push is missing. **No even at 1 kg:** this tip does not work in this soil.
 
-**Careful:** the point is sharp, keep the other hand out of its way. Never push harder than 1 kg. Not where cables or pipes lie. Stone hit? Do that try again. *We expect: calculated. One garden is mostly all yes or all no. Sign `expect/EXPECT.pdf` first.*
+**Careful:** glasses on, garden glove on the other hand, the point is sharp, keep the other hand out of its way. 6 to 10 in the morning or after 4, hat, water. Never push harder than 1 kg. Not where cables or pipes lie. Stone hit? Do that try again. *We expect: calculated. One garden is mostly all yes or all no. Sign `expect/EXPECT.pdf` first.*
 
 <div class="pb"></div>
 

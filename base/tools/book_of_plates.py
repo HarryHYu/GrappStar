@@ -29,7 +29,7 @@ from tools import print_sets as PS                 # noqa: E402
 BOOK, SPRINGS = (os.path.join(PS.OUT, n) for n in ("BOOK_1_launcher_by_hand.pdf", "BOOK_3_springs_and_shots.pdf"))
 HAND = [k for k, _ in A.ORDER][:8]
 STAGE = lambda s, n: os.path.join(BASE, "stages", s, "img", n)
-NIGHT = dict(p1="night 1", soft="day 1", p6="night 2", p4="day 2", p3="night 3", p7="night 4", p5="night 5", p2="night 6")
+DAY = dict(p1="day 1", soft="day 2", p6="day 2", p4="day 3", p3="day 3", p7="day 4", p5="day 5", p2="day 6")      # started at 7:00, all end before 22:00: nobody sleeps while it prints
 
 # For every plate: title, clean, check [(do, must, if not)], screws and inserts that go in for good, build, test, picture(s) of the test, what comes again in black.
 T = dict(
@@ -213,12 +213,12 @@ def plates():
     hours = sum(q["time_h"] for q in r.values())
     row = "".join(f"<tr><td><i class=k></i></td><td><b>{i}</b></td><td>{html.escape(A.FILE[k])}</td><td>{A._hm(r[k]['time_h'])}</td><td>{r[k]['grams']:.0f} g</td><td>{2 * i + 2}</td></tr>" for i, k in enumerate(HAND, 1))
     small = [("p1", 1), ("p6", 3), ("p4", 4), ("p7", 6), ("p5", 7)]
-    pages = [("", f"<h1>The launcher by hand: plate by plate</h1><p>One plate a night. Then two pages: <b>clean and check</b> on the left, <b>build and test</b> on the right.</p>"
+    pages = [("", f"<h1>The launcher by hand: plate by plate</h1><p>One long plate a day, or two short ones, started at 7 in the morning. Then two pages: <b>clean and check</b> on the left, <b>build and test</b> on the right.</p>"
               "<p class=w><b>No spring goes on in this book. No motor, no battery.</b></p>"
               "<p><b>Before plate 1:</b> 0_try_the_keys_first_PLA_with_brim, 50 minutes, 20 g. The keys fit? Then plate 1. How: TRY_THE_KEYS_FIRST.</p>"
               f"<table><tr><th></th><th>No.</th><th>File, in the folder ready</th><th>Time</th><th>Weight</th><th>Page</th></tr>{row}</table>"
               f"<p style='margin-top:2.5mm'><b>Print in this order, not by the numbers in the names.</b> {hours:.0f} hours in all. How to open a file: HOW_TO_OPEN_AND_PRINT. The program says another time or weight? <b>Stop only when it is more than a quarter off.</b></p>"
-              "<p><b>Before each plate:</b> is there more plastic on the roll than the weight in the table, plus 100 g? No: take a full roll. Look at the print after one hour.</p>"
+              "<p><b>Before each plate:</b> is there more plastic on the roll than the weight in the table, plus 100 g? No: take a full roll. <b>Somebody is at home and awake until it ends.</b> Look after 20 minutes, after 1 hour, then every hour. Smoke alarm in the room, nothing near that burns, not in the way out.</p>"
               "<div class=s style='margin:3mm 0'>" + "".join(f"<div>{img(P('n', k))}after plate {i}</div>" for k, i in small) + "</div>"
               "<h2>Three rules</h2><ol><li>The next plate starts only when all boxes of the last one are ticked.</li><li><b>Stop</b> means: do not print on. Photo of the two parts with a ruler beside them, into the chat.</li>"
               "<li>Left, right, front, rear: as you see it standing behind the launcher, looking the way the dart flies. The crank is on the left.</li></ol>")]
@@ -242,7 +242,7 @@ def plates():
         under = os.path.exists(P("u", k))
         two = f"<div><p style='margin:0'>{img(P('t', k))}</p><p>From above</p></div>" + (f"<div><p style='margin:0'>{img(P('u', k))}</p><p>Turned over. " + ("Sand: skirt. " if "brim" in A.FILE[k] else "") + "Red: knife</p></div>" if under else "<div></div>")
         ck = "".join(f"<tr><td><i class=k></i></td><td>{x(fill(a))}</td><td><b>{x(fill(b)).replace('<b>', '').replace('</b>', '')}</b></td><td>{x(fill(c))}</td></tr>" for a, b, c in t["check"])
-        pages.append(("l", f"<h1>{i}. {t['title']}</h1><p><span class=f>{A.FILE[k]}</span><br>{A._hm(r[k]['time_h'])}, {r[k]['grams']:.0f} g, {NIGHT[k]}</p><div class=two>{two}</div>"
+        pages.append(("l", f"<h1>{i}. {t['title']}</h1><p><span class=f>{A.FILE[k]}</span><br>{A._hm(r[k]['time_h'])}, {r[k]['grams']:.0f} g, {DAY[k]}</p><div class=two>{two}</div>"
                       "<h2>Clean</h2><ul>" + "".join(f"<li>{x(fill(q))}</li>" for q in t["clean"]) + "</ul>"
                       f"<h2>Check</h2><table class=c><tr><td></td><td>Do</td><td><b>Must</b></td><td>If not</td></tr>{ck}</table>"))
         need = [f"<b>{t['screws']} screw{'s' * (t['screws'] != 1)}</b>"] * bool(t["screws"]) + [f"<b>{t['inserts']} inserts</b>"] * bool(t["inserts"])

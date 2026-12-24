@@ -61,7 +61,7 @@ Arms, caps and drills are mirror images: a left one does not fit on the right. W
 
 **First hold one insert to a ruler.** The holes are 4 mm wide, made for an insert about 4 mm wide and 5 mm long. **Is yours about 5 mm wide? Then melt nothing in, and send the number in the chat.** It can split the plastic. The holes are then drawn new.
 
-**How:** soldering iron at 220 C (280 C for the black parts of the third build). Stand the insert straight on the hole, put the iron into it and let it sink slowly, with almost no force. Then hold something flat and metal on it for 10 seconds; the flat head of a screw fits into the side pockets. **Right when** a screw goes in straight by hand and the insert does not turn. Keep the other two inserts cold, they belong to the drills (step 14, second build).
+**How:** soldering iron at 220 C (280 C for the black parts of the third build). Iron in its stand, window open, glasses on, an adult at home. Stand the insert straight on the hole, put the iron into it and let it sink slowly, with almost no force. Then hold something flat and metal on it for 10 seconds; the flat head of a screw fits into the side pockets. **Right when** a screw goes in straight by hand and the insert does not turn. Keep the other two inserts cold, they belong to the drills (step 14, second build).
 
 ## 1  Battery contacts, battery board, the body's own wires (third build)
 

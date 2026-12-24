@@ -8,7 +8,7 @@ Our early warning is worth something only if digging in takes long enough. **Nob
 
 **You need:** from the [wheel test](../docs/next_version/wheel_test/WHEEL_TEST.md): one 4 cm wheel, tin with salt, guide, thread, paper cup, coins. Also: a spare drill motor, 2 nuts M3, a 30 cm ruler, tape, kitchen scale, `DIG_IN_DOTS.pdf` printed at 100 %.
 
-**Safety:** the motor runs on 12 V **only through a fuse, and an adult is there.** Plug out before a hand goes to the wheel. Glasses on. Never let the motor stand still under power.
+**Safety:** the motor runs on 12 V **only through a fuse, and an adult is there.** Plug out before a hand goes to the wheel. Use the lead with the 10 A fuse from evening C, read the battery card first. Hair tied back. Glasses on. Never let the motor stand still under power.
 
 **Build, 10 minutes**
 

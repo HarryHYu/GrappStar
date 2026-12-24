@@ -5,10 +5,10 @@
     <metadata key="printer_model_id" value="" />
     <metadata key="nozzle_diameters" value="0.4,0.4" />
     <metadata key="timelapse_type" value="0" />
-    <metadata key="prediction" value="12813" />
+    <metadata key="prediction" value="12809" />
     <metadata key="weight" value="49.74" />
     <metadata key="pause_count" value="0" />
-    <metadata key="first_layer_time" value="1094724301372105162752.000000" />
+    <metadata key="first_layer_time" value="0.000000" />
     <metadata key="outside" value="false" />
     <metadata key="support_used" value="true" />
     <metadata key="label_object_enabled" value="false" />

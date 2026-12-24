@@ -43,7 +43,7 @@
 | | **2:10** | **Ribs, 5 pairs** (`RIB_RING.pdf`, part 3). Changes the rings, measures. | Turns the wheels with the sticks. |
 | **3:05** | **3:55** | **One jar of loosened sand, closed.** Fills all holes. Counts pins, sticks, coins, rings, screws. Home. Evening: `SAND_EVENING.pdf`. | Films the empty place. A number is missing? Looks at the film. |
 
-**How to pull stands on the two sheets.** **All pins in while you dig,** also for "free": only then pull them out. **Turn the wheels a little faster than you pull:** the whole swing, 10 cm of rim, in 4 cm of way. **Scoop:** only the pull from 60 to 120 cm counts. It only slides: 0.
+**How to pull stands on the two sheets.** **All pins in while you dig,** also for "free": only then pull them out. **Turn the wheels a little faster than you pull:** the whole swing, 10 cm of rim, in 4 cm of way. **Scoop:** who pulls kneels or walks bent: straight in line, hand 2 m away, at most 15 cm above the ground. Only the pull from 60 to 120 cm counts. It only slides: 0.
 
 ## Stop
 

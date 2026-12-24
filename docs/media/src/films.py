@@ -12,8 +12,8 @@ FR = os.environ.get("GS_FRAMES") or os.path.join(os.path.expanduser("~"), "gs_re
 FPS = 24
 FILMS = {}
 heaps = []                                                    # where the ground itself changes
-EV = dict(turn_dart=0.0, turn_launcher=0.0, a_draw=0.5, b_shot=0.5, c_flight=0.6, b_shot2=0.5, c_flight2=0.6, j_gears=0.9, k_glass=0.0, m_glass_launcher=0.2, g_home3=0.9, e_drills2=0.9, d_righting2=0.9, a_draw2=0.5)
-POSTER = dict(turn_dart=0, turn_launcher=0, a_draw=150, b_shot=100, c_flight=60, d_righting=120, e_drills=150, f_pull=120, g_home=60, h_build_dart=165, i_build_launcher=280, j_gears=96, k_glass=70, m_glass_launcher=72, f_pull2=110, g_home2=120, g_home3=88, e_drills2=110, d_righting2=96, a_draw2=120, b_shot2=100, c_flight2=60, h_build_dart2=165, i_build_launcher2=280)                                                   # which frame is shown before the film runs (else the middle one)
+EV = dict(turn_dart=0.0, turn_launcher=0.0, a_draw=0.5, b_shot=0.5, c_flight=0.6, b_shot2=0.5, c_flight2=0.6, j_gears=0.9, k_glass=0.0, m_glass_launcher=0.2, g_home3=0.9, e_drills2=0.9, d_righting2=0.9, a_draw2=0.5, o_scoop_cut=0.4)
+POSTER = dict(turn_dart=0, turn_launcher=0, a_draw=150, b_shot=100, c_flight=60, d_righting=120, e_drills=150, f_pull=120, g_home=60, h_build_dart=165, i_build_launcher=280, j_gears=96, k_glass=70, m_glass_launcher=72, f_pull2=110, g_home2=120, g_home3=88, e_drills2=110, d_righting2=96, a_draw2=120, b_shot2=100, c_flight2=60, h_build_dart2=165, i_build_launcher2=280, o_scoop_cut=126)                                                   # which frame is shown before the film runs (else the middle one)
 OPT = S.OPT
 
 
@@ -743,6 +743,17 @@ def a_draw2():
 
 
 # ----------------------------------------------------------------
+@film(7.0)
+def o_scoop_cut():
+    """dry sand cut open along the middle of the scoop: the line pulls it to the left, it tips, bites, digs itself in until the sand holds it; then the sand that holds it glows a little"""
+    import scoopcut as K
+    tm = tmap([(0, 0), (0.80, 0), (1.75, 14), (2.30, 60), (5.10, 455), (5.60, 495), (5.80, 507), (7.0, 507)]); GLOW = (5.95, 6.5); way = lambda s: float(np.mean([tm(s + q) for q in np.linspace(-0.16, 0.16, 17)])) / 1000          # film second -> way of the pull, mm (data/scoop_cut.npz); sounds/tracks.py reads these times
+    d = K.Data(OPT.get("data")); sand = K.Sand(d); sc = K.Scoop(d); line = K.Cord(d, CORD); K.behind(); E.sun_sky(float(OPT.get("az", 306.0)), float(OPT.get("el", 27.0)), 4.4, 1.0); cam = E.camera((-0.2, -1.5, 0.2), (-0.2, 0, 0), 70, 5.6, (-0.2, 0, 0)); high = float(OPT.get("high", 0.20))
+    def fr(i):
+        s = i / FPS; p = way(s); u = ease((s - 0.9) / 5.0); x, w = -0.17 - 0.33 * u, 0.76 - 0.10 * ease((s - 1.0) / 5.6); z = 0.004 + 0.012 * (1 - u); y = -w * 70 / 36.0; cam_key(cam, (x, y, z + high), (x, 0.0, z), 70, (x, 0.0, z)); sand.set(p, 2.2 * ease((s - GLOW[0]) / (GLOW[1] - GLOW[0]))); sc.set(p); line.set(p, 1 - ease((s - 0.25) / 0.6), sand)
+    return fr
+
+
 def project(cam, p, W, H):
     """metres -> pixels from the top left"""
     q = (np.array(cam.matrix_world.inverted()) @ np.c_[p, np.ones(len(p))].T).T; q = q[q[:, 2] < -0.02]; z = -q[:, 2]; k = cam.data.lens / cam.data.sensor_width * W; return np.c_[W / 2 + k * q[:, 0] / z, H / 2 - k * q[:, 1] / z]
@@ -851,7 +862,7 @@ def main():
             at = y + 1
         if at != n: sys.exit(f"frames {at}..{n - 1} of {a[1]} are missing")
         print("all", n, "frames are there"); return
-    pos = [q for q in a[1:] if "=" not in q]; w, h, spp = (int(pos[0]), int(pos[1]), int(pos[2])) if len(pos) >= 3 else (1920, 1080, 24 if name.startswith('turn') or name == 'c_flight2' else 18)
+    pos = [q for q in a[1:] if "=" not in q]; w, h, spp = (int(pos[0]), int(pos[1]), int(pos[2])) if len(pos) >= 3 else (1920, 1080, 24 if name.startswith('turn') or name == 'c_flight2' else 9 if name == 'o_scoop_cut' else 18)
     for q in a[1:]:
         if "=" in q: k, v = q.split("=", 1); OPT[k] = v
     f, n, blur, still = FILMS[name]; out = OPT.get("dir") or os.path.join(FR, name); os.makedirs(out, exist_ok=True); fl = [int(x) for x in OPT["frames"].split(",")] if "frames" in OPT else list(range(int(OPT.get("from", 0)), min(n, int(OPT.get("to", n - 1)) + 1))); todo = [i for i in fl if not os.path.exists(f"{out}/{i:04d}.png")]

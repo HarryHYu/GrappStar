@@ -135,7 +135,7 @@ def launcher_tall():
 
 @shot
 def launcher_motor():
-    w = World(); t = w.m.ev["fire0"] - 0.05; w, L, d, f = launcher_field(t, seed=6); meadow(f, clear=0.60, dense=1.8); E.sun_sky(o("az", 232.0), o("el", 18.0), o("sun", 4.0), 1.0); E.camera(o("cam", (0.42, -1.18, 0.36)), o("tgt", (0.0, 0, 0.195)), o("lens", 55.0), o("f", 8.0), focus=o("focus", (-0.03, -0.14, 0.18)))
+    w = World(); t = w.m.ev["fire0"] - 0.05; w, L, d, f = launcher_field(t, seed=6); meadow2(f, 0.60, 1.8, h=o("trees", 8.0)); E.sun_sky(o("az", 232.0), o("el", 18.0), o("sun", 4.0), 1.0); E.camera(o("cam", (0.42, -1.18, 0.36)), o("tgt", (0.0, 0, 0.195)), o("lens", 55.0), o("f", 8.0), focus=o("focus", (-0.03, -0.14, 0.18)))
 
 
 @shot

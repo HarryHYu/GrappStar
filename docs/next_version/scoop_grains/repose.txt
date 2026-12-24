@@ -1,0 +1,7 @@
+sliding 0.2 rolling 0: runs from 8.2, slows down again below 13.5 degrees (tilted up to 39)
+sliding 0.3 rolling 0: runs from 14.2, slows down again below 16.9 degrees (tilted up to 39)
+sliding 0.5 rolling 0: runs from 14.7, slows down again below 20.5 degrees (tilted up to 39)
+sliding 0.5 rolling 0.1: runs from 21.7, slows down again below 22.2 degrees (tilted up to 39)
+sliding 0.5 rolling 0.2: runs from 25.0, slows down again below 25.0 degrees (tilted up to 39)
+sliding 0.5 rolling 0.4: runs from 29.4, slows down again below 27.2 degrees (tilted up to 39)
+sliding 0.7 rolling 0.4: runs from 33.7, slows down again below 27.9 degrees (tilted up to 39)

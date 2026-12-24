@@ -252,7 +252,7 @@ P("Only Diamond? Lay this page on page ~1~", """
 <h2>Second sand morning (with Conrad too): does the scoop hold more than the stuck cart?</h2>
 <p>Date (~9~, ~10~ or ~23~ January) <i class=n></i> &nbsp; <b>Only with dry sand [[sdeep]] cm deep, the owner says yes, an adult there all the time.</b> From [[am]]~:00~. No scoop, or page ~9~ said no? Free day.</p>
 <p><b>Bring:</b> the cart, load and all [[skg]] kg, its wheels tied to the frame (locked), the scoop, [[cord]] m of your ~1~ mm line (<b>no nylon</b>), luggage scale, stick with marks at ~60~ and [[slong]] cm, a coin, spade, towel, glasses, gloves, safety page ~2~.</p>
-<ol><li><b>At home:</b> knock the blobs off both front edges of the scoop, no filing: about as thick as three sheets of paper. Tape on [[scoins]] g of coins near the nose, [[scoin2]] g on each side of the line end.
+<ol><li><b>At home:</b> pull threads and blobs off both front edges of the scoop with scissors, no filing: about as thick as three sheets of paper. Tape on [[scoins]] g of coins near the nose, [[scoin2]] g on each side of the line end.
 <li><b>Five rounds of two pulls,</b> scoop and locked cart. A coin says which is first. Fresh, loosened sand each time. Towel over the cord, stand beside it, pull level, ~1~ cm a second.
 <li><b>Scoop:</b> lay it down by hand on nose and line end, nose toward you. <b>Never drop or throw it.</b> Pull [[slong]] cm. Write the highest kg <b>between ~60~ and [[slong]] cm</b>, from the film. It only slides on top: ~0~. <b>Stop at [[scoop]] kg.</b>
 <li><b>Cart:</b> wiggle it in to the axles. <b>Stop at [[cartsand]] kg.</b>

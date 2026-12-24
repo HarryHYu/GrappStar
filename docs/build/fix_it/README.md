@@ -34,6 +34,21 @@ Six fresh helpers (language programs, no people) got 60 faults described like a 
 
 The most important find of round one: "the lid does not go down" said "turn it by hand" without asking if a motor is inside. Now it asks. Of round two: a loaded launcher with loose loops on its drum was sent to "empty it with one shot". No sheet says that this is safe. Now: nobody touches it, ask for help. The repairs after round two are in `tree_j.py` and **no walk has tested them.**
 
+### Ten everyday questions (24 December, later)
+
+Five fresh helpers (language programs, no people) got ten questions, seven for this page and three for `today_page`. Then the worst places were repaired and two new ones got the same ten.
+
+| Question | Before, 5 readers | After, 2 readers |
+|---|---|---|
+| Back from the sand morning, where do I tell the number? (today page) | **0 of 5**, gave up after 5 to 9 taps | 2 of 2, 3 taps |
+| Two parts look the same, does it matter? | **0 of 5** | partly, 2 of 2: page found, not sure that it means their parts |
+| The drill went 14 mm deep, is that good? | 3 of 5, after 8 or 9 taps | 2 of 2, 1 and 4 taps |
+| The printer stopped in the night | 5 of 5 only partly, 3 to 5 taps | 2 of 2, 0 and 2 taps |
+| A piece snapped, does the pull count? | page found, no yes or no | 2 of 2 |
+| Scoop slides, drills screw out, warm cell, after a NO, after the ten drops | found by all | found by all |
+
+Part of the look-alike result is our question: it said "blue boards", and no paper names a colour. Two readers are few. Repaired after the second walk and not walked again: on the today page the print of the garden pieces now stands before the job, also after a NO. Still hard: the job after a NO is a wall of text, and "warm cell" starts with a red page.
+
 ## How long until the first tap works? (`test_slow.js`, a simulated phone, not a real one)
 
 | Reception | Danger now | What to do in a fire | Small tests | All pictures |

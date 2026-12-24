@@ -40,7 +40,7 @@ Under this depth after 40 turns, **both** sums are wrong there. One line can be 
 | Ordinary ground | 1 kg | **41 mm** | |
 | Lawn, hard ground | 1 kg | **12 mm** | |
 
-- **Ordinary ground at 150 g cannot prove us both wrong.** The range goes from 4 mm to all the way in. That is how little we know. But it can choose: **under 10 mm speaks against B.** Going in all the way does not refute A, it only makes A unlikely.
+- **Ordinary ground at 150 g cannot prove us both wrong.** The range goes from 4 mm to all the way in. That is how little we know. But it can choose: **under 10 mm speaks against B.** The hole after **10 turns** chooses better than after 40: **15 mm or more speaks against A, under 10 mm against B.** Going in all the way does not refute A, it only makes A unlikely.
 - **Turned the wrong way, 150 g, 40 turns:** ordinary ground 5 (3 to 8) mm (A), 8 (5 to 14) mm (B). A yes there: about 0 in 100. Of 100 ordinary gardens with a yes the right way, 100 and 99 go at least 1 cm deeper than the wrong way. **If the wrong way goes as deep, the test says nothing about the thread.**
 - **From 40 to 90 turns** we expect 5 mm or more only in 11 (A) to 24 (B) of 100 ordinary gardens. Most others stand still by then, or are all the way in.
 - **One garden is one soil.** So expect nearly all tries yes, or nearly all no. Half and half would surprise us.

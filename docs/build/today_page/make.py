@@ -74,7 +74,7 @@ def dart_prints():
     """the dart team's folder print_now holds nothing that the print list does not know"""
     known = {"round11_dummy_cell_alone_PLA.3mf", "round11_key_PLA.3mf", "round11_soft_parts_TPU.3mf", "round11_try_today_hard_pieces_PLA.3mf", "round11_try_today_soft_pieces_TPU.3mf"}          # key and soft parts are inside prints 6, 7 and 8
     new = {os.path.basename(f) for f in glob.glob(f"{R}/{NOW}/*.3mf")} - known; need(not new, f"new in {NOW}, not on the page yet: {sorted(new)}")
-    P = {re.sub(r"^\d+[a-e]?_|\.3mf$", "", p["file"]): p["file"] for p in json.load(open(f"{R}/{FP}print_these_next/list.json"))["plates"]}
+    P = {re.sub(r"^\d+[a-e]?_|\.3mf$", "", p["file"]): os.path.join(p["folder"], p["file"]) for p in json.load(open(f"{R}/{FP}print_these_next/list.json"))["plates"]}
     old = []
     for a, b in (("small_dart_plate_hard", "round11_try_today_hard_pieces_PLA"), ("small_dart_plate_soft", "round11_try_today_soft_pieces_TPU")):
         if len(shapes(f"{R}/{FP}print_these_next/{P[a]}")) != len(shapes(f"{R}/{NOW}/{b}.3mf")): old.append(a)

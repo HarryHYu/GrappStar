@@ -3,10 +3,10 @@
 @search A page about the launcher of GrappStar with a 3D model that can be taken apart and a moving side view of the real gears: one motor turns forward to draw springs and fire, backward to wind in a rope. It could also be found as a mechanism explainer, a gear animation or a how it works page. Black plastic, brass and soil colours.
 @run js/launcher-page.js
 <section class="shot right">
-  <img src="{{media/head-launcher.webp,media/photo-launcher.webp}}" alt="The launcher on the flat deck of a rover, a field behind it, springs drawn, the dart in its half pipe, blue gears and a silver motor in front" width="1920" height="1080" fetchpriority="high"><!--loop head-launcher once-->
+  <picture><source media="(max-width:640px)" srcset="media/photo-launcher-tall.webp" width="1080" height="1920"><img src="media/head-launcher.webp" alt="The launcher on the flat deck of a rover, a field behind it, springs drawn, the dart in its half pipe, blue gears and a silver motor in front" width="1920" height="1080" fetchpriority="high"></picture><!--loop head-launcher once wide-->
   <div class="in"><h1>One motor, two jobs</h1>
     <p class="lead">A motor that once moved a car's wipers draws the springs, throws the dart and winds the rope back in. The way it turns decides what it does.</p></div>
-  <p class="made"><!--if head-launcher-->Computer picture, calculated, not filmed. About 8 to 11 times faster than calculated<!--fi--><!--unless head-launcher-->Rendered from the drawings, not a photograph<!--fi--></p>
+  <p class="made"><!--if head-launcher-->Computer picture, calculated, not filmed<span class="wideonly">. About 8 to 11 times faster than calculated</span><!--fi--><!--unless head-launcher-->Rendered from the drawings, not a photograph<!--fi--></p>
 </section>
 
 <section class="bench plastic" aria-label="The launcher, close up">

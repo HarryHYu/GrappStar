@@ -54,7 +54,7 @@ E("alike", "Two things look alike: mark these six today", [
     "<b>Plastic body or strong black body?</b> All parts fit both. Battery cells go only into the strong black one. Write TEST on the plastic one.",
     "<b>Socket with 2 pins or 3 pins?</b> The ON plug goes only into the one with 2. Bright paint on the plug and on that socket.",
     "<b>Dummy battery or real cell?</b> Same size. The dummy is printed and light, 10 g. Write DUMMY on it. No real cell in the open box.",
-    "<b>Two small boards the same?</b> Perhaps the voltage converters. One gives 8.0 volts, the one for the dart 5.04. Tape on both, with the number. 8 volts kill the small computer.",
+    "<b>Two small boards the same?</b> Perhaps the voltage converters. One gives 8.0 volts, the one for the dart 5.04. Not sure which? Measure each one alone, before you join it. Tape on both, with the number: 8 volts kill the small computer.",
     "<b>Launcher parts, plain or strong black?</b> Yoke, sled, pins, axle, sleeve, keys. Plain ones can break with the first spring. A big S by pen on each black one.",
     "<b>Charger: LiPo 3S or LiIo 2S?</b> Flat pack: LiPo 3S. Round cells: LiIo 2S. The wrong one can start a fire. A second person reads it aloud.",
     "<b>Your two are not here?</b> Do not guess. Tap Still wrong and send a photo of both side by side."],

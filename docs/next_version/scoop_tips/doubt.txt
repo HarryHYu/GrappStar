@@ -1,0 +1,40 @@
+as it is
+   as in compare.py                               100  42  12   0   0
+   pressing down twice as strong against level    100  54  12   0   0
+   sand half as strong                            100 100 100 100 100
+   sand twice as strong                            46   0   0   0   0
+   hand 0.7 m away, not 2 m                       100  42  12   0   0
+   pulled at 5 cm/s                                92  29  12   4   0
+   steps half as long                             100  42   8   0   0
+   nose pressed 20 mm in                          100  12   0   0   0
+   nose pressed 30 mm in                          100 100  17   0   0
+40 g more at the nose
+   as in compare.py                               100 100 100  88  71
+   pressing down twice as strong against level    100 100 100 100 100
+   sand half as strong                            100 100 100 100 100
+   sand twice as strong                           100  12   0   0   0
+   hand 0.7 m away, not 2 m                       100 100 100  96  83
+   pulled at 5 cm/s                               100 100 100 100 100
+   steps half as long                             100 100 100  83  71
+   nose pressed 20 mm in                          100 100 100 100  38
+   nose pressed 30 mm in                          100 100 100 100  17
+120 g of coins on the middle of the blade
+   as in compare.py                               100 100 100 100 100
+   pressing down twice as strong against level    100 100 100 100 100
+   sand half as strong                            100 100 100 100 100
+   sand twice as strong                           100  12  29  17  17
+   hand 0.7 m away, not 2 m                       100 100 100 100 100
+   pulled at 5 cm/s                               100 100 100 100 100
+   steps half as long                             100 100 100 100 100
+V 20 up + 40 g nose
+   as in compare.py                               100 100 100 100 100
+   pressing down twice as strong against level    100 100 100 100 100
+   sand half as strong                            100 100 100 100 100
+   sand twice as strong                           100 100 100 100 100
+   hand 0.7 m away, not 2 m                       100 100 100 100 100
+   pulled at 5 cm/s                               100 100 100 100 100
+   steps half as long                             100 100 100 100 100
+   nose pressed 20 mm in                          100 100 100 100 100
+   nose pressed 30 mm in                          100 100 100 100 100
+plough like the measured one, 250 g
+   as in compare.py                               100 100 100 100 100

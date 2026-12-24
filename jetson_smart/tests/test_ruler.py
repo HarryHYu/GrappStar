@@ -95,7 +95,7 @@ def test_the_sentence_and_the_guesses():
     assert one == "The ruler said 30 cm, the webcam said 32.0 cm (middle of 5 pushes, 30.0 to 33.5); 4 of 5 were right to 3 cm."
     assert "said STUCK in 2 of 3" in more[1] and "0 of 3" in more[2] and "on 8 real recordings" in more[-1]
     assert eye_read.guesses(rows) == {"EYE-30cm": (32.0, 5), "EYE-spread": (3.5, 5), "EYE-10s": (32.0, 3), "EYE-10s-stuck": (0, 3), "EYE-20s": (33.0, 3), "EYE-20s-stuck": (2, 3), "EYE-dark": (0, 3), "EYE-still": (.4, 2)}
-    assert "not finished" in eye_read.words(rows[:3])[0] and "EYE-30cm" not in eye_read.guesses(rows[:3])
+    assert "not finished" in eye_read.words(rows[:3])[0] and not eye_read.guesses(rows[:3]) and not eye_read.guesses(rows[5:])
 
 
 def test_reading_takes_the_last_day(monkeypatch, tmp_path, capsys):

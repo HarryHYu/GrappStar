@@ -1,0 +1,9 @@
+starts at 3, 15, 30, 45, 60 degrees; hold = grams on the thread after 10 cm
+small, as it is                  salt       digs in, of 100:  92  12   0   0   0   of them upright:   8   0   0   0   0   rests at 69, ends at nan degrees; hold from 3 degrees 150.33, from 60 18.27
+small, 2.5 g at the nose         salt       digs in, of 100: 100 100 100  88  75   of them upright:  92  25  12   8   0   rests at 64, ends at 42 degrees; hold from 3 degrees 203.82, from 60 155.55
+small, 4 g at the nose           salt       digs in, of 100: 100 100 100 100 100   of them upright: 100  46  29  29  25   rests at 59, ends at 32 degrees; hold from 3 degrees 215.54, from 60 226.40
+small, 8 g of coins on the middle of the blade salt       digs in, of 100: 100 100 100 100 100   of them upright: 100  42  38  38  29   rests at 59, ends at 30 degrees; hold from 3 degrees 211.09, from 60 242.16
+small V 20                       salt       digs in, of 100:   0   8   0   0   0   of them upright:   0   0   0   0   0   rests at 67, ends at nan degrees; hold from 3 degrees 15.69, from 60 14.98
+small V 20, 2.5 g at the nose    salt       digs in, of 100: 100  58  50  12   0   of them upright:   0   0   0   0   0   rests at 60, ends at nan degrees; hold from 3 degrees 84.00, from 60 43.79
+small V 20, 4 g at the nose      salt       digs in, of 100: 100 100 100  83  67   of them upright:  67   0   0   0   0   rests at 56, ends at 54 degrees; hold from 3 degrees 79.31, from 60 73.46
+small V 20, 8 g of coins on the middle salt       digs in, of 100:  83   8   0   0   0   of them upright:   0   0   0   0   0   rests at 63, ends at nan degrees; hold from 3 degrees 118.01, from 60 51.04

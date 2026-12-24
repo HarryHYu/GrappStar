@@ -6,7 +6,7 @@ import pytest
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 FILES = set(subprocess.run(["git", "-C", ROOT, "-c", "core.quotepath=off", "ls-files"], capture_output=True, text=True, check=True).stdout.splitlines())
 DIRS = {f.rsplit("/", i)[0] for f in FILES for i in range(1, f.count("/") + 1)}
-PAGES = ["docs", "docs/build", "docs/report", "docs/review", "docs/classpack", "kedge", "base", "firmware", "jetson", "jetson_smart", "testkit", "site"]
+PAGES = ["docs", "docs/build", "docs/report", "docs/review", "docs/classpack", "kedge", "base", "firmware", "jetson", "jetson_smart", "testkit", "site", "systest", "scripts", "render"]
 FULL = {"docs": ".md .pdf", "docs/build": ".md .pdf .html", "docs/report": ".md .pdf", "docs/review": ".md"}       # here every paper must be named
 LEFT_OUT = {                                                     # paper -> why its page does not name it
     "docs/build/Commands_Cheat_Sheet.pdf": "part of the big guide", "docs/build/Wiring_Cheat_Sheet_Base.pdf": "part of the big guide", "docs/build/Wiring_Cheat_Sheet_Dart.pdf": "part of the big guide",

@@ -13,6 +13,7 @@
 
 **Everything else, only if you want to know more:**
 
+- [All numbers of the machine in one list](NUMBERS.md), and [those of the tests](build/TEST_NUMBERS.md)
 - [The best argument against it](learn/AGAINST.md), and [every sum done by hand](learn/KNOW_YOUR_MACHINE.md)
 - [A practice page for questions](learn/practice/index.html): download it, open it in a browser
 - [What comes next](next_version/README.md): which paper counts for which question

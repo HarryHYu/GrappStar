@@ -194,6 +194,7 @@ NEXT = [
     ('a 25 cm screw and a plough of 500 g', NV, 'Print a 25 cm screw')]
 page = re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', open(SITE + '/next.html', encoding='utf8').read().replace('&nbsp;', ' ')))
 page = page[page.index('What we test first'):page.index('Three years, if the soil agrees')]
+if os.path.exists(DOCS + '/next_version/which_ground/careful.txt'): NEXT += [('are about 0.6. If that is right', 'report/HOW_HARD_SOURCES.md', r'0\.57 \(one jerk on a car that drove along\) and 0\.6 \(army rule, tracks up to the hub in mud')]
 wrong = []
 for words, file, there in NEXT:
     if words not in page: wrong.append('not on the page: ' + words)

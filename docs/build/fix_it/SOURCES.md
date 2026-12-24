@@ -389,10 +389,10 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | docs/safety/TEST_DAY_CARD_HAND.md:25 | The yoke leans on the red bar? Never pull the bar out first. |
 |  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:16 | 20 m long, 10 m |
 |  |  | firmware/base/BENCH_TEST.md:153 | look from 2 m away that the dart is in and tied on, then `cal seated` |
-| `ld_again` | Question: Plug out, 2 minutes over. Feel the rope again: does it give way about 1 cm? | base/tools/stages.py:963 | feel the line again first, as in step 2. |
+| `ld_again` | Question: Plug out, 2 minutes over. Feel the rope again: does it give way about 1 cm? | base/tools/stages.py:964 | feel the line again first, as in step 2. |
 |  |  | docs/safety/EMERGENCY_CARD.md:18 | The adult, from behind, one finger on the line between drum and rail: |
 | `ld_bar2` | Question: Is a window free in the rail, just in front of the cross piece? | firmware/base/BENCH_TEST.md:57 | use the window just in front of the yoke, never one behind it. |
-| `ld_in2` | Red page: Red bar in again, from the left | base/tools/stages.py:963 | It gives way: bar in again as in step 3, then go on with step 5. |
+| `ld_in2` | Red page: Red bar in again, from the left | base/tools/stages.py:964 | It gives way: bar in again as in step 3, then go on with step 5. |
 |  |  | base/stages/4_launcher/img/4_launcher.md:86 | it slides back 3 mm and its hook sits behind the far wall |
 | `ld_hand` | Answer: Empty it with the hand crank. An adult does it | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 12 | push the plain end in with the pliers |
 |  |  | base/print_sets/HOW_TO_BUILD_2_motor_side.pdf page 12 | Never push on past the stop: behind it are the springs. |
@@ -629,7 +629,7 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `dw3n` | Answer: The program is not on it | firmware/dart/README.md:22 | File > Open `firmware/dart/kedge_dart/kedge_dart.ino` |
 | `dg1` | Question: Is the phone in the WiFi KEDGE? | firmware/dart/README.md:43 | join WiFi `KEDGE`, password `grappstar` |
 | `dg1n` | Answer: Join KEDGE and stay there | firmware/dart/README.md:43 | ("no internet" is normal) |
-|  |  | jetson/README.md:682 | tell it to stay connected; turn off mobile data switching |
+|  |  | jetson/README.md:686 | tell it to stay connected; turn off mobile data switching |
 | `dg2` | Question: Did you type the address with http, not https? | firmware/dart/README.md:43 | Open `http://192.168.4.1` |
 | `dg2n` | Answer: Type exactly this | firmware/dart/README.md:43 | Open `http://192.168.4.1` |
 | `dg3` | Question: Is another phone or computer open on the dart too? | firmware/dart/FAILURE_MODES.md:67 | one phone on the dart at a time |
@@ -674,7 +674,7 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | firmware/dart/BENCH_TEST.md:109 | so a wrong axis makes it try to right a dart that already lies on its belly |
 | `dx2n` | Answer: The sensor board stands on edge or is turned | firmware/dart/BENCH_TEST.md:108 | find the up axis in step 7 and set `imuUpAxis` to it |
 | `n5` | Answer: That is right | firmware/dart/BENCH_TEST.md:203 | refused: no foot on this dart |
-| `n0` | Question: Does the page show a fault word in the first line? | firmware/dart/kedge_dart/kedge_logic.h:890 | return "fault latched: send stop first" |
+| `n0` | Question: Does the page show a fault word in the first line? | firmware/dart/kedge_dart/kedge_logic.h:900 | return "fault latched: send stop first" |
 | `n0y` | Answer: Press STOP first | firmware/dart/FAILURE_MODES.md:8 | A fault stays on (phase `FAULT`, everything off, disarmed) until `/stop` |
 | `n01` | Question: Is the loop plug in, and the USB cable out? | firmware/dart/README.md:37 | Nothing can move on USB alone: the motors get power only from the battery side. |
 | `n01n` | Answer: USB out, loop plug in | firmware/dart/README.md:37 | Nothing can move on USB alone |
@@ -751,18 +751,18 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `ds1` | Question: Did it stop because it reached its end? | firmware/dart/README.md:109 | A motor driven into an end stop stops on stall. |
 |  |  | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:258 | Swing both arms down until they stop (about 50 degrees) |
 | `ds1y` | Answer: This is normal | firmware/dart/README.md:109 | A motor driven into an end stop stops on stall. |
-| `ds2` | Question: Does the page go away or start again from the beginning? | firmware/dart/kedge_dart/kedge_logic.h:685 | ev("boot, motors off") |
+| `ds2` | Question: Does the page go away or start again from the beginning? | firmware/dart/kedge_dart/kedge_logic.h:692 | ev("boot, motors off") |
 | `ds3` | Question: Does it always stop after about 2 seconds? | firmware/dart/README.md:108 | a total hold cap (8 s, 2 s without the |
 | `ds3y` | Answer: The current sensor is missing | firmware/dart/README.md:108 | a total hold cap (8 s, 2 s without the |
 |  |  | firmware/dart/FAILURE_MODES.md:39 | hand keys only, 2 s at most |
 | `ds4` | Question: Does it always stop after about 8 seconds? | firmware/dart/BENCH_TEST.md:192 | a hold is capped at 8 s |
 | `ds4y` | Answer: This is normal: press again | firmware/dart/BENCH_TEST.md:192 | a hold is capped at 8 s: if it is not there yet |
-| `ds5` | Question: Does the page write: WiFi client lost, or keys released? | firmware/dart/kedge_dart/kedge_logic.h:923 | ev("WiFi client lost, motors stopped") |
+| `ds5` | Question: Does the page write: WiFi client lost, or keys released? | firmware/dart/kedge_dart/kedge_logic.h:934 | ev("WiFi client lost, motors stopped") |
 | `ds5y` | Answer: The phone let go | firmware/dart/FAILURE_MODES.md:65 | no repeat for 350 ms |
 |  |  | firmware/dart/FAILURE_MODES.md:67 | one phone on the dart at a time |
-| `ds6` | Question: Does it write: draws no current? | firmware/dart/kedge_dart/kedge_logic.h:1162 | deploy draws no current: wire open or shorted |
-| `ds7` | Question: Does it write: over current, or LOW RAIL? | firmware/dart/kedge_dart/kedge_logic.h:1039 | TRIP: over current, all stopped |
-| `ds7b` | Question: Is it LOW RAIL? | firmware/dart/kedge_dart/kedge_logic.h:1040 | LOW RAIL: battery flat, all stopped |
+| `ds6` | Question: Does it write: draws no current? | firmware/dart/kedge_dart/kedge_logic.h:1173 | deploy draws no current: wire open or shorted |
+| `ds7` | Question: Does it write: over current, or LOW RAIL? | firmware/dart/kedge_dart/kedge_logic.h:1050 | TRIP: over current, all stopped |
+| `ds7b` | Question: Is it LOW RAIL? | firmware/dart/kedge_dart/kedge_logic.h:1051 | LOW RAIL: battery flat, all stopped |
 | `ds8` | Answer: It ran against something half way | firmware/dart/BENCH_TEST.md:127 | `stalled: deploy at ... mA, stopped` |
 |  |  | firmware/dart/README.md:133 | are guesses from motor data and older bench |
 | `dr1` | Question: Is the battery above 7.4 volts? | firmware/dart/WIRING.md:99 | Under 7.4 V: charge first. |
@@ -851,12 +851,12 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `w_over3` | Answer: The pair with the wrong number has the short | firmware/dart/FAILURE_MODES.md:31 | plug out, look for a short |
 |  |  | firmware/dart/BENCH_TEST.md:323 | A wire with a cut or a flat spot at the slot: replace it. |
 | `w_low` | Answer: The battery is empty, or a contact is weak | firmware/dart/FAILURE_MODES.md:54 | charge, check wires 8 to 11 |
-|  |  | firmware/dart/kedge_dart/kedge_logic.h:123 | 2S at 2.8 V per cell under load |
+|  |  | firmware/dart/kedge_dart/kedge_logic.h:125 | 2S at 2.8 V per cell under load |
 |  |  | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:7 | a **soft bridge** behind the rear metal plate pushes it after them |
 | `w_cs` | Answer: The current sensor went silent while the dart worked | firmware/dart/FAILURE_MODES.md:40 | 3 failed reads (15 ms) |
 |  |  | firmware/dart/FAILURE_MODES.md:39 | check wires 25, 27, 29, 31 |
 | `w_dj` | Answer: The drills are stuck in the ground | firmware/dart/FAILURE_MODES.md:22 | one more `/release`, then dig it out |
-|  |  | firmware/dart/kedge_dart/kedge_logic.h:1218 | release: drills jammed (rocked 5 times) |
+|  |  | firmware/dart/kedge_dart/kedge_logic.h:1229 | release: drills jammed (rocked 5 times) |
 | `w_pj` | Question: Look from outside: are the arms folded along the body? | firmware/dart/FAILURE_MODES.md:23 | if they are in fact folded: STOP, hold `!` until they stop by themselves |
 | `w_pjy` | Answer: They are up. Tell the dart | firmware/dart/FAILURE_MODES.md:23 | if they are in fact folded: STOP, hold `!` until they stop by themselves |
 | `w_pjn` | Answer: The soil holds the arms | firmware/dart/FAILURE_MODES.md:23 | Pods held in the soil on the way up |
@@ -905,7 +905,7 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `mh1` | Question: Hold the button pods up (key !) until the arms stop. Is it fully up now? | firmware/dart/FAILURE_MODES.md:19 | hold `!` until the pods stop |
 | `mh1y` | Answer: Good. It had only slipped a little | firmware/dart/FAILURE_MODES.md:19 | The count allows for it after the next release |
 | `mh1n` | Answer: Print the two thick round shafts again | firmware/dart/BENCH_TEST.md:170 | print the two couplers again |
-|  |  | firmware/dart/BENCH_TEST.md:166 | 1.5 g each to print again |
+|  |  | firmware/dart/BENCH_TEST.md:166 | 8 g and 51 minutes to print again |
 | `mr1` | Question: Is the dart in the ground with a tight rope? | docs/safety/EMERGENCY_CARD.md:21 | Never cut it: the dart is OUT there, and the rope flies back at you. |
 | `mr2` | Answer: Thread it round the post | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:216 | Push the free end of the ring into the left hole and keep following the curve until it comes out on the right. |
 |  |  | kedge/pack_v39/img/KEDGE_round11_build_in_pictures.md:214 | You need thin rope, up to about 1.5 mm. |
@@ -1431,20 +1431,20 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | docs/build/ELECTRONICS_BUILD.md:1281 | charge (3.6 V per cell at rest is the latest); tight barrel |
 |  |  | docs/build/ELECTRONICS_BUILD.md:1134 | The Jetson branch is separate from the wiper |
 | `j3` | Question: Type: ls /dev/ttyACM*  Does a name come? | jetson/README.md:201 | expect /dev/ttyACM0 |
-| `j3n` | Answer: Cable or socket | jetson/README.md:663 | Use the DevKitC port marked USB and a data cable |
+| `j3n` | Answer: Cable or socket | jetson/README.md:667 | Use the DevKitC port marked USB and a data cable |
 |  |  | jetson/README.md:200 | expect a line with 303a:1001 (Espressif) |
 | `j3y` | Answer: Teach it which board is the launcher | jetson/README.md:210 | It prints `ESP32-S3 board on /dev/ttyACM0, serial ...` |
 |  |  | jetson/README.md:222 | `/dev/grappstar-base -> ttyACM0` means it worked |
-|  |  | jetson/README.md:675 | Stop the service (`sudo systemctl stop grappstar`) |
-| `j4` | Question: Does your phone see the WiFi KEDGE beside the dart? | jetson/README.md:680 | Jetson not on KEDGE, dart off, or out of range |
+|  |  | jetson/README.md:679 | Stop the service (`sudo systemctl stop grappstar`) |
+| `j4` | Question: Does your phone see the WiFi KEDGE beside the dart? | jetson/README.md:684 | Jetson not on KEDGE, dart off, or out of range |
 | `j4y` | Answer: Bring the rover computer into KEDGE | jetson/README.md:365 | bash setup/field.sh field |
-|  |  | jetson/README.md:680 | `nmcli connection up kedge`, power the dart, move closer |
-| `j5` | Question: Is the phone in the same WiFi as the rover computer? | jetson/README.md:681 | phone on a different network, wrong address, or serve not running |
-| `j5n` | Answer: Join KEDGE with the phone | jetson/README.md:682 | tell it to stay connected; turn off mobile data switching |
-| `j5y` | Answer: Address and program | jetson/README.md:681 | Find the address with `hostname -I` |
+|  |  | jetson/README.md:684 | `nmcli connection up kedge`, power the dart, move closer |
+| `j5` | Question: Is the phone in the same WiFi as the rover computer? | jetson/README.md:685 | phone on a different network, wrong address, or serve not running |
+| `j5n` | Answer: Join KEDGE with the phone | jetson/README.md:686 | tell it to stay connected; turn off mobile data switching |
+| `j5y` | Answer: Address and program | jetson/README.md:685 | Find the address with `hostname -I` |
 |  |  | jetson/README.md:384 | Open `http://192.168.4.x:8080` |
-|  |  | jetson/README.md:686 | \| Port 8080 already in use \| |
-| `j6` | Question: Is the small antenna on the video sender in the dart? | jetson/README.md:678 | RC832 channel does not match the VTX, antenna missing, dart off or too far |
+|  |  | jetson/README.md:690 | \| Port 8080 already in use \| |
+| `j6` | Question: Is the small antenna on the video sender in the dart? | jetson/README.md:682 | RC832 channel does not match the VTX, antenna missing, dart off or too far |
 | `j6n` | Answer: Antennas on first | jetson/README.md:246 | a VTX powered without an antenna can burn out |
 | `j6y` | Answer: Go through the channels | jetson/README.md:279 | press the button to step through channels until |
 |  |  | jetson/README.md:282 | some snow and dropouts are normal |
@@ -1453,20 +1453,20 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | kedge/pack_v39/wire_cut_list.csv:20 | MP1584 OUT-,VTX GND |
 | `j7b` | Answer: The three wires of the camera | kedge/pack_v39/wire_cut_list.csv:23 | Camera video (yellow),VTX video in |
 |  |  | kedge/pack_v39/KEDGE_round11_run_sheet.pdf page 2 | Only the camera's three wires (20 to 22) may stay |
-| `j7c` | Question: Does the receiver on the rover have a light on? | jetson/README.md:679 | check the yellow video cable and RC832 power |
+| `j7c` | Question: Does the receiver on the rover have a light on? | jetson/README.md:683 | check the yellow video cable and RC832 power |
 | `j7cn` | Answer: The receiver has no power | docs/build/ELECTRONICS_BUILD.md:1204 | 1 A inline fuse right at the tap |
 |  |  | docs/build/ELECTRONICS_BUILD.md:1205 | RC832 label first. |
 | `j7d` | Answer: Cable, then program | jetson/README.md:248 | Connect the RC832 video out (yellow) to the dongle's |
 |  |  | jetson/README.md:278 | If the picture is black or you see JPEG errors with one, try the other. |
-| `j8` | Question: Does it say busy? | jetson/README.md:677 | \| Camera "busy" or will not open \| |
-| `j8y` | Answer: Another program has the camera | jetson/README.md:677 | `sudo fuser /dev/video*` shows who holds it |
+| `j8` | Question: Does it say busy? | jetson/README.md:681 | \| Camera "busy" or will not open \| |
+| `j8y` | Answer: Another program has the camera | jetson/README.md:681 | `sudo fuser /dev/video*` shows who holds it |
 | `j8n` | Answer: Say which picture format it should take | jetson/README.md:274 | python3 -m grappstar serve --fourcc YUYV |
 |  |  | jetson/README.md:62 | python3 -m grappstar cameras |
 | `j9` | Answer: It sits in the dart's WiFi. That has no internet | jetson/README.md:366 | back to the home WiFi (remembers which one |
 |  |  | jetson/README.md:327 | `nmcli connection up ` |
-| `j10` | Question: Is it: Permission denied? | jetson/README.md:673 | \| `Permission denied` on the serial port or camera \| |
-| `j10y` | Answer: Join the right groups | jetson/README.md:673 | `bash setup/install.sh --no-apt`, then log out and in (or reboot) |
-| `j10n` | Answer: It is running already | jetson/README.md:686 | Or use `--port 8081` |
+| `j10` | Question: Is it: Permission denied? | jetson/README.md:677 | \| `Permission denied` on the serial port or camera \| |
+| `j10y` | Answer: Join the right groups | jetson/README.md:677 | `bash setup/install.sh --no-apt`, then log out and in (or reboot) |
+| `j10n` | Answer: It is running already | jetson/README.md:690 | Or use `--port 8081` |
 | `gu1` | Question: Was the rope loose? | kedge/sim_righting/ground_check/REPORT.md:58 | **The line must be loose.** Pull of 1 newton: 20 of 20. With 2 or 3 newtons: 0 of 40 |
 | `gu1n` | Answer: Give it loose rope and try again | kedge/sim_righting/ground_check/REPORT.md:58 | **The line must be loose.** |
 |  |  | kedge/DART_PULLTEST.md:25 | pull gently toward you the whole time the drills run |
@@ -1504,18 +1504,18 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | docs/report/after_the_drill_test/PLAN_HALF.md:33 | **four drill ends:** `DRILL_ENDS_1_with_knob_PLA.3mf` |
 | `gbt3` | Answer: No: do not believe it yet | docs/report/after_the_drill_test/PLAN_NO.md:11 | right way round (two dents: right, one dent: left)? Point not broken? Then the other drill, in a second place. |
 |  |  | docs/report/after_the_drill_test/PLAN_NO.md:7 | **So the dart as it is cannot anchor here.** |
-| `gb5` | Question: Did a drill hit a stone, a root or an old hole? | firmware/dart/kedge_dart/kedge_logic.h:1173 | auto: drills stalled (stone?), pods carry on |
+| `gb5` | Question: Did a drill hit a stone, a root or an old hole? | firmware/dart/kedge_dart/kedge_logic.h:1184 | auto: drills stalled (stone?), pods carry on |
 | `gb5y` | Answer: Take a fresh spot | testkit/protocols/T1_drill_bite.md:38 | Stones, roots: write them down, count the try. |
 |  |  | testkit/protocols/T1_drill_bite.md:37 | The same hole again. |
 | `gb6` | Answer: Measure how deep they are | testkit/protocols/T1_drill_bite.md:27 | both drills 40 mm deep, tail flat, both arms down on their stops |
 |  |  | firmware/dart/FAILURE_MODES.md:21 | `depth_limited` (so they can still come out) |
-| `ga1` | Question: Does the page show a warning, or is the tail up in the air? | docs/test_runs/HARD_GROUND.md:105 | It never ends in a fault and never says "not anchored". |
-|  |  | docs/test_runs/HARD_GROUND.md:106 | It usually adds the warning `tail_up`. |
-| `ga2` | Question: Are both drills at least 40 mm in the ground? | docs/test_runs/HARD_GROUND.md:157 | If the tips skate sideways, the tail is not lifted. Then nothing warns. |
+| `ga1` | Question: Does the page show a warning, or is the tail up in the air? | docs/test_runs/HARD_GROUND.md:133 | It never ends in a fault and never says "not anchored". |
+|  |  | docs/test_runs/HARD_GROUND.md:134 | It usually adds the warning `tail_up`. |
+| `ga2` | Question: Are both drills at least 40 mm in the ground? | docs/test_runs/HARD_GROUND.md:185 | If the tips skate sideways, the tail is not lifted. Then nothing warns. |
 |  |  | testkit/protocols/T1_drill_bite.md:27 | both drills 40 mm deep, tail flat, both arms down on their stops |
-| `ga1y` | Answer: It is not in the ground. Do not pull again | docs/test_runs/HARD_GROUND.md:177 | In three others (3 to 4 N) Retry simply dragged the dart home. |
-|  |  | docs/test_runs/HARD_GROUND.md:116 | In all four cases where the arms stopped early, the student chose "Pull gently". |
-|  |  | docs/test_runs/HARD_GROUND.md:117 | The real pull in the model was 0.0 N. |
+| `ga1y` | Answer: It is not in the ground. Do not pull again | docs/test_runs/HARD_GROUND.md:205 | In three others (3 to 4 N) Retry simply dragged the dart home. |
+|  |  | docs/test_runs/HARD_GROUND.md:144 | In all four cases where the arms stopped early, the student chose "Pull gently". |
+|  |  | docs/test_runs/HARD_GROUND.md:145 | The real pull in the model was 0.0 N. |
 | `gs_1` | Question: Were both arms all the way down, before you pulled? | kedge/DART_PULLTEST.md:83 | are they all the way down, resting on their printed stops? |
 | `gs2_` | Question: Did it hold about this much before it slipped? | kedge/DART_PULLTEST.md:43 | \| Freshly dug garden bed \| 10 to 28 N \| 1.0 to 2.9 kg \| |
 |  |  | kedge/DART_PULLTEST.md:44 | \| Settled, moist garden soil \| 20 to 60 N \| 2 to 6 kg \| |
@@ -1539,28 +1539,28 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | firmware/dart/FAILURE_MODES.md:72 | disarms and starts |
 | `gn3` | Answer: It restarted at the landing | firmware/dart/FAILURE_MODES.md:55 | Short power cut (plug or cell contact bounces at the impact) |
 |  |  | docs/safety/BATTERY_CARD.md:30 | After a hard landing look at the round cells. |
-| `gw1` | Question: Are you closer than 5 m to the dart? | jetson/README.md:680 | power the dart, move closer |
+| `gw1` | Question: Are you closer than 5 m to the dart? | jetson/README.md:684 | power the dart, move closer |
 | `gw1n` | Answer: Walk closer, from the side | firmware/dart/FAILURE_MODES.md:66 | **carries on to the end by itself**, with all its limits |
 | `gw1y` | Answer: Wait 10 seconds, then look again | firmware/dart/BENCH_TEST.md:97 | the page comes back within about 10 s |
 |  |  | docs/build/ELECTRONICS_BUILD.md:127 | and only then pick the dart up. An armed dart |
 | `g_norel` | Red page: Rope loose first. Nobody in line with it | docs/safety/EMERGENCY_CARD.md:21 | Stop the motor. The rope stays tight without power. Nobody in line with the rope. |
 |  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:32 | Stand 3 m to the side, glasses on, nobody below the rover. |
 | `gl1` | Question: Press RELEASE. Do you hear the drills turn? | firmware/dart/BENCH_TEST.md:260 | the drills unscrew for about 6 s, the pods go up |
-|  |  | jetson/README.md:590 | in firm ground up to 3 minutes |
+|  |  | jetson/README.md:594 | in firm ground up to 3 minutes |
 | `gl2` | Answer: Wait for the word released | firmware/dart/FAILURE_MODES.md:22 | rocks them in and out up to 5 times |
 |  |  | firmware/dart/FAILURE_MODES.md:22 | one more `/release`, then dig it out |
 | `gl3` | Question: Is the page still there? | firmware/dart/FAILURE_MODES.md:53 | `/release` always works |
 | `g_dig` | Answer: Dig it out | firmware/dart/FAILURE_MODES.md:22 | one more `/release`, then dig it out |
 |  |  | docs/build/src/02_safety.md:74 | Hold the dart by the body, never near an arm or the leg. |
 | `gt_s` | Red page: STOP. Hold the rover | docs/rover/MOUNTING_SHEET.pdf page 2 | Rear wheels lift (with sticks: more than 5 cm): STOP, hold the rover, roll it forward by hand. |
-|  |  | jetson/README.md:634 | The line stays tight then |
+|  |  | jetson/README.md:638 | The line stays tight then |
 | `gt1` | Question: Did you do the tipping test? | docs/rover/MOUNTING_SHEET.pdf page 2 | Pull slowly until the rear wheels just lift. Read the scale. |
 | `gt1n` | Answer: Do it before the winch pulls again | docs/rover/MOUNTING_SHEET.pdf page 2 | times and take the lowest |
 |  |  | docs/rover/MOUNTING_SHEET.pdf page 2 | The program doesn't notice tipping. |
-|  |  | jetson/README.md:631 | scale in kg: times 10 |
+|  |  | jetson/README.md:635 | scale in kg: times 10 |
 | `gt2` | Answer: Make it harder to tip | docs/rover/MOUNTING_SHEET.pdf page 2 | Let them reach 20 cm ahead of the front wheels |
 |  |  | branch helper/brief: NUMBERS.md:25 | launcher midway between the axles or up to 3 cm behind |
-|  |  | jetson/README.md:589 | not faster than the line |
+|  |  | jetson/README.md:593 | not faster than the line |
 | `gr_s` | Red page: STOP. Nobody in line with the rope | docs/safety/EMERGENCY_CARD.md:21 | Never cut it: the dart is OUT there, and the rope flies back at you. |
 |  |  | docs/safety/TEST_DAY_CARD_MOTOR.md:32 | Stand 3 m to the side, glasses on, nobody below the rover. |
 | `gr1` | Question: Is it caught at the rover: wheel, corner, or beside the launcher's nose? | docs/rover/MOUNTING_SHEET.pdf page 2 | Rope runs straight ahead, at most 30 degrees to the side. |
@@ -1590,7 +1590,7 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | docs/next_version/drill_bite/BITE_TEST.md:15 | New spot for every try, 10 cm from the last one. |
 | `sd4` | Question: Is it still under 1 cm deep after 40 turns? | docs/next_version/drill_bite/BITE_TEST.md:19 | **NO** = still under **1 cm** after 40 turns. |
 | `sd4y` | Answer: This is a NO. A NO is a result | docs/next_version/drill_bite/BITE_TEST.md:15 | Write how deep the point is after **10, 20 and 40 turns** |
-|  |  | testkit/tools/enter_words.js:304 | In mm along the drill. Not in at all is 0. |
+|  |  | testkit/tools/enter_words.js:305 | In mm along the drill. Not in at all is 0. |
 |  |  | docs/next_version/drill_bite/BITE_TEST.md:3 | Two teams of sums disagree about the first 2 cm. You decide it. |
 | `sd4n` | Answer: It goes in a little. Write only the mm | docs/next_version/drill_bite/BITE_TEST.md:19 | **YES** = past **2 cm** and still going. Go on to 40 turns all the same. |
 |  |  | docs/next_version/drill_bite/BITE_TEST.md:19 | Anything between: only write the mm. |
@@ -1598,16 +1598,16 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | docs/next_version/drill_bite/BITE_TEST.md:39 | Stone hit? Do that try again. |
 |  |  | docs/next_version/drill_bite/BITE_TEST.md:83 | Point broken? ____ |
 | `sd_cl` | Answer: Clean it before every try | docs/next_version/test_days/REHEARSAL.md:54 | take out and clean 0.7 |
-|  |  | docs/next_version/drill_bite/BITE_TEST.md:83 | Date, moist or dry: |
+|  |  | docs/next_version/drill_bite/BITE_TEST.md:32 | **At 8 cm deep: dry / moist / wet** |
 | `sp_t1` | Question: Is it a piece with a thread, a screw? | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:46 | **Sticks and screws.** Push a stick in by hand until it stands upright, then hammer it down to the ring, wood on top. |
 | `sp_t1n` | Answer: A stick is not turned. It is hammered in | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:46 | Push a stick in by hand until it stands upright, then hammer it down to the ring, wood on top. |
 |  |  | docs/safety/SMALL_TESTS_CARD.md:40 | first taps gentle, nobody within an arm and a hammer |
 | `sp_t2` | Question: Do you turn it clockwise, without wobbling? | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:46 | Turn the screws clockwise with the screwdriver through the head, until a pencil just fits under the head (7 mm). Do not wobble or turn back. |
 | `sp_t2n` | Answer: New ground, and clockwise | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:46 | until a pencil just fits under the head (7 mm). Do not wobble or turn back. |
 |  |  | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:64 | Always **fresh ground**, 40 cm from any hole and footprint. |
-| `sp_t3` | Question: Does your thumb go several cm into this ground? | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:36 | \| Only a fingernail marks it, or it is full of stones \| do not test here \| |
-| `sp_t3n` | Answer: Do not test here | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:36 | \| Only a fingernail marks it, or it is full of stones \| do not test here \| |
-|  |  | git:origin/helper/anchor-a:docs/next_version/dry_ground/DRY_GROUND.md:42 | 30 litres on each square metre, in three goes of 10, one hour apart. |
+| `sp_t3` | Question: Does your thumb go several cm into this ground? | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:36 | \| Only a fingernail marks it, or it is full of stones \| do not test here |
+| `sp_t3n` | Answer: Do not test here | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:36 | \| Only a fingernail marks it, or it is full of stones \| do not test here |
+|  |  | docs/next_version/dry_ground/DRY_GROUND.md:42 | 30 litres on each square metre, in three goes of 10, one hour apart. |
 | `sp_t4` | Answer: That is a result. It counts | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:71 | Stone, or a piece broke: the **whole round** again, new number. Keep both, the film reader decides. |
 |  |  | docs/next_version/test_days/GARDEN_DAY.md:72 | Never leave a pull out because its number looks odd. |
 | `sp_cord` | Answer: Loop into the groove, then the whole round again | docs/report/paper/ONE_MORNING.md:11 | Cord in the groove, scale flat on the board. Pull **level**, 1 cm every 2 seconds. |
@@ -1686,8 +1686,8 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `ss_l1n` | Answer: Pins in, levers up. The whole round again | docs/next_version/test_cart/BUILD_SHEET.pdf page 1 | Turn the lever up. The pin now cannot fall out. |
 |  |  | docs/next_version/test_days/SAND_DAY_PLAN.md:52 | the whole round again |
 | `ss_l2` | Question: Does the rim move only 2 to 3 mm to and fro? | docs/next_version/test_cart/README.md:52 | a locked wheel moves 2 to 3 mm at its rim before it holds |
-|  |  | docs/next_version/test_cart/BUILD_SHEET.pdf page 1 | A locked wheel will probably still wiggle a little, that does no harm. |
-| `ss_l2y` | Answer: This is normal. The pull counts | docs/next_version/test_cart/BUILD_SHEET.pdf page 1 | A locked wheel will probably still wiggle a little, that does no harm. |
+|  |  | docs/next_version/test_cart/BUILD_SHEET.pdf page 1 | A locked wheel may wiggle a little, no harm. |
+| `ss_l2y` | Answer: This is normal. The pull counts | docs/next_version/test_cart/BUILD_SHEET.pdf page 1 | A locked wheel may wiggle a little, no harm. |
 | `ss_l2n` | Answer: The pin is not all the way in, or it is damaged | docs/next_version/test_cart/README.md:42 | \| Locking pin, pull of 70 N held by **one** wheel \| 8.1 MPa \| 6 \| |
 |  |  | docs/next_version/test_cart/README.md:55 | The rounded sides of pins and axles print a little rough. Scrape them if they do not go in. |
 |  |  | docs/next_version/which_ground/SAND_DAY.pdf page 1 | Another cart: cord to tie them |
@@ -2037,10 +2037,10 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | docs/next_version/test_days/SAND_DAY_PLAN.md:9 | 5 rounds, **10 pulls**. Then the ribs, **5 pairs of short drives** |
 |  |  | docs/next_version/which_ground/SAND_DAY.pdf page 5 | Another morning has other sand |
 |  |  | docs/next_version/test_days/SAND_DAY_PLAN.md:9 | One of them not printed? Do the other |
-| `ss_half` | Answer: Half speed: 11 to 1 o'clock while the cart comes 10 cm | docs/next_version/which_ground/SAND_DAY.md:92 | **Half speed: for another day, not in the 18 pulls** |
-|  |  | docs/next_version/which_ground/SAND_DAY.md:92 | from 11 to 1 o'clock, while the cart is pulled 10 cm in 10 seconds |
-|  |  | docs/next_version/which_ground/SAND_DAY.md:93 | the highest up to 4 cm, and the highest up to 10 cm |
-|  |  | docs/next_version/which_ground/SAND_DAY.md:95 | Stop at 6 kg: write 6 |
+| `ss_half` | Answer: Half speed: 11 to 1 o'clock while the cart comes 10 cm | docs/next_version/which_ground/SAND_DAY.md:95 | **Half speed: for another day, not in the 18 pulls** |
+|  |  | docs/next_version/which_ground/SAND_DAY.md:95 | from 11 to 1 o'clock, while the cart is pulled 10 cm in 10 seconds |
+|  |  | docs/next_version/which_ground/SAND_DAY.md:96 | the highest up to 4 cm, and the highest up to 10 cm |
+|  |  | docs/next_version/which_ground/SAND_DAY.md:98 | Stop at 6 kg: write 6 |
 | `ss_brk` | Answer: Stop the scoop rounds. Go on with the ribs | docs/next_version/test_days/SAND_DAY_PLAN.md:52 | **Scoop broken? Stop the rounds, go on with the ribs.** |
 |  |  | docs/next_version/test_days/SAND_DAY_PLAN.md:51 | Fewer than 5 full rounds: no answer. |
 | `om_s` | Red page: Black clip away. Then the battery out | docs/build/one_motor/ONE_MOTOR.pdf page 2 | Take it away: it stops. |
@@ -2210,10 +2210,10 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | docs/next_version/faster_print/print_these_next/00_READ_THIS_FIRST.pdf page 3 | The small plate is whole after 45 |
 |  |  | docs/next_version/faster_print/print_these_next/00_READ_THIS_FIRST.pdf page 3 | Print only what is missing: open the file again, click each piece you do not need, press Delete, slice. |
 |  |  | docs/safety/SAFE_THIS_WEEK.md:9 | **Somebody is at home and awake until the print ends.** Big plates start at 7 in the morning. |
-| `sd_no` | Answer: This is a NO. That is a result | testkit/tools/enter_words.js:304 | In mm along the drill. Not in at all is 0. |
+| `sd_no` | Answer: This is a NO. That is a result | testkit/tools/enter_words.js:305 | In mm along the drill. Not in at all is 0. |
 |  |  | docs/report/after_the_drill_test/PLAN_NO.md:11 | right way round (two dents: right, one dent: left)? Point not broken? Then the other drill, in a second place. |
 |  |  | docs/report/after_the_drill_test/PLAN_NO.md:11 | **At 1 kg: 5 tries beside the bed, 5 in it.** |
-|  |  | git:origin/helper/anchor-a:docs/next_version/dry_ground/DRY_GROUND.md:23 | Too dry to say. Water one spot (one can, two evenings before) and try again. |
+|  |  | docs/next_version/dry_ground/DRY_GROUND.md:23 | Too dry to say. Water one spot (one can, two evenings before) and try again. |
 |  |  | docs/next_version/drill_bite/BITE_TEST.md:39 | Never push harder than 1 kg. |
 |  |  | docs/report/after_the_drill_test/PLAN_NO.md:22 | **the strong black dart parts** |
 |  |  | docs/report/after_the_drill_test/PLAN_NO.md:23 | **all launcher plates, also the key test:** |

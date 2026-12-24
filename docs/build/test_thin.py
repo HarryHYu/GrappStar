@@ -61,21 +61,22 @@ def test_plain(m, f):
 def test_the_short_forms_are_enough_for_the_programs(tmp_path):
     """one number for each try is left. The programs must still give their answer"""
     sys.path[:0] = [R + "/testkit", R + "/docs/next_version/anchor_tests/first_numbers"]; import analyse as A, small_tests as S
-    row = lambda g, p, l, mm, go, way="right": dict(part="first", ground=g, push_g=p, lean_deg=l, way=way, mm10=None, mm20=None, mm40=mm, going=go)
+    row = lambda g, p, l, mm, go, way="right", wet="moist": dict(wet=wet, part="first", ground=g, push_g=p, lean_deg=l, way=way, mm10=None, mm20=None, mm40=mm, going=go)
     three = lambda *a, **k: [row(*a, **k)] * 3; clean = lambda rows: [{k: x for k, x in r.items() if x is not None} for r in rows]; say = lambda rows: S.bite(clean(rows), A)["sentence"]
     low = three("ordinary", 150, 45, 4, "no") + three("ordinary", 150, 20, 3, "no") + three("ordinary", 150, 45, 3, "no", way="wrong")
     assert "Plan YES" in say(three("ordinary", 150, 45, 41, "yes") + three("ordinary", 150, 20, 33, "yes") + three("ordinary", 150, 45, 4, "no", way="wrong") + three("ordinary", 1000, 45, 60, "yes"))
-    assert "Plan NO" in say(low + three("ordinary", 1000, 45, 8, "no") + three("bed", 1000, 45, 9, "no")) and "Plan HALF" in say(low + three("ordinary", 1000, 45, 30, "yes") + three("bed", 1000, 45, 60, "yes"))
+    assert "Plan NO" in say(low + three("ordinary", 1000, 45, 8, "no") + three("bed", 1000, 45, 9, "no")) and "Too dry to say" in say(low + three("ordinary", 1000, 45, 8, "no", wet="dry") + three("bed", 1000, 45, 9, "no", wet="dry")) and "Plan HALF" in say(low + three("ordinary", 1000, 45, 30, "yes") + three("bed", 1000, 45, 60, "yes"))
     assert "really help" in str(S.wheel([dict(blocked=340, turning=170, weight=240)] * 8, "table"))
     sand = load("sand_short_thin", R + "/docs/next_version/which_ground/sand_short.py"); f = tmp_path / "s.csv"; f.write_text(",".join(sand.COL) + "\n" + "".join(",".join(dict(round=str(i), soil="dry sand", piece=p, kg_first_5cm=k, end="out").get(c, "") for c in sand.COL) + "\n" for i in range(1, 6) for p, k in (("cart locked", "5.1"), ("cart free", "2.6")))); rows = sand.read(str(f)); assert len(rows) == 10 and "YES" in sand.says(sand.ratio(rows, "cart locked", "cart free")[0], "yes", 1.5)
 
 
 def test_the_table_for_the_helpers_push(m):
-    """page 11 instead of sums: every cell is 4 x (S - D) / D, half way to our guess 0.7, and "again" where the helper pushes the cart. The sheet and scripts/after_a_test.py say the same"""
-    b = pages.PAGES[10]["body"]; t = b[b.index("S minus D<th>"):b.index("</table>", b.index("S minus D<th>"))]; D = [float(x) for x in re.findall(r"<th>D ~([\d.]+)~", t)]; rows = re.findall(r"<tr><th>~([\d.]+)~((?:<td[^>]*>~?[\w.]+~?)+)", t); assert len(D) == 8 and len(rows) == 6
+    """page 11, SAND_DAY page 3 and scripts/after_a_test.py give the same number: half way between 4 x (S - D) / D and 0.7, halved once. No number, only "again", where the dry run alone is over 1.3"""
+    X = load("after_a_test_push", R + "/scripts/after_a_test.py"); b = pages.PAGES[10]["body"]; t = b[b.index("S minus D<th>"):b.index("</table>", b.index("S minus D<th>"))]; D = [float(x) for x in re.findall(r"<th>D ~([\d.]+)~", t)]; rows = re.findall(r"<tr><th>~([\d.]+)~((?:<td[^>]*>~?[\w.]+~?)+)", t); assert len(D) == 8 and len(rows) == 6
     for x, c in rows:
-        C = re.findall(r"<td[^>]*>~?([\w.]+)~?", c); assert len(C) == 8
-        for d, v in zip(D, C): w = 4 * float(x) / d; assert v == "again" if w >= 1.35 else abs(float(v) - (w + .7) / 2) < .0501, (x, d, v)
+        for d, v in zip(D, re.findall(r"<td[^>]*>~?([\w.]+)~?", c), strict=True): own = 4 * float(x) / d; assert v == "again" if own > 1.3 + 1e-9 else abs(float(v) - (own + .7) / 2) < .0501 and float(v) == X.halfway(own), (x, d, v)
+    import pypdf; PR = load("push_rule_thin", R + "/docs/next_version/which_ground/push_rule.py"); p3 = pypdf.PdfReader(R + "/docs/next_version/which_ground/SAND_DAY.pdf").pages[2].extract_text()
+    for x in PR.XS: assert f"{float(x):.1f} " + " ".join(PR.box(x, d) for d in PR.DS) in re.sub(r"\s+", " ", p3), x
 
 
 def test_the_garden_order_is_printed_once_and_the_same():

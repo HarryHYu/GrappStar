@@ -465,7 +465,7 @@ def test_no_old_words():
     for f in SHEETS:
         t = text(f)
         assert not re.search("\u2014", t), (f, "long dash")
-        assert not re.search(r"print_now|HOW_TO_BUILD_1|AFTER_EACH_PLATE(?!_motor)|TEST_DAY_CARD(?!_HAND|_MOTOR)", t), f
+        assert not re.search(r"(?<!pack_v39/)print_now|HOW_TO_BUILD_1|AFTER_EACH_PLATE(?!_motor)|TEST_DAY_CARD(?!_HAND|_MOTOR)", t), f          # print_now of round 11 (soft parts, key) is the right folder, the older one is not
 
 
 # ------------------------------------------------------------------------------------------------ 3. the folder
@@ -551,10 +551,10 @@ def test_every_folder_and_file_that_a_paper_names_is_there():
         MS.where("No_such_sheet")
 
 
-def test_the_evenings_page_stays_three_pages_and_names_the_two_dart_papers_like_the_folder():
+def test_the_evenings_page_stays_four_pages_and_names_the_two_dart_papers_like_the_folder():
     import os, subprocess
     p = os.path.join(os.path.dirname(os.path.abspath(__file__)), "black_dart_evenings", "BLACK_DART_EVENINGS.pdf")
-    assert "Pages:           3\n" in subprocess.run(["pdfinfo", p], capture_output=True, text=True, check=True).stdout
+    assert "Pages:           4\n" in subprocess.run(["pdfinfo", p], capture_output=True, text=True, check=True).stdout
     t = " ".join(subprocess.run(["pdftotext", p, "-"], capture_output=True, text=True, check=True).stdout.split())
     for w in ("sheet 1c, First drops of the black dart", "sheet 4b, First real pull of the black dart"):
         assert w in t, w

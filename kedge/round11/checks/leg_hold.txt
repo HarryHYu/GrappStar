@@ -1,0 +1,12 @@
+holding, rope loose: 0.083 N m, 70 % on one side 0.058: ring 2.5 MPa of 12 (bad layers) = 4.8 times, of 30 = 12; piece on the motor's shaft 19 MPa of 80 = 4.1 times; piece twisted 1.7 of 18 = 11; plain plastic, ring 6.0 times
+the swing out, or 1 N of rope: 0.110 N m, 70 % on one side 0.077: ring 3.4 MPa of 12 (bad layers) = 3.6 times, of 30 = 9; piece on the motor's shaft 26 MPa of 80 = 3.1 times; piece twisted 2.3 of 18 = 8; plain plastic, ring 4.5 times
+holding and shaken: load swings to twice (GUESSED): 0.165 N m, 70 % on one side 0.115: ring 5.0 MPa of 12 (bad layers) = 2.4 times, of 30 = 6; piece on the motor's shaft 39 MPa of 80 = 2.1 times; piece twisted 3.4 of 18 = 5; plain plastic, ring 3.0 times
+worm motor: holds 39 to 52 % of what it can turn (0.21 N m, GUESSED from its current)
+leg motor heat: 6 J for out and back, 1.2 degrees, twenty times without a pause 24. While it holds: no current
+drill motors: 45 degrees in 150 s at most (attack_dart), so 27 in 90 s
+  twenty times with  0 minutes of pause: up to 184 degrees warmer (cools in about 10 minutes, GUESSED)
+  twenty times with  1 minutes of pause: up to 121 degrees warmer (cools in about 10 minutes, GUESSED)
+  twenty times with  5 minutes of pause: up to 56 degrees warmer (cools in about 10 minutes, GUESSED)
+  twenty times with 10 minutes of pause: up to 40 degrees warmer (cools in about 10 minutes, GUESSED)
+shakes: one a turn of the drills, 100 turns a minute: 3000 in twenty times; 30 minutes of load in all
+tail comes down on the leg: ring of 12 MPa breaks at 3.1 N on the foot, the drills can press it with 16 % of 2 x 34 = 11 N

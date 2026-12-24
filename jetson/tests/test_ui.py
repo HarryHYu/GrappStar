@@ -412,3 +412,39 @@ def test_safety_actions_work_without_the_session_token(tmp_path):
         assert c.getresponse().status == 403           # still same-origin only
     finally:
         srv.shutdown()
+
+
+def test_a_phone_that_vanishes_gives_its_thread_back(srv, monkeypatch, tmp_path):
+    """A locked phone or one out of the WiFi says nothing: without a time limit each one kept a thread and an open file until the server ended."""
+    import socket
+    assert ui_server.Handler.timeout and ui_server.Handler.timeout <= 60
+    monkeypatch.setattr(ui_server.Handler, "timeout", 0.4)
+    s, app, port = srv()
+    app.cams["rover"].jpeg = lambda: os.urandom(400000)      # fills the socket soon
+    n0, gone = threading.active_count(), []
+    for ask in ("GET /stream/rover.mjpg HTTP/1.1\r\nHost: x\r\n\r\n", "GET /api/status HTTP/1.1\r\nHost: x\r\n\r\n",
+                "POST /api/action/set HTTP/1.1\r\nHost: x\r\nContent-Length: 50\r\n\r\n{", ""):
+        c = socket.create_connection(("127.0.0.1", port))
+        c.sendall(ask.encode())
+        gone.append(c)                                       # never reads, never closes
+    time.sleep(0.2)
+    assert threading.active_count() > n0
+    t0 = time.time()
+    while threading.active_count() > n0 and time.time() - t0 < 15:
+        time.sleep(0.05)
+    assert threading.active_count() <= n0
+    big = tmp_path / "big.png"                               # a long file to a slow phone still arrives whole
+    big.write_bytes(os.urandom(12000000))
+    app.files["big.png"] = str(big)
+    c = socket.create_connection(("127.0.0.1", port))
+    c.sendall(b"GET /artifact/big.png HTTP/1.1\r\nHost: x\r\nConnection: close\r\n\r\n")
+    got, t0 = 0, time.time()
+    while True:
+        d = c.recv(200000)
+        if not d:
+            break
+        got += len(d)
+        time.sleep(0.02)
+    assert got > 12000000 and time.time() - t0 > 0.6
+    for x in gone + [c]:
+        x.close()

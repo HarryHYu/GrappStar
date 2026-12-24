@@ -48,8 +48,8 @@ def flat_push():
     return int(re.search(r"10 FLAT WITH (\d+) g", open(os.path.join(CODE, "docs/next_version/drill_bite/BITE_TEST.md"), encoding="utf-8").read())[1])
 FLAT = flat_push()
 EMPTY = dict(
-    drill="# Page 4. mm = at 40 turns. going: yes = ticked, not ticked: no, or leave it empty up to 20 mm. pull_kg: only where the page has a box for kg\n# own guess, how many of 3 go in: \n# loose soil, bed or bucket, and its day: \n# dents, way of turning and point looked at (only for a NO): \npart,ground,push_g,lean_deg,way,mm10,mm20,mm40,going,pull_kg,note\n" + "".join(f"first,{g},{p},{l},{w},,,,,,\n" for g, p, l, w in (("ordinary", 150, 45, "right"), ("ordinary", 150, 45, "wrong"), ("ordinary", 1000, 45, "right"), ("ordinary", 150, 20, "right"), ("bed", 150, 45, "right"), ("bed", 1000, 45, "right"), ("bed", 150, 20, "right")) for _ in range(3)),
-    drill_again="# Page 6, only the drill, the second visit. Door YES as it stands here. Door HALF: one line of ten, change push, lean and ground in all ten to the push and ground that said yes, delete the other ten. Door NO: 5 lines ordinary, 5 lines bed, push 1000, lean 45. Give only these lines, the first visit is kept already\n# only pressed, not turned, mm of the first 5: \npart,ground,push_g,lean_deg,way,mm10,mm20,mm40,going,pull_kg,note\n" + "".join(f"repeat,ordinary,{g},{l},right,,,,,,\n" for g, l in ((150, 45), (FLAT, 20)) for _ in range(10)),
+    drill="# Page 4. mm = at 40 turns. going: yes = ticked, not ticked: no, or leave it empty up to 20 mm. pull_kg: only where the page has a box for kg. wet: the ground 8 cm deep: dry, moist, soaked (the page says wet) or watered; not on the page? Leave it empty, and ask\n# own guess, how many of 3 go in: \n# loose soil, bed or bucket, and its day: \n# dents, way of turning and point looked at (only for a NO): \npart,ground,push_g,lean_deg,way,mm10,mm20,mm40,going,pull_kg,note,wet\n" + "".join(f"first,{g},{p},{l},{w},,,,,,,\n" for g, p, l, w in (("ordinary", 150, 45, "right"), ("ordinary", 150, 45, "wrong"), ("ordinary", 1000, 45, "right"), ("ordinary", 150, 20, "right"), ("bed", 150, 45, "right"), ("bed", 1000, 45, "right"), ("bed", 150, 20, "right")) for _ in range(3)),
+    drill_again="# Page 6, only the drill, the second visit. Door YES as it stands here. Door HALF: one line of ten, change push, lean and ground in all ten to the push and ground that said yes, delete the other ten. Door NO: 5 lines ordinary, 5 lines bed, push 1000, lean 45. Give only these lines, the first visit is kept already. wet: the ground 8 cm deep: dry, moist, soaked (the page says wet) or watered; not on the page? Leave it empty, and ask\n# only pressed, not turned, mm of the first 5: \npart,ground,push_g,lean_deg,way,mm10,mm20,mm40,going,pull_kg,note,wet\n" + "".join(f"repeat,ordinary,{g},{l},right,,,,,,,\n" for g, l in ((150, 45), (FLAT, 20)) for _ in range(10)),
     garden="# Page 8. end: out, limit, broke, stone or other. The number of the slip goes into the note. Day two: the same lines with 7 to 12 instead of 1 to 6. A round that was done again: three more lines with the same round and the note \"again\"\n# What did the scale show with 2 litres of water, with its unit? Like 2.0 kg\n# two litres showed: \n" + PULLS + "".join(f"settled soil,{r},{p},,,,\n" for r in range(1, 7) for p in ("thick stick", "long screw", "middle stick")),
     sand="# Page 12. One number each: the highest. Turned: from the scale, WITHOUT the helper's push, \"slow\" into the note. Short form without turned: those lines stay empty. end: out or limit\n# What did the scale show with 2 litres of water? 4.4 is pounds, also when kg is printed beside it\n# two litres showed: \n# the push below is the one from the page, half way between dry run and 0.7 already: added as it is. Better: type D and S of the dry run, then I work it out\n# dry run D and S kg: \n# helper_push_kg=\n# cart and load kg: \n# wheels cm high and wide: \n# dry and loose down to cm: \n" + PULLS + "".join(f"dry sand,{r},{p},,,,\n" for r in range(1, 7) for p in ("cart locked", "cart free", "cart turned")),
     sand_long="# Sand test, morning 1, the long page with 18 pulls. First number = highest, second = at the end. Turned: only the highest, from the scale, WITHOUT the helper's push. end: out, limit, broke or stone\n# What did the scale show with 2 litres of water? The printed kg beside the box proves nothing: 4.4 is pounds\n# two litres showed: \n# the push below is the one from the page, half way between dry run and 0.7 already: added as it is. Better: type D and S of the dry run, then I work it out\n# dry run D and S kg: \n# helper_push_kg=\n# cart and load kg: \n# wheels cm high and wide: \n# dry and loose down to cm: \n" + PULLS + "".join(f"dry sand,{r},{p},,,,\n" for r in range(1, 7) for p in ("cart locked", "cart free", "cart turned")),
@@ -140,7 +140,7 @@ def programs():
     import from_phone as F; M = F.small_tests(); T = F.kit_program()
     sys.path.insert(0, os.path.join(CODE, "docs/report/predictions")); old = sys.modules.get("analyse"); sys.modules["analyse"] = T
     try: import score as N
-    finally: sys.modules["analyse"] = old
+    finally: sys.modules.update(analyse=old) if old else sys.modules.pop("analyse", None)
 class Places:
     """where the numbers live. The older programs look there already"""
     def __init__(s, root):
@@ -363,7 +363,7 @@ def guess(P, want):
     """one sentence: what we said before, what was measured"""
     old = sys.modules.get("analyse"); sys.modules["analyse"] = T
     try: D = N.Data(P.kit, P.guess); L = {q["id"]: q for q in N.score(D)}
-    finally: sys.modules["analyse"] = old
+    finally: sys.modules.update(analyse=old) if old else sys.modules.pop("analyse", None)
     o = []
     for i, w in want:
         q = L.get(i)
@@ -542,7 +542,7 @@ def guessed(P, q):
     if q["key"] not in SHEET or q.get("early") or q.get("damp"): return []
     old = sys.modules.get("analyse"); sys.modules["analyse"] = T
     try: L = [x for x in N.score(N.Data(P.kit, P.guess)) if x["id"].startswith(SHEET[q["key"]]) and x["value"] is not None and x["judged"] and not (q["key"] == "sand1" and "scoop" in x["id"])]
-    finally: sys.modules["analyse"] = old
+    finally: sys.modules.update(analyse=old) if old else sys.modules.pop("analyse", None)
     if not L: return []
     f = lambda x, u: f"{x:.2f}" if u == "times" else _nr(x); open_ = q["key"] == "sand1" and q["open"]
     return ["", "| What | Guessed before | Measured | Inside? |", "|---|---|---|---|"] + [f"| {re.sub(' [(][^)]*[)]', '', x['question'])} | {f(float(x['best']), x['unit'])} ({f(float(x['low']), x['unit'])} to {f(float(x['high']), x['unit'])}) {x['unit']} | " + ("helper's push not measured | open |" if open_ and "turned" in x["id"] else f"{f(x['value'], x['unit'])} | {('yes' if float(x['low']) <= x['value'] <= float(x['high']) else 'yes, within the reading error') if x['ok'] else 'no'} |") for x in L]

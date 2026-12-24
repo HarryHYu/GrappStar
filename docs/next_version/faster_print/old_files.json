@@ -352,7 +352,7 @@
    "paper 60 min"
   ]
  },
- "kedge/pack_v38/WAIT_for_the_five_sizes/round10_strong_black_parts_PPA-CF.3mf": {
+ "kedge/pack_v38/OLD_do_not_print/round10_strong_black_parts_PPA-CF.3mf": {
   "bad": [
    "the program warns: Unsupported overhangs were detected.",
    "the program warns: Unsupported overhangs were detected.\nModel \"drill_leg_R\" has 1 overhang region(s) that could not get support. Try adjusting the support settings or re-orienting the object."

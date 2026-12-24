@@ -16,7 +16,7 @@
 
 **4. Order.** Ordinary ground first, while your fingers are fresh. Draw lots which line comes next, also for the wrong way, rest when your fingers get tired. **The bed (dug that day, one spade deep) on another day,** but before you choose what to build next. **Film** every try from the side, with the ruler. Before you take the drill out: **`PULL_IT_THERE.pdf`**.
 
-**YES** = past **2 cm** and still going. Go on to 40 turns all the same. **NO** = still under **1 cm** after 40 turns. Anything between: only write the mm. Circle the tries that are a yes.
+**YES** = past **2 cm** and still going. Go on to 40 turns all the same. **NO** = still under **1 cm** after 40 turns. Anything between: only write the mm. Circle the tries that are a yes. **NO counts only if the drill was also tried in moist or watered ground.** Both grounds dry: **Too dry to say. Water one spot (one can, two evenings before) and try again.**
 
 | Ground | Push | Try 1, mm | Try 2, mm | Try 3, mm | We expect |
 |---|---|---|---|---|---|
@@ -29,7 +29,7 @@
 |  | 1 kg | <small>10:&emsp;&emsp;&ensp;20:&emsp;&emsp;&ensp;40:&emsp;&emsp;&ensp;</small> | <small>10:&emsp;&emsp;&ensp;20:&emsp;&emsp;&ensp;40:&emsp;&emsp;&ensp;</small> | <small>10:&emsp;&emsp;&ensp;20:&emsp;&emsp;&ensp;40:&emsp;&emsp;&ensp;</small> | 2 to 3 of 3 |
 |  | 150 g, **flat, 20°** | <small>10:&emsp;&emsp;&ensp;20:&emsp;&emsp;&ensp;40:&emsp;&emsp;&ensp;</small> | <small>10:&emsp;&emsp;&ensp;20:&emsp;&emsp;&ensp;40:&emsp;&emsp;&ensp;</small> | <small>10:&emsp;&emsp;&ensp;20:&emsp;&emsp;&ensp;40:&emsp;&emsp;&ensp;</small> | 0 to 3 of 3 |
 
-10, 20, 40 are the turns. "Ordinary" = not dug, no thick grass. Date ______ **Moist or dry** ______ **days since rain** ___ Dents ___ Broken? ___
+10, 20, 40 are the turns. "Ordinary" = not dug, no thick grass. Date ______ Dents ___ Broken? ___ **At 8 cm deep: dry / moist / wet** (bed or bucket: **dry / moist / wet**). **Water: none / rain ____ days ago / I watered.**
 
 **What it means.** 150 g is more than the dart has at the start (about 50 g).
 
@@ -80,7 +80,7 @@
 |  | leaning | 212 g | 150 g | <small>start:&emsp;&ensp;10:&emsp;&ensp;20:&emsp;&ensp;40:&emsp;</small> | <small>start:&emsp;&ensp;10:&emsp;&ensp;20:&emsp;&ensp;40:&emsp;</small> | <small>start:&emsp;&ensp;10:&emsp;&ensp;20:&emsp;&ensp;40:&emsp;</small> |
 | **Long turn,** ordinary ground | upright | 150 g | 150 g | <small>start:&emsp;&ensp;40:&emsp;&ensp;60:&emsp;&ensp;90:&emsp;</small> | <small>start:&emsp;&ensp;40:&emsp;&ensp;60:&emsp;&ensp;90:&emsp;</small> | <small>start:&emsp;&ensp;40:&emsp;&ensp;60:&emsp;&ensp;90:&emsp;</small> |
 
-Date, moist or dry: ______________________ How many days since rain: ______ Point broken? ____
+Date ____________ Point broken? ____ **At 8 cm: dry / moist / wet. Water: none / rain ____ days ago / I watered**
 
 **The last line, "Long turn", asks if patience helps:** go on to 90 turns. 5 mm or more deeper between turn 40 and 90: the dart should simply drill longer. No change: it needs more push. *Written before any try: past 2 cm in 21 % of tries after 40 turns and 28 % after 90 (first team), or in 63 % and 69 % (second team).*
 
@@ -96,7 +96,7 @@ Date, moist or dry: ______________________ How many days since rain: ______ Poin
 | Flat, 50 g, in a pencil hole | | | | | | | | | | | |
 | Only if 50 g failed: flat, 90 g | | | | | | | | | | | |
 
-**Moist or dry:** ____________ **Days since rain or watering:** ______
+Second day, **at 8 cm: dry / moist / wet. Water: none / rain ____ days ago / I watered**
 
 **And 5 times in a pencil hole.** Beside each of the first 5 flat tries: press a pencil in as flat as the drill, 1 cm, take it out, drill in the hole, 50 g. 8 minutes more. **It helps if it ends at least 5 mm deeper in 4 of 5 pairs.** *Guess: 4 of 5 (3 to 5), and past 2 cm in 34 to 88 of 100 gardens, not 5 to 29.*
 

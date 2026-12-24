@@ -88,7 +88,7 @@ def report(rows, P, d):
     return o
 def picture(rows, P, d, fn):
     import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
-    S = [("cart locked", "cart needs,\nwheels locked", P[KEY(d)]), ("cart free", "cart needs,\nwheels free", P["cart free"]), ("cart turned", "cart needs,\nwheels turned", P["cart turned"]), ("cart half speed", "cart needs,\nhalf speed", P["cart half speed"]), ("one scoop", "scoop holds", P["one scoop"])]; S = [s for s in S if s[0] != "cart half speed" or any(p["piece"] == s[0] for p in rows)]
+    S = [("cart locked", "cart needs,\nwheels locked", P[KEY(d)]), ("cart free", "cart needs,\nwheels free", P["cart free"]), ("cart turned", "wheels turned,\nhelper's push added", P["cart turned"]), ("cart half speed", "cart needs,\nhalf speed", P["cart half speed"]), ("one scoop", "scoop holds", P["one scoop"])]; S = [s for s in S if s[0] != "cart half speed" or any(p["piece"] == s[0] for p in rows)]
     plt.rcParams.update({"font.size": 14, "font.family": ["Liberation Sans", "DejaVu Sans"]}); fig, ax = plt.subplots(figsize=(9, 4.1), dpi=150)
     for y, (n, lab, b) in enumerate(S):
         ax.plot(b[1:], [y, y], color="#d5d3cc", lw=24, solid_capstyle="butt"); ax.plot([b[0]]*2, [y-.24, y+.24], color="#444", lw=2.5); v = [p["kg"] for p in rows if p["piece"] == n]

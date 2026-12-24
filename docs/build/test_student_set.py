@@ -297,7 +297,7 @@ def test_sheet_numbers_on_today_and_the_covers():
     for p in ("YES", "HALF", "NO"):          # the plans say in which envelope a sheet lies
         w = [f"(NAIL_TEST): sheet {n('2', 'How_hard_is_the_ground')} here", f"sheets {n('2', 'Garden_test')} to {n('2', 'Evening_chart_for_the_garden_test')} here", f"envelope 1, sheet {card}.", f"envelope 3, sheets {n('3', 'The_dart_in_one_evening')} and {n('3', 'Dart_clean_and_try')}."]
         w += [] if p == "YES" else [f"drill ends: sheet {n('2', 'Four_new_drill_ends')} here", f"Salt test: sheet {n('2', 'Salt_test_before_the_big_scoop')} here", f"envelope 3, sheets {n('3', 'Sand_test_two_mornings')} and {n('3', 'Sand_days_step_by_step')}."]
-        w += [] if p == "NO" else [f"(T1): envelope 6, sheet {n('6', 'One_drill_in_the_soil')}.", f"battery card (envelope 4, sheet {bat})", "Never a battery cell in the plastic dart."]
+        w += [] if p == "NO" else [f"ONE_MOTOR: envelope 6, sheets {n('6', 'One_drill_in_the_soil')} and {n('6', 'One_motor_turns_the_plastic_dart')}.", f"battery card (envelope 4, sheet {bat})", "No battery cell ever goes into the plastic dart"]
         says.append((text(f"docs/report/after_the_drill_test/PLAN_{p}.pdf"), w))
     bad = [(x[:40], w) for x, ws in says for w in ws if w not in x]
     assert not bad, bad
@@ -319,7 +319,7 @@ SAFETY = [("1", "Never push harder than 1 kg"), ("1", "An adult knows what lies 
           ("3", "Never a battery cell in the plastic dart"), ("3", "never swing arms or leg by hand, that breaks the gears"), ("3", "never a hammer"), ("3", "about 5 mm wide, melt none"), ("3", "No spring goes on in this book"), ("3", "away from your fingers"), ("3", "Never drop or throw"), ("3", "Stop at 15 kg"), ("3", "Stop at 6 kg"), ("3", "An adult is there"),
           ("4", "an adult is at home and awake"), ("4", "CALL 000"), ("4", "Never USB and battery on the same board"), ("4", "count for every plate"), ("4", "Tests 4 to 6 need springs"),
           ("5", "the police have answered in writing"), ("5", "Nobody in front"), ("5", "20 m long and 10 m wide"), ("5", "The adult keeps the four spring pins"), ("5", "Never let go of the crank"), ("5", "emergency card (envelope 4"), ("5", "Risk assessment: spring launcher"),
-          ("6", "Never a battery cell in the plastic dart"), ("6", "first the battery card"), ("6", "No pull on the rover before the tipping test"), ("6", "All twelve ticked"), ("6", "No gloves, no long hair"), ("6", "Battery out before you touch the drill")]
+          ("6", "Never a battery cell in the plastic dart"), ("6", "first the battery card"), ("6", "The two bare ends never touch"), ("6", "No battery cell and no board in the dart"), ("6", "No pull on the rover before the tipping test"), ("6", "All twelve ticked"), ("6", "No gloves, no long hair"), ("6", "Battery out before you touch the drill")]
 
 
 @pytest.mark.parametrize("e,w", SAFETY)

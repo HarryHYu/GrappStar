@@ -163,7 +163,7 @@ def sheet():
     img = lambda n: os.path.join(HERE, "img", n)
     d = tempfile.mkdtemp()
     K.sheet(os.path.join(d, "WINCH_RESCUE.pdf"), "Hand winch pulls a stuck cart: who holds what", [
-        ("p", "One sheet, two sides. Two people and an adult, glasses on. All calculated, nothing tried. Times and packing: SAND_DAY_PLAN.pdf."),
+        ("p", "One sheet, two sides. Two people, one of them an adult. Glasses on. All calculated, nothing tried. Times and packing: SAND_DAY_PLAN.pdf."),
         ("img", img("plan.png"), 160),
         ("img", img("in_sand.jpg"), 112),
         ("t", [["Moment", "A, left of the cart, kneels", "B, left of the line, stands"],

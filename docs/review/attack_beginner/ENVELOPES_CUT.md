@@ -17,7 +17,7 @@
 
 ## A danger found on the way
 
-**Plans YES and HALF let him wire the plastic dart and put its cells in.** The wiring guide says: never a battery cell in this body, a hard landing opens its battery contact. Both plans now say so, and that the whole dart runs only as the strong black one. Envelopes 3 and 6 say it on the cover. Still open, not in my hands: `testkit/protocols/T1_drill_bite.md` part B and `T3_righting.md` allow a plastic dart with cells, and shot 4 of the filming plan stands on T3.
+**Plans YES and HALF let him wire the plastic dart and put its cells in.** The wiring guide says: never a battery cell in this body, a hard landing opens its battery contact. Another team found it at the same time and repaired T1, T3 and the plans, and drew a sheet for one motor on a cable (ONE_MOTOR, envelope 6). The covers of envelopes 3 and 6 say it too.
 
 ## Safety sentences that must remain
 

@@ -2,7 +2,7 @@
 
 **Why:** the dart is light and can hardly push its drills in. This is its largest doubt.
 
-**Now?** Part A as soon as one plastic drill sits on its motor and arm. Do the stick test (T9) first. Part B when the plastic dart is wired and has passed its bench test (`firmware/dart/BENCH_TEST.md`, steps 0 to 9). Plain plastic will do.
+**Now?** Part A as soon as one plastic drill sits on its motor and arm. Do the stick test (T9) first. Part B only with the **black** dart, wired and bench tested (`firmware/dart/BENCH_TEST.md`, steps 0 to 9). **Never a battery cell in the plastic dart.**
 
 ![Sketch](sketches/T1.svg)
 

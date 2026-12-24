@@ -19,7 +19,7 @@
 
 **Next film shot:** the ends side by side, same push, same ground, order drawn from a cup.
 
-**Where the sheets are.** Rod test (NAIL_TEST): sheet 5 here. Garden pull test: sheets 6 to 9 here. Safety card for all of them: envelope 1, sheet 3. New drill ends: sheet 10 here. Salt test: sheet 11 here. Sand test: envelope 3, sheets 8 and 9. Dart dry and leg by hand: envelope 3, sheets 1 and 2. Drill with its motor (T1): envelope 6, sheet 3. **Any battery: first the battery card (envelope 4, sheet 4), an adult beside you. Never a battery cell in the plastic dart.** Shots: `docs/report/FILMING_PLAN_2.pdf`. Print files: `Print_these_next.zip`, its page 2 shows them all.
+**Where the sheets are.** Rod test (NAIL_TEST): sheet 5 here. Garden pull test: sheets 6 to 9 here. Safety card for all of them: envelope 1, sheet 3. New drill ends: sheet 10 here. Salt test: sheet 11 here. Sand test: envelope 3, sheets 8 and 9. Dart dry and leg by hand: envelope 3, sheets 1 and 2. Drill with its motor (T1) and ONE_MOTOR: envelope 6, sheets 3 and 4. **Any battery: first the battery card (envelope 4, sheet 4), an adult beside you. Never a battery cell in the plastic dart.** Shots: `docs/report/FILMING_PLAN_2.pdf`. Print files: `Print_these_next.zip`, its page 2 shows them all.
 
 | In the calendar | What you do behind this door | Printer |
 |---|---|---|
@@ -30,7 +30,7 @@
 | Clean the plastic dart | leg by hand (shot 3) | |
 | Sand day | road B, with dry sand in reach: the sand test | road B: big scoop, 4.4 h, only if the small one dug into the salt |
 | Only with hours left over | garden pull test, rounds 16 to 20: 20 pulls, 1.5 h. The best end in a third ground | |
-| After both hand-ins, not in the calendar | **A:** one drill with its motor, T1 part A (shot 2). The whole dart drills in and gets up only as the strong black one, more likely in March than in January: envelope 6. **B:** no wiring: the best end with a motor (shot 2) | soft parts, 40 min |
+| After both hand-ins, not in the calendar | **A:** the plastic dart turns over with one motor on a cable (ONE_MOTOR). **No battery cell ever goes into the plastic dart**. Then the black dart, wired and bench tested: in a bed dug that day it stands up, drills in (shot 4). Another day: pull the drilled-in dart, stop at 4 kg (T2). **B:** no wiring: the best end with a motor (shot 2) | soft parts, 40 min |
 
 **Changed on 24 December:** the older scoop in two parts and its bonus test in settled soil are taken out. The new scoop is one piece and only for **dry sand**. Our own sums say it slides on lawn and settled soil. No dry sand in reach? Leave salt test and scoop out, nothing else waits for them.
 

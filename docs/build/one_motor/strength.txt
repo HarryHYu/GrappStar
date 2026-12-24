@@ -1,0 +1,6 @@
+one side carries at most: socket of the six-sided piece on the steel shaft 0.09 N m (rubbing not counted) to 0.19 (counted); the piece twists off at 0.31; ear of the leg 0.39
+lifting the plastic dart                     0.060 N m: both sides alike, reserve 3.0 to 6.3; one side takes 70 %: 2.1 to 4.5
+after it has fallen on its belly             0.070 N m: both sides alike, reserve 2.6 to 5.4; one side takes 70 %: 1.8 to 3.9
+cable pulls with 80 g                        0.115 N m: both sides alike, reserve 1.6 to 3.3; one side takes 70 %: 1.1 to 2.4
+leg blocked, motor at its assumed limit      0.210 N m: both sides alike, reserve 0.9 to 1.8; one side takes 70 %: 0.6 to 1.3
+current: free 20 to 27 mA (measured), blocked about 180 (measured). Lifting: about 68 mA with a motor of 0.21 N m, 117 with one of 0.10. 120 mA with a motor of 0.21 is 0.13 N m

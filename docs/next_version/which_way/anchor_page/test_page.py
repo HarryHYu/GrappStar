@@ -42,6 +42,13 @@ def test_same_wheels_as_the_wheel_calculator():
 def test_nothing_from_outside(): assert not re.search(r"https?:|//\w+\.|src=|@import|url\(|fetch|XMLHttp|cookie|localStorage|beacon|GrappStar", T)
 
 
+def browser():
+    """is there a browser for node on this machine? (GitHub's fast tests have none)"""
+    try: return subprocess.run(["node", "-e", "require('playwright')"], capture_output=True, env={**os.environ, "NODE_PATH": subprocess.check_output(["npm", "root", "-g"], text=True).strip()}).returncode == 0
+    except OSError: return False
+
+
+@pytest.mark.skipif(not browser(), reason="no browser on this machine")
 def test_on_a_small_phone():
     r = node("""const {chromium}=require('playwright');(async()=>{const b=await chromium.launch(),c=await b.newContext({viewport:{width:320,height:568},offline:true}),p=await c.newPage(),r={e:[],high:0,wide:0};p.on('pageerror',x=>r.e.push(''+x));
 await p.goto('file://%s');r.first=await p.innerText('#head');for(const h of ['level','half','belly'])for(const g of ['dry','damp','bed','settled','lawn'])for(const x of ['0','1']){await p.selectOption('#h',h);await p.selectOption('#g',g);await p.selectOption('#r',x);

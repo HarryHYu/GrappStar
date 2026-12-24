@@ -100,7 +100,7 @@ P("For a parent", """
 <p><b>Buy nothing for the launcher</b> (about A$[[buy]]) before the police have answered. It may count as a firearm or a weapon, we do not know. The dart flies with up to [[joule]] joules, over [[times]] times what a hard toy dart may have: it can blind an eye.</p>
 <p class=w>The big flat battery of the project is never plugged in or charged without you. It swells, hisses or smokes: do not touch it, everybody out, close the door, call ~000~.</p>""", "envelope 1, sheet 1")
 
-DR = lambda name, extra="": f"<tr><th>{name}" + f"<td><i></i> mm<br><s></s> going{extra}" * 3
+DR = lambda name, extra="": f"<tr><th>{name}" + f"<td><i class=n></i> mm<br><s></s> going{extra}" * 3
 P("Drill by hand. Two short visits: ordinary ground, dug bed", """
 <div class=r><img src='docs/build/today/bite.png' style='max-height:62mm'></div>
 <p><b>Question: does the drill pull itself in?</b> One big pointed screw of the plastic dart (<b>by hand,</b> support on it? Pull it off first), kitchen scale, cardboard, ruler, luggage scale, ~1~ m of cord, phone, glasses, garden glove. The sheet says [[sheetmin]] minutes. With film and all ~12~ tries plan ~1~ to ~2~ hours, the rest may wait for another day.</p>
@@ -111,8 +111,8 @@ P("Drill by hand. Two short visits: ordinary ground, dug bed", """
 <li><b>Write mm</b> along the drill at [[turns]] turns. Tick "going" if it was still going deeper, or is all the way in (about [[full]] cm). <b>No cable plans yet: at [[deep]] cm stop, that is enough and a yes.</b>
 <li><b>Where it says kg:</b> leave the drill in. Cord round it right at the ground, pull level and low, about [[dsec]] seconds, on the side the point looks to. Write the highest number. It falls over by itself: ~0~. Stop at [[dpull]] kg, or when it has moved [[dmoved]] cm.
 <li>Mix the lines, draw lots. Fingers tired? Rest. Film every try, ruler in the picture: shots <b>D</b> ([[push]] g), <b>E</b> ([[push3]] kg), <b>L</b> (your hand writes).</ol>
-<table class=form><tr><th>Ordinary ground (not dug)<th>try ~1~<th>try ~2~<th>try ~3~""" + DR("[[push]] g, leaning", "<br><i></i> kg") + DR("[[push]] g, leaning, <u>WRONG way round</u>") + DR("[[push3]] kg, leaning", "<br><i></i> kg") + DR("[[push]] g, flat") + """
-<tr><th colspan=4 class=g>Another day: a bed, dug that day, one spade deep. No cable plans? A bucket of loose soil, stir it after every try""" + DR("[[push]] g, leaning") + DR("[[push3]] kg, leaning") + DR("[[push]] g, flat") + """</table>
+<table class=form><tr><th>Ordinary ground (not dug). Date <i class=n></i><th>try ~1~<th>try ~2~<th>try ~3~""" + DR("[[push]] g, leaning", "<br><i></i> . <i></i> kg") + DR("[[push]] g, leaning, <u>WRONG way round</u>") + DR("[[push3]] kg, leaning", "<br><i></i> . <i></i> kg") + DR("[[push]] g, flat") + """
+<tr><th colspan=4 class=g>Another day: a bed, dug that day, one spade deep. No cable plans? A bucket of loose soil, stir it after every try. Date <i class=n></i>""" + DR("[[push]] g, leaning") + DR("[[push3]] kg, leaning") + DR("[[push]] g, flat") + """</table>
 <p><b>One try is a yes:</b> past [[yes]] cm and still going. <b>A no:</b> under [[no]] cm. All else is neither. Then page ~5~.</p>""", "envelope 1, sheets 4, 5 and 6")
 
 P("Which door? Lay page 4 beside this page", """
@@ -159,13 +159,13 @@ P("Garden morning, both days: pull three pieces out", """
 <h2>If</h2>
 <p><b>Stop at [[big]] kg:</b> "limit". Cord slack and off first. <b>Screw:</b> turn it back. <b>Stick:</b> push the head round in a circle, not harder than the pull was, then lift straight up, never twist. Never yank. <b>A piece breaks:</b> cord slack, write "broke", dig out every bit, take the spare, <b>start a whole new round</b>. No spare: the day ends. <b>Stone, cord slipped, scale went off or not at ~0.0~:</b> write it down, the whole round again with new slip numbers. <b>Never leave a pull out because it looks odd. Never split a round.</b> <b>Rain or thunder:</b> stop at once. After [[late]]~:15~ no new round. Three rounds today and three another day is fine. After rain wait until the thumb feels like before. Fewer than [[nofive]] rounds in all: no result.</p>""", "envelope 2, sheets 6 and 8")
 
-GR = lambda k: f"<tr><td><b>~{k}~</b><br>order:" + "<td>no. <i></i><br><i></i> kg<br>out limit broke stone other" * 3
+GR = lambda k: f"<tr><td><b>~{k}~</b><br>order:" + "<td>no. <i></i><br><i class=n></i> kg<br>out limit broke stone other" * 3
 P("Garden form. Print it twice, one for each morning", """
 <p>Date <i class=l></i> Day one / day two &nbsp; Last rain about <i></i> days ago &nbsp; Soil: settled soil / firm lawn / dug bed / sand</p>
 <p>Your guess before the first pull, any number from ~0~ to ~20~ kg: thick stick <i></i> long screw <i></i> middle stick <i></i></p>
 <p><b>Order:</b> throw a die for each round, write it in. ~1~ thick long middle, ~2~ thick middle long, ~3~ long thick middle, ~4~ long middle thick, ~5~ middle thick long, ~6~ middle long thick.</p>
 <table class="form big"><tr><th>Round<th>Thick stick<th>Long screw<th>Middle stick""" + "".join(GR(f"{k} or {k + 6}") for k in range(1, 7)) + GR("again, round __") + GR("again, round __") + GR("again, round __") + """</table>
-<p>Day two, stick in the screw's hole: round [[eleven]]: no. <i></i> <i></i> kg &nbsp; round [[r12]]: no. <i></i> <i></i> kg</p>
+<p>Day two, stick in the screw's hole: round [[eleven]]: no. <i></i> <i class=n></i> kg &nbsp; round [[r12]]: no. <i></i> <i class=n></i> kg</p>
 <h2>The evening, about [[evening]] minutes</h2>
 <ol><li><b>In the garden the kilos stay empty.</b> Only slip number and how it ended. "Other": the scale went off, the cord slipped. A round left over from day one comes first on day two.
 <li>Somebody who was <b>not</b> there and does <b>not</b> see this form watches the films and writes for each slip: the highest kg in the first [[first5]] cm, and "counts", "jerk" or "stone".
@@ -175,21 +175,20 @@ P("Garden form. Print it twice, one for each morning", """
 
 W8 = [("turning", "blocked")] * 3 + [("blocked", "turning")] * 2 + [("turning", "blocked")] + [("blocked", "turning")] * 2
 P("Kitchen table: does a stuck cart come out easier when its wheels turn?", """
-<div class=r><img src='docs/next_version/wheel_test/img/setup.png' style='max-height:34mm'></div>
-<p>One evening. <b>You need:</b> the small cart and scoop (print ~04~), a tin at least [[tl]] x [[tw]] x [[td]] cm inside, about [[salt]] kg of dry table salt (sugar or dry sand works too), smooth thread, paper cup, kitchen scale, teaspoon, fork, ruler, tape, a stool with a towel under the cup, ~4~ screws, ~4~ bits of paperclip wire, coins. Nothing in the house? Free evening. <b>Glasses on, wire ends are sharp. No salt in the eyes. Do not eat it afterwards.</b></p>
+<div class=r><img src='docs/next_version/wheel_test/img/setup.png' style='max-height:22mm'></div>
+<p><b>You need:</b> the small cart and scoop (print ~04~), a tin at least [[tl]] x [[tw]] x [[td]] cm inside, about [[salt]] kg of dry table salt (sugar or dry sand works too), smooth thread, paper cup, kitchen scale, teaspoon, fork, ruler, tape, a stool with a towel under the cup, ~4~ screws, ~4~ bits of paperclip wire, coins. <b>Glasses on, wire ends are sharp. No salt in the eyes. Do not eat it afterwards.</b></p>
 <ol><li>Screw the wheels on so that they just turn. Tape coins on until the cart weighs [[cgrams]] g.
 <li>On the bare table, thread to the cup: it rolls with less than [[roll]] g. More? Loosen the screws.
 <li><b>Before each pull:</b> stir the salt to the bottom, smooth it, [[rim]] mm under the rim. Do not press.
 <li>A wire through the small hole of each wheel blocks it. All four wires in, <b>also for "turning"</b>. Cart down, rear wheels [[back]] cm from the back wall, wiggle it in until the salt reaches the screws. <b>"Turning": now pull the wires out.</b> "Blocked": leave them in.
 <li>Tin at the table's edge, tape the printed guide on its rim. Thread over it to the cup. Pour salt in slowly, a teaspoon each second. Stop when the cart has moved [[moved]] cm <b>or runs away</b>. Weigh the cup, that number counts. Over [[cupstop]] g: stop, write "over".
-<li>Something went wrong? The whole round again. Never leave a round out.</ol>
-<table class=form><tr><th>Round""" + "".join(f"<th>~{i + 1}~" for i in range(8)) + "<tr><th>first" + "".join(f"<td>{a}<br><i></i> g" for a, _ in W8) + "<tr><th>then" + "".join(f"<td>{b}<br><i></i> g" for _, b in W8) + """</table>
+<li>Wrong? The whole round again. Never leave a round out.</ol>
+<table class="form w8"><tr><th>Date<br><i class=n></i>""" + "".join(f"<th>~{i + 1}~" for i in range(8)) + "<tr><th>first" + "".join(f"<td>{a}<br><br><i class=n></i> g" for a, _ in W8) + "<tr><th>then" + "".join(f"<td>{b}<br><br><i class=n></i> g" for _, b in W8) + """</table>
 <p><b>What it says:</b> blocked higher in [[helps]] or [[wrounds]] rounds: turning wheels really help. Blocked divided by turning, middle one [[twice]] or more: worth as much as an anchor twice as strong.</p>
-<h2>The small scoop: [[srounds]] pulls, then ~10~ drops. Tired? Another evening</h2>
-<p>Same tin. Scoop on the salt [[start]] cm from the back wall, nose [[nose]] mm in, line end on the salt. Pour until it has moved [[way]] cm, runs away, or [[scup]] kg. It never dug in: write <b>S</b>. Shot <b>R</b>.</p>
-<table class=form><tr><th>Scoop, g""" + "<td>~{}~: <i></i>".replace("{}", "{}") * 0 + "".join(f"<td>~{i}~: <i></i>" for i in range(1, 6)) + """</table>
-<p>With salt [[slo]] to [[shi]] g: it digs in. Under [[slide]] g: it slides.</p>
-<p><b>Then ten drops of the small SHARP scoop,</b> file ~small_scoop_sharp_PLA~ (folder scoop_edge), [[dprint]] minutes to print, no filing. <b>They come before the big scoop is printed ([[dhours]] hours).</b> Same tin and guide. Cup and salt together weigh [[dcup]] g. Stir and smooth before every drop. A die says which side looks down: ~1~ nose, ~2~ flat blade, ~3~ hoop, ~4~ left, ~5~ right, ~6~ rear edge. Let it fall from [[d1]] cm close to the far wall. Pull the thread slowly until the scoop has moved [[dpullcm]] cm. Hang the cup on, wait until it is still, pen mark on the thread at the guide, count to ten. <b>Bitten = the mark moved less than a finger's width.</b> Upside down: never a bite. It hit a wall: again.</p>
+<h2>The small scoop: [[srounds]] pulls, then ~10~ drops. </h2>
+<p>Same tin. Scoop on the salt [[start]] cm from the back wall, nose [[nose]] mm in, line end on the salt. Pour until it has moved [[way]] cm, runs away, or [[scup]] kg. It never dug in: write <b>S</b>. Shot <b>R</b>. With salt [[slo]] to [[shi]] g: it digs in. Under [[slide]] g: it slides.</p>
+<table class=form><tr><th>Scoop, g. Date <i class=n></i>""" + "".join(f"<td>~{i}~: <i class=n></i>" for i in range(1, 6)) + """</table>
+<p><b>Then ten drops of the small SHARP scoop,</b> file ~small_scoop_sharp_PLA~ (folder scoop_edge), [[dprint]] minutes to print, no filing. <b>Before the big scoop is printed ([[dhours]] h).</b> Same tin and guide. Cup and salt together weigh [[dcup]] g. Stir and smooth before every drop. A die says which side looks down: ~1~ nose, ~2~ flat blade, ~3~ hoop, ~4~ left, ~5~ right, ~6~ rear edge. Let it fall from [[d1]] cm close to the far wall. Pull the thread slowly until the scoop has moved [[dpullcm]] cm. Hang the cup on, wait until it is still, pen mark on the thread at the guide, count to ten. <b>Bitten = the mark moved less than a finger's width.</b> Upside down: never a bite. It hit a wall: again.</p>
 <table class=form><tr><th>Bitten? Tick<th>~1~<th>~2~<th>~3~<th>~4~<th>~5~<th>~6~<th>~7~<th>~8~<th>~9~<th>~10~<tr><th>dropped<td><td><td><td><td><td><td><td><td><td><tr><th>set by hand<td><td><td><td><td><td><td><td><td><td></table>
 <p><b>[[dyes]] or more of ~10~: print the big scoop,</b> ~middle_scoop_sharp_PLA~, after both competitions. Fewer: ten more, set down by hand, nose ~5~ mm in. [[dyes]] or more now: print it too. Still fewer: envelope ~3~, sheet ~12~, or do not print it.</p>""", "wheel test sheet, and envelope 2, sheet 11, envelope 3, sheet 12")
 
@@ -233,7 +232,7 @@ P("Sand morning: a stuck cart, wheels locked and free", """
 <li><b>Dig in the same way both times:</b> wheels locked, pulling cord low at the front, wiggle the cart in to the axles. <b>"Free": only now unlock the wheels.</b>
 <li>Towel over the middle of the cord. Stand beside the cord. Pull level, ~1~ cm a second, at least [[sway]] cm. Write the highest kg. <b>Stop at [[cartsand]] kg,</b> or when the rear wheels lift: write the kg and "limit". That round is not divided, then all the others must be over ~1~.
 <li>Stone, or something broke: the whole round again. Fewer than [[srounds5]] rounds: no answer. After round [[srounds5]] stop, good or bad. Fill all holes.</ol>
-<p>Date <i class=l></i> Wheels <i></i> cm high, one is <i></i> cm wide &nbsp; Cart and load <i></i> kg</p>
+<p>Date <i class=n></i> Wheels <i></i> cm high, one is <i></i> cm wide. <span style=white-space:nowrap>Cart and load <i></i> kg</span></p>
 <table class="form big"><tr><th>highest kg""" + "".join(f"<th>round ~{i}~" for i in range(1, 7)) + "".join(f"<tr><th>{e}" + "<td><i></i> kg<br>out limit" * 6 for e in ("LOCKED", "FREE")) + """</table>
 <p><b>What it says:</b> divide locked by free in each round. Over ~1~ in at least [[swin]] of [[srounds5]] rounds, and [[helpm]] or more in the middle one: turning wheels help as much as an anchor half as strong again. Middle one = the two in the middle, added and halved.</p>
 <p>Film every pull without a cut, slip, scale and ruler in the picture: shots <b>O</b> (locked) and <b>P</b> (free).</p>
@@ -241,7 +240,7 @@ P("Sand morning: a stuck cart, wheels locked and free", """
 
 ONLY = PAGES; PAGES = []                                # what comes now is the one extra page: ONLY_DIAMOND.pdf. In RULES and VALUES it is page 13
 P("Only Diamond? Lay this page on page ~1~", """
-<p><b>All test pages stay as they are.</b> Only these lines of page ~1~ and page ~3~ change. Not in the list: as before. The calendar page counts if it says another day.</p>
+<p>Only these lines of pages ~1~ and ~3~ change.</p>
 <table class="plan days"><tr><th>Day<th>You do<th>Page<th>Printer
 <tr><td>Wed ~30~ Dec<td>Salt, <b>and the drops of the small scoop</b><td>~9~<td>no toy with wheels? <b>~cart_1_deck~</b> (folder test_cart), [[jdeck]] h, from [[seven]] in the morning
 <tr><td>Thu ~31~ Dec<td>as before. Then build the cart (docs/next_version/test_cart/BUILD_SHEET.pdf)<td>~11~<td>and then <b>~cart_2_wheels~</b>, [[jwheels]] h, from [[seven]] in the morning
@@ -250,13 +249,14 @@ P("Only Diamond? Lay this page on page ~1~", """
 <tr><td>Sat [[j3]]<br>or Sun [[j4]] Jan<td><b>Sand, second morning: the scoop.</b> Below<td>here<td>
 <tr><td>~11~, ~12~ Jan<td>Write. Cut the short film, put it online (a parent's yes first)<td>~1~<td>
 <tr><td>Wed [[dia]] Jan<td><b>Hand in Diamond</b><td><td></table>
-<p><b>Falls away:</b> the mail to the organiser, the ~6~ and ~7~ January lines, the US$[[usd]], the long film. <b>Film only shots A, D, G, I and N,</b> [[secs]] seconds at most. "After both competitions" on the other pages means: after Diamond is handed in. No motor, no battery before that. <b>But the big scoop comes now,</b> if the drops say so. An adult is there on both sand mornings, not on [[sandday]] January only. <b>Garden still open?</b> The sand comes first on its dry day, the garden on the next free morning.</p>
-<h2>Sand, second morning: does the scoop hold more than the stuck cart?</h2>
-<p>Place, rules, water bottle, towel and cord as on page ~12~. <b>No scoop, or the drops said no? Free day.</b></p>
-<ol><li><b>At home:</b> knock the blobs off both front edges, no filing: about as thick as three sheets of paper. Tape on [[scoins]] g of coins near the nose, [[scoin2]] g on each side of the line end. Marks on the stick at ~60~ and [[slong]] cm.
-<li><b>Five rounds of two pulls:</b> scoop and cart with <b>locked</b> wheels. A coin says which is first. Fresh, loosened sand each time.
-<li><b>Scoop:</b> lay it down by hand on nose and line end, nose toward you. <b>Never drop or throw it.</b> Cord low and level. Pull [[slong]] cm, ~1~ cm a second. Write the highest kg <b>between ~60~ and [[slong]] cm</b>, from the film. It only slides on top: ~0~. <b>Stop at [[scoop]] kg.</b>
-<li><b>Cart:</b> as on page ~12~, locked. <b>Stop at [[cartsand]] kg.</b>
+<p><b>Falls away:</b> the mail, ~6~ and ~7~ January, US$[[usd]], the long film. <b>Film only shots A, D, G, I and N,</b> [[secs]] seconds at most. "After both competitions" means: after Diamond.</p>
+<h2>Second sand morning (with Conrad too): does the scoop hold more than the stuck cart?</h2>
+<p>Date (~9~, ~10~ or ~23~ January) <i class=n></i> &nbsp; <b>Only with dry sand [[sdeep]] cm deep, the owner says yes, an adult there all the time.</b> From [[am]]~:00~. No scoop, or the drops said no? Free day.</p>
+<p><b>Bring:</b> the cart, load and all [[skg]] kg, its wheels tied to the frame (locked), the scoop, [[cord]] m of your ~1~ mm line (<b>no nylon</b>), luggage scale, stick with marks at ~60~ and [[slong]] cm, a coin, spade, towel, glasses, gloves, safety page ~2~.</p>
+<ol><li><b>At home:</b> knock the blobs off both front edges of the scoop, no filing: about as thick as three sheets of paper. Tape on [[scoins]] g of coins near the nose, [[scoin2]] g on each side of the line end.
+<li><b>Five rounds of two pulls,</b> scoop and locked cart. A coin says which is first. Fresh, loosened sand each time. Towel over the cord, stand beside it, pull level, ~1~ cm a second.
+<li><b>Scoop:</b> lay it down by hand on nose and line end, nose toward you. <b>Never drop or throw it.</b> Pull [[slong]] cm. Write the highest kg <b>between ~60~ and [[slong]] cm</b>, from the film. It only slides on top: ~0~. <b>Stop at [[scoop]] kg.</b>
+<li><b>Cart:</b> wiggle it in to the axles. <b>Stop at [[cartsand]] kg.</b>
 <li>Stone, or something broke: the whole round again. After five rounds stop, good or bad. Fill all holes.</ol>
 <table class="form big"><tr><th>highest kg""" + "".join(f"<th>round ~{i}~" for i in range(7, 12)) + "".join(f"<tr><th>{e}" + "<td><i></i> kg<br>out limit" * 5 for e in ("SCOOP", "CART, locked")) + """</table>
 <p><b>What it says:</b> scoop, middle one of five, [[race]] kg or more: it stays in the race for a ~3~ kg rover. Under [[race]] kg: no scoop. Film every pull for the numbers, it is not in the short film.</p>

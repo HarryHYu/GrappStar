@@ -1,6 +1,6 @@
 # All guesses before the first test
 
-24 December 2026. **Nothing has been tested.** This folder holds every guess that stands on a test sheet, so that the sums can be judged afterwards. **298 guesses from 36 sheets,** and eleven older guesses that were replaced.
+24 December 2026. **Nothing has been tested.** This folder holds every guess that stands on a test sheet, so that the sums can be judged afterwards. **300 guesses from 36 sheets,** and twelve older guesses that were replaced.
 
 **Student, do this once, before the first test:** print [PREDICTIONS.pdf](PREDICTIONS.pdf), read it, sign it with date and time. 5 minutes. **One minute more makes it stronger:** take a photo of the signed page.
 

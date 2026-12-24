@@ -2,11 +2,11 @@
 
 **All numbers in the examples are invented. Nobody has pulled yet.** First the five steps of `SAND_EVENING.pdf`, then this page. **Middle one:** sort the numbers, take the one in the middle. Six numbers: add the two in the middle, divide by 2. Do not round: 2.05 is under 2.1. A pull that reached the stop number counts with that number (it means "or more").
 
-**No answer yet:** fewer than 5 full rounds. Pull the missing ones on the next dry morning, same place, new date beside them (each round is compared with itself, so that is allowed). Morning 1 has six; you have five and can not go again? Five are enough. **The scoop broke? No more rounds.** Send the numbers and a photo. **Damp sand higher up than 18 cm:** the whole morning again.
+**No answer yet:** fewer than 5 full rounds. Pull the missing ones on the next dry morning, same place, new date beside them, and say in the report that it was another day. Morning 1 has six; you have five and can not go again? Five are enough. **The scoop broke? No more rounds.** Send the numbers and a photo. **Damp sand higher up than 18 cm:** the whole morning again.
 
 ## Morning 1, the cart: is a machine for a 3 kg rover possible at all?
 
-**Turned** pulls (T on the form): the middle one, plus the helper's push from the table (page 3 of `SAND_DAY.pdf`), once. Cart with load: 5 kg.
+**Turned** pulls (T on the form): the middle one, plus the helper's push from the table (thin folder page 11, or page 3 of `SAND_DAY.pdf`), once. Cart with load: 5 kg.
 
 | You get | It means | The next day |
 |---|---|---|
@@ -22,24 +22,24 @@
 
 ## Morning 2, the big scoop with all its coins, laid down by hand
 
-Take the middle one of the five **scoop** pulls. It only slid: 0. By our sums it holds in 10 to 100 of 100, we plan with 85. So a no is well possible.
+**First, good or bad, compare with the table below:** was it the planned scoop, laid down as planned? Then take the middle one of the five **scoop** pulls. It only slid: 0. We are not sure of a yes: by our sums 10 to 100 of 100 such scoops hold.
 
 **Example 2: the scoop holds.** 5.6, 4.9, 6.2, 5.1, 4.4. Middle one **5.1 kg**. **4.3 or more: yes.**
 
-- **It means:** this scoop with these coins stays in the race for a 3 kg rover, laid down by hand, in loosened dry sand. **Not more.** Did it slide in one or two of the five? The yes stays, but write "slid in 2 of 5" beside it.
+- **It means:** this scoop with these coins stays in the race for a 3 kg rover, laid down by hand, in loosened dry sand. **Not more.** Did it slide in one or two of the five? The yes stays, but write "slid in 2 of 5" beside it. Held in at least 4 of 5: one extra pull without the big coins, only to learn (page 4 of `SAND_DAY.pdf`).
 - **The next step:** the same scoop, the same five rounds, on another morning in sand that you did **not** loosen. Nobody loosens the sand for a real rover. (Before 13 January, the Diamond hand-in, write first.)
 
-**Example 3: the scoop slips.** 0, 1.2, 0, 2.1, 0.4. Middle one **0.4 kg**. **Under 4.3: no.** Never change anything between the rounds. At home, look at films and scoop. **The first line that fits is your one next step:**
+**Example 3: the scoop slips.** 0, 1.2, 0, 2.1, 0.4. Middle one **0.4 kg**. **Under 4.3: no.** Never change anything between the rounds. At home, look at films and scoop:
 
-| What you find | Then the scoop was not the planned one. The next step |
+| What you find | Put it right |
 |---|---|
-| Coins missing, moved, or more than 4 g heavier on one side | Tape them on right, same coins left and right. Five new rounds |
-| The sand was not loosened 20 cm deep, or had a hard skin | Loosen it by hand or spade. Five new rounds |
-| It lay crooked, or it tipped (T beside most numbers) | Practise laying it: both sides equally high. Five new rounds |
+| Coins missing, moved, or more than 4 g heavier on one side | Tape them on again, the same coins left and right |
+| The sand was not loosened 20 cm deep, or had a hard skin | Loosen it by hand or spade |
+| It lay crooked, or it tipped (T beside most numbers) | Practise laying it: both sides equally high |
 | Front edge nearly twice as thick as 3 sheets of paper, or a dent | Do not file it. Photo to the chat, wait for the answer |
-| **None of these** | **The no stays. Print no more scoops.** Write one sentence: did it dig in and come out, or never dig in? |
 
-**New rounds only once.** The second morning is the last word, good or bad, and both go into the report. We tested one scoop in one sand, so do not write "scoops do not work".
+- **One line fits, or more?** It was not the planned test, also when the result was a yes. **The one next step: put everything right that fits, then one new morning of five rounds.** Only once: that second morning is the last word about this sand, and both mornings go into the report.
+- **No line fits? The no stays. The one next step:** print no more scoops, and write one sentence: did it dig in and come out again, or never dig in? After 15 January the ribs for the wheels are still worth a try. We tested one scoop in one sand, so do not write "scoops do not work".
 
 ## Whatever comes out
 

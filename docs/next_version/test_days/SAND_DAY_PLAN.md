@@ -37,7 +37,7 @@
 | **0:00** | **0:00** | Digs one hole: sand dry 18 cm deep? Marks lanes 40 cm apart: 22 of 1 m (4 spare), or 8 of 1 m, 6 of 2 m and a loose patch of 1 x 2 m for the ribs. | Searches every lane for glass and wire with the stick. |
 | **0:20** | **0:20** | Hangs up the bottle and the half litre: about 2.0 kg. Writes it down. Lays the scale flat, sets it to zero. | Writes date, place, wheels (9.5 cm high, 1.4 cm wide). |
 | **0:30** | **0:30** | **Practice pull with the cart, does not count.** | Films it, plays it: scale, ruler and card can be read? |
-| **0:45** | **0:45** | **Rounds 1 to 3** (morning 2: **7 to 11, then one pull with the wooden stick**). The order is printed on the form. **Every film starts with the ruler upright beside a front wheel, 3 seconds.** | Loosens the next lane 20 cm deep and smooths it. |
+| **0:45** | **0:45** | **Rounds 1 to 3** (morning 2: **7 to 11, then the one or two extra pulls**). The order is printed on the form. **Every film starts with the ruler upright beside a front wheel, 3 seconds.** | Loosens the next lane 20 cm deep and smooths it. |
 | 1:50 | 1:55 | Break, shade, drink, **bottles off the cart.** | **Only morning 2:** sticks on, cart 3 kg: 1 big, 2 small bottles. Morning 1: stays 5 kg. |
 | **2:00** | | **Rounds 4 to 6.** | the same |
 | | **2:10** | **Ribs, 5 pairs** (`RIB_RING.pdf`, part 3). Changes the rings, measures. | Turns the wheels with the sticks. |

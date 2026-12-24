@@ -24,7 +24,7 @@ contact_bridge       TPU       0.3       28         0        0        0        0
 spring_collar        TPU       0.1       74         0        0        0        0
 cell_ring_1          TPU       0.1      223         0        0        0        0
 cell_ring_2          TPU       0.1      223         0        0        0        0
-on_key               PLA       0.4       96        12       12        0        0
+on_key               PLA       0.4       97        12       12        0        0
 camera_dummy         TPU       2.5       86        10       10        0        0
 deck2                PPA-CF    2.9     2025         0        0        0        0
 righting_leg         PPA-CF    4.9      220       279      268       11        0

@@ -183,8 +183,8 @@ def main():
                 total[s["folder"]] = total.get(s["folder"], 0) + n
             cover(b, s, rows, os.path.join(d, first(i, len(s["files"]))))
         b.close()
-    shutil.copy(os.path.join(HERE, "thin", "THIN_FOLDER.pdf"), os.path.join(OUT, "0_THE_THIN_FOLDER.pdf"))          # made by docs/build/thin/make.py
-    lines = ["# The student's folder", "", "**Print `0_THE_THIN_FOLDER.pdf`: 12 pages, all you need until 15 January.** The six envelopes are for whoever wants to know more. Open envelope 1 first, leave the others closed until their first page says so.", ""]
+    shutil.copy(os.path.join(HERE, "thin", "THIN_FOLDER.pdf"), os.path.join(OUT, "0_THE_THIN_FOLDER.pdf")); shutil.copy(os.path.join(HERE, "thin", "ONLY_DIAMOND.pdf"), os.path.join(OUT, "0_ONLY_DIAMOND_one_more_page.pdf"))          # made by docs/build/thin/make.py
+    lines = ["# The student's folder", "", "**Print `0_THE_THIN_FOLDER.pdf`: 12 pages, all you need until 15 January.** Only Diamond, not Conrad? One more page: `0_ONLY_DIAMOND_one_more_page.pdf`. The six envelopes are for whoever wants to know more. Open envelope 1 first, leave the others closed until their first page says so.", ""]
     lines += [f"- `{s['folder']}`: " + ("open it today" if i == 0 else "open it when " + (". Or when " if s.get("any") else ", and ").join(s["when"])) for i, s in enumerate(SETS)]
     lines += ["", "Made by `docs/build/make_student_set.py`. Change nothing here by hand.", ""]
     with open(os.path.join(OUT, "README.md"), "w", encoding="utf-8") as f:

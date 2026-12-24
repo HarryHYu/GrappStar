@@ -95,7 +95,7 @@ os.makedirs(f'{OUT}/films', exist_ok=True)
 for name in FILMS:
     src, b = source(name), f'{OUT}/films/{name}.mp4'
     if src and any(newer(f, b) for f in src) and name in SHOWN:
-        h264(src, "scale=854:-2" if name in ('cut60', 'turn_launcher') else "scale=1280:-2", b, 2_900_000 if name == 'cut60' else 1_900_000 if name == 'cut15' else 600_000 if name == 'turn_launcher' else LIMIT, sound=True)      # the long one a little smaller: a host advises to stay under 50 MB in all
+        h264(src, "scale=960:-2" if name == 'cut60' else "scale=854:-2" if name == 'turn_launcher' else "scale=1280:-2", b, 2_900_000 if name == 'cut60' else 1_900_000 if name == 'cut15' else 600_000 if name == 'turn_launcher' else LIMIT, sound=True)      # the long one a little smaller: a host advises to stay under 50 MB in all
         j, k = f'{IN}/film/{SECOND.get(name, name)}.jpg', f'{OUT}/films/{name}.jpg'
         if name == 'turn_launcher':                                         # the launcher page shows media/launcher.webp first, so no still here (the site has a limit of 250 files)
             continue

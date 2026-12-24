@@ -1,0 +1,22 @@
+pairs with a winner: needed for a clear answer (chance alone under 5 of 100): 6: 6, 7: 7, 8: 8, 9: 8, 10: 9, 11: 10, 12: 10, 13: 11, 14: 12, 15: 12, 16: 13, 17: 13, 18: 14, 19: 15, 20: 15, 21: 16
+spread 30%, 7 groups, 2 rounds, plough holds 1.0 times the stick: clear 'plough' 1 of 100, clear 'stick' 1, on average 3.4 pairs the same
+spread 30%, 7 groups, 2 rounds, plough holds 1.2 times the stick: clear 'plough' 17 of 100, clear 'stick' 0, on average 2.8 pairs the same
+spread 30%, 7 groups, 2 rounds, plough holds 1.5 times the stick: clear 'plough' 72 of 100, clear 'stick' 0, on average 1.8 pairs the same
+spread 30%, 7 groups, 2 rounds, plough holds 1.8 times the stick: clear 'plough' 96 of 100, clear 'stick' 0, on average 1.0 pairs the same
+spread 30%, 7 groups, 2 rounds, plough holds 2.5 times the stick: clear 'plough' 100 of 100, clear 'stick' 0, on average 0.2 pairs the same
+spread 30%, 7 groups, 3 rounds, plough holds 1.0 times the stick: clear 'plough' 2 of 100, clear 'stick' 2, on average 5.0 pairs the same
+spread 30%, 7 groups, 3 rounds, plough holds 1.2 times the stick: clear 'plough' 31 of 100, clear 'stick' 0, on average 4.2 pairs the same
+spread 30%, 7 groups, 3 rounds, plough holds 1.5 times the stick: clear 'plough' 92 of 100, clear 'stick' 0, on average 2.6 pairs the same
+spread 30%, 7 groups, 3 rounds, plough holds 1.8 times the stick: clear 'plough' 100 of 100, clear 'stick' 0, on average 1.5 pairs the same
+spread 30%, 7 groups, 3 rounds, plough holds 2.5 times the stick: clear 'plough' 100 of 100, clear 'stick' 0, on average 0.3 pairs the same
+spread 50%, 7 groups, 2 rounds, plough holds 1.0 times the stick: clear 'plough' 1 of 100, clear 'stick' 1, on average 2.1 pairs the same
+spread 50%, 7 groups, 2 rounds, plough holds 1.2 times the stick: clear 'plough' 7 of 100, clear 'stick' 0, on average 1.9 pairs the same
+spread 50%, 7 groups, 2 rounds, plough holds 1.5 times the stick: clear 'plough' 29 of 100, clear 'stick' 0, on average 1.5 pairs the same
+spread 50%, 7 groups, 2 rounds, plough holds 1.8 times the stick: clear 'plough' 56 of 100, clear 'stick' 0, on average 1.1 pairs the same
+spread 50%, 7 groups, 2 rounds, plough holds 2.5 times the stick: clear 'plough' 91 of 100, clear 'stick' 0, on average 0.6 pairs the same
+spread 50%, 7 groups, 3 rounds, plough holds 1.0 times the stick: clear 'plough' 2 of 100, clear 'stick' 1, on average 3.2 pairs the same
+spread 50%, 7 groups, 3 rounds, plough holds 1.2 times the stick: clear 'plough' 12 of 100, clear 'stick' 0, on average 2.8 pairs the same
+spread 50%, 7 groups, 3 rounds, plough holds 1.5 times the stick: clear 'plough' 49 of 100, clear 'stick' 0, on average 2.2 pairs the same
+spread 50%, 7 groups, 3 rounds, plough holds 1.8 times the stick: clear 'plough' 81 of 100, clear 'stick' 0, on average 1.7 pairs the same
+spread 50%, 7 groups, 3 rounds, plough holds 2.5 times the stick: clear 'plough' 99 of 100, clear 'stick' 0, on average 0.9 pairs the same
+one group, 2 pairs, 1.8 times: plough wins both in 74 of 100. With no difference at all, two pairs still name the same winner in up to 50 of 100

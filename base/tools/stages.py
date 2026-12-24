@@ -4,6 +4,7 @@
 """
 from __future__ import annotations
 
+import subprocess
 import json
 import math
 import os
@@ -358,7 +359,7 @@ def stage2():
                "Tools: soldering iron, the key or screwdriver for the M3 screws, a screwdriver for the wood screws, side cutters; perhaps a drill with a 2.5 mm bit, and then safety glasses."]),
         ("box", "**Safety.** This motor does not stop for a finger. While the battery is connected nobody touches the shaft, the arm or the "
                 "wheel, sleeves and hair tied back. Connect the battery last and take it off before you touch anything. Always through the fuse."
-                " **How to join the wires:** battery out. Twist 2 cm of bare wire of the battery wire (the one with the 20 A fuse) and of the motor together, tape round each joint by itself. No thin clip leads: this motor can take over 10 A, they get hot. The yellow battery plug is the switch. One person holds it and does nothing else."),
+                " **How to join the wires:** battery out. Twist 2 cm of bare wire of the battery wire (the one with the 20 A fuse) and of the motor together, tape round each joint by itself, and over every bare end that stays free. No thin clip leads: this motor can take over 10 A, they get hot. The yellow battery plug is the switch: battery out before any hand goes near. One person holds it and does nothing else."),
         ("h", "Put it together"),
         ("n", [
             "**Check sheet first.** Lay the thin sheet on the open gearbox, the word UP on top, its small notch at the long can. All screw "
@@ -1059,6 +1060,9 @@ def main(argv=None):
                         items=[dict(name=i.name, qty=i.qty, volume_mm3=round(i.solid.volume(), 1), model=list(i.model or (i.name,))) for i in q["plate"].items]) for n, q in r.items()}
         with open(fn, "w") as fh:
             json.dump(dict(sorted(d.items())), fh, indent=1)
+        # write_plate writes bare shapes; this puts plastic, 100 % and brim back INTO the files (24 Dec: a run only for the text had taken them out)
+        old = os.path.join(STAGES, "../../docs/next_version/faster_print/old_files.py")
+        subprocess.run([sys.executable, old, "make", f"stages/{k}_"], check=True)
 
 
 if __name__ == "__main__":

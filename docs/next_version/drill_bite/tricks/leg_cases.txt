@@ -1,0 +1,52 @@
+leg end on a stone (+) or over a hole (-), mm: push on each drill, tilt, what stands on the ground, leg motor N m
+ -30 mm:  22 g, tilt  25.7, nose, 0.00
+ -20 mm:  38 g, tilt  25.6, leg, 0.08
+ -10 mm:  42 g, tilt  23.4, leg, 0.08
+  -5 mm:  43 g, tilt  22.2, leg, 0.08
+   0 mm:  45 g, tilt  21.0, leg, 0.08
+   5 mm:  47 g, tilt  19.8, leg, 0.08
+  10 mm:  49 g, tilt  18.6, leg, 0.08
+  20 mm:  53 g, tilt  16.0, leg, 0.08
+  30 mm:  57 g, tilt  13.5, leg, 0.07
+  40 mm:  61 g, tilt  10.8, leg, 0.07
+whole dart, rope loose: past 2 cm / all the way in, of 100 grounds; middle depth (10 to 90 %)
+dry sand      first   leg back 25 s:  95 /  34   54 (26 to 61) mm
+dry sand      first   leg back 90 s:  97 /  34   54 (32 to 61) mm
+dry sand      first   leg OUT  25 s:  99 /  33   54 (31 to 61) mm
+dry sand      first   leg OUT  90 s:  99 /  33   54 (33 to 61) mm
+dry sand      second  leg back 25 s:  98 /  15   51 (24 to 61) mm
+dry sand      second  leg back 90 s:  99 /  15   54 (29 to 61) mm
+dry sand      second  leg OUT  25 s: 100 /  15   51 (30 to 61) mm
+dry sand      second  leg OUT  90 s: 100 /  15   54 (31 to 61) mm
+damp sand     first   leg back 25 s: 100 /  64   61 (43 to 61) mm
+damp sand     first   leg back 90 s: 100 /  64   61 (46 to 61) mm
+damp sand     first   leg OUT  25 s: 100 /  63   61 (44 to 61) mm
+damp sand     first   leg OUT  90 s: 100 /  63   61 (46 to 61) mm
+damp sand     second  leg back 25 s:  59 /  22   33 (10 to 61) mm
+damp sand     second  leg back 90 s:  71 /  22   50 (10 to 61) mm
+damp sand     second  leg OUT  25 s:  74 /  22   39 (13 to 61) mm
+damp sand     second  leg OUT  90 s:  86 /  22   54 (16 to 61) mm
+dug bed       first   leg back 25 s:   6 /   4   4 (3 to 11) mm
+dug bed       first   leg back 90 s:  15 /   9   4 (3 to 54) mm
+dug bed       first   leg OUT  25 s:  16 /  11   8 (3 to 55) mm
+dug bed       first   leg OUT  90 s:  31 /  17   8 (3 to 56) mm
+dug bed       second  leg back 25 s:  36 /   6   13 (7 to 55) mm
+dug bed       second  leg back 90 s:  46 /   6   15 (7 to 55) mm
+dug bed       second  leg OUT  25 s:  58 /   6   27 (10 to 55) mm
+dug bed       second  leg OUT  90 s:  71 /   6   36 (10 to 55) mm
+settled loam  first   leg back 25 s:   2 /   0   3 (3 to 4) mm
+settled loam  first   leg back 90 s:   3 /   0   3 (3 to 4) mm
+settled loam  first   leg OUT  25 s:   4 /   0   3 (3 to 7) mm
+settled loam  first   leg OUT  90 s:   9 /   0   3 (3 to 11) mm
+settled loam  second  leg back 25 s:   8 /   1   6 (3 to 19) mm
+settled loam  second  leg back 90 s:  16 /   1   7 (3 to 24) mm
+settled loam  second  leg OUT  25 s:  11 /   1   9 (5 to 20) mm
+settled loam  second  leg OUT  90 s:  21 /   1   10 (5 to 28) mm
+firm lawn     first   leg back 25 s:   1 /   0   3 (3 to 3) mm
+firm lawn     first   leg back 90 s:   4 /   0   3 (3 to 3) mm
+firm lawn     first   leg OUT  25 s:   1 /   0   3 (3 to 6) mm
+firm lawn     first   leg OUT  90 s:   8 /   0   3 (3 to 14) mm
+firm lawn     second  leg back 25 s:   2 /   0   3 (3 to 14) mm
+firm lawn     second  leg back 90 s:   3 /   0   3 (3 to 16) mm
+firm lawn     second  leg OUT  25 s:   2 /   0   4 (3 to 15) mm
+firm lawn     second  leg OUT  90 s:   4 /   0   5 (3 to 16) mm

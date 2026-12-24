@@ -1,0 +1,21 @@
+"""FIRST_DROPS.pdf: one A4, top half the drops, bottom half the rows to fill in.  python page.py
+Numbers and reasons: kedge/round11/landing/LANDING_BLACK.md. Change them there first."""
+import os, subprocess; H = os.path.dirname(os.path.abspath(__file__)); B = "&#9744;"; I = os.path.abspath(H+"/../../../kedge/round11/landing/look.png")
+css = "@page{size:A4;margin:7mm 10mm}body{font:9.9pt/1.22 'Liberation Sans',Arial;margin:0;color:#000}.h{height:139mm;overflow:hidden}.h+.h{border-top:1pt dashed #000;padding-top:4mm}h1{font-size:15pt;margin:0 0 2pt}p{margin:2.5pt 0}table{font:inherit;border-collapse:collapse;width:99.7%;margin:3pt 0}td,th{border:.7pt solid #000;padding:1.5pt 4pt;text-align:left;vertical-align:top}td.x{width:5mm;font-size:13pt;line-height:1}.f td{height:7mm;padding:0 3pt}.b{border:1.4pt solid #000;padding:2pt 5pt;margin:3pt 1mm 3pt 0}img{width:100%;height:47mm;object-fit:contain;display:block}"
+row = lambda *c: "<tr>"+"".join(f"<td{' class=x' if x == B else ''}>{x}</td>" for x in c)+"</tr>"
+top = f"""<h1>The black dart falls for the first time</h1><p><b>When:</b> the evening the black dart is built dry, after pulls 1 to 3 of the black plastic card. Two card rolls instead of the motors, no wires, <b>no battery cells.</b> Covers on, rope tied, <b>one turn of paper tape round arms and leg</b> (no motor holds them yet). <b>Where:</b> a dug bed, loose 15 cm deep, 1 m wide, every stone out. An adult is there, glasses on, closed shoes, nobody nearer than 2 m but you.</p>
+<p><b>How:</b> let it hang on its own rope, nose down, still. Hold the rope 30 cm above the drills: <b>their sharp points look up at your hand.</b> Arm out, away from your feet. Let go. Never throw it by hand, never drop it flat.</p>
+<table>{row(B, "<b>1.</b> Nose 0.5 m above the bed, 3 times", "Look after <b>every</b> drop, covers stay on: drills, leg rings, side walls")}
+{row(B, "<b>2.</b> 1 m above the bed, 3 times", "Look, covers stay on")}
+{row(B, "<b>3.</b> 1 m above a lawn, watered one hour before, no stones, 3 times", "The last drop by hand. <b>Now the dart comes apart for the wires anyway:</b> look at the corners inside")}
+{row(B, "<b>4.</b> Shots with the launcher, on their own day: land in the dug bed first, lawn later", "Look after every shot. Never on a path, never on dry hard ground")}</table>
+<img src="file://{I}"><p><b>Look at the red places with a torch, bend them gently with your fingers.</b> A scratch or dent on the outside is fine.</p>
+<div class=b><b>Stop at the first crack:</b> a white line, a line that catches your fingernail, a creak, or an arm that no longer lies at the body. Photo. That part new, roll dried 12 hours. A crack in step 1 or 2 means bad layers: print <b>all</b> black parts again. It fell flat on its side or onto a stone: look as if it were cracked.</div>"""
+bot = f"""<h1>What happened</h1><p>Roll dried on ____________ &nbsp; black parts printed on ____________ &nbsp; weight of the dart as it falls ________ g</p>
+<table class=f><tr><th style="width:12%">Date</th><th style="width:15%">Ground</th><th style="width:10%">Height, m</th><th style="width:14%">Hole, mm deep</th><th style="width:20%">Ends on nose, side, back, belly</th><th>Crack? Where?</th></tr>{"".join(row("", "", "", "", "", "") for _ in range(12))}</table>
+<p>Hole we expect in a dug bed: about 1 cm from 0.5 m, 1.5 to 2 cm from 1 m. Under 5 mm: this bed is too hard, dig again.</p>
+<p style="font-size:8.8pt">All calculated, nothing black was printed yet. Landing on the side is the hardest, a stone breaks even good parts. The plastic dart: leave it whole, it says nothing about the black one.</p>"""
+if __name__ == "__main__":
+    f = H+"/_t.html"; open(f, "w").write(f"<meta charset=utf-8><style>{css}</style><div class=h>{top}</div><div class=h>{bot}</div>")
+    js = f"const {{chromium}}=require('playwright');(async()=>{{const b=await chromium.launch();const p=await b.newPage();await p.goto('file://{f}');console.log(JSON.stringify(await p.$$eval('.h',e=>e.map(x=>[x.scrollHeight,x.clientHeight]))));await p.pdf({{path:'{H}/FIRST_DROPS.pdf',preferCSSPageSize:true}});await b.close()}})()"
+    subprocess.run(["node", "-e", js], check=True, env={**os.environ, "NODE_PATH": subprocess.check_output(["npm", "root", "-g"], text=True).strip()}); os.remove(f)

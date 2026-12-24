@@ -8,7 +8,7 @@ Our guesses are calculated. Nothing has been tested.
 
 | Question | Test that answers it | What we say before |
 |---|---|---|
-| Do the drills get in with the push that the dart really has? | One drill by hand (`BITE_TEST`): first 150 g, on the second day **ten flat tries with 70 g**. At the start the dart has only 20 to 65 g | past 2 cm in 15 to 24 of 100 settled soils, all the way in 0 to 1. The ten with 70 g: rather no |
+| Do the drills get in with the push that the dart really has? | One drill by hand (`BITE_TEST`): first 150 g, on the second day **ten flat tries with 50 g**. At the start the dart has only 26 g, or about 50 with its leg out in front | past 2 cm in 9 to 21 of 100 settled soils with the leg out (2 to 8 as the program is today), all the way in 0 to 1. The ten with 50 g: rather no |
 | How hard does the dart hold at the depth it reaches? | Pull test T2, with the depth written down at every pull | 2 or 10 N in settled soil, by two sums. 38 N only all the way in |
 | How sticky is the soil, and does drilling make it weaker? | Block pull (`is_it_normal/BLOCK_PULL.pdf`), beside the garden pulls. For the drilling part: the thick stick in a screw hole, garden rounds 11 and 12 | 3 to 8 kPa in settled soil. Half of it left after drilling (a guess) |
 | Do our sums for sticks and screws fit a real garden? | Garden pulls, 12 rounds on two mornings | thick stick 6.1 kg (1.5 to 11) |
@@ -47,5 +47,5 @@ Our guesses are calculated. Nothing has been tested.
 
 ## Two things decided afterwards
 
-1. **The first drill visit stays at 150 g:** a no there saves everything else. Behind a yes the second visit now asks for the start: ten flat tries with 70 g (`BITE_TEST`, last page).
+1. **The first drill visit stays at 150 g:** a no there saves everything else. Behind a yes the second visit now asks for the start: ten flat tries with 50 g (`BITE_TEST`, last page).
 2. **The run sheet of the dart gives "the winch stalls at about 75 N" as the reason for the rope test of 80 N.** The test itself is still sensible, the post is not made for more. But the reason is wrong: only the program keeps the pull low. *Repaired in the run sheet on 24 December.*

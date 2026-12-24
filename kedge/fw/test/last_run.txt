@@ -396,7 +396,7 @@ ok:   after a pod roll from 30 deg the pods hold the tail up: not read as a slop
 ok:   after a pod roll from 90 deg the pods hold the tail up: not read as a slope, the drills go on until it is down (45 mm in)
 
 == v4.3 (dart v34): righting first, then pods + drills; no foot, no kick
-ok:   fw version kedge-dart-v4.8
+ok:   fw version kedge-dart-v4.9
 ok:   righting uses the study sim's policy numbers: belly down under 15 deg, 6 moves, flip until under 60 deg + 0.6 s, pods roll to under 10 deg
 ok:   belly up: /auto starts a leg flip (seq 'righting: leg out')
        1705 ms  righting 1: leg flip (tilt 175 deg)
@@ -494,7 +494,19 @@ ok:   belly up at 6.8 V: one leg flip of 14.5 s rights it, anchored, no fault
 
 == whole mission phases
 ok:   IDLE > ARMED > FLIGHT > ANCHORING > ANCHORED > RELEASING > IDLE
+
+== v4.9: ANCHORED has to be earned (hard ground)
+ok:   before an anchor: ground null
+ok:   normal soil: in the ground
+ok:   drills turning free with the tail up: ANCHORED (arms out), but not in
+ok:   tips slide, tail stays down, drills free: not in, warning drills_free (4.8 said a clean ANCHORED)
+ok:   depth limit with the tail down: not sure
+ok:   no attitude sensor: not sure
+ok:   in the ground, then it tilts under the pull: not sure any more
+ok:   tail up after a pod roll and nothing else wrong: not sure (it may be the slope)
+ok:   tail up after a pod roll and the drills stopped early: not in
+ok:   after a release: ground null again
 longest event: "auto: anchored, but the tail is up (28 deg): drills not all in"
 ok:   every event line fits the sketch's queue (63 characters)
 
-416 checks, ALL PASS
+426 checks, ALL PASS

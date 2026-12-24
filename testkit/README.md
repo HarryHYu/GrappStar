@@ -77,7 +77,7 @@ In this order. The times are guesses, nobody has done the tests yet.
 | hard lawn | no single number, 10 to 60 N, the drills may stop half way | 230 N, likely 45 to 420 N (stop at 15 kg) |
 | dry hard ground, gravel | no number, the drills may not bite | no number |
 
-**Calculated, never tested. The hold counts only if the drills get into the ground, and the first 2 cm are the open question: by two sums the drill passes them in about 15 to 25 of 100 settled garden soils with a gentle pull, in 40 to 80 of 100 freshly dug beds and in over 90 of 100 damp sands. The 38 N are for drills about 5 cm deep. Where they really stop, only 6 to 8 of 100 settled soils hold that much, 14 to 42 if the top 2 cm are firm. (Corrected on 24 December with turning tests by others.) A test of 20 minutes by hand decides it.** (`docs/next_version/soil_hardness/HARDNESS.md` and `docs/review/attack_dart/SOIL_SECOND_OPINION.md`.) So T1 comes before T2. In T2 a dart that does not get in counts as 0, also in the main question.
+**Calculated, never tested. The hold counts only if the drills get into the ground, and the first 2 cm are the open question: by two sums the drills pass them in only 9 to 21 of 100 settled garden soils, in 31 to 71 of 100 freshly dug beds and in 86 to 100 of 100 damp sands, with the leg out in front and the rope loose. The program does not swing the leg out yet: with it as it is, 2 to 8 of 100 settled soils. The 38 N are for drills about 5 cm deep. Where they really stop, even with a gentle pull while drilling, only 6 to 8 of 100 settled soils hold that much, 14 to 42 if the top 2 cm are firm. (Corrected on 24 December with turning tests by others.) A test of 20 minutes by hand decides it.** (`docs/next_version/soil_hardness/HARDNESS.md` and `docs/review/attack_dart/SOIL_SECOND_OPINION.md`.) So T1 comes before T2. In T2 a dart that does not get in counts as 0, also in the main question.
 
 These results would prove the sums wrong: a dug bed over 35 N, settled soil under 20 N, dry sand 16 N or more. `analyse.py` says so by itself. A wrong prediction is a good result too. Do not change the prediction afterwards.
 
@@ -137,7 +137,7 @@ Too much for one weekend? Leave out the side rows of T2 first, then T3. Never do
 
 - **Both arms of the dart fully down on their stops before anybody pulls harder than half a kilo.** Else the pull lands on the small gear of the arm motor.
 - The scoop: the same limit as the dart, and never over 7 kg, also when the strong dart gets 8.
-- PLA dart: never over 4 kg. Strong dart: never over 8 kg. The plough gets the same limit as the dart.
+- PLA dart: never over 4 kg. Strong dart: never over 4 kg too, with its drills in the ground: the drill's sleeve is thin. The plough gets the same limit as the dart.
 - Never stand in line with a rope that is pulled. In T2 the cord goes round a stake and you pull from the side. Glasses for springs and sticks.
 - No spring on the launcher before the written answer about the law and an adult beside you.
 

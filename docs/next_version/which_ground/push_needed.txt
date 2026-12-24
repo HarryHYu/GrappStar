@@ -1,0 +1,12 @@
+wrong answers of 100 (says possible though not / says none though possible)
+                                                          left out           0.7 for all               formula              half way
+as we guess                                      10.5 (10.4/ 0.2)      6.0 ( 2.6/ 3.4)     11.0 ( 1.9/ 9.1)      6.3 ( 1.7/ 4.6)
+scale read better, 2 %                           10.5 (10.4/ 0.2)      6.0 ( 2.6/ 3.4)     10.2 ( 1.6/ 8.6)      5.9 ( 1.5/ 4.4)
+scale read worse, 8 %                            10.5 (10.4/ 0.2)      6.0 ( 2.6/ 3.4)     12.5 ( 2.2/10.3)      6.9 ( 1.8/ 5.1)
+the factor is really 4, 3 to 5                   10.5 (10.4/ 0.2)      6.0 ( 2.6/ 3.4)      5.8 ( 2.4/ 3.4)      4.8 ( 2.2/ 2.7)
+the same, and read better                        10.5 (10.4/ 0.2)      6.0 ( 2.6/ 3.4)      4.7 ( 2.0/ 2.7)      4.5 ( 2.0/ 2.5)
+the factor is really 2.5                         10.5 (10.4/ 0.2)      6.0 ( 2.6/ 3.4)     15.1 ( 0.7/14.3)      7.0 ( 0.7/ 6.3)
+helpers differ twice as much                     10.9 (10.4/ 0.5)      9.2 ( 4.0/ 5.3)     12.5 ( 2.0/10.5)      7.5 ( 2.0/ 5.5)
+helpers push 1.3 instead of 0.7                  16.2 (16.2/ 0.0)      9.4 ( 9.3/ 0.2)     19.9 ( 2.0/17.8)      8.1 ( 3.9/ 4.2)
+helpers push 1.3, factor 4, read better          16.2 (16.2/ 0.0)      9.4 ( 9.3/ 0.2)      5.6 ( 2.0/ 3.5)      5.7 ( 5.3/ 0.4)
+helpers push 0.3                                  6.4 ( 5.7/ 0.7)     10.0 ( 0.3/ 9.7)      7.0 ( 1.9/ 5.1)      7.3 ( 0.7/ 6.6)

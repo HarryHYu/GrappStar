@@ -7,6 +7,9 @@
 <section class="band sky ask" id="ask">
   <div class="in"><div class="head" style="margin-bottom:22px"><h1>Will an anchor free my rover?</h1>
     <p class="lead">Tell us how it is stuck, and we say what our sums say. Often that is: no machine needed, or nobody knows. Everything is calculated or guessed. We have measured nothing.</p>
+    <div class="howhard"><h2>"My rover weighs 5 kg and sits in dry sand to the axles. How hard must I pull?"</h2>
+      <p>Its wheels turn: <b>about 1.5 kg on a luggage scale, careful 3 kg.</b> They do not turn: <b>about 6.5 kg.</b> It could be anything from 0 to 4 kg, or from 4 to 11.5.</p>
+      <p><b>A guess, nobody we found has measured it.</b> <a href="#sheet-how-hard">Where the numbers come from, two pages</a></p></div>
     <noscript><div id="plain"><h2 style="margin-top:34px">This page calculates, so it needs JavaScript</h2><p class="lead" style="margin:14px 0">Here is its answer for one rover: 3 kg, four smooth wheels, sunk to their middle in dry sand.</p>
       <ul class="rows lead"><li><b>Can somebody walk to it?</b> Then no machine is needed. Stop the wheels, then one short, slow try straight back. Still stuck: lift it out or pull by hand.</li>
       <li><b>Nobody can go?</b> No anchor of ours is clearly enough. Whether the scoop, the screw, the stick or our dart would do it, nobody knows.</li></ul>
@@ -26,6 +29,7 @@
       <div><h2>Pull against hold, calculated</h2><p class="small dim">Striped: the pull it needs. Solid: what the help gives, the line is the best guess. Good is when the solid bar lies right of the striped one. If they overlap, nobody knows.</p><div id="r-ways"></div></div></div>
     <p class="small dim" id="r-note" style="margin-top:26px;max-width:52em"></p>
     <p style="margin-top:18px;max-width:44em"><b>Not stuck yet?</b> Stop at the first slip and drive back the way you came. <a href="wheels-in-sand.html">Will it get stuck in dry sand at all?</a> A small calculator for your wheels, from tests that others published.</p>
+    <!--pic media/photo-ribs.webp|Two wheels in sand: on the left a smooth black wheel that has dug itself in up to its axle, with a heap behind it. On the right the same wheel with an orange ring of ribs, which leaves a track|A smooth wheel digs itself in, one with ribs leaves a track. This is how we imagine it, not tested.-->
   </div>
 </section>
 
@@ -33,10 +37,6 @@
   <div class="in">
     <div class="head" style="margin-bottom:26px"><h2>The details: today's launcher</h2>
       <p class="lead">Set it up, then throw. These are the project's own formulas, the same ones the drawings rest on. Everything here is calculated. No throw and no pull has been tested. Whether the drills get into the ground is the big open question, so the page asks it first.</p></div>
-  </div>
-  <div class="field">
-    <svg class="draw scene" role="img" aria-label="Side view: on the left the throw on flat ground, on the right the rover on its slope with the rope to the dart"></svg>
-    <div class="ctl"><div class="two-btn"><button class="btn hot throw" type="button">Throw</button><button class="btn line haul" type="button" hidden>If it gets in: pull</button></div><p class="verdict" aria-live="polite">Pick springs, ground and slope. Then press Throw.</p></div>
   </div>
   <div class="in">
     <div id="bite" hidden>
@@ -57,6 +57,10 @@
       <label class="c" for="k-pitch"><span>Rail points up by <output class="v" for="k-pitch"></output></span><input id="k-pitch" type="range" min="20" max="55" step="1" value="34"></label>
     </div>
     <div class="holds" id="gauge" hidden></div>
+  </div>
+  <div class="field">
+    <svg class="draw scene" role="img" aria-label="Side view: on the left the throw on flat ground, on the right the rover on its slope with the rope to the dart"></svg>
+    <div class="ctl"><div class="two-btn"><button class="btn hot throw" type="button">Throw</button><button class="btn line haul" type="button" hidden>If it gets in: pull</button></div><p class="verdict" aria-live="polite">Pick springs, ground and slope. Then press Throw.</p></div>
   </div>
 </section>
 

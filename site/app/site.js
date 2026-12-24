@@ -1,4 +1,4 @@
-// Made by site/src/bundle.py. Change the sources in js/ and scene/ and run site/src/build.py.
+// Made by site/src/bundle.py. Change the sources in js/ and site_sources/scene/ and run site/src/build.py.
 (() => {
   const here = new URL('.', document.currentScript.src).href, first = document.currentScript.dataset.run, defs = {}, made = {}, asked = {}, pieces = {};
   const G = self.grappstar = {
@@ -313,7 +313,7 @@ __out.default = [[140,13.0],[-45,5.0],[-66,4.8],[31,3.5],[-103,5.0],[80,8.9],[-1
 });
 grappstar.def('js/data-page.js', (__out, __use, __load, fetch) => { 'use strict';
 // The open data page. The tables stand in the page already; this sorts and filters them, opens a line,
-// and draws both figures out of the same text that can be downloaded.
+// and draws the figures out of the same text that can be downloaded.
 const { $, $$ } = __use('js/site.js');
 const { readCSV } = __use('js/csv.js');
 
@@ -332,7 +332,7 @@ for (const table of $$('table.open')) {
     knob.addEventListener('click', () => knob.setAttribute('aria-expanded', String(b.classList.toggle('on'))));
   }
   const order = () => {
-    const key = b => b.dataset[by], n = ['n', 'kg', 'force', 'times'].includes(by);
+    const key = b => b.dataset[by], n = ['n', 'kg', 'force', 'times', 'share'].includes(by);
     rows.sort((a, b) => {
       const x = key(a), y = key(b), own = a.classList.contains('ours') - b.classList.contains('ours');
       if (own) return own;                                           // calculated ones never mix with measured ones
@@ -350,7 +350,7 @@ for (const table of $$('table.open')) {
   };
   $$('thead th[data-by]', table).forEach(t => {
     const k = document.createElement('button'); k.type = 'button'; k.textContent = t.textContent; t.replaceChildren(k);
-    k.addEventListener('click', () => { up = by === t.dataset.by ? !up : !['kg', 'force', 'times'].includes(t.dataset.by); by = t.dataset.by; order(); });
+    k.addEventListener('click', () => { up = by === t.dataset.by ? !up : !['kg', 'force', 'times', 'share'].includes(t.dataset.by); by = t.dataset.by; order(); });
   });
   tools.addEventListener('input', sift);
   sift();
@@ -399,7 +399,7 @@ for (const table of $$('table.open')) {
 });
 grappstar.def('js/data-sheets.js', (__out, __use, __load, fetch) => { 'use strict';
 // Made by src/build.py: the pages of the paper sheets, width and height in pixels.
-__out.default = {"know-your-machine":{"title":"Know your machine","pages":[[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500]],"from":"4287fe7a58f6"},"test-sheets":{"title":"Test sheets","pages":[[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500]],"from":"c2c9b948d766"},"mounting-sheet":{"title":"The launcher on the rover","pages":[[1060,1500],[1060,1500]],"from":"0bf88ceb823f"},"test-day-card":{"title":"Test day card","pages":[[1061,1500]],"from":"5a4b383ad1e7"},"table-test":{"title":"Does the small scoop bite?","pages":[[1060,1500]],"from":"71eb0b9a338f"},"hazards":{"title":"What can go wrong","pages":[[1725,1220],[1725,1220],[1725,1220],[1725,1220],[1725,1220]],"from":"10ac00307b75"},"wheels-in-sand":{"title":"Small wheels in dry sand","pages":[[1060,1500]],"from":"7d3018e25105"},"is-it-normal":{"title":"Is my number normal?","pages":[[1060,1500]],"from":"8fe676a0071b"}};
+__out.default = {"know-your-machine":{"title":"Know your machine","pages":[[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500]],"from":"435bf2818850"},"test-sheets":{"title":"Test sheets","pages":[[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500],[1061,1500]],"from":"bc17567580c0"},"mounting-sheet":{"title":"The launcher on the rover","pages":[[1060,1500],[1060,1500]],"from":"0bf88ceb823f"},"test-day-card":{"title":"Test day card","pages":[[1061,1500]],"from":"5a4b383ad1e7"},"table-test":{"title":"Does the small scoop bite?","pages":[[1060,1500]],"from":"9e309cd58592"},"hazards":{"title":"What can go wrong","pages":[[1725,1220],[1725,1220],[1725,1220],[1725,1220],[1725,1220]],"from":"10ac00307b75"},"wheels-in-sand":{"title":"Small wheels in dry sand","pages":[[1060,1500]],"from":"7d3018e25105"},"how-hard":{"title":"How hard must I pull?","pages":[[1060,1500],[1060,1500]],"from":"c72e7b47996d"},"is-it-normal":{"title":"Is my number normal?","pages":[[1060,1500]],"from":"8fe676a0071b"}};
 });
 grappstar.def('js/data-throws.js', (__out, __use, __load, fetch) => { 'use strict';
 // Made with physics.js: 1, 2 and 3 springs, rail at 34 degrees. p = path of the dart, f = the rope every 0.04 s, all in metres.
@@ -490,7 +490,7 @@ function holds(root, { max = 78.48, rival = false, keys = ['loam', 'bed', 'damp'
   const pc = n => (n / max * 100).toFixed(2) + '%';
   const row = ([name, lo, best, hi]) => `<div class="hrow"><b>${name}</b><div class="lane"><i class="range" style="left:${pc(lo)};width:${pc(hi - lo)}"></i><i class="tick" style="left:${pc(best)}"></i><span class="say2" style="left:${pc(hi)}">about ${kg(best)}, ${lo} to ${hi} N</span></div></div>`;
   root.innerHTML = keys.map(k => row([SOILS[k].name, SOILS[k].lo, SOILS[k].hold, SOILS[k].hi])).join('')
-    + (rival ? `<div class="hrow rival"><b>A thrown plough of the same mass in dry beach sand, after 60 cm of dragging</b><div class="lane"><i class="dot" style="left:${pc(75)}"></i><span class="say2 left" style="right:calc(${(100 - 75 / max * 100).toFixed(2)}% + 24px)">7.6 kg on average, measured</span></div></div>` : '')
+    + (rival ? `<div class="hrow rival"><b>Not ours: a thrown plough of the same mass in dry beach sand, measured by its makers after 60 cm of dragging</b><div class="lane"><i class="dot" style="left:${pc(75)}"></i><span class="say2 left" style="right:calc(${(100 - 75 / max * 100).toFixed(2)}% + 24px)">7.6 kg on average, measured</span></div></div>` : '')
     + `<div class="hrow axis" aria-hidden="true"><b></b><div class="lane">${[0, 2, 4, 6, 8].filter(k => k * 9.81 <= max + 1).map(k => `<span style="left:${pc(k * 9.81)}">${k}${k === 8 ? ' kg' : ''}</span>`).join('')}</div></div>`;
 }
 
@@ -643,7 +643,7 @@ const play = from => {
   plays.forEach(p => { p.textContent = 'Stop'; });
   side.hidden = false;
   const step = t => {
-    y += Math.min(60, t - then) / 1000 * spots[Math.max(0, now)].h / PLAN[Math.max(0, now)].secs;
+    y += Math.min(400, t - then) / 1000 * spots[Math.max(0, now)].h / PLAN[Math.max(0, now)].secs;
     then = t;
     scrollTo(0, y);
     if (y < end) playing = requestAnimationFrame(step); else stop();
@@ -652,7 +652,7 @@ const play = from => {
 };
 plays.forEach(p => p.addEventListener('click', () => { if (playing) stop(); else play(); }));
 $('[data-again]', film).addEventListener('click', () => { stop(); scrollTo({ top: 0, behavior: 'instant' }); measure(); play(true); });
-for (const ev of ['wheel', 'touchstart', 'keydown']) addEventListener(ev, e => { if (!e.target.closest?.('[data-play],[data-again]')) stop(); }, { passive: true });
+for (const ev of ['wheel', 'touchstart', 'keydown']) addEventListener(ev, e => { if (e.key === 'Escape' || !e.target.closest?.('[data-play],[data-again]')) stop(); }, { passive: true });
 
 // What the scene says about each picture: the pull in the rope for the needle, the moment of the shot for the sound.
 const hum = sound($('.hear', film));
@@ -696,6 +696,8 @@ else {
     for (const ev of ['touchstart', 'pointerdown', 'keydown', 'scroll']) addEventListener(ev, go, { passive: true });
   } else if (document.readyState === 'complete') begin(); else addEventListener('load', begin, { once: true });
 }
+if (plays.some(p => p.dataset.early) && !film.classList.contains('flat')) play();
+plays.forEach(p => { p.onclick = null; });
 throwsChart($('.throws'));
 holds($('#holds'), { rival: true });
 });
@@ -871,7 +873,7 @@ $('#g-mass').innerHTML = `<g>${Array.from({ length: Math.ceil(now) }, (_, i) => 
   <path d="M0 204H560" stroke="#8a7a69" stroke-width="2"/><g font-size="17" color="#d3bfa6"><text x="4" y="230">today, about ${now} kg, ready to go</text><text x="340" y="230">goal, 0.8 kg</text></g>`;
 const pale = { body: '#e9dcc6', skin: '#5a4c40', nose: '#6b5e52', legc: '#8d7f70', armc: '#b8a68f' };
 // dry sand, N: lowest, best guess, highest. Drills: js/physics.js. Scoops: HELP in js/physics.js, out of docs/next_version/system_sum/limits.py
-bars($('#g-hold'), [['Today\'s drills, if they get in', SOILS.sand.lo, SOILS.sand.hold, SOILS.sand.hi], ['The small scoop, thrown', ...HELP.thrown], ['The big scoop, laid out', ...HELP.scoop]], { max: 100, ticks: [0, 25, 50, 75, 100] });
+bars($('#g-hold'), [['Today\'s drills, if they get in', SOILS.sand.lo, SOILS.sand.hold, SOILS.sand.hi], ['The small scoop, if it digs in (1 throw in&nbsp;7)', ...HELP.thrown], ['The big scoop, laid out', ...HELP.scoop]], { max: 100, ticks: [0, 25, 50, 75, 100] });
 
 const lean = 17 * Math.PI / 180, nx = 92 + 140 * Math.cos(lean) + 553 * Math.sin(lean), ny = 140 * Math.sin(lean) - 553 * Math.cos(lean);
 $('#g-low').innerHTML = `<path d="M-400 0H1040V70H-400Z" fill="#3b2a20"/><g opacity=".22">${machine()}</g><g class="lean">${machine()}</g>
@@ -1250,7 +1252,7 @@ const story = {
   v34: ['Version 34', 'The long leg arrived, and one motor fell away. But the tips pointed forward, so the pull folded the arms shut: about 0.9 N m against a motor that gives 0.21.'],
   v35: ['Version 35', 'The arms turned round, tips back like a tent peg. The most important step of all. The shell of two halves still carried the load.'],
   v36: ['Version 36, December', 'One frame for all forces, longer stops. The first one printed at full size. It showed nine things that felt wrong in the hand.'],
-  v37: ['Version 37, now', 'All nine answered. The rope runs round a post, five screws hold everything. The plastic test build is on the printer.'],
+  v37: ['Version 37, now', 'All nine answered in the drawing, not yet on a print. The rope runs round a post, five screws hold everything. The plastic test build is on the printer.'],
 };
 $('#old').insertAdjacentHTML('afterbegin', Object.entries(story).map(([k, [h, t]]) => {
   const v = DART.hist[k];
@@ -1509,6 +1511,7 @@ function dartSVG({ arm = 49.75, leg = 0, body = 'currentColor', skin = body, dri
   sheets();
   const menu = $('.menu'), nav = $('.bar nav');
   if (menu) {
+    menu.onclick = null;                                             // until now a line in the page did this alone
     const set = o => { nav.classList.toggle('open', o); menu.setAttribute('aria-expanded', o); menu.textContent = o ? 'Close' : 'Menu'; };
     menu.addEventListener('click', () => set(!nav.classList.contains('open')));
     addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.contains('open')) { set(false); menu.focus(); } });
@@ -1525,23 +1528,6 @@ function dartSVG({ arm = 49.75, leg = 0, body = 'currentColor', skin = body, dri
     const put = () => { queued = false; const h = document.documentElement.scrollHeight - innerHeight; tow.style.setProperty('--p', h > 40 ? clamp(scrollY / h).toFixed(4) : 0); };
     const ask = () => { if (!queued) { queued = true; requestAnimationFrame(put); } };
     addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask); put();
-  }
-
-  // figures run up once and settle
-  const roll = el => {
-    const end = el.textContent, m = end.match(/^([^\d]*)([\d,]+(?:\.\d+)?)(.*)$/s); if (!m) return;
-    const dec = (m[2].split('.')[1] || '').length, val = +m[2].replace(/,/g, ''), t0 = performance.now(), len = 1100;
-    el.style.minWidth = el.offsetWidth + 'px'; el.style.display = 'inline-block';
-    const step = now => {
-      const t = clamp((now - t0) / len), s = 1 - (1 - t) ** 4;                 // never past the number: a figure that is too high for a moment is a wrong figure
-      el.textContent = t < 1 ? m[1] + (val * s).toLocaleString('en-AU', { minimumFractionDigits: dec, maximumFractionDigits: dec }) + m[3] : end;
-      if (t < 1) requestAnimationFrame(step);
-    };
-    requestAnimationFrame(step);
-  };
-  if (!calm) {
-    const io = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) { io.unobserve(e.target); roll(e.target); } }, { threshold: .8 });
-    $$('[data-roll]').forEach(e => io.observe(e));
   }
 
   // the filled part of a slider

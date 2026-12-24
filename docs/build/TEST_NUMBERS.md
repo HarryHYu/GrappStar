@@ -13,7 +13,8 @@ Made by `docs/build/test_same_numbers.py` from its list. **Change nothing here b
 | What | Number | Papers that say it |
 |---|---|---|
 | Stop: plastic (PLA) dart | **4 kg** | T2_pull_out.md, T2_pull_out.pdf, testkit/README.md, DART_PULLTEST.md, enter_words.js, GrappStar_Report.md |
-| Stop: strong black dart | **8 kg** | T2_pull_out.md, T2_pull_out.pdf, testkit/README.md, DART_PULLTEST.md, enter_words.js |
+| Stop: strong black dart, drills in the ground | **4 kg** | T2_pull_out.md, T2_pull_out.pdf, testkit/README.md, DART_PULLTEST.md, enter_words.js, round37.py, BLACK_CARD.pdf, FIRST_REAL_PULL.pdf |
+| Stick on the dart's back: one drill holds alone, tip sideways over | **1 cm** | T2_pull_out.md, T2_pull_out.pdf, DART_PULLTEST.md, enter_words.js, ONE_DRILL_ALONE.md, FIRST_REAL_PULL.pdf |
 | Stop while the dart's arms are not down on their stops | **0.5 kg** | T1_drill_bite.md, T2_pull_out.md, testkit/README.md, enter_words.js, DART_PULLTEST.md |
 | Stop: light scoop | **5 kg** | prediction_scoop.json, anchor_c/TEST_SHEET.pdf, HOW_TO.md, LIGHT_SET.md, ONE_SCOOP.md |
 | Stop: one scoop | **7 kg** | prediction_one_scoop.json, T2_pull_out.md, T2_pull_out.pdf, testkit/README.md, enter_words.js, one_scoop/TEST_SHEET.pdf, HOW_TO.md, SAND_DAY.md, SAND_DAY.pdf, ONE_SCOOP.md, sand_short.py |
@@ -30,6 +31,9 @@ Made by `docs/build/test_same_numbers.py` from its list. **Change nothing here b
 | Drill test, turns by hand at most | **40 turns** | BITE_TEST.md, TODAY.md, TODAY.pdf, DRILL_ENDS_TEST.pdf, PLAN_NO.md, THREE_DOORS.pdf |
 | The same with the motor | **40 seconds** | T1_drill_bite.md, T1_drill_bite.pdf, enter_words.js, enter_app.js, TEST_PLAN.md, KEDGE_round10_run_sheet.pdf |
 | Push the dart can give one drill, tested first | **150 g** | BITE_TEST.md, TODAY.md, DRILL_ENDS_TEST.pdf, PLAN_YES.md |
+| Drills past 2 cm, leg out, rope loose: settled soil | **9 / 21 of 100** | testkit/README.md, README.md, AGAINST.md, KNOW_YOUR_MACHINE.md, HARDNESS.md, HOW_WE_WORKED.md, GrappStar_Report.md, WHAT_THE_TESTS_MUST_ANSWER.md, WHAT_MAKES_A_YES.md |
+| The same in a freshly dug bed | **31 / 71 of 100** | testkit/README.md, README.md, AGAINST.md, HARDNESS.md |
+| The same in damp sand | **86 / 100 of 100** | testkit/README.md, README.md, AGAINST.md |
 | Flat line of the drill test | **20 degrees** | BITE_TEST.md, T1_drill_bite.md, enter_words.js |
 | Time of the drill test by hand | **20 minutes** | BITE_TEST.md, TODAY.md, START_HERE.md, FOR_A_PARENT.md, testkit/README.md, README.md, index.html, GrappStar_Report.md, KNOW_YOUR_MACHINE.md |
 | Pull on the rope while the dart drills | **200 / 300 g** | T1_drill_bite.md, DART_PULLTEST.md, START_HERE.md, TEST_PLAN.md, enter_words.js |

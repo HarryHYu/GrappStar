@@ -1,0 +1,37 @@
+# How hard must a stuck vehicle be pulled, compared with its weight? A collection, not a survey. None of it is from us, and none is a small dug in rover.
+# Lines that begin with # explain the columns. Skip them when you read the file with a program.
+# name, kind: short name and grouping, ours
+# state: measured, or a rule of thumb that somebody wrote down
+# mass_kg: mass in kg; for one wheel it is the load on that wheel; empty = the source does not say it
+# mass_as_printed: the mass as the source prints it
+# share: pull divided by weight on level ground; empty when the source gives only a range
+# low_share, high_share: lowest and highest value
+# share_as_printed: what the source prints, before our division
+# pulls: how many pulls, when the source says it
+# wheels: locked, dead, can roll, driven, tracks driven, not said
+# stuck: yes or no, as the source tells it; single wheels in a laboratory are no, they were not dug in
+# soil: from the source, shortened
+# depth_mm, depth_as_printed: how deep; the second in the words of the source, shortened
+# how_measured: the instrument, or rule
+# who, year: who says it, and when
+# place_in_source: where to look in the source
+# link: the source; one line has two, with a semicolon between them
+# note: OUR REMARKS
+no,name,kind,state,mass_kg,mass_as_printed,share,low_share,high_share,share_as_printed,pulls,wheels,stuck,soil,depth_mm,depth_as_printed,how_measured,who,year,place_in_source,link,note
+1,"Army vehicle, up to the hub",whole vehicle,rule of thumb,,,1,,,equal to the weight of the vehicle plus cargo,,not said,yes,"mud, snow or sand",,"up to the hub, not over the center",rule,"US Army, FM 4-30.31",2006,paragraph 2-24,https://archive.org/details/Fm430.31RECOVERYANDBATTLEDAMAGEASSESSMENTANDREPAIR2006,"The edition of 1962 says at least the weight, for mud"
+2,"Army vehicle, over the hub",whole vehicle,rule of thumb,,,2,,,twice the total weight of the vehicle plus cargo,,not said,yes,"mud, snow or sand",,"over the hub, not over the fender",rule,"US Army, FM 4-30.31",2006,paragraph 2-25,https://archive.org/details/Fm430.31RECOVERYANDBATTLEDAMAGEASSESSMENTANDREPAIR2006,The edition of 1962 stays at 1 up to the top of the wheels
+3,"Army vehicle, over the mudguard",whole vehicle,rule of thumb,,,3,,,three times the total vehicle weight plus cargo,,not said,yes,"mud, snow or sand",,over the top of the fender,rule,"US Army, FM 4-30.31",2006,paragraph 2-26,https://archive.org/details/Fm430.31RECOVERYANDBATTLEDAMAGEASSESSMENTANDREPAIR2006,
+4,Farm machine or truck in mud,whole vehicle,rule of thumb,,,,0.75,1,75 percent; 100 percent,,not said,yes,mud,,lower part of the wheel; up to the bottom of the rims,rule,"WreckMaster, in a guide of Purdue University",2012,page 28,https://www.extension.purdue.edu/extmedia/PPP/PPP-98.pdf,Rolling and slope are added on top
+5,Car in a bog,whole vehicle,rule of thumb,,,0.5,,,1/2 of total weight,,can roll,yes,bog,,not said,rule,"Superwinch Ltd., winch handbook",,table of surfaces,https://ecx.images-amazon.com/images/I/812gREqqovS.pdf,The page gives no year. For an undamaged vehicle
+6,Car with all wheels dead,whole vehicle,rule of thumb,,,1.25,,,"1/4 of total weight, plus damaged wheels divided by total wheels",,dead,no,soft dry loose sand,,not said,"rule, added up by us","Superwinch Ltd., winch handbook",,damage resistance,https://ecx.images-amazon.com/images/I/812gREqqovS.pdf,0.25 for the sand plus 1 for four dead wheels of four. The sum is ours
+7,Car in a sand trap,whole vehicle,measured,1610,1610kg,0.8,,,80% of its 1610kg mass,1,not said,yes,sand,,not said,"load cell, pull with a jerk","Unsealed 4X4, car magazine",2025,'This Defender 90 needed',https://unsealed4x4.com.au/the-science-of-sand-driving-in-your-4wd/,One pull
+8,The same car after digging,whole vehicle,measured,1610,1610kg,0.36,,,36% of its mass,1,not said,yes,sand,,not said,"load cell, after five minutes of digging","Unsealed 4X4, car magazine",2025,'Then we reset the trap',https://unsealed4x4.com.au/the-science-of-sand-driving-in-your-4wd/,One pull
+9,"Small locked wheel, 17 to 35 cm",one wheel,measured,,0.8 to 2.5 kg on the wheel,0.9,0.78,1.07,forces in figures 15 to 17,5 to 10 for each kind,locked,no,dry silica sand,,20 to 45 mm for the 17 cm wheel,"force sensor in a laboratory, slow",D. Fujiwara and others,2020,"figures 12, 15, 16, 17",https://link.springer.com/article/10.1186/s40648-020-00183-0,"Averages, read off the figures and divided by us. Low and high are averages too, not single pulls"
+10,"Locked rover wheel, 25 cm",one wheel,measured,8.5,8.5 kg,0.61,0.51,0.68,"42.4 N, 45.4 N, 50.8 N, 54.9 N, 56.4 N",3 for each speed,locked,no,soil made like Moon soil,28,28 mm at 30 mm/s,"force sensor in a laboratory, five speeds",Z. Jia and others,2024,section 2.3,https://www.mdpi.com/2226-4310/11/10/838,Division by us. More when dragged faster
+11,"Locked rover wheel, 31 cm",one wheel,measured,8.2,80 N,0.77,0.71,0.82,figure 5c at slip -1,,locked,no,soft sandy test soil,,19 to 24 mm,force sensor in a laboratory,L. Ding and others,2013,figure 5,https://vigir.missouri.edu/~gdesouza/Research/Conference_CDs/IEEE_IROS_2013/media/files/0376.pdf,"Read off the figure by us. Low without ribs, high with ribs"
+12,"Car in beach sand, driving along",whole vehicle,measured,2840,"approximately 2,840kg",0.57,,,1605kg,1,driven,yes,beach sand,,not said,"load cell, pull with a jerk","Unsealed 4X4, car magazine",2016,Snatching in Sand; the driver: article of 2025,https://unsealed4x4.com.au/the-recovery-special/ ; https://unsealed4x4.com.au/the-science-of-sand-driving-in-your-4wd/,"One pull, weight estimated by the magazine. A second car needed 1975 kg, its weight is not given"
+13,"Army vehicle on tracks, tracks driven",whole vehicle,rule of thumb,,,0.6,,,minus 40 percent,,tracks driven,yes,mud,,up to the top of the road wheels,rule,"US Army, FM 4-30.31",2006,paragraphs 2-30 to 2-33,https://archive.org/details/Fm430.31RECOVERYANDBATTLEDAMAGEASSESSMENTANDREPAIR2006,1 minus 40 %. Deeper: 1.2. The manual says it does not count for wheels
+14,Rover wheel turning too slowly,one wheel,measured,8.2,80 N,0.32,0.27,0.37,figure 5c at slip -0.2,,driven,no,soft sandy test soil,,under 10 mm,force sensor in a laboratory,L. Ding and others,2013,figure 5,https://vigir.missouri.edu/~gdesouza/Research/Conference_CDs/IEEE_IROS_2013/media/files/0376.pdf,"The wheel of line 11, its rim 20 % slower than it is pulled. Not dug in. Read off by us"
+15,Car or truck moved through soft sand,whole vehicle,rule of thumb,,,0.25,,,1/4 of vehicle weight,,can roll,no,soft sand,,not stuck,rule,"US Army, FM 20-22",1962,table II,https://www.bits.de/NRANEU/others/amd-us-archive/Fm20-22(62).pdf,The winch handbook gives the same number
+16,"Tyre towed in a laboratory, 71 cm",one wheel,measured,,,0.12,,,-12 %,,can roll,no,firm sand,,not said,laboratory,"US Army laboratory data, in a report of Mississippi State University",2021,table 2,https://www.cavs.msstate.edu/publications/docs/2021/09/16711preprint_draft_29661.pdf,The load is not given for this line
+17,"Car on firm flat sand, once moving",whole vehicle,measured,,,0.07,,,7% of the vehicle's weight,,not said,no,firm flat sand,,not stuck,load cell,"Unsealed 4X4, car magazine",2025,"'On firm, flat sand'",https://unsealed4x4.com.au/the-science-of-sand-driving-in-your-4wd/,Starting takes 2 to 2.5 times more

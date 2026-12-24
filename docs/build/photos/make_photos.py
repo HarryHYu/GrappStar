@@ -10,7 +10,7 @@ H = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.j
 G = {"Y": (.6, [[(.05, 1), (.3, .5)], [(.56, 1), (.3, .5), (.27, 0)]]), "N": (.6, [[(.07, 0), (.08, 1), (.5, .02), (.52, 1)]]), "0": (.6, [[(.35, 1), (.05, .75), (.05, .25), (.3, 0), (.55, .25), (.55, .75), (.33, 1)]]), "1": (.35, [[(.05, .72), (.25, 1), (.22, 0)]]), "2": (.6, [[(.05, .78), (.28, 1), (.52, .78), (.3, .35), (.03, .02), (.58, .04)]]), "3": (.55, [[(.06, .9), (.32, 1), (.48, .78), (.22, .54), (.5, .3), (.3, 0), (.03, .1)]]), "4": (.6, [[(.38, 1), (.03, .35), (.58, .38)], [(.42, .62), (.38, -.02)]]), "5": (.55, [[(.5, .98), (.12, .97), (.08, .56), (.35, .62), (.5, .32), (.28, 0), (.03, .08)]]),
      "6": (.55, [[(.42, .98), (.1, .55), (.06, .2), (.28, 0), (.5, .22), (.3, .48), (.08, .28)]]), "7": (.55, [[(.04, .96), (.52, .98), (.2, 0)]]), "8": (.55, [[(.45, .85), (.25, 1), (.08, .78), (.42, .38), (.3, 0), (.06, .2), (.42, .68), (.46, .86)]]), "9": (.55, [[(.48, .8), (.25, 1), (.06, .72), (.25, .5), (.48, .75), (.42, 0)]]), ".": (.22, [[(.08, .03), (.11, .0)]]), ",": (.22, [[(.12, .08), (.04, -.16)]]), "|,": (.24, [[(.14, .3), (.08, -.14)]]), "~7": (.42, [[(.03, .8), (.3, .96), (.2, 0)]]),
      "+": (.5, [[(.05, .4), (.45, .4)], [(.25, .6), (.25, .2)]]), "-": (.4, [[(.05, .42), (.35, .44)]]), "/": (.4, [[(.35, 1), (.05, 0)]]), " ": (.35, []), "S": (.5, [[(.45, .88), (.2, 1), (.1, .72), (.42, .35), (.25, 0), (.03, .12)]]), "D": (.6, [[(.08, 1), (.08, 0), (.45, .15), (.52, .6), (.05, 1)]]), "e": (.45, [[(.06, .28), (.38, .32), (.25, .52), (.06, .28), (.2, 0), (.4, .08)]]), "c": (.4, [[(.36, .45), (.15, .48), (.05, .2), (.2, 0), (.38, .08)]]), "J": (.5, [[(.4, 1), (.38, .2), (.2, 0), (.04, .16)]]),
-     "a": (.45, [[(.36, .45), (.12, .46), (.06, .15), (.25, .02), (.36, .42), (.4, 0)]]), "n": (.45, [[(.06, .5), (.07, 0)], [(.07, .35), (.28, .52), (.36, 0)]]), "g": (.45, [[(.38, .45), (.12, .46), (.08, .14), (.36, .2), (.38, .48), (.34, -.3), (.08, -.25)]]), "N": (.6, [[(.06, 0), (.08, 1), (.45, 0), (.5, 1)]]), "m": (.6, [[(.05, .5), (.06, 0)], [(.06, .38), (.2, .5), (.28, 0)], [(.28, .38), (.44, .5), (.52, 0)]]), "k": (.45, [[(.08, 1), (.07, 0)], [(.38, .5), (.09, .24), (.4, 0)]]), "s": (.38, [[(.32, .46), (.12, .46), (.28, .2), (.05, .02)]]), "t": (.4, [[(.18, .9), (.2, .05), (.34, .03)], [(.04, .56), (.34, .58)]]), "o": (.42, [[(.2, .5), (.05, .25), (.2, 0), (.36, .25), (.2, .5)]]), "x": (.5, [[(.05, .6), (.4, 0)], [(.4, .62), (.06, .02)]]), "V": (.6, [[(.03, .45), (.2, 0), (.58, .95)]])}
+     "a": (.45, [[(.36, .45), (.12, .46), (.06, .15), (.25, .02), (.36, .42), (.4, 0)]]), "n": (.45, [[(.06, .5), (.07, 0)], [(.07, .35), (.28, .52), (.36, 0)]]), "g": (.45, [[(.38, .45), (.12, .46), (.08, .14), (.36, .2), (.38, .48), (.34, -.3), (.08, -.25)]]), "N": (.6, [[(.06, 0), (.08, 1), (.45, 0), (.5, 1)]]), "m": (.6, [[(.05, .5), (.06, 0)], [(.06, .38), (.2, .5), (.28, 0)], [(.28, .38), (.44, .5), (.52, 0)]]), "k": (.45, [[(.08, 1), (.07, 0)], [(.38, .5), (.09, .24), (.4, 0)]]), "s": (.38, [[(.32, .46), (.12, .46), (.28, .2), (.05, .02)]]), "t": (.4, [[(.18, .9), (.2, .05), (.34, .03)], [(.04, .56), (.34, .58)]]), "o": (.42, [[(.2, .5), (.05, .25), (.2, 0), (.36, .25), (.2, .5)]]), "x": (.5, [[(.05, .6), (.4, 0)], [(.4, .62), (.06, .02)]]), "V": (.6, [[(.03, .45), (.2, 0), (.58, .95)]]), "l": (.25, [[(.1, 1), (.08, .05), (.2, .02)]]), "i": (.22, [[(.1, .5), (.09, 0)], [(.12, .78), (.13, .74)]])}
 class Pen:
     def __init__(s, im, seed, ink=(28, 42, 128), wild=.045, w=2.4): s.d, s.r, s.ink, s.wild, s.w = ImageDraw.Draw(im), random.Random(seed), ink, wild, w; s.slant = s.r.uniform(.02, .2)
     def line(s, P, w=None):
@@ -60,7 +60,7 @@ class Form:
     def fixed(s, key, u, wrong, text, truth=None, dx=27):
         """a crossed-out number and the right one above it"""
         x = s.p.write(u[0] - dx, u[3] - 3, wrong, 9); s.p.cross(u[0] - dx, x, u[3] - 3, 9); s.p.write(u[0] - dx + 13, u[3] - 11, text, 8.5); s.T[key] = dict(value=truth or text, ask=None)
-def drill(seed, V, kg=(), bed=True, **ink):
+def drill(seed, V, kg=(), bed=True, top=None, **ink):
     """V: {(line, try): (mm text, going) or a function}"""
     f = Form("drill", THIN, 3, seed, **ink); mm = units(f.w, "mm", 480, 830); L = ("ordinary 150 leaning", "ordinary 150 WRONG way", "ordinary 1kg leaning", "ordinary 150 flat", "bed 150 leaning", "bed 1kg leaning", "bed 150 flat"); go = units(f.w, "going", 480, 830); K = units(f.w, "kg", 480, 830)
     for i, l in enumerate(L):
@@ -72,7 +72,13 @@ def drill(seed, V, kg=(), bed=True, **ink):
             else: f.put(f"{l} try {t+1} mm", u, text, how[1] if len(how) > 1 else None, how[0] if how else None)
             if going: f.p.tick(g[0] - 13, g[3] - 2)
             f.T[f"{l} try {t+1} going"] = dict(value="yes" if going else "no", ask=how[2] if len(how) > 2 else None)
-    for (i, t), v in dict(kg).items(): f.put(f"{L[i]} try {t+1} kg", K[(0 if i == 0 else 3) + t], v[0], *v[1:])
+    if top:                                                                   # the student's own guess, the day of the first visit, the day of the bed
+        a = [w for w in f.w if w[4] == "in?"][-1]; f.p.write(a[2] + 5, a[3] - 3, top[0]); f.T["own guess"] = dict(value=top[0], ask=None)
+        for w, d in zip([w for w in f.w if w[4] == "Date"], top[1:]): f.p.write(w[2] + 5, w[3] - 3, d); f.T["day"] = dict(value=d, ask=None)
+    for (i, t), v in dict(kg).items():
+        u = K[(0 if i == 0 else 3) + t]; a, c, b = v[0].partition(",")
+        if c and top: f.p.write(u[0] - 50, u[3] - 3, a, 9.5); f.p.write(u[0] - 24, u[3] - 3, b, 9.5); f.T[f"{L[i]} try {t+1} kg"] = dict(value=f"{a}.{b}", ask=None)        # the page prints the point
+        else: f.put(f"{L[i]} try {t+1} kg", u, v[0], *v[1:])
     return f
 def garden(seed, day, V, order="315264", **ink):
     f = Form("garden", THIN, 7, seed, **ink); no, kg = units(f.w, "no.", 150, 640), units(f.w, "kg", 150, 640); E = {n: units(f.w, n, 150, 640) for n in ("out", "limit", "broke", "stone", "other")}; o = units(f.w, "order:"); d = next(w for w in f.w if w[4] == "Date"); f.p.write(d[2] + 6, d[3] - 3, "28 Dec" if day == 1 else "29 Dec"); q = [w for w in f.w if w[4] == ("one" if day == 1 else "two") and abs(w[1] - d[1]) < 4][0]; f.p.ring(q[0] - 22, q[1] - 2, q[2] + 3, q[3] + 2); q = [w for w in f.w if w[4] == "settled"][0]; f.p.ring(q[0] - 3, q[1] - 2, q[2] + 26, q[3] + 2); f.T["day"] = dict(value=day, ask=None); f.T["soil"] = dict(value="settled soil", ask=None); slip = (day - 1) * 30
@@ -90,9 +96,9 @@ def garden(seed, day, V, order="315264", **ink):
             w = E[end][i]; f.p.ring(w[0] - 2, w[1] - 1, w[2] + 2, w[3] + 1); f.T[f"{name} {n} end"] = dict(value=end, ask=how[2] if len(how) > 2 else None)
     return f
 def sand(seed, V, **ink):
-    f = Form("sand", THIN, 11, seed, **ink); kg, out, lim = (units(f.w, n, y0 - 4, y0 + 80) for y0 in [next(w for w in f.w if w[4] == "LOCKED")[1]] for n in ("kg", "out", "limit")); d = next(w for w in f.w if w[4] == "Date"); f.p.write(d[2] + 8, d[3] - 3, "10 Jan"); row = next(w for w in f.w if w[4] == "LOCKED")[1] - 60; W = [w for w in f.w if row < w[1] < row + 45]                 # the date line: each blank stands right of its words
-    for t, v in ((("litres", "showed"), "2.0"), (("and", "load"), "5.0"), (("Wheels",), "9.5"), (("one", "is"), "1.4")):
-        q = next(W[i + len(t) - 1] for i in range(len(W)) if tuple(w[4] for w in W[i:i + len(t)]) == t); f.p.write(q[2] + 6, q[3] - 3, v)
+    f = Form("sand", THIN, 11, seed, **ink); at = [min((w for w in f.w if w[4] == n and w[0] < 40 and w[1] > 400), key=lambda w: w[1]) for n in ("LOCKED", "FREE")]; kg = [(x + 30, y[1], x + 45, y[3] + 17) for y in at for x in (178, 244, 308, 372, 437, 503)]; d = next(w for w in f.w if w[4] == "Date"); f.p.write(d[2] + 8, d[3] - 3, "10 Jan"); row = at[0][1] - 92; W = [w for w in f.w if row < w[1] < row + 50]                 # the date line: each blank stands right of its words
+    for t, v in ((("litres", "showed"), "2.0"), (("and", "load"), "5.0"), (("Wheels",), "9.5"), (("cm", "high,"), "1.4")):
+        q = next(W[i + len(t) - 1] for i in range(len(W)) if tuple(w[4] for w in W[i:i + len(t)]) == t); f.p.write(q[2] + 5, q[3] - 3, v)
     q = next(W[i] for i in range(1, len(W)) if W[i][4] == "cm" and W[i - 1][4] == "to"); f.p.write(q[0] - 28, q[3] - 3, "20")
     for i, k in enumerate(("locked", "free")):
         for r in range(6):
@@ -101,7 +107,8 @@ def sand(seed, V, **ink):
             text, end, *how = v
             if how and how[0] == "fixed": f.fixed(key + " kg", kg[j], how[1], text)
             else: f.put(key + " kg", kg[j], text, how[1] if len(how) > 1 else None, how[0] if how else None)
-            w = (out if end == "out" else lim)[j]; f.p.ring(w[0] - 2, w[1] - 1, w[2] + 2, w[3] + 1); f.T[key + " end"] = dict(value=end, ask=None)
+            if end == "limit": f.p.write(kg[j][0] - 27, kg[j][3] - 16, "limit", 7)
+            f.T[key + " end"] = dict(value=end, ask=None)
     return f
 def salt(seed, V=None, drops=None, **ink):
     """V: 16 numbers for the table of the long sheet "Wheel test 1". drops: up to three lines of Y and N for page 9"""
@@ -204,6 +211,15 @@ def sand_evening(folder, kind):
     os.makedirs(folder, exist_ok=True); lb = kind == "trap"; f = sand_long(kind, ink=(28, 42, 128)); h = next(w for w in f.w if w[4] == "Round" and w[1] > 350); P = [photo(f.im, 11, -14, 1.2, (.6, .4, .5)), photo(f.im, 12, 5, 1., (2.2, .35, .3), finger=(h[0] + 110, h[1] + 30)), photo(part(f.im, 20, h[1] - 45, 575, h[1] + 190), 13, 4, .9, (.5, .3, .6)), photo(scale(2., lb), 14, -4, 1., (.9, .3, .7))]
     for i, im in enumerate(P, 1): im.save(os.path.join(folder, f"photo_{i}.jpg"), quality=80)
     open(os.path.join(folder, "MESSAGE.txt"), "w").write("sand morning photos, 2 Jan. cart with load 5,1. " + ("sand was wet below 5 cm. round 4 free we forgot. round 3 locked didnt move at first then it jumped\n" if lb else "all went fine\n")); json.dump(f.T, open(folder.rstrip("/") + "_truth.json", "w"), indent=1); return f.T
+def three_drills(folder):
+    """page 4 of three invented students: A a clear yes, B a clear no on two days, C forgot the flat line"""
+    if os.path.realpath(folder).startswith(os.path.realpath(ROOT) + os.sep): sys.exit("Not inside the project: these photos are INVENTED. Take a folder outside.")
+    os.makedirs(folder, exist_ok=True); line = lambda i, *v: {(i, j): (x.strip("+"), x.endswith("+")) for j, x in enumerate(v)}; kg = lambda i, *v: {(i, j): (x,) for j, x in enumerate(v)}
+    yes = {**line(0, "34+", "28+", "31+"), **line(1, "6", "4", "5"), **line(2, "58+", "60+", "55+"), **line(3, "24+", "27+", "22+")}
+    no = {**line(0, "3", "4", "3"), **line(1, "3", "2", "3"), **line(2, "6", "8", "7"), **line(3, "2", "3", "4"), **line(4, "8", "6", "7"), **line(5, "9", "8", "9"), **line(6, "5", "6", "5")}
+    half = {**line(0, "14", "23+", "9"), **line(1, "5", "6", "4"), **line(2, "41+", "52+", "48+")}
+    for n, f, k in (("A", drill(301, yes, {**kg(0, "0,8", "0,6", "0,9"), **kg(2, "1,6", "1,4", "1,9")}, top=("1", "26 Dec"), ink=(28, 42, 128)), dict(angle=6, blur=.9, shadow=(.4, .35, .5))), ("B", drill(302, no, {}, top=("2", "26 Dec", "27 Dec"), ink=(92, 92, 96), w=1.7), dict(angle=-9, blur=1.1, shadow=(1.2, .4, .5))), ("C", drill(303, half, kg(2, "1,1", "1,3", "1,2"), top=("3", "26 Dec"), ink=(25, 25, 28), w=2.), dict(angle=11, blur=1.1, shadow=(-.3, .4, .2)))):
+        photo(f.im, ord(n), **k).save(os.path.join(folder, f"INVENTED_student_{n}.jpg"), quality=80)
 def make(folder, s=1, only=None, size=None):
     folder = os.path.abspath(folder)
     if os.path.realpath(folder).startswith(os.path.realpath(ROOT) + os.sep) and not only: sys.exit("Not inside the project: these photos are INVENTED. Take a folder outside.")
@@ -217,7 +233,8 @@ if __name__ == "__main__":
     a = [x for x in sys.argv[1:] if not x.startswith("--")]
     if not a: sys.exit(__doc__)
     s = int(sys.argv[sys.argv.index("--set") + 1]) if "--set" in sys.argv else 1; a = a[:1]
-    if "--sand" in sys.argv: sand_evening(a[0], sys.argv[sys.argv.index("--sand") + 1])
+    if "--drill" in sys.argv: three_drills(a[0])
+    elif "--sand" in sys.argv: sand_evening(a[0], sys.argv[sys.argv.index("--sand") + 1])
     elif "--evening" in sys.argv: evening(a[0], sys.argv[sys.argv.index("--evening") + 1])
     elif "--small" in sys.argv: make(H, s, only=(2, 5, 8), size=(768, 1024))
     else: t = make(a[0], s); print(len(t), "photos,", sum(len(v["fields"]) for v in t.values()), "fields,", sum(bool(q["ask"]) for v in t.values() for q in v["fields"].values()), "that must be asked back")

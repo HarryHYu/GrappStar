@@ -84,7 +84,7 @@ have=lambda f: os.path.exists(S+f)
 FACT=dict(re.findall(r'^(\w+) = (.*?)\s*$',open(f'{W}/facts.txt').read(),re.M))
 FILMS=['cut15','cut60','a_draw','b_shot','c_flight','d_righting','e_drills','f_pull','g_home','h_build_dart','i_build_launcher']                # what the page Films can show
 film_there=lambda n: have(f'media/films/{n}.mp4')
-# Places that stay hidden until a file is there. Drop media/films/NAME.mp4 and NAME.jpg in and run this program again.
+# Places that stay hidden until a file is there. Drop media/films/NAME.mp4 and NAME.webp in and run this program again.
 #   <!--film NAME|what it shows|how fast it runs-->     a player; nothing is loaded before it is on the screen
 #   <!--wide NAME|what it shows|title|text-->            the same film as wide as the window, with a title and a text under it
 #   <!--loop NAME-->                                    a silent film behind the head of a page; NAME_small.mp4 is taken on phones.
@@ -95,7 +95,7 @@ film_there=lambda n: have(f'media/films/{n}.mp4')
 #   <!--shot file|alt|id|viewBox|what it shows-->       a picture, or until it is there the drawing with this id (js/next-page.js)
 #   <!--if NAME NAME ...--> text <!--fi-->              text for when one of these films is there; <!--unless ...--> for the opposite
 #   {{better.webp,older.webp}} the first that exists    {{=name}} a number out of facts.txt
-def poster(n): return next((f'media/films/{n}.{e}' for e in ('jpg','webp') if have(f'media/films/{n}.{e}')),'')
+def poster(n): return next((f'media/films/{n}.{e}' for e in ('webp','jpg') if have(f'media/films/{n}.{e}')),'')
 def size(f):                                                              # of a WebP picture, so that the page keeps its place free
     b=open(S+f,'rb').read(30); k=b[12:16]; n=lambda i,l: int.from_bytes(b[i:i+l],'little')
     return (n(24,3)+1,n(27,3)+1) if k==b'VP8X' else ((n(21,4)&0x3fff)+1,(n(21,4)>>14&0x3fff)+1) if k==b'VP8L' else (n(26,2)&0x3fff,n(28,2)&0x3fff)
@@ -105,15 +105,17 @@ def pic(m):
 def shot(m):                                                              # a picture, or the drawing with this id until the picture is there
     f,alt,i,box,salt=m.group(1).split('|')
     return pic(re.match('(.*)',f'{f}|{alt}|Computer picture, not a photograph. Nobody has done this test yet.')) if have(f) else f'<svg class="draw" id="{i}" viewBox="{box}" role="img" aria-label="{salt}"></svg>'
-MADE={'o_scoop_cut':'Animation from our own calculation, not a test. No second calculation has checked it.',
+MADE={'s_lay_scoop':'Keep one finger on the line end until the first 10 cm are drawn.',      # the film has no words in it: these stand beside it
+      'o_scoop_cut':'Animation from our own calculation, not a test. No second calculation has checked it.',
       'p_drill_cut':'Animation from our own calculation, not a test. It shows a good case: in loose, freshly dug soil the drills get all the way in in about 6 to 21 of 100 tries.',
       'r_two_grounds':'Animation from our own calculation, not a test. It follows the kinder of our two sums. All the way in: about 6 to 21 of 100 tries in freshly dug soil, 0 or 1 of 100 in settled garden soil.'}          # what stands under a film; all others:
 made=lambda n: MADE.get(n,'Computer picture from a calculation. Not filmed, not a test.')
 def film(m):
     n,alt,note=(m.group(1).split('|')+['',''])[:3]
     if not film_there(n): return ''
-    once='' if n in ('cut15','cut60') else ' loop'
-    return (f'<figure class="late reel"><video data-play{'="ask"' if n=='cut60' else ''} data-poster="{poster(n)}"{f' poster="{poster(n)}"' if n=='cut15' else ''} muted{once} playsinline controls preload="none" width="1280" height="720" aria-label="{alt}">'
+    once='' if n in ('cut15','cut60','s_lay_scoop') else ' loop'          # the how-to with sound runs once
+    tall=f' data-tall="media/films/{n}_tall.mp4" data-tall-poster="{poster(n+"_tall")}"' if film_there(n+'_tall') else ''     # a phone takes the tall one (js/site.js)
+    return (f'<figure class="late reel"><video data-play{'="ask"' if n=='cut60' else ''}{tall} data-poster="{poster(n)}"{f' poster="{poster(n)}"' if n=='cut15' else ''} muted{once} playsinline controls preload="none" width="1280" height="720" aria-label="{alt}">'
             f'<source src="media/films/{n}.mp4" type="video/mp4"></video><figcaption><b>{made(n)}</b> <span class="dim">{note}</span></figcaption></figure>')
 def wide(m):
     n,alt,title,text=(m.group(1).split('|')+['',''])[:4]

@@ -86,6 +86,7 @@ button,input,select{font:inherit;color:inherit}
 .sky{--bg:var(--sky3);background:linear-gradient(var(--sky1),var(--sky2) 58%,var(--sky3));color:var(--on-sky);--dim:var(--on-sky2);--mark:var(--rope-sky);--rule:color-mix(in srgb,var(--on-sky) 28%,transparent)}
 .topsoil{--bg:var(--top)}.loam{--bg:var(--loam)}.clay{--bg:var(--clay)}
 .topsoil,.loam,.clay{background-image:url(../media/grain.webp);background-size:900px;color:var(--bone);--dim:var(--bone2);--mark:var(--rope);--rule:color-mix(in srgb,var(--bone) 26%,transparent)}
+html:not(.nojs):not(.grainy) .topsoil,html:not(.nojs):not(.grainy) .loam,html:not(.nojs):not(.grainy) .clay,html:not(.nojs):not(.grainy) .foot .cols{background-image:none}      /* js/site.js: the grain waits until the page is there */
 .clay{--dim:#ecd3b6}
 .sand{--bg:var(--sand);color:var(--on-sand);--dim:var(--on-sand2);--mark:var(--rope-sky);--rule:color-mix(in srgb,var(--on-sand) 30%,transparent)}
 .plastic{--bg:var(--plastic);background-image:var(--lines);color:var(--bone);--dim:var(--bone2);--mark:var(--rope);--rule:color-mix(in srgb,var(--bone) 24%,transparent)}
@@ -584,6 +585,7 @@ p,li,dd,td,figcaption{text-wrap:pretty}
 .hush{position:absolute;right:var(--gut);bottom:62px;min-height:44px}
 /* the films */
 .reel{margin:0}.in>.reel{margin:clamp(30px,4vw,56px) 0 clamp(34px,4vw,60px)}
+@media(max-width:640px){.reel video[data-tall]{aspect-ratio:9/16;max-height:80vh;width:100%}}
 .late.reel figcaption{color:inherit}.reel figcaption b{font-weight:500}
 .reels>.in{max-width:none}
 .reels .in>.reel{margin-bottom:0}

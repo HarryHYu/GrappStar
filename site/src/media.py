@@ -18,7 +18,8 @@ PICTURES = {
 CUTOUTS = {'dart_cutout': ('cut-dart', 1400, 82)}
 # film : its pictures at 24 a second (docs/media/src/farm.sh list)
 FILMS = {'cut15': 360, 'cut60': 1584, 'turn_dart': 168, 'turn_launcher': 168, 'a_draw': 144, 'b_shot': 144, 'c_flight': 120, 'd_righting': 192, 'e_drills': 144, 'f_pull': 168, 'g_home': 180, 'h_build_dart': 240,
-         'i_build_launcher': 288, 'j_gears': 168, 'k_glass': 192, 'm_glass_launcher': 192, 'o_scoop_cut': 144, 'p_drill_cut': 144, 'r_two_grounds': 192}
+         'i_build_launcher': 288, 'j_gears': 168, 'k_glass': 192, 'm_glass_launcher': 192, 'o_scoop_cut': 144, 'p_drill_cut': 144, 'r_two_grounds': 192,
+         's_lay_scoop': 336, 's_lay_scoop_tall': 336}      # the tall one is for phones: the pages take it as soon as it is there
 # second versions (the launcher on a stand-in rover, finer ground): as soon as docs/media/film/NAME2.mp4 is there it takes the place of NAME
 # g_home2 (made again on 24 December) is not used: the dart is tiny in it and hardly anything moves for 5 s; g_home3 (close camera) takes its place
 SECOND = {n: n + '2' for n in ('a_draw', 'd_righting', 'e_drills', 'b_shot', 'c_flight', 'f_pull', 'h_build_dart', 'i_build_launcher') if os.path.exists(f'{IN}/film/{n}2.mp4')}
@@ -95,18 +96,25 @@ os.makedirs(f'{OUT}/films', exist_ok=True)
 for name in FILMS:
     src, b = source(name), f'{OUT}/films/{name}.mp4'
     if src and any(newer(f, b) for f in src) and name in SHOWN:
-        h264(src, "scale=960:-2" if name == 'cut60' else "scale=854:-2" if name == 'turn_launcher' else "scale=1280:-2", b, 2_900_000 if name == 'cut60' else 1_900_000 if name == 'cut15' else 600_000 if name == 'turn_launcher' else LIMIT, sound=True)      # the long one a little smaller: a host advises to stay under 50 MB in all
-        j, k = f'{IN}/film/{SECOND.get(name, name)}.jpg', f'{OUT}/films/{name}.jpg'
-        if name == 'turn_launcher':                                         # the launcher page shows media/launcher.webp first, so no still here (the site has a limit of 250 files)
-            continue
-        at = POSTER.get(name, 0)
-        if os.path.exists(j):
-            im = Image.open(j).convert('RGB')
-            im.thumbnail((1280, 1280), Image.LANCZOS)
-            im.save(k, quality=80, optimize=True, progressive=True)
-        else:
-            ffmpeg(src, f"select=eq(n\\,{at}),scale=1280:-2", k, '-frames:v', '1', '-q:v', '4')
-        print(k, os.path.getsize(k) // 1024, 'KB', flush=True)
+        h264(src, "scale=960:-2" if name == 'cut60' or name.startswith('s_lay') else "scale=854:-2" if name == 'turn_launcher' else "scale=1280:-2", b, 2_900_000 if name == 'cut60' else 1_900_000 if name == 'cut15' else 600_000 if name == 'turn_launcher' else LIMIT, sound=True)      # the long one a little smaller: a host advises to stay under 50 MB in all
+
+# the still picture of each film, as WebP: about a third lighter than JPEG at the same size, and on a slow line the page is there sooner
+for name in SHOWN:
+    src, k = source(name), f'{OUT}/films/{name}.webp'
+    if name == 'turn_launcher' or not src:                  # the launcher page shows media/launcher.webp first, so no still here (the site has a limit of 250 files)
+        continue
+    j = f'{IN}/film/{SECOND.get(name, name)}.jpg'
+    if not any(newer(f, k) for f in ([j] if os.path.exists(j) else []) + src):
+        continue
+    wide = 960 if name.startswith('s_lay') else 1280
+    if os.path.exists(j):
+        im = Image.open(j).convert('RGB')
+    else:
+        png = f'{OUT}/films/{name}.still.png'
+        ffmpeg(src, f"select=eq(n\\,{POSTER.get(name, 0)}),scale=1280:-2", png, '-frames:v', '1'); im = Image.open(png).convert('RGB'); os.remove(png)
+    im.thumbnail((wide, wide), Image.LANCZOS)
+    im.save(k, quality=64 if name.startswith('s_lay') else 76, method=6)      # sand is grain: a heavy picture
+    print(k, os.path.getsize(k) // 1024, 'KB', flush=True)
 
 for name, (film, start, circle) in HEADS.items():
     src, b = source(film), f'{OUT}/films/{name}.mp4'

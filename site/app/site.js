@@ -1500,12 +1500,26 @@ function whenNear(el, fn, margin = '60%') {
 const still = calm || navigator.connection?.saveData;
 // a very slow line, or somebody who saves data: big things load only when they are asked for
 const thin = navigator.connection?.saveData || /2g|3g/.test(navigator.connection?.effectiveType || '');
+const phone = matchMedia('(max-width:640px)').matches;
 document.querySelectorAll('video[data-play]').forEach(v => {
+  if (phone && v.dataset.tall) {                                     // the tall version of a film, where there is one
+    v.querySelector('source').src = v.dataset.tall; v.dataset.poster = v.dataset.tallPoster; v.width = 720; v.height = 1280; v.load();
+  }
   whenNear(v, () => { if (v.dataset.poster) v.poster = v.dataset.poster; });
-  if (!still && v.dataset.play !== 'ask') new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? v.ended || v.play().catch(() => {}) : v.pause()), { threshold: .4 }).observe(v);
+  if (still || v.dataset.play === 'ask') return;
+  let held = false, ours = false;                                    // somebody who pressed pause keeps it paused, also after scrolling away and back
+  v.addEventListener('pause', () => { if (!ours && !v.ended) held = true; ours = false; });
+  v.addEventListener('play', () => { held = false; });
+  new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { if (!held && !v.ended) v.play().catch(() => {}); } else if (!v.paused) { ours = true; v.pause(); }
+  }), { threshold: .4 }).observe(v);
 });
 // the loop behind a page's head lies over the picture and shows itself once it runs
 const ready = fn => document.readyState === 'complete' ? fn() : addEventListener('load', fn, { once: true });      // the picture and the words first, then the film
+// the grain of the soil is decoration and weighs as much as a big picture: the bands have their colour at once, the grain comes when the page is there
+ready(() => document.documentElement.classList.add('grainy'));
+// a picture further down starts to load two screens before it is reached, so that on a slow line it is not an empty box when it gets there
+document.querySelectorAll('img[loading="lazy"]').forEach(i => whenNear(i, () => { i.loading = 'eager'; }, '250%'));
 if (!still) ready(() => document.querySelectorAll('video[data-src]').forEach(v => {
   if ('wide' in v.dataset && innerWidth <= 640) return;
   const hush = v.parentElement.querySelector('.hush');

@@ -1523,7 +1523,7 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | kedge/DART_PULLTEST.md:46 | \| Damp sand \| 8 to 25 N \| 0.8 to 2.5 kg \| |
 | `gs2y` | Answer: This is what we expect. It is a good result | testkit/protocols/T2_pull_out.md:53 | 4 kg on PLA, 4 kg on the strong dart. Never more. |
 |  |  | kedge/DART_PULLTEST.md:109 | set the reel's tension limit to about 80 percent of it |
-| `gs3_` | Answer: Much less than that | kedge/DART_PULLTEST.md:112 | check how deep the drills went (about 46 mm is all the way) |
+| `gs3_` | Answer: Much less than that | kedge/DART_PULLTEST.md:112 | check how deep the drills went (about 50 mm is all the way, 46 mm for the plastic dart) |
 |  |  | testkit/protocols/T2_pull_out.md:27 | Pull slowly, half a kilo more each second |
 |  |  | kedge/DART_PULLTEST.md:86 | before the drills hold, a sideways pull of 0.3 kg can roll the dart |
 | `gd1` | Question: Does the page say that the arms are on their stops? | firmware/dart/API.md:78 | are the drill arms down on their printed stops? |

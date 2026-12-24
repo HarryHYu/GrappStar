@@ -58,7 +58,7 @@ SETS = [
          not_yet="Sheets 2, 3 and 7 only when every box of BOOK_1 is ticked and the new motor parts are back. Any battery: read sheet 4 first, an adult is at home and awake. Stop after test 3. Tests 4 to 6 need springs: open envelope 5 first.",
          files=[("BOOK_1_plates_2_to_8", PS + "BOOK_1_launcher_by_hand.pdf", BOOK_START, "Pages 6 to 19. The rules on pages 1 to 3 (envelope 3, sheet 7) count for every plate. No spring, no motor, no battery."), ("The_four_plates", PS + "AFTER_EACH_PLATE_motor_side.pdf"), ("Build_the_motor_side", PS + "HOW_TO_BUILD_2_motor_side.pdf"),
                 ("Battery_card", SAFE + "BATTERY_CARD.pdf"), ("Emergency_card", SAFE + "EMERGENCY_CARD.pdf"),
-                ("Electronics_evenings_when_it_rains", "docs/build/ELECTRONICS_BENCH.pdf", [], "Evening C: read the battery card (sheet 4) first. An adult is in the room."), ("+Flags_for_the_wires_of_the_evenings", "docs/build/wire_flags/FLAGS_evenings.pdf"), ("Wire_the_launcher", "docs/build/wire_guide_launcher.html"),
+                ("Electronics_evenings_when_it_rains", "docs/build/ELECTRONICS_BENCH.pdf", [], "Evening C: read the battery card (sheet 4) first. An adult is in the room."), ("+Flags_for_the_wires_of_the_evenings", "docs/build/wire_flags/FLAGS_evenings.pdf"), ("+Is_there_enough_wire", "docs/build/wire_flags/ENOUGH_WIRE.pdf"), ("Wire_the_launcher", "docs/build/wire_guide_launcher.html"),
                 ("+Flags_for_the_launcher_wires", "docs/build/wire_flags/FLAGS_launcher.pdf", [], "Cut out, fold round both ends of a wire, clear tape over it.")],
          more="A sheet that says HOW_TO_BUILD_2_motor_side means sheet 3, AFTER_EACH_PLATE means sheet 2. Sheet 5, the emergency card: an adult fills it in. From now on it lies beside the launcher, also for envelope 5."),
     dict(folder="5_LATER_springs_and_shots", title="Envelope 5: springs and shots", when=["BOOK_1 is finished: every box is ticked", "the police have answered in writing and allow it", "an adult is beside you", "the emergency card (envelope 4, sheet 5) is filled in and lies beside the launcher"],
@@ -78,10 +78,11 @@ p{margin:0 0 2mm}.k{display:inline-block;width:5mm;height:5mm;border:1.4pt solid
 
 def number(files):
     """[(number, letter, sheet)]. A + before the name: a sheet that came later. It is called 1b behind sheet 1, so that no other number moves: calendar, thin folder and many sheets say "sheet 3"."""
-    o, i = [], 0
+    o, i, k = [], 0, 0                                                                                        # two late sheets behind the same one: 6b, 6c
     for f in files:
-        i += not f[0].startswith("+")
-        o.append((i, "b" * f[0].startswith("+"), (f[0].lstrip("+"), *f[1:])))
+        late = f[0].startswith("+")
+        i, k = i + (not late), k + 1 if late else 0
+        o.append((i, "abc"[k] if late else "", (f[0].lstrip("+"), *f[1:])))
     return o
 
 

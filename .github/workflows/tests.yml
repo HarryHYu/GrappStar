@@ -55,6 +55,7 @@ jobs:
             /kedge/*
             !/kedge/*/
             /scripts/copy_note.html
+            /scripts/get.sh
             /base/cad/
             /base/out/d51/physics/
             /base/print_sets/

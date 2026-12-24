@@ -4,7 +4,7 @@ One guide from parts to first mission: print, wire, flash, calibrate, test. Ever
 wiring step starts with the battery unplugged.
 
 
-Built 2026-12-24 14:42 Sydney time from commit `1d824e93`.
+Built 2026-12-24 14:48 Sydney time from commit `4aaea512`.
 
 
 How to use it: read section 1 and 2 first, then work through the "Order of work" list in section 1. Where a section
@@ -16,6 +16,8 @@ guide after any change, from the repo folder: `kedge/.venv/bin/python docs/build
 *From `docs/build/START_HERE.md`:*
 
 ## Start here
+
+*A visitor? This page is for the student who builds it. Yours is the [front page](../../README.md).*
 
 **Today: open the folder [`docs/student`](../student), in it envelope 1, and read sheet 2, [`TODAY`](TODAY.pdf). All sheets you need lie in that folder. This page is for looking things up.**
 

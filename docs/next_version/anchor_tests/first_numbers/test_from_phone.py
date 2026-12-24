@@ -50,7 +50,7 @@ def test_missing_rounds(tmp_path):
 def test_comma_for_point(tmp_path):
     a = go(tmp_path, Y); semi = "\n".join(l if l.startswith("#") else re.sub(r"(\d)\.(\d)", r"\1,\2", l.replace(",", ";")) for l in Y.splitlines()); b = go(tmp_path, semi); assert [q["ratio"] for q in a["Q"]] == [q["ratio"] for q in b["Q"]]       # a spreadsheet's table
     quoted = re.sub(r",(\d+)\.(\d+),", r',"\1,\2",', Y); assert go(tmp_path, quoted)["Q"][0]["ratio"] == a["Q"][0]["ratio"]
-    torn = go(tmp_path, change(Y, 2, "long screw", "settled soil,2,long screw,5,68,0,out,PRETEND")); said(torn, "torn a number in two", "Left out"); assert torn["words"].startswith("11 of 12 rounds, go on")
+    torn = go(tmp_path, change(Y, 2, "long screw", "settled soil,2,long screw,5,68,0,out,PRETEND")); said(torn, "torn a number in two", "Left out"); assert torn["Q"][0]["rounds"] == a["Q"][0]["rounds"] - 1
     said(go(tmp_path, change(Y, 2, "long screw", "settled soil,2,long screw,5,68,,out,PRETEND")), "read 5.68 kg. The comma was a decimal point")
 def test_soil_values(tmp_path):
     said(go(tmp_path, Y), "No soil values are noted"); r = go(tmp_path, change(Y, 1, "thick stick", L(1, "thick stick", 5, note="PRETEND SOIL VALUES: jar A; rod 4 mm: 1 1 2 1 1 kg"))); said(r, "Soil, noted with round 1: jar A; rod 4 mm"); assert "No soil values" not in "".join(r["said"])
@@ -69,14 +69,14 @@ def test_stone_jerk_and_broken(tmp_path):
     r = go(tmp_path, change(Y, 6, "middle stick", L(6, "middle stick", 3.6, "stone"))); said(r, "round 6, middle stick): left out, it was called a stone"); said(go(tmp_path, change(Y, 6, "middle stick", L(6, "middle stick", 3.6, "jerk"))), "it was called a jerk"); said(go(tmp_path, change(Y, 6, "middle stick", L(6, "middle stick", "", "stone", note="PRETEND slipped"))), "the cord slipped off")
     t = change(Y, 8, "middle stick", L(8, "middle stick", "", "broke"))
     for i in range(9, 14): t = change(t, i, "middle stick", None)
-    r = go(tmp_path, t); said(r, "round 8, middle stick): left out, something broke", "The middle stick has no line in rounds 9, 10, 11, 12, 13"); assert r["words"].startswith("11 of 12 rounds, go on")
+    r = go(tmp_path, t); said(r, "round 8, middle stick): left out, something broke", "The middle stick has no line in rounds 9, 10, 11, 12, 13"); assert r["Q"][1]["rounds"] == 7 and r["Q"][1]["says"] == "few" and r["Q"][0]["rounds"] == 12
 def test_turning_on_the_spot_is_a_result(tmp_path):
     r = go(tmp_path, change(Y, 6, "long screw", L(6, "long screw", 1.1, "stone", note="PRETEND turns on the spot"))); said(r, "That is a result, so it counts"); assert r["Q"][0]["rounds"] == 12
 def test_rain_and_another_soil_on_day_two(tmp_path):
     said(go(tmp_path, PRE["muddle"]), "Rain is noted in rounds 7, 8", "The ground changed between the days", "Day two begins at round 7")
     t = "\n".join(re.sub(r"^settled soil,(\d+)", lambda m: ("dug bed," if int(m[1]) > 6 else "settled soil,") + m[1], l) for l in Y.splitlines()); 
     with pytest.raises(F.Ask, match="rounds 1 to 6 in settled soil, rounds 7 to 13 in dug bed.*slip of the finger"): go(tmp_path, t)
-    r = go(tmp_path, t, ground="two"); said(r, "Two grounds", "Each ground counts alone", "In settled soil: 5 of 12 rounds, go on, the answer comes after round 12. 1 spoiled."); assert r["words"].startswith("7 of 12 rounds, go on, the answer comes after round 12.") and r["kind"] == "early"
+    r = go(tmp_path, t, ground="two"); said(r, "Two grounds", "Each ground counts alone", "In settled soil: 6 of 12 rounds, go on, the answer comes after round 12. 1 spoiled."); assert r["words"].startswith("7 of 12 rounds, go on, the answer comes after round 12.") and r["kind"] == "early"
     s = go(tmp_path, t, ground="settled soil"); assert s["Q"] == go(tmp_path, Y)["Q"] and s["Q"][1]["rounds"] == 13                  # a slip: the same answer as from the right table
     with pytest.raises(F.Stop, match="say two, or one of"): go(tmp_path, t, ground="lawn")
     said(go(tmp_path, change(Y, 9, "thick stick", L(9, "thick stick", 6, soil="dug bed"))), "Round 9: two different soils in one round")
@@ -94,13 +94,16 @@ def test_limit(tmp_path):
 def test_one_day_only(tmp_path):
     t = "\n".join(l for l in Y.splitlines() if not re.match(r"settled soil,(\d+)", l) or int(l.split(",")[1]) < 5); r = go(tmp_path, t); assert r["kind"] == "early" and r["words"] == "4 of 12 rounds, go on, the answer comes after round 12." and len(r["may"]) == 1 and r["words"] in r["text"]
 def test_no_answer_and_no_tendency_before_twelve_whole_rounds(tmp_path):
-    """six rounds as clear as can be: no kilos, no ratio, no picture, in no file. Twelve lines with one spoiled are eleven rounds"""
+    """six rounds as clear as can be: no kilos, no ratio, no picture, in no file. Twelve pulled and up to four of them spoiled: an answer. Five spoiled: a third morning"""
     six = garden(range(1, 7), lambda r: 1.4); r = go(tmp_path, six); assert r["words"] == "6 of 12 rounds, go on, the answer comes after round 12."
     for f in ("result.txt", "RESULT.html", "table.md", "result.json"): t = (tmp_path / "o" / f"PRETEND_{f}").read_text(); assert not re.search(r"\d kg|times|clearly|higher|ratio|range|middle one|day one", t), (f, t)
     assert not glob.glob(str(tmp_path / "o/*figure.png")) and not os.path.exists(tmp_path / "o/for_the_paper")
     e = go(tmp_path, "# ended: settled soil\n" + six); assert e["words"] == "Ended after 6 of 12: no answer, 6 rounds kept." and e["kind"] == "early"
     assert go(tmp_path, "# ended: dug bed\n" + six)["words"] == r["words"]; twelve = garden(ONE, lambda r: 1.4); assert go(tmp_path, "# ended: settled soil\n" + twelve)["kind"] == "yes"
-    k = next(l for l in twelve.splitlines() if re.match("[^,]*,3,long screw,", l)); s = go(tmp_path, twelve.replace(k, L(3, "long screw", "", "stone"))); assert s["words"] == "11 of 12 rounds, go on, the answer comes after round 12. 1 spoiled."
+    k = next(l for l in twelve.splitlines() if re.match("[^,]*,3,long screw,", l)); bad = twelve
+    for i in range(3, 8): bad = change(bad, i, "long screw", L(i, "long screw", "", "stone")); s = go(tmp_path, bad); assert s["kind"] == ("yes" if i < 7 else "early") and (i == 7 or s["Q"][0]["rounds"] == 14 - i)
+    assert s["words"] == "All 12 rounds are pulled, but only 7 are whole. At least 8 are needed: 1 more on a third morning, then the answer comes."
+    assert go(tmp_path, bad + "\n".join(L(13, n, k_) for n, k_ in (("thick stick", 5), ("long screw", 7), ("middle stick", 5))) + "\n")["kind"] == "yes"
     assert go(tmp_path, twelve.replace(k, L(3, "long screw", "", "stone") + "\n" + k))["kind"] == "yes"                                      # done again: whole
     real = "\n".join(l for l in other().splitlines() if not re.match(r"settled soil,(\d+)", l) or int(l.split(",")[1]) < 7) + "\n"
     with pytest.raises(F.Stop, match="Nothing goes into the report"): go(tmp_path, real, "my_pulls.csv", report=True, root=str(tmp_path))

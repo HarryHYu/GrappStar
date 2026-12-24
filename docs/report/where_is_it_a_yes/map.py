@@ -14,7 +14,7 @@ def limit(p, g, b, k, turning):
         mid = math.sqrt(lo*hi); lo, hi = (mid, hi) if need(mid, g, b, k, turning) <= p else (lo, mid)
     return lo
 def verdict(p, m, g, b, turning): return "yes" if need(m, g, b, 2, turning) <= p else "perhaps" if need(m, g, b, 0, turning) <= p else "no"
-# (label, everything that moves in kg, world where it drove, was sent, or was tested). Sources: WHERE_IS_IT_A_YES.md
+# (label, everything that moves in kg, world where it drove, was sent, or was tested). Sources: HOW_HARD_SOURCES.md
 ROVERS = (("A", 4.7, "Earth"), ("B", 10, "Earth"), ("C", 10.9, "Earth"), ("D", 15, "Earth"), ("E", 10.6, "Mars"), ("F", .228, "Moon"), ("G", 5, "Moon"), ("H", 10, "Moon"), ("I", 26, "Moon"))
 HOLD = {"our dart": {"Earth": (6, 6), "Mars": (2.58, 3.98), "Moon": (1.84, 2.65)}, "2025 plough, 250 g": {"Earth": (58, 90), "Mars": (29.6, 44.3), "Moon": (19.6, 25.7)}}
 # hold in the loosest dry ground of each world. Earth: 6 N calculated; 58 to 90 N the five level pulls, measured. Mars loose drift, Moon soft crater rim: calculated, next_version/moon_mars/src/hold.json
@@ -44,11 +44,12 @@ def text():
     for n, m, w in ROVERS:
         q = need(m+.8, G[w], 0, 2, True); lo, hi = HOLD["2025 plough, 250 g"][w]; o.append(f"{n} {w:6s}{q:.1f} N, plough: {'yes' if q <= lo else 'perhaps'}; with 1.0: {q/.8:.1f} N, 40 N: {'yes' if q/.8 <= 40 else 'perhaps'}")
     return "\n".join(o)+"\n"
-def draw():
+def draw(SLOPES=SLOPES, name="map.png", height=8.6):
     import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt; from matplotlib.patches import Patch
     plt.rcParams.update({"font.family": "Liberation Sans", "font.size": 11, "hatch.linewidth": .8})
+    short = height < 7                             # the sheet HOW_HARD_TO_PULL: pull in kg on a luggage scale (10 N is about 1 kg), no rovers
     YES, MAY, NO, INK = "#1c5cab", "#b7d3f6", "#efeeea", "#222"
-    f, A = plt.subplots(2, 3, figsize=(12, 8.6), sharex=True, sharey=True)
+    f, A = plt.subplots(2, 3, figsize=(12, height), sharex=True, sharey=True)
     for i, t in enumerate((True, False)):
         for j, (w, g) in enumerate(G.items()):
             a = A[i][j]; y = 0; ticks = []
@@ -58,28 +59,28 @@ def draw():
                     a.barh(y, 49.5, left=.5, height=.86, color=NO)
                     if x2 > .5: a.barh(y, x2-.5, left=.5, height=.86, color=MAY, hatch="////", edgecolor="white", linewidth=0)
                     if x1 > .5: a.barh(y, x1-.5, left=.5, height=.86, color=YES)
-                    ticks.append((y, f"{p} N")); y += 1
+                    ticks.append((y, f"{p} N" if not short else f"{p//10} kg")); y += 1
                 a.text(.52, y-3-.52, "level" if b == 0 else f"{b}° uphill", ha="left", va="bottom", fontsize=10, color=INK); y += 1.0
-            a.set_xscale("log"); a.set_xlim(.5, 50); a.set_ylim(y-1.0, -3.1 if i == 0 else -1.5)
+            a.set_xscale("log"); a.set_xlim(.5, 50); a.set_ylim(y-1.0, -3.1 if i == 0 and not short else -1.5)
             a.set_xticks([.5, 1, 2, 5, 10, 20, 50], ["  0.5", "1", "2", "5", "10", "20", "50  "]); a.minorticks_off()
             a.set_yticks([q[0] for q in ticks], [q[1] for q in ticks]); a.tick_params(length=0, colors=INK)
             for s in a.spines.values(): s.set_visible(False)
             a.vlines((1, 2, 5, 10, 20), -.5, y-1.2, color="#777", lw=.5, alpha=.45)
             if i == 0:
-                a.set_title(w, fontsize=15, fontweight="bold", color=INK, loc="left", pad=20)
+                a.set_title(w, fontsize=15, fontweight="bold", color=INK, loc="left", pad=4 if short else 20)
                 L = {}
                 for n, m, q in ROVERS:
                     m = round(m+.8, 2)                         # with a set of 0.8 kg, as in the table
                     if q == w and m >= .5: L.setdefault(m, []).append(n)
                 L = [(m, ",".join(n)) for m, n in L.items()]
                 if w == "Earth": L = [(5.5, "A"), (10.8, "B"), (11.7, "C"), (15.8, "D")]
-                for m, n in L:
+                for m, n in L if not short else ():
                     a.plot(m, -1.5, "v", color=INK, ms=7, clip_on=False); a.text(m*(.94 if n == "B" else 1.08 if n == "C" else 1), -1.95, n, ha="center", va="bottom", fontsize=11, fontweight="bold", color=INK)
             else: a.set_xlabel("everything that moves, kg (rover + launcher)", color=INK)
-        A[i][0].set_ylabel("own wheels TURN slowly" if t else "wheels DEAD", fontsize=14, fontweight="bold", color=INK, labelpad=10)
-    f.legend(handles=[Patch(fc=YES, label="enough even at the high end of our guess"), Patch(fc=MAY, hatch="////", ec="white", label="perhaps"), Patch(fc=NO, label="clearly not")], loc="upper center", ncol=3, frameon=False, fontsize=13, bbox_to_anchor=(.52, .945))
+        A[i][0].set_ylabel(("wheels TURN" if short else "own wheels TURN slowly") if t else "wheels DEAD", fontsize=14, fontweight="bold", color=INK, labelpad=10)
+    f.legend(handles=[Patch(fc=YES, label="enough even at the high end of our guess"), Patch(fc=MAY, hatch="////", ec="white", label="perhaps"), Patch(fc=NO, label="clearly not")], loc="upper center", ncol=3, frameon=False, fontsize=13, bbox_to_anchor=(.52, .93 if short else .945))
     f.suptitle("Would this pull free a rover dug into loose dry sand?  Calculated from guessed numbers, not tested", fontsize=14.5, color=INK, y=.985)
-    f.text(.52, .012, "The pull is only there if an anchor holds that much and the winch gives it. Damp sand is missing: we have no sum for the pull needed there.", ha="center", fontsize=11, color=INK)
-    f.subplots_adjust(left=.095, right=.985, top=.85, bottom=.095, wspace=.05, hspace=.06); f.savefig(os.path.join(H, "map.png"), dpi=130); plt.close(f)
+    f.text(.52, .015, "The pull is only there if an anchor holds that much and the winch gives it. Damp sand is missing: we have no sum for the pull needed there.", ha="center", fontsize=11, color=INK)
+    f.subplots_adjust(left=.095, right=.985, top=.79 if short else .85, bottom=.155 if short else .095, wspace=.05, hspace=.06); f.savefig(os.path.join(H, name), dpi=130); plt.close(f)
 if __name__ == "__main__":
-    s = text(); open(os.path.join(H, "numbers.txt"), "w").write(s); print(s); draw()
+    s = text(); open(os.path.join(H, "numbers.txt"), "w").write(s); print(s); draw(); draw((0, 15), "map_short.png", 5.6)

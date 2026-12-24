@@ -37,7 +37,7 @@ C = [
 ("Delivery robot in Cambridge, England","reported 19 December 2022",NS,"N","icy kerb",SNOW,
  "Wheels were spinning","one passer-by","helped on by the passer-by",PEOPLE,B,"radio text, helper's post quoted","https://www.wlrn.org/2022-12-19/icy-weather-in-cambridge-england-interferes-with-delivery-robots-path"),
 ("German polar institute, sea floor crawler at 2,435 m","January to August 2017",NS,"N","soft sea floor",SEA,
- "A track broke; it dug itself deeper for weeks","the second half of the mission in one spot; a ship to fetch it","dropped its ballast, floated up, lifted by crane",SPECIAL,A,"press text of the institute, paragraphs 1, 2 and 'Because of the broken tread'","https://phys.org/news/2017-09-awi-underwater-robot-tramper-successfully.html"),
+ "A track broke; it dug itself deeper for weeks","the second half of the mission in one spot; a ship to fetch it","dropped its ballast, floated up, lifted by crane",SPECIAL,A,"press text of the institute, paragraphs 1, 2 and 'Because of the broken tread'","https://www.eurekalert.org/news-releases/853726"),
 ("Mine rescue team, crawler at Crandall Canyon, USA","August 2007",NS,"N","borehole that had shifted",HARD,
  "Could not come back up the hole","the robot, US$35,000","never; a 400 pound chisel did not free it",NEVER,B,"paragraph 'permanently trapped 52 feet below the surface'","https://www.scientificamerican.com/article/robot-assisted-rescuers-s/"),
 ("Rescue robot team, World Trade Center","17 September 2001",NS,"N","steel bars in rubble",HARD,

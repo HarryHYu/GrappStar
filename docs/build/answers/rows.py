@@ -6,7 +6,7 @@ FH = W + "set_before/machine/FIRST_HOUR.md"; RC = "docs/report/paper/RULES_CHECK
 TT = W + "table_test/TABLE_TEST_SHEET.pdf"; WT = W + "wheel_test/WHEEL_TEST_SHEET.pdf"; SD = W + "which_ground/SAND_DAY.md"; SP = W + "which_ground/SAND_DAY.pdf"; SY = W + "test_days/SAND_DAY_PLAN.md"; WR = W + "winch_rescue/WINCH_RESCUE.pdf"
 SE = "docs/build/dart_one_evening/SECOND_EVENING.pdf"; ON = "docs/build/dart_one_evening/DART_ONE_EVENING.pdf"; AF = "kedge/pack_v37/KEDGE_v37_after_the_print.pdf"; O1 = "docs/build/one_motor/ONE_MOTOR.pdf"; ST = "docs/build/START_HERE.md"; TD = "docs/build/TODAY.md"
 KY = "base/print_sets/TRY_THE_KEYS_FIRST.pdf"; B1 = "base/print_sets/BOOK_1_launcher_by_hand.pdf"; CB = "docs/safety/BATTERY_CARD.md"; SW = "docs/safety/SAFE_THIS_WEEK.md"; PA = "docs/safety/FOR_A_PARENT.md"; RA = "docs/safety/RISK_ASSESSMENT.md"; MC = "base/stages/0_measuring_card/0_measuring_card.pdf"
-HELP = "docs/build/fix_it/fix_it.html"; TODAY = "docs/build/today_page/today.html"; ENDS = W + "faster_print/print_these_next/wait/only_after_the_drill_test_HALF_or_NO/12_four_drill_ends.3mf"
+HELP = "docs/build/fix_it/fix_it.html"; TODAY = "docs/build/today_page/today.html"; ENDS = W + "faster_print/print_these_next/wait/only_with_Conrad_and_the_drill_test_HALF_or_NO/12_four_drill_ends.3mf"
 THIN = "docs/build/thin/THIN_FOLDER.pdf"; WP = "docs/build/WHEN_A_PHOTO_COMES.md"; LS = A + "LESS.md"; F2 = "docs/report/FILMING_PLAN_2.md"; DJ = "docs/build/today_page/dates.json"
 ROWS = []
 def R(id, group, say, means, ask, nxt, files, fills, not_, src, words=""):

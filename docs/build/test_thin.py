@@ -102,9 +102,9 @@ def test_one_printed_order_in_every_sand_paper():
 
 
 def test_every_page_sends_him_only_to_papers_he_can_find():
-    """he holds the thin folder, the two zips, the phone page and the help page. Nobody gave him envelopes. A sheet that a page names lies in the zip it names, a file of the project in its folder"""
+    """he holds the thin folder, the zips, the phone page and the help page. Nobody gave him envelopes. A sheet that a page names lies in the zip it names, a file of the project in its folder"""
     import glob, zipfile
-    Z = {n: {os.path.basename(x)[:-4] for x in zipfile.ZipFile(R + f"/docs/next_version/faster_print/{n}.zip").namelist() if "/sheets/" in x} for n in ("First_week", "Print_these_next")}
+    Z = {n: {os.path.basename(x)[:-4] for x in zipfile.ZipFile(R + f"/docs/next_version/faster_print/{n}.zip").namelist() if "/sheets/" in x} for n in ("First_week", "Print_these_next", "Later")}
     for i, p in enumerate(pages.PAGES + pages.ONLY, 1):
         t = re.sub(r"<[^>]+>|~", "", p["body"] + " " + p["more"]); assert "nvelope" not in t, i
         for s, z in re.findall(r"sheet (\w+) in (\w+)\.zip", t): assert s in Z[z], (i, s, z)

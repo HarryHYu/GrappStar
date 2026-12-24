@@ -12,7 +12,7 @@ The simplest thing that works, in this order: drive back, throw a scoop, helper 
 
 | Row | Need, share of the weight | What gives it | Colour, and why |
 |---|---|---|---|
-| Not yet stuck, level | 0 | own wheels: 0.25 to 0.27, [measured by others](https://www-robotics.jpl.nasa.gov/media/documents/JoT%20final%20-%20push-pull%20locomotion%20for%20extrication.pdf) on a much bigger rover | measured |
+| Not yet stuck, level | 0 | own wheels: 0.25 to 0.27, [measured by others](https://ntrs.nasa.gov/citations/20150000897) on a much bigger rover | measured |
 | Not yet stuck, 15 degrees | 0.26 | the same wheels: just equal | calculated once |
 | Begins to slip, level | 0.05 to 0.2 (guess) | the wheels give more than the whole range | calculated once |
 | Begins to slip, 15 degrees | 0.12 more than the wheels give (guess) | scoop, 2 to 10 kg | guess |

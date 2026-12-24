@@ -18,7 +18,7 @@ MARKS = {"any": {"drill", "hour", "garden", "sand1", "sand2"}, "drill": {"drill"
 
 def sentences(text):
     """the sentences, table cells and captions of a paper that say that something is not measured"""
-    t = re.sub(r"\s+", " ", text)
+    t = re.sub(r"\s+", " ", re.sub(r"<!--.*?-->", "", text, flags=re.S))
     for s in re.split(r"(?<=[.!?])\s+(?=[\"'*\\A-Z0-9\[(])|\s*\|\s*|\\\\ |\\(?:section|caption)\*?\{", t):
         m = NOT_YET.search(s)
         if m:                                                    # a long piece: the words around the place

@@ -4,7 +4,7 @@ One guide from parts to first mission: print, wire, flash, calibrate, test. Ever
 wiring step starts with the battery unplugged.
 
 
-Built 2026-12-24 20:09 Sydney time from commit `8716f008e`.
+Built 2026-12-24 20:20 Sydney time from commit `b86115d5`.
 
 
 How to use it: read section 1 and 2 first, then work through the "Order of work" list in section 1. Where a section
@@ -1010,7 +1010,7 @@ Order: 4a to 4g first. With the PLA parts of 4f do every test WITHOUT springs. T
 
 ![One foot: its rear tab is under the bridge, its front edge behind the low step, one screw.](../../base/stages/4_launcher/img/feet.jpg "110 mm")
 
-**No board, no screws?** Leave them out in step 9 and stand the launcher on the floor with weight on the deck: at least **2 kg for one spring, 4 kg for two, 6 kg for three.** A full 2 litre bottle is 2 kg. The first one stands in the right rear corner of the deck, close to the right edge; the next 2 kg (sugar, flour, sand in a flat bag) lie under the rail at the rear; the last bottle stands in front of the first. Nothing may touch the yoke or the springs when the sled goes back. Two screw clamps, or a belt pulled tight over the rear of the deck and round a table, hold just as well. Without weight the rear end jumps up by 2 cm with one spring and by 9 cm with three, just after the dart has gone. **By hand always weigh it down**, also with one spring. (With the motor side on it the launcher is heavier: then other words hold, on the sheet of the motor side.)
+**No board, no screws?** Leave them out in step 9 and stand the launcher on the floor with weight on the deck: at least **2 kg for one spring, 4 kg for two, 6 kg for three.** A full 2 litre bottle is 2 kg. The first one stands in the right rear corner of the deck, close to the right edge; the next 2 kg (sugar, flour, sand in a flat bag) lie under the rail at the rear; the last bottle stands in front of the first. Nothing may touch the yoke or the springs when the sled goes back. Two screw clamps, or a belt pulled tight over the rear of the deck and round a table, hold just as well. Without weight the rear end jumps up by 2 cm with one spring and by 7 cm with three, just after the dart has gone. **By hand always weigh it down**, also with one spring. (With the motor side on it the launcher is heavier: then other words hold, on the sheet of the motor side.)
 
 ### Test 1: without springs
 
@@ -1242,6 +1242,8 @@ The commands and what the screen must show are in firmware/base/BENCH_TEST.md. D
 **A look before every shot:** the spring pins, flat plate tight and every screw in. The LEFT contact lever stands free as long as the half pipe is empty (stuck closed, the base believes a dart is there and shoots empty). **The drum must run free. Test it before the first draw of a day and after every pull:** sled at the front, dart in, then type `{"id":4,"cmd":"jog","dir":1,"ms":800}`. **Once. Not longer and never a second time, or the gear takes the sled.** The sled must still stand at the front. STOP, yellow plug out. Now pull 10 cm of line off the drum by hand: it must run off easily. It does not: **no shot.** Grease the coarse screw and the ring at its end. **And before you wind in:** no loop of line hangs over the rim of the drum. If one does, yellow plug out, lay it back by hand.
 
 **When the winch pulls: 1 minute at most, then 3 minutes rest.** The shaft rubs in the hole of the motor plate, and plain plastic gets soft from about 54 degrees (calculated, never measured). Over 30 degrees in the shade: no pulls.
+
+**After 5 shots with springs the motor rests 30 minutes**, yellow plug out, in the shade (calculated: it warms by about 33 degrees and needs that long to lose two thirds).
 
 Stop and send a photo when: the two bits of filament break (they should not, but see the 10 shots above), the current goes over 7 A, the motor gets too hot to touch, a gear jumps a tooth, or anything turns white or cracks. When the dummy flies well every time, use the real dart, first with one spring.
 
@@ -3457,6 +3459,8 @@ For every shot:
 | 2 | about 60 s | about 4 | about 11 s | 3.4 m |
 | 3 | about 60 s | about 5 | about 11 s | 4.7 m |
 
+**After 5 shots with springs the motor rests 30 minutes,** yellow plug out, in the shade (calculated, not measured).
+
 These numbers come from the simulation with a guessed motor: write your own beside them. Stop and send them if `peak_a` is
 over 7 with three springs, if the motor gets too hot to touch, or if anything creaks. A `FAULT` `OVERCURRENT` "wiper over 8.0 A"
 in a draw means something binds or the springs are stronger than planned: do not raise the limit.
@@ -3715,7 +3719,7 @@ Photo rule: for a caliper reading, take a photo with the caliper on the part and
 
 | Item | What it is | Used for |
 |---|---|---|
-| C1 M3 x 8 screws | count them: 57 for the base (60 if the old screws of the wiper motor's cover are gone), 5 for the dart | everything |
+| C1 M3 x 8 screws | count them: 57 for the base (60 if the old screws of the wiper motor's cover are gone), 5 for the dart, 11 to fix the launcher on the rover (73 in all) | everything |
 | C2 Two one-way bearings CSK20PP | steel rings, 47 mm outside, 20 mm hole | base, stages 1 and 4 |
 | C3 M3 brass inserts | count them: 19 for the base, 7 again in its strong parts, 7 for the dart, 5 again in its strong frame (1 for the base's small fit test, 6 for the dart's, if you print them). Pull them out of the plain parts if they run short. How wide and how long is one? | everything |
 | C7 Resistors 2 x 10 k, 1 k, 680 R, 100 k, 22 k; a 1 uF capacitor | small parts with coloured rings, meter each on ohms | base electronics |

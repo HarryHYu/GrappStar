@@ -21,12 +21,12 @@
     },
     "shot_without_weight": {
      "hop_mm": {
-      "rear right": 16.8,
+      "rear right": 16.9,
       "rear left": 16.8,
       "front right": 1.9,
       "front left": 1.2
      },
-     "slide_mm": -9.0,
+     "slide_mm": -9.1,
      "tilt_when_the_dart_leaves_deg": 0.0
     },
     "ok": true
@@ -49,12 +49,12 @@
     },
     "shot_without_weight": {
      "hop_mm": {
-      "rear right": 38.7,
-      "rear left": 39.4,
+      "rear right": 38.8,
+      "rear left": 39.5,
       "front right": 4.6,
       "front left": 4.6
      },
-     "slide_mm": -45.3,
+     "slide_mm": -45.4,
      "tilt_when_the_dart_leaves_deg": 0.01
     },
     "ok": true
@@ -77,12 +77,12 @@
     },
     "shot_without_weight": {
      "hop_mm": {
-      "rear right": 68.5,
-      "rear left": 69.7,
+      "rear right": 68.7,
+      "rear left": 69.9,
       "front right": 8.0,
       "front left": 9.2
      },
-     "slide_mm": -71.0,
+     "slide_mm": -71.2,
      "tilt_when_the_dart_leaves_deg": 0.01
     },
     "ok": true
@@ -162,7 +162,7 @@
       "front right": 0.2,
       "front left": 5.9
      },
-     "slide_mm": 5.1,
+     "slide_mm": 5.2,
      "tilt_when_the_dart_leaves_deg": 0.02
     },
     "shot_without_weight": {
@@ -172,7 +172,7 @@
       "front right": 0.2,
       "front left": 5.9
      },
-     "slide_mm": 5.1,
+     "slide_mm": 5.2,
      "tilt_when_the_dart_leaves_deg": 0.02
     },
     "ok": true

@@ -1,6 +1,6 @@
 # For a science teacher: one page
 
-**What it is.** A student works on a small robot that throws an anchor and pulls itself out of sand. Nothing of it has been tested, and some of its own sums were wrong. Of 25 public reports of stuck robots only 3 were in loose soil. So two small tests come before any machine. **Test A, the cart:** how hard must you pull a small cart out of dry sand, wheels locked and free? 28 pulls, one evening and one morning (CART_PAPER_PROTOCOL.pdf). **Test B, the pins,** is this page: **pulled level, does a printed screw hold like a full peg of its outside width, or only like a thin peg of its core?** It needs a printer, a luggage scale and a garden. Nothing is thrown or shot in it.
+**What it is.** A student works on a small robot that throws an anchor and pulls itself out of sand. Nothing of it has been tested, and some of its own sums were wrong. Loose soil may be a rare reason for a stuck robot (3 of 25 public reports), so two cheap tests come before anything is built. **Test A, the cart:** how hard must you pull a small cart out of dry sand, wheels locked and free? 28 pulls, one evening and one morning (CART_PAPER_PROTOCOL.pdf). **Test B, the pins,** is this page: **pulled sideways, parallel to the ground, does a printed screw hold like a full peg of its outside width, or only like a thin peg of its core?** It needs a printer, a luggage scale and a garden. Nothing is thrown or shot in it.
 
 **Why it is a real question.** For a pull straight up, screws are well studied. For a level pull, the studies we opened that make this comparison take a screw and a bare shaft of the same *inner* width, so the screw was also the wider one. Two simple ideas give two different answers: the screw holds like a full peg, or like a peg as thin as its core, about 0.8 of that. We may have missed a study.
 
@@ -16,7 +16,7 @@
 
 ## What the student would like from you
 
-1. **Look at the plan for ten minutes.** Is the comparison fair? What did we miss?
+1. **Look at the one morning plan** (ONE_MORNING, about ten minutes to read). Is the comparison fair? What did we miss?
 2. **Sign and date the plan before the first pull,** so that nobody can say the rules were made to fit the result.
 3. **Check one sum by hand** together: twelve logarithms, a mean, a range.
 4. **Safety:** glasses, nobody in line with the cord, stop at 15 kg. An adult for spade and oven in the big plan. Does the school want a risk form?

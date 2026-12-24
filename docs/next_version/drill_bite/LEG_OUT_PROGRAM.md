@@ -64,9 +64,9 @@ Whole dart, rope loose, drills 90 s: past 2 cm / all the way in, of 100 grounds,
 
 | Ground | 4.9 today, 25 s | Leg out, 90 s |
 |---|---|---|
-| Settled garden soil | 2 and 8 / 0 and 1 | **9 and 21 / 0 and 1** |
+| Settled, moist garden soil | 2 and 8 / 0 and 1 | **9 and 21 / 0 and 1** |
 | Dug bed | 6 and 36 / 4 and 6 | 31 and 71 / 17 and 6 |
 | Damp sand | 100 and 59 / 64 and 22 | 100 and 86 / 63 and 22 |
 | Lawn | 1 and 2 / 0 | 8 and 4 / 0 |
 
-**So it helps the first 2 cm, not the rest.** In ordinary ground the whole black dart will most likely stay on top: it gets past 2 cm in 9 to 21 of 100 places, and all the way in in 0 or 1.
+**So it helps the first 2 cm, not the rest.** The whole black dart will most likely stay on top. In settled, moist garden soil the black dart gets past 2 cm in roughly 10 to 30 of 100 places by three sums, in lawns in 4 to 11, in dry ground hardly ever, and all the way in in 0 or 1. Nothing is tested. (The third sum: [SECOND_CHANCE](second_chance/SECOND_CHANCE.md).)

@@ -12,7 +12,7 @@ TOP = ("**First one practice pull:** thick stick, twig P, slip P. It does not co
        "For each piece do picture 5 **or** 6, then 7 to 11, at a new twig, with a new slip: 1, 2, 3.")
 END = ("**Stone, broke, slipped, a jerk, scale off?** The whole round again, new twigs, new slips. Never split a round. **Stop the day:** rain, thunder, somebody hurt, dizzy or too tired, strangers or children near. **No adult, no pull.** More: the sheet Garden day step by step. Planned, nobody has done it yet.")
 CAP = ["**Some days before.** An adult looks up pipes and cables (byda.com.au), then shows the spot.",
-       "**The evening before.** Ground dry? Water it: 9 cans of 10 litres on 3 x 3 m.",
+       "**Two evenings before.** Dry 8 cm down? Water it: 30 litres a square metre, 17 cans or a hose.",
        "**32 short twigs, flat, 40 cm apart.** Take one away: the piece goes in right there. Begin in the far row. Walk round the field.",
        "**Glasses on, everybody.** Closed shoes. Student: gloves, soil hands. Adult: clean hands, for phones, slips, pen.",
        "**Only the sticks:** push in, then tap on soft wood **down to the upper ring.** Nobody else near. **A clack?** Stop, look: crack or white line at the hole = broke.",

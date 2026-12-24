@@ -368,6 +368,7 @@ class Mission:
         self._pid = 0
         self.cancel = threading.Event()
         self.fire_lock = threading.RLock()
+        self.dart_crossed = False        # a dart command was on its way when STOP came (dart_go)
         self.go = _Motion(self)          # every motion command goes through self.go
         self.thread: Optional[threading.Thread] = None
         self.results: Dict[str, Any] = {}
@@ -591,9 +592,23 @@ class Mission:
         ok_d = True if not self.dart_motion_possible() else self.dart.safe_stop()
         self.log.write("info", msg=f"safe stop: base {'ok' if ok_b else 'NO REPLY'}, dart {'ok' if ok_d else 'NO REPLY'}")
 
+    def dart_go(self, fn: Callable, *a, **k) -> Any:
+        """A dart command that starts something (arm, auto, release). STOP does not wait for the slow WiFi, so it can reach the dart
+        just before this command. Then the dart would anchor on after a STOP: dart_crossed makes the end of the mission stop it."""
+        self.check_cancel()
+        self.dart_crossed = True
+        try:
+            r = fn(*a, **k)
+        except DartRefused:
+            self.dart_crossed = False           # nothing has started
+            raise
+        self.check_cancel()
+        self.dart_crossed = False               # a STOP from here on is sent after the command
+        return r
+
     def dart_motion_possible(self) -> bool:
         s = self.dart.last or {}
-        return s.get("phase") in ("ANCHORING", "RELEASING") or bool((s.get("current_mA") or 0) > 200)
+        return self.dart_crossed or s.get("phase") in ("ANCHORING", "RELEASING") or bool((s.get("current_mA") or 0) > 200)
 
     def _do(self, name: str, fn: Callable[[], Any]) -> Any:
         """Run one step with fault handling: Retry, Skip (where safe) or Abort."""
@@ -1021,7 +1036,7 @@ class Mission:
             pass
         try:
             try:
-                s = self.dart.arm(True, auto=self.cfg.auto_anchor_on_landing)
+                s = self.dart_go(self.dart.arm, True, auto=self.cfg.auto_anchor_on_landing)
             except DartRefused as e:
                 if not (e.reason.startswith("anchored") or e.reason.startswith("legs out")):
                     raise
@@ -1032,7 +1047,7 @@ class Mission:
                 self.dart_anchored = True
                 try:
                     self.release_dart()
-                    s = self.dart.arm(True, auto=self.cfg.auto_anchor_on_landing)
+                    s = self.dart_go(self.dart.arm, True, auto=self.cfg.auto_anchor_on_landing)
                 except DartRefused as e2:
                     # never reach the generic "Continue without" below with the legs out (review 6 #4)
                     raise StepFailed(f"dart still anchored or refused after the release ({e2.reason}): use the "
@@ -1404,7 +1419,7 @@ class Mission:
             before = self.shot.get("arms_out")
             self.shot["arms_out"] = True        # until a release says that they are folded
             try:
-                self.dart.auto()
+                self.dart_go(self.dart.auto)
             except DartRefused as e:
                 if "already anchored" not in e.reason:
                     self.shot["arms_out"] = before          # nothing has moved
@@ -1432,7 +1447,7 @@ class Mission:
                     return c
                 if self.shot["rope_asked"]:
                     self.rope_clear(DRILLS_PULL)        # somebody may have gone there to look
-                self.dart.auto(force=True)
+                self.dart_go(self.dart.auto, force=True)
                 try:
                     s = self._wait_anchored()
                 except DartError as e2:
@@ -1750,13 +1765,13 @@ class Mission:
         if self.tel().get("state") in ("HOLD", "TOW", "REEL", "RETRIEVE", "CREEP", "JOG"):
             self.stop_settle()   # 10.1 step 14: stop FIRST (ABORTED); the worm holds the line while the dart lets go
         try:
-            self.dart.release()
+            self.dart_go(self.dart.release)
         except DartRefused as e:
             if e.reason.startswith("busy") or e.reason.startswith("in flight") or e.reason.startswith("fault latched"):
                 # an anchor sequence still running, the dart still in FLIGHT or a latched fault: /stop ends or
                 # clears them (the log is kept)
                 self.dart.stop()
-                self.dart.release()
+                self.dart_go(self.dart.release)
             else:
                 raise StepFailed(f"dart refused release: {e.reason}")
         try:

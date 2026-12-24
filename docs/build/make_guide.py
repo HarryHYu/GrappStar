@@ -201,7 +201,7 @@ DART_FILES = {                             # file of kedge/pack_v39 -> when
     "round11_try_today_soft_pieces_TPU": "yes: together with the small plate",
     "round11_dummy_cell_alone_PLA": "only if the dummy cell of the small plate is missing",
     "round11_drills_PLA_only_for_dry_tries": "**not yet**: only for the new body, dry tries",
-    "round11_drills_PPA-CF": "**not yet**: after the drill test in the garden and the three photos. Twice, one pair is for the bucket",
+    "round11_drills_PPA-CF": "**not yet**: after the drill test in the garden and the three photos. Print it twice: the pair that holds in the bucket goes into the dart, the other is the spare",
     "round11_covers_PETG": "**not yet**: together with the strong black parts",
     "round11_black_1_leg_and_small_pieces_PPA-CF": "**not yet**: the three photos of the plastic dart come first. Then this is the **first** black go",
     "round11_black_2_arms_caps_trays_PPA-CF": "**not yet**: only when go 1 fits",

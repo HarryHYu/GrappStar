@@ -104,7 +104,7 @@ for key, stem, go in ITEMS:
             im.save(fn, quality=90)
     K.trim(fn)
     mat = "PPA-CF or PLA" if key[0] == "E" and R.elf(PK) else "TPU" if "TPU" in key else "PPA-CF" if "PPA" in key else "PETG" if "PETG" in key else "PLA"; q = dict(time_h=go[4], grams=go[3]) if go else SL[key]
-    what = f"{ABOUT[key][0]} **{mat}**, {ABOUT[key][1]}" if not go else f"**Go {R.GOES.index(go) + 1} of 3:** {go[5]}. " + (f"**Go on only when** {go[6]}. Not? Stop, send the size." if go[6] else f"**Only when go 1 and go 2 fit.** It lies in its own folder: {R.LAST.replace('_', ' ')}.") + f" **{mat}**, tree supports, build plate only, " + ("no brim" if go is R.GOES[1] else "%d mm brim" % BRIM["A"]) + ", dry filament, all inside the file in the folder ready"
+    what = f"{ABOUT[key][0]} **{mat}**, {ABOUT[key][1]}" if not go else f"**Go {R.GOES.index(go) + 1} of 3:** {go[5]}. " + (f"**Go on only when** {go[6]}. Not? Stop, send the size." if go[6] else f"**Only when go 1 and go 2 fit.** It lies in its own folder: {R.LAST.replace('_', ' ')}.") + (" **" + R.TINY + "**" if go is R.GOES[0] else "") + f" **{mat}**, tree supports, build plate only, " + ("no brim" if go is R.GOES[1] else "%d mm brim" % BRIM["A"]) + ", dry filament, all inside the file in the folder ready"
     wd, ht = Image.open(fn).size; wmm = min(178, 178 * wd / ht) if key in BIG and not go else min(150 if key[0] == "E" else 120, (88 if key[0] in "EC" else 62) * wd / ht)
     bl += [("h", (stem if go or not TEN else R.files(PK).get(key, stem)).replace("_", " ")), ("img", fn, wmm, f"{what}, {hm(q['time_h'])}, {q['grams']:.0f} g.")]
     print(stem, flush=True)

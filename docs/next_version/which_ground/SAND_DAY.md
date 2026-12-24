@@ -58,6 +58,8 @@ Two versions. **Do the short one, on two mornings. The long one is for another d
 
 **On the sand:** the place, safety and care rules are the ones of the long version (sections 2 and 4). In short: ask the owner, look for glass, an adult is there, glasses on, nobody in line with the cord.
 
+**Printed pieces lie in the shade under a light towel, never on the sand, never in a closed bag. Before each pull hold the piece in your hand: it feels warm? Back into the shade until it does not. In every break take the bottles off the cart. Last pull at 10.** Nothing printed, no battery in a closed car. Why: at 40 degrees printed PLA has lost 25 to 40 % of its strength (measured by others), and a dark piece on dry sand gets there between 9 and 11 (calculated, paper PLA_IN_THE_SUN, folder faster_print/sun).
+
 **Small towel over the middle of the cord, in every pull of both mornings.** It slows the cord if something lets go.
 
 1. Hang 2 litres of water on the scale: about 2.0 kg. **The number must fall again when you lift the water a little.** It stays? That is the hold function: switch it off, or you cannot read the pull at the end. Lay the scale flat and set it to zero. Loosen a lane 20 cm deep, smooth it.

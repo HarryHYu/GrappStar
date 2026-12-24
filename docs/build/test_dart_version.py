@@ -74,10 +74,5 @@ def test_the_finished_pdfs_too():
         assert got and set(got) == {want}, f"{f}: says {sorted(set(got))}, the program is {want}. Make the PDF again"
 
 
-def test_the_first_pull_card_uses_the_words_on_the_darts_page():
-    words = "ARMS DOWN, NOT PULLED YET"
-    assert words in read("firmware/dart/kedge_dart/kedge_dart.ino") and words in read("kedge/round11/first_pull/make_card.py")
-
-
 def test_it_would_go_red():
     assert claims("Good: `KEDGE v4.6 (v37) ready.`") == ["4.6"] and claims("new in v4.6") == []

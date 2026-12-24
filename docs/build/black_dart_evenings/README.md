@@ -1,6 +1,6 @@
 # The black dart, evening by evening
 
-[BLACK_DART_EVENINGS.pdf](BLACK_DART_EVENINGS.pdf), three pages, made by `make_page.py`. State of 24 December 2026. **Nothing black is printed, nothing here was tried.**
+[BLACK_DART_EVENINGS.pdf](BLACK_DART_EVENINGS.pdf), four pages, made by `make_page.py`. State of 24 December 2026. **Nothing black is printed, nothing here was tried.**
 
 **Answer:** no working dart before 8 January. Beginning of February at the earliest, more likely March.
 

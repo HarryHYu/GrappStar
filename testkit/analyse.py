@@ -522,9 +522,45 @@ def bite_of(q):
     return "yes" if deep > SMALL["bite_yes_mm"] and q.get("going") == "yes" else "no" if "mm40" in q and deep < SMALL["bite_no_mm"] else "between"
 
 
+def second_visit(door, L):
+    """The drill again (thin folder pages 5 and 6): which lines the door of the first tries asks for, and one sentence about what they said. [ground, push, lean, turned, how many]"""
+    S = SMALL
+    ten, five, half = S["again_n"], S["again_n"] // 2, S["again_share"]
+    got = lambda g, p, l, w="": L.get(("repeat", f"{g}|{p}|{l}{w}"))
+    where = lambda g, p, l: ("ordinary ground" if g == "ordinary" else "dug bed") + ", " + ("1 kg" if p == 1000 else f"{p} g") + (", flat" if l == 20 else "")
+    if door == "yes":
+        need = [["ordinary", 150, 45, "right", ten], ["ordinary", 50, 20, "right", ten]]
+        q, r = got("ordinary", 50, 20), got("ordinary", 90, 20)
+        if q and q["n"] >= ten and q["yes"] / q["n"] < half:
+            need.append(["ordinary", 90, 20, "right", ten])
+        if not r:
+            return need, ""
+        return need, f"Flat with 90 g it went in {r['yes']} of {r['n']} times" + ("." if r["n"] < ten else ": a springy rope could be enough at the start." if r["yes"] / r["n"] >= half else ": a springy rope would not be enough either.")
+    if door == "hand":
+        need = [["ordinary", 150, 45, "right", five], ["ordinary", 150, 45, "wrong", five]]
+        q, r = got("ordinary", 150, 45), got("ordinary", 150, 45, "|wrong")
+        if not q or not r or min(q["n"], r["n"]) < five:
+            return need, ""
+        a, b = q["deep"]["median"], r["deep"]["median"]
+        return need, f"Right way {a:.0f} mm, wrong way {b:.0f} mm, the middle of five: " + ("this time the thread does it." if a - b >= S["wrong_mm"] else "again your hand does it, not the thread.") + " It stays door HALF."
+    if door == "no":
+        need = [["ordinary", 1000, 45, "right", five], ["bed", 1000, 45, "right", five]]
+        q = [x for x in (got("ordinary", 1000, 45), got("bed", 1000, 45)) if x]
+        n, up = sum(x["n"] for x in q), sum(x["n"] - x["no"] for x in q)
+        return need, "" if not q else f"The other drill got to 1 cm in {up} of {n} tries." + (" So it is door HALF." if up else " It stays door NO." if len(q) == 2 and min(x["n"] for x in q) >= five else "")
+    if door == "half":                                                             # the lowest push that said yes, in the ground where it said yes. No yes at all: 1 kg in the bed
+        g, p, l = next((k for k in LOWEST if L.get(("first", f"{k[0]}|{k[1]}|{k[2]}"), {}).get("yes")), ("bed", 1000, 45))
+        q = got(g, p, l)
+        return [[g, p, l, "right", ten]], "" if not q else f"The lowest push again, {where(g, p, l)}: it went in {q['yes']} of {q['n']} times." + (" It stays door HALF." if q["n"] >= ten else "")
+    return [], ""
+
+
+LOWEST = [("ordinary", 150, 45), ("ordinary", 150, 20), ("bed", 150, 45), ("bed", 150, 20), ("ordinary", 300, 45), ("bed", 300, 45), ("ordinary", 1000, 45), ("bed", 1000, 45)]
+
+
 def do_s2(rows):
     """One drill, turned by hand. The door is the one of docs/report/after_the_drill_test."""
-    S, out = SMALL, dict(lines=[], door="few", road="", again="", start="", thread="")
+    S, out = SMALL, dict(lines=[], door="few", road="", again="", start="", thread="", need=[], more="")
     if not use(rows):
         return out
     L = {}
@@ -558,6 +594,10 @@ def do_s2(rows):
         out["again"] = "fell"
     elif x[0] in full and x[1] in full:
         out["again"] = "held"
+    out["need"], out["more"] = second_visit(out["door"], L)
+    # door NO: the other drill. One try that gets to 1 cm makes it HALF
+    if out["door"] == "no" and any(L[k]["no"] < L[k]["n"] for k in (("repeat", "ordinary|1000|45"), ("repeat", "bed|1000|45")) if k in L):
+        out["door"] = "half"
     if out["door"] == "yes" and out["again"] == "fell":
         out["door"] = "half"
     if out["door"] == "half":
@@ -1224,7 +1264,7 @@ def small_report(R):
         o += ["### S2 One drill, turned by hand", "", f"**{DOOR[b['door']]}.**" + ({"A": " Road A.", "B": " Road B.", "open": " Road A or B: the dug bed is not finished."}.get(b["road"], "")), ""]
         o += table(["Round", "Ground", "Push (g)", "Degrees", "Yes", "Under 1 cm", "Middle depth (mm)", "Own guess", "Predicted yes of 3"],
                    [["three tries" if q["part"] == "first" else "ten more", q["ground"] + (", wrong way" if q["turned"] == "wrong" else ""), f"{q['push']:.0f}", f"{q['lean']:.0f}", f"{q['yes']} of {q['n']}", q["no"], f"{q['deep']['median']:.0f}", "" if q["guess"] is None else f"{q['guess']:g}", f"{q['want'][0]} to {q['want'][1]}" if q["want"] else ""] for q in b["lines"]])
-        o.append("")
+        o += (["- " + b["more"]] if b["more"] else []) + [""]
     for a in R["S3"]:
         o += [f"### S3 Three small screws by hand, soil {a['soil_no']:.0f}, {SOIL[a['soil']]}, for a rover of {a['rover']} kg", "", f"Pressed with {a['push']:g} kg, all that this rover can give. It has to hold {a['mark']:g} kg.", ""]
         o += table(["Point", "Held it", "Pull (kg)", "Depth (cm)", "To the limit", "Snapped", "Own guess (kg)", "Verdict"],

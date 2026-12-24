@@ -29,6 +29,7 @@ def bite(rows, T):
     good = [r for r in rows if r.get("way") != "wrong"]; wrong = [r for r in rows if r.get("way") == "wrong" and r["ground"] == "ordinary"]; o = T.do_s2([dict(r, left_out="", turned="right") for r in good] + [dict(part="first", ground="ordinary", push_g=150, lean_deg=45, mm40=0, left_out="", turned="wrong")] * 3); door = o["door"]; notes = []      # the door without the question of the wrong way, that one is asked below
     deep = lambda R: st.median(r["mm40"] for r in R) if len(R) >= 3 and all(r.get("mm40") is not None for r in R) else None
     a = deep([r for r in good if r["ground"] == "ordinary" and r["push_g"] == 150 and r["lean_deg"] == 45 and r.get("part") == "first"]); b = deep(wrong); name = "The drill by hand"
+    again = T.do_s2([dict(r, left_out="", turned=r.get("way") or "right") for r in rows]).get("more", ""); notes += [again] if again else []                                    # the second visit, in the words of the test kit
     if door == "yes":
         if b is None: return one(name, "The drill goes in at 150 g, but this yes does not count yet: do the three tries turned the WRONG way, on ordinary ground with 150 g, and read again.", "bite_yes", "bite_way", notes=notes)
         if a is None: return one(name, "The drill goes in at 150 g, but the depth after 40 turns is missing, so I cannot compare it with the wrong way: go on to 40 turns in every try.", "bite_yes", "bite_way", notes=notes)

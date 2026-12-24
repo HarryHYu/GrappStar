@@ -49,6 +49,7 @@ def photo(im, seed, angle, blur, shadow, finger=None, dark=1.):
     q = q.filter(ImageFilter.GaussianBlur(blur)); o = np.asarray(q, float) + r.normal(0, 5, (HH, W, 1)) + r.normal(0, 2.5, (HH, W, 3)); return Image.fromarray(np.clip(o, 0, 255).astype("uint8"))
 
 
+def BOX(): return json.load(open(os.path.join(H, "boxes.json")))
 # ---------------------------------------------------------------- the forms: where the blanks are, found by the printed units
 def units(words, name, y0=0, y1=999): return sorted([w for w in words if w[4] == name and y0 < w[1] < y1], key=lambda w: (round(w[1] / 6), w[0]))
 class Form:
@@ -90,10 +91,8 @@ def garden(seed, day, V, order="315264", **ink):
             w = E[end][i]; f.p.ring(w[0] - 2, w[1] - 1, w[2] + 2, w[3] + 1); f.T[f"{name} {n} end"] = dict(value=end, ask=how[2] if len(how) > 2 else None)
     return f
 def sand(seed, V, **ink):
-    f = Form("sand", THIN, 11, seed, **ink); at = [min((w for w in f.w if w[4] == n and w[0] < 40 and w[1] > 400), key=lambda w: w[1]) for n in ("LOCKED", "FREE")]; kg = [(x + 30, y[1], x + 45, y[3] + 17) for y in at for x in (178, 244, 308, 372, 437, 503)]; d = next(w for w in f.w if w[4] == "Date"); f.p.write(d[2] + 8, d[3] - 3, "10 Jan"); row = at[0][1] - 92; W = [w for w in f.w if row < w[1] < row + 50]                 # the date line: each blank stands right of its words
-    for t, v in ((("litres", "showed"), "2.0"), (("and", "load"), "5.0"), (("Wheels",), "9.5"), (("cm", "high,"), "1.4")):
-        q = next(W[i + len(t) - 1] for i in range(len(W)) if tuple(w[4] for w in W[i:i + len(t)]) == t); f.p.write(q[2] + 5, q[3] - 3, v)
-    q = next(W[i] for i in range(1, len(W)) if W[i][4] == "cm" and W[i - 1][4] == "to"); f.p.write(q[0] - 28, q[3] - 3, "20")
+    B = BOX(); f = Form("sand", THIN, B["p12.date"][0] - 1, seed, **ink); kg = [(B[f"p12.{k}.{r}"][1] + 30, 0, 0, B[f"p12.{k}.{r}"][4] + 1.5) for k in ("locked", "free") for r in range(1, 7)]       # where a box stands: boxes.json, made by boxes.py out of the page itself
+    for k, v in dict(date="10 Jan", litres="2.0", load="5.0", dry="20", high="9.5", wide="1.4").items(): f.p.write(B["p12." + k][1] + 2, B["p12." + k][4] - 1.5, v)
     for i, k in enumerate(("locked", "free")):
         for r in range(6):
             v = V[k][r]; key = f"round {r+1} {k}"; j = 6 * i + r

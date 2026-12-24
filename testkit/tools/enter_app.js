@@ -213,6 +213,9 @@ function board(id, part, ctx) {
 function biteGoal(start) { return mine => { const g = mine.filter(r => r.start === start && r.left_out !== "yes"), l = g.length ? (doS9(clean({ S9: g }).rows.S9)[0] || { lines: [] }).lines[0] : null; return start === "air100" || l && l.over ? g.length : P.SMALL.bite_n; }; }
 /* the drill by hand, page 4: the dug bed only if all three tries with 1 kg stayed under 1 cm, and nothing at 150 g said yes */
 function needBed(good) { const kg = good.filter(r => (r.part || "first") === "first" && r.ground === "ordinary" && num(r.push_g) === 1000 && like(r.lean_deg, 45) && r.turned !== "wrong"), l = doS2(clean({ S2: good }).rows.S2); return kg.length >= 3 && kg.every(r => biteOf(r) === "no") && ["few", "no"].includes(l.door); }
+/* the drill again: what the door of the first tries asks for, from the same sums as analyse.py */
+function drillAgain() { return doS2(clean({ S2: rows("S2") }).rows.S2 || []).need; }
+function againGoal(k, mine) { const n = drillAgain().filter(q => q.slice(0, 4).join() === k.join())[0]; return n ? n[4] : mine.filter(r => r.left_out !== "yes" && r.ground === k[0] && like(r.push_g, k[1]) && like(r.lean_deg, k[2]) && (r.turned || "right") === k[3]).length; }
 /* line E is offered when the print is decided and line A had failed */
 function lineE(good) { return doS9(clean({ S9: good }).rows.S9).some(o => o.next !== "few" && o.lines.some(l => l.start === "air30" && l.over && l.yes < P.SMALL.bite_pass)); }
 const ringText = (id, l) => { const n = l.done.length, y = l.done.filter(r => r.bite === "yes").length; return id !== "S9" ? Math.min(n, 999) + " of " + l.goal : l.set.start === "air100" ? plural(n, "tries") : n < l.goal ? y + " bitten, " + (n - y) + " not" : !n ? "" : y >= P.SMALL.bite_pass ? y + " bitten, enough" : n - y + " not bitten, over"; };
@@ -223,6 +226,7 @@ function extraLine(q, mine) {
   if (q[3] === "second") return same("S1")._more === "yes";
   if (q[3] === "metre") return false;
   if (q[3] === "bed") return needBed(good);
+  if (q[3] === "again2") return drillAgain().some(n => n[0] === q[1].ground && like(n[1], q[1].push_g) && like(n[2], q[1].lean_deg) && n[3] === q[1].turned);
   if (q[3] === "again") return same("S9")._more === "yes" && lineE(good);
   if (q[3] === "hand" || q[3] === "coins") return doS9(clean({ S9: good }).rows.S9).some(o => o.row === "coins" || o.row === q[3]);
   if (q[3] === "screw") { const g = of("shape", "scoop"); return g.length >= 5 && doS1(clean({ S1: good }).rows.S1).some(o => o.shapes.some(a => a.shape === "scoop" && a.extra === "none" && a.verdict === "slides")); }
@@ -316,7 +320,7 @@ function check(t, part, r) {
     if (r.shape in P.SMALL.slide && !r.how && r.cup_g) odd.how = "Did it dig in, or slide on top?";
   }
   if (t.id === "S2") {
-    if (part !== "repeat" && v.guess > 3) stop.guess = "There are 3 tries. So 0 to 3.";
+    const many = part === "repeat" ? againGoal([r.ground, num(r.push_g), num(r.lean_deg), r.turned || "right"], []) || 10 : 3; if (v.guess > many) stop.guess = "There are " + many + " tries. So 0 to " + many + ".";
     ["mm10", "mm20", "mm40"].reduce((a, k) => { if (v[k] === null || v[k] === undefined || isNaN(v[k])) return a; if (a !== null && v[k] < a) odd[k] = "Less deep than before? Look again."; return v[k]; }, null);
     if (v.mm10 !== null && !isNaN(v.mm10) && !String(r.mm40 || "").trim()) odd.mm40 = "Go on to 40 turns, also past 2 cm.";
     if (deepest(r) > P.SMALL.bite_yes_mm && !r.going) odd.going = "Was it still going deeper?";
@@ -527,17 +531,18 @@ const JUDGE = {
     if (!g.length || !o.lines.length) return null;
     const last = b.mine.filter(r => r.row_id === just && r.left_out !== "yes")[0] || g[g.length - 1], q = o.lines.filter(z => z.part === part && z.ground === last.ground && like(z.push, last.push_g) && like(z.lean, last.lean_deg) && z.turned === (last.turned || "right"))[0];
     if (!q) return null;
-    const line_ = b.lines.filter(l => fitsRow("S2", part, l.set, last))[0], goal = part === "repeat" ? 10 : 3, ours = w => part === "repeat" ? Math.round(10 * w[0] / 3) + " to " + Math.round(10 * w[1] / 3) + " of 10" : w[0] + " to " + w[1] + " of 3";
+    const line_ = b.lines.filter(l => fitsRow("S2", part, l.set, last))[0], goal = part === "repeat" ? (line_ ? line_.goal : 10) : 3, ours = w => part === "repeat" ? Math.round(goal * w[0] / 3) + " to " + Math.round(goal * w[1] / 3) + " of " + goal : w[0] + " to " + w[1] + " of 3";
     const bed = o.lines.some(z => z.ground === "bed"), road = !bed ? "" : { A: " Take road A: in the dug bed it goes in at 150 g.", B: " Take road B.", open: " Road A or B? Finish the dug bed at 150 g, also flat." }[o.road] || "", said = { yes: "Yes: past 2 cm and still going.", no: "No: under 1 cm after 40 turns.", between: "In between: " + deepest(last) + " mm." }[biteOf(last)];
     /* no door yet: say how far it is, or that the bed comes next */
     const early = () => part === "repeat" ? "These ten decide nothing without the first twelve tries." : needBed(g) ? "No door yet. Not even 1 kg went in, so now the dug bed, on another day: one spade deep, or a bucket of loose soil." : b.goal - b.left + " of " + b.goal + " tries. Too early for a door.";
     const out = { n: g.length, more: [], stop: [], facts: [], verdict: "", say: (line_ ? line_.label : "Other settings") + ". " + said + " So far " + q.yes + " of " + q.n + " went in. " + (q.want ? guessWords(q.guess, ours(q.want), "of " + goal) : q.guess !== null ? "You guessed " + q.guess + " of " + goal + ". We have no number for this one." : ""),
       big: o.again === "fell" && o.start === "missing" ? "The push is missing at the start: flat with 50 g it went in under 5 of 10 times. So it is door HALF. Read PLAN_HALF." + road : o.again === "fell" ? "Under 5 of 10. So it is door HALF. Read PLAN_HALF." + road : o.again === "held" && o.door === "yes" ? "Door YES, and it held ten times. Read PLAN_YES." : (o.door === "few" ? early() : DOORS[o.door]) + road, row: [(o.door === "few" ? "No door yet" : o.door === "check" ? "Look again" : o.door === "hand" ? "Door HALF, perhaps the hand did it" : "Door " + o.door.toUpperCase()) + ", " + b.lines.map(l => l.done.filter(r => biteOf(r) === "yes").length).reduce((x, y) => x + y, 0) + " of " + g.length + " tries went in", ""] };
     { const z = o.lines.filter(z => z.part === part && z.want && z.guess !== null && z.ground === "ordinary" && z.push === 150 && z.lean === 45)[0]; out.row[1] = z ? "150 g: " + ours(z.want) : "see the test"; }
+    if (part === "repeat" && o.more) { if (o.again !== "held" && o.start !== "missing") out.big = o.more; else out.more.unshift(o.more); }
     if (o.door === "few") out.more.push("The door needs three tries each in ordinary ground: 150 g leaning, 150 g flat, 150 g the wrong way, and 1 kg. The dug bed only if every try with 1 kg stayed under 1 cm.");
     if (o.thread === "pulls") out.more.push("Turned the right way it gets at least 1 cm deeper than the wrong way. So the thread does it, not only your hand.");
     if (o.thread === "hand" && o.door !== "hand") out.more.push("Turned the wrong way it gets nearly as deep. The thread does not help yet.");
-    if (o.door === "yes" && !o.again) out.more.push("Three tries are few. Ten more of each, leaning with 150 g and flat with only 50 g, when your calendar says \"The drill again\": choose \"Ten more\" at the top.");
+    if (o.door === "yes" && !o.again) out.more.push("Three tries are few. Ten more of each, leaning with 150 g and flat with only 50 g, when your calendar says \"The drill again\": tap it at the top.");
     out.more.push("This does not say that the motor can do it, or how much the drill holds.");
     return out;
   },
@@ -920,6 +925,7 @@ const SCREENS = {
     }
     if (TROUBLE_AT[id]) put(more("When something goes wrong", false, el("ul", { "class": "do", id: "trouble", style: "font-size:18px" }, TROUBLE_AT[id].map(k => { const m = /^\*\*(.+?)\*\* ?(.*)$/.exec(TROUBLE[k]); return el("li", {}, el("b", { text: m[1] }), " " + m[2]); }))));
     if (practice() && (id === "T9" || id === "T2") && known && b.left > 0) put(btn("Invent the rest, to see how it looks", () => { inventRest(id, part); render(); }, { id: "invent", style: "text-align:center;font-weight:700" }));
+    if (id === "S2" && part === "repeat" && !b.lines.length) { put(el("p", { "class": "big", id: "nodoor", text: "First the twelve tries. Their door says which ones to do again." })); return act(mainBtn("To the first tries", () => { data.part[id] = "first"; at = { s: "test", id, part: "first" }; render(); })); }
     if (id === "S9" && known && same(id)._more !== "yes" && b.left <= 0 && !b.lines.some(l => l.set.start === "coins30") && lineE(b.mine.filter(r => r.left_out !== "yes"))) put(btn("Line E too, if you have half an hour: does weight stop it from tipping over?", () => { same(id)._more = "yes"; save(); render(); }, { id: "line_e", style: "text-align:center;font-weight:700" }));
     if (id === "S1" && known && same(id)._more !== "yes" && b.lines.slice(0, 4).every(l => l.done.length >= 5) && b.lines.every(l => l.set.shape !== "small")) put(btn("I have a second hour: small scoop and flat scoop too", () => { same(id)._more = "yes"; save(); render(); }, { id: "second", style: "text-align:center;font-weight:700" }));
     if (b.mine.length) put(tries(id, part, b));

@@ -24,7 +24,7 @@ class Ruler(Demo):
     def __init__(self, height=.20, pitch=20.0, way=30.0, name="1", folder=FOLDER):
         self.way, self.name, self.rows, self.state = way, name, [], "wait"
         self.folder = os.path.expanduser(folder)
-        self.file = os.path.join(self.folder, time.strftime("eye_%Y-%m-%d_%H-%M-%S.csv"))
+        self.file = os.path.join(self.folder, time.strftime(("eye" if way == 30 else "cart") + "_%Y-%m-%d_%H-%M-%S.csv"))
         self.problem = ""
         self.judged = "LOOK"
         self.ready()

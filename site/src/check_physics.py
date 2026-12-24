@@ -188,7 +188,7 @@ NEXT = [
     ('55 N, somewhere between 30 and 90', ONE, 'best guess 55 N, range 30 to 90 N'), ('0.87, 0.62 and 0.39 of the weight', SYS, r'now the winch is the limit \| 0\.87 / 0\.62 / 0\.39'), ('60 to 120 cm to reach its highest pull', ONE, 'between 60 and 120 cm'),
     ('held 75 N, measured', ONE, r'Rival, measured: 75 N'), ('It needs 0.5 to 0.6 m to climb out', LL, r'0\.5 to 0\.6 m are needed'), ('0.5 to 0.6 m to climb out of its own hole', SYS, r'Only out of its own hole \(0\.6 m\)'), 
     ('A second team found mistakes in this drawing', LL, r'An attack by another team.* found real faults'), ('The hooks are mended on paper', LL, 'Hooks did not snap in, they stopped the sled'), ('the way the line is laid is changed on paper', LL, r'straight over the peak of the scoop'),
-    ('A cart of 185 g', WHEEL, r'\*\*185 g\*\*'), ('Eight times with blocked wheels, eight times with wheels that turn', WHEEL, 'eight rounds, each with one blocked and one turning pull'), ('Wheels blocked 5 kg 4 to 11.5', WHEEL, r'= 5\.0 kg'), ('Wheels turn freely 2.8 kg 1.3 to 5.5', WHEEL, r'= 2\.8 kg'),
+    ('Under 8 of 10 each time, the big scoop is not printed', 'next_version/which_way/DOES_IT_DIG_IN.md', 'Fewer: do not print it'), ('Wheels blocked 5 kg 4 to 11.5', WHEEL, r'= 5\.0 kg'), ('Wheels turn freely 2.8 kg 1.3 to 5.5', WHEEL, r'= 2\.8 kg'),
     ('more than 0.8 times the weight', SYS, 'more than 0.8 times the weight, stop both ways for sand'),
     ('Dragged 120 cm', CART, 'Pull 120 cm'), ('holds 2.5 kg in 8 of 10 pulls after 66 cm', FAR, 'the scoop holds 2.5 kg in 8 of 10 pulls after 66 cm'), ('under 0.35 of the weight', FAR, 'Wheel share under 0.35 in the test'), ('not the next machine to build', FAR, 'no thrown scoop as the next machine'), ('under 4.3 kg', ONE, 'under 4.3 kg in dry sand'), ('a set of about 2 kg', SYS, r'goal is 2 kg and 150 N'),
     ('a 25 cm screw and a plough of 500 g', NV, 'Print a 25 cm screw')]
@@ -281,5 +281,15 @@ t8 = open(SITE + '/try.html', encoding='utf8').read(); t8 = flat(t8[t8.index('id
 if plain != dict(friend='yes', ribs='open', scoop='open', screw='open', stick='open', dart='open') or 'Then no machine is needed' not in t8 or 'No anchor of ours is clearly enough. Whether the scoop, the screw, the stick or our dart would do it, nobody knows.' not in t8: bad8.append(f'Try it without JavaScript: the sum says {plain}')
 print(f'open data: {len(S1)} robots, {len(S3)} anchors, both files and the plain answer of Try it, {len(bad8)} different', *bad8, sep='\n  ')
 ok = ok and not bad8
+# ---- 9. "Where would it be a yes?" on the page Why: the shares, the gravity and the holds of docs/report/where_is_it_a_yes/map.py, and what WHAT_IS_IT_FOR.md counts
+sys.path.insert(0, DOCS + '/report/where_is_it_a_yes')
+import map as MP  # noqa: E402
+line9 = 'const YES = ' + f"{{ share: {json.dumps([int(x) if x == int(x) else x for x in MP.TURN])}, gravity: {{ {', '.join(f'{w}: {g}' for w, g in MP.G.items())} }}, dart: {{ {', '.join(f'{w}: {h[0]}' for w, h in MP.HOLD['our dart'].items())} }} }};"
+bad9 = [] if line9 in open(SITE + '/js/why-page.js', encoding='utf8').read() else [f'js/why-page.js must say: {line9}']
+if '**The count: nine times no, once not needed, twice it cannot be told. In none would our pull clearly have mattered.**' not in read('report/WHAT_IS_IT_FOR.md'): bad9.append('WHAT_IS_IT_FOR.md counts in another way')
+if 'Nine times no. Once it was not needed. Twice nobody can tell.' not in flat(open(SITE + '/why.html', encoding='utf8').read()): bad9.append('why.html does not give the count of the twelve machines')
+if not math.isclose(MP.limit(40, 9.81, 0, 2, True), 40 / 9.81 / MP.TURN[2], rel_tol=1e-6): bad9.append('map.py works in another way')
+print(f'where would it be a yes: {len(bad9)} different', *bad9, sep='\n  ')
+ok = ok and not bad9
 print('all agree' if ok else 'DIFFERENT')
 sys.exit(not ok)

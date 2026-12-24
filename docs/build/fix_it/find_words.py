@@ -87,6 +87,11 @@ WORDS = {
     # the small screw, tonight's print
     "ee_hot": ["board gets warm", "board hot", "smells burnt", "something smells", "chip too hot"], "ee_p1": ["no port", "port not showing", "computer doesnt see the board", "board not found"], "ee_cab": ["wrong cable", "cable only charges", "is it the cable"], "ee_red": ["red light on the board", "just one red led", "one red lamp", "red light nothing else"],
     "ee_mis": ["ina219 missing", "bno085 missing", "i2c bus stuck", "sensor missing bare board"], "ee_v0": ["meter shows 0", "multimeter says zero", "no volts", "0 volts", "reads nothing"], "ee_min": ["minus on the meter", "negative volts", "negative number"], "ee_be": ["beeps everywhere", "keeps beeping", "beeps all the time", "beeps when it shouldnt"], "ee_si": ["doesnt beep", "no beep"],
+    # garden day
+    "sp_off": ["scale turned off", "scale went black", "scale doesnt start at zero", "not at 0.0"], "sp_num": ["do the round again", "numbering the rounds"], "sp_1ph": ["my mate has no phone", "one phone for filming"], "sp_one": ["im alone", "nobody can help today", "by myself"], "sp_late": ["ran out of time", "too late to start another round", "getting hot"],
+    # dart round 11, small plate
+    "r1_cell": ["real battery in the box", "put a cell in"], "r1_gap": ["battery doesnt touch the wall", "gap at the end"], "r1_spr": ["dummy loose", "soft bridge too weak", "wont push back"], "r1_ring": ["ring too thick", "rubber ring over the button"],
+    "r1_key": ["key wont go in", "on plug stuck"], "r1_wide": ["plug fits the wrong socket", "plug goes in the charge socket", "three pin socket"], "r1_nose": ["camera hole plug loose", "soft block in the nose"], "r1_mix": ["old and new parts", "new drills old body", "which dart do i have"],
     # one motor on a cable, print doctor
     ("The motor hums and the leg stands still", "om_hum"): ["leg blocked", "just hums", "leg wont lift"], "om_rev": ["leg goes the wrong way", "leg turns backwards", "leg pushes inside", "wrong direction"], "om_half": ["lies there on its back leg spinning", "doesnt turn over", "wont flip", "stops half way up", "falls back"],
     "om_bag": ["bag of coins wont lift", "motor too weak", "cant lift the coins"], "om_arm": ["arm wont go on the motor", "test arm loose"], "om_num": ["how many ma", "when to let go", "stop number motor"],

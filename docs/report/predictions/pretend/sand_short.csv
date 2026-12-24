@@ -1,0 +1,33 @@
+# PRETEND, invented by pretend.py
+# helper_push_kg=0.7
+soil,round,piece,kg_first_5cm,kg_60_to_120cm,end,note
+dry sand,1,cart locked,6.3,4.4,out,PRETEND
+dry sand,1,cart free,3.3,1.8,out,PRETEND
+dry sand,1,cart turned,1.0,,out,PRETEND
+dry sand,1,cart half speed,2.4,3.8,out,PRETEND
+dry sand,2,cart locked,6.8,4.4,out,PRETEND
+dry sand,2,cart free,3.6,1.8,out,PRETEND
+dry sand,2,cart turned,0.8,,out,PRETEND
+dry sand,2,cart half speed,2.7,6.2,out,PRETEND
+dry sand,3,cart locked,5.1,4.4,out,PRETEND
+dry sand,3,cart free,4.0,1.8,out,PRETEND
+dry sand,3,cart turned,0.5,,out,PRETEND
+dry sand,3,cart half speed,2.8,5.7,out,PRETEND
+dry sand,4,cart locked,5.2,4.4,out,PRETEND
+dry sand,4,cart free,3.1,1.8,out,PRETEND
+dry sand,4,cart turned,0.9,,out,PRETEND
+dry sand,4,cart half speed,3.0,4.8,out,PRETEND
+dry sand,5,cart locked,4.4,4.4,out,PRETEND
+dry sand,5,cart free,2.9,1.8,out,PRETEND
+dry sand,5,cart turned,1.2,,out,PRETEND
+dry sand,5,cart half speed,2.4,6.9,out,PRETEND
+dry sand,6,one scoop,0.4,4.0,out,PRETEND
+dry sand,6,cart locked,5.1,4.3,out,PRETEND
+dry sand,7,one scoop,0.4,4.4,out,PRETEND
+dry sand,7,cart locked,5.7,4.3,out,PRETEND
+dry sand,8,one scoop,0.4,4.8,out,PRETEND
+dry sand,8,cart locked,5.5,4.3,out,PRETEND
+dry sand,9,one scoop,0.4,3.3,out,PRETEND
+dry sand,9,cart locked,6.1,4.3,out,PRETEND
+dry sand,10,one scoop,0.4,3.8,out,PRETEND
+dry sand,10,cart locked,7.3,4.3,out,PRETEND

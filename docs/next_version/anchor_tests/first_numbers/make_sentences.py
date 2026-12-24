@@ -5,7 +5,7 @@ H = os.path.dirname(os.path.abspath(__file__)); N = json.load(open(H + "/never.j
 FIRST = f"In one garden we pulled three printed pieces level out of the ground, {G} usable pulls, {G} rounds with all three pieces."
 KG = f"The middle pull of the long screw was {G} kg on day one and {G} kg on day two. Calculated before the test: {G} ({G} to {G})."
 OUT = f"We left out {G} pulls (stone, jerk, broken or unreadable), and {G} ended at the 15 kg stop."
-wide, core = (f"The long screw, turned in, held {G} times as much as a stick as {w}, hammered in (95 % range {G} to {G}, {G} rounds)." for w in ("wide as the whole screw", "thick as its core"))
+wide, core = (f"The long screw, turned in, held {G} times as much as a stick as {w}, hammered in (97 % range {G} to {G}, {G} rounds)." for w in ("wide as the whole screw", "thick as its core"))
 CLEAR, OPEN = " That is a clear difference.", " So we could not decide which one holds more."
 MAY = {"yes": ("Clear yes", "The long screw held clearly more than the middle stick.", [FIRST, core + CLEAR, wide + " <i>Then the program's words: clear, or not decided.</i>", KG, OUT]),
        "no": ("Clear no", "The long screw held clearly less than the thick stick, and not clearly more than the middle one.", [FIRST, wide + CLEAR, core + OPEN, KG, OUT]),

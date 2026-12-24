@@ -6,10 +6,12 @@ You come in with a filled form. **Nothing here has been measured yet. The exampl
 2. Choose the soil and the pieces of your rounds. The page starts with settled soil and thick stick, long screw, middle stick. Only two pieces today? Tap the third away.
 3. Type the kg, press the return key. The page goes to the next piece and the next round by itself. "Out" is set already, tap **limit**, **stone** or **broke** if it was that. After stone or broke it goes on with a new round. The order of typing does not matter.
 4. It stops impossible numbers. It asks once about strange ones, for example 40 instead of 4.0.
-5. Rounds 13 to 15: tap **straight up**. They get their own table.
-6. **Save the table** when you are done, and send it to yourself. At the top the page says how many pulls are kept. Read it before you close the page. It keeps them in two places of the browser, but a phone can be lost. Open the page only once at a time.
+5. The program says "not decided" after round 12? Type 41 as the round on the third morning. The page goes on to 48 by itself.
+   Rounds 13 to 15: tap **straight up**. They get their own table.
+6. **Send all results** (or **Save all results as a file**) when you are done: one tap, one text file with everything. Send it to yourself. At the top the page says how many pulls are kept, and how many have not left the phone yet. Every key is kept at once: the phone may lock, the browser may throw the page away, the page may be open twice. A pull that was typed only half waits for you. Still, a phone can be lost.
+7. Something typed wrong? **Change** it: the old number stays visible beside it and in the note. **Remove** is only for a line typed by mistake.
 
-**The short sand test** (cart with locked wheels, with free wheels, with wheels turned by a helper, one scoop): tap **sand test**. For a cart type the highest kg and the kg at the end, for the scoop the highest from 60 to 120 cm. For **cart turned** there is only one number, the highest on the scale, and you stop at 6 kg because the helper is near. Type the helper's push from the dry run once: it is saved in a line above the table. Left empty, the program takes our guess, 0.7 kg. **Save the sand table** gives `sand_short.csv` for the program `sand_short.py` in `which_ground`. It never mixes with the garden table, and this page works out nothing from it.
+**The short sand test, two mornings:** tap **sand test**, then the morning. Morning 1, rounds 1 to 5: cart locked, free, turned, half speed. Morning 2, rounds 6 to 10: one scoop and the locked cart. The slip from the cup says which one comes next, tap it. For the locked and the free cart type the highest kg and the kg at the end, for the scoop the highest from 60 to 120 cm. **Cart turned** has only one number, the highest on the scale. **Cart half speed** has the highest up to 4 cm and the highest up to 10 cm, and the second is never lower than the first. For both you stop at 6 kg because the helper is near. Type the helper's push from the dry run once: it is saved in a line above the table. Left empty, the program takes our guess, 0.7 kg. **Save the sand table** gives `sand_short.csv` for the program `sand_short.py` in `which_ground`. It never mixes with the garden table, and this page works out nothing from it.
 
 Try **Practise with invented numbers** first. Your own numbers are not touched.
 
@@ -20,6 +22,7 @@ Try **Practise with invented numbers** first. Your own numbers are not touched.
 - **Grey band:** the prediction, made before any pull. **Dots:** one for each pull. **Open triangle:** you stopped at the limit. **Black line:** the middle pull.
 - **Three sentences:** what was seen, how sure, what it does not show. Use all three together.
 - **Under 5 complete rounds there is no verdict** and no middle line.
+- **Do not stop early because it looks clear.** The answer counts after round 12, and once more after round 48 if you needed it. That is why the range for the long screw against the two sticks is a 97 % range.
 - The ratio is worked out round by round. So it is not exactly one middle divided by the other.
 - A round in which one piece reached its stop number is not in the ratio. The page says how many there were. Look at them by hand.
 
@@ -35,4 +38,4 @@ The **two scoops** have their own plates and sheets. Like a plough each needs tw
 
 ## For whoever changes it
 
-`page.html`, `app.js` (screens) and `core.js` (sums, words, picture) become one file with `python3 build.py`. `results.py` uses `../analyse.py` unchanged. The list of pieces and all predictions are copied from there. After any change there or here: `python3 build.py`, then `python3 test_results.py`. It compares page and python on 411 invented tables, word for word, and plays the student on a phone.
+`page.html`, `app.js` (screens) and `core.js` (sums, words, picture) become one file with `python3 build.py`. `results.py` uses `../analyse.py` unchanged. The list of pieces and all predictions are copied from there. After any change there or here: `python3 build.py`, then `python3 test_results.py`. It compares page and python on 411 invented tables, word for word, and plays the student on a phone. `node kill_test.js` kills the page 60 times, opens it twice and looks at it in the sun.

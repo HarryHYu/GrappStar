@@ -222,12 +222,12 @@ def test_a_trench_of_dry_sand_counts_and_says_what_is_under_it(tmp_path):
     assert "over damp sand" not in look(tmp_path, shore())
 def test_the_wooden_stick_is_compared_with_our_guess(root, tmp_path):
     K = "plain stick 20 cm deep, kg"; M_ = lambda: open(root + "/docs/report/predictions/measured.csv").read(); before = own(root)
-    c, o = go(root, give(tmp_path, "a.csv", shore(**{K: "2,6"})), "--day", "2027-01-02"); r = open(root + "/docs/report/predictions/RESULT.md").read(); assert c == 0 and "The wooden stick, one pull: we said 2.4 (1.1 to 6.6) kg, you measured 2.6. That fits." in o and "SAND-stick,2.6,1," in M_() and "| SAND-stick | 1.1 to 6.6 kg | 2.6 | 1 | right" in r, o
+    c, o = go(root, give(tmp_path, "a.csv", shore(**{K: "2,6"})), "--day", "2027-01-02"); r = open(root + "/docs/report/predictions/RESULT.md").read(); assert c == 0 and "The wooden stick, one pull: we said 6 (2.5 to 6) kg, you measured 2.6. That fits." in o and "SAND-stick-beside,2.6,1," in M_() and "| SAND-stick-beside | 2.5 to 6 kg | 2.6 | 1 | right" in r, o
     assert go(root, "--undo")[0] == 0 and own(root) == before
     c, o = go(root, give(tmp_path, "b.csv", shore(**{K: "0.4"})), "--day", "2027-01-02"); assert c == 0 and "Our guess was wrong." in o; go(root, "--undo")
     c, o = go(root, give(tmp_path, "c.csv", shore(**{K: "6"})), "--day", "2027-01-02"); assert c == 0 and "at least" in M_(), o; go(root, "--undo")
     c, o = go(root, give(tmp_path, "d.csv", shore(**{K: "2.6", "dry and loose down to cm": "8"})), "--day", "2027-01-02"); assert c == 0 and "The wooden stick, one pull" not in o; go(root, "--undo")          # damp: another ground
-    lb = shore(**{K: "5.7", "two litres showed": "4.4 lb"}); lb = re.sub(r"(cart (?:locked|turned)),([\d.]+),", lambda m: f"{m[1]},{float(m[2]) * 2.20462:.1f},", lb); c, o = go(root, give(tmp_path, "e.csv", lb), "--day", "2027-01-02"); assert c == 0 and "20 cm deep: 2.59 kg" in o and "SAND-stick,2.59" in M_(), o                     # pounds are changed there too
+    lb = shore(**{K: "5.7", "two litres showed": "4.4 lb"}); lb = re.sub(r"(cart (?:locked|turned)),([\d.]+),", lambda m: f"{m[1]},{float(m[2]) * 2.20462:.1f},", lb); c, o = go(root, give(tmp_path, "e.csv", lb), "--day", "2027-01-02"); assert c == 0 and "20 cm deep: 2.59 kg" in o and "SAND-stick-beside,2.59" in M_(), o                     # pounds are changed there too
     assert "the page stops at 6" in stop(root, give(tmp_path, "f.csv", shore(**{K: "26"})))
 def test_turned_wheels_are_no_easier(root, tmp_path):
     c, t = go(root, give(tmp_path, "a.csv", beach(T=[2.8, 2.4, 3.1, 2.6, 3.0, 2.5]))); assert c == 0 and "half or more: a light anchor is most likely not worth building" in t and "no scoop on sand morning 2, do not print it" in t
@@ -374,6 +374,15 @@ def test_the_drill_chain_two_visits(root, tmp_path):
     again = lambda R: "\n".join(X.EMPTY["drill_again"].splitlines()[:3]) + "\n" + "".join(f"repeat,{g},{p},{l},right,,,{m},{'yes' if m > 20 else 'no'},,\n" for g, p, l, m in R)
     c, o = step(again([("ordinary", 1000, 45, 40)] * 10)); assert c == 0 and "22 tries" in o and "in 10 of 10" in o and "four drill ends" in o
     c, o = step(F([14, 23, 9, 5, 6, 4, 41, 52, 48, 8, 12, 6])); assert c == 0 and "ALREADY" in o and "in 10 of 10" in o        # the first photo once more: the second visit is not lost
+def test_doors_and_ten_more_reach_the_list_of_guesses(root, tmp_path):
+    """page 5's door, page 6's ten more and the five only pressed: into measured.csv, but the guesses of the evening of 24 December not for a test of that day"""
+    G = lambda v: ["yes" if x > 20 else "no" for x in v]; v = [40, 35, 30, 5, 6, 4, 55, 58, 60, 41, 30, 28]; page = fill("drill", mm40=v, going=G(v), pull_kg=[.1, .3, .2, "", "", "", 1.2, 1.4, 1])
+    f = root + "/docs/report/predictions/measured.csv"; have = lambda: {l.split(",")[0]: l.split(",")[1:3] for l in open(f).read().splitlines()[1:]}
+    c, o = go(root, give(tmp_path, "d.csv", page), "--day", "2026-12-26"); m = have(); assert c == 0 and m["DOOR-yes"] == ["1", "1"] and m["DOOR-no"] == ["0", "1"] and m["DRILLPULL-150"] == ["0.2", "3"] and m["DRILLPULL-1000"] == ["1.2", "3"] and m["FLAT-ordinary-150-A"] == ["30", "3"]
+    w = [36] * 10 + [9] * 10; more = fill("drill_again", mm40=w, going=G(w)).replace("mm of the first 5: ", "mm of the first 5: 3, 4, 2, 3, 5")
+    c, o = go(root, give(tmp_path, "e.csv", more), "--day", "2026-12-27"); m = have(); assert c == 0 and m["AGAIN-lean-150"] == ["1", "10"] and m["AGAIN-flat-50-start"] == ["0", "10"] and m["PRESSONLY-pairs"] == ["5", "5"] and m["PRESSONLY-depth-A"] == ["3", "5"] and m["EXPECT-ordinary-150-A"] == ["35", "3"]
+def test_a_drill_test_of_24_december_counts_only_for_the_older_guesses(root, tmp_path):
+    v = [40, 35, 30, 5, 6, 4, 55, 58, 60, 41, 30, 28]; go(root, give(tmp_path, "d.csv", fill("drill", mm40=v, going=["yes" if x > 20 else "no" for x in v])), "--day", "2026-12-24"); t = open(root + "/docs/report/predictions/measured.csv").read(); assert "EXPECT-ordinary-150-A" in t and "DOOR-" not in t and "FLAT-" not in t
 def test_a_no_asks_only_once(tmp_path):
     n = fill("drill", mm40=[3, 4, 3, 3, 2, 3, 6, 8, 7, 2, 3, 4, 8, 6, 7, 9, 8, 9, 5, 6, 5], wet=["dry"] * 12 + ["watered"] * 9); assert "First check: two dents" in look(tmp_path, n)
     o = look(tmp_path, n.replace("(only for a NO): ", "(only for a NO): two dents, right, whole")); assert "First check" not in o and "Plan NO" in o and "The other drill in a second place" in o and "In the dug bed or bucket: with 150 g in 0 of 3" in o and "you measured 3. That fits, within what a ruler" in o
@@ -503,7 +512,7 @@ def test_a_line_above_the_table_may_come_later(root, tmp_path):
 def test_the_one_hour_is_a_test_of_its_own(root, tmp_path):
     H = "# typed on 2026-12-29\n" + TOP + "".join(f"settled soil,{81 + i},thick stick,{k},0,{'stone' if not k else 'out'},{'no film' if not k else ''}\n" for i, k in enumerate((5.9, 7.1, "", 4.4, 6.6, 8.2, 5.1)))
     c, o = go(root, give(tmp_path, "my_pulls.csv", H)); assert c == 0 and "6 pulls of the thick stick: all over 2.7 kg" in o and "29 December 2026" in o and "I took today" not in o and "tap Done" not in o and "12 rounds" not in o, o
-    f = open(root + "/docs/report/measured/FACTS.md").read(); assert "between 4.4 and 8.2 kg" in f and "1 left out" in f and not os.path.exists(X.Places(root).garden)
+    f = open(root + "/docs/report/measured/FACTS.md").read(); assert "between 4.4 and 8.2 kg" in f and "1 left out (pull 83: no film)" in f and "<td>7.1</td>" in open(root + "/docs/report/measured/LOGBOOK_FACTS.html").read() and not os.path.exists(X.Places(root).garden)
     c, o = go(root, give(tmp_path, "g.csv", H + pulled().split("\n", 0)[0]), "--day", "2026-12-30"); assert c == 0 and "6 of 12 rounds, go on" in o and "81" not in open(X.Places(root).garden).read(), o          # both in one file: each goes its own way
     c, o = go(root, give(tmp_path, "p.csv", "hour_pull,ground,hour_kg,end,note\n81,settled soil,17.2,out,\n"), "--day", "2026-12-30"); assert c and "stop at 15" in o
 def test_the_logbook_page_shows_the_kilos_of_the_garden(root, tmp_path):
@@ -552,3 +561,8 @@ def test_numbers_that_a_photo_gives_wrong(root, tmp_path):
     assert "far from" not in say(T_()) and "340 mm cannot be" in stop(root, "--look", give(tmp_path, "t.csv", T_({(0, 0): 340}))) and "Centimetres?" in stop(root, "--look", give(tmp_path, "t.csv", T_({(2, 0): 5.2}))); s = say(T_({(1, 1): 66})); assert "the WRONG way, ordinary ground, try 2: 66 mm, far from the other 2" in s and "It stays in" in s
     g = X.EMPTY["garden"].replace("two litres showed: ", "two litres showed: 2.0 kg"); V = iter([6.1, 7.6, 4.7, 1.2, 4.4, 5.8, 4.9, 6.3, 7.9, 5.7, 4.2, 7.1, 7.4, 6.6, 4.8, 4.3, 7.7, 6.0]); f = lambda z: "\n".join(",".join(c[:3] + [str(z(next(V)))] + ["", "out"] + c[6:]) if (c := l.split(","))[0] == "settled soil" else l for l in g.split("\n")); a = say(f(lambda x: x))
     assert "Round 2, long screw: 1.2 kg, far from the other pulls" in a and "slip 4" in a and "18 pulls are in and count" in a
+def test_a_number_said_in_passing(root, tmp_path):
+    """kept word for word, shown by --state, never in the facts, not lost by --undo, and no address gets in"""
+    c, t = go(root, "--said", "garden, scale shows 3.4, letters not known", "--day", "2026-12-28"); assert c == 0 and "not as a result" in t; c, t = go(root, "--said", "garden, scale shows 3.4, letters not known", "--day", "2026-12-28"); assert "already" in t; go(root, "--said", "drill, about 3 cm, then the tip snapped", "--day", "2026-12-28")
+    s = X.state(root, "2026-12-29"); assert s.count("- 2026-12-28: ") == 2 and "- Nothing. No result file" in s; f = root + "/" + X.SAID; keep = open(f).read()
+    assert "Nothing was kept" in stop(root, "--said", "mail me at a@b.de") and "Nothing was kept" in stop(root, "--said", "3.4"); assert go(root, give(tmp_path, *I.one("drill", "yes", mark="")))[0] == 0 and "3.4" not in open(root + "/docs/report/measured/FACTS.md").read(); assert go(root, "--undo")[0] == 0 and open(f).read() == keep

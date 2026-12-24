@@ -200,6 +200,19 @@ Page: [FIRST_TEN_SECONDS.pdf](FIRST_TEN_SECONDS.pdf). Why the eyes belong on the
 - **On its own cells** there is no fuse and no meter in the line, only the battery board with 8 A. So this comes last, after the trays were good on the helper.
 - **Red and black exchanged** is the one fault that nothing slows down: every board on the 8 V line gets it at once. Only the meter at the free clips finds it before.
 
+**Played by four readers, 24 December 2026** (a pretended table, times from its clock). Old page: helper wired the wrong way round after the ticks: "ticked today" was true, the board burnt in second 0. Old page, sensor bridged, own cells: the reader stopped at 30 s, because only the second page said "not before 8 January", and "look at the number" had no number there. New page: the minus was seen at the free clips, before anything had power; the bridge was named at minute 6.
+
+**The bridge at the current sensor.** Without power only the eye finds it: the sensor's own 0.1 ohm beeps like a bridge, and a cheap meter shows both as about 0. The first motor run shows it. The dart's real program 5.0 in the simulator (`harness_check/shunt_bridge.py`):
+
+| Between VIN- and VIN+ | A free motor reads | What the program does, key held |
+|---|---|---|
+| nothing, all is well | 25 to 30 mA | runs until you let go. Blocked: stops after 0.5 s |
+| wire 9 on VIN-, or a drop of solder (0.005 ohm) | 0 to 2 mA | **stops by itself after 0.8 s,** and says `draws no current: wire open or shorted`, although the shaft turned |
+| a thin hair (0.06 ohm) | 10 to 12 mA | leg: stops the same way. Pods: just at the line, **runs on.** Blocked: not felt, only the 8 s limit of the key |
+| 0.15 ohm | 15 to 18 mA | **runs on.** Blocked: not felt, only the 8 s limit of the key |
+
+So the page asks for the number and not only for the message: under 15 mA is out. 0.15 ohm can still slip through, but no solder drop has so much, only a hair thinner than about 0.06 mm (calculated). The words of the message point at the motor wire; a better text would be "draws no current: motor wire, or a bridge at the current sensor". The program is not changed here.
+
 ## Where the numbers come from
 
 | Number | Kind | From |

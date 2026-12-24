@@ -10,7 +10,7 @@
 <title>dart</title>
 <polygon fill="white" stroke="transparent" points="-21.6,21.6 -21.6,-880.38 1534.6,-880.38 1534.6,21.6 -21.6,21.6"/>
 <text text-anchor="middle" x="560.5" y="-838.78" font-family="Liberation Sans" font-size="20.00">KEDGE v37 dart. Numbers = cut list wires (kedge/pack_v38/wire_cut_list.csv), line colour = wire colour.</text>
-<text text-anchor="middle" x="560.5" y="-816.78" font-family="Liberation Sans" font-size="20.00">Power loop plug OUT while you wire. Pins = firmware v5.0 kedge_logic.h PINS. LEFT = your left when the nose points at you.</text>
+<text text-anchor="middle" x="560.5" y="-816.78" font-family="Liberation Sans" font-size="20.00">Power loop plug OUT while you wire. Pins = firmware v5.1 kedge_logic.h PINS. LEFT = your left when the nose points at you.</text>
 <!-- cells -->
 <g id="node1" class="node">
 <title>cells</title>

@@ -60,6 +60,17 @@ class Data:
                 if w := cannot(r["id"].strip(), r["value"]): s.notes.append(f"measured.csv, {r['id'].strip()}: {w}. Left out, look at the paper again.")
                 else: s.hand[r["id"].strip()] = r
             s.pretend |= "PRETEND" in open(p, encoding="utf-8-sig").read()
+    def morning(s, t, what):
+        """sand morning 1 as the page has it: locked first and last, turned six times between"""
+        if what == "push": return s.push, False, 1
+        by = lambda p: pulls(t, "kg_first_5cm", p); T = by("cart turned"); rounds = {k for k, _, _ in T}; L = [(x, l) for k, x, l in by("cart locked") if k in rounds]
+        if not T or early(t, "sand", ["cart turned"], None, s.over): return None, False, len(T)
+        m = middle([(x+s.push, l) for _, x, l in T])[0]
+        if what == "under": return float(m < 2.1), False, len(T)
+        if len(L) != 2: return None, False, len(L)
+        if what == "two": return (L[0][0]+L[1][0])/2, L[0][1] or L[1][1], 2
+        if L[0][1] or L[1][1]: return None, False, 2
+        return (L[1][0]/L[0][0] if what == "last by first" else (L[0][0]+L[1][0])/2/m) if L[0][0] > 0 and m > 0 else None, False, 2
     def get(s, r):
         """middle value, 'at least'?, number of tries for one guess"""
         if r["id"] in s.hand: q = s.hand[r["id"]]; return num(q["value"]), (q.get("note") or "").lower().startswith("at least"), int(num(q.get("tries")) or 1)
@@ -73,6 +84,7 @@ class Data:
             if mine and early(t, src, pieces, soil, s.over): return None, False, len({r["round"] for r in mine})
             by = lambda c, p: pulls(t, c, p, soil); A, B = "kg_first_5cm", "kg_60_to_120cm"
             if what in ("first", "second", "late"): return middle([(x, l) for _, x, l in by(A if what == "first" else B, sel["piece"])])
+            if what in ("two", "last by first", "locked by turned", "under", "push"): return s.morning(t, what)
             if what == "turned": return middle([(x+s.push, l) for _, x, l in by(A, "cart turned")])
             if what == "ratio": c = lambda p: B if "scoop" in p or "plough" in p else A; a, b, off = by(c(sel["a"]), sel["a"]), by(c(sel["b"]), sel["b"]), (0, 0)
             elif what == "free by turned": a, b, off = by(A, "cart free"), by(A, "cart turned"), (0, s.push)
@@ -82,17 +94,21 @@ class Data:
             return middle([(x, False) for x in v])
         rows = [q for q in s.kit.get(src, []) if q["left_out"] != "yes"]
         for k, v in sel.items(): rows = [q for q in rows if str(q.get(k, "right" if k == "turned" else "")) in (v, v+".0")]
+        if src == "S2" and "part" not in sel and any(q.get("part") == "first" for q in rows): rows = [q for q in rows if q["part"] == "first"]          # "middle of 3 tries" is the first visit, the ten more are another line
+        if src == "S2" and " " in r["fixed"] and any((q.get("date") or "9") <= r["fixed"][:10] and not (q.get("date") or "").startswith("2000") for q in rows): return None, False, 0          # this guess was written on the evening of that day: the test may have been earlier
         if src == "T5": return next(((g["size"]["mean"], False, g["size"]["n"]) for g in s.analyse.do_t5(rows, s.t0)["groups"]), (None, False, 0)) if rows else (None, False, 0)
         if what.startswith("count "):
             m = re.match(r"count (\w+)([>=])(.+)", what); k = int(r["tries"]); rows = rows[:k]; ok = sum(str(q.get(m[1])) == m[3] if m[2] == "=" else (q.get(m[1]) or 0) > float(m[3]) for q in rows); return (ok, False, len(rows)) if rows else (None, False, 0)
         c, mul, add = re.match(r"(\w+)(?:\*([\d.]+))?(?:\+([\d.]+))?$", what).groups()
         return middle([(q[c]*float(mul or 1)+float(add or 0), any(q.get(k) == "limit" for k in ("ended", "stopped_by"))) for q in rows if c in q])
+def stopped(r): return "stopped" in (r.get("question") or "")+(r.get("measured") or "")
 def judge(r, x, least, k):
     """what we say about one guess: word, how many times over or under the edge"""
     lo, hi, e = F(r["low"]), F(r["high"]), F(r["reading"]) or 0
     if x is None: return ("too few rounds" if k else "not measured"), None
     if k < int(r["tries"]): return "too few tries", None
     if x > hi+e: return "outside, more", x/hi if hi > 0 else None
+    if least and x >= hi-e and stopped(r): return "inside", 1.          # our range ends where the sheet says stop: more cannot be seen, and that is what we said
     if least: return "stopped too early to say", None
     if x < lo-e: return "outside, less", x/lo if lo > 0 else None
     return "inside", 1.
@@ -116,17 +132,41 @@ def twins(o):
     d = {}
     for q in o:
         m = re.match(r"(.+)-(A|B|sum1|sum2)$", q["id"])
-        if m and q["value"] is not None and q["judged"]: d.setdefault(m[1], {})[m[2][-1].replace("1", "A").replace("2", "B")] = q
+        if m and q["value"] is not None and q["judged"] and q["unit"] != "yes or no": d.setdefault(m[1], {})[m[2][-1].replace("1", "A").replace("2", "B")] = q
     r = {}
     for k, v in d.items():
         if len(v) == 2 and v["A"]["best"] != v["B"]["best"]: a, b = (abs(math.log((q["value"]+.05*F(q["high"]))/(F(q["best"])+.05*F(q["high"])))) for q in (v["A"], v["B"])); kind = v["A"]["program"].replace("sum A", "sum").replace("sum 1", "sum"); r.setdefault(kind, [0, 0])[a > b] += 1
     return r
 def question(q):
     """two guesses about the same pulls are one question"""
-    return q["read"] or re.sub(r"-(A|B|sum1|sum2)$", "", q["id"])
+    return SAME.get(q["id"]) or q["read"] or re.sub(r"-(A|B|sum1|sum2)$", "", q["id"])
+SAME = {"DIGIN-SCOOP-30cm-2": "scoop, line A", "DIGIN-3D-A": "scoop, line A"}
 def once(j):
-    """every question counted once: right only when all our guesses about it were right, as sure as the least sure of them"""
-    d = {}; [d.setdefault(question(q), []).append(q) for q in j]; return [dict(v[0], ok=all(q["ok"] for q in v), chance=min(F(q["chance"]) for q in v), several=len(v)) for v in d.values()]
+    """every question counted once. Two guesses that disagree share it: one of the two right = half a point, and as sure as the two on average.
+    (Until the evening of 24 December, before any test: right only when both were right. Two sums whose ranges do not touch could never win that.)"""
+    d = {}; [d.setdefault(question(q), []).append(q) for q in j]; return [dict(v[0], ok=st.mean(q["ok"] for q in v), chance=st.mean(F(q["chance"]) for q in v), several=len(v), all=v) for v in d.values()]
+# ---------------------------------------------------------------- were the guesses good, or only wide?
+TOP = (("FIRSTHOUR-turning", 200), ("FIRSTHOUR", 10), ("SAND-stick", 6), ("SAND-turned", 6.7), ("SAND-push", 1.4), ("SAND", 15), ("DRILLPULL", 3), ("GARDEN", 15), ("HOLE2", 15), ("SCREW", 10))
+def scale(q):
+    """all that this test can show, each as likely as the next: what somebody would say who knows the ruler and nothing else"""
+    n = re.fullmatch(r"of (\d+)", q["unit"])
+    if n: return [float(i) for i in range(int(n[1])+1)]
+    if q["unit"] == "yes or no": return [0., 1.]
+    if q["unit"] == "times": return [4**(i/100-1) for i in range(201)]          # from a quarter to four times
+    top = 61 if q["unit"] == "mm" else next((t for k, t in TOP if q["id"].startswith(k)), 2*F(q["high"])); return [top*i/200 for i in range(201)]
+def hit(q, x): e = F(q["reading"]) or 0; return F(q["low"])-e <= x <= F(q["high"])+e
+def fair(j, n=20000):
+    """j: the questions, each once. How many right, how many our percentages promised, how many a blind guess in ranges as wide as ours would get"""
+    import random; R = random.Random(24); P = [[st.mean(hit(q, x) for q in v["all"]) for x in scale(v)] for v in j]; got = sum(v["ok"] for v in j)
+    blind = [sum(R.choice(p) for p in P) for _ in range(n)]; own = sorted(sum(R.random() < v["chance"]/100 for v in j) for _ in range(n))
+    return dict(n=len(j), got=got, said=sum(v["chance"] for v in j)/100, low=own[n//20], high=own[-n//20], blind=sum(map(st.mean, P)), luck=100*st.mean(b >= got-1e-9 for b in blind))
+t1 = lambda x: f"{x:.1f}".removesuffix(".0")
+def fair_words(j):
+    a = fair(j); T = [f"## Good guesses, or only wide ones?\n\n| Of {a['n']} questions | Right |\n|---|---|\n| **We** | **{t1(a['got'])}** |\n| What our own percentages promised | {t1(a['said'])}, with normal luck {a['low']} to {a['high']} |\n| A blind guess: ranges as wide as ours, somebody who only knows how far the ruler or the scale goes | {t1(a['blind'])} |\n"]
+    if a["n"] < 10: return T[0]+f"\n**Too early to say.** {a['n']} questions are fewer than 10. We look again when there are 10."
+    T.append("**Better than blind.** " if a["luck"] <= 5 else "**Not shown to be better than blind.** "); T.append(f"Pure luck gets that many or more in {'under 1' if a['luck'] < 1 else round(a['luck'])} of 100 such rows of tests. ")
+    T.append("**And we were as sure as we should have been.**" if a["low"] <= a["got"] <= a["high"] else "**We were too sure:** fewer were right than our percentages promised." if a["got"] < a["low"] else "**We were not sure enough:** more were right than our percentages promised.")
+    return T[0]+"\n"+"".join(T[1:])+" Many of these questions come from one garden or one morning, so the luck is really bigger than this sum says."
 def report(o, data, bad):
     j = [q for q in o if q["judged"]]; T = []; say = T.append
     say("# How good were our guesses?\n")
@@ -135,11 +175,11 @@ def report(o, data, bad):
     if not j: say(f"No guess can be judged yet. {sum(q['word'] in ('too few tries', 'too few rounds') for q in o)} have too few tries or rounds."); return "\n".join(T)
     lines, j = j, once(j)
     got, said = 100*st.mean(q["ok"] for q in j), st.mean(F(q["chance"]) for q in j); sh = {}; [sh.setdefault(q["sheet"], []).append(q) for q in j]; vote = (100*st.mean(st.mean(q["ok"] for q in v) for v in sh.values()), st.mean(st.mean(F(q["chance"]) for q in v) for v in sh.values())); nar = [q for q in j if not wide(q)]
-    say(f"**{sum(q['ok'] for q in j)} of {len(j)} questions: our guess was right. That is {got:.0f} of 100. Before the tests we said {said:.0f} of 100.** \"Right\" means that the measured middle lies in the range we wrote down."+(f" We had {len(lines)} guesses for these {len(j)} questions. Two guesses about the same pulls count as one question, and as right only when both were right." if len(lines) > len(j) else "")+"\n")
+    say(f"**{t1(sum(q['ok'] for q in j))} of {len(j)} questions: our guess was right. That is {got:.0f} of 100. Before the tests we said {said:.0f} of 100.** \"Right\" means that the measured middle lies in the range we wrote down."+(f" We had {len(lines)} guesses for these {len(j)} questions. Two guesses about the same pulls count as one question. When only one of the two was right, that is half a point." if len(lines) > len(j) else "")+"\n")
     d = vote[0]-vote[1]; say(f"- **Every sheet counted once** (many lines of one sheet come from one garden, so they are right or wrong together): {vote[0]:.0f} of 100, we said {vote[1]:.0f}. "+("That is about as sure as we should have been." if abs(d) < 12 else "**We were too sure.** Our ranges should have been wider." if d < 0 else "**We were not sure enough.** Our ranges could have been narrower.")+(f" With only {len(sh)} sheets this can still be luck." if len(sh) < 8 else ""))
     if len(nar) < len(j) and nar: say(f"- {len(j)-len(nar)} of these ranges were so wide (10 times or more from end to end) that being right there is easy. Without them: {100*st.mean(q['ok'] for q in nar):.0f} of 100, we said {st.mean(F(q['chance']) for q in nar):.0f}.")
     c = {w: sum(q["word"] == w for q in o) for w in ("not measured", "too few tries", "too few rounds", "stopped too early to say")}; say(f"- Not judged: {c['not measured']} not measured, {c['too few tries']} with too few tries, " + (f"{c['too few rounds']} where the planned rounds are not all done, so nobody looks yet, " if c["too few rounds"] else "") + f"{c['stopped too early to say']} where you stopped at the limit before the pull could show who is right.\n")
-    say("![Picture](result.png)\n\n## Which sum was too kind, which too dark?\n\n*Too kind = the real thing was worse for us than the sum said.*\n\n| Sum | Lines | Right | |\n|---|---|---|---|"); pr = {}; [pr.setdefault(q["program"], []).append(q) for q in lines]
+    say(fair_words(j)+"\n"); say("![Picture](result.png)\n\n## Which sum was too kind, which too dark?\n\n*Too kind = the real thing was worse for us than the sum said.*\n\n| Sum | Lines | Right | |\n|---|---|---|---|"); pr = {}; [pr.setdefault(q["program"], []).append(q) for q in lines]
     for k, v in sorted(pr.items(), key=lambda t: st.mean(q["ok"] for q in t[1])): t = [q["tilt"] for q in v if q["tilt"]]; say(f"| {k} | {len(v)} | {sum(q['ok'] for q in v)} | {program_word(t)[0] if t else 'can only be right or wrong'} |")
     tw = twins(o)
     if tw: say("\n**Where two sums disagreed:** "+" ".join(f"{k}: the first was nearer {a} times, the second {b} times." for k, (a, b) in tw.items()))

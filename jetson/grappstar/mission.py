@@ -30,6 +30,8 @@ left cocked can only be emptied by a shot with the tether on (Recover dart offer
 """
 from __future__ import annotations
 
+import datetime
+
 import math
 import os
 import shutil
@@ -278,12 +280,34 @@ class Aborted(Exception):
     """The operator pressed STOP or chose Abort."""
 
 
+DART_MAX_N = 40.0          # "4 kg (40 N)": the hand pull of the papers. The one limit while the dart's drills are in the ground
+PROVEN_MAX_N = 50.0        # the most the launcher takes; only with the drills proven by a measurement that was written down
+
+
+def proven(text: str) -> Optional[float]:
+    """The kilos of a "drills proven" note "YYYY-MM-DD KG", or None when there is none or it cannot be read."""
+    try:
+        day, kg = str(text).split()
+        datetime.date.fromisoformat(day)
+        kg = float(kg)
+    except ValueError:
+        return None
+    return kg if 4.0 <= kg <= 100.0 else None
+
+
+def pull_ceiling_n(cfg) -> float:
+    """The most any pull on an anchored dart may be. 40 N; with the drills proven, the measured pull, 50 N at most."""
+    kg = proven(getattr(cfg, "drills_proven", ""))
+    return DART_MAX_N if kg is None else min(PROVEN_MAX_N, max(DART_MAX_N, round(kg * 9.81, 1)))
+
+
 @dataclass
 class MissionConfig:
     rail_deg: float = RAIL_DEG      # the fixed rail angle
     range_m: float = 0.0            # how far out the dart lands, measured with a tape; 0 = from the base physics
     range_tol_m: float = 0.6        # AIM: target farther than this from the expected range: move the rover
-    tow_limit_n: float = 40.0       # tension at the dart, at most 50 N (the firmware caps it too)
+    tow_limit_n: float = 40.0       # tension at the dart, at most pull_ceiling_n: 40 N = 4 kg
+    drills_proven: str = ""         # "" (off), or "DATE KG": on that day the drills held KG on the luggage scale (pull_ceiling_n)
     tip_pull_n: float = 0.0         # tipping test by hand: the pull that just lifts the rover's rear wheels; 0 = not tested
     untested_tow_n: float = 15.0    # the most any pull may be while tip_pull_n is unknown (tip_cap_n)
     check_n: float = 15.0           # anchored check pull. Not 8: with the friction of the winch 0.3 A (about 5 N) above free_a the real
@@ -1660,7 +1684,7 @@ class Mission:
             return dict(self.dart.last or {})
 
     def tow_max_n(self, want: float) -> float:
-        """max_n for a pull: the wanted tension, at most 50 N, at most what the rover stands without tipping (tip_cap_n),
+        """max_n for a pull: the wanted tension, at most pull_ceiling_n (40 N = 4 kg), at most what the rover stands without tipping (tip_cap_n),
         at most gentle_pull_n unless the dart says that its arms are down, and at most what the base allows for the line out (get
         tow_cap_n: with the dart close, the line's turn over the lip roller would push the carriage off its stop). The
         firmware applies the same cap by itself; asking first keeps the mission's numbers and log honest."""
@@ -1669,8 +1693,8 @@ class Mission:
             self.shot["pull_cap_n"] = self.cfg.gentle_pull_n
             self.log.warn(f"the dart does not say (any more) that it is in with its arms down (did it restart?): {self.cfg.gentle_pull_n:g} N at "
                           "most until the next shot")
-        want = min(float(want), float(self.shot.get("pull_cap_n") or 50.0), tip_cap_n(self.cfg))
-        n = min(want, 50.0)
+        want = min(float(want), float(self.shot.get("pull_cap_n") or PROVEN_MAX_N), tip_cap_n(self.cfg))
+        n = min(want, pull_ceiling_n(self.cfg))
         try:
             n = min(n, float(self.base.get("tow_cap_n").get("val")))
         except (BaseError, BaseTimeout, BaseDisconnected, TypeError, ValueError):

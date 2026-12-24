@@ -20,7 +20,7 @@ from .comms.base import BaseClient, BaseDisconnected, BaseError, BaseTimeout, ba
 from .comms.shot_lock import ShotLock
 from .comms.dart import Dart, DartError, DartPoller
 from .jlog import JLog
-from .mission import MOTOR_STEPS, PHONE_GONE, STEPS, UNSEEN_TEXT, Mission, MissionConfig, arms_down, dart_seated, fold_unsure, folded, placement, look_first, base_err_text, tip_cap_n
+from .mission import MOTOR_STEPS, PHONE_GONE, STEPS, UNSEEN_TEXT, Mission, MissionConfig, arms_down, dart_seated, fold_unsure, folded, placement, look_first, base_err_text, tip_cap_n, DART_MAX_N, pull_ceiling_n
 from .rover import OperatorRover, RoverDrive
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -313,7 +313,8 @@ class App:
             "log": log_tail,
             "config": {"tow_limit_n": self.cfg.mission.tow_limit_n, "range_m": self.cfg.mission.range_m,
                        "tip_pull_n": self.cfg.mission.tip_pull_n,
-                       "pull_max_n": min(self.cfg.mission.tow_limit_n, tip_cap_n(self.cfg.mission)),
+                       "pull_max_n": min(self.cfg.mission.tow_limit_n, tip_cap_n(self.cfg.mission), pull_ceiling_n(self.cfg.mission)),
+                       "pull_ceiling_n": pull_ceiling_n(self.cfg.mission),
                        "expected_m": round(self._expected_m(), 2), "springs": self.bal.springs, "drag_in": bool(self.cfg.mission.drag_in),
                        "phone_gone": self.cfg.mission.phone_gone,
                        "cam_uncalibrated": bool(getattr(self.cam_model, "uncalibrated", True))},
@@ -607,10 +608,11 @@ class App:
         return {"ok": ok, "msg": "dart stop" if ok else "dart not answering"}
 
     def act_set(self, key: str, val: Any) -> dict:
-        """Mission settings from the page only (review r2_H #1): tow_limit_n (max 50 N at the dart; the firmware refuses
-        more), tip_pull_n (tipping test by hand, 0 = not done), check_n, retrieve_limit_n, range_m (how far out the dart
+        """Mission settings from the page only (review r2_H #1): tow_limit_n (max 40 N = 4 kg at the dart, 50 with the
+        drills proven), tip_pull_n (tipping test by hand, 0 = not done), check_n, retrieve_limit_n, range_m (how far out the dart
         lands, measured; 0 = computed) and the drag_in switch. Base tuning and calibration stay on the CLI (python3 -m grappstar base cmd ...)."""
-        limits = {"tow_limit_n": (1, 50), "check_n": (1, 50), "retrieve_limit_n": (1, 50), "range_m": (0, 12),
+        top = pull_ceiling_n(self.cfg.mission)
+        limits = {"tow_limit_n": (1, top), "check_n": (1, top), "retrieve_limit_n": (1, top), "range_m": (0, 12),
                   "tip_pull_n": (0, 200)}
         if key == "drag_in":                # allowed at any time: switching it off ends a running wind-in
             self.cfg.mission.drag_in = val in (True, 1, "1", "true", "on")
@@ -629,7 +631,8 @@ class App:
             return {"ok": False, "msg": "the tipping pull must be 5 to 200 N (scale in kg: times 10), or 0 = not tested"}
         if not (limits[key][0] <= v <= limits[key][1]) or (key == "range_m" and 0 < v < 1):
             return {"ok": False, "msg": "range_m must be 0 (computed) or 1 to 12 m" if key == "range_m" else
-                    f"{key} must be {limits[key][0]} to {limits[key][1]} N"}
+                    f"{key} must be {limits[key][0]:g} to {limits[key][1]:g} N" + (
+                        ": 4 kg (40 N) is the most the dart's drills are asked to hold" if limits[key][1] == DART_MAX_N else "")}
         setattr(self.cfg.mission, key, v)
         if self.target:
             self._update_solution()

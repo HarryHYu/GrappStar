@@ -107,7 +107,7 @@ P("For a parent", """
 
 DR = lambda name, extra="": f"<tr><th>{name}" + f"<td><i class=n></i> mm<br><s></s> going{extra}" * 3
 P("Drill by hand. Two short visits: ordinary ground, dug bed", """
-<div class=r><img src='docs/build/today/bite.png' style='max-height:50mm'></div>
+<div class=r><img src='docs/build/today/bite.png' style='max-height:56mm'></div>
 <p><b>Question: does the drill pull itself in?</b> One big pointed screw of the plastic dart (<b>by hand</b>), the other as spare, kitchen scale, cardboard, ruler, luggage scale, ~1~ m of cord, phone, glasses, garden glove. All ~12~ tries plan ~1~ to ~2~ hours, the rest may wait for another day. <b>Print support on them?</b> Glasses on. First sheet Take_the_supports_off in First_week.zip, page ~1~.</p>
 <p class=f><b>First your guess, before the drill touches the ground.</b> At [[push]] g in ordinary ground, how many of ~3~ go in? <i></i> Date, time, initials: <i class=l></i></p>
 <ol><li><b>Which way?</b> Dents on the thick end: two = turn right, like a clock, one = turn left. "WRONG way round": the other way, on purpose.
@@ -117,7 +117,7 @@ P("Drill by hand. Two short visits: ordinary ground, dug bed", """
 <li><b>Write mm</b> along the drill at [[turns]] turns. Tick "going" if still going, or all the way in ([[full]] cm).
 <li><b>Where it says kg:</b> leave the drill in. Cord round it at the ground, pull level and low, [[dsec]] seconds, on the side the point looks to. Write the highest. It falls over by itself: ~0~. Stop at [[dpull]] kg, or when it has moved [[dmoved]] cm.</ol>
 <table class=form><tr><th>Ordinary ground (not dug). Date <i class=n></i> dry / moist / wet, watered?<th>try ~1~<th>try ~2~<th>try ~3~""" + DR("[[push]] g, leaning", "<br><i></i> . <i></i> kg") + DR("[[push]] g, leaning, <u>WRONG way round</u>") + DR("[[push3]] kg, leaning", "<br><i></i> . <i></i> kg") + DR("[[push]] g, flat") + """
-<tr><th colspan=4 class=g>All [[push3]] kg tries under [[no]] cm, or page ~5~ says so? Another day: a bed, dug that day, one spade deep. No cable plans? A bucket of loose soil, stir it after every try. Rain? The bucket under a roof. Date <i class=n></i> dry / moist / wet, watered?""" + DR("[[push]] g, leaning") + DR("[[push3]] kg, leaning") + DR("[[push]] g, flat") + """</table>
+<tr><th colspan=4 class=g>All [[push3]] kg tries under [[no]] cm, or page ~5~ says so? Another day: a bed, dug that day, one spade deep. No cable plans? A bucket of loose soil, stir it after every try. Date <i class=n></i> dry / moist / wet, watered?""" + DR("[[push]] g, leaning") + DR("[[push3]] kg, leaning") + DR("[[push]] g, flat") + """</table>
 <p><b>One try is a yes:</b> past [[yes]] cm and still going. <b>A no:</b> under [[no]] cm. All else is neither. Then page ~5~.</p>""", "sheet Drill_test in First_week.zip")
 
 P("Which door? Lay page 4 beside this page", """
@@ -135,7 +135,7 @@ P("Which door? Lay page 4 beside this page", """
 TEN = lambda a: "<table class=form><tr><th>" + a + "".join(f"<th>~{i}~" for i in range(1, 11)) + "".join(f"<tr><th>{r}" + "<td><br>" * 10 for r in ("push, g", "mm at [[turns]] turns", "going? yes / no")) + "</table>"
 P("Drill again: ten more tries", """
 <p><b>Door YES or NO: do this page, it can still change your door. Door HALF: only if you like.</b> It stays HALF. "Of ten" is a better number in a text than "of three", that is all.</p>
-<p>Your door on page ~5~ says which push, which ground, how many. Everything else as on page ~4~.</p>""" + TEN("line ~1~").replace("</table>", "<tr><th>only pressed, mm (door NO: beside line ~2~)" + "<td><br>" * 5 + "<td colspan=5>first ~5~ tries only</table>") + TEN("line ~2~") + """
+<p>Your door on page ~5~ says which push, which ground, how many. Everything else as on page ~4~. Rain? Loose soil in a bucket under a roof.</p>""" + TEN("line ~1~").replace("</table>", "<tr><th>only pressed, mm (door NO: beside line ~2~)" + "<td><br>" * 5 + "<td colspan=5>first ~5~ tries only</table>") + TEN("line ~2~") + """
 <p><b>Is it the turning, or just your push?</b> After each of the first ~5~ leaning tries (door NO: the ~5~ in the bed), [[apart]] cm beside it (bucket: stir first): same drill, same push, as long as the turning took, but <b>do not turn</b>. [[pmin]] more minutes. Turning helps if the turned one is [[pdiff]] mm deeper every time. Else: not shown.</p>
 <p>Which ground, leaning or flat? Line ~1~: <i class=l></i> Line ~2~, if page ~5~ names two: <i class=l></i></p>
 <p><b>Door YES: line ~1~ leaning, [[push]] g. Line ~2~ flat, [[push70]] g,</b> learn that on the kitchen scale first. Fewer than [[few]] of ~10~ in line ~2~: the push is missing at the start, door HALF.</p>

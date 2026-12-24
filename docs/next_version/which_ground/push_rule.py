@@ -5,7 +5,7 @@ push = half way between own and 0.7, our GUESS for every helper. This number goe
 The halving is already IN the table. No program and no person halves it again. Why half way: push_needed.py, turned_decides.py (calculated from guesses, nobody has pulled).
 python push_rule.py prints the table and tests itself."""
 from fractions import Fraction as F
-GUESS, LIMIT = F("0.7"), F("1.3"); DS = ("1.0", "1.2", "1.4", "1.6", "1.8", "2.0", "2.4"); XS = ("0", "0.1", "0.2", "0.3", "0.4", "0.5")          # D on top, S minus D on the left
+GUESS, LIMIT = F("0.7"), F("1.3"); DS = ("1.0", "1.2", "1.4", "1.5", "1.6", "1.8", "2.0", "2.4"); XS = ("0", "0.1", "0.2", "0.3", "0.4", "0.5")          # D on top, S minus D on the left
 def own(x, d): return 4 * F(str(x)) / F(str(d))
 def push(x, d):
     """the number for the form, as text with one decimal, a five goes up"""

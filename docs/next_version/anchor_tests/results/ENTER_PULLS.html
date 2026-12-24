@@ -50,7 +50,7 @@ table{border-collapse:collapse;width:100%;font-size:16px;table-layout:fixed}td{o
 <p id="count"></p><div class="row"><button id="csv">Save the table</button><button id="csvup">Save the straight up table</button><button id="csvsand">Save the sand table</button><button id="copy">Copy the table</button><button id="load">Read a saved table</button></div><input type="file" id="file" accept=".csv,.txt,text/csv,text/plain" hidden>
 <textarea id="text" rows="6" readonly hidden aria-label="The table as text"></textarea>
 <details><summary>Paste numbers back in</summary><p class="small">Paste the text of "all results" from another phone or another day. Nothing that is here gets lost.</p><textarea id="paste" rows="4" aria-label="Saved text"></textarea><button id="readgo" type="button">Read this text in</button></details>
-<p class="small">Every pull stays in, also a bad one: call it stone or broke. Then do the whole round again with the next new round number: after round 6 comes 7, and the second morning starts one later.</p>
+<p class="small">Every pull stays in, also a bad one: call it stone or broke. Then do the whole round again with the next new round number: after round 6 comes 7, and the second morning starts one later. Page 8 of the thin folder is different: there the round "again" keeps its old number, and day two stays 7 to 12. Type the number that stands on your form.</p>
 <table><thead><tr><th>Round</th><th>Piece</th><th>kg</th><th>End</th><th></th></tr></thead><tbody id="list"></tbody></table>
 <h2>Details</h2><p class="small">The full report, word for word as from analyse.py:</p><pre id="rep" style="white-space:pre-wrap;font:15px/1.45 Arial,sans-serif"></pre>
 <button id="practice">Practise with invented numbers</button>
@@ -161,8 +161,8 @@ const T_MAIN = ["thick stick", "long screw", "middle stick"];
 function wholeRounds(pulls) {                                     // one ground, rounds 1 to 40 -> [whole, spoiled, gap]. Counted, not read off the highest number. See whole_rounds() in ../garden_analyse.py
   let Q = pulls.filter(p => T_MAIN.includes(p.piece)); const K = new Set(Q.map(p => p.piece)), main = K.has("long screw") && K.size > 1; Q = (main ? Q : pulls).filter(p => p.round <= STEP1); if (!Q.length) return [0, 0, 0];
   const R = new Map(); Q.forEach(p => { if (!R.has(p.round)) R.set(p.round, {}); const o = R.get(p.round); o[p.piece] = o[p.piece] || good(p); });
-  const kept = [...R.values()].filter(o => Object.values(o).every(Boolean)), need = Math.min(2, new Set(Q.map(p => p.piece)).size);
-  return [kept.filter(o => Object.keys(o).length >= need && (!main || "long screw" in o)).length, R.size - kept.length, Math.max(Math.min(...R.keys()) - 1, 0)];
+  const kept = [...R.values()].filter(o => Object.values(o).every(Boolean)), need = Math.min(2, new Set(Q.map(p => p.piece)).size), going = main ? [...R.keys()].sort((a, b) => a - b).slice(-4).flatMap(r => Object.keys(R.get(r))) : [];   // a stick seen in the last four rounds is still in the test
+  return [kept.filter(o => Object.keys(o).length >= need && (!main || "long screw" in o) && going.every(n => n in o)).length, R.size - kept.length, Math.max(Math.min(...R.keys()) - 1, 0)];
 }
 function roundsWords(whole, planned = PLANNED, ended = false, spoiled = 0, gap = 0) {
   if (whole >= planned) return ""; if (ended) return `Ended after ${whole} of ${planned}: no answer, ${whole} round${whole === 1 ? "" : "s"} kept.`;
@@ -382,6 +382,7 @@ function doubt(r) {                                               // allowed, bu
   if (!good(r) || r.way === "up") return ""; const v = late(r.piece) && r.ok.kg ? r.ok.kg : r.ok.first, stop = STOP[r.piece], o = parsed("level", editing).filter(p => p.soil === r.soil && p.piece === r.piece && good(p)).map(p => p.kg), q = P.pieces[ALL[r.piece]][SOILS[r.soil]];
   if (r.end === "out" && v > stop * 1.05) return `${v} kg is over the stop number ${stop} of this piece.`;
   if (r.end === "limit" && v < stop * .9) return `"limit" means you stopped at ${stop} kg, but you typed ${v}.`;
+  if (r.end === "limit") return "";                               // a real stop is far from the others, that is no slip of the finger
   if (o.length >= 2) { const m = median(o); if (m > 0 && v > 0 && (v > 2.5 * m || v < m / 2.5)) return `${v} kg is far from your other pulls of the ${r.piece} (middle ${f2(m)} kg).`; }
   else if (v > 0 && (v > 2.5 * q.high / G || v < q.low / G / 2.5)) return `${v} kg is far outside the prediction (${f2(q.low / G)} to ${f2(q.high / G)} kg).`;
   return "";

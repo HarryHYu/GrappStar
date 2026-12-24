@@ -1,6 +1,6 @@
 # The student writes: what now?
 
-[ANSWERS.md](ANSWERS.md) is for the assistant in the chat. At the top: how to answer (three short lines, one question, no verdict without the command), which command, the days. Then for every message we could think of: what it means, the one question to ask back, the next step with its paper, and what must not be said. **Read it whole once** (about 51 kB), then answer.
+[ANSWERS.md](ANSWERS.md) is for the assistant in the chat. At the top: how to answer (three short lines, one question, no verdict without the command), which command, the days. Then for every message we could think of: what it means, the one question to ask back, the next step with its paper, and what must not be said. **Read it whole once** (about 56 kB), then answer.
 
 ## Played with invented messages, 24 December 2026
 
@@ -34,5 +34,21 @@ After the repairs nearly all 280 are found, but that only shows the repair. **Ex
 | `rows.py` | the lines, each with the exact words of its papers. Change them here |
 | `make.py` | writes ANSWERS.md, stops when a paper, a file or a prediction line is gone or was replaced |
 | `cases.json`, `test_answers.py` | the 306 sentences and the tests |
+
+## The first real evening, played on 24 December 2026
+
+Five first messages, all invented, five fresh readers with only the repository. Nobody made a verdict or a number up.
+
+| Message | What the reader answered | Where it got lost | Repaired |
+|---|---|---|---|
+| "it went in lol" and page 4, 4 boxes full | read all right, no yes, named three missing lines and asked for the kilos | too much at once: three jobs and a question | one line next, the flat one; kilos only when the rest is full |
+| page 4, nearly black | no number, two new photos asked for | no rule for a photo that cannot be read at all | a rule |
+| only a film | saw one try past 2 cm that stops at the end, asked for the push and for page 4 | **no paper said a word about a film,** though two pages ask for it | a rule and a line |
+| "didn't work" | asked what: print, drill or something else | the program said winch, heat stroke, drill flat | a line, found word for word |
+| "do i really have to do this" | not today, less is fine, what is "this"? | no line, no day for 25 December | a line, and the day |
+
+All five began at the front page and found no word for the AI in the chat there. They opened 1 to 10 files before the right one. Now the front page names both papers in its first line.
+
+**Played once more after the repair,** two new fresh readers, other words: the photo with "yooo it went in" got one next step (the flat line, three tries, new photo), no yes, no wrong number. "nah didnt go", "is all this even needed" and "filmed it" got short right answers. One file before the right one. But the program was wrong for two of these three: now it knows messages that hold no thing at all. That last repair was tried with eleven short sentences, not played again.
 
 Our own judgement, not from a paper: the question to ask back, and the order of the lines.

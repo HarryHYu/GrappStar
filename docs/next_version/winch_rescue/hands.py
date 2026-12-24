@@ -31,8 +31,8 @@ if __name__ == "__main__":
     print("  " + ", ".join(f"{n} turns {5 * math.exp(-0.10 * 2 * math.pi * n):.1f} kg ({5 * math.exp(-0.15 * 2 * math.pi * n):.1f} to {5 * math.exp(-0.08 * 2 * math.pi * n):.1f})" for n in (0, 1, 3, 5)))
     print(f"  one turn on the empty drum is {2 * math.pi * 20.5 / 10:.0f} cm")
     print("\nPLAY LEFT A SIDE, mm (drawn / printer off by 0.2 / by 0.3)")
-    for n, f in (("shaft in the two walls", .25), ("drum on the shaft", .25), ("round bearing plate in the big wall", .20), ("collar's thread, sides / top", .30), ("short crank on the shaft, OLD", .20), ("short crank on the shaft, NEW", .35), ("cart: axle in the deck's ears", .15), ("cart: wheel on its axle", .35), ("cart: locking pin", .35)):
-        print(f"  {n:<40} {f:.2f} / {f - .2:5.2f} / {f - .3:5.2f}" + ("   sticks already at 0.2" if f - .2 < .03 else "   sticks at 0.3" if f - .3 < .03 else ""))
+    for n, f in (("shaft in the two walls", .25), ("drum on the shaft", .30), ("round bearing plate in the big wall", .20), ("collar's thread, sides / top", .30), ("long crank on the winch's shaft", .30), ("long crank on the launcher's end or its extension", .20), ("short crank on the winch's shaft (was 0.30)", .35), ("cart: axle in the deck's ears", .15), ("cart: wheel on its axle", .35), ("cart: locking pin", .35)):
+        print(f"  {n:<48} {f:.2f} / {f - .2:5.2f} / {f - .3:5.2f}" + ("   sticks already at 0.2" if f - .2 < .03 else "   sticks at 0.3" if f - .3 < .03 else ""))
     print("\nFALLS FROM A TABLE, 75 cm, on stone")
     W, L = math.pi * 17 ** 3 / 32 * (1 - (7 / 17) ** 4), 36.0
     Fh = X * W / L

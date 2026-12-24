@@ -12,7 +12,7 @@ import test_same_numbers as same
 
 N = "docs/next_version/"
 SHORT, WAY, PRINT, GARDEN = "docs/report/short/SHORT_REPORT.pdf", N + "which_way/WHICH_WAY.pdf", N + "faster_print/PRINT_THESE_NEXT.pdf", N + "anchor_tests/GARDEN_PULL_TEST.pdf"
-SAND, SCREW, SCOOP = N + "which_ground/SAND_DAY.md", N + "set_before/TEST_SHEET.pdf", N + "one_scoop/ONE_SCOOP.md"
+SAND, SCREW, SCOOP, HOUR = N + "which_ground/SAND_DAY.md", N + "set_before/TEST_SHEET.pdf", N + "one_scoop/ONE_SCOOP.md", N + "set_before/machine/FIRST_HOUR.pdf"
 X = r"(\d+(?:\.\d+)?)"
 
 # what, the number, how far a rounded one may be off, who says it (one group of the pattern is one number)
@@ -32,7 +32,9 @@ SHARED = [
     ("door: the small screw holds, kg", (2.5,), 0, [(SHORT, rf"screw does not hold {X} kilograms"), (WAY, rf"2 of 3 hold {X} kg"), (SCREW, rf"2 of 3 hold {X} kg: passed"), (SCREW, rf"all 3 must hold {X} kg")]),
     ("push on the screw like a rover of 3 kg, kg", (.9,), 0, [(SHORT, rf"robot can, {X} kilograms"), (WAY, rf"rover, {X} for 3 kg")]),
     ("guess, depth of the small screw, cm", (2, 4), 0, [(SHORT, rf"gets it only {X} to {X} centimetres deep"), (SHORT, rf"How deep\? {X} to {X} cm"), (WAY, rf"We guess {X} to {X} cm")]),
-    ("print of the small screw, g", (33,), 0, [(WAY, rf"Print 1\.2 h, {X} g"), (PRINT, rf"Two ground screws and a handle .{{0,40}}? minutes, {X} g|ground screws and a handle Only if the chat asks for it \d+ minutes, {X} g"), (SCREW, rf"by_hand_PLA\.3mf \(1\.2 hours, {X} g")]),
+    ("print of the screws of the test sheet, g", (33,), 0, [(WAY, rf"Print 1\.2 h, {X} g"), (SCREW, rf"by_hand_PLA\.3mf \(1\.2 hours, {X} g")]),
+    ("print of the screw of the first hour, minutes, g", (46, 21), 0, [(PRINT, rf"One small screw and a key .{{0,60}}? {X} minutes, {X} g"), (HOUR, rf"plate_PLA\.3mf, {X} minutes, {X} g")]),
+    ("push in the first hour, g, like a rover of kg", (900, 3), 0, [(HOUR, rf"until it shows {X} g\. That is all a {X} kg rover can give")]),
     ("print of the garden pieces, g", (205,), 0, [(PRINT, rf"5\.6 hours, {X} g"), (GARDEN, rf"about 5\.7 hours and {X} g")]),
     ("print of the garden pieces, hours", (5.65,), .1, [(PRINT, rf"about {X} hours, 205 g"), (GARDEN, rf"about {X} hours and 205 g")]),
 ]

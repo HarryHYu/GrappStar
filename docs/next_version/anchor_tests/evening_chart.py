@@ -20,7 +20,7 @@ def panel(ax, pieces, rounds, P):
 def main():
     P = json.load(open(H + "/prediction.json")); fig = plt.figure(figsize=(11.69, 8.27)); T = lambda x, y, t, **k: fig.text(x, y, t, **{"va": "top", "fontsize": 9.6, "linespacing": 1.28, **k})
     T(.03, .975, "What the garden day will show", fontsize=18, fontweight="bold")
-    T(.03, .932, "One pencil dot for every pull: over its round, as high as its kilos. Stopped at the limit? Draw a small arrow up at the dashed line. Stone or broke: no dot.")
+    T(.03, .932, "First somebody without the form reads the films. Then one pencil dot for every pull that counts: over its round, at its kilos. Stopped at the limit: a small arrow up.")
     T(.03, .908, "Grey = our guess for settled soil, made before any pull: line = best guess, field = likely range. Calculated, nobody has pulled one yet.")
     T(.745, .975, "Date: ______________  Soil: ______________", fontsize=9.6)
     a, b = fig.add_axes([.02, .325, .555, .555]), fig.add_axes([.595, .325, .39, .555]); panel(a, MAIN, range(1, 13), P); panel(b, LATER, range(16, 21), P)
@@ -33,10 +33,10 @@ def main():
     for t in ("Long screw higher than the THICK stick in ____ of ____ rounds", "Long screw higher than the MIDDLE stick in ____ of ____ rounds", "Thick stick higher than the MIDDLE stick in ____ of ____ rounds"): T(.05, y, t, fontsize=10.5); y -= .034
     T(.03, .07, "Clearly higher: 6 of 6 rounds after day one, 10 or more of 12 after day two. Clearly lower: 0 of 6, or 2 or fewer\nof 12. Luck alone does that in about 1 of 30 tests. Both stopped at the limit: leave this round out.")
     T(.60, .305, "What it means", fontsize=12.5, fontweight="bold")
-    T(.60, .275, "Clearly higher than the middle stick: the thread counts.\nClearly lower than the thick stick: the thread does not count fully.\nNothing clear: write “not decided”, never “the same”. This is the most\nlikely end: we expect thick and middle stick only 20 % apart.")
-    T(.60, .178, "Not settled soil? Draw our best guess in yourself (kg):", fontweight="bold")
+    T(.60, .275, "Clearly higher than the middle stick: a screw, turned in, holds more than\na stick as thick as its core, hammered in. Lower than the thick stick: less\nthan a stick of its full width.\nNothing clear: write “not decided”, never “the same”. The most\nlikely end: we expect thick and middle stick only 20 % apart.")
+    T(.60, .174, "Not settled soil? Draw our best guess in yourself (kg):", fontweight="bold")
     N = [("", *[o[0] for o in OTHER])] + [(n, *[f"{P['pieces'][k][s]['best'] / G:.1f}" if P['pieces'][k][s]['best'] / G < 9.95 else f"{P['pieces'][k][s]['best'] / G:.0f}" for _, s in OTHER]) for n, k, _ in (*MAIN, *LATER[1:])]
     for i, r in enumerate(N):
-        for j, c in enumerate(r): T(.60 + (0 if j == 0 else .035 + .073 * j), .142 - .0172 * i, c, va="baseline", fontsize=8.8, fontweight="bold" if i == 0 else "normal")
+        for j, c in enumerate(r): T(.60 + (0 if j == 0 else .035 + .073 * j), .138 - .0168 * i, c, va="baseline", fontsize=8.8, fontweight="bold" if i == 0 else "normal")
     fig.savefig(H + "/EVENING_CHART.pdf", metadata={"CreationDate": None, "Title": "What the garden day will show"}); plt.close(fig)
 if __name__ == "__main__": main(); print("EVENING_CHART.pdf")

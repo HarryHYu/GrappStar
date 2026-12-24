@@ -24,9 +24,25 @@ Found while writing `fix_it.html`. On each of these the page says so and ends wi
 | Dart stuck in the ground (`g_dig`) | "dig it out" | how, without hurting drills and arms |
 | Rope caught on a stone or root (`gr2`) | never cut a tight rope | the rest |
 | Hard dry ground (`gb3n`) | no value, the drills do not bite | nothing for this version |
-| Launcher: nothing flew a second time, motor works, rope soft (`ld_shoot`) | sheet: go on with step 5, the hand crank | whether the rope has to be felt again before that. The page stops there and asks |
 | Slope of more than 20 degrees (`gu2n`) | with program 4.8 up to 15 degrees works in the simulation, steeper the dart slides or rolls away | nothing for this version |
 | Soft nose never clicks (`mn1`) | letter F of the fit test | a repair |
+
+## Small tests: no answer yet, and who could give it
+
+| Fault | What our papers say | What is missing | Owner (paper) |
+|---|---|---|---|
+| Thread of the drill full of soil (`sd_cl`) | take out and clean, 0.7 minutes | does a try count when the thread was full, clean between tries? | `drill_bite/BITE_TEST.md` |
+| Drill skates away (`sd4y`) | yes, no, or only the mm | is "skated" written as 0 or as its own word? | `drill_bite/BITE_TEST.md` |
+| Screw turns on the spot in soft ground (`sp_t4`) | turn clockwise, never back | why, and what to do. The words "the piece turns with the driver" stand in no paper | `anchor_tests/GARDEN_PULL_TEST.md` |
+| Cord slips off the piece (`sp_cord`) | the wheel sheet: something went wrong, whole round again | the same sentence on the garden sheet, and a fifth word beside out, limit, stone, broke | `anchor_tests/GARDEN_PULL_TEST.md`, `test_days/GARDEN_DAY.md` |
+| Two people read two numbers (`sp_two`) | somebody who did not watch reads the film | which number counts, and from what difference on a third person reads | `docs/report/paper/ONE_MORNING.md` |
+| Rain in the middle of a round (`sp_rain`) | stop the day, it is a new soil | may another day go on with the same form and round numbers? | `docs/report/paper/ONE_MORNING.md` |
+| Salt cakes (`st_salt`) | stir down to the bottom; damp air | how to dry salt | `table_test/TABLE_TEST.md` |
+| Small cart in the salt tips or stands crooked (`st_carty`) | nothing about tipping | what to change, and does the pull count | `wheel_test/WHEEL_TEST.md` |
+| Locking pin does not hold (`ss_l2n`) | "a locked wheel wiggles a little" | what a broken or worn pin looks like, a spare | `test_cart/BUILD_SHEET.md` |
+| Luggage scale ends before 15 kg (`ss_max`) | stop numbers only | how far our scale goes | `test_days/SAND_DAY_PLAN.md` |
+| Rim (brim) sticks very hard (`sr_brim`) | "cut off the brim" | how, with which tool, without a cut in the hand | `faster_print/PRINT_THESE_NEXT.pdf` |
+| First layer of plain PLA (`sr_lay2`) | bad signs only for the black plastic | the same list for PLA, plate temperature | `faster_print` |
 
 ## Places where our papers contradict each other or the program
 

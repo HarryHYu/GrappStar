@@ -47,10 +47,10 @@ Only the black marks are measured, by other people. The white ones are our guess
 <!-- DECIDE (cart): the chart shows guesses. Where do your cart numbers lie against them, and will you add them as marks of their own? -->
 ![Needed: our test cart of 5 kilograms, sunk to its axles in level dry sand. Black marks: measured by others. White marks: our own guesses and sums, never tested. The bars show how far each number may be off. The light scoop here is not the heavier one of the table below.](fig_short.png "full")
 
-- In 2025 a university team working with the space agency NASA threw a small plough from a robot. In dry beach sand it held **75 N** on average (58 to 90). Our sums give our dart far less.
-- A plain tent stake of 14 grams, set by hand, held **108 N** in sandy soil and 243 N in firmer garden soil (one web article, means of 6 pulls). By our sums nothing we have drawn holds that much. But a person must push it in.
-- We put our guesses for sticks and screws beside 96 pulls that others measured. In dry sand and settled soil ours lie inside theirs; in lawn and damp sand they do not. Why: how well does the soil stick to itself?
-- Others measured that a wheel which is locked and dragged through dry sand needs 0.84 to 0.97 of its weight as pull. Two other laboratories found 0.5 to 0.8. Sunk in, we guess all of it or more.
+- In 2025 a university team working with NASA built a robot that throws a small plough [R1]. Dragged, not thrown, it held **75 N** on average (58 to 90) in dry sand. Our sums give our dart less.
+- A plain tent stake of 14 grams, set by hand, held **108 N** in sandy soil and 243 N in firmer garden soil (one article, means of 6 pulls [R28]). By our sums nothing we have drawn holds that much. But a person must push it in.
+- We put our guesses for sticks and screws beside 96 pulls that others measured. In dry sand and settled soil ours lie inside theirs; in lawn and damp sand they do not. Why: how well does soil stick to itself?
+- Others measured that a wheel which is locked and dragged through dry sand needs 0.84 to 0.97 of its weight as pull [R26]. Two others: 0.5 to 0.8 [R29, R30]. Sunk in, we guess all of it or more.
 
 <!-- DECIDE (cart): you have now measured turned wheels on a dug-in cart, with a helper and not a motor. What does "May" become? -->
 The last number changed our view. By our sums a robot whose wheels are locked is very hard to free with anything we have drawn. If the wheels roll freely, it may need a bit more than half as much, and if something turns them slowly while the rope pulls, about a third. **May**, because we found nobody who measured it on a robot that is dug in.
@@ -95,4 +95,4 @@ Our ranges, in kilograms: stick 1.5 to 11; cart locked 4 to 11.5, free 1.3 to 5.
 
 @@STUDENT What did the tests show, and what will I do next? (after January; with photos)
 
-*A student set the goals, decided, printed and built. An AI tool (Claude) made most drawings, sums and this text; the student must check it. Sources and nine more mistakes: long report.*
+*A student set the goals, decided, printed and built. An AI tool (Claude) made most drawings, sums and this text; the student must check it. Sources (R1 to R30) and nine more mistakes: long report.*

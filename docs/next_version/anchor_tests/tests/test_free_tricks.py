@@ -37,4 +37,4 @@ def test_program_gives_the_file():
     assert float(F.np.percentile(o, 10)) == pytest.approx(x["one"]) and float(F.np.percentile(t, 10)) == pytest.approx(x["two"])
 
 
-def test_plain_page(): assert "\u2014" not in T and "Not in rounds 1 to 12" in T and "We have pulled nothing yet" in T and all(os.path.exists(os.path.join(H, p)) for p in re.findall(r"\]\(([^)h][^)]*)\)", T))
+def test_plain_page(): assert "\u2014" not in T and "Not in rounds 1 to 12" in T and "We have pulled nothing yet" in T and not [p for p in re.findall(r"\]\(([^)h][^)]*)\)", T) if not os.path.exists(os.path.join(H, p)) and not ("docs/media/" in p and not os.path.isdir(os.path.join(H, "../../media")))]          # GitHub's own test copy comes without the pictures

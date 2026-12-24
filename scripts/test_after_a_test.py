@@ -215,6 +215,11 @@ def test_turned_is_the_round_locked_comes_first_and_last_free_is_extra(root, tmp
     s = look(tmp_path, shore().replace("cart locked,5.3,", "cart locked,1.6,")); assert "stays open" in s and "NOT READY" not in s, s                    # a low locked pull is a result
     s = look(tmp_path, shore(skip=((1, "cart locked"), (6, "cart locked")))); assert "stays open" in s and "No locked pull" in s, s
     c, t = go(root, give(tmp_path, "a.csv", shore(4, top=end)), "--day", "2027-01-02"); r = open(root + "/docs/report/predictions/RESULT.md").read(); assert c == 0 and re.search(r"\| SAND-turned \| 0.7 to 4.2 kg \| [\d.]+ \| 4 \| right", r), r
+def test_a_trench_of_dry_sand_counts_and_says_what_is_under_it(tmp_path):
+    D = "dry and loose down to cm"; S_ = "12 cm of dry sand over damp sand, not in deep dry sand"
+    s = look(tmp_path, shore(**{D: "12"})); assert "less than half: the door" in s and s.count(S_) >= 2 and "NOT READY" not in s, s
+    s = look(tmp_path, shore(**{D: "9"})); assert "No answer for dry sand" in s and "one trench of dry sand, 12 cm deep" in s and "stays open" not in s, s
+    assert "over damp sand" not in look(tmp_path, shore())
 def test_the_wooden_stick_is_compared_with_our_guess(root, tmp_path):
     K = "plain stick 20 cm deep, kg"; M_ = lambda: open(root + "/docs/report/predictions/measured.csv").read(); before = own(root)
     c, o = go(root, give(tmp_path, "a.csv", shore(**{K: "2,6"})), "--day", "2027-01-02"); r = open(root + "/docs/report/predictions/RESULT.md").read(); assert c == 0 and "The wooden stick, one pull: we said 2.4 (1.1 to 6.6) kg, you measured 2.6. That fits." in o and "SAND-stick,2.6,1," in M_() and "| SAND-stick | 1.1 to 6.6 kg | 2.6 | 1 | right" in r, o

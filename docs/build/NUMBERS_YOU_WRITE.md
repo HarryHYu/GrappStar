@@ -32,7 +32,7 @@ Made by `docs/next_version/anchor_tests/number_limits.py` out of `limits.json`. 
 | Nail or rod: kg at the rings 30, 60 and 100 mm, ten spots. Not in the plan any more | sheet How_hard_is_the_ground | 0 to 4.5 kg, then 4.5+ | goes by photo into the chat |
 | Scale and board together | thin page 6 | some hundred g | 2.5 is kg |
 | Dry run D and S | thin page 11 | D 1.0 to 2.4 kg, S 0 to 1.0 more than D | S smaller than D: measure again |
-| Cart and load, wheels, dry down to | thin page 12 | about 5 kg, about 10 cm, 18 cm or more | written above the table |
+| Cart and load, wheels, dry down to | thin page 12 | about 5 kg, about 10 cm, 12 cm or more (one trench of dry sand) | written above the table |
 | Ten drops: Y or N | thin page 9 | no number | 8 Y in one line and it is over |
 
 **Rounds.** Twelve lines are not twelve rounds. A round counts when nothing in it broke or hit a stone. 12 rounds of which two are void are 10: "10 of 12 rounds, go on". Do the void ones again, with new numbers.

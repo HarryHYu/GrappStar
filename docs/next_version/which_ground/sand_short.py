@@ -79,6 +79,7 @@ def plan(there):
 def few(n):
     """over 1 in so many rounds or fewer = a no. Half of four rounds would be a wrong no too often"""
     return 1 if n == 4 else 2
+DRY = {"cart": 10, "scoop": 18}            # cm of dry sand. The page asks for a trench of 12 (how_deep.py), under 10 the morning is done again. The scoop needs 18
 CART4 = 4                                       # so many whole rounds of the cart count when the morning ended before the sixth: four_rounds.py
 def says(v, yes, need, least=5):
     if len(v) < least: return f"only {len(v)} complete rounds, no verdict"

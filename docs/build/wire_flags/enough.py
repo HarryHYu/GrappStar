@@ -68,7 +68,7 @@ def page():
     return f"""<h1>Is there enough wire?</h1>
 <p>Lay your wire beside a tape measure. Not all jobs come at once: wire of evenings C and D can be used again later. Dart: the new body.</p>
 {rows(*table())}
-<p><b>Evening D: cut D-8 (green) first, one piece of 3.76 m, exactly 28 AWG, no scrap:</b> its resistance measures the current. Launcher: the lead from the battery is made already, you make only the two wires from driver to big motor. The colour of each number stands on its flag, look there first.</p>
+<p><b>Evening D: measure the 28 AWG first. 4.8 m or more: cut D-8 (green) first, one piece of 3.76 m, exactly 28 AWG, no scrap.</b> Less: its sheet says how. Its resistance measures the current. Launcher: the lead from the battery is made already, you make only the two wires from driver to big motor. The colour of each number stands on its flag, look there first.</p>
 <h2>How thick, and why. A smaller number is a thicker wire</h2>
 {rows(*turns)}
 <p><b>Kitchen test, no battery:</b> bare 15 cm of a leftover, twist it, wind it 10 times round a nail of 2 mm or thinner, turns side by side, and measure the 10 turns with a ruler. The table says how long they are, about. 20 AWG: {10 * BUNDLE(20):.0f} mm, 18: {10 * BUNDLE(18):.0f}, 16: {10 * BUNDLE(16):.0f}. Between two numbers: count it as the thinner wire. Or a wire stripper: the notch that takes the skin and no copper has the number.</p>

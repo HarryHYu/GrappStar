@@ -29,7 +29,7 @@ const { chromium } = require('playwright'), path = require('path'), W = +process
     document.getElementById('first').click(); return { bad, press, pages, pics };
   });
   // it remembers where you were: press four times, close, open again
-  const e = r.bad, tap = s => p.click(s); await tap('#m [data-e="2"]'); await tap('#m [data-e="0"]'); await tap('#m [data-e="0"]'); await tap('#m [data-e="n"]'); const was = await p.getAttribute('#m', 'data-page'); const q = await c.newPage(); await q.goto(U);
+  const e = r.bad, tap = s => p.click(s); for (const g of ['m_dart', 'm_elec', 'dk1']) await tap(`#m [data-e="${await p.evaluate(g => JSON.parse(document.getElementById('tree').textContent).nodes[document.getElementById('m').dataset.page].items.findIndex(x => x.go == g), g)}"]`); await tap('#m [data-e="n"]'); const was = await p.getAttribute('#m', 'data-page'); const q = await c.newPage(); await q.goto(U);
   if (await q.getAttribute('#m', 'data-page') != was) e.push('does not remember the place'); await q.click('#back'); if (await q.getAttribute('#m', 'data-page') != 'dk1') e.push('does not remember the way'); 
   await q.evaluate(() => localStorage.setItem('fix_it_1', '[["home",""],["gone",""]]')); await q.goto('about:blank'); await q.goto(U); if (await q.getAttribute('#m', 'data-page') != 'home') e.push('an old place that is gone breaks the page');
   await q.click('#m [data-e="1"]'); await q.click('#m [data-e="0"]'); await q.click('.fig'); if (!(await q.isVisible('#zoom img'))) e.push('zoom'); await q.click('#zx'); if (await q.isVisible('#zoom')) e.push('zoom does not close');

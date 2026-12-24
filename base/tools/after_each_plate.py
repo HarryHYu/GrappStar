@@ -657,9 +657,9 @@ TEXT = dict(
 )
 
 # what the overview says about each plate: (when, after it you can try)
-TRY = dict(p1=("1st night", "**The winch**, turned by hand. And every size of gap in the launcher: this plate is the test for all others"), soft=("1st day", "**The complete winch**, all its tests, also with the 2 litre bottle"),
-           p6=("2nd night", "**The brake** and the crank as a ratchet, in your hand"), p4=("2nd day", "**Both gears turn** on their plate, one way only"), p3=("3rd night", "The closed gearbox, held together by hand"),
-           p7=("4th night", "The gearbox stands by itself and **pulls the sled**"), p5=("5th night", "**The whole launcher** draws and lets go, no springs"), p2=("6th night", "The same on its deck. Sheet 1 is done, except the springs"),
+TRY = dict(p1=("1st day", "**The winch**, turned by hand. And every size of gap in the launcher: this plate is the test for all others"), soft=("2nd day", "**The complete winch**, all its tests, also with the 2 litre bottle"),
+           p6=("2nd day", "**The brake** and the crank as a ratchet, in your hand"), p4=("3rd day", "**Both gears turn** on their plate, one way only"), p3=("3rd day", "The closed gearbox, held together by hand"),
+           p7=("4th day", "The gearbox stands by itself and **pulls the sled**"), p5=("5th day", "**The whole launcher** draws and lets go, no springs"), p2=("6th day", "The same on its deck. Sheet 1 is done, except the springs"),
            m2=("", "Gear stand on the deck, one contact lever"), m4=("", "Two gears turn the winch"), m1=("", "Three gears in a row, motor plate on the deck"), m3=("", "**All gears by hand**, Test 1 of sheet 2"))
 
 
@@ -697,14 +697,14 @@ def markdown(pic):
     md = [f"# {TITLE}", "",
           "One page for every plate of the launcher: what to clean, what to try by hand, what you can already build with it, and when to stop. So a hole that is too tight shows up after the first plate and not after three days of printing. Nothing here needs to be bought.", "",
           "**Print the plates in this order, not in the order of the numbers in their names.** "
-          f"By the numbers you would print {by_number:.0f} hours before the first gear can turn. In this order it is {hours(keys[:3]):.0f}, and the winch works after the first night. The big deck tile, large and simple, comes last. Do not rename the files.", "",
+          f"By the numbers you would print {by_number:.0f} hours before the first gear can turn. In this order it is {hours(keys[:3]):.0f}, and the winch works after the first day. The big deck tile, large and simple, comes last. Do not rename the files.", "",
           "| Done | Order | Plate | When | Time | Weight | After it you can try |", "|---|---|---|---|---|---|---|"]
     for k in keys:
         md.append(f"| □ | **{nr[k]}** | {short(k)} | {TRY[k][0] or 'later'} | {_hm(r[k]['time_h'])} | {r[k]['grams']:.0f} g | {TRY[k][1]} |")
     strip = [("p1", "after plate 1"), ("p6", "after plate 3"), ("p4", "after plate 4"), ("p7", "after plate 6"), ("p5", "after plate 7")]
     assert all(q.endswith(f" {nr[k]}") for k, q in strip)
     md += ["", "| " + " | ".join(f"![]({pic('small', k)} \"32 mm\")" for k, _ in strip) + " |", "|" + "---|" * len(strip), "| " + " | ".join(q for _, q in strip) + " |"]
-    md += ["", f"Plates 1 to 8 are the launcher by hand crank: {hours(hand):.0f} hours of printing. One long plate each night and a short one by day make about a week, with the evenings free for the tests. Plates 9 to 12 are the motor side, {hours(motor):.0f} hours more. They can wait until the launcher works by hand.", "",
+    md += ["", f"Plates 1 to 8 are the launcher by hand crank: {hours(hand):.0f} hours of printing. Started at 7 in the morning they take 6 days, and no plate prints while everybody sleeps. Plates 9 to 12 are the motor side, {hours(motor):.0f} hours more. They can wait until the launcher works by hand.", "",
            "**Three rules**", "",
            "1. The next plate starts only when all checks of the last one are ticked.",
            "2. A check fails and cleaning does not help: stop, take a photo of the two parts with a ruler beside them, send it in the chat, and do not print on. Every gap is one number in the drawing. Changing it and sending new files is quick, filing for a week is not.",

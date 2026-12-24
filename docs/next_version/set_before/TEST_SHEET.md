@@ -10,7 +10,7 @@
 
 **You need:** luggage scale, kitchen scale, ruler, cord, 9 screws M3 x 8. For part 2 also: the board of evening D with the spare drill motor (`firmware/set_before/EVENING_D.pdf`, finished and tried: 8.0 V, fuse, stops by itself), a second person for its button, 2 brass inserts, a 1.5 litre bottle, a 1 kg stone. How it goes together: `KIT.md`.
 
-**Safety:** glasses on. Ask first: no cable or pipe under that spot. Keep fingers and hair away from the turning screw. **An adult is there when the motor runs. Plug out before a hand goes to the screw.** **Pull with 5 kg at most, with the long point 3 kg: the plastic can snap.** Nobody in line with the pull.
+**Safety:** glasses on. No cable, no pipe: An adult has opened byda.com.au and shows the spot, 1 m away from any likely line. 6 to 10 in the morning or after 4, hat, water. Keep fingers and hair away from the turning screw. **An adult is there when the motor runs. Plug out before a hand goes to the screw.** **Pull with 5 kg at most, with the long point 3 kg: the plastic can snap.** Nobody in line with the pull.
 
 **Part 1, by hand, 30 minutes, settled garden soil (not dug, no thick grass).** **Press only as hard as your own rover can: 0.6 kg for a 2 kg rover, 0.9 kg for 3 kg, 1.5 kg for 5 kg.** Learn on the kitchen scale how that feels. Handle on, press, turn **right** until it goes no deeper, 13 turns at most. **Write how deep it is.** **Pull the screw at the depth it reached,** as in steps 3 and 4. 3 screws, new spot each time.
 
@@ -20,7 +20,7 @@
 
 **Part 2, with the motor, 10 screws, new spot each time, 50 cm apart.**
 
-1. Slide on level ground, stone on the foot. Screw into the coupler, tighten its screw. Lower it until the point stands on the ground. Bottle on the tray, only so full that bottle and slide press like your rover: 0.5 litres of water for 2 kg, 0.8 for 3 kg, 1.4 for 5 kg. **Keep one hand loosely round the bottle, it tips easily.**
+1. Slide on level ground, stone on the foot. Screw into the coupler, tighten its screw. Lower it until the point stands on the ground. Bottle on the tray, only so full that bottle and slide press like your rover: 0.5 litres of water for 2 kg, 0.8 for 3 kg, 1.4 for 5 kg. **Keep one hand loosely round the bottle, it tips easily. It tips? Button off first, let it fall.**
 2. The second person presses *table, no counter* and holds *right*. **It stops by itself at 0.19 A. Let go earlier when the screw only digs a hole.** Battery out. Take out the coupler's lower screw, lift the slide away.
 3. **Write how deep it is, even if that is only 2 cm:** 10 cm minus the gap under the rim. All the way in: eye over the head, handle on top and screwed tight, so that the eye cannot slip off. **Not all the way: no eye. Tie a cord round the screw right at the ground,** else the pull levers it out.
 4. Hook the scale in. Pull level, slowly. Write the highest kg. At the limit stop and write "5+" (long point "3+").

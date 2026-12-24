@@ -282,9 +282,10 @@ def guess(P, want):
         if not q or q["value"] is None: continue
         lo, hi = float(q["low"]), float(q["high"]); t = q["unit"] == "times"; u = " times as much" if t else " " + q["unit"]; nr = lambda x: (f"{x:.2f}" if t else _nr(x)); best = f"{nr(float(q['best']))} ({nr(lo)} to {nr(hi)})" if lo != hi else nr(lo); o.append(f"{w}: we said {best}{u}, you measured {nr(q['value'])}" + (" in the middle round" if t else "") + ". " + {"inside": "That fits.", "too few tries": "Too few tries to judge us.", "stopped too early to say": "You stopped at the limit, so nobody can say."}.get(q["word"], "Our guess was wrong."))
     return " ".join(o) or "We had written down no guess for this."
-def auto_guesses(P, S5):
+GUESSED = {"Ribs on the wheels": (("RIBS-smooth", "Smooth wheels"), ("RIBS-ring", "With ribs"), ("RIBS-pairs", "Pairs won by the ribs")), "Does the small scoop bite": (("DIGIN-SCOOP-30cm-2", "Dropped from 30 cm"), ("DIGIN-SCOOP-1m-2", "Dropped from 1 m"))}
+def auto_guesses(P, S5, more=()):
     """the first hour typed on the phone or on paper: its values for the list of guesses, which cannot read them itself"""
-    g = lambda p, h: [r for r in S5 if r["press_g"] == p and r["hole"] == h][:3]; o = {}
+    g = lambda p, h: [r for r in S5 if r["press_g"] == p and r["hole"] == h][:3]; o = dict(more)
     for i, (p, h) in dict(zip(("600", "900", "1500", "hole"), ((600, False), (900, False), (1500, False), (900, True)))).items():
         v = g(p, h)
         if v and all(r["depth_cm"] is not None for r in v): o[f"FIRSTHOUR-{i}-depth"] = (st.median(r["depth_cm"] for r in v), len(v))
@@ -312,7 +313,7 @@ def facts(P, day):
     """[one dictionary for each test that has numbers]"""
     o, tmp = [], tempfile.mkdtemp(); known = json.load(open(P.days)) if os.path.exists(P.days) else {}; when = lambda k: nice(known.get(k, day)); paper = {n: os.path.join(P.raw, n + ".csv") for n in M.HEADS}; got = {n: M.table(open(f, encoding="utf-8").read()) for n, f in paper.items() if os.path.exists(f)}
     R, rows, notes, _ = T.analyse(P.kit) if os.path.isdir(P.kit) else ({}, {}, [], 0); use = lambda k: [r for r in rows.get(k, []) if r.get("left_out") != "yes"]; lost = lambda k: len(rows.get(k, [])) - len(use(k)); bad = lambda k: [re.sub(r"^\w\d \([^)]*, line (\d+)\)", r"Try \1", n) for n in notes if n.startswith(k + " ") and "NOT USED" in n]
-    S5 = [dict(press_g=round(r["press_kg"] * 1000), hole=r["hole"] == "yes", depth_cm=r["depth_cm"], turning_g=r.get("turning_g"), line=r["line"], key=r["key"], peak_kg=T.right_kg(R["T0"], r["peak_kg"])) for r in sorted(use("S5"), key=lambda r: (r["soil_no"], r.get("nr", 0)))]; hour_paper = got.get("first_hour", (0, [], []))[1]; auto_guesses(P, S5 or hour_paper)
+    S5 = [dict(press_g=round(r["press_kg"] * 1000), hole=r["hole"] == "yes", depth_cm=r["depth_cm"], turning_g=r.get("turning_g"), line=r["line"], key=r["key"], peak_kg=T.right_kg(R["T0"], r["peak_kg"])) for r in sorted(use("S5"), key=lambda r: (r["soil_no"], r.get("nr", 0)))]; hour_paper = got.get("first_hour", (0, [], []))[1]; auto_guesses(P, S5 or hour_paper, M.kit_guesses(R))
     drill = got.get("drill", (0, [], []))[1]
     if use("S2") or drill or bad("S2"):
         A = [dict(r, way=r.get("turned", "right")) for r in use("S2")] + drill; Q = M.bite(A, T); s = Q["sentence"]; plan = next((p for p in ("YES", "HALF", "NO") if f"Plan {p}" in s), None)
@@ -346,7 +347,7 @@ def facts(P, day):
         if os.path.exists(f) and n not in ("drill", "first_hour"): rest += M.from_paper(open(f, encoding="utf-8").read(), T)
     for n in OWN:
         if os.path.exists(os.path.join(P.raw, n + ".csv")): rest.append(own_test(n, open(os.path.join(P.raw, n + ".csv"), encoding="utf-8").read()))
-    for q in rest: o.append(dict(key="other", title=q["test"], day=days_of([r for k in ("S1", "S3", "S4", "S6", "S7") for r in use(k)]) or when("other"), n="the numbers of this test", lost=0, bad=[], out=re.sub(r': (\w+): "" is not a number', r": the box \1 is empty", " ".join(q["notes"][:2])) or "The numbers stand in the file.", means=q["sentence"], guess=(), next=(f"No result yet. Finish it, then give me the longer table. The rule after that stands in {q['rules'][0].split(':')[0]}." if re.search(r"rounds are complete|are done: |Not finished|Not decided:", q["sentence"]) else "What the sheet says after this result. Its rule: " + q["rules"][0]), rules=q["rules"], open=False))
+    for q in rest: o.append(dict(key="other", title=q["test"], day=days_of([r for k in ("S1", "S3", "S4", "S6", "S7", "S8", "S9") for r in use(k)]) or when("other"), n="the numbers of this test", lost=0, bad=[], out=re.sub(r': (\w+): "" is not a number', r": the box \1 is empty", " ".join(q["notes"][:2])) or "The numbers stand in the file.", means=q["sentence"], guess=next((g for n, g in GUESSED.items() if q["test"].startswith(n)), ()), next=(f"No result yet. Finish it, then give me the longer table. The rule after that stands in {q['rules'][0].split(':')[0]}." if re.search(r"rounds are complete|are done: |Not finished|Not decided:", q["sentence"]) else "What the sheet says after this result. Its rule: " + q["rules"][0]), rules=q["rules"], open=False))
     for k in sorted(k for k in rows if k[0] == "T" and use(k)): o.append(dict(key="other", title=f"Test {k} of the test kit", day=days_of(use(k)), n=f"{len(use(k))} tries", lost=lost(k), bad=bad(k), out="Its numbers go into table 11.4 of the report, line by line.", means="The test kit's own program judges it: python3 testkit/analyse.py", guess=(), next=f"Look at the sheet {k} in testkit/protocols.", rules=[], open=False))
     none, o = [q for q in o if q["n"].startswith("0 ")], [q for q in o if not q["n"].startswith("0 ")]; why = [b for q in none for b in q["bad"]] or [re.sub(r"^(\w\d) \([^)]*, line (\d+)\)", r"\1, try \2", n) for n in notes]
     if not o: raise Stop("There is no try in this file that I can use." + "".join("\n- " + x for x in why[:5]) + (f"\n- and {len(why) - 5} more" if len(why) > 5 else ""))

@@ -2,27 +2,28 @@
 
 24 December 2026. **CALCULATED, nothing was printed, wetted, heated or pulled.** Sums: `dry_wet_hot.py`.
 
-**Answer: the drill's socket comes first, by far. Damp or 50 degrees warm it can fall under 2 times at 40 N, and with poor layers it is under 2 already when dry and cool (1.5). The three other places keep 2 times or more, unless the roll was badly dried. So: a warm or damp dart is pulled with 2 kg, not 4.**
+**Answer: yes, since the drill's socket was made stronger the same evening ([SOCKET](../../../kedge/round11/socket/SOCKET.md)). Dry, damp or 50 degrees warm every place keeps 2 times at 40 N when both drills hold. Damp and hot together the socket can fall to 1.5. If one drill holds alone, it is 2.1 dry, 1.7 damp, 1.5 at 50 degrees, 1.1 with both. Nobody has measured our layers, so the careful rule stays: a warm or damp dart is pulled with 2 kg, not 4.**
 
 "Times" = how many times stronger the plastic is than it must be. Rope 40 N (4 kg), **both drills hold**.
 
 | Place | Carries, MPa | Dry, 23 degrees | A month in damp air | Dry, 50 degrees | Damp and 50 degrees (GUESSED) |
 |---|---|---|---|---|---|
-| **Drill's socket, across the layers** | 13 to 20 | **1.5** to 4.5 | **1.2** to 4.5 | **1.1** to 4.0 | **0.8** to 3.6 |
-| the same, along | 27 to 33 | 3.3 to 6.2 | 2.0 to 5.6 | 2.3 to 5.6 | **1.3** to 4.7 |
+| **Drill's socket, across the layers** | 8 to 10 | 3.0 to 7.2 | 2.4 to 7.2 | 2.1 to 6.5 | **1.5** to 5.8 |
+| the same, one drill alone | 11 to 14 | 2.1 to 5.3 | **1.7** to 5.3 | **1.5** to 4.7 | **1.1** to 4.2 |
+| **Arm's tongues in the socket, along** | 28 to 33 | 3.3 to 6.0 | 2.0 to 5.4 | 2.3 to 5.4 | **1.3** to 4.5 |
 | **Bar in the tail** for the rope, across | 4.2 to 6.5 | 4.6 to 14 | 3.7 to 14 | 3.3 to 12 | 2.3 to 11 |
 | **Arm's stop**, along | 15 | 7.2 to 11 | 4.3 to 9.8 | 5.0 to 9.8 | 2.9 to 8.2 |
 | **Holes of the arm's axle**, along | 4.3 | 26 to 39 | 15 to 35 | 18 to 35 | 10 to 30 |
 
-Bar, stop and holes are printed so that the pull goes one way only: the other way was never summed. **One drill alone** doubles the socket, the stop and the holes: the socket then has 0.8 to 2.1 times even dry and cool. **A badly dried roll** (12 MPa across, GUESSED): socket 0.6 to 0.9, bar 1.9 to 2.8.
+Bar, stop and holes are printed so that the pull goes one way only: the other way was never summed. **One drill alone** doubles the stop and the holes. **A badly dried roll** (12 MPa across, GUESSED): socket 1.2 to 1.5, with one drill alone about 1, bar 1.9 to 2.8. **The first, thinner drill** had 1.5 to 4.5 dry, 0.8 at the worst; the plastic one that is already printed still has that shape.
 
 ## What the student does. Nothing to buy
 
 1. **Shade.** The dart waits in the shade, under a light towel, never in a car. In cars parked in the sun on days over 35 degrees the air was 47 degrees after one hour and the dashboard 69, in the shade 38 (measured [6]). The battery cells must not lie there either.
 2. **Feel it before every pull.** Warmer than your hand? Then half an hour in the shade first (the half hour is GUESSED). Several long tries in hard ground also warm the socket from inside: three of 90 seconds by about 40 degrees (calculated, `LIFE_OF_THE_HOLE.md`). Then wait too.
 3. **Dry box.** Black parts lie in a box or bag that closes, with the small drying bags that came with the rolls.
-4. **Warm, or a month in the open? Pull 2 kg at most** (`l20` in the winch's program). That leaves 2 times when it is damp or warm, 1.5 when it is both and the layers are poor.
-5. **Bucket test again** after a month in the open, with the spare drill that lay beside the dart: 3 kg, four sides (`PROOF_LOAD.md`). Only this test knows the real layers.
+4. **Warm, or a month in the open? Pull 2 kg at most** (`l20` in the winch's program). That leaves 3 times and more with both drills, and about 2 when it is damp and hot and one drill holds alone.
+5. **Bucket test again** after a month in the open, with the spare drill that lay beside the dart: 5 kg, four sides (`PROOF_LOAD.md`). Only this test knows the real layers.
 
 ## Where the numbers come from
 
@@ -36,7 +37,7 @@ Bar, stop and holes are printed so that the pull goes one way only: the other wa
 | Damp and 50 | 40 to 75 % along, 50 to 80 % across | **GUESSED.** Damp nylon gets soft earlier: one PPA at 84 degrees, not 123 [7]. The same guide says 80 can become 60. Ours, 85 when dry, would then come near 50 to 60 |
 
 - **How wet?** Bambu says 1.3 % of water at 55 % damp air [1]. PPA takes it up slowly, thick pieces need months or years [7], thin walls less. In rain or at the coast it can be more.
-- **Not known:** which maker's roll it is, and how our layers come out. That matters more than damp and heat together: between 30 and 58 MPa lies a factor of 2.
+- **Not known:** which maker's roll it is, and how our layers come out. That matters more than damp and heat together: between 30 and 58 MPa lies a factor of 2. If the drill is stiffer than we think, the socket carries 14 to 17 MPa with one drill alone, not 11 to 14.
 - **Left out:** jerks, many pulls, a pull that lasts for minutes on warm plastic (it creeps).
 - **The ground lets go first** in most cases: 2 to 10 N at the depth really reached (`SLEEVE_OWN.md`). The danger is very good ground, all the way in, on a hot day.
 - The plastic dart (PLA) is much worse: soft from 45 to 60 degrees. In the sun it is not pulled at all.

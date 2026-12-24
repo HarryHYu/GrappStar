@@ -12,7 +12,7 @@
 |---|---|---|---|---|---|---|
 | **Body** | 50 | rope's post 2.4. **At the 8 kg test: 1.18** | nose on a lawn **1.35**, flank on a dug bed **0.5** | holds the battery cells | **No** | 8 kg test: the hand that holds the body. Landing: nobody, but the next hand picks up cracked cells |
 | **Arms** | 9 | 2.3, **one drill alone 1.16** | not summed | **the drill's motor sits inside: up to 45 degrees warmer after 150 s of drilling** | **No** | nobody, all stand 2 m to the side |
-| **Drills** | 13 | **0.75 to 1.15, one alone 0.5** | black just holds | the same motor | **No** | the same. The dart then flies back |
+| **Drills** | 13 | **1.5 to 1.9, one alone 1.1 to 1.4** (new, stronger drill; the printed one 0.75 to 1.15) | black holds | the same motor | **No** | the same. The dart then flies back |
 | **Leg** | 5 | no load | rocks back on it: **0.8.** Motor alone: 3.3 | brief | **No** | nobody. The dart stays lying |
 | **Six-sided pieces** | 0.6 | no load | **0.3 to 0.5** (black 0.8 to 1.2, made to give first) | brief | **No** | nobody |
 | **Round shafts** | 3 | 11 | **twist 0.86** | near the arm motor | **No** | nobody |

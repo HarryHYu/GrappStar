@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """FIRST_REAL_PULL.pdf: the strong black dart in the ground for the first time, one side of A4. Run: python3 make_card.py (needs node with playwright).
-Numbers: stop 4 kg and stick 1 cm as in docs/build/test_same_numbers.py; loads in ../checks/SLEEVE_OWN.md, stick in ../ONE_DRILL_ALONE.md. All calculated or simulated."""
+Numbers: stop 4 kg and stick 1 cm as in docs/build/test_same_numbers.py; loads in ../socket/SOCKET.md, stick in ../ONE_DRILL_ALONE.md. All calculated or simulated."""
 import os, subprocess, sys
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H + "/.."); import phone_words as W; B = "&#9744;"
 css = """@page{size:A4;margin:0}*{box-sizing:border-box}body{margin:0;font:9.2pt/1.18 'Liberation Sans',Arial,sans-serif;color:#000}
@@ -22,7 +22,7 @@ row = lambda k, look: f"<tr><td><b>{k}</b></td><td>{look}</td><td></td><td></td>
 page = f"""<h1>The strong black dart: its first real pull in the ground</h1>
 <p>About 40 minutes, two people, one of them an adult. <b>Never more than 4 kg.</b> Nothing here was tried before: all numbers are calculated or simulated.</p>
 <div class=two><div><h2>Before. One box empty? Then not today</h2><ul class=t>
-<li>{B} The cable plans are there, an adult shows the spot</li><li>{B} Black layers: the small piece did not peel apart</li><li>{B} Drills: both held 3 kg in the bucket, all four sides</li><li>{B} Leg held the bottle, rope held 8 kg by hand</li>
+<li>{B} The cable plans are there, an adult shows the spot</li><li>{B} Black layers: the small piece did not peel apart</li><li>{B} Drills: both held 5 kg in the bucket, all four sides</li><li>{B} Leg held the bottle, rope held 8 kg by hand</li>
 <li>{B} It has drilled itself in once, with no pull after it</li><li>{B} The scale's number does not freeze while you pull</li><li>{B} Settled, moist soil. Not dry sand on the first day</li><li>{B} The dart lay in the shade, not warm in your hand</li></ul></div>
 <div><h2>Take with you</h2><ul class=t><li>{B} Glasses and gloves for both, small towel, torch</li><li>{B} Luggage scale, 5 m of the rover's rope, 7 m cord</li><li>{B} Strong stake, 50 cm of it above the ground</li><li>{B} Light stick of 40 cm, tape, 2 pegs, ruler, tape measure</li>
 <li>{B} Two phones, two boxes to stand them on</li><li>{B} Spare drills, this page, a pen</li></ul></div></div>
@@ -43,7 +43,7 @@ page = f"""<h1>The strong black dart: its first real pull in the ground</h1>
 <p>You pull and call out the kilos. The adult watches nose, arms and tail, and calls "stop". Nobody kneels at the dart while the rope is tight. Never wrap the cord round your hand.</p>
 <div class=b><b>Stop at once, rope slack:</b> the number stands still while you pull harder. Nose up more than 4 cm. It slides more than 5 cm, or a second time (once 3 to 5 cm with a small jerk is normal). A crack, a creak. Somebody in the grey strip.</div>
 <h2>4. After</h2><ul><li>Rope slack. Stick, ruler and both pegs away. Gloves off. <b>ON plug in, hands away,</b> phone back on the WiFi KEDGE, <b>RELEASE.</b> The drills stop first, the arms still move. Wait for "released", up to 3 minutes. <b>ON plug out before anybody touches the dart.</b> Are the arms really up?</li>
-<li>White lines on the drills, 17 mm from the open end? On the leg's slots? Then a new part, no second pull. Measure both holes. Photos: hole with ruler, each drill, this page.</li></ul>
+<li>White lines on the drills, 15 to 30 mm from the open end? On the leg's slots? Then a new part, no second pull. Measure both holes. Photos: hole with ruler, each drill, this page.</li></ul>
 <div class=b><b>Something strange while it moves:</b> press STOP and stay away. The phone may say "pull the plug": not while anything turns. It stops by itself after 4 minutes at most. <b>It does not come out:</b> RELEASE once more, then ON plug out and dig it out. Never pull it out with the rope.</div>
 <p style="margin-top:1.5mm">Date _________ &nbsp; Ground _________ &nbsp; Holes deep, seen from behind the tail: left ___ mm, right ___ mm &nbsp; Slid back ___ mm</p>
 <p style="margin-top:1.5mm">{B} held 4 kg: write "at least 4" &nbsp; or let go at _____ kg: &nbsp;{B} slid {B} nose up {B} one drill {B} broke: ______ &nbsp; Tip moved {B} left {B} right</p>"""

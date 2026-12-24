@@ -20,7 +20,6 @@
 |---|---|---|---|
 | Arms stop at 60 degrees, not 50 | 22 % more hold when fully in, 7 g more push at the start (sums of the garden team) | the drill test: does a drill go in at all? Then two pulls each at 50 and 60 degrees with the hand pieces | **the largest change here:** stops, arms, body, launcher, landing and strength all again; it tips back at 1.6 N of rope, not 2.0 |
 | Leg printed on its side **and** its curved foot 8.7 instead of 4.35 mm long, grown towards the nose. Never one without the other | when the small six-sided piece (0.1 g) gives, the leg's ring (5 g) sees 7 to 8 MPa between its layers, not 17. A badly dried roll holds 12 (GUESSED). On its side the short foot would see 21 to 23 MPa, the long one about 11. Sums: [LEG_ROUND_12](LEG_ROUND_12.md), [LEG_LONG_FOOT](leg_long/LEG_LONG_FOOT.md) | the peel test on the black plastic card. Good layers: leave it. Until then: dry the roll, print a spare leg | 0.3 g more. Leg 56 instead of 38 minutes, 7.7 instead of 5.1 g with supports. Its hollow in body and top cover goes 4.35 mm further, so both are printed again. Launcher check FITS, gets up in 120 of 120 simulated throws. Still to do: draw it, check all parts |
-| Rounder end on the arm's neck, inside the drill | the drill's sleeve breaks there first, 17 mm from its open end. Rounding may spread the load (GUESSED, no sum yet) | the bucket test: where do white lines come? | small, arms only. First a sum |
 | Motor holder printed lying down | tall walls 2 to 3 times stronger, no support, 7 minutes less | one trial print, push the motor in: the round pocket may sag 0.1 to 0.3 mm (GUESSED) | four flat faces in the pocket, one trial print |
 | Collar as part of the black body | one loose part less | is the collar ever lost or put in wrongly? | hard edge instead of a soft one beside a cell. Rather not |
 | A lip against earth over the mouth of the drill's sleeve | earth that gets into the gap makes the drill turn hard | the 10 minute test of `docs/review/attack_dart/ATTACK_DART_2.md`: wet earth on the mouth, 50 turns by hand, once with vaseline and once without. Under 3 mm of earth inside: leave it | drills only, but thin plastic that can snap. Vaseline and a brush first |
@@ -29,7 +28,7 @@
 
 | Idea | Why not |
 |---|---|
-| Thicker sleeve on the drill | 0.6 to 0.9 mm brings 3 to 8 %. The drill's sleeve is the fuse, it costs 5 g, as long as the rope stays at 40 N or less and people stand to the side |
+| Still thicker sleeve on the drill | done on 24 December: 1.8 instead of 1.2 mm, with two tongues on the arm ([SOCKET](socket/SOCKET.md)): 2.2 times even when one drill holds alone. More would need a wider launcher |
 | Heavier nose | 100 g more in the nose take 4 g **away** from the drills at the start. The hold later grows only 3 to 9 %, and it flies less far |
 | 100 g more at the tail | 24 g more push, but the arm motor is then at its limit (0.20 of a guessed 0.21 N m). The leg out in front gives nearly the same for nothing |
 | Camera lens 3 mm back | the camera would run into the insert that holds the leg motor. The soft dummy takes the first throws |

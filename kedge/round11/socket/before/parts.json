@@ -1,0 +1,220 @@
+{
+"what": "the left drill of round 11 before 24 Dec 2026, only for the picture and the comparison",
+"parts": [
+{
+"name": "drill_leg_L",
+"file": "drill_leg_L.stl",
+"group": "legs",
+"color": "#d9534f",
+"pos": [
+50.0,
+23.0,
+11.0
+],
+"axis": "y",
+"deg": [
+0,
+49.75
+],
+"note": "Drill arm (PPA-CF): round head on the \u00d89 D coupler between the rail journal and the cap (no glue: the cap retains it, the D flat keys it), keel HORN on the inner 5.4 mm (its leading face is the deploy stop face, radial, 18 mm long; bears on the lobe about 11 to 18.5 from the pivot), fold lug (fold stop), thrust shoulder, bushing that holds the drill gearmotor by its can; the motor leads leave by a \u00d82.8 hole from behind the can to the shoulder's top (round 3)",
+"parent": null,
+"printable": true,
+"orient": "on the head's inner (horn side) face, flat on the bed (v37: v36 stood it on the round shoulder, 2 mm2 of bed contact, the head on supports): layers in the swing plane, so the horn, head and neck loads are in the layers; small tree supports under the bushing's underside only",
+"dims": [
+34.0,
+18.9,
+27.2
+],
+"volume_cm3": 3.65,
+"watertight": true,
+"nsolids": 1,
+"sgn": 1,
+"joint": "deploy",
+"material": "PPA-CF",
+"explode": [
+0.0,
+44.0,
+0.0
+],
+"print_dir": "y"
+},
+{
+"name": "drill_leg_L_auger",
+"file": "drill_leg_L_auger.stl",
+"group": "legs",
+"color": "#b23a48",
+"pos": [
+0.0,
+0.0,
+0.0
+],
+"axis": null,
+"deg": [
+0,
+0
+],
+"note": "Tapered drill auger, left-hand (v35 flights), SHARP point (\u00d80.6) with the thread running down the point to 1.2 mm from the tip (the builder 20 Dec 2026: getting the tip into the dirt is the hard part; once the first turn bites, the screw pulls the pod in). Round 3: driven by one M3 nut (locked by a brass insert as a jam nut) in a hex pocket with 1.2 of float each way, the shaft in a \u00d83.1 clearance bore; lock wire hole mirrored per hand",
+"parent": "drill_leg_L",
+"printable": true,
+"orient": "standing on its base (point up), brim 5 mm",
+"dims": [
+97.9,
+18.7,
+18.7
+],
+"volume_cm3": 5.74,
+"watertight": true,
+"nsolids": 1,
+"material": "PPA-CF",
+"explode": [
+0.0,
+0.0,
+0.0
+],
+"print_dir": "x"
+},
+{
+"name": "drill_leg_L_motor",
+"file": "drill_leg_L_motor.stl",
+"group": "electronics",
+"color": "#6c757d",
+"pos": [
+0.0,
+0.0,
+0.0
+],
+"axis": null,
+"deg": [
+0,
+0
+],
+"note": "Drill gearmotor 12 x 10, gearbox 11.95, 24.27 face to back (measured)",
+"parent": "drill_leg_L",
+"printable": false,
+"orient": null,
+"dims": [
+24.3,
+10.0,
+12.0
+],
+"volume_cm3": 2.67,
+"watertight": true,
+"nsolids": 1
+},
+{
+"name": "drill_leg_L_shaft",
+"file": "drill_leg_L_shaft.stl",
+"group": "electronics",
+"color": "#d0d4d8",
+"pos": [
+0.0,
+0.0,
+0.0
+],
+"axis": null,
+"deg": [
+0,
+0
+],
+"note": "M3 threaded motor shaft \u00d82.84 x 56.03: the auger's steel spine",
+"parent": "drill_leg_L",
+"printable": false,
+"orient": null,
+"dims": [
+56.0,
+2.8,
+2.8
+],
+"volume_cm3": 0.35,
+"watertight": true,
+"nsolids": 1
+},
+{
+"name": "drill_leg_L_nut",
+"file": "drill_leg_L_nut.stl",
+"group": "electronics",
+"color": "#777",
+"pos": [
+0.0,
+0.0,
+0.0
+],
+"axis": null,
+"deg": [
+0,
+0
+],
+"note": "One M3 nut on the motor's threaded shaft (round 3), 6.4 from the gearbox face (the nut gauge, L side), with an M3 x 4 x 5 brass insert tightened against it as a jam nut (not heat-set; the coupon's insert wrench on its knurl, a 5.5 spanner on the nut), on its tip side so drilling in pushes the nut into it. The nut drives the auger's hex pocket with 1.2 of float each way; the insert floats free and only locks the nut (no thrust through the gearbox)",
+"parent": "drill_leg_L",
+"printable": false,
+"orient": null,
+"dims": [
+7.4,
+5.5,
+6.4
+],
+"volume_cm3": 0.08,
+"watertight": true,
+"nsolids": 2,
+"mass_g": 0.5
+},
+{
+"name": "drill_leg_L_wire",
+"file": "drill_leg_L_wire.stl",
+"group": "electronics",
+"color": "#9aa0a6",
+"pos": [
+0.0,
+0.0,
+0.0
+],
+"axis": null,
+"deg": [
+0,
+0
+],
+"note": "Lock wire (v37 round 2, round 3 per hand): \u00d81.0 steel (a standard paperclip, 0.9 to 1.0; jumbo clips 1.2+ do not fit), pre-curved on a \u00d815 rod, tip rounded, pushed in through the one hole near the auger's base, about 300 deg round the channel AGAINST the drilling rotation (the drag pushes it in), its tail bent 30 deg into the tail slot (under the hub's outside). It keeps the auger on the arm when the screw pulls (more than 100 N), the auger still turns freely. Out: lift the tail, pull it with pliers",
+"parent": "drill_leg_L",
+"printable": false,
+"orient": null,
+"dims": [
+1.0,
+17.2,
+17.2
+],
+"volume_cm3": 0.04,
+"watertight": true,
+"nsolids": 1,
+"mass_g": 0.3
+},
+{
+"name": "drill_leg_L_lead",
+"file": "drill_leg_L_lead.stl",
+"group": "electronics",
+"color": "#c0392b",
+"pos": [
+0.0,
+0.0,
+0.0
+],
+"axis": null,
+"deg": [
+0,
+0
+],
+"note": "Drill motor leads inside the arm (2 x 26 AWG silicone, \u00d81.1): from the motor's terminals behind the can up the \u00d82.8 lead hole to the shoulder's top",
+"parent": "drill_leg_L",
+"printable": false,
+"orient": null,
+"dims": [
+6.0,
+4.2,
+8.2
+],
+"volume_cm3": 0.02,
+"watertight": true,
+"nsolids": 2,
+"mass_g": 0.0
+}
+]
+}

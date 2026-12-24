@@ -6,7 +6,7 @@
 
 ![Turn of the dart](checks/one_drill.png)
 
-**Why it matters:** at 40 N of rope one drill alone puts 28 to 38 MPa on its sleeve, limit 20. At 15 N it is 10 to 15 MPa. So the question is asked at a pull that does no harm.
+**Why it matters:** at 40 N of rope one drill alone puts 11 to 14 MPa on its sleeve, limit 15 (`socket/SOCKET.md`, the stronger shape since 24 December; before it was 28 to 38). In damp or heat that is no longer much in hand, and one drill alone slips earlier. At 15 N the question does no harm.
 
 ## The rule
 1. The dart lies anchored, rope slack or under 2 N. Mean heading over 1 second: `H0`.

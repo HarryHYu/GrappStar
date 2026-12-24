@@ -1,10 +1,10 @@
 # The garden pull test
 
-**Why:** every number for our ground anchors is calculated. Nothing has ever been pulled out of real soil. One day with nine printed pieces and a luggage scale changes that. The predictions on page 3 were written down before any pull, so your pulls can prove them wrong. That would be a good result too.
+**Why:** every number for our ground anchors is calculated. Nothing has ever been pulled out of real soil. Nine printed pieces and a luggage scale change that. The predictions on page 3 were written before any pull. Proving them wrong is a good result too.
 
-<img src="img/pieces.png" width="660" alt="The nine pieces: thick stick, long screw, middle stick, wide screw, thin stick, dart's drill, plate, flat plough, folded plough">
+<img src="img/pieces.png" width="570" alt="The nine pieces: thick stick, long screw, middle stick, wide screw, thin stick, dart's drill, plate, flat plough, folded plough">
 
-**Fair comparison.** The blue and yellow pieces all show the soil the same front: 20 cm². The two green ones show a smaller front, equal to each other. **The grey middle stick is the control: it is exactly as thick as the core of the long screw, 18 mm, and as deep.** If the screw holds like the thick stick, the whole thread counts. If it holds like the middle stick, only its core counts. Both ploughs weigh about the same (solid: 3 g apart). So a difference comes from the shape and the depth, not from the size. The dart's drill has the thread of our newest dart. Here you turn it by hand and pull it upright. In the dart two of them lean, so this does not measure the dart itself.
+**Fair comparison.** The blue and yellow pieces all show the soil the same front: 20 cm². The two green ones show a smaller front, equal to each other. **The grey middle stick is the control: it is exactly as thick as the core of the long screw, 18 mm, and as deep.** If the screw holds like the thick stick, the whole thread counts. If it holds like the middle stick, only its core counts. Both ploughs weigh about the same (solid: 3 g apart). So a difference comes from the shape and the depth, not from the size. The dart's drill has the thread of our newest dart, but in the dart two of them lean: this does not measure the dart itself.
 
 ## 1. Print
 
@@ -14,15 +14,16 @@
 - **Every setting is inside the file.** Drag it into Bambu Studio, choose **Open as project**, change nothing. Slice: it should say about **{{HSOLID}} hours and {{GSOLID}} g** (from another slicing program).
 - Inside are: plain PLA, 0.4 nozzle, layers **0.28 mm**, **4 walls**, 100 % full, **brim 5 mm**, **no supports**.
 - Faster: set the inside to **15 % grid** for all pieces, that is **{{HOURS}} hours and {{GRAMS}} g**. The stop numbers stay the same, they count only the outer walls. Never mix solid and light pieces in one test.
+- **Print thick stick and long screw a second time.** Without spares one crack ends the day.
 - Cut off the brim, and the thin foot under the folded plough.
-- The number on each piece is where you **stop pulling** (thin stick: already at 5 kg, see section 5). It is calculated with a careful value for PLA, nobody has broken one yet.
+- The number on each piece is where you **stop pulling** (thin stick: already at 5 kg, see section 5). Calculated, nobody has broken one yet.
 - **The dart's drill needs a nail inside:** 3 mm thick, 75 mm long. Turn the drill in first, then push the nail into the hole in the head. Without a nail stop at 1.5 kg.
 
 ## 2. You need
 
-Luggage scale with a hold function, phone, 3 m of strong cord that does not stretch (not elastic, not fishing line), screwdriver up to 8 mm thick as a handle, hammer and a block of wood, spade, old knife, ruler, a board with a mark every centimetre, tall jar, paper slips and a cup, safety glasses, gloves, closed shoes, the form.
+Luggage scale, two phones (one films, one ticks), power bank. **Cord: your 1 mm line, or a cord of which 2 m get less than 2 cm longer at 5 kg. No nylon, no elastic**, they store a dangerous jump. How to make the loops: picture in GARDEN_DAY.pdf. A small towel to hang over the cord. Screwdriver up to 8 mm thick as a handle, hammer, block of wood, spade, old knife, ruler, board with a mark every centimetre, nail 3 x 75 mm, sticks to mark holes and lanes, tall jar, 2 litres of water and a bag, slips, cup, die, tape, pens, pencil, the form. Safety glasses, gloves, closed shoes, hat, drinking water.
 
-**Check the scale:** hang up 2 litres of water in a bag, it should show about 2.0 kg. Then lay the scale flat and set it to zero.
+**Check the scale:** hang up 2 litres of water in a bag, it should show about 2.0 kg. Lift the bag a little: the number must fall. It stays? Switch the hold function off. Then lay the scale flat and set it to zero.
 
 ## 3. Which soil is it?
 
@@ -35,7 +36,7 @@ Luggage scale with a hold function, phone, 3 m of strong cord that does not stre
 | Full of roots. The thumb only makes a dent | firm lawn |
 | Only a fingernail marks it, or it is full of stones | do not test here |
 
-**Jar test** (start it in the morning): fill a third of the jar with soil, add water to three quarters and a drop of washing-up liquid. Shake for 3 minutes, put it down. Mark the height after 1 minute (that is the sand) and after 2 days (that is all). Write both on the form.
+**Jar test** (start first): fill a third of the jar with soil, add water to three quarters and a drop of washing-up liquid. Shake for 3 minutes, put it down. Mark the height after 1 minute (that is the sand) and after 2 days (that is all). Write both on the form.
 
 **Photos to take:** the whole place; the cut soil with a ruler; the jar; each piece in the ground before the pull; the hole after it, ruler beside it, for the first two rounds; anything that broke.
 
@@ -43,7 +44,7 @@ Luggage scale with a hold function, phone, 3 m of strong cord that does not stre
 
 ## 4. How to pull
 
-**Sticks and screws.** Hammer the sticks in upright, with the wood on top, down to the ring mark. Turn the screws clockwise with the screwdriver through the head, until a pencil just fits under the head (7 mm). Do not wobble or turn back.
+**Sticks and screws.** Push a stick in by hand until it stands alone, upright. Then hammer it down to the ring mark, wood on top. Turn the screws clockwise with the screwdriver through the head, until a pencil just fits under the head (7 mm). Do not wobble or turn back.
 
 <img src="img/how_upright.png" width="300" alt="A screw in the ground, the cord in its groove, the scale on a board">
 
@@ -57,26 +58,25 @@ Luggage scale with a hold function, phone, 3 m of strong cord that does not stre
 
 **The same speed every time.** Turn on a ticking clock app (60 ticks a minute). Slide the scale along the board, **one centimetre every two ticks**. For the ploughs one centimetre every tick. Never jerk.
 
-**Reading the number.** Lean the phone on something so that it films the scale and the piece together. **Two numbers for every piece:** the highest one in the first 5 cm of way, and the highest one between 60 and 120 cm. A stick or screw has come out long before that: then the second number is 0. Take them from the film, the scale's hold function often locks too early.
+**Reading the number.** Film the scale and a slip with the number of the pull, **not the piece**: who reads the film must not know which one it is. Before that one practice pull that does not count, with the piece in the picture. **Two numbers for every piece:** the highest one in the first 5 cm of way, and the highest one between 60 and 120 cm. A stick or screw has come out long before that: then the second number is 0. Take them from the film, the scale's hold function often locks too early.
 
 ## 5. In which order, and how many
 
-- **One round = every piece of that list once**, all in the same corner of the garden. Write the names on slips and draw the order from the cup, new for every round. So drying soil or tired arms do not help one piece. Always **fresh ground**, 40 cm from any hole and footprint.
-- **Morning, rounds 1 to 12: thick stick, long screw, middle stick.** 36 pulls. Question: does the thread count, or only the core? Stick and screw also count for the small paper (`ONE_MORNING.md`).
+- **One round = every piece of that list once**, all in the same corner of the garden. The order is drawn by lot, new for every round, so drying soil or tired arms do not help one piece. Rounds 1 to 12 with a die: 1 = thick, long, middle; 2 = thick, middle, long; 3 = long, thick, middle; 4 = long, middle, thick; 5 = middle, thick, long; 6 = middle, long, thick. Later rounds: names on slips, from a cup. Always **fresh ground**, 40 cm from any hole and footprint.
+- **Morning, rounds 1 to 12: thick stick, long screw, middle stick.** 36 pulls, about 3 hours (a guess: 4 to 5 minutes a pull). Summer: start at 6, done by 10. Question: does the thread count, or only the core? Thick stick and screw also count for `ONE_MORNING.md`.
 - **In rounds 11 and 12 one pull more, "stick in screw hole":** turn the long screw into fresh ground and out again, press the thick stick into that hole, pull.
 - Rounds 13 to 15, if you want them: thick stick and long screw **straight up**, cord through the hole in the head. The screw must win here. **Separate table**, never the one for level pulls.
-- **Afternoon, rounds 16 to 25: long screw, wide screw, thin stick, dart's drill.** 40 pulls. Question: does the long screw hold more than the wide one? Same front, but 8 cm deep against 5.5. **Stop thin stick and drill both at 5 kg**, else the drill can only lose. Only two hours left? Rounds 16 to 20, 20 pulls. Decide that before you start.
+- **Another day, rounds 16 to 25: long screw, wide screw, thin stick, dart's drill.** 40 pulls. Question: does the long screw hold more than the wide one? Same front, but 8 cm deep against 5.5. **Stop thin stick and drill both at 5 kg**, else the drill can only lose. Only two hours? Rounds 16 to 20, 20 pulls. Decide that before you start.
 - **Have a steel tent peg or a big nail at home (4 to 8 mm thick)?** Hammer it in 8 cm deep, upright, once in each of rounds 16 to 20. Cord right at the ground, **stop at 6 kg**, more can bend it. No peg: leave it out, nothing is missing.
-- **Another day, rounds 26 to 30 or more:** plate and ploughs, best in sand. At a guess 3 minutes a pull.
+- **A third day, rounds 26 to 30 or more:** plate and ploughs, best in sand.
 - Stone or broken piece: do the **whole round** again in new ground, with a new round number.
-
-**What the rounds can show.** Road posts pulled twice in the same soil by others differed so much that one pull scatters by 28 %. Then you need 20 rounds to see a difference of 30 % (4 times in 5, with a 5 % risk of a false alarm). With 20 % scatter, my guess for one small patch, it takes 12 rounds. Thick against middle stick should differ by only 20 %: 12 rounds find that in about half of the tries. The two pulls in the screw hole show only a big effect, about 1.5 to 1.8 times. With fewer than 5 rounds the program gives no verdict.
 
 ## 6. Safety, and when to stop
 
-- **Glasses on, for everyone.** A piece or a cord that lets go flies along the line. Nobody stands or kneels in line with it: pull from the side of the board. Nobody leans over the piece.
+- **Before the day an adult gets the plans of cables and pipes (byda.com.au), asks whose ground it is and shows the place.** An adult is there for every pull above 5 kg.
+- **Glasses on, for everyone.** Towel over the middle of the cord. A piece or a cord that lets go flies along the line. Nobody stands or kneels in line with it: pull from the side of the board. Nobody leans over the piece.
 - Never wrap the cord round your hand. Hold the scale's handle, gloves on.
-- One foot forward, one back, nothing behind you. Pull with the arms, not with your whole weight. Feet away from spade and hammer. The points are sharp. Ask first whose ground it is. Not over pipes, cables or hoses. Fill all holes.
+- One foot forward, one back, nothing behind you. Pull with the arms, not with your whole weight. Feet away from spade and hammer. The points are sharp. Fill all holes.
 - **Stop the pull** at the number on the piece, when plastic cracks or turns white, or when the cord frays. Write "limit" or "broke". Stop the day in a thunderstorm or when rain starts: that is a new soil.
 
 <div class="pb"></div>
@@ -95,7 +95,7 @@ Luggage scale with a hold function, phone, 3 m of strong cord that does not stre
 
 {{RATIOS}}
 
-**Two methods.** For everything that stands upright: Brinch Hansen (1961) gives the best guess, Broms gives the low end. They differ by up to 4 times in soil that sticks together, and your thick stick can tell which one is right: in settled soil about 6 kg speaks for the first, about 1.5 kg for the second. The plate: a wedge of soil in front of it for the best guess, Broms for the low end. The ploughs: the same wedge, and in dry sand also a scaled down pull that others measured with a 250 g plough (average 75 N, five pulls of 58 to 90 N). How deep a plough digs is only a guess, so its numbers are the weakest here.
+**Two methods.** For everything that stands upright: Brinch Hansen (1961) gives the best guess, Broms gives the low end. They differ by up to 4 times in soil that sticks together, and your thick stick can tell which one is right: in settled soil about 6 kg speaks for the first, about 1.5 kg for the second. The plate: a wedge of soil in front of it for the best guess, Broms for the low end. The ploughs: the same wedge, and in dry sand a scaled down pull of a 250 g plough by others (75 N). How deep a plough digs is only a guess, so its numbers are the weakest here.
 
 **What would prove the sums wrong**
 
@@ -104,13 +104,15 @@ Luggage scale with a hold function, phone, 3 m of strong cord that does not stre
 - The long screw clearly beats the thick stick. The sums say that a thread is worth at most its full width against a level pull. **Clearly under the thick stick and level with the middle one: then only the core counts.** The same question for the dart's drill and the thin stick.
 - The plate holds less than the thick stick. The sums say about 4 to 6 times more, because it cannot tip over. Do not change the prediction afterwards.
 
+**What the rounds can show.** Road posts pulled twice in the same soil by others differed so much that one pull scatters by 28 %. Then you need 20 rounds to see a difference of 30 %. With 20 % scatter, my guess for one small patch, it takes 12 rounds. Thick against middle stick should differ by only 20 %: 12 rounds find that in about half of the tries. The two pulls in the screw hole show only a big effect, about 1.5 to 1.8 times. Fewer than 5 rounds: no verdict.
+
 ## 8. From the form to the chart
 
 1. Type the form into a copy of `empty_table.csv` (any spreadsheet, save as CSV). Fill in the column `soil` with your soil. Leave unused lines empty.
 2. Run `python3 analyse.py my_pulls.csv`. It needs Python with matplotlib.
 3. You get a chart with prediction and pulls side by side, and a text that says for every piece "inside the predicted range" or "SUMS WRONG". `img/example_INVENTED.png` shows an example with **invented** numbers.
 
-**What this test does not tell:** what the whole dart holds, what a bigger anchor holds, or what happens in another garden. It tells which shape is better in your soil, and how far our sums are off.
+**What this test does not tell:** what the whole dart holds, what a bigger anchor holds, or what happens in another garden. 
 
 <div class="pb"></div>
 

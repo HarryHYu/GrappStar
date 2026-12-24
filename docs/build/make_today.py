@@ -5,6 +5,7 @@
 
 One page each, black Liberation Sans or Arial, one picture for each job. Time and weight of the first plate come from base/print_sets/ready/ready.json,
 its picture from base/print_sets/pictures. Needs playwright. The words are here: change them here, never in the four files."""
+import hashlib
 import html
 import json
 import os
@@ -30,6 +31,9 @@ def words():
     count = "zero one two three four five six seven eight nine ten eleven twelve".split()[r["parts"]]
     nx = json.load(open(os.path.join(ROOT, "docs/next_version/faster_print/print_these_next/list.json"), encoding="utf-8"))["plates"][0]          # the garden plate as the real program slices it
     assert nx["source"] == GARDEN, nx
+    if hashlib.sha256(open(os.path.join(ROOT, GARDEN), "rb").read()).hexdigest() != nx["source_sha256"]:          # the plate is newer than the list: the slicer of its own team counts until print_these_next.py make has run
+        q = json.load(open(os.path.join(ROOT, os.path.dirname(GARDEN), "checks.json"), encoding="utf-8"))["slicer_solid"]
+        nx = dict(nx, minutes=round(q["hours"] * 60), grams=q["grams"])
     gt, gg = (f"{nx['minutes'] // 60} h {5 * round(nx['minutes'] % 60 / 5):02d}" if nx["minutes"] % 60 < 58 else f"{nx['minutes'] // 60 + 1} h"), f"{nx['grams']:.0f} g"
     for f in (CARD, GARDEN, BITE, f"base/print_sets/ready/{PLATE}.3mf"):
         assert os.path.exists(os.path.join(ROOT, f)), f
@@ -44,7 +48,7 @@ def words():
                ["Take one printed drill of the dart, a ruler, a phone. No motor.",
                 "Point on the ground, drill leaning about 45 degrees. Push a little (150 g, learn it on the kitchen scale) and turn slowly, up to 40 turns (two dents: right, one dent: left). Film it with the ruler beside it. **Past 2 cm and still going: yes.** Never push harder than 1 kg.",
                 f"The sheet with the table: `{BITE}`"]),
-              ("Print the garden plate", ("garden_pieces.png", "The eight pieces for the garden test"),
+              ("Print the garden plate", ("garden_pieces.png", "The nine pieces for the garden test"),
                [f"File: `{GARDEN}`", "Drag it into Bambu Studio, **Open as project**, change nothing, slice, print. Every setting is inside (plain PLA, layers 0.28 mm, 4 walls, inside 100 %, brim 5 mm, no supports).",
                 f"About **{gt} and {gg}**. More than a quarter off? Stop, send a photo."]),
               ("While it prints: one photo, five things, one ruler", ("five_things.svg", "Five things and a ruler on white paper"),

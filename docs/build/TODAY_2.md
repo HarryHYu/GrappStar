@@ -28,7 +28,7 @@ PLA. It must say about **10 h 45 and 366 g**. (Roll says Bambu PLA Basic? Choose
 
 ### 4. The day after: the winch in your hand
 
-![The finished winch lifts a bottle. That is the goal](today/winch_test.jpg)
+![The finished winch lifts a bottle. That is the goal of this week](today/winch_test.jpg)
 
 Let the plate get cold. Open `BOOK_1_launcher_by_hand` at page 4: clean, check, build, test. You turn a crank and the drum turns along. Turn back, and the drum is free.
 

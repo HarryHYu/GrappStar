@@ -22,7 +22,7 @@ File: `docs/next_version/anchor_tests/GARDEN_PULL_TEST_plate_PLA.3mf`
 
 Drag it into Bambu Studio, **Open as project**, change nothing, slice, print. Every setting is inside (plain PLA, layers 0.28 mm, 4 walls, inside 100 %, brim 5 mm, no supports).
 
-About **5 h 05 and 185 g**. More than a quarter off? Stop, send a photo.
+About **5 h 30 and 211 g**. More than a quarter off? Stop, send a photo.
 
 ### 3. While it prints: one photo, five things, one ruler
 

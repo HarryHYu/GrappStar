@@ -7,7 +7,7 @@
 ## Today: three things, about an hour for you
 
 1. **Show a spot** without pipes or cables. The first test, 20 minutes by hand (all twelve tries: 1 to 2 hours): a printed drill is turned 5 cm deep into the soil. No spot? A bucket of soil.
-2. **Pipes and cables:** send a request at byda.com.au **today, 24 December**: Monday 28 is a public holiday, the plans take some days, and nothing goes deeper than 5 cm before. Until you know what lies there: only buckets of soil, and the garden waits.
+2. **Pipes and cables:** send a request at byda.com.au **today, 24 December**: Monday 28 is a public holiday, the plans take some days, and nothing goes deeper than 5 cm before. Until they are there: the drill 5 cm at most, all else in a bucket of soil, and the garden waits.
 3. **Read the letter to the police** (folder `docs/student/1_NOW_the_first_three_days`, file `08_For_an_adult_letter_to_the_police`). It asks if such a launcher is allowed and if its parts may be kept. You sign it. Unsure? Ask a lawyer first. Fill in the letter to the police and send it. This week is soon enough.
 
 ## When an adult is needed (any adult who has read this)
@@ -35,7 +35,7 @@
 
 - **No spring, no shot: not at all now.** It may count as a firearm or a weapon in New South Wales, we do not know. The dart flies with up to 8.5 joules, over 100 times what a hard toy dart may have: **it can blind an eye.** After a yes from the police: you sign the risk form, you are at every shot, 20 m long and 10 m wide stay empty.
 - **No pull over 5 kg** without an adult: the cord can fly back.
-- **The big flat battery of the project is never plugged in or charged** without an adult. It swells, hisses or smokes: **do not touch it, everybody out, close the door, call 000.**
-- **Nothing deeper than 5 cm in the ground** before byda.com.au and the spot you show.
+- **The big flat battery of the project is never plugged in or charged** without an adult. It swells, hisses, smells or smokes: **do not touch it, everybody out, close the door, call 000.**
+- **Nothing deeper than 5 cm in the ground** before the cable plans are there and you show the spot.
 
 **You can stop it at any time.** The rules for the wall: SAFE_THIS_WEEK (folder docs/safety).

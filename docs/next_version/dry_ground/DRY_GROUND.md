@@ -60,7 +60,7 @@ Why its own ground: watered soil is wet above and dry below, and nobody knows if
 
 ## 4. Dry, moist or wet? Two minutes, no tool
 
-> Dig 8 cm deep with a trowel or a spoon. Take a handful from the bottom of the hole.
+> Dig 8 cm deep with a trowel or a spoon. No cable plans yet: only 5 cm. Take a handful from the bottom of the hole.
 > **1. Squeeze it** hard for 5 seconds. Open your hand, poke the lump once.
 > **2. One drop of water** beside it, on the same soil.
 >

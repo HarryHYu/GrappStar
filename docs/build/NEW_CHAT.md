@@ -5,7 +5,7 @@ You know nothing of the earlier chats. This page is enough to begin. **Work on t
     git fetch origin dart-v1 && git switch -c dart-v1 FETCH_HEAD     # it exists already? git switch dart-v1 && git merge FETCH_HEAD
     python3 scripts/after_a_test.py --state               # needs: python3 -m pip install numpy scipy matplotlib pillow
 
-`--state` shows what is measured, what we heard, what the plan says for today, and if your copy is old. **After new numbers: the same command.** The student pastes this into a new chat: *"GrappStar, branch dart-v1, not main: read docs/build/NEW_CHAT.md there first and keep to it. No files here? https://raw.githubusercontent.com/HarryHYu/GrappStar/dart-v1/docs/build/NEW_CHAT.md"*
+`--state` shows what is measured, what we heard, **the one next step for today and the one question,** and if your copy is old. **After new numbers: the same command.** The student pastes this into a new chat: *"GrappStar, branch dart-v1, not main: read docs/build/NEW_CHAT.md there first and keep to it. No files here? https://raw.githubusercontent.com/HarryHYu/GrappStar/dart-v1/docs/build/NEW_CHAT.md"*
 
 ## The project in ten lines (24 December 2026)
 
@@ -39,7 +39,7 @@ You know nothing of the earlier chats. This page is enough to begin. **Work on t
 | photos of inserts, bearing and wiper motor (the student) | the holes in dart and launcher, the motor side |
 | the owner of a dry sand place | both sand mornings |
 
-You can not see what was done at home. Not in `--state`? Ask: "What did you finish last?"
+You can not see what was done at home. Not in `--state`? Ask: "What did you finish last?" Silent for a week or two: not a word about it, the plan goes on from today.
 
 ## Where each message is answered
 

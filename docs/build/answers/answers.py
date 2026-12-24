@@ -90,6 +90,7 @@ GO_IN = re.compile(r"\b(go|goes|went|going|gone) in\b")
 def vague(raw):
     """nah didnt go / is all this even needed / filmed it / not going in: nothing in it but yes, no or a film. The table would only match by chance"""
     W = {w for w in raw.split() if w not in STOP}; n = no(raw); k = {r["id"]: r for r in ROWS}; small = W <= set(" ".join(v for _, v in VAGUE).split()) | {"gone", "works", "easy"}
+    if set(raw.split()) <= set("hi hey yo hello im i am back again sorry was were been away busy sick so what whats now next do we where up to today the long time".split()) and re.search(r"\b(whats|what|next|back|where)\b", raw): return k["whats_next"]          # after a silence
     if not W and not GO_IN.search(raw) or not small: return None
     if GO_IN.search(raw): return k["drill_no" if n else "first_page4"]
     if not n and W <= {"worked", "works", "work"}: return k["first_page4"]

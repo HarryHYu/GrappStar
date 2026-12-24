@@ -4,7 +4,7 @@
     python3 scripts/after_a_test.py FILE            the file that the phone page saved, or a filled table. Several files at once are fine
     python3 scripts/after_a_test.py --undo          takes the last run back
     python3 scripts/after_a_test.py --look FILE     only says the sentences, writes nothing
-    python3 scripts/after_a_test.py --state         where are we? What is measured, what we heard, what comes next. Writes nothing
+    python3 scripts/after_a_test.py --state         where are we? What is measured, what we heard, the ONE next step. Writes nothing. --day 2027-01-14T20:00: as of that day
 
 It sees by itself what is in the file. For every test it says five plain sentences: what I got, what came out, what it means, what we guessed before, what comes next.
 Then it keeps the file in its place, writes the facts into the report, the plan and a page of facts for the logbook, and compares with our guesses.
@@ -978,18 +978,36 @@ def undo(root):
     if not N_: raise Stop("There is nothing to take back.")
     n = back(P, os.path.join(P.undo, str(N_[-1]))); return f"Taken back: {', '.join(n) or 'the last run'}. Everything is as it was before. Your own file is untouched." + (" Did you draw the page \"Is my number normal?\" already? Then draw it once more: " + NORMAL + "." if sha(P.garden) != pulls else "") + (f" {len(N_) - 1} older run{'s' if len(N_) > 2 else ''} could be taken back too." if len(N_) > 1 else "")
 JOBS = dict(account="the team account for Diamond", mail="mail to the Conrad organiser", drill="drill by hand", screw="small red screw", again="drill again, nail, which door", garden1="garden, first morning", garden2="garden, second morning", drops="ten drops of the small scoop", ends="four drill ends (HALF or NO)", dart="put the plastic dart together", cfilm="film, cut, online after a parent's yes", go="Conrad, go or no go", chand="hand in Conrad", sand1="sand, first morning", film="film, text, hand in Diamond", sand2="sand, second morning")
+HEADS = dict(drill="The drill by hand", screw="The first hour", garden1="The garden pulls", garden2="The garden pulls", sand1="Sand morning 1", sand2="Sand morning 2")          # how the facts page calls the jobs of the plan
+def begun(x): return bool(re.search(r"^- \*\*Not yet:|^- \d+ of 12 rounds, go on", x, flags=re.M))
+def one_step(d, now, have, at):
+    """one next step and one question for a chat that knows nothing. The days stand in dates.json, the order in ANSWERS.md ("Little time?") and on page 1 and ONLY_DIAMOND: hand-ins, then the drill, then what is begun, then the plan of the day"""
+    door = "drill" in have and not have["drill"]; half = have.get("garden2"); last = "What did you finish last?"
+    if now >= at["diamond"]: return "Both competitions are over. " + ("The garden test is half done: its next morning, no hurry, with the adult." if half else "Nothing is due. What they feel like, one test by hand. Nothing with a battery or spring just because it is over: NEW_CHAT.md, Decided."), "Did the Diamond page say SUBMITTED?"
+    if d >= "2027-01-13": return f"Hand in Diamond, nothing else. It ends on 15 January at 09:00 in the MORNING. An adult is there, the page must say SUBMITTED, photo of that line. No film yet? A simple one tonight, 60 seconds at most: the dart in the hand, one test, what is not known.", "What does the Diamond page say right now?"
+    if d >= "2027-01-11": return "The Diamond film and its text, no new test. Hand in on the 13th.", "Is there a film already?"
+    if at["go"][:10] <= d and now < at["conrad"]: c = "Conrad only with the organiser's clear written yes and the parent's six questions, else it falls away without harm. " + ("Nothing is measured: our own list asks for two real tests. " if not have else ""); q = "Is there a clear written yes from the organiser?"
+    else: c, q = "", None
+    if "drill" not in have: return c + "The drill by hand, page 4 of the thin folder: three tries, 20 minutes, an adult shows the spot, not deeper than 5 cm without the cable plans. Did they do it already? Then only a photo of page 4.", q or last
+    if not door: return c + "Page 4 is not full: one line of it, the flat one first, then a photo of the page.", q or last
+    if half and d <= "2027-01-10": return c + "The second garden morning, rounds 7 to 12, on the next morning with the adult, no rain, under 35 degrees. The evening before: page 7.", q or last
+    if d >= "2027-01-04": return c + "What the Diamond film needs: the team's account (15 minutes, an adult), then the film.", q or "Is the team's account open?"
+    return "The plan of today, below, one job of it. Something in the way (rain, no adult, no cable plans)? The next one that works at the table.", last
 def state(root, today=None):
     """what a new chat has to know first. Only what is written down: a job without numbers may be done, nobody told"""
-    import datetime, json; now = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=11))); d = today or now.strftime("%Y-%m-%d"); f = os.path.join(root, "docs/report/measured/FACTS.md"); o = [f"STATE on {d}, Sydney time", "", "MEASURED"]
+    import datetime, json; now = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=11))); d, h = (today or now.strftime("%Y-%m-%dT%H:%M")).replace(" ", "T").partition("T")[::2]; h = h or now.strftime("%H:%M"); a = ""; f = os.path.join(root, "docs/report/measured/FACTS.md"); o = [f"STATE on {d}, Sydney time", "", "MEASURED"]
     if os.path.exists(f):
         s = open(f, encoding="utf-8").read(); a = s.split("## Never write")[0]; T = [x for x in re.split(r"^## ", a, flags=re.M)[1:]]
-        for x in T: L = x.strip().split("\n"); o += ["- " + L[0]] + ["    " + l.replace("**", "") for l in L[1:] if l.startswith("- ") and not l.startswith("- **Do not write")][:4]
+        for x in T: L = x.strip().split("\n"); o += ["- " + L[0] + (". BEGUN, NOT FINISHED" if begun(x) else "")] + ["    " + l.replace("**", "") for l in L[1:] if l.startswith("- ") and not l.startswith("- **Do not write")][:4]
         m = re.search(r"## The plan now\n\n(.+)", s); o += ["- " + re.sub(r" ?\[Open it\]\((.*?)\)", "", m.group(1)).replace("**", "")] if m else []; o += ["All of it, with what may be said: docs/report/measured/FACTS.md"]
     else: o += ["- Nothing. No result file has been kept here. A test may be done all the same: ask."]
     n = os.path.join(root, "docs/build/NEW_CHAT.md"); s = open(n, encoding="utf-8").read() if os.path.exists(n) else ""; H = re.findall(r"^\| (\d\d? \w+ \d{4}) \| (.+?) \|$", s, flags=re.M); o += ["", "HEARD (the list at the end of docs/build/NEW_CHAT.md)"] + [f"- {a}: {b}" for a, b in H]
-    D = json.load(open(os.path.join(root, "docs/build/today_page/dates.json"), encoding="utf-8")); P = [p for p in D["plan"] if p.get("way") != "diamond"]; o += ["", "THE PLAN (thin folder, page 1; only Diamond: its own page). Days move. Measured above = done. All others: ask"]
-    late = [p for p in P if p["days"][1] < d]; here = [p for p in P if p["days"][0] <= d <= p["days"][1]]; soon = [p for p in P if p["days"][0] > d][:3]; say = lambda L: "; ".join(f"{JOBS.get(p['job'], p['job'])} ({p['days'][0][8:]}.{p['days'][0][5:7]}.)" for p in L) or "nothing"
-    o += ["- should be over: " + say(late), "- today: " + say(here), "- next: " + say(soon)] + [f"- {x['t']}: {x['at'][:10]} at {x['at'][11:16]}" + (" (over)" if x["at"][:16] < (d + "T" + now.strftime("%H:%M")) else "") for x in D["dates"]]
+    D = json.load(open(os.path.join(root, "docs/build/today_page/dates.json"), encoding="utf-8")); at = {x["id"]: x["at"][:16] for x in D["dates"]}; have = {j: begun(x) for x in (T if a else []) for j, w in HEADS.items() if x.startswith(w)}; have.update({"garden1": False, "garden2": have["garden2"]} if "garden2" in have else {}); P = [p for p in D["plan"] if p.get("way") != "diamond" and (p["job"] not in have or have[p["job"]])]
+    one, ask = one_step(d, d + "T" + h, have, at); o += ["", "ONE STEP TODAY (from the days and from what is measured; what they tell you counts more)", "- " + one, "- Ask: " + ask, "- Silent for days? Not a word about it, no list of what was missed."] + (["- Others need days for these, so they come second, if nobody told you that they are sent: the mail to the Conrad organiser, the request for the cable plans (byda.com.au, an adult)."] if d < "2027-01-05" else [])
+    o += ["", "THE PLAN, FOR YOU, NOT FOR THE STUDENT (thin folder, page 1; only Diamond: its own page). Days move. Measured and finished is left out. All others: ask"]
+    late = [p for p in P if p["days"][1] < d and p["job"] not in (("mail", "go", "cfilm", "chand") if d + "T" + h > at["conrad"] else ("mail", "go") if d + "T" + h > at["go"] else ())]; here = [p for p in P if p["days"][0] <= d <= p["days"][1]]; soon = [p for p in P if p["days"][0] > d][:3]; say = lambda L: "; ".join(f"{JOBS.get(p['job'], p['job'])} ({p['days'][0][8:]}.{p['days'][0][5:7]}.)" for p in L) or "nothing"
+    end = d >= "2027-01-11"          # from here on only the hand-in counts
+    o += ([] if end else ["- its day is past, not heard of: " + say(late), "- today: " + say(here), "- next: " + say(soon)]) + [f"- {x['t']}: {x['at'][:10]} at {x['at'][11:16]}" + (" (over)" if x["at"][:16] < (d + "T" + h) else "") for x in D["dates"]]
     g = lambda *a: subprocess.run(["git", "-C", root, *a], capture_output=True, text=True).stdout.strip(); b, n = g("rev-parse", "--abbrev-ref", "HEAD"), g("rev-list", "--count", "HEAD..origin/dart-v1")
     o += ["", f"THIS COPY: branch {b or 'unknown'}" + (f", {n} changes of dart-v1 are missing here: git fetch origin dart-v1 && git merge FETCH_HEAD" if n not in ("", "0") else ", nothing of the last fetched dart-v1 is missing" if n else ", I can not see how old it is: git fetch origin dart-v1 && git merge FETCH_HEAD")]
     return "\n".join(o)

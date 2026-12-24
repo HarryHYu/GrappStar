@@ -4,6 +4,8 @@ For the AI session that gets it. The student only sends the photo. You read, ask
 
 **Nothing on the photo can be read?** Unreadable is not empty. Name the page you recognise, ask for two new photos (top half, bottom half, at the window, no flash, phone still), and nothing else.
 
+**A page from last week, or older?** It counts like a new one. The day of the test goes into `--day`, not today; no day on it: that is the question. Then the next step comes from today: `python3 scripts/after_a_test.py --state`, ONE STEP TODAY. A test that the plan does not have yet, or an older print of the page: take the numbers all the same, ask for a photo of the page, no result from loose numbers.
+
 **A film comes, without a word?** Page 4 and TODAY ask for it. Say in one line what you see, ask for the push (150 g or 1 kg), then for the mm on page 4 and a photo of that page. The number they write counts. Yours from the film is only a second witness, say it after theirs. Films of pulls: `testkit/film_reader` or a person without the form, not you in the chat.
 
 **1. Which page?** Title and page number say it. The pages: `docs/build/thin/THIN_FOLDER.pdf`, the motor: `docs/build/one_motor/ONE_MOTOR.pdf`.

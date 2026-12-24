@@ -525,3 +525,14 @@ def test_the_state_for_a_new_chat(root, tmp_path):
     assert go(root, give(tmp_path, *I.one("drill", "yes", mark="")))[0] == 0; s = X.state(root, "2027-01-16"); assert "- Nothing" not in s and "The drill by hand" in s and "Plan YES" in s and s.count("(over)") == 3
     t = open(REAL + "/docs/build/NEW_CHAT.md", encoding="utf-8").read(); assert len(t) < 9000 and "- 24 Dec 2026: " in s and "@" not in t and not re.search(r"\bHarry\b", t) and "docs/build/NEW_CHAT.md" in open(REAL + "/CLAUDE.md").read()
     for f in re.findall(r"`((?:docs|scripts)/[^` ]+)`", t): assert os.path.exists(REAL + "/" + f), f
+def test_one_step_for_a_chat_after_a_silence(root, tmp_path):
+    """--state names one step and one question that fit the day and what is measured, without a list of what was missed"""
+    step = lambda day: re.search(r"ONE STEP TODAY.*\n- (.+)\n- Ask: (.+)", X.state(root, day)).groups()
+    for day in ("2026-12-27", "2026-12-30T16:00", "2027-01-03", "2027-01-09"): assert step(day)[0].startswith("The drill by hand"), day
+    a, q = step("2027-01-07T17:00"); assert a.startswith("Conrad only with") and "two real tests" in a and "drill by hand" in a and "written yes" in q; assert step("2027-01-08T17:30")[0].startswith("The drill by hand")
+    s = X.state(root, "2027-01-14T20:00"); assert step("2027-01-14T20:00")[0].startswith("Hand in Diamond, nothing else") and "today: nothing" not in s and "small red screw" not in s and "Diamond ends: 2027-01-15 at 09:00" in s
+    assert "Diamond film" in step("2027-01-11")[0] and step("2027-01-15T08:59")[0].startswith("Hand in Diamond") and "are over" in step("2027-01-15T09:00")[0] and "SUBMITTED" in step("2027-01-16")[1]
+    head = "part,ground,push_g,lean_deg,way,mm10,mm20,mm40,going,pull_kg,note,wet\n"; part = head + "".join(f"first,ordinary,150,45,right,,,{x},yes,,,\n" for x in (27, 31, 17)); assert go(root, give(tmp_path, "part.csv", part), "--day", "2026-12-25")[0] == 0; assert "Page 4 is not full" in step("2027-01-03")[0] and "BEGUN, NOT FINISHED" in X.state(root, "2027-01-03"); assert go(root, "--undo")[0] == 0
+    assert go(root, give(tmp_path, *I.one("drill", "yes", mark="")))[0] == 0; assert "plan of today" in step("2026-12-30")[0] and "team's account" in step("2027-01-09")[0]
+    n, x = I.one("garden", "yes", mark=""); assert go(root, give(tmp_path, n, "\n".join(l for l in x.splitlines() if not re.match(r"settled soil,(7|8|9|1\d),", l)) + "\n"))[0] == 0
+    s = X.state(root, "2026-12-30"); assert "rounds 7 to 12" in step("2026-12-30")[0] and "garden, first morning" not in s and "garden, second morning" in s and "half done" in step("2027-01-16")[0]

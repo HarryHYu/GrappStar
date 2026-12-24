@@ -12,7 +12,7 @@ from typing import Optional
 
 from .camera_motion import Motion
 
-WORDS = "You are beginning to dig in. Stop. Drive back the way you came."
+WORDS = "You are beginning to dig in. Stop. Drive back slowly, the way you came. If it does not move, stop again."
 
 
 @dataclass

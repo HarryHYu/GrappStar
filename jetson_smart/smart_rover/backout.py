@@ -12,24 +12,26 @@ from typing import List, Optional, Tuple
 
 from .camera_motion import Motion
 from .early import DigInWatch
+from .still import StillEye
 
-DRIVE, STOPPED, ASK, BACK, FREE, GAVE_UP = "driving", "wheels off", "asking", "backing off", "free", "gave up"
+DRIVE, STOPPED, ASK, BACK, REST, FREE, GAVE_UP = "driving", "wheels off", "asking", "backing off", "looking", "free", "gave up"
 
 
 @dataclass
 class Rule:
-    """PLACEHOLDER until the sums about the best way out are there: straight back, slowly, one try."""
+    """The way out, from docs/next_version/who_gets_stuck/own_wheels/OWN_WHEELS.md (calculated, never tested; push, half and tries are choices):
+    wheels off; all wheels straight back, slowly, a very short push; off and look; came at least half of it: again, until one rover length;
+    came less: one more try, then off for good and call a person."""
     wait_s: float = 1.0                  # wheels off, let the rover come to rest
-    back_speed: float = .05              # m/s of the wheel's rim: a quarter of the speed gives four times the time
-    tries: int = 1
-    pause_s: float = 1.0                 # between two tries
-    turns: float = .5                    # so many wheel turns WITHOUT coming away, all tries together, then it gives up
-    free_m: float = .15                  # came back this far by the camera: free
-    longest_s: float = 20.0
-    source: str = "guess"
+    back_speed: float = .04              # m/s at the rim, 0.03 to 0.05: slowly, or the ribs dig
+    push_m: float = .04                  # so much rim for each push
+    half: float = .5                     # a push counts when the rover came this part of it
+    bad_pushes: int = 2                  # so many pushes for nothing, then never again
+    rover_m: float = .30                 # one rover length back: free
+    rest_s: float = .6                   # wheels off and look, after each push
 
-    def speed(self, trial: int, seconds: float) -> float:
-        """rim speed backwards at this moment of this try (m/s, never negative)"""
+    def speed(self, seconds: float) -> float:
+        """rim speed backwards at this moment of a push (m/s, never negative)"""
         return self.back_speed
 
 
@@ -67,19 +69,26 @@ class Step:
     w: float
     say: str                             # one plain sentence
     came_m: float = 0.0                  # way back so far, by the camera
-    turns: float = 0.0                   # wheel turns that brought nothing
+    pushes: int = 0
+    bad: int = 0                         # pushes that brought (nearly) nothing
 
 
 class BackOut:
-    def __init__(self, motors: Motors, rule: Optional[Rule] = None, wheel_m: float = .095, watch: Optional[DigInWatch] = None):
-        self.motors, self.rule, self.rim = motors, rule or Rule(), math.pi * wheel_m
+    def __init__(self, motors: Motors, rule: Optional[Rule] = None, eye: Optional[StillEye] = None, watch: Optional[DigInWatch] = None):
+        """eye: compares still pictures before and after a push (give update() the pictures then). Without it the camera's speed is added up."""
+        self.motors, self.rule, self.eye = motors, rule or Rule(), eye
         self.watch = watch or DigInWatch()
         self.track = deque(maxlen=600)   # (time, v, w): the way it came
-        self.state, self.t = DRIVE, None
+        self.state, self.t, self.say = DRIVE, None, "driving"
         self._begin()
 
     def _begin(self):
-        self.t0, self.trial, self.came, self.wasted, self.mean, self.blind = None, 0, 0.0, 0.0, 0.0, 0.0
+        self.t0, self.pushes, self.bad, self.came = None, 0, 0, 0.0
+        self.pics = deque(maxlen=3)
+        self._push_begins()
+
+    def _push_begins(self):
+        self.rim = self.way = self.blind = self.unseen = 0.0
 
     def again(self):
         """a person says: go on driving"""
@@ -93,6 +102,7 @@ class BackOut:
 
     def _go(self, state, say):
         self.state, self.t0, self.say = state, self.t, say
+        self.pics.clear()
         self.motors.order(0.0, 0.0)
 
     def _curve(self):
@@ -100,7 +110,7 @@ class BackOut:
         q = [(v, w) for t, v, w in self.track if self.track[-1][0] - t < 1.5 and abs(v) > .02] if self.track else []
         return sum(w for _, w in q) / sum(v for v, _ in q) if q and abs(sum(v for v, _ in q)) > .02 else 0.0
 
-    def update(self, t: float, order_v: float, order_w: float, motion: Optional[Motion], yes: bool = False) -> Step:
+    def update(self, t: float, order_v: float, order_w: float, motion: Optional[Motion], yes: bool = False, picture=None) -> Step:
         """order: what the driver asks for. It counts only while driving: after the warning the wheels stay off whatever the driver's stick says,
         until the rover is free or somebody calls again(). yes: a person says that the way behind is free."""
         dt = 0.0 if self.t is None else min(max(t - self.t, 0.0), .5)
@@ -109,54 +119,67 @@ class BackOut:
         if self.state == DRIVE:
             if self.watch.update(t, order_v, order_w, motion).warn and order_v > 0:
                 self._go(STOPPED, "You are beginning to dig in. I have switched the wheels off.")
+                self._push_begins()
             else:
                 self.track.append((t, order_v, order_w))
                 self.motors.order(order_v, order_w)
-                return Step(DRIVE, order_v, order_w, "driving")
-        elif self.state == STOPPED:
+        elif self.state in (STOPPED, ASK, REST):
             self.motors.order(0.0, 0.0)
-            if t - self.t0 >= (r.wait_s if self.trial == 0 else r.pause_s):
-                if self.motors.real and not yes:
-                    self._go(ASK, "Is the way behind the rover free? Look, then say yes.")
-                else:
-                    self._back()
-        elif self.state == ASK:
-            self.motors.order(0.0, 0.0)
-            if yes:
-                self._back()
-        elif self.state == BACK:
-            self._backing(t, dt, motion if ok else None)
-        else:
-            self.motors.order(0.0, 0.0)
-        return Step(self.state, self.motors.v if hasattr(self.motors, "v") else 0.0, self.motors.w if hasattr(self.motors, "w") else 0.0, self.say,
-                    max(0.0, self.came), self.wasted)
-
-    def _back(self):
-        self.state, self.t0, self.trial = BACK, self.t, self.trial + 1
-        self.mean, self.blind = 0.0, 0.0
-        self.say = "I back off slowly, the way I came."
-
-    def _backing(self, t, dt, motion):
-        r, s = self.rule, t - self.t0
-        v = max(0.0, r.speed(self.trial, s))
-        self.motors.order(-v, -v * self._curve())
-        if motion is None:
-            self.blind += dt
+            if picture is not None:
+                self.pics.append(picture)
+            self.blind = 0.0 if ok else self.blind + dt
+            if self.state == REST and ok:
+                self.way -= motion.v * dt                        # it may still roll a little
             if self.blind > 1.0:
-                self._go(GAVE_UP, "I can't see whether I move. The wheels are off. Clean the camera or help by hand.")
-            return
-        self.blind = 0.0
-        self.mean += min(1.0, dt / .6) * (-motion.v - self.mean)            # averaged: shaking on the spot is not moving
-        if self.mean > max(.3 * v, .012):
-            self.came += self.mean * dt
+                self._go(GAVE_UP, "I can't see whether I move. The wheels stay off. Clean the camera or help by hand.")
+            elif self.state == REST and t - self.t0 >= r.rest_s:
+                self._judge()
+            elif self.state != REST and t - self.t0 >= (r.wait_s if self.state == STOPPED else 0.0):
+                if yes or not self.motors.real:
+                    self._push()
+                elif self.state == STOPPED:
+                    self._go(ASK, "Way behind free, belly off the sand, wheels less than half under? Look, then say yes.")
+        elif self.state == BACK:
+            self.rim += abs(getattr(self.motors, "v", r.back_speed)) * dt       # what the wheels did since the last look
+            self._back_order()
+            self.unseen += 0.0 if ok else dt
+            if ok:
+                self.way -= motion.v * dt
+            if self.rim >= r.push_m - 1e-9 or t - self.t_push > 10:
+                self._go(REST, "Wheels off. Did I come?")
         else:
-            self.wasted += v * dt / self.rim
-        if self.came >= r.free_m:
-            self._go(FREE, "I am out. Take another way.")
-        elif self.wasted >= r.turns:
-            self._go(GAVE_UP, f"{r.turns:g} wheel turns for nothing: I did not come out. The wheels are off. Pull me out or dig them free.")
-        elif s > r.longest_s:
-            if self.trial < r.tries:
-                self._go(STOPPED, "Not out yet. A short rest, then I try again.")
-            else:
-                self._go(GAVE_UP, "It takes too long. The wheels are off. Pull me out or dig the wheels free.")
+            self.motors.order(0.0, 0.0)
+        return Step(self.state, getattr(self.motors, "v", 0.0), getattr(self.motors, "w", 0.0), self.say if self.state != DRIVE else "driving",
+                    max(0.0, self.came), self.pushes, self.bad)
+
+    def _push(self):
+        if self.eye is not None:
+            self.eye.remember(list(self.pics))
+        self.state, self.t_push, self.pushes = BACK, self.t, self.pushes + 1
+        self._push_begins()
+        self.say = "I push slowly back, the way I came."
+        self._back_order()
+
+    def _back_order(self):
+        v = max(0.0, self.rule.speed(self.t - self.t_push))
+        self.motors.order(-v, -v * self._curve())
+        return v
+
+    def _judge(self):
+        r, way = self.rule, self.way
+        if self.eye is not None:
+            q = self.eye.way(list(self.pics))
+            if q is None:
+                return self._go(GAVE_UP, "I can't see whether I move. The wheels stay off. Clean the camera or help by hand.")
+            way = -q
+        elif self.unseen > .4 * r.push_m / max(r.back_speed, .001):
+            return self._go(GAVE_UP, "I can't see whether I move. The wheels stay off. Clean the camera or help by hand.")
+        self.came += way
+        if way < r.half * r.push_m:
+            self.bad += 1
+        if self.came >= r.rover_m:
+            self._go(FREE, "I came back one rover length. Choose another way.")
+        elif self.bad >= r.bad_pushes:
+            self._go(GAVE_UP, f"{self.bad} pushes for nothing. The wheels stay off. Call a person: rope, hand or spade.")
+        else:
+            self._push()

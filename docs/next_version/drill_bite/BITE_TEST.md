@@ -2,7 +2,7 @@
 
 **About 20 minutes (a guess) for ordinary ground, the first four lines. One printed drill of the dart, your fingers, no motor, no wires.** **Two teams of sums disagree about the first 2 cm. You decide it.**
 
-**You need:** one drill, a kitchen scale, a thick piece of cardboard, a ruler, a phone, somebody to film.
+**You need:** one drill, a kitchen scale, a thick piece of cardboard, a ruler, a phone, somebody to film. **Where? An adult shows a spot without cables or pipes, or use a bucket of garden soil.**
 
 **Want it steadier?** Pages 2 and 3 show a printed guide: a water bottle pushes for you. This page works without it.
 
@@ -14,7 +14,7 @@
 
 **3. Try it.** Point on the ground, drill leaning about 45 degrees. Push along the drill and turn slowly, always with the same push, **up to 40 turns**. Write how deep the point is after **10, 20 and 40 turns**, in mm along the drill. New spot for every try, 10 cm from the last one. For the lines "flat" hold the drill much lower, about 20 degrees to the ground: so it lies in the real dart when it starts.
 
-**4. Order.** Ordinary ground first, while your fingers are fresh. Draw lots which line comes next, also for the wrong way, rest when your fingers get tired. **The bed on another day,** but before you choose what to build next. **Film** every try from the side, ruler standing beside it.
+**4. Order.** Ordinary ground first, while your fingers are fresh. Draw lots which line comes next, also for the wrong way, rest when your fingers get tired. **The bed (dug that day, one spade deep) on another day,** but before you choose what to build next. **Film** every try from the side, ruler standing beside it.
 
 **YES** = past **2 cm** and still going. Go on to 40 turns all the same. **NO** = still under **1 cm** after 40 turns. Anything between: only write the mm. Circle the tries that are a yes.
 
@@ -36,7 +36,7 @@
 - **Mostly yes at 150 g:** the drills can get in. **A yes counts only if the right way got 1 cm deeper than the wrong way.** Else your hand pushed it in, not the thread. (Dry sand: both go in.)
 - **Bed, yes only at 300 g:** a gamble. **Only at 1 kg:** the push is missing. **No even at 1 kg:** this tip does not work in this soil.
 
-**Careful:** the point is sharp, keep the other hand out of its way. Never push harder than 1 kg. Not where cables or pipes lie. Stone hit? Do that try again. *Expected: both teams' range, calculated. To sign before you start: `expect/EXPECT.pdf`.*
+**Careful:** the point is sharp, keep the other hand out of its way. Never push harder than 1 kg. Not where cables or pipes lie. Stone hit? Do that try again. *We expect: calculated by both teams. Sign `expect/EXPECT.pdf` first.*
 
 <div class="pb"></div>
 

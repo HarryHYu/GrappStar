@@ -9,12 +9,12 @@ RULES = dict(
     bite_half=(HALF, "neither YES nor NO fits"), bite_no=(NO, "every try stayed under 1 cm after 40 turns, in ordinary ground and in the dug bed"), bite_ten=(YES, "Repeat both 10 times"), bite_five=(YES, "Under 5 of 10? Plan HALF."),
     hour_yes=(HOUR, "ten more sticks with that push. 8 of 10 hold it: go on. Fewer: a rover of that size cannot set this screw in this soil"), hour_two=(HOUR, "2 of 3 at 0.9 kg hold 2.5 kg (3 kg rover), or 2 of 3 at 0.6 kg hold 1.8 kg (2 kg rover)"), hour_no=(HOUR, "0 or 1 of 3, and most pulls at 0.9 kg under 1.5 kg"), hour_mid=(HOUR, "0 or 1 of 3, but most pulls at 0.9 kg lie between 1.5 and 2.5 kg"),
     hour_hole=(HOUR, "ten more with the hole. 8 of 10: \"hole first\" is worth a drawing"), hour_nohole=(HOUR, "drop the small screw, and this machine with it"), hour_key=(HOUR, "The key sticks or the line winds up more than once in 12"), hour_turn=(HOUR, "It needs more than 200 g to turn"), hour_stone=(HOUR, "A stone counts as it is"),
-    set_short=(SET, "2 of 3 hold 2.5 kg: passed, print the slide."), set_long=(SET, "all 3 must hold 2.5 kg"), set_push=(SET, "0.6 kg for a 2 kg rover, 0.9 kg for 3 kg, 1.5 kg for 5 kg"),
+    set_short=(SET, "2 of 3 hold 2.5 kg: passed, print the slide. That is the mark for a 3 kg rover."), set_push=(SET, "0.6 kg for a 2 kg rover, 0.9 kg for 3 kg, 1.5 kg for 5 kg"), set_five=(SET, "A 5 kg rover would need 4 kg, and only the short point may be pulled that far."),
     cup_digs=(TABLE, "The shape works in loose dry grains."), cup_weak=(TABLE, "60 to 90 g: it works, but weaker than we think."), cup_slides=(TABLE, "Tape a small screw (0.6 g) to the line end and try 5 more"), cup_still=(TABLE, "Do not print it."), cup_dead=(TABLE, "It digs too little to be worth it. The idea is dead."),
     wheel_yes=(WHEEL, "Turning wheels really help."), wheel_no=(WHEEL, "Not shown. Either it helps little, or the pulls scatter too much."), wheel_two=(WHEEL, "First rule of every rescue."), wheel_low=(WHEEL, "Turning does not help much. We were wrong"), wheel_more=(WHEELMD, "do eight more rounds on another day"), wheel_over=(WHEEL, "Nothing drawn so far is enough."),
     drops_dead=(SCOOP, "5 or fewer: dead."), drops_ten=(SCOOP, "6: do ten more."), drops_ok=(SCOOP, "Then, if it passes: middle_scoop_PLA.3mf"), pulls_dead=(SCOOP, "Under 4.3 kg on average: dead"),
     sand_free=(SAND, "over 1 in all 5 rounds and 2 or more in the middle one"), sand_freeno=(SAND, "Over 1 in 2 rounds or fewer = it does not help, and we were wrong."), sand_scoop=(SAND, "yes = over 1 in all 5 and 1.5 or more in the middle one"), sand_turn=(SAND, "Between 2.1 and 2.9 it is too close to call."),
-    winch=(WINCH, "It works when it comes out (40 cm) in 4 of 5 tries with free wheels"))
+    winch=(WINCH, "It works when it comes out (40 cm) in 4 of 5 tries and the anchor slipped less than 10 cm."))
 class Bad(Exception): pass
 def one(name, sentence, *rules, notes=()): return dict(test=name, sentence=sentence, rules=[f"{os.path.basename(RULES[r][0])}: \"{RULES[r][1]}\"" for r in rules], notes=list(notes))
 def many(k, n, share=2 / 3): return n > 0 and k >= share * n - 1e-9
@@ -64,12 +64,12 @@ def first_hour(rows):
     first = "A rover of 3 kg cannot set this screw in this soil" if low >= 2 else "At 0.9 kg most pulls lie between 1.5 and 2.5 kg, so do the wheel test first" if mid >= 2 else "At 0.9 kg the three pulls lie in three different classes, and the sheet has no rule for that"
     return one(name, first + ", and with the hole only " + f"{hole[0]} of 3 held: drop the small screw, and this machine with it.", "hour_no" if low >= 2 else "hour_mid", "hour_nohole", *R, notes=notes)
 def set_before(a):
-    """the phone's box "small screw by hand" belongs to another sheet: three screws, pressed with 1.5 kg"""
-    t = {q["tip"]: q for q in a["tips"]}; s, l = t.get("short"), t.get("long"); name = "Three small screws by hand"; notes = ["The phone page asks for a push of 1.5 kg. That is a 5 kg rover: it says nothing about one of 2 or 3 kg."]
-    if s and s["held"]["n"] >= 3 and many(s["held"]["k"], s["held"]["n"]): return one(name, f"{s['held']['k']} of {s['held']['n']} held 2.5 kg, for a 5 kg rover: passed, print the slide.", "set_short", "set_push", notes=notes)
-    if l and l["held"]["n"] >= 3: return one(name, "All of them held with the long point: passed, print the slide." if l["held"]["k"] == l["held"]["n"] else f"With the long point only {l['held']['k']} of {l['held']['n']} held 2.5 kg, and all had to: stop here.", "set_long", "set_push", notes=notes)
-    if s and s["held"]["n"] >= 3: return one(name, "The short point did not hold: three more with the long point, and then all 3 must hold 2.5 kg.", "set_short", "set_long", notes=notes)
-    return one(name, "Fewer than 3 screws: finish the three first.", "set_short", notes=notes)
+    """the phone's box "small screw by hand" belongs to another sheet: three screws. The page has everybody press with 1.5 kg, and that is a 5 kg rover: its mark is 4 kg, not 2.5"""
+    t = {q["tip"]: q["x"] for q in a["tips"]}; s, l = t.get("short", []), t.get("long", []); name = "Three small screws by hand, pressed with 1.5 kg"; k, low = sum(x >= 4 for x in s), sum(x >= 2.5 for x in s)
+    notes = ["The phone page asks for a push of 1.5 kg, all that a 5 kg rover can give. A rover of 2 or 3 kg presses less: for that do the first hour with its twelve tries."] + ([f"Pulls: {', '.join(f'{x:.1f}' for x in s)} kg."] if s else []) + (["The long point may only be pulled to 3 kg, so it cannot show the 4 kg of a 5 kg rover."] if l else [])
+    if len(s) < 3: return one(name, "Fewer than 3 screws with the short point: finish the three first.", "set_short", "set_push", notes=notes)
+    if many(k, len(s)): return one(name, f"{k} of {len(s)} held the 4 kg that a 5 kg rover needs: passed for such a rover, print the slide.", "set_five", "set_push", notes=notes)
+    return one(name, f"Only {k} of {len(s)} held the 4 kg that a 5 kg rover needs: not passed" + (f" ({low} held 2.5 kg, but that is the mark for a 3 kg rover, and it cannot press so hard)." if many(low, len(s)) else "."), "set_five", "set_short", "set_push", notes=notes)
 
 
 # ------------------------------------------------------------------------------------------------ table, drops, scoop, wheels, winch, sand

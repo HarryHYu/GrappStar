@@ -21,19 +21,18 @@ def run(kg, seed=1):
     scoop = np.where(r.random(N) < 0.15, 3.0, 30.0 * scatter(0.40))
     letter = r.random(N) < 0.5
 
-    # test 1: small screw by hand
-    hand = "hand" + {2: "0.6", 3: "0.9"}.get(kg, "1.5") + "kg"
-    def pulls_ok(hold, pulls, wanted):
-        f = np.minimum(hold * scatter(0.30, pulls, N), 60.0)
-        return (f >= 25.0).sum(0) >= wanted
-    short_ok = pulls_ok(T["short_" + hand][row], 3, 2)
-    long_ok = pulls_ok(T["long_" + hand][row], 3, 2)
-    test1 = short_ok | long_ok
-    def at_point(col):
-        return np.where(short_ok, T["short_" + col][row], T["long_" + col][row])
+    # test 1: first hour, small screw by hand, long point; three pulls, then ten
+    if kg <= 3:
+        hold = T["long_hand" + {2: "0.6", 3: "0.9"}[kg] + "kg"][row]
+        wanted = {2: 17.7, 3: 24.5}[kg]
+        three = ((hold * scatter(0.30, 3, N)) >= wanted).sum(0) >= 2
+        ten = ((hold * scatter(0.30, 10, N)) >= wanted).sum(0) >= 8
+        screw_ok = three & ten
+    else:
+        screw_ok = np.zeros(N, bool)
 
     # test 2: wheels
-    door = 25.0 / 1.5 / G / (kg + 0.45)
+    door = 0.49 if kg <= 3 else 25.0 / 1.5 / G / (kg + 0.45)
     free = drag * scatter(0.20) * scatter(0.30 / 8**0.5)
     turned = need * scatter(0.20) * scatter(0.30 / 8**0.5) + 0.05 * r.standard_normal(N)
     stop = (free > door) & (turned > door)
@@ -41,18 +40,15 @@ def run(kg, seed=1):
     # test 3: scoop
     scoop_ok = np.median(1.7 * scoop * scatter(0.30, 5, N), axis=0) * scatter(0.20) >= 43.0
 
-    # test 4: ten screws
-    ten_ok = test1 & pulls_ok(at_point("motor1.6kg" if kg >= 5 else hand), 10, 8)
-
     # ends
-    screw = ~stop & ten_ok
-    thrown = ~stop & ~ten_ok & scoop_ok & letter
-    laid = ~stop & ~ten_ok & scoop_ok & ~letter
+    screw = ~stop & screw_ok
+    thrown = ~stop & ~screw_ok & scoop_ok & letter
+    laid = ~stop & ~screw_ok & scoop_ok & ~letter
     none = ~(screw | thrown | laid)
 
     # truth
     f_screw, f_scoop = need * G * (kg + 0.45), need * G * (kg + 0.87)
-    t_screw = (f_screw <= at_point("rover%d" % kg)) & (f_screw <= 21.0)
+    t_screw = (f_screw <= T["long_rover%d" % kg][row]) & (f_screw <= 21.0)
     t_scoop = (f_scoop <= scoop) & (f_scoop <= 30.0)
     missed = none & (t_screw | t_scoop)
     return [100 * x.mean() for x in (screw, thrown, laid, none, t_screw, t_scoop, missed)]

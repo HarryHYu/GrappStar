@@ -2,7 +2,7 @@
 
 Made by `build.py`: it looks for the quoted words in the paper and stops when they are gone. Line = line of the text file, page = page of the sheet.
 
-868 pages: 34 choices, 325 questions, 83 red pages, 426 answers. 177 fault buttons.
+902 pages: 36 choices, 331 questions, 84 red pages, 451 answers. 198 fault buttons.
 
 All numbers in these papers are CALCULATED or taken from data sheets unless the paper says measured. Nothing here has been tried on a finished machine.
 
@@ -184,7 +184,12 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | The scoop only slides on the sand (Sand day: what happens?) | `ss_sl` |
 | Bambu Studio asks what to do with the file (Printing: what happens?) | `sr_open` |
 | The first layer does not stick (Printing: what happens?) | `sr_lay` |
+| The thin rim lifts from the plate (Printing: what happens?) | `rp_rim` |
+| Loose threads in the air (Printing: what happens?) | `rp_sp` |
 | The tall thin plough fell over (Printing: what happens?) | `sr_fall` |
+| One stick fell over, the others print on (Printing: what happens?) | `rp_skip` |
+| All pieces have a step sideways (Printing: what happens?) | `rp_step` |
+| The point snapped when the rim came off (Printing: what happens?) | `rp_tip` |
 | The thin rim (brim) will not come off (Printing: what happens?) | `sr_brim` |
 | Time or weight is different from the sheet (Printing: what happens?) | `sr_time` |
 | The camera picture is black or there is none (Webcam game: what do you see?) | `sc_no` |
@@ -204,6 +209,22 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | A drill catches at the corner of the body (The plastic dart tonight: what is wrong?) | `ev_e1` |
 | The lid will not go down (The plastic dart tonight: what is wrong?) | `ev_d1` |
 | A round shaft falls out (The plastic dart tonight: what is wrong?) | `ev_r1` |
+| The screw goes no deeper (The small screw: what happens?) | `fs_d1` |
+| The key does not go over the head of the screw (The small screw: what happens?) | `fs_k` |
+| The key sticks and does not slide off (The small screw: what happens?) | `fs_st` |
+| The line winds round the screw (The small screw: what happens?) | `fs_w` |
+| The screw is very hard to turn (The small screw: what happens?) | `fs_h` |
+| The screw comes out with a light pull (The small screw: what happens?) | `fs_o` |
+| The small screw hit a stone (The small screw: what happens?) | `fs_r` |
+| The screw bends, turns white or snaps (The small screw: what happens?) | `fs_b` |
+| A drill still catches at a corner (The second evening: which answer is not good?) | `e2_co` |
+| The six-sided piece falls out by itself (The second evening: which answer is not good?) | `e2_hx` |
+| A cover or a tray rattles or is stiff (The second evening: which answer is not good?) | `e2_cv` |
+| The arm wobbles too much on its shaft (The second evening: which answer is not good?) | `e2_ar` |
+| The drill comes off when we pull it (The second evening: which answer is not good?) | `e2_dr` |
+| The two drill points are not at the same height (The second evening: which answer is not good?) | `e2_pt` |
+| The whole dart weighs too little (The second evening: which answer is not good?) | `e2_wt` |
+| It cracks when we pull the rope (The second evening: which answer is not good?) | `e2_rp` |
 
 ## Page by page
 
@@ -1562,7 +1583,7 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `sr_lay2` | Answer: Look at roll, plate and nozzle | base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf page 1 | It must feed the main nozzle. |
 |  |  | base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf page 1 | Textured PEI Plate, or yours |
 |  |  | base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf page 1 | The roll must be dry. |
-| `sr_fall` | Question: Are the other pieces on the plate good? | docs/next_version/faster_print/PRINT_THESE_NEXT.pdf page 2 | The screws stand straight, no layer |
+| `sr_fall` | Question: Are the other pieces on the plate good? | docs/next_version/faster_print/PRINT_THESE_NEXT.pdf page 2 | All stand straight, no layer splits |
 | `sr_fall1` | Answer: Keep them. You do not need the plough yet | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:71 | **Later, rounds 26 to 30 or more:** plate and ploughs, best in sand. |
 |  |  | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:15 | **brim 5 mm**, **no supports** |
 |  |  | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:16 | Never mix the two in one test. |
@@ -1571,24 +1592,26 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:15 | **brim 5 mm** |
 |  |  | base/print_sets/BOOK_1_launcher_by_hand.pdf page 8 | Wash the plate |
 | `sr_brim` | Answer: Cut it, do not tear it | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:18 | Cut off the brim, and the thin foot under the folded plough. |
+|  |  | docs/next_version/faster_print/print_these_next/00_READ_THIS_FIRST.pdf page 3 | Hold the thick end, never the thread. |
 |  |  | docs/build/START_HERE.md:56 | with a sharp knife |
 |  |  | docs/next_version/test_days/SAND_DAY_PLAN.md:8 | file both front edges thin from below |
 | `sr_time` | Question: Is it more than a quarter away from the sheet? | docs/next_version/faster_print/PRINT_THESE_NEXT.pdf page 2 | Time or grams more than a quarter off? Stop, send a photo. |
-|  |  | docs/next_version/faster_print/PRINT_THESE_NEXT.pdf page 1 | about 5.6 hours, 205 g of PLA |
+|  |  | docs/next_version/faster_print/PRINT_THESE_NEXT.pdf page 1 | about 2.9 hours, 110 g of PLA |
+|  |  | docs/next_version/faster_print/PRINT_THESE_NEXT.pdf page 2 | 176 minutes (2 h 56), 95 g, PLA |
 |  |  | docs/next_version/faster_print/PRINT_THESE_NEXT.pdf page 2 | up to a third less time, the same grams |
 | `sr_timey` | Answer: Do not print yet | base/print_sets/ready/HOW_TO_OPEN_AND_PRINT.pdf page 1 | If not: close without saving, open the file again. |
 |  |  | docs/next_version/faster_print/PRINT_THESE_NEXT.pdf page 2 | Time or grams more than a quarter off? Stop, send a photo. |
 | `sr_timen` | Answer: Close enough. Print | docs/next_version/faster_print/PRINT_THESE_NEXT.pdf page 2 | Times are calculated, none of these plates has been printed yet. |
 | `sc_no` | Answer: Plug out, other socket, other programs closed | docs/build/ELECTRONICS_BENCH.pdf page 2 | Plug out, count to 5, into another USB socket. Straight into the Jetson, not through a hub. |
-|  |  | jetson_smart/smart_rover/demo.py:300 | CAMERA BUSY |
+|  |  | jetson_smart/smart_rover/demo.py:305 | CAMERA BUSY |
 |  |  | jetson_smart/DESK_PLAN.md:7 | Close the operator page if it is open. |
-|  |  | jetson_smart/smart_rover/demo.py:296 | I keep looking. q ends. |
+|  |  | jetson_smart/smart_rover/demo.py:301 | I keep looking. q ends. |
 | `sc_wr` | Answer: Tell it another camera number | jetson_smart/DESK_PLAN.md:39 | `python3 start.py demo --camera 1` (or 0, 2) |
 |  |  | docs/build/ELECTRONICS_BENCH.pdf page 2 | One webcam can give two lines. That is normal. |
 |  |  | docs/build/ELECTRONICS_BENCH.pdf page 2 | python3 -m grappstar cameras |
 | `sc_dk` | Answer: More light, a cloth with a pattern, lens down | jetson_smart/DESK_PLAN.md:40 | more light, a cloth with more pattern |
-|  |  | jetson_smart/smart_rover/demo.py:49 | too bright: turn the camera away from the window |
-|  |  | jetson_smart/smart_rover/demo.py:54 | something else is moving in the picture |
+|  |  | jetson_smart/smart_rover/demo.py:50 | too bright: turn the camera away from the window |
+|  |  | jetson_smart/smart_rover/demo.py:55 | something else is moving in the picture |
 |  |  | jetson_smart/DESK_PLAN.md:13 | lens **20 cm** above the blanket |
 | `sc_r1` | Question: Did the camera stand still at that moment? | jetson_smart/DESK_PLAN.md:25 | LOOK, then **STUCK** (red) after about 2 s |
 | `sc_r1y` | Answer: This is right. Red is no fault here | jetson_smart/DESK_PLAN.md:26 | push the book slowly and evenly forward, a hand's width each second |
@@ -1601,11 +1624,11 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 | `sc_dig` | Answer: Normal when you slow down | jetson_smart/DESK_PLAN.md:27 | first **DIGGING IN** (orange), then **STUCK** after about 2 to 4 s |
 |  |  | jetson_smart/WEBCAM_ALONE.md:48 | expect a false warning every two minutes or so |
 | `sc_ck` | Answer: Let it check itself | jetson_smart/smart_rover/check.py:96 | NOT READY yet. Look at the line%s with NO: %s |
-|  |  | jetson_smart/smart_rover/check.py:107 | One moment, this takes about 5 seconds. |
+|  |  | jetson_smart/smart_rover/check.py:108 | One moment, this takes about 5 seconds. |
 |  |  | jetson_smart/DESK_PLAN.md:42 | type it on the Jetson's own screen, not over ssh |
 |  |  | jetson_smart/start.py:1 | start.py demo     (or: check) |
 | `sc_end` | Answer: Photo of the screen. Enough for today | docs/build/ELECTRONICS_BENCH.pdf page 2 | Or when the same fault comes back three times: photo of the |
-|  |  | jetson_smart/smart_rover/__main__.py:88 | smart_rover_problem.txt |
+|  |  | jetson_smart/smart_rover/__main__.py:91 | smart_rover_problem.txt |
 | `ev_s1` | Question: Can you see the floor of the deep square hole near the nose? | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 1 | the deep hole goes 38 mm down |
 |  |  | docs/build/dart_one_evening/REHEARSAL.md:12 | Support sits 38 mm deep in a hole of 15 x 19 mm and 27 mm deep in each drill |
 | `ev_s1n` | Answer: Pull it out in small pieces | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 1 | Glasses on. Pull all support out of the orange |
@@ -1676,3 +1699,63 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 1 | Straight down, then 4 mm forward; it stops? |
 | `ev_r1` | Answer: Normal until lid and caps are on | docs/build/dart_one_evening/DART_ONE_EVENING.pdf page 1 | 33 mm wide, to 10 mm thick: they stand in for the motors |
 |  |  | docs/build/dart_one_evening/REHEARSAL.md:19 | the shafts until the caps are on |
+| `fs_s` | Red page: Hands off the line first. Then ask | docs/next_version/set_before/machine/FIRST_HOUR.md:11 | An adult is there. Ask first: no cable or pipe under that spot. Nobody in line with the pull. **Stop at 3 kg:** the plastic can snap. |
+| `fs_d1` | Question: Did it stand still for two whole turns, with the push of this try? | docs/next_version/set_before/machine/FIRST_HOUR.md:18 | **Stop when it goes no deeper** in two turns, or when it is all the way in. |
+| `fs_dn` | Answer: Learn the push once more, then go on | docs/next_version/set_before/machine/FIRST_HOUR.md:13 | Do it again before each try. **Never press harder to get it in.** |
+| `fs_d2` | Answer: This is what we expect. Measure the depth | docs/next_version/set_before/machine/FIRST_HOUR.md:5 | 0.6 kg goes 2.4 cm deep, 0.9 kg 3.6 cm, 1.5 kg 5.2 cm |
+|  |  | docs/next_version/set_before/machine/FIRST_HOUR.md:21 | **Pull at the depth it reached.** Scale into the line, level, slowly. |
+| `fs_k` | Answer: Scrape the roof of the slot flat | docs/next_version/set_before/machine/FIRST_HOUR.md:7 | If not, scrape the roof of the slot flat with a knife. |
+|  |  | docs/next_version/set_before/machine/FIRST_HOUR.md:7 | Break the thin stand off the screw, file the point sharp. |
+| `fs_st` | Answer: Write stuck. That is a result | docs/next_version/set_before/machine/FIRST_HOUR.md:20 | **Let go:** pull the key gently toward its open side. Does it slide off by itself? |
+|  |  | docs/next_version/set_before/machine/FIRST_HOUR.md:54 | The key sticks or the line winds up more than once in 12 |
+| `fs_w` | Answer: Write wound up. Then make the loop looser | docs/next_version/set_before/machine/FIRST_HOUR.md:17 | a loop that turns easily but cannot slip over the head. Let the rest lie loose on the ground |
+|  |  | docs/next_version/set_before/machine/FIRST_HOUR.md:15 | stays in the table |
+| `fs_h` | Answer: Measure it: 200 g is the limit | docs/next_version/set_before/machine/FIRST_HOUR.md:19 | Hook the luggage scale into the hole at **one end** of the key, square to it. |
+|  |  | docs/next_version/set_before/machine/FIRST_HOUR.md:19 | **200 g is the limit:** |
+|  |  | docs/next_version/set_before/machine/FIRST_HOUR.md:55 | It needs more than 200 g to turn |
+| `fs_o` | Answer: Write the highest kg, also when it is small | docs/next_version/set_before/machine/FIRST_HOUR.md:5 | At 0.9 kg only about 1 of 10 holds 2.5 kg. |
+|  |  | docs/next_version/set_before/machine/FIRST_HOUR.md:45 | **Needed pull: 2.5 kg for a 3 kg rover, 1.8 kg for a 2 kg rover.** |
+|  |  | docs/next_version/set_before/machine/FIRST_HOUR.md:5 | **With the hole:** nearly all the way in, and about 7 of 10 hold it. |
+| `fs_r` | Question: Are you sure that it is a stone or a root? | docs/safety/SMALL_TESTS_CARD.md:47 | **You hit something that is not a stone:** let go |
+| `fs_ry` | Answer: It counts as it is. Write stone beside it | docs/next_version/set_before/machine/FIRST_HOUR.md:15 | A stone counts as it is: the rover would have met it too. |
+|  |  | docs/next_version/anchor_tests/GARDEN_PULL_TEST.md:72 | Stone, or a piece broke: the **whole round** again, new number. |
+| `fs_b` | Answer: Stop. Do not pull this screw again | docs/next_version/set_before/machine/FIRST_HOUR.md:21 | At 3 kg stop and write "3+". |
+|  |  | docs/next_version/set_before/machine/FIRST_HOUR.md:7 | `FIRST_HOUR_plate_PLA.3mf`, 46 minutes, 21 g |
+| `rp_rim` | Question: Is it still in the first 20 minutes? | docs/next_version/faster_print/print_these_next/00_READ_THIS_FIRST.pdf page 3 | Look three times: after 20 minutes, after 1 hour, at the end (2 h 50). |
+| `rp_rim1` | Answer: Stop, wash the plate, start again | docs/next_version/faster_print/print_these_next/00_READ_THIS_FIRST.pdf page 3 | wash the plate with dish |
+|  |  | docs/next_version/faster_print/print_these_next/00_READ_THIS_FIRST.pdf page 3 | soap, dry it, start again. |
+| `rp_rim2` | Question: Does the piece still stand firm? | docs/next_version/faster_print/print_these_next/00_READ_THIS_FIRST.pdf page 3 | The piece stands firm? Let it run. |
+| `rp_rim3` | Answer: Let it run | docs/next_version/faster_print/print_these_next/00_READ_THIS_FIRST.pdf page 3 | The piece stands firm? Let it run. |
+|  |  | docs/next_version/faster_print/print_these_next/00_READ_THIS_FIRST.pdf page 3 | A foot that is a little bent is fine. |
+| `rp_skip` | Answer: Skip this one piece, the others go on | docs/next_version/faster_print/print_these_next/00_READ_THIS_FIRST.pdf page 3 | Skip means: stop one piece, the others go on. Look for "Skip Objects" on the printer's screen or in the phone app. |
+|  |  | docs/next_version/faster_print/print_these_next/00_READ_THIS_FIRST.pdf page 3 | Print only what is missing: open the file again, click each piece you do not need, press Delete, slice. |
+|  |  | docs/next_version/faster_print/print_these_next/00_READ_THIS_FIRST.pdf page 3 | The first garden day does not need any of them. |
+| `rp_sp` | Question: Do the threads come from one piece only? | docs/next_version/faster_print/print_these_next/00_READ_THIS_FIRST.pdf page 3 | tweezers, the nozzle is very hot. |
+|  |  | docs/next_version/faster_print/print_these_next/00_READ_THIS_FIRST.pdf page 3 | Fine hairs on the soft |
+| `rp_sp1` | Answer: Threads out with tweezers, skip that piece | docs/next_version/faster_print/print_these_next/00_READ_THIS_FIRST.pdf page 3 | Pieces without threads are good. |
+| `rp_sp2` | Answer: Stop the print | docs/next_version/faster_print/print_these_next/00_READ_THIS_FIRST.pdf page 3 | clean the plate, start |
+|  |  | docs/next_version/faster_print/print_these_next/00_READ_THIS_FIRST.pdf page 3 | The small plate is whole after 45 |
+|  |  | docs/next_version/faster_print/print_these_next/00_READ_THIS_FIRST.pdf page 3 | a print that stops before leaves nothing whole |
+| `rp_step` | Answer: Stop. Those pieces are weak at the step | docs/next_version/faster_print/print_these_next/00_READ_THIS_FIRST.pdf page 3 | Do not pull a stick or screw with a step: it is weak |
+|  |  | docs/next_version/faster_print/print_these_next/00_READ_THIS_FIRST.pdf page 3 | Stop, start again. Nothing is whole yet. |
+| `rp_tip` | Question: Is only the very tip gone? | docs/next_version/faster_print/print_these_next/00_READ_THIS_FIRST.pdf page 3 | Only the tip gone? |
+| `rp_tip1` | Answer: File it sharp and write it down | docs/next_version/faster_print/print_these_next/00_READ_THIS_FIRST.pdf page 3 | sharp and write it down. |
+|  |  | docs/next_version/faster_print/print_these_next/00_READ_THIS_FIRST.pdf page 3 | Hold the thick end, never the thread. |
+| `rp_tip2` | Answer: Print that one again | docs/next_version/faster_print/print_these_next/00_READ_THIS_FIRST.pdf page 3 | Broken in the thread? Print |
+|  |  | docs/next_version/faster_print/print_these_next/00_READ_THIS_FIRST.pdf page 3 | One piece of 01a takes 1 h to 1 h |
+| `e2_co` | Answer: Count it. Four times on each side | docs/build/dart_one_evening/SECOND_EVENING.pdf page 1 | never catches |
+|  |  | docs/build/dart_one_evening/SECOND_EVENING.pdf page 1 | important ones first. Tired after number 5? Stop there and send it. A bad answer is a good one: it costs a line in the drawing |
+| `e2_hx` | Answer: Write falls out. The hole gets smaller in the drawing | docs/build/dart_one_evening/SECOND_EVENING.pdf page 1 | falls out by itself |
+|  |  | docs/build/dart_one_evening/SECOND_EVENING.pdf page 1 | firm thumb push |
+| `e2_cv` | Answer: Write how it felt. Take nothing apart for it | docs/build/dart_one_evening/SECOND_EVENING.pdf page 1 | not take the dart apart for this. |
+|  |  | docs/build/dart_one_evening/SECOND_EVENING.pdf page 1 | stiff in the middle |
+| `e2_ar` | Answer: Measure how far the point goes | docs/build/dart_one_evening/SECOND_EVENING.pdf page 1 | about 4 mm, swings |
+|  |  | docs/build/dart_one_evening/SECOND_EVENING.pdf page 1 | over 8: tighter hole. |
+| `e2_dr` | Answer: Stop. Write at how many kg | docs/build/dart_one_evening/SECOND_EVENING.pdf page 1 | white line |
+|  |  | docs/build/dart_one_evening/SECOND_EVENING.pdf page 1 | came off at ___ kg |
+| `e2_pt` | Answer: Measure both again, tail held down | docs/build/dart_one_evening/SECOND_EVENING.pdf page 1 | 46 mm (43 to 49) |
+|  |  | docs/build/dart_one_evening/SECOND_EVENING.pdf page 1 | both the same |
+| `e2_wt` | Answer: Was it printed 100 % full? | docs/build/dart_one_evening/SECOND_EVENING.pdf page 1 | about 125 g (115 to |
+|  |  | docs/build/dart_one_evening/SECOND_EVENING.pdf page 1 | under 110 g: gaps |
+| `e2_rp` | Answer: Stop at once. Write the kg | docs/build/dart_one_evening/SECOND_EVENING.pdf page 1 | back, slowly to 4 kg, not more. |
+|  |  | docs/build/dart_one_evening/SECOND_EVENING.pdf page 1 | thicker post for the rope |

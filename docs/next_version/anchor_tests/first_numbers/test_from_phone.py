@@ -72,6 +72,12 @@ def test_rain_and_another_soil_on_day_two(tmp_path):
     said(go(tmp_path, PRE["muddle"]), "Rain is noted in rounds 7, 8", "The ground changed between the days", "Day two begins at round 7")
     t = "\n".join(re.sub(r"^settled soil,(\d+)", lambda m: ("dug bed," if int(m[1]) > 6 else "settled soil,") + m[1], l) for l in Y.splitlines()); r = go(tmp_path, t); said(r, "Day one was settled soil, day two dug bed"); assert r["Q"][1]["rounds"] == 13 and "in dug bed" in r["may"][3]
     said(go(tmp_path, change(Y, 9, "thick stick", L(9, "thick stick", 6, soil="dug bed"))), "Round 9: two different soils in one round")
+def test_spoiled_pulls_that_would_change_the_answer(tmp_path):
+    """the hole the critical reader found: calling the bad rounds "stone" must not make a winner"""
+    base = ["soil,round,piece,kg_first_5cm,kg_60_to_120cm,end,note"]
+    for i, b in enumerate((5.9, 6, 5.8, 6.1, 5.9, 6.2, 6, 5.9, 2, 2.2), 1): base += [L(i, "thick stick", 5 + i * .01), L(i, "long screw", b, "stone" if i > 8 else "out"), L(i, "middle stick", 5)]
+    r = go(tmp_path, "\n".join(base)); assert r["Q"][0]["says"] == "spoiled" and r["kind"] == "muddle" and "left out the answer would be another one" in r["may"][1]
+    ok = go(tmp_path, "\n".join(base).replace(",2,0,stone", ",,0,stone").replace(",2.2,0,stone", ",,0,stone")); assert ok["Q"][0]["says"] == "more"                       # nobody wrote the kilos down: nothing to compare
 def test_days(tmp_path):
     said(go(tmp_path, Y, two=8), "Day two begins at round 8, as you told me"); assert F.TWO[0] == 8; r = go(tmp_path, Y.split("\n", 1)[1]); said(r, "I count from round 7 on as day two", "--day-two-from")
 def test_limit(tmp_path):

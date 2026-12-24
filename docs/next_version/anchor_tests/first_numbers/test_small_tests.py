@@ -12,7 +12,7 @@ def sheet(f):
 def test_the_rule_stands_on_the_sheet(k):
     f, w = M.RULES[k]
     if not os.path.exists(os.path.join(M.REPO, f)): pytest.skip("sheet not in this checkout")
-    t = sheet(f); assert words(w) in t or words(w).replace("0.9 kg hold", "0.9 kg hold") in t, (f, w)
+    t = sheet(f); assert words(w) in t, (f, w)
 def test_every_rule_is_used():
     s = open(H + "/small_tests.py").read(); assert not [k for k in M.RULES if s.count(f'"{k}"') < 1]
 
@@ -57,7 +57,7 @@ def cup(g, screw=None, n=5, how="dug", mat="salt"): return M.cup(T.do_s1([dict(m
 def test_table():
     assert "about 5 kg" in cup(160) and "weaker" in cup(75) and "idea is dead" in cup(45) and "tape the small screw" in cup(20, how="slid") and "do not print it" in cup(20, 20, how="slid") and "may be printed" in cup(20, 90, how="slid") and "3 of 5" in cup(160, n=3); assert "weaker" in cup(96, mat="sand")
 def test_three_screws():
-    r = lambda tip, k, n=3: dict(tip=tip, held=dict(k=k, n=n)); s = lambda *q: M.set_before(dict(tips=list(q)))["sentence"]; assert "passed" in s(r("short", 2)) and "long point" in s(r("short", 1)) and "stop here" in s(r("short", 1), r("long", 2)) and "passed" in s(r("short", 0), r("long", 3))      # with the long point all 3 have to hold
+    s = lambda short, long=(): M.set_before(dict(tips=[dict(tip="short", x=list(short))] + ([dict(tip="long", x=list(long))] if long else [])))["sentence"]; assert "passed for such a rover" in s((4, 4.5, 1)) and "not passed (2 held 2.5 kg" in s((2.6, 3.1, 1.4)) and s((1, 1, 4)).endswith("not passed.") and "finish the three" in s((4, 4)) and "not passed" in s((1, 1, 1), (3, 3, 3))      # 2.5 kg is no pass for the 5 kg rover whose push the page asks for
 def test_winch():
     s = lambda k, n, v: M.winch(dict(verdict=v, kinds=[dict(kind="free", good=dict(k=k, n=n))]))["sentence"]; assert "it works" in s(4, 5, "works") and "under 4 of 5" in s(3, 5, "open") and "hand pushes" in s(5, 5, "cure") and "go on to five" in s(2, 3, "few")
 def test_wrong_lines_are_named_and_the_forms_are_empty(tmp_path):

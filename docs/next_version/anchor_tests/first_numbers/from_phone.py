@@ -11,6 +11,7 @@ It never guesses a number. What it cannot read it leaves out, and it says so in 
   * A stone, a jerk or something broken takes out that one pull. A round in which one of the two was stopped at its limit is not in the ratio, but it is counted aloud.
   * Two days or two soils are fine for the ratio, because every round was pulled in one go. The kilos are given for each day alone.
   * Day two begins where the phone page says (it writes down when each round was typed), else at round 7. Other day: --day-two-from 8
+  * A pull called stone, jerk, slipped or broke does not count. But if its kilos were written down and the answer changes with it, the answer is "not decided".
   * One number that looks like newtons or like a slip stays in, but if the answer changes without it, the answer is "not decided".
 Made-up numbers (the word PRETEND, INVENTED or PRACTICE anywhere in the file, or the numbers of our own examples) give files and pictures marked PRETEND and never go into the report.
 Needs numpy, scipy, matplotlib, Pillow."""
@@ -80,7 +81,7 @@ def clean(text, up=False):
             said.append(f"{who}: no known soil written. I took {soils[0]}, as in all other lines."); soil = soils[0]
         if end is None: said.append(f'{who}: it does not say how the pull ended (out, limit, broke or stone). Left out.'); continue
         p = dict(line=i, soil=soil, round=int(r["round"]), piece=piece, end=end, note=r.get("note", ""), kg=None)
-        if end in ("broke", "stone"): said.append(f"{who}: left out, " + ("something broke." if end == "broke" else why(r["end"] + " " + p["note"]))); P.append(p); continue
+        if end in ("broke", "stone"): p["typed"] = kilos(r["kg_first_5cm"])[0] if r["kg_first_5cm"] else None; said.append(f"{who}: left out, " + ("something broke." if end == "broke" else why(r["end"] + " " + p["note"]))); P.append(p); continue
         v, w = kilos(r["kg_first_5cm"]) if r["kg_first_5cm"] else (None, "the kilos are missing")
         if w: said.append(f"{who}: {w}." + ("" if v else " Left out."))
         if not v:
@@ -136,14 +137,18 @@ def odd(good):
 
 def one(good, a, b): return A.compare([dict(p) for p in good], a, b)
 def word(c): return "few" if "ratio" not in c else "more" if c["low"] > 1 else "less" if c["high"] < 1 else "open"
-def answer(good):
+def answer(good, P=()):
     """both questions, once with everything and once without the odd numbers; the garden is one of: yes, no, between, muddle"""
     O = {(p["round"], p["piece"]) for p in odd(good)}; rest = [p for p in good if (p["round"], p["piece"]) not in O]; Q = []
     for a, b in QUESTIONS:
         c = one(good, a, b); w = word(c); w2 = word(one(rest, a, b)); Q.append(dict(a=a, b=b, **c, says="shaky" if O and w != w2 and "few" not in (w,) else w))
+    spoiled = [dict(p, kg=p["typed"], end="out") for p in P if p.get("typed") and p["piece"] in THREE]                # the pulls called stone, jerk, slipped or broke whose kilos were written down
+    for q in Q if spoiled else ():
+        w = word(one(good + spoiled, q["a"], q["b"]))
+        if w != "few" and q["says"] in ("more", "less", "open") and w != q["says"]: q["says"] = "spoiled"
     t, m = Q[0]["says"], Q[1]["says"]
     return Q, "between" if (t, m) == ("less", "more") else "yes" if m == "more" else "no" if t == "less" else "muddle"
-SAYS = dict(more="clearly more", less="clearly less", open="not decided", few="fewer than 5 rounds, no verdict", shaky="not decided, because the answer hangs on one odd number")
+SAYS = dict(more="clearly more", less="clearly less", open="not decided", few="fewer than 5 rounds, no verdict", shaky="not decided, because the answer hangs on one odd number", spoiled="not decided, because the pulls that were left out would change the answer")
 
 
 def sentences(good, P, Q):
@@ -151,7 +156,7 @@ def sentences(good, P, Q):
     n = {p["round"] for p in P if p["piece"] in THREE}; ok = [p for p in good if p["piece"] in THREE]; full = sum(all(any(p["round"] == r and p["piece"] == x for p in ok) for x in THREE) for r in n); q, m = Q
     def ask(c, what):
         if "ratio" not in c: return f"For the long screw against the {c['b']} we have {c['rounds']} usable rounds. That is too few for an answer."
-        tail = {"more": "That is a clear difference.", "less": "That is a clear difference.", "open": "So we could not decide which one holds more.", "shaky": "This hangs on one odd number, so we call it not decided."}[c["says"]]
+        tail = {"more": "That is a clear difference.", "less": "That is a clear difference.", "open": "So we could not decide which one holds more.", "shaky": "This hangs on one odd number, so we call it not decided.", "spoiled": "With the pulls that we left out the answer would be another one, so we call it not decided."}[c["says"]]
         return f"The long screw, turned in, held {c['ratio']:.2f} times as much as {what}, hammered in (95 % range {c['low']:.2f} to {c['high']:.2f}, {c['rounds']} rounds). {tail}"
     pr = A.prediction()["pieces"]; k = []
     for d in (1, 2):
@@ -257,7 +262,7 @@ def run(fn, up=None, out=None, report=False, root=REPO, two=None):
             w = csv.writer(h); w.writerow("soil,round,piece,kg_first_5cm,kg_60_to_120cm,end,note".split(",")); [w.writerow([p["soil"], p["round"], p["piece"], f"{p['kg']:.3f}", 0 if p["end"] == "out" else "", p["end"], ("PRETEND " if fake else "") + p["note"]]) for p in rows]
         return f
     level = save(good, "clean_table.csv"); upf = save(ug, "clean_table_up.csv") if ug else None; A.read(level)
-    Q, kind = answer(good); S = sentences(good, P, Q); T = table(good, P, Q); u = {}
+    Q, kind = answer(good, P); S = sentences(good, P, Q); T = table(good, P, Q); u = {}
     for p in ug: u.setdefault(p["round"], {})[p["piece"]] = p["kg"]
     u = [v for v in u.values() if "long screw" in v and "thick stick" in v]; upline = f"Straight up the long screw held more than the thick stick in {sum(v['long screw'] > v['thick stick'] for v in u)} of {len(u)} rounds." if u else ""
     fig = os.path.join(out, pre + "figure.png"); figure(good, P, Q, fig); fake and stamp(fig); pt = paper(level, upf, out, fake)

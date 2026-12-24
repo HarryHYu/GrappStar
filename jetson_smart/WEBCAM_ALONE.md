@@ -63,7 +63,7 @@ The paper [point of no return](../docs/next_version/who_gets_stuck/point_of_no_r
 | 0.30 m/s | ribbed | 0.2 s | 0.3 s | **no** | no | no (28 of 5 cm) |
 
 - **Speed on sand:** smooth wheels up to **0.2 m/s**, ribbed wheels at most **0.05 m/s**, and there only if the program itself stops the wheels.
-- **A person is too slow for ribbed wheels** at any of these speeds.
+- **A person is too slow for ribbed wheels** at any of these speeds. Still, ribs are better: they slip much less often (`WHICH_WHEEL.md`).
 - **What it did to the limits:** the 42 % stayed. New is the "at once" rule: for a sudden stop the warning used to need 0.75 s, now 0.3 s, with no more false alarms on the tuning drives.
 - **Slower is harder to see:** at 0.05 m/s there were 10 false warnings in 600 simulated runs, at 0.1 m/s 1, faster none.
 - The warning for the snow robot (17 field events) came 2.9 s and 1.8 m before the stop on average, 1.0 s and 0.4 m in the worst. It was measured; ours is simulated.

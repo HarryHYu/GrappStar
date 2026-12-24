@@ -11,7 +11,7 @@ How much of the hardness does an edge meet? Before: 0.2 to 1, all equally likely
   slides in 50                                 10 /   9 /   9 /  71  scoop 19
   slides in 75 (strict sum, edge as printed)   10 /   5 /   5 /  81  scoop 9
 
-SMALL SCOOP of print 04: 0.25 against 0.8125, so 3.25 times smaller
+SMALL SCOOP (its first print left the plan): 0.25 against 0.8125, so 3.25 times smaller
   weighs 5.3 g printed. A true copy of the 141 g one would weigh 4.1 g, of the 104 g one (at 0.70, 2.8 times) 4.7 g | blade 11.7 cm2: 0.45 g/cm2, the big one 1.14: to reach that 8.0 g more | an edge of 0.5 mm here is like 1.6 mm on the big one
 
 TEST, 8 of 10: passes with true rate 50 / 70 / 85 / 95 %: [5, 38, 82, 99]

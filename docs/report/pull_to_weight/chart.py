@@ -1,4 +1,4 @@
-"""python chart.py -> chart.png. Pull divided by weight: rules, measurements of others, our own ranges. Every number with its source: ../PULL_TO_WEIGHT.md"""
+"""python chart.py -> chart.png. Pull divided by weight: rules, measurements of others, our own ranges. Every number with its source: ../HOW_HARD_SOURCES.md"""
 import os
 import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt; from matplotlib.lines import Line2D; from matplotlib.patches import Patch
 H = os.path.dirname(os.path.abspath(__file__))

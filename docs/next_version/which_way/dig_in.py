@@ -13,7 +13,7 @@ if __name__ == "__main__":
         w = w / w.sum(); R[nm] = {q: float((w * f(q, k)).sum()) for q in (f"{L} 0.3", f"{L} 0.5", f"{M} 0.3", f"{M} 0.5")}; print(f"  {nm:42s} share, mean {float((w*k).sum()):.2f} | slides, of 100: " + ", ".join(f"{q} mm: {100*v:.0f}" for q, v in R[nm].items()))
     print("\n3 kg rover, of 100 places: screw / thrown / laid out / none")
     for nm, s in (("as it is, slides in 15", .15), ("slides in 0", 0.), ("slides in 5", .05), ("slides in 30", .3), ("slides in 50", .5), ("slides in 75 (strict sum, edge as printed)", .75)): y = rule(3, skate=s)[0]; print(f"  {nm:44s}{line(y)}  scoop {y[1]+y[2]:.0f}")
-    print("\nSMALL SCOOP of print 04: 0.25 against 0.8125, so 3.25 times smaller"); s = .8125 / .25; a = 1e4 * A["140 g"] / s**2
+    print("\nSMALL SCOOP (its first print left the plan): 0.25 against 0.8125, so 3.25 times smaller"); s = .8125 / .25; a = 1e4 * A["140 g"] / s**2
     print(f"  weighs 5.3 g printed. A true copy of the 141 g one would weigh {141/s**3:.1f} g, of the 104 g one (at 0.70, {.7/.25:.1f} times) {104/(.7/.25)**3:.1f} g | blade {a:.1f} cm2: {5.31/a:.2f} g/cm2, the big one 1.14: to reach that {1.14*a - 5.31:.1f} g more | an edge of 0.5 mm here is like {.5*s:.1f} mm on the big one")
     from math import comb; T = lambda q, m, n=10: sum(comb(n, i) * q**i * (1 - q)**(n - i) for i in range(m, n + 1)); print("\nTEST, 8 of 10: passes with true rate 50 / 70 / 85 / 95 %:", [round(100 * T(q, 8)) for q in (.5, .7, .85, .95)])
     import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt; plt.rcParams.update({"font.size": 10, "font.family": ["Liberation Sans", "DejaVu Sans"]})

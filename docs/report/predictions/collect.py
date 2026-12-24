@@ -63,6 +63,7 @@ add("FIRSTHOUR-turning", "FIRST_HOUR", "1", "How hard does the red screw turn at
 # ------------------------------------------------ sand test
 S = N+"which_ground/SAND_DAY.md"; ss = "SAND_DAY"
 def sand(id, page, q, m, u, b, l, h, c, pr, sn, good="less", rd="", rng="sheet", f=S, sh=ss, err=.1, tries=5): add(f"SAND-{id}", sh, page, q, m, u, b, l, h, c, pr, f, sn, good, rng, err, tries, rd)
+add("SAND-turned-others", "SAND_DAY", "1", "If the numbers of others fit: stuck 5 kg cart, wheels turned by a helper, helper's push added: highest pull?", "middle of 5 pulls", "kg", 3.0, 2.3, 4.5, 40, "two numbers of others", "docs/report/PULL_TO_WEIGHT.md", "careful: 0.6", "less", "today", .1, 5, read="sand|turned|")
 sand("locked", "1", "Stuck 5 kg cart, wheels locked, dry sand: highest pull?", "middle of 5 pulls", "kg", 5, 4, 11.5, 65, "cart sum", "| Wheels **locked**, printed cart (wheels 9.5 cm high, 1.4 cm wide) | **5 (4 to 11.5)** | 4.5 (3.5 to 6) |", rd="sand|first|piece=cart locked")
 sand("locked-end", "1", "The same cart, still moving at the end of the way?", "middle of 5 pulls", "kg", 4.5, 3.5, 6, 60, "cart sum", "| Wheels **locked**, printed cart (wheels 9.5 cm high, 1.4 cm wide) | **5 (4 to 11.5)** | 4.5 (3.5 to 6) |", rd="sand|second|piece=cart locked")
 sand("free", "1", "Stuck 5 kg cart, wheels free: highest pull?", "middle of 5 pulls", "kg", 2.8, 1.3, 5.5, 70, "judgement", "| Wheels **free** | **2.8 (1.3 to 5.5)** | 2 (0.5 to 4) |", rd="sand|first|piece=cart free")
@@ -175,6 +176,13 @@ for id, q, m, u, b, l, h, c, sn, good, err, n in (
     ("dark", "Only the monitor gives light: how many of 3 pushes come out as good as with the lamp?", "pushes", "of 3", 0, 0, 1, 65, "0 of 3 (0 to 1)", "more", 0, 3),
     ("still", "Webcam not touched for 10 s: how far does the program say?", "bigger one of 2", "cm", .3, 0, 1, 70, "not more than 0.3 cm (0 to 1)", "less", .1, 2)):
     add(f"EYE-{id}", ES, "1", q, m, u, b, l, h, c, "drawn pushes" if id not in ("cloth", "table", "carpet", "dark") else "judgement, drawn floors are too easy", ET, sn, good, "sheet", err, n)
+SV, SS = "docs/build/SLIP_EVENING.pdf", "SLIP_EVENING"; ds = "drawn runs, made wider"
+add("SLIP-free", SS, "1", "Broomstick turns 8 times, the cart may roll: how much slip does the webcam program say?", "middle of 3 runs", "%", 0, -12, 12, 60, ds, SV, "middle slip 0 % (-12 to 12)", "neither", "sheet", 1, 3)
+add("SLIP-held", SS, "1", "The stick turns, the cart is held by a stop: in how many of 3 runs does it say STUCK?", "runs", "of 3", 3, 2, 3, 80, ds, SV, "says STUCK in 3 of 3 (2 to 3)", "more", "sheet", 0, 3)
+add("SLIP-turns", SS, "1", "The cart bumps into the stop on the way: how many turns until the word STUCK?", "middle of 3 runs, from the film", "turns", 1.5, 1, 2.5, 60, ds, SV, "STUCK 1.5 turns after the bump (1 to 2.5)", "less", "sheet", .25, 3)
+add("SLIP-ruler", SS, "1", "Way of the cart by webcam and by ruler: biggest difference in six runs, rounds 1 and 3?", "biggest of 6", "cm", 3, 1, 6, 55, ds, SV, "at most 3 cm (1 to 6)", "less", "sheet", .1, 6)
+for k, nm, b, l, h, c in (("carpet", "carpet", 208, 180, 240, 55), ("lawn", "short lawn, no wind", 210, 160, 260, 50), ("sand", "sand", 210, 170, 250, 50)):
+    add(f"EYECART-{k}", "EYE_MEANS", "1", f"Webcam on a small cart, pulled 200 cm over {nm}: how far does the program say?", "middle of 3 pulls", "cm", b, l, h, c, "judgement: real videos of another robot read 4 to 19 % too much", "docs/build/EYE_MEANS.pdf", f"middle {b} cm ({l} to {h})", "neither", "sheet", 1, 3)
 # ================================================================================================
 @functools.lru_cache(None)
 def text(f):

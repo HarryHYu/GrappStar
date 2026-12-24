@@ -35,7 +35,7 @@ L = [("garden_first_three", "", GP + THREE, "{n} pieces for the garden", "First.
      ("winch_frame_and_crank", KEYS_FIT, RD + "1_launcher_by_hand_PLA_1b_winch_frame_and_crank.3mf", "Winch, frame and crank", "After 11a, on a day under 30 degrees", "Frame, hand crank and a gear. Then the winch can be built: BOOK 1, envelope 3.", "Weigh the clean parts of 11a and 11b together. Much less than both numbers: stop, write in the chat.", None),
      ("first_black_piece", DRY, N + "faster_print/black/FIRST_BLACK_PIECE_PPACF_with_brim.3mf", "First black piece", "Only when the black roll dried 12 hours", "A short plug. It shows whether the roll is dry and the bearing fits.", "No popping while it prints. Layers hold, the plug goes into the bearing by hand.", None)]
 # Pieces that get a wider brim here than in their source file (why: risks/PRINT_RISKS.md). Only the brim, no shape and no place
-BRIM = dict(small_dart_plate_hard=(5, "on_key_2 dummy_cell_4"), small_dart_plate_soft=(5, "soft_bridge_1 soft_bridge_2"))
+BRIM = dict(small_dart_plate_hard=(5, "on_key_2 dummy_cell_4 on_key_5"), small_dart_plate_soft=(5, "soft_bridge_1 soft_bridge_2"))
 def wider(f, mm, names):
     with zipfile.ZipFile(f) as z: q = {n: z.read(n) for n in z.namelist()}
     k = "Metadata/model_settings.config"; t = q[k].decode()
